@@ -57,13 +57,13 @@
 
 这个版本支持在 Explore 模式下搜索并可视化存放在 Elasticsearch 里的日志，用的是专为日志搜索设计的简化查询界面。
 
-更多入门细节请读[在 Grafana 中使用 Elasticsearch](/docs/features/datasources/elasticsearch/?pg=grafana-v6-3-released&plcmt=in-text#querying-logs-beta)。
+更多入门细节请读[在 Grafana 中使用 Elasticsearch](https://grafana.com/docs/features/datasources/elasticsearch/?pg=grafana-v6-3-released&plcmt=in-text#querying-logs-beta)。
 
 ### 支持 InfluxDB 日志
 
 这个版本支持在 Explore 模式下搜索并可视化存放在 InfluxDB 里的日志，同样使用专为日志搜索设计的简化查询界面。
 
-更多入门细节请读[在 Grafana 中使用 InfluxDB](/docs/features/datasources/influxdb/?pg=grafana-v6-3-released&plcmt=in-text#querying-logs-beta)。
+更多入门细节请读[在 Grafana 中使用 InfluxDB](https://grafana.com/docs/features/datasources/influxdb/?pg=grafana-v6-3-released&plcmt=in-text#querying-logs-beta)。
 
 ## Data Links
 
@@ -92,7 +92,7 @@ http://my-grafana.com/d/bPCI6VSZz/other-dashboard?var-server=${__series_name}
 
 目前只有 Graph panel 支持 `Data links`，但我们希望把它推广到更多可视化类型。
 
-{{< figure src="/images/posts/grafana/236-grafana-v6-3-released/02-flow.svg" caption="Data links 的变量不是写死的：它们在你点击某个数据点的瞬间才被求值，把 series 名和时间点填进模板，拼出最终跳转 URL。" >}}
+![Data links 的变量不是写死的：它们在你点击某个数据点的瞬间才被求值，把 series 名和时间点填进模板，拼出最终跳转 URL。](/images/posts/grafana/236-grafana-v6-3-released/02-flow.svg)
 
 > 💡 **译注**：为什么这两类链接必须分开？因为它们的求值时机完全不同。`Panel links` 是 dashboard 级别的静态配置，渲染 panel header 时就能确定，那时还没有「你点了哪个点」这个信息，所以它拿不到 series 名和值。`Data links` 是数据点级别的：只有鼠标点在某条序列的某个时间点上，`${__series_name}` 与 `${__value_time}` 才有值可填。这也解释了原文那句「目前只有 Graph panel 支持」——要提供「点」这个概念，可视化必须先有可点击的数据点粒度，表格、Gauge 之类在当时还没有这个交互。
 
@@ -118,27 +118,27 @@ http://my-grafana.com/d/bPCI6VSZz/other-dashboard?var-server=${__series_name}
 
 有了主动同步，如果用户不再属于那个赋予他 Grafana 访问权限的 LDAP 组，他会自动被从 Grafana 里对应的 team 移除，甚至被登出并禁用。
 
-[了解更多](/docs/auth/enhanced_ldap/?pg=grafana-v6-3-released&plcmt=in-text#active-ldap-synchronization)
+[了解更多](https://grafana.com/docs/auth/enhanced_ldap/?pg=grafana-v6-3-released&plcmt=in-text#active-ldap-synchronization)
 
-{{< figure src="/images/posts/grafana/236-grafana-v6-3-released/01-compare.svg" caption="LDAP Active Sync 改的不是「读什么」，而是「什么时候读」：权限回收的延迟从「等用户下次登录」变成「等下一个同步周期」。" >}}
+![LDAP Active Sync 改的不是「读什么」，而是「什么时候读」：权限回收的延迟从「等用户下次登录」变成「等下一个同步周期」。](/images/posts/grafana/236-grafana-v6-3-released/01-compare.svg)
 
 ### SAML 认证
 
 Grafana Enterprise 现在内置支持 SAML。
 
-[见文档](/docs/auth/saml/?pg=grafana-v6-3-released&plcmt=in-text)
+[见文档](https://grafana.com/docs/auth/saml/?pg=grafana-v6-3-released&plcmt=in-text)
 
 ### GitHub OAuth 的 Team Sync
 
 用 GitHub 配置 OAuth 时，现在可以把 GitHub 的 team 与 Grafana 里的 Team 同步起来。
 
-[见文档](/docs/auth/github/?pg=grafana-v6-3-released&plcmt=in-text#team-sync-enterprise-only)
+[见文档](https://grafana.com/docs/auth/github/?pg=grafana-v6-3-released&plcmt=in-text#team-sync-enterprise-only)
 
 ### Auth Proxy 的 Team Sync
 
 我们增加了对 Auth Proxy header 的增强支持，可以携带 Teams 信息，从而让 Team Sync 也能用于 Auth Proxy。
 
-[见文档](/docs/auth/auth-proxy/?pg=grafana-v6-3-released&plcmt=in-text#team-sync-enterprise-only)
+[见文档](https://grafana.com/docs/auth/auth-proxy/?pg=grafana-v6-3-released&plcmt=in-text#team-sync-enterprise-only)
 
 > 💡 **译注**：`Team Sync` 是把外部身份源里的「组」映射成 Grafana 里的「Team」，从而用组来批量管权限，而不是一个个加人。三种接入方式（LDAP、GitHub OAuth、Auth Proxy）的差别在「组信息从哪来」：LDAP 直接查目录；GitHub OAuth 读 token 里的 org/team 信息；Auth Proxy 则依赖反向代理在请求头里塞进来的组名——所以这一版必须先让 Auth Proxy 的 header 支持 Teams，Team Sync 才谈得上可用。
 
@@ -148,11 +148,11 @@ Grafana Enterprise 现在内置支持 SAML。
 
 ## 下载
 
-前往[下载页面](/grafana/download?utm_source=blog&utm_campaign=v63&pg=grafana-v6-3-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页面](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v63&pg=grafana-v6-3-released&plcmt=in-text)获取下载链接与说明。
 
 ## 升级
 
-请阅读[升级 Grafana](/docs/installation/upgrading/?pg=grafana-v6-3-released&plcmt=in-text) 的相关说明。
+请阅读[升级 Grafana](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-3-released&plcmt=in-text) 的相关说明。
 
 ## 致谢
 

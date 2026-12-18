@@ -235,9 +235,9 @@ readahead 本来就是在处理顺序读，那为什么还需要说 `SEQUENTIAL`
 
 而我们是些喜欢把东西拆开看它到底怎么工作的工程师（内核、数据库、运行时、存储引擎），并把发现写下来。如果你发现这里有错或过时，或者只是想就 page cache 的行为争论一番，下面的评论区开着。
 
-- [linux](/blog/tags/linux/)
-- [kernel](/blog/tags/kernel/)
-- [page cache](/blog/tags/page-cache/)
-- [readahead](/blog/tags/readahead/)
-- [fadvise](/blog/tags/fadvise/)
-- [performance](/blog/tags/performance/)
+- [linux](https://victoriametrics.com/blog/tags/linux/)
+- [kernel](https://victoriametrics.com/blog/tags/kernel/)
+- [page cache](https://victoriametrics.com/blog/tags/page-cache/)
+- [readahead](https://victoriametrics.com/blog/tags/readahead/)
+- [fadvise](https://victoriametrics.com/blog/tags/fadvise/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)

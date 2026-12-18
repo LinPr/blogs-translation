@@ -21,18 +21,17 @@ LogQL 的威力与它的学习曲线是同一件事：能力越强，语法越�
 
 ---
 
-[Grafana 9](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 于今年 6 月在 GrafanaCONline 2022 上发布，最亮眼的功能之一就是全新的 Grafana Loki 与 Prometheus 查询构建器。🎉 我们相信这两者对 Prometheus 和 Grafana Loki 用户都会极其有用。
+[Grafana 9](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 于今年 6 月在 GrafanaCONline 2022 上发布，最亮眼的功能之一就是全新的 Grafana Loki 与 Prometheus 查询构建器。🎉 我们相信这两者对 Prometheus 和 Grafana Loki 用户都会极其有用。
 
 这篇博文我们聚焦 Grafana Loki 查询构建器，介绍它的新特性与改进。说不定还会附上一些关于如何改进查询编写、阅读与编辑的实用技巧。😉
 
-我们相信这个查询构建器会帮到所有 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 用户，但我们认为它对刚接触 Loki 查询语言 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 的人尤其有用。原因是：[LogQL 极其强大](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt)，但这份强大目前需要你先理解它的语法与能力才能拿到。[查询写得越多](/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=blog&plcmt=body-txt)，你对 LogQL 就越熟练，但入门 LogQL 这件事本身是挺劝退的。
+我们相信这个查询构建器会帮到所有 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 用户，但我们认为它对刚接触 Loki 查询语言 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 的人尤其有用。原因是：[LogQL 极其强大](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt)，但这份强大目前需要你先理解它的语法与能力才能拿到。[查询写得越多](https://grafana.com/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=blog&plcmt=body-txt)，你对 LogQL 就越熟练，但入门 LogQL 这件事本身是挺劝退的。
 
 而现在不一样了。有了 Grafana Loki 查询构建器，上手的门槛被降低了：无论是简单查询还是复杂查询，都更容易开始写。
 
 ## Grafana Loki 查询构建器如何帮助编写查询
 
-{{< figure src="/images/posts/grafana/962-new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/01-query-builder-anatomy.svg"
-    caption="查询构建器的三段式结构：上方是流选择器（标签-值对），中间是算子链（解析器 → 过滤 → 聚合 → 二元运算），下方是 Explain 逐段说明；Builder 与 Code 之间靠完整的 LogQL parser 双向映射，所以切换视图不会丢改动。" >}}
+![查询构建器的三段式结构：上方是流选择器（标签-值对），中间是算子链（解析器 → 过滤 → 聚合 → 二元运算），下方是 Explain 逐段说明；Builder 与 Code 之间靠完整的 LogQL parser 双向映射，所以切换视图不会丢改动。](/images/posts/grafana/962-new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/01-query-builder-anatomy.svg)
 
 ### 标签筛选
 
@@ -106,11 +105,11 @@ Loki 可视化查询构建器在几个方面帮助编辑查询。首先，它把
 
 我们坚信 Grafana Loki 查询构建器现在只是开始。我们的目标是确保所有 Grafana Loki 用户在处理查询时都有最好的体验。如果你对如何让 Loki 查询构建器更好用有任何想法、点子或反馈，请在 [GitHub discussion](https://github.com/grafana/grafana/discussions/50785) 里告诉我们，或者到我们的 [Grafana Labs Community Slack](https://grafana.slack.com/) 上说。
 
-如果你想亲眼看到 Prometheus 和 Grafana Loki 查询构建器怎么用，可以在 7 月 21 日 16:00 UTC 参加 [Grafana Community call](https://docs.google.com/document/d/1GpgvanMeNqf-CDegv6E0yAV1s2f7H2knUFuNouqwX3A/edit#heading=h.o5pubmw3u3so)，届时 [Grafana 的可观测性小队](/blog/2022/05/13/how-the-growing-grafana-observability-team-restructured-themselves-successfully/?pg=blog&plcmt=body-txt)会就这些查询构建器特性展开讨论。最后但同样重要的是，如果你想参与 Loki 查询构建器的用户研究，可以[联系我们的团队](https://docs.google.com/forms/d/e/1FAIpQLSeRFFyv_dW5821VeYkpMOEkGclnkelkOVYeNiJEtIaJzT9-cQ/viewform)。
+如果你想亲眼看到 Prometheus 和 Grafana Loki 查询构建器怎么用，可以在 7 月 21 日 16:00 UTC 参加 [Grafana Community call](https://docs.google.com/document/d/1GpgvanMeNqf-CDegv6E0yAV1s2f7H2knUFuNouqwX3A/edit#heading=h.o5pubmw3u3so)，届时 [Grafana 的可观测性小队](https://grafana.com/blog/2022/05/13/how-the-growing-grafana-observability-team-restructured-themselves-successfully/?pg=blog&plcmt=body-txt)会就这些查询构建器特性展开讨论。最后但同样重要的是，如果你想参与 Loki 查询构建器的用户研究，可以[联系我们的团队](https://docs.google.com/forms/d/e/1FAIpQLSeRFFyv_dW5821VeYkpMOEkGclnkelkOVYeNiJEtIaJzT9-cQ/viewform)。
 
-想了解更多 [Grafana 9 的最新特性](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)，可以点播（免费）观看 GrafanaCONline 2022 的[「深入 Grafana 9」专场](/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)。
+想了解更多 [Grafana 9 的最新特性](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)，可以点播（免费）观看 GrafanaCONline 2022 的[「深入 Grafana 9」专场](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

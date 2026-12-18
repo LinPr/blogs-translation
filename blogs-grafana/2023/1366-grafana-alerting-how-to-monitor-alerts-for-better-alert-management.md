@@ -17,11 +17,11 @@
 
 ## 导读
 
-随着 [Grafana 10.2](/docs/grafana/latest/whatsnew/whats-new-in-v10-2/?pg=blog&plcmt=body-txt) 发布，我们对 Grafana Alerting 做了一系列增强。这些更新包括推出 Insights —— Grafana Alerting 首页的一个新板块。Insights 现已向所有 Grafana Cloud 用户开放，它提供告警规则与通知的统计等有价值的信息，帮助你监控告警数据并快速分析告警表现。（全文分 3 个小节展开。）
+随着 [Grafana 10.2](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-2/?pg=blog&plcmt=body-txt) 发布，我们对 Grafana Alerting 做了一系列增强。这些更新包括推出 Insights —— Grafana Alerting 首页的一个新板块。Insights 现已向所有 Grafana Cloud 用户开放，它提供告警规则与通知的统计等有价值的信息，帮助你监控告警数据并快速分析告警表现。（全文分 3 个小节展开。）
 
 ---
 
-你可以直接在改版后的 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 首页访问 Insights，该页面还包含一个专门的 Get started 板块。（注：现有的 Grafana Alerting 用户对 Get started 板块的内容应该不陌生，因为它包含了以前放在首页上所有 Grafana Alerting 入门信息。）
+你可以直接在改版后的 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 首页访问 Insights，该页面还包含一个专门的 Get started 板块。（注：现有的 Grafana Alerting 用户对 Get started 板块的内容应该不陌生，因为它包含了以前放在首页上所有 Grafana Alerting 入门信息。）
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -45,7 +45,7 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 ### 监控 Grafana 管理的告警规则
 
-这个子板块帮助你监控 [Grafana 管理的告警规则](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)，提供如下信息：
+这个子板块帮助你监控 [Grafana 管理的告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)，提供如下信息：
 
 - 触发次数最多的告警规则实例
 - 当前处于触发状态的告警规则数量
@@ -57,7 +57,7 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 ### 监控 Grafana Alertmanager
 
-这个子板块给出 [Grafana Alertmanager](/docs/grafana/latest/alerting/fundamentals/alertmanager/?pg=blog&plcmt=body-txt) 的概览，提供：
+这个子板块给出 [Grafana Alertmanager](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alertmanager/?pg=blog&plcmt=body-txt) 的概览，提供：
 
 - 按当前处于活跃、被抑制（silence 或 mute）、未处理三种状态划分的触发告警规则实例分布
 - 关于系统中 silence 类型的信息
@@ -66,7 +66,7 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 ### 监控 Mimir 管理的告警规则
 
-这个子板块提供来自指定数据源的 [Mimir 管理的告警规则](/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)的洞察，提供如下信息：
+这个子板块提供来自指定数据源的 [Mimir 管理的告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)的洞察，提供如下信息：
 
 - 触发次数最多的告警规则
 - 当前处于触发或 pending 状态的告警规则实例数量
@@ -76,7 +76,7 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 ### 监控 Mimir 管理的告警规则 —— 按规则组
 
-这个子板块帮助你追踪来自指定数据源的 Mimir 管理的[告警规则组](/docs/grafana/latest/alerting/manage-notifications/view-alert-groups/?pg=blog&plcmt=body-txt)，提供如下信息：
+这个子板块帮助你追踪来自指定数据源的 Mimir 管理的[告警规则组](https://grafana.com/docs/grafana/latest/alerting/manage-notifications/view-alert-groups/?pg=blog&plcmt=body-txt)，提供如下信息：
 
 - 成功与失败的求值次数
 - 求值间隔
@@ -88,7 +88,7 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 ### 监控 Mimir Alertmanager
 
-这个子板块给出指定数据源的 [Mimir Alertmanager](/docs/mimir/latest/references/architecture/components/alertmanager/?pg=blog&plcmt=body-txt) 概览，提供如下信息：
+这个子板块给出指定数据源的 [Mimir Alertmanager](https://grafana.com/docs/mimir/latest/references/architecture/components/alertmanager/?pg=blog&plcmt=body-txt) 概览，提供如下信息：
 
 - 按当前处于活跃、被抑制（silence 或 mute）、未处理三种状态划分的触发告警规则实例分布
 - 关于系统中 silence 类型的信息
@@ -109,9 +109,9 @@ Insights 页面按子板块划分，依据数据源对 panel 分组。这有助�
 
 Grafana Alerting 中新的 Insights 标签是盯着系统状态、了解你组织在告警管理方面表现的好用工具。它简化了监控，并提供实用的可视化，让你更容易识别与处理问题。
 
-Insights 是我们为 Grafana Alerting 增加的若干特性之一，目的是让用户对其告警数据拥有更多可见性。例如今年早些时候，我们推出了[告警状态历史系统](/blog/2023/07/10/how-we-improved-grafanas-alert-state-history-to-provide-better-insights-into-your-alerting-data/?pg=grafana-alerting-how-to-monitor-alerts-for-better-alert-management&plcmt=in-text)，利用 Grafana Loki 的查询能力帮助你分析告警行为并创建相关 dashboard。
+Insights 是我们为 Grafana Alerting 增加的若干特性之一，目的是让用户对其告警数据拥有更多可见性。例如今年早些时候，我们推出了[告警状态历史系统](https://grafana.com/blog/2023/07/10/how-we-improved-grafanas-alert-state-history-to-provide-better-insights-into-your-alerting-data/?pg=grafana-alerting-how-to-monitor-alerts-for-better-alert-management&plcmt=in-text)，利用 Grafana Loki 的查询能力帮助你分析告警行为并创建相关 dashboard。
 
-想进一步了解 Grafana Alerting，请查看我们的[技术文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana Alerting，请查看我们的[技术文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
 
 下图示意 Insights 的五个子板块与它们各自回答的问题：
 
@@ -143,7 +143,7 @@ Insights 是我们为 Grafana Alerting 增加的若干特性之一，目的是�
 
 > 💡 **译注**：Grafana 管理的告警规则与 Mimir 管理的告警规则走的是两条完全不同的求值路径。前者在 Grafana 自己进程内求值，用 Grafana Alertmanager 路由；后者把规则下推到 Mimir（或 Loki）的 ruler 组件里求值，由 Mimir Alertmanager 路由，Grafana 只负责展示。这也是 Insights 要分五个子板块的原因 —— 两边的指标来自不同数据源，指标名与 label 都不通用，混在一张 panel 里看没有意义。
 
-*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。最省事的上手方式是 Grafana Cloud 慷慨的永久免费套餐。[现在就免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。最省事的上手方式是 Grafana Cloud 慷慨的永久免费套餐。[现在就免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

@@ -42,8 +42,7 @@ DevSecOps 的口号喊了几年，真正卡住的从来不是「要不要左移�
 
 下图是这条链路的样子：
 
-{{< figure src="/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/01-layout-attestation.svg"
-    caption="layout 声明每一步的负责人、输入与输出；每步执行完写出一份签名 attestation，串起来就是可校验的供应链证据链。" >}}
+![layout 声明每一步的负责人、输入与输出；每步执行完写出一份签名 attestation，串起来就是可校验的供应链证据链。](/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/01-layout-attestation.svg)
 
 ## 为什么说 in-toto 是 DevSecOps 的 API
 
@@ -53,8 +52,7 @@ DevSecOps 的口号喊了几年，真正卡住的从来不是「要不要左移�
 
 于是，in-toto 就像一种「meta-API」，充当这些不同工具及其各自 API 之间的桥梁。它让这些工具「说同一种语言」、无缝地协同工作，同时保障软件供应链的完整性与安全性。
 
-{{< figure src="/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/02-meta-api.svg"
-    caption="layout 的一步可以对应多个工具：静态分析、容器扫描、身份、合规各出 attestation，in-toto 负责把它们统一成同一种可校验的证据。" >}}
+![layout 的一步可以对应多个工具：静态分析、容器扫描、身份、合规各出 attestation，in-toto 负责把它们统一成同一种可校验的证据。](/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/02-meta-api.svg)
 
 ## 用 in-toto 把信任实例化
 
@@ -66,8 +64,7 @@ in-toto 通过为软件供应链提供密码学上健壮、端到端的完整性
 
 > 💡 **译注**：为什么「哈希 + 签名」就够了？因为 in-toto 不检测漏洞，它只回答一个更基础的问题——**这一步的输入是不是上一步真正的输出，执行者是不是 layout 里指定的那个**。哈希把「内容」钉死（改动一字节就对不上），签名把「执行者」钉死（没有私钥就伪造不出 attestation）。漏洞扫描器的结论可能过时，但这套证据链不会：它证明的是「流程按约定跑过」，这是合规审计真正要的东西。
 
-{{< figure src="/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/03-trust-shift.svg"
-    caption="in-toto 换掉的不是工具，而是信任的来源：从「我们相信流程会照做」变成「流程可以自证照做过」。" >}}
+![in-toto 换掉的不是工具，而是信任的来源：从「我们相信流程会照做」变成「流程可以自证照做过」。](/images/posts/cncf/490-unleashing-in-toto-the-api-of-devsecops/03-trust-shift.svg)
 
 [Witness](https://github.com/testifysec/witness)、[SLSA Generator](https://github.com/slsa-framework/slsa-github-generator) 和 [Cosign](https://github.com/sigstore/cosign) 这些实现提供了 Sigstore 集成，让生成与签名 in-toto 元数据变得容易。
 

@@ -44,7 +44,7 @@
 
 [**GitLab 的 Github Importer Dashboard**](https://monitor.gitlab.net/dashboard/db/github-importer?orgId=1&from=now-30d&to=now)：看 GitHub 社区对微软收购一事的反应很有意思。在 GitLab 的公开 dashboard 里，你能看到公告之后 GitHub 项目迁往 GitLab 的初始尖峰。看起来它正在回归常态，但持续盯一段时间会更有趣。
 
-[**Prometheus 与 Grafana**](https://xincto.me/2018/05/prometheus-et-grafana.html)：这是「搭建自己的 Grafana 与 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text) 监控栈」系列的第 3 篇。第 1 篇讲 [Prometheus 的工作原理](https://xincto.me/2018/05/prometheus-concepts-de-base.html)，第 2 篇演示[如何给 Python 代码做埋点](https://xincto.me/2018/05/prometheus-bien-demarrer-en-python.html)。
+[**Prometheus 与 Grafana**](https://xincto.me/2018/05/prometheus-et-grafana.html)：这是「搭建自己的 Grafana 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text) 监控栈」系列的第 3 篇。第 1 篇讲 [Prometheus 的工作原理](https://xincto.me/2018/05/prometheus-concepts-de-base.html)，第 2 篇演示[如何给 Python 代码做埋点](https://xincto.me/2018/05/prometheus-bien-demarrer-en-python.html)。
 
 [**Grafana 5 的数据源自动配置**](https://www.unixdaemon.net/sysadmin/automatic-datasource-config-grafana-5/)：一篇短文，介绍 Grafana 5 里新加入的数据源 provisioning 功能，能省掉手工点选。
 
@@ -56,7 +56,7 @@
 
 #### Grafana 插件
 
-每周我们都会介绍 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text) 上新增和更新的插件。保持插件更新很重要，因为作者们一直在提交 bug 修复和新功能。更新 Grafana 插件很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 一键更新。
+每周我们都会介绍 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text) 上新增和更新的插件。保持插件更新很重要，因为作者们一直在提交 bug 修复和新功能。更新 Grafana 插件很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 一键更新。
 
 **新插件**
 
@@ -114,7 +114,7 @@ Jacob Lisi：*Kubernetes 长什么样？用 Grafana 做性能监控与可视化*
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_48&pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_48&pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_48&pg=timeshiftgrafanabuzz-1w-issue-48&plcmt=in-text)。
 
 ## 总结
 

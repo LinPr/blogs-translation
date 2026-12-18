@@ -34,7 +34,7 @@ Trapeze 的数据环境以 SQL Server 和 Postgres 为核心。由于 Trapeze �
 
 下图是这条链路的整体走向：
 
-{{< figure src="/images/posts/grafana/190-using-grafana-to-monitor-ems-ambulance-service-operations/01-flow.svg" caption="车辆遥测经自研协议在低带宽链路上回传，落在 SQL Server / Postgres 中，由 Grafana 统一做可视化与下钻——数据源没有合并，只是被同一层消费。" >}}
+![车辆遥测经自研协议在低带宽链路上回传，落在 SQL Server / Postgres 中，由 Grafana 统一做可视化与下钻——数据源没有合并，只是被同一层消费。](/images/posts/grafana/190-using-grafana-to-monitor-ems-ambulance-service-operations/01-flow.svg)
 
 ## Grafana 之旅
 
@@ -84,7 +84,7 @@ Wetherall 的团队不断找到新的、更好的方式来呈现紧急服务所�
 
 下图是按角色切开的看板族，它们共享同一批数据源：
 
-{{< figure src="/images/posts/grafana/190-using-grafana-to-monitor-ems-ambulance-service-operations/02-fanout.svg" caption="同一个 Grafana 实例向上服务四类受众：调度看吞吐、车队管理看位置与状态、现场技师看硬件健康、事后复盘看作业时长——差异在视图，不在数据管道。" >}}
+![同一个 Grafana 实例向上服务四类受众：调度看吞吐、车队管理看位置与状态、现场技师看硬件健康、事后复盘看作业时长——差异在视图，不在数据管道。](/images/posts/grafana/190-using-grafana-to-monitor-ems-ambulance-service-operations/02-fanout.svg)
 
 > 💡 **译注**：这篇里最容易被忽略的技术细节是那个「每秒 9KB」的约束。它决定了架构的形态：带宽这么低，就不可能让车辆实时上传全量遥测再在后端做过滤，必须在车端就完成聚合与压缩，只发变化量和摘要；也解释了为什么团队要自研协议（通用 HTTP/JSON 的开销在这个量级上不可接受）、为什么转向 Postgres 的空间能力（位置是最高频也最需要压缩表示的数据）。换句话说，仪表盘上看到的每一次流畅下钻，成本都压在通信协议和数据模型的设计上，而不在可视化层。评估同类方案时，先量一下你的上行带宽和消息频率，再决定可视化栈——这个顺序反了，后面全是补丁。
 

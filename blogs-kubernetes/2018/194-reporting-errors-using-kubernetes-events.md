@@ -25,12 +25,11 @@
 
 Box 控制面的一个用例是[公钥基础设施](https://en.wikipedia.org/wiki/Public_key_infrastructure)（*PKI*）处理。在我们的基础设施里，需要新 SSL 证书的应用同时需要在控制面触发一些处理。由于安全原因，我们的大多数应用不被允许自行生成新的 SSL 证书。控制面有另外的安全边界与网络访问权限，因此被允许生成证书。
 
-如果一个应用需要新证书，应用 owner 显式地把一个 [Custom Resource Definition](/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/)（CRD）加进应用的 Kubernetes 配置 [1]。这个 CRD 指定 SSL 证书的参数：*name、common name* 以及其他。控制面里的一个微服务 watch 这些 CRD，并触发 SSL 证书生成的相应处理 [2]。证书准备好之后，同一个控制面服务把它以 Kubernetes [Secret](/docs/concepts/configuration/secret/) 的形式发给 API server [3]。之后，应用容器通过 Kubernetes [Secret 的 VolumeMount](/docs/concepts/storage/volumes/#secret) 访问它们的证书 [4]。你可以在我们的[示例应用](https://github.com/box/error-reporting-with-kubernetes-events)里看到一个可运行的 demo。
+如果一个应用需要新证书，应用 owner 显式地把一个 [Custom Resource Definition](https://kubernetes.io/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/)（CRD）加进应用的 Kubernetes 配置 [1]。这个 CRD 指定 SSL 证书的参数：*name、common name* 以及其他。控制面里的一个微服务 watch 这些 CRD，并触发 SSL 证书生成的相应处理 [2]。证书准备好之后，同一个控制面服务把它以 Kubernetes [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) 的形式发给 API server [3]。之后，应用容器通过 Kubernetes [Secret 的 VolumeMount](https://kubernetes.io/docs/concepts/storage/volumes/#secret) 访问它们的证书 [4]。你可以在我们的[示例应用](https://github.com/box/error-reporting-with-kubernetes-events)里看到一个可运行的 demo。
 
 下图示意这条 PKI 流程里四个步骤的走向：
 
-{{< figure src="/images/posts/kubernetes/194-reporting-errors-using-kubernetes-events/01-pki-flow.svg"
-    caption="PKI 流程：应用声明 CRD（1），控制面 watch 到后生成证书（2），把证书写回 Secret（3），应用容器通过 Secret volumeMount 读取（4）。错误发生在第 2 步，但根因往往在第 1 步的 CRD 内容里。" >}}
+![PKI 流程：应用声明 CRD（1），控制面 watch 到后生成证书（2），把证书写回 Secret（3），应用容器通过 Secret volumeMount 读取（4）。错误发生在第 2 步，但根因往往在第 1 步的 CRD 内容里。](/images/posts/kubernetes/194-reporting-errors-using-kubernetes-events/01-pki-flow.svg)
 
 本文余下部分讨论这个控制面「被触发」处理中的错误场景。我们尤其关心用户输入错误。因为 SSL 证书参数来自应用配置文件里的 CRD 格式内容，如果那份 CRD 描述里有错会怎样？哪怕一个拼写错误都会导致 SSL 证书创建失败。错误信息存在于控制面，尽管根因最可能在应用的配置文件里。而应用 owner 没有访问控制面状态或日志的权限。
 

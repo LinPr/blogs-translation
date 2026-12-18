@@ -23,7 +23,7 @@
 
 今天我们发布 Grafana 7.5.11 与 8.1.6。这两个补丁版本包含一处重要的安全修复，该问题影响从 2.0.1 起的**所有** Grafana 版本。
 
-所有 [Grafana Cloud](/cloud?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 实例自 2021-09-16 起就已受到保护，且审计未发现有人使用过该攻击路径。[Grafana Enterprise](/products/enterprise?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 客户已于 2021-09-28 在 embargo 下获得更新后的二进制。
+所有 [Grafana Cloud](https://grafana.com/cloud?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 实例自 2021-09-16 起就已受到保护，且审计未发现有人使用过该攻击路径。[Grafana Enterprise](https://grafana.com/products/enterprise?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 客户已于 2021-09-28 在 embargo 下获得更新后的二进制。
 
 8.1.5 只包含一处针对柱状图面板（bar chart panel）的修复。我们认为用户直接从 8.1.4 升到 8.1.6 可以更快完成部署。
 
@@ -55,8 +55,7 @@ CVSS 评分：9.8 Critical CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
 
 下图是这条攻击链的走向：
 
-{{< figure src="/images/posts/grafana/760-grafana-7-5-11-and-8-1-6-released-with-critical-security-fix/01-attack-path.svg"
-    caption="字面路径 :key 不做权限校验，每次都命中数据库索引里的第一条记录；先查看、再删除、然后下一条，遍历一遍就把 snapshot 全部清空。" >}}
+![字面路径 :key 不做权限校验，每次都命中数据库索引里的第一条记录；先查看、再删除、然后下一条，遍历一遍就把 snapshot 全部清空。](/images/posts/grafana/760-grafana-7-5-11-and-8-1-6-released-with-critical-security-fix/01-attack-path.svg)
 
 > 💡 **译注**：这里的关键是「字面路径」四个字。正常的路由应该是 `/api/snapshots/{key}`，把 `key` 当作真实参数去查库；而这几条路由的 pattern 里写的就是字面量 `:key`，于是中间件认为「路径格式合法」直接放行，处理函数拿到的却是一个不含真实取值的占位符，查库时只能落到索引首位。这也是为什么影响面看起来很小（「只能操作一条」）却仍被评为 9.8：攻击者不需要知道任何 ID，而 `:key` 是固定字符串，遍历时只要换删除键就能一条条往下清，等同于一个无需认证的批量删库接口。
 
@@ -76,19 +75,19 @@ CVSS 评分：9.8 Critical CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
 
 8.1.6 版本：
 
-- [下载 Grafana 8.1.6](/grafana/download/8.1.6?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-8-1-6/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
+- [下载 Grafana 8.1.6](https://grafana.com/grafana/download/8.1.6?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-1-6/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
 
 7.5.11 版本：
 
-- [下载 Grafana 7.5.11](/grafana/download/7.5.11?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-7-5-11/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
+- [下载 Grafana 7.5.11](https://grafana.com/grafana/download/7.5.11?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-7-5-11/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)
 
 ### 解决方案与缓解措施
 
 下载并安装与你所用 Grafana 版本对应的补丁。
 
-[Grafana Cloud](/cloud?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 实例均已修复，[Grafana Enterprise](/products/enterprise?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 客户也已在 embargo 下拿到更新后的二进制。
+[Grafana Cloud](https://grafana.com/cloud?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 实例均已修复，[Grafana Enterprise](https://grafana.com/products/enterprise?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 客户也已在 embargo 下拿到更新后的二进制。
 
 ### 临时绕过方案
 
@@ -123,11 +122,11 @@ CVSS 评分：9.8 Critical CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
 
 ## 报告安全问题
 
-如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在社区站点维护了一个名为 [Security Announcements](https://community.grafana.com/c/support/security-announcements?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 的分类，任何包含安全修复的补丁都会在这里发布摘要、修复方案与缓解细节。如果你有 [grafana.com](/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [Security Announcements RSS feed](https://community.grafana.com/c/support/security-announcements.rss?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 获取更新。
+我们在社区站点维护了一个名为 [Security Announcements](https://community.grafana.com/c/support/security-announcements?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 的分类，任何包含安全修复的补丁都会在这里发布摘要、修复方案与缓解细节。如果你有 [grafana.com](https://grafana.com/?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [Security Announcements RSS feed](https://community.grafana.com/c/support/security-announcements.rss?pg=grafana-7-5-11-and-8-1-6-released-with-critical-security-fix&plcmt=in-text) 获取更新。
 
 ## 致谢
 

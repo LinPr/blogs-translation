@@ -20,16 +20,16 @@
 
 ---
 
-GrafanaCONline 的第三周、也是最后一周今天开始！希望你能赶上我们全部的精彩[线上场次](/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text#schedule)。
+GrafanaCONline 的第三周、也是最后一周今天开始！希望你能赶上我们全部的精彩[线上场次](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text#schedule)。
 
-如果你错过了任何场次（或者想再看一遍），视频可以在[这里](/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text#schedule)点播。
+如果你错过了任何场次（或者想再看一遍），视频可以在[这里](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text#schedule)点播。
 
 今天接下来有这些内容：
 
-- [Grafana plugins](/go/grafanaconline/grafana-plugins/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Dominik Prokop**，时间 9:30am PT / 12:30pm ET / 16:30 UTC
-- [Chrome browsing data to Grafana – as you browse](/go/grafanaconline/chrome-browsing-data-to-grafana-as-you-browse/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，演讲者是 [supervisor.com](http://supervisor.com) CTO **Matti Paksula**，时间 10:30am PT / 1:30pm ET / 17:30 UTC
+- [Grafana plugins](https://grafana.com/go/grafanaconline/grafana-plugins/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Dominik Prokop**，时间 9:30am PT / 12:30pm ET / 16:30 UTC
+- [Chrome browsing data to Grafana – as you browse](https://grafana.com/go/grafanaconline/chrome-browsing-data-to-grafana-as-you-browse/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，演讲者是 [supervisor.com](http://supervisor.com) CTO **Matti Paksula**，时间 10:30am PT / 1:30pm ET / 17:30 UTC
 
-本周稍后还会有这些演讲：[Prometheus rate 查询](/go/grafanaconline/prometheus-rate-queries-in-grafana/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)、[Grafana Cloud 的 Graphite 与 Metrictank](/go/grafanaconline/whats-new-with-graphite-and-metrictank/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)、[社区与文档](/go/grafanaconline/community-and-documentation/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，以及更多。
+本周稍后还会有这些演讲：[Prometheus rate 查询](https://grafana.com/go/grafanaconline/prometheus-rate-queries-in-grafana/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)、[Grafana Cloud 的 Graphite 与 Metrictank](https://grafana.com/go/grafanaconline/whats-new-with-graphite-and-metrictank/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)、[社区与文档](https://grafana.com/go/grafanaconline/community-and-documentation/?isource=blog&pg=grafanaconline-week-three-plugins-chrome-browsing-data-prometheus-rate-queries-and-more&plcmt=in-text)，以及更多。
 
 > 💡 **译注**：把「插件」和「社区与文档」两场放在同一周不是巧合。Grafana 7.0 的最大结构变化就是重写了插件架构（新插件要经后端签名的 Angular 替代方案、面板插件的新 API），这意味着所有存量第三方插件都面临迁移。官方在这个时间点安排插件专场，实质是在给生态打预防针：新架构的收益是性能与安全，成本是插件作者必须改代码。同期的文档场次也是同一件事的另一面——架构变了，文档得跟着重写。
 

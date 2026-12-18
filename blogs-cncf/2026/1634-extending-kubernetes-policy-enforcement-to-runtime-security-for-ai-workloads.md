@@ -36,8 +36,7 @@ Nirmata 创造了 Kyverno，并在 2020 年把它捐给了 CNCF。Kyverno 现在
 
 设计前提很简单：任何跑在工作负载*旁边*的控制——一个 sidecar、一个 agent、一个用户态代理——都是工作负载自身的失陷能够看到、拖住或者绕开的东西。而跑在它*下方*、在内核里、在与它所拦截的那个系统调用同一条指令上执行的控制，不处于这种位置。工作负载没有投票权。
 
-{{< figure src="/images/posts/cncf/1634-extending-kubernetes-policy-enforcement-to-runtime-security-for-ai-workloads/01-enforcement-position.svg"
-    caption="同一个判定放在哪一层，决定了它能不能被绕过：旁侧控制与工作负载共享信任域，失陷后可以被看到、拖住或绕过；内核控制在系统调用生效点同步执行，进程本身没有否决权。" >}}
+![同一个判定放在哪一层，决定了它能不能被绕过：旁侧控制与工作负载共享信任域，失陷后可以被看到、拖住或绕过；内核控制在系统调用生效点同步执行，进程本身没有否决权。](/images/posts/cncf/1634-extending-kubernetes-policy-enforcement-to-runtime-security-for-ai-workloads/01-enforcement-position.svg)
 
 具体来说，Nirmata Runtime 把 BPF-LSM 程序直接挂到 `bprm_check_security` 和 `file_open` 上，把 cgroup 作用域的 eBPF 程序挂到出口路径上，按 pod 生效。五种行为全部在内核内决定，且与被它们拦截的操作同步：
 

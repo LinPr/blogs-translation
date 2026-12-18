@@ -107,7 +107,7 @@ spec:
 
 下图自上而下示意请求进入集群后的分层，以及 Secret 注入的位置：
 
-{{< figure src="/images/posts/kubernetes/030-strong-simple-ssl-for-kubernetes/01-ssl-proxy.svg" caption="公网请求先到 LoadBalancer 类型的 Service，再由 nginx-ssl-proxy 做 SSL 终止、HTTP 跳转与 basic auth，最后才转发给名为 jenkins 的 Service 背后的 Jenkins pod；代理所需的证书与 htpasswd 由 Secret 以只读 volume 挂入 /etc/secrets，既不进镜像也不进 Pod 定义。" >}}
+![公网请求先到 LoadBalancer 类型的 Service，再由 nginx-ssl-proxy 做 SSL 终止、HTTP 跳转与 basic auth，最后才转发给名为 jenkins 的 Service 背后的 Jenkins pod；代理所需的证书与 htpasswd 由 Secret 以只读 volume 挂入 /etc/secrets，既不进镜像也不进 Pod 定义。](/images/posts/kubernetes/030-strong-simple-ssl-for-kubernetes/01-ssl-proxy.svg)
 
 ### 保密，且保安全
 
@@ -171,8 +171,8 @@ spec:
 
 > 💡 **译注**：为什么 Secret 用「volume 挂载」而不是「环境变量」？因为环境变量会出现在 `kubectl describe pod`、进程的 `/proc/<pid>/environ`，以及崩溃转储和应用日志里，等于把私钥复制到一堆地方；而挂成 volume 后文件只在容器内可见，Secret 更新时内容还能被 kubelet 同步刷新（环境变量的值则在容器启动后就固定了）。另外要注意，2015 年的 Secret 默认只是 base64 编码、并非加密存储，base64 不是加密——真正的防护来自 etcd 访问控制与静态加密（EncryptionConfiguration），那是后来才补上的。
 
-- [←上一篇](/blog/2015/07/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/07/weekly-kubernetes-community-hangout_23/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/weekly-kubernetes-community-hangout_23/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

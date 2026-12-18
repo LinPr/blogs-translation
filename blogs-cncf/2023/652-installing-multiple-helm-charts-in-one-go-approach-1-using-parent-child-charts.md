@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- 把三个相互关联的 Chart 写进父 Chart 的 `dependencies`（`repository: "file://./charts/<name>"`），一条 `helm install app01 ./app01/` 就装出了 webapp、backend、database 三层应用的 Deployment、Service 与 Pod。
+- 把三个相互关联的 Chart 写进父 Chart 的 `dependencies`（`repository: "file://charts/<name>"`），一条 `helm install app01 ./app01/` 就装出了 webapp、backend、database 三层应用的 Deployment、Service 与 Pod。
 - 父 Chart 的 `values.yaml` 以子 Chart 名为 key 覆盖其默认值：改两行 `replicaCount` 再 `helm upgrade --install`，副本数从 1/1/1 变成 backend 3、webapp 2、database 1。
 - 目录结构是 `charts/` 下放子 Chart（示例共 10 个目录、26 个文件），子 Chart 仍各自保有完整的 `templates/`。
 - 代价清晰：一个应用多出 N+1 个 `values.yaml`，父文件里的缩进层级必须与 `Chart.yaml` 中 `.dependencies[*].name` 严格对齐，否则覆盖不生效。
@@ -49,8 +49,7 @@ $ helm install [RELEASE_NAME] [REPO]/[CHART]
 
 下图是这套结构的形状：父 Chart 只负责声明依赖，真正产出 Kubernetes 对象的是三个子 Chart。
 
-{{< figure src="/images/posts/cncf/652-installing-multiple-helm-charts-in-one-go-approach-1-using-parent-child-charts/01-parent-child.svg"
-    caption="父/子 Chart 结构：app01 在 dependencies 里声明 webapp、backend、database 三个子 Chart，每个子 Chart 各自渲染出自己的 Deployment、Service、HPA 与 Ingress。" >}}
+![父/子 Chart 结构：app01 在 dependencies 里声明 webapp、backend、database 三个子 Chart，每个子 Chart 各自渲染出自己的 Deployment、Service、HPA 与 Ingress。](/images/posts/cncf/652-installing-multiple-helm-charts-in-one-go-approach-1-using-parent-child-charts/01-parent-child.svg)
 
 下面是一个小例子，其中我有一个名为 app01 的三层应用。
 
@@ -66,15 +65,15 @@ appVersion: 1.0.0
 dependencies:
   - name: webapp
     version: "0.1.0"
-    repository: "file://./charts/webapp"
+    repository: "file://charts/webapp"
     enabled: true
   - name: backend
     version: "0.1.0"
-    repository: "file://./charts/backend"
+    repository: "file://charts/backend"
     enabled: true
   - name: database
     version: "0.1.0"
-    repository: "file://./charts/database"
+    repository: "file://charts/database"
     enabled: true
 ```
 
@@ -230,6 +229,6 @@ Happy learning 🙂
 
 - **适用场景**：一组 Chart 总是同生共死、版本要一起走，且你希望用一份 values 表达整条业务线的配置差异。典型如一个微服务应用的前端、后端、数据库。
 - **不适用场景**：组件各自独立发布、生命周期不同步。父 Chart 把它们的版本绑死在一个 release 上，单独回滚某一层会变得别扭。
-- **落地检查点**：`repository: "file://./charts/<name>"` 指向本地目录，`helm dependency update` 不是必需但建议跑一遍；父 values 的嵌套 key 必须等于 `dependencies[*].name`；升级用 `helm upgrade --install` 幂等。
+- **落地检查点**：`repository: "file://charts/<name>"` 指向本地目录，`helm dependency update` 不是必需但建议跑一遍；父 values 的嵌套 key 必须等于 `dependencies[*].name`；升级用 `helm upgrade --install` 幂等。
 - **别忽略的运维细节**：`helm list -A` 里你只会看到一个 release，排查问题时需要 `helm get manifest` 才能看到子 Chart 各自渲染出的对象；不同子 Chart 的模板若撞了资源名（比如都叫 `fullname` 派生的 Service），会互相覆盖。
 - 一句话：父/子 Chart 把「多个 release」的运维复杂度，换成了「一个 release + 一份 values 缩进」的编写复杂度。

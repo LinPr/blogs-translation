@@ -105,7 +105,7 @@
 
 _一个 Superset 看板示例。注意：为演示目的，这里展示的是带假数字的样本数据。_
 
-{{< figure src="/images/posts/clickhouse/blog-0126-building-a-data-warehouse-with-clickhouse/01-flow.svg" caption="内部 DWH 的摄取链路：多种抽取工具把每小时的增量倒进 S3 作为统一中间存储，ClickHouse 用 s3 表函数把数据灌进 RAW 层，再由 Airflow 驱动 SQL 变换生成 MART 表供 Superset 查询。" >}}
+![内部 DWH 的摄取链路：多种抽取工具把每小时的增量倒进 S3 作为统一中间存储，ClickHouse 用 s3 表函数把数据灌进 RAW 层，再由 Airflow 驱动 SQL 变换生成 MART 表供 Superset 查询。](/images/posts/clickhouse/blog-0126-building-a-data-warehouse-with-clickhouse/01-flow.svg)
 
 ### 幂等
 
@@ -239,7 +239,7 @@ ClickHouse Cloud 的用户可以要求我们删除他们的全部个人数据，
 
 「只保留两个逻辑层」这个想法不幸行不通。我们发现，要计算那些可以回填、且需要来自 5 个以上数据源的数据的复杂指标，就必须在不同的 mart 之间建立依赖。有时甚至会出现递归依赖。为解决这个问题，我们需要引入一个叫 Detail Data Store（DDS）的中间层。它将存储一些内部业务实体，比如 account、organization、service 等。这一层不对最终用户开放，但它能帮我们消除 mart 之间的依赖。
 
-{{< figure src="/images/posts/clickhouse/blog-0126-building-a-data-warehouse-with-clickhouse/02-layers.svg" caption="三层逻辑模型：RAW 只做落地，MART 面向干系人，中间新增 DDS 存放 account/organization/service 这类内部业务实体以切断 mart 之间的依赖。" >}}
+![三层逻辑模型：RAW 只做落地，MART 面向干系人，中间新增 DDS 存放 account/organization/service 这类内部业务实体以切断 mart 之间的依赖。](/images/posts/clickhouse/blog-0126-building-a-data-warehouse-with-clickhouse/02-layers.svg)
 
 ### DBT
 

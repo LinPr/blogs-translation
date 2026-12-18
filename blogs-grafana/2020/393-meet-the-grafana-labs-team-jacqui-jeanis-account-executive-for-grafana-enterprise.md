@@ -36,13 +36,13 @@ NYC/East Coast（纽约/美国东岸）
 
 **你在 Grafana Labs 做什么？**
 
-我是 Senior Enterprise Account Executive；这个头衔说白了就是：帮别人拿到他们所需的资源，好在自己的组织内部落地一套方案。你可以看看[我写的一篇讲我做什么的博客](/blog/2019/11/14/5-ways-to-get-your-company-to-buy-grafana-enterprise/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text)。最能让我充满干劲的，是听到[像 84.51 这样的客户](/blog/2020/01/28/how-grafana-enterprise-helped-84.51-centralize-its-metrics-and-tell-a-holistic-story/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text)讲他们的成功故事——我帮过他们一把，去解决那些一路捅到高管层的难题。因为过去一年与这么多企业合作，我拿到了 Grafana Labs 的 2019 Maximum Impact 奖，这真的让我很受触动。
+我是 Senior Enterprise Account Executive；这个头衔说白了就是：帮别人拿到他们所需的资源，好在自己的组织内部落地一套方案。你可以看看[我写的一篇讲我做什么的博客](https://grafana.com/blog/2019/11/14/5-ways-to-get-your-company-to-buy-grafana-enterprise/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text)。最能让我充满干劲的，是听到[像 84.51 这样的客户](https://grafana.com/blog/2020/01/28/how-grafana-enterprise-helped-84.51-centralize-its-metrics-and-tell-a-holistic-story/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text)讲他们的成功故事——我帮过他们一把，去解决那些一路捅到高管层的难题。因为过去一年与这么多企业合作，我拿到了 Grafana Labs 的 2019 Maximum Impact 奖，这真的让我很受触动。
 
 > 💡 **译注**：Enterprise Account Executive 常被直译成「企业客户经理」，但这里的职责描述透露了它的实际形态。在 2019–2020 年的 Grafana Labs，卖 Enterprise 版本往往不是一次采购决策，而是要在客户组织内部推动一次横跨运维、SRE、采购、安全的方案落地——所以「帮客户拿到资源」比「报价」更接近这份工作的核心。这也解释了为什么正文里给出的参考文章标题是「5 ways to get your company to buy Grafana Enterprise」：真正的前置动作是内部说服，而不是比价。
 
 **你是怎么来到 Grafana Labs 的？**
 
-我是他们所说的 O.G.，也就是「Original Grafanista」。我入职已经超过 2.5 年了，但第一次见到团队是在 2016 年夏天，在 [Grafana 有史以来第一场 Metrics and Monitoring Meetup](https://www.meetup.com/NYC-Metrics-and-Monitoring/events/232062813/) 上。那天晚上的主讲是「Alerting at Soundcloud」，由 Tobias Schmidt 讲一个当时正在走红的新开源项目，叫 Prometheus。那晚坐在一间只有十来个人的屋子里，我完全没想到自己会亲眼见证 Grafana 和 [Prometheus](/oss/prometheus/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text) 的巨大成长。真是一段疯狂的旅程！
+我是他们所说的 O.G.，也就是「Original Grafanista」。我入职已经超过 2.5 年了，但第一次见到团队是在 2016 年夏天，在 [Grafana 有史以来第一场 Metrics and Monitoring Meetup](https://www.meetup.com/NYC-Metrics-and-Monitoring/events/232062813/) 上。那天晚上的主讲是「Alerting at Soundcloud」，由 Tobias Schmidt 讲一个当时正在走红的新开源项目，叫 Prometheus。那晚坐在一间只有十来个人的屋子里，我完全没想到自己会亲眼见证 Grafana 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=meet-the-grafana-labs-team-jacqui-jeanis-account-executive-for-grafana-enterprise&plcmt=in-text) 的巨大成长。真是一段疯狂的旅程！
 
 **你的 Twitter 账号是？**
 

@@ -60,8 +60,7 @@ Jaeger 存储后端（Jaeger Storage Backend）：Jaeger 支持多种存储后�
 
 Jaeger Query 服务（Jaeger Query Service）：Jaeger Query 是一个对外暴露 API、从存储中检索 trace 的服务，并托管一个 Web UI 用于查询和分析 trace 数据。它让用户能够基于采集到的 trace 探索并洞察分布式系统的行为、性能与依赖关系。例如，可以通过对 `https://jaeger-query:16686/api/traces/{trace-id-hex-string}` 发起 GET 请求来取回一条 trace。
 
-{{< figure src="/images/posts/cncf/550-jaeger-with-opentelemtry-in-an-easy-way/01-trace-pipeline.svg"
-    caption="OpenTelemetry SDK 直连 Jaeger 的最短链路：SDK 用 OTLP 把 span 推给 Collector，Collector 校验并建索引后落库，Jaeger Query 再按 trace-id 从存储中取回。" >}}
+![OpenTelemetry SDK 直连 Jaeger 的最短链路：SDK 用 OTLP 把 span 推给 Collector，Collector 校验并建索引后落库，Jaeger Query 再按 trace-id 从存储中取回。](/images/posts/cncf/550-jaeger-with-opentelemtry-in-an-easy-way/01-trace-pipeline.svg)
 
 ### OTel Collector 如何代理采样请求，以及它的几种部署模式
 
@@ -97,8 +96,7 @@ Jaeger Collector 是 jaeger-collector 的多个实例，可以并行运行，让
 
 **导出（Exporting）**：除存储 trace 数据之外，Jaeger Collector 还可以把处理后的 trace 导出到外部系统或 exporter，以便与其他监控或可观测性平台集成。它以 ***jaeger.thrift*** 格式通过 UDP 上的二进制 thrift 协议直接接收客户端发来的 span（POST 到 `/api/traces`，该方式已废弃，由 OTel SDK 支持取代）；若设置 `--collector.otlp.enabled=true`，也能以 OpenTelemetry 的 ***OTLP*** 格式接收。这使得采集到的 trace 数据能够被 Jaeger 系统之外的各类工具和应用利用，例如 [jaeger-remote-storage](https://www.jaegertracing.io/docs/1.46/deployment/#remote-storage-component)。
 
-{{< figure src="/images/posts/cncf/550-jaeger-with-opentelemtry-in-an-easy-way/02-with-without-otel-collector.svg"
-    caption="两种接法的差别：直连时采样请求由 SDK 或 Jaeger Collector 处理；插入 OTel Collector 后，它作为代理转发采样请求，并可在数据入 Jaeger 之前做聚合、过滤与分流。" >}}
+![两种接法的差别：直连时采样请求由 SDK 或 Jaeger Collector 处理；插入 OTel Collector 后，它作为代理转发采样请求，并可在数据入 Jaeger 之前做聚合、过滤与分流。](/images/posts/cncf/550-jaeger-with-opentelemtry-in-an-easy-way/02-with-without-otel-collector.svg)
 
 ### 结论
 

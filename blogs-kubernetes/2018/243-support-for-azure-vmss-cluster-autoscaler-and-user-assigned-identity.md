@@ -161,8 +161,7 @@ ProviderID:                  azure:///subscriptions/<subscription id>/resourceGr
 
 cluster autoscaler 本身以 Pod 的形式运行在 Kubernetes 集群内。下图展示了相对于 k8s 集群的这套设置的总体结构：
 
-{{< figure src="/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/01-ca-arch.svg"
-    caption="cluster-autoscaler 以 Pod 形式运行在集群内，经 API server 观察节点与 Pending Pod，具体扩缩容动作交给 cloud provider 组件落到 Azure 资源上。" >}}
+![cluster-autoscaler 以 Pod 形式运行在集群内，经 API server 观察节点与 Pending Pod，具体扩缩容动作交给 cloud provider 组件落到 Azure 资源上。](/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/01-ca-arch.svg)
 
 由于 cluster autoscaler 是 k8s 集群内的一个 Pod，它可以使用 in-cluster 配置与 Kubernetes go client [[10]](https://github.com/kubernetes/client-go) 访问 API server。
 
@@ -180,8 +179,7 @@ CA 为管理集群状态而执行的各类操作会下沉到 cloud provider 组�
 
 下图是这个扫描循环的骨架：
 
-{{< figure src="/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/02-ca-loop.svg"
-    caption="CA 主循环每个扫描间隔跑一次：先看有没有 Pending Pod 决定扩容，再看哪些节点可以安全腾空决定缩容，动作最终由 cloud provider 落地。" >}}
+![CA 主循环每个扫描间隔跑一次：先看有没有 Pending Pod 决定扩容，再看哪些节点可以安全腾空决定缩容，动作最终由 cloud provider 落地。](/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/02-ca-loop.svg)
 
 ## 在 Azure 上部署 CA
 
@@ -292,8 +290,7 @@ config.UserAssignedIdentityID)
 
 这条认证链路如下：
 
-{{< figure src="/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/03-identity-chain.svg"
-    caption="集群组件不再持有长期凭据：azure.json 里只放 UserAssignedIdentityID，token 由 IMDS 或 VM extension 按需签发，再拿去访问 ARM。" >}}
+![集群组件不再持有长期凭据：azure.json 里只放 UserAssignedIdentityID，token 由 IMDS 或 VM extension 按需签发，再拿去访问 ARM。](/images/posts/kubernetes/243-support-for-azure-vmss-cluster-autoscaler-and-user-assigned-identity/03-identity-chain.svg)
 
 ## 用 user assigned identity 搭建集群
 

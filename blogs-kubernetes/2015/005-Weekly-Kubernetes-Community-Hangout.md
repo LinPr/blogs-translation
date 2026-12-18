@@ -139,8 +139,8 @@ Kubernetes 贡献社区每周都会通过 Google Hangouts 线上聚会。我们�
 
 图中最下方那条要求就是会议里强调的“不能引入跨集群故障模式”——联邦控制面必须是可选的加速层，而不是必经单点。
 
-- [←上一篇](/blog/2015/03/participate-in-kubernetes-user/)
-- [下一篇→](/blog/2015/04/faster-than-speeding-latte/)
+- [←上一篇](https://kubernetes.io/blog/2015/03/participate-in-kubernetes-user/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/faster-than-speeding-latte/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -31,7 +31,7 @@ Grafana Labs 开始构建这个模型时，是与一位 Grafana Cloud 用户合�
 
 ## Observability Journey Maturity Model 如何工作
 
-[现已公开](/maturity-model/?pg=blog&plcmt=body-txt)的 Observability Journey Maturity Model 通过三个视角评估可观测性成熟度：
+[现已公开](https://grafana.com/maturity-model/?pg=blog&plcmt=body-txt)的 Observability Journey Maturity Model 通过三个视角评估可观测性成熟度：
 
 1. **Access（获取）**：组织如何获取可观测性数据
 2. **Analyze（分析）**：组织如何分析这些数据
@@ -41,7 +41,7 @@ Grafana Labs 开始构建这个模型时，是与一位 Grafana Cloud 用户合�
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-举例来说，「Observability coverage」（可观测性覆盖度，属于 Access）帮助衡量你采集的可观测性信号的价值；而「Visualization」（可视化，属于 Analyze）帮助评估你能在多大程度上把来自多种数据源的数据可视化在一个集中位置。（关于模型中 9 个维度的更多细节，请看[这个页面](/maturity-model/?pg=blog&plcmt=body-txt)。）
+举例来说，「Observability coverage」（可观测性覆盖度，属于 Access）帮助衡量你采集的可观测性信号的价值；而「Visualization」（可视化，属于 Analyze）帮助评估你能在多大程度上把来自多种数据源的数据可视化在一个集中位置。（关于模型中 9 个维度的更多细节，请看[这个页面](https://grafana.com/maturity-model/?pg=blog&plcmt=body-txt)。）
 
 ## 可观测性成熟度模型的结果：洞察与改进
 
@@ -95,7 +95,7 @@ Grafana Labs 开始构建这个模型时，是与一位 Grafana Cloud 用户合�
 
 ## 了解你所在组织的可观测性成熟度
 
-[Observability Journey Maturity Model](/maturity-model/?pg=blog&plcmt=body-txt) 免费且对所有人开放。结果会立刻显示在站点上，也可以发到你的邮箱。
+[Observability Journey Maturity Model](https://grafana.com/maturity-model/?pg=blog&plcmt=body-txt) 免费且对所有人开放。结果会立刻显示在站点上，也可以发到你的邮箱。
 
 另外几个有用的小细节：
 
@@ -103,7 +103,7 @@ Grafana Labs 开始构建这个模型时，是与一位 Grafana Cloud 用户合�
 - 你可以申请与 Grafana Labs 团队成员交流，进一步了解你的成熟度模型结果并讨论最好的后续步骤。
 - Grafana Labs 可能会使用匿名化数据来评估并发布可观测性领域特定行业与总体趋势。
 
-想更多了解你所在组织的可观测性成熟度，[现在就做评估](/maturity-model/?pg=blog&plcmt=body-txt)！
+想更多了解你所在组织的可观测性成熟度，[现在就做评估](https://grafana.com/maturity-model/?pg=blog&plcmt=body-txt)！
 
 ---
 

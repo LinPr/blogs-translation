@@ -96,8 +96,7 @@ Memorial Sloan Kettering 在运营 [cBioPortal](https://www.cbioportal.org/)，�
 
 三个节拍用的是同一个引擎。其中两个是我们载入的，一个随二进制一起发货。
 
-{{< figure src="/images/posts/clickhouse/blog-0862-ten-years-of-open-source-a-stained-glass-view/01-flow.svg"
-    caption="三个来源汇入同一个 ClickHouse 引擎：git 历史与 GH Archive 由外部载入，system.contributors 随二进制发布，最终由同一套 SQL 输出三类社区视图。" >}}
+![三个来源汇入同一个 ClickHouse 引擎：git 历史与 GH Archive 由外部载入，system.contributors 随二进制发布，最终由同一套 SQL 输出三类社区视图。](/images/posts/clickhouse/blog-0862-ten-years-of-open-source-a-stained-glass-view/01-flow.svg)
 
 ### 随时间累积的去重贡献者
 

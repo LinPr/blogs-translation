@@ -43,13 +43,11 @@
 
 下图对比了两种交付模式的差别：
 
-{{< figure src="/images/posts/cncf/1356-what-is-platform-engineering/01-ticket-ops-vs-self-service.svg"
-    caption="工单模式下开发者的每一次资源需求都要穿过运维队列；平台工程把「环境、部署、配置」变成自助入口后面的自动化流程，运维从中转站变成平台的维护者。" >}}
+![工单模式下开发者的每一次资源需求都要穿过运维队列；平台工程把「环境、部署、配置」变成自助入口后面的自动化流程，运维从中转站变成平台的维护者。](/images/posts/cncf/1356-what-is-platform-engineering/01-ticket-ops-vs-self-service.svg)
 
 平台工程把能力堆叠成一个分层结构，开发者只接触最上面那一层：
 
-{{< figure src="/images/posts/cncf/1356-what-is-platform-engineering/02-platform-layers.svg"
-    caption="平台的分层：开发者自助入口 → 黄金路径与护栏 → 平台编排层 → 基础设施。每往下一层走，认知负载就被吸收掉一部分。" >}}
+![平台的分层：开发者自助入口 → 黄金路径与护栏 → 平台编排层 → 基础设施。每往下一层走，认知负载就被吸收掉一部分。](/images/posts/cncf/1356-what-is-platform-engineering/02-platform-layers.svg)
 
 ## 与其他传统模型的对比（工单运维 vs 自助服务）
 

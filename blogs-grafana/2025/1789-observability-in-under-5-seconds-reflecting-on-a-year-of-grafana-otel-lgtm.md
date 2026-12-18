@@ -55,7 +55,7 @@ Grafana 已预配置好这四个数据源，并在 3000 端口暴露 Web UI。�
 3. 启动你那个[会导出 OpenTelemetry 数据的应用](https://opentelemetry.io/docs/zero-code/)。示例应用可在[仓库](https://github.com/grafana/docker-otel-lgtm/tree/main/examples)里找到。
 4. 在浏览器打开 <http://localhost:3000/> 查看指标、日志、Trace 和 Profile。
 
-关于 `grafana/otel-lgtm` 的更多用法，可以读去年的[发布公告博客](/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm/?pg=observability-in-under-5-seconds-reflecting-on-a-year-of-grafana-otel-lgtm&plcmt=in-text)。
+关于 `grafana/otel-lgtm` 的更多用法，可以读去年的[发布公告博客](https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm/?pg=observability-in-under-5-seconds-reflecting-on-a-year-of-grafana-otel-lgtm&plcmt=in-text)。
 
 > `grafana/otel-lgtm` Docker 镜像用于开发、演示和测试。生产环境请参考 [Grafana Cloud Application Observability](https://grafana.com/products/cloud/application-observability/?pg=blog&plcmt=body-txt)。
 
@@ -92,7 +92,7 @@ Grafana 已预配置好这四个数据源，并在 3000 端口暴露 Web UI。�
 
 ## 新变化
 
-我们目前到了 0.11.5 版本，为 `grafana/otel-lgtm` 做了大量改进。以下是[2024 年 3 月首次发布](/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm/?pg=observability-in-under-5-seconds-reflecting-on-a-year-of-grafana-otel-lgtm&plcmt=in-text)以来的部分改动。
+我们目前到了 0.11.5 版本，为 `grafana/otel-lgtm` 做了大量改进。以下是[2024 年 3 月首次发布](https://grafana.com/blog/2024/03/13/an-opentelemetry-backend-in-a-docker-image-introducing-grafana/otel-lgtm/?pg=observability-in-under-5-seconds-reflecting-on-a-year-of-grafana-otel-lgtm&plcmt=in-text)以来的部分改动。
 
 ### 更快的启动时间
 
@@ -115,7 +115,7 @@ Profiling 是[最新的 OpenTelemetry 信号](https://opentelemetry.io/blog/2024
 3. 在 Grafana 中打开 [Profiles Drilldown](http://localhost:3000/a/grafana-pyroscope-app/explore)。
 4. 按 `process_executable_name = rolldice` 过滤，探索火焰图。
 
-> Profiles Drilldown 提供了直观的界面来探索 profile 数据，查看服务性能、优化流程、诊断问题。[在此了解更多](/docs/grafana/latest/explore/simplified-exploration/profiles/?pg=blog&plcmt=body-txt)。
+> Profiles Drilldown 提供了直观的界面来探索 profile 数据，查看服务性能、优化流程、诊断问题。[在此了解更多](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/profiles/?pg=blog&plcmt=body-txt)。
 
 在上面的示例火焰图中，可以看到 "rolldice" 完成需要 1.2 秒。其中 1.15 秒花在 "roll" 函数上，而后者又是由 Go 标准库的 "Since" 函数导致的。由于 "Since" 本应很快，值得检查这段代码——在这个例子里，它被刻意改慢用以演示。
 

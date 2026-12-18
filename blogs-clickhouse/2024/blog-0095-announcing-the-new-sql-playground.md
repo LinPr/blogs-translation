@@ -58,8 +58,7 @@ demo-ui 仍然是一个用 NextJS 和 React 构建的单页应用，所有请求
 
 后三项在这里尤其重要，因为它们让我们能把 demo 背后的 ClickHouse Cloud 实例暴露到公网，并安全地公开只读凭据。关于所用 ClickHouse 的确切配置，详见[这里](https://www.google.com/url?q=https://github.com/ClickHouse/sql.clickhouse.com/blob/main/setup.sql&sa=D&source=docs&ust=1730198543729593&usg=AOvVaw1O5DKnMhE6BCYGeCl_joSz)。
 
-{{< figure src="/images/posts/clickhouse/blog-0095-announcing-the-new-sql-playground/01-flow.svg"
-    caption="Playground 的请求链路：单页应用经 HTTP 接口直接查询 ClickHouse Cloud，靠只读用户、复杂度限制和配额三道闸门把公开访问控制住。" >}}
+![Playground 的请求链路：单页应用经 HTTP 接口直接查询 ClickHouse Cloud，靠只读用户、复杂度限制和配额三道闸门把公开访问控制住。](/images/posts/clickhouse/blog-0095-announcing-the-new-sql-playground/01-flow.svg)
 
 UI 还大量使用了我们的组件库 [click-ui](https://click-ui.vercel.app/?path=/docs/introduction--docs)。这个库提供了一套符合我们自己品牌、行为经过统一设计的 React 组件。它是我们 Cloud UI 的骨架，能大幅加速开发，避免花几小时「推像素」去调到刚好的外观。当你想快速做出一个 demo 时，这尤其有用！
 

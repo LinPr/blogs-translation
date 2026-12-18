@@ -38,14 +38,13 @@
 
 下图是一次「请求被转给正确 apiserver」的完整路径：
 
-{{< figure src="/images/posts/kubernetes/532-kubernetes-1-28-feature-mixed-version-proxy-alpha/01-reroute-path.svg"
-    caption="混合版本代理的转发路径：新版 apiserver 不认识请求的 GVR 时，查询 ServerStorageVersion 找到认识的同伴，加上表示已改道的请求头再转发；带该头的请求不会被二次转发，因此不会形成环路。" >}}
+![混合版本代理的转发路径：新版 apiserver 不认识请求的 GVR 时，查询 ServerStorageVersion 找到认识的同伴，加上表示已改道的请求头再转发；带该头的请求不会被二次转发，因此不会形成环路。](/images/posts/kubernetes/532-kubernetes-1-28-feature-mixed-version-proxy-alpha/01-reroute-path.svg)
 
 ## 如何启用这个特性？
 
 启用该特性需要以下步骤：
 
-- 下载[最新的 Kubernetes 项目](/releases/download/)（版本 `v1.28.0` 或更高）
+- 下载[最新的 Kubernetes 项目](https://kubernetes.io/releases/download/)（版本 `v1.28.0` 或更高）
 - 在 kube-apiserver 上用命令行旗标 `--feature-gates=UnknownVersionInteroperabilityProxy=true` 打开特性门控
 - 用 kube-apiserver 上的 `--peer-ca-file` 旗标传入 CA bundle，源 kube-apiserver 用它来认证目标 kube-apiserver 的服务证书。注意：这是该特性工作需要的一个必需旗标，该旗标没有默认值。
 - 传入本机 kube-apiserver 正确的 IP 与端口，供同伴在代理请求时连接本 apiserver。启动时给 kube-apiserver 加上 `--peer-advertise-ip` 和 `peer-advertise-port` 旗标。若未设置，则使用传给 `--advertise-address` 或 `--bind-address` 的值；如果这些也都没设置，则使用宿主机的默认网卡地址。
@@ -61,7 +60,7 @@
 
 ## 我怎样才能了解更多？
 
-- 阅读[混合版本代理文档](/docs/concepts/architecture/mixed-version-proxy/)
+- 阅读[混合版本代理文档](https://kubernetes.io/docs/concepts/architecture/mixed-version-proxy/)
 - 阅读 [KEP-4020: Unknown Version Interoperability Proxy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-api-machinery/4020-unknown-version-interoperability-proxy)
 
 ## 我如何参与？

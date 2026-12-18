@@ -260,8 +260,7 @@ Kubernetes 虽然是一个强大的容器编排平台，但它的复杂度与普
 
 下图把这两层的关系画出来：Pod 层给默认值，容器层覆盖，最终落到进程上的那一组权限才是真正生效的。
 
-{{< figure src="/images/posts/cncf/641-best-practices-for-securing-kubernetes-deployments/01-securitycontext-scope.svg"
-    caption="securityContext 的覆盖顺序：Pod 层提供默认值，容器层同名字段覆盖它，只有最终落到容器进程上的 UID/GID、挂载与 capability 才真正决定攻击面。" >}}
+![securityContext 的覆盖顺序：Pod 层提供默认值，容器层同名字段覆盖它，只有最终落到容器进程上的 UID/GID、挂载与 capability 才真正决定攻击面。](/images/posts/cncf/641-best-practices-for-securing-kubernetes-deployments/01-securitycontext-scope.svg)
 
 如果从 Deployment 的角度看，还有哪些重要配置或用例被我漏掉了，欢迎补充。
 

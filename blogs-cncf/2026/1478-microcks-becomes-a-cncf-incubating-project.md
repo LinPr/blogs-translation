@@ -31,8 +31,7 @@
 
 下图是这一「一份契约、两种用途」的流程：
 
-{{< figure src="/images/posts/cncf/1478-microcks-becomes-a-cncf-incubating-project/01-contract-flow.svg"
-    caption="Microcks 把契约文档解析成 MockDefinition 后存入 Core Server；同步协议由 Core Server 直接 mock，事件驱动协议交给 Async Minion，同一份资产同时驱动一致性测试。" >}}
+![Microcks 把契约文档解析成 MockDefinition 后存入 Core Server；同步协议由 Core Server 直接 mock，事件驱动协议交给 Async Minion，同一份资产同时驱动一致性测试。](/images/posts/cncf/1478-microcks-becomes-a-cncf-incubating-project/01-contract-flow.svg)
 
 ### Microcks 的关键里程碑与生态发展
 

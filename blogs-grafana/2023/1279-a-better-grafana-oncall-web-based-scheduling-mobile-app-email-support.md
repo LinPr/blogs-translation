@@ -23,7 +23,7 @@
 
 当然没有！但这并不意味着值班必须是一大团焦虑与疲惫。这是 Grafana Labs 非常在意的事，因为我们大多数工程师都参与值班。
 
-对希望减少值班恐惧的团队来说，一部分要靠文化与流程，另一部分则要靠给团队配上合适的工具——这就是 [Grafana OnCall](/products/cloud/oncall/?pg=blog&plcmt=body-txt) 的用武之地。
+对希望减少值班恐惧的团队来说，一部分要靠文化与流程，另一部分则要靠给团队配上合适的工具——这就是 [Grafana OnCall](https://grafana.com/products/cloud/oncall/?pg=blog&plcmt=body-txt) 的用武之地。
 
 过去一年，我们对 Grafana OnCall 做了几十项重大改动——包括 OSS 版与 Grafana Cloud 中的版本——以改进体验与功能。这篇博客是「这些升级」系列的第一篇，我们会聚焦今年加入的三个被要求最多的特性：原生移动应用、基于 Web 的排班编辑，以及邮件通知。
 
@@ -39,11 +39,11 @@
 
 我们最近发布了原生 iOS 与 Android 应用，它能覆盖设备的勿扰（do-not-disturb）模式，并有一大批通知设置可选，让手机上的值班管理更轻松、更直观。你现在可以直接在设备上确认（acknowledge）、解决（resolve）与管理你的告警呼叫（page）。
 
-无论你用的是 OSS 版还是 Grafana Cloud 托管版，移动应用都与 Grafana OnCall 完整集成。你还可以自定义通知策略，定义何时、以何种方式接收事故告警。更多内容见我们[关于该应用的深度博客](/blog/2023/06/12/on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app/?pg=blog&plcmt=body-txt)。
+无论你用的是 OSS 版还是 Grafana Cloud 托管版，移动应用都与 Grafana OnCall 完整集成。你还可以自定义通知策略，定义何时、以何种方式接收事故告警。更多内容见我们[关于该应用的深度博客](https://grafana.com/blog/2023/06/12/on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app/?pg=blog&plcmt=body-txt)。
 
 ## 邮件支持
 
-你现在可以用 Grafana OnCall 通过邮件投递通知与[消费告警](/docs/oncall/latest/integrations/inbound-email/?pg=a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support&plcmt=in-text)！Grafana OnCall 此前已支持通过 SMS、Slack、Teams 等方式做这些事，所以这次是在我们努力适配团队各种沟通方式时，又加了一层灵活性。当然，这对重度依赖邮件的组织尤其有用：用户可以把邮件纳入日常工作流，不必为了收发通知而在应用之间来回跳。
+你现在可以用 Grafana OnCall 通过邮件投递通知与[消费告警](https://grafana.com/docs/oncall/latest/integrations/inbound-email/?pg=a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support&plcmt=in-text)！Grafana OnCall 此前已支持通过 SMS、Slack、Teams 等方式做这些事，所以这次是在我们努力适配团队各种沟通方式时，又加了一层灵活性。当然，这对重度依赖邮件的组织尤其有用：用户可以把邮件纳入日常工作流，不必为了收发通知而在应用之间来回跳。
 
 只需导航到 **Integrations** 标签，点击 **+ New integration to receive alerts**，从可用集成列表里选择 **Inbound Email**，即可从邮件消费告警。
 
@@ -105,9 +105,9 @@
 
 再说一次，值班本身已经够紧张了。当你最需要工具的时候，它应该帮你灭火，而不是让火更大。而在风平浪静时，同一套工具应该尽可能不打扰人。这些 Grafana OnCall 更新能帮你更快识别与响应事故，同时给你灵活性，以最适合你和团队工作生活平衡的方式盯住系统。
 
-Grafana OnCall 也是我们在 Grafana Cloud 中更广泛的 [Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt) 产品的一部分，其中还包括 Grafana Incident。查看我们的[文档](/docs/grafana-cloud/alerting-and-irm/?pg=a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support&plcmt=in-text)了解更多，并观看这个[网络研讨会](/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)了解 OnCall 以及 Grafana Cloud 中 Grafana IRM 其余产品的情况。
+Grafana OnCall 也是我们在 Grafana Cloud 中更广泛的 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 产品的一部分，其中还包括 Grafana Incident。查看我们的[文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/?pg=a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support&plcmt=in-text)了解更多，并观看这个[网络研讨会](https://grafana.com/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)了解 OnCall 以及 Grafana Cloud 中 Grafana IRM 其余产品的情况。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是上手指标、日志、追踪与仪表盘最简单的方式。我们最近给慷慨的永久免费套餐加了新特性，包括三个用户可以访问所有 Enterprise 插件。而且每个使用场景都有对应的套餐。* *[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是上手指标、日志、追踪与仪表盘最简单的方式。我们最近给慷慨的永久免费套餐加了新特性，包括三个用户可以访问所有 Enterprise 插件。而且每个使用场景都有对应的套餐。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

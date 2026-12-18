@@ -42,7 +42,7 @@
 
 JSONBench 评估的是加载后 JSON 数据集的存储大小，以及 5 条典型分析查询的查询性能。
 
-下面是存储和查询十亿条 JSON 文档的[基准结果](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)预览。
+下面是存储和查询十亿条 JSON 文档的[基准结果](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)预览。
 
 * 相比 `MongoDB`，ClickHouse 的**存储效率高 40%**、**聚合快 2500 倍**。
 
@@ -64,7 +64,7 @@ JSONBench 评估的是加载后 JSON 数据集的存储大小，以及 5 条典�
 
 ![JSON-Benchmarks.005.png](https://clickhouse.com/uploads/JSON_Benchmarks_005_a59ea54096.png)
 
-本文余下部分会先描述测试用的 JSON 数据集，并简要概览每个候选系统的 JSON 能力（如果对这些技术细节不感兴趣，可以随时[跳过](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-setup)）。然后说明基准的搭建、查询与方法论。最后给出并分析[基准结果](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)。
+本文余下部分会先描述测试用的 JSON 数据集，并简要概览每个候选系统的 JSON 能力（如果对这些技术细节不感兴趣，可以随时[跳过](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-setup)）。然后说明基准的搭建、查询与方法论。最后给出并分析[基准结果](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)。
 
 ## JSON 数据集——十亿条 Bluesky 事件
 
@@ -78,7 +78,7 @@ JSONBench 评估的是加载后 JSON 数据集的存储大小，以及 5 条典�
 
 本节概览各参评系统的 JSON 能力、数据压缩手段和查询加速特性（如索引与缓存）。理解这些技术细节，有助于看清我们是如何配置每个系统、以保证基准公平准确的。
 
-> 如果你对这些细节不感兴趣，可以[跳过](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-setup)本节。
+> 如果你对这些细节不感兴趣，可以[跳过](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-setup)本节。
 
 ### ClickHouse
 
@@ -120,7 +120,7 @@ ClickHouse 支持[20 多种不同的 JSON 格式](https://clickhouse.com/docs/en
 
 #### 查询处理
 
-由于 ClickHouse 在[基准结果](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)中的出色表现，我们在这里简要解释它如何处理基于 JSON 数据的查询。
+由于 ClickHouse 在[基准结果](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-results)中的出色表现，我们在这里简要解释它如何处理基于 JSON 数据的查询。
 
 如前所述，ClickHouse 存储每个唯一 JSON 路径的值的方式与传统数据类型（如整数）类似，从而能对 JSON 数据做[高性能聚合](https://clickhouse.com/blog/clickhouse_vs_elasticsearch_mechanics_of_count_aggregations#high-performance-aggregations-in-clickhouse)。
 
@@ -130,7 +130,7 @@ ClickHouse 是为互联网规模的分析[设计](https://youtu.be/ZOZQCQEtrz8?s
 
 上图展示了 ClickHouse ① 如何处理一个引用两个 JSON 路径 `c.a` 和 `c.b` 的 `avg` 聚合查询。ClickHouse 只使用对应的数据列 `a.bin` 和 `b.bin`，在单台服务器的 `N` 个 CPU 核上并行处理 `N` 个不重叠的数据区间。这些数据区间与分组键无关，并被[动态均衡](https://www.vldb.org/pvldb/vol17/p3731-schulze.pdf)以优化负载分配。这种并行化之所以可行，是因为使用了[部分聚合状态](https://clickhouse.com/blog/clickhouse_vs_elasticsearch_mechanics_of_count_aggregations#-multi-core-parallelization)。
 
-在针对 ClickHouse 的基准中，我们还[跟踪](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/physical_query_plans.sh)了[物理执行计划](https://youtu.be/hP6G2Nlz_cA)，以此窥探这种并行化方式。例如在[这里](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/_physical_query_plans/_m6i.8xlarge_bluesky_1000m_zstd.physical_query_plans#L15)，你可以看到 ClickHouse 如何在 32 核的[测试机](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#hardware-and-operating-system)上用 32 条并行执行通道处理[基准查询 ①](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/queries_formatted.sql#L2)的全数据集聚合。
+在针对 ClickHouse 的基准中，我们还[跟踪](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/physical_query_plans.sh)了[物理执行计划](https://youtu.be/hP6G2Nlz_cA)，以此窥探这种并行化方式。例如在[这里](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/_physical_query_plans/_m6i.8xlarge_bluesky_1000m_zstd.physical_query_plans#L15)，你可以看到 ClickHouse 如何在 32 核的[测试机](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#hardware-and-operating-system)上用 32 条并行执行通道处理[基准查询 ①](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/queries_formatted.sql#L2)的全数据集聚合。
 
 #### 多节点并行化
 
@@ -164,11 +164,11 @@ MongoDB 允许用户在 JSON 路径上建二级[索引](https://www.mongodb.com/
 
 ![JSON-Benchmarks.012.png](https://clickhouse.com/uploads/JSON_Benchmarks_012_ac6786dc13.png)
 
-> 我们在 MongoDB 上的全部 5 条基准查询都是覆盖查询。原因是我们为所有集合[创建](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/ddl_zstd.js#L6)的[默认复合索引](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#some-json-paths-can-be-used-for-indexes-and-data-sorting)包含了查询所需的每一个字段。为了遵循[最佳实践](https://www.mongodb.com/docs/manual/core/query-optimization/#performance)，我们还显式[开启](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#no-tuning)了覆盖索引扫描。
+> 我们在 MongoDB 上的全部 5 条基准查询都是覆盖查询。原因是我们为所有集合[创建](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/ddl_zstd.js#L6)的[默认复合索引](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#some-json-paths-can-be-used-for-indexes-and-data-sorting)包含了查询所需的每一个字段。为了遵循[最佳实践](https://www.mongodb.com/docs/manual/core/query-optimization/#performance)，我们还显式[开启](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#no-tuning)了覆盖索引扫描。
 
 你可以通过查看[查询执行计划](https://github.com/ClickHouse/JSONBench/tree/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/_index_usage)来确认这一点。例如，针对十亿文档集合的查询[显示](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/_index_usage/_m6i.8xlarge_bluesky_1000m_zstd.index_usage)只有 `IXSCAN` 阶段，没有 `COLLSCAN` 或 `FETCH` [阶段](https://www.mongodb.com/docs/manual/reference/explain-results/#explain-output-structure)。相比之下，[更早的计划](https://github.com/ClickHouse/JSONBench/tree/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results_without_covered_index_scans/_index_usage)——在开启覆盖索引扫描之前——[包含](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results_without_covered_index_scans/_index_usage/_m6i.8xlarge_bluesky_1000m_zstd.index_usage) `COLLSCAN` 或 `FETCH`，说明当时文档确实是从磁盘加载的。
 
-这种方法依赖索引能放进内存。在我们那台有 128 GB 内存的[测试机](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#hardware-and-operating-system)上，最大数据集对应的 [27 GB 索引](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/m6i.8xlarge_bluesky_1000m_zstd.json#L20)轻松装得下。不过在[分片部署](https://www.mongodb.com/docs/manual/sharding/)中，覆盖索引扫描要求索引[包含](https://www.mongodb.com/docs/manual/core/query-optimization/#restrictions-on-sharded-collection)分片键。
+这种方法依赖索引能放进内存。在我们那台有 128 GB 内存的[测试机](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#hardware-and-operating-system)上，最大数据集对应的 [27 GB 索引](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/m6i.8xlarge_bluesky_1000m_zstd.json#L20)轻松装得下。不过在[分片部署](https://www.mongodb.com/docs/manual/sharding/)中，覆盖索引扫描要求索引[包含](https://www.mongodb.com/docs/manual/core/query-optimization/#restrictions-on-sharded-collection)分片键。
 
 #### 数据压缩
 
@@ -184,7 +184,7 @@ MongoDB 同时依赖 [WiredTiger 内部缓存](https://www.mongodb.com/docs/manu
 
 #### 局限
 
-我们 [Bluesky 测试数据](/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)里的 `time_us` JSON 路径存放微秒精度的时间戳。MongoDB 目前只支持[毫秒](https://www.mongodb.com/docs/manual/reference/method/Date/#behavior)精度，而 ClickHouse 能处理[纳秒](https://clickhouse.com/docs/en/sql-reference/data-types/datetime64)。
+我们 [Bluesky 测试数据](https://clickhouse.com/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)里的 `time_us` JSON 路径存放微秒精度的时间戳。MongoDB 目前只支持[毫秒](https://www.mongodb.com/docs/manual/reference/method/Date/#behavior)精度，而 ClickHouse 能处理[纳秒](https://clickhouse.com/docs/en/sql-reference/data-types/datetime64)。
 
 另外，MongoDB 的聚合框架没有内置 `COUNT DISTINCT` 算子。作为变通，我们在基准[查询 ②](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/queries_formatted.js#L31)里用了效率较低的 [$addToSet](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addToSet/)。
 
@@ -214,7 +214,7 @@ Elasticsearch [接收](https://www.elastic.co/guide/en/elasticsearch/reference/c
 
 在 Elasticsearch 企业版中，[synthetic _source](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-source-field.html#synthetic-source) 特性允许按需从其他 Lucene 数据结构重建 `_source`。
 
-我们的[基准查询](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)使用 `doc_values` 而不需要 `_source`，因为它们返回的是聚合值而不是原始文档。因此我们通过禁用 `_source` 来模拟 `synthetic _source` 带来的存储节省。作为对比，我们也在 `_source` 开启、各种压缩级别下做了测试。
+我们的[基准查询](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)使用 `doc_values` 而不需要 `_source`，因为它们返回的是聚合值而不是原始文档。因此我们通过禁用 `_source` 来模拟 `synthetic _source` 带来的存储节省。作为对比，我们也在 `_source` 开启、各种压缩级别下做了测试。
 
 #### 为公平的存储对比配置 Elasticsearch
 
@@ -252,13 +252,13 @@ Elasticsearch [使用](https://www.elastic.co/blog/elasticsearch-caching-deep-di
 
 大规模数据分析与可观测性场景中[常见](https://clickhouse.com/blog/clickhouse_vs_elasticsearch_mechanics_of_count_aggregations#count-aggregations-in-clickhouse-and-elasticsearch)的查询负载，几乎总是对数十亿行表做 `count(*)` 和 `count_distinct(...)` 聚合。
 
-为了反映真实场景，我们的[基准查询](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)大多包含 `count(*)` 聚合，其中`查询 ②` 还包含一个 `count_distinct(...)` 聚合。
+为了反映真实场景，我们的[基准查询](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)大多包含 `count(*)` 聚合，其中`查询 ②` 还包含一个 `count_distinct(...)` 聚合。
 
 在 Elasticsearch 里，当数据跨多个[分片](https://github.com/ClickHouse/examples/tree/main/blog-examples/clickhouse-vs-elasticsearch/on-disk-format-and-insert-processing#elasticsearch)时，`count(*)` 聚合是[近似](https://clickhouse.com/blog/clickhouse_vs_elasticsearch_mechanics_of_count_aggregations#elasticsearch)的。类似地，ES|QL 的 [COUNT_DISTINCT](https://www.elastic.co/guide/en/elasticsearch/reference/current/esql-functions-operators.html#esql-count_distinct) 聚合函数也是近似的，依赖 [HyperLogLog++](https://static.googleusercontent.com/media/research.google.com/fr//pubs/archive/40671.pdf) 算法。
 
 相比之下，ClickHouse 对 `count(*)` 聚合给出完全精确的结果。此外，ClickHouse 的 `count_distinct(...)` 函数同时提供[近似](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference/uniq#agg_function-uniq)和[精确](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference/uniqexact)两种版本。对`查询 ②`，我们选了精确版以保证准确性。
 
-我们 [Bluesky 测试数据集](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)里的 `time_us` JSON 路径存放微秒精度的时间戳。虽然 Elasticsearch 支持用 [date_nanos](https://www.elastic.co/guide/en/elasticsearch/reference/current/date_nanos.html) 类型存这类时间戳，但它的 ES|QL [日期与时间函数](https://www.elastic.co/guide/en/elasticsearch/reference/current/esql-functions-operators.html)只支持[毫秒](https://www.elastic.co/guide/en/elasticsearch/reference/current/date.html)精度的 `date` 类型。作为变通，我们在 Elasticsearch 里把 `time_us` [存成](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/filebeat.yml#L88)精度降级的 `date` 类型。
+我们 [Bluesky 测试数据集](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)里的 `time_us` JSON 路径存放微秒精度的时间戳。虽然 Elasticsearch 支持用 [date_nanos](https://www.elastic.co/guide/en/elasticsearch/reference/current/date_nanos.html) 类型存这类时间戳，但它的 ES|QL [日期与时间函数](https://www.elastic.co/guide/en/elasticsearch/reference/current/esql-functions-operators.html)只支持[毫秒](https://www.elastic.co/guide/en/elasticsearch/reference/current/date.html)精度的 `date` 类型。作为变通，我们在 Elasticsearch 里把 `time_us` [存成](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/filebeat.yml#L88)精度降级的 `date` 类型。
 
 ClickHouse 的[日期与时间函数](https://clickhouse.com/docs/en/sql-reference/functions/date-time-functions)能处理纳秒精度的时间戳。
 
@@ -300,7 +300,7 @@ DuckDB 依赖操作系统页缓存，以及它自己的[缓冲区管理器](http
 
 PostgreSQL 通过 JSON 和 JSONB 数据类型原生支持 JSON 数据。
 
-[JSON 类型](https://www.postgresql.org/docs/current/datatype-json.html)在 PostgreSQL 9.2（2012 年）引入，它把 JSON 文档存成文本，处理函数每次执行都要重新解析文档——[类似](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#duckdb)于 DuckDB 现在的 JSON 逻辑类型。
+[JSON 类型](https://www.postgresql.org/docs/current/datatype-json.html)在 PostgreSQL 9.2（2012 年）引入，它把 JSON 文档存成文本，处理函数每次执行都要重新解析文档——[类似](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#duckdb)于 DuckDB 现在的 JSON 逻辑类型。
 
 2014 年，PostgreSQL 9.4 引入了 [JSONB 类型](https://www.postgresql.org/docs/current/datatype-json.html)，它使用类似 MongoDB BSON 的分解式二进制格式。由于性能和功能都更好，JSONB 现在是 PostgreSQL 中处理 JSON 数据的[推荐](https://www.postgresql.org/docs/current/datatype-json.html)选项。
 
@@ -314,7 +314,7 @@ PostgreSQL [是](https://www.postgresql.org/docs/8.1/storage.html)一个[行式]
 
 #### 仅索引扫描
 
-PostgreSQL 支持用 B-tree 索引做[仅索引扫描](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)，[类似](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans) MongoDB，适用于只引用索引中已存 JSON 路径的查询。但这个优化不是自动生效的，它[取决于](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)表数据是否稳定、行是否在表的 `visibility map` 中被标记为可见。这允许直接从索引读取数据，而不必回主表做额外检查。
+PostgreSQL 支持用 B-tree 索引做[仅索引扫描](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)，[类似](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans) MongoDB，适用于只引用索引中已存 JSON 路径的查询。但这个优化不是自动生效的，它[取决于](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)表数据是否稳定、行是否在表的 `visibility map` 中被标记为可见。这允许直接从索引读取数据，而不必回主表做额外检查。
 
 想确认 PostgreSQL 的查询规划器是否对特定基准查询用了仅索引扫描，可以查看我们为 PostgreSQL 跟踪的[查询执行计划](https://github.com/ClickHouse/JSONBench/tree/c7afa7078aed72c55ff4441a2da635424fde7724/postgresql/results/_index_usage)。
 
@@ -382,9 +382,9 @@ PostgreSQL 用内部缓存加速数据访问，包括缓存[查询执行计划](
 
 ## 基准查询
 
-对每个基准候选，我们测试 5 条典型分析查询在[8 个配置好的数据集](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)上顺序执行的[冷热性能](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#cold-and-hot-query-runtimes)。
+对每个基准候选，我们测试 5 条典型分析查询在[8 个配置好的数据集](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events)上顺序执行的[冷热性能](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#cold-and-hot-query-runtimes)。
 
-我们为 ClickHouse、DuckDB 和 PostgreSQL 用 SQL 编写了这些查询，为 MongoDB 用了等价的[聚合管道](https://www.mongodb.com/docs/manual/aggregation/#std-label-aggregation-pipeline-intro)查询，为 Elasticsearch 用了等价的 [ES|QL](https://www.elastic.co/guide/en/elasticsearch/reference/current/esql.html) 查询。作为这些查询确实等价的证据，我们还附上了在 100 万条 JSON 文档数据集上运行这些查询的结果链接（因为 100 万条 JSON 文档的[数据质量](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#approximate-dataset-counts-are-allowed)在[所有系统上都是 100%](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwIiwibWV0cmljIjoicXVhbGl0eSIsInF1ZXJpZXMiOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWVdfQ==)）。
+我们为 ClickHouse、DuckDB 和 PostgreSQL 用 SQL 编写了这些查询，为 MongoDB 用了等价的[聚合管道](https://www.mongodb.com/docs/manual/aggregation/#std-label-aggregation-pipeline-intro)查询，为 Elasticsearch 用了等价的 [ES|QL](https://www.elastic.co/guide/en/elasticsearch/reference/current/esql.html) 查询。作为这些查询确实等价的证据，我们还附上了在 100 万条 JSON 文档数据集上运行这些查询的结果链接（因为 100 万条 JSON 文档的[数据质量](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#approximate-dataset-counts-are-allowed)在[所有系统上都是 100%](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwIiwibWV0cmljIjoicXVhbGl0eSIsInF1ZXJpZXMiOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWVdfQ==)）。
 
 #### 查询 ① - Bluesky 事件类型 Top 榜
 
@@ -442,9 +442,9 @@ MongoDB 是个例外：我们最初跑[查询 ②](https://github.com/ClickHouse
 MongoServerError[ExceededMemoryLimit]: PlanExecutor error during aggregation :: caused by :: Used too much memory for a single array. Memory limit: 104857600. Current set has 2279516 elements and is 104857601 bytes.
 ```
 
-问题出在 [$addToSet](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addToSet/) 算子——它被用作 MongoDB 缺失 `COUNT DISTINCT` 算子的[变通](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#limitations)。默认情况下，该算子对内存集合（以数组实现）的大小有 100 MB 限制，查询执行时超了。为此我们[调大](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/run_queries.sh#L24)了 `internalQueryMaxAddToSetBytes` 的值。
+问题出在 [$addToSet](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addToSet/) 算子——它被用作 MongoDB 缺失 `COUNT DISTINCT` 算子的[变通](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#limitations)。默认情况下，该算子对内存集合（以数组实现）的大小有 100 MB 限制，查询执行时超了。为此我们[调大](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/run_queries.sh#L24)了 `internalQueryMaxAddToSetBytes` 的值。
 
-另外，为了遵循[最佳实践](https://www.mongodb.com/docs/manual/core/query-optimization/#performance)——类似 [ClickBench 里的 MongoDB 配置](https://github.com/ClickHouse/ClickBench/blob/96994da9b0cd61b04e543224dd89c9de32486415/mongodb/benchmark.sh#L14)——我们[开启](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/run_queries.sh#L36)了 [internalQueryPlannerGenerateCoveredWholeIndexScans](https://github.com/mongodb/mongo/blob/8a2f52590d92482624723086b88151c93ee56f1c/src/mongo/db/query/query_knobs.idl#L285) 设置。这允许查询规划器生成[覆盖索引扫描](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans)，确保 MongoDB 里全部五条基准查询都是覆盖查询。相应地，报告的查询运行时长属于下界，因为不开这个优化会明显更慢。
+另外，为了遵循[最佳实践](https://www.mongodb.com/docs/manual/core/query-optimization/#performance)——类似 [ClickBench 里的 MongoDB 配置](https://github.com/ClickHouse/ClickBench/blob/96994da9b0cd61b04e543224dd89c9de32486415/mongodb/benchmark.sh#L14)——我们[开启](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/run_queries.sh#L36)了 [internalQueryPlannerGenerateCoveredWholeIndexScans](https://github.com/mongodb/mongo/blob/8a2f52590d92482624723086b88151c93ee56f1c/src/mongo/db/query/query_knobs.idl#L285) 设置。这允许查询规划器生成[覆盖索引扫描](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans)，确保 MongoDB 里全部五条基准查询都是覆盖查询。相应地，报告的查询运行时长属于下界，因为不开这个优化会明显更慢。
 
 ### 不使用查询结果缓存
 
@@ -480,9 +480,9 @@ CREATE TABLE bluesky (
 
 \*虽然我们聚焦于测试各系统的 JSON 数据类型，但要注意 MongoDB 和 Elasticsearch 不是关系数据库，它们处理 JSON 数据的方式不同。
 
-[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L2) **Elasticsearch** 中，所有 JSON 路径的叶子值会被自动存进[多种数据结构](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)以加速查询。
+[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L2) **Elasticsearch** 中，所有 JSON 路径的叶子值会被自动存进[多种数据结构](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)以加速查询。
 
-[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/ddl_zstd.js#L1) **MongoDB** 中，所有文档都原生[存](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-1)为 BSON 文档，针对其文档型架构做过优化。
+[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/ddl_zstd.js#L1) **MongoDB** 中，所有文档都原生[存](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-1)为 BSON 文档，针对其文档型架构做过优化。
 
 **在链接的 ClickHouse DDL 文件里，特定 JSON 路径被定义为主键列，必要类型提示写在 JSON 类型子句中。这与 DuckDB 和 PostgreSQL 不同——它们用二级索引达到类似目的，索引定义在 `CREATE TABLE` 语句之外。见下一节。
 
@@ -506,7 +506,7 @@ CREATE TABLE bluesky (
 (kind, commit.operation, commit.collection, did, time_us)
 ```
 
-[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/ddl_zstd.sql#L10) **ClickHouse** 中，我们用对应的主键 / 排序键来[创建](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-sorting-and-compression)索引：
+[在](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/ddl_zstd.sql#L10) **ClickHouse** 中，我们用对应的主键 / 排序键来[创建](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-sorting-and-compression)索引：
 
 ```sql
 ORDER BY (
@@ -541,19 +541,19 @@ ON bluesky (
 );
 ```
 
-对 **DuckDB**，我们的基准查询不会从[可用的索引类型](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-2)中受益，而且 DuckDB 不提供自动数据排序。
+对 **DuckDB**，我们的基准查询不会从[可用的索引类型](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-2)中受益，而且 DuckDB 不提供自动数据排序。
 
-**Elasticsearch** 没有二级索引，但会自动把所有 JSON 路径叶子值存进[各种数据结构](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)以优化查询性能。不过我们[用](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L28)列出的这些 JSON 路径做[索引排序](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html)——正如[前面解释过的](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-sorting-1)，这能大幅提升 `stored fields` 和 `doc_values` 磁盘存储的压缩率。
+**Elasticsearch** 没有二级索引，但会自动把所有 JSON 路径叶子值存进[各种数据结构](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)以优化查询性能。不过我们[用](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L28)列出的这些 JSON 路径做[索引排序](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-index-sorting.html)——正如[前面解释过的](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-sorting-1)，这能大幅提升 `stored fields` 和 `doc_values` 磁盘存储的压缩率。
 
 #### 为 MongoDB 和 PostgreSQL 开启仅索引扫描
 
-我们大多数[基准查询](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)都按 `kind`、`commit.operation` 和 `commit.collection` 过滤（三条路径在同一查询内），依赖它们被包含在同一个复合索引里。
+我们大多数[基准查询](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#benchmark-queries)都按 `kind`、`commit.operation` 和 `commit.collection` 过滤（三条路径在同一查询内），依赖它们被包含在同一个复合索引里。
 
-虽然 `did` 和 `time_us` 没有在任何查询里用作过滤条件，我们还是把它们放进索引，以支持 [MongoDB](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans) 和 [PostgreSQL](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#index-only-scans) 的仅索引扫描，因为它们的查询规划器依赖这些字段被索引。此外我们也在 ClickHouse 的索引里放了 `did` 和 `time_us`，以便更好地展示数据与索引之间磁盘大小的差异。
+虽然 `did` 和 `time_us` 没有在任何查询里用作过滤条件，我们还是把它们放进索引，以支持 [MongoDB](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans) 和 [PostgreSQL](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#index-only-scans) 的仅索引扫描，因为它们的查询规划器依赖这些字段被索引。此外我们也在 ClickHouse 的索引里放了 `did` 和 `time_us`，以便更好地展示数据与索引之间磁盘大小的差异。
 
 #### 我们跟踪查询执行计划以验证索引使用
 
-如[前面](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)所述，我们根据各系统的自省能力分析查询执行计划，以确保基准查询在所有候选上都有效用到了指定的索引。
+如[前面](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)所述，我们根据各系统的自省能力分析查询执行计划，以确保基准查询在所有候选上都有效用到了指定的索引。
 
 ### 允许近似的数据集条数
 
@@ -595,7 +595,7 @@ ON bluesky (
 > * 1 亿条 JSON 文档：[存储大小](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAiLCJtZXRyaWMiOiJzaXplIiwicXVlcmllcyI6W3RydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZV19)、[冷跑时长](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAiLCJtZXRyaWMiOiJjb2xkIiwicXVlcmllcyI6W3RydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZV19)、[热跑时长](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAiLCJtZXRyaWMiOiJob3QiLCJxdWVyaWVzIjpbdHJ1ZSx0cnVlLHRydWUsdHJ1ZSx0cnVlXX0=)
 > * 10 亿条 JSON 文档：[存储大小](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAwIiwibWV0cmljIjoic2l6ZSIsInF1ZXJpZXMiOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWVdfQ==)、[冷跑时长](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAwIiwibWV0cmljIjoiY29sZCIsInF1ZXJpZXMiOlt0cnVlLHRydWUsdHJ1ZSx0cnVlLHRydWVdfQ==)、[热跑时长](https://jsonbench.com/#eyJzeXN0ZW0iOnsiQ2xpY2tIb3VzZSAobHo0KSI6dHJ1ZSwiQ2xpY2tIb3VzZSAoenN0ZCkiOnRydWUsIkR1Y2tEQiI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBiZXN0IGNvbXByZXNzaW9uKSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAobm8gc291cmNlLCBkZWZhdWx0KSI6dHJ1ZSwiRWxhc3RpY3NlYXJjaCAoYmVzdCBjb21wcmVzc2lvbikiOnRydWUsIkVsYXN0aWNzZWFyY2ggKGRlZmF1bHQpIjp0cnVlLCJFbGFzdGljc2VhcmNoIjp0cnVlLCJNb25nb0RCIChzbmFwcHksIGNvdmVyZWQgaW5kZXgpIjp0cnVlLCJNb25nb0RCICh6c3RkLCBjb3ZlcmVkIGluZGV4KSI6dHJ1ZSwiTW9uZ29EQiAoc25hcHB5KSI6dHJ1ZSwiTW9uZ29EQiAoenN0ZCkiOnRydWUsIlBvc3RncmVTUUwgKGx6NCkiOnRydWUsIlBvc3RncmVTUUwgKHBnbHopIjp0cnVlfSwic2NhbGUiOiIxMDAwMDAwMDAwIiwibWV0cmljIjoiaG90IiwicXVlcmllcyI6W3RydWUsdHJ1ZSx0cnVlLHRydWUsdHJ1ZV19)
 
-下面给出 `10 亿条 JSON 文档`数据集在各系统以`最佳可用压缩`写入后的[总](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)存储大小与分析查询性能。
+下面给出 `10 亿条 JSON 文档`数据集在各系统以`最佳可用压缩`写入后的[总](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)存储大小与分析查询性能。
 
 ### 最佳压缩下的存储大小
 
@@ -603,39 +603,39 @@ ON bluesky (
 
 我们从左到右依次分析上图七根柱子所代表的存储大小。
 
-[Bluesky](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events) 的 **JSON 文件**未压缩时占用磁盘 [482 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/_files_json/results/_files_bluesky_json_1000m.json#L13)，用 `zstd` 压缩后降到 [124 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/_files_zstd/results/_files_bluesky_zstd_1000m.json#L13)。
+[Bluesky](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-json-dataset---a-billion-bluesky-events) 的 **JSON 文件**未压缩时占用磁盘 [482 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/_files_json/results/_files_bluesky_json_1000m.json#L13)，用 `zstd` 压缩后降到 [124 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/_files_zstd/results/_files_bluesky_zstd_1000m.json#L13)。
 
 把这些文件以 [配置](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/ddl_zstd.sql#L8)了 `zstd` 压缩的方式写进 **ClickHouse**，总磁盘大小为 [99 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L15)。
 
-> 值得注意的是，ClickHouse 存下来的数据比用同样算法压缩的源文件还小。正如[上文](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage)解释的，ClickHouse 的存储优化来自：把每个唯一 JSON 路径的值存成原生列，并对每列单独压缩。此外，使用主键时相似数据会在列内按排序聚在一起，进一步提升压缩率。
+> 值得注意的是，ClickHouse 存下来的数据比用同样算法压缩的源文件还小。正如[上文](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage)解释的，ClickHouse 的存储优化来自：把每个唯一 JSON 路径的值存成原生列，并对每列单独压缩。此外，使用主键时相似数据会在列内按排序聚在一起，进一步提升压缩率。
 
 **MongoDB** [启用](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/ddl_zstd.js#L3) `zstd` 压缩后，存 JSON 数据需要 [158 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/m6i.8xlarge_bluesky_1000m_zstd.json#L16) 磁盘空间，比 ClickHouse 多 40%。
 
-**Elasticsearch** 已针对我们的基准场景[尽可能公平地配置](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#configuring-elasticsearch-for-fair-storage-comparison)。在不用 `_source`、[配置](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L12) `zstd` 压缩的情况下，Elasticsearch 需要 [220 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_no_source_1000m_best_compression.json#L16) 磁盘空间，是 ClickHouse 需要量的两倍多。
+**Elasticsearch** 已针对我们的基准场景[尽可能公平地配置](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#configuring-elasticsearch-for-fair-storage-comparison)。在不用 `_source`、[配置](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/config/index_template_no_source_best_compression.json#L12) `zstd` 压缩的情况下，Elasticsearch 需要 [220 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_no_source_1000m_best_compression.json#L16) 磁盘空间，是 ClickHouse 需要量的两倍多。
 
-正如[前文](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)解释的，配置的压缩算法只作用于 `_source` 这类 `stored fields`。因此 `_source` 一关，压缩就失效了。对比同一套 Elasticsearch 配置在 `lz4` 压缩下的[数据大小](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_no_source_1000m_default_compression.json#L16)即可验证。
+正如[前文](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#json-storage-and-data-compression)解释的，配置的压缩算法只作用于 `_source` 这类 `stored fields`。因此 `_source` 一关，压缩就失效了。对比同一套 Elasticsearch 配置在 `lz4` 压缩下的[数据大小](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_no_source_1000m_default_compression.json#L16)即可验证。
 
-如果 `_source` 是[必需的](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-role-of-_source)（例如 OSS 版本里没有企业版的 `synthetic _source`），我们也测了按上述配置、但开启 `_source` 时所需的磁盘空间：[360 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_source_1000m_best_compression.json#L16)，是 ClickHouse 的三倍多。开启 `_source` 时用默认的 `lz4` 压缩，磁盘占用更高，达 [455 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_source_1000m_default_compression.json#L16)。
+如果 `_source` 是[必需的](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#the-role-of-_source)（例如 OSS 版本里没有企业版的 `synthetic _source`），我们也测了按上述配置、但开启 `_source` 时所需的磁盘空间：[360 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_source_1000m_best_compression.json#L16)，是 ClickHouse 的三倍多。开启 `_source` 时用默认的 `lz4` 压缩，磁盘占用更高，达 [455 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/elasticsearch/results/m6i.8xlarge_bluesky_source_1000m_default_compression.json#L16)。
 
-**DuckDB** [没有](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-compression-1)压缩算法选项，但会自动应用轻量级压缩算法。写入的 JSON 文档占用 [472 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/duckdb/results/m6i.8xlarge_bluesky_1000m.json#L16) 磁盘空间，几乎是 ClickHouse 的五倍。
+**DuckDB** [没有](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-compression-1)压缩算法选项，但会自动应用轻量级压缩算法。写入的 JSON 文档占用 [472 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/duckdb/results/m6i.8xlarge_bluesky_1000m.json#L16) 磁盘空间，几乎是 ClickHouse 的五倍。
 
-**PostgreSQL** [只在](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-compression-2)"过大"的元组上、且按元组做压缩。如果像我们的数据集这样几乎所有元组都低于阈值，压缩就是无效的。用最佳可用的 `lz4` 压缩，存储写入的 JSON 数据需要 [622 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/postgresql/results/m6i.8xlarge_bluesky_1000m_lz4.json#L16)，与默认 `pglz` 选项[所需](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/postgresql/results/m6i.8xlarge_bluesky_1000m_pglz.json#L16)的空间几乎相同，是 ClickHouse 的 6 倍多。
+**PostgreSQL** [只在](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#data-compression-2)"过大"的元组上、且按元组做压缩。如果像我们的数据集这样几乎所有元组都低于阈值，压缩就是无效的。用最佳可用的 `lz4` 压缩，存储写入的 JSON 数据需要 [622 GB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/postgresql/results/m6i.8xlarge_bluesky_1000m_lz4.json#L16)，与默认 `pglz` 选项[所需](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/postgresql/results/m6i.8xlarge_bluesky_1000m_pglz.json#L16)的空间几乎相同，是 ClickHouse 的 6 倍多。
 
-{{< figure src="/images/posts/clickhouse/blog-0601-json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql/01-flow.svg" caption="同一份十亿文档的 JSON：左边 ClickHouse 把每条路径拆成独立列分别压缩与排序，右边文档型/行式系统以整条文档为单位存放，存储与聚合差距主要由此产生。" >}}
+![同一份十亿文档的 JSON：左边 ClickHouse 把每条路径拆成独立列分别压缩与排序，右边文档型/行式系统以整条文档为单位存放，存储与聚合差距主要由此产生。](/images/posts/clickhouse/blog-0601-json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql/01-flow.svg)
 
 接下来，我们给出各系统在这批写入的 JSON 数据上运行基准查询的时长。
 
 ### 查询 ① 的聚合性能
 
-这张图展示了在**十亿条 JSON 文档**数据集上运行基准[查询 ①](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-bluesky-event-types)的[冷热运行时长](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#cold-and-hot-query-runtimes)，数据在各系统中以最佳可用压缩存储。查询 ① 对全数据集做 `count` 聚合，算出最受欢迎的 Bluesky 事件类型。
+这张图展示了在**十亿条 JSON 文档**数据集上运行基准[查询 ①](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-bluesky-event-types)的[冷热运行时长](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#cold-and-hot-query-runtimes)，数据在各系统中以最佳可用压缩存储。查询 ① 对全数据集做 `count` 聚合，算出最受欢迎的 Bluesky 事件类型。
 
 ![JSON-Benchmarks.018.png](https://clickhouse.com/uploads/JSON_Benchmarks_018_4572dccd94.png)
 
 我们从左到右依次分析图中 5 个区段所代表的运行时长。
 
-**ClickHouse** 跑查询 ① 冷跑 [405 毫秒](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)、热跑 [394 毫秒](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)。这相当于每秒处理 24.7 亿和 25.4 亿条 JSON 文档。对 ClickHouse，我们还能[跟踪](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)每次查询运行的峰值内存使用，冷跑和热跑都[不到 3 MB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L43)。
+**ClickHouse** 跑查询 ① 冷跑 [405 毫秒](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)、热跑 [394 毫秒](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)。这相当于每秒处理 24.7 亿和 25.4 亿条 JSON 文档。对 ClickHouse，我们还能[跟踪](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#measurements)每次查询运行的峰值内存使用，冷跑和热跑都[不到 3 MB](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/clickhouse/results/m6i.8xlarge_bluesky_1000m_zstd.json#L43)。
 
-对 **MongoDB**，我们为所有基准查询启用了[覆盖索引扫描](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans)。这样 MongoDB 跑查询 ① 冷热都是[约 16 分钟](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)，比 ClickHouse 慢约 2500 倍。在覆盖索引扫描下，查询所需的所有数据都已作为索引的一部分驻留内存，无需从磁盘加载任何数据。因此冷跑和热跑时长几乎一样。
+对 **MongoDB**，我们为所有基准查询启用了[覆盖索引扫描](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#covered-index-scans)。这样 MongoDB 跑查询 ① 冷热都是[约 16 分钟](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results/m6i.8xlarge_bluesky_1000m_zstd.json#L29)，比 ClickHouse 慢约 2500 倍。在覆盖索引扫描下，查询所需的所有数据都已作为索引的一部分驻留内存，无需从磁盘加载任何数据。因此冷跑和热跑时长几乎一样。
 
 为完整起见，我们也列出 MongoDB 在不开覆盖索引扫描时查询 ① 的时长：[约 28 分钟](https://github.com/ClickHouse/JSONBench/blob/c7afa7078aed72c55ff4441a2da635424fde7724/mongodb/results_without_covered_index_scans/m6i.8xlarge_bluesky_1000m_zstd.json#L29)（冷热相同），比 ClickHouse 慢 4200 倍。
 
@@ -649,7 +649,7 @@ ON bluesky (
 
 ### 查询 ② 的聚合性能
 
-[查询 ②](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-bluesky-event-types-with-unique-users-per-event-type)在查询 ① 的基础上加了一个过滤和额外的 `count_distinct` 聚合，为查询 ① 的结果标注每种热门 Bluesky 事件的去重用户数。
+[查询 ②](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-bluesky-event-types-with-unique-users-per-event-type)在查询 ① 的基础上加了一个过滤和额外的 `count_distinct` 聚合，为查询 ① 的结果标注每种热门 Bluesky 事件的去重用户数。
 
 ![JSON-Benchmarks.019.png](https://clickhouse.com/uploads/JSON_Benchmarks_019_8712fddefd.png)
 
@@ -663,7 +663,7 @@ ON bluesky (
 
 ### 查询 ③ 的聚合性能
 
-[查询 ③](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--when-do-people-use-bluesky)从事件时间戳里抽出一天中的小时分量，并按它分组，以算出一天中各时段哪些 Bluesky 事件最受欢迎。
+[查询 ③](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--when-do-people-use-bluesky)从事件时间戳里抽出一天中的小时分量，并按它分组，以算出一天中各时段哪些 Bluesky 事件最受欢迎。
 
 ![JSON-Benchmarks.020.png](https://clickhouse.com/uploads/JSON_Benchmarks_020_4c4fcd7d08.png)
 
@@ -677,7 +677,7 @@ ON bluesky (
 
 ### 查询 ④ 的聚合性能
 
-[查询 ④](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-3-post-veterans)对数据集做 `min` 聚合，查询发帖最资深的三位，即发帖时间最早的 3 位 Bluesky 用户。
+[查询 ④](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-3-post-veterans)对数据集做 `min` 聚合，查询发帖最资深的三位，即发帖时间最早的 3 位 Bluesky 用户。
 
 ![JSON-Benchmarks.021.png](https://clickhouse.com/uploads/JSON_Benchmarks_021_2ec0abac90.png)
 
@@ -691,7 +691,7 @@ ON bluesky (
 
 ### 查询 ⑤ 的聚合性能
 
-[查询 ⑤](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-3-users-with-the-longest-activity-span)通过一个 `date_diff` 聚合，返回在 Bluesky 上活跃跨度最长的前 3 位用户。
+[查询 ⑤](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#query--top-3-users-with-the-longest-activity-span)通过一个 `date_diff` 聚合，返回在 Bluesky 上活跃跨度最长的前 3 位用户。
 
 ![JSON-Benchmarks.022.png](https://clickhouse.com/uploads/JSON_Benchmarks_022_f10b5ed242.png)
 

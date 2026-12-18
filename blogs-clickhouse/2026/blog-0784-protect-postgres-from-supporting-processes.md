@@ -65,7 +65,7 @@ Postgres 的内存在一个**独立的 cgroup** 中计费，所以支撑服务 c
 
 这个 slice 的配额，正好等于我们的[严格超配（strict overcommit）策略](https://clickhouse.com/blog/strict-memory-overcommit-for-postgres)在 Postgres 自身份额之上预留的那部分余量。commit budget 负责把内存预留出来；cgroup 负责把进程限制在这笔额度内。两个控制项从相反的方向描述同一份容量。
 
-{{< figure src="/images/posts/clickhouse/blog-0784-protect-postgres-from-supporting-processes/01-flow.svg" caption="三级内存防线：GOMEMLIMIT 让运行时自己先收，memory.high 由内核节流，memory.max 兜底并在支撑服务 cgroup 内选 OOM 牺牲者，Postgres 因单独计费不受牵连。" >}}
+![三级内存防线：GOMEMLIMIT 让运行时自己先收，memory.high 由内核节流，memory.max 兜底并在支撑服务 cgroup 内选 OOM 牺牲者，Postgres 因单独计费不受牵连。](/images/posts/clickhouse/blog-0784-protect-postgres-from-supporting-processes/01-flow.svg)
 
 ## 每一种资源都有预算 {#budgets_across_every_resource}
 

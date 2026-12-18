@@ -20,7 +20,7 @@
 
 ---
 
-每个 Grafana 用户都是 dashboard 设计者。Grafana 社区很乐意分享自己的 dashboard，所以可参考的灵感非常充足。你很可能下载过一些社区 dashboard，然后一边改一边寻找适合自己的模式。但如果你一直没找到，也不止你一个人！在我 8 月 27 日的网络研讨会[《A beginner's guide to dashboard design》](/go/webinar/guide-to-dashboard-design/?pg=blog&plcmt=body-txt)上，我会讲好的 dashboard 设计的基础，包括：如何组织 dashboard 让它讲出一个故事、如何考虑 dashboard 的使用者及其处境、以及如何做出既易读又好看的 dashboard 风格。
+每个 Grafana 用户都是 dashboard 设计者。Grafana 社区很乐意分享自己的 dashboard，所以可参考的灵感非常充足。你很可能下载过一些社区 dashboard，然后一边改一边寻找适合自己的模式。但如果你一直没找到，也不止你一个人！在我 8 月 27 日的网络研讨会[《A beginner's guide to dashboard design》](https://grafana.com/go/webinar/guide-to-dashboard-design/?pg=blog&plcmt=body-txt)上，我会讲好的 dashboard 设计的基础，包括：如何组织 dashboard 让它讲出一个故事、如何考虑 dashboard 的使用者及其处境、以及如何做出既易读又好看的 dashboard 风格。
 
 如果你想要能立刻改善 dashboard 的快捷技巧，下面这三条可以马上用起来。
 
@@ -40,7 +40,7 @@
 
 如果你想要一个更统一的 dashboard，限制颜色的使用是个好主意。一套一致使用、且满足无障碍要求的配色，会让 dashboard 更容易读。如果你把鲜艳的颜色只用在有意义的地方，比如错误和命中阈值，你就能把用户的视线引到最需要关注的地方。附带效果：如果你用公司的品牌色，dashboard 看起来也会跟公司品牌更一致。
 
-还有更多要考虑的东西——[报名参加网络研讨会](/go/webinar/guide-to-dashboard-design/?pg=blog&plcmt=body-txt)了解更多。期待在会上回答你的问题！
+还有更多要考虑的东西——[报名参加网络研讨会](https://grafana.com/go/webinar/guide-to-dashboard-design/?pg=blog&plcmt=body-txt)了解更多。期待在会上回答你的问题！
 
 ---
 

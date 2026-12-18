@@ -50,8 +50,7 @@ CoHDI 软件套件旨在弥合传统硬件边界与云原生编排之间的鸿�
 
 下图是三个组件与 Kubernetes DRA 框架、CoHDI manager 之间的位置关系：
 
-{{< figure src="/images/posts/cncf/1558-welcome-cohdi-to-the-cncf-evolving-kubernetes-into-composable-disaggregated-infrastructures/01-components.svg"
-    caption="Driver 把硬件暴露成 ResourceSlice 供 DRA 调度，Scaler 依 Pod 请求增删设备，Operator 通过 CoHDI manager 的外部 API 真正执行 PCIe 挂载/卸载。" >}}
+![Driver 把硬件暴露成 ResourceSlice 供 DRA 调度，Scaler 依 Pod 请求增删设备，Operator 通过 CoHDI manager 的外部 API 真正执行 PCIe 挂载/卸载。](/images/posts/cncf/1558-welcome-cohdi-to-the-cncf-evolving-kubernetes-into-composable-disaggregated-infrastructures/01-components.svg)
 
 > 💡 **译注**：为什么一定要走 DRA 而不是 device plugin？device plugin 的模型是「节点上有什么就上报什么」，设备集合在 kubelet 启动后基本静态，扩容只能靠重启或改节点规格。DRA 把「资源申请」变成结构化、可参数化的对象（`ResourceClaim`），调度器可以在绑定前做更细的判断，这才留出了「先决定要哪块卡、再让卡出现在这个节点上」的空间。CoHDI 三个组件的分工，本质上就是把这条「先申请、后接入」的链路补齐。
 

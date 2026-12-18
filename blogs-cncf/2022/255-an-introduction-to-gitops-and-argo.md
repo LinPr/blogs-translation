@@ -62,8 +62,7 @@ Argo 目前是 CNCF 第 6 活跃的项目，构成 Argo 项目的各工具在 Gi
 
 CNCF 仓库活跃度——[来源](https://all.devstats.cncf.io/d/1/activity-repository-groups?orgId=1&var-period=d7&var-repogroups=All&from=now%2Fy&to=now)
 
-{{< figure src="/images/posts/cncf/255-an-introduction-to-gitops-and-argo/01-argo-landscape.svg"
-    caption="Argo 的四个组件各管一段：CD 负责让集群状态收敛到 Git，Rollouts 负责把新版本安全放量，Workflows 跑一次性任务，Events 把外部事件接进整条链路。" >}}
+![Argo 的四个组件各管一段：CD 负责让集群状态收敛到 Git，Rollouts 负责把新版本安全放量，Workflows 跑一次性任务，Events 把外部事件接进整条链路。](/images/posts/cncf/255-an-introduction-to-gitops-and-argo/01-argo-landscape.svg)
 
 ## Argo 特性
 
@@ -93,8 +92,7 @@ Argo CD 以一个 Kubernetes controller 的形式部署，它持续观察 Kubern
 
 这条「比对—纠偏」的循环，和「新版本怎么放量」是两件不同的事，下图把两者分开画：
 
-{{< figure src="/images/posts/cncf/255-an-introduction-to-gitops-and-argo/02-reconcile-loop.svg"
-    caption="内环是 Argo CD 的持续对账：Git 是期望状态，集群是实际状态，diff 不为空就同步。外环是 Argo Rollouts 的放量：判据来自监控指标，越界则回滚。" >}}
+![内环是 Argo CD 的持续对账：Git 是期望状态，集群是实际状态，diff 不为空就同步。外环是 Argo Rollouts 的放量：判据来自监控指标，越界则回滚。](/images/posts/cncf/255-an-introduction-to-gitops-and-argo/02-reconcile-loop.svg)
 
 Argo CD 的其他特性：
 

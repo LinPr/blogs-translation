@@ -71,7 +71,7 @@
 
 ### 时间序列数据库
 
-Grafana 为 Graphite 和 Prometheus 都提供 [hosted metrics](/cloud#features)。当前脚本生成的指标适用于开启了 [tags](https://graphite.readthedocs.io/en/latest/tags.html) 的 Graphite。
+Grafana 为 Graphite 和 Prometheus 都提供 [hosted metrics](https://grafana.com/cloud#features)。当前脚本生成的指标适用于开启了 [tags](https://graphite.readthedocs.io/en/latest/tags.html) 的 Graphite。
 
 ### 成功的 10 个步骤
 
@@ -117,7 +117,7 @@ YES!
 
 下图把脚本、被重放的登录路径、产生的指标和消费方串起来——注意脚本产出的是原始时间序列，把它变成「能判断服务是否健康」的是后面那层查询与面板：
 
-{{< figure src="/images/posts/grafana/209-grafana-tutorial-simple-synthetic-monitoring-for-applications/01-flow.svg" caption="合成监控的数据流：脚本按真实用户的登录路径逐步发请求，每一步固定产出 result / duration / status_code / content_size 四个指标，以 Graphite tagged 格式写入 hosted metrics，再在 Grafana 里用 seriesByTag 与 sumSeries 组合成可判断服务健康的面板。" >}}
+![合成监控的数据流：脚本按真实用户的登录路径逐步发请求，每一步固定产出 result / duration / status_code / content_size 四个指标，以 Graphite tagged 格式写入 hosted metrics，再在 Grafana 里用 seriesByTag 与 sumSeries 组合成可判断服务健康的面板。](/images/posts/grafana/209-grafana-tutorial-simple-synthetic-monitoring-for-applications/01-flow.svg)
 
 ### 生成的指标
 
@@ -241,21 +241,21 @@ alias(sumSeries(seriesByTag('name=~hosted_grafana.step_10.duration')), 'duration
 
 **第 5 步**
 
-接下来我们把登录信息 POST 到 [https://grafana.com/api/login](/api/login)，期望返回 200。
+接下来我们把登录信息 POST 到 [https://grafana.com/api/login](https://grafana.com/api/login)，期望返回 200。
 
 **第 6 步**
 
-然后查询 client ID：[https://grafana.com/api/oauth2/clients/4579dc0323c2042eb808](/api/oauth2/clients/4579dc0323c2042eb808)。这会返回 200，以及下一步要用的负载。
+然后查询 client ID：[https://grafana.com/api/oauth2/clients/4579dc0323c2042eb808](https://grafana.com/api/oauth2/clients/4579dc0323c2042eb808)。这会返回 200，以及下一步要用的负载。
 
 **第 7 步**
 
-为了拿到 OAuth 的「grants」，我们接着查询 [https://grafana.com/api/oauth2/grants?clientId=4579dc0323c2042eb808](/api/oauth2/grants?clientId=4579dc0323c2042eb808)。
+为了拿到 OAuth 的「grants」，我们接着查询 [https://grafana.com/api/oauth2/grants?clientId=4579dc0323c2042eb808](https://grafana.com/api/oauth2/grants?clientId=4579dc0323c2042eb808)。
 
 响应是 200，并带上一个 session cookie。
 
 **第 8 步**
 
-接下来用这个 cookie 做授权，查询 [https://grafana.com/api/oauth2/authorize?access_type=online&client_id=4579dc0323c2042eb808](/api/oauth2/authorize?access_type=online&client_id=4579dc0323c2042eb808)（查询串里还有更多内容；关键是拿到 200 响应和 session）。
+接下来用这个 cookie 做授权，查询 [https://grafana.com/api/oauth2/authorize?access_type=online&client_id=4579dc0323c2042eb808](https://grafana.com/api/oauth2/authorize?access_type=online&client_id=4579dc0323c2042eb808)（查询串里还有更多内容；关键是拿到 200 响应和 session）。
 
 **第 9 步**
 

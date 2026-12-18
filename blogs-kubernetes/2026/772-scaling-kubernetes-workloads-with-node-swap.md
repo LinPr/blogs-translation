@@ -69,7 +69,7 @@ Kubernetes 生态已经触及一个根本性的物理资源约束：硬件内存
 
 下图是这个「换出什么、留在哪」的分界：
 
-{{< figure src="/images/posts/kubernetes/772-scaling-kubernetes-workloads-with-node-swap/01-swap-path.svg" caption="swap 的作用路径：容器内存记账由 cgroup v2 分开跟踪，kubelet 在 LimitedSwap 限额内把不活跃的匿名页经 Local SSD 换出，缺页时再换回；活跃工作集始终留在 RAM，这才是密度提升不带来延迟代价的前提。" >}}
+![swap 的作用路径：容器内存记账由 cgroup v2 分开跟踪，kubelet 在 LimitedSwap 限额内把不活跃的匿名页经 Local SSD 换出，缺页时再换回；活跃工作集始终留在 RAM，这才是密度提升不带来延迟代价的前提。](/images/posts/kubernetes/772-scaling-kubernetes-workloads-with-node-swap/01-swap-path.svg)
 
 ### 2. 高密度 agent 负载：无头浏览器运行时
 
@@ -118,7 +118,7 @@ memorySwap:
 
 下图对比了这条路线的收益与它救不了的场景：
 
-{{< figure src="/images/posts/kubernetes/772-scaling-kubernetes-workloads-with-node-swap/02-swap-boundary.svg" caption="swap 的适用边界：它能在 limit 压到工作集以下时吸收突发和空闲内存，从而抬高密度；但一旦活跃工作集本身被挤进 swap，换页延迟会直接变成执行时间，这就是 200 MB limit 让内核编译慢 40% 的原因。" >}}
+![swap 的适用边界：它能在 limit 压到工作集以下时吸收突发和空闲内存，从而抬高密度；但一旦活跃工作集本身被挤进 swap，换页延迟会直接变成执行时间，这就是 200 MB limit 让内核编译慢 40% 的原因。](/images/posts/kubernetes/772-scaling-kubernetes-workloads-with-node-swap/02-swap-boundary.svg)
 
 ## 结论
 

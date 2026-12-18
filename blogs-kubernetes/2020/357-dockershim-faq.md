@@ -21,16 +21,15 @@
 
 ---
 
-***更新**：本文有[更新的版本](/blog/2022/02/17/dockershim-faq/)可用。*
+***更新**：本文有[更新的版本](https://kubernetes.io/blog/2022/02/17/dockershim-faq/)可用。*
 
-本文梳理了随 Kubernetes v1.20 发布而宣布的 Dockershim 弃用相关的一些常见问题。关于 Kubernetes kubelet 弃用 Docker 作为容器运行时的更多细节，以及这意味着什么，请参阅博文 [Don't Panic: Kubernetes and Docker](/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。
+本文梳理了随 Kubernetes v1.20 发布而宣布的 Dockershim 弃用相关的一些常见问题。关于 Kubernetes kubelet 弃用 Docker 作为容器运行时的更多细节，以及这意味着什么，请参阅博文 [Don't Panic: Kubernetes and Docker](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。
 
-此外，你也可以阅读[检查 Dockershim 移除是否影响你](/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)，确认自己是否受影响。
+此外，你也可以阅读[检查 Dockershim 移除是否影响你](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)，确认自己是否受影响。
 
 下图对比了弃用前后 kubelet 到容器的调用链：
 
-{{< figure src="/images/posts/kubernetes/357-dockershim-faq/01-cri-path.svg"
-    caption="弃用前 kubelet 要经过 dockershim → dockerd → containerd 三层才碰到容器；改用 CRI 运行时后 kubelet 直接对话 containerd 或 CRI-O，少一层需要维护的适配代码。" >}}
+![弃用前 kubelet 要经过 dockershim → dockerd → containerd 三层才碰到容器；改用 CRI 运行时后 kubelet 直接对话 containerd 或 CRI-O，少一层需要维护的适配代码。](/images/posts/kubernetes/357-dockershim-faq/01-cri-path.svg)
 
 ## 为什么要弃用 dockershim？
 
@@ -44,7 +43,7 @@ dockershim 从一开始就被定位为临时方案（名字里的 shim 就是这
 
 ## 在 Kubernetes 1.20 里我还能用 Docker 吗？
 
-可以。1.20 里唯一的变化是：如果使用 Docker 作为运行时，[kubelet](/docs/reference/command-line-tools-reference/kubelet/) 启动时会打印一条 warning 日志。
+可以。1.20 里唯一的变化是：如果使用 Docker 作为运行时，[kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 启动时会打印一条 warning 日志。
 
 ## dockershim 什么时候会被移除？
 
@@ -86,8 +85,7 @@ OCI 指 [Open Container Initiative](https://opencontainers.org/about/overview/)�
 
 下图示意这几层规范与实现的关系：
 
-{{< figure src="/images/posts/kubernetes/357-dockershim-faq/02-oci-stack.svg"
-    caption="OCI 定义镜像与运行时规范，runc 是 runtime-spec 的参考实现；CRI 在此之上定义 kubelet 与运行时之间的接口，因此换运行时不影响镜像。" >}}
+![OCI 定义镜像与运行时规范，runc 是 runtime-spec 的参考实现；CRI 在此之上定义 kubelet 与运行时之间的接口，因此换运行时不影响镜像。](/images/posts/kubernetes/357-dockershim-faq/02-oci-stack.svg)
 
 ## 我该用哪个 CRI 实现？
 
@@ -108,11 +106,11 @@ OCI 指 [Open Container Initiative](https://opencontainers.org/about/overview/)�
 
 如果你使用 Kubernetes 的 resource requests/limits 或基于文件的日志采集 DaemonSet，它们会照常工作；但如果你自定义过 dockerd 配置，就需要尽可能为新的容器运行时做相应调整。
 
-另一个需要留意的地方是：任何用于系统维护、或在构建镜像时嵌套在容器内运行的东西都将不再工作。对于前者，可以用 [`crictl`](https://github.com/kubernetes-sigs/cri-tools) 工具作为替代（参见 [docker CLI 到 crictl 的映射](/docs/reference/tools/map-crictl-dockercli/)）；对于后者，可以使用不依赖 Docker 的新型构建方案，例如 [img](https://github.com/genuinetools/img)、[buildah](https://github.com/containers/buildah)、[kaniko](https://github.com/GoogleContainerTools/kaniko) 或 [buildkit-cli-for-kubectl](https://github.com/vmware-tanzu/buildkit-cli-for-kubectl)。
+另一个需要留意的地方是：任何用于系统维护、或在构建镜像时嵌套在容器内运行的东西都将不再工作。对于前者，可以用 [`crictl`](https://github.com/kubernetes-sigs/cri-tools) 工具作为替代（参见 [docker CLI 到 crictl 的映射](https://kubernetes.io/docs/reference/tools/map-crictl-dockercli/)）；对于后者，可以使用不依赖 Docker 的新型构建方案，例如 [img](https://github.com/genuinetools/img)、[buildah](https://github.com/containers/buildah)、[kaniko](https://github.com/GoogleContainerTools/kaniko) 或 [buildkit-cli-for-kubectl](https://github.com/vmware-tanzu/buildkit-cli-for-kubectl)。
 
 对 containerd 而言，你可以从他们的[文档](https://github.com/containerd/cri/blob/master/docs/registry.md)入手，了解迁移过程中有哪些配置选项可用。
 
-关于如何在 Kubernetes 中使用 containerd 与 CRI-O 的说明，请参阅 Kubernetes 文档中的[容器运行时](/docs/setup/production-environment/container-runtimes/)一节。
+关于如何在 Kubernetes 中使用 containerd 与 CRI-O 的说明，请参阅 Kubernetes 文档中的[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)一节。
 
 ## 如果我有更多问题呢？
 

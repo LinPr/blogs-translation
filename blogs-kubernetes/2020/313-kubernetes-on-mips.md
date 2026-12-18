@@ -53,8 +53,7 @@ MIPS 是 1981 年就出现的 RISC 指令集，至今仍大量存在于路由器
 
 下图是这条构建链：源码在 x86 构建机上借助 QEMU 翻译 MIPS 指令完成编译，产物推到私有 registry 供集群拉取。
 
-{{< figure src="/images/posts/kubernetes/313-kubernetes-on-mips/01-cross-compile.svg"
-    caption="交叉编译链路：Kubernetes 源码在 x86 构建机上经 QEMU 指令翻译编出 mips64el 二进制，打成镜像后推入 registry.inspurcloud.cn 供集群使用。" >}}
+![交叉编译链路：Kubernetes 源码在 x86 构建机上经 QEMU 指令翻译编出 mips64el 二进制，打成镜像后推入 registry.inspurcloud.cn 供集群使用。](/images/posts/kubernetes/313-kubernetes-on-mips/01-cross-compile.svg)
 
 在编译过程中，我们不可避免地遇到了许多平台兼容性问题，比如 Golang 的系统调用兼容性问题（syscall）、syscall 的类型转换、`Stat_t` 从 uint32 到 uint64、为 `EpollEvent` 打补丁等等。
 
@@ -93,8 +92,7 @@ Conformance 是一个独立容器，用来启动 Kubernetes 的端到端测试�
 
 下图把整条链路自上而下摊开：每一层都依赖下一层，任何一层缺失都得先补上。
 
-{{< figure src="/images/posts/kubernetes/313-kubernetes-on-mips/02-build-stack.svg"
-    caption="K8S-MIPS 的构建依赖栈：工具链 → 核心组件 → e2e 测试镜像 → 集群与 conformance 验证，下层不齐则上层无从谈起。" >}}
+![K8S-MIPS 的构建依赖栈：工具链 → 核心组件 → e2e 测试镜像 → 集群与 conformance 验证，下层不齐则上层无从谈起。](/images/posts/kubernetes/313-kubernetes-on-mips/02-build-stack.svg)
 
 ### 为测试构建所需镜像
 

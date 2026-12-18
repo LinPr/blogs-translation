@@ -18,16 +18,16 @@ Quesma 也将加入并贡献其在 instrgen 方面的经验；这种方式无需
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
 标准只有在被广泛采用时才有用，而采用只有在配套工具便利时才有效。我想，如果引入 [国际单位制（SI）](https://en.wikipedia.org/wiki/International_System_of_Units) 时你必须自己造一台秤来以千克称重，它也不会太流行！
 
-如果你在 [Go 中使用 OpenTelemetry](/docs/languages/go/)，应该熟悉配置插桩库以从知名开源组件自动生成遥测数据的挑战。由于 Go 是编译型语言，目前你有两个选择[^1]：
+如果你在 [Go 中使用 OpenTelemetry](https://opentelemetry.io/docs/languages/go/)，应该熟悉配置插桩库以从知名开源组件自动生成遥测数据的挑战。由于 Go 是编译型语言，目前你有两个选择[^1]：
 
 - 使用一个独立二进制，分析你的 Go 进程并把 eBPF 程序挂载到应用中的钩子上——参见 [opentelemetry-go-instrumentation](https://github.com/open-telemetry/opentelemetry-go-instrumentation/)。
-- 在代码中手动配置插桩库，例如参见 [插桩 HTTP 服务器](/docs/languages/go/getting-started/#instrument-the-http-server)。
+- 在代码中手动配置插桩库，例如参见 [插桩 HTTP 服务器](https://opentelemetry.io/docs/languages/go/getting-started/#instrument-the-http-server)。
 
 出于各种原因，这些选项在你的环境中可能都不可行或不理想。不过，情况即将改变！
 

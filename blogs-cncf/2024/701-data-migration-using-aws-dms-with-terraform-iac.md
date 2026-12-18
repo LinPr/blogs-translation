@@ -33,8 +33,7 @@ AWS Database Migration Service（AWS DMS）是一项用于迁移关系型数据�
 
 下图示意 AWS DMS 的复制通路——端点只负责描述「连哪里、连什么」，真正干活的是中间的复制实例：
 
-{{< figure src="/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/01-replication-path.svg"
-    caption="AWS DMS 的复制通路：任务运行在 EC2 上的复制实例里，从源端 endpoint 读取，全量与增量变更一并写入目标端 endpoint。" >}}
+![AWS DMS 的复制通路：任务运行在 EC2 上的复制实例里，从源端 endpoint 读取，全量与增量变更一并写入目标端 endpoint。](/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/01-replication-path.svg)
 
 > 💡 **译注**：为什么强调「DMS 是一台服务器」？因为它把迁移做成了**长驻进程**而不是一次性脚本：任务启动后复制实例会一直读源端的 redo log / binlog（取决于引擎），把变更流式搬到目标端。这也解释了两件事——第一，复制实例的规格和数量直接决定迁移吞吐，它不像无服务器作业那样随负载伸缩；第二，DMS Serverless 的出现之所以重要，正是把「选实例规格 + 留冗余」这件手工活换成了自动伸缩。
 
@@ -110,8 +109,7 @@ Oracle Database、Microsoft SQL Server、MySQL、MariaDB、PostgreSQL、SAP Adap
 
 下图是这三个阶段的顺次关系：
 
-{{< figure src="/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/03-migration-phases.svg"
-    caption="full-load-and-cdc 任务的三个阶段：全量搬运存量数据期间变更先缓存，全量结束后应用缓存，再持续追平日志积压进入稳态。" >}}
+![full-load-and-cdc 任务的三个阶段：全量搬运存量数据期间变更先缓存，全量结束后应用缓存，再持续追平日志积压进入稳态。](/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/03-migration-phases.svg)
 
 这套精巧的编排说明了 AWS DMS 如何有条不紊地引导数据迁移走完各个阶段，并在整个过程中保证数据的完整性与一致性。
 
@@ -179,8 +177,7 @@ AWS Database Migration Service（DMS）配合 Terraform Infrastructure as Code�
 
 下图是 Terraform 模块实际创建出来的 DMS 资源及其依赖关系：
 
-{{< figure src="/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/02-terraform-resources.svg"
-    caption="Terraform / Terragrunt 一次 apply 建齐复制子网组、源/目标端点、复制实例与复制任务；凭证从 AWS Secrets Manager 读取，销毁时按依赖逆序回收。" >}}
+![Terraform / Terragrunt 一次 apply 建齐复制子网组、源/目标端点、复制实例与复制任务；凭证从 AWS Secrets Manager 读取，销毁时按依赖逆序回收。](/images/posts/cncf/701-data-migration-using-aws-dms-with-terraform-iac/02-terraform-resources.svg)
 
 #### Step 1. Jenkins Pipeline 参数
 

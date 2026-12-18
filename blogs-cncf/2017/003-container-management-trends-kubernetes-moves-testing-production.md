@@ -42,7 +42,7 @@ CloudNativeCon + KubeCon 的这次调查与 Google 的几次调查一样，目�
 
 下图把这五组信号并排放在同一条时间轴上，左侧是唯一的绝对数值（承诺度），右侧是原文给出的相对变化（倍数与增幅），注意它们的量纲不同、不能相加。
 
-{{< figure src="/images/posts/cncf/003-container-management-trends-kubernetes-moves-testing-production/01-survey-signals.svg" caption="CNCF 2016 年 11 月调查的五组信号：只有最上面一行是绝对占比，其余四行都是八个月内的相对变化，读的时候不要把它们混成同一个指标。" >}}
+![CNCF 2016 年 11 月调查的五组信号：只有最上面一行是绝对占比，其余四行都是八个月内的相对变化，读的时候不要把它们混成同一个指标。](/images/posts/cncf/003-container-management-trends-kubernetes-moves-testing-production/01-survey-signals.svg)
 
 ## 部署位置
 

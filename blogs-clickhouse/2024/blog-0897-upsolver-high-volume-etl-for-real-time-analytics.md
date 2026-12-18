@@ -65,7 +65,7 @@ Upsolver 满足所有这些要求，让仓库用户可以声明两类作业：
 
 [转换作业（Transformation job）](https://docs.upsolver.com/reference/sql-commands/jobs/create-job/transformation) 让你从摄取作业在 S3 上创建的暂存表读取数据，用 SQL 近实时地过滤、转换和操纵这些行。转换作业可以组装成一条管道，最终把结果流入 ClickHouse 表。
 
-{{< figure src="/images/posts/clickhouse/blog-0897-upsolver-high-volume-etl-for-real-time-analytics/01-flow.svg" caption="Upsolver 的两段式管道：摄取作业把任意来源落地成 S3 上的列式暂存表，转换作业再用 SQL 定义过滤与转换语义，最后写入 ClickHouse 的 MergeTree 表。" >}}
+![Upsolver 的两段式管道：摄取作业把任意来源落地成 S3 上的列式暂存表，转换作业再用 SQL 定义过滤与转换语义，最后写入 ClickHouse 的 MergeTree 表。](/images/posts/clickhouse/blog-0897-upsolver-high-volume-etl-for-real-time-analytics/01-flow.svg)
 
 ### 简单的配置
 

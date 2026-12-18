@@ -27,7 +27,7 @@
 
 Grafana 4.6.2 现已发布，包含若干 bug 修复：
 
-- **Prometheus**：修复了 Grafana 中新建 [Prometheus](/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这一版。详情见 issue。#9777
+- **Prometheus**：修复了 Grafana 中新建 [Prometheus](https://grafana.com/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这一版。详情见 issue。#9777
 - **Color picker**：使用文本框输入修改/粘贴颜色字符串后出现的 bug。#9769
 - **CloudWatch**：改用 golang 1.9.2 构建 #9667，感谢 @mtanda
 - **Heatmap**：修复「time series buckets」模式下的 tooltip #9332
@@ -101,11 +101,11 @@ CoffeeTracker 1.0：借助 littleBits cloudbit 和 Grafana，跟踪 Squirro 办�
 
 我很享受写这些周报，但也很好奇怎样才能把它们写得更好。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user)。
 
 ---
 
-{{< figure src="/images/posts/grafana/063-timeshiftgrafanabuzz-1w-issue-23/01-grafana-prometheus-alerting.svg" caption="4.6.2 修的是上面那条路径：Grafana 服务端自己按面板规则查 Prometheus、判阈值、发通知，与下面 Prometheus 自己配 Alertmanager 的路径互不相干。" >}}
+![4.6.2 修的是上面那条路径：Grafana 服务端自己按面板规则查 Prometheus、判阈值、发通知，与下面 Prometheus 自己配 Alertmanager 的路径互不相干。](/images/posts/grafana/063-timeshiftgrafanabuzz-1w-issue-23/01-grafana-prometheus-alerting.svg)
 
 ## 总结
 

@@ -69,7 +69,7 @@ function helloWorld() {
 
 同样地，我们为 [Contrib](https://github.com/open-telemetry/opentelemetry-php-contrib/tree/2b6a02f67d85f7f94ebc285d2c08c3523d26e093/src/Instrumentation?from_branch=main) 仓库中一些最重要的 `接口/库/框架` 实现了追踪支持。每个 `auto-instrumentation` 包都使用上面的 `hook` 函数来注册并提供追踪功能。一个尚未提及的关键部分是用于创建 traces 和其他必要组件的 `API` 和 `SDK`。这是 opentelemetry-php [主仓库](https://github.com/open-telemetry/opentelemetry-php)的职责，也是一切的基础。
 
-![php-rel](php-rel.png)
+![php-rel](https://opentelemetry.io/blog/2023/php-auto-instrumentation/php-rel.png)
 
 ## 如何使用
 
@@ -113,7 +113,7 @@ run-with-otel-instrumentation 并没有什么魔法：它所做的一切都可�
 
 现在，当你向 <http://localhost:8080> 发起请求时，你应该能在 [Jaeger](https://www.jaegertracing.io/docs/1.42/getting-started/) 中看到如下结果。
 
-![laravel-auto](laravel-auto.png)
+![laravel-auto](https://opentelemetry.io/blog/2023/php-auto-instrumentation/laravel-auto.png)
 
 ## 当前状态与后续步骤
 
@@ -123,7 +123,7 @@ run-with-otel-instrumentation 并没有什么魔法：它所做的一切都可�
 - C 扩展，作为自动插桩的基础。
 - 针对最重要和最流行的库与框架的自动插桩支持（进行中，WIP）。
 - 帮助降低入门门槛的开发工具，面向希望对任意代码进行插桩的用户和开发者。
-- [文档](/docs/zero-code/php/)
+- [文档](https://opentelemetry.io/docs/zero-code/php/)
 
 我们的目标之一是提升这项工作的知名度，吸引更多人来帮助改进、扩展覆盖范围和修复 bug。
 

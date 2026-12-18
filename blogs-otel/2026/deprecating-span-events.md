@@ -30,8 +30,8 @@ OpenTelemetry 正在弃用 Span Event API。本文解释我们为何做出这一
 
 如今，OpenTelemetry 提供了两种主要方式来发出与 traces 关联的事件：
 
-- Span events，通过 [Tracing API](/docs/specs/otel/trace/api) 使用 `Span.AddEvent` 或 `Span.RecordException` 方法创建。
-- Log-based events，通过 [Logs API](/docs/specs/otel/logs/api)（直接或通过桥接到 OpenTelemetry 的日志库）发出，并与活动上下文关联。
+- Span events，通过 [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api) 使用 `Span.AddEvent` 或 `Span.RecordException` 方法创建。
+- Log-based events，通过 [Logs API](https://opentelemetry.io/docs/specs/otel/logs/api)（直接或通过桥接到 OpenTelemetry 的日志库）发出，并与活动上下文关联。
 
 对同一概念存在两套相互竞争的 API 有若干缺点：
 
@@ -39,7 +39,7 @@ OpenTelemetry 正在弃用 Span Event API。本文解释我们为何做出这一
 - **对用户的概念重复**：运维者必须同时理解 span events 和 log events，它们如何导出，以及后端如何处理它们。
 - **演进更慢**：事件模型的改进（例如围绕 schema、属性和向后兼容性）必须在两处分别规范和实现。
 
-OpenTelemetry 社区已逐渐趋同于一个更简洁的心智模型：**事件是带有名称的 logs**，通过 Logs API 发出，通过 context 与 traces 和 metrics 关联，而不是作为 span 上的特殊情况。这一变化意义重大，因为它统一了 OpenTelemetry 表示事件的方式。关于这一方向的更多背景，请参见早前的博客文章 [OpenTelemetry Logging and You](/blog/2025/opentelemetry-logging-and-you/)。
+OpenTelemetry 社区已逐渐趋同于一个更简洁的心智模型：**事件是带有名称的 logs**，通过 Logs API 发出，通过 context 与 traces 和 metrics 关联，而不是作为 span 上的特殊情况。这一变化意义重大，因为它统一了 OpenTelemetry 表示事件的方式。关于这一方向的更多背景，请参见早前的博客文章 [OpenTelemetry Logging and You](https://opentelemetry.io/blog/2025/opentelemetry-logging-and-you/)。
 
 > 💡 **译注**：Context Propagation（上下文传播）是 OpenTelemetry 的核心机制，指 trace context（包括 trace_id、span_id、采样标志等）在进程内与跨进程间传递的能力。log-based event 通过参与 context 与当前 span 自动关联，从而与 trace 建立联系。
 
@@ -108,7 +108,7 @@ OpenTelemetry 社区已逐渐趋同于一个更简洁的心智模型：**事件�
 如果你编写 OpenTelemetry 插桩：
 
 - 目前保持现有稳定主版本行为兼容。
-- 考虑在当前主版本中加入可选机制（如 [`OTEL_SEMCONV_EXCEPTION_SIGNAL_OPT_IN`](/docs/specs/semconv/exceptions)），在现有 span events 之外同时发出 log-based events。
+- 考虑在当前主版本中加入可选机制（如 [`OTEL_SEMCONV_EXCEPTION_SIGNAL_OPT_IN`](https://opentelemetry.io/docs/specs/semconv/exceptions)），在现有 span events 之外同时发出 log-based events。
 - 对于下一个主版本，计划按更新后的语义约定将事件和异常迁移到 Logs API，而非新增 span events。
 
 ### 语义约定作者

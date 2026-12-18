@@ -36,7 +36,7 @@
 
 以下几项有意置于承诺之外：
 
-- [Lambda 驱动的函数](/blog/2026/lambda-powered-function-land-in-ottl/)（`Filter`、`MapEach`、`MapKeys`、`Any`、`All`、`Find`、`Reduce` 和 `When`）仍属实验性质，需要 `ottl.functions.enableLambda` feature gate。
+- [Lambda 驱动的函数](https://opentelemetry.io/blog/2026/lambda-powered-function-land-in-ottl/)（`Filter`、`MapEach`、`MapKeys`、`Any`、`All`、`Find`、`Reduce` 和 `When`）仍属实验性质，需要 `ottl.functions.enableLambda` feature gate。
 - Profiles 支持仍在开发中，已移至 [`xprofile` 模块](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/b21bf1a21be57988b655aa03ff664dbb250d6a99/pkg/ottl/contexts/xprofile/README.md)，该模块单独按 0.x 版本管理。
 - 实验性 Go API（例如 `SliceGetter`）位于 `xottl` 中。
 
@@ -83,9 +83,9 @@ OTTL 于 2022 年作为 transform processor 的配置语言问世。今天，ope
 - **Connectors**：routing、count、sum、signal to metrics
 - **Exporters**：Honeycomb marker、NATS
 
-在 [2026 年 Collector 调研](/blog/2026/otel-collector-follow-up-survey-analysis/)中，transform processor 与 routing connector 的使用率相较 2025 年都有显著增长。
+在 [2026 年 Collector 调研](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/)中，transform processor 与 routing connector 的使用率相较 2025 年都有显著增长。
 
-OTTL 的稳定化是 Collector SIG [「Stable by Default」](/blog/2025/stability-proposal-announcement/)工作的一部分，也是[稳定最常用 Collector 组件](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/44130)这一更大努力的一部分。我们在 2026 年 4 月创建了 [OTTL 稳定性跟踪 issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/47305)，并在整个夏天完成了测试、文档和可观测性方面的要求。更难的问题是：对函数集而言「冻结」到底意味着什么？我们在 [#50927](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/50927) 中给出了答案，实验函数的流程也由此而来。
+OTTL 的稳定化是 Collector SIG [「Stable by Default」](https://opentelemetry.io/blog/2025/stability-proposal-announcement/)工作的一部分，也是[稳定最常用 Collector 组件](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/44130)这一更大努力的一部分。我们在 2026 年 4 月创建了 [OTTL 稳定性跟踪 issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/47305)，并在整个夏天完成了测试、文档和可观测性方面的要求。更难的问题是：对函数集而言「冻结」到底意味着什么？我们在 [#50927](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/50927) 中给出了答案，实验函数的流程也由此而来。
 
 [毕业申请](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/51068)收集到了来自 New Relic、Grafana Labs、SigNoz 和 Genesys 的生产环境背书：
 
@@ -104,7 +104,7 @@ OTTL 到 v1 之后，下一个是 transform processor。我们正在[积极推�
 
 我们也在推进把 lambda 函数及其 Go API 纳入 v1 承诺。Lambda 是自 cache 以来我们为 OTTL 添加的最大特性，它彻底改变了编写函数的方式，解锁了 OTTL 此前无法处理的转换场景。如果你使用 lambda，欢迎在 [Collector Contrib 仓库](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues)提 issue 反馈（喜欢或不喜欢的地方）。待 profiles 信号稳定后，我们也会考虑把 `xprofile` 纳入 v1 承诺。
 
-如果你想帮忙，实验函数是最容易上手的地方。试用它们，遇到不适用你场景的情况就提 issue。你也可以回答问题、评审 Pull Request，或认领标有 [`pkg/ottl`](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues?q=is%3Aopen+is%3Aissue+label%3Apkg%2Fottl) 的 issue。如果你是 OTTL 新手，建议从[转换遥测数据](/docs/collector/transforming-telemetry/)开始，并到 CNCF Slack 的 `#otel-collector` 频道找我们。
+如果你想帮忙，实验函数是最容易上手的地方。试用它们，遇到不适用你场景的情况就提 issue。你也可以回答问题、评审 Pull Request，或认领标有 [`pkg/ottl`](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues?q=is%3Aopen+is%3Aissue+label%3Apkg%2Fottl) 的 issue。如果你是 OTTL 新手，建议从[转换遥测数据](https://opentelemetry.io/docs/collector/transforming-telemetry/)开始，并到 CNCF Slack 的 `#otel-collector` 频道找我们。
 
 ---
 

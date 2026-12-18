@@ -91,8 +91,7 @@ SGX 是一套指令集，让用户能够创建一个受保护、隔离的进程�
 
 下图对比两类 TEE 的隔离粒度，这正是选型时的分水岭：
 
-{{< figure src="/images/posts/kubernetes/521-confidential-kubernetes/01-tee-granularity.svg"
-    caption="进程级 TEE 把信任边界压到单个 enclave，TCB 最小但要重编应用；虚拟机级 TEE 保护整台 VM，应用与 OS 零改动，代价是 TCB 更大——这也是为什么「哪个更安全」没有统一答案，取决于你愿意为改造付多少成本。" >}}
+![进程级 TEE 把信任边界压到单个 enclave，TCB 最小但要重编应用；虚拟机级 TEE 保护整台 VM，应用与 OS 零改动，代价是 TCB 更大——这也是为什么「哪个更安全」没有统一答案，取决于你愿意为改造付多少成本。](/images/posts/kubernetes/521-confidential-kubernetes/01-tee-granularity.svg)
 
 第三代 Xeon CPU（即 Ice Lake Server，"ICX"）及之后的世代改用名为 [Total Memory Encryption - Multi-Key](https://www.intel.com/content/www/us/en/developer/articles/news/runtime-encryption-of-memory-with-intel-tme-mk.html)（TME-MK）的技术，使用 AES-XTS，放弃了消费级与 Xeon E CPU 所用的[内存加密引擎（Memory Encryption Engine）](https://eprint.iacr.org/2016/204.pdf)。这提升了可能的 [enclave 页缓存（EPC）](https://sgx101.gitbook.io/sgx101/sgx-bootstrap/enclave#enclave-page-cache-epc)大小（每 CPU 最高 512GB）并改善了性能。关于多路（multi-socket）平台上 SGX 的更多信息见[白皮书](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/supporting-intel-sgx-on-mulit-socket-platforms.pdf)。
 
@@ -136,8 +135,7 @@ CoCo 可以通过 operator 安装到 Kubernetes 集群上。该 operator 会创�
 
 CoCo 通常与已签名和/或加密的容器镜像一起使用，这些镜像在 enclave 内部被拉取、校验并解密。诸如镜像解密密钥这样的机密，由一个受信任的 Key Broker Service（KBS）有条件地提供给 enclave——在释放任何敏感信息之前，它会先校验 TEE 的硬件证据。
 
-{{< figure src="/images/posts/kubernetes/521-confidential-kubernetes/02-coco-attestation.svg"
-    caption="关键顺序不可颠倒：先启动 enclave 并拿到硬件证明，KBS 才回送镜像解密密钥。这样一来，即使云提供商能看到宿主机的全部内存，也既拿不到镜像明文，也拿不到解密密钥。" >}}
+![关键顺序不可颠倒：先启动 enclave 并拿到硬件证明，KBS 才回送镜像解密密钥。这样一来，即使云提供商能看到宿主机的全部内存，也既拿不到镜像明文，也拿不到解密密钥。](/images/posts/kubernetes/521-confidential-kubernetes/02-coco-attestation.svg)
 
 CoCo 有多种部署模型。由于 Kubernetes 控制平面位于 TCB 之外，CoCo 适用于托管环境。CoCo 也可以运行在不支持嵌套虚拟化的虚拟环境中——借助一个在云端启动 Pod VM 的 API 适配器实现。CoCo 还能运行在裸金属上，即使在多租户环境中也提供强隔离。
 

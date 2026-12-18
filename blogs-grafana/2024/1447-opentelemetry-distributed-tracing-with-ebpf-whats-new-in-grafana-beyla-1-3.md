@@ -17,11 +17,11 @@
 
 ## 导读
 
-Grafana Beyla 是一个开源的 eBPF 自动插桩工具，自从我们[推出这个项目](/blog/2023/09/13/grafana-beyla-open-source-ebpf-auto-instrumentation/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text)以来，它就能产生 [OpenTelemetry](/opentelemetry-report/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text) trace span。然而早期版本的 Grafana Beyla 产生的 trace 是单 span 的 OpenTelemetry trace —— 也就是说，trace 上下文信息局限于单个服务的视角。Beyla 能接收传递给被插桩服务的 TraceID，但无法把它向上游传播到其他服务。（全文分 3 个小节展开。）
+Grafana Beyla 是一个开源的 eBPF 自动插桩工具，自从我们[推出这个项目](https://grafana.com/blog/2023/09/13/grafana-beyla-open-source-ebpf-auto-instrumentation/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text)以来，它就能产生 [OpenTelemetry](https://grafana.com/opentelemetry-report/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text) trace span。然而早期版本的 Grafana Beyla 产生的 trace 是单 span 的 OpenTelemetry trace —— 也就是说，trace 上下文信息局限于单个服务的视角。Beyla 能接收传递给被插桩服务的 TraceID，但无法把它向上游传播到其他服务。（全文分 3 个小节展开。）
 
 ---
 
-既然完整的分布式追踪是生产环境里极好的调试工具，我们就在自动分布式追踪这个目标上取得了显著进展 —— 先是 [Beyla 1.2](/blog/2024/01/24/grafana-beyla-1.2-release-ebpf-auto-instrumentation-with-full-kubernetes-support/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text)，最近则是 [Beyla 1.3](https://github.com/grafana/beyla/releases/tag/v1.3.1) 版本。我们用了两种不同的方法 —— 自动 header 注入与黑盒上下文传播 —— 让它们协同工作，尽可能提供完整的分布式追踪能力。
+既然完整的分布式追踪是生产环境里极好的调试工具，我们就在自动分布式追踪这个目标上取得了显著进展 —— 先是 [Beyla 1.2](https://grafana.com/blog/2024/01/24/grafana-beyla-1.2-release-ebpf-auto-instrumentation-with-full-kubernetes-support/?pg=opentelemetry-distributed-tracing-with-ebpf-whats-new-in-grafana-beyla-1-3&plcmt=in-text)，最近则是 [Beyla 1.3](https://github.com/grafana/beyla/releases/tag/v1.3.1) 版本。我们用了两种不同的方法 —— 自动 header 注入与黑盒上下文传播 —— 让它们协同工作，尽可能提供完整的分布式追踪能力。
 
 本文会概述这两种方法：它们如何工作、当前有什么限制，以及将来会如何演进。
 
@@ -89,7 +89,7 @@ Beyla 1.3 在许多场景下交付了 OpenTelemetry 分布式追踪支持，而�
 
 > 💡 **译注**：几个关键点。第一，**单 span trace** 的问题不在于「只有一个 span」，而在于无法把多个服务的 span 串成一条链 —— 于是你看到的永远是「某个服务自己」，而不是「一次用户请求经过了谁」，这才是分布式追踪的价值所在。第二，**lockdown 模式**是内核的一种安全姿态：`integrity` 防止内核被篡改，`security` 更进一步限制用户态对内核的访问；eBPF 中能改写用户内存的 helper（如 `bpf_probe_write_user`）在这两种模式下都会受限，所以 Beyla 选择检测后自动降级而不是报错退出。第三，**黑盒传播**之所以只需单节点，是因为映射表存在 Beyla 的 eBPF map（内核态内存）里 —— 换节点就没有这张表了。第四，**sys_clone** 是 Linux 创建线程/进程的系统调用（pthread_create 底层也走它），跟踪它相当于间接画出线程家谱；但线程池里的线程是提前创建、之后被复用的，真正「交接任务」的动作不经过 sys_clone，所以这条链会断。
 
-*想了解更多 Grafana Beyla 的分布式追踪，请看我们的[技术文档](/docs/beyla/latest/distributed-traces/?pg=blog&plcmt=body-txt)。想获得 Beyla 上手的逐步指引，可以参考这份[教程](/docs/beyla/latest/tutorial/getting-started/?pg=blog&plcmt=body-txt)。*
+*想了解更多 Grafana Beyla 的分布式追踪，请看我们的[技术文档](https://grafana.com/docs/beyla/latest/distributed-traces/?pg=blog&plcmt=body-txt)。想获得 Beyla 上手的逐步指引，可以参考这份[教程](https://grafana.com/docs/beyla/latest/tutorial/getting-started/?pg=blog&plcmt=body-txt)。*
 
 ---
 

@@ -22,19 +22,19 @@
 
 *本文已更新，以反映 Jira 数据源插件对 Grafana Cloud 用户可用性方面的变化。*
 
-作为 Grafana Labs 的解决方案工程师，我工作中很好玩的一部分，是去摸清新功能的各种细节，或者在插件还在开发阶段就拿它玩。所以当我听到风声说我们最新的 [Enterprise 插件](/grafana/plugins?enterprise=1&pg=want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can&plcmt=in-text)会是与 [Jira](https://www.atlassian.com/software/jira) 的集成时，我立刻听见了敏捷塞壬那熟悉的、被我遗忘已久的召唤，把我拉回当年在某个产品团队做技术文档的日子。
+作为 Grafana Labs 的解决方案工程师，我工作中很好玩的一部分，是去摸清新功能的各种细节，或者在插件还在开发阶段就拿它玩。所以当我听到风声说我们最新的 [Enterprise 插件](https://grafana.com/grafana/plugins?enterprise=1&pg=want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can&plcmt=in-text)会是与 [Jira](https://www.atlassian.com/software/jira) 的集成时，我立刻听见了敏捷塞壬那熟悉的、被我遗忘已久的召唤，把我拉回当年在某个产品团队做技术文档的日子。
 
 那份工作最初只是把「所有东西」写进 Atlassian 的 wiki 产品 Confluence，后来很快就演变成还得兼任 Jira 管理员。我一头扎进敏捷软件开发那套一丝不苟的世界——魔法、计划和生活，全都发生在一次 sprint 的两个书挡之间。
 
-Jira 是一个几乎等同于团队协作与计划的软件开发工具，它看起来并不像那些通常会被拿来和 Grafana 搭配可视化的[数据源](/grafana/plugins/?pg=blog&plcmt=body-txt)阵容。但这恰恰是 Grafana 之所以好的地方：你可以用任何一种数据讲出一个有意义的可视化故事。真的。在一个晚上和我们的 Jira 插件厮混、重新熟悉了 issue type、workflow 和 Kanban board 之后，我得出一个斩钉截铁的结论：如果你还没用 Grafana 可视化你的 Jira issue，那你到底在拿你的人生做什么？
+Jira 是一个几乎等同于团队协作与计划的软件开发工具，它看起来并不像那些通常会被拿来和 Grafana 搭配可视化的[数据源](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)阵容。但这恰恰是 Grafana 之所以好的地方：你可以用任何一种数据讲出一个有意义的可视化故事。真的。在一个晚上和我们的 Jira 插件厮混、重新熟悉了 issue type、workflow 和 Kanban board 之后，我得出一个斩钉截铁的结论：如果你还没用 Grafana 可视化你的 Jira issue，那你到底在拿你的人生做什么？
 
-抛开这些戏剧性，我们非常兴奋（看得出来吗？）地介绍新的 [Jira 数据源插件](/grafana/plugins/grafana-jira-datasource?pg=blog&plcmt=body-txt)！它让组织里的各类用户——比如产品经理和开发者——对自己的开发过程获得完整洞察，更好地理解平均解决时长（mean time to resolution）、issue 吞吐量和 sprint velocity。用 Jira 数据配合 [Grafana transformations](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 做强大的分析，再把它和任何其他数据源的指标画在一起，软件团队就有能力持续微调自己的计划流程，交付得更快、更可靠。
+抛开这些戏剧性，我们非常兴奋（看得出来吗？）地介绍新的 [Jira 数据源插件](https://grafana.com/grafana/plugins/grafana-jira-datasource?pg=blog&plcmt=body-txt)！它让组织里的各类用户——比如产品经理和开发者——对自己的开发过程获得完整洞察，更好地理解平均解决时长（mean time to resolution）、issue 吞吐量和 sprint velocity。用 Jira 数据配合 [Grafana transformations](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 做强大的分析，再把它和任何其他数据源的指标画在一起，软件团队就有能力持续微调自己的计划流程，交付得更快、更可靠。
 
-*这个示例 sprint 状态 dashboard 把来自 Jira 的 story points、未关闭 ticket 等指标，和来自我们的 [GitHub 插件](/grafana/plugins/grafana-github-datasource?pg=blog&plcmt=body-txt)的 pull request 等代码仓库数据并排放在一起。*
+*这个示例 sprint 状态 dashboard 把来自 Jira 的 story points、未关闭 ticket 等指标，和来自我们的 [GitHub 插件](https://grafana.com/grafana/plugins/grafana-github-datasource?pg=blog&plcmt=body-txt)的 pull request 等代码仓库数据并排放在一起。*
 
 下图是这个查询链路的结构：Jira 插件只负责按 JQL 把 issue 取回来，聚合与派生字段全部交给 Grafana 侧的 transformations。
 
-{{< figure src="/images/posts/grafana/628-want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can/01-query-pipeline.svg" caption="Jira 数据进入 Grafana 的链路：插件用实例 URL 与 API token 走 REST API 取回 issue 字段，transformations 再做分组、连接与计算，最后落到 panel。" >}}
+![Jira 数据进入 Grafana 的链路：插件用实例 URL 与 API token 走 REST API 取回 issue 字段，transformations 再做分组、连接与计算，最后落到 panel。](/images/posts/grafana/628-want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can/01-query-pipeline.svg)
 
 ## 配置 Jira 插件
 
@@ -52,7 +52,7 @@ Jira Query Editor 会去 Jira 查询 issue，范围从 bug 到 user story 都可
 
 ## Jira 查询的 transformations
 
-表格视图是开始在 Grafana 里可视化 Jira issue 的好起点，但你还可以用 [transformations](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 进一步扩展和增强 JQL 查询，对 issue 数据做复杂计算，从而理解诸如「完成的 story points 与预估的对比」这类问题。
+表格视图是开始在 Grafana 里可视化 Jira issue 的好起点，但你还可以用 [transformations](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 进一步扩展和增强 JQL 查询，对 issue 数据做复杂计算，从而理解诸如「完成的 story points 与预估的对比」这类问题。
 
 在查询 Jira 数据源的同时，用 transformations 揉捏你的 issue 数据，挖出更深的洞察，并扩展可视化选项。在我们不断增长的 transformation 列表里，下面这三个最适合配合 JQL 使用，让你用上类似 SQL 的能力。
 
@@ -74,21 +74,21 @@ Jira Query Editor 会去 Jira 查询 issue，范围从 bug 到 user story 都可
 
 ## 模板变量、annotations 及其他
 
-通过在 JQL 表达式里定义并引用[变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，就能给 dashboard 开启动态过滤。比如建一个 sprint 状态 dashboard，在 sprint 名之间切换来对比过去和现在的 velocity；或者建一个任务状态 dashboard，按 assignee 过滤。
+通过在 JQL 表达式里定义并引用[变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，就能给 dashboard 开启动态过滤。比如建一个 sprint 状态 dashboard，在 sprint 名之间切换来对比过去和现在的 velocity；或者建一个任务状态 dashboard，按 assignee 过滤。
 
-把 [annotations](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 叠到任意 graph 上，就能把 Jira 里的事件（比如发布日期或 issue 创建时间）与其他数据源的时间序列（比如应用性能指标）关联起来。
+把 [annotations](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 叠到任意 graph 上，就能把 Jira 里的事件（比如发布日期或 issue 创建时间）与其他数据源的时间序列（比如应用性能指标）关联起来。
 
-还有别忘了 [alerts](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)！你完全可以给 Jira 的图表设置告警，比如当 sprint 预估偏离平均 velocity 时收到通知。有了 transformations、模板变量、annotations 和 alerts 这些 Grafana 能力，你能用 Jira 数据实现的东西真的没有边界——我们很期待听到你的用例。
+还有别忘了 [alerts](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)！你完全可以给 Jira 的图表设置告警，比如当 sprint 预估偏离平均 velocity 时收到通知。有了 transformations、模板变量、annotations 和 alerts 这些 Grafana 能力，你能用 Jira 数据实现的东西真的没有边界——我们很期待听到你的用例。
 
 ## 了解更多
 
-想进一步了解 Jira 插件（拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可证的用户可用），可以看 [Jira 解决方案页](/solutions/jira/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Jira&pg=blog&plcmt=body-txt)。
+想进一步了解 Jira 插件（拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可证的用户可用），可以看 [Jira 解决方案页](https://grafana.com/solutions/jira/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Jira&pg=blog&plcmt=body-txt)。
 
-如果你已经在用 Jira，[来跟我们说一声](/contact?pg=blog&plcmt=body-txt)。我们非常看重你对如何改进这个插件的反馈和想法。
+如果你已经在用 Jira，[来跟我们说一声](https://grafana.com/contact?pg=blog&plcmt=body-txt)。我们非常看重你对如何改进这个插件的反馈和想法。
 
-最后但同样重要的，感谢 [Scott Lepper](/author/scott_lepper/?pg=want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can&plcmt=in-text) 和 Andrew Hackmann 对这篇博客的协作。
+最后但同样重要的，感谢 [Scott Lepper](https://grafana.com/author/scott_lepper/?pg=want-to-visualize-software-development-insights-with-grafana-with-our-new-jira-enterprise-plugin-you-can&plcmt=in-text) 和 Andrew Hackmann 对这篇博客的协作。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Jira)**，包含无限 metrics、logs、traces 和用户数，长期保留，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Jira)**，包含无限 metrics、logs、traces 和用户数，长期保留，并可访问一个 Enterprise 插件。*
 
 ## 总结
 

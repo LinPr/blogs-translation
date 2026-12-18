@@ -44,7 +44,7 @@
 
 下图是两条路径的差别：
 
-{{< figure src="/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/01-stream-vs-batch.svg" caption="流式聚合在写入路径的内存里先算后写，写进 TSDB 的只有聚合结果；批式聚合先落原始数据，再由 recording rules 读回、计算、写回第二份序列。" >}}
+![流式聚合在写入路径的内存里先算后写，写进 TSDB 的只有聚合结果；批式聚合先落原始数据，再由 recording rules 读回、计算、写回第二份序列。](/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/01-stream-vs-batch.svg)
 
 ## M3 与 Thanos 的聚合实现
 
@@ -63,7 +63,7 @@ M3 的聚合走 roll-up rules：按固定间隔、跨多条 time series 做聚�
 
 下图是 M3 流式聚合的简化架构：
 
-{{< figure src="/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/02-m3-stream.svg" caption="M3 流式聚合：Coordinator 在写入路径上按 roll-up rules 聚合多条序列，重组为 counter/histogram/gauge 后才落 M3DB，原始数据可直接丢弃。" >}}
+![M3 流式聚合：Coordinator 在写入路径上按 roll-up rules 聚合多条序列，重组为 counter/histogram/gauge 后才落 M3DB，原始数据可直接丢弃。](/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/02-m3-stream.svg)
 
 ### 用 Thanos 做批式聚合
 
@@ -79,7 +79,7 @@ M3 的聚合走 roll-up rules：按固定间隔、跨多条 time series 做聚�
 
 下图是 Thanos 批式聚合的简化架构：
 
-{{< figure src="/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/03-thanos-batch.svg" caption="Thanos 批式聚合：Querier 通过 sidecar 读回原始 block，Ruler 按 recording rules 求值后把聚合结果写进对象存储，查询与写入是两轮独立的网络往返。" >}}
+![Thanos 批式聚合：Querier 通过 sidecar 读回原始 block，Ruler 按 recording rules 求值后把聚合结果写进对象存储，查询与写入是两轮独立的网络往返。](/images/posts/cncf/172-stream-vs-batch-leveraging-m3-and-thanos-for-real-time-aggregation/03-thanos-batch.svg)
 
 ## 怎么选：两种路径的优劣
 

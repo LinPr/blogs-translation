@@ -15,7 +15,7 @@
 
 ## 导读
 
-自 7 月以来，终端用户一直在一个厂商中立的空间——[月度讨论组](/community/end-user/discussion-group/)（也称终端用户讨论组）——聚会，讨论他们的 OpenTelemetry 采纳与落地实践。（全文分 3 个小节展开。）
+自 7 月以来，终端用户一直在一个厂商中立的空间——[月度讨论组](https://opentelemetry.io/community/end-user/discussion-group/)（也称终端用户讨论组）——聚会，讨论他们的 OpenTelemetry 采纳与落地实践。（全文分 3 个小节展开。）
 
 ---
 

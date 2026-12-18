@@ -22,7 +22,7 @@
 
 长期以来，管理员一直[希望](https://github.com/grafana/grafana/issues/14447)能强制规定告警规则两次评估之间的最小间隔。这对于限制那些不切实际的用户自定义告警规则很有用——它们评估得过于频繁，会给后端带来不必要的负载。
 
-[@Uepoch](https://github.com/uepoch) 主动承担了这项工作，[完成](https://github.com/grafana/grafana/pull/17279)了 Grafana 后端中这项配置所需的全部改动，我们最终[把它推了上去](https://github.com/grafana/grafana/pull/21188)，并在 Grafana [v6.6](/blog/2020/01/27/grafana-v6.6-released/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 中引入了这个特性。
+[@Uepoch](https://github.com/uepoch) 主动承担了这项工作，[完成](https://github.com/grafana/grafana/pull/17279)了 Grafana 后端中这项配置所需的全部改动，我们最终[把它推了上去](https://github.com/grafana/grafana/pull/21188)，并在 Grafana [v6.6](https://grafana.com/blog/2020/01/27/grafana-v6.6-released/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 中引入了这个特性。
 
 默认情况下，一条告警规则被设定为等待一分钟后再重新评估，但用户是可以改这个值的。现在，管理员可以通过设置新的配置项 `alerting.min_interval_seconds`，强制使用更契合自身服务器负载的间隔。
 
@@ -34,13 +34,13 @@
 
 下图示意这个覆盖关系如何决定最终生效的间隔：
 
-{{< figure src="/images/posts/grafana/359-new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency/01-min-interval.svg" caption="规则自身频率与全局下限比较后取较大值：30 秒被抬到 60 秒，且存量的旧规则同样受这个下限约束。" >}}
+![规则自身频率与全局下限比较后取较大值：30 秒被抬到 60 秒，且存量的旧规则同样受这个下限约束。](/images/posts/grafana/359-new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency/01-min-interval.svg)
 
 > 💡 **译注**：这里的关键词是「强制」而不是「默认」。Grafana 的告警评估是后端 scheduler 驱动的，每条规则一个 ticker，间隔越短意味着单位时间内对数据源的查询次数越多——而这些查询往往是整套监控里最贵的那部分（尤其接的是 CloudWatch、Stackdriver 这类按 API 调用计费的数据源）。把它做成管理员侧的全局配置而不是用户侧的默认值，是因为真正的成本承担者是平台方：单个用户看不到别人规则叠加后的总查询量，只有管理员有能力判断后端还能承受多密的评估。也正因为它会静默改变既有行为，UI 上那句「你的间隔会被覆盖」的警告不是装饰，而是避免用户误以为规则仍按 30 秒在跑。
 
 请注意，这同样会影响已经存在的告警规则：也就是说，如果某条规则创建之后管理员又施加了一个更高的全局间隔，用户仍然会被告知自己的间隔将被全局设置覆盖。
 
-进一步了解 [Grafana v6.6](/grafana/download?utm_source=blog&utm_campaign=v66&pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 稳定版，其中包含对 [Alerting](/docs/grafana/latest/alerting/notifications/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[CloudWatch](/grafana/plugins/cloudwatch?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Explore](/docs/grafana/latest/features/explore/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Loki](/oss/loki/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Graphite](/oss/graphite/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Stackdriver](/grafana/plugins/stackdriver?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 等组件的改进。
+进一步了解 [Grafana v6.6](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v66&pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 稳定版，其中包含对 [Alerting](https://grafana.com/docs/grafana/latest/alerting/notifications/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[CloudWatch](https://grafana.com/grafana/plugins/cloudwatch?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Loki](https://grafana.com/oss/loki/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Graphite](https://grafana.com/oss/graphite/?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text)、[Stackdriver](https://grafana.com/grafana/plugins/stackdriver?pg=new-in-grafana-6-6-forcing-minimum-alert-evaluation-frequency&plcmt=in-text) 等组件的改进。
 
 ---
 

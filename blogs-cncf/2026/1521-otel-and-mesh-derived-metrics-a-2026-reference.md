@@ -83,8 +83,7 @@ client_id="otel-demo.otel-demo.serviceaccount.identity.linkerd.cluster.local", .
 
 下图把两者放在同一张图上：
 
-{{< figure src="/images/posts/cncf/1521-otel-and-mesh-derived-metrics-a-2026-reference/01-layers.svg"
-    caption="两层指标的来源与落点：应用侧由 SDK 直接产出业务与延迟指标，网格侧由 proxy 在 4191 端口暴露、经独立 Collector 管线抓取后打上 layer=mesh，最终在 Grafana 里以两个数据源叠加到同一张图。" >}}
+![两层指标的来源与落点：应用侧由 SDK 直接产出业务与延迟指标，网格侧由 proxy 在 4191 端口暴露、经独立 Collector 管线抓取后打上 layer=mesh，最终在 Grafana 里以两个数据源叠加到同一张图。](/images/posts/cncf/1521-otel-and-mesh-derived-metrics-a-2026-reference/01-layers.svg)
 
 *Grafana 时间序列面板，标题为「p99 latency: mesh layer vs app layer」。多条彩色曲线表示 otel-demo namespace 内各 Pod 的 mesh 层 p99 延迟。底部一条单独的曲线表示 `cart.add_item` 操作的应用层 p99 延迟，单位为毫秒。*
 
@@ -171,8 +170,7 @@ service:
 
 下图展示这条管线如何拼合。网格指标经 Collector 流入 VictoriaMetrics；OTel Demo 的应用指标则留在它自带的 Prometheus 里。Grafana 把两者作为独立数据源读取，可下载的 dashboard 中那个混合面板正是这么接的：
 
-{{< figure src="/images/posts/cncf/1521-otel-and-mesh-derived-metrics-a-2026-reference/02-wiring.svg"
-    caption="两条采集路径并行：linkerd-proxy 的 4191 端点被 Collector 的 prometheus/mesh receiver 抓取，经 OTTL 过滤与 resource 打标后写入 VictoriaMetrics；OTel Demo 应用的指标仍留在自带 Prometheus；Grafana 以两个数据源把两层的延迟曲线叠到同一面板。" >}}
+![两条采集路径并行：linkerd-proxy 的 4191 端点被 Collector 的 prometheus/mesh receiver 抓取，经 OTTL 过滤与 resource 打标后写入 VictoriaMetrics；OTel Demo 应用的指标仍留在自带 Prometheus；Grafana 以两个数据源把两层的延迟曲线叠到同一面板。](/images/posts/cncf/1521-otel-and-mesh-derived-metrics-a-2026-reference/02-wiring.svg)
 
 Grafana dashboard 的 JSON 可随本文下载。它使用一个混合数据源面板：查询 A 从 VictoriaMetrics 拉 `response_latency_ms_bucket{layer="mesh"}`；查询 B 从你的 Prometheus 数据源拉 `app_cart_add_item_latency_seconds_bucket`。当工作负载既已 mesh 又有 OTel 插桩时，两条线都会出数。导入测试时要小心：两个数据源输入框都是 prometheus 类型，很容易误指向同一个源。请把网格那个输入映射到 VictoriaMetrics，把应用那个映射到你的 Prometheus。
 

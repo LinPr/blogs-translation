@@ -49,7 +49,7 @@ Events:
 
 在有 kube-iptables-tailer 之前，Box 的工程师要获取与自身网络策略相关的丢包信息，唯一办法是翻原始 iptables 日志、再去匹配自己的服务 IP。这样做体验很差，因为 iptables 日志里只有最基础的 IP 地址信息。把这些 IP 映射到具体 Pod 是件痛苦的事，尤其是在 Kubernetes 世界里——Pod 和容器都是临时的，IP 频繁变化。这个过程中我们的工程师要敲一堆手工命令。此外，iptables 日志会因为大量丢包而变得很噪，若 IP 地址被复用，应用负责人甚至可能拿到过期数据。借助 kube-iptables-tailer，开发者们的日子轻松多了。如下图所示，这个服务的原理可以分为三步：
 
-{{< figure src="/images/posts/kubernetes/279-introducing-kube-iptables-tailer/01-flow.svg" caption="三步链路：DaemonSet 每个节点 tail iptables 日志，parser 按前缀识别丢包并去重，再由 Kubernetes API 把 IP 映射成 Pod 并写入 Event。" >}}
+![三步链路：DaemonSet 每个节点 tail iptables 日志，parser 按前缀识别丢包并去重，再由 Kubernetes API 把 IP 映射成 Pod 并写入 Event。](/images/posts/kubernetes/279-introducing-kube-iptables-tailer/01-flow.svg)
 
 ### 1. 监听 iptables 日志文件的变化
 

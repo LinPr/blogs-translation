@@ -34,8 +34,7 @@ Cloudflare Workers 发布的指标并不是 Prometheus 格式，所以我们需�
 
 下图展示了这条数据流。
 
-{{< figure src="/images/posts/cncf/724-monitor-cloudflare-workers-using-prometheus-exporter/01-data-flow.svg"
-    caption="Cloudflare Workers 指标数据流：exporter 把只能经 API 查询的 push 型数据翻译成标准 `/metrics` 端点，Prometheus 抓取后再 remote write 到长期存储。" >}}
+![Cloudflare Workers 指标数据流：exporter 把只能经 API 查询的 push 型数据翻译成标准 `/metrics` 端点，Prometheus 抓取后再 remote write 到长期存储。](/images/posts/cncf/724-monitor-cloudflare-workers-using-prometheus-exporter/01-data-flow.svg)
 
 ### Cloudflare Prometheus Exporter
 

@@ -28,7 +28,7 @@ Kubernetes 已成为 DevOps 工程师在一台或多台服务器上部署、管�
 
 ## 为什么用 Prometheus 监控 Kubernetes 集群？
 
-[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 是一个开源工具，为云原生环境提供监控与告警能力。它从这些环境中采集指标数据并以时序数据形式存储，把带时间戳的信息记录在内存或本地磁盘中。
+[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 是一个开源工具，为云原生环境提供监控与告警能力。它从这些环境中采集指标数据并以时序数据形式存储，把带时间戳的信息记录在内存或本地磁盘中。
 
 你可以借助 [Prometheus Operator](https://github.com/prometheus-operator/prometheus-operator) 这类 Kubernetes operator 在集群上安装并配置 Prometheus。
 
@@ -48,8 +48,7 @@ Kubernetes operator 以略微不同的方式使用这套 controller 模式。它
 
 下图示意这套控制链路：你只声明 CRD，Operator 负责把声明翻译成真正在跑的 Prometheus。
 
-{{< figure src="/images/posts/grafana/1101-how-to-monitor-kubernetes-clusters-with-the-prometheus-operator/01-operator-arch.svg"
-    caption="Prometheus Operator 的控制链路：CRD 声明期望状态，Operator 监听变更并调谐，最终生成 Prometheus Pod 的抓取配置；Grafana 只与 Prometheus 的查询接口交互。" >}}
+![Prometheus Operator 的控制链路：CRD 声明期望状态，Operator 监听变更并调谐，最终生成 Prometheus Pod 的抓取配置；Grafana 只与 Prometheus 的查询接口交互。](/images/posts/grafana/1101-how-to-monitor-kubernetes-clusters-with-the-prometheus-operator/01-operator-arch.svg)
 
 ## 使用 Kubernetes operator 的好处
 
@@ -266,8 +265,7 @@ kubectl apply -f service_monitor.yaml
 
 下图说明选择器如何把 Service 与 ServiceMonitor 对应起来。
 
-{{< figure src="/images/posts/grafana/1101-how-to-monitor-kubernetes-clusters-with-the-prometheus-operator/02-servicemonitor.svg"
-    caption="ServiceMonitor 的选择链路：selector 通过 label 匹配 Service，endpoints 中的 path 与 interval 决定 Prometheus 从哪个端点、以多高频率抓取。" >}}
+![ServiceMonitor 的选择链路：selector 通过 label 匹配 Service，endpoints 中的 path 与 interval 决定 Prometheus 从哪个端点、以多高频率抓取。](/images/posts/grafana/1101-how-to-monitor-kubernetes-clusters-with-the-prometheus-operator/02-servicemonitor.svg)
 
 ### 用 CRD 对象配置 Prometheus Operator
 
@@ -275,7 +273,7 @@ Prometheus Operator 提供多种 CRD，可应用到集群中管理你的 Prometh
 
 ## 在 Kubernetes 集群中部署 Grafana
 
-接下来，我们看看如何在 Kubernetes 中部署 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt)。Grafana 让你无论指标存在哪里，都能查询、可视化、告警并理解它们。
+接下来，我们看看如何在 Kubernetes 中部署 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt)。Grafana 让你无论指标存在哪里，都能查询、可视化、告警并理解它们。
 
 在终端中运行以下命令：
 
@@ -353,7 +351,7 @@ Kubernetes 管理员和用户常常为部署与管理复杂应用而头疼，而
 
 你固然可以把 operator 视作在一个本就复杂的系统里又多出的一层抽象，但它带来的效率提升不应被轻视。把配置与运维流程自动化，能腾出时间去从事更好、更有创新性的工作。
 
-*如果你有兴趣监控 Kubernetes 集群，但不想全靠自己动手，我们提供 [Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)——这是适用于各种 Kubernetes 使用程度的完整方案，开箱即可访问 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，还有预置的 dashboard 与告警。所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户（包括慷慨的免费套餐用户）都可以使用 Kubernetes Monitoring。如果还没有 Grafana Cloud 账号，你可以[今天注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*如果你有兴趣监控 Kubernetes 集群，但不想全靠自己动手，我们提供 [Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)——这是适用于各种 Kubernetes 使用程度的完整方案，开箱即可访问 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，还有预置的 dashboard 与告警。所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户（包括慷慨的免费套餐用户）都可以使用 Kubernetes Monitoring。如果还没有 Grafana Cloud 账号，你可以[今天注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

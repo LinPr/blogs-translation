@@ -57,7 +57,7 @@
 
 记住时间：**1 月 30 日，太平洋时间上午 10 点 / 格林尼治时间下午 6 点 / 中欧时间下午 7 点**！
 
-把活动添加到你的日历：[Google](https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20250130T180000Z%2F20250130T190000Z&details=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring%20%0AJanuary%2030th%202025%2C%20at%2010%20am%20PT%20%2F%206%20pm%20GMT%20%2F%207%20pm%20CET%0Ahttps%3A%2F%2Fyoutu.be%2FdeDo_keTxjs&location=Online&text=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring)、[Outlook](https://outlook.live.com/calendar/0/action/compose?allday=false&body=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring%20%0AJanuary%2030th%202025%2C%20at%2010%20am%20PT%20%2F%206%20pm%20GMT%20%2F%207%20pm%20CET%0Ahttps%3A%2F%2Fyoutu.be%2FdeDo_keTxjs&enddt=2025-01-30T21%3A00%3A00&location=Online&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=2025-01-30T20%3A00%3A00&subject=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring)、[Apple](/blog/tech-talk-streems/a-deep-dive-into-blackbox-monitoring/victoriametrics_tech_talk_stream_deep_dive_into_blackbox_monitoring.ics)。
+把活动添加到你的日历：[Google](https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20250130T180000Z%2F20250130T190000Z&details=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring%20%0AJanuary%2030th%202025%2C%20at%2010%20am%20PT%20%2F%206%20pm%20GMT%20%2F%207%20pm%20CET%0Ahttps%3A%2F%2Fyoutu.be%2FdeDo_keTxjs&location=Online&text=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring)、[Outlook](https://outlook.live.com/calendar/0/action/compose?allday=false&body=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring%20%0AJanuary%2030th%202025%2C%20at%2010%20am%20PT%20%2F%206%20pm%20GMT%20%2F%207%20pm%20CET%0Ahttps%3A%2F%2Fyoutu.be%2FdeDo_keTxjs&enddt=2025-01-30T21%3A00%3A00&location=Online&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=2025-01-30T20%3A00%3A00&subject=VictoriaMetrics%20Tech%20Talk%20Stream%3A%20A%20Deep%20Dive%20into%20Blackbox%20Monitoring)、[Apple](https://victoriametrics.com/blog/tech-talk-streems/a-deep-dive-into-blackbox-monitoring/victoriametrics_tech_talk_stream_deep_dive_into_blackbox_monitoring.ics)。
 
 > 💡 **译注**：blackbox 监控（黑盒监控）与白盒监控相对。白盒监控是从系统**内部**采集指标（CPU、GC、请求延迟、队列长度等），依赖被测服务主动暴露数据；blackbox 监控则是从**外部**以用户视角发起探测——发一个 HTTP 请求、查一次 DNS、ping 一下主机、握一次 TLS——只看「能不能通、快不快、证书什么时候过期」。它的价值恰恰在于：被探测的服务不需要任何插桩，甚至不需要是可观测的系统，只要能被访问就能被监控。因此它特别适合探测第三方依赖、关键业务入口、证书到期这类「用户能感知到的问题」。
 
@@ -91,10 +91,10 @@
         「用户能不能用」——不依赖内部插桩，坏没坏一探便知
 ```
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
-- [timeseries](/blog/tags/timeseries/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
 
 ---
 

@@ -45,8 +45,7 @@
 
 下图把两种思路的分水岭摆在了一起——差异不在技术栈，而在「默认信任谁」。
 
-{{< figure src="/images/posts/cncf/990-what-is-zero-trust-authorization/01-perimeter-vs-zta.svg"
-    caption="边界模型赌「进来的人可信」，ZTA 假设「进来的人可能已被攻陷」；一切后续机制的差别都源于这条假设。" >}}
+![边界模型赌「进来的人可信」，ZTA 假设「进来的人可能已被攻陷」；一切后续机制的差别都源于这条假设。](/images/posts/cncf/990-what-is-zero-trust-authorization/01-perimeter-vs-zta.svg)
 
 ## ZTA 为什么会出现
 
@@ -78,8 +77,7 @@
 
 一次访问请求在 ZTA 下要经过的判定链路如下——注意每一环都可能直接否决。
 
-{{< figure src="/images/posts/cncf/990-what-is-zero-trust-authorization/02-request-decision.svg"
-    caption="授权不是一次性动作：请求先被确认主体身份与设备上下文，再由策略引擎求值，最后才谈得上放行或拒绝。" >}}
+![授权不是一次性动作：请求先被确认主体身份与设备上下文，再由策略引擎求值，最后才谈得上放行或拒绝。](/images/posts/cncf/990-what-is-zero-trust-authorization/02-request-decision.svg)
 
 ## ZTA 的优势
 

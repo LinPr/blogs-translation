@@ -20,20 +20,19 @@ Linux 实例出问题时，指标往往只能告诉你「什么时候开始不�
 
 ---
 
-我们很高兴地宣布，升级版 [Linux Node 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text) 已在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中可用，它带来了把日志与既有指标关联可视化的能力。此外还包含一个新的预置仪表盘，基于 USE 方法构建，重点展示资源的利用率（utilization）、饱和度（saturation）与错误（errors）。
+我们很高兴地宣布，升级版 [Linux Node 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text) 已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中可用，它带来了把日志与既有指标关联可视化的能力。此外还包含一个新的预置仪表盘，基于 USE 方法构建，重点展示资源的利用率（utilization）、饱和度（saturation）与错误（errors）。
 
 ![Linux Node 集成在 Grafana Cloud 中的仪表盘](https://a-us.storyblok.com/f/1022730/845bec7d75/linux-node-integration-in-grafana-cloud.png/m/filters:format(webp):quality(90)/)
 
 下图是整个链路的形状——指标与日志走同一条采集路径，但分别入库，只在查询时才被放到一起：
 
-{{< figure src="/images/posts/grafana/927-how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud/01-correlation-flow.svg"
-    caption="Linux Node 集成的采集与关联路径：Grafana Agent 同时抓指标和日志，两者进入 Grafana Cloud 后各自成库，仪表盘靠同一时间轴把异常曲线与对应日志对齐。" >}}
+![Linux Node 集成的采集与关联路径：Grafana Agent 同时抓指标和日志，两者进入 Grafana Cloud 后各自成库，仪表盘靠同一时间轴把异常曲线与对应日志对齐。](/images/posts/grafana/927-how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud/01-correlation-flow.svg)
 
 ## Linux Node 集成这次升级为什么值得关注
 
 就排查 Linux 实例问题而言，这次 Linux Node 集成的升级是一个转折点，因为有时候只有指标是不够的。指标可能只暴露出问题的症状，而日志才能真正告诉你问题的根因是什么。
 
-在新的日志能力于 Linux Node 集成的所有预置仪表盘中启用之后，再加上同样随集成提供的 [16 条告警](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text#alerts)，你可以直接跳到指标开始出现异常行为的那个具体时间点，并把它与实例日志关联起来——日志来自哪几个文件取决于你的发行版：
+在新的日志能力于 Linux Node 集成的所有预置仪表盘中启用之后，再加上同样随集成提供的 [16 条告警](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text#alerts)，你可以直接跳到指标开始出现异常行为的那个具体时间点，并把它与实例日志关联起来——日志来自哪几个文件取决于你的发行版：
 
 - **应用日志：** `/var/log/syslog` 或 `/var/log/messages`
 - **认证日志：** `/var/log/auth.log` 或 `/var/log/secure`
@@ -49,11 +48,11 @@ Linux 实例出问题时，指标往往只能告诉你「什么时候开始不�
 
 ## 开始使用 Linux Node 集成
 
-关于如何配置 Grafana Agent 抓取你的日志文件的细节，请参阅我们的 [Linux Node 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text)。
+关于如何配置 Grafana Agent 抓取你的日志文件的细节，请参阅我们的 [Linux Node 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text)。
 
 不妨试试最新版本的 Grafana Cloud Linux Node 集成，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #integrations 频道联系我们。
 
-*Grafana Cloud 是上手指标、日志、trace 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手指标、日志、trace 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

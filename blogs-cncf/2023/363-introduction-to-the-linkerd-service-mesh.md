@@ -51,8 +51,7 @@ Kubernetes 只承担一件主要任务：调度容器。是的，它有自愈、
 
 安全——尤其是 mTLS/加密这一块——正是工程师最初选择服务网格的一大原因。服务网格还有很多其他好处，但数据包/网络加密往往是最先驱动采用的那一项。
 
-{{< figure src="/images/posts/cncf/363-introduction-to-the-linkerd-service-mesh/01-mtls-compare.svg"
-    caption="有没有 sidecar 的区别：注入之前东西向流量是明文、网络内部任意 Pod 可直连；注入之后每个 Pod 多一个 linkerd-proxy，流量在网格内被自动加密。" >}}
+![有没有 sidecar 的区别：注入之前东西向流量是明文、网络内部任意 Pod 可直连；注入之后每个 Pod 多一个 linkerd-proxy，流量在网格内被自动加密。](/images/posts/cncf/363-introduction-to-the-linkerd-service-mesh/01-mtls-compare.svg)
 
 ### 服务网格的可靠性能力
 
@@ -213,8 +212,7 @@ linkerd/linkerd-control-plane
  kubectl rollout restart -n sock-shop deployments
 ```
 
-{{< figure src="/images/posts/cncf/363-introduction-to-the-linkerd-service-mesh/02-sidecar-path.svg"
-    caption="一次东西向调用实际走过的路径：业务容器只和本地 sidecar 打交道，真正的跨 Pod 传输由两侧 linkerd-proxy 建立 mTLS 隧道完成。" >}}
+![一次东西向调用实际走过的路径：业务容器只和本地 sidecar 打交道，真正的跨 Pod 传输由两侧 linkerd-proxy 建立 mTLS 隧道完成。](/images/posts/cncf/363-introduction-to-the-linkerd-service-mesh/02-sidecar-path.svg)
 
 ### **用 Linkerd 查看应用**
 

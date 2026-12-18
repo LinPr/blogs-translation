@@ -64,8 +64,7 @@ AWS 解决方案工程负责人 Michael Hausenblas 发起的这个投票，很�
 
 下图是持续性能分析的数据流——采样在进程内持续发生，因此历史任意时刻都能回查：
 
-{{< figure src="/images/posts/grafana/912-what-is-continuous-profiling/01-profiling-flow.svg"
-    caption="持续性能分析的数据流：语言 SDK 或 eBPF agent 周期性采样，Pyroscope Server 按标签聚合后压缩落盘，UI 按时间范围查询火焰图。" >}}
+![持续性能分析的数据流：语言 SDK 或 eBPF agent 周期性采样，Pyroscope Server 按标签聚合后压缩落盘，UI 按时间范围查询火焰图。](/images/posts/grafana/912-what-is-continuous-profiling/01-profiling-flow.svg)
 
 在 Pyroscope，我们确实在用 Pyroscope 分析自己的服务器，并且遇到过很多次这样的情形：profiling 帮我们找出性能问题，省下大量时间和金钱。话说回来，在任何组织里，理解资源利用率并由此做高效分配，可能就是「一家健康、用户（和员工）都开心的公司」与「一家混乱、所有人到处救火、用户受罪的公司」之间的差别。
 
@@ -77,7 +76,7 @@ Pyroscope 还提供多语言支持、临时（ad-hoc）profiling、profile 分�
 
 ## Pyroscope 的独特之处
 
-Pyroscope 是开源的，这意味着它比云厂商提供的 profiler 更容易上手试起来。Pyroscope 的[自研存储引擎](/docs/pyroscope/latest/?pg=what-is-continuous-profiling&plcmt=in-text)是**语言无关**的，所以任何来源的 profiling 数据——从 [rbspy](https://rbspy.github.io/) 到 [eBPF](https://ebpf.io/)，甚至像 Bloomberg 的 [Memray](https://bloomberg.github.io/memray/) 这类新 profiler——都能方便地把数据发给 Pyroscope，并由它高效地压缩、存储和查询。
+Pyroscope 是开源的，这意味着它比云厂商提供的 profiler 更容易上手试起来。Pyroscope 的[自研存储引擎](https://grafana.com/docs/pyroscope/latest/?pg=what-is-continuous-profiling&plcmt=in-text)是**语言无关**的，所以任何来源的 profiling 数据——从 [rbspy](https://rbspy.github.io/) 到 [eBPF](https://ebpf.io/)，甚至像 Bloomberg 的 [Memray](https://bloomberg.github.io/memray/) 这类新 profiler——都能方便地把数据发给 Pyroscope，并由它高效地压缩、存储和查询。
 
 ![多种来源的 profiling 数据汇入 Pyroscope](https://a-us.storyblok.com/f/1022730/a9da0cc004/pyroscope-agents.png)
 
@@ -89,7 +88,7 @@ Pyroscope 在设计上也力求人人都能用。尤其是 Pyroscope UI，被设
 
 ## 如何开始使用 Pyroscope
 
-上手持续性能分析最简单的方式之一就是安装 Pyroscope。想了解如何在你的代码或应用里使用持续性能分析，我们建议你跑一跑 [GitHub 上的 examples 目录](https://github.com/grafana/pyroscope/tree/main/examples)里最贴近你场景的 Docker 化示例，或者看看[这里的安装指南](/docs/pyroscope/latest/get-started/?pg=what-is-continuous-profiling&plcmt=in-text)。
+上手持续性能分析最简单的方式之一就是安装 Pyroscope。想了解如何在你的代码或应用里使用持续性能分析，我们建议你跑一跑 [GitHub 上的 examples 目录](https://github.com/grafana/pyroscope/tree/main/examples)里最贴近你场景的 Docker 化示例，或者看看[这里的安装指南](https://grafana.com/docs/pyroscope/latest/get-started/?pg=what-is-continuous-profiling&plcmt=in-text)。
 
 如果上手过程中需要帮助，可以加入[社区 Slack](https://pyroscope.slack.com/join/shared_invite/zt-188djmr07-fGVF19hFTPZrLCFJAgwPyw#/shared-invite/email)，或者在 [GitHub](https://github.com/grafana/pyroscope) 上关注 Pyroscope！
 

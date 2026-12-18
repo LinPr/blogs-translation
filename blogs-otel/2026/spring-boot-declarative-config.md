@@ -16,19 +16,19 @@
 
 ## 导读
 
-OpenTelemetry [Spring Boot starter](/docs/zero-code/java/spring-boot-starter/) 从 2.26.0 版本起支持声明式配置——也就是 [Java agent 在 2025 年底引入](/blog/2025/declarative-config/)的那套 YAML schema，如今内嵌进 `application.yaml`。这篇文章追踪 `OTEL_SERVICE_NAME=petclinic` 这个环境变量在新世界里做了什么，以及接缝在哪里。（全文分 9 个小节展开。）
+OpenTelemetry [Spring Boot starter](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/) 从 2.26.0 版本起支持声明式配置——也就是 [Java agent 在 2025 年底引入](https://opentelemetry.io/blog/2025/declarative-config/)的那套 YAML schema，如今内嵌进 `application.yaml`。这篇文章追踪 `OTEL_SERVICE_NAME=petclinic` 这个环境变量在新世界里做了什么，以及接缝在哪里。（全文分 9 个小节展开。）
 
 ---
 
 > [!TIP] 时间紧？
 >
-> 直接跳到 [Spring Boot starter 声明式配置文档](/docs/zero-code/java/spring-boot-starter/declarative-configuration/)，把你的 `application.properties` 粘到[交互式转换器](/docs/zero-code/java/spring-boot-starter/declarative-configuration/#convert-your-existing-configuration)里，或在 [Ecosystem Explorer](https://explorer.opentelemetry.io/java-agent/configuration/builder) 里选好 SDK 配置并把目标设为 Spring Boot starter。等有空喝杯咖啡再回来看故事。
+> 直接跳到 [Spring Boot starter 声明式配置文档](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/declarative-configuration/)，把你的 `application.properties` 粘到[交互式转换器](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/declarative-configuration/#convert-your-existing-configuration)里，或在 [Ecosystem Explorer](https://explorer.opentelemetry.io/java-agent/configuration/builder) 里选好 SDK 配置并把目标设为 Spring Boot starter。等有空喝杯咖啡再回来看故事。
 
 多年来，环境变量（以及它们的 JVM `-D` 表亲）是配置 OpenTelemetry SDK 的唯一方式：每个 exporter、每个 sampler、每个要采集的 header，都以一长串 `OTEL_*` 变量的扁平列表来表达。
 
-自 OpenTelemetry Spring Boot starter 2.26.0 起，这份列表有了一个新伙伴。SDK 的[声明式配置 schema](/docs/languages/sdk-configuration/declarative-configuration/) 是一棵 YAML 树，能按 SDK 实际运行的形状描述整条遥测管道（每个 processor、每个 exporter、每个嵌套选项）。
+自 OpenTelemetry Spring Boot starter 2.26.0 起，这份列表有了一个新伙伴。SDK 的[声明式配置 schema](https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/) 是一棵 YAML 树，能按 SDK 实际运行的形状描述整条遥测管道（每个 processor、每个 exporter、每个嵌套选项）。
 
-过去环境变量说不出口的事，Spring starter 用户得写一个 `@Bean`。Java agent 用户则得写一整个[扩展](/docs/zero-code/java/agent/extensions/)，单独打包成 jar 与 agent 一起发布——这门槛相当高。
+过去环境变量说不出口的事，Spring starter 用户得写一个 `@Bean`。Java agent 用户则得写一整个[扩展](https://opentelemetry.io/docs/zero-code/java/agent/extensions/)，单独打包成 jar 与 agent 一起发布——这门槛相当高。
 
 有了这些新变更，schema 搬进了你的 `application.yaml`，统一收在一个 `otel:` key 下。环境变量仍可用，但作用范围变窄了：`OTEL_SERVICE_NAME` 会落地为一条 resource 属性，因为有一个 service-name detector 在启动时读取它；而你在 YAML 里写的任何 `${VAR:default}` 占位符，都会按名字把对应环境变量拉进来。除此之外，YAML 是唯一的真相来源。
 
@@ -57,9 +57,9 @@ otel:
 
 ## 单靠环境变量翻不过的墙
 
-环境变量覆盖的是一份固定的内置选项清单：通过 `OTEL_TRACES_SAMPLER` 选[一组固定的 sampler](/docs/languages/sdk-configuration/general/#otel_traces_sampler)，通过 `OTEL_EXPORTER_OTLP_*` 配置标准 OTLP exporter，以及常见的信号开关 flag。这份目录之外的一切（自定义 rule-based sampler、调试管道上的第二个 OTLP exporter、baggage processor、SDK 暴露的任何嵌套选项）都落在环境变量模型之外。声明式配置解锁了树结构的其余部分。
+环境变量覆盖的是一份固定的内置选项清单：通过 `OTEL_TRACES_SAMPLER` 选[一组固定的 sampler](https://opentelemetry.io/docs/languages/sdk-configuration/general/#otel_traces_sampler)，通过 `OTEL_EXPORTER_OTLP_*` 配置标准 OTLP exporter，以及常见的信号开关 flag。这份目录之外的一切（自定义 rule-based sampler、调试管道上的第二个 OTLP exporter、baggage processor、SDK 暴露的任何嵌套选项）都落在环境变量模型之外。声明式配置解锁了树结构的其余部分。
 
-starter 文档页里有一个大多数团队第一天就需要的小例子：[把 actuator endpoint 排除出 tracing](/docs/zero-code/java/spring-boot-starter/programmatic-configuration/#exclude-actuator-endpoints-from-tracing)。以前这要通过一个 `@Configuration` 类完成：
+starter 文档页里有一个大多数团队第一天就需要的小例子：[把 actuator endpoint 排除出 tracing](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/programmatic-configuration/#exclude-actuator-endpoints-from-tracing)。以前这要通过一个 `@Configuration` 类完成：
 
 ```java
 @Configuration
@@ -98,7 +98,7 @@ otel:
 
 > [!NOTE] 一种替代方案：可组合的 rule-based sampler
 >
-> schema 也有可组合的 rule-based sampler（在[配置类型参考](/docs/specs/otel-config/types/)里位于 `composite/development.rule_based`），用更丰富的规则语法达到同样目的：带 includes/excludes 的属性模式、多条件匹配、span-kind 过滤、父状态、任意嵌套组合。上面的例子继续用 `rule_based_routing`，是因为 OTel Java 长期推荐用这个 sampler 处理该问题，而 `composite/development` 路径仍带 `*/development` 后缀，直到可组合 schema 稳定。SDK 配置仓库里有一个可运行的[示例](https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0/snippets/Sampler_rule_based_kitchen_sink.yaml#L10-L53)。
+> schema 也有可组合的 rule-based sampler（在[配置类型参考](https://opentelemetry.io/docs/specs/otel-config/types/)里位于 `composite/development.rule_based`），用更丰富的规则语法达到同样目的：带 includes/excludes 的属性模式、多条件匹配、span-kind 过滤、父状态、任意嵌套组合。上面的例子继续用 `rule_based_routing`，是因为 OTel Java 长期推荐用这个 sampler 处理该问题，而 `composite/development` 路径仍带 `*/development` 后缀，直到可组合 schema 稳定。SDK 配置仓库里有一个可运行的[示例](https://github.com/open-telemetry/opentelemetry-configuration/blob/v1.0.0/snippets/Sampler_rule_based_kitchen_sink.yaml#L10-L53)。
 
 本文余下部分跟随 `OTEL_SERVICE_NAME` 走过它进入 SDK 的三个阶段。
 
@@ -146,7 +146,7 @@ OTEL_TRACER_PROVIDER_PROCESSORS_0_BATCH_EXPORTER_OTLP_HTTP_ENDPOINT=http://colle
 >
 > 按名字向 Spring 索要这个 property 会正常返回这个值。Spring 的 relaxed binding 早就知道 `OTEL_..._ENDPOINT` 是 `otel....endpoint` 的另一种写法，包括方括号也照办。
 >
-> “我有一棵配置树”这种场景，Spring 的常见做法是用 [`@ConfigurationProperties`](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties) 类：声明一个形状与配置树一致的 Java POJO，标注属性前缀，Spring 会把所有来源绑定上去。OTel SDK schema 是横跨众多多态层级的数百个属性（每种 exporter、每种 sampler、每种 processor 类型），从一个仍在演进的 YAML schema[生成](/docs/languages/sdk-configuration/declarative-configuration/)而来。手写 POJO 树去镜像它，会成为第二个真相来源，永远落后于第一个。最优解是从 schema _生成_ POJO（SDK 的 DC schema 加上尚不存在的 `distribution.*` 和 `instrumentation/development.*` 子树 schema）；同一份生成的描述也能驱动 Spring 用于 IDE 补全的 JSON metadata。Java 插桩团队在 [opentelemetry-java-instrumentation#14083](https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/14083) 把它列为未来改进。
+> “我有一棵配置树”这种场景，Spring 的常见做法是用 [`@ConfigurationProperties`](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties) 类：声明一个形状与配置树一致的 Java POJO，标注属性前缀，Spring 会把所有来源绑定上去。OTel SDK schema 是横跨众多多态层级的数百个属性（每种 exporter、每种 sampler、每种 processor 类型），从一个仍在演进的 YAML schema[生成](https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/)而来。手写 POJO 树去镜像它，会成为第二个真相来源，永远落后于第一个。最优解是从 schema _生成_ POJO（SDK 的 DC schema 加上尚不存在的 `distribution.*` 和 `instrumentation/development.*` 子树 schema）；同一份生成的描述也能驱动 Spring 用于 IDE 补全的 JSON metadata。Java 插桩团队在 [opentelemetry-java-instrumentation#14083](https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/14083) 把它列为未来改进。
 >
 > 于是 starter 做了一件 Spring 罕见的事：直接遍历每个 `PropertySource`，收集以 `otel.` 开头的 key。这次遍历会看到 YAML 来源里带方括号的名字（`otel.tracer_provider.processors[0]...`），也会看到环境变量来源里带下划线的名字（`OTEL_TRACER_..._ENDPOINT`）；Spring 的重命名只发生在你 _解析_ property 时，而不是你 _列举_ property 时。随后 Jackson 把收集到的 key 绑定到 _生成的_ 配置模型上，它始终与线上 schema 一致。
 >
@@ -222,14 +222,14 @@ _Spring 守住前门。SDK 永远看不到原始 `${VAR}`、profile 名或 prope
 
 两个起点，都已就绪：
 
-- **你已经有 `application.properties`？** 把它粘到文档页的[交互式转换器](/docs/zero-code/java/spring-boot-starter/declarative-configuration/#convert-your-existing-configuration)里。出来的 YAML 可直接丢进 `application.yaml`。
+- **你已经有 `application.properties`？** 把它粘到文档页的[交互式转换器](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/declarative-configuration/#convert-your-existing-configuration)里。出来的 YAML 可直接丢进 `application.yaml`。
 - **全新项目？** [OpenTelemetry Ecosystem Explorer](https://explorer.opentelemetry.io/java-agent/configuration/builder) 可交互式生成声明式配置 YAML：选好 exporter、sampler、插桩，复制结果。新的 Spring Boot starter 目标模式会把输出包到 `otel:` 下，并使用正确的 `distribution.spring_starter.*` key。
 
 ## 注意事项
 
-- **Spring Boot 3.5+ 上必须做依赖管理。** Spring Boot 3.5 自带一份 OpenTelemetry 版本钉，与 starter 所需的版本冲突。请在 `dependencyManagement` 里导入 OTel 插桩 BOM（见[文档](/docs/zero-code/java/spring-boot-starter/getting-started/#dependency-management)）。否则启动时会看到 `NoClassDefFoundError: io/opentelemetry/common/ComponentLoader`。
+- **Spring Boot 3.5+ 上必须做依赖管理。** Spring Boot 3.5 自带一份 OpenTelemetry 版本钉，与 starter 所需的版本冲突。请在 `dependencyManagement` 里导入 OTel 插桩 BOM（见[文档](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/getting-started/#dependency-management)）。否则启动时会看到 `NoClassDefFoundError: io/opentelemetry/common/ComponentLoader`。
 - **时长以毫秒为单位，写成数字。** 用 `5000`，不要用 `5s`。
-- **编程式自定义的形状变了。** `AutoConfigurationCustomizerProvider` 被 `DeclarativeConfigurationCustomizerProvider` 取代；SDK 组件通过 `ComponentProvider` API 接入。[agent 扩展 API 文档](/docs/zero-code/java/agent/declarative-configuration/#extension-api)同样适用于 starter。
+- **编程式自定义的形状变了。** `AutoConfigurationCustomizerProvider` 被 `DeclarativeConfigurationCustomizerProvider` 取代；SDK 组件通过 `ComponentProvider` API 接入。[agent 扩展 API 文档](https://opentelemetry.io/docs/zero-code/java/agent/declarative-configuration/#extension-api)同样适用于 starter。
 
 如果你在把真实应用迁移到这套方案时遇到问题，请提 issue：代码问题到 [opentelemetry-java-instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues)，文档问题到 [opentelemetry.io](https://github.com/open-telemetry/opentelemetry.io/issues)。
 

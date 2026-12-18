@@ -23,9 +23,9 @@
 
 > **注：**AI 正在改变我们周围的世界。今天，任何人、任何人都可以成为开发者，用 LLM 创建由 LLM 驱动的应用，而用户又可以借助更多 LLM 与之交互。
 >
-> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](/blog/ai-observability-llms-in-production?pg=ai-observability-ai-agents&plcmt=in-text)、AI agent（本文）、[MCP server](/blog/ai-observability-MCP-servers?pg=ai-observability-ai-agents&plcmt=in-text) 以及[零代码 LLM](/blog/ai-observability-zero-code?pg=ai-observability-ai-agents&plcmt=in-text)。
+> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](https://grafana.com/blog/ai-observability-llms-in-production?pg=ai-observability-ai-agents&plcmt=in-text)、AI agent（本文）、[MCP server](https://grafana.com/blog/ai-observability-MCP-servers?pg=ai-observability-ai-agents&plcmt=in-text) 以及[零代码 LLM](https://grafana.com/blog/ai-observability-zero-code?pg=ai-observability-ai-agents&plcmt=in-text)。
 
-在本系列的[另一篇文章](/blog/ai-observability-llms-in-production?pg=ai-observability-ai-agents&plcmt=in-text)中，我们讨论了如何为大语言模型（LLM）调用插桩。这是一个不错的起点，但生成式 AI 工作负载正越来越多地依赖 agent**，**即能够规划、调用工具、推理并自主行动的系统。
+在本系列的[另一篇文章](https://grafana.com/blog/ai-observability-llms-in-production?pg=ai-observability-ai-agents&plcmt=in-text)中，我们讨论了如何为大语言模型（LLM）调用插桩。这是一个不错的起点，但生成式 AI 工作负载正越来越多地依赖 agent**，**即能够规划、调用工具、推理并自主行动的系统。
 
 而它们的非确定性行为让事故更难以诊断，部分原因是同一个 prompt 可能触发不同的工具调用序列与成本。
 
@@ -35,14 +35,14 @@ AI agent 把 LLM 推理与外部工具和动态工作流结合起来，可观测
 
 ## 为什么可观测性对 agent 重要
 
-传统 APM 覆盖基础设施指标与延迟，但不足以完整地看清你的 agent。Grafana Cloud 中的 [AI Observability](/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-ai-agents&plcmt=in-text) 使用 OpenLIT SDK 自动生成分布式 trace 与指标，为每个 agent 事件提供洞察。
+传统 APM 覆盖基础设施指标与延迟，但不足以完整地看清你的 agent。Grafana Cloud 中的 [AI Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-ai-agents&plcmt=in-text) 使用 OpenLIT SDK 自动生成分布式 trace 与指标，为每个 agent 事件提供洞察。
 
 AI Observability 提供五个预置仪表盘，分析整个 AI 栈的响应时间、错误率、吞吐量、token 使用量与成本。在原始指标之外，OpenLIT 还采集 agent 名称、动作、工具调用、token 使用量与错误。这使以下能力成为可能：
 
 - **完整序列可见性**：跟随一个请求从用户查询到规划、工具调用、LLM 调用与最终响应的全过程。trace 中的每个 span 都展示 prompt、所选工具与推理链。
 - **成本与 token 跟踪**：每一步都能看到 token 数与 API 成本，便于优化工具选择与模型选择。
 - **行为式排障**：agent trace 揭示推理路径与工具使用情况。如果 agent 给出了错误答案，你可以重建这条链，找出它在哪里出错。
-- **统一仪表盘与告警**：Grafana Cloud 结合全托管的 [Prometheus](/docs/grafana-cloud/send-data/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt)、[Tempo](/docs/grafana-cloud/send-data/traces/?pg=blog&plcmt=body-txt) 与 [Loki](/docs/grafana-cloud/send-data/logs/?pg=blog&plcmt=body-txt)，在一处呈现 metrics、traces 与 logs，并可对成本阈值或延迟尖峰设置告警。
+- **统一仪表盘与告警**：Grafana Cloud 结合全托管的 [Prometheus](https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt)、[Tempo](https://grafana.com/docs/grafana-cloud/send-data/traces/?pg=blog&plcmt=body-txt) 与 [Loki](https://grafana.com/docs/grafana-cloud/send-data/logs/?pg=blog&plcmt=body-txt)，在一处呈现 metrics、traces 与 logs，并可对成本阈值或延迟尖峰设置告警。
 
 ## Grafana Cloud 中 agent 可观测性的收益
 

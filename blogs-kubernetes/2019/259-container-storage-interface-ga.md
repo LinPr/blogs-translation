@@ -8,7 +8,7 @@
 
 ## 核心要点
 
-- CSI 的 Kubernetes 实现在 **v1.13 晋升 GA**：2018 年 1 月的 v1.9 是 alpha，v1.10 是 beta，v1.13 达到 GA 并被 [Kubernetes 弃用政策](/docs/reference/using-api/deprecation-policy/)保护。
+- CSI 的 Kubernetes 实现在 **v1.13 晋升 GA**：2018 年 1 月的 v1.9 是 alpha，v1.10 是 beta，v1.13 达到 GA 并被 [Kubernetes 弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)保护。
 - v1.13 同时兼容 CSI spec **v1.0 与 v0.3**（不再支持 v0.2）；使用 0.3 及更老 API 的 driver 已弃用，计划在 **v1.15 移除**。
 - `VolumeAttachment` 进入 **storage v1** 组，`CSIPersistentVolumeSource` 卷类型与 kubelet 的 **device plugin 注册机制**也一并 GA。
 - 动态供给新增 `csi.storage.k8s.io/` 前缀的保留参数键（external-provisioner **v1.0.1+**），旧的 `csiProvisionerSecretName` 等键仍可用但已弃用。
@@ -23,7 +23,7 @@
 
 CSI（Container Storage Interface）的 Kubernetes 实现已在 Kubernetes v1.13 中晋升为 GA。CSI 支持最初以 alpha 形式随 Kubernetes v1.9 引入，随后在 Kubernetes v1.10 晋升为 beta。
 
-GA 里程碑意味着 Kubernetes 用户可以依赖该特性及其 API，而不必担心未来出现不向后兼容的变更从而导致倒退。GA 特性受到 [Kubernetes 弃用政策](/docs/reference/using-api/deprecation-policy/)的保护。
+GA 里程碑意味着 Kubernetes 用户可以依赖该特性及其 API，而不必担心未来出现不向后兼容的变更从而导致倒退。GA 特性受到 [Kubernetes 弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)的保护。
 
 ## 为什么要 CSI？
 
@@ -42,7 +42,7 @@ CSI 是作为一个标准被开发出来的，用于向 Kubernetes 这类容器�
   - CSI spec v0.1 与 v0.2 之间存在破坏性变更，因此实现 CSI 0.1 的老 driver 必须先升级到至少兼容 0.2，才能在 Kubernetes v1.10.0+ 上使用。
 - Kubernetes 的 `VolumeAttachment` 对象（v1.9 在 storage v1alpha1 组中引入，v1.10 加入 v1beta1 组）在 v1.13 中被加入 storage v1 组。
 - Kubernetes 的 `CSIPersistentVolumeSource` 卷类型已晋升为 GA。
-- [Kubelet device plugin 注册机制](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#device-plugin-registration)——即 kubelet 发现新 CSI driver 的方式——已在 Kubernetes v1.13 中晋升为 GA。
+- [Kubelet device plugin 注册机制](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#device-plugin-registration)——即 kubelet 发现新 CSI driver 的方式——已在 Kubernetes v1.13 中晋升为 GA。
 
 ## 如何部署 CSI driver？
 
@@ -50,7 +50,7 @@ CSI 是作为一个标准被开发出来的，用于向 Kubernetes 这类容器�
 
 ## 如何使用 CSI 卷？
 
-假设集群上已经部署了某个 CSI 存储插件，用户可以通过熟悉的 Kubernetes 存储 API 对象来使用 CSI 卷：`PersistentVolumeClaims`、`PersistentVolumes` 和 `StorageClasses`。文档见[这里](/docs/concepts/storage/volumes/#csi)。
+假设集群上已经部署了某个 CSI 存储插件，用户可以通过熟悉的 Kubernetes 存储 API 对象来使用 CSI 卷：`PersistentVolumeClaims`、`PersistentVolumes` 和 `StorageClasses`。文档见[这里](https://kubernetes.io/docs/concepts/storage/volumes/#csi)。
 
 尽管 CSI 的 Kubernetes 实现在 Kubernetes v1.13 中是 GA 特性，它可能仍需以下 flag：
 
@@ -157,10 +157,9 @@ spec:
 
 当引用了 CSI 卷的 Pod 被调度时，Kubernetes 会针对外部 CSI 插件触发相应操作（`ControllerPublishVolume`、`NodeStageVolume`、`NodePublishVolume` 等），以确保指定的卷已被连接、挂载，并可被 Pod 中的容器使用。
 
-{{< figure src="/images/posts/kubernetes/259-container-storage-interface-ga/01-csi-call-path.svg"
-    caption="CSI 卷的挂载路径：Pod 落到节点后，kubelet 通过 gRPC 调用已注册的 CSI driver，由 driver 完成 NodeStage 与 NodePublish。" >}}
+![CSI 卷的挂载路径：Pod 落到节点后，kubelet 通过 gRPC 调用已注册的 CSI driver，由 driver 完成 NodeStage 与 NodePublish。](/images/posts/kubernetes/259-container-storage-interface-ga/01-csi-call-path.svg)
 
-更多细节请参阅 CSI 实现的[设计文档](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/storage/container-storage-interface.md)与[文档](/docs/concepts/storage/volumes/#csi)。
+更多细节请参阅 CSI 实现的[设计文档](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/storage/container-storage-interface.md)与[文档](https://kubernetes.io/docs/concepts/storage/volumes/#csi)。
 
 ## 如何编写 CSI driver？
 
@@ -171,13 +170,13 @@ spec:
 - [external-provisioner](https://github.com/kubernetes-csi/external-provisioner)
   - 监视 Kubernetes 的 `PersistentVolumeClaim` 对象，并对 CSI endpoint 触发 `CreateVolume` 与 `DeleteVolume` 操作。
 - [node-driver-registrar](https://github.com/kubernetes-csi/node-driver-registrar)
-  - 使用 [Kubelet device plugin 机制](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#device-plugin-registration)把 CSI driver 注册到 kubelet。
+  - 使用 [Kubelet device plugin 机制](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#device-plugin-registration)把 CSI driver 注册到 kubelet。
 - [cluster-driver-registrar](https://github.com/kubernetes-csi/cluster-driver-registrar)（Alpha）
   - 通过创建 `CSIDriver` 对象把 CSI driver 注册到 Kubernetes 集群，该对象使 driver 能够定制 Kubernetes 与它交互的方式。
 - [external-snapshotter](https://github.com/kubernetes-csi/external-snapshotter)（Alpha）
   - 监视 Kubernetes 的 `VolumeSnapshot` CRD 对象，并对 CSI endpoint 触发 `CreateSnapshot` 与 `DeleteSnapshot` 操作。
 - [livenessprobe](https://github.com/kubernetes-csi/livenessprobe)
-  - 可以放进 CSI 插件 Pod 中，以启用 [Kubernetes Liveness Probe](/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)机制。
+  - 可以放进 CSI 插件 Pod 中，以启用 [Kubernetes Liveness Probe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)机制。
 
 存储厂商可以用这些组件为自己的插件构建 Kubernetes 部署，而让自家的 CSI driver 完全不需要感知 Kubernetes。
 

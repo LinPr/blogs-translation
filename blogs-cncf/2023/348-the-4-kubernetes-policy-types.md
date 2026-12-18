@@ -27,8 +27,7 @@ Kubernetes 允许配置多种类型的策略。本文介绍 Kubernetes 中可用
 
 下图把这四类策略按「一条 API 请求进入集群后经过的先后位置」排开：
 
-{{< figure src="/images/posts/cncf/348-the-4-kubernetes-policy-types/01-policy-chain.svg"
-    caption="四类策略的介入位置：内置 API 对象在授权层生效，内置 admission controller 与 ValidatingAdmissionPolicy 都在 API server 进程内，动态 webhook 则要经过一次外部调用。" >}}
+![四类策略的介入位置：内置 API 对象在授权层生效，内置 admission controller 与 ValidatingAdmissionPolicy 都在 API server 进程内，动态 webhook 则要经过一次外部调用。](/images/posts/cncf/348-the-4-kubernetes-policy-types/01-policy-chain.svg)
 
 ## API 对象
 

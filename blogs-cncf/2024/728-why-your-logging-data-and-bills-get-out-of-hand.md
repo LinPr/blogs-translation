@@ -53,8 +53,7 @@
 
 下图把整条日志路径摊开——四个决策点分别落在链路的哪一段：
 
-{{< figure src="/images/posts/cncf/728-why-your-logging-data-and-bills-get-out-of-hand/01-log-lifecycle.svg"
-    caption="日志的四段式成本治理路径：源头过滤（不产生）→ 采集侧丢弃（不传输）→ 热存储只留排障必需 → 到期轮转或归档到 S3 冷层；越靠左动手，省下的下游成本越多。" >}}
+![日志的四段式成本治理路径：源头过滤（不产生）→ 采集侧丢弃（不传输）→ 热存储只留排障必需 → 到期轮转或归档到 S3 冷层；越靠左动手，省下的下游成本越多。](/images/posts/cncf/728-why-your-logging-data-and-bills-get-out-of-hand/01-log-lifecycle.svg)
 
 ## 把日志卷成指标
 

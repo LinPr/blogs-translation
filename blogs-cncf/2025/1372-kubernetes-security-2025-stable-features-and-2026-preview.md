@@ -45,8 +45,7 @@ Kubernetes v1.35 计划于 12 月 17 日发布，现在正是回顾过去一年�
 
 先把六项 stable 按「认证 / 授权 / 隔离」三条线摊开看，比按版本号罗列更容易判断该依赖什么、还缺什么：
 
-{{< figure src="/images/posts/cncf/1372-kubernetes-security-2025-stable-features-and-2026-preview/01-three-layers.svg"
-    caption="2025 年的 stable 特性按认证、授权、隔离分组；虚线框是 v1.35 中对应的 alpha / beta 后继特性，也就是 2026 年最可能转正的部分。" >}}
+![2025 年的 stable 特性按认证、授权、隔离分组；虚线框是 v1.35 中对应的 alpha / beta 后继特性，也就是 2026 年最可能转正的部分。](/images/posts/cncf/1372-kubernetes-security-2025-stable-features-and-2026-preview/01-three-layers.svg)
 
 ### 未来已来：2026 年可以期待什么
 

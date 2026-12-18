@@ -103,8 +103,7 @@ Ansible 运行的结果会在项目目录（注意不是 `./project`，而是它
 
 下图示意这个过程：
 
-{{< figure src="/images/posts/cncf/999-ansible-runner/01-runner.svg"
-    caption="ansible-runner 的输入是一个项目目录（playbook 与 inventory），输出是同一层级下的 artifacts 目录，一次运行的输入输出都可被版本化与结构化消费。" >}}
+![ansible-runner 的输入是一个项目目录（playbook 与 inventory），输出是同一层级下的 artifacts 目录，一次运行的输入输出都可被版本化与结构化消费。](/images/posts/cncf/999-ansible-runner/01-runner.svg)
 
 配合恰当的配置与设置，你可以造出互相隔离的代码环境，把它们部署到容器或远程系统上，而结果可以再被解析出来，用于 CI/CD 流水线之类的后续用途。
 

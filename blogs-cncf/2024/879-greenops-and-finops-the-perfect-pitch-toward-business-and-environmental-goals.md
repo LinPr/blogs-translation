@@ -68,8 +68,7 @@ GreenOps 还强调把可持续目标融入公司的核心价值观与日常运�
 
 下图示意这套「一套动作、两个读数」的结构：
 
-{{< figure src="/images/posts/cncf/879-greenops-and-finops-the-perfect-pitch-toward-business-and-environmental-goals/01-finops-greenops.svg"
-    caption="同一批资源优化动作，同时作用在成本与碳排两个指标上；OpenCost 这类工具让两个读数可见，才谈得上优化。" >}}
+![同一批资源优化动作，同时作用在成本与碳排两个指标上；OpenCost 这类工具让两个读数可见，才谈得上优化。](/images/posts/cncf/879-greenops-and-finops-the-perfect-pitch-toward-business-and-environmental-goals/01-finops-greenops.svg)
 
 通过理解并实施 FinOps 与 GreenOps，组织可以更好地管理云资源，在削减成本的同时把环境影响降到最低。这种双管齐下的做法不仅满足监管与客户对可持续性的期待，也把公司定位为企业社会责任的领导者。
 

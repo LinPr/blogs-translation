@@ -79,8 +79,7 @@ Synadia 不仅违背了自己的承诺；它现在还把这份被违背的承诺
 
 下图把这场争议的关键节点按时间串起来：
 
-{{< figure src="/images/posts/cncf/1201-protecting-nats-and-the-integrity-of-open-source-cncfs-commitment-to-the-community/01-timeline.svg"
-    caption="从 2018 年捐入时的商标转让承诺，到 2025 年 4 月的律师函，再到 5 月 1 日双方达成协议——争议的本质始终是「商标登记人」与「商标实际权利人」的错位。" >}}
+![从 2018 年捐入时的商标转让承诺，到 2025 年 4 月的律师函，再到 5 月 1 日双方达成协议——争议的本质始终是「商标登记人」与「商标实际权利人」的错位。](/images/posts/cncf/1201-protecting-nats-and-the-integrity-of-open-source-cncfs-commitment-to-the-community/01-timeline.svg)
 
 ## CNCF 对 NATS 的支持
 

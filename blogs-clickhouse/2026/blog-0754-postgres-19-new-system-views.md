@@ -275,7 +275,7 @@ av_demo |  2.67 | t         | t          | f
 >
 > `pg_stat_autovacuum_scores` 用*当前*统计计算分数，而 autovacuum worker 是在每次醒来时打分。这两个时刻可能不同，所以把这个视图当作「autovacuum 会优先处理什么」的强提示，而不是保证。
 
-{{< figure src="/images/posts/clickhouse/blog-0754-postgres-19-new-system-views/01-flow.svg" caption="PG19 autovacuum 的优先级决策链：五个分量各自按「当前值 / 阈值」算分，取最大值作为总分，worker 按总分从高到低取表。" >}}
+![PG19 autovacuum 的优先级决策链：五个分量各自按「当前值 / 阈值」算分，取最大值作为总分，worker 按总分从高到低取表。](/images/posts/clickhouse/blog-0754-postgres-19-new-system-views/01-flow.svg)
 
 ## pg_dsm_registry_allocations {#pg_dsm_registry_allocations}
 

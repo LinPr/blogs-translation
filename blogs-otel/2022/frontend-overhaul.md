@@ -21,7 +21,7 @@ OpenTelemetry 项目的众多特别兴趣小组（SIG）之一，是 [OpenTeleme
 
 ---
 
-web 应用的主要焦点是演示如何为一个应用插桩——无论它使用何种编程语言、平台或操作系统。该 web 应用还展示不同的插桩技术：自动与手动、metrics 和 baggage，同时遵循 OTel 官方文档规定的标准与约定。关于具体需求的更多内容可[在此查看](/docs/demo/requirements/)。
+web 应用的主要焦点是演示如何为一个应用插桩——无论它使用何种编程语言、平台或操作系统。该 web 应用还展示不同的插桩技术：自动与手动、metrics 和 baggage，同时遵循 OTel 官方文档规定的标准与约定。关于具体需求的更多内容可[在此查看](https://opentelemetry.io/docs/demo/requirements/)。
 
 > 💡 **译注**：**Baggage** 是 OTel 的一种机制，用于在跨服务调用中传播键值对（如用户 ID、地域），与 trace context 一并传递，从而让下游服务能读取这些上下文属性做业务逻辑或标签。
 
@@ -39,15 +39,15 @@ web 应用的主要焦点是演示如何为一个应用插桩——无论它使�
 
 该 demo 的技术栈包括多种语言编写的多个微服务，覆盖以下每种 OTel 支持的语言：
 
-- [C++](/docs/languages/cpp/)
-- [.NET](/docs/languages/dotnet/)
-- [Erlang/Elixir](/docs/languages/erlang/)
-- [Go](/docs/languages/go/)
-- [Node.js](/docs/languages/js/)
-- [PHP](/docs/languages/php/)
-- [Python](/docs/languages/python/)
-- [Ruby](/docs/languages/ruby/)
-- [Rust](/docs/languages/rust/)
+- [C++](https://opentelemetry.io/docs/languages/cpp/)
+- [.NET](https://opentelemetry.io/docs/languages/dotnet/)
+- [Erlang/Elixir](https://opentelemetry.io/docs/languages/erlang/)
+- [Go](https://opentelemetry.io/docs/languages/go/)
+- [Node.js](https://opentelemetry.io/docs/languages/js/)
+- [PHP](https://opentelemetry.io/docs/languages/php/)
+- [Python](https://opentelemetry.io/docs/languages/python/)
+- [Ruby](https://opentelemetry.io/docs/languages/ruby/)
+- [Rust](https://opentelemetry.io/docs/languages/rust/)
 
 每个微服务都有特定目标，并通过一个全局 gRPC 定义相互通信。持久化信息保存到 PostgreSQL 数据库，还有连接第三方服务以触发事件（如确认邮件）的出站服务。所有微服务（包括前端）都连接到同一个 OpenTelemetry Collector 实例，该实例使用 Jaeger 作为追踪数据的存储之一。
 
@@ -64,8 +64,8 @@ web 应用的主要焦点是演示如何为一个应用插桩——无论它使�
               OpenTelemetry Collector  ──▶  Jaeger / Prometheus
 ```
 
-![OpenTelemetry Demo System Diagram](diagram.png)
-![OpenTelemetry Demo Technology List](technologies.png)
+![OpenTelemetry Demo System Diagram](<https://opentelemetry.io/blog/2022/frontend-overhaul/diagram.png)
+![OpenTelemetry Demo Technology List](<https://opentelemetry.io/blog/2022/frontend-overhaul/technologies.png)
 
 在重新架构之前，前端是一个 Golang SSR 应用，向浏览器发送完整 HTML 以供显示。每次请求和调用都重定向到服务器，以展示新信息。
 
@@ -73,11 +73,11 @@ web 应用的主要焦点是演示如何为一个应用插桩——无论它使�
 
 开始开发前，前端应用在颜色、产品和整体用户体验上都与 OpenTelemetry 一直使用的主题不匹配。此外，demo 缺少一个真正的前端（浏览器端）应用，因为当前实现是一个 Go 应用。
 
-![OpenTelemetry Demo Old Front-end](old-design.png)
+![OpenTelemetry Demo Old Front-end](<https://opentelemetry.io/blog/2022/frontend-overhaul/old-design.png)
 
 首要任务是通过更新设计、配色方案和用户体验，把 demo 带入现代。Olly Babiak 加入了进来，帮我们打造了一个现代化版本的应用。它包含改进的商品落地页展示、更新的商品详情页、迷你购物车，以及完全兼容的移动端版本。
 
-![OpenTelemetry Demo New Front-end](new-design.png)
+![OpenTelemetry Demo New Front-end](<https://opentelemetry.io/blog/2022/frontend-overhaul/new-design.png)
 
 现在我们有了一个与 OpenTelemetry 其余主题和配色一致、更像 OpenTelemetry.io 网站的应用设计。
 
@@ -93,7 +93,7 @@ web 应用的主要焦点是演示如何为一个应用插桩——无论它使�
 
 该提案在一次每周一的例会上向 OpenTelemetry demo SIG 展示，我们获得绿灯推进。作为改动的一部分，我们决定使用 [Next.js](https://nextjs.org/)，不仅作为主前端应用，还作为前端与 gRPC 后端服务之间的聚合层。
 
-![New Front-end Data Flow](data-flow.png)
+![New Front-end Data Flow](<https://opentelemetry.io/blog/2022/frontend-overhaul/data-flow.png)
 
 如上图所示，应用有两个主要连接点：一个来自浏览器端（REST）连接到 Next.js 聚合层，另一个从聚合层到后端服务（gRPC）。
 
@@ -115,7 +115,7 @@ web 应用的主要焦点是演示如何为一个应用插桩——无论它使�
 
 设置完成后，通过从 Docker 加载应用并与各项功能交互，我们就能看到从前端用户事件一直到后端 gRPC 服务的完整 trace。
 
-![Front-end Trace Jaeger Visualization](jaeger.png)
+![Front-end Trace Jaeger Visualization](<https://opentelemetry.io/blog/2022/frontend-overhaul/jaeger.png)
 
 ## 参与 OpenTelemetry 贡献，回报丰厚
 

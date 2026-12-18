@@ -23,13 +23,13 @@
 
 *Malcolm 于 2018 年加入 Grafana Labs，现在负责 Grafana 的发版流程。他也是 Grafana 福祉 ERG（员工资源小组）的创始成员之一，该小组为所有 Grafanista 组织正念课程、读书会和闪电演讲等活动。*
 
-我最近加入了 Grafana Labs 的一个新团队，专做 [Grafana](/oss/?pg=blog&plcmt=body-txt) 新版本的发布。最近发现的安全问题特别多，这让这项工作变得相当紧张。
+我最近加入了 Grafana Labs 的一个新团队，专做 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 新版本的发布。最近发现的安全问题特别多，这让这项工作变得相当紧张。
 
 在过去几周里，我犯了一些后果相当显眼的错误。第一个是：我没有充分优先处理把某个遗留服务迁移到更现代的硬件这件事，结果该服务挂掉了，我们不得不在「紧急」状态下完成迁移，服务中断了大约 8–9 个小时。所幸它不是核心服务，但我的决策仍然影响到了一些 Grafana 用户，也影响到了那些被拉进这次「事故」、一起完成迁移并恢复服务的同事。
 
 上个月，我和一位同事为 Grafana 7.5.14 私有版打了包。这个版本发给了我们的 Grafana Enterprise 客户。可就在我们准备对外公告的时候，我发现了一个错误。这个包本来应该包含*三个*修复，实际只包含了*一个*！有那么短短一会儿，我在琢磨能不能把这事瞒过去。毕竟，谁会注意到我打包时搞错了呢？
 
-但我只要想象一下：某个客户因为装上的包并不包含他以为包含的修复而遭遇安全事故——我就意识到自己必须坦白。我向同事们说明了问题，然后大家一起着手做 [7.5.15](/blog/2022/02/08/grafana-7.5.15-and-8.3.5-released-with-moderate-severity-security-fixes/?pg=turn-mistakes-into-wins-how-our-no-blame-culture-works-at-grafana-labs&plcmt=in-text)，这个版本确实包含了那些修复，并向客户公告了这次发布。这影响了很多在等 Grafana 下一个补丁版本的人，他们不得不再多等一周——而这一切都源于我最初的那个错误。
+但我只要想象一下：某个客户因为装上的包并不包含他以为包含的修复而遭遇安全事故——我就意识到自己必须坦白。我向同事们说明了问题，然后大家一起着手做 [7.5.15](https://grafana.com/blog/2022/02/08/grafana-7.5.15-and-8.3.5-released-with-moderate-severity-security-fixes/?pg=turn-mistakes-into-wins-how-our-no-blame-culture-works-at-grafana-labs&plcmt=in-text)，这个版本确实包含了那些修复，并向客户公告了这次发布。这影响了很多在等 Grafana 下一个补丁版本的人，他们不得不再多等一周——而这一切都源于我最初的那个错误。
 
 有意思的地方在于：这整件事里，我从没听到任何同事试图归咎于谁，甚至没有讨论过是谁的错。在一次 postmortem 会议上，我们讨论的是「能做什么来防止类似事故再次发生」，但我没有听到任何人说「是 Malcolm 搞砸了」。
 

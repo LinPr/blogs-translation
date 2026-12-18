@@ -20,7 +20,7 @@
 
 ---
 
-你大概听说过 [Prometheus](/oss/prometheus/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text) 这个名字——这个专注指标与告警的顶级开源项目，改变了全世界做监控和可观测性的方式。但如果你刚接触这门技术，该怎么先伸一只脚进去？
+你大概听说过 [Prometheus](https://grafana.com/oss/prometheus/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text) 这个名字——这个专注指标与告警的顶级开源项目，改变了全世界做监控和可观测性的方式。但如果你刚接触这门技术，该怎么先伸一只脚进去？
 
 我自己不久前也处在同样的位置。我是那种必须动手才能学会的人，通常探索新技术时都从「hello world」级别的应用和小玩具项目开始。所以这篇博客的主要目的，是和你分享搭起 Prometheus 有多容易，以及你能多快地做出几个可以用 Prometheus 监控、用 Grafana 可视化的简单项目。我在[这份精选清单](https://github.com/roaldnefs/awesome-prometheus)里找到了很多好材料和灵感。
 
@@ -34,7 +34,7 @@
 
 Prometheus 的入门指南写得非常好，也非常直白。我觉得把里面的内容再复述一遍没什么意义（那基本就是复制粘贴），所以我[直接把链接放在这里](https://prometheus.io/docs/introduction/first_steps/)。照着步骤把 Prometheus 装起来就行（*下载* → *解压* → *配置* → *启动* → *探索与把玩*）。Prometheus 本身就会暴露自己的指标，你可以立刻开始探索这些指标。
 
-另一个选择是跳过这套安装，直接用 [Grafana Cloud](/products/cloud/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text) 把 Prometheus 跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+另一个选择是跳过这套安装，直接用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text) 把 Prometheus 跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 只采集 Prometheus 自己的指标，并不算 Prometheus 能力最有趣、最有代表性的展示。所以我建议你试试下面这些项目，我正是用它们来体会 Prometheus 究竟能做什么：
 
@@ -42,7 +42,7 @@ Prometheus 的入门指南写得非常好，也非常直白。我觉得把里面
 - 用 Prometheus Middleware 监控 express 应用
 - 用 GitHub Exporter 监控 GitHub 仓库
 
-{{< figure src="/images/posts/grafana/573-get-started-with-prometheus-with-these-three-easy-projects/01-scrape-fanout.svg" caption="三个项目共用一个采集模型：Prometheus 按 scrape_interval 主动 pull 每个 target 的 /metrics，三者只是端口和 exporter 不同。" >}}
+![三个项目共用一个采集模型：Prometheus 按 scrape_interval 主动 pull 每个 target 的 /metrics，三者只是端口和 exporter 不同。](/images/posts/grafana/573-get-started-with-prometheus-with-these-three-easy-projects/01-scrape-fanout.svg)
 
 ## 项目一：用 Node Exporter 监控你自己的计算机系统
 
@@ -58,9 +58,9 @@ Node Exporter 是一个 Prometheus exporter，暴露大量与硬件和内核相�
 
 ### 用 Grafana 可视化你系统的指标
 
-如果你刚接触 Grafana，第一步请先照 Grafana 的[安装指南](/docs/installation/mac/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text#installing-on-macos)把 Grafana 装好。Grafana 一跑起来，就把它连到跑在 <http://localhost:9090/> 的那个 Prometheus 数据源上（我把这个数据源命名为 Datasource Prometheus - Node Exporter）。
+如果你刚接触 Grafana，第一步请先照 Grafana 的[安装指南](https://grafana.com/docs/installation/mac/?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text#installing-on-macos)把 Grafana 装好。Grafana 一跑起来，就把它连到跑在 <http://localhost:9090/> 的那个 Prometheus 数据源上（我把这个数据源命名为 Datasource Prometheus - Node Exporter）。
 
-配好数据源之后，就可以导入 [Node Exporter Server Metrics 面板](/grafana/dashboards/405?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text)，里面全是现成的、用来可视化本机指标的面板。导入的方式很简单：复制它的 Dashboard ID（405），用 Import 功能导入即可。
+配好数据源之后，就可以导入 [Node Exporter Server Metrics 面板](https://grafana.com/grafana/dashboards/405?pg=get-started-with-prometheus-with-these-three-easy-projects&plcmt=in-text)，里面全是现成的、用来可视化本机指标的面板。导入的方式很简单：复制它的 Dashboard ID（405），用 Import 功能导入即可。
 
 现在你就能看到自己计算机系统的可视化指标了。
 

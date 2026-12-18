@@ -47,7 +47,7 @@ Postgres 本质上是事务处理场景的「核心」数据库，这往往要�
 
 5. 创建 ClickPipe 时，确保勾选[创建启用 failover 的复制槽](https://clickhouse.com/docs/integrations/clickpipes/postgres/faq#failover-slot)这个选项。
 
-{{< figure src="/images/posts/clickhouse/blog-0394-clickpipes-postgres-failover-replication/01-flow.svg" caption="failover 逻辑复制槽的作用链：物理流复制把槽的元数据同步到备库，备库上的 slotsync worker 据此生成 mirror_ 槽，主库被提升后 CDC 直接从同一个槽位点续读。" >}}
+![failover 逻辑复制槽的作用链：物理流复制把槽的元数据同步到备库，备库上的 slotsync worker 据此生成 mirror_ 槽，主库被提升后 CDC 直接从同一个槽位点续读。](/images/posts/clickhouse/blog-0394-clickpipes-postgres-failover-replication/01-flow.svg)
 
 > 💡 **译注**：为什么需要 `synchronized_standby_slots` 这一项？逻辑复制槽本质上只是「一个 WAL 位点 + 一堆 catalog 状态」，它本身不保证数据在备库上已经落地。如果主库在备库还没收到某段 WAL 时就把逻辑变更推给了 CDC，那么一旦主备切换，新主库上并没有这些变更的物理痕迹，逻辑解码就会从一个「未来」的位点开始，数据静默丢失。把物理槽加进 `synchronized_standby_slots`，等于给逻辑槽加了一道闸门：逻辑解码位置不允许超过备库已确认的物理位置。
 

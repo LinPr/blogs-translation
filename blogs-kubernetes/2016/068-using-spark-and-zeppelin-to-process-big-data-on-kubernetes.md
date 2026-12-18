@@ -22,7 +22,7 @@
 
 ---
 
-***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](/blog/2016/03/five-days-of-kubernetes-12)的第五篇。*
+***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第五篇。*
 
 随着大数据使用量呈指数级增长，许多 Kubernetes 客户表示希望在自家的 Kubernetes 集群上运行 [Apache Spark](http://spark.apache.org/)，以利用容器的可移植性与灵活性。幸运的是，从 Kubernetes 1.2 开始，你可以拥有一个平台，让 Spark、Zeppelin 以及你的其他应用并排运行。
 
@@ -111,7 +111,7 @@ eac83e99caf712482a4937800b17bbd2e7b33c4/movies.json
 
 下图示意这套演示里的执行路径：
 
-{{< figure src="/images/posts/kubernetes/068-using-spark-and-zeppelin-to-process-big-data-on-kubernetes/01-flow.svg" caption="Zeppelin 充当 Spark Driver：它持有 PySpark 代码与数据源，把作业提交给 master，再由 master 分发给三个 worker 计算。" >}}
+![Zeppelin 充当 Spark Driver：它持有 PySpark 代码与数据源，把作业提交给 master，再由 master 分发给三个 worker 计算。](/images/posts/kubernetes/068-using-spark-and-zeppelin-to-process-big-data-on-kubernetes/01-flow.svg)
 
 ### 使用 Google Cloud Storage（可选）
 
@@ -131,7 +131,7 @@ $ gsutil mb gs://my-spark-models
 
 ### 配合 Spark 使用 Horizontal Pod Autoscaling（可选）
 
-Spark 对 worker 的来去有一定弹性，这给了我们一个机会：可以用 [Kubernetes Horizontal Pod Autoscaling](/docs/user-guide/horizontal-pod-autoscaling/) 自动扩缩 Spark worker 池，为 worker 设定目标 CPU 阈值和池子的最小/最大规模。这样就不必手工配置 worker 的副本数了。
+Spark 对 worker 的来去有一定弹性，这给了我们一个机会：可以用 [Kubernetes Horizontal Pod Autoscaling](https://kubernetes.io/docs/user-guide/horizontal-pod-autoscaling/) 自动扩缩 Spark worker 池，为 worker 设定目标 CPU 阈值和池子的最小/最大规模。这样就不必手工配置 worker 的副本数了。
 
 像这样创建 Autoscaler（注意：如果你没有改集群的机器规格，你大概想把 `--max` 限制得小一点）：
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-上周，VictoriaMetrics 团队的成员（包括我自己）在三个风格迥异但同样重要的社区活动上做了分享：[FOSDEM](https://fosdem.org/2026/)（布鲁塞尔）、[Cloud Native Days France](https://www.cloudnativedays.fr/programme)（巴黎）与 [CfgMgmtCamp](https://cfp.cfgmgmtcamp.org/ghent2026/schedule/)（根特）。每个活动吸引的人群与期待都不同，因此也是观察「开源可观测性今天处于什么位置」以及 [VictoriaMetrics](/products/) 如何适配真实需求的好窗口。（全文分 5 个小节展开。）
+上周，VictoriaMetrics 团队的成员（包括我自己）在三个风格迥异但同样重要的社区活动上做了分享：[FOSDEM](https://fosdem.org/2026/)（布鲁塞尔）、[Cloud Native Days France](https://www.cloudnativedays.fr/programme)（巴黎）与 [CfgMgmtCamp](https://cfp.cfgmgmtcamp.org/ghent2026/schedule/)（根特）。每个活动吸引的人群与期待都不同，因此也是观察「开源可观测性今天处于什么位置」以及 [VictoriaMetrics](https://victoriametrics.com/products/) 如何适配真实需求的好窗口。（全文分 5 个小节展开。）
 
 ---
 
@@ -114,14 +114,14 @@ CfgMgmtCamp 的第二场 session 回到更经典的可观测性话题：在云�
 
 除了展示技术工作，我们也借这些活动积极支持更广泛的云原生社区。通过演讲与交流，我们介绍了 CNCF [Merge-Forward](https://community.cncf.io/merge-forward/) 等项目，它致力于欢迎并支持科技领域中代表性不足的群体。这些讨论再次印证：可观测性并不孤立存在，而是一个更大生态的一部分，而这个生态依赖于共享标准、开放治理与持续的社区投入。
 
-更多细节请看 [VictoriaMetrics](/products/victoriametrics/)、[VictoriaLogs](/products/victorialogs/) 与 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)，并加入我们的[社区](/community/)。如果你发现任何过时内容或有疑问，欢迎随时联系我 —— 可以在 [LinkedIn](https://www.linkedin.com/in/diana-todea-b2a79968/) 上给我发私信。
+更多细节请看 [VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/)、[VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 与 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)，并加入我们的[社区](https://victoriametrics.com/community/)。如果你发现任何过时内容或有疑问，欢迎随时联系我 —— 可以在 [LinkedIn](https://www.linkedin.com/in/diana-todea-b2a79968/) 上给我发私信。
 
 ## 延伸阅读：
 
 1. [VictoriaMetrics 官方文档](https://docs.victoriametrics.com/)
-2. [VictoriaMetrics 的可持续性使命](/sustainability/)
-3. [VictoriaMetrics 用 OpenTelemetry demo 实现全栈可观测性](/blog/victoriametrics-full-stack-observability-otel-demo/)
-4. [VictoriaMetrics 异常检测](/products/enterprise/anomaly-detection/)
+2. [VictoriaMetrics 的可持续性使命](https://victoriametrics.com/sustainability/)
+3. [VictoriaMetrics 用 OpenTelemetry demo 实现全栈可观测性](https://victoriametrics.com/blog/victoriametrics-full-stack-observability-otel-demo/)
+4. [VictoriaMetrics 异常检测](https://victoriametrics.com/products/enterprise/anomaly-detection/)
 
 ---
 

@@ -31,7 +31,7 @@ SCaLE 是北美最大的由社区运营的开源与自由软件大会，我们�
 ## 在 #313 展位与 VictoriaMetrics 团队见面
 
 我们期待与社区建立联系、分享关于时间序列与日志数据库、监控与可观测性的洞见，并向开源社区学习。
-来 #313 展位打个招呼，认识我们的团队，了解我们新的日志数据库与管理方案——[VictoriaLogs](/products/victorialogs/) 的最新进展、VictoriaMetrics 开源版与企业版的最新特性、异常检测能力、VictoriaMetrics Cloud 等等。
+来 #313 展位打个招呼，认识我们的团队，了解我们新的日志数据库与管理方案——[VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 的最新进展、VictoriaMetrics 开源版与企业版的最新特性、异常检测能力、VictoriaMetrics Cloud 等等。
 
 我们的创始人之一 Dima Lazerka 将作为现场团队成员出席。
 
@@ -48,7 +48,7 @@ VictoriaLogs 是我们高性能、易用的日志数据库，为满足现代基�
 
 > 💡 **译注**：这里的「数据量大 30 倍」指的是相同磁盘与内存下可存储的日志量（受压缩率与索引开销影响），而不是 30 倍吞吐。VictoriaLogs 的优势主要来自两点：按 stream（低基数 label 组合）分区存放，使同一 stream 的 field 高度重复、压缩率极高；以及查询时只读必要的列。
 
-今天就[开始使用](/products/victorialogs/)，并在大会上来找我们聊更多信息。
+今天就[开始使用](https://victoriametrics.com/products/victorialogs/)，并在大会上来找我们聊更多信息。
 
 ## VictoriaMetrics：高性能开源时间序列数据库与监控方案
 
@@ -56,7 +56,7 @@ VictoriaLogs 是我们高性能、易用的日志数据库，为满足现代基�
 VictoriaMetrics 是解决海量时间序列数据场景的理想选择，也是收集指标（push 与 pull 两种模式）、执行查询与生成告警的完美方案。
 借助 VictoriaMetrics，你可以在单实例上每秒存储数百万个数据点，或扩展到跨多个数据中心的高负载监控系统。
 
-[从这里开始使用并了解更多。](/products/victoriametrics/)
+[从这里开始使用并了解更多。](https://victoriametrics.com/products/victoriametrics/)
 
 我们期待在现场与你交流！
 
@@ -81,13 +81,13 @@ VictoriaMetrics 是解决海量时间序列数据场景的理想选择，也是�
                          SCaLE 22x 参会者
 ```
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [tech event](/blog/tags/tech-event/)
-- [SCaLE](/blog/tags/scale/)
-- [conference](/blog/tags/conference/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [tech event](https://victoriametrics.com/blog/tags/tech-event/)
+- [SCaLE](https://victoriametrics.com/blog/tags/scale/)
+- [conference](https://victoriametrics.com/blog/tags/conference/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

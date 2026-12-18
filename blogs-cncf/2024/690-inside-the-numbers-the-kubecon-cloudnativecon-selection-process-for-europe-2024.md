@@ -66,13 +66,11 @@ KubeCon + CloudNativeCon 的 CFP 均值：
 
 下图是这轮 CFP 从投稿到上台的完整漏斗：
 
-{{< figure src="/images/posts/cncf/690-inside-the-numbers-the-kubecon-cloudnativecon-selection-process-for-europe-2024/01-cfp-funnel.svg"
-    caption="Europe 2024 的 CFP 漏斗：2541 份投稿经 Program Committee 按 track 评审，录用 223 场演讲、377 位讲者，另有 90 个 SIG 场次单独预留。" >}}
+![Europe 2024 的 CFP 漏斗：2541 份投稿经 Program Committee 按 track 评审，录用 223 场演讲、377 位讲者，另有 90 个 SIG 场次单独预留。](/images/posts/cncf/690-inside-the-numbers-the-kubecon-cloudnativecon-selection-process-for-europe-2024/01-cfp-funnel.svg)
 
 值得单独指出的是投稿结构与讲者结构之间的偏移：厂商在投稿中只占 58%，在录用讲者里却占到 74%；最终用户从 41% 降到 24%。
 
-{{< figure src="/images/posts/cncf/690-inside-the-numbers-the-kubecon-cloudnativecon-selection-process-for-europe-2024/02-vendor-shift.svg"
-    caption="左侧是 2541 份投稿的公司类型构成，右侧是 377 位录用讲者的构成；厂商占比从 58% 升到 74%，最终用户从 41% 降到 24%。" >}}
+![左侧是 2541 份投稿的公司类型构成，右侧是 377 位录用讲者的构成；厂商占比从 58% 升到 74%，最终用户从 41% 降到 24%。](/images/posts/cncf/690-inside-the-numbers-the-kubecon-cloudnativecon-selection-process-for-europe-2024/02-vendor-shift.svg)
 
 > 💡 **译注**：两组比例之所以对不上，是因为口径不同——「投稿」算的是提案，「录用讲者」算的是人，而一场被录用的演讲往往带来多位讲者。擅长「厂商工程师 + 用户侧案例」联合投稿的群体，会在讲者口径上被结构性放大；把口径换回「演讲场次」，两类主体的比例就与投稿结构接近了。引用这组数字时先确认口径，否则很容易得出「评审偏向厂商」的错误结论。
 

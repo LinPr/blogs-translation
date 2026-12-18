@@ -94,8 +94,7 @@ Dockerfile 最佳实践：<https://docs.docker.com/develop/develop-images/docker
 
 Nydus 镜像文件被切分为文件 chunk，元数据层被扁平化（去掉中间层）。每个 chunk 在镜像里只保存一次，并且可以指定一个基础镜像作为其他 Nydus 镜像的 chunk 字典。基于 chunk 级去重，它能在不同镜像之间提供低成本的数据去重能力，大幅减少镜像上传和下载的数据量。
 
-{{< figure src="/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/02-chunk-dedup.svg"
-    caption="chunk 级去重的效果：Image 1 作为 chunk 字典时，Image 2 只有新增的 4 个 chunk 需要构建和上传，其余块直接复用。" >}}
+![chunk 级去重的效果：Image 1 作为 chunk 字典时，Image 2 只有新增的 4 个 chunk 需要构建和上传，其余块直接复用。](/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/02-chunk-dedup.svg)
 
 如上图所示，Nydus 镜像 1 与镜像 2 拥有相同的数据块 B2、C、E1、F。镜像 2 新增了 E2、G1、H1、H2。如果镜像仓库里已存在镜像 1，镜像 2 就可以基于镜像 1 构建，只需要在一层里构建 E2、G1、H1、H2，上传时也只需要把这个层推到镜像仓库。这样就实现了「只上传和拉取文件差异」的效果，缩短了开发周期。
 
@@ -129,8 +128,7 @@ Nydus 镜像文件被切分为文件 chunk，元数据层被扁平化（去掉�
 
 Nydus 默认使用用户态文件系统实现 [FUSE](https://www.kernel.org/doc/html/latest/filesystems/fuse.html) 来实现按需加载。用户态的 Nydus daemon 进程把 Nydus 镜像挂载点挂成容器的 RootFS 目录。当容器产生 `read(fd, count)` 这类文件系统 IO 时，内核态 FUSE 驱动把请求加入处理队列；用户态 Nydus daemon 通过 FUSE Device 读取并处理请求，从远端 Registry 拉取对应数量的 Chunk 数据块，最后通过内核态 FUSE 回复给容器。Nydus 还实现了一层本地缓存，已从远端拉取的 chunk 会被解压并缓存在本地。缓存可以在镜像之间按层共享，也可以按 chunk 粒度共享。
 
-{{< figure src="/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/01-ondemand-loading.svg"
-    caption="Nydus 的按需加载链路：容器发起一次 read() 后，用户态 Nydus daemon 通过 FUSE 拿到请求，按元数据索引算出缺失的 chunk，再用 HTTP Range 只从 registry 拉取这些块，并解压缓存在本地。" >}}
+![Nydus 的按需加载链路：容器发起一次 read() 后，用户态 Nydus daemon 通过 FUSE 拿到请求，按元数据索引算出缺失的 chunk，再用 HTTP Range 只从 registry 拉取这些块，并解压缓存在本地。](/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/01-ondemand-loading.svg)
 
 使用 Nydus 做镜像加速后，不同应用的启动时间都有了质的飞跃，应用能在很短时间内启动，满足云上快速扩缩容的要求。
 
@@ -186,8 +184,7 @@ Nydus 默认使用用户态文件系统实现 [FUSE](https://www.kernel.org/doc/
 4. 使用 Dragonfly P2P 网络加速 Nydus 镜像块的按需拉取。
 5. 在节点上使用 ContainerOS 操作系统，同时提升 OS 与镜像的启动速度。
 
-{{< figure src="/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/03-end-to-end.svg"
-    caption="端到端四个阶段的耗时变化：构建、推送、节点调度、镜像拉取，每个阶段的优化手段各不相同，但收益会叠加。" >}}
+![端到端四个阶段的耗时变化：构建、推送、节点调度、镜像拉取，每个阶段的优化手段各不相同，但收益会叠加。](/images/posts/cncf/391-ant-group-security-technologys-nydus-and-dragonfly-image-acceleration-practices/03-end-to-end.svg)
 
 |  |  |  |  |  |
 | --- | --- | --- | --- | --- |

@@ -73,8 +73,7 @@ KubeadmControlPlane 与 MachineDeployment 都基于新的 update extension 支�
 
 不过，Cluster API 仍然忠于其可扩展本性，任何人都可以编写自己的 update extension，并通过牺牲一部分不可变 rollout 的好处，来决定何时以及如何使用原地更新。
 
-{{< figure src="/images/posts/kubernetes/704-cluster-api-v1-12-release/01-rollout-vs-inplace.svg"
-    caption="两种变更机制并存：不可变 rollout 依赖 create/delete 且与 OS、bootstrap 解耦；原地更新通过 update extension 修改已有 Machine，代价是需要 infrastructure provider 实现对应能力。" >}}
+![两种变更机制并存：不可变 rollout 依赖 create/delete 且与 OS、bootstrap 解耦；原地更新通过 update extension 修改已有 Machine，代价是需要 infrastructure provider 实现对应能力。](/images/posts/kubernetes/704-cluster-api-v1-12-release/01-rollout-vs-inplace.svg)
 
 想深入了解这个特性，请务必参加阿姆斯特丹 KubeCon EU 的演讲 [In-place Updates with Cluster API: The Sweet Spot Between Immutable and Mutable Infrastructure](https://kccnceu2026.sched.com/event/2CW1r/in-place-updates-with-cluster-api-the-sweet-spot-between-immutable-and-mutable-infrastructure-fabrizio-pandini-stefan-buringer-broadcom?iframe=yes&w=100%&sidebar=yes&bg=no)！
 
@@ -92,8 +91,7 @@ KubeadmControlPlane 与 MachineDeployment 都基于新的 update extension 支�
 
 执行升级计划意味着以严格受控的顺序升级控制平面和 worker 机器，并重复该过程直到达到期望状态。Cluster API 现在能替你管理这一切。
 
-{{< figure src="/images/posts/kubernetes/704-cluster-api-v1-12-release/02-chained-upgrade.svg"
-    caption="链式升级的执行顺序：先算计划，再逐版本推进控制平面，worker 在 version skew 策略允许时跳过中间 minor，最后通过 lifecycle hook 收尾（例如升级 addon）。" >}}
+![链式升级的执行顺序：先算计划，再逐版本推进控制平面，worker 在 version skew 策略允许时跳过中间 minor，最后通过 lifecycle hook 收尾（例如升级 addon）。](/images/posts/kubernetes/704-cluster-api-v1-12-release/02-chained-upgrade.svg)
 
 Cluster API 会负责优化并最小化 worker 机器的升级步骤；事实上，只要 Kubernetes version skew 策略允许，worker 机器会跳过对中间 Kubernetes minor 版本的升级。
 

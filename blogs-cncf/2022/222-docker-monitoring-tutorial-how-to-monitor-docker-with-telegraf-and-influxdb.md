@@ -65,8 +65,7 @@ docker network create --driver bridge influxdb-net
 
 下图是这套栈里各组件之间的连接关系：
 
-{{< figure src="/images/posts/cncf/222-docker-monitoring-tutorial-how-to-monitor-docker-with-telegraf-and-influxdb/01-stack-topology.svg"
-    caption="Telegraf 通过挂载进来的 docker.sock 读取 Docker Engine 的指标，转换后写入同一 bridge 网络里的 InfluxDB；宿主机端口 8086 只是给浏览器访问 UI 用。" >}}
+![Telegraf 通过挂载进来的 docker.sock 读取 Docker Engine 的指标，转换后写入同一 bridge 网络里的 InfluxDB；宿主机端口 8086 只是给浏览器访问 UI 用。](/images/posts/cncf/222-docker-monitoring-tutorial-how-to-monitor-docker-with-telegraf-and-influxdb/01-stack-topology.svg)
 
 #### InfluxDB
 

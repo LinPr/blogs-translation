@@ -224,7 +224,7 @@ WHERE hasAny(denic_code, [id1,...])
 
 总结一下，查询运行时间从 5 分钟优化到了约 30 秒。即使导入了数亿条数据记录、每天有数千个 holder 更新，这个水平也能保持得同样好。
 
-{{< figure src="/images/posts/clickhouse/blog-0441-denic-improves-query-times-by-10x-with-clickhouse/01-flow.svg" caption="DENIC 查询优化的四步收敛：先消除不带过滤扫全表的子查询，再替换数组过滤的实现，5 分钟降到约 30 秒。" >}}
+![DENIC 查询优化的四步收敛：先消除不带过滤扫全表的子查询，再替换数组过滤的实现，5 分钟降到约 30 秒。](/images/posts/clickhouse/blog-0441-denic-improves-query-times-by-10x-with-clickhouse/01-flow.svg)
 
 ## 结语
 

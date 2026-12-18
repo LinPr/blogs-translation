@@ -9,7 +9,7 @@
 ## 核心要点
 
 - Marcus Efraimsson 是 Grafana Labs 的开发者，自称「多面手」：主攻后端，但也会时不时去前端「搞点破坏」。
-- 他当时的一项主要工作是把 [Explore](/docs/features/explore/) 的**日志可视化做成与数据源无关**——当时只支持 [Loki](/docs/features/datasources/loki/)，InfluxDB 和 Elasticsearch 都在路上。
+- 他当时的一项主要工作是把 [Explore](https://grafana.com/docs/features/explore/) 的**日志可视化做成与数据源无关**——当时只支持 [Loki](https://grafana.com/docs/features/datasources/loki/)，InfluxDB 和 Elasticsearch 都在路上。
 - 另一个他在意的方向是**贡献流程与规范**：让外部人知道怎么参与、怎么给 Grafana 提贡献。
 - 他住在瑞典斯德哥尔摩（CEST），GitHub 上是 [marefr](https://github.com/marefr)，Twitter 上是 [@mefraimsson](https://twitter.com/mefraimsson)。
 - 技术上有个时代印记：他在写 Go 之前是坚定的 spaces 派，之后的态度变成「只要大家用同一套约定就行」。
@@ -30,7 +30,7 @@
 
 **你在 Grafana Labs 做什么？** 我算是多面手，做很多不同的事。主要关注后端，但也会时不时去前端搞点破坏。:)
 
-**你参与哪些开源项目？** [Grafana](https://github.com/grafana/grafana)。我目前在做的一件事，是让 [Explore](/docs/features/explore/) 的日志可视化更「数据源无关」，这样 Grafana 基本上能支持任何数据源的日志可视化。目前只支持 [Loki](/docs/features/datasources/loki/)，但 InfluxDB 和 Elasticsearch 都在路上。另一件我很在意的事，是改进「一个人如何参与并贡献 Grafana 项目」的流程与规范。
+**你参与哪些开源项目？** [Grafana](https://github.com/grafana/grafana)。我目前在做的一件事，是让 [Explore](https://grafana.com/docs/features/explore/) 的日志可视化更「数据源无关」，这样 Grafana 基本上能支持任何数据源的日志可视化。目前只支持 [Loki](https://grafana.com/docs/features/datasources/loki/)，但 InfluxDB 和 Elasticsearch 都在路上。另一件我很在意的事，是改进「一个人如何参与并贡献 Grafana 项目」的流程与规范。
 
 **你的 GitHub 和 Twitter 账号？** GitHub 上是 [marefr](https://github.com/marefr)，Twitter 上是 [@mefraimsson](https://twitter.com/mefraimsson)。
 

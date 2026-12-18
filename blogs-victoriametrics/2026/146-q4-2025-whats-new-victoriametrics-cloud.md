@@ -41,12 +41,12 @@ Let's get to it!
 对于 Cluster 类型部署（提供更高 SLA 与多租户能力），主要变化是：
 感兴趣的用户现在可以提交 PoC 申请，由我们团队按他们的需求定制实例。
 
-关于新档位的完整公告请看[这里](/blog/new-tiers-in-victoriametrics-cloud-2025/)。
+关于新档位的完整公告请看[这里](https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/)。
 
 ## 新增美国区域：us-east-1（北弗吉尼亚）
 
 越来越多用户依赖我们的平台，VictoriaMetrics Cloud 也因此持续扩张。
-不久前我们刚开通了[新加坡新区域](/blog/cloud-new-region-ap-southeast-1/)，
+不久前我们刚开通了[新加坡新区域](https://victoriametrics.com/blog/cloud-new-region-ap-southeast-1/)，
 现在我们很高兴地宣布，我们**已经在 AWS us-east-1（北弗吉尼亚）区域开始营业**。
 
 这个区域很特别，因为它是全球使用最广泛的区域之一，我们当然不想错过这场聚会（以及随之而来的所有乐趣）！
@@ -56,7 +56,7 @@ Let's get to it!
 无论你已经是 VictoriaMetrics Cloud 用户，还是只是在考虑它，都欢迎试一试。
 顺便提醒一下，只要[注册](https://console.victoriametrics.cloud/signUp) 就能获得一个月的免费试用（无需添加支付方式）。
 
-和往常一样，如果你希望我们在其他区域落地，请[联系我们](/contact-us/)。
+和往常一样，如果你希望我们在其他区域落地，请[联系我们](https://victoriametrics.com/contact-us/)。
 
 ## 通知分组
 

@@ -23,11 +23,11 @@
 
 我知道很多人都在等 Grafana 的下一个版本，它会把大家期待已久的告警（alerting）功能和许多其他改进一起带进来。除了数据可视化，我们希望告警也成为 Grafana 的一项基础能力——一项在未来很多年里持续演进、持续变好的能力。这正是我们肯花这么多时间去把 alert rule model（告警规则模型）和 execution engine（执行引擎）的设计做到尽可能扎实、尽可能经得起未来考验的原因。
 
-我们正在赶 10 月底的 beta 版本，目标是让 stable 版本赶在 GrafanaCon 之前发布！你现在已经可以在 [nightly builds](/grafana/download?pg=project-update-grafanacon&plcmt=in-text) 里试用它。
+我们正在赶 10 月底的 beta 版本，目标是让 stable 版本赶在 GrafanaCon 之前发布！你现在已经可以在 [nightly builds](https://grafana.com/grafana/download?pg=project-update-grafanacon&plcmt=in-text) 里试用它。
 
 > 💡 **译注**：这里值得留意的不是「晚了多久」，而是为什么要为一套还没露面的功能反复改设计。alert rule model 决定了一条规则如何被表达——查什么、隔多久查、条件怎么组合、状态怎么存、由谁通知；execution engine 决定这条规则如何被调度、被求值、在多副本之间怎么去重。这两样东西一旦对外暴露（写进 API、写进 dashboard JSON、写进配置文件），后面所有 UI、通知渠道、HA 方案都得围着它转，改一次等于让全世界的存量规则跟着迁移。所以在 4.0 之前把模型定死、把引擎的可扩展点留够，比早两个月发一个「能弹出告警」的版本划算得多。
 
-{{< figure src="/images/posts/grafana/029-project-update-grafanacon/01-release-timeline.svg" caption="4.0 的发布节奏：nightly builds 已可试用告警，10 月底 beta，GrafanaCon 之前转 stable；被优先打磨的是 alert rule model 与 execution engine 这两层。" >}}
+![4.0 的发布节奏：nightly builds 已可试用告警，10 月底 beta，GrafanaCon 之前转 stable；被优先打磨的是 alert rule model 与 execution engine 这两层。](/images/posts/grafana/029-project-update-grafanacon/01-release-timeline.svg)
 
 ## 纽约 GrafanaCon（11 月 30 日 – 12 月 1 日）
 
@@ -77,11 +77,11 @@ Diagram Panel
 
 [Grafana.net](https://grafana.net?utm_source=Grafana_blog) 上的 [Dashboard Repository](https://grafana.net/dashboards?utm_source=Grafana_blog) 正在迅速变成一座宝库，里面是各种 collector 和 data source 的现成、可复用的 dashboard。
 
-[Prometheus](/oss/prometheus/?pg=project-update-grafanacon&plcmt=in-text) 和 cAdvisor。
+[Prometheus](https://grafana.com/oss/prometheus/?pg=project-update-grafanacon&plcmt=in-text) 和 cAdvisor。
 
 还有更多 dashboard 值得点出来。与其在这里一一列举，不如直接去 [Grafana.net](https://grafana.net/dashboards?utm_source=Grafana_blog) 看完整列表。
 
-{{< figure src="/images/posts/grafana/029-project-update-grafanacon/02-community-entries.svg" caption="公告里提到的三条社区入口：screencast 教怎么用、插件扩展面板与数据源、dashboard 仓库提供开箱即用的成品，三者都汇聚在 Grafana.net。" >}}
+![公告里提到的三条社区入口：screencast 教怎么用、插件扩展面板与数据源、dashboard 仓库提供开箱即用的成品，三者都汇聚在 Grafana.net。](/images/posts/grafana/029-project-update-grafanacon/02-community-entries.svg)
 
 ### 致谢
 

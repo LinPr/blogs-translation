@@ -21,15 +21,15 @@
 
 ---
 
-> *更新：GrafanaCON 2024 已正式售罄，但你仍可[加入候补名单](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)，并以线上方式参加我们的[主题演讲回顾网络研讨会](/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*
+> *更新：GrafanaCON 2024 已正式售罄，但你仍可[加入候补名单](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)，并以线上方式参加我们的[主题演讲回顾网络研讨会](https://grafana.com/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*
 
-[GrafanaCON 2024](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)只剩一个多月了，今天我们很兴奋地首次公布[今年的议程](/about/events/grafanacon/2024/agenda/?pg=blog&plcmt=body-txt)。
+[GrafanaCON 2024](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)只剩一个多月了，今天我们很兴奋地首次公布[今年的议程](https://grafana.com/about/events/grafanacon/2024/agenda/?pg=blog&plcmt=body-txt)。
 
 GrafanaCON 将于 4 月 9-10 日在阿姆斯特丹举行，是我们聚焦 Grafana 及其扩展开源生态的年度会议。今年的活动是线下的（五年来第一次！），这意味着会有大量机会与 Grafana OSS 社区的同侪交流。此外，GrafanaCON 还包括两整天的技术演讲、现场演示与用户成功案例，展示我们社区使用 Grafana 的各种精彩方式 —— 从监控登月到帮助为数字时代保存荷兰文学。
 
 ## GrafanaCON 2024 议程概览
 
-从 4 月 9 日星期二的开场主题演讲开始，今年的议程有太多值得期待的内容，包括 [Grafana](/oss/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的下一个大版本发布。下面更细致地看看会有什么。
+从 4 月 9 日星期二的开场主题演讲开始，今年的议程有太多值得期待的内容，包括 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的下一个大版本发布。下面更细致地看看会有什么。
 
 ### 来自 Grafana Labs 团队
 
@@ -53,7 +53,7 @@ Grafana Labs 团队成员将分享我们各 OSS 项目的最新进展，以及�
 - 墙上有 4,000 个啤酒仪表盘：用 Grafana 与高级分析监控 Heineken 的互联酿酒厂
 - 从沉默到信号：荷兰皇家图书馆的数据管理与监控
 
-更多细节请看[完整的 GrafanaCON 2024 议程](/about/events/grafanacon/2024/agenda/?pg=blog&plcmt=body-txt)。
+更多细节请看[完整的 GrafanaCON 2024 议程](https://grafana.com/about/events/grafanacon/2024/agenda/?pg=blog&plcmt=body-txt)。
 
 ### 其他议程亮点
 
@@ -63,7 +63,7 @@ Grafana Labs 团队成员将分享我们各 OSS 项目的最新进展，以及�
 - **OSS office hours**：与 Grafana、Loki、Tempo、Mimir、Pyroscope、k6、Faro、Beyla 等项目的维护者交流。
 - **Unconference**：在 GrafanaCON 现场提议并投票选出社区主导的讨论话题。
 - **动手 IoT 实验室**：学习如何用 Grafana 监控 IoT 装置。（需要预先报名，且所有名额已满。）
-- **第二届 [Golden Grot 奖](/about/events/grafanacon/2024/golden-grot-awards/?pg=blog&plcmt=body-txt)**：我们将展示每个类别（专业类与个人类）排名前三的仪表盘，并在舞台上表彰特等奖得主。
+- **第二届 [Golden Grot 奖](https://grafana.com/about/events/grafanacon/2024/golden-grot-awards/?pg=blog&plcmt=body-txt)**：我们将展示每个类别（专业类与个人类）排名前三的仪表盘，并在舞台上表彰特等奖得主。
 
 迫不及待下个月在阿姆斯特丹见到大家！
 
@@ -96,7 +96,7 @@ Grafana Labs 团队成员将分享我们各 OSS 项目的最新进展，以及�
 
 > 💡 **译注**：几个社区黑话的说明。**hallway track** 指会议正式议程之外的「走廊交流」—— 在茶歇、过道里发生的非正式对话，很多实际合作都源于此，所以被当作议程的一部分郑重列出来。**Unconference** 是一种反传统的会议形式：没有预设讲师，参会者现场提议话题、投票，得票高的当场组成讨论组。**single pane of glass** 是运维领域的常用比喻，指把分散在多个系统的信息汇到一个界面里看。另外 Loki 3.0 的「bloom filter 查询加速」正是 1430 那篇里提到的 LILI 项目的后续成果。
 
-*[GrafanaCON 2024](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt) 的倒计时已经开始！如果你无法亲临阿姆斯特丹，也可以在活动结束后[报名参加我们的主题演讲回顾网络研讨会](/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*
+*[GrafanaCON 2024](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt) 的倒计时已经开始！如果你无法亲临阿姆斯特丹，也可以在活动结束后[报名参加我们的主题演讲回顾网络研讨会](https://grafana.com/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*
 
 ---
 

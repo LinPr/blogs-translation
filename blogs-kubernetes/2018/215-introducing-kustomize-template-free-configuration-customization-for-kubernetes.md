@@ -129,8 +129,7 @@ kustomize build someapp/overlays/production
 
 下图示意 base/overlay 的组织方式与构建路径：
 
-{{< figure src="/images/posts/kubernetes/215-introducing-kustomize-template-free-configuration-customization-for-kubernetes/01-base-overlay.svg"
-    caption="base 定义共享资源与公共定制，overlay 只叠加差异 patch；kustomize build 把两者合成完整 YAML 输出，交给 kubectl 应用。" >}}
+![base 定义共享资源与公共定制，overlay 只叠加差异 patch；kustomize build 把两者合成完整 YAML 输出，交给 kubectl 应用。](/images/posts/kubernetes/215-introducing-kustomize-template-free-configuration-customization-for-kubernetes/01-base-overlay.svg)
 
 > 💡 **译注**：为什么 patch 比模板参数更好维护？关键在于「上下文」。模板里的 `replicas: {{ .replicas }}` 只说明「这里要一个数」，读者无从判断这个数属于哪个对象、哪个字段、取值范围是什么；而 patch 本身就是一段合法的 Deployment 片段，`kind: Deployment`、`name: the-deployment`、`spec.replicas` 都在，因此它既可以单独做 schema 校验，也能在 code review 时被直接读懂。kustomize 把「差异」变成了可验证的数据，而不是散布在值文件里的匿名变量。
 

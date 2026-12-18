@@ -50,8 +50,7 @@ Ambient 模式把服务网格功能从单个应用 Pod 中剥离出来，减少�
 
 Istio 新的 **Traffic Extension API** 为运维者提供了一种简洁的方式来定制流量在其环境中的流转。借助 Lua 和 WebAssembly（Wasm），团队可以修改、重定向和过滤流量，而无需深入了解 Envoy 的内部实现。
 
-{{< figure src="/images/posts/cncf/1658-istio-enables-global-availability-for-all-workloads-traditional-agentic-and-beyond/01-ambient-dataplane.svg"
-    caption="Ambient 与 sidecar 两种数据面的请求路径差异：sidecar 模式下每个 Pod 各带一个 Envoy，请求要逐跳经过；Ambient 模式下 L4 由节点级 ztunnel 处理，只有需要 L7 策略的流量才绕经 waypoint proxy。" >}}
+![Ambient 与 sidecar 两种数据面的请求路径差异：sidecar 模式下每个 Pod 各带一个 Envoy，请求要逐跳经过；Ambient 模式下 L4 由节点级 ztunnel 处理，只有需要 L7 策略的流量才绕经 waypoint proxy。](/images/posts/cncf/1658-istio-enables-global-availability-for-all-workloads-traditional-agentic-and-beyond/01-ambient-dataplane.svg)
 
 这让高级流量定制更易获得，同时让组织能够应对应用特有的网络需求。
 

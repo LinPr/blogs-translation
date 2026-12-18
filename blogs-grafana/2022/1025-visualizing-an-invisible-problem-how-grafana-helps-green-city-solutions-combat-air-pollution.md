@@ -48,8 +48,7 @@ Grafana 解决了我们的可视化难题——它把分散的数据源拉进同
 
 这类系统的数据链路大致如下：
 
-{{< figure src="/images/posts/grafana/1025-visualizing-an-invisible-problem-how-grafana-helps-green-city-solutions-combat-air-pollution/01-data-flow.svg"
-    caption="传感器与生物滤器的数据经 MQTT 上报、由 Telegraf 采集转换后写入 InfluxDB，Grafana 负责聚合查询并把通风、灌溉、环境量放在同一块看板上对比。" >}}
+![传感器与生物滤器的数据经 MQTT 上报、由 Telegraf 采集转换后写入 InfluxDB，Grafana 负责聚合查询并把通风、灌溉、环境量放在同一块看板上对比。](/images/posts/grafana/1025-visualizing-an-invisible-problem-how-grafana-helps-green-city-solutions-combat-air-pollution/01-data-flow.svg)
 
 > 💡 **译注**：为什么这条链路要拆成 MQTT / Telegraf / InfluxDB 三段，而不是让设备直接写数据库？苔藓滤器分布在欧洲各地，网络质量参差、还会断线重连，MQTT 的轻量发布订阅正好吃掉这种不稳定；Telegraf 负责把各厂商传感器五花八门的报文解析成统一的时间序列格式；InfluxDB 只承载「按时间写入、按时间范围聚合查询」这一种访问模式。分层之后，换传感器型号只改 Telegraf 配置，换存储只改输出插件，而 Grafana 里的 dashboard 与告警规则完全不用动——这正是「可视化层」能长期稳定的前提。
 
@@ -59,13 +58,13 @@ Grafana 解决了我们的可视化难题——它把分散的数据源拉进同
 
 我们用 Grafana dashboard 监控这座独特的苔藓农场，它位于柏林郊外。在这里，高性能苔藓被种成**垂直苔席**，每一块 16.15 平方英尺（1.5 平方米），以最大化空间与资源的利用效率。通过灌溉、植物灯和温度传感器，我们为苔藓创造并自动维持完美条件。结果是，它们能在 **12 到 16 周**内长成致密的苔垫；而在自然界，同样的生长过程需要长达 **4 年**。
 
-我们在苔藓农场里安装了传感器，检测亮度、温度、湿度、二氧化碳浓度等变量。我们还用 [Grafana Alerting](/products/alerting/) 向农场团队发送触发消息，以便在紧急情况下快速响应。
+我们在苔藓农场里安装了传感器，检测亮度、温度、湿度、二氧化碳浓度等变量。我们还用 [Grafana Alerting](https://grafana.com/products/alerting/) 向农场团队发送触发消息，以便在紧急情况下快速响应。
 
 举个例子，我们用 dashboard 以简单清晰的方式展示太阳辐射与温度波动。今年夏天经历热浪时，正是这类可视化让所有人都能更直观、更易理解地观察这一异常事件。
 
 ### 2. 监控野外的苔藓生物滤器
 
-目前，我们在欧洲多座城市部署了 **40 台**生物滤器，包括伦敦、科克和里斯本。为了监控野外的设备，我们的运营团队构建了多种 Grafana dashboard，既能快速纵览整个系统，也能只看某一批机组。通过创建告警，我们可以在近实时发现断电、水箱见底、通风或灌溉系统故障等问题，并把告警转发给外部维护伙伴网络。借助 [Webhook](/docs/grafana/latest/alerting/contact-points/notifiers/webhook-notifier/)，我们甚至能直接对接自己选定的沟通工具。
+目前，我们在欧洲多座城市部署了 **40 台**生物滤器，包括伦敦、科克和里斯本。为了监控野外的设备，我们的运营团队构建了多种 Grafana dashboard，既能快速纵览整个系统，也能只看某一批机组。通过创建告警，我们可以在近实时发现断电、水箱见底、通风或灌溉系统故障等问题，并把告警转发给外部维护伙伴网络。借助 [Webhook](https://grafana.com/docs/grafana/latest/alerting/contact-points/notifiers/webhook-notifier/)，我们甚至能直接对接自己选定的沟通工具。
 
 野外一旦出现问题，Grafana 也让我们能对生物滤器做全面分析。dashboard 展示了苔藓与生物滤器的健康度和性能——甚至还能帮我们识别**即将发生的故障**。
 

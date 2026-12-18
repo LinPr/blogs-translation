@@ -76,8 +76,7 @@ Flux v2.0.0-rc.1 把 GitOps 相关的 API 提升到 `v1`，并为 Flux controlle
 
 下图是按这个顺序推进时的迁移路径——注意「部署新 CRD 与 controller」必须发生在改清单之前，否则 `v1` 版本的资源会找不到定义。
 
-{{< figure src="/images/posts/cncf/399-flux-april-2023-update/01-v1-migration.svg"
-    caption="Flux v2.0 的 API 迁移顺序：先落地 v1 CRD 与 controller，再逐个仓库改清单的 apiVersion，beta 版本保留 6 个月作为回滚窗口。" >}}
+![Flux v2.0 的 API 迁移顺序：先落地 v1 CRD 与 controller，再逐个仓库改清单的 apiVersion，beta 版本保留 6 个月作为回滚窗口。](/images/posts/cncf/399-flux-april-2023-update/01-v1-migration.svg)
 
 ⚠️ 注意，本次发布把 Flux Go Module 的主版本更新到 v2。请更新你的 `go.mod`，改为依赖 `github.com/fluxcd/flux2/v2`，模块文档见 [pkg.go.dev](https://pkg.go.dev/github.com/fluxcd/flux2/v2)。
 

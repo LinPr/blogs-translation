@@ -27,7 +27,7 @@
 
 「有很多我们称之为『技术债』的东西——你有一大堆不同的工具、不同的团队在用它们，而你必须要能掌控这些。我们认为这个问题的解法就是**统一的可观测性平台**：一个能把你的所有数据汇聚到一处的地方。」Woods 说。
 
-两人讨论了可观测性领域的新兴趋势，以及我们[第三届年度可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt)中的关键洞察。Khurana 本人是 Grafana Cloud 用户，正在积极组建一个专门的中央可观测性团队——这也正对应了对话中提到的业界领先实践。
+两人讨论了可观测性领域的新兴趋势，以及我们[第三届年度可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)中的关键洞察。Khurana 本人是 Grafana Cloud 用户，正在积极组建一个专门的中央可观测性团队——这也正对应了对话中提到的业界领先实践。
 
 你可以在下方观看完整节目，或继续阅读以获取他们讨论的关键亮点，包括 Woods 对可观测性演进、OpenTelemetry 的重要性以及 AI 未来角色的看法。
 
@@ -85,7 +85,7 @@
 
 **Woods**：显然它正在改变世界。我认为它会产生非常深远的影响。我对事情的走向非常兴奋。如果你大概 10 个月前问我，我会是个怀疑论者。但实际上，我们组织内部已经出现了一些非常棒的创新，一些产品能力、一些从 AI 中长出来的有用的能力。
 
-我们[在 GrafanaCON 上发布了 Grafana Assistant](/blog/2025/05/07/llm-grafana-assistant/?pg=grafana-labs-co-founder-woods-market-maturity-opentelemetry-and-ai-are-reshaping-observability&plcmt=in-text)，它工作得有多好真的把我们震住了。整个模型被构建成一个 agentic 模型，深度集成进我们的 Grafana Cloud 环境。它能理解上下文——它知道你在看哪个 dashboard，它知道我们的技术栈长什么样。它采用那种工程师式的做法：基于响应去看数据、知道下一步该去哪，然后再往下看，去找到问题的根因。
+我们[在 GrafanaCON 上发布了 Grafana Assistant](https://grafana.com/blog/2025/05/07/llm-grafana-assistant/?pg=grafana-labs-co-founder-woods-market-maturity-opentelemetry-and-ai-are-reshaping-observability&plcmt=in-text)，它工作得有多好真的把我们震住了。整个模型被构建成一个 agentic 模型，深度集成进我们的 Grafana Cloud 环境。它能理解上下文——它知道你在看哪个 dashboard，它知道我们的技术栈长什么样。它采用那种工程师式的做法：基于响应去看数据、知道下一步该去哪，然后再往下看，去找到问题的根因。
 
 工程师不必再自己去探索了——我们可以让生成式 AI 去做那个探索，然后直接告诉我们我们需要知道的东西。一个很好的例子是：当故障发生时，你可能遇到的是 slow burn——一条 SLO 告警触发，你的值班工程师会说「好，出故障了」，然后声明一次故障；而**等他登录 Grafana 去看的时候，那里已经有一份调查摘要了，里面写着 AI 认为根因在哪**。
 
@@ -128,7 +128,7 @@
 
 注意第 ③ 步和第 ④ 步其实是**两条不同的降本路径**：一条是**采得更少**（SLO 只关心用户体验，OTel 只插桩一次），另一条是**看得更快**（AI 替你完成探索）。**Woods 没有把它们对立起来，而是当成同一段旅程的不同阶段。**
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：**Woods 对「监控 vs. 可观测性」的定义其实绕开了大部头理论，给了个非常实用的判据：监控回答「它活着吗」，可观测性回答「它为什么这样」**。**注意他的原话里那个关键转折**：**"仅仅知道它还活着已经不够了"**。**这句在微服务语境下分量很重，因为单体应用时代「活着吗」几乎等价于「能用吗」**——**一个进程挂了，整个服务就挂了，状态是一维的**。**而微服务把一个请求拆成了几十跳**，**于是"服务全都活着、但用户用不了"成了常态**：**某个下游慢了 200ms、某个中间件重试风暴、某个连接池耗尽**——**这些情况下每一个服务的健康检查都是绿的**。**这就是为什么他紧接着强调分布式追踪的价值**：**"一个请求是如何流经所有这些微服务的"**。**因为只有请求视角（而不是服务视角）才能回答"用户到底经历了什么"**。**顺带注意他对三大支柱的排序逻辑**：**metrics 是"概览"（快速看出趋势与变化），logs 是"细节"，traces 是"跨服务流转"**。**这个排序对应的是**排查时人实际的认知路径**：**先看大盘哪根线不对（metrics）→ 再定位到具体实例看它说了什么（logs）→ 再跨服务串起整条链路（traces）**。**他提到 continuous profiling 是"下一根支柱"，这个判断的理由在于**：**metrics/logs/traces 都是"从外部观测"**（请求、日志、调用链），**而 profiling 是"从内部观测"**——**它告诉你 CPU/内存时间到底花在哪个函数上**。**当你已经定位到"是某个服务慢"、trace 也显示"是某个 span 慢"，但仍然不知道"为什么慢"时，profiling 是唯一能继续往下钻的层次**。
 

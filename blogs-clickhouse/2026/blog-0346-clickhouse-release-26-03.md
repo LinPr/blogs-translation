@@ -382,7 +382,7 @@ FROM system.webassembly_modules;
 
 实践中，ClickHouse 只在预计有益时才使用垂直合并。
 
-{{< figure src="/images/posts/clickhouse/blog-0346-clickhouse-release-26-03/01-flow.svg" caption="垂直合并的顺序：先按排序键合出最终行序并写键列，再按这个行序逐列回填其余列，因此内存里同时只驻留一列的一个块，而不是整行。" >}}
+![垂直合并的顺序：先按排序键合出最终行序并写键列，再按这个行序逐列回填其余列，因此内存里同时只驻留一列的一个块，而不是整行。](/images/posts/clickhouse/blog-0346-clickhouse-release-26-03/01-flow.svg)
 
 ### ClickHouse 什么时候用垂直合并？
 

@@ -126,7 +126,7 @@ Collector 中有一个 [Cumulative to Delta](https://github.com/open-telemetry/o
 
 现在，如果第一个指标 `ingested_samples{instance="first", user="bar"} 1` 不再被发送，我们仍需在聚合指标中输出 2。要可靠地做到这一点，就得存储我们见过和没见过的序列。
 
-在 Grafana Cloud 的 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 功能中，我们在 Cumulative 时间性之上实现了聚合，把这份复杂性为你抽象掉。
+在 Grafana Cloud 的 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 功能中，我们在 Cumulative 时间性之上实现了聚合，把这份复杂性为你抽象掉。
 
 ## 应用中的内存使用
 
@@ -138,7 +138,7 @@ OpenTelemetry 文档指出，Cumulative 时间性可能比 Delta 占用更多内
 
 如果你在很长时间内统计所有可能的指标，最终会积累大量过期指标，白白占用内存。Prometheus SDK 让你只管理活跃指标并清理旧的。
 
-例如，在 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 中，我们按租户统计并暴露活跃序列数。由于我们运营着一个带免费套餐的 SaaS 服务（看看 [Grafana Cloud 的永久免费方案](/blog/2023/08/01/grafana-cloud-free-actual-stories-about-our-actually-useful-hosted-free-tier/?pg=blog&plcmt=body-txt)），有大量用户试用我们的服务。如果我们不能清理指标，就会不断跟踪越来越多的指标，最终占用大量内存。但这并没有发生。只有活跃租户的指标会被暴露，当用户的数据从内存中移除时，我们也就停止导出该用户的指标。
+例如，在 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 中，我们按租户统计并暴露活跃序列数。由于我们运营着一个带免费套餐的 SaaS 服务（看看 [Grafana Cloud 的永久免费方案](https://grafana.com/blog/2023/08/01/grafana-cloud-free-actual-stories-about-our-actually-useful-hosted-free-tier/?pg=blog&plcmt=body-txt)），有大量用户试用我们的服务。如果我们不能清理指标，就会不断跟踪越来越多的指标，最终占用大量内存。但这并没有发生。只有活跃租户的指标会被暴露，当用户的数据从内存中移除时，我们也就停止导出该用户的指标。
 
 Prometheus SDK 通过[自定义 collector](https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#hdr-Custom_Collectors_and_constant_Metrics)提供了只管理活跃指标的机制，而且它在[大型应用中被大量使用](https://github.com/grafana/mimir/blob/6d4544bd977680ff8b558bb6135e1201cdc90fe6/pkg/ingester/metrics.go#L727-L730)。OpenTelemetry SDK 则通过[异步 Instrument](https://pkg.go.dev/go.opentelemetry.io/otel/metric#example-Meter-Asynchronous_multiple)允许这样做。
 
@@ -172,7 +172,7 @@ Delta 的一大优势是**它真的很难造成内存泄漏**。异步 Instrumen
 
 *感谢 David Ashpole、Josh MacDonald、Juraci Paixão Kröhling 和 Björn Rabenstein 对本文的投入与审阅。*
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐以及针对各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐以及针对各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

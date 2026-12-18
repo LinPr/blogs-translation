@@ -19,13 +19,13 @@
 
 ---
 
-在 Grafana Labs，我们一直在寻找增强用户工作流的新机会。我们的使命是让 Grafana 成为你系统中缺失的那一块，成为[可观测性三大支柱](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/)之间的连接点。无论你的可观测性栈由什么组成，我们都希望 [Grafana](/grafana) 是弥合 [metrics](https://github.com/grafana/metrictank/)、[logs](/oss/loki) 与 traces 之间缝隙的答案。
+在 Grafana Labs，我们一直在寻找增强用户工作流的新机会。我们的使命是让 Grafana 成为你系统中缺失的那一块，成为[可观测性三大支柱](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/)之间的连接点。无论你的可观测性栈由什么组成，我们都希望 [Grafana](https://grafana.com/grafana) 是弥合 [metrics](https://github.com/grafana/metrictank/)、[logs](https://grafana.com/oss/loki) 与 traces 之间缝隙的答案。
 
 尽管我们对自己在 [GrafanaCon 2019](https://www.grafanacon.org/) 上推出的 [LGTM 栈](https://youtu.be/ARWT9hxzDWc?t=337)有明确主张，但我们同样清楚：用户的数据可能存放在 Grafana 并不支持的外部系统里，也需要从那里访问。
 
-在 [Grafana 6.3](/blog/2019/08/06/grafana-v6.3-released/) 之前，Drilldown links 已经能在 Grafana dashboard 与外部系统之间做导航。但如果指标可视化在 Grafana 里、日志却在（比如说）Kibana 里，这两个系统之间的交互就非常有限，很多真实场景根本不被支持。真正棘手的地方在于：如何把你在 Grafana 里看到的上下文取出来，再到外部系统里重新构造出来。
+在 [Grafana 6.3](https://grafana.com/blog/2019/08/06/grafana-v6.3-released/) 之前，Drilldown links 已经能在 Grafana dashboard 与外部系统之间做导航。但如果指标可视化在 Grafana 里、日志却在（比如说）Kibana 里，这两个系统之间的交互就非常有限，很多真实场景根本不被支持。真正棘手的地方在于：如何把你在 Grafana 里看到的上下文取出来，再到外部系统里重新构造出来。
 
-得益于与 [Bloomberg](/blog/2019/04/17/how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana/) 的合作以及 [Grafana 社区](https://community.grafana.com/)的反馈，我们很高兴地宣布：Grafana 6.3 带来了一种更简单、也更进阶的下钻方式。
+得益于与 [Bloomberg](https://grafana.com/blog/2019/04/17/how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana/) 的合作以及 [Grafana 社区](https://community.grafana.com/)的反馈，我们很高兴地宣布：Grafana 6.3 带来了一种更简单、也更进阶的下钻方式。
 
 ## 两类链接：Panel links 与 Data links
 
@@ -33,11 +33,11 @@
 
 ![新的 Panel links 编辑器：链接的标题、URL 与打开方式集中在一处配置](https://a-us.storyblok.com/f/1022730/025cb46131/datalinkseditor.png)
 
-此外，针对 Graph panel，我们引入了 **Data links**。这两类[链接](/blog/2019/08/06/grafana-v6.3-released/#data-links)的差异，在于构建链接时能使用哪些变量。
+此外，针对 Graph panel，我们引入了 **Data links**。这两类[链接](https://grafana.com/blog/2019/08/06/grafana-v6.3-released/#data-links)的差异，在于构建链接时能使用哪些变量。
 
-**Data links** 用在真正的可视化里，它不仅能访问模板[变量](/docs/reference/templating/)和当前时间范围，还能访问与「你正在交互的那条 series」相关的变量，例如 series 名称、被点击数据点的时间戳。能选中一个数据点、把它的取值与 series 名称组合起来，就足以在外部系统中重建这份上下文了。（所有可用变量见[文档](/docs/features/panels/graph/#data-link)。）
+**Data links** 用在真正的可视化里，它不仅能访问模板[变量](https://grafana.com/docs/reference/templating/)和当前时间范围，还能访问与「你正在交互的那条 series」相关的变量，例如 series 名称、被点击数据点的时间戳。能选中一个数据点、把它的取值与 series 名称组合起来，就足以在外部系统中重建这份上下文了。（所有可用变量见[文档](https://grafana.com/docs/features/panels/graph/#data-link)。）
 
-{{< figure src="/images/posts/grafana/251-new-in-grafana-6-3-easy-to-use-data-links/01-flow.svg" caption="两者的分水岭是求值时机：Panel links 在渲染面板时就能拼出 URL，Data links 必须等到你点中某个数据点、拿到 series 名与时间戳之后才求值。" >}}
+![两者的分水岭是求值时机：Panel links 在渲染面板时就能拼出 URL，Data links 必须等到你点中某个数据点、拿到 series 名与时间戳之后才求值。](/images/posts/grafana/251-new-in-grafana-6-3-easy-to-use-data-links/01-flow.svg)
 
 > 💡 **译注**：为什么非要分成两种链接？因为变量不是同一时刻可得的。Panel links 是面板级配置，渲染 panel header 时 URL 就必须确定下来，那一刻还没有「你点了哪个点」这件事，所以它只能拿到模板变量与时间范围。Data links 是数据点级的：鼠标落在某条 series 的某个时间点上，`series name`、`__value_time` 这类变量才有值。这也解释了原文那句「目前只有 Graph panel 支持」——要让链接拥有数据点粒度，可视化本身必须先有可点击的点，表格、Gauge 在当时还没有这种交互。
 
@@ -49,7 +49,7 @@
 
 一如既往，Grafana Labs 在「如何从 dashboard 内部完成跨系统交互」这件事上尝试过多种方案。更多内容可以读[最初的设计文档](https://docs.google.com/document/d/16ydL-yUYUSIrNyOlBQ3Y6kcQys9u-CREcwrDk5eNSU4)。
 
-**关注我们的[博客](/blog/)和 [Twitter](https://twitter.com/grafana)，获取 Grafana Data link 改进的最新进展！**
+**关注我们的[博客](https://grafana.com/blog/)和 [Twitter](https://twitter.com/grafana)，获取 Grafana Data link 改进的最新进展！**
 
 ## 总结
 

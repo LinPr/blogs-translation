@@ -25,24 +25,24 @@
 
 #### Grafana 4.4 发布
 
-Grafana v4.4 现在可以下载了。**仪表盘历史与版本控制来了！** 特别感谢 [**Walmart Labs**](https://github.com/walmartlabs) 提交的大量代码。Grafana 4.4 有哪些新东西，请看[发布公告](/blog/2017/07/04/grafana-4.4-release/?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)。
+Grafana v4.4 现在可以下载了。**仪表盘历史与版本控制来了！** 特别感谢 [**Walmart Labs**](https://github.com/walmartlabs) 提交的大量代码。Grafana 4.4 有哪些新东西，请看[发布公告](https://grafana.com/blog/2017/07/04/grafana-4.4-release/?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)。
 
 > 💡 **译注**：在 4.4 之前，仪表盘的「保存」是破坏性的——整份 dashboard JSON 被新内容覆盖，改错了只能靠外部 git 或手工导出的备份找回。版本控制把这个动作改成追加式：每次保存都留一份带注释的历史版本，随时可以查看差异、回滚到任意一版。它解决的不是「可视化」问题，而是多人协作时「谁在什么时候把面板改坏了」这个运维现场最常见的问题；这也是为什么一家零售公司的工程师会成为这块功能的主要贡献者。
 
 #### 博客圈
 
-- [**如何选择一个在关键时刻不掉链子的合成监控方案——基于一个真实故事**](http://engineering.taboola.com/choosing-a-synthetic-monitoring-solution-that-will-not-fail-you-when-you-need-it-based-on-a-true-story/)：我们的重要客户 Taboola 的 Ariel Pisetzky 写了一篇关于合成监控的好文章。在经历几次严重故障和一套过于复杂的遗留系统之后，Taboola 最终选择了 [worldPing](/cloud/worldping?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)——一个 GrafanaCloud 应用，帮你了解自己的全球性能与可用性。worldPing 装进任何 Grafana 都很简单，先[注册一个免费账号](/worldping/signup?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)即可。
+- [**如何选择一个在关键时刻不掉链子的合成监控方案——基于一个真实故事**](http://engineering.taboola.com/choosing-a-synthetic-monitoring-solution-that-will-not-fail-you-when-you-need-it-based-on-a-true-story/)：我们的重要客户 Taboola 的 Ariel Pisetzky 写了一篇关于合成监控的好文章。在经历几次严重故障和一套过于复杂的遗留系统之后，Taboola 最终选择了 [worldPing](https://grafana.com/cloud/worldping?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)——一个 GrafanaCloud 应用，帮你了解自己的全球性能与可用性。worldPing 装进任何 Grafana 都很简单，先[注册一个免费账号](https://grafana.com/worldping/signup?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)即可。
 
 > 💡 **译注**：合成监控（synthetic monitoring）与真实用户监控（RUM）是互补的两件事：前者用探针从多个地理位置主动发起请求，测的是「你的服务从外面看还能不能用」，不依赖有没有真实用户；后者统计真实用户的实际体验。合成监控的价值恰恰在故障时刻——真实流量已经掉下去了，只有主动探针还在持续给出「哪里访问不了、DNS 解析花了多久、TLS 握手是否失败」这类定位信息。Taboola 那篇文章讲的正是「老方案在出故障时自己也挂了」这个反模式。
 
-- [**借助 Vert.x、Prometheus 和 Grafana 可视化雾霾传感器数据**](https://developers.redhat.com/blog/2017/07/06/visualizing-smog-sensor-data-with-the-help-of-vert-x-prometheus-and-grafana/)：一个端到端的例子：IoT 设备以某种格式上报数据，把数据转换成 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text) 期望的格式，最后在 Grafana 里可视化。
+- [**借助 Vert.x、Prometheus 和 Grafana 可视化雾霾传感器数据**](https://developers.redhat.com/blog/2017/07/06/visualizing-smog-sensor-data-with-the-help-of-vert-x-prometheus-and-grafana/)：一个端到端的例子：IoT 设备以某种格式上报数据，把数据转换成 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text) 期望的格式，最后在 Grafana 里可视化。
 - [**如何用 Grafana 监控 JMeter 非 GUI 模式的结果**](https://www.blazemeter.com/blog/how-to-use-grafana-to-monitor-jmeter-non-gui-results)：Iurii 介绍了一种实用的方法，用 Apache JMeter 的非 GUI 模式监控压测结果——这种方式更快，占用的机器资源也更少。
 - [**SQLCAT 客户实验室如何监控 Linux 上的 SQL**](https://blogs.msdn.microsoft.com/sqlcat/2017/07/03/how-the-sqlcat-customer-lab-is-monitoring-sql-on-linux/)：SQLCAT 一直在寻找更好的 SQL Server 性能监控方式。这篇文章完整介绍了他们的方案：InfluxDB、collectd 与 Grafana。
 - [**用 cAdvisor、InfluxDB 和 Grafana 监控 DC/OS 节点与容器**](https://dzone.com/articles/monitoring-dcos-nodes-and-containers-with-cadvisor)：介绍如何安装和配置一套 DC/OS 监控栈，用 cAdvisor、InfluxDB 和 Grafana 完成指标的采集、导出、存储与展示。
 
 #### 插件与仪表盘
 
-自从 Grafana v3 引入新的插件化架构以来，插件安装量已经超过 **100,000** 次，这让我们很兴奋。你可以在自建实例或 Hosted Grafana 里从[官网](/plugins?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)发现并安装插件。下面是近期的一些新增与更新。
+自从 Grafana v3 引入新的插件化架构以来，插件安装量已经超过 **100,000** 次，这让我们很兴奋。你可以在自建实例或 Hosted Grafana 里从[官网](https://grafana.com/plugins?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)发现并安装插件。下面是近期的一些新增与更新。
 
 ```
 Zabbix 更新到 v3.5.0 CHANGELOG.md
@@ -55,7 +55,7 @@ Zabbix 更新到 v3.5.0 CHANGELOG.md
 
 > 💡 **译注**：这里的两处改动都不是装饰性的。`rate()` 处理的是计数器（counter）——像网络收发包数这种只增不减的指标，直接画绝对值没有意义，必须做「单位时间增量」；它还要处理进程重启导致的计数归零，否则图上会出现一个巨大的负向尖刺。而 `{group}{host}{app}{item}` 这套模板查询格式，把 Zabbix 的四个层级拼进一条 Grafana 模板变量查询里，允许名称带点号（`web-01.example.com` 这类主机名）才算是真的能用。`groupBy()` 快 6–10 倍，意味着在主机数量上千时面板才不至于卡住。
 
-除了可以下载的插件，还有数百个[预置仪表盘](/dashboards?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)等着你导入 Grafana，快速跑起来。下面是一些热门仪表盘。
+除了可以下载的插件，还有数百个[预置仪表盘](https://grafana.com/dashboards?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)等着你导入 Grafana，快速跑起来。下面是一些热门仪表盘。
 
 ```
 Server Metrics (Collectd)
@@ -73,7 +73,7 @@ Node Exporter Server Metrics
     数据源：Prometheus | 采集器：Nodeexporter
 ```
 
-{{< figure src="/images/posts/grafana/039-timeshiftgrafanabuzz-1w-issue-3/01-three-stacks.svg" caption="三个热门预置仪表盘背后的三条采集栈：Collectd→Graphite、Telegraf→InfluxDB、node_exporter→Prometheus。换掉中间存储层，面板至少要改写查询语句。" >}}
+![三个热门预置仪表盘背后的三条采集栈：Collectd→Graphite、Telegraf→InfluxDB、node_exporter→Prometheus。换掉中间存储层，面板至少要改写查询语句。](/images/posts/grafana/039-timeshiftgrafanabuzz-1w-issue-3/01-three-stacks.svg)
 
 #### 本周 MVC（Most Valuable Contributor）
 
@@ -89,7 +89,7 @@ Ryan 不仅向 Grafana 提交了 PR，还是 4 个维护良好的插件的作者
 
 这一系列文章里有没有你特别想看到的内容？太长？太短？无聊？告诉我们。可以在下面评论这篇文章，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)发帖。有你的帮助，我们才能把它做成真正有价值的资源。
 
-关注我们的 [Twitter](https://twitter.com/grafana)，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)。
+关注我们的 [Twitter](https://twitter.com/grafana)，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_3&pg=timeshiftgrafanabuzz-1w-issue-3&plcmt=in-text)。
 
 ---
 

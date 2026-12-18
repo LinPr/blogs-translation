@@ -21,13 +21,13 @@
 
 ---
 
-几个月前，[Bryan Boreham](https://twitter.com/bboreham) 给 Cortex 引入了几处改动，[大幅降低了它的存储需求](https://github.com/cortexproject/cortex/pull/1578)。这些改动本身相当简单，合在一起却带来一个漂亮的效果：数据存储用量比之前的版本少了将近 3 倍。由于 [Loki](/blog/2020/01/22/loki-1.3.0-released/?pg=how-loki-reduces-log-storage&plcmt=in-text) 与 Cortex 共享大量代码，我们能不能把这些思路用出同样的效果？（剧透：能！）
+几个月前，[Bryan Boreham](https://twitter.com/bboreham) 给 Cortex 引入了几处改动，[大幅降低了它的存储需求](https://github.com/cortexproject/cortex/pull/1578)。这些改动本身相当简单，合在一起却带来一个漂亮的效果：数据存储用量比之前的版本少了将近 3 倍。由于 [Loki](https://grafana.com/blog/2020/01/22/loki-1.3.0-released/?pg=how-loki-reduces-log-storage&plcmt=in-text) 与 Cortex 共享大量代码，我们能不能把这些思路用出同样的效果？（剧透：能！）
 
 ## 共同的血统：Loki 与 Cortex
 
-Loki 是我们用来存储海量日志并让其可被检索的方案。Loki 构建在 Cortex 之上——Cortex 是一个可水平扩展的 [Prometheus](/oss/prometheus/?pg=how-loki-reduces-log-storage&plcmt=in-text) 实现，也是 [CNCF 项目](https://www.cncf.io/blog/2018/12/18/cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/)——两者共享[同一套架构](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-loki-reduces-log-storage&plcmt=in-text)。
+Loki 是我们用来存储海量日志并让其可被检索的方案。Loki 构建在 Cortex 之上——Cortex 是一个可水平扩展的 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-loki-reduces-log-storage&plcmt=in-text) 实现，也是 [CNCF 项目](https://www.cncf.io/blog/2018/12/18/cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/)——两者共享[同一套架构](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-loki-reduces-log-storage&plcmt=in-text)。
 
-在 Cortex 和 Loki 里，ingester 组件都负责收集输入——Cortex 里是指标样本，Loki 里是日志行——并生成压缩文件，也就是存放这些信息的「chunk」。为了避免数据丢失，我们把写入[复制](/blog/2019/10/03/deduping-ha-prometheus-samples-in-cortex/?pg=how-loki-reduces-log-storage&plcmt=in-text)到多个 ingester（在 Grafana Labs 的生产环境通常是三个），让它们处理同一份输入并各自保存。如果每个 ingester 都生成一个 chunk 并各自存储，一般就意味着同一份输入被存了三遍。
+在 Cortex 和 Loki 里，ingester 组件都负责收集输入——Cortex 里是指标样本，Loki 里是日志行——并生成压缩文件，也就是存放这些信息的「chunk」。为了避免数据丢失，我们把写入[复制](https://grafana.com/blog/2019/10/03/deduping-ha-prometheus-samples-in-cortex/?pg=how-loki-reduces-log-storage&plcmt=in-text)到多个 ingester（在 Grafana Labs 的生产环境通常是三个），让它们处理同一份输入并各自保存。如果每个 ingester 都生成一个 chunk 并各自存储，一般就意味着同一份输入被存了三遍。
 
 Boreham 意识到，只要稍微用心，Cortex 就能被改造成「提高各 ingester 对同一份输入生成完全相同的 chunk 的概率」。当这件事发生时，第一个把新 chunk 上传到存储的 ingester 照常处理，另外两个（三副本的情况下）会发现这个 chunk 已经上传过，于是跳过上传。
 
@@ -39,7 +39,7 @@ Boreham 意识到，只要稍微用心，Cortex 就能被改造成「提高各 i
 
 Boreham 的做法是修改所有 ingester 的切分决策，不管这个 chunk 是否已经覆盖了六小时区间。重启后的第一个 chunk 通常短于六小时，但之后的 chunk 就会是六小时长。更重要的是，不同 ingester 上生成的 chunk 会包含完全相同的数据。
 
-{{< figure src="/images/posts/grafana/351-how-loki-reduces-log-storage/01-dedup.svg" caption="去重的机制：三个 ingester 收到同一批日志行，各自切出内容一致的 chunk，谁先上传谁写盘，另外两个算出相同 ID 后直接跳过。" >}}
+![去重的机制：三个 ingester 收到同一批日志行，各自切出内容一致的 chunk，谁先上传谁写盘，另外两个算出相同 ID 后直接跳过。](/images/posts/grafana/351-how-loki-reduces-log-storage/01-dedup.svg)
 
 ## 把经验用到 Loki 上
 
@@ -47,7 +47,7 @@ Boreham 的做法是修改所有 ingester 的切分决策，不管这个 chunk �
 
 那把基于时间的切分和「最低利用率」要求结合起来呢？假设我们每 10 分钟尝试切一次，但只有当当前 chunk 的利用率至少达到 30% 时才切；没到就继续往里写。这个想法应该能提高不同 ingester 在同一时刻决定切 chunk 的概率，而从那一刻起，只要一切顺利，它们就会生成相同的 chunk。
 
-{{< figure src="/images/posts/grafana/351-how-loki-reduces-log-storage/02-sync.svg" caption="两种切分策略的差别：Cortex 由启动时间决定切点，副本之间天然错位；Loki 1.3 加上「利用率达标才切」这一道闸门，把各副本的切点收敛到同一条时间线上。" >}}
+![两种切分策略的差别：Cortex 由启动时间决定切点，副本之间天然错位；Loki 1.3 加上「利用率达标才切」这一道闸门，把各副本的切点收敛到同一条时间线上。](/images/posts/grafana/351-how-loki-reduces-log-storage/02-sync.svg)
 
 而这正是我们在 Loki 1.3 里[做的事](https://github.com/grafana/loki/commit/dca244f7aa8ed76dde3d5dfdafb1ad3f8b5c0cce#diff-9a8e8d2a13a1b395f7d20f9ee7e9226bR201)。把这个改动部署到内部集群后，我们起初没有看到任何明显收益。chunk 确实是在同一时刻切的，但不知为何它们包含的数据不同、checksum 也不同！
 

@@ -29,7 +29,7 @@
 
 这一版新增的组织能力可以摊成一条自上而下的授权链：
 
-{{< figure src="/images/posts/grafana/076-timeshiftgrafanabuzz-1w-issue-33/01-team-folder-permission.svg" caption="5.0 把「谁能看、谁能改」拆成四层：用户被编进 team，权限作为独立对象挂在 folder 与 dashboard 上，folder 作为 dashboard 的归属容器让权限可以整体授予；权限的最小单位因此从整个实例下移到一块 dashboard。" >}}
+![5.0 把「谁能看、谁能改」拆成四层：用户被编进 team，权限作为独立对象挂在 folder 与 dashboard 上，folder 作为 dashboard 的归属容器让权限可以整体授予；权限的最小单位因此从整个实例下移到一块 dashboard。](/images/posts/grafana/076-timeshiftgrafanabuzz-1w-issue-33/01-team-folder-permission.svg)
 
 除了这个重量级 beta，本周我们还在参加一系列会议和 meetup，聊 Grafana、监控和可观测性。本期 TimeShift 就覆盖了其中一些活动，以及网络上一些有意思的 Grafana 相关文章。因为发布在即，我们这周还没来得及评审插件，所以请期待不久后的一次插件大更新。请享用！
 
@@ -51,7 +51,7 @@ Grafana 5.0 beta 已可下载。
 
 [**用 Kafka、Grafana、Prometheus 和 Slack 做简单的 ChatOps**](https://hackernoon.com/simple-chatops-with-kafka-grafana-prometheus-and-slack-764ece59e707)：这份教程描述了一种构建简单 ChatOps bot 的思路——用 Slack 和 Grafana 查询系统状态。目标是在你离开工位、但还能连上网（比如手机）的时候，通过对话式界面确认系统状态。
 
-[**Aerogear Metrics Demo**](https://www.youtube.com/watch?v=xWFWUcuZPaQ)：Red Hat Mobile 的 Aerogear 团队 Dara 录了一段视频，讲 Aerogear Metrics Service 的两个组成部分——[Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-33&plcmt=in-text) 和 Grafana，然后演示了功能。
+[**Aerogear Metrics Demo**](https://www.youtube.com/watch?v=xWFWUcuZPaQ)：Red Hat Mobile 的 Aerogear 团队 Dara 录了一段视频，讲 Aerogear Metrics Service 的两个组成部分——[Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-33&plcmt=in-text) 和 Grafana，然后演示了功能。
 
 [**Network Infrastructure Weathermap**](http://www.blog.labouardy.com/network-infrastructure-weathermap/)：这篇文章带你走一遍如何做一个「网络基础设施天气图」，只用开源工具就能拿到网络骨干的高层概览。
 
@@ -118,7 +118,7 @@ The Modern, Open Source Metrics Stack, told in 4 Acts —— 指标领域一直�
 
 希望你喜欢这一期 TimeShift。你怎么看？希望在这里看到其他类型的内容吗？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_33&pg=timeshiftgrafanabuzz-1w-issue-33&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_33&pg=timeshiftgrafanabuzz-1w-issue-33&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_33&pg=timeshiftgrafanabuzz-1w-issue-33&plcmt=in-text)。
 
 > 💡 **译注**：这一期值钱的地方在于 teams / folders / permissions 三件套同时出现，这是 Grafana 从「一个人用的 dashboard 工具」变成「组织级平台」的分水岭。在此之前，所有 dashboard 平铺在一个列表里，任何登录用户都能改任何一块面板，一个团队误删另一个团队的 dashboard 只能靠备份恢复。5.0 引入的模型是：dashboard 属于 folder，folder 和 dashboard 都可以挂 permission，用户可以被编进 team 再整体授权——也就是说，权限的最小单位从「整个实例」变成了「一块 dashboard」。这也解释了为什么同一版里 dashboard folders 和 dashboard provisioning（用配置文件声明 dashboard）会一起出现：一旦 dashboard 有了归属和权限，它就必须能被版本化和自动化地创建出来，否则多环境部署时又得靠人手点。
 

@@ -22,7 +22,7 @@
 
 ### 欢迎来到 TimeShift
 
-本周 Grafana Labs 团队忙着为 **[Grafana v5.3 稳定版](/grafana/download?utm_source=blog&utm_campaign=timeshift_64&pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)** 做准备！Grafana v5.3 把 Stackdriver 加为核心数据源，为 Postgres 带来了新的图形化查询编辑器，增强了 TV 与 kiosk 模式，还有更多改动。完整的新特性列表见下面的发布小节。
+本周 Grafana Labs 团队忙着为 **[Grafana v5.3 稳定版](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=timeshift_64&pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)** 做准备！Grafana v5.3 把 Stackdriver 加为核心数据源，为 Postgres 带来了新的图形化查询编辑器，增强了 TV 与 kiosk 模式，还有更多改动。完整的新特性列表见下面的发布小节。
 
 #### GrafanaCon
 
@@ -50,7 +50,7 @@
 
 #### 博客圈精选
 
-[**Grafana v5.3 发布**](/blog/2018/10/10/grafana-v5.3-released/?pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)：Carl Bergquist 撰文深入介绍了 Grafana v5.3 的新特性，以及如何开始使用它们。
+[**Grafana v5.3 发布**](https://grafana.com/blog/2018/10/10/grafana-v5.3-released/?pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)：Carl Bergquist 撰文深入介绍了 Grafana v5.3 的新特性，以及如何开始使用它们。
 
 [**用新的 Stackdriver 工具与合作伙伴构建更可靠的基础设施**](https://cloud.google.com/blog/products/management-tools/building-a-more-reliable-infrastructure-with-new-stackdriver-tools-and-partners)：这篇来自 Google Cloud 团队的文章讨论了 Stackdriver，并宣布了我们合作开发 Grafana Stackdriver 数据源的消息。
 
@@ -112,7 +112,7 @@ David 会展示这些开源组件应当如何部署，才能在一种吸引人�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_64&pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_64&pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_64&pg=timeshiftgrafanabuzz-1w-issue-64&plcmt=in-text)。
 
 ## 总结
 

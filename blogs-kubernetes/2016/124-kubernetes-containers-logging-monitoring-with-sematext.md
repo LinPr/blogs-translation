@@ -122,7 +122,7 @@ sematext-agent-s47vz   1/1       Running   0          8s
 
 下图示意这套采集链路的结构——一个 DaemonSet 在每个节点各放一个 Agent，Agent 直连本机 Docker socket 收集所有容器的指标与日志，再分别发往 SPM 与 Logsene：
 
-{{< figure src="/images/posts/kubernetes/124-kubernetes-containers-logging-monitoring-with-sematext/01-flow.svg" caption="DaemonSet 让采集器随节点自动铺开：每个 Agent 只读本机 docker.sock，指标与日志分两路发往 SPM 与 Logsene。" >}}
+![DaemonSet 让采集器随节点自动铺开：每个 Agent 只读本机 docker.sock，指标与日志分两路发往 SPM 与 Logsene。](/images/posts/kubernetes/124-kubernetes-containers-logging-monitoring-with-sematext/01-flow.svg)
 
 **解读 Kubernetes 指标**
 

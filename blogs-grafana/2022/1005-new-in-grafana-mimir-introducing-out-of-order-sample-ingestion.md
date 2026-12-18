@@ -29,7 +29,7 @@ Prometheus 的 TSDB 长期只接受一小时内、按序到达的样本，这个
 - 借助 Kafka 这类消息总线构建的复杂指标投递链路——分片是随机的，拥塞还会带来延迟。
 - 与网络隔离一段时间的独立 Prometheus 实例，恢复后试图推送旧样本。
 
-随着 Prometheus 被引入越来越多的新领域和行业，只接受顺序采样的限制正变成一个日益棘手的问题。我们的方案是？[Grafana Mimir 2.2](/docs/mimir/latest/release-notes/v2.2/?pg=blog&plcmt=body-txt) 已经发布，其中包含接受乱序样本的实验性支持。使用 [Grafana Enterprise Metrics v2.2](/docs/enterprise-metrics/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt) 及以上版本的 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 客户同样可以使用该特性。本文会讲清这个实验性特性的工作原理，以及如何在 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 中使用它。
+随着 Prometheus 被引入越来越多的新领域和行业，只接受顺序采样的限制正变成一个日益棘手的问题。我们的方案是？[Grafana Mimir 2.2](https://grafana.com/docs/mimir/latest/release-notes/v2.2/?pg=blog&plcmt=body-txt) 已经发布，其中包含接受乱序样本的实验性支持。使用 [Grafana Enterprise Metrics v2.2](https://grafana.com/docs/enterprise-metrics/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt) 及以上版本的 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 客户同样可以使用该特性。本文会讲清这个实验性特性的工作原理，以及如何在 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 中使用它。
 
 ## 设计乱序支持
 
@@ -49,8 +49,7 @@ Prometheus TSDB 有一个称为 **head block** 的内存部分。我们共享这
 
 下图是该流程的可视化。注意乱序 chunk 之间可能在时间上互相重叠，也可能与顺序 chunk 重叠。（图中 OOO = Out of Order）
 
-{{< figure src="/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/01-head-block-layout.svg"
-    caption="head block 内部分层：顺序样本走压缩 chunk（≤120/块），乱序样本先驻留未压缩缓冲（≤30/序列），攒满后压缩刷盘再由 head block mmap 读取，WBL 在写入完成后记录乱序样本。" >}}
+![head block 内部分层：顺序样本走压缩 chunk（≤120/块），乱序样本先驻留未压缩缓冲（≤30/序列），攒满后压缩刷盘再由 head block mmap 读取，WBL 在写入完成后记录乱序样本。](/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/01-head-block-layout.svg)
 
 ### 查询
 
@@ -58,8 +57,7 @@ Prometheus TSDB 有几个好用的抽象：对查询器而言，无论是内存�
 
 现有的查询逻辑会自动把两个 block reader 以及其它持久化 block 的结果合并起来。但查询器要求 block reader 提供的是**排序且互不重叠**的 chunk。因此，head 的乱序 block reader 会在查询过程中合并重叠的 chunk，如下图所示。合并发生在访问样本时的 in-flight 阶段，chunk 本身不会被重建。（图中 OOO = Out of Order）
 
-{{< figure src="/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/02-query-readers.svg"
-    caption="查询侧把 head block 拆成两个 block reader：in-order reader 按固定时间范围读取，OOO reader 只读乱序 chunk 并在查询时合并重叠部分，最终由 querier 与磁盘上的持久化 block 一起归并。" >}}
+![查询侧把 head block 拆成两个 block reader：in-order reader 按固定时间范围读取，OOO reader 只读乱序 chunk 并在查询时合并重叠部分，最终由 querier 与磁盘上的持久化 block 一起归并。](/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/02-query-readers.svg)
 
 ### 压实
 
@@ -67,8 +65,7 @@ TSDB 中的持久化 block 以 2 小时 Unix 时间戳对齐。每 2 小时，�
 
 由于乱序数据的特性，它可能包含横跨多个 2 小时块区间的样本。因此在一次乱序数据压实中，我们会按需产出多个持久化 block，如下图所示。这些持久化 block 与其它持久化 block 没有区别。压实之后，WBL 及其它产物会按需清理。这些块在时间上可能与磁盘上的已有块重叠，甚至与 head block 中的顺序数据重叠。
 
-{{< figure src="/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/03-compaction.svg"
-    caption="一次乱序压实可能横跨多个 2 小时边界，因此会产出多个持久化 block；产出之后乱序代码即退出舞台，后续查询完全交给 TSDB 原有的重叠块归并能力。" >}}
+![一次乱序压实可能横跨多个 2 小时边界，因此会产出多个持久化 block；产出之后乱序代码即退出舞台，后续查询完全交给 TSDB 原有的重叠块归并能力。](/images/posts/grafana/1005-new-in-grafana-mimir-introducing-out-of-order-sample-ingestion/03-compaction.svg)
 
 这些块产出之后，乱序相关代码的使命就结束了。TSDB 本就有能力查询重叠块中的数据，也能按需合并重叠块。
 
@@ -76,7 +73,7 @@ TSDB 中的持久化 block 以 2 小时 Unix 时间戳对齐。每 2 小时，�
 
 我们新增了一个配置参数 `out_of_order_time_window`，用于指定乱序样本最多可以「旧」到什么程度。默认值为 0，即不允许任何乱序样本。举例来说，若把它设为 1 小时，Grafana Mimir 会接收最近一小时内所有乱序样本——这些样本以前会被直接丢弃。
 
-关于如何在 Grafana Mimir 2.2 及更高版本中启用乱序支持，详见 [Grafana Mimir 文档](/docs/mimir/latest/operators-guide/configure/configure-out-of-order-samples-ingestion/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)。
+关于如何在 Grafana Mimir 2.2 及更高版本中启用乱序支持，详见 [Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/operators-guide/configure/configure-out-of-order-samples-ingestion/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)。
 
 我们已经为部分 beta 测试该特性的用户启用了 Grafana Cloud 中的乱序支持。经过更多测试后，该特性会对所有 Grafana Cloud 用户默认开启。初始配置允许 `out_of_order_time_window` 最大取 10 分钟。
 
@@ -102,7 +99,7 @@ TSDB 中的持久化 block 以 2 小时 Unix 时间戳对齐。每 2 小时，�
 
 ## 结论
 
-引入乱序支持之后，Grafana Mimir 可以接受任何需要写入旧样本的指标系统的时序数据。这让 Grafana Mimir [成为一个通用 TSDB](/blog/2022/03/30/announcing-grafana-mimir/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)，而不再只是 Prometheus 的长期存储。想了解 Grafana Mimir 这一个后端如何同时接收 Graphite、Datadog、Influx 和 Prometheus 指标，请参阅[这篇关于 Grafana Mimir proxy 的博客](/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)。
+引入乱序支持之后，Grafana Mimir 可以接受任何需要写入旧样本的指标系统的时序数据。这让 Grafana Mimir [成为一个通用 TSDB](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)，而不再只是 Prometheus 的长期存储。想了解 Grafana Mimir 这一个后端如何同时接收 Graphite、Datadog、Influx 和 Prometheus 指标，请参阅[这篇关于 Grafana Mimir proxy 的博客](https://grafana.com/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/?pg=new-in-grafana-mimir-introducing-out-of-order-sample-ingestion&plcmt=in-text)。
 
 ---
 

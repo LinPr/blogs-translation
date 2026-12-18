@@ -33,7 +33,7 @@ GenAI 特性往往取决于用户 prompt、流式数据或后台任务。这意�
 
 两者配合，你得到一个反应快、且能把基础设施成本控住的轻巧方案。
 
-{{< figure src="/images/posts/cncf/1291-considerations-when-doing-ai-on-kubernetes/01-ai-stack.svg" caption="在 Kubernetes 上跑 AI 的五层工具栈：入口与伸缩、模型服务、算力调度、可观测与评估、交付与发布。真正的复杂度不在单层，而在层与层之间的接口。" >}}
+![在 Kubernetes 上跑 AI 的五层工具栈：入口与伸缩、模型服务、算力调度、可观测与评估、交付与发布。真正的复杂度不在单层，而在层与层之间的接口。](/images/posts/cncf/1291-considerations-when-doing-ai-on-kubernetes/01-ai-stack.svg)
 
 ### 2. 在云原生环境中服务 LLM 时的考量
 
@@ -60,7 +60,7 @@ GenAI 特性往往取决于用户 prompt、流式数据或后台任务。这意�
   - [**Kueue**](https://kueue.sigs.k8s.io/docs/concepts/)：管理批任务的队列，尤其在资源紧张时。一个大任务需要四张 GPU？Kueue 会确保资源全部就绪后才启动该工作负载。
   - [**Kubernetes GPU Scheduling（Device Plugins）**](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)：可以用标签和选择器精细控制 Pod 放置，让你通过选择器和容忍度申请特定资源。
 
-{{< figure src="/images/posts/cncf/1291-considerations-when-doing-ai-on-kubernetes/02-scheduling-fanout.svg" caption="一次 LLM 请求会同时触碰四个调度面：Knative 看并发、KEDA 看队列、KServe 选模型版本、Kueue 保 GPU 配额——这正是 AI 负载比普通无状态服务难调的原因。" >}}
+![一次 LLM 请求会同时触碰四个调度面：Knative 看并发、KEDA 看队列、KServe 选模型版本、Kueue 保 GPU 配额——这正是 AI 负载比普通无状态服务难调的原因。](/images/posts/cncf/1291-considerations-when-doing-ai-on-kubernetes/02-scheduling-fanout.svg)
 
 > 💡 **译注**：为什么 AI 负载要同时用 Knative、KEDA、KServe 三个东西，而不是一个 HPA 搞定？因为它们的**触发信号来源不同**：Knative 看的是 HTTP 并发（有多少请求正在被处理），KEDA 看的是外部事件（队列里积了多少活），KServe 看的是模型侧的指标（推理吞吐）。更麻烦的是 GPU 节点的伸缩有分钟级的冷启动——从「决定扩容」到「卡可用」之间可能隔着几分钟，而这期间请求已经在排队了。所以真上生产时，缩容策略往往比扩容策略更重要：缩到零省钱，但如果流量有周期性回潮，反复冷启动的延迟代价可能比省下的钱更高。Kueue 的存在则是为了解决另一半问题——GPU 碎片，四张卡被三个小任务各占一张，大任务永远排不上。
 

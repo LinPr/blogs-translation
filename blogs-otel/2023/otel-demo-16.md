@@ -14,7 +14,7 @@
 
 ## 导读
 
-OpenTelemetry Demo 已更新至 1.6 版本，并引入了对 OpenTelemetry [Log 信号](/docs/concepts/signals/logs/)的 alpha 级支持！（全文分 3 个小节展开。）
+OpenTelemetry Demo 已更新至 1.6 版本，并引入了对 OpenTelemetry [Log 信号](https://opentelemetry.io/docs/concepts/signals/logs/)的 alpha 级支持！（全文分 3 个小节展开。）
 
 ---
 

@@ -225,8 +225,7 @@ Exporter 负责把 trace 或 trace 批次发送到另一个目的地。OpenTelem
 
 下图是这几个组件在数据链路上的位置：
 
-{{< figure src="/images/posts/cncf/201-configuring-opentelemetry-in-ruby/01-sdk-pipeline.svg"
-    caption="插桩产生 span，SpanProcessor 决定同步还是批量，Exporter 用 OTLP 发往 Collector 或直连 SaaS 后端。" >}}
+![插桩产生 span，SpanProcessor 决定同步还是批量，Exporter 用 OTLP 发往 Collector 或直连 SaaS 后端。](/images/posts/cncf/201-configuring-opentelemetry-in-ruby/01-sdk-pipeline.svg)
 
 ## 最终配置
 

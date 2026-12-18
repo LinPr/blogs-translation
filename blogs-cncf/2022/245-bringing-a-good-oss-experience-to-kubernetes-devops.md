@@ -89,7 +89,7 @@ Plural 是一个免费、开源、统一的应用部署平台，极大简化了�
 
 下图是这套「统一平台」的层次关系——Plural 想做的，是把最上面「体验」与最下面「每朵云的差异」之间的中间层固化下来：
 
-{{< figure src="/images/posts/cncf/245-bringing-a-good-oss-experience-to-kubernetes-devops/01-layers.svg" caption="自托管数据栈的四层结构：上层的统一体验与下层的云差异之间，需要一层被固化下来的部署与运维知识（监控、runbook、升级路径）。" >}}
+![自托管数据栈的四层结构：上层的统一体验与下层的云差异之间，需要一层被固化下来的部署与运维知识（监控、runbook、升级路径）。](/images/posts/cncf/245-bringing-a-good-oss-experience-to-kubernetes-devops/01-layers.svg)
 
 ## 总结
 

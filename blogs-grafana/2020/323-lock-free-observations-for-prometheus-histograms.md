@@ -23,7 +23,7 @@
 
 Go 有一条著名的谚语：不要通过共享内存来通信，而要通过通信来共享内存。
 
-在 GopherCon UK 2019 上，Grafana Labs 工程师、[Prometheus](/oss/prometheus/?pg=lock-free-observations-for-prometheus-histograms&plcmt=in-text) maintainer Björn Rabenstein 告诉听众：轮到 Prometheus histogram 的 observation 时，这句话并不成立。
+在 GopherCon UK 2019 上，Grafana Labs 工程师、[Prometheus](https://grafana.com/oss/prometheus/?pg=lock-free-observations-for-prometheus-histograms&plcmt=in-text) maintainer Björn Rabenstein 告诉听众：轮到 Prometheus histogram 的 observation 时，这句话并不成立。
 
 Rabenstein 的演讲算得上[他在 2015 年 GopherCon 演讲](https://youtu.be/1V7eJ0jN8-E)的「续集」。他说，任何不知道怎么以并发安全方式自增一个浮点数的人，应该先去看那场演讲，再来理解这场新的。他还推荐了 Arne Claus 的[《Concurrency Patterns in Go》](https://youtu.be/rDRa23k70CU)。
 
@@ -71,7 +71,7 @@ Rabenstein 在这里用了两次 `histogramCounts`。（这是罕见的用数组
 
 上面的 observe 方法就是写路径。Rabenstein 原子地读 `hotIdx` 找出哪份是热计数，然后原子地自增热计数里所有相应的数字。这全程无锁且并发安全。
 
-{{< figure src="/images/posts/grafana/323-lock-free-observations-for-prometheus-histograms/01-hot-cold.svg" caption="双缓冲交换：observe 只碰 hot 那份，write 把 hotIdx 加一让冷热对调，然后等旧 hot 上的 observation 全部结束后再读。" >}}
+![双缓冲交换：observe 只碰 hot 那份，write 把 hotIdx 加一让冷热对调，然后等旧 hot 上的 observation 全部结束后再读。](/images/posts/grafana/323-lock-free-observations-for-prometheus-histograms/01-hot-cold.svg)
 
 这里复杂的部分是如何原子地自增一个 float。他说那段 `CompareAndSwap` 之类的东西看起来可能有点怪，但它能用。（他[2015 年的演讲](https://youtu.be/1V7eJ0jN8-E)有详细解释。）
 

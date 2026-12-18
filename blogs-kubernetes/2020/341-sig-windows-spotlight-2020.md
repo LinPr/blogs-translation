@@ -54,8 +54,7 @@ Kubernetes 是编排容器工作负载最流行的工具，所以要理解 Kuber
 
 下图对比这两类容器：
 
-{{< figure src="/images/posts/kubernetes/341-sig-windows-spotlight-2020/01-windows-containers.svg"
-    caption="左侧是原生 Windows 进程，隔离由 Windows 内核提供；右侧是真正的 Linux 内核跑在轻量 Hyper-V 虚拟机里，用来在 Windows 主机上承载 Linux 容器。" >}}
+![左侧是原生 Windows 进程，隔离由 Windows 内核提供；右侧是真正的 Linux 内核跑在轻量 Hyper-V 虚拟机里，用来在 Windows 主机上承载 Linux 容器。](/images/posts/kubernetes/341-sig-windows-spotlight-2020/01-windows-containers.svg)
 
 ### Windows 上的 Kubernetes
 

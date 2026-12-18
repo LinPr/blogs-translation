@@ -27,7 +27,7 @@
 这份数据集包含一条高流量的事件流，每秒有数千条 JSON 事件。我们觉得把数据开放给社区查询会是件有趣的事。
 
 > **只对查询 Bluesky 数据感兴趣？**
-> 只想尽快把 Bluesky 数据写入 ClickHouse 的用户，建议直接跳到[这里](/blog/building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse#bronze-layer-for-raw-data)。示例分析查询与使用说明可以在[这里](/blog/building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse#materialized-views-for-common-queries)找到。
+> 只想尽快把 Bluesky 数据写入 ClickHouse 的用户，建议直接跳到[这里](https://clickhouse.com/blog/building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse#bronze-layer-for-raw-data)。示例分析查询与使用说明可以在[这里](https://clickhouse.com/blog/building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse#materialized-views-for-common-queries)找到。
 
 在探索数据的过程中，我们意识到很多事件的时间戳畸形或不正确。数据集里还有大量重复。因此，我们不能只是导入数据就完事——得做点清理。
 
@@ -401,7 +401,7 @@ WHERE abs(timeDiff(scrape_ts, bluesky_ts)) >= 1200
 
 ![Medallion_with_Bluesky_09_15f7878bcb.png](https://clickhouse.com/uploads/Medallion_with_Bluesky_09_15f7878bcb.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0130-building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse/02-loop.svg" caption="可刷新物化视图的 20 分钟周转：只搬一个不再收新数据的分区，Gold 层因此固定滞后 40 分钟。" >}}
+![可刷新物化视图的 20 分钟周转：只搬一个不再收新数据的分区，Gold 层因此固定滞后 40 分钟。](/images/posts/clickhouse/blog-0130-building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse/02-loop.svg)
 
 这样我们每次只需要确定要刷入 Gold 层的分区。我们的逻辑已由上图表达，概括如下：
 
@@ -572,7 +572,7 @@ LIMIT 10
 
 ![Medallion_with_Bluesky_11_009af5408a.png](https://clickhouse.com/uploads/Medallion_with_Bluesky_11_009af5408a.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0130-building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse/01-flow.svg" caption="Bluesky 数据的三层流转：Bronze 落原始 JSON，Silver 按 20 分钟分区去重，Gold 每 20 分钟搬一个分区，再由增量物化视图做预聚合。" >}}
+![Bluesky 数据的三层流转：Bronze 落原始 JSON，Silver 按 20 分钟分区去重，Gold 每 20 分钟搬一个分区，再由增量物化视图做预聚合。](/images/posts/clickhouse/blog-0130-building-a-medallion-architecture-for-bluesky-json-data-with-clickhouse/01-flow.svg)
 
 ### 示例查询与可视化 @ sql.clickhouse.com
 

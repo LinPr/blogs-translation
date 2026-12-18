@@ -66,8 +66,7 @@
 
 现在，如果你留意过，会发现这份 PDF 里包含成千上万条建议，逐条过一遍并逐条应用是件很耗时的事——再想象一下你有几百个集群。不过我还是建议你至少通读一遍，了解它包含哪些内容、我们能怎么利用它。
 
-{{< figure src="/images/posts/cncf/1177-kubernetes-hardening-made-easy-running-cis-benchmarks-with-kube-bench/01-loop.svg"
-    caption="kube-bench 的闭环：CIS 把最佳实践写成条目，kube-bench 把它们变成逐项判定，FAIL 项自带 remediation 命令，改完再跑一遍直到收敛。" >}}
+![kube-bench 的闭环：CIS 把最佳实践写成条目，kube-bench 把它们变成逐项判定，FAIL 项自带 remediation 命令，改完再跑一遍直到收敛。](/images/posts/cncf/1177-kubernetes-hardening-made-easy-running-cis-benchmarks-with-kube-bench/01-loop.svg)
 
 为了让日子好过一点，有几个工具能帮我们自动化这个过程，帮我们定位差距所在，从而快速修掉。
 
@@ -85,8 +84,7 @@ kube-bench 是一个检查 Kubernetes 是否被安全部署的工具，做法是
 
 它一次运行会按基准的章节顺序逐段扫描，覆盖范围大致如下：
 
-{{< figure src="/images/posts/cncf/1177-kubernetes-hardening-made-easy-running-cis-benchmarks-with-kube-bench/02-scope.svg"
-    caption="kube-bench 的检查面：从控制平面静态清单的文件权限、etcd 数据目录，到 kubelet 参数与 5.x 的集群级策略，逐段给出 PASS/FAIL/WARN。" >}}
+![kube-bench 的检查面：从控制平面静态清单的文件权限、etcd 数据目录，到 kubelet 参数与 5.x 的集群级策略，逐段给出 PASS/FAIL/WARN。](/images/posts/cncf/1177-kubernetes-hardening-made-easy-running-cis-benchmarks-with-kube-bench/02-scope.svg)
 
 **kube-bench 有多种运行方式。**
 

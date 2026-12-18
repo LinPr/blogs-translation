@@ -56,7 +56,7 @@ $ k8s-on-rpi-master/install-k8s-master.sh
 
 下图是这五个服务之间的依赖关系——注意最底下那个「独立 daemon」是整条链能成立的前提：
 
-{{< figure src="/images/posts/kubernetes/042-creating-raspberry-pi-cluster-running/01-layers.svg" caption="master 节点上的五个 systemd 服务：flannel 必须先于标准 Docker daemon 提供网络，因此 etcd 与 flannel 被放在独立的 bootstrap daemon 上。" >}}
+![master 节点上的五个 systemd 服务：flannel 必须先于标准 Docker daemon 提供网络，因此 etcd 与 flannel 被放在独立的 bootstrap daemon 上。](/images/posts/kubernetes/042-creating-raspberry-pi-cluster-running/01-layers.svg)
 
 这套安装流程的基本细节也记录在 Kubernetes 的 [Getting Started Guide](https://github.com/kubernetes/kubernetes/blob/release-1.1/docs/getting-started-guides/docker-multinode/master.md) 里。请查阅它，以便更深入地了解多节点 Kubernetes 集群是怎么搭起来的。
 

@@ -21,7 +21,7 @@ Loki 装机之后，几乎所有团队都会问同样两个问题：能吞多少
 
 ---
 
-作为 Grafana Labs 的一名软件工程师，我发现每当有人开始搭建一套新的 [Loki](/oss/loki/?pg=blog&plcmt=body-txt) 时，通常会出现两个问题：「我的集群能吞下多少日志？」紧接着是「这些日志查起来有多快？」
+作为 Grafana Labs 的一名软件工程师，我发现每当有人开始搭建一套新的 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 时，通常会出现两个问题：「我的集群能吞下多少日志？」紧接着是「这些日志查起来有多快？」
 
 有两个办法可以找到答案。
 
@@ -29,10 +29,9 @@ Loki 装机之后，几乎所有团队都会问同样两个问题：能吞多少
 
 Grafana k6 是一个现代化的负载测试工具，它干净、易上手的脚本 API 既能在本地运行，也能在云端运行。幸运的是，还有一个 k6 扩展可以直接向 Loki 推日志、也从 Loki 查日志：它充当 Loki 客户端，模拟真实世界的负载，用来检验你这套 Loki 的可扩展性、可靠性和性能。
 
-在本文中，我会解释具体怎么做，展示写入路径与查询路径测试的基本概念，以及一些关于如何用配置项来调优测试的进一步见解。讲解时我假设你已经对如何使用 k6 有基本了解（如果你是新手，去看[文档](https://k6.io/docs/)，写得很好！）。另外，我不会讲如何构建和安装 k6 的 Loki 扩展，但它没有你想象的那么难，安装说明在[这里](/docs/loki/latest/clients/k6/?pg=blog&plcmt=body-txt)。
+在本文中，我会解释具体怎么做，展示写入路径与查询路径测试的基本概念，以及一些关于如何用配置项来调优测试的进一步见解。讲解时我假设你已经对如何使用 k6 有基本了解（如果你是新手，去看[文档](https://k6.io/docs/)，写得很好！）。另外，我不会讲如何构建和安装 k6 的 Loki 扩展，但它没有你想象的那么难，安装说明在[这里](https://grafana.com/docs/loki/latest/clients/k6/?pg=blog&plcmt=body-txt)。
 
-{{< figure src="/images/posts/grafana/942-a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/01-loadtest-flow.svg"
-    caption="压测调用链：k6 用 JS 脚本编排每个 VU，实际的日志生成与 push/query 请求由 Go 编译的 xk6-loki 执行，结果汇总成 loki_* 自定义指标输出。" >}}
+![压测调用链：k6 用 JS 脚本编排每个 VU，实际的日志生成与 push/query 请求由 Go 编译的 xk6-loki 执行，结果汇总成 loki_* 自定义指标输出。](/images/posts/grafana/942-a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/01-loadtest-flow.svg)
 
 扩展构建好之后，你就可以用产出的二进制去执行一个用 JavaScript 写的压测文件。在 JS 文件里，你可以使用 [xk6-loki 扩展提供的 API](https://github.com/grafana/xk6-loki#javascript-api)。这些指令本身并不是由 JS 运行时执行的，它们只是对二进制代码的函数调用。这样一来，它就把「编译型 Go 代码生成日志行、发起网络请求」的性能，和「用 JavaScript 写脚本」的灵活性结合了起来。
 
@@ -108,8 +107,7 @@ const client = loki.Client(conf);
 10 x 3 x 6 x 2 x 5 = 1800 streams
 ```
 
-{{< figure src="/images/posts/grafana/942-a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/02-stream-labels.svg"
-    caption="stream 的构成：三条固定标签（instance / os / format）加上可选标签，唯一 stream 数是各标签取值数的乘积——所以调整一两个标签的基数，规模会成倍放大。" >}}
+![stream 的构成：三条固定标签（instance / os / format）加上可选标签，唯一 stream 数是各标签取值数的乘积——所以调整一两个标签的基数，规模会成倍放大。](/images/posts/grafana/942-a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/02-stream-labels.svg)
 
 截至本文写作时，还没有办法自定义标签名。
 
@@ -117,7 +115,7 @@ const client = loki.Client(conf);
 
 ## 查询日志
 
-与推送日志类似，`Client` 对象也提供了从 Loki 查询日志和元数据的函数。就像 Loki 的查询 [API 端点](/docs/loki/latest/api/?pg=a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6&plcmt=in-text)一样，这些方法有：
+与推送日志类似，`Client` 对象也提供了从 Loki 查询日志和元数据的函数。就像 Loki 的查询 [API 端点](https://grafana.com/docs/loki/latest/api/?pg=a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6&plcmt=in-text)一样，这些方法有：
 
 - instantQuery(query, limit)
 - rangeQuery(query, duration, limit)

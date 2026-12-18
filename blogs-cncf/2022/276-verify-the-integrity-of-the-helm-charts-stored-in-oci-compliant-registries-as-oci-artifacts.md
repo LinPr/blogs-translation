@@ -195,8 +195,7 @@ $ kubectl get helmcharts -n flux-system flux-system-prometheus -ojsonpath='{.sta
 
 下面的流程图把「验签挡在调和之前」这条链路画出来：
 
-{{< figure src="/images/posts/cncf/276-verify-the-integrity-of-the-helm-charts-stored-in-oci-compliant-registries-as-oci-artifacts/01-verify-flow.svg"
-    caption="Flux 的验签发生在下载 Chart 之前：source-controller 先向 OCI 仓库取 artifact 与签名，cosign 校验通过后才写入 HelmChart，再由 helm-controller 渲染部署。验签失败时 HelmRelease 不会进入安装阶段。" >}}
+![Flux 的验签发生在下载 Chart 之前：source-controller 先向 OCI 仓库取 artifact 与签名，cosign 校验通过后才写入 HelmChart，再由 helm-controller 渲染部署。验签失败时 HelmRelease 不会进入安装阶段。](/images/posts/cncf/276-verify-the-integrity-of-the-helm-charts-stored-in-oci-compliant-registries-as-oci-artifacts/01-verify-flow.svg)
 
 ## 自己动手（DIY）做法
 

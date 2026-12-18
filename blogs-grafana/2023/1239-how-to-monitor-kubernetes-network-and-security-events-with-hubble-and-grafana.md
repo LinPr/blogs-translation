@@ -21,7 +21,7 @@
 
 ---
 
-在 Isovalent，我们利用 eBPF 技术为 Kubernetes 打造下一代网络、安全与可观测性工具。去年，我们宣布了[与 Grafana Labs 的战略合作](https://isovalent.com/blog/post/grafana-and-isovalent-cilium-partnership/)，目标是让基础设施团队与开发者团队深入洞察其应用的连通性、安全性与性能。作为[这次合作](/blog/2022/10/24/grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/?pg=how-to-monitor-kubernetes-network-and-security-events-with-hubble-and-grafana&plcmt=in-text)的一部分，我们开发了 [Hubble 数据源插件](/grafana/plugins/isovalent-hubble-datasource/?pg=blog&plcmt=body-txt)（目前在 Grafana 中处于 beta 阶段），用来帮助监控网络与安全事件。
+在 Isovalent，我们利用 eBPF 技术为 Kubernetes 打造下一代网络、安全与可观测性工具。去年，我们宣布了[与 Grafana Labs 的战略合作](https://isovalent.com/blog/post/grafana-and-isovalent-cilium-partnership/)，目标是让基础设施团队与开发者团队深入洞察其应用的连通性、安全性与性能。作为[这次合作](https://grafana.com/blog/2022/10/24/grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/?pg=how-to-monitor-kubernetes-network-and-security-events-with-hubble-and-grafana&plcmt=in-text)的一部分，我们开发了 [Hubble 数据源插件](https://grafana.com/grafana/plugins/isovalent-hubble-datasource/?pg=blog&plcmt=body-txt)（目前在 Grafana 中处于 beta 阶段），用来帮助监控网络与安全事件。
 
 ## Hubble 是什么，它如何用于可观测性？
 
@@ -31,9 +31,9 @@ Hubble 是构建在 Cilium 之上的网络可观测性工具——Cilium 是一�
 
 把 eBPF 作为 [Hubble](https://isovalent.com/blog/post/hubble-series-re-introducing-hubble/) 或 [Tetragon](https://isovalent.com/blog/post/2022-05-16-tetragon/) 这类工具的基础——后者是一个灵活高效的可观测性与安全方案——让我们能给用户对网络与安全事件的极细致可视化。这些事件本质上是底层的，但我们用高层上下文（例如 Kubernetes 元数据）来增强它们。
 
-然而，可观测性数据如果通过统一界面访问会更有用——最好是集中式的界面。这正是 Grafana LGTM 技术栈登场的地方（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。在与客户和开源用户交流时，我们发现几乎每个人都在某种程度上用 Grafana 来可视化自己的数据。Grafana 的[「大帐篷（big tent）」理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx)，使它成为从云原生领域常用的大量工具中获取洞察的毫无疑问的选择。
+然而，可观测性数据如果通过统一界面访问会更有用——最好是集中式的界面。这正是 Grafana LGTM 技术栈登场的地方（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。在与客户和开源用户交流时，我们发现几乎每个人都在某种程度上用 Grafana 来可视化自己的数据。Grafana 的[「大帐篷（big tent）」理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx)，使它成为从云原生领域常用的大量工具中获取洞察的毫无疑问的选择。
 
-Hubble 数据源插件背后的理念是：把细粒度的网络与安全事件可视化出来，并且让平台团队与应用团队都能轻松消费。该插件集成了三个底层数据存储：[Hubble Timescape](https://isovalent.com/hubble-timescape/)、Prometheus（存放 Hubble 网络指标）以及 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)（存放可与其他信号关联的 trace）。
+Hubble 数据源插件背后的理念是：把细粒度的网络与安全事件可视化出来，并且让平台团队与应用团队都能轻松消费。该插件集成了三个底层数据存储：[Hubble Timescape](https://isovalent.com/hubble-timescape/)、Prometheus（存放 Hubble 网络指标）以及 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)（存放可与其他信号关联的 trace）。
 
 下图示意插件与三个数据存储的关系：
 
@@ -78,7 +78,7 @@ Hubble 在所有网络层采集网络流，并用 Kubernetes 元数据为其打�
 
 ### 用 process ancestry tree 监控 Kubernetes 进程事件
 
-Hubble 数据源插件的另一个特色功能是 *process ancestry tree*（进程祖先树）。与 flows query 一样，它依赖 Hubble Timescape 作为底层数据存储，但它检索的不是网络流，而是 Tetragon 产生的进程事件。得益于 Tetragon 的 eBPF 钩子，我们能追踪 Kubernetes 集群中所有的进程执行，并为任意 pod 重建完整的进程树。为了可视化这些数据，我们为 Grafana 开发了 [Hubble Process Ancestry 面板插件](/grafana/plugins/isovalent-hubbleprocessancestry-panel/?pg=blog&plcmt=body-txt)。从安全角度看这特别有用：当安全工程师在 Kubernetes 上下文中看到进程层级时，他们能快速判断一条可疑命令是恶意行为者的产物，还是应用正常操作的结果。
+Hubble 数据源插件的另一个特色功能是 *process ancestry tree*（进程祖先树）。与 flows query 一样，它依赖 Hubble Timescape 作为底层数据存储，但它检索的不是网络流，而是 Tetragon 产生的进程事件。得益于 Tetragon 的 eBPF 钩子，我们能追踪 Kubernetes 集群中所有的进程执行，并为任意 pod 重建完整的进程树。为了可视化这些数据，我们为 Grafana 开发了 [Hubble Process Ancestry 面板插件](https://grafana.com/grafana/plugins/isovalent-hubbleprocessancestry-panel/?pg=blog&plcmt=body-txt)。从安全角度看这特别有用：当安全工程师在 Kubernetes 上下文中看到进程层级时，他们能快速判断一条可疑命令是恶意行为者的产物，还是应用正常操作的结果。
 
 进程事件的来源是内核钩子，所以能画出「谁生出了谁」：
 
@@ -97,7 +97,7 @@ Hubble 数据源插件的另一个特色功能是 *process ancestry tree*（进�
 
 ### 用 HTTP service map 监控 Kubernetes 中的 HTTP 流量
 
-最后一个功能的灵感，HTTP service map，来自 Grafana Tempo。Tempo 有一个[「traces to metrics」特性](/blog/2022/08/18/new-in-grafana-9.1-trace-to-metrics-allows-users-to-navigate-from-a-trace-span-to-a-selected-data-source/?pg=blog&plcmt=body-txt)，把分布式 trace 聚合成 Prometheus 指标。类似地，Hubble 把网络流聚合成可用 Prometheus 数据源可视化的指标。但吸引我们注意的是 Tempo 提供的服务地图——它用的是 [node graph](/docs/grafana/latest/panels-visualizations/visualizations/node-graph/?pg=blog&plcmt=body-txt) 可视化。Tempo 的服务地图是用 Prometheus 指标渲染出来的。我们决定做同样的事——把 Hubble 的 HTTP 指标转换成一张图。
+最后一个功能的灵感，HTTP service map，来自 Grafana Tempo。Tempo 有一个[「traces to metrics」特性](https://grafana.com/blog/2022/08/18/new-in-grafana-9.1-trace-to-metrics-allows-users-to-navigate-from-a-trace-span-to-a-selected-data-source/?pg=blog&plcmt=body-txt)，把分布式 trace 聚合成 Prometheus 指标。类似地，Hubble 把网络流聚合成可用 Prometheus 数据源可视化的指标。但吸引我们注意的是 Tempo 提供的服务地图——它用的是 [node graph](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/node-graph/?pg=blog&plcmt=body-txt) 可视化。Tempo 的服务地图是用 Prometheus 指标渲染出来的。我们决定做同样的事——把 Hubble 的 HTTP 指标转换成一张图。
 
 我们的服务地图可视化流经 Kubernetes 集群的所有 HTTP 流量。你可以在全局集群视图与单个 namespace 视图之间选择。地图的粒度在 Hubble 侧可配置，视你的需求，可以让每个 pod、IP 地址、Kubernetes 工作负载或 Kubernetes 标签成为一个节点。除图形可视化之外，服务地图还展示关于 HTTP 流量的 RED 统计：每秒请求数、错误率以及平均请求耗时。
 
@@ -107,7 +107,7 @@ Hubble 数据源插件的另一个特色功能是 *process ancestry tree*（进�
 
 ## Hubble 与 Grafana 的下一步
 
-对我们来说，开发数据源插件的过程真的非常顺畅。尽管我们缺乏 TypeScript 经验（我们多数人是 Go 开发者），借助 [Grafana 面向插件开发者的工具链](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt#updated-grafana-plugin-development-tools)，我们还是迅速上手了。Grafana Labs 团队给我们的反馈也极其有帮助。
+对我们来说，开发数据源插件的过程真的非常顺畅。尽管我们缺乏 TypeScript 经验（我们多数人是 Go 开发者），借助 [Grafana 面向插件开发者的工具链](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt#updated-grafana-plugin-development-tools)，我们还是迅速上手了。Grafana Labs 团队给我们的反馈也极其有帮助。
 
 故事绝不会到此结束。Hubble 数据源插件目前以 beta 阶段发布，我们正在积极开发它。我们正在扩展已有功能，例如为 flows query 或服务地图增加更多过滤器，同时也在加入全新的功能。
 
@@ -115,7 +115,7 @@ Hubble 数据源插件的另一个特色功能是 *process ancestry tree*（进�
 
 我们非常乐意收到反馈，并在我们的 Slack 社区中讨论新的插件特性。试用一下 Hubble 数据源插件，来 [Cilium & eBPF Slack](https://cilium.slack.com/) 的 #grafana 频道参与讨论吧！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

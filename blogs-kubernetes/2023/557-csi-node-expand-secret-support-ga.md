@@ -75,12 +75,11 @@ PersistentVolumeClaim（PVC）创建成功后，你可以在 PersistentVolume �
 
 整个扩容过程中，Secret 从 StorageClass 经控制器一路传到节点上的 CSI 驱动：
 
-{{< figure src="/images/posts/kubernetes/557-csi-node-expand-secret-support-ga/01-expand-path.svg"
-    caption="带认证的节点扩容路径：PVC 触发后由 external-resizer 做控制面扩容，kubelet 在节点上发起 NodeExpandVolume 时把 StorageClass 指定的 Secret 一并传给 CSI 驱动。" >}}
+![带认证的节点扩容路径：PVC 触发后由 external-resizer 做控制面扩容，kubelet 在节点上发起 NodeExpandVolume 时把 StorageClass 指定的 Secret 一并传给 CSI 驱动。](/images/posts/kubernetes/557-csi-node-expand-secret-support-ga/01-expand-path.svg)
 
 ## 一起参与这场演进！
 
-如果你热衷于贡献，或想深入了解技术细节，这份增强提案包含了该特性的历史与实现细节。想探索 Kubernetes 中基于 StorageClass 的动态供给，请参阅[存储类文档](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class)以及更全面的 [PersistentVolumes](/docs/concepts/storage/persistent-volumes/) 文档。
+如果你热衷于贡献，或想深入了解技术细节，这份增强提案包含了该特性的历史与实现细节。想探索 Kubernetes 中基于 StorageClass 的动态供给，请参阅[存储类文档](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class)以及更全面的 [PersistentVolumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) 文档。
 
 欢迎加入 Kubernetes 存储 SIG（特别兴趣小组），一起把这个特性做得更好。你的见解非常宝贵，我们也期待更多贡献者来塑造 Kubernetes 存储的未来！
 

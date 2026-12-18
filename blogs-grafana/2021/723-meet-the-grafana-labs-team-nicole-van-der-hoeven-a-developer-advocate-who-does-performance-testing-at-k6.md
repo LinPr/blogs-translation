@@ -32,7 +32,7 @@
 
 **你在 Grafana Labs 做什么？**
 
-我是 [k6](https://k6.io) 的 Developer Advocate，但我其实不是开发者——我是性能测试工程师！我猜大概没有「Performance Tester Advocate」这种头衔吧？我的工作一半是工程、一半是内容创作：我写压测脚本和代码，但我也写博客、做视频、做演讲。几个月前 [k6 被收购](/about/press/2021-06-17-grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)时，我才知道自己要加入 Grafana Labs，不过我很高兴能加入这个团队！我在 Grafana Labs 遇到了一些有趣又有干劲的人，非常期待与他们合作。
+我是 [k6](https://k6.io) 的 Developer Advocate，但我其实不是开发者——我是性能测试工程师！我猜大概没有「Performance Tester Advocate」这种头衔吧？我的工作一半是工程、一半是内容创作：我写压测脚本和代码，但我也写博客、做视频、做演讲。几个月前 [k6 被收购](https://grafana.com/about/press/2021-06-17-grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)时，我才知道自己要加入 Grafana Labs，不过我很高兴能加入这个团队！我在 Grafana Labs 遇到了一些有趣又有干劲的人，非常期待与他们合作。
 
 **你参与哪些开源项目？**
 

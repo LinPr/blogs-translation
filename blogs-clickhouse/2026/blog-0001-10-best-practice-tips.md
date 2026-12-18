@@ -39,7 +39,7 @@
 
 ClickHouse 写入数据时，会按 `ORDER BY` 列排序，并在内存中记下每个 granule（默认 8192 行）的首个值。查询时，对这些列的过滤条件让 ClickHouse 能整段跳过不可能含匹配数据的 granule。
 
-{{< figure src="/images/posts/clickhouse/blog-0001-10-best-practice-tips/01-flow.svg" caption="ORDER BY 的作用链：写入时按排序键落序，切成 8192 行的 granule 并记录每段首值，查询时用稀疏索引整段裁剪——所以排序键才是决定扫描量的那一层。" >}}
+![ORDER BY 的作用链：写入时按排序键落序，切成 8192 行的 granule 并记录每段首值，查询时用稀疏索引整段裁剪——所以排序键才是决定扫描量的那一层。](/images/posts/clickhouse/blog-0001-10-best-practice-tips/01-flow.svg)
 
 关键是把 `ORDER BY` 与最常见的查询模式对齐。把 `tenant_id`、`region`、`category` 这类低基数列放在前面，随后是时间类列。避免用 UUID 或 timestamp 这类高基数字段打头，它们几乎带不来裁剪收益。
 
@@ -101,7 +101,7 @@ ClickHouse 的主索引是建立在 `ORDER BY` 列上的稀疏索引，是你快
 * **`ngrambf_v1` / `tokenbf_v1`** —— 为自由文本列上的 `LIKE` 或 `hasToken` 查询优化的 bloom filter 变体。对子串与 token 检索很强大，但构建和存储都贵——只用在你确实会检索的列上。
 * **`Text`** —— 一个较新（自 **26.2** 版起 GA）的全文倒排索引，类似 Lucene/Elasticsearch 这类系统里的东西。支持精确词项、前缀和子串匹配，精度高。是文本检索场景里最强的选项，但也是存储与写放大最重的。当 `bloom_filter` 对你的场景不够快时再用它。
 
-{{< figure src="/images/posts/clickhouse/blog-0001-10-best-practice-tips/02-layers.svg" caption="跳过索引按成本分三档：minmax/set 几乎不增加写入负担，bloom filter 系列开始有写放大，Text 倒排索引最重——选型的依据是「能省下多少扫描」而不是「能加多少索引」。" >}}
+![跳过索引按成本分三档：minmax/set 几乎不增加写入负担，bloom filter 系列开始有写放大，Text 倒排索引最重——选型的依据是「能省下多少扫描」而不是「能加多少索引」。](/images/posts/clickhouse/blog-0001-10-best-practice-tips/02-layers.svg)
 
 Amazon reviews 数据集能很好地说明跳过索引的收益。一条按 `total_votes > 1000` 过滤、没有跳过索引的查询会全表扫描全部 1.5 亿行。在 `total_votes` 列上加一个 `minmax` 索引——你能加的最便宜的索引之一——就把扫描行数降到 2900 万，减少 **80%**，而开销极小甚至没有。
 

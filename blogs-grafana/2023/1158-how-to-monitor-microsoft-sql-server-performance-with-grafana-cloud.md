@@ -22,16 +22,16 @@
 
 数据库几乎是每个应用最关键的组件之一。确保它以预期的读写延迟运行至关重要。这可以决定用户是获得流畅愉快的体验，还是得到一个缓慢、满是错误的体验——后者会让客户转身离开某个产品，而且再也不回来。
 
-Microsoft SQL Server 是一款被广泛使用、久经时间考验的数据库，常被部署用于监控应用、预防性能问题。我们很高兴地宣布 [Grafana Cloud](/products/cloud/) 现在提供了专门的 [Microsoft SQL Server 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-mssql/)。
+Microsoft SQL Server 是一款被广泛使用、久经时间考验的数据库，常被部署用于监控应用、预防性能问题。我们很高兴地宣布 [Grafana Cloud](https://grafana.com/products/cloud/) 现在提供了专门的 [Microsoft SQL Server 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-mssql/)。
 
 下面我会带你了解如何开始使用这个集成，让监控你的 Microsoft SQL Server 数据库变得轻而易举。
 
 ## 如何用 Grafana Cloud 配置 Microsoft SQL Server
 
-Microsoft SQL Server 集成利用开源 [sql_exporter](https://github.com/burningalchemist/sql_exporter) 项目生成的指标。我们把它内嵌进了 [Grafana Agent](/docs/agent/latest/)，这样你在自己的环境里运行它更容易，用单个 agent 与单份配置就能开始从服务器采集指标和日志。按以下简单步骤，你就可以开始用 Grafana Cloud 监控 Microsoft SQL Server 部署：
+Microsoft SQL Server 集成利用开源 [sql_exporter](https://github.com/burningalchemist/sql_exporter) 项目生成的指标。我们把它内嵌进了 [Grafana Agent](https://grafana.com/docs/agent/latest/)，这样你在自己的环境里运行它更容易，用单个 agent 与单份配置就能开始从服务器采集指标和日志。按以下简单步骤，你就可以开始用 Grafana Cloud 监控 Microsoft SQL Server 部署：
 
-1. 使用 Microsoft SQL Server 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](/auth/sign-up/create-user/)。
-2. 安装 Microsoft SQL Server 集成，并[配置 Grafana Agent](/docs/agent/latest/configuration/) 从中采集日志与指标。更多信息请参考[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/)文档。关于为该集成配置 Grafana Agent 的细节，请参考我们的 [Microsoft SQL Server 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-mssql/)。
+1. 使用 Microsoft SQL Server 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](https://grafana.com/auth/sign-up/create-user/)。
+2. 安装 Microsoft SQL Server 集成，并[配置 Grafana Agent](https://grafana.com/docs/agent/latest/configuration/) 从中采集日志与指标。更多信息请参考[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/)文档。关于为该集成配置 Grafana Agent 的细节，请参考我们的 [Microsoft SQL Server 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-mssql/)。
 
 > 💡 **译注**：`sql_exporter` 和之前常见的 `mssql_exporter` 是两代不同的东西。老方案靠定时执行固定 SQL 拿结果，指标集合写死在 exporter 里；`sql_exporter` 的核心是**把查询本身做成配置**（collector 文件），你想看什么就写什么 SQL，结果列直接映射成 Gauge/Counter。Grafana Agent 把它内嵌之后，好处是一个进程同时承担 SQL 查询、日志抓取和 remote write，少了一个要单独部署、单独配凭据的组件——代价是 SQL 语句的维护责任回到了你这边，升级集成时注意别覆盖掉自己改过的 collector。
 
@@ -112,7 +112,7 @@ Microsoft SQL Server 总览仪表盘还包含一个日志面板，方便你把�
 
 试试我们的 Microsoft SQL Server 集成，并告诉我们你的想法！你可以在 [Grafana Labs 社区 Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
 
-*Grafana Cloud 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](/auth/sign-up/create-user)！*
+*Grafana Cloud 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user)！*
 
 ---
 

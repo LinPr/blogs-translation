@@ -30,7 +30,7 @@
 
 [在 re:Invent 预约会议](https://go2.grafana.com/AWSreInvent2022.html)
 
-我们的 [Grafana LGTM（Loki-Grafana-Tempo-Mimir）](/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt) 专家们期待在拉斯维加斯见到你！
+我们的 [Grafana LGTM（Loki-Grafana-Tempo-Mimir）](https://grafana.com/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt) 专家们期待在拉斯维加斯见到你！
 
 ## 总结
 

@@ -8,7 +8,7 @@
 
 ## 核心要点
 
-- v1.6.0 是当时一个相当大的版本，包含大量小改进与新功能，可[下载](/get?pg=grafana-1-6-0-released&plcmt=in-text)。
+- v1.6.0 是当时一个相当大的版本，包含大量小改进与新功能，可[下载](https://grafana.com/get?pg=grafana-1-6-0-released&plcmt=in-text)。
 - 首次支持 [OpenTSDB](http://opentsdb.net/) 作为指标数据源，Grafana 从「Graphite 前端」变成多数据源前端。
 - row 编辑改为右侧菜单，可直接上移/下移、设置高度、添加 panel、删除，行的添加与移动一并改进。
 - InfluxDB 侧连补三项：查询编辑器更紧凑、可按列 group by 把单条 series 拆成多条、可用 filtering（templated queries）。
@@ -20,13 +20,13 @@
 
 ---
 
-今天发新版本！v1.6.0 现在可以[下载](/get?pg=grafana-1-6-0-released&plcmt=in-text)。
+今天发新版本！v1.6.0 现在可以[下载](https://grafana.com/get?pg=grafana-1-6-0-released&plcmt=in-text)。
 
 这是一个相当大的版本，包含许多小的改进和新功能。
 
 ### OpenTSDB
 
-这个版本是首个初步支持 [OpenTSDB](http://opentsdb.net/) 作为指标数据源的版本。配置方法见文档中的[如何配置 opentsdb](/docs/features/opentsdb?pg=grafana-1-6-0-released&plcmt=in-text)。
+这个版本是首个初步支持 [OpenTSDB](http://opentsdb.net/) 作为指标数据源的版本。配置方法见文档中的[如何配置 opentsdb](https://grafana.com/docs/features/opentsdb?pg=grafana-1-6-0-released&plcmt=in-text)。
 
 > 💡 **译注**：在 1.6.0 之前，Grafana 的查询模型基本是照着 Graphite 的 `/render` 接口长的——target 就是一串 Graphite 函数表达式。接入 OpenTSDB 意味着要抽象出「metric + tags + aggregator + downsample」这套别后端的概念，并把面板的查询编辑器按数据源拆开。这是 Grafana 后来能同时支持 Prometheus、Loki、Tempo 的起点：面板只负责画，查询语言交给数据源插件。
 
@@ -50,11 +50,11 @@
 
 graphite panel 现在被重命名为 `graph`。老 dashboard 仍然可以正常工作。
 
-这个版本还有很多其他改动与改进，完整 changelog 见[下载](/get?pg=grafana-1-6-0-released&plcmt=in-text)页。
+这个版本还有很多其他改动与改进，完整 changelog 见[下载](https://grafana.com/get?pg=grafana-1-6-0-released&plcmt=in-text)页。
 
 ---
 
-{{< figure src="/images/posts/grafana/005-grafana-1-6-0-released/01-datasource-layers.svg" caption="1.6.0 的分层：查询编辑器从 Graphite 专用逻辑里抽出，成为数据源可选的一层，Graphite 与 InfluxDB 各自实现自己的编辑器。" >}}
+![1.6.0 的分层：查询编辑器从 Graphite 专用逻辑里抽出，成为数据源可选的一层，Graphite 与 InfluxDB 各自实现自己的编辑器。](/images/posts/grafana/005-grafana-1-6-0-released/01-datasource-layers.svg)
 
 ## 总结
 

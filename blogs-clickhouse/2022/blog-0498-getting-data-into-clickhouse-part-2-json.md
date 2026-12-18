@@ -115,7 +115,7 @@ FORMAT JSONEachRow;
 
 这里我们需要为 JSON 指定一个目标字段，本例中是 `post`。注意我们还可以通过复用 `JSONEachRow` 格式，要求把输出也以 JSON 返回。关键观察是：`post` 列被赋予了新类型 `Object('json')`。
 
-{{< figure src="/images/posts/clickhouse/blog-0498-getting-data-into-clickhouse-part-2-json/01-flow.svg" caption="同一份 ndjson 的两种读法：JSONEachRow 按字段拆成物理列、类型在读取时固定；JSONAsObject 把整行留成一个 Object('json')，子列随数据出现而自动创建。" >}}
+![同一份 ndjson 的两种读法：JSONEachRow 按字段拆成物理列、类型在读取时固定；JSONAsObject 把整行留成一个 Object('json')，子列随数据出现而自动创建。](/images/posts/clickhouse/blog-0498-getting-data-into-clickhouse-part-2-json/01-flow.svg)
 
 ## 以对象方式处理 JSON
 

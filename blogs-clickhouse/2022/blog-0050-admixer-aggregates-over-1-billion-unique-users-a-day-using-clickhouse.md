@@ -110,7 +110,7 @@ Requests Handler 是一个接收广告请求、并决定展示哪个 banner 的�
 
 还有一个重要的点是处理从集群读取数据的工作。如果不加考虑地向集群发查询，可能给集群造成相当大的负载，导致其他进程变慢。但 ClickHouse 有限制资源和为用户分配配额的设置，让我们很快解决了这个问题。所有配置文件都可以放进配置管理系统里，在那里统一管理。
 
-{{< figure src="/images/posts/clickhouse/blog-0050-admixer-aggregates-over-1-billion-unique-users-a-day-using-clickhouse/01-flow.svg" caption="Admixer 的写入链路：Requests Handler 每秒接收百万级请求并投进本地事件队列，EventsProcessor 校验富化后经 Buffer 转入 Null 表，由 materialized view 触发聚合、再落进 MergeTree——Buffer 只做批次放大，Null 表让写入立刻返回。" >}}
+![Admixer 的写入链路：Requests Handler 每秒接收百万级请求并投进本地事件队列，EventsProcessor 校验富化后经 Buffer 转入 Null 表，由 materialized view 触发聚合、再落进 MergeTree——Buffer 只做批次放大，Null 表让写入立刻返回。](/images/posts/clickhouse/blog-0050-admixer-aggregates-over-1-billion-unique-users-a-day-using-clickhouse/01-flow.svg)
 
 ## ClickHouse 每天处理超过 10 亿独立用户
 

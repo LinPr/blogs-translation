@@ -23,7 +23,7 @@
 
 然而，理解性能测试结果并据此行动，一直是个难题。原因在于性能测试产生的黑盒数据与被测系统的内部白盒数据之间存在可见性鸿沟。
 
-今天，我们很高兴宣布 [Grafana Cloud k6 中的分布式追踪](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)正式 GA。这是 [Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt)（我们高可扩展的托管追踪后端，由 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 驱动）与 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)（我们完全托管的性能测试平台，由 [Grafana k6](https://k6.io/) 驱动）的原生集成。借助 Grafana Cloud k6 的分布式追踪，你可以把性能测试结果与服务端 trace 数据关联起来，以最快的速度调试失败的性能测试 —— 进而主动提升应用可靠性。
+今天，我们很高兴宣布 [Grafana Cloud k6 中的分布式追踪](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)正式 GA。这是 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)（我们高可扩展的托管追踪后端，由 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 驱动）与 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)（我们完全托管的性能测试平台，由 [Grafana k6](https://k6.io/) 驱动）的原生集成。借助 Grafana Cloud k6 的分布式追踪，你可以把性能测试结果与服务端 trace 数据关联起来，以最快的速度调试失败的性能测试 —— 进而主动提升应用可靠性。
 
 ## 调试失败性能测试的挑战
 
@@ -35,15 +35,15 @@
 
 ## 用 Grafana Cloud k6 的分布式追踪填补可见性鸿沟
 
-这正是我们构建 [Grafana Cloud k6 分布式追踪](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)的原因。现在，工程团队可以打通黑盒数据与白盒数据之间的缺口，把慢请求与失败性能测试的排查时间压到最低。
+这正是我们构建 [Grafana Cloud k6 分布式追踪](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)的原因。现在，工程团队可以打通黑盒数据与白盒数据之间的缺口，把慢请求与失败性能测试的排查时间压到最低。
 
 Grafana Cloud k6 分布式追踪的工作方式是：当用户运行测试时，k6 自动向发往后端服务的请求中注入追踪元数据。目前我们支持两种主流 propagator：[W3C（OpenTelemetry）](https://opentelemetry.io/)与 [Jaeger](https://www.jaegertracing.io/)。随后追踪数据会与 k6 测试运行数据（例如 test ID、test scenario、test group、http request）关联，让用户理解服务与操作在整次测试运行期间的表现。采集到的追踪数据会被聚合成实时指标，例如调用频次、错误率、分位延迟，帮助用户缩小搜索范围并快速发现异常。
 
-最后，用户可以借助 [exemplar](/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt)从指标跳转到具体的 trace 进行根因分析，快速解决问题。
+最后，用户可以借助 [exemplar](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt)从指标跳转到具体的 trace 进行根因分析，快速解决问题。
 
 ## 分布式追踪与性能测试如何在 Grafana Cloud 中协同
 
-设想你有一个名为 Hot R.O.D. 的出租车服务应用，用户可以叫车前往四个不同地点。为了确保良好的客户体验，你针对这个应用[运行一次 k6 性能测试](/docs/grafana-cloud/k6/get-started/run-your-first-tests/?pg=blog&plcmt=body-txt)，模拟不同类型的负载，并组合多个请求与场景。
+设想你有一个名为 Hot R.O.D. 的出租车服务应用，用户可以叫车前往四个不同地点。为了确保良好的客户体验，你针对这个应用[运行一次 k6 性能测试](https://grafana.com/docs/grafana-cloud/k6/get-started/run-your-first-tests/?pg=blog&plcmt=body-txt)，模拟不同类型的负载，并组合多个请求与场景。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -94,18 +94,18 @@ Grafana Cloud k6 会自动展示本次测试的高层性能指标（例如 P95 �
 
 ## 开始使用 Grafana Cloud k6 分布式追踪
 
-[Grafana Cloud k6 分布式追踪](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)现已对所有 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 用户 GA，包括我们慷慨的[永久免费版](/pricing/?pg=blog&plcmt=body-txt)用户。
+[Grafana Cloud k6 分布式追踪](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)现已对所有 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 用户 GA，包括我们慷慨的[永久免费版](https://grafana.com/pricing/?pg=blog&plcmt=body-txt)用户。
 
 要开始使用这项集成，只需两步：
 
 1. 把你的服务追踪数据发送到 Grafana Cloud Traces
 2. 在你的 Grafana Cloud k6 测试中启用 tracing 功能
 
-完整的实现细节与最佳实践请见[与 Grafana Cloud Traces 集成文档](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
+完整的实现细节与最佳实践请见[与 Grafana Cloud Traces 集成文档](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：exemplar 是 Prometheus 生态中的一种机制：在直方图指标的每个 bucket 上附带一个示例 trace ID，从而把聚合指标与具体请求联系起来。这里它充当了「指标 → trace」的跳板，是打通黑盒与白盒数据的关键一环。注意 k6 侧注入的 trace context 需要服务端 SDK 正确接收与续传，否则 trace 会断在服务入口。
 
-*还不是 Grafana Cloud 用户？[注册免费账号](/auth/sign-up/create-user?pg=blog&plcmt=distributed-tracing-grafana-cloud-k6-announcement)，每月包含 500 k6 虚拟用户小时（VUh）与 50GB traces，或者[联系我们](/contact?about=k6&pg=blog&plcmt=distributed-tracing-grafana-cloud-k6-announcement)。*
+*还不是 Grafana Cloud 用户？[注册免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=distributed-tracing-grafana-cloud-k6-announcement)，每月包含 500 k6 虚拟用户小时（VUh）与 50GB traces，或者[联系我们](https://grafana.com/contact?about=k6&pg=blog&plcmt=distributed-tracing-grafana-cloud-k6-announcement)。*
 
 ---
 

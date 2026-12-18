@@ -15,7 +15,7 @@
 
 ## 导读
 
-入门新技术可能很困难，这就是为什么我们努力去到最终用户所在的地方。作为这一目标的一部分，[OpenTelemetry End-User SIG](/community/end-user/) 近期对社区进行了调查，以了解如何最好地帮助用户入门 OpenTelemetry。我们收到的 104 份回复将有助于推动社区和厂商改进赋能内容。（全文分 4 个小节展开。）
+入门新技术可能很困难，这就是为什么我们努力去到最终用户所在的地方。作为这一目标的一部分，[OpenTelemetry End-User SIG](https://opentelemetry.io/community/end-user/) 近期对社区进行了调查，以了解如何最好地帮助用户入门 OpenTelemetry。我们收到的 104 份回复将有助于推动社区和厂商改进赋能内容。（全文分 4 个小节展开。）
 
 ---
 
@@ -38,7 +38,7 @@
 
 在 104 名受访者中，大多数在使用容器：79.8% 使用 Kubernetes，63.5% 使用 Docker。
 
-![展示所用技术的图表](1-technologies-used.png)
+![展示所用技术的图表](<https://opentelemetry.io/blog/2024/otel-get-started-survey/1-technologies-used.png)
 
 ### 问：你的组织处于可观测性旅程的哪个阶段？
 
@@ -48,15 +48,15 @@
 - 49% 是中级用户，正在建立可观测性实践。
 - 26% 是专家，已有成熟的可观测性实践。
 
-![展示可观测性旅程阶段的图表](2-level.png)
+![展示可观测性旅程阶段的图表](<https://opentelemetry.io/blog/2024/otel-get-started-survey/2-level.png)
 
 ### 问：你的组织使用哪些编程语言？
 
-[JavaScript](/docs/languages/js/)、[Java](/docs/languages/java/)、[Go](/docs/languages/go/) 和 [Python](/docs/languages/python/) 是最广泛使用的语言，被超过 50% 的受访者使用。
+[JavaScript](https://opentelemetry.io/docs/languages/js/)、[Java](https://opentelemetry.io/docs/languages/java/)、[Go](https://opentelemetry.io/docs/languages/go/) 和 [Python](https://opentelemetry.io/docs/languages/python/) 是最广泛使用的语言，被超过 50% 的受访者使用。
 
-使用的[其他语言](/docs/languages/other/)包括 Scala、TypeScript、[Erlang/Elixir](/docs/languages/erlang/)、Perl、R、Lua、Matlab、Julia、Haskell、COBOL、Kotlin 和 SAS。
+使用的[其他语言](https://opentelemetry.io/docs/languages/other/)包括 Scala、TypeScript、[Erlang/Elixir](https://opentelemetry.io/docs/languages/erlang/)、Perl、R、Lua、Matlab、Julia、Haskell、COBOL、Kotlin 和 SAS。
 
-![展示所用语言的图表](3-languages.png)
+![展示所用语言的图表](<https://opentelemetry.io/blog/2024/otel-get-started-survey/3-languages.png)
 
 ### 问：入门 OpenTelemetry 时你希望有哪些资源？
 
@@ -65,13 +65,13 @@
 - 正在学习可观测性的人和正在建立实践的人希望看到全面完整的文档以及详细教程和视频。
 - 已有成熟实践的人更偏好插桩参考实现以及全面完整的文档。
 
-![展示期望资源的图表](4-resources.png)
+![展示期望资源的图表](<https://opentelemetry.io/blog/2024/otel-get-started-survey/4-resources.png)
 
 ### 问：在你的 OTel 旅程中，项目的哪个部分对你最重要？
 
-大多数受访者表示 [Traces 规范](/docs/specs/otel/trace/api/)、[插桩 API 与 SDK](/docs/languages/) 以及 [Metrics 规范](/docs/specs/otel/metrics/api/) 对他们最重要。
+大多数受访者表示 [Traces 规范](https://opentelemetry.io/docs/specs/otel/trace/api/)、[插桩 API 与 SDK](https://opentelemetry.io/docs/languages/) 以及 [Metrics 规范](https://opentelemetry.io/docs/specs/otel/metrics/api/) 对他们最重要。
 
-![展示最重要方面的图表](5-importance.png)
+![展示最重要方面的图表](<https://opentelemetry.io/blog/2024/otel-get-started-survey/5-importance.png)
 
 ## 了解更多
 
@@ -82,7 +82,7 @@
 感谢每一位参与调查的人！我们依靠你的反馈来帮助指导 OpenTelemetry 的未来发展并确保它持续满足你不断演变的需求。我们将在以下渠道发布后续调查：
 
 - [#otel-sig-end-user Slack 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)——你也可以在这里联系我们！
-- [最终用户资源页面](/community/end-user/)。
+- [最终用户资源页面](https://opentelemetry.io/community/end-user/)。
 
 ---
 

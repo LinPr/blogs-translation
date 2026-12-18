@@ -23,7 +23,7 @@ Loki 的 Helm 生态长期是「一个用例一个 chart」的产物：单二进
 
 社区已经发话了：六个 Helm chart 不够用！我们同意！
 
-不过说正经的，六个 chart 维护起来实在太多了。听起来可能反直觉，但这正是我们要发布一个新 chart 的原因。通过聚焦「Grafana Labs 的方式」用 Helm 跑 [Grafana Loki](/oss/loki/)，我们相信这能帮我们和社区把 Helm 上的投入集中到一个 chart 里。
+不过说正经的，六个 chart 维护起来实在太多了。听起来可能反直觉，但这正是我们要发布一个新 chart 的原因。通过聚焦「Grafana Labs 的方式」用 Helm 跑 [Grafana Loki](https://grafana.com/oss/loki/)，我们相信这能帮我们和社区把 Helm 上的投入集中到一个 chart 里。
 
 这个新 chart 以 `grafana/loki` 之名发布，要求 Helm 3 或更高版本。它取代了旧的 `grafana/loki` chart——那个只支持以单二进制模式运行 Loki；它同时也是 `grafana/loki-simple-scalable` 的后继者。新 chart 同时支持可扩展模式（以前叫「simple scalable」或 SSD）和单二进制部署模式。
 
@@ -31,7 +31,7 @@ Loki 的 Helm 生态长期是「一个用例一个 chart」的产物：单二进
 
 ## 如何上手
 
-为了快速跑起来，我们准备了一份[安装指南](/docs/loki/next/installation/helm/install-scalable/)，以及下面针对开源版和企业版安装的视频。如果你要从现有 Helm chart 迁移，请参考这些迁移指南：[`grafana/loki`](/docs/loki/next/installation/helm/upgrade-from-2.x/#upgrading-from-grafanaloki) 2.x 或更低版本、[`grafana/loki-simple-scalable`](/docs/loki/next/installation/helm/upgrade-from-2.x/#upgrading-from-grafanaloki-simple-scalable) chart，或者我们的[分布式 chart](/docs/loki/next/installation/helm/migrate-from-distributed/)（`grafana/loki-distributed` 和 `grafana/enterprise-logs`）。
+为了快速跑起来，我们准备了一份[安装指南](https://grafana.com/docs/loki/next/installation/helm/install-scalable/)，以及下面针对开源版和企业版安装的视频。如果你要从现有 Helm chart 迁移，请参考这些迁移指南：[`grafana/loki`](https://grafana.com/docs/loki/next/installation/helm/upgrade-from-2.x/#upgrading-from-grafanaloki) 2.x 或更低版本、[`grafana/loki-simple-scalable`](https://grafana.com/docs/loki/next/installation/helm/upgrade-from-2.x/#upgrading-from-grafanaloki-simple-scalable) chart，或者我们的[分布式 chart](https://grafana.com/docs/loki/next/installation/helm/migrate-from-distributed/)（`grafana/loki-distributed` 和 `grafana/enterprise-logs`）。
 
 ## 监控 Loki 的新能力
 
@@ -43,7 +43,7 @@ Loki Canary 对我们在 Grafana Labs 的 Loki 运维至关重要。这个组件
 
 ### Self-Monitoring
 
-新 chart 最令人兴奋的，大概就是开箱即用的 Self-Monitoring 了。新 chart 自带一个 Grafana Agent，以及必要的 `LogsInstance`、`PodLogs` 和 `ServiceMonitor` 资源，自动把 Loki 配置成监控自己。默认情况下，Loki 被配置为把自己的日志（包括 Canary 的日志）发送给自己。这可以改成使用 Cloud Logs 实例，对生产部署来说那是更可取的做法。这个 Helm chart 还包含必要的 `ServiceMonitor` 和 `MetricsInstance` 定义，让 Loki 的指标能被 Prometheus Operator 部署自动抓取，或者通过手工提供的 Prometheus、[Mimir](/oss/mimir/) 或 Cloud Metrics URL 抓取。
+新 chart 最令人兴奋的，大概就是开箱即用的 Self-Monitoring 了。新 chart 自带一个 Grafana Agent，以及必要的 `LogsInstance`、`PodLogs` 和 `ServiceMonitor` 资源，自动把 Loki 配置成监控自己。默认情况下，Loki 被配置为把自己的日志（包括 Canary 的日志）发送给自己。这可以改成使用 Cloud Logs 实例，对生产部署来说那是更可取的做法。这个 Helm chart 还包含必要的 `ServiceMonitor` 和 `MetricsInstance` 定义，让 Loki 的指标能被 Prometheus Operator 部署自动抓取，或者通过手工提供的 Prometheus、[Mimir](https://grafana.com/oss/mimir/) 或 Cloud Metrics URL 抓取。
 
 除了这些用于自动发现和抓取 Loki 指标与日志的资源，新 Helm chart 还自带仪表盘，用这些指标和日志提供生产级的 Loki 集群可观测性。这就是我们在 Grafana Labs 运行 Loki 所用的同一套仪表盘，也发布在 [`loki-mixin`](https://github.com/grafana/loki/tree/main/production/loki-mixin) 里。
 
@@ -53,7 +53,7 @@ Loki Canary 对我们在 Grafana Labs 的 Loki 运维至关重要。这个组件
 
 ## 如何用 Helm 部署 Grafana Enterprise Logs
 
-对用 Helm 部署 [Grafana Enterprise Logs](/products/enterprise/logs/)（GEL）的人来说，这次也有不少好处。过去很多企业用户用 `grafana/enterprise-logs`，它其实是 `grafana/loki-distributed` 外面的一层包装。这带来几个问题。首先，变更和更新总是延迟，因为它们必须先落到 `grafana/loki-distributed`，再在 `grafana/enterprise-logs` 里更新版本号。其次，由于是两个独立 chart，分布式 chart 里的模板并不总能访问企业版包装层的 values，某些配置就更难开启。把开源版和企业版并排放进同一个 chart，这两个问题都解决了。
+对用 Helm 部署 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/)（GEL）的人来说，这次也有不少好处。过去很多企业用户用 `grafana/enterprise-logs`，它其实是 `grafana/loki-distributed` 外面的一层包装。这带来几个问题。首先，变更和更新总是延迟，因为它们必须先落到 `grafana/loki-distributed`，再在 `grafana/enterprise-logs` 里更新版本号。其次，由于是两个独立 chart，分布式 chart 里的模板并不总能访问企业版包装层的 values，某些配置就更难开启。把开源版和企业版并排放进同一个 chart，这两个问题都解决了。
 
 新 chart 还包含一个新的租户 provisioner。除了自动为 Canary 和 Self-Monitoring 供给租户外，它还能让 GEL 用户在 Helm 安装期间直接指定要供给的租户列表。这简化了安装流程，不再需要在 GEL 装好之后再跑一个脚本或手工流程去建租户。
 
@@ -71,9 +71,9 @@ Loki Canary 对我们在 Grafana Labs 的 Loki 运维至关重要。这个组件
 
 > 💡 **译注**：为什么「把两个 chart 合成一个」能解决企业版的 values 访问问题？Helm 的模板只能读到自己 chart 的 `.Values`，跨 chart 依赖时父 chart 的 values 得靠显式传递才能被看到，于是「包装层」里加一个开关常常要改两层模板。合成单一 chart 后，开源与企业的分支共用同一棵 values 树，模板可以直接读到所有字段——这也是 `grafana/enterprise-logs` 长期滞后的根因，而不是维护者不够勤快。
 
-*[Grafana Cloud](/products/cloud/) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user/)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/)**！*
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user/)，包含不限量的 metrics、logs、traces 和用户、长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user/)，包含不限量的 metrics、logs、traces 和用户、长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

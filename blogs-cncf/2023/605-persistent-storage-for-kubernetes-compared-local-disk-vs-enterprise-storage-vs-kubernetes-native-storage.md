@@ -26,8 +26,7 @@ Kubernetes 上跑数据库和中间件已经是常态，但「用什么存数据
 
 三条路线的分岔点不在「怎么把卷挂进容器」，而在「卷背后是谁在保证数据可用」：
 
-{{< figure src="/images/posts/cncf/605-persistent-storage-for-kubernetes-compared-local-disk-vs-enterprise-storage-vs-kubernetes-native-storage/01-csi-path.svg"
-    caption="三种方案共用同一条 CSI 接入路径：Pod → PVC/PV → kubelet 与 CSI 插件 → 存储系统。真正的差异在最后一跳背后的故障域与扩展方式。" >}}
+![三种方案共用同一条 CSI 接入路径：Pod → PVC/PV → kubelet 与 CSI 插件 → 存储系统。真正的差异在最后一跳背后的故障域与扩展方式。](/images/posts/cncf/605-persistent-storage-for-kubernetes-compared-local-disk-vs-enterprise-storage-vs-kubernetes-native-storage/01-csi-path.svg)
 
 ## 本地盘
 

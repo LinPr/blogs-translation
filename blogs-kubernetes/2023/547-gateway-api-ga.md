@@ -40,7 +40,7 @@ Gateway API 现在有 logo 了！这个 logo 是经过协作流程设计出来�
 
 ### CEL 校验
 
-过去，Gateway API 在安装时会捆绑一个校验 webhook。从 v1.0 起，webhook 安装变为可选，并且只建议在 Kubernetes 1.24 上安装。Gateway API 现在把 [CEL](/docs/reference/using-api/cel/) 校验规则作为 [CRD](/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 的一部分打包进来。这种新的校验形式在 Kubernetes 1.25+ 上受支持，因此在大多数安装场景中不再需要校验 webhook。
+过去，Gateway API 在安装时会捆绑一个校验 webhook。从 v1.0 起，webhook 安装变为可选，并且只建议在 Kubernetes 1.24 上安装。Gateway API 现在把 [CEL](https://kubernetes.io/docs/reference/using-api/cel/) 校验规则作为 [CRD](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 的一部分打包进来。这种新的校验形式在 Kubernetes 1.25+ 上受支持，因此在大多数安装场景中不再需要校验 webhook。
 
 > 💡 **译注**：这里的「为什么」在于可用性与升级顺序。校验 webhook 的语义是「API Server 在写入 CRD 对象前必须回调你的服务」，于是 webhook 自身成了控制平面的强依赖：它挂掉时，创建 `Gateway`/`HTTPRoute` 会被阻塞甚至失败；它也存在证书轮换、启动顺序、与 API Server 版本错配等运维负担。CEL 规则编译在 CRD 内部、由 API Server 本地求值，没有外部调用，也就没有这层故障域。这也是为什么 webhook 在 1.25+ 上可以彻底不装——注意 1.24 仍需 webhook 兜底，因为它对 CEL 校验规则的支持不完整。
 

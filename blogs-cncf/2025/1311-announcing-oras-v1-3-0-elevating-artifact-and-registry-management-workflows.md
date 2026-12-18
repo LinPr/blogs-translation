@@ -43,8 +43,7 @@ ORAS 社区非常高兴地宣布 ORAS CLI v1.3.0 发布——这是一个充满�
 
 细节请参阅用户指南《Backup and Restore of OCI Artifacts, Images, and Repositories》。
 
-{{< figure src="/images/posts/cncf/1311-announcing-oras-v1-3-0-elevating-artifact-and-registry-management-workflows/01-backup-restore.svg"
-    caption="oras backup 把 registry 内容落成本地 OCI image layout 快照，oras restore 再推送到目标 registry；因为中间产物是标准格式，所以跨供应商、跨隔离环境搬运时不需要额外转换。" >}}
+![oras backup 把 registry 内容落成本地 OCI image layout 快照，oras restore 再推送到目标 registry；因为中间产物是标准格式，所以跨供应商、跨隔离环境搬运时不需要额外转换。](/images/posts/cncf/1311-announcing-oras-v1-3-0-elevating-artifact-and-registry-management-workflows/01-backup-restore.svg)
 
 ### 多平台镜像与制品管理
 
@@ -54,8 +53,7 @@ ORAS 社区非常高兴地宣布 ORAS CLI v1.3.0 发布——这是一个充满�
 
 细节请参阅用户指南《Create and Manage Multi-architecture Artifacts》。
 
-{{< figure src="/images/posts/cncf/1311-announcing-oras-v1-3-0-elevating-artifact-and-registry-management-workflows/02-manifest-index.svg"
-    caption="一个 index manifest 指向各平台的 manifest，客户端按自身平台选择其中一项拉取；push 时 index 作为整体分发，这正是异构 IoT/边缘集群与平台专用模块制品需要的分发模型。" >}}
+![一个 index manifest 指向各平台的 manifest，客户端按自身平台选择其中一项拉取；push 时 index 作为整体分发，这正是异构 IoT/边缘集群与平台专用模块制品需要的分发模型。](/images/posts/cncf/1311-announcing-oras-v1-3-0-elevating-artifact-and-registry-management-workflows/02-manifest-index.svg)
 
 ### 支持脚本与自动化：格式化输出
 

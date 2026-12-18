@@ -28,7 +28,7 @@
 
 用数字说话：在 Grafana Labs，我们跑着约 10 个地理分布的 Kubernetes 集群，每个集群至少有 一对 Prometheus 实例。每个实例平均有约 300k active series，最大的一个约 2m，总计约 6m。在单个集群上查 `container_cpu_usage_seconds_total` 大约只涉及 ~30k series；跨全部集群就是 ~300k。
 
-我们用 [Grafana Cloud](/products/cloud/?pg=even-more-blazin-fast-promql&plcmt=in-text) 的 Prometheus 服务把这些多实例的数据汇总到一处，既做长期存储，也为了能对全部数据跑查询。Grafana Cloud 的 Prometheus 服务基于 [Cortex——一个我三年多前发起的、用来构建水平可扩展高可用 Prometheus 服务的开源 CNCF 项目](https://cortexmetrics.io/)。Cortex 的目标是尽可能做到与 Prometheus 100% 兼容，因此我们直接复用了 Prometheus 自己的 PromQL 引擎（以及大部分存储格式）。
+我们用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=even-more-blazin-fast-promql&plcmt=in-text) 的 Prometheus 服务把这些多实例的数据汇总到一处，既做长期存储，也为了能对全部数据跑查询。Grafana Cloud 的 Prometheus 服务基于 [Cortex——一个我三年多前发起的、用来构建水平可扩展高可用 Prometheus 服务的开源 CNCF 项目](https://cortexmetrics.io/)。Cortex 的目标是尽可能做到与 Prometheus 100% 兼容，因此我们直接复用了 Prometheus 自己的 PromQL 引擎（以及大部分存储格式）。
 
 但 Prometheus 里的 PromQL 引擎是「单线程」的（好吧，是单 goroutine 的 :-)）。这对 Prometheus 本身一直不是问题，尤其是考虑到 Prometheus 走的是单二进制、单进程、无依赖、刻意回避分布式系统的路线。可是 CPU 核心正在变慢而数量在变多，我们不能指望摩尔定律来加速 PromQL 查询。本文余下的部分，讲的就是我们在多核（以及多机）上并行化、分片 PromQL 的各种技术。
 
@@ -36,7 +36,7 @@
 
 ## 第一步：基于时间的并行化与缓存
 
-我们对这个问题的第一次尝试，是像 [Trickster](https://github.com/Comcast/trickster) 那样缓存重复查询的结果，并沿时间轴把长的 PromQL 查询切开。这给绝大多数查询带来了巨大的性能提升，但并没有解决上面说的高基数问题。这些技术的细节我们已经在[之前的一篇文章里深入讲过](/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=even-more-blazin-fast-promql&plcmt=in-text)，这里不再重复。
+我们对这个问题的第一次尝试，是像 [Trickster](https://github.com/Comcast/trickster) 那样缓存重复查询的结果，并沿时间轴把长的 PromQL 查询切开。这给绝大多数查询带来了巨大的性能提升，但并没有解决上面说的高基数问题。这些技术的细节我们已经在[之前的一篇文章里深入讲过](https://grafana.com/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=even-more-blazin-fast-promql&plcmt=in-text)，这里不再重复。
 
 作为这次演讲的一部分，我们演示了把并行化、带缓存的 query frontend 架在一个普通 Prometheus 服务器前面——证明这些技术并不只适用于 Cortex。你可以自己试：
 
@@ -63,7 +63,7 @@ $ ./cortex \
 
 下面的图把这两步叠加后的查询路径画在一起：
 
-{{< figure src="/images/posts/grafana/317-even-more-blazin-fast-promql/01-query-frontend.svg" caption="query frontend 拦下 PromQL：先按时间切分并查缓存，再按聚合维度拆成 N 个带 shard 标签的 partial 查询并行下发，最后合并 partial 结果并做二次聚合。" >}}
+![query frontend 拦下 PromQL：先按时间切分并查缓存，再按聚合维度拆成 N 个带 shard 标签的 partial 查询并行下发，最后合并 partial 结果并做二次聚合。](/images/posts/grafana/317-even-more-blazin-fast-promql/01-query-frontend.svg)
 
 ## 第二步：聚合分片
 

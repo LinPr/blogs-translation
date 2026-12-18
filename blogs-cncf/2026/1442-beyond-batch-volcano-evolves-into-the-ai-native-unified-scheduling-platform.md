@@ -73,8 +73,7 @@ CNCF 的调查已经把 AI 推理列为下一个主要的云原生负载类型�
 
 > 💡 **译注**：Prefill 与 Decode 拆开之所以需要「识别 KV-Cache 的 Smart Router」，是因为 Prefill 阶段为输入 token 算出的 KV-Cache 可以在后续请求中复用。理想情况下，携带相同前缀的新请求应被路由到已经持有该前缀缓存的那个实例，从而跳过重复的 Prefill 计算。若路由是随机的，缓存反而变成跨节点传输的负担——分离架构的收益会被网络开销吃掉。这也是 Kthena 同时强调拓扑感知的原因：复用缓存的收益，取决于缓存离请求有多近。
 
-{{< figure src="/images/posts/cncf/1442-beyond-batch-volcano-evolves-into-the-ai-native-unified-scheduling-platform/02-prefill-decode.svg"
-    caption="Kthena 的 Prefill-Decode 分离路径：Smart Router 先做缓存命中判断，Prefill 与 Decode 分别落在算力密集与带宽密集的节点上，跨节点传输的 KV-Cache 由拓扑感知压低延迟。" >}}
+![Kthena 的 Prefill-Decode 分离路径：Smart Router 先做缓存命中判断，Prefill 与 Decode 分别落在算力密集与带宽密集的节点上，跨节点传输的 KV-Cache 由拓扑感知压低延迟。](/images/posts/cncf/1442-beyond-batch-volcano-evolves-into-the-ai-native-unified-scheduling-platform/02-prefill-decode.svg)
 
 ## 3. AgentCube：为 AI Agent 准备的 Serverless 基础设施
 
@@ -100,8 +99,7 @@ Agent 需要即时响应，而标准容器的启动时间达不到这个要求�
 
 > 💡 **译注**：Agent 的「突发式」流量与微服务的常态负载不同：空闲时可能完全没有请求，被唤醒时又要求毫秒级响应。按需创建容器做不到这一点，而常驻实例又浪费资源。Warm Pool 的思路是把「启动」从请求路径上挪走——预先起好一批沙箱待命，请求到达时只做沙箱的领取与上下文挂载，因此延迟不再是容器启动时间，而是一次调度的开销。
 
-{{< figure src="/images/posts/cncf/1442-beyond-batch-volcano-evolves-into-the-ai-native-unified-scheduling-platform/01-platform-stack.svg"
-    caption="Volcano 的三层演进：底层是 Kubernetes 与异构算力，v1.14 负责统一调度，Kthena 负责 LLM 推理服务，AgentCube 负责 Agent 的 serverless 运行时，三层共用同一个集群。" >}}
+![Volcano 的三层演进：底层是 Kubernetes 与异构算力，v1.14 负责统一调度，Kthena 负责 LLM 推理服务，AgentCube 负责 Agent 的 serverless 运行时，三层共用同一个集群。](/images/posts/cncf/1442-beyond-batch-volcano-evolves-into-the-ai-native-unified-scheduling-platform/01-platform-stack.svg)
 
 ## 结论
 

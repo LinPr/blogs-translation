@@ -76,8 +76,7 @@ helm install kuberhealthy kuberhealthy/kuberhealthy
 
 下图示意一次检查从声明到被采集的路径：
 
-{{< figure src="/images/posts/kubernetes/337-k8s-kpis-with-kuberhealthy/01-check-lifecycle.svg"
-    caption="khcheck CRD 声明「要检查什么、多久跑一次」，控制 Pod 按 runInterval 创建 checker Pod，checker 跑完即销毁，结果汇总到同一组 /metrics 指标上供 Prometheus 抓取。" >}}
+![khcheck CRD 声明「要检查什么、多久跑一次」，控制 Pod 按 runInterval 创建 checker Pod，checker 跑完即销毁，结果汇总到同一组 /metrics 指标上供 Prometheus 抓取。](/images/posts/kubernetes/337-k8s-kpis-with-kuberhealthy/01-check-lifecycle.svg)
 
 这个拆分解释了为什么 Kuberhealthy 的指标看起来像「计数器」而不是「瞬时状态」：每次检查执行都会为 `kuberhealthy_check` 增加一个样本，可观测性系统看到的是历史事件流，而不是某个 Pod 当前的存活状态。
 

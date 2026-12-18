@@ -294,7 +294,7 @@ SELECT * FROM events;
 
 另一种选择是使用 ClickHouse Cloud，它通过对象存储把存储与计算分离，从而避免了这种复杂度。配合针对常查数据（通常是你较新的「热」数据）的智能缓存，分层架构就不再必要了。
 
-{{< figure src="/images/posts/clickhouse/blog-0901-using-ttl-to-manage-data-lifecycles-in-clickhouse/01-flow.svg" caption="TTL 驱动的数据生命周期：同一张表按时间逐级降级——先全粒度保留，到期后按天聚合、换高压缩算法，最后删除或迁往冷存储，每一步都由后台 merge 触发。" >}}
+![TTL 驱动的数据生命周期：同一张表按时间逐级降级——先全粒度保留，到期后按天聚合、换高压缩算法，最后删除或迁往冷存储，每一步都由后台 merge 触发。](/images/posts/clickhouse/blog-0901-using-ttl-to-manage-data-lifecycles-in-clickhouse/01-flow.svg)
 
 ## 小结 {#summary}
 

@@ -23,17 +23,17 @@
 
 Grafana Labs 的工程师们正把目光投向云端。
 
-"这是一个新世界：我们有混合云和多云，" Daniel Lee 在 [GrafanaCon 2019 洛杉矶站](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text)的[演讲中](https://www.youtube.com/watch?v=CoMX5Ky7uwQ&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=13)对台下听众说。而客户使用 Grafana 托管服务的优势在于，"他们可以把它部署在任何云上"，Lee 说。
+"这是一个新世界：我们有混合云和多云，" Daniel Lee 在 [GrafanaCon 2019 洛杉矶站](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text)的[演讲中](https://www.youtube.com/watch?v=CoMX5Ky7uwQ&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=13)对台下听众说。而客户使用 Grafana 托管服务的优势在于，"他们可以把它部署在任何云上"，Lee 说。
 
 "有了新的数据源和可以进入 Grafana 的新数据形态，你就能可视化、分析并理解你的所有系统，"Lee 说。"我们在与时俱进。"
 
-除了 2015 年就加入 Grafana 的 AWS Cloudwatch，Grafana Labs 最近在 Grafana v6.0 中发布了 [Azure Monitor](/docs/features/datasources/azuremonitor/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text) 以及 [Google Stackdriver](/docs/features/datasources/stackdriver/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text) 插件。
+除了 2015 年就加入 Grafana 的 AWS Cloudwatch，Grafana Labs 最近在 Grafana v6.0 中发布了 [Azure Monitor](https://grafana.com/docs/features/datasources/azuremonitor/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text) 以及 [Google Stackdriver](https://grafana.com/docs/features/datasources/stackdriver/?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text) 插件。
 
 "Grafana 的一切都是为了避开厂商锁定，"Lee 说。"这与我们『让指标民主化』的核心愿景吻合。"
 
 下面来看最新的云数据源插件：
 
-{{< figure src="/images/posts/grafana/166-a-look-at-the-latest-cloud-data-source-plugins-in-grafana/01-fanout.svg" caption="四种云数据源在 Grafana 里的接入形态：三家已经进入核心、获得持续维护的承诺，Oracle 仍以独立插件形式提供；差异不在能不能连，而在支持等级。">}}
+![四种云数据源在 Grafana 里的接入形态：三家已经进入核心、获得持续维护的承诺，Oracle 仍以独立插件形式提供；差异不在能不能连，而在支持等级。](/images/posts/grafana/166-a-look-at-the-latest-cloud-data-source-plugins-in-grafana/01-fanout.svg)
 
 ## Azure
 
@@ -97,7 +97,7 @@ Stackdriver 也在引入 Kubernetes 监控，而 SLO 监控是 Google SRE 的另
 
 "同时，我们一直在和扎根开源的其他公司大量合作，建立这些生态伙伴关系，"Van Leuffen 说。"为此，我们非常兴奋地发布我们的 Grafana 插件。"
 
-[Oracle 插件](/plugins/grafana-oracle-datasource/license?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text)可以安装在本地环境、通过 Kubernetes、或者装在虚拟机上。它让用户可以把 OCI monitoring 服务中的指标呈现出来并绘制成图。"我们目前支持的指标有 Compute Agent、Block Store、Load Balancer 和 Virtual Cloud Networks，"Van Leuffen 说。
+[Oracle 插件](https://grafana.com/plugins/grafana-oracle-datasource/license?pg=a-look-at-the-latest-cloud-data-source-plugins-in-grafana&plcmt=in-text)可以安装在本地环境、通过 Kubernetes、或者装在虚拟机上。它让用户可以把 OCI monitoring 服务中的指标呈现出来并绘制成图。"我们目前支持的指标有 Compute Agent、Block Store、Load Balancer 和 Virtual Cloud Networks，"Van Leuffen 说。
 
 从最开始，让企业看到 Oracle 插件的价值就并不困难。"我们有一个很酷的首发客户，已经在生产里用上了，"Van Leuffen 说。"它叫 [Booster Fuels](https://www.trybooster.com/)，他们的业务本质上是把加油站送到你的车旁，而不是反过来。"
 

@@ -109,8 +109,7 @@ Secretless Broker 这个 sidecar 简化了 Kubernetes 中容器化应用安全�
 
 你可以用 Conjur 管理密钥（而不是用 Kubernetes 自带的方式创建和使用密钥），再通过 Conjur API、Summon 或 Secretless Broker 安全地读取它们的值。
 
-{{< figure src="/images/posts/cncf/545-kubernetes-security-best-practices-for-kubernetes-secrets-management/01-secretless-flow.svg"
-    caption="Conjur 的 Kubernetes 集成：应用只向 localhost 的 Secretless Broker 发起连接，认证与取密由 sidecar 经 mTLS 完成，凭据因此不落到应用进程里。" >}}
+![Conjur 的 Kubernetes 集成：应用只向 localhost 的 Secretless Broker 发起连接，认证与取密由 sidecar 经 mTLS 完成，凭据因此不落到应用进程里。](/images/posts/cncf/545-kubernetes-security-best-practices-for-kubernetes-secrets-management/01-secretless-flow.svg)
 
 你也可以用 Conjur API 或 Summon 直接从 Conjur、或从 Conjur 管理的文件中取值：
 

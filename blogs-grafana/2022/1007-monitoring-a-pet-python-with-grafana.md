@@ -38,7 +38,7 @@
 
 在我们定下养一条宠物蟒之后——Astri 给它取名 Pretzel——我们需要一套监控系统，来支撑她照顾这条蛇的能力。这意味着系统必须便于移动、易于使用。额外的好处是：它给了我机会，把「我早晚得了解一下」清单上的几项技术划掉。
 
-本文中，我会带你走一遍我们如何用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、InfluxDB、Mosquitto 和 Node-RED 把它搭起来。Astri 则参与了爬宠箱的搭建，焊接了至少一半的传感器到板子上，并构建了部分工作流。
+本文中，我会带你走一遍我们如何用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、InfluxDB、Mosquitto 和 Node-RED 把它搭起来。Astri 则参与了爬宠箱的搭建，焊接了至少一半的传感器到板子上，并构建了部分工作流。
 
 ## 起步
 
@@ -49,7 +49,7 @@
 - [MQTT](https://mosquitto.org/)，用来接收来自 ESP32 的消息
 - [Nodered](https://nodered.org/)，用来处理消息并进行控制
 - [InfluxDB](https://www.influxdata.com/influxcloud-trial/?utm_source=google&utm_medium=cpc&utm_campaign=2020-09-03_Cloud_Traffic_Brand-InfluxDB_INTL&utm_term=influxdb&gclid=Cj0KCQjwlK-WBhDjARIsAO2sErSWDg1U3KrhYxerSreAMowbkrRWik4gErTNZFJ-Rhop2e5ooZyo_zgaAiS6EALw_wcB)，用来存储数据
-- [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)，用来监控并创建告警（说实话，你就是为这个来的）
+- [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)，用来监控并创建告警（说实话，你就是为这个来的）
 - [MySQL](https://dev.mysql.com/)，用来存 Grafana 配置
 - [Slack](https://slack.com/)，用来分发告警
 - [Identity aware proxy](https://cloud.google.com/iap)，用来认证用户
@@ -59,12 +59,11 @@
 
 ### 高层架构
 
-高层架构需要几块东西协同工作，核心要素是自动化。数据从传感器经 Node-RED 推入 InfluxDB。Grafana 的设置存储在 [MySQL](/grafana/plugins/mysql/?pg=blog&plcmt=body-txt) 中，用户界面通过 identity aware proxy 访问——我想，Google 建的认证系统总比我建的强。我之前写过这件事，你可以去看[Grafana 借助 JSON web token 实现的出色集成能力](https://medium.com/@paulleroy/using-grafana-behind-the-google-identity-aware-proxy-a97dfedd3654)。
+高层架构需要几块东西协同工作，核心要素是自动化。数据从传感器经 Node-RED 推入 InfluxDB。Grafana 的设置存储在 [MySQL](https://grafana.com/grafana/plugins/mysql/?pg=blog&plcmt=body-txt) 中，用户界面通过 identity aware proxy 访问——我想，Google 建的认证系统总比我建的强。我之前写过这件事，你可以去看[Grafana 借助 JSON web token 实现的出色集成能力](https://medium.com/@paulleroy/using-grafana-behind-the-google-identity-aware-proxy-a97dfedd3654)。
 
 下图把这条链路串起来：
 
-{{< figure src="/images/posts/grafana/1007-monitoring-a-pet-python-with-grafana/01-data-path.svg"
-    caption="上行为数据链路：8 路 DHT22 经 ESP32 发 MQTT 到 Node-RED，Node-RED 把温湿度写入 InfluxDB 的 snek bucket，Grafana 查询后出图并触发告警；下行是控制与通知：温度越界由 Node-RED 直接开关加热灯闭环，湿度越界则只能发 Slack 让人处理。" >}}
+![上行为数据链路：8 路 DHT22 经 ESP32 发 MQTT 到 Node-RED，Node-RED 把温湿度写入 InfluxDB 的 snek bucket，Grafana 查询后出图并触发告警；下行是控制与通知：温度越界由 Node-RED 直接开关加热灯闭环，湿度越界则只能发 Slack 让人处理。](/images/posts/grafana/1007-monitoring-a-pet-python-with-grafana/01-data-path.svg)
 
 ### 传感器系统
 

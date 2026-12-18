@@ -81,7 +81,7 @@ VictoriaTraces 现在与现代追踪基础设施的兼容性更好。
 
 [这次更新](https://docs.victoriametrics.com/victoriatraces/changelog/#v050)让那些正在标准化到 OpenTelemetry 的团队更容易采用 VictoriaTraces。
 
-说到 gRPC，Zhu Jiekun [发表了一篇文章](/blog/opentelemetry-without-grpc-go/)，更详细地揭示了 VictoriaTraces 中是如何以 HTTP/2 + easyproto 的方式加入对 OTLP/gRPC 支持的。
+说到 gRPC，Zhu Jiekun [发表了一篇文章](https://victoriametrics.com/blog/opentelemetry-without-grpc-go/)，更详细地揭示了 VictoriaTraces 中是如何以 HTTP/2 + easyproto 的方式加入对 OTLP/gRPC 支持的。
 
 > 💡 **译注**：OTLP/gRPC 是许多 SDK 与 Collector 的默认导出方式，端口通常是 `4317`。此前 VictoriaTraces 只支持 OTLP/HTTP（`4318`），像 kube-apiserver 这类只能通过 gRPC 发送数据的组件就无法接入。新增 `-otlpGRPCListenAddr` 后，接入方式与 OpenTelemetry 生态的标准做法保持一致。
 

@@ -92,7 +92,7 @@ FROM uk_price_paid
 
 虽然我们也能逐步简化普通 SQL，但每个 `|>` 都提供了一个显式的检查点——在这一点上，前面的管道本身已是一个完整查询。这让「一次构建并检视一个转换阶段」变得格外方便。
 
-{{< figure src="/images/posts/clickhouse/blog-0748-pipelined-sql-26.8/01-flow.svg" caption="管道式查询的执行路径：`|>` 逐级传递结果，每个箭头处的前缀都是一条合法查询；整条管道在执行前被翻译成嵌套 SELECT，但 ClickHouse 在完整查询上统一优化，不物化中间结果。" >}}
+![管道式查询的执行路径：`|>` 逐级传递结果，每个箭头处的前缀都是一条合法查询；整条管道在执行前被翻译成嵌套 SELECT，但 ClickHouse 在完整查询上统一优化，不物化中间结果。](/images/posts/clickhouse/blog-0748-pipelined-sql-26.8/01-flow.svg)
 
 ## ClickHouse 如何翻译管道？
 

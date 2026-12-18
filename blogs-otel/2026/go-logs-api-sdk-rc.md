@@ -19,7 +19,7 @@ OpenTelemetry Go v1.47.0-rc.1 发布，将 Logs API 和 SDK 提升到候选版�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

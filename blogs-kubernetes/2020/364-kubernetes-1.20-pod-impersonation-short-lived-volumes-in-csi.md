@@ -41,8 +41,7 @@ Kubernetes 1.20 引入了一个 alpha 特性 `CSIServiceAccountToken`，用来�
 
 该特性还提供了一个开关，用于重新发布卷，从而让短生命周期卷可以被刷新。
 
-{{< figure src="/images/posts/kubernetes/364-kubernetes-1.20-pod-impersonation-short-lived-volumes-in-csi/01-sat-flow.svg"
-    caption="CSIServiceAccountToken 的关键动作是「把 token 递过去」：kubelet 签发绑定 token，经 NodePublishVolume 的 volume context 交给 CSI 驱动，驱动再拿它去换后端凭证。" >}}
+![CSIServiceAccountToken 的关键动作是「把 token 递过去」：kubelet 签发绑定 token，经 NodePublishVolume 的 volume context 交给 CSI 驱动，驱动再拿它去换后端凭证。](/images/posts/kubernetes/364-kubernetes-1.20-pod-impersonation-short-lived-volumes-in-csi/01-sat-flow.svg)
 
 ## Pod 身份模拟
 

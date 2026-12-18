@@ -39,7 +39,7 @@ Memory QoS 在 Kubernetes v1.37 晋升 Beta，并且默认开启。在运行 cgr
 
 > 💡 **译注**：三个 cgroup v2 内存旋钮的语义差别是理解这个特性的关键。`memory.high` 是**软上限**：超过它内核不 OOM kill，而是让进程变慢（直接回收 + 限流），适合给 Burstable / BestEffort 加压；`memory.min` 是**硬保护**：只要 cgroup 用量没低于这个值，内核在任何内存压力下都不得从它这里回收；`memory.low` 是**软保护**：有未受保护的 cgroup 可以回收时优先回收它们，实在没有余量时仍然会动 `memory.low` 保护的内存。所以 `TieredReservation` 给 Guaranteed 用的是 `memory.min`、给 Burstable 用的是 `memory.low`，分级正好对应 QoS 类的强弱承诺。
 
-{{< figure src="/images/posts/kubernetes/767-kubernetes-v1-37-memory-qos-graduates-to-beta/01-cgroup-knobs.svg" caption="v1.37 只往这棵树里写三样东西：Guaranteed 的 memory.min、Burstable 的 memory.low 与 memory.high、BestEffort 的 memory.high；两个配置字段都不设时，一个值都不写。" >}}
+![v1.37 只往这棵树里写三样东西：Guaranteed 的 memory.min、Burstable 的 memory.low 与 memory.high、BestEffort 的 memory.high；两个配置字段都不设时，一个值都不写。](/images/posts/kubernetes/767-kubernetes-v1-37-memory-qos-graduates-to-beta/01-cgroup-knobs.svg)
 
 ### `memoryThrottlingFactor` 的默认值改为 null
 
@@ -57,11 +57,11 @@ memoryThrottlingFactor: 0.9
 
 ## 在 v1.37 中配置 Memory QoS
 
-配置 Memory QoS 的完整说明见 [Memory QoS with cgroup v2](/docs/concepts/workloads/pods/pod-qos/#memory-qos-with-cgroup-v2)、[Configuring memory reservation](/docs/concepts/workloads/pods/pod-qos/#configuring-memory-reservation) 和 [System requirements](/docs/concepts/workloads/pods/pod-qos/#system-requirements)。
+配置 Memory QoS 的完整说明见 [Memory QoS with cgroup v2](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#memory-qos-with-cgroup-v2)、[Configuring memory reservation](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#configuring-memory-reservation) 和 [System requirements](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#system-requirements)。
 
 ### 只启用内存限流
 
-把 `memoryThrottlingFactor` 设成 0 到 1 之间的值。`kubelet` 用这个系数为 Burstable 和 BestEffort 容器计算 `memory.high`。各个 QoS 类的 `memory.high` 具体怎么算，见 [Memory throttling](/docs/concepts/workloads/pods/pod-qos/#memory-throttling)。
+把 `memoryThrottlingFactor` 设成 0 到 1 之间的值。`kubelet` 用这个系数为 Burstable 和 BestEffort 容器计算 `memory.high`。各个 QoS 类的 `memory.high` 具体怎么算，见 [Memory throttling](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#memory-throttling)。
 
 ```
 apiVersion: kubelet.config.k8s.io/v1beta1
@@ -116,10 +116,10 @@ Memory QoS 的下一个里程碑是晋升 GA。Beta 用户的反馈会决定在�
 ## 从哪里可以了解更多
 
 - [KEP-2570: Memory QoS](https://www.kubernetes.dev/resources/keps/2570/)
-- [Pod Quality of Service Classes](/docs/concepts/workloads/pods/pod-qos/)
-- [Memory QoS with cgroup v2](/docs/concepts/workloads/pods/pod-qos/#memory-qos-with-cgroup-v2)
-- [Managing Resources for Containers](/docs/concepts/configuration/manage-resources-containers/)
-- [Kubernetes cgroups v2 support](/docs/concepts/architecture/cgroups/)
+- [Pod Quality of Service Classes](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/)
+- [Memory QoS with cgroup v2](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#memory-qos-with-cgroup-v2)
+- [Managing Resources for Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Kubernetes cgroups v2 support](https://kubernetes.io/docs/concepts/architecture/cgroups/)
 - [Linux kernel cgroups v2 documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
 ## 参与进来

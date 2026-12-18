@@ -27,8 +27,7 @@
 
 按这些步骤做下来，你就能对网络策略的生命周期建立信心，并降低意外中断发生的可能性。
 
-{{< figure src="/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/02-safe-rollout.svg"
-    caption="本文推荐的落地顺序：先灰度观测（审计模式／关掉默认拒绝），核对本该被拒的流，再用 isopolicy 离线推演，最后才切回默认拒绝。" >}}
+![本文推荐的落地顺序：先灰度观测（审计模式／关掉默认拒绝），核对本该被拒的流，再用 isopolicy 离线推演，最后才切回默认拒绝。](/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/02-safe-rollout.svg)
 
 ## Cilium 网络策略的操作与施行模式是如何工作的？
 
@@ -53,8 +52,7 @@ Cilium 网络策略建立在 Kubernetes NetworkPolicy 之上，通过更深的�
 
 下面几节会探讨安全处理这两种情形的实用方法：在施行前观测真实流量、审计变更、模拟结果，从而确保行为一致。
 
-{{< figure src="/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/01-enforcement-modes.svg"
-    caption="Default 是「被选中才收紧」，Always 是「天生就收紧」；理解这条分界线才能预判一次 apply 会不会切断既有连接。" >}}
+![Default 是「被选中才收紧」，Always 是「天生就收紧」；理解这条分界线才能预判一次 apply 会不会切断既有连接。](/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/01-enforcement-modes.svg)
 
 ## 测试环境搭建
 
@@ -483,8 +481,7 @@ EOF
 
 有了流数据作为参照，我们就能正确预测一次变更对全部三个流量目标的影响，并用会受影响的示例流加以佐证。
 
-{{< figure src="/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/03-simulate-modes.svg"
-    caption="isopolicy simulate 的两种评估模式：离线只看控制面，加 --range 后回放历史流，直接指出裁决翻转。" >}}
+![isopolicy simulate 的两种评估模式：离线只看控制面，加 --range 后回放历史流，直接指出裁决翻转。](/images/posts/cncf/1347-safely-managing-cilium-network-policies-in-kubernetes-testing-and-simulation-techniques/03-simulate-modes.svg)
 
 这套模拟流程还可以延伸到其他若干场景。你可以拿它对着 sysdump 离线分析策略，评估拟定的 DNS 或其他 L7 规则会如何影响既有流量，甚至在引入第一条网络策略时就用它预览施行结果，然后再切到 default-deny 模式。
 

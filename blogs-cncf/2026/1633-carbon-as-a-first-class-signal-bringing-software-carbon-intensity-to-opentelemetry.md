@@ -67,8 +67,7 @@ SCI = (E × I + M) / R
 - M（Embodied emissions，隐含排放）：软件所用硬件相关的排放，按被测量的活动分摊。
 - R（Functional unit，功能单位）：所完成工作的单位，例如一次请求、一笔交易或一个用户。
 
-{{< figure src="/images/posts/cncf/1633-carbon-as-a-first-class-signal-bringing-software-carbon-intensity-to-opentelemetry/01-sci-formula.svg"
-    caption="SCI 把四个输入压成一个比值：E 和 I 相乘得到运营排放，加上按活动分摊的隐含排放 M，再除以功能单位 R。分母一旦换成别的单位（请求 / 交易 / 用户），同一个系统的碳强度就会是不同的数，所以 R 必须在约定里显式声明。" >}}
+![SCI 把四个输入压成一个比值：E 和 I 相乘得到运营排放，加上按活动分摊的隐含排放 M，再除以功能单位 R。分母一旦换成别的单位（请求 / 交易 / 用户），同一个系统的碳强度就会是不同的数，所以 R 必须在约定里显式声明。](/images/posts/cncf/1633-carbon-as-a-first-class-signal-bringing-software-carbon-intensity-to-opentelemetry/01-sci-formula.svg)
 
 功能单位尤其重要，因为它让我们能够相对于「有用工作」来评估碳效率。
 

@@ -34,8 +34,7 @@ Kubernetes 的非优雅节点关机（Non-Graceful Node Shutdown）特性在 Kub
 
 下图对比两条关机路径的差异：
 
-{{< figure src="/images/posts/kubernetes/526-kubernetes-1-28-non-graceful-node-shutdown-ga/01-graceful-vs-nongraceful.svg"
-    caption="分水岭只有一条：kubelet 是否在关机前收到并处理了事件。没收到时，Pod 会卡在 Terminating、卷仍绑在原节点。" >}}
+![分水岭只有一条：kubelet 是否在关机前收到并处理了事件。没收到时，Pod 会卡在 Terminating、卷仍绑在原节点。](/images/posts/kubernetes/526-kubernetes-1-28-non-graceful-node-shutdown-ga/01-graceful-vs-nongraceful.svg)
 
 在非优雅节点关机的情况下，你可以手动给 Node 加上 `out-of-service` taint：
 
@@ -47,8 +46,7 @@ kubectl taint nodes <node-name> node.kubernetes.io/out-of-service=nodeshutdown:N
 
 下图是这条恢复链路的四个步骤：
 
-{{< figure src="/images/posts/kubernetes/526-kubernetes-1-28-non-graceful-node-shutdown-ga/02-out-of-service-flow.svg"
-    caption="从人工核实节点状态到 StatefulSet 在新节点重建同名 Pod：taint 触发强删，强删解除卷绑定，绑定释放后供给与挂载才能继续。" >}}
+![从人工核实节点状态到 StatefulSet 在新节点重建同名 Pod：taint 触发强删，强删解除卷绑定，绑定释放后供给与挂载才能继续。](/images/posts/kubernetes/526-kubernetes-1-28-non-graceful-node-shutdown-ga/02-out-of-service-flow.svg)
 
 **注意：** 在施加 out-of-service taint 之前，你必须确认节点已经处于关机或断电状态（而不是正在重启的过程中）。
 
@@ -70,7 +68,7 @@ Attach Detach Controller 中的指标 `attachdetach_controller_forced_detaches` 
 
 ## 我该如何了解更多？
 
-关于该特性的更多文档见[这里](/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
+关于该特性的更多文档见[这里](https://kubernetes.io/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
 
 ## 如何参与？
 

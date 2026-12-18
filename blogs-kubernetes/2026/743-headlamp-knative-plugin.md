@@ -39,7 +39,7 @@ KService 是 Knative 的顶层资源：它管理 Route、Configuration、Revisio
 
 插件为 KService 提供完整的详情视图，并带一个 **Edit Mode** 开关，用来在线修改流量切分、autoscaling annotation 等。常见动作——查看 YAML、打开日志、触发重新部署、重启后端 Pod——都放在页头，并按你当前的 RBAC 权限决定是否出现。
 
-{{< figure src="/images/posts/kubernetes/743-headlamp-knative-plugin/01-kservice-model.svg" caption="KService 与它管辖的三类子资源：Route 承担对外入口并把流量分给 Revision，Configuration 记录期望模板且每次变更生成新的 Revision，Revision 是不可变快照、也是流量切分的实际单位。" >}}
+![KService 与它管辖的三类子资源：Route 承担对外入口并把流量分给 Revision，Configuration 记录期望模板且每次变更生成新的 Revision，Revision 是不可变快照、也是流量切分的实际单位。](/images/posts/kubernetes/743-headlamp-knative-plugin/01-kservice-model.svg)
 
 ## 流量切分：跨 Revision 路由，支撑灰度和测试
 

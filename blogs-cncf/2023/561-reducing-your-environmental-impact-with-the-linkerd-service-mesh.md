@@ -61,8 +61,7 @@ Linkerd 通过换一种端点选择方式来进一步提升这些效率。Kubern
 
 下图对比两种均衡粒度：
 
-{{< figure src="/images/posts/cncf/561-reducing-your-environmental-impact-with-the-linkerd-service-mesh/01-connection-vs-request.svg"
-    caption="同一条 HTTP/2 连接上承载 50 个请求：Kubernetes 按连接整体转发，全部压在一个 Pod 上；Linkerd 拆到请求级，按低延迟原则分摊到 10 个 Pod。" >}}
+![同一条 HTTP/2 连接上承载 50 个请求：Kubernetes 按连接整体转发，全部压在一个 Pod 上；Linkerd 拆到请求级，按低延迟原则分摊到 10 个 Pod。](/images/posts/cncf/561-reducing-your-environmental-impact-with-the-linkerd-service-mesh/01-connection-vs-request.svg)
 
 ### 尽量减少用不上的资源
 

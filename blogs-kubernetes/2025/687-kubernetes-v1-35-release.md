@@ -28,7 +28,7 @@
 
 这个版本里还有一些[弃用与移除](#v135-中的晋级弃用与移除)，请务必读到那一节。
 
-{{< figure src="/images/posts/kubernetes/687-kubernetes-v1-35-release/01-enhancements.svg" caption="v1.35 的 60 项增强按成熟度分三档：17 项 Stable 对所有人默认可用，19 项 Beta 默认开启但仍可关闭，22 项 Alpha 需显式开启特性门控。" >}}
+![v1.35 的 60 项增强按成熟度分三档：17 项 Stable 对所有人默认可用，19 项 Beta 默认开启但仍可关闭，22 项 Alpha 需显式开启特性门控。](/images/posts/kubernetes/687-kubernetes-v1-35-release/01-enhancements.svg)
 
 ## 发布主题与徽标
 
@@ -98,11 +98,11 @@ Kubernetes v1.33 以 Alpha 形式为 Pod 增加了 `.metadata.generation` 字段
 
 ### 拓扑管理器可配置的 NUMA 节点上限
 
-[拓扑管理器](/docs/concepts/policy/node-resource-managers/)过去硬编码了最多支持 8 个 NUMA 节点，以避免亲和性计算时的状态爆炸。（这里有个重要细节：*NUMA node* 和 Kubernetes API 里的 Node 不是一回事。）这个 NUMA 节点数上限，让 Kubernetes 无法充分利用现代高端服务器——这类服务器的 CPU 架构越来越多地带有超过 8 个 NUMA 节点。
+[拓扑管理器](https://kubernetes.io/docs/concepts/policy/node-resource-managers/)过去硬编码了最多支持 8 个 NUMA 节点，以避免亲和性计算时的状态爆炸。（这里有个重要细节：*NUMA node* 和 Kubernetes API 里的 Node 不是一回事。）这个 NUMA 节点数上限，让 Kubernetes 无法充分利用现代高端服务器——这类服务器的 CPU 架构越来越多地带有超过 8 个 NUMA 节点。
 
 Kubernetes v1.31 为拓扑管理器策略配置引入了新的 **Beta** 选项 `max-allowable-numa-nodes`。在 Kubernetes v1.35 中该选项转为 Stable。开启它的集群管理员可以使用超过 8 个 NUMA 节点的服务器。
 
-配置项虽然稳定了，但 Kubernetes 社区清楚大型 NUMA 主机上的性能表现不佳，并有一个[提案增强](https://kep.k8s.io/5726)（KEP-5726）旨在改进它。想了解更多，请阅读[在节点上控制拓扑管理策略](/docs/tasks/administer-cluster/topology-manager/)。
+配置项虽然稳定了，但 Kubernetes 社区清楚大型 NUMA 主机上的性能表现不佳，并有一个[提案增强](https://kep.k8s.io/5726)（KEP-5726）旨在改进它。想了解更多，请阅读[在节点上控制拓扑管理策略](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/)。
 
 这项工作属于 [KEP #4622](https://kep.k8s.io/4622)，由 SIG Node 主导。
 
@@ -116,7 +116,7 @@ Kubernetes v1.31 为拓扑管理器策略配置引入了新的 **Beta** 选项 `
 
 `kubelet` 现在可以把标准拓扑标签（例如 `topology.kubernetes.io/zone` 和 `topology.kubernetes.io/region`）以环境变量或 projected volume 文件的形式注入 Pod。主要收益是让工作负载以更安全、更高效的方式感知拓扑。应用可以原生地适配自己的可用区或区域，无需依赖 API server，既通过最小权限原则强化了安全，也简化了集群配置。
 
-**注意：** Kubernetes 现在会向每个 Pod 注入可用的拓扑标签，以便它们作为 [downward API](/docs/concepts/workloads/pods/downward-api/) 的输入。升级到 v1.35 后，大多数集群管理员会看到每个 Pod 上多出若干标签；这是设计的一部分，属于预期行为。
+**注意：** Kubernetes 现在会向每个 Pod 注入可用的拓扑标签，以便它们作为 [downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) 的输入。升级到 v1.35 后，大多数集群管理员会看到每个 Pod 上多出若干标签；这是设计的一部分，属于预期行为。
 
 这项工作属于 [KEP #4742](https://kep.k8s.io/4742)，由 SIG Node 主导。
 
@@ -156,7 +156,7 @@ Kubernetes v1.24 为 StatefulSet 的 `rollingUpdate` 配置新增了一个 **Alp
 
 ### `kuberc` 中可配置的凭据插件策略
 
-可选的 [`kuberc` 文件](/docs/reference/kubectl/kuberc/)是一种把服务端配置和集群凭据与用户偏好分离的方式，同时不会用意外输出打断已在运行的 CI 流水线。
+可选的 [`kuberc` 文件](https://kubernetes.io/docs/reference/kubectl/kuberc/)是一种把服务端配置和集群凭据与用户偏好分离的方式，同时不会用意外输出打断已在运行的 CI 流水线。
 
 作为 v1.35 发布的一部分，`kuberc` 获得了新能力：用户可以配置凭据插件策略。这项改动引入两个字段——`credentialPluginPolicy` 用于允许或拒绝所有插件，`credentialPluginAllowlist` 用于指定允许的插件列表。
 
@@ -320,21 +320,21 @@ Kubernetes v1.35 引入对处于挂起状态的 Job 更新资源 requests 和 li
 
 #### 可分区设备（Partitionable Devices）
 
-属于同一可分区设备的多个设备，现在可以定义在不同的 ResourceSlice 中。更多内容请阅读[官方文档](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)。
+属于同一可分区设备的多个设备，现在可以定义在不同的 ResourceSlice 中。更多内容请阅读[官方文档](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)。
 
 #### 可消费容量（Consumable Capacity）、设备绑定条件
 
-若干 bug 被修复，并且/或者补充了更多测试。你可以在官方文档中了解[可消费容量](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity)和[绑定条件](/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions)。
+若干 bug 被修复，并且/或者补充了更多测试。你可以在官方文档中了解[可消费容量](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity)和[绑定条件](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions)。
 
 ### 可比较的 resourceVersion 语义
 
-Kubernetes v1.35 改变了客户端解释 [resource version](/docs/reference/using-api/api-concepts/#resource-versions) 的方式。
+Kubernetes v1.35 改变了客户端解释 [resource version](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-versions) 的方式。
 
 在 v1.35 之前，客户端唯一被支持的比较方式是检查字符串相等：两个 resource version 相等，就说明它们是同一个。客户端也可以把 resource version 提供给 API server，让控制面做内部比较，例如从某个特定 resource version 起流式推送所有事件。
 
 在 v1.35 中，所有 in-tree 的 resource version 都满足一个更严格的新定义：其值是十进制数的一种特殊形式。并且，由于它们可以比较，客户端可以自己做操作来比较两个不同的 resource version。举例来说，这意味着崩溃后重连的客户端能分辨出自己错过了更新，而不是「有过更新但没有丢失变更」。
 
-这种语义变化支撑了其他重要用例，例如[存储版本迁移](/docs/tasks/manage-kubernetes-objects/storage-version-migration/)、*informer*（一种客户端辅助概念）的性能改进，以及控制器可靠性。这些场景都需要知道一个 resource version 是否比另一个更新。
+这种语义变化支撑了其他重要用例，例如[存储版本迁移](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/storage-version-migration/)、*informer*（一种客户端辅助概念）的性能改进，以及控制器可靠性。这些场景都需要知道一个 resource version 是否比另一个更新。
 
 这项工作属于 [KEP #5504](https://kep.k8s.io/5504)，由 SIG API Machinery 主导。
 
@@ -365,7 +365,7 @@ Kubernetes v1.35 改变了客户端解释 [resource version](/docs/reference/usi
 
 ### 弃用、移除与社区更新
 
-随着 Kubernetes 的发展与成熟，特性可能被弃用、移除，或被更好的方案替代，以改善项目整体健康。关于这一过程的更多细节，请参阅 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。Kubernetes v1.35 包含若干弃用。
+随着 Kubernetes 的发展与成熟，特性可能被弃用、移除，或被更好的方案替代，以改善项目整体健康。关于这一过程的更多细节，请参阅 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。Kubernetes v1.35 包含若干弃用。
 
 #### Ingress NGINX 退役
 
@@ -375,7 +375,7 @@ Kubernetes v1.35 改变了客户端解释 [resource version](/docs/reference/usi
 
 因此，Kubernetes 项目宣布 Ingress NGINX 只获得尽力而为的维护，直到 **2026 年 3 月**。此后它将被归档，不再有更新。推荐的迁移路径是 [Gateway API](https://gateway-api.sigs.k8s.io/)，它为流量管理提供了更现代、更安全、更可扩展的标准。
 
-更多内容见[官方博客文章](/blog/2025/11/11/ingress-nginx-retirement/)。
+更多内容见[官方博客文章](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 
 #### 移除对 cgroup v1 的支持
 
@@ -383,15 +383,15 @@ Kubernetes v1.35 改变了客户端解释 [resource version](/docs/reference/usi
 
 由于 cgroup v2 现在是现代标准，Kubernetes 准备在 v1.35 移除对遗留 cgroup v1 的支持。这对集群管理员是重要提示：如果你的节点还跑在不支持 cgroup v2 的旧 Linux 发行版上，`kubelet` 将无法启动。为避免宕机，你需要把这些节点迁移到已启用 cgroup v2 的系统。
 
-想了解更多，请阅读 [关于 cgroup v2](/docs/concepts/architecture/cgroups/)；你也可以通过 [KEP-5573：移除 cgroup v1 支持](https://kep.k8s.io/5573)跟踪切换工作。
+想了解更多，请阅读 [关于 cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/)；你也可以通过 [KEP-5573：移除 cgroup v1 支持](https://kep.k8s.io/5573)跟踪切换工作。
 
 > 💡 **译注**：这条的严重性在于它是**硬失败**而不是降级——`kubelet` 起不来，节点直接从集群里掉出去。升级前请先确认节点发行版：RHEL/CentOS 8 及更早、Ubuntu 20.04 之前的版本默认只挂 cgroup v1，需要在启动参数里显式开启 `cgroup_no_v1=all` 或升级系统。这类「先升级 OS 再升级 Kubernetes」的顺序，比版本号本身更值得排进变更窗口。
 
 #### kube-proxy 的 ipvs 模式弃用
 
-多年前，Kubernetes 在 `kube-proxy` 中引入了 [`ipvs`](/docs/reference/networking/virtual-ips/#proxy-mode-ipvs) 模式，以提供比标准 [`iptables`](/docs/reference/networking/virtual-ips/#proxy-mode-iptables) 更快的负载均衡。虽然它带来了性能提升，但让它与不断演进的网络需求保持同步，造成了过多的技术债与复杂度。
+多年前，Kubernetes 在 `kube-proxy` 中引入了 [`ipvs`](https://kubernetes.io/docs/reference/networking/virtual-ips/#proxy-mode-ipvs) 模式，以提供比标准 [`iptables`](https://kubernetes.io/docs/reference/networking/virtual-ips/#proxy-mode-iptables) 更快的负载均衡。虽然它带来了性能提升，但让它与不断演进的网络需求保持同步，造成了过多的技术债与复杂度。
 
-由于这一维护负担，Kubernetes v1.35 弃用 `ipvs` 模式。该模式在本版本中仍然可用，但 `kube-proxy` 在配置为使用它时会在启动时发出警告。目标是精简代码库并聚焦现代标准。对 Linux 节点，你应开始转向 [`nftables`](/docs/reference/networking/virtual-ips/#proxy-mode-nftables)，它现在是推荐的替代方案。
+由于这一维护负担，Kubernetes v1.35 弃用 `ipvs` 模式。该模式在本版本中仍然可用，但 `kube-proxy` 在配置为使用它时会在启动时发出警告。目标是精简代码库并聚焦现代标准。对 Linux 节点，你应开始转向 [`nftables`](https://kubernetes.io/docs/reference/networking/virtual-ips/#proxy-mode-nftables)，它现在是推荐的替代方案。
 
 更多内容见 [KEP-5495：弃用 kube-proxy 的 ipvs 模式](https://kep.k8s.io/5495)。
 
@@ -401,7 +401,7 @@ Kubernetes v1.35 仍然支持 containerd 1.7 及其他 LTS 版本，但这是最
 
 这是一个重要提醒：在升级到下一个 Kubernetes 版本之前，你必须切换到 containerd 2.0 或更新版本。为帮助识别需要处理的节点，你可以监控集群内的 `kubelet_cri_losing_support` 指标。
 
-更多内容见[官方博客文章](/blog/2025/09/12/kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/#announcement-kubernetes-is-deprecating-containerd-v1-y-support)或 [KEP-4033：从 CRI 发现 cgroup 驱动](https://kep.k8s.io/4033)。
+更多内容见[官方博客文章](https://kubernetes.io/blog/2025/09/12/kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/#announcement-kubernetes-is-deprecating-containerd-v1-y-support)或 [KEP-4033：从 CRI 发现 cgroup 驱动](https://kep.k8s.io/4033)。
 
 #### `kubelet` 重启期间的 Pod 稳定性改进
 
@@ -417,9 +417,9 @@ Kubernetes v1.35 仍然支持 containerd 1.7 及其他 LTS 版本，但这是最
 
 ## 可用性
 
-Kubernetes v1.35 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.35.0) 或 [Kubernetes 下载页面](/releases/download/)下载。
+Kubernetes v1.35 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.35.0) 或 [Kubernetes 下载页面](https://kubernetes.io/releases/download/)下载。
 
-要开始使用 Kubernetes，请看这些[交互式教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地跑集群。你也可以用 [kubeadm](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.35。
+要开始使用 Kubernetes，请看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地跑集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.35。
 
 ## 发布团队
 

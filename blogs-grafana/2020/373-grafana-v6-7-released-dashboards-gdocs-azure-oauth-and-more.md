@@ -46,19 +46,19 @@
 
 查询历史是一项新功能，让你查看并操作之前在 Explore 中运行过的查询。你可以把查询加回 Explore 的查询编辑器、写注释、创建并分享 URL 链接、给自己常用的查询加星标等等。加星标的查询会显示在 Starred 标签页，这样经常跑的查询不必每次从头敲。
 
-在 [Explore](/docs/grafana/latest/features/explore/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text) 中进一步了解查询历史。
+在 [Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text) 中进一步了解查询历史。
 
 > 💡 **译注**：「存在浏览器本地」是个容易被忽略的边界。查询历史落在浏览器的 localStorage 里，因此换一台机器、换一个浏览器、或者清掉站点数据，历史就没了；团队里也没法互相看到对方跑过什么。Grafana 后来把它做成了可选的服务端存储（query history 的 `enabled` 配置），正是为了解决「排障时想抄同事的查询」这个真实需求。所以在 6.7 上不要把它当审计或知识共享手段。
 
 ### Azure OAuth
 
-Grafana v6.7 带来了针对 Microsoft Azure Active Directory 的新 OAuth 集成。你现在可以在 Azure Portal 中把用户和组分配到 Grafana 角色。启用与配置方法见 [Azure AD OAuth2 authentication](/docs/grafana/latest/auth/azuread/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+Grafana v6.7 带来了针对 Microsoft Azure Active Directory 的新 OAuth 集成。你现在可以在 Azure Portal 中把用户和组分配到 Grafana 角色。启用与配置方法见 [Azure AD OAuth2 authentication](https://grafana.com/docs/grafana/latest/auth/azuread/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ### 强制最小 dashboard 刷新间隔
 
 允许过低的 dashboard 刷新间隔，会给数据源和 Grafana 带来严重负载。Grafana v6.7 允许你限制 dashboard 的刷新间隔，使其无法被设为低于给定值。这为管理员提供了一种在全局层面控制 dashboard 刷新行为的手段。
 
-更多信息及启用方法，请参考 [Configuration](/docs/grafana/latest/installation/configuration/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text#min-refresh-interval) 中的 `min_refresh_interval`。
+更多信息及启用方法，请参考 [Configuration](https://grafana.com/docs/grafana/latest/installation/configuration/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text#min-refresh-interval) 中的 `min_refresh_interval`。
 
 ### Stackdriver 项目选择器
 
@@ -72,7 +72,7 @@ Grafana 中的 Stackdriver 数据源只针对一个 service account 配置，而
 
 ### White labeling 自定义应用标题
 
-本版本新增一个 white-labeling 选项，用于自定义应用标题。配置方法见 [White labeling](/docs/grafana/latest/enterprise/white-labeling/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+本版本新增一个 white-labeling 选项，用于自定义应用标题。配置方法见 [White labeling](https://grafana.com/docs/grafana/latest/enterprise/white-labeling/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ```ini
 [white_labeling]
@@ -82,7 +82,7 @@ app_title = Your Company
 
 ### 报表的超时与并发配置
 
-本版本为报表（reporting）功能的渲染请求增加了更多配置。你可以在配置中设置单个 panel 渲染请求的超时时间，以及调用渲染服务的最大并发数。做法见 [Reporting](/docs/grafana/latest/enterprise/reporting/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+本版本为报表（reporting）功能的渲染请求增加了更多配置。你可以在配置中设置单个 panel 渲染请求的超时时间，以及调用渲染服务的最大并发数。做法见 [Reporting](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ```ini
 [reporting]
@@ -94,17 +94,17 @@ concurrent_render_limit = 10
 
 ### 把 dashboard 导出为 PDF
 
-该功能允许你把 dashboard 导出为 PDF 文档。所有 dashboard panel 都会被渲染成图片并加入 PDF 文档。详见 [Export dashboard as PDF](/docs/grafana/latest/enterprise/export-pdf/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+该功能允许你把 dashboard 导出为 PDF 文档。所有 dashboard panel 都会被渲染成图片并加入 PDF 文档。详见 [Export dashboard as PDF](https://grafana.com/docs/grafana/latest/enterprise/export-pdf/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ### 报表横向模式
 
 现在你的报表可以使用竖向或横向模式。竖版每页渲染三个 panel，横版每页两个 panel。
 
-由于这一变更，[Reporting](/docs/grafana/latest/enterprise/reporting/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text) 的文档已同步更新。
+由于这一变更，[Reporting](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text) 的文档已同步更新。
 
 ### Azure OAuth 的 Team Sync 支持
 
-在使用 Microsoft Azure AD 配置 OAuth 时，你现在可以把 Azure 组与 Grafana 中的 Team 同步。详见 [Team sync](/docs/grafana/latest/enterprise/team-sync/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+在使用 Microsoft Azure AD 配置 OAuth 时，你现在可以把 Azure 组与 Grafana 中的 Team 同步。详见 [Team sync](https://grafana.com/docs/grafana/latest/enterprise/team-sync/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ## Changelog
 
@@ -112,9 +112,9 @@ concurrent_render_limit = 10
 
 ## 升级 Grafana
 
-下载链接见[下载页面](/grafana/download?utm_source=blog&utm_campaign=v67&pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+下载链接见[下载页面](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v67&pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
-升级 Grafana 安装的更多信息见 [Upgrading](/docs/grafana/latest/installation/upgrading/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
+升级 Grafana 安装的更多信息见 [Upgrading](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-v6-7-released-dashboards-gdocs-azure-oauth-and-more&plcmt=in-text)。
 
 ## 致谢
 

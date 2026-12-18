@@ -23,7 +23,7 @@
 
 ## Polystat
 
-[grafana-polystat-panel 插件](/plugins/grafana-polystat-panel?pg=grafana-plugin-tutorial-polystat-panel-part-1&plcmt=in-text)的诞生，是为了提供一种把多条指标卷起来、并实现灵活下钻到其他仪表盘的方式。
+[grafana-polystat-panel 插件](https://grafana.com/plugins/grafana-polystat-panel?pg=grafana-plugin-tutorial-polystat-panel-part-1&plcmt=in-text)的诞生，是为了提供一种把多条指标卷起来、并实现灵活下钻到其他仪表盘的方式。
 
 本示例聚焦于为 [Cassandra](http://cassandra.apache.org/) 创建一个面板，用的是我们 [Kubernetes](https://kubernetes.io) 集群上 [Prometheus](https://prometheus.io) 采集到的真实数据。我们会聚焦 cAdvisor 提供的 CPU / 内存 / 磁盘这几项基础指标，但一个插桩良好的服务会有很多反映整体健康状况的指标，比如每秒请求数、错误率等等。
 
@@ -133,7 +133,7 @@ composite 生效后，polystat 会变成只显示一个多边形，它代表三�
 
 下图把这套「从单指标判定到整体状态」的层次关系画出来：
 
-{{< figure src="/images/posts/grafana/164-grafana-plugin-tutorial-polystat-panel-part-1/01-layers.svg" caption="Polystat 的状态是自下而上合成的：每条 timeseries 先按阈值得到一个状态，composite 再把同组指标收成一个多边形并取最差状态上色，clickthrough 决定点击后去哪一层。">}}
+![Polystat 的状态是自下而上合成的：每条 timeseries 先按阈值得到一个状态，composite 再把同组指标收成一个多边形并取最差状态上色，clickthrough 决定点击后去哪一层。](/images/posts/grafana/164-grafana-plugin-tutorial-polystat-panel-part-1/01-layers.svg)
 
 ### 点击跳转（Clickthroughs）
 

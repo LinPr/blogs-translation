@@ -51,8 +51,7 @@ OpenChoreo 把平台拆成多个平面。每个平面都是自己的集群，有
 - 一个或多个**工作流面（workflow plane）**执行 CI 与 GitOps 工作流。
 - 一个**体验面（experience plane）**提供开发者门户、CLI，以及 API/MCP 界面。
 
-{{< figure src="/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/01-planes.svg"
-    caption="图 1：多平面拓扑，箭头方向表示谁发起连接。数据面、可观测面、工作流面各自出站建立 mTLS 连接到控制面网关，控制面从不反向拨入任何下游平面，受监管集群的 API server 因此不必暴露在公网。" >}}
+![图 1：多平面拓扑，箭头方向表示谁发起连接。数据面、可观测面、工作流面各自出站建立 mTLS 连接到控制面网关，控制面从不反向拨入任何下游平面，受监管集群的 API server 因此不必暴露在公网。](/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/01-planes.svg)
 
 对主权而言，最关键的细节是连接模型，这也是图 1 中箭头方向如此的原因。数据面、可观测面与工作流面各自向控制面的网关打开一条**出站的、双向认证的（mTLS）**连接。控制面从不会反向拨入它们。
 
@@ -66,8 +65,7 @@ OpenChoreo 把平台拆成多个平面。每个平面都是自己的集群，有
 
 **问题 1：你能说清辖区吗？** 在「一个辖区、一个数据面」模型下，答案可以直接体现在架构里，并在审计中据理力争。图 2 展示了两个辖区时的样子。可观测性设计让这个答案保持干净。每个数据面把数据上报给本区域的可观测面，门户直接查询该平面，而不是把遥测绕回控制面。OpenChoreo 的文档正是为受区域数据隐私法规约束的多区域部署指出了这个模式。租户的运行时状态住在它所在区域的数据面里，日志也从不离开该区域。
 
-{{< figure src="/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/02-jurisdictions.svg"
-    caption="图 2：实践中的区域边界。工作负载与遥测都留在虚线之内，只有出站 mTLS 链路跨越它们；每个辖区各有一份数据面与一份可观测面，控制面不保存租户运行时状态。" >}}
+![图 2：实践中的区域边界。工作负载与遥测都留在虚线之内，只有出站 mTLS 链路跨越它们；每个辖区各有一份数据面与一份可观测面，控制面不保存租户运行时状态。](/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/02-jurisdictions.svg)
 
 **问题 2：你能在没有供应商的情况下运维吗？** 每个数据面都是完整的、合规的 Kubernetes 集群，而不是一个不透明的托管端点，并且在与控制面断开连接时也能正常运行。底层技术栈是开源的，大体上围绕 CNCF 与云原生项目构建，包括 Argo Workflows、Cloud Native Buildpacks、OpenSearch、Prometheus、OpenTelemetry、Flux、cert-manager 与 Cilium。设计是模块化的，因此团队可以换掉某个组件，或者把已有的可观测性栈接到同一套查询接口后面。关键路径上没有任何单一托管服务。
 
@@ -93,8 +91,7 @@ OpenChoreo 把平台拆成多个平面。每个平面都是自己的集群，有
 
 图 3 展示了组合后的拓扑：每个辖区一个物理宿主机集群，其中的虚拟集群作为按租户划分的数据面，一个控制面通过同一条出站 mTLS 链路编排它们全部。原则上，注册流程不会因为数据面恰好是虚拟的就发生变化；如果你试了并撞上了边角问题，那就是一个等着被提交的贡献。
 
-{{< figure src="/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/03-composed.svg"
-    caption="图 3：两层组合在一起。虚拟集群在辖区内部画出租户边界，平台层决定什么可以跨越任何边界并记录原因；同一宿主上的租户仍共享节点与内核，需要硬件隔离时得单独给它一个物理数据面。" >}}
+![图 3：两层组合在一起。虚拟集群在辖区内部画出租户边界，平台层决定什么可以跨越任何边界并记录原因；同一宿主上的租户仍共享节点与内核，需要硬件隔离时得单独给它一个物理数据面。](/images/posts/cncf/1577-cloud-native-platform-sovereignty-through-multi-plane-architecture/03-composed.svg)
 
 把这张图读作一份分工。基础设施层回答「谁和谁被隔离开」；平台层回答「什么允许去哪里，以及我们能否证明」。哪一层都无法回答对方的问题。只有虚拟集群，意味着落位、遥测路由与晋升都仍然是靠祈祷执行的人工政策；只有平台（把租户作为命名空间跑在共享集群上），意味着每个租户距离邻居都只差一次 admission webhook 配错。两者合起来，才能以「随辖区数量而非常随租户数量」增长的成本覆盖全部四个主权问题。
 

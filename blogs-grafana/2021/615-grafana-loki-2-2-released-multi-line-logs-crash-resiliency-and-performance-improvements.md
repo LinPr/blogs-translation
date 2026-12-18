@@ -28,7 +28,7 @@
 
 这个版本带来了大量新特性，但特别值得庆祝的是：**Loki 被要求最多的那个功能终于加上了！**
 
-严格来说这是 [Promtail](/docs/loki/latest/clients/promtail/) 侧的功能，但没错，现在可以把单行合并成多行了。感谢 [Karsten](https://github.com/jeschkies) 让它成为现实。
+严格来说这是 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/) 侧的功能，但没错，现在可以把单行合并成多行了。感谢 [Karsten](https://github.com/jeschkies) 让它成为现实。
 
 > 💡 **译注**：为什么多行日志拖了这么久，而且实现落在 Promtail 而不是 Loki 服务端？因为 Loki 的存储与索引模型是「按标签索引日志流，正文整体压缩存放」，服务端看到的永远是已经切好的一条条 entry，它没有、也不该有「这两行属于同一个异常堆栈」的语义。而「哪些行属于同一条日志」只能由采集端判断——它知道这是 Java 堆栈的续行、还是 Python traceback 的续行。这也解释了为什么 Promtail 的 `multiline` 配置本质上是给每条 entry 一个时间戳与读取位置的判定规则：一旦判断错了，服务端没有任何补救余地，切坏的行会永久留在 chunk 里。
 
@@ -46,13 +46,13 @@ Owen 的工作非常出色，把 write ahead log 带进了 Loki 的 ingester！�
 
 围绕 JSON 解析、label hints 以及其它查询路径的优化，让我们的查询**省下了大约 30 个 CPU 核**！不是每个人都会看到这么大的提升，但我很确定每个人都会看到一些。
 
-[Cyril Tovena](/author/cyril/) 还把他那套神乎其技的 pprof 功夫用在了 Loki 的写入路径上，找出了许多改进点，例如把 **distributor 的内存消耗降低了 8 倍**。
+[Cyril Tovena](https://grafana.com/author/cyril/) 还把他那套神乎其技的 pprof 功夫用在了 Loki 的写入路径上，找出了许多改进点，例如把 **distributor 的内存消耗降低了 8 倍**。
 
-{{< figure src="/images/posts/grafana/615-grafana-loki-2-2-released-multi-line-logs-crash-resiliency-and-performance-improvements/01-write-path-wal.svg" caption="WAL 在写入路径上的位置：promtail 推送到 distributor，分发到 ingester 后先落 WAL、再进内存 chunk，最后刷成 chunk 写进对象存储。崩溃重启时 ingester 从 WAL 重放，未刷盘的日志因此不会丢。" >}}
+![WAL 在写入路径上的位置：promtail 推送到 distributor，分发到 ingester 后先落 WAL、再进内存 chunk，最后刷成 chunk 写进对象存储。崩溃重启时 ingester 从 WAL 重放，未刷盘的日志因此不会丢。](/images/posts/grafana/615-grafana-loki-2-2-released-multi-line-logs-crash-resiliency-and-performance-improvements/01-write-path-wal.svg)
 
 ## 还有更多
 
-2.1 到 2.2 之间合入了 200 多个 PR，它们都被仔细分类整理在 [Changelog](https://github.com/grafana/loki/blob/v2.2.0/CHANGELOG.md#220-20210310) 里。我建议每个人都去看一眼，更重要的是，永远先读一遍 [Upgrade guide](/docs/loki/latest/upgrading/)，确保升级过程顺利。
+2.1 到 2.2 之间合入了 200 多个 PR，它们都被仔细分类整理在 [Changelog](https://github.com/grafana/loki/blob/v2.2.0/CHANGELOG.md#220-20210310) 里。我建议每个人都去看一眼，更重要的是，永远先读一遍 [Upgrade guide](https://grafana.com/docs/loki/latest/upgrading/)，确保升级过程顺利。
 
 不过我个人总喜欢列几个最喜欢的改动，前几个来自 Loki 团队最新的成员 [Danny Kopping](https://github.com/dannykopping) 和 [Kaviraj Kanagaraj](https://github.com/kavirajk)！
 
@@ -64,7 +64,7 @@ Kavi 着手解决了 Docker driver 用户最大的痛点之一：[2898](https://
 
 希望 2.2 里这些显著的性能提升与新特性对得起这段等待。我们对 2021 年接下来的东西无比期待！
 
-*上手 Loki 最简单的方式是 Grafana Cloud，我们[最近新增了包含 50GB 日志的免费套餐，并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/)。如果你还没在用 Grafana Cloud，[今天就免费注册](/auth/sign-up/create-user)，看看哪个套餐适合你的场景。*
+*上手 Loki 最简单的方式是 Grafana Cloud，我们[最近新增了包含 50GB 日志的免费套餐，并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/)。如果你还没在用 Grafana Cloud，[今天就免费注册](https://grafana.com/auth/sign-up/create-user)，看看哪个套餐适合你的场景。*
 
 ---
 

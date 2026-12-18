@@ -32,8 +32,7 @@
 
 下图是一次推理 Pod 冷启动的数据路径，以及每个阶段引入的机制：
 
-{{< figure src="/images/posts/cncf/1489-how-netease-games-achieved-30-second-llm-cold-starts-on-kubernetes/01-cold-start-path.svg"
-    caption="LLM 推理冷启动的数据路径：调度本身很快，耗时几乎全部花在把模型权重搬到节点上；Fluid 的预取把这段搬运提前到 Pod 启动之前，分布式缓存则吸收多 Pod 同时启动的读取风暴。" >}}
+![LLM 推理冷启动的数据路径：调度本身很快，耗时几乎全部花在把模型权重搬到节点上；Fluid 的预取把这段搬运提前到 Pod 启动之前，分布式缓存则吸收多 Pod 同时启动的读取风暴。](/images/posts/cncf/1489-how-netease-games-achieved-30-second-llm-cold-starts-on-kubernetes/01-cold-start-path.svg)
 
 ## Day 2 问题：冷启动、共享模型与碎片化的 GPU 容量
 
@@ -74,8 +73,7 @@ Fluid 还让我们更容易做到几种常见模式：
 
 下图对比了两种模型供给形态——直接部署 Alluxio 与用 Fluid 做数据集编排：
 
-{{< figure src="/images/posts/cncf/1489-how-netease-games-achieved-30-second-llm-cold-starts-on-kubernetes/02-why-fluid.svg"
-    caption="两种形态的差别不在缓存本身，而在操作单元：左边每个团队各自管理一套 Alluxio 栈并重复缓存同一基础模型，右边用 Dataset 引用同一份已预热的缓存，运行时（Alluxio / JindoCache / JuiceFS）可替换。" >}}
+![两种形态的差别不在缓存本身，而在操作单元：左边每个团队各自管理一套 Alluxio 栈并重复缓存同一基础模型，右边用 Dataset 引用同一份已预热的缓存，运行时（Alluxio / JindoCache / JuiceFS）可替换。](/images/posts/cncf/1489-how-netease-games-achieved-30-second-llm-cold-starts-on-kubernetes/02-why-fluid.svg)
 
 ## 生产环境里发生了什么变化
 

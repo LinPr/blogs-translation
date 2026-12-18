@@ -48,7 +48,7 @@ Kubernetes 一直在稳步演进，以减少对存放在 API 中的长期凭据�
 
 下图对比了两种旧做法与新做法的凭据可见范围：
 
-{{< figure src="/images/posts/kubernetes/639-kubernetes-v1-33-wi-for-image-pulls/01-before-after.svg" caption="左边两种旧做法都把凭据的作用域放得比工作负载更大；右边把凭据绑定到 Pod 的身份上，作用域收窄到单个工作负载，且可自动轮换。" >}}
+![左边两种旧做法都把凭据的作用域放得比工作负载更大；右边把凭据绑定到 Pod 的身份上，作用域收窄到单个工作负载，且可自动轮换。](/images/posts/kubernetes/639-kubernetes-v1-33-wi-for-image-pulls/01-before-after.svg)
 
 ## 解决方案：为 kubelet 凭据提供者集成 ServiceAccount token
 
@@ -76,7 +76,7 @@ Kubernetes 一直在稳步演进，以减少对存放在 API 中的长期凭据�
 - **该 ServiceAccount token 被包含在 `CredentialProviderRequest` 中**，凭据提供者据此完成认证，并用它向仓库（例如 AWS ECR、GCP Artifact Registry、Azure ACR）换取**临时的镜像拉取凭据**。
 - kubelet 随后用这些凭据代表该 Pod 拉取镜像。
 
-{{< figure src="/images/posts/kubernetes/639-kubernetes-v1-33-wi-for-image-pulls/02-token-exchange.svg" caption="一次镜像拉取的四方交互：kubelet 把 Pod 的 ServiceAccount token 塞进 CredentialProviderRequest，插件拿 token 向仓库换取短期凭据，最后 kubelet 用该凭据拉镜像。" >}}
+![一次镜像拉取的四方交互：kubelet 把 Pod 的 ServiceAccount token 塞进 CredentialProviderRequest，插件拿 token 向仓库换取短期凭据，最后 kubelet 用该凭据拉镜像。](/images/posts/kubernetes/639-kubernetes-v1-33-wi-for-image-pulls/02-token-exchange.svg)
 
 > 💡 **译注**：注意分工——kubelet 只负责「签发 token 和最终拉镜像」，真正的协议细节（怎么把 token 换成 ECR/ACR 凭据）留在外部插件里。这样 Kubernetes 核心不必内置各家云厂商的认证方言，插件也能自行演进；代价是这份能力能否落地，取决于你是否有一个支持 `tokenAttributes` 的提供者。
 
@@ -101,7 +101,7 @@ Kubernetes 一直在稳步演进，以减少对存放在 API 中的长期凭据�
 - 给凭据提供者更多**灵活性**，由其决定返回给 kubelet 的仓库凭据如何缓存。
 - 让该特性与 [Ensure Secret Pulled Images](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2535-ensure-secret-pulled-images) 协同工作，确保在用 ServiceAccount token 做认证时，使用某镜像的 Pod 确实有权访问该镜像。
 
-你可以在 Kubernetes 文档的 [service account token for image pulls](/docs/tasks/administer-cluster/kubelet-credential-provider/#service-account-token-for-image-pulls) 页面了解更多细节。
+你可以在 Kubernetes 文档的 [service account token for image pulls](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider/#service-account-token-for-image-pulls) 页面了解更多细节。
 
 也可以关注 [KEP-4412](https://kep.k8s.io/4412)，跟踪该特性在后续 Kubernetes 版本中的进展。
 

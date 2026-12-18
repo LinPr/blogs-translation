@@ -31,7 +31,7 @@
 
 在 Grafana Labs，我是一名开发者布道师（developer advocate），工作中很大一部分就是向我们的最终用户学习和教授可观测性的支柱。在个人生活中，我也热爱大战略游戏：《全面战争：战锤 III》、《文明》系列、《太阳帝国的原罪》（这个更偏混合类型）。你说得出名字的，我都在玩。
 
-最近，我一直在把这两件事融合起来，创造能教工程师可观测性基础的战略游戏。去年我（与同为开发者布道师的 Tom Glenn 一起）做了 [Quest World](/blog/2024/11/20/metrics-logs-traces-and-mayhem-introducing-an-observability-adventure-game-powered-by-grafana-alloy-and-otel/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text)——一个用 [OpenTelemetry](https://opentelemetry.io/)、[Grafana Alloy](/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) 与 Grafana LGTM（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）的互动游戏。
+最近，我一直在把这两件事融合起来，创造能教工程师可观测性基础的战略游戏。去年我（与同为开发者布道师的 Tom Glenn 一起）做了 [Quest World](https://grafana.com/blog/2024/11/20/metrics-logs-traces-and-mayhem-introducing-an-observability-adventure-game-powered-by-grafana-alloy-and-otel/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text)——一个用 [OpenTelemetry](https://opentelemetry.io/)、[Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) 与 Grafana LGTM（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）的互动游戏。
 
 而现在，我把同样的方式用到追踪上。
 
@@ -59,7 +59,7 @@
 
 要在本地玩这个游戏，你只需要 Docker。搭建说明在[这里](https://github.com/grafana/alloy-scenarios/blob/main/game-of-tracing/README.md#running-the-demo)。或者，如果你不想在本地部署，可以用 [Killercoda](https://killercoda.com/grafana-labs/course/workshops/game-of-traces) 在线运行。
 
-**无论你是在本地玩还是通过 Killercoda 玩，都要确保导入随附的 V2 Dashboard。** 它在一个界面里展示所有遥测信号，同时也演示了 [Grafana 12](/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text) 引入的一些新[动态 dashboard 特性](/blog/2025/05/07/dynamic-dashboards-grafana-12/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text)。
+**无论你是在本地玩还是通过 Killercoda 玩，都要确保导入随附的 V2 Dashboard。** 它在一个界面里展示所有遥测信号，同时也演示了 [Grafana 12](https://grafana.com/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text) 引入的一些新[动态 dashboard 特性](https://grafana.com/blog/2025/05/07/dynamic-dashboards-grafana-12/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text)。
 
 ![v2 dashboard 截图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x1239%2F089175af40%2Fgame-of-traces-v2-dashboard.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
@@ -94,11 +94,11 @@
 
 你回来了！你要么是南北王国大战的胜者，要么是败者。我们来看看如何用战斗来理解追踪是怎么运作的。
 
-你常做的一个动作是把军队移去占领村庄。在幕后，这个动作被表示为一条 trace。我们在 Player Decisions 表里找一条这样的动作。选中那个 trace ID，它会带你到 [Grafana traces 视图 panel](/docs/grafana/latest/panels-visualizations/visualizations/traces/?pg=blog&plcmt=body-txt)。
+你常做的一个动作是把军队移去占领村庄。在幕后，这个动作被表示为一条 trace。我们在 Player Decisions 表里找一条这样的动作。选中那个 trace ID，它会带你到 [Grafana traces 视图 panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/traces/?pg=blog&plcmt=body-txt)。
 
 ![traces panel 截图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x893%2F97ec5804d5%2Fgame-of-traces-view-panel.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-这条 trace 让我们理解发起这次移动时，底下的服务是按什么流程被调用的。trace 由一组 [span](/blog/2024/08/15/all-about-span-events-what-they-are-and-how-to-query-them/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text) 构成。
+这条 trace 让我们理解发起这次移动时，底下的服务是按什么流程被调用的。trace 由一组 [span](https://grafana.com/blog/2024/08/15/all-about-span-events-what-they-are-and-how-to-query-them/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text) 构成。
 
 我们从最顶端开始，也就是所谓的**父 span（parent span）**。父 span 来自我们的 `war_map` service，它向 `northern-capital` 发请求，指令其向 `village-2` 发起移动。我们可以看到 `northern-capital` 调用了 `village-2` 的 `receive_army` 端点来完成这次移动。span 的颜色表示它属于哪个 service。如你所见，**上下文（context）** 在填充 trace 内的 span 时非常重要。如果当前 span 没有前一个 span 的上下文，事件链就断了，我们就失去了跨服务跟踪 API 调用与函数调用的能力。
 
@@ -108,7 +108,7 @@
 
 span 属性是键值对，为某个特定 span 提供进一步上下文。span 属性是可选的，但在判断特定变量或 API 调用的状态时极其有用。在我们的场景中，它让我们能跟踪发生的那场战斗。可以看到北方首都派出了一支 4 人的军队，击败了 `village-2` 的 3 人军队。这是一次成功的进攻，留下 1 支军队驻守被占领的村庄。
 
-一条 trace 还能让你生成节点图（node graph）来理解服务流转，也能汇总[速率、错误与持续时间（RED）指标](/docs/grafana/latest/explore/simplified-exploration/traces/investigate/choose-red-metric/?pg=blog&plcmt=body-txt)。
+一条 trace 还能让你生成节点图（node graph）来理解服务流转，也能汇总[速率、错误与持续时间（RED）指标](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/traces/investigate/choose-red-metric/?pg=blog&plcmt=body-txt)。
 
 ![节点图截图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1882x462%2F266b9efef7%2Fgames-of-traces-node-graph.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
@@ -122,9 +122,9 @@ OpenTelemetry 最大的优势之一，是遥测信号之间的关联（在我们
 
 ![trace 到 logs 关联的截图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x991%2Fe7b2a0945c%2Fgame-of-traces-to-logs.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-在 LGTM stack 中，我们提供了[在 Tempo 中存储的 trace 与 Loki 中存储的日志之间做关联](/docs/grafana-cloud/send-data/traces/use-traces-with-grafana/?pg=blog&plcmt=body-txt#link-traces-and-logs)的能力。以我们的战斗 span 为例（从没想过我会在一句话里这么说），我们可以为该 span 选择日志。这会自动用 span ID 或 trace ID（或两者，取决于你的数据源配置）去查询 Loki，从而给出战斗 span 发生那一刻 `village-2` 的日志。我们能看到那场战斗的历史日志记录。
+在 LGTM stack 中，我们提供了[在 Tempo 中存储的 trace 与 Loki 中存储的日志之间做关联](https://grafana.com/docs/grafana-cloud/send-data/traces/use-traces-with-grafana/?pg=blog&plcmt=body-txt#link-traces-and-logs)的能力。以我们的战斗 span 为例（从没想过我会在一句话里这么说），我们可以为该 span 选择日志。这会自动用 span ID 或 trace ID（或两者，取决于你的数据源配置）去查询 Loki，从而给出战斗 span 发生那一刻 `village-2` 的日志。我们能看到那场战斗的历史日志记录。
 
-最后，我们看看 [trace 到指标](/docs/grafana-cloud/send-data/traces/use-traces-with-grafana/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text#link-traces-and-metrics)。这在 OpenTelemetry 与 Prometheus 里是通过 **exemplar** 实现的。一个 [exemplar](/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt) 是某个时间区间内某次测量所对应的、具体的代表性 trace。metrics 擅长给你系统的聚合视图，traces 擅长给你单次请求的细粒度视图；exemplar 就是把两者连起来的手段。
+最后，我们看看 [trace 到指标](https://grafana.com/docs/grafana-cloud/send-data/traces/use-traces-with-grafana/?pg=learn-opentelemetry-tracing-through-a-grand-strategy-game-introducing-game-of-traces&plcmt=in-text#link-traces-and-metrics)。这在 OpenTelemetry 与 Prometheus 里是通过 **exemplar** 实现的。一个 [exemplar](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt) 是某个时间区间内某次测量所对应的、具体的代表性 trace。metrics 擅长给你系统的聚合视图，traces 擅长给你单次请求的细粒度视图；exemplar 就是把两者连起来的手段。
 
 ![exemplar 截图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x735%2F7a8f2dcd19%2Fgames-of-traces-exemplar.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 

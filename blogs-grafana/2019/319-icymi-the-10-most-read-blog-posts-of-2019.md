@@ -20,45 +20,45 @@
 
 ---
 
-随着 2019 年走向尾声，我们回顾这一年阅读量最高的 10 篇博客。（我们没有把同样热门的 [release 发布公告](/categories/release/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text) 算进这份列表。）如果你第一次错过了它们，这里是再去看一遍的机会。
+随着 2019 年走向尾声，我们回顾这一年阅读量最高的 10 篇博客。（我们没有把同样热门的 [release 发布公告](https://grafana.com/categories/release/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text) 算进这份列表。）如果你第一次错过了它们，这里是再去看一遍的机会。
 
-### 1. [How a Production Outage Was Caused Using Kubernetes Pod Priorities](/blog/2019/07/24/how-a-production-outage-was-caused-using-kubernetes-pod-priorities/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 1. [How a Production Outage Was Caused Using Kubernetes Pod Priorities](https://grafana.com/blog/2019/07/24/how-a-production-outage-was-caused-using-kubernetes-pod-priorities/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
-在这篇里，Tom Wilkie 解释了 Grafana Labs 托管的 [Prometheus](/oss/prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text) 服务发生的一次故障：发生了什么、团队如何响应，以及在做什么来确保它不再发生。
+在这篇里，Tom Wilkie 解释了 Grafana Labs 托管的 [Prometheus](https://grafana.com/oss/prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text) 服务发生的一次故障：发生了什么、团队如何响应，以及在做什么来确保它不再发生。
 
-### 2. [Sneak Preview of New Visualizations Coming to Grafana](/blog/2019/04/11/sneak-preview-of-new-visualizations-coming-to-grafana/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 2. [Sneak Preview of New Visualizations Coming to Grafana](https://grafana.com/blog/2019/04/11/sneak-preview-of-new-visualizations-coming-to-grafana/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 Grafana 的创造者 Torkel Ödegaard 谈了他对 v6.2 引入的新可视化的想法——以及一些有趣的灵感来源。
 
-### 3. [A Look Inside GitLab's Public Dashboards](/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 3. [A Look Inside GitLab's Public Dashboards](https://grafana.com/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 有的公司很透明——然后是 GitLab。这篇 GrafanaCon 演讲的回顾讲了这家公司监控什么、又是如何可视化的。
 
-### 4. [How to Set Up This Next-Level Personal Home Dashboard in Your Kitchen](/blog/2019/10/29/how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 4. [How to Set Up This Next-Level Personal Home Dashboard in Your Kitchen](https://grafana.com/blog/2019/10/29/how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 客座博主 Cameron McCloskey 完整分享了他为自家做的那个超棒 Grafana dashboard 的搭建步骤。
 
-### 5. [Worth a Look: Public Grafana Dashboards](/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 5. [Worth a Look: Public Grafana Dashboards](https://grafana.com/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 Wikimedia、CERN 和 Cloud Native Computing Foundation 只是把 Grafana dashboard 公开出来的组织中的几个。更多内容看这里。
 
-### 6. [Grafana Tutorial: How to Create Kiosks to Display Dashboards on a TV](/blog/2019/05/02/grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 6. [Grafana Tutorial: How to Create Kiosks to Display Dashboards on a TV](https://grafana.com/blog/2019/05/02/grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 这是一份把 Grafana dashboard 和 playlist 显示在大电视上的分步指南——非常适合假期做的小项目。
 
-### 7. [How We Designed Loki to Work Easily Both as Microservices and as Monoliths](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 7. [How We Designed Loki to Work Easily Both as Microservices and as Monoliths](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 Loki 团队讨论了项目如何兼顾两种形态的最好一面，使得无论你想在裸机上跑单进程、还是想以微服务形态跑到超大规模，使用都简单得多。
 
-### 8. [A Closer Look at Grafana's User Interface for Loki](/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 8. [A Closer Look at Grafana's User Interface for Loki](https://grafana.com/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 David Kaltschmidt 拆解了设计 Loki 时的 UX 目标。"它在后端被设计得很精简，"他写道，"此外，我们试着把这一点和在 Grafana 里干净直观地读日志的方式配对起来。"
 
-### 9. [How Not to Fail at Visualization](/blog/2019/06/10/how-not-to-fail-at-visualization/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 9. [How Not to Fail at Visualization](https://grafana.com/blog/2019/06/10/how-not-to-fail-at-visualization/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 在 GrafanaCon L.A. 上，Icinga 的 CPO Blerim Sheqa 做了一场关于可视化最佳实践的演讲。
 
-### 10. [What $24 Million Means for Our Open Source Community](/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
+### 10. [What $24 Million Means for Our Open Source Community](https://grafana.com/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=icymi-the-10-most-read-blog-posts-of-2019&plcmt=in-text)
 
 在 Grafana Labs 宣布完成 Series A 融资后，CEO Raj Dutt 谈到了公司对进一步投入开源项目的承诺，以及推进「构建一个开放、可组合的可观测性平台」这一愿景。"我们在忠于本源的同时，重新想象什么是可能的，"他写道。
 

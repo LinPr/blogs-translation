@@ -22,7 +22,7 @@
 
 > *说明：当前版本的 OpenTelemetry Java instrumentation agent 会自动采集 Spring Boot 的 Micrometer 指标，不再需要手动桥接 OpenTelemetry 与 Micrometer。*
 
-在此前的一篇博客中，Adam Quan 对[如何为 Spring Boot 应用搭建可观测性](/blog/2022/04/26/set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/?pg=how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent&plcmt=in-text)做了很好的入门介绍。在指标方面，Adam 使用了 [Prometheus Java Client 库](https://github.com/prometheus/client_java)，并演示了如何用 [exemplar](/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt)把指标和 traces 关联起来。
+在此前的一篇博客中，Adam Quan 对[如何为 Spring Boot 应用搭建可观测性](https://grafana.com/blog/2022/04/26/set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/?pg=how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent&plcmt=in-text)做了很好的入门介绍。在指标方面，Adam 使用了 [Prometheus Java Client 库](https://github.com/prometheus/client_java)，并演示了如何用 [exemplar](https://grafana.com/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt)把指标和 traces 关联起来。
 
 不过，Prometheus Java Client 库并不是从 [Spring Boot](https://spring.io/projects/spring-boot) 应用中拿到指标的唯一方式。另一种选择是使用 [OpenTelemetry Java instrumentation agent](https://github.com/open-telemetry/opentelemetry-java-instrumentation)，把 Spring 的指标直接以 OpenTelemetry 格式暴露出来。
 
@@ -112,7 +112,7 @@ greetings_total{name="Grafana",} 2.0
 greetings_total{name="Prometheus",} 1.0
 ```
 
-注意，把用户输入当作 label 值通常是个坏主意，这很容易导致[基数爆炸](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent&plcmt=in-text)（也就是每个名字都创建一条新指标）。不过在我们的示例里这样很方便，因为它给了我们一个试验不同 label 值的简单途径。
+注意，把用户输入当作 label 值通常是个坏主意，这很容易导致[基数爆炸](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent&plcmt=in-text)（也就是每个名字都创建一条新指标）。不过在我们的示例里这样很方便，因为它给了我们一个试验不同 label 值的简单途径。
 
 ## 把 OpenTelemetry Collector 放到中间
 
@@ -122,8 +122,7 @@ greetings_total{name="Prometheus",} 1.0
 
 下图是这个阶段的链路形态，注意此时应用侧仍然是 Prometheus 抓取：
 
-{{< figure src="/images/posts/grafana/917-how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent/01-pipeline-stages.svg"
-    caption="三个阶段的演进：应用直接暴露 Prometheus 端点；Collector 用 prometheus receiver 抓取后再用 prometheus exporter 暴露；最后应用改由 agent 通过 OTLP 推送，Collector 只负责转换出口格式。" >}}
+![三个阶段的演进：应用直接暴露 Prometheus 端点；Collector 用 prometheus receiver 抓取后再用 prometheus exporter 暴露；最后应用改由 agent 通过 OTLP 推送，Collector 只负责转换出口格式。](/images/posts/grafana/917-how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent/01-pipeline-stages.svg)
 
 到这里为止，除了多出一个 OpenTelemetry Collector 基础设施组件之外，功能上没有任何新增。Collector 在 8889 端口暴露的指标，应当与应用在 8080 端口暴露的指标完全一致。
 
@@ -218,8 +217,7 @@ java -javaagent:./opentelemetry-javaagent.jar -jar ./target/rest-service-complet
 
 下图是这处错位：registry 有两个入口，agent 走的是全局的，Spring 只认自己注入的那个。
 
-{{< figure src="/images/posts/grafana/917-how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent/02-registry-bridge.svg"
-    caption="修复前 agent 把 OpenTelemetryMeterRegistry 注册到 Metrics.globalRegistry，Spring 的注入实例里没有它，Micrometer 指标因此到不了 OTLP；修复后把它摘出来作为 Spring bean 暴露，Spring 就会在装配 registry 时把它包含进去。" >}}
+![修复前 agent 把 OpenTelemetryMeterRegistry 注册到 Metrics.globalRegistry，Spring 的注入实例里没有它，Micrometer 指标因此到不了 OTLP；修复后把它摘出来作为 Spring bean 暴露，Spring 就会在装配 registry 时把它包含进去。](/images/posts/grafana/917-how-to-capture-spring-boot-metrics-with-the-opentelemetry-java-instrumentation-agent/02-registry-bridge.svg)
 
 要修正这一点，我们需要把 OpenTelemetry 的 `OpenTelemetryMeterRegistry` 作为 Spring bean 暴露出来，这样 Spring 在建立依赖注入时就能正确地注册它。在 Spring Boot 应用里加入下面这段代码即可：
 
@@ -257,7 +255,7 @@ public class RestServiceApplication {
 
 最后，我们点出了需要加到 Java 应用里的那几行代码，用来把 Spring Boot 的 Micrometer 指标桥接到 OpenTelemetry Java instrumentation agent 提供的 `OpenTelemetryMeterRegistry`。
 
-*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

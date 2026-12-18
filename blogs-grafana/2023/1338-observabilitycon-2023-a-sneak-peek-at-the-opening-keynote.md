@@ -15,17 +15,17 @@
 
 ## 导读
 
-本月，[ObservabilityCON 2023](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 将展示开源可观测性领域最新最棒的趋势。而大部分精彩内容会在开场就登场，从开幕主题演讲开始。（全文分 1 个小节展开。）
+本月，[ObservabilityCON 2023](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 将展示开源可观测性领域最新最棒的趋势。而大部分精彩内容会在开场就登场，从开幕主题演讲开始。（全文分 1 个小节展开。）
 
 ---
 
 因此，为确保所有人都能参与，我们将于 11 月 14 日 13:30 GMT 直播主题演讲。
 
-[报名参加主题演讲直播！](/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)
+[报名参加主题演讲直播！](https://grafana.com/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)
 
 ObservabilityCON 2023 开幕主题演讲由 Grafana Labs CEO/联合创始人 Raj Dutt、CTO Tom Wilkie 以及我们工程团队的成员主讲，将探讨开放可组合的 LGTM（Loki-Grafana-Tempo-Mimir）技术栈的最新更新，并介绍与我们「大帐篷（big-tent）」理念相关的一些激动人心的进展。
 
-想了解更多？这里 Tom 提前透露了开场发言的一些内容。（剧透预警：可观测性成本管理的最佳实践与工具 —— 包括 [Adaptive Metrics](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text)，[Grafana Cloud](/products/cloud/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text) 中的指标管理与基数优化特性 —— 将是显著主题，与日志和追踪并列。）
+想了解更多？这里 Tom 提前透露了开场发言的一些内容。（剧透预警：可观测性成本管理的最佳实践与工具 —— 包括 [Adaptive Metrics](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text)，[Grafana Cloud](https://grafana.com/products/cloud/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text) 中的指标管理与基数优化特性 —— 将是显著主题，与日志和追踪并列。）
 
 ## 点播观看 ObservabilityCON 2023 议程
 
@@ -33,12 +33,12 @@ ObservabilityCON 2023 开幕主题演讲由 Grafana Labs CEO/联合创始人 Raj
 
 - 为什么要、以及如何统一应用与基础设施可观测性
 - 大规模构建可观测性的最佳实践
-- 如何用 [Grafana SLO](/docs/grafana-cloud/alerting-and-irm/slo/?pg=blog&plcmt=body-txt) 与 [Grafana IRM](/docs/grafana-cloud/alerting-and-irm/?pg=blog&plcmt=body-txt) 为业务关键的性能问题排优先级
+- 如何用 [Grafana SLO](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/?pg=blog&plcmt=body-txt) 与 [Grafana IRM](https://grafana.com/docs/grafana-cloud/alerting-and-irm/?pg=blog&plcmt=body-txt) 为业务关键的性能问题排优先级
 - 如何用 Grafana Cloud 管理不断上升的指标与日志成本
 - 如何用负载测试、合成监控与真实用户监控实践以用户为中心的可观测性
-- [AI 与机器学习](/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text)正在如何重塑开源可观测性领域
+- [AI 与机器学习](https://grafana.com/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=observabilitycon-2023-a-sneak-peek-at-the-opening-keynote&plcmt=in-text)正在如何重塑开源可观测性领域
 
-想了解更多，请看 [ObservabilityCON 2023 议程](/about/events/observabilitycon/2023/agenda/?pg=blog&plcmt=body-txt)。
+想了解更多，请看 [ObservabilityCON 2023 议程](https://grafana.com/about/events/observabilitycon/2023/agenda/?pg=blog&plcmt=body-txt)。
 
 > #### 我们想听听你的声音！
 >
@@ -75,7 +75,7 @@ ObservabilityCON 2023 开幕主题演讲由 Grafana Labs CEO/联合创始人 Raj
 
 > 💡 **译注**：LGTM 是 Loki（日志）、Grafana（可视化）、Tempo（trace）、Mimir（指标）四个项目的首字母缩写，也是 Grafana Labs 主推的「开放可组合」后端组合。与之相对的常见组合是 OTel + Prometheus + Jaeger 的单点拼装方案；LGTM 强调的是各信号后端可独立部署、也能统一关联查询。
 
-*如果你想以更多方式与 Grafana Labs 建立联系，请访问我们的[活动页面](/about/events/?pg=blog&plcmt=body-txt)，查看即将举行的线下与线上活动。*
+*如果你想以更多方式与 Grafana Labs 建立联系，请访问我们的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)，查看即将举行的线下与线上活动。*
 
 ---
 

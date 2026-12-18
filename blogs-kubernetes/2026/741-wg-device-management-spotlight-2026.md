@@ -24,7 +24,7 @@ GPU、TPU、FPGA 这类硬件塞不进 Kubernetes 传统「CPU 份额 + 内存�
 
 AI、边缘和电信工作负载在 Kubernetes 上的流行，给硬件管理带来了新需求。我们现在需要的不只是 CPU 时间和内存分配，还需要更细的硬件规格描述。这包括 GPU、TPU、网络接口和其他硬件——有时是在 Pod 启动之后才分配，偶尔还要通过分时共享。
 
-高效管理这些专用硬件，正是 **[设备管理工作组](https://www.kubernetes.dev/community/community-groups/wg/device-management/)**（Device Management Working Group）的使命。它的旗舰项目 **[Dynamic Resource Allocation（DRA）](/docs/concepts/resource-management/dynamic-resource-allocation/)** 最近升为 GA，标志着项目在规模化处理硬件密集型负载的方式上发生了根本转变。
+高效管理这些专用硬件，正是 **[设备管理工作组](https://www.kubernetes.dev/community/community-groups/wg/device-management/)**（Device Management Working Group）的使命。它的旗舰项目 **[Dynamic Resource Allocation（DRA）](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)** 最近升为 GA，标志着项目在规模化处理硬件密集型负载的方式上发生了根本转变。
 
 在这次聚焦中，我们与工作组主席 **[Kevin Klues](https://github.com/klueska)**、**[Patrick Ohly](https://github.com/pohly)** 和 **[John Belamaric](https://github.com/johnbelamaric)** 坐下来聊了聊旧设备模型的局限、调度面临的 *NP-hard* 挑战，以及他们如何为 Kubernetes 构建一个更可编程、更感知硬件的未来。
 
@@ -34,7 +34,7 @@ AI、边缘和电信工作负载在 Kubernetes 上的流行，给硬件管理带
 
 **Kevin Klues：**我叫 Kevin Klues，是 NVIDIA 的 Distinguished Engineer。自这个工作组在 KubeCon EU 2024 成立以来，我一直是联合主席。我也从 DRA（工作组的首要交付物）在 2019 / 2020 年起步时就参与其中。我从 2019 年起还是 kubelet 的 maintainer，专注它的 device manager、CPU manager 和 topology manager 这几个子组件。正是我们在用这些组件支撑依赖外部加速器（比如 GPU）的负载时遇到的问题，促使我们一开始就去做 DRA。
 
-**Patrick Ohly：**我是 Intel 的 Principal Engineer。在 Kubernetes 里，我是 [SIG Testing](https://www.kubernetes.dev/community/community-groups/sigs/testing/) 和 [SIG Instrumentation](https://www.kubernetes.dev/community/community-groups/sigs/instrumentation/) 的 Tech Lead，也是设备管理 WG 的联合主席。我曾是结构化日志 WG 的联合主席，也是 Steering Committee 成员。我早期对 Kubernetes 的一些贡献包括[临时 CSI 卷](/docs/concepts/storage/ephemeral-volumes/)和存储容量追踪，所以我在 API 设计、实现和调度上有些经验。我们知道为加速器引入一套重大的新 API 会很难。有点不知天高地厚地，我在 2020 年接下了这个挑战，写了最初的 DRA KEP（现在叫「classic DRA」）并实现了其中大部分，然后推倒重来，为今天的「structured parameters DRA」写了第二份 KEP。最初说服 maintainer 相信这项工作是必要的是件很吃力的事。直到 2023 年前后，对 DRA 的兴趣才起来，进而促成了这个工作组的成立。
+**Patrick Ohly：**我是 Intel 的 Principal Engineer。在 Kubernetes 里，我是 [SIG Testing](https://www.kubernetes.dev/community/community-groups/sigs/testing/) 和 [SIG Instrumentation](https://www.kubernetes.dev/community/community-groups/sigs/instrumentation/) 的 Tech Lead，也是设备管理 WG 的联合主席。我曾是结构化日志 WG 的联合主席，也是 Steering Committee 成员。我早期对 Kubernetes 的一些贡献包括[临时 CSI 卷](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/)和存储容量追踪，所以我在 API 设计、实现和调度上有些经验。我们知道为加速器引入一套重大的新 API 会很难。有点不知天高地厚地，我在 2020 年接下了这个挑战，写了最初的 DRA KEP（现在叫「classic DRA」）并实现了其中大部分，然后推倒重来，为今天的「structured parameters DRA」写了第二份 KEP。最初说服 maintainer 相信这项工作是必要的是件很吃力的事。直到 2023 年前后，对 DRA 的兴趣才起来，进而促成了这个工作组的成立。
 
 **John Belamaric：**我是 Google 的 Senior Staff SWE，也是设备管理 WG 的第三位联合主席，同样从它成立起就参与。我从 2019 年起还是 [SIG Architecture](https://www.kubernetes.dev/community/community-groups/sigs/architecture/) 的联合主席。正如 Patrick 提到的，2023 年底对 DRA 的兴趣真正起来了。最初的实现让自动扩缩变得非常困难，所以社区对把它推进到 beta 有些顾虑。我参与进来是试着帮忙解决这些顾虑，接下来的几个月里，我们三个加上 Tim Hockin 一起努力，围绕新设计建立共识。为了促成这种协作，我们在 2024 年巴黎 KubeCon 讨论之后成立了这个工作组。
 
@@ -44,8 +44,7 @@ AI、边缘和电信工作负载在 Kubernetes 上的流行，给硬件管理带
 
 下图示意这四个阶段的顺序与各自的归属方：
 
-{{< figure src="/images/posts/kubernetes/741-wg-device-management-spotlight-2026/01-dra-stages.svg"
-    caption="DRA 的四个阶段：厂商用 ResourceSlice 建模、用户用 ResourceClaim 提需求、调度器做匹配、节点侧完成设备握手。" >}}
+![DRA 的四个阶段：厂商用 ResourceSlice 建模、用户用 ResourceClaim 提需求、调度器做匹配、节点侧完成设备握手。](/images/posts/kubernetes/741-wg-device-management-spotlight-2026/01-dra-stages.svg)
 
 - **Modeling（建模）**：厂商用 **ResourceSlice API** 声明其硬件的细粒度能力与容量。
 - **Requesting（请求）**：用户通过 **`ResourceClaim` API** 定义自己具体的硬件需求——比如 GPU 显存或互联要求。
@@ -60,10 +59,9 @@ AI、边缘和电信工作负载在 Kubernetes 上的流行，给硬件管理带
 
 下图对比两种设备模型的表达能力：
 
-{{< figure src="/images/posts/kubernetes/741-wg-device-management-spotlight-2026/02-plugin-vs-dra.svg"
-    caption="旧 Device Plugin API 只能把设备当不透明的整数请求；DRA 让设备可被结构化描述，从而表达显存、互联拓扑、分区与共享语义。" >}}
+![旧 Device Plugin API 只能把设备当不透明的整数请求；DRA 让设备可被结构化描述，从而表达显存、互联拓扑、分区与共享语义。](/images/posts/kubernetes/741-wg-device-management-spotlight-2026/02-plugin-vs-dra.svg)
 
-工作组的主要交付物是 Dynamic Resource Allocation（DRA），一套用灵活的声明式 API 取代僵化 device plugin 模型的新框架。有了 DRA，工作负载可以描述自己的硬件需求（例如 GPU 类型、显存容量、互联拓扑、期望的分区方式），驱动则可以公布细粒度的设备属性供调度器使用。DRA 在 Kubernetes 1.34 [升为](/blog/2025/09/01/kubernetes-v1-34-dra-updates/) GA，围绕它的生态（驱动、工具、新的 API 扩展）正在快速成长。
+工作组的主要交付物是 Dynamic Resource Allocation（DRA），一套用灵活的声明式 API 取代僵化 device plugin 模型的新框架。有了 DRA，工作负载可以描述自己的硬件需求（例如 GPU 类型、显存容量、互联拓扑、期望的分区方式），驱动则可以公布细粒度的设备属性供调度器使用。DRA 在 Kubernetes 1.34 [升为](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/) GA，围绕它的生态（驱动、工具、新的 API 扩展）正在快速成长。
 
 **PO：**正如 Kevin 所说，工作组是围绕已有的 DRA 开发工作成立的。最初的工作只有少数几个人积极参与，或许也只有在这种配置下才能做成。但由于它触及 Kubernetes 的许多不同领域，我们还需要一个地方来讨论这些，并把更广泛的 Kubernetes maintainer、设备厂商，以及在较小程度上还有终端用户，都拉进来。工作组提供了这个地方，它有定期的线上会议（一个时段面向美洲/EMEA，一个面向 EMEA/亚洲），以及 KubeCon 上的会议。
 

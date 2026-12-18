@@ -53,8 +53,7 @@ Airflow 用户一直在寻找让部署与 ETL 流水线更易管理的方式。�
 
 Kubernetes Operator 使用 [Kubernetes Python Client](https://github.com/kubernetes-client/Python) 生成请求，由 API Server 处理（1）。随后 Kubernetes 用你定义的 spec 启动 Pod（2）。镜像会加载所有必需的环境变量、secret 与依赖，执行单条命令。任务启动之后，operator 只需要监控健康状态、跟踪日志（3）。用户可以选择把日志收集到 scheduler 本地，或送到当前 Kubernetes 集群里的任意分布式日志服务。
 
-{{< figure src="/images/posts/kubernetes/220-airflow-on-kubernetes-part-1-a-different-kind-of-operator/01-operator-flow.svg"
-    caption="KubernetesPodOperator 的控制回路：Airflow 侧只发一次创建请求，之后退化为状态轮询与日志拉取，实际执行完全发生在 Pod 内。" >}}
+![KubernetesPodOperator 的控制回路：Airflow 侧只发一次创建请求，之后退化为状态轮询与日志拉取，实际执行完全发生在 Pod 内。](/images/posts/kubernetes/220-airflow-on-kubernetes-part-1-a-different-kind-of-operator/01-operator-flow.svg)
 
 ## 使用 Kubernetes Operator
 

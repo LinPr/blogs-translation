@@ -23,17 +23,17 @@
 
 *编者按：本文是关于 Kubernetes 1.6 新特性的[深度文章系列](https://kubernetes.io/blog/2017/03/five-days-of-kubernetes-1-6)的一部分。*
 
-Kubernetes 调度器的默认行为在大多数场景下都工作得很好——例如，它保证 Pod 只会被放到资源充足的节点上，它会把来自同一集合（[ReplicaSet](/docs/user-guide/replicasets/)、[StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 等）的 Pod 尽量分散到不同节点上，它会尽量平衡各节点的资源利用率，等等。
+Kubernetes 调度器的默认行为在大多数场景下都工作得很好——例如，它保证 Pod 只会被放到资源充足的节点上，它会把来自同一集合（[ReplicaSet](https://kubernetes.io/docs/user-guide/replicasets/)、[StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 等）的 Pod 尽量分散到不同节点上，它会尽量平衡各节点的资源利用率，等等。
 
 但有时你就是想控制 Pod 如何被调度。例如，你可能想确保某些 Pod 只调度到带特殊硬件的节点上；或者想把通信频繁的服务放在一起；或者想把一组节点专门留给某批用户。归根结底，你对自己应用该如何调度与部署的了解，远远超过 Kubernetes 能了解的程度。因此 **[Kubernetes 1.6](https://kubernetes.io/blog/2017/03/kubernetes-1-6-multi-user-multi-workloads-at-scale) 提供了四项高级调度特性：node affinity/anti-affinity、taints and tolerations、pod affinity/anti-affinity，以及 custom schedulers**。这些特性在 Kubernetes 1.6 中都已进入 *beta*。
 
 四类能力的定位差异如下图——前三个都在默认调度器内部生效，只是约束的维度不同；第四个则把调度权整体交出去：
 
-{{< figure src="/images/posts/kubernetes/146-advanced-scheduling-in-kubernetes/01-four-features.svg" caption="Kubernetes 1.6 的四类高级调度能力：节点亲和性从 Pod 侧挑节点，污点从节点侧排斥 Pod，Pod 亲和性约束 Pod 之间的相对位置，自定义调度器则直接旁路默认调度器。" >}}
+![Kubernetes 1.6 的四类高级调度能力：节点亲和性从 Pod 侧挑节点，污点从节点侧排斥 Pod，Pod 亲和性约束 Pod 之间的相对位置，自定义调度器则直接旁路默认调度器。](/images/posts/kubernetes/146-advanced-scheduling-in-kubernetes/01-four-features.svg)
 
 **Node Affinity/Anti-Affinity**
 
-[Node Affinity/Anti-Affinity](/docs/user-guide/node-selection/#node-affinity-beta-feature) 是给「调度器选择哪些节点」设定规则的一种方式。这个特性是 [nodeSelector](/docs/user-guide/node-selection/#nodeselector) 的泛化，后者从 Kubernetes 1.0 起就已存在。规则用大家熟悉的概念来定义——节点上的自定义标签，以及 Pod 中指定的选择器——并且可以是 required 或 preferred，取决于你希望调度器多严格地执行它们。
+[Node Affinity/Anti-Affinity](https://kubernetes.io/docs/user-guide/node-selection/#node-affinity-beta-feature) 是给「调度器选择哪些节点」设定规则的一种方式。这个特性是 [nodeSelector](https://kubernetes.io/docs/user-guide/node-selection/#nodeselector) 的泛化，后者从 Kubernetes 1.0 起就已存在。规则用大家熟悉的概念来定义——节点上的自定义标签，以及 Pod 中指定的选择器——并且可以是 required 或 preferred，取决于你希望调度器多严格地执行它们。
 
 required 规则必须被满足，Pod 才能调度到某个特定节点上。如果没有节点满足条件（再加上其他所有常规条件，例如节点上有足够的空闲资源满足 Pod 的资源请求），那么该 Pod 就不会被调度。required 规则在 `nodeAffinity` 的 `requiredDuringSchedulingIgnoredDuringExecution` 字段中指定。
 
@@ -84,7 +84,7 @@ preferred 规则的意思是：如果有节点满足规则，它们会被优先�
 
 **Taints and Tolerations**
 
-与之相关的一个特性是「[taints and tolerations](/docs/user-guide/node-selection/#taints-and-toleations-beta-feature)」，它允许你给节点打上标记（taint），使得除非某个 Pod 显式「容忍（tolerate）」这个污点，否则不会有 Pod 调度到该节点上。与 node affinity/anti-affinity 从 Pod 侧标记不同，从节点侧标记特别适用于「集群里大多数 Pod 都应该避开这个节点」的场景。例如，你可能希望把 master 节点标记为只允许 Kubernetes 系统组件调度；或者把一组节点专门留给某批用户；或者让普通 Pod 远离带特殊硬件的节点，从而给需要这些硬件的 Pod 留出空间。
+与之相关的一个特性是「[taints and tolerations](https://kubernetes.io/docs/user-guide/node-selection/#taints-and-toleations-beta-feature)」，它允许你给节点打上标记（taint），使得除非某个 Pod 显式「容忍（tolerate）」这个污点，否则不会有 Pod 调度到该节点上。与 node affinity/anti-affinity 从 Pod 侧标记不同，从节点侧标记特别适用于「集群里大多数 Pod 都应该避开这个节点」的场景。例如，你可能希望把 master 节点标记为只允许 Kubernetes 系统组件调度；或者把一组节点专门留给某批用户；或者让普通 Pod 远离带特殊硬件的节点，从而给需要这些硬件的 Pod 留出空间。
 
 kubectl 命令可以给节点设置污点，例如：
 
@@ -102,11 +102,11 @@ kubectl taint nodes node1 key=value:NoSchedule
     effect: "NoSchedule"
 ```
 
-除了在 Kubernetes 1.6 中把 taints and tolerations 推进到 *beta*，我们还引入了一个 *alpha* 特性：当节点出现网络分区之类的问题时，用 taints and tolerations 自定义 Pod 绑定在节点上的时长，而不是使用默认的五分钟。详见文档的[这一节](/docs/user-guide/node-selection/#per-pod-configurable-eviction-behavior-when-there-are-node-problems-alpha-feature)。
+除了在 Kubernetes 1.6 中把 taints and tolerations 推进到 *beta*，我们还引入了一个 *alpha* 特性：当节点出现网络分区之类的问题时，用 taints and tolerations 自定义 Pod 绑定在节点上的时长，而不是使用默认的五分钟。详见文档的[这一节](https://kubernetes.io/docs/user-guide/node-selection/#per-pod-configurable-eviction-behavior-when-there-are-node-problems-alpha-feature)。
 
 **Pod Affinity/Anti-Affinity**
 
-Node affinity/anti-affinity 让你根据节点标签来约束 Pod 可以运行在哪些节点上。但如果你想规定 Pod 之间应当如何相对摆放呢？例如在同一个服务内部分散或紧凑地摆放 Pod，或者相对于其他服务的 Pod 来摆放。这时可以用 [pod affinity/anti-affinity](/docs/user-guide/node-selection/#inter-pod-affinity-and-anti-affinity-beta-feature)，它在 Kubernetes 1.6 中同样是 *beta*。
+Node affinity/anti-affinity 让你根据节点标签来约束 Pod 可以运行在哪些节点上。但如果你想规定 Pod 之间应当如何相对摆放呢？例如在同一个服务内部分散或紧凑地摆放 Pod，或者相对于其他服务的 Pod 来摆放。这时可以用 [pod affinity/anti-affinity](https://kubernetes.io/docs/user-guide/node-selection/#inter-pod-affinity-and-anti-affinity-beta-feature)，它在 Kubernetes 1.6 中同样是 *beta*。
 
 看一个例子。假设服务 S1 中有若干前端，它们与服务 S2 中的后端通信频繁（一种「南北向」的通信模式）。因此你希望这两个服务共处同一个云厂商 zone，但又不想手工挑选 zone——如果该 zone 故障，你希望 Pod 被重新调度到另一个（单一的）zone。可以用这样一条 pod affinity 规则来表达（假设你给这个服务的 Pod 打上 `service=S2` 标签，给另一个服务的 Pod 打上 `service=S1` 标签）：
 
@@ -130,7 +130,7 @@ Pod affinity/anti-affinity 非常灵活。设想你剖析过服务的性能，�
 
 **Custom Schedulers**
 
-如果 Kubernetes 调度器的各项特性还不能让你充分控制工作负载的调度，你可以把任意 Pod 子集的调度职责委派给自己的自定义调度器；这些调度器可以与默认调度器并存运行，也可以取而代之。[Multiple schedulers](/docs/admin/multiple-schedulers/) 在 Kubernetes 1.6 中是 *beta*。
+如果 Kubernetes 调度器的各项特性还不能让你充分控制工作负载的调度，你可以把任意 Pod 子集的调度职责委派给自己的自定义调度器；这些调度器可以与默认调度器并存运行，也可以取而代之。[Multiple schedulers](https://kubernetes.io/docs/admin/multiple-schedulers/) 在 Kubernetes 1.6 中是 *beta*。
 
 正常情况下，每个新 Pod 都由默认调度器调度。但如果你指定了自己自定义调度器的名字，默认调度器就会忽略该 Pod，让你的调度器把这个 Pod 调度到某个节点上。看一个例子。
 
@@ -176,7 +176,7 @@ done
 
 四类能力在一次调度决策中的位置如下图——硬约束在 Filter 阶段一票否决，软偏好在 Score 阶段影响排序，而自定义调度器接管的是整条链路：
 
-{{< figure src="/images/posts/kubernetes/146-advanced-scheduling-in-kubernetes/02-schedule-path.svg" caption="一次调度的两个阶段：Filter 用 required 规则与资源余量筛出可调度节点集合，Score 用 preferred 规则与各种权重函数排序，最后 Binding 把 nodeName 写回 Pod 并交给 kubelet。node/pod affinity 的硬约束在 Filter，软偏好在 Score。" >}}
+![一次调度的两个阶段：Filter 用 required 规则与资源余量筛出可调度节点集合，Score 用 preferred 规则与各种权重函数排序，最后 Binding 把 nodeName 写回 Pod 并交给 kubelet。node/pod affinity 的硬约束在 Filter，软偏好在 Score。](/images/posts/kubernetes/146-advanced-scheduling-in-kubernetes/02-schedule-path.svg)
 
 **了解更多**
 

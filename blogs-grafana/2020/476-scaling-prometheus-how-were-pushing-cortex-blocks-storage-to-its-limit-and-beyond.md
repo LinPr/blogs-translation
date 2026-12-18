@@ -21,7 +21,7 @@
 
 ---
 
-在[最近的一篇博客](/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)里，我写了我们过去一年在 Cortex blocks storage 上做的工作。[Cortex](https://cortexmetrics.io) 是**面向 Prometheus 的长期分布式存储**，提供水平扩展、高可用、多租户能力，以及在查询高基数序列或大时间范围时[极快的查询性能](/blog/2019/12/18/even-more-blazin-fast-promql/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)。
+在[最近的一篇博客](https://grafana.com/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)里，我写了我们过去一年在 Cortex blocks storage 上做的工作。[Cortex](https://cortexmetrics.io) 是**面向 Prometheus 的长期分布式存储**，提供水平扩展、高可用、多租户能力，以及在查询高基数序列或大时间范围时[极快的查询性能](https://grafana.com/blog/2019/12/18/even-more-blazin-fast-promql/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)。
 
 在 Grafana Labs，我们目前以相对大的规模运行 blocks storage：有些租户 remote write 的活跃序列在 1000 万到 3000 万之间（约 100 万 samples/sec），单个租户每天在长期存储里落下多达 200GB 的 blocks。
 
@@ -58,7 +58,7 @@
 
 说实话，搞清楚这件事的典型过程是：花一周时间头脑风暴，最后只改几行代码就解决了。不幸的是，我们并非生来就懂一切。
 
-{{< figure src="/images/posts/grafana/476-scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/01-read-path.svg" caption="12 小时分界线：query-frontend 把查询切成一天一片，最近 12h 只落到 ingester，更早的 12h 走 store-gateway 已压缩块（副本 3 份）。" >}}
+![12 小时分界线：query-frontend 把查询切成一天一片，最近 12h 只落到 ingester，更早的 12h 走 store-gateway 已压缩块（副本 3 份）。](/images/posts/grafana/476-scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/01-read-path.svg)
 
 ## 与 query-frontend 的切分对齐
 
@@ -121,7 +121,7 @@ TSDB 的 leveled compactor 是单线程的。无论你用什么顶级硬件，�
 
 我们花了一些时间研究优化方案（包括一个[缓存 symbols 查找](https://github.com/prometheus/prometheus/issues/7261)的提案），但没找到什么容易的突破。
 
-最近，[Prometheus](/oss/prometheus/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text) 社区确实投入了大量精力去降低 TSDB 的内存占用，其中一些改动带来了内存与 CPU 之间的权衡。我个人认为，这些改动在 Prometheus 的语境下很有道理——那里的 compactor 就跑在 Prometheus 进程内——但在 Cortex 这类 compactor 与系统其余部分隔离运行的系统里，看起来可能适得其反。不是抱怨，只是个观点。
+最近，[Prometheus](https://grafana.com/oss/prometheus/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text) 社区确实投入了大量精力去降低 TSDB 的内存占用，其中一些改动带来了内存与 CPU 之间的权衡。我个人认为，这些改动在 Prometheus 的语境下很有道理——那里的 compactor 就跑在 Prometheus 进程内——但在 Cortex 这类 compactor 与系统其余部分隔离运行的系统里，看起来可能适得其反。不是抱怨，只是个观点。
 
 当然，**每个问题背后都藏着机会**。说到机会，我们的答案是……分片！
 
@@ -140,9 +140,9 @@ TSDB 的 leveled compactor 是单线程的。无论你用什么顶级硬件，�
 
 接下来几周的文章里我们会聊更多细节。不过在走之前，我得说这些工作不是一个人的独角戏，而是一群人协作的结果：Peter Stibrany（Cortex maintainer）、Ganesh Vernekar（Prometheus maintainer）、由 Bartek Plotka（Thanos 共同作者）带领的 Thanos 社区、Cortex 社区，以及我。
 
-每天和这么优秀的人一起工作真的很棒，我很感激能有站在他们身边的机会。如果这些听起来有意思，考虑加入 Grafana Labs——[我们在招人！](/about/careers/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)
+每天和这么优秀的人一起工作真的很棒，我很感激能有站在他们身边的机会。如果这些听起来有意思，考虑加入 Grafana Labs——[我们在招人！](https://grafana.com/about/careers/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)
 
-最后提醒一下，如果你在找一套能横向扩展你 Prometheus 的托管方案，[Cortex 就是底层技术](/docs/grafana-cloud/metrics/prometheus/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)，它驱动着 [Grafana Cloud Hosted Metrics for Prometheus](/products/cloud/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text) 服务。去看看！
+最后提醒一下，如果你在找一套能横向扩展你 Prometheus 的托管方案，[Cortex 就是底层技术](https://grafana.com/docs/grafana-cloud/metrics/prometheus/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text)，它驱动着 [Grafana Cloud Hosted Metrics for Prometheus](https://grafana.com/products/cloud/?pg=scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond&plcmt=in-text) 服务。去看看！
 
 感谢你读到最后，回头见！
 

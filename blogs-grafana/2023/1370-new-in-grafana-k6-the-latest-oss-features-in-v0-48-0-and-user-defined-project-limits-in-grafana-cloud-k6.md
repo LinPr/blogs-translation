@@ -21,7 +21,7 @@ Grafana k6 v0.48.0 已发布，支持在测试中内存高效地处理大文件�
 
 ---
 
-下面快速概览 Grafana k6 v0.48.0 的最新特性，以及 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 与 k6 社区相关的一些其他激动人心的更新。
+下面快速概览 Grafana k6 v0.48.0 的最新特性，以及 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 与 k6 社区相关的一些其他激动人心的更新。
 
 ## 🙌 Grafana k6 v0.48.0 发布
 
@@ -36,13 +36,13 @@ k6 new [filename]
 
 **一个用于文件交互的 `k6/experimental/fs` 模块**。这个新模块提供了一种内存高效的方式，在测试脚本中进行文件交互。它目前支持打开文件、读取内容、搜索内容，以及获取文件元数据。
 
-与传统的 [`open()`](/docs/k6/latest/javascript-api/init-context/open/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-48-0-and-user-defined-project-limits-in-grafana-cloud-k6&plcmt=in-text) 函数不同 —— 后者会把文件多次加载进内存 —— 文件系统模块通过尽可能少地加载文件、并在虚拟用户（VU）之间共享同一块内存空间，来降低内存占用。这种方式显著降低了测试脚本的内存足迹，让你能加载并处理大文件而不耗尽内存。你可以查看我们的[文档](/docs/k6/latest/javascript-api/k6-experimental/fs/?pg=blog&plcmt=body-txt)了解新功能的更多信息与示例。
+与传统的 [`open()`](https://grafana.com/docs/k6/latest/javascript-api/init-context/open/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-48-0-and-user-defined-project-limits-in-grafana-cloud-k6&plcmt=in-text) 函数不同 —— 后者会把文件多次加载进内存 —— 文件系统模块通过尽可能少地加载文件、并在虚拟用户（VU）之间共享同一块内存空间，来降低内存占用。这种方式显著降低了测试脚本的内存足迹，让你能加载并处理大文件而不耗尽内存。你可以查看我们的[文档](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/fs/?pg=blog&plcmt=body-txt)了解新功能的更多信息与示例。
 
 v0.48.0 还包含来自 k6 团队与社区的更多内部改进、小幅改动与修复。完整列表请查看 [k6 发布说明](https://github.com/grafana/k6/releases/tag/v0.48.0)。
 
 ## 🌐 k6 browser 更新
 
-[k6 browser](/docs/k6/latest/using-k6-browser/?pg=blog&plcmt=body-txt) 让你为 k6 测试自动化浏览器操作并采集 Web 性能指标。随着 k6 0.48.0 发布，k6 browser 现在支持 CPU 与网络限速！🥳
+[k6 browser](https://grafana.com/docs/k6/latest/using-k6-browser/?pg=blog&plcmt=body-txt) 让你为 k6 测试自动化浏览器操作并采集 Web 性能指标。随着 k6 0.48.0 发布，k6 browser 现在支持 CPU 与网络限速！🥳
 
 有了这个新特性，你可以用 `page.throttleNetwork` 限制网络带宽，模拟慢速网络连接的用户。例如，如果你想模拟用户通过 Slow 3G 连接你的应用，可以用下面的代码片段。
 
@@ -74,20 +74,20 @@ page.throttleCPU({ rate: 4 });
 
 ## ☁️ Grafana Cloud k6 新动态
 
-今年我们宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用 —— 它是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中我们全托管的性能测试解决方案。如果你想试试，Grafana Cloud 有永久免费方案，每月 500 虚拟用户小时等等。[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！
+今年我们宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用 —— 它是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中我们全托管的性能测试解决方案。如果你想试试，Grafana Cloud 有永久免费方案，每月 500 虚拟用户小时等等。[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！
 
 *注：现有 k6 Cloud 客户将在之后某个时间迁移到 Grafana Cloud k6。*
 
 我们持续为 Grafana Cloud k6 添加更多特性。最近新增的包括：
 
-- **[用户自定义的项目限额与配额](/docs/grafana-cloud/k6/projects-and-users/limits-and-quotas/?pg=blog&plcmt=body-txt)**：在 Grafana Cloud k6 中创建性能测试时，你必须定义若干参数，例如 VU 与测试时长。这个新特性让管理员可以为单个项目设置参数限额与配额，避免计费周期末出现意外账单。
+- **[用户自定义的项目限额与配额](https://grafana.com/docs/grafana-cloud/k6/projects-and-users/limits-and-quotas/?pg=blog&plcmt=body-txt)**：在 Grafana Cloud k6 中创建性能测试时，你必须定义若干参数，例如 VU 与测试时长。这个新特性让管理员可以为单个项目设置参数限额与配额，避免计费周期末出现意外账单。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-- **[Grafana Cloud k6 分布式追踪](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)的改进**：包括新的 trace 树视图、trace 对比视图，以及 Query Editor 与 Explore 中的 trace 支持。
-- **[Performance Insights 中的浏览器支持](/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-48-0-and-user-defined-project-limits-in-grafana-cloud-k6&plcmt=in-text#web-vitals-alerts)**：现在在测试中运行浏览器时，你可以获得与 web vitals 相关的洞察。
+- **[Grafana Cloud k6 分布式追踪](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)的改进**：包括新的 trace 树视图、trace 对比视图，以及 Query Editor 与 Explore 中的 trace 支持。
+- **[Performance Insights 中的浏览器支持](https://grafana.com/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-48-0-and-user-defined-project-limits-in-grafana-cloud-k6&plcmt=in-text#web-vitals-alerts)**：现在在测试中运行浏览器时，你可以获得与 web vitals 相关的洞察。
 
-**我们正在积极寻找客户试用 Private Load Zones v2，它目前处于 Public Preview 阶段。** 这一 [k6-operator](/docs/k6/latest/testing-guides/running-distributed-tests/?pg=blog&plcmt=body-txt) 的增强让用户更容易在自己的 K8s 集群里创建「负载生成器」来测试内部服务。进一步了解如何设置 Private Load Zones，请看我们的[文档](/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=blog&plcmt=body-txt)。
+**我们正在积极寻找客户试用 Private Load Zones v2，它目前处于 Public Preview 阶段。** 这一 [k6-operator](https://grafana.com/docs/k6/latest/testing-guides/running-distributed-tests/?pg=blog&plcmt=body-txt) 的增强让用户更容易在自己的 K8s 集群里创建「负载生成器」来测试内部服务。进一步了解如何设置 Private Load Zones，请看我们的[文档](https://grafana.com/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=blog&plcmt=body-txt)。
 
 ## 🔧 k6-operator
 
@@ -169,7 +169,7 @@ page.throttleCPU({ rate: 4 });
 
 > 💡 **译注**：k6 的 init context 是每个 VU 独立执行的 —— 脚本顶层的 `open()` 调用会在每个 VU 初始化时各跑一遍，因此一个 100 MB 的测试数据文件在 500 VU 的场景下会占用约 50 GB 内存。`k6/experimental/fs` 之所以能打破这个规律，是因为它把文件内容放在 VU 之间共享的只读内存里，VU 只持有指向它的句柄。需要注意该模块仍标注为 experimental，API 可能在后续版本变动。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

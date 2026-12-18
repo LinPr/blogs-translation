@@ -22,7 +22,7 @@
 
 ## 新年好
 
-新年快乐！庆祝完 2017、陪完家人朋友之后，Grafana Labs 正在重新进入状态。我们正在全力推进新的 [Grafana v5.0 版本](/grafana/download?utm_source=blog&utm_campaign=timeshift_28&pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text)（计划 1 月底发布 v5.0 beta），它包含大量新特性、一个新的布局引擎，以及打磨过的 UI。非常想听你的反馈！
+新年快乐！庆祝完 2017、陪完家人朋友之后，Grafana Labs 正在重新进入状态。我们正在全力推进新的 [Grafana v5.0 版本](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=timeshift_28&pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text)（计划 1 月底发布 v5.0 beta），它包含大量新特性、一个新的布局引擎，以及打磨过的 UI。非常想听你的反馈！
 
 > 💡 **译注**：注意这里写的是「beta 定在 1 月底」而不是「v5.0 发布」。Grafana 的发布节奏是大版本先出 beta 收集反馈、再出正式 tag，beta 阶段的接口（尤其是权限、文件夹这类会写进数据库的模型）仍可能变。所以这个时间点能做的事是：在测试环境跑 beta、验证你自己的数据源与插件兼容性，而不是排生产升级窗口。
 
@@ -39,7 +39,7 @@
 
 ## 来自博客圈
 
-[**为什么可观测性重要——现在与未来**](https://www.youtube.com/watch?v=yAvJfjt6sqU)：我们自己的 Carl Bergquist 与 Weaveworks 产品总监 Neil Gehani 连线，讨论如何开始监控应用与基础设施的最佳实践。视频聚焦现代容器化应用：用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text) 产生指标，用 Grafana 做可视化。
+[**为什么可观测性重要——现在与未来**](https://www.youtube.com/watch?v=yAvJfjt6sqU)：我们自己的 Carl Bergquist 与 Weaveworks 产品总监 Neil Gehani 连线，讨论如何开始监控应用与基础设施的最佳实践。视频聚焦现代容器化应用：用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text) 产生指标，用 Grafana 做可视化。
 
 [**如何在 Ubuntu 16.04 上安装并加固 Grafana**](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-grafana-on-ubuntu-16-04)：这篇教程讲如何用 SSL 证书加 Nginx 反向代理来安装并保护 Grafana，然后修改 Grafana 的默认设置以获得更严格的安全性。
 
@@ -150,7 +150,7 @@ GrafanaCon EU 的议题包括：
 
 今年就到这里！告诉我们你怎么看 timeShift。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_28&pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text)发帖。明年见！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_28&pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_28&pg=timeshiftgrafanabuzz-1w-issue-28&plcmt=in-text)。
 
 ---
 

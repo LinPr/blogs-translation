@@ -23,23 +23,23 @@
 
 MongoDB 是世界上最流行的 NoSQL 数据库之一，数百万开发者用它存储从电商交易到用户登录的应用指标数据。
 
-面向 Grafana 的 [MongoDB Enterprise 插件](/grafana/plugins/grafana-mongodb-datasource/?pg=blog&plcmt=body-txt)——持有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) license 的用户均可使用——能把 MongoDB 里存储的全部数据，以及用于监控 MongoDB 自身的诊断指标，一并解锁出来做可视化、探索和告警。
+面向 Grafana 的 [MongoDB Enterprise 插件](https://grafana.com/grafana/plugins/grafana-mongodb-datasource/?pg=blog&plcmt=body-txt)——持有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) license 的用户均可使用——能把 MongoDB 里存储的全部数据，以及用于监控 MongoDB 自身的诊断指标，一并解锁出来做可视化、探索和告警。
 
 下面用不到 3 分钟演示如何在 Grafana Cloud 上上手 MongoDB Enterprise 插件。
 
 用几次点击把 MongoDB 与 Grafana Cloud 连接起来之后，你就可以跟着视频的分步指南配置 Grafana 并执行查询。（额外好处：MongoDB 插件提供了一个编辑器，你可以直接在里面编写或粘贴 MongoDB 查询语句，不需要做任何修改。）
 
-Grafana 与 MongoDB 配置完成后，你就可以立刻用 [template variable](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 和丰富多样的 [visualization](/docs/grafana/latest/visualizations/?pg=blog&plcmt=body-txt)，基于自己的数据搭建动态 Grafana dashboard。
+Grafana 与 MongoDB 配置完成后，你就可以立刻用 [template variable](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 和丰富多样的 [visualization](https://grafana.com/docs/grafana/latest/visualizations/?pg=blog&plcmt=body-txt)，基于自己的数据搭建动态 Grafana dashboard。
 
 > 💡 **译注**：为什么插件要强调「可以直接粘贴原生 MongoDB 查询」？多数数据源插件会定义自己的查询模型，用户得把原有语句翻译成插件的 DSL，迁移成本高、出错点也多。允许直接贴原始查询，意味着已经在用的查询、聚合管道可以零改动搬进 Grafana，这在「先让数据能看，再谈优化」的场景里能显著降低接入阻力。另外要注意上文提到的「诊断指标」——它指的是 MongoDB 自己暴露的 server status 一类指标，与业务集合是两条不同的数据路径，做数据库监控时以后者为主。
 
 ## 进一步了解 Grafana 与 MongoDB
 
-MongoDB Enterprise 插件可通过 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) license 使用，或作为 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) Pro 账号的 add-on 使用。如果你还没有在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=MongoDB)，包含不限量的指标、日志、trace 和用户，长期保留，并可访问一个 Enterprise 插件。
+MongoDB Enterprise 插件可通过 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) license 使用，或作为 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) Pro 账号的 add-on 使用。如果你还没有在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=MongoDB)，包含不限量的指标、日志、trace 和用户，长期保留，并可访问一个 Enterprise 插件。
 
-想了解更多信息或开始使用，请查看 [MongoDB 解决方案页面](/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)，或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=MongoDB&pg=blog&plcmt=body-txt)。
+想了解更多信息或开始使用，请查看 [MongoDB 解决方案页面](https://grafana.com/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)，或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=MongoDB&pg=blog&plcmt=body-txt)。
 
-另外，如果你在 EMEA 时区，欢迎报名我们即将在 8 月 10 日 8:00 UTC 举办的网络研讨会[「用 Grafana 插件统一你的数据：Datadog、Splunk、MongoDB 及更多」](/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
+另外，如果你在 EMEA 时区，欢迎报名我们即将在 8 月 10 日 8:00 UTC 举办的网络研讨会[「用 Grafana 插件统一你的数据：Datadog、Splunk、MongoDB 及更多」](https://grafana.com/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
 
 ---
 

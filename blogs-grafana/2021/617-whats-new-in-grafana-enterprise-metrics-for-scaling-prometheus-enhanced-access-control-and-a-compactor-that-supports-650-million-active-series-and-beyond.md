@@ -20,7 +20,7 @@
 
 ---
 
-我刚刚加入 Grafana Labs，负责领导一个做 [Grafana Enterprise Stack](/products/enterprise/) 的团队。作为 Grafana 的长期用户，我迫不及待地想看看 [Grafana Enterprise Metrics](/products/enterprise/metrics/)（GEM）1.1 和 1.2 版本有什么新东西——GEM 是我们可扩展、自托管的 [Prometheus](/oss/prometheus/) 服务。我试用了这些闪亮的新功能，想分享一些我觉得很酷的发现。
+我刚刚加入 Grafana Labs，负责领导一个做 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/) 的团队。作为 Grafana 的长期用户，我迫不及待地想看看 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/)（GEM）1.1 和 1.2 版本有什么新东西——GEM 是我们可扩展、自托管的 [Prometheus](https://grafana.com/oss/prometheus/) 服务。我试用了这些闪亮的新功能，想分享一些我觉得很酷的发现。
 
 ## 标签的威力再次显现：GEM 内部的基于标签的访问控制
 
@@ -38,7 +38,7 @@
 
 内部工程师则还可以访问标记了 `visibility="internal_engineers_only"` 的指标。
 
-用 label selector 你几乎可以做任何类型的操作。[你可以在 GEM 文档中进一步了解基于标签的访问控制](/docs/metrics-enterprise/latest/instance-management/lbac/)。
+用 label selector 你几乎可以做任何类型的操作。[你可以在 GEM 文档中进一步了解基于标签的访问控制](https://grafana.com/docs/metrics-enterprise/latest/instance-management/lbac/)。
 
 > 💡 **译注**：LBAC（label-based access control）之所以在指标场景里比 RBAC 好用，是因为指标的权限边界天然是「数据维度」而不是「操作类型」：同一条 `/api/v1/query` 请求，内外工程师的差别只在于能扫到哪些 series。把它做成 label selector，策略就跟着数据自描述——写入端打 `visibility` 标签，读取端按同一标签切分，不需要给每个 metric name 维护一张白名单，新增指标也不会漏配权限。代价是这套机制完全依赖写入侧的标签纪律，标签打错等于权限失效。
 
@@ -48,11 +48,11 @@
 
 然而管理层希望把这两个团队的指标放在一起可视化。
 
-跨实例查询正好能做到这一点。你可以为 Engineering 和 Finance 分别配置独立的数据源，各自指向自己的实例，只显示它们写入集群的指标。管理层则拿到第三个数据源，它被配置为同时查询两个实例，并返回跨两者的聚合结果。[你可以在 GEM 文档中进一步了解 instance federation](/docs/metrics-enterprise/latest/instance-management/instance-federation/)。
+跨实例查询正好能做到这一点。你可以为 Engineering 和 Finance 分别配置独立的数据源，各自指向自己的实例，只显示它们写入集群的指标。管理层则拿到第三个数据源，它被配置为同时查询两个实例，并返回跨两者的聚合结果。[你可以在 GEM 文档中进一步了解 instance federation](https://grafana.com/docs/metrics-enterprise/latest/instance-management/instance-federation/)。
 
-{{< figure src="/images/posts/grafana/617-whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/01-instance-federation.svg" caption="Instance federation：每个团队的数据源只落在自己的实例上，管理层的数据源一次展开到两个实例并把结果合并，隔离与全局视图同时成立。" >}}
+![Instance federation：每个团队的数据源只落在自己的实例上，管理层的数据源一次展开到两个实例并把结果合并，隔离与全局视图同时成立。](/images/posts/grafana/617-whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/01-instance-federation.svg)
 
-虽然我们最初只打算为付费的 Enterprise 产品构建跨实例查询，但后来认为它对整个开源社区都有价值，于是把它贡献给了 [Cortex](/oss/cortex/) 项目（GEM 正是基于该项目）。
+虽然我们最初只打算为付费的 Enterprise 产品构建跨实例查询，但后来认为它对整个开源社区都有价值，于是把它贡献给了 [Cortex](https://grafana.com/oss/cortex/) 项目（GEM 正是基于该项目）。
 
 在 Enterprise 这一侧，我们确保它与我们的访问控制功能无缝集成，只有拥有正确权限的用户才能发起跨实例查询。这使得创建通配符访问策略成为可能——可以让特定用户查询所有实例，而不必逐个点名。
 
@@ -70,13 +70,13 @@
 
 GEM 的可扩展 compactor 能够利用单台机器上的多个 CPU 核，并行地压缩单个大实例的数据。我问过团队它现在能处理多少，虽然我们还没有性能测试的最终结果，但我得到了一个估计值：**6.5 亿活跃序列**，比之前的能力提升了 20 倍！
 
-{{< figure src="/images/posts/grafana/617-whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/02-compactor-parallel.svg" caption="两种 compactor 的差别只在并发模型：默认实现把一个实例的数据当串行队列处理，GEM 的实现把它拆成可并行的分片，于是同一台机器的多核才真正用得上。" >}}
+![两种 compactor 的差别只在并发模型：默认实现把一个实例的数据当串行队列处理，GEM 的实现把它拆成可并行的分片，于是同一台机器的多核才真正用得上。](/images/posts/grafana/617-whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/02-compactor-parallel.svg)
 
 希望你们会像我一样喜欢 Grafana Enterprise Metrics 1.1 和 1.2 中的新功能。下次见！
 
 ## 了解更多
 
-如果想深入了解 Grafana Enterprise Metrics，可以点播观看 [「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](/go/webinar/adopting-prometheus-enterprise/?pg=blog&plcmt=in-text) 网络研讨会。你也可以[在文档中进一步了解 GEM](/docs/metrics-enterprise/latest/)，如果想试用，欢迎[联系我们](/contact?about=grafana-enterprise-metrics)。
+如果想深入了解 Grafana Enterprise Metrics，可以点播观看 [「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](https://grafana.com/go/webinar/adopting-prometheus-enterprise/?pg=blog&plcmt=in-text) 网络研讨会。你也可以[在文档中进一步了解 GEM](https://grafana.com/docs/metrics-enterprise/latest/)，如果想试用，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics)。
 
 ---
 

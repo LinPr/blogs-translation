@@ -37,8 +37,7 @@
 
 下图是 `kubectl debug` 与 KoolKit 的配合方式：
 
-{{< figure src="/images/posts/cncf/200-koolkits-kubernetes-debugging-reimageined/01-ephemeral-debug.svg"
-    caption="kubectl debug 把 KoolKit 镜像拉成 Pod 内的临时容器，与该 Pod 原有容器共享进程命名空间，因此调试工具能直接看到目标进程。" >}}
+![kubectl debug 把 KoolKit 镜像拉成 Pod 内的临时容器，与该 Pod 原有容器共享进程命名空间，因此调试工具能直接看到目标进程。](/images/posts/cncf/200-koolkits-kubernetes-debugging-reimageined/01-ephemeral-debug.svg)
 
 ## 调试 Kubernetes 很难
 

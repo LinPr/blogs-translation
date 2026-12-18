@@ -90,7 +90,7 @@ ClickHouse 内置了 Kafka 连接器，即 [Kafka engine](https://clickhouse.tec
 
 origin 表通过 materialized view 进一步扩展，并把我们真正想分析的数据过滤出来。我们利用 oneof 字段里定义的事件来过滤数据，从而让这个视图只呈现客户行为的某个特定切面，比如页面点击。借助过滤选项，我们保留了对特定事件或流消息的回溯能力，这给了我们更多调试与深度分析的选项。最后，我们按需求对数据做变换，从而支持漏斗分析、客户分群等不同视角。最终的变换是特定行为的聚合视图，它会作为报表看板上的某个数值呈现出来。
 
-{{< figure src="/images/posts/clickhouse/blog-0417-collecting-semi-structured-data-from-kafka-topics-using-clickhouse-kafka-engine/01-flow.svg" caption="Superology 的采集链路：Protobuf 批量事件写入 Kafka，Kafka engine 表按外部 schema 解析后落进 origin 表，再经 materialized view 过滤与逐层聚合，最终成为看板上的数值；origin 表的数据分层下沉到 S3。" >}}
+![Superology 的采集链路：Protobuf 批量事件写入 Kafka，Kafka engine 表按外部 schema 解析后落进 origin 表，再经 materialized view 过滤与逐层聚合，最终成为看板上的数值；origin 表的数据分层下沉到 S3。](/images/posts/clickhouse/blog-0417-collecting-semi-structured-data-from-kafka-topics-using-clickhouse-kafka-engine/01-flow.svg)
 
 ## 实验
 

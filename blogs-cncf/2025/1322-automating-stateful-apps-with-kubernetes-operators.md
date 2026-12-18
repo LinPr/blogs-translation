@@ -42,8 +42,7 @@ Operator 的首要目的是简化复杂 Kubernetes 应用的管理，让升级�
 
 下图是 Operator 与集群各部分的连接关系：
 
-{{< figure src="/images/posts/cncf/1322-automating-stateful-apps-with-kubernetes-operators/01-operator-arch.svg"
-    caption="Operator 的工作闭环：CR 被写入 apiserver 后，Operator 通过 watch 拿到期望状态，再对照集群里的实际对象做修正，修正不完就再读一遍。" >}}
+![Operator 的工作闭环：CR 被写入 apiserver 后，Operator 通过 watch 拿到期望状态，再对照集群里的实际对象做修正，修正不完就再读一遍。](/images/posts/cncf/1322-automating-stateful-apps-with-kubernetes-operators/01-operator-arch.svg)
 
 ### 传统 Kubernetes Controller 与 Operator 的区别
 
@@ -168,8 +167,7 @@ watchCustomResources();
 
 下图是这个循环的四个动作：
 
-{{< figure src="/images/posts/cncf/1322-automating-stateful-apps-with-kubernetes-operators/02-reconcile-loop.svg"
-    caption="调谐循环：watch 事件只是触发器，真正让状态收敛的是「比对 → 修复 → 重新入队」这个永不终止的循环。" >}}
+![调谐循环：watch 事件只是触发器，真正让状态收敛的是「比对 → 修复 → 重新入队」这个永不终止的循环。](/images/posts/cncf/1322-automating-stateful-apps-with-kubernetes-operators/02-reconcile-loop.svg)
 
 它的工作方式：
 

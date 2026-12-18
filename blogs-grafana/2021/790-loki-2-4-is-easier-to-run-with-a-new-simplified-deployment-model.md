@@ -25,10 +25,10 @@ Grafana Loki 2.4 来了！
 
 它带来一长串很酷的新功能，但这里有几点我特别想强调。
 
-1. [Loki](/oss/loki/?pg=blog&plcmt=in-text) 现在可以接受乱序写入
+1. [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 现在可以接受乱序写入
 2. 运行 Loki 比以往更容易了
 
-请务必查看完整的[发布说明](/docs/loki/latest/release-notes/v2-4/?pg=blog&plcmt=in-text)，当然还有[升级指南](/docs/loki/latest/upgrading/?pg=loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model&plcmt=in-text#240/?pg=blog)，以获取关于升级 Loki 的所有最新信息。也欢迎参加我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的专场[《为什么 Loki 比以往任何时候都更易用、更易运维》](/go/observabilitycon/2021/easy-to-use-loki/?pg=blog&plcmt=in-text)。
+请务必查看完整的[发布说明](https://grafana.com/docs/loki/latest/release-notes/v2-4/?pg=blog&plcmt=in-text)，当然还有[升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model&plcmt=in-text#240/?pg=blog)，以获取关于升级 Loki 的所有最新信息。也欢迎参加我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的专场[《为什么 Loki 比以往任何时候都更易用、更易运维》](https://grafana.com/go/observabilitycon/2021/easy-to-use-loki/?pg=blog&plcmt=in-text)。
 
 ## 支持乱序日志
 
@@ -36,7 +36,7 @@ Loki 上严格的顺序约束长期以来困扰着许多用户，请相信我，
 
 今天，Loki 会把传入的日志分组成 block，当 block 达到特定大小时被压缩。然而一旦传入的日志行被压缩，要插入乱序到达的新条目就变得非常困难，尤其当这个条目需要插入一个已经压缩好的 block 时。解压、记录、再重新压缩既慢又昂贵。
 
-在努力平衡性能与顺序灵活性的前提下，我们探索了若干支持乱序的方案。最终我们做出了一个自己非常满意的方案，现在已在 v2.4 版本中提供。后续会有一篇博客详细讲解这个方案的细节；如果你感兴趣，也可以直接看[设计文档](/docs/loki/latest/design-documents/2021-01-ordering-constraint-removal/?pg=blog&plcmt=in-text)。
+在努力平衡性能与顺序灵活性的前提下，我们探索了若干支持乱序的方案。最终我们做出了一个自己非常满意的方案，现在已在 v2.4 版本中提供。后续会有一篇博客详细讲解这个方案的细节；如果你感兴趣，也可以直接看[设计文档](https://grafana.com/docs/loki/latest/design-documents/2021-01-ordering-constraint-removal/?pg=blog&plcmt=in-text)。
 
 简而言之，我们非常激动终于关闭了这个长期存在的问题，通过允许日志无序发送给 Loki，让许多用户的生活更简单！
 
@@ -44,9 +44,9 @@ Loki 上严格的顺序约束长期以来困扰着许多用户，请相信我，
 
 ## 简单、可扩展的部署
 
-接下来我想聊聊我们为了让 Loki 更易运行所做的工作。我们讲了很久 [Loki 上手有多容易](/go/webinar/loki-getting-started/?pg=blog&plcmt=in-text)——把它作为单个进程运行，既能摄入日志又能提供查询。
+接下来我想聊聊我们为了让 Loki 更易运行所做的工作。我们讲了很久 [Loki 上手有多容易](https://grafana.com/go/webinar/loki-getting-started/?pg=blog&plcmt=in-text)——把它作为单个进程运行，既能摄入日志又能提供查询。
 
-但如果你想以高可用配置运行 Loki 呢？或者你想利用我们在[会议演讲](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)和[网络研讨会](/videos/?pg=blog&plcmt=in-text)里经常提到的查询并行化能力呢？你会很快发现自己撞到了单二进制的上限，然后大概只能疲惫地盯着 Loki 微服务配置的 Helm 或 jsonnet。
+但如果你想以高可用配置运行 Loki 呢？或者你想利用我们在[会议演讲](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)和[网络研讨会](https://grafana.com/videos/?pg=blog&plcmt=in-text)里经常提到的查询并行化能力呢？你会很快发现自己撞到了单二进制的上限，然后大概只能疲惫地盯着 Loki 微服务配置的 Helm 或 jsonnet。
 
 别误会——我们热爱微服务。我们自己在 Grafana Labs 就是这么跑 Loki 的，它提供了最大的灵活性和可配置性，也有能力扩展到每天数百 TB 日志。但我们也清楚，运行 Loki 是我们的*本职*，而微服务很复杂。对大多数人来说，这种复杂度既没必要，也是采纳的障碍。
 
@@ -74,8 +74,7 @@ Loki 上严格的顺序约束长期以来困扰着许多用户，请相信我，
 
 这些新 flag 把读／写所需的内部组件拆分到各自独立的进程中，让你能更容易地分别扩展和监控读写路径。这也让你可以增减 *read* 实例来提升或降低 Loki 能做的查询并行度，从而按需扩展读性能，就像微服务模型那样。
 
-{{< figure src="/images/posts/grafana/790-loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model/01-deployment-modes.svg"
-    caption="三种部署形态：同一个二进制通过 -target 参数决定装载哪些组件；simple scalable 模式把写路径（distributor + ingester）与读路径（query frontend + querier）拆成两类可独立伸缩的进程，共享同一套对象存储与 hash ring。" >}}
+![三种部署形态：同一个二进制通过 -target 参数决定装载哪些组件；simple scalable 模式把写路径（distributor + ingester）与读路径（query frontend + querier）拆成两类可独立伸缩的进程，共享同一套对象存储与 hash ring。](/images/posts/grafana/790-loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model/01-deployment-modes.svg)
 
 ### 第 3 步：微服务
 
@@ -85,9 +84,9 @@ Loki 上严格的顺序约束长期以来困扰着许多用户，请相信我，
 
 ## 结语
 
-Loki 团队非常努力，让 v2.4 成为迄今最容易使用的 Loki 版本。我们正在更新 [Grafana Loki 文档](/docs/loki/latest/?pg=blog&plcmt=in-text)，所以请留意后续更多关于以这些模式运行 Loki 的文章和示例！
+Loki 团队非常努力，让 v2.4 成为迄今最容易使用的 Loki 版本。我们正在更新 [Grafana Loki 文档](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=in-text)，所以请留意后续更多关于以这些模式运行 Loki 的文章和示例！
 
-*上手 [Grafana Loki](/oss/loki/?pg=loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model&plcmt=in-text) 最简单的方式是 Grafana Cloud，有[免费与付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=in-text) 适配所有场景。如果你还没在用 Grafana Cloud，[今天就免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 [Grafana Loki](https://grafana.com/oss/loki/?pg=loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model&plcmt=in-text) 最简单的方式是 Grafana Cloud，有[免费与付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=in-text) 适配所有场景。如果你还没在用 Grafana Cloud，[今天就免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ---
 

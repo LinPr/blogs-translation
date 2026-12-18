@@ -30,7 +30,7 @@
 
 **RBAC vs ABAC**
 
-目前 Kubernetes 可以使用多种[授权机制](/docs/reference/access-authn-authz/authorization/)。授权器（authorizer）是决定谁被允许通过 Kubernetes API 对集群做哪些变更的机制。它影响的东西包括 kubectl、系统组件，以及某些运行在集群内、会操纵集群状态的应用——比如带 Kubernetes 插件的 Jenkins，或者在集群内运行、通过 Kubernetes API 安装应用的 [Helm](https://github.com/kubernetes/helm)。在现有的授权机制中，ABAC 和 RBAC 是 Kubernetes 集群本地的、允许配置权限策略的两种机制。
+目前 Kubernetes 可以使用多种[授权机制](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)。授权器（authorizer）是决定谁被允许通过 Kubernetes API 对集群做哪些变更的机制。它影响的东西包括 kubectl、系统组件，以及某些运行在集群内、会操纵集群状态的应用——比如带 Kubernetes 插件的 Jenkins，或者在集群内运行、通过 Kubernetes API 安装应用的 [Helm](https://github.com/kubernetes/helm)。在现有的授权机制中，ABAC 和 RBAC 是 Kubernetes 集群本地的、允许配置权限策略的两种机制。
 
 ABAC（Attribute Based Access Control，基于属性的访问控制）是个强大的概念。但就 Kubernetes 中的实现而言，ABAC 难以管理和理解：它要求你 ssh 到集群 master 虚拟机并拥有其根文件系统访问权限，才能修改授权策略；而且权限变更要生效，必须重启集群的 API server。
 
@@ -40,7 +40,7 @@ RBAC 的权限策略可以直接用 kubectl 或 Kubernetes API 配置。用户�
 
 **基本概念**
 
-理解 RBAC 需要先掌握几个基础概念。RBAC 的核心，是给用户授予对 [Kubernetes API 资源](/docs/api-reference/v1.6/)的细粒度访问权。
+理解 RBAC 需要先掌握几个基础概念。RBAC 的核心，是给用户授予对 [Kubernetes API 资源](https://kubernetes.io/docs/api-reference/v1.6/)的细粒度访问权。
 
 RBAC 用两个对象来定义用户与资源之间的联系。
 
@@ -50,18 +50,17 @@ Role 是一组权限的集合。例如，一个 Role 可以定义为包含对 Po
 **RoleBinding**  
 RoleBinding 把 Role 映射到某个用户或一组用户，把该 Role 的权限授予这些用户，作用范围是该 namespace 内的资源。ClusterRoleBinding 则允许在整个集群范围内向用户授予 ClusterRole 的授权。
 
-此外还有 cluster roles 和 cluster role bindings 需要考虑。ClusterRole 和 ClusterRoleBinding 的功能与 Role 和 RoleBinding 类似，只是作用域更广。它们与 Role / RoleBinding 之间的确切差异及交互方式，见 [Kubernetes 文档](/docs/reference/access-authn-authz/rbac/#rolebinding-and-clusterrolebinding)。
+此外还有 cluster roles 和 cluster role bindings 需要考虑。ClusterRole 和 ClusterRoleBinding 的功能与 Role 和 RoleBinding 类似，只是作用域更广。它们与 Role / RoleBinding 之间的确切差异及交互方式，见 [Kubernetes 文档](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#rolebinding-and-clusterrolebinding)。
 
 下图把四个对象之间的关系摊开：Subject 通过 Binding 拿到 Role 里定义的权限，Binding 是「谁」与「能做什么」之间的那一环。
 
-{{< figure src="/images/posts/kubernetes/154-rbac-support-in-kubernetes/01-rbac-model.svg"
-    caption="RBAC 的四个对象：Role 描述权限，Binding 把权限授予 Subject；限定 namespace 时用 Role + RoleBinding，跨集群时用 ClusterRole + ClusterRoleBinding。" >}}
+![RBAC 的四个对象：Role 描述权限，Binding 把权限授予 Subject；限定 namespace 时用 Role + RoleBinding，跨集群时用 ClusterRole + ClusterRoleBinding。](/images/posts/kubernetes/154-rbac-support-in-kubernetes/01-rbac-model.svg)
 
 > 💡 **译注**：为什么 RBAC 要把「权限集合」和「授予动作」拆成两个对象？因为这两者的生命周期和变更频率不同。Role 描述的是「这个岗位能做什么」，通常由平台团队维护、相对稳定；RoleBinding 描述的是「谁在哪个岗位」，随人员和团队变动频繁。拆开之后，加一个人只需要新建一个 Binding 指向已有 Role，不必复制一份权限清单——这也是后面「委派授权」能成立的前提：你可以只授予别人创建 Binding 的权限，而不给他改 Role 的权限。
 
 **Kubernetes 中的 RBAC**
 
-RBAC 现在已经深度集成进 Kubernetes，系统组件也用它来获得自身运行所需的权限。[系统角色](/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings)通常以 `system:` 为前缀，便于识别。
+RBAC 现在已经深度集成进 Kubernetes，系统组件也用它来获得自身运行所需的权限。[系统角色](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings)通常以 `system:` 为前缀，便于识别。
 
 ```
 ➜  kubectl get clusterroles --namespace=kube-system
@@ -79,7 +78,7 @@ system:controller:certificate-controller              ClusterRole.v1beta1.rbac.a
 
 RBAC 的系统角色已经扩充，覆盖了仅靠 RBAC 运行一个 Kubernetes 集群所需的所有权限。
 
-在把权限从 ABAC 翻译到 RBAC 的过程中，有些在许多 ABAC 授权集群里默认开启的权限被认定为过宽，于是在 RBAC 中被[收窄了范围](/docs/reference/access-authn-authz/rbac/#upgrading-from-1-5)。最可能影响集群上工作负载的，是 ServiceAccount 可用的权限。在宽松的 ABAC 配置下，Pod 用挂载的 token 认证到 API server 后，请求会获得很宽的授权。举一个具体的例子：下面这一串命令里最后那条 curl，在开启 ABAC 时会返回 JSON 格式的结果，而在仅开启 RBAC 时会返回错误。
+在把权限从 ABAC 翻译到 RBAC 的过程中，有些在许多 ABAC 授权集群里默认开启的权限被认定为过宽，于是在 RBAC 中被[收窄了范围](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#upgrading-from-1-5)。最可能影响集群上工作负载的，是 ServiceAccount 可用的权限。在宽松的 ABAC 配置下，Pod 用挂载的 token 认证到 API server 后，请求会获得很宽的授权。举一个具体的例子：下面这一串命令里最后那条 curl，在开启 ABAC 时会返回 JSON 格式的结果，而在仅开启 RBAC 时会返回错误。
 
 ```
 ➜  kubectl run nginx --image=nginx:latest
@@ -92,11 +91,11 @@ RBAC 的系统角色已经扩充，覆盖了仅靠 RBAC 运行一个 Kubernetes 
 
 你在 Kubernetes 集群里运行的、会与 Kubernetes API 交互的任何应用，在从 ABAC 迁到 RBAC 时都可能受到权限变更的影响。
 
-为了让从 ABAC 到 RBAC 的过渡更平滑，你可以创建同时启用 [ABAC 和 RBAC 授权器](/docs/reference/access-authn-authz/rbac/#parallel-authorizers)的 Kubernetes 1.6 集群。当 ABAC 和 RBAC 同时启用时，只要任一授权策略允许访问，该资源的授权就通过。不过在这种配置下，实际生效的是最宽松的那个授权器，也就无法用 RBAC 完全控制权限。
+为了让从 ABAC 到 RBAC 的过渡更平滑，你可以创建同时启用 [ABAC 和 RBAC 授权器](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#parallel-authorizers)的 Kubernetes 1.6 集群。当 ABAC 和 RBAC 同时启用时，只要任一授权策略允许访问，该资源的授权就通过。不过在这种配置下，实际生效的是最宽松的那个授权器，也就无法用 RBAC 完全控制权限。
 
 至此，RBAC 已经足够完整，ABAC 支持应该被视为已弃用。ABAC 在可预见的未来仍会保留在 Kubernetes 中，但开发精力集中在 RBAC 上。
 
-Google Cloud Next 大会上有两场演讲涉及 Kubernetes 1.6 中与 RBAC 相关的变更，可直接跳到相关部分：[这里](https://www.youtube.com/watch?v=Cd4JU7qzYbE#t=8m01s)和[这里](https://www.youtube.com/watch?v=18P7cFc6nTU#t=41m06s)。关于在 Kubernetes 1.6 中使用 RBAC 的更多细节，请阅读完整的 [RBAC 文档](/docs/reference/access-authn-authz/rbac/)。
+Google Cloud Next 大会上有两场演讲涉及 Kubernetes 1.6 中与 RBAC 相关的变更，可直接跳到相关部分：[这里](https://www.youtube.com/watch?v=Cd4JU7qzYbE#t=8m01s)和[这里](https://www.youtube.com/watch?v=18P7cFc6nTU#t=41m06s)。关于在 Kubernetes 1.6 中使用 RBAC 的更多细节，请阅读完整的 [RBAC 文档](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)。
 
 **参与进来**
 

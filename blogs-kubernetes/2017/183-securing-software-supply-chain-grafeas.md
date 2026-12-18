@@ -32,7 +32,7 @@ Grafeas 让构建、审计与合规工具能够通过一个中心化 API 交换�
 
 把这些环节连起来看，写入侧与校验侧的组件关系如下图：
 
-{{< figure src="/images/posts/kubernetes/183-securing-software-supply-chain-grafeas/01-grafeas-flow.svg" caption="Grafeas 扮演单一事实源：CI/CD 侧写入 note 与 occurrence，部署侧的 admission webhook（Kritis）在准入时按 image digest 回查签名，再决定创建 Pod 还是拒绝。" >}}
+![Grafeas 扮演单一事实源：CI/CD 侧写入 note 与 occurrence，部署侧的 admission webhook（Kritis）在准入时按 image digest 回查签名，再决定创建 Pod 还是拒绝。](/images/posts/kubernetes/183-securing-software-supply-chain-grafeas/01-grafeas-flow.svg)
 
 ## 示例应用：PaymentProcessor
 

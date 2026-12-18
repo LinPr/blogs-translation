@@ -85,7 +85,7 @@ GitOps 从**推送式 CI/CD** 转向**拉取式**运维，提升了安全性与�
 
 下图把两种模型的控制面位置摆在一起——差别在于"谁发起动作、谁持有凭据"：
 
-{{< figure src="/images/posts/cncf/1223-gitops-in-2025-from-old-school-updates-to-the-modern-way/01-push-vs-pull.svg" caption="Push 模型把凭据放在 CI 侧、由流水线推入集群；Pull 模型把 agent 放在集群内、由它主动拉 Git。凭据的归属决定了攻击面的大小。" >}}
+![Push 模型把凭据放在 CI 侧、由流水线推入集群；Pull 模型把 agent 放在集群内、由它主动拉 Git。凭据的归属决定了攻击面的大小。](/images/posts/cncf/1223-gitops-in-2025-from-old-school-updates-to-the-modern-way/01-push-vs-pull.svg)
 
 > 💡 **译注**：为什么"凭据在哪一侧"是这条分界线，而不是"谁触发部署"？因为 Push 模型必须让 CI 系统持有一份能写集群的 kubeconfig 或 token，这份凭据一旦泄露，攻击者就拿到了生产环境的写权限；而 CI 系统通常是全组织共享的、拉取的是所有人提交的代码，是典型的高价值目标。Pull 模型下 CI 完全不碰集群，只在 Git 里留一次提交，集群内的 agent 只读 Git、不对外开放入口——这就是原文后面说的"在 pull 模型里你不把集群暴露给外部推送流量"。代价是反馈变慢：Push 能拿到同步的 apply 结果，Pull 要等下一轮 reconcile。
 
@@ -156,7 +156,7 @@ Push = **受控、事件驱动**的流水线。
 
 拉取式模型的收敛过程是一个循环，不是一次动作：
 
-{{< figure src="/images/posts/cncf/1223-gitops-in-2025-from-old-school-updates-to-the-modern-way/02-reconcile-loop.svg" caption="Pull 模型的 reconcile 循环：agent 每轮拉取 Git、比对期望状态与实际状态，发现漂移就重新 apply。自愈能力来自这个循环的持续性，而不是某次部署的成功。" >}}
+![Pull 模型的 reconcile 循环：agent 每轮拉取 Git、比对期望状态与实际状态，发现漂移就重新 apply。自愈能力来自这个循环的持续性，而不是某次部署的成功。](/images/posts/cncf/1223-gitops-in-2025-from-old-school-updates-to-the-modern-way/02-reconcile-loop.svg)
 
 ## 9. GitOps 的采用：我们处在什么位置
 

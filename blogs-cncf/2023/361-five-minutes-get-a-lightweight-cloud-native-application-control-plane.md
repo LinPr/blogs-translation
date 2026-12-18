@@ -25,8 +25,7 @@
 
 这个工具就是 [VelaD](https://github.com/kubevela/velad)。它能帮助开发者在短短三分钟内，从零开始构建一个基于 K3s 和 KubeVela 的云原生应用控制平面。
 
-{{< figure src="/images/posts/cncf/361-five-minutes-get-a-lightweight-cloud-native-application-control-plane/01-velad-stack.svg"
-    caption="VelaD 拉起的分层结构：一条 velad install 自下而上装完 K3s 与 KubeVela，上层能力再通过 addon 逐个开启。" >}}
+![VelaD 拉起的分层结构：一条 velad install 自下而上装完 K3s 与 KubeVela，上层能力再通过 addon 逐个开启。](/images/posts/cncf/361-five-minutes-get-a-lightweight-cloud-native-application-control-plane/01-velad-stack.svg)
 
 ## **前置条件**
 
@@ -367,8 +366,7 @@ velad load-balancer install --http-port 32355 --https-port 30421 --host=172.19.0
 
 小贴士：其中 IP1 等是 server 节点的 IP 地址。`load-balancer install` 命令会帮用户建立一个转发到 Server 的 Nginx 服务。
 
-{{< figure src="/images/posts/cncf/361-five-minutes-get-a-lightweight-cloud-native-application-control-plane/02-ha-topology.svg"
-    caption="高可用控制平面拓扑：负载均衡器把流量分发到多个 server 节点，节点之间共享同一个外部数据库，任一节点故障不影响控制平面可用性。" >}}
+![高可用控制平面拓扑：负载均衡器把流量分发到多个 server 节点，节点之间共享同一个外部数据库，任一节点故障不影响控制平面可用性。](/images/posts/cncf/361-five-minutes-get-a-lightweight-cloud-native-application-control-plane/02-ha-topology.svg)
 
 5. 在任意 server 节点上打印 kubeconfig 位置，并把文件复制到任何能访问负载均衡节点的位置（例如你的笔记本）。`--external` 标志表示这个 kubeconfig 用于从外部访问集群。
 

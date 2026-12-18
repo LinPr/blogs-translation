@@ -22,19 +22,19 @@ CronJob 的 GA 不只是「把一个 beta API 提升为 v1」——API 本身没
 
 ---
 
-在 Kubernetes v1.21 中，[CronJob](/docs/concepts/workloads/controllers/cron-jobs/) 资源达到了 general availability（GA）。我们还通过实现新的控制器，显著改善了自 Kubernetes v1.19 以来 CronJob 的性能。
+在 Kubernetes v1.21 中，[CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) 资源达到了 general availability（GA）。我们还通过实现新的控制器，显著改善了自 Kubernetes v1.19 以来 CronJob 的性能。
 
 在 Kubernetes v1.20 中，我们为 CronJob 推出了一版修订过的 v2 控制器，最初作为 alpha 特性。Kubernetes 1.21 默认使用新的控制器，CronJob 资源本身现在也已是 GA（group version：`batch/v1`）。
 
 本文会带你了解这次新开发背后的驱动力，简要介绍 Kubernetes 核心控制器的设计，并概述你能从这个改进后的控制器中得到什么。
 
-推动这个 API 提升的动力来自 Kubernetes 的政策选择：[确保 API 走出 beta](/blog/2020/08/21/moving-forward-from-beta/)。该政策旨在防止 API 陷入「永久 beta」状态。多年来，旧的 CronJob 控制器实现收到了社区的大量反馈，其中报告了若干广为人知的[问题](https://github.com/kubernetes/kubernetes/issues/82659)。
+推动这个 API 提升的动力来自 Kubernetes 的政策选择：[确保 API 走出 beta](https://kubernetes.io/blog/2020/08/21/moving-forward-from-beta/)。该政策旨在防止 API 陷入「永久 beta」状态。多年来，旧的 CronJob 控制器实现收到了社区的大量反馈，其中报告了若干广为人知的[问题](https://github.com/kubernetes/kubernetes/issues/82659)。
 
 如果要把 CronJob 的 beta API 直接支持为 GA，现有控制器代码就需要大幅重写。于是 SIG Apps 社区决定引入一个新控制器，逐步替换掉旧的。
 
 ## 控制器是如何工作的？
 
-Kubernetes [控制器](/docs/concepts/architecture/controller/)是控制循环：它们 watch 集群中一个或多个资源的状态，然后在需要的地方做出变更或请求变更。每个控制器都试图把当前集群状态的一部分推向期望状态。
+Kubernetes [控制器](https://kubernetes.io/docs/concepts/architecture/controller/)是控制循环：它们 watch 集群中一个或多个资源的状态，然后在需要的地方做出变更或请求变更。每个控制器都试图把当前集群状态的一部分推向期望状态。
 
 v1 CronJob 控制器的工作方式是：对集群中所有 CronJob 对象做周期性的轮询与清扫，以便对它们采取动作。这是一个单 worker 实现：每 10 秒取回所有 CronJob，逐个遍历，把它们同步到期望状态。这几乎是 5 年前控制器最初写就时的默认做法。事后看来，我们完全可以说，这种做法在大规模下会让 API server 过载。
 
@@ -42,8 +42,7 @@ v1 CronJob 控制器的工作方式是：对集群中所有 CronJob 对象做周
 
 下图展示了信息从 Kubernetes API server 出发，经 shared informer 和队列，流向控制器主体（即负责执行核心功能的 reconciliation loop）的过程：
 
-{{< figure src="/images/posts/kubernetes/369-kubernetes-release-1.21-cronjob-ga/01-controller-flow.svg"
-    caption="标准控制器链路：informer 只把变化的对象交给队列，worker 取 key 处理，处理完按下次到期时间重新入队——没有任何一步需要遍历全部 CronJob。" >}}
+![标准控制器链路：informer 只把变化的对象交给队列，worker 取 key 处理，处理完按下次到期时间重新入队——没有任何一步需要遍历全部 CronJob。](/images/posts/kubernetes/369-kubernetes-release-1.21-cronjob-ga/01-controller-flow.svg)
 
 CronJob 控制器 V2 使用了一个实现了 DelayingInterface 的队列来处理调度方面的事情。这个队列允许在特定时间间隔之后再处理某个元素。每当 CronJob 或其关联的 Job 发生变化，代表该 CronJob 的 key 就会被推入队列。主 handler 弹出这个 key，处理该 CronJob，完成后把 key 推回队列，等待下一个计划时间间隔。这立刻就是一个性能更好的实现，因为它不再需要对所有 CronJob 做线性扫描。除此之外，该控制器还可以通过增加并行处理 CronJob 的 worker 数量来扩展。
 
@@ -57,12 +56,11 @@ CronJob 控制器 V2 使用了一个实现了 DelayingInterface 的队列来处�
 
 下图把两代实现的差别摆在了一起：
 
-{{< figure src="/images/posts/kubernetes/369-kubernetes-release-1.21-cronjob-ga/02-controller-compare.svg"
-    caption="v1 的耗时随 CronJob 总数线性增长，最终把调度窗口挤爆；v2 的耗时只与「这一轮有多少 key 到期」相关，与总量无关。" >}}
+![v1 的耗时随 CronJob 总数线性增长，最终把调度窗口挤爆；v2 的耗时只与「这一轮有多少 key 到期」相关，与总量无关。](/images/posts/kubernetes/369-kubernetes-release-1.21-cronjob-ga/02-controller-compare.svg)
 
 最后补充一点：新控制器暴露了一个直方图指标 `cronjob_controller_cronjob_job_creation_skew_duration_seconds`，它有助于监控 CronJob 计划运行时间与实际创建 Job 时间之间的差值。
 
-希望以上描述足以说明：应当遵循 Kubernetes 项目中制定的准则与标准，即使是你自己写的控制器也一样。如前所述，从 Kubernetes v1.21 起新控制器默认开启；如果你想在上一个版本（1.20）里试试，可以为 kube-controller-manager 启用 `CronJobControllerV2` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)：`--feature-gate="CronJobControllerV2=true"`。
+希望以上描述足以说明：应当遵循 Kubernetes 项目中制定的准则与标准，即使是你自己写的控制器也一样。如前所述，从 Kubernetes v1.21 起新控制器默认开启；如果你想在上一个版本（1.20）里试试，可以为 kube-controller-manager 启用 `CronJobControllerV2` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)：`--feature-gate="CronJobControllerV2=true"`。
 
 ---
 

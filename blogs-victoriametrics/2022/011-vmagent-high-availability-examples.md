@@ -23,7 +23,7 @@ vmagent 同时支持推送（push）与拉取（scrape）指标，下面是两�
 
 ## **Push 模式与高可用**
 
-[](/blog/vmagent-ha-examples/vmagent-ha-1.webp)vmagent push 模型的高可用
+[](https://victoriametrics.com/blog/vmagent-ha-examples/vmagent-ha-1.webp)vmagent push 模型的高可用
 
 多个数据源可以通过以下[受支持的推送协议](https://docs.victoriametrics.com/victoriametrics/vmagent/#features)同时向两组配置完全相同的 [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) 推送数据：
 
@@ -67,7 +67,7 @@ vmagent 节点把入向数据推送到 VictoriaMetrics（存储数据可用[单�
 
 ## **中小负载下的 Pull 模式与高可用**
 
-[](/blog/vmagent-ha-examples/vmagent-ha-2.webp)中小负载下 vmagent pull 模型的高可用
+[](https://victoriametrics.com/blog/vmagent-ha-examples/vmagent-ha-2.webp)中小负载下 vmagent pull 模型的高可用
 
 两个配置完全相同的 vmagent 实例 scrape 同一批目标，并把采集到的指标发送给 VictoriaMetrics（存储数据可用[单机版](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/)或[集群版](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/)）。如果单个 vmagent 实例临时不可用，其余 vmagent 会继续 scrape 指标，从而避免 VictoriaMetrics 中采集数据出现空洞。
 
@@ -99,7 +99,7 @@ vmagent 节点把入向数据推送到 VictoriaMetrics（存储数据可用[单�
 
 ## **高负载下的 Pull 模式与高可用**
 
-[](/blog/vmagent-ha-examples/vmagent-ha-3.webp)高负载下 vmagent pull 模型的高可用
+[](https://victoriametrics.com/blog/vmagent-ha-examples/vmagent-ha-3.webp)高负载下 vmagent pull 模型的高可用
 
 如果单个 vmagent 没有足够的资源 scrape 所需的目标，可以把 scrape 目标分散到一组 vmagent 实例上。这可以通过以下命令行 flag 实现：
 

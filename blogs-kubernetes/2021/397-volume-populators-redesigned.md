@@ -24,9 +24,9 @@
 
 ## 数据源
 
-早先的 Kubernetes 版本已经在 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) API 中加入了 `dataSource` 字段，用于克隆卷以及从快照创建卷。你可以在新建 PVC 时使用 `dataSource` 字段，引用同一命名空间中已存在的 PVC 或 VolumeSnapshot。这同时也改变了正常的供给（provisioning）流程：新 PVC 不再得到一个空卷，而是包含与被克隆的 PVC 或被克隆的 VolumeSnapshot 相同的数据。
+早先的 Kubernetes 版本已经在 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) API 中加入了 `dataSource` 字段，用于克隆卷以及从快照创建卷。你可以在新建 PVC 时使用 `dataSource` 字段，引用同一命名空间中已存在的 PVC 或 VolumeSnapshot。这同时也改变了正常的供给（provisioning）流程：新 PVC 不再得到一个空卷，而是包含与被克隆的 PVC 或被克隆的 VolumeSnapshot 相同的数据。
 
-Volume populators 拥抱同样的设计思路，但把它扩展到任意类型的对象上——只要存在一个[自定义资源](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)来定义数据源，以及一个 populator 控制器来实现相应逻辑。最初的做法是：如果集群上启用了 `AnyVolumeDataSource` feature gate，就直接扩展 `dataSource` 字段以允许任意对象。遗憾的是，这个改动导致了向后兼容性问题，于是新的 `dataSourceRef` 字段应运而生。
+Volume populators 拥抱同样的设计思路，但把它扩展到任意类型的对象上——只要存在一个[自定义资源](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)来定义数据源，以及一个 populator 控制器来实现相应逻辑。最初的做法是：如果集群上启用了 `AnyVolumeDataSource` feature gate，就直接扩展 `dataSource` 字段以允许任意对象。遗憾的是，这个改动导致了向后兼容性问题，于是新的 `dataSourceRef` 字段应运而生。
 
 在 v1.22 中，如果启用了 `AnyVolumeDataSource` feature gate，就会新增 `dataSourceRef` 字段。它的行为与 `dataSource` 类似，区别在于允许指定任意对象。API server 会确保这两个字段的内容始终一致，并且两者都不可变。差异在于创建时刻：`dataSource` 只允许 PVC 或 VolumeSnapshot，并忽略所有其它值；而 `dataSourceRef` 允许大多数类型的对象，在少数不允许的情况下（PVC 之外的核心对象）会产生一个校验错误。
 
@@ -44,8 +44,7 @@ Volume populators 拥抱同样的设计思路，但把它扩展到任意类型�
 
 下图把这条链路串起来：
 
-{{< figure src="/images/posts/kubernetes/397-volume-populators-redesigned/01-populator-flow.svg"
-    caption="带 dataSourceRef 的 PVC 由 populator 控制器接管：先造临时 PVC 与 worker Pod 灌数据，再把 PV 改绑回原 PVC，此前的 PVC 一直处于未绑定状态。" >}}
+![带 dataSourceRef 的 PVC 由 populator 控制器接管：先造临时 PVC 与 worker Pod 灌数据，再把 PV 改绑回原 PVC，此前的 PVC 一直处于未绑定状态。](/images/posts/kubernetes/397-volume-populators-redesigned/01-populator-flow.svg)
 
 > 💡 **译注**：为什么不干脆让 CSI driver 直接支持任意数据源？因为 CSI 规范里 driver 只懂「创建卷、attach、mount」这些存储语义，它无法理解 `Hello` 这类业务 CR 的内容。populator 的做法是把「怎么取数据」这件事从存储层挪到控制器层：CSI 保持通用（永远只造空卷），数据填充成为一个可插拔的控制器 + Pod 镜像。代价是多了一次临时 PVC 和一次 PV 改绑，也正因为如此，这个特性必须依赖 `AnyVolumeDataSource`——只有 PVC 能引用任意对象，这套接管才有入口。
 
@@ -175,7 +174,7 @@ Hello, world!
 
 增强提案 [Volume Populators](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/1495-volume-populators) 包含了该特性的历史与技术实现的丰富细节。
 
-持久卷文档主题中的 [Volume populators and data sources](/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources) 一节，说明了如何在你的集群里使用该特性。
+持久卷文档主题中的 [Volume populators and data sources](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources) 一节，说明了如何在你的集群里使用该特性。
 
 欢迎加入 Kubernetes storage SIG 一起完善这个特性。我们已经有很多不错的想法，也非常欢迎更多人来参与！
 

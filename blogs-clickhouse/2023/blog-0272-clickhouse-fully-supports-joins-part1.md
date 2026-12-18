@@ -55,7 +55,7 @@ ClickHouse 是一个开源的列式 DBMS，为「在海量数据上做超低延�
 
 movies 与 actors 之间是[多对多关系](https://en.wikipedia.org/wiki/Many-to-many_(data_model))。借助 roles 表，这个多对多关系被规范化成两个[一对多关系](https://en.wikipedia.org/wiki/One-to-many_(data_model))：roles 表的每一行都包含 movies 表与 actors 表中 `id` 列的值。
 
-{{< figure src="/images/posts/clickhouse/blog-0272-clickhouse-fully-supports-joins-part1/01-schema.svg" caption="示例数据模型的连接关系：movies 是中心，genres 与 roles 都通过 movie_id 外键指回它；roles 同时带有 actor_id，把「电影 ↔ 演员」的多对多拆成两个一对多。" >}}
+![示例数据模型的连接关系：movies 是中心，genres 与 roles 都通过 movie_id 外键指回它；roles 同时带有 actor_id，把「电影 ↔ 演员」的多对多拆成两个一对多。](/images/posts/clickhouse/blog-0272-clickhouse-fully-supports-joins-part1/01-schema.svg)
 
 
 ## ClickHouse 支持的 JOIN 类型

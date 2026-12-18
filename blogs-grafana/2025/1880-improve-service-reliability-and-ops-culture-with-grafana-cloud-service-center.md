@@ -85,13 +85,13 @@ Service Center 让这些对话更容易、更由数据驱动、也更有影响�
 
 ## 今天就上手 Service Center
 
-Grafana Service Center 对所有 Grafana Cloud 客户免费。服务页由用户创建，也可以通过我们的 [Backstage 模块](/docs/grafana-cloud/alerting-and-irm/service-center/services/?pg=improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center&plcmt=in-text)拉取进来。
+Grafana Service Center 对所有 Grafana Cloud 客户免费。服务页由用户创建，也可以通过我们的 [Backstage 模块](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/services/?pg=improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center&plcmt=in-text)拉取进来。
 
 服务页使用 `service_name` label，所以上手第一件事，就是确认你的 SLO、告警和事故都带有与 Service Center 标识对象中设置的一致的 `service_name` label。仪表盘随后通过 dashboard tags 同步，而 OnCall 信息则来自创建服务定义时添加的团队。
 
 虽然我们尚未打通到你在 Grafana Cloud 中的各项可观测性服务（Application Observability、Kubernetes Monitoring、Frontend Observability、Cloud Provider Observability 和 Database Observability），但我们确实利用了服务的静态元数据链接，把 URL 加到我们的 Kubernetes Monitoring 仪表盘与实体目录页面中。这样就能方便地导航到 Grafana Cloud 开箱即用、有明确观点的那些区域。
 
-想进一步了解如何使用 Service Center，现在就查阅[我们的文档](/docs/plugins/grafana-slo-app/latest/service-center/?pg=improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center&plcmt=in-text)。
+想进一步了解如何使用 Service Center，现在就查阅[我们的文档](https://grafana.com/docs/plugins/grafana-slo-app/latest/service-center/?pg=improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center&plcmt=in-text)。
 
 > 💡 **译注**：SLO 的"错误预算"（error budget）= 1 − SLO 目标。例如 99.9% 的 30 天窗口约有 43 分钟不可用预算。预算长期不消耗通常说明目标过松或指标选错；预算瞬间燃尽则说明目标过紧或系统确实不稳，两种情况都需要回头审视 SLI 定义。
 

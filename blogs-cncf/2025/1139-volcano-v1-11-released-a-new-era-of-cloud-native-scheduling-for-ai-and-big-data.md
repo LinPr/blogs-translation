@@ -48,7 +48,7 @@ Volcano 的新版本将成为 2025 年的一个新里程碑，社区将引入一
 
 > 💡 **译注**：为什么「网络拓扑感知」对 AI 训练特别关键？因为大模型训练是**AllReduce 式的同步通信**：一次迭代里每个 worker 都要和其他 worker 交换梯度。如果调度器把同一个作业的 Pod 随机撒到跨 spine 交换机、甚至跨可用区的机器上，通信就会从「机架内几百 GB/s 的 NVLink/RDMA」退化到「跨交换机甚至跨区的带宽瓶颈」，整个作业被最慢的那条链路拖住——GPU 明明占着，利用率却上不去。所以调度器必须知道「哪台机器挂在哪个 leaf 交换机下」，把通信密集的 Pod 尽量收拢到同一拓扑域内。这也是它和「普通负载均衡」的根本区别：这里要的不是分散，而是聚拢。
 
-{{< figure src="/images/posts/cncf/1139-volcano-v1-11-released-a-new-era-of-cloud-native-scheduling-for-ai-and-big-data/01-topology-aware.svg" caption="同一个训练作业的两种调度结果：拓扑感知把 Pod 收拢到同一交换机域，通信留在机架内的 RDMA/NVLink；散列调度则把 Pod 撒到跨 spine 的机器上，梯度交换退化到最慢的那条链路。" >}}
+![同一个训练作业的两种调度结果：拓扑感知把 Pod 收拢到同一交换机域，通信留在机架内的 RDMA/NVLink；散列调度则把 Pod 撒到跨 spine 的机器上，梯度交换退化到最慢的那条链路。](/images/posts/cncf/1139-volcano-v1-11-released-a-new-era-of-cloud-native-scheduling-for-ai-and-big-data/01-topology-aware.svg)
 
 ## 深入关键特性
 

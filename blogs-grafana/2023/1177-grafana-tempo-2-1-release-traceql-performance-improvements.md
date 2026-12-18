@@ -21,13 +21,13 @@
 
 ---
 
-很高兴我们这次交付的发布周期比上次短得多——[Tempo 2.0 发布](/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)大约在八周前。我们希望在接下来的几个版本中继续保持这个节奏。在此之前，先快速了解 Tempo 的最新进展。如果你想看更深入的内容，别犹豫，直接去看 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md#v211--2023-04-28) 或我们的 [Grafana Tempo 2.1 发布说明](/docs/tempo/latest/release-notes/v2-1/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)。
+很高兴我们这次交付的发布周期比上次短得多——[Tempo 2.0 发布](https://grafana.com/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)大约在八周前。我们希望在接下来的几个版本中继续保持这个节奏。在此之前，先快速了解 Tempo 的最新进展。如果你想看更深入的内容，别犹豫，直接去看 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md#v211--2023-04-28) 或我们的 [Grafana Tempo 2.1 发布说明](https://grafana.com/docs/tempo/latest/release-notes/v2-1/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)。
 
-你也可以看看我们的网络研讨会「[tracing 与 Grafana Tempo 入门](/go/webinar/getting-started-with-tracing-and-grafana-tempo-amer/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)」，现可点播观看。
+你也可以看看我们的网络研讨会「[tracing 与 Grafana Tempo 入门](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo-amer/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)」，现可点播观看。
 
 ## TraceQL 新特性与更新
 
-准备好迎接 [TraceQL](/docs/tempo/latest/traceql/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text) 的新增内容吧——这是为在 Tempo 中选择 trace 而设计的查询语言。首先是语言中新增了 [kind](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/trace/v1/trace.proto#L152) 内建属性。现在这样一个查询可以帮你找出任何响应耗时超过 1s 的端点：
+准备好迎接 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text) 的新增内容吧——这是为在 Tempo 中选择 trace 而设计的查询语言。首先是语言中新增了 [kind](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/trace/v1/trace.proto#L152) 内建属性。现在这样一个查询可以帮你找出任何响应耗时超过 1s 的端点：
 
 `{ kind = server && duration > 1s }`
 
@@ -86,9 +86,9 @@
 
 如果你想了解更多 Grafana Tempo 动态或搜索进展，欢迎加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text) 的 #tempo 频道，在[我们的社区论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)提问，在 [Twitter](https://twitter.com/actually_chores) 上联系我们，或参加我们的[月度社区电话会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时见！
 
-如果你想更贴近「魔法发生的地方」，为什么不看看 Grafana Labs 的[开放职位](/about/careers/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)呢？
+如果你想更贴近「魔法发生的地方」，为什么不看看 Grafana Labs 的[开放职位](https://grafana.com/about/careers/?pg=grafana-tempo-2-1-release-traceql-performance-improvements&plcmt=in-text)呢？
 
-*上手 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 最便捷的方式是使用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费方案现在包含 50GB traces、50GB logs 与 10K series metrics。你可以[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
+*上手 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 最便捷的方式是使用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费方案现在包含 50GB traces、50GB logs 与 10K series metrics。你可以[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
 
 ---
 

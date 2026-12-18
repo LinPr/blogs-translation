@@ -102,7 +102,7 @@ WalShadow 的中位延迟在每次运行中都在 0.4 秒左右，最大值有�
 
 除了延迟，我也检查了两种方法复制出来的数据是否相同。在每个检查点上（总共九次），我比较了源库和两个目标端的行数、求和与 MD5 哈希，全部一致。最后一次检查时，加载表里的全部 85,618,571 行在三处都一致。在后来的 ClickPipes 运行中，所有档位跑完之后源库与目标端的 108,178,569 行也一致。
 
-{{< figure src="/images/posts/clickhouse/blog-0037-a-month-with-walshadow-clickhouse-managed-postgres/01-compare.svg" caption="两条复制路径的分工：ClickPipes 走逻辑复制、延迟由 Sync interval 主导且受管道吞吐上限约束；WalShadow 直接解码物理 WAL，因为 ClickHouse 同时管住源与目标两端，所以延迟几乎恒定。" >}}
+![两条复制路径的分工：ClickPipes 走逻辑复制、延迟由 Sync interval 主导且受管道吞吐上限约束；WalShadow 直接解码物理 WAL，因为 ClickHouse 同时管住源与目标两端，所以延迟几乎恒定。](/images/posts/clickhouse/blog-0037-a-month-with-walshadow-clickhouse-managed-postgres/01-compare.svg)
 
 ## 应用真的只需要写 Postgres 吗？
 

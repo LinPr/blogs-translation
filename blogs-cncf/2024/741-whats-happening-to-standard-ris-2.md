@@ -70,8 +70,7 @@ AWS 客户如今无法在未经事先批准的情况下，把任何折扣 RI 卖
 
 下图把三种工具的取舍放在一起对照。
 
-{{< figure src="/images/posts/cncf/741-whats-happening-to-standard-ris-2/01-selection.svg"
-    caption="三种承诺工具的分工：SP 买的是「每小时基线」，SRI 买的是「最深的折扣但失去流动性」，CRI 买的是「可变更的弹性」，实际方案通常是三者的组合。" >}}
+![三种承诺工具的分工：SP 买的是「每小时基线」，SRI 买的是「最深的折扣但失去流动性」，CRI 买的是「可变更的弹性」，实际方案通常是三者的组合。](/images/posts/cncf/741-whats-happening-to-standard-ris-2/01-selection.svg)
 
 ## 灵活性在于混搭
 

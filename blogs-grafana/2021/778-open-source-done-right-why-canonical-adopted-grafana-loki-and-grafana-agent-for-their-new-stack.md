@@ -84,8 +84,7 @@ Loki，即「日志界的 Prometheus」，在 LMA2 中取代了 Graylog，成为
 
 Grafana Agent 也值得专门表扬。监控非常受益于网络效应：你一起监控的东西越多，就越容易找到关联和根因。让遥测采集变得容易启用，有助于实现这种网络效应：一个 agent 就能采集并转发 metrics、logs 和 distributed traces，这大大降低了把监控铺到大量系统上的成本与复杂度。我们太喜欢 Grafana Agent 了，以至于 LMA2 的自监控能力也将用它来构建！我们预见了两种自监控模式：一种是把数据发往远端的 LMA2 栈（可以类比 Prometheus federation，但覆盖整个栈），另一种是栈监控自身，用于自包含的部署。
 
-{{< figure src="/images/posts/grafana/778-open-source-done-right-why-canonical-adopted-grafana-loki-and-grafana-agent-for-their-new-stack/02-self-monitoring-modes.svg"
-    caption="LMA2 自监控的两种模式：同一个 Grafana Agent，区别只在数据写往远端 LMA2 还是留在本集群内。" >}}
+![LMA2 自监控的两种模式：同一个 Grafana Agent，区别只在数据写往远端 LMA2 还是留在本集群内。](/images/posts/grafana/778-open-source-done-right-why-canonical-adopted-grafana-loki-and-grafana-agent-for-their-new-stack/02-self-monitoring-modes.svg)
 
 ### 一图胜千言
 
@@ -95,8 +94,7 @@ Juju 的声明式特性非常适合用图形来表示。
 
 下面这张图表示的是一个 Juju model 中 LMA2 的部署，以及各个 Charmed Operator 之间如何交互。（注意，图中的内容并非都已实现。）
 
-{{< figure src="/images/posts/grafana/778-open-source-done-right-why-canonical-adopted-grafana-loki-and-grafana-agent-for-their-new-stack/01-lma2-architecture.svg"
-    caption="LMA2 的部署形态：被监控目标由 Grafana Agent 采集，数据进入独立 MicroK8s 集群里的 Loki / Prometheus / Alertmanager，Grafana 作为统一入口，对外只经 Ingress 暴露少数端点。" >}}
+![LMA2 的部署形态：被监控目标由 Grafana Agent 采集，数据进入独立 MicroK8s 集群里的 Loki / Prometheus / Alertmanager，Grafana 作为统一入口，对外只经 Ingress 暴露少数端点。](/images/posts/grafana/778-open-source-done-right-why-canonical-adopted-grafana-loki-and-grafana-agent-for-their-new-stack/01-lma2-architecture.svg)
 
 如前所述，由 Grafana Agent 对栈做自监控是我们期待很快实现的功能。同样，我们正在把 Ingress controller 做成 charm（Juju 社区把创建 Charmed Operator 的过程称为 charming），这样我们就能对外暴露各种端点，以便从 [MicroK8s](https://microk8s.io/) 集群外部监控或接收数据——出于可靠性考虑，我们希望 LMA2 托管在一个专用的 MicroK8s 集群里，与被监控的工作负载尽量少共享基础设施。需要暴露到 MicroK8s 集群外部的端点有：
 

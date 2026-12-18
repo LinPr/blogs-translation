@@ -79,7 +79,7 @@ ARM 的指令集架构以高效功耗与精简执行著称，这与 ClickHouse �
 - **处理实例规格与架构跳变：** 为了让混合实例类型下的自动扩缩容顺畅，我们调整了 m6gd 实例的内存分配使其与 m7gd 对齐，避免出现无法调度的 Pod。我们还实现了动态 Pod 分配，通过 webhook 改动节点选择，把小于 236Gi 的 Pod 引导到 ARM 实例。此外，我们对容量做了超额配置并优化了 autoscaler 逻辑，以应对「架构跳变」——Pod 可能先被调度到较大的 x86 实例上，之后又可能被缩减到较小的 ARM 实例。
 - **数据迁移：** 这一步不需要，因为 ClickHouse Cloud 天然是存算分离的。
 
-{{< figure src="/images/posts/clickhouse/blog-0507-graviton-boosts-clickhouse-cloud-performance/01-flow.svg" caption="迁移的四段路径：先做兼容性与基准评估，再用 m7gd/m6gd 混合实例选型，然后按 cohort 灰度切换，最后全量落在 arm64；任一阶段出现性能回退或兼容问题即回滚到上一 cohort。" >}}
+![迁移的四段路径：先做兼容性与基准评估，再用 m7gd/m6gd 混合实例选型，然后按 cohort 灰度切换，最后全量落在 arm64；任一阶段出现性能回退或兼容问题即回滚到上一 cohort。](/images/posts/clickhouse/blog-0507-graviton-boosts-clickhouse-cloud-performance/01-flow.svg)
 
 ### 当前状态（全球范围，2025 年 1 月 20 日）
 

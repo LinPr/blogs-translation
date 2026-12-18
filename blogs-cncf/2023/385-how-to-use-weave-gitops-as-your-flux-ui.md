@@ -44,8 +44,7 @@ GitOps Run 所做的不止是初始化。你会看到改动几乎实时同步，
 
 下图示意 GitOps Run 的 direct 模式与标准 GitOps 回环的差别：
 
-{{< figure src="/images/posts/cncf/385-how-to-use-weave-gitops-as-your-flux-ui/01-gitops-run.svg"
-    caption="direct 模式下本地改动被直接同步到集群以加速迭代，满意后再走 PR 回流到 Git 仓库，兼顾反馈速度与 Git 作为唯一事实源。" >}}
+![direct 模式下本地改动被直接同步到集群以加速迭代，满意后再走 PR 回流到 Git 仓库，兼顾反馈速度与 Git 作为唯一事实源。](/images/posts/cncf/385-how-to-use-weave-gitops-as-your-flux-ui/01-gitops-run.svg)
 
 看这段短视频，感受一下它的美观和易用：
 

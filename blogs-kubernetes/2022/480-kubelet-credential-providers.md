@@ -21,7 +21,7 @@
 
 ---
 
-Kubernetes v1.26 引入了对 [*kubelet 凭据提供者插件*](/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/) 的正式可用（GA）支持，提供了一个可扩展的插件框架，用于为任意容器镜像仓库动态获取凭据。
+Kubernetes v1.26 引入了对 [*kubelet 凭据提供者插件*](https://kubernetes.io/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/) 的正式可用（GA）支持，提供了一个可扩展的插件框架，用于为任意容器镜像仓库动态获取凭据。
 
 ## 背景
 
@@ -37,8 +37,7 @@ Kubernetes v1.20 引入了对 kubelet 凭据提供者插件的 alpha 支持，�
 
 kubelet 与 exec 插件二进制之间通过 stdio（stdin、stdout 和 stderr）通信，收发的是 JSON 序列化的、带 api 版本的类型。如果启用了 exec 插件，并且 kubelet 需要为某个匹配到插件的镜像获取认证信息，kubelet 就会执行该插件二进制，并通过 stdin 传入 `CredentialProviderRequest` API。随后 exec 插件与容器镜像仓库通信，动态获取凭据，再把凭据以 `CredentialProviderResponse` API 的编码响应形式，通过 stdout 返回给 kubelet。
 
-{{< figure src="/images/posts/kubernetes/480-kubelet-credential-providers/01-plugin-flow.svg"
-    caption="凭据提供者插件的调用链路：kubelet 按 matchImages 选中插件二进制，经 stdin 传入 CredentialProviderRequest，插件自行访问镜像仓库换取凭据，再把 CredentialProviderResponse 从 stdout 交回；返回的 cacheDuration 与 cacheKeyType 决定后续拉取能否复用这份凭据。" >}}
+![凭据提供者插件的调用链路：kubelet 按 matchImages 选中插件二进制，经 stdin 传入 CredentialProviderRequest，插件自行访问镜像仓库换取凭据，再把 CredentialProviderResponse 从 stdout 交回；返回的 cacheDuration 与 cacheKeyType 决定后续拉取能否复用这份凭据。](/images/posts/kubernetes/480-kubelet-credential-providers/01-plugin-flow.svg)
 
 从 kubelet 收到凭据后，插件还可以指明这些凭据能缓存多久，以避免 kubelet 为后续对同一仓库的镜像拉取请求重复执行插件。在插件未指定缓存时长的情况下，可以由 kubelet 指定一个默认缓存时长（详见下文）。
 
@@ -100,7 +99,7 @@ providers:
   defaultCacheDuration: 1m
 ```
 
-更多配置细节，见 [Kubelet Credential Providers](/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/)。
+更多配置细节，见 [Kubelet Credential Providers](https://kubernetes.io/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/)。
 
 ## 参与其中
 

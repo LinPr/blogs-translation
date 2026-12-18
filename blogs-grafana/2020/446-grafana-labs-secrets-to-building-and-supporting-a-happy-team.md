@@ -21,9 +21,9 @@
 
 ---
 
-Grafana Labs 非常自豪地入选了 Inc. 2020 年 [Best Workplaces](https://www.inc.com/profile/grafana-labs) 榜单，这份荣誉直接来自团队成员[问卷](/blog/2020/05/06/grafana-labs-named-one-of-inc.s-2020-best-workplaces/)的结果。在回应该问卷的 Grafanistas 中，98% 表示自己对工作满意、为公司工作而自豪。
+Grafana Labs 非常自豪地入选了 Inc. 2020 年 [Best Workplaces](https://www.inc.com/profile/grafana-labs) 榜单，这份荣誉直接来自团队成员[问卷](https://grafana.com/blog/2020/05/06/grafana-labs-named-one-of-inc.s-2020-best-workplaces/)的结果。在回应该问卷的 Grafanistas 中，98% 表示自己对工作满意、为公司工作而自豪。
 
-打造一家能支撑并留住团队成员的公司，是 Grafana Labs 使命的核心。在 [GrafanaCONline](/about/events/grafanacon/2020/) 的闭幕演讲中，People Ops 副总裁 Alice Farrell 详细解释了这件事到底怎么做。
+打造一家能支撑并留住团队成员的公司，是 Grafana Labs 使命的核心。在 [GrafanaCONline](https://grafana.com/about/events/grafanacon/2020/) 的闭幕演讲中，People Ops 副总裁 Alice Farrell 详细解释了这件事到底怎么做。
 
 关键要素包括：在创业早期就引入 People Ops 团队、坚持 remote-first、以及营造一种支撑成员的文化。这些因素共同促成了 Grafana Labs 过去几年的增长。
 
@@ -83,7 +83,7 @@ People Ops 掌握情况的一个重要方式，是让人员策略“建立在信
 
 远程工作吸引人的主要理由：- 可以在任何地方工作的灵活性 - 节省成本 - 更多时间陪伴家人、宠物或所爱之人 - 在家工作提升生产力
 
-正如 Farrell 所指出的，当时世界大部分地区都在[远程工作](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/)，而 Twitter、Facebook 这样的公司已经宣布将把远程作为许多员工的永久选项。
+正如 Farrell 所指出的，当时世界大部分地区都在[远程工作](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/)，而 Twitter、Facebook 这样的公司已经宣布将把远程作为许多员工的永久选项。
 
 远程工作有各种形态（见下文），但她说，人们不该根据过去几个月的体验来判断自己是否喜欢它。毕竟，很多人不仅要平衡工作与在家带娃，还因为封城哪儿都去不了。“所有这些都会造成高得多的压力水平。”
 
@@ -165,7 +165,7 @@ Farrell 说，她预计 Grafana Labs 未来会变得更有结构。但她补充�
 
 当然，还有提升空间。“我们在招人！”Farrell 说。
 
-访问[招聘](/about/careers/)页面了解 Grafana Labs 的空缺职位。
+访问[招聘](https://grafana.com/about/careers/)页面了解 Grafana Labs 的空缺职位。
 
 ## 总结
 

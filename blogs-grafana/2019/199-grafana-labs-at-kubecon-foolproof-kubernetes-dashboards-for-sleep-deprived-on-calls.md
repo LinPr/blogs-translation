@@ -59,11 +59,11 @@ Grafana Labs 的 UX 总监 David Kaltschmidt 就碰上过——他当时的合�
 
 **模板变量（Templated Variables）**：没必要给 Kubernetes 的每个节点都做一个仪表盘，因为被跟踪的那些量——比如 CPU 使用率或每核使用率——在所有节点上都出现在同一套面板布局里。
 
-在 Grafana 里，节点可以注册成[模板变量](/docs/reference/templating/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)，用户通过下拉框就能在所有实例之间切换。「如果你足够聪明，」Kaltschmidt 说，「还可以把这件事做成更高一层的模板变量，用来在多个数据源之间切换。这样你基本上就能访问一大堆不同的集群。」
+在 Grafana 里，节点可以注册成[模板变量](https://grafana.com/docs/reference/templating/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)，用户通过下拉框就能在所有实例之间切换。「如果你足够聪明，」Kaltschmidt 说，「还可以把这件事做成更高一层的模板变量，用来在多个数据源之间切换。这样你基本上就能访问一大堆不同的集群。」
 
 **有章法的仪表盘（Methodical Dashboards）**：有几个仪表盘方法论，能帮你在 Kubernetes 的各个维度上理清「可能出什么问题」。
 
-对服务而言，RED 方法衡量每个服务的请求率、错误率和耗时。可以看看 Tom Wilkie 对这套方法的[综述](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)。
+对服务而言，RED 方法衡量每个服务的请求率、错误率和耗时。可以看看 Tom Wilkie 对这套方法的[综述](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)。
 
 对资源而言，[USE 方法](http://www.brendangregg.com/usemethod.html)衡量利用率（utilization）、饱和度（saturation）和错误（errors）。在下面的例子里，这些仪表盘来自 [Kubernetes monitoring mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin)。
 
@@ -139,7 +139,7 @@ Kaltschmidt 还建议把图表按 Y 轴归一化，「这样你能立刻感觉�
 
 「我一直在展示的这些 mixin 是用 Jsonnet 写的，但你完全可以把里面的查询抽出来，用在你自己的仪表盘实践中。想看看别人怎么用 Prometheus 监控 Kubernetes，这是非常好的材料，」Kaltschmidt 说。
 
-想了解更多关于 Kubernetes mixin 的信息，可以看[这篇博客](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)。
+想了解更多关于 Kubernetes mixin 的信息，可以看[这篇博客](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls&plcmt=in-text)。
 
 ### 未来的辅助工具
 

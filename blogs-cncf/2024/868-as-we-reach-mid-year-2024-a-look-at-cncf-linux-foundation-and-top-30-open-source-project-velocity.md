@@ -35,8 +35,7 @@
 
 下图说明这套活跃度数据是怎么从仓库变成图表的：
 
-{{< figure src="/images/posts/cncf/868-as-we-reach-mid-year-2024-a-look-at-cncf-linux-foundation-and-top-30-open-source-project-velocity/01-pipeline.svg"
-    caption="活跃度报告的生成链路：cncf/velocity 的脚本抓取 GitHub 上的提交、作者、PR 与 issue 数据，汇总成当期报告，并画成可交互的 Google Sheets 气泡图。" >}}
+![活跃度报告的生成链路：cncf/velocity 的脚本抓取 GitHub 上的提交、作者、PR 与 issue 数据，汇总成当期报告，并画成可交互的 Google Sheets 气泡图。](/images/posts/cncf/868-as-we-reach-mid-year-2024-a-look-at-cncf-linux-foundation-and-top-30-open-source-project-velocity/01-pipeline.svg)
 
 **CNCF 项目 —— 最近 12 个月**（[交互式图表](https://docs.google.com/spreadsheets/d/1FyVjdO9kMnz4hmEkyYLpl101cBDg_ZGHMkR5j_ce5JU/edit?gid=976519966#gid=976519966)）
 

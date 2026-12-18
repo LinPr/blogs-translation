@@ -38,8 +38,7 @@ Envoy Gateway 是一个 CNCF 开源项目，用来把 Envoy Proxy 当作独立�
 
 而 gateway api 是多层设计的：
 
-{{< figure src="/images/posts/cncf/1465-ingress-nginx-to-envoy-gateway-migration-on-cncf-internal-services-cluster/01-layering.svg"
-    caption="两种入口层的结构差异：ingress-nginx 把所有行为压进一份 conf 和注解，Gateway API 把实现、监听器与路由拆成三层对象。" >}}
+![两种入口层的结构差异：ingress-nginx 把所有行为压进一份 conf 和注解，Gateway API 把实现、监听器与路由拆成三层对象。](/images/posts/cncf/1465-ingress-nginx-to-envoy-gateway-migration-on-cncf-internal-services-cluster/01-layering.svg)
 
 基于这个设计，可以为每个 `HTTPRoute` 和/或 `TLSRoute` 单独创建一个 `Gateway` 对象（每个 `Gateway` 在集群里都会创建一个 `LoadBalancer` 类型的 Service）。
 
@@ -207,8 +206,7 @@ spec:
 
 下图把这次迁移的流量路径与配置对象对应关系画出来：
 
-{{< figure src="/images/posts/cncf/1465-ingress-nginx-to-envoy-gateway-migration-on-cncf-internal-services-cluster/02-request-path.svg"
-    caption="迁移后的请求路径：云 LB 经固定 NodePort 打到共享 Gateway，再按 hostname 分给各服务的 HTTPRoute，后端 HTTPS 由 BackendTLSPolicy 声明。" >}}
+![迁移后的请求路径：云 LB 经固定 NodePort 打到共享 Gateway，再按 hostname 分给各服务的 HTTPRoute，后端 HTTPS 由 BackendTLSPolicy 声明。](/images/posts/cncf/1465-ingress-nginx-to-envoy-gateway-migration-on-cncf-internal-services-cluster/02-request-path.svg)
 
 ## 排障
 

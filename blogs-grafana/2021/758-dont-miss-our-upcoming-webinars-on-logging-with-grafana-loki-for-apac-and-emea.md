@@ -20,23 +20,23 @@
 
 ---
 
-想进一步了解 [Grafana Loki](/oss/loki/?pg=dont-miss-our-upcoming-webinars-on-logging-with-grafana-loki-for-apac-and-emea&plcmt=in-text) —— 我们受 [Prometheus](/oss/prometheus/?pg=dont-miss-our-upcoming-webinars-on-logging-with-grafana-loki-for-apac-and-emea&plcmt=in-text) 启发而做的开源日志聚合方案 —— 吗？请务必报名参加我们即将举办的两场直播研讨会，它们被安排在 EMEA 与 APAC 友好的时段。我们知道社区成员遍布全球，也很高兴能在不同时间举办这些研讨会，让更多人参与直播与问答环节。
+想进一步了解 [Grafana Loki](https://grafana.com/oss/loki/?pg=dont-miss-our-upcoming-webinars-on-logging-with-grafana-loki-for-apac-and-emea&plcmt=in-text) —— 我们受 [Prometheus](https://grafana.com/oss/prometheus/?pg=dont-miss-our-upcoming-webinars-on-logging-with-grafana-loki-for-apac-and-emea&plcmt=in-text) 启发而做的开源日志聚合方案 —— 吗？请务必报名参加我们即将举办的两场直播研讨会，它们被安排在 EMEA 与 APAC 友好的时段。我们知道社区成员遍布全球，也很高兴能在不同时间举办这些研讨会，让更多人参与直播与问答环节。
 
-## [Loki 入门（EMEA）](/go/webinar/loki-getting-started-emea/?pg=blog&plcmt=in-text)
+## [Loki 入门（EMEA）](https://grafana.com/go/webinar/loki-getting-started-emea/?pg=blog&plcmt=in-text)
 
 **10 月 21 日（周四），10:00 CET / 08:00 UTC**
 
 在这场研讨会中，你会听到 Loki 的关键优势，并观看一组新的查询语言特性的现场演示 —— 这些特性让你能在查询时提取更多标签，从而实现只受你想象力限制的查询可能。你还会学到如何从日志生成指标，以及如何用强大的 Prometheus 风格告警规则对日志做告警。
 
-[在此报名参加该场研讨会](/go/webinar/loki-getting-started-emea/?pg=blog&plcmt=in-text)。
+[在此报名参加该场研讨会](https://grafana.com/go/webinar/loki-getting-started-emea/?pg=blog&plcmt=in-text)。
 
-## [用 Grafana Loki 管理日志数据隐私（APAC）](/go/webinar/apac-managing-log-privacy-with-loki/?pg=blog&plcmt=in-text)
+## [用 Grafana Loki 管理日志数据隐私（APAC）](https://grafana.com/go/webinar/apac-managing-log-privacy-with-loki/?pg=blog&plcmt=in-text)
 
 **10 月 20 日（周三）13:00 AET，03:00 UTC**
 
 数据隐私相关的法律既复杂又在快速变化。组织往往难以弄清自己的责任、落地正确的隐私策略，也难以界定哪些数据必须纳入其中。GDPR、CCPA 等法规把日志聚合平台视为数据存储（data store），因此它们必须被纳入合规就绪评估。在这场研讨会中，我们将会看到 Grafana Loki 如何帮助组织满足这些要求。
 
-[在此报名参加该场研讨会](/go/webinar/apac-managing-log-privacy-with-loki/?pg=blog&plcmt=in-text)。
+[在此报名参加该场研讨会](https://grafana.com/go/webinar/apac-managing-log-privacy-with-loki/?pg=blog&plcmt=in-text)。
 
 > 💡 **译注**：这里的分野值得留意。Loki 的设计取向是「只索引标签、不索引全文」，日志内容本身按块压缩存放在对象存储里 —— 从数据治理角度看，这意味着整条原始日志会被长期保留，因此它确实是一个 data store，而不是一个「查完即弃的临时视图」。GDPR 的「被遗忘权」、CCPA 的「删除请求」都会直接落到「你能不能按用户维度定位并删除一批日志」这个问题上，而 Loki 的标签体系恰好是定位这些日志的主要抓手。所以「能从日志生成指标」和「能按需删除日志」看似是两件事，实际共用同一套 label 设计。
 

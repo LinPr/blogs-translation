@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-本周我们重点介绍 Hacktoberfest 期间为 Grafana 项目做贡献的人，分享本周早些时候我们发的一篇关于用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text) 和 Grafana 监控家用设备的文章，还有 SoftwareMill 如何跨环境管理他们的 dashboard，等等。
+本周我们重点介绍 Hacktoberfest 期间为 Grafana 项目做贡献的人，分享本周早些时候我们发的一篇关于用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text) 和 Grafana 监控家用设备的文章，还有 SoftwareMill 如何跨环境管理他们的 dashboard，等等。
 
 有想在这里分享的文章？[联系我们](mailto:hello@grafana.com)！
 
@@ -60,7 +60,7 @@
 
 #### 博客圈精选
 
-[**Pro Tips：用 Prometheus 与 Grafana 监控用电量**](/blog/2018/11/01/pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage/?utm_source=blog&utm_campaign=timeshift_67&pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text)：荷兰咨询公司 Snow 的 Linux 工程师 Erwin de Keijzer 在 GrafanaCon EU 上讲了如何用 Prometheus 和 Grafana 监控……自家洗衣机的用电量。一场关于完全不同规模监控的精彩演讲。
+[**Pro Tips：用 Prometheus 与 Grafana 监控用电量**](https://grafana.com/blog/2018/11/01/pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage/?utm_source=blog&utm_campaign=timeshift_67&pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text)：荷兰咨询公司 Snow 的 Linux 工程师 Erwin de Keijzer 在 GrafanaCon EU 上讲了如何用 Prometheus 和 Grafana 监控……自家洗衣机的用电量。一场关于完全不同规模监控的精彩演讲。
 
 [**管理多套 Grafana 实例**](https://blog.softwaremill.com/managing-multiple-grafana-instances-75d999625c15)：这篇文章深入讲了 [SoftwareMill](https://softwaremill.com/) 如何用 [Utkarsh Bhantagar](https://github.com/utkarshcmu/) 开发的 [Wizzy](https://github.com/utkarshcmu/wizzy) 来管理 Grafana dashboard 的存储、管理与跨环境同步。
 
@@ -126,7 +126,7 @@
 
 这就是本期 TimeShift 的全部内容。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_67&pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_67&pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_67&pg=timeshiftgrafanabuzz-1w-issue-67&plcmt=in-text)。
 
 ## 总结
 

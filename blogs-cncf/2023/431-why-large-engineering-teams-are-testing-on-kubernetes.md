@@ -82,8 +82,7 @@ Docker Compose 路线的另一个问题是成本往往是隐藏的：笔记本�
 
 这种「轻量」的交互能慢慢在你的团队里建立舒适感——毕竟，这正是「DevOps」本该捕捉到的理想状态！
 
-{{< figure src="/images/posts/cncf/431-why-large-engineering-teams-are-testing-on-kubernetes/01-three-phases.svg"
-    caption="开发环境的三阶段演进：从「每人一台机器各自漂移」，到「容器编排强制同步依赖」，再到「依赖交给集群、笔记本只留薄 CLI」；每一阶段都在解决上一阶段的成本，也把成本转移到了新的位置。" >}}
+![开发环境的三阶段演进：从「每人一台机器各自漂移」，到「容器编排强制同步依赖」，再到「依赖交给集群、笔记本只留薄 CLI」；每一阶段都在解决上一阶段的成本，也把成本转移到了新的位置。](/images/posts/cncf/431-why-large-engineering-teams-are-testing-on-kubernetes/01-three-phases.svg)
 
 ## 如何与共享集群交互
 
@@ -98,8 +97,7 @@ Docker Compose 路线的另一个问题是成本往往是隐藏的：笔记本�
 
 在一般层面上，你需要划分出「被测服务」（services under test）和其余「稳定依赖」（stable dependencies）。依赖可以按需拉起，比如基于命名空间的做法；也可以由一个始终存在、通过 CI/CD 工作流持续更新的共享层来满足，比如基于请求路由的做法。
 
-{{< figure src="/images/posts/cncf/431-why-large-engineering-teams-are-testing-on-kubernetes/02-two-modes.svg"
-    caption="同一个共享集群里并存的两种服务：需要频繁改动的服务走「开发模式」由 Skaffold 同步，其余依赖走「依赖模式」用 Helm/Helmfile 直接部署预构建镜像。" >}}
+![同一个共享集群里并存的两种服务：需要频繁改动的服务走「开发模式」由 Skaffold 同步，其余依赖走「依赖模式」用 Helm/Helmfile 直接部署预构建镜像。](/images/posts/cncf/431-why-large-engineering-teams-are-testing-on-kubernetes/02-two-modes.svg)
 
 > 💡 **译注**：这两种模式的差别不只是「要不要重新构建」，而是决定了一个请求的**归属**。开发模式下，请求必须被路由到你自己的那份 Pod 上；依赖模式下，所有开发者共用同一批 Pod 就够。因此「按命名空间隔离」的做法要为每个开发者复制一整套依赖（成本高），而「按请求路由」的做法只需复制被测服务本身（成本低），代价是必须能在流量层把请求打上标签并识别出来——这也是 Signadot 这类产品要解决的难点。
 

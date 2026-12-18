@@ -26,13 +26,13 @@
 
 ### 多语言文档 <i class="fa-solid fa-language"></i> {#multilingual-documentation}
 
-今年的一大成就是实现了多语言支持——我们上线了[本地化文档](/blog/2024/docs-localized/)。得益于各本地化团队的努力，超过 120 个页面被从英文翻译为其他语言。可用的翻译包括：
+今年的一大成就是实现了多语言支持——我们上线了[本地化文档](https://opentelemetry.io/blog/2024/docs-localized/)。得益于各本地化团队的努力，超过 120 个页面被从英文翻译为其他语言。可用的翻译包括：
 
-- [中文](/zh/)
-- [法语](/fr/)
-- [日语](/ja/)
-- [葡萄牙语](/pt/)
-- [西班牙语](/es/)
+- [中文](https://opentelemetry.io/zh/)
+- [法语](https://opentelemetry.io/fr/)
+- [日语](https://opentelemetry.io/ja/)
+- [葡萄牙语](https://opentelemetry.io/pt/)
+- [西班牙语](https://opentelemetry.io/es/)
 
 衷心感谢每一位为这一倡议做出贡献的人。这些翻译让 OpenTelemetry 更易获得，提升了全球受众的用户体验。
 
@@ -44,8 +44,8 @@
 
 关键 IA 更新包括：
 
-- 把 `Instrumentation` 章节更名为 [Language APIs & SDKs](/docs/languages/)，以更好反映其用途、为用户设更清晰的预期。
-- 把 `Automatic Instrumentation` 移入新的 [Zero-code Instrumentation](/docs/zero-code/) 章节，更清晰地区分插桩 API & SDK 与 Java agent 这类用于注入遥测数据的工具。
+- 把 `Instrumentation` 章节更名为 [Language APIs & SDKs](https://opentelemetry.io/docs/languages/)，以更好反映其用途、为用户设更清晰的预期。
+- 把 `Automatic Instrumentation` 移入新的 [Zero-code Instrumentation](https://opentelemetry.io/docs/zero-code/) 章节，更清晰地区分插桩 API & SDK 与 Java agent 这类用于注入遥测数据的工具。
 - 在这些更新之后，Java SIG [提出][proposed]并[重组了他们的文档][java-reorg]，对内容结构和清晰度做了大量改进。这项工作主要体现在以下 PR：
   - [Refactor Java SDK and configuration #4966][#4966]
   - [Refactor Java instrumentation #5276][#5276]

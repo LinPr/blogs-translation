@@ -109,7 +109,7 @@ JOSH BERKUS：那会写进 release notes。我是说，记住一点：Kubernetes
 
 不过，事情总会发生，我们偶尔还是得做这种改动。到目前为止，我们告知用户的主要方式就是 release notes。如果你看[当前的 release notes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#no-really-you-must-do-this-before-you-upgrade)，现在里面其实有两处算是破坏性变更。
 
-其中一处和[优先级与抢占（priority and preemption）](/docs/concepts/scheduling-eviction/pod-priority-preemption/)有关：抢占现在默认开启，这让行为不端的用户可以以新的方式制造麻烦。另一处我得去翻 release notes 才能想起来是什么……
+其中一处和[优先级与抢占（priority and preemption）](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)有关：抢占现在默认开启，这让行为不端的用户可以以新的方式制造麻烦。另一处我得去翻 release notes 才能想起来是什么……
 
 TIM PEPPER：[JSON 大小写敏感性](https://github.com/kubernetes/kubernetes/issues/64612)。
 

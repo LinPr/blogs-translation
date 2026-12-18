@@ -17,13 +17,13 @@
 
 ## 导读
 
-在可观测性领域，似乎人人都在讨论如何降低成本、控制 [Prometheus 指标的爆炸式增长](/blog/2022/10/20/how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes/?pg=blog&plcmt=body-txt)。这不奇怪——我们最近对用户环境的分析表明，**生成的指标中有 20% 到 50% 从未被使用**，但用户仍然在为它们付费。（全文分 2 个小节展开。）
+在可观测性领域，似乎人人都在讨论如何降低成本、控制 [Prometheus 指标的爆炸式增长](https://grafana.com/blog/2022/10/20/how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes/?pg=blog&plcmt=body-txt)。这不奇怪——我们最近对用户环境的分析表明，**生成的指标中有 20% 到 50% 从未被使用**，但用户仍然在为它们付费。（全文分 2 个小节展开。）
 
 ---
 
-我们对这个问题的答案是 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)——Grafana Cloud 中的一项指标管理与基数优化功能，它通过聚合来消除[未使用与部分使用的指标](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)。有了 Adaptive Metrics，你只为**你使用的**指标付费，而不是为开发团队生成的指标付费。事实上，自我们 5 月推出 Adaptive Metrics 以来，一些早期采用者已经能够砍掉多达 25% 的时间序列，在此过程中省下了数万美元。
+我们对这个问题的答案是 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)——Grafana Cloud 中的一项指标管理与基数优化功能，它通过聚合来消除[未使用与部分使用的指标](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)。有了 Adaptive Metrics，你只为**你使用的**指标付费，而不是为开发团队生成的指标付费。事实上，自我们 5 月推出 Adaptive Metrics 以来，一些早期采用者已经能够砍掉多达 25% 的时间序列，在此过程中省下了数万美元。
 
-现在我们让发现潜在节省变得更简单了：全新的 UX 引入了新的工作流程，用于查看你定制的[推荐（recommendations）](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#recommendations-service)与[聚合（aggregations）](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#aggregations-service)。本文中，我们会重点介绍这些新变化，然后演示如何在你自己的可观测性技术栈上使用它们。
+现在我们让发现潜在节省变得更简单了：全新的 UX 引入了新的工作流程，用于查看你定制的[推荐（recommendations）](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#recommendations-service)与[聚合（aggregations）](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#aggregations-service)。本文中，我们会重点介绍这些新变化，然后演示如何在你自己的可观测性技术栈上使用它们。
 
 ### Adaptive Metrics 现在有了新的 UI
 
@@ -41,7 +41,7 @@ Adaptive Metrics 插件可以在 **Apps** 下找到。你也可以在导航栏�
 
 ### 第 2 步：从推荐开始
 
-**Recommendations** 标签页是你使用 Adaptive Metrics 的起点。进入该标签页，查看[推荐的聚合规则](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#aggregations-service:~:text=recommended_action%20denotes%20the%20recommended%20change%20from%20your%20current%20rules.%20Valid%20values%20are%20add%2C%20keep%2C%20remove%2C%20and%20update.)。推荐按规模排序，从最上面时间序列削减最多的，到最下面削减最少的。
+**Recommendations** 标签页是你使用 Adaptive Metrics 的起点。进入该标签页，查看[推荐的聚合规则](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#aggregations-service:~:text=recommended_action%20denotes%20the%20recommended%20change%20from%20your%20current%20rules.%20Valid%20values%20are%20add%2C%20keep%2C%20remove%2C%20and%20update.)。推荐按规模排序，从最上面时间序列削减最多的，到最下面削减最少的。
 
 如上所示，我们看到一条为指标 `promtail_log_entries_bytes_bucket` 添加聚合规则的建议。如果我们想看到某条建议的更多细节，可以展开该行。
 
@@ -73,7 +73,7 @@ Adaptive Metrics 插件可以在 **Apps** 下找到。你也可以在导航栏�
 1. **下载全部推荐。** 点击 **download** 按钮，会下载一个包含你当前所有推荐的 recommendations.json 文件。如果你当前已经应用了任何规则，它们也会包含在文件里。在这个例子里，我是通过下载文件来应用全部推荐。
 2. **复制单条规则。** 如果你想要更精准的做法，点击 **Copy rule JSON** 按钮，它会把单条规则直接复制到剪贴板。
 
-从那里，你可以通过 CLI 或 API 应用你的推荐。如果你是第一次设置推荐，请到我们的文档页面，按 [CLI 工作流](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#cli-workflow)或 [API 工作流](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#adaptive-metrics-api)的说明应用推荐。我个人更偏好 API，因为我觉得用一条简单的 bash 命令就能应用规则。
+从那里，你可以通过 CLI 或 API 应用你的推荐。如果你是第一次设置推荐，请到我们的文档页面，按 [CLI 工作流](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#cli-workflow)或 [API 工作流](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#adaptive-metrics-api)的说明应用推荐。我个人更偏好 API，因为我觉得用一条简单的 bash 命令就能应用规则。
 
 ### 第 4 步：在 Current rules 标签页验证已应用的规则
 
@@ -117,7 +117,7 @@ Adaptive Metrics 现在对所有 Grafana Cloud Pro 与 Cloud Advanced 用户自�
 
 最后，如果你想提供反馈，或者对 Adaptive Metrics 有功能需求，请告诉我们！在 Grafana 社区论坛的 [Grafana Cloud 版块](https://community.grafana.com/c/grafanacloud/34?pg=blog&plcmt=body-txt)留下问题或评论。
 
-*Grafana Cloud 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们提供慷慨的永久免费额度以及适配各种场景的付费计划。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们提供慷慨的永久免费额度以及适配各种场景的付费计划。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

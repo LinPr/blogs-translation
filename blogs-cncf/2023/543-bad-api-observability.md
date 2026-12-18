@@ -97,8 +97,7 @@ REST API 也许是当下的默认选择，但 GraphQL 与 gRPC 这类较新的�
 
 下图说明了为什么 trace 的起点必须放在网关：
 
-{{< figure src="/images/posts/cncf/543-bad-api-observability/01-trace-at-gateway.svg"
-    caption="同一个入口下的四类去向：被限流、认证失败、缓存命中的请求都在网关处结束，只有一部分真正转发到上游微服务。把 trace 起点放在微服务，前三类请求在可观测性里等于不存在。" >}}
+![同一个入口下的四类去向：被限流、认证失败、缓存命中的请求都在网关处结束，只有一部分真正转发到上游微服务。把 trace 起点放在微服务，前三类请求在可观测性里等于不存在。](/images/posts/cncf/543-bad-api-observability/01-trace-at-gateway.svg)
 
 以上就是应当避免的 7 个 API 可观测性坑。让你的 API 可观测，让你的用户满意！
 

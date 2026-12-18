@@ -19,13 +19,13 @@
 
 ---
 
-目前已有一份[详细的、实验性规范](/docs/specs/otel/compatibility/prometheus_and_openmetrics/)描述如何在 [OpenTelemetry 指标数据模型](/docs/specs/otel/metrics/data-model/#opentelemetry-protocol-data-model)与 [Prometheus 指标格式](https://github.com/prometheus/docs/blob/aafad80cf0520b646ccfcb39bbe5c4946d0e7922/docs/instrumenting/exposition_formats.md?from_branch=main)之间进行转换。它已被用于实现 OpenTelemetry SDK 的 Prometheus [(pull) exporter](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/prometheus)、Prometheus 库的 [OTLP 导出](https://prometheus.github.io/client_java/otel/otlp/)、Prometheus server 的 [OTLP 接收](https://prometheus.io/docs/prometheus/2.55/feature_flags/#otlp-receiver)，以及 OpenTelemetry Collector 的 [Prometheus Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/dbdb56d285d860849323346d58c83b14c1ed6c62/receiver/prometheusreceiver?from_branch=main)、[Prometheus Remote Write exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/b7fedfd4c04c78503c0cac618298a044e04d4b07/exporter/prometheusremotewriteexporter?from_branch=main) 和 [Prometheus (pull) exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/exporter/prometheusexporter?from_branch=main)。
+目前已有一份[详细的、实验性规范](https://opentelemetry.io/docs/specs/otel/compatibility/prometheus_and_openmetrics/)描述如何在 [OpenTelemetry 指标数据模型](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#opentelemetry-protocol-data-model)与 [Prometheus 指标格式](https://github.com/prometheus/docs/blob/aafad80cf0520b646ccfcb39bbe5c4946d0e7922/docs/instrumenting/exposition_formats.md?from_branch=main)之间进行转换。它已被用于实现 OpenTelemetry SDK 的 Prometheus [(pull) exporter](https://pkg.go.dev/go.opentelemetry.io/otel/exporters/prometheus)、Prometheus 库的 [OTLP 导出](https://prometheus.github.io/client_java/otel/otlp/)、Prometheus server 的 [OTLP 接收](https://prometheus.io/docs/prometheus/2.55/feature_flags/#otlp-receiver)，以及 OpenTelemetry Collector 的 [Prometheus Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/dbdb56d285d860849323346d58c83b14c1ed6c62/receiver/prometheusreceiver?from_branch=main)、[Prometheus Remote Write exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/b7fedfd4c04c78503c0cac618298a044e04d4b07/exporter/prometheusremotewriteexporter?from_branch=main) 和 [Prometheus (pull) exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/exporter/prometheusexporter?from_branch=main)。
 
 > 💡 **译注**：Receiver 与 Exporter 是 OTel Collector pipeline 中的两类组件——Receiver 负责从外部来源接收遥测数据（如 Prometheus Receiver 拉取 Prometheus 格式指标），Exporter 负责将数据导出到后端（如 Prometheus Remote Write exporter 将指标推送到 Prometheus 兼容后端）。
 
 最难以调和的领域之一是 OpenTelemetry 指标名在导出到 Prometheus 时会发生改变。例如，OpenTelemetry 的 `http.server.request.duration` 指标（单位为 `s`）在 Prometheus 中会被翻译为 `http_server_request_duration_seconds`。部分用户熟悉 Prometheus 命名约定，欣赏这种翻译与 Prometheus 生态中现有指标的一致性；另一些用户则在用原始 OpenTelemetry 名称查询无果时感到困惑。
 
-Prometheus 正在其 [2024 路线图](https://prometheus.io/blog/2024/03/14/commitment-to-opentelemetry/#support-utf-8-metric-and-label-names)中推进对指标名中 UTF-8 字符的支持，这有可能允许在指标名中保留点号。为了更好地了解用户希望 Prometheus 查询体验是什么样的，[OTel x Prometheus 工作组](https://cloud-native.slack.com/archives/C01LSCJBXDZ)在 [OpenTelemetry End User SIG](/community/end-user/) 的帮助下[开展了一项调查](https://github.com/open-telemetry/sig-end-user/tree/e834e9da4494b626d1e4a4936fba31563b37b607/end-user-surveys/otel-prom-interoperability?from_branch=main)。确定默认翻译方案是稳定兼容性规范所剩的最后障碍之一。
+Prometheus 正在其 [2024 路线图](https://prometheus.io/blog/2024/03/14/commitment-to-opentelemetry/#support-utf-8-metric-and-label-names)中推进对指标名中 UTF-8 字符的支持，这有可能允许在指标名中保留点号。为了更好地了解用户希望 Prometheus 查询体验是什么样的，[OTel x Prometheus 工作组](https://cloud-native.slack.com/archives/C01LSCJBXDZ)在 [OpenTelemetry End User SIG](https://opentelemetry.io/community/end-user/) 的帮助下[开展了一项调查](https://github.com/open-telemetry/sig-end-user/tree/e834e9da4494b626d1e4a4936fba31563b37b607/end-user-surveys/otel-prom-interoperability?from_branch=main)。确定默认翻译方案是稳定兼容性规范所剩的最后障碍之一。
 
 该[调查收到 86 份回复（以及 5 份垃圾回复）](https://github.com/open-telemetry/sig-end-user/blob/b5cb097ca529cea62809d5078ef8e30a54ad86b9/end-user-surveys/otel-prom-interoperability/otel-prom-interoperability-survey.csv?from_branch=main)，包含许多有价值的反馈。感谢每一位参与者！
 
@@ -47,23 +47,23 @@ Prometheus 正在其 [2024 路线图](https://prometheus.io/blog/2024/03/14/comm
 
 ## 点号与下划线
 
-OpenTelemetry [规定](/docs/specs/semconv/general/naming/)约定应使用点号作为命名空间分隔符，使用下划线作为"多词点分隔组件"之间的分隔符（例如 `http.response.status_code`）。而 Prometheus [使用下划线](https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels)作为分隔符。
+OpenTelemetry [规定](https://opentelemetry.io/docs/specs/semconv/general/naming/)约定应使用点号作为命名空间分隔符，使用下划线作为"多词点分隔组件"之间的分隔符（例如 `http.response.status_code`）。而 Prometheus [使用下划线](https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels)作为分隔符。
 
 目前，从 OpenTelemetry SDK 以 Prometheus 格式导出时，所有点号都会被改为下划线以符合 Prometheus 要求。我们希望了解使用这些 exporter 的 OpenTelemetry 用户是倾向于在原始指标名中保留点号，还是喜欢翻译为下划线以与现有 Prometheus 指标保持一致。
 
 在表示使用 OpenTelemetry 产出指标、并以 PromQL 作为查询语言的用户中，60% 倾向于保留包含点号的原始 OpenTelemetry 指标名，40% 希望指标名只含下划线以匹配 Prometheus 约定。
 
-![点号 vs 下划线饼图](dots-vs-underscores.png)
+![点号 vs 下划线饼图](<https://opentelemetry.io/blog/2024/prometheus-compatibility-survey/dots-vs-underscores.png)
 
 当我们询问具体的 PromQL 查询或告警示例时，结果与上述大致吻合。约 42% 的用户只选择了含点号的查询，约 39% 只选择了含下划线的查询。其余 19% 选择了混合查询（含点号或下划线），表明他们对两种方式都可以接受。
 
 ## 指标名中的单位
 
-OpenTelemetry [规定](/docs/specs/semconv/general/metrics/#units)单位通常不应包含在指标名中。Prometheus 约定[建议](https://prometheus.io/docs/practices/naming/#metric-names)将单位作为指标名的后缀。OpenMetrics 更进一步，[要求](https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#unit)这一单位后缀。目前，从 OpenTelemetry SDK 以 Prometheus 格式导出时，单位会作为后缀添加到指标名。
+OpenTelemetry [规定](https://opentelemetry.io/docs/specs/semconv/general/metrics/#units)单位通常不应包含在指标名中。Prometheus 约定[建议](https://prometheus.io/docs/practices/naming/#metric-names)将单位作为指标名的后缀。OpenMetrics 更进一步，[要求](https://github.com/prometheus/OpenMetrics/blob/v1.0.0/specification/OpenMetrics.md#unit)这一单位后缀。目前，从 OpenTelemetry SDK 以 Prometheus 格式导出时，单位会作为后缀添加到指标名。
 
 在表示使用 OpenTelemetry 产出指标、并以 PromQL 作为查询语言的用户中，37% 认为单位应作为指标名的必需后缀，46% 认为不应在指标名中添加单位。其余 17% 倾向于在指标名中包含单位，但认为不应强制要求。
 
-![指标名中的单位饼图](units-in-metric-name.png)
+![指标名中的单位饼图](<https://opentelemetry.io/blog/2024/prometheus-compatibility-survey/units-in-metric-name.png)
 
 当我们询问具体的 PromQL 查询或告警示例时，结果相比上述问题更偏向于在指标名中包含单位。约 45% 的用户只选择了包含单位的查询，约 28% 只选择了不包含单位的查询。其余 27% 选择了混合查询（包含或不包含单位），表明他们对两种方式都可以接受。
 
@@ -90,7 +90,7 @@ OpenTelemetry [规定](/docs/specs/semconv/general/metrics/#units)单位通常�
 再次感谢每一位参与调查的人！我们依靠你的反馈来帮助指导 OpenTelemetry 的未来发展并确保它持续满足你不断演变的需求。我们将在以下渠道发布后续调查：
 
 - [#otel-sig-end-user Slack 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)——你也可以在这里联系我们！
-- [最终用户资源页面](/community/end-user/)
+- [最终用户资源页面](https://opentelemetry.io/community/end-user/)
 
 你可以在 [#otel-prometheus-wg Slack 频道](https://cloud-native.slack.com/archives/C01LSCJBXDZ)提供进一步反馈或参与 OpenTelemetry 与 Prometheus 互操作性的讨论。
 

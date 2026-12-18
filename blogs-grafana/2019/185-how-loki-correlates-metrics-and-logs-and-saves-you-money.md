@@ -31,7 +31,7 @@
 
 用现有的日志聚合方案，“哪怕只是想找到我关心的那个服务的日志，都很痛苦，”Styan 说。“我真宁愿把日志或日志文件丢到标准输出，然后直接 grep。”
 
-所以，在开发 [Loki](/loki?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text) —— 一个[服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)，它原生在 Grafana 里优化日志的搜索、聚合与探索 —— 时，Grafana Labs 团队聚焦三个关键目标：
+所以，在开发 [Loki](https://grafana.com/loki?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text) —— 一个[服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)，它原生在 Grafana 里优化日志的搜索、聚合与探索 —— 时，Grafana Labs 团队聚焦三个关键目标：
 
 **1. 比现有方案更便宜。**
 
@@ -41,7 +41,7 @@ Loki 不像其他聚合系统那样为全部日志内容维护倒排索引，那
 
 **2. 运维简单。**
 
-“我们是要把它当服务来跑的，所以我们在意运维，”Styan 说。团队决意同时吸收[微服务与单体两种形态](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)的长处，无论你是在裸金属上跑单进程，还是在超大规模下跑微服务。
+“我们是要把它当服务来跑的，所以我们在意运维，”Styan 说。团队决意同时吸收[微服务与单体两种形态](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)的长处，无论你是在裸金属上跑单进程，还是在超大规模下跑微服务。
 
 “在内部，我们把基于 Cortex 的 Loki 作为一组微服务来跑，”Styan 说。“这些微服务让系统支持多租户和水平扩展。比如其中有负责分片与副本的服务，有负责写入的、负责查询的，等等。”
 
@@ -49,7 +49,7 @@ Loki 不像其他聚合系统那样为全部日志内容维护倒排索引，那
 
 “我们希望日志数据能和其他可观测性数据轻松关联，”Styan 说。
 
-Loki 的工作方式类似于 [Prometheus](/docs/features/datasources/prometheus/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)，那是一个拉取式的指标与监控系统。Prometheus 通过服务发现知道你的服务跑在哪里，然后抓取指标。因为它用的是你的服务发现，所以它能附上元数据 label，比如 Kubernetes 的 job 名，或 consul/nomad 集群。
+Loki 的工作方式类似于 [Prometheus](https://grafana.com/docs/features/datasources/prometheus/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)，那是一个拉取式的指标与监控系统。Prometheus 通过服务发现知道你的服务跑在哪里，然后抓取指标。因为它用的是你的服务发现，所以它能附上元数据 label，比如 Kubernetes 的 job 名，或 consul/nomad 集群。
 
 在 Loki 里，agent Promtail 跑在每个节点上，同样通过服务发现去抓取你想存的那些日志流。例如，它可以抓取节点上每个 Kubernetes pod 的标准输出流。然后你可以用 Grafana Explore 做临时查询，在同一处查看指标和日志。
 
@@ -57,7 +57,7 @@ Loki 的工作方式类似于 [Prometheus](/docs/features/datasources/prometheus
 
 「不用倒排索引」到底省在哪，可以用下面这组对比看清楚：
 
-{{< figure src="/images/posts/grafana/185-how-loki-correlates-metrics-and-logs-and-saves-you-money/01-compare.svg" caption="索引策略决定了成本结构：全文倒排把成本压到写入与存储上，Loki 只索引 label，把大部分字节以压缩块的形式放到廉价对象存储。" >}}
+![索引策略决定了成本结构：全文倒排把成本压到写入与存储上，Loki 只索引 label，把大部分字节以压缩块的形式放到廉价对象存储。](/images/posts/grafana/185-how-loki-correlates-metrics-and-logs-and-saves-you-money/01-compare.svg)
 
 下面是一个 99 分位延迟告警的示例调查过程，可以看到 Loki 关联指标与日志有多容易：
 
@@ -73,7 +73,7 @@ Loki 的工作方式类似于 [Prometheus](/docs/features/datasources/prometheus
 
 Promtail 在这条链路里的位置如下图所示——它既是「发现者」，也是「搬运者」：
 
-{{< figure src="/images/posts/grafana/185-how-loki-correlates-metrics-and-logs-and-saves-you-money/02-fanout.svg" caption="Promtail 先用 Kubernetes service discovery 问清有哪些 pod / service，再按发现结果抓取日志流并推给 Loki；Grafana 查询时用的正是同一套 label。" >}}
+![Promtail 先用 Kubernetes service discovery 问清有哪些 pod / service，再按发现结果抓取日志流并推给 Loki；Grafana 查询时用的正是同一套 label。](/images/posts/grafana/185-how-loki-correlates-metrics-and-logs-and-saves-you-money/02-fanout.svg)
 
 这里有一张基本的部署示意图。中间那条蓝线是 Promtail 在和 Kubernetes 服务发现通信。红线是 Promtail 从日志流（这里是 pod）采集，绿线是 Promtail 把这些日志发给 Loki。
 
@@ -83,7 +83,7 @@ Promtail 在这条链路里的位置如下图所示——它既是「发现者�
 
 在 [Github](https://github.com/grafana/loki) 上可以进一步了解 Loki，或看 KubeCon 2018 的这场 [Grafana Labs 演讲](https://www.youtube.com/watch?v=U7C5SpRtK74)。
 
-你也可以在[这里](/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)看看 Loki 的界面，并加入 [Slack](http://slack.raintank.io/) 上 #loki 频道的 Loki 社区。
+你也可以在[这里](https://grafana.com/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=how-loki-correlates-metrics-and-logs-and-saves-you-money&plcmt=in-text)看看 Loki 的界面，并加入 [Slack](http://slack.raintank.io/) 上 #loki 频道的 Loki 社区。
 
 ## 总结
 

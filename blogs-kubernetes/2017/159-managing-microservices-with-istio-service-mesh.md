@@ -28,7 +28,7 @@
 
 ## Kubernetes 与 Service
 
-Kubernetes 通过 [Service](/docs/concepts/services-networking/service/) 这一构造支持微服务架构。它让开发者把一组 [Pod](/docs/concepts/workloads/pods/pod/) 的功能抽象出来，通过定义良好的 API 暴露给其他开发者；它可以为这层抽象加一个名字，并做基本的 L4 负载均衡。但它无法处理更高层的问题，比如 L7 指标、流量切分、限流、熔断等。
+Kubernetes 通过 [Service](https://kubernetes.io/docs/concepts/services-networking/service/) 这一构造支持微服务架构。它让开发者把一组 [Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod/) 的功能抽象出来，通过定义良好的 API 暴露给其他开发者；它可以为这层抽象加一个名字，并做基本的 L4 负载均衡。但它无法处理更高层的问题，比如 L7 指标、流量切分、限流、熔断等。
 
 上周在 GlueCon 2017 上发布的 [Istio](https://istio.io/)，通过 service mesh 框架从根本上解决这些问题。使用 Istio，开发者只需实现微服务的核心逻辑，其余的交由框架处理——流量管理、服务发现、服务身份与安全、策略执行。更好的是，这套能力同样适用于已有的微服务，不需要重写或重新编译其中任何一部分。Istio 使用 [Envoy](https://lyft.github.io/envoy/) 作为运行时代理组件，并提供一层[可扩展的中介层](https://istio.io/docs/concepts/policy-and-control/mixer.html)，用于全局的横切策略执行与遥测采集。
 
@@ -147,8 +147,7 @@ EOF
 
 由此得到的、带 Istio 与 bookinfo v1 版本的部署结构如下：
 
-{{< figure src="/images/posts/kubernetes/159-managing-microservices-with-istio-service-mesh/01-request-path.svg"
-    caption="Istio 中的 BookInfo 请求路径：外部请求先到 Istio Ingress 的 Envoy，再进入各 pod 的 sidecar，由 sidecar 上报统一指标与调用链。" >}}
+![Istio 中的 BookInfo 请求路径：外部请求先到 Istio Ingress 的 Envoy，再进入各 pod 的 sidecar，由 sidecar 上报统一指标与调用链。](/images/posts/kubernetes/159-managing-microservices-with-istio-service-mesh/01-request-path.svg)
 
 这次我们通过 Istio Ingress controller 的 NodePort 地址访问应用：
 

@@ -23,13 +23,13 @@
 
 倒计时已经开始！
 
-[GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 将于 6 月 13 日启航，带来由全球 Grafana 社区创造、也为全球 Grafana 社区而生的五天不容错过的节目。
+[GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 将于 6 月 13 日启航，带来由全球 Grafana 社区创造、也为全球 Grafana 社区而生的五天不容错过的节目。
 
 ![GrafanaCONline 2022 报名开放](https://a-us.storyblok.com/f/1022730/5aca792eac/grafanaconline2022-registration-open.png)
 
-作为我们的第三届年度线上活动，一切就绪：30 多场直播演讲、demo 和 workshop，覆盖 [Grafana](/oss/?pg=blog&plcmt=body-txt)、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)、[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)、[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 以及更多内容。我们迫不及待想和你分享 Grafana 9.0 发布所规划的进阶特性，以及 Grafana 星系里正在发生的其他重大消息。此外，我们还为预计注册参会的 2 万多名社区成员准备了特别的机会，用来建立新的、令人兴奋的连接。
+作为我们的第三届年度线上活动，一切就绪：30 多场直播演讲、demo 和 workshop，覆盖 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)、[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 以及更多内容。我们迫不及待想和你分享 Grafana 9.0 发布所规划的进阶特性，以及 Grafana 星系里正在发生的其他重大消息。此外，我们还为预计注册参会的 2 万多名社区成员准备了特别的机会，用来建立新的、令人兴奋的连接。
 
-[现在注册 GrafanaCONline 2022！](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt-btn)
+[现在注册 GrafanaCONline 2022！](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt-btn)
 
 ## GrafanaCONline 2022 的 CFP 已开放
 
@@ -41,7 +41,7 @@
 
 我们迫不及待想在六月与大家相见，作为社区一起去探索 Grafana 星系的更多角落！
 
-*错过了 [GrafanaCONline 2021](/blog/2021/06/10/grafanaconline-day-2-recap-grafana-8-deep-dive-prometheus-innovation-a-billion-time-series-at-robinhood-and-more/?pg=blog&plcmt=body-txt)？你可以在[点播页](/about/events/grafanacon/2021/?pg=blog&plcmt=body-txt)免费观看我们所有的场次。*
+*错过了 [GrafanaCONline 2021](https://grafana.com/blog/2021/06/10/grafanaconline-day-2-recap-grafana-8-deep-dive-prometheus-innovation-a-billion-time-series-at-robinhood-and-more/?pg=blog&plcmt=body-txt)？你可以在[点播页](https://grafana.com/about/events/grafanacon/2021/?pg=blog&plcmt=body-txt)免费观看我们所有的场次。*
 
 ## 总结
 

@@ -38,8 +38,7 @@
 
 > 💡 **译注**：DRA（Dynamic Resource Allocation）是 Kubernetes 里替代 device plugin 静态分配的新机制，通过 `ResourceClaim` 与 `DeviceClass` 让工作负载按需申请 GPU 这类设备，并支持更细的调度约束与共享。它之所以在这类「自建 AI 集群」场景里关键，是因为 GPU 是被多个推理/训练负载争抢的稀缺资源，静态分配的粒度往往浪费严重。
 
-{{< figure src="/images/posts/cncf/1609-from-attendee-badge-to-speaker-badge-my-first-kubecon-at-kubecon-cloudnativecon-india-2026/01-stack.svg"
-    caption="演讲的分层结构：DGX Spark 硬件之上自建 Kubernetes，用 DRA 把 GPU 作为可分配资源暴露给工作负载，最上层是自托管的模型服务。" >}}
+![演讲的分层结构：DGX Spark 硬件之上自建 Kubernetes，用 DRA 把 GPU 作为可分配资源暴露给工作负载，最上层是自托管的模型服务。](/images/posts/cncf/1609-from-attendee-badge-to-speaker-badge-my-first-kubecon-at-kubecon-cloudnativecon-india-2026/01-stack.svg)
 
 ## 我带回家的两枚胸牌
 

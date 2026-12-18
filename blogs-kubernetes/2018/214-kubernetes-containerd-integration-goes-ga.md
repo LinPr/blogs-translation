@@ -46,8 +46,7 @@ Kubernetes 的 containerd 集成架构演进过两次。每一次演进都让这
 
 下图对比两代集成的调用链：
 
-{{< figure src="/images/posts/kubernetes/214-kubernetes-containerd-integration-goes-ga/01-architecture.svg"
-    caption="containerd 1.0 需要额外的 cri-containerd 守护进程并经 gRPC 通信；1.1 把它变成内置 CRI plugin，改为直接函数调用，链路少一个进程与一次 gRPC 往返。" >}}
+![containerd 1.0 需要额外的 cri-containerd 守护进程并经 gRPC 通信；1.1 把它变成内置 CRI plugin，改为直接函数调用，链路少一个进程与一次 gRPC 往返。](/images/posts/kubernetes/214-kubernetes-containerd-integration-goes-ga/01-architecture.svg)
 
 ## 性能
 
@@ -81,7 +80,7 @@ Kubernetes 的 containerd 集成架构演进过两次。每一次演进都让这
 
 ### 面向 Kubernetes
 
-*crictl* 提供更符合 Kubernetes 视角的容器视图。Docker CLI 缺少核心的 Kubernetes 概念，例如 *pod* 和 [*namespace*](/docs/concepts/overview/working-with-objects/namespaces/)，因此它无法清晰地呈现容器与 Pod 的关系。一个例子是，*docker ps* 会显示有些晦涩的冗长 Docker 容器名，并把 pause 容器与应用容器混在一起显示：
+*crictl* 提供更符合 Kubernetes 视角的容器视图。Docker CLI 缺少核心的 Kubernetes 概念，例如 *pod* 和 [*namespace*](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)，因此它无法清晰地呈现容器与 Pod 的关系。一个例子是，*docker ps* 会显示有些晦涩的冗长 Docker 容器名，并把 pause 容器与应用容器混在一起显示：
 
 然而，[pause 容器](https://www.ianlewis.org/en/almighty-pause-container)是 Pod 的实现细节——每个 Pod 用一个 pause 容器——因此在列出属于 Pod 的容器时不应该显示它。
 
@@ -100,8 +99,7 @@ Kubernetes 的 containerd 集成架构演进过两次。每一次演进都让这
 
 Docker Engine 构建在 containerd 之上。[Docker 社区版（Docker CE）](https://www.docker.com/community-edition)的下一个版本将使用 containerd 1.1。当然，它会内置并默认启用 CRI plugin。这意味着用户可以选择继续把 Docker Engine 用于 Docker 用户的典型用途，同时还能配置 Kubernetes 去使用同一节点上随 Docker Engine 一起提供、且正被 Docker Engine 同时使用的那个底层 containerd。下图展示了 Docker Engine 与 Kubelet 共用同一个 containerd 的架构：
 
-{{< figure src="/images/posts/kubernetes/214-kubernetes-containerd-integration-goes-ga/02-shared-containerd.svg"
-    caption="同一节点上的 Kubelet 与 Docker Engine 各自通过 CRI 与 Docker API 访问同一个 containerd 1.1，containerd 再交给 runc 起容器；两侧靠 containerd namespace 相互隔离。" >}}
+![同一节点上的 Kubelet 与 Docker Engine 各自通过 CRI 与 Docker API 访问同一个 containerd 1.1，containerd 再交给 runc 起容器；两侧靠 containerd namespace 相互隔离。](/images/posts/kubernetes/214-kubernetes-containerd-integration-goes-ga/02-shared-containerd.svg)
 
 由于 Kubelet 与 Docker Engine 都在使用 containerd，这意味着选择 containerd 集成的用户不仅能获得新的 Kubernetes 特性、性能与稳定性改进，还可以选择保留 Docker Engine 用于其他场景。
 

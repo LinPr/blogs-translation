@@ -32,7 +32,7 @@
 
 **当前所在地/时区：** 路易斯安那州新奥尔良，中部时区（Central Time Zone）。
 
-**你在 Grafana Labs 做什么？** 我做所有[与插件相关](/grafana/plugins?pg=meet-the-grafana-labs-team-brian-gann&plcmt=in-text)的事情！大部分时间花在企业版插件上，同时也在支持我们的开源插件。
+**你在 Grafana Labs 做什么？** 我做所有[与插件相关](https://grafana.com/grafana/plugins?pg=meet-the-grafana-labs-team-brian-gann&plcmt=in-text)的事情！大部分时间花在企业版插件上，同时也在支持我们的开源插件。
 
 > 💡 **译注**：这里说的「插件」不只是界面上的小控件。Grafana 的插件分三类——数据源（datasource）、面板（panel，也就是本文所说的 visualization）、以及应用（app）。数据源插件决定 Grafana 能查哪些后端，因此企业版把「商业数据源插件」当作付费点；面板插件决定数据能画成什么样，是社区贡献最活跃的一类。一个工程师同时负责企业版数据源与开源面板，正说明这两条线共用同一套插件框架。
 

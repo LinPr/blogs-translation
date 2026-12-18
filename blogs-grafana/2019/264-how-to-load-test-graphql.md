@@ -21,7 +21,7 @@
 
 ---
 
-过去几年，[GraphQL](https://graphql.org/) 的流行度和采用率令人印象深刻；随着越来越多用户开始了解 [Grafana k6](/oss/k6/?pg=how-to-load-test-graphql&plcmt=in-text)，我们也收到越来越多关于 GraphQL 的问题。这篇文章为刚开始用 k6 测试 GraphQL 服务的读者提供一些有用的信息。
+过去几年，[GraphQL](https://graphql.org/) 的流行度和采用率令人印象深刻；随着越来越多用户开始了解 [Grafana k6](https://grafana.com/oss/k6/?pg=how-to-load-test-graphql&plcmt=in-text)，我们也收到越来越多关于 GraphQL 的问题。这篇文章为刚开始用 k6 测试 GraphQL 服务的读者提供一些有用的信息。
 
 ## k6 支持对 GraphQL 做压力测试吗？
 
@@ -61,7 +61,7 @@ GraphQL 是**传输层无关**的；它不限制 GraphQL 服务器必须跑在�
 - HTTP、AMQP、Websockets
 - 低层协议：TCP、UDP、gRPC
 
-另一方面，扮演 GraphQL 客户端角色的 k6，在撰写本文时可以通过 HTTP 或 Websocket 生成请求。这意味着 k6 可以对任何跑在 [k6 支持的协议](/docs/k6/latest/using-k6/protocols/?pg=how-to-load-test-graphql&plcmt=in-text)之上的 GraphQL 服务器做压力测试。
+另一方面，扮演 GraphQL 客户端角色的 k6，在撰写本文时可以通过 HTTP 或 Websocket 生成请求。这意味着 k6 可以对任何跑在 [k6 支持的协议](https://grafana.com/docs/k6/latest/using-k6/protocols/?pg=how-to-load-test-graphql&plcmt=in-text)之上的 GraphQL 服务器做压力测试。
 
 > 💡 **译注**：为什么这里强调「传输无关」？因为很多人把 GraphQL 当成「一种 API 类型」去找对应的压测组件，结果发现 k6 没有叫 `graphql` 的模块就以为不支持。实际上 GraphQL 规定的是**请求体的结构和语义**，而不是线路上的字节长什么样：所有操作都是往同一个 URL POST 一段 JSON（`{"query": "...", "variables": {...}}`），操作类型（query / mutation / subscription）由请求体决定，而不是由路径或 HTTP 方法决定。所以通用 HTTP 客户端天然就是 GraphQL 客户端——这也是为什么你不需要为 GraphQL 单独造轮子。
 
@@ -76,7 +76,7 @@ GraphQL 是**传输层无关**的；它不限制 GraphQL 服务器必须跑在�
 
 ### 如何创建我的第一个 GraphQL 请求？
 
-因为 GitHub GraphQL API 跑在 HTTP 上，而 GraphQL 的 query 或 mutation 需要 JSON 编码的请求体，所以你会用 [`http.post` 函数](/docs/k6/latest/javascript-api/k6-http/post/?pg=how-to-load-test-graphql&plcmt=in-text)生成打到该 API 的请求。
+因为 GitHub GraphQL API 跑在 HTTP 上，而 GraphQL 的 query 或 mutation 需要 JSON 编码的请求体，所以你会用 [`http.post` 函数](https://grafana.com/docs/k6/latest/javascript-api/k6-http/post/?pg=how-to-load-test-graphql&plcmt=in-text)生成打到该 API 的请求。
 
 我们从 GitHub API 取一些数据来开始这个测试。
 
@@ -114,7 +114,7 @@ const res = http.post('https://api.github.com/graphql', JSON.stringify({ query: 
 
 现在，我们的 k6 脚本只是在打这个 endpoint 并总是请求同一份数据，但我们想要创建一个能复现特定用户交互的测试。
 
-{{< figure src="/images/posts/grafana/264-how-to-load-test-graphql/01-flow.svg" caption="压测脚本的核心是两段式请求链：先用 query 取回 issue.id，再把该值注入 mutation，这种「上一步的输出是下一步的输入」才是真实交互，固定回放做不到。" >}}
+![压测脚本的核心是两段式请求链：先用 query 取回 issue.id，再把该值注入 mutation，这种「上一步的输出是下一步的输入」才是真实交互，固定回放做不到。](/images/posts/grafana/264-how-to-load-test-graphql/01-flow.svg)
 
 ### 如何调试响应数据
 
@@ -164,7 +164,7 @@ res = http.post('https://api.github.com/graphql', JSON.stringify({ query: mutati
 
 ## 结论
 
-用 k6 测试 GraphQL 就跟「带着数据生成请求」一样简单。本文给出了一个[基础示例](https://github.com/grafana/k6/blob/master/examples/graphql.js)，给你一个用 k6 测试 GraphQL 服务的起点；而 k6 脚本和 [k6 options](/docs/k6/latest/using-k6/k6-options/reference/?pg=how-to-load-test-graphql&plcmt=in-text)能让你对 GraphQL 服务跑各种[性能测试](/docs/k6/latest/testing-guides/?pg=how-to-load-test-graphql&plcmt=in-text)。
+用 k6 测试 GraphQL 就跟「带着数据生成请求」一样简单。本文给出了一个[基础示例](https://github.com/grafana/k6/blob/master/examples/graphql.js)，给你一个用 k6 测试 GraphQL 服务的起点；而 k6 脚本和 [k6 options](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=how-to-load-test-graphql&plcmt=in-text)能让你对 GraphQL 服务跑各种[性能测试](https://grafana.com/docs/k6/latest/testing-guides/?pg=how-to-load-test-graphql&plcmt=in-text)。
 
 ## 总结
 

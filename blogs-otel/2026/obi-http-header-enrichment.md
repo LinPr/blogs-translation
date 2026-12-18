@@ -87,19 +87,19 @@ ebpf:
 
 基线 trace（富化前）：span 中没有 header 属性。
 
-![Jaeger 基线 trace，无富化 header](v0-6-0-baseline.png)
+![Jaeger 基线 trace，无富化 header](<https://opentelemetry.io/blog/2026/obi-http-header-enrichment/v0-6-0-baseline.png)
 
 在 OBI v0.7.0 中开启富化后：span 现在包含请求 header 上下文。
 
-![Jaeger trace，含富化的请求 header 属性](v0-7-0-header-enrichment.png)
+![Jaeger trace，含富化的请求 header 属性](<https://opentelemetry.io/blog/2026/obi-http-header-enrichment/v0-7-0-header-enrichment.png)
 
 注意，`authorization` 现在存在但已被遮蔽，而 `x-tenant-id` 和 `x-user-segment` 保持可见。
 
-![Jaeger span 标签，展示被遮蔽的 authorization 和被包含的 tenant、segment header](v0-7-0-obfuscated-closeup.png)
+![Jaeger span 标签，展示被遮蔽的 authorization 和被包含的 tenant、segment header](<https://opentelemetry.io/blog/2026/obi-http-header-enrichment/v0-7-0-obfuscated-closeup.png)
 
 现在可按富化属性（例如 `http.request.header.x-tenant-id`）过滤 trace，聚焦受影响群体。
 
-![Jaeger trace 搜索，按富化的 header 属性过滤以用于租户分诊](v0-7-0-triage.png)
+![Jaeger trace 搜索，按富化的 header 属性过滤以用于租户分诊](<https://opentelemetry.io/blog/2026/obi-http-header-enrichment/v0-7-0-triage.png)
 
 ## 要点
 
@@ -109,12 +109,12 @@ OBI
 上线（或回滚）。
 
 已经在用 OBI？升级到 v0.7.0 并试试
-[header 富化](/docs/zero-code/obi/configure/metrics-traces-attributes/#http-header-enrichment-for-spans)。
+[header 富化](https://opentelemetry.io/docs/zero-code/obi/configure/metrics-traces-attributes/#http-header-enrichment-for-spans)。
 
 刚接触 OBI？从
 [本文使用的演示](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/b1f159092a3743464e53e78b16f0c4d817c47e02/examples/http-header-enrichment-demo)
 开始，了解端到端示例。然后务必查看如何为你的应用
-[开始使用 OBI](/docs/zero-code/obi/setup/)。
+[开始使用 OBI](https://opentelemetry.io/docs/zero-code/obi/setup/)。
 
 已经试过 header 富化了？告诉我们效果如何。在
 [`#otel-ebpf-instrumentation` CNCF Slack 频道](https://cloud-native.slack.com/archives/C06DQ7S2YEP)

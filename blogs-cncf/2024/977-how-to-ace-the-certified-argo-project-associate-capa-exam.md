@@ -85,8 +85,7 @@ Argo 这四个工具（CD、Workflows、Rollouts、Events）在真实集群里�
 
 下图是这四个工具域的关系：
 
-{{< figure src="/images/posts/cncf/977-how-to-ace-the-certified-argo-project-associate-capa-exam/01-argo-suite.svg"
-    caption="CAPA 考纲的四个工具域及权重：Argo CD 与 Argo Workflows 合计占 70%，Rollouts 与 Events 各占不到两成。" >}}
+![CAPA 考纲的四个工具域及权重：Argo CD 与 Argo Workflows 合计占 70%，Rollouts 与 Events 各占不到两成。](/images/posts/cncf/977-how-to-ace-the-certified-argo-project-associate-capa-exam/01-argo-suite.svg)
 
 ## ARGO PROJECT
 
@@ -142,8 +141,7 @@ Argo CD 自动化地把期望的应用状态部署到指定的目标环境。应
 
 Argo CD 以 Kubernetes controller 的形式实现，持续监控运行中的应用，把当前实际状态与（Git 仓库中指定的）期望目标状态做比较。若某个已部署应用的实际状态偏离目标状态，就被认为处于 `OutOfSync`。Argo CD 会报告并可视化这些差异，同时提供自动或手动把实际状态同步回期望目标状态的能力。对 Git 仓库中期望目标状态的任何修改，都可以被自动应用并反映到指定的目标环境。
 
-{{< figure src="/images/posts/cncf/977-how-to-ace-the-certified-argo-project-associate-capa-exam/02-argocd-loop.svg"
-    caption="Argo CD 的 GitOps 回路：期望状态来自 Git，controller 持续比对实际状态，偏离即判为 OutOfSync 并触发同步。" >}}
+![Argo CD 的 GitOps 回路：期望状态来自 Git，controller 持续比对实际状态，偏离即判为 OutOfSync 并触发同步。](/images/posts/cncf/977-how-to-ace-the-certified-argo-project-associate-capa-exam/02-argocd-loop.svg)
 
 ## ***Argo CD：基础***
 

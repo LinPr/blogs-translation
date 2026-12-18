@@ -25,7 +25,7 @@
 
 在这篇教程里，我们会看看如何用 **AWS CodeBuild** 和 **Grafana k6** 把性能测试接进你的开发流程。文中的 k6 脚本与 CodeBuild 构建配置都放在[这个 GitHub 教程仓库](https://github.com/grafana/k6-example-aws-codebuild)里。
 
-[k6](/oss/k6/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 是一个开源负载测试工具，用来测试 API、微服务和网站的性能。开发者用 k6 在特定负载下测试系统性能，以捕捉性能回退（performance regression）或错误。
+[k6](https://grafana.com/oss/k6/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 是一个开源负载测试工具，用来测试 API、微服务和网站的性能。开发者用 k6 在特定负载下测试系统性能，以捕捉性能回退（performance regression）或错误。
 
 [AWS CodeBuild](https://aws.amazon.com/codebuild/) 是一项全托管的持续集成服务，负责编译源代码、运行测试，并产出可以直接部署的软件包。它采用按用即付的计费模式，AWS 免费套餐每月提供 100 分钟免费构建时长。
 
@@ -90,7 +90,7 @@ export default function () {
 
 ## 如何配置阈值
 
-接下来要定义我们的服务等级目标，也就是 SLO。它本质上是一个度量值，规定在给定负载下期望达到的性能水平。在 k6 里，这是通过 [Thresholds](/docs/k6/latest/using-k6/thresholds/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 实现的，你可以把 SLO 定义成 **Pass/Fail 判据**。
+接下来要定义我们的服务等级目标，也就是 SLO。它本质上是一个度量值，规定在给定负载下期望达到的性能水平。在 k6 里，这是通过 [Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 实现的，你可以把 SLO 定义成 **Pass/Fail 判据**。
 
 只要定义的任何一条阈值没有通过，k6 就会中止并返回非零退出码，从而告诉 CI 工具**这一步失败了**。下面看看怎么给前面的脚本加上阈值，我们要求 95 分位（p95）的响应时间保持在 500ms 以下。
 
@@ -120,7 +120,7 @@ export default function () {
 - 失败请求不超过 1%。
 - 响应内容正确率必须高于 95%。
 
-关于 API 和用法的更多细节，请看我们的 [Thresholds 文档](/docs/k6/latest/using-k6/thresholds/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)。
+关于 API 和用法的更多细节，请看我们的 [Thresholds 文档](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)。
 
 > 💡 **译注**：为什么说「阈值 + 退出码」才是 k6 接进 CI 的关键？因为 CI 系统（CodeBuild、Jenkins、GitHub Actions）没有「性能好坏」这个概念，它只认一件事：这一步是不是干净退出。k6 把 SLO 翻译成布尔判定，判定不过就返回非零退出码，于是「性能不达标」和「单元测试失败」在流水线里走同一条失败路径——构建变红、合并被拦。反过来，如果脚本只是 `echo` 一个「有点慢」的结论却正常退出，CI 永远绿着，负载测试就退化成了没人看的报告。所以阈值不是可选的装饰，而是这套机制里唯一的信号源。
 
@@ -153,8 +153,7 @@ phases:
 
 下图就是这条链路的全貌——k6 的退出码在这里变成了构建的状态：
 
-{{< figure src="/images/posts/grafana/743-cd-with-aws-codebuild-and-k6/01-pipeline.svg"
-    caption="一次 push 触发 CodeBuild，pre_build 拉镜像、build 阶段用 Docker 跑 k6，阈值判定结果由退出码带回给构建。" >}}
+![一次 push 触发 CodeBuild，pre_build 拉镜像、build 阶段用 Docker 跑 k6，阈值判定结果由退出码带回给构建。](/images/posts/grafana/743-cd-with-aws-codebuild-and-k6/01-pipeline.svg)
 
 在写这篇文章的时候，AWS CodeBuild 支持托管在 GitHub、BitBucket、[Amazon S3](https://aws.amazon.com/s3/) 和 [AWS CodeCommit](https://aws.amazon.com/codecommit/) 上的仓库。作为示例，本教程使用 GitHub。上述文件都准备好之后，你需要把改动提交并推送到远端仓库。
 
@@ -193,7 +192,7 @@ phases:
 把 k6 测试纳入 CI 过程有两种常见的执行方式：
 
 - 在 CI 服务器上本地执行。
-- 在 [Grafana Cloud k6](/products/cloud/k6/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 中执行，从一个或多个地理位置发起。
+- 在 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text) 中执行，从一个或多个地理位置发起。
 
 在下面这些常见场景里，你可能会想用云测试：
 
@@ -202,16 +201,15 @@ phases:
 
 如果其中任何一条符合你的需求，那云测试就是该走的路。
 
-{{< figure src="/images/posts/grafana/743-cd-with-aws-codebuild-and-k6/02-local-vs-cloud.svg"
-    caption="本地执行与云执行的分界：脚本本身不变，改的只是 build 阶段那一条命令，以及算力与地理分布由谁提供。" >}}
+![本地执行与云执行的分界：脚本本身不变，改的只是 build 阶段那一条命令，以及算力与地理分布由谁提供。](/images/posts/grafana/743-cd-with-aws-codebuild-and-k6/02-local-vs-cloud.svg)
 
-接下来我们演示如何用 AWS CodeBuild 触发云测试。如果你还没有 Grafana Cloud 账号，可以[到这里](/auth/sign-up/create-user?tech=target&redirecthPath=k6&src=k6io&redirectPath=k6&adobe_mc_sdid=SDID%3D65E6B265C840512F-0E5D0C6EFB6E8B7F%7CMCORGID%3D13CE764F60CADED00A495CC6%40AdobeOrg%7CTS%3D1737745865&adobe_mc_ref=https%3A%2F%2Fk6.io%2F&pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)注册并开始免费试用，之后拿到你的[账号 token](/docs/grafana-cloud/testing/k6/author-run/tokens-and-cli-authentication/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)并临时保存起来。
+接下来我们演示如何用 AWS CodeBuild 触发云测试。如果你还没有 Grafana Cloud 账号，可以[到这里](https://grafana.com/auth/sign-up/create-user?tech=target&redirecthPath=k6&src=k6io&redirectPath=k6&adobe_mc_sdid=SDID%3D65E6B265C840512F-0E5D0C6EFB6E8B7F%7CMCORGID%3D13CE764F60CADED00A495CC6%40AdobeOrg%7CTS%3D1737745865&adobe_mc_ref=https%3A%2F%2Fk6.io%2F&pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)注册并开始免费试用，之后拿到你的[账号 token](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/tokens-and-cli-authentication/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)并临时保存起来。
 
 > ### ⚠️ 先在本地试一次
 >
 > 在开始配置之前，最好先熟悉云执行是怎么工作的。我们建议你先在自己机器上试一次触发云测试。
 >
-> 看看[云执行指南](/docs/grafana-cloud/testing/k6/get-started/run-cloud-tests-from-the-cli/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)，了解如何把测试负载分散到多个地理位置，以及云执行的更多信息。
+> 看看[云执行指南](https://grafana.com/docs/grafana-cloud/testing/k6/get-started/run-cloud-tests-from-the-cli/?pg=cd-with-aws-codebuild-and-k6&plcmt=in-text)，了解如何把测试负载分散到多个地理位置，以及云执行的更多信息。
 
 接下来我们创建一个改过的测试脚本，命名为 `cloud-test.js`：
 

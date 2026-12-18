@@ -28,7 +28,7 @@ Prometheus 的 remote write 系统有很多可调旋钮，出问题的时候，�
 
 ## remote write 是怎么工作的？
 
-先说说 remote write 是怎么实现的。过去，remote write 会复制通过抓取进入 [Prometheus](/oss/prometheus/?pg=how-to-troubleshoot-remote-write-issues-in-prometheus&plcmt=in-text) 的样本。
+先说说 remote write 是怎么实现的。过去，remote write 会复制通过抓取进入 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-troubleshoot-remote-write-issues-in-prometheus&plcmt=in-text) 的样本。
 
 这样做的好处是 remote write 能拿到一个样本的全部相关信息，然后再把数据发给远端存储端点。主要问题在于：如果因为某种原因向远端端点发送样本出了问题，我们就需要一个固定大小的缓冲区来缓冲突变期间的样本。
 
@@ -46,13 +46,11 @@ remote write 仍然有一个小的内存缓冲，读 WAL 的例程在无法把�
 
 下图示意这条路径：
 
-{{< figure src="/images/posts/grafana/637-how-to-troubleshoot-remote-write-issues-in-prometheus/01-write-path.svg"
-    caption="remote write 的数据路径：抓取结果先落 WAL，由 watcher 按 segment 顺序读出并分发到各 shard，最后以 HTTP + snappy 发往远端端点；内存缓冲满时 watcher 原地暂停，而不是丢样本。" >}}
+![remote write 的数据路径：抓取结果先落 WAL，由 watcher 按 segment 顺序读出并分发到各 shard，最后以 HTTP + snappy 发往远端端点；内存缓冲满时 watcher 原地暂停，而不是丢样本。](/images/posts/grafana/637-how-to-troubleshoot-remote-write-issues-in-prometheus/01-write-path.svg)
 
 这个改动的代价是：remote write 的进度现在受 WAL 生命周期约束。WAL 被截断之后，它没读到的部分就真的没了。换句话说，两种实现真正的分野是「缓冲放在哪」：
 
-{{< figure src="/images/posts/grafana/637-how-to-troubleshoot-remote-write-issues-in-prometheus/02-wal-vs-buffer.svg"
-    caption="旧实现把缓冲放在抓取侧，容量固定、满了只能丢；现实现把缓冲交给了 WAL，内存缓冲满时读写例程暂停而非丢样本，代价是进度受 WAL 截断周期约束。" >}}
+![旧实现把缓冲放在抓取侧，容量固定、满了只能丢；现实现把缓冲交给了 WAL，内存缓冲满时读写例程暂停而非丢样本，代价是进度受 WAL 截断周期约束。](/images/posts/grafana/637-how-to-troubleshoot-remote-write-issues-in-prometheus/02-wal-vs-buffer.svg)
 
 ## 排查与指标
 

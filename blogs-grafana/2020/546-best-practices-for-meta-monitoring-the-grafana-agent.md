@@ -39,7 +39,7 @@ Grafana Agent 把模型反了过来，变成推送（push）模型。这意味�
 
 所以，针对「监控监控 Agent」这个场景，我们需要新的方案和最佳实践。
 
-{{< figure src="/images/posts/grafana/546-best-practices-for-meta-monitoring-the-grafana-agent/01-pull-vs-push.svg" caption="同一条 up 在两种模型下的语义差别：pull 下它记录的是对端状态（0/1 都有），push 下它只证明「我自己还活着」，Agent 一挂就连序列一起消失。" >}}
+![同一条 up 在两种模型下的语义差别：pull 下它记录的是对端状态（0/1 都有），push 下它只证明「我自己还活着」，Agent 一挂就连序列一起消失。](/images/posts/grafana/546-best-practices-for-meta-monitoring-the-grafana-agent/01-pull-vs-push.svg)
 
 ## 方案 1：max_over_time(up[]) unless up
 
@@ -231,7 +231,7 @@ custom_server_info{server_agent_hostname="host01",
                    etc.,etc.,} 1
 ```
 
-{{< figure src="/images/posts/grafana/546-best-practices-for-meta-monitoring-the-grafana-agent/02-textfile-upsynthesis.svg" caption="方案 5 的数据路径：清单文件被 node_exporter 读成一条普通指标，随 Agent 一起上报，落到 Cortex 去重后由 PromQL 负责「up 缺席就补 0」。" >}}
+![方案 5 的数据路径：清单文件被 node_exporter 读成一条普通指标，随 Agent 一起上报，落到 Cortex 去重后由 PromQL 负责「up 缺席就补 0」。](/images/posts/grafana/546-best-practices-for-meta-monitoring-the-grafana-agent/02-textfile-upsynthesis.svg)
 
 你可以在 Grafana Agent 配置的 `remote_write` 部分使用这段 `write_relabel_configs`：
 

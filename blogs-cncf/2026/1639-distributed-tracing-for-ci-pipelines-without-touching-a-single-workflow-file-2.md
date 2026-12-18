@@ -46,8 +46,7 @@ GitHub 已经知道几乎所有你想知道的东西。每一次 workflow run �
 
 下图是这条链路：
 
-{{< figure src="/images/posts/cncf/1639-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file-2/01-ingest.svg"
-    caption="组织级 webhook 只配一次：GitHub 把每个 workflow_run / workflow_job 推到 Collector 的 githubreceiver，由它转成 OTLP span 送后端，仓库侧零改动。" >}}
+![组织级 webhook 只配一次：GitHub 把每个 workflow_run / workflow_job 推到 Collector 的 githubreceiver，由它转成 OTLP span 送后端，仓库侧零改动。](/images/posts/cncf/1639-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file-2/01-ingest.svg)
 
 ```yaml
 receivers:
@@ -79,8 +78,7 @@ service:
 
 下图是对应的 span 层级：
 
-{{< figure src="/images/posts/cncf/1639-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file-2/02-span-tree.svg"
-    caption="一个 workflow run 是一个根 span，每个 job 是子 span，job 内的每个 step 再往下挂一层；ID 由 run ID / check run ID 确定性哈希，自埋点可以无协调地对齐到同一条 trace。" >}}
+![一个 workflow run 是一个根 span，每个 job 是子 span，job 内的每个 step 再往下挂一层；ID 由 run ID / check run ID 确定性哈希，自埋点可以无协调地对齐到同一条 trace。](/images/posts/cncf/1639-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file-2/02-span-tree.svg)
 
 ## 部署之前
 

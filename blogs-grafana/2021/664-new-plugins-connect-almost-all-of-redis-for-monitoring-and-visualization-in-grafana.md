@@ -65,7 +65,7 @@ Redis 插件生态（截至目前）由三个产品组成：
 - **Redis Application** 为 Redis Data Source 提供应用页、dashboard 和自定义面板。它帮助用户管理 Redis 数据源，并提供对 Redis Overview、Redis CLI 和 RedisGears dashboard 的快捷入口。这些工具让你能为 Grafana 构建自定义面板，而这是只有这套插件才具备的能力。
 - **Redis Explorer** 可以通过 REST API 连接 Redis Enterprise 软件集群，提供应用页来为被托管的数据库添加 Redis 数据源。它还包含用于查看集群配置、节点和数据库的 dashboard。
 
-{{< figure src="/images/posts/grafana/664-new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana/01-plugin-lineup.svg" caption="Redis Data Source 负责连库取数，Redis Application 在其上提供应用页与自定义面板；两者共同把 Redis 模块里的数据送进 Grafana 面板。Redis Explorer 走的是另一条路——用 REST API 管理 Redis Enterprise 集群。" >}}
+![Redis Data Source 负责连库取数，Redis Application 在其上提供应用页与自定义面板；两者共同把 Redis 模块里的数据送进 Grafana 面板。Redis Explorer 走的是另一条路——用 REST API 管理 Redis Enterprise 集群。](/images/posts/grafana/664-new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana/01-plugin-lineup.svg)
 
 *原文配图：Redis 插件生态由三个产品组成，它们共同补充 Prometheus 的能力。*
 
@@ -77,7 +77,7 @@ Grafana 的 Redis 插件让你把 Grafana 接到 Redis 上，用比其它方式�
 
 > 💡 **译注**：这里说的「唯一」是有前提的——它指的是「直连 Redis 并从里面读业务数据」，而不是「把 Redis 的指标画出来」。后者用 `redis_exporter` 加 Prometheus 早就能做，而且历史数据留得住。选型时真正该问的是：你要看的是 Redis 这个进程的状态，还是 Redis 里存着的那些对象？前者继续用 Prometheus，后者才需要这套插件。
 
-*想了解 Grafana 新增与改进的数据源插件？请在 6 月 9 日（周三）的 [GrafanaCONline 2021](/about/events/grafanacon/2021/?pg=new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana&plcmt=in-text) 上收看 [Plugin showcase: Building a single pane of observability glass](/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana&plcmt=in-text)，那里会演示 Redis 插件以及更多内容！*
+*想了解 Grafana 新增与改进的数据源插件？请在 6 月 9 日（周三）的 [GrafanaCONline 2021](https://grafana.com/about/events/grafanacon/2021/?pg=new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana&plcmt=in-text) 上收看 [Plugin showcase: Building a single pane of observability glass](https://grafana.com/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana&plcmt=in-text)，那里会演示 Redis 插件以及更多内容！*
 
 ---
 

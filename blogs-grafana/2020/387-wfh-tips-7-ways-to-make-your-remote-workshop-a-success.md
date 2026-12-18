@@ -21,7 +21,7 @@
 
 ---
 
-*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](/about/team/)一直是以 remote-first（远程优先）的文化来[招聘](/about/careers/)和运作的。为了帮大家过渡到[家庭办公](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/)环境，我们开了一个新的 WFH 系列，由 Grafana 团队成员分享他们[在家保持高效](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/)的最佳建议——没错，即使身边有[孩子](/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/)也一样。*
+*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](https://grafana.com/about/team/)一直是以 remote-first（远程优先）的文化来[招聘](https://grafana.com/about/careers/)和运作的。为了帮大家过渡到[家庭办公](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/)环境，我们开了一个新的 WFH 系列，由 Grafana 团队成员分享他们[在家保持高效](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/)的最佳建议——没错，即使身边有[孩子](https://grafana.com/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/)也一样。*
 
 上周，一位做咨询的朋友给我发消息：「客户的办公室封了，我再也办不了工作坊了，所有预约都得搬到线上。」几乎就在一夜之间，那些在 Grafana Labs 已是日常、在别处却像外星科技的做法，变成了唯一的选择。
 

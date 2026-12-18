@@ -54,7 +54,7 @@ ClickHouse 提供了一整套丰富的工具，帮你理解查询是怎么被执
 
 从很高的层面看，ClickHouse 执行查询时会经历这些阶段：
 
-{{< figure src="/images/posts/clickhouse/blog-0040-a-simple-guide-to-clickhouse-query-optimization-part-1/01-flow.svg" caption="查询执行的四个阶段：解析与分析产出通用执行计划，优化阶段裁剪数据并构建查询管道，管道阶段并行执行过滤/聚合/排序，最终处理把结果合并排序后返回。" >}}
+![查询执行的四个阶段：解析与分析产出通用执行计划，优化阶段裁剪数据并构建查询管道，管道阶段并行执行过滤/聚合/排序，最终处理把结果合并排序后返回。](/images/posts/clickhouse/blog-0040-a-simple-guide-to-clickhouse-query-optimization-part-1/01-flow.svg)
 
   - **查询解析与分析**
 

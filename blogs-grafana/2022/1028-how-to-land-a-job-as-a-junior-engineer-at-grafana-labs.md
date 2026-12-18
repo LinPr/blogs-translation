@@ -78,7 +78,7 @@ Grafana Labs 的面试流程 **100% 远程**。人们在自己选择的地点投
 
 我们的面试流程包含四个阶段：
 
-**1. 访问[招聘页面](/about/careers/open-positions/)并投递！** 仔细看职位描述里的每一条。问问自己是否匹配公司的期望，同样重要的是——我们是否满足你的期望。*记住：你不需要满足 100% 的任职要求才投递。*
+**1. 访问[招聘页面](https://grafana.com/about/careers/open-positions/)并投递！** 仔细看职位描述里的每一条。问问自己是否匹配公司的期望，同样重要的是——我们是否满足你的期望。*记住：你不需要满足 100% 的任职要求才投递。*
 
 **2. 招聘官初筛。** 这是我们更了解你、也是你更了解我们的时间。本质上是一次 15 到 30 分钟的视频通话，我们会讨论基本任职条件和岗位信息。我们也会花时间了解候选人想要什么，并确认我们能否满足他们的全部需求。我们认为这是一个双向的过程。
 
@@ -96,9 +96,9 @@ Grafana Labs 的面试流程 **100% 远程**。人们在自己选择的地点投
 
 在大公司，动手实践的机会往往留给在业务里待得更久的人。而在较小的组织里，你有大量机会参与更大的挑战，这对长期积累经验很有帮助。
 
-Grafana Labs 恰好落在这个光谱的中间。我们有 750 多名 Grafanista，分布在近 40 个不同国家，拥有深厚的[远程优先文化](/blog/2020/10/16/how-grafana-labs-remote-first-culture-allows-me-to-put-family-first/)。在这里，你有机会与我们的某个小队紧密协作，边学边为产品做贡献。而且开源写在我们的 DNA 里，所以你也有机会为我们任何一个[开源项目](/oss/)做贡献。
+Grafana Labs 恰好落在这个光谱的中间。我们有 750 多名 Grafanista，分布在近 40 个不同国家，拥有深厚的[远程优先文化](https://grafana.com/blog/2020/10/16/how-grafana-labs-remote-first-culture-allows-me-to-put-family-first/)。在这里，你有机会与我们的某个小队紧密协作，边学边为产品做贡献。而且开源写在我们的 DNA 里，所以你也有机会为我们任何一个[开源项目](https://grafana.com/oss/)做贡献。
 
-如果你想进一步了解 [Grafana](/oss/grafana)，可以看这份[搭建 Grafana 并参与贡献](https://ivanahuckova.medium.com/how-to-contribute-to-grafana-as-junior-dev-c01fe3064502)的指南。
+如果你想进一步了解 [Grafana](https://grafana.com/oss/grafana)，可以看这份[搭建 Grafana 并参与贡献](https://ivanahuckova.medium.com/how-to-contribute-to-grafana-as-junior-dev-c01fe3064502)的指南。
 
 ### 继续尝试！
 
@@ -112,7 +112,7 @@ Grafana Labs 恰好落在这个光谱的中间。我们有 750 多名 Grafanista
 
 这很难，但别放弃，继续往前走！
 
-*我们在招人！想了解在 Grafana Labs 工作的更多信息，可以看我们的[招聘页面](/about/careers/)，了解我们的价值观、我们如何看待远程工作，以及作为 Grafanista 的一些福利。你也可以浏览我们的[开放职位](/about/careers/open-positions/)，看看有没有适合你的机会。如果你还在读大学或训练营，可以看看我们的[2023 工程实习生项目](https://boards.greenhouse.io/grafanalabs/jobs/4683961004/)。*
+*我们在招人！想了解在 Grafana Labs 工作的更多信息，可以看我们的[招聘页面](https://grafana.com/about/careers/)，了解我们的价值观、我们如何看待远程工作，以及作为 Grafanista 的一些福利。你也可以浏览我们的[开放职位](https://grafana.com/about/careers/open-positions/)，看看有没有适合你的机会。如果你还在读大学或训练营，可以看看我们的[2023 工程实习生项目](https://boards.greenhouse.io/grafanalabs/jobs/4683961004/)。*
 
 ---
 

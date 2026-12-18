@@ -60,7 +60,7 @@ WebXT 团队首席软件工程经理 Lin Tang 介绍了 Titan 架构的高层概
 
 Bing 有大量多样化且昂贵的查询，为此配置了由数百台机器组成的集群来支撑查询需求。ClickHouse 被用作数据引擎，他们搭了多个集群，并用 ZooKeeper 做 ClickHouse 集群管理。
 
-{{< figure src="/images/posts/clickhouse/blog-0825-self-service-data-analytics-for-microsofts-biggest-web-properties/01-flow.svg" caption="Titan 的四段串联：三类数据源汇入数据源引擎，交由 ClickHouse 集群执行查询，API 层负责鉴权、限流与缓存（低峰期预缓存），最终由 Superset 呈现为交互式仪表盘。" >}}
+![Titan 的四段串联：三类数据源汇入数据源引擎，交由 ClickHouse 集群执行查询，API 层负责鉴权、限流与缓存（低峰期预缓存），最终由 Superset 呈现为交互式仪表盘。](/images/posts/clickhouse/blog-0825-self-service-data-analytics-for-microsofts-biggest-web-properties/01-flow.svg)
 
 ![Microsoft Titan image 4.png](https://clickhouse.com/uploads/Microsoft_Titan_image_4_8e9ae8f7a0.png)
 _Titan 架构由数据源引擎、API 和 Superset 驱动的交互式可视化组成。_

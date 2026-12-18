@@ -29,9 +29,9 @@ VictoriaMetrics 始于 2018 年，创始人是四位工程师，他们此前运�
 
 ## 谁在生产环境跑它：当 Enterprise 与开源互补
 
-最清楚的证明，是把自家可观测性数据迁到它上面的那些公司。Spotify 研发部门用 VictoriaMetrics Enterprise 替换了自研的 time series 数据库，并记录下约[每秒 7800 万个数据点](/case-studies/spotify)的写入量，仪表盘和查询快了最多 10 倍。Grammarly（现已更名为 Superhuman）[报告迁移后成本降低 10 倍](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)，其工程团队称这次迁移是公司历史上最顺利的过渡之一。DreamHost [在跑 7600 万条活跃 time series 的同时把内存用量削减了 80%](/blog/dreamhost-case-study/)。
+最清楚的证明，是把自家可观测性数据迁到它上面的那些公司。Spotify 研发部门用 VictoriaMetrics Enterprise 替换了自研的 time series 数据库，并记录下约[每秒 7800 万个数据点](https://victoriametrics.com/case-studies/spotify)的写入量，仪表盘和查询快了最多 10 倍。Grammarly（现已更名为 Superhuman）[报告迁移后成本降低 10 倍](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)，其工程团队称这次迁移是公司历史上最顺利的过渡之一。DreamHost [在跑 7600 万条活跃 time series 的同时把内存用量削减了 80%](https://victoriametrics.com/blog/dreamhost-case-study/)。
 
-MongoDB 运行 VictoriaMetrics Enterprise，自托管在自己的基础设施上，用于跨 AWS、Google Cloud 和 Microsoft Azure 的全球 [metrics 可观测性](/case-studies/mongodb/)。数据留在其所在区域，而工程师可以跨三朵云查询，团队在迁移期间保持 Grafana 仪表盘、告警规则和记录规则不变。
+MongoDB 运行 VictoriaMetrics Enterprise，自托管在自己的基础设施上，用于跨 AWS、Google Cloud 和 Microsoft Azure 的全球 [metrics 可观测性](https://victoriametrics.com/case-studies/mongodb/)。数据留在其所在区域，而工程师可以跨三朵云查询，团队在迁移期间保持 Grafana 仪表盘、告警规则和记录规则不变。
 
 *「VictoriaMetrics Enterprise 给了我们所需的可见性和灵活性，让我们能自信地运营一个全球分布式平台。我们得以在工程师已经熟悉的工具和工作流之上构建，同时获得支撑下一阶段增长、并持续交付客户所期待体验所需的可扩展性和查询性能。」——MongoDB 可观测性经理 persephone thorn*
 
@@ -41,7 +41,7 @@ MongoDB 运行 VictoriaMetrics Enterprise，自托管在自己的基础设施上
 
 上面的一切都始于开源。我们的仓库已经超过 21,000 个 GitHub star，2026 年上半年团队发布了 70 多个版本、合并了 1,715 个 pull request（不含机器人）。你可以读每一行代码、在没有合同的情况下把它跑在生产里，并提交一个会由核心工程师回复的 issue。
 
-同一个引擎有三种运行方式。开源是大多数团队的起点，也是很多人留下的地方，可以自托管在任何地方。Enterprise 增加了长期支持版本、高级功能，以及直接接触写下这些代码的工程师，可自托管在本地，或在你自己的 AWS、Google Cloud、Azure 账号里。[VictoriaMetrics Cloud](/products/cloud/) 面向那些更希望由我们运维基础设施的团队。你选择运营模式，而在任何一种模式下软件都不会变差。
+同一个引擎有三种运行方式。开源是大多数团队的起点，也是很多人留下的地方，可以自托管在任何地方。Enterprise 增加了长期支持版本、高级功能，以及直接接触写下这些代码的工程师，可自托管在本地，或在你自己的 AWS、Google Cloud、Azure 账号里。[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 面向那些更希望由我们运维基础设施的团队。你选择运营模式，而在任何一种模式下软件都不会变差。
 
 下图示意这三种运行方式共用同一套核心引擎：
 
@@ -64,7 +64,7 @@ MongoDB 运行 VictoriaMetrics Enterprise，自托管在自己的基础设施上
 
 ## 不只是 metrics
 
-Metrics 是我们赢得信任的地方，而我们把同样的方法应用到了 logs 和 traces 上。[VictoriaLogs](/products/victorialogs/) 已在开源、Enterprise 和 VictoriaMetrics Cloud 中正式可用，可以以单二进制或集群方式运行。[VictoriaTraces](/products/victoriatraces/) 在 VictoriaLogs 引擎上存储分布式 traces，所以已经在跑 VictoriaLogs 的团队可以复用同一个引擎和同一种查询语言 LogsQL。VictoriaTraces 是开源的，Enterprise 版本以及现在 VictoriaMetrics Cloud 的支持也都有了，与 metrics、logs 并列，通过 OTLP/HTTP 写入 OpenTelemetry 数据。你不需要三者全上。从最痛的那个信号开始，然后再加下一个，而不必动你其余的环境。
+Metrics 是我们赢得信任的地方，而我们把同样的方法应用到了 logs 和 traces 上。[VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 已在开源、Enterprise 和 VictoriaMetrics Cloud 中正式可用，可以以单二进制或集群方式运行。[VictoriaTraces](https://victoriametrics.com/products/victoriatraces/) 在 VictoriaLogs 引擎上存储分布式 traces，所以已经在跑 VictoriaLogs 的团队可以复用同一个引擎和同一种查询语言 LogsQL。VictoriaTraces 是开源的，Enterprise 版本以及现在 VictoriaMetrics Cloud 的支持也都有了，与 metrics、logs 并列，通过 OTLP/HTTP 写入 OpenTelemetry 数据。你不需要三者全上。从最痛的那个信号开始，然后再加下一个，而不必动你其余的环境。
 
 > 💡 **译注**：VictoriaTraces 复用 VictoriaLogs 引擎这一点值得留意——在存储模型上，一条 span 就是一条「结构极其规整的日志」，字段固定（`trace_id`、`span_id`、`parent_span_id`、`duration` 等）且基数可控。这带来一个直接好处：LogsQL 可以直接用来查 span，不需要再学一门 TraceQL 式的方言。
 
@@ -90,13 +90,13 @@ Simple, reliable & efficient observability for everyone. By engineers, for engin
 
 ## 延伸阅读
 
-- [VictoriaLogs vs Loki、Elasticsearch、OpenSearch、SigNoz 和 ClickStack：结构化日志写入对比](/blog/structured-log-ingestion-benchmark/)
-- [Kubernetes 日志采集器基准测试：vlagent、Vector、Fluent Bit、OpenTelemetry Collector 等](/blog/log-collectors-benchmark-2026/)
-- [宣布 10 亿+ 下载量，以及 logs、traces、metrics 的产品进展](/blog/announcing-1b-downloads-and-product-development-with-logs-traces-metrics)
+- [VictoriaLogs vs Loki、Elasticsearch、OpenSearch、SigNoz 和 ClickStack：结构化日志写入对比](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/)
+- [Kubernetes 日志采集器基准测试：vlagent、Vector、Fluent Bit、OpenTelemetry Collector 等](https://victoriametrics.com/blog/log-collectors-benchmark-2026/)
+- [宣布 10 亿+ 下载量，以及 logs、traces、metrics 的产品进展](https://victoriametrics.com/blog/announcing-1b-downloads-and-product-development-with-logs-traces-metrics)
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [open source](/blog/tags/open-source/)
-- [observability](/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

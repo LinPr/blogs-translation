@@ -36,7 +36,7 @@
 
 如果你想拿 Java 原生的 JMX 输出和 Prometheus exporter 抓到的数据做对比，可以再装一个 [jconsole](https://openjdk.java.net/tools/svc/jconsole/)。
 
-{{< figure src="/images/posts/grafana/444-monitoring-java-applications-with-the-prometheus-jmx-exporter-and-grafana/01-jmx-pipeline.svg" caption="JMX Exporter 以 javaagent 身份跑在 Kafka 的 JVM 内，就地读 MBean 并在 :8080/metrics 暴露；Prometheus 按 pull 模型抓取，Grafana 只负责查询与展示。" >}}
+![JMX Exporter 以 javaagent 身份跑在 Kafka 的 JVM 内，就地读 MBean 并在 :8080/metrics 暴露；Prometheus 按 pull 模型抓取，Grafana 只负责查询与展示。](/images/posts/grafana/444-monitoring-java-applications-with-the-prometheus-jmx-exporter-and-grafana/01-jmx-pipeline.svg)
 
 ## 构建 JMX exporter
 

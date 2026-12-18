@@ -37,7 +37,7 @@ etcd v3.7 为这种读取增加了一个流式版本：`RangeStream` RPC。它�
 
 下图对比了两种读取方式在峰值内存上的差别：
 
-{{< figure src="/images/posts/kubernetes/758-kubernetes-v1-37-etcd-range-stream/01-paged-vs-stream.svg" caption="分页 Range 与 RangeStream 的对比：前者按 key 数量切页、整页组装后才发送，两侧同时驻留同一份数据；后者按字节切 chunk、边生成边发送、收到即解码并释放，峰值内存有上界。" >}}
+![分页 Range 与 RangeStream 的对比：前者按 key 数量切页、整页组装后才发送，两侧同时驻留同一份数据；后者按字节切 chunk、边生成边发送、收到即解码并释放，峰值内存有上界。](/images/posts/kubernetes/758-kubernetes-v1-37-etcd-range-stream/01-paged-vs-stream.svg)
 
 > 💡 **译注**：注意这里改的是「上界由什么决定」，不是「数据总量」。RangeStream 并不会让读一个 10 GB 的集合只占 10 MB 内存——集合最终还是要进 watch cache。它改变的是**瞬时**峰值：分页路径下峰值约等于「一页的字节数 × 两侧」，而一页的字节数可能因为对象大小失控；流式路径下峰值收敛到「一个 chunk 的字节数 + 解码缓冲」，这个量级由 chunk 的自适应大小控制。所以它解决的是 OOM 风险与可预测性，而不是缓存本身的容量问题。
 

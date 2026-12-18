@@ -37,7 +37,7 @@ Postma 说，有一份好的基线信息、知道组织的基础设施在「全�
 
 当问题真的发生时，「告警只有在正确的时间到达正确的人手里才有用，」Postma 说。「它们不能就这么死在一个邮件收件箱里。」
 
-这就是 VictorOps 的用武之地：它可以把告警直接投给[正在 on-call](/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text) 的那个人，或者能介入处理这次事故的专家。「我们在很多客户身上看到过实际效果，」她指出。「最近的一个是[信用合作社服务商] PSCU。他们真的把 [MTTR 从四小时降到了两分钟](https://victorops.com/case-studies/pscu-safeguards-reliability-and-security)，并且获得了大量的责任归属清晰度。」
+这就是 VictorOps 的用武之地：它可以把告警直接投给[正在 on-call](https://grafana.com/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text) 的那个人，或者能介入处理这次事故的专家。「我们在很多客户身上看到过实际效果，」她指出。「最近的一个是[信用合作社服务商] PSCU。他们真的把 [MTTR 从四小时降到了两分钟](https://victorops.com/case-studies/pscu-safeguards-reliability-and-security)，并且获得了大量的责任归属清晰度。」
 
 ### 理解发布的冲击
 
@@ -55,11 +55,11 @@ Postma 说，有一份好的基线信息、知道组织的基础设施在「全�
 
 「大幅缩短从动员到解决的时间，一个重要办法就是提供尽可能多的上下文，」Postma 说。
 
-「VictorOps 会从 Grafana 摄取告警，但它也允许你把 [Grafana 图表](/grafana?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text)附加到具体告警上，」Postma 说。「这样凌晨 3 点你扫一眼指标就能开始干活。」
+「VictorOps 会从 Grafana 摄取告警，但它也允许你把 [Grafana 图表](https://grafana.com/grafana?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text)附加到具体告警上，」Postma 说。「这样凌晨 3 点你扫一眼指标就能开始干活。」
 
 此外，把 runbook、注解（annotation）、Jira ticket 这类参考信息一并挂到告警上，能让值班的人具备成功排障的起点。
 
-「不管你收到的是一条你记得三个月前处理过、但想不清当时具体做了什么操作的告警，还是你刚到新公司、[第一次值班](/blog/2019/07/01/how-amgen-manages-on-calls-and-burnout-with-grafana/?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text)，手上有 runbook、注解和 Grafana 图表，都能大幅缩短动员时间，让你们更快地协作走到解决方案。」
+「不管你收到的是一条你记得三个月前处理过、但想不清当时具体做了什么操作的告警，还是你刚到新公司、[第一次值班](https://grafana.com/blog/2019/07/01/how-amgen-manages-on-calls-and-burnout-with-grafana/?pg=pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops&plcmt=in-text)，手上有 runbook、注解和 Grafana 图表，都能大幅缩短动员时间，让你们更快地协作走到解决方案。」
 
 ### 用数据驱动改进
 
@@ -73,7 +73,7 @@ Postma 说，有一份好的基线信息、知道组织的基础设施在「全�
 
 下图示意这四个步骤构成的闭环——告警路由、部署上下文、告警上下文、复盘，最终都反馈回图表与 runbook：
 
-{{< figure src="/images/posts/grafana/216-pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops/01-flow.svg" caption="MTTR 的四个抓手串成一条链：Grafana 负责看见、VictorOps 负责把人连上、上下文决定动员速度、复盘决定下一次是否更快。" >}}
+![MTTR 的四个抓手串成一条链：Grafana 负责看见、VictorOps 负责把人连上、上下文决定动员速度、复盘决定下一次是否更快。](/images/posts/grafana/216-pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops/01-flow.svg)
 
 **想了解更多 [GrafanaCon 2019](https://www.grafanacon.org/) 的内容，请在 [YouTube](https://www.youtube.com/watch?v=EsU8558QQIw&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=1) 上查看全部演讲。**
 

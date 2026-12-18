@@ -24,7 +24,7 @@ Service 能不能撑住几千个 Pod，长期受制于 Endpoints 这个 API 对�
 
 EndpointSlice 是一个令人兴奋的新 API，它为 Endpoints API 提供了一个可扩展、可扩展功能（extensible）的替代方案。EndpointSlice 记录支撑某个 Service 的 Pod 的 IP 地址、端口、就绪状态与拓扑信息。
 
-在 Kubernetes 1.19 中，该特性默认启用，kube-proxy 会从 [EndpointSlice](/docs/concepts/services-networking/endpoint-slices/) 而不是 Endpoints 读取数据。虽然这基本上是一次看不见的改动，但它应当会在大型集群中带来明显的可扩展性提升。它也为未来 Kubernetes 版本中的一些重要新特性（例如拓扑感知路由）打下了基础。
+在 Kubernetes 1.19 中，该特性默认启用，kube-proxy 会从 [EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) 而不是 Endpoints 读取数据。虽然这基本上是一次看不见的改动，但它应当会在大型集群中带来明显的可扩展性提升。它也为未来 Kubernetes 版本中的一些重要新特性（例如拓扑感知路由）打下了基础。
 
 ## Endpoints API 的可扩展性局限
 
@@ -40,8 +40,7 @@ EndpointSlice API 的设计初衷就是用一个类似分片（sharding）的思
 
 设想一个 Service 背后有 15 个 Pod 的例子。用旧方式我们会得到一份跟踪全部 Pod 的 Endpoints 资源。如果把 EndpointSlice 配置成每个存 5 个端点，我们就会得到 3 个不同的 EndpointSlice：
 
-{{< figure src="/images/posts/kubernetes/349-scaling-kubernetes-networking-with-endpointslices/01-endpoints-vs-slices.svg"
-    caption="两种 API 的结构差异：分片把「一次端点变更需要传播的数据量」从整份端点列表降到一个分片，这也是 EndpointSlice 能突破 etcd 单对象上限的原因。" >}}
+![两种 API 的结构差异：分片把「一次端点变更需要传播的数据量」从整份端点列表降到一个分片，这也是 EndpointSlice 能突破 etcd 单对象上限的原因。](/images/posts/kubernetes/349-scaling-kubernetes-networking-with-endpointslices/01-endpoints-vs-slices.svg)
 
 默认情况下，每个 EndpointSlice 最多存 100 个端点，不过这可以通过 kube-controller-manager 上的 `--max-endpoints-per-slice` 参数配置。
 
@@ -51,8 +50,7 @@ EndpointSlice API 的设计初衷就是用一个类似分片（sharding）的思
 
 可能更重要的是：既然某个 Service 的全部 Pod IP 不再需要存在同一个资源里，我们就不必再担心 etcd 中对象的大小上限。EndpointSlice 已经被用来把 Service 扩展到 10 万个以上的网络端点。
 
-{{< figure src="/images/posts/kubernetes/349-scaling-kubernetes-networking-with-endpointslices/02-update-propagation.svg"
-    caption="一次端点变化后的传播路径：改动只落在对应的那一个分片上，各节点的 kube-proxy 接收的是小对象，iptables 或 ipvs 规则随之做增量更新。" >}}
+![一次端点变化后的传播路径：改动只落在对应的那一个分片上，各节点的 kube-proxy 接收的是小对象，iptables 或 ipvs 规则随之做增量更新。](/images/posts/kubernetes/349-scaling-kubernetes-networking-with-endpointslices/02-update-propagation.svg)
 
 这一切还得益于 kube-proxy 中一些重要的性能改进。在大规模场景下使用 EndpointSlice 时，端点更新需要传输的数据会显著减少，kube-proxy 更新 iptables 或 ipvs 规则也应该更快。除此之外，Service 现在可以扩展到至少超出以往任何限制 10 倍的规模。
 

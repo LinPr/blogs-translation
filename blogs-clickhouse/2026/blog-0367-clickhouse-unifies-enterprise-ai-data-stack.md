@@ -29,11 +29,11 @@
 
 支撑扩展后 ClickHouse 平台中 Managed Postgres 产品的，是收购 Xata 带来的强大新能力。新功能将使开发者能够即时分支（branch）与克隆数据库，为开发与测试创建隔离的 Postgres 环境，同时也为面向 AI agent 的专属层（tier）打下基础。
 
-包括 DoorDash、Ramp、Meta、Tesla、Cisco 与 Visa 在内的企业依赖 ClickHouse 承载其规模化数据密集型负载。[Mercado Libre](/blog/mercado-libre-observability-on-clickhouse-cloud)——拉丁美洲领先的电商与金融科技平台——在 ClickHouse 上每分钟处理 4 亿条 span 用于可观测性，查询快 75 倍、压缩率约 89%，显著降低了其基础设施成本。其他客户也在把负载整合到这个平台上，其中之一是[Physical Intelligence](https://www.pi.website/)，它正把通用人工智能带入物理世界。
+包括 DoorDash、Ramp、Meta、Tesla、Cisco 与 Visa 在内的企业依赖 ClickHouse 承载其规模化数据密集型负载。[Mercado Libre](https://clickhouse.com/blog/mercado-libre-observability-on-clickhouse-cloud)——拉丁美洲领先的电商与金融科技平台——在 ClickHouse 上每分钟处理 4 亿条 span 用于可观测性，查询快 75 倍、压缩率约 89%，显著降低了其基础设施成本。其他客户也在把负载整合到这个平台上，其中之一是[Physical Intelligence](https://www.pi.website/)，它正把通用人工智能带入物理世界。
 
 > "构建机器人基础模型意味着要理解数十亿条标注与遥测记录，"Physical Intelligence 工程师 Karan Dhabalia 表示。"我们从用 ClickHouse 做可观测性起步，随后扩展到实时分析、Postgres 以及用 Langfuse 做 AI 开发。这个共享底座简化了运维，也帮助我们的研究者训练出更好的模型。随着 ClickHouse Security 进入私有预览，我们很高兴看到平台继续成长。"
 
-ClickHouse Managed Postgres 今天在 ClickHouse Cloud 中正式可用。ClickHouse Observability 处于公测阶段，ClickHouse Security 处于私有预览阶段、需申请访问。开源版 Langfuse AI Gateway 今天进入公测。来自 Xata 的数据库即时分支、克隆与缩容到零（scale-to-zero）环境，以及面向 AI agent 的专属层，都是 ClickHouse Managed Postgres 的后续计划。想进一步了解今天的发布，请阅读[完整文章](/blog/announcing-clickhouse-platform-largest-expansion)。
+ClickHouse Managed Postgres 今天在 ClickHouse Cloud 中正式可用。ClickHouse Observability 处于公测阶段，ClickHouse Security 处于私有预览阶段、需申请访问。开源版 Langfuse AI Gateway 今天进入公测。来自 Xata 的数据库即时分支、克隆与缩容到零（scale-to-zero）环境，以及面向 AI agent 的专属层，都是 ClickHouse Managed Postgres 的后续计划。想进一步了解今天的发布，请阅读[完整文章](https://clickhouse.com/blog/announcing-clickhouse-platform-largest-expansion)。
 
 > 💡 **译注**：为什么「给 agent 一份隔离的数据库副本」会成为产品能力而不是运维细节？因为 AI agent 的典型行为是反复试错——它会生成并执行查询、改 schema、批量写入测试数据，甚至跑坏索引。如果这些动作都发生在生产库上，代价不可接受；如果每次都要 DBA 手工拉一份快照，agent 的迭代速度就被人工流程卡死。Xata 的即时分支把这件事变成 API 调用（类似 git branch 之于代码），这才是「为 agent 设计的数据层」与「为人类设计的数据库」的实质差别。
 

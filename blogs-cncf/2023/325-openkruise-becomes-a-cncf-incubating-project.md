@@ -47,8 +47,7 @@ OpenKruise 在整个 Kubernetes 生态中被广泛使用，采用方包括阿里
 
 三个组件的分工可以这样理解：
 
-{{< figure src="/images/posts/cncf/325-openkruise-becomes-a-cncf-incubating-project/01-components.svg"
-    caption="OpenKruise 的组件分工：kruise-manager 通过 CRD 与 webhook 维护期望状态，kruise-daemon 在各节点执行镜像与容器层面的动作，kruise-rollout 独立控制发布节奏。" >}}
+![OpenKruise 的组件分工：kruise-manager 通过 CRD 与 webhook 维护期望状态，kruise-daemon 在各节点执行镜像与容器层面的动作，kruise-rollout 独立控制发布节奏。](/images/posts/cncf/325-openkruise-becomes-a-cncf-incubating-project/01-components.svg)
 
 **重要里程碑：**
 

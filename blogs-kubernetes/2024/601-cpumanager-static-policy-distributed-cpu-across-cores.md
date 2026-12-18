@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- v1.31 为 [CPUManager static policy](/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 引入新策略选项 `distribute-cpus-across-cores`，把 CPU 尽量摊到**不同的物理核**上，而非尽量塞进少数几个核。
+- v1.31 为 [CPUManager static policy](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 引入新策略选项 `distribute-cpus-across-cores`，把 CPU 尽量摊到**不同的物理核**上，而非尽量塞进少数几个核。
 - 该特性目前处于 **alpha** 且默认隐藏，需要显式打开特性门控并配置策略选项才会生效。
 - 默认的紧凑分配能减少跨核通信，但同一物理核上的超线程共享缓存与执行单元，CPU 密集型负载容易出现同核争抢。
 - 启用方式：kubelet 先设 `--cpu-manager-policy=static`（或 `cpuManagerPolicy: static`），再加 `--cpu-manager-policy-options distribute-cpus-across-cores=true`。
@@ -22,7 +22,7 @@ CPUManager 的 static policy 一直有个隐含取舍：它倾向把 Pod 申请�
 
 ---
 
-在 Kubernetes v1.31 中，我们很高兴引入 CPU 管理能力的一项重要增强：[CPUManager static policy](/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 的 `distribute-cpus-across-cores` 选项。该特性目前处于 alpha 阶段并默认隐藏，它标志着一次策略转向——目标是在多核处理器上优化 CPU 利用率并提升系统性能。
+在 Kubernetes v1.31 中，我们很高兴引入 CPU 管理能力的一项重要增强：[CPUManager static policy](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 的 `distribute-cpus-across-cores` 选项。该特性目前处于 alpha 阶段并默认隐藏，它标志着一次策略转向——目标是在多核处理器上优化 CPU 利用率并提升系统性能。
 
 ## 理解该特性
 
@@ -36,8 +36,7 @@ CPUManager 的 static policy 一直有个隐含取舍：它倾向把 Pod 申请�
 
 下图对比两种摊放方式：
 
-{{< figure src="/images/posts/kubernetes/601-cpumanager-static-policy-distributed-cpu-across-cores/01-compact-vs-distribute.svg"
-    caption="同样的 CPU 请求量，默认策略把硬件线程压进尽量少的物理核（同核争抢缓存与执行单元），新选项则让每个线程尽量落在不同物理核上。" >}}
+![同样的 CPU 请求量，默认策略把硬件线程压进尽量少的物理核（同核争抢缓存与执行单元），新选项则让每个线程尽量落在不同物理核上。](/images/posts/kubernetes/601-cpumanager-static-policy-distributed-cpu-across-cores/01-compact-vs-distribute.svg)
 
 ## 启用该特性
 
@@ -59,7 +58,7 @@ CPUManager 的 static policy 一直有个隐含取舍：它倾向把 Pod 申请�
 
 ## 延伸阅读
 
-请查看 [在节点上控制 CPU 管理策略](/docs/tasks/administer-cluster/cpu-management-policies/) 任务页面，以进一步了解 CPU Manager，以及它与其他节点级资源管理器之间的关系。
+请查看 [在节点上控制 CPU 管理策略](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) 任务页面，以进一步了解 CPU Manager，以及它与其他节点级资源管理器之间的关系。
 
 ## 参与其中
 

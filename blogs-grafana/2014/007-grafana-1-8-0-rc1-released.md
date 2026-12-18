@@ -21,7 +21,7 @@
 
 ---
 
-新版本来了！v1.8.0-rc1 现在可以[下载](/get?pg=grafana-1-8-0-rc1-released&plcmt=in-text)。
+新版本来了！v1.8.0-rc1 现在可以[下载](https://grafana.com/get?pg=grafana-1-8-0-rc1-released&plcmt=in-text)。
 
 这大概是自第一个版本发布以来最大的一次发布。新功能、增强和整体 UI 改进太多，这篇博文恐怕会很长。[play.grafana.org](https://play.grafana.org) 已经更新到 1.8.0-rc1，现在带上了 InfluxDB 的演示 dashboard。上面还有一块 [New features in v1.8](https://play.grafana.org/#/dashboard/db/new-features-in-v18) dashboard，专门展示这一版的部分新特性。
 
@@ -39,7 +39,7 @@
 
 templating 系统被完全重写。这个功能以前叫 filtering，从 1.8 起改名为 templating。templating 让你可以创建变量，并在 metric query、annotation query 和 panel title 里使用它们，从而做出通用、可复用的 dashboard。新的 templating 系统使用 `$variable` 语法，但旧的 `[[variable]]` 依然有效。
 
-{{< figure src="/images/posts/grafana/007-grafana-1-8-0-rc1-released/01-templating.svg" caption="templating 的三段式：变量在 dashboard 里定义、向数据源取候选值，最后在查询发出之前被替换成展开后的表达式。" >}}
+![templating 的三段式：变量在 dashboard 里定义、向数据源取候选值，最后在查询发出之前被替换成展开后的表达式。](/images/posts/grafana/007-grafana-1-8-0-rc1-released/01-templating.svg)
 
 > 💡 **译注**：改名不是文字游戏，而是把「过滤」这层含混的说法换成准确机制：变量本质上是一个在渲染期做字符串替换的占位符，dashboard 里存的是 `$host`，真正发给数据源的是 `host1|host2`。理解这一点就能解释两件事——为什么正则截取（从 metric 名里抠出实例名）属于变量定义的一部分，以及为什么「All」选项的格式必须按数据源分开配：InfluxDB 认 `regex wildcard` / `regex values`，Graphite 认 `glob` / `wildcard`，填错了拼出来的查询语法就是非法的。
 
@@ -79,7 +79,7 @@ InfluxDB 的查询编辑器升级了。现在每个查询占两行，给可能�
 
 自动 group by time 的下限用 `>10s` 这样的语法设置。这个特性与 `fill(0)` 配合，在堆叠多条 series 时很重要，它能保证每条 series 在每个时间点上都有值。
 
-{{< figure src="/images/posts/grafana/007-grafana-1-8-0-rc1-released/02-fill-and-groupby.svg" caption="同一个写入节奏下，group by 桶比写入更细时 fill(0) 会填出假零（左），用 >10s 设下界后每个桶里都有真实值（右）。" >}}
+![同一个写入节奏下，group by 桶比写入更细时 fill(0) 会填出假零（左），用 >10s 设下界后每个桶里都有真实值（右）。](/images/posts/grafana/007-grafana-1-8-0-rc1-released/02-fill-and-groupby.svg)
 
 > 💡 **译注**：`fill(0)` 补的是「这个桶确实没有写入」，语义上等价于「计数为零」。但 InfluxDB 的自动 group by 是按时间范围除以像素宽度算出来的，面板拉宽、时间范围缩短，桶就可能细到比采集间隔还小——这时桶里的空不是「零次写入」，而是「还没到下一次写入」，补 0 就变成了伪造数据。堆叠图会把这类假零叠加成一块并不存在的面积，看着像流量掉到 0，实际只是采样不足。设下界（`>10s`）等于告诉 Grafana：桶不许切得比写入节奏更细。
 
@@ -95,7 +95,7 @@ select mean(value) from "app.status" where $timeFilter group by time($interval) 
 
 现在 raw query 必须包含 `$timeFilter` 变量，时间范围和 zoom 才能工作。以前 Grafana 会尝试解析查询、把时间范围过滤注入到正确的位置，但这很脆弱，而且如果查询里本来就有时间条件，可能拼出重复的 where 条件。raw query 现在还可以选择性地使用 `$interval` 变量，它会被替换成自动计算出的 group by time 间隔。
 
-{{< figure src="/images/posts/grafana/007-grafana-1-8-0-rc1-released/03-raw-query-timefilter.svg" caption="时间过滤的责任从 Grafana 的字符串猜测转交给写查询的人：左侧是 1.7 的注入式做法与它可能拼出重复条件的结果，右侧是 1.8 的纯字符串替换。" >}}
+![时间过滤的责任从 Grafana 的字符串猜测转交给写查询的人：左侧是 1.7 的注入式做法与它可能拼出重复条件的结果，右侧是 1.8 的纯字符串替换。](/images/posts/grafana/007-grafana-1-8-0-rc1-released/03-raw-query-timefilter.svg)
 
 > 💡 **译注**：这是典型的「把魔法换成契约」。1.7 的做法是 Grafana 猜 where 该插在哪，猜对的收益很小（用户少写一段），猜错的代价很大——子查询、引号里的 where、已有时间条件都会让注入位置出错，而失败表现是一张空图，没有任何报错。1.8 改成强制要求 `$timeFilter`，把责任交给写查询的人，换来的是「要么正确、要么明显不工作」的确定性。`$timeFilter` 和 `$interval` 都不是 InfluxDB 语法，而是 Grafana 渲染前做的字符串替换。
 
@@ -116,7 +116,7 @@ select mean(value) from "app.status" where $timeFilter group by time($interval) 
 
 #### 8) 下载
 
-虽然我已经有两个项目赞助商，但这还不足以让我长期全职投入 Grafana。所以请[按你认为它值多少来付费](/donate?pg=grafana-1-8-0-rc1-released&plcmt=in-text)，并前往[下载](/get?pg=grafana-1-8-0-rc1-released&plcmt=in-text)页面获取下载链接和完整的 changelog。
+虽然我已经有两个项目赞助商，但这还不足以让我长期全职投入 Grafana。所以请[按你认为它值多少来付费](https://grafana.com/donate?pg=grafana-1-8-0-rc1-released&plcmt=in-text)，并前往[下载](https://grafana.com/get?pg=grafana-1-8-0-rc1-released&plcmt=in-text)页面获取下载链接和完整的 changelog。
 
 ### 10 月 8 日纽约 Grafana + InfluxDB Meetup
 

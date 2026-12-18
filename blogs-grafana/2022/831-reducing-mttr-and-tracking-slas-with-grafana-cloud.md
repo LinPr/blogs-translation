@@ -22,7 +22,7 @@
 
 吸引并留住顶尖开发者，是当下很多公司的头号优先级，位置技术公司 [TomTom](https://www.tomtom.com/en_us/) 也不例外。TomTom 既是全球最大开发者社区的构建者，也是数千名开发者的雇主，因此它始终在寻找对开发者友好的工具，让员工感到高效、专注、有成就感。
 
-在最近的 [ObservabilityCon 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 演讲[《TomTom 如何用 Grafana Cloud 构建以可观测性为中心的文化来改善开发者体验》](/go/observabilitycon/2021/observability-centric-culture-tomtom/?pg=blog&plcmt=in-text)中，站点可靠性工程师（SRE）Carl Meert 分享了 TomTom 的开发者团队如何因落地 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 而受益：从[降低 MTTR](/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=in-text)，到通过基于 Grafana 仪表盘的知识分享会培养同袍情谊。
+在最近的 [ObservabilityCon 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 演讲[《TomTom 如何用 Grafana Cloud 构建以可观测性为中心的文化来改善开发者体验》](https://grafana.com/go/observabilitycon/2021/observability-centric-culture-tomtom/?pg=blog&plcmt=in-text)中，站点可靠性工程师（SRE）Carl Meert 分享了 TomTom 的开发者团队如何因落地 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 而受益：从[降低 MTTR](https://grafana.com/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=in-text)，到通过基于 Grafana 仪表盘的知识分享会培养同袍情谊。
 
 > 💡 **译注**：MTTR（Mean Time To Recovery / Repair，平均恢复时间）衡量的是「从故障发生到服务恢复」的平均耗时。它之所以常被当作可观测性投入的 ROI 指标，是因为它把所有环节——发现、定位、协作、修复——压缩成一个可感知的数字；单看监控覆盖率很难向业务方证明价值，而 MTTR 下降可以直接对应到故障窗口变短、SLA 违约风险变低。
 
@@ -32,13 +32,13 @@ TomTom 通过 API 与 SDK 对外开放了 19 万亿条路径（routing）与位�
 
 几年前，这个团队开始寻找降低 MTTR 的办法。当时他们并没有跨服务、跨团队的全局可见性。「不同的工程团队对自己负责的服务各自有一些视图，但这些视图没法共享，」Meert 说，「有的团队用 [Prometheus](https://prometheus.io/)，有的用别的监控工具，而且常常互相矛盾。这其实是个大问题。」
 
-他们提升可见性的第一步是什么？引入 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，把各类业务指标统一管理与可视化。「把这么多不同的数据源接到同一张仪表盘上，没花多少时间和精力，」Meert 说，「从提出命题到第一个业务大盘跑起来，总共两周。」这张大盘提供了业务服务的端到端视图，并直接用于事故处理与 SLA 追踪。
+他们提升可见性的第一步是什么？引入 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，把各类业务指标统一管理与可视化。「把这么多不同的数据源接到同一张仪表盘上，没花多少时间和精力，」Meert 说，「从提出命题到第一个业务大盘跑起来，总共两周。」这张大盘提供了业务服务的端到端视图，并直接用于事故处理与 SLA 追踪。
 
 *上图：TomTom 的业务大盘，追踪 SLA、blackbox 监控指标与服务状态。*
 
 下图概括了这次整合前后，各团队数据源与 Grafana Cloud 之间的关系变化：
 
-{{< figure src="/images/posts/grafana/831-reducing-mttr-and-tracking-slas-with-grafana-cloud/01-stack.svg" caption="整合前每个团队各自持有互不相通的监控视图；整合后 Prometheus 等数据源与 blackbox 探针统一汇入 Grafana Cloud，由同一张业务大盘承载 SLA 追踪、事故处理与周会评审。" >}}
+![整合前每个团队各自持有互不相通的监控视图；整合后 Prometheus 等数据源与 blackbox 探针统一汇入 Grafana Cloud，由同一张业务大盘承载 SLA 追踪、事故处理与周会评审。](/images/posts/grafana/831-reducing-mttr-and-tracking-slas-with-grafana-cloud/01-stack.svg)
 
 ## 用仪表盘促进协作
 
@@ -50,17 +50,17 @@ Meert 说，这对 TomTom 的工程师是极大的收益。「他们能了解自
 
 ## 落地 synthetic monitoring，实现完整可见性
 
-引入 Grafana Cloud 后不久，Meert 的团队就开始研究 [synthetic monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=in-text)。「在 TomTom，我们有九套不同的工具，但不是每个人都能访问这些工具，所以我们在那部分还有可见性缺口，」Meert 说。如今开发者团队已经在用 Grafana Cloud 的 synthetic monitoring 能力，从把指标嵌入已有的 Grafana 仪表盘，到用 [Grafana as code](/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=reducing-mttr-and-tracking-slas-with-grafana-cloud&plcmt=in-text) 管理配置。
+引入 Grafana Cloud 后不久，Meert 的团队就开始研究 [synthetic monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=in-text)。「在 TomTom，我们有九套不同的工具，但不是每个人都能访问这些工具，所以我们在那部分还有可见性缺口，」Meert 说。如今开发者团队已经在用 Grafana Cloud 的 synthetic monitoring 能力，从把指标嵌入已有的 Grafana 仪表盘，到用 [Grafana as code](https://grafana.com/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=reducing-mttr-and-tracking-slas-with-grafana-cloud&plcmt=in-text) 管理配置。
 
 > 💡 **译注**：synthetic monitoring（合成监控）是从外部主动「探针式」发起请求，验证服务是否可达、响应是否正常，与只能观察真实流量的应用监控互补。它之所以重要，是因为它站在用户视角：即使内部指标一切正常，只要 DNS、证书、负载均衡或边缘网络出问题，真实用户已经受影响，而合成探针会先一步发现。
 
-靠 Grafana Cloud 追踪 SLA、降低 MTTR，并在 TomTom 培育出以可观测性为中心的文化之后，Meert 已经在看下一步了。除了把用例扩展到事故响应之外，「我们还在分布式追踪上做了很多事，正在做一个把数据接入 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 的概念验证，」Meert 说。
+靠 Grafana Cloud 追踪 SLA、降低 MTTR，并在 TomTom 培育出以可观测性为中心的文化之后，Meert 已经在看下一步了。除了把用例扩展到事故响应之外，「我们还在分布式追踪上做了很多事，正在做一个把数据接入 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 的概念验证，」Meert 说。
 
 他毫不怀疑还有更多能力值得纳入：「我们总能看到新功能不断出现，这对我们来说既是惊喜，也是很好的体验。」
 
-*想进一步了解 TomTom 每周的技术运营评审、看到更多仪表盘，可以[观看完整演讲](/go/observabilitycon/2021/observability-centric-culture-tomtom/?pg=reducing-mttr-and-tracking-slas-with-grafana-cloud&plcmt=in-text)。ObservabilityCON 2021 的全部场次现已[支持点播](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。*
+*想进一步了解 TomTom 每周的技术运营评审、看到更多仪表盘，可以[观看完整演讲](https://grafana.com/go/observabilitycon/2021/observability-centric-culture-tomtom/?pg=reducing-mttr-and-tracking-slas-with-grafana-cloud&plcmt=in-text)。ObservabilityCON 2021 的全部场次现已[支持点播](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。*
 
-*想了解更多 Grafana Cloud？我们提供慷慨的永久免费额度，以及适配各种用例的方案——[立即注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)！*
+*想了解更多 Grafana Cloud？我们提供慷慨的永久免费额度，以及适配各种用例的方案——[立即注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)！*
 
 ---
 

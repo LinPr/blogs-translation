@@ -44,8 +44,7 @@
 
 下图是 v2 之后的数据路径：
 
-{{< figure src="/images/posts/cncf/1287-jaeger-at-10-forged-in-community-reborn-in-opentelemetry/01-jaeger-v2-pipeline.svg"
-    caption="jaeger-v2 单一二进制内部就是一条 OTel Collector 管线：OTLP 进来直接由 receiver 接收，processor 处理后再由 exporter 写进存储，查询层通过 TraceQL 读回来。" >}}
+![jaeger-v2 单一二进制内部就是一条 OTel Collector 管线：OTLP 进来直接由 receiver 接收，processor 处理后再由 exporter 写进存储，查询层通过 TraceQL 读回来。](/images/posts/cncf/1287-jaeger-at-10-forged-in-community-reborn-in-opentelemetry/01-jaeger-v2-pipeline.svg)
 
 > 💡 **译注**：把后端建立在 Collector 之上并不是「复用代码」这么简单，它改变的是扩展方式。Jaeger v1 里想加一个采样策略或脱敏规则，得改 Jaeger 自己的 processing 代码；v2 里这些是 Collector 的 processor，社区里已经有几十个现成实现，配置一段 YAML 即可。代价是 Jaeger 从此与 Collector 的发布节奏、配置模型绑定——所以这不是纯粹的技术优化，而是一次「把控制权交出去换取生态」的取舍。
 

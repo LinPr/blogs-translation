@@ -93,7 +93,7 @@ Ian 展示了当前供应链校验的现状：借助 Kyverno 与 Sigstore policy
 
 下图把上述链路串起来看：
 
-{{< figure src="/images/posts/cncf/314-notes-from-cloudnativesecuritycon-2023/01-supply-chain.svg" caption="供应链校验的基本结构：构建期用 Grype/Syft 采集元数据、Cosign 签名并生成 attestation，制品与证据一起进 OCI registry，部署时由 Kyverno/OPA 在准入阶段消费这些证据。" >}}
+![供应链校验的基本结构：构建期用 Grype/Syft 采集元数据、Cosign 签名并生成 attestation，制品与证据一起进 OCI registry，部署时由 Kyverno/OPA 在准入阶段消费这些证据。](/images/posts/cncf/314-notes-from-cloudnativesecuritycon-2023/01-supply-chain.svg)
 
 ## 会议小结
 

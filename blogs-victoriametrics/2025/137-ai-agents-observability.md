@@ -87,7 +87,7 @@
 
   在统一仪表盘中可视化所有可观测性信号。
 
-[](/blog/ai-agents-observability/architecture.svg)
+[](https://victoriametrics.com/blog/ai-agents-observability/architecture.svg)
 
 AI Agents 可观测性架构
 

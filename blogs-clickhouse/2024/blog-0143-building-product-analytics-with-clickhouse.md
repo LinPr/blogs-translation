@@ -177,7 +177,7 @@ FROM raw_galaxy.prod_pageloads
 WHERE page IN ('https://clickhouse.cloud/signUp', 'https://clickhouse.cloud/signIn')
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0143-building-product-analytics-with-clickhouse/01-flow.svg" caption="一条事件写入 `forensics` 后，各增量物化视图按各自的 `WHERE` 条件分流，落到列更少、主键更贴查询的目标表。" >}}
+![一条事件写入 `forensics` 后，各增量物化视图按各自的 `WHERE` 条件分流，落到列更少、主键更贴查询的目标表。](/images/posts/clickhouse/blog-0143-building-product-analytics-with-clickhouse/01-flow.svg)
 
 ## 客户端库与数据摄入
 

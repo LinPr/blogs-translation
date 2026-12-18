@@ -33,7 +33,7 @@ OpenTelemetry 项目很高兴地宣布 2025 年 OpenTelemetry 治理委员会（
 
 ## 有兴趣加入治理委员会吗？
 
-如果你一直在参与 OpenTelemetry 并见证其成长，或你是希望帮助我们让 OpenTelemetry 变得更好的终端用户，现在正是考虑竞选治理委员会席位的时候。你可以在这篇[博客](/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的角色，或参考[章程文档](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可在 2025 年 10 月 17 日 23:59 UTC 之前通过向[候选人名单](https://github.com/open-telemetry/community/blob/1b7d0d85924677149593a18639ce0b897ed4751f/elections/2025/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举的[提名](https://github.com/open-telemetry/community/blob/55c58353ce8651dbb5269ca91bb6dde5b47bac2e/elections/2025/governance-committee-election.md?from_branch=main#nominations)详细要求。
+如果你一直在参与 OpenTelemetry 并见证其成长，或你是希望帮助我们让 OpenTelemetry 变得更好的终端用户，现在正是考虑竞选治理委员会席位的时候。你可以在这篇[博客](https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的角色，或参考[章程文档](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可在 2025 年 10 月 17 日 23:59 UTC 之前通过向[候选人名单](https://github.com/open-telemetry/community/blob/1b7d0d85924677149593a18639ce0b897ed4751f/elections/2025/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举的[提名](https://github.com/open-telemetry/community/blob/55c58353ce8651dbb5269ca91bb6dde5b47bac2e/elections/2025/governance-committee-election.md?from_branch=main#nominations)详细要求。
 
 我们想感谢今年任期届满的 GC 成员；他们帮助 OpenTelemetry 成长，并邀请他们在愿意时竞选连任：Austin Parker、Daniel Gomez Blanco、Juraci Paixão Kröhling、Severin Neumann 和 Ted Young。
 

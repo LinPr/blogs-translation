@@ -25,7 +25,7 @@ OpenTelemetry 是一个社区驱动的项目，由一群出色的人通过贡献
 
 请在 **2025 年 11 月 6 日午夜 UTC 前**[在线提交提名](https://forms.gle/Y3UwmQrjVif4NQJs5)[^1]。每次提交你最多可提名五人。
 
-获奖者将在 [KubeCon + CloudNativeCon North America 2025](/blog/2025/kubecon-na/) 上公布。
+获奖者将在 [KubeCon + CloudNativeCon North America 2025](https://opentelemetry.io/blog/2025/kubecon-na/) 上公布。
 
 [^1]:
     虽然我们要求登录以确保每人仅提交一次表单，但提名完全匿名。

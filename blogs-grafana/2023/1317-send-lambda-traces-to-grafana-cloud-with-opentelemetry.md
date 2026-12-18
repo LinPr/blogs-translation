@@ -23,9 +23,9 @@ AWS 的 serverless 技术之所以流行，是因为它能以低成本扩展，�
 
 幸运的是，AWS 早早意识到监控需求的增长，构建了 Amazon CloudWatch 与 AWS X-Ray 这样的集成方案。后来他们又意识到，客户希望以厂商中立的方式对应用做插桩并导出可观测性数据 —— 主要是为了避免锁定，并在选择可观测性工具与后端时保有更大灵活性。于是有了 AWS Distribution for OpenTelemetry（ADOT），它提供高效的、厂商中立的插桩方式，并支持把数据导出到 AWS 自家产品之外，也包括 Grafana Labs 这样的第三方厂商。
 
-最近我们从许多用户那里听到，他们想用 OpenTelemetry 给 Lambda 函数做插桩，并通过 OpenTelemetry protocol (OTLP) 把数据发送到 Grafana。你可以用[不同](/docs/grafana-cloud/monitor-applications/application-observability/setup/?pg=blog&plcmt=body-txt)[方式](/docs/grafana-cloud/monitor-infrastructure/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)把 OpenTelemetry 数据发到 Grafana。但如果你已经用 OpenTelemetry 自动插桩或 SDK 给应用做过插桩，我们推荐用 [Grafana Agent](/oss/agent/?pg=blog&plcmt=body-txt) 作为 OTLP 端点 —— 因为作为出站网关，它能同时保证可扩展性与可靠性。这样，所有 OTLP 数据都会流向 Grafana Agent，再由它负责写入托管在 Grafana Cloud 上的各个遥测数据库。
+最近我们从许多用户那里听到，他们想用 OpenTelemetry 给 Lambda 函数做插桩，并通过 OpenTelemetry protocol (OTLP) 把数据发送到 Grafana。你可以用[不同](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/?pg=blog&plcmt=body-txt)[方式](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)把 OpenTelemetry 数据发到 Grafana。但如果你已经用 OpenTelemetry 自动插桩或 SDK 给应用做过插桩，我们推荐用 [Grafana Agent](https://grafana.com/oss/agent/?pg=blog&plcmt=body-txt) 作为 OTLP 端点 —— 因为作为出站网关，它能同时保证可扩展性与可靠性。这样，所有 OTLP 数据都会流向 Grafana Agent，再由它负责写入托管在 Grafana Cloud 上的各个遥测数据库。
 
-本文中我们将看看如何用 ADOT 把 AWS Lambda trace 导出到 [Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt)，并以 Grafana Agent 作为 OTLP 端点。
+本文中我们将看看如何用 ADOT 把 AWS Lambda trace 导出到 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)，并以 Grafana Agent 作为 OTLP 端点。
 
 我的示例 Lambda 应用用的是 Node.js，但你也可以从[其他受支持的语言](https://aws-otel.github.io/docs/getting-started/lambda)中选择。
 
@@ -60,9 +60,9 @@ arn:aws:lambda:eu-west-2:901920570463:layer:aws-otel-nodejs-amd64-ver-1-15-0:1
 
 ## 部署并配置 Grafana Agent 作为 OTLP 端点
 
-Grafana Cloud 的一个突出特性是它的[集成（integrations）](/solutions/?pg=blog&plcmt=body-txt)，它们简化了把 Grafana Agent 配置为中转遥测数据回 Grafana Cloud 的过程。其中甚至有一个 OpenTelemetry 集成，可简化把 Grafana Agent 安装配置为 OTLP 端点的过程。
+Grafana Cloud 的一个突出特性是它的[集成（integrations）](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)，它们简化了把 Grafana Agent 配置为中转遥测数据回 Grafana Cloud 的过程。其中甚至有一个 OpenTelemetry 集成，可简化把 Grafana Agent 安装配置为 OTLP 端点的过程。
 
-为落实这一点，我在与 Lambda 函数同区域启动了一台 Debian EC2 实例。然后按[集成指南中的步骤](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=blog&plcmt=body-txt)操作即可。
+为落实这一点，我在与 Lambda 函数同区域启动了一台 Debian EC2 实例。然后按[集成指南中的步骤](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=blog&plcmt=body-txt)操作即可。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -170,7 +170,7 @@ Serverless 世界可能非常难以整体掌握，但利用 trace 能力能带�
 
 > 💡 **译注**：ADOT Lambda layer 里跑的是一个**精简版 Collector**，它以 Lambda extension 的形式与函数同生命周期启动。`OTEL_PROPAGATORS=tracecontext` 之所以重要，是因为默认同时启用 X-Ray propagator，而上游若只发 W3C `traceparent`，两套上下文并存容易导致链路断开；只保留 W3C 能保证端到端连续。
 
-*上手 Grafana Cloud Traces 最省事的方式是 Grafana Cloud 的永久免费套餐，包含 10k metrics、50GB logs、50GB traces、50GB profiles 等。[今天就来注册免费账号！](/signup/cloud/connect-account?pg=blog&plcmt=in-text)*
+*上手 Grafana Cloud Traces 最省事的方式是 Grafana Cloud 的永久免费套餐，包含 10k metrics、50GB logs、50GB traces、50GB profiles 等。[今天就来注册免费账号！](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)*
 
 ---
 

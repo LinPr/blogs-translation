@@ -23,16 +23,15 @@
 
 Kubernetes 社区从 v1.24 起就在为基于容器镜像的产物做签名。当[对应的增强提案](https://github.com/kubernetes/enhancements/issues/3031)在 v1.26 从 `alpha` 晋级到 `beta`、为二进制产物引入签名之后，其他项目也跟随这一做法，为自己的发行版提供镜像签名。这意味着它们要么在自己的 CI/CD 流水线里生成签名（例如使用 GitHub actions），要么依赖 Kubernetes 的[镜像晋级（image promotion）](https://github.com/kubernetes-sigs/promo-tools/blob/e2b96dd/docs/image-promotion.md)流程——通过向 [k/k8s.io](https://github.com/kubernetes/k8s.io/tree/4b95cc2/k8s.gcr.io) 仓库提 PR 来自动为镜像签名。使用该流程的前提是项目属于 `kubernetes` 或 `kubernetes-sigs` GitHub 组织，这样才可以使用社区基础设施把镜像推入 staging bucket。
 
-假设某个项目现在会产出带签名的容器镜像产物，那么该如何真正校验这些签名？可以像 [Kubernetes 官方文档](/docs/tasks/administer-cluster/verify-signed-artifacts/#verifying-image-signatures)所述那样手工校验。这个做法的问题在于完全没有自动化，只适合测试用途。在生产环境中，[sigstore policy-controller](https://docs.sigstore.dev/policy-controller/overview) 这类工具可以帮助实现自动化。这些工具通过 [Custom Resource Definitions (CRD)](/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 以及内建的[准入控制器与 webhook](/docs/reference/access-authn-authz/admission-controllers/) 提供了更高层的 API 来校验签名。
+假设某个项目现在会产出带签名的容器镜像产物，那么该如何真正校验这些签名？可以像 [Kubernetes 官方文档](https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/#verifying-image-signatures)所述那样手工校验。这个做法的问题在于完全没有自动化，只适合测试用途。在生产环境中，[sigstore policy-controller](https://docs.sigstore.dev/policy-controller/overview) 这类工具可以帮助实现自动化。这些工具通过 [Custom Resource Definitions (CRD)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 以及内建的[准入控制器与 webhook](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) 提供了更高层的 API 来校验签名。
 
 基于准入控制器的校验，其一般使用流程是：
 
-{{< figure src="/images/posts/kubernetes/520-container-image-signature-verification/01-two-approaches.svg"
-    caption="两种校验位置的本质差异在「谁校验」：准入控制器由集群内的中心实例校验，运行时由真正拉取镜像的那个实例校验；后者把信任边界收敛到了节点本地。" >}}
+![两种校验位置的本质差异在「谁校验」：准入控制器由集群内的中心实例校验，运行时由真正拉取镜像的那个实例校验；后者把信任边界收敛到了节点本地。](/images/posts/kubernetes/520-container-image-signature-verification/01-two-approaches.svg)
 
 这种架构的一大优点是简单：集群内的单个实例在任何镜像拉取发生之前就完成了签名校验，而镜像拉取是由 kubelet 在节点上的容器运行时里发起的。但这个优点也带来了隔离性问题：应当拉取该容器镜像的节点，未必就是执行准入的节点。这意味着如果该控制器被攻破，集群范围的策略执行将不再可能。
 
-解决这个问题的一种办法，是把策略评估直接放进[容器运行时接口（CRI）](/docs/concepts/architecture/cri)兼容的容器运行时里。运行时直接连接节点上的 [kubelet](/docs/reference/command-line-tools-reference/kubelet/)，并完成所有诸如拉取镜像这类任务。[CRI-O](https://github.com/cri-o/cri-o) 就是这类可用运行时之一，它将在 v1.28 中提供对容器镜像签名校验的完整支持。
+解决这个问题的一种办法，是把策略评估直接放进[容器运行时接口（CRI）](https://kubernetes.io/docs/concepts/architecture/cri)兼容的容器运行时里。运行时直接连接节点上的 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/)，并完成所有诸如拉取镜像这类任务。[CRI-O](https://github.com/cri-o/cri-o) 就是这类可用运行时之一，它将在 v1.28 中提供对容器镜像签名校验的完整支持。
 
 它是怎么工作的？CRI-O 会读取一个名为 [`policy.json`](https://github.com/containers/image/blob/b3e0ba2/docs/containers-policy.json.5.md#sigstoresigned) 的文件，其中包含为容器镜像定义的全部规则。例如，你可以定义一条策略，只允许对 `quay.io/crio/signed` 的任意 tag 或 digest 使用已签名镜像：
 
@@ -93,8 +92,7 @@ DEBU[…] Overall: allowed
 
 下图是这条链路各角色的位置：
 
-{{< figure src="/images/posts/kubernetes/520-container-image-signature-verification/02-verify-chain.svg"
-    caption="CRI-O 在 PullImage 路径上拦截：先读本地策略，再从 registry 取镜像与其 sigstore 附件，最后用策略里内嵌的 fulcio 证书与 rekor 公钥在本地完成验签——信任锚随策略一起下发，不依赖集群内第三方服务。" >}}
+![CRI-O 在 PullImage 路径上拦截：先读本地策略，再从 registry 取镜像与其 sigstore 附件，最后用策略里内嵌的 fulcio 证书与 rekor 公钥在本地完成验签——信任锚随策略一起下发，不依赖集群内第三方服务。](/images/posts/kubernetes/520-container-image-signature-verification/02-verify-chain.svg)
 
 策略里定义的所有字段，如 `oidcIssuer` 与 `subjectEmail`，都必须匹配，而 `fulcio.caData` 与 `rekorPublicKeyData` 是来自上游 [fulcio (OIDC PKI)](https://github.com/sigstore/fulcio) 与 [rekor（透明日志）](https://github.com/sigstore/rekor) 实例的公钥。
 

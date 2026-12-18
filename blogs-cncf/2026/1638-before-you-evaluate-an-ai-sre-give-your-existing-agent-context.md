@@ -103,8 +103,7 @@ Read-only cluster context: 7 tool calls, 34.8 s
 
 下图对比两条臂的调用路径：
 
-{{< figure src="/images/posts/cncf/1638-before-you-evaluate-an-ai-sre-give-your-existing-agent-context/01-two-arms.svg"
-    caption="同一个模型的两条调查路径：shell 臂先用 get pods / get events 重建上下文，再回头翻 ReplicaSet 和 Helm 历史；上下文臂按「当前故障 → 变更时间线 → 资源 → 日志 → 诊断」五步走，58 次调用降到 7 次。" >}}
+![同一个模型的两条调查路径：shell 臂先用 get pods / get events 重建上下文，再回头翻 ReplicaSet 和 Helm 历史；上下文臂按「当前故障 → 变更时间线 → 资源 → 日志 → 诊断」五步走，58 次调用降到 7 次。](/images/posts/cncf/1638-before-you-evaluate-an-ai-sre-give-your-existing-agent-context/01-two-arms.svg)
 
 ## 你实际买的是什么
 
@@ -171,8 +170,7 @@ uv run main.py --suite sregym-lite --agent claudecode --model claude-sonnet-5 \
 
 下图是这套评估流程的骨架：
 
-{{< figure src="/images/posts/cncf/1638-before-you-evaluate-an-ai-sre-give-your-existing-agent-context/02-eval-loop.svg"
-    caption="评估顺序：先用同一个只读身份给参选者同样的模型与上下文，再在固定时限下重复跑同一批故障打分，最后用 staging 上的真实故障回放校准。" >}}
+![评估顺序：先用同一个只读身份给参选者同样的模型与上下文，再在固定时限下重复跑同一批故障打分，最后用 staging 上的真实故障回放校准。](/images/posts/cncf/1638-before-you-evaluate-an-ai-sre-give-your-existing-agent-context/02-eval-loop.svg)
 
 ## 这不能说明什么
 

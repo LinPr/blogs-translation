@@ -22,7 +22,7 @@
 
 ---
 
-卷组快照在 Kubernetes 1.27 发行版中以 Alpha 特性[引入](/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)。最近发布的 Kubernetes v1.32 把这一支持推进到 **beta**。卷组快照的支持依赖一组[组快照扩展 API](https://kubernetes-csi.github.io/docs/group-snapshot-restore-feature.html#volume-group-snapshot-apis)。这些 API 允许用户对一组卷拍摄崩溃一致性快照。在底层，Kubernetes 使用 label selector 把多个 PersistentVolumeClaim 归为一组进行快照。一个关键目标是：让你能把这一组快照恢复到新卷上，并基于一个崩溃一致性的恢复点恢复工作负载。
+卷组快照在 Kubernetes 1.27 发行版中以 Alpha 特性[引入](https://kubernetes.io/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)。最近发布的 Kubernetes v1.32 把这一支持推进到 **beta**。卷组快照的支持依赖一组[组快照扩展 API](https://kubernetes-csi.github.io/docs/group-snapshot-restore-feature.html#volume-group-snapshot-apis)。这些 API 允许用户对一组卷拍摄崩溃一致性快照。在底层，Kubernetes 使用 label selector 把多个 PersistentVolumeClaim 归为一组进行快照。一个关键目标是：让你能把这一组快照恢复到新卷上，并基于一个崩溃一致性的恢复点恢复工作负载。
 
 该新特性仅支持 [CSI](https://kubernetes-csi.github.io/docs/) 卷驱动。
 
@@ -36,7 +36,7 @@ Kubernetes 的卷插件系统已经提供了强大的抽象，能自动化完成
 
 支撑所有这些特性的，是 Kubernetes 对工作负载可移植性的追求：Kubernetes 希望在分布式应用与底层集群之间建立一层抽象，使应用可以对所运行集群的具体细节无感知，应用部署也不依赖任何集群特定的知识。
 
-此前已经有 [VolumeSnapshot](/docs/concepts/storage/volume-snapshots/) API，能够为单个持久卷拍摄快照，用于防止数据丢失或数据损坏。但有些快照功能并不在 VolumeSnapshot API 的覆盖范围内。
+此前已经有 [VolumeSnapshot](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) API，能够为单个持久卷拍摄快照，用于防止数据丢失或数据损坏。但有些快照功能并不在 VolumeSnapshot API 的覆盖范围内。
 
 一些存储系统支持一致性组快照，允许在同一时间点从多个卷拍摄快照，从而实现写序一致性。这对包含多个卷的应用很有用。例如，一个应用可能把数据存在一个卷上，把日志存在另一个卷上。如果数据卷和日志卷的快照是在不同时间拍摄的，那么应用就不一致；一旦灾难发生、从这些快照恢复，应用将无法正常工作。
 
@@ -54,12 +54,11 @@ Kubernetes 对*卷组快照*的支持依赖三个用于管理快照的 API 类�
 | `VolumeGroupSnapshotContent` | 由 snapshot controller 为动态创建的 VolumeGroupSnapshot 创建。它包含卷组快照的信息，其中包括卷组快照 ID。该对象代表集群上一个已被供给的资源（即组快照）。VolumeGroupSnapshotContent 与为它所创建的那个 VolumeGroupSnapshot 以一对一映射绑定。 |
 | `VolumeGroupSnapshotClass` | 由集群管理员创建，用于描述卷组快照应如何创建，包括驱动信息、删除策略等。 |
 
-这三个 API 类型被定义为 [CustomResourceDefinition](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）。为了让 CSI 驱动支持卷组快照，这些 CRD 必须安装在 Kubernetes 集群中。
+这三个 API 类型被定义为 [CustomResourceDefinition](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）。为了让 CSI 驱动支持卷组快照，这些 CRD 必须安装在 Kubernetes 集群中。
 
 下图展示三者之间的关系：
 
-{{< figure src="/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/01-group-snapshot-apis.svg"
-    caption="VolumeGroupSnapshotClass 提供 driver 与删除策略模板，VolumeGroupSnapshot 是用户侧的请求，VolumeGroupSnapshotContent 才是控制器真正供给出来的集群资源。" >}}
+![VolumeGroupSnapshotClass 提供 driver 与删除策略模板，VolumeGroupSnapshot 是用户侧的请求，VolumeGroupSnapshotContent 才是控制器真正供给出来的集群资源。](/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/01-group-snapshot-apis.svg)
 
 ## 支持卷组快照需要哪些组件
 
@@ -77,8 +76,7 @@ Kubernetes 项目建议各 Kubernetes 发行版把 volume snapshot controller �
 
 下图展示一次卷组快照创建时的调用链：
 
-{{< figure src="/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/02-group-snapshot-flow.svg"
-    caption="Beta 之后，由公共 snapshot-controller 负责派生单个 VolumeSnapshot 及其 Content，sidecar 只保留转发 CSI 调用的职责。" >}}
+![Beta 之后，由公共 snapshot-controller 负责派生单个 VolumeSnapshot 及其 Content，sidecar 只保留转发 CSI 调用的职责。](/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/02-group-snapshot-flow.svg)
 
 > 💡 **译注**：为什么要把「派生单个快照」的逻辑从 sidecar 挪到公共控制器？因为副作用应该发生在**一个**地方。此前 sidecar 会创建 VolumeGroupSnapshotContent、同时又创建一组 VolumeSnapshot，等于让每个 CSI 驱动各自处理一遍 API 的创建与绑定逻辑；逻辑分散在 N 个 sidecar 里，任何一处出错都会留下孤儿对象或错误的绑定。收归公共控制器后，VolumeGroupSnapshot 到 Content 的绑定、以及组内单个快照的派生都由同一份代码完成，sidecar 退化为纯粹的 CSI 调用转发器——它只需要实现 CSI RPC，不需要懂 Kubernetes API 的编排语义。代价是公共控制器需要额外的 RBAC 权限，这也是 Beta 里明确提到 RBAC 规则有增有减的原因。
 
@@ -228,8 +226,7 @@ spec:
 
 下图展示了恢复路径：
 
-{{< figure src="/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/03-restore-flow.svg"
-    caption="组快照本身不直接用于恢复：每个组内快照仍要通过一个指向它的 PVC dataSource 触发新卷供给，组内有多少个卷就要建多少个 PVC。" >}}
+![组快照本身不直接用于恢复：每个组内快照仍要通过一个指向它的 PVC dataSource 触发新卷供给，组内有多少个卷就要建多少个 PVC。](/images/posts/kubernetes/617-kubernetes-1-32-volume-group-snapshot-beta/03-restore-flow.svg)
 
 ## 作为存储厂商，我该如何为我的 CSI 驱动增加组快照支持？
 

@@ -21,19 +21,19 @@
 
 ---
 
-*当 Grafana Labs CEO 兼联合创始人 Raj Dutt 向团队宣布公司将推出 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 时，我们就知道，除了[公开发布公告](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，还应该配一篇问答。我们向 Grafanistas 收集了问题，Raj 在这里作答。*
+*当 Grafana Labs CEO 兼联合创始人 Raj Dutt 向团队宣布公司将推出 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 时，我们就知道，除了[公开发布公告](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，还应该配一篇问答。我们向 Grafanistas 收集了问题，Raj 在这里作答。*
 
 ## 什么是 Grafana Mimir？
 
 Grafana Mimir 是我们面向指标的下一代开源可扩展时间序列数据库；它是 Cortex 与此前只随商业产品发布的代码的结合体。Mimir 托管在 <https://github.com/grafana/mimir>，采用 AGPLv3 许可。
 
-借助 Mimir，我们扩展了 Cortex，用水平可扩展的「分片」compactor 架构来支持无限基数。这套架构已经[在生产环境经过测试和打磨](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text)，可支撑超过 10 亿活跃 series。Mimir 还通过水平可扩展的分片查询引擎支持极速的高基数查询。我们提供了生产可用的 Grafana 仪表盘、告警规则和 playbook，让运维 Grafana Mimir 变得容易。还有用于「自助运维」的工具与自动化：TSDB 内省、bucket 分析、流量分析等等。而且 Mimir 比 Cortex 更易部署，文档也更好、更全。
+借助 Mimir，我们扩展了 Cortex，用水平可扩展的「分片」compactor 架构来支持无限基数。这套架构已经[在生产环境经过测试和打磨](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text)，可支撑超过 10 亿活跃 series。Mimir 还通过水平可扩展的分片查询引擎支持极速的高基数查询。我们提供了生产可用的 Grafana 仪表盘、告警规则和 playbook，让运维 Grafana Mimir 变得容易。还有用于「自助运维」的工具与自动化：TSDB 内省、bucket 分析、流量分析等等。而且 Mimir 比 Cortex 更易部署，文档也更好、更全。
 
 Mimir 不只是最好的可扩展、兼容 Prometheus 的 TSDB；我们很快还会提供对 OpenTelemetry、Graphite、Influx 和 Datadog 兼容指标写入的原生支持。此外，我们借这次机会移除了大量遗留代码，例如基于 chunk 的存储引擎和基于 SQL 的配置存储。我们还大幅简化了配置，删掉不必要的选项，并把默认值更新为我们在生产环境中实际使用的值。
 
 ## 为什么现在做这个改变？
 
-时机感觉对了。[Grafana Cloud Metrics](/products/cloud/features/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text#cloud-metrics) 和 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text) 里有很多改进，我们想开源出来。同时，把这些特性以 Apache 2.0 许可发布，又不符合我们的策略。
+时机感觉对了。[Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text#cloud-metrics) 和 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=qa-with-our-ceo-about-grafana-mimir&plcmt=in-text) 里有很多改进，我们想开源出来。同时，把这些特性以 Apache 2.0 许可发布，又不符合我们的策略。
 
 要同时满足这两个约束，唯一的办法就是用 AGPLv3 许可这些代码。
 
@@ -73,9 +73,9 @@ Grafana Mimir 是一个 AGPLv3 许可的项目，所以只要你遵守许可证�
 
 我们在 Grafana Mimir 上做的「让它更易上手、更易运维」的工作，加上在配置和文档上的投入，会大幅提升采用率。Grafana Mimir 的安装和维护比 Cortex 一直以来的体验都简单得多。
 
-我们不认为许可证的选择会对采用产生特别的影响，无论正面还是负面。真要说的话，在[重新许可 Grafana、Grafana Loki 和 Grafana Tempo](/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=blog&plcmt=body-txt) 之后，我们看到采用量反而上升了。
+我们不认为许可证的选择会对采用产生特别的影响，无论正面还是负面。真要说的话，在[重新许可 Grafana、Grafana Loki 和 Grafana Tempo](https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=blog&plcmt=body-txt) 之后，我们看到采用量反而上升了。
 
-虽然市场上对 AGPLv3 存在很多不确定性和误解，但大多数自己做过评估的公司并不介意运行 AGPLv3 许可的代码。对少数介意的公司，我们以商业许可提供 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt)，让这些用户可以在没有开源 copyleft 顾虑的情况下使用产品。
+虽然市场上对 AGPLv3 存在很多不确定性和误解，但大多数自己做过评估的公司并不介意运行 AGPLv3 许可的代码。对少数介意的公司，我们以商业许可提供 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt)，让这些用户可以在没有开源 copyleft 顾虑的情况下使用产品。
 
 ## Cortex 项目会怎么样？
 
@@ -127,7 +127,7 @@ Grafana Cloud Metrics 和 Grafana Enterprise Metrics 中不属于 Grafana Mimir 
 
 不是。我们与 Amazon、Azure、Alibaba、Tencent 等都有很好的合作关系。Mimir 的发布，是我们去年开启的那段旅程的成果——打造一套 AGPL 许可的「LGTM」栈：Loki、Grafana、Tempo，以及现在的 Mimir。
 
-*想了解更多，请阅读 [Grafana Mimir 发布公告](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，并报名参加 4 月 26 日的网络研讨会：[Grafana Mimir 入门——可扩展到 10 亿指标以上的开源时间序列数据库](/go/webinar/intro-to-grafana-mimir?pg=blog&plcmt=body-txt)。*
+*想了解更多，请阅读 [Grafana Mimir 发布公告](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，并报名参加 4 月 26 日的网络研讨会：[Grafana Mimir 入门——可扩展到 10 亿指标以上的开源时间序列数据库](https://grafana.com/go/webinar/intro-to-grafana-mimir?pg=blog&plcmt=body-txt)。*
 
 ---
 

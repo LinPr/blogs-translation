@@ -23,7 +23,7 @@
 
 在生产环境运行 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 的最佳实践之一，是采用高可用部署：多个 Prometheus 实例都去抓同一批 target。这意味着多个实例都持有你的全部指标数据，所以其中一个挂了，数据在另一个上仍然可用。理想情况下，每个实例应该跑在独立的机器上。
 
-直到不久前，[Cortex](https://github.com/cortexproject/cortex) 还无法接受来自 HA [Prometheus](/oss/prometheus/?pg=deduping-ha-prometheus-samples-in-cortex&plcmt=in-text) 部署的样本，除非用户额外加一个每个 Prometheus 取值都不同的标签。可惜这样做会导致重复指标被存下来。一种常见做法是只给一个 Prometheus 副本配置 remote write；如果这个副本挂了，最好的情况也只是它在重启期间指标出现一段空洞。现在，Cortex 可以无缝接收来自多个 Prometheus 副本的样本，并实时把它们去重成每个 HA 部署一条 series。
+直到不久前，[Cortex](https://github.com/cortexproject/cortex) 还无法接受来自 HA [Prometheus](https://grafana.com/oss/prometheus/?pg=deduping-ha-prometheus-samples-in-cortex&plcmt=in-text) 部署的样本，除非用户额外加一个每个 Prometheus 取值都不同的标签。可惜这样做会导致重复指标被存下来。一种常见做法是只给一个 Prometheus 副本配置 remote write；如果这个副本挂了，最好的情况也只是它在重启期间指标出现一段空洞。现在，Cortex 可以无缝接收来自多个 Prometheus 副本的样本，并实时把它们去重成每个 HA 部署一条 series。
 
 ## 解决方案
 
@@ -41,7 +41,7 @@ Cortex 的官方架构图把写入链路画得很清楚：Prometheus 的 remote 
 
 下面这张图把去重判定在链路中的位置单独拎出来：
 
-{{< figure src="/images/posts/grafana/270-deduping-ha-prometheus-samples-in-cortex/01-flow.svg" caption="重复样本在 distributor 就被拦下：只有被选举的副本能穿过这一步，KV store 只保存 cluster→replica 的映射与选举时间戳，ingester 拿到的已经是剥掉副本标签的单份数据。" >}}
+![重复样本在 distributor 就被拦下：只有被选举的副本能穿过这一步，KV store 只保存 cluster→replica 的映射与选举时间戳，ingester 拿到的已经是剥掉副本标签的单份数据。](/images/posts/grafana/270-deduping-ha-prometheus-samples-in-cortex/01-flow.svg)
 
 对于一个同时带两个标签的样本，是否接受它的判定如下：
 

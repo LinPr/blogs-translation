@@ -34,33 +34,33 @@
 
 安全：
 
-- [Network Policy API](/docs/concepts/services-networking/network-policies/) 升级为 stable。网络策略通过网络插件实现，允许用户设定并强制执行"哪些 Pod 可以与哪些 Pod 通信"的规则。
-- [Node authorizer](/docs/reference/access-authn-authz/node/) 与准入控制插件是新增能力，按 kubelet 所在的节点限制它对 Secret、Pod 及其他对象的访问。
-- [Secret 加密](/docs/tasks/administer-cluster/encrypt-data/)以及对 etcd 中其他资源的加密，现在以 alpha 形式提供。
-- [Kubelet TLS bootstrapping](/docs/admin/kubelet-tls-bootstrapping/) 现在支持客户端与服务端证书轮换。
-- API server 存储的[审计日志](/docs/tasks/debug/debug-cluster/audit/)现在更可定制、更可扩展，支持事件过滤与 webhook，同时为系统审计提供更丰富的数据。
+- [Network Policy API](https://kubernetes.io/docs/concepts/services-networking/network-policies/) 升级为 stable。网络策略通过网络插件实现，允许用户设定并强制执行"哪些 Pod 可以与哪些 Pod 通信"的规则。
+- [Node authorizer](https://kubernetes.io/docs/reference/access-authn-authz/node/) 与准入控制插件是新增能力，按 kubelet 所在的节点限制它对 Secret、Pod 及其他对象的访问。
+- [Secret 加密](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/)以及对 etcd 中其他资源的加密，现在以 alpha 形式提供。
+- [Kubelet TLS bootstrapping](https://kubernetes.io/docs/admin/kubelet-tls-bootstrapping/) 现在支持客户端与服务端证书轮换。
+- API server 存储的[审计日志](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)现在更可定制、更可扩展，支持事件过滤与 webhook，同时为系统审计提供更丰富的数据。
 
 有状态工作负载：
 
-- [StatefulSet 更新](/docs/tutorials/stateful-application/basic-stateful-set/#updating-statefulsets)是 1.7 的新 beta 特性，允许对 Kafka、Zookeeper、etcd 这类有状态应用做自动化更新，支持滚动更新等多种更新策略。
-- StatefulSet 现在还通过 [Pod Management Policy](/docs/concepts/workloads/controllers/statefulset/#pod-management-policies)，为不需要顺序启动的应用提供更快的扩容和启动速度。这可能带来显著的性能提升。
-- [本地存储](/docs/concepts/storage/volumes/#local)（alpha）是有状态应用呼声最高的特性之一。用户现在可以通过标准的 PVC/PV 接口以及在 StatefulSet 中通过 StorageClass 访问本地存储卷。
-- DaemonSet 本来就为每个节点创建一个 Pod 并已有更新特性，1.7 又加入了智能的[回滚与历史记录](/docs/tasks/manage-daemon/rollback-daemon-set/)能力。
-- 新的 [StorageOS 卷插件](/docs/concepts/storage/volumes/#storageos)可以利用本地或挂载的节点存储，提供集群级的高可用持久卷。
+- [StatefulSet 更新](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#updating-statefulsets)是 1.7 的新 beta 特性，允许对 Kafka、Zookeeper、etcd 这类有状态应用做自动化更新，支持滚动更新等多种更新策略。
+- StatefulSet 现在还通过 [Pod Management Policy](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#pod-management-policies)，为不需要顺序启动的应用提供更快的扩容和启动速度。这可能带来显著的性能提升。
+- [本地存储](https://kubernetes.io/docs/concepts/storage/volumes/#local)（alpha）是有状态应用呼声最高的特性之一。用户现在可以通过标准的 PVC/PV 接口以及在 StatefulSet 中通过 StorageClass 访问本地存储卷。
+- DaemonSet 本来就为每个节点创建一个 Pod 并已有更新特性，1.7 又加入了智能的[回滚与历史记录](https://kubernetes.io/docs/tasks/manage-daemon/rollback-daemon-set/)能力。
+- 新的 [StorageOS 卷插件](https://kubernetes.io/docs/concepts/storage/volumes/#storageos)可以利用本地或挂载的节点存储，提供集群级的高可用持久卷。
 
 可扩展性：
 
-- 运行时的 [API aggregation](/docs/concepts/api-extension/apiserver-aggregation/)是本版本最强大的可扩展特性，允许高级用户把 Kubernetes 风格的预制 API、第三方 API 或用户自建的 API 加入集群。
+- 运行时的 [API aggregation](https://kubernetes.io/docs/concepts/api-extension/apiserver-aggregation/)是本版本最强大的可扩展特性，允许高级用户把 Kubernetes 风格的预制 API、第三方 API 或用户自建的 API 加入集群。
 - [容器运行时接口](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-node/container-runtime-interface.md)（CRI）新增了从运行时获取容器指标的 RPC 调用。[CRI 的验证测试](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-node/cri-validation.md)已经发布，与 [containerd](http://containerd.io/) 的 alpha 集成也已可用，支持基本的 Pod 生命周期与镜像管理。可以阅读我们之前[介绍 CRI 的深度文章](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes)。
 
 其他特性：
 
-- 引入了[外部准入控制器](/docs/reference/access-authn-authz/extensible-admission-controllers/)的 alpha 支持，为 API server 提供两种加入自定义业务逻辑的方式：在对象创建时修改对象，以及校验策略。
-- [基于策略的联邦资源放置](/docs/tasks/federation/set-up-placement-policies-federation/)以 alpha 形式引入，可依据监管、价格或性能等自定义要求，为联邦集群提供放置策略。
+- 引入了[外部准入控制器](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)的 alpha 支持，为 API server 提供两种加入自定义业务逻辑的方式：在对象创建时修改对象，以及校验策略。
+- [基于策略的联邦资源放置](https://kubernetes.io/docs/tasks/federation/set-up-placement-policies-federation/)以 alpha 形式引入，可依据监管、价格或性能等自定义要求，为联邦集群提供放置策略。
 
 弃用：
 
-- Third Party Resource（TPR）已被 Custom Resource Definitions（CRD）取代，后者提供更干净的 API，并解决了 TPR beta 期间提出的问题和边界情况。如果你在使用 TPR 这一 beta 特性，建议尽快[迁移](/docs/tasks/access-kubernetes-api/migrate-third-party-resource/)，因为社区计划在 Kubernetes 1.8 中移除它。
+- Third Party Resource（TPR）已被 Custom Resource Definitions（CRD）取代，后者提供更干净的 API，并解决了 TPR beta 期间提出的问题和边界情况。如果你在使用 TPR 这一 beta 特性，建议尽快[迁移](https://kubernetes.io/docs/tasks/access-kubernetes-api/migrate-third-party-resource/)，因为社区计划在 Kubernetes 1.8 中移除它。
 
 以上只是 Kubernetes 1.7 特性亮点的一部分。完整列表请见[发布说明](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md#v170)。
 
@@ -79,7 +79,7 @@ Kubernetes 的采用来自世界各地、各个行业。近期社区的用例如
 
 ## 可用性
 
-Kubernetes 1.7 已在 GitHub 上[可供下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.7.0)。想开始使用 Kubernetes，可以试试这些[交互式教程](/docs/tutorials/kubernetes-basics/)。
+Kubernetes 1.7 已在 GitHub 上[可供下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.7.0)。想开始使用 Kubernetes，可以试试这些[交互式教程](https://kubernetes.io/docs/tutorials/kubernetes-basics/)。
 
 ## 参与社区
 

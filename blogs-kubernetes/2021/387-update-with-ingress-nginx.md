@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- Kubernetes 1.22 移除了 `networking.k8s.io/v1beta1` 版 [IngressClass](/docs/concepts/services-networking/ingress/#ingress-class)，以及 [Ingress](/docs/concepts/services-networking/ingress/) 的所有 beta 版本（`extensions/v1beta1` 与 `networking.k8s.io/v1beta1`），只剩稳定的 v1 可用。
+- Kubernetes 1.22 移除了 `networking.k8s.io/v1beta1` 版 [IngressClass](https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class)，以及 [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 的所有 beta 版本（`extensions/v1beta1` 与 `networking.k8s.io/v1beta1`），只剩稳定的 v1 可用。
 - Ingress-NGINX **v0.47.0** 是面向 1.21 及更早集群的收尾版本，它**不能**跑在 Kubernetes 1.22 上。
 - 要支持 1.22，需要 Ingress-NGINX **v1.0.0-alpha.2**；SIG Network 承诺 1.22 发布后继续支持旧版本六个月。
 - 1.19 集群的修复只提供到 1.22.0 发布后六个月为止，之后按需响应——主要看安全问题和崩溃。
@@ -23,8 +23,8 @@ Kubernetes 1.22 一次性删掉了 Ingress 与 IngressClass 的全部 beta API�
 
 与所有 Kubernetes API 一样，一个 API 从创建、维护到最终在 GA 之后被废弃，有一套固定流程。`networking.k8s.io` API 组也不例外。即将发布的 Kubernetes 1.22 会移除若干与网络相关的废弃 API：
 
-- `networking.k8s.io/v1beta1` 版 [IngressClass](/docs/concepts/services-networking/ingress/#ingress-class)
-- [Ingress](/docs/concepts/services-networking/ingress/) 的所有 beta 版本：`extensions/v1beta1` 和 `networking.k8s.io/v1beta1`
+- `networking.k8s.io/v1beta1` 版 [IngressClass](https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class)
+- [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 的所有 beta 版本：`extensions/v1beta1` 和 `networking.k8s.io/v1beta1`
 
 在 v1.22 集群上，你仍然可以通过稳定的 v1 API 访问 Ingress 和 IngressClass 对象，但通过它们的 beta API 访问就不行了。这项变更从 [2017 年](https://github.com/kubernetes/kubernetes/issues/43214)、[2019 年](https://kubernetes.io/blog/2019/07/18/api-deprecations-in-1-16/)的 1.16 API 废弃讨论开始，最近又落在 KEP-1453：[Graduate Ingress API to GA](https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/1453-ingress-api#122)。
 

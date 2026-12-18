@@ -23,21 +23,21 @@ Advisor 在 Grafana 12 中以实验特性形式引入，它会自动对你的 Gr
 
 本次发布带来了一系列新特性：简化 Grafana 实例管理、精简告警规则的管理方式（让你在需要时找到需要的告警），以及更多。
 
-[Grafana 12.1：立即下载！](/grafana/download/12.1.0/?pg=blog&plcmt=body-txt)
+[Grafana 12.1：立即下载！](https://grafana.com/grafana/download/12.1.0/?pg=blog&plcmt=body-txt)
 
-下面只是本次 Grafana 发布的部分亮点。如果你想了解本次发布所有变更的更多细节，请参考 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md) 或[新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v12-1/?pg=blog&plcmt=body-txt)。
+下面只是本次 Grafana 发布的部分亮点。如果你想了解本次发布所有变更的更多细节，请参考 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md) 或[新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v12-1/?pg=blog&plcmt=body-txt)。
 
 ## Grafana 实例的自动健康检查：Grafana Advisor
 
 *在所有 Grafana 版本中公开预览*
 
-我们一直在探索减少运维开销、帮你简化维护与排障的新方式。所以在 Grafana 12.1 中，我们很高兴分享：[Grafana Advisor](/whats-new/2025-07-22-keep-instances-running-smoothly-with-grafana-advisor/?pg=blog&plcmt=body-txt)——一个帮管理员让 Grafana 实例平稳、安全运行的监控工具——现已进入公开预览。
+我们一直在探索减少运维开销、帮你简化维护与排障的新方式。所以在 Grafana 12.1 中，我们很高兴分享：[Grafana Advisor](https://grafana.com/whats-new/2025-07-22-keep-instances-running-smoothly-with-grafana-advisor/?pg=blog&plcmt=body-txt)——一个帮管理员让 Grafana 实例平稳、安全运行的监控工具——现已进入公开预览。
 
 Advisor 在 Grafana 12 中以实验特性形式引入，它会自动对你的 Grafana 服务器执行定期健康检查，提供可执行的洞察与建议，以维持最佳系统性能。
 
 目前 Grafana Advisor 会定期检查数据源连接、插件与 SSO 设置，但我们计划在未来版本中扩展它的能力。
 
-Advisor 在 Grafana Cloud 中默认开启。要在 Grafana OSS 与 Enterprise 中启用该特性，你可以使用 `grafanaAdvisor` 开关。想进一步了解，请访问我们的[技术文档](/docs/grafana/latest/administration/grafana-advisor/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
+Advisor 在 Grafana Cloud 中默认开启。要在 Grafana OSS 与 Enterprise 中启用该特性，你可以使用 `grafanaAdvisor` 开关。想进一步了解，请访问我们的[技术文档](https://grafana.com/docs/grafana/latest/administration/grafana-advisor/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
 
 ## 精简的告警视图，穿透噪音
 
@@ -47,7 +47,7 @@ Advisor 在 Grafana Cloud 中默认开启。要在 Grafana OSS 与 Enterprise �
 
 *在所有 Grafana 版本中正式可用*
 
-在 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text) 中，[告警规则](/docs/grafana/latest/alerting/fundamentals/alert-rules/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)是一组评估条件，用来决定何时触发告警。你可能有成百上千条这样的规则，而在最新的 Grafana 发布中，我们通过一个完全[重新设计的告警规则列表页](/whats-new/2025-07-15-alert-rule-list-page-updates/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，让你浏览它们更容易。
+在 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text) 中，[告警规则](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)是一组评估条件，用来决定何时触发告警。你可能有成百上千条这样的规则，而在最新的 Grafana 发布中，我们通过一个完全[重新设计的告警规则列表页](https://grafana.com/whats-new/2025-07-15-alert-rule-list-page-updates/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，让你浏览它们更容易。
 
 总体而言，新页面提供了更顺滑、更快速、更灵活的用户体验。它有两种视图，各自支持不同的使用场景：
 
@@ -69,15 +69,15 @@ alertingListViewV2 = true
 
 ### 从 Prometheus 向 Grafana 导入告警规则
 
-我们最近[增加了支持](/docs/grafana-cloud/alerting-and-irm/alerting/alerting-rules/alerting-migration/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，把由数据源管理的规则导入 Grafana 成为 Grafana 管理的告警规则。但在此之前，当没有可用的 ruler 时，用户无法导入已有的 Prometheus 规则。
+我们最近[增加了支持](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/alerting-rules/alerting-migration/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，把由数据源管理的规则导入 Grafana 成为 Grafana 管理的告警规则。但在此之前，当没有可用的 ruler 时，用户无法导入已有的 Prometheus 规则。
 
-现在，借助 Grafana 12.1，你可以用同一个 Alerting UI [直接从 Prometheus YAML 文件导入规则](/whats-new/2025-06-02-add-ability-to-import-rules-to-gma-from-prometheus-yaml/?pg=blog&plcmt=body-txt)。
+现在，借助 Grafana 12.1，你可以用同一个 Alerting UI [直接从 Prometheus YAML 文件导入规则](https://grafana.com/whats-new/2025-06-02-add-ability-to-import-rules-to-gma-from-prometheus-yaml/?pg=blog&plcmt=body-txt)。
 
 ### 引入 active time intervals
 
-最后一项告警更新：我们把[静默时间区间（mute time intervals）](/docs/grafana/latest/alerting/configure-notifications/mute-timings/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)——在指定时段内静默告警——重命名为[活跃时间区间（active time intervals）](/whats-new/2025-07-09-active-time-intervals-in-grafana-alerting/?pg=blog&plcmt=body-txt)，以更好地贴合它的实际用法。
+最后一项告警更新：我们把[静默时间区间（mute time intervals）](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)——在指定时段内静默告警——重命名为[活跃时间区间（active time intervals）](https://grafana.com/whats-new/2025-07-09-active-time-intervals-in-grafana-alerting/?pg=blog&plcmt=body-txt)，以更好地贴合它的实际用法。
 
-想进一步了解这些以及 Grafana Alerting 的其它特性，请查看我们的[文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
+想进一步了解这些以及 Grafana Alerting 的其它特性，请查看我们的[文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
 
 ## 以更大灵活性与控制力查询和可视化数据
 
@@ -87,21 +87,21 @@ alertingListViewV2 = true
 
 *在所有 Grafana 版本中正式可用*
 
-在 Grafana 中，[transformation](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text) 是在系统应用可视化之前对查询返回数据进行操作的强大方式。在 Grafana 12.1 中，我们新增了一个 transformation：[趋势线（也就是回归分析）](/whats-new/2025-07-22-spot-patterns-in-your-data-with-the-trendline-transformation/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
+在 Grafana 中，[transformation](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text) 是在系统应用可视化之前对查询返回数据进行操作的强大方式。在 Grafana 12.1 中，我们新增了一个 transformation：[趋势线（也就是回归分析）](https://grafana.com/whats-new/2025-07-22-spot-patterns-in-your-data-with-the-trendline-transformation/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
 
 这个新 transformation 会把一个数学函数——线性回归或多项式回归——拟合到任意数据集上，以预测在某个时间点上、原始数据集中可能没有体现的取值。
 
 换句话说，你在创建一个新的序列，其中包含由统计模型预测出的值，这在试图从混乱数据中找出趋势时特别有用。
 
-你可以在 Grafana Play 上[看示例](https://play.grafana.org/goto/9o1-SMyNg?orgId=1)，并在我们的[文档](/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/transform-data/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text#regression-analysis)中了解更多。
+你可以在 Grafana Play 上[看示例](https://play.grafana.org/goto/9o1-SMyNg?orgId=1)，并在我们的[文档](https://grafana.com/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/transform-data/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text#regression-analysis)中了解更多。
 
 ### 可视化动作中支持自定义变量
 
 *在所有 Grafana 版本中正式可用*
 
-我们很高兴宣布，你现在可以在可视化动作中[定义自定义变量](/whats-new/2025-07-14-custom-variable-support-in-visualization-actions/?pg=blog&plcmt=body-txt)。
+我们很高兴宣布，你现在可以在可视化动作中[定义自定义变量](https://grafana.com/whats-new/2025-07-14-custom-variable-support-in-visualization-actions/?pg=blog&plcmt=body-txt)。
 
-当你触发一个[动作](/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text#actions)（例如一次创建支持工单的 API 请求）时，系统会提示你为这些变量提供输入。这让动作更具动态性和交互性，让你能实时定制请求，而无需修改 dashboard 配置。
+当你触发一个[动作](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text#actions)（例如一次创建支持工单的 API 请求）时，系统会提示你为这些变量提供输入。这让动作更具动态性和交互性，让你能实时定制请求，而无需修改 dashboard 配置。
 
 这个特性在你触发告警、过滤 API 调用或向外部系统发送用户自定义参数时特别有用。
 
@@ -109,9 +109,9 @@ alertingListViewV2 = true
 
 *在 Grafana OSS 与 Grafana Enterprise 中正式可用*
 
-Grafana 服务器管理员现在可以为 dashboard 上的[时间选择器](/grafana/plugins/williamvenner-timepickerbuttons-panel/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)定义自定义时间范围预设——这个特性对经常分析特定、由上下文驱动的时间窗口的团队非常合适。
+Grafana 服务器管理员现在可以为 dashboard 上的[时间选择器](https://grafana.com/grafana/plugins/williamvenner-timepickerbuttons-panel/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)定义自定义时间范围预设——这个特性对经常分析特定、由上下文驱动的时间窗口的团队非常合适。
 
-通过在你的[服务端配置](/docs/grafana/next/setup-grafana/configure-grafana?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)中配置 `[time_picker] quick_ranges`，你可以设置为你所监控数据量身定制的服务端级默认值：
+通过在你的[服务端配置](https://grafana.com/docs/grafana/next/setup-grafana/configure-grafana?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)中配置 `[time_picker] quick_ranges`，你可以设置为你所监控数据量身定制的服务端级默认值：
 
 ```ini
 [time_picker]
@@ -130,7 +130,7 @@ quick_ranges = """[
 
 *在所有 Grafana 版本中正式可用*
 
-现在可以[显示精确的财务数值](/whats-new/2025-06-12-enhanced-custom-currency-format--display-exact-financial-values/?pg=blog&plcmt=body-txt)（或对其做缩写），让你对 dashboard 中显示什么有更多控制。
+现在可以[显示精确的财务数值](https://grafana.com/whats-new/2025-06-12-enhanced-custom-currency-format--display-exact-financial-values/?pg=blog&plcmt=body-txt)（或对其做缩写），让你对 dashboard 中显示什么有更多控制。
 
 此前，Grafana 会自动缩写较大的货币值——例如 `$1,235,667` 会被缩写为 `$1.24M`，`$555,558` 会变成 `$555.6K`。虽然这对大多数可视化都挺好，但财务数据往往要求数值精确到分。
 
@@ -146,9 +146,9 @@ quick_ranges = """[
 
 *在所有 Grafana 版本中正式可用*
 
-Grafana 现在[支持 Microsoft 的 Entra Workload Identity](/whats-new/2025-07-15-entra-workload-identity-support/?pg=blog&plcmt=body-txt)，通过联邦凭证（federated credentials）显著增强认证能力。这次更新简化了 OAuth 流程，并提升了利用 Microsoft Azure 的 Grafana 实例的安全性。
+Grafana 现在[支持 Microsoft 的 Entra Workload Identity](https://grafana.com/whats-new/2025-07-15-entra-workload-identity-support/?pg=blog&plcmt=body-txt)，通过联邦凭证（federated credentials）显著增强认证能力。这次更新简化了 OAuth 流程，并提升了利用 Microsoft Azure 的 Grafana 实例的安全性。
 
-想了解更多关于配置 Entra ID（原 Azure AD）认证的细节，请参考我们的[文档](/docs/grafana/next/setup-grafana/configure-security/configure-authentication/azuread/?pg=blog&plcmt=body-txt)。也感谢 Grafana 社区成员 [mehiglow](https://github.com/mehighlow) 的这份宝贵贡献！
+想了解更多关于配置 Entra ID（原 Azure AD）认证的细节，请参考我们的[文档](https://grafana.com/docs/grafana/next/setup-grafana/configure-security/configure-authentication/azuread/?pg=blog&plcmt=body-txt)。也感谢 Grafana 社区成员 [mehiglow](https://github.com/mehighlow) 的这份宝贵贡献！
 
 ## 扩展 Grafana：数据源中的新东西
 
@@ -158,21 +158,21 @@ Grafana 现在[支持 Microsoft 的 Entra Workload Identity](/whats-new/2025-07-
 
 ### 可视化 LogicMonitor 数据
 
-[LogicMonitor](https://www.logicmonitor.com/) 是一个可观测性平台，提供基础设施监控、AIOps 与 IT 运维洞察。目前处于公开预览的新 [LogicMonitor Devices Enterprise 数据源](/grafana/plugins/grafana-logicmonitor-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，让你能直接在 Grafana Cloud 或 Grafana Enterprise 中查询并可视化 `Device Instance Data`，以及列出 `Devices`、`Datasources` 与 `Instances`。
+[LogicMonitor](https://www.logicmonitor.com/) 是一个可观测性平台，提供基础设施监控、AIOps 与 IT 运维洞察。目前处于公开预览的新 [LogicMonitor Devices Enterprise 数据源](https://grafana.com/grafana/plugins/grafana-logicmonitor-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，让你能直接在 Grafana Cloud 或 Grafana Enterprise 中查询并可视化 `Device Instance Data`，以及列出 `Devices`、`Datasources` 与 `Instances`。
 
-想了解更多关于使用与安装 LogicMonitor Devices Enterprise 数据源的内容，请见我们的[文档](/docs/plugins/grafana-logicmonitor-datasource/latest/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。想了解我们的 Enterprise 数据源总体上是什么，请参考[这份指南](/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
+想了解更多关于使用与安装 LogicMonitor Devices Enterprise 数据源的内容，请见我们的[文档](https://grafana.com/docs/plugins/grafana-logicmonitor-datasource/latest/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。想了解我们的 Enterprise 数据源总体上是什么，请参考[这份指南](https://grafana.com/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)。
 
 ### BigQuery 数据源支持服务账号模拟
 
 为了更好的安全性，Google 建议使用带[服务账号模拟（Service Account Impersonation）](https://cloud.google.com/iam/docs/service-account-impersonation)的服务账号 token。如果服务账号 token 一旦泄漏，在没有关联的可被模拟服务账号的情况下，它无法用来访问 Google Cloud API——这让未授权访问难得多。
 
-这层额外安全防护现在也在我们的 [BigQuery 数据源](/grafana/plugins/grafana-bigquery-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)配置中得到[支持](/whats-new/2025-06-18-support-for-service-account-impersonation-in-bigquery/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，从而在 token 泄漏时防止未授权访问。该特性现已正式可用。
+这层额外安全防护现在也在我们的 [BigQuery 数据源](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)配置中得到[支持](https://grafana.com/whats-new/2025-06-18-support-for-service-account-impersonation-in-bigquery/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)，从而在 token 泄漏时防止未授权访问。该特性现已正式可用。
 
-你可以在我们的[插件目录](/grafana/plugins/grafana-bigquery-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)与[近期这篇博客](/blog/2025/06/18/visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)中了解更多关于 Grafana 的 BigQuery 数据源。
+你可以在我们的[插件目录](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)与[近期这篇博客](https://grafana.com/blog/2025/06/18/visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)中了解更多关于 Grafana 的 BigQuery 数据源。
 
 ## 进一步了解 Grafana
 
-想获得 Grafana 所有新特性的详尽清单，请查看我们的 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、Grafana [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或者我们的[新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v12-1/?pg=blog&plcmt=body-txt)。
+想获得 Grafana 所有新特性的详尽清单，请查看我们的 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、Grafana [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或者我们的[新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v12-1/?pg=blog&plcmt=body-txt)。
 
 ## 加入 Grafana Labs 社区
 
@@ -180,17 +180,17 @@ Grafana 现在[支持 Microsoft 的 Entra Workload Identity](/whats-new/2025-07-
 
 ## 升级到 Grafana 12.1
 
-今天就下载 [Grafana 12.1](/grafana/download/12.1.0?pg=blog&plcmt=body-txt)，或者注册 Grafana Cloud 体验所有最新特性——它提供真正有用的永久免费额度，以及适用于各种场景的套餐。今天就来注册一个[免费的 Grafana Cloud](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
+今天就下载 [Grafana 12.1](https://grafana.com/grafana/download/12.1.0?pg=blog&plcmt=body-txt)，或者注册 Grafana Cloud 体验所有最新特性——它提供真正有用的永久免费额度，以及适用于各种场景的套餐。今天就来注册一个[免费的 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
 
-我们的 [Grafana 升级指南](/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)也为希望从早期版本升级的人提供了分步说明，以确保平滑过渡。
+我们的 [Grafana 升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)也为希望从早期版本升级的人提供了分步说明，以确保平滑过渡。
 
 ## 特别感谢我们的社区
 
-我们向 [Grafana 社区](/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)致以衷心感谢！
+我们向 [Grafana 社区](https://grafana.com/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=grafana-12-1-release-all-the-latest-features&plcmt=in-text)致以衷心感谢！
 
 你的贡献——从 pull request 到有价值的反馈——对持续改进 Grafana 至关重要。你的热情与投入激励着 Grafana Labs 不断创新、提升 Grafana 平台。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

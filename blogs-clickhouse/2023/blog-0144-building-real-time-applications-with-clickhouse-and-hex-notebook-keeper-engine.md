@@ -119,7 +119,7 @@ PRIMARY KEY repo_name
 
 ![keeper_map_updates.png](https://clickhouse.com/uploads/keeper_map_updates_578d816540.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0144-building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine/01-flow.svg" caption="worker 的领取—完成循环：`ALTER` 原子地把 `worker_id` 写上就算领到 job，处理完删行；失败就换下一个 job，重试 N 次后退避。" >}}
+![worker 的领取—完成循环：`ALTER` 原子地把 `worker_id` 写上就算领到 job，处理完删行；失败就换下一个 job，重试 N 次后退避。](/images/posts/clickhouse/blog-0144-building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine/01-flow.svg)
 
 几点重要说明：
 

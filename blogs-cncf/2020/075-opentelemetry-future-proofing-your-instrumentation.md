@@ -74,7 +74,7 @@ OpenTelemetry 的 API 与 SDK 附带大量快速上手指南与[文档](https://
 
 下图把一次遥测数据从被插桩代码到后端的路径串起来：
 
-{{< figure src="/images/posts/cncf/075-opentelemetry-future-proofing-your-instrumentation/01-flow.svg" caption="应用代码只调用 API；SDK 在其背后完成采样、聚合与批处理；最后由 Exporter 转成后端能接受的格式并发送。API 与 SDK 的分离正是「同一份插桩可以换任意后端」的结构性原因。" >}}
+![应用代码只调用 API；SDK 在其背后完成采样、聚合与批处理；最后由 Exporter 转成后端能接受的格式并发送。API 与 SDK 的分离正是「同一份插桩可以换任意后端」的结构性原因。](/images/posts/cncf/075-opentelemetry-future-proofing-your-instrumentation/01-flow.svg)
 
 用 OpenTelemetry 的 trace API 给应用做好插桩之后，你可以用 [OpenTelemetry registry 里的预置 exporter](https://opentelemetry.io/registry/) 把 trace 数据发往 New Relic 这样的可观测性平台，或任何其他后端。
 
@@ -91,7 +91,7 @@ metrics 与 logs 的规范仍在开发阶段，但一旦发布，它们将在实
    - 共享的 Context 层
 3. Collector
 
-{{< figure src="/images/posts/cncf/075-opentelemetry-future-proofing-your-instrumentation/02-layers.svg" caption="API 只声明接口，SDK 是可替换的实现（Tracer pipeline 与 Meter pipeline 共享一个 Context 层），Collector 则完全在进程之外独立运行——所以「换后端」可以只改 exporter 或 Collector 配置，不动业务代码。" >}}
+![API 只声明接口，SDK 是可替换的实现（Tracer pipeline 与 Meter pipeline 共享一个 Context 层），Collector 则完全在进程之外独立运行——所以「换后端」可以只改 exporter 或 Collector 配置，不动业务代码。](/images/posts/cncf/075-opentelemetry-future-proofing-your-instrumentation/02-layers.svg)
 
 ![OpenTelemetry 架构](http://newrelic-wpengine.netdna-ssl.com/wp-content/uploads/opentelemetry_architecture.jpeg)
 

@@ -47,8 +47,7 @@ OpenID Federation 则是一个在注册之前、甚至完全不注册的前提�
 
 它可以用下图来描述：
 
-{{< figure src="/images/posts/cncf/1193-building-trust-with-openid-federation-trust-chain-on-keycloak/01-trust-chain.svg"
-    caption="信任链的三层结构：Trust Anchor 签发下级的 Subordinate Statement，Intermediate Authority 再为 Relying Party 背书；校验时 OP 逆着这个方向逐跳取 Entity Configuration。" >}}
+![信任链的三层结构：Trust Anchor 签发下级的 Subordinate Statement，Intermediate Authority 再为 Relying Party 背书；校验时 OP 逆着这个方向逐跳取 Entity Configuration。](/images/posts/cncf/1193-building-trust-with-openid-federation-trust-chain-on-keycloak/01-trust-chain.svg)
 
 OpenID Provider A 与 Relying Party A-1/A-2 之间存在直接关系。而 Relying Party B 与 OpenID Provider A 之间没有直接关系。基于 OpenID Federation Trust Chain，OpenID Provider A 会信任 Relying Party B，因此 OpenID Provider A 接受 Relying Party B 发来的 OIDC/OAuth 请求，既不需要事先注册，也不需要共享注册用的凭证。
 

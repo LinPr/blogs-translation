@@ -21,7 +21,7 @@ Grafana Labs 内部用 k6 + Flagger 给「每一次变更」跑部署时集成�
 
 ---
 
-在构建和部署应用这件事上，如今越来越流行的一种做法是在 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 里跑微服务。它提供了一种跨组织边界协作的简单方式，也是很好的横向扩展手段。
+在构建和部署应用这件事上，如今越来越流行的一种做法是在 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 里跑微服务。它提供了一种跨组织边界协作的简单方式，也是很好的横向扩展手段。
 
 但它同时带来很多运维挑战。一个大问题是：**在生产流量打到微服务之前，很难在真实场景下测试它们**。
 
@@ -29,7 +29,7 @@ Grafana Labs 内部用 k6 + Flagger 给「每一次变更」跑部署时集成�
 
 ## 拼图的各个部分
 
-[Grafana k6](https://k6.io/) 主要是一个性能测试工具——想了解我们怎么用它做压测，可以看[这篇文章](/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=blog&plcmt=body-txt)——它非常灵活。你不仅能写面向性能的负载测试，也能写结构化的测试用例、冒烟测试，或者任何会打到服务 HTTP API 的工作流。响应可以用各种断言来校验，响应的属性还能用来构造后续请求。k6 的一个好处是基于 JavaScript，因此有更大的灵活性。
+[Grafana k6](https://k6.io/) 主要是一个性能测试工具——想了解我们怎么用它做压测，可以看[这篇文章](https://grafana.com/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=blog&plcmt=body-txt)——它非常灵活。你不仅能写面向性能的负载测试，也能写结构化的测试用例、冒烟测试，或者任何会打到服务 HTTP API 的工作流。响应可以用各种断言来校验，响应的属性还能用来构造后续请求。k6 的一个好处是基于 JavaScript，因此有更大的灵活性。
 
 下面是一个简单例子：调用一个 API 并检查请求耗时。
 
@@ -91,8 +91,7 @@ Grafana k6 和 Flagger 单独都做不到这些。k6 对部署没有任何控制
 
 下图是补齐之后的一次 canary 生命周期：
 
-{{< figure src="/images/posts/grafana/913-deployment-time-testing-with-grafana-k6-and-flagger/01-canary-flow.svg"
-    caption="部署时测试的链路：新版本扩容后 Flagger 触发 pre-rollout webhook，webhook 调 k6 跑脚本，脚本不过就不切流量。" >}}
+![部署时测试的链路：新版本扩容后 Flagger 触发 pre-rollout webhook，webhook 调 k6 跑脚本，脚本不过就不切流量。](/images/posts/grafana/913-deployment-time-testing-with-grafana-k6-and-flagger/01-canary-flow.svg)
 
 要补上 Flagger 与 k6 之间的这层集成，缺的只是一个简单的 Flagger webhook handler，代替 Flagger 去调用 k6。它和 Flagger 一起部署时，[「flagger-k6-webhook」](https://github.com/grafana/flagger-k6-webhook)提供了一个 pre-rollout 检查（在流量发往 canary 之前执行），可以跑任意 k6 脚本、通过 Slack 通知用户，并根据 k6 脚本里定义的 thresholds 让检查通过或失败。
 
@@ -100,8 +99,7 @@ Grafana k6 和 Flagger 单独都做不到这些。k6 对部署没有任何控制
 
 下图对比了两者单独使用与组合之后的差异：
 
-{{< figure src="/images/posts/grafana/913-deployment-time-testing-with-grafana-k6-and-flagger/02-why-combine.svg"
-    caption="为什么必须组合：Flagger 管流量切换与编排，k6 管「这次改动到底对不对」，两者的空白恰好互补。" >}}
+![为什么必须组合：Flagger 管流量切换与编排，k6 管「这次改动到底对不对」，两者的空白恰好互补。](/images/posts/grafana/913-deployment-time-testing-with-grafana-k6-and-flagger/02-why-combine.svg)
 
 下面是前面两个例子（k6 与 Flagger）合并后的样子：
 
@@ -152,7 +150,7 @@ spec:
 
 ## 在 Grafana k6 Cloud 中观察结果
 
-> 更新：Grafana k6 的负载与性能测试现在已原生集成在 Grafana Cloud 中。现有 k6 Cloud 客户不受影响，他们会在之后某个时间迁移到新的体验。[开始使用 Grafana Cloud k6 →](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
+> 更新：Grafana k6 的负载与性能测试现在已原生集成在 Grafana Cloud 中。现有 k6 Cloud 客户不受影响，他们会在之后某个时间迁移到新的体验。[开始使用 Grafana Cloud k6 →](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
 
 这套集成还能再升一级：用 [Grafana k6 Cloud](https://k6.io/cloud/) 接收所有版本测试的结果。需要强调的是，测试仍然跑在 load tester 进程里，而不是用 k6 Cloud 的 runner。（具体配置方式见 [webhook 文档](https://github.com/grafana/flagger-k6-webhook#using-k6-cloud)。）
 

@@ -22,8 +22,7 @@
 
 下图是这次审计的问题分类与修复落点：
 
-{{< figure src="/images/posts/cncf/449-announcing-results-of-notation-security-audit-2023/01-findings-map.svg"
-    caption="7 个问题分成三类：能被远程触发的拒绝服务（3 个，均有 CVE）、未来可能被触发的不确定行为（1 个，信息级）、文档与参数命名缺陷（2 个）以及验证对象错位（1 个，有 CVE）；除文档类外全部落在 RC.6。" >}}
+![7 个问题分成三类：能被远程触发的拒绝服务（3 个，均有 CVE）、未来可能被触发的不确定行为（1 个，信息级）、文档与参数命名缺陷（2 个）以及验证对象错位（1 个，有 CVE）；除文档类外全部落在 RC.6。](/images/posts/cncf/449-announcing-results-of-notation-security-audit-2023/01-findings-map.svg)
 
 ---
 

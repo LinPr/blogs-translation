@@ -21,7 +21,7 @@ Grafana k6 v0.47.0 已发布，带来了 gRPC 二进制元数据支持、新的�
 
 ---
 
-下面是 Grafana k6 v0.47.0 最新特性的快速概览，以及关于 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 与 k6 社区的其他一些令人兴奋的更新。
+下面是 Grafana k6 v0.47.0 最新特性的快速概览，以及关于 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 与 k6 社区的其他一些令人兴奋的更新。
 
 ## Grafana k6 v0.47.0 发布
 
@@ -94,17 +94,17 @@ page.evaluate(() => console.log("this is a console.log error", 42));
 
 ## Grafana Cloud k6 新动向
 
-今年我们宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用 —— 这是我们托管在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的性能测试方案。如果你想试用，Grafana Cloud 有永久免费套餐，每月 500 虚拟用户小时等。[今天就来免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！
+今年我们宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用 —— 这是我们托管在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的性能测试方案。如果你想试用，Grafana Cloud 有永久免费套餐，每月 500 虚拟用户小时等。[今天就来免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！
 
 *注意：现有的 k6 Cloud 客户不会受影响 —— 他们将在稍后迁移到新体验。*
 
 我们持续为 Grafana Cloud k6 添加更多特性。最近新增的部分包括：
 
-- **Grafana Cloud k6 中的分布式追踪（正式可用）：** 把性能测试结果与服务端 trace 数据关联起来，比以往更快地调试失败的性能测试。了解更多请参考 [与 Grafana Cloud Traces 集成文档](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)与[Grafana Cloud k6 分布式追踪博客](/blog/2023/09/19/troubleshoot-failed-performance-tests-faster-with-distributed-tracing-in-grafana-cloud-k6/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。
+- **Grafana Cloud k6 中的分布式追踪（正式可用）：** 把性能测试结果与服务端 trace 数据关联起来，比以往更快地调试失败的性能测试。了解更多请参考 [与 Grafana Cloud Traces 集成文档](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)与[Grafana Cloud k6 分布式追踪博客](https://grafana.com/blog/2023/09/19/troubleshoot-failed-performance-tests-faster-with-distributed-tracing-in-grafana-cloud-k6/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-- **Grafana Cloud k6 中的浏览器测试（公开预览）：** 在现有 k6 协议层测试之上运行云端浏览器测试，以度量 Web 性能指标，发现协议层难以捕捉的问题。了解更多请参考我们的[文档](/docs/grafana-cloud/k6/get-started/run-your-first-browser-tests/?pg=blog&plcmt=body-txt)。
+- **Grafana Cloud k6 中的浏览器测试（公开预览）：** 在现有 k6 协议层测试之上运行云端浏览器测试，以度量 Web 性能指标，发现协议层难以捕捉的问题。了解更多请参考我们的[文档](https://grafana.com/docs/grafana-cloud/k6/get-started/run-your-first-browser-tests/?pg=blog&plcmt=body-txt)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -116,7 +116,7 @@ page.evaluate(() => console.log("this is a console.log error", 42));
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-- **私有负载区 v2（公开预览）：** 这是 [k6-operator](https://k6.io/docs/testing-guides/running-distributed-tests/) 的增强，让客户更容易在自己的 K8s 集群中创建「负载生成器」，用来测试内网服务。了解更多关于如何配置私有负载区的内容见我们的[文档](/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。
+- **私有负载区 v2（公开预览）：** 这是 [k6-operator](https://k6.io/docs/testing-guides/running-distributed-tests/) 的增强，让客户更容易在自己的 K8s 集群中创建「负载生成器」，用来测试内网服务。了解更多关于如何配置私有负载区的内容见我们的[文档](https://grafana.com/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。
 
 ## k6-operator
 
@@ -161,7 +161,7 @@ page.evaluate(() => console.log("this is a console.log error", 42));
 - [oleiade/xk6-kv](https://github.com/oleiade/xk6-kv)：提供持久化键值存储，以便在 VU 之间共享状态。该实现现在是推荐的扩展，取代已废弃的 dgzlopes/xk6-kv。
 - [szkiba/k6x](https://github.com/szkiba/k6x)：一个令人兴奋的新工具，可即时运行自定义扩展。有了 k6x，会自动创建你的自定义 k6 二进制，以运行测试脚本所引用的扩展；无需预先构建。
 
-k6 生态的其他变化还包括两个新的 Grafana dashboard，用于可视化基于 Prometheus 的测试结果：[k6 Prometheus dashboard](/grafana/dashboards/19665-k6-prometheus/?pg=blog&plcmt=body-txt) 与 [k6 Prometheus (Native Histograms) dashboard](https://deploy-preview-16009-zb444pucvq-uc.a.run.app/grafana/dashboards/18030-k6-prometheus-native-histograms/?pg=blog&plcmt=body-txt)。
+k6 生态的其他变化还包括两个新的 Grafana dashboard，用于可视化基于 Prometheus 的测试结果：[k6 Prometheus dashboard](https://grafana.com/grafana/dashboards/19665-k6-prometheus/?pg=blog&plcmt=body-txt) 与 [k6 Prometheus (Native Histograms) dashboard](https://deploy-preview-16009-zb444pucvq-uc.a.run.app/grafana/dashboards/18030-k6-prometheus-native-histograms/?pg=blog&plcmt=body-txt)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -195,7 +195,7 @@ k6 生态的其他变化还包括两个新的 Grafana dashboard，用于可视�
 
 ## **k6 Champions**
 
-[Grafana k6 Champions 计划](/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)旨在认可社区内的专家，放大他们的贡献，并与 k6 团队合作。
+[Grafana k6 Champions 计划](https://grafana.com/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)旨在认可社区内的专家，放大他们的贡献，并与 k6 团队合作。
 
 我们又有好消息！我们已接纳三位新贡献者加入该计划：
 
@@ -214,8 +214,8 @@ Huzaifa、Bartosz 与 Monish 一直是 k6 的大力倡导者，做出了视频�
 - [Carlos Gauto](https://www.linkedin.com/in/gautocarlos/) 与 [José Wenceslao（「Wen」）Castillo](https://www.linkedin.com/in/jwcastillo/) 参加了 [Nerdearla 2023 大会](https://nerdear.la/en/agenda/)，分别做了一场演讲并主持了一场关于 k6 的工作坊。Wen 还开展了一门 18 小时的免费[性能测试与 k6 课程/工作坊](https://www.linkedin.com/posts/jwcastillo_de-0-a-100-performance-testing-y-k6-a-m%C3%A1xima-activity-7100822597688254465-IoKT/?utm_source=share&utm_medium=member_desktop)！
 - [Ioannis Papadakis](https://www.linkedin.com/in/ioannis-papadakis-64862257/) 在 [WeTest Athens](https://www.wetest-athens.gr/) 演讲，讲性能测试如何「从零到 k6 英雄」。他还主持了一场线上活动，讲[用 k6 构建 SLO](https://www.linkedin.com/events/7082600784844009472/)。
 - [Donald Le](https://www.linkedin.com/in/%F0%9F%91%8B%F0%9F%91%8Bcuong-le%F0%9F%92%81%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%92%81%E2%80%8D%E2%99%82%EF%B8%8F-209003b0/) 发表的不止一篇，而是两篇内容详实的文章！第一篇讲[把 k6-browser 与 LambdaTest 集成](https://medium.com/automation-with-donald/integrate-k6-browser-with-lambdatest-8ee11175cfe9)，第二篇讲[为运行在 Kubernetes 中的 Go 应用实现并调试负载测试](https://blog.getambassador.io/implementing-and-debugging-load-tests-for-go-applications-running-in-kubernetes-cf1030d12051)。
-- [Yusuf Tayman](https://www.linkedin.com/in/yusuftayman/) 也写了一篇文章，讲[用 xk6-redis 掌握 Redis 性能](https://yusuf-tayman.medium.com/new-achievement-unlocked-mastering-redis-performance-with-xk6-redis-6e1e391200b4)。他还与我们分享了公司如何在[可观测性策略与 k6 的重要作用](https://www.openpayd.com/uk/blog/the-tech-tales-the-beyond-observability-and-the-80-20-rule?utm_source=LinkedIn&utm_medium=post&utm_campaign=TTT_LI_10_10&utm_id=The%20Tech%20Tales)上应用 80/20 法则。此外，Yusuf 成为首位同时也是 [Grafana Champion](/community/champions/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text) 的 k6 champion！
-- [Grzegorz Piechnik](https://www.linkedin.com/in/grpiechnik/) 在 Grafana 博客写了一篇客座文章，讲[用 k6 做异常检测](/blog/2023/09/25/better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。他还开始了一个[八篇的博客系列](https://sii.pl/blog/en/search/k6/)讲 k6，并开设了[YouTube 频道](https://www.youtube.com/@bugspace/)聊性能测试。
+- [Yusuf Tayman](https://www.linkedin.com/in/yusuftayman/) 也写了一篇文章，讲[用 xk6-redis 掌握 Redis 性能](https://yusuf-tayman.medium.com/new-achievement-unlocked-mastering-redis-performance-with-xk6-redis-6e1e391200b4)。他还与我们分享了公司如何在[可观测性策略与 k6 的重要作用](https://www.openpayd.com/uk/blog/the-tech-tales-the-beyond-observability-and-the-80-20-rule?utm_source=LinkedIn&utm_medium=post&utm_campaign=TTT_LI_10_10&utm_id=The%20Tech%20Tales)上应用 80/20 法则。此外，Yusuf 成为首位同时也是 [Grafana Champion](https://grafana.com/community/champions/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text) 的 k6 champion！
+- [Grzegorz Piechnik](https://www.linkedin.com/in/grpiechnik/) 在 Grafana 博客写了一篇客座文章，讲[用 k6 做异常检测](https://grafana.com/blog/2023/09/25/better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6/?pg=new-in-grafana-k6-the-latest-oss-features-in-v0-47-0-and-more-efficient-performance-testing-in-grafana-cloud-k6&plcmt=in-text)。他还开始了一个[八篇的博客系列](https://sii.pl/blog/en/search/k6/)讲 k6，并开设了[YouTube 频道](https://www.youtube.com/@bugspace/)聊性能测试。
 - Marlo Henrique 开始了一个[三篇的博客系列讲 k6 指标](https://dev.to/marlo2222/entendendo-as-metricas-do-k6-parte-1-4kig)，帮助参加他 [k6 课程](https://www.udemy.com/course/teste-de-performance-com-k6/)的学生更好理解 k6 生成的指标。
 
 我们对 k6 Champions 所有这些了不起的贡献心怀感激！
@@ -224,7 +224,7 @@ Huzaifa、Bartosz 与 Monish 一直是 k6 的大力倡导者，做出了视频�
 
 如果你对 k6 后续动向感兴趣，或想与 k6 社区建立联系，请在 [Slack](https://k6.io/slack)、[Twitter](https://twitter.com/k6_io)、[LinkedIn](https://www.linkedin.com/company/k6io) 或 [YouTube](https://www.youtube.com/@k6io) 加入我们。测试愉快！
 
-*今天就下载最新版 [k6 OSS](https://k6.io/docs/)，或者在 Grafana Cloud 上开始性能测试 —— 它有慷慨的永久免费套餐，包含 500 虚拟用户小时（VUh），且各种场景都有对应套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*今天就下载最新版 [k6 OSS](https://k6.io/docs/)，或者在 Grafana Cloud 上开始性能测试 —— 它有慷慨的永久免费套餐，包含 500 虚拟用户小时（VUh），且各种场景都有对应套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

@@ -27,7 +27,7 @@
 
 ## 你没有 Kubernetes
 
-最明显的一条理由就是：你手上没有 Kubernetes 集群，所以无法把 Mimir——或任何其他东西——部署在上面。如果你处于这种情况，你可能会想用 [Puppet](/docs/mimir/latest/set-up/puppet/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text) 或 Ansible 来部署你的 TSDB。与 Grafana 官方[文档](/docs/grafana/latest/setup-grafana/installation/debian/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)中的指引类似，在 Debian 系系统上只需几条命令：
+最明显的一条理由就是：你手上没有 Kubernetes 集群，所以无法把 Mimir——或任何其他东西——部署在上面。如果你处于这种情况，你可能会想用 [Puppet](https://grafana.com/docs/mimir/latest/set-up/puppet/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text) 或 Ansible 来部署你的 TSDB。与 Grafana 官方[文档](https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)中的指引类似，在 Debian 系系统上只需几条命令：
 
 ```bash
 sudo apt-get update
@@ -39,7 +39,7 @@ sudo apt-get update
 sudo apt-get install mimir
 ```
 
-对于基于 RHEL 的系统，运行下面的命令（完整说明见[对应文档](/docs/grafana/latest/setup-grafana/installation/redhat-rhel-fedora/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)）：
+对于基于 RHEL 的系统，运行下面的命令（完整说明见[对应文档](https://grafana.com/docs/grafana/latest/setup-grafana/installation/redhat-rhel-fedora/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)）：
 
 ```bash
 sudo dnf install wget
@@ -82,7 +82,7 @@ sudo dnf install mimir
 
 Kubernetes 提供了如此多的特性、集成与自动化，有时会被误当成魔法。但只要有空闲时间，你就能在没有 *Kubernetes 魔法* 的情况下学到很多软件知识；Mimir 也不例外。
 
-如果你在寻找下一个 metrics TSDB，我建议花些时间把你要用的软件的各个方面都看一看。你可以先从[入门指南](/docs/mimir/latest/get-started/play-with-grafana-mimir/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)开始，然后评估你的关键依赖。准备好之后，你可以选择[在 Kubernetes 上部署 Mimir](/docs/mimir/latest/set-up/helm-chart/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)，也可以选择裸金属。如果你选择裸金属部署 Mimir，并且像我前面提到的那样用 Puppet 管理配置，我们已经为你准备好[对应的模块](/docs/mimir/latest/set-up/puppet/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)。
+如果你在寻找下一个 metrics TSDB，我建议花些时间把你要用的软件的各个方面都看一看。你可以先从[入门指南](https://grafana.com/docs/mimir/latest/get-started/play-with-grafana-mimir/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)开始，然后评估你的关键依赖。准备好之后，你可以选择[在 Kubernetes 上部署 Mimir](https://grafana.com/docs/mimir/latest/set-up/helm-chart/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)，也可以选择裸金属。如果你选择裸金属部署 Mimir，并且像我前面提到的那样用 Puppet 管理配置，我们已经为你准备好[对应的模块](https://grafana.com/docs/mimir/latest/set-up/puppet/?pg=grafana-mimir-3-reasons-to-run-the-tsdb-for-prometheus-on-bare-metal&plcmt=in-text)。
 
 ## 在 Kubernetes 上运行 Mimir 与裸金属运行对比
 

@@ -37,8 +37,7 @@
 
 下图是这三层的覆盖范围，以及它们共同漏掉的那一格：
 
-{{< figure src="/images/posts/cncf/1349-code-level-telemetry-instrumentation-from-oh-hell-no-to-worth-it/01-telemetry-layers.svg"
-    caption="平台能自动采的三层（框架、内核、网络）覆盖了通用的技术行为；业务逻辑那一层永远需要开发者手工埋点，因为只有他知道「什么才算一次成功的业务动作」。" >}}
+![平台能自动采的三层（框架、内核、网络）覆盖了通用的技术行为；业务逻辑那一层永远需要开发者手工埋点，因为只有他知道「什么才算一次成功的业务动作」。](/images/posts/cncf/1349-code-level-telemetry-instrumentation-from-oh-hell-no-to-worth-it/01-telemetry-layers.svg)
 
 **但这些都拿不到业务逻辑的洞察**，而业务逻辑正是拼图里关键的一块。这很合理。可观测性这门学科正在成熟，凡是可以自动化的事情都已经被自动化了。但是——这是我们在很多学科里反复听到的故事——那些只属于我们这家公司、独此一份的业务部分，只能手工处理。
 

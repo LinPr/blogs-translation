@@ -21,7 +21,7 @@
 
 考虑到开发微服务的云原生方法，[Kubernetes](https://kubernetes.io/) 也常被用于运行工作负载。在这种场景下，你也可以借助 [Strimzi](https://strimzi.io/) 这样的项目，在 Kubernetes 之上轻松部署和管理 Apache Kafka 集群。它负责整体 Kafka 基础设施，让你可以专注于开发使用它的应用。
 
-在整个图景中，由于分布式特性，追踪消息如何流转相当困难。这正是 OpenTelemetry 的用武之地。它为消息类应用提供了多种插桩库以添加 tracing。当然，其中也有一个面向 Apache Kafka 客户端的库。它还定义了[消息系统](/docs/specs/semconv/messaging/messaging-spans/)的语义约定（semantic conventions）规范。
+在整个图景中，由于分布式特性，追踪消息如何流转相当困难。这正是 OpenTelemetry 的用武之地。它为消息类应用提供了多种插桩库以添加 tracing。当然，其中也有一个面向 Apache Kafka 客户端的库。它还定义了[消息系统](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/)的语义约定（semantic conventions）规范。
 
 > 💡 **译注**：
 > - **Semantic Conventions（语义约定 / SemConv）**：OpenTelemetry 对各种领域（HTTP、消息、数据库等）约定的标准属性名称与取值规则，保证不同实现间可互通、可被后端统一理解。
@@ -201,7 +201,7 @@ Consumer<String, String> tracingConsumer = telemetry.wrap(this.consumer);
 
 环境就绪后，第一次尝试是运行使用拦截器或包装器插桩的生产者和消费者应用。仅发送一条消息并消费它，会得到如下 tracing。
 
-![send and receive spans](send-receive-spans.png)
+![send and receive spans](<https://opentelemetry.io/blog/2022/instrument-kafka-clients/send-receive-spans.png)
 
 可以看到 "send" 和 "receive" span 同属一条 trace，且 "receive" span 被定义为 "send" span 的 `CHILD_OF`。你还可以看到语义在 span 上定义了一些以 `messaging.` 为前缀的消息相关标签。这种语义实际上并不正确，因为 send 操作并不依赖 receive（这正是 `CHILD_OF` 关系的含义）。不过这一点即将改变，见此 GitHub [讨论](https://github.com/open-telemetry/opentelemetry-specification/discussions/2695) 以及将通过新的 [OTEP（OpenTelemetry Enhancement Proposal）](https://github.com/open-telemetry/oteps/pull/192) 稳定的新消息语义约定。目标是让 "send" 和 "receive" span 分属两条不同的 trace，但通过 `FOLLOW_FROM` 关系关联。
 
@@ -212,11 +212,11 @@ Consumer<String, String> tracingConsumer = telemetry.wrap(this.consumer);
 
 使用 agent 时，这种方式更为明显——"send" span 独属一条 trace，如下。
 
-![send span with agent](send-span-agent.png)
+![send span with agent](<https://opentelemetry.io/blog/2022/instrument-kafka-clients/send-span-agent.png)
 
 接收侧也有一个 "receive" 和一个 "process" span，指向生产者那条。
 
-![receive and process spans with agent](receive-process-spans-agent.png)
+![receive and process spans with agent](<https://opentelemetry.io/blog/2022/instrument-kafka-clients/receive-process-spans-agent.png)
 
 ## 结论
 

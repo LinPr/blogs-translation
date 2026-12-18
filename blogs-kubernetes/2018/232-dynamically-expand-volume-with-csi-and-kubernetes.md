@@ -59,8 +59,7 @@ CSI 的目标是定义一个行业标准，让支持 CSI 的存储提供商能�
 - 蓝色箭头表示针对 API Server 的常规调用方式
 - 红色箭头表示通过 gRPC 调用 Volume Driver
 
-{{< figure src="/images/posts/kubernetes/232-dynamically-expand-volume-with-csi-and-kubernetes/01-csi-arch.svg"
-    caption="CSI 的三方结构：Kubernetes 只认 PV/PVC 与 StorageClass，external-provisioner 与 external-attacher 这两个 sidecar 替它通过 gRPC 调驱动的 Controller 服务，kubelet 直连 Node 服务完成节点侧的 stage/mount。" >}}
+![CSI 的三方结构：Kubernetes 只认 PV/PVC 与 StorageClass，external-provisioner 与 external-attacher 这两个 sidecar 替它通过 gRPC 调驱动的 Controller 服务，kubelet 直连 Node 服务完成节点侧的 stage/mount。](/images/posts/kubernetes/232-dynamically-expand-volume-with-csi-and-kubernetes/01-csi-arch.svg)
 
 更多细节请访问：<https://github.com/container-storage-interface/spec/blob/master/spec.md>
 
@@ -123,8 +122,7 @@ RequiresFSResize() bool
 
 下面这张图把这几个改动串成一条链路，注意它跨了 Controller 与 Node 两个服务：
 
-{{< figure src="/images/posts/kubernetes/232-dynamically-expand-volume-with-csi-and-kubernetes/02-expand-stages.svg"
-    caption="一次扩容要穿过三层：改 PVC 并过两道闸 → ExpanderController 调 ControllerResizeVolume 扩后端设备 → kubelet 调 NodeResizeVolume 扩节点文件系统；右侧是这 3 个新 RPC 与 Kubernetes 侧需要改动的接口。" >}}
+![一次扩容要穿过三层：改 PVC 并过两道闸 → ExpanderController 调 ControllerResizeVolume 扩后端设备 → kubelet 调 NodeResizeVolume 扩节点文件系统；右侧是这 3 个新 RPC 与 Kubernetes 侧需要改动的接口。](/images/posts/kubernetes/232-dynamically-expand-volume-with-csi-and-kubernetes/02-expand-stages.svg)
 
 ## 演示
 

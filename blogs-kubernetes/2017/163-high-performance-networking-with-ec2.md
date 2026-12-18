@@ -28,7 +28,7 @@ AWS EC2 是跑 Kubernetes 最流行的平台之一，但它的 VPC 网络有两�
 
 ## 传统 VPC 网络的性能障碍
 
-Kubernetes 的 Pod 网络与 Amazon Virtual Private Cloud（VPC）的实例网络是两套网络；因此，离开实例的 Pod 流量需要一条通往目标 Pod 的路由。好在 VPC 支持设置这类路由。用 [kubenet](/docs/concepts/cluster-administration/network-plugins/#kubenet) 插件构建集群网络时，只要有新节点加入，AWS cloud provider 就会自动为这个节点上的 Pod 添加一条 VPC 路由。
+Kubernetes 的 Pod 网络与 Amazon Virtual Private Cloud（VPC）的实例网络是两套网络；因此，离开实例的 Pod 流量需要一条通往目标 Pod 的路由。好在 VPC 支持设置这类路由。用 [kubenet](https://kubernetes.io/docs/concepts/cluster-administration/network-plugins/#kubenet) 插件构建集群网络时，只要有新节点加入，AWS cloud provider 就会自动为这个节点上的 Pod 添加一条 VPC 路由。
 
 用 kubenet 设置路由，能获得原生 VPC 的网络性能与可见性。但 kubenet 不支持更高级的网络功能，比如用 Network Policy 隔离 Pod 流量，所以很多用户选择在后端运行一个 Container Network Interface（CNI）provider。
 
@@ -52,8 +52,7 @@ Romana 是一个 CNI 网络 provider，它在宿主机上配置路由来转发 P
 
 下图示意这条转发链路：
 
-{{< figure src="/images/posts/kubernetes/163-high-performance-networking-with-ec2/01-aggregated-route.svg"
-    caption="聚合路由 + 节点转发的路径：跨 zone 流量先落到 subnet 的一条聚合 VPC 路由，由宿主机路由表把包转给同 subnet 的目标节点，再经本地路由抵达目标 Pod，全程没有 overlay 封装。" >}}
+![聚合路由 + 节点转发的路径：跨 zone 流量先落到 subnet 的一条聚合 VPC 路由，由宿主机路由表把包转给同 subnet 的目标节点，再经本地路由抵达目标 Pod，全程没有 overlay 封装。](/images/posts/kubernetes/163-high-performance-networking-with-ec2/01-aggregated-route.svg)
 
 ## 让这一切成立
 

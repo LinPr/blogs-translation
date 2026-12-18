@@ -23,29 +23,29 @@
 
 欢迎来到《**time series 数据的异常检测**》手册第 2 章！
 
-这一系列博客旨在深入探讨异常检测与根因分析的基础。它也会讨论由数据的 [time series 特征](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series)带来的挑战，并把技术术语拆解成易于理解的语言，为它们祛魅。
+这一系列博客旨在深入探讨异常检测与根因分析的基础。它也会讨论由数据的 [time series 特征](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series)带来的挑战，并把技术术语拆解成易于理解的语言，为它们祛魅。
 
-本篇博客**（第 2 章）**聚焦于不同类型的[异常](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)。此外，我们会强调识别每种异常类型所涉及的挑战，并就如何有效应对它们、获得更好可观测性提供洞见。
+本篇博客**（第 2 章）**聚焦于不同类型的[异常](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)。此外，我们会强调识别每种异常类型所涉及的挑战，并就如何有效应对它们、获得更好可观测性提供洞见。
 
 **博客系列导航**：
 
-- [第 1 章：导论](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/)
+- [第 1 章：导论](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/)
 - 第 2 章：异常类型（你在这里）
-- 敬请期待下一章：[异常检测](/tags/anomaly-detection/)中的技术与模型！
+- 敬请期待下一章：[异常检测](https://victoriametrics.com/tags/anomaly-detection/)中的技术与模型！
 
 > 💡 **译注**：这一章的核心是「三类异常」的划分，而划分的依据是**你需要在多大范围的数据上才能判断它异常**：点异常只需看这个点本身（相对全局分布）；上下文异常需要看这个点在时间轴上的位置（同一数值在白天正常、在深夜异常）；集合异常需要看一串点（每个点都正常，但组合出的形态异常）。这条线索非常重要，因为它直接决定了模型需要多长的输入窗口——点异常用单点即可，上下文异常需要覆盖一个完整季节周期的窗口，集合异常需要足够长的序列才能捕捉「形态」。
 
 ## 异常检测在可观测性系统中的角色
 
-[异常](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)不只是数据集中的不规则数据点。在 time series 数据中尤其如此，它们对整个监控与可观测性机制都有重大意义。虽然**异常检测**很关键，但它只是更广泛可观测性策略的一个子集。
+[异常](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)不只是数据集中的不规则数据点。在 time series 数据中尤其如此，它们对整个监控与可观测性机制都有重大意义。虽然**异常检测**很关键，但它只是更广泛可观测性策略的一个子集。
 
-理解由[数据的 time series 性质](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series)引入的异常类型，对简化实时告警与建模很实用。每种异常类型可能需要不同的方法，无论是简单的[基于阈值的规则](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#rule-based-alerting)，还是考虑时间与空间上下文（如 [trend](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend) 或 [seasonality](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)）的复杂机器学习模型。响应方式也不同：金融领域的点异常可能需要人来迅速行动，而能耗中的上下文异常可能触发更缓慢的自动动作。
+理解由[数据的 time series 性质](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series)引入的异常类型，对简化实时告警与建模很实用。每种异常类型可能需要不同的方法，无论是简单的[基于阈值的规则](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#rule-based-alerting)，还是考虑时间与空间上下文（如 [trend](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend) 或 [seasonality](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)）的复杂机器学习模型。响应方式也不同：金融领域的点异常可能需要人来迅速行动，而能耗中的上下文异常可能触发更缓慢的自动动作。
 
-*免责声明*：异常检测中不存在「放之四海而皆准」的模型。我们要做的不仅是掌握不同的异常类型，还要识别出最适合每种类型的模型类别。请记住，异常检测虽然关键，但它只是构建有效可观测性系统这更大拼图中的一块。与[智能告警](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#ml-based-alerting)和 [anomaly score](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)结合，它可以显著提升你监控的稳定性与质量。
+*免责声明*：异常检测中不存在「放之四海而皆准」的模型。我们要做的不仅是掌握不同的异常类型，还要识别出最适合每种类型的模型类别。请记住，异常检测虽然关键，但它只是构建有效可观测性系统这更大拼图中的一块。与[智能告警](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#ml-based-alerting)和 [anomaly score](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)结合，它可以显著提升你监控的稳定性与质量。
 
 ## 异常的类别
 
-虽然这个分类并非穷尽，但在[异常检测](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)的范围内，异常一般落入以下三个主要类别之一：
+虽然这个分类并非穷尽，但在[异常检测](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-specifics)的范围内，异常一般落入以下三个主要类别之一：
 
 - 点异常（Point anomalies）
 - 上下文异常（Contextual anomalies）
@@ -56,7 +56,7 @@
 - `Example Use Cases`——一个展示真实世界例子的可折叠列表。
 - `Properties`——这部分深入探讨异常检测方案要有效处理该特定异常类型时可能需要的属性。
 - `Models`——这部分指向针对给定异常类型通常被视为合理默认的机器学习模型或模型类别。
-- `Alerting Heuristics`——这部分通过融入告警启发式来增强生成的 [anomaly_score](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)，优化准确性并降低告警疲劳的风险。虽然不是必需的，熟悉 [MetricsQL/PromQL](https://docs.victoriametrics.com/metricsql/)有助于更全面地掌握这些查询模板。
+- `Alerting Heuristics`——这部分通过融入告警启发式来增强生成的 [anomaly_score](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)，优化准确性并降低告警疲劳的风险。虽然不是必需的，熟悉 [MetricsQL/PromQL](https://docs.victoriametrics.com/metricsql/)有助于更全面地掌握这些查询模板。
 
 ### 点异常
 
@@ -72,22 +72,22 @@
 - **电商**：某个用户不寻常的商品退货模式可能指示欺诈活动。
 - **能源消耗**：某户家庭用电突然激增可能指示电器故障或未授权使用。
 
-对检测点异常，评估分布基本统计属性的模型往往非常有效。点异常本质上是显著偏离分布[均值](https://en.wikipedia.org/wiki/Mean)或[中位数](https://en.wikipedia.org/wiki/Median)的单个数据点，这使它们相对容易识别。如果 time series 数据呈现 [trend](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend)，一般可通过简单的差分技术去趋势。这种方法把每个数据值替换为它与前一个值之差，表达式为 `Yₜ = Yₜ - Yₜ₋₁`，其中 `t` 表示特定时间点，`Y` 表示 time series，`Yₜ` 表示序列 `Y` 在特定时间点 `t` 的值。
+对检测点异常，评估分布基本统计属性的模型往往非常有效。点异常本质上是显著偏离分布[均值](https://en.wikipedia.org/wiki/Mean)或[中位数](https://en.wikipedia.org/wiki/Median)的单个数据点，这使它们相对容易识别。如果 time series 数据呈现 [trend](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend)，一般可通过简单的差分技术去趋势。这种方法把每个数据值替换为它与前一个值之差，表达式为 `Yₜ = Yₜ - Yₜ₋₁`，其中 `t` 表示特定时间点，`Y` 表示 time series，`Yₜ` 表示序列 `Y` 在特定时间点 `t` 的值。
 
-**属性**：模型的[单变量](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#univariate-data)或[多变量](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#multivariate-data)性质，取决于你是在分析单条 time series 还是同时分析多条 time series。
+**属性**：模型的[单变量](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#univariate-data)或[多变量](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#multivariate-data)性质，取决于你是在分析单条 time series 还是同时分析多条 time series。
 
 **模型**：[Z-Score](https://docs.victoriametrics.com/anomaly-detection/components/models/index.html#z-score) 或类似的简单模型。
 
 **告警启发式**：
 
-- 当 [anomaly_score](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)可用时，用它检测异常。要检测一个更高的异常，示例告警规则可以是：
+- 当 [anomaly_score](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)可用时，用它检测异常。要检测一个更高的异常，示例告警规则可以是：
 
   ```
   - alert: YourAwesomeAlertName
     expr: avg_over_time(anomaly_score[5m]) > 1
   ```
 
-  这会检查最近 `period=5m` 内的平均 anomaly score，若高于 `thld=1` 则触发。你可以使用任何其他合理的[告警阈值](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-threshold)
+  这会检查最近 `period=5m` 内的平均 anomaly score，若高于 `thld=1` 则触发。你可以使用任何其他合理的[告警阈值](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-threshold)
 - 要减少告警疲劳的可能，用 `for` 确保异常在真正告警前持续存在（遵循 [VMAlert 语法](https://docs.victoriametrics.com/victoriametrics/vmalert/#alerting-rules)与[告警状态](https://docs.victoriametrics.com/victoriametrics/vmalert/#alerts-state)）：
 
   ```
@@ -114,18 +114,18 @@
 
 由于上下文异常需要理解数据所处上下文（例如 seasonality 或某个已知模式），因此能够捕捉数据中这些模式的模型通常更有效。
 
-**属性**：必须能处理 [trend](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend) 与 [seasonality](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)，有时需要超参数调优才能正确捕捉上下文。
+**属性**：必须能处理 [trend](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend) 与 [seasonality](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)，有时需要超参数调优才能正确捕捉上下文。
 
 **模型**：
 
 - [Prophet、使用 LOESS 的季节-趋势分解（STL）](https://docs.victoriametrics.com/anomaly-detection/components/models/index.html#built-in-models)。
-- 一般而言，[基于预测的方法](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)配合恰当的告警应能表现良好。
+- 一般而言，[基于预测的方法](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)配合恰当的告警应能表现良好。
 
 **告警启发式**：
 
-使用上述模型为单个数据点生成 [anomaly score](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)时，已经考虑了 time series 数据中可能存在的 seasonality 与 trend。
+使用上述模型为单个数据点生成 [anomaly score](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score)时，已经考虑了 time series 数据中可能存在的 seasonality 与 trend。
 
-- 与往常一样，优先把 [anomaly_score](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score) 作为异常的首要信号。要抓住一个尖峰异常的基础告警，可考虑：
+- 与往常一样，优先把 [anomaly_score](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#anomaly-score) 作为异常的首要信号。要抓住一个尖峰异常的基础告警，可考虑：
 
   ```
   - alert: YourAwesomeAlertName
@@ -133,7 +133,7 @@
   ```
 
   这会检查最近 `period=5m` 内的平均 anomaly score，若高于 1 则触发。
-- 要减少历史上高变异时段内的[误报](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，可以把最近的 `anomaly_score` 与其历史对应值比较，做*相对*告警。例如：
+- 要减少历史上高变异时段内的[误报](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，可以把最近的 `anomaly_score` 与其历史对应值比较，做*相对*告警。例如：
 
   ```
   - alert: YourAwesomeAlertName
@@ -170,7 +170,7 @@
 
 - [Prophet、使用 LOESS 的季节-趋势分解（STL）](https://docs.victoriametrics.com/anomaly-detection/components/models/#built-in-models)
 - 更复杂的模型，如 [LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory) 或[基于 Autoencoder](https://arxiv.org/abs/1802.03903)的神经网络。
-- 与[上下文异常的情形](#contextual-anomalies)一样，[基于预测的方法](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)配合恰当的告警应能表现良好。
+- 与[上下文异常的情形](#contextual-anomalies)一样，[基于预测的方法](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)配合恰当的告警应能表现良好。
 
 **告警启发式**：
 
@@ -193,11 +193,11 @@
 
 ### Novelties
 
-[Novelty](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#novelty) 是数据中首次出现的、此前未观察到的模式。与 [outlier](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#outlier) 不同，novelties **代表产生数据的底层系统的变化**，暗示系统进入了一个此前未观察到的新状态。
+[Novelty](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#novelty) 是数据中首次出现的、此前未观察到的模式。与 [outlier](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#outlier) 不同，novelties **代表产生数据的底层系统的变化**，暗示系统进入了一个此前未观察到的新状态。
 
 例如，当出现从一个状态到另一个状态的明显切换时，即使两个状态各自都被认为是正常的，它们之间的过渡点（change point）也在数据中引入了「新」或意外的行为。这种突然的行为或结构变化使它成为 novelty。
 
-在 [time series 分析](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)中，change point 常常标志结构性断裂、序列均值、方差或其他属性的移动。在这个语境下，novelty 的关键之处在于它代表系统此前未观察到的状态或行为，即使该状态或行为本身处于正常范围内。两个这样的状态之间突然而意外的过渡，才使该 change point 成为 novelty。
+在 [time series 分析](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#time-series-forecasting)中，change point 常常标志结构性断裂、序列均值、方差或其他属性的移动。在这个语境下，novelty 的关键之处在于它代表系统此前未观察到的状态或行为，即使该状态或行为本身处于正常范围内。两个这样的状态之间突然而意外的过渡，才使该 change point 成为 novelty。
 
 从这个角度看，novelties 可视为[集合异常](#collective-anomalies)的一个特例
 
@@ -274,7 +274,7 @@
 
 ---
 
-想测试 [**VictoriaMetrics Anomaly Detection**](/products/enterprise/anomaly-detection/) 如何增强你的监控？在[这里](/products/enterprise/trial/)申请试用；如有任何问题，[联系我们](/contact-us/)。
+想测试 [**VictoriaMetrics Anomaly Detection**](https://victoriametrics.com/products/enterprise/anomaly-detection/) 如何增强你的监控？在[这里](https://victoriametrics.com/products/enterprise/trial/)申请试用；如有任何问题，[联系我们](https://victoriametrics.com/contact-us/)。
 
 ---
 

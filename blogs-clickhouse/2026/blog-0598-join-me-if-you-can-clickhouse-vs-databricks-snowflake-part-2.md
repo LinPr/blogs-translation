@@ -50,7 +50,7 @@
 
 先介绍一下这项调优技术的主角：[字典（dictionaries）](https://clickhouse.com/blog/faster-queries-dictionaries-clickhouse)。
 
-如果你跑的查询里带 join——特别是在[星型或雪花模型](/resources/engineering/real-time-analytics-star-schema-joins)里对小维度表做外键 join——字典能带来很大差别。
+如果你跑的查询里带 join——特别是在[星型或雪花模型](https://clickhouse.com/resources/engineering/real-time-analytics-star-schema-joins)里对小维度表做外键 join——字典能带来很大差别。
 
 ### 为什么用字典？
 
@@ -191,7 +191,7 @@ Sales 事实表与以下两张表 join：
 
 这些小小的改动把完整的 join 从查询计划里移除，换成了内存中的极快查找。这个模式可复用，也容易套用到[全部](https://github.com/sdairs/coffeeshop-benchmark/blob/main/clickhouse-cloud-tuned/queries.sql) 17 条基准查询上。
 
-{{< figure src="/images/posts/clickhouse/blog-0598-join-me-if-you-can-clickhouse-vs-databricks-snowflake-part-2/01-flow.svg" caption="事实表每行带门店 ID 与下单日期，改写后两个 JOIN 各自退化为一次内存字典查找：Locations 走等值命中，Products 走键 + 日期区间的 range 命中。" >}}
+![事实表每行带门店 ID 与下单日期，改写后两个 JOIN 各自退化为一次内存字典查找：Locations 走等值命中，Products 走键 + 日期区间的 range 命中。](/images/posts/clickhouse/blog-0598-join-me-if-you-can-clickhouse-vs-databricks-snowflake-part-2/01-flow.svg)
 
 > 💡 **译注**：为什么字典替换 join 会快这么多？传统 hash join 的成本花在「构建」和「探测」两段：每次执行查询，引擎都要先把维度表读进来、在查询内存里建一张哈希表（维度表有几万到几百万行时这是实打实的 CPU 和内存分配），然后逐行去探测；而且这套构建过程是**每次查询重做一遍**。字典把这部分工作前移到了 `CREATE DICTIONARY` 那一刻——表只解析一次、哈希表常驻内存、在 ClickHouse Cloud 的所有计算节点上共享，查询阶段退化成「每行一次指针跳转」。这也解释了为什么 Q10 这种 join 特别重的查询收益最大（6.6×），而本身就受 IO 限制的查询收益有限。
 

@@ -61,7 +61,7 @@ docker run --name pg_clickhouse -e POSTGRES_PASSWORD=my_pass
 
 如果 ClickHouse 的表看起来就像普通的 PostgreSQL 表呢？比如它们和现有的 Postgres 分析表放在不同的 schema 里，但提供完全一致的结构。这个模式能让现有查询照常工作，只需要改一下 [search_path](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH)。
 
-{{< figure src="/images/posts/clickhouse/blog-0578-introducing-pg_clickhouse/01-flow.svg" caption="pg_clickhouse 的取数路径：PostgreSQL 解析出外部表的扫描计划后，把整段 SQL 改写并下推给 ClickHouse 执行，只把结果集收回 Postgres，聚合与过滤都在远端完成。" >}}
+![pg_clickhouse 的取数路径：PostgreSQL 解析出外部表的扫描计划后，把整段 SQL 改写并下推给 ClickHouse 执行，只把结果集收回 Postgres，聚合与过滤都在远端完成。](/images/posts/clickhouse/blog-0578-introducing-pg_clickhouse/01-flow.svg)
 
 ## 历史
 

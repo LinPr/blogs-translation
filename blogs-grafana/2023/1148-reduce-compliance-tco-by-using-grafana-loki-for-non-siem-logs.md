@@ -25,7 +25,7 @@
 
 结果就是，越来越多的公司需要为经手的每一笔数字交易留档。而这些日志往往要保存数年，折算下来就是一笔巨额开支。
 
-本文会讨论企业目前用来应对这一合规挑战的方案，以及这些工具对「想把日志管得更聪明」的公司来说差在哪里。然后我们会说明，为什么应该把 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)——一个以低成本、易用为设计目标的日志聚合系统——放进你合规策略的关键位置。
+本文会讨论企业目前用来应对这一合规挑战的方案，以及这些工具对「想把日志管得更聪明」的公司来说差在哪里。然后我们会说明，为什么应该把 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)——一个以低成本、易用为设计目标的日志聚合系统——放进你合规策略的关键位置。
 
 ## 现有方案的处境
 
@@ -51,8 +51,7 @@
 
 有选择地过滤日志的组织，可以为非 SIEM 场景使用成本更低的索引平台。而且由于很多组织本来就已在开发、测试和生产环境中使用 Loki，这正是它能帮助降低合规整体 TCO 的地方。对于需要处理大量仅出于审计目的而保留的数字交易数据，这一点尤其明显。
 
-{{< figure src="/images/posts/grafana/1148-reduce-compliance-tco-by-using-grafana-loki-for-non-siem-logs/01-log-routing.svg"
-    caption="按优先级分流：身份、边界、应用安全等关键日志连同威胁情报一起进 SIEM；非关键基础设施与审计类日志走 Loki 的对象存储；两者都可以在 Grafana 里统一检索与关联。" >}}
+![按优先级分流：身份、边界、应用安全等关键日志连同威胁情报一起进 SIEM；非关键基础设施与审计类日志走 Loki 的对象存储；两者都可以在 Grafana 里统一检索与关联。](/images/posts/grafana/1148-reduce-compliance-tco-by-using-grafana-loki-for-non-siem-logs/01-log-routing.svg)
 
 ## 为什么合规场景选 Grafana Loki？
 
@@ -78,9 +77,9 @@ Grafana Loki 是一款不对日志正文建索引的日志管理软件。它把�
 
 所以前进的方式是：按优先级有选择地发送日志——网络安全分析进 SIEM，合规要求交给 Grafana Loki。
 
-虽然这意味着要用两个工具，但不代表你得在两个平台之间来回切。你可以用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 连接流行的 SIEM 工具，比如 Splunk 或 Elastic，让两者都[在同一处可访问](/solutions/splunk-infrastructure-monitoring/visualize/?pg=blog&plcmt=body-txt)。这既省钱又高效：你可以在单一 UI 里完成所需的搜索和关联，把两个方案的长处都拿到。
+虽然这意味着要用两个工具，但不代表你得在两个平台之间来回切。你可以用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 连接流行的 SIEM 工具，比如 Splunk 或 Elastic，让两者都[在同一处可访问](https://grafana.com/solutions/splunk-infrastructure-monitoring/visualize/?pg=blog&plcmt=body-txt)。这既省钱又高效：你可以在单一 UI 里完成所需的搜索和关联，把两个方案的长处都拿到。
 
-想轻松试用 Loki，可以创建一个[免费的 Grafana Cloud 账号](/products/cloud/?pg=blog&plcmt=body-txt)，把合规日志发过去。或者，如果你想自管，也可以在自己的网络里运行 Loki。两种方式都行！想了解更多 Loki 内容，请看[最新文档](/docs/loki/latest/?pg=blog&plcmt=body-txt)。
+想轻松试用 Loki，可以创建一个[免费的 Grafana Cloud 账号](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，把合规日志发过去。或者，如果你想自管，也可以在自己的网络里运行 Loki。两种方式都行！想了解更多 Loki 内容，请看[最新文档](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt)。
 
 ---
 

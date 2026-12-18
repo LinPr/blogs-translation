@@ -17,7 +17,7 @@
 
 ## 导读
 
-2023 年 12 月 18 日，我们在 [Grafana 10.2.3 补丁版本](/grafana/download/?pg=blog&plcmt=body-txt)中无意间引入了一些新功能和两项轻微的破坏性变更。这些变更原本是为 Grafana 10.3 准备的 —— 我们计划本月晚些时候发布 —— 但由于我们发布流程中的一个失误，这些提交被提前合并进了 10.2.3 的发布分支。（全文分 3 个小节展开。）
+2023 年 12 月 18 日，我们在 [Grafana 10.2.3 补丁版本](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt)中无意间引入了一些新功能和两项轻微的破坏性变更。这些变更原本是为 Grafana 10.3 准备的 —— 我们计划本月晚些时候发布 —— 但由于我们发布流程中的一个失误，这些提交被提前合并进了 10.2.3 的发布分支。（全文分 3 个小节展开。）
 
 ---
 
@@ -65,19 +65,19 @@
 
 ### Grafana Enterprise 中的新功能
 
-如果你在 Grafana Enterprise 中允许匿名访问，现在你可以看到有多少设备、哪些设备访问了你的实例。详见 [Grafana 文档](/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/grafana/?pg=blog&plcmt=body-txt#anonymous-devices)。
+如果你在 Grafana Enterprise 中允许匿名访问，现在你可以看到有多少设备、哪些设备访问了你的实例。详见 [Grafana 文档](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/grafana/?pg=blog&plcmt=body-txt#anonymous-devices)。
 
 ### Azure Monitor 数据源中的 dashboard
 
-[Azure Monitor 数据源](/docs/grafana/latest/datasources/azure-monitor/?pg=blog&plcmt=body-txt)现在包含一组新的默认 dashboard，这要感谢 Microsoft 的 [yves-chan](https://github.com/yves-chan) 的贡献。[查看详情](https://github.com/grafana/grafana/issues/75916)，并在[数据源配置](/docs/grafana/latest/administration/data-source-management/?pg=grafana-10-2-3-release-new-features-and-breaking-changes&plcmt=in-text#data-source-management)页面的 Dashboards 标签中找到这些默认 dashboard。
+[Azure Monitor 数据源](https://grafana.com/docs/grafana/latest/datasources/azure-monitor/?pg=blog&plcmt=body-txt)现在包含一组新的默认 dashboard，这要感谢 Microsoft 的 [yves-chan](https://github.com/yves-chan) 的贡献。[查看详情](https://github.com/grafana/grafana/issues/75916)，并在[数据源配置](https://grafana.com/docs/grafana/latest/administration/data-source-management/?pg=grafana-10-2-3-release-new-features-and-breaking-changes&plcmt=in-text#data-source-management)页面的 Dashboards 标签中找到这些默认 dashboard。
 
 ### 最新的 Grafana 数据可视化能力
 
 我们对 Grafana 的数据可视化体验做了不少改进：
 
-- **把数据变换应用到 annotation 数据上。**例如，你现在可以配置 exemplar 数据如何在 tooltip 中显示。[了解更多](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#data-visualization-quality-of-life-improvements)。
-- **在 time series 与 state timeline 可视化中绘制 enum 值。**当你想可视化系统的状态时会很有用，例如某个服务的状态或某台设备的健康状况。例如，你可以用这个功能把服务状态可视化为 ON、STANDBY 或 OFF。[了解更多](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#plot-enum-values-in-your-time-series-and-state-timeline-visualizations)。
-- **改进的 tooltip。**作为标准化倡议的一部分，我们统一了 tooltip 架构，让各 panel 有一致的用户体验。tooltip 包含颜色指示、时间统一性以及对长 label 更好的支持等功能。[了解更多](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#improved-tooltips-in-visualizations)。
+- **把数据变换应用到 annotation 数据上。**例如，你现在可以配置 exemplar 数据如何在 tooltip 中显示。[了解更多](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#data-visualization-quality-of-life-improvements)。
+- **在 time series 与 state timeline 可视化中绘制 enum 值。**当你想可视化系统的状态时会很有用，例如某个服务的状态或某台设备的健康状况。例如，你可以用这个功能把服务状态可视化为 ON、STANDBY 或 OFF。[了解更多](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#plot-enum-values-in-your-time-series-and-state-timeline-visualizations)。
+- **改进的 tooltip。**作为标准化倡议的一部分，我们统一了 tooltip 架构，让各 panel 有一致的用户体验。tooltip 包含颜色指示、时间统一性以及对长 label 更好的支持等功能。[了解更多](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#improved-tooltips-in-visualizations)。
 - **用 transformation 做回归分析。**这个功能增加了一个 transformation，可以对 X/Y 数据拟合一个数学函数。[了解更多](https://github.com/grafana/grafana/pull/78457)。
 
 ### Grafana 托管告警更新
@@ -88,7 +88,7 @@
 
 Grafana 10.2.3 的完整变更列表请参考 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)。
 
-今天就可以下载 [Grafana 10.2.3](/grafana/download/?pg=blog&plcmt=body-txt)。关于如何升级你当前的 Grafana 环境，请参考我们的[升级指南](/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
+今天就可以下载 [Grafana 10.2.3](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt)。关于如何升级你当前的 Grafana 环境，请参考我们的[升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 下图示意这次「补丁版本意外夹带了小版本内容」的成因与影响范围：
 
@@ -120,7 +120,7 @@ Grafana 10.2.3 的完整变更列表请参考 [changelog](https://github.com/gra
 
 > 💡 **译注**：语义化版本里补丁位（patch）本应只含 bug 修复，所以运维侧通常会放心地自动升级补丁版本。这次事件破坏了这个隐含契约 —— 因此 Grafana 官方特意提示「treat the upgrade as a minor version」。文中提到的 Grafana Cloud 已灰度数周，是官方敢于保留该版本的主要理由：变更在托管环境中已被验证，但自建用户的升级习惯未必与之匹配。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

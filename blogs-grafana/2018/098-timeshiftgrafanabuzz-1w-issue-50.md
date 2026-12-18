@@ -58,11 +58,11 @@
 
 #### 博客圈精选
 
-[**Grafana 与 Flux**](https://www.youtube.com/watch?v=oZYXQPNR8Bc)：David Kaltschmidt 最近在 InfluxDays London 讲了 Grafana 里对新的 Flux（原 IFQL）的支持。在这段演讲视频里，David 简要介绍了这门语言的特性和一个可用部署需要的各个部件。他还现场演示了 Grafana 里新的 Flux 数据源插件，并且在没有备份的情况下直接在台上发布了它！[试试这个新插件](/plugins/grafana-influxdb-flux-datasource?utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)，告诉我们你的想法。
+[**Grafana 与 Flux**](https://www.youtube.com/watch?v=oZYXQPNR8Bc)：David Kaltschmidt 最近在 InfluxDays London 讲了 Grafana 里对新的 Flux（原 IFQL）的支持。在这段演讲视频里，David 简要介绍了这门语言的特性和一个可用部署需要的各个部件。他还现场演示了 Grafana 里新的 Flux 数据源插件，并且在没有备份的情况下直接在台上发布了它！[试试这个新插件](https://grafana.com/plugins/grafana-influxdb-flux-datasource?utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)，告诉我们你的想法。
 
 [**graph 面板支持 X 轴（时间）阈值**](https://github.com/grafana/grafana/pull/12371)：Grafana 核心开发者 Marcus Efraimsson 提交了一个 PR，允许你给时间范围着色。这些范围被颜色标出来后，你可以扫一眼数据就识别出规律。它还需要一些打磨，但我们鼓励你试用并给出反馈。
 
-[**VividCortex 与 Grafana：在一起更好**](https://www.vividcortex.com/blog/vividcortex-grafana-better-together)：现在你可以在 Grafana 里可视化 VividCortex 的数据了。Grafana 最受喜爱的特性之一是：不管你的数据在哪里，你都能在同一个 dashboard、甚至同一张图里把它可视化出来。Grafana 支持超过 [40 种数据源](/plugins?type=datasource&utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)，而且这个列表还在变长！
+[**VividCortex 与 Grafana：在一起更好**](https://www.vividcortex.com/blog/vividcortex-grafana-better-together)：现在你可以在 Grafana 里可视化 VividCortex 的数据了。Grafana 最受喜爱的特性之一是：不管你的数据在哪里，你都能在同一个 dashboard、甚至同一张图里把它可视化出来。Grafana 支持超过 [40 种数据源](https://grafana.com/plugins?type=datasource&utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)，而且这个列表还在变长！
 
 [**Prometheus 与 Grafana**](https://medium.com/@salohyprivat/prometheus-and-grafana-d59f3b1ded8b)：如果你是 Grafana 和 Prometheus 的新手，或者对整个监控领域都刚入门，这篇小文章会帮你把各个组件配置并安装进一个 Docker 容器，让你很快跑起来。
 
@@ -120,7 +120,7 @@ Jacob Lisi：*Kubernetes 长什么样？用 Grafana 做性能监控与可视化*
 
 **PromCon 2018 | 德国慕尼黑 - 2018 年 8 月 9–10 日**
 
-PromCon 是一个连接全球 [Prometheus](/oss/prometheus/) 用户与开发者的活动，用于交流知识、最佳实践并积累 Prometheus 使用经验。Grafana Labs 是晚宴与 diversity scholarship 的赞助方之一。更多细节稍后公布——希望能见到你！
+PromCon 是一个连接全球 [Prometheus](https://grafana.com/oss/prometheus/) 用户与开发者的活动，用于交流知识、最佳实践并积累 Prometheus 使用经验。Grafana Labs 是晚宴与 diversity scholarship 的赞助方之一。更多细节稍后公布——希望能见到你！
 
 **2018 Sensu Summit | 俄勒冈州波特兰 - 2018 年 8 月 22–23 日**
 
@@ -138,7 +138,7 @@ PromCon 是一个连接全球 [Prometheus](/oss/prometheus/) 用户与开发者�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_50&pg=timeshiftgrafanabuzz-1w-issue-50&plcmt=in-text)。
 
 ## 总结
 

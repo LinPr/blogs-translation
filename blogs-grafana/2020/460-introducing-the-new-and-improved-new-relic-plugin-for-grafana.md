@@ -22,21 +22,21 @@
 
 > 本文已更新，以反映 New Relic 数据源插件在 Grafana Cloud 用户可用性方面的变化。
 
-好久不见，Grafana Labs 的 Kelly 和 Regis（也就是 Solutions Engineering 团队的 Christine 和 Eldin）又回来汇报另一款 Grafana Enterprise 插件了：[New Relic](/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=body-txt)！
+好久不见，Grafana Labs 的 Kelly 和 Regis（也就是 Solutions Engineering 团队的 Christine 和 Eldin）又回来汇报另一款 Grafana Enterprise 插件了：[New Relic](https://grafana.com/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=body-txt)！
 
-该插件的最新版本，是网络研讨会 [All about Grafana plugins: Visualizing disparate data sources in one place](/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt) 里讲到的众多主题之一，可以按需点播观看。
+该插件的最新版本，是网络研讨会 [All about Grafana plugins: Visualizing disparate data sources in one place](https://grafana.com/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt) 里讲到的众多主题之一，可以按需点播观看。
 
 ## 功能全面升级
 
-New Relic 之所以出名，是因为它提供的数据既有广度又有深度，能让人瞬间「啊哈」一下。现在，Grafana Cloud 账户用户或持有 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户，都可以把它添加为数据源，让数据继续留在原地，同时不牺牲你用 Grafana 做可视化与转换的能力。（还没有 Grafana Cloud 账户？[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=NewRelic)。）
+New Relic 之所以出名，是因为它提供的数据既有广度又有深度，能让人瞬间「啊哈」一下。现在，Grafana Cloud 账户用户或持有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户，都可以把它添加为数据源，让数据继续留在原地，同时不牺牲你用 Grafana 做可视化与转换的能力。（还没有 Grafana Cloud 账户？[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=NewRelic)。）
 
 ### 更可操作的 dashboard
 
-借助新版的插件更新，再加上 [Grafana 7.0](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=blog&plcmt=body-txt) 带来的几个很棒的功能（说的就是 [transformations](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt)），你可以做出「可操作」的 dashboard：它不只能把 New Relic 的数据和来自其他数据源的 metrics、logs、traces 关联起来，还能在数据送进可视化之前，先做额外的 [math](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 和 [aggregations](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 运算。
+借助新版的插件更新，再加上 [Grafana 7.0](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=blog&plcmt=body-txt) 带来的几个很棒的功能（说的就是 [transformations](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt)），你可以做出「可操作」的 dashboard：它不只能把 New Relic 的数据和来自其他数据源的 metrics、logs、traces 关联起来，还能在数据送进可视化之前，先做额外的 [math](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 和 [aggregations](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 运算。
 
 ### NRQL 里的模板变量
 
-New Relic 插件 2.0 最令人兴奋的改动，大概要数可以用 [NRQL](https://docs.newrelic.com/docs/query-data/nrql-new-relic-query-language/getting-started/introduction-nrql)（New Relic Query Language）来创建[模板变量](/docs/grafana/latest/variables/templates-and-variables/?pg=blog&plcmt=body-txt)了。在此之前，你只能在查询字段里输入类似下面的写法，以拿到应用或组件的列表：
+New Relic 插件 2.0 最令人兴奋的改动，大概要数可以用 [NRQL](https://docs.newrelic.com/docs/query-data/nrql-new-relic-query-language/getting-started/introduction-nrql)（New Relic Query Language）来创建[模板变量](https://grafana.com/docs/grafana/latest/variables/templates-and-variables/?pg=blog&plcmt=body-txt)了。在此之前，你只能在查询字段里输入类似下面的写法，以拿到应用或组件的列表：
 
 `applications/data`
 
@@ -50,7 +50,7 @@ New Relic 插件 2.0 最令人兴奋的改动，大概要数可以用 [NRQL](htt
 
 > 💡 **译注**：这里换 key 不是随手升级，而是查询接口换了。Insights API key 的权限范围限于 Insights 的事件查询接口，而 NRQL 查询走的是另一套用户级 API，必须用 scope 更大的 Personal API key。这也是为什么下面的 provisioning 示例里，`apiKey`（`NRAA-` 前缀）之外还多了一个 `personalApiKey`（`NRAK-` 前缀）——只填旧的那把 key，变量查询会直接失败。
 
-如果你更习惯抛开 UI，用配置文件来 [provision](/docs/grafana/latest/administration/provisioning/?pg=blog&plcmt=body-txt) New Relic 插件，写法如下：
+如果你更习惯抛开 UI，用配置文件来 [provision](https://grafana.com/docs/grafana/latest/administration/provisioning/?pg=blog&plcmt=body-txt) New Relic 插件，写法如下：
 
 ```yaml
 datasources:
@@ -68,17 +68,17 @@ datasources:
 
 ### 告警
 
-除了在模板变量里用 NRQL，还有一派用户会认为[告警](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)才是 New Relic 插件最新最强的能力（请别逼我们公开站队！）。现在，你可以为 graph panel 设置告警规则，在满足特定阈值时把告警发送到指定的通知渠道。
+除了在模板变量里用 NRQL，还有一派用户会认为[告警](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)才是 New Relic 插件最新最强的能力（请别逼我们公开站队！）。现在，你可以为 graph panel 设置告警规则，在满足特定阈值时把告警发送到指定的通知渠道。
 
-要说明怎么用 transformations 对 New Relic 数据做告警，一个典型场景是：用 [reduce transformation](/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 来计算告警阈值（比如应用 web transaction time 的阈值）。与其随便挑一个事务耗时数值去触发告警，不如先求出过去一到两周事务耗时的均值，为某个应用「健康的事务耗时应该是多少」建立一个有数据依据的基线。
+要说明怎么用 transformations 对 New Relic 数据做告警，一个典型场景是：用 [reduce transformation](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=blog&plcmt=body-txt) 来计算告警阈值（比如应用 web transaction time 的阈值）。与其随便挑一个事务耗时数值去触发告警，不如先求出过去一到两周事务耗时的均值，为某个应用「健康的事务耗时应该是多少」建立一个有数据依据的基线。
 
 ## 进一步了解 New Relic 插件
 
-New Relic 插件对 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账户用户和持有 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。想了解更多或开始使用，请查看我们的 [New Relic 解决方案页](/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)，或者[联系团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=NewRelic&pg=blog&plcmt=body-txt)。
+New Relic 插件对 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账户用户和持有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。想了解更多或开始使用，请查看我们的 [New Relic 解决方案页](https://grafana.com/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)，或者[联系团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=NewRelic&pg=blog&plcmt=body-txt)。
 
 很高兴又和大家聊了一次，也欢迎在 [Twitter](https://twitter.com/grafana) 上找我们，别见外！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册，即可获得 Grafana Cloud Pro 的 14 天免费试用*](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=NewRelic)*，不限 metrics、logs、traces 和用户数，支持长期保留，并可访问一款 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册，即可获得 Grafana Cloud Pro 的 14 天免费试用*](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=NewRelic)*，不限 metrics、logs、traces 和用户数，支持长期保留，并可访问一款 Enterprise 插件。*
 
 ## 总结
 

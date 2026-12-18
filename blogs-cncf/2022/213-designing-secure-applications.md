@@ -116,7 +116,7 @@
 
 下图把这篇文章主张的介入顺序串起来——越靠左介入越便宜，而七条设计原则是这条链的最后一环：
 
-{{< figure src="/images/posts/cncf/213-designing-secure-applications/01-design-flow.svg" caption="安全设计的介入顺序：需求阶段先写死 CIA 与真实性，用反用例补全攻击面，再做威胁与风险建模和架构评审，最后才落到具体设计原则。" >}}
+![安全设计的介入顺序：需求阶段先写死 CIA 与真实性，用反用例补全攻击面，再做威胁与风险建模和架构评审，最后才落到具体设计原则。](/images/posts/cncf/213-designing-secure-applications/01-design-flow.svg)
 
 ## 结论
 

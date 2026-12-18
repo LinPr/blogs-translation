@@ -25,7 +25,7 @@
 
 这就把应用团队和 Kubernetes 平台团队放在了一个尴尬的位置：连通性可观测性比以往任何时候都更关键，但要实现它也比以往任何时候都更难。
 
-上个月，Grafana Labs [宣布与 Isovalent 达成战略合作](/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)——Isovalent 是 Cilium 的创造者——正面迎接这一挑战。我们通过推出 [Grafana Cloud 上的 Cilium Enterprise 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cilium-enterprise/?pg=blog&plcmt=body-txt)，让深入洞察 Kubernetes 上运行的应用的连通性、安全性与性能变得更容易。
+上个月，Grafana Labs [宣布与 Isovalent 达成战略合作](https://grafana.com/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)——Isovalent 是 Cilium 的创造者——正面迎接这一挑战。我们通过推出 [Grafana Cloud 上的 Cilium Enterprise 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cilium-enterprise/?pg=blog&plcmt=body-txt)，让深入洞察 Kubernetes 上运行的应用的连通性、安全性与性能变得更容易。
 
 ## 为什么是 Cilium Enterprise 加 Grafana Cloud？
 
@@ -41,8 +41,7 @@ Cilium 让你可以对你技术栈中 L3、L4、L7 的网络流应用并监控�
 
 下图是从 Cilium 到 Grafana Cloud 的数据通路：
 
-{{< figure src="/images/posts/grafana/1056-introducing-the-cilium-enterprise-integration-in-grafana-cloud-for-kubernetes-network-monitoring/01-cilium-data-flow.svg"
-    caption="Cilium Enterprise 的观测数据流：Cilium Agent 与 Operator 以标准 Prometheus 格式暴露 eBPF 数据路径上的指标，由集群内的 Grafana Agent 抓取并 remote_write 到 Grafana Cloud，落到预置的 4 个仪表盘和 17 条告警规则上。" >}}
+![Cilium Enterprise 的观测数据流：Cilium Agent 与 Operator 以标准 Prometheus 格式暴露 eBPF 数据路径上的指标，由集群内的 Grafana Agent 抓取并 remote_write 到 Grafana Cloud，落到预置的 4 个仪表盘和 17 条告警规则上。](/images/posts/grafana/1056-introducing-the-cilium-enterprise-integration-in-grafana-cloud-for-kubernetes-network-monitoring/01-cilium-data-flow.svg)
 
 ## 面向 Cilium Enterprise 的 Grafana 仪表盘
 
@@ -58,7 +57,7 @@ Cilium overview 仪表盘展示集群总体状态与信息，例如错误数、C
 
 [Hubble](https://cilium.io/blog/2019/11/19/announcing-hubble/) 是运行在 Cilium 之上的、面向云原生工作负载的全分布式网络与安全可观测性平台。它提供集群内网络流的详细数据，包括集群里发生了多少流、流的类型以及流的分布追踪。这个预置 Grafana 仪表盘里有 21 种以上不同的可视化，你可以下钻到某条网络策略，也能查看各种 HTTP 指标的可视化。
 
-你最终会收集到关于 Kubernetes 集群本身、它的网络以及各个组件的系统级信息——全部以标准 Prometheus 格式呈现，可以用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 抓取。
+你最终会收集到关于 Kubernetes 集群本身、它的网络以及各个组件的系统级信息——全部以标准 Prometheus 格式呈现，可以用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 抓取。
 
 还有一个额外的可视化，面向使用 [Hubble Timescape](https://isovalent.com/blog/post/2021-09-release/) 的用户——那是一个可观测性与分析平台，用来存储和查询 Cilium 与 Hubble 能收集到的全部可观测性数据。这个仪表盘帮助对 Timescape 应用本身做元监控，跟踪它跑得好不好。（注意：Hubble Timescape 仅在 Hubble 企业版中提供。）
 
@@ -82,9 +81,9 @@ Cilium Enterprise 集成中最受欢迎的 Grafana 仪表盘之一是 Cilium Age
 
 ## 进一步了解 Grafana Cloud 中的 Cilium Enterprise
 
-要开始使用，请查看 [Cilium Enterprise 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cilium-enterprise/?pg=blog&plcmt=body-txt)和 [Cilium Enterprise 解决方案页](/solutions/cilium-enterprise/monitor/?pg=blog&plcmt=body-txt)。如果你试了这个集成，欢迎告诉我们你的想法！可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系团队。
+要开始使用，请查看 [Cilium Enterprise 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cilium-enterprise/?pg=blog&plcmt=body-txt)和 [Cilium Enterprise 解决方案页](https://grafana.com/solutions/cilium-enterprise/monitor/?pg=blog&plcmt=body-txt)。如果你试了这个集成，欢迎告诉我们你的想法！可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系团队。
 
-*Grafana Cloud 是上手指标、日志、追踪和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手指标、日志、追踪和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

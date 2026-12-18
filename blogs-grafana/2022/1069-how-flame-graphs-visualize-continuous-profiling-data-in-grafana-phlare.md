@@ -21,22 +21,21 @@ Phlare 是 Grafana Labs 在 2022 年底开源的连续性能剖析数据库，�
 
 ---
 
-我们最近发布了一个新的开源项目：[Grafana Phlare](/oss/phlare/?pg=blog&plcmt=body-txt)。这个高可用的连续性能剖析数据源直接内建在 Grafana core 里，让你能无缝地监控剖析数据。
+我们最近发布了一个新的开源项目：[Grafana Phlare](https://grafana.com/oss/phlare/?pg=blog&plcmt=body-txt)。这个高可用的连续性能剖析数据源直接内建在 Grafana core 里，让你能无缝地监控剖析数据。
 
-借助[连续性能剖析](/blog/2022/07/08/how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text)，你可以看到应用的哪些部分占用了最多资源。然后你可以用这些数据做必要的调整来降低消耗，也就等于降低成本。如果你在用 CI/CD，还可以用连续性能剖析对比不同版本，看性能有没有提升。
+借助[连续性能剖析](https://grafana.com/blog/2022/07/08/how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text)，你可以看到应用的哪些部分占用了最多资源。然后你可以用这些数据做必要的调整来降低消耗，也就等于降低成本。如果你在用 CI/CD，还可以用连续性能剖析对比不同版本，看性能有没有提升。
 
 但这些数据在屏幕上是怎么可视化的？这篇文章会介绍我们给 Grafana 新增的一种可视化类型——火焰图，也会讲讲我们如何用火焰图查看连续性能剖析数据。
 
 ## 火焰图如何可视化连续性能剖析数据
 
-在 Grafana Labs，我们在用户界面里用火焰图来[可视化连续性能剖析数据](/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text)。火焰图已经成为表现 profile 层级结构的事实标准，能让人一眼看出应用里的函数调用栈。
+在 Grafana Labs，我们在用户界面里用火焰图来[可视化连续性能剖析数据](https://grafana.com/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text)。火焰图已经成为表现 profile 层级结构的事实标准，能让人一眼看出应用里的函数调用栈。
 
 沿垂直轴往栈的更深处走，我们能看到哪些函数正在被调用，以及它们消耗了多少资源。
 
 火焰图顶部那一块是红色的，颜色取决于块的总值。这是根块，其他所有块都是它的子块，因此它自然占据火焰图的整个宽度。随着我们往栈的更深处走，颜色会依据每个块的总值变成橙色、最终变成黄色。
 
-{{< figure src="/images/posts/grafana/1069-how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare/01-flame-structure.svg"
-    caption="火焰图的两个轴与一套配色：纵向每下一层就是更深一帧调用，横向宽度是该帧自身开销加上全部子调用的资源量，根块铺满整宽，往下按总值由红转橙再转黄。" >}}
+![火焰图的两个轴与一套配色：纵向每下一层就是更深一帧调用，横向宽度是该帧自身开销加上全部子调用的资源量，根块铺满整宽，往下按总值由红转橙再转黄。](/images/posts/grafana/1069-how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare/01-flame-structure.svg)
 
 ## 我们的火焰图是怎么工作的？
 
@@ -58,7 +57,7 @@ Phlare 是 Grafana Labs 在 2022 年底开源的连续性能剖析数据库，�
 
 我们还在火焰图旁边提供了一张 top 表。两者可以同时查看，也可以单独查看。
 
-顾名思义，top 表让你用更简单的格式来看数据——一张表格！表里有三列：[symbol、self 和 total](/docs/grafana/next/panels-visualizations/visualizations/flame-graph/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text#data-api?pg=blog&plcmt=body-txt)。默认按 self 排序，但你只要点击表里其他任意一列就能改排序。
+顾名思义，top 表让你用更简单的格式来看数据——一张表格！表里有三列：[symbol、self 和 total](https://grafana.com/docs/grafana/next/panels-visualizations/visualizations/flame-graph/?pg=how-flame-graphs-visualize-continuous-profiling-data-in-grafana-phlare&plcmt=in-text#data-api?pg=blog&plcmt=body-txt)。默认按 self 排序，但你只要点击表里其他任意一列就能改排序。
 
 你也可以点击 top 表里的一行，把它加入搜索，并在火焰图里高亮它的 symbol。当你想在 top 表里定位某个 symbol、又在火焰图里看清它时，这会方便很多。
 
@@ -68,7 +67,7 @@ Phlare 是 Grafana Labs 在 2022 年底开源的连续性能剖析数据库，�
 
 另外，如果你有任何问题，可以在 [Slack](https://grafana.slack.com/?pg=blog&plcmt=body-txt) 的 #phlare 频道找到我们。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -23,7 +23,7 @@
 
 这是系列文章的一部分：
 
-1. [VictoriaLogs 实用摄入指南：message、time 与 streams](/blog/victorialogs-concepts-message-time-stream)
+1. [VictoriaLogs 实用摄入指南：message、time 与 streams](https://victoriametrics.com/blog/victorialogs-concepts-message-time-stream)
 2. VictoriaLogs 基础：你需要知道的一切，配示例与图示
 
 ## 什么是 VictoriaLogs？

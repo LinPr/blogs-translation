@@ -93,8 +93,7 @@ MVP 有助于避免早期的复杂度，但同样重要的是避免平台随时�
 
 下图对比两者的收敛方向：
 
-{{< figure src="/images/posts/cncf/1157-scaling-platform-building-balancing-what-is-unique-to-your-org-and-common-across-teams/01-mvp-vs-tvp.svg"
-    caption="MVP 与 TVP 的区别：MVP 关心「先交付什么」，范围随需求外扩；TVP 关心「什么该留下」，靠删除与替换商品来抵抗膨胀。" >}}
+![MVP 与 TVP 的区别：MVP 关心「先交付什么」，范围随需求外扩；TVP 关心「什么该留下」，靠删除与替换商品来抵抗膨胀。](/images/posts/cncf/1157-scaling-platform-building-balancing-what-is-unique-to-your-org-and-common-across-teams/01-mvp-vs-tvp.svg)
 
 最高效的组织会不断寻找这样的地方：自建方案已经不再是差异化来源，反而以高昂的维护成本拖累团队，而行业里已经可以买到商品化服务来替代。虽然这种迁移可能代价不菲，但重要的是跳出既有内部工具的沉没成本谬误。做这件事的过程不仅提升了那一个方案的效率，更重要的是提升了团队架构平台的能力——让他们下次能把这类迁移成本降下来。
 

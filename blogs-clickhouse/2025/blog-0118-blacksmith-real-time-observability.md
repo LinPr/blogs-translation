@@ -46,7 +46,7 @@
 
 这是一套干净有效的架构，也正在成为现代公司给运营加上实时可见性时的默认数据栈。Postgres 依然是 Blacksmith 事务数据的 system of record，而 ClickHouse 为工程团队和 go-to-market 团队提供快速、灵活的分析能力。
 
-{{< figure src="/images/posts/clickhouse/blog-0118-blacksmith-real-time-observability/01-flow.svg" caption="Blacksmith 的双库分工：应用写 Postgres 作事务记录，ClickPipes 的 Postgres CDC connector 把变更实时搬到 ClickHouse Cloud，分析查询只压到后者身上。" >}}
+![Blacksmith 的双库分工：应用写 Postgres 作事务记录，ClickPipes 的 Postgres CDC connector 把变更实时搬到 ClickHouse Cloud，分析查询只压到后者身上。](/images/posts/clickhouse/blog-0118-blacksmith-real-time-observability/01-flow.svg)
 
 > 💡 **译注**：为什么这里要用 CDC 而不是定时 ETL？关键在于「不用碰应用层」。ETL 意味着应用要么多写一份到分析库，要么提供导出接口——两种做法都要改代码、改发布流程，还会引入双写不一致的风险。CDC 则站在数据库的复制日志上取变更，对应用完全透明：Blacksmith 的业务代码仍然只写 Postgres，ClickHouse 那边却已经能看到最新的构建记录。这也是为什么 Gabe 强调「把数据推进去然后开始玩」——接入成本低到不需要立项。
 

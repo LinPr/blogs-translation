@@ -28,7 +28,7 @@ Kubernetes 1.34 来了，它给 Dynamic Resource Allocation（DRA）带来了一
 
 v1.34 版本的头号特性，是 DRA 的核心晋级到 General Availability。
 
-Kubernetes 的 [Dynamic Resource Allocation（DRA）](/docs/concepts/resource-management/dynamic-resource-allocation/) 为管理专用硬件与基础设施资源（比如 GPU、FPGA）提供了灵活的框架。DRA 提供的 API 让每个工作负载声明它所需设备的属性，而把实际设备的分配交给调度器，从而提升可靠性、并改善昂贵硬件的利用率。
+Kubernetes 的 [Dynamic Resource Allocation（DRA）](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/) 为管理专用硬件与基础设施资源（比如 GPU、FPGA）提供了灵活的框架。DRA 提供的 API 让每个工作负载声明它所需设备的属性，而把实际设备的分配交给调度器，从而提升可靠性、并改善昂贵硬件的利用率。
 
 晋级 GA 之后，DRA 是稳定的，并且会长期留在 Kubernetes 里。社区仍然可以期待在接下来若干个 Kubernetes 版本中持续有新的 DRA 特性加入，但这些特性不会对 DRA 做破坏性改动。因此 DRA 的使用者和驱动开发者可以放心开始采用。
 
@@ -36,11 +36,11 @@ Kubernetes 的 [Dynamic Resource Allocation（DRA）](/docs/concepts/resource-ma
 
 下图是从工作负载声明到设备真正挂进容器的三步：
 
-{{< figure src="/images/posts/kubernetes/662-kubernetes-v1-34-dra-updates/01-alloc-flow.svg" caption="DRA 的分配链路：Pod 通过 ResourceClaim 声明设备属性，调度器匹配 DeviceClass 与 ResourceSlice 选设备，最终由 kubelet 与 DRA 驱动完成设备准备。" >}}
+![DRA 的分配链路：Pod 通过 ResourceClaim 声明设备属性，调度器匹配 DeviceClass 与 ResourceSlice 选设备，最终由 kubelet 与 DRA 驱动完成设备准备。](/images/posts/kubernetes/662-kubernetes-v1-34-dra-updates/01-alloc-flow.svg)
 
 GA 前后最直接的变化是默认行为：
 
-{{< figure src="/images/posts/kubernetes/662-kubernetes-v1-34-dra-updates/02-ga-default.svg" caption="GA 之前 DRA 与 beta 特性都需要显式 opt in；v1.34 起默认 API 版本为 v1，DRA 与已 beta 的特性一并默认启用。" >}}
+![GA 之前 DRA 与 beta 特性都需要显式 opt in；v1.34 起默认 API 版本为 v1，DRA 与已 beta 的特性一并默认启用。](/images/posts/kubernetes/662-kubernetes-v1-34-dra-updates/02-ga-default.svg)
 
 > 💡 **译注**：为什么 GA 会导致"beta 特性也默认开启"？因为 Kubernetes 的特性开关粒度是"特性门控"，而 DRA 的特性门控与 API 版本绑定。当默认 API 版本从 `v1beta1`/`v1beta2` 切到稳定的 `v1` 时，挂在 `v1` 上的 beta 特性就跟着一起默认可见了。这也是为什么升级到 1.34 时要先确认驱动版本——集群侧的能力已经开了，驱动跟不上就会出错。
 
@@ -48,9 +48,9 @@ GA 前后最直接的变化是默认行为：
 
 若干强大的特性晋级到了 beta，为 DRA 的资源管理带来了更多控制力、灵活性和可观测性。
 
-[Admin access 标签](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#admin-access) 已更新。在 v1.34 中，你可以把设备的使用限制在获得授权的用户（或软件）范围内。这样做是为了避免提权：当请求 admin access 时，DRA 驱动可能会授予额外权限；同时也是为了避免访问正被普通应用使用（很可能在另一个命名空间里）的设备。限制的生效方式是：只有对带有 `resource.k8s.io/admin-access: "true"` 标签的命名空间拥有访问权的用户，才有权创建 `adminAccess` 字段为 true 的 ResourceClaim 或 ResourceClaimTemplate 对象。这确保非管理员用户无法滥用该特性。
+[Admin access 标签](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#admin-access) 已更新。在 v1.34 中，你可以把设备的使用限制在获得授权的用户（或软件）范围内。这样做是为了避免提权：当请求 admin access 时，DRA 驱动可能会授予额外权限；同时也是为了避免访问正被普通应用使用（很可能在另一个命名空间里）的设备。限制的生效方式是：只有对带有 `resource.k8s.io/admin-access: "true"` 标签的命名空间拥有访问权的用户，才有权创建 `adminAccess` 字段为 true 的 ResourceClaim 或 ResourceClaimTemplate 对象。这确保非管理员用户无法滥用该特性。
 
-[Prioritized list](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 让用户为工作负载指定一份可接受设备的列表，而不只是单一类型的设备。于是，工作负载可能在单块高性能 GPU 上跑得最好，但用两块中端 GPU 也能跑。调度器会按列表顺序尝试满足这些备选项，因此工作负载会拿到节点上当前可用的最优设备组合。
+[Prioritized list](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 让用户为工作负载指定一份可接受设备的列表，而不只是单一类型的设备。于是，工作负载可能在单块高性能 GPU 上跑得最好，但用两块中端 GPU 也能跑。调度器会按列表顺序尝试满足这些备选项，因此工作负载会拿到节点上当前可用的最优设备组合。
 
 kubelet 的 API 已更新，可以上报通过 DRA 分配的 Pod 资源。这让节点监控代理能够知道某个节点上 Pod 已分配的 DRA 资源，也使得在 PodResources API 中使用 DRA 信息来开发新特性和集成成为可能。
 
@@ -58,17 +58,17 @@ kubelet 的 API 已更新，可以上报通过 DRA 分配的 Pod 资源。这让
 
 Kubernetes 1.34 还引入了若干新的 alpha 特性，让我们得以一窥 DRA 资源管理的未来。
 
-DRA 中的 [Extended resource mapping](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource) 支持让集群管理员把 DRA 管理的资源公布为*扩展资源*，从而让开发者用熟悉而更简单的请求语法来消费它们，同时仍然享受动态分配的好处。这使得既有工作负载无需修改就能开始使用 DRA，简化了应用开发者和集群管理员转向 DRA 的过程。
+DRA 中的 [Extended resource mapping](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource) 支持让集群管理员把 DRA 管理的资源公布为*扩展资源*，从而让开发者用熟悉而更简单的请求语法来消费它们，同时仍然享受动态分配的好处。这使得既有工作负载无需修改就能开始使用 DRA，简化了应用开发者和集群管理员转向 DRA 的过程。
 
-[Consumable capacity](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity) 引入了灵活的共享模型：来自不相关 Pod 的多个独立 resource claim，可以各自分配到同一块底层物理设备的一部分容量。这项新能力由可选的、管理员定义的共享策略管理，这些策略规定了设备总容量如何划分，并由平台针对每次请求执行。这在预定义分区不可行的场景下实现了设备共享。
+[Consumable capacity](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity) 引入了灵活的共享模型：来自不相关 Pod 的多个独立 resource claim，可以各自分配到同一块底层物理设备的一部分容量。这项新能力由可选的、管理员定义的共享策略管理，这些策略规定了设备总容量如何划分，并由平台针对每次请求执行。这在预定义分区不可行的场景下实现了设备共享。
 
-更多信息见 [Kubernetes v1.34: DRA Consumable Capacity](/blog/2025/09/18/kubernetes-v1-34-dra-consumable-capacity/)。
+更多信息见 [Kubernetes v1.34: DRA Consumable Capacity](https://kubernetes.io/blog/2025/09/18/kubernetes-v1-34-dra-consumable-capacity/)。
 
-[Binding conditions](/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions) 通过允许 Kubernetes 调度器推迟把 Pod 绑定到节点，直到其所需的外部资源（例如可挂载设备或 FPGA）被确认完全就绪，从而提升某几类设备的调度可靠性。这避免了过早的 Pod 分配可能导致的失败，并通过在把 Pod 提交到节点之前显式建模资源就绪状态，保证了更稳健、更可预测的调度。
+[Binding conditions](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions) 通过允许 Kubernetes 调度器推迟把 Pod 绑定到节点，直到其所需的外部资源（例如可挂载设备或 FPGA）被确认完全就绪，从而提升某几类设备的调度可靠性。这避免了过早的 Pod 分配可能导致的失败，并通过在把 Pod 提交到节点之前显式建模资源就绪状态，保证了更稳健、更可预测的调度。
 
 DRA 的*资源健康状态*通过 Pod Status 暴露分配给 Pod 的设备的健康状态，从而改善可观测性。无论设备是通过 DRA 还是 Device Plugin 分配的，这个功能都有效。它让理解设备不健康的原因并做出恰当响应变得更容易。
 
-更多信息见 [Kubernetes v1.34: Pods Report DRA Resource Health](/blog/2025/09/17/kubernetes-v1-34-pods-report-dra-resource-health/)。
+更多信息见 [Kubernetes v1.34: Pods Report DRA Resource Health](https://kubernetes.io/blog/2025/09/17/kubernetes-v1-34-pods-report-dra-resource-health/)。
 
 ## 下一步是什么？
 

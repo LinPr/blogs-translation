@@ -51,8 +51,7 @@
 
 下图是这个闭环的结构：
 
-{{< figure src="/images/posts/cncf/1273-innovating-with-a-rock-solid-foundation-while-saving-40-on-networking-costs-imagine-learnings-journey-with-linkerd/01-gitops-canary-loop.svg"
-    caption="Git 仓库是唯一事实来源，Argo CD 同步出 Linkerd 与业务负载；Argo Rollouts 通过 Gateway API 控制流量比例，再把 Linkerd 的 HTTP 指标作为是否继续放量的判据。" >}}
+![Git 仓库是唯一事实来源，Argo CD 同步出 Linkerd 与业务负载；Argo Rollouts 通过 Gateway API 控制流量比例，再把 Linkerd 的 HTTP 指标作为是否继续放量的判据。](/images/posts/cncf/1273-innovating-with-a-rock-solid-foundation-while-saving-40-on-networking-costs-imagine-learnings-journey-with-linkerd/01-gitops-canary-loop.svg)
 
 接下来，我们开始在环境中利用 [Gateway API](https://gateway-api.sigs.k8s.io/)，配合 Argo Rollouts 的 Gateway API 插件。现在我们用 Argo Rollouts 做金丝雀发布，把新版本以可控的方式推给客户。Linkerd 按 Argo Rollouts 的指令无缝调整流向新版本的流量比例，Argo Rollouts 则用 Linkerd 的 HTTP 指标判断这次发布是否在顺利进行。这样就能把发布缺陷可能给客户带来的影响压到最小。
 

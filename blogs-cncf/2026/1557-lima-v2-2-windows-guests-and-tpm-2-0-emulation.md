@@ -84,8 +84,7 @@ limactl shell windows-2025
 
 下图是 Windows 客户机首次启动时各部分的协作关系：
 
-{{< figure src="/images/posts/cncf/1557-lima-v2-2-windows-guests-and-tpm-2-0-emulation/01-windows-boot.svg"
-    caption="limactl 生成 autounattend.xml 与驱动 ISO 交给 QEMU；QEMU 通过 Unix socket 连接 swtpm 提供 vTPM，Windows 装完后靠首次登录脚本打通 SSH。" >}}
+![limactl 生成 autounattend.xml 与驱动 ISO 交给 QEMU；QEMU 通过 Unix socket 连接 swtpm 提供 vTPM，Windows 装完后靠首次登录脚本打通 SSH。](/images/posts/cncf/1557-lima-v2-2-windows-guests-and-tpm-2-0-emulation/01-windows-boot.svg)
 
 > 💡 **译注**：为什么 Windows 11 非要有 TPM？因为 BitLocker、Secure Boot 的度量链以及 Windows Hello 的凭据保护，都依赖 TPM 里那对不可导出的密钥（EK/SRK）。虚拟机没有物理芯片，就必须由 `swtpm` 在用户态实现同一套 TPM 2.0 命令集，QEMU 再把它以 virtio 或 ISA 设备的形式暴露给客户机——所以「TPM 模拟」不是可选增强，而是 Windows 11 客户机能否通过安装程序硬件检查的硬门槛。这也解释了为什么 Lima 把 TPM 与 Windows 客户机放在同一个版本里发布。
 

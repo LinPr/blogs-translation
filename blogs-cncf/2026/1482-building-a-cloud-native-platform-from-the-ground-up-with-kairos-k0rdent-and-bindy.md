@@ -88,8 +88,7 @@ k0smotron 进一步延伸了这一点：它允许 Kubernetes 控制平面作为�
 
 下图是这个 hub-and-spoke 拓扑：
 
-{{< figure src="/images/posts/cncf/1482-building-a-cloud-native-platform-from-the-ground-up-with-kairos-k0rdent-and-bindy/02-hub-spoke.svg"
-    caption="Hub-and-spoke 模型：管理集群承载 k0rdent/k0smotron 与 CAPI 控制器，每个 spoke 的期望状态都是一个 CRD，由 FluxCD 从 Git 对账。" >}}
+![Hub-and-spoke 模型：管理集群承载 k0rdent/k0smotron 与 CAPI 控制器，每个 spoke 的期望状态都是一个 CRD，由 FluxCD 从 Git 对账。](/images/posts/cncf/1482-building-a-cloud-native-platform-from-the-ground-up-with-kairos-k0rdent-and-bindy/02-hub-spoke.svg)
 
 除了第一天的交付，这个做法还改变了我们处理第二天运维的方式：
 
@@ -132,8 +131,7 @@ Kairos 确保每台节点从一个已知、可审计的镜像启动。k0rdent �
 
 下图展示从 Git 到三类资源的完整收敛链路：
 
-{{< figure src="/images/posts/cncf/1482-building-a-cloud-native-platform-from-the-ground-up-with-kairos-k0rdent-and-bindy/01-gitops-stack.svg"
-    caption="四层收敛：Git 是唯一事实来源，FluxCD 是唯一对账平面，三类 operator 各管一层，最底层是不可变镜像 + k0s 构成的节点基座。" >}}
+![四层收敛：Git 是唯一事实来源，FluxCD 是唯一对账平面，三类 operator 各管一层，最底层是不可变镜像 + k0s 构成的节点基座。](/images/posts/cncf/1482-building-a-cloud-native-platform-from-the-ground-up-with-kairos-k0rdent-and-bindy/01-gitops-stack.svg)
 
 > 💡 **译注**：为什么「不可变节点」和「声明式集群」必须成对出现？如果节点是可变的（还能 ssh 上去改配置），那集群 CRD 描述的「期望状态」就只是起点，真实状态会随着每次手工修补而漂移，对账循环要么永远无法收敛，要么把运维刚做的修复覆盖掉。反过来，如果节点不可变但集群靠脚本创建，那么每次重建集群都在重复一次无法审计的手工过程。作者把 Kairos 与 k0rdent 放在一起，本质上是让「节点的期望状态」和「集群的期望状态」都降级为 Git 里的文本，于是漂移不再是「需要监控的异常」，而变成「需要重新对账的差异」。
 

@@ -23,7 +23,7 @@
 
 监控这个 app 的错误、崩溃率等状态，难度堪比打游戏 BOSS。首先，这个 app 跑在用户自己的机器上；据 EA 软件工程师 Kenny Chen 说，它会发出 500 种不同的事件。把这些事件组合起来，可能产生超过 4,000 个指标。即便现实只是其中一小部分，一个开发者仍可能同时观察 200 多个核心指标——这就是 Chen 所说的"巨大而令人不堪重负"的 dashboard。
 
-在 [GrafanaCON 2025 演讲](/events/grafanacon/2025/electronic-arts-how-to-monitor-error-metrics/?pg=blog&plcmt=body-txt)中，Chen 揭示了他如何用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 构建他所谓的"函数化 dashboard"系统，让开发者能有效监控 app 状态。过去完整过一遍要花好几小时——"或者也许永远不会，"他打趣道——现在只需其中一小部分时间。"我们的开发者在经过适当培训后，大约 10 分钟就能审完 200 个指标，"他说，"这让始终留意所有重要的东西成为可能。"
+在 [GrafanaCON 2025 演讲](https://grafana.com/events/grafanacon/2025/electronic-arts-how-to-monitor-error-metrics/?pg=blog&plcmt=body-txt)中，Chen 揭示了他如何用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 构建他所谓的"函数化 dashboard"系统，让开发者能有效监控 app 状态。过去完整过一遍要花好几小时——"或者也许永远不会，"他打趣道——现在只需其中一小部分时间。"我们的开发者在经过适当培训后，大约 10 分钟就能审完 200 个指标，"他说，"这让始终留意所有重要的东西成为可能。"
 
 在演讲中，Chen 讨论了找到最有效可视化方式的重要性、有效监控背后的数学，以及大规模根因分析。
 
@@ -105,7 +105,7 @@ app 的 dashboard 做了这样的设置：如果某人看到错误率尖峰，�
 
 他还指出这类 dashboard 多么容易维护。EA 的告警 dashboard 有 200 多个告警，由模板生成。"一旦你定义了一个查询，其它一切由脚本自动生成，"他说。"扩展起来非常容易，而且我们有流水线从历史计算三西格玛阈值并每周重建所有内容，所以它始终是最新的。"
 
-想了解更多，请查看 Chen 的演讲《[用可扩展、颜色编码的 Grafana dashboard 监控 EA App 的 200+ 核心错误指标](/events/grafanacon/2025/electronic-arts-how-to-monitor-error-metrics/?pg=blog&plcmt=body-txt)》。
+想了解更多，请查看 Chen 的演讲《[用可扩展、颜色编码的 Grafana dashboard 监控 EA App 的 200+ 核心错误指标](https://grafana.com/events/grafanacon/2025/electronic-arts-how-to-monitor-error-metrics/?pg=blog&plcmt=body-txt)》。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、Trace、dashboard 等能力最简单的方式。我们提供慷慨的永久免费额度以及适合各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 

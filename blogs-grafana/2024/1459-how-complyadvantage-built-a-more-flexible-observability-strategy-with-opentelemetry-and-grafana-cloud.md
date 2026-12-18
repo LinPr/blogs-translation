@@ -21,11 +21,11 @@
 
 ---
 
-在 [ObservabilityCON 2023 的一次演讲](/about/events/observabilitycon/2023/how-complyadvantage-overhauled-observability-with-grafana-opentelemetry/?pg=how-complyadvantage-built-a-more-flexible-observability-strategy-with-opentelemetry-and-grafana-cloud&plcmt=in-text)中，ComplyAdvantage 的首席 SRE Adam Wilson 讲述了 Grafana 如何成为他团队可观测性方法中的重要一环。随着时间推移，公司从自建的 [Grafana OSS](/oss/grafana?pg=blog&plcmt=body-txt) 迁移到了 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) —— 中间还在另一家专有的云端厂商那里停留过一段时间，那段经历让团队成员对 Grafana 有了更深的欣赏。他解释说，[OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 让他们更容易完成这两次切换，从而能够探索各种选项、找到最适合的方案，从指标、日志、链路、[Kubernetes 监控](/solutions/kubernetes/?pg=blog&plcmt=body-txt)等能力里获得最大价值。
+在 [ObservabilityCON 2023 的一次演讲](https://grafana.com/about/events/observabilitycon/2023/how-complyadvantage-overhauled-observability-with-grafana-opentelemetry/?pg=how-complyadvantage-built-a-more-flexible-observability-strategy-with-opentelemetry-and-grafana-cloud&plcmt=in-text)中，ComplyAdvantage 的首席 SRE Adam Wilson 讲述了 Grafana 如何成为他团队可观测性方法中的重要一环。随着时间推移，公司从自建的 [Grafana OSS](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 迁移到了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) —— 中间还在另一家专有的云端厂商那里停留过一段时间，那段经历让团队成员对 Grafana 有了更深的欣赏。他解释说，[OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 让他们更容易完成这两次切换，从而能够探索各种选项、找到最适合的方案，从指标、日志、链路、[Kubernetes 监控](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)等能力里获得最大价值。
 
 ## 可观测性背景
 
-ComplyAdvantage 每天处理 60 亿个 span，还不包括流经 [Istio](https://istio.io/) 的那些 —— 那是一个开源服务网格，用于在任何地方运行分布式、基于微服务的应用。公司约有 41 个 Kubernetes 集群、近 2,000 个节点，约 20% 的指标序列在 OpenTelemetry 里，其余在 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 里。
+ComplyAdvantage 每天处理 60 亿个 span，还不包括流经 [Istio](https://istio.io/) 的那些 —— 那是一个开源服务网格，用于在任何地方运行分布式、基于微服务的应用。公司约有 41 个 Kubernetes 集群、近 2,000 个节点，约 20% 的指标序列在 OpenTelemetry 里，其余在 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 里。
 
 公司一开始用的是 Grafana OSS。Wilson 刚加入时没有 federation，因此可观测性栈里的所有东西都分别部署进了每一个集群。结果就是，想弄清两个不同集群之间发生了什么，是个复杂的过程。
 
@@ -69,7 +69,7 @@ Wilson 解释说，ComplyAdvantage 迁移到 Grafana Cloud 的周期也比第一
 
 「第一层 OpenTelemetry gateway 随后用一个负载均衡 exporter，把同一条 trace 的所有 span 发到第二层 OpenTelemetry gateway，我们在那里做采样决策，」Wilson 解释道。这两层都以 Kubernetes deployment 形式运行，所以他说目前他们基本上是用请求头把状态硬塞进可观测性基础设施里。
 
-「我们把原先用的专有 agent 换成了 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt)，」他解释道。「它替我们处理日志，而且实际上我们还在集群里加回了以 agent mode 运行的 Prometheus，专门处理 Prometheus endpoint 的指标。」
+「我们把原先用的专有 agent 换成了 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，」他解释道。「它替我们处理日志，而且实际上我们还在集群里加回了以 agent mode 运行的 Prometheus，专门处理 Prometheus endpoint 的指标。」
 
 他们部分节点上跑着 RabbitMQ，可以抓取 RabbitMQ 指标，并和其他所有东西一起发到 Grafana Cloud。
 
@@ -137,11 +137,11 @@ Wilson 解释说，ComplyAdvantage 迁移到 Grafana Cloud 的周期也比第一
 
 ## 展望
 
-迁移到 Grafana Cloud 之后，ComplyAdvantage 成为 [Grafana SLO](/products/cloud/slo/?pg=blog&plcmt=body-txt) 的早期采用者 —— 那是 Grafana Cloud 里的一个方案，让创建、管理与扩展服务等级目标、SLO 仪表盘和错误预算告警变得容易。「作为我们与 Grafana Labs 关系的一部分，能对他们正在开发的新项目与新产品提供反馈，这相当酷，」他说。
+迁移到 Grafana Cloud 之后，ComplyAdvantage 成为 [Grafana SLO](https://grafana.com/products/cloud/slo/?pg=blog&plcmt=body-txt) 的早期采用者 —— 那是 Grafana Cloud 里的一个方案，让创建、管理与扩展服务等级目标、SLO 仪表盘和错误预算告警变得容易。「作为我们与 Grafana Labs 关系的一部分，能对他们正在开发的新项目与新产品提供反馈，这相当酷，」他说。
 
 Wilson 说，公司也很高兴能与一家文化与自己组织相符的可观测性厂商合作。「看到我们现在处在一个真的很开心的位置，能以更接近伙伴关系的方式一起工作，这也很棒。」
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

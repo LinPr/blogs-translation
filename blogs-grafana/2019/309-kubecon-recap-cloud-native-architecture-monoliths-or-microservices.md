@@ -53,7 +53,7 @@
 
 但在现实中，这完全可以多到失控。
 
-Veeramachaneni 刚加入 Grafana Labs 时，在做托管版 [Prometheus](/oss/prometheus/?pg=kubecon-recap-cloud-native-architecture-monoliths-or-microservices&plcmt=in-text) 的 CNCF 项目 Cortex，它用了大约七到八个微服务——一个可控得多的数量。
+Veeramachaneni 刚加入 Grafana Labs 时，在做托管版 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-recap-cloud-native-architecture-monoliths-or-microservices&plcmt=in-text) 的 CNCF 项目 Cortex，它用了大约七到八个微服务——一个可控得多的数量。
 
 一开始它只是 run-make-test 的场景，后来长成了用 Minikube 跑 Kubernetes、每个应用带一个 Up 查询的样子。很快查询开始变慢、信息量爆炸，让人越来越想回到"所有日志都在一处"的单体。
 
@@ -61,7 +61,7 @@ Veeramachaneni 刚加入 Grafana Labs 时，在做托管版 [Prometheus](/oss/pr
 
 "我当时就想，对，这就说得通了，"他说，"然后我注意到 Monomicrolith（或者 Micromonolith）开始出现。我认为这类应用就是未来。"
 
-{{< figure src="/images/posts/grafana/309-kubecon-recap-cloud-native-architecture-monoliths-or-microservices/01-evolution.svg" caption="讲者给出的三段式路径：单体因组织膨胀而崩，微服务因数量爆炸而难以排障，monomicrolith 把模块切分留在代码里、把部署形态交给启动参数。" >}}
+![讲者给出的三段式路径：单体因组织膨胀而崩，微服务因数量爆炸而难以排障，monomicrolith 把模块切分留在代码里、把部署形态交给启动参数。](/images/posts/grafana/309-kubecon-recap-cloud-native-architecture-monoliths-or-microservices/01-evolution.svg)
 
 ## 什么是 Monomicrolith？
 
@@ -97,7 +97,7 @@ Veeramachaneni 刚加入 Grafana Labs 时，在做托管版 [Prometheus](/oss/pr
 
 Loki 和 Cortex 都用 `target=` 参数来配置这个二进制的运行时行为。
 
-{{< figure src="/images/posts/grafana/309-kubecon-recap-cloud-native-architecture-monoliths-or-microservices/02-target-modules.svg" caption="同一份二进制靠 `target=` 选模块：默认 `All` 拉起全部模块，也可以只加载 querier 或 ingester，让它在集群里只承担一个角色。" >}}
+![同一份二进制靠 `target=` 选模块：默认 `All` 拉起全部模块，也可以只加载 querier 或 ingester，让它在集群里只承担一个角色。](/images/posts/grafana/309-kubecon-recap-cloud-native-architecture-monoliths-or-microservices/02-target-modules.svg)
 
 想看在 Loki 内部具体怎么工作，可以读 `loki` 包里的 [loki.go](https://github.com/grafana/loki/blob/v1.0.0/pkg/loki/loki.go) 和 [modules.go](https://github.com/grafana/loki/blob/v1.0.0/pkg/loki/modules.go)。`target` 的值决定加载哪些模块，默认的 `All` 会加载并启动所有模块。
 

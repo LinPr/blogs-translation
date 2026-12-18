@@ -60,7 +60,7 @@ Prometheus 在主机上跑起来之后，我们写了一个小 Ruby 脚本，通
 
 下图示意这套「聚合抓取点」的结构——大量容器并不是各自成为一个 target：
 
-{{< figure src="/images/posts/cncf/010-prometheus-user-profile-compose-explains-monitoring-journey-graphite-influxdb-prometheus/01-flow.svg" caption="Compose 的采集链路：每台主机上的 Telegraf 汇总本机所有容器与主机自身的指标，暴露成单个 target；Prometheus 通过 file_sd_config 读 Chef 派生的 target 清单，两个相同节点各抓一遍同一批 target，再由 keepalived + DNS 决定 Grafana 指向哪一台。" >}}
+![Compose 的采集链路：每台主机上的 Telegraf 汇总本机所有容器与主机自身的指标，暴露成单个 target；Prometheus 通过 file_sd_config 读 Chef 派生的 target 清单，两个相同节点各抓一遍同一批 target，再由 keepalived + DNS 决定 Grafana 指向哪一台。](/images/posts/cncf/010-prometheus-user-profile-compose-explains-monitoring-journey-graphite-influxdb-prometheus/01-flow.svg)
 
 我们在测试单台 Prometheus 能扩到多远，其实是在等它撑不住。它没有！事实上，它处理我们较新基础设施中约 450 台主机、每 15 秒抓取一次的主机级指标，资源占用极小。
 

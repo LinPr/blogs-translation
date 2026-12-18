@@ -67,7 +67,7 @@ ChaosEngine CR 针对给定应用创建，并打上 appLabel 标签。这个 CR 
 
 下图示意一次混沌实验从声明到结果的流转：
 
-{{< figure src="/images/posts/cncf/051-cloud-native-chaos-engineering-enhancing-kubernetes-application-resiliency/01-flow.svg" caption="ChaosEngine 把应用与 ChaosExperiment 绑在一起，Operator 监听这些 CR 并调用具体 Executor 注入故障，最后把判定写回 ChaosResult。开发者只需要声明「想测什么」，不必关心故障怎么注入。" >}}
+![ChaosEngine 把应用与 ChaosExperiment 绑在一起，Operator 监听这些 CR 并调用具体 Executor 注入故障，最后把判定写回 ChaosResult。开发者只需要声明「想测什么」，不必关心故障怎么注入。](/images/posts/cncf/051-cloud-native-chaos-engineering-enhancing-kubernetes-application-resiliency/01-flow.svg)
 
 ## Chaos Operator
 

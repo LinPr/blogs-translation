@@ -67,8 +67,7 @@ HAMi 由若干组件构成：
 
 下图是这些组件在一次 pod 创建中的流转，切分额度与硬隔离由不同组件负责：
 
-{{< figure src="/images/posts/cncf/1537-hami-becomes-a-cncf-incubating-project/01-scheduling-path.svg"
-    caption="HAMi 的调度路径：webhook 先改写 pod 的 schedulerName 与资源请求，scheduler extender 负责选节点与选设备，device plugin 把额度登记给 kubelet，真正的显存/算力硬限制由容器内的 HAMi-Core 拦截 CUDA driver 实施。" >}}
+![HAMi 的调度路径：webhook 先改写 pod 的 schedulerName 与资源请求，scheduler extender 负责选节点与选设备，device plugin 把额度登记给 kubelet，真正的显存/算力硬限制由容器内的 HAMi-Core 拦截 CUDA driver 实施。](/images/posts/cncf/1537-hami-becomes-a-cncf-incubating-project/01-scheduling-path.svg)
 
 关键点在于「切分」与「硬隔离」是两件事：Device Plugin 负责把一块物理卡拆成可分配的额度并登记给 Kubernetes，而真正阻止容器超出自己那份显存与算力的，是容器内 HAMi-Core 对 CUDA driver 调用链的拦截。
 

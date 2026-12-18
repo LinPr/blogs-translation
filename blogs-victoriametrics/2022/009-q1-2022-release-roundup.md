@@ -142,9 +142,9 @@
 
 你可以在以下地址找到全部 release note：<https://github.com/VictoriaMetrics/VictoriaMetrics/releases>
 
-如果你需要支持，请访问我们的支持页面：[https://victoriametrics.com/support/](/support/)
+如果你需要支持，请访问我们的支持页面：[https://victoriametrics.com/support/](https://victoriametrics.com/support/)
 
-如果你有兴趣进一步了解我们的企业版产品，请访问：[https://victoriametrics.com/products/enterprise/](/products/enterprise/)
+如果你有兴趣进一步了解我们的企业版产品，请访问：[https://victoriametrics.com/products/enterprise/](https://victoriametrics.com/products/enterprise/)
 
 ---
 

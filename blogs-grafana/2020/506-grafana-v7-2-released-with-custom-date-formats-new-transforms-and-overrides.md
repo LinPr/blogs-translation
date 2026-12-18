@@ -23,9 +23,9 @@
 
 7.2 稳定版构建在 Grafana 7.0 的重大进展之上。
 
-[获取 7.2](/get/?utm_source=blog&utm_campaign=v72)
+[获取 7.2](https://grafana.com/get/?utm_source=blog&utm_campaign=v72)
 
-想上手 Grafana？[看这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面演示和环境搭建。
+想上手 Grafana？[看这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面演示和环境搭建。
 
 ## 亮点
 
@@ -52,7 +52,7 @@
 
 （原文配图：自定义 `full_date` 与图表坐标轴日期格式的效果对比。）
 
-日期格式通过调整 Grafana 配置文件里的[服务端全局设置](/docs/grafana/v7.2/administration/configuration?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#date_formats)来设定。我们希望将来能加上组织级和用户级设置。
+日期格式通过调整 Grafana 配置文件里的[服务端全局设置](https://grafana.com/docs/grafana/v7.2/administration/configuration?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#date_formats)来设定。我们希望将来能加上组织级和用户级设置。
 
 ```
 [date_formats]
@@ -67,7 +67,7 @@ interval_year = YYYY
 
 另外还有实验性支持：根据浏览器所在位置与语言，动态调整每个用户当前的日期格式。该功能默认关闭。
 
-[Configuration](/docs/grafana/v7.2/administration/configuration?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#date_formats) 主题已随这次改动更新。
+[Configuration](https://grafana.com/docs/grafana/v7.2/administration/configuration?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#date_formats) 主题已随这次改动更新。
 
 > 💡 **译注**：七档 `interval_*` 不是让你手动指定「用哪个」，而是 Grafana 根据当前时间范围跨度自动挑档位的**模板**——看 5 分钟窗口时用 `interval_second`，看一年时用 `interval_year`。所以只改 `full_date` 而不动 `interval_*`，会出现悬停提示是新格式、坐标轴还是旧格式的割裂感。也正是因为它是实例级配置（写在 `grafana.ini` / 环境变量里），多租户场景下没法让不同团队用不同格式——这是官方把 org-level、user-level 列进 roadmap 的直接原因。
 
@@ -85,14 +85,14 @@ interval_year = YYYY
 
 现在你可以添加使用正则匹配器的 override 规则，来选择要把规则应用到哪些字段。
 
-[Field options](/docs/grafana/v7.2/panels/field-options/?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text) 文档已随这些改动更新。
+[Field options](https://grafana.com/docs/grafana/v7.2/panels/field-options/?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text) 文档已随这些改动更新。
 
 ## 新的变换与增强
 
 Grafana 7.2 包含以下变换增强：
 
-- 新增 [Group By](/docs/grafana/v7.2/panels/transformations/types-options?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#group-by) 变换，支持按多个字段分组，并对其他字段添加任意数量的聚合。
-- [Labels to fields](/docs/grafana/v7.2/panels/transformations/types-options?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#labels-to-fields) 变换现在允许你挑选一个 label，用它作为值字段的名称。
+- 新增 [Group By](https://grafana.com/docs/grafana/v7.2/panels/transformations/types-options?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#group-by) 变换，支持按多个字段分组，并对其他字段添加任意数量的聚合。
+- [Labels to fields](https://grafana.com/docs/grafana/v7.2/panels/transformations/types-options?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#labels-to-fields) 变换现在允许你挑选一个 label，用它作为值字段的名称。
 - 你可以拖动变换来调整顺序。记住，变换是按 UI 里列出的顺序依次处理的，所以动手挪之前先想清楚。
 
 > 💡 **译注**：最后这条提醒的分量比它看起来重。Grafana 的变换是**管道式**的，每一步吃上一步的输出；一旦顺序错了，往往不是报错而是静默给出错误结果——比如把 `Labels to fields` 挪到 `Group By` 后面，分组时就找不到那个 label 了，聚合出来的数字看着合理但对不上。这也是为什么这次要加拖拽：以前调整顺序得删了重建，成本高到没人愿意试，反而更容易将一个错误顺序固化下来。
@@ -103,13 +103,13 @@ Grafana 7.2 包含以下变换增强：
 
 ## 在 Explore 中检查查询
 
-现在你在 dashboard 里能享受的 query inspector 全部细节，在 Explore 里也有了。点击查询历史旁边的按钮即可打开 query inspector 标签页。详见 [Explore 中的 Query inspector](/docs/grafana/v7.2/explore?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#query-inspector)。
+现在你在 dashboard 里能享受的 query inspector 全部细节，在 Explore 里也有了。点击查询历史旁边的按钮即可打开 query inspector 标签页。详见 [Explore 中的 Query inspector](https://grafana.com/docs/grafana/v7.2/explore?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#query-inspector)。
 
 ## Prometheus 的 `$__rate_interval`
 
-现在你可以在 Prometheus 里使用新变量 `$__rate_interval`，主要用于 rate 类函数。`$__rate_interval` 一般情况下比 `$__interval` 大一个 scrape interval，但永远不会小于 scrape interval 的四倍（默认是 15s）。详见 [Prometheus 数据源](/docs/grafana/v7.2/datasources/prometheus?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#using-__rate_interval-variable)。
+现在你可以在 Prometheus 里使用新变量 `$__rate_interval`，主要用于 rate 类函数。`$__rate_interval` 一般情况下比 `$__interval` 大一个 scrape interval，但永远不会小于 scrape interval 的四倍（默认是 15s）。详见 [Prometheus 数据源](https://grafana.com/docs/grafana/v7.2/datasources/prometheus?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#using-__rate_interval-variable)。
 
-{{< figure src="/images/posts/grafana/506-grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides/01-rate-interval.svg" caption="`$__interval` 只保证图上点够稀疏，窗口可能只覆盖一两个样本；`$__rate_interval` 给窗口加了一个 scrape 并按 4 倍 scrape 兜底，`rate()` 才有足够样本可算。" >}}
+![`$__interval` 只保证图上点够稀疏，窗口可能只覆盖一两个样本；`$__rate_interval` 给窗口加了一个 scrape 并按 4 倍 scrape 兜底，`rate()` 才有足够样本可算。](/images/posts/grafana/506-grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides/01-rate-interval.svg)
 
 ## 切换 Loki 解析字段的显示
 
@@ -119,7 +119,7 @@ Grafana 7.2 包含以下变换增强：
 
 告警通知渠道现在把敏感配置与密钥（例如 API token 和密码）加密存储在数据库中。
 
-请阅读[升级说明](/docs/grafana/v7.2/installation/upgrading?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#ensure-encryption-of-existing-alert-notification-channel-secrets)了解详情以及如何迁移。
+请阅读[升级说明](https://grafana.com/docs/grafana/v7.2/installation/upgrading?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#ensure-encryption-of-existing-alert-notification-channel-secrets)了解详情以及如何迁移。
 
 ## Grafana Enterprise 功能
 
@@ -127,9 +127,9 @@ Grafana 7.2 包含以下变换增强：
 
 ### 报告 grid 布局
 
-渲染报告时多了一个新的布局选项：grid 布局。选中后，报告会沿用 dashboard 里的面板布局，做到所见即所得。在文档里了解更多关于 [grid 布局](/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#layout-and-orientation)的信息。
+渲染报告时多了一个新的布局选项：grid 布局。选中后，报告会沿用 dashboard 里的面板布局，做到所见即所得。在文档里了解更多关于 [grid 布局](https://grafana.com/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#layout-and-orientation)的信息。
 
-grid 布局同样适用于[把 dashboard 导出为 PDF](/docs/grafana/v7.2/enterprise/export-pdf?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)功能。
+grid 布局同样适用于[把 dashboard 导出为 PDF](https://grafana.com/docs/grafana/v7.2/enterprise/export-pdf?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)功能。
 
 （原文配图：grid 布局下的报告页面。）
 
@@ -137,7 +137,7 @@ grid 布局同样适用于[把 dashboard 导出为 PDF](/docs/grafana/v7.2/enter
 
 现在你可以生成一份报告，它的时间范围与作为其来源的 dashboard 不同。这意味着你不再需要用变通手法——比如复制 dashboard，或者小心翼翼地让报告生成时间卡在月末——来产出覆盖你想要的时段的报告。
 
-更多信息请参阅 [Reports time range](/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#report-time-range)。
+更多信息请参阅 [Reports time range](https://grafana.com/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#report-time-range)。
 
 ### 组织级报告设置
 
@@ -145,7 +145,7 @@ grid 布局同样适用于[把 dashboard 导出为 PDF](/docs/grafana/v7.2/enter
 
 （原文配图：组织级报告设置页面。）
 
-更多信息请参阅 [Reports settings](/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#reports-settings)。
+更多信息请参阅 [Reports settings](https://grafana.com/docs/grafana/v7.2/enterprise/reporting?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text#reports-settings)。
 
 ## Grafana 生态其他部分的新东西
 
@@ -157,15 +157,15 @@ grid 布局同样适用于[把 dashboard 导出为 PDF](/docs/grafana/v7.2/enter
 
 ### 升级
 
-升级 Grafana 安装的更多信息请参阅[升级文档](/docs/grafana/v7.2/installation/upgrading/?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)。
+升级 Grafana 安装的更多信息请参阅[升级文档](https://grafana.com/docs/grafana/v7.2/installation/upgrading/?pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)。
 
 ## 感谢
 
 非常感谢所有通过提交 PR、bug 报告和反馈做出贡献的 Grafana 用户！
 
-[今天就下载 Grafana 7.2，或在云端试用](/get/?utm_source=blog&utm_campaign=v72&pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)。
+[今天就下载 Grafana 7.2，或在云端试用](https://grafana.com/get/?utm_source=blog&utm_campaign=v72&pg=grafana-v7-2-released-with-custom-date-formats-new-transforms-and-overrides&plcmt=in-text)。
 
-想上手 Grafana？[看这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面演示和环境搭建。
+想上手 Grafana？[看这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面演示和环境搭建。
 
 ---
 

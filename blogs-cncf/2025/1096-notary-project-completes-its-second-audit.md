@@ -27,8 +27,7 @@
 
 本次对 Notary Project 的审计，范围被明确限定在两个新增的密码学特性上。审计团队选择了 Quarkslab，因为他们在实用密码学方向有实际经验。审计报告记录了 Quarkslab 如何安装 Notary Project 的工具链 Notation、如何做前期探索、如何评审代码结构与质量，以及如何分析时间戳与证书吊销逻辑。审计团队还绘制了多张图，用具体例子说明 Notation 的整体功能、证书链验证的流转过程，以及 CRL 验证的全局流程。
 
-{{< figure src="/images/posts/cncf/1096-notary-project-completes-its-second-audit/01-verify-flow.svg"
-    caption="Notation 验签的主干链路：证书链验签之后才轮到 CRL 吊销检查与时间戳校验——后两步正是本次审计的两项新特性，两个 CVE 也都落在这里。" >}}
+![Notation 验签的主干链路：证书链验签之后才轮到 CRL 吊销检查与时间戳校验——后两步正是本次审计的两项新特性，两个 CVE 也都落在这里。](/images/posts/cncf/1096-notary-project-completes-its-second-audit/01-verify-flow.svg)
 
 **审计结果**：
 

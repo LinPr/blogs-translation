@@ -40,8 +40,7 @@
 
 这套数据库方案提供数据库引擎与存储，用来运行使用数据库的应用。对外提供的接口就是对应数据库产品自身的接口。下面按数据库类型列出各类变体方案。整体形状如下——四类引擎共用同一套平台能力，各自再按持久化 / 复制 / 分片拆变体：
 
-{{< figure src="/images/posts/cncf/1246-cloud-native-for-your-database-as-a-service/01-engine-matrix.svg"
-    caption="四类数据库引擎的变体矩阵：横向复用 Kubernetes 的扩缩容与持久卷，纵向由各引擎自己的复制 / 分片机制决定能力差异。" >}}
+![四类数据库引擎的变体矩阵：横向复用 Kubernetes 的扩缩容与持久卷，纵向由各引擎自己的复制 / 分片机制决定能力差异。](/images/posts/cncf/1246-cloud-native-for-your-database-as-a-service/01-engine-matrix.svg)
 
 **PostgreSQL 的数据库方案**
 
@@ -99,8 +98,7 @@ PostgreSQL 通过 [Log-Shipping Standby Servers](https://www.postgresql.org/docs
 
 **PostgreSQL 方案的架构**
 
-{{< figure src="/images/posts/cncf/1246-cloud-native-for-your-database-as-a-service/02-monitoring-path.svg"
-    caption="DBaaS 的监控链路：每个数据库实例旁挂一个 exporter sidecar，把指标暴露在 /metrics，由 Prometheus 拉取，Grafana 负责看板与告警。" >}}
+![DBaaS 的监控链路：每个数据库实例旁挂一个 exporter sidecar，把指标暴露在 /metrics，由 Prometheus 拉取，Grafana 负责看板与告警。](/images/posts/cncf/1246-cloud-native-for-your-database-as-a-service/02-monitoring-path.svg)
 
 **MongoDB 的数据库方案**
 

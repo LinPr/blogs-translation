@@ -21,15 +21,15 @@
 
 ---
 
-LogQL 是 [Loki](/oss/loki/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 的查询语言，它大量借鉴了 Prometheus 的 PromQL。但到了过滤日志、从草堆里找针这件事上，这门查询语言又非常 Loki 专属。本文给你全部技巧，用来写出能在几秒内过滤 TB 级数据的快速过滤查询。
+LogQL 是 [Loki](https://grafana.com/oss/loki/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 的查询语言，它大量借鉴了 Prometheus 的 PromQL。但到了过滤日志、从草堆里找针这件事上，这门查询语言又非常 Loki 专属。本文给你全部技巧，用来写出能在几秒内过滤 TB 级数据的快速过滤查询。
 
 在 Loki 里，你可以用三种类型的过滤器：
 
-{{< figure src="/images/posts/grafana/554-how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/01-filter-pipeline.svg" caption="LogQL 的三层过滤：label matchers 走索引、line filters 逐行匹配、label filters 要解析再比较，代价依次上升，顺序决定了整条查询的成本。" >}}
+![LogQL 的三层过滤：label matchers 走索引、line filters 逐行匹配、label filters 要解析再比较，代价依次上升，顺序决定了整条查询的成本。](/images/posts/grafana/554-how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/01-filter-pipeline.svg)
 
 ## Label matchers
 
-[Label matchers](https://prometheus.io/docs/prometheus/latest/querying/basics/#instant-vector-selectors) 是你的第一道防线，也是大幅削减待搜索日志量（比如从 100TB 降到 1TB）的最佳手段。当然，这意味着你的 agent 端要有[良好的 label 规范](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text)：基本上，label 应该定义你的工作负载（cluster、namespace、container 这几个就很好），让你能在多个维度上切分数据。例如：
+[Label matchers](https://prometheus.io/docs/prometheus/latest/querying/basics/#instant-vector-selectors) 是你的第一道防线，也是大幅削减待搜索日志量（比如从 100TB 降到 1TB）的最佳手段。当然，这意味着你的 agent 端要有[良好的 label 规范](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text)：基本上，label 应该定义你的工作负载（cluster、namespace、container 这几个就很好），让你能在多个维度上切分数据。例如：
 
 - 我的应用，跨所有集群
 - 我的应用，在 dev namespace 下，跨所有集群
@@ -90,9 +90,9 @@ level=info ts=2020-12-07T21:03:22.885781801Z caller=metrics.go:83 org_id=29 trac
 
 这三种过滤器（label matchers、line filters、label filters）就像一条流水线，逐步处理你的日志。你应该尽量在每一步就削减尽可能多的数据，因为后续每一步对每一行的处理都更可能更慢。
 
-希望你喜欢我这些在 Loki 里写快速过滤查询的技巧。记得去读我们网站上的完整 [LogQL 文档](/docs/loki/latest/logql/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text)，也告诉我你接下来想让我写哪些 how-to！
+希望你喜欢我这些在 Loki 里写快速过滤查询的技巧。记得去读我们网站上的完整 [LogQL 文档](https://grafana.com/docs/loki/latest/logql/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text)，也告诉我你接下来想让我写哪些 how-to！
 
-你可以[自己安装 Loki](/docs/loki/latest/installation/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 来试用，或者用 [Grafana Cloud](/products/cloud/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 几分钟内上手。我们刚刚发布了新的免费和付费 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+你可以[自己安装 Loki](https://grafana.com/docs/loki/latest/installation/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 来试用，或者用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds&plcmt=in-text) 几分钟内上手。我们刚刚发布了新的免费和付费 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

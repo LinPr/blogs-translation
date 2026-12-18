@@ -57,7 +57,7 @@ SELECT 'HouseQuake' @~ 'Quake\b';
 
 这些发现正是我们用 RE2 来支撑 ClickHouse 的[字符串搜索](https://clickhouse.com/docs/sql-reference/functions/string-search-functions "ClickHouse Docs: Functions for Searching in Strings")、[字符串替换](https://clickhouse.com/docs/sql-reference/functions/string-replace-functions "ClickHouse Docs: Functions for string replacement")、[字符串提取](https://clickhouse.com/docs/sql-reference/functions/string-functions#regexpExtract "ClickHouse Docs: regexpExtract")和[字符串切分](https://clickhouse.com/docs/sql-reference/functions/splitting-merging-functions "ClickHouse Docs: Functions for splitting strings")的原因。我们也想给 Postgres 用户带来同样的好处。
 
-{{< figure src="/images/posts/clickhouse/blog-0579-introducing-pg_re2-regex-in-postgres/01-compare.svg" caption="两种引擎的根本差别：Postgres POSIX 正则靠回溯求最长匹配，最坏情况随模式复杂度指数恶化；RE2 把模式编译成有限自动机后逐字符推进，执行时间对输入长度保持线性。" >}}
+![两种引擎的根本差别：Postgres POSIX 正则靠回溯求最长匹配，最坏情况随模式复杂度指数恶化；RE2 把模式编译成有限自动机后逐字符推进，执行时间对输入长度保持线性。](/images/posts/clickhouse/blog-0579-introducing-pg_re2-regex-in-postgres/01-compare.svg)
 
 ### 基准测试 {#benchmark}
 

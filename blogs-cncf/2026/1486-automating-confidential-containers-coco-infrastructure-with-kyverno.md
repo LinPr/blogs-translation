@@ -87,7 +87,7 @@ Kyverno 本身运行在 Kubernetes 控制平面之内，而 CoCo 信任模型把
 
 下图把这三层职责和准入/运行时的分界画在一起：
 
-{{< figure src="/images/posts/cncf/1486-automating-confidential-containers-coco-infrastructure-with-kyverno/01-admission-flow.svg" caption="职责与流程分界：平台团队装好 Kyverno 策略，应用开发团队只提交业务 manifest，准入阶段由 Kyverno 注入 runtimeClass 与 initdata；真正的安全判定发生在运行时——远程证明校验 initdata，通过后才下发 sealed secrets。" >}}
+![职责与流程分界：平台团队装好 Kyverno 策略，应用开发团队只提交业务 manifest，准入阶段由 Kyverno 注入 runtimeClass 与 initdata；真正的安全判定发生在运行时——远程证明校验 initdata，通过后才下发 sealed secrets。](/images/posts/cncf/1486-automating-confidential-containers-coco-infrastructure-with-kyverno/01-admission-flow.svg)
 
 通过用 Kyverno 自动化 CoCo 的基础设施层面，组织可以为开发者提供一条更简单、更健壮的路径来部署机密工作负载，同时不损害零信任安全模型。
 

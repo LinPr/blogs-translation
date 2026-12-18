@@ -105,7 +105,7 @@
 
 下图示意这条授权链在 RabbitMQ 场景中是怎么落地的（原文此处为示意图，此处按正文描述重绘）：
 
-{{< figure src="/images/posts/cncf/028-demystifying-rbac-in-kubernetes/01-flow.svg" caption="Role 只连「资源 + 动词」这一条边（此处是 Endpoints 的 get），RoleBinding 再把 ServiceAccount 接到 Role 上；Pod 内的进程用这个 ServiceAccount 的 token 访问 API 时，授权器只需沿着这条链走一遍，任何一环缺失都会得到 403。" >}}
+![Role 只连「资源 + 动词」这一条边（此处是 Endpoints 的 get），RoleBinding 再把 ServiceAccount 接到 Role 上；Pod 内的进程用这个 ServiceAccount 的 token 访问 API 时，授权器只需沿着这条链走一遍，任何一环缺失都会得到 403。](/images/posts/cncf/028-demystifying-rbac-in-kubernetes/01-flow.svg)
 
 上图展示了我们如何让跑在 RabbitMQ Pod 里的进程能够对 Endpoints 对象执行「get」操作。这是它能工作所需的最小操作集合。与此同时，我们也确保了部署的 chart 是安全的，不会在 Kubernetes 集群内执行意料之外的动作。
 

@@ -26,16 +26,15 @@
 
 as-code 工作流能帮你驯服这种规模化带来的复杂度。借助 Infrastructure as Code（IaC），你可以把可观测性工具的定义作为需要它的那些组件的一部分；可以把整套配置存进版本控制；甚至可以直接和其余基础设施一起部署，全程不需要手工操作。
 
-正因如此，我们很高兴地宣布 Terraform provider 对 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt) 的支持正式 GA。这个 provider 让你可以轻松地把整套 Grafana 告警栈当作代码来创建、管理和维护。
+正因如此，我们很高兴地宣布 Terraform provider 对 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt) 的支持正式 GA。这个 provider 让你可以轻松地把整套 Grafana 告警栈当作代码来创建、管理和维护。
 
 下面就跟着我们走一遍新功能，今天就开始用代码管理你的 Grafana Alerting 基础设施。
 
-> **注意：** 想获取 Grafana 告警 Terraform 流程的最新信息，请看[告警文档](/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/?pg=grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting&plcmt=in-text)。
+> **注意：** 想获取 Grafana 告警 Terraform 流程的最新信息，请看[告警文档](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/terraform-provisioning/?pg=grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting&plcmt=in-text)。
 
 下图是这套 as-code 体系的主干链路，也是本文的讲解顺序——从数据源到最终把通知发出去：
 
-{{< figure src="/images/posts/grafana/1013-grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting/01-alerting-pipeline.svg"
-    caption="从数据源到通知的四段链路：rule group 按 interval 周期执行 query → reduce → math 三阶段，命中的告警实例经 notification policy 分组与路由，最终由 contact point 投递；mute timing 挂在 policy 上，message template 被 contact point 引用。" >}}
+![从数据源到通知的四段链路：rule group 按 interval 周期执行 query → reduce → math 三阶段，命中的告警实例经 notification policy 分组与路由，最终由 contact point 投递；mute timing 挂在 policy 上，message template 被 contact point 引用。](/images/posts/grafana/1013-grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting/01-alerting-pipeline.svg)
 
 ## 把 Terraform 连到 Grafana
 
@@ -43,9 +42,9 @@ as-code 工作流能帮你驯服这种规模化带来的复杂度。借助 Infra
 
 ### 为 provisioning 创建一个 API key
 
-你可以[创建一个普通的 Grafana API key](/docs/grafana/latest/administration/api-keys/?pg=blog&plcmt=body-txt) 用来让 Terraform 通过认证访问 Grafana。大多现有基于 API key 的工具应该能直接兼容新的 Grafana Alerting 支持。
+你可以[创建一个普通的 Grafana API key](https://grafana.com/docs/grafana/latest/administration/api-keys/?pg=blog&plcmt=body-txt) 用来让 Terraform 通过认证访问 Grafana。大多现有基于 API key 的工具应该能直接兼容新的 Grafana Alerting 支持。
 
-我们也为告警 provisioning 提供了专用的 RBAC 角色。这让你可以方便地以 [service account](/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt) 身份认证，并只授予 provisioning 告警基础设施所需的最小权限。如果你更偏好 [basic auth](https://registry.terraform.io/providers/grafana/grafana/latest/docs#authentication)，那也可以。
+我们也为告警 provisioning 提供了专用的 RBAC 角色。这让你可以方便地以 [service account](https://grafana.com/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt) 身份认证，并只授予 provisioning 告警基础设施所需的最小权限。如果你更偏好 [basic auth](https://registry.terraform.io/providers/grafana/grafana/latest/docs#authentication)，那也可以。
 
 > 💡 **译注**：为什么这里值得单独提 RBAC 角色？Terraform 通常跑在 CI 里，它的凭据会以明文形式存在流水线变量中，一旦泄露就是"谁能改告警谁就能让所有人收不到告警"这种级别的风险。给 provisioning 单开一个最小权限的 service account，把"改告警"和"改用户/改数据源"的权限拆开，是唯一能把爆炸半径控制住的实用做法。换成 Admin 的 API key 能跑通，但等于把整个 Grafana 实例的钥匙放进了 CI。
 
@@ -75,7 +74,7 @@ provider "grafana" {
 
 ### Contact point 与模板
 
-[Contact point](/docs/grafana/latest/alerting/contact-points/?pg=blog&plcmt=body-txt) 是把告警栈与外部世界连接起来的东西。它告诉 Grafana 如何连接你的外部系统、把通知投递到哪里。我们提供了 15 种以上的集成可选。
+[Contact point](https://grafana.com/docs/grafana/latest/alerting/contact-points/?pg=blog&plcmt=body-txt) 是把告警栈与外部世界连接起来的东西。它告诉 Grafana 如何连接你的外部系统、把通知投递到哪里。我们提供了 15 种以上的集成可选。
 
 下面看一个创建 contact point、把告警通知发到 Slack 的例子。
 
@@ -120,7 +119,7 @@ EOT
 
 ### Notification policy 与路由
 
-[Notification policy](/docs/grafana/latest/alerting/notifications/?pg=blog&plcmt=body-txt) 告诉 Grafana 如何把告警实例路由到 contact point。
+[Notification policy](https://grafana.com/docs/grafana/latest/alerting/notifications/?pg=blog&plcmt=body-txt) 告诉 Grafana 如何把告警实例路由到 contact point。
 
 下面看一条 notification policy，它把所有告警都路由到我们刚创建的 contact point。我们还会按 `alertname` 对告警分组，这意味着名称相同的告警产生的通知会被合并进同一条 Slack 消息。
 
@@ -133,7 +132,7 @@ resource "grafana_notification_policy" "my_policy" {
 
 ### Mute timing
 
-[Mute timing](/docs/grafana/latest/alerting/notifications/mute-timings/?pg=blog&plcmt=body-txt) 提供了在指定时间段内静音告警通知的能力。
+[Mute timing](https://grafana.com/docs/grafana/latest/alerting/notifications/mute-timings/?pg=blog&plcmt=body-txt) 提供了在指定时间段内静音告警通知的能力。
 
 下面看一个在周末静音告警通知的例子。
 
@@ -169,9 +168,9 @@ resource "grafana_notification_policy" "my_policy" {
 
 ### 告警规则
 
-最后，[告警规则](/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt) 让你可以针对任意 Grafana 数据源告警。它可以是你已经配置好的数据源，你甚至可以[在 Terraform 里定义数据源](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/data_source)，就放在告警规则旁边。
+最后，[告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt) 让你可以针对任意 Grafana 数据源告警。它可以是你已经配置好的数据源，你甚至可以[在 Terraform 里定义数据源](https://registry.terraform.io/providers/grafana/grafana/latest/docs/resources/data_source)，就放在告警规则旁边。
 
-首先，创建一个用于查询的数据源，以及一个用来存放规则的文件夹。这里我们先用内置的 [TestData](/docs/grafana/latest/datasources/testdata/?pg=blog&plcmt=body-txt) 数据源。
+首先，创建一个用于查询的数据源，以及一个用来存放规则的文件夹。这里我们先用内置的 [TestData](https://grafana.com/docs/grafana/latest/datasources/testdata/?pg=blog&plcmt=body-txt) 数据源。
 
 ```
 resource "grafana_data_source" "testdata_datasource" {
@@ -184,7 +183,7 @@ resource "grafana_folder" "rule_folder" {
 }
 ```
 
-接着定义一条告警规则。想更多了解告警规则能做什么，可以看我们这篇[如何创建 Grafana 托管告警](/blog/2022/08/01/grafana-alerting-video-how-to-create-alerts-in-grafana-9/?pg=blog&plcmt=body-txt)的指南。
+接着定义一条告警规则。想更多了解告警规则能做什么，可以看我们这篇[如何创建 Grafana 托管告警](https://grafana.com/blog/2022/08/01/grafana-alerting-video-how-to-create-alerts-in-grafana-9/?pg=blog&plcmt=body-txt)的指南。
 
 规则总是被组织在 group 里，所以我们用 `grafana_rule_group` 资源把规则包起来。
 
@@ -261,13 +260,13 @@ EOT
 
 ## 进一步了解 Grafana Alerting
 
-自从在 Grafana 9.0 里推出[全新的 Grafana Alerting 体验](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)以来，我们加了很多新功能和改进。想了解更多，可以看我们的 [Grafana Alerting 深入讲解](/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)，或者读 [Grafana Alerting 文档](/docs/grafana/latest/alerting/?pg=grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting&plcmt=in-text)。
+自从在 Grafana 9.0 里推出[全新的 Grafana Alerting 体验](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)以来，我们加了很多新功能和改进。想了解更多，可以看我们的 [Grafana Alerting 深入讲解](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)，或者读 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/?pg=grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting&plcmt=in-text)。
 
-如果你在找 provisioning 告警栈的其他方式，可以看我们这篇关于[文件 provisioning](/blog/2022/08/25/new-in-grafana-alerting-file-provisioning/?pg=blog&plcmt=body-txt) 的文章。
+如果你在找 provisioning 告警栈的其他方式，可以看我们这篇关于[文件 provisioning](https://grafana.com/blog/2022/08/25/new-in-grafana-alerting-file-provisioning/?pg=blog&plcmt=body-txt) 的文章。
 
 最后，如果你想要的功能还没有，或者对新的 Terraform 支持、乃至 Grafana Alerting 整体有任何反馈，都请告诉我们！可以在 [provider GitHub 仓库](https://github.com/grafana/terraform-provider-grafana)或 [Grafana GitHub 仓库](https://github.com/grafana/grafana)里开 issue，也可以到 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting&plcmt=in-text) 的 [#alerting 频道](https://grafana.slack.com/archives/C043CEX9MBK)提问。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

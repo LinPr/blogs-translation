@@ -26,7 +26,7 @@
 
 我最近为集群里其他应用生成了一些 etcd 客户端证书，然后意识到自己根本没有办法观察这些证书的过期时间。
 
-和 [Prometheus](/oss/prometheus/?pg=pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus&plcmt=in-text) 世界里的多数事情一样，证书也有一个开箱即用的 [exporter](https://github.com/prometheus/blackbox_exporter)。可惜在这个场景里，那个 exporter 只支持我想暴露的证书中的一个子集。那些躺在磁盘上的客户端证书怎么办？或者在 Kubernetes Secret 里的？这些非常重要的信息，blackbox exporter 都够不着。
+和 [Prometheus](https://grafana.com/oss/prometheus/?pg=pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus&plcmt=in-text) 世界里的多数事情一样，证书也有一个开箱即用的 [exporter](https://github.com/prometheus/blackbox_exporter)。可惜在这个场景里，那个 exporter 只支持我想暴露的证书中的一个子集。那些躺在磁盘上的客户端证书怎么办？或者在 Kubernetes Secret 里的？这些非常重要的信息，blackbox exporter 都够不着。
 
 [cert-exporter](https://github.com/joe-elliott/cert-exporter) 来救场！我设计这个 exporter 就是为了暴露 blackbox exporter 处理不了的那些证书信息，具体包括：
 
@@ -38,7 +38,7 @@
 
 仓库里还有一个[漂亮的 Grafana dashboard](https://github.com/joe-elliott/cert-exporter/blob/master/docs/sample-dashboard.yaml)，清晰地列出 cert-exporter 正在监控的证书。它目前会把临近过期的证书高亮成橙色和红色，当然这都完全可以自定义。cert-exporter 还会发布一个错误计数器，展示在 dashboard 顶部。
 
-{{< figure src="/images/posts/grafana/362-pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus/01-cert-chain.svg" caption="证书过期的监控链路：cert-exporter 从磁盘 PEM、kubeconfig 和 Kubernetes Secret 三处读取证书，把 NotAfter 转成指标交给 Prometheus 抓取，再由 Grafana 着色展示。" >}}
+![证书过期的监控链路：cert-exporter 从磁盘 PEM、kubeconfig 和 Kubernetes Secret 三处读取证书，把 NotAfter 转成指标交给 Prometheus 抓取，再由 Grafana 着色展示。](/images/posts/grafana/362-pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus/01-cert-chain.svg)
 
 > 💡 **译注**：为什么 `blackbox_exporter` 天然覆盖不到这些证书？它的工作方式是主动发起一次探测（HTTP/TCP/ICMP），能看到的只是「对端在握手中出示的那张证书」。而客户端证书是你自己拿去出示给别人用的，它不会出现在任何可被外部探测的端点上；磁盘上的 PEM 和 Secret 里的字节，对一个只会建连的探针来说完全不可见。这也是为什么需要一个得读文件、读 K8s API 的 exporter——它的输入不是网络，而是文件与对象存储。
 

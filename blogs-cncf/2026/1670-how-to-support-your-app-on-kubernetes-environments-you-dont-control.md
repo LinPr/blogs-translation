@@ -76,8 +76,7 @@
 
 下图是这类早期分诊的典型路径：同一个「装不上/起不来」的现象，落在不同层，接手的人和需要的证据完全不同。
 
-{{< figure src="/images/posts/cncf/1670-how-to-support-your-app-on-kubernetes-environments-you-dont-control/01-triage.svg"
-    caption="支持侧早期分诊：同一个「Pod Pending / 镜像拉不下来」的现象，可能落在应用层、部署配置层或集群层；先定位层级，才能决定谁动手、需要哪些证据。" >}}
+![支持侧早期分诊：同一个「Pod Pending / 镜像拉不下来」的现象，可能落在应用层、部署配置层或集群层；先定位层级，才能决定谁动手、需要哪些证据。](/images/posts/cncf/1670-how-to-support-your-app-on-kubernetes-environments-you-dont-control/01-triage.svg)
 
 你的面向客户团队需要专属的 Kubernetes 专业能力，能够：
 

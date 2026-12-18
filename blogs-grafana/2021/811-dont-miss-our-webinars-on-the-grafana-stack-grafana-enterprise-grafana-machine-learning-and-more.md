@@ -23,37 +23,37 @@
 
 下周我们连排三场网络研讨会，都带深入的 demo 演示和实时 Q&A，主题聚焦如何在你所在的组织里有效地用起 Grafana Stack、Grafana Enterprise 和 Grafana Machine Learning。
 
-## [用 Grafana Stack 降低可观测性 TCO（总拥有成本）](/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)
+## [用 Grafana Stack 降低可观测性 TCO（总拥有成本）](https://grafana.com/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)
 
 **12 月 14 日，星期二 | 9:30 PST、12:30 EST、17:30 UTC**
 
-如今企业可以选择的开源与商业技术非常丰富，这本身就说明工程师们强烈希望搭建[更贴合自身的可观测性方案](/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)。这些技术确实能带来正向的业务结果——降低故障停机的影响、改善客户体验、提升运营水平。但可观测性的从业者往往缺少工具，无法有效地把对话从技术细节转到「这个项目给组织带来了多少金钱收益」上。
+如今企业可以选择的开源与商业技术非常丰富，这本身就说明工程师们强烈希望搭建[更贴合自身的可观测性方案](https://grafana.com/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)。这些技术确实能带来正向的业务结果——降低故障停机的影响、改善客户体验、提升运营水平。但可观测性的从业者往往缺少工具，无法有效地把对话从技术细节转到「这个项目给组织带来了多少金钱收益」上。
 
-Grafana Labs 首席解决方案工程师 Abdelkrim Hadjidj 会帮你做到这一点。在这场研讨会里，我们会讲清楚 [Grafana Stack](/products/enterprise/?pg=blog&plcmt=in-text) 和价值工程（value engineering，VE）工具如何帮助拆解一套可观测性栈的真实成本（以及真实节省）。你会学到如何搭建并定制一个总拥有成本（TCO）工具，产出可量化、可执行的指标供业务方决策——无论你是在为一个新的可观测性项目争取预算，还是在找数据支撑自己申请晋升。
+Grafana Labs 首席解决方案工程师 Abdelkrim Hadjidj 会帮你做到这一点。在这场研讨会里，我们会讲清楚 [Grafana Stack](https://grafana.com/products/enterprise/?pg=blog&plcmt=in-text) 和价值工程（value engineering，VE）工具如何帮助拆解一套可观测性栈的真实成本（以及真实节省）。你会学到如何搭建并定制一个总拥有成本（TCO）工具，产出可量化、可执行的指标供业务方决策——无论你是在为一个新的可观测性项目争取预算，还是在找数据支撑自己申请晋升。
 
-[立即报名](/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)。
+[立即报名](https://grafana.com/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)。
 
-## [Grafana Enterprise 与可观测性上手指南](/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea/?pg=blog&plcmt=in-text)（EMEA 场）
+## [Grafana Enterprise 与可观测性上手指南](https://grafana.com/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea/?pg=blog&plcmt=in-text)（EMEA 场）
 
 **12 月 15 日，星期三 | 10:00 CET、09:00 UTC**
 
-这场 30 分钟的直播 demo 带你从零走到可观测性，演示如何上手 [Grafana Enterprise Stack](/products/enterprise/?pg=blog&plcmt=in-text)。
+这场 30 分钟的直播 demo 带你从零走到可观测性，演示如何上手 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=blog&plcmt=in-text)。
 
-由 Grafana Labs 首席解决方案工程师 Nabeel Anthony Saad 主讲，这场研讨会安排在 EMEA 友好的时间，会完整走一遍如何为一个 Web 服务搭建监控：指标用 [Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text)、日志用 [Loki](/oss/loki/?pg=blog&plcmt=in-text)、链路追踪用 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text)，同时展示 Grafana Enterprise 的几个热门能力，比如数据源权限、PDF 报告等。你还会学到如何配置并使用企业版[插件](/grafana/plugins/?pg=blog&plcmt=in-text)，例如 [Splunk](/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text) 和 [New Relic](/blog/2020/07/22/introducing-the-new-and-improved-new-relic-plugin-for-grafana/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)，把散落在各处数据更好地接入、采集并可视化到 Grafana 里。
+由 Grafana Labs 首席解决方案工程师 Nabeel Anthony Saad 主讲，这场研讨会安排在 EMEA 友好的时间，会完整走一遍如何为一个 Web 服务搭建监控：指标用 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text)、日志用 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)、链路追踪用 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)，同时展示 Grafana Enterprise 的几个热门能力，比如数据源权限、PDF 报告等。你还会学到如何配置并使用企业版[插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=in-text)，例如 [Splunk](https://grafana.com/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text) 和 [New Relic](https://grafana.com/blog/2020/07/22/introducing-the-new-and-improved-new-relic-plugin-for-grafana/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)，把散落在各处数据更好地接入、采集并可视化到 Grafana 里。
 
-[立即报名。](/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea/?pg=blog&plcmt=in-text)
+[立即报名。](https://grafana.com/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea/?pg=blog&plcmt=in-text)
 
-## [Grafana Machine Learning 与自适应告警入门](/go/webinar/grafana-machine-learning-adaptive-alerting/?pg=blog&plcmt=in-text)
+## [Grafana Machine Learning 与自适应告警入门](https://grafana.com/go/webinar/grafana-machine-learning-adaptive-alerting/?pg=blog&plcmt=in-text)
 
 **12 月 15 日，星期三 | 9:30 PST、12:30 EST、17:30 UTC**
 
-你想在某个关键指标过高或过低时告警，但又不确定它到底该是多少？你为某些告警维护静态阈值而头疼？那就来深入了解一下 [Grafana Machine Learning](/docs/grafana-cloud/machine-learning/?pg=blog&plcmt=in-text)——它[近期](/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)刚在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 中发布，正是为了解决这类问题。
+你想在某个关键指标过高或过低时告警，但又不确定它到底该是多少？你为某些告警维护静态阈值而头疼？那就来深入了解一下 [Grafana Machine Learning](https://grafana.com/docs/grafana-cloud/machine-learning/?pg=blog&plcmt=in-text)——它[近期](https://grafana.com/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=dont-miss-our-webinars-on-the-grafana-stack-grafana-enterprise-grafana-machine-learning-and-more&plcmt=in-text)刚在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 中发布，正是为了解决这类问题。
 
 Grafana Labs 工程总监 Mat Ryer 与机器学习团队高级软件工程师 Chris Marchbanks 会带你过一遍基础：如何用 Grafana Machine Learning 生成指标预测并配置告警；如何查询预测结果并在 Grafana 里可视化；以及如何判断这类自适应告警在你的组织里什么时候最有效。
 
-[立即报名。](/go/webinar/grafana-machine-learning-adaptive-alerting/?pg=blog&plcmt=in-text)
+[立即报名。](https://grafana.com/go/webinar/grafana-machine-learning-adaptive-alerting/?pg=blog&plcmt=in-text)
 
-*想看成体系的 demo、深度讨论和实用的 Q&A，可以翻翻我们的[网络研讨会与点播会议视频](/videos/?pg=blog&plcmt=in-text)。*
+*想看成体系的 demo、深度讨论和实用的 Q&A，可以翻翻我们的[网络研讨会与点播会议视频](https://grafana.com/videos/?pg=blog&plcmt=in-text)。*
 
 > 💡 **译注**：这三场安排其实是「一笔钱、一条链路、一种告警」的互补组合，值得注意顺序：TCO 那场谈的是采购与说服，属于决策前；Enterprise 那场谈的是把 Prometheus/Loki/Tempo 拉通，属于落地；Machine Learning 那场谈的是静态阈值失效之后怎么办，属于运维成熟期的问题。之所以强调「自适应」，是因为静态阈值本质上要求人预先知道指标的合理区间——而业务指标（流量、转化、营收）本身有强烈的周期性，写死一个数字要么误报要么漏报。预测式告警把「阈值」换成「预测区间」，代价是你得先有一段足够长的历史数据喂养模型。
 

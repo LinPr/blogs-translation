@@ -15,7 +15,7 @@
 
 ## 导读
 
-指标（metrics）是可观测性的量化骨干——那些告诉我们系统性能如何的数字。这是我们 OpenTelemetry 命名系列的第三篇文章；我们已经探讨了[如何命名 span](/blog/2025/how-to-name-your-spans/) 和[如何用有意义的属性丰富它们](/blog/2025/how-to-name-your-span-attributes/)。现在让我们来谈谈命名那些重要的度量的艺术。（全文分 9 个小节展开。）
+指标（metrics）是可观测性的量化骨干——那些告诉我们系统性能如何的数字。这是我们 OpenTelemetry 命名系列的第三篇文章；我们已经探讨了[如何命名 span](https://opentelemetry.io/blog/2025/how-to-name-your-spans/) 和[如何用有意义的属性丰富它们](https://opentelemetry.io/blog/2025/how-to-name-your-span-attributes/)。现在让我们来谈谈命名那些重要的度量的艺术。（全文分 9 个小节展开。）
 
 ---
 
@@ -66,7 +66,7 @@ sum(transaction.count{service.name="payment"})  // 仅支付交易
 
 ## OpenTelemetry 的丰富上下文模型
 
-OpenTelemetry 指标受益于我们在 span 属性文章中讨论过的同一[丰富上下文模型](/docs/specs/otel/common/#attribute)。我们不必把一切塞进指标名，而是有多个可承载上下文的层级：
+OpenTelemetry 指标受益于我们在 span 属性文章中讨论过的同一[丰富上下文模型](https://opentelemetry.io/docs/specs/otel/common/#attribute)。我们不必把一切塞进指标名，而是有多个可承载上下文的层级：
 
 ### 传统方式（Prometheus 风格）：
 
@@ -120,9 +120,9 @@ OpenTelemetry 将单位作为元数据，与名称分离：
 这种方式有几个好处：
 
 1. **干净名称**：没有丑陋后缀污染你的指标名。
-2. **标准化单位**：遵循[统一度量单位代码（UCUM）](/docs/specs/semconv/general/metrics/#instrument-units)。
+2. **标准化单位**：遵循[统一度量单位代码（UCUM）](https://opentelemetry.io/docs/specs/semconv/general/metrics/#instrument-units)。
 3. **后端灵活性**：系统可自动处理单位转换。
-4. **一致约定**：与 OpenTelemetry [语义约定](/docs/specs/semconv/general/metrics/)对齐。
+4. **一致约定**：与 OpenTelemetry [语义约定](https://opentelemetry.io/docs/specs/semconv/general/metrics/)对齐。
 
 规范建议使用不带前缀的单位，如 `By`（字节）而非 `MiBy`（mebibytes），除非有技术原因不这样做。
 
@@ -132,10 +132,10 @@ OpenTelemetry 将单位作为元数据，与名称分离：
 
 1. **聚焦操作**：被度量的是什么？
 2. **不是操作者**：谁在度量？
-3. **遵循语义约定**：可用时使用[既定模式](/docs/specs/semconv/general/metrics/)。
+3. **遵循语义约定**：可用时使用[既定模式](https://opentelemetry.io/docs/specs/semconv/general/metrics/)。
 4. **单位作为元数据**：不要在名称后缀单位。
 
-以下是遵循 OpenTelemetry [语义约定](/docs/specs/semconv/general/metrics/)的示例：
+以下是遵循 OpenTelemetry [语义约定](https://opentelemetry.io/docs/specs/semconv/general/metrics/)的示例：
 
 - `http.server.request.duration`（不是 `payment_http_requests_ms`）
 - `db.client.operation.duration`（不是 `user_service_db_queries_seconds`）

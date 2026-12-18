@@ -55,7 +55,7 @@ CoreDNS 已被扩展出直接与 Kubernetes 协作、访问服务数据的能力
 
 下图示意 CoreDNS 的插件链如何把同一个查询分派到不同的后端：
 
-{{< figure src="/images/posts/cncf/006-cloud-native-computing-foundation-becomes-steward-service-naming-discovery-project-coredns/01-middleware-fanout.svg" caption="CoreDNS 的 middleware 链：同一个 DNS 查询按配置顺序找到能应答它的插件，后端可以是文件、etcd 或 Kubernetes；每个插件自包含，只加载需要的那些。" >}}
+![CoreDNS 的 middleware 链：同一个 DNS 查询按配置顺序找到能应答它的插件，后端可以是文件、etcd 或 Kubernetes；每个插件自包含，只加载需要的那些。](/images/posts/cncf/006-cloud-native-computing-foundation-becomes-steward-service-naming-discovery-project-coredns/01-middleware-fanout.svg)
 
 **图 1：CoreDNS 架构**
 

@@ -34,8 +34,7 @@
 
 当 A、B、C 都进入队列后，三个不同的 `cmd_worker` 会从 channel 中取命令。由于 `cmd_worker_1` 先收到了 A，B 因为与 A 冲突而留在队列中。C 没有冲突，可以被 `cmd_worker_2` 接收。B 只有在 A 执行完成并被 drop 之后才会出队，如下图所示：
 
-{{< figure src="/images/posts/cncf/658-curp-state-machine-engine/01-conflict-dag.svg"
-    caption="冲突关系的 DAG 表示：A 与 B 之间有一条指向后到者的边，B 的 predecessor_cnt 为 1，因此 worker 只能先取 A 和 C；A 执行完成后 B 的入度归零才可出队。" >}}
+![冲突关系的 DAG 表示：A 与 B 之间有一条指向后到者的边，B 的 predecessor_cnt 为 1，因此 worker 只能先取 A 和 C；A 执行完成后 B 的入度归零才可出队。](/images/posts/cncf/658-curp-state-machine-engine/01-conflict-dag.svg)
 
 有些读者可能会问：`spec_pool` 的职责不就是在快路径上判断冲突吗（它对应 CURP 论文中的 “witness”）？为什么还要再引入一个冲突检测队列？主要有两个原因：
 
@@ -63,8 +62,7 @@
 
 从结构上看，`CurpServer` 的状态机引擎由三对 channel 和一个 filter 组成。这三对 channel 分别是：`(send_tx, filter_rx)`、`(filter_tx, recv_rx)` 和 `(done_tx, done_rx)`。具体结构见下图：
 
-{{< figure src="/images/posts/cncf/658-curp-state-machine-engine/02-dataflow.svg"
-    caption="状态机引擎的数据流：RawCurp 通过 send_tx 投递 CEEvent，冲突检测队列排序后经 filter 与 recv_rx 交给 command worker，执行结果再通过 done_tx/done_rx 回流以更新依赖图。" >}}
+![状态机引擎的数据流：RawCurp 通过 send_tx 投递 CEEvent，冲突检测队列排序后经 filter 与 recv_rx 交给 command worker，执行结果再通过 done_tx/done_rx 回流以更新依赖图。](/images/posts/cncf/658-curp-state-machine-engine/02-dataflow.svg)
 
 数据流方向是：`send_tx -> filter_rx -> filter -> filter_tx -> recv_rx -> done_tx -> done_rx`。
 
@@ -154,8 +152,7 @@ enum AsState<C: Command> {
 
 各种状态迁移之间的关系如下图所示：
 
-{{< figure src="/images/posts/cncf/658-curp-state-machine-engine/03-state-paths.svg"
-    caption="两条路径的初始状态与失败态：快路径从 (ExecuteReady, NotSynced(None)) 起步、不等 after_sync；慢路径从 (ExecuteReady, AfterSyncReady(None)) 起步、必须等 after_sync 才返回。" >}}
+![两条路径的初始状态与失败态：快路径从 (ExecuteReady, NotSynced(None)) 起步、不等 after_sync；慢路径从 (ExecuteReady, AfterSyncReady(None)) 起步、必须等 after_sync 才返回。](/images/posts/cncf/658-curp-state-machine-engine/03-state-paths.svg)
 
 
 ## 结论

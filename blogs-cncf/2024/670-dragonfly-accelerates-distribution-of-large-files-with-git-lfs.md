@@ -52,8 +52,7 @@ Dragonfly 可以借助 P2P 技术消除存储的带宽限制，从而加速大�
 
 下图对比了原生 Git LFS 链路与接入 Dragonfly 后的差别：
 
-{{< figure src="/images/posts/cncf/670-dragonfly-accelerates-distribution-of-large-files-with-git-lfs/01-compare.svg"
-    caption="原生 LFS 里每个客户端都是一次独立回源，带宽随下载人数线性增长；接入 Dragonfly 后同一对象只回源一次，其余流量在 peer 之间分发。" >}}
+![原生 LFS 里每个客户端都是一次独立回源，带宽随下载人数线性增长；接入 Dragonfly 后同一对象只回源一次，其余流量在 peer 之间分发。](/images/posts/cncf/670-dragonfly-accelerates-distribution-of-large-files-with-git-lfs/01-compare.svg)
 
 ## Dragonfly 如何加速 Git LFS 下载
 
@@ -320,8 +319,7 @@ kubectl -n dragonfly-system exec -it ${pod_name} -- grep "peer task done" /var/l
 
 整条请求路径如下：
 
-{{< figure src="/images/posts/cncf/670-dragonfly-accelerates-distribution-of-large-files-with-git-lfs/02-request-path.svg"
-    caption="Git 的 http.proxy 把 LFS 下载交给 dfdaemon，dfdaemon 依据 regx 接管域名并把 URL 归一化成 task id，再由 P2P 网络决定是互相传输还是回源。" >}}
+![Git 的 http.proxy 把 LFS 下载交给 dfdaemon，dfdaemon 依据 regx 接管域名并把 URL 归一化成 task id，再由 P2P 网络决定是互相传输还是回源。](/images/posts/cncf/670-dragonfly-accelerates-distribution-of-large-files-with-git-lfs/02-request-path.svg)
 
 ## 性能测试
 

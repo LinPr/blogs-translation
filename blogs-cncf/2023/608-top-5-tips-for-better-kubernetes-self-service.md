@@ -38,8 +38,7 @@ Kubernetes 为操作云基础设施提供了一套通用语言。它用一个统
 
 按原文的拆法，平台要补齐的是下面四块能力，它们各自解决一类问题，缺一块就要靠人肉流程去补：
 
-{{< figure src="/images/posts/cncf/608-top-5-tips-for-better-kubernetes-self-service/01-platform-parts.svg"
-    caption="平台需要补齐的四块能力：集群 add-on 提供外围基础设施，部署通道负责把应用送进集群，反馈回路与治理机制分别解决「开发者怎么求助」和「不该做什么」。" >}}
+![平台需要补齐的四块能力：集群 add-on 提供外围基础设施，部署通道负责把应用送进集群，反馈回路与治理机制分别解决「开发者怎么求助」和「不该做什么」。](/images/posts/cncf/608-top-5-tips-for-better-kubernetes-self-service/01-platform-parts.svg)
 
 ### 集群 add-on
 

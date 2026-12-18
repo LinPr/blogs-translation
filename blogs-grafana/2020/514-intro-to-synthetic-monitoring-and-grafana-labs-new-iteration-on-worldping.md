@@ -26,7 +26,7 @@
 
 这就是合成监控的用武之地。它持续地测试、存储应用的全球性能与可用性数据并据此告警，让你能定位问题、立即修复，并改善用户体验。
 
-下面我们过一遍合成监控的基础，以及如何用 Grafana 主动监控终端用户体验。我们也邀请你在 10 月 7 日周三参加[一场关于合成监控的 webinar](/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)。
+下面我们过一遍合成监控的基础，以及如何用 Grafana 主动监控终端用户体验。我们也邀请你在 10 月 7 日周三参加[一场关于合成监控的 webinar](https://grafana.com/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)。
 
 ## 合成监控 101
 
@@ -64,11 +64,11 @@
 
 把白盒与黑盒监控结合起来，效果最好。这正是 Grafana 真正出彩的地方：它允许用户把黑盒数据与其他监控数据放进同一张面板，从而获得服务表现的完整端到端视图。
 
-{{< figure src="/images/posts/grafana/514-intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping/01-blackbox-whitebox.svg" caption="黑盒监控从外部发探测请求、只看到响应；白盒监控从内部插桩上报 metrics/logs/traces。两者汇进同一张 Grafana 面板，才拼出端到端视图。" >}}
+![黑盒监控从外部发探测请求、只看到响应；白盒监控从内部插桩上报 metrics/logs/traces。两者汇进同一张 Grafana 面板，才拼出端到端视图。](/images/posts/grafana/514-intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping/01-blackbox-whitebox.svg)
 
 ## Grafana Labs 的合成监控
 
-如果你在用 Grafana，或者五月份参加过 GrafanaCONline，那你大概对 worldPing 不陌生——那是我们那个开源插件，用来监控你的互联网应用的性能与可用性。过去几年我们对 worldPing 做了不少重要改进，最近又推出了最新一代产品 [Synthetic Monitoring](/grafana/plugins/grafana-synthetic-monitoring-app?pg=intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping&plcmt=in-text)，现已在 Grafana Cloud 中可用。
+如果你在用 Grafana，或者五月份参加过 GrafanaCONline，那你大概对 worldPing 不陌生——那是我们那个开源插件，用来监控你的互联网应用的性能与可用性。过去几年我们对 worldPing 做了不少重要改进，最近又推出了最新一代产品 [Synthetic Monitoring](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app?pg=intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping&plcmt=in-text)，现已在 Grafana Cloud 中可用。
 
 相比 worldPing，Synthetic Monitoring 的重点是降低复杂度、充分利用 Grafana Cloud 的能力。worldPing 上你喜欢的那些东西在 Synthetic Monitoring 里都有，而且被增强成了更健壮的合成监控体验。其中一些关键增强包括：
 
@@ -86,7 +86,7 @@
 
 ## 本周进一步了解 Grafana Labs 的 Synthetic Monitoring
 
-如果你现在在用 worldPing，或者想更多了解 Synthetic Monitoring，我们建议你参加 10 月 7 日周三的 webinar：[Introducing Synthetic Monitoring](/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)。
+如果你现在在用 worldPing，或者想更多了解 Synthetic Monitoring，我们建议你参加 10 月 7 日周三的 webinar：[Introducing Synthetic Monitoring](https://grafana.com/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)。
 
 对现有的 worldPing 用户，你会了解到：
 

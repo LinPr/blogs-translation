@@ -55,7 +55,7 @@ Kubernetes 1.3 的产品亮点包括：跨多个云（含 on-prem）打通服务
 
 ## 可用性
 
-Kubernetes 1.3 可从 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](http://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试我们的 [Hello World 应用](/docs/hellonode/)。
+Kubernetes 1.3 可从 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](http://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试我们的 [Hello World 应用](https://kubernetes.io/docs/hellonode/)。
 
 想了解项目最新进展，我们鼓励大家[参加每周的社区会议](https://groups.google.com/forum/#!forum/kubernetes-community-video-chat)，或[观看录播的 hangout](https://www.youtube.com/playlist?list=PL69nYSiGNLP1pkHsbPjzAewvMgGUpkCnJ)。
 

@@ -21,7 +21,7 @@
 
 ---
 
-[Cortex](https://github.com/cortexproject/cortex) 是一个开源、可水平扩展、高可用、集群化的 [Prometheus](/oss/prometheus/?pg=cncf-project-cortex-v0-1-released&plcmt=in-text) 实现，也是 [Grafana Cloud 的 Hosted Prometheus](/products/cloud?pg=cncf-project-cortex-v0-1-released&plcmt=in-text) 的底座。它[昨天发布了第一个版本](https://github.com/cortexproject/cortex/releases/tag/v0.1.0)！这次发布由 Splunk 的 Chris Marchbanks 主导，他组织了整个发布流程，并一路护航这第一个版本：
+[Cortex](https://github.com/cortexproject/cortex) 是一个开源、可水平扩展、高可用、集群化的 [Prometheus](https://grafana.com/oss/prometheus/?pg=cncf-project-cortex-v0-1-released&plcmt=in-text) 实现，也是 [Grafana Cloud 的 Hosted Prometheus](https://grafana.com/products/cloud?pg=cncf-project-cortex-v0-1-released&plcmt=in-text) 的底座。它[昨天发布了第一个版本](https://github.com/cortexproject/cortex/releases/tag/v0.1.0)！这次发布由 Splunk 的 Chris Marchbanks 主导，他组织了整个发布流程，并一路护航这第一个版本：
 
 > 刚刚发布了 #cortexproject 的首个正式版本！感谢参与这个项目的每一位！
 > <https://t.co/pjGXXqUY6v>
@@ -38,13 +38,13 @@
 
 我[三年多以前](https://github.com/cortexproject/cortex/commit/1482486bb347690af94c6777554438b697d37207)启动了这个项目。Cortex 进入生产环境的时间也差不多有这么长；我们从来没有遵循某个固定的发布周期，而是偏好持续把 master 分支的最新构建部署到 staging 环境测试，觉得满意了再把这个构建晋升到生产。这套机制对天天在 Cortex 上工作的人很合适，但很快就可以看清楚：绝大多数用户更想要的，是带版本号的发布。
 
-如今 Cortex 已经在很多公司用于生产，包括 [EA](https://www.cncf.io/blog/2018/12/18/cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/)、[Aspen Mesh](https://aspenmesh.io/2018/06/tracing-and-metrics-getting-the-most-out-of-istio/)、[Mayadata](https://blog.mayadata.io/state-of-stateful-applications-kubecon-2018-na-recap) 和 [Gojek](https://github.com/cortexproject/cortex/pull/1519)。更进一步，支撑 Cortex 的分布式系统数据结构与算法，也在帮助我们加速开发 [Loki——Grafana 的日志聚合系统](/oss/loki?pg=cncf-project-cortex-v0-1-released&plcmt=in-text)。
+如今 Cortex 已经在很多公司用于生产，包括 [EA](https://www.cncf.io/blog/2018/12/18/cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/)、[Aspen Mesh](https://aspenmesh.io/2018/06/tracing-and-metrics-getting-the-most-out-of-istio/)、[Mayadata](https://blog.mayadata.io/state-of-stateful-applications-kubecon-2018-na-recap) 和 [Gojek](https://github.com/cortexproject/cortex/pull/1519)。更进一步，支撑 Cortex 的分布式系统数据结构与算法，也在帮助我们加速开发 [Loki——Grafana 的日志聚合系统](https://grafana.com/oss/loki?pg=cncf-project-cortex-v0-1-released&plcmt=in-text)。
 
-{{< figure src="/images/posts/grafana/238-cncf-project-cortex-v0-1-released/01-flow.svg" caption="Cortex 不是另一个 Prometheus，而是把「一台机器上的 TSDB」拆成 distributor / ingester / querier 等一组服务，从而拿到水平扩展与多租户这两件单机 Prometheus 给不了的能力。" >}}
+![Cortex 不是另一个 Prometheus，而是把「一台机器上的 TSDB」拆成 distributor / ingester / querier 等一组服务，从而拿到水平扩展与多租户这两件单机 Prometheus 给不了的能力。](/images/posts/grafana/238-cncf-project-cortex-v0-1-released/01-flow.svg)
 
 我从来没想象过 Cortex 能有这样的增长。Cortex [被 CNCF Sandbox 接纳](https://www.cncf.io/blog/2018/09/20/cncf-to-host-cortex-in-the-sandbox/)是在将近一年前，而它已经收到了[超过 50 人](https://github.com/cortexproject/cortex/graphs/contributors)的贡献！我想借这个机会，向每一位为 Cortex 做过贡献、帮助建设 Cortex 社区的人致以最诚挚的感谢。
 
-{{< figure src="/images/posts/grafana/238-cncf-project-cortex-v0-1-released/02-timeline.svg" caption="项目三年多没有版本号，v0.1.0 的实质意义是「补上对外承诺」：从持续部署 master 转为固定节奏的带版本发布。" >}}
+![项目三年多没有版本号，v0.1.0 的实质意义是「补上对外承诺」：从持续部署 master 转为固定节奏的带版本发布。](/images/posts/grafana/238-cncf-project-cortex-v0-1-released/02-timeline.svg)
 
 > 💡 **译注**：「持续部署最新 master」和「发布带版本号的 release」是两种不同的契约，差别不在代码质量，而在可复现性。前者的用户拿到的是「某个时刻的某次构建」，出问题无法回滚到同一份二进制，也无法在 issue 里说清自己跑的是哪一版；后者给了外部用户一个可写进依赖清单、可对照 changelog、可回滚的坐标。对于一个已经有多家外部生产用户的项目来说，没有版本号本身就是一种采用门槛——这解释了为什么 v0.1.0 的「新特性」是空的，但发布这件事仍然重要。顺带一提，Cortex 后来演化出了 Grafana Mimir，而「持续部署 + 版本化发布」的这套做法也沿用了下来。
 

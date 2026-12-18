@@ -103,7 +103,7 @@ ORDER BY partition;
 -   在主表上 `DROP PARTITION`
 -   在主表上 `ATTACH PARTITION`
 
-{{< figure src="/images/posts/clickhouse/blog-0546-how-to-update-data-in-click-house/01-flow.svg" caption="分区替换的四步：新数据先在副表里生成一个完整分区，拷进 detached 目录后用 ATTACH 顶替主表上的旧分区——因为只改目录与元数据，对客户端近乎瞬时。" >}}
+![分区替换的四步：新数据先在副表里生成一个完整分区，拷进 detached 目录后用 ATTACH 顶替主表上的旧分区——因为只改目录与元数据，对客户端近乎瞬时。](/images/posts/clickhouse/blog-0546-how-to-update-data-in-click-house/01-flow.svg)
 
 分区替换对于**低频的大批量更新**尤其有用。但当你需要实时更新大量数据时，它就没那么顺手了。
 

@@ -146,7 +146,7 @@ BuzzHouse 通过一系列语法假设，尽力生成尽可能正确的查询：
 
 但代码库为了处理这些假设会变得更复杂，而且每当新增特性都必须跟着更新。另外别忘了，像 `SELECT 1 FROM idontexist;` 这种平凡查询是不会被生成的。
 
-{{< figure src="/images/posts/clickhouse/blog-0150-buzzhouse-bridging-the-database-fuzzing-gap-for-testing-clickhouse/01-flow.svg" caption="BuzzHouse 的单轮循环：先维护 catalog 快照，再按概率挑选语句类型，只生成参数与列都真实存在的 SQL，最后用 oracle 与多 setting 重跑校验结果而不是只看是否崩溃。" >}}
+![BuzzHouse 的单轮循环：先维护 catalog 快照，再按概率挑选语句类型，只生成参数与列都真实存在的 SQL，最后用 oracle 与多 setting 重跑校验结果而不是只看是否崩溃。](/images/posts/clickhouse/blog-0150-buzzhouse-bridging-the-database-fuzzing-gap-for-testing-clickhouse/01-flow.svg)
 
 ## 小结
 

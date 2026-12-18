@@ -21,7 +21,7 @@
 
 ---
 
-今天，我们很高兴地告诉你 Grafana Alerting 中的一项更新，它是为解决你最大的几个痛点而构建的。我们为 alert rule 列表视图发布了[全新的过滤体验](/docs/grafana/next/alerting/monitor-status/view-alert-rules/?pg=blog&plcmt=body-txt)，目标是帮你快速、轻松地找到需要的 alert rule，同时带来更干净的 UI、更多过滤选项，以及为后续增强打下的坚实基础。
+今天，我们很高兴地告诉你 Grafana Alerting 中的一项更新，它是为解决你最大的几个痛点而构建的。我们为 alert rule 列表视图发布了[全新的过滤体验](https://grafana.com/docs/grafana/next/alerting/monitor-status/view-alert-rules/?pg=blog&plcmt=body-txt)，目标是帮你快速、轻松地找到需要的 alert rule，同时带来更干净的 UI、更多过滤选项，以及为后续增强打下的坚实基础。
 
 ![Grafana Alerting 新 alert rule 列表过滤器的宣传图](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1726x962%2F012fca7688%2Fnew-alert-list-filter-meta.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=3840&q=75)
 
@@ -68,7 +68,7 @@
 
 我们致力于构建不仅强大、而且直观、用起来让人愉快的工具。敬请期待更多更新！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

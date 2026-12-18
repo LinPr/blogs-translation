@@ -40,8 +40,7 @@ AI 基础设施已经悄然跨过一道门槛。最初它是一个机器学习�
 
 下图是这三层的关系：
 
-{{< figure src="/images/posts/cncf/1505-breaking-free-of-a-single-datacenter-practical-geo-distributed-ai-operations-with-the-k0smos-platforms/01-k0smos-layers.svg"
-    caption="k0smos 栈的三层分工：k0s 提供零依赖的执行载体，k0smotron 把控制平面变成中心集群里可调度的 Pod，k0rdent 用 Kubernetes 原生 API 与 GitOps 管理整个集群舰队。" >}}
+![k0smos 栈的三层分工：k0s 提供零依赖的执行载体，k0smotron 把控制平面变成中心集群里可调度的 Pod，k0rdent 用 Kubernetes 原生 API 与 GitOps 管理整个集群舰队。](/images/posts/cncf/1505-breaking-free-of-a-single-datacenter-practical-geo-distributed-ai-operations-with-the-k0smos-platforms/01-k0smos-layers.svg)
 
 为了在规模上管理这些部署，**k0smotron** 充当托管控制平面（HCP）的引擎。它是一个 Kubernetes operator，把 k0s 控制平面作为隔离的、带版本的 Pod 部署在中心管理集群内部，从而把控制平面与工作节点彻底解耦。通过把控制平面当作可动态调度的负载、而非专用基础设施，k0smotron 显著降低了资源开销。它支持一种远程机器模型：位于任意跨地域环境中的工作节点——无论是云实例、本地硬件还是边缘节点——都可以接入这个中心管理集群。
 
@@ -57,8 +56,7 @@ AI 基础设施已经悄然跨过一道门槛。最初它是一个机器学习�
 
 下图示意这套跨洲拓扑：
 
-{{< figure src="/images/posts/cncf/1505-breaking-free-of-a-single-datacenter-practical-geo-distributed-ai-operations-with-the-k0smos-platforms/02-geo-topology.svg"
-    caption="控制平面留在法兰克福的纯 CPU 节点上，魁北克与亚特兰大的 Worker 各自安装厂商专用 GPU 软件栈，站点间通过 Cilium + WireGuard 建 P2P 直连，数据面不经过中心网关。" >}}
+![控制平面留在法兰克福的纯 CPU 节点上，魁北克与亚特兰大的 Worker 各自安装厂商专用 GPU 软件栈，站点间通过 Cilium + WireGuard 建 P2P 直连，数据面不经过中心网关。](/images/posts/cncf/1505-breaking-free-of-a-single-datacenter-practical-geo-distributed-ai-operations-with-the-k0smos-platforms/02-geo-topology.svg)
 
 由于 k0smos 栈承担了基础的集群生命周期管理，我们得以跳过自建管理基础设施这一步。取而代之的是，我们加入了一些组件来自动发现并分析可用硬件（对高效的训练配置至关重要），并把工程精力集中在三个核心层上：
 

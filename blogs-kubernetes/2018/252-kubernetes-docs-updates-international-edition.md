@@ -48,8 +48,7 @@ SIG Docs 的目标是让尽可能多的人更容易用上 Kubernetes。
 
 下图是这套流程的完整链路：
 
-{{< figure src="/images/posts/kubernetes/252-kubernetes-docs-updates-international-edition/01-l10n-workflow.svg"
-    caption="语言标签由路径自动产生，评审权由 OWNERS 文件下放到各语言团队，两者串起来才让本地化 PR 不必再等一位读不懂该语言的评审者。" >}}
+![语言标签由路径自动产生，评审权由 OWNERS 文件下放到各语言团队，两者串起来才让本地化 PR 不必再等一位读不懂该语言的评审者。](/images/posts/kubernetes/252-kubernetes-docs-updates-international-edition/01-l10n-workflow.svg)
 
 ### 语言标签
 
@@ -73,7 +72,7 @@ Prow 会根据文件路径自动打上语言标签。感谢 SIG Docs 贡献者 [
 
 我们也很高兴继续支持日文与韩文的本地化团队，他们目前进展非常出色。
 
-如果你有兴趣为自己的语言或地区本地化 Kubernetes，请阅读我们的 [Kubernetes 文档本地化指南](/docs/contribute/localization/)，并联系一位 [SIG Docs 主席](https://github.com/kubernetes/community/tree/master/sig-docs#leadership)获取支持。
+如果你有兴趣为自己的语言或地区本地化 Kubernetes，请阅读我们的 [Kubernetes 文档本地化指南](https://kubernetes.io/docs/contribute/localization/)，并联系一位 [SIG Docs 主席](https://github.com/kubernetes/community/tree/master/sig-docs#leadership)获取支持。
 
 ### 参与 SIG Docs
 

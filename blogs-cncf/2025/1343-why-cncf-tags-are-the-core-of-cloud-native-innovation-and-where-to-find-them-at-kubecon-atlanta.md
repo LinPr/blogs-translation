@@ -43,8 +43,7 @@ TAG 是 TOC 的关键延伸。它们的根本目标是通过解决采用者面�
 
 下图示意 TOC 与新 TAG 之间的分工关系：
 
-{{< figure src="/images/posts/cncf/1343-why-cncf-tags-are-the-core-of-cloud-native-innovation-and-where-to-find-them-at-kubecon-atlanta/01-tags.svg"
-    caption="TOC 负责愿景与决策，五个 TAG 按领域承接落地：发现问题、对齐实践、补上 landscape 缺口。" >}}
+![TOC 负责愿景与决策，五个 TAG 按领域承接落地：发现问题、对齐实践、补上 landscape 缺口。](/images/posts/cncf/1343-why-cncf-tags-are-the-core-of-cloud-native-innovation-and-where-to-find-them-at-kubecon-atlanta/01-tags.svg)
 
 > 💡 **译注**：为什么 CNCF 要专门设一层 TAG，而不是让 TOC 直接管？因为 TOC 的职责是「决定什么进 CNCF」和「方向往哪走」，属于决策层；但一个项目合进来之后，它在自己领域里该遵循什么实践、和其他项目怎么配合，这类问题量大且专业，决策层没有带宽处理。TAG 的作用就是把这类「领域内的共识生产」外包出去，TOC 只接收结论。所以你看到一个项目被 accept 只是起点，它后续要过的评审、要补的文档、要澄清的边界，多半发生在 TAG 里。
 

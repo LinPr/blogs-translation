@@ -75,8 +75,7 @@ nginx:
   replicas: 3
 ```
 
-{{< figure src="/images/posts/cncf/1412-making-harbor-production-ready-essential-considerations-for-deployment/01-ha-topology.svg"
-    caption="Harbor 生产化部署形态：Ingress 承接唯一入口，core / registry / jobservice / portal 各自多副本，把无状态层变成可随意重建的一层。" >}}
+![Harbor 生产化部署形态：Ingress 承接唯一入口，core / registry / jobservice / portal 各自多副本，把无状态层变成可随意重建的一层。](/images/posts/cncf/1412-making-harbor-production-ready-essential-considerations-for-deployment/01-ha-topology.svg)
 
 **配置共享存储：** 持久化数据要配置 Kubernetes StorageClass 和 PersistentVolume，指向共享存储方案，例如 vSAN 或分布式文件系统。在 `values.yaml` 里这样指定：
 
@@ -147,8 +146,7 @@ redis:
 
 把第 1 节的依赖按「能重建」和「不能重建」分开看，四层结构会更清楚：
 
-{{< figure src="/images/posts/cncf/1412-making-harbor-production-ready-essential-considerations-for-deployment/02-layers.svg"
-    caption="生产化的四层依赖：上面两层可以随时重建，前提是共享存储与外部有状态服务不成为新的单点。" >}}
+![生产化的四层依赖：上面两层可以随时重建，前提是共享存储与外部有状态服务不成为新的单点。](/images/posts/cncf/1412-making-harbor-production-ready-essential-considerations-for-deployment/02-layers.svg)
 
 ## 2. 安全最佳实践
 

@@ -68,8 +68,7 @@ HolmesGPT 会：
 
 下面是架构的简化示意。这五步不是单向流水线——注意第 5 步之后还有一条回边：证据不够时它不是硬给结论，而是回去补查、修正假设。
 
-{{< figure src="/images/posts/cncf/1382-holmesgpt-agentic-troubleshooting-built-for-the-cloud-native-era/01-agentic-loop.svg"
-    caption="HolmesGPT 的 agentic 循环：先理解意图再拆任务列表，逐项查数据源后关联上下文；证据不足则回到查询环节继续收敛，而不是一次性输出答案。" >}}
+![HolmesGPT 的 agentic 循环：先理解意图再拆任务列表，逐项查数据源后关联上下文；证据不足则回到查询环节继续收敛，而不是一次性输出答案。](/images/posts/cncf/1382-holmesgpt-agentic-troubleshooting-built-for-the-cloud-native-era/01-agentic-loop.svg)
 
 ## 设计上可扩展
 

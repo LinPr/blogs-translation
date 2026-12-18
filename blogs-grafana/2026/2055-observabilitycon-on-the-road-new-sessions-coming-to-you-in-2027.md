@@ -20,21 +20,21 @@
 
 ---
 
-如果你没能到旧金山参加 [ObservabilityCON 2026](/events/observabilitycon/2026/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)，别担心。我们正把 ObservabilityCON 的精华带到 2027 年的另外五个国际城市。
+如果你没能到旧金山参加 [ObservabilityCON 2026](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)，别担心。我们正把 ObservabilityCON 的精华带到 2027 年的另外五个国际城市。
 
-这是你深入了解 [Grafana Cloud 新能力](/blog/observabilitycon-2026-announcements?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)的机会——这些能力旨在重塑云上经济性、把上下文汇聚起来以扩展对终端用户体验的可见性，并帮助你走向自主运维。
+这是你深入了解 [Grafana Cloud 新能力](https://grafana.com/blog/observabilitycon-2026-announcements?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)的机会——这些能力旨在重塑云上经济性、把上下文汇聚起来以扩展对终端用户体验的可见性，并帮助你走向自主运维。
 
-以下城市的 [ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 已开放报名：
+以下城市的 [ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 已开放报名：
 
-- [阿姆斯特丹，2027 年 2 月 9 日](/events/observabilitycon-on-the-road/2027/amsterdam/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
-- [法兰克福，2027 年 2 月 23 日](/events/observabilitycon-on-the-road/2027/frankfurt/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
-- [巴黎，2027 年 3 月 4 日](/events/observabilitycon-on-the-road/2027/paris/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
-- [悉尼，2027 年 3 月 11 日](/events/observabilitycon-on-the-road/2027/sydney/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
-- [达拉斯，2027 年 3 月 23 日](/events/observabilitycon-on-the-road/2027/dallas/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
+- [阿姆斯特丹，2027 年 2 月 9 日](https://grafana.com/events/observabilitycon-on-the-road/2027/amsterdam/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
+- [法兰克福，2027 年 2 月 23 日](https://grafana.com/events/observabilitycon-on-the-road/2027/frankfurt/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
+- [巴黎，2027 年 3 月 4 日](https://grafana.com/events/observabilitycon-on-the-road/2027/paris/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
+- [悉尼，2027 年 3 月 11 日](https://grafana.com/events/observabilitycon-on-the-road/2027/sydney/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
+- [达拉斯，2027 年 3 月 23 日](https://grafana.com/events/observabilitycon-on-the-road/2027/dallas/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text)
 
 趁席位还在，现在就按早鸟价报名。容量有限，早鸟票会很快售完，今天就锁定你的位置。
 
-[立即报名 ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt)
+[立即报名 ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt)
 
 ## ObservabilityCON on the Road 有什么可期待
 
@@ -42,13 +42,13 @@
 
 具体来说，这是几个很好的机会：
 
-- 看 [Grafana Assistant](/products/cloud/ai-assistant?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 如何承担更多部署、运行和修复软件的工作——从告警触发那一刻就开启调查，到在生产环境里验证修复效果。
-- 用 Grafana Cloud [Agent Observability](/products/cloud/agent-observability?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 打开 AI agent 的黑盒：它把 agent session 作为第五种遥测信号引入，并与你的 metrics、logs、traces 和 profiles 关联。
-- 在数据量与成本上涨之前先行一步。听听驱动 Grafana Cloud Metrics 的开源数据库 [Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=in-text) 如何抬高摄取与查询速度的天花板，也看看 [Adaptive Telemetry](/products/cloud/adaptive-telemetry?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 如何削减低价值数据、同时保留你真正需要的洞察。
-- 缩小「你监控的东西」与「用户实际体验」之间的差距：一场 [数字体验监控（digital experience monitoring）](/solutions/digital-experience-monitoring?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) live demo，从一次转化率下跌开始，一路倒推到根因。
+- 看 [Grafana Assistant](https://grafana.com/products/cloud/ai-assistant?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 如何承担更多部署、运行和修复软件的工作——从告警触发那一刻就开启调查，到在生产环境里验证修复效果。
+- 用 Grafana Cloud [Agent Observability](https://grafana.com/products/cloud/agent-observability?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 打开 AI agent 的黑盒：它把 agent session 作为第五种遥测信号引入，并与你的 metrics、logs、traces 和 profiles 关联。
+- 在数据量与成本上涨之前先行一步。听听驱动 Grafana Cloud Metrics 的开源数据库 [Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=in-text) 如何抬高摄取与查询速度的天花板，也看看 [Adaptive Telemetry](https://grafana.com/products/cloud/adaptive-telemetry?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) 如何削减低价值数据、同时保留你真正需要的洞察。
+- 缩小「你监控的东西」与「用户实际体验」之间的差距：一场 [数字体验监控（digital experience monitoring）](https://grafana.com/solutions/digital-experience-monitoring?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text) live demo，从一次转化率下跌开始，一路倒推到根因。
 - 从 Grafana Labs 专家那里得到答案，在 demo 展台试驾最新功能，在全天以及闭幕招待会上与同行交换心得。
 
-更多细节，请查看你所在城市的 [ObservabilityCON on the Road 完整议程](/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text#cities)。
+更多细节，请查看你所在城市的 [ObservabilityCON on the Road 完整议程](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-sessions-coming-to-you-in-2027&plcmt=in-text#cities)。
 
 期待在现场见到你！
 

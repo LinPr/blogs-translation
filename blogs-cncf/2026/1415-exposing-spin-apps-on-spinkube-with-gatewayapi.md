@@ -282,13 +282,11 @@ spec:
 
 下图是这些对象之间的层级关系——上面三层由集群侧负责，最下面一行才是应用自己的东西：
 
-{{< figure src="/images/posts/cncf/1415-exposing-spin-apps-on-spinkube-with-gatewayapi/01-gateway-layers.svg"
-    caption="Gateway API 的对象层级：Gateway 定义入口与监听端口，GatewayClass 绑定到具体实现，HTTPRoute 负责路径匹配与后端，最终指向 SpinApp。" >}}
+![Gateway API 的对象层级：Gateway 定义入口与监听端口，GatewayClass 绑定到具体实现，HTTPRoute 负责路径匹配与后端，最终指向 SpinApp。](/images/posts/cncf/1415-exposing-spin-apps-on-spinkube-with-gatewayapi/01-gateway-layers.svg)
 
 两条路由挂在同一个 Gateway 下，共享同一个外部 IP，靠路径前缀区分：
 
-{{< figure src="/images/posts/cncf/1415-exposing-spin-apps-on-spinkube-with-gatewayapi/02-routing.svg"
-    caption="一个 Gateway 扇出到两条 HTTPRoute：/greeter 与 /prime-numbers 分别指向两个 SpinApp 的 Service。" >}}
+![一个 Gateway 扇出到两条 HTTPRoute：/greeter 与 /prime-numbers 分别指向两个 SpinApp 的 Service。](/images/posts/cncf/1415-exposing-spin-apps-on-spinkube-with-gatewayapi/02-routing.svg)
 
 > 💡 **译注**：`ReplacePrefixMatch: /` 这一行是整份清单里最容易漏、也最容易配错的地方。Spin 应用自己只认识 `/hello/<name>` 和 `/above/<n>` 这样的路径，它并不知道自己被挂在 `/greeter` 或 `/prime-numbers` 下面。如果不改写，请求 `/greeter/hello/x` 会被原样转发给后端，应用匹配不到路由直接返回 404。`URLRewrite` 过滤器的作用就是在转发前把匹配到的前缀替换成 `/`，让后端看到的仍是它原本认识的那个路径。这也是 Gateway API 相比 Ingress 的一个实在好处：改写逻辑是 CRD 里的结构化字段，而不是某个厂商的 `nginx.ingress.kubernetes.io/rewrite-target` 注解。
 

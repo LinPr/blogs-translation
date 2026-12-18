@@ -73,8 +73,7 @@ LitmusChaos 3.0 的一大亮点是开箱即用的 MongoDB Replica 支持。用�
 
 下图示意 3.0 的术语层次与各层职责，升级时对照它改脚本最省事：
 
-{{< figure src="/images/posts/cncf/597-litmuschaos-3-0-making-chaos-engineering-robust-lean-and-developer-centric/01-terminology.svg"
-    caption="LitmusChaos 3.0 的四层结构：ChaosCenter 是控制面，Chaos Infrastructure 是被托管的执行面，Chaos Experiment 是把多个 Chaos Fault 串起来的编排，Chaos Fault 才是一次具体的故障注入。" >}}
+![LitmusChaos 3.0 的四层结构：ChaosCenter 是控制面，Chaos Infrastructure 是被托管的执行面，Chaos Experiment 是把多个 Chaos Fault 串起来的编排，Chaos Fault 才是一次具体的故障注入。](/images/posts/cncf/597-litmuschaos-3-0-making-chaos-engineering-robust-lean-and-developer-centric/01-terminology.svg)
 
 ## API 重构与代码架构改进
 
@@ -90,8 +89,7 @@ Litmus 的独特之处在于它能即时启动并限制特权 Pod 的执行，�
 
 下图对比两种 helper 模型在同一节点上的开销差异：
 
-{{< figure src="/images/posts/cncf/597-litmuschaos-3-0-making-chaos-engineering-robust-lean-and-developer-centric/02-helper-model.svg"
-    caption="同一节点 3 个目标 Pod 的场景：2.x 的 per-pod 模型需要 3 个特权 helper Pod，3.0 的 per-node 模型只需 1 个，注入动作从该 helper 下发到节点上的全部目标。" >}}
+![同一节点 3 个目标 Pod 的场景：2.x 的 per-pod 模型需要 3 个特权 helper Pod，3.0 的 per-node 模型只需 1 个，注入动作从该 helper 下发到节点上的全部目标。](/images/posts/cncf/597-litmuschaos-3-0-making-chaos-engineering-robust-lean-and-developer-centric/02-helper-model.svg)
 
 ## 更强的调试能力：错误输出与探针 verdict
 

@@ -20,11 +20,11 @@
 
 ---
 
-> 大家好！我是 Grafana Labs 解决方案工程团队的 Eldin。之前的文章里你可能读过 [Grafana 7 的发布](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/) 或我们的 [Loki 介绍](/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/)。本周的文章我交给 Éamon，由他来聊 Grafana Agent。—— Eldin
+> 大家好！我是 Grafana Labs 解决方案工程团队的 Eldin。之前的文章里你可能读过 [Grafana 7 的发布](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/) 或我们的 [Loki 介绍](https://grafana.com/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/)。本周的文章我交给 Éamon，由他来聊 Grafana Agent。—— Eldin
 
 大家好！我是 Éamon。我是解决方案工程团队里比较新的成员，写博客也刚上手，还请多包涵。 :)
 
-今年 3 月我们[介绍了 Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)，一个以 remote_write 为核心的 [Prometheus](/oss/prometheus/) agent。Grafana Agent 是 Prometheus 的一个子集，没有任何查询能力和本地存储，但用的是 Prometheus 里同一套 service discovery、relabeling、WAL 和 remote_write 代码。
+今年 3 月我们[介绍了 Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)，一个以 remote_write 为核心的 [Prometheus](https://grafana.com/oss/prometheus/) agent。Grafana Agent 是 Prometheus 的一个子集，没有任何查询能力和本地存储，但用的是 Prometheus 里同一套 service discovery、relabeling、WAL 和 remote_write 代码。
 
 在最近的大版本 [v0.4.0](https://github.com/grafana/agent/releases/tag/v0.4.0) 中，Grafana Agent 开始支持 "integrations"！integration 是内嵌的 exporter，可以替你抓取指标并 remote_write，于是你既不用配 Prometheus，也不用自己装 exporter。大体上可以把它们理解成「简单模式」的 exporter。
 
@@ -39,7 +39,7 @@
 
 ## 示例 1：配置 node_exporter 与 agent
 
-第一个示例涉及上面提到的两个新 integration。我用本地机器作为 Agent 的运行目标，这套做法对任何 UNIX / Linux 机器都适用。我也会把指标发到 [Grafana Cloud](/products/cloud/) 的 Prometheus 端点，但正像 Robert Fratto 在[上一篇博客](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)里提到的，你的目标可以是任何兼容 `remote_write` 的端点。
+第一个示例涉及上面提到的两个新 integration。我用本地机器作为 Agent 的运行目标，这套做法对任何 UNIX / Linux 机器都适用。我也会把指标发到 [Grafana Cloud](https://grafana.com/products/cloud/) 的 Prometheus 端点，但正像 Robert Fratto 在[上一篇博客](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)里提到的，你的目标可以是任何兼容 `remote_write` 的端点。
 
 首先，把 agent 下载到机器上。作为参照，我这台机器的主机名是 `grafana-labs-eamon`。
 
@@ -100,7 +100,7 @@ integrations:
 
 那么，既然确认了指标在本地已被暴露，我想看看能不能在 Grafana Cloud 上看到它们。
 
-对于 Agent 自身的指标，我用的是 Robert 那份示例 dashboard 的改版，[在这里](https://github.com/grafana/agent/blob/master/example/docker-compose/grafana/dashboards/agent.json)。我只把 `instance` 改成了 `agent_hostname`，这样显示的是真实主机名而不是 localhost 地址。等我们再打磨一下，会把最终版放到 [https://grafana.com/grafana/dashboards](/grafana/dashboards) 站点上；在那之前，你想试的话可以直接用这份。
+对于 Agent 自身的指标，我用的是 Robert 那份示例 dashboard 的改版，[在这里](https://github.com/grafana/agent/blob/master/example/docker-compose/grafana/dashboards/agent.json)。我只把 `instance` 改成了 `agent_hostname`，这样显示的是真实主机名而不是 localhost 地址。等我们再打磨一下，会把最终版放到 [https://grafana.com/grafana/dashboards](https://grafana.com/grafana/dashboards) 站点上；在那之前，你想试的话可以直接用这份。
 
 我的效果是这样的：
 
@@ -114,7 +114,7 @@ integrations:
 
 很好！一份极简的配置文件，我就让 Grafana Agent 既发送自身的指标、也发送整台机器的指标，而 `node_exporter` integration 是它自动帮我装好的。
 
-如果你想拿我的 dashboard 作参考，可以在[这里下载](/grafana/dashboards/12558)。
+如果你想拿我的 dashboard 作参考，可以在[这里下载](https://grafana.com/grafana/dashboards/12558)。
 
 **注意：** 如果你在意发送的指标量，随时可以关掉 `agent` integration，只在排障时启用。其它 exporter 不受影响。
 
@@ -243,7 +243,7 @@ integrations:
 
 重启 agent 进程后，可以看到探测在被反复执行。
 
-最后导入 [Blackbox Exporter Quick Overview](/grafana/dashboards/11529) dashboard，就成这样了。
+最后导入 [Blackbox Exporter Quick Overview](https://grafana.com/grafana/dashboards/11529) dashboard，就成这样了。
 
 > 💡 **译注**：这段 relabel 是 `blackbox_exporter` 的固定套路，值得拆开看。scrape 目标写在 `targets` 里的是**被探测的地址**（`grafana.com`），但真正要抓的 HTTP 端点其实是 exporter 自己的 `/probe?target=...&module=...`。第 1、2 条 relabel 把 `__address__` 的值搬进 URL 参数 `__param_target`、再存成 `instance` 标签，这样面板上显示的是被探测的站点而不是 exporter 地址；第 3 条才把 `__address__` 改写成 `127.0.0.1:9115`——即 exporter 的真实位置。三条合起来的效果是：Prometheus 以为在抓 `grafana.com`，实际请求打到了出口的 exporter 上。手写这份配置容易漏掉任何一条，漏了第 3 条全家都抓不到，漏了第 2 条所有 probe 会挤在同一个 `instance` 值下。
 
@@ -253,7 +253,7 @@ integrations:
 
 下图是这两条路径在数据流上的位置：
 
-{{< figure src="/images/posts/grafana/448-getting-started-with-the-grafana-cloud-agent-a-remotewrite-focused-prometheus-agent/01-flow.svg" caption="Grafana Agent 的抓取与发送链路：integrations 内的 exporter 和手工 scrape config 共用同一个 WAL，再由 remote_write 统一推到 Prometheus 兼容端点。" >}}
+![Grafana Agent 的抓取与发送链路：integrations 内的 exporter 和手工 scrape config 共用同一个 WAL，再由 remote_write 统一推到 Prometheus 兼容端点。](/images/posts/grafana/448-getting-started-with-the-grafana-cloud-agent-a-remotewrite-focused-prometheus-agent/01-flow.svg)
 
 ## 结语
 
@@ -267,8 +267,8 @@ integrations:
 一些 Agent 相关资源：
 
 - [Grafana Agent 文档](https://github.com/grafana/agent/blob/master/docs/README.md)
-- [为 Agent 创建配置文件](/docs/agent/latest/configuration/create-config-file/)
-- [Agent 配置参考](/docs/agent/latest/configuration)
+- [为 Agent 创建配置文件](https://grafana.com/docs/agent/latest/configuration/create-config-file/)
+- [Agent 配置参考](https://grafana.com/docs/agent/latest/configuration)
 
 今天就到这里！后续还会有更多关于 Grafana Agent 的文章，我们会试一些更进阶的配置！
 

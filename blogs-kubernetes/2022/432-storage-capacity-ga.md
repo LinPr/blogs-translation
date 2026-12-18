@@ -22,11 +22,11 @@
 
 ---
 
-Kubernetes v1.24 把[存储容量](/docs/concepts/storage/storage-capacity/)跟踪作为正式可用（GA）特性带给了大家。
+Kubernetes v1.24 把[存储容量](https://kubernetes.io/docs/concepts/storage/storage-capacity/)跟踪作为正式可用（GA）特性带给了大家。
 
 ## 我们解决了什么问题
 
-正如[此前那篇介绍该特性的博客](/blog/2021/04/14/local-storage-features-go-beta/)中更详细解释的那样，存储容量跟踪允许 CSI 驱动发布剩余容量的信息。当某个 Pod 还有卷尚未供给时，kube-scheduler 会用这些信息为该 Pod 挑选合适的节点。
+正如[此前那篇介绍该特性的博客](https://kubernetes.io/blog/2021/04/14/local-storage-features-go-beta/)中更详细解释的那样，存储容量跟踪允许 CSI 驱动发布剩余容量的信息。当某个 Pod 还有卷尚未供给时，kube-scheduler 会用这些信息为该 Pod 挑选合适的节点。
 
 没有这些信息时，Pod 可能永远卡在无法被调度到合适节点的状态：kube-scheduler 只能盲选，并且总会选中一个卷供给不出来的节点，因为该节点上由 CSI 驱动管理的底层存储系统已经没有足够容量了。
 
@@ -34,8 +34,7 @@ Kubernetes v1.24 把[存储容量](/docs/concepts/storage/storage-capacity/)跟�
 
 下图示意容量信息在整个调度闭环中的位置，以及"换节点重试"这条回流路径：
 
-{{< figure src="/images/posts/kubernetes/432-storage-capacity-ga/01-scheduling-loop.svg"
-    caption="存储容量感知的调度闭环：CSI 驱动发布的容量对象被 kube-scheduler 消费，供给失败时回头通知调度器换节点重试。" >}}
+![存储容量感知的调度闭环：CSI 驱动发布的容量对象被 kube-scheduler 消费，供给失败时回头通知调度器换节点重试。](/images/posts/kubernetes/432-storage-capacity-ga/01-scheduling-loop.svg)
 
 为晋升 GA 而重新执行的[负载测试](https://github.com/kubernetes-csi/csi-driver-host-path/blob/master/docs/storage-capacity-tracking.md)确认：开启存储容量跟踪时，集群中的全部存储都能被 Pod 消费掉；而不开启时，Pod 会卡住。
 
@@ -49,8 +48,7 @@ Kubernetes v1.24 把[存储容量](/docs/concepts/storage/storage-capacity/)跟�
 
 因此那个 PR 没有被合并，需要一种 autoscaler 与 CSI 驱动耦合更紧的新方案。为此，我们还需要更清楚地了解：哪些本地存储 CSI 驱动会被与集群自动扩缩容组合使用。如果这件事最终催生新的 KEP，那么用户必须先在实践中试用实现，它才能进入 beta 或 GA。所以，如果你对这个话题有兴趣，请联系 SIG Storage。
 
-{{< figure src="/images/posts/kubernetes/432-storage-capacity-ga/02-solved-vs-open.svg"
-    caption="GA 划定的能力边界：调度时的容量感知已经解决，多卷 Pod 的死锁与 Cluster Autoscaler 的卷感知都还留在门外。" >}}
+![GA 划定的能力边界：调度时的容量感知已经解决，多卷 Pod 的死锁与 Cluster Autoscaler 的卷感知都还留在门外。](/images/posts/kubernetes/432-storage-capacity-ga/02-solved-vs-open.svg)
 
 > 💡 **译注**：这套机制的关键在于"容量信息是快照而非实时状态"。CSI 驱动按周期把容量写进 `CSIStorageCapacity` 对象，调度器读的是快照；从读取到真正创建卷之间，别的 Pod 可能已经把容量占掉。Kubernetes 的处理方式不是加锁，而是把"选错了"当成正常路径：供给失败后给节点打标记、让调度器重新选——所以"调度成功"不等于"卷一定建得出来"，这正是它无法承诺多卷 Pod 一定能落地、也无法让 autoscaler 精确模拟的原因。
 

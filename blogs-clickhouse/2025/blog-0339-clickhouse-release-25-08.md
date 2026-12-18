@@ -183,7 +183,7 @@ Peak memory usage: 1.91 GiB.
 
 * 有了 [PREWHERE](https://clickhouse.com/docs/optimize/prewhere)，ClickHouse 只为匹配的 URL 按 page 粒度读取 `EventTime` 值。
 
-{{< figure src="/images/posts/clickhouse/blog-0339-clickhouse-release-25-08/01-flow.svg" caption="Parquet reader v3 的读取链路：prefetch 抓列、parsing 解码、按 page 级统计与 PREWHERE 裁剪后再进入处理 lane，剪掉的 page 根本不读。" >}}
+![Parquet reader v3 的读取链路：prefetch 抓列、parsing 解码、按 page 级统计与 PREWHERE 裁剪后再进入处理 lane，剪掉的 page 根本不读。](/images/posts/clickhouse/blog-0339-clickhouse-release-25-08/01-flow.svg)
 
 > 💡 **译注**：为什么 page 级裁剪能带来三个数量级的差异？row group 级 min/max 只能告诉你「这个 100 万行的组里有没有可能命中」，一旦可能命中就整组读进来；而 page 只有约 1 MB，min/max 的区分度高得多，能把范围缩到几十行。这也解释了 `Processed` 从 9957 万行掉到 4.82K 行——真正被解码的数据只剩下命中 page 里的那些。写 Parquet 时若按 URL 这类高基数列做排序（sorting key），page 级统计的裁剪效率会显著高于随机分布。
 

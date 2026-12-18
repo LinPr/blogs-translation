@@ -174,7 +174,7 @@ follower 随后等待系统状态达到该信息所表示的位置，然后执�
 
 基于上述问题，我们可以得出一个结论：异步持久化引入了许多需要考虑的额外状态，使系统状态难以推理和分析。此外，它还可能影响性能。我们目前正在考虑改用同步方式替代异步存储持久化，以简化系统实现。这可能会牺牲一些性能，但正确性始终比性能更重要。
 
-{{< figure src="/images/posts/cncf/719-analysis-of-xline-jepsen-tests/02-async-persistence.svg" caption="异步持久化的两条翻车路径：左边是命令 ID 与日志索引两套坐标系对不上，右边是 KV 先落盘导致重启后同一命令被执行两次。" >}}
+![异步持久化的两条翻车路径：左边是命令 ID 与日志索引两套坐标系对不上，右边是 KV 先落盘导致重启后同一命令被执行两次。](/images/posts/cncf/719-analysis-of-xline-jepsen-tests/02-async-persistence.svg)
 
 ### Revision 生成
 
@@ -193,7 +193,7 @@ follower 随后等待系统状态达到该信息所表示的位置，然后执�
 
 这实际上与 Generalized Paxos [5] 的实现非常相似，二者都利用命令之间的可交换性来优化请求延迟。可交换性决定了记录在 witness 上的命令的这两个特征。可交换意味着两条命令修改的 key 不能重叠，不可交换的命令必须串行执行。可交换的命令可以并发执行，也就意味着它们之间没有顺序。
 
-{{< figure src="/images/posts/cncf/719-analysis-of-xline-jepsen-tests/01-curp-vs-raft.svg" caption="Raft 与 CURP 的往返次数差异：Raft 必须先复制再提交，CURP 只要在多数 witness 上记下命令即可在 leader 直接执行，但也因此失去了命令的全局顺序。" >}}
+![Raft 与 CURP 的往返次数差异：Raft 必须先复制再提交，CURP 只要在多数 witness 上记下命令即可在 leader 直接执行，但也因此失去了命令的全局顺序。](/images/posts/cncf/719-analysis-of-xline-jepsen-tests/01-curp-vs-raft.svg)
 
 #### 旧实现分析
 

@@ -38,9 +38,9 @@
 
 过去几年里，我看到这些价值观体现在大大小小的决策和行动中。我们坚持招聪明、投入的人，他们在意我们的文化，并愿意帮助这套文化扩展和演进。我们践行彻底的透明，把信息分享给整个团队——这是让分布式团队结构能够成功的核心要素之一。我们也相信「respectfully empowered（被尊重的授权）」这件事的价值。这意味着我们的团队以自主的方式工作，每个人在项目、产品和公司方向上都有真正的话语权。
 
-在我看来，Grafana Labs 的成功来自我们对自身文化愿景的忠实——当然，来自行业的一些赞誉也无伤大雅。看到自己的努力被展示、被认可，感觉很好。我们也很感激其他人同样看到了我们究竟有多特别。（P.S. [我们在招人](/about/careers/?pg=we-think-grafana-labs-has-built-something-special-and-two-prestigious-lists-agree&plcmt=in-text)！）
+在我看来，Grafana Labs 的成功来自我们对自身文化愿景的忠实——当然，来自行业的一些赞誉也无伤大雅。看到自己的努力被展示、被认可，感觉很好。我们也很感激其他人同样看到了我们究竟有多特别。（P.S. [我们在招人](https://grafana.com/about/careers/?pg=we-think-grafana-labs-has-built-something-special-and-two-prestigious-lists-agree&plcmt=in-text)！）
 
-*进一步了解 [Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt) 和我们的 [remote-first 文化](/categories/culture/?pg=blog&plcmt=body-txt)，并访问我们的[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)，了解如何成为一名正式的 Grafanista。*
+*进一步了解 [Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt) 和我们的 [remote-first 文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)，并访问我们的[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)，了解如何成为一名正式的 Grafanista。*
 
 ---
 

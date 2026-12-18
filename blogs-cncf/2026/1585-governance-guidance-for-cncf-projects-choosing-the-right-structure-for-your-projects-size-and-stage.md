@@ -122,8 +122,7 @@ CNCF 的[项目模板仓库](https://github.com/cncf/project-template)提供了�
 
 *在 72 个 CNCF 项目中，这是观察到的、对可持续多样性最强的预测因子。* 完全没有组织平衡机制的项目，最有可能在毕业后经历治理集中。
 
-{{< figure src="/images/posts/cncf/1585-governance-guidance-for-cncf-projects-choosing-the-right-structure-for-your-projects-size-and-stage/01-docs-vs-mechanism.svg"
-    caption="同样是「有治理文档」，区别在文档里装的是流程描述还是能约束行为的机制：组织平衡投票、可执行的 emeritus 流程与贡献者阶梯，才让多样性不随人员流动而消失。" >}}
+![同样是「有治理文档」，区别在文档里装的是流程描述还是能约束行为的机制：组织平衡投票、可执行的 emeritus 流程与贡献者阶梯，才让多样性不随人员流动而消失。](/images/posts/cncf/1585-governance-guidance-for-cncf-projects-choosing-the-right-structure-for-your-projects-size-and-stage/01-docs-vs-mechanism.svg)
 
 > 💡 **译注**：为什么「组织平衡投票」这个看起来只是选举细节的机制，会被 TOC 称为最强的多样性预测因子？因为它把「影响力」从**人头**解耦成了**组织**：一家公司可以雇 10 个维护者，但在治理决策上仍只有 1–2 票。这与开源项目最常见的衰退路径直接对应——主导组织投入更多工程师 → 维护者名单被填满 → 外部贡献者发现晋升无望而离开 → 名单上剩下的名字越来越单一。而把机制严格限定在「治理决策」、把技术决策留给 lazy consensus，是为了不把工程效率一起牺牲掉：代码评审按能力和上下文走，不按雇主走。
 

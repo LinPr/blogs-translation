@@ -80,7 +80,7 @@ UPDATE pgbench_accounts SET abalance = abalance + 1 WHERE aid = :aid;
 
 有一点限定很重要：这些结果只适用于这个负载和这些存储配置。EBS 一侧用的是按 3,000 IOPS 配置的 baseline gp3，换一种 EBS 配置很可能得到不同的结果。
 
-{{< figure src="/images/posts/clickhouse/blog-0752-posette-talk-recap-postgres-isnt-slow-your-storage-is/01-compare.svg" caption="同一份负载下 37 ms 事务延迟的去向：EBS 多出来的时间几乎全在等待存储（页读取、WAL fsync、锁与调度排队），CPU 工作两边都只有约 2 ms。" >}}
+![同一份负载下 37 ms 事务延迟的去向：EBS 多出来的时间几乎全在等待存储（页读取、WAL fsync、锁与调度排队），CPU 工作两边都只有约 2 ms。](/images/posts/clickhouse/blog-0752-posette-talk-recap-postgres-isnt-slow-your-storage-is/01-compare.svg)
 
 ### 解释这个差距
 

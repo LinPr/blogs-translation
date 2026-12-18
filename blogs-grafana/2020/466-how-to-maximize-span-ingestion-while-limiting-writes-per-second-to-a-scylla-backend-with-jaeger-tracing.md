@@ -53,7 +53,7 @@ Jaeger 是开源的！[schema](https://github.com/jaegertracing/jaeger/blob/mast
 
 下图把「一条 span」到「多行索引写入」的放大关系画出来：
 
-{{< figure src="/images/posts/grafana/466-how-to-maximize-span-ingestion-while-limiting-writes-per-second-to-a-scylla-backend-with-jaeger-tracing/01-write-amplification.svg" caption="一条 span 写入 Jaeger + Scylla 的放大路径：固定 5 条索引行（service、service/operation、trace、2 条 duration）加上 N 条 tag 索引行，整体再乘 2 倍复制因子。" >}}
+![一条 span 写入 Jaeger + Scylla 的放大路径：固定 5 条索引行（service、service/operation、trace、2 条 duration）加上 N 条 tag 索引行，整体再乘 2 倍复制因子。](/images/posts/grafana/466-how-to-maximize-span-ingestion-while-limiting-writes-per-second-to-a-scylla-backend-with-jaeger-tracing/01-write-amplification.svg)
 
 每个人的分布都会略有不同（取决于你每条 span 的平均 tag 数），但在 Grafana Labs，我们大部分写入毫不意外地来自 tag 索引：40k/秒。上面的分析被证明是准确的：我们写到 service name、service operation、trace 索引的约 8k/秒，写到 duration 索引的约 16k/秒。
 
@@ -113,7 +113,7 @@ if ok {
 
 总的来说，我们对 Scylla 在 Grafana Labs 的性能和稳定性很满意。用 Scylla 3.1.1，我们搭起一个集群然后好几个月没管它——这期间它一般扛着 175k 写入/秒，甚至达到过约 250k 写入/秒。如果做了[正确的配置](https://github.com/scylladb/scylla-operator/blob/master/docs/gke.md)，我们还会看到更好的性能。
 
-如果你想更深入了解用 Jaeger、Loki 和 Grafana 做分布式追踪，可以参加我 8 月 6 日的网络研讨会「Introduction to distributed tracing」。可以[在这里注册](/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=jaeger-scylla-blog)，观看直播或获取录播链接。
+如果你想更深入了解用 Jaeger、Loki 和 Grafana 做分布式追踪，可以参加我 8 月 6 日的网络研讨会「Introduction to distributed tracing」。可以[在这里注册](https://grafana.com/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=jaeger-scylla-blog)，观看直播或获取录播链接。
 
 最后一点：一定要利用 Jaeger 的配置选项来减少写往后端的写入量，这样你就能摄入更多 span，更好地服务你的开发者！
 

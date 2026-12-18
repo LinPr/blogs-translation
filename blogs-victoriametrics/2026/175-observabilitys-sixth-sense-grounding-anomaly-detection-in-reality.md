@@ -230,11 +230,11 @@ reader:
 
 ## 参考资料
 
-1. 申请免费的 vmanomaly [试用许可证](/products/enterprise/trial)。
-2. [Time Series 数据的异常检测：入门（第 1 部分）](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/)。
-3. [Time Series 数据的异常检测：异常类型（第 2 部分）](/blog/victoriametrics-anomaly-detection-handbook-chapter-2/)。
-4. [Time Series 数据的异常检测：技术与模型（第 3 部分）](/blog/victoriametrics-anomaly-detection-handbook-chapter-3/)。
-5. VictoriaMetrics 关于异常检测的[新闻与更新](/tags/anomaly-detection/)。
+1. 申请免费的 vmanomaly [试用许可证](https://victoriametrics.com/products/enterprise/trial)。
+2. [Time Series 数据的异常检测：入门（第 1 部分）](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/)。
+3. [Time Series 数据的异常检测：异常类型（第 2 部分）](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-2/)。
+4. [Time Series 数据的异常检测：技术与模型（第 3 部分）](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-3/)。
+5. VictoriaMetrics 关于异常检测的[新闻与更新](https://victoriametrics.com/tags/anomaly-detection/)。
 6. 阅读 vmanomaly [文档](https://docs.victoriametrics.com/anomaly-detection/)。
 7. 试用 [vmanomaly MCP server](https://github.com/VictoriaMetrics/mcp-vmanomaly)。
 8. [为你的 LLM 配备 VictoriaMetrics skills](https://github.com/VictoriaMetrics/skills)。
@@ -252,12 +252,12 @@ reader:
 
 **AI 会取代传统监控与告警吗？** 不会。AI 驱动的异常检测是对现有 dashboard、告警与 SLO 的补充，而不是替代。机器学习帮助更智能地识别异常行为，而传统监控对完整的可观测性依然不可或缺。
 
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [observability](/blog/tags/observability/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [machine learning](/blog/tags/machine-learning/)
-- [MCP](/blog/tags/mcp/)
-- [AI agents](/blog/tags/ai-agents/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [machine learning](https://victoriametrics.com/blog/tags/machine-learning/)
+- [MCP](https://victoriametrics.com/blog/tags/mcp/)
+- [AI agents](https://victoriametrics.com/blog/tags/ai-agents/)
 
 ---
 

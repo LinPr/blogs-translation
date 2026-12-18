@@ -58,8 +58,7 @@ API 网关可以为请求访问系统中所有 Web 服务提供单一入口，�
 
 这条链路的结构可以简化成这样：
 
-{{< figure src="/images/posts/cncf/307-migrating-from-opentracing-to-opentelemetry/02-trace-propagation.svg"
-    caption="一次请求穿过 Frontend、Tyk API Gateway 和两个后端服务；每个组件各产生一段 span，靠 HTTP header 里透传的 traceparent 拼成同一条链路。" >}}
+![一次请求穿过 Frontend、Tyk API Gateway 和两个后端服务；每个组件各产生一段 span，靠 HTTP header 里透传的 traceparent 拼成同一条链路。](/images/posts/cncf/307-migrating-from-opentracing-to-opentelemetry/02-trace-propagation.svg)
 
 ## 可观测性是云原生软件的必备特性
 
@@ -103,8 +102,7 @@ OpenTelemetry 有很多相互配合的部分，共同帮助你插桩、生成、
 
 三条路径的差别可以这样概括：
 
-{{< figure src="/images/posts/cncf/307-migrating-from-opentracing-to-opentelemetry/01-migration-options.svg"
-    caption="三种迁移路径：bridge 保留插桩代码、Collector 在链路上转换格式、重写插桩；后两者会分别引入额外运维组件与最大改造成本。" >}}
+![三种迁移路径：bridge 保留插桩代码、Collector 在链路上转换格式、重写插桩；后两者会分别引入额外运维组件与最大改造成本。](/images/posts/cncf/307-migrating-from-opentracing-to-opentelemetry/01-migration-options.svg)
 
 ## （重新）给服务插桩前该问自己的五个问题
 

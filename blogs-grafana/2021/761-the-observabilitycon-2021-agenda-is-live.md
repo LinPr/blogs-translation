@@ -21,41 +21,41 @@
 
 ---
 
-距离 ObservabilityCON 2021 开幕只剩一个多月，我们很高兴公布这场为期三天的线上活动的[初步议程](/about/events/observabilitycon/2021/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text#agenda?pg=blog)。今年的会议将在 11 月 8 日至 10 日举行，包含 20 场演讲，讲者来自世界各地。
+距离 ObservabilityCON 2021 开幕只剩一个多月，我们很高兴公布这场为期三天的线上活动的[初步议程](https://grafana.com/about/events/observabilitycon/2021/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text#agenda?pg=blog)。今年的会议将在 11 月 8 日至 10 日举行，包含 20 场演讲，讲者来自世界各地。
 
-关于可观测性驱动开发、把 Prometheus 与遗留监控体系桥接、IoT SecOps，以及 Grafana、[Prometheus](/oss/prometheus/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text)、[Loki](/oss/loki/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text)、[Tempo](/oss/tempo/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text) 最新特性与动态的演讲，都不容错过。
+关于可观测性驱动开发、把 Prometheus 与遗留监控体系桥接、IoT SecOps，以及 Grafana、[Prometheus](https://grafana.com/oss/prometheus/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text)、[Loki](https://grafana.com/oss/loki/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text)、[Tempo](https://grafana.com/oss/tempo/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text) 最新特性与动态的演讲，都不容错过。
 
 我们希望你和我们一样期待！话不多说，下面是你可以期待的内容预览。
 
 ## 来自 Grafana Labs 团队
 
-### [主题演讲：可观测性是一段旅程](/go/observabilitycon/2021/keynote/?pg=blog&plcmt=body-txt)
+### [主题演讲：可观测性是一段旅程](https://grafana.com/go/observabilitycon/2021/keynote/?pg=blog&plcmt=body-txt)
 
 在 ObservabilityCON 2021 的官方开场中，我们会回顾过去一年，分享来自社区的可观测性成功案例，并带来一些令人兴奋的发布。
 
-### [在 Grafana 的第一块玻璃面板之下统一你的端到端可观测性工作流](/go/observabilitycon/2021/grafana-observability/?pg=blog&plcmt=body-txt)
+### [在 Grafana 的第一块玻璃面板之下统一你的端到端可观测性工作流](https://grafana.com/go/observabilitycon/2021/grafana-observability/?pg=blog&plcmt=body-txt)
 
 在这场演讲中，我们会讨论近期把 Prometheus 风格告警与 Alertmanager 集成进 Grafana 的进展，并分享如何管理这些信号、告警与事件，从而构建高效的故障管理（incident management）工作流。
 
-### [工作坊与培训](/about/events/observabilitycon/2021/workshops/?pg=blog&plcmt=body-txt)
+### [工作坊与培训](https://grafana.com/about/events/observabilitycon/2021/workshops/?pg=blog&plcmt=body-txt)
 
 今年的 ObservabilityCON，我们提供 Prometheus 中级动手培训，以及针对 Prometheus 与 Loki 的工作坊。这些名额很快会被抢完，请务必尽早报名！
 
 ## 来自社区
 
-### [JPMorgan Chase 的可观测性驱动开发](/go/observabilitycon/2021/observability-driven-development-jpmc/?pg=blog&plcmt=body-txt)
+### [JPMorgan Chase 的可观测性驱动开发](https://grafana.com/go/observabilitycon/2021/observability-driven-development-jpmc/?pg=blog&plcmt=body-txt)
 
 开发者是创作者，不是流水线工人。在这场演讲中，JPMorgan Chase 平台工程执行总监 Vinodh Ravi 将演示：如何在一个用 OpenTelemetry 插桩的分布式系统上做实验——用 k6 模拟负载、用 Gremlin 制造混沌场景，然后借助 Loki 与 Tempo 原生的数据关联能力，自动从实验中收集洞察。这些观测结果会被送回团队做进一步分析，从而形成一个反馈回路，有效地把韧性测试左移。结果如何？把数据、反馈与协作结合起来，缩短了发现问题的耗时。
 
-### [用 k6 与 Grafana 把性能测试构建进 CI 流水线](/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=body-txt)
+### [用 k6 与 Grafana 把性能测试构建进 CI 流水线](https://grafana.com/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=body-txt)
 
 性能测试是构建快速、可靠 Web 服务不可或缺的一环。Vonage 的 QA 架构师 Matthew Churcher 将讨论如何用负载测试工具 k6、Grafana 与 GitHub Actions，在每次提交上跑性能测试。这场演讲说明：把测试加进软件构建流水线可以又快又省，既不用大笔投入，也不必占用所有工程师的时间。
 
-### [IoT 间谍：用 Telegraf、InfluxDB 与 Grafana 做智能设备的安全指标](/go/observabilitycon/2021/security-metrics-smart-devices/?pg=blog&plcmt=body-txt)
+### [IoT 间谍：用 Telegraf、InfluxDB 与 Grafana 做智能设备的安全指标](https://grafana.com/go/observabilitycon/2021/security-metrics-smart-devices/?pg=blog&plcmt=body-txt)
 
 物联网（IoT）设备无处不在，家里、办公室、公共场所都有。然而由于上市节奏快、安全测试资源不足，这些设备往往缺少安全特性。网络自动化工程师 Xenia Mountrouidou 将展示一组基于 IoT 通用特征的新型安全指标，这些特征与安全能力相关；同时展示一套架构，用 Telegraf、InfluxDB、Grafana（TIG）栈来采集、可视化、关联这些指标并对其告警。这套架构的目标是让 IoT 安全变得透明、可度量。该项目以家庭助理设备、网络摄像头、智能灯与智能插座、手机为测试床，让我们得以观察 IoT 设备在「我们不用它们的时候」都在做些什么。
 
-### [学习 Grafana Loki 的技巧：在 Kubernetes 环境中做规模化分布式日志](/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=blog&plcmt=body-txt)
+### [学习 Grafana Loki 的技巧：在 Kubernetes 环境中做规模化分布式日志](https://grafana.com/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=blog&plcmt=body-txt)
 
 采集并理解日志是一件复杂的事。
 
@@ -67,7 +67,7 @@
 
 ## ObservabilityCON 见！
 
-查看完整的 [ObservabilityCON 2021 日程](/about/events/observabilitycon/2021/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text#agenda?pg=blog&plcmt=body-txt)！如果还没注册，[现在就免费报名](/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt)。
+查看完整的 [ObservabilityCON 2021 日程](https://grafana.com/about/events/observabilitycon/2021/?pg=the-observabilitycon-2021-agenda-is-live&plcmt=in-text#agenda?pg=blog&plcmt=body-txt)！如果还没注册，[现在就免费报名](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt)。
 
 ## 总结
 

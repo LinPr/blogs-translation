@@ -114,8 +114,7 @@ Alex 的新功能在预发环境失败了——他开发时用的那个函数在
 
 下图示意这套约束如何切断「直接改环境」这条漂移主路径：
 
-{{< figure src="/images/posts/cncf/510-from-chaos-to-consistency-a-comprehensive-approach-to-maintaining-a-drift-free-infrastructure/01-ssot-loop.svg"
-    caption="变更只能落在单一事实来源（蓝图）上，再由自动化护栏审计并下发到各环境；最后一步是持续对账——把实际状态与蓝图比对，发现偏离就回滚或重新同步。" >}}
+![变更只能落在单一事实来源（蓝图）上，再由自动化护栏审计并下发到各环境；最后一步是持续对账——把实际状态与蓝图比对，发现偏离就回滚或重新同步。](/images/posts/cncf/510-from-chaos-to-consistency-a-comprehensive-approach-to-maintaining-a-drift-free-infrastructure/01-ssot-loop.svg)
 
 ### 单一事实来源有哪些特征？
 

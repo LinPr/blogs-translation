@@ -36,8 +36,7 @@ SELinux 给容器带来的隔离靠的是给文件打标签：Pod 只能读写�
 
 下图对比了这两条路径：左边的成本是 O(文件数)，右边的成本是 O(1)。
 
-{{< figure src="/images/posts/kubernetes/502-kubernetes-1-27-efficient-selinux-relabeling-beta/01-relabel-paths.svg"
-    caption="递归 relabel 由容器运行时逐文件执行，文件越多越慢且远端存储的每次写入都要走网络；挂载时用 context= 则把这件事下推给内核与卷驱动，在 mount 那一刻一次性完成，此后新写入的文件也自动继承标签。" >}}
+![递归 relabel 由容器运行时逐文件执行，文件越多越慢且远端存储的每次写入都要走网络；挂载时用 context= 则把这件事下推给内核与卷驱动，在 mount 那一刻一次性完成，此后新写入的文件也自动继承标签。](/images/posts/kubernetes/502-kubernetes-1-27-efficient-selinux-relabeling-beta/01-relabel-paths.svg)
 
 ## 使用挂载选项的改进
 
@@ -46,13 +45,13 @@ SELinux 给容器带来的隔离靠的是给文件打标签：Pod 只能读写�
 1. 操作系统必须支持 SELinux。
 
    如果没有检测到 SELinux 支持，kubelet 和容器运行时不会对 SELinux 做任何处理。
-2. [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) `ReadWriteOncePod` 和 `SELinuxMountReadWriteOncePod` 必须启用。这些 feature gate 在 Kubernetes 1.27 中是 Beta，在 1.25 中是 Alpha。
+2. [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `ReadWriteOncePod` 和 `SELinuxMountReadWriteOncePod` 必须启用。这些 feature gate 在 Kubernetes 1.27 中是 Beta，在 1.25 中是 Alpha。
 
    只要其中任何一个 feature gate 被禁用，SELinux 标签就始终由容器运行时通过递归遍历卷（或其 subPath）来应用。
-3. Pod 必须在其 [Pod Security Context](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context) 中至少设置了 `seLinuxOptions.level`，或者所有 Pod 容器都在各自的 [Security Context](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1) 中设置了它。Kubernetes 会从操作系统默认值中读取默认的 `user`、`role` 和 `type`（通常是 `system_u`、`system_r` 和 `container_t`）。
+3. Pod 必须在其 [Pod Security Context](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context) 中至少设置了 `seLinuxOptions.level`，或者所有 Pod 容器都在各自的 [Security Context](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1) 中设置了它。Kubernetes 会从操作系统默认值中读取默认的 `user`、`role` 和 `type`（通常是 `system_u`、`system_r` 和 `container_t`）。
 
    如果 Kubernetes 连 SELinux 的 `level` 都不知道，容器运行时会在卷挂载**之后**分配一个随机的 level。这种情况下容器运行时仍会递归地给卷重打标签。
-4. 卷必须是访问模式为 [Access Mode](/docs/concepts/storage/persistent-volumes/#access-modes) `ReadWriteOncePod` 的持久卷。
+4. 卷必须是访问模式为 [Access Mode](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) `ReadWriteOncePod` 的持久卷。
 
    这是初始实现的限制。如前所述，两个 Pod 可以有不同的 SELinux 标签，同时仍然使用同一个卷，只要它们使用该卷不同的 `subPath`。当卷被**挂载**并带上 SELinux 标签时，这个用例不可能实现，因为整个卷都被挂载了，而大多数文件系统不支持把单个卷以多个 SELinux 标签多次挂载。
 
@@ -61,7 +60,7 @@ SELinux 给容器带来的隔离靠的是给文件打标签：Pod 只能读写�
 
    以下 in-tree 卷插件支持使用 SELinux 挂载选项进行挂载：`fc`、`iscsi` 和 `rbd`。
 
-   支持使用 SELinux 挂载选项进行挂载的 CSI driver 必须在其 [CSIDriver](/docs/reference/kubernetes-api/config-and-storage-resources/csi-driver-v1/) 实例中设置 `seLinuxMount` 字段来声明这一点。
+   支持使用 SELinux 挂载选项进行挂载的 CSI driver 必须在其 [CSIDriver](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/csi-driver-v1/) 实例中设置 `seLinuxMount` 字段来声明这一点。
 
    由其他卷插件或不设置 `seLinuxMount: true` 的 CSI driver 管理的卷，将由容器运行时递归地重打标签。
 

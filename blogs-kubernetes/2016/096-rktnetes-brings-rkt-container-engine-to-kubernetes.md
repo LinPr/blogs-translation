@@ -51,7 +51,7 @@ rkt 并不实现一个单体的容器管理守护进程。（值得注意的是�
 
 下图对比两种 stage1 的边界差异：
 
-{{< figure src="/images/posts/kubernetes/096-rktnetes-brings-rkt-container-engine-to-kubernetes/02-compare.svg" caption="同一个 rkt，同一份镜像：默认 stage1 让容器与同机其他容器共享内核，隔离靠 namespace/cgroup；KVM stage1 则把每个容器放进自己的虚拟机，各自拥有独立内核。" >}}
+![同一个 rkt，同一份镜像：默认 stage1 让容器与同机其他容器共享内核，隔离靠 namespace/cgroup；KVM stage1 则把每个容器放进自己的虚拟机，各自拥有独立内核。](/images/posts/kubernetes/096-rktnetes-brings-rkt-container-engine-to-kubernetes/02-compare.svg)
 
 目前，rktnetes 可以通过设置 kubelet 的 --rkt-stage1-image 选项，用 KVM stage1 让节点上所有容器都以 VM 隔离运行。也有实验性工作尝试按 Pod 选择 stage1 隔离方案——通过一个 Kubernetes annotation 声明该 Pod 适用的 stage1。KVM 容器与标准 Linux 容器可以混跑在同一个集群中。
 
@@ -61,7 +61,7 @@ rkt 并不实现一个单体的容器管理守护进程。（值得注意的是�
 
 下图是删除 docker 角色后的控制路径与只读路径：
 
-{{< figure src="/images/posts/kubernetes/096-rktnetes-brings-rkt-container-engine-to-kubernetes/01-flow.svg" caption="rktnetes 把「写」与「读」拆开：kubelet 通过 systemd 启停 Pod 进程，通过独立的 api-service 读取容器元数据与日志。" >}}
+![rktnetes 把「写」与「读」拆开：kubelet 通过 systemd 启停 Pod 进程，通过独立的 api-service 读取容器元数据与日志。](/images/posts/kubernetes/096-rktnetes-brings-rkt-container-engine-to-kubernetes/01-flow.svg)
 
 #### 管理微服务生命周期
 
@@ -79,11 +79,11 @@ Pod 日志被写入 journal 文件后，同样由 api-service 提供给 `kubectl
 
 那么今天你能用 rktnetes 做什么？目前 rktnetes 通过了[全部适用的 Kubernetes「端到端」（即「e2e」）测试](http://storage.googleapis.com/kubernetes-test-history/static/suite-rktnetes:kubernetes-e2e-gce.html)，向 cAdvisor 提供标准指标，用 [CNI](https://github.com/containernetworking/cni) 管理网络，处理按容器/按 Pod 的日志，并自动垃圾回收旧容器和镜像。跑在 rkt 上的 Kubernetes 已经为集群提供了超出一个模块化、灵活容器运行时「基本盘」的能力，而且它已经是 CoreOS 开发环境中的功能组成部分。
 
-开发者与早期采用者可以按 [rktnetes 说明](/docs/getting-started-guides/rkt/notes/)里列出的已知问题，了解试用时会遇到哪些褶皱和颠簸。这份清单按高层模块归组了让 rktnetes 达到与现有容器运行时和 API 同等功能所需的各项工作。我们也希望你在自己的 Kubernetes 集群里试试 rktnetes。
+开发者与早期采用者可以按 [rktnetes 说明](https://kubernetes.io/docs/getting-started-guides/rkt/notes/)里列出的已知问题，了解试用时会遇到哪些褶皱和颠簸。这份清单按高层模块归组了让 rktnetes 达到与现有容器运行时和 API 同等功能所需的各项工作。我们也希望你在自己的 Kubernetes 集群里试试 rktnetes。
 
 #### 今天就用 rkt 跑 Kubernetes
 
-入门指南[*Running Kubernetes on rkt*](/docs/getting-started-guides/rkt/)一步步走完了拉起一个 rktnetes 集群的过程，从 kubelet --container-runtime=rkt 到网络配置再到启动 Pod。这篇入门文档还概述了用 Kubernetes 的 kube-up.sh 脚本在 GCE 上启动集群所需的配置。
+入门指南[*Running Kubernetes on rkt*](https://kubernetes.io/docs/getting-started-guides/rkt/)一步步走完了拉起一个 rktnetes 集群的过程，从 kubelet --container-runtime=rkt 到网络配置再到启动 Pod。这篇入门文档还概述了用 Kubernetes 的 kube-up.sh 脚本在 GCE 上启动集群所需的配置。
 
 最近的工作还旨在让 rktnetes 集群的创建容易得多。虽然尚未合并，但有一个[进行中的 pull request 引入了单一的 rktnetes 配置开关](https://github.com/coreos/coreos-kubernetes/pull/551)，在用 [coreos-kubernetes](https://github.com/coreos/coreos-kubernetes#kubernetes-on-coreos) 配置工具部署 Kubernetes 集群时，可用它选择 rkt 作为容器引擎。你也可以看看 [rktnetes workshop 项目](https://github.com/coreos/rkt8s-workshop)，它只要一条 `vagrant up` 命令，就能在几乎任何开发者工作站上拉起一个单节点的 rktnetes 集群。
 

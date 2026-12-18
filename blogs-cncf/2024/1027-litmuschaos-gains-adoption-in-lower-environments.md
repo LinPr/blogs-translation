@@ -26,8 +26,7 @@
 
 下图示意这种「韧性左移」的路径：
 
-{{< figure src="/images/posts/cncf/1027-litmuschaos-gains-adoption-in-lower-environments/01-shift-left.svg"
-    caption="韧性左移：同一套混沌实验越早执行，修复成本越低；三家企业的切入点分别落在开发、非生产集群与预生产 QA 阶段。" >}}
+![韧性左移：同一套混沌实验越早执行，修复成本越低；三家企业的切入点分别落在开发、非生产集群与预生产 QA 阶段。](/images/posts/cncf/1027-litmuschaos-gains-adoption-in-lower-environments/01-shift-left.svg)
 
 ## 更多企业继续在低层环境中采用 LitmusChaos
 

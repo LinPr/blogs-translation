@@ -23,11 +23,11 @@
 
 「后地理化」的文化，不只是把名字对上脸。
 
-在这里，[Grafana Labs 团队](/about/team?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)还把照片对上了工位。
+在这里，[Grafana Labs 团队](https://grafana.com/about/team?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)还把照片对上了工位。
 
-来看看这些工位吧——最近几个 Grafana [版本](/blog/2019/05/22/grafana-v6.2-released/?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)和[产品](/grafana?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)就是在这里开发的。
+来看看这些工位吧——最近几个 Grafana [版本](https://grafana.com/blog/2019/05/22/grafana-v6.2-released/?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)和[产品](https://grafana.com/grafana?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)就是在这里开发的。
 
-你会看到的是：Grafana Labs 团队不仅擅长[做 dashboard](/dashboards?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)、支撑[托管服务](/enterprise?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)、举办[大会](https://www.grafanacon.org/)，他们对自己家里办公室的各种改造小技巧也颇有心得，正是这些技巧让工位变得有个人色彩。
+你会看到的是：Grafana Labs 团队不仅擅长[做 dashboard](https://grafana.com/dashboards?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)、支撑[托管服务](https://grafana.com/enterprise?pg=inside-grafana-labs-our-workspaces-revealed&plcmt=in-text)、举办[大会](https://www.grafanacon.org/)，他们对自己家里办公室的各种改造小技巧也颇有心得，正是这些技巧让工位变得有个人色彩。
 
 ### Dan Cech，平台服务副总裁
 

@@ -43,8 +43,7 @@
 
 与默认流程相比，这个扩展版本在 Kubernetes 集群里多加了一个 Argo CD 组件。Argo CD Image Updater 组件检查镜像仓库中是否存在更新版本的容器镜像。如果识别到这样的版本，该组件会直接或间接地更新正在运行的应用。下一节我们会深入 Argo CD Image Updater 的配置选项以及该组件的实现。
 
-{{< figure src="/images/posts/cncf/651-extending-gitops-effortless-continuous-integration-and-deployment-on-kubernetes/01-default-vs-extended.svg"
-    caption="默认 GitOps 与扩展 GitOps 的差异：扩展方案并没有替换任何环节，只在比对 loop 上多加了一个「镜像是否有新版」的输入。" >}}
+![默认 GitOps 与扩展 GitOps 的差异：扩展方案并没有替换任何环节，只在比对 loop 上多加了一个「镜像是否有新版」的输入。](/images/posts/cncf/651-extending-gitops-effortless-continuous-integration-and-deployment-on-kubernetes/01-default-vs-extended.svg)
 
 ## 配置
 
@@ -377,8 +376,7 @@ ArgoCD Image Updater 会按约束周期性检查镜像仓库是否有更新版�
 
 为了演示，我决定禁用自动同步策略。如你所见，Argo CD Image Updater 把镜像 tag 从 `v1.0.0` 改成了 `v1.0.1`。
 
-{{< figure src="/images/posts/cncf/651-extending-gitops-effortless-continuous-integration-and-deployment-on-kubernetes/02-update-loop.svg"
-    caption="扩展后的部署闭环：updater 只在「发现新版本 → 改写版本号」这一段介入，同步与收敛仍由 Argo CD 完成。" >}}
+![扩展后的部署闭环：updater 只在「发现新版本 → 改写版本号」这一段介入，同步与收敛仍由 Argo CD 完成。](/images/posts/cncf/651-extending-gitops-effortless-continuous-integration-and-deployment-on-kubernetes/02-update-loop.svg)
 
 ## 结论
 

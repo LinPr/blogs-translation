@@ -51,7 +51,7 @@
 3. 与 Python 的集成程度有限，难以实现 Python UDF 和支持对 Pandas DataFrame 做 SQL 查询。
 4. 最重要的是，它不够优雅 ????
 
-{{< figure src="/images/posts/clickhouse/blog-0165-chdb-embedded-clickhouse-rocket-engine-on-a-bicycle/01-compare.svg" caption="两条实现路线的取舍：包二进制让每次查询都付出进程启动与管道拷贝的代价，编进 so 才能做到零拷贝并支持 UDF 与 DataFrame。" >}}
+![两条实现路线的取舍：包二进制让每次查询都付出进程启动与管道拷贝的代价，编进 so 才能做到零拷贝并支持 UDF 与 DataFrame。](/images/posts/clickhouse/blog-0165-chdb-embedded-clickhouse-rocket-engine-on-a-bicycle/01-compare.svg)
 
 得益于 ClickHouse 结构良好的代码库，我在春节期间——要么在吃饭，要么在啃 ClickHouse 那 90 万行代码——成功做出了一个原型。
 

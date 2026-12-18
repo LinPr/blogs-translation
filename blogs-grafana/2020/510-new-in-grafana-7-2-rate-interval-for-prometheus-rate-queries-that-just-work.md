@@ -20,9 +20,9 @@
 
 ---
 
-用 `rate()` 时该选多大的 range？这不仅是 [Robust Perception 博客](https://www.robustperception.io/what-range-should-i-use-with-rate)里那篇经典文章的主题，也是 PromQL——[Prometheus](/oss/prometheus/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text) 的查询语言——被问得最多的问题之一。我把它做成了自己在 [GrafanaCONline 2020 演讲](/go/grafanaconline/prometheus-rate-queries-in-grafana/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)的主题，如果你还没看过，欢迎去看。
+用 `rate()` 时该选多大的 range？这不仅是 [Robust Perception 博客](https://www.robustperception.io/what-range-should-i-use-with-rate)里那篇经典文章的主题，也是 PromQL——[Prometheus](https://grafana.com/oss/prometheus/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text) 的查询语言——被问得最多的问题之一。我把它做成了自己在 [GrafanaCONline 2020 演讲](https://grafana.com/go/grafanaconline/prometheus-rate-queries-in-grafana/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)的主题，如果你还没看过，欢迎去看。
 
-先说好消息：[上周三刚发布的 Grafana 7.2](/blog/2020/09/23/grafana-v7.2-released-with-custom-date-formats-new-transforms-and-overrides/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text) 引入了一个新变量 `$__rate_interval`。在绝大多数画 `rate` 查询的场景里，直接把它当作 range 就是正确选择。
+先说好消息：[上周三刚发布的 Grafana 7.2](https://grafana.com/blog/2020/09/23/grafana-v7.2-released-with-custom-date-formats-new-transforms-and-overrides/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text) 引入了一个新变量 `$__rate_interval`。在绝大多数画 `rate` 查询的场景里，直接把它当作 range 就是正确选择。
 
 下面我们深入一点，看看 `$__rate_interval` 是怎么选出正确的 range 的。
 
@@ -58,19 +58,19 @@
 
 由于我们看的是相当长的时间范围，旧的 `$__interval` 理应开箱即用。试一下：
 
-这很出人意料。我们本来期望每两小时出现一个 `rate` 峰值。峰值消失的原因很微妙：PromQL 里的 range selector 只会看严格位于指定区间内的样本。用 `$__interval` 时，各个区间是完美对齐的，也就是一个数据点区间的末端正好是下一个数据点区间的起点。然而这意味着，一个区间里最后一个样本与下一个区间里第一个样本之间的增量，永远不会被任何一次 `rate` 计算考虑进去。运气不好的话，恰好是你关心的那一次重要计数器增长，就这样被这个效应吞掉了。在我前面提到的那场[演讲](/go/grafanaconline/prometheus-rate-queries-in-grafana/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)结尾，你可以看到一个更详细的解释；而正如演讲中所承诺的，新的 `$__rate_interval` 又一次提供了解决方案：
+这很出人意料。我们本来期望每两小时出现一个 `rate` 峰值。峰值消失的原因很微妙：PromQL 里的 range selector 只会看严格位于指定区间内的样本。用 `$__interval` 时，各个区间是完美对齐的，也就是一个数据点区间的末端正好是下一个数据点区间的起点。然而这意味着，一个区间里最后一个样本与下一个区间里第一个样本之间的增量，永远不会被任何一次 `rate` 计算考虑进去。运气不好的话，恰好是你关心的那一次重要计数器增长，就这样被这个效应吞掉了。在我前面提到的那场[演讲](https://grafana.com/go/grafanaconline/prometheus-rate-queries-in-grafana/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)结尾，你可以看到一个更详细的解释；而正如演讲中所承诺的，新的 `$__rate_interval` 又一次提供了解决方案：
 
 再看一眼就会发现，这个魔法其实也很简单。`$__rate_interval` 在通常的 `$__interval` 之上多扩展了一个 scrape interval，好让相邻区间恰好重叠那么一点，从而保证完整覆盖所有计数器增长。（给高手的备注：这只在抓取确实发生在预期时间点时才成立。抖动越大，你越容易重新遇到问题。对于抓取延迟或缺失，很遗憾没有单一的「最优解」。这又是另一个故事了……）
 
-精彩的 [Grafana 文档](/docs/grafana/latest/features/datasources/prometheus/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text#using-__rate_interval-variable)把这篇博客的全部内容总结得很简洁：“`$__rate_interval` 变量被定义为 max( `$__interval` + *Scrape interval*, 4 \* *Scrape interval*)，其中 *Scrape interval* 是 *Min step* 设置（如果有设置的话），否则就是 Prometheus 数据源里设置的 *Scrape interval*（但忽略任何 *Min interval* 设置）。”
+精彩的 [Grafana 文档](https://grafana.com/docs/grafana/latest/features/datasources/prometheus/?pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text#using-__rate_interval-variable)把这篇博客的全部内容总结得很简洁：“`$__rate_interval` 变量被定义为 max( `$__interval` + *Scrape interval*, 4 \* *Scrape interval*)，其中 *Scrape interval* 是 *Min step* 设置（如果有设置的话），否则就是 Prometheus 数据源里设置的 *Scrape interval*（但忽略任何 *Min interval* 设置）。”
 
 下图把这条公式所针对的两个失败模式串起来看：
 
-{{< figure src="/images/posts/grafana/510-new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work/01-range-window.svg" caption="$__rate_interval 的取窗逻辑：面板的 range 先要满足「至少 4 倍 scrape interval」才能凑齐两个样本，还要比 $__interval 多出一个 scrape interval 才能覆盖相邻窗口交界处的计数器增长。" >}}
+![$__rate_interval 的取窗逻辑：面板的 range 先要满足「至少 4 倍 scrape interval」才能凑齐两个样本，还要比 $__interval 多出一个 scrape interval 才能覆盖相邻窗口交界处的计数器增长。](/images/posts/grafana/510-new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work/01-range-window.svg)
 
 `$__rate_interval` 的好处在于：即使你没有完全理解它的每一个细节，大多数情况下它也能“开箱即用”。如果你仍然遇到奇怪的问题，那希望你已把这篇博客收藏起来，回头再看一遍、加深理解。
 
-*[今天就可以下载 Grafana 7.2，或在云端试用](/get/?utm_source=blog&utm_campaign=v72&pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)**。*
+*[今天就可以下载 Grafana 7.2，或在云端试用](https://grafana.com/get/?utm_source=blog&utm_campaign=v72&pg=new-in-grafana-7-2-rate-interval-for-prometheus-rate-queries-that-just-work&plcmt=in-text)**。*
 
 ## 总结
 

@@ -39,8 +39,7 @@ Robot-Shop 运行着一套足够复杂的云原生架构，以支撑其百万级
 
 下图是这套服务的拓扑与各自的存储依赖：
 
-{{< figure src="/images/posts/cncf/668-root-cause-chronicles-connection-collapse/02-architecture.svg"
-    caption="Robot-Shop 的服务拓扑：Shipping 与 Ratings 共用 MySQL 这一类依赖，所以 RDS 一侧的连接耗尽会同时打到两个服务。" >}}
+![Robot-Shop 的服务拓扑：Shipping 与 Ratings 共用 MySQL 这一类依赖，所以 RDS 一侧的连接耗尽会同时打到两个服务。](/images/posts/cncf/668-root-cause-chronicles-connection-collapse/02-architecture.svg)
 
 ## 黑暗中的故障排查
 
@@ -143,8 +142,7 @@ spring.datasource.min-idle
 
 下图把这个闭环串起来——连接池参数取默认值，是它把一次「连接不复用」放大成了全局 5xx：
 
-{{< figure src="/images/posts/cncf/668-root-cause-chronicles-connection-collapse/01-failure-chain.svg"
-    caption="连接坍缩的放大闭环：空闲连接不回收 → 连接数打满 → 新连接被拒；前端超时过长让这个循环在早期完全没有外部信号。" >}}
+![连接坍缩的放大闭环：空闲连接不回收 → 连接数打满 → 新连接被拒；前端超时过长让这个循环在早期完全没有外部信号。](/images/posts/cncf/668-root-cause-chronicles-connection-collapse/01-failure-chain.svg)
 
 ## 关键收获
 

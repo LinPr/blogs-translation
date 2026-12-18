@@ -31,7 +31,7 @@
 >
 > 你可能注意到上一节的图中提到，只有 15% 的受访者在选择新的可观测性工具时把"AI 能力"列为优先项。本次调查是在 10 月到 1 月之间进行的，考虑到这个领域的发展速度，此后观点很可能已经发生变化。
 >
-> 同样值得一提的，是开源、可观测性与 AI 之间正在浮现的关系。Grafana Labs CTO Tom Wilkie 最近把[开源称作 AI 的"作弊代码"（cheat code）](https://www.cio.com/article/4134023/why-open-source-is-the-cheat-code-for-ai.html)。他指出 LLM 是在海量公开的开源项目信息上训练的，因此它们本质上"预装了如何与这些开放生态交互的知识"——这也加速了我们自己的 LLM [Grafana Assistant](/docs/grafana-cloud/machine-learning/assistant/?pg=observability-survey-oss-open-standards-2026&plcmt=in-text) 的开发。
+> 同样值得一提的，是开源、可观测性与 AI 之间正在浮现的关系。Grafana Labs CTO Tom Wilkie 最近把[开源称作 AI 的"作弊代码"（cheat code）](https://www.cio.com/article/4134023/why-open-source-is-the-cheat-code-for-ai.html)。他指出 LLM 是在海量公开的开源项目信息上训练的，因此它们本质上"预装了如何与这些开放生态交互的知识"——这也加速了我们自己的 LLM [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=observability-survey-oss-open-standards-2026&plcmt=in-text) 的开发。
 >
 > 我们也看到[我们的开源 MCP server](https://github.com/grafana/mcp-grafana) 受到很多关注，它让 AI agent 与 LLM 能够全面访问 Grafana 及其可观测性生态。显然，AI 与开源将继续相互塑造、相互影响，这绝对是值得持续关注的领域。
 

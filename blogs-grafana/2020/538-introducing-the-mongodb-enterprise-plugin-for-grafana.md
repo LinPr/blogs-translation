@@ -25,9 +25,9 @@
 
 MongoDB 是世界上最流行的 NoSQL 数据库之一，数百万开发者在用它存放应用数据——从电商交易到医院设备库存，从用户登录记录到[第一次世界大战的日记](https://www.mongodb.com/customers/national-archives?c=06a5dec49e)。MongoDB 数据库里堆着海量信息，SRE、软件工程师和高管都可以把它们可视化出来，从而更有效地经营业务。
 
-[Grafana](/oss/?pg=blog&plcmt=body-txt) dashboard 在叠加了上下文之后效果最好。举例来说，如果我能在看请求延迟上升的同时，把电商平台的交易量和交易时长、此前的那次软件发布、以及由此产生的支持工单并排放在一起，理解这次延迟上升的影响就会容易得多。
+[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) dashboard 在叠加了上下文之后效果最好。举例来说，如果我能在看请求延迟上升的同时，把电商平台的交易量和交易时长、此前的那次软件发布、以及由此产生的支持工单并排放在一起，理解这次延迟上升的影响就会容易得多。
 
-在 Grafana Labs，我们一直在努力通过新的数据源帮你构建丰富的上下文，比如 [ServiceNow](/blog/2020/10/01/new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text)、[GitHub](/blog/2020/09/21/how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text) 和 [Snowflake](/blog/2020/10/23/introducing-the-snowflake-enterprise-plugin-for-grafana/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text)，而我们很高兴能进一步扩充你可用的数据。我们[新的 MongoDB 数据源插件](/grafana/plugins/grafana-mongodb-datasource/?pg=blog&plcmt=body-txt)把 MongoDB 中存储的所有数据——包括用于监控 MongoDB 自身的诊断指标——开放给 Grafana 做可视化、探索和告警。
+在 Grafana Labs，我们一直在努力通过新的数据源帮你构建丰富的上下文，比如 [ServiceNow](https://grafana.com/blog/2020/10/01/new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text)、[GitHub](https://grafana.com/blog/2020/09/21/how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text) 和 [Snowflake](https://grafana.com/blog/2020/10/23/introducing-the-snowflake-enterprise-plugin-for-grafana/?pg=introducing-the-mongodb-enterprise-plugin-for-grafana&plcmt=in-text)，而我们很高兴能进一步扩充你可用的数据。我们[新的 MongoDB 数据源插件](https://grafana.com/grafana/plugins/grafana-mongodb-datasource/?pg=blog&plcmt=body-txt)把 MongoDB 中存储的所有数据——包括用于监控 MongoDB 自身的诊断指标——开放给 Grafana 做可视化、探索和告警。
 
 下面看看用这个 MongoDB 数据源能做些什么：
 
@@ -72,9 +72,9 @@ sample_mflix.movies.find({year: {$gt:2010}, released: {$ne: null}},{"released":1
 
 如果能一眼看到关于某部电影你想知道的一切，是不是很酷？海报、评分、获奖、评论、剧情、编剧、导演等等。我们可以做到！下面是一个 dashboard，只用了 Grafana 提供的标准面板。
 
-{{< figure src="/images/posts/grafana/538-introducing-the-mongodb-enterprise-plugin-for-grafana/01-query-path.svg" caption="插件的查询路径：Grafana 面板发出一条单行 MongoDB 查询，插件把它翻译成对数据库（或 Atlas）的 aggregate/find，再把结果按面板需要的时间序列或表格返回。" >}}
+![插件的查询路径：Grafana 面板发出一条单行 MongoDB 查询，插件把它翻译成对数据库（或 Atlas）的 aggregate/find，再把结果按面板需要的时间序列或表格返回。](/images/posts/grafana/538-introducing-the-mongodb-enterprise-plugin-for-grafana/01-query-path.svg)
 
-你可能注意到有一个用来选电影的下拉框。插件支持[模板变量](/docs/grafana/latest/variables?pg=blog&plcmt=body-txt)，这个功能就是靠它实现的。关于在 MongoDB 里使用模板变量，可以看我们的[文档](/grafana/plugins/grafana-mongodb-datasource?pg=blog&plcmt=body-txt)。
+你可能注意到有一个用来选电影的下拉框。插件支持[模板变量](https://grafana.com/docs/grafana/latest/variables?pg=blog&plcmt=body-txt)，这个功能就是靠它实现的。关于在 MongoDB 里使用模板变量，可以看我们的[文档](https://grafana.com/grafana/plugins/grafana-mongodb-datasource?pg=blog&plcmt=body-txt)。
 
 上面这些其实只碰到了「怎么可视化和观测数据」的表面，可能性是无穷的。接下来我们聊诊断。
 
@@ -99,11 +99,11 @@ sample_mflix.movies.find({year: {$gt:2010}, released: {$ne: null}},{"released":1
 
 借助 Grafana 的 MongoDB 插件，我们已经展示了不仅能快速可视化和观测 MongoDB 的数据，还能观测它的诊断指标。这样你就可以诊断问题、设置告警，在需要做调整之前提前知道——不只是让 MongoDB 保持运行，还要让它高效运行。
 
-MongoDB Enterprise 插件面向拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可证的用户。想了解更多、想上手，请看 [MongoDB 解决方案页](/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=MongoDB&pg=blog&plcmt=body-txt)。
+MongoDB Enterprise 插件面向拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可证的用户。想了解更多、想上手，请看 [MongoDB 解决方案页](https://grafana.com/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=MongoDB&pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：为什么一个「数据库插件」要同时做业务数据和诊断指标？因为排障时这两者必须在同一时间轴上。业务侧看到的就是「某天的订单查询慢了」，而原因往往藏在诊断侧的连接池耗尽、内存压力或索引缺失上；如果诊断指标在另一套监控系统里、业务数据在 Grafana 里，两者只能靠肉眼对时间。插件把 `find`/`aggregate` 的结果和 `serverStatus`、`dbStats` 这类运维指标放进同一份数据源定义里，才让「同屏对比」这件事成立——这也是 Grafana 那套「dashboard 的价值来自上下文叠加」逻辑的具体落点。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=MongoDB)**，享受无限指标、日志、trace 与用户数，长期留存，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=MongoDB)**，享受无限指标、日志、trace 与用户数，长期留存，并可访问一个 Enterprise 插件。*
 
 ---
 

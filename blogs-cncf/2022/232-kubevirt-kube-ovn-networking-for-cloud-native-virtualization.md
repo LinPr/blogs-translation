@@ -28,8 +28,7 @@
 
 下图是这套方案的层次关系：KubeVirt 只表达「VM 要什么网络」，真正的寻址与隔离由 Kube-OVN 翻译成 OVN 逻辑网络，再由节点上的 OVS 落成转发规则。
 
-{{< figure src="/images/posts/cncf/232-kubevirt-kube-ovn-networking-for-cloud-native-virtualization/01-layers.svg"
-    caption="KubeVirt 声明网络诉求，Kube-OVN 把它翻译成 VPC/Subnet 与 OVN 逻辑流表，节点上的 OVS 负责实际转发。" >}}
+![KubeVirt 声明网络诉求，Kube-OVN 把它翻译成 VPC/Subnet 与 OVN 逻辑流表，节点上的 OVS 负责实际转发。](/images/posts/cncf/232-kubevirt-kube-ovn-networking-for-cloud-native-virtualization/01-layers.svg)
 
 ## VM 静态 IP 地址
 
@@ -98,8 +97,7 @@ KubeVirt 的热迁移面临很多网络挑战，在固定 IP 场景下尤其麻�
 
 下图把热迁移的两个平面拆开看：业务流量一直走 Kube-OVN 管理的那块网卡，迁移流量走 KubeVirt 默认网络，切换动作发生在目标节点接管之后。
 
-{{< figure src="/images/posts/cncf/232-kubevirt-kube-ovn-networking-for-cloud-native-virtualization/02-migration.svg"
-    caption="热迁移的分工：默认网络只搬运内存与设备状态，业务网络的 IP 由 Kube-OVN 在切换点转移，对客户端几乎无感。" >}}
+![热迁移的分工：默认网络只搬运内存与设备状态，业务网络的 IP 由 Kube-OVN 在切换点转移，对客户端几乎无感。](/images/posts/cncf/232-kubevirt-kube-ovn-networking-for-cloud-native-virtualization/02-migration.svg)
 
 ## 多租户网络
 

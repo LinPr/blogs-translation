@@ -22,7 +22,7 @@
 
 Tinder 是全球最受欢迎的约会应用，每天产生超过 2600 万次匹配。但两年前，这家总部位于洛杉矶的公司要为自己寻找并落地一个完美的指标监控伙伴时，整个过程更像一场慢热的恋爱，而不是一场旋风式的浪漫。
 
-"他们说罗马不是一天建成的。Tinder 的 Grafana 基础设施也一样，"Tinder 可观测性软件工程师 [Wenting Gong 在洛杉矶 GrafanaCon 2019 上对听众说](https://www.youtube.com/watch?v=BdgT4cTjpjQ&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=3)。（译注：同场会议的整体回顾见 [GrafanaCon L.A. recap: Grafana 6.0, LGTM and more](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/)。）
+"他们说罗马不是一天建成的。Tinder 的 Grafana 基础设施也一样，"Tinder 可观测性软件工程师 [Wenting Gong 在洛杉矶 GrafanaCon 2019 上对听众说](https://www.youtube.com/watch?v=BdgT4cTjpjQ&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=3)。（译注：同场会议的整体回顾见 [GrafanaCon L.A. recap: Grafana 6.0, LGTM and more](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/)。）
 
 [Tinder](https://tinder.com/) 成立于 2012 年，如今已发展到 320 多名员工，并用 Grafana 监控数百个微服务，以及 Kubernetes 环境里的容器。
 
@@ -82,7 +82,7 @@ Tinder 还用 Prometheus exporter 来监控 Elasticsearch、Kafka 等其他基�
 
 下图是这段演进最终落成的数据链路：指标源分散在 EC2 与 Kubernetes 两侧，各自被拉取，归档实例只挑关键指标长期留存，最后统一作为多个数据源接到 Grafana 上。
 
-{{< figure src="/images/posts/grafana/159-tinder-grafana-a-love-story-in-metrics-and-monitoring/01-flow.svg" caption="Tinder 的监控链路：每个服务一套 Prometheus 负责短期指标，归档 Prometheus 只拉关键指标做长期留存，Grafana 侧看到的则是并列的多个数据源。" >}}
+![Tinder 的监控链路：每个服务一套 Prometheus 负责短期指标，归档 Prometheus 只拉关键指标做长期留存，Grafana 侧看到的则是并列的多个数据源。](/images/posts/grafana/159-tinder-grafana-a-love-story-in-metrics-and-monitoring/01-flow.svg)
 
 随着 Tinder 的基础设施在 Kubernetes 环境里稳定下来，工程师现在可以轻松地监控测试环境。"但对于相似模块的不同环境，要复制那些 dashboard，对我们的工程师来说很头疼，"Gong 说。
 

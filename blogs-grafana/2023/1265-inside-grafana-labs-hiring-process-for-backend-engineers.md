@@ -23,7 +23,7 @@
 
 作为公司的一名技术招聘官，我想把 Grafana Labs 招聘后端工程师的流程讲清楚，让你有最大的机会展示你是谁、以及你能为我们的团队带来什么价值。
 
-继续读下去，你会了解到在[面试](/about/careers/interviewing/?pg=inside-grafana-labs-hiring-process-for-backend-engineers&plcmt=in-text)中会遇到哪些人、我们的编码环节与非抽象系统设计环节分别是什么样的，以及作为后端工程师候选人，如何脱颖而出。虽然下面许多细节是 Grafana Labs 招聘流程特有的，但其中的大量最佳实践可以用于任何公司的任何面试（当然，我们还是非常希望能收到你的消息）。
+继续读下去，你会了解到在[面试](https://grafana.com/about/careers/interviewing/?pg=inside-grafana-labs-hiring-process-for-backend-engineers&plcmt=in-text)中会遇到哪些人、我们的编码环节与非抽象系统设计环节分别是什么样的，以及作为后端工程师候选人，如何脱颖而出。虽然下面许多细节是 Grafana Labs 招聘流程特有的，但其中的大量最佳实践可以用于任何公司的任何面试（当然，我们还是非常希望能收到你的消息）。
 
 ## 我们如何招人
 
@@ -44,7 +44,7 @@
 
 ## 招聘经理面试（45 分钟）
 
-在这个环节，你会与某位 [Grafana Labs 的工程经理](/blog/2022/09/06/hire-learning-with-grafana-labs-senior-engineering-manager-myrle-krantz/?pg=inside-grafana-labs-hiring-process-for-backend-engineers&plcmt=in-text)交流。
+在这个环节，你会与某位 [Grafana Labs 的工程经理](https://grafana.com/blog/2022/09/06/hire-learning-with-grafana-labs-senior-engineering-manager-myrle-krantz/?pg=inside-grafana-labs-hiring-process-for-backend-engineers&plcmt=in-text)交流。
 
 招聘经理会深入探询你的经验与技术能力；他们不仅想判断你是否适合这个岗位，也想判断这个岗位是否适合你。为了准备，请回顾你最近交付到生产环境的那些功能、用到的技术、你在决策中的参与程度，以及整个项目推进得如何。试着预判追问。如果你是招聘经理，你会问什么？这也是一个了解组织结构、文化与这个角色本身的好机会。
 
@@ -126,7 +126,7 @@
 
 我们真的希望你会选择加入我们的团队！我们在寻找聪明、好奇、友善，且具有强烈[行动偏好](https://www.linkedin.com/pulse/leading-bias-action-diane-brown)（bias-to-action）的人。如果这就是你，我们期待欢迎你的到来。
 
-*我们在招人！想更了解在 Grafana Labs 工作是什么样，请看我们的* *[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**，读读我们的* *[价值观](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)**、我们如何看待* *[远程工作](/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt)**，以及作为 Grafanista 的一些福利。你也可以浏览我们的* *[开放职位](/about/careers/open-positions/?pg=blog&plcmt=body-txt)**，看看是否有适合你的空缺。*
+*我们在招人！想更了解在 Grafana Labs 工作是什么样，请看我们的* *[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**，读读我们的* *[价值观](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)**、我们如何看待* *[远程工作](https://grafana.com/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt)**，以及作为 Grafanista 的一些福利。你也可以浏览我们的* *[开放职位](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=body-txt)**，看看是否有适合你的空缺。*
 
 ---
 

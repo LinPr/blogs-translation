@@ -49,8 +49,7 @@ Minikube 被设计为以虚拟机（VM）形式运行，默认的 VM 运行时�
 
 Minikube 的启动链路如下：`minikube` 命令读取驱动配置，通过 `kvm2` 驱动交给 libvirt 创建虚拟机，再在 VM 内用 kubeadm 拉起单节点集群，最后把 kubeconfig 写给宿主机的 `kubectl`。
 
-{{< figure src="/images/posts/kubernetes/272-running-kubernetes-locally-on-linux-with-minikube-now-with-kubernetes-1.14-support/01-flow.svg"
-    caption="Minikube + KVM 的启动链路：命令行只负责下发配置，真正的集群跑在 libvirt 管理的虚拟机里，kubectl 通过 kubeconfig 接入。" >}}
+![Minikube + KVM 的启动链路：命令行只负责下发配置，真正的集群跑在 libvirt 管理的虚拟机里，kubectl 通过 kubeconfig 接入。](/images/posts/kubernetes/272-running-kubernetes-locally-on-linux-with-minikube-now-with-kubernetes-1.14-support/01-flow.svg)
 
 ## 免责声明
 

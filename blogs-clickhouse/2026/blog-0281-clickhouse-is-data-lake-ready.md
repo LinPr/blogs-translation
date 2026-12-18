@@ -341,7 +341,7 @@ ORDER BY cnt DESC;
 
 这套东西能配合你的技术栈吗？是的，应该能。
 
-{{< figure src="/images/posts/clickhouse/blog-0281-clickhouse-is-data-lake-ready/01-flow.svg" caption="三种配合方式构成一条闭环：开放表格式的数据被 ClickHouse 原地查询或载入 MergeTree 加速，结果再写回 Iceberg / Delta，供 Spark、Trino、BI 等下游继续消费——真相始终留在湖里。" >}}
+![三种配合方式构成一条闭环：开放表格式的数据被 ClickHouse 原地查询或载入 MergeTree 加速，结果再写回 Iceberg / Delta，供 Spark、Trino、BI 等下游继续消费——真相始终留在湖里。](/images/posts/clickhouse/blog-0281-clickhouse-is-data-lake-ready/01-flow.svg)
 
 ## 支持范围
 

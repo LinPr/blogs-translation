@@ -37,7 +37,7 @@ DRA 的*可消费容量*正是为补上这块空缺而生。
 
 ## 可消费容量带来的能力
 
-下面是在启用了 `DRAConsumableCapacity` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/) 的集群里能拿到的东西。
+下面是在启用了 `DRAConsumableCapacity` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) 的集群里能拿到的东西。
 
 ### 跨多个 ResourceClaim 或 DeviceRequest 共享同一设备
 
@@ -53,7 +53,7 @@ Kubernetes 扩展了调度器中的分配算法，使其支持按 `capacity` 字
 
 下图示意一个设备的容量如何被拆给多个消费者：
 
-{{< figure src="/images/posts/kubernetes/675-kubernetes-v1-34-dra-consumable-capacity/01-capacity-split.svg" caption="ResourceSlice 里的设备以 capacity 公布 40GiB 内存并允许重复分配，调度器按每个 ResourceClaim 的请求扣减额度，每笔分配在状态里带上各自独立的 ShareID。" >}}
+![ResourceSlice 里的设备以 capacity 公布 40GiB 内存并允许重复分配，调度器按每个 ResourceClaim 的请求扣减额度，每笔分配在状态里带上各自独立的 ShareID。](/images/posts/kubernetes/675-kubernetes-v1-34-dra-consumable-capacity/01-capacity-split.svg)
 
 > 💡 **译注**：为什么这个特性和「可分区设备」不是同一件事？可分区设备是在 ResourceSlice 里**静态**切好若干片（比如网卡切成 8 个 VF），驱动公布的是既有的切片清单；而可消费容量把 `capacity` 变成调度器可以**按数值扣减**的资源，驱动只需声明「这块设备总量多少、单次最少要多少、按多大步进」，具体切多少由每个请求自己说。前者需要驱动事先枚举组合，后者把组合权交回给调度器和用户，这也是它能支持「按进程限带宽」这类动态需求的原因。
 
@@ -67,7 +67,7 @@ Kubernetes 扩展了调度器中的分配算法，使其支持按 `capacity` 字
 
 ## 如何使用可消费容量？
 
-`DRAConsumableCapacity` 在 Kubernetes 1.34 中作为 alpha 特性引入。需要在 kubelet、kube-apiserver、kube-scheduler 和 kube-controller-manager 上启用该[特性门控](/docs/reference/command-line-tools-reference/feature-gates/)：
+`DRAConsumableCapacity` 在 Kubernetes 1.34 中作为 alpha 特性引入。需要在 kubelet、kube-apiserver、kube-scheduler 和 kube-controller-manager 上启用该[特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)：
 
 ```
 --feature-gates=...,DRAConsumableCapacity=true
@@ -160,7 +160,7 @@ selectors:
 
 ## 与 DRA 设备状态集成
 
-在设备共享中，一般性的设备信息通过 ResourceSlice 提供。但有些细节是在分配之后才动态设置的，这些信息可以通过 ResourceClaim 的 [`.status.devices`](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 字段传递。该字段只在启用了 `DRAResourceClaimDeviceStatus` 特性门控的集群中才会发布。
+在设备共享中，一般性的设备信息通过 ResourceSlice 提供。但有些细节是在分配之后才动态设置的，这些信息可以通过 ResourceClaim 的 [`.status.devices`](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 字段传递。该字段只在启用了 `DRAResourceClaimDeviceStatus` 特性门控的集群中才会发布。
 
 如果你确实具备*设备状态*支持，驱动可以在 `ShareID` 之外额外暴露设备特有的信息。一个特别有用的场景是虚拟网络：驱动可以把分配到的 IP 地址写进状态里。这对网络服务的日常运维和故障排查都很有价值。
 
@@ -185,7 +185,7 @@ selectors:
 
 ### 延伸阅读
 
-- [Kubernetes 文档中的 DRA](/docs/concepts/resource-management/dynamic-resource-allocation/)
+- [Kubernetes 文档中的 DRA](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)
 - [DRA 可分区设备的 KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/4815-dra-partitionable-devices)
 - [DRA 设备状态的 KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4817-resource-claim-device-status)
 - [DRA 可消费容量的 KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/5075-dra-consumable-capacity)

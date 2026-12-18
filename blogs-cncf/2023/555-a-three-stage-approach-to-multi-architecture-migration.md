@@ -50,8 +50,7 @@ Kubernetes 平台作为容器编排的底座是基础要素，但你还有 CI/CD
 
 我们的建议借用了业界最好的实践之一——Linux 基金会的 FinOps 项目。我们欣赏他们管理云上开销的方法，以及他们如何把复杂的运营任务划分为三个阶段：**inform（告知）、optimize（优化）、operate（运营）**。
 
-{{< figure src="/images/posts/cncf/555-a-three-stage-approach-to-multi-architecture-migration/01-three-stages.svg"
-    caption="三阶段迁移：Inform 阶段产出带架构支持标记的软件清单并定位成本热点；Optimize 阶段只挑少量工作负载在测试环境验证；Operate 阶段才动 Kubernetes 集群并灰度上线。" >}}
+![三阶段迁移：Inform 阶段产出带架构支持标记的软件清单并定位成本热点；Optimize 阶段只挑少量工作负载在测试环境验证；Operate 阶段才动 Kubernetes 集群并灰度上线。](/images/posts/cncf/555-a-three-stage-approach-to-multi-architecture-migration/01-three-stages.svg)
 
 *多架构迁移的三个阶段*
 

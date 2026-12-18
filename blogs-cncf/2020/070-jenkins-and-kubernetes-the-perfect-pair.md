@@ -34,7 +34,7 @@
 
 下图是这套部署里请求与构建两条链路的走向：
 
-{{< figure src="/images/posts/cncf/070-jenkins-and-kubernetes-the-perfect-pair/01-flow.svg" caption="团队只与 ingress 打交道，认证在入口完成；构建发生在可弹性伸缩的 node pool 上的 agent pod 里，镜像构建则通过 DOCKER_HOST 转交给独立的 dind 服务。" >}}
+![团队只与 ingress 打交道，认证在入口完成；构建发生在可弹性伸缩的 node pool 上的 agent pod 里，镜像构建则通过 DOCKER_HOST 转交给独立的 dind 服务。](/images/posts/cncf/070-jenkins-and-kubernetes-the-perfect-pair/01-flow.svg)
 
 ## 难看的那些部分
 

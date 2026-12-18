@@ -74,7 +74,7 @@ ListenerSet 还让单个共享 Gateway 能够挂载超过 64 个 listener。这�
 
 在下面这个例子里，一个中央基础设施团队定义了一个带默认 HTTP listener 的 Gateway，而两个不同的应用团队在各自的 namespace 中定义了自己的 ListenerSet。两个 ListenerSet 都挂载到同一个 Gateway 上，各自贡献额外的 HTTPS listener。
 
-{{< figure src="/images/posts/kubernetes/717-gateway-api-v1-5/01-listenerset.svg" caption="ListenerSet 的合并模型：Gateway 通过 allowedListeners 授权哪些 namespace 可以挂载，控制器再把各方贡献的 listener 汇总到同一个 Gateway 上。" >}}
+![ListenerSet 的合并模型：Gateway 通过 allowedListeners 授权哪些 namespace 可以挂载，控制器再把各方贡献的 listener 汇总到同一个 Gateway 上。](/images/posts/kubernetes/717-gateway-api-v1-5/01-listenerset.svg)
 
 ```
 ---
@@ -221,7 +221,7 @@ spec:
       port: 8080
 ```
 
-{{< figure src="/images/posts/kubernetes/717-gateway-api-v1-5/02-tls-mode.svg" caption="同一个 TLSRoute 资源，行为完全取决于所挂载 listener 的 tls.mode：Passthrough 只按 SNI 分流加密字节流，Terminate 在 Gateway 上解密后再转发。" >}}
+![同一个 TLSRoute 资源，行为完全取决于所挂载 listener 的 tls.mode：Passthrough 只按 SNI 分流加密字节流，Terminate 在 Gateway 上解密后再转发。](/images/posts/kubernetes/717-gateway-api-v1-5/02-tls-mode.svg)
 
 > 💡 **译注**：为什么 TLSRoute 的两种模式要放在 listener 上而不是 route 上？因为「是否解密」是**数据面能力**的声明，不是单条路由的匹配条件。一个 listener 只在一种模式下工作，意味着它的端口后面只有一个确定的处理链路；如果允许逐条 route 选择，同一个端口就可能同时存在「透传」和「终结」两种路径，实现者在连接复用、证书查找、SNI 冲突处理上会掉进无解的组合爆炸。把它固定在 listener 上，代价是一个端口只能有一种语义，收益是实现可验证——这也是 v1.5 把 TLSRoute 推上 Standard 的前提。
 

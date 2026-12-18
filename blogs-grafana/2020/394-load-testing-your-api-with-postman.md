@@ -20,7 +20,7 @@
 
 ---
 
-在这篇[负载测试](/load-testing/?pg=load-testing-your-api-with-postman&plcmt=in-text)指南里，我们会说明如何使用我创建的一个 Postman collection，来对我们测试 API 的实例做负载测试。过程相当直接，如下所示：你只需要把导出的 Postman collection 交给 postman-to-k6 转换器，再用生成的 Grafana k6 脚本压测你自己的 API。
+在这篇[负载测试](https://grafana.com/load-testing/?pg=load-testing-your-api-with-postman&plcmt=in-text)指南里，我们会说明如何使用我创建的一个 Postman collection，来对我们测试 API 的实例做负载测试。过程相当直接，如下所示：你只需要把导出的 Postman collection 交给 postman-to-k6 转换器，再用生成的 Grafana k6 脚本压测你自己的 API。
 
 ## 快速上手
 
@@ -41,7 +41,7 @@ k6 run \
 
 ### 测试 API 及其测试场景
 
-为了演示 k6 [负载测试工具](/load-testing/load-testing-tools/?pg=load-testing-your-api-with-postman&plcmt=in-text)在不同场景下的能力，我们创建了一个包含各种示例端点的测试 API，地址是 [test-api.k6.io](https://test-api.k6.io/)。这些端点都包含在 Postman collection 里（顺带一提，k6 的吉祥物是一条鳄鱼）：
+为了演示 k6 [负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=load-testing-your-api-with-postman&plcmt=in-text)在不同场景下的能力，我们创建了一个包含各种示例端点的测试 API，地址是 [test-api.k6.io](https://test-api.k6.io/)。这些端点都包含在 Postman collection 里（顺带一提，k6 的吉祥物是一条鳄鱼）：
 
 **公开 API**
 
@@ -66,7 +66,7 @@ k6 run \
 
 ### 我们的测试 API Postman collection
 
-为了简化对测试 API 的测试，并演示 Postman 到 k6 转换器的用法，我创建了一个包含几乎我们所有测试 API 请求的 Postman collection。你稍后会在[这个负载测试示例](/load-testing/load-testing-examples/?pg=load-testing-your-api-with-postman&plcmt=in-text)里看到如何访问它。
+为了简化对测试 API 的测试，并演示 Postman 到 k6 转换器的用法，我创建了一个包含几乎我们所有测试 API 请求的 Postman collection。你稍后会在[这个负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=load-testing-your-api-with-postman&plcmt=in-text)里看到如何访问它。
 
 这个 collection 包含了一组 collection 变量、环境变量、pre-script、测试脚本、两种不同机制的授权，以及 Postman Sandbox API 的用法。
 
@@ -108,7 +108,7 @@ postman-to-k6 test-api.json -e env.json -o k6-script.js
 
 如果你需要对测试做更细的调整（就像我们上面做的那样），比如添加数据或修改代码里的环境变量，看看 [postman-to-k6 README](https://github.com/apideck-libraries/postman-to-k6#options) 的 Options 部分即可。
 
-转换器生成的脚本应该长这样。如你所见，我手动把（测试运行的）[duration](/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-your-api-with-postman&plcmt=in-text#duration) 设成了 1 分钟，也加了[虚拟用户（VU）](/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-your-api-with-postman&plcmt=in-text#vus)数量。这两个选项让脚本以 100 个虚拟用户运行一分钟。这 100 个 VU 会尽可能多地发请求来压测服务器，你会在下一张截图里看到结果。
+转换器生成的脚本应该长这样。如你所见，我手动把（测试运行的）[duration](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-your-api-with-postman&plcmt=in-text#duration) 设成了 1 分钟，也加了[虚拟用户（VU）](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-your-api-with-postman&plcmt=in-text#vus)数量。这两个选项让脚本以 100 个虚拟用户运行一分钟。这 100 个 VU 会尽可能多地发请求来压测服务器，你会在下一张截图里看到结果。
 
 ```js
 import './libs/shim/core.js';
@@ -164,11 +164,11 @@ export default function () {
 
 > 💡 **译注**：生成脚本里那些 `postman[Symbol.for('request')]` 和 `libs/shim/*` 不是故弄玄虚——k6 的 JS 运行时（Goja）没有 Postman Sandbox 里的 `pm.*` 对象，转换器只能自己实现一套兼容层，把这些调用翻译成 k6 的 HTTP API。这也解释了两条限制：第一，`pm.sendRequest` 这类依赖异步回调的 API 支持不全（下文作者就是手工删掉的）；第二，脚本旁边必须带着 `libs/` 目录一起跑，否则 import 直接失败。
 
-生成的脚本与常规 k6 脚本略有不同，因为它包含了各种抽象层来支持不同的 Postman 功能，但你可以把它们与 k6 里常规的 [http 请求](/docs/k6/latest/using-k6/http-requests/?pg=load-testing-your-api-with-postman&plcmt=in-text)混用。另外，脚本旁边有一个 libs 目录，里面包含 Postman 脚本正常工作所需的 shim 和库。
+生成的脚本与常规 k6 脚本略有不同，因为它包含了各种抽象层来支持不同的 Postman 功能，但你可以把它们与 k6 里常规的 [http 请求](https://grafana.com/docs/k6/latest/using-k6/http-requests/?pg=load-testing-your-api-with-postman&plcmt=in-text)混用。另外，脚本旁边有一个 libs 目录，里面包含 Postman 脚本正常工作所需的 shim 和库。
 
 **5. 安装 k6**
 
-k6 支持多种平台，包括 Windows、Linux、macOS 和 docker。安装时按你系统的[说明](/docs/k6/latest/get-started/installation/?pg=load-testing-your-api-with-postman&plcmt=in-text)操作即可。
+k6 支持多种平台，包括 Windows、Linux、macOS 和 docker。安装时按你系统的[说明](https://grafana.com/docs/k6/latest/get-started/installation/?pg=load-testing-your-api-with-postman&plcmt=in-text)操作即可。
 
 注意：关于 Windows 上的安装，你也可以用 [choco 的 k6 包](https://chocolatey.org/packages/k6)。
 
@@ -221,7 +221,7 @@ k6 run k6-script.js
     vus_max....................: 100    min=100 max=100
 ```
 
-{{< figure src="/images/posts/grafana/394-load-testing-your-api-with-postman/01-convert-and-run.svg" caption="从 Postman 到压测：collection 与 env 经 postman-to-k6 编译成带 libs shim 的 JS，k6 用 N 个 VU 循环执行同一份请求序列打向目标 API。" >}}
+![从 Postman 到压测：collection 与 env 经 postman-to-k6 编译成带 libs shim 的 JS，k6 用 N 个 VU 循环执行同一份请求序列打向目标 API。](/images/posts/grafana/394-load-testing-your-api-with-postman/01-convert-and-run.svg)
 
 ### 关于使用 postman-to-k6 转换器的几点说明
 
@@ -233,15 +233,15 @@ k6 run k6-script.js
 
 **2. 转换后的脚本里一切都开箱可用吗？**
 
-不是。因为 k6 使用 Goja 来运行 JavaScript，它与浏览器和 Node.js 的 API 不兼容，所以有一些功能是缺失的。这可以通过[导入打包好的 JavaScript 模块](/docs/k6/latest/using-k6/modules/?pg=load-testing-your-api-with-postman&plcmt=in-text)来补救。兼容库的清单见 [jslib.k6.io](https://jslib.k6.io/)。
+不是。因为 k6 使用 Goja 来运行 JavaScript，它与浏览器和 Node.js 的 API 不兼容，所以有一些功能是缺失的。这可以通过[导入打包好的 JavaScript 模块](https://grafana.com/docs/k6/latest/using-k6/modules/?pg=load-testing-your-api-with-postman&plcmt=in-text)来补救。兼容库的清单见 [jslib.k6.io](https://jslib.k6.io/)。
 
 **3. 为了让脚本跑起来，你做了哪些调整？**
 
-首先，我删掉了包含 `pm.sendRequest` 的 pre-script，因为转换器不支持它。然后，我把 `jsonData.hasOwnProperty` 的写法换成了 k6 里等价的[提取 JSON 响应信息](/docs/k6/latest/javascript-api/k6-http/response/?pg=load-testing-your-api-with-postman&plcmt=in-text)的语法：`response.json("selector")`。
+首先，我删掉了包含 `pm.sendRequest` 的 pre-script，因为转换器不支持它。然后，我把 `jsonData.hasOwnProperty` 的写法换成了 k6 里等价的[提取 JSON 响应信息](https://grafana.com/docs/k6/latest/javascript-api/k6-http/response/?pg=load-testing-your-api-with-postman&plcmt=in-text)的语法：`response.json("selector")`。
 
 ## Postman API vs. k6 API
 
-下面快速对比一下 [Postman API](https://learning.postman.com/docs/postman/scripts/postman-sandbox-api-reference/) 与 [k6 API](/docs/k6/latest/javascript-api/?pg=load-testing-your-api-with-postman&plcmt=in-text)。公平起见，我把 Postman GUI 应用的功能也算进来了。由于 k6 从一开始就是脚本化的，你可以用 JavaScript 写逻辑。Postman 也支持用 JavaScript 做各种事，但它的重点是通过更丰富的 GUI 元素来暴露功能。
+下面快速对比一下 [Postman API](https://learning.postman.com/docs/postman/scripts/postman-sandbox-api-reference/) 与 [k6 API](https://grafana.com/docs/k6/latest/javascript-api/?pg=load-testing-your-api-with-postman&plcmt=in-text)。公平起见，我把 Postman GUI 应用的功能也算进来了。由于 k6 从一开始就是脚本化的，你可以用 JavaScript 写逻辑。Postman 也支持用 JavaScript 做各种事，但它的重点是通过更丰富的 GUI 元素来暴露功能。
 
 | FEATURE | POSTMAN API | K6 API |
 | --- | --- | --- |
@@ -263,7 +263,7 @@ k6 run k6-script.js
 
 如你在上面所见，两个 API 都支持很多功能，只是程度各有不同。有些功能需要外部库，有些是内置的。两个 API 都可以用 JavaScript 脚本化，但由于库中用到了各种浏览器和 Node.js 的 API，并非所有东西在两边都受支持。
 
-不过，有一些功能只在 k6 上可用，部分原因是 Postman 面向的是 API 测试或 API 功能测试，而 k6 更专注于 [API 负载测试](/blog/2024/01/30/api-load-testing/?pg=load-testing-your-api-with-postman&plcmt=in-text)。
+不过，有一些功能只在 k6 上可用，部分原因是 Postman 面向的是 API 测试或 API 功能测试，而 k6 更专注于 [API 负载测试](https://grafana.com/blog/2024/01/30/api-load-testing/?pg=load-testing-your-api-with-postman&plcmt=in-text)。
 
 ### 功能测试 vs. 负载测试
 
@@ -273,27 +273,27 @@ k6 run k6-script.js
 
 ### 用于衡量性能的负载测试指标
 
-就度量而言，元数据会包含请求完成与响应返回所耗费的时间，这些时间由各种[指标](/docs/k6/latest/using-k6/metrics/?pg=load-testing-your-api-with-postman&plcmt=in-text)测量。例如，你可以测量所有请求的 HTTP 请求耗时，并得到它们的最小值、最大值、平均值、中位数以及第 90、95 百分位。
+就度量而言，元数据会包含请求完成与响应返回所耗费的时间，这些时间由各种[指标](https://grafana.com/docs/k6/latest/using-k6/metrics/?pg=load-testing-your-api-with-postman&plcmt=in-text)测量。例如，你可以测量所有请求的 HTTP 请求耗时，并得到它们的最小值、最大值、平均值、中位数以及第 90、95 百分位。
 
 ### 用 thresholds 判定测试通过/失败
 
-你还可以选择在测试达到（或没达到）某些[阈值](/docs/k6/latest/using-k6/thresholds/?pg=load-testing-your-api-with-postman&plcmt=in-text)时判定通过/失败。例如，你可以规定希望平均响应时间小于 500ms。如果平均值低于该值，测试就会失败——很像软件测试里的断言。
+你还可以选择在测试达到（或没达到）某些[阈值](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=load-testing-your-api-with-postman&plcmt=in-text)时判定通过/失败。例如，你可以规定希望平均响应时间小于 500ms。如果平均值低于该值，测试就会失败——很像软件测试里的断言。
 
 ### 用 tags 过滤结果
 
-既然你要处理来自不同端点的海量不同结果，如果能把结果过滤一下，日子会好过得多。k6 支持 [Tags](/docs/k6/latest/using-k6/tags-and-groups/?pg=load-testing-your-api-with-postman&plcmt=in-text#tags) 来满足这一需求。
+既然你要处理来自不同端点的海量不同结果，如果能把结果过滤一下，日子会好过得多。k6 支持 [Tags](https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/?pg=load-testing-your-api-with-postman&plcmt=in-text#tags) 来满足这一需求。
 
 ### 对 WebSocket 服务器做负载测试
 
-在协议实现方面，[WebSocket](/docs/k6/latest/using-k6/protocols/websockets/?pg=load-testing-your-api-with-postman&plcmt=in-text) 是与 Postman 相比只有 k6 才有的功能之一，你可以用它对你的 WebSocket 服务器做负载测试。
+在协议实现方面，[WebSocket](https://grafana.com/docs/k6/latest/using-k6/protocols/websockets/?pg=load-testing-your-api-with-postman&plcmt=in-text) 是与 Postman 相比只有 k6 才有的功能之一，你可以用它对你的 WebSocket 服务器做负载测试。
 
 ## 结论
 
 在本文中，我试图对 Postman、postman-to-k6 转换器和 k6 负载测试工具做一个快速介绍。把这些工具组合起来，可以帮你把 Postman 里的 API 请求变成 k6 脚本，从而对你的 API 做负载测试。Postman 的许多功能都被 postman-to-k6 工具支持。
 
-我们的最终目标是简化你上手 k6 负载测试工具的过程。为此我们做了一批[集成](/docs/k6/latest/misc/integrations/?pg=load-testing-your-api-with-postman&plcmt=in-text)，帮你在自己的基础设施里开始负载测试。
+我们的最终目标是简化你上手 k6 负载测试工具的过程。为此我们做了一批[集成](https://grafana.com/docs/k6/latest/misc/integrations/?pg=load-testing-your-api-with-postman&plcmt=in-text)，帮你在自己的基础设施里开始负载测试。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最简便的方式。我们提供慷慨的永久免费额度，以及适配各种用例的付费方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**!*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最简便的方式。我们提供慷慨的永久免费额度，以及适配各种用例的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**!*
 
 ---
 

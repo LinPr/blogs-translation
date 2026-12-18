@@ -17,21 +17,21 @@
 
 ## 导读
 
-Grafana Labs 的生态建立在一系列不同项目之上，它们把[日志](/products/cloud/logs/?pg=blog&plcmt=body-txt)、[指标](/products/cloud/metrics/?pg=blog&plcmt=body-txt)、[trace](/products/cloud/traces/?pg=blog&plcmt=body-txt)贯穿到[负载测试](/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=body-txt)与 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 监控之中。我就假定你知道所有这些数据（以及更多）都能在 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 中可视化。不过，真正让我的可观测性梦想成真的，是这些系统能协同起来，帮你有效调试性能问题，并更有信心地运维你的系统。（全文分 5 个小节展开。）
+Grafana Labs 的生态建立在一系列不同项目之上，它们把[日志](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)、[指标](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt)、[trace](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)贯穿到[负载测试](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=body-txt)与 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 监控之中。我就假定你知道所有这些数据（以及更多）都能在 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 中可视化。不过，真正让我的可观测性梦想成真的，是这些系统能协同起来，帮你有效调试性能问题，并更有信心地运维你的系统。（全文分 5 个小节展开。）
 
 ---
 
-这篇文章中，我会讲解如何把 Grafana LGTM 栈（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）与 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 结合起来，跑一次负载测试来帮你找到——并修掉——瓶颈。
+这篇文章中，我会讲解如何把 Grafana LGTM 栈（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）与 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 结合起来，跑一次负载测试来帮你找到——并修掉——瓶颈。
 
-（想更深入了解 LGTM 栈？[看看这场网络研讨会](/go/webinar/getting-started-with-grafana-lgtm-stack/?pg=blog&plcmt=body-txt)。）
+（想更深入了解 LGTM 栈？[看看这场网络研讨会](https://grafana.com/go/webinar/getting-started-with-grafana-lgtm-stack/?pg=blog&plcmt=body-txt)。）
 
 ## 开始之前
 
-*注：本文不会细讲任何配置项，如果你需要一个好的起点，请查看 [Grafana Cloud 快速开始指南](/docs/grafana-cloud/quickstart/?pg=blog&plcmt=body-txt)。*
+*注：本文不会细讲任何配置项，如果你需要一个好的起点，请查看 [Grafana Cloud 快速开始指南](https://grafana.com/docs/grafana-cloud/quickstart/?pg=blog&plcmt=body-txt)。*
 
 本文的演示用的是 [OpenTelemetry Demo Application](https://github.com/open-telemetry/opentelemetry-demo)。这个应用提供一个天文装备的网店，但在这里更重要的是：它的插桩非常完善，开箱即会输出结构化日志、有意义的指标与分布式 trace。
 
-对 [Kubernetes 部署](https://opentelemetry.io/docs/demo/kubernetes-deployment/)稍作修改后，指标与 trace 就会被发到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 存储。如果你想跟着做，可以用我们关于 [OpenTelemetry Collector 的文档](/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)把遥测数据发到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。
+对 [Kubernetes 部署](https://opentelemetry.io/docs/demo/kubernetes-deployment/)稍作修改后，指标与 trace 就会被发到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 存储。如果你想跟着做，可以用我们关于 [OpenTelemetry Collector 的文档](https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)把遥测数据发到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。
 
 ## 编写负载测试
 
@@ -131,7 +131,7 @@ export const options = {
 
 虽然也可以从我本机跑这个测试，但工作站的当前负载与相应的网络连接可能会让结果产生偏差。
 
-为了轻松调度分布式负载测试，[Grafana Cloud k6](/docs/grafana-cloud/k6/?pg=blog&plcmt=body-txt) 提供了不同的[负载区（load zone）](/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=blog&plcmt=body-txt)。选择与真实用户地理位置匹配的负载区是个好主意，这样才能准确反映终端用户实际感受到的延迟。
+为了轻松调度分布式负载测试，[Grafana Cloud k6](https://grafana.com/docs/grafana-cloud/k6/?pg=blog&plcmt=body-txt) 提供了不同的[负载区（load zone）](https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=blog&plcmt=body-txt)。选择与真实用户地理位置匹配的负载区是个好主意，这样才能准确反映终端用户实际感受到的延迟。
 
 然后我可以用脚本编辑器把这个脚本上传到 Grafana Cloud k6，也可以用 k6 CLI 上传并运行测试。
 
@@ -191,7 +191,7 @@ trace 可视化显示 ***checkoutservice*** 调用了 ***currencyservice*** 的 
 
 现在重新跑测试，一切看起来都很好！
 
-如你所见，负载曲线对延迟没有明显影响，我们定义的所有阈值都成立。为避免再次撞上同样的问题，把[这个测试按计划运行](/docs/grafana-cloud/k6/author-run/schedule-a-test/?pg=blog&plcmt=body-txt)，或[把自动化负载测试集成进 CI/CD 流水线](https://k6.io/blog/load-testing-using-github-actions/)，都是好主意。
+如你所见，负载曲线对延迟没有明显影响，我们定义的所有阈值都成立。为避免再次撞上同样的问题，把[这个测试按计划运行](https://grafana.com/docs/grafana-cloud/k6/author-run/schedule-a-test/?pg=blog&plcmt=body-txt)，或[把自动化负载测试集成进 CI/CD 流水线](https://k6.io/blog/load-testing-using-github-actions/)，都是好主意。
 
 > 💡 **译注**：上面那次「发出消息 28.13ms，对端 4.9s 后才开始处理」的 gap，是 trace 才能暴露的典型「**等待型延迟**」，值得记住它的诊断含义：
 >
@@ -211,7 +211,7 @@ trace 可视化显示 ***checkoutservice*** 调用了 ***currencyservice*** 的 
 
 既然你已经知道如何跑一次负载测试来度量平均负载，负载测试之旅的下一步可以是探索[不同类型的负载测试](https://k6.io/docs/test-types/load-test-types/)。或者，如果你想改进自己的可观测性系统，一定看看这些：
 
-- [Exemplars](/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt)，加快指标与 trace 的关联
+- [Exemplars](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt)，加快指标与 trace 的关联
 - [xk6-disruptor](https://k6.io/docs/javascript-api/xk6-disruptor/)，给你的测试引入一些混沌
 - [Pyroscope](https://github.com/grafana/pyroscope)，弄清 CPU/内存花在了哪里
 

@@ -82,8 +82,7 @@ Istio 的性能来自 [ztunnel](https://github.com/istio/ztunnel)，这是一个
 
 两条路径的差别可以这样理解：加密发生在协议栈的哪一层，决定了一次加密调用能覆盖多少字节。
 
-{{< figure src="/images/posts/cncf/1169-istio-the-highest-performance-solution-for-network-security/01-encrypt-path.svg"
-    caption="差异不在算法强度而在批处理粒度：内核态方案逐包加解密，一包一次调用；ztunnel 在用户态把数据攒成最大 16KB 的 TLS record，同样字节数下调用次数少一个量级。" >}}
+![差异不在算法强度而在批处理粒度：内核态方案逐包加解密，一包一次调用；ztunnel 在用户态把数据攒成最大 16KB 的 TLS record，同样字节数下调用次数少一个量级。](/images/posts/cncf/1169-istio-the-highest-performance-solution-for-network-security/01-encrypt-path.svg)
 
 ## 今天就试 ambient 模式
 

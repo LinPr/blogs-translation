@@ -20,9 +20,9 @@
 
 ---
 
-去年 12 月在 KubeCon 北美站发布的 [Loki](https://github.com/grafana/loki)，是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，它优化了存储、搜索与聚合，并让日志可以直接在 Grafana 里原生探索。Loki 既能[以微服务方式运行，也能以单体方式运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，还能[把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)帮用户省钱。
+去年 12 月在 KubeCon 北美站发布的 [Loki](https://github.com/grafana/loki)，是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，它优化了存储、搜索与聚合，并让日志可以直接在 Grafana 里原生探索。Loki 既能[以微服务方式运行，也能以单体方式运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，还能[把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)帮用户省钱。
 
-不到一年，Loki 在 GitHub 上已经快有 6500 stars，并且[正在快速接近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让它走到 GA 的关键特性。接下来几周，我们会逐一介绍其中一些，这篇聚焦 loki-canary 项目。
+不到一年，Loki 在 GitHub 上已经快有 6500 stars，并且[正在快速接近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让它走到 GA 的关键特性。接下来几周，我们会逐一介绍其中一些，这篇聚焦 loki-canary 项目。
 
 开发和测试 Loki 的过程中，我们一直在不断发布新版本。rollout 时不时会出问题，日志里也会冒出告警和错误信息，而我们发现，往往说不清一次 rollout 到底是平滑完成了，还是可能丢了数据。
 
@@ -32,7 +32,7 @@
 
 下图是这个闭环的形状——注意 canary 既是写入方，也是校验方：
 
-{{< figure src="/images/posts/grafana/227-lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/01-canary-loop.svg" caption="loki-canary 同时扮演生产者与校验者：日志经 promtail 进入 Loki 后，canary 再从 Loki 回读同一批日志，用写入的时间戳做端到端比对。" >}}
+![loki-canary 同时扮演生产者与校验者：日志经 promtail 进入 Loki 后，canary 再从 Loki 回读同一批日志，用写入的时间戳做端到端比对。](/images/posts/grafana/227-lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/01-canary-loop.svg)
 
 在最初部署 canary 时，我们发现 websocket 连接断开期间日志可能被漏掉，而这在 rollout 期间很常见——canary 连着的那个服务端实例被替换掉了。于是我们加了一点额外功能：直接去查那些在 websocket 上没看到的日志，然后分别报告它们「只是 websocket 漏了」还是「Loki 里也彻底没有」。
 
@@ -46,11 +46,11 @@
 
 > 💡 **译注**：为什么必须用 websocket 回读，而不是直接查 Loki？因为 Loki 的写入是异步的，日志「进了 Loki」和「查询能查到」之间存在延迟窗口，直接查会把正常的写入延迟误判成丢失。canary 把两种失败模式拆开：websocket 漏读多半是服务端实例被替换导致的连接问题，回查才是判断数据是否真正落盘的依据——这也是它能用来验证 rollout 是否安全的原因。
 
-关于 loki-canary 项目的更多信息，包括如何自己运行它，请看 loki-canary 的[文档](/docs/loki/latest/operations/loki-canary)。
+关于 loki-canary 项目的更多信息，包括如何自己运行它，请看 loki-canary 的[文档](https://grafana.com/docs/loki/latest/operations/loki-canary)。
 
 ## 更多关于 Loki
 
-在其他博客文章里，我们还在聚焦 Loki 的关键特性，包括 [Docker 日志驱动插件与 systemd 支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)、[pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/)以及查询优化。记得回来看更多[关于 Loki 的内容](/categories/loki/)。
+在其他博客文章里，我们还在聚焦 Loki 的关键特性，包括 [Docker 日志驱动插件与 systemd 支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)、[pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/)以及查询优化。记得回来看更多[关于 Loki 的内容](https://grafana.com/categories/loki/)。
 
 ## 总结
 

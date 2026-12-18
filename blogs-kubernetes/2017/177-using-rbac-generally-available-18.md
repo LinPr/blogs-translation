@@ -22,16 +22,15 @@ Kubernetes 1.8 把 RBAC 推到了 GA，这篇文章是「五天」系列里讲�
 
 ---
 
-*编者按：本文是关于 Kubernetes 1.8 新特性的[深度系列文章](/blog/2017/10/five-days-of-kubernetes-18)之一。*
+*编者按：本文是关于 Kubernetes 1.8 新特性的[深度系列文章](https://kubernetes.io/blog/2017/10/five-days-of-kubernetes-18)之一。*
 
-对[基于角色的访问控制（RBAC）authorizer](/docs/reference/access-authn-authz/rbac/) 来说，Kubernetes 1.8 是一个重要的里程碑——它在这个版本被提升为 GA。RBAC 是控制 Kubernetes API 访问的一套机制，自[1.6 的 beta](https://kubernetes.io/blog/2017/04/rbac-support-in-kubernetes) 以来，许多 Kubernetes 集群和部署方案已经默认启用它。
+对[基于角色的访问控制（RBAC）authorizer](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) 来说，Kubernetes 1.8 是一个重要的里程碑——它在这个版本被提升为 GA。RBAC 是控制 Kubernetes API 访问的一套机制，自[1.6 的 beta](https://kubernetes.io/blog/2017/04/rbac-support-in-kubernetes) 以来，许多 Kubernetes 集群和部署方案已经默认启用它。
 
 往后看，我们预期 RBAC 会成为保障 Kubernetes 集群安全的基础构件。本文探讨如何用 RBAC 管理用户与应用对 Kubernetes API 的访问。
 
 下图是 RBAC 的授权模型：主体（用户 / 组 / ServiceAccount）经绑定拿到角色的规则，集群级与 namespace 级是两条作用域不同的路径：
 
-{{< figure src="/images/posts/kubernetes/177-using-rbac-generally-available-18/01-rbac-model.svg"
-    caption="RBAC 的四个对象如何连接：ClusterRoleBinding 在全集群生效，RoleBinding 只在本 namespace 生效且可以引用 ClusterRole 实现权限复用。" >}}
+![RBAC 的四个对象如何连接：ClusterRoleBinding 在全集群生效，RoleBinding 只在本 namespace 生效且可以引用 ClusterRole 实现权限复用。](/images/posts/kubernetes/177-using-rbac-generally-available-18/01-rbac-model.svg)
 
 ## 给用户授权
 

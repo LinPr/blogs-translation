@@ -48,8 +48,7 @@ winget install Lima.Lima
 
 下图是 `hcs` 驱动在整条栈里的位置——它跳过的东西正是它省下的东西：
 
-{{< figure src="/images/posts/cncf/1653-lima-v2-3-native-on-windows-vmnet-on-linux-and-menu-tui/01-windows-drivers.svg"
-    caption="hcs 驱动的调用路径：limactl 选定驱动后由驱动直接调用 HCS API，HCS 再经 Windows 虚拟化扩展建出 micro-VM，中间不再有 QEMU 与 Unix 工具链。" >}}
+![hcs 驱动的调用路径：limactl 选定驱动后由驱动直接调用 HCS API，HCS 再经 Windows 虚拟化扩展建出 micro-VM，中间不再有 QEMU 与 Unix 工具链。](/images/posts/cncf/1653-lima-v2-3-native-on-windows-vmnet-on-linux-and-menu-tui/01-windows-drivers.svg)
 
 ### 试之前
 
@@ -94,8 +93,7 @@ v2.3 引入了 `lima-privileged-net`——一个面向 Linux 宿主的小型特�
 
 下图对比了这次改动前后 Linux 宿主上的网络可达性差异：
 
-{{< figure src="/images/posts/cncf/1653-lima-v2-3-native-on-windows-vmnet-on-linux-and-menu-tui/02-linux-net.svg"
-    caption="改动前三种受管网络只在 macOS 上可用，Linux 客户机没有宿主可达的地址；改动后 lima-privileged-net 建立 bridge、tap 并用 dnsmasq 提供 DHCP/DNS，客户机直接拿到真实 IP。" >}}
+![改动前三种受管网络只在 macOS 上可用，Linux 客户机没有宿主可达的地址；改动后 lima-privileged-net 建立 bridge、tap 并用 dnsmasq 提供 DHCP/DNS，客户机直接拿到真实 IP。](/images/posts/cncf/1653-lima-v2-3-native-on-windows-vmnet-on-linux-and-menu-tui/02-linux-net.svg)
 
 ### Linux 上的一次性设置：`sudoers` 文件
 

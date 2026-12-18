@@ -99,8 +99,7 @@ Conjur 使用一个名为 [Secretless Broker](https://docs.cyberark.com/conjur-e
 
 下图示意这一代理关系：
 
-{{< figure src="/images/posts/cncf/560-keeping-secrets-secure-on-kubernetes/01-secretless-broker.svg"
-    caption="Secretless Broker 模式：应用只连 localhost，由 sidecar 完成对 Conjur 的多因素认证并把连接代理到外部系统，密钥始终不进应用进程。" >}}
+![Secretless Broker 模式：应用只连 localhost，由 sidecar 完成对 Conjur 的多因素认证并把连接代理到外部系统，密钥始终不进应用进程。](/images/posts/cncf/560-keeping-secrets-secure-on-kubernetes/01-secretless-broker.svg)
 
 Secretless Broker 从不把密钥写到磁盘上，并且在所有与 CyberArk Conjur 的通信中、以及在到受保护外部系统的连接中，都使用强加密。
 

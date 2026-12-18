@@ -21,17 +21,17 @@
 
 ---
 
-今年 5 月，我们发布了 [Kubernetes 集成](/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text)，帮助用户借助 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=in-text) 轻松监控 Kubernetes 集群核心指标并配置告警。Grafana Agent 是我们轻量的可观测性数据采集器，专门为把指标、日志和链路数据发送到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 而优化。
+今年 5 月，我们发布了 [Kubernetes 集成](https://grafana.com/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text)，帮助用户借助 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=in-text) 轻松监控 Kubernetes 集群核心指标并配置告警。Grafana Agent 是我们轻量的可观测性数据采集器，专门为把指标、日志和链路数据发送到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 而优化。
 
-该集成让 Grafana Cloud 用户可以对 Kubernetes 集群指标进行[监控与告警](/blog/2021/11/19/a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/?pg=blog&plcmt=body-txt)。自最初版本发布以来，我们不断加入新功能与增强，帮助用户走得更远。
+该集成让 Grafana Cloud 用户可以对 Kubernetes 集群指标进行[监控与告警](https://grafana.com/blog/2021/11/19/a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/?pg=blog&plcmt=body-txt)。自最初版本发布以来，我们不断加入新功能与增强，帮助用户走得更远。
 
 ## 安装 Kubernetes 集成
 
 要安装 Kubernetes 集成，请在你的托管 Grafana 实例中使用 **Walkthrough**：
 
-更多信息请参阅 [Kubernetes 集成文档](/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)。
+更多信息请参阅 [Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)。
 
-要从旧版本升级，请先通过 **Integrations Management** 卸载当前版本的 Kubernetes 集成，再用 walkthrough 插件重新安装。更多信息请参阅 [Kubernetes 文档](/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)。
+要从旧版本升级，请先通过 **Integrations Management** 卸载当前版本的 Kubernetes 集成，再用 walkthrough 插件重新安装。更多信息请参阅 [Kubernetes 文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：为什么升级要先卸载再重装，而不是像普通应用那样替换版本？因为这套集成的实质产物是「写进你集群里的 Grafana Agent 配置」——采集规则、relabel 规则、告警规则和仪表盘都是安装时一次性生成的静态资产。原地升级无法保证旧配置被正确覆盖，反而容易留下两套规则互相冲突（例如重复的 scrape job 或已废弃的指标名）。卸载重装让配置从已知的干净状态重新生成，代价是安装期间采集会短暂中断，这也是为什么官方把它写成明确的操作顺序而不是自动迁移。
 
@@ -75,11 +75,11 @@ Kubernetes 集成现在包含一个主首页，方便你浏览这组精选仪表
 
 ### 3. 容器日志
 
-在首页仪表盘左上角的面板中，你会看到指向 [Grafana Agent Logs Quickstart](/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=body-txt) 的链接，它会告诉你如何以 DaemonSet 形式部署 Grafana Agent 来采集容器与 Pod 日志。随后你可以把这些日志与 Pod 及应用的指标[关联起来](/go/webinar/intro-to-monitoring-kubernetes/?pg=blog&plcmt=body-txt)。
+在首页仪表盘左上角的面板中，你会看到指向 [Grafana Agent Logs Quickstart](https://grafana.com/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=body-txt) 的链接，它会告诉你如何以 DaemonSet 形式部署 Grafana Agent 来采集容器与 Pod 日志。随后你可以把这些日志与 Pod 及应用的指标[关联起来](https://grafana.com/go/webinar/intro-to-monitoring-kubernetes/?pg=blog&plcmt=body-txt)。
 
 不久的将来，Kubernetes 集成会把容器日志采集与关联做成开箱即用。
 
-要了解如何使用 Grafana Agent 采集 Pod 日志，请参阅 [Grafana Agent Logs Quickstart](/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=body-txt)。
+要了解如何使用 Grafana Agent 采集 Pod 日志，请参阅 [Grafana Agent Logs Quickstart](https://grafana.com/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=body-txt)。
 
 ### 4. 告警
 
@@ -89,7 +89,7 @@ Kubernetes 集成现在为关键集群指标内置了若干告警：
 - 资源类告警会通知你 CPU 与内存超卖情况，以及配额使用率。
 - 系统与 kubelet 类告警会提示 Kubernetes 集群的运维问题。
 
-更多信息请参阅 [Kubernetes 集成文档](/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text#alerting-rules/?pg=blog&plcmt=body-txt)。
+更多信息请参阅 [Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text#alerting-rules/?pg=blog&plcmt=body-txt)。
 
 ### 5. kube-state-metrics
 
@@ -107,10 +107,9 @@ Kubernetes 可观测性的一个挑战是指标数量激增与极高的指标基
 
 下图示意这套集成的采集与过滤发生在哪一侧：
 
-{{< figure src="/images/posts/grafana/804-new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/01-metrics-pipeline.svg"
-    caption="Grafana Agent 以 DaemonSet 采集 kubelet/cAdvisor 与 kube-state-metrics，白名单在 Agent 侧过滤后才 remote_write 到 Grafana Cloud，未收录的指标不会离开集群。" >}}
+![Grafana Agent 以 DaemonSet 采集 kubelet/cAdvisor 与 kube-state-metrics，白名单在 Agent 侧过滤后才 remote_write 到 Grafana Cloud，未收录的指标不会离开集群。](/images/posts/grafana/804-new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/01-metrics-pipeline.svg)
 
-更多信息请参阅 [Kubernetes 集成文档](/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text#metrics-and-usage)。
+更多信息请参阅 [Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text#metrics-and-usage)。
 
 > 💡 **译注**：为什么默认丢弃而不是默认全收？因为 Prometheus 生态的指标成本按「活跃序列」计价，而 Kubernetes 是出了名的高基数来源——每个 Pod、每个容器的每个指标标签组合都是一条独立序列，一次横向扩容就可能让序列数翻倍，而其中大部分（例如各类 runtime 内部计数器）没有任何面板或告警会用到。默认拒绝 + 白名单把成本上限锁在「集成实际消费的指标」这一确定集合上，缺点是自定义面板里想用的指标会静默消失，排查时容易误以为是 Agent 故障。原文那个 `metric_relabel_confgs` 是原始博文的拼写，真实配置键是 `metric_relabel_configs`。
 
@@ -126,19 +125,19 @@ Kubernetes 可观测性的一个挑战是指标数量激增与极高的指标基
 
 不久的将来，你可以期待 Kubernetes 集成与其他 Grafana Cloud 集成协同工作，例如 MySQL 集成、Linux Node 集成（node-exporter），以及我们不断扩展的系统专属集成目录。此外，还会有更多 Kubernetes 专属集成，帮助你监控集群运维并对其告警。
 
-[Grafana Agent Operator](/docs/agent/latest/operator/?pg=blog&plcmt=body-txt) 很快会成为在 Kubernetes 集群中管理与部署 Grafana Agent 的默认方式。它目前支持指标与日志，链路与集成支持正在积极开发中。
+[Grafana Agent Operator](https://grafana.com/docs/agent/latest/operator/?pg=blog&plcmt=body-txt) 很快会成为在 Kubernetes 集群中管理与部署 Grafana Agent 的默认方式。它目前支持指标与日志，链路与集成支持正在积极开发中。
 
 我们也在把 Agent 的日志与链路配置构建进集成中，让你更容易用上 Grafana Cloud 三大可观测性支柱。你将能以无痛的配置体验，在指标、日志与链路之间无缝关联。
 
-这只是开始。如果你希望看到某个特定功能、希望纳入某个用例，或者发现仪表盘里有恼人的缺陷，请通过 [Grafana Cloud 门户](/profile/org/?pg=blog&plcmt=body-txt) 提交支持工单，或加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 中的 [#integrations](https://grafana.slack.com/app_redirect?channel=C02258LJ6HY) 频道告诉我们。
+这只是开始。如果你希望看到某个特定功能、希望纳入某个用例，或者发现仪表盘里有恼人的缺陷，请通过 [Grafana Cloud 门户](https://grafana.com/profile/org/?pg=blog&plcmt=body-txt) 提交支持工单，或加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 中的 [#integrations](https://grafana.slack.com/app_redirect?channel=C02258LJ6HY) 频道告诉我们。
 
 ## 立即开始
 
-新版本的 Kubernetes 集成已在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 中正式可用。今天就在你的托管 Grafana 实例里用 Walkthrough 安装它。
+新版本的 Kubernetes 集成已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 中正式可用。今天就在你的托管 Grafana 实例里用 Walkthrough 安装它。
 
-想了解更多包含的功能并查找额外的配置说明，请参阅 [Kubernetes 集成文档](/docs/grafana-cloud/kubernetes/integration-kubernetes?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text) 与 [Kubernetes 解决方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
+想了解更多包含的功能并查找额外的配置说明，请参阅 [Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes?pg=new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more&plcmt=in-text) 与 [Kubernetes 解决方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
 
-*如果你还没有在使用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)——我们那个把指标、日志、链路与 Grafana 组合在一起的可组合可观测性平台——我们提供永久免费套餐和可定制的付费套餐，覆盖各种用例。今天就来[免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)吧！*
+*如果你还没有在使用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)——我们那个把指标、日志、链路与 Grafana 组合在一起的可组合可观测性平台——我们提供永久免费套餐和可定制的付费套餐，覆盖各种用例。今天就来[免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)吧！*
 
 ---
 

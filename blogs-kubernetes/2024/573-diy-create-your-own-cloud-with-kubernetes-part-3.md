@@ -24,7 +24,7 @@
 
 来到最有意思的阶段，本文深入 Kubernetes in Kubernetes。重点介绍 Kamaji 和 Cluster API 这些技术，以及它们与 KubeVirt 的集成。
 
-前面的讨论已经覆盖了[在裸金属上准备 Kubernetes](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)以及[如何把 Kubernetes 变成虚拟机管理系统](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-2)。本文作为系列的收尾，会解释如何综合以上所有内容，构建一套名副其实的托管 Kubernetes，并做到一键运行虚拟 Kubernetes 集群。
+前面的讨论已经覆盖了[在裸金属上准备 Kubernetes](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)以及[如何把 Kubernetes 变成虚拟机管理系统](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-2)。本文作为系列的收尾，会解释如何综合以上所有内容，构建一套名副其实的托管 Kubernetes，并做到一键运行虚拟 Kubernetes 集群。
 
 先来深入 Cluster API。
 
@@ -71,7 +71,7 @@ Cluster API 的运行依赖 *provider* 这个概念：它们是独立的控制�
 
 用 [Kubeadm](https://github.com/kubernetes-sigs/cluster-api/tree/main/bootstrap) 作为 Bootstrap Provider——这是 Cluster API 里准备集群的标准方式。这个 provider 作为 Cluster API 的一部分开发，只需要一个装好 kubelet 和 kubeadm 的系统镜像，就能生成 cloud-init 和 ignition 两种格式的配置。
 
-值得一提的是，Talos Linux 也支持通过 Cluster API 进行供应，并为此提供了[相应 provider](https://github.com/siderolabs/cluster-api-bootstrap-provider-talos)。尽管[前面的文章](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)讨论过用 Talos Linux 在裸金属节点上搭建管理集群，但要供应租户集群，Kamaji + Kubeadm 的组合更有优势：它让 Kubernetes 控制面以容器方式部署，从而不需要为控制面实例单独准备虚拟机，管理和成本都更省。
+值得一提的是，Talos Linux 也支持通过 Cluster API 进行供应，并为此提供了[相应 provider](https://github.com/siderolabs/cluster-api-bootstrap-provider-talos)。尽管[前面的文章](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)讨论过用 Talos Linux 在裸金属节点上搭建管理集群，但要供应租户集群，Kamaji + Kubeadm 的组合更有优势：它让 Kubernetes 控制面以容器方式部署，从而不需要为控制面实例单独准备虚拟机，管理和成本都更省。
 
 ## 它是怎么工作的
 
@@ -87,8 +87,7 @@ Cluster API 里的主要对象是 Cluster 资源，它充当其他所有资源�
 
 这三个对象的关系如下图：
 
-{{< figure src="/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/01-capi-hierarchy.svg"
-    caption="Cluster API 的对象关系：Cluster 是唯一的父对象，通过 controlPlaneRef 与 infrastructureRef 指向具体 provider 的资源；MachineDeployment 负责描述一组 worker 节点及其副本数。" >}}
+![Cluster API 的对象关系：Cluster 是唯一的父对象，通过 controlPlaneRef 与 infrastructureRef 指向具体 provider 的资源；MachineDeployment 负责描述一组 worker 节点及其副本数。](/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/01-capi-hierarchy.svg)
 
 要用 Cluster API 部署一个新的 Kubernetes 集群，你需要准备下面这组资源：
 
@@ -101,8 +100,7 @@ Cluster API 里的主要对象是 Cluster 资源，它充当其他所有资源�
 
 把这组资源创建出来之后，你得到的物理布局是这样的——租户集群嵌套在管理集群内部：
 
-{{< figure src="/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/02-nested-clusters.svg"
-    caption="管理集群里套着租户集群：租户的控制面是 Kamaji 管理的 Pod，租户的 worker 是 KubeVirt 虚拟机；存储、负载均衡、GitOps 投递和 CSI 映射都由管理集群侧的组件承担。" >}}
+![管理集群里套着租户集群：租户的控制面是 Kamaji 管理的 Pod，租户的 worker 是 KubeVirt 虚拟机；存储、负载均衡、GitOps 投递和 CSI 映射都由管理集群侧的组件承担。](/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/02-nested-clusters.svg)
 
 ## 打磨集群
 
@@ -110,7 +108,7 @@ Cluster API 里的主要对象是 Cluster 资源，它充当其他所有资源�
 
 到这一步，你已经有一个可用的租户 Kubernetes 集群了，但它至今只包含 API worker 和少数几个任何 Kubernetes 集群安装时都自带的核心插件：**kube-proxy** 和 **CoreDNS**。要做到完整集成，你还需要安装几个组件。
 
-要安装额外组件，你可以用单独的 [Cluster API Add-on Provider for Helm](https://github.com/kubernetes-sigs/cluster-api-addon-provider-helm)，或者沿用[前面文章](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里讨论过的 [FluxCD](https://fluxcd.io/)。
+要安装额外组件，你可以用单独的 [Cluster API Add-on Provider for Helm](https://github.com/kubernetes-sigs/cluster-api-addon-provider-helm)，或者沿用[前面文章](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里讨论过的 [FluxCD](https://fluxcd.io/)。
 
 在 FluxCD 里创建资源时，可以通过引用 Cluster API 生成的 kubeconfig 来指定目标集群，这样安装就会直接在那个集群里执行。于是 FluxCD 成了一个通用工具：既能管理管理集群里的资源，也能管理用户租户集群里的资源。
 
@@ -156,14 +154,13 @@ KubeVirt CSI Driver 扮演的是卷订购的代理：当租户集群里创建了
 
 ### Konnectivity
 
-还有一个我想提的额外组件：[Konnectivity](https://kubernetes.io/docs/tasks/extend-kubernetes/setup-konnectivity/)。你之后很可能需要它，才能让 webhook 和 API 聚合层在你的租户 Kubernetes 集群里正常工作。这个话题在我之前的[一篇文章](/blog/2021/12/22/kubernetes-in-kubernetes-and-pxe-bootable-server-farm/#webhooks-and-api-aggregation-layer)里有详细讨论。
+还有一个我想提的额外组件：[Konnectivity](https://kubernetes.io/docs/tasks/extend-kubernetes/setup-konnectivity/)。你之后很可能需要它，才能让 webhook 和 API 聚合层在你的租户 Kubernetes 集群里正常工作。这个话题在我之前的[一篇文章](https://kubernetes.io/blog/2021/12/22/kubernetes-in-kubernetes-and-pxe-bootable-server-farm/#webhooks-and-api-aggregation-layer)里有详细讨论。
 
 与上面这些组件不同，Kamaji 让你可以轻松启用 Konnectivity，并把它当作租户集群的核心组件之一来管理，和 kube-proxy、CoreDNS 并列。
 
 下图把「哪些组件放租户集群、哪些放外面」这一判断摆在一起：
 
-{{< figure src="/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/03-component-placement.svg"
-    caption="组件摆放的分界线：kube-proxy、CoreDNS、CNI 与 csi-node 必须在租户集群里；凡是能通过 Kubernetes API 完成的事——CCM、CSI controller、Cluster Autoscaler——都外置到管理集群。" >}}
+![组件摆放的分界线：kube-proxy、CoreDNS、CNI 与 csi-node 必须在租户集群里；凡是能通过 Kubernetes API 完成的事——CCM、CSI controller、Cluster Autoscaler——都外置到管理集群。](/images/posts/kubernetes/573-diy-create-your-own-cloud-with-kubernetes-part-3/03-component-placement.svg)
 
 > 💡 **译注**：为什么 csi-node 必须留在租户集群，而 csi-controller 可以搬走？因为这两者的「工作对象」不同：csi-controller 只跟云 API 打交道，它创建、挂载、扩容的卷都在管理集群侧，用户完全不需要知道它的存在；而 csi-node 要对**节点本地**的 kubelet 负责，把卷真正 mount 进容器的命名空间，这个动作只能发生在节点上。理解了这条分界，你就会发现 CCM、Cluster Autoscaler 的外置也是同一个逻辑：只要组件不碰节点本地资源，把它挪到用户看不见的地方就是纯粹的收益。
 

@@ -28,7 +28,7 @@
 
 要管理来自多个来源的海量区块链数据，Coinhall 需要一流的性能与可扩展性。速度决定了实时分析能否成立，也决定用户能否及时做出交易决策；而成本效率则让运营开销保持在低位，帮助公司维持竞争力、有效配置资源，并支撑未来增长。
 
-两年前，Coinhall 联合创始人兼 CTO Aaron Choo 主导了 Coinhall 数据架构的改造。在最近一次[新加坡 meetup](/videos/powering-coinhalls-real-time-blockchain-data-platform) 上，Aaron 详细讲述了这次转型，包括他们实施 ClickHouse 以来取得的亮眼成果。
+两年前，Coinhall 联合创始人兼 CTO Aaron Choo 主导了 Coinhall 数据架构的改造。在最近一次[新加坡 meetup](https://clickhouse.com/videos/powering-coinhalls-real-time-blockchain-data-platform) 上，Aaron 详细讲述了这次转型，包括他们实施 ClickHouse 以来取得的亮眼成果。
 
 ## 最初的样子
 
@@ -92,7 +92,7 @@ Coinhall 的 CTO Aaron Choo 表示："在 Coinhall，高效管理海量区块链
 
 在此可以查看 Aaron Choo 在 meetup 上的[幻灯片](https://aaroncql.github.io/clickhouse-presentation-110724/1)。
 
-想进一步了解 ClickHouse 以及它如何让数据操作更快、更高效，欢迎[加入我们的开源社区](/slack)，或[免费试用 ClickHouse Cloud 30 天](https://clickhouse.cloud/signUp?loc=coinhall-blog)。
+想进一步了解 ClickHouse 以及它如何让数据操作更快、更高效，欢迎[加入我们的开源社区](https://clickhouse.com/slack)，或[免费试用 ClickHouse Cloud 30 天](https://clickhouse.cloud/signUp?loc=coinhall-blog)。
 
 ---
 

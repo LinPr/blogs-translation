@@ -111,7 +111,7 @@ gateway 才是可扩展的一层，用来做更重的处理。在那一层我们
 
 需要新增的部件不多。在云侧，我们引入一个 S3 bucket，每种遥测信号一个前缀。每个前缀都有对应的事件通知和 SQS 队列。在我们的 Kubernetes 基础设施内，agent 层保持不变；gateway 层是无状态的，由 failover connector 负责路由到健康目标。然后我们有一个独立的 catchup receiver，从 SQS 轮询事件通知并插入 ClickHouse。数据库不健康时，通知就在 SQS 里堆积。
 
-{{< figure src="/images/posts/clickhouse/blog-0805-reliable-opentelemetry-ingestion-at-scale/01-flow.svg" caption="第 3 次迭代的数据流：gateway 用 failoverconnector 按优先级选出口，正常直写 ClickHouse，回压时溢出到 S3 并靠事件通知回灌。" >}}
+![第 3 次迭代的数据流：gateway 用 failoverconnector 按优先级选出口，正常直写 ClickHouse，回压时溢出到 S3 并靠事件通知回灌。](/images/posts/clickhouse/blog-0805-reliable-opentelemetry-ingestion-at-scale/01-flow.svg)
 
 ### Failover connector
 

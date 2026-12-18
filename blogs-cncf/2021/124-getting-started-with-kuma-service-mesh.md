@@ -40,8 +40,7 @@ Kuma 支持把 [Envoy](https://www.envoyproxy.io/) 作为数据面代理技术�
 
 下图是这套控制面 / 数据面关系：
 
-{{< figure src="/images/posts/cncf/124-getting-started-with-kuma-service-mesh/01-control-data-plane.svg"
-    caption="策略只在控制面提交一次，Kuma CP 将其翻译为 xDS 下发给每个 Envoy sidecar；业务流量经 sidecar 转发，mTLS、流量权限与指标都在这一层生效。" >}}
+![策略只在控制面提交一次，Kuma CP 将其翻译为 xDS 下发给每个 Envoy sidecar；业务流量经 sidecar 转发，mTLS、流量权限与指标都在这一层生效。](/images/posts/cncf/124-getting-started-with-kuma-service-mesh/01-control-data-plane.svg)
 
 ## 查看服务网格状态
 

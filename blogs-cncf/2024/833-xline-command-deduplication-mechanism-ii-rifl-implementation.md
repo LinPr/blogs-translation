@@ -131,8 +131,7 @@ pub(super) struct Tracker {
 }
 ```
 
-{{< figure src="/images/posts/cncf/833-xline-command-deduplication-mechanism-ii-rifl-implementation/01-rifl-loop.svg"
-    caption="一轮交互里四个组件的分工：Client Tracker 生成并推进序列号，Leader Tracker 判重并保存完成记录，Lease Server 判定 client 是否还活着，Witness 的 Speculative Pool 在恢复阶段补回未持久化的提案。" >}}
+![一轮交互里四个组件的分工：Client Tracker 生成并推进序列号，Leader Tracker 判重并保存完成记录，Lease Server 判定 client 是否还活着，Witness 的 Speculative Pool 在恢复阶段补回未持久化的提案。](/images/posts/cncf/833-xline-command-deduplication-mechanism-ii-rifl-implementation/01-rifl-loop.svg)
 
 ### **Tracker 的恢复**
 
@@ -166,8 +165,7 @@ RIFL 论文并没有详细描述如何实现 tracker 恢复，这是我们在实
 
 对于第二段，默认读日志可能无法恢复全部内容，而且在日志 compact 机制下，我们无法预知被 compact 的位置是否落在第一段里。为了彻底解决这个问题，我们需要给日志 compact 加一条限制：**不允许 compact 掉存活客户端尚未确认的任何序列号之后的条目。**
 
-{{< figure src="/images/posts/cncf/833-xline-command-deduplication-mechanism-ii-rifl-implementation/02-tracker-segments.svg"
-    caption="客户端的序列号分成已确认段、未确认段、在途段三截：中间那段既可能被 compact 掉、又还没进 Witness，所以必须靠限制 compact 边界来保住可恢复性。" >}}
+![客户端的序列号分成已确认段、未确认段、在途段三截：中间那段既可能被 compact 掉、又还没进 Witness，所以必须靠限制 compact 边界来保住可恢复性。](/images/posts/cncf/833-xline-command-deduplication-mechanism-ii-rifl-implementation/02-tracker-segments.svg)
 
 ### **Lease Server 的可用性问题**
 

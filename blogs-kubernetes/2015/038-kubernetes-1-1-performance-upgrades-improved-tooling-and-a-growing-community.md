@@ -53,7 +53,7 @@
 - 在 [Slack](http://slack.kubernetes.io/) 上与社区交流
 - 在 Twitter 上关注 [@Kubernetesio](https://twitter.com/kubernetesio) 获取最新动态
 - 在 StackOverflow 上提问（或回答问题）
-- 通过[指南](/docs/tutorials/kubernetes-basics/)开始运行、部署和使用 Kubernetes
+- 通过[指南](https://kubernetes.io/docs/tutorials/kubernetes-basics/)开始运行、部署和使用 Kubernetes
 
 但最重要的是，请告诉我们你正在如何用 Kubernetes 改造你的业务，以及我们怎样才能帮你做得更快。感谢你的支持！
 

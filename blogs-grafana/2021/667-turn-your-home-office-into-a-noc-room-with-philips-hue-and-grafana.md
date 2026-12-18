@@ -24,7 +24,7 @@
 
 ## 它是怎么工作的？
 
-Grafana 自带一些挺有意思的通知能力，比如 [Pagerduty](/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#pagerduty)、[Opsgenie](/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#opsgenie) 和 [webhook](/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#webhook)。我们这里用 webhook，也就是「通过 HTTP 把状态变化的信息发到一个自定义端点」。
+Grafana 自带一些挺有意思的通知能力，比如 [Pagerduty](https://grafana.com/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#pagerduty)、[Opsgenie](https://grafana.com/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#opsgenie) 和 [webhook](https://grafana.com/docs/grafana/latest/alerting/notifications/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text#webhook)。我们这里用 webhook，也就是「通过 HTTP 把状态变化的信息发到一个自定义端点」。
 
 收到通知后，我们的 webhook 会和 Hue Bridge 通信。当它收到告警通知时，会把配置好的灯组打开并调成亮红色。如果随后收到「OK」通知，它会把颜色改成更让人安心的绿色。
 
@@ -82,7 +82,7 @@ Hue 的部分 API 需要认证。这涉及按下 Hue Bridge 上的大按钮，�
 
 ### 配置数据源与告警
 
-如上所述，为保持简单我们用 [TestData DB](/docs/grafana/latest/datasources/testdata/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)，但这个 webhook 对任何支持告警的数据源都能用，所以你可以随意挑更适合自己需求的那个。
+如上所述，为保持简单我们用 [TestData DB](https://grafana.com/docs/grafana/latest/datasources/testdata/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)，但这个 webhook 对任何支持告警的数据源都能用，所以你可以随意挑更适合自己需求的那个。
 
 进入 **Configuration** -> **Data sources** -> **Add Data source**，选 `TestData DB`，给它起个名字，点击 **Save**。
 
@@ -100,7 +100,7 @@ Hue 的部分 API 需要认证。这涉及按下 Hue Bridge 上的大按钮，�
 
 注意，只有当通知状态是「alerting」时灯才会亮，因为我敢打赌没人喜欢凌晨三点接到电话说「嘿！这儿一切都好！」
 
-*上手 Grafana 与可观测性最简单的方式是 [Grafana Cloud](/products/cloud?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)，我们[提供免费与付费方案来满足各种使用场景](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)。如果你还没在用 Grafana Cloud，[今天就免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 Grafana 与可观测性最简单的方式是 [Grafana Cloud](https://grafana.com/products/cloud?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)，我们[提供免费与付费方案来满足各种使用场景](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana&plcmt=in-text)。如果你还没在用 Grafana Cloud，[今天就免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ---
 

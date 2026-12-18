@@ -55,8 +55,7 @@
 
 下图把这个框架摊开成堆叠关系：底下四层是四类事实，上面三层才是我们真正需要造的系统。
 
-{{< figure src="/images/posts/cncf/1528-the-4-body-problem-of-sre-why-autonomous-operations-depend-on-context/01-four-bodies.svg"
-    caption="SRE 四体问题，自上而下逐层依赖：Agent 层依赖 decision trace，trace 依赖统一知识图谱，图谱底下才是四类事实——代码、基础设施状态、运行时信号、运维知识，分别由 Git / Terraform / 可观测性栈 / 文档持有。没有最底下那四层喂进来的边，上面任何一层都不成立。" >}}
+![SRE 四体问题，自上而下逐层依赖：Agent 层依赖 decision trace，trace 依赖统一知识图谱，图谱底下才是四类事实——代码、基础设施状态、运行时信号、运维知识，分别由 Git / Terraform / 可观测性栈 / 文档持有。没有最底下那四层喂进来的边，上面任何一层都不成立。](/images/posts/cncf/1528-the-4-body-problem-of-sre-why-autonomous-operations-depend-on-context/01-four-bodies.svg)
 
 ## 那天确认了什么
 

@@ -75,7 +75,7 @@
 
 下图是三个阶段与 7 个检查点在流水线上的位置：
 
-{{< figure src="/images/posts/cncf/077-kubernetes-troubleshooting-7-essential-steps-for-delivering-reliable-applications/01-flow.svg" caption="左侧三段是交付阶段，中间的 7 个检查点按阶段插入，右侧是每个阶段失败时的代价：越往后发现，修复成本越高，但可验证的真实性也越强——所以第 5 项的 go/no-go 和第 7 项的回滚判据必须在上线前就定义好。" >}}
+![左侧三段是交付阶段，中间的 7 个检查点按阶段插入，右侧是每个阶段失败时的代价：越往后发现，修复成本越高，但可验证的真实性也越强——所以第 5 项的 go/no-go 和第 7 项的回滚判据必须在上线前就定义好。](/images/posts/cncf/077-kubernetes-troubleshooting-7-essential-steps-for-delivering-reliable-applications/01-flow.svg)
 
 ### 第 1 项：静态分析
 

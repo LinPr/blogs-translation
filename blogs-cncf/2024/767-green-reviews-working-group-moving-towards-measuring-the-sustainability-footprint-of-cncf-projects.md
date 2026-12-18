@@ -53,8 +53,7 @@ WG 负责搭建基础设施，包括执行可持续性足迹评估所需的全�
 
 要直观理解 WG 正在设计的第一版工作流，一个好办法是看下面这张架构图：
 
-{{< figure src="/images/posts/cncf/767-green-reviews-working-group-moving-towards-measuring-the-sustainability-footprint-of-cncf-projects/01-pipeline.svg"
-    caption="评估流水线：一次 release 触发 GitHub Action，依次完成资源拉起、平台部署、用例执行与指标发布。" >}}
+![评估流水线：一次 release 触发 GitHub Action，依次完成资源拉起、平台部署、用例执行与指标发布。](/images/posts/cncf/767-green-reviews-working-group-moving-towards-measuring-the-sustainability-footprint-of-cncf-projects/01-pipeline.svg)
 
 WG 的工作流愿景是：每一个请求可持续性足迹评估的版本，都会触发 [Green Reviews 仓库](https://github.com/cncf-tags/green-reviews-tooling)中定义的一个 GitHub Action，从而启动一条基准测试流水线。这条流水线要做的事是：
 
@@ -71,8 +70,7 @@ Flux 负责部署所有选定的可观测性工具以及 CNCF 项目。在 GitHu
 
 下图把平台的职责分成四层，便于看清每一层由谁负责：
 
-{{< figure src="/images/posts/cncf/767-green-reviews-working-group-moving-towards-measuring-the-sustainability-footprint-of-cncf-projects/02-layers.svg"
-    caption="四层职责划分：触发层由项目发起，基础设施与观测层由 WG 提供，指标层统一到 SCI。" >}}
+![四层职责划分：触发层由项目发起，基础设施与观测层由 WG 提供，指标层统一到 SCI。](/images/posts/cncf/767-green-reviews-working-group-moving-towards-measuring-the-sustainability-footprint-of-cncf-projects/02-layers.svg)
 
 ### 可持续性指标与 Software Carbon Intensity 规范
 

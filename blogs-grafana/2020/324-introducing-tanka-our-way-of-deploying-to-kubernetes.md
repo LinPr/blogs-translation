@@ -27,7 +27,7 @@
 
 1. YAML 和 Helm 都有[各自的短板](#模板来救场等等什么)，这让它们不适合我们的需求。
 2. [Jsonnet](https://jsonnet.org) 是一门有趣的语言，能解决其中大部分问题。
-3. [Grafana Labs](/?pg=introducing-tanka-our-way-of-deploying-to-kubernetes&plcmt=in-text) 创造了 [Tanka](https://tanka.dev)，用来把 Jsonnet 用在 Kubernetes 上（也是已停止维护的 `ksonnet` 项目的替代）。
+3. [Grafana Labs](https://grafana.com/?pg=introducing-tanka-our-way-of-deploying-to-kubernetes&plcmt=in-text) 创造了 [Tanka](https://tanka.dev)，用来把 Jsonnet 用在 Kubernetes 上（也是已停止维护的 `ksonnet` 项目的替代）。
 4. 跟着[教程](https://tanka.dev/tutorial/overview)看看它怎么用。
 5. 去 <https://github.com/grafana/tanka> 看看，然后回来告诉我们用得怎么样！
 
@@ -95,7 +95,7 @@ import "k.libsonnet" +
 
 > 💡 **译注**：Jsonnet 和 Helm 的根本差别在于「什么时候求值」。Helm 是文本替换：先把模板字符串拼出来，再交给 YAML 解析器，模板里任何一处缩进错误都会在解析阶段炸掉，而报错信息通常指向解析后的行列，跟模板行号对不上。Jsonnet 是先求值成数据结构（对象、数组），序列化才是最后一步，所以类型错误、缺字段在求值阶段就能报出来，且产物一定是合法 JSON/YAML。代价是团队要学一门语言、要接受「配置即代码」带来的 review 方式变化——配置的 diff 变成代码的 diff。
 
-{{< figure src="/images/posts/grafana/324-introducing-tanka-our-way-of-deploying-to-kubernetes/01-pipeline.svg" caption="Tanka 的工作流：Jsonnet 求值成 JSON，再由 Tanka 转成 YAML 交给 kubectl；依赖由 jsonnet-bundler 拉取，环境绑定到具体集群的命名空间。" >}}
+![Tanka 的工作流：Jsonnet 求值成 JSON，再由 Tanka 转成 YAML 交给 kubectl；依赖由 jsonnet-bundler 拉取，环境绑定到具体集群的命名空间。](/images/posts/grafana/324-introducing-tanka-our-way-of-deploying-to-kubernetes/01-pipeline.svg)
 
 ## 介绍 Tanka
 

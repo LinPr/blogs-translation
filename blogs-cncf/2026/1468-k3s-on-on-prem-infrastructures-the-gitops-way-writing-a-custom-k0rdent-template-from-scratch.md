@@ -68,8 +68,7 @@ k0rdent 改变的是这种思维方式。你不再用脚本描述*事情该怎�
 
 下图是 k0rdent 的三层职责切分：
 
-{{< figure src="/images/posts/cncf/1468-k3s-on-on-prem-infrastructures-the-gitops-way-writing-a-custom-k0rdent-template-from-scratch/01-provider-layers.svg"
-    caption="三层各管一段：基础设施层只造 VM，控制面层决定哪些节点承担 control plane，引导层负责把 K3s 装上去。三者之间只通过 CR 与状态的声明式契约耦合。" >}}
+![三层各管一段：基础设施层只造 VM，控制面层决定哪些节点承担 control plane，引导层负责把 K3s 装上去。三者之间只通过 CR 与状态的声明式契约耦合。](/images/posts/cncf/1468-k3s-on-on-prem-infrastructures-the-gitops-way-writing-a-custom-k0rdent-template-from-scratch/01-provider-layers.svg)
 
 k0rdent 提供了清晰的关注点分离：
 
@@ -188,8 +187,7 @@ Bootstrap Provider 的 Helm Chart 负责 K3s 的生命周期：
 
 下图是这个持续调和回路：
 
-{{< figure src="/images/posts/cncf/1468-k3s-on-on-prem-infrastructures-the-gitops-way-writing-a-custom-k0rdent-template-from-scratch/02-reconcile-loop.svg"
-    caption="k0rdent 不是一次性执行脚本，而是常驻的控制器：只要实际状态偏离期望，回路就会重新走一遍，漂移被自动拉回。" >}}
+![k0rdent 不是一次性执行脚本，而是常驻的控制器：只要实际状态偏离期望，回路就会重新走一遍，漂移被自动拉回。](/images/posts/cncf/1468-k3s-on-on-prem-infrastructures-the-gitops-way-writing-a-custom-k0rdent-template-from-scratch/02-reconcile-loop.svg)
 
 结果是：**一个完全声明式、被托管的 K3s 集群，跑在你自己的本地环境里。**
 

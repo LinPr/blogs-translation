@@ -20,7 +20,7 @@
 
 ---
 
-去年 11 月在 PromCon EU 的一场 lightning talk 里，Grafana Labs 开发者 [Callum Styan](/blog/2019/09/20/meet-the-grafana-labs-team-callum-styan/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text)——他同时为 [Cortex](https://github.com/cortexproject/cortex) 和 [Prometheus](https://github.com/prometheus) 贡献代码——聊了 [Prometheus](/oss/prometheus/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text) remote write 上做出的改进，那是大约半年的工作成果。
+去年 11 月在 PromCon EU 的一场 lightning talk 里，Grafana Labs 开发者 [Callum Styan](https://grafana.com/blog/2019/09/20/meet-the-grafana-labs-team-callum-styan/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text)——他同时为 [Cortex](https://github.com/cortexproject/cortex) 和 [Prometheus](https://github.com/prometheus) 贡献代码——聊了 [Prometheus](https://grafana.com/oss/prometheus/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text) remote write 上做出的改进，那是大约半年的工作成果。
 
 开场时，Styan 简要介绍了 remote write 的基础。
 
@@ -58,7 +58,7 @@ Styan 说这不太好：「如果远端 endpoint 挂了，而你一直在缓冲�
 
 > 💡 **译注**：这里的关键转变是「谁负责持久化」。旧实现里，sample 从 scrape 到发出之间只存在于内存，进程一挂或者 buffer 一满就永久丢失；改成 tail WAL 后，sample 落地（至少落到本地 WAL 段）之后才被 remote write 读到，此时内存里只需要放一小段待发送的批次，进程重启还能从 WAL 续上。代价是「读 WAL」是顺序读、不能回退太快，所以当下游堵住时唯一正确的动作是暂停读取而不是丢弃——背压代替了丢弃，这是这套设计能宣称「不丢数据」的根本原因。
 
-{{< figure src="/images/posts/grafana/322-promcon-eu-recap-fixing-remote-write/01-wal-remote-write.svg" caption="WAL-based remote write：抓取的样本先落 WAL，remote write 从 WAL tail 出来进定长 buffer，buffer 满则暂停读 WAL 而非丢样本。" >}}
+![WAL-based remote write：抓取的样本先落 WAL，remote write 从 WAL tail 出来进定长 buffer，buffer 满则暂停读 WAL 而非丢样本。](/images/posts/grafana/322-promcon-eu-recap-fixing-remote-write/01-wal-remote-write.svg)
 
 ## 后续工作
 
@@ -71,7 +71,7 @@ Styan 说这不太好：「如果远端 endpoint 挂了，而你一直在缓冲�
 - 用于调试的补充指标：[这里](https://github.com/prometheus/prometheus/pull/5787)、[这里](https://github.com/prometheus/prometheus/pull/6344) 和 [这里](https://github.com/prometheus/prometheus/pull/6337)
 - [更换缓存的 label 类型以减少内存占用](https://github.com/prometheus/prometheus/pull/5849)
 
-想了解更多 Styan 在 remote write 上的工作，可以看他的博客文章 [《What's New in Prometheus 2.8: WAL-Based Remote Write》](/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text)。
+想了解更多 Styan 在 remote write 上的工作，可以看他的博客文章 [《What's New in Prometheus 2.8: WAL-Based Remote Write》](https://grafana.com/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/?pg=promcon-eu-recap-fixing-remote-write&plcmt=in-text)。
 
 ---
 

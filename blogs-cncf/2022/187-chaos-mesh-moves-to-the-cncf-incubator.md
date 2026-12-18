@@ -51,7 +51,7 @@ Chaos Mesh 采用 Kubernetes 架构，用 Kubernetes CustomResourceDefinitions�
 
 > 💡 **译注**：Chaos Daemon 之所以默认要 Privileged，是因为它注入的故障大多发生在容器边界之外：改目标 Pod 的 `netns` 做网络延迟、写 cgroup 限制 CPU/内存、挂载或篡改文件系统。这些操作在普通容器权限下根本碰不到，所以只能以特权 DaemonSet 的形式在节点上运行。这也是它在安全评审里最容易被卡住的一环——文档特意标注「可以关闭」，实际含义是：关掉之后只剩不依赖特权的那部分故障类型可用，选型时要按需要保留的故障类型反推权限，而不是反过来先禁用再抱怨功能缺失。
 
-{{< figure src="/images/posts/cncf/187-chaos-mesh-moves-to-the-cncf-incubator/01-components.svg" caption="一次混沌实验的路径：用户在 Chaos Dashboard 或 YAML 里提交混沌对象（CRD），Chaos Controller Manager 将其调度为具体动作，Chaos Daemon 以 DaemonSet 形式运行在目标节点上、借助特权执行真实的故障注入；非 Kubernetes 节点则由 Chaosd 覆盖。" >}}
+![一次混沌实验的路径：用户在 Chaos Dashboard 或 YAML 里提交混沌对象（CRD），Chaos Controller Manager 将其调度为具体动作，Chaos Daemon 以 DaemonSet 形式运行在目标节点上、借助特权执行真实的故障注入；非 Kubernetes 节点则由 Chaosd 覆盖。](/images/posts/cncf/187-chaos-mesh-moves-to-the-cncf-incubator/01-components.svg)
 
 **值得注意的里程碑：**
 

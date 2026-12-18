@@ -23,30 +23,29 @@
 
 认识一下在当前气候危机中带来改变的新面孔：[Apeel Sciences](https://www.apeel.com/)。这家农业科技公司的使命，是用可食用、植物来源的食品涂层消除全球食物浪费所造成的 8% 温室气体排放——这种涂层能让果蔬保鲜时间最长延长一倍。而且它确实在起作用：从 2019 年 1 月到 2021 年 6 月，Apeel 帮助零售门店里的 4200 万颗水果免于腐坏，等效抵消 1 万吨二氧化碳排放，并节约 47 亿升水。
 
-在他们最近的 GrafanaCONline 2022 演讲「[How Apeel Sciences uses Grafana to optimize its treatment processes and reduce food waste](/go/grafanaconline/2022/apeel-sciences-automation-alerting-use-case/?pg=blog&plcmt=body-txt)」中，产品副总裁 Brian Sohmers 与软件工程师 Bailey Heit 分享了 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 如何帮助他们监控全球生产与运营、在问题出现时通知相关方，并跟踪吞吐量以提升效率。
+在他们最近的 GrafanaCONline 2022 演讲「[How Apeel Sciences uses Grafana to optimize its treatment processes and reduce food waste](https://grafana.com/go/grafanaconline/2022/apeel-sciences-automation-alerting-use-case/?pg=blog&plcmt=body-txt)」中，产品副总裁 Brian Sohmers 与软件工程师 Bailey Heit 分享了 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 如何帮助他们监控全球生产与运营、在问题出现时通知相关方，并跟踪吞吐量以提升效率。
 
 ### 用实时 Grafana dashboard 监控全球设备指标
 
 Apeel 涂层在刚采收的作物上立即施用效果最好，因此涂层作业设施与包装厂分布在世界各地。
 
-每座包装厂都装有传感器，用来跟踪干燥温度、流速、水耗与气耗等性能指标。Apeel 部署了 [Grafana dashboard](/grafana/dashboards/?pg=blog&plcmt=body-txt)，以便快速可视化全球各厂区的这些传感器数据。
+每座包装厂都装有传感器，用来跟踪干燥温度、流速、水耗与气耗等性能指标。Apeel 部署了 [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)，以便快速可视化全球各厂区的这些传感器数据。
 
 这些来自各类传感器的数据存放在云端数据湖里，被用来支撑实时 Grafana dashboard，让 Apeel 团队可以可视化并监控设备性能，从而为现场专家与设备专家节省定位问题和排障的时间。
 
-{{< figure src="/images/posts/grafana/970-how-real-time-grafana-dashboards-and-alerts-combat-climate-change-inside-apeel-sciences-observability-stack/01-monitoring-pipeline.svg"
-    caption="Apeel 的处理产线监控链路：包装厂传感器上报后进入云端数据湖，Grafana dashboard 面向全球团队做实时查询与下钻，Grafana Alerting 在指标越界时经 Slack 通知现场专家。" >}}
+![Apeel 的处理产线监控链路：包装厂传感器上报后进入云端数据湖，Grafana dashboard 面向全球团队做实时查询与下钻，Grafana Alerting 在指标越界时经 Slack 通知现场专家。](/images/posts/grafana/970-how-real-time-grafana-dashboards-and-alerts-combat-climate-change-inside-apeel-sciences-observability-stack/01-monitoring-pipeline.svg)
 
 ![Apeel 的实时 Grafana dashboard：设备性能视图](https://a-us.storyblok.com/f/1022730/c1d1ec2379/grafanaconline-2022-apeel-sciences-equipment-performance-grafana-dashboards.png/m/filters:format(webp):quality(90)/)
 
 *上图：Apeel 的实时 Grafana dashboard 提供丰富的设备性能数据，为现场专家节省宝贵时间。（出于保密需要，实际数值已替换。）*
 
-而且因为 Grafana 同时提供 [SSO 能力](https://community.grafana.com/t/setting-sso-for-grafana/8511?pg=how-real-time-grafana-dashboards-and-alerts-combat-climate-change-inside-apeel-sciences-observability-stack&plcmt=in-text)与[访问控制](/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)，遍布全球的运营团队可以安全地查看这些 dashboard，进而互相协作、彼此学习。「我们非常惊喜地发现，Grafana 不仅支持 SSO，还能以安全可控的方式放外部用户进来，只给他们配置应该看到的数据，」Sohmers 说。
+而且因为 Grafana 同时提供 [SSO 能力](https://community.grafana.com/t/setting-sso-for-grafana/8511?pg=how-real-time-grafana-dashboards-and-alerts-combat-climate-change-inside-apeel-sciences-observability-stack&plcmt=in-text)与[访问控制](https://grafana.com/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)，遍布全球的运营团队可以安全地查看这些 dashboard，进而互相协作、彼此学习。「我们非常惊喜地发现，Grafana 不仅支持 SSO，还能以安全可控的方式放外部用户进来，只给他们配置应该看到的数据，」Sohmers 说。
 
 > 💡 **译注**：这个场景里 SSO 与 RBAC 是配套的、缺一不可。SSO 解决「谁是谁」——全球几十个厂区的工程师不必各自维护一套 Grafana 账号，人员离职在 IdP 侧停用即可；RBAC 解决「能看什么」——同一份 dashboard 里，外部合作方与内部员工看到的数据范围要不同。如果只有 SSO 没有细粒度授权，所有人的视野就是同一片，这在一家把产线数据当核心资产的公司里是不可接受的。
 
 ## 把 Grafana Alerting 接入 Slack，并用 dashboard 跟踪吞吐量
 
-除了用 Grafana dashboard 可视化生产指标，Heit 还部署了 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt)（在 Grafana 8 中曾称为 Unified Alerting），这样一旦哪里出了岔子，团队成员就能第一时间收到通知。通过跟踪水果表面温度这类关键指标，并创建在指标偏离规格时触发的 Grafana Alerting 查询，团队对设备和生产状况的理解要好得多。「我们还接入了 Slack，这样每次告警触发我们都会收到通知。现场专家和工程师随后可以进 Grafana，看清楚设备究竟是从什么时候开始出故障的，」Heit 说。
+除了用 Grafana dashboard 可视化生产指标，Heit 还部署了 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)（在 Grafana 8 中曾称为 Unified Alerting），这样一旦哪里出了岔子，团队成员就能第一时间收到通知。通过跟踪水果表面温度这类关键指标，并创建在指标偏离规格时触发的 Grafana Alerting 查询，团队对设备和生产状况的理解要好得多。「我们还接入了 Slack，这样每次告警触发我们都会收到通知。现场专家和工程师随后可以进 Grafana，看清楚设备究竟是从什么时候开始出故障的，」Heit 说。
 
 Apeel 也用 Grafana 跟踪吞吐量——即在特定时间段内流过产线的果蔬数量。Heit 在 Grafana 里做了自定义可视化，能精确展示全球每座加工厂在特定时间区间内有多少农产品走完了涂层流程。
 
@@ -58,7 +57,7 @@ Apeel 也用 Grafana 跟踪吞吐量——即在特定时间段内流过产线�
 
 「我们当前的实践和食物体系是不可持续的，」Sohmers 说，「为了养活当前和未来的全球人口，消除食物浪费是绝对必须的。」
 
-*[观看完整演讲](/go/grafanaconline/2022/apeel-sciences-automation-alerting-use-case/?pg=blog&plcmt=body-txt)**，了解更多 Apeel Sciences 系统架构的细节，以及他们高效的 Grafana Alerting 配置。我们在* *[GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有演讲现已可点播。*
+*[观看完整演讲](https://grafana.com/go/grafanaconline/2022/apeel-sciences-automation-alerting-use-case/?pg=blog&plcmt=body-txt)**，了解更多 Apeel Sciences 系统架构的细节，以及他们高效的 Grafana Alerting 配置。我们在* *[GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有演讲现已可点播。*
 
 ---
 

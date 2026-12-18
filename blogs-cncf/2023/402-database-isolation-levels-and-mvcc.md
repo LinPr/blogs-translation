@@ -114,8 +114,7 @@
 
 在这种情况下，Snapshot 的隔离能力显然更弱。面对读写交叉的事务，隔离似乎无能为力，它只保证了有写冲突的事务之间的顺序。
 
-{{< figure src="/images/posts/cncf/402-database-isolation-levels-and-mvcc/01-version-chain.svg"
-    caption="MVCC 的版本链与可见性：读事务以读时间戳 R 为界，只能读到 R 之前提交的版本；更早的版本要等到没有读者再引用它，才能被回收。" >}}
+![MVCC 的版本链与可见性：读事务以读时间戳 R 为界，只能读到 R 之前提交的版本；更早的版本要等到没有读者再引用它，才能被回收。](/images/posts/cncf/402-database-isolation-levels-and-mvcc/01-version-chain.svg)
 
 上面的例子具体展示了 Snapshot 隔离级别与 Serializable 的差异，但我们还没有完整描述 Snapshot 的特征：
 
@@ -124,8 +123,7 @@
 
 为了同时满足这两个特征，很自然会想到为每条数据保存多个版本：写操作提交时，新数据保存到新版本中，旧版本不被覆盖——这就是我们所说的 MVCC（Multiversion concurrency control，多版本并发控制）。
 
-{{< figure src="/images/posts/cncf/402-database-isolation-levels-and-mvcc/02-write-skew.svg"
-    caption="Snapshot 的边界：写集合相交的事务必须排开（否则回滚），而读集合相交、写集合不相交的事务可以并行——这正是表 5 中两个 Key 被互换的原因。" >}}
+![Snapshot 的边界：写集合相交的事务必须排开（否则回滚），而读集合相交、写集合不相交的事务可以并行——这正是表 5 中两个 Key 被互换的原因。](/images/posts/cncf/402-database-isolation-levels-and-mvcc/02-write-skew.svg)
 
 我们知道读操作之间不冲突，而在 Snapshot 级别下写操作不能同时执行（或发现冲突后回滚），所以 MVCC 主要作用于读写冲突的场景，让两个看似冲突的事务能够并发执行。
 

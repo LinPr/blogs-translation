@@ -27,7 +27,7 @@
 
 持续 profiling 给你的是**一条关于应用在哪里消耗资源的时间序列，细到代码行**。这比"某个服务正在占用 80% CPU"这种认知高出一个层级。有了持续 profiling，你能看到*哪些*函数、*哪些*请求该为这 80% 负责。这又让你无需在预发环境复现问题、也无需新增埋点，就能定位根因。你能识别出影响最大的修复（或放心回滚），从而缩短 MTTR。
 
-在 [GrafanaCON 2025 的一场演讲](/blog/2025/09/30/how-to-boost-observability-roi-with-continuous-profiling-and-grafana-drilldown/?pg=blog&plcmt=body-txt)中，我们解释了持续 profiling 如何独特地同时改善 ROI 等式的两端：
+在 [GrafanaCON 2025 的一场演讲](https://grafana.com/blog/2025/09/30/how-to-boost-observability-roi-with-continuous-profiling-and-grafana-drilldown/?pg=blog&plcmt=body-txt)中，我们解释了持续 profiling 如何独特地同时改善 ROI 等式的两端：
 
 - **收入/可靠性：** 更高吞吐、更低延迟、更好的用户体验。
 - **成本：** 更少的资源浪费、更低的基础设施支出、更快的事故发现与解决。
@@ -46,7 +46,7 @@
 
 Pyroscope 的模型不同：它依赖**采样型 profiler（sampling profilers）**，每秒抓取 100 次栈回溯（100 Hz）。这足以得到良好的统计图景，又不必触碰每一个函数调用。
 
-在最近一篇由 Grafana Labs Staff Software Engineer Oleg Kozliuk 撰写的深度文章[用 eBPF 做原生代码 profiling](/blog/2025/11/14/continuous-profiling-for-native-code-understanding-the-what-why-and-how/?pg=continuous-profiling-in-production-a-real-world-example-to-measure-benefits-and-costs&plcmt=in-text)中，我们考察了在开启与关闭 profiling 两种情况下做过基准测试的真实工作负载。两种情况下对吞吐和延迟的影响都在几个百分点之内。该测试通过 [Alloy](/docs/alloy/latest/?pg=blog&plcmt=body-txt) 使用 eBPF 与 [Grafana Cloud Profiles](/products/cloud/profiles/?pg=blog&plcmt=body-txt)（由 Pyroscope 驱动的托管持续 profiling 工具），但机制是相同的：周期性栈采样 + 轻量元数据。
+在最近一篇由 Grafana Labs Staff Software Engineer Oleg Kozliuk 撰写的深度文章[用 eBPF 做原生代码 profiling](https://grafana.com/blog/2025/11/14/continuous-profiling-for-native-code-understanding-the-what-why-and-how/?pg=continuous-profiling-in-production-a-real-world-example-to-measure-benefits-and-costs&plcmt=in-text)中，我们考察了在开启与关闭 profiling 两种情况下做过基准测试的真实工作负载。两种情况下对吞吐和延迟的影响都在几个百分点之内。该测试通过 [Alloy](https://grafana.com/docs/alloy/latest/?pg=blog&plcmt=body-txt) 使用 eBPF 与 [Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles/?pg=blog&plcmt=body-txt)（由 Pyroscope 驱动的托管持续 profiling 工具），但机制是相同的：周期性栈采样 + 轻量元数据。
 
 实践中，典型配置下的 CPU 与延迟开销落在低个位数百分比，通常小到你需要合成基准测试才能看出来。
 

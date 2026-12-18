@@ -51,8 +51,7 @@ Enclave 比 CVM 更安全，但编程也更难。Enclave 是无需操作系统�
 
 下图对比了传统虚拟机与机密虚拟机的信任边界差异：
 
-{{< figure src="/images/posts/cncf/248-what-can-confidential-computing-do-for-the-kubernetes-community/01-tcb-compare.svg"
-    caption="传统云 VM 的 TCB 包含 Hypervisor 与云厂商管理面；AMD SEV-SNP 这类 CVM 把这两层移出 TCB，只剩下 CPU 与固件，并由远程证明来证实这一点。" >}}
+![传统云 VM 的 TCB 包含 Hypervisor 与云厂商管理面；AMD SEV-SNP 这类 CVM 把这两层移出 TCB，只剩下 CPU 与固件，并由远程证明来证实这一点。](/images/posts/cncf/248-what-can-confidential-computing-do-for-the-kubernetes-community/01-tcb-compare.svg)
 
 用 CVM 搭建的 Kubernetes 集群可以防止云厂商访问我们的 K8s 节点。除此之外，它还能防护影响云厂商网络或云管理软件的任何恶意代码。
 

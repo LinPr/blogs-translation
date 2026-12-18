@@ -30,15 +30,15 @@ Alpha 版的动态供给只允许集群中同时使用唯一一个硬编码的 p
 
 尽管该特性的 Alpha 版实用性有限，它让我们在这个想法上「跑了一些里程」，也帮助我们确定了想走的方向。
 
-动态供给的 Beta 版（Kubernetes 1.4 新增）引入了[新的 API 对象](/docs/user-guide/persistent-volumes/#storageclasses)：`StorageClass`。可以定义多个 `StorageClass` 对象，每个都指定一个用于供给卷的卷插件（又称 provisioner），以及一组在供给时传给该 provisioner 的参数。这一设计让集群管理员能够在集群内定义并暴露多种存储「档位」（可来自同一或不同存储系统），每种都带自己的一组参数。这一设计同时也保证最终用户不必操心存储供给的复杂性与细节，但仍然能在多个存储选项之间选择。
+动态供给的 Beta 版（Kubernetes 1.4 新增）引入了[新的 API 对象](https://kubernetes.io/docs/user-guide/persistent-volumes/#storageclasses)：`StorageClass`。可以定义多个 `StorageClass` 对象，每个都指定一个用于供给卷的卷插件（又称 provisioner），以及一组在供给时传给该 provisioner 的参数。这一设计让集群管理员能够在集群内定义并暴露多种存储「档位」（可来自同一或不同存储系统），每种都带自己的一组参数。这一设计同时也保证最终用户不必操心存储供给的复杂性与细节，但仍然能在多个存储选项之间选择。
 
 下图是从一条 claim 到一块真实磁盘的完整链路：
 
-{{< figure src="/images/posts/kubernetes/114-dynamic-provisioning-and-storage-in-kubernetes/01-flow.svg" caption="用户只声明容量与访问模式；若未指定 class，DefaultStorageClass admission controller 补上默认值；随后由 StorageClass 选定的 provisioner 与参数触发真实卷的创建，最终以 Bound 状态与 claim 绑定，claim 删除时卷随之销毁。" >}}
+![用户只声明容量与访问模式；若未指定 class，DefaultStorageClass admission controller 补上默认值；随后由 StorageClass 选定的 provisioner 与参数触发真实卷的创建，最终以 Bound 状态与 claim 绑定，claim 删除时卷随之销毁。](/images/posts/kubernetes/114-dynamic-provisioning-and-storage-in-kubernetes/01-flow.svg)
 
 **怎么用？**
 
-下面是一个例子：集群管理员如何暴露两个存储档位，用户又如何选择并使用其中之一。更多细节见[参考文档](/docs/user-guide/persistent-volumes/#storageclasses)与[示例](https://github.com/kubernetes/kubernetes/tree/release-1.4/examples/experimental/persistent-volume-provisioning)。
+下面是一个例子：集群管理员如何暴露两个存储档位，用户又如何选择并使用其中之一。更多细节见[参考文档](https://kubernetes.io/docs/user-guide/persistent-volumes/#storageclasses)与[示例](https://github.com/kubernetes/kubernetes/tree/release-1.4/examples/experimental/persistent-volume-provisioning)。
 
 **管理员配置**
 

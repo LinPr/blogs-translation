@@ -84,7 +84,7 @@
 - Kubernetes Collector：新增 `-kubernetesCollector.excludeFilter`，可以用普通的 LogsQL filter 作用于 Kubernetes 元数据（namespace、pod/container 名、label/annotation 等）来提前丢弃日志，于是不需要的工作负载根本不会被从磁盘读出，也不会被发往下游。
 - Kubernetes Collector：Pod 监听（pod watching）现在使用 Kubernetes 的 `resourceVersion`，在 watch 连接断开后从最后见到的版本续接，因此重连不再触发完整的「重新 list 全部对象」，在大集群中 API server 压力显著降低。
 - Kubernetes Collector：Klog 格式的 Kubernetes「系统日志」会被自动解析成结构化字段（例如 `level`、`thread_id`、`source_line`，以及各类 key/value 对），而不是一条原始文本消息，查询与分组因此更容易。
-- HTTP 查询 API：`/select/logsql/stats_query` 与 `/select/logsql/stats_query_range` 现在把 `histogram()` 统计结果以 VictoriaMetrics 风格的 [histogram bucket](/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/) 返回（带 `vmrange` label 的 `*_bucket` series），因此可以直接在 vmalert recording rule 与 Grafana heatmap 中使用 histogram 统计结果。
+- HTTP 查询 API：`/select/logsql/stats_query` 与 `/select/logsql/stats_query_range` 现在把 `histogram()` 统计结果以 VictoriaMetrics 风格的 [histogram bucket](https://victoriametrics.com/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/) 返回（带 `vmrange` label 的 `*_bucket` series），因此可以直接在 vmalert recording rule 与 Grafana heatmap 中使用 histogram 统计结果。
 
 以下示意图展示 Kubernetes Collector 的日志采集路径与两处「提前过滤/按需附加元数据」的位置：
 
@@ -142,9 +142,9 @@ Cloud 团队在 2025 年第四季度交付了很多内容。亮点如下：
 - Terraform provider 支持用 Infrastructure as Code 管理部署、access token、规则与区域，无需手工调用 API。
 - 来自 Awesome Prometheus Alerts 的 9 个新告警规则集成，为常见故障场景提供开箱即用的规则。
 - 数据读取速率（data read rate）指标展示单位时间内的扫描量，帮助你判断何时该升级档位。
-- VictoriaLogs 将在 2026 年 2 月登陆 [VictoriaMetrics Cloud](/products/cloud/)，备份与档位定义已确定。
+- VictoriaLogs 将在 2026 年 2 月登陆 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)，备份与档位定义已确定。
 
-阅读完整博文：[What’s New in VictoriaMetrics Cloud Q4 2025? New tiers, more deployment options, IaC, and alerting rules](/blog/q4-2025-whats-new-victoriametrics-cloud/)。
+阅读完整博文：[What’s New in VictoriaMetrics Cloud Q4 2025? New tiers, more deployment options, IaC, and alerting rules](https://victoriametrics.com/blog/q4-2025-whats-new-victoriametrics-cloud/)。
 
 下图示意本轮 Cloud 更新的四条主线及其关系：
 
@@ -184,7 +184,7 @@ Cloud 团队在 2025 年第四季度交付了很多内容。亮点如下：
 
 在整个 VictoriaMetrics 生态中，我们会继续投入性能改进、更好的云原生集成、大规模下的运维简洁性，以及可靠性。
 
-感谢使用 VictoriaMetrics —— [敬请期待更多更新](/contact-us/#communities)。
+感谢使用 VictoriaMetrics —— [敬请期待更多更新](https://victoriametrics.com/contact-us/#communities)。
 
 ---
 

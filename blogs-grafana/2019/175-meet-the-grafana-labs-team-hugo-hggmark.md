@@ -32,7 +32,7 @@
 
 **你在 Grafana Labs 做什么？** 我是 Grafana 团队的 fullstack developer，重心在前端。
 
-**你为哪些开源项目做贡献？** [Grafana](https://github.com/grafana/grafana)。我目前在做 [Explore](/docs/features/explore/?pg=meet-the-grafana-labs-team-hugo-hggmark&plcmt=in-text)，想把它做成 Grafana 里体验更好、性能更强的一块。
+**你为哪些开源项目做贡献？** [Grafana](https://github.com/grafana/grafana)。我目前在做 [Explore](https://grafana.com/docs/features/explore/?pg=meet-the-grafana-labs-team-hugo-hggmark&plcmt=in-text)，想把它做成 Grafana 里体验更好、性能更强的一块。
 
 > 💡 **译注**：Explore 是 Grafana v6.0（2019 年 2 月）引入的工作流，把 dashboard 与 panel 的配置项全部剥掉，只留查询编辑器与结果视图，用于「临时查一下」的排障场景。Hugo 说「做得更快」不是客套：Explore 要直接对接后端数据源，查询一次就可能返回上千行，渲染路径上的每一处重绘都直接影响排障手感，所以性能是这类实时交互界面的核心指标。
 

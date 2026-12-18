@@ -58,7 +58,7 @@ Terraform 可以用来开通 Kubernetes 集群，无论是本地、公有云，�
 
 Terraform Kubernetes operator 让边界更加模糊：它让开发者与 IT 运维团队用 Kubernetes manifest 通过 Terraform 部署云基础设施。与 provider 模式类似，这种做法同样意在收敛交互点，把 Kubernetes manifest 当作主要接口。对于已经开始把 Kubernetes API 当作自身 IT 环境核心 API 的团队或组织，这个模式是合理的。
 
-{{< figure src="/images/posts/cncf/180-the-intersection-of-terraform-and-kubernetes/01-control-plane-direction.svg" caption="两种范式差在控制面方向：provider 是 Terraform 向下伸手进集群，operator 是把 Terraform 搬进集群、由 Kubernetes API 统一入口。" >}}
+![两种范式差在控制面方向：provider 是 Terraform 向下伸手进集群，operator 是把 Terraform 搬进集群、由 Kubernetes API 统一入口。](/images/posts/cncf/180-the-intersection-of-terraform-and-kubernetes/01-control-plane-direction.svg)
 
 > 💡 **译注**：之所以会有上面这条边界，是因为两个工具的执行模型根本不同。Terraform 是「apply 一次」的 push 模型：它算出一份 diff，调 API 把资源改到位，然后退出；状态记在 state 文件里，没人 apply 就不会自己收敛。Kubernetes 的控制器是常驻的 reconcile 循环，它盯着实际状态，一有偏离就自己纠回来。所以把应用交付交给 Kubernetes 是顺理成章的——它本来就是干这个的；反过来让 Terraform 管集群里的应用，等于用一把一次性的推子去追一个持续变化的目标。
 

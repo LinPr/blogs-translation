@@ -100,8 +100,7 @@ spec:
 
 下面的流程图展示了按型号上报的 GPU 资源如何进入队列容量，并在队列之间被共享与回收：
 
-{{< figure src="/images/posts/cncf/956-volcano-v1-10-0-officially-released-10-features-to-improve-the-unified-scheduling-and-fine-grained-resource-management-capabilities/01-gpu-capacity.svg"
-    caption="GPU 型号资源的上报与队列容量链路：Device Plugin 按型号把节点 GPU 注册成独立资源名，capacity 插件据此在队列的 deserved 之间做共享与回收。" >}}
+![GPU 型号资源的上报与队列容量链路：Device Plugin 按型号把节点 GPU 注册成独立资源名，capacity 插件据此在队列的 deserved 之间做共享与回收。](/images/posts/cncf/956-volcano-v1-10-0-officially-released-10-features-to-improve-the-unified-scheduling-and-fine-grained-resource-management-capabilities/01-gpu-capacity.svg)
 
 ## 引入 Pod Scheduling Readiness 支持
 

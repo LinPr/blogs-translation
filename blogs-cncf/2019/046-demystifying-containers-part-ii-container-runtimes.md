@@ -371,7 +371,7 @@ service RuntimeService {
 
 下图把这条调用链画清楚：kubelet 只说 CRI 这一种语言，底下换成 runc、CRI-O、containerd 都不影响它；而「一个 Pod」在运行时侧是「一个 pause 沙箱 + N 个业务容器」的两级结构。
 
-{{< figure src="/images/posts/cncf/046-demystifying-containers-part-ii-container-runtimes/01-flow.svg" caption="从左到右：kubelet 通过 gRPC 讲 CRI，CRI-O 把 RunPodSandbox 翻译成 runc 的一次 create，pause 进程占住网络与 IPC 命名空间，业务容器再通过 crictl create 挂进来。因此『共享网络、独立 PID』由运行时侧完成，kubelet 无需理解底层隔离细节。" >}}
+![从左到右：kubelet 通过 gRPC 讲 CRI，CRI-O 把 RunPodSandbox 翻译成 runc 的一次 create，pause 进程占住网络与 IPC 命名空间，业务容器再通过 crictl create 挂进来。因此『共享网络、独立 PID』由运行时侧完成，kubelet 无需理解底层隔离细节。](/images/posts/cncf/046-demystifying-containers-part-ii-container-runtimes/01-flow.svg)
 
 ### CRI-O
 

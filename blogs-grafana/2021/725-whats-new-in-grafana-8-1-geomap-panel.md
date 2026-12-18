@@ -23,11 +23,11 @@
 
 Grafana 中的 Worldmap 面板是 OSS 里一个既有的、被广泛使用的特性，但它有一些限制并不容易修好。
 
-现在，随着 [Grafana v8.1 发布](/blog/2021/08/05/grafana-8.1-released-new-geomap-and-annotations-panels-updated-plugin-management-and-more/)，我们对 Worldmap 面板做了一次升级：**新的 Geomap 面板可视化**允许你用地理空间数据查看并自定义世界地图，同时与我们的核心 UI 共用同一套基础设施。
+现在，随着 [Grafana v8.1 发布](https://grafana.com/blog/2021/08/05/grafana-8.1-released-new-geomap-and-annotations-panels-updated-plugin-management-and-more/)，我们对 Worldmap 面板做了一次升级：**新的 Geomap 面板可视化**允许你用地理空间数据查看并自定义世界地图，同时与我们的核心 UI 共用同一套基础设施。
 
-下面我们来看看 Geomap 面板的一些令人兴奋的特性，包括更多的自定义能力、可定义的数据层，以及能让同一 dashboard 上多个 Geomap 面板保持一致视图的分享能力。你可以在 [Geomap 面板文档](/docs/grafana/next/panels/visualizations/geomap/)中查看所有最新可用的选项。
+下面我们来看看 Geomap 面板的一些令人兴奋的特性，包括更多的自定义能力、可定义的数据层，以及能让同一 dashboard 上多个 Geomap 面板保持一致视图的分享能力。你可以在 [Geomap 面板文档](https://grafana.com/docs/grafana/next/panels/visualizations/geomap/)中查看所有最新可用的选项。
 
-{{< figure src="/images/posts/grafana/725-whats-new-in-grafana-8-1-geomap-panel/01-layers.svg" caption="Geomap 把地图拆成四层：底图层提供瓦片，数据层决定地理数据如何映射，可视化层（标记/热力）负责呈现，分享视图在最外层统一多个面板的视野。" >}}
+![Geomap 把地图拆成四层：底图层提供瓦片，数据层决定地理数据如何映射，可视化层（标记/热力）负责呈现，分享视图在最外层统一多个面板的视野。](/images/posts/grafana/725-whats-new-in-grafana-8-1-geomap-panel/01-layers.svg)
 
 > 💡 **译注**：为什么要把底图和数据层拆开？因为地图渲染的两件事——「显示哪块地图」和「这些点该落在哪里」——变化频率完全不同。换底图（CartoDB → ArcGIS）不该影响数据映射规则，换数据映射方式（经纬度 → geohash）也不该要求换底图。分层之后，这两件事可以各自独立替换，这也是 Geomap 能同时支持四种映射方式和多种瓦片源的原因。
 

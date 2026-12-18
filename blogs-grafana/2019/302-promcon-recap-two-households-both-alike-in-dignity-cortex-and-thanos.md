@@ -22,7 +22,7 @@
 
 *本文是 Bartek Płotka 和我在 [PromCon 2019](https://promcon.io/2019-munich/talks/two-households-both-alike-in-dignity-cortex-and-thanos/) 上所做演讲的整理稿。*
 
-Cortex 是一个可水平扩展、集群化的 [Prometheus](/oss/prometheus/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text) 实现，目标是让用户在一个地方看到所有 Prometheus 指标的全局视图，并为这些指标提供长期存储。Thanos 是一个更新的项目，目标是解决同样的挑战。本文比较这两个项目，看看同一个问题如何能有两种完全不同的解法。
+Cortex 是一个可水平扩展、集群化的 [Prometheus](https://grafana.com/oss/prometheus/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text) 实现，目标是让用户在一个地方看到所有 Prometheus 指标的全局视图，并为这些指标提供长期存储。Thanos 是一个更新的项目，目标是解决同样的挑战。本文比较这两个项目，看看同一个问题如何能有两种完全不同的解法。
 
 Cortex 项目由 Julius Volz 和我于 2016 年发起，2018 年进入 CNCF sandbox。Thanos 由 Fabian Reinartz 和 Bartłomiej Płotka 于 2017 年发起，2019 年进入 CNCF sandbox。两者都用 Go 编写，[托管在](https://github.com/thanos-io/thanos)[GitHub](https://github.com/cortexproject/cortex) 上，并且大量复用了 Prometheus 的代码库。两个项目想解决的是同一组问题：所有指标的全局视图、无空洞的高可用监控、长期存储。
 
@@ -36,7 +36,7 @@ Thanos 复用你现有集群里现有的 Prometheus 服务器。一个新的无�
 
 这就带来第一个取舍：查询性能与可用性。用 Thanos 时，chunk 数据必须从「边缘」位置拉回中心位置，也就是你的 Thanos querier 运行的地方。如果这条广域网链路中断，你的查询性能和可用性就会受影响。最坏情况下，最近 2 小时的数据可能查不到。而 Cortex 依赖 push 模型把数据集中聚合，当某个边缘位置不可用时，截至那一刻的所有数据在中心仍然可查。反过来说，用 Cortex 你需要在 Prometheus 部署之外再管理一套独立的 Cortex 集群和存储——而 Thanos 是复用你已有的部署。
 
-{{< figure src="/images/posts/grafana/302-promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/01-compare.svg" caption="同一个问题的两种解法：Cortex 让边缘 Prometheus 把数据 push 到中心集群，Thanos 让中心 Querier 向边缘 Prometheus 拉取查询，数据流向相反决定了各自在广域网故障下的可用性边界。" >}}
+![同一个问题的两种解法：Cortex 让边缘 Prometheus 把数据 push 到中心集群，Thanos 让中心 Querier 向边缘 Prometheus 拉取查询，数据流向相反决定了各自在广域网故障下的可用性边界。](/images/posts/grafana/302-promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/01-compare.svg)
 
 > 💡 **译注**：这里的「最近 2 小时」不是随口给的数字，而是 Prometheus 的设计参数——本地 TSDB 的 head block 覆盖最近约 2 小时（默认 block 范围 2h），Thanos Sidecar 在块落盘上传前只能通过 remote-read 从 Prometheus 实时读这段数据。所以广域网一断，历史块在对象存储里仍然可查，恰恰是还没上传的那段「最新数据」查不到。这也解释了为什么两种架构的差异只在故障场景下才显现——正常时它们给出的图看起来一样。
 
@@ -66,11 +66,11 @@ Cortex 采用类似思路，把持久性和副本复制的责任交给托管服�
 
 由于 Cortex 和 Thanos 两个项目目标相同、都大量使用现有的 Prometheus 代码库，而且两位维护者都住在伦敦，过去一年我们的协作越来越多。
 
-协作的第一个例子是：我们让 Cortex 的 query frontend——一个为 PromQL 查询加速的缓存与并行化服务——也能用于 Thanos。你可以在我们之前的博客文章[《How to Get Blazin' Fast PromQL》](/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text)里读到更多。能把这类优化带给更广的用户群，我们非常兴奋，也欢迎贡献来改进对 Thanos 的支持。
+协作的第一个例子是：我们让 Cortex 的 query frontend——一个为 PromQL 查询加速的缓存与并行化服务——也能用于 Thanos。你可以在我们之前的博客文章[《How to Get Blazin' Fast PromQL》](https://grafana.com/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text)里读到更多。能把这类优化带给更广的用户群，我们非常兴奋，也欢迎贡献来改进对 Thanos 的支持。
 
 协作的第二个例子是让 Cortex 能够使用 Thanos 的「块存对象存储」方案，通过复用 Thanos 现有代码来实现。感谢 [DigitalOcean 的 Thor](https://github.com/cortexproject/cortex/pull/1695) 为此付出的实际工作。虽然它还没完全准备好用于生产，但我们对它将给 Cortex 带来的 TCO 改善非常兴奋，并希望能与 Thanos 团队紧密合作改进扩展性和性能。
 
-我总是惊讶于两组不同的工程师能为同一批问题想出完全不同（但愿也同样有效）的解法。在 Grafana Labs，我们用 Cortex 支撑 [Grafana Cloud](/products/cloud/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text) 的 Prometheus 服务，而最近也开始在内部用 Thanos 来监控它。我很期待 Cortex 和 Thanos 的未来。
+我总是惊讶于两组不同的工程师能为同一批问题想出完全不同（但愿也同样有效）的解法。在 Grafana Labs，我们用 Cortex 支撑 [Grafana Cloud](https://grafana.com/products/cloud/?pg=promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos&plcmt=in-text) 的 Prometheus 服务，而最近也开始在内部用 Thanos 来监控它。我很期待 Cortex 和 Thanos 的未来。
 
 ## 总结
 

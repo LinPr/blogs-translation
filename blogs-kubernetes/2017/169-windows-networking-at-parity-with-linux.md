@@ -28,7 +28,7 @@ Windows 容器长期被视为 Kubernetes 里的「二等公民」：每个 Pod �
 
 ## 紧耦合的容器间通信
 
-这些改进让单个 [Pod](/docs/concepts/workloads/pods/pod/) 内多个 Windows Server 容器（非 Hyper-V 隔离）之间可以实现紧耦合通信。可以把 Pod 理解为 Kubernetes 集群的调度单元，一个 Pod 内部可以并置一个或多个应用容器，它们能够共享存储与网络资源。Pod 内的所有容器共享同一个 IP 地址与端口范围，可以通过 `localhost` 相互通信。这让应用可以轻松借助「辅助」程序完成监控、配置更新、日志管理与代理等任务。换个角度看，Pod 就像一台计算主机，而应用容器则是这台主机上的进程。
+这些改进让单个 [Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod/) 内多个 Windows Server 容器（非 Hyper-V 隔离）之间可以实现紧耦合通信。可以把 Pod 理解为 Kubernetes 集群的调度单元，一个 Pod 内部可以并置一个或多个应用容器，它们能够共享存储与网络资源。Pod 内的所有容器共享同一个 IP 地址与端口范围，可以通过 `localhost` 相互通信。这让应用可以轻松借助「辅助」程序完成监控、配置更新、日志管理与代理等任务。换个角度看，Pod 就像一台计算主机，而应用容器则是这台主机上的进程。
 
 ## 简化的网络拓扑
 
@@ -38,8 +38,7 @@ Windows 容器长期被视为 Kubernetes 里的「二等公民」：每个 Pod �
 
 下图对比新旧两代的端点拓扑：
 
-{{< figure src="/images/posts/kubernetes/169-windows-networking-at-parity-with-linux/01-endpoints.svg"
-    caption="旧版 Windows 容器需要 WinNAT 端点（出网）加 Transparent 端点（集群内）两个端点；NAT 下沉到容器端点后，内外流量合并到一个端点，同时解锁内核态负载均衡与 CNI 支持。" >}}
+![旧版 Windows 容器需要 WinNAT 端点（出网）加 Transparent 端点（集群内）两个端点；NAT 下沉到容器端点后，内外流量合并到一个端点，同时解锁内核态负载均衡与 CNI 支持。](/images/posts/kubernetes/169-windows-networking-at-parity-with-linux/01-endpoints.svg)
 
 ## 在 Windows 内核中用 VFP 做负载均衡
 
@@ -61,8 +60,7 @@ Kubernetes 工作节点依赖 `kube-proxy` 把进入 Service IP 的流量在集�
 
 下图示意这条 MAC 重写路径：
 
-{{< figure src="/images/posts/kubernetes/169-windows-networking-at-parity-with-linux/02-l2bridge.svg"
-    caption="l2bridge 的关键在于「MAC 只学一次」：容器流量在宿主侧被重写为宿主 MAC，上游交换机只需维护一条表项，回程由 Hyper-V 虚拟交换机按地址转换结果投递到正确容器。" >}}
+![l2bridge 的关键在于「MAC 只学一次」：容器流量在宿主侧被重写为宿主 MAC，上游交换机只需维护一条表项，回程由 Hyper-V 虚拟交换机按地址转换结果投递到正确容器。](/images/posts/kubernetes/169-windows-networking-at-parity-with-linux/02-l2bridge.svg)
 
 团队已于 8 月 8 日向 SIG-Windows 小组演示（[视频链接](https://files.slack.com/files-pri/T09NY5SBT-F6KTG30E8/download/sigwindows-2017-08-08.mp4)）了这些新平台能力与开源侧更新。我们正在与社区一起推动合并 `kubelet` 与 `kube-proxy` 的 PR，争取在定于今年 9 月发布的 Kubernetes v1.8 中把这些改动主线化。届时这些能力就可以用在当前的 Windows Server insider 构建以及 [Windows Server, version 1709](https://blogs.technet.microsoft.com/windowsserver/2017/08/24/sneak-peek-1-windows-server-version-1709/) 上。
 

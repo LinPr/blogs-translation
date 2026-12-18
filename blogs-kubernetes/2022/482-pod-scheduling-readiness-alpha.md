@@ -28,8 +28,7 @@ Kubernetes 1.26 为 Pod 引入了一项新特性：*调度门控*（scheduling g
 
 Pod 被创建后，scheduler 会持续尝试为它找到一个合适的节点。这个无限循环会一直进行，直到 scheduler 要么为 Pod 找到节点，要么 Pod 被删除。
 
-{{< figure src="/images/posts/kubernetes/482-pod-scheduling-readiness-alpha/01-wasted-cycles.svg"
-    caption="没有门控时的循环：不可调度的 Pod 每轮都被取出、重算、再放回队列，一次完整的调度周期白跑一次。" >}}
+![没有门控时的循环：不可调度的 Pod 每轮都被取出、重算、再放回队列，一次完整的调度周期白跑一次。](/images/posts/kubernetes/482-pod-scheduling-readiness-alpha/01-wasted-cycles.svg)
 
 长时间保持不可调度的 Pod（例如被某个外部事件阻塞的 Pod）会浪费调度周期。一个调度周期可能耗时约 20ms 或更长，取决于 Pod 调度约束的复杂度。因此在规模化场景下，这些被浪费的周期会显著影响 scheduler 的性能。
 
@@ -37,8 +36,7 @@ Pod 被创建后，scheduler 会持续尝试为它找到一个合适的节点。
 
 清除门控是外部控制器的职责，这些控制器知道 Pod 何时才应该被纳入调度考虑（例如一个配额管理器）。
 
-{{< figure src="/images/posts/kubernetes/482-pod-scheduling-readiness-alpha/02-preenqueue-gate.svg"
-    caption="加了门控之后的循环：PreEnqueue 插件在出队前先看 schedulingGates，非空就直接把 Pod 留在队列里，省掉那一次约 20ms 的完整调度尝试。" >}}
+![加了门控之后的循环：PreEnqueue 插件在出队前先看 schedulingGates，非空就直接把 Pod 留在队列里，省掉那一次约 20ms 的完整调度尝试。](/images/posts/kubernetes/482-pod-scheduling-readiness-alpha/02-preenqueue-gate.svg)
 
 ## 它是如何工作的？
 
@@ -55,7 +53,7 @@ test-pod   0/1     SchedulingGated   0          10s
 
 ## 使用场景
 
-这项特性带来的一个重要用例是动态配额管理。Kubernetes 支持 [ResourceQuota](/docs/concepts/policy/resource-quotas/)，但 apiserver 是在你尝试创建 Pod 的那一刻执行配额检查的。例如，如果新建的 Pod 超出了 CPU 配额，它就会被拒绝。apiserver 不会把该 Pod 排队；因此创建该 Pod 的组件必须持续尝试重新创建它。这要么意味着资源可用与 Pod 真正运行之间存在延迟，要么意味着持续重试给 apiserver 和 scheduler 带来负载。
+这项特性带来的一个重要用例是动态配额管理。Kubernetes 支持 [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/)，但 apiserver 是在你尝试创建 Pod 的那一刻执行配额检查的。例如，如果新建的 Pod 超出了 CPU 配额，它就会被拒绝。apiserver 不会把该 Pod 排队；因此创建该 Pod 的组件必须持续尝试重新创建它。这要么意味着资源可用与 Pod 真正运行之间存在延迟，要么意味着持续重试给 apiserver 和 scheduler 带来负载。
 
 调度门控允许外部配额管理器来弥补 `ResourceQuota` 的上述局限。具体来说，管理器可以通过 mutating webhook，为集群中创建的所有 Pod 加上 `example.com/quota-check` 调度门控；当有配额可以启动该 Pod 时，管理器再移除这个门控。
 
@@ -67,7 +65,7 @@ test-pod   0/1     SchedulingGated   0          10s
 
 ## 额外资源
 
-- Kubernetes 文档中的 [Pod Scheduling Readiness](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)
+- Kubernetes 文档中的 [Pod Scheduling Readiness](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)
 - [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/blob/master/keps/sig-scheduling/3521-pod-scheduling-readiness/README.md)
 
 ---

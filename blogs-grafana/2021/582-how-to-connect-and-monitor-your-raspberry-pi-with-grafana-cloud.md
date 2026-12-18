@@ -72,8 +72,7 @@ Grafana Cloud 自带一个预置仪表盘库，以及成套的指标和告警规
 
 10. Linux 服务器仪表盘叫 **Nodes**，点击它打开。
 
-{{< figure src="/images/posts/grafana/582-how-to-connect-and-monitor-your-raspberry-pi-with-grafana-cloud/01-pi-pipeline.svg"
-    caption="树莓派上的 Grafana Agent 负责采集并 remote_write 到 Grafana Cloud 的托管 Prometheus/Loki，预置的 Nodes 面板再从这里查询。" >}}
+![树莓派上的 Grafana Agent 负责采集并 remote_write 到 Grafana Cloud 的托管 Prometheus/Loki，预置的 Nodes 面板再从这里查询。](/images/posts/grafana/582-how-to-connect-and-monitor-your-raspberry-pi-with-grafana-cloud/01-pi-pipeline.svg)
 
 > 💡 **译注**：这里的「集成」不只是一个仪表盘模板，它同时下发了三样东西：Grafana Agent 的采集配置（抓取哪些 exporter 指标）、`remote_write` 的目标与凭据、以及配套的面板与告警规则。正因为配置由云端生成，树莓派侧才只需要装一个 agent 而不必手写 Prometheus 的 scrape 配置；代价是采集项被集成限定住了，想加自定义指标还是得自己改 agent 配置。
 

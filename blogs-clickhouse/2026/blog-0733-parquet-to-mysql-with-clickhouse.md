@@ -157,7 +157,7 @@ FROM url('2024.parquet');
 Peak memory usage: 227.31 MiB.
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0733-parquet-to-mysql-with-clickhouse/01-flow.svg" caption="clickhouse-local 用 url() 流式读 Parquet，再通过 mysql() 表函数批量写入 MySQL，中间不产生落地表。" >}}
+![clickhouse-local 用 url() 流式读 Parquet，再通过 mysql() 表函数批量写入 MySQL，中间不产生落地表。](/images/posts/clickhouse/blog-0733-parquet-to-mysql-with-clickhouse/01-flow.svg)
 
 ## 从 ClickHouse 查询 MySQL
 

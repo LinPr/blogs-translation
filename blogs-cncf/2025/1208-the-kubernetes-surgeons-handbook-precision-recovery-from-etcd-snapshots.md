@@ -171,8 +171,7 @@ rm -rf recovery-etcd app-config.yaml
 
 下图是从快照到集群的完整链路：
 
-{{< figure src="/images/posts/cncf/1208-the-kubernetes-surgeons-handbook-precision-recovery-from-etcd-snapshots/01-recovery-flow.svg"
-    caption="精准恢复的五段链路：快照被恢复成独立 data-dir，由旁路 etcd 只读加载，单个 key 经 auger 解码成 YAML 后由 kubectl 写回在线集群，全程不触碰生产 etcd。" >}}
+![精准恢复的五段链路：快照被恢复成独立 data-dir，由旁路 etcd 只读加载，单个 key 经 auger 解码成 YAML 后由 kubectl 写回在线集群，全程不触碰生产 etcd。](/images/posts/cncf/1208-the-kubernetes-surgeons-handbook-precision-recovery-from-etcd-snapshots/01-recovery-flow.svg)
 
 ## **进阶场景 🔍**
 

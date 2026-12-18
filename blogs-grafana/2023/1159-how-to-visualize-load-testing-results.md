@@ -31,13 +31,13 @@ k6 允许你以最贴合测试目标与工作环境的方式来呈现数据。�
 
 ## 可视化性能测试结果的指导原则
 
-如果你是可视化或性能测试（包括其子集，例如 [负载测试](/load-testing/) 或合成监控）的新手，本节会说明哪些是关键指标，并就「系统性能在图上长什么样」给出一些通用建议。
+如果你是可视化或性能测试（包括其子集，例如 [负载测试](https://grafana.com/load-testing/) 或合成监控）的新手，本节会说明哪些是关键指标，并就「系统性能在图上长什么样」给出一些通用建议。
 
 ### 值得可视化的关键指标
 
 往下读之前，先问自己：这次测试的目标是什么？每个指标提供的是性能的一个不同侧面，所以最适合你分析的指标取决于你的目标。
 
-不过，如果你不确定该聚焦哪些指标，一个好的起点是衡量请求、错误和耗时的指标（也就是 [RED 方法](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) 的三个判据）。
+不过，如果你不确定该聚焦哪些指标，一个好的起点是衡量请求、错误和耗时的指标（也就是 [RED 方法](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/) 的三个判据）。
 
 - `http_reqs`，衡量请求量
 - `http_req_failed`，衡量错误率
@@ -59,7 +59,7 @@ k6 允许你以最贴合测试目标与工作环境的方式来呈现数据。�
 
 ## 可视化测试结束时的汇总
 
-在讨论如何可视化细粒度结果之前，先注意 k6 也会在测试结束时给出聚合统计。借助 `handleSummary()` 函数，你可以[自定义这份汇总](/docs/k6/latest/results-output/end-of-test/custom-summary/)。
+在讨论如何可视化细粒度结果之前，先注意 k6 也会在测试结束时给出聚合统计。借助 `handleSummary()` 函数，你可以[自定义这份汇总](https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/)。
 
 如果你只需要一个粗略的性能概览，可以用 `handleSummary` 生成图形化结果概览。例如社区项目 [k6-reporter](https://github.com/benc-uk/k6-reporter) 会在测试结束时生成一份 HTML 报告。
 
@@ -75,8 +75,7 @@ k6 允许你以最贴合测试目标与工作环境的方式来呈现数据。�
 2. 该 agent 把指标转发出去，存进数据库。
 3. 前端查询数据库并可视化输出。
 
-{{< figure src="/images/posts/grafana/1159-how-to-visualize-load-testing-results/01-output-pipeline.svg"
-    caption="k6 结果落地的通用三段式：k6 只负责按某种格式吐出指标，中间的 agent 承担协议转换与转发，最后由时序库存储、前端查询。换后端时通常只需改 agent 与输出格式这一环。" >}}
+![k6 结果落地的通用三段式：k6 只负责按某种格式吐出指标，中间的 agent 承担协议转换与转发，最后由时序库存储、前端查询。换后端时通常只需改 agent 与输出格式这一环。](/images/posts/grafana/1159-how-to-visualize-load-testing-results/01-output-pipeline.svg)
 
 ## 语法
 
@@ -104,7 +103,7 @@ k6 run --out CSV=file.csv script.js
 
 把 CSV 文件可视化的选项极多：电子表格、Tableau，或者任意数量的开源可视化工具都行，GNUplot 只是其中一例。
 
-CSV 输出的结构参见文档中的 [CSV output](/docs/k6/latest/results-output/real-time/csv/)。
+CSV 输出的结构参见文档中的 [CSV output](https://grafana.com/docs/k6/latest/results-output/real-time/csv/)。
 
 ### JSON
 
@@ -116,7 +115,7 @@ k6 run --out json=file.json script.js
 
 和 CSV 一样，把 JSON 文件可视化的选项很多。例如 [ChartJS](https://www.chartjs.org/) 是一个流行的 JavaScript 可视化库；或者，如果你的主力语言是 Python，[pandas](https://pandas.pydata.org/) 是另一个热门选择。
 
-JSON 输出的结构参见文档中的 [JSON output](/docs/k6/latest/results-output/real-time/json/)。
+JSON 输出的结构参见文档中的 [JSON output](https://grafana.com/docs/k6/latest/results-output/real-time/json/)。
 
 ## 用 xk6-dashboard 实现的服务端推送
 
@@ -147,60 +146,60 @@ k6 内置支持以 Prometheus remote-write 协议输出结果。这就打开了[
 
 可视化方面，一个选择是用 Grafana——Grafana Cloud 或自建实例都行。
 
-关于以 remote-write 发送指标并可视化的详细步骤，参见 k6 文档中关于 [Prometheus remote-write](/docs/k6/latest/results-output/real-time/prometheus-remote-write/) 的内容。
+关于以 remote-write 发送指标并可视化的详细步骤，参见 k6 文档中关于 [Prometheus remote-write](https://grafana.com/docs/k6/latest/results-output/real-time/prometheus-remote-write/) 的内容。
 
 ### StatsD
 
 k6 也可以充当 [statsD](https://github.com/statsd/statsd) daemon 的客户端。k6 提供了使用 statsD 输出把指标发往多种服务的操作文档，包括：
 
-#### [Datadog](/docs/k6/latest/results-output/real-time/datadog/)
+#### [Datadog](https://grafana.com/docs/k6/latest/results-output/real-time/datadog/)
 
-#### [Amazon CloudWatch](/docs/k6/latest/results-output/real-time/amazon-cloudwatch/)
+#### [Amazon CloudWatch](https://grafana.com/docs/k6/latest/results-output/real-time/amazon-cloudwatch/)
 
-#### [New Relic](/docs/k6/latest/results-output/real-time/new-relic/)
+#### [New Relic](https://grafana.com/docs/k6/latest/results-output/real-time/new-relic/)
 
-#### [Netdata](/docs/k6/latest/results-output/real-time/netdata/)
+#### [Netdata](https://grafana.com/docs/k6/latest/results-output/real-time/netdata/)
 
-statsD 专属选项参见 k6 文档中的 [StatsD](/docs/k6/latest/results-output/real-time/statsd/)。
+statsD 专属选项参见 k6 文档中的 [StatsD](https://grafana.com/docs/k6/latest/results-output/real-time/statsd/)。
 
 ### 其他面向特定工具的输出
 
 k6 也有若干输出或输出扩展，可以把结果发往特定的 agent 或数据库。可选的有以下几类：
 
-- [Apache Kafka](/docs/k6/latest/results-output/real-time/apache-kafka/)
-- [Dynatrace](/docs/k6/latest/results-output/real-time/dynatrace/)
-- [Elasticsearch](/docs/k6/latest/results-output/real-time/elasticsearch/)
-- [InfluxDB](/docs/k6/latest/results-output/real-time/influxdb/)
-- [TimescaleDB](/docs/k6/latest/results-output/real-time/timescaledb/)
+- [Apache Kafka](https://grafana.com/docs/k6/latest/results-output/real-time/apache-kafka/)
+- [Dynatrace](https://grafana.com/docs/k6/latest/results-output/real-time/dynatrace/)
+- [Elasticsearch](https://grafana.com/docs/k6/latest/results-output/real-time/elasticsearch/)
+- [InfluxDB](https://grafana.com/docs/k6/latest/results-output/real-time/influxdb/)
+- [TimescaleDB](https://grafana.com/docs/k6/latest/results-output/real-time/timescaledb/)
 
 ## Grafana 面板
 
 除了 Prometheus remote-write，k6 还能输出其他可在 Grafana 中查询的结果。用 Grafana，你可以建面板按自己的想法可视化结果，再从任意后端查询数据。
 
-已经有大量[社区构建的面板](/grafana/dashboards/?search=k6)可用。此外，下列输出自带面向其存储的 [Grafana 面板](/docs/k6/latest/results-output/grafana-dashboards/)：
+已经有大量[社区构建的面板](https://grafana.com/grafana/dashboards/?search=k6)可用。此外，下列输出自带面向其存储的 [Grafana 面板](https://grafana.com/docs/k6/latest/results-output/grafana-dashboards/)：
 
 - [Amazon Timestream](https://github.com/leonyork/xk6-output-timestream)
 - [InfluxDB](https://github.com/grafana/xk6-output-influxdb)
 - [Prometheus remote-write](https://github.com/grafana/xk6-output-prometheus-remote)
-- [TimescaleDB](/docs/k6/latest/results-output/real-time/timescaledb/)
+- [TimescaleDB](https://grafana.com/docs/k6/latest/results-output/real-time/timescaledb/)
 
 ## Grafana Cloud k6：托管式性能测试方案
 
-市面上有大量[负载测试工具](/load-testing/load-testing-tools/)和其他可用于跟踪性能的产品。当然，我们必须提一下随 Grafana Cloud 一起提供的自家托管服务。用 Grafana Cloud k6 应用，你可以在自己的电脑上跑 k6 脚本，然后在 Grafana Cloud 实例里把结果和所有其他数据放在一起可视化。
+市面上有大量[负载测试工具](https://grafana.com/load-testing/load-testing-tools/)和其他可用于跟踪性能的产品。当然，我们必须提一下随 Grafana Cloud 一起提供的自家托管服务。用 Grafana Cloud k6 应用，你可以在自己的电脑上跑 k6 脚本，然后在 Grafana Cloud 实例里把结果和所有其他数据放在一起可视化。
 
-除了灵活，Grafana Cloud k6 还为关键指标提供了默认视图。更进一步，你可以把这些结果和其他面板组合起来，这意味着你可以[把测试结果与其他可观测性数据关联分析](/docs/grafana-cloud/k6/analyze-results/correlate-results-in-grafana/)。
+除了灵活，Grafana Cloud k6 还为关键指标提供了默认视图。更进一步，你可以把这些结果和其他面板组合起来，这意味着你可以[把测试结果与其他可观测性数据关联分析](https://grafana.com/docs/grafana-cloud/k6/analyze-results/correlate-results-in-grafana/)。
 
-想了解更多，请阅读 [Grafana Cloud k6](/docs/grafana-cloud/k6/) 的文档。
+想了解更多，请阅读 [Grafana Cloud k6](https://grafana.com/docs/grafana-cloud/k6/) 的文档。
 
 ## 一次测试，多种输出
 
-k6 是可扩展的，你可以用多种格式投递指标。有了这些结果存储，你可以自己开发可视化，也可以直接使用现成的可视化工具。如果找不到需要的输出，你还可以[自己写一个输出扩展](/docs/k6/latest/extensions/create/output-extensions/)。
+k6 是可扩展的，你可以用多种格式投递指标。有了这些结果存储，你可以自己开发可视化，也可以直接使用现成的可视化工具。如果找不到需要的输出，你还可以[自己写一个输出扩展](https://grafana.com/docs/k6/latest/extensions/create/output-extensions/)。
 
 ## 延伸阅读
 
-- [结果输出文档](/docs/k6/latest/results-output/)
-- [k6 指标](/docs/k6/latest/using-k6/metrics/)
-- [k6 扩展](/docs/k6/latest/extensions/)
+- [结果输出文档](https://grafana.com/docs/k6/latest/results-output/)
+- [k6 指标](https://grafana.com/docs/k6/latest/using-k6/metrics/)
+- [k6 扩展](https://grafana.com/docs/k6/latest/extensions/)
 
 ---
 

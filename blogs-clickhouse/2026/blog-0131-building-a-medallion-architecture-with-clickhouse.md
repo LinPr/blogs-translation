@@ -104,7 +104,7 @@ Silver 层通常用挂在 Bronze 层上的[增量物化视图](https://clickhous
 
 ### ClickHouse 的 Gold 层
 
-Gold 层是 Medallion 架构的最后阶段，数据在这里被治理成完全反范式的、业务就绪的数据集，针对终端应用与分析场景的消费做了优化。它由 Silver 层通过可刷新物化视图（Refreshable Materialized Views）填充，这类视图执行包括 join 与聚合在内的复杂变换。这确保数据处于最可用的形态，把查询时的 join 甚至聚合需求降到最低——不过 ClickHouse 的亚秒级性能也让[实时星型模型 join](/resources/engineering/real-time-analytics-star-schema-joins)成为严格反范式化之外的可行替代。Gold 层的表以高性能为目标设计，以最小延迟和最高效率支撑下游应用。
+Gold 层是 Medallion 架构的最后阶段，数据在这里被治理成完全反范式的、业务就绪的数据集，针对终端应用与分析场景的消费做了优化。它由 Silver 层通过可刷新物化视图（Refreshable Materialized Views）填充，这类视图执行包括 join 与聚合在内的复杂变换。这确保数据处于最可用的形态，把查询时的 join 甚至聚合需求降到最低——不过 ClickHouse 的亚秒级性能也让[实时星型模型 join](https://clickhouse.com/resources/engineering/real-time-analytics-star-schema-joins)成为严格反范式化之外的可行替代。Gold 层的表以高性能为目标设计，以最小延迟和最高效率支撑下游应用。
 
 ![diagram_3_medallion_32a773efdd.png](https://clickhouse.com/uploads/diagram_3_medallion_32a773efdd.png)
 
@@ -128,7 +128,7 @@ Gold 层的表通常用标准 MergeTree 实现，[排序键专门针对下游应
 
 ![diagram_5_medallion_f7d71b9a08.png](https://clickhouse.com/uploads/diagram_5_medallion_f7d71b9a08.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0131-building-a-medallion-architecture-with-clickhouse/01-flow.svg" caption="Medallion 三层在 ClickHouse 中的落地：Bronze 用 MergeTree + JSON 类型接住原始数据，Silver 用增量物化视图清洗去重，Gold 用可刷新物化视图反范式化并用 AggregatingMergeTree 预聚合。" >}}
+![Medallion 三层在 ClickHouse 中的落地：Bronze 用 MergeTree + JSON 类型接住原始数据，Silver 用增量物化视图清洗去重，Gold 用可刷新物化视图反范式化并用 AggregatingMergeTree 预聚合。](/images/posts/clickhouse/blog-0131-building-a-medallion-architecture-with-clickhouse/01-flow.svg)
 
 这套用 ClickHouse 实现的 Medallion 架构，通过分层变换为数据 pipeline 管理提供了一种结构化方法。借助对 70 多种文件格式的支持，原始数据可以直接写进 Bronze 层（用 [s3Queue](https://clickhouse.com/docs/en/engines/table-engines/integrations/s3queue) 或 ClickHouse Cloud 里的 [Clickpipe](https://clickhouse.com/docs/en/integrations/clickpipes)），然后在 Silver 层被增量式提纯和丰富，最后在 Gold 层完成治理，以最优形态供应用与分析消费。利用 ClickHouse 的 MergeTree 表、（增量/可刷新）物化视图以及对多样文件格式的支持，这套架构无需依赖外部工具即可完成数据写入、变换与交付。
 

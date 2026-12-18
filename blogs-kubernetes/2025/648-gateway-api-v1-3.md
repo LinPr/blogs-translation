@@ -89,8 +89,7 @@ spec:
 
 下图是镜像路径与主路径的关系——客户端只等主后端的响应，镜像得到的响应会被丢弃：
 
-{{< figure src="/images/posts/kubernetes/648-gateway-api-v1-3/01-request-mirroring.svg"
-    caption="RequestMirror 是「旁路复制」而不是「分流」：主请求照常发往 foo-v1 并由它决定响应，percent/fraction 只控制复制多少份到 foo-v2，镜像那边的响应不会回给客户端。" >}}
+![RequestMirror 是「旁路复制」而不是「分流」：主请求照常发往 foo-v1 并由它决定响应，percent/fraction 只控制复制多少份到 foo-v2，镜像那边的响应不会回给客户端。](/images/posts/kubernetes/648-gateway-api-v1-3/01-request-mirroring.svg)
 
 > 💡 **译注**：为什么镜像要做成「百分比」而不是简单的开关？因为请求镜像的典型用途是**影子验证**——把生产流量复制一份给新版本，观察它的行为和性能，但绝不影响真实用户。全量复制在低流量时没问题，可一旦 QPS 上千，影子后端会被压垮，而影子后端本来就是拿来试错的，压垮它反而让观测数据失真。按比例抽样既能把影子后端的负载控制在可承受范围，又能保证统计上足够代表性。注意这里有一个容易被忽略的陷阱：**主路径和镜像路径的响应时间并不对称**，镜像慢了不会拖慢客户端，但如果实现是同步等待镜像完成，那就退化成串行写入了。
 
@@ -259,8 +258,7 @@ spec:
 
 下图展示合并后的结果：三个来源的 listener 汇成一份列表，再按固定优先级排序：
 
-{{< figure src="/images/posts/kubernetes/648-gateway-api-v1-3/02-xlistenerset-merge.svg"
-    caption="Gateway 自身的 listener、两个 namespace 里的 XListenerSet 共同构成合并后的 listener 列表；是否接受某个 XListenerSet 由 Gateway 的 allowedListeners 决定，排序规则决定冲突时谁生效。" >}}
+![Gateway 自身的 listener、两个 namespace 里的 XListenerSet 共同构成合并后的 listener 列表；是否接受某个 XListenerSet 由 Gateway 的 allowedListeners 决定，排序规则决定冲突时谁生效。](/images/posts/kubernetes/648-gateway-api-v1-3/02-xlistenerset-merge.svg)
 
 Gateway 中的每个 listener 都必须具有唯一 `port`、`protocol`（以及 `hostname`，如果协议支持的话）组合，这样才能保证所有 listener 彼此**兼容**，不会为「谁该接收这份流量」而起冲突。
 
@@ -306,8 +304,7 @@ spec:
 
 下图解释了为什么「上限」之外还需要「下限」：
 
-{{< figure src="/images/posts/kubernetes/648-gateway-api-v1-3/03-retry-budget.svg"
-    caption="percent 是天花板，防止重试把后端压垮；minRetryRate 是地板，避免低流量时一两次正常抖动就把预算吃光、连该重试的错误也不重试了。" >}}
+![percent 是天花板，防止重试把后端压垮；minRetryRate 是地板，避免低流量时一两次正常抖动就把预算吃光、连该重试的错误也不重试了。](/images/posts/kubernetes/648-gateway-api-v1-3/03-retry-budget.svg)
 
 > 💡 **译注**：重试预算要解决的是「重试风暴」这个经典正反馈：后端变慢 → 客户端超时重试 → 请求量翻倍 → 后端更慢。按比例限流可以把它变成负反馈，但纯比例方案在低流量时很脆——比如每秒只有 5 个请求，20% 就是 1 次，任何一次瞬时抖动都会耗尽预算。所以规范里同时给了 `minRetryRate` 这个绝对下限，两者取较大值。这和 Envoy 的 `retry_budget`、gRPC 的 retry throttling 是同一套思路。
 
@@ -334,10 +331,10 @@ spec:
 
 ## 相关 Kubernetes 博客文章
 
-- [Gateway API v1.2：WebSockets、超时、重试等](/blog/2024/11/21/gateway-api-v1-2/)（2024 年 11 月）
-- [Gateway API v1.1：Service mesh、GRPCRoute 以及更多内容](/blog/2024/05/09/gateway-api-v1-1/)（2024 年 5 月）
-- [Gateway API v1.0 中的新实验特性](/blog/2023/11/28/gateway-api-ga/)（2023 年 11 月）
-- [Gateway API v1.0：GA 发布](/blog/2023/10/31/gateway-api-ga/)（2023 年 10 月）
+- [Gateway API v1.2：WebSockets、超时、重试等](https://kubernetes.io/blog/2024/11/21/gateway-api-v1-2/)（2024 年 11 月）
+- [Gateway API v1.1：Service mesh、GRPCRoute 以及更多内容](https://kubernetes.io/blog/2024/05/09/gateway-api-v1-1/)（2024 年 5 月）
+- [Gateway API v1.0 中的新实验特性](https://kubernetes.io/blog/2023/11/28/gateway-api-ga/)（2023 年 11 月）
+- [Gateway API v1.0：GA 发布](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)（2023 年 10 月）
 
 ---
 

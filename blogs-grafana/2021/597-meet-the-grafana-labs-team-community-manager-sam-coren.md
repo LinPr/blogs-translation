@@ -56,7 +56,7 @@ Twitter 上的 [@SamCoren](https://twitter.com/samcoren)——给我发狗狗 gi
 
 **你工作中最棒的部分是什么？**
 
-Grafana 社区非常庞大，活跃安装量超过 60 万！社区里的人在产品用途上差别极大——我很喜欢听人们讲各种独特的用法，从监控世界上最复杂的 IT 基础设施，到[3D 打印](/blog/2020/09/24/how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)、养蜂、[追踪太空中的卫星](https://twitter.com/grafana/status/1324685484480757762)，再到[气候变化研究](/blog/2021/01/04/iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)……特别有成就感！有空去看看[成功案例](/success/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)页面吧。
+Grafana 社区非常庞大，活跃安装量超过 60 万！社区里的人在产品用途上差别极大——我很喜欢听人们讲各种独特的用法，从监控世界上最复杂的 IT 基础设施，到[3D 打印](https://grafana.com/blog/2020/09/24/how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)、养蜂、[追踪太空中的卫星](https://twitter.com/grafana/status/1324685484480757762)，再到[气候变化研究](https://grafana.com/blog/2021/01/04/iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)……特别有成就感！有空去看看[成功案例](https://grafana.com/success/?pg=meet-the-grafana-labs-team-community-manager-sam-coren&plcmt=in-text)页面吧。
 
 **你最喜欢的食物？** 在阴冷下雨的日子里来一碗热腾腾的 pho，简直是魔法。
 

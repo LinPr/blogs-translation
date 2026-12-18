@@ -24,11 +24,11 @@
 
 我们还希望能自定义数据可视化，把注意力放在对自己最重要的指标上，比如每位招聘专员的入职人数、招到一名候选人所需的时间，以及不同职级和部门的 offer 接受率。
 
-为了解决这些问题，我们最近决定在 Grafana Labs 内部做一个招聘数据 dashboard。还有什么比用 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 更合适的工具呢？本文会深入讲我们做了什么、它如何帮助我们做出更明智的决策并提升招聘流程的效率。由于我们最终计划把 dashboard 框架开源，也希望其他组织能借这些信息改进自己的招聘工作。
+为了解决这些问题，我们最近决定在 Grafana Labs 内部做一个招聘数据 dashboard。还有什么比用 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 更合适的工具呢？本文会深入讲我们做了什么、它如何帮助我们做出更明智的决策并提升招聘流程的效率。由于我们最终计划把 dashboard 框架开源，也希望其他组织能借这些信息改进自己的招聘工作。
 
 ## 激进的招聘目标与有价值的招聘洞察
 
-在着手构建招聘数据 dashboard 时，我们需要解决多个挑战。首先，我们的招聘目标很有野心——Grafana Labs 目前有 850 名员工[并且还在增长](/about/careers/open-positions/?pg=blog&plcmt=body-txt)，分布在 40 多个国家——这要求我们的招聘工作必须高效且有效。同时我们还要服务一支快速扩张到 15 人的 talent 团队，以及业务侧所有会用这个 dashboard 做数据驱动决策的用人经理。我们需要一种方式，让所有利益相关者都能快速、轻松地拿到这些信息。
+在着手构建招聘数据 dashboard 时，我们需要解决多个挑战。首先，我们的招聘目标很有野心——Grafana Labs 目前有 850 名员工[并且还在增长](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=body-txt)，分布在 40 多个国家——这要求我们的招聘工作必须高效且有效。同时我们还要服务一支快速扩张到 15 人的 talent 团队，以及业务侧所有会用这个 dashboard 做数据驱动决策的用人经理。我们需要一种方式，让所有利益相关者都能快速、轻松地拿到这些信息。
 
 我们想要一个能提供招聘流程洞察的工具。尽管我们积累了所有这些有价值的招聘数据，但由于它们分散在多个来源——手工跟踪表、SaaS 平台 [Greenhouse Recruiting](https://www.greenhouse.com/recruiting)，以及存在 Google BigQuery 里的内部数据——我们缺乏一个综合视图。这负面影响到了我们的工作，因为我们既无法做数据驱动决策，也无法优化招聘流程。
 
@@ -36,8 +36,7 @@
 
 下图示意这条数据链路：源系统到安全数据集，再到建模与可视化。
 
-{{< figure src="/images/posts/grafana/1099-how-grafana-labs-unlocks-the-power-of-recruitment-data-with-grafana-dashboards/01-data-pipeline.svg"
-    caption="招聘数据链路：Greenhouse 经 Fivetran 抽取到权限隔离的 BigQuery 数据集，再由 dbt 与 Prefect 加工建模，最终由 Grafana BigQuery 插件读取并渲染 dashboard。" >}}
+![招聘数据链路：Greenhouse 经 Fivetran 抽取到权限隔离的 BigQuery 数据集，再由 dbt 与 Prefect 加工建模，最终由 Grafana BigQuery 插件读取并渲染 dashboard。](/images/posts/grafana/1099-how-grafana-labs-unlocks-the-power-of-recruitment-data-with-grafana-dashboards/01-data-pipeline.svg)
 
 ## 为更好的招聘设计 Grafana dashboard
 
@@ -49,7 +48,7 @@
 
 由于涉及个人身份信息（PII），我们需要确保数据在存储中是安全的。为解决这一点，数据分析团队和 IT 团队新建了一个 BigQuery 数据集，配置了相应的安全协议与权限，确保只有获授权的用户才能访问。我们用 Fivetran 把数据从 Greenhouse 抽取到这个新的、受保护的 BigQuery 数据集。随后我们通过 dbt 和 Prefect 构建的标准数据管道对数据做富化与转换。
 
-一旦数据被安全地存放并建模完成，我们就用 [Grafana BigQuery 插件](/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)开始在 Grafana dashboard 中可视化数据。这让我们能够编写自定义查询、构建交互式可视化，从而更清楚地理解招聘数据。查询设置好之后，Grafana 让创建交互式可视化和搭建 dashboard 变得很简单。
+一旦数据被安全地存放并建模完成，我们就用 [Grafana BigQuery 插件](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)开始在 Grafana dashboard 中可视化数据。这让我们能够编写自定义查询、构建交互式可视化，从而更清楚地理解招聘数据。查询设置好之后，Grafana 让创建交互式可视化和搭建 dashboard 变得很简单。
 
 > 💡 **译注**：为什么 PII 要单独建一个 BigQuery 数据集，而不是在原数据集上加个视图？因为访问控制的边界在数据集这一层最可靠——Grafana、dbt、Fivetran 这些下游工具拿到的凭据只需要能读这一个数据集，泄露风险被限制在最小范围；而视图继承的是底层表的权限，边界会随底层表变化而漂移。
 
@@ -67,7 +66,7 @@
 
 最后，我们计划开源这个 dashboard，让面临类似挑战的其他团队可以把它当作构建自己数据看板的起点。通过把我们的工作与经验分享给社区，我们希望帮助其他人从我们对招聘流程所做的洞察和改进中受益。
 
-*想了解更多关于 [Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)与我们 [remote-first 文化](/categories/culture/?pg=blog&plcmt=body-txt)的信息，请访问我们的[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)，了解如何成为一名正式的 Grafanista。*
+*想了解更多关于 [Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)与我们 [remote-first 文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)的信息，请访问我们的[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)，了解如何成为一名正式的 Grafanista。*
 
 ---
 

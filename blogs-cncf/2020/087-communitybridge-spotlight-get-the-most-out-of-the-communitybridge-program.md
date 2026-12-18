@@ -82,7 +82,7 @@
 
 下图是 Thanos 的数据路径：
 
-{{< figure src="/images/posts/cncf/087-communitybridge-spotlight-get-the-most-out-of-the-communitybridge-program/01-flow.svg" caption="关键机制是 Prometheus 本地 TSDB 只保留短期数据，sidecar 把已落盘的 block 推给对象存储；查询时 Store Gateway 按需把这些 block 拉回来，Querier 汇总后仍以 Prometheus 兼容 API 暴露，所以 Grafana 的仪表盘不用改。" >}}
+![关键机制是 Prometheus 本地 TSDB 只保留短期数据，sidecar 把已落盘的 block 推给对象存储；查询时 Store Gateway 按需把这些 block 拉回来，Querier 汇总后仍以 Prometheus 兼容 API 暴露，所以 Grafana 的仪表盘不用改。](/images/posts/cncf/087-communitybridge-spotlight-get-the-most-out-of-the-communitybridge-program/01-flow.svg)
 
 **以下是我找到的、确实很有帮助的在线教程清单*（非常感谢 Khyati）***：
 

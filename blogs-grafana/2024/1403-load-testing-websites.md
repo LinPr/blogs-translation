@@ -17,7 +17,7 @@
 
 ## 导读
 
-这篇[负载测试](/load-testing/?pg=load-testing-websites&plcmt=in-text)指南讲解对网站做负载测试的一些关键概念，包括：（全文分 8 个小节展开。）
+这篇[负载测试](https://grafana.com/load-testing/?pg=load-testing-websites&plcmt=in-text)指南讲解对网站做负载测试的一些关键概念，包括：（全文分 8 个小节展开。）
 
 ---
 
@@ -178,7 +178,7 @@ export function Homepage() {
 }
 ```
 
-[录制浏览器流量](/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/using-the-browser-recorder?pg=load-testing-websites&plcmt=in-text)有助于你做原型，以便在协议层面测试网站。
+[录制浏览器流量](https://grafana.com/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/using-the-browser-recorder?pg=load-testing-websites&plcmt=in-text)有助于你做原型，以便在协议层面测试网站。
 
 ### 基于浏览器的负载测试
 
@@ -188,7 +188,7 @@ export function Homepage() {
 
 与基于协议的负载测试不同，基于浏览器的负载测试脚本通过启动多个浏览器实例、像真实用户那样与应用交互来产生负载。对大量应用逻辑由客户端脚本执行的单页应用来说，浏览器级测试也可能是唯一选择。
 
-浏览器级脚本编写通常需要使用与协议级测试不同的工具。不过 k6 现在有一个名为 [k6 browser](/docs/k6/latest/using-k6-browser/?pg=load-testing-websites&plcmt=in-text)的实验性模块，允许在协议级脚本之外同时创建基于浏览器的测试脚本。
+浏览器级脚本编写通常需要使用与协议级测试不同的工具。不过 k6 现在有一个名为 [k6 browser](https://grafana.com/docs/k6/latest/using-k6-browser/?pg=load-testing-websites&plcmt=in-text)的实验性模块，允许在协议级脚本之外同时创建基于浏览器的测试脚本。
 
 #### 基于浏览器的示例测试脚本
 
@@ -234,13 +234,13 @@ export default async function () {
 
 **2. 识别唯一的选择器。** 一旦确定用户与哪些页面元素交互，就用浏览器的 DevTools 元素检查器找到一个唯一、静态且简单的方式来标识每个元素。脚本需要选择器来找到正确的元素进行交互。
 
-**3. 用元素验证响应。** 每个动作之后，用 [locators](/docs/k6/latest/javascript-api/k6-experimental/browser/locator?pg=load-testing-websites&plcmt=in-text)在页面上查找你预期能找到的元素。这个验证有助于确保脚本到达了预期页面。
+**3. 用元素验证响应。** 每个动作之后，用 [locators](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/locator?pg=load-testing-websites&plcmt=in-text)在页面上查找你预期能找到的元素。这个验证有助于确保脚本到达了预期页面。
 
-**4. 调试时为每个动作截图。** 基于浏览器测试的优势之一就是能截图。脚本模拟的每次用户交互之后，用 [page.screenshot](/docs/k6/latest/javascript-api/k6-experimental/browser/page?pg=load-testing-websites&plcmt=in-text)保存脚本所遇界面的视觉图像，供后续排障使用。
+**4. 调试时为每个动作截图。** 基于浏览器测试的优势之一就是能截图。脚本模拟的每次用户交互之后，用 [page.screenshot](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/page?pg=load-testing-websites&plcmt=in-text)保存脚本所遇界面的视觉图像，供后续排障使用。
 
 ### 混合负载测试
 
-混合负载测试是基于协议与基于浏览器两种负载测试的结合。虽然你可以用两个工具或两个脚本来执行不同的[负载测试类型](/load-testing/types-of-load-testing/?pg=load-testing-websites&plcmt=in-text)（一个基于协议、一个基于浏览器），但理想情况是由同一个脚本、同一个[负载测试工具](/load-testing/load-testing-tools/?pg=load-testing-websites&plcmt=in-text)执行两类测试。跨工具聚合结果，往好了说很难，往坏了说结果不一致。
+混合负载测试是基于协议与基于浏览器两种负载测试的结合。虽然你可以用两个工具或两个脚本来执行不同的[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=load-testing-websites&plcmt=in-text)（一个基于协议、一个基于浏览器），但理想情况是由同一个脚本、同一个[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=load-testing-websites&plcmt=in-text)执行两类测试。跨工具聚合结果，往好了说很难，往坏了说结果不一致。
 
 前端与后端性能测试的混合
 
@@ -283,37 +283,37 @@ export default async function () {
 
 ### 考虑影响脚本真实性的因素
 
-**录制你的用户旅程。** 用浏览器录制器可以捕获网页上所有嵌入资源，从而便利初始测试脚本的创建。想进一步了解如何从用户会话自动生成负载测试，请看[会话录制指南](/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/?pg=load-testing-websites&plcmt=in-text)。
+**录制你的用户旅程。** 用浏览器录制器可以捕获网页上所有嵌入资源，从而便利初始测试脚本的创建。想进一步了解如何从用户会话自动生成负载测试，请看[会话录制指南](https://grafana.com/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/?pg=load-testing-websites&plcmt=in-text)。
 
-**做数据关联。** 录制往往不会考虑每次请求时重新生成的动态值。过一遍录下来的请求，判断你是否需要[从之前的响应中提取值](/docs/k6/latest/examples/correlation-and-dynamic-data?pg=load-testing-websites&plcmt=in-text)，并在后续请求中使用参数。这个做法确保你的 VU 行为更像真实用户。
+**做数据关联。** 录制往往不会考虑每次请求时重新生成的动态值。过一遍录下来的请求，判断你是否需要[从之前的响应中提取值](https://grafana.com/docs/k6/latest/examples/correlation-and-dynamic-data?pg=load-testing-websites&plcmt=in-text)，并在后续请求中使用参数。这个做法确保你的 VU 行为更像真实用户。
 
 **包含或排除静态资源。** 确定你应包含还是排除页面上的静态资源，例如图片、JavaScript 等。如果你想衡量整体用户体验，考虑包含它们。如果你使用的是处于单独服务级别协议（SLA）之下的内容分发网络（CDN），考虑排除它们。
 
 **排除第三方请求。** 不要对你并不拥有的服务器做负载测试。许多应用会为认证、社交分享与营销分析调用第三方提供商。除非你获准把这些请求纳入测试，否则请禁用它们。
 
-**使用并发请求。** 要模仿现代浏览器并行下载某些请求的方式，使用 [batching](/docs/k6/latest/javascript-api/k6-http/batch?pg=load-testing-websites&plcmt=in-text)。
+**使用并发请求。** 要模仿现代浏览器并行下载某些请求的方式，使用 [batching](https://grafana.com/docs/k6/latest/javascript-api/k6-http/batch?pg=load-testing-websites&plcmt=in-text)。
 
-**确定缓存与 cookie 行为。** k6 在迭代之间会自动重置 cookie，但如果保持 cookie 更真实，你也可以[改变这一行为](/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-websites&plcmt=in-text#no-cookies-reset)。
+**确定缓存与 cookie 行为。** k6 在迭代之间会自动重置 cookie，但如果保持 cookie 更真实，你也可以[改变这一行为](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=load-testing-websites&plcmt=in-text#no-cookies-reset)。
 
-**使用动态思考时间与 pacing。** 考虑加入变化的[延迟](/docs/k6/latest/javascript-api/k6/sleep?pg=load-testing-websites&plcmt=in-text)，免得脚本被人为地用完全均匀的延迟错开。
+**使用动态思考时间与 pacing。** 考虑加入变化的[延迟](https://grafana.com/docs/k6/latest/javascript-api/k6/sleep?pg=load-testing-websites&plcmt=in-text)，免得脚本被人为地用完全均匀的延迟错开。
 
-**使用测试数据。** 真实用户通常不会反复搜索或提交同样的数据。考虑加入[测试数据文件](/docs/k6/latest/examples/data-parameterization?pg=load-testing-websites&plcmt=in-text)让脚本遍历。
+**使用测试数据。** 真实用户通常不会反复搜索或提交同样的数据。考虑加入[测试数据文件](https://grafana.com/docs/k6/latest/examples/data-parameterization?pg=load-testing-websites&plcmt=in-text)让脚本遍历。
 
-**按生产环境建模测试参数与负载曲线。** 在 k6 中，你可以用[测试 options](/docs/k6/latest/using-k6/k6-options/how-to?pg=load-testing-websites&plcmt=in-text)确定负载测试脚本的确切形状与曲线。为任务选择合适的 [executors](/docs/k6/latest/using-k6/scenarios/executors?pg=load-testing-websites&plcmt=in-text)。
+**按生产环境建模测试参数与负载曲线。** 在 k6 中，你可以用[测试 options](https://grafana.com/docs/k6/latest/using-k6/k6-options/how-to?pg=load-testing-websites&plcmt=in-text)确定负载测试脚本的确切形状与曲线。为任务选择合适的 [executors](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors?pg=load-testing-websites&plcmt=in-text)。
 
 ### 创建可复用的框架
 
-**使用 tags 与 groups。** 通过[打 tag 与分组](/docs/k6/laetst/using-k6/tags-and-groups?pg=load-testing-websites&plcmt=in-text)组织请求，有助于合并同类指标，也让别人更容易理解你的测试脚本。
+**使用 tags 与 groups。** 通过[打 tag 与分组](https://grafana.com/docs/k6/laetst/using-k6/tags-and-groups?pg=load-testing-websites&plcmt=in-text)组织请求，有助于合并同类指标，也让别人更容易理解你的测试脚本。
 
-**使用 scenarios。** 组合协议级与浏览器级测试时，用 [scenarios](/docs/k6/latest/using-k6/scenarios?pg=load-testing-websites&plcmt=in-text)独立控制它们的测试参数与 [executors](/docs/k6/latest/using-k6/scenarios/executors?pg=load-testing-websites&plcmt=in-text)。
+**使用 scenarios。** 组合协议级与浏览器级测试时，用 [scenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios?pg=load-testing-websites&plcmt=in-text)独立控制它们的测试参数与 [executors](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors?pg=load-testing-websites&plcmt=in-text)。
 
-**模块化脚本。** 用[模块](/docs/k6/latest/using-k6/modules?pg=load-testing-websites&plcmt=in-text)把协议级测试与浏览器级测试的函数分开并组织好，再用一个 test runner 脚本执行它们。这种做法意味着不同脚本可以各自版本化、互不影响地变更。
+**模块化脚本。** 用[模块](https://grafana.com/docs/k6/latest/using-k6/modules?pg=load-testing-websites&plcmt=in-text)把协议级测试与浏览器级测试的函数分开并组织好，再用一个 test runner 脚本执行它们。这种做法意味着不同脚本可以各自版本化、互不影响地变更。
 
 **把测试集成进 CI 流水线。** 采纳「测试即代码」的方式，让你能把负载测试更紧密地接入项目现有的 CI/CD 流程，从而从每次测试中获得最大价值。
 
 ### 带着 thresholds 的思路测试
 
-**为两类测试分别创建 thresholds。** 某些浏览器级指标与协议级指标无法合并，因为它们衡量的不是同一件事。为浏览器级脚本与协议级脚本中的相关指标分别设置 [thresholds](/docs/k6/latest/using-k6/thresholds?pg=load-testing-websites&plcmt=in-text)。
+**为两类测试分别创建 thresholds。** 某些浏览器级指标与协议级指标无法合并，因为它们衡量的不是同一件事。为浏览器级脚本与协议级脚本中的相关指标分别设置 [thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds?pg=load-testing-websites&plcmt=in-text)。
 
 ### 尽可能使用混合负载测试
 
@@ -369,15 +369,15 @@ export default async function () {
 
 ## 进一步了解如何对网站做负载测试
 
-- [用 k6 browser 做浏览器测试](/docs/k6/latest/using-k6-browser/?pg=load-testing-websites&plcmt=in-text)
-- [负载测试类型](/docs/k6/latest/testing-guides/test-types/?pg=load-testing-websites&plcmt=in-text)
-- [会话录制指南](/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/?pg=load-testing-websites&plcmt=in-text)
+- [用 k6 browser 做浏览器测试](https://grafana.com/docs/k6/latest/using-k6-browser/?pg=load-testing-websites&plcmt=in-text)
+- [负载测试类型](https://grafana.com/docs/k6/latest/testing-guides/test-types/?pg=load-testing-websites&plcmt=in-text)
+- [会话录制指南](https://grafana.com/docs/k6/latest/using-k6/test-authoring/create-tests-from-recordings/?pg=load-testing-websites&plcmt=in-text)
 - [确定负载测试中的并发用户数](https://k6.io/blog/monthly-visits-concurrent-users)
-- [测试脚本中的数据关联](/docs/k6/latest/examples/correlation-and-dynamic-data?pg=load-testing-websites&plcmt=in-text)
+- [测试脚本中的数据关联](https://grafana.com/docs/k6/latest/examples/correlation-and-dynamic-data?pg=load-testing-websites&plcmt=in-text)
 
 > 💡 **译注**：前端与后端响应时间随并发变化的不同趋势，是这篇指南最该记住的一句话。前端部分主要由浏览器渲染决定，单用户压测和千并发压测下差别不大；后端部分则随并发数快速增长。所以「用浏览器脚本压出 200ms、以为系统很好」是常见误判 —— 浏览器脚本本身跑不了高并发，恰恰压不出后端瓶颈。这也是混合测试里「协议级打主体、浏览器级打头」的原因。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。**[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。**[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

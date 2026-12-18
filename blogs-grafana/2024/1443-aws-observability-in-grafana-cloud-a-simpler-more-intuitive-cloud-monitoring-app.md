@@ -21,7 +21,7 @@
 
 ---
 
-我们提供 AWS 监控能力已有一段时间，但在 Grafana Cloud 中的 [AWS Observability 应用](/solutions/cloud-monitoring-aws/?pg=blog&plcmt=body-txt)里，我们把集体的努力凝练成了一个更集成、更有力的方案。这个新应用取代了我们现有的 AWS 监控集成，是一个更以用户为中心的工具，集成无缝、界面直观。
+我们提供 AWS 监控能力已有一段时间，但在 Grafana Cloud 中的 [AWS Observability 应用](https://grafana.com/solutions/cloud-monitoring-aws/?pg=blog&plcmt=body-txt)里，我们把集体的努力凝练成了一个更集成、更有力的方案。这个新应用取代了我们现有的 AWS 监控集成，是一个更以用户为中心的工具，集成无缝、界面直观。
 
 未来我们会用更多博客深入探讨这个应用，但现在先做一次高层回顾，看看 DevOps 团队、云架构师与系统管理员如何用 AWS Observability 满足各种项目的需要 —— 从小规模运行到复杂的分布式系统。
 
@@ -42,7 +42,7 @@ AWS Observability 应用构建在 [Yet Another CloudWatch Exporter](https://gith
 
 AWS Observability 应用有一系列功能，让监控你的云环境更容易。这包括我们从旧体验中沿用的实用仪表盘，以及新的视图与能力。
 
-首先，我们让这个应用更容易被找到。它现在在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 左侧导航里有专门的位置，你也可以通过搜索栏访问任意 AWS 仪表盘。
+首先，我们让这个应用更容易被找到。它现在在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 左侧导航里有专门的位置，你也可以通过搜索栏访问任意 AWS 仪表盘。
 
 我们还加入了从自定义 namespace 拉取指标的能力，以及给指标添加资源 tag 的能力。通过添加自定义 namespace，你可以在一个地方查看与访问你存在 CloudWatch 里的所有数据。
 
@@ -64,7 +64,7 @@ aws_ec2_cpuutilization_maximum{tag_aws_eks_cluster_name="example", tag_eks_nodeg
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-我们还加入了[专门的 Amazon EC2 视图](/blog/2024/01/09/monitor-amazon-ec2-key-metrics-for-instances-regions-and-more-in-one-view/?pg=aws-observability-in-grafana-cloud-a-simpler-more-intuitive-cloud-monitoring-app&plcmt=in-text)，让你能通过一个专用仪表盘深入洞察你的实例，帮助监控关键指标、优化资源并做出数据驱动的决策。
+我们还加入了[专门的 Amazon EC2 视图](https://grafana.com/blog/2024/01/09/monitor-amazon-ec2-key-metrics-for-instances-regions-and-more-in-one-view/?pg=aws-observability-in-grafana-cloud-a-simpler-more-intuitive-cloud-monitoring-app&plcmt=in-text)，让你能通过一个专用仪表盘深入洞察你的实例，帮助监控关键指标、优化资源并做出数据驱动的决策。
 
 EC2 视图用资源 tag 在 panel 里聚合数据，因此你可以：
 
@@ -97,7 +97,7 @@ EC2 视图用资源 tag 在 panel 里聚合数据，因此你可以：
 - RDS 视图将提供资源利用率与查询优化方面的洞察，提升数据库效率并减少运维瓶颈。
 - 日志流式传输将助力实时数据分析与事故响应，简化故障排查流程并提升系统可靠性。
 
-我们很兴奋能继续扩展与改进这个应用，但在此期间，它已经足够全面，可以成为你 AWS 监控工作的中心。访问我们[专为一站式方案准备的页面](/solutions/cloud-monitoring-aws/?pg=blog&plcmt=body-txt)，了解 Grafana Cloud 中全新的 AWS Observability 应用。
+我们很兴奋能继续扩展与改进这个应用，但在此期间，它已经足够全面，可以成为你 AWS 监控工作的中心。访问我们[专为一站式方案准备的页面](https://grafana.com/solutions/cloud-monitoring-aws/?pg=blog&plcmt=body-txt)，了解 Grafana Cloud 中全新的 AWS Observability 应用。
 
 下图展示了从 AWS 到 Grafana Cloud 的数据通路：
 
@@ -130,7 +130,7 @@ EC2 视图用资源 tag 在 panel 里聚合数据，因此你可以：
 
 > 💡 **译注**：两个容易混淆的概念。**Agentless** 在这里不是「完全不装东西」，而是不需要你维护采集侧的基础设施 —— 但你要在 AWS 侧配置 IAM 角色供 Grafana Cloud 通过 `AssumeRole` 扮演，这仍然是一项需要正确完成的安全配置（最小权限原则）。**资源 tag 注入指标** 解决的是 Prometheus 数据模型的固有弱点：CloudWatch 里 tag 属于「资源」，而指标只是带维度的时序，两者在原始形态下需要靠 `group_left` 这类 PromQL join 才能拼起来 —— 上游示例就是这个 join。把 tag 直接变成指标 label 后，一次 label 选择器就搞定，代价是 label 的 cardinality 会上升，需要留意指标基数。另外，文章标题里的 Cloud Monitoring app 与正文的 AWS Observability 是同一个东西的不同叫法。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

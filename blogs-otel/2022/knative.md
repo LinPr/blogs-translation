@@ -34,7 +34,7 @@ Knative 是构建在 Kubernetes 之上的 serverless 平台，以一组 `CustomR
 
 在深入追踪之前，先看一个数据流示例，它有助于我们理解 Knative 的架构，以及系统中哪些部分需要插桩才能完整呈现请求或事务的时序特征。下图展示了两个用户工作负载（first 与 second），以及一个标记为 (1. HTTP) 的入站请求，该请求先到达 first 工作负载，随后以 cloud event 消息形式发送给 second 工作负载。
 
-![Knative 数据流：入站 HTTP 请求经过 Knative service 和 queue-proxy sidecar 容器后到达工作负载](knative-data-flow.jpg)
+![Knative 数据流：入站 HTTP 请求经过 Knative service 和 queue-proxy sidecar 容器后到达工作负载](<https://opentelemetry.io/blog/2022/knative/knative-data-flow.jpg)
 
 关于这张图，有两个关键事实：
 
@@ -70,7 +70,7 @@ Knative 项目自带较为完善的分布式追踪集成。系统的主体部分
 
 接下来看一个包含两个工作负载（first 与 second）的示例 trace。其流程类似上一节的图：第一个服务接收到 HTTP 调用后向第二个服务发送 cloud event。完整示例源码见 [pavolloffay/knative-tracing](https://github.com/pavolloffay/knative-tracing)。
 
-![Jaeger 截图：一条 Knative trace](jaeger-knative-trace.jpg)
+![Jaeger 截图：一条 Knative trace](<https://opentelemetry.io/blog/2022/knative/jaeger-knative-trace.jpg)
 
 该 trace 展示了以下服务之间的交互：activator、first 工作负载、broker-ingress、imc-dispatcher、broker-filter、activator、second 工作负载。服务相当多吧？两个工作负载的简单交互最终却产生了一条涉及众多 Knative 内部组件的 trace。从可观测性的角度看，这非常棒，因为它能揭示基础设施中的问题，并展示 Knative 处理请求所带来的额外开销。
 
@@ -132,9 +132,9 @@ Data,
 
 > 💡 **译注**：OTLP（OpenTelemetry Protocol）是 OpenTelemetry 的标准数据传输协议，用于在 SDK、Collector 与后端之间传输 traces/metrics/logs。
 
-另一个近期合并的变更，是将 [Cloudevents 语义属性加入了 OpenTelemetry 规范](/docs/specs/semconv/cloudevents/cloudevents-spans/)。该文档标准化了与 CloudEvents 相关的属性。下面的截图来自示例应用，它尚未使用标准化的属性名：
+另一个近期合并的变更，是将 [Cloudevents 语义属性加入了 OpenTelemetry 规范](https://opentelemetry.io/docs/specs/semconv/cloudevents/cloudevents-spans/)。该文档标准化了与 CloudEvents 相关的属性。下面的截图来自示例应用，它尚未使用标准化的属性名：
 
-![Jaeger 截图：展示 Knative 属性](jaeger-knative-attributes.jpg)
+![Jaeger 截图：展示 Knative 属性](<https://opentelemetry.io/blog/2022/knative/jaeger-knative-attributes.jpg)
 
 ### 配置
 
@@ -163,7 +163,7 @@ OpenTelemetry 能帮助用户对工作负载进行插桩并正确传播 trace-co
 - [Zipkin B3](https://github.com/openzipkin/b3-propagation)
 - [W3C Trace-Context](https://www.w3.org/TR/trace-context/)
 - [Cloudevents Golang SDK 的 OpenTelemetry 插桩](https://github.com/cloudevents/sdk-go/tree/15a1151928556770f2a76faa5547278545fce8cb/observability/opentelemetry/v2?from_branch=main)
-- [Cloudevents OpenTelemetry 属性](/docs/specs/semconv/cloudevents/cloudevents-spans/)
+- [Cloudevents OpenTelemetry 属性](https://opentelemetry.io/docs/specs/semconv/cloudevents/cloudevents-spans/)
 - [Knative 追踪示例](https://github.com/pavolloffay/knative-tracing)
 
 ---

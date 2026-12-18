@@ -72,8 +72,7 @@ Fluent Bit 的其他部分，也是从 Fluentd 遇到的问题里演化出来的
 
 在 Fluent Bit 里，缓冲区只存一份，因此多个插件可以「订阅」同一个数据流。数据存一次、被多方订阅，于是多路输出不再需要牺牲性能，也不用被配置折磨。
 
-{{< figure src="/images/posts/cncf/1309-fluentd-to-fluent-bit-a-migration-guide/01-fluentd-vs-fluent-bit.svg"
-    caption="Fluentd 的多路输出靠复制数据流实现，每复制一份就多一份缓冲；Fluent Bit 的缓冲区只存一份，多个 output 订阅同一份数据，这是两者运维成本分化的根源。" >}}
+![Fluentd 的多路输出靠复制数据流实现，每复制一份就多一份缓冲；Fluent Bit 的缓冲区只存一份，多个 output 订阅同一份数据，这是两者运维成本分化的根源。](/images/posts/cncf/1309-fluentd-to-fluent-bit-a-migration-guide/01-fluentd-vs-fluent-bit.svg)
 
 ### 遥测信号覆盖
 
@@ -139,8 +138,7 @@ Fluent Bit 把监控做成了核心功能的一部分：既可以通过原生插
 
 从 Fluentd 迁到 Fluent Bit 时，我们还建议在 agent 与目的地之间加一层 Telemetry Pipeline。这样可以把原本压在 Fluentd agent 里的大块处理逻辑下移。
 
-{{< figure src="/images/posts/cncf/1309-fluentd-to-fluent-bit-a-migration-guide/02-migration-pipeline.svg"
-    caption="迁移后的典型链路：agent 只做采集与轻量 filter，重处理（脱敏、采样、格式转换）集中在中间层的 Telemetry Pipeline，再按 output 插件分发到各目的地。" >}}
+![迁移后的典型链路：agent 只做采集与轻量 filter，重处理（脱敏、采样、格式转换）集中在中间层的 Telemetry Pipeline，再按 output 插件分发到各目的地。](/images/posts/cncf/1309-fluentd-to-fluent-bit-a-migration-guide/02-migration-pipeline.svg)
 
 ### 配置
 

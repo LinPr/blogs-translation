@@ -90,7 +90,7 @@ spec:
 
 整个流程可以这样理解：
 
-{{< figure src="/images/posts/kubernetes/708-introducing-node-readiness-controller/01-control-loop.svg" caption="Node Readiness Controller 的控制回路：规则（NRR）声明「哪个 condition 为 True 才摘污点」，控制器只读 Node 的 conditions 与 NRR，写的是节点污点。健康检查本身由 NPD 或 Readiness Condition Reporter 完成，控制器不接触业务端点。" >}}
+![Node Readiness Controller 的控制回路：规则（NRR）声明「哪个 condition 为 True 才摘污点」，控制器只读 Node 的 conditions 与 NRR，写的是节点污点。健康检查本身由 NPD 或 Readiness Condition Reporter 完成，控制器不接触业务端点。](/images/posts/kubernetes/708-introducing-node-readiness-controller/01-control-loop.svg)
 
 **演示**：原文此处嵌入了一段演示（Demo），在网页版原文章中可直接观看。
 

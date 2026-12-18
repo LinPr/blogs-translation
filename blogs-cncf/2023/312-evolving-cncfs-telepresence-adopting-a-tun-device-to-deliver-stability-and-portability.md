@@ -69,7 +69,7 @@ TUN 设备在内核里的表示方式与之相同——它有 IP 地址，可能
 
 下图示意这条数据路径：
 
-{{< figure src="/images/posts/cncf/312-evolving-cncfs-telepresence-adopting-a-tun-device-to-deliver-stability-and-portability/01-tun-path.svg" caption="本地应用按 Service DNS 名发包，内核按已注册的 CIDR 把包投进 TUN 设备，root daemon 读出后经隧道送到集群内的 traffic manager，再由它转发给目标工作负载。" >}}
+![本地应用按 Service DNS 名发包，内核按已注册的 CIDR 把包投进 TUN 设备，root daemon 读出后经隧道送到集群内的 traffic manager，再由它转发给目标工作负载。](/images/posts/cncf/312-evolving-cncfs-telepresence-adopting-a-tun-device-to-deliver-stability-and-portability/01-tun-path.svg)
 
 ## 换成 TUN 之后：是否如我们所愿？
 
@@ -89,7 +89,7 @@ Telepresence 一直在演进。基于这一思路，我们继续优化 TUN 设�
 
 两种方案的差异可以并排看：
 
-{{< figure src="/images/posts/cncf/312-evolving-cncfs-telepresence-adopting-a-tun-device-to-deliver-stability-and-portability/02-firewall-vs-tun.svg" caption="防火墙重定向方案的复杂度随平台与集群规模增长，而 TUN 方案把平台相关工作收敛为一次虚拟网卡配置，其余全是平台无关逻辑。" >}}
+![防火墙重定向方案的复杂度随平台与集群规模增长，而 TUN 方案把平台相关工作收敛为一次虚拟网卡配置，其余全是平台无关逻辑。](/images/posts/cncf/312-evolving-cncfs-telepresence-adopting-a-tun-device-to-deliver-stability-and-portability/02-firewall-vs-tun.svg)
 
 ## 结语：从 Telepresence 开始
 

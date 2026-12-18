@@ -32,8 +32,7 @@ etcd 是 Kubernetes 控制平面里唯一保存全部集群状态的地方，但
 
 下图把 etcd 在控制平面链路中的位置画出来：
 
-{{< figure src="/images/posts/kubernetes/550-introducing-sig-etcd/01-etcd-in-control-plane.svg"
-    caption="客户端只能通过 kube-apiserver 间接访问 etcd；序列化格式、watch 语义与 resourceVersion 这类契约恰好落在这两者之间，因此任何一侧的变更都可能扩散成整个集群的问题。" >}}
+![客户端只能通过 kube-apiserver 间接访问 etcd；序列化格式、watch 语义与 resourceVersion 这类契约恰好落在这两者之间，因此任何一侧的变更都可能扩散成整个集群的问题。](/images/posts/kubernetes/550-introducing-sig-etcd/01-etcd-in-control-plane.svg)
 
 正是这种关键角色，让 etcd 项目与社区的健康成为一个必须认真对待的考量，而[对项目状态的担忧](https://groups.google.com/a/kubernetes.io/g/steering/c/e-O-tVSCJOk/m/N9IkiWLEAgAJ)在 2022 年初并没有被忽视。维护者团队的变化以及其他一些因素，共同造成了一种需要被处理的局面。
 

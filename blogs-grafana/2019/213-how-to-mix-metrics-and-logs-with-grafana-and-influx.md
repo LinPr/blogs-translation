@@ -27,7 +27,7 @@
 
 在继续支持 Influx、更多数据源以及三大云厂商的同时，Grafana Labs 也在专门围绕 DevOps 来开发新功能。
 
-一个例子是新的 [Explore](/docs/features/explore/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 模式，它在 Grafana [6.0 版](/docs/guides/whats-new-in-v6-0/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text)及[以上](/blog/2019/05/22/grafana-v6.2-released/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text)可用。这是对「通过 Grafana 查看 Influx 数据」时已有的 dashboard 面板编辑体验的补充。
+一个例子是新的 [Explore](https://grafana.com/docs/features/explore/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 模式，它在 Grafana [6.0 版](https://grafana.com/docs/guides/whats-new-in-v6-0/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text)及[以上](https://grafana.com/blog/2019/05/22/grafana-v6.2-released/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text)可用。这是对「通过 Grafana 查看 Influx 数据」时已有的 dashboard 面板编辑体验的补充。
 
 "如果你不想被各种面板编辑的可视化样式干扰，可以切到 Explore 模式，由它接管查询。在那里你可以随便改查询，而不用担心把 dashboard 改坏，"Kaltschmidt 解释道。
 
@@ -61,7 +61,7 @@ Kaltschmidt 给出了一套 Influx 里的日志流模型：用 `logs` 作为 mea
 
 下图是这个日志模型在 InfluxDB 里的层次：同一个 measurement 下，field 承担「存什么」，tag 承担「按什么切」：
 
-{{< figure src="/images/posts/grafana/213-how-to-mix-metrics-and-logs-with-grafana-and-influx/01-layers.svg" caption="同一个 measurement 名下，数值字段给指标用、字符串字段给日志用；tag（datacenter / host / filename）既是索引也是切片维度，查询时先靠它把数据范围缩小，再决定看曲线还是看消息。" >}}
+![同一个 measurement 名下，数值字段给指标用、字符串字段给日志用；tag（datacenter / host / filename）既是索引也是切片维度，查询时先靠它把数据范围缩小，再决定看曲线还是看消息。](/images/posts/grafana/213-how-to-mix-metrics-and-logs-with-grafana-and-influx/01-layers.svg)
 
 ## 怎么把日志送进 Influx？
 
@@ -83,7 +83,7 @@ Kaltschmidt 给出了一套 Influx 里的日志流模型：用 `logs` 作为 mea
 
 ## 怎么用 Grafana 探索日志数据
 
-在 Grafana 的 [Explore](/docs/features/explore/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 模式里，nightly build 中已经有一个新的日志查询视图，它会在 6.3 版发布，兼容 Influx 1.7，并很快支持 Influx 2.0。
+在 Grafana 的 [Explore](https://grafana.com/docs/features/explore/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 模式里，nightly build 中已经有一个新的日志查询视图，它会在 6.3 版发布，兼容 Influx 1.7，并很快支持 Influx 2.0。
 
 Explore 的新特性包括：1. **基于 tag 的过滤**：例如选中「logs message」后，你能看到可用于按日志文件过滤的 tag。2. **浏览器内分析**：默认情况下 Explore 会加载 1000 行结果，"我们认为这个数据量足够做简单分布分析，比如看 key-value 对的分布"。3. **本地级抽取**。4. **去重**。5. **多查询行**：可以把多个不同日志文件的查询放在同一个结果集里。
 
@@ -103,13 +103,13 @@ Explore 的新特性包括：1. **基于 tag 的过滤**：例如选中「logs m
 
 下图是 split view 里两条查询的关联方式，以及未来会补上的那一条「tag 继承」：
 
-{{< figure src="/images/posts/grafana/213-how-to-mix-metrics-and-logs-with-grafana-and-influx/02-compare.svg" caption="左边是当前状态：分屏后的两条查询只共享时间范围，tag 需要手动再填一遍；右边是目标状态：切换查询类型时把 tag 带过去，于是指标上的 Europe 与日志里的 Europe 自动是同一批机器。" >}}
+![左边是当前状态：分屏后的两条查询只共享时间范围，tag 需要手动再填一遍；右边是目标状态：切换查询类型时把 tag 带过去，于是指标上的 Europe 与日志里的 Europe 自动是同一批机器。](/images/posts/grafana/213-how-to-mix-metrics-and-logs-with-grafana-and-influx/02-compare.svg)
 
 ## Grafana、Influx 与 Flux 的下一步
 
-Flux 目前是一个外部数据源，[5.3.1 版](/plugins/grafana-influxdb-flux-datasource?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 的 Grafana Flux 插件已于本月发布，带来了 Flux 表达式编辑器与 token 鉴权等功能。
+Flux 目前是一个外部数据源，[5.3.1 版](https://grafana.com/plugins/grafana-influxdb-flux-datasource?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 的 Grafana Flux 插件已于本月发布，带来了 Flux 表达式编辑器与 token 鉴权等功能。
 
-你可以通过 [Grafana CLI](/docs/administration/cli/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 安装该插件；如果遇到问题，请访问这个 [repo](https://gitlab.com/grafana/influxdb-flux-datasource)。
+你可以通过 [Grafana CLI](https://grafana.com/docs/administration/cli/?pg=how-to-mix-metrics-and-logs-with-grafana-and-influx&plcmt=in-text) 安装该插件；如果遇到问题，请访问这个 [repo](https://gitlab.com/grafana/influxdb-flux-datasource)。
 
 Kaltschmidt 关于配置 Flux 插件的快速教程在[这里](https://youtu.be/2J-fRbBYdB0?t=1404)。
 

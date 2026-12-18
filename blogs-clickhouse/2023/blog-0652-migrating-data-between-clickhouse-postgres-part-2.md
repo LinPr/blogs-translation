@@ -33,7 +33,7 @@
 
 本篇的例子依然只用 ClickHouse Cloud 里的开发实例。Postgres 实例我们也继续用 [Supabase](https://supabase.com/)，它提供的免费层额度相当慷慨，足够跑这些例子。我们假设用户已按[上一篇博客](https://clickhouse.com/blog/migrating-data-between-clickhouse-postgres)的步骤把英国房价数据集加载进了 ClickHouse。这个数据集也可以不经过 Postgres，按[这里](https://clickhouse.com/docs/en/getting-started/example-datasets/uk-price-paid/)的步骤直接加载。
 
-{{< figure src="/images/posts/clickhouse/blog-0652-migrating-data-between-clickhouse-postgres-part-2/01-flow.svg" caption="字典的运作方式：映射表仍留在 Postgres，ClickHouse 只在内存里维护一份哈希索引，靠 LIFETIME 与 invalidate_query 决定何时重载。" >}}
+![字典的运作方式：映射表仍留在 Postgres，ClickHouse 只在内存里维护一份哈希索引，靠 LIFETIME 与 invalidate_query 决定何时重载。](/images/posts/clickhouse/blog-0652-migrating-data-between-clickhouse-postgres-part-2/01-flow.svg)
 
 ## 用 Postgres 支撑字典
 

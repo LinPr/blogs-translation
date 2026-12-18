@@ -76,7 +76,7 @@ manifest 文件不只是给机器看的，也是给人看的。用注解描述�
 
 在 Kubernetes 里，早期最常见的错误之一就是直接创建 Pod。Pod 能用，但出问题时它不会把自己重新调度起来。
 
-*裸 Pod*（即不受 [Deployment](/docs/concepts/workloads/controllers/deployment/) 或 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 等控制器管理的 Pod）用于测试没问题，但在真实环境中是有风险的。
+*裸 Pod*（即不受 [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) 或 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 等控制器管理的 Pod）用于测试没问题，但在真实环境中是有风险的。
 
 为什么？
 
@@ -84,11 +84,11 @@ manifest 文件不只是给机器看的，也是给人看的。用注解描述�
 
 ### 对需要常驻的应用使用 Deployment
 
-Deployment 会创建一个 ReplicaSet 来保证期望数量的 Pod 始终可用，同时指定替换 Pod 的策略（例如 [RollingUpdate](/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment)）。它几乎总是比直接创建 Pod 更可取：你可以滚动发布新版本，一旦出问题就立刻回滚。
+Deployment 会创建一个 ReplicaSet 来保证期望数量的 Pod 始终可用，同时指定替换 Pod 的策略（例如 [RollingUpdate](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment)）。它几乎总是比直接创建 Pod 更可取：你可以滚动发布新版本，一旦出问题就立刻回滚。
 
 ### 对需要结束的任务使用 Job
 
-当你需要某件事跑一次然后停下——比如数据库迁移或批处理任务——[Job](/docs/concepts/workloads/controllers/job/) 是完美的选择。如果 Pod 失败它会重试，完成时会报告成功。
+当你需要某件事跑一次然后停下——比如数据库迁移或批处理任务——[Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) 是完美的选择。如果 Pod 失败它会重试，完成时会报告成功。
 
 ## Service 配置与网络
 
@@ -96,7 +96,7 @@ Service 是工作负载在集群内部（有时也对外）互相通信的方式
 
 ### 在使用方工作负载之前创建 Service
 
-当 Kubernetes 启动一个 Pod 时，它会为已存在的 Service 自动注入环境变量。因此，如果一个 Pod 依赖某个 Service，请在该 Service 对应的后端工作负载（Deployment 或 StatefulSet）**之前**创建这个 [Service](/docs/concepts/services-networking/service/)，也要在任何需要访问它的工作负载之前创建。
+当 Kubernetes 启动一个 Pod 时，它会为已存在的 Service 自动注入环境变量。因此，如果一个 Pod 依赖某个 Service，请在该 Service 对应的后端工作负载（Deployment 或 StatefulSet）**之前**创建这个 [Service](https://kubernetes.io/docs/concepts/services-networking/service/)，也要在任何需要访问它的工作负载之前创建。
 
 例如，如果已存在一个名为 foo 的 Service，所有容器在初始环境中都会拿到以下变量：
 
@@ -109,13 +109,13 @@ FOO_SERVICE_PORT=<the port the Service runs on>
 
 下图展示了这条顺序约束的成因：环境变量在 Pod 创建那一刻被写入，之后新增的 Service 不会再补进去；而 DNS 记录是运行时查询的，天然不受创建顺序影响。
 
-{{< figure src="/images/posts/kubernetes/685-configuration-good-practices/01-service-discovery.svg" caption="Service 尚未存在时创建 Pod，环境变量注入会缺失；DNS 路径则在运行时解析，不受创建顺序限制。" >}}
+![Service 尚未存在时创建 Pod，环境变量注入会缺失；DNS 路径则在运行时解析，不受创建顺序限制。](/images/posts/kubernetes/685-configuration-good-practices/01-service-discovery.svg)
 
 > 💡 **译注**：为什么这个坑至今仍然存在？因为环境变量注入是 kubelet 在**构造容器进程环境**时做的快照，属于「一次性写入」，而 Service 是后于 Pod 存在的集群内对象。理论上 Kubernetes 完全可以在 Service 变化时重建 Pod 环境，但那意味着大量 Pod 会被无谓地重启，代价远大于收益。所以社区选择了 DNS —— 让名字解析在运行时发生，把「存在性」从启动时延后到调用时。这也是为什么新应用应优先用 DNS 而不是 `FOO_SERVICE_HOST` 这类变量：前者能感知后续变化，后者不能。
 
 ### 用 DNS 做 Service 发现
 
-如果你的集群装了 DNS [add-on](/docs/concepts/cluster-administration/addons/)（大多数都装了），每个 Service 都会自动获得一条 DNS 记录。这意味着你可以用名字而不是 IP 访问它：
+如果你的集群装了 DNS [add-on](https://kubernetes.io/docs/concepts/cluster-administration/addons/)（大多数都装了），每个 Service 都会自动获得一条 DNS 记录。这意味着你可以用名字而不是 IP 访问它：
 
 ```
 curl http://my-service.default.svc.cluster.local
@@ -136,27 +136,27 @@ hostNetwork: true
 
 除非你在调试，或者在写网络插件之类的东西，否则请避开它们。
 
-如果你只是需要本地访问来测试，试试 [`kubectl port-forward`](/docs/reference/kubectl/generated/kubectl_port-forward/)：
+如果你只是需要本地访问来测试，试试 [`kubectl port-forward`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/)：
 
 ```
 kubectl port-forward deployment/web 8080:80
 ```
 
-更多内容见[使用端口转发访问集群中的应用](/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)。如果你确实需要对外暴露，请使用 [`type: NodePort` 的 Service](/docs/concepts/services-networking/service/#type-nodeport)，那是更安全、更 Kubernetes 原生的做法。
+更多内容见[使用端口转发访问集群中的应用](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)。如果你确实需要对外暴露，请使用 [`type: NodePort` 的 Service](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)，那是更安全、更 Kubernetes 原生的做法。
 
 ### 用 headless Service 做内部发现
 
-有时候你并不想让 Kubernetes 做负载均衡，而是想直接跟每一个 Pod 通信。这就是 [headless Service](/docs/concepts/services-networking/service/#headless-services) 的用武之地。
+有时候你并不想让 Kubernetes 做负载均衡，而是想直接跟每一个 Pod 通信。这就是 [headless Service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services) 的用武之地。
 
 把 `clusterIP: None` 设上，你就创建了一个 headless Service。DNS 不再返回单个 IP，而是返回所有 Pod IP 的列表——这非常适合那些自己管理连接的应用程序。
 
 ## 高效使用标签
 
-[标签](/docs/concepts/overview/working-with-objects/labels/)是附加到 Pod 等对象上的键值对。标签帮你组织、查询和分组资源。它们本身不做任何事，但它们让从 Service 到 Deployment 的一切能顺畅协作。
+[标签](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)是附加到 Pod 等对象上的键值对。标签帮你组织、查询和分组资源。它们本身不做任何事，但它们让从 Service 到 Deployment 的一切能顺畅协作。
 
 ### 使用语义化标签
 
-好的标签能帮你弄清什么是什么，哪怕几个月之后。定义并使用能标识应用或 Deployment 语义属性的[标签](/docs/concepts/overview/working-with-objects/labels/)。例如：
+好的标签能帮你弄清什么是什么，哪怕几个月之后。定义并使用能标识应用或 Deployment 语义属性的[标签](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)。例如：
 
 ```
 labels:
@@ -180,7 +180,7 @@ kubectl get pods -l tier=frontend
 
 ### 使用 Kubernetes 的通用标签
 
-Kubernetes 实际上推荐了一组[通用标签](/docs/concepts/overview/working-with-objects/common-labels/)。这是一种在不同工作负载或项目之间统一命名的标准化方式。遵循这套约定能让 manifest 更干净，也意味着 [Headlamp](https://headlamp.dev/)、[dashboard](https://github.com/kubernetes/dashboard#introduction) 或第三方监控系统这类工具都能自动理解集群里正在跑什么。
+Kubernetes 实际上推荐了一组[通用标签](https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/)。这是一种在不同工作负载或项目之间统一命名的标准化方式。遵循这套约定能让 manifest 更干净，也意味着 [Headlamp](https://headlamp.dev/)、[dashboard](https://github.com/kubernetes/dashboard#introduction) 或第三方监控系统这类工具都能自动理解集群里正在跑什么。
 
 ### 用标签做调试
 
@@ -192,7 +192,7 @@ Kubernetes 实际上推荐了一组[通用标签](/docs/concepts/overview/workin
 kubectl label pod mypod app-
 ```
 
-`app-` 这部分会移除名为 `app` 的标签键。一旦这样做了，控制器就不再管理那个 Pod。这有点像把它隔离开来检查，是一种调试用的「隔离区模式」。要以交互方式增删标签，使用 [`kubectl label`](/docs/reference/kubectl/generated/kubectl_label/)。
+`app-` 这部分会移除名为 `app` 的标签键。一旦这样做了，控制器就不再管理那个 Pod。这有点像把它隔离开来检查，是一种调试用的「隔离区模式」。要以交互方式增删标签，使用 [`kubectl label`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_label/)。
 
 之后你可以查看日志、exec 进去，等处理完再手动删掉它。这是每个 Kubernetes 工程师都该知道的、被严重低估的技巧。
 
@@ -213,7 +213,7 @@ kubectl apply -f configs/ --server-side
 
 ### 用标签选择器批量获取或删除资源
 
-你不必总是把资源名字一个个敲出来。改用[选择器](/docs/concepts/overview/working-with-objects/labels/#label-selectors)，就能一次对整组资源操作：
+你不必总是把资源名字一个个敲出来。改用[选择器](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors)，就能一次对整组资源操作：
 
 ```
 kubectl get pods -l app=myapp
@@ -236,7 +236,7 @@ kubectl create deployment webapp --image=nginx
 kubectl expose deployment webapp --port=80
 ```
 
-当你只想在写完整 manifest 之前先试一下，这非常合适。另外可以参考[使用 Service 访问集群中的应用](/docs/tasks/access-application-cluster/service-access-application-cluster/)这个示例。
+当你只想在写完整 manifest 之前先试一下，这非常合适。另外可以参考[使用 Service 访问集群中的应用](https://kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/)这个示例。
 
 ## 结语
 

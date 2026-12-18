@@ -57,7 +57,7 @@ clickhousectl local install stable
 clickhousectl local use stable
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0572-introducing-clickhousectl-official-cli-for-clickhouse-local-and-cloud/01-flow.svg" caption="clickhousectl 的两段生命周期：本地先用全局版本库装出 server 实例跑原型，同一套子命令风格再延伸到 Cloud 上的 service 管理，中间那一步切换的只是子命令前缀。" >}}
+![clickhousectl 的两段生命周期：本地先用全局版本库装出 server 实例跑原型，同一套子命令风格再延伸到 Cloud 上的 service 管理，中间那一步切换的只是子命令前缀。](/images/posts/clickhouse/blog-0572-introducing-clickhousectl-official-cli-for-clickhouse-local-and-cloud/01-flow.svg)
 
 ### 项目脚手架
 

@@ -85,7 +85,7 @@ HTTP 客户端逐值遍历流。TCP 客户端对每个块、每一列只发起�
 | POCO | `QueryAsync<T>` | `InsertRowsAsync<T>` | 每行一个对象。映射按列编译，不装箱。 |
 | `object[]` | `QueryAsync` | `InsertRowsAsync` | 每行一个数组、每个值一个装箱。插入时把行转置成列。 |
 
-{{< figure src="/images/posts/clickhouse/blog-0583-introducing-the-blazing-fast-native-tcp-client-for-net/01-flow.svg" caption="RowBinary 与 Native 在线上数据排布的差异：行式把每行拼成一条流、客户端逐值解码；列式按列成块、客户端对整列做一次批量读取后原地重解释成 Span 视图。" >}}
+![RowBinary 与 Native 在线上数据排布的差异：行式把每行拼成一条流、客户端逐值解码；列式按列成块、客户端对整列做一次批量读取后原地重解释成 Span 视图。](/images/posts/clickhouse/blog-0583-introducing-the-blazing-fast-native-tcp-client-for-net/01-flow.svg)
 
 ## 优缺点：并不全是玫瑰和彩虹 {#pros_and_cons_it_is_not_all_roses_and_rainbows}
 

@@ -84,7 +84,7 @@ Postgres 19 增加了几个新的等待事件，让过去难以察觉的等待�
 
 Postgres 19 还补上了一个围绕 `COPY` 的类似观测盲区。以前对文件、管道或程序执行 `COPY FROM/TO` 时的读写完全没有等待事件，所以后端卡住时我们毫无可见性。现在，新的 `CopyFromRead` 和 `CopyToWrite` 等待事件让这些路径可观测。走线协议的 `COPY` 本来就被 `ClientRead`/`ClientWrite` 覆盖，所以这次补上的是批量加载和 ETL 管道常用的文件、管道与程序路径。
 
-{{< figure src="/images/posts/clickhouse/blog-0753-postgres-19-monitoring-whats-new/01-wal-waits.svg" caption="WAL 处理分为写入、刷盘、回放三段，PostgreSQL 19 为每段配了独立的等待事件，于是 pg_stat_activity 能直接指出会话卡在哪一段。" >}}
+![WAL 处理分为写入、刷盘、回放三段，PostgreSQL 19 为每段配了独立的等待事件，于是 pg_stat_activity 能直接指出会话卡在哪一段。](/images/posts/clickhouse/blog-0753-postgres-19-monitoring-whats-new/01-wal-waits.svg)
 
 ## 来自远程 Postgres 服务器的消息日志更好了 {#better_logging_for_messages_from_remote_postgres_servers}
 

@@ -23,7 +23,7 @@
 
 最近加入 Grafana Labs 的 Björn "Beorn" Rabenstein 是 [Prometheus](https://github.com/prometheus) 的长期贡献者。他最近在 [DevTalks Cluj](https://www.devtalks.ro/cluj/) 和 [DevOpsCon Berlin](https://devopsconference.de/) 做了演讲，讲这个项目自 2018 年以来的进展——2018 年它成为 Cloud Native Computing Foundation 托管的第二个[毕业](https://www.cncf.io/announcement/2018/08/09/prometheus-graduates/)项目。
 
-Grafana Labs 的 Goutham Veeramachaneni 在 2 月的 [GrafanaCon 演讲](https://www.youtube.com/watch?v=KqIYM3lPtiU)里，已经讲过 [Prometheus](/oss/prometheus/?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text) 社区过去一年做出的部分主要改进。
+Grafana Labs 的 Goutham Veeramachaneni 在 2 月的 [GrafanaCon 演讲](https://www.youtube.com/watch?v=KqIYM3lPtiU)里，已经讲过 [Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text) 社区过去一年做出的部分主要改进。
 
 顺着这条线索，Rabenstein 以这样一个观点开场：随着项目毕业，有些人可能会觉得 Prometheus 的活儿已经干完了——接下来只是维护而已。但事实完全不是这样。Rabenstein 指出，如果你去看它的 [CNCF DevStats 页面](https://prometheus.devstats.cncf.io/d/8/dashboards?orgId=1&refresh=15m)，会发现毕业之后活跃度实际上是上升的。
 
@@ -47,7 +47,7 @@ Grafana Labs 的 Goutham Veeramachaneni 在 2 月的 [GrafanaCon 演讲](https:/
 
 > 💡 **译注**：这里说的两个上限作用在不同层面，别混为一谈。基数限制（例如 `sample_limit` 之类的抓取侧约束）管的是「写进来多少」，属于摄入侧；而 `--query.max-samples` 管的是「读出去时一次能在内存里放多少样本」，属于查询侧。默认 5000 万这个数字看似很大，但一个跨多天时间范围、又带高基数 label 的聚合查询很容易撞上；撞上时的表现不是慢，而是**被主动中止并返回错误**，所以看到这个报错先别怀疑数据源，应该缩小时间范围或收窄选择器，而不是简单调大上限——调大只会把风险从「查询失败」换成「进程 OOM」。
 
-**子查询支持：** [Issue #1227](https://github.com/prometheus/prometheus/issues/1227) 曾经是 Prometheus 最常见问题之一那个令人沮丧的答案：当你把一个 range selector 套在另一个 range selector 上，拿到的只有一句看起来像乱码的报错，你该怎么办？它[由前述的 Ganesh Vernekar 解决](https://prometheus.io/blog/2019/01/28/subquery-support/)，子查询支持在 v2.7 加入。你也可以在[这篇博客文章](/blog/2019/04/01/how-were-using-prometheus-subqueries-at-grafana-labs./?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text)里看到 Grafana Labs 实际怎么用它的一些真实例子。
+**子查询支持：** [Issue #1227](https://github.com/prometheus/prometheus/issues/1227) 曾经是 Prometheus 最常见问题之一那个令人沮丧的答案：当你把一个 range selector 套在另一个 range selector 上，拿到的只有一句看起来像乱码的报错，你该怎么办？它[由前述的 Ganesh Vernekar 解决](https://prometheus.io/blog/2019/01/28/subquery-support/)，子查询支持在 v2.7 加入。你也可以在[这篇博客文章](https://grafana.com/blog/2019/04/01/how-were-using-prometheus-subqueries-at-grafana-labs./?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text)里看到 Grafana Labs 实际怎么用它的一些真实例子。
 
 ## 接下来要做什么
 
@@ -69,7 +69,7 @@ Rabenstein 特别致意了 Google Summer of Code（GSoC）——上文提到的 
 
 总的来说，Summer of Code 的参与者、维护者，以及常驻和偶尔出现的贡献者们，共同让 Prometheus 项目在毕业很久之后依然保持活跃、持续演进。
 
-**想了解更多相关话题，请看**[**我们博客上的 Prometheus 内容**](/categories/prometheus/?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text)**。**
+**想了解更多相关话题，请看**[**我们博客上的 Prometheus 内容**](https://grafana.com/categories/prometheus/?pg=whats-new-and-whats-next-in-prometheus&plcmt=in-text)**。**
 
 ## 总结
 

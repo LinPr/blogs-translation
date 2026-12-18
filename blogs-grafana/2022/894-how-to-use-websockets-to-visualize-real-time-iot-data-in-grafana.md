@@ -23,26 +23,25 @@ Golioth 的开发者关系工程师 Mike Szczys 在这里讲清了一件小事�
 
 *Mike Szczys 是 [Golioth](https://golioth.io/) 的开发者关系工程师。他对微控制器的深爱始于 2000 年代初，最初源于想让自己做的 BEAM 机器人更有用。不读数据手册的时候，他在威斯康星州麦迪逊市当一名管弦乐手。*
 
-在 [Golioth](https://golioth.io/) 这个商用 IoT 开发平台上，我们很喜欢用 [Grafana](/oss/?pg=blog&plcmt=body-txt) 的能力来轻松可视化 IoT 部署中的数据——那些场景里有几十、几百甚至上千台设备在上报。我们的平台会与你在现场的所有设备建立安全连接，因此不仅能方便地采集数据，还提供多种方式把它无缝接到其他平台上。
+在 [Golioth](https://golioth.io/) 这个商用 IoT 开发平台上，我们很喜欢用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 的能力来轻松可视化 IoT 部署中的数据——那些场景里有几十、几百甚至上千台设备在上报。我们的平台会与你在现场的所有设备建立安全连接，因此不仅能方便地采集数据，还提供多种方式把它无缝接到其他平台上。
 
 WebSocket 是 Golioth 提供实时数据的途径之一。为了把这些数据画成图，我们写了一个 Grafana 插件，它可以连接任何使用 JSON 格式的 WebSocket 数据源。
 
 因为 WebSocket 无需轮询就能送来实时数据，所以当你[使用这个新的 WebSocket 数据源插件](https://blog.golioth.io/how-to-connect-live-golioth-iot-data-to-grafana-cloud-using-websockets/)时，只要有新数据进来，Grafana 面板就会自动更新。无论你是在盯一条持续的数据流，还是想立刻看到偶尔才到达一次的告警数据的结果，实时监控都变得很简单。
 
-{{< figure src="/images/posts/grafana/894-how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana/01-data-path.svg"
-    caption="实时 IoT 数据通路：现场设备把数据上报给 Golioth，Grafana 通过 WebSocket 数据源维持一条 wss 长连接订阅数据流，用 JSONPath 取出字段后直接喂给面板，无需轮询、无需中间数据库。" >}}
+![实时 IoT 数据通路：现场设备把数据上报给 Golioth，Grafana 通过 WebSocket 数据源维持一条 wss 长连接订阅数据流，用 JSONPath 取出字段后直接喂给面板，无需轮询、无需中间数据库。](/images/posts/grafana/894-how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana/01-data-path.svg)
 
 ## WebSocket 与 Grafana 入门
 
-[新的 WebSocket 数据源插件](/grafana/plugins/golioth-websocket-datasource/?pg=blog&plcmt=body-txt)已经可以在 Grafana 中使用，按常规的插件流程就能添加，下面我会逐步走一遍。（我们还发布了[一个 WebSocket demo](https://blog.golioth.io/using-websockets-with-grafana-golioth-demo/)，展示了从设备发送数据到用 Grafana 可视化的完整流程。）这个插件是开源的，[代码在 GitHub 上](https://github.com/golioth/grafana-websocket-plugin)。
+[新的 WebSocket 数据源插件](https://grafana.com/grafana/plugins/golioth-websocket-datasource/?pg=blog&plcmt=body-txt)已经可以在 Grafana 中使用，按常规的插件流程就能添加，下面我会逐步走一遍。（我们还发布了[一个 WebSocket demo](https://blog.golioth.io/using-websockets-with-grafana-golioth-demo/)，展示了从设备发送数据到用 Grafana 可视化的完整流程。）这个插件是开源的，[代码在 GitHub 上](https://github.com/golioth/grafana-websocket-plugin)。
 
 ### 第 1 步：添加 WebSocket 数据源插件
 
-1. [登录](/auth/sign-in?pg=blog&plcmt=body-txt) Grafana，如果还没有账号就[注册 Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
-2. （可选）如果你被重定向到 [grafana.com/orgs/](/orgs/?pg=how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana&plcmt=in-text)，点击 Grafana 标题下方的 “log in”。
-3. 点击左侧边栏的齿轮图标，选择 [Plugins](/grafana/plugins/?pg=blog&plcmt=body-txt)。
+1. [登录](https://grafana.com/auth/sign-in?pg=blog&plcmt=body-txt) Grafana，如果还没有账号就[注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+2. （可选）如果你被重定向到 [grafana.com/orgs/](https://grafana.com/orgs/?pg=how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana&plcmt=in-text)，点击 Grafana 标题下方的 “log in”。
+3. 点击左侧边栏的齿轮图标，选择 [Plugins](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)。
 4. 在 Search Grafana plugins 搜索框里搜 WebSocket。
-5. 点击 [WebSocket API](/grafana/plugins/golioth-websocket-datasource/?pg=blog&plcmt=body-txt) 卡片，然后点击 Install via [Grafana.com](/?pg=how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana&plcmt=in-text)。
+5. 点击 [WebSocket API](https://grafana.com/grafana/plugins/golioth-websocket-datasource/?pg=blog&plcmt=body-txt) 卡片，然后点击 Install via [Grafana.com](https://grafana.com/?pg=how-to-use-websockets-to-visualize-real-time-iot-data-in-grafana&plcmt=in-text)。
 
    - 在下一个界面点击 “Install plugin” 按钮。
 6. 回到 Grafana dashboard 里的 WebSocket 插件页面。

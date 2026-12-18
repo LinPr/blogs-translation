@@ -20,13 +20,13 @@
 
 ---
 
-我在 Grafana Labs 负责 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 项目。无论是在工作上还是在生活里，我一直喜欢动手造东西，不管是金属加工、写代码，还是更近一些的 3D 打印。
+我在 Grafana Labs 负责 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 项目。无论是在工作上还是在生活里，我一直喜欢动手造东西，不管是金属加工、写代码，还是更近一些的 3D 打印。
 
 几年前我买了第一台 3D 打印机，Prusa i3 MK3S+。我会时不时用它做一些家里用得上的实用物件——我住在纽约州北部。比如最近我决定给户外的气象站做一个太阳辐射罩。这个罩子本质上是一个分层、开槽的罐子，套在温度传感器外面，防止阳光直射导致的读数偏差。
 
 大多数时候我用一种叫聚乳酸（PLA）的材料打印，它相对无毒。但这次这个项目，我需要更耐用、能扛住风吹日晒的材料。于是我选了丙烯腈-苯乙烯-丙烯酸酯共聚物（ASA），之前没用过，但它以抗 UV 著称。可只有一个问题：ASA 会[释放](https://blog.samtec.com/post/what-is-outgassing-and-how-is-it-tested/)一些可能有危害的颗粒物，而我的打印机在地下室，那里没法好好通风。
 
-你可能已经猜到了，这个两难后来成了这篇博客的灵感。那我们就来看看我为了缓解空气质量顾虑做了哪些事，以及 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 在其中扮演了什么角色。
+你可能已经猜到了，这个两难后来成了这篇博客的灵感。那我们就来看看我为了缓解空气质量顾虑做了哪些事，以及 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 在其中扮演了什么角色。
 
 ## 如何对付噪音、温度和 ASA
 
@@ -50,10 +50,9 @@
 
 精确测量 3D 打印机排出的气体其实挺棘手，因为我找不到多少资料能说清我到底该检测什么。我决定测挥发性有机化合物（[VOCs](https://www.epa.gov/indoor-air-quality-iaq/what-are-volatile-organic-compounds-vocs)）和细小颗粒物。这听起来合理，于是我买了一个 [SEN5x 环境传感器节点](https://developer.sensirion.com/sensirion-products/sen5x-environmental-sensor-node/)，对这个任务来说是个很不错的传感器一体包。我还加了一块 ESP32 微控制器来[读取传感器数值并控制风扇转速](https://github.com/slim-bean/printmon)。转速控制是个不错的附加功能，因为颗粒物数量会随打印阶段变化。而且风扇可以非常吵——想想服务器机柜那种高频啸叫——所以只要可以，我更愿意把转速压低。
 
-这些数据随后存进 Grafana Loki 和 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)，并在 Grafana 里可视化。在我的 Grafana dashboard 上，我可以追踪风扇转速、VOC、温度，以及这些数据点之间的关系。我还在 Loki 里配了告警，打印完成后通过 Slack 通知我。（作为不错的附加，我还架了一个对准打印机的摄像头，同样可以在 Grafana 里看。）
+这些数据随后存进 Grafana Loki 和 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)，并在 Grafana 里可视化。在我的 Grafana dashboard 上，我可以追踪风扇转速、VOC、温度，以及这些数据点之间的关系。我还在 Loki 里配了告警，打印完成后通过 Slack 通知我。（作为不错的附加，我还架了一个对准打印机的摄像头，同样可以在 Grafana 里看。）
 
-{{< figure src="/images/posts/grafana/1121-breathing-easy-with-grafana-dashboards-and-3d-printing/01-air-quality-flow.svg"
-    caption="这个项目的完整数据链路：SEN5x 提供 VOC、颗粒物与温湿度读数，ESP32 采集并反向控制风扇转速，日志进 Loki、指标进 Mimir，最后在 Grafana 中把转速与 VOC 画在同一时间轴上对照。" >}}
+![这个项目的完整数据链路：SEN5x 提供 VOC、颗粒物与温湿度读数，ESP32 采集并反向控制风扇转速，日志进 Loki、指标进 Mimir，最后在 Grafana 中把转速与 VOC 画在同一时间轴上对照。](/images/posts/grafana/1121-breathing-easy-with-grafana-dashboards-and-3d-printing/01-air-quality-flow.svg)
 
 搭好 dashboard 只花了几分钟，很快我就能看到这些工作的结果。从上面截图左上角的 panel 可以看到，随着风扇转速上升，VOC 下降了。成功！
 

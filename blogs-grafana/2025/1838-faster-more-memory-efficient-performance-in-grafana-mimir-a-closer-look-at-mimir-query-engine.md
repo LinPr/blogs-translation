@@ -17,11 +17,11 @@
 
 ## 导读
 
-直到不久之前，[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)——我们开源、可水平扩展、多租户的时间序列数据库（TSDB）——一直**只**使用 [Prometheus 的 PromQL 引擎](https://github.com/prometheus/prometheus/tree/main/promql)来评估查询。PromQL 引擎工作得很好，但它有时需要占用大量内存，尤其是在 Mimir 的 querier 组件里。为了解决这个内存消耗问题，我们最近引入了 **Mimir Query Engine（MQE）**。（全文分 4 个小节展开。）
+直到不久之前，[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)——我们开源、可水平扩展、多租户的时间序列数据库（TSDB）——一直**只**使用 [Prometheus 的 PromQL 引擎](https://github.com/prometheus/prometheus/tree/main/promql)来评估查询。PromQL 引擎工作得很好，但它有时需要占用大量内存，尤其是在 Mimir 的 querier 组件里。为了解决这个内存消耗问题，我们最近引入了 **Mimir Query Engine（MQE）**。（全文分 4 个小节展开。）
 
 ---
 
-MQE 随 [Grafana Mimir 2.17](/?pg=blog&plcmt=body-txt) 推出，同时也是即将到来的 Mimir 3.0 的一项基础性功能，为用户带来更快、更省内存的性能表现。
+MQE 随 [Grafana Mimir 2.17](https://grafana.com/?pg=blog&plcmt=body-txt) 推出，同时也是即将到来的 Mimir 3.0 的一项基础性功能，为用户带来更快、更省内存的性能表现。
 
 本文会带你看进 MQE 的内部，了解它与 PromQL 引擎的差异，以及我们是如何开发它的。你也可以在下面这场 GrafanaCON 2025 演讲中了解更多关于 MQE 以及 Mimir 3.0 其他计划功能的内容。
 
@@ -31,7 +31,7 @@ MQE 随 [Grafana Mimir 2.17](/?pg=blog&plcmt=body-txt) 推出，同时也是即�
 
 要理解我们为什么开发 MQE，先了解一些关于 Mimir 内存消耗与 PromQL 引擎的基础知识会很有帮助。
 
-在 Mimir 里，[querier](/docs/mimir/latest/references/architecture/components/querier/?pg=blog&plcmt=body-txt) 是评估查询的组件。在 Grafana Labs 内部，我们运行着多个大型 Mimir 集群。我们注意到 querier 的内存占用经常在**大幅波动**，因为不同查询会加载不同数量的样本。我们必须设置足够的内存 request 与 limit，以尽量降低「实际内存使用超过 limit 导致 querier pod 被 Kubernetes 调度器杀掉」的概率。
+在 Mimir 里，[querier](https://grafana.com/docs/mimir/latest/references/architecture/components/querier/?pg=blog&plcmt=body-txt) 是评估查询的组件。在 Grafana Labs 内部，我们运行着多个大型 Mimir 集群。我们注意到 querier 的内存占用经常在**大幅波动**，因为不同查询会加载不同数量的样本。我们必须设置足够的内存 request 与 limit，以尽量降低「实际内存使用超过 limit 导致 querier pod 被 Kubernetes 调度器杀掉」的概率。
 
 上面的可视化展示了 querier 内存使用量与 memory request、memory limit 的对比曲线。虽然把 limit 与 request 都设得很高确实能用，但如果 querier 并没有真的用掉申请的那么多内存，这样做就是低效的。尽管时不时出现不少使用量尖峰，但在不同的时间点上，内存使用率也会跌到远低于 request 的水平。**Grafana Mimir 的运维方按那条黄色虚线（memory request）付费，但实际使用量往往低于它**。
 
@@ -49,11 +49,11 @@ MQE 随 [Grafana Mimir 2.17](/?pg=blog&plcmt=body-txt) 推出，同时也是即�
 
 这些年里，我们在 Mimir 中引入了多种技术，用于降低 querier 评估查询时的峰值内存消耗。例如：
 
-- **时间拆分（time splitting）**：这个做法减少了单个 querier 需要评估的时间步数量。范围查询会被拆成多个以一天为单位的查询，由不同的 querier 独立评估，再由 [query frontend](/docs/mimir/latest/references/architecture/components/query-frontend/?pg=blog&plcmt=body-txt) 拼装回来。
+- **时间拆分（time splitting）**：这个做法减少了单个 querier 需要评估的时间步数量。范围查询会被拆成多个以一天为单位的查询，由不同的 querier 独立评估，再由 [query frontend](https://grafana.com/docs/mimir/latest/references/architecture/components/query-frontend/?pg=blog&plcmt=body-txt) 拼装回来。
 - **分片（sharding）**：这个做法减少了单个 querier 需要选中的 series 数量——它把查询的输入 series 拆成多个分片，每片由 querier 独立评估，再由 query frontend 合并。
 - **Chunks 流式读取（chunks streaming）**：这个做法降低了 chunk 在 querier 中按需从 ingester 与 store-gateway 读出时所占的内存。
 
-想了解更多关于时间拆分与查询分片的内容，请查看[这篇博客](/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=faster-more-memory-efficient-performance-in-grafana-mimir-a-closer-look-at-mimir-query-engine&plcmt=in-text)。
+想了解更多关于时间拆分与查询分片的内容，请查看[这篇博客](https://grafana.com/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=faster-more-memory-efficient-performance-in-grafana-mimir-a-closer-look-at-mimir-query-engine&plcmt=in-text)。
 
 下图把这两种"把大查询切小"的手段叠在一起，可以看到它们各自削减的是乘积里的哪一项：
 
@@ -136,7 +136,7 @@ MQE 现在也被用在了 **Mimir 的 query-frontend** 中——这是帮助加�
 
 我们以两种方式测试正确性。第一种，用不同的单元测试把同一个查询分别跑在两个引擎上，确保结果一致。Prometheus 提供了 [PromQL 测试脚本语言](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/)，这是一个非常有用的工具，可以精确地搭建不同的时间序列与样本，帮我们精准地测试查询引擎的正确性。
 
-第二种，我们在 Grafana Cloud 的 staging 环境中用 [Mimir query-tee](/docs/mimir/latest/references/architecture/components/query-tee/?pg=blog&plcmt=body-txt) 跑了一条**并行查询路径**，对真实的、线上流量中的查询结果做对比。这帮助我们捕获那些仅靠单元测试可能遗漏的正确性问题与边界情况。
+第二种，我们在 Grafana Cloud 的 staging 环境中用 [Mimir query-tee](https://grafana.com/docs/mimir/latest/references/architecture/components/query-tee/?pg=blog&plcmt=body-txt) 跑了一条**并行查询路径**，对真实的、线上流量中的查询结果做对比。这帮助我们捕获那些仅靠单元测试可能遗漏的正确性问题与边界情况。
 
 ![一张流程图，顶层是 "query-tee"，连到两个 "query-frontend" 方框，各自再连到 "querier"。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F763x612%2F0d6ad320c4%2Fmqe_query-tee-diagram.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=3840&q=75)
 
@@ -173,9 +173,9 @@ MQE 现在也被用在了 **Mimir 的 query-frontend** 中——这是帮助加�
 
 ## 了解更多
 
-如上所述，Mimir Query Engine 现在已经可用，并自 Grafana Mimir 2.17 起成为默认引擎。想了解更多，请查看我们的[技术文档](/docs/mimir/latest/references/architecture/query-engine/?pg=blog&plcmt=body-txt)以及 [GrafanaCON 2025 的这场演讲](https://grafana.com/go/grafanacon/2025/mimir-query-engine/?pg=blog&plcmt=body-txt)。
+如上所述，Mimir Query Engine 现在已经可用，并自 Grafana Mimir 2.17 起成为默认引擎。想了解更多，请查看我们的[技术文档](https://grafana.com/docs/mimir/latest/references/architecture/query-engine/?pg=blog&plcmt=body-txt)以及 [GrafanaCON 2025 的这场演讲](https://grafana.com/go/grafanacon/2025/mimir-query-engine/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：**「峰值内存 ∝ series 数 × 时间步数」这个公式是全文的主线，值得牢牢记在心里**，因为它是理解整个 PromQL 引擎内存模型的钥匙。**为什么是这个乘积**？因为 PromQL 的求值是**「向量化」**的：它把一个时间步上所有 series 的样本当作一个向量，一次性处理；要算完整个 range query，就得**把所有 series 在所有时间步上的样本都准备好**，于是内存需求就是两者的乘积。**这个模型有个隐含假设：「结果需要先完整算出来，再交给下一个操作符」**——也就是**每一步操作都物化（materialize）中间结果**。**问题在于，对于 `sum by(namespace) (...)` 这样的聚合，物化整个中间结果完全是浪费**：你最终只要 N 个 namespace 的 N 条时间序列，却要先把 100 万个 series × 30 天 × 每个时间步的样本全部摊在内存里。**这就是文中所说的"峰值与乘积成正比"的代价来源**。**而 MQE 的洞察正是针对这个浪费**：**聚合操作在数学上是「可折叠的」**——`sum` 满足结合律，所以**你不需要先拿到全部输入再求和，你可以边读边加**。**只要保持一个"运行中的累加器"，逐个 series 吃进来、加完就丢，峰值内存就只与「series 数」无关，而与「累加器大小（即输出 series 数）」有关**。**这个思路在数据库领域叫「流水线化执行」（pipelined execution）或「火山模型」（Volcano/iterator model），是执行引擎的经典设计**——**它的对立面是「物化执行」（materialization），即每个操作符先把完整结果写出来再交给下一个**。**现代分析型数据库（DuckDB、ClickHouse 等）几乎都是流水线化的**，**而 Prometheus 的引擎在设计之初更偏向物化，因为它面对的查询规模原本没这么大**。**所以 MQE 本质上是「把数据库执行引擎的经典优化搬到 TSDB 上」**——这也解释了为什么它能同时做到"更快"和"更省内存"（少做工作自然两头都受益），**而不是通常那种"用内存换速度"的取舍**。
 

@@ -52,7 +52,7 @@ Evidence 与其他工具的区别在于：它在**构建时**运行你的查询�
 ③ 执行一条命令跑这些查询，把输出存成 Parquet 文件。
 ④ 运行时查询这些 Parquet 文件。
 
-{{< figure src="/images/posts/clickhouse/blog-0462-evidence-bluesky-dashboard/01-flow.svg" caption="Evidence 的构建期查询流水线：连接配置和 SQL 文件在 npm run sources 时被执行一次，结果物化成 Parquet，浏览器端再用 DuckDB WASM 查询静态文件。" >}}
+![Evidence 的构建期查询流水线：连接配置和 SQL 文件在 npm run sources 时被执行一次，结果物化成 Parquet，浏览器端再用 DuckDB WASM 查询静态文件。](/images/posts/clickhouse/blog-0462-evidence-bluesky-dashboard/01-flow.svg)
 
 > 💡 **译注**：这里牺牲新鲜度是刻意的设计取舍。传统 BI 在每次打开页面时向后端发查询，延迟取决于数据库的响应；Evidence 把查询挪到 CI/构建阶段，页面打开时只剩「读本地文件」这一步，于是可以随站点一起托管在 CDN 上、不暴露数据库凭据、也没有并发压垮源库的风险。代价是数据只更新到上一次构建为止——要新鲜就得靠定时任务重新构建并发布。
 

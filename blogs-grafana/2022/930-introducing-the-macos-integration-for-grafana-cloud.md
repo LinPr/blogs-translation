@@ -20,15 +20,15 @@
 
 ---
 
-今天，我们很高兴地宣布，[macOS 集成](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-macos-node/?pg=blog&plcmt=body-txt)终于登陆 Grafana Cloud 了！
+今天，我们很高兴地宣布，[macOS 集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-macos-node/?pg=blog&plcmt=body-txt)终于登陆 Grafana Cloud 了！
 
-在 Grafana Labs 多个团队的共同努力下，你现在可以轻松监控你的 Mac，采集并可视化指标与日志。该集成已可在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中使用——这是我们用 Grafana 把指标、日志和 trace 汇聚到一起、实现全栈可观测性的平台。
+在 Grafana Labs 多个团队的共同努力下，你现在可以轻松监控你的 Mac，采集并可视化指标与日志。该集成已可在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中使用——这是我们用 Grafana 把指标、日志和 trace 汇聚到一起、实现全栈可观测性的平台。
 
 ![macOS 集成的仪表盘总览](https://a-us.storyblok.com/f/1022730/8436eddae3/macos-integration-dashboard.png/m/filters:format(webp):quality(90)/)
 
 ## 开始使用 macOS 集成
 
-[Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 是通用采集器，只要它一个，就能把指标、日志和 trace 等不同遥测数据送到 Grafana Cloud stack。Linux、Windows 和 Kubernetes 是 Grafana Agent 长期支持的平台，而从现在起，它也能从 macOS 采集指标（包括 Mac 专有的内存指标）和日志了。
+[Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 是通用采集器，只要它一个，就能把指标、日志和 trace 等不同遥测数据送到 Grafana Cloud stack。Linux、Windows 和 Kubernetes 是 Grafana Agent 长期支持的平台，而从现在起，它也能从 macOS 采集指标（包括 Mac 专有的内存指标）和日志了。
 
 上手只需用 [Homebrew](https://brew.sh/) 安装 agent：
 
@@ -44,16 +44,15 @@
 
 预置仪表盘包含了最重要的 macOS 指标，例如 CPU、内存、网络和磁盘使用情况。但它不止于此。
 
-就像我们对其他 [Grafana Cloud 集成](/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)所做的那样，macOS 的日志面板也一并打包了，以便你在需要更多关于 Mac 正在发生什么的信息时快速取用：
+就像我们对其他 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)所做的那样，macOS 的日志面板也一并打包了，以便你在需要更多关于 Mac 正在发生什么的信息时快速取用：
 
 ![仪表盘中随附的 macOS 日志面板](https://a-us.storyblok.com/f/1022730/b39bd4fc3c/macos-integration-grafana-dashboard-logs-panels.png/m/filters:format(webp):quality(90)/)
 
-Promtail 的 [pipeline](/docs/loki/latest/clients/promtail/pipelines/?pg=blog&plcmt=body-txt) 会解析日志，从中抽取额外字段，其中包括日志来源（*sender*）。得益于此，日志可以按 `sender` 过滤，从而缩小结果范围。
+Promtail 的 [pipeline](https://grafana.com/docs/loki/latest/clients/promtail/pipelines/?pg=blog&plcmt=body-txt) 会解析日志，从中抽取额外字段，其中包括日志来源（*sender*）。得益于此，日志可以按 `sender` 过滤，从而缩小结果范围。
 
 下图是这条日志链路的形状——关键点是字段抽取发生在采集端：
 
-{{< figure src="/images/posts/grafana/930-introducing-the-macos-integration-for-grafana-cloud/01-log-pipeline.svg"
-    caption="macOS 日志的采集与过滤：Promtail pipeline 在写入前解析出 sender 字段，仪表盘才能按来源进程收窄范围。" >}}
+![macOS 日志的采集与过滤：Promtail pipeline 在写入前解析出 sender 字段，仪表盘才能按来源进程收窄范围。](/images/posts/grafana/930-introducing-the-macos-integration-for-grafana-cloud/01-log-pipeline.svg)
 
 > 💡 **译注**：为什么强调「字段抽取发生在采集端」？因为 Loki 只对少量标签建索引，日志正文是压缩存储、查询时才扫描的。如果 sender 只是个正文里的字符串，那么每次按来源过滤都要把匹配时间范围内的全部日志读出来做全文匹配，代价随日志量线性上升；而把它提成标签后，过滤直接作用在索引上，能在进入扫描之前就把大部分数据排除掉。代价是标签的基数（cardinality）要克制——sender 的取值如果太多，索引本身就会成为负担。
 
@@ -61,11 +60,11 @@ Promtail 的 [pipeline](/docs/loki/latest/clients/promtail/pipelines/?pg=blog&pl
 
 增强后的 macOS 集成现已面向所有 Grafana Cloud 用户开放。
 
-如果你还没有在使用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！这是开始观察指标、日志、trace 和仪表盘最省事的方式。
+如果你还没有在使用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！这是开始观察指标、日志、trace 和仪表盘最省事的方式。
 
-关于在 Grafana Cloud 与 macOS 上做监控和告警的更多信息，请查看我们的 [macOS 集成文档](/docs/grafana-cloud/reference/integrations/integration-macos/?pg=blog&plcmt=body-txt)，或加入 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #integrations 频道。
+关于在 Grafana Cloud 与 macOS 上做监控和告警的更多信息，请查看我们的 [macOS 集成文档](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-macos/?pg=blog&plcmt=body-txt)，或加入 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #integrations 频道。
 
-敬请期待后续关于如何最好地使用 [Grafana Cloud 集成](/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)的内容。也欢迎告诉我们你希望看到什么！你可以在 [Slack](https://grafana.slack.com/archives/C02258LJ6HY) 上与 Cloud Integrations 团队交流。
+敬请期待后续关于如何最好地使用 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)的内容。也欢迎告诉我们你希望看到什么！你可以在 [Slack](https://grafana.slack.com/archives/C02258LJ6HY) 上与 Cloud Integrations 团队交流。
 
 ---
 

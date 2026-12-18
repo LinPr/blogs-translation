@@ -201,7 +201,7 @@ spec:
 
 一旦指标被 vmagent 抓取，就可以在 Grafana dashboard 中使用它们。你可以在[这里](https://grafana.com/orgs/kubecost)找到 OpenCost 提供的一个此类 dashboard 示例。
 
-[](/blog/monitoring-kubernetes-costs-with-opencost-and-victoriametrics/opencost-grafana-dashboard.webp)
+[](https://victoriametrics.com/blog/monitoring-kubernetes-costs-with-opencost-and-victoriametrics/opencost-grafana-dashboard.webp)
 
 ## 结论
 

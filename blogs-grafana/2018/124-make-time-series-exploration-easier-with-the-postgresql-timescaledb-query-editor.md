@@ -24,7 +24,7 @@
 
 Grafana、PostgreSQL 与 Timescale 的 logo
 
-Grafana v5.3 为 [PostgreSQL 数据源](/docs/features/datasources/postgres/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)带来了新的可视化查询编辑器。这个查询编辑器通过改善 PostgreSQL 中数据的可发现性，让用户更容易探索时序数据。用户可以用下拉菜单配合有效的选项来构造查询，用宏来表达时序特有的功能，全程不需要对数据库 schema 或 SQL 语言有深入了解。在 Grafana v5.3 之前，用户必须手写 SQL 查询才能取数据。把查询编辑器的易用性与完整 SQL 的能力结合起来，用户就能在 Grafana 里生成动态的 dashboard 与可视化。
+Grafana v5.3 为 [PostgreSQL 数据源](https://grafana.com/docs/features/datasources/postgres/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)带来了新的可视化查询编辑器。这个查询编辑器通过改善 PostgreSQL 中数据的可发现性，让用户更容易探索时序数据。用户可以用下拉菜单配合有效的选项来构造查询，用宏来表达时序特有的功能，全程不需要对数据库 schema 或 SQL 语言有深入了解。在 Grafana v5.3 之前，用户必须手写 SQL 查询才能取数据。把查询编辑器的易用性与完整 SQL 的能力结合起来，用户就能在 Grafana 里生成动态的 dashboard 与可视化。
 
 查询编辑器与 PostgreSQL 数据源都是 TimescaleDB 的工程师贡献给开源 Grafana 社区的。在这篇文章里，我们会讲讲为什么决定为 PostgreSQL（以及 TimescaleDB）做一个与 Grafana 的一流集成，并概览查询编辑器现在带来的新能力。
 
@@ -36,13 +36,13 @@ Grafana v5.3 为 [PostgreSQL 数据源](/docs/features/datasources/postgres/?pg=
 
 下图示意一次查询从 UI 选择到数据库执行、再回到面板的完整路径：
 
-{{< figure src="/images/posts/grafana/124-make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor/01-macro-flow.svg" caption="用户在 UI 里点选，宏把时间范围和分桶策略填进 SQL，最终仍是一条完整查询打到 PostgreSQL/TimescaleDB，返回的序列再交给面板渲染。" >}}
+![用户在 UI 里点选，宏把时间范围和分桶策略填进 SQL，最终仍是一条完整查询打到 PostgreSQL/TimescaleDB，返回的序列再交给面板渲染。](/images/posts/grafana/124-make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor/01-macro-flow.svg)
 
 这个来龙去脉最终激励我们投入时间，为现有的 PostgreSQL 数据源加上 TimescaleDB 兼容性，并为 Grafana 构建 PostgreSQL 查询编辑器。我们注意到 Grafana 正迅速成为监控场景事实上的可视化工具首选。作为开源软件的坚定支持者、同时自身也是开源方案，我们把对 Grafana 的贡献视为对建设活跃开源社区的持续承诺。
 
 ## 使用 Grafana 的 PostgreSQL 查询编辑器
 
-[PostgreSQL 查询编辑器](/docs/features/datasources/postgres/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text#query-editor)为把 PostgreSQL 作为数据源接入的 Grafana 用户提供了更好的体验。它提供了一个模板，让用户基于它构造 SQL 查询，并对表名与列名给出上下文感知的建议。最终，查询编辑器让那些并不熟悉数据库 schema 的用户也能更容易地探索列与值。
+[PostgreSQL 查询编辑器](https://grafana.com/docs/features/datasources/postgres/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text#query-editor)为把 PostgreSQL 作为数据源接入的 Grafana 用户提供了更好的体验。它提供了一个模板，让用户基于它构造 SQL 查询，并对表名与列名给出上下文感知的建议。最终，查询编辑器让那些并不熟悉数据库 schema 的用户也能更容易地探索列与值。
 
 ### 构造查询以识别随时间变化的趋势
 
@@ -98,9 +98,9 @@ Grafana 支持定义模板变量来驱动下拉选择。在下面的例子里，
 
 总结一下，我们既分享了向 Grafana 贡献 PostgreSQL/TimescaleDB 集成的动机，也给出了具体例子说明新查询编辑器如何让在 Grafana 里构建 dashboard 更轻松。Grafana 和 TimescaleDB 都可以作为开源软件免费下载，我们非常希望你去试试两者，并告诉我们你的想法。
 
-如果你准备开始，请下载 TimescaleDB（[安装说明](http://bit.ly/2xyjZgX)）和 Grafana（[安装说明](/docs/installation/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)）。
+如果你准备开始，请下载 TimescaleDB（[安装说明](http://bit.ly/2xyjZgX)）和 Grafana（[安装说明](https://grafana.com/docs/installation/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)）。
 
-想了解更多关于新查询编辑器的信息，可以看最近的 [Grafana v5.3 发布说明](/blog/2018/10/10/grafana-v5.3-released/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)，并从[官网](/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)了解更多。想深入了解 TimescaleDB，可以看我们的[官网](http://bit.ly/2OPtNd1)、[文档](http://bit.ly/2xDt0Fv)和 [GitHub](https://github.com/timescale/timescaledb)。如果你对时序数据管理与分析感兴趣，可以注册我们 2018 年 10 月 23 日的[网络研讨会](https://register.gotowebinar.com/register/1767014535607994891)。我们也是明年 2 月 [GrafanaCon LA](https://www.grafanacon.org/) 的赞助方，希望在那里见到你！
+想了解更多关于新查询编辑器的信息，可以看最近的 [Grafana v5.3 发布说明](https://grafana.com/blog/2018/10/10/grafana-v5.3-released/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)，并从[官网](https://grafana.com/?pg=make-time-series-exploration-easier-with-the-postgresql-timescaledb-query-editor&plcmt=in-text)了解更多。想深入了解 TimescaleDB，可以看我们的[官网](http://bit.ly/2OPtNd1)、[文档](http://bit.ly/2xDt0Fv)和 [GitHub](https://github.com/timescale/timescaledb)。如果你对时序数据管理与分析感兴趣，可以注册我们 2018 年 10 月 23 日的[网络研讨会](https://register.gotowebinar.com/register/1767014535607994891)。我们也是明年 2 月 [GrafanaCon LA](https://www.grafanacon.org/) 的赞助方，希望在那里见到你！
 
 ## 总结
 

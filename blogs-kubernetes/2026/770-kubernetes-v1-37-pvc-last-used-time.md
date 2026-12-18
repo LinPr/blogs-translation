@@ -24,7 +24,7 @@ Kubernetes 不会在 Pod 删除时自动删除 PVC——这是为了防数据丢
 
 Kubernetes v1.37 把 `PersistentVolumeClaimUnusedSinceTime` 特性门控晋升为 Beta（默认开启）。有了这个特性，PersistentVolumeClaim（PVC）保护控制器会给每个 PVC 添加一个 `Unused` 条件，告诉你当前是否有运行中的 Pod 引用它——不需要任何自定义工具，也不需要交叉比对。
 
-PVC 条件的 API 定义见 [PersistentVolumeClaim API reference](/docs/reference/kubernetes-api/core/persistent-volume-claim-v1/#PersistentVolumeClaimCondition)。下面介绍 `Unused` 条件如何工作、以及怎么使用它。
+PVC 条件的 API 定义见 [PersistentVolumeClaim API reference](https://kubernetes.io/docs/reference/kubernetes-api/core/persistent-volume-claim-v1/#PersistentVolumeClaimCondition)。下面介绍 `Unused` 条件如何工作、以及怎么使用它。
 
 ## 为什么要追踪 PVC 使用情况？
 
@@ -41,7 +41,7 @@ PVC 条件的 API 定义见 [PersistentVolumeClaim API reference](/docs/referenc
 
 ## 它是怎么工作的？
 
-PVC protection controller 本来就在 watch Pod，以实现 [storage object in use protection](/docs/concepts/storage/persistent-volumes/#storage-object-in-use-protection)，现在它同时负责管理 PVC 上新增的 `Unused` 条件。
+PVC protection controller 本来就在 watch Pod，以实现 [storage object in use protection](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#storage-object-in-use-protection)，现在它同时负责管理 PVC 上新增的 `Unused` 条件。
 
 条件的行为如下：
 
@@ -62,7 +62,7 @@ PVC protection controller 本来就在 watch Pod，以实现 [storage object in 
 
 > 💡 **译注**：这条「白拿」的时间戳，正是把 PVC 闲置检测从「状态」升级成「可执行的清理策略」的关键。只有一个布尔式的「有没有人用」，你没法区分「刚回收的卷」和「忘了三年的卷」，一视同仁地删就会误伤；有了 `lastTransitionTime`，清理动作才能设一个安全的宽限期（比如 30 天），并把决策留给运维而不是控制器。这也是为什么这个 KEP 的命名里带的是 `UnusedSinceTime` 而不是 `Unused`。
 
-{{< figure src="/images/posts/kubernetes/770-kubernetes-v1-37-pvc-last-used-time/01-condition-state.svg" caption="两个状态之间只有一条翻越条件：只要还有 running 或 pending 的 Pod 引用就停在 False，最后一个非终态 Pod 消失才翻成 True，并在此刻刷新 lastTransitionTime——闲置时长从这里算起。" >}}
+![两个状态之间只有一条翻越条件：只要还有 running 或 pending 的 Pod 引用就停在 False，最后一个非终态 Pod 消失才翻成 True，并在此刻刷新 lastTransitionTime——闲置时长从这里算起。](/images/posts/kubernetes/770-kubernetes-v1-37-pvc-last-used-time/01-condition-state.svg)
 
 ## 从 Alpha 到 Beta 有什么变化？
 

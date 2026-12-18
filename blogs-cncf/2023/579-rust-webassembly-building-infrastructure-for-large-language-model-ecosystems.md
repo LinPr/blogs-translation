@@ -48,8 +48,7 @@
 
 对于传统机器学习应用的开发与部署，Python + Docker 模式已经展现了优势。然而在为 LLM 生态构建基础设施时，它面临着挑战。
 
-{{< figure src="/images/posts/cncf/579-rust-webassembly-building-infrastructure-for-large-language-model-ecosystems/01-python-docker-vs-rust-wasm.svg"
-    caption="两条路径的对比：左侧是 Python + Docker 在 LLM 基础设施场景中的六个短板，右侧是 Rust + WebAssembly 对应的机制性解法。注意这里讨论的是运行时基座，不是模型训练。" >}}
+![两条路径的对比：左侧是 Python + Docker 在 LLM 基础设施场景中的六个短板，右侧是 Rust + WebAssembly 对应的机制性解法。注意这里讨论的是运行时基座，不是模型训练。](/images/posts/cncf/579-rust-webassembly-building-infrastructure-for-large-language-model-ecosystems/01-python-docker-vs-rust-wasm.svg)
 
 ## Python + Docker 带来的挑战
 
@@ -142,8 +141,7 @@ Shivraj Jadhav 从多个维度对比了 Docker 容器与 WASM [4]。
 
 图 6 描绘了 `Code Review Bot` 的架构。除 GitHub Service 这类外部资源之外，agent 由若干 wasm 模块组成，运行在 WasmEdge Runtime 上。集成（integration）wasm 模块负责通过 Web API 把 WebAssembly 函数连接到外部资源。举例来说，`code-review-function` wasm 模块把待审查的代码抽取成 prompt，然后由 `openai-integration` wasm 模块把 prompt 发送到 ChatGPT 服务并等待响应；最后，它把评论发送回 `code-review-function` wasm 模块。
 
-{{< figure src="/images/posts/cncf/579-rust-webassembly-building-infrastructure-for-large-language-model-ecosystems/02-code-review-bot.svg"
-    caption="Code Review Bot 的模块拓扑：核心逻辑与外部服务之间隔着一层 integration 模块，沙箱内的模块只能通过 Web API 触达 GitHub 与 ChatGPT。" >}}
+![Code Review Bot 的模块拓扑：核心逻辑与外部服务之间隔着一层 integration 模块，沙箱内的模块只能通过 Web API 触达 GitHub 与 ChatGPT。](/images/posts/cncf/579-rust-webassembly-building-infrastructure-for-large-language-model-ecosystems/02-code-review-bot.svg)
 
 *图 7：Code Review Bot 输出的 PR 审查摘要示例*
 

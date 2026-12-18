@@ -31,7 +31,7 @@
 
 **当前所在地/时区：** 我来自多米尼加共和国，但目前常驻伦敦（GMT/BST）。
 
-**你在 Grafana Labs 做什么？** 我是 Grafana 团队的一名软件工程师，工作内容的一部分就是「把东西弄坏」。目前我在负责 [Enterprise 产品](/enterprise?pg=meet-the-grafana-labs-team-josue-abreu&plcmt=in-text)的团队里担任后端工程师。
+**你在 Grafana Labs 做什么？** 我是 Grafana 团队的一名软件工程师，工作内容的一部分就是「把东西弄坏」。目前我在负责 [Enterprise 产品](https://grafana.com/enterprise?pg=meet-the-grafana-labs-team-josue-abreu&plcmt=in-text)的团队里担任后端工程师。
 
 **你参与哪些开源项目？** 主要是 Grafana。过去我也给一些开源项目做过贡献，但都不值一提。
 

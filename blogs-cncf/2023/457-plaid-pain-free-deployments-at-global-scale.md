@@ -46,8 +46,7 @@ Plaid 提供一套计算基础设施，让用户能够无缝访问银行系统�
 
 对应到我们的链路，结构是这样：
 
-{{< figure src="/images/posts/cncf/457-plaid-pain-free-deployments-at-global-scale/01-ztd-traffic.svg"
-    caption="Plaid 的零接触部署路径：NGINX Ingress 做 TLS 终止，Argo Rollouts 通过 Linkerd 按百分比把流量从 stable 逐步挪到 canary，指标不达标则自动回滚。" >}}
+![Plaid 的零接触部署路径：NGINX Ingress 做 TLS 终止，Argo Rollouts 通过 Linkerd 按百分比把流量从 stable 逐步挪到 canary，指标不达标则自动回滚。](/images/posts/cncf/457-plaid-pain-free-deployments-at-global-scale/01-ztd-traffic.svg)
 
 我们最主要的关切是：对 Kubernetes 集群内的流量走向获得高度控制权。今天我们实现了一套零接触部署（zero-touch deployments，ZTD）方法，每次变更都自动部署，并持续监控是否需要回滚。
 

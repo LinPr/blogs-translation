@@ -23,7 +23,7 @@
 
 把遗留系统与现代监控工具对接时，经常会遇到麻烦，尤其是当它们生成的日志文件里含有个人可识别信息（PII）和 IP 地址的时候。
 
-幸运的是，[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 本来就是为配合现代可观测性工具和数据源而构建的，因此监控遗留环境同样简单。为了说明这一点，我们将演示如何用 Grafana 监控遗留邮件服务 [QMailToaster](http://wiki.qmailtoaster.com/index.php/Main_Page)，既保护用户隐私，又给日志补上地理位置数据。我们还会更进一步，接入 [Grafana Cloud Synthetic Monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，为 SRE 提供有价值的 SLO / SLI 指标。
+幸运的是，[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 本来就是为配合现代可观测性工具和数据源而构建的，因此监控遗留环境同样简单。为了说明这一点，我们将演示如何用 Grafana 监控遗留邮件服务 [QMailToaster](http://wiki.qmailtoaster.com/index.php/Main_Page)，既保护用户隐私，又给日志补上地理位置数据。我们还会更进一步，接入 [Grafana Cloud Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，为 SRE 提供有价值的 SLO / SLI 指标。
 
 虽然本文的步骤聚焦于这一个特定的遗留服务，但这些摄取与解析数据的技术可以套用到任何会生成含 [PII](https://www.dol.gov/general/ppii) 与 IP 地址日志文件的系统上。最终，这能帮你省下时间、保护用户隐私，并从遗留系统中获得有价值的洞察。
 
@@ -41,7 +41,7 @@
 
 ## 如何把 QMailToaster 接入 Grafana Cloud
 
-下面几节会走一遍如何用 [Grafana Agent](/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=body-txt) 把遗留系统的日志摄取进 Grafana Cloud。我们还会创建一个 dashboard，通过解析日志、并补充大洲 / 国家 / 城市等地理位置标签，来展示这些服务的整体健康与状态。
+下面几节会走一遍如何用 [Grafana Agent](https://grafana.com/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=body-txt) 把遗留系统的日志摄取进 Grafana Cloud。我们还会创建一个 dashboard，通过解析日志、并补充大洲 / 国家 / 城市等地理位置标签，来展示这些服务的整体健康与状态。
 
 开始之前，先快速看一下各个服务及其生成的日志：
 
@@ -54,7 +54,7 @@
 
 ## 摄取 QMailToaster 日志
 
-为了摄取 QMailToaster 的日志，我们使用 [Promtail](/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)——一个与 Grafana Cloud Logs 配合工作的日志采集与处理器，它也被打包在 Grafana Agent 中。Promtail 能从多种来源抓取日志、施加过滤，并把过滤后的日志发给 Grafana Loki——后者是 Grafana 的开源日志聚合系统，也是 Grafana Cloud Logs 的底座。Grafana Cloud Logs 采用流式处理架构，把日志数据存成一系列流（stream），从而能够实时快速查询与过滤。
+为了摄取 QMailToaster 的日志，我们使用 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)——一个与 Grafana Cloud Logs 配合工作的日志采集与处理器，它也被打包在 Grafana Agent 中。Promtail 能从多种来源抓取日志、施加过滤，并把过滤后的日志发给 Grafana Loki——后者是 Grafana 的开源日志聚合系统，也是 Grafana Cloud Logs 的底座。Grafana Cloud Logs 采用流式处理架构，把日志数据存成一系列流（stream），从而能够实时快速查询与过滤。
 
 日志以纯文本格式存储，每条日志一行。日志条目遵循特定格式，且不同组件之间会有差异。例如，一条来自 SMTP daemon 日志文件的样本可能长这样：
 
@@ -66,7 +66,7 @@
 
 日志文件可能包含 IP 地址、邮箱地址、主机名等 PII，这些信息或许不适合分享给他人，也可能违反 GDPR 等监管框架。为避免暴露这些信息，我们可以在把日志发送到集中式监控系统之前先做混淆或脱敏。
 
-Promtail 有一个叫作 [pipeline stages](/docs/loki/latest/clients/promtail/pipelines/?pg=blog&plcmt=body-txt) 的特性，可用于对日志行中的敏感信息做混淆。我们可以用它把 IP 地址和邮箱地址这类敏感信息替换成固定字符串或哈希值。
+Promtail 有一个叫作 [pipeline stages](https://grafana.com/docs/loki/latest/clients/promtail/pipelines/?pg=blog&plcmt=body-txt) 的特性，可用于对日志行中的敏感信息做混淆。我们可以用它把 IP 地址和邮箱地址这类敏感信息替换成固定字符串或哈希值。
 
 下面是一个用 Promtail 混淆 IPv4 地址和邮箱地址的示例。
 
@@ -112,11 +112,11 @@ scrape_configs:
 
 下图展示这条 pipeline 里各个 stage 的处理顺序与新增标签：
 
-{{< figure src="/images/posts/grafana/1138-protect-pii-and-add-geolocation-data-monitoring-legacy-systems-with-grafana/01-pii-pipeline.svg" caption="Promtail pipeline：regex 先把 IP 抽成标签，replace 把 IP 与邮箱替换为加盐哈希完成脱敏，geoip 再基于 IP 标签补上地理标签，最终写入 Loki 供 LogQL 查询。" >}}
+![Promtail pipeline：regex 先把 IP 抽成标签，replace 把 IP 与邮箱替换为加盐哈希完成脱敏，geoip 再基于 IP 标签补上地理标签，最终写入 Loki 供 LogQL 查询。](/images/posts/grafana/1138-protect-pii-and-add-geolocation-data-monitoring-legacy-systems-with-grafana/01-pii-pipeline.svg)
 
 ## 构建地图面板
 
-借助 `geoip` pipeline stage 添加的标签，我们可以写一条 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询，统计一段时间内的尝试次数并按国家汇总。再结合 [geomap 插件](/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt)，就能用这些值叠加热力图，可视化出恶意尝试主要来自哪个国家。
+借助 `geoip` pipeline stage 添加的标签，我们可以写一条 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询，统计一段时间内的尝试次数并按国家汇总。再结合 [geomap 插件](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt)，就能用这些值叠加热力图，可视化出恶意尝试主要来自哪个国家。
 
 ```logql
 sum by(geoip_country_name) (count_over_time({filename="/var/log/maillog"} |~ `user not found|password fail` | __error__=`` [$__interval]))
@@ -136,7 +136,7 @@ sum by(geoip_country_name) (count_over_time({filename="/var/log/maillog"} |~ `us
 
 总体而言，Grafana Cloud Synthetic Monitoring 提供的 SLO / SLI 指标，对提升邮件服务的可靠性与安全性极有价值。有了对服务健康和性能的全面视图，我们就能快速有效地采取行动，维持高标准并让用户满意。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

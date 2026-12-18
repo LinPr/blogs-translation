@@ -89,7 +89,7 @@
 
 下图是这条四段流水线：
 
-{{< figure src="/images/posts/cncf/177-how-does-threat-intelligence-work/01-flow.svg" caption="威胁情报的四步闭环：采集进来的原始数据经过处理变成可读数据，分析按受众产出不同结论，最后通过 API、文件或报表分发到 WAF、SIEM 与人。" >}}
+![威胁情报的四步闭环：采集进来的原始数据经过处理变成可读数据，分析按受众产出不同结论，最后通过 API、文件或报表分发到 WAF、SIEM 与人。](/images/posts/cncf/177-how-does-threat-intelligence-work/01-flow.svg)
 
 ## 威胁情报的三种类型
 

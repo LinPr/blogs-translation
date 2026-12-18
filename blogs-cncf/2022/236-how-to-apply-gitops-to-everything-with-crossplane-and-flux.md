@@ -45,8 +45,7 @@ Crossplane 就在这里登场。Crossplane 是 CNCF 下的孵化（Incubating）
 
 下图是整个链路的组件分工：
 
-{{< figure src="/images/posts/cncf/236-how-to-apply-gitops-to-everything-with-crossplane-and-flux/01-gitops-chain.svg"
-    caption="Flux 只负责「把 git 里的东西搬进集群」，Crossplane 的 provider 负责「把 YAML 变成真实云资源」，两者之间唯一的交接物是一份写进 Secret 的 kubeconfig。" >}}
+![Flux 只负责「把 git 里的东西搬进集群」，Crossplane 的 provider 负责「把 YAML 变成真实云资源」，两者之间唯一的交接物是一份写进 Secret 的 kubeconfig。](/images/posts/cncf/236-how-to-apply-gitops-to-everything-with-crossplane-and-flux/01-gitops-chain.svg)
 
 Flux 只做两件事：把 git 里的 manifest 同步进管理集群，以及按 `secretRef` 把应用投递到目标集群；真正的资源创建完全由 Crossplane 的 provider 完成，两者通过 Kubernetes API 与 Secret 解耦。
 

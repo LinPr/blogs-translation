@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana Loki 是一个构建在云端对象存储服务之上的开源日志数据库。这些服务是让 Loki 能够扩展到极大规​​模的关键组件。然而，和所有 SaaS 产品一样，对象存储服务也有其极限——而在 [Grafana Cloud Logs](/products/cloud/logs/?pg=blog&plcmt=body-txt)（我们基于 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的 SaaS 服务）中，我们开始撞上这些极限。（全文分 10 个小节展开。）
+Grafana Loki 是一个构建在云端对象存储服务之上的开源日志数据库。这些服务是让 Loki 能够扩展到极大规​​模的关键组件。然而，和所有 SaaS 产品一样，对象存储服务也有其极限——而在 [Grafana Cloud Logs](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)（我们基于 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的 SaaS 服务）中，我们开始撞上这些极限。（全文分 10 个小节展开。）
 
 ---
 
@@ -25,11 +25,11 @@ Grafana Loki 是一个构建在云端对象存储服务之上的开源日志数�
 
 ## Grafana Loki 简要入门
 
-Grafana Loki 是一个为存储与搜索海量日志而设计的时间序列数据库。日志行被摄入 Loki 时，带有时间戳、日志内容，以及重要的[标签](/docs/loki/latest/fundamentals/labels/?pg=blog&plcmt=body-txt)。
+Grafana Loki 是一个为存储与搜索海量日志而设计的时间序列数据库。日志行被摄入 Loki 时，带有时间戳、日志内容，以及重要的[标签](https://grafana.com/docs/loki/latest/fundamentals/labels/?pg=blog&plcmt=body-txt)。
 
-标签可以标识一条日志属于哪个应用、来自哪个位置，或任何其他用于标识特定日志集合的元数据。标签的唯一组合称为一个"流（stream）"，每条日志流都被压缩成"chunk"。chunk 是 Loki 内部工作的基本单位。当你跑一条查询时，Loki 从[存储](/docs/loki/latest/storage/?pg=blog&plcmt=body-txt)（通常是 Amazon S3 这类对象存储服务）抓取这些 chunk、解压，并按你的查询处理其中的日志行。
+标签可以标识一条日志属于哪个应用、来自哪个位置，或任何其他用于标识特定日志集合的元数据。标签的唯一组合称为一个"流（stream）"，每条日志流都被压缩成"chunk"。chunk 是 Loki 内部工作的基本单位。当你跑一条查询时，Loki 从[存储](https://grafana.com/docs/loki/latest/storage/?pg=blog&plcmt=body-txt)（通常是 Amazon S3 这类对象存储服务）抓取这些 chunk、解压，并按你的查询处理其中的日志行。
 
-虽然本文谈的是 Grafana Cloud Logs，但这些经验适用于任何自托管的 Loki 部署或 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=body-txt)。
+虽然本文谈的是 Grafana Cloud Logs，但这些经验适用于任何自托管的 Loki 部署或 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=body-txt)。
 
 ## 日志数据的访问模式
 
@@ -39,7 +39,7 @@ Grafana Loki 是一个为存储与搜索海量日志而设计的时间序列数�
 
 1. 日志通常用于理解当下或最近发生了什么。
 2. Grafana 仪表盘会自动刷新，而每次刷新只取最新数据。
-3. [告警与记录规则](/docs/loki/latest/rules/?pg=blog&plcmt=body-txt)一般在近期数据上求值。
+3. [告警与记录规则](https://grafana.com/docs/loki/latest/rules/?pg=blog&plcmt=body-txt)一般在近期数据上求值。
 
 由此看来，只缓存最近几小时的数据似乎就足够了。但在接下来的章节中，我们将看到我们的直觉、乃至我们的成功标准，是如何被证明是错的。
 
@@ -59,7 +59,7 @@ Grafana Loki 是一个为存储与搜索海量日志而设计的时间序列数�
 关于 Loki 如何缓存 chunk，有两点很重要：
 
 1. **Loki 会缓存它为查询执行而抓取的每一个 chunk。** 查询引擎会先检查 chunk 是否在缓存中，若不在则从对象存储抓取。chunk 在内存中被缓冲，并异步写回缓存。
-2. **Loki 会缓存 ingester 产出的每一个 chunk。** 这样做有两个原因：其一，如前所述，日志访问高度偏向近期数据，而 ingester 产出的正是最近的数据；其二，这些 chunk 需要被写入对象存储，但由于 Loki 通过 [distributor 实现副本复制](/docs/loki/latest/fundamentals/architecture/components/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#distributor/?pg=blog&plcmt=body-txt)，同一个 chunk 有可能被 ingester 写入多次。chunk 一旦写入对象存储，就会被存进缓存；每次写对象存储之前都会检查缓存，如果缓存里已有，ingester 就不会再写一次。
+2. **Loki 会缓存 ingester 产出的每一个 chunk。** 这样做有两个原因：其一，如前所述，日志访问高度偏向近期数据，而 ingester 产出的正是最近的数据；其二，这些 chunk 需要被写入对象存储，但由于 Loki 通过 [distributor 实现副本复制](https://grafana.com/docs/loki/latest/fundamentals/architecture/components/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#distributor/?pg=blog&plcmt=body-txt)，同一个 chunk 有可能被 ingester 写入多次。chunk 一旦写入对象存储，就会被存进缓存；每次写对象存储之前都会检查缓存，如果缓存里已有，ingester 就不会再写一次。
 
 ### 我们过去如何设定缓存规模
 
@@ -318,7 +318,7 @@ extstore 的概念非常简单：**装不进 LRU（位于内存）的项，就�
 
 把磁盘引入缓存架构后，我们现在多了几种新的故障模式：
 
-- **磁盘可能写满：** 如果 SSD 写满，memcached 就无法写入任何新对象。缓解办法是为 [`ext_path`](/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#solution-memcached)[值](/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#solution-memcached)配置合适的容量（注意文件系统的预留空间！）；extstore 永远不会超过这个容量。
+- **磁盘可能写满：** 如果 SSD 写满，memcached 就无法写入任何新对象。缓解办法是为 [`ext_path`](https://grafana.com/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#solution-memcached)[值](https://grafana.com/blog/2023/08/23/how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text#solution-memcached)配置合适的容量（注意文件系统的预留空间！）；extstore 永远不会超过这个容量。
 - **磁盘会老化：** 随着 SSD 长期接受写入，其健康度下降、延迟开始上升。我们的缓解方式是监控每块盘的读/写延迟，若突破某个阈值（30 分钟内中位延迟 50ms），该盘就被认为太不健康、不可用。这种情况下我们会腾空该节点，并重新开通（希望是全新的或已修复的）SSD。
 - **磁盘不由我们管理：** 底层磁盘可能遇到硬件故障，而挂载该盘的整个实例可能在磁盘被替换或修复期间下线。在这些情形下，我们不会知道实例为何下线，而且会失去那部分缓存。
 
@@ -346,7 +346,7 @@ extstore 的概念非常简单：**装不进 LRU（位于内存）的项，就�
 
 ## 致谢
 
-memcached 的维护者 [@dormando](https://github.com/dormando) 在整个项目中给了我们难以置信的帮助，非常慷慨地投入了时间。谢谢你！另外特别感谢我的同事 [Ed Welch](/author/ed/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text)，他帮助设计并实现了这些改动。
+memcached 的维护者 [@dormando](https://github.com/dormando) 在整个项目中给了我们难以置信的帮助，非常慷慨地投入了时间。谢谢你！另外特别感谢我的同事 [Ed Welch](https://grafana.com/author/ed/?pg=how-we-scaled-grafana-cloud-logs-memcached-cluster-to-50tb-and-improved-reliability&plcmt=in-text)，他帮助设计并实现了这些改动。
 
 ---
 

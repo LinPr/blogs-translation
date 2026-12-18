@@ -29,7 +29,7 @@ Superset 平缓的学习曲线促使我去思考：对于技术水平不高的�
 
 手上一组相当宽松的 AWS 账号权限让我能访问 Amazon Bedrock，于是我着手为原始 GA 数据搭一个自然语言界面。目标很简单：让用户用自然语言提一个问题，系统生成合适的 SQL，最终用底层数据回答这个问题。如果成功，这可以成为某种简单界面的基础——用户提个问题，就渲染出一张合理的图表。
 
-![](/uploads/proposed_app_bc63d14983.png)
+![](https://clickhouse.com/uploads/proposed_app_bc63d14983.png)
 
 ## 带「概念」的 Google Analytics
 
@@ -82,7 +82,7 @@ ORDER BY (event_timestamp, event_name, ga_session_id)
 
 RAG 这个词目前看来也极为流行，有些公司甚至押注它的需求会普遍到足以支撑起一整类数据库。**检索增强生成（RAG）是一种旨在把预训练语言模型的能力与信息检索系统的优点结合起来的技术**。目标通常很简单：通过给模型提供额外信息，提升生成文本的质量与相关性。这属于 prompt engineering（提示工程）的范畴——我们修改问题或 prompt，把更有用的信息塞进去，帮助 LLM 组织出更准确的答案。
 
-![](/uploads/Click_House_RAG_Flow_31846db18a.png)
+![](https://clickhouse.com/uploads/Click_House_RAG_Flow_31846db18a.png)
 
 通过给 LLM 提供额外信息，RAG 试图解决用户依赖模型生成文本时常遇到的几个问题，其中大部分源于 LLM 的内部知识基于某个时间点的固定训练语料。在无法访问领域专属或最新信息的情况下，当问题超出这份基础知识时，模型就力不从心，结果要么答不出来，要么产生「幻觉」——回答没有事实依据，甚至在事实上是错的。
 
@@ -216,9 +216,9 @@ INSERT INTO pages SELECT url, title, content, embed(content) as embedding FROM s
 
 最终的流程如下图所示。RAG 流程的各个组件基本是独立搭建、逐块测试，以确保每一部分都能给出准确结果。
 
-![](/uploads/Click_House_App_RAG_Flow_3b178d282e.png)
+![](https://clickhouse.com/uploads/Click_House_App_RAG_Flow_3b178d282e.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0809-retrieval-augmented-generation-rag-with-clickhouse-bedrock/01-flow.svg" caption="RAG 问数流程：问题先被拆成「概念」与「指标」两条检索路径，各自补齐上下文后再拼成 prompt，交给 Claude 生成 SQL。" >}}
+![RAG 问数流程：问题先被拆成「概念」与「指标」两条检索路径，各自补齐上下文后再拼成 prompt，交给 Claude 生成 SQL。](/images/posts/clickhouse/blog-0809-retrieval-augmented-generation-rag-with-clickhouse-bedrock/01-flow.svg)
 
 总结一下，我们的流程包含两个主要阶段来辅助 prompt 生成：概念处理（Handling Concepts）与指标抽取（Metric Extraction）。
 
@@ -308,7 +308,7 @@ becomes…
 What are the number of new users for blogs about dictionaries over time? For the topic of dictionaries, filter by dictionary configuration,dictionaries,dictionary functions,cache,dictionary engine,dictionary,dictionary updates
 ```
 
-![](/uploads/RAG_extracting_concepts_82f7e5c9a7.png)
+![](https://clickhouse.com/uploads/RAG_extracting_concepts_82f7e5c9a7.png)
 
 这里的核心想法是：把这些短语呈现给用户，作为最能代表目标概念的词（可能连同匹配到的页面一起），用户再据此增删短语与词。虽然这未必是表示概念的唯一方式，但它的优点是把「概念」这种松散的想法变成了具体的东西。这个做法也比另一个显而易见的替代方案更简单——后者是直接在主查询里加一个过滤条件，用与概念 embedding 的距离函数来筛页面。那种做法要求我们么定义一个最低分数（而这个阈值需要被确定下来），要么只用 top K。这两者对最终用户来说都不现实、也不好解释。
 

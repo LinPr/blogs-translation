@@ -39,19 +39,19 @@
 
 **Kubernetes 网络**
 
-Kubernetes 提供一组核心平台服务，并通过 [API](/docs/api/) 暴露。平台可以通过 extensions API、插件和 label 从多个方向扩展。这使得围绕 Kubernetes 发展出了大量集成与工具。Kubernetes 认识到，每个部署里的网络都会是独特的。它没有让核心系统去应付所有这些用例，而是选择把网络做成可插拔的。
+Kubernetes 提供一组核心平台服务，并通过 [API](https://kubernetes.io/docs/api/) 暴露。平台可以通过 extensions API、插件和 label 从多个方向扩展。这使得围绕 Kubernetes 发展出了大量集成与工具。Kubernetes 认识到，每个部署里的网络都会是独特的。它没有让核心系统去应付所有这些用例，而是选择把网络做成可插拔的。
 
 我们 Nuage Networks 提供一个可扩展的、基于策略的 SDN 平台。该平台由 Network Policy Engine 管理，后者把配置这套系统所涉及的复杂性抽象掉。另有一个独立的 SDN Controller，它带有非常丰富的路由特性集，并且被设计为可水平扩展。Nuage 的数据面使用开源 [Open vSwitch（OVS）](http://www.openvswitch.org/)，并在 OVS 用户态做了一些增强。和 Kubernetes 一样，Nuage 把开放当作平台的核心原则：Nuage 提供开放的 API，让用户可以编排网络，并集成防火墙、负载均衡器、IPAM 工具等网络服务。Nuage 支持 OpenStack、VMware 等多种云平台，以及 Kubernetes 等容器平台。
 
 下图是这条链路的分层——策略在控制面被编译成规则，最终由每台主机上的 OVS 执行：
 
-{{< figure src="/images/posts/kubernetes/139-scaling-kubernetes-deployments-with-policy-base-networking/01-overlay-policy.svg" caption="策略从 NetworkPolicy 对象出发，经 Network Policy Engine 与 SDN Controller 编译成每节点的流表，由 OVS 在数据面执行；控制面可水平扩展，数据面完全分布式。" >}}
+![策略从 NetworkPolicy 对象出发，经 Network Policy Engine 与 SDN Controller 编译成每节点的流表，由 OVS 在数据面执行；控制面可水平扩展，数据面完全分布式。](/images/posts/kubernetes/139-scaling-kubernetes-deployments-with-policy-base-networking/01-overlay-policy.svg)
 
-Nuage 平台实现了 Kubernetes 的 [network plugin](/docs/admin/network-plugins/)，它创建 VXLAN overlay，在 Kubernetes Pod 与非 Kubernetes 环境（VM 和裸金属服务器）之间提供无缝的、基于策略的网络。每个 Pod 都从所属 [Namespace](/docs/user-guide/namespaces/) 的网络中获得一个 IP 地址，并且这个地址不与 Kubernetes 节点绑定。
+Nuage 平台实现了 Kubernetes 的 [network plugin](https://kubernetes.io/docs/admin/network-plugins/)，它创建 VXLAN overlay，在 Kubernetes Pod 与非 Kubernetes 环境（VM 和裸金属服务器）之间提供无缝的、基于策略的网络。每个 Pod 都从所属 [Namespace](https://kubernetes.io/docs/user-guide/namespaces/) 的网络中获得一个 IP 地址，并且这个地址不与 Kubernetes 节点绑定。
 
 > 💡 **译注**：Pod IP「不与节点绑定」是这里的关键设计取舍。Kubernetes 原生只要求 Pod 能互相访问，并不规定地址从哪来；把地址段按 Namespace 划分，意味着策略可以按「这个 Namespace 的流量」来写，而不是按「这台机器上的流量」来写。Pod 被重建、被调度到别的节点之后，地址语义和策略归属都不变，运维不必跟着 IP 改规则。
 
-由于云应用是用微服务构建的，控制这些微服务之间的流量就成为一项基本需求。需要指出的是，这些网络策略同样需要控制进出外部网络与服务的流量。Nuage 的策略抽象模型让为应用声明细粒度的 ingress/egress 策略变得容易。Kubernetes 有一个 Beta 阶段的 [Network Policy API](/docs/user-guide/networkpolicies/)，用 Kubernetes Extensions API 实现。Nuage 实现了这个 Network Policy API，以覆盖多种策略用例：
+由于云应用是用微服务构建的，控制这些微服务之间的流量就成为一项基本需求。需要指出的是，这些网络策略同样需要控制进出外部网络与服务的流量。Nuage 的策略抽象模型让为应用声明细粒度的 ingress/egress 策略变得容易。Kubernetes 有一个 Beta 阶段的 [Network Policy API](https://kubernetes.io/docs/user-guide/networkpolicies/)，用 Kubernetes Extensions API 实现。Nuage 实现了这个 Network Policy API，以覆盖多种策略用例：
 
 - Kubernetes Namespace 隔离
 - Namespace 之间的策略
@@ -66,7 +66,7 @@ Nuage 平台实现了 Kubernetes 的 [network plugin](/docs/admin/network-plugin
 
 下面这张对比说明了两种建模方式的差别：
 
-{{< figure src="/images/posts/kubernetes/139-scaling-kubernetes-deployments-with-policy-base-networking/02-policy-groups.svg" caption="逐 Pod 写 ACL 时规则数随 Pod 对的组合爆炸；按 Policy Group 声明时规则数随组数增长，扩缩容只是组内成员变动。" >}}
+![逐 Pod 写 ACL 时规则数随 Pod 对的组合爆炸；按 Policy Group 声明时规则数随组数增长，扩缩容只是组内成员变动。](/images/posts/kubernetes/139-scaling-kubernetes-deployments-with-policy-base-networking/02-policy-groups.svg)
 
 能够监控 Kubernetes Pod 之间流动的流量，对开发和运维团队都非常有用。Nuage 平台的实时分析引擎为 Kubernetes 应用提供可见性和安全监控。用户可以看到 Pod 组之间流量流向的可视化表示，从而容易地看到网络策略如何生效。用户还能获得丰富的流量与策略统计。此外，用户可以基于策略事件阈值设置告警。
 

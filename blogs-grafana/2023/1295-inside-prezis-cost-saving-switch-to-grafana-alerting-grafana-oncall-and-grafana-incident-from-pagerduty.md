@@ -23,7 +23,7 @@
 
 公司总是在演进，为了运转更顺畅、更好服务客户，并以成本有效的方式运营。在 [Prezi](https://prezi.com/)，我们最近完成的一次转变，同时服务于这三个目标：更换我们处理事故与故障所用的工具。
 
-我们原本没打算做什么改动，但当我们把日志管理（由 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 驱动）迁到 Grafana Cloud 之后，我们意识到 Grafana Cloud 的[事故响应与管理（IRM）套件](/irm/?pg=inside-prezis-cost-saving-switch-to-grafana-alerting-grafana-oncall-and-grafana-incident-from-pagerduty&plcmt=in-text) —— 包含 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt)、[Grafana OnCall](/products/oncall/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](/products/incident/?pg=blog&plcmt=body-txt) —— 自动就成了我们可以使用的功能。当时我们用 PagerDuty 作为升级工具，既然我们正在技术栈各处寻找可能的成本优化空间，SRE 团队便决定看看能否用 Grafana IRM 替换它。
+我们原本没打算做什么改动，但当我们把日志管理（由 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 驱动）迁到 Grafana Cloud 之后，我们意识到 Grafana Cloud 的[事故响应与管理（IRM）套件](https://grafana.com/irm/?pg=inside-prezis-cost-saving-switch-to-grafana-alerting-grafana-oncall-and-grafana-incident-from-pagerduty&plcmt=in-text) —— 包含 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)、[Grafana OnCall](https://grafana.com/products/oncall/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](https://grafana.com/products/incident/?pg=blog&plcmt=body-txt) —— 自动就成了我们可以使用的功能。当时我们用 PagerDuty 作为升级工具，既然我们正在技术栈各处寻找可能的成本优化空间，SRE 团队便决定看看能否用 Grafana IRM 替换它。
 
 本文中，我会带你走过我们对比两个平台特性的过程、迁移到 Grafana Cloud IRM 的做法，以及到目前为止的使用体验。
 
@@ -33,13 +33,13 @@
 
 在我们开始考虑迁离 PagerDuty 时，它已经作为我们的事故与升级管理工具使用了九年。有 133 个服务向它上报，27 个团队里的 94 名独立用户在使用它。
 
-Prezi 的工程师按团队分组，每个团队都有自己的升级策略（escalation policy）。参与其中的工程师只要是某个升级策略的成员，就会获得一个 PagerDuty 账号。事故发生时，PagerDuty 会使用所谓 service 对象，它链接到负责该服务的团队的升级策略。对该服务的通知可以通过 [Prometheus Alertmanager](/grafana/plugins/camptocamp-prometheus-alertmanager-datasource/?pg=blog&plcmt=body-txt) 等方式触发。
+Prezi 的工程师按团队分组，每个团队都有自己的升级策略（escalation policy）。参与其中的工程师只要是某个升级策略的成员，就会获得一个 PagerDuty 账号。事故发生时，PagerDuty 会使用所谓 service 对象，它链接到负责该服务的团队的升级策略。对该服务的通知可以通过 [Prometheus Alertmanager](https://grafana.com/grafana/plugins/camptocamp-prometheus-alertmanager-datasource/?pg=blog&plcmt=body-txt) 等方式触发。
 
 Prezi 还有 Slack 工作流在事故发生时通知相关人。所有这些配置都是用 [PagerDuty Terraform provider](https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs) 构建的。
 
 ## 初见 Grafana Cloud IRM
 
-[Grafana Incident Response & Management 页面](/products/cloud/irm/?pg=blog&plcmt=body-txt)的标题写着「在 Grafana Cloud 内完成事故的检测、响应与复盘」，这吸引了我们的注意。我们还看到借助 Grafana UI 中的集成，工作流是无缝的，处理问题时不需要在多个上下文之间来回切换。工作流与自动升级由 [Grafana OnCall](https://github.com/grafana/oncall) 驱动，而它是开源工具，也可以自托管运行。
+[Grafana Incident Response & Management 页面](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)的标题写着「在 Grafana Cloud 内完成事故的检测、响应与复盘」，这吸引了我们的注意。我们还看到借助 Grafana UI 中的集成，工作流是无缝的，处理问题时不需要在多个上下文之间来回切换。工作流与自动升级由 [Grafana OnCall](https://github.com/grafana/oncall) 驱动，而它是开源工具，也可以自托管运行。
 
 ## 对比功能
 

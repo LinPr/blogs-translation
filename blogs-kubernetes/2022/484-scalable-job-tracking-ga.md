@@ -21,27 +21,27 @@
 
 ---
 
-Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) controller 的稳定实现，它能够可靠地跟踪大量高并行度的 Job。[SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps) 与 [WG Batch](https://github.com/kubernetes/community/tree/master/wg-batch) 从 Kubernetes 1.22 起就在推进这项基础性改进。经过多轮迭代与规模验证，它现在是 Job controller 的默认实现。
+Kubernetes 1.26 版本包含 [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) controller 的稳定实现，它能够可靠地跟踪大量高并行度的 Job。[SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps) 与 [WG Batch](https://github.com/kubernetes/community/tree/master/wg-batch) 从 Kubernetes 1.22 起就在推进这项基础性改进。经过多轮迭代与规模验证，它现在是 Job controller 的默认实现。
 
-配合 Indexed [completion mode](/docs/concepts/workloads/controllers/job/#completion-mode)，Job controller 能够处理大规模并行批处理 Job，支持最多 10 万个并发 Pod。
+配合 Indexed [completion mode](https://kubernetes.io/docs/concepts/workloads/controllers/job/#completion-mode)，Job controller 能够处理大规模并行批处理 Job，支持最多 10 万个并发 Pod。
 
-新实现还让 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 的开发成为可能，后者在 1.26 版本中处于 Beta。
+新实现还让 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 的开发成为可能，后者在 1.26 版本中处于 Beta。
 
 ## 我该如何使用这个特性？
 
-要使用带 finalizer 的 Job 跟踪，请升级到 Kubernetes 1.25 或更新版本，然后创建新的 Job。如果你有能力启用 `JobTrackingWithFinalizers` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)，也可以在 v1.23 和 v1.24 上使用该特性。
+要使用带 finalizer 的 Job 跟踪，请升级到 Kubernetes 1.25 或更新版本，然后创建新的 Job。如果你有能力启用 `JobTrackingWithFinalizers` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)，也可以在 v1.23 和 v1.24 上使用该特性。
 
 如果你的集群运行 Kubernetes 1.26，带 finalizer 的 Job 跟踪就是稳定特性。在 v1.25 上它位于该特性门控之后，集群管理员可能已显式禁用它——例如你所在的环境有不使用 Beta 特性的政策。
 
 升级之前创建的 Job 仍会用旧行为跟踪。这是为了避免追溯性地给正在运行的 Pod 添加 finalizer，那可能引入竞态条件。
 
-为了在大规模 Job 上取得最佳性能，Kubernetes 项目推荐使用 [Indexed completion mode](/docs/concepts/workloads/controllers/job/#completion-mode)。在该模式下，控制面能用更少的 API 调用跟踪 Job 进度。
+为了在大规模 Job 上取得最佳性能，Kubernetes 项目推荐使用 [Indexed completion mode](https://kubernetes.io/docs/concepts/workloads/controllers/job/#completion-mode)。在该模式下，控制面能用更少的 API 调用跟踪 Job 进度。
 
 如果你是批处理、[HPC](https://en.wikipedia.org/wiki/High-performance_computing)、[AI](https://en.wikipedia.org/wiki/Artificial_intelligence)、[ML](https://en.wikipedia.org/wiki/Machine_learning) 或相关负载的 operator 开发者，我们鼓励你使用 Job API，把精确的进度跟踪委托给 Kubernetes。如果 Job API 缺少某些东西，迫使你去直接管理裸 Pod，[Working Group Batch](https://github.com/kubernetes/community/tree/master/wg-batch) 欢迎你的反馈与贡献。
 
 ### 弃用说明
 
-在该特性的开发过程中，控制面会给「在特性启用期间创建」的 Job 添加注解 [`batch.kubernetes.io/job-tracking`](/docs/reference/labels-annotations-taints/#batch-kubernetes-io-job-tracking)。这让旧 Job 能安全过渡，但它从来不是为了长期保留而设计的。
+在该特性的开发过程中，控制面会给「在特性启用期间创建」的 Job 添加注解 [`batch.kubernetes.io/job-tracking`](https://kubernetes.io/docs/reference/labels-annotations-taints/#batch-kubernetes-io-job-tracking)。这让旧 Job 能安全过渡，但它从来不是为了长期保留而设计的。
 
 在 1.26 版本中，我们弃用了注解 `batch.kubernetes.io/job-tracking`，控制面将在 Kubernetes 1.27 停止添加它。与此同时，我们会移除旧的 Job 跟踪实现。结果就是，Job controller 将通过 finalizer 跟踪所有 Job，并忽略没有上述 finalizer 的 Pod。
 
@@ -51,7 +51,7 @@ Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) co
 
 一般来说，Kubernetes 的工作负载控制器（如 ReplicaSet 或 StatefulSet）依赖 API 中 Pod 或其他对象的存在来判断工作负载状态、以及是否需要补充副本。例如，如果某个属于 ReplicaSet 的 Pod 终止或不再存在，ReplicaSet controller 需要创建一个替代 Pod，以满足期望的副本数（`.spec.replicas`）。
 
-自诞生以来，Job controller 同样依赖 API 中 Pod 的存在来跟踪 Job 状态。Job 有[完成](/docs/concepts/workloads/controllers/job/#completion-mode)与[失败处理](/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures)策略，需要已结束 Pod 的最终状态来确定「是创建替代 Pod，还是把 Job 标记为完成或失败」。因此，Job controller 依赖 Pod（包括已终止的 Pod）留在 API 中，才能持续跟踪状态。
+自诞生以来，Job controller 同样依赖 API 中 Pod 的存在来跟踪 Job 状态。Job 有[完成](https://kubernetes.io/docs/concepts/workloads/controllers/job/#completion-mode)与[失败处理](https://kubernetes.io/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures)策略，需要已结束 Pod 的最终状态来确定「是创建替代 Pod，还是把 Job 标记为完成或失败」。因此，Job controller 依赖 Pod（包括已终止的 Pod）留在 API 中，才能持续跟踪状态。
 
 这种依赖让 Job 状态跟踪变得不可靠，因为 Pod 可能因多种原因从 API 中删除：
 
@@ -63,7 +63,7 @@ Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) co
 
 ### 新实现
 
-当控制器需要在对象被移除之前对它执行动作时，应该给它管理的对象添加 [finalizer](/docs/concepts/overview/working-with-objects/finalizers/)。finalizer 会阻止对象在 finalizer 被移除之前从 API 中删除。控制器完成清理、并把被删除对象计入账目之后，就可以摘掉对象上的 finalizer，控制面随后把该对象从 API 中删除。
+当控制器需要在对象被移除之前对它执行动作时，应该给它管理的对象添加 [finalizer](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/)。finalizer 会阻止对象在 finalizer 被移除之前从 API 中删除。控制器完成清理、并把被删除对象计入账目之后，就可以摘掉对象上的 finalizer，控制面随后把该对象从 API 中删除。
 
 新的 Job controller 正是这么做的：创建 Pod 时添加 finalizer，Pod 终止且已被计入 Job 状态后再移除 finalizer。不过事情并没有这么简单。
 
@@ -71,7 +71,7 @@ Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) co
 
 为解决这个问题，我们实现了分三段的方法，每一段对应一次 API 调用。
 
-1. 对每个已终止 Pod，把该 Pod 的唯一 ID（UID）加入存放在所属 Job `.status` 里的短生命周期列表（[.status.uncountedTerminatedPods](/docs/reference/kubernetes-api/workload-resources/job-v1/#JobStatus)）。
+1. 对每个已终止 Pod，把该 Pod 的唯一 ID（UID）加入存放在所属 Job `.status` 里的短生命周期列表（[.status.uncountedTerminatedPods](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/job-v1/#JobStatus)）。
 2. 从这些 Pod 上移除 finalizer。
 3. 原子地执行以下操作：
    - 从短生命周期列表中移除 UID
@@ -81,8 +81,7 @@ Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) co
 
 下图是这三段记账的顺序——注意第 3 步内部是原子的，但第 1、2 步与它之间不是：
 
-{{< figure src="/images/posts/kubernetes/484-scalable-job-tracking-ga/01-three-stage.svg"
-    caption="三段式记账：先在 Job.status 里登记已终止 Pod 的 UID，再摘 Pod 上的 finalizer，最后原子地把 UID 兑换成成功/失败计数。" >}}
+![三段式记账：先在 Job.status 里登记已终止 Pod 的 UID，再摘 Pod 上的 finalizer，最后原子地把 UID 兑换成成功/失败计数。](/images/posts/kubernetes/484-scalable-job-tracking-ga/01-three-stage.svg)
 
 即便如此，在 Beta 阶段我们仍遇到一些问题，在某些条件下会让部分 Pod 卡在带 finalizer 的状态（[#108645](https://github.com/kubernetes/kubernetes/issues/108645)、[#109485](https://github.com/kubernetes/kubernetes/issues/109485)、[#111646](https://github.com/kubernetes/kubernetes/pull/111646)）。因此我们决定在 1.23 和 1.24 版本中把该特性门控改为默认禁用。
 
@@ -90,8 +89,7 @@ Kubernetes 1.26 版本包含 [Job](/docs/concepts/workloads/controllers/job/) co
 
 下图对比两种跟踪思路的核心差异：
 
-{{< figure src="/images/posts/kubernetes/484-scalable-job-tracking-ga/02-tracking-compare.svg"
-    caption="旧实现把「状态」寄托在 Pod 对象是否仍在 API 中，新实现则把状态沉淀到 Job 的计数器里，Pod 只是待结算的凭据。" >}}
+![旧实现把「状态」寄托在 Pod 对象是否仍在 API 中，新实现则把状态沉淀到 Job 的计数器里，Pod 只是待结算的凭据。](/images/posts/kubernetes/484-scalable-job-tracking-ga/02-tracking-compare.svg)
 
 要了解该特性的更多信息，可以阅读 [KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/2307-job-tracking-without-lingering-pods)。
 

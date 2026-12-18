@@ -99,8 +99,7 @@ python3 agent.py
 
 下图是这套 demo 的完整数据链路：本机 agent 采集，GreptimeDB 存储，Streamlit 只做查询与绘图。
 
-{{< figure src="/images/posts/cncf/799-decoding-your-daily-typing-habits-with-greptimedb-and-streamlit/01-data-flow.svg"
-    caption="打字习惯仪表盘的数据链路：pynput 监听键盘事件，agent.py 通过 MySQL 协议 4002 写入 GreptimeDB 的 keyboard_monitor 表，Streamlit 用 SQLAlchemy 查询并渲染。" >}}
+![打字习惯仪表盘的数据链路：pynput 监听键盘事件，agent.py 通过 MySQL 协议 4002 写入 GreptimeDB 的 keyboard_monitor 表，Streamlit 用 SQLAlchemy 查询并渲染。](/images/posts/cncf/799-decoding-your-daily-typing-habits-with-greptimedb-and-streamlit/01-data-flow.svg)
 
 ## 查询键盘输入统计
 

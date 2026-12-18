@@ -140,13 +140,11 @@ docker build -t kubevirt/alamlinux:latest .
 
 下图是从构建到 Pod 启动的完整链路：
 
-{{< figure src="/images/posts/cncf/664-optimizing-the-construction-of-the-vm-ecosystem-with-kubevirt/01-image-path.svg"
-    caption="containerDisk 路线：qcow2 在构建期进入镜像层，VM 启动时由 virt-controller 渲染出的 Pod 里的 container-disk 容器把磁盘交给 QEMU。" >}}
+![containerDisk 路线：qcow2 在构建期进入镜像层，VM 启动时由 virt-controller 渲染出的 Pod 里的 container-disk 容器把磁盘交给 QEMU。](/images/posts/cncf/664-optimizing-the-construction-of-the-vm-ecosystem-with-kubevirt/01-image-path.svg)
 
 为便于在创建虚拟机时获取必要信息，virt-handler Pod 使用了 HostPid，从而能在 virt-handler 容器内看到宿主机的 pid 与挂载信息。创建虚拟机时，virt-handler 通过 VMI 的 `disk_0.sock` 文件定位 container-disk 进程的 pid，再用 `/proc/{pid}/mountinfo` 确定 container-disk 容器根磁盘的磁盘编号。随后，把 container-disk 根磁盘的编号与宿主机的挂载信息对照，定位到 container-disk 根磁盘的物理位置。最后，它拼出虚拟机镜像文件的路径（`/disk/disk.qcow2`），拿到原始虚拟机镜像在宿主机上的真实存储位置（`sourceFile`），并把 `sourceFile` 挂到 `targetFile`，作为创建虚拟机时的 `backingFile` 使用。
 
-{{< figure src="/images/posts/cncf/664-optimizing-the-construction-of-the-vm-ecosystem-with-kubevirt/02-pod-containers.svg"
-    caption="virt-launcher Pod 的三容器结构：compute 跑 QEMU，container-disk 通过 hostPath 暴露的 sock 提供磁盘，guest-console-log 负责串口日志。" >}}
+![virt-launcher Pod 的三容器结构：compute 跑 QEMU，container-disk 通过 hostPath 暴露的 sock 提供磁盘，guest-console-log 负责串口日志。](/images/posts/cncf/664-optimizing-the-construction-of-the-vm-ecosystem-with-kubevirt/02-pod-containers.svg)
 
 #### *Host Disk 存储*
 

@@ -21,7 +21,7 @@
 
 ---
 
-Grafana Cloud 的[事故响应与管理（IRM）套件](/irm/?pg=incident-response-thats-fast-and-cost-effective-why-these-3-companies-chose-grafana-cloud&plcmt=in-text)正是帮团队做到这一点：它把 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt)、[Grafana OnCall](/products/oncall/?pg=blog&plcmt=body-txt)、[Grafana Incident](/products/incident/?pg=blog&plcmt=body-txt) 和 [Grafana SLO](/products/cloud/slo/?pg=blog&plcmt=body-txt) 打成一个技术栈，用来发现问题、把告警升级给正确的团队、自动化关键任务，并得出可行动的洞察。而且，这一切都用你的开发者与工程师已经熟悉并喜爱的 Grafana dashboard 来呈现。
+Grafana Cloud 的[事故响应与管理（IRM）套件](https://grafana.com/irm/?pg=incident-response-thats-fast-and-cost-effective-why-these-3-companies-chose-grafana-cloud&plcmt=in-text)正是帮团队做到这一点：它把 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)、[Grafana OnCall](https://grafana.com/products/oncall/?pg=blog&plcmt=body-txt)、[Grafana Incident](https://grafana.com/products/incident/?pg=blog&plcmt=body-txt) 和 [Grafana SLO](https://grafana.com/products/cloud/slo/?pg=blog&plcmt=body-txt) 打成一个技术栈，用来发现问题、把告警升级给正确的团队、自动化关键任务，并得出可行动的洞察。而且，这一切都用你的开发者与工程师已经熟悉并喜爱的 Grafana dashboard 来呈现。
 
 「Grafana IRM 把流程讲得很清楚，去哪里、做什么都非常明确，」Clearco 的高级基础设施工程师 Paul Shahid 说。「它减少了压力水平可能很高的时候的混乱，并给了每个人一个清晰、共同的流程，在推进解决的同时收集信息。」
 
@@ -37,11 +37,11 @@ Grafana Cloud 的[事故响应与管理（IRM）套件](/irm/?pg=incident-respon
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-进一步了解 [Clearco 为什么转向 Grafana IRM](/blog/2023/02/16/why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident/?pg=incident-response-thats-fast-and-cost-effective-why-these-3-companies-chose-grafana-cloud&plcmt=in-text)，其中包括一个可以基于 Kubernetes labels 路由告警的「杀手级特性」。
+进一步了解 [Clearco 为什么转向 Grafana IRM](https://grafana.com/blog/2023/02/16/why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident/?pg=incident-response-thats-fast-and-cost-effective-why-these-3-companies-chose-grafana-cloud&plcmt=in-text)，其中包括一个可以基于 Kubernetes labels 路由告警的「杀手级特性」。
 
 ## 2. 轻松迁移到 Grafana IRM
 
-视频与视觉通信软件公司 Prezi 起初使用 Grafana Cloud 做[日志管理](/products/cloud/logs/?pg=blog&plcmt=body-txt)，但公司的 SRE 团队很快意识到还有另一个有价值的场景 —— 事故响应与管理。更具体地说，他们得以替换原有的升级工具 PagerDuty，因为 Grafana IRM 提供了类似功能，同时据 Prezi 高级 SRE Alexander Koehler 说，每年还省下「数万美元」。
+视频与视觉通信软件公司 Prezi 起初使用 Grafana Cloud 做[日志管理](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)，但公司的 SRE 团队很快意识到还有另一个有价值的场景 —— 事故响应与管理。更具体地说，他们得以替换原有的升级工具 PagerDuty，因为 Grafana IRM 提供了类似功能，同时据 Prezi 高级 SRE Alexander Koehler 说，每年还省下「数万美元」。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -51,7 +51,7 @@ Prezi 有 133 个服务向 PagerDuty 上报，94 个个人、27 个不同团队�
 
 「我们还看到，借助 Grafana UI 中的集成，工作流是无缝的，处理问题时不需要多次切换上下文，」Koehler 说。
 
-进一步了解 [Prezi 为省钱转向 Grafana IRM](/blog/2023/09/15/inside-prezis-cost-saving-switch-to-grafana-alerting-grafana-oncall-and-grafana-incident-from-pagerduty/?pg=blog&plcmt=body-txt)，其中包括一些关于如何应对迁移到 Grafana Cloud 的提示。
+进一步了解 [Prezi 为省钱转向 Grafana IRM](https://grafana.com/blog/2023/09/15/inside-prezis-cost-saving-switch-to-grafana-alerting-grafana-oncall-and-grafana-incident-from-pagerduty/?pg=blog&plcmt=body-txt)，其中包括一些关于如何应对迁移到 Grafana Cloud 的提示。
 
 ## 3. 关联信号以加快 MTTR
 
@@ -67,7 +67,7 @@ Prezi 有 133 个服务向 PagerDuty 上报，94 个个人、27 个不同团队�
 
 而这之所以可能，是因为 Ultimate 现在有了一套用 Grafana IRM 处理事故的一致方式。值班团队不再四处奔波向所有人同步流程。相反，他们自动化了申报事故、分配任务与沟通事故的流程，这极大提升了他们及时响应事故的能力。
 
-进一步了解 [Ultimate 如何利用 Grafana IRM](/blog/2023/06/30/how-ultimate-improved-workflow-adoption-and-more-with-grafana-irm/?pg=blog&plcmt=body-txt)，包括 Grafana Cloud 如何成为其工程师更大文化转变的一部分。
+进一步了解 [Ultimate 如何利用 Grafana IRM](https://grafana.com/blog/2023/06/30/how-ultimate-improved-workflow-adoption-and-more-with-grafana-irm/?pg=blog&plcmt=body-txt)，包括 Grafana Cloud 如何成为其工程师更大文化转变的一部分。
 
 下图把 Grafana IRM 的四件套在事故生命周期中的分工画出来：
 
@@ -94,7 +94,7 @@ Prezi 有 133 个服务向 PagerDuty 上报，94 个个人、27 个不同团队�
 
 > 💡 **译注**：MTTR（Mean Time To Recovery / Repair）是事故响应的核心指标之一，指从事故发生到服务恢复的平均耗时。要注意它衡量的是「恢复」而非「修复」—— 先止损再修根因是标准做法，所以 MTTR 低并不等于问题被彻底解决。另外 IRM 套件里的 Grafana OnCall 与 Grafana Incident 定位不同：OnCall 解决「告警怎么找到对的人」，Incident 解决「人聚到一起之后怎么协作」，两者经常被混淆。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

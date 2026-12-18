@@ -21,7 +21,7 @@
 
 ---
 
-***编者按：**本文是[深入解读 Kubernetes 1.3 新特性系列](/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
+***编者按：**本文是[深入解读 Kubernetes 1.3 新特性系列](https://kubernetes.io/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
 
 [Kubernetes Dashboard](http://github.com/kubernetes/dashboard) 这个项目的目标，是给 Kubernetes 世界带来一个通用目的的监控与运维 Web 界面。三个月前我们[发布](https://kubernetes.io/blog/2016/04/building-awesome-user-interfaces-for-kubernetes)了第一个生产可用版本，此后 Dashboard 有了大量改进。在单一 UI 里，你可以完成与 Kubernetes 集群之间的大部分交互，全程不用离开浏览器。本文拆解最新版本引入的新特性，并勾勒未来的路线图。
 
@@ -29,7 +29,7 @@
 
 得益于社区和项目成员的大量贡献，我们为 [Kubernetes 1.3 发布](https://kubernetes.io/blog/2016/07/kubernetes-1-3-bridging-cloud-native-and-enterprise-workloads/)交付了许多新特性。我们认真听取了用户给出的各种反馈（见[信息图摘要](http://static.lwy.io/img/kubernetes_dashboard_infographic.png)），并优先处理了呼声最高、最痛的那些请求。
 
-Dashboard UI 现在能处理所有工作负载资源。这意味着不管你跑的是什么工作负载类型，它都能在 Web 界面里看到，并且你能对它做运维变更。举例来说，你可以用 [Pet Sets](/docs/user-guide/petset/) 修改有状态的 MySQL 安装，用 Deployments 对 Web 服务器做滚动更新，或者用 DaemonSets 安装集群监控。
+Dashboard UI 现在能处理所有工作负载资源。这意味着不管你跑的是什么工作负载类型，它都能在 Web 界面里看到，并且你能对它做运维变更。举例来说，你可以用 [Pet Sets](https://kubernetes.io/docs/user-guide/petset/) 修改有状态的 MySQL 安装，用 Deployments 对 Web 服务器做滚动更新，或者用 DaemonSets 安装集群监控。
 
 除了查看资源，你还可以创建、编辑、更新和删除它们。这一能力打开了很多用例。例如你可以杀掉一个失败的 Pod、对 Deployment 做滚动更新，或者只是整理你的资源。你还可以导出、导入云应用的 YAML 配置文件，并把它们存进版本控制系统。
 

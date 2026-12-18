@@ -21,7 +21,7 @@ Grafana 把一整套强大的可观测性能力放在你指尖，但让整个团
 
 ---
 
-我们希望让这个过程尽量无摩擦，所以我们很高兴地告诉你：[Grafana Assistant](/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt) 现已面向所有 Grafana Cloud 用户以 public preview 形式提供。我们的集成式聊天 agent 可以成为上手该平台的关键工具，帮助新用户回答问题、导航到 Grafana 中正确的位置，甚至代表他们执行操作。
+我们希望让这个过程尽量无摩擦，所以我们很高兴地告诉你：[Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt) 现已面向所有 Grafana Cloud 用户以 public preview 形式提供。我们的集成式聊天 agent 可以成为上手该平台的关键工具，帮助新用户回答问题、导航到 Grafana 中正确的位置，甚至代表他们执行操作。
 
 当然，Grafana Assistant 能以无数种方式帮你在 Grafana Cloud 中做得更多，但本文我们将聚焦于它如何帮助你和你的组织快速、成功地完成 Grafana 上手——无论你是在从其他工具迁移，还是刚刚开始可观测性之旅。
 
@@ -123,7 +123,7 @@ Grafana Assistant 总会尝试回答你的问题，但它掌握的上下文越�
 
 我们正在大力投入持续开发 Grafana Assistant，所以你应该能按周看到行为上的改进。你的反馈能帮我们做到这一点，所以请使用点赞/点踩图标，如果可能的话，留一条有意义的评论说明发生了什么、以及你期待的是什么。
 
-那就从今天开始用 Grafana Assistant，升级你的可观测性体验吧！如果你想了解更多关于 Grafana Assistant 以及我们整套 AI 工具的信息，请报名参加伦敦的 [ObservabilityCON 2025](/events/observabilitycon/?pg=ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant&plcmt=in-text)，或你附近的一场 [ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant&plcmt=in-text)，获取更多 AI 驱动的可观测性发布。
+那就从今天开始用 Grafana Assistant，升级你的可观测性体验吧！如果你想了解更多关于 Grafana Assistant 以及我们整套 AI 工具的信息，请报名参加伦敦的 [ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant&plcmt=in-text)，或你附近的一场 [ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant&plcmt=in-text)，获取更多 AI 驱动的可观测性发布。
 
 想了解更多 Grafana Cloud AI 的信息（包括关于 Assistant 及其他 AI 能力的常见问题），请查看我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
 

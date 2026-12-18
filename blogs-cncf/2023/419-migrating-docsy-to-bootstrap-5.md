@@ -89,8 +89,7 @@ Bootstrap 5 里似乎有一个假设：`.row` 的直接子元素应当是 `.col`
 
 下图示意这条顺序约束：
 
-{{< figure src="/images/posts/cncf/419-migrating-docsy-to-bootstrap-5/01-sass-import-order.svg"
-    caption="Bootstrap 5 的 Sass 导入顺序：functions 必须最先就位，变量覆盖插在 functions 与 variables 之间，其余组件最后导入，否则 Sass map 初始化会失败。" >}}
+![Bootstrap 5 的 Sass 导入顺序：functions 必须最先就位，变量覆盖插在 functions 与 variables 之间，其余组件最后导入，否则 Sass map 初始化会失败。](/images/posts/cncf/419-migrating-docsy-to-bootstrap-5/01-sass-import-order.svg)
 
 参考资料：
 

@@ -36,7 +36,7 @@ chDB 从根上同时解决这两点：它把完整的 ClickHouse 查询引擎放
 
 本文展开三条为什么这很重要的主线——**本地 agent 记忆**、**联邦枢纽**、以及**稳定性与 token 节省**——并为第三条提供第一性原理的论证和一张来自独立真实数据的表格。
 
-{{< figure src="/images/posts/clickhouse/blog-0163-chdb-agents-local-data-engine/01-loop.svg" caption="agent 的一轮循环：每次工具调用都回到同一个推理循环，如果数据访问跨网络，往返时延与失败概率会在 5–20 次串行调用中复利。" >}}
+![agent 的一轮循环：每次工具调用都回到同一个推理循环，如果数据访问跨网络，往返时延与失败概率会在 5–20 次串行调用中复利。](/images/posts/clickhouse/blog-0163-chdb-agents-local-data-engine/01-loop.svg)
 
 ---
 
@@ -189,7 +189,7 @@ chdb.query("""
 
 所以因果链很清楚：**网络不稳定 → 按 token 计价的重试 → 更耗 token 的弯路**——而它最终显形的地方是发票，不是延迟曲线。把热路径本地化，就是在源头切断这条链。
 
-{{< figure src="/images/posts/clickhouse/blog-0163-chdb-agents-local-data-engine/02-compare.svg" caption="同一份 SQL 的两种延迟形态：远端查询的尾部延迟由网络最差事件决定，本地查询的 p50 与 p99 基本重合。" >}}
+![同一份 SQL 的两种延迟形态：远端查询的尾部延迟由网络最差事件决定，本地查询的 p50 与 p99 基本重合。](/images/posts/clickhouse/blog-0163-chdb-agents-local-data-engine/02-compare.svg)
 
 ### 这不是理论——它在真实世界里出现了 {#this_isnt_theory_it_shows_up_in_the_wild}
 

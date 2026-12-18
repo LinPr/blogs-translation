@@ -96,8 +96,7 @@ APIOps 让生命周期的早期阶段对开发者友好，但在整条线的最�
 
 整条链路上没有任何一步需要回到网关的 Web 控制台，下图是它的完整走向：
 
-{{< figure src="/images/posts/cncf/1041-apiops-and-an-api-gateway-get-your-development-groove-back/01-apiops-flow.svg"
-    caption="ngrok 上的 APIOps 链路：Git 仓库承载服务代码、manifest 与 Traffic Policy，Argo CD 自动同步到集群，Operator 把 HTTPRoute 绑定到 ngrok 统一入口，再由入口转发到容器化后端。" >}}
+![ngrok 上的 APIOps 链路：Git 仓库承载服务代码、manifest 与 Traffic Policy，Argo CD 自动同步到集群，Operator 把 HTTPRoute 绑定到 ngrok 统一入口，再由入口转发到容器化后端。](/images/posts/cncf/1041-apiops-and-an-api-gateway-get-your-development-groove-back/01-apiops-flow.svg)
 
 基于 Git 的地基？✅
 

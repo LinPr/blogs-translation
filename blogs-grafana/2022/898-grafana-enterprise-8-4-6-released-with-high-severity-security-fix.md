@@ -24,8 +24,8 @@
 
 8.4.6 这个版本只包含安全修复：
 
-- [下载 Grafana Enterprise 8.4.6](/grafana/download/8.4.6?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-8-4-6/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)
+- [下载 Grafana Enterprise 8.4.6](https://grafana.com/grafana/download/8.4.6?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-4-6/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)
 
 ## 权限提升（[CVE-2022-24812](https://github.com/grafana/grafana/security/advisories/GHSA-82gq-xfg3-5j7v)）
 
@@ -35,7 +35,7 @@
 
 该漏洞使得使用 Grafana API Key 发起请求的客户端能够获得「上一个请求」的权限，视上一个请求的权限而定，这可能导致权限提升。我们为此问题申请到 CVE-2022-24812。对于 Grafana Enterprise 8.1.0-beta1 到 8.4.5，该漏洞的 CVSS 评分为 8.0 High（CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H）。
 
-[Grafana OSS](/oss/?pg=blog&plcmt=body-txt) 不受此漏洞影响。
+[Grafana OSS](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 不受此漏洞影响。
 
 ### 受高危影响的版本
 
@@ -45,7 +45,7 @@ Grafana Enterprise 8.1.0-beta1 至 8.4.5。
 
 所有处于 v8.1.0-beta1 到 v8.4.5 之间、且启用了 fine-grained access control beta 的 Grafana Enterprise 安装，都应尽快升级。如果无法升级，应通过 feature flag 关闭 fine-grained access control。
 
-所有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 实例都已打上修复补丁。
+所有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 实例都已打上修复补丁。
 
 与往常一样，我们与所有获得 Grafana Pro 授权的云厂商进行了密切协调。他们在禁令期（embargo）内提前收到了通知，并确认在本公告发布时其产品是安全的。按字母顺序，这适用于 Amazon Managed Grafana 和 Azure Managed Grafana。
 
@@ -66,13 +66,13 @@ Grafana Enterprise 8.1.0-beta1 至 8.4.5。
 
 ## 报告安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在 Grafana 社区站点维护了一个名为[安全公告](https://community.grafana.com/c/support/security-announcements?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)的板块，凡是包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。我们的博客上也有一个[安全分类](/tags/security/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)。
+我们在 Grafana 社区站点维护了一个名为[安全公告](https://community.grafana.com/c/support/security-announcements?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)的板块，凡是包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。我们的博客上也有一个[安全分类](https://grafana.com/tags/security/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text)。
 
-如果你有 [grafana.com](/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该板块的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/support/security-announcements.rss?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text) 跟踪更新。
+如果你有 [grafana.com](https://grafana.com/?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该板块的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/support/security-announcements.rss?pg=grafana-enterprise-8-4-6-released-with-high-severity-security-fix&plcmt=in-text) 跟踪更新。
 
 ---
 

@@ -71,7 +71,7 @@ ClickHouse 已经有一套并发模型，而且它工作得很好。对引擎里
 
 调度器每个 CPU 跑一个 OS 线程，绑核。每个调度线程拥有一个每 CPU 的 `ProcessorState`，里面有：一个有界 ready queue（Vyukov MPMC 队列，生产者/消费者槽按 cache line 对齐）、一条用于异步 I/O 和定时器到期的 `io_uring` ring、一棵按 deadline 排序的 sleep tree，以及一个兼作唤醒门铃的 `eventfd`。所有携带 fiber 的操作（提交一次 I/O、唤醒一个等待者、调度一个新 fiber）都尽可能在发起它的那个 CPU 上完成。当某个 CPU 的 ready queue 空了，调度线程会靠挂在 `eventfd` 上的常驻 `IORING_OP_POLL_ADD_MULTI` 醒来，跑一个服务循环：排空自己的 CQ ring、处理已到期的 sleep、并寻找可偷的工作。
 
-{{< figure src="/images/posts/clickhouse/blog-0836-silk/01-flow.svg" caption="Silk 的每 CPU 调度器结构：fiber 操作尽量落在发起它的 CPU 上，只有本地队列干涸时才靠 eventfd 门铃醒来去偷任务。" >}}
+![Silk 的每 CPU 调度器结构：fiber 操作尽量落在发起它的 CPU 上，只有本地队列干涸时才靠 eventfd 门铃醒来去偷任务。](/images/posts/clickhouse/blog-0836-silk/01-flow.svg)
 
 偷任务是拓扑感知的。启动时 silk 从 `/sys` 读出系统 CPU 拓扑，为每个 CPU 构建一张偷取候选表，按估算代价排序：先是超线程兄弟（约 1 微秒），然后是同 socket 的核（约 50 微秒），最后是跨 socket 的核（约 500 微秒）。一个 CPU 偷任务时，按代价顺序遍历候选表，每一档内随机打散以避免热点。这手法是对「NUMA 感知」调度器的具体实现：不只是「我们有各自的队列」，而是「我们知道从哪些 CPU 偷便宜，并优先从那偷」。
 

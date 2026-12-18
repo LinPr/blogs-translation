@@ -34,8 +34,7 @@ Kubernetes 由多个组件构成，有些彼此独立，有些层层堆叠。从
 
 下图把这几个组件与各自的 tracing 支持状态放在一起：
 
-{{< figure src="/images/posts/kubernetes/470-runtime-observability-opentelemetry/01-runtime-stack.svg"
-    caption="容器运行时视角的组件栈与各自的 tracing 支持情况：apiserver、kubelet、CRI 运行时都有 span，而 OCI 运行时（runc/crun）完全没有 OpenTelemetry 支持，可观测性在这一层断掉。" >}}
+![容器运行时视角的组件栈与各自的 tracing 支持情况：apiserver、kubelet、CRI 运行时都有 span，而 OCI 运行时（runc/crun）完全没有 OpenTelemetry 支持，可观测性在这一层断掉。](/images/posts/kubernetes/470-runtime-observability-opentelemetry/01-runtime-stack.svg)
 
 也就是说，如果我们在 Kubernetes 中运行容器遇到问题，就会去看这些组件中的某一个。在当今集群配置日益增加的架构复杂度下，找出问题的根因是我们面临的最耗时的动作之一。即使知道看似是哪个组件导致问题，我们仍然必须把其他组件也考虑进来，才能在心里维护一条事件时间线。怎么做到？大多数人大概还是靠抓日志、过滤日志，再跨组件边界把它们拼起来。我们也有指标，对吧？没错，但把指标值与纯文本日志关联起来，会更难追踪正在发生什么。有些指标本来也不是为调试而设计的：它们基于集群最终用户的视角定义，用于关联可用的告警，而不是给开发者调试集群用。
 
@@ -160,8 +159,7 @@ kubelet 与 CRI-O 的 span 彼此相连，让排查更容易。如果现在细�
 
 conmon-rs 更低层的 span 也属于这条 trace。例如 conmon-rs 维护一个内部的 `read_loop`，负责容器与最终用户之间的 IO，读写字节的日志就是该 span 的一部分。`wait_for_exit_code` span 同理，它告诉我们容器以退出码 `0` 成功退出。整条链路大致如下：
 
-{{< figure src="/images/posts/kubernetes/470-runtime-observability-opentelemetry/02-span-chain.svg"
-    caption="一次 kubectl run 产生的 span 链路：kubelet 发起 CRI gRPC 调用，CRI-O 处理请求，conmon-rs 记录读写与退出码，全部经 OTLP 送到 Collector，再由 Jaeger 呈现为一条可过滤的 trace。" >}}
+![一次 kubectl run 产生的 span 链路：kubelet 发起 CRI gRPC 调用，CRI-O 处理请求，conmon-rs 记录读写与退出码，全部经 OTLP 送到 Collector，再由 Jaeger 呈现为一条可过滤的 trace。](/images/posts/kubernetes/470-runtime-observability-opentelemetry/02-span-chain.svg)
 
 把所有信息摆在手边，再配合 Jaeger 的过滤能力，整栈就是调试容器问题的绝佳方案！而说到「整栈」，也点出了这套方案最大的缺点：相比解析日志，它在集群配置之上增加了明显开销。用户必须维护一个像 [Elasticsearch](https://www.elastic.co) 这样的数据接收端来持久化数据、暴露 Jaeger UI，还可能要承担性能上的损失。无论如何，这仍然是提升 Kubernetes 可观测性最好的方式之一。
 

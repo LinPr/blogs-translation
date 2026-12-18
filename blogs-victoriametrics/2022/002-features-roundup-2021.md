@@ -101,7 +101,7 @@ VictoriaMetrics 现在支持用于数据探索与问题排查的 Web UI——参
 
 2021 年 VictoriaMetrics 还获得了许多其他特性。下面是最有趣的一部分：
 
-- VictoriaMetrics 的[全部企业版组件](/products/enterprise/)都可以从 [releases 页面](https://github.com/VictoriaMetrics/VictoriaMetrics/releases)与 [DockerHub](https://hub.docker.com/u/victoriametrics) 下载并试用。
+- VictoriaMetrics 的[全部企业版组件](https://victoriametrics.com/products/enterprise/)都可以从 [releases 页面](https://github.com/VictoriaMetrics/VictoriaMetrics/releases)与 [DockerHub](https://hub.docker.com/u/victoriametrics) 下载并试用。
 - [能够接收来自 DataDog agent 与 DogStatsD 的指标](https://docs.victoriametrics.com/victoriametrics/integrations/datadog/)。
 - [支持从 Kafka 读取数据、向 Kafka 写入数据](https://docs.victoriametrics.com/victoriametrics/integrations/kafka/)。
 - [VictoriaMetrics 组件的官方告警规则](https://docs.victoriametrics.com/victoriametrics/#monitoring)。

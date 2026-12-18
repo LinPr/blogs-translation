@@ -23,11 +23,11 @@ proto3：它破坏了 proto2 的不少东西。移除了自定义默认值，让
 
 本文是通信协议系列的一部分：
 
-1. [从 net/rpc 到 Go 应用中的 gRPC](/blog/go-net-rpc/)
-2. [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)
+1. [从 net/rpc 到 Go 应用中的 gRPC](https://victoriametrics.com/blog/go-net-rpc/)
+2. [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)
 3. 实用的 Protobuf——从基础到最佳实践（我们在这里）
-4. [Protobuf 如何工作——数据编码的艺术](/blog/go-protobuf/)
-5. [Go 中的 gRPC：流式 RPC、Interceptor 与 Metadata](/blog/go-grpc-basic-streaming-interceptor/)
+4. [Protobuf 如何工作——数据编码的艺术](https://victoriametrics.com/blog/go-protobuf/)
+5. [Go 中的 gRPC：流式 RPC、Interceptor 与 Metadata](https://victoriametrics.com/blog/go-grpc-basic-streaming-interceptor/)
 
 Protocol Buffers（简称 Protobuf）是 Google 的语言中立数据序列化格式。
 
@@ -145,7 +145,7 @@ encode_sint32(-1) = [1]
 
 所以，如果你不完全确定数据会覆盖的值域，默认用 `sint32` 家族是更稳妥的选择。
 
-想深入了解编码，你可以读本系列的下一篇：[Protobuf 如何工作——数据编码的艺术](/blog/go-protobuf/)。
+想深入了解编码，你可以读本系列的下一篇：[Protobuf 如何工作——数据编码的艺术](https://victoriametrics.com/blog/go-protobuf/)。
 
 ### 枚举
 
@@ -452,15 +452,15 @@ if p.Payload.MessageIs(metricsPayload2) {
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 中的切片：要么长，要么回家](/blog/go-slice/)
-- [Go Map 详解：键值对究竟是如何存储的](/blog/go-map/)
-- [Golang Defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring 或 go mod vendor：它是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 中的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go Map 详解：键值对究竟是如何存储的](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring 或 go mod vendor：它是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [protobuf](/blog/tags/protobuf/)
-- [go](/blog/tags/go/)
+- [protobuf](https://victoriametrics.com/blog/tags/protobuf/)
+- [go](https://victoriametrics.com/blog/tags/go/)
 
 ---
 

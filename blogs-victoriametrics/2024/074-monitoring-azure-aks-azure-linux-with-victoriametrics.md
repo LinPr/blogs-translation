@@ -160,12 +160,12 @@ VictoriaMetrics operator 会根据你定义的自定义资源，自动配置 vma
 VictoriaMetrics Enterprise 提供了额外特性来保护监控体系，比如 OIDC 认证与访问控制。
 下一节会介绍如何用 [vmgateway](https://docs.victoriametrics.com/vmgateway/) 为 VictoriaMetrics 配置 OIDC 认证。
 
-你可以通过这个[表单](/products/enterprise/trial/)申请 VictoriaMetrics Enterprise 的免费试用。
+你可以通过这个[表单](https://victoriametrics.com/products/enterprise/trial/)申请 VictoriaMetrics Enterprise 的免费试用。
 
 # 为 VictoriaMetrics 配置 Azure Entra 的 OIDC
 
 为了提升监控体系的安全性，你可以用 OIDC 为 VictoriaMetrics 做认证。
-[VictoriaMetrics Enterprise](/products/enterprise/) 提供了一个可用作认证反向代理的组件——[vmgateway](https://docs.victoriametrics.com/vmgateway/)。
+[VictoriaMetrics Enterprise](https://victoriametrics.com/products/enterprise/) 提供了一个可用作认证反向代理的组件——[vmgateway](https://docs.victoriametrics.com/vmgateway/)。
 它能在用户访问 VictoriaMetrics 之前先做身份认证，并强制执行访问控制策略。
 
 Microsoft Entra ID 是一个基于云的身份与访问管理服务，可用于认证用户。
@@ -284,11 +284,11 @@ grafana:
 
 > 💡 **译注**：`oauthPassThru: true` 是这里的关键——它让 Grafana 把用户的 OIDC token 原样透传给 datasource，而不是用固定凭据访问。因此 vmgateway 看到的是「当前登录用户」而非「Grafana 服务账号」，`vm_access` 中的应用级过滤（tenant、extra_label、extra_filters）才真正生效。另外注意 `root_url` 必须 HTTPS，否则 Entra 的重定向 URI 校验会失败。
 
-- [open source](/blog/tags/open-source/)
-- [kubernetes](/blog/tags/kubernetes/)
-- [monitoring](/blog/tags/monitoring/)
-- [azure linux](/blog/tags/azure-linux/)
-- [azure AKS](/blog/tags/azure-aks/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [azure linux](https://victoriametrics.com/blog/tags/azure-linux/)
+- [azure AKS](https://victoriametrics.com/blog/tags/azure-aks/)
 
 ---
 

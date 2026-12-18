@@ -32,10 +32,10 @@
 
 ## OpenTelemetry Collector
 
-[OpenTelemetry Collector](/docs/collector/) 在每次合并到主分支时都会运行[端到端负载测试](https://github.com/open-telemetry/opentelemetry-collector-contrib/actions/workflows/load-tests.yml)。CI 工作流最近有两项更新：
+[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 在每次合并到主分支时都会运行[端到端负载测试](https://github.com/open-telemetry/opentelemetry-collector-contrib/actions/workflows/load-tests.yml)。CI 工作流最近有两项更新：
 
 1. 测试在社区自有的裸金属机器上运行，使测试结果更加一致。
-2. 测试结果自动发布：负载测试结果的一个子集见 [Collector Benchmarks](/docs/collector/benchmarks/)，[完整测试结果](https://open-telemetry.github.io/opentelemetry-collector-contrib/benchmarks/loadtests/)也可获取。
+2. 测试结果自动发布：负载测试结果的一个子集见 [Collector Benchmarks](https://opentelemetry.io/docs/collector/benchmarks/)，[完整测试结果](https://open-telemetry.github.io/opentelemetry-collector-contrib/benchmarks/loadtests/)也可获取。
 
 ## 语言 SDK
 

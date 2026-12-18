@@ -75,8 +75,7 @@ Docker for Mac 的一些**显著特性**：
 
 下图把这几层叠起来看，就能理解为什么每一次文件读写都要跨界：
 
-{{< figure src="/images/posts/cncf/303-docker-on-macos-is-slow-and-how-to-fix-it/01-macos-layers.svg"
-    caption="macOS 上 Docker 的分层：容器仍是 Linux 进程，跑在 LinuxKit 虚拟机里；宿主机目录要经 OSXFS / gRPC FUSE / VirtioFS 共享进虚拟机，这一层决定了 bind mount 的性能。" >}}
+![macOS 上 Docker 的分层：容器仍是 Linux 进程，跑在 LinuxKit 虚拟机里；宿主机目录要经 OSXFS / gRPC FUSE / VirtioFS 共享进虚拟机，这一层决定了 bind mount 的性能。](/images/posts/cncf/303-docker-on-macos-is-slow-and-how-to-fix-it/01-macos-layers.svg)
 
 ## 什么是 Docker volume？
 
@@ -290,8 +289,7 @@ Volumes 的优势包括：
 
 两张图放在一起看，差异就很直观：
 
-{{< figure src="/images/posts/cncf/303-docker-on-macos-is-slow-and-how-to-fix-it/02-bind-vs-volume.svg"
-    caption="bind mount 与 named volume 的路径差异：前者每次文件操作都要穿过宿主机共享层，后者留在虚拟机内的 Docker 存储目录里，因此快但宿主机不可见。" >}}
+![bind mount 与 named volume 的路径差异：前者每次文件操作都要穿过宿主机共享层，后者留在虚拟机内的 Docker 存储目录里，因此快但宿主机不可见。](/images/posts/cncf/303-docker-on-macos-is-slow-and-how-to-fix-it/02-bind-vs-volume.svg)
 
 ### 基准测试
 

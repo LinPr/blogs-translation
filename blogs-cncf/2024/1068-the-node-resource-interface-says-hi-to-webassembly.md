@@ -34,8 +34,7 @@ NRI 所需的改动随 [Pull Request containerd/nri#121](https://github.com/cont
 
 下图示意一次事件在这条链路上的位置：
 
-{{< figure src="/images/posts/cncf/1068-the-node-resource-interface-says-hi-to-webassembly/01-wasm-plugin-path.svg"
-    caption="CRI-O / containerd 收到生命周期事件后由 NRI 适配层分发给已加载的 Wasm 插件；插件与宿主共用 Protocol Buffers 定义的类型，但调用发生在同一个进程的内存里。" >}}
+![CRI-O / containerd 收到生命周期事件后由 NRI 适配层分发给已加载的 Wasm 插件；插件与宿主共用 Protocol Buffers 定义的类型，但调用发生在同一个进程的内存里。](/images/posts/cncf/1068-the-node-resource-interface-says-hi-to-webassembly/01-wasm-plugin-path.svg)
 
 一个关键好处是，WebAssembly 本就是为「可移植的编译目标」而设计的。编译成 Wasm 的插件可以到处使用，也就是说不再需要为不同架构分别产出二进制。除此之外，Wasm 这套栈式虚拟机被设计成以「体积与时间都高效」的二进制格式编码，这让它非常适合作为二进制执行的目标。
 
@@ -160,8 +159,7 @@ WebAssembly 形式的 NRI 插件让人们能以安全且高性能的方式，把
 
 下图对比两种插件形态的取舍：
 
-{{< figure src="/images/posts/cncf/1068-the-node-resource-interface-says-hi-to-webassembly/02-daemon-vs-wasm.svg"
-    caption="守护进程插件胜在状态天然持久，但要为每次事件付出 RPC 与进程开销、并按架构分别构建；Wasm 插件把这些成本换成一次内存内调用，代价是当前必须依赖 TinyGo 编译。" >}}
+![守护进程插件胜在状态天然持久，但要为每次事件付出 RPC 与进程开销、并按架构分别构建；Wasm 插件把这些成本换成一次内存内调用，代价是当前必须依赖 TinyGo 编译。](/images/posts/cncf/1068-the-node-resource-interface-says-hi-to-webassembly/02-daemon-vs-wasm.svg)
 
 感谢阅读这篇博文！如果有任何问题或意见，欢迎在 [NRI 仓库](https://github.com/containerd/nri/issues/new)里开 issue。
 

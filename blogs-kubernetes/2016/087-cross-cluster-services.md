@@ -21,7 +21,7 @@
 
 ---
 
-***编者按：**本文是[深入解读 Kubernetes 1.3 新特性系列](/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
+***编者按：**本文是[深入解读 Kubernetes 1.3 新特性系列](https://kubernetes.io/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
 
 随着 Kubernetes 用户把生产部署越铺越大，我们清楚地听到一个诉求：希望服务能够跨 zone、跨 region、跨集群乃至跨云边界部署。跨集群的服务带来地理分布、支撑混合云与多云场景，并把高可用水平提升到单集群多 zone 部署之上。希望服务横跨一个或多个（可能是远程的）集群的用户，需要这些服务在集群内部和外部都能以一致的方式被访问到。
 
@@ -94,7 +94,7 @@ gce-us-east1      us-east1-b      1.2.4           104.XXX.XX.XXX  3          RUN
 
 在我们的例子里，4 个 region 各有一个集群，联邦控制平面 API 部署在其中某个集群上，我们将用它来创建服务。见下图示意。
 
-{{< figure src="/images/posts/kubernetes/087-cross-cluster-services/01-fanout.svg" caption="一个 Federated Service 声明会被复制成每个底层集群里的同名 Service 分片；各分片的 LoadBalancer 外部 IP 再汇总进公共 DNS，供全局解析。" >}}
+![一个 Federated Service 声明会被复制成每个底层集群里的同名 Service 分片；各分片的 LoadBalancer 外部 IP 再汇总进公共 DNS，供全局解析。](/images/posts/kubernetes/087-cross-cluster-services/01-fanout.svg)
 
 **创建 Federated Service**
 

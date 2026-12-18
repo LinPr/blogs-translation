@@ -17,13 +17,13 @@
 
 ## 导读
 
-Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，帮助你在 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 中更深入洞察可观测性，包括改进的火焰图、新的 geomap 网络层、简化的告警工作流等。（全文分 9 个小节展开。）
+Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，帮助你在 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 中更深入洞察可观测性，包括改进的火焰图、新的 geomap 网络层、简化的告警工作流等。（全文分 9 个小节展开。）
 
 ---
 
-[Grafana 10.1：立即下载！](/grafana/download/?pg=blog&plcmt=body-txt)
+[Grafana 10.1：立即下载！](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt)
 
-想了解本版本所有特性的概览，请查看我们的 [What's New 文档](/docs/grafana/latest/whatsnew/whats-new-in-v10-1/?pg=blog&plcmt=body-txt#whats-new-in-grafana-v101)。想了解 Grafana 10.1 所有更新的细节，请阅读我们的 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)。
+想了解本版本所有特性的概览，请查看我们的 [What's New 文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-1/?pg=blog&plcmt=body-txt#whats-new-in-grafana-v101)。想了解 Grafana 10.1 所有更新的细节，请阅读我们的 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)。
 
 让我们深入看看 Grafana 10.1 有哪些新东西！
 
@@ -41,7 +41,7 @@ Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，�
 
 当处理包含地理空间数据的节点图时，在地图上直观呈现网络能提供极其宝贵的洞察。这种空间语境增强了你监控节点状态及其相互关系的能力。
 
-在 Grafana 当前的 [geomap 配置](/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt)中，在点之间画线的唯一可用方式是使用 route 图层，而这要求这些点按顺序排列。节点之间的每条连线还需要各自拥有图层、查询和/或转换。此外，要表示节点还需要单独的 markers 图层。
+在 Grafana 当前的 [geomap 配置](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt)中，在点之间画线的唯一可用方式是使用 route 图层，而这要求这些点按顺序排列。节点之间的每条连线还需要各自拥有图层、查询和/或转换。此外，要表示节点还需要单独的 markers 图层。
 
 于是有了新的 **geomap 网络层（network layer）**。
 
@@ -53,7 +53,7 @@ Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，�
 
 *在所有版本的 Grafana 中一般可用*
 
-当你在[时间序列](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)、[趋势](/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=blog&plcmt=body-txt)与[状态时间线](/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)面板中可视化数据时，你或许遇到过这样的问题：数据中任意的空隙最终在可视化里被自动连了起来。例如，按固定间隔上报的传感器或其他 IoT 设备不再响应了，但你的折线图并没有表现出一个故障点。这会扭曲数据的真实图景，导致可能的误读。
+当你在[时间序列](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)、[趋势](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=blog&plcmt=body-txt)与[状态时间线](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)面板中可视化数据时，你或许遇到过这样的问题：数据中任意的空隙最终在可视化里被自动连了起来。例如，按固定间隔上报的传感器或其他 IoT 设备不再响应了，但你的折线图并没有表现出一个故障点。这会扭曲数据的真实图景，导致可能的误读。
 
 现在你可以在 Grafana 仪表盘的 x 轴上设定一个特定阈值。任何超过该阈值的数据点都会被断开。这确保了比如某个传感器没有在预期间隔内响应时，可视化不会误导性地把数据连起来。
 
@@ -78,7 +78,7 @@ Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，�
 
 处理大数据集往往意味着要等查询处理很久。Grafana 为追踪可视化引入了一项实验性特性：TraceQL 响应流式传输。这项增强让你能实时查看 TraceQL 查询的部分结果。也就是说，不用再等庞大的查询跑完才能看到结果（即使在 **Search** 中也是如此）。
 
-要启用该特性，只需打开 `traceQLStreaming` 选项。如果你在使用 Grafana Cloud 并希望使用该功能，请联系我们的[客户支持团队](/contact/?pg=blog&plcmt=body-txt)。
+要启用该特性，只需打开 `traceQLStreaming` 选项。如果你在使用 Grafana Cloud 并希望使用该功能，请联系我们的[客户支持团队](https://grafana.com/contact/?pg=blog&plcmt=body-txt)。
 
 ## 区分 widget 与可视化，构建更好的仪表盘
 
@@ -92,7 +92,7 @@ Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，�
 
 *在所有版本的 Grafana 中一般可用*
 
-你可能构造过一条 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 告警规则，然后在路由、重新配置与管理团队设置的各种告警上挣扎。为应对这个挑战，我们对告警规则做了一系列改进。
+你可能构造过一条 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 告警规则，然后在路由、重新配置与管理团队设置的各种告警上挣扎。为应对这个挑战，我们对告警规则做了一系列改进。
 
 - **澄清告警规则类型：** 我们明确定义了两大类告警规则：由 Grafana 管理的，以及由数据源管理的。这一区分旨在简化用户体验，推动更合乎逻辑、更体系化的告警规则创建与管理方式。
 - **告警实例路由预览：** 对于使用 Grafana 管理告警规则的用户，你现在可以实时预览告警路由。这确保告警被导向你预期的去处，让你对配置有更高的信心。
@@ -135,15 +135,15 @@ Grafana 10.1 来了！这次 Grafana 最新发布带来了新特性与改进，�
 
 ## 进一步了解 Grafana 10.1
 
-想全面了解所有最新更新，请参阅我们的 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或我们的 [What's new 文档](/docs/grafana/latest/whatsnew/whats-new-in-v10-1/?pg=blog&plcmt=body-txt#whats-new-in-grafana-v101)。
+想全面了解所有最新更新，请参阅我们的 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或我们的 [What's new 文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-1/?pg=blog&plcmt=body-txt#whats-new-in-grafana-v101)。
 
 你也可以加入我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=grafana-10-1-release-all-the-latest-features&plcmt=in-text)参与讨论。分享你对新特性的看法、讨论最佳实践，并探索把这些更新整合进你的仪表盘与可视化的创新方式。
 
 ### 现在就升级 Grafana
 
-立即下载 [Grafana 10.1](/grafana/download?pg=grafana-10-1-release-all-the-latest-features&plcmt=in-text)，或在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 上体验所有新特性——Grafana Cloud 提供慷慨的永久免费额度，以及适配各种需求的定制套餐。今天就[免费开始用 Grafana Cloud](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 可视化你的数据！
+立即下载 [Grafana 10.1](https://grafana.com/grafana/download?pg=grafana-10-1-release-all-the-latest-features&plcmt=in-text)，或在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 上体验所有新特性——Grafana Cloud 提供慷慨的永久免费额度，以及适配各种需求的定制套餐。今天就[免费开始用 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 可视化你的数据！
 
-关于升级现有 Grafana 部署的指引，请参阅我们的[升级指南](/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
+关于升级现有 Grafana 部署的指引，请参阅我们的[升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 ## 衷心感谢！
 

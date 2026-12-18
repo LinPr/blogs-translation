@@ -99,8 +99,7 @@ Vault 可以以多 server 模式运行以实现高可用，抵御故障。为了
 
 下图展示了这条解封链：每一层都被上一层加密，只有最外层的 unseal key 被打开，Vault 才允许读写。
 
-{{< figure src="/images/posts/cncf/241-securing-kubernetes-secrets-with-hashicorp-vault/01-unseal-chain.svg"
-    caption="Vault 的解封链：unseal key 解开 master key，master key 解开 encryption key，才能读到业务数据；所以「谁持有 unseal key」直接决定谁能启动 Vault。" >}}
+![Vault 的解封链：unseal key 解开 master key，master key 解开 encryption key，才能读到业务数据；所以「谁持有 unseal key」直接决定谁能启动 Vault。](/images/posts/cncf/241-securing-kubernetes-secrets-with-hashicorp-vault/01-unseal-chain.svg)
 
 ### Vault Auto Unseal
 
@@ -410,8 +409,7 @@ Vault 已经部署成功，现在来看看如何把 Vault 中的密钥注入 Pod
 
 下图是这条链路：控制面只认 `ExternalSecret` 这个自定义资源，真正的取值动作由 external-secrets controller 拿着 Vault 凭据去完成，产出的仍是原生 `Secret`，所以应用侧完全无感。
 
-{{< figure src="/images/posts/cncf/241-securing-kubernetes-secrets-with-hashicorp-vault/02-external-secrets.svg"
-    caption="external-secrets 的取值链路：控制器 watch ExternalSecret，用 ServiceAccount token 换 Vault token 后读取 kv 引擎，再把结果写成原生 Secret 供 Pod 消费。" >}}
+![external-secrets 的取值链路：控制器 watch ExternalSecret，用 ServiceAccount token 换 Vault token 后读取 kv 引擎，再把结果写成原生 Secret 供 Pod 消费。](/images/posts/cncf/241-securing-kubernetes-secrets-with-hashicorp-vault/02-external-secrets.svg)
 
 和 HashiCorp Vault 一样，部署 Kubernetes-External-Secrets 的推荐方式是使用官方 Helm chart，并使用下面提到的 `values.yaml` 文件。
 

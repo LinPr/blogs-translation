@@ -21,7 +21,7 @@
 
 ---
 
-在 Grafana Labs，我们一直在优化 [Grafana Cloud 托管指标平台](/cloud?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text)的查询耗时，这个平台包含我们那套兼容 Graphite 的 [Metrictank 指标服务](https://github.com/grafana/metrictank)，以及 [Cortex](https://github.com/cortexproject/cortex)——一个多租户、可水平扩展的 Prometheus-as-a-Service 开源项目。
+在 Grafana Labs，我们一直在优化 [Grafana Cloud 托管指标平台](https://grafana.com/cloud?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text)的查询耗时，这个平台包含我们那套兼容 Graphite 的 [Metrictank 指标服务](https://github.com/grafana/metrictank)，以及 [Cortex](https://github.com/cortexproject/cortex)——一个多租户、可水平扩展的 Prometheus-as-a-Service 开源项目。
 
 我参与 Cortex 的开发，也帮着在生产环境运行它。但随着规模上来——我们经常要处理每秒数百个并发查询——我们注意到查询性能很差。于是每次发布我们都加一些新指标来验证猜想，很多时候是瞎打，结果做了大量实验之后假设还是被推翻了。
 
@@ -33,11 +33,11 @@
 
 Jaeger 往往会把大量数据一股脑倒给你，而你并不确切知道自己在找什么。举个例子：如果只有一个环境里的查询慢，Jaeger UI 其实没法告诉你到底是哪个环境里的哪些 tag 慢。
 
-我们用 [Prometheus](/oss/prometheus/?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text) 来实现对具体 trace 的下钻。我们有 [RED 仪表盘](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text)，能高亮出哪些服务慢；一旦看到尖刺，就能判断它发生在哪个环境。接着我们到 Jaeger UI，在特定的时间范围和环境下（对我们来说由 namespace + cluster 标识）挑出对应的 trace，进一步查是哪些函数耗时过长、是不是调用次数太多、能不能合并成批量调用等等。改完上线之后，我们还能回过头用 Jaeger 和 Prometheus 验证效果。
+我们用 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text) 来实现对具体 trace 的下钻。我们有 [RED 仪表盘](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy&plcmt=in-text)，能高亮出哪些服务慢；一旦看到尖刺，就能判断它发生在哪个环境。接着我们到 Jaeger UI，在特定的时间范围和环境下（对我们来说由 namespace + cluster 标识）挑出对应的 trace，进一步查是哪些函数耗时过长、是不是调用次数太多、能不能合并成批量调用等等。改完上线之后，我们还能回过头用 Jaeger 和 Prometheus 验证效果。
 
 下图把这条「先看指标、再下钻 trace」的路径画出来：
 
-{{< figure src="/images/posts/grafana/258-how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/02-drilldown.svg" caption="Jaeger 单独使用时噪音很大，必须先由 Prometheus 的 RED 指标把范围收敛到具体服务与环境，再由 namespace + cluster 标签在 Jaeger 里精准筛出对应 trace。" >}}
+![Jaeger 单独使用时噪音很大，必须先由 Prometheus 的 RED 指标把范围收敛到具体服务与环境，再由 namespace + cluster 标签在 Jaeger 里精准筛出对应 trace。](/images/posts/grafana/258-how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/02-drilldown.svg)
 
 为了做到这一点，我们把 namespace 和 cluster 这两个 tag 加到环境变量里。我们甚至[公开了用来添加这些 tag 的 jsonnet](https://github.com/grafana/jsonnet-libs/blob/918277932b7e058481e4f227ca4f0e5237d1c2db/ksonnet-util/jaeger.libsonnet#L16)：
 
@@ -60,7 +60,7 @@ querier_container+::
 
 下图示意这个拓扑：
 
-{{< figure src="/images/posts/grafana/258-how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/01-topology.svg" caption="7+ 个业务集群各跑 2 个 agent，统一发往中央 Jaeger 集群；是否丢 span 取决于 agent 到 collector 之间能否负载均衡，而不是 collector 的绝对数量。" >}}
+![7+ 个业务集群各跑 2 个 agent，统一发往中央 Jaeger 集群；是否丢 span 取决于 agent 到 collector 之间能否负载均衡，而不是 collector 的绝对数量。](/images/posts/grafana/258-how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/01-topology.svg)
 
 刚上 Jaeger 时，Agent 与 Collector 之间默认用 TChannel 通信，这种方式无法对流量做负载均衡。每个 agent 与单个 collector 维持一条长连接，把所有 span 都发给它。这意味着如果某个集群发送的 span 太多，agent 只会连上少几个 collector 并把它们压垮，造成 span 被丢弃。加更多 collector 也没用，因为已经过载的 agent 根本不会去连新的 collector。
 

@@ -97,8 +97,7 @@ Active Choices 插件提供三种参数：
 
 下图是这三个参数之间的引用关系：
 
-{{< figure src="/images/posts/cncf/204-how-to-render-jenkins-build-parameters-dynamically/01-param-chain.svg"
-    caption="Groovy 脚本是唯一的求值入口：states 求值后作为变量暴露给 cities 的脚本，第三个参数再把两个值拼成 HTML 交给页面渲染。" >}}
+![Groovy 脚本是唯一的求值入口：states 求值后作为变量暴露给 cities 的脚本，第三个参数再把两个值拼成 HTML 交给页面渲染。](/images/posts/cncf/204-how-to-render-jenkins-build-parameters-dynamically/01-param-chain.svg)
 
 在 Build with parameters 页面上它大致是这样的：随着 states 下拉框的选择变化，单选按钮组会同步刷新。
 

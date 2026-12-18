@@ -43,8 +43,7 @@
 
 下图是这些层自下而上的依赖关系，以及各层当前的可配置程度：
 
-{{< figure src="/images/posts/cncf/218-local-env-as-code-is-it-possible-yet/01-layers.svg"
-    caption="本地环境的五层堆叠：只有上面三层可以用声明式配置无状态管理，操作系统与硬件层必须靠容器化来隔离。" >}}
+![本地环境的五层堆叠：只有上面三层可以用声明式配置无状态管理，操作系统与硬件层必须靠容器化来隔离。](/images/posts/cncf/218-local-env-as-code-is-it-possible-yet/01-layers.svg)
 
 ## 配置一个环境
 
@@ -136,8 +135,7 @@ IDE 常常依赖这些库来格式化、分析并执行源码，因此这些配�
 
 下图把这个「构建时有状态、运行时无状态」的分界画在一起：
 
-{{< figure src="/images/posts/cncf/218-local-env-as-code-is-it-possible-yet/02-build-vs-run.svg"
-    caption="分界线左边是有状态的一次性构建动作（Docker、OS 包管理器），右边是每次启动时无状态重建的四层配置。" >}}
+![分界线左边是有状态的一次性构建动作（Docker、OS 包管理器），右边是每次启动时无状态重建的四层配置。](/images/posts/cncf/218-local-env-as-code-is-it-possible-yet/02-build-vs-run.svg)
 
 ## 运行一个 IDE
 

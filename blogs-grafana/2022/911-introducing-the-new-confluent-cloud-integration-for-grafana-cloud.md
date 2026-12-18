@@ -20,20 +20,19 @@ Grafana Cloud 的集成清单里又多了一项：Confluent Cloud。这篇公告
 
 ---
 
-在 Grafana Labs，我们正在持续扩展 [Grafana Cloud 集成](/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt)这一平台能力，让连接和监控外部系统比以往任何时候都更简单。这些集成让你能在组织内回答「全局性」的问题，并把你的可观测性故事讲完整。
+在 Grafana Labs，我们正在持续扩展 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt)这一平台能力，让连接和监控外部系统比以往任何时候都更简单。这些集成让你能在组织内回答「全局性」的问题，并把你的可观测性故事讲完整。
 
-我们很高兴推出 Grafana Cloud 中最新可用的集成：[Confluent Cloud](/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=blog&plcmt=body-txt)。这是一个完全托管的集成，让你可以轻松地在 Grafana 里监控和可视化你的 [Confluent Cloud](https://www.confluent.io/) 平台资源。
+我们很高兴推出 Grafana Cloud 中最新可用的集成：[Confluent Cloud](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=blog&plcmt=body-txt)。这是一个完全托管的集成，让你可以轻松地在 Grafana 里监控和可视化你的 [Confluent Cloud](https://www.confluent.io/) 平台资源。
 
 ## Confluent Cloud + Grafana Cloud
 
 Confluent Cloud 是一个完全托管的云原生数据流平台，由 Apache Kafka® 的创始团队打造，开创了一类全新的数据基础设施——让数据流动起来。它的设计目标是成为「智能连接组织」，让来自多个来源的实时数据能在整个组织内持续流动。如果你还没在用 Confluent Cloud，[开始使用是免费的](https://www.confluent.io/get-started/)。
 
-通过 Confluent Cloud 集成，你可以在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中监控你所有的 Confluent 资源。只需点几下就能连接你的 Confluent Cloud 账号，开始导入 Kafka 集群、connector、ksqlDB 应用和 schema registry 的指标。我们可扩展的托管 [Grafana Cloud Metrics](/products/cloud/features/?pg=introducing-the-new-confluent-cloud-integration-for-grafana-cloud&plcmt=in-text#cloud-metrics) 服务兼容 Prometheus 指标——**无需 Agent，也无需自定义 exporter**。因此存放在 Grafana Cloud 中的数据可以长期保留，能用 PromQL 查询，并用预置的 Grafana dashboard 可视化。
+通过 Confluent Cloud 集成，你可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中监控你所有的 Confluent 资源。只需点几下就能连接你的 Confluent Cloud 账号，开始导入 Kafka 集群、connector、ksqlDB 应用和 schema registry 的指标。我们可扩展的托管 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=introducing-the-new-confluent-cloud-integration-for-grafana-cloud&plcmt=in-text#cloud-metrics) 服务兼容 Prometheus 指标——**无需 Agent，也无需自定义 exporter**。因此存放在 Grafana Cloud 中的数据可以长期保留，能用 PromQL 查询，并用预置的 Grafana dashboard 可视化。
 
 下图是这条指标链路：
 
-{{< figure src="/images/posts/grafana/911-introducing-the-new-confluent-cloud-integration-for-grafana-cloud/01-metrics-path.svg"
-    caption="Confluent Cloud 集成的指标链路：Grafana Cloud 用 scrape job 主动从 Metrics API 拉取，写入托管 Prometheus，再由预置 dashboard 呈现。" >}}
+![Confluent Cloud 集成的指标链路：Grafana Cloud 用 scrape job 主动从 Metrics API 拉取，写入托管 Prometheus，再由预置 dashboard 呈现。](/images/posts/grafana/911-introducing-the-new-confluent-cloud-integration-for-grafana-cloud/01-metrics-path.svg)
 
 ## 配置 Confluent Cloud 集成
 
@@ -71,7 +70,7 @@ dashboard 同时也会可视化 connector 的活动（如上），让你一眼�
 
 最后，它还会展示每个 schema registry 中包含的 KSQL stream 和 schema 的总览（如上所示）。
 
-与所有 Grafana Cloud 集成一样，采集到的 Confluent Cloud 指标存放在你托管的 Prometheus 服务中，因此你可以继续用 PromQL 构建新的 dashboard 和告警。想了解可用的指标详情，请查阅 [Confluent Cloud 集成文档](/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=introducing-the-new-confluent-cloud-integration-for-grafana-cloud&plcmt=in-text#metrics/?pg=blog&plcmt=body-txt)。
+与所有 Grafana Cloud 集成一样，采集到的 Confluent Cloud 指标存放在你托管的 Prometheus 服务中，因此你可以继续用 PromQL 构建新的 dashboard 和告警。想了解可用的指标详情，请查阅 [Confluent Cloud 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=introducing-the-new-confluent-cloud-integration-for-grafana-cloud&plcmt=in-text#metrics/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：这里说的「推送」是行文上的简化——实际数据流是 Grafana Cloud 按 scrape job 的配置，定期去 Confluent Cloud 的 Metrics API 拉数据，Confluent 并不会主动推。这也是为什么必须给 Grafana 一个带 **MetricsViewer**（只读指标）角色的 key：它只需要读指标，不需要改集群、发消息的权限。单独新建而不是复用现有 key，一是把权限收窄到最小，二是将来轮换或删除时不会牵动别处的业务。
 
@@ -79,11 +78,11 @@ dashboard 同时也会可视化 connector 的活动（如上），让你一眼�
 
 面向 Grafana Cloud 的新 Confluent Cloud 集成让监控你的 Confluent Cloud 环境变得前所未有的简单，只要几步操作。有了预置 dashboard，你只需关注最重要的那些指标——并在出问题时快速发现。
 
-想了解更多，请前往我们的 [Confluent Cloud 集成文档](/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=blog&plcmt=body-txt)。
+想了解更多，请前往我们的 [Confluent Cloud 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-confluent-cloud/?pg=blog&plcmt=body-txt)。
 
 我们很期待听到你的想法，欢迎在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 的 [#integrations](https://app.slack.com/client/T05675Y01/C02258LJ6HY) 频道给我们反馈！
 
-*来试试 Confluent Cloud 集成吧，就在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)——上手 metrics、logs、traces 和 dashboard 最省事的方式。看看我们慷慨的永久免费套餐和适配各种用例的方案，[立即注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*来试试 Confluent Cloud 集成吧，就在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)——上手 metrics、logs、traces 和 dashboard 最省事的方式。看看我们慷慨的永久免费套餐和适配各种用例的方案，[立即注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

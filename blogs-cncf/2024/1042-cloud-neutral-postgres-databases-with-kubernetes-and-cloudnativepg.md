@@ -101,8 +101,7 @@ Kubernetes 为基础设施与容器化工作负载带来了云中立，但在这
 
 下图是这个技术栈的分层结构：
 
-{{< figure src="/images/posts/cncf/1042-cloud-neutral-postgres-databases-with-kubernetes-and-cloudnativepg/01-stack-layers.svg"
-    caption="CloudNativePG 技术栈分层：上层是 PostgreSQL 集群的复制与备份能力，中间由 Operator 通过 CRD 声明式驱动，底层靠 Kubernetes 抹平裸金属、虚拟机与各家托管 K8s 的差异。" >}}
+![CloudNativePG 技术栈分层：上层是 PostgreSQL 集群的复制与备份能力，中间由 Operator 通过 CRD 声明式驱动，底层靠 Kubernetes 抹平裸金属、虚拟机与各家托管 K8s 的差异。](/images/posts/cncf/1042-cloud-neutral-postgres-databases-with-kubernetes-and-cloudnativepg/01-stack-layers.svg)
 
 此外，Kubernetes 的调度能力让用户可以[为 PostgreSQL 工作负载分配特定机器](https://cloudnative-pg.io/documentation/current/architecture/#reserving-nodes-for-postgresql-workloads)。通过[给节点打标签与污点、并在 CloudNativePG `Cluster` 资源上定义亲和规则与容忍](https://cloudnative-pg.io/documentation/current/scheduling/#isolating-postgresql-workloads)，PostgreSQL 可以在物理层面与其他应用完全隔离，同时在逻辑层面无缝集成。这种做法与[微服务数据库架构](https://www.gabrielebartolini.it/articles/2024/02/maximizing-microservice-databases-with-kubernetes-postgres-and-cloudnativepg/)相呼应——应用与其后端共存于同一个 Kubernetes namespace 中。
 
@@ -114,8 +113,7 @@ Kubernetes 为基础设施与容器化工作负载带来了云中立，但在这
 
 关于 Kubernetes 最常见的误解之一，是它只能在虚拟机上运行。实际上，Kubernetes 在不需要 hypervisor 的裸金属基础设施上运行得同样有效——甚至更高效。下图给出裸金属节点与虚拟机节点关键层次的简化视图。
 
-{{< figure src="/images/posts/cncf/1042-cloud-neutral-postgres-databases-with-kubernetes-and-cloudnativepg/02-baremetal-vs-vm.svg"
-    caption="同一个 Kubernetes，两种节点底座：裸金属省掉了 hypervisor 与网络卷这两层 I/O 转发，对有状态负载的意义远大于对无状态服务。" >}}
+![同一个 Kubernetes，两种节点底座：裸金属省掉了 hypervisor 与网络卷这两层 I/O 转发，对有状态负载的意义远大于对无状态服务。](/images/posts/cncf/1042-cloud-neutral-postgres-databases-with-kubernetes-and-cloudnativepg/02-baremetal-vs-vm.svg)
 
 直接在宿主机上运行时，容器可以充分榨取底层硬件，消除虚拟化的开销，甚至[相比虚拟机把效率与性能翻倍](https://thenewstack.io/does-kubernetes-really-perform-better-on-bare-metal-vs-vms/)。这对数据库这类有状态工作负载尤其重要——它们可以被部署在专用的裸金属 Kubernetes 节点上，并享受本地挂载存储带来的好处。这种配置为数据库专业人员创造了一个独特机会：用声明式配置无缝管理极度高性能、健壮的 shared-nothing PostgreSQL 集群架构。*（毕竟 CloudNativePG 的存在本身就源于我的团队在 2019 年末启动 Postgres 计划时做的第一个 fail-fast 实验，目的就是[测量 Kubernetes 在裸金属上的性能](https://www.enterprisedb.com/blog/local-persistent-volumes-and-postgresql-usage-kubernetes)——你可能已经猜到了，结果自己会说话。）*
 

@@ -78,7 +78,7 @@ ask 报价永远高于 bid 报价。交易者买入这个货币对的价格永�
 
 数据本身以两种格式分发：`zst` 压缩的 `csv` 和 parquet。每套数据每月/每年一个文件，各产生 269 个文件。这些数据集位于 S3 bucket `s3://datasets-documentation/forex/parquet/year_month` 和 `s3://datasets-documentation/forex/csv/year_month/` 下。
 
-{{< figure src="/images/posts/clickhouse/blog-0499-getting-data-into-clickhouse-part-3-s3/01-flow.svg" caption="S3 的两条路：s3()/s3Cluster() 把 S3 当外部表就地扫，INSERT SELECT 把数据搬进 MergeTree 换取主键跳数——同一份数据、同一套 SQL，代价差 20–100 倍。" >}}
+![S3 的两条路：s3()/s3Cluster() 把 S3 当外部表就地扫，INSERT SELECT 把数据搬进 MergeTree 换取主键跳数——同一份数据、同一套 SQL，代价差 20–100 倍。](/images/posts/clickhouse/blog-0499-getting-data-into-clickhouse-part-3-s3/01-flow.svg)
 
 ## 就地查询数据
 

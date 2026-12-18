@@ -44,7 +44,7 @@ HyperContainer 把一个由轻量应用容器组成的 Pod 包起来，并在 Po
 
 下图对比两种 Pod 的隔离边界：
 
-{{< figure src="/images/posts/kubernetes/079-hypernetes-security-and-multi-tenancy-in-kubernetes/01-compare.svg" caption="同一个 Pod 抽象，边界实现不同：左侧靠内核特性共享宿主内核，右侧靠 hypervisor 拿到独立 guest 内核。" >}}
+![同一个 Pod 抽象，边界实现不同：左侧靠内核特性共享宿主内核，右侧靠 hypervisor 拿到独立 guest 内核。](/images/posts/kubernetes/079-hypernetes-security-and-multi-tenancy-in-kubernetes/01-compare.svg)
 
 这个模型与 Kubernetes 配合得很好。HyperContainer 与 Kubernetes 的集成——正如标题所示——就构成了 [Hypernetes](https://github.com/hyperhq/hypernetes) 项目。
 
@@ -96,7 +96,7 @@ spec:
   network: net1
 ```
 
-如果一个 Namespace 没有 `network` spec，它就会改用 Kubernetes 默认的网络模型，包括默认的 kube-proxy。所以如果用户在关联了 Network 的 Namespace 里创建 Pod，Hypernetes 会遵循 [Kubernetes Network Plugin Model](/docs/admin/network-plugins/) 为该 Pod 配置 Neutron 网络。下面是一个高层示意：
+如果一个 Namespace 没有 `network` spec，它就会改用 Kubernetes 默认的网络模型，包括默认的 kube-proxy。所以如果用户在关联了 Network 的 Namespace 里创建 Pod，Hypernetes 会遵循 [Kubernetes Network Plugin Model](https://kubernetes.io/docs/admin/network-plugins/) 为该 Pod 配置 Neutron 网络。下面是一个高层示意：
 
 Hypernetes 使用一个独立的 gRPC handler，名为 kubestack，把 Kubernetes 的 Pod 请求翻译成 Neutron 网络 API 调用。此外，kubestack 还负责另一个重要的网络特性：多租户 Service 代理。
 

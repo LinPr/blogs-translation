@@ -23,17 +23,17 @@
 
 结果就是：一个更快的、分页的告警规则页面，能处理数万条规则，配有强大的筛选下拉框和已保存的搜索，让你快速回到最关心的视图。与之并列，我们为你的运营工作新增了一个专门的告警活动页面（alert activity page），提供分组、时间线和侧滑详情，帮你在不必翻查配置的情况下解决事故。
 
-这段从简单列表到专门运营工作台的旅程，体现了我们的承诺：让 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 不只是一个配置工具，而是一个日常运营中枢，让你值班的生活稍微轻松一点。
+这段从简单列表到专门运营工作台的旅程，体现了我们的承诺：让 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 不只是一个配置工具，而是一个日常运营中枢，让你值班的生活稍微轻松一点。
 
 继续读下去，了解每项改动如何加速常见的运维工作流，以及你今天如何开始用上它们。
 
 ## Alert rules v2：一个新的基础
 
-这段旅程中的第一个重要里程碑是 [alert rules v2](/docs/grafana/latest/alerting/monitor-status/view-alert-rules/?pg=blog&plcmt=body-txt) 的发布。对需要管理数千乃至数万条告警规则的用户来说，之前的版本太慢、太杂乱。我们需要一个能扩展的基础。
+这段旅程中的第一个重要里程碑是 [alert rules v2](https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-rules/?pg=blog&plcmt=body-txt) 的发布。对需要管理数千乃至数万条告警规则的用户来说，之前的版本太慢、太杂乱。我们需要一个能扩展的基础。
 
 Alert rules v2 引入了更清爽的分页界面，专为处理大量规则而设计，同时不牺牲速度。它改进了元数据的展示方式、精简了导航，确保即便在最大的环境中，UI 也能保持响应迅速且直观。
 
-想更细致了解这一阶段引入的具体改动与特性，请看我们的[专门博客，涵盖所有细节](/blog/new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana/?pg=blog&plcmt=body-txt)。
+想更细致了解这一阶段引入的具体改动与特性，请看我们的[专门博客，涵盖所有细节](https://grafana.com/blog/new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana/?pg=blog&plcmt=body-txt)。
 
 ## 更精细的筛选体验
 

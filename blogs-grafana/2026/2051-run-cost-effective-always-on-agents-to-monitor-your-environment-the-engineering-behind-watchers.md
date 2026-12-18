@@ -64,8 +64,7 @@ Watchers 盯住你关心的某一个东西，比如一个服务、一个依赖�
 
 这个工作流大致如下：
 
-{{< figure src="/images/posts/grafana/2051-run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/01-run-loop.svg"
-    caption="一个 watcher 的一轮：校准 agent 只跑一次并写下检查与基线，之后每轮由纯代码执行检查、把结果压成摘要，再交给一次无工具的小模型调用做判断。" >}}
+![一个 watcher 的一轮：校准 agent 只跑一次并写下检查与基线，之后每轮由纯代码执行检查、把结果压成摘要，再交给一次无工具的小模型调用做判断。](/images/posts/grafana/2051-run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/01-run-loop.svg)
 
 > 💡 **译注**：这个拆分的洞察力在于它识别出「**LLM 的成本主要来自探索，而不是判断**」。一次 agentic 调查之所以贵，是因为模型要反复调用工具、读结果、再决定下一步——每一轮工具调用都会把上下文重新送进模型，token 消耗是平方级增长的。而「判断这个指标偏高是否值得告警」是一个封闭问题：输入已经被压缩成几十行摘要，模型只需要输出一个结构化判定。作者的做法本质上是**把「探索」这个昂贵的阶段从热路径上挪走**，让它只发生一次（校准时），并且把人（用户）的判断也吸收进校准过程。这也解释了为什么校准可以「最多几分钟」却不心疼——它对应的是一天 144 次运行里的 1 次。另一个值得注意的细节是「日志模式跟踪」：Loki 的 patterns API 在写入时就已经把日志行聚成模式，watcher 只需要跨轮维护一份模式清单，就能发现「新出现的模式」和「已知模式频率翻倍」。这是把**存储层的既有能力**复用成低成本的异常检测，而不是让模型去读原始日志——后者在成本上完全不可行。
 
@@ -110,8 +109,7 @@ Watchers 盯住你关心的某一个东西，比如一个服务、一个依赖�
 
 下图对比了两种做法的成本结构差异：
 
-{{< figure src="/images/posts/grafana/2051-run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/02-cost-shape.svg"
-    caption="自建方案把每一轮都当成一次完整调查，成本随轮次线性放大；Watchers 把智能压缩到「校准一次 + 每轮一次窄判定」，成本只随运行频率与监控范围变化。" >}}
+![自建方案把每一轮都当成一次完整调查，成本随轮次线性放大；Watchers 把智能压缩到「校准一次 + 每轮一次窄判定」，成本只随运行频率与监控范围变化。](/images/posts/grafana/2051-run-cost-effective-always-on-agents-to-monitor-your-environment-the-engineering-behind-watchers/02-cost-shape.svg)
 
 Watchers 在 2026-12-01 之前免费。之后它们会消耗你所在计划每月 system-initiated 的额度（与其他自动化工作共享），并按 Assistant 的 token 用量计费。更多信息见 [Grafana Assistant 定价](https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/assistant/?pg=always-on-agents-for-less-than-10-a-month&plcmt=in-text)。
 

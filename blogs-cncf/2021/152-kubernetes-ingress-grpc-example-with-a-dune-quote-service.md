@@ -263,7 +263,7 @@ spec:
 
 下图把这条链路上每一跳的协议串起来看：
 
-{{< figure src="/images/posts/cncf/152-kubernetes-ingress-grpc-example-with-a-dune-quote-service/01-flow.svg" caption="外部 gRPC 客户端的请求先以 gRPCS 抵达 Kong Gateway（443），由 Ingress 规则路由到 dune-quote-service，Service 用 grpcs 协议转发到 9001 端口的 Pod；容器内的 gRPC server 再以 TLS 证书校验身份。" >}}
+![外部 gRPC 客户端的请求先以 gRPCS 抵达 Kong Gateway（443），由 Ingress 规则路由到 dune-quote-service，Service 用 grpcs 协议转发到 9001 端口的 Pod；容器内的 gRPC server 再以 TLS 证书校验身份。](/images/posts/cncf/152-kubernetes-ingress-grpc-example-with-a-dune-quote-service/01-flow.svg)
 
 ## 部署 Kubernetes 服务
 

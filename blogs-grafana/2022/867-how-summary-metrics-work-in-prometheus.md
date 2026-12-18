@@ -25,8 +25,7 @@
 
 summary 指标由 Prometheus 的客户端库实现，比如 [client\_golang](https://github.com/prometheus/client_golang) 或 [client\_java](https://github.com/prometheus/client_java)。你在自己的 REST 应用里调用这个库，库会替你算出分位数。
 
-{{< figure src="/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/01-flow.svg"
-    caption="summary 的全链路：应用调用 observe() 后，分位数在进程内由客户端库算好，Prometheus 每次抓取只搬走几个已经算完的数字。" >}}
+![summary 的全链路：应用调用 observe() 后，分位数在进程内由客户端库算好，Prometheus 每次抓取只搬走几个已经算完的数字。](/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/01-flow.svg)
 
 理解这些库底层用的算法并不容易。你会看到代码注释引用一篇研究论文，叫[《Effective computation of biased quantiles over data streams》](http://dimacs.rutgers.edu/~graham/pubs/html/CormodeKornMuthukrishnanSrivastava05.html)，作者是 Graham *Cormode*、Flip *Korn*、S. *Muthukrishnan* 和 Divesh *Srivastava*。按四位作者姓氏首字母，它通常被简称为 *CKMS*。如果你跟我一样，会觉得那篇论文很难读。
 
@@ -36,7 +35,7 @@ summary 指标由 Prometheus 的客户端库实现，比如 [client\_golang](htt
 
 不需要。你完全可以在不了解内部实现的情况下使用 summary 指标。测量延迟时还有别的东西值得了解，比如[什么时候用 summary、什么时候用 histogram](https://prometheus.io/docs/practices/histograms/)，但计算分位数用的算法不在此列。
 
-不过，往引擎盖底下看一眼还是挺有意思的；而且理解 CKMS 算法怎么工作，能帮你在监控[延迟](/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-summary-metrics-work-in-prometheus&plcmt=in-text)或其他分布时避开几个常见的坑。
+不过，往引擎盖底下看一眼还是挺有意思的；而且理解 CKMS 算法怎么工作，能帮你在监控[延迟](https://grafana.com/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-summary-metrics-work-in-prometheus&plcmt=in-text)或其他分布时避开几个常见的坑。
 
 ## 术语
 
@@ -77,8 +76,7 @@ summary 指标由 Prometheus 的客户端库实现，比如 [client\_golang](htt
 
 用这种编码方式，上面那张样本表的节点就长这样：
 
-{{< figure src="/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/03-data-model.svg"
-    caption="压缩样本表的数据模型：每个节点只存 value、g、delta，插入新值时只改相邻节点的 g，不必把右侧所有 rank 全部加 1。" >}}
+![压缩样本表的数据模型：每个节点只存 value、g、delta，插入新值时只改相邻节点的 g，不必把右侧所有 rank 全部加 1。](/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/03-data-model.svg)
 
 用这种表示，我们插入新样本时不需要更新列表里已有的节点。
 
@@ -104,8 +102,7 @@ Summary.build("name", "help message")
 
 CKMS 算法定义了一个误差函数：在目标分位上保持严格上界，但越往左或往右，误差范围放得越宽。
 
-{{< figure src="/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/02-error-function.svg"
-    caption="误差函数：目标分位点 0.95 处只允许 ±0.01 的 rank 误差，越靠近两端允许误差越大——尾部宽松正是压缩率的来源。" >}}
+![误差函数：目标分位点 0.95 处只允许 ±0.01 的 rank 误差，越靠近两端允许误差越大——尾部宽松正是压缩率的来源。](/images/posts/grafana/867-how-summary-metrics-work-in-prometheus/02-error-function.svg)
 
 上图展示了目标分位为 0.95、允许误差为 0.01 时的误差函数。也就是说，实际结果会落在 0.94 分位到 0.96 分位之间。
 

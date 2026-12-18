@@ -49,8 +49,7 @@
 
 下图说明可观测性在平台分层中的位置——它不是最上面的一层功能，而是横切各层的能力：
 
-{{< figure src="/images/posts/cncf/1063-platform-engineering-needs-observability-heres-why/01-platform-layers.svg"
-    caption="从开发者自助入口到底层基础设施，每一层都要被观测；平台团队既是可观测性的建设者，也是它的第一个用户。" >}}
+![从开发者自助入口到底层基础设施，每一层都要被观测；平台团队既是可观测性的建设者，也是它的第一个用户。](/images/posts/cncf/1063-platform-engineering-needs-observability-heres-why/01-platform-layers.svg)
 
 ### 基础设施管理
 
@@ -82,8 +81,7 @@
 
 下图把两者的分工摆在一起：
 
-{{< figure src="/images/posts/cncf/1063-platform-engineering-needs-observability-heres-why/02-monitoring-vs-observability.svg"
-    caption="监控与可观测性不是替代关系：前者按已知阈值把你叫醒，后者让你能顺着请求链路解释清楚问题出在哪一环。" >}}
+![监控与可观测性不是替代关系：前者按已知阈值把你叫醒，后者让你能顺着请求链路解释清楚问题出在哪一环。](/images/posts/cncf/1063-platform-engineering-needs-observability-heres-why/02-monitoring-vs-observability.svg)
 
 ### 真实用例
 

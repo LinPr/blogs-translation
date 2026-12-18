@@ -24,11 +24,11 @@
 
 通过持续关注诸如「在特定项目上工作了多少时间」「在特定技术上花了多少时间」这类指标，我能更好地理解自己的工作流，也能发现潜在的瓶颈和可以优化的环节。不仅如此，把开发指标可视化到仪表盘上，还让我能方便地向雇主、朋友和同行透明地展示自己在做什么。
 
-这篇博客中，我会解释如何用 VSCode Exporter 追踪指标；如何用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 展示指标；以及如何在 Grafana 中用 [Public Dashboards](/docs/grafana/next/dashboards/dashboard-public/?pg=blog&plcmt=body-txt) 功能把它们分享出去。
+这篇博客中，我会解释如何用 VSCode Exporter 追踪指标；如何用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 展示指标；以及如何在 Grafana 中用 [Public Dashboards](https://grafana.com/docs/grafana/next/dashboards/dashboard-public/?pg=blog&plcmt=body-txt) 功能把它们分享出去。
 
 ## VSCode Exporter 是什么？
 
-VSCode Exporter 是一个强大的工具，让你直接在 Visual Studio Code（VS Code）编辑器里追踪各种开发指标。它的工作方式是分析编辑器事件，并把数据以 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 兼容格式导出。
+VSCode Exporter 是一个强大的工具，让你直接在 Visual Studio Code（VS Code）编辑器里追踪各种开发指标。它的工作方式是分析编辑器事件，并把数据以 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 兼容格式导出。
 
 用 VSCode Exporter，你可以追踪这些指标：
 
@@ -48,14 +48,13 @@ VSCode Exporter 默认会自动把指标导出到一个 Prometheus 兼容端点�
 
 ## 用 Grafana Agent 和 Grafana Cloud 展示指标
 
-配好 VSCode Exporter 之后，你就可以用 [Grafana Agent](/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt) 采集这些指标，并把它们导出到一个 Prometheus 实例。再配合 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt)，你就能把它们展示在一个漂亮的仪表盘上。
+配好 VSCode Exporter 之后，你就可以用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt) 采集这些指标，并把它们导出到一个 Prometheus 实例。再配合 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt)，你就能把它们展示在一个漂亮的仪表盘上。
 
 整条链路只有四段，每一段之间都是标准接口，因此可以逐段替换：
 
-{{< figure src="/images/posts/grafana/1153-how-to-track-development-metrics-with-vscode-exporter-grafana-agent-and-grafana-cloud/01-metrics-pipeline.svg"
-    caption="开发指标采集链路：VS Code 扩展在 9931 端口暴露 Prometheus 兼容指标，Grafana Agent 抓取后经 remote_write 推到 Grafana Cloud，最终由 Public Dashboards 对外展示。" >}}
+![开发指标采集链路：VS Code 扩展在 9931 端口暴露 Prometheus 兼容指标，Grafana Agent 抓取后经 remote_write 推到 Grafana Cloud，最终由 Public Dashboards 对外展示。](/images/posts/grafana/1153-how-to-track-development-metrics-with-vscode-exporter-grafana-agent-and-grafana-cloud/01-metrics-pipeline.svg)
 
-要开始用 Grafana Agent，你需要在与 VS Code 相同的机器上安装它。按 [Grafana 提供的安装说明](/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)操作即可。
+要开始用 Grafana Agent，你需要在与 VS Code 相同的机器上安装它。按 [Grafana 提供的安装说明](https://grafana.com/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)操作即可。
 
 之后，你需要把它配置成从你的 Prometheus 端点采集指标。在 Grafana Agent 配置文件中加入如下配置：
 
@@ -86,7 +85,7 @@ metrics:
 
 要确认你的用户名和 URL，先进入 **Cloud Portal**，然后在 Prometheus 区块里点击 **Send Metrics**。
 
-接下来，你需要在 Grafana Cloud 中创建一个仪表盘来展示指标。登录 Grafana Cloud 账号，点击 **Create Dashboard** 按钮。然后你就可以往仪表盘里添加各种面板，以最符合你使用场景的方式展示指标。如果你不知道从哪开始，可以试试[这个基础的 VSCode Exporter 仪表盘](/grafana/dashboards/18169-vscode-exporter/?pg=blog&plcmt=body-txt)。
+接下来，你需要在 Grafana Cloud 中创建一个仪表盘来展示指标。登录 Grafana Cloud 账号，点击 **Create Dashboard** 按钮。然后你就可以往仪表盘里添加各种面板，以最符合你使用场景的方式展示指标。如果你不知道从哪开始，可以试试[这个基础的 VSCode Exporter 仪表盘](https://grafana.com/grafana/dashboards/18169-vscode-exporter/?pg=blog&plcmt=body-txt)。
 
 我自己创建的下方这个仪表盘，展示了我在工作上花了多少时间（一个面板按项目展示，另一个按文件扩展名细分），以及我在编辑、调试或编译上花了多少时间。里面还有代码行变更的数据，可以按一天中的具体时段可视化，也可以按选定时间范围看总量。
 
@@ -96,7 +95,7 @@ metrics:
 
 ## 分享你的仪表盘
 
-[Grafana 9.1](/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt) 发布时带来的很棒的新增功能之一，就是 [Public Dashboards 功能](/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=how-to-track-development-metrics-with-vscode-exporter-grafana-agent-and-grafana-cloud&plcmt=in-text)。用起来很简单：创建好仪表盘后，点击 **Share** 按钮，选择 **Public dashboard**，确认窗口里的声明，然后打开 **Enabled** 开关。
+[Grafana 9.1](https://grafana.com/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt) 发布时带来的很棒的新增功能之一，就是 [Public Dashboards 功能](https://grafana.com/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=how-to-track-development-metrics-with-vscode-exporter-grafana-agent-and-grafana-cloud&plcmt=in-text)。用起来很简单：创建好仪表盘后，点击 **Share** 按钮，选择 **Public dashboard**，确认窗口里的声明，然后打开 **Enabled** 开关。
 
 ## 最后的一些想法
 
@@ -106,7 +105,7 @@ metrics:
 
 希望这篇文章对你有帮助。如果你想了解更多我在做的事，欢迎[看看我的仪表盘](https://guicaulada.grafana.net/public-dashboards/e00f2ad838544b02826e8c075c05df45)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路和仪表盘最简单的方式。我们有慷慨的永久免费额度，以及适配各种使用场景的套餐。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路和仪表盘最简单的方式。我们有慷慨的永久免费额度，以及适配各种使用场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

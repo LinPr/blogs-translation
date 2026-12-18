@@ -60,7 +60,7 @@ Grafana 2.5 附带一个新的 CloudWatch 数据源，让你可以直接在 Graf
 
 ### Prometheus
 
-Grafana 2.5 附带一个新的 [Prometheus](/oss/prometheus/?pg=grafana-2-5-released&plcmt=in-text) 数据源，让你可以查询并可视化存储在 Prometheus 中的数据。
+Grafana 2.5 附带一个新的 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-2-5-released&plcmt=in-text) 数据源，让你可以查询并可视化存储在 Prometheus 中的数据。
 
 ### 混用不同数据源
 
@@ -68,7 +68,7 @@ Grafana 2.5 附带一个新的 [Prometheus](/oss/prometheus/?pg=grafana-2-5-rele
 
 > 💡 **译注**：这条改动看似只是加了一个下拉选项，实际动的是数据模型。此前 Grafana 假定「一个 panel = 一个数据源」，panel 上的所有 query 共用同一个连接、同一套查询编辑器；`-- Mixed --` 把 datasource 字段下沉到每条 target（query）对象里，渲染时再按 target 分别向对应插件发起请求。所以它真正的能力边界是「同一根 X 轴」：多个后端的时间范围、采样间隔、时区都必须自行对齐，Grafana 只负责把返回的 series 合并到同一张图上，不会替你重采样，也不会把不同后端的 NULL 补齐。混用越好用，越容易画出时间戳错位却看不出错的图。
 
-{{< figure src="/images/posts/grafana/016-grafana-2-5-released/01-mixed-datasources.svg" caption="`-- Mixed --` 的作用点：数据源由 panel 级下移到 query 级，三条 query 各走自己的插件与后端，返回的 series 再合并进同一个 Graph panel。" >}}
+![`-- Mixed --` 的作用点：数据源由 panel 级下移到 query 级，三条 query 各走自己的插件与后端，返回的 series 再合并进同一个 Graph panel。](/images/posts/grafana/016-grafana-2-5-released/01-mixed-datasources.svg)
 
 ### 面板缩放手柄
 
@@ -83,7 +83,7 @@ Grafana 2.5 附带一个新的 [Prometheus](/oss/prometheus/?pg=grafana-2-5-rele
 - 用户注册流程可以（如果启用）包含一个邮箱验证步骤
 - 更多信息见 [#2353](https://github.com/grafana/grafana/issues/2353)
 
-{{< figure src="/images/posts/grafana/016-grafana-2-5-released/02-invite-flow.svg" caption="2.5 的邀请链路：org admin 发起邀请后，被邀请人凭链接自助注册，邮箱验证只在实例开启该选项时插入，注册完成即自动进入发出邀请的 org。" >}}
+![2.5 的邀请链路：org admin 发起邀请后，被邀请人凭链接自助注册，邮箱验证只在实例开启该选项时插入，注册完成即自动进入发出邀请的 org。](/images/posts/grafana/016-grafana-2-5-released/02-invite-flow.svg)
 
 ### 其他改进
 

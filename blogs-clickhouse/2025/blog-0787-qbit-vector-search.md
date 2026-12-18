@@ -133,7 +133,7 @@ QBit 是一种新的数据结构，它能存储 `BFloat16`、`Float32` 和 `Floa
 | **速度** | 慢 | 快 | 可调 |
 | **其他** | 量化：要么更占空间，要么精度不可逆 | 索引必须装进内存，且必须预先构建 | 仍是 O(#records) |
 
-{{< figure src="/images/posts/clickhouse/blog-0787-qbit-vector-search/01-flow.svg" caption="QBit 的写入与查询路径：插入时把向量按位转置成 64 个 FixedString(1) 并打包成 Tuple，查询时只读前 N 组位平面即可得到 N 位精度的数值，落盘数据本身始终不变。" >}}
+![QBit 的写入与查询路径：插入时把向量按位转置成 64 个 FixedString(1) 并打包成 Tuple，查询时只读前 N 组位平面即可得到 N 位精度的数值，落盘数据本身始终不变。](/images/posts/clickhouse/blog-0787-qbit-vector-search/01-flow.svg)
 
 ## QBit 深入
 

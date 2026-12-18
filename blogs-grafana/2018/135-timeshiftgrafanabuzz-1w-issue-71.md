@@ -46,7 +46,7 @@
 
 #### 博客圈精选
 
-[**Grafana v5.4 稳定版发布！**](/blog/2018/12/03/grafana-v5.4-released/?utm_source=blog&utm_campaign=timeshift_71&pg=timeshiftgrafanabuzz-1w-issue-71&plcmt=in-text)：这篇发布博客重点介绍了 Grafana v5.4 包含的主要增强，以及新功能该怎么用。
+[**Grafana v5.4 稳定版发布！**](https://grafana.com/blog/2018/12/03/grafana-v5.4-released/?utm_source=blog&utm_campaign=timeshift_71&pg=timeshiftgrafanabuzz-1w-issue-71&plcmt=in-text)：这篇发布博客重点介绍了 Grafana v5.4 包含的主要增强，以及新功能该怎么用。
 
 [**用 Prometheus 和 Grafana 一步步监控 Cassandra**](https://blog.pythian.com/step-step-monitoring-cassandra-prometheus-grafana/)：这份分步指南讲的是如何在虚拟机上用 Prometheus 和 Grafana 监控 Cassandra 集群。
 
@@ -79,7 +79,7 @@
             KubeCon + CloudNativeCon North America 2018 | 华盛顿州西雅图 - 2018 年 12 月 10-13 日：
             David Kaltschmidt：用 Grafana 走完通向完整可观测性的 OSS 之路 - Grafana 正在“走下墙头”。为了让它更适合交互式调试，David 和他的团队已经集成了可观测性的两根支柱——指标和日志。他们目前正在加入 tracing，以补全故障响应的完整体验。所有这些，都是为了在被 paged 之后那关键的几分钟里，把上下文切换的成本降到最低。
 
-            这场演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](/oss/prometheus/) 提供指标。借助它的 histogram，可以提取出请求延迟，用来标注来自 Jaeger 的每一个 tracing span。Grafana 还会确保日志聚合系统里的日志行带上 span 和 trace ID，反过来也一样：把记录下来的值关联到 span 上。
+            这场演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](https://grafana.com/oss/prometheus/) 提供指标。借助它的 histogram，可以提取出请求延迟，用来标注来自 Jaeger 的每一个 tracing span。Grafana 还会确保日志聚合系统里的日志行带上 span 和 trace ID，反过来也一样：把记录下来的值关联到 span 上。
 
             David 会展示这些 OSS 组件应该怎样部署，才能在一场好用的交互体验里实现完整可观测性，从而省下宝贵的时间。
 
@@ -104,7 +104,7 @@
 
 又一期 TimeShift 到此结束。你觉得怎么样？还有别的类型的内容想在这里看到吗？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_71&pg=timeshiftgrafanabuzz-1w-issue-71&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_71&pg=timeshiftgrafanabuzz-1w-issue-71&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_71&pg=timeshiftgrafanabuzz-1w-issue-71&plcmt=in-text)。
 
 ## 总结
 

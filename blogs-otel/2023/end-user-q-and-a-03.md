@@ -20,13 +20,13 @@
 
 ---
 
-2023 年 5 月 25 日星期四，OpenTelemetry（OTel）终端用户工作组举办了 2023 年第三次[终端用户问答 session](/community/end-user/interviews-feedback/)。由于 KubeCon Europe 我们停了一段时间，现在我们回来了！这一系列是与在生产环境中使用 OpenTelemetry 的团队的月度轻松讨论。目标是了解更多关于他们的环境、成功经验和面临的挑战，并与社区分享，以便我们共同让 OpenTelemetry 变得更棒！
+2023 年 5 月 25 日星期四，OpenTelemetry（OTel）终端用户工作组举办了 2023 年第三次[终端用户问答 session](https://opentelemetry.io/community/end-user/interviews-feedback/)。由于 KubeCon Europe 我们停了一段时间，现在我们回来了！这一系列是与在生产环境中使用 OpenTelemetry 的团队的月度轻松讨论。目标是了解更多关于他们的环境、成功经验和面临的挑战，并与社区分享，以便我们共同让 OpenTelemetry 变得更棒！
 
 这个月，我与 [Iris Dyrmishi](https://www.linkedin.com/in/iris-dyrmishi-b15a9a164/) 进行了交谈，她是 [Farfetch](https://www.farfetch.com) 的 Platform Engineer。
 
 ## 概览
 
-Iris 非常热爱[可观测性](/docs/concepts/observability-primer/)和 OpenTelemetry，她对这两个主题的热爱极具感染力。
+Iris 非常热爱[可观测性](https://opentelemetry.io/docs/concepts/observability-primer/)和 OpenTelemetry，她对这两个主题的热爱极具感染力。
 
 在本次 session 中，Iris 分享了：
 
@@ -46,11 +46,11 @@ Iris 最初作为软件工程师开始职业生涯，专注于后端开发。后
 
 ### 你是怎么听说 OpenTelemetry 的？
 
-Iris 最初在 LinkedIn 上听说 OpenTelemetry。她当时工作的公司没有使用 [traces](/docs/concepts/signals/traces/)，开始探索使用 traces 的可能性并寻找 tracing 解决方案。在阅读了 OpenTelemetry 后，Iris 为她的经理创建了一个小型概念验证（POC）。虽然那个角色的 POC 没有进一步推进，但当 Iris 加入 Farfetch 后 OpenTelemetry 再次出现时，她抓住了与之合作的机会。
+Iris 最初在 LinkedIn 上听说 OpenTelemetry。她当时工作的公司没有使用 [traces](https://opentelemetry.io/docs/concepts/signals/traces/)，开始探索使用 traces 的可能性并寻找 tracing 解决方案。在阅读了 OpenTelemetry 后，Iris 为她的经理创建了一个小型概念验证（POC）。虽然那个角色的 POC 没有进一步推进，但当 Iris 加入 Farfetch 后 OpenTelemetry 再次出现时，她抓住了与之合作的机会。
 
 ### Farfetch 的架构是怎样的？OpenTelemetry 如何提供帮助？
 
-Farfetch 目前有 2000 名工程师，架构复杂多样，包括云原生、Kubernetes 和虚拟机，运行在三个不同的云提供商上。来自各处的大量信息缺乏标准化收集方式。例如，Prometheus 主要用作收集 metrics 的标准；但在某些情况下，工程师发现 Prometheus 不适合他们的需求。随着 OpenTelemetry 的引入，Farfetch 能够标准化 [metrics](/docs/concepts/signals/metrics/) 和 [traces](/docs/concepts/signals/traces/) 的收集，并使他们能够从以前无法收集信号的服务中收集[遥测信号](/docs/concepts/signals/)。
+Farfetch 目前有 2000 名工程师，架构复杂多样，包括云原生、Kubernetes 和虚拟机，运行在三个不同的云提供商上。来自各处的大量信息缺乏标准化收集方式。例如，Prometheus 主要用作收集 metrics 的标准；但在某些情况下，工程师发现 Prometheus 不适合他们的需求。随着 OpenTelemetry 的引入，Farfetch 能够标准化 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 和 [traces](https://opentelemetry.io/docs/concepts/signals/traces/) 的收集，并使他们能够从以前无法收集信号的服务中收集[遥测信号](https://opentelemetry.io/docs/concepts/signals/)。
 
 ### 能否描述一下 Farfetch 的构建和部署流程？
 
@@ -87,15 +87,15 @@ Iris 和她的团队计划从 2023 年 1 月开始使用 OpenTelemetry。这包�
 - 仍然在很大程度上依赖 Prometheus 和 Jaeger 分别生成 metrics 和 traces
 - 并非所有应用都已使用 OpenTelemetry 插桩
 
-尽管如此，Iris 和她的团队正在利用 [OpenTelemetry Collector](/docs/collector/) 的能力来收集和发送 metrics 和 traces 到各种可观测性后端。自从她和她的团队开始使用 OpenTelemetry 以来，他们开始插桩更多 traces。事实上，在当前设置下，Iris 高兴地报告说，他们从处理每秒 1,000 个 span 增长到了处理每秒 40,000 个 span！
+尽管如此，Iris 和她的团队正在利用 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 的能力来收集和发送 metrics 和 traces 到各种可观测性后端。自从她和她的团队开始使用 OpenTelemetry 以来，他们开始插桩更多 traces。事实上，在当前设置下，Iris 高兴地报告说，他们从处理每秒 1,000 个 span 增长到了处理每秒 40,000 个 span！
 
 ### 你们目前如何收集 traces？
 
-Traces 通过[手动和自动插桩](/docs/concepts/instrumentation/)的组合来收集。
+Traces 通过[手动和自动插桩](https://opentelemetry.io/docs/concepts/instrumentation/)的组合来收集。
 
-一些应用通过 OpenTelemetry 手动插桩，其他一些仍使用[遗留的 OpenTracing [使用 shim](/docs/migration/opentracing/) 插桩。
+一些应用通过 OpenTelemetry 手动插桩，其他一些仍使用[遗留的 OpenTracing [使用 shim](https://opentelemetry.io/docs/migration/opentracing/) 插桩。
 
-OpenTelemetry Operator 正在被实施用于自动插桩 Java 和 .NET 代码。除其他功能外，[OTel Operator](/docs/platforms/kubernetes/operator/) 支持在 .NET、Java、Python 和 Node.js 中注入和[配置自动插桩](/docs/platforms/kubernetes/operator/automatic/#configure-automatic-instrumentation)。Iris 希望 Go 自动插桩能在不久的将来可用。要跟踪 Go 自动插桩的进展，请参见 [OpenTelemetry Go Automatic Instrumentation](https://github.com/open-telemetry/opentelemetry-go-instrumentation)。
+OpenTelemetry Operator 正在被实施用于自动插桩 Java 和 .NET 代码。除其他功能外，[OTel Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/) 支持在 .NET、Java、Python 和 Node.js 中注入和[配置自动插桩](https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/#configure-automatic-instrumentation)。Iris 希望 Go 自动插桩能在不久的将来可用。要跟踪 Go 自动插桩的进展，请参见 [OpenTelemetry Go Automatic Instrumentation](https://github.com/open-telemetry/opentelemetry-go-instrumentation)。
 
 虽然这将是一个漫长且耗时的过程，但团队的目标是让所有应用都使用 OpenTelemetry 插桩。
 
@@ -111,15 +111,15 @@ OTel Operator 仅部分用于生产环境，目前并非所有人都能使用。
 
 ### 你或你团队或 Farfetch 的任何人开始尝试 OTel Logging 了吗？
 
-Iris 已经尝试了一些 OTel [logging](/docs/concepts/signals/logs/)，主要是从 [Kafka topic](https://developer.confluent.io/learn-kafka/apache-kafka/topics/) 消费日志。这个实验还没有包括[日志关联](/docs/specs/otel/logs/#log-correlation)，但这是 Iris 想要进一步探索的。
+Iris 已经尝试了一些 OTel [logging](https://opentelemetry.io/docs/concepts/signals/logs/)，主要是从 [Kafka topic](https://developer.confluent.io/learn-kafka/apache-kafka/topics/) 消费日志。这个实验还没有包括[日志关联](https://opentelemetry.io/docs/specs/otel/logs/#log-correlation)，但这是 Iris 想要进一步探索的。
 
 由于 logs 尚未稳定，Iris 不期望 OTel logging 会很快投入 Farfetch 生产环境。Farfetch 有大量日志（比 traces 还多），所以他们不想在事情更稳定之前开始转换为 OTel logging。
 
-> **注意**：OTel logs 的某些部分已经稳定。详情请见[规范状态摘要](/docs/specs/status/#logging)。
+> **注意**：OTel logs 的某些部分已经稳定。详情请见[规范状态摘要](https://opentelemetry.io/docs/specs/status/#logging)。
 
 ### 你们如何收集 metrics 信号？
 
-自动插桩会发出一些 [OTLP](/docs/specs/otlp/) metrics；然而，大部分 metrics 仍来自 Prometheus。
+自动插桩会发出一些 [OTLP](https://opentelemetry.io/docs/specs/otlp/) metrics；然而，大部分 metrics 仍来自 Prometheus。
 
 团队目前使用 [Prometheus Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/c9585747e97d1ba5a0aae3bee72eaf76438951f4/receiver/prometheusreceiver/README.md?from_branch=main) 从 [Consul](https://consul.io) 中 scrape metrics。具体来说，他们使用 Consul 获取 target 和要 scrape 的端口。[Receiver 的 scrape 配置](https://github.com/prometheus/prometheus/blob/v2.28.1/docs/configuration/configuration.md#scrape_config)与 Prometheus 中相同，因此从 Prometheus 迁移到 Prometheus Receiver 相对容易（直接迁移）。
 
@@ -141,9 +141,9 @@ Iris 和团队还没有尝试过这个 beta 功能。
 
 ### 你们如何部署 OTel Collector？
 
-由于有这么多 Kubernetes 集群，拥有单个 OTel Collector 在负载和单点故障方面会成为瓶颈。团队目前每个 Kubernetes 集群有一个 [OpenTelemetry Collector agent](/docs/collector/deploy/agent/)。最终目标是用 [OTel Operator](/docs/platforms/kubernetes/operator/) 替换这些 agent，OTel Operator 允许你部署和配置 OTel Collector 并注入和配置自动插桩。
+由于有这么多 Kubernetes 集群，拥有单个 OTel Collector 在负载和单点故障方面会成为瓶颈。团队目前每个 Kubernetes 集群有一个 [OpenTelemetry Collector agent](https://opentelemetry.io/docs/collector/deploy/agent/)。最终目标是用 [OTel Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/) 替换这些 agent，OTel Operator 允许你部署和配置 OTel Collector 并注入和配置自动插桩。
 
-然后一切被发送到每个数据中心的中央 OTel Collector（即 [OTel Collector gateway](/docs/collector/deploy/gateway/)），在那里进行数据脱敏（使用 [transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/transformprocessor?from_branch=main) 或 [redaction processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/redactionprocessor?from_branch=main)）、数据采样（如 [tail sampling processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/tailsamplingprocessor?from_branch=main) 或 [probabilistic sample processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/probabilisticsamplerprocessor?from_branch=main)）等操作。然后将 traces 发送到 Grafana Tempo。
+然后一切被发送到每个数据中心的中央 OTel Collector（即 [OTel Collector gateway](https://opentelemetry.io/docs/collector/deploy/gateway/)），在那里进行数据脱敏（使用 [transform processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/transformprocessor?from_branch=main) 或 [redaction processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/redactionprocessor?from_branch=main)）、数据采样（如 [tail sampling processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/tailsamplingprocessor?from_branch=main) 或 [probabilistic sample processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/probabilisticsamplerprocessor?from_branch=main)）等操作。然后将 traces 发送到 Grafana Tempo。
 
 > 💡 **译注**：Tail Sampling（尾部采样）是一种在 trace 完整收集后根据整条 trace 的特征（如延迟、错误率等）决定是否采样的策略，相比 Head Sampling（在 trace 起点就做采样决定），它能更精准地保留有价值的 trace。OTel Collector 中的 tail sampling processor 实现了这一能力。
 
@@ -169,7 +169,7 @@ Iris 和团队还没有尝试过这个 beta 功能。
 
 ### 你知道有哪些团队在使用 span events 吗？
 
-> [Span event](/docs/concepts/signals/traces/#span-events) 在 trace 中提供额外的时点信息。它本质上是 span 内的一条结构化日志。
+> [Span event](https://opentelemetry.io/docs/concepts/signals/traces/#span-events) 在 trace 中提供额外的时点信息。它本质上是 span 内的一条结构化日志。
 
 目前没有，但这是他们想要探索的。当可观测性团队刚成立时，对 tracing 几乎没有兴趣。随着他们开始实施 OpenTelemetry 和 tracing，他们已将 traces 提升为一等公民，现在随着工程师开始看到 traces 的相关性，它引起了工程师的兴趣。
 
@@ -189,7 +189,7 @@ Farfetch 具有非常以可观测性为驱动的文化，可观测性团队几�
 
 ### 你们在 metrics 数据、trace 数据和 log 数据之间做关联吗？
 
-这是目前正在探索的内容。团队正在探索通过 OpenTelemetry 实现 [traces/metrics 关联（exemplars）](/docs/specs/otel/metrics/data-model/#exemplars)；然而，他们发现这种关联通过他们的 tracing 后端 Tempo 更容易实现。
+这是目前正在探索的内容。团队正在探索通过 OpenTelemetry 实现 [traces/metrics 关联（exemplars）](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exemplars)；然而，他们发现这种关联通过他们的 tracing 后端 Tempo 更容易实现。
 
 > 💡 **译注**：Exemplar 是将指标采样点与对应 trace 关联起来的机制，便于从指标下钻到具体请求链路。虽然 OTel 规范定义了 exemplar 标准，但部分后端（如 Tempo）也提供了自己的关联实现。
 
@@ -229,10 +229,10 @@ OpenTelemetry 一切关于社区，没有贡献者、维护者和用户，我们
 
 如果你有关于在你的组织中使用 OpenTelemetry 的故事想分享，我们很想听到！分享方式：
 
-- 加入 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的 [End Users Discussion Group 电话会议](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice session](/community/end-user/otel-in-practice/)
-- 报名参加我们的[每月访谈/反馈 session](/community/end-user/interviews-feedback/)
+- 加入 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的 [End Users Discussion Group 电话会议](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice session](https://opentelemetry.io/community/end-user/otel-in-practice/)
+- 报名参加我们的[每月访谈/反馈 session](https://opentelemetry.io/community/end-user/interviews-feedback/)
 - 加入 [OpenTelemetry LinkedIn 群组](https://www.linkedin.com/groups/14081251)
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/368f811f81c27798a031b4c92024ecdd65cddc19/README.md?from_branch=main#submitting-a-blog-post)上分享你的故事
 

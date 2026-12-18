@@ -60,8 +60,7 @@ Kubernetes 会产生不同的指标，帮助你理解不同系统层次上的性
 
 节点磁盘用量表示集群中每个节点在硬盘上占用的空间量。如果磁盘空间耗尽，节点上可能一个 Pod 都不剩。
 
-{{< figure src="/images/posts/cncf/1435-understanding-kubernetes-metrics-best-practices-for-effective-monitoring/01-metric-layers.svg"
-    caption="同一套集群的四层指标视角：集群层看整体水位，控制面层看决策链路是否跟得上，节点层决定 Pod 的存活与驱逐，Pod 层定位到具体工作负载。" >}}
+![同一套集群的四层指标视角：集群层看整体水位，控制面层看决策链路是否跟得上，节点层决定 Pod 的存活与驱逐，Pod 层定位到具体工作负载。](/images/posts/cncf/1435-understanding-kubernetes-metrics-best-practices-for-effective-monitoring/01-metric-layers.svg)
 
 ### 节点指标
 
@@ -215,8 +214,7 @@ kubectl apply -f https://github.com/kubernetes/kube-state-metrics/releases/lates
 
 这会把 Kube-State-Metrics 部署到你的集群中。你可以接着确认它是否在运行（原文此处附了一条校验命令，页面抓取时未保留）。
 
-{{< figure src="/images/posts/cncf/1435-understanding-kubernetes-metrics-best-practices-for-effective-monitoring/02-collection-path.svg"
-    caption="三类采集器的取数入口完全不同：Metrics Server 走 kubelet 的 Summary API 并汇总暴露，cAdvisor 内嵌在 kubelet 内直接暴露容器指标，Kube-State-Metrics 只 watch API Server 中的对象状态。" >}}
+![三类采集器的取数入口完全不同：Metrics Server 走 kubelet 的 Summary API 并汇总暴露，cAdvisor 内嵌在 kubelet 内直接暴露容器指标，Kube-State-Metrics 只 watch API Server 中的对象状态。](/images/posts/cncf/1435-understanding-kubernetes-metrics-best-practices-for-effective-monitoring/02-collection-path.svg)
 
 ### 结论
 

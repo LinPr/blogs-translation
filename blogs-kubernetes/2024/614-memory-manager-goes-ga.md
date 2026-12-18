@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- memory manager 随 Kubernetes **1.32 毕业为 GA**，自 v1.22 进入 Beta 以来已稳定运行十多个版本，是 [CPU Manager](/docs/tasks/administer-cluster/cpu-management-policies/) 的补充能力。
+- memory manager 随 Kubernetes **1.32 毕业为 GA**，自 v1.22 进入 Beta 以来已稳定运行十多个版本，是 [CPU Manager](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) 的补充能力。
 - 它在 kubelet 的工作负载准入流程中提供 **topology hint**，为 `Guaranteed` QoS 的 Pod 实现独占内存分配与 NUMA 对齐。
 - Beta 到 GA 之间的改动以**修 bug、内部重构、可观测性**为主，不是新功能堆叠。
 - 新增两个指标：`memory_manager_pinning_requests_total`（Pod 要求 pin 内存页的次数）与 `memory_manager_pinning_errors_total`（要求 pin 但分配失败的次数）。
@@ -22,16 +22,15 @@ memory manager 解决的是一个很具体的问题：当某个 Pod 需要独占
 
 ---
 
-随着 Kubernetes 1.32 发布，memory manager 正式毕业为普遍可用（GA），这标志着在为容器化应用实现高效、可预测的内存分配这条路上迈出了一个重要里程碑。自 Kubernetes v1.22 毕业为 beta 以来，memory manager 已经证明自己可靠、稳定，并且是 [CPU Manager](/docs/tasks/administer-cluster/cpu-management-policies/) 的良好补充特性。
+随着 Kubernetes 1.32 发布，memory manager 正式毕业为普遍可用（GA），这标志着在为容器化应用实现高效、可预测的内存分配这条路上迈出了一个重要里程碑。自 Kubernetes v1.22 毕业为 beta 以来，memory manager 已经证明自己可靠、稳定，并且是 [CPU Manager](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) 的良好补充特性。
 
-作为 kubelet 工作负载准入流程的一部分，memory manager 提供 topology hint 来优化内存分配与对齐。这让用户可以为 [Guaranteed](/docs/concepts/workloads/pods/pod-qos/#guaranteed) QoS 类的 Pod 分配独占内存。关于这个流程的更多细节，可以看 memory manager 进入 beta 时的那篇[博客](/blog/2021/08/11/kubernetes-1-22-feature-memory-manager-moves-to-beta/)。
+作为 kubelet 工作负载准入流程的一部分，memory manager 提供 topology hint 来优化内存分配与对齐。这让用户可以为 [Guaranteed](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#guaranteed) QoS 类的 Pod 分配独占内存。关于这个流程的更多细节，可以看 memory manager 进入 beta 时的那篇[博客](https://kubernetes.io/blog/2021/08/11/kubernetes-1-22-feature-memory-manager-moves-to-beta/)。
 
 自 Beta 以来引入的大多数变化是 bug 修复、内部重构与可观测性改进，例如指标与更好的日志。
 
 下图示意 memory manager 在 kubelet 准入流程中的位置：
 
-{{< figure src="/images/posts/kubernetes/614-memory-manager-goes-ga/01-admission-path.svg"
-    caption="memory manager 与 CPU manager 一样以 hint provider 身份参与：它给出内存侧的 topology hint，由 Topology Manager 汇总裁决是否对齐，最终由 kubelet 按裁决结果 pin 内存页。" >}}
+![memory manager 与 CPU manager 一样以 hint provider 身份参与：它给出内存侧的 topology hint，由 Topology Manager 汇总裁决是否对齐，最终由 kubelet 按裁决结果 pin 内存页。](/images/posts/kubernetes/614-memory-manager-goes-ga/01-admission-path.svg)
 
 ## 可观测性改进
 

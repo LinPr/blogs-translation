@@ -66,7 +66,7 @@ Snowflake [回应](https://www.snowflake.com/en/blog/engineering/efficient-snowf
 
 CostBench 度量整条分析链路上的成本性能：
 
-{{< figure src="/images/posts/clickhouse/blog-0797-real-time-analytics-cost-performance-snowflake-vs-clickhouse/01-flow.svg" caption="CostBench 计量的四段链路：写入、写入即有序、预聚合保鲜、持续查询，四段同时运行，成本必须一起结算。" >}}
+![CostBench 计量的四段链路：写入、写入即有序、预聚合保鲜、持续查询，四段同时运行，成本必须一起结算。](/images/posts/clickhouse/blog-0797-real-time-analytics-cost-performance-snowflake-vs-clickhouse/01-flow.svg)
 
 ① 新鲜数据持续到达。
 
@@ -315,7 +315,7 @@ Interactive Tables 目前[只在部分区域提供](https://docs.snowflake.com/e
 
 > 对原始 Interactive Table 我们使用 10 分钟的 target lag，它服务每小时一次的下钻工作负载。
 
-*（通过 Snowflake 托管的写入路径可以直接写入 Interactive Tables，我们[另外](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#outlook_more_paths_and_heavier_workloads)处理这条路径，因为它覆盖不到这里度量的预聚合路径。）*
+*（通过 Snowflake 托管的写入路径可以直接写入 Interactive Tables，我们[另外](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#outlook_more_paths_and_heavier_workloads)处理这条路径，因为它覆盖不到这里度量的预聚合路径。）*
 
 代码与文档：[标准 Snowflake 表](https://github.com/ClickHouse/CostBench/blob/main/full-path-realtime/quotes/snowflake/create.sql#L44)、[原始 Interactive Table](https://github.com/ClickHouse/CostBench/blob/6fb94fd628b100db69bc2bf9f8d6f149eec54601/full-path-realtime/quotes/snowflake/ops/setup_interactive.sh#L59)、[target lag 刷新行为](https://docs.snowflake.com/en/user-guide/interactive#specifying-auto-refresh-for-an-interactive-table)，以及 [insert-only 限制](https://docs.snowflake.com/en/user-guide/snowpipe-streaming/snowpipe-streaming-table-support#insert-only-operations)。
 
@@ -328,11 +328,11 @@ Interactive Tables 目前[只在部分区域提供](https://docs.snowflake.com/e
 > 我们使用 1 分钟的 target lag，这是可用的最小 target lag。
 > 这张表服务看板工作负载，所以我们要配置 Snowflake 允许的最新鲜的预聚合路径。
 
-这样我们就能把它与 ClickHouse 的增量物化视图对比——后者在写入路径上更新——并度量在 Snowflake 上尽可能贴近这种新鲜度模型要付多少成本。Snowflake 也提供 Interactive Materialized Views；我们[将会](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#outlook_more_paths_and_heavier_workloads)单独测那条路径。
+这样我们就能把它与 ClickHouse 的增量物化视图对比——后者在写入路径上更新——并度量在 Snowflake 上尽可能贴近这种新鲜度模型要付多少成本。Snowflake 也提供 Interactive Materialized Views；我们[将会](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#outlook_more_paths_and_heavier_workloads)单独测那条路径。
 
 我们最终用 Gen2 X-Large 仓库做刷新，因为 Small、Medium 和 Large 仓库都无法稳定地把预聚合刷新控制在 1 分钟 target lag 之内。
 
-代码与文档：[预聚合 Interactive Table](https://github.com/ClickHouse/CostBench/blob/6fb94fd628b100db69bc2bf9f8d6f149eec54601/full-path-realtime/quotes/snowflake/ops/setup_interactive.sh#L50)、[聚合查询](https://github.com/ClickHouse/CostBench/blob/6fb94fd628b100db69bc2bf9f8d6f149eec54601/full-path-realtime/quotes/snowflake/ops/setup_interactive.sh#L54)、[target lag 行为](https://docs.snowflake.com/en/user-guide/interactive#specifying-auto-refresh-for-an-interactive-table)、[Interactive Materialized Views](https://docs.snowflake.com/en/user-guide/interactive#materialized-view-support-for-interactive-tables)，以及[刷新体量对比](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#freshness_scheduled_refresh_has_to_keep_up)。
+代码与文档：[预聚合 Interactive Table](https://github.com/ClickHouse/CostBench/blob/6fb94fd628b100db69bc2bf9f8d6f149eec54601/full-path-realtime/quotes/snowflake/ops/setup_interactive.sh#L50)、[聚合查询](https://github.com/ClickHouse/CostBench/blob/6fb94fd628b100db69bc2bf9f8d6f149eec54601/full-path-realtime/quotes/snowflake/ops/setup_interactive.sh#L54)、[target lag 行为](https://docs.snowflake.com/en/user-guide/interactive#specifying-auto-refresh-for-an-interactive-table)、[Interactive Materialized Views](https://docs.snowflake.com/en/user-guide/interactive#materialized-view-support-for-interactive-tables)，以及[刷新体量对比](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#freshness_scheduled_refresh_has_to_keep_up)。
 
 ### **⑤ 交互式读取仓库** {#interactive_read_warehouse}
 
@@ -354,7 +354,7 @@ Interactive Tables 目前[只在部分区域提供](https://docs.snowflake.com/e
 
 ## 结果：ClickHouse 对比 Snowflake 标准表 {#results_clickhouse_vs_snowflake_standard_tables}
 
-首先，我们把 ClickHouse 与大多数客户今天能用的 Snowflake [配置](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#snowflake_setup_1_standard_tables_and_materialized_views)对比：标准表、标准物化视图、serverless clustering、serverless MV 刷新，以及 Gen2 仓库。
+首先，我们把 ClickHouse 与大多数客户今天能用的 Snowflake [配置](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#snowflake_setup_1_standard_tables_and_materialized_views)对比：标准表、标准物化视图、serverless clustering、serverless MV 刷新，以及 Gen2 仓库。
 
 ### 性能：持续写入下的延迟与新鲜度 {#performance_latency_and_freshness_under_continuous_ingest}
 
@@ -466,7 +466,7 @@ Snowflake 标准配置的得分**差 969 倍**。
 
 ## 结果：ClickHouse 对比 Snowflake Interactive Tables {#results_clickhouse_vs_snowflake_interactive_tables}
 
-上一节我们拿 ClickHouse 对比了 Snowflake 广泛可用的标准表路径。接下来，我们用同一套 CostBench 工作负载跑 Snowflake 的 [Interactive Tables 方案](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#snowflake_setup_2_interactive_tables)。
+上一节我们拿 ClickHouse 对比了 Snowflake 广泛可用的标准表路径。接下来，我们用同一套 CostBench 工作负载跑 Snowflake 的 [Interactive Tables 方案](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#snowflake_setup_2_interactive_tables)。
 
 工作负载、客户端行为、写入速率、查询计划与读侧 CPU 数量都不变。变的是 Snowflake 的服务路径：原始数据和预聚合数据现在都放在 Interactive Tables 里，由用户管理的仓库刷新，并由带大缓存的 Interactive Warehouse 提供服务。
 
@@ -554,7 +554,7 @@ Interactive Tables 让查询路径比 Snowflake 标准配置便宜，但成本�
 
 #### 查询成本：Interactive 表的读取更接近了 {#query_cost_interactive_table_reads_get_closer}
 
-查询成本方面，我们沿用标准配置那一节[描述](/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#query_cost_serving_the_same_schedule)过的逐秒运行时长归一化方法。
+查询成本方面，我们沿用标准配置那一节[描述](https://clickhouse.com/blog/real-time-analytics-cost-performance-snowflake-vs-clickhouse#query_cost_serving_the_same_schedule)过的逐秒运行时长归一化方法。
 
 下图展示 Interactive Tables 读负载的总累计运行时长与查询成本。
 

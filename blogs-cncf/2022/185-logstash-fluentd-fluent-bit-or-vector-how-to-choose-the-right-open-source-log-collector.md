@@ -55,7 +55,7 @@
 
 下面讨论具体的开源采集器及其关键特征。
 
-{{< figure src="/images/posts/cncf/185-logstash-fluentd-fluent-bit-or-vector-how-to-choose-the-right-open-source-log-collector/01-selection.svg" caption="日志采集器选型的两条主轴：左侧偏向处理能力与插件生态（Logstash 需 JVM、Fluentd 用 Ruby），右侧偏向资源效率（Fluent Bit 常驻内存典型小于 1MB、Vector 用 Rust）。" >}}
+![日志采集器选型的两条主轴：左侧偏向处理能力与插件生态（Logstash 需 JVM、Fluentd 用 Ruby），右侧偏向资源效率（Fluent Bit 常驻内存典型小于 1MB、Vector 用 Rust）。](/images/posts/cncf/185-logstash-fluentd-fluent-bit-or-vector-how-to-choose-the-right-open-source-log-collector/01-selection.svg)
 
 ## Logstash
 
@@ -100,7 +100,7 @@ Fluent Bit 的主要优势：
 
 与其他采集器一样，Fluent Bit 从各种源采集日志与 metric 并发送到不同目的地。它真正出彩的地方是嵌入式、边缘这类资源受限环境——在这些场景里，精简的运行时加上丰富的输入/输出选项至关重要。Fluent Bit 不仅是日志采集器，还能当流处理器用，也能作为 shipper 把日志转发给 Fluentd。
 
-{{< figure src="/images/posts/cncf/185-logstash-fluentd-fluent-bit-or-vector-how-to-choose-the-right-open-source-log-collector/02-two-stage.svg" caption="两段式采集拓扑：Fluent Bit 以 DaemonSet 形式铺满每个节点做采集与过滤，再通过 forward 协议把日志交给可横向扩展的聚合层，最后由聚合层批量投递到后端。" >}}
+![两段式采集拓扑：Fluent Bit 以 DaemonSet 形式铺满每个节点做采集与过滤，再通过 forward 协议把日志交给可横向扩展的聚合层，最后由聚合层批量投递到后端。](/images/posts/cncf/185-logstash-fluentd-fluent-bit-or-vector-how-to-choose-the-right-open-source-log-collector/02-two-stage.svg)
 
 > 💡 **译注**：Fluent Bit「小于 1MB」指的是常驻内存的典型量级，而不是二进制体积，也不包含你启用的插件与缓冲区。实际部署里真正吃内存的是三样东西：挂起的输出缓冲（尤其是后端不可达时的重试队列）、多行日志解析器（multiline parser）持有的状态，以及每条记录上带的元数据。所以「1MB」应当理解为一个下限参照，而不是容量规划的输入——按它算容量一定会超。
 

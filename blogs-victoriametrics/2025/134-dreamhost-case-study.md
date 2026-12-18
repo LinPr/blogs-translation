@@ -58,7 +58,7 @@
 
 DreamHost 的成功是一个有力例证：当一个出色的产品遇到一个棘手的难题时会发生什么。如果他们的故事引起了你的共鸣，可以通过以下方式了解更多：
 
-- **与我们交流**：正面临类似的扩展挑战？来聊聊 VictoriaMetrics 如何帮你取得同样的成果。[联系销售](/contact-us/)
+- **与我们交流**：正面临类似的扩展挑战？来聊聊 VictoriaMetrics 如何帮你取得同样的成果。[联系销售](https://victoriametrics.com/contact-us/)
 
 ---
 

@@ -22,7 +22,7 @@
 
 ### 欢迎来到 TimeShift
 
-本周，专注开源技术的会议 All Things Open 在北卡罗来纳州罗利举行，现场挤得满满当当，超过 **4,500** 名参会者。Grafana Labs 的 Tom Wilkie 带着他的 [RED 方法：如何给你的服务做插桩](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text) 演讲登台，听众站满了全场。我们很高兴能在 ATO 演讲并赞助，也期待明年再来。
+本周，专注开源技术的会议 All Things Open 在北卡罗来纳州罗利举行，现场挤得满满当当，超过 **4,500** 名参会者。Grafana Labs 的 Tom Wilkie 带着他的 [RED 方法：如何给你的服务做插桩](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text) 演讲登台，听众站满了全场。我们很高兴能在 ATO 演讲并赞助，也期待明年再来。
 
 **GrafanaCon LA** 的[早鸟票](https://ti.to/grafanacon/grafanacon-la-2019)只剩最后几张了。一定要在 10 月 31 日涨价之前把票拿到手。
 
@@ -69,7 +69,7 @@ Grafana Labs 又新增了开放职位！你热爱开源软件吗？你享受攻�
 
 #### Grafana 插件更新
 
-本周我们分享几个插件更新，其中包含一个[付费插件](/plugins?premium=1&utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text)的更新。要更新自建 Grafana 里的插件，用 `grafana-cli` 工具；Hosted Grafana 则支持一键更新。
+本周我们分享几个插件更新，其中包含一个[付费插件](https://grafana.com/plugins?premium=1&utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text)的更新。要更新自建 Grafana 里的插件，用 `grafana-cli` 工具；Hosted Grafana 则支持一键更新。
 
 **插件更新：Kentik Connect Pro** —— Kentik Detect 是一个做网络分析与 DDoS 检测的 SaaS 服务。这套 Grafana App 最近更新了两个新特性：
 
@@ -98,7 +98,7 @@ Matt Toback：*为 Flux 优化 Grafana 平台* —— Flux 是 InfluxData 新的
 
 David Kaltschmidt：*在 Grafana 里走开源的通向完整可观测性之路* —— Grafana 正在「离开墙面」。为了让它更有用于交互式调试，David 和他的团队已经整合了可观测性的两大支柱——指标与日志。他们目前正在加入 tracing，以补全事件响应体验。这一切都是为了把被寻呼之后那关键的几分钟里切换上下文的成本降到最低。
 
-这个演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](/oss/prometheus/) 提供指标。通过它的直方图，可以提取请求延迟，用来为 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保日志聚合系统里的每一行都带上 span ID 与 trace ID 注解，反过来也成立：把记录的数值关联到 span 上。
+这个演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](https://grafana.com/oss/prometheus/) 提供指标。通过它的直方图，可以提取请求延迟，用来为 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保日志聚合系统里的每一行都带上 span ID 与 trace ID 注解，反过来也成立：把记录的数值关联到 span 上。
 
 David 会展示这些开源组件应当如何部署，才能在一种吸引人的用户体验里实现完整可观测性，从而省下宝贵的几分钟。
 
@@ -108,7 +108,7 @@ David 会展示这些开源组件应当如何部署，才能在一种吸引人�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_66&pg=timeshiftgrafanabuzz-1w-issue-66&plcmt=in-text)。
 
 ## 总结
 

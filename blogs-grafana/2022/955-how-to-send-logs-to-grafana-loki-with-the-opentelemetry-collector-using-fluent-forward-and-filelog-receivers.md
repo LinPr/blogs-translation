@@ -21,19 +21,19 @@
 
 ---
 
-本指南会搭建一个 OpenTelemetry Collector，让它收集日志并发送到运行在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 里的 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)。
+本指南会搭建一个 OpenTelemetry Collector，让它收集日志并发送到运行在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 里的 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)。
 
 我们会看两个通过 OpenTelemetry Collector 向 Loki 发送日志的例子。第一个用 [Fluent Forward receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/fluentforwardreceiver) 收集容器日志。第二个用 [Filelog receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/filelogreceiver) 收集系统日志。
 
 ## 前置条件
 
-开始之前，需要先有 Grafana Loki 和 Grafana 在跑。你可以自己下载并运行 [Loki](https://github.com/grafana/loki) 和 [Grafana](https://github.com/grafana/grafana)，也可以用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)——它有慷慨的永久免费套餐，也有适配各种场景的方案，今天就可以[注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。本指南走 Grafana Cloud 这条路。
+开始之前，需要先有 Grafana Loki 和 Grafana 在跑。你可以自己下载并运行 [Loki](https://github.com/grafana/loki) 和 [Grafana](https://github.com/grafana/grafana)，也可以用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)——它有慷慨的永久免费套餐，也有适配各种场景的方案，今天就可以[注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。本指南走 Grafana Cloud 这条路。
 
 ### 设置 Grafana Cloud 账号
 
-如果你已经有 Grafana Cloud 账号，直接登录；否则[注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+如果你已经有 Grafana Cloud 账号，直接登录；否则[注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 
-打开 [https://grafana.com/](/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，点击 **My Account**。向下滚动到 **Manage your Grafana Cloud Stack** 区域。找到 **Loki** 区块，点击 **Send Logs** 按钮。
+打开 [https://grafana.com/](https://grafana.com/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，点击 **My Account**。向下滚动到 **Manage your Grafana Cloud Stack** 区域。找到 **Loki** 区块，点击 **Send Logs** 按钮。
 
 向下滚动到 **Sending logs from a standalone host** 区域。点击 **Generate now** 链接生成 API Key。
 
@@ -197,16 +197,15 @@ $ ./otelcol-contrib --config ./config.yaml
 
 下图把两条链路放在一起，注意它们在 Collector 内部汇入同一条 `logs` pipeline：
 
-{{< figure src="/images/posts/grafana/955-how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers/01-two-receivers.svg"
-    caption="fluentforward 走网络（Docker fluentd driver 推过来），filelog 走本地文件（尾随 /var/log/*.log），两者在 Collector 的 logs pipeline 里会合，经 batch processor 后由 loki exporter 推到 Grafana Cloud。" >}}
+![fluentforward 走网络（Docker fluentd driver 推过来），filelog 走本地文件（尾随 /var/log/*.log），两者在 Collector 的 logs pipeline 里会合，经 batch processor 后由 loki exporter 推到 Grafana Cloud。](/images/posts/grafana/955-how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers/01-two-receivers.svg)
 
 ## 小结
 
 本指南给出了配置 OpenTelemetry Collector 所需的全部步骤：用 Fluent Forward 和 Filelog receiver 收集容器日志与系统日志，并把它们发送到 Grafana Cloud 里的 Grafana Loki。
 
-这应该是采用 OpenTelemetry Collector 收集日志的一个不错的起点。OpenTelemetry Collector 还可以用于配合 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 做[分布式追踪](/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，以及[收集指标](/blog/2022/05/10/how-to-collect-prometheus-metrics-with-the-opentelemetry-collector-and-grafana/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，把你的可观测性故事补齐。
+这应该是采用 OpenTelemetry Collector 收集日志的一个不错的起点。OpenTelemetry Collector 还可以用于配合 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 做[分布式追踪](https://grafana.com/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，以及[收集指标](https://grafana.com/blog/2022/05/10/how-to-collect-prometheus-metrics-with-the-opentelemetry-collector-and-grafana/?pg=how-to-send-logs-to-grafana-loki-with-the-opentelemetry-collector-using-fluent-forward-and-filelog-receivers&plcmt=in-text)，把你的可观测性故事补齐。
 
-*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户、长期保留，以及一个企业版插件的使用权限。*
+*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户、长期保留，以及一个企业版插件的使用权限。*
 
 ---
 

@@ -40,8 +40,7 @@
 
 每一层都有成熟的工具，每一层单独恢复通常都没问题。恢复失败发生在层与层之间的接缝上：恢复好的集群没有数据、恢复好的数据没有流量路径、一个会自动创建空卷的应用定义。下面三个场景各自打断了一个接缝。
 
-{{< figure src="/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/01-recovery-layers.svg"
-    caption="必须同时回来的四层：集群/基础设施、工作负载、数据、入口与身份。每层单独恢复都不难，真正的失败发生在层与层的接缝处。" >}}
+![必须同时回来的四层：集群/基础设施、工作负载、数据、入口与身份。每层单独恢复都不难，真正的失败发生在层与层的接缝处。](/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/01-recovery-layers.svg)
 
 ## 实验室
 
@@ -95,8 +94,7 @@ guestbook-rehearsal-20260727001126-q2j9m   Completed   47989888
 
 这次恢复还跨越了基础设施：备份是在一种节点运行时上取的，恢复到了另一种之上。灾难可能迫使你恢复到不同的基础设施上，所以恢复的可移植性是需要测试的东西，而不是假设的东西。
 
-{{< figure src="/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/02-declared-vs-stored.svg"
-    caption="Git 只携带声明状态（intent），备份只携带存储状态（state）：只有 Git 时会得到一个能连上但空无一物的数据库，两个都得有才算恢复。" >}}
+![Git 只携带声明状态（intent），备份只携带存储状态（state）：只有 Git 时会得到一个能连上但空无一物的数据库，两个都得有才算恢复。](/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/02-declared-vs-stored.svg)
 
 **度量。** 在实验室里，从关掉生产到恢复集群里拿到可校验数据，实跑用了四分钟，排练过的重跑不到两分钟。这两个数字都只度量脚本化的那一段；一个生产 RTO 要在这外面再包上检测、决策、流量切换和回切。通用教训是：仪表盘变绿的那一刻不是恢复，数据回来并被校验的那一刻才是。
 
@@ -145,8 +143,7 @@ last payment committed : 109169
 - crash consistent 不等于 application consistent。这个 API 消除的是跨卷的时间偏差；它不会 flush 或 quiesce 数据库。
 - 实验室用的是 CSI hostpath 测试驱动，它实现了组 RPC，但会顺序归档成员卷，所以在组快照期间写入方被暂停，以保证演示的确定性。时间点保证本身属于生产驱动的存储后端。
 
-{{< figure src="/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/03-snapshot-scope.svg"
-    caption="逐卷快照与 VolumeGroupSnapshot 的区别：前者两次快照各自成功却相差数秒，后者由 CSI 驱动一次性协调全部卷，恢复点落在同一时刻。" >}}
+![逐卷快照与 VolumeGroupSnapshot 的区别：前者两次快照各自成功却相差数秒，后者由 CSI 驱动一次性协调全部卷，恢复点落在同一时刻。](/images/posts/cncf/1602-kubernetes-disaster-recovery-guidance-from-three-reproducible-failure-scenarios/03-snapshot-scope.svg)
 
 ## 恢复测试指引
 

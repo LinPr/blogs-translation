@@ -43,7 +43,7 @@ Goldsky 的架构由 Redpanda、Apache Flink 和 ClickHouse 组成。数据由�
 
 > 读者可能会注意到上图中的 subgraph 模块。Subgraph 是一种单线程的索引方式，允许用户用 TypeScript 写 WebAssembly 逻辑，顺序地处理区块链。它通过读写状态来支持自定义聚合，作为起步范式可能更容易。它还允许在索引过程中发起额外的 HTTP 调用，从以太坊网络拉取合约状态。这些 subgraph 反过来可以用于暴露 API，或写入 ClickHouse 做分析。更多细节见[这里](https://docs.goldsky.com/mirror/sources/subgraphs)。
 
-{{< figure src="/images/posts/clickhouse/blog-0306-clickhouse-redpanda-architecture-with-goldsky/01-flow.svg" caption="Goldsky 的三段式链路：索引器按链与数据类型写入 Redpanda topic，Flink 在流中执行租户自定义转换，结果再投递给 ClickHouse 分析集群。" >}}
+![Goldsky 的三段式链路：索引器按链与数据类型写入 Redpanda topic，Flink 在流中执行租户自定义转换，结果再投递给 ClickHouse 分析集群。](/images/posts/clickhouse/blog-0306-clickhouse-redpanda-architecture-with-goldsky/01-flow.svg)
 
 下面我们逐一探讨这些技术选型。
 
@@ -75,7 +75,7 @@ ClickHouse 并不是用户要求投递事件的唯一数据库，但当需要在
 
 最近，Goldsky 开始探索用 ClickHouse 做数据回填。这通常是需要完整或过滤后数据集的客户提出的需求。在这些情况下，ClickHouse 可以用来高效地识别出子集，并重定向到 Goldsky 的管线，后续更新则由 Redpanda 承担。这是通过一个自定义 hybrid source 实现的，它能同时从两个来源消费数据：回填走 ClickHouse，增量走 Redpanda。管线中定义的任何聚合都能同时作用于 ClickHouse 与 Redpanda 两侧，而用户无需知道数据来自哪里。
 
-{{< figure src="/images/posts/clickhouse/blog-0306-clickhouse-redpanda-architecture-with-goldsky/02-backfill.svg" caption="回填与增量混合读取：hybrid source 把 ClickHouse 的全量历史与 Redpanda 的实时增量拼成一条输入流，聚合逻辑对两路一视同仁。" >}}
+![回填与增量混合读取：hybrid source 把 ClickHouse 的全量历史与 Redpanda 的实时增量拼成一条输入流，聚合逻辑对两路一视同仁。](/images/posts/clickhouse/blog-0306-clickhouse-redpanda-architecture-with-goldsky/02-backfill.svg)
 
 ## 挑战与经验
 

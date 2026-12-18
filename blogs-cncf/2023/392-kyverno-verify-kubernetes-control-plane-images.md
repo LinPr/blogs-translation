@@ -108,8 +108,7 @@ kyverno-reports-controller-7565cff47b-kfnbc      1/1     Running   0          98
 
 那么我们理应可以写一条 [**Kyverno**](https://kyverno.io/)**策略，来验证控制面 Pod 所用的镜像**确实被正确签名过。
 
-{{< figure src="/images/posts/cncf/392-kyverno-verify-kubernetes-control-plane-images/01-verify-flow.svg"
-    caption="验签链路：Kyverno 从镜像仓库取出 cosign 签名与 Fulcio 证书，比对 issuer 与 subject 后把结果写进 PolicyReport，不落任何公钥。" >}}
+![验签链路：Kyverno 从镜像仓库取出 cosign 签名与 Fulcio 证书，比对 issuer 与 subject 后把结果写进 PolicyReport，不落任何公钥。](/images/posts/cncf/392-kyverno-verify-kubernetes-control-plane-images/01-verify-flow.svg)
 
 运行下面的脚本创建这条策略：
 

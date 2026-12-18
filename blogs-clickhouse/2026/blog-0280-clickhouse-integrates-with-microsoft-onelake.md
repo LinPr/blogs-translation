@@ -50,7 +50,7 @@ OneLake 还通过 OneLake Table APIs 暴露一个 Iceberg REST 目录，ClickHou
 
 安全方面，ClickHouse 使用 Microsoft Entra ID（原 Azure Active Directory）与 OneLake Table APIs 做用户身份认证，确保对存储在 OneLake 中的数据实现安全、可控的访问。此外，从 Entra 获取的同一个 access token 也用于让用户读取 OneLake 中的数据。访问权限在 Entra 中以 [Service Principal](https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals?tabs=browser) 形式管理，或通过 Fabric 的 [workspace 级权限](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing)管理。
 
-{{< figure src="/images/posts/clickhouse/blog-0280-clickhouse-integrates-with-microsoft-onelake/01-flow.svg" caption="ClickHouse 读取 OneLake 的三段链路：ClickHouse 经 Iceberg REST 目录发现表与 schema，用 Entra ID 令牌完成鉴权，然后直接读取 OneLake 中的 Iceberg 数据而不做搬运。" >}}
+![ClickHouse 读取 OneLake 的三段链路：ClickHouse 经 Iceberg REST 目录发现表与 schema，用 Entra ID 令牌完成鉴权，然后直接读取 OneLake 中的 Iceberg 数据而不做搬运。](/images/posts/clickhouse/blog-0280-clickhouse-integrates-with-microsoft-onelake/01-flow.svg)
 
 ## 开始使用 ClickHouse 与 OneLake
 

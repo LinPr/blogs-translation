@@ -137,8 +137,7 @@ GQL Operation           CreateSpan            onErrorLink           GQL Server
 		   \_ Completed _/      \_ Completed _/        \_ Response _/
 ```
 
-{{< figure src="/images/posts/cncf/544-apollo-link-instrumentation-in-otel/01-link-chain.svg"
-    caption="CreateSpan 排在链首，Span 覆盖从 GQL Operation 发起到 GQL Server 返回的完整往返；onErrorLink 只在这个 Span 上补记异常，不再另起一个。" >}}
+![CreateSpan 排在链首，Span 覆盖从 GQL Operation 发起到 GQL Server 返回的完整往返；onErrorLink 只在这个 Span 上补记异常，不再另起一个。](/images/posts/cncf/544-apollo-link-instrumentation-in-otel/01-link-chain.svg)
 
 ## 在 TelemetryHub 中可视化 ApolloLink 的 Trace
 

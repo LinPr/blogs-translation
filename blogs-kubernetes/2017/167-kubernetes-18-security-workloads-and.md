@@ -25,9 +25,9 @@
 
 ## 安全成为焦点
 
-Kubernetes 1.8 把[基于角色的访问控制](https://en.wikipedia.org/wiki/Role-based_access_control)（RBAC）的支持晋级为 stable。RBAC 让集群管理员可以[动态定义角色](/docs/reference/access-authn-authz/rbac/)，通过 Kubernetes API 强制执行访问策略。与此同时，通过[网络策略](/docs/concepts/services-networking/network-policies/)过滤出向流量的能力进入 beta，补齐了此前只支持过滤入向 Pod 流量的短板。RBAC 与 Network Policy 是两件强有力的工具，用来在 Kubernetes 内部落实组织级与合规级的安全要求。
+Kubernetes 1.8 把[基于角色的访问控制](https://en.wikipedia.org/wiki/Role-based_access_control)（RBAC）的支持晋级为 stable。RBAC 让集群管理员可以[动态定义角色](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)，通过 Kubernetes API 强制执行访问策略。与此同时，通过[网络策略](https://kubernetes.io/docs/concepts/services-networking/network-policies/)过滤出向流量的能力进入 beta，补齐了此前只支持过滤入向 Pod 流量的短板。RBAC 与 Network Policy 是两件强有力的工具，用来在 Kubernetes 内部落实组织级与合规级的安全要求。
 
-Kubelet 的传输层安全（TLS）[证书轮换](/docs/admin/kubelet-tls-bootstrapping/)进入 beta。自动化的证书轮换让安全地运维集群变得轻松。
+Kubelet 的传输层安全（TLS）[证书轮换](https://kubernetes.io/docs/admin/kubelet-tls-bootstrapping/)进入 beta。自动化的证书轮换让安全地运维集群变得轻松。
 
 > 💡 **译注**：为什么这三件事被放在同一个「安全」标题下？因为它们解决的是同一个问题的三个面：**谁能调 API**（RBAC 鉴权）、**谁能连谁**（Network Policy 的网络层隔离）、**组件之间凭什么互信**（Kubelet 证书）。前两者管的是控制平面的准入与数据面的连通性，后者管的是节点身份的生命周期——证书过期或手工轮换出错是当时生产集群最常见的「半夜炸」原因之一，所以自动轮换的意义不亚于前面两项。
 
@@ -37,9 +37,9 @@ Kubernetes 1.8 把核心 Workload API 以 `apps/v1beta2` 的组和版本晋级�
 
 对于考虑在 Kubernetes 上运行大数据工作负载的人，Workload API 现在让 Apache Spark 具备了[原生 Kubernetes 支持](https://apache-spark-on-k8s.github.io/userdocs/)。
 
-批处理类工作负载，例如夜间的 ETL 作业，将受益于 [CronJob](/docs/concepts/workloads/controllers/cron-jobs/) 晋级 beta。
+批处理类工作负载，例如夜间的 ETL 作业，将受益于 [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) 晋级 beta。
 
-[自定义资源定义](/docs/concepts/api-extension/custom-resources/)（CRD）在 Kubernetes 1.8 中仍处于 beta。CRD 提供了一套强大的机制，用用户自定义的 API 对象来扩展 Kubernetes。CRD 的一个典型用法是通过 Operator 模式自动化复杂的有状态应用，比如[键值存储](https://github.com/coreos/etcd-operator)、数据库与[存储引擎](https://rook.io/)。随着稳定化工作的推进，可以预期 CRD 会持续增强，例如[校验（validation）](/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/#validation)。
+[自定义资源定义](https://kubernetes.io/docs/concepts/api-extension/custom-resources/)（CRD）在 Kubernetes 1.8 中仍处于 beta。CRD 提供了一套强大的机制，用用户自定义的 API 对象来扩展 Kubernetes。CRD 的一个典型用法是通过 Operator 模式自动化复杂的有状态应用，比如[键值存储](https://github.com/coreos/etcd-operator)、数据库与[存储引擎](https://rook.io/)。随着稳定化工作的推进，可以预期 CRD 会持续增强，例如[校验（validation）](https://kubernetes.io/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/#validation)。
 
 > 💡 **译注**：为什么要把四个控制器「打包」成一个 `apps/v1beta2`？此前 Deployment 在 `extensions/v1beta1`、StatefulSet 在 `apps/v1beta1`、DaemonSet 又在另一个组里，组版本各自演进，同一个语义要维护多套类型。按「工作负载」这一职责把它们收进同一个组版本后，升级路径变成一次迁移而不是四次迁移，也为后续整体晋 GA 留出了统一入口。
 
@@ -53,7 +53,7 @@ Kubernetes 1.8 把核心 Workload API 以 `apps/v1beta2` 的组和版本晋级�
 
 ### 获取方式
 
-Kubernetes 1.8 可以[在 GitHub 上下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.8.0)。想上手 Kubernetes，可以从这些[交互式教程](/docs/tutorials/kubernetes-basics/)开始。
+Kubernetes 1.8 可以[在 GitHub 上下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.8.0)。想上手 Kubernetes，可以从这些[交互式教程](https://kubernetes.io/docs/tutorials/kubernetes-basics/)开始。
 
 ## 发布团队
 

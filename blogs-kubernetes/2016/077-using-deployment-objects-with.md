@@ -22,7 +22,7 @@
 
 ---
 
-***编者注：**这是[「Kubernetes 1.2 有什么新东西」系列深度文章](/blog/2016/03/five-days-of-kubernetes-12)的第七篇。*
+***编者注：**这是[「Kubernetes 1.2 有什么新东西」系列深度文章](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第七篇。*
 
 Kubernetes 已经把应用的部署与管理做得很直接，大多数动作只需一次 API 调用或一条命令：上线新应用、做金丝雀测试、升级，都是如此。那么，我们为什么还需要 Deployment？
 
@@ -42,8 +42,8 @@ Deployment 对象把「部署应用」与「滚动更新应用」自动化了。
 
 如果你想跟着做这个例子，基本上需要三样东西：
 
-1. **一个正在运行的 Kubernetes 集群**：如果你还没有，看看 [入门指南](/docs/getting-started-guides/)，那里列出了一系列平台上的方案——从你笔记本上的环境，到云厂商的虚拟机，再到一整机架的裸金属服务器。
-2. **kubectl，也就是 Kubernetes 的命令行工具**：如果运行 `kubectl cluster-info` 能看到 URL 响应，你就准备好了。否则请按[说明](/docs/user-guide/prereqs/)安装并配置 kubectl；如果你用的是 Google Container Engine 集群，请看[托管方案的说明](https://cloud.google.com/container-engine/docs/before-you-begin)。
+1. **一个正在运行的 Kubernetes 集群**：如果你还没有，看看 [入门指南](https://kubernetes.io/docs/getting-started-guides/)，那里列出了一系列平台上的方案——从你笔记本上的环境，到云厂商的虚拟机，再到一整机架的裸金属服务器。
+2. **kubectl，也就是 Kubernetes 的命令行工具**：如果运行 `kubectl cluster-info` 能看到 URL 响应，你就准备好了。否则请按[说明](https://kubernetes.io/docs/user-guide/prereqs/)安装并配置 kubectl；如果你用的是 Google Container Engine 集群，请看[托管方案的说明](https://cloud.google.com/container-engine/docs/before-you-begin)。
 3. 本示例需要的[配置文件](https://github.com/kubernetes/kubernetes.github.io/tree/master/docs/user-guide/update-demo)。如果你不想自己跑这个例子也没关系，看这个[视频](https://youtu.be/eigalYy0v4w)就能知道每一步在干什么。
 
 ### 深入实操
@@ -123,7 +123,7 @@ deployment "update-demo" rolled back
 
 一切恢复正常，呼！
 
-想进一步了解回滚，请看[回滚一个 Deployment](/docs/user-guide/deployments/#rolling-back-a-deployment)。
+想进一步了解回滚，请看[回滚一个 Deployment](https://kubernetes.io/docs/user-guide/deployments/#rolling-back-a-deployment)。
 
 ### 正式地更新应用
 
@@ -144,11 +144,11 @@ $ kubectl describe deployment/update-demo
 
 ![](https://1.bp.blogspot.com/-3U1OTNqdz1s/Vv7Kfw4uGYI/AAAAAAAAChU/CgF6Mv5J6b8_lANXkpEIFytRGo9x0Bn_A/s1600/deployment-API-6.png)
 
-从 events 部分你会看到，Deployment 在管理另一个叫 [Replica Set](/docs/user-guide/replicasets/) 的资源，每个 Replica Set 控制着某种 Pod 模板的副本数量。Deployment 通过放大与缩小新旧 Pod 模板的 Replica Set 来实现渐进式发布。
+从 events 部分你会看到，Deployment 在管理另一个叫 [Replica Set](https://kubernetes.io/docs/user-guide/replicasets/) 的资源，每个 Replica Set 控制着某种 Pod 模板的副本数量。Deployment 通过放大与缩小新旧 Pod 模板的 Replica Set 来实现渐进式发布。
 
 下图就是这一层关系的示意：Deployment 自己不持有 Pod，它持有的是 Replica Set；滚动更新发生在这两个 Replica Set 的副本数一升一降之间。
 
-{{< figure src="/images/posts/kubernetes/077-using-deployment-objects-with/01-fanout.svg" caption="Deployment 通过两个 Replica Set 实现渐进发布：旧模板（nautilus）的副本数逐步降到 0，新模板（kitten）的副本数逐步升到目标值；任一时刻可用副本数不足时，滚动更新就停在中途——这正是把镜像 tag 写错时旧版本仍继续服务的原因。" >}}
+![Deployment 通过两个 Replica Set 实现渐进发布：旧模板（nautilus）的副本数逐步降到 0，新模板（kitten）的副本数逐步升到目标值；任一时刻可用副本数不足时，滚动更新就停在中途——这正是把镜像 tag 写错时旧版本仍继续服务的原因。](/images/posts/kubernetes/077-using-deployment-objects-with/01-fanout.svg)
 
 ### 结论
 
@@ -158,7 +158,7 @@ $ kubectl describe deployment/update-demo
 2. 用 `kubectl edit` 更新 Deployment 来更新应用
 3. 用 `kubectl rollout undo` 回滚到之前部署的应用版本
 
-但 Deployment 里还有太多本文没有涉及的内容！想继续探索，请接着读 [Deployment 的介绍](/docs/user-guide/deployments/)。
+但 Deployment 里还有太多本文没有涉及的内容！想继续探索，请接着读 [Deployment 的介绍](https://kubernetes.io/docs/user-guide/deployments/)。
 
 ***注意：*** *在 Kubernetes 1.2 中，Deployment（beta 版本）已经功能完整并默认启用。如果你曾在 Kubernetes 1.1 里试过 Deployment，请在 1.2 中尝试 Deployment 之前**删除所有 1.1 的 Deployment 资源**（包括它们管理的 Replication Controller 和 Pod）。这是必须的，因为我们对 API 做了一些非向后兼容的改动。*
 

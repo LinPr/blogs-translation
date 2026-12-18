@@ -26,7 +26,7 @@ KubeCon + CloudNativeCon 下个月将回到北美，Grafana Labs 的团队成员
 
 ## 演讲
 
-**11 月 19 日（周二）10:55** [Blazin' Fast PromQL](https://kccncna19.sched.com/event/UaWT/blazin-fast-promql-tom-wilkie-grafana-labs)：PromQL 是 [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-north-america-preview-come-see-grafana-labs-in-san-diego&plcmt=in-text) 的查询语言，简洁、强大，而且越来越流行，用于查询时间序列数据。但当一条 PromQL 查询不得不考虑超过 10 万个 series 和好几个月的数据时，它可能会跑很久。Grafana Labs 的 Tom Wilkie 会介绍 Cortex 为加速 PromQL 查询所采用的一系列技术，并展示如何把这套技术用到 Thanos 和 Prometheus 上取得同样的提升。
+**11 月 19 日（周二）10:55** [Blazin' Fast PromQL](https://kccncna19.sched.com/event/UaWT/blazin-fast-promql-tom-wilkie-grafana-labs)：PromQL 是 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-north-america-preview-come-see-grafana-labs-in-san-diego&plcmt=in-text) 的查询语言，简洁、强大，而且越来越流行，用于查询时间序列数据。但当一条 PromQL 查询不得不考虑超过 10 万个 series 和好几个月的数据时，它可能会跑很久。Grafana Labs 的 Tom Wilkie 会介绍 Cortex 为加速 PromQL 查询所采用的一系列技术，并展示如何把这套技术用到 Thanos 和 Prometheus 上取得同样的提升。
 
 > 💡 **译注**：PromQL 慢的根因通常不在「表达式写得不好」，而在执行模型——一条聚合查询要把时间范围内每个 series 的原始样本都读出来再算，series 数量（也就是 cardinality）直接乘进 IO 与内存开销。Cortex 的加速思路是把计算下推到存储层（查询时按 series 分片并行、按块裁剪），所以这些优化对 Thanos 这类同样把数据放在对象存储上的系统也适用。
 
@@ -46,9 +46,9 @@ KubeCon + CloudNativeCon 下个月将回到北美，Grafana Labs 的团队成员
 
 **Prometheus 展台**也在赞助商展区。Grafana Labs 的 Goutham、Ganesh、Björn、Tom 和 Callum Styan 会在场聊 Prometheus 项目的新进展。
 
-**预约会谈**：想进一步了解我们的产品 Grafana Enterprise 和 Grafana Cloud，可以[在这里登记](/contact?pg=kubecon-cloudnativecon-north-america-preview-come-see-grafana-labs-in-san-diego&plcmt=in-text)与销售团队预约。
+**预约会谈**：想进一步了解我们的产品 Grafana Enterprise 和 Grafana Cloud，可以[在这里登记](https://grafana.com/contact?pg=kubecon-cloudnativecon-north-america-preview-come-see-grafana-labs-in-san-diego&plcmt=in-text)与销售团队预约。
 
-[预约 KubeCon 期间会谈](/contact)
+[预约 KubeCon 期间会谈](https://grafana.com/contact)
 
 希望能在圣地亚哥见到你！
 

@@ -47,8 +47,7 @@
 
 这三条读法值得单独展开——它的作用不是「排名」，而是把「改了多少代码」「讨论有多热」「多少人在参与」三个正交的信号压进一个点里：
 
-{{< figure src="/images/posts/cncf/672-a-look-back-at-cncf-linux-foundation-and-top-30-open-source-project-velocity-in-2023/01-bubble-axes.svg"
-    caption="气泡图的三个编码维度：面积代表作者数、横轴是 commit 数、纵轴是 PR+issue 总数；两轴都取对数，才能在跨三四个数量级的项目之间保持可比（示意，非真实排名）。" >}}
+![气泡图的三个编码维度：面积代表作者数、横轴是 commit 数、纵轴是 PR+issue 总数；两轴都取对数，才能在跨三四个数量级的项目之间保持可比（示意，非真实排名）。](/images/posts/cncf/672-a-look-back-at-cncf-linux-foundation-and-top-30-open-source-project-velocity-in-2023/01-bubble-axes.svg)
 
 > 💡 **译注**：为什么活跃度要同时用 commit、作者、PR/issue 三个轴，还要画在 log-log 坐标上？因为单看 commit 会被巨型 monorepo 和格式化提交污染，单看作者会被「一次性提交」污染，三者合起来才能区分「一家公司在推」和「一群人在用」。而开源项目的规模横跨三四个数量级，线性坐标会把中小项目全压成一个点——取双对数之后，小项目才重新变得可读。
 

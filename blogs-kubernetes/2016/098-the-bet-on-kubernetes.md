@@ -38,7 +38,7 @@
 - 让批处理与定时任务和服务型负载并行运行
 - 管理与维护数据库、消息队列这类集群化软件
 
-这些模式让开发者和运维人员能够跃迁到下一个抽象层级，就像它们曾让 Google 和科技生态中的其他公司扩展到数据中心级计算机乃至更大规模一样。从 Kubernetes 1.0 到 1.3，我们持续提升平台的能力与灵活性，同时也在改进性能、可扩展性、可靠性和易用性。围绕 Kubernetes 运行起来的集成与工具的大爆发，进一步验证了几项核心架构决策的正确性：保持[可组合](https://research.google.com/pubs/pub43438.html)、暴露[开放而灵活的 API](/docs/api/)、以及[刻意限制核心平台的范围](/docs/whatisk8s/#kubernetes-is-not)并鼓励扩展。
+这些模式让开发者和运维人员能够跃迁到下一个抽象层级，就像它们曾让 Google 和科技生态中的其他公司扩展到数据中心级计算机乃至更大规模一样。从 Kubernetes 1.0 到 1.3，我们持续提升平台的能力与灵活性，同时也在改进性能、可扩展性、可靠性和易用性。围绕 Kubernetes 运行起来的集成与工具的大爆发，进一步验证了几项核心架构决策的正确性：保持[可组合](https://research.google.com/pubs/pub43438.html)、暴露[开放而灵活的 API](https://kubernetes.io/docs/api/)、以及[刻意限制核心平台的范围](https://kubernetes.io/docs/whatisk8s/#kubernetes-is-not)并鼓励扩展。
 
 今天的 Kubernetes 拥有开源生态中最大、最活跃的社区之一：接近一千名贡献者，在 GitHub 所有单仓库项目中人类编写的 commit 速率名列前茅，有超过一千个基于 Kubernetes 的项目，Stack Overflow 和 Slack 频道也相应活跃。Red Hat 很自豪能作为 Google 之外 Kubernetes 的最大贡献者成为这个生态的一部分，每天都有更多公司和个人加入我们。Kubernetes 的想法找到了肥沃的土壤，而你们——社区——提供了让它生长的热情与投入。
 

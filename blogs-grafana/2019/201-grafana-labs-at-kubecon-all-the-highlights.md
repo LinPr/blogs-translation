@@ -23,11 +23,11 @@
 
 在巴塞罗那的 KubeCon + CloudNativeCon EU 上，Grafana Labs 团队在数千名参会者面前交付了四场广受好评的演讲，外加一场主题演讲。如果你错过了大会（或者想再看一遍这些场次！），可以点下面的链接看我们的回顾文章，或者直接看视频。
 
-- [主题演讲：可观测性的未来是什么？](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Grafana Labs 产品副总裁 Tom Wilkie 与 Red Hat 的 Frederic Branczyk 一起审视了可观测性领域一些正在兴起的新进展。
-- [Grafana Loki：像 Prometheus，但面向日志](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom Wilkie 讲了 Loki 走向 GA 的历程，并在一屋子站着的听众面前预览了新的 LogQL 查询语言。
-- [Cortex 入门](/blog/2019/05/21/grafana-labs-at-kubecon-the-latest-on-cortex/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom Wilkie 和 Weaveworks 的 Bryan Boreham 演示了上手自己的 Cortex 集群有多容易——Grafana Cloud 的托管 Prometheus 背后用的就是这套技术。
-- [Cortex 深入](/blog/2019/05/30/grafana-labs-at-kubecon-awesome-query-performance-with-cortex/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom 和 Bryan 更深入地拆解了 Cortex：怎么把它作为一组微服务来运行、如何在多种云存储方案之间做选择、以及如何调优 Cortex 以获得最佳性能。
-- [给睡眠不足的值班工程师的无懈可击 Kubernetes 仪表盘](/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Grafana Labs 的 UX 总监 David Kaltschmidt 演示了 Kubernetes 场景下的最佳仪表盘方法。
+- [主题演讲：可观测性的未来是什么？](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Grafana Labs 产品副总裁 Tom Wilkie 与 Red Hat 的 Frederic Branczyk 一起审视了可观测性领域一些正在兴起的新进展。
+- [Grafana Loki：像 Prometheus，但面向日志](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom Wilkie 讲了 Loki 走向 GA 的历程，并在一屋子站着的听众面前预览了新的 LogQL 查询语言。
+- [Cortex 入门](https://grafana.com/blog/2019/05/21/grafana-labs-at-kubecon-the-latest-on-cortex/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom Wilkie 和 Weaveworks 的 Bryan Boreham 演示了上手自己的 Cortex 集群有多容易——Grafana Cloud 的托管 Prometheus 背后用的就是这套技术。
+- [Cortex 深入](https://grafana.com/blog/2019/05/30/grafana-labs-at-kubecon-awesome-query-performance-with-cortex/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Tom 和 Bryan 更深入地拆解了 Cortex：怎么把它作为一组微服务来运行、如何在多种云存储方案之间做选择、以及如何调优 Cortex 以获得最佳性能。
+- [给睡眠不足的值班工程师的无懈可击 Kubernetes 仪表盘](https://grafana.com/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=grafana-labs-at-kubecon-all-the-highlights&plcmt=in-text) Grafana Labs 的 UX 总监 David Kaltschmidt 演示了 Kubernetes 场景下的最佳仪表盘方法。
 
 > 💡 **译注**：为什么一场会议的五场演讲值得单独汇总成一篇文章？因为这几场的选题恰好构成一条完整的采用路径，而不是零散的话题堆叠。可观测性的未来那场是「为什么」，讲方向；Loki 与 Cortex 两场是「用什么」，讲存储与查询这两类基础设施——Loki 面向日志、Cortex 面向指标，而它们共享同一个设计哲学：复用 Prometheus 生态的心智模型（LogQL 之于 PromQL，Cortex 之于 Prometheus 本身）；最后仪表盘那场是「怎么用」，把前面讲的数据真正接到值班工程师的眼睛上。理解了这条脉络，你就会发现那几年 Grafana 的产品线不是各做各的，而是在围绕「LGTM 栈」逐步补齐信号类型并保持查询语言一致。
 

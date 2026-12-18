@@ -23,7 +23,7 @@
 
 近二十年来，[OVHcloud](https://www.ovhcloud.com/en/) 一直是云托管领域的领导者，自 2011 年起就是欧洲最大的供应商。为服务全球 140 万客户，我们需要一个可靠、可扩展的可观测性平台。
 
-在寻找高韧性基础设施方案的过程中，我们的一个重点目标是找到能为运维与业务关键指标提供远程存储的选项。很快我们就认识到，评估技术选型并判断适合业务的后端变更，是一个极其耗时的过程。但最终，我们在所有工具中选择了 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)。
+在寻找高韧性基础设施方案的过程中，我们的一个重点目标是找到能为运维与业务关键指标提供远程存储的选项。很快我们就认识到，评估技术选型并判断适合业务的后端变更，是一个极其耗时的过程。但最终，我们在所有工具中选择了 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)。
 
 我在 [OVHcloud 博客](https://blog.ovhcloud.com/picking-our-prometheus-remote-storage/)上写了整个迁移到 Mimir 的过程——从概念验证到落地执行。但在这篇文章里，我想分享我们选择 Grafana Mimir 的方法论与思路，以便其他人能从我们在指标迁移过程中的经验中获益。
 
@@ -53,7 +53,7 @@
 
 这就引出了第二点：社区。软件背后的社区有多健康、多庞大、多活跃？与他们联系、讨论问题是否容易？你能提出特性建议与 pull request（PR）吗？我们往往把「PR 会被 review、能找人帮忙排查 bug」当成理所当然，但事实未必如此。
 
-Grafana Labs 有一个充满活力的[开源社区](https://community.grafana.com/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)可供使用。[Grafana Mimir 文档](/docs/mimir/latest/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)是日常运维 Mimir 所必需的，写得很清晰，知识库也随时可用。你同样有机会回馈社区。我们选择 Grafana Mimir 的一个决定性理由，是 Grafana Labs 的核心价值观——他们对开源的认真程度与我们在 OVHcloud 一样。他们的团队热情、随和，在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text) 中响应迅速。
+Grafana Labs 有一个充满活力的[开源社区](https://community.grafana.com/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)可供使用。[Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)是日常运维 Mimir 所必需的，写得很清晰，知识库也随时可用。你同样有机会回馈社区。我们选择 Grafana Mimir 的一个决定性理由，是 Grafana Labs 的核心价值观——他们对开源的认真程度与我们在 OVHcloud 一样。他们的团队热情、随和，在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text) 中响应迅速。
 
 ## 3. 动手测试
 
@@ -94,17 +94,17 @@ k6 用脚本同时驱动两条路径，把「只压写不压读」这种不真�
 - 网络
 - 存储
 
-与许多云原生技术一样，Grafana Mimir 依赖时序数据的存放位置。这样做可以把存储与对象存储解耦，避免为了延长保留期而增加算力或更大磁盘。Grafana Mimir 中的数据还会被[压缩合并（compaction）](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)，以尽可能减小存储占用，从而带来成本效益的提升。
+与许多云原生技术一样，Grafana Mimir 依赖时序数据的存放位置。这样做可以把存储与对象存储解耦，避免为了延长保留期而增加算力或更大磁盘。Grafana Mimir 中的数据还会被[压缩合并（compaction）](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)，以尽可能减小存储占用，从而带来成本效益的提升。
 
 ## 5. 为增长做准备
 
-可扩展性是任何基础设施方案的必备要素。每种远程存储的扩展能力如何？你能每秒写入 2M 样本吗？能每秒回答 1M 次查询吗？能有总计 200M 活动序列吗？[能有 1B 活动序列吗](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)？做一个概念验证，就能为你提供清晰答案——这些问题是公司增长中必须考量的，而 Grafana Mimir 具备随 OVHcloud 一起扩展的灵活性。
+可扩展性是任何基础设施方案的必备要素。每种远程存储的扩展能力如何？你能每秒写入 2M 样本吗？能每秒回答 1M 次查询吗？能有总计 200M 活动序列吗？[能有 1B 活动序列吗](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir&plcmt=in-text)？做一个概念验证，就能为你提供清晰答案——这些问题是公司增长中必须考量的，而 Grafana Mimir 具备随 OVHcloud 一起扩展的灵活性。
 
 我们迫不及待想看到用户用 Mimir 做出的一切美好事物，也很兴奋能回馈这个项目、帮助 Mimir 茁壮成长。
 
 我想感谢与我一同经历这段旅程的团队：谢谢 Arnaud Sinays、Julien Girard、Nicolas Dupeux。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

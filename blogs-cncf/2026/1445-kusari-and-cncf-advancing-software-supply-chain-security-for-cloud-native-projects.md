@@ -31,8 +31,7 @@ CNCF 项目处在现代基础设施的核心位置。但随着依赖图越来越
 
 下图示意 Kusari Inspector 介入的位置——它不改变开发者提 PR 的流程，只是在 PR 内部多走一段依赖与风险的判定：
 
-{{< figure src="/images/posts/cncf/1445-kusari-and-cncf-advancing-software-supply-chain-security-for-cloud-native-projects/01-pr-gate.svg"
-    caption="Kusari Inspector 在 pull request 阶段介入：从提交的 diff 出发，展开传递依赖，检查许可证与 provenance，最后给出可合并建议。" >}}
+![Kusari Inspector 在 pull request 阶段介入：从提交的 diff 出发，展开传递依赖，检查许可证与 provenance，最后给出可合并建议。](/images/posts/cncf/1445-kusari-and-cncf-advancing-software-supply-chain-security-for-cloud-native-projects/01-pr-gate.svg)
 
 采用 Kusari Inspector 的项目包括 Gemara、GitTUF、GUAC、in-toto/Witness、OpenVEX、Protobom 以及 Supply-chain Levels for Software Artifacts（SLSA）。随着 AI 编码工具成为开源开发中的标准配置，Kusari Inspector 扮演的是维护者「原本不知道自己需要」的那张安全网。
 

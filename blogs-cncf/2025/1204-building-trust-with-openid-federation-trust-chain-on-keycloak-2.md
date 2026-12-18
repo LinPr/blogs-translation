@@ -45,8 +45,7 @@ OpenID Federation 则是一个在注册之前、甚至无需预注册就能让 R
 
 它可以用下图来描述：
 
-{{< figure src="/images/posts/cncf/1204-building-trust-with-openid-federation-trust-chain-on-keycloak-2/01-trust-chain.svg"
-    caption="两种建立信任的方式：左侧是预先注册的直接关系，右侧是 OpenID Federation 的信任链——Relying Party B 与 OpenID Provider A 毫无关系，但凭 Trust Anchor 与 Intermediate Authority 的签名链获得信任。" >}}
+![两种建立信任的方式：左侧是预先注册的直接关系，右侧是 OpenID Federation 的信任链——Relying Party B 与 OpenID Provider A 毫无关系，但凭 Trust Anchor 与 Intermediate Authority 的签名链获得信任。](/images/posts/cncf/1204-building-trust-with-openid-federation-trust-chain-on-keycloak-2/01-trust-chain.svg)
 
 OpenID Provider A 与 Relying Party A-1/A-2 之间存在直接关系。而 Relying Party B 与 OpenID Provider A 之间没有直接关系。基于 OpenID Federation Trust Chain，OpenID Provider A 会信任 Relying Party B，从而接受 Relying Party B 发来的 OIDC/OAuth 请求，既不需要事先注册，也不需要共享注册用的凭证。
 
@@ -58,8 +57,7 @@ Relying Party B 由 Trust Chain 授权，而这条链由第三方机构构建：
 
 Explicit Client Registration 的流程细节大致如下图所示：
 
-{{< figure src="/images/posts/cncf/1204-building-trust-with-openid-federation-trust-chain-on-keycloak-2/02-registration-flow.svg"
-    caption="Explicit Client Registration 的校验链路：Keycloak 拿到 Relying Party 的 Entity Configuration 后，顺着 authority_hints 逐跳向 Intermediate Authority、Trust Anchor 索取 Entity Configuration 与 Subordinate Statement，验到链的起点才创建 client。" >}}
+![Explicit Client Registration 的校验链路：Keycloak 拿到 Relying Party 的 Entity Configuration 后，顺着 authority_hints 逐跳向 Intermediate Authority、Trust Anchor 索取 Entity Configuration 与 Subordinate Statement，验到链的起点才创建 client。](/images/posts/cncf/1204-building-trust-with-openid-federation-trust-chain-on-keycloak-2/02-registration-flow.svg)
 
 这里，OpenID Provider 收到的 Dynamic Client Registration 请求里带着 Relying Party 的 Entity Configuration。这份配置包含 Relying Party 自身的信息，其中就包括那些可以授权它的机构的 endpoint。
 

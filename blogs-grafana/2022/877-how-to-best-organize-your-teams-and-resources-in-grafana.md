@@ -24,7 +24,7 @@
 
 这些团队（下文用小写的「team」作为团队/事业部/客户的统称）各自都需要入驻，最好能走自助流程；需要学会怎么上手；还需要管理和共享（或至少能看见）自己的资源，比如 data source、dashboard、alert，甚至用户。此外，Grafana 的运维者也想要一套易于管理、能通过 provisioning 和 API 自动化的体系。
 
-[Grafana](/oss/?pg=blog&plcmt=body-txt) 内部存在多种组织资源和权限的结构。这里我们要为那些希望在 Grafana 中[组织人员与资源](/docs/grafana/latest/manage-users/manage-teams/?pg=blog&plcmt=body-txt)、[保证数据安全](/blog/2022/02/22/how-secure-is-your-grafana-instance-what-you-need-to-know/?pg=blog&plcmt=body-txt)、为用户裁剪 Grafana 体验、并尽量降低管理开销的人，给出我们的建议和未来计划。
+[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 内部存在多种组织资源和权限的结构。这里我们要为那些希望在 Grafana 中[组织人员与资源](https://grafana.com/docs/grafana/latest/manage-users/manage-teams/?pg=blog&plcmt=body-txt)、[保证数据安全](https://grafana.com/blog/2022/02/22/how-secure-is-your-grafana-instance-what-you-need-to-know/?pg=blog&plcmt=body-txt)、为用户裁剪 Grafana 体验、并尽量降低管理开销的人，给出我们的建议和未来计划。
 
 ## 为什么要组织起来？
 
@@ -39,14 +39,13 @@
 
 下图把三种手段放在同一个「隔离强度 vs 灵活度」的坐标上，这是全文所有建议的底层依据：
 
-{{< figure src="/images/posts/grafana/877-how-to-best-organize-your-teams-and-resources-in-grafana/01-isolation-spectrum.svg"
-    caption="三种组织手段的隔离强度自上而下递增：Folders + Teams 灵活但只能管住部分资源；Orgs 隔离更多却无法选择性共享，且所有 Org 共用同一份配置；Instances / Stacks 完全隔离，代价是失去单一玻璃面板、管理成本最高。" >}}
+![三种组织手段的隔离强度自上而下递增：Folders + Teams 灵活但只能管住部分资源；Orgs 隔离更多却无法选择性共享，且所有 Org 共用同一份配置；Instances / Stacks 完全隔离，代价是失去单一玻璃面板、管理成本最高。](/images/posts/grafana/877-how-to-best-organize-your-teams-and-resources-in-grafana/01-isolation-spectrum.svg)
 
 ## 什么是「team」？
 
-每个 Grafana 部署都不一样，但 [team](/tutorials/create-users-and-teams/?pg=blog&plcmt=body-txt) 大致长这样：
+每个 Grafana 部署都不一样，但 [team](https://grafana.com/tutorials/create-users-and-teams/?pg=blog&plcmt=body-txt) 大致长这样：
 
-- 对一个 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 客户来说，一个 4–8 人的运维团队可能负责可观测性服务（包括 Grafana 本身）。这些用户通常是管理员。
+- 对一个 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 客户来说，一个 4–8 人的运维团队可能负责可观测性服务（包括 Grafana 本身）。这些用户通常是管理员。
 - 类似地，其他服务团队（比如管理某个 PaaS 或数据库的团队）是「two-pizza team（两个披萨能喂饱的团队）」，不到 20 人。
 - 这些团队产出的可观测性数据，其受众（比如工程或 devops 组织，甚至外部客户）可能更大，一般在几十人，多则上百人。
 
@@ -56,7 +55,7 @@
 
 - 在可能的情况下，我们建议你用 **Folder 和 Team** 来组织，以管理对 Grafana 核心资源（如 dashboard 和 alert）的访问。Folder 和 Team 是最容易管理的组织工具，并且允许团队之间灵活共享。我们计划在未来让 folder 和 team 变得更有用。
 - 如果你想要真正的隔离——确保团队之间没有任何信息泄漏——我们建议你用 **Instance 或 Stack** 来分隔团队。你可以用 provisioning 在实例之间同步部分资源。
-- **我们很少推荐用 Org 来分隔团队**，因为它既没有 Folder 的灵活性，也没有 Instance 和 Stack 的真实隔离能力。另外值得一提的是：Grafana Cloud 中没有 Org。（*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *用「Organization」这个词指* *[grafana.com](/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text)* *上的账号，但这一概念与 Grafana 应用内部的 Organization 并不相同。*）
+- **我们很少推荐用 Org 来分隔团队**，因为它既没有 Folder 的灵活性，也没有 Instance 和 Stack 的真实隔离能力。另外值得一提的是：Grafana Cloud 中没有 Org。（*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *用「Organization」这个词指* *[grafana.com](https://grafana.com/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text)* *上的账号，但这一概念与 Grafana 应用内部的 Organization 并不相同。*）
 
 下面是用每种手段可以共享和/或隔离的资源：
 
@@ -68,12 +67,12 @@
 
 ### 用户案例
 
-在一家 **Grafana Enterprise 客户**那里，每一组 SRE 都会在 Grafana 中对应一个 Team，与他们负责的服务相关联，服务以 Kubernetes namespace 表示。可观测性团队把他们的 Active Directory 组同步到一个 Grafana Team，为该团队创建一个 folder，并给这个团队一个带凭据的 data source，用于从 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)/Thanos 访问自己的 namespace。
+在一家 **Grafana Enterprise 客户**那里，每一组 SRE 都会在 Grafana 中对应一个 Team，与他们负责的服务相关联，服务以 Kubernetes namespace 表示。可观测性团队把他们的 Active Directory 组同步到一个 Grafana Team，为该团队创建一个 folder，并给这个团队一个带凭据的 data source，用于从 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)/Thanos 访问自己的 namespace。
 
 在这个案例中，我们会建议用 Folder 和 Team 来组织并管理对 Grafana 核心资源（如 dashboard 和 alert）的访问。
 
-- Folder 和 Team 可以[通过文件 provisioning](/docs/grafana/latest/administration/provisioning/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#provision-folders-structure-from-filesystem-to-grafana?pg=blog&plcmt=body-txt)，也可以[通过 Grafana 的 API](/docs/grafana/latest/http_api/folder/?pg=blog&plcmt=body-txt) 创建，而 team 可以从 Active Directory、Google Oauth 等 SSO 提供方同步。这意味着你可以用程序实现一套新团队入驻流程：创建 folder、从 SSO 提供方把团队成员同步到 Grafana 的 Team、给该团队授予对某些共享资源的访问权限，并允许团队成员创建和管理自己的 dashboard、alert 与共享 panel。
-- Team 还有自己的[偏好设置](/docs/grafana/latest/manage-users/manage-teams/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#set-team-member-permissions?pg=blog&plcmt=body-txt)，因此你可以为不同的用户群体定制落地页、时区和某些 UI 偏好。这让 Team 加 Folder 成为管理入驻与访问最方便、最灵活的方式。
+- Folder 和 Team 可以[通过文件 provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#provision-folders-structure-from-filesystem-to-grafana?pg=blog&plcmt=body-txt)，也可以[通过 Grafana 的 API](https://grafana.com/docs/grafana/latest/http_api/folder/?pg=blog&plcmt=body-txt) 创建，而 team 可以从 Active Directory、Google Oauth 等 SSO 提供方同步。这意味着你可以用程序实现一套新团队入驻流程：创建 folder、从 SSO 提供方把团队成员同步到 Grafana 的 Team、给该团队授予对某些共享资源的访问权限，并允许团队成员创建和管理自己的 dashboard、alert 与共享 panel。
+- Team 还有自己的[偏好设置](https://grafana.com/docs/grafana/latest/manage-users/manage-teams/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#set-team-member-permissions?pg=blog&plcmt=body-txt)，因此你可以为不同的用户群体定制落地页、时区和某些 UI 偏好。这让 Team 加 Folder 成为管理入驻与访问最方便、最灵活的方式。
 
 ### 限制
 
@@ -103,7 +102,7 @@
 
 ## Grafana Instance 与 Grafana Cloud Stack
 
-Grafana Instance 是完全隔离的 Grafana 部署。配置、用户、资源——一切都彼此独立。**如果你想要真正的隔离，我们建议你用 Instance 来分隔团队。** 比如你有两个客户，他们的用户永远不该看到对方的数据。[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 会为每个 [stack](/docs/grafana-cloud/fundamentals/cloud-portal/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#your-grafana-cloud-stack?pg=blog&plcmt=body-txt) 创建一个新的 Grafana Instance（以及 Grafana Cloud Metrics、Grafana Cloud Logs 和 Grafana Cloud Traces 的租户）。
+Grafana Instance 是完全隔离的 Grafana 部署。配置、用户、资源——一切都彼此独立。**如果你想要真正的隔离，我们建议你用 Instance 来分隔团队。** 比如你有两个客户，他们的用户永远不该看到对方的数据。[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 会为每个 [stack](https://grafana.com/docs/grafana-cloud/fundamentals/cloud-portal/?pg=how-to-best-organize-your-teams-and-resources-in-grafana&plcmt=in-text#your-grafana-cloud-stack?pg=blog&plcmt=body-txt) 创建一个新的 Grafana Instance（以及 Grafana Cloud Metrics、Grafana Cloud Logs 和 Grafana Cloud Traces 的租户）。
 
 你可以用 API 或 provisioning 在实例之间同步部分数据（比如 data source）。
 
@@ -129,7 +128,7 @@ Grafana Labs 计划投入解决用户在 Grafana 扩展到新团队、部门、�
 
 **我们不打算在 Org 上大量投入**，因为 Folder 和 Team 能以更大的灵活性提供类似的功能。
 
-*如果你还没有使用 Grafana Cloud——开始上手可观测性最简便的方式——* *[立即注册，获取 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的 metrics、logs、traces 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没有使用 Grafana Cloud——开始上手可观测性最简便的方式——* *[立即注册，获取 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的 metrics、logs、traces 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

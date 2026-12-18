@@ -21,9 +21,9 @@
 
 ---
 
-我使用 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 大约半年了，我喜欢它的一个地方是：Tempo 只需要对象存储来保存[追踪数据](/products/cloud/traces/?pg=blog&plcmt=body-txt)，这在云环境与本地环境都很容易搭建。另一个出色的特性是 [TraceQL](/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=blog&plcmt=body-txt)，它让你能用强大的查询语言搜索相关 trace。
+我使用 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 大约半年了，我喜欢它的一个地方是：Tempo 只需要对象存储来保存[追踪数据](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)，这在云环境与本地环境都很容易搭建。另一个出色的特性是 [TraceQL](https://grafana.com/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=blog&plcmt=body-txt)，它让你能用强大的查询语言搜索相关 trace。
 
-现在，设想你是一位忙碌的系统管理员，想在 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 集群里搭建 Tempo。尽管你读过了 [Tempo 文档](/docs/tempo/latest/?pg=blog&plcmt=body-txt)，也知道 Tempo 极其灵活，但你还是被大量配置项与部署选项淹没了。
+现在，设想你是一位忙碌的系统管理员，想在 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 集群里搭建 Tempo。尽管你读过了 [Tempo 文档](https://grafana.com/docs/tempo/latest/?pg=blog&plcmt=body-txt)，也知道 Tempo 极其灵活，但你还是被大量配置项与部署选项淹没了。
 
 我带来一个好消息：这个问题有解了！
 
@@ -31,7 +31,7 @@
 
 ## 什么是 Tempo operator？
 
-如果你熟悉 Kubernetes，你可能知道 Kubernetes operator 通过创建并管理一个新的 Custom Resource 来扩展 Kubernetes API。类似地，Tempo operator 创建了一个新的 `TempoStack` 自定义资源。就像 Kubernetes 的 Deployment 会创建一个或多个 Pod 一样，一个 `TempoStack` 实例会创建以[微服务模式](/docs/tempo/latest/setup/deployment/?pg=simplify-managing-grafana-tempo-instances-in-kubernetes-with-the-tempo-operator&plcmt=in-text)管理 Tempo 集群所需的所有对象（Deployment、StatefulSet、Service、ConfigMap 等）。
+如果你熟悉 Kubernetes，你可能知道 Kubernetes operator 通过创建并管理一个新的 Custom Resource 来扩展 Kubernetes API。类似地，Tempo operator 创建了一个新的 `TempoStack` 自定义资源。就像 Kubernetes 的 Deployment 会创建一个或多个 Pod 一样，一个 `TempoStack` 实例会创建以[微服务模式](https://grafana.com/docs/tempo/latest/setup/deployment/?pg=simplify-managing-grafana-tempo-instances-in-kubernetes-with-the-tempo-operator&plcmt=in-text)管理 Tempo 集群所需的所有对象（Deployment、StatefulSet、Service、ConfigMap 等）。
 
 operator 持续观察集群，并把当前状态收敛到 `TempoStack` 对象所定义的期望状态。operator 相较于其他部署方式（manifest 文件、Helm chart）的突出之处在于，它能对变化（例如高负载）做出动态反应，并执行动作（例如增加某个组件的副本数）。
 
@@ -168,7 +168,7 @@ service/tempo-tempostack1-query-frontend-discovery ClusterIP  None             <
 
 ## 发送 trace 并配置 Grafana
 
-现在该把 trace 送进 Tempo 了。你只需要把应用、[Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 或 OpenTelemetry collector 指向下面这个地址，通过 gRPC 发送 OTLP trace：
+现在该把 trace 送进 Tempo 了。你只需要把应用、[Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 或 OpenTelemetry collector 指向下面这个地址，通过 gRPC 发送 OTLP trace：
 
 ```
 tempo-tempostack1-distributor.default.svc.cluster.local:4317
@@ -193,9 +193,9 @@ spec:
           value: tempo-tempostack1-distributor.default.svc.cluster.local:4317
 ```
 
-[我们来配置 Grafana 以查看 trace](/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt)。
+[我们来配置 Grafana 以查看 trace](https://grafana.com/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt)。
 
-在 Grafana 中进入 **Data source** 设置页，点击 **Add new data source**，选择 Tempo，并在 URL 字段输入 `http://tempo-tempostack1-query-frontend.default.svc.cluster.local:3200`。点击 **Save & test** 按钮后，你应该会看到 **"Data source is working"** 的信息框。现在到 Explore 页面，选中刚创建的 Tempo 数据源，开始用 [TraceQL](/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询 Tempo 吧！
+在 Grafana 中进入 **Data source** 设置页，点击 **Add new data source**，选择 Tempo，并在 URL 字段输入 `http://tempo-tempostack1-query-frontend.default.svc.cluster.local:3200`。点击 **Save & test** 按钮后，你应该会看到 **"Data source is working"** 的信息框。现在到 Explore 页面，选中刚创建的 Tempo 数据源，开始用 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询 Tempo 吧！
 
 数据流的完整路径如下：
 
@@ -255,7 +255,7 @@ Tempo 组件之间的通信可以通过 mTLS 加密保护。
 想了解更多关于 Tempo operator 的信息？看看这些资源：
 
 - **源码：**<https://github.com/grafana/tempo-operator>
-- **文档：**[https://grafana.com/docs/tempo/latest/setup/operator/](/docs/tempo/latest/setup/operator/?pg=simplify-managing-grafana-tempo-instances-in-kubernetes-with-the-tempo-operator&plcmt=in-text)
+- **文档：**[https://grafana.com/docs/tempo/latest/setup/operator/](https://grafana.com/docs/tempo/latest/setup/operator/?pg=simplify-managing-grafana-tempo-instances-in-kubernetes-with-the-tempo-operator&plcmt=in-text)
 - **OperatorHub：**<https://operatorhub.io/operator/tempo-operator>
 - **Grafana 社区 Slack：**[#tempo-operator](https://grafana.slack.com/archives/C0414EUU39A)
 

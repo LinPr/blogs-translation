@@ -30,7 +30,7 @@ OpenTelemetry 社区采用了一个已有的优质演示应用（感谢 [Google]
 
 你的命令行输出应该如下所示：
 
-![Console output](otel-webstore-app-output.png)
+![Console output](<https://opentelemetry.io/blog/2022/demo-announcement/otel-webstore-app-output.png)
 
 - 镜像构建完成后，你可以通过以下地址访问网店：<http://localhost:8080>
 
@@ -69,7 +69,7 @@ OpenTelemetry 社区采用了一个已有的优质演示应用（感谢 [Google]
 
 ### 当前架构
 
-![Current architecture](current-demo-architecture.png)
+![Current architecture](<https://opentelemetry.io/blog/2022/demo-announcement/current-demo-architecture.png)
 
 ### BYOB（自带后端）
 
@@ -104,7 +104,7 @@ Lightstep 刚刚发布了一篇[精彩博文](https://lightstep.com/blog/observa
 
 ### 未来架构
 
-![Future architecture](future-demo-architecture.png)
+![Future architecture](<https://opentelemetry.io/blog/2022/demo-announcement/future-demo-architecture.png)
 
 ## 展望
 
@@ -112,7 +112,7 @@ Lightstep 刚刚发布了一篇[精彩博文](https://lightstep.com/blog/observa
 
 ### 相关链接
 
-- [演示要求](/docs/demo/requirements/)
+- [演示要求](https://opentelemetry.io/docs/demo/requirements/)
 - [参与贡献](https://github.com/open-telemetry/opentelemetry-demo#contributing)
 
 [^1]: `docker-compose` 已弃用。详见 [Migrate to Compose V2](https://docs.docker.com/compose/)。

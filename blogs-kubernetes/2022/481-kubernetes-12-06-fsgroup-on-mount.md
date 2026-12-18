@@ -23,14 +23,13 @@
 
 `fsGroup` 委托给 CSI 驱动这项能力，最初在 Kubernetes 1.22 以 alpha 引入，在 Kubernetes 1.25 进入 beta。到了 Kubernetes 1.26，我们很高兴地宣布该特性已正式可用（GA）。
 
-在这个版本中，如果你为（Linux）Pod 在[安全上下文](/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)里指定了 `fsGroup`，那么 Pod 各容器内的所有进程都会属于你指定的那个附加组。
+在这个版本中，如果你为（Linux）Pod 在[安全上下文](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)里指定了 `fsGroup`，那么 Pod 各容器内的所有进程都会属于你指定的那个附加组。
 
 在之前的 Kubernetes 版本中，kubelet *总是*会按照你在 Pod 的 `.spec.securityContext.fsGroupChangePolicy` 字段中指定的策略，对卷内文件应用 `fsGroup` 的属主与权限变更。
 
 从 Kubernetes 1.26 开始，CSI 驱动可以选择在卷挂载时应用 `fsGroup` 设置，从而把 kubelet 从「修改这些卷内文件与目录权限」的工作中解放出来。
 
-{{< figure src="/images/posts/kubernetes/481-kubernetes-12-06-fsgroup-on-mount/01-fsgroup-two-paths.svg"
-    caption="两条路径的分工：驱动声明 VOLUME_MOUNT_GROUP 时，kubelet 只把 fsGroup 写进 NodeStageVolumeRequest / NodePublishVolumeRequest，由驱动用挂载选项一次生效；未声明时仍走 kubelet 递归改权限的老路。" >}}
+![两条路径的分工：驱动声明 VOLUME_MOUNT_GROUP 时，kubelet 只把 fsGroup 写进 NodeStageVolumeRequest / NodePublishVolumeRequest，由驱动用挂载选项一次生效；未声明时仍走 kubelet 递归改权限的老路。](/images/posts/kubernetes/481-kubernetes-12-06-fsgroup-on-mount/01-fsgroup-two-paths.svg)
 
 ## 它是如何工作的？
 

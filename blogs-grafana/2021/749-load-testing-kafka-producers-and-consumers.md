@@ -21,14 +21,14 @@
 
 *注：本文的步骤适用于 xk6-kafka **[v0.8.0](https://github.com/mostafa/xk6-kafka/releases/tag/v0.8.0)** 及更早版本。要使用 **[最新版 xk6-kafka](https://github.com/mostafa/xk6-kafka/releases/)**，请查看 **[API 文档](https://github.com/mostafa/xk6-kafka/tree/main/api-docs)** 和 **[示例](https://github.com/mostafa/xk6-kafka/tree/main/scripts)** 中的变更。*
 
-最近，k6 开始支持 [k6 扩展](https://github.com/grafana/xk6)，以便覆盖社区需要的其它场景。社区已经构建了[大量扩展](/docs/k6/latest/extensions/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。k6 扩展用 Go 编写，其中许多复用了已有的 Go 库。
+最近，k6 开始支持 [k6 扩展](https://github.com/grafana/xk6)，以便覆盖社区需要的其它场景。社区已经构建了[大量扩展](https://grafana.com/docs/k6/latest/extensions/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。k6 扩展用 Go 编写，其中许多复用了已有的 Go 库。
 
-这让 k6 成为一个多才多艺的[负载测试](/load-testing/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)工具，可以测试不同协议、适配多种场景。本文是我用 k6 测试各种系统的系列文章第三篇：
+这让 k6 成为一个多才多艺的[负载测试](https://grafana.com/load-testing/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)工具，可以测试不同协议、适配多种场景。本文是我用 k6 测试各种系统的系列文章第三篇：
 
 - [对 SQL 数据库做负载测试](https://k6.io/blog/load-testing-sql-databases-with-k6/)
 - [Redis 基准测试](https://k6.io/blog/benchmarking-redis-with-k6/)
 
-在这个[负载测试示例](/load-testing/load-testing-examples/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)中，我们聚焦于测试 [Apache Kafka](https://kafka.apache.org/intro)——一个强大的事件流平台，提供以下特性：
+在这个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)中，我们聚焦于测试 [Apache Kafka](https://kafka.apache.org/intro)——一个强大的事件流平台，提供以下特性：
 
 - 写入和读取事件流
 - 按需长期存储事件流
@@ -42,8 +42,7 @@ Kafka 本身在简单配置下就能平稳处理每秒数百到数百万个事�
 
 下图是这份压测脚本一次迭代里走过的路径：
 
-{{< figure src="/images/posts/grafana/749-load-testing-kafka-producers-and-consumers/01-read-write-path.svg"
-    caption="每个 VU 在同一个迭代内先 produce 再 consume，因此写入吞吐会被读取等待拖慢；两端指标由扩展分别上报，是判断瓶颈落在哪一侧的依据。" >}}
+![每个 VU 在同一个迭代内先 produce 再 consume，因此写入吞吐会被读取等待拖慢；两端指标由扩展分别上报，是判断瓶颈落在哪一侧的依据。](/images/posts/grafana/749-load-testing-kafka-producers-and-consumers/01-read-write-path.svg)
 
 ## xk6-kafka
 
@@ -238,7 +237,7 @@ default ✓ [======================================] 50 VUs  5s
 ./k6 run --vus 500 --duration 1m test_script.js
 ```
 
-> 如果你刚接触 k6，可以看看如何在脚本中[配置负载选项](/docs/k6/latest/get-started/running-k6/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text#set-options)，或者用 k6 跑一次[压力测试](/blog/2024/01/30/stress-testing/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。
+> 如果你刚接触 k6，可以看看如何在脚本中[配置负载选项](https://grafana.com/docs/k6/latest/get-started/running-k6/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text#set-options)，或者用 k6 跑一次[压力测试](https://grafana.com/blog/2024/01/30/stress-testing/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。
 
 ### 扩展测试
 
@@ -292,14 +291,14 @@ default ✓ [======================================] 50 VUs  5s
 
 ## k6 中的 Kafka 指标
 
-默认情况下，k6 有自己[内建的指标](/docs/k6/latest/using-k6/metrics/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)，会自动收集。除此之外，你还可以创建[自己的自定义指标](/docs/k6/latest/using-k6/metrics/create-custom-metrics/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。自定义指标可以归为以下几类：
+默认情况下，k6 有自己[内建的指标](https://grafana.com/docs/k6/latest/using-k6/metrics/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)，会自动收集。除此之外，你还可以创建[自己的自定义指标](https://grafana.com/docs/k6/latest/using-k6/metrics/create-custom-metrics/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)。自定义指标可以归为以下几类：
 
-- [Counter](/docs/k6/latest/javascript-api/k6-metrics/counter/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：对累加值做累加的指标。
-- [Gauge](/docs/k6/latest/javascript-api/k6-metrics/gauge/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：存储所添加值的最小值、最大值和最后值的指标。
-- [Rate](/docs/k6/latest/javascript-api/k6-metrics/rate/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：跟踪所添加值中非零值百分比的指标。
-- [Trend](/docs/k6/latest/javascript-api/k6-metrics/trend/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：允许对所添加值计算统计量（最小值、最大值、平均值和百分位数）的指标。
+- [Counter](https://grafana.com/docs/k6/latest/javascript-api/k6-metrics/counter/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：对累加值做累加的指标。
+- [Gauge](https://grafana.com/docs/k6/latest/javascript-api/k6-metrics/gauge/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：存储所添加值的最小值、最大值和最后值的指标。
+- [Rate](https://grafana.com/docs/k6/latest/javascript-api/k6-metrics/rate/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：跟踪所添加值中非零值百分比的指标。
+- [Trend](https://grafana.com/docs/k6/latest/javascript-api/k6-metrics/trend/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)：允许对所添加值计算统计量（最小值、最大值、平均值和百分位数）的指标。
 
-除 k6 之外，k6 扩展也可以收集指标，并作为 [k6 结果输出](/docs/k6/latest/get-started/results-output/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)的一部分上报。在这个例子里，xk6-kafka 会分别收集 reader 和 writer 的统计信息。
+除 k6 之外，k6 扩展也可以收集指标，并作为 [k6 结果输出](https://grafana.com/docs/k6/latest/get-started/results-output/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)的一部分上报。在这个例子里，xk6-kafka 会分别收集 reader 和 writer 的统计信息。
 
 ### Reader
 
@@ -338,11 +337,11 @@ default ✓ [======================================] 50 VUs  5s
 
 总而言之，有了 k6，对 Apache Kafka 做负载测试变得容易多了。k6 提供了创建和扩展负载测试的基础，xk6-kafka 扩展则带来了与 Kafka 服务器交互的便利 API。
 
-如果你想了解更多可用的 k6 扩展，直接去[浏览扩展页面](/docs/k6/latest/extensions/explore/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)即可。
+如果你想了解更多可用的 k6 扩展，直接去[浏览扩展页面](https://grafana.com/docs/k6/latest/extensions/explore/?pg=load-testing-kafka-producers-and-consumers&plcmt=in-text)即可。
 
 如果你有任何问题，或者有兴趣构建扩展，欢迎在 Slack 上加入 k6 社区。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

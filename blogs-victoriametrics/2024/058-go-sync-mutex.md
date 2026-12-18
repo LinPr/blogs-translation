@@ -24,13 +24,13 @@
 本文是 Go 并发处理系列的一部分：
 
 - Go sync.Mutex：正常模式与饥饿模式（我们在这里）
-- [Go sync.WaitGroup 与对齐问题](/blog/go-sync-waitgroup/)
-- [Go sync.Pool 及其背后的机制](/blog/go-sync-pool/)
-- [Go sync.Cond，最被忽视的同步机制](/blog/go-sync-cond/)
-- [Go sync.Map：用对工具做对事](/blog/go-sync-map/)
-- [从 API 到 Hash Trie 理解 Go 的 sync.Map](/blog/go-sync-map-hash-trie/)
-- [Go Sync.Once 很简单……真的吗？](/blog/go-sync-once/)
-- [Go Singleflight 在你的代码里融化，而不是在你的数据库里](/blog/go-singleflight/)
+- [Go sync.WaitGroup 与对齐问题](https://victoriametrics.com/blog/go-sync-waitgroup/)
+- [Go sync.Pool 及其背后的机制](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond，最被忽视的同步机制](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map：用对工具做对事](https://victoriametrics.com/blog/go-sync-map/)
+- [从 API 到 Hash Trie 理解 Go 的 sync.Map](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
+- [Go Sync.Once 很简单……真的吗？](https://victoriametrics.com/blog/go-sync-once/)
+- [Go Singleflight 在你的代码里融化，而不是在你的数据库里](https://victoriametrics.com/blog/go-singleflight/)
 
 Mutex，即 **MUT**ual **EX**clusion（互斥），在 Go 中基本上是确保同一时刻只有一个 goroutine 在操作共享资源的手段。这个资源可以是一段代码、一个整数、一个 map、一个 struct、一个 channel，或者几乎任何东西。
 
@@ -119,7 +119,7 @@ func main() {
 
 现在结果就是 1000，正如我们预期。这里用 mutex 非常直白：用 `Lock` 与 `Unlock` 把临界区包起来。但要小心，如果你对一个已经解锁的 mutex 调用 `Unlock`，会导致致命错误 `sync: unlock of unlocked mutex`。
 
-通常建议用 defer `mutex.Unlock()` 来确保解锁一定会发生，即使出了岔子。我们也有一篇关于 [Golang Defer：从基础到陷阱](/blog/defer-in-go/)的文章。
+通常建议用 defer `mutex.Unlock()` 来确保解锁一定会发生，即使出了岔子。我们也有一篇关于 [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)的文章。
 
 另外，你也可以通过 `runtime.GOMAXPROCS(1)` 把 `GOMAXPROCS` 设为 1，结果仍然正确地是 1000。这是因为我们的 goroutine 不会并行运行，而且这个函数足够简单，运行期间不会被抢占。
 
@@ -317,14 +317,14 @@ func (m *Mutex) unlockSlow(new int32) {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -332,10 +332,10 @@ func (m *Mutex) unlockSlow(new int32) {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [mutex](/blog/tags/mutex/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [mutex](https://victoriametrics.com/blog/tags/mutex/)
 
 ---
 

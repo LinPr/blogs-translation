@@ -44,8 +44,7 @@ Kyverno 是一个 Kubernetes 原生的策略引擎，在工作负载进入集群
 
 策略引擎完全不知道自己跑在离线环境。它收到自己一直期待的形状，完全按照在生产环境中的方式评估策略，产出用户可以信任的结果。CLI 不是在模拟离线测试——它是在那个"区别不再重要"的精确层次上，把离线测试数据伪装成了活的集群数据。
 
-{{< figure src="/images/posts/cncf/1546-i-made-a-policy-engine-think-it-was-in-production/01-mock-shape.svg"
-    caption="离线 mock 的形状对齐：CLI 侧的 resolveResourcesMockData 把用户 YAML 变成 informer cache 一贯返回的 []interface{} 切片，引擎由此无法区分离线与生产。" >}}
+![离线 mock 的形状对齐：CLI 侧的 resolveResourcesMockData 把用户 YAML 变成 informer cache 一贯返回的 \[\]interface{} 切片，引擎由此无法区分离线与生产。](/images/posts/cncf/1546-i-made-a-policy-engine-think-it-was-in-production/01-mock-shape.svg)
 
 这一改动落在两个 PR 上：[#15948](https://github.com/kyverno/kyverno/pull/15948) 为 `kyverno-test.yaml` 引入 `apiCallResponses` 与 `globalContextEntries` 字段，以及 HTTP mock 基础设施；[#16123](https://github.com/kyverno/kyverno/pull/16123) 扩展 `GlobalContextEntryValue`，专门为 Kubernetes 资源支撑的条目加上 `resources` 与 `resourceFiles` 字段——至此端到端补齐了离线 mock 层。
 

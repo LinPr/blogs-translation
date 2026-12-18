@@ -47,8 +47,7 @@ Kubernetes Dashboard 的[第一个 commit](https://github.com/kubernetes/dashboa
 
 幸运的是，我们确实有具备领域知识的常规贡献者在照看项目，更新 Helm charts、翻译、Go 模块等等。但一如既往，人手永远不嫌多。所以如果你正在考虑为 Kubernetes 做贡献，记得考虑我们 ；)
 
-{{< figure src="/images/posts/kubernetes/366-the-evolution-of-kubernetes-dashboard/01-timeline.svg"
-    caption="五年里的关键节点：2018 年初启动的前端重写是唯一一次大手术，2021 年的 gRPC + shared informers 重写则还没开始。" >}}
+![五年里的关键节点：2018 年初启动的前端重写是唯一一次大手术，2021 年的 gRPC + shared informers 重写则还没开始。](/images/posts/kubernetes/366-the-evolution-of-kubernetes-dashboard/01-timeline.svg)
 
 ## 接下来是什么
 

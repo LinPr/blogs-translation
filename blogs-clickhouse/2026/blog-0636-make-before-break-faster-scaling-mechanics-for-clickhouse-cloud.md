@@ -86,7 +86,7 @@ ClickHouse Cloud 创建之初，做技术决策时最主要的考量是速度。
 
 用这个办法，我们既能灵活地拆掉任意一个 StatefulSet，又能保留 StatefulSet 控制器管理每个独立 pod 的好处。这个方案相比直接管理 pod 还有更大优势：这意味着我们 operator 里潜在的 bug 影响运行中的 server pod 的可能性要小得多——只要 STS 对象还在，server pod 就会继续运行。
 
-{{< figure src="/images/posts/clickhouse/blog-0636-make-before-break-faster-scaling-mechanics-for-clickhouse-cloud/01-compare.svg" caption="两种扩容路径的差别：滚动重启是「先减后加」，扩到一半时集群承载能力反而下降；Make Before Break 是「先加后减」，全程都有足够副本承接流量。" >}}
+![两种扩容路径的差别：滚动重启是「先减后加」，扩到一半时集群承载能力反而下降；Make Before Break 是「先加后减」，全程都有足够副本承接流量。](/images/posts/clickhouse/blog-0636-make-before-break-faster-scaling-mechanics-for-clickhouse-cloud/01-compare.svg)
 
 > 💡 **译注**：MBB 之所以值得为它重写 operator，关键在于它把「容量不足」的窗口彻底消掉了。滚动重启的时间下界不由 Kubernetes 决定，而由两个业务因素决定：长查询的 60 分钟等待上限，以及 pod 起来后加载表和字典的耗时。这两个都随集群规模增长，所以集群越大、扩容越慢——正好与直觉相反。而 MBB 里新 pod 是**先**以目标规格就绪、开始接流量，旧 pod 才退出，因此「容量」这个变量在整个过程中单调不减，扩容耗时只取决于新 pod 就绪速度。
 
@@ -155,7 +155,7 @@ ClickHouse Cloud 创建之初，做技术决策时最主要的考量是速度。
 
 ![migration_orchestration.png](https://clickhouse.com/uploads/migration_orchestration_69d7d8ea4d.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0636-make-before-break-faster-scaling-mechanics-for-clickhouse-cloud/02-flow.svg" caption="在线迁移的编排链路：Temporal 的 Watcher 派发子工作流，工作流把服务置入部分维护模式并记录初始状态，migration-controller 执行 Make-then-Break，最后交回 operator 做常规 reconcile。" >}}
+![在线迁移的编排链路：Temporal 的 Watcher 派发子工作流，工作流把服务置入部分维护模式并记录初始状态，migration-controller 执行 Make-then-Break，最后交回 operator 做常规 reconcile。](/images/posts/clickhouse/blog-0636-make-before-break-faster-scaling-mechanics-for-clickhouse-cloud/02-flow.svg)
 
 ### 迁移控制器设计
 

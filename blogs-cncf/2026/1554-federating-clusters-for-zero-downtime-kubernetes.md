@@ -46,8 +46,7 @@ Linkerd 的 multicluster 扩展支持三种模式。好处在于它们并不互�
 
 下图是这套拓扑：三对集群之间每条链路都双向（实线），另有一条独立的 `east-gw` 链路（橙色虚线）专门用于 `analytics` 的 gateway 导出。
 
-{{< figure src="/images/posts/cncf/1554-federating-clusters-for-zero-downtime-kubernetes/01-topology.svg"
-    caption="三集群全网状拓扑：六条 flat 链路承载 federated 与 flat 镜像服务，east 额外用一条独立的 east-gw 链路把 analytics 通过 gateway 导出给 west 与 north。一个集群缺 gateway 不影响它消费别人的服务。" >}}
+![三集群全网状拓扑：六条 flat 链路承载 federated 与 flat 镜像服务，east 额外用一条独立的 east-gw 链路把 analytics 通过 gateway 导出给 west 与 north。一个集群缺 gateway 不影响它消费别人的服务。](/images/posts/cncf/1554-federating-clusters-for-zero-downtime-kubernetes/01-topology.svg)
 
 **frontend** 是联邦的，运行在全部三个集群里。每个集群里那一个联邦 frontend 服务，在全部九个 pod 之间做负载均衡（3 副本 × 3 集群）。当一个集群挂掉时，剩下的六个 pod 会吸收流量，应用层面无需任何改动。
 
@@ -337,8 +336,7 @@ analytics-east-gw  35.186.xxx.xxx:4143   30s
 
 下图是这次测试的预期结局：
 
-{{< figure src="/images/posts/cncf/1554-federating-clusters-for-zero-downtime-kubernetes/02-chaos-outcome.svg"
-    caption="同一次集群故障下：联邦服务把流量重平衡到剩下两个集群且零错误；镜像服务则如实返回 5xx，因为客户端点名要的那个远端确实不在了。" >}}
+![同一次集群故障下：联邦服务把流量重平衡到剩下两个集群且零错误；镜像服务则如实返回 5xx，因为客户端点名要的那个远端确实不在了。](/images/posts/cncf/1554-federating-clusters-for-zero-downtime-kubernetes/02-chaos-outcome.svg)
 
 **联邦服务（`frontend-federated`）：**
 

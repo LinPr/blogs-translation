@@ -79,8 +79,7 @@ spec:
 
 下图把上述过程摊开成四个时刻，下标注明该时刻 Service 实际能路由到几个后端：
 
-{{< figure src="/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/01-rolling-update.svg"
-    caption="RollingUpdate 在 replicas:2、maxUnavailable=1、maxSurge=1 下的四个时刻：T2 下线旧 Pod 后可服务后端降到 1 个，T3 新 Pod 通过 readiness 才被加进 Endpoints。" >}}
+![RollingUpdate 在 replicas:2、maxUnavailable=1、maxSurge=1 下的四个时刻：T2 下线旧 Pod 后可服务后端降到 1 个，T3 新 Pod 通过 readiness 才被加进 Endpoints。](/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/01-rolling-update.svg)
 
 关键在 T2 与 T3 之间：readiness probe 通过之前，新 Pod 已经存在但不进 Endpoints，所以「创建 Pod」和「承接流量」是两件事。
 
@@ -176,13 +175,11 @@ spec:
   - 更新它，让它成为活跃环境的热备
   - 减少它的副本数，省下被占用的资源
 
-{{< figure src="/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/02-blue-green-switch.svg"
-    caption="蓝绿切换前后唯一的差别是 Service 的 selector.role：Deployment 本身不动，旧环境因此天然成为回滚点。" >}}
+![蓝绿切换前后唯一的差别是 Service 的 selector.role：Deployment 本身不动，旧环境因此天然成为回滚点。](/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/02-blue-green-switch.svg)
 
 和 Rolling Update 相比，blue/green 升级有以下特点：
 
-{{< figure src="/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/03-strategy-compare.svg"
-    caption="两种策略的取舍面：滚动更新省容量但留下新旧混合窗口，蓝绿用双倍容量换来「先验证、再切流」的确定性。" >}}
+![两种策略的取舍面：滚动更新省容量但留下新旧混合窗口，蓝绿用双倍容量换来「先验证、再切流」的确定性。](/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/03-strategy-compare.svg)
 
 - 公网服务要么路由到旧应用，要么路由到新应用，**绝不会同时路由到两者**。
 - 新 Pod 就绪所需的时间不影响公网服务质量，因为只有当所有新 Pod 都被测过并就绪之后，流量才会被路由过去。
@@ -196,8 +193,7 @@ Jenkins 提供了易于搭建的工作流来自动化你的部署。有了 [Pipe
 
 我们创建了一条 Jenkins Pipeline 来演示向 AKS 做蓝绿部署。流程如下：
 
-{{< figure src="/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/04-jenkins-pipeline.svg"
-    caption="Jenkins Pipeline 的十个阶段：Check Env 决定方向，Verify Staged 与 Confirm 是切换前的两道闸门，Switch 本身只是一次 Service 更新。" >}}
+![Jenkins Pipeline 的十个阶段：Check Env 决定方向，Verify Staged 与 Confirm 是切换前的两道闸门，Switch 本身只是一次 Service 更新。](/images/posts/kubernetes/207-zero-downtime-deployment-kubernetes-jenkins/04-jenkins-pipeline.svg)
 
 - Pre-clean：清理 workspace。
 - SCM：从源码管理系统拉取代码。

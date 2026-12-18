@@ -21,7 +21,7 @@
 
 ---
 
-六月底，我们举办了[首届全公司黑客松](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)，跨职能的创造力和团队磨合出来的东西让我们非常惊喜。
+六月底，我们举办了[首届全公司黑客松](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)，跨职能的创造力和团队磨合出来的东西让我们非常惊喜。
 
 Stonks ’n Crypto 战队拿到了最佳路演奖，同时也是整场黑客松的总冠军——五支决赛队伍在公司全员大会上路演之后，他们拿到的票数最多。下面是这支队伍和他们的项目。
 
@@ -35,13 +35,13 @@ Grafana 是时序可视化与开源可观测性事实上的标准。我们也在
 
 => 没错，就是机构和散户的股票、加密货币交易。
 
-这次黑客松，我们做了一个实时的股票/加密货币监控平台。我们把 Loki、Cortex 和 Grafana 这些支撑着 [Grafana Cloud](/products/cloud/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text) 的项目的能力组合了起来。
+这次黑客松，我们做了一个实时的股票/加密货币监控平台。我们把 Loki、Cortex 和 Grafana 这些支撑着 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text) 的项目的能力组合了起来。
 
 *（原文此处配有两张平台界面截图。）*
 
 ## 战队成员
 
-[Ward Bekker](/author/ward/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)，高级首席解决方案工程师
+[Ward Bekker](https://grafana.com/author/ward/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)，高级首席解决方案工程师
 
 [Willie Engelbrecht](https://www.linkedin.com/in/willie-engelbrecht/)，高级解决方案工程师
 
@@ -137,7 +137,7 @@ Grafana v8 切换到了基于 [uPlot](https://github.com/leeoniya/uPlot) 的新�
 
 **Yas：** +1，Ward 是路演大师。 :) 还有就是，只要给人们空间和时间，他们会想出多有创造力的解法。
 
-*Grafana Labs 正在招人！我们是一支完全远程的团队，分布在六大洲 40 多个国家。* *[点这里看我们的职位空缺](/about/careers/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)**。*
+*Grafana Labs 正在招人！我们是一支完全远程的团队，分布在六大洲 40 多个国家。* *[点这里看我们的职位空缺](https://grafana.com/about/careers/?pg=grafana-labs-hackathon-2021-meet-team-stonks-n-crypto&plcmt=in-text)**。*
 
 ---
 

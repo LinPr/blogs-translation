@@ -36,13 +36,13 @@ Grafana v7.0 下个月就要来了！这里先剧透其中一个特性：Explore
 
 看看我们 7.0 的其他预览：
 
-- [auto grid layout](/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
-- [全新的 table panel](/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
-- [panel inspector](/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
+- [auto grid layout](https://grafana.com/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
+- [全新的 table panel](https://grafana.com/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
+- [panel inspector](https://grafana.com/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)
 
-7.0 beta 现在就可用了！[点这里下载](/grafana/download/7.0.0-beta1?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)。
+7.0 beta 现在就可用了！[点这里下载](https://grafana.com/grafana/download/7.0.0-beta1?pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)。
 
-随着 7.0 正式发布临近（就在 GrafanaCONline 期间），我们会发布更多公告。想收到更新、以及如何收看 GrafanaCONline 直播演讲的信息，请[在这里注册](/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)。
+随着 7.0 正式发布临近（就在 GrafanaCONline 期间），我们会发布更多公告。想收到更新、以及如何收看 GrafanaCONline 直播演讲的信息，请[在这里注册](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-sneak-peek-query-history-in-explore&plcmt=in-text)。
 
 ---
 

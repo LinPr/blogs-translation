@@ -32,7 +32,7 @@ Kubernetes 原生网络策略不适用于主机层流量。这意味着任何直
 
 Cilium 把节点当作一种特殊的 endpoint，标签是 `reserved:host`。这样我们就能像给 Pod 写策略一样写策略，只不过这些策略作用于进出节点本身的流量。Cilium host firewall 工作在接口层：你可以显式指定它挂载在哪些设备上（`eth0`、`eth1` 等），也可以让 Cilium 自动探测。
 
-{{< figure src="/images/posts/cncf/1289-securing-the-node-a-primer-on-ciliums-host-firewall/01-host-endpoint.svg" caption="Cilium 把节点建模为 reserved:host 的 endpoint：eBPF 钩在节点网卡上，CCNP 按节点标签裁决进出 host network namespace 的流量。" >}}
+![Cilium 把节点建模为 reserved:host 的 endpoint：eBPF 钩在节点网卡上，CCNP 按节点标签裁决进出 host network namespace 的流量。](/images/posts/cncf/1289-securing-the-node-a-primer-on-ciliums-host-firewall/01-host-endpoint.svg)
 
 > 💡 **译注**：为什么「把节点当 endpoint」这个建模选择很重要？因为 Kubernetes 的 NetworkPolicy 语义天然绑定在 Pod 上——选择器是 `podSelector`，作用域是 Pod 的网络命名空间。节点根本不在这个模型里，所以无论你写多少 NetworkPolicy，都管不到 `ssh` 进节点这件事。Cilium 的取巧之处是复用同一套 policy engine，只是给节点换了个「身份」：一个保留标签 + 一个保留 identity（`1`）。这样策略的编写方式、下发路径、裁决日志都不用变，运维人员的心智模型也不用重建——这是它能快速被接受的关键。
 
@@ -199,7 +199,7 @@ spec:
 - 核对网卡：如果 host firewall 看起来没生效，用 `cilium-dbg status` 确认 Cilium 正在管理正确的接口。
 - Hubble 是好帮手：编写和调试策略时，Hubble 的 flow 日志非常有用。
 
-{{< figure src="/images/posts/cncf/1289-securing-the-node-a-primer-on-ciliums-host-firewall/02-audit-to-enforce.svg" caption="上线一条 host 策略的标准路径：写 CCNP → 开 Audit 只观察 → 用 monitor 核对 verdict → 关 Audit 开始真正丢包；一旦发现误伤就回到第一步改策略。" >}}
+![上线一条 host 策略的标准路径：写 CCNP → 开 Audit 只观察 → 用 monitor 核对 verdict → 关 Audit 开始真正丢包；一旦发现误伤就回到第一步改策略。](/images/posts/cncf/1289-securing-the-node-a-primer-on-ciliums-host-firewall/02-audit-to-enforce.svg)
 
 ## **结论**
 

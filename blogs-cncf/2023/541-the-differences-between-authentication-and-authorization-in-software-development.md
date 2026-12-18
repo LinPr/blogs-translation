@@ -89,8 +89,7 @@ ACL 最有吸引力的特性之一是它允许你按资源逐条控制访问。�
 
 下图把两者的时序关系与粒度差异画在一起：
 
-{{< figure src="/images/posts/cncf/541-the-differences-between-authentication-and-authorization-in-software-development/01-authn-authz-flow.svg"
-    caption="认证在会话开始时一次性完成、产出经过验证的身份主体；授权则在该主体之上，对每一次资源访问按权限持续判定。" >}}
+![认证在会话开始时一次性完成、产出经过验证的身份主体；授权则在该主体之上，对每一次资源访问按权限持续判定。](/images/posts/cncf/541-the-differences-between-authentication-and-authorization-in-software-development/01-authn-authz-flow.svg)
 
 > 💡 **译注**：为什么文章反复强调「认证是授权的前提」，而不是反过来？因为授权判断的输入是「主体 + 权限」——如果主体是客户端自报的（例如请求体里的 `userId`），那么攻击者只要改一个字段就能以别人的身份通过授权检查，这在 OWASP 里对应的正是「失效的访问控制」这一大类。换句话说，认证提供的不是「安全性」，而是**授权判断所依赖的那个可信变量**；这也解释了为什么很多越权漏洞的根因不在权限模型设计，而在身份来源不可信。
 

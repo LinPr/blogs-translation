@@ -106,8 +106,7 @@ ChatGPT 发布后很快流行起来，[仅仅 5 天用户数就突破了 100 万
 
 从这张图可以理解到：手头的任务就是用户提出的问题，而环境由工具的描述提供。工具的描述为 Agent 提供了简洁的上下文，让它判断某个工具对当前任务是否有用。「Thought-Action-Observation」这个循环会重复既定的次数，直到得到一个令人满意的 observation 为止。
 
-{{< figure src="/images/posts/cncf/899-developing-an-ai-agent-for-smart-contextual-qa/01-react-loop.svg"
-    caption="ReAct 的循环结构：Thought 选工具、Action 调用工具、Observation 读结果，不满意就带着新观察重新进入下一轮，直到结果可接受。" >}}
+![ReAct 的循环结构：Thought 选工具、Action 调用工具、Observation 读结果，不满意就带着新观察重新进入下一轮，直到结果可接受。](/images/posts/cncf/899-developing-an-ai-agent-for-smart-contextual-qa/01-react-loop.svg)
 
 除了 ReAct，还有别的方案，它们是线性的而非 ReAct 那样的循环式，例如 Chain-of-Thought（CoT）和 Tree-of-Thought（ToT）。但这些替代方案不支持动作，也无法从动作对环境造成的结果中学习。它们纯粹是推理驱动的方案。
 
@@ -121,8 +120,7 @@ InSightful 使用了几个工具来增强 Agent 的能力：
 - **Stack Overflow 搜索工具**：我们基于 [Stack Exchange API](https://api.stackexchange.com/) 开发了这个工具，使 Agent 能够搜索并查询 Stack Overflow 上庞大的问答库。
 - **搜索引擎工具**：[Tavily Search](https://tavily.com/) 是一个专门为 LLM 定制的搜索引擎。我们使用 LangChain 的 Tavily API 集成，从而把 Tavily Search 作为工具提供给 LangChain agent 使用。
 
-{{< figure src="/images/posts/cncf/899-developing-an-ai-agent-for-smart-contextual-qa/02-agent-tools.svg"
-    caption="三个工具的覆盖面：对话检索靠 TEI + Chroma 做相似度匹配，另外两个直接打外部 API；Agent 的能力边界基本等于「它手上有哪些工具」。" >}}
+![三个工具的覆盖面：对话检索靠 TEI + Chroma 做相似度匹配，另外两个直接打外部 API；Agent 的能力边界基本等于「它手上有哪些工具」。](/images/posts/cncf/899-developing-an-ai-agent-for-smart-contextual-qa/02-agent-tools.svg)
 
 ## 把工具交给 Agent
 

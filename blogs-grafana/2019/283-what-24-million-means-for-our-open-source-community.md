@@ -20,11 +20,11 @@
 
 ---
 
-今天早上，[我们宣布 Grafana Labs 已完成 2400 万美元 A 轮融资](/about/press/2019-10-24-grafana-closes-series-a/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)。下面说说这对我们的开源社区意味着什么。
+今天早上，[我们宣布 Grafana Labs 已完成 2400 万美元 A 轮融资](https://grafana.com/about/press/2019-10-24-grafana-closes-series-a/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)。下面说说这对我们的开源社区意味着什么。
 
-我们这家公司是[五年前成立的](/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)，初衷是加速 Grafana 项目的采用，同时在它周围建立起一门可持续的生意，而反过来，这门生意又能支撑社区。自那以后，我们在开源世界里进一步扩张，做出了 [Metrictank](https://github.com/grafana/metrictank) 和 [Grafana Loki](https://github.com/grafana/loki)，并对 [Graphite](https://github.com/graphite-project)、[Prometheus](https://github.com/prometheus)、[Cortex](https://github.com/cortexproject/cortex) 等项目有大量贡献。我们的业务始终以开源原则为指导，把社区放在最前面。
+我们这家公司是[五年前成立的](https://grafana.com/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)，初衷是加速 Grafana 项目的采用，同时在它周围建立起一门可持续的生意，而反过来，这门生意又能支撑社区。自那以后，我们在开源世界里进一步扩张，做出了 [Metrictank](https://github.com/grafana/metrictank) 和 [Grafana Loki](https://github.com/grafana/loki)，并对 [Graphite](https://github.com/graphite-project)、[Prometheus](https://github.com/prometheus)、[Cortex](https://github.com/cortexproject/cortex) 等项目有大量贡献。我们的业务始终以开源原则为指导，把社区放在最前面。
 
-有了这笔融资，我们承诺向开源社区投入更多。这与我们推进自身愿景是同一条路：构建一个开放、可组合的可观测性平台，把[可观测性的三大支柱](/blog/2019/10/21/whats-next-for-observability/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)——logs、metrics、traces——汇聚到同一个体验里，让 Grafana 处在中心。这样用户就能挑选自己最喜欢的可观测性工具组合，把它们全部带进同一个 UX——按作者的说法，这是行业里第一次有人这么做。
+有了这笔融资，我们承诺向开源社区投入更多。这与我们推进自身愿景是同一条路：构建一个开放、可组合的可观测性平台，把[可观测性的三大支柱](https://grafana.com/blog/2019/10/21/whats-next-for-observability/?pg=what-24-million-means-for-our-open-source-community&plcmt=in-text)——logs、metrics、traces——汇聚到同一个体验里，让 Grafana 处在中心。这样用户就能挑选自己最喜欢的可观测性工具组合，把它们全部带进同一个 UX——按作者的说法，这是行业里第一次有人这么做。
 
 > 💡 **译注**：这里的「可组合」（composable）是整段的关键。它意味着 Grafana Labs 不要求用户把数据搬进自家存储，而是让 Grafana 去适配用户已有的 Prometheus、Graphite、Loki、Elasticsearch 等数据源——统一的是查询与展示层，不是存储层。这也解释了为什么后面那句「行业首创」值得强调：2019 年主流的 APM/可观测性厂商卖的是端到端的一体机，数据必须进它的库。
 

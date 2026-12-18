@@ -42,8 +42,7 @@
 
 请注意，DaemonSet 中的 `maxSurge` 不允许与 `hostPort` 一起使用，因为 DaemonSet Pod 绑定在单个节点上，而同一节点上两个处于活动状态的 Pod 无法共享同一个端口。
 
-{{< figure src="/images/posts/kubernetes/457-app-rollout-features-reach-stable/02-maxsurge.svg"
-    caption="DaemonSet 滚动更新的两种行为：maxSurge=0 是先删后建，maxSurge>0 是先建后删，后者以短暂超出期望 Pod 数为代价换取零空窗。" >}}
+![DaemonSet 滚动更新的两种行为：maxSurge=0 是先删后建，maxSurge>0 是先建后删，后者以短暂超出期望 Pod 数为代价换取零空窗。](/images/posts/kubernetes/457-app-rollout-features-reach-stable/02-maxsurge.svg)
 
 ## 它是怎么工作的？
 
@@ -51,8 +50,7 @@
 
 StatefulSet 控制器会观察 StatefulSet 的各个 Pod，并统计某个 Pod 处于 `Running` 状态已有多久。如果这个时长大于或等于 StatefulSet 的 `.spec.minReadySeconds` 字段所指定的时间，StatefulSet 控制器就会更新 StatefulSet status 中的 `AvailableReplicas` 字段。
 
-{{< figure src="/images/posts/kubernetes/457-app-rollout-features-reach-stable/01-minreadyseconds.svg"
-    caption="minReadySeconds 在 Ready 与 Available 之间插入的观察窗口：窗口内保持 Ready，控制器才把该 Pod 计入 AvailableReplicas 并推进下一个。" >}}
+![minReadySeconds 在 Ready 与 Available 之间插入的观察窗口：窗口内保持 Ready，控制器才把该 Pod 计入 AvailableReplicas 并推进下一个。](/images/posts/kubernetes/457-app-rollout-features-reach-stable/01-minreadyseconds.svg)
 
 ### DaemonSet 的 maxSurge
 

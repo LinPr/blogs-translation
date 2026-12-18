@@ -134,8 +134,7 @@ $ kpng-json | jq     # (this is the backend)
 
 下图是这个拆分结构的整体形状：
 
-{{< figure src="/images/posts/kubernetes/404-use-kpng-to-write-specialized-kube-proxiers/01-kpng-architecture.svg"
-    caption="kpng 的分工：controller 通过 --service-proxy-name 过滤 Service，把聚合后的 ServiceEndpoints 经 gRPC 推给 backend，由 backend 落地数据面规则。" >}}
+![kpng 的分工：controller 通过 --service-proxy-name 过滤 Service，把聚合后的 ServiceEndpoints 经 gRPC 推给 backend，由 backend 落地数据面规则。](/images/posts/kubernetes/404-use-kpng-to-write-specialized-kube-proxiers/01-kpng-architecture.svg)
 
 ## 编写 backend
 

@@ -30,7 +30,7 @@ OpenTelemetry 项目正在弃用 Zipkin exporter 规范，转而采用
 
 - **规范弃用**：自 2025 年 12 月起生效。
 - **SDK 支持**：现有的 stable Zipkin exporter 将继续接收安全补丁和关键 bug 修复，至少到 **2026 年 12 月**，遵循
-  [SDK 稳定性保证](/docs/specs/otel/versioning-and-stability/#sdk-support)。
+  [SDK 稳定性保证](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/#sdk-support)。
 - **新 SDK**：新的语言 SDK 无需实现 Zipkin exporter。
 
 ## 用户应该怎么做？

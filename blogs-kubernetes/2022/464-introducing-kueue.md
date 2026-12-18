@@ -24,7 +24,7 @@
 
 无论是在本地还是在云端，集群出于资源使用、配额与成本管理的考虑，总会面临实实在在的约束。不管自动扩缩容能力多强，集群的容量总是有限的。因此，用户希望有一种简单的方式，能够公平且高效地共享资源。
 
-本文介绍 [Kueue](https://github.com/kubernetes-sigs/kueue/tree/main/docs#readme)，一个开源 Job 排队控制器，它把批处理 Job 当作一个整体来管理。Kueue 把 Pod 级编排留给 Kubernetes 中已有的稳定组件，原生支持 Kubernetes [Job](/docs/concepts/workloads/controllers/job/) API，并为集成其他为批处理 Job 自定义的 API 提供了挂载点。
+本文介绍 [Kueue](https://github.com/kubernetes-sigs/kueue/tree/main/docs#readme)，一个开源 Job 排队控制器，它把批处理 Job 当作一个整体来管理。Kueue 把 Pod 级编排留给 Kubernetes 中已有的稳定组件，原生支持 Kubernetes [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) API，并为集成其他为批处理 Job 自定义的 API 提供了挂载点。
 
 ## 为什么需要 Kueue？
 
@@ -50,13 +50,13 @@ Job 排队是在本地与云环境中大规模运行批处理负载的关键能�
 在 Kueue 上，我们决定对 Kubernetes 的 Job 排队采取一种不同的思路，它围绕以下几个方面：
 
 - 不重复 Kubernetes 既有稳定组件已经提供的 Pod 调度、自动扩缩与 Job 生命周期管理功能。
-- 为现有组件补上缺失的关键特性。例如我们投入改进 Job API，以覆盖更多用例，比如 [IndexedJob](/blog/2021/04/19/introducing-indexed-jobs)，并[修复了长期存在的 Pod 跟踪相关问题](/docs/concepts/workloads/controllers/job/#job-tracking-with-finalizers)。这条路径让特性落地更慢，但我们相信它是更可持续的长期方案。
+- 为现有组件补上缺失的关键特性。例如我们投入改进 Job API，以覆盖更多用例，比如 [IndexedJob](https://kubernetes.io/blog/2021/04/19/introducing-indexed-jobs)，并[修复了长期存在的 Pod 跟踪相关问题](https://kubernetes.io/docs/concepts/workloads/controllers/job/#job-tracking-with-finalizers)。这条路径让特性落地更慢，但我们相信它是更可持续的长期方案。
 - 确保与计算资源弹性、异构的云环境兼容。
 
 要让这个思路可行，Kueue 需要一些旋钮来影响这些既有组件的行为，从而有效地管理 Job 何时、在何处启动。我们以两个特性的形式把旋钮加进了 Job API：
 
-- [Suspend 字段](/docs/concepts/workloads/controllers/job/#suspending-a-job)，让 Kueue 能向 job-controller 发出启动或停止 Job 的信号。
-- [可变调度指令（Mutable scheduling directives）](/docs/concepts/workloads/controllers/job/#mutable-scheduling-directives)，让 Kueue 能在启动 Job 之前更新它的 `.spec.template.spec.nodeSelector`。这样 Kueue 可以控制 Pod 的安置，同时仍把实际的 Pod-to-node 调度委托给 kube-scheduler。
+- [Suspend 字段](https://kubernetes.io/docs/concepts/workloads/controllers/job/#suspending-a-job)，让 Kueue 能向 job-controller 发出启动或停止 Job 的信号。
+- [可变调度指令（Mutable scheduling directives）](https://kubernetes.io/docs/concepts/workloads/controllers/job/#mutable-scheduling-directives)，让 Kueue 能在启动 Job 之前更新它的 `.spec.template.spec.nodeSelector`。这样 Kueue 可以控制 Pod 的安置，同时仍把实际的 Pod-to-node 调度委托给 kube-scheduler。
 
 需要注意，任何自定义的 Job API，只要具备上述两项能力，都能被 Kueue 管理。
 
@@ -72,8 +72,7 @@ Kueue 定义了新的 API 来满足本文开头提到的需求。三个主要 AP
 
 更多细节请查看 [API 概念文档](https://sigs.k8s.io/kueue/docs/concepts)。这三个 API 看起来可能有点多，但 Kueue 的大部分操作都围绕 ClusterQueue 展开；ResourceFlavor 和 LocalQueue 主要是组织性的包装。
 
-{{< figure src="/images/posts/kubernetes/464-introducing-kueue/02-resource-model.svg"
-    caption="Kueue 的三层资源模型：LocalQueue 是租户入口，ClusterQueue 承载配额与 flavor 顺序，ResourceFlavor 用 label 对应到节点。" >}}
+![Kueue 的三层资源模型：LocalQueue 是租户入口，ClusterQueue 承载配额与 flavor 顺序，ResourceFlavor 用 label 对应到节点。](/images/posts/kubernetes/464-introducing-kueue/02-resource-model.svg)
 
 ### 一个示例用例
 
@@ -179,8 +178,7 @@ Job 一创建，Kueue 就会介入把它挂起。等这个 Job 到了 ClusterQue
 
 最后，如果有匹配 nodeSelector 条件的空闲节点，kube-scheduler 会直接调度这些 Pod。如果没有，kube-scheduler 会先把 Pod 标记为不可调度，从而触发 cluster-autoscaler 供给新节点。
 
-{{< figure src="/images/posts/kubernetes/464-introducing-kueue/01-admission-flow.svg"
-    caption="Kueue 的准入路径：Job 一创建就被挂起，只有等到队首且配额能容下时，才用一次 update 同时放行并写入资源偏好。" >}}
+![Kueue 的准入路径：Job 一创建就被挂起，只有等到队首且配额能容下时，才用一次 update 同时放行并写入资源偏好。](/images/posts/kubernetes/464-introducing-kueue/01-admission-flow.svg)
 
 ## 后续工作与参与方式
 

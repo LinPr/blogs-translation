@@ -27,13 +27,13 @@
 
 Grafana Labs 团队很快意识到双方高度一致：我们都希望帮 Azure 用户把有价值的指标带进 Grafana。在那里，这些指标可以和其他数据统一起来，从而获得完整的理解。
 
-短短几个月之后，我们现在有了一个官方的 [Azure metrics 数据源](/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=azure_article&pg=grafana-and-microsoft-azure&plcmt=in-text)。其他与 Azure 集成的方案通常要求你把数据全部 ETL 出去，并承担随之而来的痛苦和成本。而这个插件只是按需直接与 Azure metrics 对话。
+短短几个月之后，我们现在有了一个官方的 [Azure metrics 数据源](https://grafana.com/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=azure_article&pg=grafana-and-microsoft-azure&plcmt=in-text)。其他与 Azure 集成的方案通常要求你把数据全部 ETL 出去，并承担随之而来的痛苦和成本。而这个插件只是按需直接与 Azure metrics 对话。
 
 > 💡 **译注**：「按需直查」与「ETL 导出」的差别不只是省一条管道。ETL 方案意味着你有一份指标的**副本**，它天然滞后于源端，采样粒度、聚合口径、乱序写入都要自己兜；一旦 Grafana 里做的面板和 Azure 门户里看到的数不一致，排查成本会落到「到底哪一层的口径错了」上。直查把这个问题消掉了——面板刷新的那一刻才发请求，看到的就是 Azure 此刻的值。代价是每次刷新都要走一次远端 API，受 API 限流与延迟约束，所以它适合做诊断型面板，不适合高频刷新的长期趋势看板。
 
-{{< figure src="/images/posts/grafana/059-grafana-and-microsoft-azure/01-azure-data-path.svg" caption="两条路径的对比：本插件在面板查询时才调用 Azure Monitor metrics API，数据不落地；ETL 方案则要先建一条拉取—转换—写入的管道，Grafana 查的是副本。" >}}
+![两条路径的对比：本插件在面板查询时才调用 Azure Monitor metrics API，数据不落地；ETL 方案则要先建一条拉取—转换—写入的管道，Grafana 查的是副本。](/images/posts/grafana/059-grafana-and-microsoft-azure/01-azure-data-path.svg)
 
-这个插件是 Microsoft Azure 团队与 Grafana Labs 的 Daniel Lee 合作的成果。它是 preview 版本，也就是说，一段希望会有丰硕成果的旅程才刚刚开始。我们很希望听到你的反馈，来帮助塑造后续的开发。这个插件可以安装到你的自托管 Grafana 或 GrafanaCloud 中——安装说明见[插件页面](/plugins/grafana-azure-monitor-datasource/installation?utm_source=blog&utm_campaign=azure_article&pg=grafana-and-microsoft-azure&plcmt=in-text)。如果你想再深入一点、弄清各部分是怎么串起来的，[可以看看文档](https://docs.microsoft.com/en-us/azure/monitoring-and-diagnostics/monitor-send-to-grafana)。
+这个插件是 Microsoft Azure 团队与 Grafana Labs 的 Daniel Lee 合作的成果。它是 preview 版本，也就是说，一段希望会有丰硕成果的旅程才刚刚开始。我们很希望听到你的反馈，来帮助塑造后续的开发。这个插件可以安装到你的自托管 Grafana 或 GrafanaCloud 中——安装说明见[插件页面](https://grafana.com/plugins/grafana-azure-monitor-datasource/installation?utm_source=blog&utm_campaign=azure_article&pg=grafana-and-microsoft-azure&plcmt=in-text)。如果你想再深入一点、弄清各部分是怎么串起来的，[可以看看文档](https://docs.microsoft.com/en-us/azure/monitoring-and-diagnostics/monitor-send-to-grafana)。
 
 Azure 团队也在他们的[博客](https://azure.microsoft.com/en-us/blog/monitor-azure-services-and-applications-using-grafana/)上宣布了这次合作，以及 Grafana 在 [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/grafana-labs.grafana_oss) 上的可用性。
 

@@ -82,8 +82,8 @@ ClickHouse 非常高兴地宣布推出一项与 ClickHouse 深度集成的企业
 
 ## 了解更多
 
-- 注册体验 ClickHouse 的原生 Postgres 服务，点[这里](/cloud/postgres)。
-- 在 ClickHouse [博客](/blog/clickhouse-acquires-langfuse-open-source-llm-observability)上了解更多关于收购 Langfuse 的信息。
+- 注册体验 ClickHouse 的原生 Postgres 服务，点[这里](https://clickhouse.com/cloud/postgres)。
+- 在 ClickHouse [博客](https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability)上了解更多关于收购 Langfuse 的信息。
 - 在 [LinkedIn](https://www.linkedin.com/company/clickhouseinc/) 和 [X](https://x.com/ClickHouseDB) 上跟进 ClickHouse 的最新消息与公告。
 
 ## 关于 ClickHouse

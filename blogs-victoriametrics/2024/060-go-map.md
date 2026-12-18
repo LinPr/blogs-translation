@@ -21,7 +21,7 @@ hint 26 同理。4 个 bucket 时，load factor 为 26/4 = 6.5，同样触及阈
 
 ---
 
-> Go 内置 map 已不再使用本文介绍的 bucket 与 overflow bucket 实现。Go 1.24 用基于 Swiss Tables 的实现替换了它。如果你想了解今天的 map 如何工作，请看 [How Swiss Tables Work in Go's Built-in Map](/blog/go-swiss-table-map/)。
+> Go 内置 map 已不再使用本文介绍的 bucket 与 overflow bucket 实现。Go 1.24 用基于 Swiss Tables 的实现替换了它。如果你想了解今天的 map 如何工作，请看 [How Swiss Tables Work in Go's Built-in Map](https://victoriametrics.com/blog/go-swiss-table-map/)。
 
 如果你是 Go 新手，弄清楚如何使用 Go 的 map 可能有点让人困惑。即使你已经有经验，理解 map 真正如何工作也相当不容易。
 
@@ -415,14 +415,14 @@ How old bucket evacuates
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Sync Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go Defer: From Basic To Traps](/blog/defer-in-go/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What Is It?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Sync Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What Is It?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -430,9 +430,9 @@ How old bucket evacuates
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [map](/blog/tags/map/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [map](https://victoriametrics.com/blog/tags/map/)
 
 ---
 

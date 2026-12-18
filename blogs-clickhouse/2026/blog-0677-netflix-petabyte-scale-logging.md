@@ -51,7 +51,7 @@ ClickHouse 作为热层居于系统核心。它存储对速度至关重要的近
 
 *Netflix 的日志架构，用 ClickHouse 承载热数据、Iceberg 承载长期存储。*
 
-{{< figure src="/images/posts/clickhouse/blog-0677-netflix-petabyte-scale-logging/01-flow.svg" caption="日志链路：40,000+ 微服务经 sidecar 进接收集群，落 S3 并发 Kinesis 消息，由 Hub 按 namespace 分流——热数据进 ClickHouse，历史数据进 Iceberg，上层查询 API 对两层做统一封装。" >}}
+![日志链路：40,000+ 微服务经 sidecar 进接收集群，落 S3 并发 Kinesis 消息，由 Hub 按 namespace 分流——热数据进 ClickHouse，历史数据进 Iceberg，上层查询 API 对两层做统一封装。](/images/posts/clickhouse/blog-0677-netflix-petabyte-scale-logging/01-flow.svg)
 
 结果是一个几乎感觉不到延迟的系统。日志通常在生成后 20 秒内就可被搜索，远快于 Netflix 5 分钟的 SLA。在某些情况下，工程师甚至能以两秒延迟流式查看实时日志。他们可以点进事件、展开 JSON payload、按指纹哈希把数百万条消息归组，或者下钻到周边日志，全都不用等查询转圈。
 

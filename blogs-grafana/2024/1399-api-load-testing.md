@@ -38,9 +38,9 @@ API 负载测试通常从对隔离组件施加小负载开始。随着测试逐�
 
 ## 确定要对 API 做负载测试的组件
 
-在开始[负载测试](/load-testing/?pg=api-load-testing&plcmt=in-text)之前，先确定你想测试哪些组件。你想测单个 endpoint，还是整条流程？
+在开始[负载测试](https://grafana.com/load-testing/?pg=api-load-testing&plcmt=in-text)之前，先确定你想测试哪些组件。你想测单个 endpoint，还是整条流程？
 
-下面的脚本使用 [k6 HTTP 模块](/docs/k6/latest/javascript-api/k6-http/?pg=api-load-testing&plcmt=in-text)来**测试单个 endpoint**。
+下面的脚本使用 [k6 HTTP 模块](https://grafana.com/docs/k6/latest/javascript-api/k6-http/?pg=api-load-testing&plcmt=in-text)来**测试单个 endpoint**。
 
 
 ```
@@ -73,14 +73,14 @@ export default function () {
 
 例如，你的团队可能为平均流量下的高频用户流程创建一组测试，另建一组来找到 API 的断裂点。即使测试逻辑不变，负载也可能变。
 
-测试目标决定测试类型，测试类型又决定测试负载。看看下面这些[负载测试类型](/load-testing/types-of-load-testing/?pg=api-load-testing&plcmt=in-text)，它们对应不同的目标与负载曲线：
+测试目标决定测试类型，测试类型又决定测试负载。看看下面这些[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=api-load-testing&plcmt=in-text)，它们对应不同的目标与负载曲线：
 
-- [Smoke test（冒烟测试）](/blog/2024/01/30/smoke-testing/?pg=api-load-testing&plcmt=in-text)。用最小负载验证系统功能。
-- [Average-load test（平均负载测试）](/docs/k6/latest/testing-guides/test-types/load-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在典型流量下的表现。
-- [Stress test（压力测试）](/blog/2024/01/30/stress-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在峰值流量负载下的表现。
-- [Spike test（尖峰测试）](/docs/k6/latest/testing-guides/test-types/spike-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在流量突然大幅上升时的表现。
-- [Breakpoint test（断裂点测试）](/blog/2024/01/30/breakpoint-testing/?pg=api-load-testing&plcmt=in-text)。逐步抬升流量，找出系统的断裂点。
-- [Soak test（浸泡测试）](/blog/2024/01/30/soak-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在更长时长负载下是否、以及何时退化。
+- [Smoke test（冒烟测试）](https://grafana.com/blog/2024/01/30/smoke-testing/?pg=api-load-testing&plcmt=in-text)。用最小负载验证系统功能。
+- [Average-load test（平均负载测试）](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在典型流量下的表现。
+- [Stress test（压力测试）](https://grafana.com/blog/2024/01/30/stress-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在峰值流量负载下的表现。
+- [Spike test（尖峰测试）](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在流量突然大幅上升时的表现。
+- [Breakpoint test（断裂点测试）](https://grafana.com/blog/2024/01/30/breakpoint-testing/?pg=api-load-testing&plcmt=in-text)。逐步抬升流量，找出系统的断裂点。
+- [Soak test（浸泡测试）](https://grafana.com/blog/2024/01/30/soak-testing/?pg=api-load-testing&plcmt=in-text)。了解系统在更长时长负载下是否、以及何时退化。
 
 你选择的测试类型会影响你如何规划与组织测试。但每个应用、组织与测试项目都不相同。
 
@@ -99,7 +99,7 @@ export default function () {
 
 > ### 什么是 sleep time？
 >
-> sleep time 有助于控制负载生成器，并在负载测试中更好地模拟人类用户的流量模式。一般来说，你的负载测试应始终加入 [sleep time](/docs/k6/latest/javascript-api/k6/sleep?pg=api-load-testing&plcmt=in-text)。
+> sleep time 有助于控制负载生成器，并在负载测试中更好地模拟人类用户的流量模式。一般来说，你的负载测试应始终加入 [sleep time](https://grafana.com/docs/k6/latest/javascript-api/k6/sleep?pg=api-load-testing&plcmt=in-text)。
 >
 > 不过，说到 API 负载测试，这些关于 sleep 的建议要加几条限定。如果测的是隔离组件，你可能只关心在预定吞吐量下的性能。但即便如此，sleep 也能帮你避免把负载生成器压垮，加入几毫秒的随机 sleep 还能避免意外的并发。
 >
@@ -109,9 +109,9 @@ export default function () {
 
 当你按 VU 建模负载时，基础的负载 options 是：
 
-- [`vus`](/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#vus)
-- [`duration`](/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#duration)
-- [`iterations`](/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#iterations)
+- [`vus`](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#vus)
+- [`duration`](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#duration)
+- [`iterations`](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=api-load-testing&plcmt=in-text#iterations)
 
 你可以在测试脚本中定义这些 options。在下面的测试中，50 个并发用户连续运行 `default` 流程 30 秒。
 
@@ -138,7 +138,7 @@ export default function () {
 
 分析 API endpoint 性能时，负载通常以请求速率来表述 —— 要么是每秒请求数，要么是每分钟请求数。
 
-要按目标请求速率配置工作负载，使用 [constant arrival rate executor](/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate?pg=api-load-testing&plcmt=in-text)。
+要按目标请求速率配置工作负载，使用 [constant arrival rate executor](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate?pg=api-load-testing&plcmt=in-text)。
 
 `constant-arrival-rate` 设定一个恒定的迭代速率来执行脚本函数。每次迭代可以产生一个或多个请求。
 
@@ -192,9 +192,9 @@ export default function () {
 iterations.....................: 1501   49.84156/s
 ```
 
-使用 `constant-arrival-rate` executor 时，整场测试的负载是恒定的。要让请求速率上升或下降，请改用 [`ramping-arrival-rate`](/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate?pg=api-load-testing&plcmt=in-text) executor。
+使用 `constant-arrival-rate` executor 时，整场测试的负载是恒定的。要让请求速率上升或下降，请改用 [`ramping-arrival-rate`](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate?pg=api-load-testing&plcmt=in-text) executor。
 
-关于在 k6 中建模负载的所有方式，请参考 [Scenarios](/docs/k6/latest/using-k6/scenarios/?pg=api-load-testing&plcmt=in-text)。
+关于在 k6 中建模负载的所有方式，请参考 [Scenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios/?pg=api-load-testing&plcmt=in-text)。
 
 ## 用 checks 验证功能
 
@@ -216,7 +216,7 @@ http_req_failed................: 0.00% ✓ 0    ✗ 1501
 
 有些应用失败只在特定负载条件下发生，例如高流量。这类错误很难发现。为了更快找到失败原因，请给 API 加上插桩，并验证请求得到了预期响应。要在 k6 中验证应用逻辑，你可以使用 *checks*。
 
-[Checks](/docs/k6/latest/using-k6/checks?pg=api-load-testing&plcmt=in-text)在测试执行期间验证条件。例如，你可以用 checks 验证并追踪 API 响应。借助 checks，你可以确认预期的 API 响应，例如 HTTP 状态或任何返回数据。
+[Checks](https://grafana.com/docs/k6/latest/using-k6/checks?pg=api-load-testing&plcmt=in-text)在测试执行期间验证条件。例如，你可以用 checks 验证并追踪 API 响应。借助 checks，你可以确认预期的 API 响应，例如 HTTP 状态或任何返回数据。
 
 现在我们的脚本验证 HTTP 响应状态、headers 与 payload。
 
@@ -283,7 +283,7 @@ my_scenario1 ✓ [======================================] 000/300 VUs  30s  300.
 
 ## 用 thresholds 测试你的 SLO
 
-每场测试都应有目标。工程组织用 [SLO](/products/cloud/slo/?pg=blog&plcmt=body-txt)设定可靠性目标，以验证可用性、性能或任何性能要求。
+每场测试都应有目标。工程组织用 [SLO](https://grafana.com/products/cloud/slo/?pg=blog&plcmt=body-txt)设定可靠性目标，以验证可用性、性能或任何性能要求。
 
 SLO 可以在不同范围上定义，例如基础设施组件层面、API 层面或整个应用层面。一些 SLO 示例：
 
@@ -292,7 +292,7 @@ SLO 可以在不同范围上定义，例如基础设施组件层面、API 层面
 
 你应当为负载测试设计通过/失败判据，以验证 SLO、可靠性目标或其他重要指标。为确保系统达到 SLO，请在生产前与生产环境中频繁测试它们。
 
-在 k6 中，你可以用 [thresholds](/docs/k6/latest/using-k6/thresholds?pg=api-load-testing&plcmt=in-text)设定测试的通过/失败判据。这个脚本在 `thresholds` 对象中把两个 SLO 代码化，一个关于错误率（可用性），一个关于请求耗时（延迟）。
+在 k6 中，你可以用 [thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds?pg=api-load-testing&plcmt=in-text)设定测试的通过/失败判据。这个脚本在 `thresholds` 对象中把两个 SLO 代码化，一个关于错误率（可用性），一个关于请求耗时（延迟）。
 
 
 ```
@@ -381,7 +381,7 @@ ERRO[0030] some thresholds have failed
 }
 ```
 
-你可以用 [`SharedArray`](/docs/k6/latest/javascript-api/k6-data/sharedarray?pg=api-load-testing&plcmt=in-text)对象把用户参数化，如下所示：
+你可以用 [`SharedArray`](https://grafana.com/docs/k6/latest/javascript-api/k6-data/sharedarray?pg=api-load-testing&plcmt=in-text)对象把用户参数化，如下所示：
 
 
 ```
@@ -416,7 +416,7 @@ export default function () {
 }
 ```
 
-想进一步了解数据参数化，请看[参数化示例](/docs/k6/latest/examples/data-parameterization/?pg=api-load-testing&plcmt=in-text)与[执行上下文变量](/docs/k6/latest/using-k6/execution-context-variables/?pg=api-load-testing&plcmt=in-text)。
+想进一步了解数据参数化，请看[参数化示例](https://grafana.com/docs/k6/latest/examples/data-parameterization/?pg=api-load-testing&plcmt=in-text)与[执行上下文变量](https://grafana.com/docs/k6/latest/using-k6/execution-context-variables/?pg=api-load-testing&plcmt=in-text)。
 
 ### 错误处理与接受失败
 
@@ -474,13 +474,13 @@ export default function () {
 2. 配置具体的负载与其他 options。
 3. 导入场景。
 
-随着测试成熟，考虑创建[组合多个场景](/docs/k6/latest/using-k6/scenarios/advanced-examples/?pg=api-load-testing&plcmt=in-text#combine-scenarios)的测试，以模拟更多样的流量。
+随着测试成熟，考虑创建[组合多个场景](https://grafana.com/docs/k6/latest/using-k6/scenarios/advanced-examples/?pg=api-load-testing&plcmt=in-text#combine-scenarios)的测试，以模拟更多样的流量。
 
 ### 单 endpoint 的动态 URL
 
 默认情况下，当你用不同 URL 访问同一个 API endpoint 时 —— 例如 `http://example.com/posts/${id}` —— k6 会把该 endpoint 的结果分别报告。这可能产生不必要的指标数量。
 
-要对这个 endpoint 的结果分组，使用 [URL grouping](/docs/k6/latest/using-k6/http-requests/?pg=api-load-testing&plcmt=in-text#url-grouping)。
+要对这个 endpoint 的结果分组，使用 [URL grouping](https://grafana.com/docs/k6/latest/using-k6/http-requests/?pg=api-load-testing&plcmt=in-text#url-grouping)。
 
 ## 负载生成器的位置
 
@@ -497,11 +497,11 @@ export default function () {
 
 如果 API 处于内部或受限环境，你可以用几种不同方式通过 k6 测试它：
 
-- 用 `k6 run` 命令或 [Kubernetes operator](https://github.com/grafana/k6-operator)从你的私有网络运行测试。你也可以选择把测试结果存进 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 或其他[外部服务](/docs/k6/latest/results-output/real-time/?pg=api-load-testing&plcmt=in-text)。
+- 用 `k6 run` 命令或 [Kubernetes operator](https://github.com/grafana/k6-operator)从你的私有网络运行测试。你也可以选择把测试结果存进 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 或其他[外部服务](https://grafana.com/docs/k6/latest/results-output/real-time/?pg=api-load-testing&plcmt=in-text)。
 - 对云端测试而言：
 
-  - 为云端测试流量[开放你的防火墙](/docs/grafana-cloud/k6/reference/cloud-ips/?pg=api-load-testing&plcmt=in-text)。
-  - 从你的 [Kubernetes 集群](/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=api-load-testing&plcmt=in-text)运行云端测试。
+  - 为云端测试流量[开放你的防火墙](https://grafana.com/docs/grafana-cloud/k6/reference/cloud-ips/?pg=api-load-testing&plcmt=in-text)。
+  - 从你的 [Kubernetes 集群](https://grafana.com/docs/grafana-cloud/k6/author-run/private-load-zone-v2/?pg=api-load-testing&plcmt=in-text)运行云端测试。
 
 ## 辅助工具
 
@@ -521,7 +521,7 @@ export default function () {
 k6 run k6-script.js
 ```
 
-取决于测试类型，转换器可以帮助你快速创建最初的测试，或帮新用户上手 k6。即便如此，我们仍建议你熟悉 [k6 JavaScript API](/docs/k6/latest/javascript-api/?pg=api-load-testing&plcmt=in-text)并自己编写测试脚本。
+取决于测试类型，转换器可以帮助你快速创建最初的测试，或帮新用户上手 k6。即便如此，我们仍建议你熟悉 [k6 JavaScript API](https://grafana.com/docs/k6/latest/javascript-api/?pg=api-load-testing&plcmt=in-text)并自己编写测试脚本。
 
 ### 使用代理录制器
 
@@ -551,10 +551,10 @@ k6 run k6-script.js
 
 默认情况下，k6 支持测试以下协议：
 
-- [HTTP/1.1、HTTP/2](/docs/k6/latest/javascript-api/k6-http/?pg=api-load-testing&plcmt=in-text)
-- [WebSockets](/docs/k6/latest/javascript-api/k6-ws/?pg=api-load-testing&plcmt=in-text)
-- [Redis（实验性）](/docs/k6/latest/javascript-api/k6-experimental/?pg=api-load-testing&plcmt=in-text)
-- [gRPC](/docs/k6/latest/javascript-api/k6-net-grpc/?pg=api-load-testing&plcmt=in-text)
+- [HTTP/1.1、HTTP/2](https://grafana.com/docs/k6/latest/javascript-api/k6-http/?pg=api-load-testing&plcmt=in-text)
+- [WebSockets](https://grafana.com/docs/k6/latest/javascript-api/k6-ws/?pg=api-load-testing&plcmt=in-text)
+- [Redis（实验性）](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/?pg=api-load-testing&plcmt=in-text)
+- [gRPC](https://grafana.com/docs/k6/latest/javascript-api/k6-net-grpc/?pg=api-load-testing&plcmt=in-text)
 
 
 ```
@@ -583,7 +583,7 @@ export default () => {
 
 要测试这些系统的性能与容量，测试工具应能针对它们的 API 生成特定协议的请求。
 
-如果 k6 不支持你需要的协议，你可以使用（或创建）[扩展](/docs/k6/latest/extensions/?pg=api-load-testing&plcmt=in-text)。k6 扩展列表很长，包括：
+如果 k6 不支持你需要的协议，你可以使用（或创建）[扩展](https://grafana.com/docs/k6/latest/extensions/?pg=api-load-testing&plcmt=in-text)。k6 扩展列表很长，包括：
 
 - Avro
 - ZeroMQ
@@ -592,7 +592,7 @@ export default () => {
 - MLLP
 - NATS
 
-你可以在[我们的文档](/docs/k6/latest/extensions/explore/?pg=api-load-testing&plcmt=in-text)中看到 k6 扩展的完整列表。
+你可以在[我们的文档](https://grafana.com/docs/k6/latest/extensions/explore/?pg=api-load-testing&plcmt=in-text)中看到 k6 扩展的完整列表。
 
 下图把这份指南的测试设计流程串起来：
 
@@ -625,7 +625,7 @@ export default () => {
 
 > 💡 **译注**：VU（virtual user）与 arrival rate 是两种不同的负载模型。VU 模式控制「同时有多少人在跑脚本」，实际产生的 RPS 取决于每次迭代耗时 —— 服务变慢时 VU 模式的 RPS 会自动下降（closed model）；arrival rate 模式控制「每秒发起多少次迭代」，与服务响应快慢无关，服务变慢只会堆积等待（open model）。想验证「在固定 50 RPS 下系统是否撑得住」，必须用 `constant-arrival-rate`，否则压不出真实的过载形态。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

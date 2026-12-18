@@ -69,8 +69,7 @@ Insights 中的每个项目都会被赋予一个 Health Score，它是四个关�
 
 这个分数把几十项指标收敛成单一指示：**Critical、Unsteady、Stable、Healthy 或 Excellent**，让你一眼判断项目健康状况。
 
-{{< figure src="/images/posts/cncf/1330-lfx-insights-a-new-way-to-understand-open-source-projects/01-health-score.svg"
-    caption="Health Score 的构成：四个维度的几十项指标加权后收敛成五档单一指示，安全维度对齐 OSPS Baseline 而非自定义口径。" >}}
+![Health Score 的构成：四个维度的几十项指标加权后收敛成五档单一指示，安全维度对齐 OSPS Baseline 而非自定义口径。](/images/posts/cncf/1330-lfx-insights-a-new-way-to-understand-open-source-projects/01-health-score.svg)
 
 > 💡 **译注**：单一分数的价值在于「可比」，代价在于「丢信息」。同为 Healthy 的两个项目，可能一个是靠 200 个组织各贡献一点，另一个是靠一家公司养着 5 个全职——风险截然不同。所以文中把贡献者归属单独列成一项能力，实践上也应该先看分数、再点开维度拆解，不要只看一个档次就下结论。
 

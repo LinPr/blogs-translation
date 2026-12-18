@@ -99,8 +99,7 @@ ML 团队不应该被迫管理其中任何一个。那是平台的工作。
 
 我们还必须把 reservation 变更当作平台迁移来处理：引入一个新节点池，安全地搬走工作负载，然后退役旧路径。实践证明，这比试图把整个问题编码成一次性配置任务要可靠。
 
-{{< figure src="/images/posts/cncf/1603-building-a-reliable-cloud-native-foundation-for-distributed-ai-training/01-job-path.svg"
-    caption="一次分布式训练任务的平台路径：ML 团队只提交训练配置，网络、存储与放置约束在准入时注入，最后用验证确认任务实际跑在 RDMA 与 Lustre 上。" >}}
+![一次分布式训练任务的平台路径：ML 团队只提交训练配置，网络、存储与放置约束在准入时注入，最后用验证确认任务实际跑在 RDMA 与 Lustre 上。](/images/posts/cncf/1603-building-a-reliable-cloud-native-foundation-for-distributed-ai-training/01-job-path.svg)
 
 ## 我们一路遇到的麻烦
 
@@ -134,8 +133,7 @@ ML 团队不应该被迫管理其中任何一个。那是平台的工作。
 
 速度是最不有趣的部分。那些数字买到的是 GPU 小时效率、可以信任的容量规划，以及对「再大一号的模型也能扩起来」的信心。
 
-{{< figure src="/images/posts/cncf/1603-building-a-reliable-cloud-native-foundation-for-distributed-ai-training/02-tcp-vs-rdma.svg"
-    caption="静默回退的代价：同一套 H200 硬件，socket 路径下的中位 step time 为 12.36 s、训练吞吐 1.0×；切换到 RDMA 后分别为 6.07 s 与 2.04×，峰值总线带宽 355 GB/s。" >}}
+![静默回退的代价：同一套 H200 硬件，socket 路径下的中位 step time 为 12.36 s、训练吞吐 1.0×；切换到 RDMA 后分别为 6.07 s 与 2.04×，峰值总线带宽 355 GB/s。](/images/posts/cncf/1603-building-a-reliable-cloud-native-foundation-for-distributed-ai-training/02-tcp-vs-rdma.svg)
 
 ## 更广义的云原生教训
 

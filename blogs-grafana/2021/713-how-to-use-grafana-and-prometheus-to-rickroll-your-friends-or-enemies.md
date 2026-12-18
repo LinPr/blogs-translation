@@ -48,7 +48,7 @@
 
 下图是整条链路：
 
-{{< figure src="/images/posts/grafana/713-how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/01-pipeline.svg" caption="视频帧先被 Go 程序压成 OpenMetrics 文本，由 promtool 回填进 TSDB，再由 grafana-image-renderer 针对每个帧窗口取一次截图。" >}}
+![视频帧先被 Go 程序压成 OpenMetrics 文本，由 promtool 回填进 TSDB，再由 grafana-image-renderer 针对每个帧窗口取一次截图。](/images/posts/grafana/713-how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/01-pipeline.svg)
 
 ## 搬到 Grafana
 
@@ -88,7 +88,7 @@
 
 下图对比了两条路线在 override 数量上的差别：
 
-{{< figure src="/images/posts/grafana/713-how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/02-rgb-compare.svg" caption="单标签存色值时 override 数量随通道数呈乘法增长，拆成三个灰度面板则退化为加法增长，混色交给肉眼完成。" >}}
+![单标签存色值时 override 数量随通道数呈乘法增长，拆成三个灰度面板则退化为加法增长，混色交给肉眼完成。](/images/posts/grafana/713-how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/02-rgb-compare.svg)
 
 ## 音频
 

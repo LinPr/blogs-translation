@@ -32,7 +32,7 @@ ClickHouse 是一个开源的列式数据库管理系统，最初是为了支撑
 
 示例虽然用的是 ClickHouse Cloud，但在自管理集群上也应当可以复现。另外，你也可以今天就开一个 ClickHouse Cloud 试用，拿到 300 美元免费额度，把基础设施交给我们，直接开始查询！
 
-{{< figure src="/images/posts/clickhouse/blog-0496-geolocating-ips-in-clickhouse-and-grafana/01-flow.svg" caption="完整链路：URL 引擎直读 DB-IP 的 CSV，用一串位运算把起止 IP 折算成 CIDR 并落进 MergeTree，再由 ip_trie 字典常驻内存承接 dictGet 查询，最后经 geohash 预聚合降维后交给 Grafana 渲染。" >}}
+![完整链路：URL 引擎直读 DB-IP 的 CSV，用一串位运算把起止 IP 折算成 CIDR 并落进 MergeTree，再由 ip_trie 字典常驻内存承接 dictGet 查询，最后经 geohash 预聚合降维后交给 Grafana 渲染。](/images/posts/clickhouse/blog-0496-geolocating-ips-in-clickhouse-and-grafana/01-flow.svg)
 
 ## 在 ClickHouse 中导入并转换 IP 地理定位数据
 

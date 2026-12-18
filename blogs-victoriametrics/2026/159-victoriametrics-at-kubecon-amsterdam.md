@@ -25,7 +25,7 @@
 
 今年在阿姆斯特丹举办的 KubeCon + CloudNativeCon Europe 汇聚了约 13,500 名参会者，是迄今规模最大的一届。这个规模本身就说明云原生领域成长了多少，也说明可观测性、平台工程与成本控制已经变得多么核心。
 
-对 [VictoriaMetrics](/products) 来说，今年的活动由演讲、展台交流以及大量来自用户的直接反馈组成。我们派出了 15 人的团队，这让我们能与正在处理各种不同规模与可观测性问题的人做深入交流。
+对 [VictoriaMetrics](https://victoriametrics.com/products) 来说，今年的活动由演讲、展台交流以及大量来自用户的直接反馈组成。我们派出了 15 人的团队，这让我们能与正在处理各种不同规模与可观测性问题的人做深入交流。
 
 ## 来自 VictoriaMetrics 团队的演讲
 
@@ -39,11 +39,11 @@
 
 > 💡 **译注**：回溯采样（retroactive sampling）的要点是「**先分流、后取全量**」——边缘 agent 只把采样决策所需的极少量属性（trace_id、start/end_time、status_code 等）发往中心 collector，完整 span 留在本地；等 collector 判定某条 trace 需要保留，再回传 trace_id，agent 才把完整数据捞出来发往存储。相比 tail sampling 必须先把 100% 数据汇聚到一个 collector 再丢掉大部分，它省掉的是「为最终会被丢弃的数据支付的跨节点带宽与内存」。这与「采样越靠后，浪费越多」的直觉是一致的。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/1image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/1image.webp)
 
-这场演讲引起了观众强烈兴趣，反映了业界对控制遥测成本的普遍关注，以及对降低分布式追踪开销的实用策略日益增长的需求。这场演讲的官方视频可以在 CNCF YouTube 频道[这里](https://www.youtube.com/watch?v=ehKzt_kGEeM)观看。关于这场演讲的技术细节，可以读我们的博客[文章](/blog/kubecon-eu-2026-sampling/)。
+这场演讲引起了观众强烈兴趣，反映了业界对控制遥测成本的普遍关注，以及对降低分布式追踪开销的实用策略日益增长的需求。这场演讲的官方视频可以在 CNCF YouTube 频道[这里](https://www.youtube.com/watch?v=ehKzt_kGEeM)观看。关于这场演讲的技术细节，可以读我们的博客[文章](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/)。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/2image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/2image.webp)
 
 **「谁造了这个平台？关于平台设计的另类视角」**
 
@@ -51,7 +51,7 @@
 
 演讲探讨了开发者体验、运维约束与业务优先级之间的张力，给出了一个更细致的视角：平台在实践中（而不是在图里）是如何演进的。官方视频已发布，可以在[这里](https://youtu.be/Fn2gSOsp9TA?si=qO1NnwunK53XTGgc)观看。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/3image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/3image.webp)
 
 **「圆桌：以归属感为基石的平台韧性」**
 
@@ -63,7 +63,7 @@
 
 这场在 Cloud Native Theater 进行的分享，聚焦于让 Kubernetes 中的可观测性更平易近人。它没有引入新的抽象层，而是走了几条团队可以立刻上手、并逐步改进的实用路径。重点是清晰——该测什么、如何组织 metrics、如何避免在早期引入不必要的复杂度，并配有来自 [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) 与 Kubernetes 可观测性的示例。官方视频已发布，可以在[这里](https://www.youtube.com/watch?v=nNDNw84Uuqg)观看。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/4image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/4image.webp)
 
 ## 用 VictoriaMetrics 构建的真实架构
 
@@ -75,7 +75,7 @@
 
 他们没有只优化存储或计算，而是引入了一套 AZ 感知的分片策略，尽量把跨区指标传输降到最低。通过让 agent 抓取同一可用区内的目标，并在 Prometheus、OpenTelemetry 与 VictoriaMetrics 之间应用标准 relabeling，他们显著降低了网络成本。完整录像可以在[这里](https://youtu.be/ycnDgULCHTA?si=5amQozVLY_hRVpIF)观看。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/5image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/5image.webp)
 
 这场分享尤其有价值的地方在于它的实用性。这套架构并不依赖专有组件或复杂抽象，而是有纪律地使用既有机制。结果不只是更低的云支出，还有一条更可预期、更有韧性的指标流水线，形成了一份可观测性蓝图。
 
@@ -97,7 +97,7 @@
 
 在既定演讲之外，大多数互动发生在展台。络绎不绝的来访者中既有现有用户，也有在评估改造自家可观测性栈的团队；整个活动期间，对 VictoriaMetrics 各项技术的兴趣都很强。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/6image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/6image.webp)
 
 最有用的对话大多发生在展台。人们带着关于 cardinality、retention、基础设施成本和查询性能的实际问题而来，而这些话题在不同规模的团队中反复出现。
 
@@ -107,7 +107,7 @@
 
 在大会之外，我们举办了首场 after-party——**「After Deploy」**，与 [Varnish](https://www.varnish-software.com) 和 [Shipfox](https://www.shipfox.io) 共同组织。活动在更轻松的氛围里把参会者聚到一起，也延续了白天开启的许多对话。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/7image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/7image.webp)
 
 到场人数与参与热度清楚地表明，围绕可观测性与平台工程建立更多社区驱动的空间，有着强烈需求。首届活动很成功，我们计划在未来的活动中继续把它做下去。
 
@@ -121,21 +121,21 @@ KubeCon 阿姆斯特丹清楚地表明：可观测性不再被视为次要问题
 
 对 VictoriaMetrics 来说，这场活动的价值更多来自直接反馈，而不是曝光度。演讲与面对面交流的结合，帮助浮现出社区中反复出现的问题与正在形成的新模式。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/8image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/8image.webp)
 
 作为一家 remote-first 公司，像 KubeCon 这样的活动给了团队面对面连接的机会。它们创造了更好的对话空间、更强的协作，以及更清楚地了解社区真正需要什么。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/9image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/9image.webp)
 
 在 Observability Day 与 KubeCon 阿姆斯特丹期间，团队的努力十分亮眼——从现场动手 demo，到与用户就真实世界的可观测性挑战展开有意义、有深度的对话。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/10image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/10image.webp)
 
 我们还会出现在 KubeCon 盐湖城。在那之前，我们期待继续这些对话、向社区学习，并帮助团队建立更高效、更可持续的可观测性实践。
 
-你可以通过我们的开源项目探索这套可观测性栈——[VictoriaMetrics](https://github.com/victoriametrics/VictoriaMetrics)、[VictoriaLogs](https://github.com/victoriametrics/Victorialogs) 和 [VictoriaTraces](https://github.com/victoriametrics/Victoriatraces)——以及我们的企业版产品：[VictoriaMetrics Enterprise](/products/enterprise/)、[异常检测](/products/enterprise/anomaly-detection/)和 [VictoriaMetrics Cloud](/products/cloud/)。
+你可以通过我们的开源项目探索这套可观测性栈——[VictoriaMetrics](https://github.com/victoriametrics/VictoriaMetrics)、[VictoriaLogs](https://github.com/victoriametrics/Victorialogs) 和 [VictoriaTraces](https://github.com/victoriametrics/Victoriatraces)——以及我们的企业版产品：[VictoriaMetrics Enterprise](https://victoriametrics.com/products/enterprise/)、[异常检测](https://victoriametrics.com/products/enterprise/anomaly-detection/)和 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)。
 
-[](/blog/victoriametrics-at-kubecon-amsterdam/11image.webp)
+[](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/11image.webp)
 
 ---
 

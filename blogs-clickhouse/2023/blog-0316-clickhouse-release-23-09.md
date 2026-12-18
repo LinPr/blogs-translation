@@ -270,7 +270,7 @@ ORDER BY
 
 > 💡 **译注**：为什么 GCD 能起作用？因为 `Decimal(76, 38)` 在内部是 256 位整数，而实际价格 `1.20100000` 全部是 0.00001 的整数倍——除以这个公约数之后就只剩几百、几千这种小整数，高位全是零。ZSTD 处理不了「高位为零但每个值都不同」的模式，它看到的是 32 字节的随机低位；而缩小量级之后，值的种类变少、差值变小，Delta 和 ZSTD 才有东西可抓。这也解释了文章为什么强调「精度虚高」才是 GCD 的主场：精度合适时（`Decimal(11, 5)`）本身已经很小，GCD 的增益就从 38% 掉到不足 20%，但依然为正，因为价格本身的尾数仍高度重复。
 
-{{< figure src="/images/posts/clickhouse/blog-0316-clickhouse-release-23-09/01-flow.svg" caption="GCD 编解码器的写入与读取路径：block 内先求全体值的最大公约数，用它对每个值做整除再交给下游编码器，查询时用持久化的 GCD 一次乘法还原原始值。" >}}
+![GCD 编解码器的写入与读取路径：block 内先求全体值的最大公约数，用它对每个值做整除再交给下游编码器，查询时用持久化的 GCD 一次乘法还原原始值。](/images/posts/clickhouse/blog-0316-clickhouse-release-23-09/01-flow.svg)
 
 <iframe  width="768" height="432" src="https://www.youtube.com/embed/vaY5LQ7a_Dk?si=f358-wThw-rbrgoQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 

@@ -55,7 +55,7 @@ Thanos 和 Cortex 都对此有解决方案，Utley 觉得 Thanos 跑起来似乎
 
 下图示意迁移后的数据流向：
 
-{{< figure src="/images/posts/grafana/431-how-hiya-migrated-to-grafana-cloud-to-cut-costs-and-gain-control-over-its-metrics/01-migration-flow.svg" caption="Hiya 迁移后的写入链路：应用暴露 Prometheus 端点、cron job 经 Pushgateway 补齐，指标在 remote write 阶段就被过滤与聚合，再进入 Grafana Cloud 的 Cortex。" >}}
+![Hiya 迁移后的写入链路：应用暴露 Prometheus 端点、cron job 经 Pushgateway 补齐，指标在 remote write 阶段就被过滤与聚合，再进入 Grafana Cloud 的 Cortex。](/images/posts/grafana/431-how-hiya-migrated-to-grafana-cloud-to-cut-costs-and-gain-control-over-its-metrics/01-migration-flow.svg)
 
 > 💡 **译注**：这里的分歧点不是性能参数，而是「数据主权在哪一侧」。Thanos 的 Sidecar/Receive 模式假定你已经有了一堆 Prometheus，它只是在上面加查询层，历史数据仍在你的对象存储里、写入仍由你的 Prometheus 承担；Cortex 假定客户端只负责 remote write，存储、去重、分片、长保留全在服务端。Hiya 的诉求是「把数据发出去之后不再管基础设施」，所以只能选后者。代价也很直接：查询延迟与可用性从此绑在供应商身上，本地 Prometheus 只保留很短的数据窗口。
 

@@ -33,8 +33,7 @@ kro 的核心价值在于 [ResourceGraphDefinition](https://kro.run/docs/getting
 
 下图展示 kro 如何把一张资源图折叠成一个 API：
 
-{{< figure src="/images/posts/cncf/1371-building-platforms-using-kro-for-composition/01-rdg.svg"
-    caption="ResourceGraphDefinition 同时承担两件事：向用户暴露一个简化的 CRD，向集群展开成多个受管对象；kro 控制器按资源 DAG 的拓扑顺序创建它们，并把状态回写到实例上。" >}}
+![ResourceGraphDefinition 同时承担两件事：向用户暴露一个简化的 CRD，向集群展开成多个受管对象；kro 控制器按资源 DAG 的拓扑顺序创建它们，并把状态回写到实例上。](/images/posts/cncf/1371-building-platforms-using-kro-for-composition/01-rdg.svg)
 
 云厂商对 kro 的协作与投入，对整个行业是个积极信号。然而，终端用户采纳这些框架仍有挑战。人们常常感觉自己卡在「如何画一只猫头鹰」的段子里：kro 帮团队画出了头部和身体的椭圆，但要把平台这只猫头鹰的其余部分画完，对承担这项工作的平台工程师来说仍是一个巨大的跨越。
 

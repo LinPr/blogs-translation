@@ -22,13 +22,13 @@
 
 这周在圣地亚哥的 KubeCon + CloudNativeCon 上，我们在 Grafana Labs 的展台演示了 Grafana 的一个未来功能：分布式追踪数据源。到目前为止，Grafana 一直在把 metrics 和 logs 汇聚到一起，在同一块屏幕上并排查看。现在我们加上了 tracing——对 Grafana 里更完整的可观测性来说，这正是一直缺失的那块拼图。
 
-在演示里，我们给一个简单的三层演示应用做了个 dashboard：一个负载均衡、一个应用层，还有一个「数据库」。在这块 dashboard 上可以看到应用层有周期性出现的错误。我们切到 [Grafana Explore](/docs/features/explore/?pg=kubecon-demo-a-preview-of-grafana-jaeger&plcmt=in-text) 区域，从这里转向查看该应用的日志。从日志里可以看到，Grafana 能够把日志行中的字段解析出来，并把特定字段链接到别的应用——在这个例子里，就是把 trace ID 链接到 [Jaeger](https://github.com/jaegertracing/jaeger)。
+在演示里，我们给一个简单的三层演示应用做了个 dashboard：一个负载均衡、一个应用层，还有一个「数据库」。在这块 dashboard 上可以看到应用层有周期性出现的错误。我们切到 [Grafana Explore](https://grafana.com/docs/features/explore/?pg=kubecon-demo-a-preview-of-grafana-jaeger&plcmt=in-text) 区域，从这里转向查看该应用的日志。从日志里可以看到，Grafana 能够把日志行中的字段解析出来，并把特定字段链接到别的应用——在这个例子里，就是把 trace ID 链接到 [Jaeger](https://github.com/jaegertracing/jaeger)。
 
-metrics、logs、traces 之间之所以能无缝切换，靠的是遥测数据自带的元数据：在上面这个例子里，应用的 metrics 来自一个 [Prometheus](/oss/prometheus/?pg=kubecon-demo-a-preview-of-grafana-jaeger&plcmt=in-text) 数据源，而这个数据源使用的一组 relabeling 规则与我们的日志聚合系统 [Loki](https://github.com/grafana/loki) 数据源共享。正是这种配置上的共享，从机制上保证了 metrics/logs 可以相互关联。
+metrics、logs、traces 之间之所以能无缝切换，靠的是遥测数据自带的元数据：在上面这个例子里，应用的 metrics 来自一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-demo-a-preview-of-grafana-jaeger&plcmt=in-text) 数据源，而这个数据源使用的一组 relabeling 规则与我们的日志聚合系统 [Loki](https://github.com/grafana/loki) 数据源共享。正是这种配置上的共享，从机制上保证了 metrics/logs 可以相互关联。
 
 > 💡 **译注**：这里的关键是「关联键必须由写入侧保证一致」。Prometheus 的 relabeling 决定了一条 series 最终带哪些标签（比如 `job`、`namespace`、`pod`），Loki 也有自己的 label 配置；两边如果各自维护一套命名，查询时就只能靠字符串拼凑去猜对应关系。共享同一份规则，等于把「对得上」这件事从运维纪律变成了系统约束。
 
-{{< figure src="/images/posts/grafana/303-kubecon-demo-a-preview-of-grafana-jaeger/01-flow.svg" caption="演示的核心是这条下钻链：metrics 定位到出错的层级，logs 给出具体日志行，trace ID 把日志接到那条分布式链路上；每一跳的关联键都由写入侧保证一致。" >}}
+![演示的核心是这条下钻链：metrics 定位到出错的层级，logs 给出具体日志行，trace ID 把日志接到那条分布式链路上；每一跳的关联键都由写入侧保证一致。](/images/posts/grafana/303-kubecon-demo-a-preview-of-grafana-jaeger/01-flow.svg)
 
 从 logs 跳到 traces，则是靠应用始终一致地记录 trace ID 实现的。这些 ID 能被 Explore 的日志查看器解析出来，并转成可点击的链接以查看更详细的信息。在上面那段演示里，它是一个指向实验性 Jaeger 数据源的内部链接，而且只在该分支上可用。从 Loki 匹配到的模式生成外部链接这件事，从 Grafana v6.5 beta 起就已经可行了。在 Loki 数据源配置里新增了一个关于 derived fields 的小节，可以在其中创建用于外部链接的模式。
 

@@ -38,8 +38,7 @@
 
 两种形态的分界线只有一条：授权判定发生在进程内，还是跨网络。而这条线一旦跨过去，调用的失败语义就完全变了：
 
-{{< figure src="/images/posts/cncf/890-the-technical-complexities-of-decoupled-authorization/01-coupled-vs-decoupled.svg"
-    caption="耦合授权与解耦授权对比：前者是进程内的本地函数调用，后者是跨网络的 API 调用，随之引入超时、未知响应与新的攻击面。" >}}
+![耦合授权与解耦授权对比：前者是进程内的本地函数调用，后者是跨网络的 API 调用，随之引入超时、未知响应与新的攻击面。](/images/posts/cncf/890-the-technical-complexities-of-decoupled-authorization/01-coupled-vs-decoupled.svg)
 
 ## 实现解耦授权时的技术复杂性
 
@@ -62,8 +61,7 @@
 
 下图把这条调用链上必须显式定义的失败分支画了出来：
 
-{{< figure src="/images/posts/cncf/890-the-technical-complexities-of-decoupled-authorization/02-fail-closed.svg"
-    caption="解耦后的授权调用链：只有可恢复错误才重试，超过重试上限仍无明确结论时必须 fail-closed，不能用「默认放行」兜底。" >}}
+![解耦后的授权调用链：只有可恢复错误才重试，超过重试上限仍无明确结论时必须 fail-closed，不能用「默认放行」兜底。](/images/posts/cncf/890-the-technical-complexities-of-decoupled-authorization/02-fail-closed.svg)
 
 你开发的每一个应用都需要在消费授权层之前先完成集成工作。这些集成应当有测试兜底，验证应用在授权通过（grant）、拒绝（deny）、以及故障（failure）三种结果下都处理正确。
 

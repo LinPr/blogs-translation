@@ -39,8 +39,7 @@
 
 下图示意这条管道的组成：
 
-{{< figure src="/images/posts/cncf/1341-bringing-data-center-observability-into-the-cloud-native-world/01-pipeline.svg"
-    caption="硬件遥测经 Collector 标准化后与应用信号分流进 Prometheus、OpenSearch 与看板层，三条支路共用同一套语义。" >}}
+![硬件遥测经 Collector 标准化后与应用信号分流进 Prometheus、OpenSearch 与看板层，三条支路共用同一套语义。](/images/posts/cncf/1341-bringing-data-center-observability-into-the-cloud-native-world/01-pipeline.svg)
 
 这条管道可以扩展、也可以裁剪。对小环境而言，从采集器到存储的直接路径通常就够用。更大的部署则受益于用 Kafka 做缓冲，既提升韧性也把峰值抹平。当长期留存是关键需求时，可以用 Flink 把日志流式写成 Parquet 文件存到对象存储，既让成本可控，又保证可审计性。
 
@@ -48,8 +47,7 @@
 
 下图对比两种规模形态的取舍：
 
-{{< figure src="/images/posts/cncf/1341-bringing-data-center-observability-into-the-cloud-native-world/02-scale.svg"
-    caption="小规模直连胜在组件少，大规模引入 Kafka 与 Flink 换取削峰能力和长期低成本留存。" >}}
+![小规模直连胜在组件少，大规模引入 Kafka 与 Flink 换取削峰能力和长期低成本留存。](/images/posts/cncf/1341-bringing-data-center-observability-into-the-cloud-native-world/02-scale.svg)
 
 > 💡 **译注**：用 Flink 把日志写成 Parquet 再放对象存储，本质上是在做「冷热分层」：OpenSearch 负责最近一段时间的高频检索，Parquet + 对象存储负责长期的、以审计和回溯为目的的查询。Parquet 是列式格式，压缩率高、按列扫描成本低，所以同样的日志量在对象存储上的单价远低于留在索引引擎里。这也是为什么文中把「成本可控」和「可审计」放在同一句里——它同时解决了两个约束。
 

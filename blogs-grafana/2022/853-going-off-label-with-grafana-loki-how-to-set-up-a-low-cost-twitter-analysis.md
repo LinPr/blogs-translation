@@ -22,7 +22,7 @@
 
 「off-label」这个词用来描述一个产品被成功地用在原本设计目的之外的场景。这在制药行业相当常见，但在软件世界里也会发生。
 
-[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 最初是作为——并且现在也是以——一个简单、对 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 友好、总拥有成本极低的日志后端而写的。它在设计目的上表现出色，但它的架构也让它成为「偏门用法」的富矿。
+[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 最初是作为——并且现在也是以——一个简单、对 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 友好、总拥有成本极低的日志后端而写的。它在设计目的上表现出色，但它的架构也让它成为「偏门用法」的富矿。
 
 原因如下：Loki 不索引日志的内容。它只索引你附加到日志上的标签——和 Prometheus 一样。也正因为如此，它接受所有日志格式。事实上，Loki 真正做的事情是存储纯文本片段，并为随附的元数据建索引。想清楚这些，就很容易意识到：Grafana Loki 完全可以不用来存日志。
 
@@ -34,10 +34,9 @@
 
 整条链路很朴素：脚本用 Bearer token 从 Twitter API 拉流，把每条推文连同 `source=twitter` 这一个标签写进 Loki，之后所有分析都在 Explore 里用 LogQL 完成。下图是这条数据流：
 
-{{< figure src="/images/posts/grafana/853-going-off-label-with-grafana-loki-how-to-set-up-a-low-cost-twitter-analysis/01-flow.svg"
-    caption="推文流的处理链路：loki-twitter 脚本从 Twitter API 取流并写入 Loki，Loki 只索引标签、正文按块存储，查询端用 LogQL 在 Explore 里做过滤与聚合。" >}}
+![推文流的处理链路：loki-twitter 脚本从 Twitter API 取流并写入 Loki，Loki 只索引标签、正文按块存储，查询端用 LogQL 在 Explore 里做过滤与聚合。](/images/posts/grafana/853-going-off-label-with-grafana-loki-how-to-set-up-a-low-cost-twitter-analysis/01-flow.svg)
 
-我为这个项目用的示例代码在[这里](https://github.com/techgnosis/loki-twitter)。它通过 Bearer token 访问 Twitter API，把推文流式写入你想要的任意 Loki 后端（[Grafana Cloud Logs](/products/cloud/?pg=blog&plcmt=body-txt)、[Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=body-txt)，或[开源 Loki](/oss/loki/?pg=blog&plcmt=body-txt)）。
+我为这个项目用的示例代码在[这里](https://github.com/techgnosis/loki-twitter)。它通过 Bearer token 访问 Twitter API，把推文流式写入你想要的任意 Loki 后端（[Grafana Cloud Logs](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)、[Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=body-txt)，或[开源 Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)）。
 
 要开始，你只需打开 Grafana，点左侧的「Explore」图标（那个指南针）。在页面顶部的下拉框里选中你的 Loki 数据源，然后就可以用 LogQL 分析推文了。
 
@@ -85,9 +84,9 @@ Grafana Loki 允许你从 LogQL 查询中生成指标。举例来说，我们不
 
 我可以花一整天编 LogQL 查询来探索数据，但这篇博客还是保持简单。
 
-你可以把同样的流程用在任何其他流式数据源上：Reddit 评论、stocktwits、Mastodon、Salesforce Chatter、JIRA 更新，随便你说。任何你能以纯文本捕获的东西，都可以轻松存进 Loki 做分析。去文档里探索 LogQL（见[这里](/docs/loki/latest/logql/log_queries/?pg=blog&plcmt=body-txt)），然后看看世界在想什么。查询愉快！
+你可以把同样的流程用在任何其他流式数据源上：Reddit 评论、stocktwits、Mastodon、Salesforce Chatter、JIRA 更新，随便你说。任何你能以纯文本捕获的东西，都可以轻松存进 Loki 做分析。去文档里探索 LogQL（见[这里](https://grafana.com/docs/loki/latest/logql/log_queries/?pg=blog&plcmt=body-txt)），然后看看世界在想什么。查询愉快！
 
-*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，并有适配各种场景的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，并有适配各种场景的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

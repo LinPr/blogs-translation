@@ -40,7 +40,7 @@
 
 我们的集群由一台或多台物理机或虚拟机组成，也就是 worker node，它们之间松耦合、可扩展，并由 Kubernetes master 集中监控与管理。当我们部署容器化应用时，Kubernetes master 会综合部署需求和集群可用容量，决定把应用部署到哪里。
 
-用户向 Kubernetes 发起部署容器的请求，并指定高可用所需的副本数。Kubernetes 调度器决定 [Pod](/docs/concepts/workloads/pods/pod/)（一个或多个容器的组）被调度到哪里、部署到哪些 worker node 上，并把这一信息内部存储在 Kubernetes 与 [etcd](https://github.com/coreos/etcd#etcd) 中。Pod 在 worker node 上的部署会依据运行时负载更新，从而优化 Pod 在集群中的放置。
+用户向 Kubernetes 发起部署容器的请求，并指定高可用所需的副本数。Kubernetes 调度器决定 [Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod/)（一个或多个容器的组）被调度到哪里、部署到哪些 worker node 上，并把这一信息内部存储在 Kubernetes 与 [etcd](https://github.com/coreos/etcd#etcd) 中。Pod 在 worker node 上的部署会依据运行时负载更新，从而优化 Pod 在集群中的放置。
 
 每个 worker node 上运行的 kubelet 会定期轮询 kube API server。如果有新工作要做，kubelet 就拉取配置信息并采取行动，例如启动一个新的 Pod。
 
@@ -48,8 +48,7 @@
 
 下图是整条部署流水线：制品放在 GitLab，Jenkins 负责构建镜像，UrbanCode Deploy 负责把 Pod 落到集群里。
 
-{{< figure src="/images/posts/kubernetes/162-how-watson-health-cloud-deploys/01-cicd-pipeline.svg"
-    caption="Watson Health Cloud 的 CI/CD 部署链路：GitLab 存制品，Jenkins 构建并推送镜像，UCD 通过 kubectl 在 IBM Cloud Kubernetes Service 上创建或滚动更新 Pod。" >}}
+![Watson Health Cloud 的 CI/CD 部署链路：GitLab 存制品，Jenkins 构建并推送镜像，UCD 通过 kubectl 在 IBM Cloud Kubernetes Service 上创建或滚动更新 Pod。](/images/posts/kubernetes/162-how-watson-health-cloud-deploys/01-cicd-pipeline.svg)
 
 *UCD —— IBM UrbanCode Deploy，是一个在你的各环境间自动化应用部署的工具。WH Cluster —— Kubernetes worker node。*
 
@@ -80,7 +79,7 @@ UCD 用于部署，端到端的部署流程在这里自动化。UCD 组件流程
 
 ### 在 IBM Cloud Kubernetes Service 中部署应用
 
-在 IBM Cloud Kubernetes Service 中开通一个含 `<x>` 个 worker node 的集群。创建 Kubernetes 控制器以在 worker node 上部署容器；IBM Cloud Kubernetes Service 基础设施会从 IBM Cloud Container Registry 拉取 Docker 镜像来创建容器。我们尝试部署了一个应用容器，并在容器内运行 logmet agent（参见下文"用 logmet 容器读取和展示日志"），把应用日志转发到 IBM Cloud 的日志服务。在此过程中，用 YAML 文件创建 UrbanCode Deploy（UCD）所需的控制器资源。UCD agent 以 [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) 控制器的形式部署，用于连接 UCD server。应用部署的完整过程都发生在 UCD 中。为了让应用可被公网访问，我们创建了 service 资源，用于在 Pod 之间交互并访问容器服务。为支持存储，我们创建了 persistent volume claim 并为容器挂载该卷。
+在 IBM Cloud Kubernetes Service 中开通一个含 `<x>` 个 worker node 的集群。创建 Kubernetes 控制器以在 worker node 上部署容器；IBM Cloud Kubernetes Service 基础设施会从 IBM Cloud Container Registry 拉取 Docker 镜像来创建容器。我们尝试部署了一个应用容器，并在容器内运行 logmet agent（参见下文"用 logmet 容器读取和展示日志"），把应用日志转发到 IBM Cloud 的日志服务。在此过程中，用 YAML 文件创建 UrbanCode Deploy（UCD）所需的控制器资源。UCD agent 以 [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) 控制器的形式部署，用于连接 UCD server。应用部署的完整过程都发生在 UCD 中。为了让应用可被公网访问，我们创建了 service 资源，用于在 Pod 之间交互并访问容器服务。为支持存储，我们创建了 persistent volume claim 并为容器挂载该卷。
 
 *UCD：IBM UrbanCode Deploy 是一个在你的各环境间自动化应用部署的工具。IBM Cloud Kubernetes Service：IBM 的 Kubernetes 实现。WH Docker Registry：Docker 私有镜像仓库。Common agent containers：我们期望把服务配置为使用 WHC 的必备 agent。我们部署了所有 ion 容器。*
 
@@ -92,7 +91,7 @@ Logmet 是一项云日志服务，帮助收集、存储和分析应用的日志�
 
 ### 用 Ingress 暴露服务
 
-[Ingress controller](/docs/concepts/services-networking/ingress/#ingress-controllers) 是反向代理，通过 URL 把服务暴露到集群之外。它们充当外部 HTTP 负载均衡器，使用唯一的公网入口把请求路由到应用。
+[Ingress controller](https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-controllers) 是反向代理，通过 URL 把服务暴露到集群之外。它们充当外部 HTTP 负载均衡器，使用唯一的公网入口把请求路由到应用。
 
 为了把服务暴露到集群外，我们使用了 Ingress。在 IBM Cloud Kubernetes Service 中，如果创建的是付费集群，系统会自动为我们安装 Ingress controller 供使用。通过创建一个指定服务路径的 YAML 资源文件，我们就能通过 Ingress 访问服务。
 

@@ -74,7 +74,7 @@ Tony 刚加入 SolarWinds 时，对 ClickHouse 是新手。他的任务是优化
 
 为了简化 ClickHouse 部署的管理，SolarWinds 采用了 [AWS 上的 Bring Your Own Cloud（BYOC）部署模式](https://clickhouse.com/blog/announcing-general-availability-of-clickhouse-bring-your-own-cloud-on-aws)。这让他们能在自己的 AWS Virtual Private Cloud（VPC）内运行 ClickHouse 集群，从而对安全、网络配置和数据合规有更强的控制力。这套架构保证所有数据都留在 SolarWinds 的 VPC 内，便于满足严格的数据治理与数据驻留要求。
 
-借助 ClickHouse 以 Amazon S3 为持久存储的共享存储架构，以及计算与计算分离（compute-compute separation）能力，SolarWinds 可以独立扩展计算资源，为高并发负载提供更强的资源隔离和更细粒度的计算资源分配，最终实现[基础设施成本下降](/resources/engineering/observability-cost-optimization-playbook)。相比之前自管的 ClickHouse 部署，SolarWinds 还享受到了更简单的运维和自动升级，运营开销显著减少。
+借助 ClickHouse 以 Amazon S3 为持久存储的共享存储架构，以及计算与计算分离（compute-compute separation）能力，SolarWinds 可以独立扩展计算资源，为高并发负载提供更强的资源隔离和更细粒度的计算资源分配，最终实现[基础设施成本下降](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook)。相比之前自管的 ClickHouse 部署，SolarWinds 还享受到了更简单的运维和自动升级，运营开销显著减少。
 
 ![byoc.png](https://clickhouse.com/uploads/byoc_9aff7a38e4.png)
 

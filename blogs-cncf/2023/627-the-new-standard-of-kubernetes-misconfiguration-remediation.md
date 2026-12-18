@@ -49,8 +49,7 @@ Kubernetes 的一个关键特性是各类资源的配置。如何配置资源（
 
 整条链路因此从「扫出一份清单」变成「产出可评审的改动」：
 
-{{< figure src="/images/posts/cncf/627-the-new-standard-of-kubernetes-misconfiguration-remediation/01-remediation-loop.svg"
-    caption="配置错误的修复闭环：扫描只负责产出清单，后续三步（对齐到资源、生成并排建议、评审 diff）才是决定修复率的地方；修复本身也是代码，必须走评审与 CI/CD。" >}}
+![配置错误的修复闭环：扫描只负责产出清单，后续三步（对齐到资源、生成并排建议、评审 diff）才是决定修复率的地方；修复本身也是代码，必须走评审与 CI/CD。](/images/posts/cncf/627-the-new-standard-of-kubernetes-misconfiguration-remediation/01-remediation-loop.svg)
 
 > 💡 **译注**：为什么「并排」这个细节值得单独做？传统的扫描器给出的修复建议通常是纯文本，例如「应当设置 `runAsNonRoot: true`」。问题在于，一份集群级报告里有几十条这样的建议，每条都对应对应某个工作负载的某一处 YAML，工程师必须先自己定位到那个文件、那个缩进层级，才能判断改法对不对。并排视图把「定位」这一步从人的工作变成了工具的渲染工作，评审者只需要判断「这个 diff 对不对」。这是把认知负担从「检索」转移到「判断」——而后者正是人的强项。
 

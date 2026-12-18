@@ -21,7 +21,7 @@
 
 ---
 
-这里分享来自我们一家企业客户的匿名化反馈。该客户使用 [VictoriaMetrics 异常检测](/products/enterprise/anomaly-detection/)（vmanomaly）监控多个域名上的流量。应客户要求，我们隐去了可识别的细节。这份反馈展示了精细调优的异常检测如何帮助减少告警疲劳，同时提升对事件发现的信心。
+这里分享来自我们一家企业客户的匿名化反馈。该客户使用 [VictoriaMetrics 异常检测](https://victoriametrics.com/products/enterprise/anomaly-detection/)（vmanomaly）监控多个域名上的流量。应客户要求，我们隐去了可识别的细节。这份反馈展示了精细调优的异常检测如何帮助减少告警疲劳，同时提升对事件发现的信心。
 
 ## 客户背景
 
@@ -93,9 +93,9 @@
 
 Cloudflare [发生故障](https://blog.cloudflare.com/5-december-2025-outage/)，直接影响了依赖它的服务，导致受影响客户的请求量出现明显的非季节性下降。
 
-[](/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/cloudflare-outage-data-profile.webp)Cloudflare 故障导致请求量下降
+[](https://victoriametrics.com/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/cloudflare-outage-data-profile.webp)Cloudflare 故障导致请求量下降
 
-[](/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/cloudflare-outage-detections.webp)Cloudflare 故障期间检出的异常示例
+[](https://victoriametrics.com/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/cloudflare-outage-detections.webp)Cloudflare 故障期间检出的异常示例
 
 检出的异常以红色标记显示，问题需要持续表现为「drop」至少 30 分钟，才会被判定为异常（即所谓的 “streak”）
 
@@ -103,9 +103,9 @@ Cloudflare [发生故障](https://blog.cloudflare.com/5-december-2025-outage/)�
 
 新产品发布后请求量上升，影响了相关联的应用，被识别为一次受控异常。
 
-[](/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/app-new-release-traffic-spike.webp)新产品发布后的流量尖峰
+[](https://victoriametrics.com/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/app-new-release-traffic-spike.webp)新产品发布后的流量尖峰
 
-[](/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/app-new-release-detections.webp)新产品发布期间检出的异常示例
+[](https://victoriametrics.com/blog/anomaly-detection-for-reliable-traffic-alerting-a-case-study/app-new-release-detections.webp)新产品发布期间检出的异常示例
 
 检出的异常以红色标记显示，问题需要持续表现为「spike」至少 60 分钟，才会被判定为异常（即所谓的 “streak”）
 
@@ -119,7 +119,7 @@ Cloudflare [发生故障](https://blog.cloudflare.com/5-december-2025-outage/)�
 
 ## 结论
 
-这个用例展示了：为特定目的构建的异常检测——结合灵活的建模、回测与可视化——如何取代脆弱的、手工设置阈值的做法。对于管理跨多个域名、自然且多变流量的团队，[VictoriaMetrics 异常检测](/products/enterprise/anomaly-detection/)提供了一条务实且可扩展的路径，在无需持续人工盯盘的情况下实现可靠告警。
+这个用例展示了：为特定目的构建的异常检测——结合灵活的建模、回测与可视化——如何取代脆弱的、手工设置阈值的做法。对于管理跨多个域名、自然且多变流量的团队，[VictoriaMetrics 异常检测](https://victoriametrics.com/products/enterprise/anomaly-detection/)提供了一条务实且可扩展的路径，在无需持续人工盯盘的情况下实现可靠告警。
 
 *我是 Fred Navruzov，此前曾在 Competera、Rozetka 与 TiltingPoint 等乌克兰及国际公司担任数据科学负责人。自 2023 年起，我在 VictoriaMetrics 领导异常检测团队。*
 

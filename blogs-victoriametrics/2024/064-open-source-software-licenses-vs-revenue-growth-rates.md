@@ -29,7 +29,7 @@
 - 换许可证会导致用户基础分裂。你的一部分用户会转向云厂商维护的 fork，另一些则会开始寻找替代的开源产品。因此，换证之后你会开始流失用户与市场份额。
 - 换许可证并不会给你带来新的大额企业合同，因为它不包含任何激励用户签这类合同的机制。
 
-这就是为什么我们 VictoriaMetrics [不打算改变产品的 Apache2 许可证](/blog/bsl-is-short-term-fix-why-we-choose-open-source/)。我们的主要目标是为用户提供好产品，并帮助用户以最高效的方式使用这些产品。另见我们为产品发展设定的目标：<https://docs.victoriametrics.com/goals/>
+这就是为什么我们 VictoriaMetrics [不打算改变产品的 Apache2 许可证](https://victoriametrics.com/blog/bsl-is-short-term-fix-why-we-choose-open-source/)。我们的主要目标是为用户提供好产品，并帮助用户以最高效的方式使用这些产品。另见我们为产品发展设定的目标：<https://docs.victoriametrics.com/goals/>
 
 ## 你如何竞争？
 
@@ -61,7 +61,7 @@
 
 股东们错误地以为换许可证可能有助于提升营收增长率，但我不理解这是为什么……
 
-换软件许可证可能对营收产生[短期影响](/blog/bsl-is-short-term-fix-why-we-choose-open-source/)，但对社区信任等方面的长期损害可能是重大的，而且需要时间修复。
+换软件许可证可能对营收产生[短期影响](https://victoriametrics.com/blog/bsl-is-short-term-fix-why-we-choose-open-source/)，但对社区信任等方面的长期损害可能是重大的，而且需要时间修复。
 
 ```
                 换许可证的决定
@@ -83,15 +83,15 @@
 
 > 💡 **译注**：`source-available`（源码可见）与 `open source`（开源）在法律上不是一回事。OSI 的开源定义要求许可证不得歧视使用领域（field of use），而 BSL（Business Source License）、SSPL 等恰恰限制了「与厂商竞争的商业使用」，因此不属于 OSI 认可的开源许可证。文中「换个许可证」的实质是把项目从开源降级为源码可见。
 
-- [open source](/blog/tags/open-source/)
-- [proprietary software](/blog/tags/proprietary-software/)
-- [elasticsearch](/blog/tags/elasticsearch/)
-- [apache2](/blog/tags/apache2/)
-- [cloud provider](/blog/tags/cloud-provider/)
-- [AWS](/blog/tags/aws/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [community](/blog/tags/community/)
-- [enterprise software](/blog/tags/enterprise-software/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [proprietary software](https://victoriametrics.com/blog/tags/proprietary-software/)
+- [elasticsearch](https://victoriametrics.com/blog/tags/elasticsearch/)
+- [apache2](https://victoriametrics.com/blog/tags/apache2/)
+- [cloud provider](https://victoriametrics.com/blog/tags/cloud-provider/)
+- [AWS](https://victoriametrics.com/blog/tags/aws/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [community](https://victoriametrics.com/blog/tags/community/)
+- [enterprise software](https://victoriametrics.com/blog/tags/enterprise-software/)
 
 ---
 

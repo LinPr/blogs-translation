@@ -20,13 +20,13 @@
 
 ---
 
-把 [Prometheus](/oss/prometheus/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 配好去抓取目标的指标，通常只是你整体可观测性策略的一部分。等式的另一半是：想清楚你希望指标告诉你什么，以及在什么时候、以什么频率让你知道。好在 Prometheus 让你用 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 定义[告警规则](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)非常容易，这样你就能知道事情是在变好、变坏，还是原地不动。
+把 [Prometheus](https://grafana.com/oss/prometheus/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 配好去抓取目标的指标，通常只是你整体可观测性策略的一部分。等式的另一半是：想清楚你希望指标告诉你什么，以及在什么时候、以什么频率让你知道。好在 Prometheus 让你用 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 定义[告警规则](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)非常容易，这样你就能知道事情是在变好、变坏，还是原地不动。
 
 决定什么该告警、什么时候该告警，往往是「理解系统 KPI」与「依赖自己的经验和直觉」的结合。为了给你一些立刻上手的灵感，Grafana Labs 的解决方案工程团队凑了这篇短文，分享我们最喜欢的一些告警规则。
 
 下图是这五类规则在监控栈里的位置，从「机器还在不在」逐层收敛到「用户有没有受影响」：
 
-{{< figure src="/images/posts/grafana/630-you-should-know-about-these-useful-prometheus-alerting-rules/01-alert-layers.svg" caption="五条规则分属四个层次：L0 存活（up）、L1 基础设施 USE（node_exporter）、L2 服务 RED（client library）、L3 变更抖动（kube-state-metrics）；层次越低越该做成 critical。" >}}
+![五条规则分属四个层次：L0 存活（up）、L1 基础设施 USE（node_exporter）、L2 服务 RED（client library）、L3 变更抖动（kube-state-metrics）；层次越低越该做成 critical。](/images/posts/grafana/630-you-should-know-about-these-useful-prometheus-alerting-rules/01-alert-layers.svg)
 
 ## `up` 查询
 
@@ -54,7 +54,7 @@
 
 很多熟悉监控的人担心，迁移到 Prometheus 这类新平台时，自己只是在制造又一个告警泛滥的来源。有些人甚至认为，不该对指标告警，而只该对应用或服务指标告警。我们相信，你依然需要在某种程度上建立基于指标的告警……只是也许不必为 CPU 或内存的每一次波动都告警。
 
-相反，我们建议你把精力放在 USE（基础设施的 utilization、saturation、errors）和 [RED（服务的 rate、errors、duration/延迟）](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 这两组关键绩效指标上。
+相反，我们建议你把精力放在 USE（基础设施的 utilization、saturation、errors）和 [RED（服务的 rate、errors、duration/延迟）](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 这两组关键绩效指标上。
 
 对于 USE 指标，`node_exporter` 会替你生成这些指标。那些「正在逼近基础设施物理上限」的告警是关键，比如内存：
 
@@ -143,9 +143,9 @@ alert: ETOOMANYRESTARTS
 
 ## 一些最后的说明
 
-对于我们的 [Grafana Cloud](/products/cloud?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 客户，想提醒一下我们有 [Prometheus 风格的告警 UI](/blog/2020/09/15/introducing-prometheus-style-alerting-for-grafana-cloud/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)、recording rules 和 Alertmanager。如果你不确定从哪开始，我们还有很漂亮的[集成](/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)，会给你合适的 scrape 配置、规则/告警和 dashboard。如果你还没在用 Grafana Cloud，我们有[免费和付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)适配各种用例——[现在就去免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。
+对于我们的 [Grafana Cloud](https://grafana.com/products/cloud?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 客户，想提醒一下我们有 [Prometheus 风格的告警 UI](https://grafana.com/blog/2020/09/15/introducing-prometheus-style-alerting-for-grafana-cloud/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)、recording rules 和 Alertmanager。如果你不确定从哪开始，我们还有很漂亮的[集成](https://grafana.com/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)，会给你合适的 scrape 配置、规则/告警和 dashboard。如果你还没在用 Grafana Cloud，我们有[免费和付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text)适配各种用例——[现在就去免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。
 
-向最好的 SE 团队致敬，谢谢他们分享自己的最爱。我们已经聊过 [Grafana transformations](/blog/2021/02/24/you-should-know-about-transformations-in-grafana/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 和 Prometheus 告警规则。接下来你想让我们聊什么，告诉我们！
+向最好的 SE 团队致敬，谢谢他们分享自己的最爱。我们已经聊过 [Grafana transformations](https://grafana.com/blog/2021/02/24/you-should-know-about-transformations-in-grafana/?pg=you-should-know-about-these-useful-prometheus-alerting-rules&plcmt=in-text) 和 Prometheus 告警规则。接下来你想让我们聊什么，告诉我们！
 
 ## 总结
 

@@ -24,7 +24,7 @@
 
 供给不足的 Kubernetes 基础设施，最终会表现为响应迟缓、性能低下、不稳定，甚至完全不可用。而另一端，过度供给是一个成本问题：2022 年各组织在云资源上的花费接近 5000 亿美元，但据估算其中约 [30% 被浪费掉了](https://www.cloudzero.com/blog/cloud-waste)。
 
-随着云投入持续增长，账单也跟着涨，组织既要缓解基础设施不稳定的威胁，又要以高效的方式优化资源利用率。为此，我们在 Grafana Cloud Kubernetes Monitoring 解决方案中引入了[资源利用效率（resource utilization efficiency）](/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text#resource-utilization-efficiency)，帮助识别并缩小「资源分配」与「实际资源使用」之间的差距。
+随着云投入持续增长，账单也跟着涨，组织既要缓解基础设施不稳定的威胁，又要以高效的方式优化资源利用率。为此，我们在 Grafana Cloud Kubernetes Monitoring 解决方案中引入了[资源利用效率（resource utilization efficiency）](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text#resource-utilization-efficiency)，帮助识别并缩小「资源分配」与「实际资源使用」之间的差距。
 
 ## 为什么 Kubernetes 里的资源利用效率很重要
 
@@ -59,8 +59,7 @@
 - 只用了 5 GB RAM 和 8 CPU
 - 但他们的 Pod 仍然被驱逐了
 
-{{< figure src="/images/posts/grafana/1131-how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/01-stranded-resources.svg"
-    caption="滞留资源是怎么产生的：两个节点分别在一个维度上打满，空闲的 RAM 与空闲的 CPU 分处两端，调度器无从落脚，新 Pod 只能 Pending 或被驱逐。" >}}
+![滞留资源是怎么产生的：两个节点分别在一个维度上打满，空闲的 RAM 与空闲的 CPU 分处两端，调度器无从落脚，新 Pod 只能 Pending 或被驱逐。](/images/posts/grafana/1131-how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/01-stranded-resources.svg)
 
 > 💡 **译注**：这就是为什么「看平均利用率」不够。Kubernetes 调度器是按 Pod 的 requests 逐个资源维度判定的，节点上只要 CPU 被占满，哪怕还有空闲 RAM，这个节点也接不了新 Pod——空闲的 RAM 成了「看得见、用不上」的滞留资源。所以资源利用效率要同时看两类浪费：一类是压根没被使用（unused），另一类是用了却用不出去（stranded）。
 
@@ -109,9 +108,9 @@ Kubernetes Monitoring 还提供一个开箱即用的 dashboard，展示最有价
 
 ## 进一步了解 Grafana Cloud 中的 Kubernetes Monitoring
 
-想进一步了解 Grafana Cloud 中的资源利用效率，请查阅 [Kubernetes Monitoring 文档](/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text#resource-utilization-efficiency)，或访问 [Kubernetes Monitoring 解决方案页](/solutions/kubernetes/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text)。
+想进一步了解 Grafana Cloud 中的资源利用效率，请查阅 [Kubernetes Monitoring 文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text#resource-utilization-efficiency)，或访问 [Kubernetes Monitoring 解决方案页](https://grafana.com/solutions/kubernetes/?pg=how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud&plcmt=in-text)。
 
-*如果你还没用上 Grafana Cloud——上手 Kubernetes Monitoring 最简单的方式——[现在注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受无限量的 metrics、logs、traces 与用户数、长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没用上 Grafana Cloud——上手 Kubernetes Monitoring 最简单的方式——[现在注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受无限量的 metrics、logs、traces 与用户数、长期保留，以及一个 Enterprise 插件的使用权。*
 
 ## 总结
 

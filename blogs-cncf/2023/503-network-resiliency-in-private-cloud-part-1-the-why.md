@@ -54,8 +54,7 @@
 
 下图对比这两条路线的取舍：
 
-{{< figure src="/images/posts/cncf/503-network-resiliency-in-private-cloud-part-1-the-why/01-ha-compare.svg"
-    caption="单虚拟集群把复杂度收进共享控制面（换来全局放大的故障域），冗余节点把复杂度留给运维（换来无单点故障但难以验证）；Netris 的答案是保留前者、把控制面交给算法生成。" >}}
+![单虚拟集群把复杂度收进共享控制面（换来全局放大的故障域），冗余节点把复杂度留给运维（换来无单点故障但难以验证）；Netris 的答案是保留前者、把控制面交给算法生成。](/images/posts/cncf/503-network-resiliency-in-private-cloud-part-1-the-why/01-ha-compare.svg)
 
 **Netris 的做法：**
 

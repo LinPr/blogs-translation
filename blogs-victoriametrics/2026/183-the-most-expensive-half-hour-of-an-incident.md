@@ -59,7 +59,7 @@ Grammarly 迁移到 VictoriaMetrics 后把可观测性成本降了 10 倍，Drea
 
 有一点值得说清楚。市场上大多数厂商把成本控制当作一层加在已经昂贵的基础上的高级套餐来卖：Adaptive Metrics、Streama、消费阶梯折扣。你付更多钱，来停止过度付费。
 
-VictoriaMetrics 走的是反方向。效率在设计上就属于开源部分：当活跃时间序列达到数百万级时，相比 Prometheus、Thanos 或 Cortex，[最多省 7 倍内存、最多省 7 倍存储空间](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/)，而我们不会把它锁在付费档后面。这也不是 PPT 上的数字。[Grammarly 迁移到 VictoriaMetrics 后把可观测性成本降了 10 倍](/case-studies/grammarly/)，[DreamHost 在扩展到 7600 万活跃序列的同时把内存占用砍掉 80%](/blog/dreamhost-case-study/)。在最高端同样成立：[Roblox 承载 50 亿活跃时间序列，并报告连续三个季度 100% 可用性](https://docs.victoriametrics.com/victoriametrics/casestudies/#roblox)，[Spotify 每秒处理 7800 万个数据点](/case-studies/spotify/)。
+VictoriaMetrics 走的是反方向。效率在设计上就属于开源部分：当活跃时间序列达到数百万级时，相比 Prometheus、Thanos 或 Cortex，[最多省 7 倍内存、最多省 7 倍存储空间](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/)，而我们不会把它锁在付费档后面。这也不是 PPT 上的数字。[Grammarly 迁移到 VictoriaMetrics 后把可观测性成本降了 10 倍](https://victoriametrics.com/case-studies/grammarly/)，[DreamHost 在扩展到 7600 万活跃序列的同时把内存占用砍掉 80%](https://victoriametrics.com/blog/dreamhost-case-study/)。在最高端同样成立：[Roblox 承载 50 亿活跃时间序列，并报告连续三个季度 100% 可用性](https://docs.victoriametrics.com/victoriametrics/casestudies/#roblox)，[Spotify 每秒处理 7800 万个数据点](https://victoriametrics.com/case-studies/spotify/)。
 
 下图示意这套能力的三个层次，效率在最底下、并且是免费的那一层：
 
@@ -87,17 +87,17 @@ VictoriaMetrics 是自筹资金、盈利、真正开源、并且可以跑在任�
 
 企业支持在设计上就是被动响应的。当出问题或账单飙升时，你打开门户或发一封邮件，对接上懂这套栈的工程师。你买的是更快的理解速度、以及这件事上最深的人。你买的不是一个保证的答案，因为根因仍可能来自你的环境、某个版本或配置，或者我们这边的一个真实 bug。
 
-那么企业版改了什么？[SLA](/support/enterprise-support/)。响应时间是有合同约束、分档的（Silver、Gold、Platinum），确切目标写在你的协议里。那不是营销话术，而是你可以直接塞进自己可用性规划的硬数字。
+那么企业版改了什么？[SLA](https://victoriametrics.com/support/enterprise-support/)。响应时间是有合同约束、分档的（Silver、Gold、Platinum），确切目标写在你的协议里。那不是营销话术，而是你可以直接塞进自己可用性规划的硬数字。
 
-[](/blog/the-most-expensive-half-hour-of-an-incident/support-plans.webp)对比 VictoriaMetrics 企业支持方案：Silver、Gold、Platinum 的可用性、响应时间、渠道与服务。
+[](https://victoriametrics.com/blog/the-most-expensive-half-hour-of-an-incident/support-plans.webp)对比 VictoriaMetrics 企业支持方案：Silver、Gold、Platinum 的可用性、响应时间、渠道与服务。
 
-而当建议撞上真实的产品限制——那种你怎么改配置都绕不过去的东西——[企业版案例](/support/enterprise-support/)可以被优先安排代码级修复，排在开源队列之前。（更大、持续性的工作可能属于 Professional Services。）还是同一批工程师，但现在他们能直接改那个东西本身。
+而当建议撞上真实的产品限制——那种你怎么改配置都绕不过去的东西——[企业版案例](https://victoriametrics.com/support/enterprise-support/)可以被优先安排代码级修复，排在开源队列之前。（更大、持续性的工作可能属于 Professional Services。）还是同一批工程师，但现在他们能直接改那个东西本身。
 
 ## 谁来监控监控系统？
 
 前面说的都是设计上的被动响应，这是我们有意强调的。但确实有一件事我们主动盯着，而它恰好是最让人害怕的那件事：监控本身挂了怎么办？当事故很严重、而你的时序数据库偏偏在这一刻不响应，你正好在最输不起的时候瞎了。
 
-所以我们为它做了一个服务。[Monitoring of Monitoring（MoM）](/products/mom/) 是一个付费选项，由我们的核心团队盯住你的 VictoriaMetrics 组件健康状况，并在问题演变成故障之前提前预警。启用只需要在你指标管道里加一行：把你的 VM 组件健康指标发给我们，而它只碰这些。没有业务数据、没有客户数据，只有监控系统自己的生命体征。
+所以我们为它做了一个服务。[Monitoring of Monitoring（MoM）](https://victoriametrics.com/products/mom/) 是一个付费选项，由我们的核心团队盯住你的 VictoriaMetrics 组件健康状况，并在问题演变成故障之前提前预警。启用只需要在你指标管道里加一行：把你的 VM 组件健康指标发给我们，而它只碰这些。没有业务数据、没有客户数据，只有监控系统自己的生命体征。
 
 之后我们观察异常、发现正在向麻烦漂移的配置，并在需要关注或者本可以跑得更好时，通过 email、Slack 或你惯用的告警渠道联系你。大多数「高级支持」档位对这部分只是做个姿态。对我们来说这是一个有真实边界的真实服务：MoM 覆盖你的 VictoriaMetrics 组件，而不是你整个生产环境，并且对开源用户与企业客户同样开放。把它看成上面所有东西的主动补充：一个服务守着监控系统本身，其余的支持则随时准备在别的东西坏掉时出现。
 
@@ -109,7 +109,7 @@ VictoriaMetrics 是自筹资金、盈利、真正开源、并且可以跑在任�
 
 **由工程师写，为工程师而写。为所有人提供简单、可靠、高效的可观测性。**
 
-想看你自己的部署算下来是什么样？[联系我们团队](/contact-us/)，聊聊企业级专业能力加一份更精简、更可预测的账单对你意味着什么。
+想看你自己的部署算下来是什么样？[联系我们团队](https://victoriametrics.com/contact-us/)，聊聊企业级专业能力加一份更精简、更可预测的账单对你意味着什么。
 
 > 💡 **译注**：文中的「high-water-mark billing」（高水位计费）是按计费周期内资源使用的峰值来收费，而不是按平均值。它和「按量计费」是两种完全不同的成本曲线：前者受单次尖峰支配，即使一个月里只有一小时暴涨，整月都按那一小时算；后者受总量支配，尖峰本身按实际消耗计费。理解了这一点，就能明白为什么「采样降精度」「砍 retention」会成为 SRE 在预算压力下的下意识动作——它们降低的是被计费的那个量，代价是把自己在事故中的可见度一起降低了。
 
@@ -121,7 +121,7 @@ VictoriaMetrics 是自筹资金、盈利、真正开源、并且可以跑在任�
 
 ### 什么是 Monitoring of Monitoring（MoM）？
 
-一项付费服务，由 VictoriaMetrics [核心团队监控](/products/mom/)你的 VictoriaMetrics 组件健康状况，使用你发送的健康指标，并提前预警问题。它覆盖你的 VM 组件，而不是你整个生产环境。
+一项付费服务，由 VictoriaMetrics [核心团队监控](https://victoriametrics.com/products/mom/)你的 VictoriaMetrics 组件健康状况，使用你发送的健康指标，并提前预警问题。它覆盖你的 VM 组件，而不是你整个生产环境。
 
 ### 企业支持能保证账单更低吗？
 
@@ -133,11 +133,11 @@ VictoriaMetrics 是自筹资金、盈利、真正开源、并且可以跑在任�
 
 ### 企业支持有哪些 SLA 档位？
 
-[Silver、Gold 与 Platinum](/support/enterprise-support/)，响应时间以小时计且有合同约束。确切目标写在你的协议里。
+[Silver、Gold 与 Platinum](https://victoriametrics.com/support/enterprise-support/)，响应时间以小时计且有合同约束。确切目标写在你的协议里。
 
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [victoriametrics enterprise](/blog/tags/victoriametrics-enterprise/)
-- [enterprise support](/blog/tags/enterprise-support/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victoriametrics enterprise](https://victoriametrics.com/blog/tags/victoriametrics-enterprise/)
+- [enterprise support](https://victoriametrics.com/blog/tags/enterprise-support/)
 
 ---
 

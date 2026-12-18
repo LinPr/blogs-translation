@@ -19,7 +19,7 @@
 
 ---
 
-![展示日志去重概念的封面图片](cover.png)
+![展示日志去重概念的封面图片](https://opentelemetry.io/blog/2026/log-deduplication-processor/cover.png)
 
 你的日志中可能有至少 80% 是重复的噪音。连接重试、健康检查、心跳消息：同一行日志每分钟重复上千次。你为每条日志支付存储成本，而有用的信号却被噪音淹没。OpenTelemetry Collector 的日志去重处理器为这一问题提供了优雅的解决方案。
 

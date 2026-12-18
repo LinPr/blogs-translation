@@ -41,8 +41,7 @@ Dragonfly 提供了基于 TLV 的新传输协议 Vortex，用于提升内网环�
 
 下图是 peer 之间数据面的协议切换：
 
-{{< figure src="/images/posts/cncf/1402-dragonfly-v2-4-0-is-released/01-vortex.svg"
-    caption="同一份 piece 数据，从 gRPC 的帧封装加 protobuf 序列化换成 TLV 直读，省下的编码开销直接体现在大文件下载时间和峰值内存上。" >}}
+![同一份 piece 数据，从 gRPC 的帧封装加 protobuf 序列化换成 TLV 直读，省下的编码开销直接体现在大文件下载时间和峰值内存上。](/images/posts/cncf/1402-dragonfly-v2-4-0-is-released/01-vortex.svg)
 
 #### Request SDK
 

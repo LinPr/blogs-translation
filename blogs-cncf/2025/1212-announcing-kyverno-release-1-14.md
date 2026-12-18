@@ -88,8 +88,7 @@ spec:
 
 下面的图示意这两种执行路径的差别：
 
-{{< figure src="/images/posts/cncf/1212-announcing-kyverno-release-1-14/01-vap-generation.svg"
-    caption="Kyverno 1.14 的两条校验路径：既可以由 Kyverno 的 admission webhook 执行 ValidatingPolicy，也可以自动生成 ValidatingAdmissionPolicy 与 Binding，让 kube-apiserver 在 CEL 中就地求值。" >}}
+![Kyverno 1.14 的两条校验路径：既可以由 Kyverno 的 admission webhook 执行 ValidatingPolicy，也可以自动生成 ValidatingAdmissionPolicy 与 Binding，让 kube-apiserver 在 CEL 中就地求值。](/images/posts/cncf/1212-announcing-kyverno-release-1-14/01-vap-generation.svg)
 
 与 `ValidatingAdmissionPolicy` 的对比：
 
@@ -351,8 +350,7 @@ Kyverno 1.14 与既有的 `ClusterPolicy` 资源完全向后兼容。你可以�
 
 下图示意这个策略家族的拆分方向：
 
-{{< figure src="/images/posts/cncf/1212-announcing-kyverno-release-1-14/02-policy-family.svg"
-    caption="左侧是 1.13 的 ClusterPolicy 单体：多套校验写法与镜像校验挤在一个 CRD 里；右侧是 1.14 起按职能拆分的策略家族，其中 MutatingPolicy、GeneratingPolicy、DeletingPolicy 仍在路线图上。" >}}
+![左侧是 1.13 的 ClusterPolicy 单体：多套校验写法与镜像校验挤在一个 CRD 里；右侧是 1.14 起按职能拆分的策略家族，其中 MutatingPolicy、GeneratingPolicy、DeletingPolicy 仍在路线图上。](/images/posts/cncf/1212-announcing-kyverno-release-1-14/02-policy-family.svg)
 
 ## 结语
 

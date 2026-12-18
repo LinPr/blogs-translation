@@ -70,7 +70,7 @@ Prometheus 让我们豁然开朗：白盒监控和基于 label 的金丝雀发�
 
 下图示意这条链路上三段各自负责什么：
 
-{{< figure src="/images/posts/cncf/012-prometheus-user-profile-justwatch-discusses-benefits-whitebox-monitoring/01-flow.svg" caption="白盒监控的关键在中间那一段：目标列表来自服务发现（Kubernetes 或 Consul）而不是静态配置，因此「加一条 annotation」就等于完成纳管；Prometheus 按固定周期主动拉取，label 随指标一起落库，聚合与告警才有业务语义可用。" >}}
+![白盒监控的关键在中间那一段：目标列表来自服务发现（Kubernetes 或 Consul）而不是静态配置，因此「加一条 annotation」就等于完成纳管；Prometheus 按固定周期主动拉取，label 随指标一起落库，聚合与告警才有业务语义可用。](/images/posts/cncf/012-prometheus-user-profile-justwatch-discusses-benefits-whitebox-monitoring/01-flow.svg)
 
 时间序列与巧妙的函数组合，造就了强大的告警超能力。聚合在服务端运行，并把时间序列、时间序列的组合、乃至作用在这些组合上的函数都当作一等公民，让告警变得轻而易举——往往还是事后追认式的轻而易举。
 

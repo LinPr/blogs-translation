@@ -41,17 +41,17 @@
 
 这就是包括技术社区在内所有社区中在线知识构建的方式：有人贴出他学到的东西，这成为其他人接着发挥和改进的基础。正是这个集体过程最终产出了正确答案。而且由于技术不断进步，开源社区运行在一个持续、永不结束的学习「循环」中。
 
-在之前的一篇博客中，我写过[「好的回复游戏」（good reply game）](/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)，以及社区成员如何彼此做出有建设性的回应。坎宁安定律与好的回复游戏合在一起，能让整个社区的信息与理解持续提升。
+在之前的一篇博客中，我写过[「好的回复游戏」（good reply game）](https://grafana.com/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)，以及社区成员如何彼此做出有建设性的回应。坎宁安定律与好的回复游戏合在一起，能让整个社区的信息与理解持续提升。
 
 > ### 建设开源社区：系列文章
 >
 > 本文是我们关于开源社区及其繁荣要素系列中的一篇。看看其他文章以了解更多：
 >
-> [什么造就了好的开源社区？](/blog/2023/09/01/what-makes-a-good-open-source-community/?pg=blog&plcmt=body-txt)
+> [什么造就了好的开源社区？](https://grafana.com/blog/2023/09/01/what-makes-a-good-open-source-community/?pg=blog&plcmt=body-txt)
 >
-> [为什么「好的回复游戏」在开源社区中重要](/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)
+> [为什么「好的回复游戏」在开源社区中重要](https://grafana.com/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)
 >
-> [走进 Grafana 开源社区及其未来](/blog/2023/10/13/an-inside-look-at-the-grafana-open-source-community-and-whats-next/?pg=learning-in-public-how-to-speed-up-your-learning-and-benefit-the-oss-community-too&plcmt=in-text)
+> [走进 Grafana 开源社区及其未来](https://grafana.com/blog/2023/10/13/an-inside-look-at-the-grafana-open-source-community-and-whats-next/?pg=learning-in-public-how-to-speed-up-your-learning-and-benefit-the-oss-community-too&plcmt=in-text)
 
 ## 一个公开学习的例子
 
@@ -133,9 +133,9 @@
 
 我鼓励你到我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=blog&plcmt=body-txt)发帖 —— 欢迎 @davidallen5 找我 —— 如果你了解这些话题中的任何一项，请加入你的声音。也欢迎对本文的纠正！
 
-最后，本文反映了我们在 [Grafana Labs 的一些核心价值观](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt) —— 也就是帮助彼此成长、默认公开透明地分享，以及把开源留在我们的 DNA 里。
+最后，本文反映了我们在 [Grafana Labs 的一些核心价值观](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt) —— 也就是帮助彼此成长、默认公开透明地分享，以及把开源留在我们的 DNA 里。
 
-如果这些价值观与你共鸣，我们在招人！看看我们的[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)，了解更多在 Grafana Labs 工作的信息，包括我们如何看待[远程工作](/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt&mdm=social)，以及成为 Grafanista 的一些福利。你也可以浏览我们的[开放职位](/about/careers/open-positions/?pg=blog&plcmt=body-txt)，看看是否有适合你的机会。
+如果这些价值观与你共鸣，我们在招人！看看我们的[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)，了解更多在 Grafana Labs 工作的信息，包括我们如何看待[远程工作](https://grafana.com/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt&mdm=social)，以及成为 Grafanista 的一些福利。你也可以浏览我们的[开放职位](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=body-txt)，看看是否有适合你的机会。
 
 > 💡 **译注**：本文的「公开学习」与坎宁安定律其实是同一机制的两面：错误答案之所以有效，是因为社区里存在愿意认真纠正的人（即前文提到的「好的回复游戏」）。因此公开学习并非无条件有效 —— 它依赖一个**低敌意、高响应**的讨论环境；在缺乏这种环境的地方，公开犯错反而会带来社交成本。
 

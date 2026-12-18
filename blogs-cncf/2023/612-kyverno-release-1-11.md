@@ -96,8 +96,7 @@ summary:
 
 报告的生成与回收大致是这个流程：
 
-{{< figure src="/images/posts/cncf/612-kyverno-release-1-11/01-policyreport-aggregation.svg"
-    caption="1.11 的报告链路：AdmissionReport 与 BackgroundScanReport 作为一次性中间产物存在，被聚合器合并成「每资源一份」的 PolicyReport 后即被回收，最终只留一份随资源生命周期存活的对象。" >}}
+![1.11 的报告链路：AdmissionReport 与 BackgroundScanReport 作为一次性中间产物存在，被聚合器合并成「每资源一份」的 PolicyReport 后即被回收，最终只留一份随资源生命周期存活的对象。](/images/posts/cncf/612-kyverno-release-1-11/01-policyreport-aggregation.svg)
 
 > 💡 **译注**：注意 `ownerReferences` 指向了被检查的资源本身。这意味着 PolicyReport 的清理不需要额外的定时任务或控制器去扫——Kubernetes 的垃圾回收机制会跟着资源一起把它删掉。这正是「报告数量与资源数量同为 O(n)、而不是命名空间数 × 策略数」的实现方式，也是它能缓解 etcd 压力的原因。
 

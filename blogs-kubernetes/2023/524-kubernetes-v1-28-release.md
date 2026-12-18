@@ -46,8 +46,7 @@ Kubernetes v1.28 把核心 node 组件与 control plane 组件之间受支持的
 
 下图对比放宽前后能配对的版本组合：
 
-{{< figure src="/images/posts/kubernetes/524-kubernetes-v1-28-release/01-version-skew.svg"
-    caption="偏差从 n-2 放宽到 n-3 后，控制面可以比最旧的 kubelet 领先三个 minor 版本，年度升级路径从「节点升两次」变成「节点升一次」。" >}}
+![偏差从 n-2 放宽到 n-3 后，控制面可以比最旧的 kubelet 领先三个 minor 版本，年度升级路径从「节点升两次」变成「节点升一次」。](/images/posts/kubernetes/524-kubernetes-v1-28-release/01-version-skew.svg)
 
 Kubernetes 每年一次的受支持周期已经让年度升级成为可能。用户可以升级到最新的补丁版本以获取安全修复，并且一年做 3 次连续的 minor 版本升级，从而「追上」最新的受支持 minor 版本。
 
@@ -74,17 +73,17 @@ Kubernetes 每年一次的受支持周期已经让年度升级成为可能。用
 
 存储上也有问题。如果 Pod 使用了卷，现有的 VolumeAttachment 不会从原节点（此时已关机）解绑，于是这些 Pod 使用的 PersistentVolume 无法挂到另一台健康的节点上。结果是，运行在受影响 StatefulSet 上的应用可能无法正常工作。如果原来那台关机的节点确实起来了，它的 kubelet 会删掉那些 Pod，新 Pod 也就能在另一台运行中的节点上创建。如果原节点起不来（在[不可变基础设施](https://glossary.cncf.io/immutable-infrastructure/)设计里很常见），那些 Pod 就会永远卡在关机节点上的 `Terminating` 状态。
 
-关于非优雅节点关机后如何触发清理，详见[非优雅节点关机](/docs/concepts/cluster-administration/node-shutdown/#non-graceful-node-shutdown)。
+关于非优雅节点关机后如何触发清理，详见[非优雅节点关机](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/#non-graceful-node-shutdown)。
 
 ## CustomResourceDefinition 校验规则的改进
 
-[Common Expression Language (CEL)](https://github.com/google/cel-go) 可用于校验[自定义资源](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)。其主要目标是让过去可能需要你——作为 CustomResourceDefinition (CRD) 作者——设计和实现 webhook 的绝大多数校验场景，不再需要 webhook。取而代之的是，作为一个 Beta 特性，你可以把*校验表达式*直接加到 CRD 的 schema 里。
+[Common Expression Language (CEL)](https://github.com/google/cel-go) 可用于校验[自定义资源](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)。其主要目标是让过去可能需要你——作为 CustomResourceDefinition (CRD) 作者——设计和实现 webhook 的绝大多数校验场景，不再需要 webhook。取而代之的是，作为一个 Beta 特性，你可以把*校验表达式*直接加到 CRD 的 schema 里。
 
 CRD 需要直接支持非平凡的校验。虽然 admission webhook 确实支持 CRD 校验，但它们会显著增加 CRD 的开发与运维复杂度。
 
 在 1.28 中，新增了两个可选字段 `reason` 与 `fieldPath`，让用户在校验失败时可以指定失败原因与字段路径。
 
-更多信息请阅读 CRD 文档中的[校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。
+更多信息请阅读 CRD 文档中的[校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。
 
 ## ValidatingAdmissionPolicies 晋级 Beta
 
@@ -94,7 +93,7 @@ CRD 需要直接支持非平凡的校验。虽然 admission webhook 确实支持
 
 这会降低执行可定制策略的基础设施门槛，同时提供一些原语，帮助社区建立并遵循 K8s 及其扩展的最佳实践。
 
-要使用 [ValidatingAdmissionPolicies](/docs/reference/access-authn-authz/validating-admission-policy/)，你需要在集群的 control plane 中同时启用 `admissionregistration.k8s.io/v1beta1` API 组和 `ValidatingAdmissionPolicy` 特性门控。
+要使用 [ValidatingAdmissionPolicies](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)，你需要在集群的 control plane 中同时启用 `admissionregistration.k8s.io/v1beta1` API 组和 `ValidatingAdmissionPolicy` 特性门控。
 
 > 💡 **译注**：为什么「进程内校验」值得单独一节？validating webhook 是一次**远程 HTTP 调用**：apiserver 要为每次请求（包括每次 Pod 创建）连你的服务，你的服务必须高可用、低延迟，出了故障还得靠 `failurePolicy` 决定是放行还是拒绝。CEL 校验规则跑在 apiserver 进程里、无网络跳转、失败即拒绝，运维面小得多。代价是表达能力受限：CEL 只能看请求对象本身，做不了外部查询——需要查数据库的校验仍然只能靠 webhook。
 
@@ -104,7 +103,7 @@ Kubernetes v1.27 允许你为 admission webhook 指定*匹配条件*（match con
 
 在 Kubernetes v1.28 中，该字段转入 Beta，并且默认启用。
 
-了解更多，请参阅 Kubernetes 文档中的 [`matchConditions`](/docs/reference/access-authn-authz/extensible-admission-controllers/#matching-requests-matchconditions)。
+了解更多，请参阅 Kubernetes 文档中的 [`matchConditions`](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#matching-requests-matchconditions)。
 
 ## Linux 上启用 swap 的 Beta 支持
 
@@ -149,13 +148,13 @@ sidecar 容器不会阻塞 Pod 完成：如果所有常规容器都已完成，�
 
 一旦 sidecar 容器已启动（进程在跑、`postStart` 成功、任何已配置的 startup probe 通过），之后如果发生失败，即使 Pod 整体 `restartPolicy` 是 `Never` 或 `OnFailure`，该 sidecar 容器也会被重启。此外，sidecar 容器会在失败或正常退出时重启，*甚至在 Pod 终止过程中也会重启*。
 
-了解更多，请阅读 [sidecar 容器的 API](/docs/concepts/workloads/pods/init-containers/#api-for-sidecar-containers)。
+了解更多，请阅读 [sidecar 容器的 API](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/#api-for-sidecar-containers)。
 
 ## 自动、追溯式分配默认 StorageClass 晋级 Stable
 
 如果你没有提供值，Kubernetes 会为 PersistentVolumeClaim (PVC) 自动设置 `storageClassName`。control plane 也会为任何没有定义 `storageClassName` 的既有 PVC 设置 StorageClass。Kubernetes 的早期版本也有这个行为；对 Kubernetes v1.28 来说，它是自动且始终生效的，该特性已晋级 Stable（正式可用）。
 
-了解更多，请阅读 Kubernetes 文档中关于 [StorageClass](/docs/concepts/storage/storage-classes/) 的内容。
+了解更多，请阅读 Kubernetes 文档中关于 [StorageClass](https://kubernetes.io/docs/concepts/storage/storage-classes/) 的内容。
 
 ## Job 的 Pod 替换策略（Alpha）
 
@@ -165,7 +164,7 @@ Kubernetes 1.28 为 Job API 增加了一个新字段，让你可以指定：是�
 
 在资源紧张或预算紧张的集群里，替代 Pod 在旧 Pod 完全终止前就出现也会带来问题。这些资源可能很难获得，Pod 也许只有在既有 Pod 终止之后才找得到节点。如果启用了 cluster autoscaler，过早创建替代 Pod 还可能触发不必要的扩容。
 
-了解更多，请阅读 Job 文档中的[延迟创建替代 Pod](/docs/concepts/workloads/controllers/job/#delayed-creation-of-replacement-pods)。
+了解更多，请阅读 Job 文档中的[延迟创建替代 Pod](https://kubernetes.io/docs/concepts/workloads/controllers/job/#delayed-creation-of-replacement-pods)。
 
 ## Job 重试退避上限，按 index 计（Alpha）
 
@@ -177,7 +176,7 @@ Kubernetes 1.28 为 Job API 增加了一个新字段，让你可以指定：是�
 
 例如，如果 Indexed Job 被用作一组长时集成测试的基础，那么每次测试运行只能发现一个测试失败。
 
-更多信息请阅读 Kubernetes 文档中的[处理 Pod 与容器失败](/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures)。
+更多信息请阅读 Kubernetes 文档中的[处理 Pod 与容器失败](https://kubernetes.io/docs/concepts/workloads/controllers/job/#handling-pod-and-container-failures)。
 
 ---
 
@@ -219,7 +218,7 @@ Kubernetes v1.28 发布的完整细节可在[发布说明](https://github.com/ku
 
 ## 可用性
 
-Kubernetes v1.28 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.28.0) 下载。要开始使用 Kubernetes，你可以用 [minikube](https://minikube.sigs.k8s.io/docs/)、[kind](https://kind.sigs.k8s.io/) 等在本地运行 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.28。
+Kubernetes v1.28 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.28.0) 下载。要开始使用 Kubernetes，你可以用 [minikube](https://minikube.sigs.k8s.io/docs/)、[kind](https://kind.sigs.k8s.io/) 等在本地运行 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.28。
 
 ## 发布团队
 

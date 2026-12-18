@@ -49,7 +49,7 @@ ClickHouse 与 ClickPipes 提供了分析算力和高吞吐摄取能力，但数
 
 这套集成让你能用一条精简的架构搭出健壮的实时分析应用。把 Estuary Flow 与 ClickHouse 组合起来，你可以快速扩展分析能力，满足现代数据驱动型应用的要求。
 
-{{< figure src="/images/posts/clickhouse/blog-0800-real-time-salesforce-analytics-with-clickhouse-and-estuary-flow/01-flow.svg" caption="链路全貌：Estuary Flow 负责从 Salesforce 这类 SaaS 源捕获变更并落地成 collection，Dekaf 把 collection 暴露为 Kafka topic，ClickHouse 端只配置一条普通 Kafka 的 ClickPipe，两侧因此都不需要写定制同步代码。" >}}
+![链路全貌：Estuary Flow 负责从 Salesforce 这类 SaaS 源捕获变更并落地成 collection，Dekaf 把 collection 暴露为 Kafka topic，ClickHouse 端只配置一条普通 Kafka 的 ClickPipe，两侧因此都不需要写定制同步代码。](/images/posts/clickhouse/blog-0800-real-time-salesforce-analytics-with-clickhouse-and-estuary-flow/01-flow.svg)
 
 ## 这对 ClickHouse 用户有什么好处？
 

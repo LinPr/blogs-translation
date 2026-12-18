@@ -234,7 +234,7 @@ ClickHouse 26.9 扩展了 `LIMIT`，增加了基于有序结果流中的值来�
 
 试一下下面的不同组合，看看每条查询返回哪些行。
 
-> 交互式演示：[How LIMIT with boundary conditions works in ClickHouse 26.9](/uploads/limit_boundaries_embed_b0ba495982.html)
+> 交互式演示：[How LIMIT with boundary conditions works in ClickHouse 26.9](https://clickhouse.com/uploads/limit_boundaries_embed_b0ba495982.html)
 
 这个功能对分析日志数据特别有用，所以我们用[《用列存储把 nginx 日志压缩 170 倍》](https://clickhouse.com/blog/log-compression-170x)一文里用到的 Nginx 数据集来探索一下。
 

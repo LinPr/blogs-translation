@@ -22,7 +22,7 @@
 
 随着企业用云原生架构在 AWS 上现代化，它们既能利用 AWS 全面的安全控制，又能满足各自特定的合规要求与地域法规。AWS Virtual Private Cloud（VPC）为安全的数据库部署提供了基础，而把敏感数据保持在客户自己的 VPC 边界内是一项关键要求。
 
-[ClickHouse BYOC](/cloud/bring-your-own-cloud) 让组织在获得 ClickHouse Cloud 实时分析能力的同时，确保数据完全留在自己的 AWS VPC 环境中，从而简化安全评审与合规流程。在 ClickHouse BYOC 架构中，由存储与计算资源构成的数据面保留在客户自己的 VPC 内，而不会被传输到 ClickHouse VPC；客户可以利用 AWS 丰富的安全控制来满足特定的治理要求。
+[ClickHouse BYOC](https://clickhouse.com/cloud/bring-your-own-cloud) 让组织在获得 ClickHouse Cloud 实时分析能力的同时，确保数据完全留在自己的 AWS VPC 环境中，从而简化安全评审与合规流程。在 ClickHouse BYOC 架构中，由存储与计算资源构成的数据面保留在客户自己的 VPC 内，而不会被传输到 ClickHouse VPC；客户可以利用 AWS 丰富的安全控制来满足特定的治理要求。
 
 > **Note**：原文此处是一个跳转至 `/cloud/bring-your-own-cloud` 的「Request access」按钮，BYOC 需联系 ClickHouse 申请开通。
 
@@ -44,7 +44,7 @@
 
 ![ClickHouse_BYOC_Architecture.png](https://clickhouse.com/uploads/Click_House_BYOC_Architecture_bf220960fd.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0092-announcing-general-availability-of-clickhouse-bring-your-own-cloud-on-aws/01-layers.svg" caption="BYOC 的数据边界：控制面（用户管理、服务启停、扩缩容）留在 ClickHouse VPC，数据面（内存与本地磁盘缓存、SharedMergeTree 共享存储、备份）全部落在客户自己的 AWS VPC 内。" >}}
+![BYOC 的数据边界：控制面（用户管理、服务启停、扩缩容）留在 ClickHouse VPC，数据面（内存与本地磁盘缓存、SharedMergeTree 共享存储、备份）全部落在客户自己的 AWS VPC 内。](/images/posts/clickhouse/blog-0092-announcing-general-availability-of-clickhouse-bring-your-own-cloud-on-aws/01-layers.svg)
 
 ## ClickHouse BYOC 的收益
 

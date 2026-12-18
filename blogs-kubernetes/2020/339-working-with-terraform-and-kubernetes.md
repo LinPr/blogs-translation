@@ -56,8 +56,7 @@ Terraform 要求每种资源都有一份 schema，这意味着维护者必须把
 
 下图对比了三种 provider 的分工：
 
-{{< figure src="/images/posts/kubernetes/339-working-with-terraform-and-kubernetes/01-providers.svg"
-    caption="三个 provider 共用 Terraform 的 plan/apply 生命周期，但对 Kubernetes 资源的建模方式不同：静态 schema、动态类型 + server-side apply、把 build 结果当 JSON 串。" >}}
+![三个 provider 共用 Terraform 的 plan/apply 生命周期，但对 Kubernetes 资源的建模方式不同：静态 schema、动态类型 + server-side apply、把 build 结果当 JSON 串。](/images/posts/kubernetes/339-working-with-terraform-and-kubernetes/01-providers.svg)
 
 ## Terraform `kustomize` provider
 

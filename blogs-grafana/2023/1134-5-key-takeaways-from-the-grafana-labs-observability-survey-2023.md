@@ -22,7 +22,7 @@
 
 可观测性正在走向成熟。SRE 和 DevOps 从业者越来越多地寻求把散落的工具和数据源集中起来，以便更好地管理工作负载、更快响应事故——并在过程中省下时间与成本。
 
-这是 250 多名可观测性从业者参与 Grafana Labs 首次[可观测性调查](/observability-survey-2023/?pg=blog&plcmt=body-txt)后传达出的总体信息。显然，当今应用与基础设施的复杂性，让各种规模的组织都渴望对自己的系统获得更多可见性，这也解释了为什么大家正从传统监控转向[现代可观测性](/blog/2022/07/01/what-is-observability-best-practices-key-metrics-methodologies-and-more/?pg=blog&plcmt=body-txt)最佳实践。
+这是 250 多名可观测性从业者参与 Grafana Labs 首次[可观测性调查](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt)后传达出的总体信息。显然，当今应用与基础设施的复杂性，让各种规模的组织都渴望对自己的系统获得更多可见性，这也解释了为什么大家正从传统监控转向[现代可观测性](https://grafana.com/blog/2022/07/01/what-is-observability-best-practices-key-metrics-methodologies-and-more/?pg=blog&plcmt=body-txt)最佳实践。
 
 「集中式可观测性让其他团队不必再各自搭建监控基础设施，」一位在大型金融服务机构工作的受访者说。
 
@@ -60,7 +60,7 @@
 
 ## 更仔细地看受访者构成
 
-这项匿名调查于 2022 年 9 月至 2023 年 1 月间在线进行，由 Grafana Labs 设计，并通过新闻邮件、线下活动、社交媒体以及 [grafana.com](/?pg=5-key-takeaways-from-the-grafana-labs-observability-survey-2023&plcmt=in-text) 网站征集回答。
+这项匿名调查于 2022 年 9 月至 2023 年 1 月间在线进行，由 Grafana Labs 设计，并通过新闻邮件、线下活动、社交媒体以及 [grafana.com](https://grafana.com/?pg=5-key-takeaways-from-the-grafana-labs-observability-survey-2023&plcmt=in-text) 网站征集回答。
 
 细看参与者构成，他们大概率对开源项目和容器化架构有天然偏好——94% 使用 Grafana，79% 使用 Prometheus。受访者来自从汽车到娱乐再到金融的各种行业，但大约一半在科技行业工作。公司规模也是如此：47% 的受访者在员工超过 1000 人的公司工作。不过我们也收到了大量来自小公司的回答，最小的只有 10 名员工，最大的超过 5000 人。
 
@@ -68,7 +68,7 @@
 
 调查数据与深度访谈合在一起，反映出对可观测性的乐观看法——对这个市场持续成长与成熟的期待。「我们一直试图把所有解决方案汇到单一视图里。我得说，这个做法带来了 MTTR 的大幅下降。但到目前为止，随着方案逐渐成熟，管理开销的降低比较缓慢，」一位来自软件与科技组织的受访者说。「我们在这些方案上投入和打磨得越多，采用就会越快。」
 
-*想了解更多，请查看 [Grafana Labs 2023 可观测性调查](/observability-survey-2023/?pg=blog&plcmt=body-txt)，了解可观测性的现状，并对比你所在组织的实践与同行有何不同。*
+*想了解更多，请查看 [Grafana Labs 2023 可观测性调查](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt)，了解可观测性的现状，并对比你所在组织的实践与同行有何不同。*
 
 ## 总结
 

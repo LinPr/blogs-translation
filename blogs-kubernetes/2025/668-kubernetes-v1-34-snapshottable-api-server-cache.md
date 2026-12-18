@@ -28,8 +28,7 @@ etcd 承受的压力里，很大一部分来自 API server 的 list 请求；而
 
 走到今天这一步，经历了最近几个版本中的若干关键增强。
 
-{{< figure src="/images/posts/kubernetes/668-kubernetes-v1-34-snapshottable-api-server-cache/02-cache-timeline.svg"
-    caption="三个版本各补一块：v1.31 让一致性读走缓存，v1.33 让响应边读边发，v1.34 让历史版本也能从缓存读。" >}}
+![三个版本各补一块：v1.31 让一致性读走缓存，v1.33 让响应边读边发，v1.34 让历史版本也能从缓存读。](/images/posts/kubernetes/668-kubernetes-v1-34-snapshottable-api-server-cache/02-cache-timeline.svg)
 
 ### 从缓存做一致性读（v1.31 Beta）
 
@@ -51,8 +50,7 @@ API server 使用缓存来提升性能已经很久了，但一个关键里程碑
 
 当一个针对历史 `resourceVersion` 的 **list** 请求到达时，API server 现在会找到对应的快照，直接从内存返回响应。这就补上了最后一个主要缺口，让分页请求可以完全由缓存服务。
 
-{{< figure src="/images/posts/kubernetes/668-kubernetes-v1-34-snapshottable-api-server-cache/01-snapshot-list.svg"
-    caption="历史版本 LIST 的读取路径：按 resourceVersion 定位到懒拷贝快照，再由流式编码器逐条发出，全程不回源 etcd。" >}}
+![历史版本 LIST 的读取路径：按 resourceVersion 定位到懒拷贝快照，再由流式编码器逐条发出，全程不回源 etcd。](/images/posts/kubernetes/668-kubernetes-v1-34-snapshottable-api-server-cache/01-snapshot-list.svg)
 
 > 💡 **译注**：为什么"每个更新一份快照"还能把内存控制住？因为 watch cache 里的对象是不可变的——更新不是原地改字段，而是用新对象替换旧对象。于是快照不必复制数据，只要记下"这个版本里各个对象指针指向谁"；只要还有快照引用着某个旧对象，它就不会被回收。所以快照的成本大致相当于一份指针索引，而不是一份全量数据副本。
 

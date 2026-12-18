@@ -26,13 +26,13 @@ Kubernetes 自动化了应用的部署、运维与扩缩容，但我们在 Kuber
 
 我们在后一方面的工作才刚刚开始，但你已经能在 Kubernetes 的几个特性里看到它的雏形。例如：
 
-- [优雅终止（graceful termination）](/docs/api-reference/v1/definitions/#_v1_podspec)机制会在容器被杀掉之前的可配置时间段内，向容器发起一次回调（触发原因可能是滚动更新、节点排水维护等）。这使应用能够干净地关闭，例如把内存中的状态持久化、干净地结束打开的连接。
-- [Liveness 与 readiness 探针](/docs/user-guide/production-pods/#liveness-and-readiness-probes-aka-health-checks)会去检查一个可配置的应用 HTTP 端点（也支持其他探针类型），以判断容器是否存活、是否准备好接收流量。检查结果决定 Kubernetes 是否会重启该容器、是否把它纳入其 Service 的负载均衡池等。
-- [ConfigMap](/docs/user-guide/configmap/)让应用可以从 Kubernetes 资源里读取配置，而不是依赖命令行参数。
+- [优雅终止（graceful termination）](https://kubernetes.io/docs/api-reference/v1/definitions/#_v1_podspec)机制会在容器被杀掉之前的可配置时间段内，向容器发起一次回调（触发原因可能是滚动更新、节点排水维护等）。这使应用能够干净地关闭，例如把内存中的状态持久化、干净地结束打开的连接。
+- [Liveness 与 readiness 探针](https://kubernetes.io/docs/user-guide/production-pods/#liveness-and-readiness-probes-aka-health-checks)会去检查一个可配置的应用 HTTP 端点（也支持其他探针类型），以判断容器是否存活、是否准备好接收流量。检查结果决定 Kubernetes 是否会重启该容器、是否把它纳入其 Service 的负载均衡池等。
+- [ConfigMap](https://kubernetes.io/docs/user-guide/configmap/)让应用可以从 Kubernetes 资源里读取配置，而不是依赖命令行参数。
 
 更一般地看，我们认为 Kubernetes 正在催生新一代设计模式，类似于[面向对象的设计模式](https://en.wikipedia.org/wiki/Object-oriented_programming#Design_patterns)，只不过这次是面向容器化应用的。设计模式从容器化架构中涌现并不令人意外——在模块化/打包、抽象和复用方面，容器提供了与软件对象相同的许多好处。更好的是，由于容器之间通常通过 HTTP 和 JSON 这类广泛可用的数据格式交互，这些好处可以以与语言无关的方式提供。
 
-本周 Kubernetes 联合创始人 Brendan Burns 将在[第八届 Usenix 云计算热点研讨会](https://www.usenix.org/conference/hotcloud16)（HotCloud '16）上展示一篇[**论文**](https://www.usenix.org/conference/hotcloud16/workshop-program/presentation/burns)，概述我们对这一主题的思考。这个会议是学术界研究者与产业实践者聚在一起讨论私有云与公有云技术前沿想法的地方。论文描述了三类模式：管理类模式（例如上面提到的那些）、涉及同一节点上多个协作容器的模式，以及涉及跨多个节点上容器的模式。我们不想破坏读论文的乐趣，但可以说：你会看到 [Pod](/docs/user-guide/pods/) 抽象是后两类模式的关键使能器。
+本周 Kubernetes 联合创始人 Brendan Burns 将在[第八届 Usenix 云计算热点研讨会](https://www.usenix.org/conference/hotcloud16)（HotCloud '16）上展示一篇[**论文**](https://www.usenix.org/conference/hotcloud16/workshop-program/presentation/burns)，概述我们对这一主题的思考。这个会议是学术界研究者与产业实践者聚在一起讨论私有云与公有云技术前沿想法的地方。论文描述了三类模式：管理类模式（例如上面提到的那些）、涉及同一节点上多个协作容器的模式，以及涉及跨多个节点上容器的模式。我们不想破坏读论文的乐趣，但可以说：你会看到 [Pod](https://kubernetes.io/docs/user-guide/pods/) 抽象是后两类模式的关键使能器。
 
 > 💡 **译注**：为什么 Pod 是「后两类模式」的关键？因为单节点上的多容器协作（如 sidecar 共享网络与卷）和跨节点的容器协作，都需要一个「比容器大、比节点小」的调度与生命周期单位。没有 Pod，共享网络命名空间、共享卷、原子调度这些能力就得由每个应用自己重新发明一遍；有了 Pod，模式就可以被表达成「同一个 Pod 里放哪几个容器、它们各自承担什么角色」。这也是后来 sidecar、ambassador、adapter 这些名字能被标准化讨论的前提。
 

@@ -68,8 +68,7 @@
 
 最终的结果是：我们把 100% 的写流量发给了 10% 的 distributor。于是形成了一个循环——这些新 distributor 起来，接着按它们的 CPU 与内存限制收到过量负载，被 Out of Memory（OOM）杀掉，因此无法完成健康检查与就绪检查。而这些检查正是 Kubernetes 用来判断「上一批滚动出来的 pod 是否健康、可以继续重启下一批旧 pod」的依据。所以 rollout 无法继续、无法启动更多带新 label 的 pod，同样的 10% distributor 就持续挨打。
 
-{{< figure src="/images/posts/grafana/1001-how-adding-kubernetes-label-selectors-caused-an-outage-in-grafana-cloud-logs-and-how-we-resolved-it/01-outage-chain.svg"
-    caption="故障链路：Service 的 selector 把 Endpoints 收窄到带新 label 的 16 个 pod，写流量全部压过去；这些 pod 一 OOM 就过不了 readiness，滚动卡住，负载再回到同一批 pod 上。" >}}
+![故障链路：Service 的 selector 把 Endpoints 收窄到带新 label 的 16 个 pod，写流量全部压过去；这些 pod 一 OOM 就过不了 readiness，滚动卡住，负载再回到同一批 pod 上。](/images/posts/grafana/1001-how-adding-kubernetes-label-selectors-caused-an-outage-in-grafana-cloud-logs-and-how-we-resolved-it/01-outage-chain.svg)
 
 幸运的是，我们在还没定位到问题之前就开始恢复了。相比长时间的服务中断，算力成本更便宜；而在一次看起来像是 OOM 崩溃导致的中断里，我们的第一反应是把 distributor 的 deployment 横向扩容，增加副本。这些新副本全都带上了新 label，因此进入了 service 可以解析到的 pod IP 列表，负载于是摊到了更多 distributor 上。OOM 崩溃的 distributor 变少之后，Kubernetes 认为有更多 distributor 是健康的，于是继续滚动旧 pod。最后，我们回滚了这次迁移的这一步，彻底解决中断，并腾出时间去查根因。
 

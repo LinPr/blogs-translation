@@ -27,7 +27,7 @@
 
 在这里工作期间，我和其他 UX 同事聊过，他们也曾抱怨做工程工具这件事的挑战。我这个领域的其他朋友也提到，他们干脆避免做工程工具，因为你需要预先具备领域知识，才能知道用户到底需要什么。
 
-[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 不只是一个工程工具，而是一个由[非常有才华的人](/about/team/?pg=blog&plcmt=body-txt)以技术复杂的方式构建出来的工程工具。偶尔，对我来说事情会更复杂一些，因为我并不总能与产品经理结对，来帮助弥合 UX 与工程之间的差距。结果就是我可能比一般人花更多时间与用户、领域专家和工程师交流，从而收集某个功能的上下文、理解某个问题。
+[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 不只是一个工程工具，而是一个由[非常有才华的人](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)以技术复杂的方式构建出来的工程工具。偶尔，对我来说事情会更复杂一些，因为我并不总能与产品经理结对，来帮助弥合 UX 与工程之间的差距。结果就是我可能比一般人花更多时间与用户、领域专家和工程师交流，从而收集某个功能的上下文、理解某个问题。
 
 我常会这样开场：
 
@@ -55,7 +55,7 @@
 
 SME 可以是解决方案工程师、内部高级用户，或者以前在相关行业工作过的人。如果你是产品设计师，需要关于如何理解问题的快速建议、想收集反馈，或者需要直觉检查（gut check），他们都是极好的资源。
 
-我在做 Grafana [transformations 功能](/blog/2021/02/24/you-should-know-about-transformations-in-grafana/?pg=blog&plcmt=body-txt)重设计时找过 SME。理解每个 [transformation](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt) 做什么对重设计很重要，所以我花时间逐个阅读并自己使用每个 transformation，然后与专家核对以验证我的想法。之后我想把 transformations 分组，让用户能执行过滤。我做了一次非正式的分组练习，事后又就分组收集了额外反馈。整个过程中，我在不同阶段又与 SME 一起过了几轮设计。
+我在做 Grafana [transformations 功能](https://grafana.com/blog/2021/02/24/you-should-know-about-transformations-in-grafana/?pg=blog&plcmt=body-txt)重设计时找过 SME。理解每个 [transformation](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt) 做什么对重设计很重要，所以我花时间逐个阅读并自己使用每个 transformation，然后与专家核对以验证我的想法。之后我想把 transformations 分组，让用户能执行过滤。我做了一次非正式的分组练习，事后又就分组收集了额外反馈。整个过程中，我在不同阶段又与 SME 一起过了几轮设计。
 
 在以前的公司，当我没法为一次重设计配一场大规模用户研究时，我就会非正式地与内部高级用户分享工作成果。
 
@@ -65,7 +65,7 @@ SME 可以是解决方案工程师、内部高级用户，或者以前在相关�
 
 在 Grafana 我做的几乎每个项目，都会从 kickoff 起就与一些工程师一起做 workshop 或构思，以理解他们的问题与目标。
 
-把工程师拉进流程的方式有很多，正式或非正式都行。我在随意的讨论中获得过成功，但当我要启动一个 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) AI 查询助手功能时，我是通过自己设计的一场 workshop 来做的。我们一起梳理了用户问题，然后我让工程师们自己提出一组目标、指标，以及我们要造什么的构想。当下一步存在一些模糊性时，能够一起协作、互相抛想法非常有用。
+把工程师拉进流程的方式有很多，正式或非正式都行。我在随意的讨论中获得过成功，但当我要启动一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) AI 查询助手功能时，我是通过自己设计的一场 workshop 来做的。我们一起梳理了用户问题，然后我让工程师们自己提出一组目标、指标，以及我们要造什么的构想。当下一步存在一些模糊性时，能够一起协作、互相抛想法非常有用。
 
 当我需要快速推进时，我会与前端工程师做大量快速迭代和来回头脑风暴。这个流程在我处理一个很有挑战的交互重设计时非常有用，帮我们及时找到了方案。尽管我们不得不从最初的想法转向，UX 与工程仍然能就「问题是什么、如何修复」达成一致。
 
@@ -100,7 +100,7 @@ SME 可以是解决方案工程师、内部高级用户，或者以前在相关�
 
 > 💡 **译注**：文中 SMEs 是 subject matter experts 的缩写，指对某个领域有深入知识的人。在 Grafana 这类公司里，SME 往往不是管理层，而是每天与产品打交道的解决方案工程师或资深用户 —— 他们的价值在于能迅速判断「这个设计在真实场景里行不行」，成本远低于组织一次正式用户研究。文中提到的 `gut check` 也是同理，指凭经验做一次直觉校验。
 
-*想进一步了解* *[Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)* *和我们的* *[remote-first 文化](/categories/culture/?pg=blog&plcmt=body-txt)**，以及如何成为正式的 Grafanista，请访问我们的* *[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**。*
+*想进一步了解* *[Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)* *和我们的* *[remote-first 文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)**，以及如何成为正式的 Grafanista，请访问我们的* *[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

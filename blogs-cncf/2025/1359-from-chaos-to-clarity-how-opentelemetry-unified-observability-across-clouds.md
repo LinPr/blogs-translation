@@ -47,8 +47,7 @@
 
 下图是迁移前后的拓扑对比：
 
-{{< figure src="/images/posts/cncf/1359-from-chaos-to-clarity-how-opentelemetry-unified-observability-across-clouds/01-before-after.svg"
-    caption="迁移前每个云各自闭环、开发者要跨五个控制台；迁移后所有信号经过 OTLP 汇入 Collector，再由 Collector 分发到 Jaeger、Prometheus 与 Grafana。" >}}
+![迁移前每个云各自闭环、开发者要跨五个控制台；迁移后所有信号经过 OTLP 汇入 Collector，再由 Collector 分发到 Jaeger、Prometheus 与 Grafana。](/images/posts/cncf/1359-from-chaos-to-clarity-how-opentelemetry-unified-observability-across-clouds/01-before-after.svg)
 
 ### 转折点：为什么选 OpenTelemetry
 
@@ -117,8 +116,7 @@ service:
 
 Collector 在链路中承担的角色可以拆成三段流水线：
 
-{{< figure src="/images/posts/cncf/1359-from-chaos-to-clarity-how-opentelemetry-unified-observability-across-clouds/02-collector-pipeline.svg"
-    caption="Collector 的三段式结构：receiver 用 OTLP 接收，pipeline 按信号类型分别处理，exporter 再按后端能力分发——traces 走 Jaeger，metrics 走 Prometheus。" >}}
+![Collector 的三段式结构：receiver 用 OTLP 接收，pipeline 按信号类型分别处理，exporter 再按后端能力分发——traces 走 Jaeger，metrics 走 Prometheus。](/images/posts/cncf/1359-from-chaos-to-clarity-how-opentelemetry-unified-observability-across-clouds/02-collector-pipeline.svg)
 
 #### **3. 统一可观测性**
 

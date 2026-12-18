@@ -21,59 +21,59 @@
 
 ---
 
-[GrafanaCON 2023](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 转眼就到，最好的证据就是：议程已经上线了！
+[GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 转眼就到，最好的证据就是：议程已经上线了！
 
 今年的活动将迎来 Grafana 10 的发布——这是 Torkel Ödegaard 在 2013 年启动的那个开源项目的最新大版本。在我们准备同时庆祝 Grafana 10 与 Grafana 项目十周年之际，参加 Grafana Labs 年度社区大会的时机从未如此合适。我们也准备了一份配得上这份兴奋的议程，数十场分享由来自世界各地的 Grafanista 与社区成员主讲。
 
-[立即注册！](/about/events/grafanacon/2023/?pg=blog&plcmt=button)
+[立即注册！](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=button)
 
 ## 细看 GrafanaCON 2023 议程
 
 这场免费线上大会于 6 月 12 日以一天的技术工作坊开场，随后是两天完整的分享议程，由社区成员与 Grafana 专家主讲，其中包括从 Grafana 诞生地斯德哥尔摩直播的主题演讲。
 
-议程里既有对 Grafana 10 新特性的深度解析，也有好玩的 IoT 分享，还有关于各组织如何使用 Grafana 的技术场次，包括 NVIDIA、DHL Express、伯克利国家实验室的 Energy Sciences Network、NASA Ames 研究中心、Daimler Trucks 等。完整议程请看 [GrafanaCON 网站](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，或者继续往下读，看看今年 6 月你能参加的其中一些精彩场次。
+议程里既有对 Grafana 10 新特性的深度解析，也有好玩的 IoT 分享，还有关于各组织如何使用 Grafana 的技术场次，包括 NVIDIA、DHL Express、伯克利国家实验室的 Energy Sciences Network、NASA Ames 研究中心、Daimler Trucks 等。完整议程请看 [GrafanaCON 网站](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，或者继续往下读，看看今年 6 月你能参加的其中一些精彩场次。
 
 ## 来自 Grafana Labs 团队
 
-### [深入 Grafana 10](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)
+### [深入 Grafana 10](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)
 
 抢先一步深入了解 Grafana 10。团队成员将演示这个最新大版本里的全部新特性、新功能与易用性改进。
 
-### [Homelab 折腾：把 Grafana 跑在 LED 矩阵屏上](/about/events/grafanacon/2023/session/time-series-visualization-on-led-display/?pg=blog&plcmt=body-txt)
+### [Homelab 折腾：把 Grafana 跑在 LED 矩阵屏上](https://grafana.com/about/events/grafanacon/2023/session/time-series-visualization-on-led-display/?pg=blog&plcmt=body-txt)
 
 喜欢你的 Grafana 可视化？觉得它们显示在 LED 矩阵屏上会更好看？那你来对地方了。这场 demo 会演示如何构建一个自定义 Grafana panel，把时间序列数据显示在由 esp32 驱动的 LED 矩阵屏上！
 
-### [文档新动向：改进、如何贡献，以及更多](/about/events/grafanacon/2023/session/grafana-docs-whats-new/?pg=blog&plcmt=body-txt)
+### [文档新动向：改进、如何贡献，以及更多](https://grafana.com/about/events/grafanacon/2023/session/grafana-docs-whats-new/?pg=blog&plcmt=body-txt)
 
 听 Grafana Labs 技术写作团队聊文档的世界，内容包括 Writers' Toolkit 的贡献要点、文档站点的改进、过去一年的更新以及未来计划。
 
-### [用树莓派和 Grafana Cloud 入门家庭自动化](/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)
+### [用树莓派和 Grafana Cloud 入门家庭自动化](https://grafana.com/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)
 
 这场分享会带你迈出可视化与监控家里现有智能设备的第一小步。来看看用一台树莓派、Grafana Cloud、Ring 家庭安防系统、Ecobee 恒温器、两个智能插座（给电视供电）、家用路由器、HP 打印机、MacBook，甚至一台血糖仪，你能做出什么！
 
-### [用 Grafana 打造高性能数据文化](/about/events/grafanacon/2023/session/how-high-performance-grafana-data-saves-millions/?pg=blog&plcmt=body-txt)
+### [用 Grafana 打造高性能数据文化](https://grafana.com/about/events/grafanacon/2023/session/how-high-performance-grafana-data-saves-millions/?pg=blog&plcmt=body-txt)
 
 你正坐在 Grafana 前面，然后呢？Grafana 能做的远不止提供可执行的洞察；它还能围绕这些数据以及由此产生的洞察，塑造一种高绩效文化。这场分享探讨 Grafana 更软性的一面：人如何与数据互动、数据激发的好奇心，以及这如何为一种能省下数百万美元的高绩效文化奠定基础。
 
 ## 来自社区
 
-### [DHL Express 用 Grafana、k6 和 Prometheus 重塑 IT 与业务流程](/about/events/grafanacon/2023/session/grafana-k6-prometheus-at-dhl-express/?pg=blog&plcmt=body-txt)
+### [DHL Express 用 Grafana、k6 和 Prometheus 重塑 IT 与业务流程](https://grafana.com/about/events/grafanacon/2023/session/grafana-k6-prometheus-at-dhl-express/?pg=blog&plcmt=body-txt)
 
 在国际物流与运输公司 DHL Express 的瑞士分部，传统的 IT 与业务支持既笨重、割裂、被动，又昂贵。来听听他们如何通过选择开源 Grafana 可观测性栈、Prometheus 以及性能测试工具 Grafana k6，把支持问题转化为巨大的收益。
 
-### [NVIDIA 的威胁检测系统如何用 Grafana 和 Loki 做大规模日志分析](/about/events/grafanacon/2023/session/threat-detection-system-tds-with-loki-stack-at-nvidia/?pg=blog&plcmt=body-txt)
+### [NVIDIA 的威胁检测系统如何用 Grafana 和 Loki 做大规模日志分析](https://grafana.com/about/events/grafanacon/2023/session/threat-detection-system-tds-with-loki-stack-at-nvidia/?pg=blog&plcmt=body-txt)
 
 作为 GPU 与 AI 软硬件领域的领先厂商，NVIDIA 的安全团队开发了一套强大的系统，用于大规模分析安全日志以检测恶意活动。他们依赖 Grafana 和 Grafana Loki 提供一个健壮又高性价比的平台，用来分析不同类型的数据，快速识别并响应任何可疑活动。
 
-### [用 NASA Open MCT、Grafana Cloud 和 k6 做自动化性能建模](/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)
+### [用 NASA Open MCT、Grafana Cloud 和 k6 做自动化性能建模](https://grafana.com/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)
 
 看一场现场 demo：NASA 的 Space Mission Controls 如何使用 Grafana k6、k6-browser 和 NASA Open MCT，把前端与后端性能建模工具结合起来。了解他们依赖的前端性能建模策略——正是这些策略让功能开发团队与性能测试保持同步。
 
-### [用 Grafana 降低数据中心能耗：一个绿色 IT 的成功案例](/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)
+### [用 Grafana 降低数据中心能耗：一个绿色 IT 的成功案例](https://grafana.com/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)
 
 Sentry Software 的业务之一是帮企业做 IT 监控方案，同时自己也运营着一座数据中心。来听该公司 CEO 讲他们如何用 Grafana 和 OpenTelemetry 分析自身的能耗足迹，并帮助把数据中心用电量降低了 15%。
 
-### [ESnet 如何构建 Grafana 插件来可视化网络数据](/about/events/grafanacon/2023/session/visualize-telemetry-data-at-berkeley-national-lab-esnet/?pg=blog&plcmt=body-txt)
+### [ESnet 如何构建 Grafana 插件来可视化网络数据](https://grafana.com/about/events/grafanacon/2023/session/visualize-telemetry-data-at-berkeley-national-lab-esnet/?pg=blog&plcmt=body-txt)
 
 位于伯克利国家实验室的 ESnet（Energy Sciences Network）是一条高性能网络骨干，用来帮助科学家远程协作与开展研究。ESnet 开源了为自家网络分析量身定制的 Grafana 可视化，并用它预测容量需求。来了解你如何把它们用于自己的用途——网络场景或其他场景都行。
 
@@ -81,9 +81,9 @@ Sentry Software 的业务之一是帮企业做 IT 监控方案，同时自己也
 
 ## 今天就开始庆祝，并期待更多
 
-如果你实在等不到 6 月，今天就可以先参与庆祝：报名 [Golden Grot Awards](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。这个奖项通过表彰最优秀的作品，来凸显社区创造的那些精彩 Grafana dashboard。个人与专业两个类别各有一名大奖得主，还将获赠一趟斯德哥尔摩之行，与 Grafana 创作者一起参加特别活动，所以请在 4 月 21 日前提交作品！
+如果你实在等不到 6 月，今天就可以先参与庆祝：报名 [Golden Grot Awards](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。这个奖项通过表彰最优秀的作品，来凸显社区创造的那些精彩 Grafana dashboard。个人与专业两个类别各有一名大奖得主，还将获赠一趟斯德哥尔摩之行，与 Grafana 创作者一起参加特别活动，所以请在 4 月 21 日前提交作品！
 
-倒计时已经开始！查看[完整日程](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，如果你还没注册，[现在就免费注册](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)。
+倒计时已经开始！查看[完整日程](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，如果你还没注册，[现在就免费注册](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)。
 
 ---
 

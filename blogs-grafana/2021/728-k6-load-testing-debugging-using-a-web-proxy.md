@@ -23,7 +23,7 @@
 
 负载测试里比较有挑战性的部分，往往发生在很早的阶段：让脚本跑起来。运行脚本时，你可能会看到意外的错误状态码（通常是 4xx-5xx 区间）。另一些时候，脚本收到了预期的响应（一般是 HTTP 200），但脚本本该创建的「东西」在任何地方都找不到——数据库里没有，站点上也没有记录。你开始纳闷：这到底是怎么回事？
 
-HTTP 交互可以相当复杂，在处理网站 HTTP 流量（而不是 API）时尤其如此，特别是当存在一连串带动态标识符的请求时（换句话说，就是 [Correlation](/docs/k6/latest/examples/correlation-and-dynamic-data/?pg=blog&plcmt=body-txt)）。
+HTTP 交互可以相当复杂，在处理网站 HTTP 流量（而不是 API）时尤其如此，特别是当存在一连串带动态标识符的请求时（换句话说，就是 [Correlation](https://grafana.com/docs/k6/latest/examples/correlation-and-dynamic-data/?pg=blog&plcmt=body-txt)）。
 
 调试 HTTP 需要看很多地方才能判断哪里出了错。如果只靠 `console.log` 语句或 `--http-debug=full`，做这件事会很有挑战，所以本文介绍另一种展示 HTTP 流量的方式：使用 Web 调试代理。
 
@@ -50,7 +50,7 @@ HTTP 交互可以相当复杂，在处理网站 HTTP 流量（而不是 API）�
 
 作为一个长期的 Windows 用户（别惊讶！），我的最爱一直是 [Fiddler Classic](https://www.telerik.com/download/fiddler)，本文后面你会看到几张它的截图。代理的安装与配置超出本文范围，我们只关注代理跑起来之后，怎么配置 k6 让它的 HTTP/S 流量走代理。
 
-{{< figure src="/images/posts/grafana/728-k6-load-testing-debugging-using-a-web-proxy/01-mitm-path.svg" caption="WDP 的插位：k6 通过环境变量把请求发给本地代理，代理用自签 CA 解密 HTTPS 后转发给服务端，于是同一段对话在代理里可读。" >}}
+![WDP 的插位：k6 通过环境变量把请求发给本地代理，代理用自签 CA 解密 HTTPS 后转发给服务端，于是同一段对话在代理里可读。](/images/posts/grafana/728-k6-load-testing-debugging-using-a-web-proxy/01-mitm-path.svg)
 
 ## 让 k6 的流量走代理
 
@@ -105,7 +105,7 @@ k6 的默认输出会告诉你是否收到了 4xx-5xx 区间的 HTTP 响应，�
 
 当然，你看到的内容完全取决于被测应用。
 
-由于 Web 开发者完全控制返回给客户端的状态码，你可能会发现错误信息藏在一个看起来「OK」的响应里，也就是那些通常返回 `HTTP 200 OK` 的响应。一个经典例子是电商站点的「商品缺货」提示：这是一个合理场景，所以返回错误状态码未必合适。但如果你脚本找不到有库存的商品去结账，后面给空购物车结账时就会收到真实错误！在脚本里加 [checks](/docs/k6/latest/using-k6/checks/?pg=blog&plcmt=body-txt) 来验证你拿到的是预期的页面，通常靠检查响应体里的文字，是个好主意；不过在调试阶段，WDP 也能帮你抓到这些问题。
+由于 Web 开发者完全控制返回给客户端的状态码，你可能会发现错误信息藏在一个看起来「OK」的响应里，也就是那些通常返回 `HTTP 200 OK` 的响应。一个经典例子是电商站点的「商品缺货」提示：这是一个合理场景，所以返回错误状态码未必合适。但如果你脚本找不到有库存的商品去结账，后面给空购物车结账时就会收到真实错误！在脚本里加 [checks](https://grafana.com/docs/k6/latest/using-k6/checks/?pg=blog&plcmt=body-txt) 来验证你拿到的是预期的页面，通常靠检查响应体里的文字，是个好主意；不过在调试阶段，WDP 也能帮你抓到这些问题。
 
 > 💡 **译注**：`console.log` 与 WDP 的分工值得说清：前者看到的是**脚本认为自己收到的东西**，后者看到的是**线路上实际传输的字节**。当两者不一致，比如脚本里 `res.body` 解析失败但 WDP 里响应体明显是合法 JSON、或者脚本拿到的 token 与 WDP 里看到的上一个响应不同，问题通常出在重定向、gzip/编码、或者请求根本没走你以为的那条链路。所以先用 WDP 确认「线上真实发生了什么」，再回头改脚本，比在脚本里加十行日志更快。
 

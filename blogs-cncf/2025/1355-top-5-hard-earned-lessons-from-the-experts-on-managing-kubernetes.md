@@ -27,8 +27,7 @@ Kubernetes 改变了现代组织部署与运营可扩展基础设施的方式，
 
 下图是自动扩缩各环节的耦合关系，它是第 3 条经验的背景：
 
-{{< figure src="/images/posts/cncf/1355-top-5-hard-earned-lessons-from-the-experts-on-managing-kubernetes/01-autoscaling-loop.svg"
-    caption="HPA 与节点扩缩是一条链而不是两个独立旋钮：Pod 扩容产生 Pending，节点扩缩补上容量，容量再反过来决定 Pod 能否被调度。" >}}
+![HPA 与节点扩缩是一条链而不是两个独立旋钮：Pod 扩容产生 Pending，节点扩缩补上容量，容量再反过来决定 Pod 能否被调度。](/images/posts/cncf/1355-top-5-hard-earned-lessons-from-the-experts-on-managing-kubernetes/01-autoscaling-loop.svg)
 
 ## **1.** **运维开销常让人措手不及**
 

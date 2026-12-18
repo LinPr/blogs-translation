@@ -59,7 +59,7 @@ GrowthBook 被设计成架在你的数据仓库之上——没有黑盒，没有
 
 在下面这套配置里，ClickHouse 扮演的是「数据分析中心」。事件数据通过 Kafka、ClickPipes 这类管线流入 ClickHouse。然后 GrowthBook 直接连到 ClickHouse，对**原始数据**跑统计分析，不需要预聚合，也不需要中间的 ETL 作业。
 
-{{< figure src="/images/posts/clickhouse/blog-0523-how-growthbook-and-clickhouse-make-enterprise-grade-ab-testing-easy/01-flow.svg" caption="事件经 Kafka/ClickPipes 落到 ClickHouse，GrowthBook 跳过预聚合与中间 ETL，直接对原始事件跑统计检验。" >}}
+![事件经 Kafka/ClickPipes 落到 ClickHouse，GrowthBook 跳过预聚合与中间 ETL，直接对原始事件跑统计检验。](/images/posts/clickhouse/blog-0523-how-growthbook-and-clickhouse-make-enterprise-grade-ab-testing-easy/01-flow.svg)
 
 「一旦数据进了 ClickHouse，」Graham 解释，「你只要把 GrowthBook 插上去，我们就能替你把那些数据查出来。」
 

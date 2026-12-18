@@ -146,7 +146,7 @@ ORDER BY ts ASC
 
 其他可视化类型，例如饼图、数字和表格，使用略有不同的映射规则。关于查询结果在各可视化类型下如何被解释的完整说明，请参阅文档中的[查询结果如何被绘制](https://clickhouse.com/docs/use-cases/observability/clickstack/dashboards/sql-visualizations#how-results-are-plotted)一节。
 
-{{< figure src="/images/posts/clickhouse/blog-0409-clickstack-sql-charting-and-alerting/01-flow.svg" caption="SQL 告警的执行链路：查询参数与宏先被看板上下文填充，SQL 自行算完判定逻辑并返回 1/0，ClickStack 只负责按分组维度解读最后那个数值列并决定是否触发。" >}}
+![SQL 告警的执行链路：查询参数与宏先被看板上下文填充，SQL 自行算完判定逻辑并返回 1/0，ClickStack 只负责按分组维度解读最后那个数值列并决定是否触发。](/images/posts/clickhouse/blog-0409-clickstack-sql-charting-and-alerting/01-flow.svg)
 
 ## 第二步：SQL 驱动的告警
 

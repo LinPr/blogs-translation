@@ -98,8 +98,7 @@ Linkerd 这个产品与我们做工程的方式完全一致：投资于简单。
 
 对每个服务，我们都能看到流入和流出不同服务的流量，因此可以快速判断——比如——某个下游服务是不是响应慢或在报错。以前的看板也许能告诉我们「请求在失败」，但很难指出这些失败请求的来源或目的服务是哪个。
 
-{{< figure src="/images/posts/cncf/952-reducing-mttd-and-increasing-observability-with-linkerd-at-loveholidays/01-metrics-fanout.svg"
-    caption="一份指标，四个消费方：边车代理统一产出 Golden Signals，看板、金丝雀分析、SLO 规则和长期 APM 都从同一份数据取值，所以横向比较才成立。" >}}
+![一份指标，四个消费方：边车代理统一产出 Golden Signals，看板、金丝雀分析、SLO 规则和长期 APM 都从同一份数据取值，所以横向比较才成立。](/images/posts/cncf/952-reducing-mttd-and-increasing-observability-with-linkerd-at-loveholidays/01-metrics-fanout.svg)
 
 借助 Linkerd 的吞吐指标，再加上 Kube State Metrics 提供的 Pod 标签，我们做出了识别集群内跨 zone 流量的看板，并用它优化流量走向、在网络上省下了可观的费用。我们计划使用 Linkerd 的 [HAZL](https://docs.buoyant.io/buoyant-enterprise-linkerd/latest/tasks/enabling-hazl/) 进一步减少跨 zone 流量。
 
@@ -107,8 +106,7 @@ Linkerd 这个产品与我们做工程的方式完全一致：投资于简单。
 
 结合 Argo Rollouts 和 Kayenta，我们用 Linkerd 提供的指标执行金丝雀部署，并在失败时自动回滚。一次新部署会先用新镜像创建 10% 的 Pod，然后我们用从新旧 Pod 采集到的 Linkerd 指标做统计分析，在新版本晋级到 stable 之前就识别出问题。这意味着，如果某个应用的 P95 响应时间相比上一个 stable 版本上升了某个百分比，我们就可以判定这次部署失败并自动回滚。
 
-{{< figure src="/images/posts/cncf/952-reducing-mttd-and-increasing-observability-with-linkerd-at-loveholidays/02-canary-loop.svg"
-    caption="金丝雀闭环：新版本先承接 10% 流量，Kayenta 拿新旧两组的同口径指标做统计检验，显著回归就直接回滚，不进入人工判断环节。" >}}
+![金丝雀闭环：新版本先承接 10% 流量，Kayenta 拿新旧两组的同口径指标做统计检验，显著回归就直接回滚，不进入人工判断环节。](/images/posts/cncf/952-reducing-mttd-and-increasing-observability-with-linkerd-at-loveholidays/02-canary-loop.svg)
 
 用这套方法我们已经拦下了数百次失败部署，显著缩短了 MTTD 和事故响应时间。很多本来会演变成全面生产故障的问题，都在工程师察觉之前就被抓住并回滚了。这种基于指标的分析，只有在你以一致的方式采集应用数据时才可能实现。
 

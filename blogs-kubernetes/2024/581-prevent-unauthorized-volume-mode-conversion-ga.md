@@ -21,13 +21,13 @@
 
 ---
 
-随着 Kubernetes 1.30 的发布，「阻止修改集群中由现有 VolumeSnapshot 创建的 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/) 的卷模式」这一特性，已经正式可用（GA）！
+随着 Kubernetes 1.30 的发布，「阻止修改集群中由现有 VolumeSnapshot 创建的 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) 的卷模式」这一特性，已经正式可用（GA）！
 
 ## 问题所在
 
-PersistentVolumeClaim 的[卷模式（Volume Mode）](/docs/concepts/storage/persistent-volumes/#volume-mode)指的是：存储设备上的底层卷是被格式化成文件系统，还是作为裸块设备呈现给使用它的 Pod。
+PersistentVolumeClaim 的[卷模式（Volume Mode）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-mode)指的是：存储设备上的底层卷是被格式化成文件系统，还是作为裸块设备呈现给使用它的 Pod。
 
-用户可以借助自 Kubernetes v1.20 起已稳定的 VolumeSnapshot 特性，从集群中已有的 VolumeSnapshot 创建一个 PersistentVolumeClaim（简称 PVC）。PVC 的 spec 里有一个 dataSource 字段，可以指向一个已有的 VolumeSnapshot 实例。关于如何从集群中已有的 VolumeSnapshot 创建 PVC 的更多细节，请参阅[从卷快照创建 PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#create-persistent-volume-claim-from-volume-snapshot)。
+用户可以借助自 Kubernetes v1.20 起已稳定的 VolumeSnapshot 特性，从集群中已有的 VolumeSnapshot 创建一个 PersistentVolumeClaim（简称 PVC）。PVC 的 spec 里有一个 dataSource 字段，可以指向一个已有的 VolumeSnapshot 实例。关于如何从集群中已有的 VolumeSnapshot 创建 PVC 的更多细节，请参阅[从卷快照创建 PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#create-persistent-volume-claim-from-volume-snapshot)。
 
 在利用上述能力时，并**没有任何逻辑**去校验「被拍快照的那个原始卷的模式」是否与「新建出来的卷的模式」一致。
 
@@ -48,7 +48,7 @@ PersistentVolumeClaim 的[卷模式（Volume Mode）](/docs/concepts/storage/per
 kubectl describe volumesnapshot -n <namespace> <name>
 ```
 
-3. 给上述 VolumeSnapshotContent 添加注解 [`snapshot.storage.kubernetes.io/allow-volume-mode-change: "true"`](/docs/reference/labels-annotations-taints/#snapshot-storage-kubernetes-io-allowvolumemodechange)。VolumeSnapshotContent 的 annotations 中必须包含类似下面这样的片段：
+3. 给上述 VolumeSnapshotContent 添加注解 [`snapshot.storage.kubernetes.io/allow-volume-mode-change: "true"`](https://kubernetes.io/docs/reference/labels-annotations-taints/#snapshot-storage-kubernetes-io-allowvolumemodechange)。VolumeSnapshotContent 的 annotations 中必须包含类似下面这样的片段：
 
 ```
 kind: VolumeSnapshotContent
@@ -82,8 +82,7 @@ spec:
 
 这三步在对象关系上落到这样一条路径：
 
-{{< figure src="/images/posts/kubernetes/581-prevent-unauthorized-volume-mode-conversion-ga/01-verify-path.svg"
-    caption="从快照创建 PVC 时的卷模式校验：PVC 通过 dataSource 指向 VolumeSnapshot，再找到绑定的 VolumeSnapshotContent 检查注解；没有注解且模式不一致，请求即被拒绝。" >}}
+![从快照创建 PVC 时的卷模式校验：PVC 通过 dataSource 指向 VolumeSnapshot，再找到绑定的 VolumeSnapshotContent 检查注解；没有注解且模式不一致，请求即被拒绝。](/images/posts/kubernetes/581-prevent-unauthorized-volume-mode-conversion-ga/01-verify-path.svg)
 
 对每一个需要在备份或恢复操作期间转换卷模式的 VolumeSnapshotContent，重复步骤 1 到 3。这既可以由软件使用已授权用户的凭据来完成，也可以由已授权用户手动完成。
 

@@ -24,7 +24,7 @@
 
 Volume Populator 特性现在已经有两个版本的历史，并且进入 beta！`AnyVolumeDataSource` 特性门控在 Kubernetes v1.24 中默认开启，这意味着用户可以指定任意自定义资源作为 PVC 的数据源。
 
-[早前的一篇博客文章](/blog/2021/08/30/volume-populators-redesigned/)详细介绍了 Volume Populator 特性的工作原理。简单说：集群管理员可以在集群中安装一个 CRD 及配套的 populator 控制器，于是任何能创建该 CR 实例的用户，都可以借助 populator 创建预填充好的卷。
+[早前的一篇博客文章](https://kubernetes.io/blog/2021/08/30/volume-populators-redesigned/)详细介绍了 Volume Populator 特性的工作原理。简单说：集群管理员可以在集群中安装一个 CRD 及配套的 populator 控制器，于是任何能创建该 CR 实例的用户，都可以借助 populator 创建预填充好的卷。
 
 不同用途的多个 populator 可以并排安装。SIG Storage 社区已经在公开渠道看到一些实现，更多原型应该很快就会出现。
 
@@ -135,8 +135,7 @@ Hello, world!
 
 下图示意一条 PVC 如何借助 populator 变成已填充数据的卷：
 
-{{< figure src="/images/posts/kubernetes/434-volume-populators-beta/01-populator-flow.svg"
-    caption="Volume Populator 的预填充流程：PVC 的 dataSourceRef 指向自定义资源，populator 控制器监听并创建一个挂载目标卷的 Pod，把数据写进去后才放行绑定。" >}}
+![Volume Populator 的预填充流程：PVC 的 dataSourceRef 指向自定义资源，populator 控制器监听并创建一个挂载目标卷的 Pod，把数据写进去后才放行绑定。](/images/posts/kubernetes/434-volume-populators-beta/01-populator-flow.svg)
 
 ## 如何编写自己的 volume populator
 
@@ -144,8 +143,7 @@ Hello, world!
 
 单个 populator 可以做得非常通用，从而适用于每一种 PVC；也可以做一些厂商特定的事，快速把数据填满卷——比如当卷是由同一厂商的特定 CSI 驱动供给时，直接与该卷对应的存储通信。
 
-{{< figure src="/images/posts/kubernetes/434-volume-populators-beta/02-generic-vs-vendor.svg"
-    caption="两类 populator 的取舍：通用型只依赖「挂载后写入」这条最普适的路径，厂商特定型用直连存储换填充速度。" >}}
+![两类 populator 的取舍：通用型只依赖「挂载后写入」这条最普适的路径，厂商特定型用直连存储换填充速度。](/images/posts/kubernetes/434-volume-populators-beta/02-generic-vs-vendor.svg)
 
 > 💡 **译注**：populator 之所以要做成"控制器 + 临时 Pod"两段式，而不是让控制器自己写数据，是因为数据必须经过节点上的挂载点才能落进卷——控制器本身通常运行在控制面、没有该卷的挂载。于是 lib-volume-populator 负责把 PVC 绑到一个 helper Pod、等它就绪、再由 populator 提供的镜像往挂载目录写数据，最后清理 helper Pod 并标记完成。这也解释了为什么 populator 的速度取决于"挂载 + 写入"路径，而厂商特定实现可以通过绕过挂载、直连存储来加速。
 
@@ -153,7 +151,7 @@ Hello, world!
 
 增强提案 [Volume Populators](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/1495-volume-populators) 中包含关于该特性历史与技术实现的大量细节。
 
-持久卷文档主题下的 [Volume populators and data sources](/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources) 一节，解释了如何在你的集群中使用该特性。
+持久卷文档主题下的 [Volume populators and data sources](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources) 一节，解释了如何在你的集群中使用该特性。
 
 欢迎加入 Kubernetes storage SIG 一起改进这个特性。已经有很多好想法，我们非常期待更多人参与！
 

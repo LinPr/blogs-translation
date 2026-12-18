@@ -41,8 +41,7 @@
 
 我们中有些人上网深挖，最后发现 CKAD 大致是 CKA 的一个子集。有几位 Infranaut 决定先准备 CKAD 再准备 CKA，因为他们最终想获得 Kubernetes 周边尽可能完整的知识。结果证明这个决定是对的：CKAD 也帮他们提升了 Kubernetes 命令的速度和肌肉记忆，而这在两种考试里都很关键。这在 CKA 考试中帮了大忙——我们大多数人能在还剩 20–30 分钟时做完几乎所有题目，把时间留给那两三道被标记跳过、留到后面解决的复杂题。
 
-{{< figure src="/images/posts/cncf/134-how-to-prepare-for-ckad-and-cka-certification/01-ckad-vs-cka.svg"
-    caption="CKAD 与 CKA 的定位差异：前者考应用侧的构建与配置，后者考集群侧的建设与管理，范围上 CKAD 大致被 CKA 覆盖。" >}}
+![CKAD 与 CKA 的定位差异：前者考应用侧的构建与配置，后者考集群侧的建设与管理，范围上 CKAD 大致被 CKA 覆盖。](/images/posts/cncf/134-how-to-prepare-for-ckad-and-cka-certification/01-ckad-vs-cka.svg)
 
 ## 学习材料
 

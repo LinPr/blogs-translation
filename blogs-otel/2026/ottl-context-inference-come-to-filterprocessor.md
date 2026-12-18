@@ -14,7 +14,7 @@
 
 ## 导读
 
-去年，OpenTelemetry 项目为 [transform processor 引入了 OTTL 上下文推断](/blog/2025/ottl-contexts-just-got-easier/)。目标是让用户编写 OTTL 语句时无需关心内部遥测上下文。（全文分 4 个小节展开。）
+去年，OpenTelemetry 项目为 [transform processor 引入了 OTTL 上下文推断](https://opentelemetry.io/blog/2025/ottl-contexts-just-got-easier/)。目标是让用户编写 OTTL 语句时无需关心内部遥测上下文。（全文分 4 个小节展开。）
 
 ---
 

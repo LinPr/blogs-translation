@@ -110,8 +110,7 @@ sidecar 模型的威力意味着：Linkerd 这样的服务网格不仅能透明�
 
 > 💡 **译注**：为什么是加在 init 容器上而不是新增一种容器类型？因为 Pod 的字段组合已经很多，新增类型会牵动调度、探针、日志、`kubectl` 等一大片代码；而复用 init 容器只需要加一个字段，就同时拿到了「早于普通容器启动」这一既有语义，改造成本最小。真正的争议点在于「不阻塞后续 init 容器」这条，它悄悄改变了 init 容器「必须串行完成」的老约定。
 
-{{< figure src="/images/posts/cncf/501-kubernetes-1-28-revenge-of-the-sidecars/01-container-lifecycle.svg"
-    caption="Kubernetes 1.28 前后的容器生命周期对比：过去 sidecar 与业务容器同时启动、顺序无保证；1.28 中 sidecar 作为 init 容器先启动，且直到所有普通容器退出后才终止。" >}}
+![Kubernetes 1.28 前后的容器生命周期对比：过去 sidecar 与业务容器同时启动、顺序无保证；1.28 中 sidecar 作为 init 容器先启动，且直到所有普通容器退出后才终止。](/images/posts/cncf/501-kubernetes-1-28-revenge-of-the-sidecars/01-container-lifecycle.svg)
 
 本质上，这个 KEP 引入了一种几乎像「后台容器」的模式（或者古人所说的 [TSR](https://en.wikipedia.org/wiki/Terminate-and-stay-resident_program) 容器）。这些新的 sidecar 容器在普通容器之前启动、在它们之后终止。一步到位解决了我们 sidecar 烦恼清单上的第 2、3 条：我们现在可以在 Job 终止时自动终止，*并且*不再有与普通容器的启动竞态，还能把 postStart 钩子和默认容器那些蠢事全部撤掉。
 

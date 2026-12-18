@@ -27,9 +27,9 @@ Grafana 8.2 来了！
 
 Grafana 8.2 还带来了新的插件目录、以及在时间范围控件中配置财年与财季的能力。Grafana Enterprise 则包含改版后的 Stats and Licensing 页面、新的细粒度访问控制权限，以及让使用洞察与报表更容易获取的改进。
 
-[获取 8.2](/get/?utm_source=blog&utm_campaign=v82)
+[获取 8.2](https://grafana.com/get/?utm_source=blog&utm_campaign=v82)
 
-用 [Grafana Cloud](/products/cloud/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text) 几分钟就能开始使用 Grafana。我们提供免费与付费的 Grafana Cloud 方案，适配各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text) 几分钟就能开始使用 Grafana。我们提供免费与付费的 Grafana Cloud 方案，适配各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 下面我们细看 8.2 的主要新特性。
 
@@ -45,10 +45,9 @@ Grafana 8.2 对时间范围菜单做了一处重要改动：现在可以设置�
 
 ## image renderer 性能调优
 
-你可以用 Grafana 的 image renderer 生成面板与看板的图像。Grafana 会把这些图像用于告警通知、Grafana Enterprise 的 PDF 导出，以及 Grafana 发送的报表（企业版功能）。我们为 image renderer 增加了额外的指标，帮你诊断它的性能；并在文档中给出了配置指引，帮你找到性能与资源占用的最佳平衡。按照这份指引，我们成功把图像加载时间从 95 分位最高 20 秒降到**不到 5 秒**（并发渲染 10 张图像的情况下）。关于 image renderer 与性能调优的更多内容，见[文档](/docs/grafana/latest/administration/image_rendering/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
+你可以用 Grafana 的 image renderer 生成面板与看板的图像。Grafana 会把这些图像用于告警通知、Grafana Enterprise 的 PDF 导出，以及 Grafana 发送的报表（企业版功能）。我们为 image renderer 增加了额外的指标，帮你诊断它的性能；并在文档中给出了配置指引，帮你找到性能与资源占用的最佳平衡。按照这份指引，我们成功把图像加载时间从 95 分位最高 20 秒降到**不到 5 秒**（并发渲染 10 张图像的情况下）。关于 image renderer 与性能调优的更多内容，见[文档](https://grafana.com/docs/grafana/latest/administration/image_rendering/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
 
-{{< figure src="/images/posts/grafana/762-grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/01-renderer.svg"
-    caption="image renderer 的渲染链路：面板请求交给 headless 浏览器渲染成 PNG，同一批图像再分发给告警、PDF 导出与报表三类消费方——瓶颈在并发渲染，不在分发。" >}}
+![image renderer 的渲染链路：面板请求交给 headless 浏览器渲染成 PNG，同一批图像再分发给告警、PDF 导出与报表三类消费方——瓶颈在并发渲染，不在分发。](/images/posts/grafana/762-grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/01-renderer.svg)
 
 > 💡 **译注**：为什么 image renderer 这么容易成为瓶颈？因为每次渲染都要真的启一个 headless 浏览器去跑前端 JavaScript 画完整个看板，这是一次完整的页面加载，而不是服务端拼图。默认配置下渲染任务是串行的，10 张图就得排队十次；P95 变成 20 秒往往不是单张渲染慢，而是排队叠加的结果。文档里给的调优方向基本围绕两件事：提高并发渲染数（让多个浏览器实例并行干活），以及保证渲染进程有足够的内存与 CPU——因为无头浏览器对内存尤其敏感，内存不足时会触发 OOM 重启，表现就是「偶发超时」。所以「P95 降到 5 秒」这个数字要结合并发数一起看：单张变快是次要的，排队消失才是主因。
 
@@ -72,17 +71,17 @@ Server Admin 区域的 Users 页面也会显示每个用户的许可角色。你
 
 ### 直接从看板创建报表
 
-报表是把洞察送达人们邮箱的有力手段。现在你可以用 Share 按钮从任意看板直接创建报表。与细粒度访问控制结合时尤其有用——你可以授予 Editor 或 Viewer 在 Grafana 中创建报表的权限。更多内容见[关于报表的文档](/docs/grafana/latest/enterprise/reporting/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
+报表是把洞察送达人们邮箱的有力手段。现在你可以用 Share 按钮从任意看板直接创建报表。与细粒度访问控制结合时尤其有用——你可以授予 Editor 或 Viewer 在 Grafana 中创建报表的权限。更多内容见[关于报表的文档](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
 
 ## 获取更多信息
 
-想快速了解更多的特性，可以看我们的 [8.2 新特性](/docs/grafana/latest/whatsnew/whats-new-in-v8-2/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)页面。完整的新特性、变更与缺陷修复列表，请查阅[文档](/docs/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)与[发布说明](/docs/grafana/latest/release-notes/release-notes-8-2-0/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。也欢迎到我们的[社区论坛](https://community.grafana.com/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)讨论任何新特性、工作流，或如何把这些改动融入你的看板、查询与可视化。
+想快速了解更多的特性，可以看我们的 [8.2 新特性](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v8-2/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)页面。完整的新特性、变更与缺陷修复列表，请查阅[文档](https://grafana.com/docs/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)与[发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-2-0/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。也欢迎到我们的[社区论坛](https://community.grafana.com/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)讨论任何新特性、工作流，或如何把这些改动融入你的看板、查询与可视化。
 
 ## 升级 Grafana
 
-[现在下载或在云端试用 Grafana 8.2](/get/?utm_source=blog&utm_campaign=v82&pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
+[现在下载或在云端试用 Grafana 8.2](https://grafana.com/get/?utm_source=blog&utm_campaign=v82&pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
 
-关于升级 Grafana 安装的更多信息，请参阅[升级指南](/docs/grafana/latest/installation/upgrading/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
+关于升级 Grafana 安装的更多信息，请参阅[升级指南](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-8-2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more&plcmt=in-text)。
 
 ## 致谢
 

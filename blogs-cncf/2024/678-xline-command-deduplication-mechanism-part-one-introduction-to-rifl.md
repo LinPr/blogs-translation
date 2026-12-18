@@ -82,8 +82,7 @@ func (c *Client) unaryClientInterceptor(optFuncs ...retryOption) grpc.UnaryClien
 
 因此，在接收命令时就去重更高效——尽早拒绝重复的命令提交。
 
-{{< figure src="/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/01-dedup-timing.svg"
-    caption="两种去重时机：在 apply 阶段去重要依赖状态机后端、会被 log compaction 打穿；在 propose 阶段去重则用内存结构换取 O(1) 判断。" >}}
+![两种去重时机：在 apply 阶段去重要依赖状态机后端、会被 log compaction 打穿；在 propose 阶段去重则用内存结构换取 O(1) 判断。](/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/01-dedup-timing.svg)
 
 **当前命令去重设计中的缺陷**
 
@@ -173,8 +172,7 @@ pub(super) fn handle_propose(
 10. recordCompletion(clientId, sequenceNumber, completionRecord)：在返回客户端之前，把 RPC 标记为已执行并存储 completionRecord。
 11. processAck(clientId, firstIncomplete)：回收该客户端所有序列号小于 firstIncomplete 的 RPC 完成记录。
 
-{{< figure src="/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/03-rifl-components.svg"
-    caption="RIFL 的组件分工：client_id 由 Lease Manager 统一发放，服务端靠它判断客户端存活与否，再决定完成记录能回收多少。" >}}
+![RIFL 的组件分工：client_id 由 Lease Manager 统一发放，服务端靠它判断客户端存活与否，再决定完成记录能回收多少。](/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/03-rifl-components.svg)
 
 当服务端收到一个 RPC（`client_id`、`seq_num`、`first_incomplete`），它会用 checkDuplicate 判断该 RPC 的状态：
 
@@ -183,8 +181,7 @@ pub(super) fn handle_propose(
 3. IN_PROGRESS：正在执行中的 RPC，返回 IN_PROGRESS 错误。
 4. STALE：已被客户端确认并回收的 RPC，返回 STALE 错误。
 
-{{< figure src="/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/02-check-duplicate.svg"
-    caption="同一个入口的四种判定：只有 NEW 会真正进入执行路径，其余三种都靠完成记录直接短路。" >}}
+![同一个入口的四种判定：只有 NEW 会真正进入执行路径，其余三种都靠完成记录直接短路。](/images/posts/cncf/678-xline-command-deduplication-mechanism-part-one-introduction-to-rifl/02-check-duplicate.svg)
 
 此外，服务端会用收到的 RPC 中携带的 `first_incomplete` 字段调用 processAck，回收那些已被确认的 RPC 的完成记录。最后，当一个 RPC 执行完成、在返回客户端之前，会调用 recordCompletion 把完成记录持久化，并把该 RPC 标记为 COMPLETED。
 

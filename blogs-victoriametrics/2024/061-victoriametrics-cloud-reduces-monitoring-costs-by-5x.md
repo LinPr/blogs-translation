@@ -23,7 +23,7 @@
 
 # 开源为基、企业级功能加持：VictoriaMetrics Cloud 替你跑监控基础设施
 
-我们很高兴宣布 [VictoriaMetrics Cloud](/products/cloud/) 正式发布——这是一个托管式监控平台，也是面向 metrics 的托管服务，让组织无需自行运维底层基础设施，就能监控并存储海量 time series 数据。
+我们很高兴宣布 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 正式发布——这是一个托管式监控平台，也是面向 metrics 的托管服务，让组织无需自行运维底层基础设施，就能监控并存储海量 time series 数据。
 
 在几乎所有企业都依赖复杂数据运转的当下，VictoriaMetrics Cloud 把广受欢迎的开源 VictoriaMetrics（下载量已突破 7.5 亿次）的能力，与企业级功能一并交付。
 
@@ -31,7 +31,7 @@ VictoriaMetrics Cloud 完全基于云，并由 VictoriaMetrics 工程师 7×24 �
 
 ## 5 倍监控能力，而不会让预算爆表
 
-许多组织的数据集既庞大又复杂，IT 团队用传统监控方法很难存储、处理和分析这些数据。早期用户的反馈证明，与市面上其他领先方案相比，[VictoriaMetrics Cloud](/products/cloud/) 可将监控成本显著降低最多 5 倍，从而为其他项目腾出预算。
+许多组织的数据集既庞大又复杂，IT 团队用传统监控方法很难存储、处理和分析这些数据。早期用户的反馈证明，与市面上其他领先方案相比，[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 可将监控成本显著降低最多 5 倍，从而为其他项目腾出预算。
 
 此外，VictoriaMetrics 使用高度压缩的 time series 格式，相比其他 time-series 数据库能显著降低存储需求。这让客户能在同一套硬件上存下更多数据。VictoriaMetrics 还能以极低的 CPU 开销完成数据摄取与查询，使你能在核数更少的硬件上运行，从而进一步降低成本。
 
@@ -41,7 +41,7 @@ VictoriaMetrics Cloud 完全基于云，并由 VictoriaMetrics 工程师 7×24 �
 
 ## 适用于各种规模
 
-客户可以根据自身需求选择 [VictoriaMetrics Cloud](/products/cloud/) 的档位，从适合小型部署的入门套餐，到面向超大数据集的高配选项。对于已经深度使用 Grafana Cloud 这一流行托管监控平台的组织，VictoriaMetrics Cloud 也能无缝集成。
+客户可以根据自身需求选择 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 的档位，从适合小型部署的入门套餐，到面向超大数据集的高配选项。对于已经深度使用 Grafana Cloud 这一流行托管监控平台的组织，VictoriaMetrics Cloud 也能无缝集成。
 
 **Granulate 高级软件工程师 Timothy Sleptsov** 解释道：*「我们决定从 Grafana Cloud（Mimir）切换到 VictoriaMetrics Cloud，因为在我们活跃 time series 数量很大的情况下，用它存储 metrics 实在太贵了。VictoriaMetrics 兼容 Prometheus，所以我们不需要改动任何代码或查询。*
 *此外，VictoriaMetrics Cloud 的计费模式基于硬件，而不是基于活跃 time series 的数量。*
@@ -56,7 +56,7 @@ VictoriaMetrics Cloud 完全基于云，并由 VictoriaMetrics 工程师 7×24 �
 
 ## 面向可观测性
 
-为践行帮助企业把当前的应用监控扩展为更具战略意义的、覆盖全企业「所有系统状态」的可观测性这一承诺，VictoriaMetrics 迈出了重要一步：即将宣布 [VictoriaLogs](/products/victorialogs/) 正式可用（General Availability）。这一易用的开源日志管理方案专为高效的日志存储与分析而设计，结合了强大的查询语言，可在极低资源需求下轻松完成日志检索。
+为践行帮助企业把当前的应用监控扩展为更具战略意义的、覆盖全企业「所有系统状态」的可观测性这一承诺，VictoriaMetrics 迈出了重要一步：即将宣布 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 正式可用（General Availability）。这一易用的开源日志管理方案专为高效的日志存储与分析而设计，结合了强大的查询语言，可在极低资源需求下轻松完成日志检索。
 
 ```
         应用 / 基础设施
@@ -88,19 +88,19 @@ VictoriaMetrics Cloud 完全基于云，并由 VictoriaMetrics 工程师 7×24 �
 
 ## 快速开始
 
-开始使用 [VictoriaMetrics Cloud](/products/cloud/)
+开始使用 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)
 
 开始使用 [VictoriaMetrics](https://docs.victoriametrics.com/quick-start/?_gl=1*rrrckw*_ga*MTI4MTAxNDMxMC4xNzEwNzExNTM2*_ga_N9SVT8S3HK*MTcxNzAwMTk0OC43OC4xLjE3MTcwMDE5NTAuNTguMC4w)
 
 开始使用 [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/quickstart/?_gl=1*1oxff7v*_ga*MTI4MTAxNDMxMC4xNzEwNzExNTM2*_ga_N9SVT8S3HK*MTcxNzAwMTk0OC43OC4xLjE3MTcwMDIwMzMuNTYuMC4w)
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [time series](/blog/tags/time-series/)
-- [timeseries](/blog/tags/timeseries/)
-- [database](/blog/tags/database/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [database](https://victoriametrics.com/blog/tags/database/)
 
 ---
 

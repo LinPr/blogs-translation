@@ -25,7 +25,7 @@
 
 作为一家社区驱动的公司，一年多没有任何线下活动，对我们这些 Grafanista 来说挺难熬的。我去年在 COVID-19 疫情刚开始时加入 Grafana Labs，当时就已经有启动全球 meetup 项目的雄心勃勃的计划了。但疫情带来了大量不确定性，我们只能先把最初的发布搁置，同时想清楚活动方案的未来形态。
 
-在 2020 年 10 月办了 [Grafana ObservabilityCON](/about/events/observabilitycon/2020/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)、又在今年 6 月办了第二届纯线上的 [GrafanaCONline](/about/events/grafanacon/2021/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 之后，我们看明白了一件事：如果想在 2021 年于两场大会之外再组织任何社区 meetup，也只能在线上办。在出色的 Grafana Labs 同事和可爱的社区帮助下，这个月我们终于让 meetup 的齿轮转了起来，第一场面向美国东部和加拿大时区。这场办得很成功，后面还会有很多场。
+在 2020 年 10 月办了 [Grafana ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)、又在今年 6 月办了第二届纯线上的 [GrafanaCONline](https://grafana.com/about/events/grafanacon/2021/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 之后，我们看明白了一件事：如果想在 2021 年于两场大会之外再组织任何社区 meetup，也只能在线上办。在出色的 Grafana Labs 同事和可爱的社区帮助下，这个月我们终于让 meetup 的齿轮转了起来，第一场面向美国东部和加拿大时区。这场办得很成功，后面还会有很多场。
 
 每场 meetup 都包含来自用户社区和 Grafana Labs 成员的「一口大小」演讲，之后是参会者自选主题的分组讨论。毕竟 meetup 的重点就是 *meet*（见面）。我们希望创造机会（哪怕是线上的），让 Grafana 社区的成员彼此连接、分享自己在做什么、学到了什么。
 
@@ -41,17 +41,17 @@
 
 随后 Agrology 的 CTO Tyler Locke 深入讲了支撑整个平台的硬件传感器网络的开发过程。这套网络针对三个目标做了优化：价格可负担、能效、以及在各种环境条件下都能撑住。Tyler 讲解了平台的高层架构，以及传感器网络如何连接到软件应用面向客户的前端视图。在 Q&A 环节，Emma 和 Tyler 分享了团队在硬件侧克服的一些独特挑战：COVID 导致的芯片短缺，以及苏伊士运河堵塞造成的供应链中断。
 
-在浏览完软硬件组件之后，云咨询公司 Vigra 的创始人 James Ranson 深入展示了他为 Agrology 团队构建的 Grafana 仪表盘，用于监控客户现场 Agrology 传感器采集的数据。James 提到，由于 Agrology 拿到了美国国家科学基金会（NSF）的资助，这些 Grafana 仪表盘让他们能把传感器和训练数据的报告发回 NSF。这轮令人印象深刻的仪表盘浏览中，一个亮点是「Data Comparator」：并排两个 graph panel，配合 Grafana 模板[变量](/docs/grafana/latest/variables/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)生成下拉菜单，让 Agrology 团队可以跨同一站点的不同传感器、或不同站点的传感器，对比不同指标（比如气压、湿度）的数据。
+在浏览完软硬件组件之后，云咨询公司 Vigra 的创始人 James Ranson 深入展示了他为 Agrology 团队构建的 Grafana 仪表盘，用于监控客户现场 Agrology 传感器采集的数据。James 提到，由于 Agrology 拿到了美国国家科学基金会（NSF）的资助，这些 Grafana 仪表盘让他们能把传感器和训练数据的报告发回 NSF。这轮令人印象深刻的仪表盘浏览中，一个亮点是「Data Comparator」：并排两个 graph panel，配合 Grafana 模板[变量](https://grafana.com/docs/grafana/latest/variables/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)生成下拉菜单，让 Agrology 团队可以跨同一站点的不同传感器、或不同站点的传感器，对比不同指标（比如气压、湿度）的数据。
 
-除了通过传感器网络监控客户现场，Agrology 也用 Grafana 仪表盘盯自己的后端基础设施：他们的 AWS Lambda 是 100% serverless 架构，通过 [AWS CloudWatch 数据源](/docs/grafana/latest/datasources/cloudwatch/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)接入。James 最后分享了团队排期中的几个 Grafana 相关项目，比如把[机器学习](/go/grafanaconline/2021/machine-learning/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)输出自动灌进 Grafana，以及从自建 Grafana 迁到托管服务以降低运维负担。
+除了通过传感器网络监控客户现场，Agrology 也用 Grafana 仪表盘盯自己的后端基础设施：他们的 AWS Lambda 是 100% serverless 架构，通过 [AWS CloudWatch 数据源](https://grafana.com/docs/grafana/latest/datasources/cloudwatch/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)接入。James 最后分享了团队排期中的几个 Grafana 相关项目，比如把[机器学习](https://grafana.com/go/grafanaconline/2021/machine-learning/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)输出自动灌进 Grafana，以及从自建 Grafana 迁到托管服务以降低运维负担。
 
 ## SLO、SLI，以及去哪里找它们
 
-Agrology 的分享之后，Grafana Labs 高级云集成工程师 Jacob Plicque III 对 Service-Level Objective（SLO）和 Service-Level Indicator（SLI）做了一次很棒的入门讲解。他谈到在负责可靠性的各团队之间推行激励机制时需要考虑的文化因素，以及把这类工作的取舍与其他工程投入讲清楚有多重要。接着他深入讲了创建 [SLO 目标和 error budget](/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 的过程如何回答那个所有面向客户的服务等级协议（SLA）都依赖的难题：「多可靠才算够可靠？」随后 Jacob 演示了 [Grafana Cloud](/products/cloud/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 团队如何用 synthetic monitoring 为可用性指标引入一种「外部视角」。在 Q&A 环节，我们聊了规模扩张过程中出现的「成长烦恼」、它们对 SLI 和 SLO 的影响，以及在团队和公司成长时 SLO 应该在什么时候、以什么方式演进。
+Agrology 的分享之后，Grafana Labs 高级云集成工程师 Jacob Plicque III 对 Service-Level Objective（SLO）和 Service-Level Indicator（SLI）做了一次很棒的入门讲解。他谈到在负责可靠性的各团队之间推行激励机制时需要考虑的文化因素，以及把这类工作的取舍与其他工程投入讲清楚有多重要。接着他深入讲了创建 [SLO 目标和 error budget](https://grafana.com/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 的过程如何回答那个所有面向客户的服务等级协议（SLA）都依赖的难题：「多可靠才算够可靠？」随后 Jacob 演示了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 团队如何用 synthetic monitoring 为可用性指标引入一种「外部视角」。在 Q&A 环节，我们聊了规模扩张过程中出现的「成长烦恼」、它们对 SLI 和 SLO 的影响，以及在团队和公司成长时 SLO 应该在什么时候、以什么方式演进。
 
 ## WTF！迁移到 Grafana 的宽时间序列格式
 
-Grafana Labs 企业版团队的软件工程师 Stephanie Closson 用一场短演讲收尾，讲的是 Grafana [v7.5](/docs/grafana/latest/whatsnew/whats-new-in-v7-5/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 引入的 wide time series 格式。Grafana 支持多种数据源，每种都有自己的数据模型。自 v7.0 起，Grafana 会把各数据源的查询结果统一收敛到一种叫 [data frame](/docs/grafana/latest/developers/plugins/data-frames/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 的数据结构里，方便在 panel 中做可视化。
+Grafana Labs 企业版团队的软件工程师 Stephanie Closson 用一场短演讲收尾，讲的是 Grafana [v7.5](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v7-5/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 引入的 wide time series 格式。Grafana 支持多种数据源，每种都有自己的数据模型。自 v7.0 起，Grafana 会把各数据源的查询结果统一收敛到一种叫 [data frame](https://grafana.com/docs/grafana/latest/developers/plugins/data-frames/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text) 的数据结构里，方便在 panel 中做可视化。
 
 这场分享中，Stephanie 解释了 data frame 目前用到的两种格式：multi-frame time series 和 wide time series。multi-frame 格式按每条独立序列拆成单独的 data frame，而 wide time series 格式按公共时间戳对 data frame 分组。
 
@@ -59,7 +59,7 @@ Grafana Labs 企业版团队的软件工程师 Stephanie Closson 用一场短演
 
 如果你在升级 Grafana 到较新版本后，发现旧版 panel 可视化用 data transformation 出问题，可以看上面视频里 Stephanie 的演示，里面有排查技巧：什么时候该用 wide time series，什么时候该用 multi-frame。
 
-*我们目前正在筹备今年晚些时候的西海岸线上 meetup！想了解后续的 meetup、webinar 和 demo，请查看 Grafana Labs 的[活动日历](/about/events/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)。*
+*我们目前正在筹备今年晚些时候的西海岸线上 meetup！想了解后续的 meetup、webinar 和 demo，请查看 Grafana Labs 的[活动日历](https://grafana.com/about/events/?pg=grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format&plcmt=in-text)。*
 
 ---
 

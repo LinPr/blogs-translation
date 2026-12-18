@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实验模块、面向 Firefox 与 Chrome 的新浏览器录制器扩展，以及对 [Grafana k6 OSS](https://github.com/grafana/k6) 与 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 的大量改进。（全文分 6 个小节展开。）
+Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实验模块、面向 Firefox 与 Chrome 的新浏览器录制器扩展，以及对 [Grafana k6 OSS](https://github.com/grafana/k6) 与 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 的大量改进。（全文分 6 个小节展开。）
 
 ---
 
@@ -50,17 +50,17 @@ Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实�
 
 ## Grafana Cloud k6 新特性
 
-三月份，我们宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=grafana-k6-v0-45-0-release-grpc-streaming-support-cloud-script-updates-without-running-tests-and-more&plcmt=in-text) 正式可用（GA）——这是我们在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的托管性能测试方案。想试一试的话，Grafana Cloud 有永久免费方案，包含每月 500 虚拟用户小时等额度。（[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+三月份，我们宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=grafana-k6-v0-45-0-release-grpc-streaming-support-cloud-script-updates-without-running-tests-and-more&plcmt=in-text) 正式可用（GA）——这是我们在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的托管性能测试方案。想试一试的话，Grafana Cloud 有永久免费方案，包含每月 500 虚拟用户小时等额度。（[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 *注：既有的 k6 Cloud 客户不会受影响——他们将在稍后日期迁移到新体验。*
 
 我们持续为 Grafana Cloud k6 增加更多特性。近期新增的内容包括：
 
-- [浏览器录制器](/docs/grafana-cloud/k6/author-run/browser-recorder/?pg=blog&plcmt=body-txt)让你基于一次浏览器会话生成 k6 脚本。它以扩展形式提供，支持 [Chrome](https://chrome.google.com/webstore/detail/k6-browser-recorder/phjdhndljphphehjpgbmpocddnnmdbda?hl=en) 与 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/grafana-k6-browser-recorder/)。
-- [项目活动视图](/docs/grafana-cloud/k6/projects-and-users/projects/?pg=blog&plcmt=body-txt#project-activity)帮你快速概览项目中正在发生什么。
-- 你可以通过多种方式[发送通知](/docs/grafana-cloud/k6/author-run/send-notifications/?pg=blog&plcmt=body-txt)，包括发送到 Slack、Microsoft Teams 等第三方平台，以及通过自定义 webhook 与邮件。
-- [Audit Trail](/docs/grafana-cloud/k6/reference/audit-trails/?pg=blog&plcmt=body-txt) 让管理员用户监控安全事件。
-- 你现在可以[保存测试](/docs/grafana-cloud/k6/analyze-results/manage-test-results/?pg=blog&plcmt=body-txt)，以便在需要时持久化数据。
+- [浏览器录制器](https://grafana.com/docs/grafana-cloud/k6/author-run/browser-recorder/?pg=blog&plcmt=body-txt)让你基于一次浏览器会话生成 k6 脚本。它以扩展形式提供，支持 [Chrome](https://chrome.google.com/webstore/detail/k6-browser-recorder/phjdhndljphphehjpgbmpocddnnmdbda?hl=en) 与 [Firefox](https://addons.mozilla.org/en-US/firefox/addon/grafana-k6-browser-recorder/)。
+- [项目活动视图](https://grafana.com/docs/grafana-cloud/k6/projects-and-users/projects/?pg=blog&plcmt=body-txt#project-activity)帮你快速概览项目中正在发生什么。
+- 你可以通过多种方式[发送通知](https://grafana.com/docs/grafana-cloud/k6/author-run/send-notifications/?pg=blog&plcmt=body-txt)，包括发送到 Slack、Microsoft Teams 等第三方平台，以及通过自定义 webhook 与邮件。
+- [Audit Trail](https://grafana.com/docs/grafana-cloud/k6/reference/audit-trails/?pg=blog&plcmt=body-txt) 让管理员用户监控安全事件。
+- 你现在可以[保存测试](https://grafana.com/docs/grafana-cloud/k6/analyze-results/manage-test-results/?pg=blog&plcmt=body-txt)，以便在需要时持久化数据。
 
 ## k6 扩展的最新进展
 
@@ -83,7 +83,7 @@ Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实�
 
 ## 介绍更多 k6 Champions
 
-[k6 Champions 计划](/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=grafana-k6-v0-45-0-release-grpc-streaming-support-cloud-script-updates-without-running-tests-and-more&plcmt=in-text)旨在认可社区中的专家，放大他们的贡献，并与 k6 团队合作。
+[k6 Champions 计划](https://grafana.com/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=grafana-k6-v0-45-0-release-grpc-streaming-support-cloud-script-updates-without-running-tests-and-more&plcmt=in-text)旨在认可社区中的专家，放大他们的贡献，并与 k6 团队合作。
 
 先来个好消息！我们已在该计划中接纳四位新贡献者：
 
@@ -96,7 +96,7 @@ Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实�
 
 既有的 k6 champions 也一直忙于分享 k6 与负载测试：
 
-- [John Hill](https://www.linkedin.com/in/linkedjohnhill/) 与 [Jose Luis Latorre](https://www.linkedin.com/in/joslat/) 在 GrafanaCON 2023 上做了演讲。John 讲的是[用 NASA Open MCT、Grafana Cloud 与 k6 做自动化性能建模](/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)，Jose 演示了 [Grafana k6 如何帮你「弄坏」API 让它更强壮](/about/events/grafanacon/2023/session/performance-testing-with-grafana-k6-at-swisslife-ag/?pg=blog&plcmt=body-txt)。
+- [John Hill](https://www.linkedin.com/in/linkedjohnhill/) 与 [Jose Luis Latorre](https://www.linkedin.com/in/joslat/) 在 GrafanaCON 2023 上做了演讲。John 讲的是[用 NASA Open MCT、Grafana Cloud 与 k6 做自动化性能建模](https://grafana.com/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)，Jose 演示了 [Grafana k6 如何帮你「弄坏」API 让它更强壮](https://grafana.com/about/events/grafanacon/2023/session/performance-testing-with-grafana-k6-at-swisslife-ag/?pg=blog&plcmt=body-txt)。
 - [Enes Kühn](https://www.linkedin.com/in/eneskuhn/) 在 Tuzla 的一次本地 meetup 上讲了[负载测试策略](https://www.linkedin.com/posts/eneskuhn_techmeetup-activity-7061747043345571840-rjR3/?utm_source=share&utm_medium=member_desktop)。
 - [Yusuf Tayman](https://www.linkedin.com/in/yusuftayman/) 写了一篇关于[用 k6 做故障注入测试](https://yusuf-tayman.medium.com/chaos-as-an-art-fault-injection-in-grafana-k6-8f11a1908fe1)的优秀文章。
 
@@ -104,10 +104,10 @@ Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实�
 
 ## 负载测试必读与资源
 
-- [用 NASA Open MCT、Grafana Cloud 与 k6 做自动化性能建模](/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
-- [在 DHL Express 用 Grafana、k6 与 Prometheus 改造 IT 与业务流](/about/events/grafanacon/2023/session/grafana-k6-prometheus-at-dhl-express/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
-- [Grafana k6 如何帮你「弄坏」API 让它更强壮](/about/events/grafanacon/2023/session/performance-testing-with-grafana-k6-at-swisslife-ag/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
-- [Web 性能测试：Grafana k6 browser 与 Google Lighthouse 对比](/blog/2023/06/01/web-performance-testing-compare-grafana-k6-browser-vs.-google-lighthouse/?pg=blog&plcmt=body-txt)（Grafana 博客）
+- [用 NASA Open MCT、Grafana Cloud 与 k6 做自动化性能建模](https://grafana.com/about/events/grafanacon/2023/session/automated-performance-modeling-with-nasa-open-mct-grafana-cloud-k6/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
+- [在 DHL Express 用 Grafana、k6 与 Prometheus 改造 IT 与业务流](https://grafana.com/about/events/grafanacon/2023/session/grafana-k6-prometheus-at-dhl-express/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
+- [Grafana k6 如何帮你「弄坏」API 让它更强壮](https://grafana.com/about/events/grafanacon/2023/session/performance-testing-with-grafana-k6-at-swisslife-ag/?pg=blog&plcmt=body-txt)（GrafanaCON 2023）
+- [Web 性能测试：Grafana k6 browser 与 Google Lighthouse 对比](https://grafana.com/blog/2023/06/01/web-performance-testing-compare-grafana-k6-browser-vs.-google-lighthouse/?pg=blog&plcmt=body-txt)（Grafana 博客）
 - [AI 驱动的 K6 测试：无代码、无烦扰，只需 ChatGPT！](https://www.youtube.com/watch?v=RYyPduBqGM4)（YouTube）
 - [我的 SLO 是什么，我该怎么测试它？](https://medium.com/@sazipkin/what-is-my-slo-and-how-do-i-test-it-bd3d1ac38d88)（Sarah Zipkin 的 Medium 文章）
 - [SLO 数学揭秘：如何为小白设置 SLO 以及针对这些 SLO 的告警](https://medium.com/@sazipkin/slo-math-demystified-a1f5360f4d77)（Sarah Zipkin 的 Medium 文章）
@@ -120,7 +120,7 @@ Grafana k6 v0.45.0 已发布，带来了用于支持 gRPC 流式传输的新实�
 
 如果你对即将到来的 k6 消息感兴趣，或想与 k6 社区交流，请在 [Slack](https://k6.io/slack)、[Twitter](https://twitter.com/k6_io)、[LinkedIn](https://www.linkedin.com/company/k6io) 或 [YouTube](https://www.youtube.com/@k6io) 上加入我们。测试愉快！
 
-*今天就去下载最新版 [k6 OSS](https://k6.io/docs/)，或者在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 上开始性能测试——它有慷慨的永久免费额度，包含 500 k6 虚拟用户小时（VUh），以及适合各种使用场景的方案。[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*今天就去下载最新版 [k6 OSS](https://k6.io/docs/)，或者在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 上开始性能测试——它有慷慨的永久免费额度，包含 500 k6 虚拟用户小时（VUh），以及适合各种使用场景的方案。[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

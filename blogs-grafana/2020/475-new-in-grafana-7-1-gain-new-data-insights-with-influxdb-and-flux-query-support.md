@@ -53,7 +53,7 @@ Flux 的功能远超本文覆盖的范围。另外几个常见特性包括：按
 
 下图示意 Flux 把「多个 measurement + 外部元数据」在查询内合成一张表的过程：
 
-{{< figure src="/images/posts/grafana/475-new-in-grafana-7-1-gain-new-data-insights-with-influxdb-and-flux-query-support/01-flux-query.svg" caption="Flux 查询在 InfluxDB 侧完成 join、跨 measurement 运算与外部元数据合并，只把结果表返回给 Grafana 面板；这正是它相对 InfluxQL 多出来的能力边界。" >}}
+![Flux 查询在 InfluxDB 侧完成 join、跨 measurement 运算与外部元数据合并，只把结果表返回给 Grafana 面板；这正是它相对 InfluxQL 多出来的能力边界。](/images/posts/grafana/475-new-in-grafana-7-1-gain-new-data-insights-with-influxdb-and-flux-query-support/01-flux-query.svg)
 
 ## 改善生产工作负载
 

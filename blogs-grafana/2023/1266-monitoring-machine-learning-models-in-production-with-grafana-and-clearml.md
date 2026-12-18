@@ -25,7 +25,7 @@
 
 ClearML 本质上是一套模块化工具箱，帮助数据科学家更快地把机器学习模型推上生产。其中一件工具叫做 [ClearML Serving](https://github.com/allegroai/clearml-serving)。它同样是开源的，是构建在流行的 [NVIDIA Triton Inference Server](https://developer.nvidia.com/nvidia-triton-inference-server) 之上的 ClearML 模块，而且关键在于，它增加了若干特性，使其成为 MLOps 技术栈中更整合的一部分。
 
-Grafana 与其最好的伙伴 Prometheus 一起，被用于 ClearML Serving 中，提供模型服务里至关重要的监控组件。ClearML 同时支持 [Grafana OSS](/oss/grafana/?pg=blog&plcmt=body-txt) 与 [Grafana Enterprise](/docs/grafana/latest/introduction/grafana-enterprise/?pg=blog&plcmt=body-txt)。
+Grafana 与其最好的伙伴 Prometheus 一起，被用于 ClearML Serving 中，提供模型服务里至关重要的监控组件。ClearML 同时支持 [Grafana OSS](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 与 [Grafana Enterprise](https://grafana.com/docs/grafana/latest/introduction/grafana-enterprise/?pg=blog&plcmt=body-txt)。
 
 本文中，你将了解 Grafana 如何在 ClearML Serving 内部被使用，为用户提供正在运行的模型的相关洞察、在模型行为异常时告警，并让他们能分析异常的模型输出（也称为**模型漂移**）。
 
@@ -101,7 +101,7 @@ Grafana 与其最好的伙伴 Prometheus 一起，被用于 ClearML Serving 中�
 
 ### 用 Grafana 做生产告警
 
-创建自定义仪表盘只是故事的一部分。用 Grafana，你还可以[配置自定义告警](/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt)。
+创建自定义仪表盘只是故事的一部分。用 Grafana，你还可以[配置自定义告警](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt)。
 
 延迟、数据分布与漂移检测相关的告警，全都可以在 Grafana 界面里设置。当你的生产模型开始漂移、或产出结果精度下降时，你会收到告警——例如一条 Slack 消息或一个电话通知——这样你就能立刻介入并解决问题。
 

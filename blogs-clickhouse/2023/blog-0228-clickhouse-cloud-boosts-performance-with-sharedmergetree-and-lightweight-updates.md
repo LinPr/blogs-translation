@@ -122,7 +122,7 @@ zero-copy replication 并未充分解决 `ReplicatedMergeTree` 在共享对象�
 
 我们决定（并且从一开始就[计划](https://github.com/ClickHouse/ClickHouse/issues/44767)）为 ClickHouse Cloud 从零实现一个名为 SharedMergeTree 的新表引擎——后缀里的 **Shared** 指的正是「共享存储」。SharedMergeTree 是我们实现以下目标的云原生方式：(1) 让 MergeTree 相关代码更直接、更易维护；(2) [支持](changes)服务器的垂直与水平自动扩缩容；(3) 为 Cloud 用户启用未来的能力与改进，例如更高的一致性保证、更好的持久性、时间点恢复、数据时间旅行等等。
 
-这里我们简要说明 [SharedMergeTree](https://clickhouse.com/docs/en/guides/developer/shared-merge-tree) 如何原生支持 ClickHouse Cloud 的自动集群扩缩容[模型](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#automatic-cluster-scaling)。回顾一下：ClickHouse Cloud 的服务器是可以访问同一份共享数据、大小与数量可自动改变的计算单元。为此，SharedMergeTree 把数据与元数据的存储完全从服务器上分离出去，并使用与 Keeper 的接口从所有服务器读写、修改共享元数据。每台服务器有一个持有元数据子集的本地缓存，并通过订阅机制自动获知数据变更。
+这里我们简要说明 [SharedMergeTree](https://clickhouse.com/docs/en/guides/developer/shared-merge-tree) 如何原生支持 ClickHouse Cloud 的自动集群扩缩容[模型](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#automatic-cluster-scaling)。回顾一下：ClickHouse Cloud 的服务器是可以访问同一份共享数据、大小与数量可自动改变的计算单元。为此，SharedMergeTree 把数据与元数据的存储完全从服务器上分离出去，并使用与 Keeper 的接口从所有服务器读写、修改共享元数据。每台服务器有一个持有元数据子集的本地缓存，并通过订阅机制自动获知数据变更。
 
 下图勾画了在 SharedMergeTree 下新增一台服务器进集群的过程：
 
@@ -136,7 +136,7 @@ zero-copy replication 并未充分解决 `ReplicatedMergeTree` 在共享对象�
 
 当 ① server-1 收到一个 insert 查询，② 服务器把该查询的数据以 part 形式写入对象存储。③ Server-1 也会把关于这个 part 的信息存到自己的本地缓存和 Keeper 中（例如这个 part 包含哪些文件、这些文件对应的 blob 在对象存储中的位置）。之后 ④ ClickHouse 向查询的发送方确认这次插入。其他服务器（server-2、server-3）通过 ⑤ Keeper 的订阅机制自动获知对象存储中出现了新数据，并把元数据更新拉取到本地缓存。
 
-{{< figure src="/images/posts/clickhouse/blog-0228-clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates/01-flow.svg" caption="SharedMergeTree 的一次写入：数据块直接落对象存储，元数据登记到 Keeper，其他节点靠订阅拿到变更，节点本身不持有任何持久状态。" >}}
+![SharedMergeTree 的一次写入：数据块直接落对象存储，元数据登记到 Keeper，其他节点靠订阅拿到变更，节点本身不持有任何持久状态。](/images/posts/clickhouse/blog-0228-clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates/01-flow.svg)
 
 注意 insert 查询的数据在步骤 ④ 之后即已持久化。即使 Server-1 崩溃，或者其他任何一台乃至所有服务器都崩溃，part 依然存在高可用的对象存储里，元数据也存在 Keeper 里（Keeper 自身至少有 3 台服务器的高可用部署）。
 
@@ -160,7 +160,7 @@ ClickHouse Cloud 把所有数据存在近乎无限、持久、高可用的共享
 
 ![smt_08.png](https://clickhouse.com/uploads/smt_08_a32f622149.png)
 
-这会[翻倍](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#sharedmergetree-in-action)摄取吞吐。对 SELECT 查询而言，增加节点数会同时提升并发查询执行与[单条查询并发执行](https://clickhouse.com/blog/clickhouse-release-23-03#parallel-replicas-for-utilizing-the-full-power-of-your-replicas-nikita-mikhailov)的并行数据处理水平。注意在 ClickHouse Cloud 中增减节点数不需要对实际数据做任何物理重分片或重平衡。我们可以自由增删节点，效果等同于 shared-nothing 集群里的手动分片。
+这会[翻倍](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#sharedmergetree-in-action)摄取吞吐。对 SELECT 查询而言，增加节点数会同时提升并发查询执行与[单条查询并发执行](https://clickhouse.com/blog/clickhouse-release-23-03#parallel-replicas-for-utilizing-the-full-power-of-your-replicas-nikita-mikhailov)的并行数据处理水平。注意在 ClickHouse Cloud 中增减节点数不需要对实际数据做任何物理重分片或重平衡。我们可以自由增删节点，效果等同于 shared-nothing 集群里的手动分片。
 
 而在 shared-nothing 集群中改变服务器数量需要更多工作与时间。如果一个集群目前由三个分片、每分片两个副本组成：
 
@@ -182,7 +182,7 @@ ClickHouse Cloud 把所有数据存在近乎无限、持久、高可用的共享
 
 使用 SharedMergeTree 时，服务器数量增加不会带来性能退化。只要 Keeper 有足够资源，后台 merge 的吞吐就会随服务器数量一起扩展。[mutation](https://clickhouse.com/docs/en/sql-reference/statements/alter#mutations) 也是如此——它们是通过显式触发、并且（[默认](https://clickhouse.com/docs/en/operations/settings/settings#mutations_sync)）异步执行的 merge 来实现的。
 
-这对 ClickHouse 里其他新特性有正面影响，比如 [Lightweight Updates](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#introducing-lightweight-updates-powered-by-sharedmergetree)，它从 SharedMergeTree 获得性能提升。同样，引擎特有的[数据变换](https://clickhouse.com/docs/en/guides/developer/cascading-materialized-views)（[AggregatingMergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/aggregatingmergetree) 的聚合、[ReplacingMergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree) 的去重等）也受益于 SharedMergeTree 更好的 merge 吞吐。这些变换是在后台 part 合并过程中增量应用的。为了在存在未合并 part 时仍能保证正确的查询结果，用户需要在查询时利用 [FINAL](https://clickhouse.com/docs/en/sql-reference/statements/select/from#final-modifier) 修饰符，或者使用带聚合的显式 GROUP BY 子句，把未合并的数据合并起来。在这两种情况下，这些查询的执行速度都会受益于更好的 merge 吞吐——因为那时查询时需要做的数据合并工作更少。
+这对 ClickHouse 里其他新特性有正面影响，比如 [Lightweight Updates](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#introducing-lightweight-updates-powered-by-sharedmergetree)，它从 SharedMergeTree 获得性能提升。同样，引擎特有的[数据变换](https://clickhouse.com/docs/en/guides/developer/cascading-materialized-views)（[AggregatingMergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/aggregatingmergetree) 的聚合、[ReplacingMergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replacingmergetree) 的去重等）也受益于 SharedMergeTree 更好的 merge 吞吐。这些变换是在后台 part 合并过程中增量应用的。为了在存在未合并 part 时仍能保证正确的查询结果，用户需要在查询时利用 [FINAL](https://clickhouse.com/docs/en/sql-reference/statements/select/from#final-modifier) 修饰符，或者使用带聚合的显式 GROUP BY 子句，把未合并的数据合并起来。在这两种情况下，这些查询的执行速度都会受益于更好的 merge 吞吐——因为那时查询时需要做的数据合并工作更少。
 
 ## 新的 ClickHouse Cloud 默认表引擎 {#the-new-clickhouse-cloud-default-table-engine}
 
@@ -395,7 +395,7 @@ ClickHouse 中的 [ALTER TABLE … UPDATE](https://clickhouse.com/docs/en/sql-re
 
 #### 与 SharedMergeTree 的协同
 
-从用户视角看，轻量更新带来的修改会立即生效；但在更新物化之前，SELECT 查询性能会略有下降，因为这些更新是在查询时于内存中对流出的行执行的。随着更新在后台作为 merge 操作的一部分被物化，对查询延迟的影响会消失。SharedMergeTree 表引擎带来了[更好的后台 merge 与 mutation 吞吐和可扩展性](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#improved-throughput-and-scalability-of-background-merges-and-mutations)，因此 mutation 完成得更快，轻量更新之后的 SELECT 查询也能更快回到全速。
+从用户视角看，轻量更新带来的修改会立即生效；但在更新物化之前，SELECT 查询性能会略有下降，因为这些更新是在查询时于内存中对流出的行执行的。随着更新在后台作为 merge 操作的一部分被物化，对查询延迟的影响会消失。SharedMergeTree 表引擎带来了[更好的后台 merge 与 mutation 吞吐和可扩展性](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#improved-throughput-and-scalability-of-background-merges-and-mutations)，因此 mutation 完成得更快，轻量更新之后的 SELECT 查询也能更快回到全速。
 
 > 💡 **译注**：为什么 SharedMergeTree 的收益不止「快一点」？关键在于它把元数据也搬出了计算节点。`ReplicatedMergeTree` 时代，每台服务器都要在本地盘上维护一份 part 清单，并靠复制日志和其他节点对齐——这条路径上的每一次写入、每一次 merge 都要经过 Keeper 的共识和锁，节点越多争用越重。SharedMergeTree 改成「写数据到对象存储 + 在 Keeper 登记元数据 + 其他节点订阅」之后，节点之间不再有服务器的间复制流量，也不再需要为一致性加锁。这解释了基准测试里那个反直觉的现象：`ReplicatedMergeTree` 在 20 节点时插入反而「更早完成」，但复制队列要花 45 分钟才消化完，活跃 part 涨到 1 万——插入被确认了，数据却还没真正可用。也解释了轻量更新为什么依赖它：即时更新表达式要分发到所有节点、并靠后台 merge 物化，这条链路只有在前者扩展性不成问题时才成立。
 

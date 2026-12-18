@@ -66,8 +66,8 @@ Mesosphere 是 Kubernetes 项目最早的拥护者之一，一直在与 Kubernet
 
 关键是底层 Mesos agent 上可以同时跑 Kubernetes 的 Pod 和 Hadoop/Spark/Kafka 这类传统负载，这正是文章说的"两个世界共用同一批物理资源"。
 
-- [←上一篇](/blog/2015/04/weekly-kubernetes-community-hangout_17/)
-- [下一篇→](/blog/2015/04/borg-predecessor-to-kubernetes/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/weekly-kubernetes-community-hangout_17/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/borg-predecessor-to-kubernetes/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

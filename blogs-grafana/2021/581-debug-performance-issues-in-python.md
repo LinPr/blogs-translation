@@ -96,8 +96,7 @@ def bar():
     work(25000)
 ```
 
-{{< figure src="/images/posts/grafana/581-debug-performance-issues-in-python/01-before-after.svg"
-    caption="优化前后对照：`bar()` 一行未改，只是 `foo()` 的循环从 75000 降到 8000，总 CPU 时间就从约 10 秒掉到约 3.3 秒。" >}}
+![优化前后对照：`bar()` 一行未改，只是 `foo()` 的循环从 75000 降到 8000，总 CPU 时间就从约 10 秒掉到约 3.3 秒。](/images/posts/grafana/581-debug-performance-issues-in-python/01-before-after.svg)
 
 > 💡 **译注**：火焰图之所以能把「CPU 打满」变成可归因的结论，是因为它采样的不是日志而是调用栈：剖析器每隔一段时间中断一次进程、记录当前栈，样本数按栈帧累加。于是某个函数在图上有多宽，就等于它出现在多少次采样里，也就近似等于它消耗了多少 CPU 时间。这也解释了为什么火焰图上不会出现「耗时」这种字面数字——宽度本身就是时间占比，而它的层级结构直接来自调用关系，父节点在下、子节点在上。
 

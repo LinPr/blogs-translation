@@ -123,8 +123,7 @@ DevOps 的落地带来了认知过载：云原生技术复杂、角色边界模�
 3. 通常，许多端到端 CI/CD 平台会把安全紧密嵌入 DevOps 的每个阶段。它们提供原生能力，例如用于动态注入密钥的内置密钥存储、用于私有集群管理的私有隧道、细粒度 RBAC 等。
 4. 由于所有工具都集成在一个平台上，跨工具栈设计和维护自动化会更容易。
 
-{{< figure src="/images/posts/cncf/657-empowering-platform-engineers-a-comprehensive-guide-to-advanced-devops-practices/01-legacy-vs-tekton.svg"
-    caption="两种自动化底座的差异：传统工具依赖常驻 runner、逐个接入；可复用 Tekton 流水线是 Kubernetes 原生对象，按需创建销毁，因此没有 runner 这一层资源常驻成本。" >}}
+![两种自动化底座的差异：传统工具依赖常驻 runner、逐个接入；可复用 Tekton 流水线是 Kubernetes 原生对象，按需创建销毁，因此没有 runner 这一层资源常驻成本。](/images/posts/cncf/657-empowering-platform-engineers-a-comprehensive-guide-to-advanced-devops-practices/01-legacy-vs-tekton.svg)
 
 现在我们已经看清了平台工程师是什么、承担哪些职责、面临哪些挑战，以及可复用的 Tekton 流水线如何解决这些问题并帮助他们提效。接下来看看阻碍新技术采用的主要障碍——迁移既有资源。
 

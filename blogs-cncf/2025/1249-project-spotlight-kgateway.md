@@ -90,7 +90,7 @@ kgateway 的 AI gateway 特性包括：
 
 下图对比了传统负载均衡与推理感知路由的决策依据：
 
-{{< figure src="/images/posts/cncf/1249-project-spotlight-kgateway/01-inference-routing.svg" caption="传统 Envoy 负载均衡按连接数或轮询把请求分给任一后端；推理感知路由先读取各模型服务实例的 Prometheus 指标（队列深度、GPU 显存），挑出最优 Pod 再转发，响应流式回传。" >}}
+![传统 Envoy 负载均衡按连接数或轮询把请求分给任一后端；推理感知路由先读取各模型服务实例的 Prometheus 指标（队列深度、GPU 显存），挑出最优 Pod 再转发，响应流式回传。](/images/posts/cncf/1249-project-spotlight-kgateway/01-inference-routing.svg)
 
 这种方式确保对 AI/LLM 模型的请求在可用 GPU 之间高效分布，避免特定实例过载，同时最大化整体系统性能。通过把推理感知逻辑引入路由层，Kubernetes 对延迟和 GPU 利用率的优化程度远超传统负载均衡或调度技术所能达到的水平。
 

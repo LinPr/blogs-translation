@@ -136,7 +136,7 @@ _[Observability Day][] 促进云原生可观测性项目的协作、讨论和知
 [#otel-user-research][] 频道，了解结果和行动项更新。
 
 应大众要求回归！我们将在 OTel Observatory 录制
-[Humans of OTel 采访](/blog/2023/humans-of-otel/)。如果你想作为 OpenTelemetry 实践者或维护者分享你的经验，
+[Humans of OTel 采访](https://opentelemetry.io/blog/2023/humans-of-otel/)。如果你想作为 OpenTelemetry 实践者或维护者分享你的经验，
 [请报名参加采访时段](https://calendly.com/otel-euwg/humans-of-otel)。
 
 来加入我们，聆听、学习并参与 OpenTelemetry 吧。

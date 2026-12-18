@@ -29,8 +29,7 @@
 
 下图是三家的去向：
 
-{{< figure src="/images/posts/cncf/1460-ingress-nginx-retirement-experience-from-end-users/01-migration-paths.svg"
-    caption="同一次 ingress-nginx 退役，三家组织因既有技术栈不同而给出三种答案：CERN 主推 Gateway API、过渡用 Traefik，Boeing 收敛到 Istio，一家大型科技公司选 Envoy Gateway。" >}}
+![同一次 ingress-nginx 退役，三家组织因既有技术栈不同而给出三种答案：CERN 主推 Gateway API、过渡用 Traefik，Boeing 收敛到 Istio，一家大型科技公司选 Envoy Gateway。](/images/posts/cncf/1460-ingress-nginx-retirement-experience-from-end-users/01-migration-paths.svg)
 
 ### CERN
 

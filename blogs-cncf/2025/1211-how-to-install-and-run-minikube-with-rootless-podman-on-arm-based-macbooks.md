@@ -180,8 +180,7 @@ gvenzl@gvenzl-mac ~ %
 
 下图示意这四层叠加关系：Homebrew 装在 macOS 上，Podman machine 是中间那台 Linux VM，minikube 的 kicbase 容器再跑在它内部的 rootless Podman 上：
 
-{{< figure src="/images/posts/cncf/1211-how-to-install-and-run-minikube-with-rootless-podman-on-arm-based-macbooks/01-four-layers.svg"
-    caption="四层嵌套：macOS 上只有客户端二进制，内核与容器运行时全在 Podman machine VM 内，minikube 再以 rootless 容器形式承载控制平面。" >}}
+![四层嵌套：macOS 上只有客户端二进制，内核与容器运行时全在 Podman machine VM 内，minikube 再以 rootless 容器形式承载控制平面。](/images/posts/cncf/1211-how-to-install-and-run-minikube-with-rootless-podman-on-arm-based-macbooks/01-four-layers.svg)
 
 > 💡 **译注**：注意输出里那行 `E0305 ... Error downloading kic artifacts: not yet implemented`——它是 error 级别却不会中断启动。原因是 Podman driver 走的是另一条路径：kicbase 镜像由 `podman pull` 直接拉取（输出里那行 `gcr.io/k8s-minikube/kicbase... 452.84 MiB`），而 cache.go 里针对旧式缓存归档的逻辑在 Podman driver 下尚未实现。看到这行不必处理，只要后面出现 `Done!` 就说明集群已就绪。
 

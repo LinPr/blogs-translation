@@ -30,7 +30,7 @@
 把 Grafana Operator 迁到 Grafana Labs 官方旗下带来几个好处：
 
 1. **信任与可靠性**：作为官方认可的组件，用户把 operator 集成进基础设施时会更有信心。
-2. **无缝集成**：当 operator 与 Grafana Labs 团队之间只是内部握手时，与 [Grafana Cloud](/products/cloud/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text) 及其他 Grafana Labs 产品的兼容会变得更顺畅。
+2. **无缝集成**：当 operator 与 Grafana Labs 团队之间只是内部握手时，与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text) 及其他 Grafana Labs 产品的兼容会变得更顺畅。
 3. **社区与支持**：operator 挂上 Grafana 旗帜后，为更聚焦、更协作的社区努力铺平道路，带来更好的文档、更多示例与更广的采用。
 4. **特性开发**：与 Grafana 产品演进直接关联，确保 operator 保持在前沿，快速适配 Grafana Labs 发布的新特性与能力。
 
@@ -61,10 +61,10 @@ helm upgrade -i grafana-operator oci://ghcr.io/grafana/helm-charts/grafana-opera
 
 装好 operator 之后，就该开始用它了。无论你是动手型学习者，还是喜欢先弄清所有细节的人，我们都为你准备了资源：
 
-- 看看这些[快速入门指南](/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)。这些指南非常适合理解 operator 如何融入你的工作流。
+- 看看这些[快速入门指南](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)。这些指南非常适合理解 operator 如何融入你的工作流。
 
-  - [这份指南](/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/operator-dashboards-folders-datasources/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)会带你走一遍如何在 Kubernetes 环境内设置数据源、创建 dashboard 与文件夹。
-  - 想用基于 Git 的工作流管理 dashboard？也有一份[指南](/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/manage-dashboards-argocd/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)！你会学到如何把 Grafana Operator 与 ArgoCD 之类的工具配合使用，让 dashboard 保持同步。
+  - [这份指南](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/operator-dashboards-folders-datasources/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)会带你走一遍如何在 Kubernetes 环境内设置数据源、创建 dashboard 与文件夹。
+  - 想用基于 Git 的工作流管理 dashboard？也有一份[指南](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/grafana-operator/manage-dashboards-argocd/?pg=how-to-manage-grafana-instances-within-kubernetes&plcmt=in-text)！你会学到如何把 Grafana Operator 与 ArgoCD 之类的工具配合使用，让 dashboard 保持同步。
 - 如果你希望完整了解能力与设置，[Grafana Operator 官方文档](https://grafana-operator.github.io/grafana-operator/docs/)是去处。它包含你需要了解的一切，从基础配置到更高级的配置与示例。
 
 ## 简化「Grafana as code」的工作
@@ -105,7 +105,7 @@ Grafana Operator 现在盖上了 Grafana Labs 官方印章，用户可以期待�
 
 > 💡 **译注**：Kubernetes Operator 的本质是「把运维知识写成控制器」—— 它持续对比「期望状态（CRD 声明）」与「实际状态」，并自动收敛两者，这个循环称为 reconcile。因此 Operator 带来的不只是「用 YAML 代替点击」，还包含持续纠偏：有人手动改坏了 Grafana 里的 dashboard，下一轮 reconcile 会把它改回 Git 里的版本。这也是它与 Terraform 的关键差别 —— Terraform 是「执行一次即结束」的 apply，Operator 则在集群里长期驻留。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

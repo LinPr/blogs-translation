@@ -23,14 +23,14 @@
 
 本文是我们关于 Go 并发处理系列的一部分，先快速回顾已经讲过的话题：
 
-- [Go sync.Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go sync.WaitGroup and The Alignment Problem](/blog/go-sync-waitgroup/)
-- [Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)
-- [Go sync.Cond, the Most Overlooked Sync Mechanism](/blog/go-sync-cond/)
-- [Go sync.Map: The Right Tool for the Right Job](/blog/go-sync-map/)
-- [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)
+- [Go sync.Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go sync.WaitGroup and The Alignment Problem](https://victoriametrics.com/blog/go-sync-waitgroup/)
+- [Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond, the Most Overlooked Sync Mechanism](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map: The Right Tool for the Right Job](https://victoriametrics.com/blog/go-sync-map/)
+- [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
 - Go sync.Once is Simple… Does It Really?（就是本文）
-- [Go Singleflight Melts in Your Code, Not in Your DB](/blog/go-singleflight/)
+- [Go Singleflight Melts in Your Code, Not in Your DB](https://victoriametrics.com/blog/go-singleflight/)
 
 `sync.Once` 大概是最好用的同步原语，但它内部的东西比你想象的多。
 
@@ -198,7 +198,7 @@ func main() {
 
 如果你对 Go 的原子操作或同步技巧不熟，`sync.Once` 是个很好的起点，因为它是最简单的同步原语之一。
 
-相比 `sync.Mutex` 这类 [Go 里最棘手的同步工具](/blog/go-sync-mutex/)，它确实简单得多。所以我们退一步，想想 `sync.Once` 究竟是怎么实现的。
+相比 `sync.Mutex` 这类 [Go 里最棘手的同步工具](https://victoriametrics.com/blog/go-sync-mutex/)，它确实简单得多。所以我们退一步，想想 `sync.Once` 究竟是怎么实现的。
 
 `sync.Once` 的基本结构：
 
@@ -392,13 +392,13 @@ func (o *Once) Do(f func()) {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -406,10 +406,10 @@ func (o *Once) Do(f func()) {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [once](/blog/tags/once/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [once](https://victoriametrics.com/blog/tags/once/)
 
 ---
 

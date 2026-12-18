@@ -20,9 +20,9 @@
 
 ---
 
-作为 [Grafana 9.2 发布](/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=blog&plcmt=body-txt)的一部分，我们通过一个全新、改进过的 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 查询变量编辑器，让创建动态、可交互的 dashboard 变得更容易。
+作为 [Grafana 9.2 发布](https://grafana.com/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=blog&plcmt=body-txt)的一部分，我们通过一个全新、改进过的 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 查询变量编辑器，让创建动态、可交互的 dashboard 变得更容易。
 
-如果你不想在查询里硬编码某些元素——比如特定服务器或应用的名称——[模板变量](/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)是个很好的选择。以前，你必须记住并输入特定语法，才能针对 label 名字或 label 值执行查询。而现在，你可以直接从 Grafana dashboard 顶部的下拉菜单里选择变量，轻松切换正在展示的数据源。
+如果你不想在查询里硬编码某些元素——比如特定服务器或应用的名称——[模板变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)是个很好的选择。以前，你必须记住并输入特定语法，才能针对 label 名字或 label 值执行查询。而现在，你可以直接从 Grafana dashboard 顶部的下拉菜单里选择变量，轻松切换正在展示的数据源。
 
 这篇博客会演示如何使用新的查询变量编辑器，让你的 dashboard 更快跑起来。
 
@@ -42,11 +42,11 @@
 
 ## 进一步了解 Grafana 9.2 发布
 
-Grafana 9.2 带来了[大量改进](/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=blog&plcmt=body-txt)，帮助你创建和分享 Grafana dashboard 与告警。除了新的 Loki 查询变量编辑器，这一版还支持 Google Analytics 4 属性、提供了[获取 panel 支持的新方式](/blog/2022/10/17/grafana-9.2-release-troubleshooting-grafana-panels-with-a-new-support-feature/?pg=blog&plcmt=body-txt)、改进了访问控制、修复了安全问题，还有很多其他内容。
+Grafana 9.2 带来了[大量改进](https://grafana.com/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=blog&plcmt=body-txt)，帮助你创建和分享 Grafana dashboard 与告警。除了新的 Loki 查询变量编辑器，这一版还支持 Google Analytics 4 属性、提供了[获取 panel 支持的新方式](https://grafana.com/blog/2022/10/17/grafana-9.2-release-troubleshooting-grafana-panels-with-a-new-support-feature/?pg=blog&plcmt=body-txt)、改进了访问控制、修复了安全问题，还有很多其他内容。
 
-想看全部细节，请查看完整的 [changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md?pg=blog&plcmt=body-txt) 或 [Grafana 9.2 新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v9-2/?pg=blog&plcmt=body-txt)。
+想看全部细节，请查看完整的 [changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md?pg=blog&plcmt=body-txt) 或 [Grafana 9.2 新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v9-2/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！你还可以看看我们的免费网络研讨会「**[Getting started with Grafana](/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)**」，现已提供点播。*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！你还可以看看我们的免费网络研讨会「**[Getting started with Grafana](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)**」，现已提供点播。*
 
 ---
 

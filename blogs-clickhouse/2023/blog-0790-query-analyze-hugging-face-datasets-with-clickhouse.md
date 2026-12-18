@@ -84,7 +84,7 @@ curl -s 'https://datasets-server.huggingface.co/parquet?dataset=blog_authorship_
 
 从上面的响应可以看到，每个 Parquet 文件都是一个 JSON 对象，下载链接放在 `url` 字段里。
 
-{{< figure src="/images/posts/clickhouse/blog-0790-query-analyze-hugging-face-datasets-with-clickhouse/01-flow.svg" caption="查询链路：数据集名先经 Datasets Server 换成 Parquet 文件清单，ClickHouse 再按清单直接从 huggingface.co 并行读 Parquet，中间不落地。" >}}
+![查询链路：数据集名先经 Datasets Server 换成 Parquet 文件清单，ClickHouse 再按清单直接从 huggingface.co 并行读 Parquet，中间不落地。](/images/posts/clickhouse/blog-0790-query-analyze-hugging-face-datasets-with-clickhouse/01-flow.svg)
 
 ### 使用 clickhouse-local
 

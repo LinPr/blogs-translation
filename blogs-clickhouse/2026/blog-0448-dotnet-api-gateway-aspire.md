@@ -317,7 +317,7 @@ quantilesTDigestMerge(0.5, 0.95, 0.99)(duration_quantiles) AS percentiles
 
 > 💡 **译注**：为什么非得存「中间状态」而不是直接存算好的 `avg`？因为平均值不可合并：把两分钟的均值再平均一次，只有在两分钟的请求数相等时才正确，而真实流量从不满足这个条件。`avgState` 存的是一对 `(sum, count)`，`-Merge` 时先分别求和再相除，结果与直接对原始行算平均完全一致。同理 `quantilesTDigestState` 存的是 TDigest 的草图结构而不是分位数值，草图可以先合并再取分位。这也是为什么 `AggregatingMergeTree` 必须配 `-State` 写入、`-Merge` 读取：它把「预聚合」从业务假设变成了代数上的等价变换。
 
-{{< figure src="/images/posts/clickhouse/blog-0448-dotnet-api-gateway-aspire/01-flow.svg" caption="网关的写路径与读路径被队列和物化视图切成两段：请求只做入队就返回，后台泵按批以 RowBinary 写入；看板不碰原始表，只对 `-State` 中间态做 `-Merge`。" >}}
+![网关的写路径与读路径被队列和物化视图切成两段：请求只做入队就返回，后台泵按批以 RowBinary 写入；看板不碰原始表，只对 `-State` 中间态做 `-Merge`。](/images/posts/clickhouse/blog-0448-dotnet-api-gateway-aspire/01-flow.svg)
 
 ## 可观测性这条线 {#the-observability-story}
 

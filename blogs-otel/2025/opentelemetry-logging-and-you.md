@@ -16,12 +16,12 @@
 
 ## 导读
 
-如果你关注 OpenTelemetry 已有一段时间，你可能已经听到了很多关于日志的讨论。[Log bridge](/docs/specs/otel/glossary/#log-appender--bridge)、 [Logs API](/docs/specs/otel/logs/api)、[events](/docs/concepts/glossary/#event)——应有尽有，我们都讨论过。本篇博客旨在讨论 OpenTelemetry 中日志的缘由和当前设计方向。（全文分 4 个小节展开。）
+如果你关注 OpenTelemetry 已有一段时间，你可能已经听到了很多关于日志的讨论。[Log bridge](https://opentelemetry.io/docs/specs/otel/glossary/#log-appender--bridge)、 [Logs API](https://opentelemetry.io/docs/specs/otel/logs/api)、[events](https://opentelemetry.io/docs/concepts/glossary/#event)——应有尽有，我们都讨论过。本篇博客旨在讨论 OpenTelemetry 中日志的缘由和当前设计方向。（全文分 4 个小节展开。）
 
 ---
 
-如果你关注 OpenTelemetry 已有一段时间，你可能已经听到了很多关于日志的讨论。[Log bridge](/docs/specs/otel/glossary/#log-appender--bridge)、
-[Logs API](/docs/specs/otel/logs/api)、[events](/docs/concepts/glossary/#event)——应有尽有，我们都讨论过。本篇博客旨在讨论 OpenTelemetry 中日志的缘由和当前设计方向。
+如果你关注 OpenTelemetry 已有一段时间，你可能已经听到了很多关于日志的讨论。[Log bridge](https://opentelemetry.io/docs/specs/otel/glossary/#log-appender--bridge)、
+[Logs API](https://opentelemetry.io/docs/specs/otel/logs/api)、[events](https://opentelemetry.io/docs/concepts/glossary/#event)——应有尽有，我们都讨论过。本篇博客旨在讨论 OpenTelemetry 中日志的缘由和当前设计方向。
 
 ## 定义
 
@@ -29,12 +29,12 @@
 
 - 将 Logs API 用作现有日志框架的 sink（将现有日志发送到 OpenTelemetry）
 - 使用 Logs API 输出
-  [events](/docs/concepts/glossary/#event) 或日志记录
+  [events](https://opentelemetry.io/docs/concepts/glossary/#event) 或日志记录
 
 无论来源如何，所有通过 Logs API 输出的日志都能参与 OpenTelemetry Context。日志记录与 metric 或 span 共享相同的事务或线程上下文。这是 OpenTelemetry 设计的基础——你所有的遥测信号都可以通过上下文进行关联。
 
 那么，日志和事件的区别是什么？其实相当直接——事件是
-[OpenTelemetry 能做出保证的](/docs/specs/otel/logs/data-model/#events)
+[OpenTelemetry 能做出保证的](https://opentelemetry.io/docs/specs/otel/logs/data-model/#events)
 日志。事件有一个必填的名称和一个由 schema 定义的结构，类似于今天语义约定的定义方式。虽然 OpenTelemetry 中的所有日志记录都是结构化的，但只有事件具有这种已定义的 schema。我们使用"事件"一词是因为它最清楚地描述了事件是什么——发生的某件事，没有持续时间，并且可以被命名。
 
 **我们相信大多数日志记录应该是事件。**
@@ -56,7 +56,7 @@
 **日志是通过 Logging Provider 发送的任何内容，事件是一种特殊类型的日志。并非所有日志都是事件，但所有事件都是日志。**
 
 语义约定和插桩作者应使用事件。日志应仅限于将现有日志库桥接到 OpenTelemetry，或在无法应用其他可能的信号时使用。更多信息请参阅
-[日志规范](/docs/specs/otel/logs)。
+[日志规范](https://opentelemetry.io/docs/specs/otel/logs)。
 
 ## 有意见？
 

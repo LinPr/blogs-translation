@@ -82,8 +82,7 @@ Kubernetes 集群架构的另一个关键考量，是为不同团队或租户确
 
 下图中，Team A 与 Team B 通过多团队租户模式共享集群，而 Team C 采用多客户租户模式：
 
-{{< figure src="/images/posts/cncf/430-optimized-kubernetes-cluster-architecture-considerations-and-best-practices/01-tenancy.svg"
-    caption="两种切法的区别：按团队切时 Team A / Team B 共享同一套集群但各自持有命名空间；按租户切时 Team C 为每个客户单独开命名空间，隔离更强、开销也更高。" >}}
+![两种切法的区别：按团队切时 Team A / Team B 共享同一套集群但各自持有命名空间；按租户切时 Team C 为每个客户单独开命名空间，隔离更强、开销也更高。](/images/posts/cncf/430-optimized-kubernetes-cluster-architecture-considerations-and-best-practices/01-tenancy.svg)
 
 在决定命名空间配置时，必须考虑资源利用率、易管理性，以及使用该集群的团队或租户数量。
 

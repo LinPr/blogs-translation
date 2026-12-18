@@ -24,14 +24,14 @@
 
 有些应用需要额外的存储，但并不在乎数据能否在重启后保留。例如缓存服务通常受内存大小限制，可以把不常访问的数据挪到比内存慢的存储上，对整体性能影响很小。另一些应用则期望某些只读的输入数据以文件形式存在，比如配置数据或密钥。
 
-Kubernetes 已经支持好几种这样的[临时卷](/docs/concepts/storage/ephemeral-volumes/)，但这些卷的功能仅限于 Kubernetes 内部实现的那部分能力。
+Kubernetes 已经支持好几种这样的[临时卷](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/)，但这些卷的功能仅限于 Kubernetes 内部实现的那部分能力。
 
 [CSI 临时卷](https://kubernetes.io/blog/2020/01/21/csi-ephemeral-inline-volumes/)让「用 CSI 驱动来扩展 Kubernetes、提供轻量本地卷」成为可能。这类卷[*可以注入任意状态，例如配置、密钥、身份、变量或类似信息*](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/20190122-csi-inline-volumes.md#motivation)。但 CSI 驱动必须经过修改才能支持这个 Kubernetes 特性，也就是说，普通的、符合标准的 CSI 驱动不会生效；而且按设计，这类卷应当能在为 Pod 选中的任意节点上使用。
 
 对那些会消耗节点大量资源的卷，或者只在部分节点上可用的特殊存储来说，这就是个问题。因此，Kubernetes 1.19 为更接近 `EmptyDir` 概念的卷引入了两个新的 alpha 特性：
 
-- [*generic* 临时卷](/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)
-- [CSI 存储容量跟踪](/docs/concepts/storage/storage-capacity/)
+- [*generic* 临时卷](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)
+- [CSI 存储容量跟踪](https://kubernetes.io/docs/concepts/storage/storage-capacity/)
 
 新方案的优势是：
 
@@ -59,8 +59,8 @@ Kubernetes 已经支持好几种这样的[临时卷](/docs/concepts/storage/ephe
 
 供应卷的过程可能产出一个非空的卷：
 
-- [从快照恢复](/docs/concepts/storage/persistent-volumes/#volume-snapshot-and-restore-volume-from-snapshot-support)
-- [克隆卷](/docs/concepts/storage/volume-pvc-datasource/)
+- [从快照恢复](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-snapshot-and-restore-volume-from-snapshot-support)
+- [克隆卷](https://kubernetes.io/docs/concepts/storage/volume-pvc-datasource/)
 - [generic data populator](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/20200120-generic-data-populators.md)
 
 这样的卷可以以只读方式挂载。
@@ -70,7 +70,7 @@ Kubernetes 已经支持好几种这样的[临时卷](/docs/concepts/storage/ephe
 ### generic 临时卷
 
 generic 临时卷背后的关键想法是：引入一个新的卷源，也就是
-[`EphemeralVolumeSource`](/docs/reference/generated/kubernetes-api/#ephemeralvolumesource-v1alpha1-core)，它包含了创建卷声明（历史上称为 persistent volume claim，即 PVC）所需的全部字段。`kube-controller-manager` 里的一个新控制器会等待嵌入了这种卷源的 Pod 出现，然后为该 Pod 创建 PVC。对 CSI 驱动的部署来说，这个 PVC 看起来和任何其他 PVC 一样，因此不需要特殊支持。
+[`EphemeralVolumeSource`](https://kubernetes.io/docs/reference/generated/kubernetes-api/#ephemeralvolumesource-v1alpha1-core)，它包含了创建卷声明（历史上称为 persistent volume claim，即 PVC）所需的全部字段。`kube-controller-manager` 里的一个新控制器会等待嵌入了这种卷源的 Pod 出现，然后为该 Pod 创建 PVC。对 CSI 驱动的部署来说，这个 PVC 看起来和任何其他 PVC 一样，因此不需要特殊支持。
 
 只要这些 PVC 存在，它们就可以像任何其他卷声明一样被使用。特别是，它们可以作为数据源被卷克隆或快照引用。PVC 对象同时保存着卷的当前状态。
 
@@ -78,8 +78,7 @@ generic 临时卷背后的关键想法是：引入一个新的卷源，也就是
 
 下图示意这条创建链路：
 
-{{< figure src="/images/posts/kubernetes/348-ephemeral-volumes-with-storage-capacity-tracking/01-ephemeral-volume-flow.svg"
-    caption="generic 临时卷的创建链路：Pod 只声明 volumeClaimTemplate，控制器代建 PVC 并设 ownerRef，CSI 驱动把它当普通 PVC 供应，Pod 删除时由 GC 连带回收。" >}}
+![generic 临时卷的创建链路：Pod 只声明 volumeClaimTemplate，控制器代建 PVC 并设 ownerRef，CSI 驱动把它当普通 PVC 供应，Pod 删除时由 GC 连带回收。](/images/posts/kubernetes/348-ephemeral-volumes-with-storage-capacity-tracking/01-ephemeral-volume-flow.svg)
 
 控制器把 Pod 设为卷声明的 owner，从而确保卷随 Pod 一起被删除。当 Pod 被删除时，常规的垃圾回收机制也会移除该声明，进而移除卷。
 
@@ -89,9 +88,9 @@ generic 临时卷背后的关键想法是：引入一个新的卷源，也就是
 
 通常，Kubernetes 调度器并不清楚某个 CSI 驱动能在哪里创建卷，它也没有办法直接和 CSI 驱动对话来获取这类信息。因此它会逐个尝试不同的节点，直到找到一个能让所有卷都可用的节点（late binding），或者干脆把选位置的事完全交给驱动（immediate binding）。
 
-新的 [`CSIStorageCapacity` alpha API](/docs/reference/generated/kubernetes-api/v1.19/#csistoragecapacity-v1alpha1-storage-k8s-io)允许把这些必要信息存进 etcd，从而对调度器可见。与 generic 临时卷的支持不同，存储容量跟踪必须在[部署 CSI 驱动时显式启用](https://github.com/kubernetes-csi/external-provisioner/blob/master/README.md#capacity-support)：需要告诉 `external-provisioner` 去发布容量信息，而它通过常规的 `GetCapacity` 调用从 CSI 驱动取到这些信息。
+新的 [`CSIStorageCapacity` alpha API](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/#csistoragecapacity-v1alpha1-storage-k8s-io)允许把这些必要信息存进 etcd，从而对调度器可见。与 generic 临时卷的支持不同，存储容量跟踪必须在[部署 CSI 驱动时显式启用](https://github.com/kubernetes-csi/external-provisioner/blob/master/README.md#capacity-support)：需要告诉 `external-provisioner` 去发布容量信息，而它通过常规的 `GetCapacity` 调用从 CSI 驱动取到这些信息。
 
-当 Kubernetes 调度器需要为一个使用 late binding 且卷尚未绑定的 Pod 选择节点，并且该 CSI 驱动的部署已经通过设置 [`CSIDriver.storageCapacity` 标志](/docs/reference/generated/kubernetes-api/v1.19/#csidriver-v1beta1-storage-k8s-io)加入了该特性时，调度器会自动过滤掉那些无法访问到足够存储容量的节点。这对 generic 临时卷和持久卷都有效，但对 *CSI 临时卷无效*，因为后者的参数对 Kubernetes 来说是不透明的。
+当 Kubernetes 调度器需要为一个使用 late binding 且卷尚未绑定的 Pod 选择节点，并且该 CSI 驱动的部署已经通过设置 [`CSIDriver.storageCapacity` 标志](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/#csidriver-v1beta1-storage-k8s-io)加入了该特性时，调度器会自动过滤掉那些无法访问到足够存储容量的节点。这对 generic 临时卷和持久卷都有效，但对 *CSI 临时卷无效*，因为后者的参数对 Kubernetes 来说是不透明的。
 
 一如往常，采用 immediate binding 的卷会在调度 Pod 之前就创建好，位置由存储驱动选择。因此 external-provisioner 的默认配置会跳过 immediate binding 的 storage class，因为那些信息反正也用不上。
 
@@ -99,8 +98,7 @@ generic 临时卷背后的关键想法是：引入一个新的卷源，也就是
 
 下面的分层图说明容量信息如何从驱动一路传到调度决策：
 
-{{< figure src="/images/posts/kubernetes/348-ephemeral-volumes-with-storage-capacity-tracking/02-capacity-tracking.svg"
-    caption="容量信息从 CSI driver 的 GetCapacity 出发，经 external-provisioner 写入 etcd 中的 CSIStorageCapacity 对象，最终成为 kube-scheduler 的节点过滤依据。" >}}
+![容量信息从 CSI driver 的 GetCapacity 出发，经 external-provisioner 写入 etcd 中的 CSIStorageCapacity 对象，最终成为 kube-scheduler 的节点过滤依据。](/images/posts/kubernetes/348-ephemeral-volumes-with-storage-capacity-tracking/02-capacity-tracking.svg)
 
 ## 安全
 
@@ -110,7 +108,7 @@ generic 临时卷背后的关键想法是：引入一个新的卷源，也就是
 
 ### generic 临时卷
 
-如果用户有权创建 Pod（直接或间接），那么即使他们没有创建卷声明的权限，也能创建 generic 临时卷。这是因为 RBAC 权限检查是针对实际创建 PVC 的控制器执行的，而不是针对原始用户。这是一个根本性的变化，在那些「不信任的用户本不该有创建卷权限」的集群里启用该特性之前，必须[把它考虑进去](/docs/concepts/storage/ephemeral-volumes/#security)。
+如果用户有权创建 Pod（直接或间接），那么即使他们没有创建卷声明的权限，也能创建 generic 临时卷。这是因为 RBAC 权限检查是针对实际创建 PVC 的控制器执行的，而不是针对原始用户。这是一个根本性的变化，在那些「不信任的用户本不该有创建卷权限」的集群里启用该特性之前，必须[把它考虑进去](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#security)。
 
 > 💡 **译注**：这里的「根本性变化」指的是权限检查的主体从「发起请求的用户」变成了「代办的控制器」。`kube-controller-manager` 用的是自己的 ServiceAccount，天然有建 PVC 的权限，所以用户只要写一个 `ephemeral.volumeClaimTemplate` 就绕过了「不能建 PVC」这条限制。审计「谁能创建存储」时必须把这条隐式路径算进去，这也是该特性只在 alpha 阶段就把安全说明写进文档的原因。
 

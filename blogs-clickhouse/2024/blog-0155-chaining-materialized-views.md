@@ -340,7 +340,7 @@ LIMIT 10;
     └─────────────────────┴───────┴───────┴─────────┘
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0155-chaining-materialized-views/01-flow.svg" caption="串联后的完整链路：Kafka 引擎表只被第一个 MV 读一次，随后每一跳都从上一跳落地的表继续读取，聚合状态逐级压缩。" >}}
+![串联后的完整链路：Kafka 引擎表只被第一个 MV 读一次，随后每一跳都从上一跳落地的表继续读取，聚合状态逐级压缩。](/images/posts/clickhouse/blog-0155-chaining-materialized-views/01-flow.svg)
 
 ---
 

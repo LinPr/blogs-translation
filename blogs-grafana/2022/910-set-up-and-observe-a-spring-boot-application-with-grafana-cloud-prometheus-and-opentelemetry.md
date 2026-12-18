@@ -23,13 +23,13 @@
 
 Spring Boot 是一个非常流行的微服务框架，它为 Java 开发者提供了一个可以从自动配置、生产级 Spring 应用起步的平台，从而大幅简化 Web 应用开发。
 
-在这篇博客里，我们将逐步演示如何观测一个 [Spring Boot](https://spring.io/projects/spring-boot) 应用：用 [Prometheus](https://prometheus.io/) 和 [OpenTelementry](https://opentelemetry.io/) 给它做插桩，并在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中采集与关联该应用的日志、指标和 traces。
+在这篇博客里，我们将逐步演示如何观测一个 [Spring Boot](https://spring.io/projects/spring-boot) 应用：用 [Prometheus](https://prometheus.io/) 和 [OpenTelementry](https://opentelemetry.io/) 给它做插桩，并在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中采集与关联该应用的日志、指标和 traces。
 
 具体来说，我们会：
 
-1. 用 OpenTelemetry 给一个简单的 Spring Boot 应用 [Hello Observability](https://github.com/adamquan/hello-observability) 做插桩，并用 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把 traces 发送到 Grafana Cloud。
+1. 用 OpenTelemetry 给一个简单的 Spring Boot 应用 [Hello Observability](https://github.com/adamquan/hello-observability) 做插桩，并用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把 traces 发送到 Grafana Cloud。
 2. 自动记录应用的每一个请求，并用 Grafana Agent 把这些日志发送到 Grafana Cloud。然后把日志与应用的 traces、metrics 关联起来。
-3. 用 Prometheus 给应用做插桩以采集指标，并利用 Grafana 的 [exemplar](/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt) 把指标与 traces 关联起来。
+3. 用 Prometheus 给应用做插桩以采集指标，并利用 Grafana 的 [exemplar](https://grafana.com/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt) 把指标与 traces 关联起来。
 
 非常令人兴奋！先让我介绍一下这个极其简单的 Spring Boot 应用：Hello Observability。
 
@@ -68,11 +68,11 @@ docker build -t hello-observability .
 
 - Hello Observability 应用
 - 一个简单的压测工具（load runner）
-- 用于指标的 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)
-- 用于日志的 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)
-- 用于 traces 的 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)
-- 用于采集日志、指标和 traces 的 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)
-- [Grafana](/oss/?pg=blog&plcmt=body-txt)
+- 用于指标的 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)
+- 用于日志的 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)
+- 用于 traces 的 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)
+- 用于采集日志、指标和 traces 的 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)
+- [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)
 
 ```
   cd hello-observability/local
@@ -87,19 +87,19 @@ docker build -t hello-observability .
 
 ## 如何配置 Grafana Cloud
 
-[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是一个全托管的可组合可观测性平台，把指标、traces 和日志与 Grafana 集成在一起。有了 Grafana Cloud，你可以用上最好的开源可观测性软件，包括 Prometheus、Grafana Loki 和 Grafana Tempo，而不用承担安装、维护和扩展可观测性栈的负担。这让你可以专注于数据以及数据揭示的业务洞察，而不是存储和提供数据的这套基础设施。
+[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是一个全托管的可组合可观测性平台，把指标、traces 和日志与 Grafana 集成在一起。有了 Grafana Cloud，你可以用上最好的开源可观测性软件，包括 Prometheus、Grafana Loki 和 Grafana Tempo，而不用承担安装、维护和扩展可观测性栈的负担。这让你可以专注于数据以及数据揭示的业务洞察，而不是存储和提供数据的这套基础设施。
 
 ![Grafana Cloud 把 Prometheus、Loki、Tempo 等开源组件以托管服务的形式提供](https://a-us.storyblok.com/f/1022730/afd9083b3c/spring-boot-grafana-cloud-diagram-grafana-stack.png)
 
-Grafana Cloud 的[免费套餐](/pricing/?pg=blog&plcmt=body-txt)让所有人都能用上它。除了免费之外，该套餐还让你可以使用 [Grafana OnCall](/blog/2021/11/09/announcing-grafana-oncall/?pg=blog&plcmt=body-txt)、[Synthetic monitoring](/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog&plcmt=body-txt)和 [Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)等进阶能力。[创建一个免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一起动手吧！
+Grafana Cloud 的[免费套餐](https://grafana.com/pricing/?pg=blog&plcmt=body-txt)让所有人都能用上它。除了免费之外，该套餐还让你可以使用 [Grafana OnCall](https://grafana.com/blog/2021/11/09/announcing-grafana-oncall/?pg=blog&plcmt=body-txt)、[Synthetic monitoring](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog&plcmt=body-txt)和 [Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)等进阶能力。[创建一个免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一起动手吧！
 
 要把日志、指标和 traces 发送到 Grafana Cloud，我们需要先取得 Loki、Prometheus 和 Tempo 的连接信息，这样才能相应地配置 Agent。这就是接下来要做的事。
 
 ### 连接 Grafana Cloud Traces
 
-Grafana Cloud Traces 是基于 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 的全托管、高可扩展、高性价比的分布式追踪系统。我们的 traces 就会送到这里。
+Grafana Cloud Traces 是基于 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 的全托管、高可扩展、高性价比的分布式追踪系统。我们的 traces 就会送到这里。
 
-Tempo 的连接信息包括 endpoint URL 和用户凭证。打开 [grafana.com](/?pg=set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry&plcmt=in-text) 并登录。请确保在账号下拉菜单里选对了账号，我的账号名是 **aquan**。点击 **My Account**，然后在 **Tempo** 区域点击 **Send Traces**。
+Tempo 的连接信息包括 endpoint URL 和用户凭证。打开 [grafana.com](https://grafana.com/?pg=set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry&plcmt=in-text) 并登录。请确保在账号下拉菜单里选对了账号，我的账号名是 **aquan**。点击 **My Account**，然后在 **Tempo** 区域点击 **Send Traces**。
 
 ![在 Grafana Cloud 账号页面的 Tempo 区域点击 Send Traces](https://a-us.storyblok.com/f/1022730/2ada2369ca/spring-boot-grafana-cloud-ui-configure-tempo.png)
 
@@ -121,7 +121,7 @@ Tempo 的连接信息包括 endpoint URL 和用户凭证。打开 [grafana.com](
 
 ### 连接 Grafana Cloud Logs
 
-Grafana Cloud Logs 是 Grafana 基于 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的全托管日志方案。Loki 是一个受 Prometheus 启发的、可水平扩展、高可用的多租户日志聚合方案。它的设计目标是高性价比与易运维：它不索引日志的内容，而是为每条日志流索引一组标签。
+Grafana Cloud Logs 是 Grafana 基于 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的全托管日志方案。Loki 是一个受 Prometheus 启发的、可水平扩展、高可用的多租户日志聚合方案。它的设计目标是高性价比与易运维：它不索引日志的内容，而是为每条日志流索引一组标签。
 
 和你获取 Tempo 连接信息时类似，我们可以在账号页面的 **Loki** 区域拿到 Loki 的连接信息：
 
@@ -141,7 +141,7 @@ Grafana Cloud Logs 是 Grafana 基于 [Grafana Loki](/oss/loki/?pg=blog&plcmt=bo
 
 ## 如何配置 Grafana Agent
 
-[Grafana Agent](/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=body-txt) 是一个用于采集指标、日志和 traces 的一体化 Agent。它内置了常用集成，因此你不需要安装不止一个软件就完成监控。Grafana Agent 让发送遥测数据变得简单，是把指标、日志和 trace 数据发送到 Grafana 这套有明确取向的可观测性栈（无论自建还是在 Grafana Cloud 上）的首选采集器。
+[Grafana Agent](https://grafana.com/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=body-txt) 是一个用于采集指标、日志和 traces 的一体化 Agent。它内置了常用集成，因此你不需要安装不止一个软件就完成监控。Grafana Agent 让发送遥测数据变得简单，是把指标、日志和 trace 数据发送到 Grafana 这套有明确取向的可观测性栈（无论自建还是在 Grafana Cloud 上）的首选采集器。
 
 ![Grafana Agent 是采集 metrics、logs、traces 的一体化 Agent](https://a-us.storyblok.com/f/1022730/14260a3490/spring-boot-grafana-cloud-diagram-grafana-agent.png)
 
@@ -149,8 +149,7 @@ Agent 的全部配置都在 `agent.yaml` 文件里。我们来看看 Agent 到�
 
 下图给出三条管道与后端的对应关系：
 
-{{< figure src="/images/posts/grafana/910-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/01-telemetry-fanout.svg"
-    caption="同一个 Grafana Agent 进程并行跑三条管道：traces 用 OTLP receiver 接应用推送后 remote_write 到 Tempo，logs 用 log collector tail 文件后推到 Loki，metrics 先由 Agent 自己 scrape 再 remote_write 到 Prometheus。三条管道在配置里分别由 traces、logs、metrics 三节定义。" >}}
+![同一个 Grafana Agent 进程并行跑三条管道：traces 用 OTLP receiver 接应用推送后 remote_write 到 Tempo，logs 用 log collector tail 文件后推到 Loki，metrics 先由 Agent 自己 scrape 再 remote_write 到 Prometheus。三条管道在配置里分别由 traces、logs、metrics 三节定义。](/images/posts/grafana/910-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/01-telemetry-fanout.svg)
 
 ### 配置 traces
 
@@ -296,7 +295,7 @@ logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} - %msg traceID=%X{trace_id} %n
 2022-03-11 18:15:56 - After request [GET /hello, client=192.168.80.2, headers=[host:"hello-observability:8080", user-agent:"curl/7.81.0-DEV", accept:"*/*"]] traceID=f179e69bd5f342233b9bc66728901f7f
 ```
 
-用 Grafana Agent 把日志发送到 Grafana Cloud 极其简单。细节请参阅[用 Grafana Agent 采集日志](/docs/grafana-cloud/logs/collect-logs-with-agent/?pg=blog&plcmt=body-txt)的文档。下面是 `agent.yaml` 文件里用于日志的 `scrape_configs` 段：
+用 Grafana Agent 把日志发送到 Grafana Cloud 极其简单。细节请参阅[用 Grafana Agent 采集日志](https://grafana.com/docs/grafana-cloud/logs/collect-logs-with-agent/?pg=blog&plcmt=body-txt)的文档。下面是 `agent.yaml` 文件里用于日志的 `scrape_configs` 段：
 
 ```
     scrape_configs:
@@ -337,9 +336,9 @@ server.tomcat.accesslog.pattern=common
 
 ### 用 Prometheus 给 Spring Boot 做插桩
 
-Grafana Cloud 有一个 [Spring Boot 集成](/docs/grafana-cloud/integrations/integrations/integration-springboot/?pg=blog&plcmt=body-txt)，可以把 Spring Boot 应用指标发送到 Grafana Cloud，并附带一个开箱即用的可视化 dashboard。
+Grafana Cloud 有一个 [Spring Boot 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-springboot/?pg=blog&plcmt=body-txt)，可以把 Spring Boot 应用指标发送到 Grafana Cloud，并附带一个开箱即用的可视化 dashboard。
 
-Spring Boot 也通过 [Micrometer](https://micrometer.io/) 内置支持指标采集。不过截至今天，Micrometer 还不支持 [exemplar](/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt)。由于我们想展示 Grafana 的 exemplar 能力，我们会直接用 Prometheus 给应用插桩来采集性能指标，而不是用 Spring Boot 集成。（Grafana Labs 产品经理 Jen Villa 有一篇关于 exemplar 的[不错的博客文章](/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt)。）
+Spring Boot 也通过 [Micrometer](https://micrometer.io/) 内置支持指标采集。不过截至今天，Micrometer 还不支持 [exemplar](https://grafana.com/docs/grafana/latest/basics/exemplars/?pg=blog&plcmt=body-txt)。由于我们想展示 Grafana 的 exemplar 能力，我们会直接用 Prometheus 给应用插桩来采集性能指标，而不是用 Spring Boot 集成。（Grafana Labs 产品经理 Jen Villa 有一篇关于 exemplar 的[不错的博客文章](https://grafana.com/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt)。）
 
 看一下 `HelloObservabilityBootApp` 这个 Java 类。我们纯粹为了演示，用 [Counter](https://prometheus.io/docs/concepts/metric_types/#counter)、[Gauge](https://prometheus.io/docs/concepts/metric_types/#gauge)、[Histogram](https://prometheus.io/docs/concepts/metric_types/#histogram)和 [Summary](https://prometheus.io/docs/concepts/metric_types/#summary)给这个简单应用做了插桩。
 
@@ -371,8 +370,7 @@ Spring Boot 也通过 [Micrometer](https://micrometer.io/) 内置支持指标采
 
 关联之所以成立，是因为三处共享同一个 trace ID：
 
-{{< figure src="/images/posts/grafana/910-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/02-correlation.svg"
-    caption="左边是没有共享上下文的排障路径：只能靠时间窗口在三个数据源之间来回猜；右边是本文搭出的路径：日志格式写入 traceID、指标样本带 exemplar 的 trace_id、span 反向关联日志，三处指向同一个 ID，于是一次点击就能从指标落到日志。" >}}
+![左边是没有共享上下文的排障路径：只能靠时间窗口在三个数据源之间来回猜；右边是本文搭出的路径：日志格式写入 traceID、指标样本带 exemplar 的 trace_id、span 反向关联日志，三处指向同一个 ID，于是一次点击就能从指标落到日志。](/images/posts/grafana/910-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/02-correlation.svg)
 
 你当然可以通过把遥测数据画到同一个 dashboard 上来做可视化的连接与关联。从导出的 `cloud/dashboards/hello-observability.json` 文件导入 Hello Observability dashboard，并选择对应的 Loki 与 Prometheus 数据源。你会看到同一个 **Hello Observability** dashboard 把日志、指标和 traces 连接在了一起。
 
@@ -403,7 +401,7 @@ sum by (status) (count_over_time(
 
 但希望你已经看到，给一个 Spring Boot 应用做日志、指标和 traces 的插桩是多么容易，以及 Grafana 基于 Prometheus、Grafana Loki 和 Grafana Tempo 的这套有明确取向的可观测性栈，如何帮你在 Grafana Cloud 里把这些遥测数据连贯地连接与关联起来。去给你的应用插桩，然后享受做 dashboard 的乐趣吧！
 
-*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

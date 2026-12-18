@@ -49,19 +49,19 @@ Grafana 支持三种 link：Dashboard Links、Panel Links 和 Data Links。它�
 
 每个面板可以有自己的链接集合，会显示在面板的左上角。要添加 Panel Link，打开面板设置里的 **General** 标签页，找到 Panel Links 区域。
 
-你甚至可以插入可用的模板变量之一：在 **URL** 字段里按 **Ctrl + Space** 就能看到可用变量。把模板变量加进 Panel Link 后，链接会把用户送到正确的上下文，相关变量已经设好。你甚至可以[控制时间范围](/docs/grafana/latest/reference/timerange/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text#controlling-time-range-using-url)，确保用户放大到了正确的数据区间。
+你甚至可以插入可用的模板变量之一：在 **URL** 字段里按 **Ctrl + Space** 就能看到可用变量。把模板变量加进 Panel Link 后，链接会把用户送到正确的上下文，相关变量已经设好。你甚至可以[控制时间范围](https://grafana.com/docs/grafana/latest/reference/timerange/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text#controlling-time-range-using-url)，确保用户放大到了正确的数据区间。
 
 想看 Panel Links 的实际效果，可以打开[这个 demo](https://play.grafana.org/d/000000156/dashboard-with-panel-link?orgId=1)。
 
 ## Data Links
 
-Data Links [是最近才加进 Grafana 的](/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text)，它让你的链接能携带更细粒度的上下文：你可以创建包含 series 名、甚至包含光标所在数值的链接。目前 Data Links 只在 Graph、Gauge 和 Bar Gauge 三种可视化里支持。
+Data Links [是最近才加进 Grafana 的](https://grafana.com/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text)，它让你的链接能携带更细粒度的上下文：你可以创建包含 series 名、甚至包含光标所在数值的链接。目前 Data Links 只在 Graph、Gauge 和 Bar Gauge 三种可视化里支持。
 
 要添加 Data Link，进面板设置里的 **Visualization** 标签页，找到 **Data Links** 区域。在图上点某个数据点就能访问 Data Links，链接会出现在右键菜单里。
 
 > 💡 **译注**：三种 link 的本质区别是「链接在什么位置被求值」。Dashboard Link 和 Panel Link 是 dashboard JSON 里的静态字符串，渲染时就定型了，所以它们只能引用模板变量这种「整页级」的上下文；而 Data Link 挂在数据点上，点击时才求值，因此能拿到 series 名、该点的时间戳和数值——这也是它只支持 Graph / Gauge / Bar Gauge 的原因：只有这几种图形有「一个可点击的数据点」这个概念。想理解为什么 Table 面板要等到后面的版本才支持 Data Links，答案就在这里。
 
-想看 Data Links 的实际效果，可以打开[这个 demo](https://play.grafana.org/d/ZvPm55mWk/new-features-in-v6-3?orgId=1&fullscreen&panelId=27)。Data Links 的更多信息请参考[文档](/docs/grafana/latest/features/panels/graph/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text#data-link)。
+想看 Data Links 的实际效果，可以打开[这个 demo](https://play.grafana.org/d/ZvPm55mWk/new-features-in-v6-3?orgId=1&fullscreen&panelId=27)。Data Links 的更多信息请参考[文档](https://grafana.com/docs/grafana/latest/features/panels/graph/?pg=pro-tips-dashboard-navigation-using-links&plcmt=in-text#data-link)。
 
 ## 该用哪一种？
 
@@ -79,7 +79,7 @@ Data Links [是最近才加进 Grafana 的](/blog/2019/08/27/new-in-grafana-6.3-
 
 下面这张图把三种 link 的挂载位置和上下文粒度放在一起对照：
 
-{{< figure src="/images/posts/grafana/314-pro-tips-dashboard-navigation-using-links/01-link-scope.svg" caption="三种 link 的作用范围：Dashboard Link 挂在整页、带时间范围与模板变量；Panel Link 挂在单个面板、可插模板变量；Data Link 挂在数据点上、能取到 series 名与该点数值。" >}}
+![三种 link 的作用范围：Dashboard Link 挂在整页、带时间范围与模板变量；Panel Link 挂在单个面板、可插模板变量；Data Link 挂在数据点上、能取到 series 名与该点数值。](/images/posts/grafana/314-pro-tips-dashboard-navigation-using-links/01-link-scope.svg)
 
 ## 总结
 

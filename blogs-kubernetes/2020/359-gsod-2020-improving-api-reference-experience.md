@@ -66,8 +66,7 @@ Kubernetes API 的使用方式大多数时候不一样：用户编写包含资�
 
 正因为这种特殊性，我们意识到很难把 `swagger-ui` 界面改造成满足 Kubernetes API 用户需求的样子，于是放弃了这个方向。
 
-{{< figure src="/images/posts/kubernetes/359-gsod-2020-improving-api-reference-experience/01-two-approaches.svg"
-    caption="两种 API Reference 组织方式：swagger-ui 以端点为中心，而 Kubernetes 用户的心智入口是资源与字段，最终采用按资源生成静态页面的方案。" >}}
+![两种 API Reference 组织方式：swagger-ui 以端点为中心，而 Kubernetes 用户的心智入口是资源与字段，最终采用按资源生成静态页面的方案。](/images/posts/kubernetes/359-gsod-2020-improving-api-reference-experience/01-two-approaches.svg)
 
 > 💡 **译注**：放弃 `swagger-ui` 不是因为它不好，而是因为它在错误的维度上做索引。`swagger-ui` 的第一维是「端点 + 动词」，适合 REST 风格的直接调用；而 Kubernetes 的 OpenAPI 规范里，端点信息（`/api/v1/namespaces/{namespace}/pods`）几乎是常量，真正需要反复查的是每个资源对象的字段树。再加上 Kubernetes API 的 schema 体量大到必须按 API Group 切分才能加载得动，这个组合让「按资源一页」的方案在信息密度和使用频率上都更划算。
 

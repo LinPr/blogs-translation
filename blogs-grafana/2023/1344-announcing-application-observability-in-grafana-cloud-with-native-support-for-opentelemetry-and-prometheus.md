@@ -17,29 +17,29 @@
 
 ## 导读
 
-Grafana LGTM 栈（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 管日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 管可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 管 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 管指标）为监控应用性能提供了自由与灵活性。但我们也从许多用户与客户那里听到：你们需要一个能更简单、更快速上手应用监控的方案。（全文分 3 个小节展开。）
+Grafana LGTM 栈（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 管日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 管可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 管 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 管指标）为监控应用性能提供了自由与灵活性。但我们也从许多用户与客户那里听到：你们需要一个能更简单、更快速上手应用监控的方案。（全文分 3 个小节展开。）
 
 ---
 
-在 [ObservabilityCON 2023](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 的开幕主题演讲中，我们[宣布](/blog/2023/11/14/observabilitycon-2023-announcements/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)我们正在交付的正是这样的东西：我们扩展了 Grafana Cloud 的能力，纳入 Application Observability —— 一个开箱即用的方案，用来缩短 MTTR（平均解决时间）并提升应用的可靠性。
+在 [ObservabilityCON 2023](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 的开幕主题演讲中，我们[宣布](https://grafana.com/blog/2023/11/14/observabilitycon-2023-announcements/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)我们正在交付的正是这样的东西：我们扩展了 Grafana Cloud 的能力，纳入 Application Observability —— 一个开箱即用的方案，用来缩短 MTTR（平均解决时间）并提升应用的可靠性。
 
-[Application Observability](/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 现已面向所有 Grafana Cloud 用户正式可用，包括我们慷慨的[永久免费套餐](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)用户 —— 它在 Grafana LGTM 栈之上提供了经过精心编排的体验，配有预配置的 dashboard 与工作流，让实施应用监控更简单、更快速。你还能设置告警与 SLO、检测异常、定位根因。
+[Application Observability](https://grafana.com/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 现已面向所有 Grafana Cloud 用户正式可用，包括我们慷慨的[永久免费套餐](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)用户 —— 它在 Grafana LGTM 栈之上提供了经过精心编排的体验，配有预配置的 dashboard 与工作流，让实施应用监控更简单、更快速。你还能设置告警与 SLO、检测异常、定位根因。
 
-现在，随着 Application Observability 加入全托管的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 平台，用户可以把可观测性栈延伸开来，在前端、应用与基础设施各层之间关联指标、日志与 trace —— 全部集中在一个地方。
+现在，随着 Application Observability 加入全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 平台，用户可以把可观测性栈延伸开来，在前端、应用与基础设施各层之间关联指标、日志与 trace —— 全部集中在一个地方。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 ## 原生支持 OpenTelemetry 与 Prometheus 的 Application Observability
 
-作为 OpenTelemetry 开源社区的[积极参与者](/oss/opentelemetry/?pg=blog&plcmt=body-txt)以及 Prometheus 项目的[第一大企业贡献者](https://prometheus.devstats.cncf.io/d/4/company-statistics-by-repository-group?orgId=1&var-period=y&var-metric=contributions&var-repogroup_name=All&var-companies=All)，Grafana Labs 致力于改善 OpenTelemetry 与 Prometheus 的互操作性。
+作为 OpenTelemetry 开源社区的[积极参与者](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt)以及 Prometheus 项目的[第一大企业贡献者](https://prometheus.devstats.cncf.io/d/4/company-statistics-by-repository-group?orgId=1&var-period=y&var-metric=contributions&var-repogroup_name=All&var-companies=All)，Grafana Labs 致力于改善 OpenTelemetry 与 Prometheus 的互操作性。
 
 这就是我们构建原生支持 OpenTelemetry 与 Prometheus 两者的 Application Observability 的原因 —— 给你按需组合 OpenTelemetry 与 Prometheus 插桩的灵活性。（我们推荐使用 [OpenTelemetry 自动插桩 agent 和/或 SDK](https://opentelemetry.io/docs/instrumentation/) 来给应用插桩，我们为 [Java](https://github.com/grafana/grafana-opentelemetry-java/) 和 [.NET](https://github.com/grafana/grafana-opentelemetry-dotnet/) 提供了易用的发行版。）
 
-Grafana Cloud 中的 Application Observability 还允许你使用基于 PromQL 的查询语言，如 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 与 [TraceQL](/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 来解释你的数据 —— 即使数据是以 OpenTelemetry 格式摄入的。
+Grafana Cloud 中的 Application Observability 还允许你使用基于 PromQL 的查询语言，如 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 与 [TraceQL](https://grafana.com/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 来解释你的数据 —— 即使数据是以 OpenTelemetry 格式摄入的。
 
 凭借对这些开放标准的支持，Application Observability 让你可以自由使用最适合你可观测性栈的工具与平台，而没有供应商锁定，也不依赖专有的自动插桩。
 
-下图展示了我们为 Application Observability [推荐的架构](/docs/grafana-cloud/monitor-applications/application-observability/architecture/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
+下图展示了我们为 Application Observability [推荐的架构](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/architecture/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -51,11 +51,11 @@ Grafana Cloud 中的 Application Observability 还允许你使用基于 PromQL �
 
 下图展示了数据流与所使用的编程语言。
 
-设想你收到来自 Grafana Cloud Application Observability 的告警，指出业务关键的 cart 服务错误率升高。跟随告警消息，你会被无缝引导到 [Service Inventory](/docs/grafana-cloud/monitor-applications/application-observability/inventory/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 页面，它提供开箱即用的自顶向下视图，展示所有服务的聚合 RED（请求速率、错误、耗时）指标，包括有问题的 cart 服务。
+设想你收到来自 Grafana Cloud Application Observability 的告警，指出业务关键的 cart 服务错误率升高。跟随告警消息，你会被无缝引导到 [Service Inventory](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/inventory/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 页面，它提供开箱即用的自顶向下视图，展示所有服务的聚合 RED（请求速率、错误、耗时）指标，包括有问题的 cart 服务。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-为了更好地感受这个电商应用的架构与 cart 服务在其中的角色，你打开 [Service Map](/docs/grafana-cloud/monitor-applications/application-observability/map/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 视图，它呈现服务及其活动的动态可视化。
+为了更好地感受这个电商应用的架构与 cart 服务在其中的角色，你打开 [Service Map](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/map/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 视图，它呈现服务及其活动的动态可视化。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -63,7 +63,7 @@ Grafana Cloud 中的 Application Observability 还允许你使用基于 PromQL �
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-[Service Overview](/docs/grafana-cloud/monitor-applications/application-observability/service/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 页面展示 cart 服务的详细 RED 指标，以及可能造成性能不佳的上游与下游服务的指标。耗时分布图帮你更直观地看清有多大比例的终端用户体验缓慢。服务名旁边会自动显示一组技术图标，包括 .NET 图标（表示编程语言）、Kubernetes 图标（表示该服务使用了 Kubernetes）、Cloud 图标（表示该服务部署在云环境）。由于 Application Observability 会替你自动关联应用与基础设施遥测，你可以 hover Kubernetes 图标查看环境标签，并跳转到 Grafana Cloud 中的 [Kubernetes Monitoring](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
+[Service Overview](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/service/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text) 页面展示 cart 服务的详细 RED 指标，以及可能造成性能不佳的上游与下游服务的指标。耗时分布图帮你更直观地看清有多大比例的终端用户体验缓慢。服务名旁边会自动显示一组技术图标，包括 .NET 图标（表示编程语言）、Kubernetes 图标（表示该服务使用了 Kubernetes）、Cloud 图标（表示该服务部署在云环境）。由于 Application Observability 会替你自动关联应用与基础设施遥测，你可以 hover Kubernetes 图标查看环境标签，并跳转到 Grafana Cloud 中的 [Kubernetes Monitoring](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -93,7 +93,7 @@ Application Observability 现已面向所有 Grafana Cloud 用户正式可用，
 2. 用 OpenTelemetry 给你的应用插桩。
 3. 使用带 OpenTelemetry（OTLP）集成的 Grafana Agent（推荐）或 OpenTelemetry Collector，把遥测数据发送到 Grafana Cloud。
 
-完整的实施细节与最佳实践，请见我们的 [Application Observability 文档](/docs/grafana-cloud/monitor-applications/application-observability/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
+完整的实施细节与最佳实践，请见我们的 [Application Observability 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/?pg=announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus&plcmt=in-text)。
 
 下图示意推荐的接入架构：
 
@@ -133,7 +133,7 @@ Application Observability 现已面向所有 Grafana Cloud 用户正式可用，
 
 > 💡 **译注**：RED 方法指 Request rate（请求速率）、Error rate（错误率）、Duration（耗时）三个维度，适合面向请求的服务；与之相对的 USE 方法（Utilization、Saturation、Errors）更适合资源类对象。Service Inventory 用 RED 做顶层聚合，正是因为它的视角是「服务在处理请求时表现如何」。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐新增了特性，包括三个用户可访问全部 Enterprise 插件。此外各种场景都有对应方案。[今天就来注册免费账号！](/auth/sign-up/create-user?pg=blog-application-observability-ga&plcmt=in-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐新增了特性，包括三个用户可访问全部 Enterprise 插件。此外各种场景都有对应方案。[今天就来注册免费账号！](https://grafana.com/auth/sign-up/create-user?pg=blog-application-observability-ga&plcmt=in-txt)*
 
 ---
 

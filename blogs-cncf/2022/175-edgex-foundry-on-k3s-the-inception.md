@@ -96,7 +96,7 @@ Linux Foundation 发起了两个开放社区，即 LF Networking 与 LF Edge。�
 
 先把这四层与南北向数据通路放在一起看：
 
-{{< figure src="/images/posts/cncf/175-edgex-foundry-on-k3s-the-inception/01-layers.svg" caption="EdgeX Foundry 的四层结构：南侧设备经 Device Services 进入，Core Services 负责设备与数据的持久化，Supporting Services 可选地做本地分析与清理，Application Services 再把数据送往云端或 MQTT/REST 端点。" >}}
+![EdgeX Foundry 的四层结构：南侧设备经 Device Services 进入，Core Services 负责设备与数据的持久化，Supporting Services 可选地做本地分析与清理，Application Services 再把数据送往云端或 MQTT/REST 端点。](/images/posts/cncf/175-edgex-foundry-on-k3s-the-inception/01-layers.svg)
 
 这些服务放在哪里，决定了 EdgeX Foundry 的实现落在 UE 还是 SPE。下图（图 4）详细描述了这种放置方式。
 
@@ -106,7 +106,7 @@ Linux Foundation 发起了两个开放社区，即 LF Networking 与 LF Edge。�
 
 同一套服务，切分位置不同，落点就从 UE 换到 SPE：
 
-{{< figure src="/images/posts/cncf/175-edgex-foundry-on-k3s-the-inception/02-placement.svg" caption="同一份 EdgeX 服务集合，服务放在哪里就决定了实现形态：全部落在用户侧的资源上即为 UE，落在运营商共享的边缘空间即为 SPE。" >}}
+![同一份 EdgeX 服务集合，服务放在哪里就决定了实现形态：全部落在用户侧的资源上即为 UE，落在运营商共享的边缘空间即为 SPE。](/images/posts/cncf/175-edgex-foundry-on-k3s-the-inception/02-placement.svg)
 
 ### 已晋级为 LF Edge 项目的 Impact Stage
 

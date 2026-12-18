@@ -23,9 +23,9 @@
 
 > *本文已更新，以反映 Splunk Infrastructure Monitoring 数据源插件对 Grafana Cloud 用户可用性方面的变化。*
 
-大家好！我是 Grafana Labs 解决方案工程团队的 Mike Johnson。在之前的文章里，你可能读过我们的[分布式追踪入门指南](/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)，以及它如何帮助提升应用性能。
+大家好！我是 Grafana Labs 解决方案工程团队的 Mike Johnson。在之前的文章里，你可能读过我们的[分布式追踪入门指南](https://grafana.com/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)，以及它如何帮助提升应用性能。
 
-这次我们回到指标的话题，介绍我们最新的 Enterprise 插件之一：[Splunk Infrastructure Monitoring](/grafana/plugins/grafana-splunk-monitoring-datasource/?pg=blog&plcmt=body-txt)（曾用名 SignalFx）！
+这次我们回到指标的话题，介绍我们最新的 Enterprise 插件之一：[Splunk Infrastructure Monitoring](https://grafana.com/grafana/plugins/grafana-splunk-monitoring-datasource/?pg=blog&plcmt=body-txt)（曾用名 SignalFx）！
 
 如果你的业务关键应用要求「四个九」的 SLA，时间就是一切。要支撑 99.99% 的可用性目标，意味着每月只有 4.38 分钟的停机额度。更糟的是，当应用跑在 Kubernetes 上，这个 SLA 更难维持——那里的工作负载可能只存活几分钟，应用微服务之间的交互也很复杂。再加上你的关键业务应用甚至可能依赖第三方 API！从可观测性的角度，指标与分析数据的时效性至关重要，自动化的分诊与修复也是必须的。这正是 SignalFx 发挥作用的地方。
 
@@ -38,11 +38,11 @@ SignalFx 为云基础设施、微服务和应用程序提供实时监控与指�
 
 2019 年 8 月，[Splunk 收购了 SignalFx](https://www.splunk.com/en_us/newsroom/press-releases/2019/splunk-to-acquire-cloud-monitoring-leader-signalfx.html)，如今 SignalFx 已是 Splunk Observability 套件不可分割的一部分，并入了 Splunk Infrastructure Monitoring 这个产品。我们已正式给插件改名以反映这一点，但请注意产品和本文中仍会保留一些对 SignalFx 的引用。:-)
 
-通过适用于 [Grafana](/oss/?pg=blog&plcmt=body-txt) 的 Splunk Infrastructure Monitoring 插件（拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用），你可以在集中可视化其他数据源的同时，继续使用你喜欢的 SignalFx/Splunk Infrastructure Monitoring 的一切能力。结果是什么？就是那个灵活的、[单面板视图（single-pane view）](/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=blog&plcmt=body-txt)：把衡量系统和应用健康状况的底层指标摆在一起，[快速关联与定位问题以降低 MTTR](/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=body-txt)。
+通过适用于 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 的 Splunk Infrastructure Monitoring 插件（拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用），你可以在集中可视化其他数据源的同时，继续使用你喜欢的 SignalFx/Splunk Infrastructure Monitoring 的一切能力。结果是什么？就是那个灵活的、[单面板视图（single-pane view）](https://grafana.com/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=blog&plcmt=body-txt)：把衡量系统和应用健康状况的底层指标摆在一起，[快速关联与定位问题以降低 MTTR](https://grafana.com/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=body-txt)。
 
 ## 上手 Splunk Infrastructure Monitoring
 
-安装过程非常简单直接。首先，你需要从我们的[插件页面](/grafana/plugins?type=datasource&enterprise=1&pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)下载并安装插件。
+安装过程非常简单直接。首先，你需要从我们的[插件页面](https://grafana.com/grafana/plugins?type=datasource&enterprise=1&pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)下载并安装插件。
 
 接下来，在 Grafana 里依次进入 **Configuration > Data Sources > Add data source** 创建 Splunk Infrastructure Monitoring 数据源。配置数据源需要两样东西：realm 名和你的 SignalFx access token。realm 可以从你的 SignalFx URL 里看出来。由于我的 URL 是 <https://app.us1.signalfx.com/>，我的 realm 名就是 `us1`。也有别的，比如 `eu0`。要找到 SignalFx access token，点击 SignalFx UI 右上角的头像，依次进入 **Organization Settings** 和 **Access Tokens**。在 **Default** 这个 token 下，你会看到一个 **Show Token** 链接。
 
@@ -74,19 +74,19 @@ SignalFx 为云基础设施、微服务和应用程序提供实时监控与指�
 
 ![Grafana 中并排展示的 Kubernetes 指标，以及基于 kubernetes_name 维度的变量过滤](https://a-us.storyblok.com/f/1022730/9379a32274/signalfx4.png)
 
-接下来，我打算做一个「混合资产（mixed estate）」dashboard，把来自 Kubernetes 集群的 Prometheus 指标和 SignalFx 指标并排放——甚至画进同一张图，就像我在 [Wavefront 插件那篇博客](/blog/2020/10/05/the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/?pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)里讲的那样。但我觉得那样就重复了。（也就是说，如果你感兴趣可以去看那篇 Wavefront 博客，技巧完全相同，只要把数据源从 `Wavefront` 换成 `Splunk Infrastructure Monitoring` 就行。）
+接下来，我打算做一个「混合资产（mixed estate）」dashboard，把来自 Kubernetes 集群的 Prometheus 指标和 SignalFx 指标并排放——甚至画进同一张图，就像我在 [Wavefront 插件那篇博客](https://grafana.com/blog/2020/10/05/the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/?pg=the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards&plcmt=in-text)里讲的那样。但我觉得那样就重复了。（也就是说，如果你感兴趣可以去看那篇 Wavefront 博客，技巧完全相同，只要把数据源从 `Wavefront` 换成 `Splunk Infrastructure Monitoring` 就行。）
 
 今天就到这里，不过请[发推](https://twitter.com/grafana/)告诉我们，你希望我们接下来写或支持哪个插件。下次见！
 
-Splunk Infrastructure Monitoring Enterprise 插件对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用。想了解更多或开始使用，请看 [Splunk Infrastructure Monitoring 解决方案页](/solutions/splunk-infrastructure-monitoring/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SplunkInfrastructureMonitoring&pg=blog&plcmt=body-txt)。
+Splunk Infrastructure Monitoring Enterprise 插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用。想了解更多或开始使用，请看 [Splunk Infrastructure Monitoring 解决方案页](https://grafana.com/solutions/splunk-infrastructure-monitoring/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SplunkInfrastructureMonitoring&pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=SplunkInfrastructureMonitoring)，包含不限量的指标、日志、追踪和用户，长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=SplunkInfrastructureMonitoring)，包含不限量的指标、日志、追踪和用户，长期保留，以及一个 Enterprise 插件的使用权。*
 
 > 💡 **译注**：理解这个插件的关键，是分清「数据在哪」和「查询在哪」。SignalFx 是推模式 SaaS，collectd agent 把指标直接推给 Splunk 的云端，Grafana 侧这个插件只是个**查询代理**——面板渲染时把 SignalFlow 发给 SaaS，拿回时序点。所以安装插件既不需要在本地部署存储，也不会把数据搬到你的 Grafana 实例里；这也解释了为什么它必须是 Enterprise 插件（查询要带 token 走对方的 API），以及为什么「精度到 1 秒」这类特性是 SaaS 侧能力的直接透出，而不是 Grafana 自己算出来的。
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/grafana/602-the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards/01-plugin-flow.svg" caption="SignalFx 链路：collectd agent 把指标推到 SaaS，Grafana 面板只携带 realm 与 token 发起 SignalFlow 查询，结果渲染成图。" >}}
+![SignalFx 链路：collectd agent 把指标推到 SaaS，Grafana 面板只携带 realm 与 token 发起 SignalFlow 查询，结果渲染成图。](/images/posts/grafana/602-the-new-splunk-infrastructure-monitoring-plugin-brings-the-saas-formerly-known-as-signalfx-to-your-grafana-dashboards/01-plugin-flow.svg)
 
 ---
 

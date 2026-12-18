@@ -34,8 +34,7 @@
 
 下图是这套分层的全貌，后文会逐层展开：
 
-{{< figure src="/images/posts/cncf/374-comprehensive-network-security-at-splunk/01-defense-layers.svg"
-    caption="Splunk 的分层防御：网络层只认地址，Kubernetes 层管准入与连通性，L7 层才认身份——每一层都在补别层的短板。" >}}
+![Splunk 的分层防御：网络层只认地址，Kubernetes 层管准入与连通性，L7 层才认身份——每一层都在补别层的短板。](/images/posts/cncf/374-comprehensive-network-security-at-splunk/01-defense-layers.svg)
 
 ## Splunk 的用例背景
 
@@ -65,15 +64,13 @@ Istio 管理着 Splunk 的 ingress gateway，这些 gateway 从公网与内网�
 
 Istio 项目已经意识到这些限制，并认为新的 Ambient 模式会带来实质性改善。在该模式下，身份与加密这类 L4 构件由一个运行在节点上的 Daemon 施加，而不在应用所在的同一个 Pod 内。L7 特性仍由 Envoy 处理，但 Envoy 会作为它自己的 deployment 运行在相邻的 Pod 中，不再依赖 sidecar 注入的魔法。在 ambient 模式下，应用 Pod 不会被以任何方式修改，这应该会给服务网格运维带来相当程度的可预测性。Ambient 模式预计在 Istio 1.18 达到 Alpha 质量。
 
-{{< figure src="/images/posts/cncf/374-comprehensive-network-security-at-splunk/03-sidecar-vs-ambient.svg"
-    caption="两种数据面形态的对比：sidecar 把 Envoy 塞进业务 Pod，ambient 把 L4 交给节点 Daemon、L7 交给独立 deployment。" >}}
+![两种数据面形态的对比：sidecar 把 Envoy 塞进业务 Pod，ambient 把 L4 交给节点 Daemon、L7 交给独立 deployment。](/images/posts/cncf/374-comprehensive-network-security-at-splunk/03-sidecar-vs-ambient.svg)
 
 ## 结论
 
 面对 Splunk Cloud 网络安全的这么多层，退后一步、审视一个请求如何穿过这些层会很有帮助。当客户端发出请求，它首先连接到 NLB，这一步会被 `VPC ACLs` 允许或阻断。然后 NLB 把请求代理到某个 ingress 节点，该节点终结 TLS 并在 L7 检查请求，决定允许还是阻断。接着 Envoy Gateway 使用 `ExtAuthZ` 校验请求，确保它被正确认证，并满足配额限制，才被放行进入集群。之后 Envoy Gateway 把请求向上游代理，Kubernetes 的 network policy 再次生效，确保这次代理是被允许的。工作负载上的上游 sidecar 检查 L7 请求，如果允许，它会解密请求并以明文发送给工作负载。
 
-{{< figure src="/images/posts/cncf/374-comprehensive-network-security-at-splunk/02-request-path.svg"
-    caption="请求路径：NLB 与 VPC ACL 决定「能不能进来」，Envoy Gateway 决定「是不是合法身份」，NetworkPolicy 决定「能不能横向到达」，sidecar 负责最后的解密投递。" >}}
+![请求路径：NLB 与 VPC ACL 决定「能不能进来」，Envoy Gateway 决定「是不是合法身份」，NetworkPolicy 决定「能不能横向到达」，sidecar 负责最后的解密投递。](/images/posts/cncf/374-comprehensive-network-security-at-splunk/02-request-path.svg)
 
 在为 Splunk 的云原生网络技术栈提供保护、同时满足这家大型企业的可扩展性需求时，每一层都需要细致的安全规划。
 

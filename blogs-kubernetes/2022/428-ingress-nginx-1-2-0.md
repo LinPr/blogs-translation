@@ -22,7 +22,7 @@
 
 ---
 
-[Ingress](/docs/concepts/services-networking/ingress/) 可能是 Kubernetes 中最容易被攻击者瞄准的组件之一。一个 Ingress 通常定义了一个暴露到互联网的 HTTP 反向代理，其中承载着多个网站，并且对 Kubernetes API 拥有某种特权访问（例如读取与 TLS 证书及其私钥相关的 Secret）。
+[Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 可能是 Kubernetes 中最容易被攻击者瞄准的组件之一。一个 Ingress 通常定义了一个暴露到互联网的 HTTP 反向代理，其中承载着多个网站，并且对 Kubernetes API 拥有某种特权访问（例如读取与 TLS 证书及其私钥相关的 Secret）。
 
 尽管它是你架构中的风险组件，它仍然是正确暴露服务最流行的方式。
 
@@ -38,19 +38,17 @@ Ingress-NGINX 参与过的安全评估发现了一个大问题：在把配置转
 
 先看看这次改动之前，一个 Ingress-NGINX 容器长什么样：
 
-{{< figure src="/images/posts/kubernetes/428-ingress-nginx-1-2-0/01-before-chroot.svg"
-    caption="改动前：NGINX 与 controller 是同一个容器里的两个进程，共享同一份文件系统、同一个 ServiceAccount token，以及同一份写入的 nginx.conf。" >}}
+![改动前：NGINX 与 controller 是同一个容器里的两个进程，共享同一份文件系统、同一个 ServiceAccount token，以及同一份写入的 nginx.conf。](/images/posts/kubernetes/428-ingress-nginx-1-2-0/01-before-chroot.svg)
 
 如你所见，提供 HTTP 代理服务的正是那个（不是 Pod，是容器！）同时监听 Ingress 对象、并写入容器卷的容器。
 
 现在，认识一下新的架构：
 
-{{< figure src="/images/posts/kubernetes/428-ingress-nginx-1-2-0/02-after-chroot.svg"
-    caption="改动后：controller 容器在启动 NGINX 时调用 chroot()，把 NGINX 关进一个只含运行所需文件的新根目录，NGINX 再也看不到 controller 的 token 与二进制。" >}}
+![改动后：controller 容器在启动 NGINX 时调用 chroot()，把 NGINX 关进一个只含运行所需文件的新根目录，NGINX 再也看不到 controller 的 token 与二进制。](/images/posts/kubernetes/428-ingress-nginx-1-2-0/02-after-chroot.svg)
 
 这一切意味着什么？简单总结就是：我们把 NGINX 服务隔离成了 controller 容器内部的一个"容器"。
 
-严格来说并不完全准确，但要想理解这里到底做了什么，最好先理解 Linux 容器（以及内核 namespace 等底层机制）是怎么工作的。你可以在 Kubernetes 术语表里读到关于 cgroups 的内容：[`cgroup`](/docs/reference/glossary/?fundamental=true#term-cgroup)，也可以在 NGINX 项目的文章 [What Are Namespaces and cgroups, and How Do They Work?](https://www.nginx.com/blog/what-are-namespaces-cgroups-how-do-they-work/) 中进一步了解 cgroups 如何与 namespace 交互。（阅读时请记住，Linux 内核 namespace 与 [Kubernetes namespace](/docs/concepts/overview/working-with-objects/namespaces/) 是两回事。）
+严格来说并不完全准确，但要想理解这里到底做了什么，最好先理解 Linux 容器（以及内核 namespace 等底层机制）是怎么工作的。你可以在 Kubernetes 术语表里读到关于 cgroups 的内容：[`cgroup`](https://kubernetes.io/docs/reference/glossary/?fundamental=true#term-cgroup)，也可以在 NGINX 项目的文章 [What Are Namespaces and cgroups, and How Do They Work?](https://www.nginx.com/blog/what-are-namespaces-cgroups-how-do-they-work/) 中进一步了解 cgroups 如何与 namespace 交互。（阅读时请记住，Linux 内核 namespace 与 [Kubernetes namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) 是两回事。）
 
 ## 少废话，要用这套新做法我需要做什么？
 
@@ -126,14 +124,13 @@ location /randomthing/ {
 
 我们知道新的 `chroot()` 机制只帮助解决了一部分风险，但即便如此，仍有人可以尝试注入命令去读取例如 `nginx.conf` 文件，并从中提取敏感信息。
 
-因此，本版本还有另一项改动（这项是 **opt-out**，即默认开启、可关闭）：*deep inspector*。我们知道有些指令或正则可被用于攻击 NGINX，所以 deep inspector 会检查 Ingress 对象的所有字段（在其 reconcile 过程中，同时也通过[validating admission webhook](/docs/reference/access-authn-authz/admission-controllers/#validatingadmissionwebhook)），以确认是否有字段包含这些危险指令。
+因此，本版本还有另一项改动（这项是 **opt-out**，即默认开启、可关闭）：*deep inspector*。我们知道有些指令或正则可被用于攻击 NGINX，所以 deep inspector 会检查 Ingress 对象的所有字段（在其 reconcile 过程中，同时也通过[validating admission webhook](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#validatingadmissionwebhook)），以确认是否有字段包含这些危险指令。
 
 Ingress controller 已经在为注解（annotation）做这件事，我们的目标是在未来的版本中把这项已有的校验迁移到 deep inspection 内部执行。
 
 你可以看看现有的规则：<https://github.com/kubernetes/ingress-nginx/blob/main/internal/ingress/inspector/rules.go>。
 
-{{< figure src="/images/posts/kubernetes/428-ingress-nginx-1-2-0/03-deep-inspect.svg"
-    caption="deep inspector 的两个入口：reconcile 时对已存储对象做一次扫描，admission webhook 在对象写进 etcd 之前拦住危险字段。" >}}
+![deep inspector 的两个入口：reconcile 时对已存储对象做一次扫描，admission webhook 在对象写进 etcd 之前拦住危险字段。](/images/posts/kubernetes/428-ingress-nginx-1-2-0/03-deep-inspect.svg)
 
 由于要对相关 Ingress 对象中的所有字符串做检查与匹配，这项新特性可能会多消耗一点 CPU。你可以用命令行参数 `--deep-inspect=false` 关闭它。
 

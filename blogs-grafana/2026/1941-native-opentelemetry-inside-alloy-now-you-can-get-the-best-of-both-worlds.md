@@ -17,13 +17,13 @@
 
 ## 导读
 
-我们是 OpenTelemetry 的坚定支持者，它已经迅速成为交付 metrics、logs、traces 乃至 profiles 的新统一标准。它是 [Alloy](/docs/alloy/latest/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 的关键组成部分——我们广受欢迎的遥测 agent——但我们也清楚，有些用户更希望获得更"原味"（vanilla）的 OpenTelemetry 体验。（全文分 5 个小节展开。）
+我们是 OpenTelemetry 的坚定支持者，它已经迅速成为交付 metrics、logs、traces 乃至 profiles 的新统一标准。它是 [Alloy](https://grafana.com/docs/alloy/latest/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 的关键组成部分——我们广受欢迎的遥测 agent——但我们也清楚，有些用户更希望获得更"原味"（vanilla）的 OpenTelemetry 体验。（全文分 5 个小节展开。）
 
 ---
 
 这就是为什么从 [v1.14.0](https://github.com/grafana/alloy/releases/tag/v1.14.0) 开始，Alloy 内含了一个实验性的 OpenTelemetry 引擎，让你可以用标准的上游 collector YAML 配置 Alloy，并运行我们内嵌的 collector 发行版。该功能需要主动开启（opt-in）且完全向后兼容，因此除非你启用 OpenTelemetry 引擎，否则现有的 Alloy 配置不会发生任何变化。
 
-这是我们让 Alloy 更 OpenTelemetry 原生（OpenTelemetry-native）的众多步骤中的第一步，确保用户既能获得 OpenTelemetry 标准的收益与可靠性，也能[享受 Alloy 已有的优势](/blog/alloy-one-year/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)。
+这是我们让 Alloy 更 OpenTelemetry 原生（OpenTelemetry-native）的众多步骤中的第一步，确保用户既能获得 OpenTelemetry 标准的收益与可靠性，也能[享受 Alloy 已有的优势](https://grafana.com/blog/alloy-one-year/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)。
 
 ## 关于术语的说明
 
@@ -36,9 +36,9 @@
 
 ## 为什么这很重要
 
-自从我们将近两年前[推出 Alloy](/blog/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 以来，它就把 Prometheus 原生能力与对 OpenTelemetry 生态不断增长的支持结合了起来。Alloy 构建在久经考验的 Prometheus 工作流之上，提供[精选组件](/docs/alloy/latest/reference/components/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)，这些组件包含性能优化，并与 Grafana 的可观测性栈紧密集成。
+自从我们将近两年前[推出 Alloy](https://grafana.com/blog/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 以来，它就把 Prometheus 原生能力与对 OpenTelemetry 生态不断增长的支持结合了起来。Alloy 构建在久经考验的 Prometheus 工作流之上，提供[精选组件](https://grafana.com/docs/alloy/latest/reference/components/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)，这些组件包含性能优化，并与 Grafana 的可观测性栈紧密集成。
 
-今天，Alloy 已经把大量上游 [OpenTelemetry Collector 组件](/docs/alloy/latest/reference/components/otelcol/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)与它自己的 Prometheus 原生组件一起打包和封装，提供一个把开放标准与面向生产的增强融合起来的精选发行版。
+今天，Alloy 已经把大量上游 [OpenTelemetry Collector 组件](https://grafana.com/docs/alloy/latest/reference/components/otelcol/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)与它自己的 Prometheus 原生组件一起打包和封装，提供一个把开放标准与面向生产的增强融合起来的精选发行版。
 
 OpenTelemetry 引擎在此基础上进一步扩展，解锁更广泛的上游 OpenTelemetry Collector 组件，并让 Alloy 能够端到端运行原生 OpenTelemetry pipeline。
 
@@ -58,7 +58,7 @@ OpenTelemetry 引擎在此基础上进一步扩展，解锁更广泛的上游 Op
 
 除非你主动开启，否则什么都不会变！
 
-你当前的 Alloy 部署与工作流完全保持现状。如果你想试验，可以在[这里](/docs/alloy/latest/set-up/otel_engine/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)找到一些上手示例。如果你已经在跑默认引擎工作负载，也可以利用 Alloy 引擎扩展，让基于 OpenTelemetry 引擎的 pipeline 与基于默认引擎的 pipeline 并行运行。
+你当前的 Alloy 部署与工作流完全保持现状。如果你想试验，可以在[这里](https://grafana.com/docs/alloy/latest/set-up/otel_engine/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text)找到一些上手示例。如果你已经在跑默认引擎工作负载，也可以利用 Alloy 引擎扩展，让基于 OpenTelemetry 引擎的 pipeline 与基于默认引擎的 pipeline 并行运行。
 
 而如果你在用 Alloy 处理 Prometheus metrics，默认引擎里的一流支持依然可以继续使用。
 
@@ -66,7 +66,7 @@ OpenTelemetry 引擎在此基础上进一步扩展，解锁更广泛的上游 Op
 
 ## 路线图与预期
 
-我们正在努力缩小两个引擎在能力与稳定性上的差距——包括 [Fleet Management](/docs/grafana-cloud/send-data/fleet-management/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 与支持类辅助工具等方向——以便客户无论选择哪个引擎都能获得一致的运营体验。
+我们正在努力缩小两个引擎在能力与稳定性上的差距——包括 [Fleet Management](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/?pg=native-opentelemetry-inside-alloy-now-you-can-get-the-best-of-both-worlds&plcmt=in-text) 与支持类辅助工具等方向——以便客户无论选择哪个引擎都能获得一致的运营体验。
 
 我们欢迎早期用户就生产可用性所需的组件与行为提出反馈；你的输入会帮助塑造前进路径。如果遇到问题或有疑问，请在 [Alloy 仓库](https://github.com/grafana/alloy)提交 issue，并打上 `opentelemetry engine` 标签。
 

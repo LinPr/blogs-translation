@@ -87,7 +87,7 @@ Service Mesh 项目的主要目标之一，是让 service owner 做到零配置�
 
 一条请求在 mesh 里要依次穿过三个各带独立超时/重试策略的连接池：
 
-{{< figure src="/images/posts/cncf/092-service-mesh-is-still-hard/01-connection-pools.svg" caption="三个连接池各自持有独立的连接级超时、重试与熔断配置，任何一段的语义被误设，表现出来的都像是「mesh 背锅」的偶发超时。" >}}
+![三个连接池各自持有独立的连接级超时、重试与熔断配置，任何一段的语义被误设，表现出来的都像是「mesh 背锅」的偶发超时。](/images/posts/cncf/092-service-mesh-is-still-hard/01-connection-pools.svg)
 
 #### 结论
 

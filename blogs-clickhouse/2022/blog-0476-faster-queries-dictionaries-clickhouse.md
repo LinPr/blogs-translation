@@ -304,7 +304,7 @@ LIMIT 5
 
 这就好多了！关键在于我们能够利用子查询带来的优化，享受它用上 `country_code` 主键的好处。父查询随后能把 `noaa` 表的读取限制在那些返回的 station id 上，同样利用它的主键把数据读取量降到最低。最后，`dictGet` 只需要对最终的 5 行执行，用来取 `name` 和 `location`。我们把这条路径可视化如下：
 
-{{< figure src="/images/posts/clickhouse/blog-0476-faster-queries-dictionaries-clickhouse/01-flow.svg" caption="子查询先用 stations 的 country_code 主键裁出 station_id 集合，父查询用同一集合裁 noaa 的扫描范围，最后只对结果里的 5 行用 dictGet 从内存字典补齐 name 和 location。" >}}
+![子查询先用 stations 的 country_code 主键裁出 station_id 集合，父查询用同一集合裁 noaa 的扫描范围，最后只对结果里的 5 行用 dictGet 从内存字典补齐 name 和 location。](/images/posts/clickhouse/blog-0476-faster-queries-dictionaries-clickhouse/01-flow.svg)
 
 有经验的字典用户可能会想试试别的写法。比如我们可以：
 

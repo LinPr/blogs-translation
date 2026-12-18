@@ -42,8 +42,7 @@ CoreDNS 是一个通用的权威 DNS 服务器，它与 Kubernetes 的集成向�
 
 在 CoreDNS 中，所有这些功能都在单个容器内完成，运行的是一个用 Go 编写的进程。启用的不同插件复现（并增强）了 kube-dns 中的功能。
 
-{{< figure src="/images/posts/kubernetes/222-coredns-ga-for-kubernetes-cluster-dns/01-kubedns-vs-coredns.svg"
-    caption="两种实现的容器边界：kube-dns 把缓存、权威应答、指标拆在三个容器里，跨边界的能力组合做不到；CoreDNS 把它们编成同一进程内的插件链。" >}}
+![两种实现的容器边界：kube-dns 把缓存、权威应答、指标拆在三个容器里，跨边界的能力组合做不到；CoreDNS 把它们编成同一进程内的插件链。](/images/posts/kubernetes/222-coredns-ga-for-kubernetes-cluster-dns/01-kubedns-vs-coredns.svg)
 
 ## 配置 CoreDNS
 
@@ -51,7 +50,7 @@ CoreDNS 是一个通用的权威 DNS 服务器，它与 Kubernetes 的集成向�
 
 在 CoreDNS 中，你同样可以修改 ConfigMap 来调整 CoreDNS 的 [Corefile](https://coredns.io/2017/07/23/corefile-explained/)，从而改变服务发现的工作方式。这份 Corefile 配置提供的选项远超你在 kube-dns 中能见到的，因为它是 CoreDNS 用来配置所有功能的主配置文件，甚至包括那些与 Kubernetes 无关的功能。
 
-用 `kubeadm` 从 kube-dns 升级到 CoreDNS 时，你现有的 ConfigMap 会被用来为你生成定制化的 Corefile，其中包含 stub domain、federation 与 upstream nameserver 的全部配置。详见[使用 CoreDNS 做服务发现](/docs/tasks/administer-cluster/coredns/)。
+用 `kubeadm` 从 kube-dns 升级到 CoreDNS 时，你现有的 ConfigMap 会被用来为你生成定制化的 Corefile，其中包含 stub domain、federation 与 upstream nameserver 的全部配置。详见[使用 CoreDNS 做服务发现](https://kubernetes.io/docs/tasks/administer-cluster/coredns/)。
 
 ## Bug 修复与增强
 

@@ -23,7 +23,7 @@
 
 > 💡 **译注**：Intrepid Sea, Air & Space Museum 位于纽约曼哈顿哈德逊河 86 号码头，主体是二战航母 USS Intrepid（CV-11）。2012 年航天飞机 Enterprise 被移交至此，停放在甲板上搭建的展馆里——这就是原文那句「船上还有 Enterprise 飞船」的由来。选这种场地开会，本身就说明当时的 GrafanaCon 想把「工程会议」办出仪式感。
 
-{{< figure src="/images/posts/grafana/034-grafanacon-2016-videos-available/01-conference-growth.svg" caption="GrafanaCon 三年形态对比：2015 年还是单场 meetup，2016 年扩成两天、30 场演讲的正式会议，2017 年只给了「还会办」的承诺。" >}}
+![GrafanaCon 三年形态对比：2015 年还是单场 meetup，2016 年扩成两天、30 场演讲的正式会议，2017 年只给了「还会办」的承诺。](/images/posts/grafana/034-grafanacon-2016-videos-available/01-conference-growth.svg)
 
 活动很成功：与会者和赞助商看起来都满意，演讲有意思，会后的 party 也很受欢迎。就我个人而言，最有感触的是看到 Grafana 社区变得这么大，并且有机会和那么多以独特方式使用 Grafana 的用户与公司交流。能见到一些重要的 Grafana 贡献者也很好，比如 [Utkarsh Bhatnagar](https://github.com/utkarshcmu) 和 [Mitsuhiro Tanda](https://github.com/mtanda)。
 

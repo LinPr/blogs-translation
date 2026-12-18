@@ -25,7 +25,7 @@
 
 ### Puppet Kubernetes 模块
 
-Puppet Kubernetes 模块目前假定你已经有一个[跑起来的](/docs/tutorials/kubernetes-basics/) Kubernetes 集群；它的关注点是管理 Kubernetes 里的资源，比如 Pod、Replication Controller 和 Service，而（还）不是管理底层的 kubelet 或 etcd 服务。下面这段代码用 Puppet 的 DSL 描述了一个 Pod：
+Puppet Kubernetes 模块目前假定你已经有一个[跑起来的](https://kubernetes.io/docs/tutorials/kubernetes-basics/) Kubernetes 集群；它的关注点是管理 Kubernetes 里的资源，比如 Pod、Replication Controller 和 Service，而（还）不是管理底层的 kubelet 或 etcd 服务。下面这段代码用 Puppet 的 DSL 描述了一个 Pod：
 
 ```
 kubernetes_pod { 'sample-pod':
@@ -70,7 +70,7 @@ guestbook { 'myguestbook':
 
 下图是这层关系的结构——Puppet 清单经由模块翻译成 Kubernetes API 调用，而同一个 API 也可以被 kubectl 直接驱动：
 
-{{< figure src="/images/posts/kubernetes/044-managing-kubernetes-pods-services-and-replication-controllers-with-puppet/01-flow.svg" caption="Puppet 清单先被展开成 API 对象，再由模块翻译成对 Kubernetes API 的调用；kubectl 走的是同一条 API 通道，因此两种方式可以并存。" >}}
+![Puppet 清单先被展开成 API 对象，再由模块翻译成对 Kubernetes API 的调用；kubectl 走的是同一条 API 通道，因此两种方式可以并存。](/images/posts/kubernetes/044-managing-kubernetes-pods-services-and-replication-controllers-with-puppet/01-flow.svg)
 
 ### 结论
 

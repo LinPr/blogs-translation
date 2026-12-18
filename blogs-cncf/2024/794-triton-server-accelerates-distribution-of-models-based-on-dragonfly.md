@@ -31,8 +31,7 @@ Dragonfly 可以借助 P2P 技术消除存储的带宽限制，从而加速文�
 
 下图标出一次模型加载请求的改道过程：
 
-{{< figure src="/images/posts/cncf/794-triton-server-accelerates-distribution-of-models-based-on-dragonfly/01-load-path.svg"
-    caption="模型加载请求的改道：Triton 的 Repository Agent 把对对象存储的下载交给本机 dfdaemon 的 HTTP proxy，再由 Dragonfly Scheduler 决定从哪些 peer 取块、只有缺失的块才回源。" >}}
+![模型加载请求的改道：Triton 的 Repository Agent 把对对象存储的下载交给本机 dfdaemon 的 HTTP proxy，再由 Dragonfly Scheduler 决定从哪些 peer 取块、只有缺失的块才回源。](/images/posts/cncf/794-triton-server-accelerates-distribution-of-models-based-on-dragonfly/01-load-path.svg)
 
 ### 前置条件
 
@@ -488,8 +487,7 @@ Image '/workspace/images/mug.jpg':
 
 下图把这四种取数路径并列出来，它们是理解测试结果的坐标系：
 
-{{< figure src="/images/posts/cncf/794-triton-server-accelerates-distribution-of-models-based-on-dragonfly/02-download-scenarios.svg"
-    caption="四种下载场景：直连对象存储是基线，Dragonfly 冷启动仍需回源，真正拉开差距的是命中远端 peer 与命中本地 peer 这两条 P2P 路径。" >}}
+![四种下载场景：直连对象存储是基线，Dragonfly 冷启动仍需回源，真正拉开差距的是命中远端 peer 与命中本地 peer 这两条 P2P 路径。](/images/posts/cncf/794-triton-server-accelerates-distribution-of-models-based-on-dragonfly/02-download-scenarios.svg)
 
 测试结果表明，Triton 与 Dragonfly 的集成能有效缩短文件下载时间。要注意这次测试是单机测试，也就是说在缓存命中的情况下，性能瓶颈在磁盘上。如果把 Dragonfly 部署到多台机器上做 P2P 下载，模型的下载速度会更快。
 

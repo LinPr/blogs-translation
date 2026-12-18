@@ -29,8 +29,7 @@
 
 下图对比了两者在日常负担上的差别：
 
-{{< figure src="/images/posts/cncf/1101-migrating-from-diy-elk-to-a-full-saas-platform/01-elk-vs-saas.svg"
-    caption="自建 ELK 的隐性成本集中在「人」这一侧：扩容、补丁、rebalance、合规举证都要团队自己扛；SaaS 平台把这些变成服务商的后台工作。" >}}
+![自建 ELK 的隐性成本集中在「人」这一侧：扩容、补丁、rebalance、合规举证都要团队自己扛；SaaS 平台把这些变成服务商的后台工作。](/images/posts/cncf/1101-migrating-from-diy-elk-to-a-full-saas-platform/01-elk-vs-saas.svg)
 
 ## 团队使用 DIY ELK 时常见的问题
 
@@ -66,8 +65,7 @@
 
 下图把文中给出的 7 步压缩成一条可执行的路径：
 
-{{< figure src="/images/posts/cncf/1101-migrating-from-diy-elk-to-a-full-saas-platform/02-migration-phases.svg"
-    caption="把文中 7 步并成 6 个阶段：先用一小部分数据并行验证（阶段 2），再按系统灰度搬（阶段 3），最后才下线 ELK（阶段 6）。" >}}
+![把文中 7 步并成 6 个阶段：先用一小部分数据并行验证（阶段 2），再按系统灰度搬（阶段 3），最后才下线 ELK（阶段 6）。](/images/posts/cncf/1101-migrating-from-diy-elk-to-a-full-saas-platform/02-migration-phases.svg)
 
 ### **以下是可作为基线、确保迁移平稳的关键步骤：**
 

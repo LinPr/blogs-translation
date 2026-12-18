@@ -16,7 +16,7 @@
 
 ## 导读
 
-各位……我超激动，因为我终于做了一项在我技术愿望清单上的事。上周，我开始把 [OpenTelemetry Demo App](/docs/demo/) 的 [Helm Charts](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/146b47dd310628c8a8d0b0a19ff1e813560b2599/charts/opentelemetry-demo?from_branch=main) 翻译成 [HashiCorp](https://hashicorp.com) [Nomad][] 的 job spec。今天我将谈谈如何用我最爱的 Hashi-in-a-box 工具 [HashiQube](https://rubiksqube.com/#/) 在 Nomad 上运行 OpenTelemetry Demo App。（全文分 4 个小节展开。）
+各位……我超激动，因为我终于做了一项在我技术愿望清单上的事。上周，我开始把 [OpenTelemetry Demo App](https://opentelemetry.io/docs/demo/) 的 [Helm Charts](https://github.com/open-telemetry/opentelemetry-helm-charts/tree/146b47dd310628c8a8d0b0a19ff1e813560b2599/charts/opentelemetry-demo?from_branch=main) 翻译成 [HashiCorp](https://hashicorp.com) [Nomad][] 的 job spec。今天我将谈谈如何用我最爱的 Hashi-in-a-box 工具 [HashiQube](https://rubiksqube.com/#/) 在 Nomad 上运行 OpenTelemetry Demo App。（全文分 4 个小节展开。）
 
 ---
 
@@ -33,7 +33,7 @@
 继续之前，我假设你对以下内容有基本了解：
 
 - **[Nomad][]**。若不了解，可看我写的 [Nomad 入门帖](https://storiesfromtheherd.com/just-in-time-nomad-80f57cd403ca)。[Daniela Baron](https://danielabaron.me) 的[这篇博文](https://danielabaron.me/blog/nomad-tips-and-tricks/)也很棒。
-- **[可观测性](/docs/concepts/observability-primer/#what-is-observability)**（o11y）和 **[OpenTelemetry](/docs/what-is-opentelemetry/)**（OTel）。若不了解，请看 [Observability primer](/docs/concepts/observability-primer/)。
+- **[可观测性](https://opentelemetry.io/docs/concepts/observability-primer/#what-is-observability)**（o11y）和 **[OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/)**（OTel）。若不了解，请看 [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)。
 
 ### 前置条件
 
@@ -254,7 +254,7 @@ Demo App 自带两个 Grafana dashboard，展示用 OpenTelemetry 发射的 Metr
 
 ## 最后的感想
 
-好了，各位，就是这样！你现在有了一个把 [OpenTelemetry Demo App](/docs/demo/kubernetes-deployment/)（一个运行 OpenTelemetry 的多微服务应用）部署到 HashiCorp Nomad 的示例。主要亮点：
+好了，各位，就是这样！你现在有了一个把 [OpenTelemetry Demo App](https://opentelemetry.io/docs/demo/kubernetes-deployment/)（一个运行 OpenTelemetry 的多微服务应用）部署到 HashiCorp Nomad 的示例。主要亮点：
 
 - 我们用 [HashiQube](https://github.com/avillela/hashiqube) 通过 Nomad 在 Docker 中搭建了本地 HashiCorp 环境，从而能用 [Traefik](https://traefik.io) 作为负载均衡器在 Nomad 上运行 OTel Demo App。
 - 我们通过访问 [frontendproxy](https://github.com/avillela/nomad-conversions/blob/cefe9b9b12d84fb47be8aa5fc67b1b221b7b599b/otel-demo-app/jobspec/frontendproxy.nomad) 暴露的以下服务，看到了 OTel Demo App 的实际运行：[Web 商店](http://otel-demo.localhost/)、[Grafana](http://otel-demo.localhost/grafana/)、[Jaeger](http://otel-demo.localhost/jaeger/ui)、[Feature Flags UI](http://otel-demo.localhost/feature/) 和 [Load Generator UI](http://otel-demo.localhost/loadgen/)。
@@ -273,7 +273,7 @@ Peace, love, and code. 🦄 🌈 💫
 
 ---
 
-OpenTelemetry 社区始终欢迎贡献！[加入我们](/community/#special-interest-groups)！如果你用 Mastodon，请关注 [OpenTelemetry on Mastodon](https://fosstodon.org/@opentelemetry)。
+OpenTelemetry 社区始终欢迎贡献！[加入我们](https://opentelemetry.io/community/#special-interest-groups)！如果你用 Mastodon，请关注 [OpenTelemetry on Mastodon](https://fosstodon.org/@opentelemetry)。
 
 [Luiz]:
   https://open.spotify.com/episode/7ww8y3fy49MgEbcyFGvsNV?si=BMvp8u-dRgyPEkTkYxfDAA

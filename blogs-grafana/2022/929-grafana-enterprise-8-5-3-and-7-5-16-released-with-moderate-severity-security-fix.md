@@ -24,30 +24,30 @@
 
 v8.5.3 版本仅包含安全修复：
 
-- [下载 Grafana Enterprise 8.5.3](/grafana/download/8.5.3?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [下载 Grafana Enterprise 8.5.3](https://grafana.com/grafana/download/8.5.3?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)
 
 v7.5.16 版本仅包含安全修复：
 
-- [下载 Grafana Enterprise 7.5.16](/grafana/download/7.5.16?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [下载 Grafana Enterprise 7.5.16](https://grafana.com/grafana/download/7.5.16?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)
 
 ## **SSRF——通过 HTTP 重定向绕过数据源网络限制**（[CVE-2022-29170](https://github.com/grafana/grafana/security/advisories/GHSA-9rrr-6fq2-4f99)）
 
 ### 概述
 
-5 月 2 日，在一次内部安全审计中，我们发现了一个安全漏洞，它影响使用了[请求安全](/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#request-security)功能的 Grafana Enterprise 实例。
+5 月 2 日，在一次内部安全审计中，我们发现了一个安全漏洞，它影响使用了[请求安全](https://grafana.com/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#request-security)功能的 Grafana Enterprise 实例。
 
 #### 前置条件
 
 要在 Grafana Enterprise 上复现该漏洞，需同时满足以下条件：
 
-- [请求安全允许列表](/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#allow-list)功能配置了至少一个 `host_allow_list` 或 `host_deny_list`。
+- [请求安全允许列表](https://grafana.com/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#allow-list)功能配置了至少一个 `host_allow_list` 或 `host_deny_list`。
 - 存在向 Grafana 添加一个会返回 HTTP 重定向的自定义数据源的可能性。
 
-[请求安全允许列表](/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#allow-list)允许用户以这样的方式配置 Grafana：使实例完全不调用外部主机，或只调用指定的主机。该漏洞允许用户绕过这些安全配置——只要运行在允许主机上的恶意数据源返回一个指向被禁止主机的 HTTP 重定向即可。
+[请求安全允许列表](https://grafana.com/docs/grafana/latest/enterprise/request-security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text#allow-list)允许用户以这样的方式配置 Grafana：使实例完全不调用外部主机，或只调用指定的主机。该漏洞允许用户绕过这些安全配置——只要运行在允许主机上的恶意数据源返回一个指向被禁止主机的 HTTP 重定向即可。
 
 我们已为该问题申请到 CVE-2022-29170。对于 Grafana Enterprise 7.4.0-beta1 到 8.5.2 版本，该漏洞的 CVSS 评分为 6.6 中危（CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:N/A:L）。
 
-[Grafana OSS](/oss/?pg=blog&plcmt=body-txt) 以及 [Grafana Cloud](/cloud?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text) 不受该漏洞影响。
+[Grafana OSS](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 以及 [Grafana Cloud](https://grafana.com/cloud?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text) 不受该漏洞影响。
 
 > 💡 **译注**：为什么一次重定向就能绕过白名单？因为请求安全的校验发生在「请求发起时」——它检查目标 URL 的主机是否在允许列表内，通过后才建立连接。但客户端跟随重定向时，会拿着 `Location` 头里的新地址再发一次请求；如果这一步不重新做同样的校验，白名单位的检查就被跳过了。SSRF 防护里这类「二次请求」是最常见的漏口，同类的还有 DNS 重绑定与连接池复用。也正因为绕过发生在授权边界之外（从受信主机跳到了不受信主机），CVSS 向量里 `S:C`（Scope: Changed）成立、机密性影响为 `C:H`——攻击者能借 Grafana 的身份去读本该禁止访问的内网服务。
 
@@ -65,8 +65,7 @@ Grafana Enterprise 7.4.0-beta1 至 8.5.2
 
 以下是从我们最初得知该问题起的详细时间线。所有时间均为 UTC。
 
-{{< figure src="/images/posts/grafana/929-grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix/01-disclosure-timeline.svg"
-    caption="CVE-2022-29170 的协同披露节奏：发现与确认集中在 5 月 2 日，私有版本 3 天后交付托管厂商，再隔 14 天才对公众披露。" >}}
+![CVE-2022-29170 的协同披露节奏：发现与确认集中在 5 月 2 日，私有版本 3 天后交付托管厂商，再隔 14 天才对公众披露。](/images/posts/grafana/929-grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix/01-disclosure-timeline.svg)
 
 - 2022-05-02 内部上报了一个与 Grafana Enterprise 请求安全功能相关的潜在问题
 - 2022-05-02 12:33 问题升级，漏洞被确认可复现
@@ -78,13 +77,13 @@ Grafana Enterprise 7.4.0-beta1 至 8.5.2
 
 ## 上报安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[上报安全问题页面](/legal/report-a-security-issue/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[上报安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，其摘要、修复与缓解细节都会发布在那里。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，其摘要、修复与缓解细节都会发布在那里。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-enterprise-8-5-3-and-7-5-16-released-with-moderate-severity-security-fix&plcmt=in-text)。
 
 ---
 

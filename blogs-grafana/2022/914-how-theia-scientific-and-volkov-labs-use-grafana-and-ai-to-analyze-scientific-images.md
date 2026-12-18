@@ -29,7 +29,7 @@
 
 近来，人们一直在努力把数字显微工作流改造成「一次点击就释放一个 AI 算法」。在材料科学里，它可能是寻找纳米尺度上的缺陷，比如多余或缺失的材料；在医学研究里，它可能是在 MRI 中找到一个肿瘤细胞。帮助自动驾驶汽车在眨眼间发现并量化特征的，正是同一类算法。这些工作已经证明，达到接近人的表现是可行的；但到目前为止，还没有一个广泛可用的方案真正实现科学图像的「一键 AI 分析」——也没有任何一个方案能在显微镜运行的同时提供实时的量化和可视化。
 
-[Theia Scientific](https://www.theiascientific.com/)（科学仪器的边缘计算架构、数据分析与 AI 模型开发方面的专家）与 [Volkov Labs](https://volkovlabs.com/)（专做 [Grafana](/oss/?pg=blog&plcmt=body-txt) 定制插件开发的机构）联手来改变这一点。我们打造了 Theiascope™ 平台，其中包含一个专为 AI 增强显微设计的应用，让任何数字显微镜上都能做实时分析。
+[Theia Scientific](https://www.theiascientific.com/)（科学仪器的边缘计算架构、数据分析与 AI 模型开发方面的专家）与 [Volkov Labs](https://volkovlabs.com/)（专做 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 定制插件开发的机构）联手来改变这一点。我们打造了 Theiascope™ 平台，其中包含一个专为 AI 增强显微设计的应用，让任何数字显微镜上都能做实时分析。
 
 这个应用最初的原型是一个独立的 Web 应用，简单网站与 REST API 紧密集成，另起一个独立的 Grafana 实例负责可视化与作图。做实验时不停地在两个独立应用之间切换很不方便，于是 Theia Scientific 把 AI 模型管理和图像采集界面迁进了 Grafana，用一个统一界面换取更好的用户体验（UX）。
 
@@ -45,8 +45,7 @@ Theia 应用构建在 Grafana 平台之上。它提供了与 REST API 交互所�
 
 下图是这条实时链路：
 
-{{< figure src="/images/posts/grafana/914-how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/01-data-path.svg"
-    caption="Theiascope 的实时数据链路：帧经 Web 协议采集后写入 PostgreSQL，Theia REST API 读帧并做 AI 推理与量化，结果以 bounding box 叠加在 Grafana 面板里。" >}}
+![Theiascope 的实时数据链路：帧经 Web 协议采集后写入 PostgreSQL，Theia REST API 读帧并做 AI 推理与量化，结果以 bounding box 叠加在 Grafana 面板里。](/images/posts/grafana/914-how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/01-data-path.svg)
 
 ![Theia Application 插件在 Grafana 中的架构图](https://a-us.storyblok.com/f/1022730/e763c53f98/theia-scientific-diagram.jpg)
 
@@ -62,8 +61,7 @@ Theia 应用构建在 Grafana 平台之上。它提供了与 REST API 交互所�
 
 下图是这五块面板拼出来的整体形态：
 
-{{< figure src="/images/posts/grafana/914-how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/02-plugin-anatomy.svg"
-    caption="Theia 应用插件的组成：一个 data source 承担与 REST API 的全部交互，能力拆成五个可自由摆放的面板，因此每个用户都能拼出自己的操作台。" >}}
+![Theia 应用插件的组成：一个 data source 承担与 REST API 的全部交互，能力拆成五个可自由摆放的面板，因此每个用户都能拼出自己的操作台。](/images/posts/grafana/914-how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/02-plugin-anatomy.svg)
 
 ![用自定义面板构建的 Grafana dashboard：操作电子显微镜时同时跑三个 AI 模型，颜色编码由用户按实验和模型自行指定](https://a-us.storyblok.com/f/1022730/1fd3b211bd/theia3.png)
 
@@ -73,7 +71,7 @@ Theia 应用构建在 Grafana 平台之上。它提供了与 REST API 交互所�
 
 Theia 应用使用了以下 Grafana 社区插件：
 
-- [Calendar 插件](/grafana/plugins/marcusolsson-calendar-panel/?pg=blog&plcmt=body-txt)，用来查看当月的实验排期。
+- [Calendar 插件](https://grafana.com/grafana/plugins/marcusolsson-calendar-panel/?pg=blog&plcmt=body-txt)，用来查看当月的实验排期。
 - [Environment Data Source](https://volkovlabs.io/plugins/volkovlabs-env-datasource/)，用来从运行时环境中读取环境变量。
 
 ![首页的 Calendar 面板，可以查看当月使用 Theia 应用的各次显微实验](https://a-us.storyblok.com/f/1022730/1377563e3e/theia4.png)
@@ -114,7 +112,7 @@ Navigation 面板提供了一排类似视频播放器的工具栏按钮。用户
 
 把 Grafana 用于分布式和/或嵌入式应用是一个不常见的用法。正因如此，社区此前并未提供一些对部署在网络受限环境的边缘设备上至关重要的组件——而 Theiascope 平台正属于这类应用。使用尖端显微镜的研发实验室的运行环境也有同样的问题。我们遇到的一个具体问题是：dashboard 无法访问环境变量，因而无法识别设备、看到分配给设备的参数。为填补这个空白，我们开发了 [Environment Data Source](https://volkovlabs.io/plugins/volkovlabs-env-datasource/)，它把环境变量返回给 dashboard，以便展示或作为变量来取数据。
 
-Theia 应用由多个容器组成，它们协同工作。其中一些容器会暴露 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标，但我们希望能更细致地观察正在运行的 AI 模型和资源使用情况，以便帮助客户排查出现的问题。我们正在开发额外的数据源，准备好之后会与社区分享。
+Theia 应用由多个容器组成，它们协同工作。其中一些容器会暴露 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标，但我们希望能更细致地观察正在运行的 AI 模型和资源使用情况，以便帮助客户排查出现的问题。我们正在开发额外的数据源，准备好之后会与社区分享。
 
 > 💡 **译注**：注意这里踩的坑都和「Grafana 是被当作 SaaS 设计的」有关。标准部署里，dashboard 跑在 Grafana 服务端、数据源也在服务端，所以「设备本地有哪些环境变量」既不是数据源也不在浏览器里，只能自己写一个 data source 去读容器环境变量；同理 NTP 在隔离网络里不可用，才需要面板专门显示浏览器与设备之间的钟差。把 Grafana 当应用框架用，这类「平台假设」就是主要成本。
 
@@ -130,9 +128,9 @@ Theia 原型设计完成后，应用只用了不到两个月就做出来——�
 
 本材料基于美国能源部科学办公室核能办公室 Award Number DE-SC0021936 支持的工作。
 
-*想了解更多关于 Theia 的信息，可以看 [Field 和 Volkov 在 GrafanaCONline 2022 的分享](/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)，时间是 6 月 15 日。*
+*想了解更多关于 Theia 的信息，可以看 [Field 和 Volkov 在 GrafanaCONline 2022 的分享](https://grafana.com/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)，时间是 6 月 15 日。*
 
-*了解 GrafanaCONline 2022 的所有活动——并免费注册！——[点这里](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)。*
+*了解 GrafanaCONline 2022 的所有活动——并免费注册！——[点这里](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)。*
 
 ---
 

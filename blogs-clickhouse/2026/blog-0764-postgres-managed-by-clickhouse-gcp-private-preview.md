@@ -48,8 +48,7 @@
 - **原生 CDC 进 ClickHouse**，走 GCP 原生网络，没有跨云跳转
 - [**pg_clickhouse**](https://clickhouse.com/docs/products/managed-postgres/extensions/pg_clickhouse/introduction)，让你的应用通过一条 Postgres 连接同时查询两个引擎
 
-{{< figure src="/images/posts/clickhouse/blog-0764-postgres-managed-by-clickhouse-gcp-private-preview/01-flow.svg"
-    caption="GCP 上的数据路径：应用读写同 region 的 Postgres，ClickPipes 在同一 region 内做 CDC，复制进同样位于该 region 的 ClickHouse Cloud，跨云跳转与出口流量随之消失。" >}}
+![GCP 上的数据路径：应用读写同 region 的 Postgres，ClickPipes 在同一 region 内做 CDC，复制进同样位于该 region 的 ClickHouse Cloud，跨云跳转与出口流量随之消失。](/images/posts/clickhouse/blog-0764-postgres-managed-by-clickhouse-gcp-private-preview/01-flow.svg)
 
 ![](https://clickhouse.com/uploads/managed_postgres_gcp_sep2026_image1_7afa326329.png)
 

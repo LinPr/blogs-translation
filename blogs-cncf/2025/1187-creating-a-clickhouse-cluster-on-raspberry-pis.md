@@ -191,8 +191,7 @@ helm upgrade cilium cilium/cilium --version 1.16.5 \
 
 下图是整个集群的最终形态：
 
-{{< figure src="/images/posts/cncf/1187-creating-a-clickhouse-cluster-on-raspberry-pis/01-topology.svg"
-    caption="三块 Pi 5 的最终拓扑：pi1 兼作控制面，三个节点各跑一个 Keeper 副本，ClickHouse 部署 2 个数据副本；Cilium 负责 Pod 网络、替代 kube-proxy，并通过 L2 宣告为 LoadBalancer Service 分配 External IP。" >}}
+![三块 Pi 5 的最终拓扑：pi1 兼作控制面，三个节点各跑一个 Keeper 副本，ClickHouse 部署 2 个数据副本；Cilium 负责 Pod 网络、替代 kube-proxy，并通过 L2 宣告为 LoadBalancer Service 分配 External IP。](/images/posts/cncf/1187-creating-a-clickhouse-cluster-on-raspberry-pis/01-topology.svg)
 
 ## 第 3 步：安装 Altinity Operator
 

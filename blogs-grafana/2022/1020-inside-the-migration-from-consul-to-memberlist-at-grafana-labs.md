@@ -23,22 +23,21 @@
 
 这篇文章要讨论的相关组件是**哈希环**。先要理解一点：环本身不是一个部署的进程，而是 Mimir/Loki 的各项服务「加入」环，从而获得该环负载的一个子集（我们把这部分环上的份额称为一组 **token**）。对某个组件的副本做扩容或缩容，会导致 token 大小重新计算，并在新的副本数量之间重新洗牌负载。
 
-这些环由[键值](https://github.com/grafana/dskit/blob/402124111943363491ece898d93f26fc06d49aef/ring/ring.go#L125)存储支撑。在我们的场景里用的是 Consul，更早的时候用过 etcd。不过我们当时只跑了一个 Consul 实例，原因写在[我们如何在 Grafana Labs（滥用）使用 Hashicorp 的 Consul](/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章里。
+这些环由[键值](https://github.com/grafana/dskit/blob/402124111943363491ece898d93f26fc06d49aef/ring/ring.go#L125)存储支撑。在我们的场景里用的是 Consul，更早的时候用过 etcd。不过我们当时只跑了一个 Consul 实例，原因写在[我们如何在 Grafana Labs（滥用）使用 Hashicorp 的 Consul](https://grafana.com/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章里。
 
 我们服务的各个副本会周期性地发送心跳消息，以维持在环中的健康状态。环条目——它包含某个副本所知的、关于环上所有成员的全部信息——也会定期通过 gossip 发送出去。在把一个副本在环中的条目标记为不健康之前，允许连续错过多次心跳。举例来说，后端 KV 存储可以在一段时间内不可用，而 Mimir/Loki 集群的存活状态还不受影响。
 
-即便我们做了各种配置微调来减少对 Consul 的「滥用」，仍然撞上了它在我们所需负载下的性能上限。部分原因是我们使用了[比较并交换（CAS）](https://en.wikipedia.org/wiki/Compare-and-swap)，以及由此产生的大量额外读请求。（[我们如何用 gossip 提升 Cortex 与 Loki 的可用性](/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章有更详细的说明。）
+即便我们做了各种配置微调来减少对 Consul 的「滥用」，仍然撞上了它在我们所需负载下的性能上限。部分原因是我们使用了[比较并交换（CAS）](https://en.wikipedia.org/wiki/Compare-and-swap)，以及由此产生的大量额外读请求。（[我们如何用 gossip 提升 Cortex 与 Loki 的可用性](https://grafana.com/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章有更详细的说明。）
 
 于是就有了 memberlist——Consul 底层使用的、实现 [gossip 协议](https://en.wikipedia.org/wiki/Gossip_protocol) 的后端库。为了消除 Consul 这个单点，我们扩展了自己的 ring 库，让它用 memberlist 的 gossip 作为支撑的键值存储。我们通过把配置默认值调到比较贴合自身用例的状态、并使用较短的 gossip 间隔，来缓解 gossip 协议天生的「最终一致性」。此外，我们很少对关键组件的副本做频繁或大幅度的扩缩容，因此不会在集群内造成明显的环一致性滞后。
 
-{{< figure src="/images/posts/grafana/1020-inside-the-migration-from-consul-to-memberlist-at-grafana-labs/01-kv-backends.svg"
-    caption="两种环后端的差别：左边每个副本都要对独立部署的 Consul 做 CAS 读写，环更新等于一次网络往返；右边环状态随 gossip 在成员之间直接传播，不再有中心化的写入热点。" >}}
+![两种环后端的差别：左边每个副本都要对独立部署的 Consul 做 CAS 读写，环更新等于一次网络往返；右边环状态随 gossip 在成员之间直接传播，不再有中心化的写入热点。](/images/posts/grafana/1020-inside-the-migration-from-consul-to-memberlist-at-grafana-labs/01-kv-backends.svg)
 
 ## memberlist 迁移内幕
 
 下面我们梳理如何从 Consul（或其他单独部署的 KV 存储）迁移到 memberlist。首先给出迁移期间 [Grafana Mimir](https://github.com/grafana/mimir/blob/main/operations/mimir/memberlist.libsonnet) 和 [Grafana Loki](https://github.com/grafana/loki/blob/main/production/ksonnet/loki/memberlist.libsonnet) 使用的配置。
 
-步骤如下：（jsonnet 相关的配置，参见我们的 [Grafana Mimir 迁移文档](/docs/mimir/next/operators-guide/deploy-grafana-mimir/jsonnet/migrating-from-consul-to-memberlist/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text)。
+步骤如下：（jsonnet 相关的配置，参见我们的 [Grafana Mimir 迁移文档](https://grafana.com/docs/mimir/next/operators-guide/deploy-grafana-mimir/jsonnet/migrating-from-consul-to-memberlist/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text)。
 
 1. **为所有使用环的组件启用 multi-KV store 客户端。** 把你现有的 KV 存储设为主存储，memberlist 设为次存储，同时启用 memberlist。我们给所有使用环的 Deployment/StatefulSet 打上一个 Kubernetes label，再用这个 label 创建一个 Kubernetes Service，用于 memberlist 配置里的 [join members](https://github.com/grafana/dskit/blob/26c1b619d0599b44104131d1f3a61ddbec63e188/kv/memberlist/memberlist_client.go#L183)。这一步会导致所有使用环的组件滚动发布。
 2. **接着[开启环写流量镜像](https://github.com/grafana/dskit/blob/main/kv/multi.go#L22)到次存储。** 这确保当我们切换成只用 memberlist 时，memberlist 的 KV 存储里已经包含当前全部环信息。这一步改的是运行时热加载配置，因此不需要滚动发布。
@@ -46,8 +45,7 @@
 4. **到这一步可以开始拆除迁移配置了。** 我们关掉 migration 配置开关和 mirror writes 配置开关，并把新开关 [migration teardown](https://github.com/grafana/mimir/blob/main/operations/mimir/memberlist.libsonnet#L23) 设为 true。最后这个开关让正在运行的进程保留原配置，不去重载那份「现在只跑 memberlist」的新配置。当进程在这一阶段滚动更新时，它们会读到新配置，只使用 memberlist 而不再使用 multi-KV 客户端。
 5. **最后一步就是清理。** 我们可以把之前那些运行时配置开关从 runtime reloadable config 段落里全部删掉。
 
-{{< figure src="/images/posts/grafana/1020-inside-the-migration-from-consul-to-memberlist-at-grafana-labs/02-migration-steps.svg"
-    caption="迁移的四个有效阶段：双写前先把 memberlist 挂成次存储并完成一次滚动发布，镜像追平后再交换主次，最后拆开关让滚动发布自然收尾。" >}}
+![迁移的四个有效阶段：双写前先把 memberlist 挂成次存储并完成一次滚动发布，镜像追平后再交换主次，最后拆开关让滚动发布自然收尾。](/images/posts/grafana/1020-inside-the-migration-from-consul-to-memberlist-at-grafana-labs/02-migration-steps.svg)
 
 > 💡 **译注**：这套顺序的精髓在于「**哪一步需要滚动发布，哪一步只需要热加载**」。第 1 步和第 4 步涉及进程启动时的配置（要连哪些 KV、要不要 join），只能靠重启生效；第 2、3 步只改运行时可重载的字段，所以能在不中断的情况下完成数据追平与主备交换。把「必须重启」的动作压到最少，是在线迁移能安全落地的关键——否则中间态窗口会被拉长到难以验证。
 
@@ -55,9 +53,9 @@
 
 如果在使用内嵌 memberlist 时不提 **label** 的重要性，我们就太对不起社区了。
 
-在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中，为了简单（也为了尽量少开端口），Mimir/Tempo/Loki 都用同一个服务名、同一个 Kubernetes label 和同一个端口来跑 memberlist。*基本上是*。
+在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中，为了简单（也为了尽量少开端口），Mimir/Tempo/Loki 都用同一个服务名、同一个 Kubernetes label 和同一个端口来跑 memberlist。*基本上是*。
 
-由于 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 的工作方式，当 Pod 停止/启动时，它有可能把同一个 IP 地址重新分配给不同 namespace 中的 Pod。在使用相同 Kubernetes Service 名和端口的情况下，这可能导致 Loki namespace 里的一个 Pod，去和 Mimir namespace 里的一个 Pod 通信——而后者这个 IP 之前属于 Loki 环里的某个 Loki Pod。这个问题可以通过在 memberlist 中使用 label 来缓解，确保跨 namespace 的 memberlist 通信会被运行 memberlist 的进程自身拒绝。
+由于 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 的工作方式，当 Pod 停止/启动时，它有可能把同一个 IP 地址重新分配给不同 namespace 中的 Pod。在使用相同 Kubernetes Service 名和端口的情况下，这可能导致 Loki namespace 里的一个 Pod，去和 Mimir namespace 里的一个 Pod 通信——而后者这个 IP 之前属于 Loki 环里的某个 Loki Pod。这个问题可以通过在 memberlist 中使用 label 来缓解，确保跨 namespace 的 memberlist 通信会被运行 memberlist 的进程自身拒绝。
 
 一旦你给 memberlist 的 gossip 消息加上 label，某个 namespace 环里的每个组件就*不会*接受缺少所需 label 的消息。我们把这个 label 的配置值设为 `k8s cluster.k8s namespace`，以确保它在不同集群和 namespace 之间唯一。
 
@@ -85,11 +83,11 @@
 
 ## 结论
 
-正如[我们如何用 gossip 提升 Cortex 与 Loki 的可用性](/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章提到的，从专用 KV 存储迁移到内嵌 memberlist 有几项好处。
+正如[我们如何用 gossip 提升 Cortex 与 Loki 的可用性](https://grafana.com/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 这篇文章提到的，从专用 KV 存储迁移到内嵌 memberlist 有几项好处。
 
 第一，我们把环的更新与传递环状态的网络消息解耦了。这意味着每次更新不再需要一次网络调用，从而减少了网络流量。每条消息本身也比以前更小。
 
-第二，我们得以把 KV 存储部署从部署模型中作为单点故障移除。在多个生产环境中，即便我们实现了各种变通手段，也已经达到了 KV 存储部署能承受的极限。（这一点在[我们如何在 Grafana Labs（滥用）使用 Hashicorp 的 Consul](/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 一文中提到过。）
+第二，我们得以把 KV 存储部署从部署模型中作为单点故障移除。在多个生产环境中，即便我们实现了各种变通手段，也已经达到了 KV 存储部署能承受的极限。（这一点在[我们如何在 Grafana Labs（滥用）使用 Hashicorp 的 Consul](https://grafana.com/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs?pg=inside-the-migration-from-consul-to-memberlist-at-grafana-labs&plcmt=in-text) 一文中提到过。）
 
 迁移到 memberlist 将让我们能够进一步扩展生产环境，并引入更多部署模型上的改进，以更高效、更安全地扩展使用环的组件。
 

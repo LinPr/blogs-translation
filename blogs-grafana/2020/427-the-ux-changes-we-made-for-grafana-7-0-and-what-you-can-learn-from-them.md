@@ -57,9 +57,9 @@ Grafana 的每一部分背后，都是参与者的想法、创造力与投入。
 
 ### 我们做了什么
 
-我们把打造这套丰富历史功能的工作，在设计团队和开发团队之间做了非常均匀的切分。负责该功能的开发者 [Ivana Huckova](/author/ivana/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text) 做了竞品分析，还参与主持了用户研究。在完成一半访谈之后，她给团队带来了大量关于用户需求的一手认知。比如我们那个「查询行为分两类」的命题——一类是按需跑很多不同的查询，另一类是反复跑同样的查询——就因为有她访谈中的洞察而得到了验证。于是当我们开始构思方案时，能够以真正协作的方式共创。
+我们把打造这套丰富历史功能的工作，在设计团队和开发团队之间做了非常均匀的切分。负责该功能的开发者 [Ivana Huckova](https://grafana.com/author/ivana/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text) 做了竞品分析，还参与主持了用户研究。在完成一半访谈之后，她给团队带来了大量关于用户需求的一手认知。比如我们那个「查询行为分两类」的命题——一类是按需跑很多不同的查询，另一类是反复跑同样的查询——就因为有她访谈中的洞察而得到了验证。于是当我们开始构思方案时，能够以真正协作的方式共创。
 
-关于最终做出的功能，可以读[这篇](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text)。
+关于最终做出的功能，可以读[这篇](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text)。
 
 而 Ivana 平时并不常做用户访谈，这份更进一层的共情能力，能用在她接下来的很多项目上。
 
@@ -75,7 +75,7 @@ Grafana 的每一部分背后，都是参与者的想法、创造力与投入。
 
 我们从 Enterprise 客户那里收集了大量输入。我们问他们，管理大型 Grafana 实例最有挑战的方面是什么。他们的问题很多，但他们对于什么能帮到自己同样有很多想法。他们对我们展示的概念（概念图）给了极好的反馈，并分享了哪些信息对他们有效管理实例有用。基于这些，我们引入了这批元数据的场景化应用。现在，用户可以用搜索看到哪些 dashboard 在被使用、哪些已经几个月没动过。我们加了一个 dashboard insights 抽屉，放最重要的使用数据，还加了一个可视化指示器，显示每个 dashboard 的近期用户。
 
-{{< figure src="/images/posts/grafana/427-the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them/01-meta-analytics.svg" caption="meta analytics 的链路：Grafana 只采集「谁在何时打开了哪个 dashboard 或数据源」这类使用事件，聚合之后才支撑增强搜索、insights 抽屉与近期用户指示器。" >}}
+![meta analytics 的链路：Grafana 只采集「谁在何时打开了哪个 dashboard 或数据源」这类使用事件，聚合之后才支撑增强搜索、insights 抽屉与近期用户指示器。](/images/posts/grafana/427-the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them/01-meta-analytics.svg)
 
 有了这些功能，我们希望让 Enterprise 用户更好地理解自己是怎么使用 Grafana 的。你也看到了，元数据不一定等于隐私问题。想想「原力」：别走到黑暗面去，用得明智些，你就能给用户强大的能力。
 
@@ -87,7 +87,7 @@ Grafana 的每一部分背后，都是参与者的想法、创造力与投入。
 
 7.0 不只是大功能，也有很多小细节——它们合在一起效果显著。我们通过多处调整**改进了外观与手感**。这不仅让软件在视觉上更讨喜，也帮用户与你的软件、你的品牌建立连接。而视觉上的一致性，会让数字产品更直觉。
 
-你可能注意到我们最近改了 [Grafana.com](/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text) 的外观与手感。我们的品牌和产品线演进了，网站和 Grafana 也需要跟着演进。在旧版 Grafana 和网站里，我们用了好几种图标，它们的视觉风格不一致，实现方式也不一致——这给前端团队带来了额外工作。插图没有用同一套配色，所以有些区域偏亮、偏花，让用户难以导航。
+你可能注意到我们最近改了 [Grafana.com](https://grafana.com/?pg=the-ux-changes-we-made-for-grafana-7-0-and-what-you-can-learn-from-them&plcmt=in-text) 的外观与手感。我们的品牌和产品线演进了，网站和 Grafana 也需要跟着演进。在旧版 Grafana 和网站里，我们用了好几种图标，它们的视觉风格不一致，实现方式也不一致——这给前端团队带来了额外工作。插图没有用同一套配色，所以有些区域偏亮、偏花，让用户难以导航。
 
 ### 我们做了什么
 

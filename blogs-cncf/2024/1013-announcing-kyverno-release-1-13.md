@@ -252,8 +252,7 @@ matchConstraints:
     - deployments
 ```
 
-{{< figure src="/images/posts/cncf/1013-announcing-kyverno-release-1-13/01-cel-vap.svg"
-    caption="CEL 策略的落地路径：Kyverno 把 ClusterPolicy 里的 validate.cel 编译成原生 ValidatingAdmissionPolicy，PolicyException 则被翻译成 excludeResourceRules，两者最终由 API server 在准入阶段求值。" >}}
+![CEL 策略的落地路径：Kyverno 把 ClusterPolicy 里的 validate.cel 编译成原生 ValidatingAdmissionPolicy，PolicyException 则被翻译成 excludeResourceRules，两者最终由 API server 在准入阶段求值。](/images/posts/cncf/1013-announcing-kyverno-release-1-13/01-cel-vap.svg)
 
 > 💡 **译注**：注意这条路径上 K8s API server 才是真正执行策略的一方，Kyverno 退化成「编译器 + 生命周期管理者」。好处是 CEL 策略在 API server 内原地求值，不再有一次 webhook 网络往返，也少了 webhook 不可用时的失败模式；代价是例外必须表达成 VAP 自己能理解的结构，所以要映射到 `excludeResourceRules`，而 `resourceNames` 只支持按名字排除，比 Kyverno 原生的 PolicyException 表达能力要窄一些。
 

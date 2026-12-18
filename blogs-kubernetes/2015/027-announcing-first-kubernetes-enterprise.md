@@ -32,8 +32,8 @@ Kubernetes 项目满一周年，又恰逢我们计划在 OSCON 发布 V1 版本�
 
 > 💡 **译注**：为什么「首门企业培训由生态伙伴而非 Google 官方开设」值得记一笔？因为 2015 年年中 Kubernetes 还差几个月才到 1.0，官方文档、认证体系、最佳实践都还没成型，而企业要落地就得有人教。把教学交给 Mesosphere 这类关键贡献者，等于承认「产品路线由 Google 主导、落地经验由社区沉淀」这一分工。同一门课同时覆盖 Google Container Engine 与 Mesosphere DC/OS，也说明当时编排层还没有事实标准——课程得同时照顾两套平台，否则招生面太窄。
 
-- [←上一篇](/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
-- [下一篇→](/blog/2015/07/how-did-quake-demo-from-dockercon-work/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/how-did-quake-demo-from-dockercon-work/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

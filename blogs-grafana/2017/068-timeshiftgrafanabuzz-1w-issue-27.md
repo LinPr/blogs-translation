@@ -39,7 +39,7 @@
 
 [**在 Kubernetes 上用 Prometheus 监控 Apache Spark**](https://banzaicloud.com/blog/spark-monitoring/)：这是「Spark on Kubernetes」系列的第三篇。[第一篇](https://banzaicloud.com/blog/spark-k8s/)是 Spark on K8s 入门，[第二篇](https://banzaicloud.com/blog/scaling-spark-k8s/)讲 Spark 在 K8s 上的扩缩容。本篇里 Balint 讲了为什么选 Prometheus、Spark 代码库里必须做哪些改动，并给出整体架构概览。
 
-[**用 Prometheus 和 Grafana 监控 PCF 平台**](https://www.youtube.com/watch?v=_WQ9DSanFdw)：财富管理公司 Northern Trust 一度看不清自己平台的性能状况。这段演讲带你走一遍一个企业级监控用例：他们考虑过哪些方案、为什么最终选了 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-27&plcmt=in-text) 和 Grafana，以及哪些指标是他们认为真正有意义的。
+[**用 Prometheus 和 Grafana 监控 PCF 平台**](https://www.youtube.com/watch?v=_WQ9DSanFdw)：财富管理公司 Northern Trust 一度看不清自己平台的性能状况。这段演讲带你走一遍一个企业级监控用例：他们考虑过哪些方案、为什么最终选了 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-27&plcmt=in-text) 和 Grafana，以及哪些指标是他们认为真正有意义的。
 
 [**15 分钟用 Grafana 搭好 Locust 监控**](https://www.blazemeter.com/blog/locust-monitoring-with-grafana-in-just-fifteen-minutes)：开源压测工具 Locust 自带一个 GUI 监控界面，但除非你愿意钻源码，否则它不可定制，也没有指标存储能力。花 15 分钟，用 Graphite、Grafana 和一点点 Python，就能给你的 Locust 性能脚本搭出一套像样的监控。
 
@@ -128,7 +128,7 @@ Grafana 最受欢迎的插件之一 **Zabbix App Plugin** 本周更新了。让�
 
 今年就到这里！告诉我们你怎么看 timeShift。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_27&pg=timeshiftgrafanabuzz-1w-issue-27&plcmt=in-text)发帖。明年见！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_27&pg=timeshiftgrafanabuzz-1w-issue-27&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_27&pg=timeshiftgrafanabuzz-1w-issue-27&plcmt=in-text)。
 
 ---
 

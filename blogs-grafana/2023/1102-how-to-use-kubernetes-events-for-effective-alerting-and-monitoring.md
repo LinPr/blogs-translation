@@ -30,7 +30,7 @@
 
 Kubernetes 事件是一个丰富的信息来源。这些对象可以用来监控应用与集群状态、响应故障、执行诊断。事件在集群资源（如 pod、deployment 或 node）发生状态变更时产生。
 
-只要集群内部有事情发生，就会产生一个事件对象，让你的集群变得可见。但 Kubernetes 事件并不会贯穿集群的整个生命周期，因为并没有保留（retention）机制。它们是短命的：事件产生后只有一小时可查。（后文会演示如何借助 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 从这些事件中得到可执行的洞察。）
+只要集群内部有事情发生，就会产生一个事件对象，让你的集群变得可见。但 Kubernetes 事件并不会贯穿集群的整个生命周期，因为并没有保留（retention）机制。它们是短命的：事件产生后只有一小时可查。（后文会演示如何借助 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 从这些事件中得到可执行的洞察。）
 
 事件的产生原因很多，下面是最常见的几类。
 
@@ -84,7 +84,7 @@ Kubernetes 调度失败事件发生在没有足够合适的节点时。原因可
 
 ### 5. 节点事件（Node）
 
-[Kubernetes 节点](/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/?pg=blog&plcmt=body-txt)是集群中运行应用、存储数据的机器。你可以在多种平台上运行 Kubernetes，包括公有云、私有云、裸金属服务器，甚至自己的笔记本。但不健康的节点会引发 5XX 错误、不健康的 deployment，以及其他频繁或不频繁出现的事件。
+[Kubernetes 节点](https://grafana.com/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/?pg=blog&plcmt=body-txt)是集群中运行应用、存储数据的机器。你可以在多种平台上运行 Kubernetes，包括公有云、私有云、裸金属服务器，甚至自己的笔记本。但不健康的节点会引发 5XX 错误、不健康的 deployment，以及其他频繁或不频繁出现的事件。
 
 重启节点有助于解决这类问题，重启发生时会产生 rebooted 事件。你可以手动重启，控制平面也可以自动完成。
 
@@ -178,13 +178,13 @@ Events:
 
 ## Grafana Agent 与监控
 
-[Grafana Agent](/docs/agent/latest/?pg=how-to-use-kubernetes-events-for-effective-alerting-and-monitoring&plcmt=in-text) 是一个轻量级数据采集器，可以安装在 Kubernetes 集群中，采集日志、事件、trace 等遥测数据。这些数据随后可转发到 Grafana LGTM Stack（日志用 Loki、可视化用 Grafana、trace 用 Tempo、指标用 Mimir）、Grafana Cloud 或 Grafana Enterprise。无论部署哪种形态的 Grafana，你都能创建并共享动态 dashboard，对云原生应用、工具和 Kubernetes 集群做监控与告警。
+[Grafana Agent](https://grafana.com/docs/agent/latest/?pg=how-to-use-kubernetes-events-for-effective-alerting-and-monitoring&plcmt=in-text) 是一个轻量级数据采集器，可以安装在 Kubernetes 集群中，采集日志、事件、trace 等遥测数据。这些数据随后可转发到 Grafana LGTM Stack（日志用 Loki、可视化用 Grafana、trace 用 Tempo、指标用 Mimir）、Grafana Cloud 或 Grafana Enterprise。无论部署哪种形态的 Grafana，你都能创建并共享动态 dashboard，对云原生应用、工具和 Kubernetes 集群做监控与告警。
 
 借助 Grafana Agent，你可以跟踪集群里的**所有**事件——不再只是最近一小时的。
 
 ### Metrics eventhandler
 
-[eventhandler_config](/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=blog&plcmt=body-txt) 是 Grafana Agent 面向 Kubernetes 的一个集成，允许 agent 从 Kubernetes API 拉取实时事件并转发到 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)——由它充当日志聚合器。Grafana Agent 可以以 Kubernetes DaemonSet 或 Deployment 的方式部署。
+[eventhandler_config](https://grafana.com/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=blog&plcmt=body-txt) 是 Grafana Agent 面向 Kubernetes 的一个集成，允许 agent 从 Kubernetes API 拉取实时事件并转发到 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)——由它充当日志聚合器。Grafana Agent 可以以 Kubernetes DaemonSet 或 Deployment 的方式部署。
 
 下图是从 Kubernetes 到 Loki 再到 Grafana 的架构与数据流：
 
@@ -209,15 +209,15 @@ Events:
 
 Grafana 长期以来一直是 CNCF 生态中用于监控与可观测性的工具，当你为 Kubernetes 集群寻找简单方案时它很趁手。使用 event handler 扩展后，你能获得非常广泛的能力，其中最重要的包括：
 
-- 通过 [host_filtering 与 sharding](/docs/agent/latest/operation-guide/?pg=blog&plcmt=body-txt) 实现可伸缩的指标采集。
-- 能够在查询之上使用 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)。
+- 通过 [host_filtering 与 sharding](https://grafana.com/docs/agent/latest/operation-guide/?pg=blog&plcmt=body-txt) 实现可伸缩的指标采集。
+- 能够在查询之上使用 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)。
 - 特定过滤器，例如用 `cluster` 加上你的集群名，来筛选特定集群的事件。
 - 在状态变更、驱逐或出错时向 Slack、邮件或其他渠道告警。
 - 对一段时间内的事件做聚合，从而在日志与 dashboard 中提供更完整的视图。
 
-使用 Grafana Agent 非常简单。你需要能访问一个 Kubernetes 集群和一个 Grafana 实例（SaaS 或自托管均可）。编辑 [agent manifest](/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=blog&plcmt=body-txt)，填入正确的 Loki 凭证值，然后把它应用到集群并连接到你的 [Grafana 实例](/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)。
+使用 Grafana Agent 非常简单。你需要能访问一个 Kubernetes 集群和一个 Grafana 实例（SaaS 或自托管均可）。编辑 [agent manifest](https://grafana.com/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=blog&plcmt=body-txt)，填入正确的 Loki 凭证值，然后把它应用到集群并连接到你的 [Grafana 实例](https://grafana.com/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)。
 
-*如果你有兴趣监控自己的 Kubernetes 集群，但又不想全部自己动手，我们提供* *[Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)* *—— 覆盖各层级 Kubernetes 使用场景的完整方案，开箱即用地提供 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，以及预构建的 dashboard 与告警。Kubernetes Monitoring 对所有* *[Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt)* *用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *！*
+*如果你有兴趣监控自己的 Kubernetes 集群，但又不想全部自己动手，我们提供* *[Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)* *—— 覆盖各层级 Kubernetes 使用场景的完整方案，开箱即用地提供 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，以及预构建的 dashboard 与告警。Kubernetes Monitoring 对所有* *[Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)* *用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *！*
 
 ## 总结
 

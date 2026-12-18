@@ -22,7 +22,7 @@
 
 ---
 
-**旧金山——(BUSINESS WIRE)——** ClickHouse Inc. 是为[实时分析](https://clickhouse.com/resources/engineering/what-is-real-time-analytics)而设计的流行开源列式数据库的创造者，今天宣布 [ClickPipes](/cloud/clickpipes?loc=clickpipes-press-release) 正式 GA，它把外部数据源直接连进 ClickHouse Cloud。ClickPipes 让用户只需点几下就能搭好持续数据管道，首发即提供 Confluent Cloud、Amazon MSK 与 Apache Kafka 的集成，并计划增加更多。
+**旧金山——(BUSINESS WIRE)——** ClickHouse Inc. 是为[实时分析](https://clickhouse.com/resources/engineering/what-is-real-time-analytics)而设计的流行开源列式数据库的创造者，今天宣布 [ClickPipes](https://clickhouse.com/cloud/clickpipes?loc=clickpipes-press-release) 正式 GA，它把外部数据源直接连进 ClickHouse Cloud。ClickPipes 让用户只需点几下就能搭好持续数据管道，首发即提供 Confluent Cloud、Amazon MSK 与 Apache Kafka 的集成，并计划增加更多。
 
 > 「搭建可靠的数据管道是件枯燥的活儿。通过为 ClickHouse Cloud 提供一个易用的持续摄取体验，用户现在可以专注于真正重要的事：从数据中提炼洞察。」ClickHouse, Inc. 联合创始人兼 CEO Aaron Katz 说。「除了已有的连接器，ClickPipes 还代表着 ClickHouse Cloud serverless 摄取体验的基础。这会让我们能够扩充可用连接器列表，确保我们在用户所在之处与他们相遇。」
 
@@ -36,7 +36,7 @@ ClickPipes 的关键特性包括：
 
 > 💡 **译注**：为什么「持续摄取」值得单独做成一个产品？因为实时分析的瓶颈通常不在查询侧，而在摄取侧的持续性工作：offset 怎么记、重启后从哪里续、schema 变了怎么办、一条消息重复消费了谁来去重、历史数据怎么补。这些东西写一遍不难，长期稳定跑却需要有人盯着。ClickPipes 把这些挪进托管服务，用户只声明意图，正是新闻稿里「把复杂性抽象掉」的实际含义。
 
-ClickPipes 的 GA 紧随 ClickHouse Cloud 一年的业务势头与平台扩张之后。公司最近宣布了专有 [`SharedMergeTree`](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates) 表引擎的登场，提升了 ClickHouse Cloud 的性能；其全托管云产品现在同时可在 Google Cloud Platform 与 Amazon Web Services 上使用。
+ClickPipes 的 GA 紧随 ClickHouse Cloud 一年的业务势头与平台扩张之后。公司最近宣布了专有 [`SharedMergeTree`](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates) 表引擎的登场，提升了 ClickHouse Cloud 的性能；其全托管云产品现在同时可在 Google Cloud Platform 与 Amazon Web Services 上使用。
 
 ClickHouse Cloud 提供 30 天试用，含 300 美元免费用量额度。要开始使用，请在[此处](https://clickhouse.cloud/signUp?loc=clickpipes-ga-press-release)注册。
 

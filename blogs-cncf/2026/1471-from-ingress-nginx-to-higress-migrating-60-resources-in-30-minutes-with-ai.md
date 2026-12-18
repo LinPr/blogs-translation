@@ -41,8 +41,7 @@ Higress 基于业界标准的 **Envoy 与 Istio** 构建，被专门设计为**A
 
 下图是这条工作流的四个阶段：
 
-{{< figure src="/images/posts/cncf/1471-from-ingress-nginx-to-higress-migrating-60-resources-in-30-minutes-with-ai/01-migration-workflow.svg"
-    caption="AI 负责前三段（审计、仿真、插件生成），人负责最后一段：把 runbook 落到生产。这个分工是 30 分钟能成立的前提——AI 加速的是验证循环，而不是直接改生产。" >}}
+![AI 负责前三段（审计、仿真、插件生成），人负责最后一段：把 runbook 落到生产。这个分工是 30 分钟能成立的前提——AI 加速的是验证循环，而不是直接改生产。](/images/posts/cncf/1471-from-ingress-nginx-to-higress-migrating-60-resources-in-30-minutes-with-ai/01-migration-workflow.svg)
 
 #### 1. 理解现状
 

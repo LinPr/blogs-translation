@@ -31,8 +31,7 @@
 
 下图把这两条路线在硬件、数据边界与输出可控性上的差异并列出来：
 
-{{< figure src="/images/posts/cncf/793-streamlining-logs-with-open-source-local-llms/01-cloud-vs-local.svg"
-    caption="云端托管 LLM 与本地量化 LLM 的取舍：前者算力现成但数据出域、输出不可控；后者硬件门槛低、数据不出内网，且能用语法约束住输出格式。" >}}
+![云端托管 LLM 与本地量化 LLM 的取舍：前者算力现成但数据出域、输出不可控；后者硬件门槛低、数据不出内网，且能用语法约束住输出格式。](/images/posts/cncf/793-streamlining-logs-with-open-source-local-llms/01-cloud-vs-local.svg)
 
 光这几条理由，就足以让大多数企业「先停下，等形势明朗再说」。确实，AI 领域的一切都在以惊人速度前进，情况肯定会变好；但今天的客户已经在要求企业交付同样的效率收益。这让「等待」变得更危险——企业会错过在新一轮技术周期起点上攫取大部分价值的机会。
 
@@ -105,8 +104,7 @@ Splunk 这类日志管理平台的运营成本很高，费用通常与摄入和�
 
 下图标出了一条日志从源码到写回的完整路径，四个阶段全部在本机内完成：
 
-{{< figure src="/images/posts/cncf/793-streamlining-logs-with-open-source-local-llms/02-shrink-pipeline.svg"
-    caption="日志精简流水线：正则扫描出单行日志后填入 prompt 模板，本地 llama.cpp 在 GBNF 语法约束下只输出 JSON，脚本再解析出 fixed 字段写回源码。" >}}
+![日志精简流水线：正则扫描出单行日志后填入 prompt 模板，本地 llama.cpp 在 GBNF 语法约束下只输出 JSON，脚本再解析出 fixed 字段写回源码。](/images/posts/cncf/793-streamlining-logs-with-open-source-local-llms/02-shrink-pipeline.svg)
 
 **用 llama.cpp 做本地 LLM 推理**
 

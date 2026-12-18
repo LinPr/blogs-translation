@@ -22,9 +22,9 @@
 
 ## 背景信息
 
-OpenTelemetry 是一个开源的遥测数据采集与处理系统。它不仅提供多种 SDK 用于应用侧的遥测数据采集与上报，还提供数据采集端用于数据的接收、处理和导出。数据可以导出到任意一个或多个 OpenTelemetry 后端，例如 Jaeger、Zipkin 和 OpenCensus。你可以在 [registry](/ecosystem/registry/?s=collector) 中查看已适配 OpenTelemetry Collector 的插件列表。
+OpenTelemetry 是一个开源的遥测数据采集与处理系统。它不仅提供多种 SDK 用于应用侧的遥测数据采集与上报，还提供数据采集端用于数据的接收、处理和导出。数据可以导出到任意一个或多个 OpenTelemetry 后端，例如 Jaeger、Zipkin 和 OpenCensus。你可以在 [registry](https://opentelemetry.io/ecosystem/registry/?s=collector) 中查看已适配 OpenTelemetry Collector 的插件列表。
 
-![架构图](architecture-present.png)
+![架构图](<https://opentelemetry.io/blog/2022/apisix/architecture-present.png)
 
 ## 插件介绍
 
@@ -147,7 +147,7 @@ curl -X PUT -H `x-custom-ot-key: test-ot-val` http://127.0.0.1:9080/put
 
 访问成功后，你可以在 Jaeger UI 中看到类似 `/put` 的 span 详情，并能在 Tags 列表中看到路由中的自定义标签：`http_x-custom-ot-key` 和 `route_id`。
 
-![Jaeger UI](jaeger-ui-1.png)
+![Jaeger UI](<https://opentelemetry.io/blog/2022/apisix/jaeger-ui-1.png)
 
 需要注意，`additional_attributes` 配置会从 Apache APISIX 和 NGINX 变量中取值作为 `attribute` 值，因此 `additional_attributes` 必须是有效的 Apache APISIX 或 NGINX 变量。它也包含 HTTP Header，但在取 http header 时需要给变量名加 `http_` 前缀。如果变量不存在，则不会显示该 `tag`。
 
@@ -157,7 +157,7 @@ curl -X PUT -H `x-custom-ot-key: test-ot-val` http://127.0.0.1:9080/put
 
 ### 第一步：部署 OpenTelemetry
 
-下面以 `docker compose` 为例。其他部署方式参见 [快速开始](/docs/collector/quick-start/)。
+下面以 `docker compose` 为例。其他部署方式参见 [快速开始](https://opentelemetry.io/docs/collector/quick-start/)。
 
 可使用以下命令部署[^1]：
 
@@ -171,19 +171,19 @@ docker compose up -d
 
 以下截图展示了成功访问的示例。
 
-![Jaeger UI](jaeger-ui-2.png)
+![Jaeger UI](<https://opentelemetry.io/blog/2022/apisix/jaeger-ui-2.png)
 
-![Zipkin UI](zipkin-ui-1.png)
+![Zipkin UI](<https://opentelemetry.io/blog/2022/apisix/zipkin-ui-1.png)
 
 ### 第二步：配置测试环境
 
 引入 Apache APISIX 服务后，最终应用的拓扑如下图所示。
 
-![示例拓扑](demo-topology.png)
+![示例拓扑](<https://opentelemetry.io/blog/2022/apisix/demo-topology.png)
 
 Trace 数据上报流程如下。由于 Apache APISIX 单独部署，并不在 docker-compose 的网络中，Apache APISIX 通过本地映射的端口（`127.0.0.1:4138`）访问 OpenTelemetry Collector 的 OTLP HTTP Receiver。
 
-![Trace 数据上报流程](trace-data-flow.png)
+![Trace 数据上报流程](<https://opentelemetry.io/blog/2022/apisix/trace-data-flow.png)
 
 数据流示意如下：
 
@@ -311,17 +311,17 @@ services:
 
 重新部署完成后，你可以访问 Jaeger UI 或 Zipkin UI，看到 Trace 中包含了 APISIX 的 Span，如下图所示：
 
-![Jaeger UI](jaeger-ui-3.png)
+![Jaeger UI](<https://opentelemetry.io/blog/2022/apisix/jaeger-ui-3.png)
 
-![Zipkin UI](zipkin-ui-2.png)
+![Zipkin UI](<https://opentelemetry.io/blog/2022/apisix/zipkin-ui-2.png)
 
 当 demo-server 未被插桩时，启用该插件依然能获得 demo-server 行为的可见性。虽然这不是典型场景，但它可以替代对 demo-server 的真正插桩，并提供相当的价值。
 
-![upstream 未插桩](upstream-not-instrumented.png)
+![upstream 未插桩](<https://opentelemetry.io/blog/2022/apisix/upstream-not-instrumented.png)
 
 当请求未到达 demo-server 时，输出将不包含 demo-server 的 span。
 
-![demo-server 断开](demo-server-disconnected.png)
+![demo-server 断开](<https://opentelemetry.io/blog/2022/apisix/demo-server-disconnected.png)
 
 ## 禁用插件
 

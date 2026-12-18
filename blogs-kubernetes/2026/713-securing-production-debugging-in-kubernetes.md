@@ -32,7 +32,7 @@
 
 一个保护生产调试工作流的好架构，是使用即时（just-in-time）安全 shell 网关（通常以按需创建的 Pod 形式部署在集群内）。它充当 SSH 式的「前门」，让临时访问真的只是临时的。你可以用短期、绑定身份的凭据完成认证，与网关建立会话，网关再借助 Kubernetes API 与 RBAC 控制你能做什么，例如 `pods/log`、`pods/exec` 与 `pods/portforward`。会话会自动过期，网关日志与 Kubernetes 审计日志都会记录谁在何时访问了什么——不需要共享堡垒机账号，也不需要长期密钥。
 
-{{< figure src="/images/posts/kubernetes/713-securing-production-debugging-in-kubernetes/01-jit-flow.svg" caption="JIT 调试访问链路：工程师用短期且绑定身份的凭据打开到按需网关的会话，网关再以 Kubernetes RBAC 为准代为执行动作，会话到期即失效。" >}}
+![JIT 调试访问链路：工程师用短期且绑定身份的凭据打开到按需网关的会话，网关再以 Kubernetes RBAC 为准代为执行动作，会话到期即失效。](/images/posts/kubernetes/713-securing-production-debugging-in-kubernetes/01-jit-flow.svg)
 
 ## 1）在 Kubernetes RBAC 之上加一层 access broker
 
@@ -126,7 +126,7 @@ users:
 如果你的 API server（或上一节的 access broker）被配置为信任某个客户端 CA，你就可以用短期客户端证书来做调试访问。思路是：
 
 - 私钥在工程师的机器上生成并保存（理想情况下是硬件支持的，比如 YubiKey/PIV token 中不可导出的密钥）
-- 签发一张短期证书（通常通过 [CertificateSigningRequest](/docs/reference/access-authn-authz/certificate-signing-requests/#certificate-signing-requests) API，或上一节的 access broker，并带上 TTL）
+- 签发一张短期证书（通常通过 [CertificateSigningRequest](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#certificate-signing-requests) API，或上一节的 access broker，并带上 TTL）
 - RBAC 把已认证的身份映射到一个最小 Role
 
 用 Kubernetes 的 CertificateSigningRequest API 可以很直接地把它运作起来。
@@ -237,12 +237,12 @@ roleRef:
 
 ## 参考
 
-- [Authorization](/docs/reference/access-authn-authz/authorization/)
-- [Using RBAC Authorization](/docs/reference/access-authn-authz/rbac/)
-- [Authenticating](/docs/reference/access-authn-authz/authentication/)
-- [Certificates and Certificate Signing Requests](/docs/reference/access-authn-authz/certificate-signing-requests/)
-- [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](/docs/tasks/tls/certificate-issue-client-csr/)
-- [Role Based Access Control Good Practices](/docs/concepts/security/rbac-good-practices/)
+- [Authorization](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)
+- [Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+- [Authenticating](https://kubernetes.io/docs/reference/access-authn-authz/authentication/)
+- [Certificates and Certificate Signing Requests](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/)
+- [Issue a Certificate for a Kubernetes API Client Using a CertificateSigningRequest](https://kubernetes.io/docs/tasks/tls/certificate-issue-client-csr/)
+- [Role Based Access Control Good Practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
 
 *免责声明：本文所述观点仅代表作者本人，不代表其雇主或任何其他组织的观点。*
 

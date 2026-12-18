@@ -20,7 +20,7 @@
 
 ---
 
-两年多以前，Google 团队开始与 Grafana Labs 合作，为 Google Cloud Monitoring（当时叫 Stackdriver）构建[数据源插件](/docs/grafana/latest/datasources/google-cloud-monitoring/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。今天，Grafana 已内置对 Google Cloud Monitoring 的支持，用户把它添加为数据源之后，就能很快开始为 Cloud Monitoring 的指标搭建 dashboard。
+两年多以前，Google 团队开始与 Grafana Labs 合作，为 Google Cloud Monitoring（当时叫 Stackdriver）构建[数据源插件](https://grafana.com/docs/grafana/latest/datasources/google-cloud-monitoring/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。今天，Grafana 已内置对 Google Cloud Monitoring 的支持，用户把它添加为数据源之后，就能很快开始为 Cloud Monitoring 的指标搭建 dashboard。
 
 我们一直在改进这个插件，这篇博客介绍几个新做出来的功能。
 
@@ -42,7 +42,7 @@ Cloud Monitoring 在 2020 年底上线了改进后的 dashboard 创建流程，�
 
 下图是这几项改动在链路中的位置：
 
-{{< figure src="/images/posts/grafana/691-new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more/01-query-path.svg" caption="GCP 服务的指标先进 Cloud Monitoring，再由内置数据源插件查询；新查询界面负责 metric kind 的预处理，MQL 编辑器走同一条查询通道，深度链接则把上下文反向带回 Metrics Explorer。" >}}
+![GCP 服务的指标先进 Cloud Monitoring，再由内置数据源插件查询；新查询界面负责 metric kind 的预处理，MQL 编辑器走同一条查询通道，深度链接则把上下文反向带回 Metrics Explorer。](/images/posts/grafana/691-new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more/01-query-path.svg)
 
 > 💡 **译注**：delta 与 cumulative 的区别决定了「取速率」这一步该由谁做。cumulative 指标（例如 `compute.googleapis.com/instance/cpu/utilization` 之外的很多计数器）是从某个起点累加至今的值，查询时要靠 rate 或相邻两点差分才有意义；delta 指标本身就是区间增量，再套一次 rate 就是错的。Cloud Monitoring 的原生面板把这件事藏在 metric kind 的处理逻辑里，而 Grafana 这边的查询界面必须把它显式暴露成一个选项——这就是为什么「对齐新建 dashboard 流程」值得单独写一条：选错了口径，曲线形状可能看着正常，数值却差一个数量级。
 
@@ -52,9 +52,9 @@ Cloud Monitoring 在 2020 年底上线了改进后的 dashboard 创建流程，�
 
 ## 结语
 
-想了解更多关于如何开始使用 Grafana 的 Google Cloud Monitoring 原生数据源，[请看文档](/docs/grafana/latest/datasources/google-cloud-monitoring/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。我们很想听听你还希望看到哪些功能！
+想了解更多关于如何开始使用 Grafana 的 Google Cloud Monitoring 原生数据源，[请看文档](https://grafana.com/docs/grafana/latest/datasources/google-cloud-monitoring/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。我们很想听听你还希望看到哪些功能！
 
-*上手 Grafana dashboard、metrics、logs 和 traces 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)，我们全托管的可组合可观测性栈。[免费与付费方案看这里](/get/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。*
+*上手 Grafana dashboard、metrics、logs 和 traces 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)，我们全托管的可组合可观测性栈。[免费与付费方案看这里](https://grafana.com/get/?pg=new-in-the-google-cloud-monitoring-data-source-plugin-for-grafana-sample-dashboards-deep-linking-more&plcmt=in-text)。*
 
 ---
 

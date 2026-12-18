@@ -23,14 +23,14 @@
 
 本文是 Go 并发处理系列的一部分：
 
-- [Go sync.Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go sync.WaitGroup and The Alignment Problem](/blog/go-sync-waitgroup/)
+- [Go sync.Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go sync.WaitGroup and The Alignment Problem](https://victoriametrics.com/blog/go-sync-waitgroup/)
 - Go sync.Pool and the Mechanics Behind It（就是本文）
-- [Go sync.Cond, the Most Overlooked Sync Mechanism](/blog/go-sync-cond/)
-- [Go sync.Map: The Right Tool for the Right Job](/blog/go-sync-map/)
-- [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)
-- [Go Sync.Once is Simple… Does It Really?](/blog/go-sync-once/)
-- [Go Singleflight Melts in Your Code, Not in Your DB](/blog/go-singleflight/)
+- [Go sync.Cond, the Most Overlooked Sync Mechanism](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map: The Right Tool for the Right Job](https://victoriametrics.com/blog/go-sync-map/)
+- [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
+- [Go Sync.Once is Simple… Does It Really?](https://victoriametrics.com/blog/go-sync-once/)
+- [Go Singleflight Melts in Your Code, Not in Your DB](https://victoriametrics.com/blog/go-singleflight/)
 
 在 [VictoriaMetrics 源码](https://github.com/VictoriaMetrics/VictoriaMetrics/)中，我们大量使用 `sync.Pool`，说实话，它非常契合我们处理临时对象（尤其是 byte buffer 或 slice）的方式。
 
@@ -84,7 +84,7 @@ func bufioWriterPool(size int) *sync.Pool {
 
 今天我们深入看看 `sync.Pool` 到底是什么、如何定义、如何使用、底层发生了什么，以及你可能想了解的其他一切。
 
-顺便说一句，如果你想要更实战的内容，我们 Go 专家写过一篇好文章，讲我们在 VictoriaMetrics 中如何使用 `sync.Pool`：[Performance optimization techniques in time series databases: sync.Pool for CPU-bound operations](/blog/tsdb-performance-techniques-sync-pool/)
+顺便说一句，如果你想要更实战的内容，我们 Go 专家写过一篇好文章，讲我们在 VictoriaMetrics 中如何使用 `sync.Pool`：[Performance optimization techniques in time series databases: sync.Pool for CPU-bound operations](https://victoriametrics.com/blog/tsdb-performance-techniques-sync-pool/)
 
 ## 什么是 sync.Pool？
 
@@ -699,14 +699,14 @@ func poolCleanup() {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -714,10 +714,10 @@ func poolCleanup() {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [pool](/blog/tags/pool/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [pool](https://victoriametrics.com/blog/tags/pool/)
 
 ---
 

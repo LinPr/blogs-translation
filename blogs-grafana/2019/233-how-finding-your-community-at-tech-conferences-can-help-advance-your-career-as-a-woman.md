@@ -53,7 +53,7 @@
 
 此外，/dev/color 的每个分会都会把我们分成六到七人的小队，每月聚会一次。在我的亚特兰大小组里，还有另外三位 lead、一位初级开发者和一位技术 SVP。晚饭时，有人会抛出一个问题，我们分享各自类似的经历和当时的做法，于是每个人都贡献了内容，也都带着一条收获离开这场对话。
 
-在 Grafana 这边，除了 [GrafanaCon](https://www.grafanacon.org/)，我们还有一个活跃的[社区论坛](https://community.grafana.com/)，工程师可以在上面[提问](/blog/2019/07/10/ask-us-anything-the-most-popular-grafana-community-questions-answered/)，通常 Grafana 团队或者我们社区里 600 多位活跃开发者之一会给出[解决方案或思路](/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/)，帮你排查问题。
+在 Grafana 这边，除了 [GrafanaCon](https://www.grafanacon.org/)，我们还有一个活跃的[社区论坛](https://community.grafana.com/)，工程师可以在上面[提问](https://grafana.com/blog/2019/07/10/ask-us-anything-the-most-popular-grafana-community-questions-answered/)，通常 Grafana 团队或者我们社区里 600 多位活跃开发者之一会给出[解决方案或思路](https://grafana.com/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/)，帮你排查问题。
 
 ## 软技能
 
@@ -67,7 +67,7 @@
 
 ## 新鲜视角
 
-作为管理者，送员工去参会、让他们获得与工作相关的新体验，不仅会让他们在工作中保持动力，你还会看到士气的提升——因为没人愿意日复一日坐在自己的[工位](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/)上，却没有任何以某种方式成长的新机会。
+作为管理者，送员工去参会、让他们获得与工作相关的新体验，不仅会让他们在工作中保持动力，你还会看到士气的提升——因为没人愿意日复一日坐在自己的[工位](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/)上，却没有任何以某种方式成长的新机会。
 
 而作为开发者，当你得到参加一场好会议的机会——哪怕它和你的本职工作并不直接相关——你会觉得自己从工作里得到了更多，也为职业生涯找到了更多方向。
 

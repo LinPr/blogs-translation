@@ -19,7 +19,7 @@
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
@@ -33,7 +33,7 @@ AI Agent 正在成为 2025 年人工智能的下一个重大飞跃。从自动�
 
 AI Agent 是一类应用，它结合了 LLM 能力、连接外部世界的工具，以及高阶推理能力，以达成预期的最终目标或状态；换个角度看，Agent 也可以被视为一种系统——LLM 动态地指挥自身的处理流程和工具使用，掌控完成任务的方式。
 
-![基于 RAG 的应用示例（含 ReAct 推理/规划）](ai-agent.png)
+![基于 RAG 的应用示例（含 ReAct 推理/规划）](<https://opentelemetry.io/blog/2025/ai-agent-observability/ai-agent.png)
 <small>_图片来源_：
 [Google AI Agent 白皮书](https://www.kaggle.com/whitepaper-agents)。</small>
 
@@ -71,7 +71,7 @@ AI Agent 是一类应用，它结合了 LLM 能力、连接外部世界的工具
   [LangGraph](https://www.langchain.com/langgraph)、
   [PydanticAI](https://ai.pydantic.dev/) 等。
 
-![AI Agent 应用 vs AI Agent 框架](agent-agent-framework.png)
+![AI Agent 应用 vs AI Agent 框架](<https://opentelemetry.io/blog/2025/ai-agent-observability/agent-agent-framework.png)
 
 ### 建立标准化的语义约定
 
@@ -82,13 +82,13 @@ AI Agent 是一类应用，它结合了 LLM 能力、连接外部世界的工具
 
 通过建立这些约定，我们确保 AI Agent 框架能上报标准化的 metrics、traces 和 logs，使集成可观测性方案、跨框架比较性能更加容易。
 
-> 💡 **译注**：Semantic Conventions（语义约定 / SemConv）规定了属性名及其含义（如 `gen_ai.request.model` 表示请求所用的模型名），让不同实现产出的数据可互通。OpenTelemetry 中已有针对模型的实验性约定，见 [GenAI 语义约定](/docs/specs/semconv/gen-ai/)。
+> 💡 **译注**：Semantic Conventions（语义约定 / SemConv）规定了属性名及其含义（如 `gen_ai.request.model` 表示请求所用的模型名），让不同实现产出的数据可互通。OpenTelemetry 中已有针对模型的实验性约定，见 [GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)。
 
-注：OpenTelemetry 已有针对模型的实验性约定，见 [GenAI 语义约定](/docs/specs/semconv/gen-ai/)。
+注：OpenTelemetry 已有针对模型的实验性约定，见 [GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)。
 
 ### 插桩方式
 
-要让系统可观测，就必须对其进行插桩（instrumentation）：即系统各组件的代码必须[发出 traces、metrics 和 logs](/docs/concepts/instrumentation/)。
+要让系统可观测，就必须对其进行插桩（instrumentation）：即系统各组件的代码必须[发出 traces、metrics 和 logs](https://opentelemetry.io/docs/concepts/instrumentation/)。
 
 > 💡 **译注**：插桩（Instrumentation）是指在代码中加入生成遥测数据的逻辑。OpenTelemetry 区分"手动插桩"（在业务代码中显式调用 API）与"自动插桩"（由 SDK 或 Agent 自动注入）。
 
@@ -113,7 +113,7 @@ AI Agent 是一类应用，它结合了 LLM 能力、连接外部世界的工具
 - 若考虑采用此方式，建议遵循以下最佳实践：
   - 提供配置项，让用户能方便地启用/禁用框架内建插桩的遥测采集。
   - 提前规划用户可能使用其他外部插桩包，避免冲突。
-  - 若选择此路径，可考虑把你的 Agent 框架列入 [OpenTelemetry registry](/ecosystem/registry/)。
+  - 若选择此路径，可考虑把你的 Agent 框架列入 [OpenTelemetry registry](https://opentelemetry.io/ecosystem/registry/)。
 - 作为 Agent 应用开发者，你可能倾向于选择带内建插桩的框架，如果……
   - 你的 Agent 应用代码对外部包依赖较少。
   - 需要开箱即用的可观测性，无需手动配置。
@@ -161,7 +161,7 @@ AI Agent 是一类应用，它结合了 LLM 能力、连接外部世界的工具
 
 ## OpenTelemetry GenAI SIG 的角色
 
-[OpenTelemetry 中的 GenAI 特别兴趣组（SIG）](https://github.com/open-telemetry/community/blob/5125996b5d159ff9aaa906f9a25226a821dc7bed/projects/gen-ai.md?from_branch=main) 正积极定义 [GenAI 语义约定](/docs/specs/semconv/gen-ai/)，覆盖以下关键领域：
+[OpenTelemetry 中的 GenAI 特别兴趣组（SIG）](https://github.com/open-telemetry/community/blob/5125996b5d159ff9aaa906f9a25226a821dc7bed/projects/gen-ai.md?from_branch=main) 正积极定义 [GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)，覆盖以下关键领域：
 
 - LLM 或模型语义约定
 - VectorDB（向量数据库）语义约定

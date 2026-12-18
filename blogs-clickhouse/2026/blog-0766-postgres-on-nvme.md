@@ -131,7 +131,7 @@ CPU 缓存是纳秒级。`shared_buffers` 所在的 DRAM 是一百纳秒左右�
 
 实际效果是，你不必再为 TB 级的分析历史去给 Postgres 定规格。留一个小的、快的 Postgres 跑事务热路径，让扫描密集的查询打到 ClickHouse。
 
-{{< figure src="/images/posts/clickhouse/blog-0766-postgres-on-nvme/01-flow.svg" caption="一套架构、两个引擎：事务写 Postgres，变更经 WAL 增量复制到列存 ClickHouse，扫描密集的查询由列存承担，Postgres 只需为热路径定规格。" >}}
+![一套架构、两个引擎：事务写 Postgres，变更经 WAL 增量复制到列存 ClickHouse，扫描密集的查询由列存承担，Postgres 只需为热路径定规格。](/images/posts/clickhouse/blog-0766-postgres-on-nvme/01-flow.svg)
 
 ## 要点 {#takeaways}
 

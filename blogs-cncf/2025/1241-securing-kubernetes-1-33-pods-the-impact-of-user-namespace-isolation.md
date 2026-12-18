@@ -47,7 +47,7 @@ Kubernetes 1.33 于 2025 年 4 月 23 日发布，和往常一样带来了一批
 - **Pod 1 内的 root（UID 0）** → **宿主机 UID 65536**
 - **Pod 2 内的 root（UID 0）** → **宿主机 UID 131072**
 
-{{< figure src="/images/posts/cncf/1241-securing-kubernetes-1-33-pods-the-impact-of-user-namespace-isolation/01-uid-mapping.svg" caption="同一个 UID 0 在不同 Pod 里被映射到互不重叠的宿主机区间：容器内部看到的一切不变，但落到节点内核上的身份是唯一的、非特权的。" >}}
+![同一个 UID 0 在不同 Pod 里被映射到互不重叠的宿主机区间：容器内部看到的一切不变，但落到节点内核上的身份是唯一的、非特权的。](/images/posts/cncf/1241-securing-kubernetes-1-33-pods-the-impact-of-user-namespace-isolation/01-uid-mapping.svg)
 
 > 💡 **译注**：为什么起点偏偏是 65536？因为 `0–65535` 是宿主机自己的 UID 空间，必须原封不动地保留；而容器内部又完全可能用到整整 65536 个 UID（0 到 65535），所以内核必须为每个 Pod 划出一段**同等大小、互不重叠**的连续区间，才能把"容器内的 UID 0–65535"一一映射出去。这带来一个容易被忽略的推论：区间是有限资源，每个启用该特性的 Pod 都要占掉一整段，节点能同时跑多少个这样的 Pod 受此约束，而不是只看 CPU 和内存。排查"Pod 起不来但调度正常"时，值得往 kubelet 侧的 idmap 与区间分配日志找，而不是反复看调度器。
 
@@ -59,7 +59,7 @@ Kubernetes 1.33 于 2025 年 4 月 23 日发布，和往常一样带来了一批
 
 **获得特权能力而不承担宿主机风险**：用户命名空间允许容器安全地使用特权能力（例如为 FUSE 挂载使用 `CAP_SYS_ADMIN`），同时不把宿主机暴露出去。这对 CI/CD 流水线尤其有价值——构建容器经常需要提升权限，但不应因此危及底层节点。
 
-{{< figure src="/images/posts/cncf/1241-securing-kubernetes-1-33-pods-the-impact-of-user-namespace-isolation/02-isolation-layers.svg" caption="隔离生效的位置在命名空间这一层：容器内自称 root，但每一次触碰宿主机资源的系统调用，内核都按重映射后的 UID 判权限。" >}}
+![隔离生效的位置在命名空间这一层：容器内自称 root，但每一次触碰宿主机资源的系统调用，内核都按重映射后的 UID 判权限。](/images/posts/cncf/1241-securing-kubernetes-1-33-pods-the-impact-of-user-namespace-isolation/02-isolation-layers.svg)
 
 **如何启用用户命名空间**
 

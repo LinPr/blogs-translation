@@ -515,7 +515,7 @@ psql -U postgres -h localhost -p 6432 -c 'SELECT * FROM nyc_taxi.trips_small' > 
 
 旧版本会一路冲到 600MiB 以上，而启用了流式的 v0.2.0 从未超过 86 MiB。它还稍微快一点！当然，结果集越大，省下的内存越多。我们计划在未来的版本里把流式也引入 binary 驱动。
 
-{{< figure src="/images/posts/clickhouse/blog-0740-pg_clickhouse-whats-new-april-2026/01-compare.svg" caption="全量缓冲与流式返回的差别：FDW 默认先把结果收齐再交出去，内存随结果集线性增长；分批缓冲则把峰值钉在一个批次的大小上，剩下的内存复用于下一批。" >}}
+![全量缓冲与流式返回的差别：FDW 默认先把结果收齐再交出去，内存随结果集线性增长；分批缓冲则把峰值钉在一个批次的大小上，剩下的内存复用于下一批。](/images/posts/clickhouse/blog-0740-pg_clickhouse-whats-new-april-2026/01-compare.svg)
 
 > 💡 **译注**：原文在这里写的是「v0.6.0 spikes up to over 600MiB」，与表格列头的 `v0.1.10` 不一致——从上下文（对照上方那台「尚未支持流式」的镜像）看，这里指的应是**没有流式能力的旧版本**，不是某个叫 v0.6.0 的发布。这类版本号笔误在翻译时保留原样，但读者按「旧版 vs 新版」理解即可，别去 GitHub 找一个 v0.6.0 的 release 来对照数字。
 

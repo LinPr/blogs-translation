@@ -21,26 +21,26 @@ Kubernetes 1.24 真正把 dockershim 从代码库里删掉了，于是「我的�
 
 ---
 
-**本文取代 2020 年底发布的初版 [Dockershim 废弃常见问题](/blog/2020/12/02/dockershim-faq/)文章，内容已包含 Kubernetes v1.24 发布带来的更新。**
+**本文取代 2020 年底发布的初版 [Dockershim 废弃常见问题](https://kubernetes.io/blog/2020/12/02/dockershim-faq/)文章，内容已包含 Kubernetes v1.24 发布带来的更新。**
 
 ---
 
-本文梳理关于从 Kubernetes 中移除 *dockershim* 的一些常见问题。这次移除最初是作为 Kubernetes v1.20 发布的一部分[宣布](/blog/2020/12/08/kubernetes-1-20-release-announcement/)的。Kubernetes [v1.24 版本](/releases/#release-v1-24)才真正把 dockershim 从 Kubernetes 里移除。
+本文梳理关于从 Kubernetes 中移除 *dockershim* 的一些常见问题。这次移除最初是作为 Kubernetes v1.20 发布的一部分[宣布](https://kubernetes.io/blog/2020/12/08/kubernetes-1-20-release-announcement/)的。Kubernetes [v1.24 版本](https://kubernetes.io/releases/#release-v1-24)才真正把 dockershim 从 Kubernetes 里移除。
 
-想了解这到底意味着什么，可以看博客文章 [别慌：Kubernetes 与 Docker](/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。
+想了解这到底意味着什么，可以看博客文章 [别慌：Kubernetes 与 Docker](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。
 
-要判断 dockershim 的移除对你或你的组织有什么影响，可以阅读[检查 dockershim 移除是否影响你](/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。
+要判断 dockershim 的移除对你或你的组织有什么影响，可以阅读[检查 dockershim 移除是否影响你](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。
 
 在 Kubernetes 1.24 发布前的几个月乃至几天里，Kubernetes 贡献者们一直在努力让这次过渡尽可能平滑：
 
-- 一篇说明[我们的承诺与后续步骤](/blog/2022/01/07/kubernetes-is-moving-on-from-dockershim/)的博客文章。
-- 检查迁移到[其他容器运行时](/docs/setup/production-environment/container-runtimes/#container-runtimes)是否存在重大阻塞项。
-- 新增[从 dockershim 迁移](/docs/tasks/administer-cluster/migrating-from-dockershim/)指南。
-- 整理了一份[关于 dockershim 移除与使用 CRI 兼容运行时的文章清单](/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes/)。该清单既包含前面提到的官方文档，也收录了一些精选的外部资料（含厂商指南）。
+- 一篇说明[我们的承诺与后续步骤](https://kubernetes.io/blog/2022/01/07/kubernetes-is-moving-on-from-dockershim/)的博客文章。
+- 检查迁移到[其他容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#container-runtimes)是否存在重大阻塞项。
+- 新增[从 dockershim 迁移](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/)指南。
+- 整理了一份[关于 dockershim 移除与使用 CRI 兼容运行时的文章清单](https://kubernetes.io/docs/reference/node/topics-on-dockershim-and-cri-compatible-runtimes/)。该清单既包含前面提到的官方文档，也收录了一些精选的外部资料（含厂商指南）。
 
 ### 为什么要从 Kubernetes 中移除 dockershim？
 
-早期版本的 Kubernetes 只能配合一种特定的容器运行时工作：Docker Engine。后来，Kubernetes 增加了对其他容器运行时的支持。CRI 标准是[为](/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)让编排器（比如 Kubernetes）与许多不同容器运行时之间能互操作而创建的。
+早期版本的 Kubernetes 只能配合一种特定的容器运行时工作：Docker Engine。后来，Kubernetes 增加了对其他容器运行时的支持。CRI 标准是[为](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)让编排器（比如 Kubernetes）与许多不同容器运行时之间能互操作而创建的。
 
 Docker Engine 并没有实现这个接口（CRI），所以 Kubernetes 项目专门写了一些代码来帮助过渡，并把这段 *dockershim* 代码放进了 Kubernetes 自身。
 
@@ -50,8 +50,7 @@ dockershim 这段代码从一开始就打算作为临时方案（所以才叫 sh
 
 下图示意移除前后 kubelet 与各类运行时的连接关系：
 
-{{< figure src="/images/posts/kubernetes/424-dockershim-faq/01-runtime-paths.svg"
-    caption="kubelet 只认 CRI：containerd、CRI-O 原生实现 CRI，cri-dockerd 充当 CRI 与 Docker Engine 之间的适配器，而 Docker Engine 自身并不实现 CRI。" >}}
+![kubelet 只认 CRI：containerd、CRI-O 原生实现 CRI，cri-dockerd 充当 CRI 与 Docker Engine 之间的适配器，而 Docker Engine 自身并不实现 CRI。](/images/posts/kubernetes/424-dockershim-faq/01-runtime-paths.svg)
 
 > 💡 **译注**：为什么「Docker 不实现 CRI」会变成 Kubernetes 的负担，而不是 Docker 自己的问题？因为 CRI 是 kubelet 调用运行时的唯一接口约定，任何不走 CRI 的运行时都必须由 Kubernetes 代码库自己写一层转译。这层转译要跟随 kubelet 的每次内部重构同步更新，还要跟随 Docker Engine 的 API 变化同步更新，等于让 Kubernetes 维护者长期维护一份「别人产品的适配器」。把它移出去交给 Mirantis 与 Docker 以独立项目（`cri-dockerd`）维护，责任边界才回到正确的位置。
 
@@ -69,7 +68,7 @@ Docker 让 Linux 容器这一模式流行起来，并且在底层技术的发展
 
 ### 我还能在 Kubernetes 1.23 里用 Docker Engine 吗？
 
-能。1.20 里唯一的变化是：如果在 [kubelet](/docs/reference/command-line-tools-reference/kubelet/) 启动时使用 Docker Engine 作为运行时，会打印一条警告日志。直到 1.23 的所有版本你都会看到这条警告。dockershim 的移除发生在 Kubernetes 1.24。
+能。1.20 里唯一的变化是：如果在 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 启动时使用 Docker Engine 作为运行时，会打印一条警告日志。直到 1.23 的所有版本你都会看到这条警告。dockershim 的移除发生在 Kubernetes 1.24。
 
 如果你运行的是 Kubernetes v1.24 或更高版本，请看下文「我还能把 Docker Engine 用作容器运行时吗？」一节。（请记住，只要你还在用任何受支持的 Kubernetes 版本，就可以从 dockershim 切走；而从 v1.24 起，你**必须**切换，因为 Kubernetes 不再包含 dockershim。）
 
@@ -83,7 +82,7 @@ Docker 让 Linux 容器这一模式流行起来，并且在底层技术的发展
 
 Mirantis 和 Docker 已经[承诺](https://www.mirantis.com/blog/mirantis-to-take-over-support-of-kubernetes-dockershim-2/)维护一个面向 Docker Engine 的替代适配器，并且即便树内（in-tree）的 dockershim 从 Kubernetes 中移除之后，也会继续维护这个适配器。这个替代适配器名为 [`cri-dockerd`](https://mirantis.github.io/cri-dockerd/)。
 
-你可以安装 `cri-dockerd`，用它把 kubelet 连接到 Docker Engine。详情请阅读[把 Docker Engine 节点从 dockershim 迁移到 cri-dockerd](/docs/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd/)。
+你可以安装 `cri-dockerd`，用它把 kubelet 连接到 Docker Engine。详情请阅读[把 Docker Engine 节点从 dockershim 迁移到 cri-dockerd](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd/)。
 
 ### 现在有在生产环境使用其他运行时的例子吗？
 
@@ -119,7 +118,7 @@ OCI 指 [Open Container Initiative](https://opencontainers.org/about/overview/)�
 
 对 containerd 来说，可以先从他们的[文档](https://github.com/containerd/cri/blob/master/docs/registry.md)入手，看看迁移过程中有哪些可用的配置项。
 
-关于如何在 Kubernetes 中使用 containerd 与 CRI-O 的说明，见 Kubernetes 文档中的[容器运行时](/docs/setup/production-environment/container-runtimes/)一节。
+关于如何在 Kubernetes 中使用 containerd 与 CRI-O 的说明，见 Kubernetes 文档中的[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)一节。
 
 ### 我还有更多问题怎么办？
 

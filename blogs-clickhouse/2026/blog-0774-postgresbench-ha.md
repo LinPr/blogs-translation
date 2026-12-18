@@ -45,7 +45,7 @@
 
 **共享存储（shared-storage）**服务（AWS Aurora 与 Neon，两者都是 Postgres 的分支）把计算与存储分开，靠「在提交路径上把 WAL 的多份副本写入一个已复制的存储层」来获得持久性，并在计算节点故障时替换节点，而不依赖传统的流复制备库。
 
-{{< figure src="/images/posts/clickhouse/blog-0774-postgresbench-ha/01-compare.svg" caption="两种 HA 架构：共享无所有把持久性压在复制协议上，零数据丢失要 3 实例同步 quorum；共享存储在提交路径上就把 WAL 的多副本写进存储层，备库因此对持久性并非必需。" >}}
+![两种 HA 架构：共享无所有把持久性压在复制协议上，零数据丢失要 3 实例同步 quorum；共享存储在提交路径上就把 WAL 的多副本写进存储层，备库因此对持久性并非必需。](/images/posts/clickhouse/blog-0774-postgresbench-ha/01-compare.svg)
 
 在本次对比里，我们把高可用定义为：系统宣称能在主节点故障后 **2 分钟内**恢复，并保证零数据丢失。我们为每个托管服务挑选了最接近对等的 HA 配置，尽量让比较公平。下面几节说明我们对每家厂商实际压测的配置。
 

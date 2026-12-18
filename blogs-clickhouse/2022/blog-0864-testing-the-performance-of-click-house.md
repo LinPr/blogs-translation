@@ -22,11 +22,11 @@
 
 ---
 
-ClickHouse 的主要卖点之一是它非常快，很多情况下能把硬件用到理论极限。许多独立基准测试都注意到了这一点，比如[这一个](http://brandonharris.io/redshift-clickhouse-time-series/)。这种速度归根结底来自架构选择与算法优化的正确组合，再撒上一小撮魔法粉末。我们网站上有[这些因素的综述](/docs/en/faq/general/why-clickhouse-is-so-fast)，ClickHouse 首席开发者 Alexey Milovidov 也做过一场演讲 [《ClickHouse 性能优化的秘密》](https://www.youtube.com/watch?v=ZOZQCQEtrz8)。但这些都是「事物现状」的静态画面。软件是活的、不断变化的有机体，而 ClickHouse 变化得非常快——给你一个量级感：2021 年 7 月，我们合并了 60 位不同作者提交的 319 个 pull request（[实时统计在这里](https://gh-api.clickhouse.com/play?user=play#c2VsZWN0IGRhdGVfdHJ1bmMoJ21vbnRoJywgY3JlYXRlZF9hdCkgbW9udGgsIHVuaXEoY3JlYXRvcl91c2VyX2xvZ2luKSBhdXRob3JzLCB1bmlxKG51bWJlcikgcHJzIGZyb20gZ2l0aHViX2V2ZW50cyB3aGVyZSByZXBvX25hbWUgPSAnQ2xpY2tIb3VzZS9DbGlja0hvdXNlJyBhbmQgbm90IGhhc0FueShsYWJlbHMsIFsncHItYmFja3BvcnQnLCAncHItZG9jdW1lbnRhdGlvbicsICdwci1jaGVycnlwaWNrJ10pIGFuZCBtZXJnZWQgYW5kIGNyZWF0ZWRfYXQgYmV0d2VlbiAnMjAyMC0wOS0wMScgYW5kICcyMDIxLTA5LTAxJyBncm91cCBieSBtb250aA==)）。任何没有被主动选择保留的品质，都会在这无尽的变更流里丢失，性能也不例外。因此，我们必须有一套流程来确保 ClickHouse 始终保持快速。
+ClickHouse 的主要卖点之一是它非常快，很多情况下能把硬件用到理论极限。许多独立基准测试都注意到了这一点，比如[这一个](http://brandonharris.io/redshift-clickhouse-time-series/)。这种速度归根结底来自架构选择与算法优化的正确组合，再撒上一小撮魔法粉末。我们网站上有[这些因素的综述](https://clickhouse.com/docs/en/faq/general/why-clickhouse-is-so-fast)，ClickHouse 首席开发者 Alexey Milovidov 也做过一场演讲 [《ClickHouse 性能优化的秘密》](https://www.youtube.com/watch?v=ZOZQCQEtrz8)。但这些都是「事物现状」的静态画面。软件是活的、不断变化的有机体，而 ClickHouse 变化得非常快——给你一个量级感：2021 年 7 月，我们合并了 60 位不同作者提交的 319 个 pull request（[实时统计在这里](https://gh-api.clickhouse.com/play?user=play#c2VsZWN0IGRhdGVfdHJ1bmMoJ21vbnRoJywgY3JlYXRlZF9hdCkgbW9udGgsIHVuaXEoY3JlYXRvcl91c2VyX2xvZ2luKSBhdXRob3JzLCB1bmlxKG51bWJlcikgcHJzIGZyb20gZ2l0aHViX2V2ZW50cyB3aGVyZSByZXBvX25hbWUgPSAnQ2xpY2tIb3VzZS9DbGlja0hvdXNlJyBhbmQgbm90IGhhc0FueShsYWJlbHMsIFsncHItYmFja3BvcnQnLCAncHItZG9jdW1lbnRhdGlvbicsICdwci1jaGVycnlwaWNrJ10pIGFuZCBtZXJnZWQgYW5kIGNyZWF0ZWRfYXQgYmV0d2VlbiAnMjAyMC0wOS0wMScgYW5kICcyMDIxLTA5LTAxJyBncm91cCBieSBtb250aA==)）。任何没有被主动选择保留的品质，都会在这无尽的变更流里丢失，性能也不例外。因此，我们必须有一套流程来确保 ClickHouse 始终保持快速。
 
 ## 测量与比较性能
 
-首先，我们凭什么知道它快？我们做大量基准测试，而且种类很多。最基础的一种是微基准（micro-benchmark）：它不使用服务器的完整代码，而是孤立地测试某个特定算法。我们用它们为某个聚合函数挑更好的内层循环，或者测试哈希表的各种布局，等等。举例来说，当我们发现某个竞争数据库引擎执行带 `sum` 聚合函数的查询比我们快一倍时，我们测试了几十种 `sum` 的实现，最终找到性能最好的那一种（可以看[这场演讲](https://www.youtube.com/watch?v=MJJfWoWJq0o)，俄语）。但孤立地测试某个算法，并不足以说明整条查询会怎么跑。我们还必须对整条查询做端到端测量，而且经常要用真实的生产数据，因为数据的特性（例如基数与取值分布）会严重影响性能。目前我们大约有 3000 条端到端测试查询，被组织成约 200 个 [test](https://github.com/ClickHouse/ClickHouse/tree/6c4c3df96e41425185beb0c471a8dde0ce6f25a7/tests/performance)。其中很多使用真实数据集，比如[Yandex.Metrica 的生产数据](/docs/en/getting-started/example-datasets/metrica)，按[这里](https://habr.com/ru/company/yandex/blog/485096/)描述的方式用 `clickhouse-obfuscator` 做过混淆。
+首先，我们凭什么知道它快？我们做大量基准测试，而且种类很多。最基础的一种是微基准（micro-benchmark）：它不使用服务器的完整代码，而是孤立地测试某个特定算法。我们用它们为某个聚合函数挑更好的内层循环，或者测试哈希表的各种布局，等等。举例来说，当我们发现某个竞争数据库引擎执行带 `sum` 聚合函数的查询比我们快一倍时，我们测试了几十种 `sum` 的实现，最终找到性能最好的那一种（可以看[这场演讲](https://www.youtube.com/watch?v=MJJfWoWJq0o)，俄语）。但孤立地测试某个算法，并不足以说明整条查询会怎么跑。我们还必须对整条查询做端到端测量，而且经常要用真实的生产数据，因为数据的特性（例如基数与取值分布）会严重影响性能。目前我们大约有 3000 条端到端测试查询，被组织成约 200 个 [test](https://github.com/ClickHouse/ClickHouse/tree/6c4c3df96e41425185beb0c471a8dde0ce6f25a7/tests/performance)。其中很多使用真实数据集，比如[Yandex.Metrica 的生产数据](https://clickhouse.com/docs/en/getting-started/example-datasets/metrica)，按[这里](https://habr.com/ru/company/yandex/blog/485096/)描述的方式用 `clickhouse-obfuscator` 做过混淆。
 
 微基准通常由开发者在写代码时自己跑，但为每一次改动手动跑完整的端到端测试集并不现实。我们用一个自动化系统来做这件事：它是持续集成检查的一部分，对每个 pull request 都跑。它测量某个 pull request 引入的代码改动是否影响了性能、影响的是哪类查询、影响多大，并在出现回归时告警给开发者。下面是一份典型报告的样子。
 
@@ -42,7 +42,7 @@ ClickHouse 的主要卖点之一是它非常快，很多情况下能把硬件用
 
 我们让服务器的参照版本和被测试版本**同时在同一台机器上运行**，然后逐条轮流在两者上执行测试查询。这样我们就消除了大部分系统性误差，因为两个服务器受到的影响是同等的。接着我们可以比较从参照服务器进程得到的结果集和从被测服务器进程得到的结果集，看它们是否看起来一样。用两个样本比较分布本身就是个很有意思的问题。我们使用非参数 bootstrap 方法，为中位数查询耗时的观测差值构造随机化分布。这个方法在 [[1]](#ref1) 里有详细描述，那篇文献用它来观察改变肥料配比会如何改变番茄植株的产量。ClickHouse 和番茄差别不大，只是我们要检查的是代码改动如何影响性能。
 
-{{< figure src="/images/posts/clickhouse/blog-0864-testing-the-performance-of-click-house/01-flow.svg" caption="性能回归判定链路：参照版与被测版同机交替执行、用 bootstrap 求出噪声阈值 T，只有中位数差值 D 同时超过 T 和 5% 才算真正的回归。" >}}
+![性能回归判定链路：参照版与被测版同机交替执行、用 bootstrap 求出噪声阈值 T，只有中位数差值 D 同时超过 T 和 5% 才算真正的回归。](/images/posts/clickhouse/blog-0864-testing-the-performance-of-click-house/01-flow.svg)
 
 这个方法最终给出一个阈值数字 _T_：即使什么都没变，我们在新旧服务器之间也可能观察到的中位数查询耗时最大差值。有了这个阈值 _T_ 和实测的中位数差值 _D_，判定协议就很直接：
 
@@ -55,7 +55,7 @@ ClickHouse 的主要卖点之一是它非常快，很多情况下能把硬件用
 
 ## 理解变化背后的原因
 
-排查代码性能问题，通常从挂上 profiler 开始。在 Linux 上你会用 `perf`，这是一个采样 profiler，它周期性收集进程的栈回溯，于是你就能看到程序把时间花在哪里的聚合画面。在 ClickHouse 里，我们其实内置了一个采样 profiler，它把结果存进系统表，所以不需要外部工具。它可以对所有查询开启，也可以只对某一条查询开启，通过[文档里描述的设置](/docs/en/operations/optimizing-performance/sampling-query-profiler)来传。它默认开启，所以如果你用的是较新版本的 ClickHouse，你其实已经拥有一份生产服务器负载的合并 profile 了。要可视化它，我们可以用那个著名的[火焰图](https://github.com/brendangregg/FlameGraph)生成脚本：
+排查代码性能问题，通常从挂上 profiler 开始。在 Linux 上你会用 `perf`，这是一个采样 profiler，它周期性收集进程的栈回溯，于是你就能看到程序把时间花在哪里的聚合画面。在 ClickHouse 里，我们其实内置了一个采样 profiler，它把结果存进系统表，所以不需要外部工具。它可以对所有查询开启，也可以只对某一条查询开启，通过[文档里描述的设置](https://clickhouse.com/docs/en/operations/optimizing-performance/sampling-query-profiler)来传。它默认开启，所以如果你用的是较新版本的 ClickHouse，你其实已经拥有一份生产服务器负载的合并 profile 了。要可视化它，我们可以用那个著名的[火焰图](https://github.com/brendangregg/FlameGraph)生成脚本：
 
 ```
 clickhouse-client -q "SELECT

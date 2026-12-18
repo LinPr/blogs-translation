@@ -61,7 +61,7 @@ metrics），大部分处理在此完成。
 **Agent Collector（DaemonSet）**：从尚不原生支持 OTLP 的开源和平台服务抓取 Prometheus
 端点。
 
-![Skyscanner 架构图](skyscanner-architecture.png)
+![Skyscanner 架构图](<https://opentelemetry.io/blog/2026/devex-skyscanner/skyscanner-architecture.png)
 
 ## 配置：从简单开始，逐步演进
 
@@ -148,7 +148,7 @@ processors:
 > "如果从一开始就有那个 filter processor，我们的 trace 质量会更高、更易用，"Neil 回顾道。
 
 不过 Neil 指出，随着 OpenTelemetry SDK
-[声明式配置](/docs/languages/sdk-configuration/declarative-configuration/)
+[声明式配置](https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/)
 的近期引入，这类过滤现在可以由服务团队以分散方式自行配置，而不必修改中央 collector 配置。
 
 ### 配置深入剖析
@@ -167,7 +167,7 @@ Skyscanner 已分享其生产 collector 配置，帮助他人在实践中理解�
 
 下图展示了 OTLP metrics、traces 以及 Istio span 如何到达这些 gateway collector：
 
-![Skyscanner 架构（Gateway Collector）图](skyscanner-architecture-gateway.png)
+![Skyscanner 架构（Gateway Collector）图](<https://opentelemetry.io/blog/2026/devex-skyscanner/skyscanner-architecture-gateway.png)
 
 #### Agent collector
 

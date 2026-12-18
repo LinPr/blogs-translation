@@ -24,11 +24,11 @@
 
 在我们考虑退役或改造以下列表期间，已冻结其新条目与更新：
 
-- [Registry](/ecosystem/registry/)：用于接入和扩展 OpenTelemetry 的 libraries、Collector 组件和其他工具。
-- [Vendors](/ecosystem/vendors/)：提供消费 OpenTelemetry 的解决方案的组织。
-- [Distributions](/ecosystem/distributions/)：OpenTelemetry 组件的第三方发行版。
-- [Integrations](/ecosystem/integrations/)：带有 OpenTelemetry 支持的软件。
-- [Adopters](/ecosystem/adopters/)：使用 OpenTelemetry 的组织。
+- [Registry](https://opentelemetry.io/ecosystem/registry/)：用于接入和扩展 OpenTelemetry 的 libraries、Collector 组件和其他工具。
+- [Vendors](https://opentelemetry.io/ecosystem/vendors/)：提供消费 OpenTelemetry 的解决方案的组织。
+- [Distributions](https://opentelemetry.io/ecosystem/distributions/)：OpenTelemetry 组件的第三方发行版。
+- [Integrations](https://opentelemetry.io/ecosystem/integrations/)：带有 OpenTelemetry 支持的软件。
+- [Adopters](https://opentelemetry.io/ecosystem/adopters/)：使用 OpenTelemetry 的组织。
 
 [该 issue][issue] 描述了每个列表当前的方向，其中包括以 [OpenTelemetry Ecosystem Explorer](https://explorer.opentelemetry.io/) 取代 registry 的计划。其他列表的未来仍在讨论中。
 
@@ -53,7 +53,7 @@
 
 维护这些列表需要时间：审阅提交、保持条目更新，以及支撑必要的基础设施。网站维护者团队的带宽有限，其中也包括校验被收录项目的精力。我们需要了解这些页面为使用者提供了什么价值，才能就「把时间花在哪里」做出有依据的决定。
 
-> 💡 **译注**：OpenTelemetry 的 registry 长期采用「自助提交 + 维护者人工审阅」的模式，收录量大但缺乏自动化校验手段，导致条目是否仍然可用、是否真的兼容，很难持续确认。同一批维护者的精力被分散在收录审阅、链接巡检和站点开发之间，这正是这次「冻结 + 征集使用反馈」的直接原因。想了解更多背景，可以阅读同期的 [探索插桩生态](/blog/2026/exploring-instrumentation-ecosystem/) 一文。
+> 💡 **译注**：OpenTelemetry 的 registry 长期采用「自助提交 + 维护者人工审阅」的模式，收录量大但缺乏自动化校验手段，导致条目是否仍然可用、是否真的兼容，很难持续确认。同一批维护者的精力被分散在收录审阅、链接巡检和站点开发之间，这正是这次「冻结 + 征集使用反馈」的直接原因。想了解更多背景，可以阅读同期的 [探索插桩生态](https://opentelemetry.io/blog/2026/exploring-instrumentation-ecosystem/) 一文。
 
 ## 告诉我们你的用法
 

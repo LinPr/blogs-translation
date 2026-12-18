@@ -90,7 +90,7 @@ Loom 把记忆和代码索引放在同一个 ClickHouse 数据库里，处于同
 
 结果被融合成一个排名。置信度、来源与过往运行的强化可以微调接近平局的结果，但它们有上限，因此无法压过更接近的匹配。最后，Loom 会不带先前权重再检查一次胜出者的原始相似度。如果相似度排名没有超过那些相似度不高的结果，搜索仍然返回命中项，但会告诉 agent 它不知道，并把这些命中标记为证据不足、不能据此作答。每一条结果都携带让它排到这个位置的那些分数。
 
-{{< figure src="/images/posts/clickhouse/blog-0576-introducing-loom-agent-memory-that-keeps-up-with-your-code/01-flow.svg" caption="一次记忆检索的四路并发：向量检索、BM25 关键词、长值原文分块、实体图跳转，每一路都在查询内部按调用方可读命名空间过滤，四路结果融合后统一排名。" >}}
+![一次记忆检索的四路并发：向量检索、BM25 关键词、长值原文分块、实体图跳转，每一路都在查询内部按调用方可读命名空间过滤，四路结果融合后统一排名。](/images/posts/clickhouse/blog-0576-introducing-loom-agent-memory-that-keeps-up-with-your-code/01-flow.svg)
 
 写入也要经过同样的审查。一条新事实在落库之前会与它的邻居比较：合并、标记为重复、标记为冲突，或者拒收。每个版本都会保留，因此搜索可以按过去的某个日期来跑。完整的内部视图在[记忆架构](https://github.com/ClickHouse/loom/blob/main/docs/architecture/memory-architecture.md)文档里。这些检索的每一路，都是针对同一批表的普通 ClickHouse 查询。
 

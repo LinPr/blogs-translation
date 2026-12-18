@@ -26,8 +26,7 @@
 
 下图把六条趋势与各自的代表项目放在一起：
 
-{{< figure src="/images/posts/cncf/1038-emerging-trends-in-the-cloud-native-ecosystem/01-trends.svg"
-    caption="六条趋势的共同点：每一条都能落到一个具体的 CNCF 或姊妹基金会项目上，而不是纯概念。" >}}
+![六条趋势的共同点：每一条都能落到一个具体的 CNCF 或姊妹基金会项目上，而不是纯概念。](/images/posts/cncf/1038-emerging-trends-in-the-cloud-native-ecosystem/01-trends.svg)
 
 ## 云成本控制变酷了：FinOps 是新时尚
 
@@ -110,8 +109,7 @@ Google 在 2014 年首次将 Kubernetes 开源，作为其内部编排器 Borg �
 
 平台工程是设计、构建与运营可复用软件平台的实践，为多个应用提供运行基础。它带来更快的交付、更好的质量与更高的可扩展性。除 Kubernetes（当今多数平台的核心引擎）之外，平台工程还聚焦于可观测性、策略即代码、内部开发者门户、安全、持续集成/持续开发（CI/CD）与存储等构建块。最终结果是：为平台上托管的任何应用提供可靠性、性能、可扩展性与可用性这类业务能力，并让用户以声明式、自助的方式获得这些能力。
 
-{{< figure src="/images/posts/cncf/1038-emerging-trends-in-the-cloud-native-ecosystem/02-platform-layers.svg"
-    caption="平台工程的三层结构：Kubernetes 提供调度与隔离，中间层把各类能力做成可复用构建块，最上层交付的是业务可感知的能力。" >}}
+![平台工程的三层结构：Kubernetes 提供调度与隔离，中间层把各类能力做成可复用构建块，最上层交付的是业务可感知的能力。](/images/posts/cncf/1038-emerging-trends-in-the-cloud-native-ecosystem/02-platform-layers.svg)
 
 *终端用户组织需要建立强大的平台工程能力。这将对「如何用 Kubernetes 构建有效容器平台」产生重大影响。一个不错的起点是梳理组织内的关键用例，找出哪些可以通过平台工程方法标准化和自动化。*
 

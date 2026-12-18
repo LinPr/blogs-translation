@@ -216,7 +216,7 @@ LIMIT 10;
 
 如果 JOIN 是在本地做的，我们会在查询计划里看到一个 Join 算子。
 
-{{< figure src="/images/posts/clickhouse/blog-0553-hybrid-query-execution-experiment/01-flow.svg" caption="混合执行的边界：远端 join 留在 ClickHouse Cloud 完成，结果集流回本地后再与 file() 读出的 GitHub JSON 做第二次 join，所以耗时由网络传输量决定。" >}}
+![混合执行的边界：远端 join 留在 ClickHouse Cloud 完成，结果集流回本地后再与 file() 读出的 GitHub JSON 做第二次 join，所以耗时由网络传输量决定。](/images/posts/clickhouse/blog-0553-hybrid-query-execution-experiment/01-flow.svg)
 
 ## 把 ClickHouse Cloud 的数据与 ClickHouse Local 的数据 join 起来
 

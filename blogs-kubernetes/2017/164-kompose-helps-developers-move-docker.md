@@ -108,8 +108,7 @@ Kubernetes Flags:
 
 为什么同一份 Compose 文件能变成这么多种对象？因为 `kompose` 做的是一次模型映射，而不是命令替换：
 
-{{< figure src="/images/posts/kubernetes/164-kompose-helps-developers-move-docker/01-convert-mapping.svg"
-    caption="kompose 的转换映射：Compose 的 service 被拆成工作负载控制器、Service 与 PersistentVolumeClaim 三类对象，控制器类型由 flag 决定。" >}}
+![kompose 的转换映射：Compose 的 service 被拆成工作负载控制器、Service 与 PersistentVolumeClaim 三类对象，控制器类型由 flag 决定。](/images/posts/kubernetes/164-kompose-helps-developers-move-docker/01-convert-mapping.svg)
 
 例如，把我们的 [guestbook](https://github.com/kubernetes/examples/blob/master/guestbook) 示例转换成 DaemonSet：
 

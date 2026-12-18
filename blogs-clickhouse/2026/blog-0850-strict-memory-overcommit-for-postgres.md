@@ -107,7 +107,7 @@ CONTEXT:  SQL statement "SELECT array_agg(repeat('x', 1000)) FROM generate_serie
 
 ![postgres_overcommit_jul2026_image3.png](https://clickhouse.com/uploads/postgres_overcommit_jul2026_image3_3ad6ddbb15.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0850-strict-memory-overcommit-for-postgres/01-flow.svg" caption="同一台机器的两条失败路径：默认策略下内核先超额承诺，再由 OOM killer SIGKILL 一个 backend，postmaster 于是重启整个实例；严格策略下超限的分配直接返回 ENOMEM，只有那一条查询失败。">}}
+![同一台机器的两条失败路径：默认策略下内核先超额承诺，再由 OOM killer SIGKILL 一个 backend，postmaster 于是重启整个实例；严格策略下超限的分配直接返回 ENOMEM，只有那一条查询失败。](/images/posts/clickhouse/blog-0850-strict-memory-overcommit-for-postgres/01-flow.svg)
 
 最后一个问题是：什么都不出故障时，这个策略要付多少成本。`vm.overcommit_memory` 是运行时内核设置，因此两组实验可以在不重启 Postgres 的前提下对比，`shared_buffers`、page cache 和每个 backend 在两次测量之间保持完全一致；两组交替进行并重复多轮，使缓存冷热和表膨胀均摊到两边。
 

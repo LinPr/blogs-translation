@@ -24,7 +24,7 @@
 
 但你等来的不是一句夸奖，而是「你老板的老板说：别扯这些了，或者别再念经了。这对我们的业务到底意味着什么？」说这话的是 [Percona](https://www.percona.com/) 的 CEO Peter Zaitsev。这家公司为 MySQL、MariaDB、MongoDB、Postgres 及其他开源数据库提供支持、托管服务、顾问培训和定制工程等解决方案。
 
-在洛杉矶举办的 [GrafanaCon 2019](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-to-visualize-data-that-really-matters-to-business-with-grafana-and-mysql&plcmt=in-text) 上，Zaitsev [向听众演示](https://www.youtube.com/watch?v=-xlchgoqkqY&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=33)了如何用 Percona 的监控与管理产品——它集成了 Grafana 来分析数据库性能、提供数据库监控方案——去「可视化真正对业务重要的东西」。
+在洛杉矶举办的 [GrafanaCon 2019](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-to-visualize-data-that-really-matters-to-business-with-grafana-and-mysql&plcmt=in-text) 上，Zaitsev [向听众演示](https://www.youtube.com/watch?v=-xlchgoqkqY&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=33)了如何用 Percona 的监控与管理产品——它集成了 Grafana 来分析数据库性能、提供数据库监控方案——去「可视化真正对业务重要的东西」。
 
 借助 Grafana 和 MySQL，Percona 搭了一批自定义 dashboard，展示「一分钟内产生了多少订单」「24 小时内赚了多少钱」这类指标，而数据来源就是客户数据库里本来就有的信息。「我们已经为不少客户做过这件事，其中很多人都很喜欢，」Zaitsev 说。
 
@@ -46,7 +46,7 @@
 
 以下图示意一次「用户乱拉时间范围」的请求是怎么打到数据库上的：
 
-{{< figure src="/images/posts/grafana/179-how-to-visualize-data-that-really-matters-to-business-with-grafana-and-mysql/01-query-path.svg" caption="Grafana 的每个面板都是一次 SQL 查询；一个 dashboard 打开时会并行发出多条，因此重查询要导向只读副本，并用 max_execution_time 兜住最坏情况。" >}}
+![Grafana 的每个面板都是一次 SQL 查询；一个 dashboard 打开时会并行发出多条，因此重查询要导向只读副本，并用 max_execution_time 兜住最坏情况。](/images/posts/grafana/179-how-to-visualize-data-that-really-matters-to-business-with-grafana-and-mysql/01-query-path.svg)
 
 ## 考虑用 MySQL 副本承接查询
 

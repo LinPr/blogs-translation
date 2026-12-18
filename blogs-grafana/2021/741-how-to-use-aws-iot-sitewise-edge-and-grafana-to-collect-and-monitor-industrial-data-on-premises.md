@@ -23,7 +23,7 @@
 
 *Tajammal 热衷于打造从零到一的愉悦体验。他目前是 AWS IoT SiteWise 的产品经理，专注 SiteWise Edge，帮助工业客户从运营数据中获得洞察。你可以在 [LinkedIn](https://www.linkedin.com/in/tajammalsheikh/) 上联系他。*
 
-[Grafana 的 AWS IoT SiteWise 插件](/grafana/plugins/grafana-iot-sitewise-datasource/?pg=how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises&plcmt=in-text)的初衷，是让 AWS IoT SiteWise 客户能用 Grafana 看板来可视化和监控工业设备数据。工业客户用 AWS IoT SiteWise 大规模地采集、处理并监控他们的工业数据。这个插件让他们可以用 Grafana 看板来监控由 AWS IoT SiteWise 存储在 AWS 云上的这些数据。现在，我们为 AWS IoT SiteWise 插件加上了对 SiteWise Edge 特性的支持，Grafana 用户因此可以监控由 AWS IoT SiteWise 在本地（也就是边缘）处理和存储的工业数据。
+[Grafana 的 AWS IoT SiteWise 插件](https://grafana.com/grafana/plugins/grafana-iot-sitewise-datasource/?pg=how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises&plcmt=in-text)的初衷，是让 AWS IoT SiteWise 客户能用 Grafana 看板来可视化和监控工业设备数据。工业客户用 AWS IoT SiteWise 大规模地采集、处理并监控他们的工业数据。这个插件让他们可以用 Grafana 看板来监控由 AWS IoT SiteWise 存储在 AWS 云上的这些数据。现在，我们为 AWS IoT SiteWise 插件加上了对 SiteWise Edge 特性的支持，Grafana 用户因此可以监控由 AWS IoT SiteWise 在本地（也就是边缘）处理和存储的工业数据。
 
 本文会介绍 SiteWise Edge 这一 AWS IoT SiteWise 的特性，以及如何用它来采集、处理和监控工业设备数据。
 
@@ -45,12 +45,11 @@ AWS 在 2020 年 7 月正式发布（GA）AWS IoT SiteWise，正是为了解决�
 
 用 SiteWise Monitor 特性，你可以在 AWS IoT SiteWise 控制台里搭建看板。想看的属性拖拽一下就能可视化，不需要写代码，也不需要开发工作量。这些看板在 AWS 云上的 AWS IoT SiteWise 控制台里配置，但也可以在本地查看。连通性时断时续期间，本地看板依然可用。这种简化的搭建体验让运维岗位的人也能自己动手，不必依赖 IT 同事来创建门户和可视化，从而更有生产力。
 
-第二种可视化和监控数据的方式是用 Grafana 看板。Grafana 提供了一套灵活的、基于插件的方式来对接你的所有数据，原生支持多种可视化，覆盖各类使用场景。通过 [Grafana Live](/docs/grafana/latest/live/?pg=how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises&plcmt=in-text) 提供的内建流式能力，对实时应用来说是个额外的好处。在边缘自管理一个 Grafana 实例，还能对用户管理、升级和维护拥有细粒度的控制权。你可以用 Grafana 的 AWS IoT SiteWise 插件连上 AWS IoT SiteWise，在 Grafana 看板里查看 AWS 中存储的资产与数据。用 Grafana 监控 AWS IoT SiteWise 数据还有一个额外好处：可以把所有数据——来自 AWS IoT SiteWise 的、来自其他 AWS 来源的，以及来自 ERP 这类第三方来源的——放进同一块看板。举例来说，你可以在同一块看板里同时看到设备状态（来自 AWS IoT SiteWise 数据）和当前工单列表（来自 ERP 系统）。对操作人员来说，这让从分散在多个数据存储里的数据中获得洞察变得简单了。
+第二种可视化和监控数据的方式是用 Grafana 看板。Grafana 提供了一套灵活的、基于插件的方式来对接你的所有数据，原生支持多种可视化，覆盖各类使用场景。通过 [Grafana Live](https://grafana.com/docs/grafana/latest/live/?pg=how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises&plcmt=in-text) 提供的内建流式能力，对实时应用来说是个额外的好处。在边缘自管理一个 Grafana 实例，还能对用户管理、升级和维护拥有细粒度的控制权。你可以用 Grafana 的 AWS IoT SiteWise 插件连上 AWS IoT SiteWise，在 Grafana 看板里查看 AWS 中存储的资产与数据。用 Grafana 监控 AWS IoT SiteWise 数据还有一个额外好处：可以把所有数据——来自 AWS IoT SiteWise 的、来自其他 AWS 来源的，以及来自 ERP 这类第三方来源的——放进同一块看板。举例来说，你可以在同一块看板里同时看到设备状态（来自 AWS IoT SiteWise 数据）和当前工单列表（来自 ERP 系统）。对操作人员来说，这让从分散在多个数据存储里的数据中获得洞察变得简单了。
 
 随着 AWS IoT SiteWise for Grafana 插件这次更新，你可以把 Grafana 看板直接连到 SiteWise Edge 软件，访问存储在本地（on-premises）的资产数据。这样你就能用 Grafana 的实时监控看板来可视化和监控工业数据了。
 
-{{< figure src="/images/posts/grafana/741-how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises/01-edge-topology.svg"
-    caption="SiteWise Edge 的本地数据链路：网关从 OPC-UA 服务器采集，资产模型负责补语境与算指标，Grafana 以 Edge 区域接入本地网关。" >}}
+![SiteWise Edge 的本地数据链路：网关从 OPC-UA 服务器采集，资产模型负责补语境与算指标，Grafana 以 Edge 区域接入本地网关。](/images/posts/grafana/741-how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises/01-edge-topology.svg)
 
 ## 如何在本地用 SiteWise 与 Grafana 监控数据
 
@@ -76,8 +75,7 @@ AWS 在 2020 年 7 月正式发布（GA）AWS IoT SiteWise，正是为了解决�
 
    *（原文此处配有一张在 Grafana 中做数据可视化的界面截图。）*
 
-{{< figure src="/images/posts/grafana/741-how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises/02-edge-vs-cloud.svg"
-    caption="同一份资产模型可以只在云上算，也可以把变换与指标下推到边缘；三种模式的区别在于算力和数据分别落在哪一侧。" >}}
+![同一份资产模型可以只在云上算，也可以把变换与指标下推到边缘；三种模式的区别在于算力和数据分别落在哪一侧。](/images/posts/grafana/741-how-to-use-aws-iot-sitewise-edge-and-grafana-to-collect-and-monitor-industrial-data-on-premises/02-edge-vs-cloud.svg)
 
 到这里就全部完成了。你可以[在这里](https://play.grafana.org/d/avzwehmz/demo-wind-farm?orgId=1)看到一块用 AWS IoT SiteWise 在 Grafana 中监控风电场的实时演示看板。
 

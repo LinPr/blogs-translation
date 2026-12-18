@@ -24,13 +24,13 @@ AI/ML 训练与复杂批处理工作负载一直在推着 Kubernetes 调度往�
 
 AI/ML 与复杂批处理工作负载持续推动着 Kubernetes 调度的边界。承接此前版本引入的工作负载中心（workload-centric）基础增强，Kubernetes v1.37 交付了工作负载感知调度（Workload-Aware Scheduling，WAS）进程中的下一个重要里程碑。在这个版本里，支撑 gang scheduling 的核心 Workload 与 PodGroup API，连同工作负载感知抢占（Workload-Aware Preemption，WAP）以及面向 PodGroup 的共享 DRA ResourceClaim，全部晋升 Beta，进一步巩固了它们在 Kubernetes 生态中的位置。
 
-为应对现代高性能分布式工作负载的层级化调度需求，v1.37 引入了全新的 [CompositePodGroup](/docs/concepts/workloads/compositepodgroup-api/) API。这个新 API 允许为复杂、异构的 Pod 组表达多级拓扑约束、gang scheduling 与抢占策略。关键在于，这次架构扩展为那些通常由高阶扩展 API（例如 JobSet 与 LeaderWorkerSet（LWS））管理的先进工作负载结构，打开了原生调度支持的大门。
+为应对现代高性能分布式工作负载的层级化调度需求，v1.37 引入了全新的 [CompositePodGroup](https://kubernetes.io/docs/concepts/workloads/compositepodgroup-api/) API。这个新 API 允许为复杂、异构的 Pod 组表达多级拓扑约束、gang scheduling 与抢占策略。关键在于，这次架构扩展为那些通常由高阶扩展 API（例如 JobSet 与 LeaderWorkerSet（LWS））管理的先进工作负载结构，打开了原生调度支持的大门。
 
 除了这些 API 新增之外，v1.37 还着眼于简化采纳路径，引入了一组新的*控制器集成 API*（controller integration API）以及 `workloadbuilder` Go 库。它们提供了标准化的 building block，显著简化了 out-of-tree 控制器接入 WAS 能力的方式。借助这些新工具，原生 Job controller 的集成也升级为完整消费扩展后的 WAS API——从而为标准批处理工作负载带来高级调度策略、灵活的中断模式与拓扑感知调度。
 
 ## Gang scheduling 与 Workload / PodGroup API
 
-Kubernetes v1.37 交付了一个重要里程碑：[Workload](/docs/concepts/workloads/workload-api/) / [PodGroup](/docs/concepts/workloads/podgroup-api/) API 与 *gang scheduling* 正式晋升 Beta。这次晋升意味着，面向工作负载的原生「全有或全无」调度正在固化为可供更广泛采纳的能力。
+Kubernetes v1.37 交付了一个重要里程碑：[Workload](https://kubernetes.io/docs/concepts/workloads/workload-api/) / [PodGroup](https://kubernetes.io/docs/concepts/workloads/podgroup-api/) API 与 *gang scheduling* 正式晋升 Beta。这次晋升意味着，面向工作负载的原生「全有或全无」调度正在固化为可供更广泛采纳的能力。
 
 本次发布对 API 与 gang scheduling 算法的关键更新包括：
 
@@ -50,7 +50,7 @@ v1.37 中一项重要的底层改进，是让 PodGroup 成为调度队列中的�
 
 ## 工作负载感知抢占
 
-在 Kubernetes v1.37 中，用于*工作负载感知抢占*的独立 `WorkloadAwarePreemption` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)被并入 `GenericWorkload` 特性门控，成为 gang scheduling 工作的核心组成部分。
+在 Kubernetes v1.37 中，用于*工作负载感知抢占*的独立 `WorkloadAwarePreemption` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)被并入 `GenericWorkload` 特性门控，成为 gang scheduling 工作的核心组成部分。
 
 工作负载感知抢占的核心概念保持不变，但 v1.36 与 v1.37 之间存在一些差异：
 
@@ -68,7 +68,7 @@ v1.36 的一个局限是，针对单个 Pod 的默认抢占并不感知 PodGroup
 
 ### 对 `preemptionPolicy` 的支持
 
-在 v1.36 中，PodGroup 没有 `preemptionPolicy` 字段。只要组内没有任何 Pod 设置 `preemptionPolicy: Never`，这个 PodGroup 就能执行抢占。在 v1.37 中，启用 [`PodGroupPreemptionPolicy`](/docs/reference/command-line-tools-reference/feature-gates/#PodGroupPreemptionPolicy) 特性门控后，PodGroup 也拥有了 `preemptionPolicy` 字段。它成为判断一个 PodGroup 能否执行抢占的权威字段。
+在 v1.36 中，PodGroup 没有 `preemptionPolicy` 字段。只要组内没有任何 Pod 设置 `preemptionPolicy: Never`，这个 PodGroup 就能执行抢占。在 v1.37 中，启用 [`PodGroupPreemptionPolicy`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#PodGroupPreemptionPolicy) 特性门控后，PodGroup 也拥有了 `preemptionPolicy` 字段。它成为判断一个 PodGroup 能否执行抢占的权威字段。
 
 ## CompositePodGroup API
 
@@ -78,7 +78,7 @@ v1.36 的一个局限是，针对单个 Pod 的默认抢占并不感知 PodGroup
 
 下图是一个两级工作负载里各对象的引用关系：
 
-{{< figure src="/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/01-hierarchy.svg" caption="Workload 只存模板；控制器据此铸造出运行时对象：根 CompositePodGroup 通过 workloadRef 指向根模板，两个子 PodGroup 用 parentCompositePodGroupName 挂到根上，各自再指向自己的叶子模板。整棵树在调度器眼里是一个单位。" >}}
+![Workload 只存模板；控制器据此铸造出运行时对象：根 CompositePodGroup 通过 workloadRef 指向根模板，两个子 PodGroup 用 parentCompositePodGroupName 挂到根上，各自再指向自己的叶子模板。整棵树在调度器眼里是一个单位。](/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/01-hierarchy.svg)
 
 ### 定义工作负载层级
 
@@ -199,7 +199,7 @@ CompositePodGroup 本身也可以被选为抢占对象。为了指定抢占期�
 
 下图是「可用区 → 机架」的两级求解过程：
 
-{{< figure src="/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/02-tas-topdown.svg" caption="根组在 zone 维度选出候选可用区，各子组的 rack 约束只在这个已选中的 zone 内展开搜索；候选 zone 逐个试，直到某一组合同时满足根组的 minGroupCount 和两个子组的 minCount。" >}}
+![根组在 zone 维度选出候选可用区，各子组的 rack 约束只在这个已选中的 zone 内展开搜索；候选 zone 逐个试，直到某一组合同时满足根组的 minGroupCount 和两个子组的 minCount。](/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/02-tas-topdown.svg)
 
 ### 配置与运行时执行
 
@@ -327,7 +327,7 @@ Kubernetes v1.37 引入了新的标准 building block，让每个控制器都能
 
 下图是这套分层关系：
 
-{{< figure src="/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/03-controller-integration.svg" caption="控制器自己的 API 只嵌入 building block 的形状；workloadbuilder 负责把 WorkloadItem 树编译成 Workload 模板并铸造出 CompositePodGroup / PodGroup，校验在控制器自己的字段路径上报错。" >}}
+![控制器自己的 API 只嵌入 building block 的形状；workloadbuilder 负责把 WorkloadItem 树编译成 Workload 模板并铸造出 CompositePodGroup / PodGroup，校验在控制器自己的字段路径上报错。](/images/posts/kubernetes/762-kubernetes-v1-37-advancing-workload-aware-scheduling/03-controller-integration.svg)
 
 **`workloadbuilder` 库**把这些意图变成调度对象。控制器把工作负载描述为一棵 `WorkloadItem` 节点树——有子节点的节点编译成 `CompositePodGroupTemplate`，没有子节点的编译成 `PodGroupTemplate`——并在每个节点上附加自己的默认值与用户提供的 building block。此后，`Validate()` 会把问题按控制器自己 API 中的确切字段路径报回来，`BuildWorkload()` 把树编译成一个 Workload，`NewPodGroup()` 与 `NewCompositePodGroup()` 铸造出运行时组对象。
 
@@ -380,7 +380,7 @@ spec:
 
 ## 面向工作负载的 DRA ResourceClaim 支持
 
-随着核心 WAS API 逐渐成熟，它们与 [Dynamic Resource Allocation](/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）的集成也在成熟。Kubernetes v1.36 引入了 [`DRAWorkloadResourceClaims`](/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。该特性允许 [ResourceClaim](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#resourceclaims-templates) 被复制并预留给整个 PodGroup，由该组的所有成员 Pod 共享：
+随着核心 WAS API 逐渐成熟，它们与 [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）的集成也在成熟。Kubernetes v1.36 引入了 [`DRAWorkloadResourceClaims`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。该特性允许 [ResourceClaim](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#resourceclaims-templates) 被复制并预留给整个 PodGroup，由该组的所有成员 Pod 共享：
 
 ```
 apiVersion: scheduling.k8s.io/v1beta1
@@ -410,7 +410,7 @@ spec:
 
 这个特性的 API 与核心功能保持不变，但有一处改动消除了关闭该特性时可能出现的一些意外行为。此前，当一个 Pod 的 `spec.resourceClaims` 引用了某个 ResourceClaimTemplate、并且匹配到它所属 PodGroup 的 `spec.resourceClaims` 中同名条目，而 `DRAWorkloadResourceClaims` 特性门控被**关闭**时，系统会为该 Pod（而不是 PodGroup）创建一个 ResourceClaim。在 v1.37 的这种场景下，完全不会创建任何 ResourceClaim。这项改动避免了 Kubernetes 从一个 ResourceClaimTemplate 创建出大量 ResourceClaim、进而可能耗尽 DRA 资源的情况——原本打算由整个 PodGroup 共享的 claim，不该为组内每个 Pod 各复制一份。
 
-更多信息见[特性文档](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#workload-resource-claims)。
+更多信息见[特性文档](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#workload-resource-claims)。
 
 ## 接下来
 
@@ -428,15 +428,15 @@ spec:
 
 **Beta 特性：**
 
-- **Workload API、gang scheduling 与抢占**：[`GenericWorkload`](/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控（现在已整合 gang scheduling 与工作负载感知抢占）为 Beta，在 `kube-apiserver`、`kube-controller-manager` 与 `kube-scheduler` 上默认关闭。请确保你的 manifest 已更新为使用 `scheduling.k8s.io/v1beta1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")。
-- **面向工作负载的 DRA ResourceClaim 支持**：在 `kube-apiserver`、`kube-controller-manager`、`kube-scheduler` 与 `kubelet` 上启用 [`DRAWorkloadResourceClaims`](/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。
+- **Workload API、gang scheduling 与抢占**：[`GenericWorkload`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控（现在已整合 gang scheduling 与工作负载感知抢占）为 Beta，在 `kube-apiserver`、`kube-controller-manager` 与 `kube-scheduler` 上默认关闭。请确保你的 manifest 已更新为使用 `scheduling.k8s.io/v1beta1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")。
+- **面向工作负载的 DRA ResourceClaim 支持**：在 `kube-apiserver`、`kube-controller-manager`、`kube-scheduler` 与 `kubelet` 上启用 [`DRAWorkloadResourceClaims`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。
 
 **Alpha 特性：**
 
-- **拓扑感知调度**：在 `kube-apiserver` 与 `kube-scheduler` 上启用 [`TopologyAwareWorkloadScheduling`](/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
-- **CompositePodGroup API**：在 `kube-apiserver`、`kube-controller-manager` 与 `kube-scheduler` 上启用 [`CompositePodGroup`](/docs/reference/command-line-tools-reference/feature-gates/#CompositePodGroup) 特性门控，并确保 `scheduling.k8s.io/v1alpha3` API 版本已启用。注意，在 `kube-controller-manager` 上启用 `CompositePodGroup` 还要求同时启用 [`TopologyAwareWorkloadScheduling`](/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
-- **Workload API 与 Job controller 的集成**：在 `kube-apiserver` 与 `kube-controller-manager` 上启用 [`WorkloadWithJob`](/docs/reference/command-line-tools-reference/feature-gates/#WorkloadWithJob) 特性门控。
-- **PodGroup 的 `preemptionPolicy`**：在 `kube-apiserver` 与 `kube-scheduler` 上启用 [`PodGroupPreemptionPolicy`](/docs/reference/command-line-tools-reference/feature-gates/#PodGroupPreemptionPolicy) 特性门控。
+- **拓扑感知调度**：在 `kube-apiserver` 与 `kube-scheduler` 上启用 [`TopologyAwareWorkloadScheduling`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
+- **CompositePodGroup API**：在 `kube-apiserver`、`kube-controller-manager` 与 `kube-scheduler` 上启用 [`CompositePodGroup`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#CompositePodGroup) 特性门控，并确保 `scheduling.k8s.io/v1alpha3` API 版本已启用。注意，在 `kube-controller-manager` 上启用 `CompositePodGroup` 还要求同时启用 [`TopologyAwareWorkloadScheduling`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
+- **Workload API 与 Job controller 的集成**：在 `kube-apiserver` 与 `kube-controller-manager` 上启用 [`WorkloadWithJob`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#WorkloadWithJob) 特性门控。
+- **PodGroup 的 `preemptionPolicy`**：在 `kube-apiserver` 与 `kube-scheduler` 上启用 [`PodGroupPreemptionPolicy`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#PodGroupPreemptionPolicy) 特性门控。
 
 **控制器集成 API：**
 

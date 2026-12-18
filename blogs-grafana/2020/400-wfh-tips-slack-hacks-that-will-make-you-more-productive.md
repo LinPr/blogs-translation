@@ -20,7 +20,7 @@
 
 ---
 
-*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新的常态，但在 Grafana Labs，我们的[团队](/about/team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)一直是以 remote-first 文化来[招聘](/about/careers/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)和运作的。为了帮助大家过渡到[居家办公](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)环境，我们推出了一个 WFH 系列，由 Grafana 团队成员分享他们在[保持高效](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)方面的最佳建议——即使身边还有[孩子](/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)也一样。*
+*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新的常态，但在 Grafana Labs，我们的[团队](https://grafana.com/about/team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)一直是以 remote-first 文化来[招聘](https://grafana.com/about/careers/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)和运作的。为了帮助大家过渡到[居家办公](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)环境，我们推出了一个 WFH 系列，由 Grafana 团队成员分享他们在[保持高效](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)方面的最佳建议——即使身边还有[孩子](https://grafana.com/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)也一样。*
 
 随着居家办公文化持续重塑许多人的生活，Grafana Labs 团队一直在分享我们作为一家 remote-first 公司学到的技巧、窍门和习惯。
 
@@ -30,7 +30,7 @@ Slack 是支撑我们内部沟通与团队建设的关键工具之一。如果�
 
 ## 写消息
 
-远程办公时，你高度依赖书面沟通。当你不再能走到同事工位前，也无法在会议或[视频通话](/blog/2020/03/30/wfh-tips-a-technical-guide-to-video-conference-calls/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)里借助语气和肢体语言时，「把话讲清楚」的能力就变得更加重要。
+远程办公时，你高度依赖书面沟通。当你不再能走到同事工位前，也无法在会议或[视频通话](https://grafana.com/blog/2020/03/30/wfh-tips-a-technical-guide-to-video-conference-calls/?pg=wfh-tips-slack-hacks-that-will-make-you-more-productive&plcmt=in-text)里借助语气和肢体语言时，「把话讲清楚」的能力就变得更加重要。
 
 以下是我们关于「给团队写更好的消息」的一些最佳建议。
 

@@ -21,9 +21,9 @@ Heroku 的日志天生适合被 Loki 接住，但过去这件事必须绕一圈�
 
 ---
 
-Heroku 是一个以简单易用、开箱即支持多种编程语言而闻名的云服务商。当你要消费托管在 Heroku 上的应用日志时，[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 是个很好的选择。但过去，把日志从 Heroku 送到*任意* Loki 实例，都需要写临时脚本（ad-hoc scripts）去对付 Heroku 的日志格式再把它们发出去。这个过程相当费时。
+Heroku 是一个以简单易用、开箱即支持多种编程语言而闻名的云服务商。当你要消费托管在 Heroku 上的应用日志时，[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 是个很好的选择。但过去，把日志从 Heroku 送到*任意* Loki 实例，都需要写临时脚本（ad-hoc scripts）去对付 Heroku 的日志格式再把它们发出去。这个过程相当费时。
 
-这一切随着 commit [0e28452f1](https://github.com/grafana/loki/commit/0e28452f1f1a9173167640d66abc992c31f23f7b) 改变了：Loki 事实上的客户端 [Promtail](/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt) 现在包含一个新的 target，可以直接把日志从 Heroku Cloud 送出来。这篇博客会介绍如何配置 Promtail 来接收 Heroku 的日志，并把它们发送到任意 Loki 实例。
+这一切随着 commit [0e28452f1](https://github.com/grafana/loki/commit/0e28452f1f1a9173167640d66abc992c31f23f7b) 改变了：Loki 事实上的客户端 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt) 现在包含一个新的 target，可以直接把日志从 Heroku Cloud 送出来。这篇博客会介绍如何配置 Promtail 来接收 Heroku 的日志，并把它们发送到任意 Loki 实例。
 
 ## Heroku 日志机制概览
 
@@ -33,8 +33,7 @@ Promtail 现在引入了一个充当这类 drain 的 target。这意味着只要
 
 为了更好地理解这个流程：一切都始于某个 Heroku 应用打了条日志。Heroku 云上应用产生的日志条目会被送到一个叫 [LogPlex](https://devcenter.heroku.com/articles/logplex) 的日志骨干。LogPlex 本质上是一个在日志源（producer，比如前面提到的应用）和日志汇聚点（sink，比如我们的 Promtail target）之间的路由器。这行日志最终经由这套投递系统被路由，并被翻译成一次 Heroku 对我们面向互联网的端点发起的 HTTP 请求。收到这个请求后，Promtail 会做转换、按需做一些后处理，然后把它送到配置好的 Loki 实例。
 
-{{< figure src="/images/posts/grafana/1012-how-to-easily-configure-grafana-loki-and-promtail-to-receive-logs-from-heroku/01-heroku-drain-flow.svg"
-    caption="Heroku 日志进入 Loki 的完整路径：LogPlex 把日志行转成 HTTPS drain 请求打到 Promtail 的公网端点，Promtail 转换并补齐 label 后再 push 给 Loki。" >}}
+![Heroku 日志进入 Loki 的完整路径：LogPlex 把日志行转成 HTTPS drain 请求打到 Promtail 的公网端点，Promtail 转换并补齐 label 后再 push 给 Loki。](/images/posts/grafana/1012-how-to-easily-configure-grafana-loki-and-promtail-to-receive-logs-from-heroku/01-heroku-drain-flow.svg)
 
 ## 搭建前提
 
@@ -45,7 +44,7 @@ Promtail 现在引入了一个充当这类 drain 的 target。这意味着只要
 - 一个 Heroku 应用；后文称之为 **RealApp**
 - 一个已经配好 Loki 数据源的 Grafana 实例
 
-本教程中，每次说到 **RealApp**，指的都是一个正在运行、且我们打算把它的日志送到 Loki 的 Heroku 应用。另外，我们在 Grafana 和 Grafana Loki 实例上用的是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。同时，我们需要 Grafana Cloud 组织里的管理员权限，以便查看 Loki 实例详情并创建用于发送日志的 API Key。
+本教程中，每次说到 **RealApp**，指的都是一个正在运行、且我们打算把它的日志送到 Loki 的 Heroku 应用。另外，我们在 Grafana 和 Grafana Loki 实例上用的是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。同时，我们需要 Grafana Cloud 组织里的管理员权限，以便查看 Loki 实例详情并创建用于发送日志的 API Key。
 
 要找到 Loki 实例的详情，打开 [grafana.com](/)，登录你的组织，在左侧面板里选择你希望接收 Heroku 应用日志的那个 stack。在那里，你会在 **Manage your Grafana Cloud Stack** 这个小标题下看到几张卡片。点击 Loki 卡片下的 **Details** 按钮。
 
@@ -219,8 +218,7 @@ Web URL:        https://promtail.herokuapp.com/
 
 下图把配置的三层来源摊开，说明每个值最终是从哪来的：
 
-{{< figure src="/images/posts/grafana/1012-how-to-easily-configure-grafana-loki-and-promtail-to-receive-logs-from-heroku/02-config-injection.svg"
-    caption="配置注入的三层：Heroku 环境变量提供值，config.yml 用 ${...} 占位，容器启动参数 -config.expand-env=true 在运行时完成替换。" >}}
+![配置注入的三层：Heroku 环境变量提供值，config.yml 用 ${...} 占位，容器启动参数 -config.expand-env=true 在运行时完成替换。](/images/posts/grafana/1012-how-to-easily-configure-grafana-loki-and-promtail-to-receive-logs-from-heroku/02-config-injection.svg)
 
 ### 验证整条链路
 
@@ -241,7 +239,7 @@ Web URL:        https://promtail.herokuapp.com/
 
 需要注意，本教程全程使用的是 Grafana Cloud 托管的 Grafana 和 Grafana Loki 版本，但这套方案在任何部署形态下都能实现。另外，Promtail 并不一定要托管在 Heroku 应用里。只要托管环境能给 Heroku 提供一个可访问的 Promtail 公网 URL，就没问题。
 
-想进一步了解 Heroku Drain，可以看我们的 [Promtail Heroku 抓取文档](/docs/loki/next/clients/promtail/scraping/#heroku-drain)和 [Promtail Heroku target 配置文档](/docs/loki/next/clients/promtail/configuration/#heroku_drain)。
+想进一步了解 Heroku Drain，可以看我们的 [Promtail Heroku 抓取文档](https://grafana.com/docs/loki/next/clients/promtail/scraping/#heroku-drain)和 [Promtail Heroku target 配置文档](https://grafana.com/docs/loki/next/clients/promtail/configuration/#heroku_drain)。
 
 ---
 

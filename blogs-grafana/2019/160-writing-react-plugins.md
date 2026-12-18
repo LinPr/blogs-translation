@@ -46,7 +46,7 @@
 
 ## 目录结构
 
-Grafana 需要你的插件具备一些基本的项目结构。Grafana 会去找位于 `src` 目录下的 `plugin.json`。`plugin.json` 里应该包含关于插件的一些信息；更多细节可以看[这里](/docs/plugins/developing/plugin.json/)。
+Grafana 需要你的插件具备一些基本的项目结构。Grafana 会去找位于 `src` 目录下的 `plugin.json`。`plugin.json` 里应该包含关于插件的一些信息；更多细节可以看[这里](https://grafana.com/docs/plugins/developing/plugin.json/)。
 
 同样在 `src` 目录下，我们还需要一个 `module.tsx` 文件。在这个文件里，我们将引入刚发布的 `@grafana/ui` 包带来的第一处魔法。
 
@@ -74,7 +74,7 @@ reactPanel.setDefaults(defaults);
 
 Grafana 加载插件并渲染出 panel 的链路，可以概括成下面三段：
 
-{{< figure src="/images/posts/grafana/160-writing-react-plugins/01-flow.svg" caption="插件的三段式结构：module.tsx 向 Grafana 注册，Panel 用 PanelProps 渲染，Editor 通过 onChange 把新 options 写回 panel。" >}}
+![插件的三段式结构：module.tsx 向 Grafana 注册，Panel 用 PanelProps 渲染，Editor 通过 onChange 把新 options 写回 panel。](/images/posts/grafana/160-writing-react-plugins/01-flow.svg)
 
 > 💡 **译注**：为什么这段十几行的文件是整个插件的入口？因为 Grafana 本身不编译插件代码，它只负责"在运行时按约定路径加载一个 JS bundle，并从里面取出一个已注册的插件描述对象"。`module.tsx` 的职责就是把"我这个插件是谁、panel 长什么样、配置界面长什么样、默认值是什么"这四件事声明清楚，交给 `PanelPlugin` 打包成一个对象导出。Grafana 拿到这个对象之后，剩下的渲染和配置交互全部由它驱动。所以你不需要写任何"注册到某个全局变量"的代码——导出即可，这是 Grafana 6.0 插件框架相对 AngularJS 时代最省事的一点。
 

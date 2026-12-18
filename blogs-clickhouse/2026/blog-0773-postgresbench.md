@@ -173,7 +173,7 @@ Postgres managed by ClickHouse 由与计算物理同置的 NVMe 存储支撑。�
 
 > 对那些主要受磁盘 IOPS 和延迟制约的 Postgres 负载来说，这个架构差异是决定性的。基准结果直接反映了这一点。
 
-{{< figure src="/images/posts/clickhouse/blog-0773-postgresbench/01-compare.svg" caption="本地 NVMe 与网络块存储的提交路径对比：写密集负载下，每次 fsync 是本地确认还是远端确认，决定了延迟的量级。" >}}
+![本地 NVMe 与网络块存储的提交路径对比：写密集负载下，每次 fsync 是本地确认还是远端确认，决定了延迟的量级。](/images/posts/clickhouse/blog-0773-postgresbench/01-compare.svg)
 
 ## 为被验证而构建
 

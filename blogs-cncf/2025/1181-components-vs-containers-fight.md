@@ -51,8 +51,7 @@ WebAssembly 是一种高效字节码格式，面向虚拟指令集架构。当�
 
 *容器与组件的数字化对比*
 
-{{< figure src="/images/posts/cncf/1181-components-vs-containers-fight/01-container-vs-component.svg"
-    caption="容器与组件的六个维度对比：关键差别不在「大小」，而在于抽象边界画在哪一层——容器把应用连同用户态库一起打包，组件只抽象应用逻辑本身。" >}}
+![容器与组件的六个维度对比：关键差别不在「大小」，而在于抽象边界画在哪一层——容器把应用连同用户态库一起打包，组件只抽象应用逻辑本身。](/images/posts/cncf/1181-components-vs-containers-fight/01-container-vs-component.svg)
 
 从高层看，最重要的区别或许是：**组件只抽象应用逻辑本身**。
 
@@ -66,8 +65,7 @@ WebAssembly 是一种高效字节码格式，面向虚拟指令集架构。当�
 
 *抽象的纪元*
 
-{{< figure src="/images/posts/cncf/1181-components-vs-containers-fight/02-abstraction-epochs.svg"
-    caption="四个部署纪元：每一层抽象解决的问题都是「把什么从底层硬件依赖里解耦出来」，组件这一层解耦的是应用自身与运行时。" >}}
+![四个部署纪元：每一层抽象解决的问题都是「把什么从底层硬件依赖里解耦出来」，组件这一层解耦的是应用自身与运行时。](/images/posts/cncf/1181-components-vs-containers-fight/02-abstraction-epochs.svg)
 
 我们从紧耦合的单体系统起步。虚拟机把操作系统与特定硬件解耦，降低了对数据中心的依赖。容器作为下一个抽象层级出现，容器编排器则帮助应用运行得更灵活、更高效。
 
@@ -104,8 +102,7 @@ wasmCloud host 可以跑在 Kubernetes 集群上，也可以跑在集群之外�
 
 这种关注点分离——容器与 Kubernetes 负责基础设施，组件与 wasmCloud 负责应用——意味着 WebAssembly 的运行时操作不再受容器中心的框架与抽象约束；wasmCloud 能扩展 Kubernetes 以提供新的混合计算选项，并拓宽计算的边界。
 
-{{< figure src="/images/posts/cncf/1181-components-vs-containers-fight/03-separation-of-concerns.svg"
-    caption="三层分工：Kubernetes 调度并扩缩 wasmCloud host，host 承载组件与 capability，组件在运行时通过 WIT 接口互相链接——越往上越贴近业务，越往下越贴近机器。" >}}
+![三层分工：Kubernetes 调度并扩缩 wasmCloud host，host 承载组件与 capability，组件在运行时通过 WIT 接口互相链接——越往上越贴近业务，越往下越贴近机器。](/images/posts/cncf/1181-components-vs-containers-fight/03-separation-of-concerns.svg)
 
 这正是 Wasm 那些范式级超能力发挥作用的地方。把 Wasm 用于应用能省下可观的成本；而采用 wasmCloud，我们还能避免被专有系统锁定，工程师可以沿用既有云原生基础设施，并用上 WebAssembly [组件模型](https://wasmcloud.com/docs/concepts/components)最强、最独特的特性——可组合性与基于标准的互操作性。说到底，容器与组件根本不是对手，而是一支强大、灵活、共同对抗基础设施低效的队伍。
 

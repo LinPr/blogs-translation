@@ -28,7 +28,7 @@ SPIFFE 全称 Secure Production Identity Framework For Everyone，是一套开�
 
 下图示意 SPIFFE/SPIRE 在运行时如何把身份交给工作负载：
 
-{{< figure src="/images/posts/cncf/023-cncf-to-host-the-spiffe-project/01-flow.svg" caption="SPIRE Server 是签发方（持有信任根与注册条目），SPIRE Agent 在每个节点上做节点证明并把 SVID 交给工作负载；工作负载用这张 SVID 与对端做 mTLS，对端只需校验签发链，不必知道工作负载跑在哪台机器上。" >}}
+![SPIRE Server 是签发方（持有信任根与注册条目），SPIRE Agent 在每个节点上做节点证明并把 SVID 交给工作负载；工作负载用这张 SVID 与对端做 mTLS，对端只需校验签发链，不必知道工作负载跑在哪台机器上。](/images/posts/cncf/023-cncf-to-host-the-spiffe-project/01-flow.svg)
 
 「SPIFFE 社区相信，对齐一套通用、灵活的工作负载身份表示，并为身份签发与管理规定最佳实践，是云原生架构得以广泛采用的关键，」Scytale CEO Sunil James 说。Scytale 是一家风险投资支持的公司，也是 SPIFFE 的主要维护方。「SPIFFE 参照了 Google、Netflix、Twitter 等公司类似的生产系统，把这项平台能力带给其他人。加入 CNCF 能进一步推进这项基础技术，帮助我们建立多元的社区，并把一个日益普及的身份框架交付给更广泛的云原生社区——它会与 Kubernetes 等 CNCF 项目良好集成。」
 

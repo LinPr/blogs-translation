@@ -98,8 +98,7 @@ spec:
 
 有了 Kubernetes 1.29 这批扎实的通用增强作底，我们现在可以专注于那些明确为提高 Kubernetes 生态安全性而设计的特性。这些增强覆盖云原生安全中最关键的几个方面，例如认证、授权与安全的工作负载管理。
 
-{{< figure src="/images/posts/cncf/638-kubernetes-1-29-the-security-perspective/01-security-layers.svg"
-    caption="Kubernetes 1.29 的安全增强按「身份→凭据→镜像与运行时→数据」四层分布，越靠前的层覆盖面越广、改动也越激进（多为 alpha）。" >}}
+![Kubernetes 1.29 的安全增强按「身份→凭据→镜像与运行时→数据」四层分布，越靠前的层覆盖面越广、改动也越激进（多为 alpha）。](/images/posts/cncf/638-kubernetes-1-29-the-security-perspective/01-security-layers.svg)
 
 ### 结构化授权配置（[Alpha](https://github.com/kubernetes/enhancements/issues/3221)）
 
@@ -145,8 +144,7 @@ ServiceAccount token 是 Kubernetes 安全中很重要的一环，用于在集�
 
 [容器镜像](https://www.armosec.io/glossary/container-image/)常常包含敏感组件，因此镜像拉取操作的安全性至关重要。这个新的 alpha 特性确保镜像总是使用「正在使用该镜像的那个 Pod」的 Kubernetes Secret 来拉取。当 kubelet 为一个 Pod 拉取了镜像、而另一个 Pod 指向同一镜像时，这一点很重要。到目前为止，第二个 Pod 的镜像请求并不需要认证，因为它仍在沿用第一个 Pod 的凭据。这可能导致未授权访问。通过加固镜像拉取流程，这项增强可以阻止攻击者截获或篡改容器镜像，这对维持工作负载的完整性至关重要。
 
-{{< figure src="/images/posts/cncf/638-kubernetes-1-29-the-security-perspective/02-image-pull-identity.svg"
-    caption="KEP-2535 修的正是「拉取凭据被隐式复用」：1.29 之前，第二个 Pod 可以凭第一个 Pod 的 Secret 白拿已在节点上的镜像。" >}}
+![KEP-2535 修的正是「拉取凭据被隐式复用」：1.29 之前，第二个 Pod 可以凭第一个 Pod 的 Secret 白拿已在节点上的镜像。](/images/posts/cncf/638-kubernetes-1-29-the-security-perspective/02-image-pull-identity.svg)
 
 > 💡 **译注**：为什么这个看起来「小众」的 alpha 特性值得单独拎出来？因为它暴露的是凭据归属问题，而不是镜像缓存问题。在 1.29 之前，节点上镜像的「已认证」状态是一种与 Pod 脱钩的全局属性：谁先拉下来，谁就替后来者付了账。在多租户集群里，这意味着一个持有私有仓库凭据的高权限 Pod，会无意中把这份访问权「传递」给任意能调度到同一节点的低权限 Pod。修补思路是把认证状态从节点级降到 Pod 级——代价是可能多一次拉取或一次凭据校验，换来的是权限不再被隐式继承。
 

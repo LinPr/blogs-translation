@@ -17,7 +17,7 @@
 
 ## 导读
 
-大约六个多月前，OpenTelemetry 宣布了[对 profiling 信号的支持](/blog/2024/profiling/)。虽然该信号仍处于开发阶段、尚不推荐用于生产，但 Profiling SIG 已在多个方面取得了实质性进展。（全文分 5 个小节展开。）
+大约六个多月前，OpenTelemetry 宣布了[对 profiling 信号的支持](https://opentelemetry.io/blog/2024/profiling/)。虽然该信号仍处于开发阶段、尚不推荐用于生产，但 Profiling SIG 已在多个方面取得了实质性进展。（全文分 5 个小节展开。）
 
 ---
 
@@ -35,7 +35,7 @@
 
 ## eBPF agent 改进
 
-今年六月，[Elastic 捐赠的 Continuous Profiling Agent](/blog/2024/elastic-contributes-continuous-profiling-agent/) 正式完成交接。此后，[opentelemetry-ebpf-profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler) 仓库中改进不断。
+今年六月，[Elastic 捐赠的 Continuous Profiling Agent](https://opentelemetry.io/blog/2024/elastic-contributes-continuous-profiling-agent/) 正式完成交接。此后，[opentelemetry-ebpf-profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler) 仓库中改进不断。
 
 > 💡 **译注**：**eBPF**（extended Berkeley Packet Filter）是 Linux 内核中的可编程虚拟机，允许在不修改内核源码、不加载内核模块的情况下运行沙箱程序。在可观测性领域常用于以极低开销采集系统级数据（网络、CPU profile 等）。
 
@@ -70,7 +70,7 @@ service:
 
 ## Semantic Conventions 与规范
 
-为提升互操作性，Profiling SIG 还推进了 [OpenTelemetry Profiling 的 Semantic Conventions](/docs/specs/semconv/registry/attributes/profile/)。此外还有正在进行的工作，旨在引入 [profiling 的 OpenTelemetry 规范](https://github.com/open-telemetry/opentelemetry-specification/pull/4197)。这项工作将持续推进，应能促成 profiling 在不同平台、工具及其他 OTel 信号间的广泛采用。
+为提升互操作性，Profiling SIG 还推进了 [OpenTelemetry Profiling 的 Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/registry/attributes/profile/)。此外还有正在进行的工作，旨在引入 [profiling 的 OpenTelemetry 规范](https://github.com/open-telemetry/opentelemetry-specification/pull/4197)。这项工作将持续推进，应能促成 profiling 在不同平台、工具及其他 OTel 信号间的广泛采用。
 
 > 💡 **译注**：**Semantic Conventions（语义约定）** 为遥测属性定义标准名称与含义，保证跨实现的一致性。当某一约定达到"stable（稳定）"里程碑时，意味着它向后兼容、不会在未来以破坏性方式变更。
 

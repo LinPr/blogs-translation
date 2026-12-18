@@ -56,8 +56,7 @@ chatbot 研究是最清晰的案例，所以从它开始，也从我实际上让
 
 你能在两组配置的原始指标里看到那种抖动，也能看到窗口规则在起作用——这两组就是本文的主要例子。两者都随 GuideLLM 抬高负载而爬升，都在逐步之间摆动，也都让你在爬坡稳定之后读出一个可信的平台段，而那正是窗口规则专门用来找的那一段。
 
-{{< figure src="/images/posts/cncf/1542-why-goodput-matters-more-than-throughput-for-llm-serving/01-ttft-tpot.svg"
-    caption="一次请求的两个延迟阶段：TTFT 由 prefill 决定，TPOT 由每一步 decode 的批量规模决定，两者被不同的参数牵动。" >}}
+![一次请求的两个延迟阶段：TTFT 由 prefill 决定，TPOT 由每一步 decode 的批量规模决定，两者被不同的参数牵动。](/images/posts/cncf/1542-why-goodput-matters-more-than-throughput-for-llm-serving/01-ttft-tpot.svg)
 
 |  |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -77,8 +76,7 @@ reasoning 与 agentic 是刻意跑了另一组实验。目标不变，仍是最�
 
 延迟依旧不是免费的，而且依旧会在吞吐相近的配置之间变化。在 agentic 研究里，我找到的两组最佳配置在每秒请求数上几乎打平，6.20 对 6.11，但它们的 p95 TPOT 差了约 220 毫秒，682 对 902。同样的吞吐，一旦你真正盯着那串被链式调用中的某一次，输出流的手感明显不同。在 reasoning 研究里，每个答案要跑到约 4000 token，原始吞吐最好的那组配置并不是你关心延迟之后会想要的那组：让同一个搜索去遵守更紧的 token 间隔目标，赢家会整个换掉。三个不同的研究、三种不同的提问方式，每次都得到同一个答案：一个孤零零的吞吐数字，不能告诉你该跑哪组配置。
 
-{{< figure src="/images/posts/cncf/1542-why-goodput-matters-more-than-throughput-for-llm-serving/02-config-gap.svg"
-    caption="两组配置都把 TTFT 顶在 1.4 秒附近，但综合吞吐更高的一组把代价转移到了 p95 TPOT 上，差距接近十倍。" >}}
+![两组配置都把 TTFT 顶在 1.4 秒附近，但综合吞吐更高的一组把代价转移到了 p95 TPOT 上，差距接近十倍。](/images/posts/cncf/1542-why-goodput-matters-more-than-throughput-for-llm-serving/02-config-gap.svg)
 
 ## 优化你真正在卖的东西
 

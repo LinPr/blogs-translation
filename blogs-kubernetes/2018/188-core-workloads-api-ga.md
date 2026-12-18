@@ -27,15 +27,15 @@
 
 ## 最初……
 
-先是 [Pod](/docs/concepts/workloads/pods/pod-overview/)——共享资源需求、网络、存储与生命周期的紧耦合容器组。Pod 很有用，但事实证明，用户希望能无缝地、可复现地、自动地创建同一个 Pod 的大量相同副本，于是我们造了 [ReplicationController](/docs/concepts/workloads/controllers/replicationcontroller/)。
+先是 [Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-overview/)——共享资源需求、网络、存储与生命周期的紧耦合容器组。Pod 很有用，但事实证明，用户希望能无缝地、可复现地、自动地创建同一个 Pod 的大量相同副本，于是我们造了 [ReplicationController](https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller/)。
 
-副本化是一步前进，但用户真正需要的是对其副本 Pod 的更高层编排：他们要滚动更新、回滚，以及「滚动替换」。于是 OpenShift 团队造了 [DeploymentConfig](https://docs.openshift.org/latest/architecture/core_concepts/deployments.html#deployments-and-deployment-configurations)。DeploymentConfig 同样有用，OpenShift 用户很满意。为了让所有 OSS Kubernetes 用户也能分享这份喜悦，并利用[基于集合的标签选择器](/docs/concepts/overview/working-with-objects/labels/#label-selectors)，[ReplicaSet](/docs/concepts/workloads/controllers/replicaset/) 和 [Deployment](/docs/concepts/workloads/controllers/deployment/) 被加入 `extensions/v1beta1` group version，为所有 Kubernetes 用户提供滚动更新、回滚和滚动替换。
+副本化是一步前进，但用户真正需要的是对其副本 Pod 的更高层编排：他们要滚动更新、回滚，以及「滚动替换」。于是 OpenShift 团队造了 [DeploymentConfig](https://docs.openshift.org/latest/architecture/core_concepts/deployments.html#deployments-and-deployment-configurations)。DeploymentConfig 同样有用，OpenShift 用户很满意。为了让所有 OSS Kubernetes 用户也能分享这份喜悦，并利用[基于集合的标签选择器](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors)，[ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) 和 [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) 被加入 `extensions/v1beta1` group version，为所有 Kubernetes 用户提供滚动更新、回滚和滚动替换。
 
-这基本解决了在 Kubernetes 上编排容器化 12 factor 应用的问题，于是社区把注意力转向另一个问题。把 Pod 复制 n 份并不是万能锤子。有时你需要**在每个 Node 上**跑一个 Pod，或在一部分 Node 上跑（例如日志采集器、指标采集器这类共享 sidecar，Kubernetes 插件，以及分布式文件系统）。当时的最新做法是 Pod 配合 NodeSelector，或者静态 Pod，但都很难用。用户已经习惯了 Deployment 带来的自动化便利，于是要求这一类应用也有同样的能力，[DaemonSet](/docs/concepts/workloads/controllers/daemonset/) 因此也被加入 `extensions/v1beta1`。
+这基本解决了在 Kubernetes 上编排容器化 12 factor 应用的问题，于是社区把注意力转向另一个问题。把 Pod 复制 n 份并不是万能锤子。有时你需要**在每个 Node 上**跑一个 Pod，或在一部分 Node 上跑（例如日志采集器、指标采集器这类共享 sidecar，Kubernetes 插件，以及分布式文件系统）。当时的最新做法是 Pod 配合 NodeSelector，或者静态 Pod，但都很难用。用户已经习惯了 Deployment 带来的自动化便利，于是要求这一类应用也有同样的能力，[DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) 因此也被加入 `extensions/v1beta1`。
 
 有一段时间用户是满意的，直到他们认定：Kubernetes 需要编排的不只是 12 factor 应用和集群基础设施。无论你的架构是 N 层、面向服务还是面向微服务，你的 12 factor 应用都依赖有状态工作负载（例如关系型数据库、分布式键值存储、消息队列）来为终端用户和其他应用提供服务。这些有状态工作负载的可用性和持久性要求只有分布式系统才能满足，而用户已经准备好用 Kubernetes 来编排整个技术栈。
 
-Deployment 对无状态工作负载很好，但它无法为分布式系统的编排提供正确的保证。这类应用可能需要稳定的网络标识、有序的串行部署/更新/删除，以及稳定持久的存储。[PetSet](/docs/tasks/run-application/upgrade-pet-set-to-stateful-set/) 因此被加入 `apps/v1beta1` group version。遗憾的是，[我们当初在命名上考虑得不够周到](https://github.com/kubernetes/kubernetes/issues/27430)，而我们一直努力做一个包容的社区，于是把这个 kind 改名为 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/)。
+Deployment 对无状态工作负载很好，但它无法为分布式系统的编排提供正确的保证。这类应用可能需要稳定的网络标识、有序的串行部署/更新/删除，以及稳定持久的存储。[PetSet](https://kubernetes.io/docs/tasks/run-application/upgrade-pet-set-to-stateful-set/) 因此被加入 `apps/v1beta1` group version。遗憾的是，[我们当初在命名上考虑得不够周到](https://github.com/kubernetes/kubernetes/issues/27430)，而我们一直努力做一个包容的社区，于是把这个 kind 改名为 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)。
 
 终于，我们做完了。
 
@@ -55,7 +55,7 @@ Pod 和 ReplicationController 已处于 GA 稳定性，而且虽然你可以在 
 
 ### Selector 不可变
 
-修改 selector——虽然它支持某些用例，比如可晋升的 Deployment 金丝雀——但我们的工作负载控制器并不能优雅地处理它，而且我们一直[强烈警告用户不要这么做](/docs/concepts/workloads/controllers/deployment/#label-selector-updates)。为提供一致、可用、稳定的 API，工作负载 API 中所有 kind 的 selector 都变为不可变。
+修改 selector——虽然它支持某些用例，比如可晋升的 Deployment 金丝雀——但我们的工作负载控制器并不能优雅地处理它，而且我们一直[强烈警告用户不要这么做](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#label-selector-updates)。为提供一致、可用、稳定的 API，工作负载 API 中所有 kind 的 selector 都变为不可变。
 
 我们相信支持可晋升金丝雀、编排式 Pod 重打标签这类特性有更好的方式；但如果限制性的 selector 变更是用户的必要需求，我们未来可以在不破坏向后兼容的前提下放宽不可变性。
 
@@ -89,14 +89,13 @@ Pod 和 ReplicationController 已处于 GA 稳定性，而且虽然你可以在 
 
 我们最初给 apps group 加了 scale 子资源。这对与 autoscaling 的集成来说是错误的方向，而且迟早我们想用自定义指标来自动扩缩 StatefulSet。因此 `apps/v1` group version 使用 `autoscaling/v1` 的 scale 子资源。
 
-{{< figure src="/images/posts/kubernetes/188-core-workloads-api-ga/01-group-version-timeline.svg"
-    caption="Core Workloads API 的收敛路径：四个 kind 从 extensions/v1beta1 与 apps/v1beta1 出发，在 1.8 的 apps/v1beta2 汇合，1.9 整体晋升为 apps/v1。" >}}
+![Core Workloads API 的收敛路径：四个 kind 从 extensions/v1beta1 与 apps/v1beta1 出发，在 1.8 的 apps/v1beta2 汇合，1.9 整体晋升为 apps/v1。](/images/posts/kubernetes/188-core-workloads-api-ga/01-group-version-timeline.svg)
 
 ## 迁移与废弃
 
-你现在最可能问的问题是：「我迁移到 `apps/v1` 的路径是什么，应该多快计划迁移？」从 Kubernetes 1.9 起，`apps/v1` 之前的所有 group version 都被废弃，所有新代码都应针对 `apps/v1` 开发；但如上所述，我们许多用户把 `extensions/v1beta1` 当作 GA 在用。我们清楚这一点，而我们[废弃策略](/docs/reference/deprecation-policy/)中的最短支持时间就是「最短」。
+你现在最可能问的问题是：「我迁移到 `apps/v1` 的路径是什么，应该多快计划迁移？」从 Kubernetes 1.9 起，`apps/v1` 之前的所有 group version 都被废弃，所有新代码都应针对 `apps/v1` 开发；但如上所述，我们许多用户把 `extensions/v1beta1` 当作 GA 在用。我们清楚这一点，而我们[废弃策略](https://kubernetes.io/docs/reference/deprecation-policy/)中的最短支持时间就是「最短」。
 
-在未来的版本里，在完全移除任何 group version 之前，我们会先在 API Server 中默认禁用它们。那时你仍然可以使用该 group version，但必须显式启用。我们也会提供工具，把 API 对象的存储版本升级到 `apps/v1`。记住，核心工作负载 kind 的所有版本之间都可以双向转换。如果你想现在就手动更新核心工作负载 API 对象，可以用 [kubectl convert](/docs/reference/generated/kubectl/kubectl-commands#convert) 在 group version 之间转换 manifest。
+在未来的版本里，在完全移除任何 group version 之前，我们会先在 API Server 中默认禁用它们。那时你仍然可以使用该 group version，但必须显式启用。我们也会提供工具，把 API 对象的存储版本升级到 `apps/v1`。记住，核心工作负载 kind 的所有版本之间都可以双向转换。如果你想现在就手动更新核心工作负载 API 对象，可以用 [kubectl convert](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#convert) 在 group version 之间转换 manifest。
 
 > 💡 **译注**：这里说的「双向可转换」是这次收敛能够平稳落地的技术前提。API server 在读写时自己做版本转换：旧客户端读到的是它认识的 group version，etcd 里存的却是新版本。所以迁移路径并不是「把所有 YAML 改完再升级」，而是「先升级控制面，旧 manifest 照常能跑，再按自己的节奏把 manifest 改成 `apps/v1`」。真正会咬人的时点是 API server 默认禁用旧 group version 的那一次——那时旧 manifest 才会直接报错。
 

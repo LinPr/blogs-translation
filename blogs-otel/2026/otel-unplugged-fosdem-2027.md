@@ -17,13 +17,13 @@
 
 ## 导读
 
-![OTel Unplugged logo](otel-unplugged-eu-2027.png)（全文分 5 个小节展开。）
+![OTel Unplugged logo](<https://opentelemetry.io/blog/2026/otel-unplugged-fosdem-2027/otel-unplugged-eu-2027.png)（全文分 5 个小节展开。）
 
 ---
 
 ## OpenTelemetry 重返 FOSDEM！
 
-继今年 [OTel Unplugged at FOSDEM 2026](/blog/2025/otel-unplugged-fosdem) 大获成功之后，我们很高兴地宣布 [OTel Unplugged][] 将在 2027 年重返 FOSDEM！
+继今年 [OTel Unplugged at FOSDEM 2026](https://opentelemetry.io/blog/2025/otel-unplugged-fosdem) 大获成功之后，我们很高兴地宣布 [OTel Unplugged][] 将在 2027 年重返 FOSDEM！
 
 ## 什么是 OTel Unplugged？
 

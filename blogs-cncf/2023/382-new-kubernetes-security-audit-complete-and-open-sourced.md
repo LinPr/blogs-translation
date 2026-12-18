@@ -50,7 +50,7 @@
 
 下图把这条边界画成两栏：左边是本次被审计的组件清单，右边是被明确排除在外的部分：
 
-{{< figure src="/images/posts/cncf/382-new-kubernetes-security-audit-complete-and-open-sourced/01-scope.svg" caption="Kubernetes 1.24 安全审计的范围边界：控制面与节点组件在列，容器运行时自身的漏洞不在列——但 Kubernetes 配错容器导致逃逸成为可能的情形仍然算。" >}}
+![Kubernetes 1.24 安全审计的范围边界：控制面与节点组件在列，容器运行时自身的漏洞不在列——但 Kubernetes 配错容器导致逃逸成为可能的情形仍然算。](/images/posts/cncf/382-new-kubernetes-security-audit-complete-and-open-sourced/01-scope.svg)
 
 容器运行时被排除，意味着运行时自身的漏洞不算这次的发现；但如果 Kubernetes 把容器配错了、从而让运行时的缺陷可以被利用，那仍然算。
 

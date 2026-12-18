@@ -38,7 +38,7 @@
 
 > 💡 **译注**：异步插入真正改变的是「谁来负责攒批」。以前攒批是客户端的责任，客户端越多、批次越碎，客户端侧就越需要 Kafka 这类中间件来削峰；现在服务端把落入 `async_insert_max_data_size` 阈值的多个小 INSERT 合并成一次 part 写入，等于少了一次外部队列。代价是延迟语义变了：`wait_for_async_insert = 1` 时你等的是「被刷入」，`= 0` 时只保证「已接收」，进程崩溃可能丢缓冲区里的数据——所以是否关闭等待，取决于这批数据能否重放。
 
-{{< figure src="/images/posts/clickhouse/blog-0196-click-house-v2111-released/01-flow.svg" caption="异步插入的四段路径：客户端小批量写入先进入服务端缓冲区，按大小或超时攒成一批，再作为单个 part 落盘，最后由 wait_for_async_insert 决定客户端何时收到确认。" >}}
+![异步插入的四段路径：客户端小批量写入先进入服务端缓冲区，按大小或超时攒成一批，再作为单个 part 落盘，最后由 wait_for_async_insert 决定客户端何时收到确认。](/images/posts/clickhouse/blog-0196-click-house-v2111-released/01-flow.svg)
 
 ## 本地交互模式
 

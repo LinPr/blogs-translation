@@ -80,8 +80,7 @@ Dockershim 代码从 Kubernetes 中移除。这影响了 SIG Node 近一半的�
 
 下图把两年里的关键节点串成一条线：
 
-{{< figure src="/images/posts/kubernetes/423-sig-node-ci-subproject-celebrates/01-timeline.svg"
-    caption="SIG Node CI 子项目的两年时间线：从 42% 任务通过率到 90% 以上，每一步都对应一类具体测试问题的收敛。" >}}
+![SIG Node CI 子项目的两年时间线：从 42% 任务通过率到 90% 以上，每一步都对应一类具体测试问题的收敛。](/images/posts/kubernetes/423-sig-node-ci-subproject-celebrates/01-timeline.svg)
 
 > 💡 **译注**：为什么「任务通过率」这个指标值得单独拉一个子项目来盯？因为 flake 的成本不是按比例线性分摊的，而是按「每一次重跑」乘出来的：一个任务有 10% 的 flake 概率，看起来只是「偶尔失败」，但它意味着每 10 次提交就有一次要 retest，而 retest 又会重新排进本已拥塞的 CI 队列，队头阻塞进一步放大等待时间。当整体通过率只有 42% 时，贡献者看到的不是「测试有问题」，而是「我的 PR 一直合不进去」——这才是要专门建组、每周开会分诊的原因。
 

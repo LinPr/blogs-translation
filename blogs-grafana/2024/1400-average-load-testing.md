@@ -17,7 +17,7 @@
 
 ## 导读
 
-平均负载测试是一种[负载测试](/load-testing/?pg=average-load-testing&plcmt=in-text)，用于评估系统在典型负载下的表现。典型负载可能是生产环境中的一个平常日子，或一个平均时刻。（全文分 4 个小节展开。）
+平均负载测试是一种[负载测试](https://grafana.com/load-testing/?pg=average-load-testing&plcmt=in-text)，用于评估系统在典型负载下的表现。典型负载可能是生产环境中的一个平常日子，或一个平均时刻。（全文分 4 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-由于「load test」这个词常常泛指所有模拟流量的[负载测试类型](/load-testing/types-of-load-testing/?pg=average-load-testing&plcmt=in-text)，本指南用 *average-load test* 这个名字以免混淆。在某些测试语境中，平均负载测试也被称为 *day-in-life test* 或 *volume test*。
+由于「load test」这个词常常泛指所有模拟流量的[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=average-load-testing&plcmt=in-text)，本指南用 *average-load test* 这个名字以免混淆。在某些测试语境中，平均负载测试也被称为 *day-in-life test* 或 *volume test*。
 
 ## 什么时候跑平均负载测试
 
@@ -46,7 +46,7 @@
 
   - 给系统时间预热或自动扩容以应对流量。
   - 让你能对比低负载阶段与平均负载阶段的响应时间。
-  - 如果你用云服务（例如 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)）运行测试，爬坡能让自动化的性能告警理解系统的预期行为。
+  - 如果你用云服务（例如 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)）运行测试，爬坡能让自动化的性能告警理解系统的预期行为。
 - **保持平均负载的时间要长于爬坡期。** 争取让平均负载持续时长至少是爬坡期的五倍，以便在足够长的时间段上评估性能趋势。
 - **考虑降载期。** 降载期是虚拟用户活动逐渐减少的阶段。降载期通常与爬坡期一样长，或略短一些。
 
@@ -60,7 +60,7 @@
 2. 把该负载保持一段时间。
 3. 视测试用例而定，停止测试或让它逐渐降载。
 
-下面演示如何用开源[负载测试工具](/load-testing/load-testing-tools/?pg=average-load-testing&plcmt=in-text) Grafana k6，在 `options` 对象中配置负载：
+下面演示如何用开源[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=average-load-testing&plcmt=in-text) Grafana k6，在 `options` 对象中配置负载：
 
 
 ```
@@ -87,7 +87,7 @@ export default () => {
 };
 ```
 
-这个脚本逻辑只有一个请求（打开一个网页）。你的测试行为很可能有更多步骤。如果你想看使用 groups、checks、thresholds 与辅助函数的更复杂测试，可以在我们的 [Grafana k6 文档](/docs/k6/latest/examples?pg=average-load-testing&plcmt=in-text)中找到更多[负载测试示例](/load-testing/load-testing-examples/?pg=average-load-testing&plcmt=in-text)。
+这个脚本逻辑只有一个请求（打开一个网页）。你的测试行为很可能有更多步骤。如果你想看使用 groups、checks、thresholds 与辅助函数的更复杂测试，可以在我们的 [Grafana k6 文档](https://grafana.com/docs/k6/latest/examples?pg=average-load-testing&plcmt=in-text)中找到更多[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=average-load-testing&plcmt=in-text)。
 
 平均负载测试的虚拟用户（VU）或吞吐量曲线大致如下：
 
@@ -115,11 +115,11 @@ export default () => {
 
 测试会验证系统在满负载期间性能与资源消耗是否保持稳定，因为有些系统会在这段期间表现出异常行为。
 
-一旦你确认系统在典型负载下表现良好且能存活，你可能需要进一步加压，以确定它在超标条件下的行为。其中一些超标条件被称为[压力测试](/blog/2024/01/30/stress-testing/?pg=average-load-testing&plcmt=in-text)。
+一旦你确认系统在典型负载下表现良好且能存活，你可能需要进一步加压，以确定它在超标条件下的行为。其中一些超标条件被称为[压力测试](https://grafana.com/blog/2024/01/30/stress-testing/?pg=average-load-testing&plcmt=in-text)。
 
 > 💡 **译注**：平均负载测试最容易出错的地方是「平均」这个前提本身 —— 如果生产流量有明显的每日峰值，那么用平均值压测通过并不代表安全，峰值时段依然会打挂。所以实践中常把 average-load test 与 spike test 配对使用：前者证明常态可用，后者证明峰谷切换可控。另外 k6 的 `stages` 采用线性插值，`target` 是 VU 目标值而非 RPS，要按 RPS 定点请改用 arrival-rate executor。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

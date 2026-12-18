@@ -24,11 +24,11 @@ sidecar 模式在 Kubernetes 里存在了近十年，但一直是「用 init 容
 
 这篇文章介绍如何使用新的 sidecar 特性。它让 init 容器变得可重启，并在 Kubernetes 1.28 中以 Alpha 阶段提供。我们希望得到你的反馈，以便尽快让这个特性毕业。
 
-「sidecar」这个概念几乎从 Kubernetes 诞生之初就存在了。2015 年，一篇关于[复合容器](/blog/2015/06/the-distributed-system-toolkit-patterns/)的博客文章把 sidecar 描述为「扩展并增强『主』容器」的附加容器。如今 sidecar 容器已经成为常见的 Kubernetes 部署模式，常被用作网络代理或日志系统的组成部分。但到目前为止，sidecar 一直是用户自己套用的一种做法，Kubernetes 并没有原生支持。缺乏原生支持带来了一些使用上的摩擦，这个增强提案（KEP）的目标正是解决它。
+「sidecar」这个概念几乎从 Kubernetes 诞生之初就存在了。2015 年，一篇关于[复合容器](https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/)的博客文章把 sidecar 描述为「扩展并增强『主』容器」的附加容器。如今 sidecar 容器已经成为常见的 Kubernetes 部署模式，常被用作网络代理或日志系统的组成部分。但到目前为止，sidecar 一直是用户自己套用的一种做法，Kubernetes 并没有原生支持。缺乏原生支持带来了一些使用上的摩擦，这个增强提案（KEP）的目标正是解决它。
 
 ## 1.28 里的 sidecar 容器是什么？
 
-Kubernetes 1.28 为 [init 容器](/docs/concepts/workloads/pods/init-containers/)新增了 `restartPolicy` 字段，在 `SidecarContainers` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)开启时可用。
+Kubernetes 1.28 为 [init 容器](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)新增了 `restartPolicy` 字段，在 `SidecarContainers` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)开启时可用。
 
 ```
 apiVersion: v1
@@ -47,10 +47,10 @@ spec:
 该字段是可选的，一旦设置，唯一合法的取值是 `Always`。设置它会按如下方式改变 init 容器的行为：
 
 - 容器退出后会被重启
-- 后续的 init 容器在 [startupProbe](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-startup-probes) 成功完成后立即启动，而不是等这个可重启的 init 容器退出
+- 后续的 init 容器在 [startupProbe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-startup-probes) 成功完成后立即启动，而不是等这个可重启的 init 容器退出
 - Pod 的资源用量计算方式改变：可重启 init 容器的资源现在会被加到主容器的资源请求总和里
 
-[Pod 终止](/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)依然只取决于主容器。`restartPolicy` 为 `Always` 的 init 容器（也就是 sidecar）不会在主容器退出后阻止 Pod 终止。
+[Pod 终止](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)依然只取决于主容器。`restartPolicy` 为 `Always` 的 init 容器（也就是 sidecar）不会在主容器退出后阻止 Pod 终止。
 
 可重启 init 容器的以下性质，使它们非常适合 sidecar 部署模式：
 
@@ -60,8 +60,7 @@ spec:
 
 下图对比了三种把 sidecar 塞进 Pod 的方式，差别集中在「谁能控制启动顺序」与「谁决定 Pod 何时能终止」：
 
-{{< figure src="/images/posts/kubernetes/531-native-sidecar-containers/01-sidecar-lifetime.svg"
-    caption="三种 sidecar 形态的对比：init 容器方式保证顺序但会卡住主容器启动；普通容器方式不卡启动却无法保证顺序、还可能拖住终止；1.28 的 restartPolicy: Always 同时拿到确定顺序与不延长 Pod 生命周期。" >}}
+![三种 sidecar 形态的对比：init 容器方式保证顺序但会卡住主容器启动；普通容器方式不卡启动却无法保证顺序、还可能拖住终止；1.28 的 restartPolicy: Always 同时拿到确定顺序与不延长 Pod 生命周期。](/images/posts/kubernetes/531-native-sidecar-containers/01-sidecar-lifetime.svg)
 
 ## 什么时候用 sidecar 容器
 
@@ -86,7 +85,7 @@ spec:
 
 ## 把已有的 sidecar 迁移到新模型
 
-在 Alpha 阶段，我们建议只在[短生命周期测试集群](/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)中开启 sidecar 特性门控。如果你已有一个被配置成主容器、以便在 Pod 整个生命周期内运行的 sidecar，可以把它移到 Pod spec 的 `initContainers` 段落，并赋予 `restartPolicy: Always`。多数情况下 sidecar 会像以前一样工作，同时还额外获得明确的启动顺序，并且不再延长 Pod 生命周期。
+在 Alpha 阶段，我们建议只在[短生命周期测试集群](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)中开启 sidecar 特性门控。如果你已有一个被配置成主容器、以便在 Pod 整个生命周期内运行的 sidecar，可以把它移到 Pod spec 的 `initContainers` 段落，并赋予 `restartPolicy: Always`。多数情况下 sidecar 会像以前一样工作，同时还额外获得明确的启动顺序，并且不再延长 Pod 生命周期。
 
 ## 已知问题
 
@@ -133,7 +132,7 @@ spec:
 
 ## 更多信息
 
-- 阅读 Kubernetes 文档中的 [sidecar 容器 API](/docs/concepts/workloads/pods/init-containers/#api-for-sidecar-containers)
+- 阅读 Kubernetes 文档中的 [sidecar 容器 API](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/#api-for-sidecar-containers)
 - 阅读 [Sidecar KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/753-sidecar-containers/README.md)
 
 ---

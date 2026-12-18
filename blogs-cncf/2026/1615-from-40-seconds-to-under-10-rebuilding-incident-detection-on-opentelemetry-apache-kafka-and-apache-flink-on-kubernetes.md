@@ -58,8 +58,7 @@
 
 下图是这套系统的端到端形态：从上游生产者与传输，到 Flink 作业、存储与信号面、AutoHOT 决策引擎，最后到下游消费者。
 
-{{< figure src="/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/01-architecture.svg"
-    caption="上游订阅过滤发生在总线侧，Flink 只处理自己负责的产品与体验；AutoHOT 引擎双 region 双活，通过 Impact API 每分钟量化影响面。原文图注中绿色为开源项目、琥珀色为藏在稳定接口后面的托管或商业服务、蓝色为团队自有服务、紫色为消费者。" >}}
+![上游订阅过滤发生在总线侧，Flink 只处理自己负责的产品与体验；AutoHOT 引擎双 region 双活，通过 Impact API 每分钟量化影响面。原文图注中绿色为开源项目、琥珀色为藏在稳定接口后面的托管或商业服务、蓝色为团队自有服务、紫色为消费者。](/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/01-architecture.svg)
 
 从左往右读：
 
@@ -104,8 +103,7 @@ kafka-source
 
 下图把这个 DAG 摊平：富化之后的每个扇出目标都对应一个 side output，而不是一条独立管线。
 
-{{< figure src="/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/02-flink-dag.svg"
-    caption="单个 Flink 作业的扇出结构：一趟解析同时喂给指标、日志、去重计数、60 秒聚合、side stream 与检测器；聚合分支携带 HyperLogLog sketch 以便跨维度合并。" >}}
+![单个 Flink 作业的扇出结构：一趟解析同时喂给指标、日志、去重计数、60 秒聚合、side stream 与检测器；聚合分支携带 HyperLogLog sketch 以便跨维度合并。](/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/02-flink-dag.svg)
 
 下面这些选择是真正要紧的：
 
@@ -160,8 +158,7 @@ kafka-source
 
 下图把这组数字并排放，方便看清「延迟—成本—稳定性」这三件事是同一次改动的三个侧面。
 
-{{< figure src="/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/03-before-after.svg"
-    caption="迁移前后的平台指标对比：成本下降来自「事件量驱动」的成本模型，重启归零来自 autoscaler 参数，恢复能力来自 Kafka 回放窗口而非人工介入。" >}}
+![迁移前后的平台指标对比：成本下降来自「事件量驱动」的成本模型，重启归零来自 autoscaler 参数，恢复能力来自 Kafka 回放窗口而非人工介入。](/images/posts/cncf/1615-from-40-seconds-to-under-10-rebuilding-incident-detection-on-opentelemetry-apache-kafka-and-apache-flink-on-kubernetes/03-before-after.svg)
 
 影响面看板自身的账单在改为读取预聚合存储、而不是扫描日志之后，从每月 2 万多美元降到约 1,000 美元。
 

@@ -27,12 +27,11 @@ Envoy proxy 由 Lyft 工程团队从零设计成[通用数据平面](https://blo
 
 在开源 [Ambassador API Gateway](https://www.getambassador.io) 中，我们想解决这样一个挑战：新建一个控制平面，专注「把 Envoy 作为 Kubernetes 集群内朝外的边缘代理来部署」这个用例，并且对 Kubernetes operator 来说足够地道。本文会走过 Ambassador 设计的两个主要迭代，以及我们如何把 Ambassador 与 Kubernetes 集成。
 
-{{< figure src="/images/posts/kubernetes/263-building-a-kubernetes-edge-control-plane-for-envoy-v2/01-iterations.svg"
-    caption="两代控制平面的差别不在配置语法，而在下发通道：前者写文件后重启进程，后者通过 ADS 把 xDS 按序推给运行中的 Envoy。" >}}
+![两代控制平面的差别不在配置语法，而在下发通道：前者写文件后重启进程，后者通过 ADS 把 xDS 按序推给运行中的 Envoy。](/images/posts/kubernetes/263-building-a-kubernetes-edge-control-plane-for-envoy-v2/01-iterations.svg)
 
 ## Ambassador pre-2019：Envoy v1 API、Jinja 模板文件与热重启
 
-Ambassador 自身以 Kubernetes Service 的形式跑在容器里，并把加在 Kubernetes Service 上的 annotation 当作[核心配置模型](https://www.getambassador.io/reference/configuration)。这种做法[让应用开发者可以把路由](https://www.getambassador.io/concepts/developers)作为 Kubernetes service 定义的一部分来管理。我们明确选择这条路，是因为当前 [Ingress API spec](/docs/concepts/services-networking/ingress/) 存在[局限](https://blog.getambassador.io/kubernetes-ingress-nodeport-load-balancers-and-ingress-controllers-6e29f1c44f2d)，而且我们喜欢「扩展 Kubernetes service」这种简单性，而不是再引入一种自定义资源类型。一个 Ambassador annotation 的例子如下：
+Ambassador 自身以 Kubernetes Service 的形式跑在容器里，并把加在 Kubernetes Service 上的 annotation 当作[核心配置模型](https://www.getambassador.io/reference/configuration)。这种做法[让应用开发者可以把路由](https://www.getambassador.io/concepts/developers)作为 Kubernetes service 定义的一部分来管理。我们明确选择这条路，是因为当前 [Ingress API spec](https://kubernetes.io/docs/concepts/services-networking/ingress/) 存在[局限](https://blog.getambassador.io/kubernetes-ingress-nodeport-load-balancers-and-ingress-controllers-6e29f1c44f2d)，而且我们喜欢「扩展 Kubernetes service」这种简单性，而不是再引入一种自定义资源类型。一个 Ambassador annotation 的例子如下：
 
 ```yaml
 kind: Service

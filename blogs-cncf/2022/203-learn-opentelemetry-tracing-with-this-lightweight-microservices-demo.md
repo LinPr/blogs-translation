@@ -60,8 +60,7 @@ OpenTelemetry 是一个开源的观测框架，用于云原生服务与基础设
 
 下图是 demo 的组件构成：
 
-{{< figure src="/images/posts/cncf/203-learn-opentelemetry-tracing-with-this-lightweight-microservices-demo/01-architecture.svg"
-    caption="generator 扇出调用四个字符服务，五个服务的 span 经 OTLP 汇入 Collector，再由 Promscale 落库供 Jaeger 与 Grafana 查询。" >}}
+![generator 扇出调用四个字符服务，五个服务的 span 经 OTLP 汇入 Collector，再由 Promscale 落库供 Jaeger 与 Grafana 查询。](/images/posts/cncf/203-learn-opentelemetry-tracing-with-this-lightweight-microservices-demo/01-architecture.svg)
 
 ## 插桩
 
@@ -204,8 +203,7 @@ Jaeger 是理解单条 trace 的绝佳工具，但它没有提供查询语言来
 
 这正是 Promscale 的用武之地。密码生成器 demo 部署的观测栈，通过其实现了 [OpenTelemetry Protocol](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/otlp.md)（OTLP）的端点，把所有 OpenTelemetry trace 存进 Promscale。而由于 Promscale 构建在 TimescaleDB 和 PostgreSQL 之上，它允许你执行完整的 SQL 来分析数据。
 
-{{< figure src="/images/posts/cncf/203-learn-opentelemetry-tracing-with-this-lightweight-microservices-demo/02-observability-stack.svg"
-    caption="同一份 trace 数据落进 Promscale 后有两种消费方式：Jaeger 按树状结构看单条，Grafana 用 SQL 做跨 trace 聚合。" >}}
+![同一份 trace 数据落进 Promscale 后有两种消费方式：Jaeger 按树状结构看单条，Grafana 用 SQL 做跨 trace 聚合。](/images/posts/cncf/203-learn-opentelemetry-tracing-with-this-lightweight-microservices-demo/02-observability-stack.svg)
 
 这一节我们会讲如何用 Grafana 配合一组预定义仪表盘，通过 SQL 查询 Promscale 中的数据来分析 trace。这些仪表盘让你能监控衡量应用性能常用的三个黄金信号：吞吐量、延迟和错误率。我们还构建了一些仪表盘帮你理解上游与下游的服务依赖。
 

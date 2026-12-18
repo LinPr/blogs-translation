@@ -28,7 +28,7 @@
 
 ## HPC 负载的独特挑战
 
-在 Kubernetes 中，调度的基本单位是 Pod：一个或多个 Docker 容器被调度到某台集群主机上。Kubernetes 假定负载就是容器。虽然 Kubernetes 有 [Cron Job](/docs/concepts/workloads/controllers/cron-jobs/) 和 [Job](/docs/concepts/workloads/controllers/jobs-run-to-completion/) 这样「运行至完成」的概念，但部署在 Kubernetes 上的应用通常是长跑服务，比如 web 服务器、负载均衡器或数据存储；它们虽然高度动态、Pod 来来去去，但与 HPC 应用的形态差别很大。
+在 Kubernetes 中，调度的基本单位是 Pod：一个或多个 Docker 容器被调度到某台集群主机上。Kubernetes 假定负载就是容器。虽然 Kubernetes 有 [Cron Job](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) 和 [Job](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/) 这样「运行至完成」的概念，但部署在 Kubernetes 上的应用通常是长跑服务，比如 web 服务器、负载均衡器或数据存储；它们虽然高度动态、Pod 来来去去，但与 HPC 应用的形态差别很大。
 
 传统 HPC 应用常常表现出不同的特征：
 
@@ -60,7 +60,7 @@ HPC 负载往往是在命令行层面集成的。作业不需要写代码，而�
 
 - **使用 Kubernetes 原生的作业调度能力**
 
-在既有 HPC 应用上投入不多的站点，可以用 Kubernetes 现有的调度设施来跑[运行至完成型作业](/docs/concepts/workloads/controllers/jobs-run-to-completion/)。这是一个选项，但对许多 HPC 用户而言并不实用。HPC 应用往往要么针对巨量吞吐优化，要么针对大规模并行优化。两种情况下，启动与退出的延迟都有决定性影响。今天对容器化微服务来说可以接受的延迟，会让这类应用无法扩展到所需规模。
+在既有 HPC 应用上投入不多的站点，可以用 Kubernetes 现有的调度设施来跑[运行至完成型作业](https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/)。这是一个选项，但对许多 HPC 用户而言并不实用。HPC 应用往往要么针对巨量吞吐优化，要么针对大规模并行优化。两种情况下，启动与退出的延迟都有决定性影响。今天对容器化微服务来说可以接受的延迟，会让这类应用无法扩展到所需规模。
 
 所有这些方案都涉及取舍。第一种方案不允许资源共享（推高成本），第二种和第三种要求客户选定单一调度器，限制了未来的灵活性。
 
@@ -78,8 +78,7 @@ HPC 负载往往是在命令行层面集成的。作业不需要写代码，而�
 
 下图展示 kube-scheduler 与 peer scheduler 如何并列工作：
 
-{{< figure src="/images/posts/kubernetes/165-kubernetes-meets-high-performance/01-peer-scheduler.svg"
-    caption="peer scheduler 的接入方式：同一份 pod spec 用 schedulerName 选择由谁调度，kube-scheduler 继续服务容器化应用，Navops Command 以 Pod 形式运行并接管 HPC 作业，Kubernetes 则退化为两者共享的资源管理器。" >}}
+![peer scheduler 的接入方式：同一份 pod spec 用 schedulerName 选择由谁调度，kube-scheduler 继续服务容器化应用，Navops Command 以 Pod 形式运行并接管 HPC 作业，Kubernetes 则退化为两者共享的资源管理器。](/images/posts/kubernetes/165-kubernetes-meets-high-performance/01-peer-scheduler.svg)
 
 ## 在 IHME 部署混合负载
 

@@ -24,7 +24,7 @@
 
 Grafana k6 是我们的开源工具，帮助你以[现代且对开发者友好的方式](https://k6.io/modern-load-testing-for-engineering-teams/)做性能测试，从而交付可靠的应用程序。
 
-[性能测试](/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=body-txt)对很多人来说仍然陌生，但它并不是一个新话题。事实上，性能测试课程随处可见——甚至大学里也在开。
+[性能测试](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=body-txt)对很多人来说仍然陌生，但它并不是一个新话题。事实上，性能测试课程随处可见——甚至大学里也在开。
 
 我们的热情之一，是与 Grafana k6 社区一起，把性能测试的最佳实践教给更多人。我们知道，准备一门课程需要投入相当大的精力，而为参与者搭好合适的环境本身就是可观的开销！因此，为了帮助教育工作者讲授性能测试，我们推出了 `Grafana k6 Cloud for Education`。
 

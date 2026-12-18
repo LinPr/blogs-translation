@@ -54,8 +54,7 @@ LitmusChaos 可以通过 [backstage-plugin](https://github.com/litmuschaos/backs
 
 幸运的是，我们不必自己写 k8s 服务。[microservice-demo](https://github.com/GoogleCloudPlatform/microservices-demo) 就是一个很好的微服务示例，下面的架构图展示了我们要搭建的演示环境：minikube 内跑 Online Boutique 的各个微服务，LitmusChaos 以独立命名空间部署，通过 NodePort 暴露 Chaos Center，再由 Chaos Infrastructure（Agent）在目标命名空间里执行故障注入。
 
-{{< figure src="/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/01-demo-env.svg"
-    caption="演示环境拓扑：minikube 里同时跑 Online Boutique（default 命名空间）与 LitmusChaos（litmus 命名空间），Chaos Center 通过 NodePort 暴露，Chaos Infrastructure 落地到目标命名空间后执行 pod-delete。" >}}
+![演示环境拓扑：minikube 里同时跑 Online Boutique（default 命名空间）与 LitmusChaos（litmus 命名空间），Chaos Center 通过 NodePort 暴露，Chaos Infrastructure 落地到目标命名空间后执行 pod-delete。](/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/01-demo-env.svg)
 
 ## 搭建演示环境
 
@@ -157,8 +156,7 @@ kubectl label deployment cartservice app=cartservice
 
 下图是一次混沌实验的闭环：实验按调度把故障打到目标应用，Probe 在故障窗口内反复求值，最终由实验结果判定系统是否具备韧性。
 
-{{< figure src="/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/02-chaos-loop.svg"
-    caption="一次混沌实验的闭环：定义实验 → 注入 pod-delete → Probe 按间隔执行断言 → 输出实验结论；Probe 未通过时说明系统未按预期自愈，需要回到目标应用的编排与控制器配置找原因。" >}}
+![一次混沌实验的闭环：定义实验 → 注入 pod-delete → Probe 按间隔执行断言 → 输出实验结论；Probe 未通过时说明系统未按预期自愈，需要回到目标应用的编排与控制器配置找原因。](/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/02-chaos-loop.svg)
 
 当混沌实验配置好并运行起来，混沌就被注入到目标应用，而 Probe 会检查应用是否具备韧性。如果通过了，恭喜你，你已经掌握了混沌工程 🎉。
 
@@ -261,8 +259,7 @@ spec:
 
 下图是集成后的数据通路：Backstage 前端通过 `app-config.yaml` 里声明的 `/litmus` 代理把请求转发给 LitmusChaos Portal，代理层负责注入 `Authorization: Bearer` 头，Portal 再用实体注解上的 project-id 定位到对应的 Litmus 项目。
 
-{{< figure src="/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/03-backstage-proxy.svg"
-    caption="Backstage 与 LitmusChaos 的接缝：浏览器只访问 Backstage 的同源地址，`/litmus` 代理补上 Token 后转发到 Litmus Portal；Token 与 project-id 是这套集成仅有的两个凭据。" >}}
+![Backstage 与 LitmusChaos 的接缝：浏览器只访问 Backstage 的同源地址，`/litmus` 代理补上 Token 后转发到 Litmus Portal；Token 与 project-id 是这套集成仅有的两个凭据。](/images/posts/cncf/785-elevating-system-resilience-leveraging-litmuschaos-and-backstage-integration/03-backstage-proxy.svg)
 
 ## 小结
 

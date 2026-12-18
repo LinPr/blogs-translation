@@ -24,15 +24,15 @@
 
 [Asterisk](https://www.asterisk.org/) 是一个用于构建通信应用的免费开源框架，由 Sangoma 赞助。它是全球通信与呼叫中心部署中最流行的开源 IP PBX 软件。
 
-下面我们将带你一步步完成 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的 Asterisk 集成配置，并说明它如何让 Asterisk 的指标、日志监控与告警变得轻松许多。
+下面我们将带你一步步完成 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的 Asterisk 集成配置，并说明它如何让 Asterisk 的指标、日志监控与告警变得轻松许多。
 
 ## 如何把 Asterisk 配置到 Grafana Cloud
 
 Asterisk 集成基于 [res\_prometheus](https://wiki.asterisk.org/wiki/display/AST/Asterisk+18+Configuration+res_prometheus) 模块。这个内嵌的 Prometheus exporter 是在 Asterisk v17 中加入的。按照下面几步，你就可以用 Grafana Cloud 开始监控你的 Asterisk 部署：
 
-1. 使用 Asterisk 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
-2. 在 Asterisk 中启用内嵌的 Prometheus exporter。参见 [Asterisk 集成文档](/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
-3. 安装 Asterisk 集成，并配置 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 以采集 Asterisk 的日志和指标。参见[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档；更高级的 Grafana Agent 配置参见 [Asterisk 集成文档](/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
+1. 使用 Asterisk 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+2. 在 Asterisk 中启用内嵌的 Prometheus exporter。参见 [Asterisk 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
+3. 安装 Asterisk 集成，并配置 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 以采集 Asterisk 的日志和指标。参见[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档；更高级的 Grafana Agent 配置参见 [Asterisk 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
 
 ## 开始监控你的 Asterisk 实例
 
@@ -44,8 +44,7 @@ Asterisk 集成基于 [res\_prometheus](https://wiki.asterisk.org/wiki/display/A
 
 下图是这个集成里各组件的连接方式：
 
-{{< figure src="/images/posts/grafana/918-how-to-observe-your-asterisk-instance-with-grafana-cloud/01-integration-flow.svg"
-    caption="数据从 Asterisk 内置的 res_prometheus 模块出，由 Grafana Agent 同时抓取指标与日志，送入 Grafana Cloud 后落到预置的 dashboard 与告警规则上。" >}}
+![数据从 Asterisk 内置的 res_prometheus 模块出，由 Grafana Agent 同时抓取指标与日志，送入 Grafana Cloud 后落到预置的 dashboard 与告警规则上。](/images/posts/grafana/918-how-to-observe-your-asterisk-instance-with-grafana-cloud/01-integration-flow.svg)
 
 该 dashboard 还包含若干分区，覆盖以下关键指标：
 
@@ -82,11 +81,11 @@ Asterisk 部署的容量因环境而异；不过这条告警可以被配置为�
 
 ## 进一步了解 Asterisk 集成
 
-预置的 dashboard 和告警能帮你轻松把 Asterisk 监控跑起来，这正是这个 Grafana Cloud 集成的目标。更多信息请参阅我们的 [Asterisk 集成文档](/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
+预置的 dashboard 和告警能帮你轻松把 Asterisk 监控跑起来，这正是这个 Grafana Cloud 集成的目标。更多信息请参阅我们的 [Asterisk 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-asterisk/?pg=blog&plcmt=body-txt)。
 
 试试我们的 Asterisk 集成，然后告诉我们你的想法！你可以在 [Grafana Labs 社区 Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道找到我们。
 
-*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

@@ -20,7 +20,7 @@
 
 ---
 
-一切都始于一场 Twitter 对话。当[站点可靠性工程](/blog/2020/12/01/what-does-the-future-hold-for-site-reliability-engineering/?pg=grafana-labs-at-sloconf-all-the-details&plcmt=in-text)社区在社交媒体上聚在一起，讨论如何提升工程师与产品经理之间的客户体验和满意度时，他们也意识到：是时候办一场专门讨论服务等级目标（SLO）的虚拟会议了，而且这是史上第一次。
+一切都始于一场 Twitter 对话。当[站点可靠性工程](https://grafana.com/blog/2020/12/01/what-does-the-future-hold-for-site-reliability-engineering/?pg=grafana-labs-at-sloconf-all-the-details&plcmt=in-text)社区在社交媒体上聚在一起，讨论如何提升工程师与产品经理之间的客户体验和满意度时，他们也意识到：是时候办一场专门讨论服务等级目标（SLO）的虚拟会议了，而且这是史上第一次。
 
 服务等级目标大会，也就是 [SLOConf](https://www.sloconf.com/)，把站点可靠性工程师聚到一起，议题范围从 SLO 的基础知识，一直到「怎么把非工程师变成 SLO 信徒」这种复杂任务。Grafana Labs 的多位成员也在[讲者名单](https://www.sloconf.com/speakers)中，将在点播视频里讨论一系列主题；5 月 17–20 日期间，注册者可在 SLOConf 网站上观看。
 
@@ -46,7 +46,7 @@ Richard "RichiH" Hartmann 把非工程师推到聚光灯下，重点讲清楚为
 
 > 💡 **译注**：这两类 SLO 的差别本质上是「分母选谁」。时间制 SLO 的分母是全部时间窗口，所以夜间无人访问的时段会免费帮你把可用率拉高；请求制 SLO 的分母是真实请求数，闲置时段不产生请求也不产生「好」的占比，深夜故障不会因为「没人用」而被稀释。但请求制也有陷阱：健康检查、内部重试、缓存命中的请求会稀释真实用户体验，一次「成功」的重试在指标上完全抹掉了前面的失败。选哪种，取决于你想让错误预算惩罚谁——是惩罚「服务不可用」，还是惩罚「用户没拿到结果」。
 
-有三位 Grafanista、四个议题入选 SLOConf，我们可以很自豪、也有点惶恐地说：Grafana Labs 是本届活动讲者规模最大的公司。我们把这看作自己对这个领域热情的证明。如果你也同样热衷于让服务和基础设施变得可度量，我们[一直在招人](/about/careers/?pg=grafana-labs-at-sloconf-all-the-details&plcmt=in-text)。
+有三位 Grafanista、四个议题入选 SLOConf，我们可以很自豪、也有点惶恐地说：Grafana Labs 是本届活动讲者规模最大的公司。我们把这看作自己对这个领域热情的证明。如果你也同样热衷于让服务和基础设施变得可度量，我们[一直在招人](https://grafana.com/about/careers/?pg=grafana-labs-at-sloconf-all-the-details&plcmt=in-text)。
 
 ## 总结
 

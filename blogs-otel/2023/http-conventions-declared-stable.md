@@ -20,11 +20,11 @@
 
 ---
 
-今年早些时候，我们启动了一项使 HTTP 语义约定（semantic conventions）稳定化的工作。今天，我们自豪地宣布：HTTP 语义约定是**第一批**被宣布为**[稳定](/docs/specs/otel/document-status/)**的 OpenTelemetry 语义约定！首个稳定版本 [v1.23.0](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.23.0) 标志着相比早期版本的实质性进步，主要特性包括：
+今年早些时候，我们启动了一项使 HTTP 语义约定（semantic conventions）稳定化的工作。今天，我们自豪地宣布：HTTP 语义约定是**第一批**被宣布为**[稳定](https://opentelemetry.io/docs/specs/otel/document-status/)**的 OpenTelemetry 语义约定！首个稳定版本 [v1.23.0](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.23.0) 标志着相比早期版本的实质性进步，主要特性包括：
 
 > 💡 **译注**：Semantic Conventions（语义约定）是 OpenTelemetry 为各类属性、指标定义的标准化命名与取值规范，使不同语言、不同库产生的遥测数据可互通可比。"稳定"（stable）意味着 API/约定已最终定稿，后续不会有破坏性变更，可安全用于生产。
 
-- 源于[与 Elastic Common Schema 的融合](/blog/2023/ecs-otel-semconv-convergence/)的增强，例如：
+- 源于[与 Elastic Common Schema 的融合](https://opentelemetry.io/blog/2023/ecs-otel-semconv-convergence/)的增强，例如：
   - `url.*` 命名空间，未来可被非 HTTP 语义约定复用
   - 用 `client.*` 和 `server.*` 替换 `net.peer.*` 和 `net.host.*` 命名空间，其优势在于：
     - 对 logs 更友好，因为 logs 没有 span kind 来指示哪一端是 peer、哪一端是 host

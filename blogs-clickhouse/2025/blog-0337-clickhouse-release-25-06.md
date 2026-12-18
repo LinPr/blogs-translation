@@ -282,7 +282,7 @@ EXPLAIN 的输出（如上所示）自上而下展示了逻辑查询计划：
 
 通过结合多个投影的索引分析，ClickHouse 显著减少了扫描的数据量，在保持低存储开销的同时提升了性能。
 
-{{< figure src="/images/posts/clickhouse/blog-0337-clickhouse-release-25-06/01-flow.svg" caption="两个投影各按自己的排序键裁一遍 part 集合，取交集后基表只剩 1 个 part 需要读，但数据仍只从基表取。" >}}
+![两个投影各按自己的排序键裁一遍 part 集合，取交集后基表只剩 1 个 part 需要读，但数据仍只从基表取。](/images/posts/clickhouse/blog-0337-clickhouse-release-25-06/01-flow.svg)
 
 ## Parquet 中的 JSON
 
@@ -558,9 +558,9 @@ CPU 用量的元凶是什么？ClickHouse **Bloom filter** 索引代码深处一
 
 ### 由 Konstantin Vedernikov 贡献
 
-这篇文章有点太长了，所以我们给 [CoalescingMergeTree](/docs/engines/table-engines/mergetree-family/coalescingmergetree) 单独开了个专题。这是一个新的 MergeTree 引擎，在后台 merge 时把稀疏更新物理合并落地，非常适合 IoT 状态、用户画像等场景。
+这篇文章有点太长了，所以我们给 [CoalescingMergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/coalescingmergetree) 单独开了个专题。这是一个新的 MergeTree 引擎，在后台 merge 时把稀疏更新物理合并落地，非常适合 IoT 状态、用户画像等场景。
 
-[阅读完整的夏日彩蛋发布博文](/blog/clickhouse-25-6-coalescingmergetree)。
+[阅读完整的夏日彩蛋发布博文](https://clickhouse.com/blog/clickhouse-25-6-coalescingmergetree)。
 
 ## 总结
 

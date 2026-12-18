@@ -20,15 +20,15 @@
 
 ---
 
-我们很高兴宣布 [Grafana Enterprise Metrics（GEM）](/products/enterprise/metrics/) 1.5 发布。这个版本塞进了大量增强与 bug 修复，但我们想深入讲两个特别令人兴奋的特性：按租户的用量指标，以及查询用的通配租户。
+我们很高兴宣布 [Grafana Enterprise Metrics（GEM）](https://grafana.com/products/enterprise/metrics/) 1.5 发布。这个版本塞进了大量增强与 bug 修复，但我们想深入讲两个特别令人兴奋的特性：按租户的用量指标，以及查询用的通配租户。
 
 ## 按租户的用量指标
 
-对想在公司内部提供 [Prometheus](/oss/prometheus/) 即服务（Prometheus-as-a-service）的可观测性团队来说，GEM 之所以好用，其中一个原因是它原生支持多租户。这让可观测性团队能用一套 GEM 集群服务多个团队，同时让每个团队获得「有自己专属指标数据库」的体验。因为每个团队被分配到自己的租户，它们的数据与查询彼此隔离。运维人员还可以为每个租户设置 limit，确保集群资源在用户之间公平共享。
+对想在公司内部提供 [Prometheus](https://grafana.com/oss/prometheus/) 即服务（Prometheus-as-a-service）的可观测性团队来说，GEM 之所以好用，其中一个原因是它原生支持多租户。这让可观测性团队能用一套 GEM 集群服务多个团队，同时让每个团队获得「有自己专属指标数据库」的体验。因为每个团队被分配到自己的租户，它们的数据与查询彼此隔离。运维人员还可以为每个租户设置 limit，确保集群资源在用户之间公平共享。
 
 考虑到许多 GEM 运维人员如此重度地依赖多租户，我们知道让他们按租户粒度理解系统用量会很有价值。TenantA 的活跃 series 相对于 TenantB 是多少？TenantB 发起的查询数相对于 TenantC 是多少？在租户直接对应开发者团队的组织里，回答这些问题能让可观测性团队判断谁在发送最多的 metrics、写最多的告警与 recording 规则、跑最重的查询。在分摊成本或识别谁的用量正在失控时，这非常重要。
 
-那我们做了什么？我们借用了在 [GEM 1.4 实现自监控](/blog/2021/07/09/whats-new-in-grafana-enterprise-metrics-1.4-cross-cluster-query-federation-and-self-monitoring/)时已完成的工作，为 GEM 增加了针对每个租户用量与 limit 设置的 telemetry 指标。随后 GEM 抓取自身来收集这些指标，并把它们写入专用的系统监控租户（system monitoring tenant），在那里它们可以像任何其他时间序列一样用 PromQL 查询。
+那我们做了什么？我们借用了在 [GEM 1.4 实现自监控](https://grafana.com/blog/2021/07/09/whats-new-in-grafana-enterprise-metrics-1.4-cross-cluster-query-federation-and-self-monitoring/)时已完成的工作，为 GEM 增加了针对每个租户用量与 limit 设置的 telemetry 指标。随后 GEM 抓取自身来收集这些指标，并把它们写入专用的系统监控租户（system monitoring tenant），在那里它们可以像任何其他时间序列一样用 PromQL 查询。
 
 为了让这些信息更容易消费，我们做了一套预置 dashboard，随 GEM 插件自动安装。可观测性团队可以从一个展示所有租户的总览 dashboard 开始，再下钻到任意感兴趣的租户的详细视图。
 
@@ -36,8 +36,7 @@
 
 我们建议为每个租户都设置用量 limit，以避免任何一个租户拖垮 GEM 的风险。为此，按租户的用量 dashboard 也会高亮没有设置 limit 的租户，好让 GEM 管理员回头把它们配置好。
 
-{{< figure src="/images/posts/grafana/733-whats-new-in-grafana-enterprise-metrics-1-5-per-tenant-usage-metrics-and-a-wildcard-tenant-for-queries/01-usage-metrics-flow.svg"
-    caption="按租户用量指标的闭环：GEM 暴露每个租户的用量与 limit telemetry，再抓取自身写入专用 system monitoring 租户，最终由预置 dashboard 通过 PromQL 消费。" >}}
+![按租户用量指标的闭环：GEM 暴露每个租户的用量与 limit telemetry，再抓取自身写入专用 system monitoring 租户，最终由预置 dashboard 通过 PromQL 消费。](/images/posts/grafana/733-whats-new-in-grafana-enterprise-metrics-1-5-per-tenant-usage-metrics-and-a-wildcard-tenant-for-queries/01-usage-metrics-flow.svg)
 
 > 💡 **译注**：「GEM 抓取自己」这个设计值得多说一句。它没有把用量数据另存到一个新组件，而是复用 Prometheus 生态里现成的 remote read 路径——数据一旦落到 system monitoring 租户，查询、告警、dashboard 全都不需要新增接口。代价是这份数据也占一套租户的存储与 series 配额，所以你会看到它被单独隔离成一个租户，而不是混在业务租户里。
 
@@ -67,7 +66,7 @@ GEM 的 admin-api 允许用户创建访问策略，授予对多个租户的读�
 
 有了这个提醒，我鼓励你去看看 GEM 1.5，亲手试试这些新特性！
 
-如果想进一步了解 Grafana Enterprise Metrics，你可以点播观看 [「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](/go/webinar/adopting-prometheus-enterprise/) webinar，并在今天（8 月 26 日）9:30 PT / 12:30 ET / 16:30 UTC 准时收看「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/)」。你也可以[在文档里了解更多关于 GEM 的内容](/docs/metrics-enterprise/latest/)，如果想试用，[联系我们](/contact?about=grafana-enterprise-metrics)。
+如果想进一步了解 Grafana Enterprise Metrics，你可以点播观看 [「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](https://grafana.com/go/webinar/adopting-prometheus-enterprise/) webinar，并在今天（8 月 26 日）9:30 PT / 12:30 ET / 16:30 UTC 准时收看「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](https://grafana.com/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/)」。你也可以[在文档里了解更多关于 GEM 的内容](https://grafana.com/docs/metrics-enterprise/latest/)，如果想试用，[联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics)。
 
 ---
 

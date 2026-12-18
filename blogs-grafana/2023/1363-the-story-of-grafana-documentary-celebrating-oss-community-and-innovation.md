@@ -37,7 +37,7 @@
 
 「我在 Grafana 上工作了很长时间，但这段经历难以置信，」Ödegaard 说。「某种意义上什么都没怎么变。我几乎每天醒来还是做 Grafana —— 修 bug、看 PR、审 issue。」
 
-但当你看到这个项目的规模、支持它的社区，以及人们做出来去做各种事的那些动态 dashboard —— 从监控 [NASA 火箭发射](/blog/2023/09/26/celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade/?pg=the-story-of-grafana-documentary-celebrating-oss-community-and-innovation&plcmt=in-text#6-nasa-launch-2022) 到[照顾一条宠物蟒蛇](/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=the-story-of-grafana-documentary-celebrating-oss-community-and-innovation&plcmt=in-text) —— 毫无疑问 Grafana 早就不只是一个可视化工具了。
+但当你看到这个项目的规模、支持它的社区，以及人们做出来去做各种事的那些动态 dashboard —— 从监控 [NASA 火箭发射](https://grafana.com/blog/2023/09/26/celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade/?pg=the-story-of-grafana-documentary-celebrating-oss-community-and-innovation&plcmt=in-text#6-nasa-launch-2022) 到[照顾一条宠物蟒蛇](https://grafana.com/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=the-story-of-grafana-documentary-celebrating-oss-community-and-innovation&plcmt=in-text) —— 毫无疑问 Grafana 早就不只是一个可视化工具了。
 
 正如 Grafana Labs 首席工程师 Carl Berquist 所说：「这是一场文化革命。」
 

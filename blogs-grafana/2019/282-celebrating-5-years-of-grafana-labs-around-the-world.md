@@ -20,7 +20,7 @@
 
 ---
 
-Grafana Labs 在 10 月 4 日[满五岁](/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=celebrating-5-years-of-grafana-labs-around-the-world&plcmt=in-text)了。作为一家远程优先（remote-first）的公司，我们觉得这是个绝好的借口：让散布在 22 个不同国家的团队成员，有机会把对话从 Slack 上搬下来，面对面一起庆祝。
+Grafana Labs 在 10 月 4 日[满五岁](https://grafana.com/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=celebrating-5-years-of-grafana-labs-around-the-world&plcmt=in-text)了。作为一家远程优先（remote-first）的公司，我们觉得这是个绝好的借口：让散布在 22 个不同国家的团队成员，有机会把对话从 Slack 上搬下来，面对面一起庆祝。
 
 在伦敦、柏林、斯德哥尔摩、纽约市和班加罗尔，Grafana Labs 的工程师、销售团队、解决方案人员、HR 和市场——所有人！——聚在一起见面、交流，重聚并回忆往事。
 

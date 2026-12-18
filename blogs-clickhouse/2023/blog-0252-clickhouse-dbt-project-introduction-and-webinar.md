@@ -97,7 +97,7 @@ from directors
 
 在改善一部分场景的同时，对于可能产生重复的场景，我们依然对当前方案不满意。幸运的是，ClickHouse 在 22.8 中把 [lightweight delete](https://clickhouse.com/docs/en/sql-reference/statements/delete/) 作为**实验特性**加了进来。lightweight delete 比 `ALTER TABLE ... DELETE` 快得多，因为它不需要重写 ClickHouse 的 data part。它只是给被删除的行加上「墓碑」（tombstone），让这些记录在查询时被自动排除；这些已删除的记录会在此后的正常 merge 过程中被合并掉。既然有了不消耗大量 IO、也不会威胁集群稳定性的删除手段，我们就可以给增量物化加一种新策略，名为 `delete+insert`。
 
-{{< figure src="/images/posts/clickhouse/blog-0252-clickhouse-dbt-project-introduction-and-webinar/01-delete-insert.svg" caption="delete+insert 策略：先按唯一键筛出变更行写入临时表 T，对目标表 X 发 DELETE（只打墓碑、不重写 part），再把 T 追加进 X。" >}}
+![delete+insert 策略：先按唯一键筛出变更行写入临时表 T，对目标表 X 发 DELETE（只打墓碑、不重写 part），再把 T 追加进 X。](/images/posts/clickhouse/blog-0252-clickhouse-dbt-project-introduction-and-webinar/01-delete-insert.svg)
 
 概括来说，这个方案是：
 

@@ -39,11 +39,11 @@
 
 #### 博客圈精选
 
-[**细看 Grafana 为 Loki 打造的用户界面**](/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?utm_source=blog&utm_campaign=timeshift_74&pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text)：Grafana Labs 的 UX 总监 David Kaltschmidt 撰文说明我们为什么做 Loki——我们新的、受 Prometheus 启发的开源日志项目——并概述了我们为「更简单、更快速地把日志交付出去」定下的 UX 目标。
+[**细看 Grafana 为 Loki 打造的用户界面**](https://grafana.com/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?utm_source=blog&utm_campaign=timeshift_74&pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text)：Grafana Labs 的 UX 总监 David Kaltschmidt 撰文说明我们为什么做 Loki——我们新的、受 Prometheus 启发的开源日志项目——并概述了我们为「更简单、更快速地把日志交付出去」定下的 UX 目标。
 
 [**认识 bitbucket-exporter**](https://blog.sharebear.co.uk/2019/01/meet-bitbucket-exporter/)：Jonathan 想了解自己那些开源项目在 BitBucket 上的状态，于是他写了一个 exporter，把 BitBucket Server 里 pull request 的指标抓进 Prometheus，再在 Grafana dashboard 里可视化。
 
-[**2019 年监控与可观测性预测**](https://monitoring.love/articles/2019-predictions/)：我们的朋友、[Monitoring Weekly](https://monitoring.love) 的 Mike 分享了他对趋势的看法，并提到 [Loki](/loki?pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text) 正走在前列，尝试解决「高吞吐、易维护、可扩展、可自建」的日志难题。
+[**2019 年监控与可观测性预测**](https://monitoring.love/articles/2019-predictions/)：我们的朋友、[Monitoring Weekly](https://monitoring.love) 的 Mike 分享了他对趋势的看法，并提到 [Loki](https://grafana.com/loki?pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text) 正走在前列，尝试解决「高吞吐、易维护、可扩展、可自建」的日志难题。
 
 [**Grafana Cloud 的 Dropwizard Metrics Reporter**](https://www.stubbornjava.com/posts/grafana-cloud-dropwizard-metrics-reporter)：[StubbornJava](https://www.stubbornjava.com) 的几位讲了他们如何用一个自定义 HTTP sender，把指标送进自己的公开 Grafana Cloud 实例。可以看他们的总览 dashboard [这里](https://stubbornjava.grafana.net/d/sYu06dviz/stubbornjava-overview)。
 
@@ -75,7 +75,7 @@
 
 2019 年你想在这里看到什么？发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_74&pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_74&pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_74&pg=timeshiftgrafanabuzz-1w-issue-74&plcmt=in-text)。
 
 > 💡 **译注**：这一期里三篇实操文章看似无关，其实都是同一个模式的不同变体：**把「本来只能人工看」的状态转成数值型时间序列**。BitBucket 的 PR 页面本身是个 UI，`bitbucket-exporter` 把它变成 Prometheus 能抓的 `/metrics`；Dropwizard 应用本来只把指标打在日志里，自定义 sender 把它推给 Grafana Cloud；MicroProfile Fault Tolerance 的熔断器本来只在触发时打一行日志，它的 metrics 端点把「成功/失败/超时/重试」变成计数器。共同前提是：只要一个状态能被表示成「随时间变化的数值」，它就能被 Grafana 画出来并告警——这也是 exporter 生态在 2019 年爆发的原因。
 

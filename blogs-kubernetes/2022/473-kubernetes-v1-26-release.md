@@ -36,7 +36,7 @@ Kubernetes v1.26 的主题是 *Electrifying*（电光火石）。
 
 在本次发布中，我们希望承认所有这些构建模块的重要性——Kubernetes 正是在它们之上被开发和使用的；同时提高大家对能耗足迹这一议题的意识：环境可持续性是任何软件方案的创造者和使用者都无法回避的关切，而像 Kubernetes 这样的软件，其环境足迹我们认为将在未来的版本中扮演重要角色。
 
-作为一个社区，我们始终致力于让每一次发布流程都比上一次更好（例如本次发布中，我们[开始使用 Projects 来跟踪增强项](https://github.com/orgs/kubernetes/projects/98/views/1)）。如果说 [v1.24「Stargazer」](/blog/2022/05/03/kubernetes-1-24-release-announcement/)让我们*抬头仰望，看到社区凝聚起来时所能达到的高度*，[v1.25「Combiner」](/blog/2022/08/23/kubernetes-v1-25-release/)展现了*社区合力所能成就的成果*，那么这次 v1.26「Electrifying」同样献给所有那些人——他们各自的运动汇入发布的洪流，让这一切成为可能。
+作为一个社区，我们始终致力于让每一次发布流程都比上一次更好（例如本次发布中，我们[开始使用 Projects 来跟踪增强项](https://github.com/orgs/kubernetes/projects/98/views/1)）。如果说 [v1.24「Stargazer」](https://kubernetes.io/blog/2022/05/03/kubernetes-1-24-release-announcement/)让我们*抬头仰望，看到社区凝聚起来时所能达到的高度*，[v1.25「Combiner」](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/)展现了*社区合力所能成就的成果*，那么这次 v1.26「Electrifying」同样献给所有那些人——他们各自的运动汇入发布的洪流，让这一切成为可能。
 
 ## 主要主题
 
@@ -46,11 +46,11 @@ Kubernetes v1.26 由大量变更构成，它们来自一支遍布全球的志愿
 
 在上一个版本中，[Kubernetes 更换了容器镜像仓库](https://github.com/kubernetes/kubernetes/pull/109938)，让负载可以分散到多个云厂商和区域，这一变更降低了对单一实体的依赖，并为大量用户带来了更快的下载体验。
 
-本次 Kubernetes 发布是第一个仅在新的 `registry.k8s.io` 容器镜像仓库发布的版本。在（如今已是遗留的）`k8s.gcr.io` 镜像仓库中，不会再发布 v1.26 的任何容器镜像 tag，只有 v1.26 之前版本的 tag 会继续更新。关于这一重要变更的动机、优势与影响，请参阅 [registry.k8s.io：更快、更便宜且已正式可用](/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
+本次 Kubernetes 发布是第一个仅在新的 `registry.k8s.io` 容器镜像仓库发布的版本。在（如今已是遗留的）`k8s.gcr.io` 镜像仓库中，不会再发布 v1.26 的任何容器镜像 tag，只有 v1.26 之前版本的 tag 会继续更新。关于这一重要变更的动机、优势与影响，请参阅 [registry.k8s.io：更快、更便宜且已正式可用](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
 
 ### 移除 CRI v1alpha2
 
-随着[容器运行时接口](/docs/concepts/architecture/cri/)（CRI）的采用，以及 v1.24 中[移除 dockershim](/blog/2022/02/17/dockershim-faq/)，CRI 已经成为 Kubernetes 与不同容器运行时交互的唯一受支持、有文档的途径。每个 kubelet 都会与该节点上的容器运行时协商使用哪个版本的 CRI。
+随着[容器运行时接口](https://kubernetes.io/docs/concepts/architecture/cri/)（CRI）的采用，以及 v1.24 中[移除 dockershim](https://kubernetes.io/blog/2022/02/17/dockershim-faq/)，CRI 已经成为 Kubernetes 与不同容器运行时交互的唯一受支持、有文档的途径。每个 kubelet 都会与该节点上的容器运行时协商使用哪个版本的 CRI。
 
 在上一个版本中，Kubernetes 项目推荐使用 CRI 版本 `v1`，但 kubelet 仍然可以协商使用已被弃用的 CRI `v1alpha2`。
 
@@ -58,8 +58,7 @@ Kubernetes v1.26 放弃了对 CRI `v1alpha2` 的支持。该[移除](https://git
 
 下图是这个约束的因果链——顺序错了，节点会直接注册不上：
 
-{{< figure src="/images/posts/kubernetes/473-kubernetes-v1-26-release/01-cri-negotiation.svg"
-    caption="CRI 版本协商：kubelet 只会用 v1 与运行时握手，握手失败则节点不注册，因此 containerd 必须先升级。" >}}
+![CRI 版本协商：kubelet 只会用 v1 与运行时握手，握手失败则节点不注册，因此 containerd 必须先升级。](/images/posts/kubernetes/473-kubernetes-v1-26-release/01-cri-negotiation.svg)
 
 ### 存储改进
 
@@ -83,11 +82,11 @@ in-tree GlusterFS 驱动在 v1.25 中已被弃用，本次发布中被[移除](h
 
 ### 签名 Kubernetes 发布产物转为 Beta
 
-该[特性](https://github.com/kubernetes/enhancements/issues/3031)在 Kubernetes v1.24 中引入，是提升 Kubernetes 发布流程安全性的重要里程碑。所有发布产物都用 [cosign](https://github.com/sigstore/cosign/) 以无密钥（keyless）方式签名，二进制产物与镜像都[可以验证](/docs/tasks/administer-cluster/verify-signed-artifacts/)。
+该[特性](https://github.com/kubernetes/enhancements/issues/3031)在 Kubernetes v1.24 中引入，是提升 Kubernetes 发布流程安全性的重要里程碑。所有发布产物都用 [cosign](https://github.com/sigstore/cosign/) 以无密钥（keyless）方式签名，二进制产物与镜像都[可以验证](https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/)。
 
 ### Windows 特权容器支持转为稳定
 
-特权容器支持允许容器以与直接运行在主机上的进程相似的权限访问主机。Windows 节点上对该特性的支持称为 [HostProcess 容器](/docs/tasks/configure-pod-container/create-hostprocess-pod/)，现在[转为 Stable](https://github.com/kubernetes/enhancements/issues/1981)，使特权容器可以访问主机资源（包括网络资源）。
+特权容器支持允许容器以与直接运行在主机上的进程相似的权限访问主机。Windows 节点上对该特性的支持称为 [HostProcess 容器](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)，现在[转为 Stable](https://github.com/kubernetes/enhancements/issues/1981)，使特权容器可以访问主机资源（包括网络资源）。
 
 ### Kubernetes 指标的改进
 
@@ -95,11 +94,11 @@ in-tree GlusterFS 驱动在 v1.25 中已被弃用，本次发布中被[移除](h
 
 #### 指标框架扩展进入 Alpha
 
-指标框架扩展[进入 Alpha](https://github.com/kubernetes/enhancements/issues/3498)，并且[现在为 Kubernetes 代码库中的每个指标都发布了文档](/docs/reference/instrumentation/metrics/)。该增强为 Kubernetes 指标增加了两个元数据字段：`Internal` 和 `Beta`，用于表示指标成熟度的不同阶段。
+指标框架扩展[进入 Alpha](https://github.com/kubernetes/enhancements/issues/3498)，并且[现在为 Kubernetes 代码库中的每个指标都发布了文档](https://kubernetes.io/docs/reference/instrumentation/metrics/)。该增强为 Kubernetes 指标增加了两个元数据字段：`Internal` 和 `Beta`，用于表示指标成熟度的不同阶段。
 
 #### 组件健康服务级指标进入 Alpha
 
-同样是为了改善 Kubernetes 指标的可用性，[组件健康服务级指标（SLI）](/docs/reference/instrumentation/slis/)已[进入 Alpha](https://github.com/kubernetes/kubernetes/pull/112884)：启用 `ComponentSLIs` 特性开关后，会多出一个指标端点，从而可以从原始健康检查数据换算出的指标格式里计算服务级目标（SLO）。
+同样是为了改善 Kubernetes 指标的可用性，[组件健康服务级指标（SLI）](https://kubernetes.io/docs/reference/instrumentation/slis/)已[进入 Alpha](https://github.com/kubernetes/kubernetes/pull/112884)：启用 `ComponentSLIs` 特性开关后，会多出一个指标端点，从而可以从原始健康检查数据换算出的指标格式里计算服务级目标（SLO）。
 
 #### 特性指标现已可用
 
@@ -107,11 +106,11 @@ in-tree GlusterFS 驱动在 v1.25 中已被弃用，本次发布中被[移除](h
 
 ### 动态资源分配进入 Alpha
 
-[动态资源分配（Dynamic Resource Allocation）](/docs/concepts/resource-management/dynamic-resource-allocation/)是一项[新特性](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/3063-dynamic-resource-allocation/README.md)，它把资源调度交到第三方开发者手中：它为受限的「可计数」资源请求接口（例如 `nvidia.com/gpu: 2`）提供了一种替代方案，给出更接近持久卷的 API。在底层，它使用[容器设备接口](https://github.com/container-orchestrated-devices/container-device-interface)（CDI）完成设备注入。该特性由 `DynamicResourceAllocation` 特性门控控制。
+[动态资源分配（Dynamic Resource Allocation）](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)是一项[新特性](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/3063-dynamic-resource-allocation/README.md)，它把资源调度交到第三方开发者手中：它为受限的「可计数」资源请求接口（例如 `nvidia.com/gpu: 2`）提供了一种替代方案，给出更接近持久卷的 API。在底层，它使用[容器设备接口](https://github.com/container-orchestrated-devices/container-device-interface)（CDI）完成设备注入。该特性由 `DynamicResourceAllocation` 特性门控控制。
 
 ### 准入控制中的 CEL 进入 Alpha
 
-该[特性](https://github.com/kubernetes/enhancements/issues/3488)为[校验式准入策略](/docs/reference/access-authn-authz/validating-admission-policy/)引入了 `v1alpha1` API，使准入控制可以通过[通用表达式语言](https://github.com/google/cel-spec)（CEL）表达式进行扩展。目前，自定义策略是通过[准入 Webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/)实施的；这种方式虽然灵活，但与进程内的策略执行相比有一些缺点。要使用它，请启用 `ValidatingAdmissionPolicy` 特性门控，并通过 `--runtime-config` 启用 `admissionregistration.k8s.io/v1alpha1` API。
+该[特性](https://github.com/kubernetes/enhancements/issues/3488)为[校验式准入策略](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)引入了 `v1alpha1` API，使准入控制可以通过[通用表达式语言](https://github.com/google/cel-spec)（CEL）表达式进行扩展。目前，自定义策略是通过[准入 Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)实施的；这种方式虽然灵活，但与进程内的策略执行相比有一些缺点。要使用它，请启用 `ValidatingAdmissionPolicy` 特性门控，并通过 `--runtime-config` 启用 `admissionregistration.k8s.io/v1alpha1` API。
 
 > 💡 **译注**：为什么要把准入策略从 Webhook 挪到进程内？Webhook 是一次真实的网络往返——apiserver 发出请求、等待外部服务、超时还要重试或失败放行，这条链路上任何抖动都会直接放大成 API 延迟，而且要由**你自己**保证那个服务的高可用。CEL 策略则编译进 apiserver 本地执行，没有网络跳数、没有额外的运维对象，代价是表达能力被限制在 CEL 的沙箱里（不能访问外部状态）。换句话说，这是一次用「表达力」换「确定性」的交易。
 
@@ -121,11 +120,11 @@ Kubernetes v1.26 引入了一些相关增强，用于更好地控制调度行为
 
 #### `PodSchedulingReadiness` 进入 Alpha
 
-该[特性](https://github.com/kubernetes/enhancements/issues/3521)为 Pod API 引入了 `.spec.schedulingGates` 字段，用于[表示该 Pod 是否允许被调度](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)。外部用户或控制器可以用这个字段，按自己的策略与需要把 Pod 拦在调度之外。
+该[特性](https://github.com/kubernetes/enhancements/issues/3521)为 Pod API 引入了 `.spec.schedulingGates` 字段，用于[表示该 Pod 是否允许被调度](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)。外部用户或控制器可以用这个字段，按自己的策略与需要把 Pod 拦在调度之外。
 
 #### `NodeInclusionPolicyInPodTopologySpread` 进入 Beta
 
-通过在 `topologySpreadConstraints` 中指定 `nodeInclusionPolicy`，你可以控制在计算 Pod 拓扑分布偏差（skew）时，是否[把污点与容忍度（taints/tolerations）纳入考虑](/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
+通过在 `topologySpreadConstraints` 中指定 `nodeInclusionPolicy`，你可以控制在计算 Pod 拓扑分布偏差（skew）时，是否[把污点与容忍度（taints/tolerations）纳入考虑](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
 
 ## 其他更新
 
@@ -147,11 +146,11 @@ Kubernetes v1.26 引入了一些相关增强，用于更好地控制调度行为
 
 ### 弃用与移除
 
-本次发布有 12 项特性从 Kubernetes 中[弃用或移除](/blog/2022/11/18/upcoming-changes-in-kubernetes-1-26/)：
+本次发布有 12 项特性从 Kubernetes 中[弃用或移除](https://kubernetes.io/blog/2022/11/18/upcoming-changes-in-kubernetes-1-26/)：
 
 - [移除 CRI `v1alpha2` API](https://github.com/kubernetes/kubernetes/pull/110618)
-- [移除 `v1beta1` 流量控制 API 组](/docs/reference/using-api/deprecation-guide/#flowcontrol-resources-v126)
-- [移除 `v2beta2` HorizontalPodAutoscaler API](/docs/reference/using-api/deprecation-guide/#horizontalpodautoscaler-v126)
+- [移除 `v1beta1` 流量控制 API 组](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flowcontrol-resources-v126)
+- [移除 `v2beta2` HorizontalPodAutoscaler API](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#horizontalpodautoscaler-v126)
 - [从可用的 in-tree 驱动中移除 GlusterFS 插件](https://github.com/kubernetes/enhancements/issues/3446)
 - [移除与日志相关的遗留命令行参数](https://github.com/kubernetes/kubernetes/pull/112120)
 - [移除 `kube-proxy` 的 userspace 模式](https://github.com/kubernetes/kubernetes/pull/112133)
@@ -168,7 +167,7 @@ Kubernetes v1.26 发布的完整细节可以在我们的[发布说明](https://g
 
 ### 可用性
 
-Kubernetes v1.26 可在 [Kubernetes 站点](https://k8s.io/releases/download/)下载。要开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)，或者用 [kind](https://kind.sigs.k8s.io/) 以容器作为「节点」运行本地 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.26。
+Kubernetes v1.26 可在 [Kubernetes 站点](https://k8s.io/releases/download/)下载。要开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或者用 [kind](https://kind.sigs.k8s.io/) 以容器作为「节点」运行本地 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.26。
 
 ### 发布团队
 

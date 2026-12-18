@@ -21,7 +21,7 @@ OpenAI 的 ChatGPT 拥有非凡的能力：处理自然语言、对用户的 pro
 
 ---
 
-本文会走一遍示例，演示如何用 ChatGPT 的视觉能力 —— 官方名称是 [GPT-4 with vision（即 GPT-4V）](https://platform.openai.com/docs/guides/vision) —— 识别图片中的物体，然后自动把结果作为指标画到 Grafana Cloud 里。在我们的示例中，会使用来自美国国家公园管理局（National Parks Service）的公开图片，但最终你可以把计算机视觉技术与 [Grafana Cloud Metrics](/docs/grafana-cloud/send-data/metrics/?pg=blog&plcmt=body-txt) 用在你自己的独特场景里。
+本文会走一遍示例，演示如何用 ChatGPT 的视觉能力 —— 官方名称是 [GPT-4 with vision（即 GPT-4V）](https://platform.openai.com/docs/guides/vision) —— 识别图片中的物体，然后自动把结果作为指标画到 Grafana Cloud 里。在我们的示例中，会使用来自美国国家公园管理局（National Parks Service）的公开图片，但最终你可以把计算机视觉技术与 [Grafana Cloud Metrics](https://grafana.com/docs/grafana-cloud/send-data/metrics/?pg=blog&plcmt=body-txt) 用在你自己的独特场景里。
 
 ## 示例：统计进入黄石公园的车辆数
 
@@ -36,7 +36,7 @@ OpenAI 的 ChatGPT 拥有非凡的能力：处理自然语言、对用户的 pro
 ### 前置条件
 
 - Ruby 的入门级编程能力
-- [免费的 Grafana Cloud 账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
+- [免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 
 ### 提供的输入
 
@@ -130,7 +130,7 @@ hash_results = JSON.parse(response.dig("choices", 0, "message", "content"))
 
 **Step 5：**把 OpenAI 对示例图片的检查所得的 matches 结果推送到 Grafana Cloud Metrics。
 
-我们用下面的 [Influx Line Protocol](/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/?pg=blog&plcmt=body-txt/#pushing-from-applications-directly) 格式一次写一条指标，Grafana Cloud 的后端会把它翻译成 Prometheus 指标。注意我们给出了指标名与 label 的约定，这样你就可以从这单个示例扩展出去，在同一张图里跟踪多个入口的指标。你可以在 Grafana Cloud 门户里找到 endpoint URL 以及所需的指标写入凭据。
+我们用下面的 [Influx Line Protocol](https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/?pg=blog&plcmt=body-txt/#pushing-from-applications-directly) 格式一次写一条指标，Grafana Cloud 的后端会把它翻译成 Prometheus 指标。注意我们给出了指标名与 label 的约定，这样你就可以从这单个示例扩展出去，在同一张图里跟踪多个入口的指标。你可以在 Grafana Cloud 门户里找到 endpoint URL 以及所需的指标写入凭据。
 
 
 ```
@@ -162,13 +162,13 @@ else
 end
 ```
 
-**Step 6：**访问你的 Grafana Cloud 实例，把这些指标随时间的变化画出来。我们建议先从 [Explore 页面](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)开始，然后从下拉列表里选择那条示例指标。
+**Step 6：**访问你的 Grafana Cloud 实例，把这些指标随时间的变化画出来。我们建议先从 [Explore 页面](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)开始，然后从下拉列表里选择那条示例指标。
 
 %3Aquality(90)%2F&w=3840&q=75)%3Aquality(90)%2F&w=3840&q=75)
 
 要在一段较长时间内记录车辆匹配数，我们建议把这个程序设置为每 3–5 分钟执行一次，与摄像头画面的刷新频率相匹配。
 
-就这样！想拿到这个示例的完整可运行代码 —— 使用 ChatGPT 视觉能力与 Grafana Cloud Metrics —— 请访问下面这个 [GitHub Gist](https://gist.github.com/jmarbach/a3acab424770c7fba5a5696ef81faaf1)。如果你想再进一步，监控你的 OpenAI 脚本的成本与资源占用，可以看看我们的 [OpenAI 集成](/blog/2023/11/02/monitor-your-openai-usage-with-grafana-cloud/?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)。
+就这样！想拿到这个示例的完整可运行代码 —— 使用 ChatGPT 视觉能力与 Grafana Cloud Metrics —— 请访问下面这个 [GitHub Gist](https://gist.github.com/jmarbach/a3acab424770c7fba5a5696ef81faaf1)。如果你想再进一步，监控你的 OpenAI 脚本的成本与资源占用，可以看看我们的 [OpenAI 集成](https://grafana.com/blog/2023/11/02/monitor-your-openai-usage-with-grafana-cloud/?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)。
 
 下图把这条「图片 → 指标」的链路画出来：
 
@@ -203,9 +203,9 @@ end
 
 > 💡 **译注**：几个易踩的点。第一，`gpt-4-vision-preview` 是临时模型名，OpenAI 后来把它并入 `gpt-4o` 系列，脚本照抄会报模型不存在。第二，`temperature: 0.4` 对计数任务偏高 —— temperature 越低输出越确定，但**即使设为 0，视觉模型给出的计数也不保证可复现**，同一张图多次调用可能给出不同数字，所以这类指标适合看趋势而不是当作精确计数。第三，写进 Influx Line Protocol 的 `nps_entrance,park=yellowstone vehicles=N` 里，逗号前是指标名、逗号后是 label，`vehicles` 是字段名；Grafana Cloud 的 Influx 代理会把它转成 `nps_entrance{ park="yellowstone" }` 这样的 Prometheus 指标。第四，认证用的是 Basic auth，但传的是 base64 后的 `user:token`，与 Influx 协议本身无关。
 
-如果你有问题或卡住了，欢迎到我们的[社区论坛](https://community.grafana.com/?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)求助，或者[联系我们的支持团队](/auth/sign-in?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)，我们会很乐意帮忙。
+如果你有问题或卡住了，欢迎到我们的[社区论坛](https://community.grafana.com/?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)求助，或者[联系我们的支持团队](https://grafana.com/auth/sign-in?pg=how-to-automate-image-analysis-with-the-chatgpt-vision-api-and-grafana-cloud-metrics&plcmt=in-text)，我们会很乐意帮忙。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

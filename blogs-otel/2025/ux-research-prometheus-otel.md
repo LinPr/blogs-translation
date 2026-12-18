@@ -27,7 +27,7 @@
 ## 项目背景
 
 OpenTelemetry（OTel）有一个叫做
-[resource](/docs/concepts/resources/)（资源）属性的概念，它是一些关于指标来源的附加信息，比如生成该指标的服务、主机或环境。Prometheus 是一个时序数据库，使用标签（label）来标识和查询指标。如果把资源属性转换为标签，可能会引发所谓的"基数爆炸"（cardinality explosion），本质上就是产生了过多唯一的标签组合，使系统不堪重负。这种情况通常发生在属性频繁变化或包含大量唯一值时，例如用户 ID 或 pod 名称。
+[resource](https://opentelemetry.io/docs/concepts/resources/)（资源）属性的概念，它是一些关于指标来源的附加信息，比如生成该指标的服务、主机或环境。Prometheus 是一个时序数据库，使用标签（label）来标识和查询指标。如果把资源属性转换为标签，可能会引发所谓的"基数爆炸"（cardinality explosion），本质上就是产生了过多唯一的标签组合，使系统不堪重负。这种情况通常发生在属性频繁变化或包含大量唯一值时，例如用户 ID 或 pod 名称。
 
 > 💡 **译注**：基数（Cardinality）在这里指某个标签上不同取值的数量。标签的基数越高，时序数据库需要存储和索引的唯一时间序列就越多，会带来内存与查询性能压力。
 
@@ -110,7 +110,7 @@ OpenTelemetry（OTel）有一个叫做
 - 手动属性提升带来运维开销，且随着团队规模和复杂度的增长而扩展性不佳。
 - 78% 的 respondent 表示文档缺口是他们在使用资源属性时的一大挑战。
 
-![一张柱状图，展示 OpenTelemetry 资源属性在 Prometheus 中遇到的挑战](Chart.PNG)
+![一张柱状图，展示 OpenTelemetry 资源属性在 Prometheus 中遇到的挑战](<https://opentelemetry.io/blog/2025/ux-research-prometheus-otel/Chart.PNG)
 
 问卷结果的模式与定性研究的发现一致。详细结果见
 [匿名问卷回复](https://github.com/prometheus-community/ux-research/blob/acc0194a79aa0f2ee1c6eb93462c9488d236a275/prom-otel-research/survey-results.csv?from_branch=main)。
@@ -120,7 +120,7 @@ OpenTelemetry（OTel）有一个叫做
 我开展这项研究的初衷是了解用户在资源属性处理上的痛点，但我也发现了一些出乎意料却很重要的结论。
 
 最令人惊讶的发现之一，是意识到
-[OpenTelemetry 的资源检测（Resource Detection）特性](/docs/specs/otel/resource/#telescoping)
+[OpenTelemetry 的资源检测（Resource Detection）特性](https://opentelemetry.io/docs/specs/otel/resource/#telescoping)
 允许用户基于相关性选择性地保留或丢弃资源属性，所用到的概念模式有时被称为"telescoping"（望远镜式逐层取舍）。尽管它颇具潜力，许多用户、甚至部分 Prometheus 社区成员似乎对它并不知情。这种认知缺失可能促成了"join"模式的采用，而后者已被证明存在问题。
 
 这突显出一个更广泛的问题：文档与教育缺口是重大障碍。在我们的问卷中，78% 的 respondent 将文档缺口列为挑战。

@@ -42,7 +42,7 @@ http_request_total{instance=’1’, path=’/write’}
 
 例如我们的 metric `http_request_total` 目前 `cardinality=2`。但如果我们决定从多个 instance 采集它，假设有 `3` 个 instance，cardinality 就跳到 `6 = 2 unique path labels * 3 unique instance labels`。如果我们还想按 client 区分，就会加上 `client_id` label。如果有 `1000` 个 client，cardinality 就升到 `6000 = 2 path * 3 instances * 1000 clients`。再加一个可变的 `path` label 又会增加 `3000` 的 cardinality：
 
-[](/blog/cardinality-explorer/cardinality_calculation.webp)metric 的 label 如何贡献到总 cardinality 中
+[](https://victoriametrics.com/blog/cardinality-explorer/cardinality_calculation.webp)metric 的 label 如何贡献到总 cardinality 中
 
 这就是人们开始谈「把 cardinality 控制住」的地方——因为加上一个简单的 label 就可能让 cardinality 成倍增长。当存在大量 label 取值组合对时，cardinality 增长得非常快。如果监控方案是以服务形式提供给不同工程团队使用的，这种情况尤其值得警惕：每个团队都可以摄入任意 metric，而选错一个 label 这种小失误就可能显著影响整个监控平台。这就是必须对 cardinality 有控制力的原因。
 
@@ -79,7 +79,7 @@ VictoriaMetrics 提供了一个专门的工具，叫 [cardinality explorer](http
 
 本文中，我会分析我们的「Sandbox」环境，它由 VictoriaMetrics 集群监控。Sandbox 运行在 Kubernetes 集群中，包含各种内部服务、k8s exporter、[node exporter](https://github.com/prometheus/node_exporter) 等。
 
-[](/blog/cardinality-explorer/cardinality-explorer-start.webp)VictoriaMetrics 中内部 Sandbox 集群的 cardinality explorer 视图
+[](https://victoriametrics.com/blog/cardinality-explorer/cardinality-explorer-start.webp)VictoriaMetrics 中内部 Sandbox 集群的 cardinality explorer 视图
 
 从 cardinality explorer 的截图看，按 series 数量排名前三的 metric 是：
 
@@ -89,21 +89,21 @@ VictoriaMetrics 提供了一个专门的工具，叫 [cardinality explorer](http
 
 我们从 cardinality 最高的 metric **github\_downloads\_total** 开始分析，点击 `Action` 列的图标：
 
-[](/blog/cardinality-explorer/github-with-labels.webp)`github\_downloads\_total` metric 中 series 数量最多的 label
+[](https://victoriametrics.com/blog/cardinality-explorer/github-with-labels.webp)`github\_downloads\_total` metric 中 series 数量最多的 label
 
 与任何 profiling 一样，永远去找离群点。在上面的截图里，所有 label 出现在相同数量的 series 中，说明每条 series 的 label 数量从不变化。但让我们看看下一节 **「Labels with the highest number of unique values」**（唯一值最多的 label）。
 
-[](/blog/cardinality-explorer/github-highest-numbers-unique-values.webp)唯一值最多的 label
+[](https://victoriametrics.com/blog/cardinality-explorer/github-highest-numbers-unique-values.webp)唯一值最多的 label
 
 大部分唯一值属于 label **asset**。让我们点击 `Action` 列的图标看看它们具体是什么：
 
-[](/blog/cardinality-explorer/github-filter-asset.webp)`asset` label 中 series 数量最多的取值
+[](https://victoriametrics.com/blog/cardinality-explorer/github-filter-asset.webp)`asset` label 中 series 数量最多的取值
 
 上图展示了 `asset` label 中 series 数量最多的取值。series 数量越少，这个取值就越「独特」。所以如果你想降低某个 metric 的 cardinality，就去找那些数量最小的取值。
 
 label `asset` 属于我们的 github 统计采集器。它拉取 github 下载相关信息，让我们知道哪个 release 或哪个平台最受欢迎。结果发现，`asset` 的取值里有一些 `checksum` 资源，例如 [victoria-metrics-darwin-amd64-v1.81.2-enterprise\_checksums.txt](https://github.com/VictoriaMetrics/VictoriaMetrics/releases)。checksum 资源对用户很重要，但对我们的内部统计和指标没有意义——我们在 Grafana 仪表盘或其他统计报表里都不用它们。让我们用正则 `{assets~=”.*.txt”}` 把这些资源过滤掉：
 
-[](/blog/cardinality-explorer/github-asset-txt.webp)`asset` label 的取值
+[](https://victoriametrics.com/blog/cardinality-explorer/github-asset-txt.webp)`asset` label 的取值
 
 看起来 checksum 资源大约产生了 **1207** 条 series，约占 **github\_downloads\_total** metric 全部 time series 的 **50%**。既然它们对我们毫无用处，删掉这些 series 是正确之举。
 
@@ -128,17 +128,17 @@ metricRelabelConfigs:
 
 1. 数据点摄入速率下降：
 
-   [](/blog/cardinality-explorer/ingestion-rate.webp)应用 relabeling 配置后的数据点摄入速率
+   [](https://victoriametrics.com/blog/cardinality-explorer/ingestion-rate.webp)应用 relabeling 配置后的数据点摄入速率
 
    应用 relabeling 配置之前摄入速率为 **2.62K**，之后降至 **2.35K**。
 2. active time series 下降：
 
-   [](/blog/cardinality-explorer/active-time-series.webp)应用 relabeling 配置后的 active time series
+   [](https://victoriametrics.com/blog/cardinality-explorer/active-time-series.webp)应用 relabeling 配置后的 active time series
 
    应用 relabeling 配置之前 active time series 为 **50.5K**，之后降至 **44.1K**。
 3. 存储写满 ETA（预计还需多久达到 100% 磁盘容量）上升：
 
-   [](/blog/cardinality-explorer/storage-full-ETA.webp)应用 relabeling 配置后的存储容量 ETA
+   [](https://victoriametrics.com/blog/cardinality-explorer/storage-full-ETA.webp)应用 relabeling 配置后的存储容量 ETA
 
    插入数据量的减少帮助我们把存储容量从 **26.2 周**提升到 **28.1 周**。
 

@@ -25,9 +25,9 @@
 
 反过来，如果你在 Grafana Cloud 里工作，你用的是一套由我们团队构建、管理和 provisioning 的、高度定制化的体验。我们提供的方案开箱即用，用户可以直接拿它搭建自己的技术栈。
 
-但假如你能兼得两者之长，造出一个自定义的「本地 + 云」混合环境呢？这个问题起源于最近一次[全公司 hackathon](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/)：软件工程师 Russ DuBrock、Stephanie Hingtgen、Victor Cinaglia 和 UX 设计师 Teddy Bartha 一起动手，想解决他们自己的困扰——为了试用各种 Grafana Cloud 应用，不得不反复起多套环境。
+但假如你能兼得两者之长，造出一个自定义的「本地 + 云」混合环境呢？这个问题起源于最近一次[全公司 hackathon](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/)：软件工程师 Russ DuBrock、Stephanie Hingtgen、Victor Cinaglia 和 UX 设计师 Teddy Bartha 一起动手，想解决他们自己的困扰——为了试用各种 Grafana Cloud 应用，不得不反复起多套环境。
 
-之后我与 Russ 合作，把这个 hackathon 项目演进成 Grafana Cloud Link：一个新的网关，让你只用点几下，就能免费搭出理想的「本地 ⇔ Cloud」混合环境。你可以用 Cloud Link 从一个新工作负载采集 metrics 和日志数据，并全部送到 Grafana Cloud 后端；也可以把 Kubernetes 集群监控这件重活，交给跑在本地实例上的 [Kubernetes Monitoring](/solutions/kubernetes/) 方案。或者，你只是想用 [Synthetic Monitoring](/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/) 监控某个 URL/API 的可用性。
+之后我与 Russ 合作，把这个 hackathon 项目演进成 Grafana Cloud Link：一个新的网关，让你只用点几下，就能免费搭出理想的「本地 ⇔ Cloud」混合环境。你可以用 Cloud Link 从一个新工作负载采集 metrics 和日志数据，并全部送到 Grafana Cloud 后端；也可以把 Kubernetes 集群监控这件重活，交给跑在本地实例上的 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/) 方案。或者，你只是想用 [Synthetic Monitoring](https://grafana.com/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/) 监控某个 URL/API 的可用性。
 
 Cloud Link 也支持反方向：把若干本地数据源和 dashboard 推到 Grafana Cloud，看看「用你的数据驱动一个托管 Grafana 实例」是什么感觉。
 
@@ -59,11 +59,11 @@ Export 还允许你邀请本地用户加入同一个 Grafana Cloud org，这样�
 
 对于 Import，你可以从下面这份清单里选择想试用的功能：
 
-- [Machine Learning](/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/)
-- [Synthetic Monitoring](/products/cloud/features/#synthetic-monitoring)
-- [Kubernetes Monitoring](/solutions/kubernetes/)
-- [Integrations](/docs/grafana-cloud/data-configuration/integrations/integration-reference/)
-- [Hosted metrics、logs 与 traces](/products/cloud/features/)
+- [Machine Learning](https://grafana.com/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/)
+- [Synthetic Monitoring](https://grafana.com/products/cloud/features/#synthetic-monitoring)
+- [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/)
+- [Integrations](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/)
+- [Hosted metrics、logs 与 traces](https://grafana.com/products/cloud/features/)
 
 接下来，Cloud Link 会生成把这些应用 provisioning 并安装到你本机所需的命令行脚本与文件。你可以通过 Grafana CLI 执行，也可以通过环境变量配置。
 
@@ -77,7 +77,7 @@ Export 还允许你邀请本地用户加入同一个 Grafana Cloud org，这样�
 
 如果你想在自己的应用工作流里试用 Grafana Cloud Link，或想进一步探索与了解，请填写[这份 Grafana Cloud Link 申请表](https://docs.google.com/forms/d/e/1FAIpQLScRHcoVzxOzGhoaB1POCit_wztF4PCvzM4p5gJ4YLXDFQGDSg/viewform?usp=sharing)申请访问权限。我们需要你的洞察，让每一位 Grafana 用户的体验都更好。
 
-*[Grafana Cloud](/products/cloud/) 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费额度和覆盖各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user)。*
+*[Grafana Cloud](https://grafana.com/products/cloud/) 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费额度和覆盖各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user)。*
 
 ---
 

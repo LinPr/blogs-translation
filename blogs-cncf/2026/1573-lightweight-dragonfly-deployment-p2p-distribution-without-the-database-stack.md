@@ -101,8 +101,7 @@ scheduler:
 
 下图对比两种形态的控制面构成：
 
-{{< figure src="/images/posts/cncf/1573-lightweight-dragonfly-deployment-p2p-distribution-without-the-database-stack/01-two-models.svg"
-    caption="左侧为含 Manager 的标准部署（Client 向 Manager 询问 Scheduler 地址，状态落在 MySQL + Redis）；右侧为轻量部署，ConfigMap 承担动态配置、headless Service 承担 Scheduler 发现，且两者共用同一张 chart。" >}}
+![左侧为含 Manager 的标准部署（Client 向 Manager 询问 Scheduler 地址，状态落在 MySQL + Redis）；右侧为轻量部署，ConfigMap 承担动态配置、headless Service 承担 Scheduler 发现，且两者共用同一张 chart。](/images/posts/cncf/1573-lightweight-dragonfly-deployment-p2p-distribution-without-the-database-stack/01-two-models.svg)
 
 ## 部署形态对比
 
@@ -243,8 +242,7 @@ kubectl -n dragonfly-system exec -it ${POD_NAME} -- sh -c "grep ${TASK_ID} /var/
 
 下图是一次 `crictl pull` 在轻量模式下的完整走向：
 
-{{< figure src="/images/posts/cncf/1573-lightweight-dragonfly-deployment-p2p-distribution-without-the-database-stack/02-p2p-flow.svg"
-    caption="dfinit 改写 containerd 的镜像拉取指向本地 dfdaemon，dfdaemon 向 Scheduler 询问候选父节点，随后在 peer 之间做块级传输；只有当没有可用 peer 时才回源到 Seed Client。" >}}
+![dfinit 改写 containerd 的镜像拉取指向本地 dfdaemon，dfdaemon 向 Scheduler 询问候选父节点，随后在 peer 之间做块级传输；只有当没有可用 peer 时才回源到 Seed Client。](/images/posts/cncf/1573-lightweight-dragonfly-deployment-p2p-distribution-without-the-database-stack/02-p2p-flow.svg)
 
 **镜像与文件预热**
 

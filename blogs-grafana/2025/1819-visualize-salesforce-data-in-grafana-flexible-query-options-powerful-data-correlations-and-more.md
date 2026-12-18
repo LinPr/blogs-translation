@@ -23,11 +23,11 @@
 
 ## 首先，快速了解一下 Enterprise 数据源
 
-Grafana Enterprise 数据源让你能在 Grafana 内连接外部系统与流行的专有平台，从而用你已经熟悉并喜爱的 Grafana dashboard 来可视化来自广泛来源的数据。虽然许多 Grafana 数据源由我们的合作伙伴或社区成员构建，但 Enterprise 数据源由 Grafana Labs 构建与维护，且仅在 [Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=body-txt) 以及所有 [Grafana Cloud 层级](/products/cloud/?pg=blog&plcmt=body-txt)（包括我们慷慨的 [Cloud 免费套餐](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)）中提供。
+Grafana Enterprise 数据源让你能在 Grafana 内连接外部系统与流行的专有平台，从而用你已经熟悉并喜爱的 Grafana dashboard 来可视化来自广泛来源的数据。虽然许多 Grafana 数据源由我们的合作伙伴或社区成员构建，但 Enterprise 数据源由 Grafana Labs 构建与维护，且仅在 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 以及所有 [Grafana Cloud 层级](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)（包括我们慷慨的 [Cloud 免费套餐](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)）中提供。
 
-Salesforce 是我们目录中目前 30 多个 Enterprise 数据源之一，其他还包括 [ServiceNow](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Snowflake](/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)、[Datadog](/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。
+Salesforce 是我们目录中目前 30 多个 Enterprise 数据源之一，其他还包括 [ServiceNow](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](https://grafana.com/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Snowflake](https://grafana.com/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)、[Datadog](https://grafana.com/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](https://grafana.com/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](https://grafana.com/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。
 
-想了解更多关于 Grafana Enterprise 数据源的信息，请查看我们[近期的指南](/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
+想了解更多关于 Grafana Enterprise 数据源的信息，请查看我们[近期的指南](https://grafana.com/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
 
 ## 为什么在 Grafana 中可视化 Salesforce 数据？
 
@@ -55,16 +55,16 @@ Salesforce Enterprise 数据源最强大的特性之一是：它提供三种独�
 
 这种方式提供一种快速、简单的方法来访问 Salesforce 报表。只需点击下拉菜单，就能看到可用报表列表。
 
-想了解更多关于这三种查询方式的信息，请访问我们的[技术文档](/docs/plugins/grafana-salesforce-datasource/latest/salesforce-query-editor/?pg=blog&plcmt=body-txt/#salesforce-query-editor)。
+想了解更多关于这三种查询方式的信息，请访问我们的[技术文档](https://grafana.com/docs/plugins/grafana-salesforce-datasource/latest/salesforce-query-editor/?pg=blog&plcmt=body-txt/#salesforce-query-editor)。
 
 ### 其他关键特性
 
 Salesforce Enterprise 数据源的其他特性还包括：
 
-- **Annotations**：给图表添加带上下文的[注释](/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=blog&plcmt=body-txt)，以获得更丰富的分析。
-- **模板、变量与转换**：使用 Grafana 的[模板](/docs/grafana/latest/alerting/fundamentals/templates/?pg=blog&plcmt=body-txt)、[变量](/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)与[转换](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)，创建动态、可复用的 dashboard。
-- **告警**：直接在 Grafana 内基于 Salesforce 数据[设置告警](/docs/grafana/latest/alerting/set-up/?pg=blog&plcmt=body-txt)。
-- **认证**：既支持[基于凭证的认证，也支持基于 JWT 的认证](/docs/plugins/grafana-salesforce-datasource/latest/configure-salesforce-data-source/?pg=blog&plcmt=body-txt/#connected-app-settings)，每种都有详细的配置选项。
+- **Annotations**：给图表添加带上下文的[注释](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=blog&plcmt=body-txt)，以获得更丰富的分析。
+- **模板、变量与转换**：使用 Grafana 的[模板](https://grafana.com/docs/grafana/latest/alerting/fundamentals/templates/?pg=blog&plcmt=body-txt)、[变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)与[转换](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)，创建动态、可复用的 dashboard。
+- **告警**：直接在 Grafana 内基于 Salesforce 数据[设置告警](https://grafana.com/docs/grafana/latest/alerting/set-up/?pg=blog&plcmt=body-txt)。
+- **认证**：既支持[基于凭证的认证，也支持基于 JWT 的认证](https://grafana.com/docs/plugins/grafana-salesforce-datasource/latest/configure-salesforce-data-source/?pg=blog&plcmt=body-txt/#connected-app-settings)，每种都有详细的配置选项。
 
 ## Salesforce Enterprise 数据源常见问题
 
@@ -74,11 +74,11 @@ Salesforce 是一个领先的、基于云的客户关系管理（CRM）平台，
 
 **Grafana 的 Enterprise 数据源是什么？**
 
-Grafana Enterprise 数据源让你能在 Grafana 内连接外部系统与流行的专有平台，从而用你的 Grafana dashboard 可视化来自广泛来源的数据。虽然许多 Grafana 数据源由我们的合作伙伴或社区成员构建，但 Enterprise 数据源由 Grafana Labs 构建与维护，且仅在 [Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=body-txt) 以及所有 [Grafana Cloud 层级](/products/cloud/?pg=blog&plcmt=body-txt)（包括我们慷慨的 [Cloud 免费套餐](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)）中提供。
+Grafana Enterprise 数据源让你能在 Grafana 内连接外部系统与流行的专有平台，从而用你的 Grafana dashboard 可视化来自广泛来源的数据。虽然许多 Grafana 数据源由我们的合作伙伴或社区成员构建，但 Enterprise 数据源由 Grafana Labs 构建与维护，且仅在 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 以及所有 [Grafana Cloud 层级](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)（包括我们慷慨的 [Cloud 免费套餐](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)）中提供。
 
-Salesforce 是我们目录中目前 30 多个 Enterprise 数据源之一，其他还包括 [ServiceNow](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Datadog](/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。
+Salesforce 是我们目录中目前 30 多个 Enterprise 数据源之一，其他还包括 [ServiceNow](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](https://grafana.com/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Datadog](https://grafana.com/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](https://grafana.com/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](https://grafana.com/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。
 
-想了解更多关于 Grafana Enterprise 数据源的信息，请查看我们[近期的指南](/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
+想了解更多关于 Grafana Enterprise 数据源的信息，请查看我们[近期的指南](https://grafana.com/blog/2024/05/13/grafana-enterprise-data-source-plugins-a-brief-guide-to-what-they-are-and-how-to-get-started/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
 
 **Grafana 的 Salesforce Enterprise 数据源有哪些关键特性？**
 
@@ -86,15 +86,15 @@ Salesforce 是我们目录中目前 30 多个 Enterprise 数据源之一，其�
 
 - 能在 Grafana 中查询、可视化 Salesforce 数据，并与其他数据源关联
 - 灵活的查询方式，包括 SOQL editor、query builder 与 reports mode
-- 支持 [Grafana 变量](/docs/grafana/latest/dashboards/variables/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)、[模板](/docs/grafana/latest/alerting/fundamentals/templates/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)与[转换](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)
-- 支持[注释](/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)与[告警](/docs/grafana/latest/alerting/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)
+- 支持 [Grafana 变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)、[模板](https://grafana.com/docs/grafana/latest/alerting/fundamentals/templates/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)与[转换](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)
+- 支持[注释](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)与[告警](https://grafana.com/docs/grafana/latest/alerting/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)
 - 增强的安全能力，比如支持多种认证方式
 
 **我该去哪里了解更多？**
 
-想了解更多关于 Salesforce Enterprise 数据源的信息，请查看我们的[技术文档](/docs/plugins/grafana-salesforce-datasource/latest/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。我们也有若干资源帮你更全面地了解 Grafana Enterprise 数据源，包括[文档](/docs/plugins/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)、[插件目录](/grafana/plugins/all-plugins/?enterprise=1&pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)以及[这场 webinar](/go/webinar/grafana-plugins-overview-and-demo/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
+想了解更多关于 Salesforce Enterprise 数据源的信息，请查看我们的[技术文档](https://grafana.com/docs/plugins/grafana-salesforce-datasource/latest/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。我们也有若干资源帮你更全面地了解 Grafana Enterprise 数据源，包括[文档](https://grafana.com/docs/plugins/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)、[插件目录](https://grafana.com/grafana/plugins/all-plugins/?enterprise=1&pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)以及[这场 webinar](https://grafana.com/go/webinar/grafana-plugins-overview-and-demo/?pg=visualize-salesforce-data-in-grafana-flexible-query-options-powerful-data-correlations-and-more&plcmt=in-text)。
 
-*开始使用我们 Enterprise 数据源插件的最简单方式是在* *[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *里。我们有一个慷慨的永久免费套餐，包含 3 个活跃用户的 Enterprise 数据源访问权限。如果你还没注册，* *[今天就来免费注册吧！](/auth/sign-up/create-user?pg=plugins&plcmt=grafana-synthetic-monitoring-app)*
+*开始使用我们 Enterprise 数据源插件的最简单方式是在* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *里。我们有一个慷慨的永久免费套餐，包含 3 个活跃用户的 Enterprise 数据源访问权限。如果你还没注册，* *[今天就来免费注册吧！](https://grafana.com/auth/sign-up/create-user?pg=plugins&plcmt=grafana-synthetic-monitoring-app)*
 
 ---
 

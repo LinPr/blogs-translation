@@ -49,7 +49,7 @@ Kubernetes 之所以成为云原生应用编排事实上的标准，正是因为
 - **生命周期管理**：与为稳定、无状态流量优化的传统 Web 服务器不同，AI Agent 是一个有状态的工作区，任务之间可能空闲数小时。Agent Sandbox 支持把这些空闲环境缩容到零以节省资源，同时确保它们能从上次中断的地方精确恢复。
 - **稳定身份**：协同的多 Agent 系统需要稳定的网络。每个 Sandbox 都会获得稳定的 hostname 和网络身份，让不同的 Agent 能够无缝发现彼此并通信。
 
-{{< figure src="/images/posts/kubernetes/715-running-agents-on-kubernetes-with-agent-sandbox/02-why-new-abstraction.svg" caption="左侧是为每个 Agent 手工拼装 StatefulSet、headless Service 与 PVC 的做法，右侧是 Sandbox CRD 把同一组诉求收敛成一个声明式对象；差别不在能不能跑，而在规模化之后的维护成本与内置能力。" >}}
+![左侧是为每个 Agent 手工拼装 StatefulSet、headless Service 与 PVC 的做法，右侧是 Sandbox CRD 把同一组诉求收敛成一个声明式对象；差别不在能不能跑，而在规模化之后的维护成本与内置能力。](/images/posts/kubernetes/715-running-agents-on-kubernetes-with-agent-sandbox/02-why-new-abstraction.svg)
 
 ## 用扩展来扩容 Agent
 
@@ -57,7 +57,7 @@ Kubernetes 之所以成为云原生应用编排事实上的标准，正是因为
 
 启动一个新的 Pod 会带来大约 1 秒的开销。在部署微服务新版本时这完全没问题，但当 Agent 在空闲之后被调用时，1 秒的冷启动会打断交互的连续性：它迫使用户或编排服务在模型开始思考或行动之前，先等环境准备好。SandboxWarmPool 通过维护一个预置好的 Sandbox Pod 池来解决这个问题，有效消除冷启动。用户或编排服务只需针对某个 SandboxTemplate 发起 SandboxClaim，控制器就会立刻把一个已预热、完全隔离的环境交给 Agent。
 
-{{< figure src="/images/posts/kubernetes/715-running-agents-on-kubernetes-with-agent-sandbox/01-claim-flow.svg" caption="从 claim 到执行：SandboxClaim 引用 SandboxTemplate，控制器从 SandboxWarmPool 中取出一个已预热的 Pod 直接交付，中间没有 Pod 调度与启动的等待。" >}}
+![从 claim 到执行：SandboxClaim 引用 SandboxTemplate，控制器从 SandboxWarmPool 中取出一个已预热的 Pod 直接交付，中间没有 Pod 调度与启动的等待。](/images/posts/kubernetes/715-running-agents-on-kubernetes-with-agent-sandbox/01-claim-flow.svg)
 
 > 💡 **译注**：为什么值得为「省 1 秒」专门引入一个 WarmPool 概念？因为这里的成本结构变了。无状态服务扩容时，1 秒冷启动被分摊在海量请求上，用户感知不到；而 Agent 是单例且长时间空闲的，每次唤醒都要重新走一遍 Pod 创建、镜像本地就绪、容器运行时就绪、沙箱运行时初始化的完整链路，这 1 秒直接落在交互的临界路径上。更关键的是，Pod 里往往还要拉起 gVisor 或 Kata 的沙箱进程，其开销远不止 1 秒这一数量级。WarmPool 的做法是把这段不可压缩的准备工作提前到「用户还没来的时候」完成，代价是池子里闲置 Pod 占用资源——所以要按预期的并发唤醒数来定池子大小。
 

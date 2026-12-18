@@ -32,8 +32,7 @@ ValidatingAdmissionPolicy 使用 Common Expression Language（CEL）来声明策
 
 这本质上只涉及一件事：同一段 CEL 表达式，有两个可选的求值位置。
 
-{{< figure src="/images/posts/cncf/784-generating-kubernetes-validatingadmissionpolicies-from-kyverno-policies/01-two-paths.svg"
-    caption="一份 CEL、两条路径：上半段是生成路径，Kyverno 控制器把策略编译成与源策略同名的 ValidatingAdmissionPolicy 和带 -binding 后缀的绑定对象；下半段是执行路径，同一个 CEL 既可以由 Kyverno webhook 求值，也可以在 API Server 的 Admission 阶段进程内求值。" >}}
+![一份 CEL、两条路径：上半段是生成路径，Kyverno 控制器把策略编译成与源策略同名的 ValidatingAdmissionPolicy 和带 -binding 后缀的绑定对象；下半段是执行路径，同一个 CEL 既可以由 Kyverno webhook 求值，也可以在 API Server 的 Admission 阶段进程内求值。](/images/posts/cncf/784-generating-kubernetes-validatingadmissionpolicies-from-kyverno-policies/01-two-paths.svg)
 
 > 💡 **译注**：为什么要把校验从 webhook 搬进 API Server？validating webhook 本质是一次网络 RPC，webhook 服务挂掉时 `failurePolicy` 只有两种选择：`Ignore` 意味着所有策略静默失效，`Fail` 意味着整个集群的写操作一起失败。CEL 在 API Server 进程内求值，没有网络跳数、不依赖额外进程，可用性天然与 API Server 对齐——这才是 VAP 出现的核心动因，而不只是「少部署一个组件」。
 

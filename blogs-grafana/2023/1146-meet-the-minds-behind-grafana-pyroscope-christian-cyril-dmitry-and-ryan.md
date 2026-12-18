@@ -22,7 +22,7 @@
 
 把四位才华横溢的技术头脑的机智、智慧和古怪幽默凑在一起，会得到什么？答案是一场出人意料地热闹的问答。
 
-随着 [Grafana Pyroscope](https://github.com/grafana/pyroscope?pg=blog&plcmt=body-txt) 从 [Grafana Phlare 与 Pyroscope 的合并](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)中诞生，是时候*真正*认识一下这两个持续剖析项目背后的人了。为此，我们把 Pyroscope 的创始人 Dmitry Filimonov 和 Ryan Perry，以及 Phlare 的技术负责人 Cyril Tovena 和 Christian Simon 请到一起，做了这场轻松的对话。
+随着 [Grafana Pyroscope](https://github.com/grafana/pyroscope?pg=blog&plcmt=body-txt) 从 [Grafana Phlare 与 Pyroscope 的合并](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)中诞生，是时候*真正*认识一下这两个持续剖析项目背后的人了。为此，我们把 Pyroscope 的创始人 Dmitry Filimonov 和 Ryan Perry，以及 Phlare 的技术负责人 Cyril Tovena 和 Christian Simon 请到一起，做了这场轻松的对话。
 
 四位聊了是什么把他们吸引到这些项目上，以及他们对即将到来的合并有多兴奋。他们也分享了一些关于个人生活的有趣细节（以及各自的超能力愿望）。
 
@@ -34,9 +34,9 @@
 
 **Cyril：** 我是被 [Grafana Labs CTO] Tom Wilkie 招来做 Cortex 的。有个有趣的故事：和 Tom 的面试快结束时，因为我之前做的是电子游戏，他问我：「最好的驾驶类电子游戏是什么？答错就不录你。」Tom 是个十足的车迷，而我不是。我说了「Need for Speed」，但还是被录用了。
 
-加入 Grafana Labs 之后，我爱上了 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，也爱上了分布式系统本身。在 Loki 上工作时，我对性能变得着迷，总想让它尽可能快、尽可能高效。
+加入 Grafana Labs 之后，我爱上了 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，也爱上了分布式系统本身。在 Loki 上工作时，我对性能变得着迷，总想让它尽可能快、尽可能高效。
 
-**Christian：** 印象里我从很早就在折腾 Linux，但 Kubernetes 带来的复杂度把我带进了可观测性的世界。加入 Grafana Labs 后，我先做 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)，后来又和 Cyril 一起做 Loki。我很喜欢用 pprof 能得到的洞察，也看到了 [Phlare](/oss/phlare/?pg=blog&plcmt=body-txt) 的潜力，于是抓住机会，和我这位好朋友一起踏上这段冒险。
+**Christian：** 印象里我从很早就在折腾 Linux，但 Kubernetes 带来的复杂度把我带进了可观测性的世界。加入 Grafana Labs 后，我先做 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)，后来又和 Cyril 一起做 Loki。我很喜欢用 pprof 能得到的洞察，也看到了 [Phlare](https://grafana.com/oss/phlare/?pg=blog&plcmt=body-txt) 的潜力，于是抓住机会，和我这位好朋友一起踏上这段冒险。
 
 ## Pyroscope 与 Phlare 合并，你最期待的是什么？
 

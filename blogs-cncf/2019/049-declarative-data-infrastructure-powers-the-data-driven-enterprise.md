@@ -63,7 +63,7 @@ DataOps 依赖这样一种数据基础设施：它能抽象掉平台特有的细
 
 下图示意这三层与底层 Kubernetes 抽象的关系：
 
-{{< figure src="/images/posts/cncf/049-declarative-data-infrastructure-powers-the-data-driven-enterprise/01-layers.svg" caption="自下而上：Kubernetes 与 CSI 把存储变成 PVC/StorageClass 这样的声明式资源，其上依次叠 Data Storage、Data Access、Data Pipeline 三层。越往上越贴近业务，越往下越需要专业存储能力。" >}}
+![自下而上：Kubernetes 与 CSI 把存储变成 PVC/StorageClass 这样的声明式资源，其上依次叠 Data Storage、Data Access、Data Pipeline 三层。越往上越贴近业务，越往下越需要专业存储能力。](/images/posts/cncf/049-declarative-data-infrastructure-powers-the-data-driven-enterprise/01-layers.svg)
 
 过去几年，Data Pipeline 层和 Data Access 层下的不少技术都在向 Kubernetes 迁移。例如，数据工程团队从基于 Hadoop 的系统转向 Pachyderm 这类方案并不罕见，他们用 Airflow 把数据管道搬进 Kubernetes，以降低基础设施成本，并构建可复现、有韧性、可扩展的数据管道。
 

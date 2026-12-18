@@ -24,7 +24,7 @@ swap 曾是 Kubernetes 明确不支持的 Linux 特性——因为一旦启用�
 
 Swap 是 Linux 的一项基础且极其有价值的特性。它带来诸多好处，例如通过换出未使用的数据有效增加节点内存、让节点免受系统级内存尖峰冲击、避免 Pod 在触及内存上限时崩溃，以及[更多好处](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md#user-stories)。因此，Kubernetes 项目中的 node special interest group（SIG Node）投入了大量精力来支持 Linux 节点上的 swap。
 
-1.22 版本[引入](/blog/2021/08/09/run-nodes-with-swap-alpha/)了 Alpha 支持，可以按节点为运行在 Linux 上的 Kubernetes 工作负载配置 swap 内存使用。随后在 1.28 版本中，Linux 节点上的 swap 支持晋级到 Beta，并带来了许多新改进。在后续的 Kubernetes 版本中又做了更多改进，为不久的将来晋级 GA 铺路。
+1.22 版本[引入](https://kubernetes.io/blog/2021/08/09/run-nodes-with-swap-alpha/)了 Alpha 支持，可以按节点为运行在 Linux 上的 Kubernetes 工作负载配置 swap 内存使用。随后在 1.28 版本中，Linux 节点上的 swap 支持晋级到 Beta，并带来了许多新改进。在后续的 Kubernetes 版本中又做了更多改进，为不久的将来晋级 GA 铺路。
 
 在 1.22 版本之前，Kubernetes 不提供对 Linux 系统上 swap 内存的支持。原因在于：一旦涉及 swap，要保证并核算 Pod 的内存使用量存在固有困难。因此 swap 支持在 Kubernetes 最初的设计中被认为超出范围，而 kubelet 的默认行为是：一旦在节点上检测到 swap 内存，就启动失败。
 
@@ -51,7 +51,7 @@ memorySwap:
 `swapBehavior` 当前可用的配置选项有：
 
 - `NoSwap`（默认）：Kubernetes 工作负载不能使用 swap。但 Kubernetes 范围之外的进程——比如系统守护进程（包括 kubelet 自己！）——可以使用 swap。这种行为有利于保护节点免受系统级内存尖峰影响，但并不能保护工作负载本身免受这类尖峰影响。
-- `LimitedSwap`：Kubernetes 工作负载可以使用 swap 内存，但有一定限制。Pod 可用的 swap 量是自动确定的，依据是其申请的内存量相对于节点总内存的比例。只有处于 [Burstable](/docs/concepts/workloads/pods/pod-qos/#burstable) QoS 层级的非高优先级 Pod 才被允许使用 swap。更多细节见下文「LimitedSwap 下 swap 限额是如何确定的」。
+- `LimitedSwap`：Kubernetes 工作负载可以使用 swap 内存，但有一定限制。Pod 可用的 swap 量是自动确定的，依据是其申请的内存量相对于节点总内存的比例。只有处于 [Burstable](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#burstable) QoS 层级的非高优先级 Pod 才被允许使用 swap。更多细节见下文「LimitedSwap 下 swap 限额是如何确定的」。
 
 如果没有指定 `memorySwap` 配置，kubelet 默认采用与 `NoSwap` 设置相同的行为。
 
@@ -61,7 +61,7 @@ memorySwap:
 
 ### 开始之前
 
-本演示要求已安装 kubeadm 工具，安装步骤见 [kubeadm 安装指南](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。如果节点上已经启用了 swap，可以直接继续创建集群。如果 swap 尚未启用，请参考提供的说明启用 swap。
+本演示要求已安装 kubeadm 工具，安装步骤见 [kubeadm 安装指南](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。如果节点上已经启用了 swap，可以直接继续创建集群。如果 swap 尚未启用，请参考提供的说明启用 swap。
 
 ### 创建 swap 文件并开启 swap
 
@@ -162,7 +162,7 @@ swap 限额的配置方式为：
 
 下图列出这个模型下管理员与工作负载作者各自能控制什么、不能控制什么：
 
-{{< figure src="/images/posts/kubernetes/625-swap-linux-improvements/02-responsibility.svg" caption="swap 行为的责任划分：节点级配置由集群管理员掌握，工作负载作者只能通过 QoS 层级与 request/limit 的取值间接影响能否拿到 swap。" >}}
+![swap 行为的责任划分：节点级配置由集群管理员掌握，工作负载作者只能通过 QoS 层级与 request/limit 的取值间接影响能否拿到 swap。](/images/posts/kubernetes/625-swap-linux-improvements/02-responsibility.svg)
 
 > 💡 **译注**：为什么 swap 限额要按 `containerMemoryRequest / nodeTotalMemory` 的比例算，而不是给每个容器一个固定额度？因为节点上的 swap 是共享资源，且它的容量与节点总内存强相关。按比例分配的好处是「self-consistent」：一个占节点内存 1/10 的容器，最多也只能占用全部可用 swap 的 1/10，把所有容器的额度加起来不会超过节点 swap 总量。这也解释了为什么 request 与 limit 相等（Guaranteed 语义）的容器被排除在外——它的内存已被承诺为「始终驻留」，允许它换出等于违背承诺。
 
@@ -173,19 +173,19 @@ swap 限额的配置方式为：
 - 在 swap 开启的状态下启动。
 - 默认引导容器运行时接口（CRI）给 Kubernetes 工作负载分配零 swap 内存。
 
-节点上的 swap 配置通过 [KubeletConfiguration 中的 `memorySwap`](/docs/reference/config-api/kubelet-config.v1/) 暴露给集群管理员。作为集群管理员，你可以通过设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
+节点上的 swap 配置通过 [KubeletConfiguration 中的 `memorySwap`](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1/) 暴露给集群管理员。作为集群管理员，你可以通过设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
 
 kubelet 使用 [CRI](https://kubernetes.io/docs/concepts/architecture/cri/)（容器运行时接口）API，指示容器运行时以某种方式配置特定的 cgroup v2 参数（例如 `memory.swap.max`），从而为容器启用期望的 swap 配置。对于使用 control group 的运行时，容器运行时随后负责把这些设置写入容器级 cgroup。
 
 下图是这条下发路径——注意 kubelet 并不直接写 cgroup：
 
-{{< figure src="/images/posts/kubernetes/625-swap-linux-improvements/01-swap-path.svg" caption="swap 限额的下发路径：kubelet 读配置并算出限额，经 CRI 传给容器运行时，最终由运行时写入容器 cgroup 的 memory.swap.max。" >}}
+![swap 限额的下发路径：kubelet 读配置并算出限额，经 CRI 传给容器运行时，最终由运行时写入容器 cgroup 的 memory.swap.max。](/images/posts/kubernetes/625-swap-linux-improvements/01-swap-path.svg)
 
 ## 我该如何监控 swap？
 
 ### 节点与容器级指标统计
 
-kubelet 现在会采集节点级与容器级的指标统计，可通过 `/metrics/resource`（主要供 Prometheus 这类监控工具使用）和 `/stats/summary`（主要供 Autoscaler 使用）这两个 kubelet HTTP 端点访问。这让能够直接查询 kubelet 的客户端在使用 `LimitedSwap` 时监控 swap 使用量与剩余 swap 内存。此外，cadvisor 新增了 `machine_swap_bytes` 指标，用于显示机器的物理 swap 总容量。更多信息见[这个页面](/docs/reference/instrumentation/node-metrics/)。
+kubelet 现在会采集节点级与容器级的指标统计，可通过 `/metrics/resource`（主要供 Prometheus 这类监控工具使用）和 `/stats/summary`（主要供 Autoscaler 使用）这两个 kubelet HTTP 端点访问。这让能够直接查询 kubelet 的客户端在使用 `LimitedSwap` 时监控 swap 使用量与剩余 swap 内存。此外，cadvisor 新增了 `machine_swap_bytes` 指标，用于显示机器的物理 swap 总容量。更多信息见[这个页面](https://kubernetes.io/docs/reference/instrumentation/node-metrics/)。
 
 ### Node Feature Discovery（NFD）
 
@@ -215,9 +215,9 @@ k8s-worker3: false
 
 ### 基于内存的卷
 
-在 Linux 节点上，基于内存的卷（例如 [`secret`](/docs/concepts/configuration/secret/) 卷挂载，或带 `medium: Memory` 的 [`emptyDir`](/docs/concepts/storage/volumes/#emptydir)）是通过 `tmpfs` 文件系统实现的。这类卷的内容应当始终留在内存中，因此不应被换出到磁盘。为确保这类卷的内容留在内存中，系统使用了 `noswap` 这个 tmpfs 选项。
+在 Linux 节点上，基于内存的卷（例如 [`secret`](https://kubernetes.io/docs/concepts/configuration/secret/) 卷挂载，或带 `medium: Memory` 的 [`emptyDir`](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)）是通过 `tmpfs` 文件系统实现的。这类卷的内容应当始终留在内存中，因此不应被换出到磁盘。为确保这类卷的内容留在内存中，系统使用了 `noswap` 这个 tmpfs 选项。
 
-Linux 内核从 6.3 版本起正式支持 `noswap` 选项（更多信息见 [Linux 内核版本要求](/docs/reference/node/kernel-version-requirements/#requirements-other)）。不过不同发行版常常会把这个挂载选项向后移植到更老的 Linux 版本。
+Linux 内核从 6.3 版本起正式支持 `noswap` 选项（更多信息见 [Linux 内核版本要求](https://kubernetes.io/docs/reference/node/kernel-version-requirements/#requirements-other)）。不过不同发行版常常会把这个挂载选项向后移植到更老的 Linux 版本。
 
 为了验证节点是否支持 `noswap` 选项，kubelet 会这样做：
 
@@ -255,7 +255,7 @@ Kubernetes 项目建议控制平面节点不要配置任何 swap 空间。控制
 
 ## 我该怎么进一步了解？
 
-你可以查阅当前关于在 Kubernetes 中使用 swap 的[文档](/docs/concepts/architecture/nodes/#swap-memory)。
+你可以查阅当前关于在 Kubernetes 中使用 swap 的[文档](https://kubernetes.io/docs/concepts/architecture/nodes/#swap-memory)。
 
 想了解更多信息，请参阅 [KEP-2400](https://github.com/kubernetes/enhancements/issues/4128) 及其[设计提案](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md)。
 

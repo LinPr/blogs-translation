@@ -606,7 +606,7 @@ query:            SELECT hostName(), `is_initial_query`, `query_id`, `initial_qu
 
 > 💡 **译注**：为什么 system 表查询默认只打本地节点？因为 `system.*` 是**节点本地的虚拟表**，它读的是该进程自己的内存结构与本地磁盘上的日志文件，分布式表机制在这里不生效。这也是 `query_log`、`part_log` 必须逐节点看的原因：副本之间的日志并不共享，要拼出全集群视图只能靠 `clusterAllReplicas`（或 `remote`/`cluster` 表函数）主动扇出。
 
-{{< figure src="/images/posts/clickhouse/blog-0253-clickhouse-debugging-issues-with-system-tables/01-flow.svg" caption="排查 ClickHouse 问题的取数顺序：配置 → 查询日志 → 错误统计 → 写入与合并 → 全集群，每层对应不同的 system 表。" >}}
+![排查 ClickHouse 问题的取数顺序：配置 → 查询日志 → 错误统计 → 写入与合并 → 全集群，每层对应不同的 system 表。](/images/posts/clickhouse/blog-0253-clickhouse-debugging-issues-with-system-tables/01-flow.svg)
 
 ## 结论
 

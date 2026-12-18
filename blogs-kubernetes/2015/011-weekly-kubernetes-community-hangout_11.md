@@ -105,10 +105,10 @@
 
 下图示意会上提出的短期滚动更新方案，以及它与长期 deployment controller 的差别：
 
-{{< figure src="/images/posts/kubernetes/011-weekly-kubernetes-community-hangout_11/01-rolling-update.svg" caption="短期方案靠「克隆新 RC + 翻转 replica 计数 + 最后改名」实现滚动更新；它无法对称回滚，这也是后来引入 deployment controller 的直接原因。" >}}
+![短期方案靠「克隆新 RC + 翻转 replica 计数 + 最后改名」实现滚动更新；它无法对称回滚，这也是后来引入 deployment controller 的直接原因。](/images/posts/kubernetes/011-weekly-kubernetes-community-hangout_11/01-rolling-update.svg)
 
-- [←上一篇](/blog/2015/04/faster-than-speeding-latte/)
-- [下一篇→](/blog/2015/04/kubernetes-release-0150/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/faster-than-speeding-latte/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/kubernetes-release-0150/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

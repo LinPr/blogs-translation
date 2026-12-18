@@ -49,7 +49,7 @@ Beta2 进展顺利，正在稳定下来。这个 beta 版本加入了大量小�
 
 #### 博客圈精选
 
-[**用 Grafana 可视化未来**](/blog/2019/02/14/visualizing-the-future-with-grafana/?utm_source=blog&utm_campaign=timeshift_80&pg=timeshiftgrafanabuzz-1w-issue-80&plcmt=in-text)：来自 [Energy Weather](https://www.energyweather.com/en/) 的 Steffen Knott 和 Max von Roden 在 GrafanaCon AMS 2018 上做了一场很有意思的演讲，讲他们如何用 Grafana 做预报、风险量化，以及天气如何影响能源市场。
+[**用 Grafana 可视化未来**](https://grafana.com/blog/2019/02/14/visualizing-the-future-with-grafana/?utm_source=blog&utm_campaign=timeshift_80&pg=timeshiftgrafanabuzz-1w-issue-80&plcmt=in-text)：来自 [Energy Weather](https://www.energyweather.com/en/) 的 Steffen Knott 和 Max von Roden 在 GrafanaCon AMS 2018 上做了一场很有意思的演讲，讲他们如何用 Grafana 做预报、风险量化，以及天气如何影响能源市场。
 
 [**Apache Spark 的性能 dashboard**](http://db-blog.web.cern.ch/blog/luca-canali/2019-02-performance-dashboard-apache-spark)：这篇来自 [CERN](https://home.cern/) 的文章详细讲了部署与使用一块性能 dashboard 的步骤，用它来获得排障与监控 Apache Spark 工作负载所需的洞察。
 
@@ -93,7 +93,7 @@ Beta2 进展顺利，正在稳定下来。这个 beta 版本加入了大量小�
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_80&pg=timeshiftgrafanabuzz-1w-issue-80&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_80&pg=timeshiftgrafanabuzz-1w-issue-80&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_80&pg=timeshiftgrafanabuzz-1w-issue-80&plcmt=in-text)。
 
 ## 总结
 

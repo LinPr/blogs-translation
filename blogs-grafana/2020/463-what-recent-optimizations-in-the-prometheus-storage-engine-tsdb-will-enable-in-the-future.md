@@ -21,13 +21,13 @@
 
 ---
 
-在最近的 [PromCon Online](https://promcon.io/2020-online/talks/tsdb--year-in-review/) 上，我回顾了 [Prometheus](/oss/prometheus/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text) 存储引擎 TSDB 这一领域的进展。这篇博客会复述演讲的一部分，并进一步谈谈这些发展将让我们在未来做到什么。演讲里已经包含了一些近未来的特性，而本文会往更远处看。
+在最近的 [PromCon Online](https://promcon.io/2020-online/talks/tsdb--year-in-review/) 上，我回顾了 [Prometheus](https://grafana.com/oss/prometheus/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text) 存储引擎 TSDB 这一领域的进展。这篇博客会复述演讲的一部分，并进一步谈谈这些发展将让我们在未来做到什么。演讲里已经包含了一些近未来的特性，而本文会往更远处看。
 
 原文此处嵌入了演讲视频（PromCon Online 2020 的议题页）。
 
 ## 现状与近未来
 
-TSDB 本来就已经优化得不错了——至少我们当时是这么认为的。过去一年在这块做了大量工作，包括通过一系列已加载 block 的改进以及 [head chunk 的 memory-mapping](/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text) 把内存占用降到不足原来的一半，并把重启时间缩短一半以上。我们由此意识到，仍然有很大的改进空间。
+TSDB 本来就已经优化得不错了——至少我们当时是这么认为的。过去一年在这块做了大量工作，包括通过一系列已加载 block 的改进以及 [head chunk 的 memory-mapping](https://grafana.com/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text) 把内存占用降到不足原来的一半，并把重启时间缩短一半以上。我们由此意识到，仍然有很大的改进空间。
 
 一项工作会引出另一项，有时是复用同一个思路，有时是让另一个想法变得可实现。
 
@@ -35,8 +35,7 @@ TSDB 本来就已经优化得不错了——至少我们当时是这么认为的
 
 沿着同一个主题继续：[为更快重启而对内存 chunk 做快照](https://github.com/prometheus/prometheus/pull/7229)，如果没有「把内存 chunk memory-map 到磁盘」这个前提，本来会是低效的。一个 chunk 是某个 series 上 120 个样本的压缩包。有了 memory-mapping，每个 chunk 一写满就会被刷到磁盘，内存里只保留一个引用，需要时再通过它访问 chunk，内存占用因此下降。由于这减少了内存中的 chunk 数量（即每个 series 只有 1 个 chunk），关闭时对内存数据做快照就高效得多，于是我们决定把它加进去。这必然能把整轮重启的周转时间再降低 80% 甚至更多。
 
-{{< figure src="/images/posts/grafana/463-what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/01-mmap-compare.svg"
-    caption="mmap 同时改善内存与重启两条曲线：chunk 写满即落盘、内存只留引用，关停快照搬运的数据量随之塌缩。" >}}
+![mmap 同时改善内存与重启两条曲线：chunk 写满即落盘、内存只留引用，关停快照搬运的数据量随之塌缩。](/images/posts/grafana/463-what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/01-mmap-compare.svg)
 
 > 💡 **译注**：为什么是 mmap，而不是「把 chunk 读成字节数组缓存起来」？因为后者实实在在占堆内存，还要被 GC 反复扫描；而 mmap 把数据留在内核的 page cache 里，进程地址空间只是一个映射，Go 的堆大小（和 GC 停顿）与实际数据量解耦。这对 Prometheus 尤其关键——它的内存大头从来不是元数据结构，而正是这些 chunk 数据本身。
 
@@ -58,14 +57,13 @@ TSDB 本来就已经优化得不错了——至少我们当时是这么认为的
 
 常量内存是有技术路径的：例如 head block 增长到某个 X MB 之后就做 compaction。但在现有的 compaction 与索引方式下这不可行——合并多个 block 时，需要从头重新计算整个索引。如果我们有 streaming index 和 streaming chunks，那么合并两个 block 就简单到像把两个索引文件和两个 chunk 文件拼接起来，几乎不需要计算。但这件事并不像看起来那么简单，需要一些研究。这是未来可以考虑去攻的方向。
 
-{{< figure src="/images/posts/grafana/463-what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/02-streaming-index.svg"
-    caption="常量内存的瓶颈在索引结构：静态索引逼着 compaction 重算整个索引，streaming index 才让「拼文件」式合并成立。" >}}
+![常量内存的瓶颈在索引结构：静态索引逼着 compaction 重算整个索引，streaming index 才让「拼文件」式合并成立。](/images/posts/grafana/463-what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/02-streaming-index.svg)
 
 > 💡 **译注**：这里的关键矛盾在索引而不是数据本身。现在的索引是「按 block 建好后一次性算完」的静态结构，所以 block 是不可变的，合并时只能把两段索引读出来重新排一遍，代价随 block 大小上升。而「常量内存」要求任何时候都能就地追加和合并，这只有在索引本身可增量写入（streaming）时才成立。换句话说，前面那些优化是在现有结构里省资源，而这一条要动的是结构本身——所以作者把它放在「需要研究」而不是「下一步就做」。
 
 ## 结语
 
-过去一年取得的改进只是开始，TSDB 以及整个 Prometheus 还有更多东西要来。在 PromCon Online 之前，Prometheus 团队开了一次 dev summit，Richard "RichiH" Hartmann [写了博客记录讨论与决定的内容](/blog/2020/07/23/the-future-of-prometheus-and-its-ecosystem/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text)。所以在不远的将来，我们会有其他各种增强和特性可以分享。
+过去一年取得的改进只是开始，TSDB 以及整个 Prometheus 还有更多东西要来。在 PromCon Online 之前，Prometheus 团队开了一次 dev summit，Richard "RichiH" Hartmann [写了博客记录讨论与决定的内容](https://grafana.com/blog/2020/07/23/the-future-of-prometheus-and-its-ecosystem/?pg=what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future&plcmt=in-text)。所以在不远的将来，我们会有其他各种增强和特性可以分享。
 
 我还会在 [KubeCon EU (Virtual) 2020](https://kccnceu20.sched.com/event/Zeih/make-prometheus-use-less-memory-and-restart-faster-ganesh-vernekar-grafana-labs) 上讲「把内存 chunk memory-map 到磁盘」以及「为更快重启而对 chunk 做快照」这两个话题，记得来听！
 

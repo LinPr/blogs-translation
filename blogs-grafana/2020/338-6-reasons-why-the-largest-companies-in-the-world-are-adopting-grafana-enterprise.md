@@ -20,7 +20,7 @@
 
 ---
 
-如果你听说过 [Grafana Enterprise](/products/enterprise/?pg=6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise&plcmt=in-text)（Grafana 的商业版本），可能会好奇：一个作为开源软件已经足够好的东西，真的有公司在为它付钱吗？
+如果你听说过 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise&plcmt=in-text)（Grafana 的商业版本），可能会好奇：一个作为开源软件已经足够好的东西，真的有公司在为它付钱吗？
 
 在 Grafana Labs 的岗位上，我和来自世界各地、各行各业的数百家公司交流过。我听他们讲自己组织里每天遇到的挑战和挫败。尽管他们的使用场景、规模、乃至使用 Grafana 的团队差异极大，我还是对这些大公司最终为什么普遍采用 Grafana Enterprise 形成了一个比较清晰的判断。
 
@@ -77,7 +77,7 @@ Forrester 的一项研究发现，[企业内部最多 73% 的数据从未被使�
 
 ## 6. 走向 *observability*
 
-我不打算去定义 observability。很多比我更有资格的人已经[做过这件事](/blog/2019/10/21/whats-next-for-observability/?pg=6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise&plcmt=in-text)，但有一个共识：人们希望在一个地方看到 metrics、logs 和 traces（著名的三支柱）。
+我不打算去定义 observability。很多比我更有资格的人已经[做过这件事](https://grafana.com/blog/2019/10/21/whats-next-for-observability/?pg=6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise&plcmt=in-text)，但有一个共识：人们希望在一个地方看到 metrics、logs 和 traces（著名的三支柱）。
 
 那挑战在哪？问题在于这三支柱往往由不同系统提供，而监控领域开源的广泛采用显然并没有帮助整合和关联这些系统的数据。
 
@@ -91,7 +91,7 @@ Forrester 的一项研究发现，[企业内部最多 73% 的数据从未被使�
 
 下图示意这个「粘合」的位置：Grafana 不搬运数据，各支柱的数据仍留在原有系统里，只在查询时被拉到同一个视图中。
 
-{{< figure src="/images/posts/grafana/338-6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise/01-query-glue.svg" caption="Grafana 作为查询侧的粘合层：metrics、logs、traces 分别由各自后端持有，Grafana 通过数据源插件在查询时拉取并关联，避免把数据复制进另一个存储。" >}}
+![Grafana 作为查询侧的粘合层：metrics、logs、traces 分别由各自后端持有，Grafana 通过数据源插件在查询时拉取并关联，避免把数据复制进另一个存储。](/images/posts/grafana/338-6-reasons-why-the-largest-companies-in-the-world-are-adopting-grafana-enterprise/01-query-glue.svg)
 
 ## 下一步
 
@@ -101,7 +101,7 @@ Forrester 的一项研究发现，[企业内部最多 73% 的数据从未被使�
 
 联系我们，我们可以带你了解 Grafana Enterprise 能为你做什么。如果它并不合适，我们会第一个告诉你继续用开源版就好。
 
-[联系我们了解 Grafana Enterprise](/contact?about=grafana-enterprise)
+[联系我们了解 Grafana Enterprise](https://grafana.com/contact?about=grafana-enterprise)
 
 ---
 

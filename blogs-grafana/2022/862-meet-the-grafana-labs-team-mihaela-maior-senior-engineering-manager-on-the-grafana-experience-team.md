@@ -28,7 +28,7 @@
 
 > 💡 **译注**：原文此处写的是 "Mihaela Minor"，与标题里的姓氏 Maior 不一致，应为笔误；本文其余部分均按 Maior 处理。
 
-**你在 Grafana Labs 做什么？** 我是 Grafana Experience 团队的高级工程经理。我与 Observability 团队紧密合作，具体来说是带领 Logs & Traces 和 Observability Experience 两个 squad。我们负责 [Explore](/docs/grafana/latest/explore/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text) 页面、可观测性[仪表盘](/grafana/dashboards/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)体验，以及端到端的可观测性工作流。这包括各种[插件](/grafana/plugins/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)、数据源面板，以及 [Grafana](/oss/?pg=blog&plcmt=body-txt) 的核心工作。
+**你在 Grafana Labs 做什么？** 我是 Grafana Experience 团队的高级工程经理。我与 Observability 团队紧密合作，具体来说是带领 Logs & Traces 和 Observability Experience 两个 squad。我们负责 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text) 页面、可观测性[仪表盘](https://grafana.com/grafana/dashboards/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)体验，以及端到端的可观测性工作流。这包括各种[插件](https://grafana.com/grafana/plugins/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)、数据源面板，以及 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 的核心工作。
 
 **你为什么加入 Grafana Labs？** 我加入 Grafana 是为了寻找一家真正「以人为先」的公司。当你在做的每件事里都以人为出发点时，整体心态会发生转变；这一点在这里是看得见的——体现在我们对 autonomy 的重视、以研发驱动的路线图，以及自驱式的任务分配上。
 
@@ -38,7 +38,7 @@
 
 **在 Grafana Labs 有哪个项目让你特别自豪？** 我在 Grafana 工作才刚过 3 个月，但已经感觉自己参与了一些令人兴奋的举措。到目前为止最让我激动的项目，是我们正在试验一种重构 Observability 团队的方式。这个项目让我得以尝试更「以人为中心」的做法，而这正是我为个人成长所追求的。目前反馈非常正面，它也教会我们更信任彼此、更愿意承担风险，并在文化上保持高度的灵活性。
 
-**你给哪些开源项目做过贡献？** Grafana 是我参与贡献的第一个开源项目（除了我用于个人探索性项目的一些 OSS 项目）。由于岗位性质，我现在没多少时间写代码，但我很喜欢参加 [Grafana Hackathons](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)，这给了我了解并为我们代码库做贡献的机会。我上一个项目是探索更好的 bug 追踪与故障排查方式——而且我们团队全是女性！
+**你给哪些开源项目做过贡献？** Grafana 是我参与贡献的第一个开源项目（除了我用于个人探索性项目的一些 OSS 项目）。由于岗位性质，我现在没多少时间写代码，但我很喜欢参加 [Grafana Hackathons](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)，这给了我了解并为我们代码库做贡献的机会。我上一个项目是探索更好的 bug 追踪与故障排查方式——而且我们团队全是女性！
 
 **空闲时间你喜欢做什么？** 首先，我什么都刷、什么都狂看。这习惯从高中就开始了，那时我会连看好几部美剧，然后就真的一直没停过。除此之外，我最近在做各种手工，因为光看电视不足以让我的脑子保持投入。所以在没法旅行的这几年里，我一直在做十字绣和钩针。
 
@@ -54,7 +54,7 @@
 
 我喜欢传播好的氛围，也很感激我的团队日复一日的辛勤付出。我在邮件里也爱用 emoji（对，我就是那种人），我发现它们对用文字表达自己真的很有帮助。保持专业——也保持有趣。🙂
 
-*进一步了解 Grafana Labs 远程优先的[团队与文化](/categories/culture/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)，以及如何通过我们的[招聘页面](/about/careers/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)成为一名正式的 Grafanista。*
+*进一步了解 Grafana Labs 远程优先的[团队与文化](https://grafana.com/categories/culture/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)，以及如何通过我们的[招聘页面](https://grafana.com/about/careers/?pg=meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team&plcmt=in-text)成为一名正式的 Grafanista。*
 
 ---
 

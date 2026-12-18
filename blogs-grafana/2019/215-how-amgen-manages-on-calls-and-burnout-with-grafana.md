@@ -24,7 +24,7 @@
 
 关于「把所有东西都画成图」的说法已经很多了，但你是否想过把「所有人」也画出来——尤其是他们的 on-call 排班？
 
-「不让大家在 on-call 里被烧干，这是业界一直在讨论的话题，」生物技术公司 Amgen 的设计工程师 Jordan J. Hamel 说。事实上，今年早些时候，Grafana Labs 的 UX 总监 David Kaltschimdt 就分享过[万无一失的 Kubernetes dashboard](/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=how-amgen-manages-on-calls-and-burnout-with-grafana&plcmt=in-text)，用来改善工程师值班时的体验质量。
+「不让大家在 on-call 里被烧干，这是业界一直在讨论的话题，」生物技术公司 Amgen 的设计工程师 Jordan J. Hamel 说。事实上，今年早些时候，Grafana Labs 的 UX 总监 David Kaltschimdt 就分享过[万无一失的 Kubernetes dashboard](https://grafana.com/blog/2019/05/29/grafana-labs-at-kubecon-foolproof-kubernetes-dashboards-for-sleep-deprived-on-calls/?pg=how-amgen-manages-on-calls-and-burnout-with-grafana&plcmt=in-text)，用来改善工程师值班时的体验质量。
 
 但总体而言，「从度量的角度看，on-call 这件事得到的关注远远不够，」Hamel 说。
 

@@ -38,8 +38,7 @@ Kubernetes 的历程映射了软件的演化方式。
 
 每一波都建立在上一波之上，最终形成同一个平台：数据处理、训练、推理和 agent 在其中共存。
 
-{{< figure src="/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/01-eras.svg"
-    caption="三个时代是叠加关系：微服务那套发布、多租户与可观测性能力，正是后面两波能快速落地的前提。" >}}
+![三个时代是叠加关系：微服务那套发布、多租户与可观测性能力，正是后面两波能快速落地的前提。](/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/01-eras.svg)
 
 ### 地基：大规模数据处理
 
@@ -61,8 +60,7 @@ Gang scheduling 因此成了入场券。[Volcano](https://github.com/volcano-sh/
 
 [Kueue](https://github.com/kubernetes-sigs/kueue) 正在成为 Kubernetes 上批处理工作负载管理的社区标准。它带来配额管理、公平份额调度和多租户控制，解决了多个团队争抢有限 GPU 资源的问题。[JobSet](https://github.com/kubernetes-sigs/jobset) 与 Kueue 互补，提供管理分布式 Job 组的原生 API，并带有协调一致的失败处理。
 
-{{< figure src="/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/03-gang-scheduling.svg"
-    caption="gang scheduling 解决的是「部分启动即浪费」：要么整组 GPU 一起到位，要么一张都不占，中间态才是最贵的。" >}}
+![gang scheduling 解决的是「部分启动即浪费」：要么整组 GPU 一起到位，要么一张都不占，中间态才是最贵的。](/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/03-gang-scheduling.svg)
 
 ### 服务：大规模推理
 
@@ -84,8 +82,7 @@ Gang scheduling 因此成了入场券。[Volcano](https://github.com/volcano-sh/
 
 把前面几节串起来看，AI 负载在 Kubernetes 上其实叠成了四层，每层都在解决上一层留下的缺口：
 
-{{< figure src="/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/02-stack.svg"
-    caption="四层并非都要自建：多数团队只自建最贴近业务的那一层，其余用 CNCF 与 kubernetes-sigs 项目拼装。" >}}
+![四层并非都要自建：多数团队只自建最贴近业务的那一层，其余用 CNCF 与 kubernetes-sigs 项目拼装。](/images/posts/cncf/1422-the-great-migration-why-every-ai-platform-is-converging-on-kubernetes/02-stack.svg)
 
 ### 为 GPU 经济性做优化
 

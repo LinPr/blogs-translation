@@ -97,8 +97,7 @@
 
 下图把这个断层画了出来：
 
-{{< figure src="/images/posts/cncf/861-building-the-future-of-5g-with-cloud-native-tech-insights-from-joel-and-ashan-from-swisscom/01-config-gap.svg"
-    caption="5G Core 的配置断层：工作负载的部署、交付与可观测已经云原生，而家电级配置仍走 NETCONF 等电信接口，落在 Kubernetes 层之外。" >}}
+![5G Core 的配置断层：工作负载的部署、交付与可观测已经云原生，而家电级配置仍走 NETCONF 等电信接口，落在 Kubernetes 层之外。](/images/posts/cncf/861-building-the-future-of-5g-with-cloud-native-tech-insights-from-joel-and-ashan-from-swisscom/01-config-gap.svg)
 
 **Shubham**：在你们的旅程中，尤其随着规模上升，可观测性一定至关重要。你们的可观测性框架长什么样？大部分时间你们在关注哪些指标？我们很想了解更多 Swisscom 在[监控与可观测性](https://www.zenduty.com/blog/observability-vs-monitoring/)上的做法。
 

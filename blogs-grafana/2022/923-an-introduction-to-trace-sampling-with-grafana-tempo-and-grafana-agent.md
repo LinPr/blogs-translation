@@ -29,7 +29,7 @@
 
 这两个都是好问题，答案取决于几个不同的因素。
 
-[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)、[Grafana Cloud Traces](/products/cloud/features/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text#cloud-traces)、[Grafana Enterprise Traces](/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=blog&plcmt=body-txt) 都是高度可扩展、成本高效的方案，它们本身就是为「完全不做采样也能存下你基础设施和应用里的大部分 traces」而设计的。这不仅让想立刻观察数据如何在服务间流动的用户直接受益，也能帮到那些想回溯上周或几周前的历史 traces、与当前状态做对比的工程师和 SRE——他们据此找到数据流里潜在的优化点和瓶颈。
+[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)、[Grafana Cloud Traces](https://grafana.com/products/cloud/features/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text#cloud-traces)、[Grafana Enterprise Traces](https://grafana.com/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=blog&plcmt=body-txt) 都是高度可扩展、成本高效的方案，它们本身就是为「完全不做采样也能存下你基础设施和应用里的大部分 traces」而设计的。这不仅让想立刻观察数据如何在服务间流动的用户直接受益，也能帮到那些想回溯上周或几周前的历史 traces、与当前状态做对比的工程师和 SRE——他们据此找到数据流里潜在的优化点和瓶颈。
 
 然而有些时候，你确实不需要全部 traces。原因可能是你对经过系统的某些请求不感兴趣，比如耗时低于某个阈值的请求、没有产生错误的请求，或者进入某个你压根不在意的端点的请求。
 
@@ -64,8 +64,7 @@
 
 下图对比这两种时机在信息量和成本上的取舍：
 
-{{< figure src="/images/posts/grafana/923-an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/01-head-vs-tail.svg"
-    caption="head sampling 在 trace 创建时就做决定，只能依据端点、路径这类先验信息；tail sampling 等整条 trace 的 span 到齐，才能按 status code、延迟、属性过滤，但要缓存整条 trace。" >}}
+![head sampling 在 trace 创建时就做决定，只能依据端点、路径这类先验信息；tail sampling 等整条 trace 的 span 到齐，才能按 status code、延迟、属性过滤，但要缓存整条 trace。](/images/posts/grafana/923-an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/01-head-vs-tail.svg)
 
 **head sampling**（头部采样）通常发生在被插桩的应用内部。这类采样在 trace 生命周期极早的阶段就决定这条 trace 是否要被捕获。举个例子：假设你有若干健康检查端点，对任何请求都只回一句「ALIVE!」。这大概不是你真正关心的代码。（这话有点不老实——你当然关心它，但既然它多半不是什么复杂函数，你只想确认它还活着，并不想 trace 它。）
 
@@ -85,7 +84,7 @@
 
 可以！
 
-[Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 是一个通用的可观测性采集器，能抓取 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标、采集日志并发往 [Loki](/oss/loki/?pg=blog&plcmt=body-txt)，也能接收来自任何 Tempo 兼容插桩 SDK（例如 OpenTelemetry、Jaeger、Zipkin 等）的 traces。
+[Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 是一个通用的可观测性采集器，能抓取 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标、采集日志并发往 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，也能接收来自任何 Tempo 兼容插桩 SDK（例如 OpenTelemetry、Jaeger、Zipkin 等）的 traces。
 
 Grafana Agent 还内置了大量处理 traces 的能力，比如从传入的 trace span 中生成 Rate、Error、Duration（RED）指标；为传入的 traces 自动生成日志行；从流行的自动发现机制（例如 k8s 的详细信息）中追加标签；当然还有 tail sampling。
 
@@ -101,10 +100,9 @@ Grafana Agent 还内置了大量处理 traces 的能力，比如从传入的 tra
 
 别担心！Grafana Agent 有一个配置项，可以在所有已知 Agent 之间做负载均衡：它保证 span 总是由同一个 Agent 处理，配置方式既可以是静态列出已知 Agent 列表，也可以是通过 DNS 记录返回一组 Agent IP（例如 Kubernetes 的 headless service）。这让即便有多个 Agent 实例，tail sampling 依然可行。需要注意的一点是，这会额外消耗资源——为了让正确的 Agent 收到 span，同一份 span 信息最多可能被发送两次。
 
-详见 [Grafana Agent 配置指南](/docs/agent/latest/configuration/traces-config/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text)里的 `load_balancing` 部分。
+详见 [Grafana Agent 配置指南](https://grafana.com/docs/agent/latest/configuration/traces-config/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text)里的 `load_balancing` 部分。
 
-{{< figure src="/images/posts/grafana/923-an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/02-agent-load-balancing.svg"
-    caption="负载均衡按 trace ID 哈希决定归属：同一条 trace 的所有 span 都落到同一个 Agent，该 Agent 才有完整信息做尾部采样，Tempo 只负责拼装与存储。" >}}
+![负载均衡按 trace ID 哈希决定归属：同一条 trace 的所有 span 都落到同一个 Agent，该 Agent 才有完整信息做尾部采样，Tempo 只负责拼装与存储。](/images/posts/grafana/923-an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/02-agent-load-balancing.svg)
 
 ## 几个实操示例
 
@@ -124,14 +122,14 @@ cd opentelemetry-trace-sampling-blogpost
 
 仓库里有一个 Docker Compose 文件，包含：
 
-- [Grafana](/oss/?pg=blog&plcmt=body-txt)（数据可视化）
-- [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)（存储与查询 traces）
-- [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)（存储与查询日志）
-- [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)（把 trace 数据处理好再发给 Tempo）
+- [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)（数据可视化）
+- [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)（存储与查询 traces）
+- [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)（存储与查询日志）
+- [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)（把 trace 数据处理好再发给 Tempo）
 - 一个用于演示 trace 采样的 demo 应用，它会：
 
   - 把 traces 发给 Grafana Agent
-  - 通过 HTTP API 直接把日志写到 Loki（这里本可以用 [Docker driver](/docs/loki/latest/clients/docker-driver/?pg=blog&plcmt=body-txt)，但直接写省掉一些麻烦，还能顺便加几个标签）
+  - 通过 HTTP API 直接把日志写到 Loki（这里本可以用 [Docker driver](https://grafana.com/docs/loki/latest/clients/docker-driver/?pg=blog&plcmt=body-txt)，但直接写省掉一些麻烦，还能顺便加几个标签）
 
 在命令行里用标准的 Docker Compose 命令就能把项目启动起来：
 
@@ -147,7 +145,7 @@ docker compose up
 
 展开几行日志、再关掉日志面板，我们来看看 traces。
 
-这里我不打算讲 traces 在 Grafana 里是怎么可视化的，因为已经有[大量博客](/tags/tracing/?pg=blog&plcmt=body-txt)介绍如何用 Grafana 做 tracing，[文档](/docs/grafana/latest/panels-visualizations/visualizations/traces/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text)里也有。
+这里我不打算讲 traces 在 Grafana 里是怎么可视化的，因为已经有[大量博客](https://grafana.com/tags/tracing/?pg=blog&plcmt=body-txt)介绍如何用 Grafana 做 tracing，[文档](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/traces/?pg=an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent&plcmt=in-text)里也有。
 
 目前，应用产生的所有 traces 都被捕获了。因为我们是用 Grafana Agent 先把 traces 汇总、分批再发给 Tempo，所以要配置「捕获并 remote write 到后端」非常简单。
 
@@ -319,7 +317,7 @@ docker compose restart agent
 
 采样愉快！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

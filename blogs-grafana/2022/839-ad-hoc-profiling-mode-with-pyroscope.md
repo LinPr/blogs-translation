@@ -42,8 +42,7 @@ pyroscope adhoc go run adhoc-push.go
 
 它会生成一个文件夹，里面包含一个 `.html` 文件，每个 pprof 剖面都对应一份可交互的火焰图。
 
-{{< figure src="/images/posts/grafana/839-ad-hoc-profiling-mode-with-pyroscope/01-adhoc-flow.svg"
-    caption="ad hoc 模式的两条出口：HTML 导出可以脱离服务端分享，`~/.pyroscope/` 存档则供 `pyroscope server` 回看与做 diff。" >}}
+![ad hoc 模式的两条出口：HTML 导出可以脱离服务端分享，`~/.pyroscope/` 存档则供 `pyroscope server` 回看与做 diff。](/images/posts/grafana/839-ad-hoc-profiling-mode-with-pyroscope/01-adhoc-flow.svg)
 
 该命令会剖析传入的文件，然后导出一个外观与 Pyroscope UI 类似、但**只是一份简单的独立 HTML 文件**的结果：
 

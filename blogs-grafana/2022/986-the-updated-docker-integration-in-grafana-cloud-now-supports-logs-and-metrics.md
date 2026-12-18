@@ -23,20 +23,19 @@
 
 有超过 1700 万开发者用 [Docker](https://www.docker.com/) 把应用与基础设施解耦，以便更快、更高效地构建、交付和运行软件。然而随着容器化应用日益普及，观测和监控横跨多个容器运行的应用，正变得越来越复杂和困难。
 
-正因如此，我们很高兴地推出全新升级的 [Docker 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker/?pg=blog&plcmt=body-txt)，现在所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户都可以使用，包括我们[慷慨的永久免费层](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)用户。升级后的 Docker 集成打包了预置 dashboard，用来监控你的 Docker 日志与指标，这些数据由 [Grafana Agent](/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt) 采集。dashboard 已经预配置好，可以立刻投入使用，同时也可以编辑修改，以适配不同环境。
+正因如此，我们很高兴地推出全新升级的 [Docker 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker/?pg=blog&plcmt=body-txt)，现在所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户都可以使用，包括我们[慷慨的永久免费层](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)用户。升级后的 Docker 集成打包了预置 dashboard，用来监控你的 Docker 日志与指标，这些数据由 [Grafana Agent](https://grafana.com/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt) 采集。dashboard 已经预配置好，可以立刻投入使用，同时也可以编辑修改，以适配不同环境。
 
 下面我们一起走一遍，看看如何轻松开好 Grafana Cloud 账号并开始监控你的 Docker 实例。
 
 下图是这套集成的采集路径：一个 Agent 分出两条支路，指标走 cAdvisor、日志走 docker service discovery，最后汇到同一套 dashboard。
 
-{{< figure src="/images/posts/grafana/986-the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics/01-collect-path.svg"
-    caption="Docker 集成的两条采集路径：Grafana Agent 内嵌的 cAdvisor 暴露容器资源指标，基于 Promtail 的 docker service discovery 自动发现容器并抓取日志，两者写入 Grafana Cloud 后由预置 dashboard 呈现。" >}}
+![Docker 集成的两条采集路径：Grafana Agent 内嵌的 cAdvisor 暴露容器资源指标，基于 Promtail 的 docker service discovery 自动发现容器并抓取日志，两者写入 Grafana Cloud 后由预置 dashboard 呈现。](/images/posts/grafana/986-the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics/01-collect-path.svg)
 
 ## 如何在 Grafana Cloud 中配置 Docker 集成
 
 在 Grafana Cloud 中配置 Docker 集成只需三步：
 
-1. 使用 Docker 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天就注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 使用 Docker 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 在你的 Grafana 实例中点击 **Integrations and Connections**（闪电图标），然后点击 **Docker** 磁贴来安装该集成。
 3. 按照步骤设置并安装 Grafana Agent，开始向你的 Grafana Cloud 实例发送指标与日志。
 
@@ -46,7 +45,7 @@ Docker 集成安装完成后，你会看到两块预置 dashboard，分别用于
 
 ### Docker overview dashboard
 
-Docker overview dashboard 提供关于你 Docker 实例的总体统计。该集成利用 Grafana Agent 中[内嵌的 cAdvisor](/docs/agent/latest/configuration/integrations/cadvisor-config/?pg=blog&plcmt=body-txt) 来暴露容器利用率指标。
+Docker overview dashboard 提供关于你 Docker 实例的总体统计。该集成利用 Grafana Agent 中[内嵌的 cAdvisor](https://grafana.com/docs/agent/latest/configuration/integrations/cadvisor-config/?pg=blog&plcmt=body-txt) 来暴露容器利用率指标。
 
 通过下拉菜单，你可以按以下维度筛选 Docker 指标：
 
@@ -58,7 +57,7 @@ Docker overview dashboard 提供关于你 Docker 实例的总体统计。该集�
 
 ### Docker logs dashboard
 
-在 Grafana Cloud 的 Docker 集成中，日志是借助 Grafana Agent 基于 Promtail 的 [docker service discovery 能力](/docs/loki/latest/clients/promtail/configuration/?pg=the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics&plcmt=in-text#docker_sd_config)采集的。
+在 Grafana Cloud 的 Docker 集成中，日志是借助 Grafana Agent 基于 Promtail 的 [docker service discovery 能力](https://grafana.com/docs/loki/latest/clients/promtail/configuration/?pg=the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics&plcmt=in-text#docker_sd_config)采集的。
 
 预置的 Docker logs dashboard 会给出 Docker 日志文件的详细视图与相关指标信息，包括错误、警告和日志文件大小的总体概览。在这个 dashboard 里，你还可以在独立的 panel 中下钻查看错误、警告和完整日志文件。
 
@@ -66,11 +65,11 @@ Docker overview dashboard 提供关于你 Docker 实例的总体统计。该集�
 
 ## 进一步了解 Grafana Cloud Docker 集成
 
-Grafana Cloud Docker 集成提供了一条便捷路径，让你开始监控自己的 Docker 实例。想了解更多信息，请查阅 [Docker 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker/?pg=blog&plcmt=body-txt)。
+Grafana Cloud Docker 集成提供了一条便捷路径，让你开始监控自己的 Docker 实例。想了解更多信息，请查阅 [Docker 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker/?pg=blog&plcmt=body-txt)。
 
 不妨试试我们的 Docker 集成，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系团队。
 
-*Grafana Cloud 是上手指标、日志、trace 与 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种使用场景的套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手指标、日志、trace 与 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种使用场景的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 > 💡 **译注**：为什么一个「集成」要同时挂 cAdvisor 和 Promtail 两个组件？因为 Docker 的容器指标和容器日志在采集机制上根本不是一回事。指标来自 cgroup 与 Docker API 的周期性采样，适合由 cAdvisor 这类 exporter 拉取；日志则是宿主机上 `/var/lib/docker/containers/*/*.log` 这类文件，必须靠 service discovery 找出「现在有哪些容器、日志文件在哪」再逐行抓取。Grafana Agent 的价值在于把这两套机制收进同一个进程、同一份配置、同一套 remote_write / Loki 写入凭证里——对使用者而言是「装一个 Agent、开一个集成」，对运维而言才能只维护一份采集侧配置。
 

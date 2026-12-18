@@ -55,8 +55,7 @@ AIOps 的核心思路是尽可能多地拉取遥测数据来识别异常。但�
 
 下图把两者的起点差异画了出来——同样的 AI 能力，一个从算法出发，一个从数据与工作流出发。
 
-{{< figure src="/images/posts/cncf/991-ai-powered-observability-picking-up-where-aiops-failed/01-aiops-vs-ai-observability.svg"
-    caption="AIOps 先有 AI 再去拉数据找异常，可观测性先在选定遥测上建立服务，再把 AI 作为增强叠上去。" >}}
+![AIOps 先有 AI 再去拉数据找异常，可观测性先在选定遥测上建立服务，再把 AI 作为增强叠上去。](/images/posts/cncf/991-ai-powered-observability-picking-up-where-aiops-failed/01-aiops-vs-ai-observability.svg)
 
 > 💡 **译注**：这个「起点」的区分不是文字游戏，它直接决定项目怎么验收。从 AI 出发的系统，验收标准容易退化为「模型准不准」，而准确率在缺少标注数据的运维场景里几乎无法度量，于是项目很难证明价值；从数据出发的系统，验收标准是「某个具体问题是否更快被定位」，可以拿 MTTR、告警噪音下降比例这类指标来衡量。AIOps 之所以大面积停滞，很大程度上就是被困在第一种验收框架里——技术没输，但没人能说清它赢了没有。
 

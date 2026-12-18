@@ -36,8 +36,7 @@
 
 下面就是我们在 KubeCon 上听到大家讨论最多的 6 个开源项目，以及我们认为它们可以怎样帮你把 API 管理做得更好。
 
-{{< figure src="/images/posts/cncf/408-6-open-source-projects-to-boost-your-cloud-native-api-management-game/01-six-projects.svg"
-    caption="6 个项目分别对应 API 管理链路的一段能力：Argo CD 管交付，OpenTelemetry 管遥测，OPA 管策略，Keycloak 管身份，Backstage 管发现，Wasm 管扩展。它们之间没有依赖顺序，可以按需引入。" >}}
+![6 个项目分别对应 API 管理链路的一段能力：Argo CD 管交付，OpenTelemetry 管遥测，OPA 管策略，Keycloak 管身份，Backstage 管发现，Wasm 管扩展。它们之间没有依赖顺序，可以按需引入。](/images/posts/cncf/408-6-open-source-projects-to-boost-your-cloud-native-api-management-game/01-six-projects.svg)
 
 ## Argo CD
 

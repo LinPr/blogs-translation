@@ -24,13 +24,13 @@
 
 carbon-relay-ng 是一个用 Go 写的、性能很高的 carbon-relay 替代品，可以方便地对 Graphite 指标做聚合、过滤和路由。本文假设你本地已经有 `carbon-relay-ng` 二进制文件。可以从 [releases 页面](https://github.com/grafana/carbon-relay-ng/releases)下载 carbon-relay-ng 的二进制，关于 Docker 镜像、Linux 软件包以及如何自行构建的文档在[这里](https://github.com/grafana/carbon-relay-ng/blob/master/docs/installation-building.md)。
 
-Grafana Cloud 是 Grafana Labs 提供的一整套托管服务，包括指标（Graphite 和 Prometheus 都支持）、日志（通过 [Loki](/oss/loki/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)），当然还有用于可视化和告警的 Grafana。
+Grafana Cloud 是 Grafana Labs 提供的一整套托管服务，包括指标（Graphite 和 Prometheus 都支持）、日志（通过 [Loki](https://grafana.com/oss/loki/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)），当然还有用于可视化和告警的 Grafana。
 
 ## 创建一个 Grafana Cloud 实例
 
-如果你还没在用 Grafana Cloud，可以[注册免费试用](/products/cloud/?pg=blog&cta=graphite-metrics-tutorial&plcmt=in-text)。
+如果你还没在用 Grafana Cloud，可以[注册免费试用](https://grafana.com/products/cloud/?pg=blog&cta=graphite-metrics-tutorial&plcmt=in-text)。
 
-**1. 在 [Grafana Cloud 页面](/products/cloud/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)上点击「Start your free trial」。**
+**1. 在 [Grafana Cloud 页面](https://grafana.com/products/cloud/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)上点击「Start your free trial」。**
 
 **2. 为你的实例取个名字。**
 
@@ -137,7 +137,7 @@ graphite_interval = 10000  # in ms
 
 关于 carbon-relay-ng 的更多配置细节见[配置文档](https://github.com/grafana/carbon-relay-ng#documentation)，里面还讲了如何丢弃（drop）、重命名（rename）、聚合指标，以及如何把数据同时发到 Kafka 或 Amazon Cloudwatch 等其它目的地。
 
-如果 carbon-relay-ng 开始出现扩展性问题，或者你需要确保 carbon-relay-ng 实例是高可用的，可以在 [Grafana Cloud Graphite 文档的数据接入页面](/docs/grafana-cloud/metrics/graphite/data-ingestion/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)找到多实例与高可用部署的管理方法。
+如果 carbon-relay-ng 开始出现扩展性问题，或者你需要确保 carbon-relay-ng 实例是高可用的，可以在 [Grafana Cloud Graphite 文档的数据接入页面](https://grafana.com/docs/grafana-cloud/metrics/graphite/data-ingestion/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)找到多实例与高可用部署的管理方法。
 
 ## 查询指标
 
@@ -149,11 +149,11 @@ graphite_interval = 10000  # in ms
 
 最后，点击侧边栏的指南针图标进入 Explore 视图，选择新建的 Graphite 数据源，就能查询指标了。
 
-现在你可以往 relay 发更多数据、[创建](/docs/grafana/latest/features/dashboard/dashboards/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)（或[导入](/docs/grafana/latest/reference/export_import/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)）Grafana dashboard，以及[创建告警规则](/docs/grafana/latest/alerting/create-alerts/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)了。
+现在你可以往 relay 发更多数据、[创建](https://grafana.com/docs/grafana/latest/features/dashboard/dashboards/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)（或[导入](https://grafana.com/docs/grafana/latest/reference/export_import/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)）Grafana dashboard，以及[创建告警规则](https://grafana.com/docs/grafana/latest/alerting/create-alerts/?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text)了。
 
-最后一点建议：我会推荐把 [Carbon-relay-ng dashboard](/grafana/dashboards/338?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text) 导入你的 Grafana 实例，看看 carbon-relay-ng 自己跑得怎么样。
+最后一点建议：我会推荐把 [Carbon-relay-ng dashboard](https://grafana.com/grafana/dashboards/338?pg=how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng&plcmt=in-text) 导入你的 Grafana 实例，看看 carbon-relay-ng 自己跑得怎么样。
 
-{{< figure src="/images/posts/grafana/468-how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng/01-flow.svg" caption="数据流：应用继续用 plaintext/pickle carbon 协议发到本地 :2003/:2013，carbon-relay-ng 换成 HTTPS + API key 推到 Grafana Cloud，再由 Grafana 的 Graphite 数据源查询。" >}}
+![数据流：应用继续用 plaintext/pickle carbon 协议发到本地 :2003/:2013，carbon-relay-ng 换成 HTTPS + API key 推到 Grafana Cloud，再由 Grafana 的 Graphite 数据源查询。](/images/posts/grafana/468-how-to-stream-graphite-metrics-to-grafana-cloud-using-carbon-relay-ng/01-flow.svg)
 
 ## 总结
 

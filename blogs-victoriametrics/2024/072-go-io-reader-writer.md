@@ -117,7 +117,7 @@ func main() {
 
 `io.ReadAll` 确实很方便——它隐藏了读取数据的所有细节，并自动为你处理字节切片的增长。
 
-它从一个 512 字节的初始 buffer 开始，如果数据更多，就用 `append()` 增长 buffer。如果你好奇 `append()` 怎么工作、buffer 大小怎么增长，可以看 [Slices in Go: Grow Big or Go Home](/blog/go-slice/)，但大多数时候你不需要操心。
+它从一个 512 字节的初始 buffer 开始，如果数据更多，就用 `append()` 增长 buffer。如果你好奇 `append()` 怎么工作、buffer 大小怎么增长，可以看 [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)，但大多数时候你不需要操心。
 
 尽管方便，一个主要问题是它对读取多少数据没有任何限制。
 
@@ -386,12 +386,12 @@ I/O 系列第一部分就到这里！没什么太复杂的，但也不算太基�
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -399,9 +399,9 @@ I/O 系列第一部分就到这里！没什么太复杂的，但也不算太基�
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [io](/blog/tags/io/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [io](https://victoriametrics.com/blog/tags/io/)
 
 ---
 

@@ -22,27 +22,27 @@ DRA 从 v1.26 的 alpha 一路走到 v1.33 的 beta，这个版本没有再动�
 
 ---
 
-Kubernetes 的 [Dynamic Resource Allocation](/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）最初在 v1.26 中作为 alpha 特性引入，随后在为 Kubernetes v1.31 准备时又经历了一次大幅重新设计。DRA 的主体功能在 v1.32 进入 beta，项目希望它能在 Kubernetes v1.34 达到正式可用（GA）。
+Kubernetes 的 [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）最初在 v1.26 中作为 alpha 特性引入，随后在为 Kubernetes v1.31 准备时又经历了一次大幅重新设计。DRA 的主体功能在 v1.32 进入 beta，项目希望它能在 Kubernetes v1.34 达到正式可用（GA）。
 
 DRA 的基础能力集提供了一套比 Device Plugin 强大得多、也灵活得多的设备请求 API。虽然 DRA 在 v1.33 中仍是 beta 特性，但 DRA 团队一直在密集实现新特性和使用体验改进：一项特性晋级 beta，一批新特性以 alpha 形式加入，团队也在让 DRA 离 GA 更近一步。
 
 ## 晋级到 beta 的特性
 
-[Driver-owned Resource Claim Status](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 晋级 beta。它允许驱动为 resource claim 中每个已分配的设备上报驱动专属的设备状态数据，这在支持网络设备时特别有用。
+[Driver-owned Resource Claim Status](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 晋级 beta。它允许驱动为 resource claim 中每个已分配的设备上报驱动专属的设备状态数据，这在支持网络设备时特别有用。
 
 ## 新增的 alpha 特性
 
-[Partitionable Devices](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices) 允许驱动对外公布若干相互重叠的逻辑设备（“分区”），并让驱动根据实际被分配的设备动态重新配置物理设备。这样就能按需切分设备以满足工作负载的需求，从而提高利用率。
+[Partitionable Devices](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices) 允许驱动对外公布若干相互重叠的逻辑设备（“分区”），并让驱动根据实际被分配的设备动态重新配置物理设备。这样就能按需切分设备以满足工作负载的需求，从而提高利用率。
 
-{{< figure src="/images/posts/kubernetes/635-kubernetes-v1-33-dra-updates/01-partitionable-devices.svg" caption="可分区设备的分配回路：驱动公布重叠分区，调度器只按逻辑设备做分配决策，物理设备如何切分最终由驱动按实际分配结果决定。" >}}
+![可分区设备的分配回路：驱动公布重叠分区，调度器只按逻辑设备做分配决策，物理设备如何切分最终由驱动按实际分配结果决定。](/images/posts/kubernetes/635-kubernetes-v1-33-dra-updates/01-partitionable-devices.svg)
 
 > 💡 **译注**：为什么分区能力必须由驱动而不是调度器来兑现？因为调度器看到的只是驱动在 ResourceSlice 里声明的逻辑设备视图，它并不知道这些分区在硬件上是否可以共存——比如 GPU 的 MIG 切分对内存与算力有组合约束。把“公布分区”和“按分配结果重配硬件”这两步都留给驱动，调度器才能保持无状态，而硬件约束仍由最了解它的那一层负责。
 
-[Device Taints and Tolerations](/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations) 允许给设备打上污点，并让工作负载去容忍这些污点。驱动或集群管理员因此可以把设备标记为不可用。视污点的效果而定，这可以阻止设备被分配，也可以驱逐正在使用该设备的 Pod。
+[Device Taints and Tolerations](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations) 允许给设备打上污点，并让工作负载去容忍这些污点。驱动或集群管理员因此可以把设备标记为不可用。视污点的效果而定，这可以阻止设备被分配，也可以驱逐正在使用该设备的 Pod。
 
-[Prioritized List](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 让用户为工作负载指定一份可接受设备的列表，而不只是单一类型的设备。比如工作负载在单块高性能 GPU 上跑得最好，但用两块中端 GPU 也能跑。调度器会按顺序尝试满足列表中的备选项，因此工作负载会拿到集群中当前可用的最优设备组合。
+[Prioritized List](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 让用户为工作负载指定一份可接受设备的列表，而不只是单一类型的设备。比如工作负载在单块高性能 GPU 上跑得最好，但用两块中端 GPU 也能跑。调度器会按顺序尝试满足列表中的备选项，因此工作负载会拿到集群中当前可用的最优设备组合。
 
-[Admin Access](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#admin-access) 做了更新：现在只有位于带 `resource.k8s.io/admin-access: "true"` 标签的命名空间内的用户，才有权在该命名空间中创建带 `adminAccess` 字段的 ResourceClaim 或 ResourceClaimTemplate 对象。这赋予管理员访问使用中设备的能力，并且在把设备暴露给容器时可能开启额外权限。这条限制确保非管理员用户无法滥用该特性。
+[Admin Access](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#admin-access) 做了更新：现在只有位于带 `resource.k8s.io/admin-access: "true"` 标签的命名空间内的用户，才有权在该命名空间中创建带 `adminAccess` 字段的 ResourceClaim 或 ResourceClaimTemplate 对象。这赋予管理员访问使用中设备的能力，并且在把设备暴露给容器时可能开启额外权限。这条限制确保非管理员用户无法滥用该特性。
 
 ## 为正式可用做准备
 

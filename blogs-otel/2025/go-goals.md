@@ -19,7 +19,7 @@ OpenTelemetry Go 团队公布了 2025 年的发展路线图，包含六个核心
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

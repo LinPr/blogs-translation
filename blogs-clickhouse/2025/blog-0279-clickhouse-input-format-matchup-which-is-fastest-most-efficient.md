@@ -62,7 +62,7 @@ ClickHouse 把插入的数据按表的主键列[有序](https://clickhouse.com/d
 
 用解析出来的值和目标表的 [DDL](https://clickhouse.com/docs/en/sql-reference/statements/create/table)，ClickHouse ⑨ 在内存中构建一个 MergeTree 格式的 [block](https://clickhouse.com/docs/en/development/architecture#block)，⑩ 如果行还没按主键排好序就[排序](https://clickhouse.com/docs/en/parts#what-are-table-parts-in-clickhouse)，⑪ 建[稀疏主索引](https://clickhouse.com/docs/en/guides/best-practices/sparse-primary-indexes)，⑫ 做[按列压缩](https://clickhouse.com/docs/en/parts#what-are-table-parts-in-clickhouse)，最后 ⑬ 把数据作为一个新的 ⑭ [data part](https://clickhouse.com/docs/en/parts) 写到磁盘。
 
-{{< figure src="/images/posts/clickhouse/blog-0279-clickhouse-input-format-matchup-which-is-fastest-most-efficient/01-flow.svg" caption="一次插入的两段处理：客户端负责批处理、预排序、转 Native 格式与压缩，服务端只负责解压、解析、构块并落成新的 data part；客户端做得越多，服务端越省。" >}}
+![一次插入的两段处理：客户端负责批处理、预排序、转 Native 格式与压缩，服务端只负责解压、解析、构块并落成新的 data part；客户端做得越多，服务端越省。](/images/posts/clickhouse/blog-0279-clickhouse-input-format-matchup-which-is-fastest-most-efficient/01-flow.svg)
 
 ## 客户端侧的插入调优选项
 

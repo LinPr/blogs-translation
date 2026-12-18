@@ -32,8 +32,7 @@ v1.0 通常是开源项目的一道分水岭：从「能跑」变成「敢用在
 
 为保证通信安全，Kmesh 在 v1.0 中引入 IPsec 来加密节点之间的流量，把传输中的明文转为密文，保障数据安全。整体结构如下图所示：
 
-{{< figure src="/images/posts/cncf/1122-kmesh-v1-0-officially-released/01-ipsec.svg"
-    caption="预共享密钥由管理员放在 Kubernetes 里，kmesh-daemon 只负责持有与下发；实际加解密发生在节点间 IPsec 层。" >}}
+![预共享密钥由管理员放在 Kubernetes 里，kmesh-daemon 只负责持有与下发；实际加解密发生在节点间 IPsec 层。](/images/posts/cncf/1122-kmesh-v1-0-officially-released/01-ipsec.svg)
 
 IPsec 是一种成熟、稳定、安全性高的加密协议，广泛用于各类网络环境。它不仅能为节点间通信提供加密，还支持跨不同协议的数据加密。Kmesh 只使用 IPsec 的加密功能。如上图所示，用户在 Kubernetes 中设置好 IPsec 预共享密钥后，由 Kmesh 管理该密钥，确保 IPsec 通信正常工作。
 
@@ -51,8 +50,7 @@ Kmesh 把鉴权处理拆成四步：policy、rule、clause、match，并用 tail
 
 四个阶段在 XDP 里的串联顺序如下：
 
-{{< figure src="/images/posts/cncf/1122-kmesh-v1-0-officially-released/02-xdp-auth.svg"
-    caption="policy → rule → clause → match 由 tail-call 串成一条链，全部在 TCP 建连阶段完成；判定失败时 SYN 被丢弃，握手中途终止。" >}}
+![policy → rule → clause → match 由 tail-call 串成一条链，全部在 TCP 建连阶段完成；判定失败时 SYN 被丢弃，握手中途终止。](/images/posts/cncf/1122-kmesh-v1-0-officially-released/02-xdp-auth.svg)
 
 通过把鉴权下移到 XDP 程序，Kmesh 能在网络包进入内核协议栈的最早阶段完成鉴权。这种做法显著降低了用户态与内核态之间上下文切换的开销，大幅提升包处理效率，实现高速、低延迟的鉴权。该设计确保未授权数据包直接在协议栈内被丢弃，有效减少系统资源消耗，同时提升整体安全性与性能。
 
@@ -66,8 +64,7 @@ Kmesh 把鉴权处理拆成四步：policy、rule、clause、match，并用 tail
 
 匹配层级的排布关系如下：
 
-{{< figure src="/images/posts/cncf/1122-kmesh-v1-0-officially-released/03-locality.svg"
-    caption="匹配层级越细（同 subZone 最细），优先级越高；BPF 程序按优先级在 service map 中挑选 endpoint。" >}}
+![匹配层级越细（同 subZone 最细），优先级越高；BPF 程序按优先级在 service map 中挑选 endpoint。](/images/posts/cncf/1122-kmesh-v1-0-officially-released/03-locality.svg)
 
 此外，在负载均衡策略更新期间，Kmesh 会更新 endpoint map 中的每个 `endpoint_key`，以保证服务连续性。Kmesh 现在支持五级 locality 负载均衡：region、zone、subZone、nodeName 和 clusterID，用户可以灵活配置自己的负载均衡策略。
 

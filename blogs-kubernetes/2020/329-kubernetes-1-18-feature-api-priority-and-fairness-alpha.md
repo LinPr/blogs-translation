@@ -45,8 +45,7 @@
 
 一次请求从进来到被处理，要依次经过匹配、定级、入队、出队四步：
 
-{{< figure src="/images/posts/kubernetes/329-kubernetes-1-18-feature-api-priority-and-fairness-alpha/01-request-path.svg"
-    caption="一个请求在 APF 中的路径：FlowSchema 匹配并算出 flow 标识、决定优先级，随后请求进入该优先级下自己可见的队列，最后由 Fair Queuing 选出并占用并发名额。" >}}
+![一个请求在 APF 中的路径：FlowSchema 匹配并算出 flow 标识、决定优先级，随后请求进入该优先级下自己可见的队列，最后由 Fair Queuing 选出并占用并发名额。](/images/posts/kubernetes/329-kubernetes-1-18-feature-api-priority-and-fairness-alpha/01-request-path.svg)
 
 ## 我该怎么试用？
 
@@ -79,8 +78,7 @@
 
 队列子集的映射关系是 Shuffle Sharding 的精髓，也是它比一致性哈希更适合这个场景的原因：
 
-{{< figure src="/images/posts/kubernetes/329-kubernetes-1-18-feature-api-priority-and-fairness-alpha/02-shuffle-sharding.svg"
-    caption="Shuffle Sharding 的队列归属示意：每条 flow 只能进入自己的队列子集，因此一条重请求（elephant）打满自己的队列时，也只能挤占与它重叠的那部分队列，不会清空整个优先级的容量。" >}}
+![Shuffle Sharding 的队列归属示意：每条 flow 只能进入自己的队列子集，因此一条重请求（elephant）打满自己的队列时，也只能挤占与它重叠的那部分队列，不会清空整个优先级的容量。](/images/posts/kubernetes/329-kubernetes-1-18-feature-api-priority-and-fairness-alpha/02-shuffle-sharding.svg)
 
 ## 还缺什么？什么时候会有 beta？
 

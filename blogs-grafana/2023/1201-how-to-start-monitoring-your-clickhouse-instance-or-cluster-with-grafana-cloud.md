@@ -21,7 +21,7 @@ ClickHouse 是一个开源的列式数据库管理系统，专为 OLAP（分析�
 
 ---
 
-我们很高兴地宣布，ClickHouse 现在在 Grafana Cloud 中有了[专用的可观测性集成](/solutions/clickhouse/monitor/?pg=blog&plcmt=body-txt)，让排查问题、跟踪潜在延迟以及防止数据丢失都变得容易。
+我们很高兴地宣布，ClickHouse 现在在 Grafana Cloud 中有了[专用的可观测性集成](https://grafana.com/solutions/clickhouse/monitor/?pg=blog&plcmt=body-txt)，让排查问题、跟踪潜在延迟以及防止数据丢失都变得容易。
 
 下面我们来走一遍如何便捷地创建 Grafana Cloud 账号，并从今天开始监控 ClickHouse！
 
@@ -33,9 +33,9 @@ ClickHouse 集成使用 ClickHouse 自身暴露的指标。要启用它，请确
 
 确认之后，按以下步骤操作，为用 Grafana Cloud 监控你的 ClickHouse 部署做好准备：
 
-1. 使用 ClickHouse 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 使用 ClickHouse 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 在 Grafana Cloud 上的 Grafana 实例中，使用左侧导航进入 **Connections Console**（Home > Connections > Connect data）。
-3. 安装 **ClickHouse Infrastructure Integration**，并配置 Grafana Agent 从中采集日志与指标。详情请参考[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档。关于为本集成配置 Grafana Agent 的细节，请参考 [ClickHouse 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-clickhouse/?pg=blog&plcmt=body-txt)文档。
+3. 安装 **ClickHouse Infrastructure Integration**，并配置 Grafana Agent 从中采集日志与指标。详情请参考[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档。关于为本集成配置 Grafana Agent 的细节，请参考 [ClickHouse 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-clickhouse/?pg=blog&plcmt=body-txt)文档。
 
 ## 开始监控你的 ClickHouse 实例或集群
 
@@ -54,7 +54,7 @@ ClickHouse 集成使用 ClickHouse 自身暴露的指标。要启用它，请确
 
 Overview 仪表盘还包含一个日志面板，让你能把日志与指标关联起来排障。要在同一张仪表盘上看到相关联的信号，Agent 配置文件中 `metrics` 抓取配置与 `logs` 抓取配置的 `job` 与 `instance` 标签必须一致。
 
-要了解更多关于如何配置的内容，请参考[对应文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-clickhouse/?pg=blog&plcmt=body-txt)。
+要了解更多关于如何配置的内容，请参考[对应文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-clickhouse/?pg=blog&plcmt=body-txt)。
 
 ### ClickHouse 延迟仪表盘
 
@@ -116,9 +116,9 @@ Overview 仪表盘还包含一个日志面板，让你能把日志与指标关�
 
 正如本文所展示的，这些仪表盘与告警能帮你轻松把 ClickHouse 监控搭起来跑。试试我们的 ClickHouse 集成，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
 
-如果你想监控更多环境，请看看我们的[解决方案页面](/solutions/?pg=how-to-start-monitoring-your-clickhouse-instance-or-cluster-with-grafana-cloud&plcmt=in-text)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)，尽可能在更多数据源与环境之间提供一致的体验，并持续扩展集成以满足社区需求。
+如果你想监控更多环境，请看看我们的[解决方案页面](https://grafana.com/solutions/?pg=how-to-start-monitoring-your-clickhouse-instance-or-cluster-with-grafana-cloud&plcmt=in-text)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)，尽可能在更多数据源与环境之间提供一致的体验，并持续扩展集成以满足社区需求。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -51,8 +51,7 @@
 
 把这几类工具接到同一个入口之后，开发者面对的就不再是六套彼此割裂的界面，而是一条连续的路径：
 
-{{< figure src="/images/posts/cncf/620-build-vs-buy-how-to-decide-between-an-in-house-or-third-party-internal-developer-platform/01-idp-hub.svg"
-    caption="IDP 的组件构成：它自己并不产生源码、镜像或告警，而是把六类既有工具收敛到一个入口，让「取代码 → 构建 → 置备环境 → 部署 → 观察 → 提工单」成为一条连续路径。" >}}
+![IDP 的组件构成：它自己并不产生源码、镜像或告警，而是把六类既有工具收敛到一个入口，让「取代码 → 构建 → 置备环境 → 部署 → 观察 → 提工单」成为一条连续路径。](/images/posts/cncf/620-build-vs-buy-how-to-decide-between-an-in-house-or-third-party-internal-developer-platform/01-idp-hub.svg)
 
 那么，在研发工作流中落地 IDP 有什么好处？
 

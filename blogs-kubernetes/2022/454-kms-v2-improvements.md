@@ -50,13 +50,11 @@ KMS v2 增强试图解决上述全部不足，尽管并非所有计划中的特�
 
 #### Encrypt 请求
 
-{{< figure src="/images/posts/kubernetes/454-kms-v2-improvements/01-encrypt-sequence.svg"
-    caption="v2alpha1 的一次 Encrypt：apiserver 为每个资源生成 DEK 并带上 UID 发起请求，插件用本地缓存的 KEK 完成包装后回传 ciphertext 与 annotations，因此不必为每次写入都访问远程 vault。" >}}
+![v2alpha1 的一次 Encrypt：apiserver 为每个资源生成 DEK 并带上 UID 发起请求，插件用本地缓存的 KEK 完成包装后回传 ciphertext 与 annotations，因此不必为每次写入都访问远程 vault。](/images/posts/kubernetes/454-kms-v2-improvements/01-encrypt-sequence.svg)
 
 #### Decrypt 请求
 
-{{< figure src="/images/posts/kubernetes/454-kms-v2-improvements/02-decrypt-sequence.svg"
-    caption="v2alpha1 的一次 Decrypt：请求携带 ciphertext 与 UID，annotations 里的密钥标识让插件知道该用哪把 KEK；只有缓存未命中时才回落到远程 vault。" >}}
+![v2alpha1 的一次 Decrypt：请求携带 ciphertext 与 UID，annotations 里的密钥标识让插件知道该用哪把 KEK；只有缓存未命中时才回落到远程 vault。](/images/posts/kubernetes/454-kms-v2-improvements/02-decrypt-sequence.svg)
 
 > 💡 **译注**：为什么密钥层级能解决启动慢的问题？v1 里每次加解密都要打到远程 KMS，而集群启动时 apiserver 需要把所有加密对象解一遍，请求量等于对象数——这既是延迟问题也是账单问题。引入 KEK（key-encrypting key）缓存后，插件只在本地用缓存中的 KEK 包装 DEK，远程 vault 仅在 KEK 需要刷新时被访问。代价是「密钥的有效期」被拆成了两层：轮换 KEK 不需要重写 etcd 数据，而轮换 DEK 才需要，这正是 v2 用元数据记录「当前用哪把密钥」的原因。
 
@@ -64,7 +62,7 @@ KMS v2 增强试图解决上述全部不足，尽管并非所有计划中的特�
 
 对于 Kubernetes v1.26，我们预计会发布另一个 alpha 版本。就目前而言，这个 alpha API 将可供 KMS 插件作者使用。我们希望在下个版本中附带一个参考插件实现，届时你就能试用该特性。
 
-你可以阅读[使用 KMS provider 进行数据加密](/docs/tasks/administer-cluster/kms-provider/)来进一步了解 KMS v2。也可以关注 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-auth/3299-kms-v2-improvements/#readme)，跟踪它在未来几个 Kubernetes 版本中的进展。
+你可以阅读[使用 KMS provider 进行数据加密](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/)来进一步了解 KMS v2。也可以关注 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-auth/3299-kms-v2-improvements/#readme)，跟踪它在未来几个 Kubernetes 版本中的进展。
 
 ## 如何参与
 

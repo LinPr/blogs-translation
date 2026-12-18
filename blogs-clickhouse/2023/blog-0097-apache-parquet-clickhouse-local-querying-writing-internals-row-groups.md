@@ -50,7 +50,7 @@ page 有两类：data page 与 dictionary page。当对 data page 中的值应�
 
 注意，虽然 Parquet 官方被描述为基于列，但 row group 的引入以及列的 chunk 被连续存储，使人们常把它称作混合（Hybrid）格式。这让格式的读者可以轻松实现下文描述的投影与下推。
 
-{{< figure src="/images/posts/clickhouse/blog-0097-apache-parquet-clickhouse-local-querying-writing-internals-row-groups/01-layers.svg" caption="Parquet 的三级结构：文件由 row group 顺序排列，每个 row group 内每列一个 column chunk，chunk 再切成 data page / dictionary page；row group 定并行粒度，column chunk 定投影下推能省多少列，page 定压缩的基本单元。" >}}
+![Parquet 的三级结构：文件由 row group 顺序排列，每个 row group 内每列一个 column chunk，chunk 再切成 data page / dictionary page；row group 定并行粒度，column chunk 定投影下推能省多少列，page 定压缩的基本单元。](/images/posts/clickhouse/blog-0097-apache-parquet-clickhouse-local-querying-writing-internals-row-groups/01-layers.svg)
 
 ## 元数据、投影与下推
 
@@ -443,7 +443,7 @@ ClickHouse 会把正在读的每个 row group 的压缩数据保留在内存中�
 
 最后注意，我们前面设置了 `input_format_parquet_preserve_order = 0`。其默认值 1 是为向后兼容，保证数据按原始顺序返回，也就是一次一个 row group。这限制了可并行的工作量。这一点后续可能变化，但目前要拿到最大收益，必须做这个行为改变。
 
-{{< figure src="/images/posts/clickhouse/blog-0097-apache-parquet-clickhouse-local-querying-writing-internals-row-groups/02-compare.svg" caption="row group 数量的两侧代价：太少则并行度封顶（单 group 文件 19.367 秒，与不并行的 18.017 秒几乎无差），太多则读被切成大量小请求、IO 延迟与 S3 GET 次数上升；100 KB–10 MB 是文中给的合理落点。" >}}
+![row group 数量的两侧代价：太少则并行度封顶（单 group 文件 19.367 秒，与不并行的 18.017 秒几乎无差），太多则读被切成大量小请求、IO 延迟与 S3 GET 次数上升；100 KB–10 MB 是文中给的合理落点。](/images/posts/clickhouse/blog-0097-apache-parquet-clickhouse-local-querying-writing-internals-row-groups/02-compare.svg)
 
 ### 关于 S3 的一点补充
 

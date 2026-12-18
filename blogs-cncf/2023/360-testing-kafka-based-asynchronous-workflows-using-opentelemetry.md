@@ -111,8 +111,7 @@ for each msg from Kafka:
 
 下图描绘了这一架构：
 
-{{< figure src="/images/posts/cncf/360-testing-kafka-based-asynchronous-workflows-using-opentelemetry/01-message-isolation.svg"
-    caption="消息隔离测试：baseline 环境中的 A 与 D 不动，只把 B、C 换成待测版本 B″、C″；tenantID 头随请求与 Kafka 消息一路透传，消费者据此决定处理还是丢弃。" >}}
+![消息隔离测试：baseline 环境中的 A 与 D 不动，只把 B、C 换成待测版本 B″、C″；tenantID 头随请求与 Kafka 消息一路透传，消费者据此决定处理还是丢弃。](/images/posts/cncf/360-testing-kafka-based-asynchronous-workflows-using-opentelemetry/01-message-isolation.svg)
 
 ## 用 OpenTelemetry 做上下文传播
 
@@ -137,8 +136,7 @@ for each msg from Kafka:
 
 上面的例子展示了单个租户的端到端测试场景。这样的系统可以在不复制基础设施的前提下支撑大量并发租户。接下来我们看看实现这类多租户系统时的一些额外考量。
 
-{{< figure src="/images/posts/cncf/360-testing-kafka-based-asynchronous-workflows-using-opentelemetry/02-consumer-filter.svg"
-    caption="同一 Topic 上的消息被多个消费者版本共享：C 与 C″ 各自以独立 Consumer Group 接入，收到相同消息后按中央服务下发的映射决定处理还是跳过。" >}}
+![同一 Topic 上的消息被多个消费者版本共享：C 与 C″ 各自以独立 Consumer Group 接入，收到相同消息后按中央服务下发的映射决定处理还是跳过。](/images/posts/cncf/360-testing-kafka-based-asynchronous-workflows-using-opentelemetry/02-consumer-filter.svg)
 
 ## 其他注意事项
 

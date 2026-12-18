@@ -87,7 +87,7 @@ spec:
     track: production
 ```
 
-在 Kubernetes Service 之前、负责对服务的不同 canary 版本做负载均衡的，是一小簇 HAProxy Pod，它们从 Kubernetes [ConfigMap](/docs/tasks/configure-pod-container/configmap/) 获取 `haproxy.conf`，内容大致是这样：
+在 Kubernetes Service 之前、负责对服务的不同 canary 版本做负载均衡的，是一小簇 HAProxy Pod，它们从 Kubernetes [ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configmap/) 获取 `haproxy.conf`，内容大致是这样：
 
 ```
 frontend http-in
@@ -126,8 +126,7 @@ backend enterprise
 
 下图把「四道闸门」和「请求头驱动的分流」这两件事放在一起：新构建沿上面的台阶逐级晋升，而每一次请求由 HAProxy 按 `X-Traffic-Group` 决定落在哪一级。
 
-{{< figure src="/images/posts/kubernetes/153-multi-stage-canary-deployments-with-kubernetes-in-the-cloud-onprem/01-canary-tiers.svg"
-    caption="四级 canary track 与请求路由：构建自上而下逐级晋升，流量由 API Gateway 打上的 X-Traffic-Group 决定进入哪条 track，canary 与 production 之间再按 5/95 加权。" >}}
+![四级 canary track 与请求路由：构建自上而下逐级晋升，流量由 API Gateway 打上的 X-Traffic-Group 决定进入哪条 track，canary 与 production 之间再按 5/95 加权。](/images/posts/kubernetes/153-multi-stage-canary-deployments-with-kubernetes-in-the-cloud-onprem/01-canary-tiers.svg)
 
 > 💡 **译注**：为什么把灰度判断放在请求头而不是 Service 的 selector 上？Kubernetes 的 Service 只按 label 选 Pod，本身没有「按用户比例分流」的能力——同一个 Service 后面的 Deployment 是平权的。要在不改客户端的前提下做到「同一批用户始终命中同一版本」，就得把「用户属于哪个桶」的判定提前到 API Gateway，用请求头承载这个身份，再由 HAProxy 做有状态的路由决策。代价是 HAProxy 从「可选组件」变成了每请求上的关键路径，所以它必须有足够副本并被纳入健康检查。
 

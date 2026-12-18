@@ -17,7 +17,7 @@
 
 ## 导读
 
-正如我们此前在 2025 年 4 月 26 日报告的，我们曾因一个不安全的 GitHub Action 遭遇[安全事件](/blog/2025/04/27/grafana-security-update-no-customer-impact-from-github-workflow-vulnerability/?pg=how-to-detect-vulnerable-github-actions-at-scale-with-zizmor&plcmt=in-text)，此后也发布了[事后复盘](/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=how-to-detect-vulnerable-github-actions-at-scale-with-zizmor&plcmt=in-text)。我们已确认没有代码被修改、没有对生产系统的未授权访问、没有客户数据泄露、也没有个人信息被访问。（全文分 4 个小节展开。）
+正如我们此前在 2025 年 4 月 26 日报告的，我们曾因一个不安全的 GitHub Action 遭遇[安全事件](https://grafana.com/blog/2025/04/27/grafana-security-update-no-customer-impact-from-github-workflow-vulnerability/?pg=how-to-detect-vulnerable-github-actions-at-scale-with-zizmor&plcmt=in-text)，此后也发布了[事后复盘](https://grafana.com/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=how-to-detect-vulnerable-github-actions-at-scale-with-zizmor&plcmt=in-text)。我们已确认没有代码被修改、没有对生产系统的未授权访问、没有客户数据泄露、也没有个人信息被访问。（全文分 4 个小节展开。）
 
 ---
 

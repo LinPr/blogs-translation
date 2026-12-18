@@ -37,7 +37,7 @@
 
 ## 方案一：使用 API
 
-要修好它，我们首先得用 API。这里所有命令都在普通的 Linux 终端里运行，使用 BASH 以及 CURL、JQ 命令。第一件要做的事是创建一个 API key 来和 API 交互。在 [Grafana](/grafana?pg=how-to-fix-a-broken-grafana-dashboard-with-the-api&plcmt=in-text) 里导航到 Configuration -> API Key。
+要修好它，我们首先得用 API。这里所有命令都在普通的 Linux 终端里运行，使用 BASH 以及 CURL、JQ 命令。第一件要做的事是创建一个 API key 来和 API 交互。在 [Grafana](https://grafana.com/grafana?pg=how-to-fix-a-broken-grafana-dashboard-with-the-api&plcmt=in-text) 里导航到 Configuration -> API Key。
 
 点 "Add API Key"，创建一个 Admin 级别的 key。运行它给出的 **curl** 命令确认一切正常。如果你把输出通过 jq 处理，应该能看到详细描述该仪表盘的 JSON。
 
@@ -67,7 +67,7 @@
 1. authorization 头里必需的前导部分
 2. 你刚生成的 API key（显然这里已经做过混淆处理）
 3. 我的测试 Grafana 服务器的 URL
-4. API 调用的 URL。这些都有[文档](/docs/http_api/?pg=how-to-fix-a-broken-grafana-dashboard-with-the-api&plcmt=in-text)
+4. API 调用的 URL。这些都有[文档](https://grafana.com/docs/http_api/?pg=how-to-fix-a-broken-grafana-dashboard-with-the-api&plcmt=in-text)
 5. 传给该 API 调用的参数
 6. 把输出通过 jq 处理，这样就能拿到彩色格式化等等
 
@@ -151,7 +151,7 @@
 
 在 Grafana 里导航到 Dashboards-> Manage-> Import，把你的 broken 文件内容粘贴到那里的文本框，点 "Load"。如果你的 JSON 合法，你应该能拿回原来的仪表盘，只是少了那个坏变量。
 
-{{< figure src="/images/posts/grafana/266-how-to-fix-a-broken-grafana-dashboard-with-the-api/01-compare.svg" caption="仪表盘卡死后 UI 已无入口可走，只能从外部用 API 把 dashboard JSON 取出来：改完再导入会生成一个新仪表盘，而基于 id 的 restore 则是在原地回滚到历史版本。" >}}
+![仪表盘卡死后 UI 已无入口可走，只能从外部用 API 把 dashboard JSON 取出来：改完再导入会生成一个新仪表盘，而基于 id 的 restore 则是在原地回滚到历史版本。](/images/posts/grafana/266-how-to-fix-a-broken-grafana-dashboard-with-the-api/01-compare.svg)
 
 ## 方案二：使用版本管理
 

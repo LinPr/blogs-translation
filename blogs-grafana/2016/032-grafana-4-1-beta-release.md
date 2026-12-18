@@ -21,7 +21,7 @@
 
 ---
 
-Grafana v4.1 Beta 现在[可以下载了](/grafana/download?pg=grafana-4-1-beta-release&plcmt=in-text)。新版本包含大量改进，而且其中大部分来自 pull request。能在 4.0 之后这么快就放出 4.1.0-beta1，全靠 Grafana 社区和所有贡献者。给你们点个大赞！
+Grafana v4.1 Beta 现在[可以下载了](https://grafana.com/grafana/download?pg=grafana-4-1-beta-release&plcmt=in-text)。新版本包含大量改进，而且其中大部分来自 pull request。能在 4.0 之后这么快就放出 4.1.0-beta1，全靠 Grafana 社区和所有贡献者。给你们点个大赞！
 
 ## 版本亮点
 
@@ -35,7 +35,7 @@ Grafana v4.1 Beta 现在[可以下载了](/grafana/download?pg=grafana-4-1-beta-
 
 VictorOps 与 OpsGenie 这两个新增集成落在告警链路的末端：alerting engine 判定进入 alerting 状态后，通知不再只是「发出去」，而是交给值班系统去排班、升级、等确认。
 
-{{< figure src="/images/posts/grafana/032-grafana-4-1-beta-release/01-alert-notification-pipeline.svg" caption="告警通知链路：4.1 新增的 VictorOps / OpsGenie 渠道接在 alerting engine 下游，把「发出一条通知」升级成「进入值班与升级流程」。" >}}
+![告警通知链路：4.1 新增的 VictorOps / OpsGenie 渠道接在 alerting engine 下游，把「发出一条通知」升级成「进入值班与升级流程」。](/images/posts/grafana/032-grafana-4-1-beta-release/01-alert-notification-pipeline.svg)
 
 ### 共享 tooltip
 
@@ -43,7 +43,7 @@ VictorOps 与 OpsGenie 这两个新增集成落在告警链路的末端：alerti
 
 > 💡 **译注**：多面板 dashboard 上排查问题时，最费劲的一步是「对齐同一时刻」——CPU 曲线在 10:03 抖了一下，你得把鼠标移到另外五张图上逐个找 10:03 那个点。shared tooltip 把这个动作合并成一次悬停。Grafana 之所以同时保留 shared crosshair，是因为两者代价不同：tooltip 要在每张图上按同一个时间戳取值并渲染数值框，图一多就是满屏浮层，反而挡住曲线；crosshair 只同步一条竖线，不取值，适合几十张图拼成的大盘。三态循环而不是两个开关，就是为了让这两种粒度的联动互斥、不用记组合。
 
-{{< figure src="/images/posts/grafana/032-grafana-4-1-beta-release/03-tooltip-modes.svg" caption="shared tooltip 的三种状态：default 各自为政，shared tooltip 所有图一起弹数值框，shared crosshair 只同步竖线不显示数值。" >}}
+![shared tooltip 的三种状态：default 各自为政，shared tooltip 所有图一起弹数值框，shared crosshair 只同步竖线不显示数值。](/images/posts/grafana/032-grafana-4-1-beta-release/03-tooltip-modes.svg)
 
 ### Panel 的帮助文本
 
@@ -61,7 +61,7 @@ VictorOps 与 OpsGenie 这两个新增集成落在告警链路的末端：alerti
 
 > 💡 **译注**：在此之前，Cloudwatch 数据源只能吃 AWS SDK 的默认凭证链——环境变量、`~/.aws/credentials`，或者 EC2 实例上挂的 IAM role。这三条路都要求你能碰到 Grafana 进程的运行环境。托管型部署（Grafana Cloud、别人代管的容器平台）恰恰碰不到，于是「想接 CloudWatch」直接变成「先让运维帮你往主机上塞凭证文件」。配置页填 key 把这一步挪到了 Web UI 里，权限从「文件系统访问」降级成「Grafana 里的数据源编辑权限」。而「保存后不可查看」是刻意的取舍：界面只保留一个占位符，不回显已存的值，所以换人或轮转密钥时必须整份重填一遍，别指望读回旧值再改。
 
-{{< figure src="/images/posts/grafana/032-grafana-4-1-beta-release/02-cloudwatch-credentials.svg" caption="CloudWatch 凭证的两条路径：4.1 之前只能走主机上的凭证文件或 IAM role，4.1 起可以直接在数据源配置页填入，凭证加密落库且不再回显。" >}}
+![CloudWatch 凭证的两条路径：4.1 之前只能走主机上的凭证文件或 IAM role，4.1 起可以直接在数据源配置页填入，凭证加密落库且不再回显。](/images/posts/grafana/032-grafana-4-1-beta-release/02-cloudwatch-credentials.svg)
 
 ### 升级与破坏性变更
 
@@ -75,7 +75,7 @@ Elasticsearch 1.x 不再受支持。请升级到 Elasticsearch 2.x 或 5.x。除
 
 ### 下载
 
-前往 [v4.1 下载页](/grafana/download?pg=grafana-4-1-beta-release&plcmt=in-text) 获取下载链接与安装说明。
+前往 [v4.1 下载页](https://grafana.com/grafana/download?pg=grafana-4-1-beta-release&plcmt=in-text) 获取下载链接与安装说明。
 
 ### 致谢
 

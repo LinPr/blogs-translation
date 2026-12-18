@@ -38,8 +38,7 @@ Dragonfly 可以通过 P2P 技术消除存储的带宽限制，从而加速文�
 4. Dragonfly Peer 从候选父节点下载模型。
 5. 下载完成后，TorchServe 注册该模型。
 
-{{< figure src="/images/posts/cncf/628-torchserve-accelerates-the-distribution-of-models-based-on-dragonfly/01-download-path.svg"
-    caption="模型下载链路：dragonfly-endpoint 插件接管 TorchServe 的下载请求，Peer 向 Scheduler 注册任务并取得候选父节点，模型只在首次请求时回源对象存储。" >}}
+![模型下载链路：dragonfly-endpoint 插件接管 TorchServe 的下载请求，Peer 向 Scheduler 注册任务并取得候选父节点，模型只在首次请求时回源对象存储。](/images/posts/cncf/628-torchserve-accelerates-the-distribution-of-models-based-on-dragonfly/01-download-path.svg)
 
 ## 安装
 
@@ -358,8 +357,7 @@ ABS（Azure Blob Storage）
 
 详细安装文档请参考 [TorchServe 文档](https://pytorch.org/serve/)。
 
-{{< figure src="/images/posts/cncf/628-torchserve-accelerates-the-distribution-of-models-based-on-dragonfly/02-install-options.svg"
-    caption="两条安装路径的差异：二进制方式要自己用 Java 11 编出插件 jar 并挂进 plugins-path，容器方式则直接用已打包插件的官方镜像挂载配置。" >}}
+![两条安装路径的差异：二进制方式要自己用 Java 11 编出插件 jar 并挂进 plugins-path，容器方式则直接用已打包插件的官方镜像挂载配置。](/images/posts/cncf/628-torchserve-accelerates-the-distribution-of-models-based-on-dragonfly/02-install-options.svg)
 
 ### 二进制安装
 

@@ -24,7 +24,7 @@
 
 **编者按**：本文是介绍 Kubernetes 1.6 新特性的[系列深度文章](https://kubernetes.io/blog/2017/03/five-days-of-kubernetes-1-6)之一。
 
-很多用户已经有现成的域名区域，希望把它集成进 Kubernetes 的 DNS 命名空间。例如混合云用户可能想在集群内解析内部 ".corp" 域的地址；另一些用户的区域由非 Kubernetes 的服务发现系统（比如 Consul）填充。我们很高兴地宣布，在 [Kubernetes 1.6](https://kubernetes.io/blog/2017/03/kubernetes-1-6-multi-user-multi-workloads-at-scale) 中，[kube-dns](/docs/concepts/services-networking/dns-pod-service/) 增加了对可配置私有 DNS 区域（通常称为 "stub domain"）和外部上游 DNS nameserver 的支持。本文介绍如何配置和使用这个特性。
+很多用户已经有现成的域名区域，希望把它集成进 Kubernetes 的 DNS 命名空间。例如混合云用户可能想在集群内解析内部 ".corp" 域的地址；另一些用户的区域由非 Kubernetes 的服务发现系统（比如 Consul）填充。我们很高兴地宣布，在 [Kubernetes 1.6](https://kubernetes.io/blog/2017/03/kubernetes-1-6-multi-user-multi-workloads-at-scale) 中，[kube-dns](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) 增加了对可配置私有 DNS 区域（通常称为 "stub domain"）和外部上游 DNS nameserver 的支持。本文介绍如何配置和使用这个特性。
 
 **默认的查询流程**
 
@@ -54,8 +54,7 @@ data:
 
 下图展示了上面这份配置所指定的 DNS 查询流向。当 `dnsPolicy` 设为 "ClusterFirst" 时，DNS 查询首先被送到 kube-dns 中的 DNS 缓存层；在这里检查请求的后缀，然后转发到相应的 DNS。在本例中，带集群后缀的名字（例如 ".cluster.local"）被送到 kube-dns；带 stub domain 后缀的名字（例如 ".acme.local"）被送到所配置的自定义 resolver；最后，不匹配任何后缀的请求转发给上游 DNS。
 
-{{< figure src="/images/posts/kubernetes/152-configuring-private-dns-zones-upstream-nameservers-kubernetes/01-dns-flow.svg"
-    caption="三路分流：kube-dns 缓存层按请求后缀决定由自己应答、交给 stub domain 的自定义 resolver，还是转发给上游 nameserver。" >}}
+![三路分流：kube-dns 缓存层按请求后缀决定由自己应答、交给 stub domain 的自定义 resolver，还是转发给上游 nameserver。](/images/posts/kubernetes/152-configuring-private-dns-zones-upstream-nameservers-kubernetes/01-dns-flow.svg)
 
 > 💡 **译注**：为什么「不接管整条解析路径」这么重要？旧做法是把上游 DNS 换成一个自定义 resolver，于是集群里**所有**外部域名的解析都要经过它——它一旦变慢或不可用，集群就整体失去 DNS。新的分流设计里，自定义 resolver 只承接自己声明的那个后缀，其余请求仍走 kube-dns 与节点继承的解析链，故障域被限制在一个后缀之内。反过来说，也正因为按后缀分流，不要把 `local` 这类过宽的键配进 `stubDomains`，否则等于把这个故障域放大回全集群。
 

@@ -40,7 +40,7 @@
 
 **1. Metrics（指标）** 通常是指时间序列数据，用来观察内存使用与延迟的趋势。
 
-「CNCF 在这个领域有一些很好的项目，」Wilkie 说。「OpenMetrics 是一种从应用导出指标的暴露格式，而 [Prometheus](/oss/prometheus/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text) 现在大概已经是 Kubernetes 以及跑在 Kubernetes 上的应用事实上的监控系统。」
+「CNCF 在这个领域有一些很好的项目，」Wilkie 说。「OpenMetrics 是一种从应用导出指标的暴露格式，而 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text) 现在大概已经是 Kubernetes 以及跑在 Kubernetes 上的应用事实上的监控系统。」
 
 **2. Logs（日志）** 日志，或者说事件，是 Kubernetes 里容器从「标准输出」吐出来的东西。想想错误消息、异常和请求日志。CNCF 有 Fluentd 项目，一个日志转发 agent。
 
@@ -56,9 +56,9 @@
 
 *（图：关联幻灯片）*
 
-**1. Grafana Loki**「第一个系统其实是我自己参与的一个项目，叫 [Loki](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)，」Wilkie 说，他另外还做了[一场单独的 KubeCon 演讲](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)，讲这个 Grafana Labs 六个月前发布的开源日志聚合系统。此后「我们收到了非常好的反响。大量的人给了我们非常好的反馈。」
+**1. Grafana Loki**「第一个系统其实是我自己参与的一个项目，叫 [Loki](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)，」Wilkie 说，他另外还做了[一场单独的 KubeCon 演讲](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)，讲这个 Grafana Labs 六个月前发布的开源日志聚合系统。此后「我们收到了非常好的反响。大量的人给了我们非常好的反馈。」
 
-Loki 使用 Prometheus 的服务发现来自动找到集群里的 job，然后把它从服务发现得到的 label 与日志流关联起来，保住上下文并[帮你省钱](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)。
+Loki 使用 Prometheus 的服务发现来自动找到集群里的 job，然后把它从服务发现得到的 label 与日志流关联起来，保住上下文并[帮你省钱](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)。
 
 「正是这种系统化、一致的元数据，在你的日志与指标之间保持一致，才让两者之间可以无缝切换，」Wilkie 说。
 
@@ -122,7 +122,7 @@ Google 在这个题目上发过一些白皮书，也有一些商业系统在做�
 
 「对我来说，kube logs 真正缺的是能拿到那些已经不存在的 pod 的日志——也就是消失了的、OOM 了的、或者失败的 pod，尤其是在滚动升级期间，」Wilkie 说。
 
-**3. Grafana Loki** 正是上面这个问题促使 Wilkie 开发了 Loki，这个无索引日志聚合系统被 Grafana Labs 设计成[易于运行、易于扩展](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)。
+**3. Grafana Loki** 正是上面这个问题促使 Wilkie 开发了 Loki，这个无索引日志聚合系统被 Grafana Labs 设计成[易于运行、易于扩展](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-what-is-the-future-of-observability&plcmt=in-text)。
 
 「它不带 Elasticsearch 那种能力，」Wilkie 说。「你不会用 Loki 做业务分析。但 Loki 真正的位置是你的开发者排障场景。」
 

@@ -21,15 +21,15 @@ delay 会人为拉长服务响应时间。例如 curl "http://localhost:8080/bar
 
 ---
 
-> 更新：在 2023 年 11 月 14 日 ObservabilityCON 2023 的开场主题演讲中，我们宣布随着 Beyla 1.0 的发布，Grafana Beyla 正式 GA。想了解这个开源 eBPF 自动插桩工具的最新增强与功能，请查看我们[最新的博客](/blog/2023/11/14/grafana-beyla-1.0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf/?pg=blog&plcmt=body-txt)。
+> 更新：在 2023 年 11 月 14 日 ObservabilityCON 2023 的开场主题演讲中，我们宣布随着 Beyla 1.0 的发布，Grafana Beyla 正式 GA。想了解这个开源 eBPF 自动插桩工具的最新增强与功能，请查看我们[最新的博客](https://grafana.com/blog/2023/11/14/grafana-beyla-1.0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf/?pg=blog&plcmt=body-txt)。
 >
 > 想试试 Grafana 的应用可观测性，但又没时间为应用做适配？
 
 要正确地给应用插桩，通常你得在部署或打包时加入语言 agent。而在 Go 这样的语言里，正经的插桩还意味着要手动添加 tracepoint。无论哪种方式，加完插桩后你都得重新部署到预发或生产环境。
 
-自动插桩（auto-instrumentation）把应用可观测性的采用曲线压平了。正因如此，我们很自豪地介绍 [Grafana Beyla](https://github.com/grafana/beyla) —— 一个开源的 eBPF 自动插桩工具，目前处于 public preview。Beyla 能为 Linux 上的 HTTP/S 与 gRPC 服务上报基础事务的 span 信息，以及 [RED 指标](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text)（Rate-Errors-Duration）—— 而且完全不需要修改代码手动插入探针。
+自动插桩（auto-instrumentation）把应用可观测性的采用曲线压平了。正因如此，我们很自豪地介绍 [Grafana Beyla](https://github.com/grafana/beyla) —— 一个开源的 eBPF 自动插桩工具，目前处于 public preview。Beyla 能为 Linux 上的 HTTP/S 与 gRPC 服务上报基础事务的 span 信息，以及 [RED 指标](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text)（Rate-Errors-Duration）—— 而且完全不需要修改代码手动插入探针。
 
-本文将走一遍如何为更好的应用可观测性而搭建并配置 Grafana Beyla 与 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。此外我们还会分享 Beyla 路线图的下一步愿景。
+本文将走一遍如何为更好的应用可观测性而搭建并配置 Grafana Beyla 与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。此外我们还会分享 Beyla 路线图的下一步愿景。
 
 > ### 为什么叫 Beyla？
 >
@@ -133,9 +133,9 @@ $ go run server.go
 
 ## 下载 Grafana Beyla
 
-ℹ️ *为简单起见，本教程演示如何把 Beyla 当作普通操作系统进程来手动运行。其他运行方式可参阅文档：[把 Beyla 作为 Docker 容器运行](/docs/beyla/v1.0.x/setup/?pg=blog&plcmt=body-txt)或[在 Kubernetes 中部署 Beyla](/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt)。*
+ℹ️ *为简单起见，本教程演示如何把 Beyla 当作普通操作系统进程来手动运行。其他运行方式可参阅文档：[把 Beyla 作为 Docker 容器运行](https://grafana.com/docs/beyla/v1.0.x/setup/?pg=blog&plcmt=body-txt)或[在 Kubernetes 中部署 Beyla](https://grafana.com/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt)。*
 
-你可以从代码仓库的 [Beyla releases 页面](https://github.com/grafana/beyla/releases/tag/v1.0.1)下载 Beyla 可执行文件。确保选择与你的处理器架构兼容的版本。更多信息请参阅[以独立进程运行 Beyla](/docs/beyla/v1.0.x/setup/standalone/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text) 文档。
+你可以从代码仓库的 [Beyla releases 页面](https://github.com/grafana/beyla/releases/tag/v1.0.1)下载 Beyla 可执行文件。确保选择与你的处理器架构兼容的版本。更多信息请参阅[以独立进程运行 Beyla](https://grafana.com/docs/beyla/v1.0.x/setup/standalone/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text) 文档。
 
 或者，你也可以直接用 `go install` 下载 Grafana Beyla 可执行文件：
 
@@ -151,7 +151,7 @@ Beyla 运行至少需要两个配置项：
 - **待插桩可执行文件的选择器。**你可以按可执行文件名选择（`EXECUTABLE_NAME` 环境变量），或按它开放的端口选择（`OPEN_PORT` 环境变量）。
 - **指标 exporter。**本教程中，自动插桩的指标通过一个 [Prometheus](https://prometheus.io/) 抓取端点导出（`BEYLA_PROMETHEUS_PORT` 环境变量），部分 trace 则输出到标准输出（设置 `PRINT_TRACES=true` 环境变量）。
 
-想了解如何配置其他 exporter（例如 [OpenTelemetry](https://opentelemetry.io/) 的 trace 与 metric），以及更多配置项，请查阅 [Beyla 文档的配置章节](/docs/beyla/v1.0.x/configure/options/?pg=blog&plcmt=body-txt)。
+想了解如何配置其他 exporter（例如 [OpenTelemetry](https://opentelemetry.io/) 的 trace 与 metric），以及更多配置项，请查阅 [Beyla 文档的配置章节](https://grafana.com/docs/beyla/v1.0.x/configure/options/?pg=blog&plcmt=body-txt)。
 
 上一节的服务运行起来之后，我们就可以执行前面「下载」一节拿到的 `beyla` 命令来插桩它。
 
@@ -222,18 +222,18 @@ http_server_duration_seconds_bucket{http_method="GET",http_status_code="200",ser
 (... 为节省篇幅此处省略 ...)
 ```
 
-Beyla 可导出指标的完整清单请见 [Beyla 导出指标文档](/docs/beyla/v1.0.x/metrics/?pg=blog&plcmt=body-txt)。
+Beyla 可导出指标的完整清单请见 [Beyla 导出指标文档](https://grafana.com/docs/beyla/v1.0.x/metrics/?pg=blog&plcmt=body-txt)。
 
 ## 把数据发往 Grafana Cloud
 
-确认应用已被正确插桩之后，我们可以加一个 Prometheus 采集器，读取自动插桩的指标并转发到 Grafana Cloud。（如果你还没有 Grafana Cloud 账号，可以[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）读取指标并转发到 Grafana Cloud 有两种方式：
+确认应用已被正确插桩之后，我们可以加一个 Prometheus 采集器，读取自动插桩的指标并转发到 Grafana Cloud。（如果你还没有 Grafana Cloud 账号，可以[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）读取指标并转发到 Grafana Cloud 有两种方式：
 
-- [在主机上安装 Prometheus](/docs/grafana-cloud/quickstart/noagent_linuxnode/?pg=blog&plcmt=body-txt#install-prometheus-on-the-node)，配置抓取与 remote write 来读取并转发指标。
-- 使用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt)，本教程演示这种方式。
+- [在主机上安装 Prometheus](https://grafana.com/docs/grafana-cloud/quickstart/noagent_linuxnode/?pg=blog&plcmt=body-txt#install-prometheus-on-the-node)，配置抓取与 remote write 来读取并转发指标。
+- 使用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，本教程演示这种方式。
 
 ### 下载并配置 Grafana Agent
 
-⚠️ *本节简要说明如何在手动试验环境中下载与配置 Grafana Agent。Grafana Agent 安装配置流程的完整说明与推荐模式，请参阅[以 Flow 模式安装 Grafana Agent 的文档](/docs/agent/latest/flow/setup/install/?pg=blog&plcmt=body-txt)。*
+⚠️ *本节简要说明如何在手动试验环境中下载与配置 Grafana Agent。Grafana Agent 安装配置流程的完整说明与推荐模式，请参阅[以 Flow 模式安装 Grafana Agent 的文档](https://grafana.com/docs/agent/latest/flow/setup/install/?pg=blog&plcmt=body-txt)。*
 
 Grafana Agent 是一个 telemetry 采集器，可以帮你完成「采集 Beyla 导出的 Prometheus 指标并提交给 Grafana」这件事。
 
@@ -274,13 +274,13 @@ ts=2023-06-29T08:02:58.761546307Z level=info trace_id=359c08a12e833f29bf21457d95
 
 ### 添加 eBPF RED 指标看板
 
-现在你可以开始编写 PromQL 查询，更好地可视化自动插桩的 RED 指标了，但为了省时间，我们提供了一个[包含基础信息的公开看板](/grafana/dashboards/19923-beyla-red-metrics/?pg=blog&plcmt=body-txt)。
+现在你可以开始编写 PromQL 查询，更好地可视化自动插桩的 RED 指标了，但为了省时间，我们提供了一个[包含基础信息的公开看板](https://grafana.com/grafana/dashboards/19923-beyla-red-metrics/?pg=blog&plcmt=body-txt)。
 
 要把看板导入你的 Grafana 实例，在 Grafana 左侧面板选择 **Dashboards**。然后在 **Dashboards** 页面点击 **New** 下拉框，选择 **Import**：
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-在 **Import via [grafana.com](/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text)** 字段中，填入 Beyla RED 指标看板的 Grafana ID：`19077`。
+在 **Import via [grafana.com](https://grafana.com/?pg=grafana-beyla-open-source-ebpf-auto-instrumentation&plcmt=in-text)** 字段中，填入 Beyla RED 指标看板的 Grafana ID：`19077`。
 
 按你的喜好重命名、选择文件夹，最重要的是，在底部 `prometheus-data-source` 弹窗里选好数据源。
 
@@ -321,7 +321,7 @@ Grafana Beyla 目前处于 public preview。未来我们计划为其他成熟协
 
 另一个未来任务是缩小需要管理员权限的代码面：用一个以 root 或 `CAP_SYS_ADMIN` 权限运行的极小的 eBPF loader，其余数据处理与暴露则以普通用户权限运行。
 
-想了解更多，可以在 GitHub 上找到 [Grafana Beyla](https://github.com/grafana/beyla)，并查阅 [Grafana Beyla 文档](/docs/beyla/v1.0.x/?pg=blog&plcmt=body-txt)，其中包含[在 Kubernetes 中部署 Beyla](/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt) 等指南。
+想了解更多，可以在 GitHub 上找到 [Grafana Beyla](https://github.com/grafana/beyla)，并查阅 [Grafana Beyla 文档](https://grafana.com/docs/beyla/v1.0.x/?pg=blog&plcmt=body-txt)，其中包含[在 Kubernetes 中部署 Beyla](https://grafana.com/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt) 等指南。
 
 > 💡 **译注**：Beyla 的「自动」来自它观测的是**网络协议的字节流**而非应用内部状态：它在内核 socket 层截获请求/响应，按协议（HTTP/gRPC）解析出方法、路径、状态码与耗时。这带来零侵入的好处，代价是拿不到业务语义级的 span 属性（例如 SQL 语句、消息队列的 topic 语义），也无法自动跨服务传递 context —— 所以分布式 trace 才是它最难的一步。
 

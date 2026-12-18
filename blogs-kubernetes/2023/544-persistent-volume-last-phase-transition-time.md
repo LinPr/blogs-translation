@@ -22,7 +22,7 @@
 
 ---
 
-在最近发布的 Kubernetes v1.28 中，我们（SIG Storage）引入了一个新的 alpha 特性，目标是改进 PersistentVolume（PV）的存储管理，帮助集群管理员更好地洞察 PV 的生命周期。随着 `lastPhaseTransitionTime` 字段被加入 PV 的 status，集群管理员现在可以追踪 PV 上一次转换到不同[阶段](/docs/concepts/storage/persistent-volumes/#phase)的时间，从而实现更高效、更有依据的资源管理。
+在最近发布的 Kubernetes v1.28 中，我们（SIG Storage）引入了一个新的 alpha 特性，目标是改进 PersistentVolume（PV）的存储管理，帮助集群管理员更好地洞察 PV 的生命周期。随着 `lastPhaseTransitionTime` 字段被加入 PV 的 status，集群管理员现在可以追踪 PV 上一次转换到不同[阶段](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#phase)的时间，从而实现更高效、更有依据的资源管理。
 
 ## 为什么需要新的 PV 字段？
 
@@ -38,8 +38,7 @@ Kubernetes 中的 PersistentVolume 在为集群内运行的工作负载提供存
 
 下图是 PV 的阶段状态机，以及每条边上写入时间戳的时机：
 
-{{< figure src="/images/posts/kubernetes/544-persistent-volume-last-phase-transition-time/01-phase-machine.svg"
-    caption="PV 的五个阶段与主要迁移路径：每一次跨阶段迁移（含新建进 Pending、回收后回到 Available）都会刷新 .status.lastPhaseTransitionTime，而停留在同一阶段内的其他更新不会。" >}}
+![PV 的五个阶段与主要迁移路径：每一次跨阶段迁移（含新建进 Pending、回收后回到 Available）都会刷新 .status.lastPhaseTransitionTime，而停留在同一阶段内的其他更新不会。](/images/posts/kubernetes/544-persistent-volume-last-phase-transition-time/01-phase-machine.svg)
 
 这个特性让集群管理员可以：
 

@@ -21,7 +21,7 @@
 
 ---
 
-[OpenTelemetry](/opentelemetry-report/?pg=how-the-prometheus-community-is-investing-in-opentelemetry&plcmt=in-text) 项目是一套可观测性框架与工具包，用于创建与管理 trace、metric、log 等遥测数据。它正获得广泛采用，原因在于它在各信号之间保持一致规范，并承诺减少厂商锁定 —— 这一点让我们很兴奋。
+[OpenTelemetry](https://grafana.com/opentelemetry-report/?pg=how-the-prometheus-community-is-investing-in-opentelemetry&plcmt=in-text) 项目是一套可观测性框架与工具包，用于创建与管理 trace、metric、log 等遥测数据。它正获得广泛采用，原因在于它在各信号之间保持一致规范，并承诺减少厂商锁定 —— 这一点让我们很兴奋。
 
 本文将探索 Prometheus 社区是如何拥抱 OpenTelemetry 项目的 —— 以及前路如何。
 
@@ -63,7 +63,7 @@ Prometheus remote write 已经被[大多数领先的可观测性项目与厂商]
 
 ### Delta temporality
 
-OpenTelemetry 项目还支持 [Delta temporality](/blog/2023/09/26/opentelemetry-metrics-a-guide-to-delta-vs.-cumulative-temporality-trade-offs/?pg=how-the-prometheus-community-is-investing-in-opentelemetry&plcmt=in-text)，它在可观测性生态里有一些用例。我们有很多 Prometheus 用户出于各种原因仍在跑 statsd，并使用 [statsd\_exporter](https://github.com/prometheus/statsd_exporter)。
+OpenTelemetry 项目还支持 [Delta temporality](https://grafana.com/blog/2023/09/26/opentelemetry-metrics-a-guide-to-delta-vs.-cumulative-temporality-trade-offs/?pg=how-the-prometheus-community-is-investing-in-opentelemetry&plcmt=in-text)，它在可观测性生态里有一些用例。我们有很多 Prometheus 用户出于各种原因仍在跑 statsd，并使用 [statsd\_exporter](https://github.com/prometheus/statsd_exporter)。
 
 我们希望在 Prometheus server 里支持 OpenTelemetry 的 Delta temporality，并正[朝着这个方向努力](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/30479)。
 

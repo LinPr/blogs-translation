@@ -17,7 +17,7 @@
 
 ## 导读
 
-在当今日益复杂的数据格局中，持续 profiling 已成为深入洞察应用资源使用情况的关键能力。Grafana Labs 现在通过在 [Grafana 10.3](/blog/2024/01/23/grafana-10.3-release-canvas-panel-updates-multi-stack-data-sources-and-more/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) 中引入 Span Profiles，进一步推进这一领域。（全文分 3 个小节展开。）
+在当今日益复杂的数据格局中，持续 profiling 已成为深入洞察应用资源使用情况的关键能力。Grafana Labs 现在通过在 [Grafana 10.3](https://grafana.com/blog/2024/01/23/grafana-10.3-release-canvas-panel-updates-multi-stack-data-sources-and-more/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) 中引入 Span Profiles，进一步推进这一领域。（全文分 3 个小节展开。）
 
 ---
 
@@ -35,7 +35,7 @@ Span Profiles 特性代表了 profiling 方法学上的一次重大转变，让�
 
 这种有针对性的方式让你能以远高于以往的粒度剖析性能指标。通过聚焦单个请求或 trace span，Span Profiles 提供一个直通应用性能最关键部分的窗口。
 
-Span Profiles 与 Grafana 的[链路视图](/docs/grafana/latest/explore/trace-integration/?pg=blog&plcmt=body-txt/#trace-view)集成，为用户带来无缝体验。你现在可以从高层的链路概览轻松切换到对某个特定 trace span 的深入分析。这个特性还用可执行的洞察丰富了链路数据，让性能调优更快、更有效。
+Span Profiles 与 Grafana 的[链路视图](https://grafana.com/docs/grafana/latest/explore/trace-integration/?pg=blog&plcmt=body-txt/#trace-view)集成，为用户带来无缝体验。你现在可以从高层的链路概览轻松切换到对某个特定 trace span 的深入分析。这个特性还用可执行的洞察丰富了链路数据，让性能调优更快、更有效。
 
 ## Span Profiles 的业务价值：效率与成本节省
 
@@ -47,7 +47,7 @@ Span Profiles 与 Grafana 的[链路视图](/docs/grafana/latest/explore/trace-i
 
 为了说明 Span Profiles 的业务价值，这里举一个我们在 Grafana Labs 内部使用该特性的例子。
 
-几个月前，[Grafana Pyroscope](/oss/pyroscope/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) 背后的团队 —— 这个开源持续 profiling 数据库支撑着 [Grafana Cloud Profiles](/products/cloud/profiles-for-continuous-profiling/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) —— 在数据库架构中加入了我们的 [compactor 组件](/docs/pyroscope/latest/reference-pyroscope-architecture/components/compactor/?pg=blog&plcmt=body-txt)，带来了显著的性能与成本收益。compactor 通过合并 block 提升查询性能并减少长期存储占用。它在为每个 tenant 把多个 block 压成一个优化 block 的过程中扮演关键角色，这不仅降低存储成本，还加快查询速度。
+几个月前，[Grafana Pyroscope](https://grafana.com/oss/pyroscope/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) 背后的团队 —— 这个开源持续 profiling 数据库支撑着 [Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles-for-continuous-profiling/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text) —— 在数据库架构中加入了我们的 [compactor 组件](https://grafana.com/docs/pyroscope/latest/reference-pyroscope-architecture/components/compactor/?pg=blog&plcmt=body-txt)，带来了显著的性能与成本收益。compactor 通过合并 block 提升查询性能并减少长期存储占用。它在为每个 tenant 把多个 block 压成一个优化 block 的过程中扮演关键角色，这不仅降低存储成本，还加快查询速度。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -67,11 +67,11 @@ Span Profiles 与 Grafana 的[链路视图](/docs/grafana/latest/explore/trace-i
 
 Span Profiles 特性标志着应用 profiling 的新篇章。通过对特定执行范围提供细致洞察，它革新了性能问题被识别与解决的方式。
 
-Span Profiles 现已在 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 与 [Grafana 10.3](/docs/grafana/latest/whatsnew/whats-new-in-v10-3/?pg=blog&plcmt=body-txt) 中提供。想进一步了解这个特性，可以查阅我们的[技术文档](/docs/grafana-cloud/connect-externally-hosted/data-sources/tempo/configure-tempo-data-source/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text#trace-to-profiles)，以及以下上手资源：
+Span Profiles 现已在 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 与 [Grafana 10.3](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-3/?pg=blog&plcmt=body-txt) 中提供。想进一步了解这个特性，可以查阅我们的[技术文档](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/data-sources/tempo/configure-tempo-data-source/?pg=combining-tracing-and-profiling-for-enhanced-observability-introducing-span-profiles&plcmt=in-text#trace-to-profiles)，以及以下上手资源：
 
-- [配置 Pyroscope 以发送 profiling 数据](/docs/pyroscope/latest/configure-client/?pg=blog&plcmt=body-txt)
+- [配置 Pyroscope 以发送 profiling 数据](https://grafana.com/docs/pyroscope/latest/configure-client/?pg=blog&plcmt=body-txt)
 - 配置客户端包以关联链路与 profile：[Go](https://github.com/grafana/otel-profiling-go)、[Ruby](https://github.com/grafana/otel-profiling-ruby) 与 [Java](https://github.com/grafana/otel-profiling-java)
-- [配置 Tempo 以发现关联的链路与 profile](/docs/grafana-cloud/connect-externally-hosted/data-sources/tempo/configure-tempo-data-source/?pg=blog&plcmt=body-txt)
+- [配置 Tempo 以发现关联的链路与 profile](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/data-sources/tempo/configure-tempo-data-source/?pg=blog&plcmt=body-txt)
 
 下图把 Span Profiles 的数据关联机制画出来：
 
@@ -101,7 +101,7 @@ Span Profiles 现已在 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-
 
 > 💡 **译注**：传统持续 profiling 是按固定间隔（如每 10 秒）对全进程采样，得到的火焰图回答的是「这一分钟内进程把 CPU 花在哪」。Span Profiles 的做法是让 SDK 在采样时把当前的 `span_id` 也带上，于是每条样本都能归属到具体请求或 span 上；Grafana 再按 `span_id` 把 Pyroscope 的数据与 Tempo 的链路对应起来。这解释了两点：一是为什么必须同时装 Pyroscope SDK 与 `otel-profiling-*` 这类桥接包，二是为什么它只在有链路上下文的代码路径上有效 —— 后台异步任务如果没有活跃 span，就归属不到任何 span 上。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手持续 profiling、指标、日志、链路与仪表盘最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手持续 profiling、指标、日志、链路与仪表盘最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

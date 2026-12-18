@@ -38,8 +38,7 @@
 
 用更简单的话说，SDS 把软件与硬件分开，从而在成本与性能上带来效率。例如，组织可以使用成本更低的行业标准服务器，而不必购买昂贵的专有存储方案。这种解耦让 IT 部门能够达成若干重要目标。
 
-{{< figure src="/images/posts/cncf/966-three-ways-software-defined-storage-is-transforming-hybrid-cloud-architectures/01-sds-decoupling.svg"
-    caption="SDS 把存储软件从硬件中抽出来之后，硬件从「一次性采购决策」变成了「可以换掉的资源」，云上与本地也因此能用同一套管理平面来操作。" >}}
+![SDS 把存储软件从硬件中抽出来之后，硬件从「一次性采购决策」变成了「可以换掉的资源」，云上与本地也因此能用同一套管理平面来操作。](/images/posts/cncf/966-three-ways-software-defined-storage-is-transforming-hybrid-cloud-architectures/01-sds-decoupling.svg)
 
 ## **软件定义存储重塑混合云架构的三种方式**
 

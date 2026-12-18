@@ -34,7 +34,7 @@
 - 推出了我们新的开源 trace 数据库 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)
 - [VictoriaMetrics 仓库](https://github.com/VictoriaMetrics/VictoriaMetrics/pulls)的 PR 数突破 10,000：感谢所有用户！
 - 全球员工规模扩大 50%
-- 来自 [Spotify R&D](https://www.youtube.com/watch?v=87koDlpKDR4)、[Prezi](https://www.infoq.com/news/2025/02/prezi-prometheus-victoriametrics/)、[Dreamhost](/blog/dreamhost-case-study/)、[Hudson River Trading](https://www.hudsonrivertrading.com/hrtbeat/heraclesql-a-python-dsl-for-writing-alerts/) 等的新客户与用户故事……
+- 来自 [Spotify R&D](https://www.youtube.com/watch?v=87koDlpKDR4)、[Prezi](https://www.infoq.com/news/2025/02/prezi-prometheus-victoriametrics/)、[Dreamhost](https://victoriametrics.com/blog/dreamhost-case-study/)、[Hudson River Trading](https://www.hudsonrivertrading.com/hrtbeat/heraclesql-a-python-dsl-for-writing-alerts/) 等的新客户与用户故事……
 
 > 💡 **译注**：可观测性中的 Signal（信号）指 traces、metrics、logs、profiles 这几类遥测数据；同一份请求在不同信号里留下不同形态的记录，只有三类信号并置才能完整回答「出了什么问题」。
 

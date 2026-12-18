@@ -39,8 +39,7 @@ KMS 加密供应商使用信封加密方案来加密 etcd 中的数据。数据�
 
 下图画出这个信封结构，以及哪些调用被压缩到了边界上：
 
-{{< figure src="/images/posts/kubernetes/516-kms-v2-moves-to-beta/01-envelope.svg"
-    caption="信封加密的两层：DEK 在 apiserver 内存里缓存，用于加密资源对象；KEK 留在远端 KMS，只通过 KMS 插件的 Encrypt / Decrypt / Status 三个调用被使用。" >}}
+![信封加密的两层：DEK 在 apiserver 内存里缓存，用于加密资源对象；KEK 留在远端 KMS，只通过 KMS 插件的 Encrypt / Decrypt / Status 三个调用被使用。](/images/posts/kubernetes/516-kms-v2-moves-to-beta/01-envelope.svg)
 
 #### 谨慎
 
@@ -79,7 +78,7 @@ kube-apiserver 本地生成一个新的 DEK，然后向 KMS 插件发出 encrypt
 
 在 KMS v2 中，我们对 KMS 加密供应商的性能做了显著改进。在 KMS v1 的情况下，每次加密都会生成新的 DEK。这意味着对每一个写请求，API server 都要调用 KMS 插件，用远端的 KEK 加密 DEK。API server 还必须缓存这些 DEK，以避免每个读请求都要调用 KMS 插件。当 API server 重启时，它必须根据缓存大小，对 etcd 存储中的每一个 DEK 调用 KMS 插件来重建缓存。这对 API server 是相当大的开销。在 KMS v2 中，API server 在启动时生成一个 DEK 并缓存它，同时也调用 KMS 插件用远端 KEK 加密这个 DEK。这是启动时的一次性调用，以及在 KEK 轮转时的一次调用。随后 API server 就用缓存的 DEK 加密资源，这减少了调用 KMS 插件的次数，并改善了 API server 请求的整体延迟。
 
-我们做了一项测试，创建 12k 个 secret，并测量 API server 加密资源所花的时间。使用的指标是 [`apiserver_storage_transformation_duration_seconds`](/docs/reference/instrumentation/metrics/)。对 KMS v1，测试运行在一个 2 节点、受管的 Kubernetes v1.25 集群上，测试期间集群没有额外负载。对 KMS v2，测试运行在 Kubernetes CI 环境中，使用如下[集群配置](https://github.com/kubernetes/kubernetes/blob/release-1.27/test/e2e/testing-manifests/auth/encrypt/kind.yaml)。
+我们做了一项测试，创建 12k 个 secret，并测量 API server 加密资源所花的时间。使用的指标是 [`apiserver_storage_transformation_duration_seconds`](https://kubernetes.io/docs/reference/instrumentation/metrics/)。对 KMS v1，测试运行在一个 2 节点、受管的 Kubernetes v1.25 集群上，测试期间集群没有额外负载。对 KMS v2，测试运行在 Kubernetes CI 环境中，使用如下[集群配置](https://github.com/kubernetes/kubernetes/blob/release-1.27/test/e2e/testing-manifests/auth/encrypt/kind.yaml)。
 
 | KMS 供应商 | 95 分位耗时 |
 | --- | --- |
@@ -90,8 +89,7 @@ kube-apiserver 本地生成一个新的 DEK，然后向 KMS 插件发出 encrypt
 
 下图对比两种 DEK 生命周期：
 
-{{< figure src="/images/posts/kubernetes/516-kms-v2-moves-to-beta/02-v1-vs-v2.svg"
-    caption="差别不在密码学，而在调用模型：v1 为每个对象生成 DEK 并逐个向插件求加密，v2 在启动和轮转时各做一次，其余读写都复用内存里的 DEK。" >}}
+![差别不在密码学，而在调用模型：v1 为每个对象生成 DEK 并逐个向插件求加密，v2 在启动和轮转时各做一次，其余读写都复用内存里的 DEK。](/images/posts/kubernetes/516-kms-v2-moves-to-beta/02-v1-vs-v2.svg)
 
 ## 下一步是什么？
 
@@ -101,7 +99,7 @@ kube-apiserver 本地生成一个新的 DEK，然后向 KMS 插件发出 encrypt
 - 修改 Kubernetes REST API，以便围绕密钥轮转提供更稳健的方案。
 - 处理无法解密的资源。细节见 [KEP](https://github.com/kubernetes/enhancements/pull/3927)。
 
-你可以阅读[为数据加密使用 KMS 供应商](/docs/tasks/administer-cluster/kms-provider/)来进一步了解 KMS v2。也可以关注 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-auth/3299-kms-v2-improvements/#readme)，跟踪未来几个 Kubernetes 版本中的进展。
+你可以阅读[为数据加密使用 KMS 供应商](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/)来进一步了解 KMS v2。也可以关注 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-auth/3299-kms-v2-improvements/#readme)，跟踪未来几个 Kubernetes 版本中的进展。
 
 ## 行动号召
 

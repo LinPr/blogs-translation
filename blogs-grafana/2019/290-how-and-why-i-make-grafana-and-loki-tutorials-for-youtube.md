@@ -33,7 +33,7 @@
 
 下图是这条流水线的四个阶段：
 
-{{< figure src="/images/posts/grafana/290-how-and-why-i-make-grafana-and-loki-tutorials-for-youtube/01-flow.svg" caption="音轨先行的顺序是刻意的：脚本定稿后才录音，录完音才照音轨录屏，这样画面和讲解天然对齐，省掉大量后期裁剪。" >}}
+![音轨先行的顺序是刻意的：脚本定稿后才录音，录完音才照音轨录屏，这样画面和讲解天然对齐，省掉大量后期裁剪。](/images/posts/grafana/290-how-and-why-i-make-grafana-and-loki-tutorials-for-youtube/01-flow.svg)
 
 ### 编写演示环境
 

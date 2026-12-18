@@ -23,9 +23,9 @@
 
 消息要传开了……ObservabilityCON 2022 要来纽约了！
 
-没错，这场首屈一指的开源可观测性会议，终于要从虚拟世界走进物理世界。**11 月 1–2 日**，我们将在纽约市[现场举办 ObservabilityCON 2022](/about/events/observabilitycon/2022/)。
+没错，这场首屈一指的开源可观测性会议，终于要从虚拟世界走进物理世界。**11 月 1–2 日**，我们将在纽约市[现场举办 ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/)。
 
-ObservabilityCON 2022 所有活动的席位都极为有限，早鸟折扣价只在一个非常短的时间窗口内提供。[现在就登记](/about/events/observabilitycon/2022/#register)，我们会把你放进一份特别名单，注册一开放就第一时间通知你。
+ObservabilityCON 2022 所有活动的席位都极为有限，早鸟折扣价只在一个非常短的时间窗口内提供。[现在就登记](https://grafana.com/about/events/observabilitycon/2022/#register)，我们会把你放进一份特别名单，注册一开放就第一时间通知你。
 
 ## 可以期待什么：ObservabilityCON 2022 议程亮点
 
@@ -36,7 +36,7 @@ ObservabilityCON 2022 所有活动的席位都极为有限，早鸟折扣价只�
 ObservabilityCON 的正式议程在 11 月 2 日，全天安排得满满当当：demo、技术深度解析、社区成功案例，以及大量在 Grafana Labs「Ask the Experts」展台把你的可观测性问题问清楚的机会。下面是部分预告：
 
 - **ObservabilityCON 主题演讲**：Grafana Labs 技术 VP Tom Wilkie 及团队，讲开源可观测性的最新进展。
-- **技术专场**：专家分享如何驯服不断上涨的指标成本、用 [Grafana k6](https://k6.io/) 做性能测试，以及 [Grafana](/oss/grafana)、[Grafana Loki](/oss/loki/)、[Grafana Tempo](/oss/tempo/)、[Grafana Mimir](/oss/mimir/) 的全部最新更新。
+- **技术专场**：专家分享如何驯服不断上涨的指标成本、用 [Grafana k6](https://k6.io/) 做性能测试，以及 [Grafana](https://grafana.com/oss/grafana)、[Grafana Loki](https://grafana.com/oss/loki/)、[Grafana Tempo](https://grafana.com/oss/tempo/)、[Grafana Mimir](https://grafana.com/oss/mimir/) 的全部最新更新。
 - **用户成功案例**：充满专家在各自可观测性旅程中总结出的宝贵经验。
 - **免费技术咨询**：在 Ask the Experts 展台，向 Grafana LGTM 栈（Loki-Grafana-Tempo-Mimir）的维护者当面提问。
 - **互动 demo**：亲手试用新的可观测性工具，看 Grafana Labs 的最新创新。
@@ -53,7 +53,7 @@ ObservabilityCON 的正式议程在 11 月 2 日，全天安排得满满当当�
 
 > 💡 **译注**：这篇公告里有两处值得留意的信号，而不是单纯的活动宣传。一是议程选题——「驯服上涨的指标成本」被单独列为一个技术专场，说明 cardinality / 指标成本在 2022 年已经是客户最痛的问题之一，这也解释了此后 Grafana Cloud 在 Adaptive Metrics 上的投入方向。二是「大帐篷」（big tent）这个提法：它指的是 Grafana Labs 不要求用户把所有数据迁到自家后端，而是通过统一查询层把 Prometheus、Loki、Tempo、Mimir 乃至外部数据源拼成一个平台——这才是「可组合」在商业上的含义，也是它和「全家桶式」厂商的核心分歧。
 
-记好日程（并[登记](/about/events/observabilitycon/2022/#register)以便注册开放时收到通知），因为你会想参与其中：ObservabilityCON 要来纽约了——我们迫不及待想在那里见到你。
+记好日程（并[登记](https://grafana.com/about/events/observabilitycon/2022/#register)以便注册开放时收到通知），因为你会想参与其中：ObservabilityCON 要来纽约了——我们迫不及待想在那里见到你。
 
 ---
 

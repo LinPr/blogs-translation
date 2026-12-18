@@ -75,7 +75,7 @@ ClickHouse 通过以下特性满足了这些要求：
 
 考虑到成本和日志数据的特性，Log 集群和 Trace 集群都采用单副本模式部署。最大的 Log 集群有 **300 多个节点**，Trace 集群有 **40 多个节点**。
 
-{{< figure src="/images/posts/clickhouse/blog-0443-didi-migrates-from-elasticsearch-to-clickHouse-for-a-new-generation-log-storage-/01-flow.svg" caption="新架构只保留一条写入链路：Flink 直接写 Log 集群，物化视图从日志中抽出 trace 经 Distributed 表异步投递到物理隔离的 Trace 集群，冷数据由 Log 集群后台线程下沉 HDFS。" >}}
+![新架构只保留一条写入链路：Flink 直接写 Log 集群，物化视图从日志中抽出 trace 经 Distributed 表异步投递到物理隔离的 Trace 集群，冷数据由 Log 集群后台线程下沉 HDFS。](/images/posts/clickhouse/blog-0443-didi-migrates-from-elasticsearch-to-clickHouse-for-a-new-generation-log-storage-/01-flow.svg)
 
 > 💡 **译注**：把 Log 与 Trace 拆成两个物理隔离的集群，本质是在**资源争抢**和**成本**之间做取舍。`LIKE` 这类模糊查询必须全量扫描，单条就能吃掉大量 IO 和 CPU；而 trace 查询数据量小、QPS 高、要求稳定低延迟——两者混在一个集群里，一条慢查询就能拖垮整条 trace 链路。拆开之后，日志侧的抖动不再传导到 trace 侧，代价是同一份数据在两侧各存一遍。
 

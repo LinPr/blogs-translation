@@ -43,7 +43,7 @@ ClickHouse Cloud 中新的 remote MCP server 能力正是为此而生：它暴�
 
 ![Cursor 中通过 MCP 查询 ClickHouse](https://cms.clickhouse-dev.com:1337/uploads/mcp_cursor_125691e256.gif)
 
-{{< figure src="/images/posts/clickhouse/blog-0053-agentic-analytics-ask-ai-agent-and-remote-mcp-server-beta-launch/01-compare.svg" caption="两条接入路径的分工：Ask AI 留在 ClickHouse Cloud 控制台内、直接复用当前页面上下文；Remote MCP server 走 OAuth + 只读 SELECT，把编辑器、CLI agent 和通用 AI 助理接进来。" >}}
+![两条接入路径的分工：Ask AI 留在 ClickHouse Cloud 控制台内、直接复用当前页面上下文；Remote MCP server 走 OAuth + 只读 SELECT，把编辑器、CLI agent 和通用 AI 助理接进来。](/images/posts/clickhouse/blog-0053-agentic-analytics-ask-ai-agent-and-remote-mcp-server-beta-launch/01-compare.svg)
 
 > 💡 **译注**：为什么要单独做一个 remote 版本，而不是让大家继续用 PyPI 上的自托管 MCP server？差别不在协议，而在信任边界。自托管版本需要你自己保管数据库凭据、自己架一个进程、自己控制它能查什么；remote 版本把这三件事都收进 ClickHouse Cloud：OAuth 决定「谁能连」，只读 SELECT 加范围限制决定「连上能做什么」，托管则免掉了运维。代价是你必须把 agent 的访问路径指向 ClickHouse Cloud，自建部署仍然只能用自托管版本。
 

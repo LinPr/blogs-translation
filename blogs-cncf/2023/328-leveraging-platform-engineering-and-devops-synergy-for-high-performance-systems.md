@@ -84,8 +84,7 @@ IDP 的首要目标是统一并提升跨团队、跨基础设施、跨工具的�
 
 下图对比了两条获得 IDP 的路径——自建与订阅——它们的分歧点不在目标，而在你愿意投入多少人力与预算：
 
-{{< figure src="/images/posts/cncf/328-leveraging-platform-engineering-and-devops-synergy-for-high-performance-systems/01-build-vs-buy.svg"
-    caption="自建 IDP 与订阅现成平台的取舍：前者换灵活度，后者换开箱即用的能力与时间。" >}}
+![自建 IDP 与订阅现成平台的取舍：前者换灵活度，后者换开箱即用的能力与时间。](/images/posts/cncf/328-leveraging-platform-engineering-and-devops-synergy-for-high-performance-systems/01-build-vs-buy.svg)
 
 ## Platform Engineering 与 DevOps 是对立的吗？
 

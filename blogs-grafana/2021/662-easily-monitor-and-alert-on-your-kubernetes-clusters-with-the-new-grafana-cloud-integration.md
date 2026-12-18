@@ -20,7 +20,7 @@
 
 ---
 
-今天我们很高兴推出面向 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的 [Kubernetes 集成](/docs/grafana-cloud/reference/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)。Grafana Cloud 是我们可组合的可观测性平台，用 Grafana 把指标、日志和链路汇聚到一起。Grafana Cloud 用户现在可以借助 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 轻松监控并对核心 Kubernetes 集群指标告警。Grafana Agent 是我们轻量的可观测性数据采集器，针对向 Grafana Cloud 发送指标、日志和链路数据做了优化。
+今天我们很高兴推出面向 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的 [Kubernetes 集成](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)。Grafana Cloud 是我们可组合的可观测性平台，用 Grafana 把指标、日志和链路汇聚到一起。Grafana Cloud 用户现在可以借助 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 轻松监控并对核心 Kubernetes 集群指标告警。Grafana Agent 是我们轻量的可观测性数据采集器，针对向 Grafana Cloud 发送指标、日志和链路数据做了优化。
 
 ## 为简单而生
 
@@ -35,7 +35,7 @@
 - 用多集群视图可视化这些指标。
 - 使用 6 个预配置 dashboard 和 1 条 recording rule。
 
-{{< figure src="/images/posts/grafana/662-easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/01-agent-scrape-path.svg" caption="Kubernetes 集成的采集链路：预配置的 Grafana Agent 在集群内抓取 cadvisor 与 kubelet 端点，把指标发往 Grafana Cloud，再由预置面板与告警消费。" >}}
+![Kubernetes 集成的采集链路：预配置的 Grafana Agent 在集群内抓取 cadvisor 与 kubelet 端点，把指标发往 Grafana Cloud，再由预置面板与告警消费。](/images/posts/grafana/662-easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/01-agent-scrape-path.svg)
 
 > 💡 **译注**：`cadvisor` 与 `kubelet` 是两类互补的指标来源。`kubelet` 的 `/metrics` 暴露节点与控制面视角的数据（节点 CPU/内存、卷、容器运行时操作速率），`cadvisor` 的 `/metrics/cadvisor` 才暴露每个容器的资源用量。把它们放在同一个集成里，是因为只抓 kubelet 时你看到的是「节点忙」，但看不到「哪个 pod 在忙」——排障时这两层缺一不可。也正因为要看容器粒度，Agent 必须能就近访问每个节点上的这两个端点，否则采集本身就会先被网络问题拖垮。
 
@@ -43,15 +43,15 @@
 
 与 Kubernetes 的原生集成现已面向 Grafana Cloud 用户开放。
 
-如果你还没在用 Grafana Cloud，我们提供了新的免费与付费方案，适配各种场景——[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。这是开始观测指标、日志、链路和 dashboard 最省事的方式。
+如果你还没在用 Grafana Cloud，我们提供了新的免费与付费方案，适配各种场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。这是开始观测指标、日志、链路和 dashboard 最省事的方式。
 
-想进一步了解 Grafana Cloud 的 Kubernetes 集成，请查看[我们的 Kubernetes 集成文档](/docs/grafana-cloud/reference/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)和 [Kubernetes 解决方案页](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，那里有该集成的最新更新与内容。
+想进一步了解 Grafana Cloud 的 Kubernetes 集成，请查看[我们的 Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)和 [Kubernetes 解决方案页](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，那里有该集成的最新更新与内容。
 
 ## 告诉我们你的想法
 
 告诉我们你希望 Kubernetes 集成支持什么！你可以在 [Grafana Labs Community Slack](https://grafana.slack.com/?pg=blog&plcmt=body-txt) 的 [#integrations](https://grafana.slack.com/archives/C02258LJ6HY) 频道与 Cloud Integrations 团队交流。
 
-*Grafana Cloud 是上手指标、日志、链路和 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种场景的付费方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手指标、日志、链路和 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种场景的付费方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

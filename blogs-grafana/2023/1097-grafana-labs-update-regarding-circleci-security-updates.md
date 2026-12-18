@@ -44,7 +44,7 @@
 
 如果你属于受影响范围，应按下面的说明把受影响的 GPG 密钥从 keyring 中移除，并安装我们的新密钥。
 
-{{< figure src="/images/posts/grafana/1097-grafana-labs-update-regarding-circleci-security-updates/01-who-is-affected.svg" caption="影响范围的分界线是「安装方式 + 是否用本地 GPG 密钥校验签名」：两者同时满足才需要动手。" >}}
+![影响范围的分界线是「安装方式 + 是否用本地 GPG 密钥校验签名」：两者同时满足才需要动手。](/images/posts/grafana/1097-grafana-labs-update-regarding-circleci-security-updates/01-who-is-affected.svg)
 
 ## 如何确认你的 GPG 信任关系配置正确
 
@@ -124,7 +124,7 @@ sudo apt update
 
 ## 报告安全问题
 
-如果你认为自己发现了安全漏洞，请将报告发送到 [security@grafana.com](mailto:security@grafana.com)。该地址可用于 Grafana Labs 的所有开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](/?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)）。我们只在该地址接收漏洞报告。我们更希望你在发送时使用我们的 PGP 密钥加密消息。密钥指纹为：
+如果你认为自己发现了安全漏洞，请将报告发送到 [security@grafana.com](mailto:security@grafana.com)。该地址可用于 Grafana Labs 的所有开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](https://grafana.com/?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)）。我们只在该地址接收漏洞报告。我们更希望你在发送时使用我们的 PGP 密钥加密消息。密钥指纹为：
 
 ```
 225E 6A9B BB15 A37E 95EB 6312 C66A 51CC B44C 27E0
@@ -134,9 +134,9 @@ sudo apt update
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)，任何包含安全修复的补丁，我们都会在那里发布摘要、修复方式与缓解措施的说明。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)，任何包含安全修复的补丁，我们都会在那里发布摘要、修复方式与缓解措施的说明。
 
-你也可以订阅我们的[安全 RSS feed](/tags/security/index.xml?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)。
+你也可以订阅我们的[安全 RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-labs-update-regarding-circleci-security-updates&plcmt=in-text)。
 
 ---
 

@@ -47,7 +47,7 @@ Goldilocks 使用 VPA 中的 [Recommender](https://github.com/kubernetes/autosca
 
 下图是这条链路的全貌：
 
-{{< figure src="/images/posts/cncf/148-what-is-goldilocks-or-how-to-set-your-kubernetes-resource-requests/01-recommendation-flow.svg" caption="Goldilocks 只为每个 Deployment 创建 VPA 对象，真正的计算由 VPA Recommender 完成，看板只是把 status 里的推荐值汇总展示。" >}}
+![Goldilocks 只为每个 Deployment 创建 VPA 对象，真正的计算由 VPA Recommender 完成，看板只是把 status 里的推荐值汇总展示。](/images/posts/cncf/148-what-is-goldilocks-or-how-to-set-your-kubernetes-resource-requests/01-recommendation-flow.svg)
 
 Goldilocks 生成的推荐基于 Pod 随时间累积的历史用量，所以你的决策依据远不止某一个时间点的快照。
 
@@ -58,7 +58,7 @@ Goldilocks 在看板中展示两类推荐，这两类推荐基于 Kubernetes 的
 - **Guaranteed** 档：取推荐中的 `target` 字段，同时作为该容器的 request 和 limit。这保证了容器请求的资源在它被调度时一定可用，通常也会产生最稳定的 Kubernetes 集群。
 - **Burstable** 档：把 VPA 对象中的 `lowerBound` 设为 request，把 `upperBound` 设为 limit。调度器用 request 把 Pod 放到节点上，但允许 Pod 使用更多资源，直到触到 limit 才被杀死或限流。这对处理尖峰型负载很有帮助，但如果用得太多，会很快把节点过度供给并压垮它。
 
-{{< figure src="/images/posts/cncf/148-what-is-goldilocks-or-how-to-set-your-kubernetes-resource-requests/02-qos-compare.svg" caption="同一份 VPA 推荐数据，Guaranteed 档取 target 两端夹紧，Burstable 档取 lowerBound / upperBound 留出弹性区间。" >}}
+![同一份 VPA 推荐数据，Guaranteed 档取 target 两端夹紧，Burstable 档取 lowerBound / upperBound 留出弹性区间。](/images/posts/cncf/148-what-is-goldilocks-or-how-to-set-your-kubernetes-resource-requests/02-qos-compare.svg)
 
 ## Goldilocks 有多准？
 

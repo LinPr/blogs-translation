@@ -43,8 +43,7 @@
 
 下图是一次请求穿过这三个部件的完整链路：
 
-{{< figure src="/images/posts/cncf/1060-what-is-authorization-examples-and-definitions/01-decision-flow.svg"
-    caption="请求携带主体、资源与上下文进入策略决策点；PDP 拿规则与上下文求值，只返回「放行」或「拒绝」这一条结论。" >}}
+![请求携带主体、资源与上下文进入策略决策点；PDP 拿规则与上下文求值，只返回「放行」或「拒绝」这一条结论。](/images/posts/cncf/1060-what-is-authorization-examples-and-definitions/01-decision-flow.svg)
 
 ## 授权范式的类型
 
@@ -124,8 +123,7 @@ MAC 中的访问控制基于一套由中央权威机构管理的分类与标签�
 
 下图把这五种范式的判断依据摊开对比：
 
-{{< figure src="/images/posts/cncf/1060-what-is-authorization-examples-and-definitions/02-paradigms.svg"
-    caption="五种范式的分水岭不在技术实现，而在「拿什么当判断依据」：角色、属性、所有权、密级标签，还是用户与资源之间的关系。" >}}
+![五种范式的分水岭不在技术实现，而在「拿什么当判断依据」：角色、属性、所有权、密级标签，还是用户与资源之间的关系。](/images/posts/cncf/1060-what-is-authorization-examples-and-definitions/02-paradigms.svg)
 
 ## 授权的真实场景示例
 

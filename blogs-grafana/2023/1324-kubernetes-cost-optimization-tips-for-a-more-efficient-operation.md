@@ -179,17 +179,17 @@ resources:
 
 借助 Grafana Cloud 中的 Kubernetes Monitoring，你可以跟踪资源用量与成本。而且它还打包了集群导航、日志与事件，让你对集群有完整可见性。
 
-例如，你可以用效率视图（efficiency view）清楚了解当前资源用量的位置。这有助于识别「已分配资源用量」与「实际用量」之间的差距，进而确保性能稳定。Kubernetes Monitoring 方案还提供基于机器学习的资源用量预测，帮你应对黑五那种把资源压垮的尖峰。详情见[这份文档](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/optimize-resource-use/?pg=kubernetes-cost-optimization-tips-for-a-more-efficient-operation&plcmt=in-text)。
+例如，你可以用效率视图（efficiency view）清楚了解当前资源用量的位置。这有助于识别「已分配资源用量」与「实际用量」之间的差距，进而确保性能稳定。Kubernetes Monitoring 方案还提供基于机器学习的资源用量预测，帮你应对黑五那种把资源压垮的尖峰。详情见[这份文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/optimize-resource-use/?pg=kubernetes-cost-optimization-tips-for-a-more-efficient-operation&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-为补充这一功能，还有成本监控（cost monitoring）特性，可用于识别资源与成本分配。成本监控基于 [OpenCost](https://www.opencost.io/)，提供细粒度成本可见性，以及基于最佳实践、带有明确观点的成本控制可观测性辅助。关于该特性的完整博客见[这里](/blog/2023/06/26/rein-in-spending-with-kubernetes-cost-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt)。
+为补充这一功能，还有成本监控（cost monitoring）特性，可用于识别资源与成本分配。成本监控基于 [OpenCost](https://www.opencost.io/)，提供细粒度成本可见性，以及基于最佳实践、带有明确观点的成本控制可观测性辅助。关于该特性的完整博客见[这里](https://grafana.com/blog/2023/06/26/rein-in-spending-with-kubernetes-cost-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 Kubernetes 成本优化是一段动态旅程，需要对细节一丝不苟，并致力于高效的资源管理。遵循本文列出的建议并按需回顾，你就能在自己的 Kubernetes 环境中奏响性能与成本效益的和谐交响。保持警觉、监控资源用量，并随基础设施演进而调整策略，你就能掌握 Kubernetes 成本优化的艺术！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐增加了新特性，包括三个用户可使用全部 Enterprise 插件。而且各种场景都有对应套餐。[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐增加了新特性，包括三个用户可使用全部 Enterprise 插件。而且各种场景都有对应套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

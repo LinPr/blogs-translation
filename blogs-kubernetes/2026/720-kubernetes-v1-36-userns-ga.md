@@ -46,7 +46,7 @@
 
 下图对比了卷所有权处理的两种路径：
 
-{{< figure src="/images/posts/kubernetes/720-kubernetes-v1-36-userns-ga/01-idmapped-mounts.svg" caption="旧的递归 chown 开销随卷内文件数增长；ID-mapped mounts 在挂载时由内核重映射 UID/GID，卷内文件在磁盘上原封不动，代价恒为 O(1)。" >}}
+![旧的递归 chown 开销随卷内文件数增长；ID-mapped mounts 在挂载时由内核重映射 UID/GID，卷内文件在磁盘上原封不动，代价恒为 O(1)。](/images/posts/kubernetes/720-kubernetes-v1-36-userns-ga/01-idmapped-mounts.svg)
 
 ## 在 Kubernetes v1.36 中使用
 
@@ -66,13 +66,13 @@ spec:
       runAsUser: 0
 ```
 
-关于用户命名空间在实践中的工作方式，以及被评为 HIGH 的 CVE 被缓解的演示，请参阅之前的博客文章：[User Namespaces alpha](/blog/2022/10/03/userns-alpha/)、[User Namespaces stateful pods in alpha](/blog/2023/09/13/userns-alpha/)、[User Namespaces beta](/blog/2024/04/22/userns-beta/) 与 [User Namespaces enabled by default](/blog/2025/04/25/userns-enabled-by-default/)。
+关于用户命名空间在实践中的工作方式，以及被评为 HIGH 的 CVE 被缓解的演示，请参阅之前的博客文章：[User Namespaces alpha](https://kubernetes.io/blog/2022/10/03/userns-alpha/)、[User Namespaces stateful pods in alpha](https://kubernetes.io/blog/2023/09/13/userns-alpha/)、[User Namespaces beta](https://kubernetes.io/blog/2024/04/22/userns-beta/) 与 [User Namespaces enabled by default](https://kubernetes.io/blog/2025/04/25/userns-enabled-by-default/)。
 
 ## 参与进来
 
 如果你对用户命名空间感兴趣，或想参与贡献，这里有一些有用的链接：
 
-- [User Namespaces 文档](/docs/concepts/workloads/pods/user-namespaces/)
+- [User Namespaces 文档](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)
 - [KEP-127: Support User Namespaces](https://kep.k8s.io/127)
 - [SIG Node](https://github.com/kubernetes/community/tree/master/sig-node)
 

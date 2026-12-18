@@ -27,8 +27,8 @@
 
 > 💡 **译注**：为什么用 Kibana + Elasticsearch 做案例？因为在 2015 年，这是运维和开发都熟悉的组合：Elasticsearch 提供有状态的后端，Kibana 提供无状态的前端。用它俩当例子，可以自然地展示三类对象——Kibana 是无状态副本，适合用 Replication Controller 横向扩缩；Elasticsearch 是有状态服务，需要稳定的网络标识，这正是 Service 存在的理由；而两者合起来构成一个「系统」，就对应到 Pod 与标签选择器的组织方式。换句话说，案例不是随便挑的，它把「无状态 / 有状态 / 服务发现」三个教学重点一次装了进去。
 
-- [←上一篇](/blog/2015/06/cluster-level-logging-with-kubernetes/)
-- [下一篇→](/blog/2015/06/the-distributed-system-toolkit-patterns/)
+- [←上一篇](https://kubernetes.io/blog/2015/06/cluster-level-logging-with-kubernetes/)
+- [下一篇→](https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

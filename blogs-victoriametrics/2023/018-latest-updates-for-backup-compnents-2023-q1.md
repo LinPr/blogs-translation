@@ -130,7 +130,7 @@ vmbackupmanager 还采用了一种聪明的上传策略，在创建多个备份�
 
 最后一步是为备份过程增加更好的可观测性。[1.85.3](https://docs.victoriametrics.com/victoriametrics/changelog/#v1853) 版本新增了指标，使人能获取更多关于 vmbackupmanager 状态的信息。有了这些新数据，我们得以构建 vmbackupmanager 的官方仪表盘。你可以在 [Grafana 网站](https://grafana.com/grafana/dashboards/17798-victoriametrics-backupmanager/)与 [Github](https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/dashboards/backupmanager.json) 上找到它。
 
-[](/blog/latest-updates-for-backup-components-2023-q1/grafana-vmbackupmanager-dashboard.webp)vmbackupmanager 的 Grafana 仪表盘
+[](https://victoriametrics.com/blog/latest-updates-for-backup-components-2023-q1/grafana-vmbackupmanager-dashboard.webp)vmbackupmanager 的 Grafana 仪表盘
 
 请务必配置 vmbackupmanager 的[监控](https://docs.victoriametrics.com/victoriametrics/vmbackupmanager/#monitoring)，以便查看备份状态。
 

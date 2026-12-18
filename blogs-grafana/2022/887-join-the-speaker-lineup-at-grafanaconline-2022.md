@@ -20,31 +20,31 @@
 
 ---
 
-[GrafanaCONline 2022](/blog/2022/03/08/save-the-date-grafanaconline-2022-blasts-off-on-june-13/?pg=blog&plcmt=body-txt) 将于 6 月 13 日开幕，届时我们会有 30 多场线上直播演讲，讲者是 Grafana Labs 的专家、可观测性领域的领军人物，以及……你怎么样？
+[GrafanaCONline 2022](https://grafana.com/blog/2022/03/08/save-the-date-grafanaconline-2022-blasts-off-on-june-13/?pg=blog&plcmt=body-txt) 将于 6 月 13 日开幕，届时我们会有 30 多场线上直播演讲，讲者是 Grafana Labs 的专家、可观测性领域的领军人物，以及……你怎么样？
 
-没有社区故事，Grafana Labs 的任何一场活动都是不完整的。如果你正用 Grafana Labs 的[开源工具](/oss/?pg=blog&plcmt=body-txt)、[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 做着一些特别的事，我们鼓励你填写 [CFP 申请](https://grafana-labs.typeform.com/to/AF5nXyzb#src=blog)，争取在 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的议程里拿到一段 30 分钟的演讲。
+没有社区故事，Grafana Labs 的任何一场活动都是不完整的。如果你正用 Grafana Labs 的[开源工具](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 做着一些特别的事，我们鼓励你填写 [CFP 申请](https://grafana-labs.typeform.com/to/AF5nXyzb#src=blog)，争取在 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的议程里拿到一段 30 分钟的演讲。
 
 > 💡 **译注**：CFP 是 Call for Papers / Call for Proposals 的缩写，指会议公开征集演讲议题。之所以要「先交申请再排议程」，是因为技术大会的议程必须提前几个月定稿——场地、直播、字幕、宣传物料都要按议题清单准备，主办方无法接受现场报名。对讲者而言，CFP 也是一次强制梳理：你必须在半小时里讲清「问题是什么、我怎么解的、结果如何」，而这恰好是评审唯一关心的三件事。
 
 ## 欢迎一切故事
 
-我们致力于为 GrafanaCONline 2022 打造多元、包容的讲者阵容，也非常鼓励首次登台的演讲者投稿。但什么样的申请才算出色？我们想听的是你如何解决一个职业上的、技术上的或个人生活中的问题；我们最成功的那些演讲，都会深入拆解方案是怎么运作的，以及它带来了哪些有前景（某些情况下还挺赚钱）的结果。Demo、架构图，当然还有你自己的 [Grafana](/oss/?pg=blog&plcmt=body-txt) 仪表盘示例，不仅欢迎，而且强烈建议附上。
+我们致力于为 GrafanaCONline 2022 打造多元、包容的讲者阵容，也非常鼓励首次登台的演讲者投稿。但什么样的申请才算出色？我们想听的是你如何解决一个职业上的、技术上的或个人生活中的问题；我们最成功的那些演讲，都会深入拆解方案是怎么运作的，以及它带来了哪些有前景（某些情况下还挺赚钱）的结果。Demo、架构图，当然还有你自己的 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 仪表盘示例，不仅欢迎，而且强烈建议附上。
 
-找灵感的话，[GrafanaCONline 2021 的全部场次](/about/events/grafanacon/2021/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)都可以点播观看。
+找灵感的话，[GrafanaCONline 2021 的全部场次](https://grafana.com/about/events/grafanacon/2021/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)都可以点播观看。
 
 我们征集以下三类议题：
 
 ### 个人故事
 
-我们见过有人把 Grafana 部署在家庭实验室里[监控酸种酵母](/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)，也见过有人用它[照顾年迈的亲人](/blog/2022/03/16/taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。去年，*Financial Times* 的首席工程师 Nayana Shetty 做了一场演讲，讲她如何用 Grafana、Graphite 和几个简单的 IoT 设备，采集并[可视化自己居家办公的习惯指标，以避免职业倦怠](/go/grafanaconline/2021/grafana-wfh-habits/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。我们想分享的是：你的个人项目如何改善、创新，或者为「你和他人如何生活」提供了关键洞察。
+我们见过有人把 Grafana 部署在家庭实验室里[监控酸种酵母](https://grafana.com/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)，也见过有人用它[照顾年迈的亲人](https://grafana.com/blog/2022/03/16/taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。去年，*Financial Times* 的首席工程师 Nayana Shetty 做了一场演讲，讲她如何用 Grafana、Graphite 和几个简单的 IoT 设备，采集并[可视化自己居家办公的习惯指标，以避免职业倦怠](https://grafana.com/go/grafanaconline/2021/grafana-wfh-habits/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。我们想分享的是：你的个人项目如何改善、创新，或者为「你和他人如何生活」提供了关键洞察。
 
 ### 学术
 
-学生、教授和学者们早就用 Grafana 来支撑研究与学业，横跨的学科相当广泛。我们想多听听你在学术圈的 A+ 项目。举个例子：英国 Leeds Beckett University 的计算机与数学专业毕业生 Jodie Barnsley，在 GrafanaCONline 2021 上讲了[「用 Grafana 预测空气质量（与污染）」](/go/grafanaconline/2021/air-quality-grafana/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。这项研究基于她的硕士论文：Barnsley 设计了一套系统，从英国各地的传感器获取原始的实时空气质量数据，借助 Grafana 和 Influx，对接下来一周的空气质量指数给出相当准确的预测。目标是什么？帮助受空气污染影响的脆弱人群。
+学生、教授和学者们早就用 Grafana 来支撑研究与学业，横跨的学科相当广泛。我们想多听听你在学术圈的 A+ 项目。举个例子：英国 Leeds Beckett University 的计算机与数学专业毕业生 Jodie Barnsley，在 GrafanaCONline 2021 上讲了[「用 Grafana 预测空气质量（与污染）」](https://grafana.com/go/grafanaconline/2021/air-quality-grafana/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。这项研究基于她的硕士论文：Barnsley 设计了一套系统，从英国各地的传感器获取原始的实时空气质量数据，借助 Grafana 和 Influx，对接下来一周的空气质量指数给出相当准确的预测。目标是什么？帮助受空气污染影响的脆弱人群。
 
 ### 商业
 
-[Roblox](/go/grafanaconline/2021/prometheus-grafana-roblox/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)、[Dapper Labs](/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)、[Salesforce](/go/grafanaconline/2021/salesforce-grafana-stack/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text) 也都曾出现在 GrafanaCONline 的议程上。
+[Roblox](https://grafana.com/go/grafanaconline/2021/prometheus-grafana-roblox/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)、[Dapper Labs](https://grafana.com/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)、[Salesforce](https://grafana.com/go/grafanaconline/2021/salesforce-grafana-stack/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text) 也都曾出现在 GrafanaCONline 的议程上。
 
 又或者，你的用法自成一类。我们也欢迎那些古怪、好玩、独一无二的 Grafana 用法。无论什么主题，我们都希望 GrafanaCONline 2022 能成为社区彼此分享、学习、互相启发的机会。
 
@@ -52,7 +52,7 @@
 
 [立即申请！](https://grafana-labs.typeform.com/to/AF5nXyzb#src=blog)
 
-*关于这场年度最大社区活动的更多信息，请访问 [GrafanaCONline 2022 官方页面](/about/events/grafanacon/2022/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。*
+*关于这场年度最大社区活动的更多信息，请访问 [GrafanaCONline 2022 官方页面](https://grafana.com/about/events/grafanacon/2022/?pg=join-the-speaker-lineup-at-grafanaconline-2022&plcmt=in-text)。*
 
 ---
 

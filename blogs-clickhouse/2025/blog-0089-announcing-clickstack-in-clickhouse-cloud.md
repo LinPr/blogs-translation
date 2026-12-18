@@ -30,7 +30,7 @@ ClickStack 火了——而且和 ClickHouse 的所有事情一样，火得很快
 
 ## ClickHouse Cloud 中的 ClickStack
 
-今年早些时候，我们[宣布收购 HyperDX](/blog/clickhouse-acquires-hyperdx-the-future-of-open-source-observability)——一个 ClickHouse 原生的可观测性 UI——随后又[发布了 ClickStack](/blog/clickstack-a-high-performance-oss-observability-stack-on-clickhouse)，这是我们构建在 ClickHouse 之上、以 OpenTelemetry 为原生入口的高性能可观测性栈。
+今年早些时候，我们[宣布收购 HyperDX](https://clickhouse.com/blog/clickhouse-acquires-hyperdx-the-future-of-open-source-observability)——一个 ClickHouse 原生的可观测性 UI——随后又[发布了 ClickStack](https://clickhouse.com/blog/clickstack-a-high-performance-oss-observability-stack-on-clickhouse)，这是我们构建在 ClickHouse 之上、以 OpenTelemetry 为原生入口的高性能可观测性栈。
 
 [视频：ClickStack 介绍](https://www.youtube.com/embed/3waDYancX_c)
 
@@ -38,7 +38,7 @@ ClickStack 为日志、指标、链路和会话回放提供完整、开箱即用
 
 ClickStack 的架构由三个组件构成：一个带明确取舍的 OpenTelemetry Collector 发行版负责摄取，ClickHouse 负责数据存储与检索，HyperDX 作为用户界面。
 
-{{< figure src="/images/posts/clickhouse/blog-0089-announcing-clickstack-in-clickhouse-cloud/01-flow.svg" caption="ClickStack 的三个组件与云上托管边界：Collector 与 ClickHouse 仍在你的数据面里，ClickStack in ClickHouse Cloud 这一步托管的是 HyperDX 这一层 UI，并把它接进云控制台的统一鉴权。" >}}
+![ClickStack 的三个组件与云上托管边界：Collector 与 ClickHouse 仍在你的数据面里，ClickStack in ClickHouse Cloud 这一步托管的是 HyperDX 这一层 UI，并把它接进云控制台的统一鉴权。](/images/posts/clickhouse/blog-0089-announcing-clickstack-in-clickhouse-cloud/01-flow.svg)
 
 自 ClickStack 发布以来，我们一直在把它原生地搬进 ClickHouse Cloud。今天，我们很高兴宣布这段旅程的第一步：HyperDX UI 现在完全托管并集成在 ClickHouse Cloud 内——上手 ClickStack 从未如此简单。
 

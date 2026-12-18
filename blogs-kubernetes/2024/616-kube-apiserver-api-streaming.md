@@ -24,14 +24,13 @@
 
 高效地管理 Kubernetes 集群至关重要，尤其是在集群规模不断增长的今天。大集群的一个显著挑战，是 **list** 请求带来的内存开销。
 
-在现有实现中，kube-apiserver 处理 **list** 请求时，会先在内存中组装出完整响应，然后才向客户端发送任何数据。可如果响应体很大呢，比如几百 MB？再想象一下多个 **list** 请求同时涌入的场景，比如一次短暂网络中断之后。虽然 [API Priority and Fairness](/docs/concepts/cluster-administration/flow-control/) 已被证明能较好地保护 kube-apiserver 免于 CPU 过载，但它对内存的保护作用明显小得多。原因在于单个 API 请求消耗资源的性质不同：CPU 用量在任意时刻都有一个常数上限，而内存不可压缩，会随被处理对象的数量成比例增长，而且没有上限。这种局面是真实存在的风险——它可能在几秒内就让任意一个 kube-apiserver 因内存不足（OOM）而崩溃。
+在现有实现中，kube-apiserver 处理 **list** 请求时，会先在内存中组装出完整响应，然后才向客户端发送任何数据。可如果响应体很大呢，比如几百 MB？再想象一下多个 **list** 请求同时涌入的场景，比如一次短暂网络中断之后。虽然 [API Priority and Fairness](https://kubernetes.io/docs/concepts/cluster-administration/flow-control/) 已被证明能较好地保护 kube-apiserver 免于 CPU 过载，但它对内存的保护作用明显小得多。原因在于单个 API 请求消耗资源的性质不同：CPU 用量在任意时刻都有一个常数上限，而内存不可压缩，会随被处理对象的数量成比例增长，而且没有上限。这种局面是真实存在的风险——它可能在几秒内就让任意一个 kube-apiserver 因内存不足（OOM）而崩溃。
 
 原文此处配有一张合成测试中 kube-apiserver 的内存占用曲线图（测试细节见下文[合成测试](#合成测试)一节）。结果清楚地表明，informer 数量增加会显著抬高服务器的内存消耗。尤其值得注意的是，在大约 16:40 时，服务器仅仅在服务 16 个 informer 的情况下就崩溃了。
 
 下图对比了两种路径的内存行为：
 
-{{< figure src="/images/posts/kubernetes/616-kube-apiserver-api-streaming/01-list-vs-watchlist.svg"
-    caption="list 路径在首字节发出前物化整个集合，峰值随对象数与体积线性增长；watch list 逐条流式发送，峰值只取决于单个对象的最大体积。" >}}
+![list 路径在首字节发出前物化整个集合，峰值随对象数与体积线性增长；watch list 逐条流式发送，峰值只取决于单个对象的最大体积。](/images/posts/kubernetes/616-kube-apiserver-api-streaming/01-list-vs-watchlist.svg)
 
 ## 为什么 kube-apiserver 为 list 请求分配这么多内存？
 
@@ -43,7 +42,7 @@
 
 这一串动作带来了可观的临时内存消耗。实际用量取决于多个因素，例如分页大小、生效的过滤器（如 label selector）、查询参数，以及单个对象的大小。
 
-遗憾的是，在这种条件下，无论是 [API Priority and Fairness](/docs/concepts/cluster-administration/flow-control/) 还是 Golang 的垃圾回收或 Golang 的内存限制，都无法阻止系统耗尽内存。内存是在极短时间内被突然分配的，少数几个请求就能迅速吃光可用内存，导致资源枯竭。
+遗憾的是，在这种条件下，无论是 [API Priority and Fairness](https://kubernetes.io/docs/concepts/cluster-administration/flow-control/) 还是 Golang 的垃圾回收或 Golang 的内存限制，都无法阻止系统耗尽内存。内存是在极短时间内被突然分配的，少数几个请求就能迅速吃光可用内存，导致资源枯竭。
 
 取决于 API server 在节点上的运行方式，它要么在这些不受控的内存尖峰超过所配置的内存限制时被内核 OOM 杀死，要么在未配置限制时对控制面节点造成更严重的影响。更糟的是，在 HA 部署中，第一次 API server 故障之后，同样的请求很可能会打到另一个控制面节点，并造成大致相同的冲击。这可能是很难诊断、也很难恢复的局面。
 
@@ -55,8 +54,7 @@
 
 下图展示了改造后请求的数据路径：
 
-{{< figure src="/images/posts/kubernetes/616-kube-apiserver-api-streaming/02-streaming-path.svg"
-    caption="客户端把 list 换成 watch 之后，数据由 watch cache 增量读出、逐条序列化写出，服务端不再需要为整个集合预留内存。" >}}
+![客户端把 list 换成 watch 之后，数据由 watch cache 增量读出、逐条序列化写出，服务端不再需要为整个集合预留内存。](/images/posts/kubernetes/616-kube-apiserver-api-streaming/02-streaming-path.svg)
 
 基于从合成测试（见[合成测试](#合成测试)一节）中获得的洞察，我们开发了一个自动化性能测试，用来系统性地评估 *watch list* 特性的影响。该测试复现了同样的场景：生成大量携带大 payload 的 Secret，并扩大 informer 数量以模拟高强度的 **list** 请求模式。该自动化测试会周期性运行，对比特性开启与关闭时的服务器内存占用。
 
@@ -66,13 +64,13 @@
 
 ## 为你的组件启用 API Streaming
 
-升级到 Kubernetes 1.32。确保集群使用的 etcd 版本为 3.4.31+ 或 3.5.13+。修改客户端软件以使用 watch list。如果你的客户端代码是 Golang 写的，需要在 client-go 中启用 `WatchListClient`。关于如何启用该特性的细节，请阅读 [Introducing Feature Gates to Client-Go: Enhancing Flexibility and Control](/blog/2024/08/12/feature-gates-in-client-go)。
+升级到 Kubernetes 1.32。确保集群使用的 etcd 版本为 3.4.31+ 或 3.5.13+。修改客户端软件以使用 watch list。如果你的客户端代码是 Golang 写的，需要在 client-go 中启用 `WatchListClient`。关于如何启用该特性的细节，请阅读 [Introducing Feature Gates to Client-Go: Enhancing Flexibility and Control](https://kubernetes.io/blog/2024/08/12/feature-gates-in-client-go)。
 
 ## 下一步
 
 在 Kubernetes 1.32 中，尽管该特性仍处于 beta，kube-controller-manager 中已默认启用它。这一默认设置最终会扩展到 kube-scheduler 或 kubelet 等其他核心组件——只要该特性成为一般可用（GA），甚至更早。我们鼓励其他第三方组件在 beta 阶段就主动选择启用，尤其是那些有风险访问大量资源、或访问可能具有很大对象体积的类型的组件。
 
-目前，[API Priority and Fairness](/docs/concepts/cluster-administration/flow-control/) 为 **list** 请求分配的成本值偏小。这是必要的——为了让平均情况下（此时 **list** 请求足够便宜）有足够的并行度。但它与「对象既多又大」这种尖峰异常情形并不匹配。一旦 Kubernetes 生态中的大多数组件都切换到 *watch list*，**list** 的成本估算就可以调高，而不必冒平均情况性能退化的风险，从而在未来对这类仍可能打到 API server 的请求提供更强的保护。
+目前，[API Priority and Fairness](https://kubernetes.io/docs/concepts/cluster-administration/flow-control/) 为 **list** 请求分配的成本值偏小。这是必要的——为了让平均情况下（此时 **list** 请求足够便宜）有足够的并行度。但它与「对象既多又大」这种尖峰异常情形并不匹配。一旦 Kubernetes 生态中的大多数组件都切换到 *watch list*，**list** 的成本估算就可以调高，而不必冒平均情况性能退化的风险，从而在未来对这类仍可能打到 API server 的请求提供更强的保护。
 
 ## 合成测试
 

@@ -514,7 +514,7 @@ unevictable 0
 
 无论哪种回收，都会先发起扫描。首先，内核扫描 **inactive 链表**中的页。如果某个页的访问位被置位，它会被标记为 **referenced ➀** 并移到同一条 **inactive 链表**的头部，而不是立即晋升。在下一次扫描中，如果该页再次被访问，才会被移到 **active 链表 ➁**，表示它最近被用过、不应被回收。inactive 链表中未被访问的页会在 vmscan 期间被回收 ➃。如果扫描期间没有可回收的 inactive 页，vmscan 会去检查 active 页，并可以将它们降级 ➂——不论访问位是否置位。注意每当一个页被扫描，内核都会重置其访问位，无论该页处于什么状态。
 
-{{< figure src="/images/posts/clickhouse/blog-0035-a-case-of-the-vanishing-cpu-a-linux-kernel-debugging-story/02-flow.svg" caption="两次扫描规则：页因缺页被带上访问位放进 inactive 链表，第一轮扫描只能把它标记为 referenced，只有第二轮仍未被访问才可能真正回收——所以每次回收都要把整条链表扫一遍。" >}}
+![两次扫描规则：页因缺页被带上访问位放进 inactive 链表，第一轮扫描只能把它标记为 referenced，只有第二轮仍未被访问才可能真正回收——所以每次回收都要把整条链表扫一遍。](/images/posts/clickhouse/blog-0035-a-case-of-the-vanishing-cpu-a-linux-kernel-debugging-story/02-flow.svg)
 
 ![Blog_VanishingCPUDiagrams_202503_2_FNL (1).png](https://clickhouse.com/uploads/Blog_Vanishing_CPU_Diagrams_202503_2_FNL_1_bb5e12e5a5.png)
 
@@ -560,7 +560,7 @@ unevictable 0
 
 对比不同事件之后，证据非常清楚。第一次扫描中，有大量页留在 inactive LRU 链表 **⓵**；第二次扫描时，其中许多被晋升 **⓶**，说明它们在两次扫描之间被访问过。第一次与第二次扫描之间隔了 3 分钟，足够后台线程把几乎所有页至少访问一次，结果几乎所有页都被激活了。回收过程只有在找到可回收对象时才会停止；如果一直不成功就会触发 OOM，但在我们的案例里它成功了——回收了 32 个页。这也终于解释了为什么没有 OOM。
 
-{{< figure src="/images/posts/clickhouse/blog-0035-a-case-of-the-vanishing-cpu-a-linux-kernel-debugging-story/01-loop.svg" caption="livelock 的成因：单次回收要扫完整条链表、却只回收几十个页，而整个回收过程都在持有 mmap_lock 的状态下进行，扫描期间的每一次放行都要等其它上千个线程用完时间片。" >}}
+![livelock 的成因：单次回收要扫完整条链表、却只回收几十个页，而整个回收过程都在持有 mmap_lock 的状态下进行，扫描期间的每一次放行都要等其它上千个线程用完时间片。](/images/posts/clickhouse/blog-0035-a-case-of-the-vanishing-cpu-a-linux-kernel-debugging-story/01-loop.svg)
 
 ## 能怎么修 {#what-can-be-done-to-fix-the-issue}
 

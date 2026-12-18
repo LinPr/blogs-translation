@@ -40,7 +40,7 @@ Grafana 那边也在积极开发，目标是让这类指标风格的查询能直
 
 下图示意这条查询链路：
 
-{{< figure src="/images/posts/grafana/285-whats-new-in-loki-v0-4-0/01-flow.svg" caption="Loki 只索引标签、不索引正文，因此「算指标」是在查询期对选中的 log stream 做聚合；v0.4.0 把它包装成 Prometheus 兼容接口，于是 Grafana 侧可以完全复用已有的指标面板与告警。" >}}
+![Loki 只索引标签、不索引正文，因此「算指标」是在查询期对选中的 log stream 做聚合；v0.4.0 把它包装成 Prometheus 兼容接口，于是 Grafana 侧可以完全复用已有的指标面板与告警。](/images/posts/grafana/285-whats-new-in-loki-v0-4-0/01-flow.svg)
 
 > 💡 **译注**：Loki 的「从日志算指标」和 Prometheus 的 recording rule 不是一回事。Prometheus 是**写入时**就把序列算好存下来；Loki v0.4.0 是**查询时**对匹配到的日志行做聚合，代价落在查询期。所以日志量越大、时间范围越宽，指标查询越慢，这也解释了后来 Loki 为什么要做查询分片与结果缓存。
 
@@ -52,7 +52,7 @@ Grafana 那边也在积极开发，目标是让这类指标风格的查询能直
 
 继续我优秀的段落衔接……如果你去看 [HTTP API](https://github.com/grafana/loki/blob/v0.4.0/docs/api.md) 文档，会看到新的 `/loki/api/v1/*` 端点。它们最终会取代已废弃的 `/api/prom/*` 端点。
 
-我们决定启用一套新端点，是因为要做 Prometheus 兼容的 API 就必须引入破坏性变更（具体来说，现有 API 里的 labels 格式为了兼容 [Prometheus](/oss/prometheus/?pg=whats-new-in-loki-v0-4-0&plcmt=in-text) 必须改）。我们也想顺带把 API 的路径和 JSON 模型整理一遍。
+我们决定启用一套新端点，是因为要做 Prometheus 兼容的 API 就必须引入破坏性变更（具体来说，现有 API 里的 labels 格式为了兼容 [Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-in-loki-v0-4-0&plcmt=in-text) 必须改）。我们也想顺带把 API 的路径和 JSON 模型整理一遍。
 
 在可预见的未来，`/api/prom/*` 端点会继续按今天的样子工作。不过你应该把它们视为已废弃，尽快开始迁移到 `/loki/api/v1/*`。
 

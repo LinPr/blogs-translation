@@ -17,7 +17,7 @@
 
 ## 导读
 
-时间过得真快，转眼已是四月！2025 年第一季度 [VictoriaMetrics Cloud](/products/cloud/) 带来了许多令人兴奋的更新。如果你参加了我们最近的[季度线上见面会](https://www.youtube.com/watch?v=33z8e6ZEeWk)，可能已经看到这些公告，以及 VictoriaMetrics 全家桶的其他改进。（全文分 6 个小节展开。）
+时间过得真快，转眼已是四月！2025 年第一季度 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 带来了许多令人兴奋的更新。如果你参加了我们最近的[季度线上见面会](https://www.youtube.com/watch?v=33z8e6ZEeWk)，可能已经看到这些公告，以及 VictoriaMetrics 全家桶的其他改进。（全文分 6 个小节展开。）
 
 ---
 
@@ -29,7 +29,7 @@
 
 呼声最高的功能之一来了！用户现在可以在 VictoriaMetrics Cloud 中创建和管理 **Organizations**。这意味着你可以邀请协作者、分配特定角色与权限，并以结构化的访问模型组织部署。这让团队协作、访问控制和可观测性协作的扩展都更容易。
 
-[](/blog/q1-2025-whats-new-victoriametrics-cloud/organizations.webp)新的 Organizations 布局
+[](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/organizations.webp)新的 Organizations 布局
 
 为了提升易用性，我们还重新设计了界面，把**组织相关设置**与**部署管理**清晰分开。新布局让你在监控环境中导航更直观。
 
@@ -39,7 +39,7 @@ VictoriaMetrics 长期支持 [OpenTelemetry](https://docs.victoriametrics.com/vi
 
 不过，我们这些靠从 Stack Overflow 复制粘贴长大的人（而不是靠 *ChatGPT*），真的很喜欢拿到能直接上手的代码片段，然后（也许某天）再去读文档。所以在 VictoriaMetrics Cloud 里打开[集成页面](https://console.victoriametrics.cloud/integrations/opentelemetry)，我们会一步步引导你。只要选好 `deployment` 和 `Access Token`，剩下的活儿我们全包。
 
-[](/blog/q1-2025-whats-new-victoriametrics-cloud/OpenTelemetryHelm.svg)基础的 OpenTelemetry Helm Chart 集成
+[](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/OpenTelemetryHelm.svg)基础的 OpenTelemetry Helm Chart 集成
 
 下面是一个以 deployment 模式运行、通过 Helm Chart 安装的 OpenTelemetry Collector 基础配置示例。它会抓取 Kubernetes 指标（用上了强大的 [Cluster Metrics Preset](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/#cluster-metrics-preset)），并发送到 VictoriaMetrics Cloud 实例。这个片段里 Bearer Token 与 endpoint 都只是示例（原因显而易见）。
 
@@ -107,7 +107,7 @@ image:
 
 对于想**自动化工作流**的用户，我们引入了若干新 API 端点，让你可以用程序管理云资源。完整文档见 [Swagger 格式](https://console.victoriametrics.cloud/api-docs)，或查看[这里的详细指南](https://docs.victoriametrics.com/victoriametrics-cloud/api/)。
 
-[](/blog/q1-2025-whats-new-victoriametrics-cloud/api.webp)VictoriaMetrics Cloud 新增的 API
+[](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/api.webp)VictoriaMetrics Cloud 新增的 API
 
 新端点包括访问通用基础设施数据，例如支持的云厂商、区域和实例类型。你还可以执行部署操作（列出、创建、更新、删除部署），并完整管理访问令牌，包括按需显示密钥和吊销令牌。
 
@@ -137,7 +137,7 @@ VictoriaMetrics UI 可以在 <https://play.victoriametrics.com/> 用示例数据
 
 对进阶用户，`Tools` 区块提供了用于分析查询性能的内置工具。**query analyzer** 会拆解执行细节，而我们在 MetricsQL 中的 **WITH** 模板功能让构建复杂查询更简单。你还能找到逐步讲解的**调试指标 relabeling** 示例，让可观测性里最吓人的部分也变得平易近人（甚至有趣！）。
 
-[](/blog/q1-2025-whats-new-victoriametrics-cloud/get_started_preview.webp)在 VictoriaMetrics Cloud 中探索指标
+[](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/get_started_preview.webp)在 VictoriaMetrics Cloud 中探索指标
 
 ## 其他改进
 
@@ -200,12 +200,12 @@ VictoriaMetrics UI 可以在 <https://play.victoriametrics.com/> 用示例数据
 
 > 💡 **译注**：文中提到的 `bearertokenauth` 是 OpenTelemetry Collector 的认证扩展（extension），它把 token 注入到 exporter 的请求头里；`otlphttp/cloud` 则是 OTLP over HTTP 的 exporter，`encoding: proto` 表示用 protobuf 而非 JSON 编码，`compression: gzip` 减少带宽。整套链路是：receiver 收 OTLP → pipeline 处理 → exporter 带着 Bearer Token 发到 VictoriaMetrics Cloud 的 `/opentelemetry` 端点。这正是 OTel Collector「receiver → processor → exporter」三段式 pipeline 的典型形态。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [roadmap](/blog/tags/roadmap/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
 
 ---
 

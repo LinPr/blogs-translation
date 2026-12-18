@@ -27,7 +27,7 @@
 
 > 💡 **译注**：follow-the-sun 指的是把值班按团队所在时区接力排布——亚太的人下班时欧洲的人接上，欧洲的人下班时美洲的人接上——这样任何一个时刻都有清醒的人在岗，而不是让同一批人熬夜。它和「远程办公」是两件事：远程只是把人挪到家里，follow-the-sun 要求交接有明确的文档与流程，否则信息会在时区交界处丢掉。这也解释了这封信为什么能给出「全天候」的承诺：这套班表在疫情之前就已经在跑了，不需要临时搭建。
 
-最后，从财务角度看，我们最近完成的[2400 万美元融资](/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=letter-to-our-customers-grafana-labs-and-covid-19&plcmt=in-text)让我们处于有利位置，既能保证长期稳定，也能继续支持我们业务所立足的开源项目与社区。
+最后，从财务角度看，我们最近完成的[2400 万美元融资](https://grafana.com/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=letter-to-our-customers-grafana-labs-and-covid-19&plcmt=in-text)让我们处于有利位置，既能保证长期稳定，也能继续支持我们业务所立足的开源项目与社区。
 
 如果你还有其他任何问题，请随时[联系我们](mailto:update@grafana.com)。我们一直在这里。
 

@@ -32,7 +32,7 @@ Kubernetes 的卷插件系统已经提供了很强的抽象，把块存储与文
 
 支撑这些特性的，是 Kubernetes 对工作负载可移植性的追求：Kubernetes 希望在分布式应用与底层集群之间建立一层抽象，使应用不必关心自己跑在哪种集群上，部署应用也不需要任何集群特定的知识。
 
-目前已经有 [`VolumeSnapshot`](/docs/concepts/storage/volume-snapshots/) API，可以给单个持久卷打快照，用于防止数据丢失或损坏。但还有一类快照能力是 `VolumeSnapshot` API 覆盖不到的。
+目前已经有 [`VolumeSnapshot`](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) API，可以给单个持久卷打快照，用于防止数据丢失或损坏。但还有一类快照能力是 `VolumeSnapshot` API 覆盖不到的。
 
 部分存储系统支持一致性组快照，允许在同一时间点对多个卷取快照，从而实现写入顺序上的一致性。这对拥有多个卷的应用很有价值。举例来说，某应用把数据放在一个卷、把日志放在另一个卷；如果数据卷和日志卷的快照是在不同时刻取的，那么应用就是不一致的，一旦灾难发生、从这个状态恢复，应用将无法正常工作。
 
@@ -123,8 +123,7 @@ snapshot-62abb5db7204ac6e4c1198629fec533f2a5d9d60ea1a25f594de0bf8866c7947-2023-0
 snapshot-2026811eb9f0787466171fe189c805a22cdb61a326235cd067dc3a1ac0104900-2023-04-26-2.20.4
 ```
 
-{{< figure src="/images/posts/kubernetes/511-kubernetes-1-27-volume-group-snapshot-alpha/01-group-snapshot-api.svg"
-    caption="卷组快照的控制面链路：用户创建 VolumeGroupSnapshot，snapshot controller 生成一对一的 VolumeGroupSnapshotContent，external-snapshotter sidecar 再把它翻译成对 CSI 驱动的调用。" >}}
+![卷组快照的控制面链路：用户创建 VolumeGroupSnapshot，snapshot controller 生成一对一的 VolumeGroupSnapshotContent，external-snapshotter sidecar 再把它翻译成对 CSI 驱动的调用。](/images/posts/kubernetes/511-kubernetes-1-27-volume-group-snapshot-alpha/01-group-snapshot-api.svg)
 
 ### 如何用组快照在 Kubernetes 中恢复
 

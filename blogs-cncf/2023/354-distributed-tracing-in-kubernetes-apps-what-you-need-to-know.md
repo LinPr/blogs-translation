@@ -67,8 +67,7 @@ DevOps 团队和 SRE 经常借助分布式追踪来获得所需的洞察，以�
 
 分布式追踪沿着请求在这套复杂交互系统中的路径行进。它给出的是容器、Pod、节点乃至集群内部或外部被触发的那些微服务或动作的**顺序与耗时**。可以看看下面这个期望的结果是如何实现的（原文此处配有一张分布式系统的示意图，但该图未随正文一同提供，下图用瀑布视图说明同一件事）：
 
-{{< figure src="/images/posts/cncf/354-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/02-span-waterfall.svg"
-    caption="一条 trace 的瀑布视图：父 span 覆盖整段请求，子 span 是它内部的具体操作，时间轴上的偏移与长度直接暴露瓶颈在哪一跳。" >}}
+![一条 trace 的瀑布视图：父 span 覆盖整段请求，子 span 是它内部的具体操作，时间轴上的偏移与长度直接暴露瓶颈在哪一跳。](/images/posts/cncf/354-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/02-span-waterfall.svg)
 
 原文那张图是一个分布式系统的简化表示：每个微服务都有自己的 API，每个微服务位于自己的 Pod 中，另有一个外部数据库，每一条连线代表一次交互。这里用到的其他概念是 span 与 trace context——例如，一条 trace 里到底包含什么？以下是关于 span 与 trace context 的一些补充背景：
 
@@ -92,8 +91,7 @@ DevOps 团队和 SRE 经常借助分布式追踪来获得所需的洞察，以�
 
 下图把这四个组件串成一条链路：
 
-{{< figure src="/images/posts/cncf/354-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/01-tracing-components.svg"
-    caption="分布式追踪的四段式链路：埋点产出 span，管道负责缓冲与路由，存储后端落盘，可视化层负责把三种信号对齐。" >}}
+![分布式追踪的四段式链路：埋点产出 span，管道负责缓冲与路由，存储后端落盘，可视化层负责把三种信号对齐。](/images/posts/cncf/354-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/01-tracing-components.svg)
 
 > ### 开源的分布式追踪标准
 >

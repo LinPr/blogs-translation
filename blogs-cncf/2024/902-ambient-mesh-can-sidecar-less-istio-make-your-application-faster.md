@@ -72,8 +72,7 @@ Ambient：100 RPS 打到 details 服务
 
 当你的应用处于 ambient mesh 中时，负载请求先经过一个轻量的本地节点代理，叫做 [ztunnel](https://istio.io/latest/docs/ambient/overview/#ztunnel)，然后到目的端的 ztunnel，再往后到服务本身。
 
-{{< figure src="/images/posts/cncf/902-ambient-mesh-can-sidecar-less-istio-make-your-application-faster/01-ambient-path.svg"
-    caption="ambient 模式的请求路径：客户端与服务端节点各有一个 ztunnel，两者之间用 HTTP CONNECT 建隧道，应用本身仍是明文 HTTP。" >}}
+![ambient 模式的请求路径：客户端与服务端节点各有一个 ztunnel，两者之间用 HTTP CONNECT 建隧道，应用本身仍是明文 HTTP。](/images/posts/cncf/902-ambient-mesh-can-sidecar-less-istio-make-your-application-faster/01-ambient-path.svg)
 
 details 服务用的是 HTTP/1.1 和 Ruby 的 WEBrick 库，而我们在较老或配置不佳的 HTTP 库里见过糟糕的连接管理与 keep-alive 行为。我的第一个假设是：当客户端和服务端在不同节点上时，如果应用没有使用高效的 HTTP/2 连接，经过客户端与服务端两侧的 ztunnel 代理反而可能更快。ztunnel 使用连接池和 [HTTP Connect](https://en.wikipedia.org/wiki/HTTP_tunnel) 在节点之间建立安全隧道，从而在负载下利用并行和 HTTP/2 的流多路复用。
 
@@ -185,8 +184,7 @@ write(19, "GET /details/0 HTTP/1.1\r\nHost: d"..., 118) = 118
 
 下图示意这个合并过程：
 
-{{< figure src="/images/posts/cncf/902-ambient-mesh-can-sidecar-less-istio-make-your-application-faster/02-syscall-coalesce.svg"
-    caption="同样两次应用层 write，无 mesh 时对端要两次 read；经 ztunnel 合并成一次网络写后，对端只需一次 read，fortio 侧系统调用总数减少约 60%。" >}}
+![同样两次应用层 write，无 mesh 时对端要两次 read；经 ztunnel 合并成一次网络写后，对端只需一次 read，fortio 侧系统调用总数减少约 60%。](/images/posts/cncf/902-ambient-mesh-can-sidecar-less-istio-make-your-application-faster/02-syscall-coalesce.svg)
 
 在上面的测试场景中，我观察到启用 ambient 后 fortio 服务的总系统调用数减少了 60%。这***非常***可观，也解释了大部分的时延改善，以及 ambient 下 fortio pod 峰值时刻约 25% 的 CPU 下降。系统调用的减少足以超过 mTLS 与 ztunnel 其他特性带来的成本。我预计这种模式在企业里相当常见——有些 HTTP 库和应用在缓冲与 flush 上做得很好，有些则不是。这往往与应用的年龄以及它所依赖的 SDK 有关。
 

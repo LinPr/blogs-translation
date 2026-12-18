@@ -60,8 +60,7 @@ SOC 2、ISO 27001 这类安全标准，是为源代码构建一套完整 DevOps 
 
 这里值得提一下所有云服务商都遵循的[共享责任模型](https://gitprotect.io/blog/github-shared-responsibility-model-and-source-code-protection/)概念。按照这个模型，服务商负责**整个平台**的备份（让服务在灾难发生时能平稳运行），而客户应当负责自己的 GitHub、Atlassian 与 GitLab 环境，以及在**账号级别**保护其数据。
 
-{{< figure src="/images/posts/cncf/355-devops-backup-use-case-how-to-build-a-backup-strategy-for-github-gitlab-bitbucket-or-jira-data/02-shared-responsibility.svg"
-    caption="共享责任模型划出的边界：服务商备份的是平台本身，账号里的仓库、元数据与项目数据仍属于客户的备份责任。" >}}
+![共享责任模型划出的边界：服务商备份的是平台本身，账号里的仓库、元数据与项目数据仍属于客户的备份责任。](/images/posts/cncf/355-devops-backup-use-case-how-to-build-a-backup-strategy-for-github-gitlab-bitbucket-or-jira-data/02-shared-responsibility.svg)
 
 因此，你的 DevOps 备份不仅要包含仓库，还要包含对源代码开发、协作效率与沟通至关重要的元数据。
 
@@ -79,8 +78,7 @@ GitHub、GitLab 或 Atlassian 的默认数据保留期通常只有 30 到 365 �
 
 要让重要数据能抵御任何故障事件，你应该考虑 3-2-1 备份原则。按这条原则，你至少要有三份副本，分布在不少于 2 个不同的存储实例上，其中一份应在异地。这样，即使你无法访问其中一个存储实例，也总有机会从存放数据的另一个存储中启动恢复。
 
-{{< figure src="/images/posts/cncf/355-devops-backup-use-case-how-to-build-a-backup-strategy-for-github-gitlab-bitbucket-or-jira-data/01-321-rule.svg"
-    caption="3-2-1 原则落到 DevOps 数据上：同一份仓库与元数据产生三份副本，分处两种存储介质，且至少一份在异地。" >}}
+![3-2-1 原则落到 DevOps 数据上：同一份仓库与元数据产生三份副本，分处两种存储介质，且至少一份在异地。](/images/posts/cncf/355-devops-backup-use-case-how-to-build-a-backup-strategy-for-github-gitlab-bitbucket-or-jira-data/01-321-rule.svg)
 
 正因如此，「能把数据备份到多个位置」这项能力将来会帮到你。所以，多存储兼容是数据备份策略中一个重要方面。
 

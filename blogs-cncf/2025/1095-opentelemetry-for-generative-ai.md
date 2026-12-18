@@ -37,8 +37,7 @@ LLM 应用最难排查的不是「服务挂了」，而是「回答不对、越�
 
 同一次模型调用会被拆解到三条不同的管道上，各自承载不同类型的观测数据：
 
-{{< figure src="/images/posts/cncf/1095-opentelemetry-for-generative-ai/01-three-signals.svg"
-    caption="一次调用拆成三类信号：Trace 记录本次交互的参数与结果，Metric 聚合整体消耗，Event 才承载 prompt 与 response 原文。" >}}
+![一次调用拆成三类信号：Trace 记录本次交互的参数与结果，Metric 聚合整体消耗，Event 才承载 prompt 与 response 原文。](/images/posts/cncf/1095-opentelemetry-for-generative-ai/01-three-signals.svg)
 
 ### Traces：追踪模型交互
 

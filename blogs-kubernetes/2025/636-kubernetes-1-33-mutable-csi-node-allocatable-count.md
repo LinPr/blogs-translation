@@ -47,7 +47,7 @@ Kubernetes v1.33 引入了一个名为 *mutable CSI node allocatable count* 的 
 - **周期性更新**：CSI 驱动指定一个间隔，定期刷新节点的可分配容量。
 - **响应式更新**：当卷挂载因资源耗尽（`ResourceExhausted` 错误）而失败时，立即触发一次更新。
 
-{{< figure src="/images/posts/kubernetes/636-kubernetes-1-33-mutable-csi-node-allocatable-count/01-update-loop.svg" caption="两条纠正路径：定时器按 nodeAllocatableUpdatePeriodSeconds 触发周期性刷新，挂载失败则以 ResourceExhausted 为信号触发即时刷新，最终都会刷新节点上报的可分配卷数量。" >}}
+![两条纠正路径：定时器按 nodeAllocatableUpdatePeriodSeconds 触发周期性刷新，挂载失败则以 ResourceExhausted 为信号触发即时刷新，最终都会刷新节点上报的可分配卷数量。](/images/posts/kubernetes/636-kubernetes-1-33-mutable-csi-node-allocatable-count/01-update-loop.svg)
 
 > 💡 **译注**：为什么「挂载失败时顺手纠正一次」比单纯的定时刷新更关键？因为定时刷新有间隔（最小 10 秒），而容量是在挂载那一刻被真实消耗的。如果驱动只在定时器上将数字改小，中间这段时间里调度器仍会继续往这台节点上塞 Pod，形成一串本可避免的 `ContainerCreating`。把失败当作容量信号的副作用是：错误路径上的那次徒劳挂载，恰好成了最实时的探针。
 

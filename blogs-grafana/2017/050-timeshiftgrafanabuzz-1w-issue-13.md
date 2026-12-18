@@ -34,7 +34,7 @@
 
 之所以说「重点在查询编辑器」，是因为 Grafana 的取数路径是这样的：面板刷新时，Grafana 把你在编辑器里写的东西拼成一条查询发给数据源，拿回时序再画。所以编辑器决定了「你能多容易地表达想要的查询」，而面板只决定「拿回来的数据长什么样」。
 
-{{< figure src="/images/posts/grafana/050-timeshiftgrafanabuzz-1w-issue-13/01-query-path.svg" caption="Grafana 的取数路径：查询编辑器负责把人的意图翻译成数据源的原生查询，后端按时间范围聚合后返回，面板只做渲染。4.5 改的是链路最左端那一格。" >}}
+![Grafana 的取数路径：查询编辑器负责把人的意图翻译成数据源的原生查询，后端按时间范围聚合后返回，面板只做渲染。4.5 改的是链路最左端那一格。](/images/posts/grafana/050-timeshiftgrafanabuzz-1w-issue-13/01-query-path.svg)
 
 > 💡 **译注**：为什么「查询编辑器」比「新面板」更值得升级？因为 Grafana 本身不存指标，它每次刷新都要向数据源现场查询——查询写不出来，再多可视化选项也没用。而 Prometheus、Elasticsearch、MySQL 三者的查询语言完全不同（PromQL / Lucene+DSL / SQL），编辑器要把同一套「选指标、选聚合、选分组」的交互映射到三种语法上，这也是每改一次就要小心回归的地方。所以 4.5 的改动实质上是把「跨数据源的一致性」往前推了一步：你在一个数据源里学会的查询写法，换到另一个数据源时不用从头学。
 
@@ -72,7 +72,7 @@
 
 Gnocchi 的这个更新值得单独说清楚，因为「reaggregation」很容易被理解成「把数据还原回原始精度再算」——它做不到，也无意于此。下图是 Gnocchi 的两段聚合：
 
-{{< figure src="/images/posts/grafana/050-timeshiftgrafanabuzz-1w-issue-13/02-gnocchi-reaggregation.svg" caption="Gnocchi 写入时按 archive policy 预聚合，落到存储里的已经是聚合结果；reaggregation 是在这层粗粒度数据上再聚一次，而不是回到原始点重算。" >}}
+![Gnocchi 写入时按 archive policy 预聚合，落到存储里的已经是聚合结果；reaggregation 是在这层粗粒度数据上再聚一次，而不是回到原始点重算。](/images/posts/grafana/050-timeshiftgrafanabuzz-1w-issue-13/02-gnocchi-reaggregation.svg)
 
 > 💡 **译注**：两段聚合的差别在于「可交换性」。均值可以再求均值，但前提是各段权重一致——把 1 年的 10 分钟均值和 1 小时的 10 分钟均值直接平均，得到的是「各时段等权」的结果，不是「全年等权」。这就是预聚合的代价：省掉了存储和写入计算，代价是精度和权重信息一并丢失，查询时只能在已有粒度上做二次聚合。所以面对 Gnocchi 这类预聚合后端，筛选查范围时要优先选那些能从粗粒度直接答出来的问题。
 
@@ -113,7 +113,7 @@ Gnocchi 的这个更新值得单独说清楚，因为「reaggregation」很容�
 
 我们一直在琢磨怎么把这本周报做得更好。欢迎在本文下方留言，或者去我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_13&pg=timeshiftgrafanabuzz-1w-issue-13&plcmt=in-text)发帖。帮我们把这本周报越做越好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_13&pg=timeshiftgrafanabuzz-1w-issue-13&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_13&pg=timeshiftgrafanabuzz-1w-issue-13&plcmt=in-text)。
 
 ## 总结
 

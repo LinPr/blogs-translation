@@ -23,13 +23,13 @@
 
 ## 从 dashboard 导入失败说起
 
-[Grafana 官网](/dashboards?pg=everything-you-need-to-know-about-monitoring-mixins&plcmt=in-text)上有大量社区构建的优秀 dashboard，我们也让分享和下载变得前所未有的容易。但用户导入一个 dashboard 之后发现它根本跑不起来，这种情况并不罕见——原因就是标签对不上。随 etcd 这类软件一起发布的 Prometheus 告警也有同样的问题。
+[Grafana 官网](https://grafana.com/dashboards?pg=everything-you-need-to-know-about-monitoring-mixins&plcmt=in-text)上有大量社区构建的优秀 dashboard，我们也让分享和下载变得前所未有的容易。但用户导入一个 dashboard 之后发现它根本跑不起来，这种情况并不罕见——原因就是标签对不上。随 etcd 这类软件一起发布的 Prometheus 告警也有同样的问题。
 
-那要怎么修？Tom Wilkie 是 [Prometheus](/oss/prometheus/?pg=everything-you-need-to-know-about-monitoring-mixins&plcmt=in-text) 开发者、也是 Grafana 的产品副总裁，他最近在慕尼黑 [PromCon](http://promcon.io/) 上做了一场关于 monitoring mixins 的演讲。Mixin 是把某个特定软件相关的 Grafana dashboard 模板与 Prometheus 告警打包在一起的方案。前提很朴素：「Dashboard 和 alert 不应对标签持有观点；标签应当是配置，是你能喂给 dashboard 和 alert 的东西。」Wilkie 说，「我们需要一套流程：alert 和 dashboard 不仅不能假设查询里用到的标签集，还要能动态注入这些标签，同时能跟上上游的变更。」
+那要怎么修？Tom Wilkie 是 [Prometheus](https://grafana.com/oss/prometheus/?pg=everything-you-need-to-know-about-monitoring-mixins&plcmt=in-text) 开发者、也是 Grafana 的产品副总裁，他最近在慕尼黑 [PromCon](http://promcon.io/) 上做了一场关于 monitoring mixins 的演讲。Mixin 是把某个特定软件相关的 Grafana dashboard 模板与 Prometheus 告警打包在一起的方案。前提很朴素：「Dashboard 和 alert 不应对标签持有观点；标签应当是配置，是你能喂给 dashboard 和 alert 的东西。」Wilkie 说，「我们需要一套流程：alert 和 dashboard 不仅不能假设查询里用到的标签集，还要能动态注入这些标签，同时能跟上上游的变更。」
 
 下图是 mixin 从模板到产物的链路：
 
-{{< figure src="/images/posts/grafana/115-everything-you-need-to-know-about-monitoring-mixins/01-flow.svg" caption="mixin 只提供模板，标签由你的 config 覆盖，经 Jsonnet 渲染后输出 Prometheus 告警 YAML 与 Grafana 面板 JSON。" >}}
+![mixin 只提供模板，标签由你的 config 覆盖，经 Jsonnet 渲染后输出 Prometheus 告警 YAML 与 Grafana 面板 JSON。](/images/posts/grafana/115-everything-you-need-to-know-about-monitoring-mixins/01-flow.svg)
 
 ## ~~Yaml~~~~JSON~~~~jinja~~~~Go~~~~Python~~ Jsonnet
 

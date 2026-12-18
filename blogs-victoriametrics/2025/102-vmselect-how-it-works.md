@@ -21,12 +21,12 @@
 
 ---
 
-1. [VictoriaMetrics 的 Agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：保留、合并、去重……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当指标遇上 **vminsert**：一个数据投递的故事](/blog/vminsert-how-it-works/)
-5. [vmstorage 的 IndexDB 如何工作？](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
+1. [VictoriaMetrics 的 Agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：保留、合并、去重……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当指标遇上 **vminsert**：一个数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [vmstorage 的 IndexDB 如何工作？](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
 7. 深入 vmselect：VictoriaMetrics 的查询处理引擎
 
 ## 接收请求
@@ -56,7 +56,7 @@ vmselect 通过以下 HTTP 路径处理范围查询请求：
 - **Lookback delta（回看窗口）**：由 `-search.maxLookback` 控制，也可用 `max_lookback` 参数按请求设置。两者都没设时，vmselect 会根据数据自动决定取值。
 - **Step（步长）**：如果没提供 `step` 参数，vmselect 默认使用 5 分钟。通常 Grafana 或 [vmui](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/master/app/vmui) 这类查询编辑器会替你处理。
 
-不清楚 *lookback delta* 或 *step* 是什么意思？请参阅[即时查询与范围查询详解](/blog/prometheus-monitoring-instant-range-query/)。
+不清楚 *lookback delta* 或 *step* 是什么意思？请参阅[即时查询与范围查询详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)。
 
 ## 解析查询
 
@@ -258,13 +258,13 @@ vmselect 最多使用系统内存的 60%（`-memory.allowedPercent`）来完成�
 
 如果你发现任何过时内容或有疑问，欢迎在 [X (@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [indexdb](/blog/tags/indexdb/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [indexdb](https://victoriametrics.com/blog/tags/indexdb/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

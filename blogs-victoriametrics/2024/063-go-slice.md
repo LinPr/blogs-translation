@@ -29,7 +29,7 @@
 
 有经验的 Go 开发者把 slice 理解成指向数组的指针，但这里有个陷阱：那个指针可能在你不注意的时候改变，如果你没有完全理解 slice 的工作方式，它就会变得很难缠。本文我们会从基础讲到 slice 如何增长、如何在内存中分配。
 
-在深入细节之前，我建议先看看[数组是怎么工作的](/blog/go-array/)。
+在深入细节之前，我建议先看看[数组是怎么工作的](https://victoriametrics.com/blog/go-array/)。
 
 ## Slice 的结构
 
@@ -116,7 +116,7 @@ func main() {
 
 Slice 及其底层数组
 
-如果你看过之前关于[数组](/blog/go-array/)的文章，你会明白元素在数组中如何存储。真正发生的事情是：slice 直接指向 `array[1]`。
+如果你看过之前关于[数组](https://victoriametrics.com/blog/go-array/)的文章，你会明白元素在数组中如何存储。真正发生的事情是：slice 直接指向 `array[1]`。
 
 第二种证明方式是用 `unsafe.SliceData` 获取 slice 底层数组的指针：
 
@@ -499,7 +499,7 @@ func arrayOnHeap(n int) {
 
 使用 `sync.Pool` 是个好选择，因为我们可以为相同用途复用 slice 的底层数组，并期望任务大小相同。在把 slice 放回池之前，把它的长度设为 0（`slice = slice[:0]`），这样下次你就可以自然地使用 `append()`。
 
-有一篇文章：[Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)，你可能会感兴趣。
+有一篇文章：[Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)，你可能会感兴趣。
 
 ```
      slice header（栈上）
@@ -530,14 +530,14 @@ func arrayOnHeap(n int) {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [Go Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Go Sync Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What Is It?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [Go Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Go Sync Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What Is It?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -545,9 +545,9 @@ func arrayOnHeap(n int) {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [slice](/blog/tags/slice/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [slice](https://victoriametrics.com/blog/tags/slice/)
 
 ---
 

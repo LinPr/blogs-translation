@@ -129,8 +129,7 @@ Rodda 建议：「使用一个正规的安全工具，比如采用[零信任思�
 
 下图把这五类错误与它们各自的缓解手段排在一起，可以看到每条缓解措施都对应着一个具体的配置对象或工具，而不是泛泛的建议：
 
-{{< figure src="/images/posts/cncf/1190-these-kubernetes-mistakes-will-make-you-an-easy-target-for-hackers/01-mistake-map.svg"
-    caption="五类高频错误与其缓解手段：认证/RBAC、网络策略、运行时监控、服务暴露、版本与组件加固，各自的落点是具体配置对象。" >}}
+![五类高频错误与其缓解手段：认证/RBAC、网络策略、运行时监控、服务暴露、版本与组件加固，各自的落点是具体配置对象。](/images/posts/cncf/1190-these-kubernetes-mistakes-will-make-you-an-easy-target-for-hackers/01-mistake-map.svg)
 
 ## 版本漂移、过时的 Kubernetes 与拼凑起来的漏洞
 

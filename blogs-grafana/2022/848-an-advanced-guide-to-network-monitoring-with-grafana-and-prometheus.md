@@ -30,7 +30,7 @@ SNMP 是网络设备监控的事实标准，也是新手最容易卡住的一环
 
 ## 配置 snmp_exporter
 
-乍看之下 snmp_exporter 有点吓人。我们在这里试着把它讲明白。（如果你想要的是入门指南，请看我们之前那篇关于 SNMP 与 Grafana 入门的[文章](/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。）
+乍看之下 snmp_exporter 有点吓人。我们在这里试着把它讲明白。（如果你想要的是入门指南，请看我们之前那篇关于 SNMP 与 Grafana 入门的[文章](https://grafana.com/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。）
 
 **运行 snmp_exporter 需要三个主要组件：**
 
@@ -142,8 +142,7 @@ level=info ts=2021-01-22T21:18:56.059Z caller=main.go:92 msg="Config written" fi
 
 下图示意这三个组件在这条链路上的位置：
 
-{{< figure src="/images/posts/grafana/848-an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus/01-snmp-exporter-chain.svg"
-    caption="generator 只在配置阶段跑一次，把 MIB 编译成 snmp.yml；运行时是 Prometheus 带 target 参数抓 snmp_exporter，由它代问设备。" >}}
+![generator 只在配置阶段跑一次，把 MIB 编译成 snmp.yml；运行时是 Prometheus 带 target 参数抓 snmp_exporter，由它代问设备。](/images/posts/grafana/848-an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus/01-snmp-exporter-chain.svg)
 
 ## 运行 snmp_exporter
 
@@ -192,11 +191,11 @@ level=info ts=2021-01-22T21:18:56.059Z caller=main.go:92 msg="Config written" fi
 
 ## 结语
 
-希望这是一份足够好上手的网络设备监控指南，也希望我们真的把 snmp_exporter 和 generator 讲明白了，让你现在就能开始监控自己的网络设备！你也可以看看我们那篇用 SNMP mixin 和 Grafana 做的[网络监控入门指南](/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。
+希望这是一份足够好上手的网络设备监控指南，也希望我们真的把 snmp_exporter 和 generator 讲明白了，让你现在就能开始监控自己的网络设备！你也可以看看我们那篇用 SNMP mixin 和 Grafana 做的[网络监控入门指南](https://grafana.com/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。
 
-我要特别感谢两位出色的同事 Eldin Nikocevic 和 Richard “RichiH” Hartmann 对本文的贡献！如果你有兴趣加入我们的 solutions engineer 或 customer success engineer 团队，帮助用户走完他们的可观测性旅程，请看看[招聘页面](/about/careers/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。
+我要特别感谢两位出色的同事 Eldin Nikocevic 和 Richard “RichiH” Hartmann 对本文的贡献！如果你有兴趣加入我们的 solutions engineer 或 customer success engineer 团队，帮助用户走完他们的可观测性旅程，请看看[招聘页面](https://grafana.com/about/careers/?pg=an-advanced-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)。
 
-*上手 Prometheus 与 Grafana 最省事的方式是[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)。我们的永久免费额度现在包含 10K 条 metrics series、50GB 日志与 50GB traces。[立即免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
+*上手 Prometheus 与 Grafana 最省事的方式是[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)。我们的永久免费额度现在包含 10K 条 metrics series、50GB 日志与 50GB traces。[立即免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
 
 ## 总结
 

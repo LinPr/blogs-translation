@@ -28,7 +28,7 @@
 
 ## Workloads API 正式 GA
 
-我们很高兴地宣布 [apps/v1 Workloads API](/docs/reference/workloads-18-19/) 正式可用（GA），并且现在默认启用。Apps Workloads API 把 DaemonSet、Deployment、ReplicaSet 和 StatefulSet 这几个 API 归到一起，构成 Kubernetes 中长期运行的无状态与有状态工作负载的基础。注意 Batch Workloads API（Job 与 CronJob）不属于这次工作，它们会有独立的通往 GA 稳定性的路径。
+我们很高兴地宣布 [apps/v1 Workloads API](https://kubernetes.io/docs/reference/workloads-18-19/) 正式可用（GA），并且现在默认启用。Apps Workloads API 把 DaemonSet、Deployment、ReplicaSet 和 StatefulSet 这几个 API 归到一起，构成 Kubernetes 中长期运行的无状态与有状态工作负载的基础。注意 Batch Workloads API（Job 与 CronJob）不属于这次工作，它们会有独立的通往 GA 稳定性的路径。
 
 Deployment 与 ReplicaSet 是 Kubernetes 中最常用的两个对象，在经过一年多真实环境使用与反馈后，现在稳定下来了。[SIG Apps](https://github.com/kubernetes/community/tree/master/sig-apps) 把这一过程中的经验应用到了所有四类资源上，使 DaemonSet 与 StatefulSet 也得以一同毕业。v1（GA）这个标识意味着生产级加固与就绪，并附带长期向后兼容的保证。
 
@@ -36,7 +36,7 @@ Deployment 与 ReplicaSet 是 Kubernetes 中最常用的两个对象，在经过
 
 ## Windows 支持（beta）
 
-Kubernetes 最初是为 Linux 系统开发的，但随着用户在规模化场景下体会到容器编排的好处，我们看到了让 Kubernetes 运行 Windows 工作负载的需求。支持 Windows Server 的工作大约在 12 个月前正式启动。[SIG-Windows](https://github.com/kubernetes/community/tree/master/sig-windows) 现在已经把这个特性提升到 beta 状态，也就是说我们可以去评估它的[使用方式](/docs/getting-started-guides/windows/)。
+Kubernetes 最初是为 Linux 系统开发的，但随着用户在规模化场景下体会到容器编排的好处，我们看到了让 Kubernetes 运行 Windows 工作负载的需求。支持 Windows Server 的工作大约在 12 个月前正式启动。[SIG-Windows](https://github.com/kubernetes/community/tree/master/sig-windows) 现在已经把这个特性提升到 beta 状态，也就是说我们可以去评估它的[使用方式](https://kubernetes.io/docs/getting-started-guides/windows/)。
 
 ## 存储增强
 
@@ -59,7 +59,7 @@ Kubernetes 1.9 引入了 Container Storage Interface（CSI）的 [alpha 实现](
 
 ## 可用性
 
-Kubernetes 1.9 可以[从 GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.9.0)。想开始用 Kubernetes，可以看这些[交互式教程](/docs/tutorials/kubernetes-basics/)。
+Kubernetes 1.9 可以[从 GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.9.0)。想开始用 Kubernetes，可以看这些[交互式教程](https://kubernetes.io/docs/tutorials/kubernetes-basics/)。
 
 ## 发布团队
 

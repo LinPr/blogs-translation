@@ -29,7 +29,7 @@
 
 下面这张图把 1.1 的四层改动叠在一起看，四层都指向同一个目标：让查询可组合。
 
-{{< figure src="/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/03-layers.svg" caption="从存储层到函数层：每一层的改动都在减少「想表达的意思」与「能写出来的查询」之间的落差。" >}}
+![从存储层到函数层：每一层的改动都在减少「想表达的意思」与「能写出来的查询」之间的落差。](/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/03-layers.svg)
 
 ## Tagging！
 
@@ -37,13 +37,13 @@
 
 传统上，Graphite 里的 series 是用一套层级命名方案来标识的，靠点号分隔的段（node）组成。这套方案很好用，也很容易映射到 whisper 那样的层级文件树；但它要求用户知道每一段代表什么，而且因为一切都建立在段在层级中的位置之上，想修改或扩展命名方案就非常困难。
 
-tag 系统让用户可以把 series 的信息编码成一组 `tag=value` 对，这些对与 series 名称一起唯一标识一条 series；查询时也不再需要根据特定段的位置去拼 glob 选择器，而是直接写基于 tag 的匹配表达式。这与 [Prometheus](https://prometheus.io/) 用的体系大体相似，也意味着可以让 Graphite 充当 [Prometheus](/oss/prometheus/?pg=graphite-1-1-teaching-an-old-dog-new-tricks&plcmt=in-text) 采集指标的长期存储后端，并且完整支持 tag。
+tag 系统让用户可以把 series 的信息编码成一组 `tag=value` 对，这些对与 series 名称一起唯一标识一条 series；查询时也不再需要根据特定段的位置去拼 glob 选择器，而是直接写基于 tag 的匹配表达式。这与 [Prometheus](https://prometheus.io/) 用的体系大体相似，也意味着可以让 Graphite 充当 [Prometheus](https://grafana.com/oss/prometheus/?pg=graphite-1-1-teaching-an-old-dog-new-tricks&plcmt=in-text) 采集指标的长期存储后端，并且完整支持 tag。
 
 使用 tag 时，series 名称用新的 tagged carbon 格式书写：`name;tag1=value1;tag2=value2`。这个格式对大多数现有 carbon 工具向后兼容，只要改一下指标名就能让既有工具产出 tagged 指标。[OpenMetrics 格式](https://github.com/RichiH/OpenMetrics/blob/master/metric_exposition_format.md)也支持写入，内部会被归一化成标准的 Graphite 格式。
 
 下图示意 tag 的写入与查询两条路径：
 
-{{< figure src="/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/01-flow.svg" caption="写入时 carbon 维护 TagDB 索引，查询时 seriesByTag 先查索引拿到 series 列表再取数——两条路径在索引处分开，所以查询不必遍历指标树。" >}}
+![写入时 carbon 维护 TagDB 索引，查询时 seriesByTag 先查索引拿到 series 列表再取数——两条路径在索引处分开，所以查询不必遍历指标树。](/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/01-flow.svg)
 
 关键在于两边是分开的：数据仍然按名字落在 whisper 里，tag 只活在索引中。
 
@@ -126,7 +126,7 @@ SeriesFunctions = {
 
 从 0.9 到 1.0 最大的改动之一是重写集群代码，而在 1.1.1 里这一过程又往前走了一步，目标是优化 Graphite 在集群部署下的性能。过去很常见的情况是：一个请求要求前端节点多次向后端节点发请求，先找出匹配的 series，再去取数据；而处理 remote 与 local series 的代码也过于复杂。1.1.1 换了新做法：所有 render 数据请求在内部走同一条路径，多个后端节点各自单独处理，而不再被归并成一个 finder。这大幅简化了代码库，更容易理解和推理，同时让 finder 的设计灵活得多。这些改动之后，render 请求现在对每个后端节点只需一次内部请求就能应答，并且 remote 与 local 数据的请求全部并行执行。
 
-{{< figure src="/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/02-compare.svg" caption="1.0 的分组 finder 需要前端节点两次往返，1.1.1 把每个后端节点拆成独立 finder 并并行取数。" >}}
+![1.0 的分组 finder 需要前端节点两次往返，1.1.1 把每个后端节点拆成独立 finder 并并行取数。](/images/posts/grafana/070-graphite-1-1-teaching-an-old-dog-new-tricks/02-compare.svg)
 
 为了保持 Graphite 横向扩展的能力，tag 系统在集群环境下也能无缝工作：每个节点负责自己上面存的那些 series。通过 `seriesByTag` 加载 tagged series 的调用会被扇出到各后端节点，结果在查询节点上合并——与非 tagged series 的流程完全一致。
 

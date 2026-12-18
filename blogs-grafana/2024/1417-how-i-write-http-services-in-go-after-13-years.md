@@ -692,7 +692,7 @@ func waitForReady(
 
 在更大的项目或更大的组织里 —— 尤其是 Grafana Labs 这样的组织 —— 你经常会遇到影响这些决策的具体技术选型。gRPC 就是个好例子。当已经有既定模式和成熟经验，或者有其他被广泛使用的工具或抽象时，你往往会做出「随大流」的务实选择 —— 不过我猜（或者说希望？）本文对你仍有些许用处。
 
-我的本职工作是和 Grafana Labs 内一支有才华的团队一起构建新的 [Grafana IRM](/products/cloud/irm/?pg=how-i-write-http-services-in-go-after-13-years&plcmt=in-text) 套件。本文讨论的这些模式帮助我们交付人们可以信赖的工具。「再多讲讲这些好工具！」—— 我听见你对着显示器尖叫。
+我的本职工作是和 Grafana Labs 内一支有才华的团队一起构建新的 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=how-i-write-http-services-in-go-after-13-years&plcmt=in-text) 套件。本文讨论的这些模式帮助我们交付人们可以信赖的工具。「再多讲讲这些好工具！」—— 我听见你对着显示器尖叫。
 
 大多数人用 Grafana 可视化系统的运行状况，而通过 Grafana Alerting，当指标超出可接受边界时他们会收到通知。借助 Grafana OnCall，你的值班表与升级规则能自动化「在出问题时找到对的人」这一过程。
 
@@ -737,7 +737,7 @@ Grafana Incident 让你管理那些不可避免的「全员上阵」时刻 —�
 
 > 💡 **译注**：为什么把 `os.Getenv` 作为函数参数传进去，比在代码里直接调 `os.Getenv` 更好？因为前者能在测试里替换成一个「假的」函数，从而让测试并行跑（`t.Parallel()`）；而如果用 `t.Setenv` 改真实环境变量，Go 会禁止该测试并行执行，因为环境变量是进程级全局状态。同理，`time.Now`、`os.Exit` 这类东西只要作为依赖注入，就能摆脱全局副作用。这正是文中反复强调「远离全局作用域数据」的实际收益——可测试性不是额外的工作，而是这种结构自然带来的结果。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

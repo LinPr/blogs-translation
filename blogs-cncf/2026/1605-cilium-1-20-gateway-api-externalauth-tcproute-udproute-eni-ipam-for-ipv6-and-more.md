@@ -277,8 +277,7 @@ spec:
 - `302`：重定向调用方，例如重定向到 SSO 登录页。
 - `401 或 403`：在 gateway 处阻断请求。
 
-{{< figure src="/images/posts/cncf/1605-cilium-1-20-gateway-api-externalauth-tcproute-udproute-eni-ipam-for-ipv6-and-more/01-externalauth-flow.svg"
-    caption="ExternalAuth 的请求路径：客户端先到 gateway，gateway 向外部授权服务发子请求；只有拿到 200 OK 才转发到后端，并把身份 header 一并带上。" >}}
+![ExternalAuth 的请求路径：客户端先到 gateway，gateway 向外部授权服务发子请求；只有拿到 200 OK 才转发到后端，并把身份 header 一并带上。](/images/posts/cncf/1605-cilium-1-20-gateway-api-externalauth-tcproute-udproute-eni-ipam-for-ipv6-and-more/01-externalauth-flow.svg)
 
 关键在中间那次「子请求」：gateway 把原始请求的 header（你可以用 `allowedHeaders` 限定只转发哪些，例如 `cookie`）交给授权服务，再把授权服务返回的身份 header 一并带给后端。这样认证与授权就完整地发生在应用之前。
 
@@ -572,8 +571,7 @@ spec:
 
 下面的示意图说明了这些变化：
 
-{{< figure src="/images/posts/cncf/1605-cilium-1-20-gateway-api-externalauth-tcproute-udproute-eni-ipam-for-ipv6-and-more/02-policy-map-aggregation.svg"
-    caption="policy map 占用对比：1.19 把宽泛 entity 展开成每个身份一条条目，1.20 改为插入单条聚合通配条目，verdict 不变而占用大幅下降。" >}}
+![policy map 占用对比：1.19 把宽泛 entity 展开成每个身份一条条目，1.20 改为插入单条聚合通配条目，verdict 不变而占用大幅下降。](/images/posts/cncf/1605-cilium-1-20-gateway-api-externalauth-tcproute-udproute-eni-ipam-for-ipv6-and-more/02-policy-map-aggregation.svg)
 
 如果想进一步了解这个特性，请查阅[文档](https://docs.cilium.io/en/v1.20/security/policy/layer3/#entities-based)。
 

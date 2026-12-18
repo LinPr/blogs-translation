@@ -25,24 +25,24 @@
 
 time series 数据库中的性能优化技巧：
 
-- [字符串 interning](/blog/tsdb-performance-techniques-strings-interning/)；
-- [函数缓存](/blog/tsdb-performance-techniques-functions-caching/)；
+- [字符串 interning](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/)；
+- [函数缓存](https://victoriametrics.com/blog/tsdb-performance-techniques-functions-caching/)；
 - 为 CPU-bound 负载限制并发（你在这里）。
-- [用于 CPU-bound 操作的 sync.Pool](/blog/tsdb-performance-techniques-sync-pool/)。
+- [用于 CPU-bound 操作的 sync.Pool](https://victoriametrics.com/blog/tsdb-performance-techniques-sync-pool/)。
 
 ---
 
 监控的本质是把服务的**状态反映在时间上**。我们监控的服务在大多数情况下会存在相当长的时间，而我们以固定间隔采集它们的 metric。因此，写入 time series 数据库的采集速率（写）可以是稳定且可预测的。
 
-[](/blog/tsdb-performance-techniques-strings-interning/ingestion-rate.webp)VictoriaMetrics 数据库中 metric sample 采集速率保持稳定的一个例子。
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/ingestion-rate.webp)VictoriaMetrics 数据库中 metric sample 采集速率保持稳定的一个例子。
 
 但在 Kubernetes 上，许多服务以[自动扩缩容模式](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)运行，其副本数可能随需求变化。于是 [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) 或 [VictoriaMetrics Single Server](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/) 需要 scrape 的 target 数量也会随之变化，在采集模式中造成波动。
 
-[](/blog/tsdb-performance-techniques-limiting-concurrency/targets-number.webp)某应用 scrape target 数量的每日波动。
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-limiting-concurrency/targets-number.webp)某应用 scrape target 数量的每日波动。
 
 除了这些更可预测的波动之外，有时 time series 数据库还得能应对采集负载的巨大尖峰。例子包括有人部署了新应用、引入了新的 metric 名，或者存在一个 bug 生成了大量错误的 metric 名。
 
-[](/blog/tsdb-performance-techniques-limiting-concurrency/ingestion-spike.webp)某应用采集速率出现尖峰的一个例子。
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-limiting-concurrency/ingestion-spike.webp)某应用采集速率出现尖峰的一个例子。
 
 尖峰发生时，我们需要确保工作量的增加不会让数据库崩溃。尖峰往往与最需要监控的时刻重合——新应用上线与排查 bug 都受益于可靠的监控。
 

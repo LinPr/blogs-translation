@@ -43,8 +43,7 @@
 
 下图是这两条路径的分叉点——关键不在于生产侧多做了几步检查，而在于 CI 侧的 runner 上根本不存在生产凭证：
 
-{{< figure src="/images/posts/cncf/1518-securing-ci-cd-for-an-open-source-project-part-3-credentials-verification-and-whats-next/01-credential-isolation.svg"
-    caption="凭证隔离：左侧 CI 路径只能推开发仓库，右侧 release 路径需要 maintainer 审批才能触及生产凭证；两条路径之间不是靠代码判断隔开，而是靠「凭证不在场」隔开。" >}}
+![凭证隔离：左侧 CI 路径只能推开发仓库，右侧 release 路径需要 maintainer 审批才能触及生产凭证；两条路径之间不是靠代码判断隔开，而是靠「凭证不在场」隔开。](/images/posts/cncf/1518-securing-ci-cd-for-an-open-source-project-part-3-credentials-verification-and-whats-next/01-credential-isolation.svg)
 
 ### 为我们交付的东西签名与出证
 

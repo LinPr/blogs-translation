@@ -52,8 +52,7 @@
 
 这两代的差异可以并排看：
 
-{{< figure src="/images/posts/cncf/1102-what-is-observability-2-0/02-traditional-vs-2-0.svg"
-    caption="四个分野：数据是否统一、检测靠阈值还是基线、是否映射业务指标、能否适应动态环境。差别不在采集量，而在能不能自动把数据连起来。" >}}
+![四个分野：数据是否统一、检测靠阈值还是基线、是否映射业务指标、能否适应动态环境。差别不在采集量，而在能不能自动把数据连起来。](/images/posts/cncf/1102-what-is-observability-2-0/02-traditional-vs-2-0.svg)
 
 ### 为什么传统方法会失效
 
@@ -93,8 +92,7 @@ observability 2.0 把这些核心遥测数据类型结合起来，构成系统�
 
 下图示意这条诊断链条：
 
-{{< figure src="/images/posts/cncf/1102-what-is-observability-2-0/01-unified-telemetry.svg"
-    caption="四类信号回答的是不同问题，靠时间窗、trace_id 和发布事件串起来之后，才能从「延迟高了」走到「是这次发布导致的慢查询」。" >}}
+![四类信号回答的是不同问题，靠时间窗、trace_id 和发布事件串起来之后，才能从「延迟高了」走到「是这次发布导致的慢查询」。](/images/posts/cncf/1102-what-is-observability-2-0/01-unified-telemetry.svg)
 
 这种整体视角让团队能快速处置问题，把对用户的影响降到最小。
 

@@ -25,11 +25,11 @@
 
 把 2020 年 5 月 13–14 日圈进日历。在经历了一届冻人的 GrafanaCon 两年之后，我们将再次来到这座运河之城，只不过这次正值完整的春天。如果你已经确定要来，或者还有 2019 年的预算要花掉，可以在这里享受早鸟报名：[早鸟票](https://ti.to/grafanacon/2020)，只要 199 欧元，比常规价省 300 欧元。早鸟价持续到年底。
 
-现在报名，锁定 [GrafanaCon 2020](/about/events/grafanacon/2020/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 的席位：两天 talks 与 demo，讲 Grafana、Loki 以及你在开源监控生态里热爱的一切的最新特性、功能与用例。你还可以第一时间听到我们正在构建的开放、可组合的可观测性平台有哪些令人兴奋的进展。
+现在报名，锁定 [GrafanaCon 2020](https://grafana.com/about/events/grafanacon/2020/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 的席位：两天 talks 与 demo，讲 Grafana、Loki 以及你在开源监控生态里热爱的一切的最新特性、功能与用例。你还可以第一时间听到我们正在构建的开放、可组合的可观测性平台有哪些令人兴奋的进展。
 
 ### 学习
 
-来听一线的人讲各种规模的监控实践。去年我们听到了[为非洲农村带来可再生能源](/blog/2019/05/01/how-iot--and-grafana--are-enabling-electrification-across-rural-africa/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text)的公司，以及 [Tinder](/blog/2019/03/26/tinder-grafana-a-love-story-in-metrics-and-monitoring/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 和 [Verizon](/blog/2019/05/20/how-verizon-achieved-automation-and-self-service-with-grafana/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 的工程师。Verizon 分享说，用 Grafana 之后他们的存储过程代码量减少了 100,000%，存储过程总数减少了 4,000%。对，你没看错。
+来听一线的人讲各种规模的监控实践。去年我们听到了[为非洲农村带来可再生能源](https://grafana.com/blog/2019/05/01/how-iot--and-grafana--are-enabling-electrification-across-rural-africa/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text)的公司，以及 [Tinder](https://grafana.com/blog/2019/03/26/tinder-grafana-a-love-story-in-metrics-and-monitoring/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 和 [Verizon](https://grafana.com/blog/2019/05/20/how-verizon-achieved-automation-and-self-service-with-grafana/?pg=register-now-grafanacon-2020-is-coming-to-amsterdam-may-13-14&plcmt=in-text) 的工程师。Verizon 分享说，用 Grafana 之后他们的存储过程代码量减少了 100,000%，存储过程总数减少了 4,000%。对，你没看错。
 
 另一个亮点是 Kubernetes 联合创始人 Brendan Burns 的演讲，他分享了自己在监控云原生系统方面的经验教训。
 

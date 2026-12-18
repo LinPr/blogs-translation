@@ -21,19 +21,19 @@ Kubernetes v1.24 要移除 dockershim，这件事从 2020 年 12 月起已经预
 
 ---
 
-早在 2020 年 12 月，Kubernetes 就宣布了 [Dockershim 的废弃](/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。在 Kubernetes 里，dockershim 是一层软件垫片（shim），让你可以在 Kubernetes 中使用完整的 Docker 引擎作为容器运行时。即将到来的 v1.24 版本中，我们将移除 Dockershim——从废弃到移除之间的这段延迟，符合[项目策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)：特性在废弃后至少还要支持一年。如果你是集群运维者，这篇指南讲的是进入这个版本前你实际需要知道的东西，以及你需要做什么才能保证集群不会倒掉！
+早在 2020 年 12 月，Kubernetes 就宣布了 [Dockershim 的废弃](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)。在 Kubernetes 里，dockershim 是一层软件垫片（shim），让你可以在 Kubernetes 中使用完整的 Docker 引擎作为容器运行时。即将到来的 v1.24 版本中，我们将移除 Dockershim——从废弃到移除之间的这段延迟，符合[项目策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)：特性在废弃后至少还要支持一年。如果你是集群运维者，这篇指南讲的是进入这个版本前你实际需要知道的东西，以及你需要做什么才能保证集群不会倒掉！
 
 ## 首先，这件事到底影响你吗？
 
-如果你在自建集群，或者不确定这次移除是否影响你，那就稳妥一点，[检查一下你是否对 Docker Engine 有任何依赖](/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。请注意：用 Docker Desktop 构建应用容器，并不构成集群对 Docker 的依赖。由 Docker 创建的容器镜像符合[开放容器倡议（OCI）](https://opencontainers.org/)——那是 Linux 基金会下的治理结构，定义了容器格式与运行时的行业标准。这些镜像在 Kubernetes 支持的任何容器运行时上都能正常工作。
+如果你在自建集群，或者不确定这次移除是否影响你，那就稳妥一点，[检查一下你是否对 Docker Engine 有任何依赖](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。请注意：用 Docker Desktop 构建应用容器，并不构成集群对 Docker 的依赖。由 Docker 创建的容器镜像符合[开放容器倡议（OCI）](https://opencontainers.org/)——那是 Linux 基金会下的治理结构，定义了容器格式与运行时的行业标准。这些镜像在 Kubernetes 支持的任何容器运行时上都能正常工作。
 
-如果你使用的是云厂商的托管 Kubernetes 服务，且没有显式改过容器运行时，那你可能什么都不用做。Amazon EKS、Azure AKS 和 Google GKE 现在都默认使用 containerd；不过如果你对节点做过定制，还是要确认它们不需要更新。要检查节点的运行时，请参考[查明节点上使用的是哪个容器运行时](/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/)。
+如果你使用的是云厂商的托管 Kubernetes 服务，且没有显式改过容器运行时，那你可能什么都不用做。Amazon EKS、Azure AKS 和 Google GKE 现在都默认使用 containerd；不过如果你对节点做过定制，还是要确认它们不需要更新。要检查节点的运行时，请参考[查明节点上使用的是哪个容器运行时](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/)。
 
-不管你是自建集群还是使用云厂商的托管 Kubernetes 服务，都可能需要[迁移那些依赖 Docker Engine 的遥测或安全 agent](/docs/tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents/)。
+不管你是自建集群还是使用云厂商的托管 Kubernetes 服务，都可能需要[迁移那些依赖 Docker Engine 的遥测或安全 agent](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents/)。
 
 ## 我对 Docker 有依赖，现在该怎么办？
 
-如果你的 Kubernetes 集群依赖 Docker Engine，而你又打算升级到 Kubernetes v1.24（出于安全等考虑，你最终应该升级），那就需要把容器运行时从 Docker Engine 换成别的，或者使用 [cri-dockerd](https://github.com/Mirantis/cri-dockerd)。由于 [containerd](https://containerd.io/) 是 CNCF 的毕业项目，而且本来就是 Docker 内部的运行时，作为替代运行时是个稳妥的选择。幸运的是，Kubernetes 项目已经记录了[更换节点容器运行时](/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd/)的流程，并以 containerd 为例。切换到其他受支持运行时的步骤也类似。
+如果你的 Kubernetes 集群依赖 Docker Engine，而你又打算升级到 Kubernetes v1.24（出于安全等考虑，你最终应该升级），那就需要把容器运行时从 Docker Engine 换成别的，或者使用 [cri-dockerd](https://github.com/Mirantis/cri-dockerd)。由于 [containerd](https://containerd.io/) 是 CNCF 的毕业项目，而且本来就是 Docker 内部的运行时，作为替代运行时是个稳妥的选择。幸运的是，Kubernetes 项目已经记录了[更换节点容器运行时](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd/)的流程，并以 containerd 为例。切换到其他受支持运行时的步骤也类似。
 
 ## 我想升级 Kubernetes，又需要保持与 Docker 作为运行时的兼容性，有哪些选择？
 
@@ -41,14 +41,13 @@ Kubernetes v1.24 要移除 dockershim，这件事从 2020 年 12 月起已经预
 
 ## 就这些？
 
-是的。只要你进入这个版本时清楚知道有哪些改动、自己集群的细节是什么，并且确保与开发团队沟通清楚，这次升级就不会有多少戏剧性。你可能需要对集群、应用代码或脚本做一些改动，但这些要求都有文档记录。从把 Docker Engine 当运行时，切换到[其他受支持容器运行时之一](/docs/setup/production-environment/container-runtimes/)实际上就是去掉中间人——因为 dockershim 存在的目的，本来就是去访问 Docker 自身所使用的那个容器运行时。从实际角度看，这次移除对你和对 Kubernetes 维护者长期都是更好的。
+是的。只要你进入这个版本时清楚知道有哪些改动、自己集群的细节是什么，并且确保与开发团队沟通清楚，这次升级就不会有多少戏剧性。你可能需要对集群、应用代码或脚本做一些改动，但这些要求都有文档记录。从把 Docker Engine 当运行时，切换到[其他受支持容器运行时之一](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)实际上就是去掉中间人——因为 dockershim 存在的目的，本来就是去访问 Docker 自身所使用的那个容器运行时。从实际角度看，这次移除对你和对 Kubernetes 维护者长期都是更好的。
 
 下图对比了移除前后 kubelet 的调用路径：
 
-{{< figure src="/images/posts/kubernetes/426-ready-for-dockershim-removal/01-before-after.svg"
-    caption="1.23 及更早：kubelet 经内置的 dockershim 转译后调用 Docker Engine；1.24 起：kubelet 直接通过 CRI 调用 containerd/CRI-O，想继续用 Docker 则改由 cri-dockerd 独立维护这层适配。" >}}
+![1.23 及更早：kubelet 经内置的 dockershim 转译后调用 Docker Engine；1.24 起：kubelet 直接通过 CRI 调用 containerd/CRI-O，想继续用 Docker 则改由 cri-dockerd 独立维护这层适配。](/images/posts/kubernetes/426-ready-for-dockershim-removal/01-before-after.svg)
 
-如果你还有疑问，请先查阅 [Dockershim 移除常见问题](/blog/2022/02/17/dockershim-faq/)。
+如果你还有疑问，请先查阅 [Dockershim 移除常见问题](https://kubernetes.io/blog/2022/02/17/dockershim-faq/)。
 
 > 💡 **译注**：为什么这次移除被反复强调「大概率不影响你」？因为受影响的对象不是「用过 Docker」的集群，而是「kubelet 直接对接 Docker Engine」的集群——这两者经常被混淆。镜像格式（OCI）与运行时接入方式（CRI）是两个独立维度：Docker 构建的镜像本来就可以在 containerd 上运行，而 containerd 恰恰是 Docker 引擎自己内部使用的运行时。真正需要动手的只有那些在节点上读取 `docker.sock`、或依赖 `docker` CLI 的组件，比如部分监控与安全 agent。
 

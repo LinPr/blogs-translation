@@ -22,11 +22,11 @@
 
 ---
 
-本文讨论 Kubernetes 中 [DaemonSet](/docs/concepts/workloads/controllers/daemonset/) 与 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 这两个 API 对象近期的更新。我们会用 Apache ZooKeeper 与 Apache Kafka 的 StatefulSet、以及一个 Prometheus node exporter 的 DaemonSet 来逐一探索这些特性。
+本文讨论 Kubernetes 中 [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) 与 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 这两个 API 对象近期的更新。我们会用 Apache ZooKeeper 与 Apache Kafka 的 StatefulSet、以及一个 Prometheus node exporter 的 DaemonSet 来逐一探索这些特性。
 
-在 Kubernetes 1.6 中，我们为 DaemonSet API 对象新增了 [RollingUpdate](/docs/tasks/manage-daemon/update-daemon-set/) 更新策略。用 RollingUpdate 策略配置 DaemonSet 后，当 DaemonSet 的 `spec.template` 被更新时，DaemonSet 控制器会对 DaemonSet 中的 Pod 执行自动化的滚动更新。
+在 Kubernetes 1.6 中，我们为 DaemonSet API 对象新增了 [RollingUpdate](https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/) 更新策略。用 RollingUpdate 策略配置 DaemonSet 后，当 DaemonSet 的 `spec.template` 被更新时，DaemonSet 控制器会对 DaemonSet 中的 Pod 执行自动化的滚动更新。
 
-在 Kubernetes 1.7 中，我们增强了 DaemonSet 控制器，让它能够追踪 DaemonSet 的 PodTemplateSpec 修订历史。这使得 DaemonSet 控制器可以回滚一次更新。我们还为 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) API 对象新增了 [RollingUpdate](/docs/concepts/workloads/controllers/statefulset/#update-strategies) 策略，并为 StatefulSet 控制器实现了修订历史追踪。此外，我们新增了 [Parallel](/docs/concepts/workloads/controllers/statefulset/#parallel-pod-management) Pod 管理策略，以支持那些要求 Pod 具有唯一身份、但不要求 Pod 有序创建与终止的有状态应用。
+在 Kubernetes 1.7 中，我们增强了 DaemonSet 控制器，让它能够追踪 DaemonSet 的 PodTemplateSpec 修订历史。这使得 DaemonSet 控制器可以回滚一次更新。我们还为 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) API 对象新增了 [RollingUpdate](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#update-strategies) 策略，并为 StatefulSet 控制器实现了修订历史追踪。此外，我们新增了 [Parallel](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#parallel-pod-management) Pod 管理策略，以支持那些要求 Pod 具有唯一身份、但不要求 Pod 有序创建与终止的有状态应用。
 
 ## StatefulSet 滚动更新与 Pod 管理策略
 
@@ -54,7 +54,7 @@ statefulset "zk" created
 
 这份 manifest 用 StatefulSet `zk` 创建了一个包含三台 ZooKeeper 服务器的集群；用无头 Service `zk-hs` 控制集群的域名；用 Service `zk-cs` 让客户端连接到已就绪的 ZooKeeper 实例；并用 PodDisruptionBudget `zk-pdb` 允许一次计划内中断。（注意这个集群适合演示用途，其规格并不适合生产环境。）
 
-如果你在另一个终端里用 `kubectl get` 观察 Pod 的创建过程，会看到与 [OrderedReady](/docs/concepts/workloads/controllers/statefulset/#orderedready-pod-management) 策略（实现 StatefulSet 完整保证的默认策略）不同：`zk` StatefulSet 中的所有 Pod 是并行创建的。
+如果你在另一个终端里用 `kubectl get` 观察 Pod 的创建过程，会看到与 [OrderedReady](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#orderedready-pod-management) 策略（实现 StatefulSet 完整保证的默认策略）不同：`zk` StatefulSet 中的所有 Pod 是并行创建的。
 
 ```
 $ kubectl get po -lapp=zk -w
@@ -207,8 +207,7 @@ kafka-0   1/1       Running             0          22s
 
 下图示意这个逆序推进的过程：
 
-{{< figure src="/images/posts/kubernetes/168-kubernetes-statefulsets-daemonsets/01-rolling-order.svg"
-    caption="StatefulSet 滚动更新的顺序：从序号最大的 kafka-2 开始，每个 Pod 进入 Running 且 Ready 之后控制器才处理下一个，因此同一时刻最多只有一个 Pod 处于不可用状态。" >}}
+![StatefulSet 滚动更新的顺序：从序号最大的 kafka-2 开始，每个 Pod 进入 Running 且 Ready 之后控制器才处理下一个，因此同一时刻最多只有一个 Pod 处于不可用状态。](/images/posts/kubernetes/168-kubernetes-statefulsets-daemonsets/01-rolling-order.svg)
 
 注意，更新过程中的非计划中断不会导致非预期的版本更新。也就是说，StatefulSet 控制器总是以正确的版本重建 Pod，以确保更新的顺序不被破坏。如果一个 Pod 被删除，若它此前已经被更新过，就会用更新后的 `spec.template` 创建；若它此前尚未被更新，则用上一版本的 `spec.template` 创建。我们会在后面的小节进一步探讨这一点。
 
@@ -309,8 +308,7 @@ statefulset "kafka" patched
 
 下图示意 partition 与批次的对应关系：
 
-{{< figure src="/images/posts/kubernetes/168-kubernetes-statefulsets-daemonsets/02-partition.svg"
-    caption="partition 就是「序号 ≥ 该值才更新」的闸门：设为副本数时只暂存不落地，逐级下调即可实现金丝雀（2）、小批放量（1）与全量收尾（0）。" >}}
+![partition 就是「序号 ≥ 该值才更新」的闸门：设为副本数时只暂存不落地，逐级下调即可实现金丝雀（2）、小批放量（1）与全量收尾（0）。](/images/posts/kubernetes/168-kubernetes-statefulsets-daemonsets/02-partition.svg)
 
 ### 清理
 
@@ -333,7 +331,7 @@ statefulset "zk" deleted
 
 ## DaemonSet 滚动更新、历史与回滚
 
-本节我们演示如何对一个 DaemonSet 执行滚动更新、查看它的历史，并在一次失败的发布之后执行回滚。我们会用一个 DaemonSet 在集群的每个 Kubernetes 节点上部署 [Prometheus node exporter](https://github.com/prometheus/node_exporter)。这些 node exporter 把节点指标导出到 Prometheus 监控系统。为简单起见，本文省略了 [Prometheus server](https://github.com/prometheus/prometheus) 的安装，以及与 [DaemonSet Pod 通信的 Service](/docs/concepts/workloads/controllers/daemonset/#communicating-with-daemon-pods)。
+本节我们演示如何对一个 DaemonSet 执行滚动更新、查看它的历史，并在一次失败的发布之后执行回滚。我们会用一个 DaemonSet 在集群的每个 Kubernetes 节点上部署 [Prometheus node exporter](https://github.com/prometheus/node_exporter)。这些 node exporter 把节点指标导出到 Prometheus 监控系统。为简单起见，本文省略了 [Prometheus server](https://github.com/prometheus/prometheus) 的安装，以及与 [DaemonSet Pod 通信的 Service](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/#communicating-with-daemon-pods)。
 
 ### 前置条件
 

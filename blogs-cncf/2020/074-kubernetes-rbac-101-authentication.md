@@ -141,7 +141,7 @@ kubectl config set-context user2 --cluster demo-rbac --user user2
 
 两条路径的差别只有一处，就是 CA 私钥有没有离开集群：
 
-{{< figure src="/images/posts/cncf/074-kubernetes-rbac-101-authentication/01-compare.svg" caption="外部签名流程短，但要求把 cluster CA 私钥交给管理员或企业 PKI；集群内签名把私钥留在 control plane，用户只提交 CSR，代价是多了一个 approve 环节——也正因为这一步，发放行为可以被审计。" >}}
+![外部签名流程短，但要求把 cluster CA 私钥交给管理员或企业 PKI；集群内签名把私钥留在 control plane，用户只提交 CSR，代价是多了一个 approve 环节——也正因为这一步，发放行为可以被审计。](/images/posts/cncf/074-kubernetes-rbac-101-authentication/01-compare.svg)
 
 ### Bearer Token
 
@@ -289,7 +289,7 @@ access token 通常生命周期很短，而 refresh token 的保质期更长。�
 
 你也可以用身份提供方的 endpoint 对 token 做 introspection。这本质上是一个 API，Kubernetes API server 可以用它来检查是谁在发送某个请求。
 
-{{< figure src="/images/posts/cncf/074-kubernetes-rbac-101-authentication/02-flow.svg" caption="OIDC 模式下 apiserver 不保存用户密码：客户端先去 IdP 换 token，apiserver 只拿 token 去问 IdP「这个 token 有效吗、它是谁」，然后把 claim 里的用户名与组交给 RBAC 去匹配 RoleBinding。" >}}
+![OIDC 模式下 apiserver 不保存用户密码：客户端先去 IdP 换 token，apiserver 只拿 token 去问 IdP「这个 token 有效吗、它是谁」，然后把 claim 里的用户名与组交给 RBAC 去匹配 RoleBinding。](/images/posts/cncf/074-kubernetes-rbac-101-authentication/02-flow.svg)
 
 如上所述，还有另外两种向 Kubernetes 集群提供访问的方式。一种是使用 auth proxy，主要由厂商用于搭建不同的 Kubernetes 架构。它假定你启动一个代理服务器，由它负责认证用户请求并转发到 Kubernetes API。该代理可以用任何它喜欢的方式认证用户与客户端，并把用户标识写进发往 Kubernetes API 的请求头里。
 

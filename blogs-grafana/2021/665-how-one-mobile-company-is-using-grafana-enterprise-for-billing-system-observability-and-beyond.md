@@ -22,17 +22,17 @@
 
 用手机打电话、发短信，看起来是个简单的过程，但在幕后，网络运营商之间一直在不断交换交易记录，为互联对方的用户而互相付费。如果电信公司没盯住数据和账单，月底就可能被自己的账单吓一跳。
 
-希腊最大的移动网络 [Cosmote](https://www.cosmote.gr/) 用 [Grafana Enterprise](/products/enterprise/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text) 应对这一挑战。借助 Grafana dashboard，公司可以可视化业务指标、追踪收入与支出等等。
+希腊最大的移动网络 [Cosmote](https://www.cosmote.gr/) 用 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text) 应对这一挑战。借助 Grafana dashboard，公司可以可视化业务指标、追踪收入与支出等等。
 
 直到 2018 年前后，Cosmote 的计费部门连一个监控工具都没有。他们会从 Cosmote 的 Oracle 数据库里手工提取信息，放进 Excel，再画成表格或图形。范围有限，过程耗时。
 
-让 Grafana Enterprise 成为理想选择的是它的 [Oracle 插件](/grafana/plugins/grafana-oracle-datasource/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)，它让计费数据可以立刻被可视化。「再也不用等到月末了，」负责公司计费系统的资深分析师 Nikos Mexas 解释道。
+让 Grafana Enterprise 成为理想选择的是它的 [Oracle 插件](https://grafana.com/grafana/plugins/grafana-oracle-datasource/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)，它让计费数据可以立刻被可视化。「再也不用等到月末了，」负责公司计费系统的资深分析师 Nikos Mexas 解释道。
 
 借助 Grafana，Cosmote 现在对公司的计费系统有了一个集中视图，并通过短信和邮件通知，在预期收入、未来付款乃至欺诈迹象出现问题时告警。
 
 > 💡 **译注**：这个案例的价值不在「Grafana 也能连 Oracle」，而在它把可观测性的对象从「系统是否健康」扩到了「业务数字是否正确」。传统上结算对账属于数据仓库 / BI 的领域，交付周期以天计；把 Oracle 当成一个可直接查询的数据源接进 Grafana，等于让业务方自己拖时间范围、自己下钻，把「提需求等报表」变成「自助查询」。代价是查询压力直接打在生产库上，这也是为什么这个能力出现在 Enterprise 版而不是 OSS 版——它需要的连接池、缓存与权限模型，OSS 数据源并没有提供。
 
-{{< figure src="/images/posts/grafana/665-how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond/01-billing-flow.svg" caption="Cosmote 的链路：Oracle 计费库经 Oracle 数据源插件被 Grafana 直接查询，再由面板与阈值告警把异常推成短信/邮件。" >}}
+![Cosmote 的链路：Oracle 计费库经 Oracle 数据源插件被 Grafana 直接查询，再由面板与阈值告警把异常推成短信/邮件。](/images/posts/grafana/665-how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond/01-billing-flow.svg)
 
 ## 全体 dashboard 请注意
 
@@ -52,11 +52,11 @@
 
 总体而言，在帮助 Cosmote 拉动收入、增长业务、并让公司内部的人获得可见性方面，Grafana 是一场变革。「Grafana 是做这些事的完美工具，」Nikos 说。
 
-想进一步了解 Cosmote 如何使用 Grafana，可以在[这里](/success/cosmote?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)查看他们的完整成功案例。
+想进一步了解 Cosmote 如何使用 Grafana，可以在[这里](https://grafana.com/success/cosmote?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)查看他们的完整成功案例。
 
 > 💡 **译注**：「4,165 条记录 → 一个百分比」是这篇文章里最值得记下的一句。它的意义不是省了多少人力，而是把判断标准显式化了：SLA 阈值写明了对伙伴的响应时间要求，于是「今天数据对不对」从一个需要人逐条确认的问题，变成一个可以自动判定、可以告警的问题。没有这一步，dashboard 只是把 Excel 搬到网页上；有了这一步，监控才真正成立。
 
-*如果你想进一步了解 Grafana Enterprise，可以按需观看 [「Getting started with Grafana Enterprise and observability」](/go/webinar/getting-started-with-grafana-enterprise-and-observability/?pg=blog&plcmt=in-text) 网络研讨会。也可以[在文档中阅读更多关于 Grafana Enterprise 的内容](/docs/grafana/latest/enterprise/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)，如果想试用，欢迎[联系我们](/contact?about=grafana-enterprise&pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)！*
+*如果你想进一步了解 Grafana Enterprise，可以按需观看 [「Getting started with Grafana Enterprise and observability」](https://grafana.com/go/webinar/getting-started-with-grafana-enterprise-and-observability/?pg=blog&plcmt=in-text) 网络研讨会。也可以[在文档中阅读更多关于 Grafana Enterprise 的内容](https://grafana.com/docs/grafana/latest/enterprise/?pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)，如果想试用，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise&pg=how-one-mobile-company-is-using-grafana-enterprise-for-billing-system-observability-and-beyond&plcmt=in-text)！*
 
 ---
 

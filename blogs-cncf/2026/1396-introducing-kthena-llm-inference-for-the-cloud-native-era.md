@@ -51,8 +51,7 @@ Kthena 由两个核心组件构成：
 
 下图是 Kthena 的三层工作负载模型，从上到下的声明逐层收敛为实际 Pod：
 
-{{< figure src="/images/posts/cncf/1396-introducing-kthena-llm-inference-for-the-cloud-native-era/01-hierarchy.svg"
-    caption="ModelServing 是顶层声明，ServingGroup 是原子调度的最小单位，Role 对应 Prefill 或 Decode 的实际进程。" >}}
+![ModelServing 是顶层声明，ServingGroup 是原子调度的最小单位，Role 对应 Prefill 或 Decode 的实际进程。](/images/posts/cncf/1396-introducing-kthena-llm-inference-for-the-cloud-native-era/01-hierarchy.svg)
 
 ## 核心特性与优势
 
@@ -67,8 +66,7 @@ Kthena 引入了分层工作负载架构（ModelServing -> ServingGroup -> Role�
 
 PD 分离之后，请求路径变成「Router → Prefill 池 → Decode 池」：
 
-{{< figure src="/images/posts/cncf/1396-introducing-kthena-llm-inference-for-the-cloud-native-era/02-pd-disaggregation.svg"
-    caption="Prefill 与 Decode 拆成两个可独立伸缩的池，Router 先按 ModelRoute 规则选路，再把 Prefill 产出的 KV Cache 交给 Decode 侧。" >}}
+![Prefill 与 Decode 拆成两个可独立伸缩的池，Router 先按 ModelRoute 规则选路，再把 Prefill 产出的 KV Cache 交给 Decode 侧。](/images/posts/cncf/1396-introducing-kthena-llm-inference-for-the-cloud-native-era/02-pd-disaggregation.svg)
 
 ### 2. 开箱即用（ModelBooster）
 

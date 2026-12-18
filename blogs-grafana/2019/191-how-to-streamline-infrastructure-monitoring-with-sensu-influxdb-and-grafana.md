@@ -75,15 +75,15 @@ Sensu 与许多时序数据库都有紧密集成，用户可以直接挑自己�
 
 「在这个具体用例里，你可以只保留含指标的事件，对事件做 mutate 以补充 metric tag、加上关于数据和指标来源的额外上下文，然后通过 handler 把事件投递到时序数据库，」Attea 说。
 
-这张图还把 StatsD 指标，以及另一条接 [Prometheus](/oss/prometheus/?pg=how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana&plcmt=in-text) 指标端点的集成路径也纳了进来。
+这张图还把 StatsD 指标，以及另一条接 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana&plcmt=in-text) 指标端点的集成路径也纳了进来。
 
 整条链路可以概括为下图：
 
-{{< figure src="/images/posts/grafana/191-how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana/01-flow.svg" caption="agent 只负责产出结构化 event，指标格式的归一与落库都在 backend 的事件管道里完成，因此 Grafana 侧只需要一个数据源。" >}}
+![agent 只负责产出结构化 event，指标格式的归一与落库都在 backend 的事件管道里完成，因此 Grafana 侧只需要一个数据源。](/images/posts/grafana/191-how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana/01-flow.svg)
 
 管道内部那三段是这篇演讲的技术骨架：
 
-{{< figure src="/images/posts/grafana/191-how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana/02-layers.svg" caption="filter 决定哪些事件继续往下走，mutate 补充标签与上下文，handler 负责投递——三者都是可替换的独立配置。" >}}
+![filter 决定哪些事件继续往下走，mutate 补充标签与上下文，handler 负责投递——三者都是可替换的独立配置。](/images/posts/grafana/191-how-to-streamline-infrastructure-monitoring-with-sensu-influxdb-and-grafana/02-layers.svg)
 
 「基本上 agent 收到的任何遥测事件都会由 backend 处理，这一点很重要，因为想要完整看清你的应用、系统、服务和基础设施，你多半得从多个来源接收数据，」Attea 解释道。「所有数据有单一入口是好事，但等你开始加入可用性、告警这些不同类型的事件时，你会庆幸这条管道足够动态，能在同一个屋檐下支持复用。」
 

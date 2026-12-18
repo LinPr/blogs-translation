@@ -20,13 +20,13 @@
 
 ---
 
-我们很高兴地宣布 v2.6.0 稳定版发布。这个版本包含一个全新的 [Table panel](/docs/reference/table_panel?pg=grafana-2-6-0-released&plcmt=in-text)（原文此处附有示例截图）。
+我们很高兴地宣布 v2.6.0 稳定版发布。这个版本包含一个全新的 [Table panel](https://grafana.com/docs/reference/table_panel?pg=grafana-2-6-0-released&plcmt=in-text)（原文此处附有示例截图）。
 
 这个新面板相当灵活，提供了多种把 time series 和 logs 以表格形式可视化的方式。本次发布还包括新的 InfluxDB query editor、对 Elasticsearch pipeline aggregations 的支持、对 CloudWatch 多套凭据的支持，以及大量的小修复与改进。
 
-新特性的更多说明请看 [What's New In Grafana v2.6](/docs/guides/whats-new-in-v2-6?pg=grafana-2-6-0-released&plcmt=in-text) 一文。demo 站上还有一个 [Demo dashboard](https://play.grafana.org/dashboard/db/new-features-in-v2-6)，可以在里面直接试玩新面板和 InfluxDB 编辑器。
+新特性的更多说明请看 [What's New In Grafana v2.6](https://grafana.com/docs/guides/whats-new-in-v2-6?pg=grafana-2-6-0-released&plcmt=in-text) 一文。demo 站上还有一个 [Demo dashboard](https://play.grafana.org/dashboard/db/new-features-in-v2-6)，可以在里面直接试玩新面板和 InfluxDB 编辑器。
 
-{{< figure src="/images/posts/grafana/019-grafana-2-6-0-released/01-panel-to-datasource.svg" caption="2.6 改动的四处落点：面板侧新增 Table，query editor 侧重写 InfluxDB，数据源侧补上 ES pipeline aggregation 与 CloudWatch 多凭据；查询仍由后端代理转发。" >}}
+![2.6 改动的四处落点：面板侧新增 Table，query editor 侧重写 InfluxDB，数据源侧补上 ES pipeline aggregation 与 CloudWatch 多凭据；查询仍由后端代理转发。](/images/posts/grafana/019-grafana-2-6-0-released/01-panel-to-datasource.svg)
 
 > 💡 **译注**：Table panel 补的是一块长期缺失的空白。在此之前，Grafana 的面板基本只有「画趋势」（Graph）和「显示单个数字」（Singlestat）两类表达，想在 dashboard 里看表格——比如逐行核对某个时间点的数值、把日志按列摊开、或者同时展示多组 series 的字段——通常只能装第三方 table 插件，或者干脆把查询结果导出去看。Table 进入核心面板之后，「看趋势」和「看具体一行数据」可以在同一个 dashboard、同一套查询里完成，这也是它比单纯的图形面板更接近「日志/明细视图」的地方。
 
@@ -36,9 +36,9 @@
 
 从任意之前的 2.x 版本升级都是安全的，dashboard 向后兼容。
 
-- [在 Debian / Ubuntu 上安装](/docs/installation/debian/?pg=grafana-2-6-0-released&plcmt=in-text)
-- [在 RPM 系 Linux 上安装（CentOS、Fedora、OpenSuse、RedHat）](/docs/installation/rpm/?pg=grafana-2-6-0-released&plcmt=in-text)
-- [通过 Docker 安装](/docs/installation/docker/?pg=grafana-2-6-0-released&plcmt=in-text)
+- [在 Debian / Ubuntu 上安装](https://grafana.com/docs/installation/debian/?pg=grafana-2-6-0-released&plcmt=in-text)
+- [在 RPM 系 Linux 上安装（CentOS、Fedora、OpenSuse、RedHat）](https://grafana.com/docs/installation/rpm/?pg=grafana-2-6-0-released&plcmt=in-text)
+- [通过 Docker 安装](https://grafana.com/docs/installation/docker/?pg=grafana-2-6-0-released&plcmt=in-text)
 
 ### Changelog
 

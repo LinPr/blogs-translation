@@ -23,7 +23,7 @@
 
 这篇文章演示如何通过 feature store 使用 ClickHouse 中的数据来训练模型。同时我们也会展示：数据科学家和工程师在探索数据集、准备特征时最常做的那些活儿，用 SQL 在 ClickHouse 上面对可能的 PB 级数据集，可以在几秒内完成。为了辅助特征创建，我们使用开源 feature store **Featureform**——ClickHouse 最近刚刚与之完成集成。
 
-我们会先快速回顾一下：为什么用户会想用 ClickHouse 来训练机器学习模型，以及 feature store 如何在这个过程中帮上忙。已经熟悉这些概念的读者可以直接跳到[下方的示例](/blog/training-machine-learning-models-with-clickhouse-and-featureform#getting-started-with-featureform-and-clickhouse)。
+我们会先快速回顾一下：为什么用户会想用 ClickHouse 来训练机器学习模型，以及 feature store 如何在这个过程中帮上忙。已经熟悉这些概念的读者可以直接跳到[下方的示例](https://clickhouse.com/blog/training-machine-learning-models-with-clickhouse-and-featureform#getting-started-with-featureform-and-clickhouse)。
 
 这是系列文章的第一篇。在这个系列里，我们会用 Featureform 逐步搭起一个更复杂的机器学习平台，配上一整套把模型推向生产的工具。本篇先演示最基础的积木：用 feature store 帮助训练基于 ClickHouse 数据的逻辑回归与决策树分类器。
 
@@ -71,7 +71,7 @@ ClickHouse 预置的统计与聚合函数让这类 SQL 易写易维护。从根�
 
 > 💡 **译注**：这里说的 data locality 是整个方案成立的地基。传统做法是把数据从 OLTP 库导出、搬到 Spark 之类的计算框架里做特征，代价是数据要跨网络走一遍、还要额外维护一套集群。ClickHouse 把存储和计算放在同一批节点上，转换就在数据身边跑，于是「几万亿行聚合出几千行特征」这种在外部框架里要起一个作业的任务，在这里就是一条 SQL。
 
-{{< figure src="/images/posts/clickhouse/blog-0881-training-machine-learning-models-with-clickhouse-and-featureform/01-flow.svg" caption="从注册数据源到训练模型的链路：Featureform 只做编排与版本管理，真正的转换、物化和批量取数都下推到 ClickHouse 执行。" >}}
+![从注册数据源到训练模型的链路：Featureform 只做编排与版本管理，真正的转换、物化和批量取数都下推到 ClickHouse 执行。](/images/posts/clickhouse/blog-0881-training-machine-learning-models-with-clickhouse-and-featureform/01-flow.svg)
 
 > 这些图还标出了 feature store 的另一个关键组件，即**在线存储（online store）**。模型训练完成后会部署用于实时预测，既需要即时数据（比如用户 ID），也需要预计算好的特征（比如历史购买记录，实时算太贵）。这些特征存放在在线存储中以供快速访问，对欺诈检测这类延迟敏感的任务至关重要。它们从离线存储同步更新，以保证反映最新数据。更多内容见我们[之前那篇博客](https://clickhouse.com/blog/powering-featurestores-with-clickhouse)。虽然 ClickHouse 也能用作在线存储，但本文聚焦训练示例，因此只讨论转换引擎与离线存储这两个角色。
 

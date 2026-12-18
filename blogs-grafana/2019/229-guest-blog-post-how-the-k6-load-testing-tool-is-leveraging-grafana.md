@@ -45,9 +45,9 @@ Grafana 是我们自己一直在用的，也知道它是开发者可视化时序
 
 社区成员做并发布了这些出色的 k6 dashboard：
 
-- [k6 Load Testing Results](/grafana/dashboards/2587)，作者 Dave Cadwallader
-- [k6 Load Testing Results](/grafana/dashboards/4411)，作者 Stian Øvrevåge
-- [k6 Load Testing Results](/grafana/dashboards/8156)，作者 cyaiox
+- [k6 Load Testing Results](https://grafana.com/grafana/dashboards/2587)，作者 Dave Cadwallader
+- [k6 Load Testing Results](https://grafana.com/grafana/dashboards/4411)，作者 Stian Øvrevåge
+- [k6 Load Testing Results](https://grafana.com/grafana/dashboards/8156)，作者 cyaiox
 
 ## k6 是怎么工作的
 
@@ -93,7 +93,7 @@ export default function () {
 
 下图是这条链路的全貌：
 
-{{< figure src="/images/posts/grafana/229-guest-blog-post-how-the-k6-load-testing-tool-is-leveraging-grafana/01-k6-pipeline.svg" caption="k6 只负责产生负载和指标，InfluxDB 负责存时序数据，Grafana 负责查询与展示——三者靠一个 -o influxdb 参数串起来。" >}}
+![k6 只负责产生负载和指标，InfluxDB 负责存时序数据，Grafana 负责查询与展示——三者靠一个 -o influxdb 参数串起来。](/images/posts/grafana/229-guest-blog-post-how-the-k6-load-testing-tool-is-leveraging-grafana/01-k6-pipeline.svg)
 
 ## 商业开源
 

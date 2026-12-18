@@ -25,8 +25,7 @@ Helm 是一个 Kubernetes 包管理器，帮你发现、分享和使用为 Kuber
 
 本文会讲清楚如何在 5 分钟以内在 MicroK8s 上部署你喜欢的 Helm Chart。
 
-{{< figure src="/images/posts/cncf/114-quick-application-deployments-on-microk8s-using-helm-charts/01-steps.svg"
-    caption="整体链路：snap 装 MicroK8s，启用 add-on，由 MetalLB 分配 LoadBalancer IP，helm install 之后浏览器访问该 IP 的 80 端口。" >}}
+![整体链路：snap 装 MicroK8s，启用 add-on，由 MetalLB 分配 LoadBalancer IP，helm install 之后浏览器访问该 IP 的 80 端口。](/images/posts/cncf/114-quick-application-deployments-on-microk8s-using-helm-charts/01-steps.svg)
 
 ## MicroK8s 是什么？
 

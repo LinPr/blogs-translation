@@ -26,23 +26,23 @@
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目有一套[文档完备的弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才能被弃用，并且每个稳定性级别都有最短生命周期。已弃用的 API 被标记为将在未来的 Kubernetes 版本中移除。它会在被移除之前继续工作（至少自弃用起一年），但使用时会显示警告。已移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
+Kubernetes 项目有一套[文档完备的弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才能被弃用，并且每个稳定性级别都有最短生命周期。已弃用的 API 被标记为将在未来的 Kubernetes 版本中移除。它会在被移除之前继续工作（至少自弃用起一年），但使用时会显示警告。已移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
 
 - 正式发布（GA）或稳定 API 版本可以被标记为已弃用，但不得在 Kubernetes 的某个大版本内被移除。
 - Beta 或预发布 API 版本在弃用后必须继续支持 3 个版本。
 - Alpha 或实验性 API 版本可以在任何版本中被移除，无需事先的弃用通知；当同一特性已有另一种实现就位时，这一过程也可能变成直接撤回。
 
-无论一个 API 是因为特性从 Beta 晋级为稳定而被移除，还是因为该 API 本身没有成功，所有移除都遵循这套弃用策略。每当有 API 被移除，迁移选项都会在[弃用指南](/docs/reference/using-api/deprecation-guide/)中说明。
+无论一个 API 是因为特性从 Beta 晋级为稳定而被移除，还是因为该 API 本身没有成功，所有移除都遵循这套弃用策略。每当有 API 被移除，迁移选项都会在[弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)中说明。
 
 > 💡 **译注**：为什么「稳定 API 可以被弃用但不能在大版本内移除」这条规则值得记住？因为它决定了你评估升级风险的顺序。对稳定 API，看到 deprecation 只意味着「开始规划迁移」，还有至少一年的窗口；对 Beta API，窗口是 3 个版本，通常相当于 9 个月左右；对 Alpha API 则没有任何保证，可能就是下一个版本消失。判断一个 manifest 的风险等级，第一步应该看 `apiVersion` 里的稳定性后缀。
 
-{{< figure src="/images/posts/kubernetes/626-kubernetes-v1-33-upcoming-changes/01-api-lifetime.svg" caption="三级稳定性各自的移除规则：Alpha 随时可能消失，Beta 弃用后保底 3 个版本，GA 在同一个大版本内不得被移除。" >}}
+![三级稳定性各自的移除规则：Alpha 随时可能消失，Beta 弃用后保底 3 个版本，GA 在同一个大版本内不得被移除。](/images/posts/kubernetes/626-kubernetes-v1-33-upcoming-changes/01-api-lifetime.svg)
 
 ## Kubernetes v1.33 的弃用与移除
 
 ### 稳定的 Endpoints API 被弃用
 
-[EndpointSlices](/docs/concepts/services-networking/endpoint-slices/) API 自 v1.21 起就是稳定的，它实际上取代了最初的 Endpoints API。最初的 Endpoints API 虽然简单直接，但在扩展到大量网络端点时会遇到一些挑战。EndpointSlices API 引入了双栈网络等新特性，使得最初的 Endpoints API 可以进入弃用状态。
+[EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) API 自 v1.21 起就是稳定的，它实际上取代了最初的 Endpoints API。最初的 Endpoints API 虽然简单直接，但在扩展到大量网络端点时会遇到一些挑战。EndpointSlices API 引入了双栈网络等新特性，使得最初的 Endpoints API 可以进入弃用状态。
 
 这次弃用只影响那些直接从工作负载或脚本中使用 Endpoints API 的用户；这些用户应当改为使用 EndpointSlices。未来几周会有一篇专门的博客文章，更详细地说明这次弃用的影响与迁移计划。
 
@@ -50,7 +50,7 @@ Kubernetes 项目有一套[文档完备的弃用策略](/docs/reference/using-ap
 
 ### 移除节点状态中的 kube-proxy 版本信息
 
-继 v1.31 中的弃用之后（在[发布公告](/blog/2024/07/19/kubernetes-1-31-upcoming-changes/#deprecation-of-status-nodeinfo-kubeproxyversion-field-for-nodes-kep-4004-https-github-com-kubernetes-enhancements-issues-4004)中已有说明），`status.nodeInfo.kubeProxyVersion` 字段将在 v1.33 中被移除。该字段由 kubelet 设置，但其值并不总是准确。由于它自 v1.31 起已默认禁用，v1.33 版本将把该字段彻底移除。
+继 v1.31 中的弃用之后（在[发布公告](https://kubernetes.io/blog/2024/07/19/kubernetes-1-31-upcoming-changes/#deprecation-of-status-nodeinfo-kubeproxyversion-field-for-nodes-kep-4004-https-github-com-kubernetes-enhancements-issues-4004)中已有说明），`status.nodeInfo.kubeProxyVersion` 字段将在 v1.33 中被移除。该字段由 kubelet 设置，但其值并不总是准确。由于它自 v1.31 起已默认禁用，v1.33 版本将把该字段彻底移除。
 
 更多内容见 [KEP-4004: Deprecate status.nodeInfo.kubeProxyVersion field](https://kep.k8s.io/4004)。
 
@@ -66,9 +66,9 @@ Windows Pod 网络曾力求与 Linux 达成特性对齐，并通过允许容器�
 
 ### Linux Pod 中的 user namespace 支持
 
-如今仍在开放状态的最古老 KEP 之一是 [KEP-127](https://kep.k8s.io/127)：通过为 Pod 使用 Linux [User namespaces](/docs/concepts/workloads/pods/user-namespaces/) 来提升 Pod 安全性。该 KEP 最早在 2016 年末提出，经过多次迭代，在 v1.25 发布 Alpha，在 v1.30 首次进入 Beta（当时默认关闭），现在将成为 v1.33 的一部分——在该版本中该特性默认可用。
+如今仍在开放状态的最古老 KEP 之一是 [KEP-127](https://kep.k8s.io/127)：通过为 Pod 使用 Linux [User namespaces](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/) 来提升 Pod 安全性。该 KEP 最早在 2016 年末提出，经过多次迭代，在 v1.25 发布 Alpha，在 v1.30 首次进入 Beta（当时默认关闭），现在将成为 v1.33 的一部分——在该版本中该特性默认可用。
 
-这一支持不会影响现有 Pod，除非你手动指定 `pod.spec.hostUsers` 选择启用。正如 [v1.30 前瞻博客](/blog/2024/03/12/kubernetes-1-30-upcoming-changes/)中所强调的，这是缓解漏洞的一个重要里程碑。
+这一支持不会影响现有 Pod，除非你手动指定 `pod.spec.hostUsers` 选择启用。正如 [v1.30 前瞻博客](https://kubernetes.io/blog/2024/03/12/kubernetes-1-30-upcoming-changes/)中所强调的，这是缓解漏洞的一个重要里程碑。
 
 更多内容见 [KEP-127: Support User Namespaces in pods](https://kep.k8s.io/127)。
 
@@ -90,7 +90,7 @@ Windows Pod 网络曾力求与 Linux 达成特性对齐，并通过允许容器�
 
 ResourceClaim `status` 中的 `devices` 字段最初在 v1.32 版本引入，很可能在 v1.33 晋级 Beta。该字段允许驱动上报设备状态数据，从而同时改善可观测性与排障能力。
 
-例如，在 ResourceClaim 的状态中上报网络接口的名称、MAC 地址与 IP 地址，对配置和管理网络服务、以及排查网络相关问题都有很大帮助。你可以在 [Dynamic Resource Allocation: ResourceClaim Device Status](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 文档中读到更多关于 ResourceClaim Device Status 的内容。
+例如，在 ResourceClaim 的状态中上报网络接口的名称、MAC 地址与 IP 地址，对配置和管理网络服务、以及排查网络相关问题都有很大帮助。你可以在 [Dynamic Resource Allocation: ResourceClaim Device Status](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status) 文档中读到更多关于 ResourceClaim Device Status 的内容。
 
 此外，关于这项计划中的增强，你可以在 [KEP-4817: DRA: Resource Claim Status with possible standardized network interface data](https://kep.k8s.io/4817) 中找到更多信息。
 

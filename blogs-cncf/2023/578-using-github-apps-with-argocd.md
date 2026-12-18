@@ -30,8 +30,7 @@
 
 GitHub Apps 用 Argo 做认证的文档在[这里](https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/#github-app-credential)，但大部分时候 Argo 依赖的是 GitHub 关于「如何创建应用」的文档，而这正是开始变复杂的地方。GitHub Apps 是一个非常强大的平台，能让你用单个 GitHub App，把 GitHub 集成软件作为服务交付给跨不同项目、不同企业的成千上万个用户。在我们的场景里，这些复杂度绝大多数是过度的——我们只是想让 ArgoCD 能看见自己的私有仓库而已。
 
-{{< figure src="/images/posts/cncf/578-using-github-apps-with-argocd/01-auth-evolution.svg"
-    caption="三代认证方式的差异：PAT 让程序完全顶替用户，fine-grained token 收窄了权限但仍需人工轮换，GitHub App 用短时 installation token 把权限与凭据寿命一起收窄。" >}}
+![三代认证方式的差异：PAT 让程序完全顶替用户，fine-grained token 收窄了权限但仍需人工轮换，GitHub App 用短时 installation token 把权限与凭据寿命一起收窄。](/images/posts/cncf/578-using-github-apps-with-argocd/01-auth-evolution.svg)
 
 ## 创建你的 GitHub App
 
@@ -47,8 +46,7 @@ GitHub Apps 用 Argo 做认证的文档在[这里](https://argo-cd.readthedocs.i
 
 应用配置好了，接下来要在私有仓库里使用这个 GitHub App，好让我们上一步选定的那组权限真正作用到具体的仓库上。在 Edit App 页面，点击左侧菜单的「Install」，选择要把应用安装进去的账号（对大多数用户来说就是自己的账号）。最后，在安装详情页，我建议只把这个应用装到你希望 Argo 连接的那一个仓库上，以减小意外数据泄漏的可能。最后，记下安装页 URL 结尾的那个八位数字，这就是你的 Installation ID，下一步要交给 Argo。
 
-{{< figure src="/images/posts/cncf/578-using-github-apps-with-argocd/02-argocd-credential-flow.svg"
-    caption="ArgoCD 对接 GitHub App 的三段路：三个凭据值分别产生于创建页、安装页与私钥下载，任何一步漏记都要回头重来。" >}}
+![ArgoCD 对接 GitHub App 的三段路：三个凭据值分别产生于创建页、安装页与私钥下载，任何一步漏记都要回头重来。](/images/posts/cncf/578-using-github-apps-with-argocd/02-argocd-credential-flow.svg)
 
 ## 在 ArgoCD 中使用你的应用
 

@@ -83,7 +83,7 @@ OPAL 由两个主要组件构成：**OPAL Server** 与 **OPAL Client**。
 
 OPAL Data Fetcher 被配置为从特定数据源抓取更新。一个 data fetcher 有两个主要方法：`fetch()` 负责查询数据源，`process()` 负责过滤数据并将其转换为 JSON 格式——也就是 OPA 的格式。OPAL Data Fetcher 从各自指定的数据源检索相关数据，并把它传播到 OPA。
 
-{{< figure src="/images/posts/cncf/226-real-time-dynamic-authorization-an-introduction-to-opal/01-opal-architecture.svg" caption="OPAL 的两个组件与两条更新通道：Server 只广播变更指针，Client 按订阅回源拉取策略与数据后写入本地 OPA。" >}}
+![OPAL 的两个组件与两条更新通道：Server 只广播变更指针，Client 按订阅回源拉取策略与数据后写入本地 OPA。](/images/posts/cncf/226-real-time-dynamic-authorization-an-introduction-to-opal/01-opal-architecture.svg)
 
 OPAL Client 的另一个重要特性是：它能够只订阅自己真正需要的数据。如果你的应用需要大量数据来支撑授权逻辑，OPAL Client 可以只订阅该特定 agent 所需的那部分——这在安全性（让数据访问保持「need-to-know」原则）和可管理性两方面都有好处。
 

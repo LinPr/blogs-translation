@@ -43,7 +43,7 @@ Grafana 6.5 稳定版包含对 CloudWatch、Explore、Templating、Azure Monitor
 
 ### 基于 Ubuntu 的 Docker 镜像
 
-在 Grafana [v6.4](/docs/guides/whats-new-in-v6-4/?pg=grafana-v6-5-released&plcmt=in-text#alpine-based-docker-image) 中，我们把 Grafana 的 Docker 镜像从 Ubuntu 换成了 Alpine。这个改动带来了更安全、更轻量的 Docker 镜像。
+在 Grafana [v6.4](https://grafana.com/docs/guides/whats-new-in-v6-4/?pg=grafana-v6-5-released&plcmt=in-text#alpine-based-docker-image) 中，我们把 Grafana 的 Docker 镜像从 Ubuntu 换成了 Alpine。这个改动带来了更安全、更轻量的 Docker 镜像。
 
 这次改动既收到了负面反馈，也收到了正面反馈，还有一些 bug 报告。我们了解到，切换到基于 Alpine 的 Docker 镜像对很多用户来说是一个破坏性很大的变更。我们本应在博客文章、release notes、changelog 和 [Docker Hub 的 readme](https://hub.docker.com/r/grafana/grafana) 中更明确地强调这一点。
 
@@ -51,7 +51,7 @@ Grafana 6.5 稳定版包含对 CloudWatch、Explore、Templating、Azure Monitor
 
 Grafana 的 Docker 镜像默认应该尽可能安全，这也是基于 Alpine 的 Docker 镜像会继续作为 Grafana 默认镜像的原因（`grafana/grafana:<version>`）。话虽如此，给用户提供选择是件好事，因此从 Grafana v6.5 开始，也提供基于 Ubuntu 的 Docker 镜像（`grafana/grafana:<version>-ubuntu`）。
 
-了解更多关于[使用 Docker 安装](/docs/installation/docker/?pg=grafana-v6-5-released&plcmt=in-text)的信息。
+了解更多关于[使用 Docker 安装](https://grafana.com/docs/installation/docker/?pg=grafana-v6-5-released&plcmt=in-text)的信息。
 
 > 💡 **译注**：基础镜像从 Ubuntu 换成 Alpine，影响的不只是体积。Alpine 用 musl libc，不预装 bash、glibc 兼容层和常见的 CA/字体包，所以依赖 shell 脚本的 entrypoint、自己装插件的镜像、以及调用渲染器的场景都可能突然失败。v6.5 保留 Alpine 为默认、另发 `-ubuntu` 标签，本质上是把「安全默认」和「兼容性可选」拆成两个 tag，让升级方自己选边。
 
@@ -127,7 +127,7 @@ TagValues：
 tag_values(server, server=~${__searchFilter:regex})
 ```
 
-该功能目前仅被 [Graphite](/docs/features/datasources/graphite/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable)、[MySQL](/docs/features/datasources/mysql/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable) 和 [Postgres](/docs/features/datasources/postgres/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable) 数据源支持。
+该功能目前仅被 [Graphite](https://grafana.com/docs/features/datasources/graphite/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable)、[MySQL](https://grafana.com/docs/features/datasources/mysql/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable) 和 [Postgres](https://grafana.com/docs/features/datasources/postgres/?pg=grafana-v6-5-released&plcmt=in-text#using-searchfilter-to-filter-results-in-query-variable) 数据源支持。
 
 > 💡 **译注**：`__searchFilter` 是「把过滤下推」的典型做法：变量值不再一次性全量拉到前端再由浏览器筛选，而是把用户输入回填进查询模板、让数据源只返回匹配的那部分。代价是每敲一次键就可能触发一次查询，所以数据源自身得有足够快的元数据查询（Graphite 的 tag_values、MySQL/Postgres 的 `information_schema` 检索）才划算。
 
@@ -173,13 +173,13 @@ Derived fields 允许把日志消息的任意部分变成链接。借助图上 d
 
 ### 为 Azure Application Insights 增加告警支持
 
-[Azure Monitor](/docs/features/datasources/azuremonitor/?pg=grafana-v6-5-released&plcmt=in-text) 数据源支持 Azure 云中的多个服务。在 Grafana v6.5 之前，只有 Azure Monitor 服务支持 [Grafana 告警](/docs/alerting/rules?pg=grafana-v6-5-released&plcmt=in-text)。在 Grafana 6.5 中，为 [Application Insights 服务](/docs/features/datasources/azuremonitor/?pg=grafana-v6-5-released&plcmt=in-text#querying-the-application-insights-service)实现了告警支持。
+[Azure Monitor](https://grafana.com/docs/features/datasources/azuremonitor/?pg=grafana-v6-5-released&plcmt=in-text) 数据源支持 Azure 云中的多个服务。在 Grafana v6.5 之前，只有 Azure Monitor 服务支持 [Grafana 告警](https://grafana.com/docs/alerting/rules?pg=grafana-v6-5-released&plcmt=in-text)。在 Grafana 6.5 中，为 [Application Insights 服务](https://grafana.com/docs/features/datasources/azuremonitor/?pg=grafana-v6-5-released&plcmt=in-text#querying-the-application-insights-service)实现了告警支持。
 
 ### 允许从 UI 保存 provisioning 的 dashboard
 
 从历史上看，在 Grafana UI 中对 provisioning 的 dashboard 做修改是可行的。但如果不做手工干预，就无法保存这些修改。在 Grafana 6.5 中，我们引入了一个名为 `allowUiUpdates` 的新 dashboard provisioning 设置。如果 `allowUiUpdates` 设为 `true`，并且你对 provisioning 的 dashboard 做了修改，你就可以保存该 dashboard，改动会被持久化到 Grafana 数据库中。
 
-在 [Provisioning Grafana](/docs/administration/provisioning/?pg=grafana-v6-5-released&plcmt=in-text#making-changes-to-a-provisioned-dashboard) 中了解更多关于这个新功能的信息。
+在 [Provisioning Grafana](https://grafana.com/docs/administration/provisioning/?pg=grafana-v6-5-released&plcmt=in-text#making-changes-to-a-provisioned-dashboard) 中了解更多关于这个新功能的信息。
 
 > 💡 **译注**：`allowUiUpdates` 打开之后，UI 里的改动会写进 Grafana 数据库，而 provisioning 文件仍然是被周期性重新读取的源。于是就有了两个真相源：重启或重载 provisioning 时，文件里的版本会覆盖数据库里的改动。所以这个开关适合「临时调参、之后回写到文件」的过渡流程，不适合把 UI 当成唯一编辑入口。
 
@@ -187,25 +187,25 @@ Derived fields 允许把日志消息的任意部分变成链接。借助图上 d
 
 把新设置 `enable_login_token` 设为 true 后，Grafana 会在 auth proxy 请求头校验成功之后，为用户分配一个登录 token 和 cookie。你只需要配置 auth proxy 为 /login 路由提供请求头。经由其他路由的请求将使用 cookie 进行认证。
 
-在 [Auth Proxy Authentication](/docs/auth/auth-proxy/?pg=grafana-v6-5-released&plcmt=in-text#login-token-and-session-cookie) 中了解更多关于这个新功能的信息。
+在 [Auth Proxy Authentication](https://grafana.com/docs/auth/auth-proxy/?pg=grafana-v6-5-released&plcmt=in-text#login-token-and-session-cookie) 中了解更多关于这个新功能的信息。
 
 ### Generic OAuth 角色映射
 
-Grafana 6.5 让配置 Generic OAuth 成为可能：把 OAuth provider 的某个特定响应映射到某个 Grafana 组织角色，与现有的 [LDAP Group Mappings](/docs/auth/ldap/?pg=grafana-v6-5-released&plcmt=in-text#group-mappings) 功能类似。新设置名为 `role_attribute_path`，需要一个 [JMESPath](http://jmespath.org/) 表达式。
+Grafana 6.5 让配置 Generic OAuth 成为可能：把 OAuth provider 的某个特定响应映射到某个 Grafana 组织角色，与现有的 [LDAP Group Mappings](https://grafana.com/docs/auth/ldap/?pg=grafana-v6-5-released&plcmt=in-text#group-mappings) 功能类似。新设置名为 `role_attribute_path`，需要一个 [JMESPath](http://jmespath.org/) 表达式。
 
-在 [Generic OAuth Authentication](/docs/auth/generic-oauth/?pg=grafana-v6-5-released&plcmt=in-text) 中了解更多关于这个新功能的信息，并务必看看 [JMESPath 示例](/docs/auth/generic-oauth/?pg=grafana-v6-5-released&plcmt=in-text#jmespath-examples)。
+在 [Generic OAuth Authentication](https://grafana.com/docs/auth/generic-oauth/?pg=grafana-v6-5-released&plcmt=in-text) 中了解更多关于这个新功能的信息，并务必看看 [JMESPath 示例](https://grafana.com/docs/auth/generic-oauth/?pg=grafana-v6-5-released&plcmt=in-text#jmespath-examples)。
 
 ### Image renderer 插件
 
-自从我们在 Grafana [6.4](/docs/guides/whats-new-in-v6-4/?pg=grafana-v6-5-released&plcmt=in-text#phantomjs-deprecation) 中宣布弃用 PhantomJS 并推出新的 [Image Renderer 插件](/grafana/plugins/grafana-image-renderer?pg=grafana-v6-5-released&plcmt=in-text)以来，我们收到了 bug 报告和宝贵的反馈。
+自从我们在 Grafana [6.4](https://grafana.com/docs/guides/whats-new-in-v6-4/?pg=grafana-v6-5-released&plcmt=in-text#phantomjs-deprecation) 中宣布弃用 PhantomJS 并推出新的 [Image Renderer 插件](https://grafana.com/grafana/plugins/grafana-image-renderer?pg=grafana-v6-5-released&plcmt=in-text)以来，我们收到了 bug 报告和宝贵的反馈。
 
-在 Grafana 6.5 中，我们更新了文档，让人更容易理解如何安装以及如何排查可能出现的问题。了解更多关于[图片渲染](/docs/administration/image_rendering/?pg=grafana-v6-5-released&plcmt=in-text)的信息。
+在 Grafana 6.5 中，我们更新了文档，让人更容易理解如何安装以及如何排查可能出现的问题。了解更多关于[图片渲染](https://grafana.com/docs/administration/image_rendering/?pg=grafana-v6-5-released&plcmt=in-text)的信息。
 
-请试用 [Image Renderer 插件](/grafana/plugins/grafana-image-renderer?pg=grafana-v6-5-released&plcmt=in-text)，并告诉我们你的想法。
+请试用 [Image Renderer 插件](https://grafana.com/grafana/plugins/grafana-image-renderer?pg=grafana-v6-5-released&plcmt=in-text)，并告诉我们你的想法。
 
 ## 升级
 
-参见[升级说明](/docs/installation/upgrading/?pg=grafana-v6-5-released&plcmt=in-text#upgrading-to-v6-5)。
+参见[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-5-released&plcmt=in-text#upgrading-to-v6-5)。
 
 ## 变更日志
 
@@ -213,7 +213,7 @@ Grafana 6.5 让配置 Generic OAuth 成为可能：把 OAuth provider 的某个�
 
 ## 下载
 
-前往[下载页](/grafana/download?utm_source=blog&utm_campaign=v65&pg=grafana-v6-5-released&plcmt=in-text)获取下载链接和说明。
+前往[下载页](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v65&pg=grafana-v6-5-released&plcmt=in-text)获取下载链接和说明。
 
 ## 致谢
 

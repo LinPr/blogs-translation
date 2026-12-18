@@ -35,7 +35,7 @@ Grafana 是时序数据事实上的 dashboard 方案。它支持 40 多种数据
 
 下面这个例子说明了我在工作中是如何处理故障的：
 
-Prometheus 发来一条告警说某个东西不对，我打开对应服务的 dashboard。如果我发现某个 panel 或图表有异常，我会把查询放到 Grafana 新的 [Explore UI](/blog/2018/09/21/grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries/?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 里深挖。比如我发现某个服务在抛 500 错误，我会试着搞清楚是某个特定的 handler/route 在抛，还是所有实例都在抛，等等。
+Prometheus 发来一条告警说某个东西不对，我打开对应服务的 dashboard。如果我发现某个 panel 或图表有异常，我会把查询放到 Grafana 新的 [Explore UI](https://grafana.com/blog/2018/09/21/grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries/?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 里深挖。比如我发现某个服务在抛 500 错误，我会试着搞清楚是某个特定的 handler/route 在抛，还是所有实例都在抛，等等。
 
 下一步，一旦我对「哪里出错、错在哪一层」有了大致的心智模型，我就去看日志。在 Loki 之前，我一直用 [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl) 拿到相关日志，看看具体报错是什么、我能不能做点什么。这对错误类问题很有效，但有时候我是因为延迟升高被 paged 的。这种情况下，我能从 trace 里得到更多信息：哪里慢、哪个方法/操作/函数慢。我们用 [Jaeger](https://www.jaegertracing.io/) 拿 trace。
 
@@ -67,7 +67,7 @@ Prometheus 很好用，Jaeger 也快到位了，kubectl 还算凑合。标签模
   - 易于运维和扩展
   - metrics、logs（以及之后的 traces）需要能协同工作
 
-最后一点很重要。我们已经在用 [Prometheus](/oss/prometheus/?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 采集指标相关的元数据，我们希望把这些元数据用于日志关联。比如 Prometheus 给每条指标打上 namespace、service name、instance ip 等标签。当我收到告警时，就用这些元数据判断该去哪里找日志。如果我们能让日志也带上同样的元数据，就能在指标和日志之间无缝切换。我们写的内部设计文档在[这里](https://docs.google.com/document/d/11tjK_lvp1-SVsFZjgOTr1vV3-q6vBAsZYIQ5ZeYBkyM/edit)。下面是 Loki 的演示视频：
+最后一点很重要。我们已经在用 [Prometheus](https://grafana.com/oss/prometheus/?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 采集指标相关的元数据，我们希望把这些元数据用于日志关联。比如 Prometheus 给每条指标打上 namespace、service name、instance ip 等标签。当我收到告警时，就用这些元数据判断该去哪里找日志。如果我们能让日志也带上同样的元数据，就能在指标和日志之间无缝切换。我们写的内部设计文档在[这里](https://docs.google.com/document/d/11tjK_lvp1-SVsFZjgOTr1vV3-q6vBAsZYIQ5ZeYBkyM/edit)。下面是 Loki 的演示视频：
 
 #### 视频：Loki - 受 Prometheus 启发、面向云原生的开源日志系统
 
@@ -89,7 +89,7 @@ Prometheus 很好用，Jaeger 也快到位了，kubectl 还算凑合。标签模
 
 下图是 Loki 的写入链路：
 
-{{< figure src="/images/posts/grafana/136-loki-prometheus-inspired-open-source-logging-for-cloud-natives/01-write-path.svg" caption="写入路径：promtail 采集 → distributor 按标签哈希选 ingester → ingester 把日志 gzip 成 chunk 攒满后落入对象存储，索引单独存。" >}}
+![写入路径：promtail 采集 → distributor 按标签哈希选 ingester → ingester 把日志 gzip 成 chunk 攒满后落入对象存储，索引单独存。](/images/posts/grafana/136-loki-prometheus-inspired-open-source-logging-for-cloud-natives/01-write-path.svg)
 
 #### Distributor
 
@@ -115,7 +115,7 @@ Prometheus 很好用，Jaeger 也快到位了，kubectl 还算凑合。标签模
 
 下图是读取路径：
 
-{{< figure src="/images/posts/grafana/136-loki-prometheus-inspired-open-source-logging-for-cloud-natives/02-read-path.svg" caption="读取路径：querier 先用索引把搜索范围裁到少量 chunk，再解压 grep，并合并 ingester 中尚未 flush 的热数据。" >}}
+![读取路径：querier 先用索引把搜索范围裁到少量 chunk，再解压 grep，并合并 ingester 中尚未 flush 的热数据。](/images/posts/grafana/136-loki-prometheus-inspired-open-source-logging-for-cloud-natives/02-read-path.svg)
 
 需要注意，目前每次查询都由单个 querier 帮你在所有相关日志里 grep。我们已经在 Cortex 里用 frontend 实现了查询并行化，同样的思路可以扩展到 Loki，实现分布式 grep，让大查询也变得足够快。
 
@@ -139,7 +139,7 @@ Loki：看一眼 Querier
 
 Loki 目前非常 alpha，不应该在生产环境使用。我们希望尽快公布和发布 Loki，以便从社区获得反馈和贡献，弄清楚什么在起作用、什么需要改进。我们相信这能帮我们在明年交付一个质量更高、更切中需求的生产版本。
 
-Loki 可以在本地运行，也可以在 Grafana Cloud 上作为免费 demo 运行。我们非常希望你去试一试，并给我们留言告诉我们你的想法。访问 [Loki 首页](/loki?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 今天就上手。
+Loki 可以在本地运行，也可以在 Grafana Cloud 上作为免费 demo 运行。我们非常希望你去试一试，并给我们留言告诉我们你的想法。访问 [Loki 首页](https://grafana.com/loki?pg=loki-prometheus-inspired-open-source-logging-for-cloud-natives&plcmt=in-text) 今天就上手。
 
 ## 总结
 

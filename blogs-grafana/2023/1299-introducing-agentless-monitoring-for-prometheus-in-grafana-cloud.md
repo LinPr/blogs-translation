@@ -17,13 +17,13 @@
 
 ## 导读
 
-我们很高兴宣布 [Metrics Endpoint 集成](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-metrics-endpoint/?pg=blog&plcmt=body-txt) —— 这是我们的无 agent 方案，可以从互联网上任何兼容的端点把你的 Prometheus 指标带入 Grafana Cloud。（全文分 3 个小节展开。）
+我们很高兴宣布 [Metrics Endpoint 集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-metrics-endpoint/?pg=blog&plcmt=body-txt) —— 这是我们的无 agent 方案，可以从互联网上任何兼容的端点把你的 Prometheus 指标带入 Grafana Cloud。（全文分 3 个小节展开。）
 
 ---
 
-[Grafana Cloud 解决方案](/solutions/?pg=blog&plcmt=body-txt)为你的基础设施提供无缝的可观测性体验。工程师可以获得开箱即用的看板、规则与告警，用来可视化重要信息，并在需要关注时收到通知。然而，其中许多解决方案都需要你运行一个 agent（例如 [Grafana Agent](/docs/agent/latest/about/?pg=blog&plcmt=body-txt)），以便采集 telemetry 数据并发送到云上。这样做虽然效果好，但有些用户宁愿避免这部分运维开销，把它卸载给 Grafana Cloud。
+[Grafana Cloud 解决方案](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)为你的基础设施提供无缝的可观测性体验。工程师可以获得开箱即用的看板、规则与告警，用来可视化重要信息，并在需要关注时收到通知。然而，其中许多解决方案都需要你运行一个 agent（例如 [Grafana Agent](https://grafana.com/docs/agent/latest/about/?pg=blog&plcmt=body-txt)），以便采集 telemetry 数据并发送到云上。这样做虽然效果好，但有些用户宁愿避免这部分运维开销，把它卸载给 Grafana Cloud。
 
-如果你正是这样的人，并且在使用 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)，那你走运了。Metrics Endpoint 解决方案是一项无 agent 集成，你可以用它把 Prometheus 指标从可公网访问的主机直接转发到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，完全不需要自己托管任何基础设施！
+如果你正是这样的人，并且在使用 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)，那你走运了。Metrics Endpoint 解决方案是一项无 agent 集成，你可以用它把 Prometheus 指标从可公网访问的主机直接转发到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，完全不需要自己托管任何基础设施！
 
 ## 我们为什么对 Prometheus 无 agent 监控感到兴奋
 
@@ -86,7 +86,7 @@ Supabase 为开发者提供工具，以便快速、安全地构建高性能后�
 
 准备好一切后，按以下步骤操作：
 
-1. 登录你的 Grafana Cloud 账号（使用 Metrics Endpoint 集成的前提）。（如果你还没有 Grafana Cloud 账号，可以[今天就注册永久免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+1. 登录你的 Grafana Cloud 账号（使用 Metrics Endpoint 集成的前提）。（如果你还没有 Grafana Cloud 账号，可以[今天就注册永久免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 2. 在 Grafana 实例中用左侧导航进入 Connections Console（**Home** > **Connections** > **Connect Data**）。
 3. 找到 **Metrics Endpoint** 集成，填入 **Scrape URL**（Prometheus 端点），在「Type of Authentication Credentials」下选择 **Bearer** 或 **Basic**，并用 **Test Connection** 按钮测试连接。
 4. 如果使用 Supabase，你的 **Scrape URL** 是 `https://<project-ref>.supabase.co/customer/v1/privileged/metrics`，其中 `project-ref` 是前面记录的项目 ID。
@@ -106,7 +106,7 @@ Supabase 为开发者提供工具，以便快速、安全地构建高性能后�
 
 > 💡 **译注**：无 agent 抓取的前提是**端点可从公网访问**，这在生产上通常意味着要额外做认证与网络暴露控制。文中 Supabase 使用 `service_role`（具备高权限的服务端密钥）做 Basic Auth，实践时应通过 IP allowlist 或专用只读账号收敛风险，避免把高权限密钥用于监控抓取。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费版增加了新功能，包括三个用户可使用全部 Enterprise 插件，并且有针对各种场景的套餐。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费版增加了新功能，包括三个用户可使用全部 Enterprise 插件，并且有针对各种场景的套餐。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

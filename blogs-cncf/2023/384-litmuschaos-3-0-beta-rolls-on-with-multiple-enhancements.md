@@ -36,8 +36,7 @@ Litmus 的一个差异化特性是：它能即时启动并限制其特权 Pod �
 
 下图对比了这两种 helper 模型的差异：
 
-{{< figure src="/images/posts/cncf/384-litmuschaos-3-0-beta-rolls-on-with-multiple-enhancements/01-helper-models.svg"
-    caption="旧模型按目标 Pod 一对一启动 helper，10 个目标就要 10 个特权 Pod；新模型每个节点只起一个 helper，覆盖该节点上全部目标，混沌结束即回收。" >}}
+![旧模型按目标 Pod 一对一启动 helper，10 个目标就要 10 个特权 Pod；新模型每个节点只起一个 helper，覆盖该节点上全部目标，混沌结束即回收。](/images/posts/cncf/384-litmuschaos-3-0-beta-rolls-on-with-multiple-enhancements/01-helper-models.svg)
 
 ### 通过错误输出与 probe 判定提升可调试性
 

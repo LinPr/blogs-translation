@@ -16,7 +16,7 @@
 
 ## 导读
 
-[OpenTelemetry JavaScript](/docs/languages/js/) 已发布 SDK 3.0（[稳定版 v3.0.0 包][sdk-v3.0.0] 与[实验性 v0.300.0 包][sdk-v0.300.0]）以及 API [1.10.0][api-v1.10.0]。（全文分 5 个小节展开。）
+[OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/) 已发布 SDK 3.0（[稳定版 v3.0.0 包][sdk-v3.0.0] 与[实验性 v0.300.0 包][sdk-v0.300.0]）以及 API [1.10.0][api-v1.10.0]。（全文分 5 个小节展开。）
 
 ---
 
@@ -40,7 +40,7 @@ JS SDK 3.x 涵盖从 [`opentelemetry-js` 仓库](https://github.com/open-telemet
 
 此外，[`opentelemetry-js-contrib` 仓库中的所有包](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/3c07d44fc3d9d890fc659e653acde418ee081c51/packages)都已升级到 JS SDK 3.x 并发布。
 
-根据 [OpenTelemetry 指南](/docs/specs/otel/versioning-and-stability/#sdk-support)，稳定 SDK 包的 2.x 版本将在 3.0.0 发布后继续支持一年。
+根据 [OpenTelemetry 指南](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/#sdk-support)，稳定 SDK 包的 2.x 版本将在 3.0.0 发布后继续支持一年。
 
 > 💡 **译注**：JS 生态的包版本号一直容易让人困惑。OTel JS 把包分成两类：**稳定包**（SDK 主体，如 `@opentelemetry/sdk-trace`）走 `3.0.0` 这种主版本号，**实验性包**（尚未承诺稳定 API 的插件、exporter 等）走 `0.300.0` 这种 `0.x` 版本号。两者同属「SDK 3.x」这一代。另外 `@opentelemetry/api` 的版本是独立的 `1.10.0`——API 是横跨几乎所有语言的稳定契约，升级 SDK 通常不需要动 API 的 import。
 
@@ -54,13 +54,13 @@ JS SDK 3.x 涵盖从 [`opentelemetry-js` 仓库](https://github.com/open-telemet
 - 许多已废弃的包被移除，包括 `@opentelemetry/propagator-jaeger`、`@opentelemetry/exporter-jaeger`、`@opentelemetry/shim-opentracing` 和 `@opentelemetry/shim-opencensus`。完整列表见迁移指南。
 - **公共接口发生了变化**。若干公共类型与类名被重命名或移动。
 
-_API_ 包（`@opentelemetry/api`）没有破坏性变更。同样，按[零代码插桩](/docs/zero-code/js/)所述使用 `@opentelemetry/auto-instrumentations-node` 包的用户也无需改动。
+_API_ 包（`@opentelemetry/api`）没有破坏性变更。同样，按[零代码插桩](https://opentelemetry.io/docs/zero-code/js/)所述使用 `@opentelemetry/auto-instrumentations-node` 包的用户也无需改动。
 
 关于迁移到 3.x / 0.300.x 的更多细节与说明，请参阅[迁移指南][migration guide]。
 
 ## 为什么要做这次变更？
 
-从 2025 年 3 月的 [SDK 2.0 发布](/blog/2025/otel-js-sdk-2-0/)开始，OTel JS SIG 就设定了大约每年发布一个新 SDK 大版本的目标。这个节奏让我们能够跟上[新的 Node.js 大版本](https://github.com/nodejs/release#release-schedule)，以及更近期的 JavaScript 生态与工具链改进。
+从 2025 年 3 月的 [SDK 2.0 发布](https://opentelemetry.io/blog/2025/otel-js-sdk-2-0/)开始，OTel JS SIG 就设定了大约每年发布一个新 SDK 大版本的目标。这个节奏让我们能够跟上[新的 Node.js 大版本](https://github.com/nodejs/release#release-schedule)，以及更近期的 JavaScript 生态与工具链改进。
 
 具体到 3.0：
 

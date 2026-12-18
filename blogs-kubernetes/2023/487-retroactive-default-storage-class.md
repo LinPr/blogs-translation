@@ -24,11 +24,11 @@
 
 Kubernetes v1.25 引入了一个 Alpha 特性，用来改变默认 StorageClass 分配到 PersistentVolumeClaim（PVC）的方式。开启该特性后，你不再需要「先创建默认 StorageClass、再创建 PVC」才能让 PVC 拿到类；而且，任何当时没有分配到 StorageClass 的 PVC，事后都可以被补上。这个特性在 Kubernetes v1.26 中晋级为 Beta。
 
-想了解具体用法，可以读 Kubernetes 文档里的[追溯生效的默认 StorageClass 分配](/docs/concepts/storage/persistent-volumes/#retroactive-default-storageclass-assignment)；想了解 Kubernetes 项目为什么要做这个改动，就继续往下读。
+想了解具体用法，可以读 Kubernetes 文档里的[追溯生效的默认 StorageClass 分配](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#retroactive-default-storageclass-assignment)；想了解 Kubernetes 项目为什么要做这个改动，就继续往下读。
 
 ## 为什么 StorageClass 的分配需要改进
 
-用户可能已经熟悉一个类似特性：在 **新建** PVC 时为其分配默认 StorageClass。这件事目前由[准入控制器](/docs/reference/access-authn-authz/admission-controllers/#defaultstorageclass)负责。
+用户可能已经熟悉一个类似特性：在 **新建** PVC 时为其分配默认 StorageClass。这件事目前由[准入控制器](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#defaultstorageclass)负责。
 
 但如果在 PVC 创建的那一刻，集群里根本没有定义默认 StorageClass 呢？用户最终会拿到一个永远不会被分配类的 PVC。结果是没有任何存储被供给，PVC 就此「卡住」。一般来说，有两类主要场景会导致 PVC 卡住，并在后面引发问题。我们逐个来看。
 
@@ -135,8 +135,7 @@ Kubernetes v1.25 引入了一个 Alpha 特性，用来改变默认 StorageClass 
 
 下图概括了上面这四步背后的补偿链路：
 
-{{< figure src="/images/posts/kubernetes/487-retroactive-default-storage-class/01-retroactive-flow.svg"
-    caption="PVC 以 storageClassName: null 创建后停在 Pending；一旦默认 StorageClass 出现，PV controller 回填类名，PV 供给与绑定随即完成。" >}}
+![PVC 以 storageClassName: null 创建后停在 Pending；一旦默认 StorageClass 出现，PV controller 回填类名，PV 供给与绑定随即完成。](/images/posts/kubernetes/487-retroactive-default-storage-class/01-retroactive-flow.svg)
 
 ### 新增指标
 

@@ -599,7 +599,7 @@ double sample(pcg64 & rng) const
 
 结果显示，在现代 x86 处理器上我们能把解压加速 12–20%。即使在 ARM 上我们也看到了 4% 的提升——尽管我们并没怎么针对该架构做优化。同样清楚的是，平均而言在不同数据集上，「bandit」算法在所有处理器上都优于预先选定的最佳变体（只有非常老的 Intel CPU 例外）。
 
-{{< figure src="/images/posts/clickhouse/blog-0635-lz4-compression-in-clickhouse/01-flow.svg" caption="LZ4 解压内层循环：literal 与 match 交替读出长度和 offset，改造后的 wildCopy16 一次拷贝 16 字节，碰到 offset &lt; 16 的重叠拷贝则交给 pshufb 用掩码生成重复序列，越界写出的多余字节由下一轮覆盖。" >}}
+![LZ4 解压内层循环：literal 与 match 交替读出长度和 offset，改造后的 wildCopy16 一次拷贝 16 字节，碰到 offset &lt; 16 的重叠拷贝则交给 pshufb 用掩码生成重复序列，越界写出的多余字节由下一轮覆盖。](/images/posts/clickhouse/blog-0635-lz4-compression-in-clickhouse/01-flow.svg)
 
 > 💡 **译注**：为什么重叠拷贝必须走 `pshufb` 这样的特殊路径，而不能一直用 `wildCopy16`？因为当 match 长度大于 offset 时，源区间和目的区间是重叠的，而目的区间的后半段还没被写入——用 16 字节整体加载源，会把「尚未生成」的字节读进来，拷贝结果就错了。旁边的 `adapt_over_max` 列也说明了为什么值得费劲做自适应：它基本都大于 1，意味着运行时试探比「事先拍脑袋选一个变体」更稳，尤其在 CPU 型号不可控的云环境里。
 

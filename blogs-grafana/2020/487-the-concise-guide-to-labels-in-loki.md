@@ -20,9 +20,9 @@
 
 ---
 
-几个月前，我写过一篇深入的文章，讲[Loki 里标签是怎么工作的](/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text)。这次我把那些信息整理成一份更好消化的「速查表」。
+几个月前，我写过一篇深入的文章，讲[Loki 里标签是怎么工作的](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text)。这次我把那些信息整理成一份更好消化的「速查表」。
 
-[Loki](/oss/loki/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text) 的工作方式和其他日志系统有一些很大的差别，因此需要用不同的思路去理解。下面是我对这些差别的解释，以及它们背后我们的思考过程。
+[Loki](https://grafana.com/oss/loki/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text) 的工作方式和其他日志系统有一些很大的差别，因此需要用不同的思路去理解。下面是我对这些差别的解释，以及它们背后我们的思考过程。
 
 **作为 Loki 的用户或运维者，你的目标应该是用尽可能少的 label 来存储日志。**
 
@@ -48,7 +48,7 @@ ts=2020-08-25T16:55:42.986960888Z caller=spanlogger.go:53 org_id=29 traceID=2612
 {cluster="ops-cluster-1",namespace="loki-dev", traceID=”2612c3ff044b7d02”}
 ```
 
-千万别这么干！不要从日志里把内容抽出来做 label。如果你想在日志里找高基数（high cardinality）的数据，请用 [filter expression](/docs/loki/latest/logql/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text#filter-expression)：
+千万别这么干！不要从日志里把内容抽出来做 label。如果你想在日志里找高基数（high cardinality）的数据，请用 [filter expression](https://grafana.com/docs/loki/latest/logql/?pg=the-concise-guide-to-labels-in-loki&plcmt=in-text#filter-expression)：
 
 ```
 {cluster="ops-cluster-1",namespace="loki-dev"} |= “traceID=2612c3ff044b7d02”
@@ -84,7 +84,7 @@ ts=2020-08-25T16:55:42.986960888Z caller=spanlogger.go:53 org_id=29 traceID=2612
 
 下图示意为什么「少标签」反而快——索引只负责粗定位，真正的精确匹配发生在查询期的并行扫描：
 
-{{< figure src="/images/posts/grafana/487-the-concise-guide-to-labels-in-loki/01-query-path.svg" caption="Loki 的查询路径：label 只把范围从全集群收敛到一批 chunk，真正的行级匹配靠查询期并行解压扫描完成。" >}}
+![Loki 的查询路径：label 只把范围从全集群收敛到一批 chunk，真正的行级匹配靠查询期并行解压扫描完成。](/images/posts/grafana/487-the-concise-guide-to-labels-in-loki/01-query-path.svg)
 
 ## 小结
 

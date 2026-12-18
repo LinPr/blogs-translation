@@ -21,7 +21,7 @@ Loki 一直有个尴尬的中间地带：单二进制跑着省事，但重查询
 
 ---
 
-随着最近 [Loki 2.4 的发布](/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)以及 [Grafana Enterprise Logs](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text) 1.2 的到来，我们很高兴地介绍一种全新的部署架构。
+随着最近 [Loki 2.4 的发布](https://grafana.com/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)以及 [Grafana Enterprise Logs](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text) 1.2 的到来，我们很高兴地介绍一种全新的部署架构。
 
 在此之前，如果你想扩展一套 Loki 安装，只有两个选项：1）跑多个单二进制实例（不推荐！）；2）把 Loki 按微服务方式运行。
 
@@ -39,8 +39,7 @@ Loki 一直有个尴尬的中间地带：单二进制跑着省事，但重查询
 
 下图是读写两条路径在该架构下的分工：
 
-{{< figure src="/images/posts/grafana/795-video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs/01-read-write.svg"
-    caption="simple, scalable deployment：同一份配置分别以 -target=write 和 -target=read 启动，写路径与读路径各自独立扩容。" >}}
+![simple, scalable deployment：同一份配置分别以 -target=write 和 -target=read 启动，写路径与读路径各自独立扩容。](/images/posts/grafana/795-video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs/01-read-write.svg)
 
 供参考，下面是视频中那份最终配置的副本。
 
@@ -89,13 +88,13 @@ ruler:
 
 > 💡 **译注**：为什么「本地文件存储」这条限制不是产品偷懒，而是架构必然？读路径和写路径拆开之后，`read` 节点只能自己去对象存储里把 chunk 拉下来查——它根本看不到 `write` 节点所在机器上的本地盘。所以只要 read 与 write 不在同一台机器上，本地文件系统就已经不是「共享的」了，查询会直接查不到数据。同理，`memberlist` 环把多个节点组成一个集群，环成员之间也需要共享同一份索引与 chunk 存储。理解这一点，也就明白了为什么「单机本地盘」是单二进制模式的专属特权，以及为什么这套架构的迁移最后一步必然是换到 S3/GCS。另外注意示例里的 `schema_config` 写的仍是 `object_store: filesystem`，而 `common.s3` 配的是 MinIO——视频讲的是演示过程的配置，实际落地时这两处要保持一致。
 
-以下是 [GEL](/docs/enterprise-logs/latest/gel-releases/?pg=blog&plcmt=in-text) 和 [Loki](https://github.com/grafana/loki/releases) 最新版本的下载链接。
+以下是 [GEL](https://grafana.com/docs/enterprise-logs/latest/gel-releases/?pg=blog&plcmt=in-text) 和 [Loki](https://github.com/grafana/loki/releases) 最新版本的下载链接。
 
 希望你喜欢这个视频教程，也希望它能让 Loki 和 GEL 更快地跑起来。
 
 一如既往，我们非常看重社区的反馈，所以请告诉我们你在使用 GEL 和 Loki 的简单可扩展部署架构时的体验。你可以在 Grafana Labs 的[社区论坛](https://community.grafana.com/c/grafana-loki/41/?pg=blog&plcmt=in-text)找到我们，也可以在社区 Slack 的 [#Loki](https://grafana.slack.com/archives/CEPJRLQNL) 频道找到我们。
 
-你也可以[进一步了解 Loki](/oss/loki/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)；如果想试用 Grafana Enterprise Logs，欢迎[联系我们](/contact?about=grafana-enterprise-logs&pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)！
+你也可以[进一步了解 Loki](https://grafana.com/oss/loki/?pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)；如果想试用 Grafana Enterprise Logs，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs&pg=video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs&plcmt=in-text)！
 
 ---
 

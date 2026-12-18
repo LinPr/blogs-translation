@@ -35,8 +35,7 @@ ORAS CLI v1.2.0 与 ORAS-go v2.5.0 现在符合 OCI [image-spec v1.1.0](https://
 
 > 💡 **译注**：OCI Spec v1.1.0 之前，registry 里「只能放镜像」是个长期的心智障碍——虽然实践中大家早就在往 registry 塞各种 JSON。v1.1.0 补上的关键字段是 `subject`：附属制品在 manifest 里声明自己「关于哪个 digest」，registry 由此可以提供 referrers API 反向列出所有指向某个镜像的附属物。这一步之所以重要，是因为 SBOM、签名、扫描报告的价值在于「能被找到」——如果必须靠约定好的 tag 命名去猜，供应链安全就无从自动化。
 
-{{< figure src="/images/posts/cncf/850-announcing-oras-v1-2-0-oci-spec-v1-1-0-support-formatted-output-and-more/01-referrers.svg"
-    caption="OCI Spec v1.1.0 的 referrers 关系：SBOM、签名、扫描报告通过 subject 字段指向主制品 digest，registry 据此反查出以镜像为根的制品图；Helm Chart 这类独立制品不需要 subject。" >}}
+![OCI Spec v1.1.0 的 referrers 关系：SBOM、签名、扫描报告通过 subject 字段指向主制品 digest，registry 据此反查出以镜像为根的制品图；Helm Chart 这类独立制品不需要 subject。](/images/posts/cncf/850-announcing-oras-v1-2-0-oci-spec-v1-1-0-support-formatted-output-and-more/01-referrers.svg)
 
 ### 结构化输出
 

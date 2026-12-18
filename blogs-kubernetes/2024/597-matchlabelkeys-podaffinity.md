@@ -37,7 +37,7 @@ Kubernetes 1.29 在 `podAffinity` 与 `podAntiAffinity` 中引入了新字段 `m
 
 `matchLabelKeys` 是一组 Pod 标签键，用于解决这个问题。调度器会从待调度 Pod 的标签中查出这些键对应的值，并把它们与 `labelSelector` 合并，从而让 podAffinity 只匹配标签中具有相同键值对的 Pod。
 
-通过在 `matchLabelKeys` 中使用标签 [pod-template-hash](/docs/concepts/workloads/controllers/deployment/#pod-template-hash-label)，你可以确保只有同一版本的 Pod 会参与 `podAffinity` 或 `podAntiAffinity` 的评估。
+通过在 `matchLabelKeys` 中使用标签 [pod-template-hash](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#pod-template-hash-label)，你可以确保只有同一版本的 Pod 会参与 `podAffinity` 或 `podAntiAffinity` 的评估。
 
 > 💡 **译注**：为什么这里要强调「从待调度 Pod 自己的标签取值」？因为调度器在创建 Pod 之前并不认识这个 Pod 的版本，`pod-template-hash` 是 Deployment 控制器在生成 Pod 那一刻才算出来的。把取值延迟到调度时，等于让调度器用 Pod 自己携带的版本标识去对齐同类——这也是为什么该字段不能单独使用，它必须依附于 `labelSelector` 提供的静态范围。
 
@@ -90,8 +90,7 @@ metadata:
 
 下图对比加与不加 `matchLabelKeys` 时的调度差异：
 
-{{< figure src="/images/posts/kubernetes/597-matchlabelkeys-podaffinity/01-matchlabelkeys.svg"
-    caption="不加 matchLabelKeys 时，labelSelector 只认 app=database，新旧版本 Pod 会按同一套亲和规则互相吸引或排斥；加上 pod-template-hash 后，等值条件被动态补进选择器，亲和性只在同一 ReplicaSet 内生效。" >}}
+![不加 matchLabelKeys 时，labelSelector 只认 app=database，新旧版本 Pod 会按同一套亲和规则互相吸引或排斥；加上 pod-template-hash 后，等值条件被动态补进选择器，亲和性只在同一 ReplicaSet 内生效。](/images/posts/kubernetes/597-matchlabelkeys-podaffinity/01-matchlabelkeys.svg)
 
 ## `mismatchLabelKeys` —— 服务隔离
 
@@ -159,8 +158,7 @@ spec:
 
 下图示意这套组合在租户之间形成的作用力方向：
 
-{{< figure src="/images/posts/kubernetes/597-matchlabelkeys-podaffinity/02-mismatch-tenant.svg"
-    caption="podAffinity 用 matchLabelKeys 把同一 tenant 的 Pod 聚到同一个 node-pool，podAntiAffinity 用 mismatchLabelKeys 把其他 tenant 排除在外，两者配合才构成「独占」，只写一半会失去隔离效果。" >}}
+![podAffinity 用 matchLabelKeys 把同一 tenant 的 Pod 聚到同一个 node-pool，podAntiAffinity 用 mismatchLabelKeys 把其他 tenant 排除在外，两者配合才构成「独占」，只写一半会失去隔离效果。](/images/posts/kubernetes/597-matchlabelkeys-podaffinity/02-mismatch-tenant.svg)
 
 ## 参与进来
 
@@ -170,7 +168,7 @@ spec:
 
 ## 如何进一步了解？
 
-- [podAffinity 官方文档](/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity)
+- [podAffinity 官方文档](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity)
 - [KEP-3633: Introduce matchLabelKeys and mismatchLabelKeys to podAffinity and podAntiAffinity](https://github.com/kubernetes/enhancements/blob/master/keps/sig-scheduling/3633-matchlabelkeys-to-podaffinity/README.md#story-2)
 
 ---

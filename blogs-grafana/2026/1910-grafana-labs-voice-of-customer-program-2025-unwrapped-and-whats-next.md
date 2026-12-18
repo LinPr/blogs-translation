@@ -23,7 +23,7 @@
 
 在 Grafana Labs，倾听客户反馈不是一个打勾项，而是一条指导原则。
 
-我们不只是收集输入。我们主动关注它、连接它，并用它来塑造我们下一步构建什么。我们的客户之声（Voice of Customer，VoC）项目——一个集中收集、分诊并分享来自 OSS 与 Grafana Cloud 用户群反馈的努力——就是我们实现这一点的关键方式之一。2025 年，我们迈出了重要一步：作为 VoC 项目的一部分[上线了面向客户的反馈门户](/blog/inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next/?pg=grafana-labs-voice-of-customer-program-2025-unwrapped-and-whats-next&plcmt=in-text)，让用户有了更开放、更直接的方式来表达对他们最重要的东西。
+我们不只是收集输入。我们主动关注它、连接它，并用它来塑造我们下一步构建什么。我们的客户之声（Voice of Customer，VoC）项目——一个集中收集、分诊并分享来自 OSS 与 Grafana Cloud 用户群反馈的努力——就是我们实现这一点的关键方式之一。2025 年，我们迈出了重要一步：作为 VoC 项目的一部分[上线了面向客户的反馈门户](https://grafana.com/blog/inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next/?pg=grafana-labs-voice-of-customer-program-2025-unwrapped-and-whats-next&plcmt=in-text)，让用户有了更开放、更直接的方式来表达对他们最重要的东西。
 
 自那以后，我们持续扩展 VoC 项目的范围，以更好地反映用户群的广度。过去一年，我们汇总了来自整个业务的信号，包括与用户紧密合作的客户面向团队的洞察、通过反馈门户的直接互动、Grafana 社区频道中的对话，以及来自客户顾问委员会（Customer Advisory Board，CAB）的战略输入。
 
@@ -42,7 +42,7 @@
 - **峰值月份：** 3 月，269 个想法、585 票
 - **提交想法与投票最多的产品领域：** IRM，245 个新想法、923 张总票数
 - **已处理（通过新功能或功能更新）的想法数：** 379
-- **票数最高且已发布的几个想法：** 让客户能跟踪自己的功能请求（通过[我们的客户门户！](https://grafana.ideas.aha.io/)实现）以 92 票居首，紧随其后的是 [Grafana Cloud Synthetic Monitoring 的密钥管理](https://grafana.ideas.aha.io/ideas/IDEASVOC-I-5503)（现已[公开预览](/blog/secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud/?pg=grafana-labs-voice-of-customer-program-2025-unwrapped-and-whats-next&plcmt=in-text)），89 票
+- **票数最高且已发布的几个想法：** 让客户能跟踪自己的功能请求（通过[我们的客户门户！](https://grafana.ideas.aha.io/)实现）以 92 票居首，紧随其后的是 [Grafana Cloud Synthetic Monitoring 的密钥管理](https://grafana.ideas.aha.io/ideas/IDEASVOC-I-5503)（现已[公开预览](https://grafana.com/blog/secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud/?pg=grafana-labs-voice-of-customer-program-2025-unwrapped-and-whats-next&plcmt=in-text)），89 票
 - **从提交到发布最快的想法：** [[Loki] Support sidecar containers as extraContainers with Backend component in Simple Scalable Mode](https://grafana.ideas.aha.io/ideas/IDEASVOC-I-7349) → 3 月 4 日提交，3 天后发布！
 
 这些计数不只是数字；它们既代表那些花时间分享"什么最重要"的真实用户参与，也代表由这些反馈驱动的真实成果。

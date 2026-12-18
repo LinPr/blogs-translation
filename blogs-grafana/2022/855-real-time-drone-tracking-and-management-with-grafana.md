@@ -20,9 +20,9 @@
 
 ---
 
-我们身边接入互联网、为各行业服务与公用设施供能的资产数量正以指数级增长。因此，对那些提供此类服务与公用设施的企业来说，拥有一套贴合物理硬件设备（这类设备通常以 [swarms](https://en.wikipedia.org/wiki/Swarm_robotics) 群体形态部署）的可观测性栈正变得至关重要。历史上，支撑这类应用的两大功能——实时传感器数据摄取与手动远程控制硬件——一直没有被 [Grafana](/oss/?pg=blog&plcmt=body-txt) 原生支持。但对物理可观测性应用而言，这两项能力又绝对不可或缺。
+我们身边接入互联网、为各行业服务与公用设施供能的资产数量正以指数级增长。因此，对那些提供此类服务与公用设施的企业来说，拥有一套贴合物理硬件设备（这类设备通常以 [swarms](https://en.wikipedia.org/wiki/Swarm_robotics) 群体形态部署）的可观测性栈正变得至关重要。历史上，支撑这类应用的两大功能——实时传感器数据摄取与手动远程控制硬件——一直没有被 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 原生支持。但对物理可观测性应用而言，这两项能力又绝对不可或缺。
 
-解决这个问题正是 Grafana Labs 内部 [Edge 团队](/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=body-txt) 的目标。
+解决这个问题正是 Grafana Labs 内部 [Edge 团队](https://grafana.com/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=body-txt) 的目标。
 
 把视线放到[软件可观测性](https://en.wikipedia.org/wiki/Observability#Observability_in_software_systems)的世界（它的灵感来自动态机械系统里的系统[可观测性](https://en.wikipedia.org/wiki/Observability)概念），我们很容易在许多应用场景上画出它与硬件可观测性的对应关系：自主巡检无人机、配送机器人、制造产线设备、分布式电站等等。软件监控的「黄金三角」——metrics、logs、traces——在硬件类应用上大致对应实时传感器数据、长期聚合数据留存、基于阈值的告警。而另有一项截然不同的必需品：[监督控制（supervisory control）](https://en.wikipedia.org/wiki/Supervisory_control)，它在软件监控世界里传统上并不属于可观测性栈的主要部分。
 
@@ -30,7 +30,7 @@
 
 Edge 团队一直在做的项目之一，是把 Grafana 内部一些新特性以实验性、基于仿真的方式用起来。我们的目标是提升硬件类可观测性应用的可用性。
 
-下面这个例子里，我会分享我们如何对一架仿真的 [DJI Mavic 2 Pro](https://www.dji.com/mavic-2) 无人机做实时监控与控制。大量功劳归于我的同事 [Nathan Marrs](https://github.com/nmarrs)——他在我们[全公司黑客松](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=real-time-drone-tracking-and-management-with-grafana&plcmt=in-text)期间完成了这些工作！
+下面这个例子里，我会分享我们如何对一架仿真的 [DJI Mavic 2 Pro](https://www.dji.com/mavic-2) 无人机做实时监控与控制。大量功劳归于我的同事 [Nathan Marrs](https://github.com/nmarrs)——他在我们[全公司黑客松](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=real-time-drone-tracking-and-management-with-grafana&plcmt=in-text)期间完成了这些工作！
 
 ## 基础部分
 
@@ -40,16 +40,15 @@ Edge 团队一直在做的项目之一，是把 Grafana 内部一些新特性以
 
 *DJI Mavic 2 Pro 无人机的实时仿真。*
 
-我们用 [Grafana Live](/docs/grafana/latest/live/?pg=blog&plcmt=body-txt) 摄取仿真环境中的实时传感器数据，以约 20Hz 的速率在面板上做可视化。要注意，视 payload 大小而定，这个速率可以轻松提到约 30Hz。数据包含大多数消费级与商用无人机上都现成可得的基础遥测信息，例如加速度计和陀螺仪数据、来自 GPS 的定位数据、旋翼转速、来自罗盘的航向信息、电池与信号诊断等等。
+我们用 [Grafana Live](https://grafana.com/docs/grafana/latest/live/?pg=blog&plcmt=body-txt) 摄取仿真环境中的实时传感器数据，以约 20Hz 的速率在面板上做可视化。要注意，视 payload 大小而定，这个速率可以轻松提到约 30Hz。数据包含大多数消费级与商用无人机上都现成可得的基础遥测信息，例如加速度计和陀螺仪数据、来自 GPS 的定位数据、旋翼转速、来自罗盘的航向信息、电池与信号诊断等等。
 
 下图是这条链路的全貌：
 
-{{< figure src="/images/posts/grafana/855-real-time-drone-tracking-and-management-with-grafana/01-loop.svg"
-    caption="闭环的两条方向：遥测数据从仿真器经 Grafana Live 上行到面板，控制指令从面板上的 Canvas 按钮经 remote write 下行回到仿真器。" >}}
+![闭环的两条方向：遥测数据从仿真器经 Grafana Live 上行到面板，控制指令从面板上的 Canvas 按钮经 remote write 下行回到仿真器。](/images/posts/grafana/855-real-time-drone-tracking-and-management-with-grafana/01-loop.svg)
 
 ## 监控
 
-一个简单的 [time series](/docs/grafana/latest/panels/visualizations/time-series/?pg=blog&plcmt=body-txt) 面板被用来可视化机载陀螺仪的角速度数据。
+一个简单的 [time series](https://grafana.com/docs/grafana/latest/panels/visualizations/time-series/?pg=blog&plcmt=body-txt) 面板被用来可视化机载陀螺仪的角速度数据。
 
 ![陀螺仪三轴角速度曲线](https://a-us.storyblok.com/f/1022730/7a70eb8feb/droneimage2.png)
 
@@ -57,7 +56,7 @@ Edge 团队一直在做的项目之一，是把 Grafana 内部一些新特性以
 
 ![无人机姿态遥测：三视图与 roll/pitch/yaw 角度](https://a-us.storyblok.com/f/1022730/89dfa055e6/droneimage6.png)
 
-在这之上，我们把 [Text](/docs/grafana/latest/visualizations/text-panel/?pg=blog&plcmt=body-txt) 面板切到 HTML 模式，用来显示仿真环境里的实时相机画面。新发布的 [Geomap](/docs/grafana/latest/visualizations/geomap/?pg=blog&plcmt=body-txt) 面板则用来显示无人机的实时位置。
+在这之上，我们把 [Text](https://grafana.com/docs/grafana/latest/visualizations/text-panel/?pg=blog&plcmt=body-txt) 面板切到 HTML 模式，用来显示仿真环境里的实时相机画面。新发布的 [Geomap](https://grafana.com/docs/grafana/latest/visualizations/geomap/?pg=blog&plcmt=body-txt) 面板则用来显示无人机的实时位置。
 
 ![仿真无人机的实时相机与位置画面](https://a-us.storyblok.com/f/1022730/322afb2b5b/droneimage1.png)
 
@@ -69,18 +68,17 @@ Edge 团队一直在做的项目之一，是把 Grafana 内部一些新特性以
 
 ![方向控制盘、高度与线速度表](https://a-us.storyblok.com/f/1022730/c84c539f25/droneimage3.png)
 
-下面这段演示视频把我们上面这些零件拼在了一起，可以看到远端无人机追踪与管理看板的整体效果。借助基于 [template](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 的查询与看板体系，再加上 Grafana 里那套灵活且健壮的原生 Live 能力，这套做法可以轻松扩展到无人机集群（也可以是任意数量的机器人、工业设备、IoT 资产等等）。
+下面这段演示视频把我们上面这些零件拼在了一起，可以看到远端无人机追踪与管理看板的整体效果。借助基于 [template](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 的查询与看板体系，再加上 Grafana 里那套灵活且健壮的原生 Live 能力，这套做法可以轻松扩展到无人机集群（也可以是任意数量的机器人、工业设备、IoT 资产等等）。
 
 下图是同一份遥测流被拆到四类面板上的分工：
 
-{{< figure src="/images/posts/grafana/855-real-time-drone-tracking-and-management-with-grafana/02-panels.svg"
-    caption="传感器数据本身只有一份，四类面板各自负责一种读法：数值趋势、姿态与操控、视频画面、地理位置。" >}}
+![传感器数据本身只有一份，四类面板各自负责一种读法：数值趋势、姿态与操控、视频画面、地理位置。](/images/posts/grafana/855-real-time-drone-tracking-and-management-with-grafana/02-panels.svg)
 
 ## 结论
 
 这个简单的演示展示了可观测性工具在基于集群的资产追踪与管理场景中的威力。对大多数自动化、IIoT 与机器人应用而言，借助这类做法，来自物理世界的传感器洞察与预防性动作只差一次看板点击。
 
-与这类应用相关的大部分数据从 Edge 开始就被割裂在彼此不通的系统里，因此过去很难用上任何有意义的可观测性手段。但随着 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的出现——再加上若干社区与企业插件，以及一份不断增长的、原生面向 Edge 的 Grafana 特性清单——这件事正变得一天比一天容易。
+与这类应用相关的大部分数据从 Edge 开始就被割裂在彼此不通的系统里，因此过去很难用上任何有意义的可观测性手段。但随着 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的出现——再加上若干社区与企业插件，以及一份不断增长的、原生面向 Edge 的 Grafana 特性清单——这件事正变得一天比一天容易。
 
 ## 总结
 

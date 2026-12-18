@@ -21,9 +21,9 @@
 
 ---
 
-今天，我们宣布推出 Grafana Labs 的新产品：[Grafana Metrics Enterprise（编者注：现名为 Grafana Enterprise Metrics）](/products/enterprise/metrics/)，一个可扩缩的 Prometheus 兼容服务，专为大型组织设计，使用顺滑、维护简单。
+今天，我们宣布推出 Grafana Labs 的新产品：[Grafana Metrics Enterprise（编者注：现名为 Grafana Enterprise Metrics）](https://grafana.com/products/enterprise/metrics/)，一个可扩缩的 Prometheus 兼容服务，专为大型组织设计，使用顺滑、维护简单。
 
-过去几年里，[Prometheus](/oss/prometheus/) 的流行度持续上升，已成为 Kubernetes 周边云原生生态事实上的监控系统——这是有理由的。它有一个简单而强大的数据模型，以及一门让你分析应用与基础设施表现的查询语言。
+过去几年里，[Prometheus](https://grafana.com/oss/prometheus/) 的流行度持续上升，已成为 Kubernetes 周边云原生生态事实上的监控系统——这是有理由的。它有一个简单而强大的数据模型，以及一门让你分析应用与基础设施表现的查询语言。
 
 但在更大的企业里运行 Prometheus 就复杂得多。他们要面对规模问题、Prometheus 拉取式架构与其网络拓扑之间的阻抗不匹配，以及安全合规要求。
 
@@ -36,9 +36,9 @@
 3. Prometheus 没有访问控制与多租户能力。这些只能靠定制软件叠加实现，或者给不同团队分配不同的 Prometheus 实例。
 4. Prometheus 的设计是部署在它所抓取的服务附近，借助服务发现来找 target。但如果要把多个数据中心里多个集群的指标集中起来，pull 模型在那些本就设计为阻止此类流量的防火墙与网络面前很难管理。
 
-为帮助解决这些问题，[Cortex——一个 CNCF 孵化中的项目](/blog/2020/08/20/cortex-the-scalable-prometheus-project-has-advanced-to-incubation-within-cncf/)被设计成可扩缩、高可用的「集群版」Prometheus 实现。我们的团队深度参与 Cortex 项目，如今 Grafana Labs 雇佣了 8 位 Cortex 维护者中的 5 位。
+为帮助解决这些问题，[Cortex——一个 CNCF 孵化中的项目](https://grafana.com/blog/2020/08/20/cortex-the-scalable-prometheus-project-has-advanced-to-incubation-within-cncf/)被设计成可扩缩、高可用的「集群版」Prometheus 实现。我们的团队深度参与 Cortex 项目，如今 Grafana Labs 雇佣了 8 位 Cortex 维护者中的 5 位。
 
-正是参与这个项目的经验，构成了 [Grafana Metrics Enterprise](/products/enterprise/metrics/) 的基础。
+正是参与这个项目的经验，构成了 [Grafana Metrics Enterprise](https://grafana.com/products/enterprise/metrics/) 的基础。
 
 ## Grafana Metrics Enterprise 简介
 
@@ -84,9 +84,9 @@ Grafana Metrics Enterprise 与开源 Cortex 已有的功能集 100% 兼容。它
 
 ## 进一步了解 Grafana Metrics Enterprise
 
-Tom Wilkie（Grafana Labs 产品 VP、Prometheus 维护者、Cortex 共同创建者）和我在一场一小时的网络研讨会上更深入地讨论了 Grafana Metrics Enterprise，你可以[在这里按需观看](/go/webinar/adopting-prometheus-enterprise/?pg=blog&plcmt=body-txt)。
+Tom Wilkie（Grafana Labs 产品 VP、Prometheus 维护者、Cortex 共同创建者）和我在一场一小时的网络研讨会上更深入地讨论了 Grafana Metrics Enterprise，你可以[在这里按需观看](https://grafana.com/go/webinar/adopting-prometheus-enterprise/?pg=blog&plcmt=body-txt)。
 
-你可以[在这里查看 Grafana Metrics Enterprise 的文档](/docs/metrics-enterprise/latest/)，如果想试用，[联系我们](/contact?about=grafana-metrics-enterprise)。
+你可以[在这里查看 Grafana Metrics Enterprise 的文档](https://grafana.com/docs/metrics-enterprise/latest/)，如果想试用，[联系我们](https://grafana.com/contact?about=grafana-metrics-enterprise)。
 
 ---
 

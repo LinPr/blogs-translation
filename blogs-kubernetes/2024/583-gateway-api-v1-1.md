@@ -64,8 +64,7 @@ spec:
 
 下图对比同一个 HTTPRoute 的两种 `parentRef` 指向，这正是 v1.1 把入口与 mesh 统一到一套 API 的关键：
 
-{{< figure src="/images/posts/kubernetes/583-gateway-api-v1-1/01-parentref.svg"
-    caption="parentRef 指向 Gateway 时控制南北向入口流量（v1.0 起支持），指向 Service 时控制 mesh 内部的东西向流量（v1.1 起进入 Standard 通道），两者共用同一套路由与策略接口。" >}}
+![parentRef 指向 Gateway 时控制南北向入口流量（v1.0 起支持），指向 Service 时控制 mesh 内部的东西向流量（v1.1 起进入 Standard 通道），两者共用同一套路由与策略接口。](/images/posts/kubernetes/583-gateway-api-v1-1/01-parentref.svg)
 
 #### [GRPCRoute](https://gateway-api.sigs.k8s.io/guides/grpc-routing/)
 
@@ -178,10 +177,10 @@ Gateway API 的想法最早是在 2019 年 KubeCon 圣迭戈站上[提出](https
 
 ## 相关 Kubernetes 博客文章
 
-- [Gateway API v1.0 中的新实验性特性](/blog/2023/11/28/gateway-api-ga/) 11/2023
-- [Gateway API v1.0：GA 发布](/blog/2023/10/31/gateway-api-ga/) 10/2023
-- [推出 ingress2gateway：简化向 Gateway API 的升级](/blog/2023/10/25/introducing-ingress2gateway/) 10/2023
-- [Gateway API v0.8.0：引入服务网格支持](/blog/2023/08/29/gateway-api-v0-8/) 08/2023
+- [Gateway API v1.0 中的新实验性特性](https://kubernetes.io/blog/2023/11/28/gateway-api-ga/) 11/2023
+- [Gateway API v1.0：GA 发布](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/) 10/2023
+- [推出 ingress2gateway：简化向 Gateway API 的升级](https://kubernetes.io/blog/2023/10/25/introducing-ingress2gateway/) 10/2023
+- [Gateway API v0.8.0：引入服务网格支持](https://kubernetes.io/blog/2023/08/29/gateway-api-v0-8/) 08/2023
 
 ---
 

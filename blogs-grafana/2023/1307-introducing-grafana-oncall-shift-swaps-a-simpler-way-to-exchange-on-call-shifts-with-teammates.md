@@ -23,15 +23,15 @@
 
 与其慌乱地给队友发 Slack 消息，不如把过程自动化、快速找到替班，不是很好吗？
 
-这就是[换班（shift swaps）](/docs/oncall/latest/on-call-schedules/shift-swaps/?pg=blog&plcmt=body-txt)背后的想法。它是 [Grafana OnCall](/docs/oncall/latest/?pg=blog&plcmt=body-txt) 的新功能，让你能比以往更轻松地与团队成员协调换班。无论你是最后一刻匆忙处理还是提前规划，换班都能让你快速方便地找到覆盖并自动更新值班表。
+这就是[换班（shift swaps）](https://grafana.com/docs/oncall/latest/on-call-schedules/shift-swaps/?pg=blog&plcmt=body-txt)背后的想法。它是 [Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=blog&plcmt=body-txt) 的新功能，让你能比以往更轻松地与团队成员协调换班。无论你是最后一刻匆忙处理还是提前规划，换班都能让你快速方便地找到覆盖并自动更新值班表。
 
-该功能现已在 Grafana OnCall 中可用 —— 包括 [OSS 版本](/oss/oncall/?pg=blog&plcmt=body-txt)、[Grafana Cloud 中的托管版本](/products/cloud/oncall/?pg=blog&plcmt=body-txt)，以及 [Grafana OnCall 移动应用](/docs/oncall/latest/mobile-app/?pg=blog&plcmt=body-txt)。
+该功能现已在 Grafana OnCall 中可用 —— 包括 [OSS 版本](https://grafana.com/oss/oncall/?pg=blog&plcmt=body-txt)、[Grafana Cloud 中的托管版本](https://grafana.com/products/cloud/oncall/?pg=blog&plcmt=body-txt)，以及 [Grafana OnCall 移动应用](https://grafana.com/docs/oncall/latest/mobile-app/?pg=blog&plcmt=body-txt)。
 
 下面简要介绍新的换班功能，让你和团队今天就能开始使用。
 
 ## 换班功能速览
 
-*（说明：本节步骤针对 Grafana OnCall Web UI。虽然移动 App 中的整体体验非常相似，但用户在 App 中发起和接受换班请求的方式略有差异。更多信息请查阅[技术文档](/docs/oncall/latest/on-call-schedules/shift-swaps/?pg=blog&plcmt=body-txt)。）*
+*（说明：本节步骤针对 Grafana OnCall Web UI。虽然移动 App 中的整体体验非常相似，但用户在 App 中发起和接受换班请求的方式略有差异。更多信息请查阅[技术文档](https://grafana.com/docs/oncall/latest/on-call-schedules/shift-swaps/?pg=blog&plcmt=body-txt)。）*
 
 再说一次，换班的目标是尽可能方便工程师交换值班，以避开计划内（或计划外）的冲突。
 
@@ -59,7 +59,7 @@
 
 ## Grafana OnCall 换班 vs. 覆盖日历
 
-换班与 Grafana OnCall 的另一项功能[覆盖日历（override calendars）](/docs/oncall/latest/on-call-schedules/ical-schedules/?pg=blog&plcmt=body-txt/#create-an-override-calendar-optional)类似。这类日历允许工程师安排值班，从而覆盖主 OnCall 日历。覆盖日历虽也是修改现有 OnCall 排班表的一种方式，但换班功能面向的是需要做多次班次变更、且希望轻松自动通知队友的场景（覆盖日历不会触发通知）。
+换班与 Grafana OnCall 的另一项功能[覆盖日历（override calendars）](https://grafana.com/docs/oncall/latest/on-call-schedules/ical-schedules/?pg=blog&plcmt=body-txt/#create-an-override-calendar-optional)类似。这类日历允许工程师安排值班，从而覆盖主 OnCall 日历。覆盖日历虽也是修改现有 OnCall 排班表的一种方式，但换班功能面向的是需要做多次班次变更、且希望轻松自动通知队友的场景（覆盖日历不会触发通知）。
 
 下图对比两者的通知行为：
 
@@ -80,13 +80,13 @@
 
 Grafana OnCall 团队一直很忙，换班只是近期让这款值班管理工具更易用的若干更新之一。
 
-看看其他近期 OnCall 更新，例如[基于 Web 的排班与邮件支持](/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)，以及一系列[帮助企业用户大规模采用 Grafana OnCall 的新特性](/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=introducing-grafana-oncall-shift-swaps-a-simpler-way-to-exchange-on-call-shifts-with-teammates&plcmt=in-text)。
+看看其他近期 OnCall 更新，例如[基于 Web 的排班与邮件支持](https://grafana.com/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)，以及一系列[帮助企业用户大规模采用 Grafana OnCall 的新特性](https://grafana.com/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=introducing-grafana-oncall-shift-swaps-a-simpler-way-to-exchange-on-call-shifts-with-teammates&plcmt=in-text)。
 
-Grafana OnCall 也是我们在 Grafana Cloud 中更广泛的 [Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt) 事件响应与管理工具套件的一部分。想了解更多关于 Grafana OnCall 与 IRM 的信息，请看这场[点播网络研讨会](/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)。
+Grafana OnCall 也是我们在 Grafana Cloud 中更广泛的 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 事件响应与管理工具套件的一部分。想了解更多关于 Grafana OnCall 与 IRM 的信息，请看这场[点播网络研讨会](https://grafana.com/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：Grafana OnCall 的开源版本（OSS）与 Grafana Cloud 托管版本在功能上并非完全一致：本文提到的换班在两者中都已可用，但部分企业级能力（如更细的权限、审计、规模化支持）只在 Cloud 版提供。做选型时需要按版本核对官方文档矩阵。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana OnCall 与 Grafana IRM 最省事的方式。今天就来注册[我们慷慨的永久免费套餐](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana OnCall 与 Grafana IRM 最省事的方式。今天就来注册[我们慷慨的永久免费套餐](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

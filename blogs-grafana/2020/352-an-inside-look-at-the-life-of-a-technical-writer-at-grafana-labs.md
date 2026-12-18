@@ -20,17 +20,17 @@
 
 ---
 
-人们总觉得技术文档很无聊，但有时候[给软件写文档](/blog/2020/01/15/everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)本身就是一场冒险。
+人们总觉得技术文档很无聊，但有时候[给软件写文档](https://grafana.com/blog/2020/01/15/everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)本身就是一场冒险。
 
 这不是「哇，拿到我的剑和盾，冒险开始！」那种冒险。不，它更像是沿着一条小路悠闲地走向一个陌生又熟悉的目的地，然后脚下的地面突然裂开。当你往深处坠落时，才意识到自己即将经历一场冒险。
 
-我是 Grafana Labs 的一名技术文档工程师。写、编辑、以及总体上改进[技术文档](/docs/grafana/latest/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)就是我的谋生方式。（不过写点刻薄的博客算是个有趣的爱好。）
+我是 Grafana Labs 的一名技术文档工程师。写、编辑、以及总体上改进[技术文档](https://grafana.com/docs/grafana/latest/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)就是我的谋生方式。（不过写点刻薄的博客算是个有趣的爱好。）
 
-所以当时的我，正在自己的 [Windows 机器](/docs/grafana/latest/installation/windows/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)和 [Linux 虚拟机](/docs/grafana/latest/installation/debian/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)上测试 [Grafana](/grafana/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text) 的安装文档。在进入下一个任务之前，我决定在两台机器上做一件轻松简单的事。一件非常 Grafana 的事，简单到不可能出任何问题。
+所以当时的我，正在自己的 [Windows 机器](https://grafana.com/docs/grafana/latest/installation/windows/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)和 [Linux 虚拟机](https://grafana.com/docs/grafana/latest/installation/debian/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)上测试 [Grafana](https://grafana.com/grafana/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text) 的安装文档。在进入下一个任务之前，我决定在两台机器上做一件轻松简单的事。一件非常 Grafana 的事，简单到不可能出任何问题。
 
 一句忠告：永远别说这种话。哪怕只是在自己脑子里说。
 
-我决定装一个[插件](/grafana/plugins?orderBy=weight&direction=asc&pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)。
+我决定装一个[插件](https://grafana.com/grafana/plugins?orderBy=weight&direction=asc&pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)。
 
 Linux 上没问题。
 
@@ -67,7 +67,7 @@ At line:1 char:1
 
 「必须以管理员身份运行 PowerShell」这个要求，看上去是我们文档里一个相当大的缺口，所以身为一个勤快的文档工作者，我决定补上几段来说明它。
 
-我打开 [Install Plugins](/docs/grafana/latest/plugins/installation/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)，迎面而来的是一整串 Grafana CLI 的插件命令。
+我打开 [Install Plugins](https://grafana.com/docs/grafana/latest/plugins/installation/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text)，迎面而来的是一整串 Grafana CLI 的插件命令。
 
 哦，*绝对*不行。
 
@@ -75,7 +75,7 @@ At line:1 char:1
 
 > 💡 **译注**：这三类主题的区分不是为了好看，而是对应三种阅读方式。概念类回答「它是什么、为什么这样设计」，读者是来建立理解的；任务类回答「我要做成一件事，按什么步骤走」，读者是边看边操作；参考类是全量清单，读者是来查某一条的。混在一起的实际后果是：想装插件的人被一堆「这个命令还有哪些参数」淹没，找不到那三步操作；而这类页面的失效方式也很隐蔽——命令清单会随版本不断增补，任务步骤却被挤得没人维护。
 
-「没问题」，我想，「我把那块内容复制粘贴到 [Grafana CLI](/docs/grafana/latest/administration/cli/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text) 里它该待的地方，然后写一篇真正的安装插件任务文档。」
+「没问题」，我想，「我把那块内容复制粘贴到 [Grafana CLI](https://grafana.com/docs/grafana/latest/administration/cli/?pg=an-inside-look-at-the-life-of-a-technical-writer-at-grafana-labs&plcmt=in-text) 里它该待的地方，然后写一篇真正的安装插件任务文档。」
 
 我搬完内容，然后跑了一遍 `grafana-cli --help`，确认从上次更新 Grafana CLI 文档以来没有东西变过。
 

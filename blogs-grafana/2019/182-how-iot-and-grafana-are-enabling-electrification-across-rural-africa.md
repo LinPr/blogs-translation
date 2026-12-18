@@ -48,7 +48,7 @@ AMMP 一般会在这类系统上安装一个本地网关，用它和每一台设
 
 下图示意从电表到 dashboard 的这条链路：
 
-{{< figure src="/images/posts/grafana/182-how-iot-and-grafana-are-enabling-electrification-across-rural-africa/01-data-flow.svg" caption="微电网的两侧数据——住户电表与发电侧的电池/PV 逆变器——经本地网关上行，统一落进 InfluxDB，再由 Kapacitor 与 Loud ML 处理后交给 Grafana 呈现。" >}}
+![微电网的两侧数据——住户电表与发电侧的电池/PV 逆变器——经本地网关上行，统一落进 InfluxDB，再由 Kapacitor 与 Loud ML 处理后交给 Grafana 呈现。](/images/posts/grafana/182-how-iot-and-grafana-are-enabling-electrification-across-rural-africa/01-data-flow.svg)
 
 这种可视化之所以重要，是因为「那些村庄真的非常偏远，任何能让你不必亲自跑一趟现场、不必自己动手修的事情，都极其有价值，」Broering 说。「我们以前有位同事想去坦桑尼亚的一个村子，结果陷在泥里了，而那只是坦桑尼亚下了一场小雨。赶上长雨季就更糟了。」
 

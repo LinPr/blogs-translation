@@ -29,9 +29,9 @@ Qonto 提供一个数字银行平台，让用户能开立企业账户、付款�
 
 是的，这是相当可观的日志量。
 
-我在 2022 年加入 Qonto 时，我们完全用 Elasticsearch 做日志摄入与搜索。老实说，我们对额外这些日志量给现有 Elasticsearch 集群带来的成本影响有些担忧。于是我们开始探索替代工具。我们只会切换到能带来实质优势的方案——而我们找到了 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)。
+我在 2022 年加入 Qonto 时，我们完全用 Elasticsearch 做日志摄入与搜索。老实说，我们对额外这些日志量给现有 Elasticsearch 集群带来的成本影响有些担忧。于是我们开始探索替代工具。我们只会切换到能带来实质优势的方案——而我们找到了 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)。
 
-自 2023 年 1 月起，我们一直用 [Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 摄入全部网络日志。Loki 的查询语言 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)非常强大，我们用它毫不费力地检测发往特定 TCP 端口或 IP 段的被阻断流量，**在几秒内搜过数百 GB 数据**。单凭这一点，就足以让网络这件事对我们来说（几乎）重新变得有趣！
+自 2023 年 1 月起，我们一直用 [Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 摄入全部网络日志。Loki 的查询语言 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)非常强大，我们用它毫不费力地检测发往特定 TCP 端口或 IP 段的被阻断流量，**在几秒内搜过数百 GB 数据**。单凭这一点，就足以让网络这件事对我们来说（几乎）重新变得有趣！
 
 本文中，我将带你走一遍我们是如何决定用 Grafana Loki 构建网络可观测性平台的、我们的新架构，以及我们现在如何用 Loki 探索日志。
 
@@ -40,7 +40,7 @@ Qonto 提供一个数字银行平台，让用户能开立企业账户、付款�
 在选择网络日志数据存储时，我们需要一个能满足以下条件的产品：
 
 - 记录所有网络流量（VPC Flow Logs），同时保持成本效益
-- 能生成指标并触发告警，最好能复用我们现有的 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 与 AlertManager 配置
+- 能生成指标并触发告警，最好能复用我们现有的 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 与 AlertManager 配置
 - 能高效地搜索与过滤日志
 
 当时桌面上有三个选项：AWS 原生工具链（CloudWatch Logs、Athena、Glue 等）、Elasticsearch，以及 Grafana Loki。
@@ -82,7 +82,7 @@ Elasticsearch 是一款出色的产品，但由于其高昂的存储成本，它
     - 一个用于存储 Loki 的数据
   - **Lambda 函数：**
 
-    - 部署 [Lambda Promtail](/docs/loki/latest/clients/lambda-promtail/?pg=how-qonto-used-grafana-loki-to-build-its-network-observability-platform&plcmt=in-text) 函数，并挂一个 [SQS 触发器](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
+    - 部署 [Lambda Promtail](https://grafana.com/docs/loki/latest/clients/lambda-promtail/?pg=how-qonto-used-grafana-loki-to-build-its-network-observability-platform&plcmt=in-text) 函数，并挂一个 [SQS 触发器](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
 
       - Lambda Promtail 是 Loki 的一个子项目，作为连接器用于摄入来自 CloudFront、VPC Flow Logs、AWS Load Balancers 等 AWS 托管服务的日志
   - **SQS：**
@@ -142,9 +142,9 @@ Elasticsearch 是一款出色的产品，但由于其高昂的存储成本，它
 
 ## 用 Grafana 探索 Loki 日志
 
-由于 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://prometheus.io/docs/introduction/overview/?pg=blog&plcmt=body-txt) 的 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 语法惊人地相似，我们很快就能熟悉并自如使用 Loki 的语法。
+由于 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://prometheus.io/docs/introduction/overview/?pg=blog&plcmt=body-txt) 的 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 语法惊人地相似，我们很快就能熟悉并自如使用 Loki 的语法。
 
-[在 Grafana 中把 Loki 添加为数据源](/docs/loki/latest/operations/grafana/?pg=blog&plcmt=body-txt)之后，我们就准备好用 Grafana 的 Explore 标签页来探索 VPC Flow Logs 了。
+[在 Grafana 中把 Loki 添加为数据源](https://grafana.com/docs/loki/latest/operations/grafana/?pg=blog&plcmt=body-txt)之后，我们就准备好用 Grafana 的 Explore 标签页来探索 VPC Flow Logs 了。
 
 下面是一条示例查询：
 
@@ -168,7 +168,7 @@ action: {{.action}} protocol {{.protocol}} tcpflag: {{.tcpflag}}`
 
 ## 从网络日志中产出指标与告警
 
-在 Qonto，我们主要用 Prometheus 与 AlertManager 管理指标和告警。借助 [Loki Recording Rules](/docs/loki/latest/operations/recording-rules/?pg=blog&plcmt=body-txt)，Loki Ruler 可以轻松创建 Prometheus 指标。随后我们用这些指标在意外事件发生时触发告警。以下是几条我们觉得有用的查询：
+在 Qonto，我们主要用 Prometheus 与 AlertManager 管理指标和告警。借助 [Loki Recording Rules](https://grafana.com/docs/loki/latest/operations/recording-rules/?pg=blog&plcmt=body-txt)，Loki Ruler 可以轻松创建 Prometheus 指标。随后我们用这些指标在意外事件发生时触发告警。以下是几条我们觉得有用的查询：
 
 #### 观测上一分钟被拒绝流量的计数
 

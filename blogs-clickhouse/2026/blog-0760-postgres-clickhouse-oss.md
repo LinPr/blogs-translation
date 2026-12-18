@@ -64,7 +64,7 @@ PostgreSQL 保持记录系统的地位。所有写入都进 PostgreSQL，PeerDB 
 
 ![CDC 模式：写入全部进 Postgres，PeerDB 把变更流到 ClickHouse](https://clickhouse.com/uploads/postgres_oss_diagram_2_9a4ab8724a.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0760-postgres-clickhouse-oss/01-flow.svg" caption="CDC 模式的数据流：应用只连 PostgreSQL，PeerDB 从 WAL 取变更流进 ClickHouse，pg_clickhouse 再把分析查询反向卸载回 ClickHouse——两端都不需要应用改代码。" >}}
+![CDC 模式的数据流：应用只连 PostgreSQL，PeerDB 从 WAL 取变更流进 ClickHouse，pg_clickhouse 再把分析查询反向卸载回 ClickHouse——两端都不需要应用改代码。](/images/posts/clickhouse/blog-0760-postgres-clickhouse-oss/01-flow.svg)
 
 ### Split-writes
 

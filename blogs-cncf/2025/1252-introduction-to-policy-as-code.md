@@ -40,8 +40,7 @@ PaC 的核心想法是：用更省力、更可治理的方式，处理环境里�
 
 下图是这个模型的骨架：策略是代码，决策则是对「策略 + 具体输入数据」求值的结果：
 
-{{< figure src="/images/posts/cncf/1252-introduction-to-policy-as-code/01-evaluation-loop.svg"
-    caption="Policy as Code 的评估回路：策略与输入数据一起送进引擎，只输出通过与拒绝；被拒绝的一方要改策略或改资源后重来。" >}}
+![Policy as Code 的评估回路：策略与输入数据一起送进引擎，只输出通过与拒绝；被拒绝的一方要改策略或改资源后重来。](/images/posts/cncf/1252-introduction-to-policy-as-code/01-evaluation-loop.svg)
 
 在技术世界里，策略可以有多种形态，比如：
 

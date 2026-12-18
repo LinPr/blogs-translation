@@ -108,7 +108,7 @@ Litmus Portal 是一个集中式 Web 门户，用于创建、调度与监控混�
 
 下图示意一次混沌实验的声明式执行链路：
 
-{{< figure src="/images/posts/cncf/078-introduction-to-litmuschaos/01-flow.svg" caption="用户只声明 ChaosEngine，Operator 负责把 ChaosExperiment 变成实际的 Job 并并行执行，结果写回 ChaosResult CR；metrics 与 events 两个 exporter 分别把结论和过程送进 Prometheus 与 etcd，因此实验状态始终可从 API 读回，不依赖谁去盯着日志。" >}}
+![用户只声明 ChaosEngine，Operator 负责把 ChaosExperiment 变成实际的 Job 并并行执行，结果写回 ChaosResult CR；metrics 与 events 两个 exporter 分别把结论和过程送进 Prometheus 与 etcd，因此实验状态始终可从 API 读回，不依赖谁去盯着日志。](/images/posts/cncf/078-introduction-to-litmuschaos/01-flow.svg)
 
 ### Litmus 的使用场景
 

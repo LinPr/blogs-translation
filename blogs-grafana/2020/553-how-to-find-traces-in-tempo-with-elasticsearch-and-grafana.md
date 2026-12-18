@@ -20,19 +20,19 @@
 
 ---
 
-[Grafana Tempo](/oss/tempo/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 是[刚刚发布](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text)的分布式追踪后端，它的 trace 发现能力依赖与其他数据源的集成。Tempo 的职责是存下海量 trace、把它们放进对象存储、并按 ID 检索。日志和其他数据源则让用户能比以往更快、更强地直接跳到 trace 上。
+[Grafana Tempo](https://grafana.com/oss/tempo/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 是[刚刚发布](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text)的分布式追踪后端，它的 trace 发现能力依赖与其他数据源的集成。Tempo 的职责是存下海量 trace、把它们放进对象存储、并按 ID 检索。日志和其他数据源则让用户能比以往更快、更强地直接跳到 trace 上。
 
-之前我们研究过用 [Loki 和 exemplar](/blog/2020/11/09/trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2.0-queries-and-more/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 来发现 trace。这篇文章我们换一个日志方案——Elasticsearch，配合 Grafana，把日志直接连到 trace。
+之前我们研究过用 [Loki 和 exemplar](https://grafana.com/blog/2020/11/09/trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2.0-queries-and-more/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 来发现 trace。这篇文章我们换一个日志方案——Elasticsearch，配合 Grafana，把日志直接连到 trace。
 
 ## 开始动手
 
 我们用一个[示例仓库](https://github.com/joe-elliott/tempo-elastic-example)，带你搭起 Elasticsearch 和 Tempo，分别存日志和 trace。此外我们会用 Grafana 可视化这些数据源，并提供一套从日志发现 trace 的简单机制。如果你想自己动手试，主 readme 里有逐步说明。
 
-还要说明一点：我离 Elasticsearch 专家差得很远，Grafana Labs 内部用的是 [Loki](/oss/loki/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text)。如果你发现明显问题，欢迎直接给示例提 PR。
+还要说明一点：我离 Elasticsearch 专家差得很远，Grafana Labs 内部用的是 [Loki](https://grafana.com/oss/loki/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text)。如果你发现明显问题，欢迎直接给示例提 PR。
 
 ## Elasticsearch 的 data link
 
-把 Elasticsearch 链接到 Tempo 的诀窍是使用 [data link](/docs/grafana/latest/datasources/elasticsearch/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text#data-links)。在 Elasticsearch 数据源配置里，它长这样：
+把 Elasticsearch 链接到 Tempo 的诀窍是使用 [data link](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text#data-links)。在 Elasticsearch 数据源配置里，它长这样：
 
 *（原文此处是一张截图：Elasticsearch 数据源配置页里的 Data Links 设置界面。）*
 
@@ -42,7 +42,7 @@ data link 配好之后，在 Explore 里就能从日志直接跳到 trace：
 
 *（原文此处是一张截图：Explore 里 Logs 面板的某一行日志旁边出现了指向 Tempo 的链接。）*
 
-{{< figure src="/images/posts/grafana/553-how-to-find-traces-in-tempo-with-elasticsearch-and-grafana/01-trace-discovery.svg" caption="从 Elasticsearch 日志跳到 Tempo trace 的链路：日志里的 traceID 字段被 data link 捕获，再按 ID 向 Tempo 取回整条 trace——Tempo 全程不建索引。" >}}
+![从 Elasticsearch 日志跳到 Tempo trace 的链路：日志里的 traceID 字段被 data link 捕获，再按 ID 向 Tempo 取回整条 trace——Tempo 全程不建索引。](/images/posts/grafana/553-how-to-find-traces-in-tempo-with-elasticsearch-and-grafana/01-trace-discovery.svg)
 
 这样一来，你 Elasticsearch 日志后端的全部能力，都能用来找 trace 了。
 
@@ -72,9 +72,9 @@ Tempo 是一个做海量 trace 摄入的出色新工具，但它的 trace 发现
 
 希望偏爱用 Elastic 存日志的人，能用这个[示例](https://github.com/joe-elliott/tempo-elastic-example)和本文的信息搭起自己的「日志到 trace」流程，开始发现 trace。
 
-你可以在 [Grafana Cloud](/products/cloud/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 上免费使用 Tempo 的 open beta。我们新推出了免费和付费的 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+你可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-find-traces-in-tempo-with-elasticsearch-and-grafana&plcmt=in-text) 上免费使用 Tempo 的 open beta。我们新推出了免费和付费的 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
-欢迎在 [Grafana Slack](http://grafana.slack.com/) 的 #tempo 频道或 tempo-users Google group 里反馈，也告诉我们你还想看到哪些 Tempo 的 how-to 或教程。想深入了解 Tempo，别错过我们[按需回放的 ObservabilityCon 议题「Tracing made simple with Grafana」](/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)。
+欢迎在 [Grafana Slack](http://grafana.slack.com/) 的 #tempo 频道或 tempo-users Google group 里反馈，也告诉我们你还想看到哪些 Tempo 的 how-to 或教程。想深入了解 Tempo，别错过我们[按需回放的 ObservabilityCon 议题「Tracing made simple with Grafana」](https://grafana.com/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)。
 
 ---
 

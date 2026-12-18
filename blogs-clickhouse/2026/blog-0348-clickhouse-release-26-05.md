@@ -109,7 +109,7 @@ ReadFromMergeTree (sf100.customer)
 
 这个优化由新的 [`query_plan_top_k_through_join`](https://clickhouse.com/docs/operations/settings/settings#query_plan_top_k_through_join) 设置控制，默认启用。
 
-{{< figure src="/images/posts/clickhouse/blog-0348-clickhouse-release-26-05/01-flow.svg" caption="下推前后：原来 165M 行订单全部进 join 再排序取 100 行；下推后先在 orders 上做 Top-100，只有 100 行进入 join。" >}}
+![下推前后：原来 165M 行订单全部进 join 再排序取 100 行；下推后先在 orders 上做 Top-100，只有 100 行进入 join。](/images/posts/clickhouse/blog-0348-clickhouse-release-26-05/01-flow.svg)
 
 ### 基准测试：快 20 倍、内存少 175 倍
 

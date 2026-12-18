@@ -25,7 +25,7 @@
 
 如果你是 Glovo 的 SRE 团队成员，这就是你极力想避免的场景。Glovo 是 Delivery Hero 的子公司，是一家按需食品与杂货配送平台，在欧洲、非洲和亚洲的 23 个国家运营。
 
-为了查清最近一次事件的根底以防止它再次发生，Glovo 最近转向 [Grafana Traces Drilldown](/docs/grafana/latest/explore/simplified-exploration/traces/?pg=faster-incident-response-through-distributed-tracing-inside-glovos-use-of-traces-drilldown&plcmt=in-text)（此前叫 Explore Traces）——一个让你通过简化、无查询（queryless）的体验快速调查并可视化追踪数据的应用。在最近一次 [GrafanaCON 2025 演讲](/events/grafanacon/2025/traces-drilldown-grafana-tempo/?pg=faster-incident-response-through-distributed-tracing-inside-glovos-use-of-traces-drilldown&plcmt=in-text)中，Staff Software Engineer Deepika Muthudeenathayalan 与 Senior Software Engineer Alex Simion 分享了他们用这个应用找到一次多重级联故障事件根因的经历。
+为了查清最近一次事件的根底以防止它再次发生，Glovo 最近转向 [Grafana Traces Drilldown](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/traces/?pg=faster-incident-response-through-distributed-tracing-inside-glovos-use-of-traces-drilldown&plcmt=in-text)（此前叫 Explore Traces）——一个让你通过简化、无查询（queryless）的体验快速调查并可视化追踪数据的应用。在最近一次 [GrafanaCON 2025 演讲](https://grafana.com/events/grafanacon/2025/traces-drilldown-grafana-tempo/?pg=faster-incident-response-through-distributed-tracing-inside-glovos-use-of-traces-drilldown&plcmt=in-text)中，Staff Software Engineer Deepika Muthudeenathayalan 与 Senior Software Engineer Alex Simion 分享了他们用这个应用找到一次多重级联故障事件根因的经历。
 
 你可以看下方完整视频，或继续阅读了解更多。
 

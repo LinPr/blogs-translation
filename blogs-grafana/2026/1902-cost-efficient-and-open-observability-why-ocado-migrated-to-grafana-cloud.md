@@ -69,7 +69,7 @@ Ocado 的 metrics 和 logs 主要流入 New Relic，那里的闭源 agent 对数
 
 有了这套基础，Ocado 先把 metrics 从 New Relic 迁到 Grafana Cloud，使用 OpenTelemetry 和 Micrometer 做插桩。由于 New Relic 的 agent 是嵌入在应用代码里的，每个团队都必须手工改动。可观测性团队通过发布清晰的迁移指南、提供集中式配置选项、并与利益相关者定期同步来支持这些工作。一些团队很快迁完，另一些则并行跑两套栈，直到对新配置有信心。
 
-日志迁移走了另一条路。此前，日志被送到横跨 70 个不同环境预置的 OpenSearch 集群。Ocado 用 Fluent Bit sidecar 模型取代了它：在每个应用旁部署轻量日志 agent，把日志直接送到由 [Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 驱动的 Grafana Cloud Logs。
+日志迁移走了另一条路。此前，日志被送到横跨 70 个不同环境预置的 OpenSearch 集群。Ocado 用 Fluent Bit sidecar 模型取代了它：在每个应用旁部署轻量日志 agent，把日志直接送到由 [Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 驱动的 Grafana Cloud Logs。
 
 为了在过渡期支持工程师，Ocado 举办了工作坊，讲解如何有效使用 Loki 的查询语言与界面。迁移与应用重新部署绑定，而由于许多应用为打补丁和库更新而频繁发布，采用速度很快。在某些环境中，超过 50% 的应用在一天内就切换完成。多数在不到两周内达到完全采用。
 
@@ -87,7 +87,7 @@ Ocado 的 metrics 和 logs 主要流入 New Relic，那里的闭源 agent 对数
 
 ## 下一步
 
-Ocado 目前正把事故响应从 PagerDuty 迁移到 [Grafana Cloud IRM](/products/cloud/irm/?pg=cost-efficient-and-open-observability-why-ocado-migrated-to-grafana-cloud&plcmt=in-text)。它也在探索用于日志的 Fluent Bit sidecar 模型能否同样帮助消除 metrics 方面额外的架构复杂度。
+Ocado 目前正把事故响应从 PagerDuty 迁移到 [Grafana Cloud IRM](https://grafana.com/products/cloud/irm/?pg=cost-efficient-and-open-observability-why-ocado-migrated-to-grafana-cloud&plcmt=in-text)。它也在探索用于日志的 Fluent Bit sidecar 模型能否同样帮助消除 metrics 方面额外的架构复杂度。
 
 Ocado 迁移到 Grafana Cloud 起初只是为了减少厂商蔓延。它后来成了公司规模化运营、跑得更快、并按自己的方式构建可观测性未来的新起点。
 

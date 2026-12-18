@@ -20,17 +20,17 @@
 
 ---
 
-记好日历：今年 10 月 26–29 日，我们将举办首届 [Grafana ObservabilityCON](/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)。
+记好日历：今年 10 月 26–29 日，我们将举办首届 [Grafana ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)。
 
 这场免费的线上大会将包含现场演讲与 demo，内容覆盖 Grafana、Prometheus、Loki、Cortex 以及你在开源可观测性生态里喜欢的其他一切的最新技术、功能与使用场景。来和我们的专家一起做技术深潜、了解产品路线图的内情，并第一时间听到我们准备好的重磅公告。记得看直播，才能参与和讲者的 Q&A 环节！
 
-无论可观测性实践水平如何，这都是一场不容错过的活动。[现在就免费注册](/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)。
+无论可观测性实践水平如何，这都是一场不容错过的活动。[现在就免费注册](https://grafana.com/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)。
 
 如果你有想分享的可观测性故事，也欢迎[提交演讲提案](https://grafana-labs.typeform.com/to/TstB3AOo)。
 
 > 💡 **译注**：ObservabilityCON 之所以值得单独记一笔，是因为它和 GrafanaCON 的定位不同：GrafanaCON 更偏向 Grafana 这个可视化产品本身，而 ObservabilityCON 把 Grafana、Prometheus、Loki、Cortex 放进同一个议程，等于对外宣告 Grafana Labs 的产品边界已经从「一块看板」扩张成「metrics + logs + traces 的整套可观测性栈」。选在 2020 年 10 月办首届，也是为了在 Grafana 7.0（当年 5 月发布）打开插件与新可视化能力之后，集中向社区交代路线图。
 
-我们期待在线上与你相见，[Grafana ObservabilityCON](/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt) 见！
+我们期待在线上与你相见，[Grafana ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt) 见！
 
 ## 总结
 

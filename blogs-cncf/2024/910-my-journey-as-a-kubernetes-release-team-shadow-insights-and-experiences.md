@@ -49,8 +49,7 @@ Kubernetes Release Team 划分为五个子团队：
 
 下图是这五个子团队与上级 SIG 的关系：
 
-{{< figure src="/images/posts/cncf/910-my-journey-as-a-kubernetes-release-team-shadow-insights-and-experiences/01-release-team.svg"
-    caption="Release Team 由 SIG Release 孵化出五个子团队，每个子团队都配 lead + shadow；从 v1.30 起 CI Signal 与 Bug Triage 合并为一队。" >}}
+![Release Team 由 SIG Release 孵化出五个子团队，每个子团队都配 lead + shadow；从 v1.30 起 CI Signal 与 Bug Triage 合并为一队。](/images/posts/cncf/910-my-journey-as-a-kubernetes-release-team-shadow-insights-and-experiences/01-release-team.svg)
 
 **那 shadow 又是谁？**
 

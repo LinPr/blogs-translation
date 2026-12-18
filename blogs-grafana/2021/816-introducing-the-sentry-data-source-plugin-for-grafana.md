@@ -21,7 +21,7 @@
 
 ---
 
-我们很高兴地宣布，Grafana 新增了 [Sentry 数据源插件](/grafana/plugins/grafana-sentry-datasource/?pg=blog&plcmt=in-text)。Grafana Labs 与代码可观测性平台 [Sentry](https://sentry.io/) 合作，帮助开发团队在整个技术栈范围内看到真正重要的问题、更快地解决它们——从而打破数据孤岛、带信心地交付。
+我们很高兴地宣布，Grafana 新增了 [Sentry 数据源插件](https://grafana.com/grafana/plugins/grafana-sentry-datasource/?pg=blog&plcmt=in-text)。Grafana Labs 与代码可观测性平台 [Sentry](https://sentry.io/) 合作，帮助开发团队在整个技术栈范围内看到真正重要的问题、更快地解决它们——从而打破数据孤岛、带信心地交付。
 
 ![Sentry 数据源插件在 Grafana 中的示例面板](https://a-us.storyblok.com/f/1022730/231ab618ee/sentry-plugin-dashboard.png)
 
@@ -39,23 +39,23 @@ Sentry 是一个代码可观测性平台。凭借按优先级排序的视图、�
 
 ## 为什么要把 Sentry 和 Grafana 放在一起？
 
-把 Sentry 的 issue 数据，与基础设施健康状况、支持工单等其他工具的信息一起汇总到 [Grafana](/oss/?pg=blog&plcmt=in-text) 的单一视图中，你就能更快地发现并监控关键问题、衡量团队效能，并持续学习如何改善应用健康度与团队交付速度。这意味着更开心的开发者和更开心的用户。
+把 Sentry 的 issue 数据，与基础设施健康状况、支持工单等其他工具的信息一起汇总到 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 的单一视图中，你就能更快地发现并监控关键问题、衡量团队效能，并持续学习如何改善应用健康度与团队交付速度。这意味着更开心的开发者和更开心的用户。
 
 ## 开始使用
 
-今天你就可以免费安装 [Sentry 插件](/grafana/plugins/grafana-sentry-datasource/?pg=blog&plcmt=in-text)，开始可视化你的 Sentry issue 与组织统计数据。
+今天你就可以免费安装 [Sentry 插件](https://grafana.com/grafana/plugins/grafana-sentry-datasource/?pg=blog&plcmt=in-text)，开始可视化你的 Sentry issue 与组织统计数据。
 
-举个例子：下面是一家线上五金店的示例 dashboard。既然我们可以把 Sentry 的错误率与存在 [Snowflake](/grafana/plugins/grafana-snowflake-datasource/?pg=blog&plcmt=in-text) 数据仓库里的成交数据放在一起，就能很快判断网站问题是否正在影响成交率。
+举个例子：下面是一家线上五金店的示例 dashboard。既然我们可以把 Sentry 的错误率与存在 [Snowflake](https://grafana.com/grafana/plugins/grafana-snowflake-datasource/?pg=blog&plcmt=in-text) 数据仓库里的成交数据放在一起，就能很快判断网站问题是否正在影响成交率。
 
 ![错误率与成交数据并排：可以直接看出网站故障是否拉低转化](https://a-us.storyblok.com/f/1022730/de6acec28f/sentry-plugin-hardware-example.png)
 
-随着 Sentry 加入 Grafana 的[「大帐篷（big tent）」](/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=introducing-the-sentry-data-source-plugin-for-grafana&plcmt=in-text)，用户可以把 Sentry 中的关键数据与自己的其他可观测性数据并列查看——无论是存放在其他系统里的指标与日志提供的额外上下文，还是 Snowflake 这类数据仓库中的业务数据。
+随着 Sentry 加入 Grafana 的[「大帐篷（big tent）」](https://grafana.com/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=introducing-the-sentry-data-source-plugin-for-grafana&plcmt=in-text)，用户可以把 Sentry 中的关键数据与自己的其他可观测性数据并列查看——无论是存放在其他系统里的指标与日志提供的额外上下文，还是 Snowflake 这类数据仓库中的业务数据。
 
 > 💡 **译注**：为什么把「错误」和「成交」画在一张图上，比多做一个 Sentry 面板更有意义？因为这两类数据的采样节奏天然不同：指标是等间隔的数值序列，错误是稀疏的事件流。Grafana 的数据源插件把 issue 侧的聚合结果也表达成时间序列，才让两者能在同一条时间轴上对齐、在同一套阈值告警下比较。这也解释了为什么插件要暴露「org 统计」而不只是 issue 列表——只有可时间化的数字才能参与联动与告警，纯事件列表只能看，不能算。
 
 感谢 Sentry 团队与我们合作！Grafana Labs 承诺继续这一合作并维护该插件，我们也期待加入更多功能、与 Sentry 一起成长。
 
-*想进一步了解 Grafana 的 Sentry 插件，请[立即报名](/go/webinar/code-observability-with-sentry-plugin/?pg=blog&plcmt=in-text)我们与 Sentry 在 2022 年 1 月 13 日联合举办的免费网络研讨会。*
+*想进一步了解 Grafana 的 Sentry 插件，请[立即报名](https://grafana.com/go/webinar/code-observability-with-sentry-plugin/?pg=blog&plcmt=in-text)我们与 Sentry 在 2022 年 1 月 13 日联合举办的免费网络研讨会。*
 
 ## 总结
 

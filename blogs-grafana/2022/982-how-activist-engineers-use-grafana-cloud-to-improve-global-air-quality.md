@@ -28,7 +28,7 @@
 
 ## 「一件推动正向行动的工具」
 
-在 GrafanaCONline 2022 的演讲[「用公民科学与 Grafana Cloud 激发行动派工程，改善全球空气质量」](/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=blog&plcmt=body-txt)（现在可以[按需观看](/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=blog&plcmt=body-txt)）中，Wood 讲述了全托管的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 平台和 [Grafana dashboard](/grafana/dashboards/?pg=blog&plcmt=body-txt) 如何在 DesignSpark 打造 Environmental Sensor Design Kit（用于测量室内空气污染物）的过程中发挥关键作用。
+在 GrafanaCONline 2022 的演讲[「用公民科学与 Grafana Cloud 激发行动派工程，改善全球空气质量」](https://grafana.com/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=blog&plcmt=body-txt)（现在可以[按需观看](https://grafana.com/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=blog&plcmt=body-txt)）中，Wood 讲述了全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 平台和 [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt) 如何在 DesignSpark 打造 Environmental Sensor Design Kit（用于测量室内空气污染物）的过程中发挥关键作用。
 
 这套开源传感器套件使用 DesignSpark 的 CAD 工具设计，可评估颗粒物水平（大气空气质量）、VOC（Volatile Organic Chemicals，即会向室内空气释放「off-gas」的挥发性有机化合物）以及 CO₂ 水平（室内二氧化碳浓度过高已被证明与[认知和健康问题](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3548274/)相关）。「这些传感器没有校准，所以它关注的完全是趋势，而不是精度，」Wood 说。「它是一件帮助推动正向行动的工具。」
 
@@ -36,12 +36,11 @@
 
 这些 beta 测试者的创新项目包括英国工程师 Michael Omotosho 的 Mindful Droid，用来提升人们对学校周边污染的关注。它的灵感来自 [2013 年那场悲剧性的死亡](https://www.theguardian.com/environment/2020/dec/16/girls-death-contributed-to-by-air-pollution-coroner-rules-in-landmark-case)：9 岁的 Ella Kissi-Debrah 因伦敦住处附近空气污染过重引发哮喘而去世。伦敦工程师 Jude Pullen 的 CO2 Canary 则在 CO₂ 水平过高时提醒用户。「我想大家都听说过矿井里的金丝雀这个说法，」Wood 说。「这就是那只探测 CO₂ 水平的金丝雀。」
 
-为了存储并可视化工程师们采集到的宝贵数据，DesignSpark 在 Grafana Cloud 里找到了一个一体化方案。除了把传感器数据存进托管的 Prometheus 时序数据库（由 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 驱动），DesignSpark 团队还利用了 Grafana 可定制的 dashboard，因为「你能很快用折线图和柱状图以简单的方式把东西可视化出来，」Wood 说。「限制只在于你的想象力。这个平台能做的事太多了。」
+为了存储并可视化工程师们采集到的宝贵数据，DesignSpark 在 Grafana Cloud 里找到了一个一体化方案。除了把传感器数据存进托管的 Prometheus 时序数据库（由 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 驱动），DesignSpark 团队还利用了 Grafana 可定制的 dashboard，因为「你能很快用折线图和柱状图以简单的方式把东西可视化出来，」Wood 说。「限制只在于你的想象力。这个平台能做的事太多了。」
 
 下图是这套链路的数据流向——从 DIY 传感器到公开 dashboard：
 
-{{< figure src="/images/posts/grafana/982-how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality/01-data-flow.svg"
-    caption="传感器套件采集颗粒物、VOC、CO₂ 三类指标，数据写入 Grafana Cloud 托管的 Prometheus（由 Mimir 驱动），再由 Grafana dashboard 以折线图/柱状图呈现，最后以公开数据的形式回馈社区。" >}}
+![传感器套件采集颗粒物、VOC、CO₂ 三类指标，数据写入 Grafana Cloud 托管的 Prometheus（由 Mimir 驱动），再由 Grafana dashboard 以折线图/柱状图呈现，最后以公开数据的形式回馈社区。](/images/posts/grafana/982-how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality/01-data-flow.svg)
 
 ## 接下来
 
@@ -49,7 +48,7 @@
 
 Wood 把 DesignSpark 这次踏入行动派工程的尝试归功于 Grafana Cloud。「Grafana Cloud 平台在让我们的项目落地这件事上非常出色，」Wood 说。「我知道我们只是刚刚触到它能力的表面。」
 
-*想进一步了解 DesignSpark 的空气质量监测项目、以及 Grafana dashboard 如何帮助创造正向改变，请[观看完整场次](/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality&plcmt=in-text)。所有 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality&plcmt=in-text) 场次现在都可按需观看。*
+*想进一步了解 DesignSpark 的空气质量监测项目、以及 Grafana dashboard 如何帮助创造正向改变，请[观看完整场次](https://grafana.com/go/grafanaconline/2022/design-spark-air-quality-monitoring-use-case/?pg=how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality&plcmt=in-text)。所有 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=how-activist-engineers-use-grafana-cloud-to-improve-global-air-quality&plcmt=in-text) 场次现在都可按需观看。*
 
 > 💡 **译注**：为什么 Wood 要强调「不校准，只看趋势」？这不是谦虚，而是这类项目成立的前提。校准过的颗粒物/VOC 传感器价格高一个数量级，社区项目铺不开量；不校准的传感器则有漂移和个体差异，绝对值不可比，但同一支传感器随时间的相对变化仍然可信。所以这套设计只能回答「我这里的空气今天比上周差吗」「哪个 hack space 相对更干净」，不能回答「PM2.5 是否达到某个法定限值」。把这条边界说清楚，既避免了数据被误用，也让低成本方案有了正当的适用场景——这正是「公民科学」数据常见的取舍。
 

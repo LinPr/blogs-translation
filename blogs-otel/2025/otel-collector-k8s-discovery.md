@@ -20,13 +20,13 @@ K8s observer 通知 receiver creator 关于 K8s 集群中出现的对象，并�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
 在容器和 [Kubernetes](https://kubernetes.io/) 的世界中，可观测性至关重要。用户需要随时了解工作负载的状态。换言之，他们需要对"移动目标"的可观测性。
 
-这正是 [OpenTelemetry Collector](/docs/collector/) 及其 [receiver creator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.117.0/receiver/receivercreator) 组件发挥作用的地方。用户可以遵循最小权限原则，以自服务方式在集群层面设置相当复杂的监控场景。
+这正是 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 及其 [receiver creator](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.117.0/receiver/receivercreator) 组件发挥作用的地方。用户可以遵循最小权限原则，以自服务方式在集群层面设置相当复杂的监控场景。
 
 > 💡 **译注**：receiver creator 是一个“元 receiver”：它自己不采集任何数据，只订阅 observer（这里是 k8s_observer）推送的端点事件，为每个命中 rule 的端点动态实例化一个真正的 receiver 并启动它的采集循环。之所以需要这一层，是因为 Collector 的 pipeline 在启动时就已固定，没有动态生成，Pod 一漂移就只能改配置、重启 Collector。
 
@@ -54,7 +54,7 @@ receivers:
 
 这很好用，作为管理可观测性解决方案的 SRE 或平台工程师，你可以依赖它满足用户对 NGINX 工作负载的监控需求。但如果另一个团队想监控不同类型的工作负载，比如 Apache 服务器呢？他们需要通知你的团队，你需要用一个新的条件配置块更新配置、走 pull request 和 review 流程，最后部署它。这个部署还要求 Collector 实例重启才能使新配置生效。对某些团队来说这个过程可能不算什么，但肯定还有改进空间。
 
-那么，作为 Collector 用户，如果你只需启用自动发现，然后让集群用户通过给 Pod 打注解来告诉 Collector 如何监控他们的工作负载呢？这听起来很棒，而且其实并不新鲜。OpenTelemetry 已经通过 [Kubernetes operator](/docs/platforms/kubernetes/operator/automatic/) 支持自动插桩，用户只需给 Pod 打注解即可自动插桩应用。此外，可观测性行业的其他监控代理也已支持该功能，用户对此很熟悉。
+那么，作为 Collector 用户，如果你只需启用自动发现，然后让集群用户通过给 Pod 打注解来告诉 Collector 如何监控他们的工作负载呢？这听起来很棒，而且其实并不新鲜。OpenTelemetry 已经通过 [Kubernetes operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/automatic/) 支持自动插桩，用户只需给 Pod 打注解即可自动插桩应用。此外，可观测性行业的其他监控代理也已支持该功能，用户对此很熟悉。
 
 这些动机促使 OpenTelemetry 社区（[GitHub issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/17418)）为 Collector 创建类似功能。我们很高兴地分享，基于 Kubernetes 注解的自动发现现已得到 Collector 支持（[GitHub issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/34427)）！
 

@@ -22,13 +22,13 @@
 
 Grafana 原本是为大型 IT 基础设施项目而生的，但越来越多用户把它用在工业/IoT 项目上，比如监控物理设备。这完全说得通。Grafana Labs 应用副总裁 Ryan McKinley 的说法是：「由软件工程师构建、用来了解自己软件运行状况的工具，往往比工业界的替代品更好用。」
 
-[Grafana 8.0](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=blog&plcmt=in-text) 的部分更新正是为工业/IoT 用户设计的。在 GrafanaCONline 的演讲[《IoT in Grafana: Real-time streaming, new visualizations, and more, oh my!》](/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=in-text)中，McKinley 重点介绍了几项特性，包括新的可视化类型和基础平台改进，他说这些「让 Grafana 对于非 IT 运维场景更有吸引力」。
+[Grafana 8.0](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=blog&plcmt=in-text) 的部分更新正是为工业/IoT 用户设计的。在 GrafanaCONline 的演讲[《IoT in Grafana: Real-time streaming, new visualizations, and more, oh my!》](https://grafana.com/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=in-text)中，McKinley 重点介绍了几项特性，包括新的可视化类型和基础平台改进，他说这些「让 Grafana 对于非 IT 运维场景更有吸引力」。
 
 Grafana 8.0 在 IoT 方面最受关注的功能是 **Grafana Live**，这是一个用于把实时事件和数据广播到 dashboard 的核心平台。流式传输在 Grafana 7 中已经是主要功能之一，但除非你自己写插件和前端数据源，否则很难用起来。现在，开箱即可把数据流出去。「我们真的可以拿到后端基础设施里的一个事件，然后一次性广播给所有在听的人，」McKinley 解释。「在 Grafana 7 里，一切都必须从服务器拉取；到了 Grafana 8，我们可以推送给所有客户端。」他称这是一次「基础性的变化」，未来会催生许多新类型的应用。
 
 下图对比了这两代的工作方式：
 
-{{< figure src="/images/posts/grafana/689-new-in-grafana-8-0-streaming-real-time-events-and-data-to-dashboards/01-pull-vs-push.svg" caption="Grafana 7 依赖客户端轮询、streaming 需自写插件；Grafana 8.0 由 Grafana Live 承担广播，一次事件推给所有在线客户端。" >}}
+![Grafana 7 依赖客户端轮询、streaming 需自写插件；Grafana 8.0 由 Grafana Live 承担广播，一次事件推给所有在线客户端。](/images/posts/grafana/689-new-in-grafana-8-0-streaming-real-time-events-and-data-to-dashboards/01-pull-vs-push.svg)
 
 McKinley 概述了 Grafana Live 如何支撑 dashboard 事件：他演示了这样一个例子——你把图里某个颜色改掉，这个改动会被广播给所有正在看这张图的人。他还展示了在插件面板里拖动 Trello 看板上的卡片，其他人也能实时看到。
 
@@ -42,7 +42,7 @@ McKinley 说，如果你正好有能读自己数据的插件，这套系统很�
 
 「为了让发布数据尽可能简单，我们还暴露了原始 HTTP 和 WebSocket 端点，」他解释。「这让你的应用可以直接把数据推到 dashboard 上。」这样一来，Grafana Live 本质上可以被当成一台 InfluxDB 服务器，从而直接挂到 Telegraf 上。Ali 再次上台演示，这次链路是加速度计 ⇒ MQTT ⇒ Telegraf ⇒ Grafana dashboard。
 
-McKinley 最后预告了 Grafana 8.1+ 将带来的东西，其中包括把流式能力延伸到 Grafana Cloud 的选项。*想进一步了解 Grafana Live 以及 Grafana 8.0 里更多对 IoT 友好的特性（包括它现在支持 Boolean 值），请[在这里](/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=in-text)观看完整演讲。*
+McKinley 最后预告了 Grafana 8.1+ 将带来的东西，其中包括把流式能力延伸到 Grafana Cloud 的选项。*想进一步了解 Grafana Live 以及 Grafana 8.0 里更多对 IoT 友好的特性（包括它现在支持 Boolean 值），请[在这里](https://grafana.com/go/grafanaconline/2021/grafana-iot/?pg=blog&plcmt=in-text)观看完整演讲。*
 
 ---
 

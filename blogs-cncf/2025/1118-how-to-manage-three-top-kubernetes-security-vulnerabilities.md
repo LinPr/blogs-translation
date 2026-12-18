@@ -64,8 +64,7 @@ Kubernetes 帮助创建依赖关系、文件权限与库，从而正确执行基
 
 Secret 从创建到落盘的路径很短，但中间每一步都可加固：
 
-{{< figure src="/images/posts/cncf/1118-how-to-manage-three-top-kubernetes-security-vulnerabilities/01-secret-path.svg"
-    caption="Secret 对象经 kube-apiserver 写入 etcd；RBAC 决定谁能读取，而静态加密默认不开，落在 etcd 里的就是明文。" >}}
+![Secret 对象经 kube-apiserver 写入 etcd；RBAC 决定谁能读取，而静态加密默认不开，落在 etcd 里的就是明文。](/images/posts/cncf/1118-how-to-manage-three-top-kubernetes-security-vulnerabilities/01-secret-path.svg)
 
 **修复方式：** 保障 Kubernetes 环境安全的最佳做法是：
 
@@ -82,8 +81,7 @@ Secret 从创建到落盘的路径很短，但中间每一步都可加固：
 
 三类风险分别落在镜像、配置、权限三个环节，排查顺序可以自上而下：
 
-{{< figure src="/images/posts/cncf/1118-how-to-manage-three-top-kubernetes-security-vulnerabilities/02-three-risks.svg"
-    caption="三处独立的风险面：镜像是「带进来了什么」，Secret 是「配置里的密钥躺在哪」，访问控制是「谁握着权限」。图中间的顺序只是排查习惯，不是因果关系。" >}}
+![三处独立的风险面：镜像是「带进来了什么」，Secret 是「配置里的密钥躺在哪」，访问控制是「谁握着权限」。图中间的顺序只是排查习惯，不是因果关系。](/images/posts/cncf/1118-how-to-manage-three-top-kubernetes-security-vulnerabilities/02-three-risks.svg)
 
 > 💡 **译注**：为什么「权限蔓延」比「某个角色配错」更难处理？配错是一个可以被扫描出来的静态错误，而权限蔓延是一条随时间累积的曲线：每次为新服务临时扩一个 ClusterRole、每次为排障临时绑一个 `cluster-admin`、每次离职后没人回收——单次都合理，合起来就没人能回答「谁能删掉这个 namespace」。所以这类问题的修复重点不在工具，而在三个机制：默认最小权限、有到期时间的临时授权、定期的权限回收与审计。KubiScan 之类工具的价值是让「当前实际持有什么」变得可查询，把不可见的曲线画出来。
 

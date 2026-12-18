@@ -27,13 +27,13 @@
 
 这些副本基于斯坦福大学开发的 [LOCKSS](https://www.lockss.org/) 技术自动校验与修复。这款开源软件专门为保护大量分布式数字归档副本、并确保其超长期完整性而构建。在过去二十年中，它已被证明是健壮的 P2P 数字保存方案，并获得认证专家的最高评级。
 
-过去三年，我们一直用 [Grafana OSS](/oss/grafana?pg=blog&plcmt=body-txt) 监控网络状态。Grafana [看板](/grafana/dashboards/?pg=blog&plcmt=body-txt)提供了关键的可见性、透明度与安全性 —— 这些对我们的数字保存方案不可或缺。
+过去三年，我们一直用 [Grafana OSS](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 监控网络状态。Grafana [看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)提供了关键的可见性、透明度与安全性 —— 这些对我们的数字保存方案不可或缺。
 
-配合 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 与 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)，我们的 [Grafana](/docs/grafana/latest/?pg=blog&plcmt=body-txt) 看板为所有成员提供网络状态的全局与细粒度视图，让每个参与者都能实时跟踪自己归档副本的状况。网络中的问题会被即时发现并上报，从而让我们快速反应。
+配合 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)，我们的 [Grafana](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt) 看板为所有成员提供网络状态的全局与细粒度视图，让每个参与者都能实时跟踪自己归档副本的状况。网络中的问题会被即时发现并上报，从而让我们快速反应。
 
 此前我们开发过自己的监控应用，但维护和更新都很困难。Grafana 对我们来说是颠覆性的：它提供了健壮、安全且可定制的方案，容易适配我们的需求。
 
-虽然我们的 Grafana 实例只对成员开放，但借助 [Grafana 10 新增的 public dashboards 功能](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=how-universities-preserve-and-protect-digital-assets-with-grafana-dashboards&plcmt=in-text#share-grafana-dashboards-with-public-dashboards)，我们[公开](https://dashboard.safepln.org/public-dashboards/3c5442776069490992e93ab5767e8482)了一个看板。
+虽然我们的 Grafana 实例只对成员开放，但借助 [Grafana 10 新增的 public dashboards 功能](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=how-universities-preserve-and-protect-digital-assets-with-grafana-dashboards&plcmt=in-text#share-grafana-dashboards-with-public-dashboards)，我们[公开](https://dashboard.safepln.org/public-dashboards/3c5442776069490992e93ab5767e8482)了一个看板。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -103,12 +103,12 @@
 
 ## LOCKSS 网络看板
 
-我们使用的 LOCKSS 看板基于 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、[Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://prometheus.io/)。
+我们使用的 LOCKSS 看板基于 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、[Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://prometheus.io/)。
 
 它组合了：
 
 - 通过专用 API（DaemonStatusService）从所有网络节点收集到 Postgres 数据库中的保存数据
-- 通过 [Promtail agent](/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)从每个保存节点完整软件栈收集的日志文件
+- 通过 [Promtail agent](https://grafana.com/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)从每个保存节点完整软件栈收集的日志文件
 - 通过 [Node exporter agent](https://prometheus.io/docs/guides/node-exporter/)从每个保存节点收集的性能指标
 
 从 Web 访问 Grafana 通过 [Traefik 反向代理](https://traefik.io/traefik/)组件保护，它处理 HTTPS 流量与 Let's Encrypt 证书的自动续期。
@@ -170,7 +170,7 @@ LOCKSS 看板首页为用户提供可用看板的全局视图：
 
 安装时，用户只需提供 LOCKSS 网络配置文件的 URL，软件就会自动为网络中的每个节点、每份归档馆藏生成看板。所有看板都来自 JSON 模板。用户还可以提供需要显示在看板上的附加信息。
 
-随后，所有生成的看板与数据源都通过[预置目录（provisioning directory）](/tutorials/provision-dashboards-and-data-sources/?pg=blog&plcmt=body-txt)提交给 Grafana。
+随后，所有生成的看板与数据源都通过[预置目录（provisioning directory）](https://grafana.com/tutorials/provision-dashboards-and-data-sources/?pg=blog&plcmt=body-txt)提交给 Grafana。
 
 接着，软件用 Docker compose 自动部署一个 Grafana 实例。
 

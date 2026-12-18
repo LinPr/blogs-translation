@@ -45,8 +45,7 @@ Ceph 在单个分布式计算机集群上实现对象存储，然后对外提供
 
 这条链路很短：Ceph 的 mgr 模块暴露指标，Agent 抓取后 remote write 到 Grafana Cloud，看板和告警在云端求值。
 
-{{< figure src="/images/posts/grafana/772-how-to-monitor-a-ceph-cluster-using-grafana-cloud/01-ceph-metrics-path.svg"
-    caption="Ceph 监控链路：mgr 的 prometheus 模块把 OSD / MDS / MON 的内部指标暴露成 HTTP 端点，Grafana Agent 抓取后写入 Grafana Cloud，看板与告警在云端求值。" >}}
+![Ceph 监控链路：mgr 的 prometheus 模块把 OSD / MDS / MON 的内部指标暴露成 HTTP 端点，Grafana Agent 抓取后写入 Grafana Cloud，看板与告警在云端求值。](/images/posts/grafana/772-how-to-monitor-a-ceph-cluster-using-grafana-cloud/01-ceph-metrics-path.svg)
 
 > 💡 **译注**：为什么一定要走 Ceph 自己的 mgr 模块，而不是在宿主机上另装一个 exporter？因为 Ceph 的很多健康状态并不是单纯的数值型计数器，而是「集群自己算出来的判断」——比如 `ceph_health_status` 就是把 PG 状态、OSD 可达性、容量水位等几十项检查汇总成的一个健康码。只有运行在 mgr 内部的模块才能直接读到这些内部状态；外部 exporter 要么拿不到，要么得重新实现一遍判定逻辑，一旦 Ceph 版本升级就会失配。这也是为什么启用一条 `ceph mgr module enable prometheus` 就能拿到完整指标集的原因。
 

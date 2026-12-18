@@ -58,11 +58,9 @@ API server 把被准入的对象以原始 JSON 字节的形式发过来。CEL �
 
 要在不改变策略所见内容的前提下做到这一点，需要一些小心。转换中昂贵的那部分是「被准入对象本身」，所以 Kyverno 的做法是：先复制一份请求、把其中的对象临时置空——这样就只剩下一堆廉价字段需要遍历——转换完成之后再把对象拼回去。转换仍由同一份代码产出结果，因此输出与策略此前所见一致，而不是另写一份需要人手工保持同步的实现。
 
-{{< figure src="/images/posts/cncf/1668-optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/01-conversion-cost.svg"
-    caption="修复前后对比：对象转换从「每个匹配策略一次」变为「每个请求一次」，成本从 O(policies) 降到 O(1)；16 策略下分配量 37,055 → 2,718。" >}}
+![修复前后对比：对象转换从「每个匹配策略一次」变为「每个请求一次」，成本从 O(policies) 降到 O(1)；16 策略下分配量 37,055 → 2,718。](/images/posts/cncf/1668-optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/01-conversion-cost.svg)
 
-{{< figure src="/images/posts/cncf/1668-optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/02-admission-path.svg"
-    caption="一次请求的准入路径：CEL request 的构建被提到策略循环之前，后续匹配与求值共享同一份已转换对象。" >}}
+![一次请求的准入路径：CEL request 的构建被提到策略循环之前，后续匹配与求值共享同一份已转换对象。](/images/posts/cncf/1668-optimizing-kubernetes-admission-control-where-kyvernos-cel-admission-cost-actually-goes/02-admission-path.svg)
 
 ### 保持策略行为完全一致
 

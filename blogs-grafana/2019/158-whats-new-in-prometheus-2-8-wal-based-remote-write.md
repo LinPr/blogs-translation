@@ -21,7 +21,7 @@
 
 ---
 
-从动工到合并花了六个月，为 `remote_write` API 加上 Write-Ahead Logging（WAL）是我们 3 月 12 日发布的 [Prometheus](/oss/prometheus/?pg=whats-new-in-prometheus-2-8-wal-based-remote-write&plcmt=in-text) 2.8 版本中包含的增强之一。这个改动旨在遇到任何网络问题时保住客户端的指标。
+从动工到合并花了六个月，为 `remote_write` API 加上 Write-Ahead Logging（WAL）是我们 3 月 12 日发布的 [Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-in-prometheus-2-8-wal-based-remote-write&plcmt=in-text) 2.8 版本中包含的增强之一。这个改动旨在遇到任何网络问题时保住客户端的指标。
 
 `remote_write` API 让你把数据从 Prometheus 发到其他监控系统，包括 Grafana Cloud。之前的实现挂接在 Prometheus 抓取指标的流程上，拿到 Prometheus 抓到的所有样本的副本，再把它们发往配置好的 remote write 端点。
 
@@ -29,7 +29,7 @@
 
 下图是 2.8 之后这条路径的样子：发送端不再是「抓取流程的旁路副本消费者」，而变成了「WAL 的读者」。
 
-{{< figure src="/images/posts/grafana/158-whats-new-in-prometheus-2-8-wal-based-remote-write/01-wal-remote-write.svg" caption="2.8 之后的 remote_write：抓取结果先落 WAL，发送端按游标顺序读取 WAL 并发往远端；远端不可用时游标停住，磁盘上的 WAL 就成了缓冲。" >}}
+![2.8 之后的 remote_write：抓取结果先落 WAL，发送端按游标顺序读取 WAL 并发往远端；远端不可用时游标停住，磁盘上的 WAL 就成了缓冲。](/images/posts/grafana/158-whats-new-in-prometheus-2-8-wal-based-remote-write/01-wal-remote-write.svg)
 
 **基于 WAL 的 remote_write**
 
@@ -39,7 +39,7 @@
 
 失败时的语义就是「游标不前进」，下图把这个循环画出来：
 
-{{< figure src="/images/posts/grafana/158-whats-new-in-prometheus-2-8-wal-based-remote-write/02-retry-loop.svg" caption="重试语义：读一批 → 编码一次 → 发送 → 成功才推进游标；失败就退回重发同一批，这正是内存占用恒定的原因。" >}}
+![重试语义：读一批 → 编码一次 → 发送 → 成功才推进游标；失败就退回重发同一批，这正是内存占用恒定的原因。](/images/posts/grafana/158-whats-new-in-prometheus-2-8-wal-based-remote-write/02-retry-loop.svg)
 
 我们还做了另一项关键增强，针对只有单批数据的场景：如果这次发送失败，系统不再在每次重试时重新编码那份数据。我们只编码一次，然后一直发送它直到成功。
 

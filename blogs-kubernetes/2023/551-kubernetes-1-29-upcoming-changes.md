@@ -35,38 +35,37 @@ Kubernetes 项目为特性制定了一份完善记录的弃用策略。该策略
 
 ## 关于 k8s.gcr.io 重定向到 registry.k8s.io 的说明
 
-为了托管容器镜像，Kubernetes 项目使用了一个由社区所有的镜像仓库 `registry.k8s.io`。从去年三月起，发往旧仓库 `k8s.gcr.io` 的流量开始被重定向到 `registry.k8s.io`。已弃用的 `k8s.gcr.io` 仓库最终会被淘汰。关于这一变更的更多细节，或想确认自己是否受影响，请阅读 [k8s.gcr.io Redirect to registry.k8s.io - What You Need to Know](/blog/2023/03/10/image-registry-redirect/)。
+为了托管容器镜像，Kubernetes 项目使用了一个由社区所有的镜像仓库 `registry.k8s.io`。从去年三月起，发往旧仓库 `k8s.gcr.io` 的流量开始被重定向到 `registry.k8s.io`。已弃用的 `k8s.gcr.io` 仓库最终会被淘汰。关于这一变更的更多细节，或想确认自己是否受影响，请阅读 [k8s.gcr.io Redirect to registry.k8s.io - What You Need to Know](https://kubernetes.io/blog/2023/03/10/image-registry-redirect/)。
 
 ## 关于 Kubernetes 社区自有软件包仓库的说明
 
-2023 年早些时候，Kubernetes 项目[推出](/blog/2023/08/15/pkgs-k8s-io-introduction/)了 `pkgs.k8s.io`，这是面向 Debian 与 RPM 软件包的社区自有软件仓库。社区自有仓库取代了原先由 Google 所有的旧仓库（`apt.kubernetes.io` 与 `yum.kubernetes.io`）。2023 年 9 月 13 日，这些旧仓库被正式弃用，内容随之冻结。
+2023 年早些时候，Kubernetes 项目[推出](https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/)了 `pkgs.k8s.io`，这是面向 Debian 与 RPM 软件包的社区自有软件仓库。社区自有仓库取代了原先由 Google 所有的旧仓库（`apt.kubernetes.io` 与 `yum.kubernetes.io`）。2023 年 9 月 13 日，这些旧仓库被正式弃用，内容随之冻结。
 
-关于这一变更的更多信息，或想确认自己是否受影响，请阅读[弃用公告](/blog/2023/08/31/legacy-package-repository-deprecation/)。
+关于这一变更的更多信息，或想确认自己是否受影响，请阅读[弃用公告](https://kubernetes.io/blog/2023/08/31/legacy-package-repository-deprecation/)。
 
 ## Kubernetes v1.29 的弃用与移除
 
-完整的 v1.29 计划弃用列表见官方的 [API 移除清单](/docs/reference/using-api/deprecation-guide/#v1-29)。
+完整的 v1.29 计划弃用列表见官方的 [API 移除清单](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-29)。
 
 弃用并不是「到点删除」，能留多久由 API 的稳定性级别决定。下图左侧是三级缓冲，右侧是本版本要落地的五项变更：
 
-{{< figure src="/images/posts/kubernetes/551-kubernetes-1-29-upcoming-changes/01-lifecycle.svg"
-    caption="alpha 可随时消失，beta 弃用后至少保留 3 个版本，GA 在同一大版本内不可移除；右侧是 v1.29 的具体落地点，前两项涉及 API 与 feature gate，后三项属于仓库与字段层面的变更。" >}}
+![alpha 可随时消失，beta 弃用后至少保留 3 个版本，GA 在同一大版本内不可移除；右侧是 v1.29 的具体落地点，前两项涉及 API 与 feature gate，后三项属于仓库与字段层面的变更。](/images/posts/kubernetes/551-kubernetes-1-29-upcoming-changes/01-lifecycle.svg)
 
 ### 移除与云厂商的树内集成（[KEP-2395](https://kep.k8s.io/2395)）
 
-对于 Kubernetes v1.29，[feature gate](/docs/reference/command-line-tools-reference/feature-gates/) `DisableCloudProviders` 与 `DisableKubeletCloudCredentialProviders` 都将默认置为 `true`。这一变更意味着，当前仍在使用树内云厂商集成（Azure、GCE 或 vSphere）的用户需要启用外部 cloud controller manager，或者把相关 feature gate 显式设为 `false` 以继续使用旧集成。
+对于 Kubernetes v1.29，[feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `DisableCloudProviders` 与 `DisableKubeletCloudCredentialProviders` 都将默认置为 `true`。这一变更意味着，当前仍在使用树内云厂商集成（Azure、GCE 或 vSphere）的用户需要启用外部 cloud controller manager，或者把相关 feature gate 显式设为 `false` 以继续使用旧集成。
 
 启用外部 cloud controller manager 意味着你必须在集群控制平面内运行一个合适的 cloud controller manager；同时还需要为 kubelet（每个相关节点上）以及整个控制平面（kube-apiserver 与 kube-controller-manager）设置命令行参数 `--cloud-provider=external`。
 
-关于如何启用并运行外部 cloud controller manager 的更多信息，请阅读 [Cloud Controller Manager Administration](/docs/tasks/administer-cluster/running-cloud-controller/) 与 [Migrate Replicated Control Plane To Use Cloud Controller Manager](/docs/tasks/administer-cluster/controller-manager-leader-migration/)。
+关于如何启用并运行外部 cloud controller manager 的更多信息，请阅读 [Cloud Controller Manager Administration](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/) 与 [Migrate Replicated Control Plane To Use Cloud Controller Manager](https://kubernetes.io/docs/tasks/administer-cluster/controller-manager-leader-migration/)。
 
-关于 cloud controller manager 的一般性介绍，请见 Kubernetes 文档中的 [Cloud Controller Manager](/docs/concepts/architecture/cloud-controller/)。
+关于 cloud controller manager 的一般性介绍，请见 Kubernetes 文档中的 [Cloud Controller Manager](https://kubernetes.io/docs/concepts/architecture/cloud-controller/)。
 
 > 💡 **译注**：树内（in-tree）云厂商集成指的是把云 API 调用直接编译进 kubelet、kube-apiserver 和 kube-controller-manager。这样做的代价是云厂商想改一行调用逻辑，都得等 Kubernetes 的发布节奏，还要能通过 Kubernetes 自身的兼容性约束。改成外部 CCM（cloud-controller-manager）后，云厂商可以独立发布、独立演进，节点上也不再需要为每个云单独编译二进制。默认关闭树内集成是这个解耦过程的最后一步，所以它是「默认值翻转」而不是「直接删除」——仍留有把 gate 设回 `false` 的逃生口。
 
 ### 移除 `v1beta2` 流量控制 API 组
 
-FlowSchema 与 PriorityLevelConfiguration 的 *flowcontrol.apiserver.k8s.io/v1beta2* API 版本将在 Kubernetes v1.29 中[不再被提供](/docs/reference/using-api/deprecation-guide/#v1-29)。
+FlowSchema 与 PriorityLevelConfiguration 的 *flowcontrol.apiserver.k8s.io/v1beta2* API 版本将在 Kubernetes v1.29 中[不再被提供](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-29)。
 
 为做好准备，你可以编辑现有的 manifest，并重写客户端软件以改用 `flowcontrol.apiserver.k8s.io/v1beta3` API 版本，该版本自 v1.26 起可用。所有已持久化的对象都可以通过新 API 访问。`flowcontrol.apiserver.k8s.io/v1beta3` 中的显著变更包括：PriorityLevelConfiguration 的 `spec.limited.assuredConcurrencyShares` 字段被重命名为 `spec.limited.nominalConcurrencyShares`。
 
@@ -85,12 +84,12 @@ Node 对象的 `.status.kubeProxyVersion` 字段将在 v1.29 中被[标记为弃
 
 随 [Kubernetes v1.29](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.29.md#deprecation) 一同到来的弃用项，我们会在该版本的 CHANGELOG 中正式公告。
 
-关于弃用与移除流程的信息，请参考 Kubernetes 官方的[弃用策略](/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
+关于弃用与移除流程的信息，请参考 Kubernetes 官方的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
 
 ## 总结
 
 - **先查三条线**：是否用树内云厂商集成、是否还在写 `flowcontrol.../v1beta2`、是否有工具在读 `.status.kubeProxyVersion`。三者都对应明确的迁移动作，而不是「等它坏掉再说」。
 - **缓冲时间由稳定性级别决定**，不由发布时间决定。beta API 从弃用到移除至少隔 3 个版本，GA API 在整个大版本内都安全；alpha 明天消失也符合策略。
-- **迁移前先看清单**：v1.29 的移除项都列在 [deprecation guide](/docs/reference/using-api/deprecation-guide/#v1-29) 里，逐个替换 apiVersion 比事后排查 404 便宜得多。
+- **迁移前先看清单**：v1.29 的移除项都列在 [deprecation guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-29) 里，逐个替换 apiVersion 比事后排查 404 便宜得多。
 - **两个仓库的背景迁移同样是「弃用」**：`k8s.gcr.io` 的重定向和 `pkgs.k8s.io` 的接管都已经发生，旧地址只是暂时还能用。
 - 一句话：v1.29 的变更量不大，但每一项都需要你确认自己不在受影响范围内——确认本身才是这次升级的主要工作量。

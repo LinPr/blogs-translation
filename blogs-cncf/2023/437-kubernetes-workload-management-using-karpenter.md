@@ -36,8 +36,7 @@
 
 下图是两者在「pod 调度不上去」之后的分叉路径：
 
-{{< figure src="/images/posts/cncf/437-kubernetes-workload-management-using-karpenter/01-ca-vs-karpenter.svg"
-    caption="Cluster Autoscaler 走「扩 ASG → 等节点上线 → kube-scheduler 再调度」；Karpenter 直接算容量、创建 Node 对象并立刻绑定 pod，少了一个等待与重决策的环节。" >}}
+![Cluster Autoscaler 走「扩 ASG → 等节点上线 → kube-scheduler 再调度」；Karpenter 直接算容量、创建 Node 对象并立刻绑定 pod，少了一个等待与重决策的环节。](/images/posts/cncf/437-kubernetes-workload-management-using-karpenter/01-ca-vs-karpenter.svg)
 
 ## Karpenter 如何工作？
 
@@ -54,8 +53,7 @@ Provisioner 可以设置成这样一些行为：
 
 下图是这个控制循环的完整链路：
 
-{{< figure src="/images/posts/cncf/437-kubernetes-workload-management-using-karpenter/02-provision-loop.svg"
-    caption="Karpenter 观察 pending pod → 读 Provisioner 约束 → 估算所需容量 → 调 EC2 API 创建实例并写 Node 对象 → 原地绑定 pod；负载下降后再由 consolidation 回收节点。" >}}
+![Karpenter 观察 pending pod → 读 Provisioner 约束 → 估算所需容量 → 调 EC2 API 创建实例并写 Node 对象 → 原地绑定 pod；负载下降后再由 consolidation 回收节点。](/images/posts/cncf/437-kubernetes-workload-management-using-karpenter/02-provision-loop.svg)
 
 ## Karpenter 的关键特性与收益
 

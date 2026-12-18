@@ -22,7 +22,7 @@
 
 ---
 
-你在 Kubernetes 里扩容持久卷时打错过字吗？想写 `2TB`，结果写成了 `20TiB`？这个看起来无伤大雅的问题以前相当难修——项目花了将近 5 年才解决。[从存储扩容失败中自动恢复](/docs/concepts/storage/persistent-volumes/#recovering-from-failure-when-expanding-volumes) 已经在 beta 阶段存在了一段时间；随着 v1.34 发布，这项能力正式**转为 GA**。
+你在 Kubernetes 里扩容持久卷时打错过字吗？想写 `2TB`，结果写成了 `20TiB`？这个看起来无伤大雅的问题以前相当难修——项目花了将近 5 年才解决。[从存储扩容失败中自动恢复](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#recovering-from-failure-when-expanding-volumes) 已经在 beta 阶段存在了一段时间；随着 v1.34 发布，这项能力正式**转为 GA**。
 
 虽然从失败的扩容中恢复一直可以手工完成，但通常需要集群管理员权限，而且操作繁琐（详见上面链接中的说明）。
 
@@ -71,7 +71,7 @@ spec:
 
 下图是扩容失败与恢复过程里，PVC 状态字段的流转：
 
-{{< figure src="/images/posts/kubernetes/676-kubernetes-v1-34-recover-expansion-failure/01-resize-states.svg" caption="误写成 1000TB 时扩容进入 Infeasible 状态并上报错误条件；把 PVC 改成 100TB 后重新进入扩缩容流程，完成后 allocatedResourceStatus 变为空。" >}}
+![误写成 1000TB 时扩容进入 Infeasible 状态并上报错误条件；把 PVC 改成 100TB 后重新进入扩缩容流程，完成后 allocatedResourceStatus 变为空。](/images/posts/kubernetes/676-kubernetes-v1-34-recover-expansion-failure/01-resize-states.svg)
 
 > 💡 **译注**：为什么「调小 PVC」需要等到 v1.34，而不是在 1.28 加个字段就行？因为 PVC 的 `spec.resources.requests.storage` 在早期实现里被当作**单调递增**的期望值：控制器只会朝「更大」的方向推进，从不回退。要允许下调，就必须让扩容变成一套有状态机的流程——记录目标尺寸、区分「控制面已扩容」与「节点侧待扩容」两个阶段、失败时能回滚配额。这也是文章说「几乎要把扩容实现重写一遍」的原因：表面是一个字段的校验放宽，底下是把整个 workflow 改成可恢复的。
 

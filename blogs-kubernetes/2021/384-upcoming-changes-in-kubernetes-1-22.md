@@ -27,7 +27,7 @@
 我们希望确保你了解即将到来的一些移除。这些都是你可以在当前受支持的 Kubernetes 版本中使用的 beta API，并且它们已被弃用。所有这些移除的原因都一样：它们已被更新、稳定的（"GA"）API 取代。
 
 计划于 2021 年 8 月发布的 Kubernetes 1.22 将移除一批已弃用的 API。
-*更新*：[Kubernetes 1.22: Reaching New Peaks](/blog/2021/08/04/kubernetes-1-22-release-announcement/) 中有关于 v1.22 发布的详细信息。
+*更新*：[Kubernetes 1.22: Reaching New Peaks](https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/) 中有关于 v1.22 发布的详细信息。
 
 ## Kubernetes v1.22 的 API 移除
 
@@ -42,62 +42,61 @@
 - beta 版 `Lease` API（**coordination.k8s.io/v1beta1**）
 - 所有 beta 版 `Ingress` API（**extensions/v1beta1** 与 **networking.k8s.io/v1beta1** API 版本）
 
-Kubernetes 文档中涵盖了这些 [v1.22 的 API 移除](/docs/reference/using-api/deprecation-guide/#v1-22)，并解释了每个 API 在 beta 与 stable 之间如何变化。
+Kubernetes 文档中涵盖了这些 [v1.22 的 API 移除](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-22)，并解释了每个 API 在 beta 与 stable 之间如何变化。
 
 下图给出这次移除的左右对照：左边是 v1.22 起不再服务的 beta 组，右边是对应的 stable 落点。
 
-{{< figure src="/images/posts/kubernetes/384-upcoming-changes-in-kubernetes-1-22/01-api-removals.svg"
-    caption="v1.22 的 API 移除：每一处 beta 移除都有已 GA 的 stable API 作为迁移目标，因此这是版本切换而非功能丢失。" >}}
+![v1.22 的 API 移除：每一处 beta 移除都有已 GA 的 stable API 作为迁移目标，因此这是版本切换而非功能丢失。](/images/posts/kubernetes/384-upcoming-changes-in-kubernetes-1-22/01-api-removals.svg)
 
 ## 该做什么
 
 下面我们逐一走一遍受这些移除影响的资源，并说明你需要采取的步骤。
 
 `Ingress`
-:   迁移到 **networking.k8s.io/v1** 的 [Ingress](/docs/reference/kubernetes-api/service-resources/ingress-v1/) API，[自 v1.19 起可用](/blog/2020/08/26/kubernetes-release-1.19-accentuate-the-paw-sitive/#ingress-graduates-to-general-availability)。
-    相关的 [IngressClass](/docs/reference/kubernetes-api/service-resources/ingress-class-v1/) API 被设计为补充 [Ingress](/docs/concepts/services-networking/ingress/) 概念，允许你在一个集群内配置多种 Ingress。
+:   迁移到 **networking.k8s.io/v1** 的 [Ingress](https://kubernetes.io/docs/reference/kubernetes-api/service-resources/ingress-v1/) API，[自 v1.19 起可用](https://kubernetes.io/blog/2020/08/26/kubernetes-release-1.19-accentuate-the-paw-sitive/#ingress-graduates-to-general-availability)。
+    相关的 [IngressClass](https://kubernetes.io/docs/reference/kubernetes-api/service-resources/ingress-class-v1/) API 被设计为补充 [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 概念，允许你在一个集群内配置多种 Ingress。
     如果你目前使用已弃用的 [`kubernetes.io/ingress.class`](https://kubernetes.io/docs/reference/labels-annotations-taints/#kubernetes-io-ingress-class-deprecated) 注解，请计划改用 `.spec.ingressClassName` 字段。
     在任何运行 Kubernetes v1.19 或更高版本的集群上，你都可以用 v1 API 获取或更新已有的 Ingress 对象，即使它们是用更早的 API 版本创建的。
 
-    当你把 Ingress 转换为 v1 API 时，应当逐条检查该 Ingress 中的规则。较早的 Ingress 使用遗留的 `ImplementationSpecific` 路径类型。请把[路径匹配](/docs/concepts/services-networking/ingress/#path-types)从 `ImplementationSpecific` 改为 `Prefix` 或 `Exact`。改用这些替代路径类型的一个好处是：在不同 Ingress class 之间迁移会变得更容易。
+    当你把 Ingress 转换为 v1 API 时，应当逐条检查该 Ingress 中的规则。较早的 Ingress 使用遗留的 `ImplementationSpecific` 路径类型。请把[路径匹配](https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types)从 `ImplementationSpecific` 改为 `Prefix` 或 `Exact`。改用这些替代路径类型的一个好处是：在不同 Ingress class 之间迁移会变得更容易。
 
-    **ⓘ** 除了升级*你自己*作为客户端对 Ingress API 的使用之外，还要确保你使用的每一个 ingress controller 都与 v1 Ingress API 兼容。关于 Ingress 与 ingress controller 的更多背景，请阅读 [Ingress 前置条件](/docs/concepts/services-networking/ingress/#prerequisites)。
+    **ⓘ** 除了升级*你自己*作为客户端对 Ingress API 的使用之外，还要确保你使用的每一个 ingress controller 都与 v1 Ingress API 兼容。关于 Ingress 与 ingress controller 的更多背景，请阅读 [Ingress 前置条件](https://kubernetes.io/docs/concepts/services-networking/ingress/#prerequisites)。
 
 `ValidatingWebhookConfiguration` 与 `MutatingWebhookConfiguration`
-:   迁移到 **admissionregistration.k8s.io/v1** 版本的 [ValidatingWebhookConfiguration](/docs/reference/kubernetes-api/extend-resources/validating-webhook-configuration-v1/) 与 [MutatingWebhookConfiguration](/docs/reference/kubernetes-api/extend-resources/mutating-webhook-configuration-v1/)，自 v1.16 起可用。
+:   迁移到 **admissionregistration.k8s.io/v1** 版本的 [ValidatingWebhookConfiguration](https://kubernetes.io/docs/reference/kubernetes-api/extend-resources/validating-webhook-configuration-v1/) 与 [MutatingWebhookConfiguration](https://kubernetes.io/docs/reference/kubernetes-api/extend-resources/mutating-webhook-configuration-v1/)，自 v1.16 起可用。
     你可以用 v1 API 获取或更新已有对象，即使它们是用更早的 API 版本创建的。
 
 `CustomResourceDefinition`
-:   迁移到 [CustomResourceDefinition](/docs/reference/kubernetes-api/extend-resources/custom-resource-definition-v1/) 的 **apiextensions.k8s.io/v1** API，自 v1.16 起可用。
+:   迁移到 [CustomResourceDefinition](https://kubernetes.io/docs/reference/kubernetes-api/extend-resources/custom-resource-definition-v1/) 的 **apiextensions.k8s.io/v1** API，自 v1.16 起可用。
     你可以用 v1 API 获取或更新已有对象，即使它们是用更早的 API 版本创建的。如果你在集群中定义了任何自定义资源，升级后它们仍会被服务。
 
     如果你使用的是外部的 CustomResourceDefinition，可以用 [`kubectl convert`](#kubectl-convert) 把现有清单转换为使用更新的 API。由于 beta 与 stable 的 CustomResourceDefinition 之间存在一些功能性差异，我们的建议是逐个测试，确认升级后行为符合你的预期。
 
 `APIService`
-:   迁移到 **apiregistration.k8s.io/v1** 的 [APIService](/docs/reference/kubernetes-api/cluster-resources/api-service-v1/) API，自 v1.10 起可用。
+:   迁移到 **apiregistration.k8s.io/v1** 的 [APIService](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/api-service-v1/) API，自 v1.10 起可用。
     你可以用 v1 API 获取或更新已有对象，即使它们是用更早的 API 版本创建的。如果你已经通过 APIService 对象做 API 聚合，升级后这一聚合仍会继续工作。
 
 `TokenReview`
-:   迁移到 **authentication.k8s.io/v1** 的 [TokenReview](/docs/reference/kubernetes-api/authentication-resources/token-review-v1/) API，自 v1.10 起可用。
+:   迁移到 **authentication.k8s.io/v1** 的 [TokenReview](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/token-review-v1/) API，自 v1.10 起可用。
 
-    除了通过 HTTP 服务这个 API 之外，Kubernetes API server 还会用相同的格式向 webhook [发送](/docs/reference/access-authn-authz/authentication/#webhook-token-authentication) TokenReview。v1.22 发布默认仍然使用 v1beta1 API 向 webhook 发送 TokenReview。关于切换到 stable API 的一些具体提示，请参见[展望未来](#展望未来)。
+    除了通过 HTTP 服务这个 API 之外，Kubernetes API server 还会用相同的格式向 webhook [发送](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#webhook-token-authentication) TokenReview。v1.22 发布默认仍然使用 v1beta1 API 向 webhook 发送 TokenReview。关于切换到 stable API 的一些具体提示，请参见[展望未来](#展望未来)。
 
 `SubjectAccessReview`、`SelfSubjectAccessReview` 与 `LocalSubjectAccessReview`
-:   迁移到这些[授权 API](/docs/reference/kubernetes-api/authorization-resources/) 的 **authorization.k8s.io/v1** 版本，自 v1.6 起可用。
+:   迁移到这些[授权 API](https://kubernetes.io/docs/reference/kubernetes-api/authorization-resources/) 的 **authorization.k8s.io/v1** 版本，自 v1.6 起可用。
 
 `CertificateSigningRequest`
-:   迁移到 **certificates.k8s.io/v1** 的 [CertificateSigningRequest](/docs/reference/kubernetes-api/authentication-resources/certificate-signing-request-v1/) API，自 v1.19 起可用。
+:   迁移到 **certificates.k8s.io/v1** 的 [CertificateSigningRequest](https://kubernetes.io/docs/reference/kubernetes-api/authentication-resources/certificate-signing-request-v1/) API，自 v1.19 起可用。
     你可以用 v1 API 获取或更新已有对象，即使它们是用更早的 API 版本创建的。升级时，已签发的证书保持其有效性。
 
 `Lease`
-:   迁移到 **coordination.k8s.io/v1** 的 [Lease](/docs/reference/kubernetes-api/cluster-resources/lease-v1/) API，自 v1.14 起可用。
+:   迁移到 **coordination.k8s.io/v1** 的 [Lease](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/lease-v1/) API，自 v1.14 起可用。
     你可以用 v1 API 获取或更新已有对象，即使它们是用更早的 API 版本创建的。
 
 > 💡 **译注**：为什么这次移除集中在 `v1beta1` 而不是直接把 beta 关掉就完事？因为「停止服务」发生在 API server 的**发现与编解码层**：一旦某个 group/version 从 kube-apiserver 的 `--runtime-config` 中消失，任何仍然向该路径发请求的客户端（kubectl 脚本、Helm chart、控制器、CRD 的 webhook）都会直接收到 404 而不是「自动降级」。所以必须强调的是「客户端要先改」，而集群里**已存在对象**通常不受影响——它们会被以 storage version 读回，再以新 API 版本呈现。
 
 ### `kubectl convert`
 
-`kubectl` 有一个插件提供 `kubectl convert` 子命令。它是官方插件，可以随 Kubernetes 一起下载。更多细节见 [Download Kubernetes](/releases/download/)。
+`kubectl` 有一个插件提供 `kubectl convert` 子命令。它是官方插件，可以随 Kubernetes 一起下载。更多细节见 [Download Kubernetes](https://kubernetes.io/releases/download/)。
 
 你可以用 `kubectl convert` 更新清单文件以使用不同的 API 版本。例如，如果你在版本控制中有一份使用 beta Ingress API 的清单，可以把该定义检出，然后运行
 `kubectl convert -f <manifest> --output-version <group>/<version>`。
@@ -139,7 +138,7 @@ Kubernetes v1.25 还会有[更多弃用](#展望未来)，请计划一并覆盖�
 
 这里补充一些背景：Kubernetes 为什么要移除某些 API，以及对 Kubernetes 中 *stable* API 的承诺。
 
-Kubernetes 对其特性（包括 Kubernetes API）遵循一套既定的[弃用政策](/docs/reference/using-api/deprecation-policy/)。该政策允许替换 Kubernetes 中稳定的（"GA"）API。重要的是，这一政策意味着：只有当同一个 API 的更新稳定版本可用时，一个 stable API 才会被弃用。
+Kubernetes 对其特性（包括 Kubernetes API）遵循一套既定的[弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该政策允许替换 Kubernetes 中稳定的（"GA"）API。重要的是，这一政策意味着：只有当同一个 API 的更新稳定版本可用时，一个 stable API 才会被弃用。
 
 这一稳定性保证很重要：如果你在使用某个稳定的 Kubernetes API，就永远不会出现一个新版本强迫你切换到 alpha 或 beta 特性的情况。
 
@@ -147,7 +146,7 @@ Kubernetes 对其特性（包括 Kubernetes API）遵循一套既定的[弃用�
 
 alpha 之后是 beta。这些特性通常默认启用；如果测试顺利，特性可以晋级为 stable。如果不顺利，可能就需要重新设计。
 
-去年，Kubernetes 正式[采纳](/blog/2020/08/21/moving-forward-from-beta/#avoiding-permanent-beta)了一项针对已进入 beta 阶段 API 的政策：
+去年，Kubernetes 正式[采纳](https://kubernetes.io/blog/2020/08/21/moving-forward-from-beta/#avoiding-permanent-beta)了一项针对已进入 beta 阶段 API 的政策：
 
 > 对 Kubernetes REST API 而言，当一个新特性的 API 到达 beta，倒计时就开始了。这个 beta 质量的 API 现在有三次发布的机会……
 > 去做到：
@@ -166,9 +165,9 @@ alpha 之后是 beta。这些特性通常默认启用；如果测试顺利，特
 
 一旦你确认它工作正常，就可以在整个控制面上保留 `--authentication-token-webhook-version=v1` 选项。
 
-计划于明年发布的 **v1.25** 将停止服务若干个目前已经稳定、且已稳定多时的 Kubernetes API 的 beta 版本。同一个 v1.25 发布还将**移除** PodSecurityPolicy——它已被弃用，且不会晋级为 stable。更多信息请参见 [PodSecurityPolicy 弃用：过去、现在与未来](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)。
+计划于明年发布的 **v1.25** 将停止服务若干个目前已经稳定、且已稳定多时的 Kubernetes API 的 beta 版本。同一个 v1.25 发布还将**移除** PodSecurityPolicy——它已被弃用，且不会晋级为 stable。更多信息请参见 [PodSecurityPolicy 弃用：过去、现在与未来](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)。
 
-计划在 Kubernetes 1.25 中移除的官方[移除清单](/docs/reference/using-api/deprecation-guide/#v1-25)是：
+计划在 Kubernetes 1.25 中移除的官方[移除清单](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-25)是：
 
 - beta 版 `CronJob` API（**batch/v1beta1**）
 - beta 版 `EndpointSlice` API（**networking.k8s.io/v1beta1**）
@@ -182,7 +181,7 @@ alpha 之后是 beta。这些特性通常默认启用；如果测试顺利，特
 [1.20](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.20.md#deprecation)、
 [1.21](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.21.md#deprecation)。
 
-关于弃用与移除流程的信息，请查看 Kubernetes 官方的[弃用政策](/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
+关于弃用与移除流程的信息，请查看 Kubernetes 官方的[弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
 
 ---
 

@@ -25,7 +25,7 @@
 
 GitLab 是世界上最流行的基于 Web 的 DevOps 全生命周期工具之一，数百万人用它管理 Git 仓库，以及做 issue 跟踪、持续集成与部署。
 
-今天，我们很高兴地宣布 [GitLab 数据源插件](/grafana/plugins/grafana-gitlab-datasource/?pg=blog&plcmt=body-txt) 的首个 beta 版本。它的目标是帮用户从 GitLab 的活动数据里发现有意思的洞察。拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户即可使用该插件，可视化 GitLab API 返回的数据。举几个例子：
+今天，我们很高兴地宣布 [GitLab 数据源插件](https://grafana.com/grafana/plugins/grafana-gitlab-datasource/?pg=blog&plcmt=body-txt) 的首个 beta 版本。它的目标是帮用户从 GitLab 的活动数据里发现有意思的洞察。拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户即可使用该插件，可视化 GitLab API 返回的数据。举几个例子：
 
 - 跟踪细粒度的 GitLab 统计，比如贡献者排行、每日提交数。
 - 基于发布和部署创建注解，看它们与其他指标之间的关系。
@@ -35,7 +35,7 @@ GitLab 是世界上最流行的基于 Web 的 DevOps 全生命周期工具之一
 
 ## 从原始数据到有意义的洞察
 
-当有人坐在一个新 [Grafana](/oss/?pg=blog&plcmt=body-txt) dashboard 前，琢磨能从 GitLab 活动里挖出什么洞察时，最容易想到的问题之一是：我的每日提交趋势长什么样？尽管从开发角度看，这是不是一个好指标还有得争，但它确实是个很好的例子，能说清楚我们怎么用这个新插件把这个指标做出来。
+当有人坐在一个新 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) dashboard 前，琢磨能从 GitLab 活动里挖出什么洞察时，最容易想到的问题之一是：我的每日提交趋势长什么样？尽管从开发角度看，这是不是一个好指标还有得争，但它确实是个很好的例子，能说清楚我们怎么用这个新插件把这个指标做出来。
 
 ### 取回 commits
 
@@ -51,11 +51,11 @@ GitLab 是世界上最流行的基于 Web 的 DevOps 全生命周期工具之一
 
 ### 按日期分组 commits
 
-有了原始 commits，接下来该用 **Group by** [转换](/docs/grafana/next/panels/reference-transformation-functions/?pg=troubleshoot-problems-using-gitlab-activity-data-with-the-new-plugin-for-grafana&plcmt=in-text#group-by) 了：
+有了原始 commits，接下来该用 **Group by** [转换](https://grafana.com/docs/grafana/next/panels/reference-transformation-functions/?pg=troubleshoot-problems-using-gitlab-activity-data-with-the-new-plugin-for-grafana&plcmt=in-text#group-by) 了：
 
 （原文此处为截图：在 Transform 面板里选择 Group by。）
 
-Transformations 是在 [Grafana 7.0](/blog/2020/06/11/new-in-grafana-7.0-data-transformations-for-all-visualizations-that-support-queries/?pg=blog&plcmt=body-txt) 引入的，用于在 Grafana 内部直接操作数据。对于 GitLab、[GitHub](/grafana/plugins/grafana-github-datasource?pg=blog&plcmt=body-txt)、[ServiceNow](/grafana/plugins/grafana-servicenow-datasource?pg=blog&plcmt=body-txt) 这类数据源返回的表格数据，它尤其有用。
+Transformations 是在 [Grafana 7.0](https://grafana.com/blog/2020/06/11/new-in-grafana-7.0-data-transformations-for-all-visualizations-that-support-queries/?pg=blog&plcmt=body-txt) 引入的，用于在 Grafana 内部直接操作数据。对于 GitLab、[GitHub](https://grafana.com/grafana/plugins/grafana-github-datasource?pg=blog&plcmt=body-txt)、[ServiceNow](https://grafana.com/grafana/plugins/grafana-servicenow-datasource?pg=blog&plcmt=body-txt) 这类数据源返回的表格数据，它尤其有用。
 
 选定 **Group by** 转换后，就按 *committed\_at\_date* 字段分组，并用 **Calculate** 运算符「count」出每组（每天）有多少条提交：
 
@@ -67,7 +67,7 @@ Transformations 是在 [Grafana 7.0](/blog/2020/06/11/new-in-grafana-7.0-data-tr
 
 ## 用注解把事件和指标关联起来
 
-[注解（Annotations）](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 是 GitLab 数据源插件所支持的 Grafana 关键特性之一。它能帮我们把某些事件（比如发布、部署）与其他指标（比如流量、可用性、延迟）关联起来——既可以关联 GitLab 数据源内部的其他数据，也可以关联 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 等外部数据源的指标。注解能帮我们回答这类问题：最近这次部署，是不是内存使用量飙升的原因？
+[注解（Annotations）](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 是 GitLab 数据源插件所支持的 Grafana 关键特性之一。它能帮我们把某些事件（比如发布、部署）与其他指标（比如流量、可用性、延迟）关联起来——既可以关联 GitLab 数据源内部的其他数据，也可以关联 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 等外部数据源的指标。注解能帮我们回答这类问题：最近这次部署，是不是内存使用量飙升的原因？
 
 下面看一个基于 releases 创建注解的例子：
 
@@ -84,7 +84,7 @@ Transformations 是在 [Grafana 7.0](/blog/2020/06/11/new-in-grafana-7.0-data-tr
 
 ## 模板变量
 
-从上面的例子你能猜到：如果每次都要在 dashboard 里手工指定 project 标识，那就很烦了。而且在 dashboard 里用静态配置会降低可复用性。正因如此，我们才加了 [模板变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 支持。有了它，dashboard 就能参数化。来看一个创建「project」变量的例子：
+从上面的例子你能猜到：如果每次都要在 dashboard 里手工指定 project 标识，那就很烦了。而且在 dashboard 里用静态配置会降低可复用性。正因如此，我们才加了 [模板变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt) 支持。有了它，dashboard 就能参数化。来看一个创建「project」变量的例子：
 
 （原文此处为截图：Variables 配置区。）
 
@@ -113,7 +113,7 @@ GitLab API 每页最多只返回 100 条结果，因此结果数量大的查询�
 
 ### 告警
 
-[告警](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 是 Grafana 的另一项关键特性，但由于 GitLab API 能提供的有意义时间序列数据很少，目前还无法针对 GitLab 数据源查询配置告警。
+[告警](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 是 Grafana 的另一项关键特性，但由于 GitLab API 能提供的有意义时间序列数据很少，目前还无法针对 GitLab 数据源查询配置告警。
 
 ### 聚合
 
@@ -131,13 +131,13 @@ GitLab API 每页最多只返回 100 条结果，因此结果数量大的查询�
 
 借助 GitLab 数据源插件，我们展示了这样一条路径：快速从 GitLab API 取出一些原始数据，再轻松地转换它，从中提炼出有意义的洞察。这样，我们既能直接从 GitLab 活动里排查问题（比如被阻塞的 issue），也能通过把 GitLab 事件与其他数据源的指标关联起来，诊断相关的问题。
 
-想了解更多，请访问 [GitLab 解决方案页面](/solutions/gitlab/visualize/?pg=blog&plcmt=body-txt)。GitLab 数据源插件面向拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。[联系我们](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=GitLab&pg=blog&plcmt=body-txt) 即可试用！
+想了解更多，请访问 [GitLab 解决方案页面](https://grafana.com/solutions/gitlab/visualize/?pg=blog&plcmt=body-txt)。GitLab 数据源插件面向拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。[联系我们](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=GitLab&pg=blog&plcmt=body-txt) 即可试用！
 
 感谢我的同事 Tania Batieva 和 Andrew Hackman 在插件上的工作，也感谢 Mitch Seaman、Julie Dam 和 Ursula Kallio 对本文的帮助。
 
-{{< figure src="/images/posts/grafana/605-troubleshoot-problems-using-gitlab-activity-data-with-the-new-plugin-for-grafana/01-plugin-dataflow.svg" caption="同一张 GitLab 原始表的三条出口：Group by 出每日提交趋势、Releases 出注解、Projects 出模板变量——插件负责取数，Grafana 负责加工。" >}}
+![同一张 GitLab 原始表的三条出口：Group by 出每日提交趋势、Releases 出注解、Projects 出模板变量——插件负责取数，Grafana 负责加工。](/images/posts/grafana/605-troubleshoot-problems-using-gitlab-activity-data-with-the-new-plugin-for-grafana/01-plugin-dataflow.svg)
 
-*如果你还没用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=GitLab)，不限指标、日志、链路的量，也不限用户数，还有长期保留和企业插件。*
+*如果你还没用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=GitLab)，不限指标、日志、链路的量，也不限用户数，还有长期保留和企业插件。*
 
 ---
 

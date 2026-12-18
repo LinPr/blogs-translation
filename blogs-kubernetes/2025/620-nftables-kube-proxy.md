@@ -83,8 +83,7 @@ table ip kube-proxy {
 由于只有一条规则、且是一次大致 **O(1)** 的映射查找，包的处理时间几乎恒定，
 与集群规模无关，最好/平均/最坏三种情况也非常接近。下图把单个包的处理链路拆开：
 
-{{< figure src="/images/posts/kubernetes/620-nftables-kube-proxy/02-packet-path.svg"
-    caption="nftables 模式的单包路径：目的 IP、L4 协议、目的端口组成元组后一次性查 verdict map，命中即 goto 到对应 Service 链完成 DNAT。" >}}
+![nftables 模式的单包路径：目的 IP、L4 协议、目的端口组成元组后一次性查 verdict map，命中即 goto 到对应 Service 链完成 DNAT。](/images/posts/kubernetes/620-nftables-kube-proxy/02-packet-path.svg)
 
 但请注意 iptables 与 nftables 两张图的纵轴刻度差异巨大！在 5000 和 10000 个
 Service 的集群里，nftables 的 p50（平均）延迟大致等于 iptables 的 p01（近似
@@ -92,8 +91,7 @@ Service 的集群里，nftables 的 p50（平均）延迟大致等于 iptables �
 延迟甚至比 iptables 的 p01 延迟还快上几微秒！下面是两组数据放在一起的样子，
 不过你可能得眯着眼睛才能看清 nftables 的结果：
 
-{{< figure src="/images/posts/kubernetes/620-nftables-kube-proxy/01-iptables-vs-nftables.svg"
-    caption="两种后端的信息组织方式：iptables 靠规则条数表达 N 个 Service，nftables 把 N 个 Service 收进一张映射表、只留一条匹配规则。" >}}
+![两种后端的信息组织方式：iptables 靠规则条数表达 N 个 Service，nftables 把 N 个 Service 收进一张映射表、只留一条匹配规则。](/images/posts/kubernetes/620-nftables-kube-proxy/01-iptables-vs-nftables.svg)
 
 > 💡 **译注**：这里的关键不是「快了几微秒」，而是延迟曲线的**形状**变了。iptables
 > 的 P50/P99 会随 Service 数量整体上移、且尾部越拉越长，扩容时 SLO 会被悄悄吃掉；
@@ -159,7 +157,7 @@ nftables 模式下，NodePort 服务现在只能通过其节点的默认 IP 访�
 `--proxy-mode nftables`（或在 kube-proxy 配置文件中设置 `mode: nftables`）。
 
 如果你用 kubeadm 搭建集群，kubeadm 文档说明了
-[如何把 `KubeProxyConfiguration` 传给 `kubeadm init`](/docs/setup/production-environment/tools/kubeadm/control-plane-flags/#customizing-kube-proxy)。
+[如何把 `KubeProxyConfiguration` 传给 `kubeadm init`](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/control-plane-flags/#customizing-kube-proxy)。
 你也可以
 [用 `kind` 部署基于 nftables 的集群](https://kind.sigs.k8s.io/docs/user/configuration/#kube-proxy-mode)。
 

@@ -41,7 +41,7 @@ Hanson 的团队开始把「监控与告警」做成一项服务，覆盖公司�
 
 下图示意这套「逻辑集中、客户端极薄」的分层：
 
-{{< figure src="/images/posts/grafana/100-evolution-of-telemetry-at-bloomberg/01-flow.svg" caption="采集侧只负责低层打点并尽快把数据推出去，Kafka 作为削峰与解耦的边界，校验、转换、持久化和规则处理全部由中心集群承担；最后一代存储换成了 Metrictank。" >}}
+![采集侧只负责低层打点并尽快把数据推出去，Kafka 作为削峰与解耦的边界，校验、转换、持久化和规则处理全部由中心集群承担；最后一代存储换成了 Metrictank。](/images/posts/grafana/100-evolution-of-telemetry-at-bloomberg/01-flow.svg)
 
 ## 用硬件硬扛
 
@@ -72,7 +72,7 @@ Hanson 的团队开始把「监控与告警」做成一项服务，覆盖公司�
 
 ## 观看完整演讲
 
-完整演讲见下方视频，也可[下载演讲幻灯片](/files/grafanacon_eu_2018/Bloomberg_GrafanaCon_EU_2018.pdf?pg=evolution-of-telemetry-at-bloomberg&plcmt=in-text)。
+完整演讲见下方视频，也可[下载演讲幻灯片](https://grafana.com/files/grafanacon_eu_2018/Bloomberg_GrafanaCon_EU_2018.pdf?pg=evolution-of-telemetry-at-bloomberg&plcmt=in-text)。
 
 ## 总结
 

@@ -35,8 +35,7 @@ DevOps 不是一条直线。它在一个环里运动——持续、相连、永�
 
 **CNCF 有一批工具可以用来强化这个循环**：**Kubernetes（Graduated）**负责编排，**Argo 与 Flux（Incubating/Graduated）**负责 GitOps 驱动的 CI/CD，**Prometheus（Graduated）**与 **OpenTelemetry（Incubating）**负责监控与可观测性，**Jaeger（Graduated）**负责链路追踪，**Linkerd（Graduated）**负责服务间的安全通信。
 
-{{< figure src="/images/posts/cncf/1321-the-tools-for-overcoming-the-top-10-devops-challenges/01-infinity-loop.svg"
-    caption="DevOps 的八个阶段首尾相接：上排右行、下排左行，最后由 Monitor/Feedback 回流到下一轮 Plan。掉一环，整条链路都卡。" >}}
+![DevOps 的八个阶段首尾相接：上排右行、下排左行，最后由 Monitor/Feedback 回流到下一轮 Plan。掉一环，整条链路都卡。](/images/posts/cncf/1321-the-tools-for-overcoming-the-top-10-devops-challenges/01-infinity-loop.svg)
 
 ## DevOps 的十大挑战
 

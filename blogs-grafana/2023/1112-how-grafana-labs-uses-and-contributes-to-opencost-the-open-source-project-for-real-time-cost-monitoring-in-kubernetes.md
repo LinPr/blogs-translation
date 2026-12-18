@@ -52,8 +52,7 @@
 
 整体结构如下：
 
-{{< figure src="/images/posts/grafana/1112-how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes/01-multi-cluster.svg"
-    caption="多集群成本采集：每个集群的 OpenCost 把各自的成本指标写进共享的 Grafana Mimir；查询时由 prom-label-proxy 按 __name__ / cluster 等标签裁剪，把单个实例该看的数据喂回去，从而在一个后端上支撑全舰队查询。" >}}
+![多集群成本采集：每个集群的 OpenCost 把各自的成本指标写进共享的 Grafana Mimir；查询时由 prom-label-proxy 按 __name__ / cluster 等标签裁剪，把单个实例该看的数据喂回去，从而在一个后端上支撑全舰队查询。](/images/posts/grafana/1112-how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes/01-multi-cluster.svg)
 
 ## Grafana Labs 将如何贡献 OpenCost 开源项目
 
@@ -73,7 +72,7 @@ OpenCost 已成为 Grafana Labs 成本可观测性栈的核心部分。我们需
 
 ### 3. 性能
 
-当我们把 OpenCost 推广到所有运行 Grafana Cloud 的生产集群时，我们经历了 Mimir 读延迟劣化到内部 [SLO](/blog/2022/04/18/service-level-objectives-how-slos-have-changed-the-business-of-observability/?pg=how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes&plcmt=in-text) 之下的情况。根因在于 OpenCost 的查询没有按 step 对齐。当一个[查询](/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes&plcmt=in-text)的起止时间能被 step 整除时，它就是 step 对齐的。step 对齐能带来更多、更好的缓存，从而降低后端负载。这是我们构建 Grafana LGTM 栈时所采用的众多性能技巧之一。我们也在 [OpenCost 里实现了它](https://github.com/opencost/opencost/pull/1473)。随着用量扩大、以及我们让 OpenCost 更加可观测，我们会继续改进它的性能与资源利用率。
+当我们把 OpenCost 推广到所有运行 Grafana Cloud 的生产集群时，我们经历了 Mimir 读延迟劣化到内部 [SLO](https://grafana.com/blog/2022/04/18/service-level-objectives-how-slos-have-changed-the-business-of-observability/?pg=how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes&plcmt=in-text) 之下的情况。根因在于 OpenCost 的查询没有按 step 对齐。当一个[查询](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes&plcmt=in-text)的起止时间能被 step 整除时，它就是 step 对齐的。step 对齐能带来更多、更好的缓存，从而降低后端负载。这是我们构建 Grafana LGTM 栈时所采用的众多性能技巧之一。我们也在 [OpenCost 里实现了它](https://github.com/opencost/opencost/pull/1473)。随着用量扩大、以及我们让 OpenCost 更加可观测，我们会继续改进它的性能与资源利用率。
 
 ## 进一步了解并上手 OpenCost
 

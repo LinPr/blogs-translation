@@ -83,8 +83,7 @@ Backstage 提供软件模板，用来加快新服务与新项目的创建过程�
 - **一致的开发实践**：借助 Backstage，团队可以跨项目强制推行标准化的开发实践。这种一致性确保代码质量、安全与合规，带来更健壮可靠的软件。
 - **高效入职**：让新成员上手可能很有挑战，但 Backstage 通过提供清晰易得的文档理顺了这件事。新人能快速掌握项目要点并开始有效贡献。
 
-{{< figure src="/images/posts/cncf/629-starting-the-platform-engineering-journey-with-backstage/01-portal-model.svg"
-    caption="门户的心智模型：开发者只面对一个入口，Backstage 用 Software Catalog 把服务、API、文档与流水线串起来，每个条目背后仍是仓库里的 YAML 元数据。" >}}
+![门户的心智模型：开发者只面对一个入口，Backstage 用 Software Catalog 把服务、API、文档与流水线串起来，每个条目背后仍是仓库里的 YAML 元数据。](/images/posts/cncf/629-starting-the-platform-engineering-journey-with-backstage/01-portal-model.svg)
 
 ## 开始使用 Backstage
 

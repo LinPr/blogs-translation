@@ -28,7 +28,7 @@
 
 ## 工作方式
 
-关于该功能的完整描述见 kuberc 的[官方文档](/docs/reference/kubectl/kuberc/)，本文只简要介绍这几个新的安全开关。新特性处于 beta 阶段，使用时不需开启任何特性门控。
+关于该功能的完整描述见 kuberc 的[官方文档](https://kubernetes.io/docs/reference/kubectl/kuberc/)，本文只简要介绍这几个新的安全开关。新特性处于 beta 阶段，使用时不需开启任何特性门控。
 
 下面这个例子最简单：干脆不写新字段。
 
@@ -83,8 +83,7 @@ credentialPluginAllowlist:
 
 下图展示了三档策略的分岔关系，以及它们与 kubeconfig 中 `exec.command` 的关系。
 
-{{< figure src="/images/posts/kubernetes/700-kubernetes-v1-35-kuberc-credential-plugin-allowlist/01-policy-decision.svg"
-    caption="kuberc 中的凭据插件策略：kubeconfig 声明要跑哪个插件，kuberc 决定这个插件是否被允许；AllowAll 等价于旧行为，DenyAll 可直接用来盘点自己在用哪些插件。" >}}
+![kuberc 中的凭据插件策略：kubeconfig 声明要跑哪个插件，kuberc 决定这个插件是否被允许；AllowAll 等价于旧行为，DenyAll 可直接用来盘点自己在用哪些插件。](/images/posts/kubernetes/700-kubernetes-v1-35-kuberc-credential-plugin-allowlist/01-policy-decision.svg)
 
 > 💡 **译注**：为什么要把这个开关放在 `kuberc` 而不是 `kubeconfig` 里？因为威胁模型的方向正好相反。`kubeconfig` 是**被信任的对象**，却常常来自下载或自动生成，攻击者能改它；`kuberc` 是用户本地的偏好文件，攻击者改不到。把「允许什么」写在一个攻击者触不到的地方，才能真正约束住 `kubeconfig` 里那个 `exec.command`。这也解释了为什么策略默认是全放行——先保证升级不破坏现有用户，再让在意安全的人主动收紧。
 

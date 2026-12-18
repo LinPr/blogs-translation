@@ -72,8 +72,7 @@ etcdserver: mvcc: database space exceeded
 
 下图是这份报告充当的角色：
 
-{{< figure src="/images/posts/cncf/1428-making-etcd-incidents-easier-to-debug-in-production-kubernetes/01-report-fanout.svg"
-    caption="etcd-diagnosis report 把分散在日志、指标、磁盘与网络里的证据固化成一份时点快照，同时服务于本地分诊和上游升级两条路径。" >}}
+![etcd-diagnosis report 把分散在日志、指标、磁盘与网络里的证据固化成一份时点快照，同时服务于本地分诊和上游升级两条路径。](/images/posts/cncf/1428-making-etcd-incidents-easier-to-debug-in-production-kubernetes/01-report-fanout.svg)
 
 > 💡 **译注**：为什么强调「某个时间点的快照」而不是「看监控面板」？因为 etcd 的故障是瞬态的：`apply request took too long` 可能在告警触发时已经过去，指标曲线被聚合平均后看不出尖峰，而成员间的 fsync 尾部延迟恰恰是长尾问题。把当时那一刻的原始状态连同样本值一起落盘，才能在事后复盘或升级给维护者时还原现场——这也解释了为什么报告要包含「通常需要手工抓取」的那些指标：它们的价值不在持续监控，而在出事那几分钟。
 
@@ -97,8 +96,7 @@ etcdserver: mvcc: database space exceeded
 
 当这些命令失败，或者症状在输出看起来健康的情况下依然持续——这就是该越过表层检查、生成完整诊断报告的信号。
 
-{{< figure src="/images/posts/cncf/1428-making-etcd-incidents-easier-to-debug-in-production-kubernetes/02-quick-vs-deep.svg"
-    caption="排查节奏：先用 etcdctl 三条命令做秒级快查，只有快查失败或症状与输出矛盾时，才付出采集完整报告的成本。" >}}
+![排查节奏：先用 etcdctl 三条命令做秒级快查，只有快查失败或症状与输出矛盾时，才付出采集完整报告的成本。](/images/posts/cncf/1428-making-etcd-incidents-easier-to-debug-in-production-kubernetes/02-quick-vs-deep.svg)
 
 ## 理解常见的 etcd 故障模式
 

@@ -55,7 +55,7 @@ Lambda 架构把批处理与流处理结合起来，以同时服务历史数据�
 
 第二，**为了读取 Kinesis 流，ClickPipes 通过 Kinesis 流提供的多个 shard 并发读取**。shard 有固定的吞吐和硬上限，所以 Kinesis 通过增删 shard 来自行伸缩。我们会持续检查 shard 数量，并在伸缩过程中逐个读取每个 shard。
 
-{{< figure src="/images/posts/clickhouse/blog-0388-clickpipes-amazon-kinesis/01-flow.svg" caption="Kinesis 摄入路径：ClickPipes 按 shard 并发读，把读取进度以 SequenceNumber 形式写进客户的 KeeperMap，再落盘到目标表，因此 checkpoint 存在于消费端而非 Kinesis 服务端。" >}}
+![Kinesis 摄入路径：ClickPipes 按 shard 并发读，把读取进度以 SequenceNumber 形式写进客户的 KeeperMap，再落盘到目标表，因此 checkpoint 存在于消费端而非 Kinesis 服务端。](/images/posts/clickhouse/blog-0388-clickpipes-amazon-kinesis/01-flow.svg)
 
 > 💡 **译注**：为什么「checkpoint 放在消费侧」值得单独强调？Kafka 的消费进度由 broker 侧的 `__consumer_offsets` 管理，消费者只要提交就行；Kinesis 没有等价的服务端机制，读取位置必须由消费者自己记录。这带来一个直接后果：如果把 checkpoint 存在 ClickPipes 服务自身的实例里，那么「数据已写入 ClickHouse」与「进度已记录」就落在两个互不相关的事务域里，一旦中间崩掉，两者必然出现偏差。把 SequenceNumbers 写进客户自己的 ClickHouse 实例（借助 KeeperMap 这种基于 Keeper 的 key-value 表）就把进度和数据放到了同一个可观测、可备份、可迁移的边界内；代价是每个 ClickPipe 的目标服务必须能写 KeeperMap，收益是重放与幂等的语义终于有据可查。
 

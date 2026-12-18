@@ -83,7 +83,7 @@ Control Plane 与 Data Plane 之间的双向 API 层定义了两个平面之间�
 * 它们提供了很大的灵活性，把各个服务端组件解耦，使它们可以独立演进。
 * 由于请求是无状态的，它们能高效扩展——服务端独立完成每个客户端请求，不依赖之前的请求。
 
-{{< figure src="/images/posts/clickhouse/blog-0139-building-clickhouse-cloud-from-scratch-in-a-year/01-flow.svg" caption="两个平面的分工：Control Plane 只通过 REST API 下发动作，Data Plane 通过消息队列把状态事件（集群已就绪、监控事件、系统告警）回传，避免两者互相阻塞。" >}}
+![两个平面的分工：Control Plane 只通过 REST API 下发动作，Data Plane 通过消息队列把状态事件（集群已就绪、监控事件、系统告警）回传，避免两者互相阻塞。](/images/posts/clickhouse/blog-0139-building-clickhouse-cloud-from-scratch-in-a-year/01-flow.svg)
 
 当客户端执行一个需要与 Data Plane 交互的动作时（例如创建新集群或获取当前集群状态），Control Plane 会发起一次对 Data Plane API 的调用。需要从 Data Plane 传给 Control Plane 的事件（例如集群已供给完成、监控数据事件、系统告警）则通过消息代理传输（例如 AWS 的 SQS 队列与 GCP 的 Pub/Sub）。
 

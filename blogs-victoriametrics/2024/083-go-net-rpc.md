@@ -24,10 +24,10 @@
 本文开启了围绕 gRPC 的一系列通信协议文章：
 
 1. 从 net/rpc 到 Go 应用中的 gRPC（就是本篇）
-2. [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)
-3. [Practical Protobuf——从基础到最佳实践](/blog/go-protobuf-basic/)
-4. [Protobuf 如何工作——数据编码的艺术](/blog/go-protobuf/)
-5. [Go 中的 gRPC：Streaming RPC、Interceptor 与 Metadata](/blog/go-grpc-basic-streaming-interceptor/)
+2. [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)
+3. [Practical Protobuf——从基础到最佳实践](https://victoriametrics.com/blog/go-protobuf-basic/)
+4. [Protobuf 如何工作——数据编码的艺术](https://victoriametrics.com/blog/go-protobuf/)
+5. [Go 中的 gRPC：Streaming RPC、Interceptor 与 Metadata](https://victoriametrics.com/blog/go-grpc-basic-streaming-interceptor/)
 
 开篇我们保持简单：先讲 gRPC 与 Protobuf 的基础，然后动手搭一套 RPC 方案（还不是 gRPC，gRPC 只是实现 RPC 的典型方式）。我们会用 Go 内置的 `net/rpc` 包，体会底层到底怎么运转，以及为什么我们需要 gRPC。
 
@@ -308,17 +308,17 @@ client := rpc.NewClientWithCodec(jsonrpc.NewClientCodec(conn))
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 的切片：要么长，要么回家](/blog/go-slice/)
-- [Go map 揭秘：键值对到底是怎么存的](/blog/go-map/)
-- [Go 的 defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring，或者说 go mod vendor：那是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go map 揭秘：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)
+- [Go 的 defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring，或者说 go mod vendor：那是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [RPC](/blog/tags/rpc/)
-- [GRPC](/blog/tags/grpc/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [RPC](https://victoriametrics.com/blog/tags/rpc/)
+- [GRPC](https://victoriametrics.com/blog/tags/grpc/)
 
 ---
 

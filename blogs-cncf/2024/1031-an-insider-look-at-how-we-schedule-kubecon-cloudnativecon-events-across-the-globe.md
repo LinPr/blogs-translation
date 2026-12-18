@@ -37,8 +37,7 @@ KubeCon + CloudNativeCon 需要大量空间来容纳主题演讲、分组会议�
 
 下图示意这三类约束如何共同收敛出最终的场地与日期：
 
-{{< figure src="/images/posts/cncf/1031-an-insider-look-at-how-we-schedule-kubecon-cloudnativecon-events-across-the-globe/01-venue-selection.svg"
-    caption="选址不是挑城市，而是让「容量够大、档期可得、城市可到达」三个集合求交集；任何一项不满足都要退回重选，这也是 RFP 必须提前 2–4 年启动的原因。" >}}
+![选址不是挑城市，而是让「容量够大、档期可得、城市可到达」三个集合求交集；任何一项不满足都要退回重选，这也是 RFP 必须提前 2–4 年启动的原因。](/images/posts/cncf/1031-an-insider-look-at-how-we-schedule-kubecon-cloudnativecon-events-across-the-globe/01-venue-selection.svg)
 
 ### 日期选择与场档期
 

@@ -22,7 +22,7 @@
 
 ---
 
-2023 年 8 月 15 日，Kubernetes 项目宣布面向 Debian 与 RPM 软件包的社区自营软件包仓库（位于 `pkgs.k8s.io`）正式可用。新仓库是 Google 托管的旧版软件包仓库 `apt.kubernetes.io` 和 `yum.kubernetes.io` 的替代品。[`pkgs.k8s.io` 的公告博客](/blog/2023/08/15/pkgs-k8s-io-introduction/)曾指出，未来我们将停止向旧版仓库发布软件包。
+2023 年 8 月 15 日，Kubernetes 项目宣布面向 Debian 与 RPM 软件包的社区自营软件包仓库（位于 `pkgs.k8s.io`）正式可用。新仓库是 Google 托管的旧版软件包仓库 `apt.kubernetes.io` 和 `yum.kubernetes.io` 的替代品。[`pkgs.k8s.io` 的公告博客](https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/)曾指出，未来我们将停止向旧版仓库发布软件包。
 
 今天，我们正式弃用旧版软件包仓库（`apt.kubernetes.io` 和 `yum.kubernetes.io`），并宣布计划自 **2023 年 9 月 13 日**起冻结仓库内容。
 
@@ -32,13 +32,13 @@
 
 ## 作为 Kubernetes 最终用户，这会如何影响我？
 
-这项变更影响的是**直接安装 Kubernetes 上游版本**的用户：无论是按官方[安装](/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)与[升级](/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)说明手工安装，还是**使用基于 Kubernetes 项目所提供软件包的安装器**。
+这项变更影响的是**直接安装 Kubernetes 上游版本**的用户：无论是按官方[安装](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)与[升级](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)说明手工安装，还是**使用基于 Kubernetes 项目所提供软件包的安装器**。
 
 **如果你在自己的 PC 上运行 Linux，并用旧版软件包仓库安装过 `kubectl`，你同样会受此变更影响**。后文会说明如何[检查](#怎样检查我是否在用旧版仓库)自己是否受影响。
 
 如果你使用的是**完全托管**的 Kubernetes（例如通过云厂商的服务），那么只有当你同时在自己的 Linux PC 上用旧版仓库安装过 `kubectl` 时才会受此影响。云厂商一般使用自己的 Kubernetes 发行版，因此不使用 Kubernetes 项目提供的软件包；更重要的是，既然有人替你管理 Kubernetes，通常也由他们负责这项检查。
 
-如果你使用托管的[控制面](/docs/concepts/architecture/#control-plane-components)，但**自己负责管理节点**，且这些节点中任何一台运行 Linux，你就应该[检查](#怎样检查我是否在用旧版仓库)自己是否受影响。
+如果你使用托管的[控制面](https://kubernetes.io/docs/concepts/architecture/#control-plane-components)，但**自己负责管理节点**，且这些节点中任何一台运行 Linux，你就应该[检查](#怎样检查我是否在用旧版仓库)自己是否受影响。
 
 如果你按官方安装与升级说明自行管理集群，请按本文给出的指引迁移到（新的）社区自营软件包仓库。
 
@@ -46,8 +46,7 @@
 
 下图以可视化方式说明了谁会受此变更影响：
 
-{{< figure src="/images/posts/kubernetes/534-legacy-package-repository-deprecation/01-who-affected.svg"
-    caption="受影响人群的判断路径：分叉点在「Kubernetes 的节点是否由你自行管理」以及「本机是否用旧仓库装过 kubectl」；两者皆否的人不需要任何操作。" >}}
+![受影响人群的判断路径：分叉点在「Kubernetes 的节点是否由你自行管理」以及「本机是否用旧仓库装过 kubectl」；两者皆否的人不需要任何操作。](/images/posts/kubernetes/534-legacy-package-repository-deprecation/01-who-affected.svg)
 
 ## 作为 Kubernetes 发行版提供方，这会如何影响我？
 
@@ -139,7 +138,7 @@ exclude=kubelet kubeadm kubectl
 
 ## 如何迁移到新的社区运营仓库？
 
-关于如何迁移到新的社区管理软件包，请参阅 [`pkgs.k8s.io` 公告博客](/blog/2023/08/15/pkgs-k8s-io-introduction/)。
+关于如何迁移到新的社区管理软件包，请参阅 [`pkgs.k8s.io` 公告博客](https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/)。
 
 ## Kubernetes 项目为什么要做这项变更？
 

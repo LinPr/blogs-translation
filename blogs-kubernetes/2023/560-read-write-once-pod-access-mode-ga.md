@@ -25,18 +25,17 @@
 
 ## 什么是 `ReadWriteOncePod`？
 
-`ReadWriteOncePod` 是 [PersistentVolume](/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）与 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）的一种访问模式，在 Kubernetes v1.22 中引入。该访问模式让你能够把卷的访问限制在集群中的单个 Pod 上，从而确保同一时刻只有一个 Pod 能写入该卷。这对需要单写者访问存储的有状态负载尤其有用。
+`ReadWriteOncePod` 是 [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）与 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）的一种访问模式，在 Kubernetes v1.22 中引入。该访问模式让你能够把卷的访问限制在集群中的单个 Pod 上，从而确保同一时刻只有一个 Pod 能写入该卷。这对需要单写者访问存储的有状态负载尤其有用。
 
-关于访问模式的更多背景，以及 `ReadWriteOncePod` 的工作方式，请阅读 2021 年那篇 *Introducing Single Pod Access Mode for PersistentVolumes* 中的[什么是访问模式，它们为什么重要？](/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#what-are-access-modes-and-why-are-they-important)。
+关于访问模式的更多背景，以及 `ReadWriteOncePod` 的工作方式，请阅读 2021 年那篇 *Introducing Single Pod Access Mode for PersistentVolumes* 中的[什么是访问模式，它们为什么重要？](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#what-are-access-modes-and-why-are-they-important)。
 
-{{< figure src="/images/posts/kubernetes/560-read-write-once-pod-access-mode-ga/01-rwo-vs-rwop.svg"
-    caption="约束范围的区别：ReadWriteOnce 只禁止跨节点挂载，同节点上的多个 Pod 仍可共享同一个卷；ReadWriteOncePod 把读者锁定为集群内唯一的 Pod，第二个 Pod 无论调度到哪里，都会在挂载阶段被拒绝。" >}}
+![约束范围的区别：ReadWriteOnce 只禁止跨节点挂载，同节点上的多个 Pod 仍可共享同一个卷；ReadWriteOncePod 把读者锁定为集群内唯一的 Pod，第二个 Pod 无论调度到哪里，都会在挂载阶段被拒绝。](/images/posts/kubernetes/560-read-write-once-pod-access-mode-ga/01-rwo-vs-rwop.svg)
 
 ## 如何开始使用 `ReadWriteOncePod`？
 
 `ReadWriteOncePod` 卷访问模式在 Kubernetes v1.27 及之后的版本中默认可用。在 Kubernetes v1.29 及更高版本中，Kubernetes API 始终识别该访问模式。
 
-注意 `ReadWriteOncePod` [仅支持 CSI 卷](/docs/concepts/storage/persistent-volumes/#access-modes)，在使用该特性之前，你需要把下列 [CSI sidecar](https://kubernetes-csi.github.io/docs/sidecar-containers.html) 升级到这些版本或更高：
+注意 `ReadWriteOncePod` [仅支持 CSI 卷](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)，在使用该特性之前，你需要把下列 [CSI sidecar](https://kubernetes-csi.github.io/docs/sidecar-containers.html) 升级到这些版本或更高：
 
 - [csi-provisioner:v3.0.0+](https://github.com/kubernetes-csi/external-provisioner/releases/tag/v3.0.0)
 - [csi-attacher:v3.3.0+](https://github.com/kubernetes-csi/external-attacher/releases/tag/v3.3.0)
@@ -57,15 +56,15 @@ spec:
       storage: 1Gi
 ```
 
-如果你的存储插件支持[动态供应（Dynamic provisioning）](/docs/concepts/storage/dynamic-provisioning/)，那么新建的 PersistentVolume 会自动带上 `ReadWriteOncePod` 访问模式。
+如果你的存储插件支持[动态供应（Dynamic provisioning）](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)，那么新建的 PersistentVolume 会自动带上 `ReadWriteOncePod` 访问模式。
 
-关于把已有卷迁移到 `ReadWriteOncePod` 的细节，请阅读[迁移已有的 PersistentVolume](/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#migrating-existing-persistentvolumes)。
+关于把已有卷迁移到 `ReadWriteOncePod` 的细节，请阅读[迁移已有的 PersistentVolume](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#migrating-existing-persistentvolumes)。
 
 > 💡 **译注**：为什么这个模式必须依赖 CSI sidecar 的版本？访问模式的裁决发生在「挂载」这一步，而挂载是由 external-attacher 调 `ControllerPublishVolume` 完成的。老版本 attacher 只懂把「同一节点」作为独占条件，根本没有把 Pod 维度传下去，于是 PVC 上写了 `ReadWriteOncePod` 也只会退化成 `ReadWriteOnce`——看起来生效了，实际仍是同一节点多 Pod 共享。这也是为什么升级顺序必须是先 sidecar 后 PVC，反过来会得到静默的弱保证。
 
 ## 如何了解更多？
 
-关于 `ReadWriteOncePod` 访问模式以及 CSI 规范变更的动机，请参阅这几篇博客：[alpha](/blog/2021/09/13/read-write-once-pod-access-mode-alpha)、[beta](/blog/2023/04/20/read-write-once-pod-access-mode-beta)，以及 [KEP-2485](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode/README.md)。
+关于 `ReadWriteOncePod` 访问模式以及 CSI 规范变更的动机，请参阅这几篇博客：[alpha](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha)、[beta](https://kubernetes.io/blog/2023/04/20/read-write-once-pod-access-mode-beta)，以及 [KEP-2485](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode/README.md)。
 
 ## 如何参与？
 

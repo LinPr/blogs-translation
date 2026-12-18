@@ -23,7 +23,7 @@
 
 和社区里很多人一样，我第一次接触这个开源项目，是因为当时需要一个能轻松可视化外部数据库中数据的办法——大多是通过 SQL 查询。而我在工作之外的一项长期个人爱好是折腾物联网（IoT）设备，于是我决定把这份热情带进 Grafana 的学习中，看看两者能怎么连起来。
 
-在这篇文章里，我会展示自己如何搭出一个 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) dashboard，用来展示广受欢迎的 [CheerLights](https://cheerlights.com/) IoT 项目的当前状态与历史状态。继续往下读，你可以在家复现这个项目——或者直接跳过，去看我在 Grafana Play 上公开的[实时 CheerLights dashboard](https://play.grafana.org/d/c1467936-aba3-4550-8694-3fd66198ecc2/cheerlights)。
+在这篇文章里，我会展示自己如何搭出一个 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) dashboard，用来展示广受欢迎的 [CheerLights](https://cheerlights.com/) IoT 项目的当前状态与历史状态。继续往下读，你可以在家复现这个项目——或者直接跳过，去看我在 Grafana Play 上公开的[实时 CheerLights dashboard](https://play.grafana.org/d/c1467936-aba3-4550-8694-3fd66198ecc2/cheerlights)。
 
 ## CheerLights 简介
 
@@ -48,7 +48,7 @@ CheerLights 由 [Hans Scharler](https://nothans.com/) 于 2011 年创立，是�
 
 ## 为 dashboard 收集数据
 
-我决定用 Grafana Cloud 免费套餐来搭这个 CheerLights dashboard。（如果你还没有免费的 Grafana Cloud 账号，可以今天就[注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个。）
+我决定用 Grafana Cloud 免费套餐来搭这个 CheerLights dashboard。（如果你还没有免费的 Grafana Cloud 账号，可以今天就[注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个。）
 
 只展示最新一个颜色的 dashboard 似乎有点太简单了，所以我决定往 Grafana Cloud 里加入一些额外的分析。CheerLights 的 JSON feed 正好是理想的数据源，因为它包含**最近 100 个颜色**的信息。
 
@@ -85,13 +85,13 @@ CheerLights 由 [Hans Scharler](https://nothans.com/) 于 2011 年创立，是�
 
 ### 选择数据源：To Infinity and beyond!
 
-我此前使用 Grafana 数据源的经验仅限于 PostgreSQL 和 MySQL，因为我大部分时间都在跟关系型数据库打交道。但我知道 Grafana Labs 的「大帐篷」哲学让用户能可视化来自各种来源的数据。快速翻了一下 Grafana 文档后，我判断 [Infinity 数据源插件](/docs/plugins/yesoreyeram-infinity-datasource/latest/?pg=blog&plcmt=body-txt) 就是我要的东西。
+我此前使用 Grafana 数据源的经验仅限于 PostgreSQL 和 MySQL，因为我大部分时间都在跟关系型数据库打交道。但我知道 Grafana Labs 的「大帐篷」哲学让用户能可视化来自各种来源的数据。快速翻了一下 Grafana 文档后，我判断 [Infinity 数据源插件](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/?pg=blog&plcmt=body-txt) 就是我要的东西。
 
-Infinity 数据源是一个通用插件，能借助已有的 REST API 把各种系统的数据拉进 Grafana——无论是 Grafana OSS、Grafana Enterprise，还是本例中的 Grafana Cloud。想了解更多，建议看看[这篇博客](/blog/2025/09/04/whats-new-in-the-infinity-data-source-for-grafana-support-for-jq-parser-additional-http-methods-and-more/?pg=lighting-up-your-dashboards-how-to-visualize-the-cheerlights-iot-project-in-grafana-cloud&plcmt=in-text)，以及专门讲 Infinity 数据源的[学习之旅](/docs/learning-journeys/infinity-json/?pg=blog&plcmt=body-txt)。
+Infinity 数据源是一个通用插件，能借助已有的 REST API 把各种系统的数据拉进 Grafana——无论是 Grafana OSS、Grafana Enterprise，还是本例中的 Grafana Cloud。想了解更多，建议看看[这篇博客](https://grafana.com/blog/2025/09/04/whats-new-in-the-infinity-data-source-for-grafana-support-for-jq-parser-additional-http-methods-and-more/?pg=lighting-up-your-dashboards-how-to-visualize-the-cheerlights-iot-project-in-grafana-cloud&plcmt=in-text)，以及专门讲 Infinity 数据源的[学习之旅](https://grafana.com/docs/learning-journeys/infinity-json/?pg=blog&plcmt=body-txt)。
 
 ## 把 CheerLights 数据读进 Grafana Cloud
 
-第一个目标是把 JSON feed 里的数据取进 Grafana Cloud，并且能原样展示出来。用一个 [table panel](/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt) 来做这件事非常合理，于是我就从那儿开始。和其他 panel 类型一样，table 需要一个数据源，所以我选了 Infinity（`grafanacloud-infinity`）。
+第一个目标是把 JSON feed 里的数据取进 Grafana Cloud，并且能原样展示出来。用一个 [table panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt) 来做这件事非常合理，于是我就从那儿开始。和其他 panel 类型一样，table 需要一个数据源，所以我选了 Infinity（`grafanacloud-infinity`）。
 
 Infinity 数据源有大量配置选项和不同的数据解析方式。CheerLights 的 feed 是一个相当直接的 JSON 结构，通过一个 API 端点访问、不需要任何认证或自定义 HTTP header，这让事情大大简化。不过要注意，自定义 header、POST 请求以及其他配置选项在这里**同样都是支持的**。
 
@@ -115,7 +115,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 ![表格展示颜色名、hex 编码与时间戳三列，包含红、粉、黄、绿等颜色。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1212x958%2F13464ef02f%2Fcheerlights-background-color-for-each-row.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=3840&q=75)
 
-我的做法是配置一组 [value mapping](/docs/grafana/latest/panels-visualizations/configure-value-mappings/?pg=blog&plcmt=body-txt)，把 CheerLights 的颜色名映射到颜色，然后用这些颜色高亮表格中的行。
+我的做法是配置一组 [value mapping](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-value-mappings/?pg=blog&plcmt=body-txt)，把 CheerLights 的颜色名映射到颜色，然后用这些颜色高亮表格中的行。
 
 ![Grafana Cloud 界面展示 value mapping 与颜色选项，颜色选择器打开，显示橙色对应的 RGB (255, 165, 0)。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1748x1312%2F374b45c354%2Fcheerlights-value-mapping.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=3840&q=75)
 
@@ -123,7 +123,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 ## 展示当前颜色
 
-任何 CheerLights 装置最醒目的组件，通常就是当前颜色的展示。[stat panel](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt) 看起来很适合把颜色和它的名字展示成一个「主角」指标。
+任何 CheerLights 装置最醒目的组件，通常就是当前颜色的展示。[stat panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt) 看起来很适合把颜色和它的名字展示成一个「主角」指标。
 
 这个配置起来非常简单：我只是把数据源设为之前加到 dashboard 上的那个 table panel，然后配一套类似的 value mapping 让彩色背景生效。
 
@@ -135,7 +135,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 ## 用条形图加上基础分析
 
-展示系统的当前状态很好，但我还想通过引入一些基础分析来给 dashboard 增加价值。基于手上的数据，我打算往 dashboard 里加几个 [bar chart panel](/docs/grafana/latest/panels-visualizations/visualizations/bar-chart/?pg=blog&plcmt=body-txt)，用来回答下面两个问题：
+展示系统的当前状态很好，但我还想通过引入一些基础分析来给 dashboard 增加价值。基于手上的数据，我打算往 dashboard 里加几个 [bar chart panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/bar-chart/?pg=blog&plcmt=body-txt)，用来回答下面两个问题：
 
 - 哪些 CheerLights 颜色最受欢迎？
 - 颜色更新的频率如何？
@@ -146,7 +146,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 把已有的 table panel 选为第一个条形图的数据源之后，我需要按颜色聚合数据，并统计每个颜色值的数量。为了让图易读，我想让颜色按频次排序，从高到低。
 
-这是通过在添加数据源时用几个 [transformation](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt) 做到的。第一个 transformation 按颜色字段对数据分组，然后统计每组的记录数，并忽略颜色被选中的时间（这里它不相关）。
+这是通过在添加数据源时用几个 [transformation](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt) 做到的。第一个 transformation 按颜色字段对数据分组，然后统计每组的记录数，并忽略颜色被选中的时间（这里它不相关）。
 
 第二个 transformation 把得到的计数按降序排序，于是我就得到了下面这样的条形图。
 
@@ -166,7 +166,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 这一张比前面几个 panel 需要更多数据整形。为了统计每小时的变更次数，我首先得算出每次颜色变更落在哪个小时的「桶」里。
 
-我的做法是：先取每条记录的时间戳并除以 `3,600,000`（一小时的毫秒数）。这样得到的是从 epoch 起算的小时数。然后用一个 [floor transformation](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt/#transformation-f) 把它向下取整到最近的整数小时，再乘回 `3,600,000`，得到的就是「该次颜色变更所在小时的起点」这个时间戳。
+我的做法是：先取每条记录的时间戳并除以 `3,600,000`（一小时的毫秒数）。这样得到的是从 epoch 起算的小时数。然后用一个 [floor transformation](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt/#transformation-f) 把它向下取整到最近的整数小时，再乘回 `3,600,000`，得到的就是「该次颜色变更所在小时的起点」这个时间戳。
 
 接着，我加了一个 transformation 按这些新的「整点起点」时间戳分组，并统计每组里的条目数，这跟上一个条形图类似。
 
@@ -230,7 +230,7 @@ feed 里的字段名没什么意义，所以我给它们配了替代名称，并
 
 **两个要点**：（1）**只有 table panel 真正发起 HTTP 请求**，其余三个 panel 都把 table 当作数据源——所以刷新一次 dashboard 只会打一次 ThingSpeak API。（2）**"按整点分桶"没有用日期函数，而是用"时间戳 ÷ 3600000 → floor → × 3600000"这种纯算术**，这在没有 SQL/时间函数可用时是很实用的技巧。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：**这篇文章最有教学价值的一点，其实是它无意中展示了 Grafana 一个非常独特的能力：把「外部 API 的响应」当作时序数据来用，而完全不需要数据库**。**传统上，「监控/可观测性」的心智模型是「数据先被采集、写入存储，然后查询」**——**所以你必须有 Prometheus、Loki、Tempo、或者某个 SQL 库**。**而 Infinity 数据源跳过了这一步**：**它在你打开 dashboard 的那一刻才去请求那个 REST API，把 JSON 当场转成 Grafana 的 data frame**。**这个模式的适用条件很值得记住**：**（1）数据量小且有限**（这里是最近 100 条，不是百万条）；**（2）源端已经提供了聚合好的/可直接使用的数据**（ThingSpeak 已经帮你维护了这 100 条历史）；**（3）你不需要"历史回溯"超过源端保留的范围**（ThingSpeak 只留 100 条，所以你不能问"三个月前某天的情况"）。**反过来说，一旦你想保留超过 100 条的长期历史，这个方案立刻失效**——**那时候你就必须真的建存储了**（把数据写进 Prometheus/Mimir，或者定时抓取落库）。**所以这篇文章更适合被理解成一个「低成本探索」的范式**：**在想清楚"我到底要看什么"之前，先不建管道，直接看 API**。**这个顺序很重要，因为很多人反过来做**——**先搭一整套采集管道，跑了两个月才发现"其实我只看当前值"**。
 

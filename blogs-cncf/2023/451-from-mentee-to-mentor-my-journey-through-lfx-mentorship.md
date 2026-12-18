@@ -21,8 +21,7 @@
 
 下图是这条路径的时间线，两次转折点都在「先动手、再申请」：
 
-{{< figure src="/images/posts/cncf/451-from-mentee-to-mentor-my-journey-through-lfx-mentorship/01-journey.svg"
-    caption="从 2021 年被拒到 2023 年夏季成为导师：关键不在申请表写得多好，而在申请前已交付原型、学期内把 PR 做密，最后身份自然从贡献者变成 owner、再变成导师。" >}}
+![从 2021 年被拒到 2023 年夏季成为导师：关键不在申请表写得多好，而在申请前已交付原型、学期内把 PR 做密，最后身份自然从贡献者变成 owner、再变成导师。](/images/posts/cncf/451-from-mentee-to-mentor-my-journey-through-lfx-mentorship/01-journey.svg)
 
 ---
 

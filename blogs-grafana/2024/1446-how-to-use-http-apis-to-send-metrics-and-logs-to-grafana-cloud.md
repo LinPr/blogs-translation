@@ -17,7 +17,7 @@
 
 ## 导读
 
-把监控与日志集成进你的应用栈，对维持性能、增强安全性与简化故障排查至关重要。[Grafana Cloud](/products/cloud/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text) 提供了一个健壮的方案：用 agent（例如 [Grafana Agent](/solutions/grafana-agent/monitor/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)）采集指标与日志来监控你的应用。但在很多环境里这并不可行。（全文分 5 个小节展开。）
+把监控与日志集成进你的应用栈，对维持性能、增强安全性与简化故障排查至关重要。[Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text) 提供了一个健壮的方案：用 agent（例如 [Grafana Agent](https://grafana.com/solutions/grafana-agent/monitor/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)）采集指标与日志来监控你的应用。但在很多环境里这并不可行。（全文分 5 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@
 
 这个问题的解法是把指标与日志**直接推送**到 Grafana Cloud，这样开发者就能实时洞察应用性能，而无需操心目标系统可用性带来的限制。
 
-在本指南中，我们将展示开发者 —— 特别是那些做 serverless 架构、IoT 系统或管理批处理任务的人 —— 如何用 [HTTP API](/docs/grafana/latest/developers/http_api/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)把指标与日志直接发送到 Grafana Cloud。
+在本指南中，我们将展示开发者 —— 特别是那些做 serverless 架构、IoT 系统或管理批处理任务的人 —— 如何用 [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)把指标与日志直接发送到 Grafana Cloud。
 
 ## 什么时候该用 HTTP API 发送指标与日志？
 
@@ -65,7 +65,7 @@ HTTP API 可以直接集成进 CI/CD 工作流，提供一种从每次构建或�
 >
 > 修改后：`https://influx-prod-03-prod-us-central-0.grafana.net/api/v1/push/influx/write`
 
-关于用 Influx Telegraf 把指标推送到 Grafana Cloud 的更多信息，请参考[这份文档](/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)。
+关于用 Influx Telegraf 把指标推送到 Grafana Cloud 的更多信息，请参考[这份文档](https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-influxdb/push-from-telegraf/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text)。
 
 为简化流程，我们来看看在几种适合本文所述用例的流行编程语言里怎么做。
 
@@ -131,7 +131,7 @@ import (
 
 ## 用 HTTP API 发送日志
 
-你可以用 Grafana Loki 的 HTTP API 向 [Grafana Cloud Logs](/products/cloud/logs/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text) 发送日志。（Grafana Cloud Logs 由 Loki 驱动。）整个过程很直接，就是把表示日志条目的 JSON payload POST 过去。
+你可以用 Grafana Loki 的 HTTP API 向 [Grafana Cloud Logs](https://grafana.com/products/cloud/logs/?pg=how-to-use-http-apis-to-send-metrics-and-logs-to-grafana-cloud&plcmt=in-text) 发送日志。（Grafana Cloud Logs 由 Loki 驱动。）整个过程很直接，就是把表示日志条目的 JSON payload POST 过去。
 
 要获取 Grafana Cloud Logs 所需的凭据，你可以在 Cloud Portal 里找到这些信息。
 
@@ -248,7 +248,7 @@ npm i @miketako3/cloki
 
 > 💡 **译注**：几个实操要点。第一，metrics 这条路径实际用的是 **Influx line protocol**（把 `/api/prom/push` 换成 `/api/v1/push/influx/write`），不是 Prometheus remote write 的 protobuf 格式 —— 因此示例里的 body 是 `test,bar_label=abc,source=grafana_cloud_docs metric=35.2` 这种「measurement,tag=value field=value」的纯文本。第二，Loki 的推送 API 里时间戳单位是**纳秒**，所以示例都用 `time.time() * 1000000000`；写成秒会导致数据落到 1970 年或直接被拒。第三，Go 与 JS 的示例里有几处代码本身就不完整（例如 `URL := ""`、`lokiHost: ,`、`getLokiLogger` 未定义、`http.Post` 的 URL 是残缺的认证串），这是原文就如此，属于示意片段，不要直接复制运行。第四，凭据用的是 **Cloud Access Policy token**，user ID 与 token 以 `user:token` 的形式做 Basic/Bearer 认证。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

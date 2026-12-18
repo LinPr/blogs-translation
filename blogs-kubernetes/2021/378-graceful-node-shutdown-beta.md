@@ -26,7 +26,7 @@
 
 Kubernetes 是分布式系统，因此我们必须为不可避免的故障做好准备——节点会失效、容器可能崩溃或被重启，而理想情况下你的工作负载能够扛住这些灾难性事件。
 
-常见的一类问题是节点关机或重启时的工作负载故障。把节点下线之前的最佳实践是[安全地 drain 并 cordon 节点](/docs/tasks/administer-cluster/safely-drain-node/)。这样能确保该节点上运行的所有 Pod 都被安全驱逐。驱逐会保证 Pod 走完预期的 [Pod 终止生命周期](/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)，也就是容器内会收到 SIGTERM，和/或执行 `preStopHooks`。
+常见的一类问题是节点关机或重启时的工作负载故障。把节点下线之前的最佳实践是[安全地 drain 并 cordon 节点](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)。这样能确保该节点上运行的所有 Pod 都被安全驱逐。驱逐会保证 Pod 走完预期的 [Pod 终止生命周期](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)，也就是容器内会收到 SIGTERM，和/或执行 `preStopHooks`。
 
 在 Kubernetes 1.20 之前（优雅节点关机在该版本以 alpha 特性引入），安全地 drain 节点并不容易：它要求用户手动操作、提前 drain 节点。如果某人或某个东西在不 drain 的情况下关掉了你的节点，你的 Pod 多半不会被安全驱逐，而是被骤然终止。与这些 Pod 通信的其他服务可能因为 Pod 突然退出而看到错误。这类情况的例子包括因安全补丁而重启，或短生命周期的云主机被抢占。
 
@@ -36,8 +36,7 @@ Kubernetes 1.21 把优雅节点关机带到 beta。它让你对那些意外关�
 
 下图是关机时的时间线：
 
-{{< figure src="/images/posts/kubernetes/378-graceful-node-shutdown-beta/01-shutdown-timeline.svg"
-    caption="kubelet 启动时持有 delay 型抑制锁；系统发出关机请求后被推迟 ShutdownGracePeriod 这么久，其中前段用于终止 regular Pod，末段留给 critical Pod。" >}}
+![kubelet 启动时持有 delay 型抑制锁；系统发出关机请求后被推迟 ShutdownGracePeriod 这么久，其中前段用于终止 regular Pod，末段留给 critical Pod。](/images/posts/kubernetes/378-graceful-node-shutdown-beta/01-shutdown-timeline.svg)
 
 ## 它是怎么工作的？
 
@@ -50,7 +49,7 @@ Kubernetes 1.21 把优雅节点关机带到 beta。它让你对那些意外关�
 
 这些情况中很多都是意外的，也没有任何机制保证集群管理员在事件发生前已经 drain 了节点。借助优雅节点关机特性，kubelet 使用 systemd 的一个叫 [「Inhibitor Locks」](https://www.freedesktop.org/wiki/Software/systemd/inhibit)（抑制锁）的机制，在大多数情况下争取到 drain 的机会。通过 Inhibitor Locks，kubelet 指示 systemd 把系统关机推迟一段指定时长，从而给节点留出 drain 并驱逐 Pod 的时间。
 
-kubelet 利用这个机制来确保你的 Pod 被干净地终止。kubelet 启动时会获取一个 systemd 的 delay 类型抑制锁。当系统即将关机时，kubelet 可以利用先前获取的这个 delay 型抑制锁，把关机推迟一段可配置的、很短的时长。这就给 Pod 额外的终止时间。结果就是，即使在意外关机时，你的应用仍会收到 SIGTERM，[preStop 钩子](/docs/concepts/containers/container-lifecycle-hooks/#container-hooks)仍会执行，kubelet 也会把 `Ready` 节点状况和相应的 Pod 状态正确地更新到 api-server。
+kubelet 利用这个机制来确保你的 Pod 被干净地终止。kubelet 启动时会获取一个 systemd 的 delay 类型抑制锁。当系统即将关机时，kubelet 可以利用先前获取的这个 delay 型抑制锁，把关机推迟一段可配置的、很短的时长。这就给 Pod 额外的终止时间。结果就是，即使在意外关机时，你的应用仍会收到 SIGTERM，[preStop 钩子](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks)仍会执行，kubelet 也会把 `Ready` 节点状况和相应的 Pod 状态正确地更新到 api-server。
 
 例如，在一个开启了优雅节点关机的节点上，你能看到抑制锁被 kubelet 持有：
 
@@ -66,7 +65,7 @@ kubelet-node ~ # systemd-inhibit --list
 
 > 💡 **译注**：为什么用「抑制锁」而不是直接监听关机信号？因为关机流程一旦启动，systemd 会并行地杀服务，kubelet 再反应就来不及了。delay 型抑制锁是 systemd 提供的**事前**协商机制：它把「我要关机」这件事挂起一小会儿，让持锁者有机会自己收尾。这是 Linux 上唯一能在关机前拿到一段可控窗口的正规做法，而不是靠信号处理里的竞态。
 
-设计这个特性时我们考虑的一个重要问题是：并非所有 Pod 都是平等的。比如节点上某些 Pod（例如与日志相关的 DaemonSet）应当尽可能久地运行，以便在关机过程中捕获重要的日志。因此，Pod 被分成两类：「regular」和「critical」。[Critical Pod](/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/#marking-pod-as-critical) 是指 `priorityClassName` 设为 `system-cluster-critical` 或 `system-node-critical` 的那些 Pod；其余所有 Pod 都算 regular。
+设计这个特性时我们考虑的一个重要问题是：并非所有 Pod 都是平等的。比如节点上某些 Pod（例如与日志相关的 DaemonSet）应当尽可能久地运行，以便在关机过程中捕获重要的日志。因此，Pod 被分成两类：「regular」和「critical」。[Critical Pod](https://kubernetes.io/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/#marking-pod-as-critical) 是指 `priorityClassName` 设为 `system-cluster-critical` 或 `system-node-critical` 的那些 Pod；其余所有 Pod 都算 regular。
 
 在我们的例子里，日志 DaemonSet 会以 critical Pod 的形式运行。优雅节点关机期间，regular Pod 先被终止，然后才是 critical Pod。举个例子，这就能让与日志 DaemonSet 关联的 critical Pod 继续工作，在 regular Pod 终止期间收集日志。
 
@@ -74,9 +73,9 @@ kubelet-node ~ # systemd-inhibit --list
 
 ## 我要怎么用？
 
-优雅节点关机由 `GracefulNodeShutdown` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)控制，在 Kubernetes 1.21 中默认开启。
+优雅节点关机由 `GracefulNodeShutdown` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)控制，在 Kubernetes 1.21 中默认开启。
 
-你可以用两个 kubelet 配置项来调整优雅节点关机的行为：`ShutdownGracePeriod` 和 `ShutdownGracePeriodCriticalPods`。要配置它们，你需要编辑通过 `--config` 参数传给 kubelet 的配置文件；更多细节见[通过配置文件设置 kubelet 参数](/docs/tasks/administer-cluster/kubelet-config-file/)。
+你可以用两个 kubelet 配置项来调整优雅节点关机的行为：`ShutdownGracePeriod` 和 `ShutdownGracePeriodCriticalPods`。要配置它们，你需要编辑通过 `--config` 参数传给 kubelet 的配置文件；更多细节见[通过配置文件设置 kubelet 参数](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/)。
 
 关机期间，kubelet 分两个阶段终止 Pod，每个阶段持续多久都是可配置的。
 
@@ -96,7 +95,7 @@ kubelet-node ~ # systemd-inhibit --list
 
 ## 我在哪里可以了解更多？
 
-- 阅读[文档](/docs/concepts/architecture/nodes/#graceful-node-shutdown)
+- 阅读[文档](https://kubernetes.io/docs/concepts/architecture/nodes/#graceful-node-shutdown)
 - 阅读增强提案 [KEP 2000](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2000-graceful-node-shutdown)
 - 查看[代码](https://github.com/kubernetes/kubernetes/tree/release-1.21/pkg/kubelet/nodeshutdown)
 

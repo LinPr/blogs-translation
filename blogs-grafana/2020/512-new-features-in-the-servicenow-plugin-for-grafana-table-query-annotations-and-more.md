@@ -22,9 +22,9 @@
 
 > *本文已更新，以反映 ServiceNow 数据源插件在 Grafana Cloud 用户侧可用性的变化。*
 
-大家好！我是 Grafana Labs 解决方案工程团队的 Eldin Nikocevic。在之前的文章里，你可能读到过 [ObservabilityCON 2020](/blog/2020/10/26/observabilitycon-2020-your-guide-to-the-newest-announcements-from-grafana-labs/?pg=blog&plcmt=body-txt)，或者我们[发布 Grafana 7.2](/blog/2020/09/23/grafana-v7.2-released-with-custom-date-formats-new-transforms-and-overrides/?pg=blog&plcmt=body-txt) 的消息。本周的文章里，我要介绍 Dave Frankel，由他来讲解我们更新后的 ServiceNow 插件。—— Eldin
+大家好！我是 Grafana Labs 解决方案工程团队的 Eldin Nikocevic。在之前的文章里，你可能读到过 [ObservabilityCON 2020](https://grafana.com/blog/2020/10/26/observabilitycon-2020-your-guide-to-the-newest-announcements-from-grafana-labs/?pg=blog&plcmt=body-txt)，或者我们[发布 Grafana 7.2](https://grafana.com/blog/2020/09/23/grafana-v7.2-released-with-custom-date-formats-new-transforms-and-overrides/?pg=blog&plcmt=body-txt) 的消息。本周的文章里，我要介绍 Dave Frankel，由他来讲解我们更新后的 ServiceNow 插件。—— Eldin
 
-在之前的一篇文章里，我们宣布了 [ServiceNow 数据源插件的发布](/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=blog&plcmt=body-txt)。第一个版本基于我们收到的反馈，聚焦在 incident 与 change management 上。
+在之前的一篇文章里，我们宣布了 [ServiceNow 数据源插件的发布](https://grafana.com/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=blog&plcmt=body-txt)。第一个版本基于我们收到的反馈，聚焦在 incident 与 change management 上。
 
 此后我们一直埋头重构这个插件，现在终于可以重新浮出水面，宣布一些重大更新。
 
@@ -54,13 +54,13 @@
 
 > 💡 **译注**：注意这里复用的是数据源里已经存好的 ServiceNow 凭据，所以入口被放在数据源配置页，而不是 Grafana 的 Notification channels 页面——这也是它标注 Beta 的原因：通道由插件动态注册，而不是 Grafana 内置的那几种。实际影响是，这个用户名/密码的权限直接决定了能创建哪类 incident（调用的是 ServiceNow 的 Table API），给一个只能读的集成账号是建不出单的。
 
-{{< figure src="/images/posts/grafana/512-new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/01-datasource-consumers.svg" caption="一个数据源、三条使用路径：面板查任意表，注释把记录叠到时间轴，告警通过插件动态注册的通知渠道在 ServiceNow 建 incident。" >}}
+![一个数据源、三条使用路径：面板查任意表，注释把记录叠到时间轴，告警通过插件动态注册的通知渠道在 ServiceNow 建 incident。](/images/posts/grafana/512-new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/01-datasource-consumers.svg)
 
 ## 了解更多
 
 今天就把 ServiceNow 插件装上吧！
 
-ServiceNow Enterprise 插件对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号、或持有 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。更多信息与上手方式，请见 [ServiceNow 解决方案页](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)，或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=ServiceNow&pg=blog&plcmt=body-txt)。
+ServiceNow Enterprise 插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号、或持有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。更多信息与上手方式，请见 [ServiceNow 解决方案页](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)，或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=ServiceNow&pg=blog&plcmt=body-txt)。
 
 如果你是那种「能不上 UI 就不上」的用户，下面是用配置文件 provision ServiceNow 插件的方式：
 
@@ -88,7 +88,7 @@ datasources:
 
 希望你喜欢今天的文章。请留意我们插件即将带来的一批新更新——你不会想错过的！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=ServiceNow)，包含不限量的 metrics、logs、traces 与用户数，长期保留，以及一款 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=ServiceNow)，包含不限量的 metrics、logs、traces 与用户数，长期保留，以及一款 Enterprise 插件的使用权。*
 
 ## 总结
 

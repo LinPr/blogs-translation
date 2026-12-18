@@ -23,7 +23,7 @@
 
 *这篇博文与高级技术写作 Karen Miller 合作完成。*
 
-因时间戳乱序而丢日志这件事可以成为过去了！允许乱序写入一直是 [Loki](/oss/loki/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text) [呼声最高的特性](https://github.com/grafana/loki/issues/1544)之一，我们很高兴地宣布：在即将发布的 v2.4 里，日志行必须按时间戳顺序到达的要求将被取消。只需一点简单配置，就能为 Loki v2.4 打开乱序写入。如果你在用 [Grafana Cloud](/products/cloud/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)——我们这个把指标、日志、链路和看板集成在一起的托管平台——那么乱序写入已经被接受了。
+因时间戳乱序而丢日志这件事可以成为过去了！允许乱序写入一直是 [Loki](https://grafana.com/oss/loki/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text) [呼声最高的特性](https://github.com/grafana/loki/issues/1544)之一，我们很高兴地宣布：在即将发布的 v2.4 里，日志行必须按时间戳顺序到达的要求将被取消。只需一点简单配置，就能为 Loki v2.4 打开乱序写入。如果你在用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)——我们这个把指标、日志、链路和看板集成在一起的托管平台——那么乱序写入已经被接受了。
 
 ## 这条限制及其影响
 
@@ -43,7 +43,7 @@
 - Promtail 之外的 agent 可能不会考虑顺序约束。
 - 在高负载系统里，或者配置了重试的系统里，数据稍微乱序发送是很常见的。可能只差几秒，但日志行依然会乱序到达。
 - 除了设计得极其小心的处理管线之外，在一组源采集器扇入（fan in）到日志聚合器或处理器的场景里，数据常常是稍微乱序发送的。
-- Lambda（短生命周期作业）是另一个很好的例子。它们寿命短、并发高，很难在一条顺序约束下工作。实现方案只能左右为难：要么加上会让索引膨胀的标签，要么精心构造一套 Promtail agent，要么承担日志丢失的后果。我写过[一篇博文详细说明这些问题与解法](/blog/2020/09/16/how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)。
+- Lambda（短生命周期作业）是另一个很好的例子。它们寿命短、并发高，很难在一条顺序约束下工作。实现方案只能左右为难：要么加上会让索引膨胀的标签，要么精心构造一套 Promtail agent，要么承担日志丢失的后果。我写过[一篇博文详细说明这些问题与解法](https://grafana.com/blog/2020/09/16/how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)。
 
 > 💡 **译注**：为什么这个约束偏偏是 Loki 的痛点？因为 Loki 的索引是按 stream 的标签做的，日志本体按时间顺序追加进 chunk 并压缩存储；一条比 chunk 内「最大时间戳」更旧的行，如果硬塞进去就要重排、重压已经封好的块，代价很高——所以早期版本选择直接丢弃。而「必须有序」这个前提只有在你完全掌控采集端（单实例 + Promtail 顺序 tail 文件）时才成立。一旦采集端变成多副本、重试、扇入聚合，顺序就无从保证，丢掉的是最不该丢的排障日志。v2.4 的做法是把代价显式化：允许乱序，但用一个时间窗口限制「乱」到什么程度，超出窗口仍然拒绝。
 
@@ -51,23 +51,21 @@
 
 在 Loki v2.4 中，你可以用简单的配置解除顺序限制。Loki 会以可忽略的性能代价接受无序数据，并在可能的地方继续对已排好序的数据应用优化。
 
-你可以在[文档中找到配置细节](/docs/loki/next/configuration/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text#accept-out-of-order-writes)。这条限制可以为整个 Loki 集群解除，也可以按 tenant 逐个解除。还有一个可配置的时间窗口，用来定义一条乱序日志行距当前时间多远以内仍然会被接受。
+你可以在[文档中找到配置细节](https://grafana.com/docs/loki/next/configuration/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text#accept-out-of-order-writes)。这条限制可以为整个 Loki 集群解除，也可以按 tenant 逐个解除。还有一个可配置的时间窗口，用来定义一条乱序日志行距当前时间多远以内仍然会被接受。
 
 下图是 Loki 写入路径上的排序检查发生的位置：
 
-{{< figure src="/images/posts/grafana/746-avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature/01-write-path.svg"
-    caption="distributor 只按 stream 分片转发，排序判断发生在 ingester：比该 stream 已见过的最大时间戳更旧的行被拒收，这正是 v2.4 放开的那一步。" >}}
+![distributor 只按 stream 分片转发，排序判断发生在 ingester：比该 stream 已见过的最大时间戳更旧的行被拒收，这正是 v2.4 放开的那一步。](/images/posts/grafana/746-avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature/01-write-path.svg)
 
 下面这张图对比了开关前后的行为差异：
 
-{{< figure src="/images/posts/grafana/746-avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature/02-ordering-compare.svg"
-    caption="乱序写入开关前后的对比：约束被取消，但时间窗口仍在兜底，且已有序的数据继续走原有优化路径。" >}}
+![乱序写入开关前后的对比：约束被取消，但时间窗口仍在兜底，且已有序的数据继续走原有优化路径。](/images/posts/grafana/746-avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature/02-ordering-compare.svg)
 
-如需更详细的信息，请阅读[设计文档](/docs/loki/latest/design-documents/2021-01-ordering-constraint-removal/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)。
+如需更详细的信息，请阅读[设计文档](https://grafana.com/docs/loki/latest/design-documents/2021-01-ordering-constraint-removal/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text)。
 
 ## 现在就试试！
 
-现在你就可以在 [Grafana Cloud](/products/cloud/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text) 里试用这个功能：最多 1 小时以前的乱序写入都会被接受。我们提供覆盖各种使用场景的免费与付费 Grafana Cloud 套餐——[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+现在你就可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=avoid-dropped-logs-due-to-out-of-order-timestamps-with-a-new-loki-feature&plcmt=in-text) 里试用这个功能：最多 1 小时以前的乱序写入都会被接受。我们提供覆盖各种使用场景的免费与付费 Grafana Cloud 套餐——[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

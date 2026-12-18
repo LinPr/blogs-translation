@@ -182,8 +182,7 @@ root@potato-2:~# kubectl exec -n linbit-sds deployments/linstor-controller -- li
 
 上面这些容器在集群里的位置关系如下：
 
-{{< figure src="/images/posts/cncf/1050-kubernetes-at-the-edge-using-linbit-sds-for-persistent-storage/01-linbit-layers.svg"
-    caption="LINBIT SDS 的组件分层：工作负载只认 PVC，LINSTOR 负责卷的放置决策、satellite 在节点上执行，DRBD 负责把同一份块设备同步复制到多个节点。" >}}
+![LINBIT SDS 的组件分层：工作负载只认 PVC，LINSTOR 负责卷的放置决策、satellite 在节点上执行，DRBD 负责把同一份块设备同步复制到多个节点。](/images/posts/cncf/1050-kubernetes-at-the-edge-using-linbit-sds-for-persistent-storage/01-linbit-layers.svg)
 
 ## 主机故障时的韧性
 
@@ -242,8 +241,7 @@ Pod 被重新调度到 potato-1、并从 potato-1 重启了到 MinIO Pod 的端�
 
 在这个场景里，K3s 恰好把 MinIO Pod 重新调度到了另一个持有 DRBD 设备物理副本的节点上，但并不总是这么走运。如果 K3s 把 Pod 调度到一个没有物理副本的节点上，LINSTOR CSI 驱动会在那个节点上创建我们称之为「diskless」的资源。diskless 资源借助 DRBD 的复制网络，把「无盘 peer」挂到集群里持有物理副本的节点上，从而通过网络完成读写。你可以把它类比成 NVMe-oF 或 iSCSI 的 target 与 initiator，只不过它用的是 DRBD 内部协议。由于这对延迟敏感的工作负载（比如数据库）可能不可接受，你可以[配置 LINBIT SDS 在 Kubernetes 中强制卷本地性](https://linbit.com/drbd-user-guide/linstor-guide-1_0-en/#s-kubernetes-volume-accessibility-and-locality)。
 
-{{< figure src="/images/posts/cncf/1050-kubernetes-at-the-edge-using-linbit-sds-for-persistent-storage/02-failover.svg"
-    caption="主机级故障的接管过程：potato-0 崩溃后，potato-1 上的物理副本仍是 UpToDate，因此重建 Pod 后数据可直接继续服务，不依赖任何数据重建。" >}}
+![主机级故障的接管过程：potato-0 崩溃后，potato-1 上的物理副本仍是 UpToDate，因此重建 Pod 后数据可直接继续服务，不依赖任何数据重建。](/images/posts/cncf/1050-kubernetes-at-the-edge-using-linbit-sds-for-persistent-storage/02-failover.svg)
 
 > 💡 **译注**：这里最容易被忽略的是「5 分钟」这个数字。Kubernetes 默认的 node monitor 周期与 Pod 驱逐超时，决定了无状态应用和数据库在故障下的表现完全不同——数据库通常有更严格的恢复时间目标（RTO），所以生产环境里要么调短 `node-monitor-grace-period` 一类参数，要么直接用带 quorum 的分布式存储来绕开「等待节点被判死」这一步。作者用裸 Pod 演示，把这个延迟暴露得很清楚。
 

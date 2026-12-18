@@ -58,8 +58,7 @@ Kubeflow Notebooks v2 是一次从底层重写，引入声明式、CRD 驱动的
 
 把文中提到的各个组件按 ML 生命周期的顺序排开，大致是下面这条链路：
 
-{{< figure src="/images/posts/cncf/1556-kubeflow-unveils-new-cloud-native-innovations-to-supercharge-ai/01-lifecycle.svg"
-    caption="Notebook 与 Kale 是入口，Pipelines 负责编排，Trainer 与 Spark 负责执行，Model Registry 登记产物；箭头表示声明与产物的向下传递，不是数据面调用链。" >}}
+![Notebook 与 Kale 是入口，Pipelines 负责编排，Trainer 与 Spark 负责执行，Model Registry 登记产物；箭头表示声明与产物的向下传递，不是数据面调用链。](/images/posts/cncf/1556-kubeflow-unveils-new-cloud-native-innovations-to-supercharge-ai/01-lifecycle.svg)
 
 ### Kubeflow Trainer：Kubernetes 上分布式 AI 与 HPC 负载的下一阶段
 

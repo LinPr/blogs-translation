@@ -23,13 +23,13 @@
 
 本文是 Go 并发处理系列的一部分：
 
-- [Go sync.Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go sync.WaitGroup and The Alignment Problem](/blog/go-sync-waitgroup/)
-- [Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)
-- [Go sync.Cond, the Most Overlooked Sync Mechanism](/blog/go-sync-cond/)
-- [Go sync.Map: The Right Tool for the Right Job](/blog/go-sync-map/)
-- [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)
-- [Go Sync.Once is Simple… Does It Really?](/blog/go-sync-once/)
+- [Go sync.Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go sync.WaitGroup and The Alignment Problem](https://victoriametrics.com/blog/go-sync-waitgroup/)
+- [Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond, the Most Overlooked Sync Mechanism](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map: The Right Tool for the Right Job](https://victoriametrics.com/blog/go-sync-map/)
+- [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
+- [Go Sync.Once is Simple… Does It Really?](https://victoriametrics.com/blog/go-sync-once/)
 - Go Singleflight Melts in Your Code, Not in Your DB（就是本文）
 
 当你同时收到多个请求，且它们要取的是**同一份数据**时，默认行为是每个请求都各自去数据库取同样的信息。也就是说，同一条查询你执行了好几次——坦白说，这很低效。
@@ -557,13 +557,13 @@ func (g *Group) doCall(c *call, key string, fn func() (interface{}, error)) {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -571,10 +571,10 @@ func (g *Group) doCall(c *call, key string, fn func() (interface{}, error)) {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [singleflight](/blog/tags/singleflight/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [singleflight](https://victoriametrics.com/blog/tags/singleflight/)
 
 ---
 

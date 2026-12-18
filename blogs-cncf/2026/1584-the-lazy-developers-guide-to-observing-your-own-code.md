@@ -369,8 +369,7 @@ service:
       exporters: [debug, otlphttp/otel-tui, otlp/otel-front]
 ```
 
-{{< figure src="/images/posts/cncf/1584-the-lazy-developers-guide-to-observing-your-own-code/01-pipeline.svg"
-    caption="开发用最小配置：应用只发 OTLP，traces pipeline 上挂 debug exporter 与 spanmetrics connector，span 时长被转成 metrics 后进入独立的 metrics pipeline。" >}}
+![开发用最小配置：应用只发 OTLP，traces pipeline 上挂 debug exporter 与 spanmetrics connector，span 时长被转成 metrics 后进入独立的 metrics pipeline。](/images/posts/cncf/1584-the-lazy-developers-guide-to-observing-your-own-code/01-pipeline.svg)
 
 ### OTel Desktop Viewer
 
@@ -566,8 +565,7 @@ service:
 
 遗憾的是，dashboard 不可点击——你不能点一个最近的 trace 跳到 traces 视图。
 
-{{< figure src="/images/posts/cncf/1584-the-lazy-developers-guide-to-observing-your-own-code/02-viewers.svg"
-    caption="一份 Collector 配置同时扇出到三个本地查看器：前两者走 OTLP HTTP，OTel Front 走 OTLP gRPC，各自的端口与支持的信号不同。" >}}
+![一份 Collector 配置同时扇出到三个本地查看器：前两者走 OTLP HTTP，OTel Front 走 OTLP gRPC，各自的端口与支持的信号不同。](/images/posts/cncf/1584-the-lazy-developers-guide-to-observing-your-own-code/02-viewers.svg)
 
 > 💡 **译注**：为什么本地查看器值得单独占一节？因为「有没有反馈」决定了插桩会不会被坚持下来——把遥测发到一个 SaaS 后端，等于把调试回路拉长到「发版 → 等数据 → 登后台查」，而 debug exporter 的 stdout 文本又基本没法读。这三个工具把「Collector 里流过的信号」直接摊在本机，插桩改一行就能立刻看到 span 长什么样、属性有没有丢，这是零代码插桩之后最省力的一次正反馈。
 

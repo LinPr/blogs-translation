@@ -98,7 +98,7 @@ Agent 一开始会拿到关于你团队数据源、schema、以及如何在 Clic
 
 查询是只读的，并以查看者本人的数据库权限执行。分享一个应用并不会分享其创建者的访问权限。在这些边界之内，你得到实时数据和熟悉的调查工具。
 
-{{< figure src="/images/posts/clickhouse/blog-0706-observability-ui-is-dead-whats-next/01-flow.svg" caption="生成式应用的信任边界：应用跑在无法访问网络的沙箱 iframe 里，只能通过消息请求 ClickStack 执行白名单动作；查询以查看者本人权限、只读方式落到 ClickHouse。" >}}
+![生成式应用的信任边界：应用跑在无法访问网络的沙箱 iframe 里，只能通过消息请求 ClickStack 执行白名单动作；查询以查看者本人权限、只读方式落到 ClickHouse。](/images/posts/clickhouse/blog-0706-observability-ui-is-dead-whats-next/01-flow.svg)
 
 在此基础上，你可以要求 agent 修改应用、修某个问题，或尝试另一种做法。如果它的「改进」其实算不上改进，你可以立刻回退到先前的版本。
 

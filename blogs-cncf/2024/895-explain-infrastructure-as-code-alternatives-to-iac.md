@@ -57,8 +57,7 @@ Infrastructure from Code 是 IaC 的一个有力替代方案，因为它把 IaC 
 
 下图把两种思路并排放在一起：左边是开发者被要求直接写基础设施描述，右边是让基础设施从应用代码中推导出来，开发者的工作面停在应用层：
 
-{{< figure src="/images/posts/cncf/895-explain-infrastructure-as-code-alternatives-to-iac/01-compare.svg"
-    caption="IaC 与 Infrastructure from Code 的分工差异：前者把「描述基础设施」的责任下放给开发者，后者把这层抽走，改由工具从源码推导。" >}}
+![IaC 与 Infrastructure from Code 的分工差异：前者把「描述基础设施」的责任下放给开发者，后者把这层抽走，改由工具从源码推导。](/images/posts/cncf/895-explain-infrastructure-as-code-alternatives-to-iac/01-compare.svg)
 
 ## Infrastructure from Code 的吸引力
 
@@ -72,8 +71,7 @@ Infrastructure from Code 提供快速、简洁的 IaC，能显著简化工作流
 
 下图是这条链路在工具侧的展开方式——注意“套用标准”发生在生成阶段，而不是在开发者写代码的时候：
 
-{{< figure src="/images/posts/cncf/895-explain-infrastructure-as-code-alternatives-to-iac/02-pipeline.svg"
-    caption="从应用到资源的推导链路：静态分析提取资源需求，生成以应用为中心的 IaC，并在生成过程中套用组织标准。" >}}
+![从应用到资源的推导链路：静态分析提取资源需求，生成以应用为中心的 IaC，并在生成过程中套用组织标准。](/images/posts/cncf/895-explain-infrastructure-as-code-alternatives-to-iac/02-pipeline.svg)
 
 ## Infrastructure from Code 对开发者的好处
 

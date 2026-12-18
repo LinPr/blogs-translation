@@ -34,7 +34,7 @@
 
 **你在 Grafana Labs 做什么？**
 
-我是一名全栈开发者，负责 [Grafana Enterprise](/products/enterprise/?pg=meet-the-grafana-labs-team-grafana-enterprise-software-engineer-agns-toulet&plcmt=in-text) 的开发。我加入这个团队是因为认同公司文化，也是想把这里作为踏入开源世界的第一步。我很喜欢在一个国际化、技术水平很高的团队里工作。
+我是一名全栈开发者，负责 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=meet-the-grafana-labs-team-grafana-enterprise-software-engineer-agns-toulet&plcmt=in-text) 的开发。我加入这个团队是因为认同公司文化，也是想把这里作为踏入开源世界的第一步。我很喜欢在一个国际化、技术水平很高的团队里工作。
 
 **你参与哪些开源项目？**
 

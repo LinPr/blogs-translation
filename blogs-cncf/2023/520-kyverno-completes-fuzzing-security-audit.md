@@ -40,8 +40,7 @@ Kyverno 是面向 Kubernetes 的 CNCF 策略引擎，我们很高兴地宣布它
 
 下图是这个循环的运转方式：
 
-{{< figure src="/images/posts/cncf/520-kyverno-completes-fuzzing-security-audit/01-fuzz-loop.svg"
-    caption="模糊测试的闭环：引擎在 corpus 上变异出新输入，harness 把它喂给 Kyverno 的校验入口，执行结果（新覆盖率或崩溃）再回填语料，驱动下一轮变异。" >}}
+![模糊测试的闭环：引擎在 corpus 上变异出新输入，harness 把它喂给 Kyverno 的校验入口，执行结果（新覆盖率或崩溃）再回填语料，驱动下一轮变异。](/images/posts/cncf/520-kyverno-completes-fuzzing-security-audit/01-fuzz-loop.svg)
 
 ## Kyverno 的 fuzzer
 

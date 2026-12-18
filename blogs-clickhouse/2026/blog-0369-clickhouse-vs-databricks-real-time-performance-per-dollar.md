@@ -194,7 +194,7 @@ ClickHouse：($28.68705 + $0.04890) × 56.386 = **1,620.30528**。Databricks：(
 
 > 结果：原始数据与预聚合从同一个被刷新的插入数据块出发、[同步前进](https://clickhouse.com/docs/resources/support-center/knowledge-base/materialized-views/are-materialized-views-inserted-asynchronously)，不需要独立的刷新周期。
 
-{{< figure src="/images/posts/clickhouse/blog-0369-clickhouse-vs-databricks-real-time-performance-per-dollar/01-flow.svg" caption="两侧要做的是同样三步准备，但 ClickHouse 在写入路径内一次完成，Databricks 拆成 Zerobus 摄入、Predictive Optimization 聚类、独立 serverless MV 刷新三个服务各自计费。" >}}
+![两侧要做的是同样三步准备，但 ClickHouse 在写入路径内一次完成，Databricks 拆成 Zerobus 摄入、Predictive Optimization 聚类、独立 serverless MV 刷新三个服务各自计费。](/images/posts/clickhouse/blog-0369-clickhouse-vs-databricks-real-time-performance-per-dollar/01-flow.svg)
 
 #### 这个四核摄入服务承担了多少工作？
 

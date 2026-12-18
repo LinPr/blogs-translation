@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 是我们新的[开源时序数据库](http://github.com/grafana/mimir)，它引入了可水平扩展的 split-and-merge compactor，能够轻松应对海量 series。在之前的一篇博客里，我们描述了如何通过[大规模负载测试](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)来确保在 10 亿活跃 series 下的高性能。
+[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 是我们新的[开源时序数据库](http://github.com/grafana/mimir)，它引入了可水平扩展的 split-and-merge compactor，能够轻松应对海量 series。在之前的一篇博客里，我们描述了如何通过[大规模负载测试](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)来确保在 10 亿活跃 series 下的高性能。
 
 本文要讨论的是现有 Prometheus 与 Cortex compactor 面临的挑战，以及 Grafana Mimir compactor 的新特性。正是这些特性让我们能轻松水平扩展，从而摄入 10 亿活跃 series、在内部复制成 30 亿时间序列以保证冗余，再把它们压缩回 10 亿用于长期存储。
 
@@ -59,8 +59,7 @@ Mimir compactor 用到的下一个特性是压缩期间对 series 分片。传�
 
 下图示意每个 2 小时周期内，block 如何从 ingester 产出、被分组压缩、再按 series 哈希切成 32 个分片：
 
-{{< figure src="/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/01-split-flow.svg"
-    caption="split 阶段：300 个 ingester block 先分成 15 组并行压缩，每组按 series.hash() mod 32 产出 32 个带 shard ID 的 block，共 480 个。" >}}
+![split 阶段：300 个 ingester block 先分成 15 组并行压缩，每组按 series.hash() mod 32 产出 32 个带 shard ID 的 block，共 480 个。](/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/01-split-flow.svg)
 
 ## 特性 3：Grafana Mimir 如何合并分片
 
@@ -85,7 +84,7 @@ compactor 可以执行两类任务：
 
 **Grafana Mimir 的 split-and-merge compactor 可以轻松把 split 与 merge 任务分摊到多个 compactor 实例上，从而加速整体压缩过程！这也让我们能水平扩展 compactor：加得越多，整体压缩就跑得越快！**
 
-更多细节超出本文范围，请参阅我们的[Grafana Mimir 压缩工作原理文档](/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series&plcmt=in-text#how-compaction-works?pg=blog&plcmt=body-txt)。
+更多细节超出本文范围，请参阅我们的[Grafana Mimir 压缩工作原理文档](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series&plcmt=in-text#how-compaction-works?pg=blog&plcmt=body-txt)。
 
 ## 实际运行中的压缩过程
 
@@ -111,14 +110,13 @@ compactor 可以执行两类任务：
 
 下图示意 split 与 merge 两类任务在两个时间窗口之间如何衔接：
 
-{{< figure src="/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/02-split-merge-jobs.svg"
-    caption="先 split 后 merge：480 个分片 block 按 shard ID 归并成 32 个，每个 shard ID 只与同 ID 的 block 合并，去重因此总是发生在同一批 series 上。" >}}
+![先 split 后 merge：480 个分片 block 按 shard ID 归并成 32 个，每个 shard ID 只与同 ID 的 block 合并，去重因此总是发生在同一批 series 上。](/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/02-split-merge-jobs.svg)
 
 ## 查询分片与 compactor 分片
 
 还有更多！前面几节我们说过，我们确切知道每个 block 里有哪些 series。Grafana Mimir 利用这一点，在查询被查询分片加速时加快 series 查找！
 
-Grafana Mimir 可以利用 PromQL 查询的内部结构，[并行执行部分查询](/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)，从而加速许多类型的查询。举个最简单的例子，查询 *"sum(rate(metric[1m]))"* 可以这样执行：
+Grafana Mimir 可以利用 PromQL 查询的内部结构，[并行执行部分查询](https://grafana.com/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)，从而加速许多类型的查询。举个最简单的例子，查询 *"sum(rate(metric[1m]))"* 可以这样执行：
 
 ```
 sum(
@@ -151,10 +149,9 @@ sum(
 
 下图示意两种分片数不相等时的 block 命中关系：
 
-{{< figure src="/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/03-shard-lookup.svg"
-    caption="同一条哈希规则贯穿压缩与查询：查询分 4 片、压缩分 32 片时，一个查询只需读 32 个 block 中的 8 个；压缩分片更少时，多个查询分片会共享同一个 block。" >}}
+![同一条哈希规则贯穿压缩与查询：查询分 4 片、压缩分 32 片时，一个查询只需读 32 个 block 中的 8 个；压缩分片更少时，多个查询分片会共享同一个 block。](/images/posts/grafana/904-how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/03-shard-lookup.svg)
 
-启用[查询分片](/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series&plcmt=in-text#how-to-enable-query-sharding?pg=blog&plcmt=body-txt)后，Grafana Mimir 会根据配置项、查询范围、**以及 compactor 分片数**来计算给定查询的查询分片数，因此本节描述的优化会自动生效。
+启用[查询分片](https://grafana.com/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series&plcmt=in-text#how-to-enable-query-sharding?pg=blog&plcmt=body-txt)后，Grafana Mimir 会根据配置项、查询范围、**以及 compactor 分片数**来计算给定查询的查询分片数，因此本节描述的优化会自动生效。
 
 ## 结论
 
@@ -194,7 +191,7 @@ split-and-merge compactor 是 Grafana Mimir 中唯一可用的 compactor。有�
 - **-compactor.split-and-merge-shards**：split 阶段产出的 series 分片数
 - **-compactor.compactor-tenant-shard-size**：单个租户可以使用的 compactor 实例数，在多租户系统里有用。
 
-这些值也都可以按租户设置，因此需求不同的租户可以使用不同的 split 组数和 series 分片数。参见 [Grafana Mimir 配置参数](/docs/mimir/latest/operators-guide/configuring/reference-configuration-parameters/?pg=blog&plcmt=body-txt)文档。
+这些值也都可以按租户设置，因此需求不同的租户可以使用不同的 split 组数和 series 分片数。参见 [Grafana Mimir 配置参数](https://grafana.com/docs/mimir/latest/operators-guide/configuring/reference-configuration-parameters/?pg=blog&plcmt=body-txt)文档。
 
 **对于 split 组数和 merge 分片数，你们有推荐值吗？**
 
@@ -210,14 +207,14 @@ Grafana Mimir 在带 series 分片压缩期间生成的 block，与 Prometheus �
 
 想了解更多 Mimir 以及如何自行部署：
 
-- [阅读我们详尽的 Grafana Mimir 文档](/docs/mimir/latest/?pg=blog&plcmt=body-txt)
-- [跟着教程上手](/tutorials/play-with-grafana-mimir/?pg=blog&plcmt=body-txt)
-- [报名 4 月 26 日的 "Intro to Grafana Mimir" 网络研讨会](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)
+- [阅读我们详尽的 Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt)
+- [跟着教程上手](https://grafana.com/tutorials/play-with-grafana-mimir/?pg=blog&plcmt=body-txt)
+- [报名 4 月 26 日的 "Intro to Grafana Mimir" 网络研讨会](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)
 - [加入 Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series&plcmt=in-text)
 
-如果你有兴趣帮我们把 Mimir 再扩展一个数量级，[我们正在招人](/about/careers/open-positions/?pg=blog&plcmt=body-txt)！
+如果你有兴趣帮我们把 Mimir 再扩展一个数量级，[我们正在招人](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=body-txt)！
 
-*Grafana Cloud 是上手 metrics、logs、traces 和看板最便捷的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 和看板最便捷的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

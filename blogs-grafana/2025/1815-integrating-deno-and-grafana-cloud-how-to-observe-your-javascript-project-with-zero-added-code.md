@@ -46,7 +46,7 @@ deno -v
 deno 2.4.3
 ```
 
-很好！现在 Deno 装好了，我们先绕一小段路，搭一个 collector 服务把所有遥测数据路由到 [Grafana Cloud](/products/cloud/?pg=integrating-deno-and-grafana-cloud-how-to-observe-your-javascript-project-with-zero-added-code&plcmt=in-text)。
+很好！现在 Deno 装好了，我们先绕一小段路，搭一个 collector 服务把所有遥测数据路由到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=integrating-deno-and-grafana-cloud-how-to-observe-your-javascript-project-with-zero-added-code&plcmt=in-text)。
 
 ## 配置 Grafana Cloud
 
@@ -60,7 +60,7 @@ COPY otel-collector.yml /otel-config.yml
 CMD ["--config", "/otel-config.yml"]
 ```
 
-接下来，[创建一个免费的 Grafana Cloud 账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，它会给你一个 Grafana Cloud stack。点击 **Details**，找到 **OpenTelemetry**，然后点击 **Configure**。这个页面会提供 **OTLP Endpoint**、**Instance ID** 与 **Password / API token**，配置 collector 时你会用到它们。
+接下来，[创建一个免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，它会给你一个 Grafana Cloud stack。点击 **Details**，找到 **OpenTelemetry**，然后点击 **Configure**。这个页面会提供 **OTLP Endpoint**、**Instance ID** 与 **Password / API token**，配置 collector 时你会用到它们。
 
 最后，在 `otel-collector.yml` 文件里，我们用上面那些信息定义遥测数据应如何导出到 Grafana Cloud：
 
@@ -296,7 +296,7 @@ Metrics 是提醒你**何时**该去调查问题的好手段。它们是聚合�
 
 Deno 开箱提供的遥测数据是一个强大的基础。零成本地，你的服务就在 metrics、logs 与 traces 中可见了，而且它们都在 Grafana Cloud 里统一且可搜索。从这里出发，你可以用自定义 span、event 或领域专属指标来扩展你的可观测性。
 
-想了解更多，可以参考 [Deno 的 OpenTelemetry 文档](https://docs.deno.com/runtime/fundamentals/open_telemetry/)、[这份配置 Deno 与 Grafana 的分步教程](https://docs.deno.com/examples/grafana_tutorial/)，以及 [Grafana Cloud 文档](/docs/grafana-cloud/?pg=blog&plcmt=body-txt)。
+想了解更多，可以参考 [Deno 的 OpenTelemetry 文档](https://docs.deno.com/runtime/fundamentals/open_telemetry/)、[这份配置 Deno 与 Grafana 的分步教程](https://docs.deno.com/examples/grafana_tutorial/)，以及 [Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt)。
 
 ---
 

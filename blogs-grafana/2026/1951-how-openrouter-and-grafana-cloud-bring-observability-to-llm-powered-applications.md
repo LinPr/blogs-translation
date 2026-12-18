@@ -25,7 +25,7 @@
 
 在 [OpenRouter](https://openrouter.ai)，我们提供一个统一 API，让开发者通过单次集成访问来自 OpenAI、Anthropic、Google、Meta 等供应商的数百个模型。我们处理负载均衡、供应商回退与模型路由，让团队能专注于构建应用，而不是管理多套 API key 和账单账户。
 
-但能访问模型只是故事的一半。当你在生产中运行 AI 工作负载时，你需要理解这些工作负载表现如何、在花多少钱、在哪里失败。这就是我们构建 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast) 的原因——这项功能会自动把 OpenRouter 请求产生的 trace 发送到 [Grafana Cloud](/products/cloud/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 这样的可观测性平台，你的应用代码无需任何额外插桩。
+但能访问模型只是故事的一半。当你在生产中运行 AI 工作负载时，你需要理解这些工作负载表现如何、在花多少钱、在哪里失败。这就是我们构建 [Broadcast](https://openrouter.ai/docs/guides/features/broadcast) 的原因——这项功能会自动把 OpenRouter 请求产生的 trace 发送到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 这样的可观测性平台，你的应用代码无需任何额外插桩。
 
 本文中，我们将走一遍 Broadcast 与 Grafana Cloud 如何协同工作，并分享一些我们看到的真实用例。
 
@@ -44,7 +44,7 @@
 
 OpenRouter Broadcast 会为每个 API 请求自动生成 [OpenTelemetry](https://opentelemetry.io/) trace，并发送到你配置的目的地。无需安装 SDK、无需改代码，也不会给你的请求增加额外延迟。你在 OpenRouter dashboard 里配置一次，此后流经你账户的每个请求都会被追踪。
 
-对 Grafana Cloud，traces 通过标准 OTLP HTTP/JSON endpoint 直接发送到 [Grafana Cloud Traces](/products/cloud/traces/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text)——一个由开源 [Tempo](/oss/tempo/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 驱动的云端追踪后端。每条 trace 都包含遵循生成式 AI 的 OpenTelemetry 语义约定的丰富属性：
+对 Grafana Cloud，traces 通过标准 OTLP HTTP/JSON endpoint 直接发送到 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text)——一个由开源 [Tempo](https://grafana.com/oss/tempo/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 驱动的云端追踪后端。每条 trace 都包含遵循生成式 AI 的 OpenTelemetry 语义约定的丰富属性：
 
 - **模型信息**：请求的是哪个模型、实际服务响应的是哪个模型、由哪个供应商处理
 - **Token 使用量**：输入 token、输出 token 与消耗的 token 总数
@@ -53,7 +53,7 @@ OpenRouter Broadcast 会为每个 API 请求自动生成 [OpenTelemetry](https:/
 - **状态与错误**：请求是否成功、生成为何结束、以及任何错误细节
 - **自定义元数据**：你附加到请求上的任何应用相关上下文，例如 user ID、session ID 或 feature flag
 
-一旦 traces 流入 Grafana Cloud，你就可以用 [TraceQL](/docs/tempo/latest/traceql/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 查询它们、构建仪表盘、设置告警，全都使用你团队已经熟悉的同一个 Grafana Cloud 界面。
+一旦 traces 流入 Grafana Cloud，你就可以用 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=how-openrouter-and-grafana-cloud-bring-observability-to-llm-powered-applications&plcmt=in-text) 查询它们、构建仪表盘、设置告警，全都使用你团队已经熟悉的同一个 Grafana Cloud 界面。
 
 你可以一眼看到 OpenRouter traces 的 span 速率、错误率与持续时间：
 

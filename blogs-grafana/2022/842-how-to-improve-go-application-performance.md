@@ -29,8 +29,7 @@
 - **Push 模式**：从应用侧向 Pyroscope server 发送一个携带剖析数据的 `POST` 请求，并返回一个简单响应。
 - **Pull 模式**：Pyroscope 向目标（在配置文件中指定）发送 `GET` 请求，目标在响应中返回剖析数据。
 
-{{< figure src="/images/posts/grafana/842-how-to-improve-go-application-performance/01-push-vs-pull.svg"
-    caption="两种模式的关键差异不是「谁发起请求」，而是 pprof 转码发生在哪一侧：push 摊到 N 个目标，pull 收敛到 1 个 server。" >}}
+![两种模式的关键差异不是「谁发起请求」，而是 pprof 转码发生在哪一侧：push 摊到 N 个目标，pull 收敛到 1 个 server。](/images/posts/grafana/842-how-to-improve-go-application-performance/01-push-vs-pull.svg)
 
 pull 模式的一大好处是可以生成有意义的标签。例如，在 Kubernetes 工作流中，你可以用常见的元数据字段给剖面打标签：
 
@@ -39,13 +38,13 @@ pull 模式的一大好处是可以生成有意义的标签。例如，在 Kuber
 - **namespace**：pod 所在的 namespace
 - **service_name**：服务的名称
 
-然后使用 Pyroscope 的查询语言 [FlameQL](/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)，你就可以按这些标签在时间轴上过滤剖面，看应用把时间主要花在了哪里。
+然后使用 Pyroscope 的查询语言 [FlameQL](https://grafana.com/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)，你就可以按这些标签在时间轴上过滤剖面，看应用把时间主要花在了哪里。
 
 早期有一位用户用 pull 模式运行 Pyroscope，拥有大约一千个剖析目标、每天约 **1 TB 原始剖析数据**，但他们的 Pyroscope server 出现了一些性能问题。
 
 这让我们很意外，因为在 push 模式下，我们见过 Pyroscope 处理同等规模的流量而没有问题。因此我们怀疑，性能问题与 push 模式和 pull 模式之间某个关键的架构差异有关。
 
-`pprof` 是一种表示剖析数据的好格式，但在存储剖析数据时，它并不是最优格式。所以我们把 `pprof` 转码成我们为[自研存储引擎](/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)优化过的内部格式。
+`pprof` 是一种表示剖析数据的好格式，但在存储剖析数据时，它并不是最优格式。所以我们把 `pprof` 转码成我们为[自研存储引擎](https://grafana.com/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)优化过的内部格式。
 
 - **Push 模式**：在 push 模式下，pprof 转码在每个剖析目标上完成，所以负载分散到了许多目标上。
 - **Pull 模式**：在 pull 模式下，我们把 pprof 转码移到了服务端，所以负载只分散到一个目标上。
@@ -107,7 +106,7 @@ func FindFunction(x *Profile, fid uint64) (*Function, bool) {
 
 不过，启用持续剖析之后，你就能发现代码中的这些性能问题，并理解代码的哪些部分在消耗最多资源。
 
-如果你想了解更多关于如何上手 Pyroscope、找到自己代码瓶颈的内容，请查看 [Pyroscope 文档](/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)。
+如果你想了解更多关于如何上手 Pyroscope、找到自己代码瓶颈的内容，请查看 [Pyroscope 文档](https://grafana.com/docs/pyroscope/latest/?pg=how-to-improve-go-application-performance&plcmt=in-text)。
 
 ---
 

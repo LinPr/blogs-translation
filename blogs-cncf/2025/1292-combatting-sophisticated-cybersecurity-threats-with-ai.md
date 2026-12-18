@@ -27,8 +27,7 @@ AI 被塞进业务系统的同时，也被塞进了攻击者的工具箱：钓�
 
 下图是本文讨论的四层能力的分工：
 
-{{< figure src="/images/posts/cncf/1292-combatting-sophisticated-cybersecurity-threats-with-ai/01-defense-layers.svg"
-    caption="四层防御各管一件事：IDS 负责看见，IPS 负责阻断，UBA 用基线覆盖「人」这一侧，云原生端点安全覆盖「设备」这一侧。" >}}
+![四层防御各管一件事：IDS 负责看见，IPS 负责阻断，UBA 用基线覆盖「人」这一侧，云原生端点安全覆盖「设备」这一侧。](/images/posts/cncf/1292-combatting-sophisticated-cybersecurity-threats-with-ai/01-defense-layers.svg)
 
 当安全被有效管理时，不确定性会下降，组织可以带着信心运转，把精力集中在真正重要的事情上：**扩展业务、推动创新、并在竞争中保持领先。**
 

@@ -21,11 +21,11 @@
 
 ---
 
-先快速回顾一下这起[安全事件](/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)：4 月 26 日，一个存在漏洞的 GitHub Action workflow 让未授权用户获得了一批数量有限的 token 的访问权限。
+先快速回顾一下这起[安全事件](https://grafana.com/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)：4 月 26 日，一个存在漏洞的 GitHub Action workflow 让未授权用户获得了一批数量有限的 token 的访问权限。
 
-我们对这起事件的[调查](/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)已于 5 月 12 日结束，我们确认没有代码被修改、没有对生产系统的未授权访问、没有客户数据泄露、也没有个人信息被访问。
+我们对这起事件的[调查](https://grafana.com/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)已于 5 月 12 日结束，我们确认没有代码被修改、没有对生产系统的未授权访问、没有客户数据泄露、也没有个人信息被访问。
 
-在事件最初被触发之后（但在我方调查结束之前），攻击者删除了他们的 fork、PR 与 workflow 运行记录，试图掩盖踪迹。这导致五个公开仓库中的 secret 被未授权访问，不过这也同样没有影响生产系统或客户数据。我们禁用了受影响的工作流、轮换了所有已泄露的凭证，并用 TruffleHog、[Zizmor](/blog/2025/06/26/how-to-detect-vulnerable-github-actions-at-scale-with-zizmor/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text) 和 Gato-X 审计了我们的仓库。我们还在 Grafana Loki 以及其他数据源中做了完整的访问日志复核。你可以在这里读到[最初的公告](/blog/2025/04/27/grafana-security-update-no-customer-impact-from-github-workflow-vulnerability/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，以及[事后复盘（PIR）](/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
+在事件最初被触发之后（但在我方调查结束之前），攻击者删除了他们的 fork、PR 与 workflow 运行记录，试图掩盖踪迹。这导致五个公开仓库中的 secret 被未授权访问，不过这也同样没有影响生产系统或客户数据。我们禁用了受影响的工作流、轮换了所有已泄露的凭证，并用 TruffleHog、[Zizmor](https://grafana.com/blog/2025/06/26/how-to-detect-vulnerable-github-actions-at-scale-with-zizmor/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text) 和 Gato-X 审计了我们的仓库。我们还在 Grafana Loki 以及其他数据源中做了完整的访问日志复核。你可以在这里读到[最初的公告](https://grafana.com/blog/2025/04/27/grafana-security-update-no-customer-impact-from-github-workflow-vulnerability/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，以及[事后复盘（PIR）](https://grafana.com/blog/2025/05/15/grafana-security-update-post-incident-review-for-github-workflow-vulnerability-and-whats-next/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
 
 如果没有 canary tokens 和我们保持警觉的团队，发现这次攻击会花更长时间。本文中，我们会解释 canary tokens 是什么、它们如何帮到了我们，也会告诉你怎么用它们在被侵入演变成严重安全事件之前就检测到入侵。
 
@@ -55,7 +55,7 @@ canary tokens 是数字绊线或诱饵，它们侵入者眼里看起来很有价
 
 DIY 方案对一个相对较小的环境可能够用，但我们需要能自动扩展、无需人工介入的东西。所以，在试过 Thinkst 的[开源版](https://github.com/thinkst/canarytokens)与[免费版](https://canarytokens.org/nest/)之后，我们换到了他们的[云版本](https://canary.tools/)，以获取开源版缺失的功能，比如不可检测的 token、健壮的 API、审计轨迹日志，以及完整的认证/授权系统。
 
-为了充分利用这套设置，我们把 Thinkst 平台的通知接到了 Grafana Cloud IRM 的 [webhook](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/webhooks/incoming-webhooks/oncall-webhooks/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)上，如下图所示：
+为了充分利用这套设置，我们把 Thinkst 平台的通知接到了 Grafana Cloud IRM 的 [webhook](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/webhooks/incoming-webhooks/oncall-webhooks/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)上，如下图所示：
 
 ![一个网页截图，显示 Global Webhooks Feed 区域，包含管理 flocks 与已安装 webhook 的选项](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1159x439%2F562ee4a70e%2Fwebhook-feed.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
@@ -63,7 +63,7 @@ DIY 方案对一个相对较小的环境可能够用，但我们需要能自动�
 
 ![Canary Tokens 配置页截图，显示用于安全告警的 HTTP Endpoint、labels、schema、templates 与 routes 选项](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1693x1009%2Fae9bb0e4c2%2Fcanary-tokens-integration.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-这套设置让我们能把 canary tokens 的通知路由到 Slack（如上图 Routes 区域所示），并自动化升级链路（如下图所示）。如果你想做类似的事，关于 Grafana Cloud IRM 集成的更多细节在[这里](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
+这套设置让我们能把 canary tokens 的通知路由到 Slack（如上图 Routes 区域所示），并自动化升级链路（如下图所示）。如果你想做类似的事，关于 Grafana Cloud IRM 集成的更多细节在[这里](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
 
 ![一个排班界面，显示五个步骤，包含 start、wait、import 动作，用于通知 "Security Oncall" 和 "Security Managers"](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x424%2F6cb322bee6%2Fsecurity-oncall.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
@@ -156,7 +156,7 @@ DIY 方案对一个相对较小的环境可能够用，但我们需要能自动�
 
 canary tokens 提供了有价值、高置信度的失陷告警，但触发一个 token 意味着攻击者**已经在你的系统内部了**。虽然有效，它们并不是万无一失的方案，也有局限。
 
-- **厂商支持程度不一**：并非每种 token 类型在每个平台上都有。如果你自建定制的 API 或 secret 生成服务，就得自己实现监控。一种做法是把 token ID（绝不是 secret 本身！）写进 [Grafana Loki](/docs/loki/latest/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，针对这些 ID 配置 [Grafana Alerting 告警](/docs/grafana/latest/alerting/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，再把 incident 送进 [Grafana Cloud IRM](/docs/grafana-cloud/alerting-and-irm/irm/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
+- **厂商支持程度不一**：并非每种 token 类型在每个平台上都有。如果你自建定制的 API 或 secret 生成服务，就得自己实现监控。一种做法是把 token ID（绝不是 secret 本身！）写进 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，针对这些 ID 配置 [Grafana Alerting 告警](https://grafana.com/docs/grafana/latest/alerting/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)，再把 incident 送进 [Grafana Cloud IRM](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/?pg=canary-tokens-learn-all-about-the-unsung-heroes-of-security-at-grafana-labs&plcmt=in-text)。
 - **监控的可用性**：如果监视 token 的基础设施挂了，或者更糟——被攻陷了，你就完全失去可见性了。所以，请保护好你的基础设施！
 - **内部人造成的误报**：在我们正式宣布 token 上线之前，就有几位同事只是到处点点，不小心触发了 token。问清他们为什么访问那些凭证之后，我们很快把这些告警标为良性并继续。
 - **被混淆的攻击者来源**：VPN 会隐藏真实 IP，所以位置数据可能有误导性。有些基于浏览器的 token 可以加入指纹识别，但那只对通过 Web 触发的 token 有效。
@@ -181,7 +181,7 @@ canary tokens 对我们来说是战斗力的倍增器，它把我们基础设施
 
 用正确的 token 类型为你的环境布下种子，把告警接入自动化，并且永远不要低估「在对手触碰你的真实资产之前就知道他已经在里面了」这个优势。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

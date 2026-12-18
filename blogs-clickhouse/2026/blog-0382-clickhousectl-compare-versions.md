@@ -289,7 +289,7 @@ Peak memory usage: 339.23 MiB.
 
 任何时候想把数据从一个本地服务端复制到另一个，这都是个有用的套路。
 
-{{< figure src="/images/posts/clickhouse/blog-0382-clickhousectl-compare-versions/01-flow.svg" caption="两个版本并排跑的做法：同一份 Parquet 数据各导入一份，起源实例用 url() 拉本地文件，目标实例用 remote() 通过 TCP 9000 从老实例读取。" >}}
+![两个版本并排跑的做法：同一份 Parquet 数据各导入一份，起源实例用 url() 拉本地文件，目标实例用 remote() 通过 TCP 9000 从老实例读取。](/images/posts/clickhouse/blog-0382-clickhousectl-compare-versions/01-flow.svg)
 
 ## 低基数列上的 DISTINCT（26.1 引入） {#distinct-low-cardinality}
 

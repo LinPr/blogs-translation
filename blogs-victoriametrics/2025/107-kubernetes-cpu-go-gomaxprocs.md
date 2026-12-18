@@ -556,25 +556,25 @@ full avg10=12.02 avg60=15.06 avg300=13.98 total=87399907
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 中的切片：要么长，要么回家](/blog/go-slice/)
-- [Go Map 详解：键值对究竟是如何存储的](/blog/go-map/)
-- [Golang Defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring 或 go mod vendor：它是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 中的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go Map 详解：键值对究竟是如何存储的](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring 或 go mod vendor：它是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [kubernetes](/blog/tags/kubernetes/)
-- [cpu](/blog/tags/cpu/)
-- [memory](/blog/tags/memory/)
-- [go](/blog/tags/go/)
-- [cgroups](/blog/tags/cgroups/)
-- [cadvisor](/blog/tags/cadvisor/)
-- [cpu manager](/blog/tags/cpu-manager/)
-- [cpu request](/blog/tags/cpu-request/)
-- [cpu limit](/blog/tags/cpu-limit/)
-- [cpu max](/blog/tags/cpu-max/)
-- [cpu scheduler](/blog/tags/cpu-scheduler/)
-- [cpu weight](/blog/tags/cpu-weight/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [cpu](https://victoriametrics.com/blog/tags/cpu/)
+- [memory](https://victoriametrics.com/blog/tags/memory/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [cgroups](https://victoriametrics.com/blog/tags/cgroups/)
+- [cadvisor](https://victoriametrics.com/blog/tags/cadvisor/)
+- [cpu manager](https://victoriametrics.com/blog/tags/cpu-manager/)
+- [cpu request](https://victoriametrics.com/blog/tags/cpu-request/)
+- [cpu limit](https://victoriametrics.com/blog/tags/cpu-limit/)
+- [cpu max](https://victoriametrics.com/blog/tags/cpu-max/)
+- [cpu scheduler](https://victoriametrics.com/blog/tags/cpu-scheduler/)
+- [cpu weight](https://victoriametrics.com/blog/tags/cpu-weight/)
 
 ---
 

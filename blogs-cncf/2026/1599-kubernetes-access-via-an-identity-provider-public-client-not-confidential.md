@@ -42,8 +42,7 @@
 
 *kubectl 先向身份提供方认证，然后把拿到的 token 提交给 kube-apiserver，后者校验它并交给 RBAC。*
 
-{{< figure src="/images/posts/cncf/1599-kubernetes-access-via-an-identity-provider-public-client-not-confidential/01-three-parts.svg"
-    caption="三个组件的交互顺序：kubectl 通过 exec 插件完成浏览器登录，IdP 签发带 groups 的 ID token，API server 校验签名后把身份交给 RBAC。" >}}
+![三个组件的交互顺序：kubectl 通过 exec 插件完成浏览器登录，IdP 签发带 groups 的 ID token，API server 校验签名后把身份交给 RBAC。](/images/posts/cncf/1599-kubernetes-access-via-an-identity-provider-public-client-not-confidential/01-three-parts.svg)
 
 kubectl 从不先和 API server 说话。一个 kubectl 的 exec credential 插件（kubelogin，也以 `kubectl oidc-login` 的名字分发）会拦截请求，驱动针对 IdP 的浏览器登录，然后把得到的 ID token 作为 bearer 凭据交回给 kubectl。API server 直接拿 IdP 的公开签名密钥校验这个 token。除了一次性拉取这些密钥，它根本不需要对 IdP 有网络访问。
 
@@ -55,8 +54,7 @@ kubectl 从不先和 API server 说话。一个 kubectl 的 exec credential 插�
 
 OAuth 2.1 已经为原生应用和命令行应用解决了这个问题：把客户端设为 public，完全不签发 secret，改用 PKCE（Proof Key for Code Exchange），它可以阻止任何截获了授权码的人去兑换它。PKCE 的机制是：客户端在本地生成一个随机值，在初始登录请求里发送它的哈希，然后在用授权码换 token 时证明自己持有原始值。只拿到授权码的拦截者无法完成这个证明。
 
-{{< figure src="/images/posts/cncf/1599-kubernetes-access-via-an-identity-provider-public-client-not-confidential/02-public-vs-confidential.svg"
-    caption="两种客户端类型的实际差别：confidential client 的 secret 必须分发到每台机器，本质上仍是共享静态凭据；public client + PKCE 不签发任何可泄漏的东西。" >}}
+![两种客户端类型的实际差别：confidential client 的 secret 必须分发到每台机器，本质上仍是共享静态凭据；public client + PKCE 不签发任何可泄漏的东西。](/images/posts/cncf/1599-kubernetes-access-via-an-identity-provider-public-client-not-confidential/02-public-vs-confidential.svg)
 
 在 Keycloak 管理控制台里，这个客户端最终配置成：
 

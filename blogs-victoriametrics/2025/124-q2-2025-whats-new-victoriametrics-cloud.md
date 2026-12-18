@@ -17,11 +17,11 @@
 
 ## 导读
 
-2025 Q2 又为 [VictoriaMetrics Cloud](/products/cloud/)带来了一波改进！如果你收看了我们最新的[季度线上聚会](https://www.youtube.com/watch?v=Sm01vl0_Ew4)，你会亲眼看到我们如何让可观测性变得更易用、更强大、更具交互性。（全文分 8 个小节展开。）
+2025 Q2 又为 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)带来了一波改进！如果你收看了我们最新的[季度线上聚会](https://www.youtube.com/watch?v=Sm01vl0_Ew4)，你会亲眼看到我们如何让可观测性变得更易用、更强大、更具交互性。（全文分 8 个小节展开。）
 
 ---
 
-本季度的亮点包括增强的 **Access Token 多租户支持**，以及通过 **MCP Server** 集成和 **code-first 库**与 VictoriaMetrics Cloud 交互的令人兴奋的新方式。新的**告警与 recording rule 集成**，以及通过**理解你真正在用哪些 metrics 来提升节省**的新颖独特方式，也是这个出色团队持续投入的方向。我们还在继续改进文档，用全新的方式[发现与部署集成](/blog/integrations-made-easy-with-victoriametrics-cloud/)。
+本季度的亮点包括增强的 **Access Token 多租户支持**，以及通过 **MCP Server** 集成和 **code-first 库**与 VictoriaMetrics Cloud 交互的令人兴奋的新方式。新的**告警与 recording rule 集成**，以及通过**理解你真正在用哪些 metrics 来提升节省**的新颖独特方式，也是这个出色团队持续投入的方向。我们还在继续改进文档，用全新的方式[发现与部署集成](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/)。
 
 别忘了今天就[注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp)免费试用所有这些功能。
 
@@ -35,15 +35,15 @@
 
 在 [VictoriaMetrics Cloud](https://console.victoriametrics.cloud/)，我们通过为 **Cluster Deployment 引入租户专属 Access Token（Tenant-Specific Access Tokens）** 让这件事变得简单又安全。你现在可以直接在 UI 中、只需几次点击，就能生成绑定到特定 tenant 的专用 token。然后用这些 token，通过同样熟悉的 URL 端点发送或读取数据——只是范围被限定在该 tenant 的数据上。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/create-new-token.webp)创建租户专属 token
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/create-new-token.webp)创建租户专属 token
 
 为了让管理员的管理更轻松，我们为 Access Token 增加了 **「Last Used at」** 信息。这帮助你审计一段时间内的访问情况、识别陈旧或未使用的 token，并安全地清理旧 token。它也适合检查是否有用户过度使用了他们的凭据。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/token-last-used.webp)Access Token 最后使用信息
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/token-last-used.webp)Access Token 最后使用信息
 
 我们还在 **Monitoring** 区域下新增了 **Access Token Usage Monitoring 图表**。它提供实时视图，展示每个 token 正在处理多少并发请求。这是了解跨租户使用模式并快速定位问题的强大方式。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/token-monitoring.webp)Access Token 并发使用图表
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/token-monitoring.webp)Access Token 并发使用图表
 
 想上手？关于如何创建和管理 Access Token 的完整文档在[这里](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/access-tokens/)。
 
@@ -55,7 +55,7 @@
 
 与任何其他集成一样，你只需要一个 **Access Token** 和你的 **deployment URL**，就能开始就 metrics 提问。无论你用 Claude Desktop、Cursor、Visual Studio Code，还是其他支持 AI 插件的助手——你离对话式可观测性只差几次点击。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/mcp-integration.webp)VictoriaMetrics Cloud UI 中的引导式集成
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/mcp-integration.webp)VictoriaMetrics Cloud UI 中的引导式集成
 
 想深入了解？前往 [VictoriaMetrics Community MCP 仓库](https://github.com/VictoriaMetrics-Community/mcp-victoriametrics)，在本地或云端安装 MCP server，马上开始与你的 metrics 对话。
 
@@ -88,7 +88,7 @@ MCP Server 支持 VictoriaMetrics 中几乎**所有只读 API**——基本上�
 
 别错过成为老 Abe 的机会。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/ai-meme.webp)
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/ai-meme.webp)
 
 不想自己部署 MCP server？
 
@@ -122,7 +122,7 @@ MCP Server 支持 VictoriaMetrics 中几乎**所有只读 API**——基本上�
 
 AI 和代码自动化先说到这里！我们也来用用 UI，好吗？
 
-如果你错过了，在[最近的博文](/blog/integrations-made-easy-with-victoriametrics-cloud/)中我们谈到了集成，以及我们多么重视互操作性的力量、以及让用户省心这件事。
+如果你错过了，在[最近的博文](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/)中我们谈到了集成，以及我们多么重视互操作性的力量、以及让用户省心这件事。
 
 今天我们宣布为 VictoriaMetrics Cloud 增加一种全新的**集成类型**：**告警与 Recording Rules**！
 
@@ -134,7 +134,7 @@ AI 和代码自动化先说到这里！我们也来用用 UI，好吗？
 
 这些集成由优秀的开源项目 [Awesome Prometheus Alerts](https://samber.github.io/awesome-prometheus-alerts/) 提供支持。现在，不必再手动复制和调整 Prometheus rule YAML 文件，你可以直接从 console 中、只需几次点击，就从精选列表中**挑选你偏好的规则和告警**。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/rules-integration.webp)新集成：告警与 Recording rules
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/rules-integration.webp)新集成：告警与 Recording rules
 
 监控中最大的挑战之一是知道**该配置哪些告警**、它们长什么样，以及出问题时它们是否真的有用。告警疲劳是真切存在的——这个集成帮助解决这个问题。
 
@@ -146,7 +146,7 @@ AI 和代码自动化先说到这里！我们也来用用 UI，好吗？
 
 这减少了认知负担，让用户能**从真正重要的告警开始**——不用再写 YAML。
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/rules-integration-2.webp)从目录中选择告警
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/rules-integration-2.webp)从目录中选择告警
 
 ## 追踪 metrics 使用情况：了解你真正需要什么
 
@@ -159,7 +159,7 @@ AI 和代码自动化先说到这里！我们也来用用 UI，好吗？
 - **Requests Count** – 涉及该 metric 的查询总数
 - **Last Request** – 最近一次使用的时间戳
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/unused-queries.webp)Explore 标签页中的 metric 使用统计
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/unused-queries.webp)Explore 标签页中的 metric 使用统计
 
 这类洞察非常有价值。在很多可观测性平台中，未使用的 metrics 会悄悄累积——浪费资源、抬高成本。有了 VictoriaMetrics，你现在可以**识别出低使用率或未使用的 metrics**，并放心地采取行动。
 
@@ -183,7 +183,7 @@ TLS 1.0 和 1.1 的支持将在 **2025 Q3** 移除。
 
 ## 文档改进
 
-正如我们刚提到的，本季度我们也在大力改进文档。你可以在[最新博文](/blog/integrations-made-easy-with-victoriametrics-cloud/)中了解新的集成文档思路。
+正如我们刚提到的，本季度我们也在大力改进文档。你可以在[最新博文](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/)中了解新的集成文档思路。
 
 除此之外，欢迎看看这些全新的章节：
 
@@ -213,7 +213,7 @@ TLS 1.0 和 1.1 的支持将在 **2025 Q3** 移除。
 
 你的反馈非常重要！
 
-![](/blog/q2-2025-whats-new-victoriametrics-cloud/vlogs.webp)VictoriaMetrics Cloud staging 中的 VictoriaLogs
+![](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/vlogs.webp)VictoriaMetrics Cloud staging 中的 VictoriaLogs
 
 ### 新区域：新加坡
 
@@ -224,7 +224,7 @@ TLS 1.0 和 1.1 的支持将在 **2025 Q3** 移除。
 我们不会止步于 metrics 和 logs。VictoriaLogs 进展顺利，我们同时也在为**分布式追踪**支持打基础。看看：
 
 - [GitHub Issue #8148](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/8148)
-- [Dev Note: Distributed Tracing with VictoriaLogs](/blog/dev-note-distributed-tracing-with-victorialogs/)
+- [Dev Note: Distributed Tracing with VictoriaLogs](https://victoriametrics.com/blog/dev-note-distributed-tracing-with-victorialogs/)
 
 这是迈向**完整可观测性套件**并原生集成到 VictoriaMetrics Cloud 的巨大一步。我们迫不及待想向你展示接下来的东西！
 

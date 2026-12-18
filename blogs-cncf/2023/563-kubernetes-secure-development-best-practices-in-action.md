@@ -84,8 +84,7 @@ Dependabot 还通过监控通用漏洞披露（CVE）数据库来提供安全告
 
 下图把这条从源码到部署的防线串起来：
 
-{{< figure src="/images/posts/cncf/563-kubernetes-secure-development-best-practices-in-action/01-security-gates.svg"
-    caption="NGINX Gateway Fabric 的安全关卡：PR 阶段的 CodeQL 与人工评审、构建阶段的 scratch 打包与 Trivy 扫描、运行期的 RBAC 与 SecurityContext，每道关卡的结果都回流到 GitHub Security 面板。" >}}
+![NGINX Gateway Fabric 的安全关卡：PR 阶段的 CodeQL 与人工评审、构建阶段的 scratch 打包与 Trivy 扫描、运行期的 RBAC 与 SecurityContext，每道关卡的结果都回流到 GitHub Security 面板。](/images/posts/cncf/563-kubernetes-secure-development-best-practices-in-action/01-security-gates.svg)
 
 ## 接下来
 

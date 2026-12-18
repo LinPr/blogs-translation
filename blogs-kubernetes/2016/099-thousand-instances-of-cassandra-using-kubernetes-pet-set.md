@@ -22,13 +22,13 @@
 
 ---
 
-***编者按：**本文是[「Kubernetes 1.3 有什么新东西」系列深度文章](/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
+***编者按：**本文是[「Kubernetes 1.3 有什么新东西」系列深度文章](https://kubernetes.io/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
 
 ## 跑一场希腊宠物怪兽赛
 
 在 [Kubernetes 1.3 发布](https://kubernetes.io/blog/2016/07/kubernetes-1-3-bridging-cloud-native-and-enterprise-workloads/)之际，我们想把新的 Pet Set 好好操练一遍。跑一千个 [Cassandra](https://cassandra.apache.org/) 实例，可以顺带证明 Kubernetes 1.3 已经生产就绪。往下读，你会看到我们怎么把 Cassandra 适配到 Kubernetes，以及我们做过的最大一次部署。
 
-今天用容器跑一个基本的有状态应用并不难。挂一个 persistent volume，就能把磁盘挂进 pod，让数据活过 pod 的生命周期。但换成分布式的有状态应用，事情就开始变得棘手。Kubernetes 1.3 带来的 [Pet Set](/docs/user-guide/petset/) 组件把这部分大大简化了。为了在真实规模上检验这个新特性，我们决定办一场希腊宠物怪兽赛（Greek Pet Monster Races）：让半人马和其他古希腊怪兽在多个可用区里跑了几十万场比赛。
+今天用容器跑一个基本的有状态应用并不难。挂一个 persistent volume，就能把磁盘挂进 pod，让数据活过 pod 的生命周期。但换成分布式的有状态应用，事情就开始变得棘手。Kubernetes 1.3 带来的 [Pet Set](https://kubernetes.io/docs/user-guide/petset/) 组件把这部分大大简化了。为了在真实规模上检验这个新特性，我们决定办一场希腊宠物怪兽赛（Greek Pet Monster Races）：让半人马和其他古希腊怪兽在多个可用区里跑了几十万场比赛。
 
 [](https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Cassandra1.jpeg/283px-Cassandra1.jpeg)
 
@@ -61,7 +61,7 @@ Pet Set 的典型工作负载：
 
 回到我们的比赛！
 
-前面说过，Cassandra 是 Pet Set 的完美候选。Pet Set 很像 [Replica Controller](/docs/user-guide/replication-controller/)，只是多了几个新花样。下面是一个 YAML 清单示例：
+前面说过，Cassandra 是 Pet Set 的完美候选。Pet Set 很像 [Replica Controller](https://kubernetes.io/docs/user-guide/replication-controller/)，只是多了几个新花样。下面是一个 YAML 清单示例：
 
 ```yaml
 # Headless service to provide DNS lookup
@@ -220,7 +220,7 @@ spec:
 
 下图是这套部署的拓扑——写入侧与读取侧被拆到两个 Cassandra 数据中心，靠跨 DC 复制连起来：
 
-{{< figure src="/images/posts/kubernetes/099-thousand-instances-of-cassandra-using-kubernetes-pet-set/01-flow.svg" caption="比赛数据由 batch/v1 Job 写入 DC1-Data，再经跨数据中心复制流向 DC1-Analytics，前端只读后者——这正是「同一集群里用 DC 隔离读写负载」的典型用法。" >}}
+![比赛数据由 batch/v1 Job 写入 DC1-Data，再经跨数据中心复制流向 DC1-Analytics，前端只读后者——这正是「同一集群里用 DC 隔离读写负载」的典型用法。](/images/posts/kubernetes/099-thousand-instances-of-cassandra-using-kubernetes-pet-set/01-flow.svg)
 
 ### 1.3 版本中 Pet Set 的限制
 
@@ -233,7 +233,7 @@ spec:
 #### 资源与参考
 
 - 演示源码在 [GitHub](https://github.com/k8s-for-greeks/gpmr) 上（Pet Set 示例后来合入了 Kubernetes 的 Cassandra Examples）。
-- 关于 [Job](/docs/user-guide/jobs/) 的更多信息
+- 关于 [Job](https://kubernetes.io/docs/user-guide/jobs/) 的更多信息
 - [Pet Set 文档](https://github.com/kubernetes/kubernetes.github.io/blob/release-1.3/docs/user-guide/petset.md)
 - 图片来源：Cassandra [图片](https://commons.wikimedia.org/wiki/File:Cassandra1.jpeg)、独眼巨人 [图片](https://commons.wikimedia.org/wiki/File:Polyphemus.gif)
 

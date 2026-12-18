@@ -22,9 +22,9 @@
 
 忘掉最新的技术玩物和最新的产品吧。当下可观测性领域被讨论最多的趋势之一是什么？
 
-"SLO 真的变成了一个热词，人人都想要，"Grafana Labs 首席软件工程师 Björn "Beorn" Rabenstein 在最近一期《Grafana's Big Tent》中说。这是我们新推出的一档[播客](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=service-level-objectives-how-slos-have-changed-the-business-of-observability&plcmt=in-text)，话题围绕可观测性相关的人、社区、技术和工具。"我看到已经有以它命名的会议了，所以它确实很火。"
+"SLO 真的变成了一个热词，人人都想要，"Grafana Labs 首席软件工程师 Björn "Beorn" Rabenstein 在最近一期《Grafana's Big Tent》中说。这是我们新推出的一档[播客](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=service-level-objectives-how-slos-have-changed-the-business-of-observability&plcmt=in-text)，话题围绕可观测性相关的人、社区、技术和工具。"我看到已经有以它命名的会议了，所以它确实很火。"
 
-火到我们专门用一整期《Grafana's Big Tent》来聊《[Why SLOs are MVPs in observability](https://bigtent.fm/3)》。在这场深入讨论中，与 Nadine Vehling 共同创建开源 SLO 软件 [Pyrra](https://github.com/pyrra-dev/pyrra) 的 Parca 软件工程师 Matthias Loibl，和 Grafana Labs 的 Rabenstein 一起，加入了主持人 Mat Ryer 和 Tom Wilkie 的对话——Wilkie 把 SLO 归功于[改变了 Grafana Labs 的生意](/go/grafanaconline/2021/business-of-grafana-labs/?pg=service-level-objectives-how-slos-have-changed-the-business-of-observability&plcmt=in-text)。
+火到我们专门用一整期《Grafana's Big Tent》来聊《[Why SLOs are MVPs in observability](https://bigtent.fm/3)》。在这场深入讨论中，与 Nadine Vehling 共同创建开源 SLO 软件 [Pyrra](https://github.com/pyrra-dev/pyrra) 的 Parca 软件工程师 Matthias Loibl，和 Grafana Labs 的 Rabenstein 一起，加入了主持人 Mat Ryer 和 Tom Wilkie 的对话——Wilkie 把 SLO 归功于[改变了 Grafana Labs 的生意](https://grafana.com/go/grafanaconline/2021/business-of-grafana-labs/?pg=service-level-objectives-how-slos-have-changed-the-business-of-observability&plcmt=in-text)。
 
 "我承认，几年前我对整套错误预算 SLO 的想法还相当天真。后来 Björn 加入，给我指了路，"Wilkie 说。"它对 Grafana Labs 衡量自身表现的文化来说简直是革命性的。我也特别高兴看到 Pyrra 这样的项目，让更多人能用上它。"
 

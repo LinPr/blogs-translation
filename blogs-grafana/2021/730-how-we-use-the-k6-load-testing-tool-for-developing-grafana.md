@@ -20,7 +20,7 @@
 
 ---
 
-六月 GrafanaCONline 的最后一天，我们的 CEO Raj Dutt 宣布 [Grafana Labs 收购了 k6](/about/press/2021-06-17-grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)——这款开源压测工具背后的公司。其实我们与 k6 的缘分早在两年多前就开始了。
+六月 GrafanaCONline 的最后一天，我们的 CEO Raj Dutt 宣布 [Grafana Labs 收购了 k6](https://grafana.com/about/press/2021-06-17-grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)——这款开源压测工具背后的公司。其实我们与 k6 的缘分早在两年多前就开始了。
 
 2019 年初，我们正在为 Grafana 6.0 的发布把 Grafana 的「remember me」cookie 方案换成短期 token 方案。开发过程中，我们想验证短期 token 的刷新在系统承受重负载、以及横向扩容并运行多个 Grafana 实例时会表现如何。于是开始寻找一款 OSS 压测工具。
 
@@ -58,22 +58,21 @@ export default function () {
 
 与我早先使用 Locust 的经历相比，我很享受 k6 把开发工作流为开发者做了优化这一点。能在终端里跑压测、立刻拿到组织良好的输出、而且这种文本形式易于分享，真的很舒服，让我的开发者生活更轻松。
 
-另一件我一开始没意识到的好事是：可以在 k6 压测运行期间监控 Grafana 或你自己的应用。我们有一套基于 Docker Compose 的 [Grafana 高可用（HA）测试环境](https://github.com/grafana/grafana/tree/main/devenv/docker/ha_test)。用这套环境，我们可以扩展 Grafana 实例数量、用 MySQL 或 Postgres 作为后端数据库，并用 [Prometheus](/oss/prometheus/) 和 [Loki](/oss/loki/) 摄取 Grafana 与数据库的指标和日志。然后我们针对这套环境跑 k6 压测，在压测结果旁边可视化存在 Prometheus 里的 Grafana、Docker 与数据库指标，tail 存在 Loki 里的日志，从而定位潜在瓶颈和问题，和/或验证某些压测是否按预期表现。
+另一件我一开始没意识到的好事是：可以在 k6 压测运行期间监控 Grafana 或你自己的应用。我们有一套基于 Docker Compose 的 [Grafana 高可用（HA）测试环境](https://github.com/grafana/grafana/tree/main/devenv/docker/ha_test)。用这套环境，我们可以扩展 Grafana 实例数量、用 MySQL 或 Postgres 作为后端数据库，并用 [Prometheus](https://grafana.com/oss/prometheus/) 和 [Loki](https://grafana.com/oss/loki/) 摄取 Grafana 与数据库的指标和日志。然后我们针对这套环境跑 k6 压测，在压测结果旁边可视化存在 Prometheus 里的 Grafana、Docker 与数据库指标，tail 存在 Loki 里的日志，从而定位潜在瓶颈和问题，和/或验证某些压测是否按预期表现。
 
-{{< figure src="/images/posts/grafana/730-how-we-use-the-k6-load-testing-tool-for-developing-grafana/01-loadtest-topology.svg"
-    caption="压测链路：k6 把并发打到 Grafana 的 HTTP API，再落到后端数据库；Prometheus 抓取 Grafana/数据库指标、Loki 收集日志，用于把压测结果和系统指标对照着看。" >}}
+![压测链路：k6 把并发打到 Grafana 的 HTTP API，再落到后端数据库；Prometheus 抓取 Grafana/数据库指标、Loki 收集日志，用于把压测结果和系统指标对照着看。](/images/posts/grafana/730-how-we-use-the-k6-load-testing-tool-for-developing-grafana/01-loadtest-topology.svg)
 
 ## Grafana ❤️ k6
 
 用 k6 验证新的短期 token 方案实现是一次巨大的成功。我们在真正发布代码之前就找出了代码里的瓶颈和错误。
 
-几个月后，我们收到反馈：升级到 Grafana v6.2 并同时使用 [Grafana auth proxy](/docs/grafana/latest/auth/auth-proxy/) 时，加载面板数据会出现大量 500 internal server error。于是我们实现了一个 [auth proxy 压测](https://github.com/grafana/grafana/blob/main/devenv/docker/loadtest/auth_proxy_test.js)来复现问题、开发[解决方案](https://github.com/grafana/grafana/pull/17274)，并通过跑压测对比结果来验证修复。k6 又一次帮我们揪出了一个讨厌的 bug。
+几个月后，我们收到反馈：升级到 Grafana v6.2 并同时使用 [Grafana auth proxy](https://grafana.com/docs/grafana/latest/auth/auth-proxy/) 时，加载面板数据会出现大量 500 internal server error。于是我们实现了一个 [auth proxy 压测](https://github.com/grafana/grafana/blob/main/devenv/docker/loadtest/auth_proxy_test.js)来复现问题、开发[解决方案](https://github.com/grafana/grafana/pull/17274)，并通过跑压测对比结果来验证修复。k6 又一次帮我们揪出了一个讨厌的 bug。
 
 以下是我们成功使用 k6 的其他一些例子：
 
 - 短期 token 方案的一个[改进建议](https://github.com/grafana/grafana/pull/21347#pullrequestreview-341545998)，可以通过跑现有压测来验证，从而降低引入新 bug 的风险，并让它快速交付到最终用户手上。
 - 通过实现一个 k6 压测来[改善数据库查询性能](https://github.com/grafana/grafana/pull/21915)：针对一条慢查询，用不同的索引并改写原查询，测试并调优它的性能。
-- 如[这篇博客](/blog/2020/05/07/grafana-7.0-preview-new-image-renderer-plugin-to-replace-phantomjs/)所述，我们用 k6 研究如何防御 DDoS 攻击，并优化图片渲染的吞吐。
+- 如[这篇博客](https://grafana.com/blog/2020/05/07/grafana-7.0-preview-new-image-renderer-plugin-to-replace-phantomjs/)所述，我们用 k6 研究如何防御 DDoS 攻击，并优化图片渲染的吞吐。
 
 ## 结语
 
@@ -81,9 +80,9 @@ export default function () {
 
 对于任何正走在我们在 2019 年那条路上的人，你应该知道 k6 已经[与 CI/CD 工具集成良好](https://k6.io/docs/integrations/#continuous-integration-and-continuous-delivery)，并且 k6 Cloud 可以用来[定时跑压测](https://k6.io/docs/cloud/creating-and-running-a-test/scheduling-tests/)，从而持续观察性能随时间的变化。这应该能让你更主动、更早地发现 bug 和问题。
 
-很高兴地报告，现在也有[官方的 k6 Cloud Grafana 插件](/grafana/plugins/grafana-k6cloud-datasource/)，你可以在 Grafana 里查看存在 k6 Cloud 的测试结果。另一种方式是用 [k6 的 Prometheus remote_write 功能](https://k6.io/docs/cloud/integrations/cloud-apm/prometheus-remote-write/#grafana-cloud-setup)把指标发送到 [Grafana Cloud](/products/cloud/)。想了解更多关于 k6 与 Grafana 配合使用的内容，别忘了报名 9 月 16 日的免费 webinar——[「Intro to load testing with Grafana and k6」](/go/webinar/intro-to-load-testing-with-grafana-and-k6/)。
+很高兴地报告，现在也有[官方的 k6 Cloud Grafana 插件](https://grafana.com/grafana/plugins/grafana-k6cloud-datasource/)，你可以在 Grafana 里查看存在 k6 Cloud 的测试结果。另一种方式是用 [k6 的 Prometheus remote_write 功能](https://k6.io/docs/cloud/integrations/cloud-apm/prometheus-remote-write/#grafana-cloud-setup)把指标发送到 [Grafana Cloud](https://grafana.com/products/cloud/)。想了解更多关于 k6 与 Grafana 配合使用的内容，别忘了报名 9 月 16 日的免费 webinar——[「Intro to load testing with Grafana and k6」](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/)。
 
-> 更新：Grafana k6 负载与性能测试现在已在 Grafana Cloud 中原生提供。现有 k6 Cloud 客户不受影响；他们将在稍后迁移到新体验。[开始使用 Grafana Cloud k6 →](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
+> 更新：Grafana k6 负载与性能测试现在已在 Grafana Cloud 中原生提供。现有 k6 Cloud 客户不受影响；他们将在稍后迁移到新体验。[开始使用 Grafana Cloud k6 →](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
 
 ---
 

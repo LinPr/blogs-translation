@@ -83,7 +83,7 @@
 
 下图示意从单体事件到函数执行这条链路：
 
-{{< figure src="/images/posts/kubernetes/286-kyma-extend-and-build-on-kubernetes-with-ease/01-event-path.svg" caption="Kyma 的事件路径：单体通过 Application Connector 注册 API 与事件，事件经 Knative Eventing + NATS 投递后触发 Serverless 函数，鉴权与安全通道由 Connector 承担。" >}}
+![Kyma 的事件路径：单体通过 Application Connector 注册 API 与事件，事件经 Knative Eventing + NATS 投递后触发 Serverless 函数，鉴权与安全通道由 Connector 承担。](/images/posts/kubernetes/286-kyma-extend-and-build-on-kubernetes-with-ease/01-event-path.svg)
 
 ### 终于来点代码
 

@@ -22,7 +22,7 @@
 
 ---
 
-和以往版本一样，[Kubernetes v1.37](/releases/1.37/) 的发布引入了新的 Stable、Beta 和 Alpha 特性。持续交付高质量的版本，印证了我们开发周期的强度与社区充满活力的支持。
+和以往版本一样，[Kubernetes v1.37](https://kubernetes.io/releases/1.37/) 的发布引入了新的 Stable、Beta 和 Alpha 特性。持续交付高质量的版本，印证了我们开发周期的强度与社区充满活力的支持。
 
 本次发布包含 67 项增强。其中 16 项已转为 Stable、23 项已转为 Beta、27 项进入 Alpha，另有 1 项为弃用/移除。
 
@@ -64,7 +64,7 @@ Kubernetes v1.37 完成了*更健壮的 watch cache 初始化*这项工作：`Re
 
 ### Beta：基于清单的准入控制配置
 
-Kubernetes v1.37 把[基于清单的准入控制](/docs/reference/access-authn-authz/manifest-admission-control/)配置转为 Beta。现在，准入 webhook 与基于 CEL 的策略可以通过 `AdmissionConfiguration` 中的 `staticManifestsDir` 字段从磁盘上的清单文件加载，而不再只存在于 Kubernetes API 中。以这种方式加载的策略从 API server 启动起即生效，在 `etcd` 不可用时仍能工作，并且能保护基于 API 的准入资源本身不被修改。
+Kubernetes v1.37 把[基于清单的准入控制](https://kubernetes.io/docs/reference/access-authn-authz/manifest-admission-control/)配置转为 Beta。现在，准入 webhook 与基于 CEL 的策略可以通过 `AdmissionConfiguration` 中的 `staticManifestsDir` 字段从磁盘上的清单文件加载，而不再只存在于 Kubernetes API 中。以这种方式加载的策略从 API server 启动起即生效，在 `etcd` 不可用时仍能工作，并且能保护基于 API 的准入资源本身不被修改。
 
 这项工作属于 [KEP #5793](https://www.kubernetes.dev/resources/keps/5793/)，由 [SIG API Machinery](https://www.kubernetes.dev/community/community-groups/sigs/api-machinery/) 主导。
 
@@ -84,7 +84,7 @@ Kubernetes v1.37 引入 **Pod 级** checkpoint 与 restore 的 Alpha 支持，�
 
 *KYAML* 是为 Kubernetes 专门设计的一种更安全、歧义更少的 YAML 子集，**而不是 YAML 的替代品**。每个 KYAML 文件都是合法的 YAML，因此 KYAML 可作为任意版本 `kubectl` 的合法输入，而 spec 文件也不必用 KYAML 编写才能被解析。你现有的清单、工具链和流水线都不需要改变。KYAML 在 v1.34 作为 Alpha 特性引入、在 v1.35 转为 Beta，在 v1.37 随一致性测试完成转为 Stable，`kubectl get -o kyaml` 现在也是 Stable。
 
-想进一步了解 KYAML，请参阅[《如何把 Kubernetes YAML 格式化成 KYAML，以及为什么要这么做》](/blog/2026/08/11/how-to-pretty-print-kubernetes-yaml-as-kyaml/)。
+想进一步了解 KYAML，请参阅[《如何把 Kubernetes YAML 格式化成 KYAML，以及为什么要这么做》](https://kubernetes.io/blog/2026/08/11/how-to-pretty-print-kubernetes-yaml-as-kyaml/)。
 
 这项工作属于 [KEP #5295](https://www.kubernetes.dev/resources/keps/5295/)，由 [SIG CLI](https://www.kubernetes.dev/community/community-groups/sigs/cli/) 主导。
 
@@ -104,7 +104,7 @@ Kubernetes v1.37 引入 **Pod 级** checkpoint 与 restore 的 Alpha 支持，�
 
 该行为本身要到 v1.38 才会锁定，因此在接下来这一个版本里，仍然可以选择在整个集群范围内关闭它。
 
-未启用 SELinux 的集群完全不受影响。想了解更多，请参阅 [SELinux Volume Label Changes goes GA (and likely implications in v1.37)](/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
+未启用 SELinux 的集群完全不受影响。想了解更多，请参阅 [SELinux Volume Label Changes goes GA (and likely implications in v1.37)](https://kubernetes.io/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
 
 这项工作属于 [KEP #1710](https://www.kubernetes.dev/resources/keps/1710/)，由 [SIG Storage](https://www.kubernetes.dev/community/community-groups/sigs/storage/) 主导。
 
@@ -120,7 +120,7 @@ ResourceClaim 的 `.status.devices` 在 Kubernetes v1.37 转为 Stable，它允�
 
 #### DRA：通过 DRA Driver 处理扩展资源请求
 
-DRA 扩展资源（Extended Resource）支持在 Kubernetes v1.37 转为 Stable。该特性允许 DRA driver 满足通过传统*扩展资源*机制提出的请求，例如 Pod spec 中的 `abc.example/gpu: 3`，而无需另外部署[device plugin](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)。
+DRA 扩展资源（Extended Resource）支持在 Kubernetes v1.37 转为 Stable。该特性允许 DRA driver 满足通过传统*扩展资源*机制提出的请求，例如 Pod spec 中的 `abc.example/gpu: 3`，而无需另外部署[device plugin](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)。
 
 借助这一机制，扩展资源名可以直接分配给某个 DeviceClass。请求该资源的 Pod 随后可以通过 DRA 获得 device 分配，而不必在工作负载中定义 ResourceClaim。
 
@@ -162,7 +162,7 @@ Kubernetes v1.37 中，*StorageVersionMigration API*（`storagemigration.k8s.io/
 
 ### Stable：Pod 证书与 Cluster Trust Bundle
 
-[Pod 证书](/docs/reference/access-authn-authz/certificate-signing-requests/#pod-certificate-requests) 与密切相关的 [ClusterTrustBundles](/docs/reference/access-authn-authz/certificate-signing-requests/#cluster-trust-bundles) 都在 Kubernetes v1.37 转为 Stable，为向 Pod 分发私钥、X.509 证书与信任包（trust bundle）提供了一等支持。
+[Pod 证书](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#pod-certificate-requests) 与密切相关的 [ClusterTrustBundles](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#cluster-trust-bundles) 都在 Kubernetes v1.37 转为 Stable，为向 Pod 分发私钥、X.509 证书与信任包（trust bundle）提供了一等支持。
 
 要使用它，开发者或管理员需要选择一个 signer 名称，并部署一个*signer 控制器*：它 watch `PodCertificateRequest` 对象，为符合条件的 Pod 签发并刷新证书，同时维护相应的 ClusterTrustBundle 对象——后者包含验证这些证书所需的信任锚。工作负载则通过定义一个带有选定 signer 名称的 `podCertificate` projected volume 来选择加入这套身份机制。工作负载还可以挂载 ClusterTrustBundle projected volume 来加载信任锚信息。
 
@@ -182,8 +182,7 @@ Kubernetes v1.37 中，*StorageVersionMigration API*（`storagemigration.k8s.io/
 
 下图对比逐个 Pod 调度与 gang scheduling 的差别：
 
-{{< figure src="/images/posts/kubernetes/754-kubernetes-v1-37-release/01-gang-scheduling.svg"
-    caption="逐个 Pod 调度会留下半个工作负载在 pending（左）；gang scheduling 以 PodGroup 为单位、按 minCount 判断能否整组放下，资源不足时整组等待而不是部分调度（右）。" >}}
+![逐个 Pod 调度会留下半个工作负载在 pending（左）；gang scheduling 以 PodGroup 为单位、按 minCount 判断能否整组放下，资源不足时整组等待而不是部分调度（右）。](/images/posts/kubernetes/754-kubernetes-v1-37-release/01-gang-scheduling.svg)
 
 ### Kubernetes 指标的原生直方图支持
 
@@ -307,8 +306,7 @@ Kubernetes v1.37 直接在 Beta 阶段提供 `etcd` 的 `RangeStream` 支持，�
 
 下图是这两项优化叠加后的 watch cache 初始化路径：
 
-{{< figure src="/images/posts/kubernetes/754-kubernetes-v1-37-release/02-watch-cache-init.svg"
-    caption="watch cache 初始化路径：RangeStream 以自适应大小的块流式返回，kube-apiserver 边到达边解码，并发解码把逐事件转换放到 10 个 worker 上、由收集器重排后投递；超出 APF 容量的请求以 429 拒绝。" >}}
+![watch cache 初始化路径：RangeStream 以自适应大小的块流式返回，kube-apiserver 边到达边解码，并发解码把逐事件转换放到 10 个 worker 上、由收集器重排后投递；超出 APF 容量的请求以 429 拒绝。](/images/posts/kubernetes/754-kubernetes-v1-37-release/02-watch-cache-init.svg)
 
 ### 陈旧控制器缓解（Stale controller mitigation）
 
@@ -328,7 +326,7 @@ Kubernetes v1.37 直接在 Beta 阶段提供 `etcd` 的 `RangeStream` 支持，�
 
 在 Kubernetes 中，准入控制负责在资源被 API server 接受之前对其强制实施策略。然而，通过 Kubernetes API 配置的准入 webhook 与策略，在集群启动期间依赖 API server 和 etcd，并且无法保护准入配置资源本身。这在集群引导（bootstrap）期间造成一个缺口，并允许拥有足够特权访问权限的用户修改或移除关键的准入策略。
 
-在 Kubernetes v1.37 中，[基于清单的准入控制](/docs/reference/access-authn-authz/manifest-admission-control/)配置转为 Beta，允许准入 webhook 与基于 CEL 的策略从磁盘上的清单文件加载，并从 API server 启动起即强制执行。由于该配置独立于 Kubernetes API 管理，它也能保护基于 API 的准入资源不被修改。清单文件会被 watch 变更，合法的更新会被自动重新加载，而非法更新会让先前加载的配置保持原样。
+在 Kubernetes v1.37 中，[基于清单的准入控制](https://kubernetes.io/docs/reference/access-authn-authz/manifest-admission-control/)配置转为 Beta，允许准入 webhook 与基于 CEL 的策略从磁盘上的清单文件加载，并从 API server 启动起即强制执行。由于该配置独立于 Kubernetes API 管理，它也能保护基于 API 的准入资源不被修改。清单文件会被 watch 变更，合法的更新会被自动重新加载，而非法更新会让先前加载的配置保持原样。
 
 这项工作属于 [KEP #5793](https://www.kubernetes.dev/resources/keps/5793/)，由 [SIG API Machinery](https://www.kubernetes.dev/community/community-groups/sigs/api-machinery/) 主导。
 
@@ -346,7 +344,7 @@ Kubernetes v1.37 包含对集群管理员的 Beta 支持：识别并移除 API s
 
 ### StatefulSet 滚动更新的新 `Recreate` 策略
 
-Kubernetes v1.37 为 StatefulSet 的滚动更新引入了 `Recreate` 策略。StatefulSet API 此前只提供两种更新策略：OnDelete（手动）与 RollingUpdate（自动，默认）。与 Deployment 类似，`Recreate` 更新策略会先删除 StatefulSet 的所有 Pod，再创建反映 `.spec.template` 修改的新 Pod。使用该策略需要启用 `StatefulSetRecreateStrategy` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/#StatefulSetRecreateStrategy)。
+Kubernetes v1.37 为 StatefulSet 的滚动更新引入了 `Recreate` 策略。StatefulSet API 此前只提供两种更新策略：OnDelete（手动）与 RollingUpdate（自动，默认）。与 Deployment 类似，`Recreate` 更新策略会先删除 StatefulSet 的所有 Pod，再创建反映 `.spec.template` 修改的新 Pod。使用该策略需要启用 `StatefulSetRecreateStrategy` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#StatefulSetRecreateStrategy)。
 
 这项工作属于 [KEP #3541](https://www.kubernetes.dev/resources/keps/3541/)，由 [SIG Apps](https://www.kubernetes.dev/community/community-groups/sigs/apps/) 主导。
 
@@ -362,7 +360,7 @@ Kubernetes v1.37 改进了通过 DRA 管理 CPU、内存、大页等节点资源
 
 #### DRA：派生属性（derived attributes）
 
-Kubernetes v1.37 引入 [DRA 中的派生属性](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#derived-attributes) 的 Alpha 支持。工作负载可以用 CEL 表达式从 device 信息创建虚拟属性，并在选择相关联的 device 时使用它们。
+Kubernetes v1.37 引入 [DRA 中的派生属性](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#derived-attributes) 的 Alpha 支持。工作负载可以用 CEL 表达式从 device 信息创建虚拟属性，并在选择相关联的 device 时使用它们。
 
 这让 GPU 与网卡这类 device 的共置变得更容易，即使它们的 driver 使用不同的属性名或格式。例如，工作负载可以派生出一个共享的 NUMA 标识符，并用它来选择拓扑匹配的 device。
 
@@ -378,7 +376,7 @@ DRA 可用于管理支持不同分区或虚拟化方案的 device。然而其中
 
 ### 面向 in-place Pod resize 的调度器抢占
 
-Kubernetes v1.37 引入了*面向 in-place Pod resize 的调度器抢占*，位于（选择加入的 Alpha）`InPlacePodVerticalScalingSchedulerPreemption` 特性门控之后。这一变更填补了核心的 [in-place Pod 垂直扩缩容](/docs/concepts/workloads/pods/pod-lifecycle/#pod-resize-inplace)特性转为 Stable 之后留下的重要能力缺口：如果一个正在运行的 Pod 申请了超出节点可用容量的额外资源，`kubelet` 会把该请求标记为 `Deferred`，让 Pod 一直等到节点上有足够资源。借助这项增强，Kubernetes 控制面可以主动在已满载的节点上腾出容量、抢占低优先级工作负载，使关键的高优先级应用那些处于 pending 的 in-place resize 得以成功。
+Kubernetes v1.37 引入了*面向 in-place Pod resize 的调度器抢占*，位于（选择加入的 Alpha）`InPlacePodVerticalScalingSchedulerPreemption` 特性门控之后。这一变更填补了核心的 [in-place Pod 垂直扩缩容](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-resize-inplace)特性转为 Stable 之后留下的重要能力缺口：如果一个正在运行的 Pod 申请了超出节点可用容量的额外资源，`kubelet` 会把该请求标记为 `Deferred`，让 Pod 一直等到节点上有足够资源。借助这项增强，Kubernetes 控制面可以主动在已满载的节点上腾出容量、抢占低优先级工作负载，使关键的高优先级应用那些处于 pending 的 in-place resize 得以成功。
 
 这项工作属于 [KEP #5836](https://www.kubernetes.dev/resources/keps/5836/)，由 [SIG Scheduling](https://www.kubernetes.dev/community/community-groups/sigs/scheduling/) 主导。
 
@@ -472,7 +470,7 @@ client-go 中对 context 传播与上下文日志（contextual logging）的支�
 
 ## 弃用、移除与社区动态
 
-随着 Kubernetes 的发展与成熟，为了项目整体健康，特性可能被弃用、移除，或替换成更好的方案。关于这一流程的更多细节，请见 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。其中许多弃用与移除已在[《弃用与移除》博客](/blog/2026/07/31/kubernetes-v1-37-sneak-peek/)中公布。
+随着 Kubernetes 的发展与成熟，为了项目整体健康，特性可能被弃用、移除，或替换成更好的方案。关于这一流程的更多细节，请见 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。其中许多弃用与移除已在[《弃用与移除》博客](https://kubernetes.io/blog/2026/07/31/kubernetes-v1-37-sneak-peek/)中公布。
 
 ### 弃用 `kube-dns`
 
@@ -480,7 +478,7 @@ client-go 中对 context 传播与上下文日志（contextual logging）的支�
 
 Kubernetes 已经退役了 kube-dns 子项目，并把 node-local-dns 拆分到独立的[仓库](https://github.com/kubernetes-sigs/node-local-dns)，在那里它继续得到维护，并能与 CoreDNS 配合工作。预计在 v1.40 之后不会再为 kube-dns 构建新包。
 
-如果你还在运行 `kube-dns`，请[开始规划把集群迁移到 CoreDNS](/docs/tasks/administer-cluster/coredns/)。
+如果你还在运行 `kube-dns`，请[开始规划把集群迁移到 CoreDNS](https://kubernetes.io/docs/tasks/administer-cluster/coredns/)。
 
 ### 弃用 `kube-proxy` 对 `ipvs` 模式的支持
 
@@ -513,7 +511,7 @@ Static Pod 从来就不该直接读取 API 资源，因为它们并不是通过 
 
 ### 进行中的重大变更：未来移除对 cgroup v1 的支持
 
-随着现代 Linux 发行版与容器运行时默认使用 [cgroup v2](/docs/concepts/architecture/cgroups/)，对遗留的 cgroup v1 的支持正被正式淘汰。自 v1.35 起，`failCgroupV1` 设置的默认值就是 true。因此，除非显式覆盖配置，`kubelet` 在任何仍依赖 cgroup v1 的节点上都会初始化失败。
+随着现代 Linux 发行版与容器运行时默认使用 [cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/)，对遗留的 cgroup v1 的支持正被正式淘汰。自 v1.35 起，`failCgroupV1` 设置的默认值就是 true。因此，除非显式覆盖配置，`kubelet` 在任何仍依赖 cgroup v1 的节点上都会初始化失败。
 
 ```
 apiVersion: kubelet.config.k8s.io/v1beta1
@@ -531,9 +529,9 @@ Kubernetes v1.37 发布的完整细节见我们的 [release notes](https://githu
 
 ### 可用性
 
-[Kubernetes v1.37](/releases/1.37/) 可从 [Kubernetes 下载页](/releases/download/)下载，或直接在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.0) 获取。
+[Kubernetes v1.37](https://kubernetes.io/releases/1.37/) 可从 [Kubernetes 下载页](https://kubernetes.io/releases/download/)下载，或直接在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.0) 获取。
 
-要开始使用 Kubernetes，请查阅[这些教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地运行 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.37。
+要开始使用 Kubernetes，请查阅[这些教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地运行 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.37。
 
 ### 发布团队
 

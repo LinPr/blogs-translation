@@ -83,8 +83,7 @@ Kubernetes 会与 CSI 驱动协作，更新卷的属性。PVC 的状态会跟踪
 
 下图展示从属性类到 PV 生效状态的完整路径：
 
-{{< figure src="/images/posts/kubernetes/594-kubernetes-1-31-volume-attributes-class/01-vac-workflow.svg"
-    caption="管理员预先定义属性类，用户只改 PVC 上的一个字段；外部控制器再通过 CSI 的 ModifyVolume 让驱动真正调整卷，最后把结果回写到 PV。" >}}
+![管理员预先定义属性类，用户只改 PVC 上的一个字段；外部控制器再通过 CSI 的 ModifyVolume 让驱动真正调整卷，最后把结果回写到 PV。](/images/posts/kubernetes/594-kubernetes-1-31-volume-attributes-class/01-vac-workflow.svg)
 
 > 💡 **译注**：为什么需要新增一种资源，而不是直接给 PV 加几个可写参数？因为「参数的含义」是 driver 专属的：同一组 `provisioned-iops` 在 AWS EBS、Ceph、NetApp 上的语义和取值单位都不完全相同。把它们收进一个由管理员预先定义、带 `driverName` 的类里，用户侧就只需要「选一档」，而不用理解具体驱动的参数；同时这也让集群管理员能控制哪些档位是可用的。这与 StorageClass 的设计动机完全一致——区别只在于它是**可变**的。
 

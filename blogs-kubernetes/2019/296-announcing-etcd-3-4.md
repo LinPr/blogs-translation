@@ -33,8 +33,7 @@ etcd v3.4 针对大规模 Kubernetes 工作负载做了大量性能改进。
 
 我们进一步让[后端读事务完全并发](https://github.com/etcd-io/etcd/pull/10523)。此前，进行中的长读事务会阻塞写入以及后续的读。改动之后，在存在长读事务的情况下，**写吞吐提升 70%，P99 写延迟降低 90%**。我们还带着这个改动在 GCE 上跑了 [Kubernetes 5000 节点规模测试](https://prow.k8s.io/view/gcs/kubernetes-jenkins/logs/ci-kubernetes-e2e-gce-scale-performance/1130745634945503235)，观察到了相近的改善。例如在测试刚开始、存在大量长时间运行的 `LIST pods` 时，`POST clusterrolebindings` 的 P99 延迟[降低了 97.4%](https://github.com/etcd-io/etcd/pull/10523#issuecomment-499262001)。
 
-{{< figure src="/images/posts/kubernetes/296-announcing-etcd-3-4/03-backend-concurrency.svg"
-    caption="存储后端的读写互斥：3.3 及更早，commit 期间新读事务要排队、长读反过来挡住写；3.4 让两者彻底解耦，收益直接体现在写吞吐与 P99 上。" >}}
+![存储后端的读写互斥：3.3 及更早，commit 期间新读事务要排队、长读反过来挡住写；3.4 让两者彻底解耦，收益直接体现在写吞吐与 P99 上。](/images/posts/kubernetes/296-announcing-etcd-3-4/03-backend-concurrency.svg)
 
 > 💡 **译注**：这里的「commit」指的是把内存中的 pending 写成批刷到后端（BoltDB）的那一步，它要与后端读写共用同一段临界区。旧实现的问题在于**即使没有待提交的写，读事务也要经过这段与 commit 相关的同步路径**，于是并发读被无谓地串行化。在大集群里，kube-apiserver 的 `LIST` 会扫过大范围 key，单个读事务时间很长，争用因此被放大——这也解释了为什么 90% 的延迟改善出现在「长读 + 写」并存的场景，而不是纯写压测里。
 
@@ -50,8 +49,7 @@ etcd server 用 [Raft 共识算法](https://raft.github.io)做数据复制。Raf
 
 在网络分区时，这个问题更具破坏性：分区节点一旦恢复连接，就可能触发 leader 重选。为解决这个问题，etcd Raft 通过 [pre-vote 特性](https://github.com/etcd-io/etcd/pull/9352)引入了新的节点状态 **pre-candidate**。pre-candidate 先询问其他 server：我的数据是否足够新、值得你们投票？只有拿到多数票，它才递增自己的 term 并启动选举。这个额外阶段总体上提升了 leader 选举的健壮性，也有助于 leader 只要与多数 peer 保持连通就能稳定在位。
 
-{{< figure src="/images/posts/kubernetes/296-announcing-etcd-3-4/01-prevote.svg"
-    caption="Pre-Vote 的四个阶段：follower 选举超时后先进入 pre-candidate，只做预投票、不改 term；拿到多数同意才 term++ 变成真正的 candidate。" >}}
+![Pre-Vote 的四个阶段：follower 选举超时后先进入 pre-candidate，只做预投票、不改 term；拿到多数同意才 term++ 变成真正的 candidate。](/images/posts/kubernetes/296-announcing-etcd-3-4/01-prevote.svg)
 
 同样，当一个重启中的节点没能及时收到 leader 心跳时（例如网络缓慢），etcd 的可用性也会受影响，因为它会触发 leader 选举。此前 etcd 在 server 启动时快进选举 tick，只给 leader 选举留一个 tick。举个例子，当选举超时为 1 秒时，follower 只等 100 毫秒就会因等不到 leader 联系而启动选举。这通过省去等待完整选举超时来加速 server 的初次启动（例如选举在 100 毫秒内触发，而不是 1 秒）。快进选举 tick 对选举超时更大的跨数据中心部署也有用。然而在很多情况下，可用性比初次 leader 选举的速度更关键。为了让重新加入的节点带来更好的可用性，etcd 现在[调整选举 tick](https://github.com/etcd-io/etcd/pull/9415) 时保留不止一个 tick，从而给 leader 更多时间来避免一次破坏性的重启。
 
@@ -67,8 +65,7 @@ etcd server 用 [Raft 共识算法](https://raft.github.io)做数据复制。Raf
 
 为解决这类失败模式，etcd 引入了[新的节点状态 Learner](https://github.com/etcd-io/etcd/issues/10537)：它以非投票成员的身份加入集群，直到追平 leader 日志前都不参与投票。这意味着 learner 仍然接收 leader 的全部更新，但不计入 quorum —— 而 quorum 正是 leader 用来评估 peer 活跃度的依据。learner 在被提升之前只充当备用节点。这种对 quorum 要求的放宽，为成员重配置期间提供了更好的可用性与运维安全性。
 
-{{< figure src="/images/posts/kubernetes/296-announcing-etcd-3-4/02-learner.svg"
-    caption="成员变更的两种做法：没有 learner 时，新成员一加入就改变 quorum 并抢占 leader 带宽；有 learner 时，它先以非投票身份追平日志，再被提升，quorum 全程不变。" >}}
+![成员变更的两种做法：没有 learner 时，新成员一加入就改变 quorum 并抢占 leader 带宽；有 learner 时，它先以非投票身份追平日志，再被提升，quorum 全程不变。](/images/posts/kubernetes/296-announcing-etcd-3-4/02-learner.svg)
 
 > 💡 **译注**：learner 的价值不在「多一个只读副本」，而在**把 quorum 变更推迟到风险最低的时刻**。Raft 的 quorum 是按成员总数算的，3 节点集群加第 4 个成员时，quorum 从 2 变成 3——如果新节点还没同步好就宕机，集群可能只剩 2 个健康节点，刚好凑不齐 3。learner 不计入总数，所以「加节点」这件事在追平之前对 quorum 完全透明；这也是为什么安全做法永远是「先以 learner 加入 → 追平 → promote」，而不是直接 `member add`。
 

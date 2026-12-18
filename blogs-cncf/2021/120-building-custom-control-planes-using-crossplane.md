@@ -124,7 +124,7 @@ Crossplane 提供了组合托管资源的机制，用户可以声明式地创建
 
 下图示意这些 Crossplane 资源在一个 Kubernetes 集群里可能是什么样子。XRD 是集群作用域的，并有 Composition 来满足它。这些 XRD 各自提供一个 XRC，XRC 是命名空间作用域的。提供 XRC 是可选的，目的是让用户能在自己的命名空间里创建 XR。XRD 也在集群作用域引用一个托管资源，以便 XRC 可以使用它。
 
-{{< figure src="/images/posts/cncf/120-building-custom-control-planes-using-crossplane/01-abstraction-layers.svg" caption="Crossplane 的分层：业务方在命名空间写 Claim，集群级 XR 由 XRD 定义，Composition 把 XR 的字段 patch 进 provider 提供的托管资源，最终落到云厂商 API。" >}}
+![Crossplane 的分层：业务方在命名空间写 Claim，集群级 XR 由 XRD 定义，Composition 把 XR 的字段 patch 进 provider 提供的托管资源，最终落到云厂商 API。](/images/posts/cncf/120-building-custom-control-planes-using-crossplane/01-abstraction-layers.svg)
 
 我们用一个快速示例来更好地理解这些概念。我们会为 PostgreSQL 数据库创建一个 `CompositePostgreSQLInstance` XRD，再写一个满足该 XRD 的 Composition，然后看看怎么使用随之创建的 XRC。
 

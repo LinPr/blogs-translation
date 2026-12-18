@@ -60,8 +60,7 @@
 
 在软件级隔离下，被隔离的工作负载跑在用户空间内，使用一个专门的应用内核 **Sentry** 来拦截并处理系统调用。microVM 的 guest OS/VM 则利用硬件级虚拟化扩展，直接跑在物理 CPU 核上。运行在用户空间/命名空间中（即软件级隔离），是像 gVisor 这类系统的一种设计选择。
 
-{{< figure src="/images/posts/cncf/1642-isolation-security-scale/01-sandbox-stack.svg"
-    caption="Agent Substrate 的层级关系：kagent 提供运行时与声明式入口，ateapi 控制面管理 Actor，Actor 承载在 Worker（Pod）之内；隔离边界由 gVisor 的用户态 Sentry 或 microVM 的硬件虚拟化提供。" >}}
+![Agent Substrate 的层级关系：kagent 提供运行时与声明式入口，ateapi 控制面管理 Actor，Actor 承载在 Worker（Pod）之内；隔离边界由 gVisor 的用户态 Sentry 或 microVM 的硬件虚拟化提供。](/images/posts/cncf/1642-isolation-security-scale/01-sandbox-stack.svg)
 
 > 💡 **译注**：为什么「止步于内核」是关键分界线？普通容器共享宿主内核，一个内核漏洞就是一次逃逸，因此容器只能算「资源隔离」而非「安全边界」。gVisor 的做法是把系统调用截下来由用户态 Sentry 自己实现，内核攻击面从宿主内核缩到了 Sentry；microVM 则干脆给每个工作负载一个真内核，用硬件虚拟化兜底。前者启动快、开销小，后者边界更硬、代价更高——这也解释了为什么 Substrate 把两者都留着，而不是二选一。
 

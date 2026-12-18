@@ -26,7 +26,7 @@ podresources API 是由 kubelet 在节点本地提供的一个 API，用于暴�
 
 ## 它解决了什么问题？
 
-kubelet 可以为容器分配独占资源，比如 [CPU——授予对完整核心的独占访问](/docs/tasks/administer-cluster/cpu-management-policies/)，或者[内存——内存区域或 hugepages](/docs/tasks/administer-cluster/memory-manager/)。需要高性能、低延迟（或两者兼有）的工作负载会利用这些特性。kubelet 还可以[把设备分配给容器](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)。这些实现独占分配的特性统一被称为「资源管理器」（resource managers）。
+kubelet 可以为容器分配独占资源，比如 [CPU——授予对完整核心的独占访问](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/)，或者[内存——内存区域或 hugepages](https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/)。需要高性能、低延迟（或两者兼有）的工作负载会利用这些特性。kubelet 还可以[把设备分配给容器](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)。这些实现独占分配的特性统一被称为「资源管理器」（resource managers）。
 
 如果没有 podresources 这样的 API，了解资源分配情况的唯一办法就是读取资源管理器使用的状态文件。这虽然出于无奈，但问题在于这些文件的路径和格式都属于内部实现细节。尽管它们非常稳定，项目仍保留随意更改的权利。因此，消费状态文件的内容既脆弱也不受支持，正在这样做的项目被建议考虑迁移到 podresources API 或其他受支持的 API。
 
@@ -34,7 +34,7 @@ kubelet 可以为容器分配独占资源，比如 [CPU——授予对完整核�
 
 ## API 概览
 
-podresources API [最初是为了支持设备监控而提出的](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources)。要让监控代理工作，一个关键前提是能内省由 kubelet 执行的设备分配情况。服务于这一目的正是该 API 的初衷。API 的第一个迭代只实现了一个函数 `List`，用于返回设备与容器之间分配关系的信息。该 API 目前被 [multus CNI](https://github.com/k8snetworkplumbingwg/multus-cni) 和 [GPU 监控工具](https://github.com/NVIDIA/dcgm-exporter) 使用。
+podresources API [最初是为了支持设备监控而提出的](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources)。要让监控代理工作，一个关键前提是能内省由 kubelet 执行的设备分配情况。服务于这一目的正是该 API 的初衷。API 的第一个迭代只实现了一个函数 `List`，用于返回设备与容器之间分配关系的信息。该 API 目前被 [multus CNI](https://github.com/k8snetworkplumbingwg/multus-cni) 和 [GPU 监控工具](https://github.com/NVIDIA/dcgm-exporter) 使用。
 
 自诞生以来，podresources API 的覆盖范围从设备管理器扩展到其他资源管理器。从 Kubernetes 1.20 开始，`List` API 还会报告 CPU 核与内存区域（包括 hugepages）；该 API 也会报告设备的 NUMA 局部性，而 CPU 和内存的局部性可以从系统中推断出来。
 
@@ -82,8 +82,7 @@ spec:
         name: host-podresources
 ```
 
-{{< figure src="/images/posts/kubernetes/529-kubelet-podresources-api-ga/01-api-topology.svg"
-    caption="podresources API 只活在节点本地：kubelet 通过 socket 把独占分配结果暴露给同节点的监控代理与 NUMA 感知调度插件，不存在跨节点的中心端点。" >}}
+![podresources API 只活在节点本地：kubelet 通过 socket 把独占分配结果暴露给同节点的监控代理与 NUMA 感知调度插件，不存在跨节点的中心端点。](/images/posts/kubernetes/529-kubelet-podresources-api-ga/01-api-topology.svg)
 
 希望你能觉得以编程方式消费 podresources API 是一件直截了当的事。kubelet API 包提供了协议文件和 Go 类型定义；不过项目目前还未提供客户端包，现有代码不应被直接使用。[推荐](https://github.com/kubernetes/kubernetes/blob/v1.28.0-rc.0/pkg/kubelet/apis/podresources/client.go#L32)的做法是在你自己的项目中重新实现客户端，把相关函数复制粘贴过去——例如 multus 项目就是[这么做的](https://github.com/k8snetworkplumbingwg/multus-cni/blob/v4.0.2/pkg/kubeletclient/kubeletclient.go)。
 

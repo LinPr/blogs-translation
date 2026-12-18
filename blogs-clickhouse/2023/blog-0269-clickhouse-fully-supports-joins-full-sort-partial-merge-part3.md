@@ -89,7 +89,7 @@ ClickHouse 版本的 sort-merge join 提供了若干性能优化。
 
 ![full_sorting_merge_1.png](https://clickhouse.com/uploads/full_sorting_merge_1_ff88fa186c.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0269-clickhouse-fully-supports-joins-full-sort-partial-merge-part3/01-flow.svg" caption="全排序归并连接的两阶段结构：先并行流入、按块排序、溢写磁盘，再单流归并两条有序流并识别匹配。" >}}
+![全排序归并连接的两阶段结构：先并行流入、按块排序、溢写磁盘，再单流归并两条有序流并识别匹配。](/images/posts/clickhouse/blog-0269-clickhouse-fully-supports-joins-full-sort-partial-merge-part3/01-flow.svg)
 
 ① 右表的所有数据被 2 个流阶段（因为 `max_threads = 2`）[按块](https://clickhouse.com/docs/en/operations/settings/settings#setting-max_block_size)并行流式读入内存。两个并行排序阶段按 join key 列的值对每个流入块内部的行排序。这些已排序的块被两个并行溢写阶段写到[临时存储](https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#tmp-path)。
 
@@ -704,7 +704,7 @@ SETTINGS max_threads = 2, join_algorithm = 'full_sorting_merge', max_rows_in_set
 
 注意如果左表的[物理行序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)与 join key 排序顺序一致，那么这种基于 min-max 索引跳过不匹配右表块的做法最为有效。
 
-{{< figure src="/images/posts/clickhouse/blog-0269-clickhouse-fully-supports-joins-full-sort-partial-merge-part3/02-partial.svg" caption="部分归并连接的 build/scan 两阶段：右表整体外部排序并附带 min-max 索引落盘，左表按块在内存排序后逐块与右表块归并匹配。" >}}
+![部分归并连接的 build/scan 两阶段：右表整体外部排序并附带 min-max 索引落盘，左表按块在内存排序后逐块与右表块归并匹配。](/images/posts/clickhouse/blog-0269-clickhouse-fully-supports-joins-full-sort-partial-merge-part3/02-partial.svg)
 
 然而，当左表的数据块中 join key 值呈某种一般分布时，使用部分归并连接算法的代价最高。因为如果左表每个块都包含一般分布的 join key 值的一大子集，那么右表已排序块的 min-max 索引就帮不上忙，两个表的块之间实际上形成笛卡尔积：左表每个块都要从磁盘加载一大批右表已排序块。
 

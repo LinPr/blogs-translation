@@ -197,8 +197,7 @@ K3s 会生成两个重要的文件，我们按需修改它们：
 
 下图说明了 GPU 能力到底要在哪一层接上：
 
-{{< figure src="/images/posts/cncf/117-run-an-edge-ai-k3s-cluster-on-nvidia-jetson-nano-boards/01-gpu-stack.svg"
-    caption="GPU 透传是一条自下而上的链：L4T 提供驱动与 CUDA，nvidia-container-runtime 负责注入设备节点，containerd 的配置决定是否启用它，K3s/Kubernetes 只是最后按 CRI 消费。" >}}
+![GPU 透传是一条自下而上的链：L4T 提供驱动与 CUDA，nvidia-container-runtime 负责注入设备节点，containerd 的配置决定是否启用它，K3s/Kubernetes 只是最后按 CRI 消费。](/images/posts/cncf/117-run-an-edge-ai-k3s-cluster-on-nvidia-jetson-nano-boards/01-gpu-stack.svg)
 
 **Agent 节点**
 

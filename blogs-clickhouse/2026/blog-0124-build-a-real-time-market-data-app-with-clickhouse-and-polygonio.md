@@ -156,7 +156,7 @@ ORDER BY (sym, t - (t % 60000));
 
 下面这个精简的批处理类展示了写入路径。创建一个 `TickBatcher`，把收到的 WebSocket 帧连同上面的认证处理一起交给它的 `handleMessage` 方法。在 `await close()` 之前要先停止接收消息。完整的示例还加上了有界并发插入、重连处理、关闭超时和指标。两者都用同步插入，因此成功就意味着 ClickHouse 已确认写入。
 
-{{< figure src="/images/posts/clickhouse/blog-0124-build-a-real-time-market-data-app-with-clickhouse-and-polygonio/01-flow.svg" caption="行情数据链路：Massive 的 WebSocket 推送 T./Q. 帧，Node.js 侧攒批后以 JSONEachRow 同步写入 ClickHouse，再由浏览器查询接口取聚合结果绘图。" >}}
+![行情数据链路：Massive 的 WebSocket 推送 T./Q. 帧，Node.js 侧攒批后以 JSONEachRow 同步写入 ClickHouse，再由浏览器查询接口取聚合结果绘图。](/images/posts/clickhouse/blog-0124-build-a-real-time-market-data-app-with-clickhouse-and-polygonio/01-flow.svg)
 
 ```javascript
 const { createClient } = require("@clickhouse/client");

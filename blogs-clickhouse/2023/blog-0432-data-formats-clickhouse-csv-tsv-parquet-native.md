@@ -30,7 +30,7 @@
 
 ClickHouse 支持几乎所有已知的文本与二进制数据格式。这让它能轻松接入几乎任何现有的数据管道，从而用上 ClickHouse 的优势。
 
-{{< figure src="/images/posts/clickhouse/blog-0432-data-formats-clickhouse-csv-tsv-parquet-native/01-flow.svg" caption="格式选择的分岔：同一份本地数据按「文本 / 二进制 / Apache 列式 / SQL dump」四条路径进 ClickHouse，路径不同则解析成本、体积和可移植性各异。" >}}
+![格式选择的分岔：同一份本地数据按「文本 / 二进制 / Apache 列式 / SQL dump」四条路径进 ClickHouse，路径不同则解析成本、体积和可移植性各异。](/images/posts/clickhouse/blog-0432-data-formats-clickhouse-csv-tsv-parquet-native/01-flow.svg)
 
 ### 标准文本格式
 

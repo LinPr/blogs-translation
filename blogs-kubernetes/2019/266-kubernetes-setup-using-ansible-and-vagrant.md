@@ -45,8 +45,7 @@ Ansible 是一个基础设施自动化引擎，自动化软件配置管理。它
 
 我们将搭建一个 Kubernetes 集群，包含一个 master 和两个 worker 节点。所有节点都运行 Ubuntu Xenial 64 位系统，用 Ansible playbook 完成预置。
 
-{{< figure src="/images/posts/kubernetes/266-kubernetes-setup-using-ansible-and-vagrant/01-provision-flow.svg"
-    caption="从 vagrant up 到节点就绪的顺序：Vagrant 负责造机器，Ansible 负责机器里的每一步，join 命令是 master 交给 worker 的唯一凭证。" >}}
+![从 vagrant up 到节点就绪的顺序：Vagrant 负责造机器，Ansible 负责机器里的每一步，join 命令是 master 交给 worker 的唯一凭证。](/images/posts/kubernetes/266-kubernetes-setup-using-ansible-and-vagrant/01-provision-flow.svg)
 
 #### 步骤 1：创建 Vagrantfile
 

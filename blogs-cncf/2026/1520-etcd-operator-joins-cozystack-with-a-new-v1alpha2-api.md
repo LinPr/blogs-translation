@@ -28,8 +28,7 @@
 
 operator 通过两个资源管理 etcd 集群：`EtcdCluster` 描述集群的期望状态（副本数、etcd 版本、存储参数、TLS、认证、etcd 调优参数），`EtcdMember` 则由 operator 为每个集群成员自行创建，并拥有该成员的 Pod 与 PVC。与常见方案不同，operator 不使用 StatefulSet——每个成员的 Pod 与 PVC 都是独立调谐的，集群成员关系的变更走 etcd 的 Membership API：新成员以 learner 身份加入（`MemberAdd`），随后被提升为投票成员（`MemberPromote`）；移除成员时执行一次优雅的 quorum 退出（`MemberRemove`）；暂停集群则会保留成员身份。这套架构的来由在 [concepts.md](https://github.com/cozystack/etcd-operator/blob/main/docs/concepts.md) 中有详细说明。
 
-{{< figure src="/images/posts/cncf/1520-etcd-operator-joins-cozystack-with-a-new-v1alpha2-api/01-resources.svg"
-    caption="资源关系：EtcdCluster 只描述期望状态，controller 为每个成员生成一份 EtcdMember，由后者拥有 Pod 与 PVC；成员进出通过 etcd 原生 Membership API 完成，而不是靠 StatefulSet 的序号约定。" >}}
+![资源关系：EtcdCluster 只描述期望状态，controller 为每个成员生成一份 EtcdMember，由后者拥有 Pod 与 PVC；成员进出通过 etcd 原生 Membership API 完成，而不是靠 StatefulSet 的序号约定。](/images/posts/cncf/1520-etcd-operator-joins-cozystack-with-a-new-v1alpha2-api/01-resources.svg)
 
 > 💡 **译注**：为什么不直接用 StatefulSet？StatefulSet 给的是「序号 + 稳定网络标识」，它并不理解 etcd 的 quorum 语义——扩容时新 Pod 会在没有任何成员关系协商的情况下先跑起来，缩容时也是先删 Pod 再谈成员移除，中间窗口里 quorum 可能已经不安全。直接驱动 Membership API 的好处是把「加入 / 提升 / 移除」变成 operator 可以排序、可以等待、可以重试的显式步骤：learner 先把日志追平再提升，移除前先确认剩余成员仍构成多数派。代价是 operator 要自己维护 Pod、PVC 和 PDB，这也是它用 `EtcdMember` 承担 owner 角色的原因。
 

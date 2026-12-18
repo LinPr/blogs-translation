@@ -24,7 +24,7 @@
 
 这个版本为 Grafana Agent 带来了一批新的集成，以及面向 Grafana Agent Flow 的新组件，让你能轻松监控关键基础设施。
 
-我们也很高兴地宣布，Flow 不再处于 beta 阶段。Flow [于去年秋天推出](/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，是一种新的配置模式，让 Grafana Agent 更易用、也更强。在本次发布中，Flow 让 Grafana Agent 与 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt)（OTel）100% 兼容，从而支持由 OTel 的 metrics、logs、traces 驱动、由 OpenTelemetry Protocol（OTLP）传输的应用可观测性。
+我们也很高兴地宣布，Flow 不再处于 beta 阶段。Flow [于去年秋天推出](https://grafana.com/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，是一种新的配置模式，让 Grafana Agent 更易用、也更强。在本次发布中，Flow 让 Grafana Agent 与 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt)（OTel）100% 兼容，从而支持由 OTel 的 metrics、logs、traces 驱动、由 OpenTelemetry Protocol（OTLP）传输的应用可观测性。
 
 本文会深入介绍 Grafana Agent v0.32 里的所有最新变化。
 
@@ -34,25 +34,25 @@
 
 本次发布新增了若干集成。现在你可以监控：
 
-- Oracle Database：使用内置的 [oracledb\_exporter](/docs/agent/latest/configuration/integrations/oracledb-config/?pg=blog&plcmt=body-txt)
-- MS SQL Server：使用 [mssql 集成](/docs/agent/latest/configuration/integrations/mssql-config/?pg=blog&plcmt=body-txt)
-- AWS CloudWatch Metrics：使用 [cloudwatch\_exporter](/docs/agent/latest/configuration/integrations/cloudwatch-exporter-config/?pg=blog&plcmt=body-txt)
-- Azure Monitor Metrics：使用 [azure\_exporter](/docs/agent/latest/configuration/integrations/azure-exporter-config/?pg=blog&plcmt=body-txt)
-- GCP Cloud Monitoring Metrics：使用 [gcp\_exporter](/docs/agent/latest/configuration/integrations/gcp-exporter-config/?pg=blog&plcmt=body-txt)
+- Oracle Database：使用内置的 [oracledb\_exporter](https://grafana.com/docs/agent/latest/configuration/integrations/oracledb-config/?pg=blog&plcmt=body-txt)
+- MS SQL Server：使用 [mssql 集成](https://grafana.com/docs/agent/latest/configuration/integrations/mssql-config/?pg=blog&plcmt=body-txt)
+- AWS CloudWatch Metrics：使用 [cloudwatch\_exporter](https://grafana.com/docs/agent/latest/configuration/integrations/cloudwatch-exporter-config/?pg=blog&plcmt=body-txt)
+- Azure Monitor Metrics：使用 [azure\_exporter](https://grafana.com/docs/agent/latest/configuration/integrations/azure-exporter-config/?pg=blog&plcmt=body-txt)
+- GCP Cloud Monitoring Metrics：使用 [gcp\_exporter](https://grafana.com/docs/agent/latest/configuration/integrations/gcp-exporter-config/?pg=blog&plcmt=body-txt)
 
 ## 新增 Flow 组件
 
 除了上面这些新集成，Grafana Agent v0.32 还为已有的 exporter 增加了一批 Flow 组件：
 
-- [prometheus.exporter.apache](/docs/agent/latest/flow/reference/components/prometheus.exporter.apache/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.consul](/docs/agent/latest/flow/reference/components/prometheus.exporter.consul/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.github](/docs/agent/latest/flow/reference/components/prometheus.exporter.github/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.process](/docs/agent/latest/flow/reference/components/prometheus.exporter.process/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.redis](/docs/agent/latest/flow/reference/components/prometheus.exporter.redis/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.apache](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.apache/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.consul](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.consul/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.github](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.github/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.process](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.process/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.redis](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.redis/?pg=blog&plcmt=body-txt)
 
-近期我们还会加入更多 Flow 组件，敬请期待！在那之前，可以在[文档](/docs/agent/latest/flow/reference/components/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)中了解 Grafana Agent Flow 现有的组件。
+近期我们还会加入更多 Flow 组件，敬请期待！在那之前，可以在[文档](https://grafana.com/docs/agent/latest/flow/reference/components/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)中了解 Grafana Agent Flow 现有的组件。
 
-我们还准备了一批 [Grafana Agent Flow 教程](/docs/agent/latest/flow/tutorials/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)供参考。你也可以看看 [Grafana Agent Flow 文档](/docs/agent/next/flow/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，或直接读[配置语言参考](/docs/agent/latest/flow/config-language/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，对它有更完整的认识。
+我们还准备了一批 [Grafana Agent Flow 教程](https://grafana.com/docs/agent/latest/flow/tutorials/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)供参考。你也可以看看 [Grafana Agent Flow 文档](https://grafana.com/docs/agent/next/flow/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，或直接读[配置语言参考](https://grafana.com/docs/agent/latest/flow/config-language/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text)，对它有更完整的认识。
 
 ## 用 Flow 监控 Firefox 的系统占用
 
@@ -95,13 +95,13 @@ prometheus.remote_write "default" {
 
 各组件按引用串成一条管道：
 
-{{< figure src="/images/posts/grafana/1137-grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more/01-flow-pipeline.svg" caption="Flow 管道：exporter 暴露 targets，scrape 抓取后通过 forward_to 交给 remote_write，最后用 basic_auth 授权写入 Grafana Cloud；箭头上的标注就是连接两端的字段名。" >}}
+![Flow 管道：exporter 暴露 targets，scrape 抓取后通过 forward_to 交给 remote_write，最后用 basic_auth 授权写入 Grafana Cloud；箭头上的标注就是连接两端的字段名。](/images/posts/grafana/1137-grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more/01-flow-pipeline.svg)
 
 > 💡 **译注**：这段配置最能说明 Flow 的「引用」模型——`prometheus.scrape` 的 `targets` 直接指向 `prometheus.exporter.process.example.targets`，`forward_to` 指向 remote_write 的 receiver，组件之间靠表达式引用连成有向图，而不是靠顺序或全局变量。所以改采集目标只需要改引用的一端，不会像静态 YAML 那样在几处重复同一份地址。
 
 ## 进一步了解 Grafana Agent
 
-关于本次发布的更多信息，请参阅 [Grafana Agent 文档](/docs/agent/latest/?pg=blog&plcmt=body-txt)，或查看 [Grafana Agent 升级指南](/docs/agent/v0.32/upgrade-guide/?pg=blog&plcmt=body-txt)。
+关于本次发布的更多信息，请参阅 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，或查看 [Grafana Agent 升级指南](https://grafana.com/docs/agent/v0.32/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 请注意本次发布中的一些[破坏性变更](https://github.com/grafana/agent/blob/v0.32.0/CHANGELOG.md#breaking-changes)，包括：
 
@@ -110,11 +110,11 @@ prometheus.remote_write "default" {
 - 此前以 `prometheus.integration.*` 为前缀的 Flow 组件已重命名为 `prometheus.exporter.*`。为了去掉冗余，这些组件同时去掉了 `_exporter` 后缀。例如，内嵌 `apache_exporter` 的组件现在叫 `prometheus.exporter.apache`。
 - 32 位 ARMv6 构建的 Flow UI 支持已被临时移除。这些产物预计在下个版本重新支持。
 
-更多信息请参阅 [Grafana Agent 文档](/docs/agent/latest/?pg=blog&plcmt=body-txt)。
+更多信息请参阅 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)。
 
 和往常一样，我们很乐意听到你的反馈，欢迎来 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-agent-v0-32-release-new-integrations-with-oracle-aws-microsoft-azure-and-more&plcmt=in-text) 聊聊，或直接看 [Agent 仓库](https://github.com/grafana/agent)。期待你的评论与建议！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

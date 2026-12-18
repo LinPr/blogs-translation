@@ -56,8 +56,7 @@ trace 上报必须是非阻塞的。工具执行永远不应该等着向 trace �
 
 下图是一个会话按用途拆分出的三条出口，以及各自该装什么：
 
-{{< figure src="/images/posts/cncf/1564-you-cant-debug-what-you-cant-see-observability-for-ai-agents/01-signals.svg"
-    caption="同一个 agent 会话的三条遥测出口：全量细节进 trace 后端，有界指标进 Prometheus，不可改写的记录进审计日志。" >}}
+![同一个 agent 会话的三条遥测出口：全量细节进 trace 后端，有界指标进 Prometheus，不可改写的记录进审计日志。](/images/posts/cncf/1564-you-cant-debug-what-you-cant-see-observability-for-ai-agents/01-signals.svg)
 
 ### 2. 成本 —— 单位经济学问题
 
@@ -72,8 +71,7 @@ token 成本就是 agent 的单位经济学。你需要在两个层次上有可�
 
 **告警：** 当单个会话的成本超过该 agent 滚动平均成本的某个倍数时告警。这能抓住那些更慢的异常——幻觉螺旋、模型路由错误、上下文逐渐累积——它们会从硬性上限的缝隙里溜过去。
 
-{{< figure src="/images/posts/cncf/1564-you-cant-debug-what-you-cant-see-observability-for-ai-agents/02-defense-layers.svg"
-    caption="三层投入的顺序：请求发出前拦住死循环，事后按滚动均值抓慢速异常，最后靠自动化复盘把人工注意力集中到被标记的会话上。" >}}
+![三层投入的顺序：请求发出前拦住死循环，事后按滚动均值抓慢速异常，最后靠自动化复盘把人工注意力集中到被标记的会话上。](/images/posts/cncf/1564-you-cant-debug-what-you-cant-see-observability-for-ai-agents/02-defense-layers.svg)
 
 ### 3. 审计 —— 不可改写的记录
 

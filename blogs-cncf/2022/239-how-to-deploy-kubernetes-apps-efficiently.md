@@ -92,8 +92,7 @@ Kubernetes 提供几种不同的 service 配置，让你管理容器如何公开
 
 配置 Ingress controller 比其他方法更复杂，但它让你对每个容器和集群的网络流量有远超其它的控制力。
 
-{{< figure src="/images/posts/cncf/239-how-to-deploy-kubernetes-apps-efficiently/01-exposure.svg"
-    caption="NodePort 与 LoadBalancer 是 Service 的两种类型，做的是四层直通；Ingress 则不是 Service，而是前置的一层七层路由器——它按 Host 与 Path 分流，因此能把多个服务的入口收敛到一条。" >}}
+![NodePort 与 LoadBalancer 是 Service 的两种类型，做的是四层直通；Ingress 则不是 Service，而是前置的一层七层路由器——它按 Host 与 Path 分流，因此能把多个服务的入口收敛到一条。](/images/posts/cncf/239-how-to-deploy-kubernetes-apps-efficiently/01-exposure.svg)
 
 ## 使用静态 IP，并把外部服务路由到内部服务
 

@@ -30,16 +30,16 @@
 
 **你在 Grafana Labs 做什么？**
 
-我是 Observability squad 的前端工程师，大部分时间都花在 [Explore](/docs/grafana/latest/features/explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text) 这个功能上。给不了解的人解释一下：Explore 专注于基础设施监控与事故响应，让你可以往 metrics、logs、traces 里继续深挖，找到问题的根因。我参与过的部分包括：
+我是 Observability squad 的前端工程师，大部分时间都花在 [Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text) 这个功能上。给不了解的人解释一下：Explore 专注于基础设施监控与事故响应，让你可以往 metrics、logs、traces 里继续深挖，找到问题的根因。我参与过的部分包括：
 
-- [Explore 里的查询历史（query history）](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text)
-- [日志详情视图（log details view）](/docs/grafana/latest/features/explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text#labels-and-parsed-fields)
+- [Explore 里的查询历史（query history）](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text)
+- [日志详情视图（log details view）](https://grafana.com/docs/grafana/latest/features/explore/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text#labels-and-parsed-fields)
 
 > 💡 **译注**：Explore 和 dashboard 是两种不同的使用姿势，而不是新旧替代关系。dashboard 是「已知要看什么」，面板和查询都提前编排好、反复复用；Explore 是「还不知道问题在哪」，从零开始试查询、逐层下钻，用完即走、不保存。正因为不保存，query history 才有意义——它把「试过的查询」这条临时线索留下来，事故复盘时可以直接翻回去看当时查了什么，而不用凭记忆重写一遍 PromQL 或 LogQL。
 
 **你为哪些开源项目做贡献？**
 
-主要是 [Grafana](/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text) 项目。除此之外，我也给 [Prometheus](https://prometheus.io/) 的文档贡献过内容。
+主要是 [Grafana](https://grafana.com/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text) 项目。除此之外，我也给 [Prometheus](https://prometheus.io/) 的文档贡献过内容。
 
 **你的 GitHub 和 Twitter 账号是？**
 
@@ -51,7 +51,7 @@
 
 **你最喜欢的新玩意或科技玩具是什么？**
 
-自从加入 Grafana，我真的迷上了监控身边的世界。我用 Home Assistant 给家里搭了一套监控，用来看空气质量和家电的用电情况。上个月我又把它推进了一步：用各种传感器、一块 ESP32 开发板和 Arduino 做了一套酸面团发酵监控系统。照着我的[分步指南](/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text)，你也可以轻松搭一套。我现在还在琢磨一个监控植物的项目。🌱 作为这个领域的新人，我觉得用有趣的项目来学习是个很好的方式。
+自从加入 Grafana，我真的迷上了监控身边的世界。我用 Home Assistant 给家里搭了一套监控，用来看空气质量和家电的用电情况。上个月我又把它推进了一步：用各种传感器、一块 ESP32 开发板和 Arduino 做了一套酸面团发酵监控系统。照着我的[分步指南](https://grafana.com/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=meet-the-grafana-labs-team-ivana-huckova-a-frontend-engineer-working-on-grafana-explore&plcmt=in-text)，你也可以轻松搭一套。我现在还在琢磨一个监控植物的项目。🌱 作为这个领域的新人，我觉得用有趣的项目来学习是个很好的方式。
 
 **有喜欢的播客吗？**
 

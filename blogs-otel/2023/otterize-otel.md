@@ -43,7 +43,7 @@ Otterize network mapper 是一个独立的 Kubernetes 工具，能够构建基�
 
 [ServiceNow Cloud Observability](https://www.servicenow.com/products/observability.html)（原 Lightstep）的团队[近期为 network mapper 贡献了 OpenTelemetry 导出支持](https://github.com/otterize/network-mapper/pull/141)。这意味着你现在可以使用 network mapper 生成基础设施的网络拓扑图，并将 OpenTelemetry 数据导出到 Grafana Tempo 实例，从而查看服务关系图，而无需对集群中已部署的服务做任何改动。
 
-![A screenshot showing a Grafana Tempo service graph](otterize-otel.png)
+![A screenshot showing a Grafana Tempo service graph](<https://opentelemetry.io/blog/2023/otterize-otel/otterize-otel.png)
 
 这个集成非常简单：OpenTelemetry SDK 易于使用，与 network mapper 现有代码完美契合。
 

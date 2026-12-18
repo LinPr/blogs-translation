@@ -53,8 +53,7 @@
 
 [深入了解整个框架](https://github.com/cncf/tag-security/blob/main/supply-chain-security/supply-chain-security-paper/secure-supply-chain-assessment.md)，但不要止步于此！
 
-{{< figure src="/images/posts/cncf/806-is-your-supply-chain-secure-double-check-with-our-framework/01-four-areas.svg"
-    caption="框架的四个面是串联而非并列的：上游任何一环没有可验证的产出，下游的签名和扫描都会失去意义。" >}}
+![框架的四个面是串联而非并列的：上游任何一环没有可验证的产出，下游的签名和扫描都会失去意义。](/images/posts/cncf/806-is-your-supply-chain-secure-double-check-with-our-framework/01-four-areas.svg)
 
 6 月 26–27 日来西雅图参加 [CloudNativeSecurityCon North America 2024](https://events.linuxfoundation.org/cloudnativesecuritycon-north-america/)，向云原生安全各个领域的专家学习并交流。
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-断裂点测试是一种旨在找出系统极限的[负载测试](/load-testing/?pg=breakpoint-testing&plcmt=in-text)。你可能想了解这些极限，原因包括：（全文分 4 个小节展开。）
+断裂点测试是一种旨在找出系统极限的[负载测试](https://grafana.com/load-testing/?pg=breakpoint-testing&plcmt=in-text)。你可能想了解这些极限，原因包括：（全文分 4 个小节展开。）
 
 ---
 
@@ -30,7 +30,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-断裂点测试是另一种[负载测试类型](/load-testing/types-of-load-testing/?pg=breakpoint-testing&plcmt=in-text)，并没有明确的命名共识。在某些测试语境中，它也被称为 *capacity*、*point load* 与 *limit testing*。
+断裂点测试是另一种[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=breakpoint-testing&plcmt=in-text)，并没有明确的命名共识。在某些测试语境中，它也被称为 *capacity*、*point load* 与 *limit testing*。
 
 ## 什么时候跑断裂点测试
 
@@ -62,11 +62,11 @@
 
 断裂点测试很直接。负载缓慢爬升到相当高的水平，没有平台期、降载期或其他阶段，而且通常在到达指示点之前就已经失败。
 
-k6 提供两种提升活动量的方式：增加 VU 或提升吞吐量（[开放模型与封闭模型](/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/?pg=blog&plcmt=body-txt)）。与其他负载测试类型不同 —— 那些类型应在系统退化到某一点时停下 —— 断裂点测试的负载即使在系统开始退化时也会继续上升。因此建议对断裂点测试使用 [ramping-arrival-rate](/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate/?pg=blog&plcmt=body-txt)。
+k6 提供两种提升活动量的方式：增加 VU 或提升吞吐量（[开放模型与封闭模型](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/?pg=blog&plcmt=body-txt)）。与其他负载测试类型不同 —— 那些类型应在系统退化到某一点时停下 —— 断裂点测试的负载即使在系统开始退化时也会继续上升。因此建议对断裂点测试使用 [ramping-arrival-rate](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ramping-arrival-rate/?pg=blog&plcmt=body-txt)。
 
 测试持续提升负载或 VU，直到抵达定义的断裂点或系统极限，此时测试停止或被中止。
 
-下面是开源[负载测试工具](/load-testing/load-testing-tools/?pg=breakpoint-testing&plcmt=in-text) Grafana k6 的测试脚本：
+下面是开源[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=breakpoint-testing&plcmt=in-text) Grafana k6 的测试脚本：
 
 
 ```
@@ -97,7 +97,7 @@ export default () => {
 测试必须在完成计划执行之前被停止。你可以手动停止，也可以用 threshold 停止：
 
 - 要在 CLI 中手动停止 k6，在 Linux 或 Windows 上按 `Ctrl`+`C`，在 Mac 上按 `Command`+`.`。
-- 要用 threshold 停止测试，必须把 abortOnFail 定义为 true。详情请参考 [Thresholds](/docs/k6/latest/using-k6/thresholds/?pg=blog&plcmt=body-txt)。
+- 要用 threshold 停止测试，必须把 abortOnFail 定义为 true。详情请参考 [Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=blog&plcmt=body-txt)。
 
 下图把断裂点测试的负载曲线与「停止条件」画在一起：
 
@@ -140,7 +140,7 @@ export default () => {
 
 > 💡 **译注**：断裂点测试在弹性云上极易失效，因为云会自动扩容，你压出来的不是应用极限而是配额上限 —— 更糟的是账单会先撞到极限。所以文中强调要关掉 elasticity。另外这里用 `ramping-arrival-rate` 而不是 VU 模式的原因在于 open model：即便被测系统已经慢到无法响应，arrival rate 仍会按计划发请求，压力不会「自我衰减」，因此能真正压到断裂点。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

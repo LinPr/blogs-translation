@@ -53,7 +53,7 @@
 
 如果我在 hackathon 上做出了很酷的东西，通常赢不赢甚至都不重要，因为项目太多了，内部 hackathon 的门槛太高，并不总是关于赢。但关键在于：如果一个项目足够好、获得足够认可，你真的会有机会把它做成完整的产品或功能。
 
-而且我看到太多这类项目被交付了。我觉得 [Drilldown apps](/docs/grafana/latest/visualizations/simplified-exploration/?pg=blog&plcmt=body-txt) 大概是最突出的一个，因为对我个人来说，它改变了我使用 Grafana 的整体方式。我现在很少再进 OG Explorer 面板了。所以看到这个真的很棒。
+而且我看到太多这类项目被交付了。我觉得 [Drilldown apps](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/?pg=blog&plcmt=body-txt) 大概是最突出的一个，因为对我个人来说，它改变了我使用 Grafana 的整体方式。我现在很少再进 OG Explorer 面板了。所以看到这个真的很棒。
 
 ## **AI 工具与更快的迭代**
 

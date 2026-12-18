@@ -49,9 +49,9 @@ Kubernetes 对象通常被限制在 1.5 MiB 以内（来自 ETCD），因此无�
 
 为了确保完美的向后兼容，流式编码器在启用前会严格校验 Go struct tag，保证与原编码器字节级一致。除 **Items** 之外的所有字段仍由标准编码机制处理，输出格式自始至终保持相同。这一做法无缝支持所有 Kubernetes List 类型——从内置的 **\*List** 对象到自定义资源的 **UnstructuredList** 对象——客户端无需任何修改，也无需感知底层编码方式已经改变。
 
-{{< figure src="/images/posts/kubernetes/641-kubernetes-v1-33-streaming-list-responses/01-encoder-compare.svg" caption="两种编码方式的内存轨迹差异：整块序列化要求响应完整驻留内存直到最后一个字节发出，流式编码则让每项编码完即可释放。" >}}
+![两种编码方式的内存轨迹差异：整块序列化要求响应完整驻留内存直到最后一个字节发出，流式编码则让每项编码完即可释放。](/images/posts/kubernetes/641-kubernetes-v1-33-streaming-list-responses/01-encoder-compare.svg)
 
-{{< figure src="/images/posts/kubernetes/641-kubernetes-v1-33-streaming-list-responses/02-request-path.svg" caption="大 List 的响应路径：Items 被逐项编码后直接写入 HTTP/2 帧，其余字段保持原编码路径，因此输出字节与旧实现一致。" >}}
+![大 List 的响应路径：Items 被逐项编码后直接写入 HTTP/2 帧，其余字段保持原编码路径，因此输出字节与旧实现一致。](/images/posts/kubernetes/641-kubernetes-v1-33-streaming-list-responses/02-request-path.svg)
 
 ## 你能感受到的性能收益
 

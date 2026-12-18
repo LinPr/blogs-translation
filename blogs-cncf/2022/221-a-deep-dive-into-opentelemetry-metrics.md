@@ -69,8 +69,7 @@ OpenTelemetry metrics 的工作方式是：使用全局的 [MeterProvider](https
 
 下图把这条链路按「谁产生、谁聚合、谁发出」拆开：
 
-{{< figure src="/images/posts/cncf/221-a-deep-dive-into-opentelemetry-metrics/01-measurement-to-metric.svg"
-    caption="Measurement 是瞬时写入的原点，View 决定怎么聚合以及保留哪些 attribute，MetricReader 负责定时抓取并选择 temporality，Exporter 才把它变成对外的网络请求。" >}}
+![Measurement 是瞬时写入的原点，View 决定怎么聚合以及保留哪些 attribute，MetricReader 负责定时抓取并选择 temporality，Exporter 才把它变成对外的网络请求。](/images/posts/cncf/221-a-deep-dive-into-opentelemetry-metrics/01-measurement-to-metric.svg)
 
 Instrument 产生的 Measurement 是我们在应用里创建或观测到的东西；而 Metric 表达的是该 Instrument 当前聚合后的值，是我们与可观测性数据消费者共享的东西。
 

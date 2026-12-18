@@ -90,8 +90,7 @@ spec:
 
 下图是这块字段在调度链路里的位置：亲和性写在 PV 上，但真正读它做决策的是调度器，kubelet 要等 Pod 绑定之后才按结果挂卷。
 
-{{< figure src="/images/posts/kubernetes/699-kubernetes-v1-35-mutable-pv-nodeaffinity/01-scheduling-path.svg"
-    caption="PV node affinity 在调度链路里的位置：调度器据此过滤节点，kubelet 在绑定之后才挂载卷，因此改 PV 与挂载之间存在时间差。" >}}
+![PV node affinity 在调度链路里的位置：调度器据此过滤节点，kubelet 在绑定之后才挂载卷，因此改 PV 与挂载之间存在时间差。](/images/posts/kubernetes/699-kubernetes-v1-35-mutable-pv-nodeaffinity/01-scheduling-path.svg)
 
 > 💡 **译注**：为什么这个字段当初要做成不可变？因为它不是卷自身的属性，而是「卷与节点集合的关系」，一旦被调度器缓存并用于决策，改动就会和已绑定的 Pod 产生冲突。Kubernetes 早期宁可让它不可变，让用户重建 PV/PVC，也不愿引入「已调度 Pod 的卷突然访问不到」这种状态。v1.35 之所以敢放开，是因为存储侧先有了在线迁移能力——现实世界已经出现了「卷的可达性变了但 PV 还没变」的窗口，堵不如疏。
 
@@ -109,8 +108,7 @@ spec:
 
 目前正在讨论的一种缓解方案，是让 kubelet 在 PersistentVolume 的 node affinity 被违反时让 Pod 启动失败。这个方案还没有落地。所以如果你现在就想试用，请盯住使用更新后 PV 的那些新 Pod，确认它们被调度到了确实能访问该卷的节点上。如果你在脚本里更新完 PV 就立刻启动新 Pod，可能不会按预期工作。
 
-{{< figure src="/images/posts/kubernetes/699-kubernetes-v1-35-mutable-pv-nodeaffinity/02-race-tighten.svg"
-    caption="收紧 nodeAffinity 时的竞态窗口：调度器缓存尚未失效，Pod 会被绑到已经访问不到卷的节点上，最终停在 ContainerCreating。" >}}
+![收紧 nodeAffinity 时的竞态窗口：调度器缓存尚未失效，Pod 会被绑到已经访问不到卷的节点上，最终停在 ContainerCreating。](/images/posts/kubernetes/699-kubernetes-v1-35-mutable-pv-nodeaffinity/02-race-tighten.svg)
 
 ## 未来与 CSI（Container Storage Interface）的集成
 

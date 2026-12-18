@@ -23,10 +23,10 @@ rate(http_requests_total[5m])：计算最近 5 分钟内的每秒平均增长率
 
 本文是基础监控系列的一部分，旨在为初学者和有经验的用户澄清监控概念：
 
-1. [Counters、Gauges、Histograms 与 Summaries](/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
-2. [Instant Query 与 Range Query 详解](/blog/prometheus-monitoring-instant-range-query/)
+1. [Counters、Gauges、Histograms 与 Summaries](https://victoriametrics.com/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
+2. [Instant Query 与 Range Query 详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)
 3. 函数、子查询、运算符与修饰符（我们在这里）
-4. [Alerting Rules、Recording Rules 与 Alertmanager](/blog/alerting-recording-rules-alertmanager/)
+4. [Alerting Rules、Recording Rules 与 Alertmanager](https://victoriametrics.com/blog/alerting-recording-rules-alertmanager/)
 
 ## 函数
 
@@ -104,7 +104,7 @@ http_requests_total{service="inventory"}  650 @ 00:10
 
 聚合函数在某个具体时刻生效，不像 rollup 函数那样跨时间范围。因此它们要求输入 instant vector（`http_requests_total`）。
 
-别忘了[上一篇文章](/blog/prometheus-monitoring-instant-range-query/#instant-vector)讲过的内容。当像 `http_requests_total` 这样的 instant vector 被求值时，它在内部会被转换成：
+别忘了[上一篇文章](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/#instant-vector)讲过的内容。当像 `http_requests_total` 这样的 instant vector 被求值时，它在内部会被转换成：
 
 ```
 last_over_time(http_requests_total[lookback])
@@ -325,7 +325,7 @@ http_requests_total{service="server2"} 200 @ 00:00:00
 这个表达式逐步求值的过程如下：
 
 1. 系统加载选定时间范围内所有 `http_requests_total` time series 样本。
-2. instant vector `http_requests_total` 被自动转换为 `last_over_time(http_requests_total[lookback])`。（如果你不确定 lookback 窗口怎么确定，见[上一篇文章](/blog/prometheus-monitoring-instant-range-query/)。）
+2. instant vector `http_requests_total` 被自动转换为 `last_over_time(http_requests_total[lookback])`。（如果你不确定 lookback 窗口怎么确定，见[上一篇文章](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)。）
 3. 在每个 1 分钟 step 上，它针对当前时间戳分别求值 `last_over_time(http_requests_total[lookback])` 与 `sum(last_over_time(http_requests_total[lookback])) by (service)`。
 4. 所有 `sum()` 结果算完之后，输出被传给 `rate()`，计算 5 分钟窗口内的每秒增长率。
 
@@ -641,10 +641,10 @@ http_requests_total * on(job) group_left(team) up
 
 如果你发现任何过时内容或有疑问，别犹豫，联系我们。你可以在 [X(@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [go](/blog/tags/go/)
-- [array](/blog/tags/array/)
-- [slice](/blog/tags/slice/)
-- [for-range](/blog/tags/for-range/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [array](https://victoriametrics.com/blog/tags/array/)
+- [slice](https://victoriametrics.com/blog/tags/slice/)
+- [for-range](https://victoriametrics.com/blog/tags/for-range/)
 
 ---
 

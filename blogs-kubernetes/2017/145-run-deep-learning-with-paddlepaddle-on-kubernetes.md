@@ -101,15 +101,15 @@ spec:
 
 下图是这套布局的关系：一个 Job 描述一组同构的 Pod，而真正的训练拓扑藏在每个 Pod 内部两个进程之间。
 
-{{< figure src="/images/posts/kubernetes/145-run-deep-learning-with-paddlepaddle-on-kubernetes/01-job-topology.svg" caption="一个 parallelism=3 的 Job 拉起三个同构 Pod，每个 Pod 里同时跑 parameter server 与 trainer；数据被静态切成 N 份，第 i 个 trainer 读第 i 份，训练开始前先靠 Kubernetes API 等待所有 PS 就绪。" >}}
+![一个 parallelism=3 的 Job 拉起三个同构 Pod，每个 Pod 里同时跑 parameter server 与 trainer；数据被静态切成 N 份，第 i 个 trainer 读第 i 份，训练开始前先靠 Kubernetes API 等待所有 PS 就绪。](/images/posts/kubernetes/145-run-deep-learning-with-paddlepaddle-on-kubernetes/01-job-topology.svg)
 
 每个 Pod 的入口是 [start.sh](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/usage/k8s/src/k8s_train/start.sh)。它从一个存储服务下载数据，使 trainer 能从 Pod 本地磁盘快速读取。下载完成后，它运行 Python 脚本 [start\_paddle.py](https://github.com/PaddlePaddle/Paddle/blob/develop/doc/howto/usage/k8s/src/k8s_train/start_paddle.py)，该脚本启动一个 parameter server，等待所有 Pod 的 parameter server 就绪可供服务，然后再启动本 Pod 内的 trainer 进程。
 
-这个等待是必要的，因为每个 trainer 都需要与所有 parameter server 通信，如图 1 所示。Kubernetes [API](/docs/api-reference/v1/operations/#_list_or_watch_objects_of_kind_pod) 让 trainer 可以检查 Pod 状态，因此 Python 脚本可以等到所有 parameter server 的状态变为 "running" 之后再触发训练过程。
+这个等待是必要的，因为每个 trainer 都需要与所有 parameter server 通信，如图 1 所示。Kubernetes [API](https://kubernetes.io/docs/api-reference/v1/operations/#_list_or_watch_objects_of_kind_pod) 让 trainer 可以检查 Pod 状态，因此 Python 脚本可以等到所有 parameter server 的状态变为 "running" 之后再触发训练过程。
 
 训练真正跑起来之后，它的形状是一条同步回路：每轮迭代中，trainer 各自算出梯度、推给 parameter server 聚合，再把聚合结果拉回本地副本。
 
-{{< figure src="/images/posts/kubernetes/145-run-deep-learning-with-paddlepaddle-on-kubernetes/02-sync-loop.svg" caption="一轮迭代的同步回路：trainer 用本地分片数据计算梯度，push 给所有 parameter server，PS 聚合后各 trainer 拉齐全局模型，然后进入下一轮。回路的每一圈都是一个全局同步点，这也是慢节点会拖住整个作业的根本原因。" >}}
+![一轮迭代的同步回路：trainer 用本地分片数据计算梯度，push 给所有 parameter server，PS 聚合后各 trainer 拉齐全局模型，然后进入下一轮。回路的每一圈都是一个全局同步点，这也是慢节点会拖住整个作业的根本原因。](/images/posts/kubernetes/145-run-deep-learning-with-paddlepaddle-on-kubernetes/02-sync-loop.svg)
 
 目前，数据分片到 Pod/trainer 的映射是静态的。如果要运行 N 个 trainer，就需要把数据切成 N 份，并把每一份静态分配给一个 trainer。我们同样依赖 Kubernetes API 把 Job 中的 Pod 列出来，从而把 Pod/trainer 从 1 编号到 N。第 i 个 trainer 读取第 i 个数据分片。
 

@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes v1.24 [引入](https://kubernetes.io/blog/2022/05/20/kubernetes-1-24-non-graceful-node-shutdown-alpha/)了处理[非优雅节点关机](/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)的一套改进的 alpha 质量实现。在 Kubernetes v1.26 中，该特性进入 Beta。这个特性让有状态工作负载在原节点关机、或处于硬件故障与操作系统损坏等不可恢复状态后，能够故障转移到其他节点。
+Kubernetes v1.24 [引入](https://kubernetes.io/blog/2022/05/20/kubernetes-1-24-non-graceful-node-shutdown-alpha/)了处理[非优雅节点关机](https://kubernetes.io/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)的一套改进的 alpha 质量实现。在 Kubernetes v1.26 中，该特性进入 Beta。这个特性让有状态工作负载在原节点关机、或处于硬件故障与操作系统损坏等不可恢复状态后，能够故障转移到其他节点。
 
 ## Kubernetes 里的节点关机是什么？
 
@@ -36,7 +36,7 @@ Kubernetes v1.24 [引入](https://kubernetes.io/blog/2022/05/20/kubernetes-1-24-
 
 ## 什么是*优雅*节点关机？
 
-kubelet 对[优雅节点关机](/docs/concepts/architecture/nodes/#graceful-node-shutdown)的处理，让 kubelet 能够探测到节点关机事件，在真正关机之前妥善终止该节点上的 Pod 并释放资源。[关键 Pod](/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/#marking-pod-as-critical)会在所有常规 Pod 都被终止之后才被终止，以确保应用的核心功能尽可能长时间地维持运转。
+kubelet 对[优雅节点关机](https://kubernetes.io/docs/concepts/architecture/nodes/#graceful-node-shutdown)的处理，让 kubelet 能够探测到节点关机事件，在真正关机之前妥善终止该节点上的 Pod 并释放资源。[关键 Pod](https://kubernetes.io/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/#marking-pod-as-critical)会在所有常规 Pod 都被终止之后才被终止，以确保应用的核心功能尽可能长时间地维持运转。
 
 ## 什么是*非优雅*节点关机？
 
@@ -46,7 +46,7 @@ kubelet 对[优雅节点关机](/docs/concepts/architecture/nodes/#graceful-node
 
 ## Beta 带来了什么新东西？
 
-在 Kubernetes v1.26 中，非优雅节点关机特性为 Beta 且默认启用。`NodeOutOfServiceVolumeDetach` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)在 `kube-controller-manager` 上不再需要主动开启，而是默认启用；你仍然可以在需要时把它关掉（同时请提交一个 issue 说明问题）。
+在 Kubernetes v1.26 中，非优雅节点关机特性为 Beta 且默认启用。`NodeOutOfServiceVolumeDetach` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)在 `kube-controller-manager` 上不再需要主动开启，而是默认启用；你仍然可以在需要时把它关掉（同时请提交一个 issue 说明问题）。
 
 在可观测性方面，kube-controller-manager 上报两个新指标。
 
@@ -67,8 +67,7 @@ kubectl taint nodes <node-name> node.kubernetes.io/out-of-service=nodeshutdown:N
 
 下图给出从非优雅关机到故障转移完成的完整时序：
 
-{{< figure src="/images/posts/kubernetes/477-kubernetes-1-26-non-graceful-node-shutdown-beta/01-failover-timeline.svg"
-    caption="非优雅节点关机的故障转移时序：kubelet 未感知的关机让 Pod 卡在 Terminating，管理员确认节点已断电后打上 out-of-service 污点，Pod 被强制删除、卷被摘除，替代 Pod 才得以在健康节点启动。" >}}
+![非优雅节点关机的故障转移时序：kubelet 未感知的关机让 Pod 卡在 Terminating，管理员确认节点已断电后打上 out-of-service 污点，Pod 被强制删除、卷被摘除，替代 Pod 才得以在健康节点启动。](/images/posts/kubernetes/477-kubernetes-1-26-non-graceful-node-shutdown-beta/01-failover-timeline.svg)
 
 > 💡 **译注**：为什么 Beta 了还要人工打污点，不能自动判定节点死亡？因为从控制面视角看，「节点永久损坏」与「节点因网络分区短暂失联」在现象上几乎完全一样。如果控制面自行认定节点已死、强制摘除卷，而实际上节点还在悄悄写盘，就会出现两个 Pod 同时写同一块卷的分裂脑（split-brain）。所以这个判断权被显式地留给运维人员或外部健康检查系统：Kubernetes 只保证「你声明之后，我能干净地完成强制删除与摘卷」，不保证「我替你判断这台机器死了没」。
 
@@ -84,7 +83,7 @@ kubectl taint nodes <node-name> node.kubernetes.io/out-of-service=nodeshutdown:N
 
 ## 我可以从哪里了解更多？
 
-要了解更多，请阅读 Kubernetes 文档中的[非优雅节点关机](/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
+要了解更多，请阅读 Kubernetes 文档中的[非优雅节点关机](https://kubernetes.io/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
 
 ## 如何参与？
 

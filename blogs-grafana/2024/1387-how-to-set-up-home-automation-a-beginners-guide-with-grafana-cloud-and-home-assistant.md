@@ -17,13 +17,13 @@
 
 ## 导读
 
-我第一次听说 Home Assistant，是因为上一份工作的经理分享说：他用家庭自动化让 Alexa 在妻子起床准备出门时播报天气，以此讨她欢心。之后，他给我们展示了他那些很酷的 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) dashboard —— 他把整套家庭自动化系统可视化在自家地下室的屏幕上。（全文分 4 个小节展开。）
+我第一次听说 Home Assistant，是因为上一份工作的经理分享说：他用家庭自动化让 Alexa 在妻子起床准备出门时播报天气，以此讨她欢心。之后，他给我们展示了他那些很酷的 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) dashboard —— 他把整套家庭自动化系统可视化在自家地下室的屏幕上。（全文分 4 个小节展开。）
 
 ---
 
-事有凑巧，不久之后我就有机会为 Grafana Labs 工作，并开始用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 搭建自己的家庭自动化环境。（如果你还没有账号，可以[在这里免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。）用我已经拥有的设备，我从零起步，达到了家庭自动化的中级熟练水平，并配上相应的 [Grafana dashboard](/grafana/dashboards/?pg=blog&plcmt=body-txt)。
+事有凑巧，不久之后我就有机会为 Grafana Labs 工作，并开始用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 搭建自己的家庭自动化环境。（如果你还没有账号，可以[在这里免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。）用我已经拥有的设备，我从零起步，达到了家庭自动化的中级熟练水平，并配上相应的 [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)。
 
-我把从这段经历中学到的一切做成了一场 [GrafanaCon 2023 分享](/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)。本文会为那场分享中涉及的概念提供一份分步指南，让你能借助几台智能设备把家可视化并监控起来。你甚至可能做出这样的 dashboard：
+我把从这段经历中学到的一切做成了一场 [GrafanaCon 2023 分享](https://grafana.com/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)。本文会为那场分享中涉及的概念提供一份分步指南，让你能借助几台智能设备把家可视化并监控起来。你甚至可能做出这样的 dashboard：
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -113,7 +113,7 @@ MQTT 有一个重要的配置修改：把 config.json（位于 host\_path 下）
 
 ### Prometheus
 
-如果你在 Raspberry Pi 上还没有安装 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 服务器，按下面的步骤快速装一个：
+如果你在 Raspberry Pi 上还没有安装 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 服务器，按下面的步骤快速装一个：
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -156,7 +156,7 @@ sudo systemctl enable prometheus
 
 ### 告警
 
-[Grafana Alerting](/products/cloud/alerting/?pg=blog&plcmt=body-txt) 让你能在系统出现问题后片刻就获知。例如，我希望在某个 Ring 家庭安防传感器电量很低（< 20%）时被提醒，这样能在电池耗尽前换掉。创建 Grafana 告警非常简单。只需按以下步骤：
+[Grafana Alerting](https://grafana.com/products/cloud/alerting/?pg=blog&plcmt=body-txt) 让你能在系统出现问题后片刻就获知。例如，我希望在某个 Ring 家庭安防传感器电量很低（< 20%）时被提醒，这样能在电池耗尽前换掉。创建 Grafana 告警非常简单。只需按以下步骤：
 
 在汉堡 Home 菜单下点击 **Alerts & IRM**。然后点击 **Contact points**。
 
@@ -218,7 +218,7 @@ sudo systemctl enable prometheus
 
 > 💡 **译注**：Home Assistant 的 Prometheus 集成会把每个实体的状态暴露成 metric（例如 `sensor.living_room_temperature` → `sensor_living_room_temperature`），因此「实体数量」和「指标数量」在这里是近乎一一对应的 —— 支持 60 个实体就意味着 Prometheus 会多出几十条时间序列。另外，文中 `--network=host` 让容器直接使用宿主机的网络栈，这既省去了端口映射，也正是后面 MQTT 配置必须把 `localhost` 改成 Raspberry Pi 真实 IP 的原因：在 Docker 网络里，`localhost` 指向的是容器自身。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

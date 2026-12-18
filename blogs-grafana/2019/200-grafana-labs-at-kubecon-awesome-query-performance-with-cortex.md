@@ -25,11 +25,11 @@
 
 在那场演讲里，我们重点讲了为了让 Cortex 的查询性能变得出色，我们做了哪些事。
 
-Cortex 内嵌了 [Prometheus](/oss/prometheus/?pg=grafana-labs-at-kubecon-awesome-query-performance-with-cortex&plcmt=in-text) 的 PromQL 引擎，并把它与 Cortex 自己的 scale-out 存储引擎对接起来。这让我们在查询上保持与用户自建 Prometheus 实例的特性兼容。查询由一组无状态、可水平扩展的查询任务来处理。你可以增加更多副本去「提升」性能——但这只提升并发查询的处理能力，单条查询仍然由一个进程完成。
+Cortex 内嵌了 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-kubecon-awesome-query-performance-with-cortex&plcmt=in-text) 的 PromQL 引擎，并把它与 Cortex 自己的 scale-out 存储引擎对接起来。这让我们在查询上保持与用户自建 Prometheus 实例的特性兼容。查询由一组无状态、可水平扩展的查询任务来处理。你可以增加更多副本去「提升」性能——但这只提升并发查询的处理能力，单条查询仍然由一个进程完成。
 
 下图是一条查询在 Cortex 里走过的路径——注意它只依赖用户查询里给出的信息：
 
-{{< figure src="/images/posts/grafana/200-grafana-labs-at-kubecon-awesome-query-performance-with-cortex/01-query-path.svg" caption="Cortex 的查询路径：label matcher 先定位 series，再用二级索引按时间范围找 chunk，多副本 chunk 在内存里合并去重成引擎可读格式，最后交给 PromQL 引擎。" >}}
+![Cortex 的查询路径：label matcher 先定位 series，再用二级索引按时间范围找 chunk，多副本 chunk 在内存里合并去重成引擎可读格式，最后交给 PromQL 引擎。](/images/posts/grafana/200-grafana-labs-at-kubecon-awesome-query-performance-with-cortex/01-query-path.svg)
 
 听起来可能很显然，但我们必须做到：仅凭用户查询里的信息——label matchers 和时间范围——就能在 Cortex 里回答查询。首先我们用 matcher 找到匹配的 series，然后用二级索引找出这些 series 在所需时间范围内的所有 chunk。接着把这些 chunk 取到内存里，合并并去重成 Prometheus PromQL 引擎能理解的格式。最后把它交给 PromQL 引擎执行，把结果返回给用户。
 
@@ -79,7 +79,7 @@ Cortex 把你发送的数据以高度压缩的 chunk 形式存了多份副本。
 
 它负责对查询做对齐、拆分、缓存和排队。
 
-{{< figure src="/images/posts/grafana/200-grafana-labs-at-kubecon-awesome-query-performance-with-cortex/02-query-frontend.svg" caption="query frontend 位于查询真正执行之前：对齐时间范围、把大查询拆成并行子查询、短路重复查询，并按租户排队之后才派发给无状态查询服务。" >}}
+![query frontend 位于查询真正执行之前：对齐时间范围、把大查询拆成并行子查询、短路重复查询，并按租户排队之后才派发给无状态查询服务。](/images/posts/grafana/200-grafana-labs-at-kubecon-awesome-query-performance-with-cortex/02-query-frontend.svg)
 
 **对齐（Aligning）**：我们把进来的查询的起止时间对齐到它的 step 上。这能让结果更容易被缓存。Grafana 6.0 现在默认就会做这件事。
 
@@ -107,7 +107,7 @@ Cortex 把你发送的数据以高度压缩的 chunk 形式存了多份副本。
 
 大多数大规模、集群化的 TSDB 谈的都是*写入*性能——事实上，每秒摄入数百万样本确实很难。Cortex 生命里的前三年，我们谈的都是摄入挑战。现在我们转向谈*查询*性能了。我认为这是 Cortex 项目成熟度的一个好迹象，也让我感觉不错。
 
-想了解更多关于 Cortex 的内容，可以看[我们博客上的文章](/tags/cortex/?pg=grafana-labs-at-kubecon-awesome-query-performance-with-cortex&plcmt=in-text)，也欢迎到 [GitHub](https://github.com/cortexproject/cortex) 上参与进来。
+想了解更多关于 Cortex 的内容，可以看[我们博客上的文章](https://grafana.com/tags/cortex/?pg=grafana-labs-at-kubecon-awesome-query-performance-with-cortex&plcmt=in-text)，也欢迎到 [GitHub](https://github.com/cortexproject/cortex) 上参与进来。
 
 > 💡 **译注**：为什么「加查询副本」救不了慢查询，而 query frontend 能？因为这两者解决的是不同层面的问题。增加无状态查询副本只是让系统能同时处理更多条查询——吞吐上去了，但任何单条大查询（比如一次拉一周的高基数数据）仍然在单个进程里从索引一路扫到 PromQL 引擎，耗时不变。要想缩短单条查询的墙钟时间，只能让这条查询本身被切成多段并行执行，这正是 query frontend 的「拆分」在干的事；而「对齐到 step」和「结果缓存/部分拼接」则是从另一个方向省时间——让重复计算不再发生。这也是为什么文中说索引条目要在 ingester 里多留 15 分钟：缓存的有效期不能长于数据的稳定性，否则缓存会把「还没落定」的索引状态当成真相锁住，产生错误结果。
 

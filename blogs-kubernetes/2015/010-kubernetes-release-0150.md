@@ -97,8 +97,8 @@
 
 list-watch 保证不丢事件，本地缓存保证 reconcile 不用每次回源，workqueue 保证同一个对象不会并发处理——这套结构从 0.15.0 一直用到现在。
 
-- [←上一篇](/blog/2015/04/weekly-kubernetes-community-hangout_11/)
-- [下一篇→](/blog/2015/04/introducing-kubernetes-v1beta3/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/weekly-kubernetes-community-hangout_11/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/introducing-kubernetes-v1beta3/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

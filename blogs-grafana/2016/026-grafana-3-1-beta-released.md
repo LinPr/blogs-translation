@@ -46,7 +46,7 @@ Grafana 3.1 beta 现在可以下载了！这个版本我们把重点放在「让
 
 > 💡 **译注**：为什么非要等到 3.1 才能「自动提示选数据源」？因为 dashboard JSON 里存的是 `datasource` 这个名字，而名字是每个 Grafana 实例的本地配置——同一张图在我这儿叫 `Graphite Prod`，到你那儿可能叫 `graphite`。早期版本导出的 JSON 连「这是哪一类数据源」都没记，导入方只能靠猜或用错的源渲染出一片空图，所以以前的分享基本靠口头交代。3.1 的做法是把「类型」也写进 JSON（名字仍然只是提示），导入时由向导做一次显式映射，把机器无法猜测的那部分交回给人。
 
-{{< figure src="/images/posts/grafana/026-grafana-3-1-beta-released/01-dashboard-portability.svg" caption="dashboard 的传播链路：3.1 在导出时把 panel 依赖的 data source 类型写进 JSON，Grafana.net 承担中转与发现，导入向导再把本地数据源和 metric prefix 映射回去。" >}}
+![dashboard 的传播链路：3.1 在导出时把 panel 依赖的 data source 类型写进 JSON，Grafana.net 承担中转与发现，导入向导再把本地数据源和 metric prefix 映射回去。](/images/posts/grafana/026-grafana-3-1-beta-released/01-dashboard-portability.svg)
 
 ### 发现 dashboard
 

@@ -46,7 +46,7 @@
 
 下图是这份 HA 提案的形态：可扩展的只有 etcd 与 apiserver 两层，其余组件保持单例语义靠冷备接管。
 
-{{< figure src="/images/posts/kubernetes/012-weekly-kubernetes-community-hangout_17/01-ha-control-plane.svg" caption="HA 提案的分层：etcd 集群 + apiserver 负载均衡构成可扩展的一层，controller manager 与 scheduler 以单实例运行、靠冷备实例在故障时接管。" >}}
+![HA 提案的分层：etcd 集群 + apiserver 负载均衡构成可扩展的一层，controller manager 与 scheduler 以单实例运行、靠冷备实例在故障时接管。](/images/posts/kubernetes/012-weekly-kubernetes-community-hangout_17/01-ha-control-plane.svg)
 
 > 💡 **译注**：为什么 apiserver 可以多活、而 controller manager 只能冷备？因为 apiserver 是**无状态**的——它自己不保存任何东西，状态全在 etcd 里，所以加副本只是加并发能力。反过来，controller manager 里跑的是一堆控制循环（Replication Controller、Node、Endpoints……），每个循环的语义都是「不断地把实际状态推向期望状态」，如果同时有两个实例在跑，它们会重复地做同一件事——比如同一个 RC 被两个实例同时扩容。当时的做法是让一个实例真正工作、其它实例待命，靠人或者外部工具切换。这也是后来 `--leader-elect` 与 lease 对象要解决的问题：让「谁是主」变成一个可以由集群自己裁决、并且能自动失效转移的状态，而不是靠运维手动改配置。
 
@@ -83,7 +83,7 @@
 
 安全上下文这条在当时还只是一个两头分立的雏形：策略的**裁决点**在 apiserver 一侧（谁能运行 privileged 容器、容器必须以哪个 uid 运行），而凭据的**使用点**在 kubelet 一侧（拉镜像时用哪份 credentials）。
 
-{{< figure src="/images/posts/kubernetes/012-weekly-kubernetes-community-hangout_17/02-security-context.svg" caption="security context 的两个落点：策略由 apiserver 在准入阶段裁决，镜像拉取凭据由 kubelet 按 Pod 向 apiserver 换取后再去访问 registry。" >}}
+![security context 的两个落点：策略由 apiserver 在准入阶段裁决，镜像拉取凭据由 kubelet 按 Pod 向 apiserver 换取后再去访问 registry。](/images/posts/kubernetes/012-weekly-kubernetes-community-hangout_17/02-security-context.svg)
 
 > 💡 **译注**：节点上的 kubelet 需要访问私有 registry，但如果直接把长期凭据写在节点配置里，就等于把集群所有镜像仓库的钥匙挂在每台机器上。会上讨论的方向是让 kubelet **按 Pod 向 apiserver 索取**对应的拉取凭据，这样凭据的来源、作用范围和生命周期都收敛到 API 层，节点本身不需要持有长期秘密。这条设计线索后来在 `imagePullSecrets` 与 ServiceAccount 的 token 挂载上继续演化。
 
@@ -97,8 +97,8 @@
   - 依赖已经拆到第三方
   - @lavalamp 是 reviewer
 
-- [←Previous](/blog/2015/04/introducing-kubernetes-v1beta3/)
-- [Next→](/blog/2015/04/kubernetes-and-mesosphere-dcos/)
+- [←Previous](https://kubernetes.io/blog/2015/04/introducing-kubernetes-v1beta3/)
+- [Next→](https://kubernetes.io/blog/2015/04/kubernetes-and-mesosphere-dcos/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

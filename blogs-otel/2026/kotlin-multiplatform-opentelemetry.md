@@ -16,7 +16,7 @@
 
 ## 导读
 
-在 Embrace [捐赠](https://github.com/open-telemetry/community/issues/2975) 并发出[贡献者招募](/blog/2025/kotlin-multiplatform-opentelemetry.md)之后，OpenTelemetry 现已拥有一个处于活跃开发中的 [Kotlin SDK](https://github.com/open-telemetry/opentelemetry-kotlin)。（全文分 4 个小节展开。）
+在 Embrace [捐赠](https://github.com/open-telemetry/community/issues/2975) 并发出[贡献者招募](https://opentelemetry.io/blog/2025/kotlin-multiplatform-opentelemetry.md)之后，OpenTelemetry 现已拥有一个处于活跃开发中的 [Kotlin SDK](https://github.com/open-telemetry/opentelemetry-kotlin)。（全文分 4 个小节展开。）
 
 ---
 

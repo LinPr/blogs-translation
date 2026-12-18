@@ -52,8 +52,7 @@ operator 会用 [oras](https://oras.land) 拉取内容，并验证该 artifact �
 
 下图是这段解析过程：
 
-{{< figure src="/images/posts/kubernetes/518-oci-security-profiles/01-base-profile.svg"
-    caption="从 SeccompProfile 里的 oci:// 引用到最终 syscall 集合：oras 负责拉取，cosign 负责验签，未签名的 artifact 会被直接拒绝；base profile 自身还可以再带 baseProfileName，由 operator 递归合并。" >}}
+![从 SeccompProfile 里的 oci:// 引用到最终 syscall 集合：oras 负责拉取，cosign 负责验签，未签名的 artifact 会被直接拒绝；base profile 自身还可以再带 baseProfileName，由 operator 递归合并。](/images/posts/kubernetes/518-oci-security-profiles/01-base-profile.svg)
 
 operator 内部会对拉取的 artifact 做缓存，最长 24 小时、最多 1000 个 profile，也就是说超过这个时间、缓存已满或 operator 守护进程重启后，它们会被重新拉取。
 
@@ -150,8 +149,7 @@ profile 现在可以在 `/tmp/profile.yaml` 或通过 `--output-file` / `-o` 指
 
 下图对比 base profile 的两种分发方式：
 
-{{< figure src="/images/posts/kubernetes/518-oci-security-profiles/02-distribute.svg"
-    caption="要解决的并不是「怎么存一份 YAML」，而是一份会被多个应用共享、且随 runtime 版本演进的文件，如何拥有版本、来源校验与跨集群可用性。" >}}
+![要解决的并不是「怎么存一份 YAML」，而是一份会被多个应用共享、且随 runtime 版本演进的文件，如何拥有版本、来源校验与跨集群可用性。](/images/posts/kubernetes/518-oci-security-profiles/02-distribute.svg)
 
 > 💡 **译注**：为什么 base profile 一定要走 registry，而不是塞进 Git 仓库或 ConfigMap？关键在于「共享」与「耦合」这对矛盾：base profile 被 N 个应用 profile 引用，只要它缺失或版本不匹配，这些应用就全都部署失败；而它自己又跟着 runtime 的发版节奏在变。Git 能给版本，却没法让 operator 在解析时校验来源、也没法跨集群复用；OCI registry 恰好把版本（tag）、不可变性（digest）、来源（cosign 签名）三件事同时给了出来，且 operator 已经有 oras 和 cosign 两把工具在手。至于「未签名直接拒绝」，是把供应链安全做成了默认拒绝，而不是可选开关。
 

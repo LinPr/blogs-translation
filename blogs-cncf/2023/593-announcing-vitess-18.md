@@ -76,8 +76,7 @@ Vitess 支持时间点恢复已有多年，但该功能依赖运行一个 binlog
 
 依赖 binlog server 的旧功能现已弃用，并将在后续版本中移除。
 
-{{< figure src="/images/posts/cncf/593-announcing-vitess-18/01-pitr-compare.svg"
-    caption="PITR 的两条路径：旧方案需要额外维护一个持续拉取 binlog 的 server 作为恢复时的日志源，新方案让恢复操作直接从 Vitess 侧按时间戳或已知 GTID 推进，少了一个必须独立部署、独立监控的组件。" >}}
+![PITR 的两条路径：旧方案需要额外维护一个持续拉取 binlog 的 server 作为恢复时的日志源，新方案让恢复操作直接从 Vitess 侧按时间戳或已知 GTID 推进，少了一个必须独立部署、独立监控的组件。](/images/posts/cncf/593-announcing-vitess-18/01-pitr-compare.svg)
 
 ## Tablet Throttler
 

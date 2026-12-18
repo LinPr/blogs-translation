@@ -22,9 +22,9 @@ PSP 被弃用的核心原因不是「功能不够」，而是「太难用」：�
 
 ---
 
-随着 Kubernetes v1.23 发布，[Pod Security 准入控制](/docs/concepts/security/pod-security-admission/)已进入 beta。Pod Security 是一个[内置的](/docs/reference/access-authn-authz/admission-controllers/)准入控制器，它依据一组预定义的 [Pod Security Standards](/docs/concepts/security/pod-security-standards/) 评估 pod spec，并决定是 `admit` 还是 `deny` 该 Pod 运行。
+随着 Kubernetes v1.23 发布，[Pod Security 准入控制](https://kubernetes.io/docs/concepts/security/pod-security-admission/)已进入 beta。Pod Security 是一个[内置的](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)准入控制器，它依据一组预定义的 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) 评估 pod spec，并决定是 `admit` 还是 `deny` 该 Pod 运行。
 
-Pod Security 是 [PodSecurityPolicy](/docs/concepts/security/pod-security-policy/) 的继任者，后者在 v1.21 中被弃用，并将在 Kubernetes v1.25 中被移除。本文介绍 Pod Security 的关键概念以及如何使用它。我们希望集群管理员和开发者都能用这套新机制为工作负载落实安全的默认值。
+Pod Security 是 [PodSecurityPolicy](https://kubernetes.io/docs/concepts/security/pod-security-policy/) 的继任者，后者在 v1.21 中被弃用，并将在 Kubernetes v1.25 中被移除。本文介绍 Pod Security 的关键概念以及如何使用它。我们希望集群管理员和开发者都能用这套新机制为工作负载落实安全的默认值。
 
 ## 为什么需要 Pod Security
 
@@ -38,24 +38,23 @@ Pod Security 克服了 Kubernetes 现有但已弃用的 PodSecurityPolicy（PSP�
 
 PSP 的缺陷让它非常难用，这促使社区重新思考：是否有更好的实现能达到同样的目标。其中一个目标是提供开箱即用的方案来落实安全最佳实践。Pod Security 自带预定义的 Pod Security 级别，集群管理员可以按期望的安全姿态进行配置。
 
-需要注意的是，Pod Security 与已弃用的 PodSecurityPolicy **并不完全对等**。具体来说，它没有能力修改或变更 Kubernetes 资源，替用户自动修复策略违规。此外，它也不提供对 pod spec（或你想评估的其他任何 Kubernetes 资源）中每个允许字段与取值的细粒度控制。如果你需要更细粒度的策略控制，可以看看这些[其他](/docs/concepts/security/pod-security-standards/#faq)支持此类用例的项目。
+需要注意的是，Pod Security 与已弃用的 PodSecurityPolicy **并不完全对等**。具体来说，它没有能力修改或变更 Kubernetes 资源，替用户自动修复策略违规。此外，它也不提供对 pod spec（或你想评估的其他任何 Kubernetes 资源）中每个允许字段与取值的细粒度控制。如果你需要更细粒度的策略控制，可以看看这些[其他](https://kubernetes.io/docs/concepts/security/pod-security-standards/#faq)支持此类用例的项目。
 
 Pod Security 也遵循 Kubernetes 声明式对象管理的最佳实践：拒绝违规的资源。这要求资源先在源码仓库中更新，工具链也要先更新，然后才能部署到 Kubernetes。
 
 ## Pod Security 如何工作
 
-从 Kubernetes v1.22 起，Pod Security 是一个内置的[准入控制器](/docs/reference/access-authn-authz/admission-controllers/)，但它也可以作为独立的 [webhook](/docs/concepts/security/pod-security-admission/#webhook) 运行。准入控制器的工作方式是在请求持久化到存储之前，于 Kubernetes API server 中拦截请求。它们可以 `admit` 或 `deny` 一个请求。对 Pod Security 而言，pod spec 会依据以 Pod Security Standard 形式配置的策略接受评估。这意味着 pod spec 中与安全相关的字段只允许取[特定](/docs/concepts/security/pod-security-standards/#profile-details)值。
+从 Kubernetes v1.22 起，Pod Security 是一个内置的[准入控制器](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)，但它也可以作为独立的 [webhook](https://kubernetes.io/docs/concepts/security/pod-security-admission/#webhook) 运行。准入控制器的工作方式是在请求持久化到存储之前，于 Kubernetes API server 中拦截请求。它们可以 `admit` 或 `deny` 一个请求。对 Pod Security 而言，pod spec 会依据以 Pod Security Standard 形式配置的策略接受评估。这意味着 pod spec 中与安全相关的字段只允许取[特定](https://kubernetes.io/docs/concepts/security/pod-security-standards/#profile-details)值。
 
 下图是请求进入 apiserver 后经过准入链的路径，以及三种模式在其中的位置：
 
-{{< figure src="/images/posts/kubernetes/412-pod-security-admission-beta/01-admission-chain.svg"
-    caption="Pod Security 位于 API server 内置准入链中，在对象写入 etcd 之前按级别评估 pod：enforce 直接拒绝请求，warn 只回警告，audit 只写审计注解，三者互不影响。" >}}
+![Pod Security 位于 API server 内置准入链中，在对象写入 etcd 之前按级别评估 pod：enforce 直接拒绝请求，warn 只回警告，audit 只写审计注解，三者互不影响。](/images/posts/kubernetes/412-pod-security-admission-beta/01-admission-chain.svg)
 
 ## 配置 Pod Security
 
 ### Pod Security Standards
 
-要使用 Pod Security，首先需要理解 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)。这些标准定义了三个从宽松到严格的策略级别：
+要使用 Pod Security，首先需要理解 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)。这些标准定义了三个从宽松到严格的策略级别：
 
 - `privileged`——开放、不受限制
 - `baseline`——覆盖已知的权限提升途径，同时把限制降到最少
@@ -85,7 +84,7 @@ Pod Security 也遵循 Kubernetes 声明式对象管理的最佳实践：拒绝�
 ### 前置条件
 
 - [KinD](https://kind.sigs.k8s.io/docs/user/quick-start/#installation)
-- [kubectl](/docs/tasks/tools/)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
 - [Docker](https://docs.docker.com/get-docker/) 或 [Podman](https://podman.io/getting-started/installation) 容器运行时与 CLI
 
 ### 部署 kind 集群
@@ -115,7 +114,7 @@ kind-control-plane   Ready    control-plane,master   54m   v1.23.0
 
 ### 确认 Pod Security 已启用
 
-[确认 API 默认启用哪些插件](/docs/reference/access-authn-authz/admission-controllers/#which-plugins-are-enabled-by-default)的最好办法，是查看 Kubernetes API 容器的 help 参数。
+[确认 API 默认启用哪些插件](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#which-plugins-are-enabled-by-default)的最好办法，是查看 Kubernetes API 容器的 help 参数。
 
 ```
 kubectl -n kube-system exec kube-apiserver-kind-control-plane -it -- kube-apiserver -h | grep "default enabled ones"
@@ -188,7 +187,7 @@ kubectl create namespace verify-pod-security
 
 ### privileged 级别与工作负载
 
-对 privileged Pod，我们使用 [privileged 策略](/docs/concepts/security/pod-security-standards/#privileged)。它允许容器内的进程获得新进程（也就是所谓的「权限提升」），在不可信的情况下可能很危险。
+对 privileged Pod，我们使用 [privileged 策略](https://kubernetes.io/docs/concepts/security/pod-security-standards/#privileged)。它允许容器内的进程获得新进程（也就是所谓的「权限提升」），在不可信的情况下可能很危险。
 
 首先，我们先应用一个 restricted 的 Pod Security 级别来做测试。
 
@@ -267,7 +266,7 @@ kubectl -n verify-pod-security delete pod busybox-privileged
 
 ### baseline 级别与工作负载
 
-[baseline 策略](/docs/concepts/security/pod-security-standards/#baseline)展示了合理的默认值，同时防止常见的容器攻击手法。
+[baseline 策略](https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline)展示了合理的默认值，同时防止常见的容器攻击手法。
 
 我们把策略改回 restricted 级别做个快速测试。
 
@@ -355,7 +354,7 @@ kubectl -n verify-pod-security delete pod busybox-baseline
 
 ### restricted 级别与工作负载
 
-[restricted 策略](/docs/concepts/security/pod-security-standards/#restricted)要求拒绝一切特权参数。它最安全，代价是复杂度。restricted 策略只允许容器添加 `NET_BIND_SERVICE` 这一个 capability。
+[restricted 策略](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted)要求拒绝一切特权参数。它最安全，代价是复杂度。restricted 策略只允许容器添加 `NET_BIND_SERVICE` 这一个 capability。
 
 我们前面已经测过 restricted 作为阻断函数的效果，现在试着让某个工作负载满足它的全部条件。
 
@@ -557,7 +556,7 @@ plugins:
 EOF
 ```
 
-更多可选配置项，请参考官方的[*standards admission controller*](/docs/tasks/configure-pod-container/enforce-standards-admission-controller/#configure-the-admission-controller) 文档。
+更多可选配置项，请参考官方的[*standards admission controller*](https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-admission-controller/#configure-the-admission-controller) 文档。
 
 现在我们有了默认的 baseline 策略。接下来把它传给 kind 配置，以启用 API server 参数 `--admission-control-config-file` 并传入策略文件。要给 kind 集群传文件，得用配置文件传递额外的安装指令。Kind 使用 `kubeadm` 来供给集群，该配置文件可以通过 `kubeadmConfigPatches` 做进一步定制。在我们的例子里，本地文件被挂载到控制平面节点的 `/etc/kubernetes/policies/pod-security.yaml`，然后再挂载进 `apiServer` 容器。同时我们传入指向策略位置的 `--admission-control-config-file` 参数。
 
@@ -780,7 +779,7 @@ rules:
 
 ## 从 PSP 迁移
 
-如果你已经在用 PSP，SIG Auth 编写了指南并[公布了脱离 PSP 的迁移步骤](/docs/tasks/configure-pod-container/migrate-from-psp/)。
+如果你已经在用 PSP，SIG Auth 编写了指南并[公布了脱离 PSP 的迁移步骤](https://kubernetes.io/docs/tasks/configure-pod-container/migrate-from-psp/)。
 
 概括一下这个过程：
 
@@ -795,15 +794,15 @@ SIG Auth 曾讨论过提供工具来辅助迁移，但它被列为「可选的�
 
 Pod Security 是一个很有前景的新特性，它提供了开箱即用的方式，让用户改善其工作负载的安全姿态。像任何走向 beta 的新增强特性一样，我们希望你去试用它、提供反馈，或者通过提交 GitHub issue、参加 SIG Auth 社区会议来分享经验。我们希望 Pod Security 能被部署到每个集群上——这是我们作为一个社区持续把 Kubernetes 安全放在心上的努力。
 
-关于如何用 Pod Security Admission 特性启用「baseline」Pod Security Standards 的分步指南，请参考这些专门的[教程](/docs/tutorials/security/)，它们涵盖了集群级与命名空间级所需的配置。
+关于如何用 Pod Security Admission 特性启用「baseline」Pod Security Standards 的分步指南，请参考这些专门的[教程](https://kubernetes.io/docs/tutorials/security/)，它们涵盖了集群级与命名空间级所需的配置。
 
 ## 更多资源
 
-- [官方 Pod Security 文档](/docs/concepts/security/pod-security-admission/)
-- [用命名空间标签强制执行 Pod Security Standards](/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/)
-- [通过配置内置准入控制器强制执行 Pod Security Standards](/docs/tasks/configure-pod-container/enforce-standards-admission-controller/)
+- [官方 Pod Security 文档](https://kubernetes.io/docs/concepts/security/pod-security-admission/)
+- [用命名空间标签强制执行 Pod Security Standards](https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/)
+- [通过配置内置准入控制器强制执行 Pod Security Standards](https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-admission-controller/)
 - [官方 Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/blob/master/keps/sig-auth/2579-psp-replacement/README.md)（KEP）
-- [PodSecurityPolicy 弃用：过去、现在与未来](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)
+- [PodSecurityPolicy 弃用：过去、现在与未来](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)
 - [Hands on with Kubernetes Pod Security](https://medium.com/@LachlanEvenson/hands-on-with-kubernetes-pod-security-admission-b6cac495cd11)
 
 ---

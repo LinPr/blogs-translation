@@ -72,8 +72,7 @@ Grafana 的**图像渲染**也有增强，让客户可以生成面板与看板�
 
 如果你还不熟悉：Cloud 集成包含一套精选的默认指标、预配置的 Grafana 看板和告警，全部由部署在你环境里的 Grafana Agent 驱动。因此，Cloud 集成把以往在 Grafana 里监控任何服务所需的配置、安装、连接与维护工作都抽象掉了。参见文档了解如何[安装和管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=in-text)，以及查看[当前可用的集成列表](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=in-text)。
 
-{{< figure src="/images/posts/grafana/776-whats-new-in-grafana-cloud-for-october-2021-machine-learning-grafana-8-2-new-integrations-and-more/01-integration-flow.svg"
-    caption="Cloud 集成的通用形状：用户侧只部署一个 Grafana Agent，采集默认指标集写入 Grafana Cloud，看板与告警规则由集成预置，Out-of-the-box 的部分全在托管侧。" >}}
+![Cloud 集成的通用形状：用户侧只部署一个 Grafana Agent，采集默认指标集写入 Grafana Cloud，看板与告警规则由集成预置，Out-of-the-box 的部分全在托管侧。](/images/posts/grafana/776-whats-new-in-grafana-cloud-for-october-2021-machine-learning-grafana-8-2-new-integrations-and-more/01-integration-flow.svg)
 
 ## 用 Grafana Cloud Logs 避免日志丢失
 

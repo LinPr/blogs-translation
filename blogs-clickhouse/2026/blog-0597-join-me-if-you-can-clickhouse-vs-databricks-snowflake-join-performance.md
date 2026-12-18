@@ -71,7 +71,7 @@
 
 这也让我们测试了 [ClickHouse Cloud 的 Parallel Replicas](https://clickhouse.com/docs/deployment-guides/parallel-replicas) 特性——**多个计算节点并行处理单条查询**，从而更快拿到结果。
 
-{{< figure src="/images/posts/clickhouse/blog-0597-join-me-if-you-can-clickhouse-vs-databricks-snowflake-join-performance/01-flow.svg" caption="Warehouse 的测法：数据集只导入一次，2/4/8/16 节点四套规格的服务共享读取同一份 Sales、Products、Locations，因此不同算力配置可以在同一时刻并行跑同一组查询。" >}}
+![Warehouse 的测法：数据集只导入一次，2/4/8/16 节点四套规格的服务共享读取同一份 Sales、Products、Locations，因此不同算力配置可以在同一时刻并行跑同一组查询。](/images/posts/clickhouse/blog-0597-join-me-if-you-can-clickhouse-vs-databricks-snowflake-join-performance/01-flow.svg)
 
 > 💡 **译注**：为什么 Warehouses 对这类横向对比特别关键？传统做法换规格要重新灌一遍数据，不同配置之间的耗时差异里就混进了「导入抖动」和「缓存冷热不同」两个噪声源。共享同一份底层数据后，唯一变化的变量就是算力（节点数/核数/内存），benchmark 的可比性才成立；这也是文中能同时测 Parallel Replicas 的原因——它改变的正是「一条查询如何切分到多个节点」。
 
@@ -85,7 +85,7 @@
 | 1b     | 14 亿       |
 | 5b     | 72 亿       |
 
-三个量级都使用同一个[星型模型](/resources/engineering/real-time-analytics-star-schema-joins)，包含**三张表**：
+三个量级都使用同一个[星型模型](https://clickhouse.com/resources/engineering/real-time-analytics-star-schema-joins)，包含**三张表**：
 
 * **Sales**：主事实表（订单）
 * **Products**：产品维表

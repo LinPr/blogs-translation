@@ -74,7 +74,7 @@ ORDER BY s.sale_id;
 
 > **Note**：这些在 ClickHouse 25.8 以下全部不可用——旧版本不支持相关子查询这种 SQL 形态；`pg_clickhouse` 会在计划阶段检查服务端版本，在旧服务端上回退到本地求值，这与它一贯对不支持形态的处理方式相同。
 
-{{< figure src="/images/posts/clickhouse/blog-0741-pg_clickhouse-whats-new-july-2026/01-compare.svg" caption="NOT IN 下推的语义鸿沟：Postgres 用三值逻辑（结果可能是 NULL），ClickHouse 的 IN 是二值逻辑，裸下推会在涉及 NULL 时把结果反转，所以要在表达式周围注入 CASE WHEN 守卫。" >}}
+![NOT IN 下推的语义鸿沟：Postgres 用三值逻辑（结果可能是 NULL），ClickHouse 的 IN 是二值逻辑，裸下推会在涉及 NULL 时把结果反转，所以要在表达式周围注入 CASE WHEN 守卫。](/images/posts/clickhouse/blog-0741-pg_clickhouse-whats-new-july-2026/01-compare.svg)
 
 ### NOT IN 的正确实现
 

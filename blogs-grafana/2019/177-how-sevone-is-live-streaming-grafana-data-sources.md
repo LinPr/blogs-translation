@@ -24,7 +24,7 @@
 
 「我们一下子就爱上了它，」SevOne 的技术负责人 Sean Lafferty 在他那场[GrafanaCon 演讲](https://www.youtube.com/watch?v=PfGprOffOxk&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=32&t=11s)中说，那场演讲讲的正是这家公司如何为 Grafana 数据源做实时流式推送。
 
-这家公司的旗舰产品是一台架装式的物理设备，负责采集 SNMP、Netflow 等数据，监控着世界上一些最大的网络，客户包括运营商、电信公司和金融机构。SevOne 还即将发布一款新的 SaaS 监控产品，团队从零开始构建它，目标是「解决超大型 [Prometheus](/oss/prometheus/?pg=how-sevone-is-live-streaming-grafana-data-sources&plcmt=in-text) 部署上的一堆痛点」，Lafferty 说。
+这家公司的旗舰产品是一台架装式的物理设备，负责采集 SNMP、Netflow 等数据，监控着世界上一些最大的网络，客户包括运营商、电信公司和金融机构。SevOne 还即将发布一款新的 SaaS 监控产品，团队从零开始构建它，目标是「解决超大型 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-sevone-is-live-streaming-grafana-data-sources&plcmt=in-text) 部署上的一堆痛点」，Lafferty 说。
 
 ## 极高频率的数据
 
@@ -74,7 +74,7 @@ Lafferty 指出了这个特性的其他可能用法：有些 IoT 服务会有大
 
 > 💡 **译注**：为什么「返回一个 observable」就能生效？因为 Grafana 的数据源接口在类型上就把 `query()` 的返回值定义成 `Observable<DataQueryResponse>` 而非 Promise，本身是为「一次请求可能分多批返回」准备的（早期 web socket 实验留下的口子）。数据源只要不调用 `complete()`，Grafana 就持续订阅，每来一批数据就更新一次 panel——既不用改核心，也不需要新协议。代价也来自同一处设计：Grafana 的加载态、取消、面板销毁都建立在「查询会结束」的假设上，所以流的生命周期、重绘节流这些边界只能由数据源自己兜。
 
-想了解 [GrafanaCon 2019](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-sevone-is-live-streaming-grafana-data-sources&plcmt=in-text) 的更多内容，可以在 [YouTube](https://www.youtube.com/watch?v=EsU8558QQIw&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr) 上观看全部演讲。
+想了解 [GrafanaCon 2019](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-sevone-is-live-streaming-grafana-data-sources&plcmt=in-text) 的更多内容，可以在 [YouTube](https://www.youtube.com/watch?v=EsU8558QQIw&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr) 上观看全部演讲。
 
 ## 总结
 

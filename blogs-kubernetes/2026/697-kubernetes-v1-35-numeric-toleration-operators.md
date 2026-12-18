@@ -57,7 +57,7 @@
 
 下图对比两种表达方式的默认行为差异：
 
-{{< figure src="/images/posts/kubernetes/697-kubernetes-v1-35-numeric-toleration-operators/02-taints-vs-affinity.svg" caption="NodeAffinity 逐 Pod 表达、默认放行且无驱逐能力；taints/tolerations 在节点侧声明、默认拦截，并可借 NoExecute 驱逐。" >}}
+![NodeAffinity 逐 Pod 表达、默认放行且无驱逐能力；taints/tolerations 在节点侧声明、默认拦截，并可借 NoExecute 驱逐。](/images/posts/kubernetes/697-kubernetes-v1-35-numeric-toleration-operators/02-taints-vs-affinity.svg)
 
 ## 引入 Gt 与 Lt 运算符
 
@@ -72,7 +72,7 @@ Kubernetes v1.35 为 toleration 引入了两个新运算符：
 
 这两个运算符作用于数值型的 taint 值，让调度器可以基于连续指标而非离散类别做出更精细的放置决策。
 
-{{< figure src="/images/posts/kubernetes/697-kubernetes-v1-35-numeric-toleration-operators/01-gt-lt-semantics.svg" caption="toleration 里写的是阈值，比较对象是节点上 taint 的数值：Lt 5 只放过失败率低于 5 的节点，Gt 800 只放过算力分高于 800 的节点。" >}}
+![toleration 里写的是阈值，比较对象是节点上 taint 的数值：Lt 5 只放过失败率低于 5 的节点，Gt 800 只放过算力分高于 800 的节点。](/images/posts/kubernetes/697-kubernetes-v1-35-numeric-toleration-operators/01-gt-lt-semantics.svg)
 
 #### 注意
 
@@ -322,8 +322,8 @@ Extended Toleration Operators 在 Kubernetes v1.35 中是 **Alpha 特性**。要
 
 ## 如何了解更多？
 
-- [Taints and Tolerations](/docs/concepts/scheduling-eviction/taint-and-toleration/)，了解基础概念
-- [Numeric comparison operators](/docs/concepts/scheduling-eviction/taint-and-toleration/#numeric-comparison-operators)，了解 `Gt` 与 `Lt` 运算符的细节
+- [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)，了解基础概念
+- [Numeric comparison operators](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#numeric-comparison-operators)，了解 `Gt` 与 `Lt` 运算符的细节
 - [KEP-5471: Extended Toleration Operators for Threshold-Based Placement](https://kep.k8s.io/5471)
 
 ---

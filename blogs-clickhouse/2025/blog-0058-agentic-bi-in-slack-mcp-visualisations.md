@@ -47,7 +47,7 @@
 
 这么小的一个增量，整体手感完全变了——线程变成了轻量的、*可分享的*迷你报告。
 
-{{< figure src="/images/posts/clickhouse/blog-0058-agentic-bi-in-slack-mcp-visualisations/01-flow.svg" caption="出图链路：LLM 只产出声明式的 Vega-Lite spec，真正的像素渲染由 bot 进程内的 vl-convert 完成，因此不需要独立的可视化服务。" >}}
+![出图链路：LLM 只产出声明式的 Vega-Lite spec，真正的像素渲染由 bot 进程内的 vl-convert 完成，因此不需要独立的可视化服务。](/images/posts/clickhouse/blog-0058-agentic-bi-in-slack-mcp-visualisations/01-flow.svg)
 
 ## 一个直白的方案
 

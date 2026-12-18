@@ -61,7 +61,7 @@ VictoriaMetrics 有哪些新东西 —— Roman Khavronenko
 
 派对时间：庆祝 VictoriaMetrics 五周年，BYOD（Bring Your Own Drink，自带饮品）举杯
 
-[](/blog/5-year-anniversary-celebrations/celebrating.webp)派对时间：庆祝 VictoriaMetrics 五周年，BYOD（Bring Your Own Drink，自带饮品）举杯
+[](https://victoriametrics.com/blog/5-year-anniversary-celebrations/celebrating.webp)派对时间：庆祝 VictoriaMetrics 五周年，BYOD（Bring Your Own Drink，自带饮品）举杯
 
 观看 meetup：<https://www.youtube.com/watch?v=8qdvynaWDgQ&t=4985s>
 
@@ -77,19 +77,19 @@ VictoriaMetrics 有哪些新东西 —— Roman Khavronenko
 
 VictoriaMetrics 五年来的受欢迎程度
 
-[](/blog/5-year-anniversary-celebrations/ranking.webp)VictoriaMetrics 在 DB Engines 的排名
+[](https://victoriametrics.com/blog/5-year-anniversary-celebrations/ranking.webp)VictoriaMetrics 在 DB Engines 的排名
 
 来源与更多洞察：<https://db-engines.com/en/ranking_trend/system/VictoriaMetrics>
 
 ## GitHub 上的 VictoriaMetrics 五年
 
-[](/blog/5-year-anniversary-celebrations/stars-history.webp)VictoriaMetrics 的 GitHub star 历史
+[](https://victoriametrics.com/blog/5-year-anniversary-celebrations/stars-history.webp)VictoriaMetrics 的 GitHub star 历史
 
 来源与更多洞察：<https://ossinsight.io/collections/time-series-database/>
 
 ## 谁在 VictoriaMetrics 星系中
 
-[](/blog/5-year-anniversary-celebrations/stargazers.webp)给 VictoriaMetrics 点 star 的公司
+[](https://victoriametrics.com/blog/5-year-anniversary-celebrations/stargazers.webp)给 VictoriaMetrics 点 star 的公司
 
 来源与更多洞察：<https://ossinsight.io/collections/time-series-database/>
 
@@ -113,7 +113,7 @@ VictoriaMetrics 五年来的受欢迎程度
 
 ### 阅读量最高的 5 篇博文
 
-**[Grafana Mimir 与 VictoriaMetrics：性能测试](/blog/mimir-benchmark/)**
+**[Grafana Mimir 与 VictoriaMetrics：性能测试](https://victoriametrics.com/blog/mimir-benchmark/)**
 
 在这篇博文中，我们比较了在相同硬件上、中等负载下运行的 VictoriaMetrics 与 Grafana Mimir 集群的性能与资源占用。第一轮中 Mimir 与 VictoriaMetrics 在相同负载、相同硬件下运行，基准测试结果如下：
 
@@ -121,21 +121,21 @@ VictoriaMetrics 五年来的受欢迎程度
 - 相同活跃 series 数量下 VictoriaMetrics 使用的 RAM 少 5 倍；
 - 对基准测试期间采集的 24 小时数据，VictoriaMetrics 使用的存储空间少 3 倍。
 
-[阅读全文！](/blog/mimir-benchmark/)
+[阅读全文！](https://victoriametrics.com/blog/mimir-benchmark/)
 
-**[VictoriaMetrics 监控](/blog/victoriametrics-monitoring/)**
+**[VictoriaMetrics 监控](https://victoriametrics.com/blog/victoriametrics-monitoring/)**
 
-文中的建议提供了维护健康、高性能 VictoriaMetrics 安装所需的信息与工具。对企业用户，我们提供 [Monitoring of Monitoring](/products/mom/) 服务——由 VictoriaMetrics 团队照看你的安装、对潜在问题发出通知，并帮助构建高性能、可靠的部署。
+文中的建议提供了维护健康、高性能 VictoriaMetrics 安装所需的信息与工具。对企业用户，我们提供 [Monitoring of Monitoring](https://victoriametrics.com/products/mom/) 服务——由 VictoriaMetrics 团队照看你的安装、对潜在问题发出通知，并帮助构建高性能、可靠的部署。
 
-**[托管 Prometheus 的价格对比](/blog/managed-prometheus-pricing/)**
+**[托管 Prometheus 的价格对比](https://victoriametrics.com/blog/managed-prometheus-pricing/)**
 
-在这篇文章中，我们比较了使用 Prometheus 托管服务的成本——Prometheus 事实上已成为现代监控的标准。我们考察了在 Amazon Managed Service for Prometheus、Google Cloud Managed Service for Prometheus 以及 [VictoriaMetrics Cloud](/blog/managed-victoriametrics-announcement/) 上承载相同负载的成本。
+在这篇文章中，我们比较了使用 Prometheus 托管服务的成本——Prometheus 事实上已成为现代监控的标准。我们考察了在 Amazon Managed Service for Prometheus、Google Cloud Managed Service for Prometheus 以及 [VictoriaMetrics Cloud](https://victoriametrics.com/blog/managed-victoriametrics-announcement/) 上承载相同负载的成本。
 
-**[Cardinality Explorer](/blog/cardinality-explorer/)**
+**[Cardinality Explorer](https://victoriametrics.com/blog/cardinality-explorer/)**
 
-在监控中，[cardinality](/blog/tags/cardinality/)（基数）指的是时间序列数据库（TSDB）中存储的唯一 time series 数量。基数越高，指标处理与查询通常需要的资源就越多。据我们观察，超过 50% 的已存储指标从未被使用。因此，洞察已存储的数据及其结构，可以显著提升监控方案的可靠性与资源使用效率。
+在监控中，[cardinality](https://victoriametrics.com/blog/tags/cardinality/)（基数）指的是时间序列数据库（TSDB）中存储的唯一 time series 数量。基数越高，指标处理与查询通常需要的资源就越多。据我们观察，超过 50% 的已存储指标从未被使用。因此，洞察已存储的数据及其结构，可以显著提升监控方案的可靠性与资源使用效率。
 
-**[用 VictoriaMetrics Remote Write 协议节省网络成本](/blog/victoriametrics-remote-write/)**
+**[用 VictoriaMetrics Remote Write 协议节省网络成本](https://victoriametrics.com/blog/victoriametrics-remote-write/)**
 
 Prometheus remote write 协议被 Prometheus 用于向 VictoriaMetrics 等远程存储系统发送数据。它在大多数场景下表现良好，但并未针对低网络带宽占用做优化。本文介绍 VictoriaMetrics remote write 协议如何在 CPU 使用仅略微增加的前提下（根据我们的生产统计约 +10%），把网络流量成本相比 Prometheus remote write 协议降低 2 到 4 倍。
 
@@ -196,8 +196,8 @@ AI 开发者会加入快速微调自定义模型的工具，模型维护者也�
 
 > 💡 **译注**：文中「cardinality 越高，指标处理与查询所需资源越多」是 TSDB 的核心成本规律：每个唯一的 label 组合都会生成独立 series，series 越多，倒排索引、内存中的活跃 series 表与查询时扫描的块数都线性上升。所以「超过 50% 已存储指标从未被使用」意味着大量资源被白白消耗，这也是 VictoriaMetrics 提供 Cardinality Explorer 的动机。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [anniversary](/blog/tags/anniversary/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [anniversary](https://victoriametrics.com/blog/tags/anniversary/)
 
 ---
 

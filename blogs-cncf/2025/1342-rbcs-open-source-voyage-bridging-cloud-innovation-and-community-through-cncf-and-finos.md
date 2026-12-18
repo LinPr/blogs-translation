@@ -33,8 +33,7 @@ RBC 建立了一套受控的贡献流程，遵循我们的内部标准与政策�
 
 下图示意这条贡献路径：
 
-{{< figure src="/images/posts/cncf/1342-rbcs-open-source-voyage-bridging-cloud-innovation-and-community-through-cncf-and-finos/01-contribution.svg"
-    caption="GitProxy 位于开发者与 GitHub 之间：开发者执行常规 git 操作，代理完成合规检查后再转发到上游仓库。" >}}
+![GitProxy 位于开发者与 GitHub 之间：开发者执行常规 git 操作，代理完成合规检查后再转发到上游仓库。](/images/posts/cncf/1342-rbcs-open-source-voyage-bridging-cloud-innovation-and-community-through-cncf-and-finos/01-contribution.svg)
 
 > 💡 **译注**：为什么要在 Git 流量上做代理，而不是在 CI 里加一道合规审批？因为开源贡献的关键约束是「不能把内部代码或敏感信息带出去」，而这个判断必须发生在代码离开内网之前。放在代理层，检查点就在出口上，且对所有仓库、所有开发者一致生效；放在 CI 里则要每个项目自己接一遍，容易漏。代价是 Git 协议的部分特性（如某些浅克隆、大文件传输）需要代理额外支持，这也是 GitProxy 需要持续维护的原因。
 

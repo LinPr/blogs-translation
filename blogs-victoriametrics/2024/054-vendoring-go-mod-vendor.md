@@ -262,10 +262,10 @@ VictoriaMetrics 确实使用了 vendoring，我们的 CTO [Aliaksandr Valialkin]
 
 相关文章：
 
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Go Sync Mutex: Normal & Starvation Mode](/blog/go-sync-mutex/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Go Sync Mutex: Normal & Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
 
 > 💡 **译注**：`vendor/modules.txt` 中每个 module 条目以单 `#` 开头（module 路径 + 版本），紧随其后的 `## explicit; go 1.xx` 表示该 module 被 go.mod 显式 require；再往下的行是该 module 中实际被复制进 vendor 的 package 路径。正因如此，「`## explicit` 标记与 go.mod 的 require 列表对不上」才会触发 `inconsistent vendoring`——校验的是标记，而不是 package 内容本身。
 
@@ -275,11 +275,11 @@ VictoriaMetrics 确实使用了 vendoring，我们的 CTO [Aliaksandr Valialkin]
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [go mod](/blog/tags/go-mod/)
-- [vendor](/blog/tags/vendor/)
-- [vendoring](/blog/tags/vendoring/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [go mod](https://victoriametrics.com/blog/tags/go-mod/)
+- [vendor](https://victoriametrics.com/blog/tags/vendor/)
+- [vendoring](https://victoriametrics.com/blog/tags/vendoring/)
 
 ---
 

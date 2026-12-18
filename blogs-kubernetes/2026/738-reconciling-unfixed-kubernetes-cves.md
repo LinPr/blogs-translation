@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes 项目依靠透明来赋能集群管理员和安全研究人员。其中一个重要方式是向 Common Vulnerabilities and Exposures（CVE）数据库发布 CVE 记录。在持续完善官方 [Kubernetes CVE Feed](/docs/reference/issues-security/official-cve-feed/) 的过程中，我们发现了一些不一致之处：少数较早期、未修复问题的 CVE 记录，错误地包含了 *fixed version*（修复版本）字段。
+Kubernetes 项目依靠透明来赋能集群管理员和安全研究人员。其中一个重要方式是向 Common Vulnerabilities and Exposures（CVE）数据库发布 CVE 记录。在持续完善官方 [Kubernetes CVE Feed](https://kubernetes.io/docs/reference/issues-security/official-cve-feed/) 的过程中，我们发现了一些不一致之处：少数较早期、未修复问题的 CVE 记录，错误地包含了 *fixed version*（修复版本）字段。
 
 Kubernetes 安全响应委员会（Security Response Committee，SRC）已于 2026 年 6 月 1 日修正受影响的 CVE 记录。这可能导致漏洞扫描器在这些漏洞此前未被检出的地方现在将其检出。
 
@@ -45,7 +45,7 @@ Kubernetes 安全响应委员会（Security Response Committee，SRC）已于 20
 
 三个问题的共同结构是：攻击者能控制的只是**配置里的某个地址或主机名**，而 Kubernetes 必须按这个地址去通信——限制它就等于禁用合法用法：
 
-{{< figure src="/images/posts/kubernetes/738-reconciling-unfixed-kubernetes-cves/01-three-vectors.svg" caption="三个 CVE 的利用面都收束到「被信任但可被改写的地址」：webhook URL、待解析的主机名、Endpoints 里的 IP。" >}}
+![三个 CVE 的利用面都收束到「被信任但可被改写的地址」：webhook URL、待解析的主机名、Endpoints 里的 IP。](/images/posts/kubernetes/738-reconciling-unfixed-kubernetes-cves/01-three-vectors.svg)
 
 ### [CVE-2020-8561](https://github.com/kubernetes/kubernetes/issues/104720)：kube-apiserver 中的 webhook 重定向
 

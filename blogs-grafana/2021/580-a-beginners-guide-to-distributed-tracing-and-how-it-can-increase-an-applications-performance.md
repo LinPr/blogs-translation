@@ -88,15 +88,13 @@ span 之间以多种方式相互关联，但主要是一种父子关系。所以
 
 追踪信息就埋在这个上下文里，比如 trace id 或 parent span id，它们帮助我们在把 span 发到后端之后重建调用关系。所以每次你创建一个 span，它都会去看上下文，检查是否已有现存的 span 或现存的 trace。如果有，它就会成为这条 trace 的一部分，沿用那个 trace id，从而让后端得以重建。
 
-{{< figure src="/images/posts/grafana/580-a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/01-context-propagation.svg"
-    caption="上下文传播：trace id 与 parent span id 随每一跳的 header 传下去，服务内部则靠内存 context 对象流转。" >}}
+![上下文传播：trace id 与 parent span id 随每一跳的 header 传下去，服务内部则靠内存 context 对象流转。](/images/posts/grafana/580-a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/01-context-propagation.svg)
 
 在服务之间，上下文会被附加到 HTTP header 或 gRPC 的 header 与 metadata 上，随着我们对后端的查询一起走。然后这些 metadata 就把 trace 传播到了各个服务。所以在服务内部我们用内存里的 context 对象，跨服务时我们用 header 或与查询关联的其他 metadata。
 
 在这些各自独立上报的 span 之间，唯一的黏合剂就是那个 trace id；后端收到一批 span 之后，按同一个 trace id 归并、再按 parent span id 拼出层级，才还原成我们在 Grafana 里看到的那棵树。
 
-{{< figure src="/images/posts/grafana/580-a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/02-span-to-trace.svg"
-    caption="span 各自独立上报，Tempo 只按 trace id 归并成完整 trace；这也解释了 Tempo 为什么只支持按 trace id 检索。" >}}
+![span 各自独立上报，Tempo 只按 trace id 归并成完整 trace；这也解释了 Tempo 为什么只支持按 trace id 检索。](/images/posts/grafana/580-a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/02-span-to-trace.svg)
 
 > 💡 **译注**：为什么必须是「服务内用 context 对象、跨服务用 header」？因为一次进程内的函数调用可以共享内存，context 就是那个在函数签名里一路透传的载体；一旦跨进程，内存不共享，唯一能带走信息的只有请求本身携带的 metadata。这也解释了追踪采样的一个常见坑：如果中间件、消息队列或异步任务丢了 header，trace 就会在那里断成两截，后端看到的是两条互不相干的 trace，而不是一条长链路。
 

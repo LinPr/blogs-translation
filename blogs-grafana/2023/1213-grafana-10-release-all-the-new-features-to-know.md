@@ -15,17 +15,17 @@
 
 ## 导读
 
-我们无比激动地宣布 Grafana 10 正式到来，它在 [GrafanaCON 2023 主题演讲](/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)中被重点介绍。这款广受欢迎的可视化与监控工具如今在全球已有超过 2000 万用户，而它的最新大版本不止是引入新功能——Grafana 10 更关乎让你**做成更多事**：更多分析、更多协作、更多洞察、更高效率，当然还有更漂亮的仪表盘。（全文分 7 个小节展开。）
+我们无比激动地宣布 Grafana 10 正式到来，它在 [GrafanaCON 2023 主题演讲](https://grafana.com/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)中被重点介绍。这款广受欢迎的可视化与监控工具如今在全球已有超过 2000 万用户，而它的最新大版本不止是引入新功能——Grafana 10 更关乎让你**做成更多事**：更多分析、更多协作、更多洞察、更高效率，当然还有更漂亮的仪表盘。（全文分 7 个小节展开。）
 
 ---
 
-[Grafana：立即下载！](/grafana/download/10.0.0/?pg=blog&plcmt=button)
+[Grafana：立即下载！](https://grafana.com/grafana/download/10.0.0/?pg=blog&plcmt=button)
 
 无论你是 Grafana 的资深用户，还是刚踏上可观测性之旅，Grafana 10 都会赋能于你，帮助你最大化对数据的理解。
 
-我们来看看 Grafana 10 提供的一些新能力吧。你可以通过[升级你的实例](/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)或[下载 Grafana 10](/grafana/download/?pg=blog&plcmt=body-txt) 来探索*全部*新特性。或者最简单的上手方式就是注册 Grafana Cloud——它有慷慨的永久免费额度，并为各种使用场景准备了方案。[立即获取免费账号！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
+我们来看看 Grafana 10 提供的一些新能力吧。你可以通过[升级你的实例](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)或[下载 Grafana 10](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt) 来探索*全部*新特性。或者最简单的上手方式就是注册 Grafana Cloud——它有慷慨的永久免费额度，并为各种使用场景准备了方案。[立即获取免费账号！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 
-*关于 Grafana 10 的完整演示，请观看 GrafanaCON 议程「**[深入 Grafana 10](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**」。*
+*关于 Grafana 10 的完整演示，请观看 GrafanaCON 议程「**[深入 Grafana 10](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**」。*
 
 > 💡 **译注**：Grafana 的发布说明里会反复出现三种状态词，理解它们有助于判断「能不能上生产」：**Generally available（GA，正式可用）**——功能稳定、API 不再大改，可以放心用于生产；**Public preview（公开预览）**——功能可用但接口或行为仍可能调整，通常需开启 feature toggle；**Experimental（实验性）**——探索性质，随时可能大改甚至移除。本文里 trend panel 是公开预览、datagrid panel 是实验性、canvas panel 则从预览转为 GA，正好三种状态各一例。
 
@@ -63,19 +63,19 @@
 
 *在 Grafana OSS、Grafana Cloud（Free、Pro、Advanced）与 Grafana Enterprise 中可用*
 
-一个 Grafana 版本怎么能没有新的可视化？在 Grafana 10 中，新的 **[trend 面板](/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（公开预览）允许你对递增的数值型 X 轴数据作图，让可视化更具适应性。
+一个 Grafana 版本怎么能没有新的可视化？在 Grafana 10 中，新的 **[trend 面板](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（公开预览）允许你对递增的数值型 X 轴数据作图，让可视化更具适应性。
 
-**[datagrid 面板](/docs/grafana/latest/panels-visualizations/visualizations/datagrid/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（实验性）是数据管理上的颠覆者，它提供类似电子表格的界面，让你能在每张仪表盘内编辑、微调与组织数据。
+**[datagrid 面板](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/datagrid/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（实验性）是数据管理上的颠覆者，它提供类似电子表格的界面，让你能在每张仪表盘内编辑、微调与组织数据。
 
-再加上 **[canvas 面板](/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（现已 GA）、对 **[time series 面板](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**的更新——你可以添加时间区间（time region）了！——等等，Grafana 10 让你能构建更动态、更自定义的仪表盘，用来呈现实时数据，并增强团队形成全面洞察的能力。
+再加上 **[canvas 面板](https://grafana.com/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**（现已 GA）、对 **[time series 面板](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)**的更新——你可以添加时间区间（time region）了！——等等，Grafana 10 让你能构建更动态、更自定义的仪表盘，用来呈现实时数据，并增强团队形成全面洞察的能力。
 
-想了解更多最新的可视化更新，请查看我们的 [Grafana 10 新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text#dashboards-and-visualizations/)。
+想了解更多最新的可视化更新，请查看我们的 [Grafana 10 新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text#dashboards-and-visualizations/)。
 
 ### 用 Public Dashboards 共享 Grafana 仪表盘
 
 *公开预览在 Grafana OSS、Grafana Cloud（Free、Pro、Advanced）与 Grafana Enterprise 中可用*
 
-我们对 [Public Dashboards](/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)（让你把 Grafana 仪表盘分享给组织外的任何人）做了最新更新，新增了对更多功能的支持，例如折叠行、隐藏查询以及缩放面板。管理公共仪表盘也变得更容易，因为它们都在 Grafana UI 的 **Dashboards** 下被单独归类。
+我们对 [Public Dashboards](https://grafana.com/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)（让你把 Grafana 仪表盘分享给组织外的任何人）做了最新更新，新增了对更多功能的支持，例如折叠行、隐藏查询以及缩放面板。管理公共仪表盘也变得更容易，因为它们都在 Grafana UI 的 **Dashboards** 下被单独归类。
 
 此外，Grafana Cloud Pro 与 Advanced 用户现在可以通过电子邮件发送仪表盘。这样一来，你就能为客户与外部利益相关方准备更全面的报告与分析，其中包含支撑你洞察与信息的数据可视化。
 
@@ -85,11 +85,11 @@
 
 *公开预览在 Grafana OSS、Grafana Cloud（Free、Pro、Advanced）与 Grafana Enterprise 中可用*
 
-根据我们近期的[可观测性调查报告](/observability-survey-2023/?pg=blog&plcmt=body-txt)，超过三分之二的活跃 Grafana 用户为其栈配置了至少四个数据源。无论你是 4 个还是 40 个，把来自多个数据源的信息关联起来的任务从未如此简单。借助 **Correlations** 功能，你只需在 Explore 中定义数据源之间的关系，然后就能在不同数据源之间无缝跳转与关联。
+根据我们近期的[可观测性调查报告](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt)，超过三分之二的活跃 Grafana 用户为其栈配置了至少四个数据源。无论你是 4 个还是 40 个，把来自多个数据源的信息关联起来的任务从未如此简单。借助 **Correlations** 功能，你只需在 Explore 中定义数据源之间的关系，然后就能在不同数据源之间无缝跳转与关联。
 
 所以，无论是一个系统里的应用性能指标、另一个系统里的服务器日志，还是又一个系统里的用户活动数据，所有数据的统一视图都会帮助你在数据集之间建立有意义的连接。
 
-想试用 [Correlations](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text#correlations)，Grafana OSS 与 Enterprise 请启用 `correlations` feature toggle。如果你使用 Grafana Cloud，请联系客户支持。
+想试用 [Correlations](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text#correlations)，Grafana OSS 与 Enterprise 请启用 `correlations` feature toggle。如果你使用 Grafana Cloud，请联系客户支持。
 
 ## 用 Grafana as code 等能力优化开发
 
@@ -99,9 +99,9 @@
 
 *公开预览在 Grafana OSS、Grafana Cloud（Free、Pro、Advanced）与 Grafana Enterprise 中可用*
 
-[Grafana Scenes](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt#scenes) 是一个新的前端库，让你能基于 Grafana 应用插件构建动态、自定义的「类仪表盘」体验。现在你可以轻松创建与 Grafana 仪表盘体验一致的应用，具备模板变量支持、灵活布局、动态面板渲染等等。
+[Grafana Scenes](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt#scenes) 是一个新的前端库，让你能基于 Grafana 应用插件构建动态、自定义的「类仪表盘」体验。现在你可以轻松创建与 Grafana 仪表盘体验一致的应用，具备模板变量支持、灵活布局、动态面板渲染等等。
 
-想了解更多，请查看 [GitHub 上的 Grafana Scenes](https://grafana.github.io/scenes/)，或观看 GrafanaCON 议程[「如何用 Grafana Scenes 构建动态、可自定义的仪表盘」](/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)。
+想了解更多，请查看 [GitHub 上的 Grafana Scenes](https://grafana.github.io/scenes/)，或观看 GrafanaCON 议程[「如何用 Grafana Scenes 构建动态、可自定义的仪表盘」](https://grafana.com/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=grafana-10-release-all-the-new-features-to-know&plcmt=in-text)。
 
 ### 用 as code 自动化实现更好的仪表盘管理
 
@@ -127,7 +127,7 @@
 
 对所有人？Grafana 10 在 Grafana 内部提供了更一致的用户体验，让你轻松找到所需内容，并在产品内不同工具之间跳转。
 
-想看到 Grafana 10 全部的导航改进，请参加我们的 GrafanaCON 议程[「Grafana 的新导航：一段用户体验、设计与持续改进之旅」](/about/events/grafanacon/2023/session/new-grafana-10-product-navigation/?pg=blog&plcmt=body-txt)。
+想看到 Grafana 10 全部的导航改进，请参加我们的 GrafanaCON 议程[「Grafana 的新导航：一段用户体验、设计与持续改进之旅」](https://grafana.com/about/events/grafanacon/2023/session/new-grafana-10-product-navigation/?pg=blog&plcmt=body-txt)。
 
 ### 增强的导航与无缝上手
 
@@ -175,17 +175,17 @@
 
 无论你管理海量数据、分析指标，还是单纯热爱创建引人入胜的仪表盘，Grafana 10 都带来了新能力，帮你超越「只是把数据可视化」。你将能编织出讲得通复杂信息的叙事、把洞察分享给更广泛的受众，或推动更有影响力、更有把握的决策。
 
-完整的特性清单，请查看 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、我们的 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或 [Grafana 10.0 新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)。
+完整的特性清单，请查看 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、我们的 [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或 [Grafana 10.0 新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)。
 
 你也可以加入我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=blog&plcmt=body-txt)，讨论任何新特性、工作流，或如何把这些变化融入你的仪表盘、查询与可视化。
 
-想看到所有最新特性的实时演示，请查看我们的 GrafanaCON 2023 议程[「深入 Grafana 10」](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)。
+想看到所有最新特性的实时演示，请查看我们的 GrafanaCON 2023 议程[「深入 Grafana 10」](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)。
 
 ## 今天就升级 Grafana
 
-[立即下载最新版 Grafana](/grafana/download/?pg=blog&plcmt=body-txt)，或在 Grafana Cloud 上试用——它有慷慨的永久免费额度，并为各种使用场景准备了方案。[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
+[立即下载最新版 Grafana](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt)，或在 Grafana Cloud 上试用——它有慷慨的永久免费额度，并为各种使用场景准备了方案。[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 
-关于升级 Grafana 安装的更多信息，请参考我们的[升级文档](/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)。
+关于升级 Grafana 安装的更多信息，请参考我们的[升级文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)。
 
 ## 谢谢大家！
 

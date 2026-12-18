@@ -281,7 +281,7 @@ func init() {
 
 请求处理性能方面（CPU 占用，no-op：请求在解压与 unmarshal 后立即返回）：
 
-监控快照见[这里](https://snapshots.raintank.io/dashboard/snapshot/9U4rWHfXx91AHwiaatmmF75XkmtOyiUH?orgId=0)。CPU 与内存 profile 见[这里](/blog/opentelemetry-without-grpc-go/profiles.zip)。
+监控快照见[这里](https://snapshots.raintank.io/dashboard/snapshot/9U4rWHfXx91AHwiaatmmF75XkmtOyiUH?orgId=0)。CPU 与内存 profile 见[这里](https://victoriametrics.com/blog/opentelemetry-without-grpc-go/profiles.zip)。
 
 从基准测试结果可以明显看出，**HTTP/2 结合 easyproto 确实展现出清晰的优势**。
 

@@ -441,7 +441,7 @@ CREATE TABLE agent_spans_raw
 ENGINE = Null;
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0878-tracing-openai-agents-clickstack/01-flow.svg" caption="整条链路：SDK 产生 span，自定义 exporter 攒批后写进 agent_spans_raw，物化视图在插入时把它摊平成 HyperDX 认识的 OTel 列，HyperDX 只读摊平后的 agent_spans。" >}}
+![整条链路：SDK 产生 span，自定义 exporter 攒批后写进 agent_spans_raw，物化视图在插入时把它摊平成 HyperDX 认识的 OTel 列，HyperDX 只读摊平后的 agent_spans。](/images/posts/clickhouse/blog-0878-tracing-openai-agents-clickstack/01-flow.svg)
 
 > 💡 **译注**：为什么这里要多加一张 `agent_spans` 表加物化视图，而不是让 exporter 直接按 OTel 字段写？因为两边的「关注点」不一样。exporter 只应该负责「把 SDK 给的东西原样搬走」，它的字段结构由 OpenAI agents 的版本决定，随时可能变；而 HyperDX 的列名是一份稳定契约。中间隔一层物化视图，SDK 升级时只需要改视图里的映射 SQL（甚至只改 `span_data.type` 到 `SpanName` 这一行的取值逻辑），原始数据一行都不用重写，历史数据也不会因为字段改名而失效。把 `agent_spans_raw` 换成 `Null` 引擎正是这个思路的极致：原始表退化成纯粹的写入管道，不再占存储。
 

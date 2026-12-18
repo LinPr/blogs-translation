@@ -23,7 +23,7 @@ Injector 会在进程启动时自动注入对应语言的 SDK，无需修改应�
 
 为应用和系统接入 OpenTelemetry 的方式，取决于它们运行在哪里。某些环境的自动化程度很高，尤其是 Kubernetes——得益于 OpenTelemetry Operator，以及 AWS Lambda——得益于 OpenTelemetry Lambda layers。
 
-但大量直接运行在 Linux 主机上的 Java、.NET、Node.js 和 Python 应用一直没有这种自动化。给它们做插桩意味着手动下载 agent，再自己配置环境变量。今年 2 月在布鲁塞尔举办的 [OTel Unplugged EU](/blog/2025/otel-unplugged-fosdem/) 上，有一个诉求反复被提及：清晰的打包、安装与使用路径。大家想要的是：
+但大量直接运行在 Linux 主机上的 Java、.NET、Node.js 和 Python 应用一直没有这种自动化。给它们做插桩意味着手动下载 agent，再自己配置环境变量。今年 2 月在布鲁塞尔举办的 [OTel Unplugged EU](https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/) 上，有一个诉求反复被提及：清晰的打包、安装与使用路径。大家想要的是：
 
 ```sh
 {apt|yum} install opentelemetry
@@ -87,7 +87,7 @@ Packaging SIG 已于 2026 年 5 月正式[成立](https://github.com/open-teleme
 
 > Packaging SIG 的目标是，通过 [OpenTelemetry Injector](https://github.com/open-telemetry/opentelemetry-injector) 注入 SDK 与自动插桩包、[OpenTelemetry eBPF Instrumentation (OBI)](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation) 以及 OpenTelemetry Collector 三者的结合，为运行在（虚拟）主机上的应用提供一种产品化、符合习惯的监控体验。
 
-我们相信 OpenTelemetry 应当有产品的质感，并朝着项目 [Stable By Default 的愿景](/blog/2025/stability-proposal-announcement/)推进。
+我们相信 OpenTelemetry 应当有产品的质感，并朝着项目 [Stable By Default 的愿景](https://opentelemetry.io/blog/2025/stability-proposal-announcement/)推进。
 
 我们在 [opentelemetry-packaging](https://github.com/open-telemetry/opentelemetry-packaging) 仓库协作，在 CNCF Slack 的 [#otel-packaging channel](https://cloud-native.slack.com/archives/C0AD17NMBLZ) 讨论，并在 [每周三上午 10:00 PT](https://github.com/open-telemetry/community#sig-packaging) 开会。
 

@@ -32,13 +32,13 @@
 
 原文提出：可观测性不过是另一类数据问题，而 SQL 与 [OLAP 系统](https://clickhouse.com/engineering-resources/oltp-vs-olap)（例如 ClickHouse）非常擅长处理这类问题。我们回顾了集中式日志的历史，以及 Splunk 和 ELK 这样的方案是如何从 syslog 时代与 NoSQL 时代中浮现出来的。尽管后者被广泛接受，SQL 独有的优势仍然维持着它的相关性——即便在 NoSQL 热潮之中，它依然是[结构化数据管理领域采用率第三高的语言](https://survey.stackoverflow.co/2023/#most-popular-technologies-language-prof)。
 
-把可观测性重新理解为数据问题之后，我们就能把 OLAP 原则和 SQL 应用到存储层，从而不必采用[激进的日志采样](https://clickhouse.com/resources/engineering/managing-petabyte-scale-logs-without-sampling)这类最终会损害可见性的降本手段。这个思路带来几项关键收益：高效压缩降低存储需求、加速数据写入与检索、以及借助对象存储实现近乎无限的存储容量。SQL 基于可观测性的通用性还被互操作性放大——以 ClickHouse 为例，它支持非常多的数据格式和集成引擎，很容易被纳入各类可观测性管道。SQL 庞大的函数库提供了无可比拟的分析表达力，这些特性合起来[降低了可观测性数据的总拥有成本（TCO）](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。
+把可观测性重新理解为数据问题之后，我们就能把 OLAP 原则和 SQL 应用到存储层，从而不必采用[激进的日志采样](https://clickhouse.com/resources/engineering/managing-petabyte-scale-logs-without-sampling)这类最终会损害可见性的降本手段。这个思路带来几项关键收益：高效压缩降低存储需求、加速数据写入与检索、以及借助对象存储实现近乎无限的存储容量。SQL 基于可观测性的通用性还被互操作性放大——以 ClickHouse 为例，它支持非常多的数据格式和集成引擎，很容易被纳入各类可观测性管道。SQL 庞大的函数库提供了无可比拟的分析表达力，这些特性合起来[降低了可观测性数据的总拥有成本（TCO）](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。
 
 ![img08_9763861f2e](https://clickhouse.com/uploads/img08_9763861f2e.png)
 
 这场转变的一个重要推手是 OpenTelemetry，它把跨平台的数据采集标准化，让数据采集从差异化优势变成了通用 commodity（商品）。一年之后我们可以有把握地说，[OTel](https://clickhouse.com/engineering-resources/opentelemetry-otel) 在「采集器之战」中已经胜券在握。
 
-这种全行业的采纳[降低了厂商锁定](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)，也让可观测性数据更容易与基于 SQL 的存储方案集成。
+这种全行业的采纳[降低了厂商锁定](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)，也让可观测性数据更容易与基于 SQL 的存储方案集成。
 
 ![img09_4566662115](https://clickhouse.com/uploads/img09_4566662115.png)
 
@@ -52,7 +52,7 @@
 - 你倾向遵循 OpenTelemetry 这类开放标准，以避免锁定并获得可扩展性。
 - 你愿意运营一套从采集到存储再到可视化都由开源创新驱动的生态。
 - 你预计自己的可观测性数据会增长到中等或较大规模（甚至极大）。
-- 你想掌控 TCO（总拥有成本），[摆脱](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)传统按席位收费平台常见的成本上涨。
+- 你想掌控 TCO（总拥有成本），[摆脱](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)传统按席位收费平台常见的成本上涨。
 - 你无法接受、或不愿意为了控制成本而把可观测性数据的保留期压得很短。
 
 如果你符合下面这些情况，基于 SQL 的可观测性可能不适合你：
@@ -127,7 +127,7 @@ ORDER BY (ServiceName, TimestampTime, Timestamp)
 
 新的 `JSON` 类型解决了上述全部挑战，它提供了一种高效支持动态嵌套结构的手段，同时保留静态类型列所具有的精度与性能。
 
-{{< figure src="/images/posts/clickhouse/blog-0466-evolution-of-sql-based-observability-with-clickhouse/01-layout.svg" caption="两种 JSON 布局的对照：Map 把所有路径塞进一个列值、值统一成字符串，所以取值要扫全表且丢类型；JSON 类型为每个「路径 + 类型」组合单独开子列，读哪条路径就只解哪条。" >}}
+![两种 JSON 布局的对照：Map 把所有路径塞进一个列值、值统一成字符串，所以取值要扫全表且丢类型；JSON 类型为每个「路径 + 类型」组合单独开子列，读哪条路径就只解哪条。](/images/posts/clickhouse/blog-0466-evolution-of-sql-based-observability-with-clickhouse/01-layout.svg)
 
 > 💡 **译注**：`Map` 慢在「物理布局」而不是「算法」——它在磁盘上就是一组 key 数组 + 一组 value 数组，要取某一个 key 必须把整段 key/value 都解出来再逐个比对，无法像独立列那样只读目标子列。这也是为什么「把每个路径拆成独立子列」这件事对列式数据库如此关键：它把一次线性扫描换成了按路径的定向读取，路径越多收益越大。
 

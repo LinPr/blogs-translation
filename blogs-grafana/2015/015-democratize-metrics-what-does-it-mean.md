@@ -47,7 +47,7 @@ Graphite 的众多函数让它在业务指标上强得惊人。于是我们开�
 
 Grafana 支持多种不同的时间序列数据库，并且会随着用户的变化和演进持续增加数据源。新的 TSDB 会被采纳，与已有的并存使用；而 Grafana 能把它们混在同一个 dashboard 上的能力，让关注点保持在数据本身。此外，在即将发布的 Grafana v2.5 中，你可以在同一张图上混用它们！
 
-{{< figure src="/images/posts/grafana/015-democratize-metrics-what-does-it-mean/01-break-silos.svg" caption="民主化的三层边界：运维、应用、业务三处数据孤岛汇入 Grafana 统一查询（v2.5 起可在同一张图混排数据源），再分发给不同角色各自消费。" >}}
+![民主化的三层边界：运维、应用、业务三处数据孤岛汇入 Grafana 统一查询（v2.5 起可在同一张图混排数据源），再分发给不同角色各自消费。](/images/posts/grafana/015-democratize-metrics-what-does-it-mean/01-break-silos.svg)
 
 ### 在一个开源平台上
 

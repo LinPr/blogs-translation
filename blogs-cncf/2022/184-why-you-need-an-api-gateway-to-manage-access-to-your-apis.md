@@ -51,7 +51,7 @@ API 价值链与「数字价值链」是同义词——它是一连串转换过�
 - **API 团队**（API Team）由 API 所有者、API 开发者和更广泛的工程团队组成，负责把后端的原始内部 API 呈现为可对外发布的 API 产品。他们负责设计与维护那些可靠、高性能、安全的 API。
 - **后端系统**（Backend Systems）是数字资产本身，包含服务器上的数据，随时可以被挖掘出价值。
 
-{{< figure src="/images/posts/cncf/184-why-you-need-an-api-gateway-to-manage-access-to-your-apis/02-value-chain.svg" caption="API 价值链的三段结构：上层是终端用户与体验，中间是经 API 团队整理发布的 API 产品，下层是异构的后端系统；网关的作用是把中间这层的契约稳定下来。" >}}
+![API 价值链的三段结构：上层是终端用户与体验，中间是经 API 团队整理发布的 API 产品，下层是异构的后端系统；网关的作用是把中间这层的契约稳定下来。](/images/posts/cncf/184-why-you-need-an-api-gateway-to-manage-access-to-your-apis/02-value-chain.svg)
 
 ## API 面临的挑战
 
@@ -89,7 +89,7 @@ API 网关的用途，是提供一个面向消费者的门面，把内部网络�
 
 > 💡 **译注**：把网关叫「中间件」容易让人以为它只是个转发器，但它的真正价值在于**把契约与实现解耦**：消费者签约的对象是网关上的那套入口（域名、鉴权方式、限流额度、版本号），而不是背后某个具体服务。正因如此，后端从虚拟机单体迁到 Kubernetes 上的微服务时，消费者无需改动一行代码。反过来说，一旦网关上的契约被随意的临时规则污染（比如为了某个客户单独开一条路由），这层解耦就失效了——这也是文章后面强调「治理」的原因。
 
-{{< figure src="/images/posts/cncf/184-why-you-need-an-api-gateway-to-manage-access-to-your-apis/01-gateway-position.svg" caption="API 网关位于消费者与后端系统之间：消费者只看到一个稳定入口，鉴权、限流、路由与指标都在这一层完成，后端是单体、容器还是 Serverless 对调用方透明。" >}}
+![API 网关位于消费者与后端系统之间：消费者只看到一个稳定入口，鉴权、限流、路由与指标都在这一层完成，后端是单体、容器还是 Serverless 对调用方透明。](/images/posts/cncf/184-why-you-need-an-api-gateway-to-manage-access-to-your-apis/01-gateway-position.svg)
 
 ## 为什么我需要 API 网关？
 

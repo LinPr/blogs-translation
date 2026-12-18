@@ -95,7 +95,7 @@ Controller 对外提供 fission API，其它所有组件都 watch Controller 来
 
 Router 收到请求时，先查一份缓存，看这个请求是否已经有可以路由过去的服务。如果没有，它就查出这个请求对应的函数，并向 poolmgr 申请一个实例。poolmgr 持有一个空闲 Pod 池；它挑一个，把函数加载进去（方式是向 Pod 里的 sidecar 容器发一个请求），再把该 Pod 的地址返回给 Router。Router 把请求代理到这个 Pod。这个 Pod 会被缓存起来服务后续请求，如果它空闲了几分钟，就会被杀掉。
 
-{{< figure src="/images/posts/kubernetes/135-fission-serverless-functions-as-service-for-kubernetes/01-request-path.svg" caption="Router 命中缓存就直接代理；未命中才向 Pool Manager 申请实例，由 sidecar 把函数加载进已运行的 Pod，加载开销因此收敛到约 100ms。" >}}
+![Router 命中缓存就直接代理；未命中才向 Pool Manager 申请实例，由 sidecar 把函数加载进已运行的 Pod，加载开销因此收敛到约 100ms。](/images/posts/kubernetes/135-fission-serverless-functions-as-service-for-kubernetes/01-request-path.svg)
 
 （目前 Fission 一个函数对应一个容器；自动伸缩到多个实例计划在后续版本提供。把函数 Pod 复用来承载多个函数也在计划中，适用于对隔离性没有要求的场景。）
 

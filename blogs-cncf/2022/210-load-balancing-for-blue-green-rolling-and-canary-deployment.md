@@ -102,8 +102,7 @@ Big Bang 发布依然存在，主要用于厂商打包的解决方案，例如�
 
 为避免这一点，你可以**用负载均衡器在蓝色环境上优雅排空现有连接**，同时逐步把流量提升到新的绿色环境。
 
-{{< figure src="/images/posts/cncf/210-load-balancing-for-blue-green-rolling-and-canary-deployment/01-blue-green.svg"
-    caption="蓝绿切换：负载均衡器把流量从蓝色（旧版本，承接全部流量）切到绿色（新版本，已在生产副本中验证），依靠连接排空避免中断在途会话；反向切回即是回滚。" >}}
+![蓝绿切换：负载均衡器把流量从蓝色（旧版本，承接全部流量）切到绿色（新版本，已在生产副本中验证），依靠连接排空避免中断在途会话；反向切回即是回滚。](/images/posts/cncf/210-load-balancing-for-blue-green-rolling-and-canary-deployment/01-blue-green.svg)
 
 ### 蓝绿部署的优点
 
@@ -140,8 +139,7 @@ Big Bang 发布依然存在，主要用于厂商打包的解决方案，例如�
 
 流量划分没有固定公式，但一般而言可以预期金丝雀发布**把 5% 到 20% 的流量分给新的「金丝雀」版本**。金丝雀部署绝不会 50/50 划分流量，因为一旦出问题，一半用户都会有糟糕体验。
 
-{{< figure src="/images/posts/cncf/210-load-balancing-for-blue-green-rolling-and-canary-deployment/02-canary.svg"
-    caption="金丝雀推进节奏：先切 5% 流量给新版本，用延迟／错误率等指标与基线对比，通过则扩到 20%，再逐步放量到全量；任一阶段指标异常即回退到基线。" >}}
+![金丝雀推进节奏：先切 5% 流量给新版本，用延迟／错误率等指标与基线对比，通过则扩到 20%，再逐步放量到全量；任一阶段指标异常即回退到基线。](/images/posts/cncf/210-load-balancing-for-blue-green-rolling-and-canary-deployment/02-canary.svg)
 
 ### 金丝雀部署的优点
 

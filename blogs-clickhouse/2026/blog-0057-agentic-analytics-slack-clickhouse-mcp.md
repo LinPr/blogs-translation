@@ -52,7 +52,7 @@
 
 ![466107429-3fbca03a-7659-4e81-933b-5b709e79357a.png](https://clickhouse.com/uploads/466107429_3fbca03a_7659_4e81_933b_5b709e79357a_d9c40c688f.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0057-agentic-analytics-slack-clickhouse-mcp/01-flow.svg" caption="一次提问的四个角色：Slack 只负责收发消息，PydanticAI 的 Agent 决定调哪个工具，mcp-clickhouse 决定怎么连库，ClickHouse 负责执行 SQL。" >}}
+![一次提问的四个角色：Slack 只负责收发消息，PydanticAI 的 Agent 决定调哪个工具，mcp-clickhouse 决定怎么连库，ClickHouse 负责执行 SQL。](/images/posts/clickhouse/blog-0057-agentic-analytics-slack-clickhouse-mcp/01-flow.svg)
 
 > 💡 **译注**：这里用的是 **MCP** 而不是「给 LLM 一个 HTTP API」。差别在于工具的描述（有哪些表、怎么查、参数是什么）由 MCP server 在运行时声明，模型是「发现」能力而不是被硬编码进 prompt。所以换一个数据库、加一个数据源，只要换一个 MCP server，agent 代码不用动——这也是后文强调「MCP 是胶水层」的原因。
 

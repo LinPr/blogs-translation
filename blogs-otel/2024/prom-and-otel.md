@@ -15,11 +15,11 @@
 
 ## 导读
 
-![一位手持火炬的希腊神明形象，搭配 Prometheus logo 和 OTel logo](Prom-and-otel-logos.png)（全文分 4 个小节展开。）
+![一位手持火炬的希腊神明形象，搭配 Prometheus logo 和 OTel logo](<https://opentelemetry.io/blog/2024/prom-and-otel/Prom-and-otel-logos.png)（全文分 4 个小节展开。）
 
 ---
 
-[Prometheus](https://prometheus.io/) 和 [OpenTelemetry](/docs/what-is-opentelemetry/) 这类工具帮助我们监控复杂分布式系统的健康度、性能和可用性。二者都是 [Cloud Native Computing Foundation (CNCF)](https://www.cncf.io/) 旗下的开源项目——但它们各自在可观测性中扮演什么角色？
+[Prometheus](https://prometheus.io/) 和 [OpenTelemetry](https://opentelemetry.io/docs/what-is-opentelemetry/) 这类工具帮助我们监控复杂分布式系统的健康度、性能和可用性。二者都是 [Cloud Native Computing Foundation (CNCF)](https://www.cncf.io/) 旗下的开源项目——但它们各自在可观测性中扮演什么角色？
 
 OpenTelemetry（简称 OTel）是一个厂商中立的开源标准，用于插桩、生成、采集和导出遥测数据。Prometheus 则是可观测性领域的常青树，被组织广泛依赖用于监控和告警。
 

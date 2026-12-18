@@ -58,7 +58,7 @@ ClickHouse Cloud 提供 30 天试用，包含 300 美元免费使用额度。要
 
 ClickHouse 是全球最快、资源利用效率最高的在线分析列式数据库管理系统。如今它作为安全、可扩展的 serverless 服务在云上提供，ClickHouse Cloud 让任何人都能毫不费力地享受高效的实时分析处理。
 
-了解更多请访问 [clickhouse.com](/cloud)。
+了解更多请访问 [clickhouse.com](https://clickhouse.com/cloud)。
 
 ## 媒体联系人
 

@@ -55,8 +55,7 @@ Flux 开发团队持续在创新。最新版本是 [Flux v0.37](https://github.c
 
 下图是这次变更前后的对比：
 
-{{< figure src="/images/posts/cncf/283-flux-november-2022-update/01-git-impl.svg"
-    caption="gitImplementation 弃用前后：此前 Azure DevOps 与 AWS CodeCommit 必须切到 libgit2，其余场景默认 go-git；v0.37 之后只有 go-git 一条路径，两类仓库不再需要特殊配置。" >}}
+![gitImplementation 弃用前后：此前 Azure DevOps 与 AWS CodeCommit 必须切到 libgit2，其余场景默认 go-git；v0.37 之后只有 go-git 一条路径，两类仓库不再需要特殊配置。](/images/posts/cncf/283-flux-november-2022-update/01-git-impl.svg)
 
 以下是本次发布的功能与改进清单：
 

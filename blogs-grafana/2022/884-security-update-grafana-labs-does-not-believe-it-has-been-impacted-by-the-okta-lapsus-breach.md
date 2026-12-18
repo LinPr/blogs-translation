@@ -31,17 +31,17 @@ Okta 已提供确认，证实 Grafana 未受此次泄露影响。任何相关更
 
 考虑到该事件仍存在一些不确定性，我们正在采取额外的预防措施，例如让可能处于风险中的会话、凭证和认证 token 过期或对其进行轮换等。我们也已开始对 IdP 系统进行审查，并正在评估各种选项，以提升内部认证系统的健壮性、降低对第三方服务商的暴露面，并确保我们的安全需求得到充分满足。
 
-如果你有任何疑问或顾虑，请通过你的 [grafana.com](/?pg=blog&plcmt=body-txt) 门户页面提交工单，联系我们的支持团队。
+如果你有任何疑问或顾虑，请通过你的 [grafana.com](https://grafana.com/?pg=blog&plcmt=body-txt) 门户页面提交工单，联系我们的支持团队。
 
 ## 报告安全问题
 
-如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)，任何包含安全修复的补丁，我们都会在这里发布摘要、修复方案与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)，任何包含安全修复的补丁，我们都会在这里发布摘要、修复方案与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=security-update-grafana-labs-does-not-believe-it-has-been-impacted-by-the-okta-lapsus-breach&plcmt=in-text)。
 
 ---
 

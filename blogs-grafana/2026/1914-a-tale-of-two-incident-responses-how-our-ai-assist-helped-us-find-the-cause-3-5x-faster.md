@@ -68,7 +68,7 @@ AI SRE 工具不会取代工程师，而是放大工程师。决策仍然由人�
 
 ## 今天就来试用 Assistant Investigations
 
-事故不会慢下来，AI 也不会。Assistant Investigations 帮助你的团队跟上节奏，在你的 Slack 消息开始炸响之前，把告警变成有数据与上下文支撑的调查。今天就在 Grafana Cloud 里试试你的第一次[调查](/docs/grafana-cloud/machine-learning/assistant/introduction/investigations/?pg=a-tale-of-two-incident-responses-how-our-ai-assist-helped-us-find-the-cause-3-5x-faster&plcmt=in-text)。
+事故不会慢下来，AI 也不会。Assistant Investigations 帮助你的团队跟上节奏，在你的 Slack 消息开始炸响之前，把告警变成有数据与上下文支撑的调查。今天就在 Grafana Cloud 里试试你的第一次[调查](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/introduction/investigations/?pg=a-tale-of-two-incident-responses-how-our-ai-assist-helped-us-find-the-cause-3-5x-faster&plcmt=in-text)。
 
 想了解更多关于 Grafana Cloud AI 的信息，包括 Assistant 和其他 AI 能力的常见问题，请查看我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
 

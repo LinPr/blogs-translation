@@ -435,7 +435,7 @@ sum:                                    # @sum
 	.size	sum, .Lfunc_end0-sum # -- End function
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0283-clickhouse-just-in-time-compiler-jit/01-llvm-jit.svg" caption="LLVM 的 JIT 编译链路：Module 里的 IR 经 PassManager 优化、TargetMachine 出目标码，再由 RuntimeDyld 分配可执行页并解析重定位，最终得到一个可以按符号名取出的函数指针。" >}}
+![LLVM 的 JIT 编译链路：Module 里的 IR 经 PassManager 优化、TargetMachine 出目标码，再由 RuntimeDyld 分配可执行页并解析重定位，最终得到一个可以按符号名取出的函数指针。](/images/posts/clickhouse/blog-0283-clickhouse-just-in-time-compiler-jit/01-llvm-jit.svg)
 
 > 💡 **译注**：注意上文的第 6 步"从编译后的代码里取出函数符号指针"——这正是 ClickHouse 能"缓存"JIT 结果的原因。编译产物是一块稳定的可执行内存，只要不删除模块，函数指针就一直有效；真正的开销只有那 5–15 ms 的编译时间，所以只要一个表达式会被复用，摊薄之后就非常划算。这也是为什么 ClickHouse 用 LRU 缓存编译结果，而不是每次查询都重新编译。
 
@@ -699,7 +699,7 @@ JIT 编译之后，DAG 会变成这样：
 
 多个函数被融合成单个函数，常量被内联。
 
-{{< figure src="/images/posts/clickhouse/blog-0283-clickhouse-just-in-time-compiler-jit/02-fuse.svg" caption="解释执行与 JIT 融合的对比：前者每个算子一次虚函数调用、中间结果落临时列；后者整条表达式打成一段循环，常量直接变成立即数。" >}}
+![解释执行与 JIT 融合的对比：前者每个算子一次虚函数调用、中间结果落临时列；后者整条表达式打成一段循环，常量直接变成立即数。](/images/posts/clickhouse/blog-0283-clickhouse-just-in-time-compiler-jit/02-fuse.svg)
 
 此外，JIT 还在这些方面帮到我们：
 

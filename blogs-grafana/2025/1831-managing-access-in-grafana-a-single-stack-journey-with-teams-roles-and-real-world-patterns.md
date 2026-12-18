@@ -41,7 +41,7 @@
 
 ## 1. 创建 stack
 
-用[单个 stack](/docs/grafana-cloud/security-and-account-management/cloud-stacks/?pg=blog&plcmt=body-txt)，我能得到统一的 SSO、集中式配置与 plugin 管理。同样重要的是：把一切放在一个 stack 下，意味着团队之间不会被隔离成孤岛。他们能发现彼此的 dashboard、分享工作、相互学习。
+用[单个 stack](https://grafana.com/docs/grafana-cloud/security-and-account-management/cloud-stacks/?pg=blog&plcmt=body-txt)，我能得到统一的 SSO、集中式配置与 plugin 管理。同样重要的是：把一切放在一个 stack 下，意味着团队之间不会被隔离成孤岛。他们能发现彼此的 dashboard、分享工作、相互学习。
 
 当所有人都在一个 stack 里工作，协作会容易得多。一个团队做出来的 dashboard 可以直接分享给其他团队，而不必在多个 stack 之间复制。团队可以选择开放特定的 folder 或 dashboard，鼓励复用与交叉学习，同时仍然保持对自己工作的所有权。
 
@@ -49,9 +49,9 @@
 
 ## 2. 创建团队及其 folder
 
-我先以 Viewer 角色[作为默认角色](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#auto_assign_org_role)添加新用户。这是一个安全基线：他们能看到一切，但什么都不能改。
+我先以 Viewer 角色[作为默认角色](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#auto_assign_org_role)添加新用户。这是一个安全基线：他们能看到一切，但什么都不能改。
 
-每个团队都需要被加进同一个 stack，并创建为一个 [Grafana Team](/docs/grafana/latest/administration/team-management/configure-grafana-teams/?pg=blog&plcmt=body-txt#create-a-grafana-team)。为此，我为每个团队创建一个他们能管理的 [folder](/docs/grafana/latest/dashboards/manage-dashboards/?pg=blog&plcmt=body-txt#create-a-dashboard-folder)，并授予他们 `fixed:teams:read` [fixed role](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)。这意味着他们能把自己团队 folder 里的东西分享给其他团队，以鼓励协作与相互学习。
+每个团队都需要被加进同一个 stack，并创建为一个 [Grafana Team](https://grafana.com/docs/grafana/latest/administration/team-management/configure-grafana-teams/?pg=blog&plcmt=body-txt#create-a-grafana-team)。为此，我为每个团队创建一个他们能管理的 [folder](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/?pg=blog&plcmt=body-txt#create-a-dashboard-folder)，并授予他们 `fixed:teams:read` [fixed role](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)。这意味着他们能把自己团队 folder 里的东西分享给其他团队，以鼓励协作与相互学习。
 
 我把 Team C 升级到 Admin 角色，好让他们能管理实例中的所有资源。
 
@@ -73,9 +73,9 @@
 
 ## 4. 配置数据访问
 
-接下来，我聚焦于团队如何与数据交互。所有团队都把指标转发到一个共享的数据库 tenant，但并非每个人都应该看到全部数据。我创建一个共享的 metrics [data source](/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)，并基于**按团队配置的 label based access controls（LBAC）**，只授予每个团队查询其那一片数据的权限。这样我们既维持了集中的可观测性管道，又保留了数据隔离。
+接下来，我聚焦于团队如何与数据交互。所有团队都把指标转发到一个共享的数据库 tenant，但并非每个人都应该看到全部数据。我创建一个共享的 metrics [data source](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)，并基于**按团队配置的 label based access controls（LBAC）**，只授予每个团队查询其那一片数据的权限。这样我们既维持了集中的可观测性管道，又保留了数据隔离。
 
-我给所有团队授予 `datasources:explorer` [fixed role](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)，好让他们能用 Drilldown app 方便地探索 data source。
+我给所有团队授予 `datasources:explorer` [fixed role](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)，好让他们能用 Drilldown app 方便地探索 data source。
 
 不过 Team A 需要为产品特定用例构建并管理自己的 data source。对他们，我授予 `datasources:creator` fixed role，好让他们能独立创建与管理自己的 data source。
 
@@ -85,7 +85,7 @@
 
 ## 5. 考虑非 folder 资源与 stack 级权限
 
-并非所有 Grafana 资源都放在 folder 里。Service account、alert contact point、[Fleet Management](/docs/grafana-cloud/cloud-fleet-management/?pg=blog&plcmt=body-txt) collector，以及其他功能资源都在 stack 层级管理。对这些资源，我会查看团队管理 UI 里的角色选项，谨慎地给团队分配 [fixed role](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)。
+并非所有 Grafana 资源都放在 folder 里。Service account、alert contact point、[Fleet Management](https://grafana.com/docs/grafana-cloud/cloud-fleet-management/?pg=blog&plcmt=body-txt) collector，以及其他功能资源都在 stack 层级管理。对这些资源，我会查看团队管理 UI 里的角色选项，谨慎地给团队分配 [fixed role](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#fixed-role-definitions)。
 
 例如，我给团队授予 Frontend Observability 的 writer fixed role，好让他们能创建与管理 service。
 
@@ -97,9 +97,9 @@
 
 一旦这个模型跑起来了，我就把它代码化。
 
-所有新用户通过 Identity Provider 经由 [SCIM](/blog/2024/09/10/introducing-scim-support-in-grafana-cloud/?pg=blog&plcmt=body-txt) 加入（这个例子里我用 Okta）。在他们同步进来时，会根据 Okta 的 group 成员关系自动分配到正确的团队。我用 [role sync](/docs/grafana-cloud/security-and-account-management/set-up-sso-in-grafana-cloud/saml-team-role-mapping/?pg=blog&plcmt=body-txt#configure-role-sync-for-saml) 逻辑给我们团队分配 Admin 角色而不是默认角色（我把默认设成了 Viewer）。
+所有新用户通过 Identity Provider 经由 [SCIM](https://grafana.com/blog/2024/09/10/introducing-scim-support-in-grafana-cloud/?pg=blog&plcmt=body-txt) 加入（这个例子里我用 Okta）。在他们同步进来时，会根据 Okta 的 group 成员关系自动分配到正确的团队。我用 [role sync](https://grafana.com/docs/grafana-cloud/security-and-account-management/set-up-sso-in-grafana-cloud/saml-team-role-mapping/?pg=blog&plcmt=body-txt#configure-role-sync-for-saml) 逻辑给我们团队分配 Admin 角色而不是默认角色（我把默认设成了 Viewer）。
 
-我用 Terraform 为团队配置 [folder](/docs/grafana/latest/administration/provisioning/?pg=blog&plcmt=body-txt#dashboards)、[fixed role](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-provisioning/?pg=blog&plcmt=body-txt) 与共享 data source 的 [LBAC 规则](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-provisioning/?pg=blog&plcmt=body-txt)。
+我用 Terraform 为团队配置 [folder](https://grafana.com/docs/grafana/latest/administration/provisioning/?pg=blog&plcmt=body-txt#dashboards)、[fixed role](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-provisioning/?pg=blog&plcmt=body-txt) 与共享 data source 的 [LBAC 规则](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-provisioning/?pg=blog&plcmt=body-txt)。
 
 假设我需要新增一个叫 Team D 的团队。现在我只需要把新的 Okta group 推送到 Grafana，跑一下我的 Terraform 脚本，然后他们就会自动被配置好、可以开始用 Grafana 了。
 
@@ -111,11 +111,11 @@
 
 把 Grafana 中的访问与权限做对，是释放其全部潜力的最佳方式之一。有了正确的结构，团队能更容易协作、在不增加额外开销的前提下保持安全，并在彼此工作之上构建，而不是从零开始。若想更深入理解这些想法，以下资源会有帮助。
 
-我们的[最小权限自定义角色讲解博客](/blog/2025/04/23/how-to-use-custom-roles-and-least-privilege-in-grafana-cloud/?pg=blog&plcmt=body-txt)会带你走一遍如何设计简单而安全的角色，让人只拥有需要的访问权限。我的 [metrics data source 的 LBAC 演示](/blog/2024/10/02/how-to-set-up-label-based-access-control-in-grafana-cloud/?pg=blog&plcmt=body-txt)展示了如何让每个团队清楚看到自己的数据，同时仍受益于共享管道。我们[介绍 SCIM 的博客](/blog/2024/09/10/introducing-scim-support-in-grafana-cloud/?pg=blog&plcmt=body-txt)则涵盖了如何把 Grafana 接到你的身份提供方，让引入新用户变得简单、并随着组织成长保持权限同步。
+我们的[最小权限自定义角色讲解博客](https://grafana.com/blog/2025/04/23/how-to-use-custom-roles-and-least-privilege-in-grafana-cloud/?pg=blog&plcmt=body-txt)会带你走一遍如何设计简单而安全的角色，让人只拥有需要的访问权限。我的 [metrics data source 的 LBAC 演示](https://grafana.com/blog/2024/10/02/how-to-set-up-label-based-access-control-in-grafana-cloud/?pg=blog&plcmt=body-txt)展示了如何让每个团队清楚看到自己的数据，同时仍受益于共享管道。我们[介绍 SCIM 的博客](https://grafana.com/blog/2024/09/10/introducing-scim-support-in-grafana-cloud/?pg=blog&plcmt=body-txt)则涵盖了如何把 Grafana 接到你的身份提供方，让引入新用户变得简单、并随着组织成长保持权限同步。
 
 把它们放在一起看，这些资源会帮你把单 stack 模型落到实践里，让你的团队从 Grafana 中获得最大的价值。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

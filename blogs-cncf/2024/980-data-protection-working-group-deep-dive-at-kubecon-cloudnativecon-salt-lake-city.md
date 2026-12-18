@@ -41,8 +41,7 @@ Data Protection Working Group 一直在推进把 CBT 加到 Kubernetes 与 Conta
 
 下图示意这条增量路径：
 
-{{< figure src="/images/posts/cncf/980-data-protection-working-group-deep-dive-at-kubecon-cloudnativecon-salt-lake-city/01-cbt-flow.svg"
-    caption="CBT 增量备份路径：本次快照与上一份快照做差，得到变更块列表，只拷贝差异部分。" >}}
+![CBT 增量备份路径：本次快照与上一份快照做差，得到变更块列表，只拷贝差异部分。](/images/posts/cncf/980-data-protection-working-group-deep-dive-at-kubecon-cloudnativecon-salt-lake-city/01-cbt-flow.svg)
 
 许多存储系统（传统存储与云存储都有）实现了 CBT，但对应 API 是私有的。既然 Kubernetes 已经为卷的分配、挂载、快照与克隆建立了标准 API，那么把 CBT 也纳入标准 API，就是存储系统标准化的下一步。Veeam Kasten 一直是使用私有 CBT 系统做 Kubernetes 数据保护的先行者，我们也很荣幸参与创建了 Kubernetes CBT API——它目前在 Kubernetes 1.32 中处于 beta 阶段。
 
@@ -56,8 +55,7 @@ Volume Group Snapshot 是另一项支撑数据保护的 Kubernetes 增强。当�
 
 下图对比了两种做法：
 
-{{< figure src="/images/posts/cncf/980-data-protection-working-group-deep-dive-at-kubecon-cloudnativecon-salt-lake-city/02-volume-group-snapshot.svg"
-    caption="逐个卷快照与 Volume Group Snapshot 的差别：后者用一次组快照换取卷间同一时间点，代价是依赖存储侧支持。" >}}
+![逐个卷快照与 Volume Group Snapshot 的差别：后者用一次组快照换取卷间同一时间点，代价是依赖存储侧支持。](/images/posts/cncf/980-data-protection-working-group-deep-dive-at-kubecon-cloudnativecon-salt-lake-city/02-volume-group-snapshot.svg)
 
 与 CBT 一样，这项能力同样由许多存储系统提供，但只通过私有 API 暴露。
 

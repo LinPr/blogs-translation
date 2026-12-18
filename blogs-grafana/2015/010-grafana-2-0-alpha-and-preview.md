@@ -40,7 +40,7 @@ Grafana 2.0 还没有更新过的文档，这是我们会在 beta 发布前赶�
 
 后端是用 Go 写的，默认使用内嵌的 sqlite3 数据库，因此 dashboard 存储在这一点上不再依赖 Elasticsearch。如果你已经在用 InfluxDB 或 Elasticsearch 存 dashboard，账号页下有一个导入功能，可以把现有 dashboard 导进来。
 
-{{< figure src="/images/posts/grafana/010-grafana-2-0-alpha-and-preview/01-architecture.svg" caption="Grafana 2.0 的运行形态：浏览器前端通过 HTTP/JSON 调 Go 后端，后端默认读写内嵌 sqlite3，也可从既有 InfluxDB / Elasticsearch 导入 dashboard；另有一条不带后端的 standalone 老路径。" >}}
+![Grafana 2.0 的运行形态：浏览器前端通过 HTTP/JSON 调 Go 后端，后端默认读写内嵌 sqlite3，也可从既有 InfluxDB / Elasticsearch 导入 dashboard；另有一条不带后端的 standalone 老路径。](/images/posts/grafana/010-grafana-2-0-alpha-and-preview/01-architecture.svg)
 
 ### 面板渲染
 
@@ -54,7 +54,7 @@ Grafana 2.0 还没有更新过的文档，这是我们会在 beta 发布前赶�
 
 为了支持 SaaS 和规模更大的 Grafana 部署，我们加了一个 User 和 Account 模型，思路和 Google Analytics 的实现类似。Dashboard、data source 等并不绑定到某个具体用户，而是绑定到 Account；用户通过特定的 Role（`Admin`、`Editor`、`Viewer`）与账号关联。
 
-{{< figure src="/images/posts/grafana/010-grafana-2-0-alpha-and-preview/02-user-account-model.svg" caption="User / Account 两层结构：登录身份是 User，资源归属是 Account，两者之间用 Role 绑定；小规模部署可退化成 single account mode 或直接开 anonymous access。" >}}
+![User / Account 两层结构：登录身份是 User，资源归属是 Account，两者之间用 Role 绑定；小规模部署可退化成 single account mode 或直接开 anonymous access。](/images/posts/grafana/010-grafana-2-0-alpha-and-preview/02-user-account-model.svg)
 
 为了让小规模 Grafana 部署更省事，你可以把 Grafana 配成 single account mode，此时新注册用户会被自动分配到一个指定的账号。如果你完全不关心认证和用户管理，也可以直接开启匿名访问。
 

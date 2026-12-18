@@ -100,7 +100,7 @@ INTO OUTFILE 'london-prices.parquet'
 
 > 💡 **译注**：为什么阈值是 0.9375 而不是更低？稀疏编码并不「免费」：它要为每个非默认值额外记录「前面有多少个默认值」，这份 offsets 流的开销随非默认值数量线性增长，而省下的只是默认值占用的空间。只有当默认值占比高到一定程度、省下的空间大于 offsets 的开销时，总大小才会真正下降。1.0 意味着「100% 都是默认值才启用」，实际上等于关闭；0.9375 相当于「超过 15/16 是默认值就启用」，把那些 90% 以上为空的列纳入优化范围。这也是为什么收益最明显的是 JSON 这类键稀疏的场景——列里绝大多数行都是空值。
 
-{{< figure src="/images/posts/clickhouse/blog-0314-clickhouse-release-23-07/01-flow.svg" caption="稀疏列的写入与查询路径：写入 data part 时按列统计默认值占比，超过阈值就只落非默认值并另写一条 offsets 流，查询时合并两条流还原出完整列。" >}}
+![稀疏列的写入与查询路径：写入 data part 时按列统计默认值占比，超过阈值就只落非默认值并另写一条 offsets 流，查询时合并两条流还原出完整列。](/images/posts/clickhouse/blog-0314-clickhouse-release-23-07/01-flow.svg)
 
 虽然我们预期公开的 ClickBench 基准测试会有改善，但默认启用这项优化带来的收益幅度[仍然是个惊喜](https://pastila.nl/?00c2279f/0f8724ee7e39d8abfcb76ebad2f7f382.html)。
 

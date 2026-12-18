@@ -38,7 +38,7 @@
 - *纵轴是 PR 与 issue 的总数*
 - *横轴是提交数*
 
-{{< figure src="/images/posts/cncf/1243-a-mid-year-2025-look-at-cncf-linux-foundation-and-the-top-30-open-source-projects/01-bubble-chart-axes.svg" caption="velocity 气泡图的读法：横轴看提交量、纵轴看 PR/issue 讨论量、气泡面积看作者数；三点叠加才是「活跃度」的完整定义（示意图，非实际数据）。" >}}
+![velocity 气泡图的读法：横轴看提交量、纵轴看 PR/issue 讨论量、气泡面积看作者数；三点叠加才是「活跃度」的完整定义（示意图，非实际数据）。](/images/posts/cncf/1243-a-mid-year-2025-look-at-cncf-linux-foundation-and-the-top-30-open-source-projects/01-bubble-chart-axes.svg)
 
 > 💡 **译注**：为什么一定要用 log-log 坐标？因为开源项目的提交数、PR 数常常横跨三到四个数量级——Kubernetes 一年几十万次提交，而一个刚毕业的项目可能只有几百次。在线性坐标下，小项目会被全部压在原点附近变成一团无法分辨的点；取对数之后，每个数量级占用相同宽度，"小而活跃"的项目才看得见。代价是读图不能靠视觉直觉：气泡在图上平移一小段，背后的真实差距可能是一个数量级，所以这份榜单更适合看**排序与趋势**，而不是精确倍数。
 

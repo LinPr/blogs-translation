@@ -60,7 +60,7 @@ ORDER BY time ASC
 
 这个简单查询告诉我们，全英最贵的 10 个城镇随时间变化的平均房价。注意我们排除了 Gatwick，因为它是个异常值。这在 Grafana 里自然会渲染成面积图或折线图。一个合理的过滤器是让用户按城镇过滤。要保证它被注入到查询的正确位置，本身就是个挑战。基于 JavaScript 的方案虽然可行，但得覆盖所有边角情况。比如这里，最优做法是把城镇过滤条件注入到 `IN` 子句里，并与 `town != 'Gatwick'` 做 AND。
 
-![prices_per_town.png](/uploads/prices_per_town_a74296ab09.png)
+![prices_per_town.png](https://clickhouse.com/uploads/prices_per_town_a74296ab09.png)
 
 > **Note**：由于权限不足，无法使用 `additional_table_filters`，若以 sql.clickhouse.com 作为 ClickHouse 数据源，Adhoc 过滤器将不会生效。详见下文"注意变更"一节。
 
@@ -81,9 +81,9 @@ ORDER BY time SETTINGS additional_table_filters = {'uk_price_paid' : 'town = \'L
 
 接下来由 ClickHouse 去做这件苦活：搞清楚这个子句该加在哪里——注意过滤器被写成一个 map，键等于表名 `uk_price_paid`。
 
-![filtered_london.png](/uploads/filtered_london_13f9c3c9b2.png)
+![filtered_london.png](https://clickhouse.com/uploads/filtered_london_13f9c3c9b2.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0275-clickhouse-grafana-plugin-2.0/01-flow.svg" caption="2.0 的 ad-hoc 过滤器链路：Grafana 只把「表名 → 条件」的 map 塞进 SETTINGS，由 ClickHouse 分析器在解析阶段决定注入到哪个 WHERE 或 IN 子句。" >}}
+![2.0 的 ad-hoc 过滤器链路：Grafana 只把「表名 → 条件」的 map 塞进 SETTINGS，由 ClickHouse 分析器在解析阶段决定注入到哪个 WHERE 或 IN 子句。](/images/posts/clickhouse/blog-0275-clickhouse-grafana-plugin-2.0/01-flow.svg)
 
 继续添加过滤器也很轻松。下面的例子里，我们按 district 过滤，聚焦到 Hackney。
 
@@ -101,7 +101,7 @@ GROUP BY time, town
 ORDER BY time settings additional_table_filters = {'uk_price_paid' : 'town = \'LONDON\' AND district = \'HACKNEY\' '}
 ```
 
-![filtered_camden.png](/uploads/filtered_camden_7919d081a8.png)
+![filtered_camden.png](https://clickhouse.com/uploads/filtered_camden_7919d081a8.png)
 
 为了得到正确结果，ClickHouse 需要确保过滤器被注入到顶层的 WHERE 子句。
 
@@ -115,7 +115,7 @@ ORDER BY time settings additional_table_filters = {'uk_price_paid' : 'town = \'L
 
 得益于[社区贡献](https://github.com/ClickHouse/clickhouse-go/issues/597)，clickhouse-go 驱动现在支持通过 HTTP 传输 native 格式。这项能力如今在 Grafana 里也暴露出来，可以在数据源级别选择。
 
-![config_datasource.png](/uploads/config_datasource_2fa482a6bf.png)
+![config_datasource.png](https://clickhouse.com/uploads/config_datasource_2fa482a6bf.png)
 
 尝试这个特性的同学请记住，HTTP 使用的端口与 Native 不同——默认 HTTP/HTTPS 是 8123/8443。最后，我们把此前共用同一数值的连接超时和查询超时拆开了。
 
@@ -169,7 +169,7 @@ ORDER BY timestamp DESC
 LIMIT 10000
 ```
 
-![explore.png](/uploads/explore_d50f59fbad.png)
+![explore.png](https://clickhouse.com/uploads/explore_d50f59fbad.png)
 
 Logs 面板和 Explore 视图都对字段名敏感。要让结果以 Explore 的日志可视化模式（包括直方图）展示，行里必须包含 `log_time` 字段，并按其排序。
 
@@ -181,11 +181,11 @@ JSON 支持要求我们重写插件内部处理 ClickHouse 类型的方式。现
 
 举例，假设我们在可视化伦敦的房价，并希望允许按用户选择的 district 过滤，即通过 `district IN (${district:singlequote})`：
 
-![district.png](/uploads/district_3281661460.png)
+![district.png](https://clickhouse.com/uploads/district_3281661460.png)
 
 我们的变量过滤器会是这样——注意可以选择 "All" 选项：
 
-![filter_district.png](/uploads/filter_district_b9843fd471.png)
+![filter_district.png](https://clickhouse.com/uploads/filter_district_b9843fd471.png)
 
 如果选中 All，查询会变成：
 

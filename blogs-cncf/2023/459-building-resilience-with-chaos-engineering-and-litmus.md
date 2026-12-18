@@ -91,8 +91,7 @@ Netflix、Amazon、Google、Microsoft 等众多大公司都把混沌工程视为
 
 在跑实验之前，先看清一次 Litmus 实验在集群里是被谁、按什么顺序执行出来的：
 
-{{< figure src="/images/posts/cncf/459-building-resilience-with-chaos-engineering-and-litmus/01-litmus-flow.svg"
-    caption="Litmus 的执行路径：Portal 把实验编排成 CRD 提交，workflow-controller 与 chaos-operator 派生 runner Pod，由 runner 对被测系统注入故障，结果写入 ChaosResult 供 Portal 或外部告警工具消费。" >}}
+![Litmus 的执行路径：Portal 把实验编排成 CRD 提交，workflow-controller 与 chaos-operator 派生 runner Pod，由 runner 对被测系统注入故障，结果写入 ChaosResult 供 Portal 或外部告警工具消费。](/images/posts/cncf/459-building-resilience-with-chaos-engineering-and-litmus/01-litmus-flow.svg)
 
 ## 在 Kubernetes 中安装 Litmus
 

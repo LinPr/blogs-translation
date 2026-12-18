@@ -82,7 +82,7 @@ protobuf 是紧凑的二进制格式。它按原样存储指纹，用小的数�
 
 改进幅度与被跟踪文件数量无关。从单个文件到 1,000 个文件，protobuf 都比 JSON 快 4 到 6.5 倍：
 
-![折线图：protobuf 相比 JSON 在 1、10、100、1,000 个被跟踪文件时的加速倍数。Decode 从 6.5x 到 5.6x，round trip 从 4.8x 到 5.2x，encode 从 4.1x 到 4.8x。](checkpoint-speedup-by-files.png)
+![折线图：protobuf 相比 JSON 在 1、10、100、1,000 个被跟踪文件时的加速倍数。Decode 从 6.5x 到 5.6x，round trip 从 4.8x 到 5.2x，encode 从 4.1x 到 4.8x。](<https://opentelemetry.io/blog/2026/filelog-protobuf-checkpoints/checkpoint-speedup-by-files.png)
 
 编码是最关键的数字，因为它每次轮询都要执行。直观地看：在每秒 5 次保存、1,000 个被跟踪文件的情况下，JSON 每秒仅花在 checkpoint 上就消耗约 77 ms CPU；改用 protobuf 后降到约 16 ms。这部分 CPU 被还给了 Collector，用于解析和导出日志。
 

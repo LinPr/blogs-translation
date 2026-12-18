@@ -28,8 +28,7 @@ Dragonfly 基于 p2p 技术提供高效、稳定、安全的文件分发与镜�
 
 下图是这个推荐形态的控制面与数据面分工：
 
-{{< figure src="/images/posts/cncf/504-using-dragonfly-to-distribute-images-and-files-for-multi-cluster-kuberenetes/01-manager-topology.svg"
-    caption="manager 统一存集群与调度元数据，但 peer 之间的实际数据搬运被限制在各自 Dragonfly 集群内部，跨集群不共享缓存。" >}}
+![manager 统一存集群与调度元数据，但 peer 之间的实际数据搬运被限制在各自 Dragonfly 集群内部，跨集群不共享缓存。](/images/posts/cncf/504-using-dragonfly-to-distribute-images-and-files-for-multi-cluster-kuberenetes/01-manager-topology.svg)
 
 > 💡 **译注**：这里的关键设计是「控制面可以集中、数据面必须本地」。manager 只是一张注册表（哪个 Kubernetes 集群对应哪个 Dragonfly 集群、各自的 scope 是什么），真正传输 piece 的 peer 从不出集群。所以即便两个 Kubernetes 集群网络隔离，也能靠一个 manager 统一运维，而不用担心跨集群流量。
 
@@ -485,8 +484,7 @@ kubectl --namespace cluster-b port-forward service/dragonfly-jaeger-query 16686:
 
 四组实测结果放在一起看，冷热路径的差距非常直观：
 
-{{< figure src="/images/posts/cncf/504-using-dragonfly-to-distribute-images-and-files-for-multi-cluster-kuberenetes/02-back-to-source-vs-cache.svg"
-    caption="同一次拉取，第一次必须有人去 ghcr.io 回源，之后集群内已有 peer 持有该层，scheduler 把请求直接指向缓存持有者。" >}}
+![同一次拉取，第一次必须有人去 ghcr.io 回源，之后集群内已有 peer 持有该层，scheduler 把请求直接指向缓存持有者。](/images/posts/cncf/504-using-dragonfly-to-distribute-images-and-files-for-multi-cluster-kuberenetes/02-back-to-source-vs-cache.svg)
 
 ## 参考链接
 

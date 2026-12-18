@@ -56,8 +56,7 @@
 
 来源：KEDA 文档（<https://learn.microsoft.com/en-us/azure/aks/keda-about>）
 
-{{< figure src="/images/posts/cncf/832-autoscaling-consumers-in-event-driven-architectures/01-trigger-loop.svg"
-    caption="KEDA 从 Event Broker 拉取队列深度等指标，把消费者 Deployment 的副本数交给 HPA 调整；指标回落时再缩容，一条闭环里生产者的代码完全不需要改动。" >}}
+![KEDA 从 Event Broker 拉取队列深度等指标，把消费者 Deployment 的副本数交给 HPA 调整；指标回落时再缩容，一条闭环里生产者的代码完全不需要改动。](/images/posts/cncf/832-autoscaling-consumers-in-event-driven-architectures/01-trigger-loop.svg)
 
 我们假设你已经完成了 KEDA 的安装，并且正在把 scaler 接到集群上。这里用队列来触发新的微服务，但 `message count`、`message spool usage`、`message received rate` 这三者中至少要使用一个。如果三个都用，那么只要其中一个参数达标就会触发扩容。当消费者变慢、或相对于发布方而言消费者不够时，这些指标都会上涨。
 
@@ -121,8 +120,7 @@ spec:
 
 那么后端到底发生了什么？对每一个新消费者，事件代理都会在不同分区之间重新平衡队列——每个消费者对应一份分区。状态因此得以维持，同类事件会被同一个消费者按正确顺序消费。消费者上线和下线的过程中会有再平衡延迟，以便队列被完全消费。这一组设置都配置在事件代理里，所以它能对你在 KEDA 中的配置做出响应。
 
-{{< figure src="/images/posts/cncf/832-autoscaling-consumers-in-event-driven-architectures/02-queue-types.svg"
-    caption="独占队列保证顺序但只能有一个消费者，分区队列用 key 哈希把事件固定到分区，从而既保留同 key 有序、又允许多消费者并行。" >}}
+![独占队列保证顺序但只能有一个消费者，分区队列用 key 哈希把事件固定到分区，从而既保留同 key 有序、又允许多消费者并行。](/images/posts/cncf/832-autoscaling-consumers-in-event-driven-architectures/02-queue-types.svg)
 
 **事件代理与 KEDA 的双人舞**
 

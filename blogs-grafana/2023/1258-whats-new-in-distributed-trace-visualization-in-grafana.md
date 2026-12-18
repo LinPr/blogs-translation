@@ -25,11 +25,11 @@
 
 追踪（traces）常被日志与指标的光芒盖住，但它之所以是可观测性的一根支柱是有原因的：用对了，能快速、成功追踪系统中一串事件的组织，会对系统获得更整体的视角，也更有能力更快地找到并修复问题。此外，采用分布式追踪可以是成熟可观测性策略中的关键一环。
 
-不过，一些团队觉得上手分布式追踪很难，所以我们一直专注于让大家更容易找到需要的信息、过滤掉不需要的信息。本文中，我将介绍我们最近在 [Grafana](/grafana/?pg=blog&plcmt=body-txt) 中做的几项改进，正是为此而来。
+不过，一些团队觉得上手分布式追踪很难，所以我们一直专注于让大家更容易找到需要的信息、过滤掉不需要的信息。本文中，我将介绍我们最近在 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=body-txt) 中做的几项改进，正是为此而来。
 
 ## 改进的 trace 视图头部
 
-新的 [trace 视图头部](/docs/grafana/latest/explore/trace-integration/?pg=blog&plcmt=body-txt#header)的目标是让你一眼看清关于该 trace 的信息，能快速扫到服务、操作与相关标签等信息。
+新的 [trace 视图头部](https://grafana.com/docs/grafana/latest/explore/trace-integration/?pg=blog&plcmt=body-txt#header)的目标是让你一眼看清关于该 trace 的信息，能快速扫到服务、操作与相关标签等信息。
 
 服务名与操作名这类主信息，现在比开始时间这类次信息更大更粗。此外，方法与状态码被放进了标签里，状态码标签的颜色由其取值决定——例如错误码会以红色显示。我们还将 trace ID 移到了一个便捷按钮上，点击即可把 trace ID 复制到剪贴板。
 
@@ -43,7 +43,7 @@
 
 ## 新功能：span 过滤，让搜索更轻松
 
-[Span 过滤](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt#span-filtering-for-traces)让你能轻松找出 trace 中特别关注的 span。借助 span 过滤，你可以轻松搜索来自某个特定服务或操作的 span，或包含特定标签的 span。
+[Span 过滤](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt#span-filtering-for-traces)让你能轻松找出 trace 中特别关注的 span。借助 span 过滤，你可以轻松搜索来自某个特定服务或操作的 span，或包含特定标签的 span。
 
 也许你想更好地理解为什么某个请求比平常耗时更久；只要输入想要的时长，就能高亮出匹配搜索的结果。
 
@@ -136,7 +136,7 @@
 
 ## 文档改进
 
-我们的 [Tempo](/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt)、[Jaeger](/docs/grafana/latest/datasources/jaeger/?pg=blog&plcmt=body-txt) 与 [Zipkin](/docs/grafana/latest/datasources/zipkin/?pg=blog&plcmt=body-txt) 数据源文档在近几个月得到了大幅改进。
+我们的 [Tempo](https://grafana.com/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt)、[Jaeger](https://grafana.com/docs/grafana/latest/datasources/jaeger/?pg=blog&plcmt=body-txt) 与 [Zipkin](https://grafana.com/docs/grafana/latest/datasources/zipkin/?pg=blog&plcmt=body-txt) 数据源文档在近几个月得到了大幅改进。
 
 例如，小节标题现在更简洁，整体内容也做了简化。我们把这几份数据源文档的每一节都过了一遍，按需更新了核心文字与内容，以更好地反映这些数据源的当前状态；我们也更新了示例与 provisioning 配置。
 
@@ -146,7 +146,7 @@
 
 如果你想对这些更新提供反馈，或者有功能需求，欢迎在我们的[社区 Slack 频道](https://slack.grafana.com/?pg=whats-new-in-distributed-trace-visualization-in-grafana&plcmt=in-text)、trace 视图头部的反馈表单，或通过在 [GitHub](https://github.com/grafana/grafana) 上开 issue / 功能请求来联系我们。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪与仪表盘最简单的方式。我们最近为慷慨的永久免费层级加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪与仪表盘最简单的方式。我们最近为慷慨的永久免费层级加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

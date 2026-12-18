@@ -31,7 +31,7 @@
 
 ## 什么时候做压力测试
 
-压力测试是一种[负载测试](/load-testing/?pg=stress-testing&plcmt=in-text)，用于验证系统在重度使用条件下的稳定性与可靠性。系统可能在特殊时刻收到高于平常的工作负载，例如流程截止日、发薪日、高峰期、周末来临，以及许多其他可能导致流量高于平均的行为。
+压力测试是一种[负载测试](https://grafana.com/load-testing/?pg=stress-testing&plcmt=in-text)，用于验证系统在重度使用条件下的稳定性与可靠性。系统可能在特殊时刻收到高于平常的工作负载，例如流程截止日、发薪日、高峰期、周末来临，以及许多其他可能导致流量高于平均的行为。
 
 ### 需要考虑的点
 
@@ -62,7 +62,7 @@
 2. 把该负载保持一段时间。
 3. 视测试用例而定，停止或逐渐降载。
 
-下面是开源[负载测试工具](/load-testing/load-testing-tools/?pg=stress-testing&plcmt=in-text) Grafana k6 的测试脚本：
+下面是开源[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=stress-testing&plcmt=in-text) Grafana k6 的测试脚本：
 
 
 ```
@@ -89,7 +89,7 @@ export default () => {
 };
 ```
 
-要更复杂的行为，请参阅我们 [k6 文档](/docs/k6/latest/examples?pg=stress-testing&plcmt=in-text)中更多[负载测试示例](/load-testing/load-testing-examples/?pg=stress-testing&plcmt=in-text)。
+要更复杂的行为，请参阅我们 [k6 文档](https://grafana.com/docs/k6/latest/examples?pg=stress-testing&plcmt=in-text)中更多[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=stress-testing&plcmt=in-text)。
 
 压力测试的 VU 或吞吐量图表大致如下：
 
@@ -122,15 +122,15 @@ export default () => {
 
 ## 压力测试结果：分析
 
-与[平均负载测试](/docs/k6/latest/testing-guides/test-types/load-testing/?pg=stress-testing&plcmt=in-text)一样，压力测试的首个结果出现在爬坡期：当负载超过平均利用率继续上升时，识别响应时间退化。通常性能会退化，甚至当我们把系统推到超过平均负载测试的程度时，系统的稳定性会崩溃。
+与[平均负载测试](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/?pg=stress-testing&plcmt=in-text)一样，压力测试的首个结果出现在爬坡期：当负载超过平均利用率继续上升时，识别响应时间退化。通常性能会退化，甚至当我们把系统推到超过平均负载测试的程度时，系统的稳定性会崩溃。
 
 在满载期，验证系统性能与资源消耗能否在更高负载下保持稳定至关重要。
 
-既然你知道系统能扛住异常负载事件了，团队通常会检查系统在长时间段内的表现 —— 也就是跑一次[浸泡测试](/blog/2024/01/30/soak-testing/?pg=stress-testing&plcmt=in-text)。
+既然你知道系统能扛住异常负载事件了，团队通常会检查系统在长时间段内的表现 —— 也就是跑一次[浸泡测试](https://grafana.com/blog/2024/01/30/soak-testing/?pg=stress-testing&plcmt=in-text)。
 
 > 💡 **译注**：压力测试与断裂点测试的区别容易被混淆。压力测试用「现实中可能出现的最坏情况」当目标负载（比如促销日的 2 倍），关心的是在这个目标之下性能退化多少、是否仍可用；断裂点测试不设目标，一路往上顶到系统真的坏掉，关心的是「极限在哪」。另外 k6 的 `stages` 里 `target` 指的是 VU 数而非 RPS，想要恒定请求速率得换 `ramping-arrival-rate` executor。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

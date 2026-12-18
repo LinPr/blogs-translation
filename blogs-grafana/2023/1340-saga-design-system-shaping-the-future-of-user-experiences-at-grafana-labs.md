@@ -17,17 +17,17 @@
 
 ## 导读
 
-在 Grafana Labs，我们希望让 Grafanista 与社区能最大化利用 Grafana LGTM 栈（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 管日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 管可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 管 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 管指标）。作为这项工作的一部分，我们最近[上线了新的 Grafana 开发者门户](/blog/2023/10/26/the-grafana-developer-portal-your-gateway-to-enhanced-plugin-development/?pg=blog&plcmt=body-txt)。而现在，我们高兴地宣布推出 Saga 设计系统，它为 Grafana Labs 所有产品建立了共同的视觉语言。（全文分 3 个小节展开。）
+在 Grafana Labs，我们希望让 Grafanista 与社区能最大化利用 Grafana LGTM 栈（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 管日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 管可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 管 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 管指标）。作为这项工作的一部分，我们最近[上线了新的 Grafana 开发者门户](https://grafana.com/blog/2023/10/26/the-grafana-developer-portal-your-gateway-to-enhanced-plugin-development/?pg=blog&plcmt=body-txt)。而现在，我们高兴地宣布推出 Saga 设计系统，它为 Grafana Labs 所有产品建立了共同的视觉语言。（全文分 3 个小节展开。）
 
 ---
 
-借助 [Saga](/developers/saga/About/overview?pg=blog&plcmt=body-txt)，我们正在构建一套组织良好的设计元素、模式与指南，确保所有产品的视觉与功能一致性。它是一份指引性资源，为 Grafanista 与社区提供预先建立的组件与原则，用来打造美观且易用的界面。这次发布体现了我们对提升透明度、赋能团队、拥抱开源原则与促进多样性的承诺，同时交付卓越的用户体验。
+借助 [Saga](https://grafana.com/developers/saga/About/overview?pg=blog&plcmt=body-txt)，我们正在构建一套组织良好的设计元素、模式与指南，确保所有产品的视觉与功能一致性。它是一份指引性资源，为 Grafanista 与社区提供预先建立的组件与原则，用来打造美观且易用的界面。这次发布体现了我们对提升透明度、赋能团队、拥抱开源原则与促进多样性的承诺，同时交付卓越的用户体验。
 
 ## 为什么我们创建 Saga 设计系统
 
 Grafana Labs 很久以来就已具备典型设计系统的若干关键要素 —— 可复用组件、文档，甚至 Figma 库。然而一直缺失的，是一个中心化的枢纽，把所有这些资源连接起来，并且超越「如何实现某个组件」与「有哪些组件 props」这类说明。
 
-Saga 填补了这一空白：它把我们的设计与开发资源与文档连接起来，而文档不止讲*如何*使用某个组件，还深入讲*为什么*要以某种方式使用它。一个例子是我们的 [Alert](/developers/saga/Components/alert?pg=blog&plcmt=body-txt) 组件。Saga 文档强调了不同的用法，并提供了如何撰写消息文案的背景知识，甚至细到列出何时使用哪个版本的 alert。这些额外的背景与指南有助于确保 Grafana 的 UI 与 UX 在整个产品中保持一致。
+Saga 填补了这一空白：它把我们的设计与开发资源与文档连接起来，而文档不止讲*如何*使用某个组件，还深入讲*为什么*要以某种方式使用它。一个例子是我们的 [Alert](https://grafana.com/developers/saga/Components/alert?pg=blog&plcmt=body-txt) 组件。Saga 文档强调了不同的用法，并提供了如何撰写消息文案的背景知识，甚至细到列出何时使用哪个版本的 alert。这些额外的背景与指南有助于确保 Grafana 的 UI 与 UX 在整个产品中保持一致。
 
 在我们为 Storybook React 组件库（[grafana/ui](https://developers.grafana.com/ui/latest/index.html?path=%2Fdocs%2Fdocs-overview-intro--page&pg=saga-design-system-shaping-the-future-of-user-experiences-at-grafana-labs&plcmt=in-text)）添加文档与组件示例的内部工作基础上，Saga 又往前走了一步。通过一个集中化的设计组件、模式与指南仓库，Saga 确保工程师与设计师能更高效地创造一致的体验，无论身处哪个产品领域。
 
@@ -38,7 +38,7 @@ Saga 填补了这一空白：它把我们的设计与开发资源与文档连接
 我们致力于帮助 Grafanista 与社区成功采用 Saga 资产。为确保做到这点，Saga 团队管理与支持 Figma 资产与 React 组件。而随着 Saga 成长并解决更复杂的问题，我们依靠以下指导原则来确保尽可能为用户提供最大价值：
 
 - **通用（Universal）。** Saga 中没有任何部分或方案是 Grafana 某个单一产品功能专属的。它们都能被 Grafana Labs 的其他产品使用。
-- **可访问（Accessible）。**[可访问性](/developers/saga/Foundations/Accessibility/accessibility-overview?pg=blog&plcmt=body-txt)不是事后补丁，而是每个组件与模式的根本组成部分。我们致力于做出尽可能包容的产品，随着 Saga 迭代，Grafana 及运行于其中的应用与插件会变得越来越可访问。
+- **可访问（Accessible）。**[可访问性](https://grafana.com/developers/saga/Foundations/Accessibility/accessibility-overview?pg=blog&plcmt=body-txt)不是事后补丁，而是每个组件与模式的根本组成部分。我们致力于做出尽可能包容的产品，随着 Saga 迭代，Grafana 及运行于其中的应用与插件会变得越来越可访问。
 - **灵活（Flexible）。** Saga 组件被设计为能从单个组件支持广泛的配置组合，以适配尽可能多的用例。
 - **一致（Coherent）。** 我们遵循 Grafana 中已建立的视觉样式与模式，以维持一致的体验。
 - **明确（Defined）。** Saga 组件的文档写清了明确的限制，因此很容易理解一个组件应如何、何时使用，以及为什么它比其他相似组件或模式更好。
@@ -56,7 +56,7 @@ Saga 团队与设计师、开发者保持开放的沟通渠道很重要，这能
 
 在揭幕 Saga 的同时，我们对卓越与持续改进的承诺始终坚定。这只是我们提升所有 Grafana 产品用户体验与设计旅程的开端。未来几个月，我们计划扩充设计系统中的内容，引入新的组件、指南与工具（例如用于提升页面间一致性的页面模板），赋能每个人创新并交付更卓越的用户体验。
 
-你可以在 [Saga 站点](/developers/saga/About/overview?pg=blog&plcmt=body-txt)的[路线图](/developers/saga/About/roadmap?pg=blog&plcmt=body-txt)上找到我们的季度计划。我们坚持迭代式方法，让 Saga 始终处于设计创新的前沿、与我们的核心价值观紧密对齐，并为用户提供尽可能最佳、最顺畅的体验。
+你可以在 [Saga 站点](https://grafana.com/developers/saga/About/overview?pg=blog&plcmt=body-txt)的[路线图](https://grafana.com/developers/saga/About/roadmap?pg=blog&plcmt=body-txt)上找到我们的季度计划。我们坚持迭代式方法，让 Saga 始终处于设计创新的前沿、与我们的核心价值观紧密对齐，并为用户提供尽可能最佳、最顺畅的体验。
 
 下图示意 Saga 在设计到交付之间的位置：
 
@@ -88,7 +88,7 @@ Saga 团队与设计师、开发者保持开放的沟通渠道很重要，这能
 
 > 💡 **译注**：设计系统（design system）与组件库（component library）不是一回事。组件库只给出可用的代码，设计系统还要回答「什么时候该用它、什么时候不该用、文案怎么写」。Saga 的差异化正在于后者 —— 它把「为什么」写进文档，而不仅是 API 说明。
 
-务必在下一个项目中使用 [Saga](/developers/saga/About/overview?pg=saga-design-system-shaping-the-future-of-user-experiences-at-grafana-labs&plcmt=in-text)，并持续关注以了解更多信息、掌握它的进展。
+务必在下一个项目中使用 [Saga](https://grafana.com/developers/saga/About/overview?pg=saga-design-system-shaping-the-future-of-user-experiences-at-grafana-labs&plcmt=in-text)，并持续关注以了解更多信息、掌握它的进展。
 
 ---
 

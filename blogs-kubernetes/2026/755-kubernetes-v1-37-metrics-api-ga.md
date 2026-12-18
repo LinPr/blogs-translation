@@ -58,11 +58,11 @@ kubectl get --raw /apis/metrics.k8s.io/v1/namespaces/default/pods
 
 下图是这套 API 的请求路径——注意 `kube-apiserver` 在这里只做聚合层转发，指标本身由集群里安装的 `metrics-server` 从 `kubelet` 采集：
 
-{{< figure src="/images/posts/kubernetes/755-kubernetes-v1-37-metrics-api-ga/01-aggregation-path.svg" caption="metrics.k8s.io/v1 的请求路径：kubectl top 或 HPA 请求经 API 聚合层转发给 metrics-server，metrics-server 再从 kubelet 的 Summary API 取原始用量。" >}}
+![metrics.k8s.io/v1 的请求路径：kubectl top 或 HPA 请求经 API 聚合层转发给 metrics-server，metrics-server 再从 kubelet 的 Summary API 取原始用量。](/images/posts/kubernetes/755-kubernetes-v1-37-metrics-api-ga/01-aggregation-path.svg)
 
 ## 你需要做什么
 
-你不需要开启任何特性门控。Metrics API 通过 [API 聚合层](/docs/tasks/extend-kubernetes/configure-aggregation-layer/)提供，由 [metrics-server](https://github.com/kubernetes-sigs/metrics-server) 之类的实现来支撑。你可以选择 `metrics.k8s.io` 的任意实现；要让 `v1` 版指标 API 在你的集群里可用，你选的实现必须提供 `v1.metrics.k8s.io` API，并且你需要[注册](/docs/tasks/extend-kubernetes/configure-aggregation-layer/)一个关联的 [`APIService`](/docs/reference/kubernetes-api/apiregistration/api-service-v1/)。
+你不需要开启任何特性门控。Metrics API 通过 [API 聚合层](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-aggregation-layer/)提供，由 [metrics-server](https://github.com/kubernetes-sigs/metrics-server) 之类的实现来支撑。你可以选择 `metrics.k8s.io` 的任意实现；要让 `v1` 版指标 API 在你的集群里可用，你选的实现必须提供 `v1.metrics.k8s.io` API，并且你需要[注册](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-aggregation-layer/)一个关联的 [`APIService`](https://kubernetes.io/docs/reference/kubernetes-api/apiregistration/api-service-v1/)。
 
 在过渡期，各实现应同时提供 `v1` 和 `v1beta1`。保留两个版本可以维持与老客户端的兼容性。`v1beta1` API 在 Kubernetes v1.37 中仍然可用。
 
@@ -80,7 +80,7 @@ kubectl get apiservice v1.metrics.k8s.io
 
 ## 延伸阅读
 
-- 阅读 [Resource metrics pipeline](/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) 文档。
+- 阅读 [Resource metrics pipeline](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) 文档。
 - 阅读 [KEP-5207](https://www.kubernetes.dev/resources/keps/5207/)，即该 API（毕业）的提案。
 - 了解 [Metrics API](https://github.com/kubernetes/metrics#resource-metrics-api) 及其参考实现 [metrics-server](https://github.com/kubernetes-sigs/metrics-server)。
 

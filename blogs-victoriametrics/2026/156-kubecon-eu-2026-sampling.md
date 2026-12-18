@@ -23,7 +23,7 @@
 
 我们写下这篇博客，作为这场演讲的文字实录，希望说明：在数据采集流水线中，回溯采样**相比 OpenTelemetry 中的 tail sampling**，能显著**降低出网流量、CPU 与内存占用**。
 
-[](/blog/kubecon-eu-2026-sampling/intro.webp)基准测试对比（越低越好，细节见第 3 节）
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/intro.webp)基准测试对比（越低越好，细节见第 3 节）
 
 ## 1. 背景
 
@@ -31,7 +31,7 @@
 
 ### 1.1 分布式追踪
 
-[](/blog/kubecon-eu-2026-sampling/trace.webp)一条 Trace
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/trace.webp)一条 Trace
 
 上图展示了一条 trace 是如何可视化的。分布式追踪的概念很直白：你有一个分布式系统，几十个微服务在处理单个请求时互相调用。每个微服务把自己的工作记录为一个 span，span 之间通过父子关系组织成一条 trace。
 
@@ -92,7 +92,7 @@ Tail sampling 按 `trace_id` 聚合 span，并把它们缓冲在内存里。为�
 
 总之，额外的路由与计算开销无法避免。
 
-[](/blog/kubecon-eu-2026-sampling/load_balancing.webp)不同的负载均衡方案
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/load_balancing.webp)不同的负载均衡方案
 
 最后但同样重要的一点，是**网络开销**。
 
@@ -105,7 +105,7 @@ Tail sampling 按 `trace_id` 聚合 span，并把它们缓冲在内存里。为�
 
 然而，采样之后真正被保留并写入存储的 trace，可能只占 10%——甚至更少，比如 1% 或 0.1%。
 
-[](/blog/kubecon-eu-2026-sampling/junk_data.webp)垃圾数据
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/junk_data.webp)垃圾数据
 
 也就是说，你为 100% 的 trace 付了全款，而其中大部分在几分钟后就被丢掉了。
 
@@ -129,7 +129,7 @@ Tail sampling 按 `trace_id` 聚合 span，并把它们缓冲在内存里。为�
 
 如果你仔细看看一个 span 携带的属性，再对照你使用的 tail sampling 条件，就会发现其中大部分属性与采样决策无关。
 
-[](/blog/kubecon-eu-2026-sampling/attributes.webp)关键属性
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/attributes.webp)关键属性
 
 举例来说，当用户想通过 tail sampling 保留以下几类 trace 时，`os.version`、`sdk.version`、`request.path`、`cmd` 这些属性几乎不提供任何价值：
 
@@ -147,7 +147,7 @@ collector 只需要 `trace_id`、每个 span 的 `start_time` 与 `end_time`，�
 
 就其本质而言，这种方式**仅用少量信息完成采样决策**，然后**回溯地为被采样的 trace 取回完整 span**。
 
-[](/blog/kubecon-eu-2026-sampling/retroactive_sampling.webp)回溯采样
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/retroactive_sampling.webp)回溯采样
 
 具体来说，发往 collector 的属性可以长这样。它们只有 33 字节，而一个完整 span 很容易超过 1 KB。因此相比缓冲完整 span 的传统 tail sampling，collector 缓冲这些属性所消耗的内存要少得多。
 
@@ -246,11 +246,11 @@ collector 只需要 `trace_id`、每个 span 的 `start_time` 与 `end_time`，�
 - 对于 tail sampling（作为对照），我们在 agent 与 VictoriaTraces 之间部署了一组 OpenTelemetry collector。
 - 对于回溯采样（作为对照），我们在 agent 与 VictoriaTraces 之间构建并部署了一组 sampling server。同时我们在每个 OpenTelemetry agent 中实现了回溯采样 processor，用来抽取关键属性并缓冲原始 span。
 
-[](/blog/kubecon-eu-2026-sampling/benchmark_setup.webp)基准测试设计
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/benchmark_setup.webp)基准测试设计
 
 在 15,000 到 30,000 spans/s 的负载下，我们观察到 CPU、内存占用与出网流量如下：
 
-[](/blog/kubecon-eu-2026-sampling/benchmark.webp)对比（越低越好）
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/benchmark.webp)对比（越低越好）
 
 **关于资源口径**
 
@@ -259,7 +259,7 @@ collector 只需要 `trace_id`、每个 span 的 `start_time` 与 `end_time`，�
 
 作为参考，回溯采样所用的磁盘总空间如下。
 
-[](/blog/kubecon-eu-2026-sampling/disk.webp)磁盘占用
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/disk.webp)磁盘占用
 
 通过对比可以看到，回溯采样把**压缩后的流量**降低了 70%，同时节省了 60–70% 的 CPU 与内存资源。与 tail sampling 相比，回溯采样只消耗 1.7 GB 磁盘空间，却省下了 4 GB 内存。
 
@@ -372,11 +372,11 @@ OpenTelemetry 社区已经有一个把内存数据卸载到磁盘的提案：
 
 ---
 
-[](/blog/kubecon-eu-2026-sampling/1.webp)VictoriaMetrics 在 KubeCon #1
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/1.webp)VictoriaMetrics 在 KubeCon #1
 
-[](/blog/kubecon-eu-2026-sampling/2.webp)VictoriaMetrics 在 KubeCon #2
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/2.webp)VictoriaMetrics 在 KubeCon #2
 
-[](/blog/kubecon-eu-2026-sampling/3.webp)VictoriaMetrics 在 KubeCon #3
+[](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/3.webp)VictoriaMetrics 在 KubeCon #3
 
 ---
 

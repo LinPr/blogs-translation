@@ -38,8 +38,7 @@
 
 下图示意这三层集群的职责划分：
 
-{{< figure src="/images/posts/kubernetes/212-gardener/01-landscape.svg"
-    caption="Gardener 的三层结构：garden 集群只跑 Gardener 自身与 Shoot CRD，seed 集群承载每个 shoot 的控制面与基础设施 Job，shoot 只有 worker 节点且位于客户账号内。" >}}
+![Gardener 的三层结构：garden 集群只跑 Gardener 自身与 Shoot CRD，seed 集群承载每个 shoot 的控制面与基础设施 Job，shoot 只有 worker 节点且位于客户账号内。](/images/posts/kubernetes/212-gardener/01-landscape.svg)
 
 Gardener 以 aggregated API server 的形式开发，并捆绑了一组 controller。它运行在另一个专用 Kubernetes 集群（称为 garden 集群）里，并通过自定义资源扩展 Kubernetes API。其中最核心的是 `Shoot` 资源，它允许以声明式的方式描述一个用户 Kubernetes 集群的全部配置。相应的 controller 会像 Kubernetes 原生 controller 一样监听这些资源，把世界的实际状态推向期望状态（从而产生 create、reconcile、update、upgrade 或 delete 操作）。
 
@@ -119,8 +118,7 @@ Gardener 实现了一种 Kubernetes 的「inception」思路，因而它借助 K
 
 下图示意一个 `Shoot` 资源被各 controller 与组件消费的关系：
 
-{{< figure src="/images/posts/kubernetes/212-gardener/02-components.svg"
-    caption="Shoot CRD 作为唯一入口：控制器 [A] 负责生命周期，etcd [B]、控制面 [C]、Terraformer [D]、machine controller manager [E] 与 kube-addon-manager [F] 分别在 seed 与 shoot 两侧落实配置。" >}}
+![Shoot CRD 作为唯一入口：控制器 \[A\] 负责生命周期，etcd \[B\]、控制面 \[C\]、Terraformer \[D\]、machine controller manager \[E\] 与 kube-addon-manager \[F\] 分别在 seed 与 shoot 两侧落实配置。](/images/posts/kubernetes/212-gardener/02-components.svg)
 
 ### 网络隔离（air gap）
 
@@ -170,7 +168,7 @@ Gardener 已经能够在 AWS、Azure、GCP、OpenStack 上管理 Kubernetes 集�
 
 为了让 Botanist（其中包含实现里与基础设施提供方相关的部分）能够更独立地演进，我们计划定义清晰的接口，并把 Botanist 拆分为独立组件。这与 Kubernetes 目前对 cloud-controller-manager 的做法类似。当前所有云厂商相关的部分都在 Gardener 核心仓库里，这对扩展或支持新的云厂商构成了一道软性障碍。
 
-再看 shoot 实际是如何 provision 的，我们还需要在「拥有数千节点和 Pod（甚至更多）的超大集群」上积累更多经验。对于大集群，我们可能必须以横向扩展的方式部署 API server 等组件来分摊负载。幸运的是，基于 Prometheus 自定义指标的 horizontal pod autoscaling 会让这件事在我们的架构下相对容易。此外，在生产负载上运行我们集群的团队反馈说，Gardener 应当通过预先安排好的 Kubernetes [QoS](/docs/tasks/configure-pod-container/quality-service-pod/) 来提供支持。毋庸置疑，我们的志向是融入并为 [Kubernetes Autopilot](https://speakerdeck.com/thockin/a-few-things-to-know-about-resource-scheduling) 的愿景做出贡献。
+再看 shoot 实际是如何 provision 的，我们还需要在「拥有数千节点和 Pod（甚至更多）的超大集群」上积累更多经验。对于大集群，我们可能必须以横向扩展的方式部署 API server 等组件来分摊负载。幸运的是，基于 Prometheus 自定义指标的 horizontal pod autoscaling 会让这件事在我们的架构下相对容易。此外，在生产负载上运行我们集群的团队反馈说，Gardener 应当通过预先安排好的 Kubernetes [QoS](https://kubernetes.io/docs/tasks/configure-pod-container/quality-service-pod/) 来提供支持。毋庸置疑，我们的志向是融入并为 [Kubernetes Autopilot](https://speakerdeck.com/thockin/a-few-things-to-know-about-resource-scheduling) 的愿景做出贡献。
 
 [4] 原型已验证 CTyun 与 Aliyun。
 

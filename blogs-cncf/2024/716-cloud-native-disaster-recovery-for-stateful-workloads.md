@@ -163,7 +163,7 @@ CAP 定理对网络分区的定义有数学上的精确描述，超出了本文�
 
 实际实现当然可以差异极大，下图表示分布式有状态工作负载的逻辑内部结构：
 
-{{< figure src="/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/01-layers.svg" caption="有状态负载的三层逻辑结构：API 层负责对外语义与鉴权，协调层通过共识协议管理副本与分片，存储层负责把状态落到持久介质。" >}}
+![有状态负载的三层逻辑结构：API 层负责对外语义与鉴权，协调层通过共识协议管理副本与分片，存储层负责把状态落到持久介质。](/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/01-layers.svg)
 
 ### API 层
 
@@ -231,7 +231,7 @@ API 层负责以下关注点：
 
 下图汇总了前文讨论的许多概念，描述了一个双分片的有状态工作负载部署：每个分片有 3 个副本，各自拥有独立的存储卷。
 
-{{< figure src="/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/02-shards-replicas.svg" caption="两个分片、每个分片三个副本的部署：分片决定请求落到哪个哈希区间，副本决定该区间有几份状态冗余，二者正交叠加。" >}}
+![两个分片、每个分片三个副本的部署：分片决定请求落到哪个哈希区间，副本决定该区间有几份状态冗余，二者正交叠加。](/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/02-shards-replicas.svg)
 
 ## 共识协议
 
@@ -311,7 +311,7 @@ API 层负责以下关注点：
 
 本节描述两种云原生灾难恢复的参考实现方式，对应本文开头给出的定义。第一种强调强一致，第二种是最终一致。两者的骨架相同——全局负载均衡器 + 无状态前端 + 东西向状态复制——差别在站点数量与 RPO 承诺：
 
-{{< figure src="/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/03-consistency-models.svg" caption="两套参考架构的取舍：强一致要三个站点换零 RPO，最终一致两个站点即可但 RPO 不为零。" >}}
+![两套参考架构的取舍：强一致要三个站点换零 RPO，最终一致两个站点即可但 RPO 不为零。](/images/posts/cncf/716-cloud-native-disaster-recovery-for-stateful-workloads/03-consistency-models.svg)
 
 ### 强一致
 

@@ -21,13 +21,13 @@
 
 ---
 
-这正是 [Grafana Cloud Synthetic Monitoring](/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 中 **DNS check** 的用武之地：它可以让你**主动**监控域名解析、验证域名是否解析到正确的 IP 地址，甚至测量解析有多快。这帮你**在 DNS 问题演变成应用故障之前**就把它抓住，确保用户能可靠地访问你的服务。
+这正是 [Grafana Cloud Synthetic Monitoring](https://grafana.com/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 中 **DNS check** 的用武之地：它可以让你**主动**监控域名解析、验证域名是否解析到正确的 IP 地址，甚至测量解析有多快。这帮你**在 DNS 问题演变成应用故障之前**就把它抓住，确保用户能可靠地访问你的服务。
 
 本文会讲清 DNS check 如何工作，并演示如何用 Grafana Cloud Synthetic Monitoring 创建一个。你也可以通过下面的视频了解更多。
 
 ## 什么是 DNS check？
 
-Synthetic Monitoring 让你可以从遍布全球的[公共探针与私有探针](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)主动监控应用与服务的性能。它支持创建多种 check，包括 [ping check](/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)、[browser check](/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)、scripted check、[TCP check](/blog/2025/09/09/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)，以及 DNS check。
+Synthetic Monitoring 让你可以从遍布全球的[公共探针与私有探针](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)主动监控应用与服务的性能。它支持创建多种 check，包括 [ping check](https://grafana.com/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)、[browser check](https://grafana.com/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)、scripted check、[TCP check](https://grafana.com/blog/2025/09/09/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-real-time-dns-monitoring-in-grafana-cloud&plcmt=in-text)，以及 DNS check。
 
 DNS check 用于确认域名能正确解析到 IP 地址，并测量这次解析所花的平均时间。在幕后，DNS check 的工作方式是：向 DNS 服务器发送自动化请求，并针对特定域名验证结果——检查域名是否在其 [A 记录](https://support.dnsimple.com/articles/a-record/)、[AAAA 记录](https://support.dnsimple.com/articles/aaaa-record/)或其他 [DNS 记录类型](https://en.wikipedia.org/wiki/List_of_DNS_record_types)中返回了正确的 IP 地址。
 
@@ -43,7 +43,7 @@ DNS check 用于确认域名能正确解析到 IP 地址，并测量这次解析
 
 ### 1. 创建 Grafana Cloud 账号
 
-如果还没有，先注册一个[免费的 Grafana Cloud 账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
+如果还没有，先注册一个[免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
 
 ### 2. 进入 Synthetic Monitoring
 
@@ -79,7 +79,7 @@ DNS check 加好之后，需要指定我们期望收到的有效响应码。这�
 
 ### 7. 选择探针位置
 
-Grafana Cloud 提供对 [20 多个全球分布探针位置](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)的访问。这个例子里我们选 **Oregon, US** 与 **Singapore, SG**。我们建议你选择离用户或基础设施最近的位置，以最好地反映他们的真实体验。
+Grafana Cloud 提供对 [20 多个全球分布探针位置](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)的访问。这个例子里我们选 **Oregon, US** 与 **Singapore, SG**。我们建议你选择离用户或基础设施最近的位置，以最好地反映他们的真实体验。
 
 ![Grafana Cloud 界面展示 Americas、Asia-Pacific、Europe 等区域的探针位置，其中 Singapore, SG 与 Oregon, US 被高亮。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1523x1125%2F13e5c54f15%2Fdns-checks-probe-locations.jpg&w=3840&q=75)
 
@@ -155,11 +155,11 @@ Grafana Cloud 提供对 [20 多个全球分布探针位置](/docs/grafana-cloud/
 
 DNS check 是验证「性能问题是否源于 DNS」的重要手段。借助 Grafana Cloud Synthetic Monitoring，你可以轻松实现、监控并管理 DNS check，确保最关键服务的可靠性。
 
-想了解更多关于 Synthetic Monitoring 的内容，请参考我们的[技术文档](/docs/grafana-cloud/testing/synthetic-monitoring/?pg=blog&plcmt=body-txt)。你也可以在 [Grafana Play 上浏览这个 dashboard](https://play.grafana.org/d/synthetic-monitoring-dns/?pg=blog&plcmt=body-txt)，里面有示例 check。
+想了解更多关于 Synthetic Monitoring 的内容，请参考我们的[技术文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/?pg=blog&plcmt=body-txt)。你也可以在 [Grafana Play 上浏览这个 dashboard](https://play.grafana.org/d/synthetic-monitoring-dns/?pg=blog&plcmt=body-txt)，里面有示例 check。
 
-最后，Synthetic Monitoring 追踪的是用户流程与应用本身的性能，那用户**实际体验**又如何呢？[Grafana Cloud Frontend Observability](/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 为你提供真实用户监控（RUM），实时、可行动地洞察用户在你应用中的性能、错误与用户旅程。想了解更多，请参考[技术文档](/docs/grafana-cloud/real-user-monitoring/?pg=blog&plcmt=body-txt)。
+最后，Synthetic Monitoring 追踪的是用户流程与应用本身的性能，那用户**实际体验**又如何呢？[Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 为你提供真实用户监控（RUM），实时、可行动地洞察用户在你应用中的性能、错误与用户旅程。想了解更多，请参考[技术文档](https://grafana.com/docs/grafana-cloud/real-user-monitoring/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 synthetic monitoring 的最简单方式。我们有一个慷慨的免费套餐，每月包含 10 万次测试执行等额度。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 synthetic monitoring 的最简单方式。我们有一个慷慨的免费套餐，每月包含 10 万次测试执行等额度。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：**理解 DNS check 的价值，关键在于一个不对称性：DNS 故障的"症状"和"病因"离得极远**。**用户侧看到的是**「网站打不开」「转圈很久」「报 502」；**而你直觉上会去查**应用服务器、负载均衡器、数据库。**但真正的病因可能是**：**某个域名的 A 记录被改错了、权威 DNS 服务器在某个 region 不可达、或者 TTL 太长导致旧 IP 一直在被用**。**这类问题的折磨之处在于**：**（1）它不会在你的应用日志里留下任何痕迹**（请求根本没到你的服务）；**（2）它可能只影响部分用户**（某个运营商的递归 DNS 缓存了错误结果，而其他运营商没事），**于是你的监控（从你自己的机房发起）显示一切正常**；**（3）排查时会浪费大量时间在"下游"**——你会反复确认服务是不是挂了、证书是不是过期了，**而那个真正的原因（DNS）在你所有常规面板上都是不可见的**。**所以 DNS check 的本质不是"多一个监控"，而是"补上一层原本完全盲区的观测面"**——**它观测的是「用户到你的服务之间那段不由你控制、但决定成败的路」**。**而 Synthetic Monitoring 从全球多个位置发起，恰恰是为了覆盖「不同用户的网络位置会看到不同结果」这个现实**：**如果只从你自己的机房测，你测出的永远是"没事"**。
 

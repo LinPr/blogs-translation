@@ -17,19 +17,19 @@
 
 ## 导读
 
-根据第二届年度 [Grafana Labs 可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt)，无论企业处于哪个行业、雇了多少人，具备成熟可观测性实践的企业都能更快响应事故 —— 并在此过程中节省时间与金钱。（全文分 2 个小节展开。）
+根据第二届年度 [Grafana Labs 可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)，无论企业处于哪个行业、雇了多少人，具备成熟可观测性实践的企业都能更快响应事故 —— 并在此过程中节省时间与金钱。（全文分 2 个小节展开。）
 
 ---
 
 随着组织应对现代应用的复杂性，它们正把可观测性变成软件开发生命周期中的关键部分。然而今年的调查清楚地表明，并非所有人都处在相同的采纳阶段：落后的团队正艰难地跟上当今用户「永远在线」的期待。
 
-[阅读调查](/observability-survey/?pg=blog&plcmt=body-txt)
+[阅读调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)
 
 超过 300 位可观测性从业者参与了本次调查。他们分享了对广泛话题的看法，包括成熟度的差异、所用工具的数量之多、对费用的持续担忧，以及开源工具在这个仍在演进的市场中的普及程度。
 
 ## Grafana Labs 可观测性调查的关键发现
 
-你可以[阅读完整调查](/observability-survey/?pg=blog&plcmt=body-txt)，了解受访者对上述话题及其他话题的看法；但如果要对可观测性现状做一个快速评估，以下是调查中的五个关键发现。
+你可以[阅读完整调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)，了解受访者对上述话题及其他话题的看法；但如果要对可观测性现状做一个快速评估，以下是调查中的五个关键发现。
 
 ### 可观测性实践仍在成熟过程中
 
@@ -37,7 +37,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-*（关于这些划分的更多说明，请看我们的[可观测性旅程成熟度模型](/maturity-model/?pg=blog&plcmt=body-txt)。）*
+*（关于这些划分的更多说明，请看我们的[可观测性旅程成熟度模型](https://grafana.com/maturity-model/?pg=blog&plcmt=body-txt)。）*
 
 不同的方式会导致截然不同的结果：**采用系统化方式的受访者中有 65% 表示通过集中式可观测性节省了时间或金钱，而采取被动响应方式的受访者中这一比例只有 35%**。
 
@@ -51,11 +51,11 @@
 
 ### 开源是事实标准
 
-在 Grafana Labs，我们服务的对象是一个充满活力的开源社区。虽然这很可能让我们的调查结果出现偏斜，但 OSS 的影响力不容否认。调查中提到的最流行的 10 项技术中有 8 项是开源的，而**绝大多数受访者都在投入 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)（89%）或 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt)（85%）**。
+在 Grafana Labs，我们服务的对象是一个充满活力的开源社区。虽然这很可能让我们的调查结果出现偏斜，但 OSS 的影响力不容否认。调查中提到的最流行的 10 项技术中有 8 项是开源的，而**绝大多数受访者都在投入 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)（89%）或 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt)（85%）**。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-有趣的是，[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 与 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 社区之间重叠度很高。近 40% 的受访者在运维中同时使用二者，而超过 50% 的受访者在过去一年中增加了对这两个项目各自的使用量。
+有趣的是，[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 与 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 社区之间重叠度很高。近 40% 的受访者在运维中同时使用二者，而超过 50% 的受访者在过去一年中增加了对这两个项目各自的使用量。
 
 ### AI 可能扮演重要角色 —— 但终将如此
 
@@ -73,7 +73,7 @@
 
 ## 查看调查的其余结果
 
-我们想感谢每一位参与本次调查的人。调查由 Grafana Labs 开展，并在我们的网站、博客与社区中推广，所以受访者中有如此多的人使用 Grafana 并不意外。如果你想进一步了解本文讨论的话题，还有[大量内容可供挖掘](/observability-survey/?pg=blog&plcmt=body-txt)。你也能找到关于最流行技术以及行业最关注的可观测性话题的统计与分析。
+我们想感谢每一位参与本次调查的人。调查由 Grafana Labs 开展，并在我们的网站、博客与社区中推广，所以受访者中有如此多的人使用 Grafana 并不意外。如果你想进一步了解本文讨论的话题，还有[大量内容可供挖掘](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)。你也能找到关于最流行技术以及行业最关注的可观测性话题的统计与分析。
 
 下图把五个发现串成一条因果链：
 
@@ -106,7 +106,7 @@
 
 > 💡 **译注**：需要注意调查的**方法论偏差**，原文自己也坦诚指出了 —— 调查在 Grafana Labs 自己的网站、博客与社区推广，受访者天然偏向 Grafana 用户，所以「Prometheus 89% / OpenTelemetry 85%」这类数字不能当作全行业比例来引用，它反映的是「Grafana 用户群体中的占比」。另外三个成熟度标签值得区分：**reactive** 是问题发生了才反应（常由客户告知）；**proactive** 是主动加监控、提前发现；**systematic** 是把可观测性制度化、有统一平台与流程。文中「主动方式略多于一半」与「被动多于系统化」并不矛盾 —— 中间那一档人最多。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

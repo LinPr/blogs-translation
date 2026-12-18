@@ -40,7 +40,7 @@
 
 **你参与哪些开源项目？**
 
-嗯，我工作的大部分内容就是在做 OSS 的 [Grafana](/oss/grafana/?pg=meet-the-grafana-labs-team-will-browne-from-the-grafana-backend-platform-squad&plcmt=in-text)，所以这已经够我忙的了！
+嗯，我工作的大部分内容就是在做 OSS 的 [Grafana](https://grafana.com/oss/grafana/?pg=meet-the-grafana-labs-team-will-browne-from-the-grafana-backend-platform-squad&plcmt=in-text)，所以这已经够我忙的了！
 
 **你的 GitHub 和 Twitter 账号是？**
 

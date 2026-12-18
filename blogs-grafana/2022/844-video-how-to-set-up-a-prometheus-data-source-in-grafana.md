@@ -20,9 +20,9 @@
 
 ---
 
-[Grafana](/oss/?pg=blog&plcmt=in-text) 可以与[超过 100 个数据源](/grafana/plugins/?pg=blog&plcmt=in-text)互通。不过在我们「大帐篷（big tent）」理念所覆盖的这些数据源里，有一个始终稳居榜首：[Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text)。
+[Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 可以与[超过 100 个数据源](https://grafana.com/grafana/plugins/?pg=blog&plcmt=in-text)互通。不过在我们「大帐篷（big tent）」理念所覆盖的这些数据源里，有一个始终稳居榜首：[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text)。
 
-这并不奇怪：一旦把 Grafana 和 Prometheus 配置好，可能性就是无穷的。你可以给技术栈加上基础的[网络监控](/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)、[监控 GitHub 仓库](/blog/2021/09/20/how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)，也可以去[跟踪 3D 打印项目的效率](/blog/2020/09/24/how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)、[整蛊你的朋友](/blog/2021/07/30/how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)。（不客气！）
+这并不奇怪：一旦把 Grafana 和 Prometheus 配置好，可能性就是无穷的。你可以给技术栈加上基础的[网络监控](https://grafana.com/blog/2022/01/19/a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)、[监控 GitHub 仓库](https://grafana.com/blog/2021/09/20/how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)，也可以去[跟踪 3D 打印项目的效率](https://grafana.com/blog/2020/09/24/how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)、[整蛊你的朋友](https://grafana.com/blog/2021/07/30/how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)。（不客气！）
 
 在这支分步教程视频里，我们会演示如何把 Grafana 与 Prometheus 连接起来，并带你过一遍认证信息、抓取间隔等设置该怎么定制——全部在不到 60 秒内完成！
 
@@ -30,14 +30,13 @@
 
 下图是这三段配置各管什么：
 
-{{< figure src="/images/posts/grafana/844-video-how-to-set-up-a-prometheus-data-source-in-grafana/01-datasource-connect.svg"
-    caption="数据源配置把「问谁」和「怎么问」分开：Connection 填 Prometheus 的 HTTP 地址，认证与抓取间隔决定 Grafana 以什么身份、按什么节奏去取数。" >}}
+![数据源配置把「问谁」和「怎么问」分开：Connection 填 Prometheus 的 HTTP 地址，认证与抓取间隔决定 Grafana 以什么身份、按什么节奏去取数。](/images/posts/grafana/844-video-how-to-set-up-a-prometheus-data-source-in-grafana/01-datasource-connect.svg)
 
 > 💡 **译注**：为什么「抓取间隔（scrape interval）」要在数据源这一层配？它影响的是 Grafana 按什么步长去求值，而不是 Prometheus 实际多久抓一次目标——后者的节奏由 `scrape_configs` 决定，Grafana 这边改不动。官方文档的说法是：这里设得比 Prometheus 配置更大时，Grafana 就按这个间隔求值，得到的数据点更少。所以两者对不上时，最典型的现象是曲线变稀疏、出现台阶，看着像丢数据，实际是求值步长与采集节奏错开了。把它当成「查询精度」而不是「采集频率」来理解更准确。
 
-想进一步了解如何配置 Prometheus 数据源，请参阅我们的[文档](/docs/grafana/latest/datasources/prometheus/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)。你也可以观看「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/?pg=blog&plcmt=in-text)」，看 Grafana 与 Prometheus 的实际配合。
+想进一步了解如何配置 Prometheus 数据源，请参阅我们的[文档](https://grafana.com/docs/grafana/latest/datasources/prometheus/?pg=video-how-to-set-up-a-prometheus-data-source-in-grafana&plcmt=in-text)。你也可以观看「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](https://grafana.com/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/?pg=blog&plcmt=in-text)」，看 Grafana 与 Prometheus 的实际配合。
 
-*上手 Grafana 与 Prometheus 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)。我们的永久免费额度现在包含 10K 条 metric series、50GB 日志与 50GB trace。今天就[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)吧！*
+*上手 Grafana 与 Prometheus 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)。我们的永久免费额度现在包含 10K 条 metric series、50GB 日志与 50GB trace。今天就[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)吧！*
 
 ## 总结
 

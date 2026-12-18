@@ -23,7 +23,7 @@
 
 > **注：**AI 正在改变我们周围的世界。今天，任何人、任何人都可以成为开发者，用 LLM 创建由 LLM 驱动的应用，而用户又可以借助更多 LLM 与之交互。
 >
-> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](/blog/ai-observability-llms-in-production?pg=ai-observability-mcp-servers&plcmt=in-text)、[AI agent](/blog/ai-observability-ai-agents?pg=ai-observability-mcp-servers&plcmt=in-text)、MCP server（本文）以及[零代码 LLM](/blog/ai-observability-zero-code?pg=ai-observability-mcp-servers&plcmt=in-text)。
+> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](https://grafana.com/blog/ai-observability-llms-in-production?pg=ai-observability-mcp-servers&plcmt=in-text)、[AI agent](https://grafana.com/blog/ai-observability-ai-agents?pg=ai-observability-mcp-servers&plcmt=in-text)、MCP server（本文）以及[零代码 LLM](https://grafana.com/blog/ai-observability-zero-code?pg=ai-observability-mcp-servers&plcmt=in-text)。
 
 大语言模型并不是在真空里工作。它们常常依赖 Model Context Protocol（MCP）server 从外部工具或数据源获取额外上下文。
 
@@ -40,7 +40,7 @@ MCP 为 AI agent 与工具 server 之间提供了标准的对话方式，但这�
 - **跨服务可见性**：这很重要，因为 MCP 调用会跨越网络与语言边界。比如 OpenTelemetry 会传播上下文，因此在 Python 客户端中启动的 span 能无缝链接到 Node.js 工具 server 中的 span，从而跨系统形成一条连贯的 trace。
 - **上下文窗口使用量**：随着 agent 查询更多工具，资源消耗会迅速增长。通过跟踪上下文窗口使用量与内存消耗，你可以为 MCP server 做容量适配（right-size），避免资源过度分配。
 
-Grafana Cloud 中的 [AI Observability](/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-mcp-servers&plcmt=in-text) 开箱即支持 MCP。该方案包含预置仪表盘，覆盖工具性能、协议健康度、资源使用与错误跟踪。
+Grafana Cloud 中的 [AI Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-mcp-servers&plcmt=in-text) 开箱即支持 MCP。该方案包含预置仪表盘，覆盖工具性能、协议健康度、资源使用与错误跟踪。
 
 ## Grafana Cloud 中 MCP 可观测性的收益
 

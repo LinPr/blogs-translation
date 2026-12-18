@@ -42,7 +42,7 @@ Policy as Code 有多种方式可以帮助治理和监管 AI 生成的代码。
 
 下图是这四个组成之间的循环关系：
 
-{{< figure src="/images/posts/cncf/1267-pac-and-ai/01-governance-loop.svg" caption="自动化治理的闭环：策略以代码形式定义，评估在仓库与运行时持续执行，执行层自动修复或阻断，审计证据在过程中自然沉淀，再反哺策略本身。" >}}
+![自动化治理的闭环：策略以代码形式定义，评估在仓库与运行时持续执行，执行层自动修复或阻断，审计证据在过程中自然沉淀，再反哺策略本身。](/images/posts/cncf/1267-pac-and-ai/01-governance-loop.svg)
 
 ### 代码质量与可维护性
 

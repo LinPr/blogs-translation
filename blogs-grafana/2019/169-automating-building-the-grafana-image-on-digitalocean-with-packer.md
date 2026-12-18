@@ -24,9 +24,9 @@
 
 ### 前情
 
-准备演讲 demo 时，我注意到镜像启动的是 Grafana v5.4.3，但 [6.x 系列上个月就发布了](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/)。于是我去看这些镜像是怎么造出来的。答案很简单：1-click app 就是 droplet 的快照。
+准备演讲 demo 时，我注意到镜像启动的是 Grafana v5.4.3，但 [6.x 系列上个月就发布了](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/)。于是我去看这些镜像是怎么造出来的。答案很简单：1-click app 就是 droplet 的快照。
 
-详细步骤在[这里](https://github.com/digitalocean/marketplace-partners/blob/c0c064d61f64b63cb9589a64c7c0bb42ad0c41b2/marketplace_docs/build-an-image.md)。应用要装好并配置成开机启动，还要把 droplet 上的日志和密钥清理干净。对 Grafana 来说，这意味着先照[安装指南](/docs/installation/debian/)装好，再跑[清理脚本](https://github.com/digitalocean/marketplace-partners/blob/c0c064d61f64b63cb9589a64c7c0bb42ad0c41b2/marketplace_docs/build-an-image.md#cleaning-up-your-build-droplet)。但这仍是手工流程，依旧要占用一个人近一个小时。好消息是，整件事都可以自动化掉。
+详细步骤在[这里](https://github.com/digitalocean/marketplace-partners/blob/c0c064d61f64b63cb9589a64c7c0bb42ad0c41b2/marketplace_docs/build-an-image.md)。应用要装好并配置成开机启动，还要把 droplet 上的日志和密钥清理干净。对 Grafana 来说，这意味着先照[安装指南](https://grafana.com/docs/installation/debian/)装好，再跑[清理脚本](https://github.com/digitalocean/marketplace-partners/blob/c0c064d61f64b63cb9589a64c7c0bb42ad0c41b2/marketplace_docs/build-an-image.md#cleaning-up-your-build-droplet)。但这仍是手工流程，依旧要占用一个人近一个小时。好消息是，整件事都可以自动化掉。
 
 ### 把镜像构建自动化
 
@@ -34,9 +34,9 @@
 
 Packer 背后的概念非常简单。它只有两样主要的东西：**builders** 和 **provisioners**。[**Builders**](http://packer.io/docs/builders/index.html) 让你在 AWS EC2、DigitalOcean 等平台上创建镜像；[**provisioners**](http://packer.io/docs/provisioners/index.html) 让你在创建镜像之前对 VM 执行命令、做各种改动。Grafana 镜像的配置文件非常简单，可以在[这里](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json)看到。
 
-可以看到，我们用的是 DigitalOcean builder，并为它配置了各种参数，比如快照名、droplet 规格、位置等。接下来是 provisioners。[第一步](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json#L16-L25)执行安装 Grafana 所需的全部命令，细节在[这里](/docs/installation/debian/)。然后我们[拷贝 MOTD](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json#L26-L30)，这样用户登录时就知道去哪找文档。
+可以看到，我们用的是 DigitalOcean builder，并为它配置了各种参数，比如快照名、droplet 规格、位置等。接下来是 provisioners。[第一步](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json#L16-L25)执行安装 Grafana 所需的全部命令，细节在[这里](https://grafana.com/docs/installation/debian/)。然后我们[拷贝 MOTD](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json#L26-L30)，这样用户登录时就知道去哪找文档。
 
-{{< figure src="/images/posts/grafana/169-automating-building-the-grafana-image-on-digitalocean-with-packer/01-flow.svg" caption="Packer 的构建顺序：builder 拉起一台 droplet，随后三个 provisioner 依次装 Grafana、放 MOTD、清理并验证，最后打包成快照交给 DigitalOcean。" >}}
+![Packer 的构建顺序：builder 拉起一台 droplet，随后三个 provisioner 依次装 Grafana、放 MOTD、清理并验证，最后打包成快照交给 DigitalOcean。](/images/posts/grafana/169-automating-building-the-grafana-image-on-digitalocean-with-packer/01-flow.svg)
 
 最后我们[执行命令](https://github.com/grafana/packer-do-marketplace/blob/f1f285412573720ec1c5532c81853a1b44310972/grafana-marketplace.json#L31-L35)清理 VM 上的历史记录与安全密钥，并验证镜像能通过 DO 的所有审核检查。我从[这里](https://github.com/digitalocean/marketplace-partners/blob/master/marketplace_docs/build-an-image.md#cleaning-up-your-build-droplet)拿了清理脚本，并做了一些修改来解决下面的问题。
 

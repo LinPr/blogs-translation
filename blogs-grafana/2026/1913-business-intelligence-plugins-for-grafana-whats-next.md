@@ -23,7 +23,7 @@
 
 Volkov Labs 长期以来是 Grafana Labs 的合作伙伴，其联合创始人 Mikhail Volkov 在[开源项目的早期阶段](https://youtu.be/lbBQk_QPnEs?si=7OUlQEoDjr6FGOZ1)就对 Grafana 有过贡献。9 月 26 日，这家总部位于佛罗里达、不久前为 Grafana 打造了一套商业智能（BI）插件的公司[宣布](https://volkovlabs.io/blog/closed-for-business/)自己被收购。鉴于此消息，Grafana Labs 承诺接手他们广受欢迎的 BI 插件套件的维护与开发。
 
-到 11 月，我们已经 fork 了这些 BI 插件，使其归属 Grafana 的 GitHub 组织，并在所有仓库中启用了 GitHub issues，让用户可以提交 bug 报告与增强想法。我们已在 [Grafana 插件目录](/grafana/plugins/?pg=business-intelligence-plugins-for-grafana-whats-next&plcmt=in-text)下以相同的 plugin ID 发布了插件的新版本，它们仍然属于[社区插件](/legal/plugins/?pg=business-intelligence-plugins-for-grafana-whats-next&plcmt=in-text)。这意味着如果你是现有用户，只需升级插件就能开始使用 Grafana Labs 发布的版本，服务不会中断。
+到 11 月，我们已经 fork 了这些 BI 插件，使其归属 Grafana 的 GitHub 组织，并在所有仓库中启用了 GitHub issues，让用户可以提交 bug 报告与增强想法。我们已在 [Grafana 插件目录](https://grafana.com/grafana/plugins/?pg=business-intelligence-plugins-for-grafana-whats-next&plcmt=in-text)下以相同的 plugin ID 发布了插件的新版本，它们仍然属于[社区插件](https://grafana.com/legal/plugins/?pg=business-intelligence-plugins-for-grafana-whats-next&plcmt=in-text)。这意味着如果你是现有用户，只需升级插件就能开始使用 Grafana Labs 发布的版本，服务不会中断。
 
 我们的目标是保障 Grafana 社区的连续性，同时及时开发兼容性更新。**我们目前承诺的维护期为 2026 年 7 月之前**，在此期间我们将确保 BI 插件与 4 月到来的下一个 Grafana 主版本兼容。（一个例外：对于 Business Input，我们只维护其与 Grafana 12.x 的兼容性。）
 

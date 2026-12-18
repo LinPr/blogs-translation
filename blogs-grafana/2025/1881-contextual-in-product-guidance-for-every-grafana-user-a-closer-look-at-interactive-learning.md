@@ -46,7 +46,7 @@ Interactive Learning 由两个组件驱动：一个前端插件，以及一个�
 这只是开始。我们已经在探索几个令人兴奋的下一步方向：
 
 - **自定义交互式指南：** 这将让你能在 Grafana 内部创建自己的交互式指南，用于新人入职或演练内部工作流。如果你或你的团队觉得这有价值，欢迎在[社区 Slack](https://slack.grafana.com?pg=contextual-in-product-guidance-for-every-grafana-user-a-closer-look-at-interactive-learning&plcmt=in-text) 或[社区论坛](https://community.grafana.com?pg=contextual-in-product-guidance-for-every-grafana-user-a-closer-look-at-interactive-learning&plcmt=in-text)告诉我们。
-- **与 Grafana Assistant 集成：** 我们正在探索把 [Grafana Assistant](/blog/2025/10/08/grafana-assistant-ga-assistant-investigations-preview/?pg=contextual-in-product-guidance-for-every-grafana-user-a-closer-look-at-interactive-learning&plcmt=in-text)——我们在 Grafana Cloud 中由 AI 驱动的 agent——的能力与引导式学习结合起来，让探索和理解数据变得更加容易。
+- **与 Grafana Assistant 集成：** 我们正在探索把 [Grafana Assistant](https://grafana.com/blog/2025/10/08/grafana-assistant-ga-assistant-investigations-preview/?pg=contextual-in-product-guidance-for-every-grafana-user-a-closer-look-at-interactive-learning&plcmt=in-text)——我们在 Grafana Cloud 中由 AI 驱动的 agent——的能力与引导式学习结合起来，让探索和理解数据变得更加容易。
 
 > 💡 **译注**：Interactive Learning 的"交互式指南"是一条覆盖在真实 UI 之上的步骤化覆盖层（类似产品导览），它会高亮具体控件并引导你完成操作，而不是只给一段静态文档——这也是它与普通 inline help 的核心区别。
 

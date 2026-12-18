@@ -24,9 +24,9 @@
 
 大家好！我是 Solutions Engineering 团队的 Abdelkrim，和我一起的是 Enterprise Plugin 团队的 Sriram。我们俩都是今年二月加入 Grafana Labs 的，现在已经有不少故事可以分享。
 
-我带着大数据与分析的背景来到 Grafana Labs，见过很多公司把监控和性能数据存进各种各样的分析平台（数据湖、数据仓库、云上等等）。遗憾的是，这些分析平台往往与可观测性平台彼此隔离，数据用不上。所以当 Sriram 在内部 Slack 里贴出他为 [SAP HANA®](/grafana/plugins/grafana-saphana-datasource/?pg=blog&plcmt=body-txt) 写的新 Grafana Enterprise 数据源插件时，我特别兴奋。（*SAP HANA® 是 SAP SE 或其关联公司在德国及其他若干国家的商标或注册商标。*）
+我带着大数据与分析的背景来到 Grafana Labs，见过很多公司把监控和性能数据存进各种各样的分析平台（数据湖、数据仓库、云上等等）。遗憾的是，这些分析平台往往与可观测性平台彼此隔离，数据用不上。所以当 Sriram 在内部 Slack 里贴出他为 [SAP HANA®](https://grafana.com/grafana/plugins/grafana-saphana-datasource/?pg=blog&plcmt=body-txt) 写的新 Grafana Enterprise 数据源插件时，我特别兴奋。（*SAP HANA® 是 SAP SE 或其关联公司在德国及其他若干国家的商标或注册商标。*）
 
-SAP HANA® 是一个高性能的内存数据库，专为分析高速事务而设计。凡是需要在海量数据集上做到近乎零查询延迟的场景，它都能胜任。这类实时查询需求，恰好也是 [Grafana](/oss/?pg=blog&plcmt=body-txt) 的甜点区。
+SAP HANA® 是一个高性能的内存数据库，专为分析高速事务而设计。凡是需要在海量数据集上做到近乎零查询延迟的场景，它都能胜任。这类实时查询需求，恰好也是 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 的甜点区。
 
 有了 SAP HANA® 数据源插件，你可以在 Grafana 里把 SAP HANA® 的数据和其他所有数据源并排可视化，也能在上下文里查看日志与指标数据。又一个数据孤岛被打破，所有数据汇入单一视图！
 
@@ -34,13 +34,13 @@ SAP HANA® 是一个高性能的内存数据库，专为分析高速事务而设
 
 ## 配置
 
-配置 SAP HANA® 插件简单直接。首先，从我们的[插件页面](/grafana/plugins?type=datasource&enterprise=1&pg=monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana&plcmt=in-text)下载并安装插件。
+配置 SAP HANA® 插件简单直接。首先，从我们的[插件页面](https://grafana.com/grafana/plugins?type=datasource&enterprise=1&pg=monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana&plcmt=in-text)下载并安装插件。
 
-装好插件后，进入 **Configuration > Data sources > Add data source**，把 SAP HANA® 配置为数据源。选择 SAP HANA®，填入服务器地址、认证凭据，以及你想查询的 schema。SAP HANA® 的 schema 相当于传统 DBMS 里的数据库。你也可以切到 `Permissions` 标签页启用[数据源权限](/docs/grafana/latest/enterprise/datasource_permissions/?pg=blog&plcmt=body-txt)——这是 Enterprise 特性，用来控制谁能查询该数据源。数据源到这里就绪，可以查询了。
+装好插件后，进入 **Configuration > Data sources > Add data source**，把 SAP HANA® 配置为数据源。选择 SAP HANA®，填入服务器地址、认证凭据，以及你想查询的 schema。SAP HANA® 的 schema 相当于传统 DBMS 里的数据库。你也可以切到 `Permissions` 标签页启用[数据源权限](https://grafana.com/docs/grafana/latest/enterprise/datasource_permissions/?pg=blog&plcmt=body-txt)——这是 Enterprise 特性，用来控制谁能查询该数据源。数据源到这里就绪，可以查询了。
 
 ## 添加变量
 
-在我们的场景里，我们要监控分布在多个国家、多座工厂里的多台机器的质量与产能。一旦发现质量问题，厂长需要不断切片切块来定位根因。所以我们先把这些维度抽成模板[变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)。
+在我们的场景里，我们要监控分布在多个国家、多座工厂里的多台机器的质量与产能。一旦发现质量问题，厂长需要不断切片切块来定位根因。所以我们先把这些维度抽成模板[变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)。
 
 做法就是写出从 SAP HANA® 取数的 SQL 查询。我们需要在「国家/城市/工厂」与「机器」之间建立层级关系：如果选了法国，城市变量里就只该出现法国城市。为此我们在查询里加上 `WHERE "country" IN (${Country})`。
 
@@ -54,29 +54,29 @@ SAP HANA® 是一个高性能的内存数据库，专为分析高速事务而设
 
 整个取数链路的走向如下图：
 
-{{< figure src="/images/posts/grafana/661-monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana/01-query-path.svg" caption="SAP HANA® 插件的取数链路：面板上的变量与时间范围在插件里被拼进 SQL，由 HANA 在库内裁掉无关时间片，只有结果集回到 Grafana。" >}}
+![SAP HANA® 插件的取数链路：面板上的变量与时间范围在插件里被拼进 SQL，由 HANA 在库内裁掉无关时间片，只有结果集回到 Grafana。](/images/posts/grafana/661-monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana/01-query-path.svg)
 
 从结果看，有些机器相比其他机器表现吃力。我们再加入一些来自传感器的时序数据，看看发生了什么。现在执行另一条查询，取出机器传感器的温度值及其时间戳。为了展示这些数据，我们把 SQL 编辑器切到 time series 格式。哇！有两台机器的温度明显高过其他机器。但到底是什么触发了这个变化？
 
 ## 注解来救场
 
-SAP HANA® 插件支持[注解（annotations）](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)。它会在任意图表上叠加可视化标记，用来把 SAP HANA® 里的事件（例如维护活动）与其他数据源的时序指标（例如传感器数据）在时间上关联起来。把这张表作为 annotations 源加进去，我们就得到了极有洞察力的上下文数据。
+SAP HANA® 插件支持[注解（annotations）](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)。它会在任意图表上叠加可视化标记，用来把 SAP HANA® 里的事件（例如维护活动）与其他数据源的时序指标（例如传感器数据）在时间上关联起来。把这张表作为 annotations 源加进去，我们就得到了极有洞察力的上下文数据。
 
 幸运的是，机器操作员执行的所有操作都记录在 SAP HANA® 的另一张表里，叫 operations。启用这个 annotation 源后，我们发现：问题恰好从我们给部分机器更换原料之后开始发生。找到原因了！
 
 为了将来能主动发现这类情况，我们可以为 SAP HANA® 的图表设置告警，例如某台机器的平均温度超过某个阈值时触发。
 
-{{< figure src="/images/posts/grafana/661-monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana/02-annotation-correlation.svg" caption="温度曲线来自 sensor 表，竖线标记来自 operations 表；两条查询汇入同一面板、共享同一时间范围，才看得出「换料」这个动作与温度异常的先后关系。" >}}
+![温度曲线来自 sensor 表，竖线标记来自 operations 表；两条查询汇入同一面板、共享同一时间范围，才看得出「换料」这个动作与温度异常的先后关系。](/images/posts/grafana/661-monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana/02-annotation-correlation.svg)
 
 ## 了解更多
 
-想进一步了解 SAP HANA® 数据源插件（拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用），可以看 [SAP HANA® 解决方案页](/solutions/sap-hana/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SAPHANA&pg=blog&plcmt=body-txt)。
+想进一步了解 SAP HANA® 数据源插件（拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用），可以看 [SAP HANA® 解决方案页](https://grafana.com/solutions/sap-hana/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SAPHANA&pg=blog&plcmt=body-txt)。
 
 欢迎在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana&plcmt=in-text) 上告诉我们你对这个新插件的看法。我们很想知道你用它搭出了什么场景。
 
-如果你想开发下一个插件，或者帮助我们的客户用好它，Grafana Labs [各个方向都在招人](/about/careers/open-positions/?pg=monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana&plcmt=in-text)！这篇博客本身就是个证明：在 Grafana Labs 你可以很快产生影响力——Sriram 和我才入职三个月。 :)
+如果你想开发下一个插件，或者帮助我们的客户用好它，Grafana Labs [各个方向都在招人](https://grafana.com/about/careers/open-positions/?pg=monitor-your-production-line-with-the-new-grafana-enterprise-data-source-plugin-for-sap-hana&plcmt=in-text)！这篇博客本身就是个证明：在 Grafana Labs 你可以很快产生影响力——Sriram 和我才入职三个月。 :)
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用*](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=SAPHANA)*，包含不限量的指标、日志、链路和用户，长期保留，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用*](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=SAPHANA)*，包含不限量的指标、日志、链路和用户，长期保留，并可访问一个 Enterprise 插件。*
 
 ## 总结
 

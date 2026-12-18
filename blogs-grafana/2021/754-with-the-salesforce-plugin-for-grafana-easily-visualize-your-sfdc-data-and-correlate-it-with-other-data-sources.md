@@ -22,9 +22,9 @@
 
 > *本文已更新，以反映 Salesforce 数据源插件对 Grafana Cloud 用户可用性的变化。*
 
-对 Salesforce 用户来说有个好消息：有了新的 [Salesforce 插件](/grafana/plugins/grafana-salesforce-datasource/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号用户或持有 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用），你可以在 Grafana 仪表盘里直接可视化你的 SFDC 数据。
+对 Salesforce 用户来说有个好消息：有了新的 [Salesforce 插件](https://grafana.com/grafana/plugins/grafana-salesforce-datasource/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号用户或持有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用），你可以在 Grafana 仪表盘里直接可视化你的 SFDC 数据。
 
-而且 [Grafana](/oss/?pg=blog&plcmt=body-txt) 让你可以把 Salesforce 数据和各种其他数据并排展示。一个有意思的用例是把销售数据与系统指标和[日志](/oss/loki/?pg=blog&plcmt=body-txt)关联起来——只要你的公司用到了任何软件系统来帮助创造收入，这个用例就很有价值。
+而且 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 让你可以把 Salesforce 数据和各种其他数据并排展示。一个有意思的用例是把销售数据与系统指标和[日志](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)关联起来——只要你的公司用到了任何软件系统来帮助创造收入，这个用例就很有价值。
 
 当我们思考系统观测时，无论系统多复杂，最终都是在试图最大化两个杠杆之一：增加收入，或降低成本。Salesforce 是描述收入管道的终极工具。有了 Grafana 的 Salesforce 插件，你可以把可观测性带到销售管道上。
 
@@ -48,9 +48,9 @@ Salesforce 最为人熟知的身份是客户关系管理（CRM）工具；不过
 
 ## 配置 Salesforce 数据源
 
-要使用 Salesforce 数据源，你需要一个 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或者 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可。然后你需要：
+要使用 Salesforce 数据源，你需要一个 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或者 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可。然后你需要：
 
-- [安装插件](/docs/grafana/latest/plugins/installation/?pg=blog&plcmt=body-txt)。
+- [安装插件](https://grafana.com/docs/grafana/latest/plugins/installation/?pg=blog&plcmt=body-txt)。
 - 在 Salesforce 里为 OAuth 配置一个 connected app。
 - 在 Grafana 里配置数据源。
 
@@ -62,7 +62,7 @@ Grafana 的 Salesforce 插件提供三种访问 Salesforce 数据的方式：
 
 ### 原生 SOQL
 
-对熟悉 [Salesforce Object Query Language](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm)（SOQL）的人来说，可以直接在 Grafana 里写查询。要看到这个效果，可以打开 [Explore 面板](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)，选择你已经创建好的 Salesforce 数据源：
+对熟悉 [Salesforce Object Query Language](https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm)（SOQL）的人来说，可以直接在 Grafana 里写查询。要看到这个效果，可以打开 [Explore 面板](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)，选择你已经创建好的 Salesforce 数据源：
 
 （原文此处为 Explore 中选择 Salesforce 数据源的截图，抓取时丢失。）
 
@@ -86,7 +86,7 @@ SOQL 按钮旁边是 `Query Builder` 按钮。
 
 现在你已经把一切接好、查询也调好了，就可以把 Salesforce 数据和其他数据源的数据一起加到仪表盘和面板中。在面板里把数据源类型选为 `Mixed`，你就能加入来自多个数据源的数据。
 
-在一个示例应用中，下单功能由一个叫 "orders" 的微服务提供。对这个微服务来说，该功能会为状态码 201（订单成功提交）生成 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标。每次订单提交成功，Salesforce 里就会新建一条标记为 "Won" 的 Opportunity。如果 orders 微服务挂了，销售记录就无法创建。在下面这个面板里，我们可以看到成功订单数和订单收入同时出现了骤降。故障解决之后，成功订单重新开始流过系统，最终订单也重新进入 Salesforce。
+在一个示例应用中，下单功能由一个叫 "orders" 的微服务提供。对这个微服务来说，该功能会为状态码 201（订单成功提交）生成 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标。每次订单提交成功，Salesforce 里就会新建一条标记为 "Won" 的 Opportunity。如果 orders 微服务挂了，销售记录就无法创建。在下面这个面板里，我们可以看到成功订单数和订单收入同时出现了骤降。故障解决之后，成功订单重新开始流过系统，最终订单也重新进入 Salesforce。
 
 （原文此处为订单数与营收叠加的面板截图，抓取时丢失。）
 
@@ -104,10 +104,9 @@ SOQL 按钮旁边是 `Query Builder` 按钮。
 
 下图概括了这种关联的构成：
 
-{{< figure src="/images/posts/grafana/754-with-the-salesforce-plugin-for-grafana-easily-visualize-your-sfdc-data-and-correlate-it-with-other-data-sources/01-mixed-datasource.svg"
-    caption="Mixed 数据源让 Salesforce 的 SOQL 查询与 Prometheus 的 PromQL 查询落在同一个 panel 里，两条 query 各自取数、共用同一条时间轴。" >}}
+![Mixed 数据源让 Salesforce 的 SOQL 查询与 Prometheus 的 PromQL 查询落在同一个 panel 里，两条 query 各自取数、共用同一条时间轴。](/images/posts/grafana/754-with-the-salesforce-plugin-for-grafana-easily-visualize-your-sfdc-data-and-correlate-it-with-other-data-sources/01-mixed-datasource.svg)
 
-[Annotation](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 能让这些信息更丰富。要给图表加一条 annotation，只需在想记录外部事件的时间点上点击图表，会弹出一个小框。点击 `Add annotation`：
+[Annotation](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt) 能让这些信息更丰富。要给图表加一条 annotation，只需在想记录外部事件的时间点上点击图表，会弹出一个小框。点击 `Add annotation`：
 
 （原文此处为点击图表弹出 annotation 输入的截图，抓取时丢失。）
 
@@ -117,11 +116,11 @@ SOQL 按钮旁边是 `Query Builder` 按钮。
 
 ## 现在就试试！
 
-想了解更多，可以参考 [Salesforce 解决方案页面](/solutions/salesforce/visualize/?pg=blog&plcmt=body-txt)，并点播观看我们的网络研讨会「[Unify your data with Grafana plugins: Splunk, MongoDB, Datadog, and more](/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)」。
+想了解更多，可以参考 [Salesforce 解决方案页面](https://grafana.com/solutions/salesforce/visualize/?pg=blog&plcmt=body-txt)，并点播观看我们的网络研讨会「[Unify your data with Grafana plugins: Splunk, MongoDB, Datadog, and more](https://grafana.com/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)」。
 
-Grafana 的 Salesforce 插件现已面向 Grafana Cloud 账号用户或 Grafana Enterprise 许可用户开放。请[联系我们](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Salesforce&pg=blog&plcmt=body-txt)开始使用！
+Grafana 的 Salesforce 插件现已面向 Grafana Cloud 账号用户或 Grafana Enterprise 许可用户开放。请[联系我们](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Salesforce&pg=blog&plcmt=body-txt)开始使用！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——* *[现在就注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Salesforce)*，*享受不限量的 metrics、logs、traces 和用户、长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——* *[现在就注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Salesforce)*，*享受不限量的 metrics、logs、traces 和用户、长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

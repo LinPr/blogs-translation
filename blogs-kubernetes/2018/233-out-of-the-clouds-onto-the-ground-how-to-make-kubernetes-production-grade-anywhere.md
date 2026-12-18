@@ -57,12 +57,11 @@ Kubernetes 集群是一个高度分布式的系统，基于控制平面与成组
 
 API Server 通过负载均衡之后的多个实例来实现规模与可用性。就高可用而言，负载均衡是一个关键组件。如果你没有负载均衡，多条 DNS 的 API Server `A` 记录可能是一种替代方案。
 
-kube-scheduler 与 kube-controller-manager 采用选主（leader election）过程，而不是使用负载均衡。由于 [cloud-controller-manager](/docs/tasks/administer-cluster/running-cloud-controller/) 只用于特定类型的托管基础设施，且各实现之间存在差异，本文不讨论它，只说明它是一个控制平面组件。
+kube-scheduler 与 kube-controller-manager 采用选主（leader election）过程，而不是使用负载均衡。由于 [cloud-controller-manager](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/) 只用于特定类型的托管基础设施，且各实现之间存在差异，本文不讨论它，只说明它是一个控制平面组件。
 
 跑在 Kubernetes 工作节点上的 Pod 由 kubelet 代理管理。每个工作实例都运行 kubelet 代理和一个 [CRI 兼容](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)的容器运行时。Kubernetes 本身被设计为能监测并从工作节点故障中恢复。但对于关键工作负载，还可以利用 hypervisor 的资源管理、工作负载隔离与可用性特性来增强可用性，让性能更可预测。
 
-{{< figure src="/images/posts/kubernetes/233-out-of-the-clouds-onto-the-ground-how-to-make-kubernetes-production-grade-anywhere/01-ha-topology.svg"
-    caption="控制面各组件的冗余方式并不相同：API server 无状态、放在负载均衡之后；scheduler 与 controller-manager 靠选主，同一时刻只有一个 active；etcd 的可用性则由多数派决定。工作节点上的 kubelet 经负载均衡连回 API server。" >}}
+![控制面各组件的冗余方式并不相同：API server 无状态、放在负载均衡之后；scheduler 与 controller-manager 靠选主，同一时刻只有一个 active；etcd 的可用性则由多数派决定。工作节点上的 kubelet 经负载均衡连回 API server。](/images/posts/kubernetes/233-out-of-the-clouds-onto-the-ground-how-to-make-kubernetes-production-grade-anywhere/01-ha-topology.svg)
 
 ## etcd
 
@@ -76,8 +75,7 @@ etcd 是所有 Kubernetes 对象的持久化存储。在生产级 Kubernetes 部
 
 对于非常大的 Kubernetes 集群，可以考虑为 Kubernetes 事件单独使用一个 etcd 集群，这样事件风暴就不会影响主要的 Kubernetes API 服务。如果你使用 flannel 网络，它会把配置保存在 etcd 中，且对 etcd 版本的要求可能与 Kubernetes 不同，这会让 etcd 备份变复杂——可以考虑为 flannel 专门用一个 etcd 集群。
 
-{{< figure src="/images/posts/kubernetes/233-out-of-the-clouds-onto-the-ground-how-to-make-kubernetes-production-grade-anywhere/02-etcd-placement.svg"
-    caption="按宿主机数量选择 etcd 放置方式：单机仍建议 3 个实例；两台时推荐全部集中在一台而不是 2+1 拆分；三台及以上再按主机分摊。可用性由 quorum 决定，与副本数量本身无关。" >}}
+![按宿主机数量选择 etcd 放置方式：单机仍建议 3 个实例；两台时推荐全部集中在一台而不是 2+1 拆分；三台及以上再按主机分摊。可用性由 quorum 决定，与副本数量本身无关。](/images/posts/kubernetes/233-out-of-the-clouds-onto-the-ground-how-to-make-kubernetes-production-grade-anywhere/02-etcd-placement.svg)
 
 ## 单主机部署
 
@@ -115,15 +113,15 @@ etcd 是所有 Kubernetes 对象的持久化存储。在生产级 Kubernetes 部
 
 Master 与 Worker 节点都应当受到保护，免于过载和资源耗尽。可以用 hypervisor 特性来隔离关键组件、预留资源。也有一些 Kubernetes 配置项可以限制 API 调用速率、每节点 Pod 数量之类的东西。某些安装套件与商业发行版会替你处理这些，但如果你在做自定义的 Kubernetes 部署，可能会发现默认值并不合适，尤其是在资源很少或集群很大的时候。
 
-控制平面的资源消耗与 Pod 数量以及 Pod 的变动率相关。非常大和非常小的集群都会受益于对 kube-apiserver 的请求限流与内存做[非默认设置](/docs/reference/command-line-tools-reference/kube-apiserver/)。把这些值设得过高，可能导致请求超限（request limit exceeded）与内存不足（out of memory）错误。
+控制平面的资源消耗与 Pod 数量以及 Pod 的变动率相关。非常大和非常小的集群都会受益于对 kube-apiserver 的请求限流与内存做[非默认设置](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/)。把这些值设得过高，可能导致请求超限（request limit exceeded）与内存不足（out of memory）错误。
 
-在工作节点上，[Node Allocatable](/docs/tasks/administer-cluster/reserve-compute-resources/) 应当基于每个节点合理可支撑的工作负载密度来配置。可以把命名空间创建出来，把工作节点集群细分为多个虚拟集群，并对 CPU 与内存施以资源[配额](/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/)。kubelet 对[资源不足](/docs/concepts/scheduling-eviction/node-pressure-eviction/)情况的处理方式也是可配置的。
+在工作节点上，[Node Allocatable](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) 应当基于每个节点合理可支撑的工作负载密度来配置。可以把命名空间创建出来，把工作节点集群细分为多个虚拟集群，并对 CPU 与内存施以资源[配额](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/)。kubelet 对[资源不足](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)情况的处理方式也是可配置的。
 
 ## 安全
 
 每个 Kubernetes 集群都有一个集群根证书颁发机构（CA）。Controller Manager、API Server、Scheduler、kubelet 客户端、kube-proxy 以及管理员证书都需要生成并安装。如果你使用安装工具或发行版，这些可能已经替你处理好了。手工流程在[这里](https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/master/docs/04-certificate-authority.md)有描述。你应当准备好：在节点替换或扩容时重新签发并安装证书。
 
-由于 Kubernetes 完全由 API 驱动，控制并限制「谁能访问集群、允许执行哪些操作」是必不可少的。加密与认证选项在这份[文档](/docs/tasks/administer-cluster/securing-a-cluster/)中讨论。
+由于 Kubernetes 完全由 API 驱动，控制并限制「谁能访问集群、允许执行哪些操作」是必不可少的。加密与认证选项在这份[文档](https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/)中讨论。
 
 Kubernetes 的应用工作负载基于容器镜像。你会希望这些镜像的来源与内容可信。这几乎总意味着你要自己托管一个本地容器镜像仓库。从公网拉取镜像既有可靠性问题，也有安全问题。你应当选择一个支持镜像签名、安全扫描、推送与拉取的访问控制，以及操作日志的仓库。
 
@@ -132,13 +130,13 @@ Kubernetes 的应用工作负载基于容器镜像。你会希望这些镜像的
 建议：
 
 - 在默认值之上收紧控制平面组件的安全设置（例如[锁定 worker 节点](http://blog.kontena.io/locking-down-kubernetes-workers/)）
-- 使用 [Pod 安全策略](/docs/concepts/policy/pod-security-policy/)
-- 考虑你的网络方案所提供的 [NetworkPolicy](/docs/concepts/services-networking/network-policies/) 集成，包括你打算如何完成链路追踪、监控与排障
+- 使用 [Pod 安全策略](https://kubernetes.io/docs/concepts/policy/pod-security-policy/)
+- 考虑你的网络方案所提供的 [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/) 集成，包括你打算如何完成链路追踪、监控与排障
 - 用 RBAC 驱动授权决策与执行
 - 考虑物理安全，尤其是在部署到边缘或远程办公点位这类可能无人值守的地方。加入存储加密以限制设备被盗造成的暴露，并防护 USB 密钥这类恶意设备的接入
 - 保护 Kubernetes 的明文云提供商凭据（access key、token、密码等）
 
-Kubernetes 的 [secret](/docs/concepts/configuration/secret/) 对象适合存放少量敏感数据，它们被保存在 etcd 中。这些对象可以直接用来存放 Kubernetes API 的凭据，但有时工作负载或集群自身的扩展需要更完整的方案。如果你需要的东西超出了内置 secret 对象能提供的范围，HashiCorp Vault 是一个流行的方案。
+Kubernetes 的 [secret](https://kubernetes.io/docs/concepts/configuration/secret/) 对象适合存放少量敏感数据，它们被保存在 etcd 中。这些对象可以直接用来存放 Kubernetes API 的凭据，但有时工作负载或集群自身的扩展需要更完整的方案。如果你需要的东西超出了内置 secret 对象能提供的范围，HashiCorp Vault 是一个流行的方案。
 
 ## 灾难恢复与备份
 
@@ -178,7 +176,7 @@ Kubernetes 的 [secret](/docs/concepts/configuration/secret/) 对象适合存放
 
 ## 关于生产工作负载的考量
 
-可以用反亲和（anti-affinity）配置把集群化服务分散到不同宿主上，但目前这些设置只在 Pod 被调度时生效。这意味着 Kubernetes 可以重启你集群化应用中失败的节点，但没有原生机制在故障节点恢复后进行再平衡。这个话题值得单独写一篇博客，不过在主机或工作节点恢复、扩容之后，补充一些逻辑来达成最优的工作负载放置可能是有用的。[Pod 优先级与抢占特性](/docs/concepts/scheduling-eviction/pod-priority-preemption/)可以用来在故障或突发负载造成资源短缺时指定优先的处置顺序。
+可以用反亲和（anti-affinity）配置把集群化服务分散到不同宿主上，但目前这些设置只在 Pod 被调度时生效。这意味着 Kubernetes 可以重启你集群化应用中失败的节点，但没有原生机制在故障节点恢复后进行再平衡。这个话题值得单独写一篇博客，不过在主机或工作节点恢复、扩容之后，补充一些逻辑来达成最优的工作负载放置可能是有用的。[Pod 优先级与抢占特性](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)可以用来在故障或突发负载造成资源短缺时指定优先的处置顺序。
 
 对于有状态服务，外部挂载卷是 Kubernetes 对非集群化服务（例如典型的 SQL 数据库）的标准建议。当时，由 Kubernetes 管理这些外部卷的快照还处在[路线图功能请求](https://docs.google.com/presentation/d/1dgxfnroRAu0aF67s-_bmeWpkM1h2LCxe6lB1l1oS0EQ/edit#slide=id.g3ca07c98c2_0_47)的范畴，很可能与 Container Storage Interface（CSI）的集成对齐。因此，对这类服务做备份会涉及应用特定的、Pod 内部的动作，超出了本文范围。在等待 Kubernetes 更好地支持快照与备份流程期间，把数据库服务跑在虚拟机里而不是容器里、再把它暴露给 Kubernetes 工作负载，或许值得考虑。
 
@@ -186,9 +184,9 @@ Kubernetes 的 [secret](/docs/concepts/configuration/secret/) 对象适合存放
 
 ## 其他考量
 
-[日志](/docs/concepts/cluster-administration/logging/)与[指标](/docs/tasks/debug/debug-cluster/resource-usage-monitoring/)（如果被采集并持久保留）对诊断中断很有价值，但考虑到可用技术种类繁多，本文不讨论这一块。如果网络连通性可用，把日志与指标集中保留在外部某个中心位置可能是值得的。
+[日志](https://kubernetes.io/docs/concepts/cluster-administration/logging/)与[指标](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-usage-monitoring/)（如果被采集并持久保留）对诊断中断很有价值，但考虑到可用技术种类繁多，本文不讨论这一块。如果网络连通性可用，把日志与指标集中保留在外部某个中心位置可能是值得的。
 
-你的生产部署应当使用自动化安装、配置与更新工具（例如 [Ansible](https://github.com/kubernetes-incubator/kubespray)、[BOSH](https://github.com/cloudfoundry-incubator/kubo-deployment)、[Chef](https://github.com/chef-cookbooks/kubernetes)、[Juju](/docs/getting-started-guides/ubuntu/installation/)、[kubeadm](/docs/reference/setup-tools/kubeadm/)、[Puppet](https://forge.puppet.com/puppetlabs/kubernetes) 等）。手工流程会有可重复性问题，劳动密集、容易出错，也难以扩展。[经过认证的发行版](https://www.cncf.io/certification/software-conformance/#logos)很可能包含在更新之间保留配置设置的能力，但如果你自己实现安装与配置工具链，那么配置产物的保留、备份与恢复就是关键。可以考虑把部署组件与设置放在 Git 这类版本控制系统中。
+你的生产部署应当使用自动化安装、配置与更新工具（例如 [Ansible](https://github.com/kubernetes-incubator/kubespray)、[BOSH](https://github.com/cloudfoundry-incubator/kubo-deployment)、[Chef](https://github.com/chef-cookbooks/kubernetes)、[Juju](https://kubernetes.io/docs/getting-started-guides/ubuntu/installation/)、[kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/)、[Puppet](https://forge.puppet.com/puppetlabs/kubernetes) 等）。手工流程会有可重复性问题，劳动密集、容易出错，也难以扩展。[经过认证的发行版](https://www.cncf.io/certification/software-conformance/#logos)很可能包含在更新之间保留配置设置的能力，但如果你自己实现安装与配置工具链，那么配置产物的保留、备份与恢复就是关键。可以考虑把部署组件与设置放在 Git 这类版本控制系统中。
 
 ## 中断恢复
 

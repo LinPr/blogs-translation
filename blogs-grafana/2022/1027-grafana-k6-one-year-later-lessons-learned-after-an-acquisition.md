@@ -21,15 +21,15 @@
 
 ---
 
-> 更新：Grafana k6 负载与性能测试现已在 Grafana Cloud 中原生提供。现有的 k6 Cloud 客户不会受影响，他们将在稍后迁移到新的体验。[开始使用 Grafana Cloud k6 →](/auth/sign-up/create-user)
+> 更新：Grafana k6 负载与性能测试现已在 Grafana Cloud 中原生提供。现有的 k6 Cloud 客户不会受影响，他们将在稍后迁移到新的体验。[开始使用 Grafana Cloud k6 →](https://grafana.com/auth/sign-up/create-user)
 
 几年前，我为了 k6 的未来去见风险投资人和私募股权机构——k6 是我们在 2016 年创造、2017 年开源的性能测试工具。聊完 k6 的产品使命（给现代工程团队更好的工具，用来构建可靠的应用程序）之后，一位投资人向我们抛出更大的设想：如果我们去收购一家公司，把 k6 的故事讲得更大呢？
 
 [k6](https://k6.io/) 让我们能从**外部**理解一个系统的并发上限（用户数或请求数）与性能表现。性能测试模拟客户端向系统发送请求，像施加刺激一样，看系统如何响应；由此我们才能判断一个系统是否能在可接受的性能边界内承受特定流量。但我们看不到系统**内部**，因此无法有效诊断问题——我们能发现一个系统不健康，却说不清它**为什么**不健康。
 
-缺失的那块拼图最终指向了 [Grafana](/oss/grafana)。我们认为 Grafana 加 k6 会是绝配，于是做了一份 pitch deck，设想收购 Grafana Labs、以共同的使命打造一家更大的公司。只是我们没想到，几个月后 Grafana Labs 就宣布了 [B 轮融资](/about/press/2020/08/17/grafana-labs-raises-50-million-to-accelerate-rd-investments-in-open-source-logs-metrics-and-composable-observability/)（一年之内又迅速跟进了 [C 轮](/about/press/2021/08/24/grafana-labs-raises-220m-to-accelerate-global-adoption-and-development-of-open-source-visualization-and-observability-platform/)，紧接着是 [D 轮](/about/press/2022/04/06/grafana-labs-announces-240-million-investment-round-led-by-gic-and-welcomes-new-investor-j.p.-morgan/)）。所以我们放弃了这个收购设想——但「k6 和 Grafana 应该合作」这个念头，我始终没能放下。
+缺失的那块拼图最终指向了 [Grafana](https://grafana.com/oss/grafana)。我们认为 Grafana 加 k6 会是绝配，于是做了一份 pitch deck，设想收购 Grafana Labs、以共同的使命打造一家更大的公司。只是我们没想到，几个月后 Grafana Labs 就宣布了 [B 轮融资](https://grafana.com/about/press/2020/08/17/grafana-labs-raises-50-million-to-accelerate-rd-investments-in-open-source-logs-metrics-and-composable-observability/)（一年之内又迅速跟进了 [C 轮](https://grafana.com/about/press/2021/08/24/grafana-labs-raises-220m-to-accelerate-global-adoption-and-development-of-open-source-visualization-and-observability-platform/)，紧接着是 [D 轮](https://grafana.com/about/press/2022/04/06/grafana-labs-announces-240-million-investment-round-led-by-gic-and-welcomes-new-investor-j.p.-morgan/)）。所以我们放弃了这个收购设想——但「k6 和 Grafana 应该合作」这个念头，我始终没能放下。
 
-18 个月后，我联系了 Grafana Labs 的联合创始人兼 CEO Raj Dutt，提议一起做点什么——无论与市场还是产品相关，我们都愿意尝试——因为我真切地感到，我们联手能讲一个更大的故事。幸运的是，Raj 同意了。我们与 Grafana Labs 的企业发展团队一起敲定了一份协议，目标是加速 k6 的增长，同时保证它的自主性。2021 年 6 月，Grafana Labs 正式收购 k6，并在 [GrafanaCONline 的最后一天](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)公布了消息。
+18 个月后，我联系了 Grafana Labs 的联合创始人兼 CEO Raj Dutt，提议一起做点什么——无论与市场还是产品相关，我们都愿意尝试——因为我真切地感到，我们联手能讲一个更大的故事。幸运的是，Raj 同意了。我们与 Grafana Labs 的企业发展团队一起敲定了一份协议，目标是加速 k6 的增长，同时保证它的自主性。2021 年 6 月，Grafana Labs 正式收购 k6，并在 [GrafanaCONline 的最后一天](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/)公布了消息。
 
 在我玩笑般称作「反向收购」的这件事过去一年多之后，我现在担任 Grafana Labs 的产品副总裁。能站在这个位置上讲述「把 k6 融入 Grafana Labs 的全部技术，也反过来把 Grafana Labs 的技术融入 k6」这个更大的故事，同时以一家公司的身份共同打造更大的产品套件，令人兴奋。过去一年里也有许多有价值的经验，它们会持续指导 k6 如何随 Grafana Labs 一起成长，以及公司未来如何看待收购。
 
@@ -57,7 +57,7 @@
 
 不过，k6 与 Grafana Labs 的团队确实找到了自然协作的机会。k6 工程师与 Grafana Labs 工程师合作发布了第一个能与 k6 Cloud 通信的 Grafana 插件，并持续改进这个集成。
 
-现在有更多场合让两个团队既能自然协作，也能按设计协作。例如 k6 工程团队的 Daniel González Lopes 在收购前就是 [Grafana Tempo](/oss/tempo/) 的 maintainer，收购后继续参与该项目；Mark Meier 从 k6 的 Head of Customer 转任 Grafana Labs 产品团队的产品经理；Tom Miseur 则从 k6 技术专家转任 Grafana Labs GTM 团队的高级现场经理。
+现在有更多场合让两个团队既能自然协作，也能按设计协作。例如 k6 工程团队的 Daniel González Lopes 在收购前就是 [Grafana Tempo](https://grafana.com/oss/tempo/) 的 maintainer，收购后继续参与该项目；Mark Meier 从 k6 的 Head of Customer 转任 Grafana Labs 产品团队的产品经理；Tom Miseur 则从 k6 技术专家转任 Grafana Labs GTM 团队的高级现场经理。
 
 ## 经验三：一起演进公司文化
 
@@ -79,7 +79,7 @@
 
 Grafana Labs 对 k6 的收购处理得非常刻意，也很成功。它的依据是 Raj 和 Anthony 在前一家公司被收购后学到的「**不要**做什么」。他们把那些教训用到了这次收购上，结果证明相当奏效。现在，当我们一起讲述自己的故事、展望共同的未来时，我们在如何建公司、如何基于开源建产品、如何看待产品与人的未来这些方面，是高度一致的。
 
-*上手 k6 最省事的方式是 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长，还有更多。[立即免费注册](/auth/sign-up/create-user)。*
+*上手 k6 最省事的方式是 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长，还有更多。[立即免费注册](https://grafana.com/auth/sign-up/create-user)。*
 
 ---
 

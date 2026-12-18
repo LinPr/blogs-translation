@@ -21,7 +21,7 @@
 
 ---
 
-为了减少手动关联日志的负担，我们在 [Grafana 10](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text) 中升级了[日志上下文（log context）](/docs/grafana/latest/explore/logs-integration/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text#log-context)功能。日志上下文让你能看到匹配查询的那条日志前后的额外若干行，从而更细致地了解某条错误日志因何而起、之后又发生了什么。（毕竟，多元宇宙中最惨的日志行是什么？是那条没有上下文的日志行 —— 至少 Grafana Labs 软件工程师、Grafana Loki Tech Lead Ed Welch 在 [Grafana Labs Big Tent 播客](/blog/2022/05/16/all-things-logs-best-practices-for-logging-and-grafana-loki/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text)上是这么说的。）
+为了减少手动关联日志的负担，我们在 [Grafana 10](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text) 中升级了[日志上下文（log context）](https://grafana.com/docs/grafana/latest/explore/logs-integration/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text#log-context)功能。日志上下文让你能看到匹配查询的那条日志前后的额外若干行，从而更细致地了解某条错误日志因何而起、之后又发生了什么。（毕竟，多元宇宙中最惨的日志行是什么？是那条没有上下文的日志行 —— 至少 Grafana Labs 软件工程师、Grafana Loki Tech Lead Ed Welch 在 [Grafana Labs Big Tent 播客](https://grafana.com/blog/2022/05/16/all-things-logs-best-practices-for-logging-and-grafana-loki/?pg=new-in-grafana-10-better-log-context-for-better-log-analysis&plcmt=in-text)上是这么说的。）
 
 本文将介绍重新设计的 UI，以及一个用于日志查询的新工具。凭借 Grafana 日志上下文的最新改进，你不再局限于查看单个日志行关联的 traceID 或 header；相反，你可以围绕目标日志行前后多行日志去识别模式与关联 —— 最终获得对全局更完整的把握。
 
@@ -78,7 +78,7 @@
 
 > 💡 **译注**：log context 查询本质上是以原日志行的**标签集**（如 `job`、`host`、`traceID`）为线索，拉取同一日志流附近的若干行。由于 Loki 只索引标签，能拿到多少上下文取决于你在标签/解析字段上保留了多少维度 —— 这也是为什么「Widen the search」（放宽标签过滤）在跨服务排查时特别有用。
 
-*上手 Grafana 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。我们有慷慨的永久免费套餐，也有覆盖各种场景的付费方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*上手 Grafana 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。我们有慷慨的永久免费套餐，也有覆盖各种场景的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

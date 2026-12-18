@@ -68,8 +68,7 @@
 
 下图是脚本的执行路径：
 
-{{< figure src="/images/posts/cncf/887-installing-multiple-helm-charts-in-one-go-approach-3-using-simple-bash-utility/01-flow.svg"
-    caption="helmister 读取 config.yaml 后循环调用 helm 逐个安装 release，再轮询 Pod 状态，全过程写入 logs 目录。" >}}
+![helmister 读取 config.yaml 后循环调用 helm 逐个安装 release，再轮询 Pod 状态，全过程写入 logs 目录。](/images/posts/cncf/887-installing-multiple-helm-charts-in-one-go-approach-3-using-simple-bash-utility/01-flow.svg)
 
 > 💡 **译注**：这个脚本相对 `helmfile` 的真正差异在「依赖顺序」上。helmfile 有 `needs` 字段可以显式声明 release 之间的依赖，而 helmister 只按 `charts` 数组的顺序依次执行，顺序即依赖——所以数组里 Argo CD 一类的 CRD 提供者必须写在使用方之前。反过来，这种「顺序即依赖」也让脚本没有额外的状态要维护，在气隙环境里少一份依赖就少一份风险。
 
@@ -132,8 +131,7 @@ charts:
 
 下图是这两层配置的关系：
 
-{{< figure src="/images/posts/cncf/887-installing-multiple-helm-charts-in-one-go-approach-3-using-simple-bash-utility/02-config-compare.svg"
-    caption="config.yaml 的两层结构：通用参数对所有 release 生效，charts 数组里每个元素独立描述一个 release 的 chart 来源、values 与可选的版本和命名空间。" >}}
+![config.yaml 的两层结构：通用参数对所有 release 生效，charts 数组里每个元素独立描述一个 release 的 chart 来源、values 与可选的版本和命名空间。](/images/posts/cncf/887-installing-multiple-helm-charts-in-one-go-approach-3-using-simple-bash-utility/02-config-compare.svg)
 
 **来看实际效果**
 

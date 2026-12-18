@@ -29,7 +29,7 @@ Loki v1.4.0 带来了来自 40 多位贡献者的 130 多个 PR！我想我们�
 
 ### 查询统计
 
-1.3.0 引入了 [query frontend](/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/)，它通过并行化查询带来了大幅性能提升。但到底有多好？我们意识到需要更好的统计，并希望通过 API 暴露出来，让客户端能看到一次查询到底处理了多少数据。
+1.3.0 引入了 [query frontend](https://grafana.com/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/)，它通过并行化查询带来了大幅性能提升。但到底有多好？我们意识到需要更好的统计，并希望通过 API 暴露出来，让客户端能看到一次查询到底处理了多少数据。
 
 举个例子，让我用 `logcli` 对一个较大的查询跑一遍，加上 `--stats` 标志（外面再套一层 `time`，这样能看到查询总耗时）。
 
@@ -82,7 +82,7 @@ Summary.ExecTime              5.232437764s
 
 有一项我自己也提了问题，所以值得说明一下。我们在这个环境里其实并没有跑 84 个 ingester，只有 7 个。但是 12 个 querier 每一个都各自负责一个分片时间范围，并对每个 ingester 发出了请求，所以 ingester 请求总数累加起来是 84。
 
-{{< figure src="/images/posts/grafana/381-loki-v1-4-0-released-with-query-statistics-and-up-to-300x-regex-optimization/01-query-shard.svg" caption="一次查询的扇出：query frontend 按 5 分钟切片，12 个 querier 并行拉取，每个 querier 都要问一遍 7 个 ingester，于是 Ingester.TotalReached 累加成 84。" >}}
+![一次查询的扇出：query frontend 按 5 分钟切片，12 个 querier 并行拉取，每个 querier 都要问一遍 7 个 ingester，于是 Ingester.TotalReached 累加成 84。](/images/posts/grafana/381-loki-v1-4-0-released-with-query-statistics-and-up-to-300x-regex-optimization/01-query-shard.svg)
 
 这些信息现在会作为额外的 JSON 返回在结果对象里。更多信息见[文档](https://github.com/grafana/loki/blob/v1.4.0/docs/api.md#Statistics)。
 
@@ -187,7 +187,7 @@ scrape_configs:
 
 `--dry-run` 也不是必须的；你可以直接运行 promtail，通过 stdin 喂数据，让它把这些行发到 Loki。
 
-我们意识到在配置和调试 [pipeline stages](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 方面还有很大改进空间，但希望这能有所帮助！
+我们意识到在配置和调试 [pipeline stages](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 方面还有很大改进空间，但希望这能有所帮助！
 
 ### 客户端重试 429 限流失败
 
@@ -261,7 +261,7 @@ PR [1577](https://github.com/grafana/loki/pull/1577) 带来了一个非常方便
 
 不幸的是 Loki 是软件，而软件很难，有时事情并不像我们希望的那样简单。
 
-在 1.4.0 版本中，从旧版本升级时你可能需要额外的步骤。我们在文档里创建了[专门页面详细说明这点](/docs/loki/latest/operations/upgrade#140)。
+在 1.4.0 版本中，从旧版本升级时你可能需要额外的步骤。我们在文档里创建了[专门页面详细说明这点](https://grafana.com/docs/loki/latest/operations/upgrade#140)。
 
 主要你需要担心的是，你运行的 Loki 版本是否是 1.2.0 或更旧！（或者如果你跑的是 1.3.0，可以直接升到 1.4.0，那就忽略这条。）
 

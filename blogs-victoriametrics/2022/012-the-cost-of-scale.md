@@ -181,7 +181,7 @@
 
 VictoriaMetrics 的集群版是摄入速率超过每秒百万数据点时的绝佳选择，其架构如下：
 
-[](/blog/the-cost-of-scale/cluster.webp)
+[](https://victoriametrics.com/blog/the-cost-of-scale/cluster.webp)
 
 下图示意集群版三个组件的职责与数据流：
 
@@ -242,7 +242,7 @@ VictoriaMetrics 文档中包含了集群组件扩展的[清晰建议](https://do
 
 这大概就是 VictoriaMetrics 能保持在[(成本)效率与可扩展性](https://www.forbes.com/sites/adrianbridgwater/2022/08/16/the-almost-infinitely-scalable-open-source-monitoring-dream)高水平的主要原因。
 
-如果你想和我们讨论自己的监控部署方案，请[联系我们](/contact-us/)！
+如果你想和我们讨论自己的监控部署方案，请[联系我们](https://victoriametrics.com/contact-us/)！
 
 ---
 

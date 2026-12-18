@@ -34,7 +34,7 @@ OpenTelemetry 项目很高兴地宣布启动 2022 年 OpenTelemetry 治理委员
 
 ## 有意加入治理委员会？
 
-如果你一直在参与 OpenTelemetry 并见证它的成长，或是希望帮助我们让 OpenTelemetry 变得更好的最终用户，现在是考虑竞选治理委员会席位的好时机。你可以在[这篇博客](/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的角色，或参阅[章程文档](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可以在 2022 年 10 月 7 日 23:59 UTC 之前，通过向[候选人名单](https://github.com/open-telemetry/community/blob/24b30b978af4a71066655c62dfc50a2e60101d06/elections/2022/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举的[nominations](https://github.com/open-telemetry/community/blob/fe12ecb89802550b4d3daa9a30646157c540b391/elections/2022/governance-committee-election.md?from_branch=main#nominations) 部分的详细要求。
+如果你一直在参与 OpenTelemetry 并见证它的成长，或是希望帮助我们让 OpenTelemetry 变得更好的最终用户，现在是考虑竞选治理委员会席位的好时机。你可以在[这篇博客](https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的角色，或参阅[章程文档](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可以在 2022 年 10 月 7 日 23:59 UTC 之前，通过向[候选人名单](https://github.com/open-telemetry/community/blob/24b30b978af4a71066655c62dfc50a2e60101d06/elections/2022/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举的[nominations](https://github.com/open-telemetry/community/blob/fe12ecb89802550b4d3daa9a30646157c540b391/elections/2022/governance-committee-election.md?from_branch=main#nominations) 部分的详细要求。
 
 我们要感谢在帮助 OpenTelemetry 成长中做出贡献的 GC 成员，并邀请他们参选连任：Alolita Sharma、Daniel Dyla、Liz Fong-Jones 和 Morgan McLean。本次选举后，治理委员会将共 9 名成员，任期交错为 2 年，全部由社区选举产生。
 

@@ -284,7 +284,7 @@ SAMPLE 100000;
 
 两种情况下，由于哈希值本身是主索引的一部分，ClickHouse 都能快速跳过哈希值高于阈值的 granule。
 
-{{< figure src="/images/posts/clickhouse/blog-0675-native-random-sampling/01-flow.svg" caption="采样为什么快：哈希值既是采样键又是排序键的首列，于是「取 10% 的数据」等价于「取哈希值域的前 10% 区间」，查询只需按主键做一次区间定位并跳过其余 granule。" >}}
+![采样为什么快：哈希值既是采样键又是排序键的首列，于是「取 10% 的数据」等价于「取哈希值域的前 10% 区间」，查询只需按主键做一次区间定位并跳过其余 granule。](/images/posts/clickhouse/blog-0675-native-random-sampling/01-flow.svg)
 
 ## `_sample_factor` 虚拟列
 

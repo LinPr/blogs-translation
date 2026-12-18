@@ -21,7 +21,7 @@
 
 ---
 
-论坛里我们经常被问到的一个问题，是怎么在你自己的基础设施上运行分布式的 Grafana k6 测试。虽然我们相信即使在单节点上也能跑大规模负载测试，但也理解确实有用户想做这类[负载测试](/load-testing/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)。
+论坛里我们经常被问到的一个问题，是怎么在你自己的基础设施上运行分布式的 Grafana k6 测试。虽然我们相信即使在单节点上也能跑大规模负载测试，但也理解确实有用户想做这类[负载测试](https://grafana.com/load-testing/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)。
 
 想这么做的理由至少有两个：
 
@@ -30,7 +30,7 @@
 
 ## 前置要求
 
-要跟着这个[负载测试示例](/load-testing/load-testing-examples/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)操作，你需要有一个 Kubernetes 集群的访问权限，并且有足够的权限来 apply 对象。
+要跟着这个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)操作，你需要有一个 Kubernetes 集群的访问权限，并且有足够的权限来 apply 对象。
 
 此外还需要：
 
@@ -45,12 +45,11 @@
 
 这一切通过自定义资源实现。就本文的范围而言，自定义资源可以类比成你提交给系统运维、要求对环境做变更的传统服务请求。
 
-operator 会监听 k6 自定义资源对象的创建和变更。一旦检测到变化，它就通过修改集群状态来响应，按需拉起 k6 测试 Job。然后它会用 parallelism 参数，结合 [execution segments](/docs/k6/latest/using-k6/k6-options/reference/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text#execution-segment) 来算出如何在各个 Job 之间切分工作负载。
+operator 会监听 k6 自定义资源对象的创建和变更。一旦检测到变化，它就通过修改集群状态来响应，按需拉起 k6 测试 Job。然后它会用 parallelism 参数，结合 [execution segments](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text#execution-segment) 来算出如何在各个 Job 之间切分工作负载。
 
 下图是一个 `K6` 自定义资源被 operator 展开成多个测试 Job 的过程：
 
-{{< figure src="/images/posts/grafana/956-running-distributed-load-tests-on-kubernetes/01-cr-to-jobs.svg"
-    caption="k6 operator 把一份 K6 自定义资源按 parallelism 展开成 N 个测试 Job，总 VU 数通过 execution segment 均分到各 Job。" >}}
+![k6 operator 把一份 K6 自定义资源按 parallelism 展开成 N 个测试 Job，总 VU 数通过 execution segment 均分到各 Job。](/images/posts/grafana/956-running-distributed-load-tests-on-kubernetes/01-cr-to-jobs.svg)
 
 每个测试 Job 只承担总 VU 数的一部分，起跑时再由 starter 统一放行，这样才能让压测流量真正同时打出去。
 
@@ -132,7 +131,7 @@ export default function () {
 $ k6 run test.js
 ```
 
-如果你从没写过 k6 测试，建议先读一遍[文档里的入门文章](/docs/k6/latest/get-started/running-k6/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)，感受一下它是怎么运作的。
+如果你从没写过 k6 测试，建议先读一遍[文档里的入门文章](https://grafana.com/docs/k6/latest/get-started/running-k6/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)，感受一下它是怎么运作的。
 
 我们过一遍这个脚本，确保理解发生了什么：我们设置了两个阶段，每个阶段跑 30 秒。第一个阶段在 30 秒内线性爬升到 200 VUs。第二个阶段再用 30 秒降回 0。
 
@@ -253,8 +252,7 @@ k6.k6.io/k6-sample created
 
 执行之后，k6 operator 会拾取变更并开始执行测试。整个过程大致如下图所示：
 
-{{< figure src="/images/posts/grafana/956-running-distributed-load-tests-on-kubernetes/02-startup-timeline.svg"
-    caption="一次分布式压测的启动时序：runner pod 先进入 paused，initializer 与 starter 完成后才统一放行，保证压测流量同时起跑。" >}}
+![一次分布式压测的启动时序：runner pod 先进入 paused，initializer 与 starter 完成后才统一放行，保证压测流量同时起跑。](/images/posts/grafana/956-running-distributed-load-tests-on-kubernetes/02-startup-timeline.svg)
 
 这个先后顺序很重要：pod 不是一创建就压流量，而是集体等待 initializer 和 starter 放行。
 
@@ -363,9 +361,9 @@ No resources found in default namespace.
 
 ### Cloud output
 
-从 [v0.0.7](https://github.com/grafana/k6-operator/releases/tag/v0.0.7) 起，k6 operator 支持 Cloud output（订阅功能）。它是本地 [Cloud output](/docs/k6/latest/results-output/real-time/cloud/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text) 在 Kubernetes operator 场景下的分布式版本。
+从 [v0.0.7](https://github.com/grafana/k6-operator/releases/tag/v0.0.7) 起，k6 operator 支持 Cloud output（订阅功能）。它是本地 [Cloud output](https://grafana.com/docs/k6/latest/results-output/real-time/cloud/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text) 在 Kubernetes operator 场景下的分布式版本。
 
-要用它，首先得部署 k6 Cloud token。做法是取消 [main](https://github.com/grafana/k6-operator/blob/a7c4a3f2ea7341f2ffaa9c28af70f82ebaf53c84/config/default/kustomization.yaml#L66-L75)[`kustomization.yaml`](https://github.com/grafana/k6-operator/blob/a7c4a3f2ea7341f2ffaa9c28af70f82ebaf53c84/config/default/kustomization.yaml#L66-L75) 里 Cloud output 部分的注释，并把你的 token 粘到 `token` 字段。获取 token 见 [Cloud app 的 settings](/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text#get-a-grafana-stack-api-token)。完成后需要跑一次 `make deploy`，确保 token 被部署进集群：
+要用它，首先得部署 k6 Cloud token。做法是取消 [main](https://github.com/grafana/k6-operator/blob/a7c4a3f2ea7341f2ffaa9c28af70f82ebaf53c84/config/default/kustomization.yaml#L66-L75)[`kustomization.yaml`](https://github.com/grafana/k6-operator/blob/a7c4a3f2ea7341f2ffaa9c28af70f82ebaf53c84/config/default/kustomization.yaml#L66-L75) 里 Cloud output 部分的注释，并把你的 token 粘到 `token` 字段。获取 token 见 [Cloud app 的 settings](https://grafana.com/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text#get-a-grafana-stack-api-token)。完成后需要跑一次 `make deploy`，确保 token 被部署进集群：
 
 ```
 $ make deploy
@@ -427,7 +425,7 @@ operator 让跑分布式负载测试简单了很多，但它仍然带来几个�
 
 **要把指标聚合起来一起分析，你需要：**
 
-1. 部署某种监控或可视化软件（比如 [Grafana](/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)），并配置 k6 自定义资源让 Job 把数据输出到那里。
+1. 部署某种监控或可视化软件（比如 [Grafana](https://grafana.com/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)），并配置 k6 自定义资源让 Job 把数据输出到那里。
 2. 用 [Logstash](https://github.com/elastic/logstash)、[Fluentd](https://github.com/fluent/fluentd)、Splunk 或类似工具自己解析聚合日志。
 3. 从 v0.0.7 起，也可以依赖上面说的 k6 Cloud output 来做聚合。
 
@@ -443,7 +441,7 @@ operator 让跑分布式负载测试简单了很多，但它仍然带来几个�
 
 ### 它会抬高总拥有成本
 
-k6 operator 显著简化了在自己集群里跑分布式负载测试的流程。但自托管和数据存储仍然带来维护负担。如果你宁愿跳过这些、也跳过上面列出的其他缺点，直接开始做负载测试，那可以看看 [Grafana Cloud k6 方案](/products/cloud/k6/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)。
+k6 operator 显著简化了在自己集群里跑分布式负载测试的流程。但自托管和数据存储仍然带来维护负担。如果你宁愿跳过这些、也跳过上面列出的其他缺点，直接开始做负载测试，那可以看看 [Grafana Cloud k6 方案](https://grafana.com/products/cloud/k6/?pg=running-distributed-load-tests-on-kubernetes&plcmt=in-text)。
 
 ## 延伸阅读
 
@@ -452,7 +450,7 @@ k6 operator 显著简化了在自己集群里跑分布式负载测试的流程�
 - [GitHub 上的 k6 operator 项目](https://github.com/grafana/k6-operator)
 - [用 Kubernetes 和 k6 做分布式负载测试（k6 Office Hours #72）](https://www.youtube.com/watch?v=5d5zxsGz8L4)（[demo](https://www.youtube.com/watch?v=5d5zxsGz8L4&t=860s) 与 [项目](https://github.com/javaducky/demo-k6-operator)）
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-*Jason Mallory 是一位资深 MySQL/SQL Server 数据库管理员，为航空航天行业的运维部门开发监控与告警方案。Jason 同时也是 [Grafana Champion](/community/champions/?pg=how-to-monitor-a-mysql-ndb-cluster-with-grafana&plcmt=in-text)。*（全文分 9 个小节展开。）
+*Jason Mallory 是一位资深 MySQL/SQL Server 数据库管理员，为航空航天行业的运维部门开发监控与告警方案。Jason 同时也是 [Grafana Champion](https://grafana.com/community/champions/?pg=how-to-monitor-a-mysql-ndb-cluster-with-grafana&plcmt=in-text)。*（全文分 9 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@ MySQL Network Database（简称 [NDB](https://dev.mysql.com/doc/refman/8.0/en/my
 
 虽然可以用 MySQL Enterprise Manager 来监控 NDB，但这种方式需要大量手工维护与投入。本文我们会换一条路，探讨如何用 Grafana 更轻松地近实时监控 NDB 节点。
 
-为了采集大部分指标，我们会用 BASH 脚本从 MySQL API 节点轮询。然后把这些指标中的很多存进 [InfluxDB 1.8](https://docs.influxdata.com/influxdb/v1/about_the_project/release-notes/)，因为它是大多数管理员与开发者都熟悉的时间序列数据库。我们会从 MGM 节点摄取日志并存进 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)；这些日志主要用于告警。之后，我们会基于 InfluxDB 与 Loki 数据源在 Grafana 中创建可视化告警。
+为了采集大部分指标，我们会用 BASH 脚本从 MySQL API 节点轮询。然后把这些指标中的很多存进 [InfluxDB 1.8](https://docs.influxdata.com/influxdb/v1/about_the_project/release-notes/)，因为它是大多数管理员与开发者都熟悉的时间序列数据库。我们会从 MGM 节点摄取日志并存进 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)；这些日志主要用于告警。之后，我们会基于 InfluxDB 与 Loki 数据源在 Grafana 中创建可视化告警。
 
 ## 先概览一下 NDB 进程
 
@@ -227,7 +227,7 @@ scrape_configs:
 
 这里我们就来看看它是否奏效。
 
-在测试来自新数据源的新查询时，我通常会用 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)。它让我能灵活地同时测试多个平台，并比较查询与返回的数据。第一次测试，我们先检查 Grafana 是否看得到我们在 Telegraf 里通过 inputs.exec 轮询到的 NDB 数据：
+在测试来自新数据源的新查询时，我通常会用 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)。它让我能灵活地同时测试多个平台，并比较查询与返回的数据。第一次测试，我们先检查 Grafana 是否看得到我们在 Telegraf 里通过 inputs.exec 轮询到的 NDB 数据：
 
 
 ```
@@ -288,7 +288,7 @@ select count("status") from procstat where "host" =~ /servercd*/ and process_nam
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-我们可以基于进程数量[编写表达式](/docs/grafana/latest/panels-visualizations/query-transform-data/expression-queries/?pg=blog&plcmt=body-txt)来设定告警；如果数量低于 1，就触发告警：
+我们可以基于进程数量[编写表达式](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/expression-queries/?pg=blog&plcmt=body-txt)来设定告警；如果数量低于 1，就触发告警：
 
 %3Aquality(90)%2F&w=3840&q=75)
 

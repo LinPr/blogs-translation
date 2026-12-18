@@ -32,7 +32,7 @@ Grafana v4.4.3 已可下载。完整的[更新日志](https://community.grafana.
 - [**SmartThings 设备数据的趋势与分析（四篇之一）**](http://blog.mike-greene.com/trending-analyzing-smartthings-devices-part-1/)：家庭自动化是个令人兴奋的领域，新技术与新协议不断出现，这些能力的消费化进程也一直很快。但有些家庭自动化平台并没有把数据用于分析与趋势呈现。Michael 利用一个周末写完了全部四篇，讲他用的是哪些传感器、如何采集数据并存入 InfluxDB、又如何在 Grafana 里搭一块仪表盘，把家庭自动化数据的价值榨出来。
 - [**给你的 Grafana 家庭仪表盘加上实时天气**](http://blog.mike-greene.com/adding-weather-to-your-grafana-home-dashboard/)：Grafana 的关键特性之一，是能把来自多个数据源的数据统一到一处。这篇里 Michael 在上一系列做好的仪表盘（追踪他的 SmartThings 设备）基础上继续扩展，把 DarkSky API 提供的本地天气数据也接了进来。
 - [**寻找完美仪表盘：InfluxDB + Telegraf + Grafana 第九篇（监控 Zimbra Collaboration）**](https://www.jorgedelacruz.es/2017/08/09/en-busca-del-dashboard-perfecto-influxdb-telegraf-y-grafana-parte-ix-monitorizando-zimbra-collaboration/)：Jorge 在这个十篇系列里继续寻找「完美仪表盘」。第九篇讲的是如何监控一套 Zimbra Collaboration 环境。
-- [**如何用 Prometheus 监控 Træfik 反向代理**](https://www.brianchristner.io/how-to-monitor-traefik-reverse-proxy-with-prometheus/)：Træfik 是一个反向代理与负载均衡器，它会动态监听你的编排器（比如 Docker），因此每次有容器被添加、移除、杀死或升级它都知道，并能自动生成自己的配置。由于 Træfik 以 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-8&plcmt=in-text) 友好的格式暴露指标，你可以把这些数据和其他指标一起呈现在 Grafana 里。Brian 演示了具体做法。
+- [**如何用 Prometheus 监控 Træfik 反向代理**](https://www.brianchristner.io/how-to-monitor-traefik-reverse-proxy-with-prometheus/)：Træfik 是一个反向代理与负载均衡器，它会动态监听你的编排器（比如 Docker），因此每次有容器被添加、移除、杀死或升级它都知道，并能自动生成自己的配置。由于 Træfik 以 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-8&plcmt=in-text) 友好的格式暴露指标，你可以把这些数据和其他指标一起呈现在 Grafana 里。Brian 演示了具体做法。
 - [**用 Grafana 监控树莓派**](https://brunch.co.kr/@sunghyunlim/27)：谁会不喜欢派呢？这篇带你在树莓派上安装 Telegraf，再配好 InfluxDB 与 Grafana 来监控这些设备。
 - [**Grafana 与 InfluxDB**](https://www.bjoerns-techblog.de/2017/08/grafana-und-influxdb/)：Grafana 和 InfluxDB 都装好了，然后呢？Björn 带我们创建第一块仪表盘，并逐一介绍界面里的各个 tab，让数据既好读又好看。
 
@@ -62,7 +62,7 @@ ORDER BY atimestamp ASC
 
 下面这张图把这条链路的四个环节串起来看：
 
-{{< figure src="/images/posts/grafana/044-timeshiftgrafanabuzz-1w-issue-8/01-mysql-template-variable.svg" caption="MySQL 模板变量的取值链路：dashboard 顶部的下拉框按 text 渲染，选中后 Grafana 把 $hostname 插值成对应的 value，$__timeFilter 另被展开成时间范围条件，最终拼成发给 MySQL 的 SQL。" >}}
+![MySQL 模板变量的取值链路：dashboard 顶部的下拉框按 text 渲染，选中后 Grafana 把 $hostname 插值成对应的 value，$__timeFilter 另被展开成时间范围条件，最终拼成发给 MySQL 的 SQL。](/images/posts/grafana/044-timeshiftgrafanabuzz-1w-issue-8/01-mysql-template-variable.svg)
 
 > 💡 **译注**：模板变量（Template Variables）是 Grafana 里「一份面板复用多次」的核心机制，变量值会被直接做字符串替换后拼进查询语句。这里两个占位符的性质并不相同：`$hostname` 是你自己定义的变量，替换成用户在下拉框里选中的文本或 value；`$__timeFilter(atimestamp)` 则是 Grafana 内置的时间宏，会被展开成 `atimestamp > 起点 AND atimestamp < 终点` 这样的条件，从而把仪表盘右上角的时间范围选择器接到 SQL 里。key/value 分离的价值在于避免「用 hostname 查、但表里存的是 id」这类场景下再写一层 `JOIN` 或映射表——显示给人看的和发给数据库的可以是两个不同的值。
 
@@ -100,7 +100,7 @@ reyjrar 为 MySQL 数据源提交了一个关于宏（macro）的 PR，让时间
 
 又一期到此结束。希望这些汇总对你有用。告诉我们做得怎么样！可以在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-8&plcmt=in-text)发帖。帮我们把它做得更好。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-8&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-8&plcmt=in-text)。
 
 ---
 

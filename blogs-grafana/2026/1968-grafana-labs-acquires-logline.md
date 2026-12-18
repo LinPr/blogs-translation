@@ -49,7 +49,7 @@ Grafana Labs 与 Logline 的契合远不止技术层面。除了我们对开源�
 
 同时，我们欢迎 Jason 加入 Grafana Labs 以及我们更广泛的开源社区。
 
-*想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的* *[公告博客文章](/blog/grafanacon-2026-announcements?pg=grafana-labs-acquires-logline&plcmt=in-text)**。*
+*想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的* *[公告博客文章](https://grafana.com/blog/grafanacon-2026-announcements?pg=grafana-labs-acquires-logline&plcmt=in-text)**。*
 
 下图对比传统 label 索引与 Logline 的索引路径：
 

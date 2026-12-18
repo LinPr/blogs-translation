@@ -285,7 +285,7 @@ extern "C" void __wrap_free(void * ptr) {
 
 换个角度看，整条释放路径其实是一次「按来源分派」：
 
-{{< figure src="/images/posts/clickhouse/blog-0168-chdb-kernel-update-25.8/01-flow.svg" caption="chDB 的内存释放路由：链接期用 --wrap 劫持全部 free/delete 调用，运行期用 je_mallctl 的 arenas.lookup 反查指针归属，再分派给 glibc 的 __real_free 或 jemalloc 的 je_free。" >}}
+![chDB 的内存释放路由：链接期用 --wrap 劫持全部 free/delete 调用，运行期用 je_mallctl 的 arenas.lookup 反查指针归属，再分派给 glibc 的 __real_free 或 jemalloc 的 je_free。](/images/posts/clickhouse/blog-0168-chdb-kernel-update-25.8/01-flow.svg)
 
 ### 2.3.4 向上游 `jemalloc` 贡献代码
 

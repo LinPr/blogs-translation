@@ -24,7 +24,7 @@
 
 Kubernetes v1.37 把 `KubeletInUserNamespace` 特性门控晋升到 beta。启用该特性后，所有节点组件（kubelet、CRI 与 OCI runtime、CNI 插件、kube-proxy）都可以借助 [Linux user namespace](https://man7.org/linux/man-pages/man7/user_namespaces.7.html) 以宿主机上的非 root 用户运行。这项技术也被称为 *rootless 模式*。相关工作始于 2018 年的一次实验，并在 Kubernetes v1.22（2021）作为 alpha 特性合入（Kubernetes 增强提案 [KEP-2033](https://www.kubernetes.dev/resources/keps/2033/)）。
 
-这项特性不应与[面向 Pod 的 user namespace](/docs/concepts/workloads/pods/user-namespaces/) 混淆（即 `hostUsers: false` 配合 `UserNamespacesSupport` 特性门控，自 v1.36 起 GA）：后者把 **Pod** 放进 user namespace，但节点组件仍以 root 运行。这两项特性并不冲突。更进一步，它们可以组合起来，在不依赖完整 `privileged: true` 的情况下实现 Kubernetes 套 Kubernetes。
+这项特性不应与[面向 Pod 的 user namespace](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/) 混淆（即 `hostUsers: false` 配合 `UserNamespacesSupport` 特性门控，自 v1.36 起 GA）：后者把 **Pod** 放进 user namespace，但节点组件仍以 root 运行。这两项特性并不冲突。更进一步，它们可以组合起来，在不依赖完整 `privileged: true` 的情况下实现 Kubernetes 套 Kubernetes。
 
 ## 为什么要把节点组件跑在 user namespace 里？
 
@@ -40,7 +40,7 @@ Kubernetes v1.37 把 `KubeletInUserNamespace` 特性门控晋升到 beta。启�
 
 把节点组件跑在 user namespace 里之后，潜在的破坏范围就被限制在非 root 用户的账号之内。尤其值得注意的是，攻击者无法再通过修改内核、boot loader 或固件来隐藏自己的入侵痕迹。
 
-但仍需指出：user namespace 对缓解**内核自身**的漏洞并不有效。user namespace 应当与 [seccomp](/docs/tutorials/security/seccomp/) 这类传统加固措施配合使用，以阻止容器发起不必要的系统调用。
+但仍需指出：user namespace 对缓解**内核自身**的漏洞并不有效。user namespace 应当与 [seccomp](https://kubernetes.io/docs/tutorials/security/seccomp/) 这类传统加固措施配合使用，以阻止容器发起不必要的系统调用。
 
 > 💡 **译注**：这是 rootless 模式最容易被误解的一点。user namespace 只改变「谁能做什么」的身份映射，它不改变内核代码；一个能打穿内核的漏洞，在 namespace 内同样能打穿。它真正消除的是「一次小失误直接等于宿主机 root」这层放大效应——攻击者即使拿到 namespace 内的 fake root，也改不了内核、boot loader 和固件，痕迹藏不住。这也解释了为什么文章反复强调要叠加 seccomp：隔离的是身份，不是内核攻击面。
 
@@ -59,13 +59,13 @@ Linux 内核的 *user namespace* 把宿主机上的一个非 root 用户（例�
 
 下图是这层身份映射的结构：
 
-{{< figure src="/images/posts/kubernetes/761-kubernetes-v1-37-rootless-beta/01-userns-layers.svg" caption="宿主机上真实的 UID 1000 在 user namespace 内被映射成 UID 0，节点组件看到的「root」只是这份映射的产物；一旦发生逃逸，攻击者落回的是宿主机的普通账号，而不是宿主机的 root。" >}}
+![宿主机上真实的 UID 1000 在 user namespace 内被映射成 UID 0，节点组件看到的「root」只是这份映射的产物；一旦发生逃逸，攻击者落回的是宿主机的普通账号，而不是宿主机的 root。](/images/posts/kubernetes/761-kubernetes-v1-37-rootless-beta/01-userns-layers.svg)
 
 user namespace 必须在 Kubernetes 之外创建。例如可以用 [Rootless](https://docs.docker.com/engine/security/rootless/) Docker 准备好 Kubernetes 运行于其中的 user namespace。
 
 `KubeletInUserNamespace` 特性门控本身相当「无聊」：它基本上只是让 kubelet 忽略两类权限错误——[设置某些 sysctl 值](https://github.com/kubernetes/kubernetes/blob/v1.37.0-beta.0/pkg/kubelet/cm/container_manager_linux.go#L499-L517)时（例如 `vm.overcommit_memory` 与 `kernel.panic`），以及[通过 `/dev/kmsg` 监听内核消息](https://github.com/kubernetes/kubernetes/blob/v1.37.0-beta.0/pkg/kubelet/kubelet.go#L586-L601)时。
 
-更多信息见[以非 root 用户运行 Kubernetes 节点组件](/docs/tasks/administer-cluster/kubelet-in-userns/)。
+更多信息见[以非 root 用户运行 Kubernetes 节点组件](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-in-userns/)。
 
 ## 从 Alpha 到 Beta 改了什么？
 
@@ -76,14 +76,14 @@ user namespace 必须在 Kubernetes 之外创建。例如可以用 [Rootless](ht
 除特性门控本身的晋升之外，还有若干相关改进：
 
 - **Linux 内核 v6.3（2023）**：新增 [idmapped tmpfs](https://kernelnewbies.org/Linux_6.3) 支持。
-- **Kubernetes v1.33（2025）**：默认开启 [`UserNamespacesSupport`](/docs/concepts/workloads/pods/user-namespaces/) 特性门控，使得无需额外配置就能创建 user namespace pod（`hostUsers: false`）。
+- **Kubernetes v1.33（2025）**：默认开启 [`UserNamespacesSupport`](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/) 特性门控，使得无需额外配置就能创建 user namespace pod（`hostUsers: false`）。
 - **containerd v2.1（2025）**：新增[可写 cgroup](https://github.com/containerd/containerd/releases/tag/v2.1.0) 支持。
 
 有了这些改进，启用了 `KubeletInUserNamespace` 的 Kubernetes 集群现在可以嵌套在 `hostUsers: false`（`UserNamespacesSupport`）的 Kubernetes Pod 里。
 
 下图对比了两项特性各自把谁放进 namespace：
 
-{{< figure src="/images/posts/kubernetes/761-kubernetes-v1-37-rootless-beta/02-two-features.svg" caption="左侧只用 UserNamespacesSupport：Pod 在 user namespace 里，节点组件仍是宿主机 root。右侧叠加 KubeletInUserNamespace：kubelet、runtime、CNI、kube-proxy 也进了 namespace，于是整个嵌套集群都不再需要 privileged: true。" >}}
+![左侧只用 UserNamespacesSupport：Pod 在 user namespace 里，节点组件仍是宿主机 root。右侧叠加 KubeletInUserNamespace：kubelet、runtime、CNI、kube-proxy 也进了 namespace，于是整个嵌套集群都不再需要 privileged: true。](/images/posts/kubernetes/761-kubernetes-v1-37-rootless-beta/02-two-features.svg)
 
 ## 怎么用
 

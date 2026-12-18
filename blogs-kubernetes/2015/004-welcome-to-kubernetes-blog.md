@@ -69,7 +69,7 @@
 开篇文章的性质决定了它不发布原创技术内容，而是先做一轮外部文章索引，把读者的注意力收拢到官方渠道上来。
 
 - ←上一篇
-- [下一篇→](/blog/2015/03/kubernetes-gathering-videos/)
+- [下一篇→](https://kubernetes.io/blog/2015/03/kubernetes-gathering-videos/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -28,13 +28,13 @@ head block 是内嵌在 Prometheus 里的时序数据库（TSDB）的内存部�
 
 一旦某个序列切出了新 chunk，已写满的 chunk 就不会再被修改。我们利用这一点：chunk 一写满就刷到磁盘，内存里只保留对 chunk 的引用（文件索引和文件内偏移）。我们对磁盘上的文件做内存映射，这意味着需要时由操作系统把 chunk 载入内存。这样，取决于抓取间隔，大部分样本数据留在磁盘上，整体内存占用随之下降。
 
-{{< figure src="/images/posts/grafana/435-new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/01-chunk-flow.svg" caption="head block 中 chunk 的生命周期：活跃 chunk 留在内存里接收样本，写满后落盘并 mmap，内存中只留文件索引与偏移。" >}}
+![head block 中 chunk 的生命周期：活跃 chunk 留在内存里接收样本，写满后落盘并 mmap，内存中只留文件索引与偏移。](/images/posts/grafana/435-new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/01-chunk-flow.svg)
 
 > 💡 **译注**：mmap 让「磁盘上的文件」在进程地址空间里表现为一段可读内存，读它时由内核按页（通常 4KB）缺页加载，热页还会留在 page cache 里被多个进程共享。这意味着 Prometheus 的 RSS 里那部分内存从「Go 堆上不可回收的对象」变成了「内核可回收的 page cache」——容器内存压力大时内核可以把它丢掉再重新读盘，而堆上的对象不行。这也是为什么这项改动对容器环境的意义不只是「少占几十 MB」，而是把内存从硬压力变成了软压力；同理，用 `container_memory_working_set_bytes` 观察到的下降会比 `RSS` 所示的更保守。
 
 ## 基准测试结果
 
-我们在 GitHub 上每个 PR 都会部署真实的 [Prometheus](/oss/prometheus/?pg=new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40&plcmt=in-text) 实例跑基准测试，观察到内存占用降低 20–40%。降幅的差异取决于 churn：churn 高时，有些序列永远填不满一个 120 样本的 chunk，因此全程都要占更多内存。
+我们在 GitHub 上每个 PR 都会部署真实的 [Prometheus](https://grafana.com/oss/prometheus/?pg=new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40&plcmt=in-text) 实例跑基准测试，观察到内存占用降低 20–40%。降幅的差异取决于 churn：churn 高时，有些序列永远填不满一个 120 样本的 chunk，因此全程都要占更多内存。
 
 最大降幅出现在抓取间隔短、churn 低的情况下，因为 chunk 填满得更快。如果你的抓取间隔很长，比如 1 分钟甚至更久，那么对内存消耗的影响会非常小，因为填满一个 chunk 需要更长时间。
 
@@ -56,7 +56,7 @@ head block 是内嵌在 Prometheus 里的时序数据库（TSDB）的内存部�
 
 这里是 [Prometheus v2.19.0 完整 changelog](https://github.com/prometheus/prometheus/releases/tag/v2.19.0) 及配套的二进制包。现在升级，就能看到 head chunk 的内存映射真正跑起来！
 
-想了解更多 Prometheus 的新动向，可以看 Goutham Veeramachaneni 在 GrafanaCONline 演讲的点播录像：[Prometheus: What the future holds](/go/grafanaconline/prometheus-what-the-future-holds/?isource=blog&pg=new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40&plcmt=in-text)。
+想了解更多 Prometheus 的新动向，可以看 Goutham Veeramachaneni 在 GrafanaCONline 演讲的点播录像：[Prometheus: What the future holds](https://grafana.com/go/grafanaconline/prometheus-what-the-future-holds/?isource=blog&pg=new-in-prometheus-v2-19-0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40&plcmt=in-text)。
 
 ## 总结
 

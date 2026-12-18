@@ -370,7 +370,7 @@ ClickHouse 的聚合算子有两个阶段：第一阶段，每个线程并行处
 
 解决这个问题需要精心的算法设计、聪明的数据结构选择，以及对哈希表在不同负载模式下行为的深刻理解。目标是消除串行合并阶段，即使对最复杂的聚合查询也能实现线性扩展。
 
-{{< figure src="/images/posts/clickhouse/blog-0725-optimizing-clickhouse-intel-high-core-count-cpu/01-flow.svg" caption="ClickHouse 聚合的两阶段：线程并行产生局部哈希表后必须合并，而合并前「单层转双层」的类型转换原为串行步骤，线程越多这一段占比越大。" >}}
+![ClickHouse 聚合的两阶段：线程并行产生局部哈希表后必须合并，而合并前「单层转双层」的类型转换原为串行步骤，线程越多这一段占比越大。](/images/posts/clickhouse/blog-0725-optimizing-clickhouse-intel-high-core-count-cpu/01-flow.svg)
 
 ### 优化 3.1：哈希表类型转换（[PR #50748](https://github.com/ClickHouse/ClickHouse/pull/50748)）
 

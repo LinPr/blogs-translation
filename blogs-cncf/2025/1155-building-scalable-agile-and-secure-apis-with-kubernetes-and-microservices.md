@@ -39,8 +39,7 @@ API 必须能够应对不可预测的流量尖峰、变化的用户负载，以�
 
 下图对比了两种组织方式带来的差别：
 
-{{< figure src="/images/posts/cncf/1155-building-scalable-agile-and-secure-apis-with-kubernetes-and-microservices/01-monolith-vs-microservices.svg"
-    caption="单体 API 与微服务 API：同一份 API 契约，拆成独立服务之后才可能按功能粒度伸缩与发布。" >}}
+![单体 API 与微服务 API：同一份 API 契约，拆成独立服务之后才可能按功能粒度伸缩与发布。](/images/posts/cncf/1155-building-scalable-agile-and-secure-apis-with-kubernetes-and-microservices/01-monolith-vs-microservices.svg)
 
 Kubernetes 凭借强大的编排能力简化了运维，并为 API 可伸缩性提供了更优的方案。「核心收益在于它的运行时应用管理，把 API 开发者从复杂的伸缩问题中解放出来，」Hussey 评论道，并补充说，「Kubernetes 在横向与纵向伸缩上都很出色，让 API 能适应波动的需求并优化资源利用率。」
 
@@ -54,8 +53,7 @@ Kubernetes 凭借强大的编排能力简化了运维，并为 API 可伸缩性�
 
 下图把「按层分配伸缩预算」这件事画出来：
 
-{{< figure src="/images/posts/cncf/1155-building-scalable-agile-and-secure-apis-with-kubernetes-and-microservices/02-scaling-layers.svg"
-    caption="按层分配 API 的伸缩预算：核心链路优先拿到资源，认证/计量/计费等辅助能力按真实调用量给较小配额。" >}}
+![按层分配 API 的伸缩预算：核心链路优先拿到资源，认证/计量/计费等辅助能力按真实调用量给较小配额。](/images/posts/cncf/1155-building-scalable-agile-and-secure-apis-with-kubernetes-and-microservices/02-scaling-layers.svg)
 
 Kubernetes 驱动的可伸缩性也直接转化为显著的成本效率。通过按实际使用动态调整资源，Kubernetes 避免了代价高昂的过度预留做法。「成本优化是双管齐下的，」目前在 Walmart 的资深工程负责人 [Karan Ratra](https://www.linkedin.com/in/karanratra07/) 说。「第一，用工具采集 API 用量的指标；第二，基于这些指标采用限流之类的技术，」他解释道。「API 网关与开发平台（比如 Blackbird、Boomi 等）非常有助于洞察用量模式，从而基于真实数据做智能限流与资源分配优化。」
 

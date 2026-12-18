@@ -51,8 +51,7 @@ namespace 有两个关键特性，使它非常适合用来做策略执行。第�
 
 这就解决了我们那个开发团队的两个问题。集群管理员可以为团队创建一个「根」命名空间，并把所有必要的策略挂上去，然后把这个团队成员的「创建子命名空间」权限委派下去。团队成员随后就能为自己的用途创建子命名空间，同时不会违反集群管理员施加的策略。
 
-{{< figure src="/images/posts/kubernetes/344-introducing-hierarchical-namespaces/01-hierarchy.svg"
-    caption="层级命名空间：所有权沿父指针向下延伸。管理员只建一个根命名空间并挂上策略，团队成员在它下面自建子命名空间，策略自动向下复制。" >}}
+![层级命名空间：所有权沿父指针向下延伸。管理员只建一个根命名空间并挂上策略，团队成员在它下面自建子命名空间，策略自动向下复制。](/images/posts/kubernetes/344-introducing-hierarchical-namespaces/01-hierarchy.svg)
 
 ## 上手层级命名空间
 
@@ -115,8 +114,7 @@ spec:
 
 你可以从[用户指南](https://github.com/kubernetes-sigs/hierarchical-namespaces/tree/master/docs/user-guide)了解 HNC 的全部功能。
 
-{{< figure src="/images/posts/kubernetes/344-introducing-hierarchical-namespaces/02-anchor-flow.svg"
-    caption="创建子命名空间的实际链路：用户只在父命名空间里写一个 subnamespace anchor 对象，HNC manager watch 到它之后才真正创建 Namespace 并复制策略，因此用户不需要集群级创建权限。" >}}
+![创建子命名空间的实际链路：用户只在父命名空间里写一个 subnamespace anchor 对象，HNC manager watch 到它之后才真正创建 Namespace 并复制策略，因此用户不需要集群级创建权限。](/images/posts/kubernetes/344-introducing-hierarchical-namespaces/02-anchor-flow.svg)
 
 > 💡 **译注**：为什么 HNC 要用「anchor 对象 + 控制器」而不是让用户直接创建 namespace？因为 Kubernetes 的授权模型是「谁有权限创建什么对象」，如果让开发者直接 `kubectl create namespace`，就必须给他们集群级的 Namespace 写权限——那是多租户环境里最不该给出去的权限之一。改成在父命名空间里写一个 anchor，权限边界就落在父命名空间内部：用户能改的只有自己那一小块，而「这个 namespace 属于谁」这件事由控制器统一登记。同样的思路在 Kubernetes 里反复出现（Lease、Subresource、各种 controller 托管的对象），本质是**把特权动作包装成低权限的声明**。
 

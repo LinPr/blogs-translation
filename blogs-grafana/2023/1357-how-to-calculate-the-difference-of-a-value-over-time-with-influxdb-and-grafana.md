@@ -21,13 +21,13 @@
 
 ---
 
-[InfluxDB](https://www.influxdata.com/products/influxdb/) 是一个用于存储与检索时间序列数据的开源数据库。借助它自己的查询语言 —— flux 与 InfluxQL —— 它提供了不同且强大的数据分析方式。而要把这些数据以清晰、更直观的方式理出头绪，你可以用 [Grafana](/oss/?pg=blog&plcmt=body-txt)。
+[InfluxDB](https://www.influxdata.com/products/influxdb/) 是一个用于存储与检索时间序列数据的开源数据库。借助它自己的查询语言 —— flux 与 InfluxQL —— 它提供了不同且强大的数据分析方式。而要把这些数据以清晰、更直观的方式理出头绪，你可以用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)。
 
 本文我们来看看如何用 Grafana 可视化 InfluxDB 查询返回的数据，该查询使用了内建的 `difference()` 函数。
 
 ## 使用 Grafana 与 InfluxDB：分步示例
 
-***注：**要跟着本文一起操作 —— 并在 Grafana 中可视化 InfluxDB 数据 —— 如果你还没做，请先在你的 Connections 中[添加并配置 InfluxDB 数据源](/docs/grafana/latest/datasources/influxdb/?pg=blog&plcmt=body-txt)。*
+***注：**要跟着本文一起操作 —— 并在 Grafana 中可视化 InfluxDB 数据 —— 如果你还没做，请先在你的 Connections 中[添加并配置 InfluxDB 数据源](https://grafana.com/docs/grafana/latest/datasources/influxdb/?pg=blog&plcmt=body-txt)。*
 
 开始之前，先看下面这个名为 "cpu\_load" 的 InfluxDB 数据库。它有一个时间戳（纳秒精度的 [Unix 时间](https://www.unixtimestamp.com/)）、一个服务器名（cs30）、一个包含服务器位置元数据的 tag（emea\_west），最后是一个 value 字段（例如 0.56）。
 
@@ -93,7 +93,7 @@ Time                  cpu.difference
 
 ## 总结与下一步
 
-Grafana 的「大帐篷」理念意味着你可以可视化来自广泛数据源的数据 —— 包括 InfluxDB。关于如何使用 InfluxDB 与 Grafana 的更多信息，请查看我们的[技术文档](/docs/grafana/latest/datasources/influxdb/?pg=how-to-calculate-the-difference-of-a-value-over-time-with-influxdb-and-grafana&plcmt=in-text)，其中包含这份[详细的上手指南](/docs/grafana/latest/getting-started/get-started-grafana-influxdb/?pg=how-to-calculate-the-difference-of-a-value-over-time-with-influxdb-and-grafana&plcmt=in-text)。
+Grafana 的「大帐篷」理念意味着你可以可视化来自广泛数据源的数据 —— 包括 InfluxDB。关于如何使用 InfluxDB 与 Grafana 的更多信息，请查看我们的[技术文档](https://grafana.com/docs/grafana/latest/datasources/influxdb/?pg=how-to-calculate-the-difference-of-a-value-over-time-with-influxdb-and-grafana&plcmt=in-text)，其中包含这份[详细的上手指南](https://grafana.com/docs/grafana/latest/getting-started/get-started-grafana-influxdb/?pg=how-to-calculate-the-difference-of-a-value-over-time-with-influxdb-and-grafana&plcmt=in-text)。
 
 下图示意这条查询的处理链路：
 
@@ -127,4 +127,4 @@ Grafana 的「大帐篷」理念意味着你可以可视化来自广泛数据源
 
 > 💡 **译注**：`GROUP BY time(1d)` 生成的桶边界默认按 epoch 对齐，因此结果里的时间戳是 `2023-10-04 02:00:00` 这类整点，而非「最近 24 小时之前那个点」的精确时刻。若把窗口改成 `7d` 而 `GROUP BY` 仍是 `1d`，`difference()` 会在每个 1 天桶之间逐段求差，得到 7 个差值而不是 1 个 —— 这是使用该函数时最常见的误读。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。想了解我们慷慨的永久免费套餐与适配各种场景的方案，请[立即注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。想了解我们慷慨的永久免费套餐与适配各种场景的方案，请[立即注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*

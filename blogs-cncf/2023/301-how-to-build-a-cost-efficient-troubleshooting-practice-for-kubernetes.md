@@ -71,8 +71,7 @@
 
 两者的差别可以放在一起对照着看：
 
-{{< figure src="/images/posts/cncf/301-how-to-build-a-cost-efficient-troubleshooting-practice-for-kubernetes/01-static-vs-dynamic.svg"
-    caption="静态日志与动态日志的分工：左边每问一个问题就要跨一次发布周期并留下长期日志债，右边在运行中的 pod 里直接给出答案、到期自动消失。" >}}
+![静态日志与动态日志的分工：左边每问一个问题就要跨一次发布周期并留下长期日志债，右边在运行中的 pod 里直接给出答案、到期自动消失。](/images/posts/cncf/301-how-to-build-a-cost-efficient-troubleshooting-practice-for-kubernetes/01-static-vs-dynamic.svg)
 
 开源领域的领导者也认可动态日志与传统静态日志配合使用的价值。这类项目的一个例子是 [sidekick](https://www.runsidekick.com/dynamic-logging) 方案。
 

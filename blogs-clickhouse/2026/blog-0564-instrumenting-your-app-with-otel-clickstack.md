@@ -282,7 +282,7 @@ export async function query(query_name, query, query_params) {
 
 这段埋点的结果是：每次 ClickHouse 查询都会多出一个 span，它作为自动捕获的 `ClickHouse.query` span（记录 HTTP 请求与负载）的兄弟节点存在。
 
-{{< figure src="/images/posts/clickhouse/blog-0564-instrumenting-your-app-with-otel-clickstack/01-flow.svg" caption="浏览器 SDK 与服务端 SDK 通过 traceparent 把同一次交互串成一条 trace，经 OTel collector 写入 ClickHouse，再由 HyperDX 回放会话、下钻 SQL span。" >}}
+![浏览器 SDK 与服务端 SDK 通过 traceparent 把同一次交互串成一条 trace，经 OTel collector 写入 ClickHouse，再由 HyperDX 回放会话、下钻 SQL span。](/images/posts/clickhouse/blog-0564-instrumenting-your-app-with-otel-clickstack/01-flow.svg)
 
 ## 分析数据
 
@@ -423,7 +423,7 @@ FROM
 
 用 OpenTelemetry 和 ClickStack 给应用埋点只需要几行代码，却能立即打开对性能与行为的深度可见性。trace 与会话回放流入 ClickHouse 之后，我们可以精确定位慢查询、调查异常，并实时理解真实世界的用户体验。
 
-更重要的是，ClickStack 不止于传统可观测性：因为分析数据与可观测数据并排放在同一个引擎里，我们可以直接把业务指标（比如包下载量）与性能指标（比如查询延迟）关联起来。这个统一视图把可观测性变成了一个数据问题——这个概念在我们的[可观测性成本优化手册](/resources/engineering/observability-cost-optimization-playbook)和 [Mastering Kubernetes Observability 指南](https://clickhouse.com/resources/engineering/mastering-kubernetes-observability-guide)里有详细展开——也正是 ClickStack 特别擅长解决的问题，对想摆脱按人头计费、把数据掌握在自己手里的团队来说，它是一个有力的 [New Relic 替代方案](https://clickhouse.com/resources/engineering/new-relic-alternatives/)。
+更重要的是，ClickStack 不止于传统可观测性：因为分析数据与可观测数据并排放在同一个引擎里，我们可以直接把业务指标（比如包下载量）与性能指标（比如查询延迟）关联起来。这个统一视图把可观测性变成了一个数据问题——这个概念在我们的[可观测性成本优化手册](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook)和 [Mastering Kubernetes Observability 指南](https://clickhouse.com/resources/engineering/mastering-kubernetes-observability-guide)里有详细展开——也正是 ClickStack 特别擅长解决的问题，对想摆脱按人头计费、把数据掌握在自己手里的团队来说，它是一个有力的 [New Relic 替代方案](https://clickhouse.com/resources/engineering/new-relic-alternatives/)。
 
 本文聚焦于 trace，尚未涉及日志。后续文章里我们会展示，在 ClickStack 中采集日志并与 trace 关联同样简单，对调试和洞察同样有力。
 

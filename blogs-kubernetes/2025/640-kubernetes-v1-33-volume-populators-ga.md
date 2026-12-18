@@ -21,7 +21,7 @@ volume populator 解决的是一类老问题：PVC 创建时要「预置数据�
 
 ---
 
-Kubernetes 的 *volume populators*（卷填充器）现在正式可用（GA）了！对于 Kubernetes v1.33，`AnyVolumeDataSource` feature gate 被视为始终启用，这意味着用户可以把任意合适的[自定义资源](/docs/concepts/extend-kubernetes/api-extension/custom-resources/#custom-resources)指定为 PersistentVolumeClaim（PVC）的数据源。
+Kubernetes 的 *volume populators*（卷填充器）现在正式可用（GA）了！对于 Kubernetes v1.33，`AnyVolumeDataSource` feature gate 被视为始终启用，这意味着用户可以把任意合适的[自定义资源](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/#custom-resources)指定为 PersistentVolumeClaim（PVC）的数据源。
 
 下面是在 PVC 中使用 `dataSourceRef` 的示例：
 
@@ -48,7 +48,7 @@ spec:
 
 在晋级 GA 之前，Kubernetes 项目增加了支持：如果原始 PVC 被删除，则删除临时资源（`PVC prime` 等）。
 
-{{< figure src="/images/posts/kubernetes/640-kubernetes-v1-33-volume-populators-ga/01-populator-flow.svg" caption="从 PVC 到最终绑定：populator 先用一个临时的 PVC prime 承载填充目标，数据填充完成后才与原 PVC 合流；GA 的关键改动是这条链路上任何一步失败或被中断时都能清干净。" >}}
+![从 PVC 到最终绑定：populator 先用一个临时的 PVC prime 承载填充目标，数据填充完成后才与原 PVC 合流；GA 的关键改动是这条链路上任何一步失败或被中断时都能清干净。](/images/posts/kubernetes/640-kubernetes-v1-33-volume-populators-ga/01-populator-flow.svg)
 
 为此，我们引入了三个基于插件的函数：
 
@@ -76,7 +76,7 @@ beta 阶段暴露出一个新需求：不仅要聚合来自 lib-volume-populator
 
 ## 如何使用
 
-要试用该特性，请按照此前 beta 博客中的[步骤](/blog/2022/05/16/volume-populators-beta/#trying-it-out)操作。
+要试用该特性，请按照此前 beta 博客中的[步骤](https://kubernetes.io/blog/2022/05/16/volume-populators-beta/#trying-it-out)操作。
 
 ## 未来方向与潜在特性需求
 

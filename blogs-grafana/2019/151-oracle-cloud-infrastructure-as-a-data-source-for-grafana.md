@@ -22,19 +22,19 @@
 
 开发者和企业越来越在意厂商锁定（vendor lock-in）与云蔓延（cloud sprawl）。如果采用一项新技术意味着将来可能因为专有标准而无法迁出，公司就会犹豫。同时，要跟踪并管理一份不断变长的供应商与服务清单，本身也成了难题。正是出于这个考虑，Oracle 把 [Oracle Cloud Infrastructure](https://cloud.oracle.com/en_US/cloud-infrastructure) 服务的数据与指标开放出来，可用开源工具做分析与插桩。我们选择了 Grafana 这个领先的开源分析与监控平台，因为它在业内的普及度，也因为它已经给 Oracle Cloud Infrastructure 客户群带来了相当大的需求。
 
-我们很高兴宣布 [Oracle Cloud Infrastructure Data Source for Grafana](/plugins/oci-datasource?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 正式可用。Grafana 是一个面向时间序列数据的开源可视化与告警工具，它从设计之初就采用插件架构，可以采集众多不同来源的数据并呈现在同一块 dashboard 上。这种做法恰好对治云蔓延：给跨供应商的资源提供一个统一视图。
+我们很高兴宣布 [Oracle Cloud Infrastructure Data Source for Grafana](https://grafana.com/plugins/oci-datasource?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 正式可用。Grafana 是一个面向时间序列数据的开源可视化与告警工具，它从设计之初就采用插件架构，可以采集众多不同来源的数据并呈现在同一块 dashboard 上。这种做法恰好对治云蔓延：给跨供应商的资源提供一个统一视图。
 
-Oracle 为 Oracle Cloud Infrastructure 的各服务与资源提供开箱即用的聚合指标，也提供通过 API 发现并获取指标的能力。我们与 Grafana 团队紧密合作开发了这个插件。这项开发工作之外，还有另一件事与之互补：在 Oracle Cloud Infrastructure 内部利用开源技术 [Prometheus](/oss/prometheus/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)。把 Oracle Cloud Infrastructure API 暴露为一个 Grafana 数据源之后，你就可以在自己的 Grafana 实例里可视化 Oracle Cloud Infrastructure 的数据，用它做出漂亮又实用的 dashboard。
+Oracle 为 Oracle Cloud Infrastructure 的各服务与资源提供开箱即用的聚合指标，也提供通过 API 发现并获取指标的能力。我们与 Grafana 团队紧密合作开发了这个插件。这项开发工作之外，还有另一件事与之互补：在 Oracle Cloud Infrastructure 内部利用开源技术 [Prometheus](https://grafana.com/oss/prometheus/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)。把 Oracle Cloud Infrastructure API 暴露为一个 Grafana 数据源之后，你就可以在自己的 Grafana 实例里可视化 Oracle Cloud Infrastructure 的数据，用它做出漂亮又实用的 dashboard。
 
 ### 获取插件
 
-要[安装该数据源](/plugins/oci-datasource/installation?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)，请确认你运行的是 [Grafana 6.0](/get?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 或更高版本。用 [grafana-cli 工具](/docs/plugins/installation/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)从命令行安装 Oracle Cloud Infrastructure Data Source for Grafana：
+要[安装该数据源](https://grafana.com/plugins/oci-datasource/installation?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)，请确认你运行的是 [Grafana 6.0](https://grafana.com/get?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 或更高版本。用 [grafana-cli 工具](https://grafana.com/docs/plugins/installation/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)从命令行安装 Oracle Cloud Infrastructure Data Source for Grafana：
 
 ```
 grafana-cli plugins install oci-datasource
 ```
 
-插件会被装进 Grafana 的插件目录，默认位置是 /var/lib/grafana/plugins。[关于该 CLI 工具的更多信息](/docs/plugins/installation/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)。另外，如果你运行的是更早的 Grafana 版本，也可以手动[下载 .zip 包](/api/plugins/oci-datasource/versions/1.0.0/download?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)并解压到你的 /grafana/plugins 目录。
+插件会被装进 Grafana 的插件目录，默认位置是 /var/lib/grafana/plugins。[关于该 CLI 工具的更多信息](https://grafana.com/docs/plugins/installation/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)。另外，如果你运行的是更早的 Grafana 版本，也可以手动[下载 .zip 包](https://grafana.com/api/plugins/oci-datasource/versions/1.0.0/download?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)并解压到你的 /grafana/plugins 目录。
 
 ### 用 Oracle Cloud Infrastructure CLI 做认证
 
@@ -85,7 +85,7 @@ Dimensions（维度）可以用来给图加上更细的限定。要使用 dimens
 
 ### 模板（Templating）
 
-[Dashboard Templating](/docs/reference/templating/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 让你可以动态地与图交互，从而随时切换图、查看环境中更多的信息。使用 query 模板会生成一份动态的变量列表供选择，用户可以快速在 region、compartment 或其他变量之间切换，如下例所示。
+[Dashboard Templating](https://grafana.com/docs/reference/templating/?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text) 让你可以动态地与图交互，从而随时切换图、查看环境中更多的信息。使用 query 模板会生成一份动态的变量列表供选择，用户可以快速在 region、compartment 或其他变量之间切换，如下例所示。
 
 *（截图：模板变量在下拉中切换 region）*
 
@@ -117,13 +117,13 @@ Oracle Cloud Infrastructure 允许创建自定义的指标命名空间，用来�
 
 *（截图：自定义指标出现在 Metric 下拉中）*
 
-关于这套方案的更多信息，可以看 Grafana Labs 站点上的 [Oracle Cloud Infrastructure Data Source for Grafana 页面](/plugins/oci-datasource?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)，以及一份 [Readme](https://github.com/oracle/oci-grafana-plugin/blob/master/Readme.md)，其中有指向 Oracle Cloud Native Labs 页面上详细安装演练的链接。想了解 Oracle 在开源与云原生领域的更多贡献，请访问 <http://cloudnative.oracle.com/>。
+关于这套方案的更多信息，可以看 Grafana Labs 站点上的 [Oracle Cloud Infrastructure Data Source for Grafana 页面](https://grafana.com/plugins/oci-datasource?pg=oracle-cloud-infrastructure-as-a-data-source-for-grafana&plcmt=in-text)，以及一份 [Readme](https://github.com/oracle/oci-grafana-plugin/blob/master/Readme.md)，其中有指向 Oracle Cloud Native Labs 页面上详细安装演练的链接。想了解 Oracle 在开源与云原生领域的更多贡献，请访问 <http://cloudnative.oracle.com/>。
 
 > 💡 **译注**：为什么做成「数据源插件」而不是「把 OCI 指标导出到 Prometheus 再查」？因为两者的成本模型完全不同。导出意味着指标要离开 OCI 的监控后端、另行落一份存储；而数据源插件只是把 OCI Monitoring API 包在 Grafana 的查询接口后面——只有打开 dashboard 或刷新时才发查询，指标本身一直留在云上，Grafana 侧不产生存储成本。代价是这条链路的可用性绑在 API 上：每次刷新都是一次 REST 调用，维度（Dimensions）展开得越多、面板越多、自动刷新越频繁，就越容易撞到 API 的调用配额与限流，所以它适合「看趋势和排障」，不适合当高频采集的长期存储用。
 
 下图示意 OCI 指标进入 Grafana 的路径：
 
-{{< figure src="/images/posts/grafana/151-oracle-cloud-infrastructure-as-a-data-source-for-grafana/01-flow.svg" caption="插件在查询时按需调用 OCI Monitoring API，指标不落 Grafana 本地，认证靠 API signing key 或 instance principals。" >}}
+![插件在查询时按需调用 OCI Monitoring API，指标不落 Grafana 本地，认证靠 API signing key 或 instance principals。](/images/posts/grafana/151-oracle-cloud-infrastructure-as-a-data-source-for-grafana/01-flow.svg)
 
 ## 总结
 

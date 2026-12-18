@@ -33,7 +33,7 @@
 
 VictoriaMetrics 的告警思路与 Prometheus 非常相似。区别在于 [ruler](https://github.com/prometheus/compliance/blob/main/alert_generator/specification.md) 并非内建于数据库，而是一个独立服务——[vmalert](https://docs.victoriametrics.com/victoriametrics/vmalert/)：
 
-[](/blog/never-firing-alerts/vmalert.webp)vmalert 作为 VictoriaMetrics 的外部 Ruler
+[](https://victoriametrics.com/blog/never-firing-alerts/vmalert.webp)vmalert 作为 VictoriaMetrics 的外部 Ruler
 
 vmalert 接受与 Prometheus 相同格式的规则配置。例如，一个简单的告警规则定义看起来如下：
 
@@ -115,7 +115,7 @@ max(vmalert_alerting_rules_last_evaluation_series_fetched) by(group, alertname) 
 
 在求值时没有匹配任何 series 的告警规则，会在 vmalert web UI 中被高亮显示：
 
-[](/blog/never-firing-alerts/vmalert-ui.webp)vmalert 显示未匹配任何 time series 的告警规则
+[](https://victoriametrics.com/blog/never-firing-alerts/vmalert-ui.webp)vmalert 显示未匹配任何 time series 的告警规则
 
 下图示意判定一条告警规则是否「永不触发」的流程：
 

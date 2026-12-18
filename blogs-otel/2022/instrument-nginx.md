@@ -169,7 +169,7 @@ curl localhost:8080
 
 在浏览器中打开 [localhost:16686][]，搜索来自 `DemoService` 的 trace 并深入查看其中一条。
 
-![A screenshot of the Jaeger trace view, showing a waterfall of spans representing the time consumed by different NGINX modules.](nginx-spans-in-jaeger.png)
+![A screenshot of the Jaeger trace view, showing a waterfall of spans representing the time consumed by different NGINX modules.](<https://opentelemetry.io/blog/2022/instrument-nginx/nginx-spans-in-jaeger.png)
 
 你会在请求执行期间为每个 NGINX 模块看到一个 span。借此你可以轻松发现某些模块的问题，例如重写规则失控。
 
@@ -338,7 +338,7 @@ docker compose up
 
 前端 trace 应该显示一个错误，因为 NGINX 转发了来自 Tomcat 的 `Page Not Found`。
 
-![A screenshot of the jaeger trace view, showing a waterfall of spans going from the frontend to NGINX down to the backend.](frontend-to-backend-spans-in-jaeger.png)
+![A screenshot of the jaeger trace view, showing a waterfall of spans going from the frontend to NGINX down to the backend.](<https://opentelemetry.io/blog/2022/instrument-nginx/frontend-to-backend-spans-in-jaeger.png)
 
 ## 接下来呢？
 

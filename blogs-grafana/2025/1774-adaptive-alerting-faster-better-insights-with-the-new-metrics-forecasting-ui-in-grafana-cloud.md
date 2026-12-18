@@ -17,11 +17,11 @@
 
 ## 导读
 
-在 Grafana Cloud 中，我们提供一系列 AI 能力来支撑你的可观测性需求，其中包括对任意指标做预测（forecast）的能力，并能与 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 结合。如果你想从*被动（reactive）*告警切换到*主动（proactive）*告警，这是关键功能——在问题发生前排查掉它，是现代可观测性的重要组成部分。（全文分 4 个小节展开。）
+在 Grafana Cloud 中，我们提供一系列 AI 能力来支撑你的可观测性需求，其中包括对任意指标做预测（forecast）的能力，并能与 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 结合。如果你想从*被动（reactive）*告警切换到*主动（proactive）*告警，这是关键功能——在问题发生前排查掉它，是现代可观测性的重要组成部分。（全文分 4 个小节展开。）
 
 ---
 
-针对我们的[预测能力](/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/?pg=blog&plcmt=body-txt)，我们很高兴宣布一个全新改进的用户界面，旨在让探索与微调预测比以往更快、更简单、更直观。你不必再翻若干页面、设置与优化步骤——我们把整个流程简化了。
+针对我们的[预测能力](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/?pg=blog&plcmt=body-txt)，我们很高兴宣布一个全新改进的用户界面，旨在让探索与微调预测比以往更快、更简单、更直观。你不必再翻若干页面、设置与优化步骤——我们把整个流程简化了。
 
 有了新 UI，测试数据是否"可预测"比以往更容易。你能在浏览器里看到预测的实时预览，立即评估模型对时间序列的拟合程度。如果你认为拟合还能更好，现在可以实时调整模型参数并立刻看到影响。不再靠猜——只有即时视觉反馈。
 
@@ -31,11 +31,11 @@
 
 举个例子，假设你经营一家本地电商公司，跟踪交易量，想更好地把握未来需求。当然，你的交易量会自然波动：周末订单可能比工作日多，或者晚间交易比工作时间多。通过在交易量指标上设置预测，你就能拟合这种交易行为。
 
-再把它与告警结合，你就能在指标越界时得知，而不必去反复调静态阈值——这帮助你在遇到突发高峰、无法处理交易之前就掌握局面。当它与我们的[日/周季节性模式](/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/holidays/?pg=blog&plcmt=body-txt)以及节假日支持一起使用时，威力尤其大。
+再把它与告警结合，你就能在指标越界时得知，而不必去反复调静态阈值——这帮助你在遇到突发高峰、无法处理交易之前就掌握局面。当它与我们的[日/周季节性模式](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/dynamic-alerting/forecasting/holidays/?pg=blog&plcmt=body-txt)以及节假日支持一起使用时，威力尤其大。
 
 ## 我们如何改进 Grafana Cloud 的指标预测
 
-为了支撑这种新行为，我们做了一些重要的技术改进：把"实际运行预测"这件事从 UI 中分离出来。（如果你还没有账号，可以[今天注册一个永久免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+为了支撑这种新行为，我们做了一些重要的技术改进：把"实际运行预测"这件事从 UI 中分离出来。（如果你还没有账号，可以[今天注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 此前，我们把数据和参数发到后端、运行模型、再把结果发回前端供用户审阅。现在把预测的创建与调优步骤放到前端，这一步就能比以前更快完成。这由 [augurs 库](https://github.com/grafana/augurs)支撑。Augurs 在前端的定制阶段承担了重活。完成之后，预测被送入后端，从而可以 7×24 可用。
 
@@ -75,7 +75,7 @@
 
 指标预测现已在 Grafana Cloud 中**免费**提供！如果你是 Advanced 或 Enterprise 客户，可以直接开始使用，无需额外付费。
 
-有[一些用量限制](/docs/grafana-cloud/alerting-and-irm/machine-learning/billing/?pg=blog&plcmt=body-txt)，但可以联系我们申请提高限制。
+有[一些用量限制](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/billing/?pg=blog&plcmt=body-txt)，但可以联系我们申请提高限制。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、Trace、dashboard 等能力最简单的方式。我们提供慷慨的永久免费额度以及适合各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 

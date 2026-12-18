@@ -22,7 +22,7 @@ Gateway API 在 2023 年 10 月宣布 v1.0 GA，但这篇讲的是同一版本�
 
 ---
 
-最近，[Gateway API](https://gateway-api.sigs.k8s.io/) [宣布了 v1.0 GA 版本](/blog/2023/10/31/gateway-api-ga/)，这标志着该项目的一个重要里程碑。
+最近，[Gateway API](https://gateway-api.sigs.k8s.io/) [宣布了 v1.0 GA 版本](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)，这标志着该项目的一个重要里程碑。
 
 在稳定 API 中部分核心功能的同时，一批令人兴奋的新*实验性*特性也被加入进来。
 
@@ -34,8 +34,7 @@ Gateway API 在 2023 年 10 月宣布 v1.0 GA，但这篇讲的是同一版本�
 
 下图标出了这段连接在整条链路中的位置：
 
-{{< figure src="/images/posts/kubernetes/554-gateway-api-ga/01-backend-tls.svg"
-    caption="客户端到 Gateway 仍由既有的 edge / passthrough 终止配置决定；BackendTLSPolicy 描述的是 Gateway 经 Service 到后端 Pod 的这一跳，targetRef 只允许指向 Service。" >}}
+![客户端到 Gateway 仍由既有的 edge / passthrough 终止配置决定；BackendTLSPolicy 描述的是 Gateway 经 Service 到后端 Pod 的这一跳，targetRef 只允许指向 Service。](/images/posts/kubernetes/554-gateway-api-ga/01-backend-tls.svg)
 
 一个 `BackendTLSPolicy` 的规格由以下部分组成：
 
@@ -105,8 +104,7 @@ Gateway API 最新版本（v1.0）中的一项关键增强，是在 HTTPRoute �
 
 下图展示了两者的嵌套关系：
 
-{{< figure src="/images/posts/kubernetes/554-gateway-api-ga/02-timeouts.svg"
-    caption="request 覆盖从收到客户端请求到响应返回的整段窗口，backendRequest 只覆盖其中「网关发往后端并收完响应」的那一跳；示例取 request = 10s、backendRequest = 2s。" >}}
+![request 覆盖从收到客户端请求到响应返回的整段窗口，backendRequest 只覆盖其中「网关发往后端并收完响应」的那一跳；示例取 request = 10s、backendRequest = 2s。](/images/posts/kubernetes/554-gateway-api-ga/02-timeouts.svg)
 
 值得注意的是，`request` 超时包含了 `backendRequest` 超时。因此，`backendRequest` 的值永远不应超过 `request` 超时的值。
 

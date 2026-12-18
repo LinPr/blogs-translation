@@ -20,7 +20,7 @@
 
 这是一篇按「构建—分发—运行」时间轴组织的 Kubernetes 安全清单，来自 Aqua Security 在自建 SaaS 平台上的实践。它回答的问题是：一个已经在用 Kubernetes 的团队，应该按什么顺序补上哪些安全控制。读完之后你能拿到六组可直接落地的措施——镜像漏洞扫描、镜像来源管控、节点访问收敛、授权边界、资源配额、网络分段——以及每一组背后的失败模式。需要注意的是，文中不少 API 仍是 2016 年的 alpha 形态，字段名与今天的 `policy/v1` 完全不同，把它当作「控制点清单」而不是「配置模板」来读。
 
-*说明：本文中的部分建议已经不是最新状态。当前的集群加固选项见这份[文档](/docs/tasks/administer-cluster/securing-a-cluster/)。*
+*说明：本文中的部分建议已经不是最新状态。当前的集群加固选项见这份[文档](https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/)。*
 
 *编者注：今天的文章由 Aqua Security 的 Amir Jerbi 和 Michael Cherny 撰写，基于他们从本地部署与云端部署中收集到的各种用例，描述 Kubernetes 部署的安全最佳实践。*
 
@@ -49,7 +49,7 @@ Kubernetes 中正在开发镜像授权插件（预计在 Kubernetes 1.4 中提�
 
 你应当限制对 Kubernetes 节点的 SSH 访问，降低未授权访问宿主机资源的风险。相反，你应当要求用户使用 `kubectl exec`，它提供对容器环境的直接访问，而不具备访问宿主机的能力。
 
-你可以使用 Kubernetes 的[授权插件](/docs/reference/access-authn-authz/authorization/)进一步控制用户对资源的访问。它允许针对特定 namespace、容器和操作定义细粒度的访问控制规则。
+你可以使用 Kubernetes 的[授权插件](https://kubernetes.io/docs/reference/access-authn-authz/authorization/)进一步控制用户对资源的访问。它允许针对特定 namespace、容器和操作定义细粒度的访问控制规则。
 
 **在资源之间创建管理边界**
 
@@ -136,7 +136,7 @@ POST /apis/net.alpha.kubernetes.io/v1alpha1/namespaces/tenant-a/networkpolicys
 
 下图把文中六组控制按容器生命周期的三个阶段归位，可以看出「构建期」的拦截成本最低、效果最好，而「运行期」的控制最容易被人为绕过，因此需要多层叠加：
 
-{{< figure src="/images/posts/kubernetes/104-security-best-practices-kubernetes-deployment/01-lifecycle.svg" caption="同一条流水线上的三道闸门：build 阶段靠扫描把带漏洞的依赖挡在镜像之外，ship 阶段靠私有 registry 收窄镜像来源，run 阶段才用 Namespace、Quota、NetworkPolicy 与 securityContext 兜住运行时边界；任何一道缺失，后面的控制都要替它承担风险。" >}}
+![同一条流水线上的三道闸门：build 阶段靠扫描把带漏洞的依赖挡在镜像之外，ship 阶段靠私有 registry 收窄镜像来源，run 阶段才用 Namespace、Quota、NetworkPolicy 与 securityContext 兜住运行时边界；任何一道缺失，后面的控制都要替它承担风险。](/images/posts/kubernetes/104-security-best-practices-kubernetes-deployment/01-lifecycle.svg)
 
 **为 Pod 和容器应用 Security Context**
 
@@ -165,9 +165,9 @@ spec:
     runAsNonRoot: true
 ```
 
-参考[这里](/docs/api-reference/v1/definitions/#_v1_podsecuritycontext)。
+参考[这里](https://kubernetes.io/docs/api-reference/v1/definitions/#_v1_podsecuritycontext)。
 
-如果你正在运行带提权（`--privileged`）的容器，应当考虑使用 `DenyEscalatingExec` 准入控制。这个控制会拒绝针对那些以提权方式运行、从而能够访问宿主机的 pod 执行 exec 和 attach 命令，包括以 privileged 运行、能访问宿主机 IPC namespace、能访问宿主机 PID namespace 的 pod。关于准入控制的更多细节，见 Kubernetes [文档](/docs/reference/access-authn-authz/admission-controllers/)。
+如果你正在运行带提权（`--privileged`）的容器，应当考虑使用 `DenyEscalatingExec` 准入控制。这个控制会拒绝针对那些以提权方式运行、从而能够访问宿主机的 pod 执行 exec 和 attach 命令，包括以 privileged 运行、能访问宿主机 IPC namespace、能访问宿主机 PID namespace 的 pod。关于准入控制的更多细节，见 Kubernetes [文档](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)。
 
 > 💡 **译注**：为什么 `DenyEscalatingExec` 值得单独拎出来说？`--privileged` 的容器共享宿主机的内核能力与设备，`kubectl exec` 进去就等价于拿到一个近乎 root 的宿主机 shell。也就是说，前面辛苦收敛的「禁止 SSH 到节点」被一条 exec 就绕过了。所以这个准入控制的意义不是限制权限，而是**保证权限收敛的边界不被自己人开的例外绕过**——它针对的恰恰是运维人员为了排障而临时提权的习惯。
 

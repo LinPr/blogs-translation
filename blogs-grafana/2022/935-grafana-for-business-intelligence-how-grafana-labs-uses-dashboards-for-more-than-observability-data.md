@@ -25,7 +25,7 @@
 
 我们当时面临的挑战，正好对得上「[现代数据栈](https://blog.getdbt.com/future-of-the-modern-data-stack/)」（modern data stack，MDS）这套说法。这是数据与分析领域近年出现的概念，泛指一批云原生工具：它们把过去自建数据管道、数据仓库、数据转换时那套基础设施的活儿接了过去，让分析师和工程师能把更多时间花在交付业务价值上。
 
-下面就是我们如何在 Grafana Labs 落地现代数据栈，尤其是为什么决定让 [Grafana](/oss/?pg=blog&plcmt=body-txt) 承担商业智能的可视化层。
+下面就是我们如何在 Grafana Labs 落地现代数据栈，尤其是为什么决定让 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 承担商业智能的可视化层。
 
 ## 开始之前……先说说 Grafana 是什么
 
@@ -64,14 +64,13 @@ Grafana 是一个[开源可视化工具](https://github.com/grafana/grafana)，�
 
 下图是这条数据流的大致走向：
 
-{{< figure src="/images/posts/grafana/935-grafana-for-business-intelligence-how-grafana-labs-uses-dashboards-for-more-than-observability-data/01-data-stack.svg"
-    caption="Grafana Labs 的现代数据栈：埋点事件经 Rudderstack 汇入，Fivetran 负责把各类 SaaS 数据搬进 BigQuery；dbt 在仓库内完成建模，Prefect 负责调度；最后一跳由 Grafana Cloud 用 SQL 直查 BigQuery 出图，Hightouch 则把建模结果反向推回业务系统。" >}}
+![Grafana Labs 的现代数据栈：埋点事件经 Rudderstack 汇入，Fivetran 负责把各类 SaaS 数据搬进 BigQuery；dbt 在仓库内完成建模，Prefect 负责调度；最后一跳由 Grafana Cloud 用 SQL 直查 BigQuery 出图，Hightouch 则把建模结果反向推回业务系统。](/images/posts/grafana/935-grafana-for-business-intelligence-how-grafana-labs-uses-dashboards-for-more-than-observability-data/01-data-stack.svg)
 
 图里值得注意的一点是反向 ETL 的存在：Hightouch 把数仓里已经建模好的结果写回 CRM、营销工具之类的业务系统，让「分析结果」不只停留在仪表盘上，而是参与业务流程。这也是现代数据栈区别于传统 BI 的地方——BI 只是终点之一，不是唯一终点。
 
 ## Grafana 如何与我们的现代数据栈集成
 
-我们的「大帐篷」哲学鼓励用户接入自己的数据，不管数据放在哪里。在这套现代数据栈里，我们用 BigQuery 做数据仓库，因此用了我们新近发布的 [Grafana BigQuery 数据源](/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)把数据带进面板。
+我们的「大帐篷」哲学鼓励用户接入自己的数据，不管数据放在哪里。在这套现代数据栈里，我们用 BigQuery 做数据仓库，因此用了我们新近发布的 [Grafana BigQuery 数据源](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)把数据带进面板。
 
 *原文配图：Grafana 的 BigQuery 数据源让用户用 SQL 把数据取来可视化。*
 
@@ -79,11 +78,11 @@ Grafana 是一个[开源可视化工具](https://github.com/grafana/grafana)，�
 
 最后，Grafana 还有一批我们用来做数据治理与发现的功能：
 
-- [Teams](/docs/grafana/latest/manage-users/manage-teams/?pg=blog&plcmt=body-txt)——管理用户权限与仪表盘文件夹的访问
-- [Dashboard tags](/docs/grafana/latest/visualizations/dashboard-list-panel/?pg=blog&plcmt=body-txt)——给仪表盘分组，便于发现（比如把相关仪表盘归到一起）
-- [自定义首页](/docs/grafana/latest/administration/preferences/change-home-dashboard/?pg=blog&plcmt=body-txt)——一个统一起点，快速进入精选的商业智能仪表盘
-- [Annotations](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)——方便把值得注意的注解标在时间轴上
-- [team presence](/docs/grafana/latest/enterprise/usage-insights/presence-indicator/?pg=blog&plcmt=body-txt) 之类的协作功能
+- [Teams](https://grafana.com/docs/grafana/latest/manage-users/manage-teams/?pg=blog&plcmt=body-txt)——管理用户权限与仪表盘文件夹的访问
+- [Dashboard tags](https://grafana.com/docs/grafana/latest/visualizations/dashboard-list-panel/?pg=blog&plcmt=body-txt)——给仪表盘分组，便于发现（比如把相关仪表盘归到一起）
+- [自定义首页](https://grafana.com/docs/grafana/latest/administration/preferences/change-home-dashboard/?pg=blog&plcmt=body-txt)——一个统一起点，快速进入精选的商业智能仪表盘
+- [Annotations](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)——方便把值得注意的注解标在时间轴上
+- [team presence](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/presence-indicator/?pg=blog&plcmt=body-txt) 之类的协作功能
 
 > 💡 **译注**：为什么这里要强调「dbt 建模、Grafana 只出图」的分工？因为 BI 工具最容易腐化的地方就是转换逻辑散落在几百个面板的 SQL 里——同一份「活跃用户」定义在十块面板里有十种写法，数字对不上时没人说得清谁对。dbt 把这类定义收拢成带测试、进版本库的模型，面板只做 `SELECT ... FROM 模型`，口径就只有一个来源。这条边界一旦守住，换可视化工具的成本也变得极低，这正是「大帐篷」哲学在工程上的具体形态。
 
@@ -93,7 +92,7 @@ Grafana 是一个[开源可视化工具](https://github.com/grafana/grafana)，�
 
 ### 数据集：纽约 Citi Bike
 
-这个演示仪表盘我们用了 BigQuery 的免费层和公共数据集（`bigquery-public-data.new_york_citibike`）、dbt Cloud 的免费开发者层，以及 [Grafana Cloud 的永久免费套餐](/auth/sign-up/?pg=blog&post=mds&plcmt=in-text)。
+这个演示仪表盘我们用了 BigQuery 的免费层和公共数据集（`bigquery-public-data.new_york_citibike`）、dbt Cloud 的免费开发者层，以及 [Grafana Cloud 的永久免费套餐](https://grafana.com/auth/sign-up/?pg=blog&post=mds&plcmt=in-text)。
 
 这块仪表盘展示了纽约 Citi Bike 项目在 2017 年 4 月到 2018 年 5 月之间的一些高层指标，目的是展示 Grafana 仪表盘能带来的部分功能与交互能力。
 

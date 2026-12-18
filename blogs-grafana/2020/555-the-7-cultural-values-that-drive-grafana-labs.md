@@ -38,7 +38,7 @@
 
 ## 3. OSS 在我们的基因里
 
-「我热爱开源。我喜欢看 Grafana 如何改变世界。我喜欢看 [SpaceX 用 Grafana 发射火箭](/blog/2016/01/19/grafana-its-rocket-science/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text)。我喜欢看人们用 [Grafana 监控蜂巢](/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text)。我喜欢 [Wikimedia 能用 Grafana](/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text) 监控他们的服务器来支撑 Wikipedia。但这并不是这家公司的目标。说实话，这家公司的目标是卖软件，是成为一家做得很好的公司。通过构建开源项目，我们创造了其他公司无法创造的社区和用户。我们优先关注采用，因为那里才是我们建立社区和用户的地方。然而最终，我们也必须关注商业层面，因为除非我们为公司创造出色的商业利益，否则我们无法继续这段创造优秀开源软件的旅程。」——Carl Bergquist，首席软件工程师
+「我热爱开源。我喜欢看 Grafana 如何改变世界。我喜欢看 [SpaceX 用 Grafana 发射火箭](https://grafana.com/blog/2016/01/19/grafana-its-rocket-science/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text)。我喜欢看人们用 [Grafana 监控蜂巢](https://grafana.com/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text)。我喜欢 [Wikimedia 能用 Grafana](https://grafana.com/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=the-7-cultural-values-that-drive-grafana-labs&plcmt=in-text) 监控他们的服务器来支撑 Wikipedia。但这并不是这家公司的目标。说实话，这家公司的目标是卖软件，是成为一家做得很好的公司。通过构建开源项目，我们创造了其他公司无法创造的社区和用户。我们优先关注采用，因为那里才是我们建立社区和用户的地方。然而最终，我们也必须关注商业层面，因为除非我们为公司创造出色的商业利益，否则我们无法继续这段创造优秀开源软件的旅程。」——Carl Bergquist，首席软件工程师
 
 ## 4. 高 Say/Do 比
 

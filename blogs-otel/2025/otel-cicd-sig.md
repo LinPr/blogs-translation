@@ -20,11 +20,11 @@ OpenTelemetry 正式将可观测性标准扩展到 CI/CD 领域；这是 CI/CD O
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
-多年来我们一直在谈论需要一种通用"语言"来上报和观测 CI/CD 流水线，终于，我们看到这种语言的最初一些"词汇"进入了可观测性的"字典"——[OpenTelemetry 开放规范](/docs/specs/otel/)。随着 OpenTelemetry [语义约定](/docs/specs/semconv/) v1.27.0 的最新发布，你可以找到[用于上报 CI/CD 流水线的指定属性](/docs/specs/semconv/registry/attributes/cicd/)。
+多年来我们一直在谈论需要一种通用"语言"来上报和观测 CI/CD 流水线，终于，我们看到这种语言的最初一些"词汇"进入了可观测性的"字典"——[OpenTelemetry 开放规范](https://opentelemetry.io/docs/specs/otel/)。随着 OpenTelemetry [语义约定](https://opentelemetry.io/docs/specs/semconv/) v1.27.0 的最新发布，你可以找到[用于上报 CI/CD 流水线的指定属性](https://opentelemetry.io/docs/specs/semconv/registry/attributes/cicd/)。
 
 这是 [OpenTelemetry 内 CI/CD 可观测性特别兴趣组（SIG）](https://github.com/open-telemetry/community/blob/514a684953f114217c7b673471969b3ddec5f3a2/projects/completed-projects/ci-cd.md?from_branch=main) 辛勤工作的成果。在第一阶段达成这一核心里程碑之际，我们认为是时候向世界分享了。
 
@@ -73,11 +73,11 @@ LLMS 索引：[llms.txt](/llms.txt)
 
 ### 从版本控制系统（VCS）追踪发布修订
 
-[版本控制系统（VCS）属性](/docs/specs/semconv/registry/attributes/vcs/) 覆盖 VCS 中常见的多个领域，如 refs 和 changes（pull/merge request）。`vcs.repository.ref.revision` 属性是关键元数据。当 GitHub、GitLab 等版本控制系统发出事件时，它们现在可以携带这一语义合规属性。这意味着在集成代码、发布并部署到环境时，系统可以包含该属性，更容易跨边界追踪代码修订。一旦部署失败，你可以快速查看代码修订并追溯到有问题的发布。该属性实际上也是 [DORA 指标](https://dora.dev/guides/dora-metrics-four-keys/) 的关键元数据，用于计算 Change lead time 和 Failed deployment recovery time。
+[版本控制系统（VCS）属性](https://opentelemetry.io/docs/specs/semconv/registry/attributes/vcs/) 覆盖 VCS 中常见的多个领域，如 refs 和 changes（pull/merge request）。`vcs.repository.ref.revision` 属性是关键元数据。当 GitHub、GitLab 等版本控制系统发出事件时，它们现在可以携带这一语义合规属性。这意味着在集成代码、发布并部署到环境时，系统可以包含该属性，更容易跨边界追踪代码修订。一旦部署失败，你可以快速查看代码修订并追溯到有问题的发布。该属性实际上也是 [DORA 指标](https://dora.dev/guides/dora-metrics-four-keys/) 的关键元数据，用于计算 Change lead time 和 Failed deployment recovery time。
 
 ### 用于供应链安全、与 SLSA 规范对齐的 Artifacts
 
-[artifact 属性命名空间](/docs/specs/semconv/registry/attributes/artifacts/) 在首次实现中包含多个属性。其中一个关键属性集覆盖了 [attestations](https://slsa.dev/attestation-model)，与 [SLSA](https://slsa.dev/spec/v1.0/about) 模型紧密对齐。这真是可观测性与软件供应链安全之间首次建立直接联系。考虑 SLSA 定义的如下[供应链威胁模型](https://slsa.dev/spec/v1.0/threats)：
+[artifact 属性命名空间](https://opentelemetry.io/docs/specs/semconv/registry/attributes/artifacts/) 在首次实现中包含多个属性。其中一个关键属性集覆盖了 [attestations](https://slsa.dev/attestation-model)，与 [SLSA](https://slsa.dev/spec/v1.0/about) 模型紧密对齐。这真是可观测性与软件供应链安全之间首次建立直接联系。考虑 SLSA 定义的如下[供应链威胁模型](https://slsa.dev/spec/v1.0/threats)：
 
 <figure class="figure"><img src="/blog/2025/otel-cicd-sig/SLSA-supply-chain-model.png"><figcaption>
 			<p>

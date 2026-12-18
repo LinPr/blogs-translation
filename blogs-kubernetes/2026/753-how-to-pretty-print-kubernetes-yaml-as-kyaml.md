@@ -201,8 +201,7 @@ yamlfmt ./k8s/
 
 下图是这三条路径的关系：
 
-{{< figure src="/images/posts/kubernetes/753-how-to-pretty-print-kubernetes-yaml-as-kyaml/01-three-paths.svg"
-    caption="三条产出 KYAML 的路径：kubectl 走内置输出格式（需 -o kyaml，默认值靠 kuberc 配），Kubernetes 的 yamlfmt 只打印到 stdout 需自己重定向，Google 的 yamlfmt 支持原地改写、目录与 pre-commit / Docker 集成。" >}}
+![三条产出 KYAML 的路径：kubectl 走内置输出格式（需 -o kyaml，默认值靠 kuberc 配），Kubernetes 的 yamlfmt 只打印到 stdout 需自己重定向，Google 的 yamlfmt 支持原地改写、目录与 pre-commit / Docker 集成。](/images/posts/kubernetes/753-how-to-pretty-print-kubernetes-yaml-as-kyaml/01-three-paths.svg)
 
 ## KYAML 值得采用吗？
 

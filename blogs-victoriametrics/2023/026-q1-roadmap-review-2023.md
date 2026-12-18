@@ -52,13 +52,13 @@
 - 更高效的 recording rules 替代方案
 - 减少存储的 sample 数量
 
-[](/blog/q1-roadmap-review-2023/image1.webp)
+[](https://victoriametrics.com/blog/q1-roadmap-review-2023/image1.webp)
 
 ### **VictoriaMetrics Remote Write 协议**
 
 - VictoriaMetrics remote write 协议能把网络流量成本降低 2x-4x！
 
-更多细节也可阅读这篇博客：[Save network costs with VictoriaMetrics remote write protocol](/blog/victoriametrics-remote-write/)。
+更多细节也可阅读这篇博客：[Save network costs with VictoriaMetrics remote write protocol](https://victoriametrics.com/blog/victoriametrics-remote-write/)。
 
 ### **vmui 特性**
 
@@ -119,11 +119,11 @@
 
 ## **VictoriaMetrics 近期博客**
 
-- [Save network costs with VictoriaMetrics remote write protocol](/blog/victoriametrics-remote-write/)
-- [VictoriaMetrics Long-Term Support (LTS): Commitment, Current and Next LTS Versions](/blog/lts-status-h1-2023/)
-- [Rules backfilling via vmalert](/blog/rules-replay/)
-- [Monitoring benchmark: how to generate 100 million samples/s of production-like data](/blog/benchmark-100m/)
-- [Latest updates about backup components of VictoriaMetrics](/blog/latest-updates-for-backup-compnents-2023-q1/)
+- [Save network costs with VictoriaMetrics remote write protocol](https://victoriametrics.com/blog/victoriametrics-remote-write/)
+- [VictoriaMetrics Long-Term Support (LTS): Commitment, Current and Next LTS Versions](https://victoriametrics.com/blog/lts-status-h1-2023/)
+- [Rules backfilling via vmalert](https://victoriametrics.com/blog/rules-replay/)
+- [Monitoring benchmark: how to generate 100 million samples/s of production-like data](https://victoriametrics.com/blog/benchmark-100m/)
+- [Latest updates about backup components of VictoriaMetrics](https://victoriametrics.com/blog/latest-updates-for-backup-compnents-2023-q1/)
 
 ## **媒体报道中的 VictoriaMetrics**
 

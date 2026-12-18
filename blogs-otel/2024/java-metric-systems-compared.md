@@ -30,7 +30,7 @@ Metrics 是一个被过度使用的术语，但在可观测性领域，我们用
 
 ### 一个示例
 
-让我们引入一个可以在后续文字中引用的示例。OpenTelemetry 中最有用的 metrics 之一是 [`http.server.request.duration`](/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration)，它记录 HTTP 服务器处理的每个请求的响应延迟测量值，并将它们聚合为一个直方图。每个测量值都有多种属性（或标签、标签、维度）与之关联，但为了简单起见，我们只关注 `http.request.method`、`http.route` 和 `http.response.status_code`。完整详情请参见 [HTTP 语义约定](/docs/specs/semconv/http/http-metrics/)。由此，你可以计算吞吐量、平均响应时间、最小和最大响应时间、百分位响应时间（即 p95、p99 等），并全部按 HTTP 方法、路由、响应状态码等进行细分。
+让我们引入一个可以在后续文字中引用的示例。OpenTelemetry 中最有用的 metrics 之一是 [`http.server.request.duration`](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration)，它记录 HTTP 服务器处理的每个请求的响应延迟测量值，并将它们聚合为一个直方图。每个测量值都有多种属性（或标签、标签、维度）与之关联，但为了简单起见，我们只关注 `http.request.method`、`http.route` 和 `http.response.status_code`。完整详情请参见 [HTTP 语义约定](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/)。由此，你可以计算吞吐量、平均响应时间、最小和最大响应时间、百分位响应时间（即 p95、p99 等），并全部按 HTTP 方法、路由、响应状态码等进行细分。
 
 要为这个指标记录测量值，对于 HTTP 服务器接收的每个请求：
 
@@ -81,7 +81,7 @@ private static Attributes httpAttributes(String method, String route, int respon
 }
 ```
 
-到导出时，聚合后的 metrics 会被序列化并发送到进程外。在我们的示例中，我提供了一个简单的输出 metrics 的文本编码。实际应用会使用所用协议定义的编码，如 Prometheus 文本格式或 [OTLP](/docs/specs/otlp/)。
+到导出时，聚合后的 metrics 会被序列化并发送到进程外。在我们的示例中，我提供了一个简单的输出 metrics 的文本编码。实际应用会使用所用协议定义的编码，如 Prometheus 文本格式或 [OTLP](https://opentelemetry.io/docs/specs/otlp/)。
 
 ```text
 2024-05-20T18:05:57Z: http.server.request.duration:
@@ -154,11 +154,11 @@ private static Attributes httpAttributes(String method, String route, int respon
 
 - 获取 `AggregatorHandle` 的过程经过优化，即使在采集与记录同时在不同线程上进行时也能减少争用。唯一的锁发生在 ConcurrentHashMap 内部，它使用多个锁来减少争用。我们缓存 `Attributes` 的哈希码以节省每次查找的 CPU 周期。
 - 当导出器设置 `AggregationTemporality=delta` 时，每个 `AggregatorHandle` 中的状态需要在每次采集后重置。使用对象池来避免每个导出周期重新分配新的 `AggregatorHandle` 实例。
-- 每种受支持的[聚合](/docs/specs/otel/metrics/sdk/#aggregation)都有不同的 `AggregatorHandle` 实现。这些实现都经过优化，尽可能使用低争用工具如 compare and swap、`LongAdder`、`Atomic*` 等，并复用用于跨采集保持状态的任何数据结构。指数直方图实现使用低层位移来计算桶，避免使用 `Math.log`——每纳秒都很重要！
+- 每种受支持的[聚合](https://opentelemetry.io/docs/specs/otel/metrics/sdk/#aggregation)都有不同的 `AggregatorHandle` 实现。这些实现都经过优化，尽可能使用低争用工具如 compare and swap、`LongAdder`、`Atomic*` 等，并复用用于跨采集保持状态的任何数据结构。指数直方图实现使用低层位移来计算桶，避免使用 `Math.log`——每纳秒都很重要！
 
-采集时，我们需要遍历所有仪器，并根据用于导出的协议读取和序列化每个 `AggregatorHandle` 的状态。在过去一年左右的时间里，我们做了大量工作来优化采集周期的内存分配。优化来自一个认识：metric [导出器永远不会被并发调用](/docs/specs/otel/metrics/sdk/#exportbatch)。如果我们周期性地读取 metric 状态并发送给导出器序列化，并确保等待导出完成后再再次读取 metric 状态，那么我们可以安全地复用所有用于传递 metric 状态给导出器的数据结构。当然一些 metric 读取器（如 Prometheus metric 读取器）可能并发读取 metric 状态。对于这些，我们优先考虑安全性和正确性，而非优化的内存分配。
+采集时，我们需要遍历所有仪器，并根据用于导出的协议读取和序列化每个 `AggregatorHandle` 的状态。在过去一年左右的时间里，我们做了大量工作来优化采集周期的内存分配。优化来自一个认识：metric [导出器永远不会被并发调用](https://opentelemetry.io/docs/specs/otel/metrics/sdk/#exportbatch)。如果我们周期性地读取 metric 状态并发送给导出器序列化，并确保等待导出完成后再再次读取 metric 状态，那么我们可以安全地复用所有用于传递 metric 状态给导出器的数据结构。当然一些 metric 读取器（如 Prometheus metric 读取器）可能并发读取 metric 状态。对于这些，我们优先考虑安全性和正确性，而非优化的内存分配。
 
-结果是 OpenTelemetry Java 独有的一个可配置选项，称为 `MemoryMode`。`MetricReaders`（或其关联的 `MetricExporter`）根据它们是否并发读取 metric 状态来指定其内存模式。目前你可以通过[环境变量](/docs/languages/java/configuration/#properties-exporters)选择启用优化的内存行为（我们称之为 `MemoryMode.reusable_data`）。未来，优化的内存模式将默认启用，因为只有特殊情况才需要并发访问 metric 状态。事实证明，持有 metric 状态的对象（OpenTelemetry Java 术语中的 `MetricData`）占采集周期中几乎所有内存分配。通过复用这些对象（以及其他用于保持状态的内部对象），**我们将核心 metric SDK 的内存分配减少了超过 99%**。更多详情请参见[此博客文章](https://medium.com/@asafmesika/optimizing-java-observability-opentelemetrys-new-memory-mode-reduces-memory-allocations-by-99-98-e0062eccdc3f)。
+结果是 OpenTelemetry Java 独有的一个可配置选项，称为 `MemoryMode`。`MetricReaders`（或其关联的 `MetricExporter`）根据它们是否并发读取 metric 状态来指定其内存模式。目前你可以通过[环境变量](https://opentelemetry.io/docs/languages/java/configuration/#properties-exporters)选择启用优化的内存行为（我们称之为 `MemoryMode.reusable_data`）。未来，优化的内存模式将默认启用，因为只有特殊情况才需要并发访问 metric 状态。事实证明，持有 metric 状态的对象（OpenTelemetry Java 术语中的 `MetricData`）占采集周期中几乎所有内存分配。通过复用这些对象（以及其他用于保持状态的内部对象），**我们将核心 metric SDK 的内存分配减少了超过 99%**。更多详情请参见[此博客文章](https://medium.com/@asafmesika/optimizing-java-observability-opentelemetrys-new-memory-mode-reduces-memory-allocations-by-99-98-e0062eccdc3f)。
 
 接下来我们将注意力转向 OTLP 序列化性能。OTLP 使用 [protobuf](https://protobuf.dev/) 二进制序列化编码载荷。默认实现要求你先将数据转换为表示 protobuf 消息的生成类。这些类和相关的序列化逻辑需要一个大型依赖（[com.google.protobuf:protobuf-java](https://mvnrepository.com/artifact/com.google.protobuf/protobuf-java/4.26.1) 为 1.7MB），以及中间表示带来的不必要内存分配。几年前，我们手工编写了自己的 OTLP 序列化来避免这些问题，但仍有改进空间：事实证明，生成 OTLP 载荷需要在序列化之前知道请求体的大小。这要求序列化实现遍历数据两次。第一次计算载荷大小，第二次进行序列化。在这个过程中需要做诸如计算 UTF-8 编码和存储其他中间数据等操作，导致内存分配。我们重新设计了 OTLP 序列化，尽可能以无状态方式计算载荷大小并序列化，在不可行的地方复用数据结构。该行为首次在 [opentelemetry-java:1.38.0](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.38.0) 中发布，使用之前讨论的相同 MemoryMode 选项进行配置，未来将成为默认值。（注意：序列化优化除了 metrics 之外，同样适用于 OTLP trace 和 log 序列化！）
 
@@ -196,29 +196,29 @@ private static Attributes httpAttributes(String method, String route, int respon
 
 以下图表汇总了记录基准测试的结果：
 
-![记录到 counter 的基准测试结果](record-counter.png)
+![记录到 counter 的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/record-counter.png)
 
 **图 1：** 记录到 counter 的基准测试结果。
 
-![记录到显式桶直方图的基准测试结果](record-explicit-histogram.png)
+![记录到显式桶直方图的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/record-explicit-histogram.png)
 
 **图 2：** 记录到显式桶直方图的基准测试结果。
 
-![记录到指数桶直方图的基准测试结果](record-expo-histogram.png)
+![记录到指数桶直方图的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/record-expo-histogram.png)
 
 **图 3：** 记录到指数桶直方图的基准测试结果。
 
 以下图表汇总了采集和采集并导出基准测试的结果：
 
-![从 counter 采集的基准测试结果](collect-counter.png)
+![从 counter 采集的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/collect-counter.png)
 
 **图 4：** 从 counter 采集的基准测试结果。
 
-![从显式桶直方图采集的基准测试结果](collect-explicit-histogram.png)
+![从显式桶直方图采集的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/collect-explicit-histogram.png)
 
 **图 5：** 从显式桶直方图采集的结果。
 
-![从指数桶直方图采集的基准测试结果](collect-expo-histogram.png)
+![从指数桶直方图采集的基准测试结果](<https://opentelemetry.io/blog/2024/java-metric-systems-compared/collect-expo-histogram.png)
 
 **图 6：** 从指数桶直方图采集的基准测试结果。
 
@@ -232,7 +232,7 @@ private static Attributes httpAttributes(String method, String route, int respon
 
 总体而言，这是三个严肃的 metrics 系统。在记录方面，它们都表现出色——这是所有系统投入性能工程的证明。在完成一系列优化后，OpenTelemetry 在采集方面表现突出。其更低的内存分配将惠及每个应用，但对高基数和有严格性能 SLA 的应用尤为重要。
 
-如果你正在阅读本文并考虑 Java metrics 系统，我希望你选择 [OpenTelemetry Java][]。它本身是一个强大且高性能的工具，同时还附带有其他关键可观测性信号的 API、[丰富的插桩生态系统](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/9b99a549b7e1f4b180625a2771706d7170a7e949/docs/supported-libraries.md?from_branch=main)、[多种其他语言的实现](/docs/languages/)，以及一个完善的[开放治理结构](https://github.com/open-telemetry/community)。
+如果你正在阅读本文并考虑 Java metrics 系统，我希望你选择 [OpenTelemetry Java][]。它本身是一个强大且高性能的工具，同时还附带有其他关键可观测性信号的 API、[丰富的插桩生态系统](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/9b99a549b7e1f4b180625a2771706d7170a7e949/docs/supported-libraries.md?from_branch=main)、[多种其他语言的实现](https://opentelemetry.io/docs/languages/)，以及一个完善的[开放治理结构](https://github.com/open-telemetry/community)。
 
 ## 致谢
 

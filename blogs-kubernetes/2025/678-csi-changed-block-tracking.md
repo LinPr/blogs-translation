@@ -60,7 +60,7 @@ Changed Block Tracking API 通过 CSI 接口为增量备份能力提供 Kubernet
 
 下图是这三者在一次增量备份中的调用关系：
 
-{{< figure src="/images/posts/kubernetes/678-csi-changed-block-tracking/01-cbt-architecture.svg" caption="备份应用持 ServiceAccount token 连到 external-snapshot-metadata sidecar，sidecar 再以 gRPC 调用 CSI 驱动的 GetMetadataAllocated / GetMetadataDelta，由存储后端返回块级元数据。" >}}
+![备份应用持 ServiceAccount token 连到 external-snapshot-metadata sidecar，sidecar 再以 gRPC 调用 CSI 驱动的 GetMetadataAllocated / GetMetadataDelta，由存储后端返回块级元数据。](/images/posts/kubernetes/678-csi-changed-block-tracking/01-cbt-architecture.svg)
 
 ## 实现要求
 

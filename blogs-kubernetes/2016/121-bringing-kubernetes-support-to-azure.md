@@ -33,7 +33,7 @@ Kubernetes 今天已在 Azure Container Service 中提供 public preview。社�
 
 为了解决这个问题，ACS Engine 的核心是一个用 Go 写的模板处理器，它让你把不同的配置片段动态组合起来，形成一个最终模板，用来构建你的集群。这样一来，每个用户都能混搭这些片段，构建出符合自己需要的容器集群。同时，每个片段都可以由社区协作构建与维护。我们已经在一些客户身上 beta 测试了这种做法，到目前为止收到的反馈非常正面。
 
-{{< figure src="/images/posts/kubernetes/121-bringing-kubernetes-support-to-azure/01-flow-engine.svg" caption="ACS Engine 把「一份巨大的模板」拆成配置片段，由 Go 写的模板处理器按用户选择拼成最终模板，而这份最终模板又是 ACS API 部署集群的输入。" >}}
+![ACS Engine 把「一份巨大的模板」拆成配置片段，由 Go 写的模板处理器按用户选择拼成最终模板，而这份最终模板又是 ACS API 部署集群的输入。](/images/posts/kubernetes/121-bringing-kubernetes-support-to-azure/01-flow-engine.svg)
 
 除了帮助你在 Azure 上运行容器的服务之外，我认为改善「开发容器化应用并把它部署到 Kubernetes」的体验也极其重要。为此，我最近做了不少工作，为非常出色的开源编辑器 [Visual Studio Code](https://code.visualstudio.com/) 构建了一个 Kubernetes 扩展。这个扩展让你可以快速把正在编辑的 JSON 或 YAML 文件部署到 Kubernetes 集群上。此外，它还能把已有的 Kubernetes 对象导入 Code 里方便编辑。最后，它能在你运行中的容器与正在开发的源代码之间建立同步，方便你调试在生产环境里遇到的问题。
 

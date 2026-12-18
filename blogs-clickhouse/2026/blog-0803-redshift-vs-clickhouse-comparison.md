@@ -308,7 +308,7 @@ max_number    min_number    max_size    min_size
 16547585      0             1501436     514
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0803-redshift-vs-clickhouse-comparison/01-flow.svg" caption="批量迁移的搬运路径：Redshift 用 UNLOAD 按 slice 并行导出 Parquet 分片到 S3，ClickHouse 再用 s3Cluster 按文件并行读入——两段都能并行，是因为中间落在 S3 上的是一批文件而不是单一大文件。" >}}
+![批量迁移的搬运路径：Redshift 用 UNLOAD 按 slice 并行导出 Parquet 分片到 S3，ClickHouse 再用 s3Cluster 按文件并行读入——两段都能并行，是因为中间落在 S3 上的是一批文件而不是单一大文件。](/images/posts/clickhouse/blog-0803-redshift-vs-clickhouse-comparison/01-flow.svg)
 
 ## 把数据从 Redshift 搬到 ClickHouse
 
@@ -448,7 +448,7 @@ INSERT INTO blocks(number,hash,parent_hash,nonce,sha3_uncles,logs_bloom,transact
 
 ![Objects](https://clickhouse.com/uploads/objects_bfc3194514.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0803-redshift-vs-clickhouse-comparison/02-loop.svg" caption="增量同步的闭环：EventBridge 每小时触发一次，用「计划时间 −75 分钟到 −15 分钟」这个滞后窗口执行 UNLOAD，避开尚未落库的新行；ClickHouse 侧只读 S3 新增目录并用 INSERT SELECT 补齐。" >}}
+![增量同步的闭环：EventBridge 每小时触发一次，用「计划时间 −75 分钟到 −15 分钟」这个滞后窗口执行 UNLOAD，避开尚未落库的新行；ClickHouse 侧只读 S3 新增目录并用 INSERT SELECT 补齐。](/images/posts/clickhouse/blog-0803-redshift-vs-clickhouse-comparison/02-loop.svg)
 
 ### 调度导入
 

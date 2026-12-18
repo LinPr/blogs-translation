@@ -56,8 +56,7 @@ var DefaultEvictionHard = map[string]string{
 
 数一数盯每种资源的机制数量。字节有两个：85% 的后台 image GC，加 nodefs 剩 10% 或 imagefs 剩 15% 的硬驱逐。inode 只有一个，而且就是驱逐底线。**inode 没有任何提前触发点**，所以当你 inode 紧张时，第一件会发生的事，同时也是最能造成破坏的那件事。
 
-{{< figure src="/images/posts/cncf/1622-kubelet-watches-inodes-just-not-until-its-an-emergency/01-two-mechanisms.svg"
-    caption="同一块盘上，kubelet 用两套完全不同的计量方式：字节有后台 GC 兜底、留了提前量，inode 只有硬驱逐这一道底线。" >}}
+![同一块盘上，kubelet 用两套完全不同的计量方式：字节有后台 GC 兜底、留了提前量，inode 只有硬驱逐这一道底线。](/images/posts/cncf/1622-kubelet-watches-inodes-just-not-until-its-an-emergency/01-two-mechanisms.svg)
 
 ## 为什么小文件会撞上磁盘撞不到的那堵墙
 
@@ -138,8 +137,7 @@ mkfs.ext4: Could not allocate inode in ext2 filesystem while populating file sys
 
 `node_modules` 是最著名的惯犯，但不是唯一的。任何打包了充满小文件的依赖树的镜像都是同样的行为——Python 的 virtualenv、vendored 的 PHP 包，或者一大堆 Ruby gem，都一样。
 
-{{< figure src="/images/posts/cncf/1622-kubelet-watches-inodes-just-not-until-its-an-emergency/02-snapshot-duplication.svg"
-    caption="文件数被逐级放大：单阶段构建把依赖树打进镜像，每个 digest 不同的层又在每个节点上独立解包成一份 snapshot，彼此不共享。" >}}
+![文件数被逐级放大：单阶段构建把依赖树打进镜像，每个 digest 不同的层又在每个节点上独立解包成一份 snapshot，彼此不共享。](/images/posts/cncf/1622-kubelet-watches-inodes-just-not-until-its-an-emergency/02-snapshot-duplication.svg)
 
 ## 问题在镜像，不在集群
 

@@ -20,7 +20,7 @@
 
 ---
 
-Grafana Labs 成立于 2014 年，目标是围绕开源项目 Grafana 建立一门可持续的生意，让商业产品带来的收入能够再投资回技术和社区。此后我们在开源世界里继续扩展——创造了 [Grafana Loki](/oss/loki/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 和 [Grafana Tempo](/oss/tempo/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)，并大量贡献给 [Graphite](/oss/graphite/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)、[Prometheus](/oss/prometheus/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)、[Cortex](/oss/cortex/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 等项目——同时为客户打造 [Grafana Cloud](/products/cloud/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 和 [Grafana Enterprise Stack](/products/enterprise/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 产品。
+Grafana Labs 成立于 2014 年，目标是围绕开源项目 Grafana 建立一门可持续的生意，让商业产品带来的收入能够再投资回技术和社区。此后我们在开源世界里继续扩展——创造了 [Grafana Loki](https://grafana.com/oss/loki/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 和 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)，并大量贡献给 [Graphite](https://grafana.com/oss/graphite/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)、[Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)、[Cortex](https://grafana.com/oss/cortex/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 等项目——同时为客户打造 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 和 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 产品。
 
 公司一直在试图平衡开源的「价值创造」（社区）与我们商业化策略的「价值获取」。许可证的选择是这套策略的关键支柱，也是我们从公司成立起就反复权衡的事。
 
@@ -38,9 +38,9 @@ Grafana Labs 成立于 2014 年，目标是围绕开源项目 Grafana 建立一�
 
 需要说明的是，这一变更并不妨碍用户使用、修改我们的开源软件，或把它提供给他人——但前提是，在 AGPL 之下，用户如果在修改后把它提供给他人（无论是分发还是通过网络提供服务），就必须共享源码。对分发者而言，AGPL 的源码共享要求与 GPL 相同。这些条件的目的，是鼓励那些想修改软件的第三方同时回馈项目与社区。我们认为这是一条更公平的道路，也有助于我们建立更强的社区。
 
-作为这次变更的一部分，我们也在更新 [contributor license agreement（CLA）](/docs/grafana/latest/developers/cla/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)，换成一份基于 Apache Software Foundation 所提出 CLA 的新协议。选择这份 CLA 是因为它普及度高、社区成员熟悉。我们也认为它非常清楚地写明了许可条款，并在贡献者利益与 Grafana Labs 对改动进行再许可的权利之间取得了平衡。
+作为这次变更的一部分，我们也在更新 [contributor license agreement（CLA）](https://grafana.com/docs/grafana/latest/developers/cla/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text)，换成一份基于 Apache Software Foundation 所提出 CLA 的新协议。选择这份 CLA 是因为它普及度高、社区成员熟悉。我们也认为它非常清楚地写明了许可条款，并在贡献者利益与 Grafana Labs 对改动进行再许可的权利之间取得了平衡。
 
-我们知道社区成员会对这次许可变更有很多疑问——很可能和我们自己团队成员问的是同一批问题。我的回答在[博客上的这篇 Q&A](/blog/2021/04/20/qa-with-our-ceo-on-relicensing/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 里。
+我们知道社区成员会对这次许可变更有很多疑问——很可能和我们自己团队成员问的是同一批问题。我的回答在[博客上的这篇 Q&A](https://grafana.com/blog/2021/04/20/qa-with-our-ceo-on-relicensing/?pg=grafana-loki-tempo-relicensing-to-agplv3&plcmt=in-text) 里。
 
 ---
 

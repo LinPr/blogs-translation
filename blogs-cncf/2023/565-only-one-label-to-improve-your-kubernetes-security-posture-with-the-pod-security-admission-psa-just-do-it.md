@@ -30,8 +30,7 @@
 
 三个级别的关系是累加的，不是互斥的：
 
-{{< figure src="/images/posts/cncf/565-only-one-label-to-improve-your-kubernetes-security-posture-with-the-pod-security-admission-psa-just-do-it/01-pss-levels.svg"
-    caption="Pod Security Standards 三档：restricted 在 baseline 之上再加非 root、drop 全部 capabilities、Seccomp 等要求，越往下可用能力越少。" >}}
+![Pod Security Standards 三档：restricted 在 baseline 之上再加非 root、drop 全部 capabilities、Seccomp 等要求，越往下可用能力越少。](/images/posts/cncf/565-only-one-label-to-improve-your-kubernetes-security-posture-with-the-pod-security-admission-psa-just-do-it/01-pss-levels.svg)
 
 ## 为什么你需要它？
 
@@ -95,8 +94,7 @@ deployment.apps/nginx created
 
 这个「Deployment 成功、Pod 失联」的现象容易误判，链路如下：
 
-{{< figure src="/images/posts/cncf/565-only-one-label-to-improve-your-kubernetes-security-posture-with-the-pod-security-admission-psa-just-do-it/02-enforce-path.svg"
-    caption="PSA 校验发生在 Pod 的创建请求上：kubectl apply 的 Deployment 通过后，ReplicaSet 再创建 Pod 时才被 restricted 级别拦下。" >}}
+![PSA 校验发生在 Pod 的创建请求上：kubectl apply 的 Deployment 通过后，ReplicaSet 再创建 Pod 时才被 restricted 级别拦下。](/images/posts/cncf/565-only-one-label-to-improve-your-kubernetes-security-posture-with-the-pod-security-admission-psa-just-do-it/02-enforce-path.svg)
 
 只有高度安全的容器才能被部署，下面是一个安全 `Deployment` 的示例：
 

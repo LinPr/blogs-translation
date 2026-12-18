@@ -74,8 +74,7 @@ Ha Anh Vu 早前有一篇[很好的文章](https://medium.com/jaegertracing/maki
 
 下图把两种排序顺序的代价并排放在一起，注意「变慢的那一侧」只慢了一个数量级里的一小段，而「变快的那一侧」快了六倍多：
 
-{{< figure src="/images/posts/cncf/1515-building-jaegers-clickhouse-backend-8-6x-compression-on-10-million-spans/01-primary-key-tradeoff.svg"
-    caption="主键取舍：按 trace_id 排序时 GetTrace 只需一次寻道，但多维搜索必须全表扫 granule；改按 (service_name, name, start_time) 排序后搜索走主键，trace 检索的损失由 trace_id 上的 bloom_filter skip index 与 trace_id_timestamps 物化视图补回。" >}}
+![主键取舍：按 trace_id 排序时 GetTrace 只需一次寻道，但多维搜索必须全表扫 granule；改按 (service_name, name, start_time) 排序后搜索走主键，trace 检索的损失由 trace_id 上的 bloom_filter skip index 与 trace_id_timestamps 物化视图补回。](/images/posts/cncf/1515-building-jaegers-clickhouse-backend-8-6x-compression-on-10-million-spans/01-primary-key-tradeoff.svg)
 
 ### 存储带类型的属性
 
@@ -101,8 +100,7 @@ Jaeger 有一些查询不符合 spans 表的排序顺序。例如 Jaeger UI 需�
 
 下图是这条查询路径的展开：一次属性过滤如何借助元数据表收敛到少数几列：
 
-{{< figure src="/images/posts/cncf/1515-building-jaegers-clickhouse-backend-8-6x-compression-on-10-million-spans/02-attribute-lookup.svg"
-    caption="属性查找路径：查询里的 http.status_code=200 先经 attribute_metadata 物化视图解析出「它是 Int64、出现在 span 与 resource 层级」，reader 于是只扫描 int_attributes 的对应列，而不是在五层四类型的所有列上盲扫。" >}}
+![属性查找路径：查询里的 http.status_code=200 先经 attribute_metadata 物化视图解析出「它是 Int64、出现在 span 与 resource 层级」，reader 于是只扫描 int_attributes 的对应列，而不是在五层四类型的所有列上盲扫。](/images/posts/cncf/1515-building-jaegers-clickhouse-backend-8-6x-compression-on-10-million-spans/02-attribute-lookup.svg)
 
 ### 规模化的 span 吞吐
 

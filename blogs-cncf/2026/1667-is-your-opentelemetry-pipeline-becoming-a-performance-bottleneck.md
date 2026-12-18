@@ -138,8 +138,7 @@ OpenTelemetry Collector 包含一个 `memory_limiter` processor，用来帮助�
 
 这些架构决策与调优单个 processor 同样重要。
 
-{{< figure src="/images/posts/cncf/1667-is-your-opentelemetry-pipeline-becoming-a-performance-bottleneck/01-two-tier.svg"
-    caption="两级架构的分工：edge 侧只做轻量采集与削减（代价低、可随节点扩缩），gateway 侧承担需要状态的处理（tail sampling、批量富化）；tail sampling 的有状态性决定了它必须按 trace ID 路由到固定实例，而不能简单轮询。" >}}
+![两级架构的分工：edge 侧只做轻量采集与削减（代价低、可随节点扩缩），gateway 侧承担需要状态的处理（tail sampling、批量富化）；tail sampling 的有状态性决定了它必须按 trace ID 路由到固定实例，而不能简单轮询。](/images/posts/cncf/1667-is-your-opentelemetry-pipeline-becoming-a-performance-bottleneck/01-two-tier.svg)
 
 ## 别忘了插桩
 

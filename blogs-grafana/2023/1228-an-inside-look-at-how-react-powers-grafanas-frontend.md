@@ -27,9 +27,9 @@ Grafana 仪表盘让数百万用户得以可视化与分析他们的数据。而
 
 Grafana 并非一直使用 React。最初，它用的是 Angular——一个构建 Web 应用的框架。
 
-2018 年，团队来到一个十字路口：要么从 Angular 1 迁移到 Angular 2，要么考虑其他选项。最终，团队决定换成 React，因为工作量与 Angular 迁移相当，而 React 提供了我们想利用的一系列优势。今天，我们用 React 驱动 Grafana 的整个前端，从仪表盘到 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 再到 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)——它带来了三项显著收益。
+2018 年，团队来到一个十字路口：要么从 Angular 1 迁移到 Angular 2，要么考虑其他选项。最终，团队决定换成 React，因为工作量与 Angular 迁移相当，而 React 提供了我们想利用的一系列优势。今天，我们用 React 驱动 Grafana 的整个前端，从仪表盘到 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 再到 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)——它带来了三项显著收益。
 
-1. **React 的生态庞大。** 你知道那句常说的话「总有个 app 能干这个」吗？React 也是这样——只不过变成了「总有个第三方库能干这个」。接入这个生态让我们能更快交付特性、减少技术债。例如，我们想做一个叫 [canvas](/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=an-inside-look-at-how-react-powers-grafanas-frontend&plcmt=in-text) 的新面板类型，让用户自定义布局与 UI。一个叫 [Moveable](https://github.com/daybrush/moveable) 的第三方库帮了我们大忙，让我们比原本早几个月进入 beta 阶段。
+1. **React 的生态庞大。** 你知道那句常说的话「总有个 app 能干这个」吗？React 也是这样——只不过变成了「总有个第三方库能干这个」。接入这个生态让我们能更快交付特性、减少技术债。例如，我们想做一个叫 [canvas](https://grafana.com/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=an-inside-look-at-how-react-powers-grafanas-frontend&plcmt=in-text) 的新面板类型，让用户自定义布局与 UI。一个叫 [Moveable](https://github.com/daybrush/moveable) 的第三方库帮了我们大忙，让我们比原本早几个月进入 beta 阶段。
 2. **React 的性能让我们能扩展。** 内置的渲染优化，以及类组件的 `shouldComponentUpdate` 与 hooks 的依赖数组，让我们更容易优化代码性能，最终提供出色的用户体验。
 3. **React 被广泛使用。** 由于 Grafana 是开源的，基于最流行的前端库这一点有助于促进社区对 Grafana 的贡献。
 
@@ -50,7 +50,7 @@ Grafana 对此的做法是什么？把它们混着用——Redux、RxJS、props 
 >
 > 问题在于：**四条通路并存意味着「这个值到底从哪来」变得难以回答**——新同学要读一个变量，得先猜它走的是哪条路。这正是 Scenes 想收口的东西：把所有状态统一收敛到 RxJS 状态模型里，只留一条路。
 
-选择用哪个方案的模糊性，是通用型开源库与平台的经典问题。Grafana 本身秉持[「大帐篷」理念](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=an-inside-look-at-how-react-powers-grafanas-frontend&plcmt=in-text)，尽可能支持整个可观测性生态。这为我们的用户在可视化数据时提供了极大的灵活性，无论数据源是什么——Kubernetes 集群、树莓派、各种云服务，甚至 Google Sheets。但与此同时，当终端用户试图为自己构建最佳可观测性方案时，这也可能带来困惑。
+选择用哪个方案的模糊性，是通用型开源库与平台的经典问题。Grafana 本身秉持[「大帐篷」理念](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=an-inside-look-at-how-react-powers-grafanas-frontend&plcmt=in-text)，尽可能支持整个可观测性生态。这为我们的用户在可视化数据时提供了极大的灵活性，无论数据源是什么——Kubernetes 集群、树莓派、各种云服务，甚至 Google Sheets。但与此同时，当终端用户试图为自己构建最佳可观测性方案时，这也可能带来困惑。
 
 我们在 React 上遇到的另一个挑战是它的 [hooks 范式](https://react.dev/learn#using-hooks)。
 
@@ -62,7 +62,7 @@ Hooks 还引入了比以往更强的、对 React 运行时的耦合。「hook」
 
 ## 新的仪表盘运行时：Grafana Scenes
 
-话虽如此，在 [GrafanaCON 2023](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 上我们发布了 [Grafana 10](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)，其中包含我们构建下一代仪表盘运行时库的方案：[Scenes](https://grafana.github.io/scenes/docs/getting-started)。这个方案简化了开发流程，降低了开发者的学习曲线。
+话虽如此，在 [GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 上我们发布了 [Grafana 10](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)，其中包含我们构建下一代仪表盘运行时库的方案：[Scenes](https://grafana.github.io/scenes/docs/getting-started)。这个方案简化了开发流程，降低了开发者的学习曲线。
 
 在 Scenes 库中，每个组件订阅用 RxJS 构建的状态、渲染标记，并把回调通过管道送回状态模型。Scenes 并不取代 React，但它消除了使用复杂 hook 范式（例如 `useEffect` 与 `useCallback`）的必要，促成更干净的代码与更好的关注点分离。状态模型会负责处理必要的挂载副作用（mount effects），让开发过程更直观、更高效。
 
@@ -94,7 +94,7 @@ Hooks 还引入了比以往更强的、对 React 运行时的耦合。「hook」
 
 我们相信新库会对我们的开发者产生变革性影响，也相信这种简化的做法会带来更积极的开发体验。尽管这个库仍处于早期开发阶段，我们很期待看到它继续演进，并改善我们构建仪表盘的方式。
 
-想了解更多关于 Grafana Scenes——我们新的仪表盘运行时库——的内容，请查看近期 [GrafanaCON 2023 大会](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)上的[这场点播场次](/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)。
+想了解更多关于 Grafana Scenes——我们新的仪表盘运行时库——的内容，请查看近期 [GrafanaCON 2023 大会](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)上的[这场点播场次](https://grafana.com/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)。
 
 ## 结论
 
@@ -102,7 +102,7 @@ Hooks 还引入了比以往更强的、对 React 运行时的耦合。「hook」
 
 展望未来，重要的是要认识到：作为开源社区，我们有选择权。当某个工具不再能解决我们部署它要解决的问题时，我们可以重新审视问题，看哪里需要改进。但就目前而言，我们对改用 React 的决定很满意，并会在它对我们的用例仍然合理的前提下继续使用它。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

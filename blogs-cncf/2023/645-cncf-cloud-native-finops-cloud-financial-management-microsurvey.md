@@ -55,8 +55,7 @@ Kubernetes 基础设施的规模各不相同，最集中的区间在低端，高
 
 因此毫不意外，我们发现调查参与者处在 FinOps 工具与实践采纳的不同阶段。35% 正在调研和评估预算分析与预测工具，20% 已经进入追踪、报告与评估用量和支出的阶段，18% 已开始优化其基础设施——例如利用闲置实例、调整实例规格（rightsizing）等。
 
-{{< figure src="/images/posts/cncf/645-cncf-cloud-native-finops-cloud-financial-management-microsurvey/01-finops-stages.svg"
-    caption="受访者所处的三个阶段：调研评估（35%）→ 追踪与报告（20%）→ 优化基础设施（18%）；越靠后的阶段人数越少，说明大多数组织还卡在「先看见」这一步。" >}}
+![受访者所处的三个阶段：调研评估（35%）→ 追踪与报告（20%）→ 优化基础设施（18%）；越靠后的阶段人数越少，说明大多数组织还卡在「先看见」这一步。](/images/posts/cncf/645-cncf-cloud-native-finops-cloud-financial-management-microsurvey/01-finops-stages.svg)
 
 这份微型调查由 CNCF 设计，OpenCost 团队成员提供了帮助。调查于 2023 年 6 月至 11 月进行，共收到略多于 100 份回复。
 

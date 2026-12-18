@@ -95,7 +95,7 @@ ChatGPT 发布时迅速走红，[仅 5 天用户就突破 100 万](https://www.r
 
 下图示意这个循环的执行顺序：
 
-{{< figure src="/images/posts/cncf/918-developing-an-ai-agent-for-smart-contextual-qa-2/01-react-loop.svg" caption="ReAct 的 Thought-Action-Observation 循环：每一轮由 LLM 推理出下一步动作，调用工具后把返回值当作新的观察，再回到推理，直到观察足以支撑最终回答。" >}}
+![ReAct 的 Thought-Action-Observation 循环：每一轮由 LLM 推理出下一步动作，调用工具后把返回值当作新的观察，再回到推理，直到观察足以支撑最终回答。](/images/posts/cncf/918-developing-an-ai-agent-for-smart-contextual-qa-2/01-react-loop.svg)
 
 ReAct 之外还有别的替代方案，它们采用线性结构而非 ReAct 的循环结构，例如 Chain-of-Thought（CoT）和 Tree-of-Thought（ToT）。然而这些替代方案不支持动作，也就无法从「动作对环境造成的后果」中学习。它们是纯粹依靠推理的方法。
 
@@ -144,7 +144,7 @@ LangChain 会遍历这个列表，利用每个工具 docstring 中提供的 name
 
 下图示意各组件之间的关系：
 
-{{< figure src="/images/posts/cncf/918-developing-an-ai-agent-for-smart-contextual-qa-2/02-architecture.svg" caption="InSightful 的组件连接：前端把问题交给 LangChain ReAct Agent，Agent 按需调用检索、Stack Overflow、网页搜索三类工具；对话向量由 TEI 生成并存入 Chroma，推理与生成由 TGI 上的 LLM 完成。" >}}
+![InSightful 的组件连接：前端把问题交给 LangChain ReAct Agent，Agent 按需调用检索、Stack Overflow、网页搜索三类工具；对话向量由 TEI 生成并存入 Chroma，推理与生成由 TGI 上的 LLM 完成。](/images/posts/cncf/918-developing-an-ai-agent-for-smart-contextual-qa-2/02-architecture.svg)
 
 下面是一个用户输入查询时的处理过程示例。查询「Latest news on Kubernetes」得到这样的结果，仅对开发者可见：
 

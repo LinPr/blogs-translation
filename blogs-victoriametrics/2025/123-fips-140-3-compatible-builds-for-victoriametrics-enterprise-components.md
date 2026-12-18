@@ -69,7 +69,7 @@ FIPS 兼容的二进制文件在我们的 GitHub 仓库中；镜像位于 Docker
 
 准备好用 FIPS 140-3 兼容组件增强你的可观测性栈了吗？
 
-申请 VictoriaMetrics Enterprise [试用许可证](/products/enterprise/trial/)，或联系我们的[销售团队](/products/enterprise/)获取更多信息。
+申请 VictoriaMetrics Enterprise [试用许可证](https://victoriametrics.com/products/enterprise/trial/)，或联系我们的[销售团队](https://victoriametrics.com/products/enterprise/)获取更多信息。
 
 ---
 

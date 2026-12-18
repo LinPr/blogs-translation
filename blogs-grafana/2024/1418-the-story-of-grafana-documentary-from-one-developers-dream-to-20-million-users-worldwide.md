@@ -17,7 +17,7 @@
 
 ## 导读
 
-2013 年 12 月 5 日，Torkel Ödegaard 在 GitHub 上为一个个人项目[做了第一次 commit](https://github.com/grafana/grafana/commit/50e42c8bdd2099552dbc3e7a46f429d501f401ae)，这个项目后来成为了 Grafana。「很难相信距 Torkel 发布 Grafana 已经[过去 10 年](/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text)了，它从一个小人物的宏大梦想，成长为世界上最流行的数据可视化软件。」Grafana Labs 联合创始人兼 CEO Raj Dutt 说。（全文分 4 个小节展开。）
+2013 年 12 月 5 日，Torkel Ödegaard 在 GitHub 上为一个个人项目[做了第一次 commit](https://github.com/grafana/grafana/commit/50e42c8bdd2099552dbc3e7a46f429d501f401ae)，这个项目后来成为了 Grafana。「很难相信距 Torkel 发布 Grafana 已经[过去 10 年](https://grafana.com/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text)了，它从一个小人物的宏大梦想，成长为世界上最流行的数据可视化软件。」Grafana Labs 联合创始人兼 CEO Raj Dutt 说。（全文分 4 个小节展开。）
 
 ---
 
@@ -31,7 +31,7 @@
 
 当 Ödegaard 回顾过去十年做仪表盘的经历时，他说：「某种程度上，什么都没怎么变。我几乎每天醒来还是在做 Grafana —— 修 bug、看 PR、审 issue。」
 
-但当你看到这个项目的规模，以及那些被创造出来做各种事情的动态仪表盘 —— 从监控 [NASA 火箭发射](/blog/2023/09/26/celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text#6-nasa-launch-2022)到[照顾一条宠物蟒蛇](/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text) —— 毫无疑问，Grafana 早已远不止是一个可视化工具。
+但当你看到这个项目的规模，以及那些被创造出来做各种事情的动态仪表盘 —— 从监控 [NASA 火箭发射](https://grafana.com/blog/2023/09/26/celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text#6-nasa-launch-2022)到[照顾一条宠物蟒蛇](https://grafana.com/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=the-story-of-grafana-documentary-from-one-developers-dream-to-20-million-users-worldwide&plcmt=in-text) —— 毫无疑问，Grafana 早已远不止是一个可视化工具。
 
 正如 Grafana Labs 首席工程师 Carl Berquist 所说：「那是一场文化革命。」
 
@@ -59,11 +59,11 @@
 
 ## 第 4 集：演进
 
-在系列终章《[Evolution](https://www.youtube.com/watch?v=Iy-3A10QPIo)》中，我们探讨 Grafana 如何演变为更广泛的开源 Grafana LGTM 栈不可或缺的一部分（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责链路、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标），而这一栈同时也支撑着全托管的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 可观测性平台与自管理的 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 产品。
+在系列终章《[Evolution](https://www.youtube.com/watch?v=Iy-3A10QPIo)》中，我们探讨 Grafana 如何演变为更广泛的开源 Grafana LGTM 栈不可或缺的一部分（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责链路、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标），而这一栈同时也支撑着全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 可观测性平台与自管理的 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 产品。
 
 「那真的是公司第二幕的开端：Grafana 远不止是指标 —— 当我们加入日志、加入链路，当它成为一个真正的可观测性方案时。」Grafana Labs CTO Tom Wilkie 说 —— 他所在的公司 Kausal 于 2018 年被 Grafana Labs 收购后，他加入了 Grafana Labs。
 
-近年来，Grafana Cloud 也通过让你轻松扩展可观测性栈而不断壮大，可纳入 [Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt)（事故管理）、[Grafana Cloud Profiles](/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt)（持续剖析）以及 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)（性能测试）等工具。
+近年来，Grafana Cloud 也通过让你轻松扩展可观测性栈而不断壮大，可纳入 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)（事故管理）、[Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt)（持续剖析）以及 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)（性能测试）等工具。
 
 Grafana Labs 首席工程师 Carl Bergquist 说：「这个产品显然从主要面向开源爱好者，演进到如今更关注更广泛的受众，并拥有更丰富的插件系统，让我们能以今天还想象不到的方式扩展 Grafana。」
 
@@ -106,7 +106,7 @@ Grafana Labs 首席工程师 Carl Bergquist 说：「这个产品显然从主要
 
 > 💡 **译注**：文中反复出现的「big tent」（大帐篷）是 Grafana Labs 的生态策略表述：只要符合规范，即使是由某个厂商主导实现的组件，也欢迎进入上游生态，而不是只接受「中立」实现。这与「开放核心（open core）」的商业模式配套 —— 核心项目保持开源，商业价值放在托管服务与企业功能上，用收入反哺开源投入（文中提到 80% 工程资源投向自研开源项目）。理解这一点，才能理解为什么一家公司会把「社区贡献者不一定在公司里」当作骄傲来讲。
 
-*想了解更多？请观看全部四集* *[《The Story of Grafana》](/story-of-grafana/?pg=blog&plcmt=body-txt)* *纪录片。*
+*想了解更多？请观看全部四集* *[《The Story of Grafana》](https://grafana.com/story-of-grafana/?pg=blog&plcmt=body-txt)* *纪录片。*
 
 ---
 

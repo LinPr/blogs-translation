@@ -61,7 +61,7 @@ HTTPChaos 是 2.0 版本支持的全新 Chaos 类型。它可以从服务端劫�
 
 下图给出 2.0 的能力分层，新增的编排层是这一版最结构性变化：
 
-{{< figure src="/images/posts/cncf/144-chaos-mesh-2-0-ga-to-a-chaos-engineering-ecology/01-layers.svg" caption="Chaos Mesh 2.0 的四层结构：Dashboard 负责交互，Workflow / Schedule 负责组合与调度，CRD 描述具体故障类型，最终由 chaos-daemon 或 Chaosd 落到集群与物理机上执行。" >}}
+![Chaos Mesh 2.0 的四层结构：Dashboard 负责交互，Workflow / Schedule 负责组合与调度，CRD 描述具体故障类型，最终由 chaos-daemon 或 Chaosd 落到集群与物理机上执行。](/images/posts/cncf/144-chaos-mesh-2-0-ga-to-a-chaos-engineering-ecology/01-layers.svg)
 
 ## Chaosd：面向物理节点的故障注入工具
 

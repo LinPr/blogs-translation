@@ -36,8 +36,7 @@ Kai 使用[检索增强生成（RAG）方法](https://www.promptingguide.ai/tech
 
 通过组合这些数据源，Kai 能生成具备上下文感知的建议，帮助开发者完成应用现代化，同时保持与组织惯常解决问题方式的一致性。
 
-{{< figure src="/images/posts/cncf/1045-konveyor-ai-supporting-application-modernization/01-rag-flow.svg"
-    caption="Kai 的 RAG 工作流：analyzer-lsp 先把「哪里要改」缩小到具体代码片段，检索出的历史样例提供「该怎么改」的范式，LLM 只负责在两者之间生成具体改动，最后回到 IDE 由开发者审阅。" >}}
+![Kai 的 RAG 工作流：analyzer-lsp 先把「哪里要改」缩小到具体代码片段，检索出的历史样例提供「该怎么改」的范式，LLM 只负责在两者之间生成具体改动，最后回到 IDE 由开发者审阅。](/images/posts/cncf/1045-konveyor-ai-supporting-application-modernization/01-rag-flow.svg)
 
 > 💡 **译注**：为什么 Kai 要坚持「模型无关 + 不重训练」？因为企业代码里的私有框架知识（某个内部 ORM、某套自研事务注解）根本不在任何公开模型的训练语料里，而用企业代码去微调模型，又会遇到代码不能外流、模型版本冻结、微调后能力退化这三重问题。RAG 把「知识」从模型权重挪到了提示词里——知识更新只需改样例库，且敏感代码可以只留在本地检索，不必进训练流程。
 

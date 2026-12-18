@@ -39,8 +39,7 @@ Baggage 就是在服务之间传递上下文的一种方式。它们是附加在
 
 三种传递方式的差别，本质上是「链路上有几个服务被迫知道这份数据」：
 
-{{< figure src="/images/posts/cncf/830-is-testing-in-production-even-possible/02-payload-vs-baggage.svg"
-    caption="payload 字段与 W3C baggage 头的取舍：走 payload 时每个中间服务都要解析该字段，走 baggage 头时业务代码无感。" >}}
+![payload 字段与 W3C baggage 头的取舍：走 payload 时每个中间服务都要解析该字段，走 baggage 头时业务代码无感。](/images/posts/cncf/830-is-testing-in-production-even-possible/02-payload-vs-baggage.svg)
 
 ## **它是怎么工作的**
 
@@ -141,8 +140,7 @@ spec:
 
 架构如下：请求从 app1 进入，依次调用 app2、app3；baggage 由 OpenTelemetry SDK 逐跳透传，最后在 app3 的入口由 Istio 依据 `pr` 是否存在决定去蓝版还是绿版。
 
-{{< figure src="/images/posts/cncf/830-is-testing-in-production-even-possible/01-baggage-routing.svg"
-    caption="baggage 逐跳透传链路：app1 发起并附带 baggage，app2 由 SDK 原样透传，app3 的 sidecar 依据 baggage 内容决定转发到蓝版还是绿版。" >}}
+![baggage 逐跳透传链路：app1 发起并附带 baggage，app2 由 SDK 原样透传，app3 的 sidecar 依据 baggage 内容决定转发到蓝版还是绿版。](/images/posts/cncf/830-is-testing-in-production-even-possible/01-baggage-routing.svg)
 
 克隆仓库：
 

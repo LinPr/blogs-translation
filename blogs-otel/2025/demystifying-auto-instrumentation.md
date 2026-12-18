@@ -25,11 +25,11 @@
 
 ## 什么是自动插桩？
 
-根据[术语表](/docs/concepts/glossary)，自动插桩指“_不需要最终用户修改应用源代码的遥测采集方法。方法因编程语言而异，示例包括字节码注入或猴子补丁。_”
+根据[术语表](https://opentelemetry.io/docs/concepts/glossary)，自动插桩指“_不需要最终用户修改应用源代码的遥测采集方法。方法因编程语言而异，示例包括字节码注入或猴子补丁。_”
 
-值得注意的是，“自动插桩”常被用于描述两个相关但不同的概念。在上述定义和本文中，它指可用于在无代码改动下实现可观测性的具体技术（如字节码注入或猴子补丁）。然而，在日常交流中，人们说“自动插桩”往往指的是完整的零代码解决方案，如 [OpenTelemetry Java agent](/docs/zero-code/java/agent/)。
+值得注意的是，“自动插桩”常被用于描述两个相关但不同的概念。在上述定义和本文中，它指可用于在无代码改动下实现可观测性的具体技术（如字节码注入或猴子补丁）。然而，在日常交流中，人们说“自动插桩”往往指的是完整的零代码解决方案，如 [OpenTelemetry Java agent](https://opentelemetry.io/docs/zero-code/java/agent/)。
 
-这一区分很重要：这里实际存在三层层次结构。最底层是我们将在本文探讨的**自动插桩技术**（字节码注入、猴子补丁等）。这些技术被针对特定框架的[插桩库](/docs/concepts/glossary/#instrumentation-library)所使用，例如为 [Spring 和 Spring Boot](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/f7cba3b86167946b3783fb8e575f1c169aec6972/instrumentation/spring?from_branch=main)、[Express.js](https://www.npmjs.com/package/@opentelemetry/instrumentation-express)、[Laravel](https://packagist.org/packages/open-telemetry/opentelemetry-auto-laravel) 等流行框架提供插桩的库。最后，像 OpenTelemetry Java agent 这样的完整解决方案将这些插桩库打包在一起，并为 exporter、sampler 等构件添加所有样板配置。
+这一区分很重要：这里实际存在三层层次结构。最底层是我们将在本文探讨的**自动插桩技术**（字节码注入、猴子补丁等）。这些技术被针对特定框架的[插桩库](https://opentelemetry.io/docs/concepts/glossary/#instrumentation-library)所使用，例如为 [Spring 和 Spring Boot](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/f7cba3b86167946b3783fb8e575f1c169aec6972/instrumentation/spring?from_branch=main)、[Express.js](https://www.npmjs.com/package/@opentelemetry/instrumentation-express)、[Laravel](https://packagist.org/packages/open-telemetry/opentelemetry-auto-laravel) 等流行框架提供插桩的库。最后，像 OpenTelemetry Java agent 这样的完整解决方案将这些插桩库打包在一起，并为 exporter、sampler 等构件添加所有样板配置。
 
 可观测性社区对正确术语一直存在争论，本文不试图解决这些讨论。
 
@@ -39,7 +39,7 @@
 
 本文包含小段代码片段来阐释概念。你可以在[实验仓库](https://github.com/causely-oss/automatic-instrumentation-lab)中尝试完整可运行的示例。
 
-在探索这些技术之前，需要注意你不应从零开始构建自己的自动插桩，尤其不应将本文作为蓝图。这里的示例为教育目的而简化，略去了真实实现中会遇到的许多复杂细节。已有成熟的工具和机制可以处理从零构建插桩时遇到的复杂性和边界情况。如果你有兴趣深入这一领域，最佳方式是[为 OpenTelemetry 等现有项目做贡献](/community/#develop-and-contribute)，在那里你可以向经验丰富的维护者学习，并与生产级代码一起工作。
+在探索这些技术之前，需要注意你不应从零开始构建自己的自动插桩，尤其不应将本文作为蓝图。这里的示例为教育目的而简化，略去了真实实现中会遇到的许多复杂细节。已有成熟的工具和机制可以处理从零构建插桩时遇到的复杂性和边界情况。如果你有兴趣深入这一领域，最佳方式是[为 OpenTelemetry 等现有项目做贡献](https://opentelemetry.io/community/#develop-and-contribute)，在那里你可以向经验丰富的维护者学习，并与生产级代码一起工作。
 
 ## 自动插桩技术
 
@@ -238,7 +238,7 @@ Observer API 提供了一种干净、受支持的方式来为 PHP 应用添加�
 
 ## 关于上下文传播的说明
 
-我们已经介绍了自动插桩的核心技术，但还有一个重要方面尚未讨论：[上下文传播](/docs/concepts/context-propagation/)。这涉及将追踪上下文信息（trace ID、span ID）注入 HTTP 头、消息元数据和其他通信通道，以实现跨服务边界的分布式追踪。
+我们已经介绍了自动插桩的核心技术，但还有一个重要方面尚未讨论：[上下文传播](https://opentelemetry.io/docs/concepts/context-propagation/)。这涉及将追踪上下文信息（trace ID、span ID）注入 HTTP 头、消息元数据和其他通信通道，以实现跨服务边界的分布式追踪。
 
 与我们探讨的纯粹观测技术不同，上下文传播会主动修改应用行为，改变跨服务边界传输的数据。这引入了额外的复杂性，值得单独一篇博文来讨论。
 

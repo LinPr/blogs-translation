@@ -39,8 +39,7 @@ Chelsio T6 网卡支持 **单根 I/O 虚拟化（SR-IOV）**，可以把多个 *
 
 下图是从 Pod 到硬件的路径：
 
-{{< figure src="/images/posts/cncf/960-optimizing-kubernetes-networking-with-chelsio-t6-unified-wire-adapters/01-datapath.svg"
-    caption="SR-IOV CNI 把 VF 移进 Pod 的网络命名空间，此后收发都走 VF 的硬件队列，iWARP / NVMe-oF / TLS 的卸载在网卡上完成。" >}}
+![SR-IOV CNI 把 VF 移进 Pod 的网络命名空间，此后收发都走 VF 的硬件队列，iWARP / NVMe-oF / TLS 的卸载在网卡上完成。](/images/posts/cncf/960-optimizing-kubernetes-networking-with-chelsio-t6-unified-wire-adapters/01-datapath.svg)
 
 ### 2. CNI 插件集成
 
@@ -50,8 +49,7 @@ Chelsio T6 网卡与 Kubernetes 的 **容器网络接口（Container Networking 
 
 下图说明这三个插件在一次 Pod 创建中各自的分工：
 
-{{< figure src="/images/posts/cncf/960-optimizing-kubernetes-networking-with-chelsio-t6-unified-wire-adapters/02-cni-stack.svg"
-    caption="Multus 是 meta-CNI：它按 NetworkAttachmentDefinition 依次调用 Flannel（默认网络）和 SR-IOV CNI（高性能网络），一个 Pod 因此同时拥有 eth0 与 net1。" >}}
+![Multus 是 meta-CNI：它按 NetworkAttachmentDefinition 依次调用 Flannel（默认网络）和 SR-IOV CNI（高性能网络），一个 Pod 因此同时拥有 eth0 与 net1。](/images/posts/cncf/960-optimizing-kubernetes-networking-with-chelsio-t6-unified-wire-adapters/02-cni-stack.svg)
 
 ### 3. 协议灵活性
 

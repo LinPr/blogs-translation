@@ -29,7 +29,7 @@ Grafana Cloud app for Slack 是一个把你的 Slack 工作区与 Grafana Cloud 
 
 **我在哪里能找到 Grafana Cloud app for Slack 的官方文档？**
 
-关于如何开始使用 Grafana Cloud app for Slack 的详细说明，见[我们的文档页](//docs/grafana-cloud/security-and-account-management/slack-integration/?pg=blog&plcmt=body-txt)。
+关于如何开始使用 Grafana Cloud app for Slack 的详细说明，见[我们的文档页](https://grafana.com//docs/grafana-cloud/security-and-account-management/slack-integration/?pg=blog&plcmt=body-txt)。
 
 **Grafana Assistant 在 Slack 里如何工作？**
 
@@ -53,7 +53,7 @@ Grafana Assistant 让你在 Slack 中通过 @Grafana 用自然语言提问。它
 - 在你的 stack 上启用 Grafana IRM，并且
 - 在 Grafana Cloud 中被分配相应的 IRM 角色与权限
 
-更多信息见文档中[从 Slack 管理 on-call 与事故响应](/docs/grafana-cloud/security-and-account-management/slack-integration/?pg=chatops-that-actually-works-grafana-cloud-slack-and-ai-powered-observability&plcmt=in-text#manage-on-call-and-incident-response-from-slack)一节。
+更多信息见文档中[从 Slack 管理 on-call 与事故响应](https://grafana.com/docs/grafana-cloud/security-and-account-management/slack-integration/?pg=chatops-that-actually-works-grafana-cloud-slack-and-ai-powered-observability&plcmt=in-text#manage-on-call-and-incident-response-from-slack)一节。
 
 **我可以在不用 AI 的情况下使用 Grafana Cloud app for Slack 吗？**
 

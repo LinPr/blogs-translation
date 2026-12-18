@@ -86,8 +86,7 @@ TOC 为云原生社区提供技术领导。它定义并维护基金会的技术�
 
 下图是这几个组件在数据访问路径上的分层关系：
 
-{{< figure src="/images/posts/cncf/1448-fluid-becomes-a-cncf-incubating-project/01-layers.svg"
-    caption="Fluid 的分层数据访问栈：应用不感知缓存，控制面负责调度与注入，Runtime Plugins 管理具体缓存引擎，最底层是异构存储。" >}}
+![Fluid 的分层数据访问栈：应用不感知缓存，控制面负责调度与注入，Runtime Plugins 管理具体缓存引擎，最底层是异构存储。](/images/posts/cncf/1448-fluid-becomes-a-cncf-incubating-project/01-layers.svg)
 
 ### 社区亮点
 

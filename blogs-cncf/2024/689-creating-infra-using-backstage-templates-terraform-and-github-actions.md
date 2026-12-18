@@ -29,8 +29,7 @@ Backstage 是一个用于构建内部开发者门户（Internal Developer Portal
 
 下图是一次「创建 EC2」请求在 Backstage 里的完整调用链：
 
-{{< figure src="/images/posts/cncf/689-creating-infra-using-backstage-templates-terraform-and-github-actions/01-scaffolder-flow.svg"
-    caption="用户在 Backstage 填表后，Scaffolder 依次执行 publish:github 与 github:actions:dispatch，真正落地资源的是 GitHub Actions 里的 terraform apply，最后 catalog:register 把新组件登记回软件目录。" >}}
+![用户在 Backstage 填表后，Scaffolder 依次执行 publish:github 与 github:actions:dispatch，真正落地资源的是 GitHub Actions 里的 terraform apply，最后 catalog:register 把新组件登记回软件目录。](/images/posts/cncf/689-creating-infra-using-backstage-templates-terraform-and-github-actions/01-scaffolder-flow.svg)
 
 ## 前置条件
 
@@ -103,8 +102,7 @@ output:
 
 下图把一个 `template.yaml` 拆成五层看，除了 `apiVersion` / `kind`，剩下的就是「给谁看、要什么、做什么、回什么」：
 
-{{< figure src="/images/posts/cncf/689-creating-infra-using-backstage-templates-terraform-and-github-actions/02-template-anatomy.svg"
-    caption="template.yaml 的五个部分：metadata 决定模板卡片长什么样，spec.parameters 收集表单输入，spec.steps 是脚手架动作序列，output.links 把结果链接回填给用户。" >}}
+![template.yaml 的五个部分：metadata 决定模板卡片长什么样，spec.parameters 收集表单输入，spec.steps 是脚手架动作序列，output.links 把结果链接回填给用户。](/images/posts/cncf/689-creating-infra-using-backstage-templates-terraform-and-github-actions/02-template-anatomy.svg)
 
 > 💡 **译注**：为什么要把「建基础设施」放在 GitHub Actions 里跑、而不是让 Backstage 直接调 AWS API？因为 Backstage 的 Scaffolder 只做编排，本身不持有云凭证，也不该持有——把凭证留在 CI 系统里、把执行记录留在 workflow 日志里，既符合最小权限，也让每次创建都有可审计的痕迹。这也是 `github:actions:dispatch` 这个 action 存在的意义：它只是「按一下按钮」，真正干活的是已经配好权限的流水线。
 

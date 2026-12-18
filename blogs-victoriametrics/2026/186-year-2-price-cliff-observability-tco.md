@@ -97,15 +97,15 @@
 
 解法不是对每家厂商都抱犬儒态度，而是**对称**。一个公开定价、续费机制无聊、产品不拿你的数据当人质的厂商，等于自愿放弃了整套「第二年剧本」，而这真的值钱。让你候选名单上的每一家都对齐这个标准，然后看会发生什么。
 
-顺带一说，这也是我们在 VictoriaMetrics 努力维持的标准。核心是开源的，所以出口一直看得见。企业版的定价在设计上就要求在续费时可预测，而不只是在签字时诱人。你可以在我们的 [Plans & Features](/plans-features/) 页面看到各方案如何构成，而不是等到第二年才发现。由工程师写，为工程师而写——也包括明年那个得为这条预算辩护的工程师。
+顺带一说，这也是我们在 VictoriaMetrics 努力维持的标准。核心是开源的，所以出口一直看得见。企业版的定价在设计上就要求在续费时可预测，而不只是在签字时诱人。你可以在我们的 [Plans & Features](https://victoriametrics.com/plans-features/) 页面看到各方案如何构成，而不是等到第二年才发现。由工程师写，为工程师而写——也包括明年那个得为这条预算辩护的工程师。
 
 > 💡 **译注**：文中「blended rate（混合费率）」与「marginal rate（边际费率）」的区别是这个框架的关键。混合费率是总费用除以总用量，看起来往往很便宜，因为它被低价的承诺量摊薄了；边际费率是超出承诺量之后每多用一个单位要付的钱，才是你增长时真正面对的价。用混合费率做增长预测，几乎必然低估第二、三年的账单——这也是「什么都没变，账单却在涨」最常见的算术原因。
 
-- [observability](/blog/tags/observability/)
-- [monitoring](/blog/tags/monitoring/)
-- [FinOps](/blog/tags/finops/)
-- [pricing](/blog/tags/pricing/)
-- [TCO](/blog/tags/tco/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [FinOps](https://victoriametrics.com/blog/tags/finops/)
+- [pricing](https://victoriametrics.com/blog/tags/pricing/)
+- [TCO](https://victoriametrics.com/blog/tags/tco/)
 
 ---
 

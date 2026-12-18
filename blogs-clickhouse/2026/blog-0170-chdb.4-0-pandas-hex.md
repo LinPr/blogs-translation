@@ -74,7 +74,7 @@ Data Store 构建在一个四层架构上，把 Pandas 风格的代码转成优�
 
 最后，**第 4 层**执行计划：每一段要么跑在 chDB（ClickHouse）引擎上，要么跑在 Pandas 引擎上，缓存的 DataFrame 通过 Python 的 `memoryview` 在两者之间流动，以最小化数据拷贝。
 
-{{< figure src="/images/posts/clickhouse/blog-0170-chdb.4-0-pandas-hex/01-flow.svg" caption="Data Store 的四层执行模型：Pandas 风格 API 先把调用记成 LazyOp 链，到自然触发点才由 QueryPlanner 切段并分派给 chDB 或 Pandas 引擎，段间用 memoryview 零拷贝交接。" >}}
+![Data Store 的四层执行模型：Pandas 风格 API 先把调用记成 LazyOp 链，到自然触发点才由 QueryPlanner 切段并分派给 chDB 或 Pandas 引擎，段间用 memoryview 零拷贝交接。](/images/posts/clickhouse/blog-0170-chdb.4-0-pandas-hex/01-flow.svg)
 
 让我们看看实际效果。
 

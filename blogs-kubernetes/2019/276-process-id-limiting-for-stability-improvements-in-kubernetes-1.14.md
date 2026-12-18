@@ -38,7 +38,7 @@
 
 这项改动让管理员能用一个 Pod 保护另一个 Pod，但并不能保证机器上所有 Pod 合起来能保护节点本身、以及节点代理不被拖垮。因此我们在本版本中以 alpha 形式引入了一项特性，把 Pod 中终端用户工作负载的 PID 与节点代理（kubelet、runtime 等）隔离开来。管理员可以预留特定数量的 PID——就像今天预留 CPU 或内存那样——并确保这些 PID 永远不会被该机器上的 Pod 消耗。等它从 alpha 晋级到 beta、再到未来版本中的 stable，我们就能对这项极易被饿死的 Linux 资源拥有完整保护了。
 
-{{< figure src="/images/posts/kubernetes/276-process-id-limiting-for-stability-improvements-in-kubernetes-1.14/01-pid-budget.svg" caption="Pod 级限额把「一个 Pod 吃光整机 PID」变成「一个 Pod 自己失败」；只有再加上 alpha 的代理预留，才能保证 kubelet 与 runtime 始终有 PID 可用。" >}}
+![Pod 级限额把「一个 Pod 吃光整机 PID」变成「一个 Pod 自己失败」；只有再加上 alpha 的代理预留，才能保证 kubelet 与 runtime 始终有 PID 可用。](/images/posts/kubernetes/276-process-id-limiting-for-stability-improvements-in-kubernetes-1.14/01-pid-budget.svg)
 
 上手 [Kubernetes 1.14](https://github.com/kubernetes/kubernetes/releases/tag/v1.14.0) 开始使用吧。
 

@@ -22,7 +22,7 @@ OpenTelemetry 与所有开源项目一样，之所以存在，全赖数千名贡
 
 骄傲月快乐！
 
-![一张展示所有 Pride Logo 变体的缩略图。](./contact-crop.png)
+![一张展示所有 Pride Logo 变体的缩略图。](https://opentelemetry.io/blog/2025/recognizing-pride-month/contact-crop.png)
 
 你可以[在此下载这些文件。](./pride-logo-pack.zip)
 

@@ -43,8 +43,7 @@ Kmesh 官网经历了彻底的重设计，提供直观的用户体验、改进�
 
 下图示意一条 TCP 连接从建立到关闭的观测节奏：
 
-{{< figure src="/images/posts/cncf/1237-kmesh-v1-1-0-officially-released/02-long-connection.svg"
-    caption="长连接的观测方式：建连时记录访问日志，连接保持期间周期性上报字节数、丢包、rtt、重传与状态，关闭时再做 workload / service 维度的汇总。" >}}
+![长连接的观测方式：建连时记录访问日志，连接保持期间周期性上报字节数、丢包、rtt、重传与状态，关闭时再做 workload / service 维度的汇总。](/images/posts/cncf/1237-kmesh-v1-1-0-officially-released/02-long-connection.svg)
 
 > 💡 **译注**：为什么长连接指标「只在关闭时更新」是个真问题？因为服务网格里最需要盯的恰恰是活着的连接——gRPC streaming、数据库连接池、消息队列订阅这类连接可以存活数小时甚至数天，如果指标只在断开时结算，那么一次正在恶化的丢包或 rtt 上升在控制台上完全看不见，等看到时业务已经超时。改成周期性上报的代价是指标基数（cardinality）随活跃连接数线性增长，所以这类指标必须配好聚合与采样策略，否则会反过来把 Prometheus 压垮。
 
@@ -54,8 +53,7 @@ Kmesh 官网经历了彻底的重设计，提供直观的用户体验、改进�
 
 在 1.1 版本中，我们重构了 Kmesh 的 DNS 模块。原先在 DNS 的刷新队列中流转的是一个包含 cds 的结构，现在改成了 domain，因此 DNS 模块与 Kmesh 的运行模式解耦，只专注于主机名解析。
 
-{{< figure src="/images/posts/cncf/1237-kmesh-v1-1-0-officially-released/01-dns-refactor.svg"
-    caption="DNS 模块重构前后对比：队列元素从「含 CDS 的配置结构」变成「域名」，DNS 因此不再绑定 kernel-native 模式。" >}}
+![DNS 模块重构前后对比：队列元素从「含 CDS 的配置结构」变成「域名」，DNS 因此不再绑定 kernel-native 模式。](/images/posts/cncf/1237-kmesh-v1-1-0-officially-released/01-dns-refactor.svg)
 
 ### BPF config map 优化
 

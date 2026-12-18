@@ -23,9 +23,9 @@ ClickPipes 是 ClickHouse Cloud 里负责「把外部数据持续接进来」的
 
 为实时分析应用提取有价值的洞察，往往取决于能否拿到新鲜且干净的数据。能顺畅地访问这些数据，对数据驱动的决策来说是决定性的改变。
 
-今天在 ClickHouse，我们非常高兴地[宣布 ClickPipes 正式 GA](/blog/clickhouse-announces-clickpipes?loc=clickpipes-ga-blog)——这是 [ClickHouse Cloud](/cloud?loc=clickpipes-ga-blog) 的持续数据摄取服务。
+今天在 ClickHouse，我们非常高兴地[宣布 ClickPipes 正式 GA](https://clickhouse.com/blog/clickhouse-announces-clickpipes?loc=clickpipes-ga-blog)——这是 [ClickHouse Cloud](https://clickhouse.com/cloud?loc=clickpipes-ga-blog) 的持续数据摄取服务。
 
-这对 ClickHouse Cloud 来说是一个重要的里程碑。ClickPipes 在 7 月中旬以 [private beta](/blog/clickhouse-cloud-clickpipes-for-kafka-managed-ingestion-service?loc=clickpipes-ga-blog) 首次发布以来，已被多家组织用来成功落地实时分析场景，让它们能轻松摄取数据，并把精力放在真正重要的部分：借助 ClickHouse 无与伦比的性能提取洞察。
+这对 ClickHouse Cloud 来说是一个重要的里程碑。ClickPipes 在 7 月中旬以 [private beta](https://clickhouse.com/blog/clickhouse-cloud-clickpipes-for-kafka-managed-ingestion-service?loc=clickpipes-ga-blog) 首次发布以来，已被多家组织用来成功落地实时分析场景，让它们能轻松摄取数据，并把精力放在真正重要的部分：借助 ClickHouse 无与伦比的性能提取洞察。
 
 为这次 GA，我们为 ClickPipes 增加了以下功能：
 
@@ -50,13 +50,13 @@ ClickPipes 的关键特性包括：
 
 ## 今天就试试 ClickPipes！
 
-你可以在这里找到文档和上手教程：[从这里开始](https://clickhouse.com/docs/en/integrations/clickpipes)。一如既往，我们很乐意听到你的反馈和建议（[联系我们](/company/contact?loc=clickpipes-ga-blog)）。
+你可以在这里找到文档和上手教程：[从这里开始](https://clickhouse.com/docs/en/integrations/clickpipes)。一如既往，我们很乐意听到你的反馈和建议（[联系我们](https://clickhouse.com/company/contact?loc=clickpipes-ga-blog)）。
 
 ## 链接：
 
-- [新闻稿](/blog/clickhouse-announces-clickpipes?loc=clickpipes-ga-blog)
-- [ClickPipes 网站](/cloud/clickpipes?loc=clickpipes-ga-blog)
-- [视频演示](/videos/clickpipes-demo?loc=clickpipes-ga-blog)
+- [新闻稿](https://clickhouse.com/blog/clickhouse-announces-clickpipes?loc=clickpipes-ga-blog)
+- [ClickPipes 网站](https://clickhouse.com/cloud/clickpipes?loc=clickpipes-ga-blog)
+- [视频演示](https://clickhouse.com/videos/clickpipes-demo?loc=clickpipes-ga-blog)
 - [文档](https://clickhouse.com/docs/en/integrations/clickpipes)
 
 ---

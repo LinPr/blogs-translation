@@ -21,7 +21,7 @@ Grafana Scenes 是一个前端库，让你可以毫不费力地扩展 Grafana，
 
 ---
 
-我们最早在 [GrafanaCON 2023](/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt) 发布 [Grafana 10](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt) 时介绍了 Grafana Scenes。经过 3 个月的 private preview，我们很高兴宣布 [Grafana Scenes](https://grafana.github.io/scenes/?pg=blog&plcmt=body-txt) 正式升级为 general availability。
+我们最早在 [GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt) 发布 [Grafana 10](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt) 时介绍了 Grafana Scenes。经过 3 个月的 private preview，我们很高兴宣布 [Grafana Scenes](https://grafana.github.io/scenes/?pg=blog&plcmt=body-txt) 正式升级为 general availability。
 
 下面我们仔细看看 Grafana Scenes 如何丰富 Grafana 应用与插件开发体验。
 
@@ -29,15 +29,15 @@ Grafana Scenes 是一个前端库，让你可以毫不费力地扩展 Grafana，
 
 要完整理解 Grafana Scenes 的影响，先得弄清 Grafana 应用。
 
-Grafana 开箱就带很多优秀工具，但有时你会想在它已有能力之上叠加自己的功能。[Grafana 应用](/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)就是这样一种[插件类型](/docs/grafana/latest/developers/plugins/?pg=blog&plcmt=body-txt)。
+Grafana 开箱就带很多优秀工具，但有时你会想在它已有能力之上叠加自己的功能。[Grafana 应用](https://grafana.com/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)就是这样一种[插件类型](https://grafana.com/docs/grafana/latest/developers/plugins/?pg=blog&plcmt=body-txt)。
 
-应用超越了新的可视化或数据源，提供额外功能或与外部服务集成的能力。借助 Grafana 应用，你几乎可以在 Grafana 平台之上构建任何东西 —— 我们构建 Grafana 新功能时用的也是同样的结构。我们自己构建的一个 Grafana 应用例子是 [Synthetic Monitoring](/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) —— 作为 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 一部分提供的黑盒监控方案，让组织可以主动监控其 Web 应用与服务的性能与可用性。
+应用超越了新的可视化或数据源，提供额外功能或与外部服务集成的能力。借助 Grafana 应用，你几乎可以在 Grafana 平台之上构建任何东西 —— 我们构建 Grafana 新功能时用的也是同样的结构。我们自己构建的一个 Grafana 应用例子是 [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) —— 作为 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 一部分提供的黑盒监控方案，让组织可以主动监控其 Web 应用与服务的性能与可用性。
 
 有了 Grafana Scenes，扩展 Grafana 的可能性又被推得更远。
 
 ## 什么是 Grafana Scenes？
 
-Scenes 是一个前端库，在「基于 Grafana 构建」这件事上开启了前所未有的可能。它正是我们自己构建 Grafana 应用的方式 —— 过去几个月里，我们已经把这套方式用在了 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Synthetic Monitoring](/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud Frontend Observability](/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 等 Grafana 方案中。Grafana Labs 联合创始人、Grafana 的创造者 Torkel Ödegaard 最近分享了他使用 Scenes 的体验：
+Scenes 是一个前端库，在「基于 Grafana 构建」这件事上开启了前所未有的可能。它正是我们自己构建 Grafana 应用的方式 —— 过去几个月里，我们已经把这套方式用在了 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 等 Grafana 方案中。Grafana Labs 联合创始人、Grafana 的创造者 Torkel Ödegaard 最近分享了他使用 Scenes 的体验：
 
 周六早早起床，趁孩子醒来前写点 @grafana 代码。用 scenes 架构重写看板核心功能。太有趣了，一切都变得如此干净、简单。
 
@@ -94,9 +94,9 @@ const scene = new EmbeddedScene({
 
 Scenes 支持你熟悉的看板功能，包括：
 
-- [数据查询与转换](/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt)
-- [时间范围](/docs/grafana/latest/dashboards/use-dashboards/?pg=blog&plcmt=body-txt/#time-units-and-relative-ranges)与[变量管理](/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=blog&plcmt=body-txt)
-- [面板与数据可视化](/docs/grafana/latest/panels-visualizations/?pg=blog&plcmt=body-txt/)
+- [数据查询与转换](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt)
+- [时间范围](https://grafana.com/docs/grafana/latest/dashboards/use-dashboards/?pg=blog&plcmt=body-txt/#time-units-and-relative-ranges)与[变量管理](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=blog&plcmt=body-txt)
+- [面板与数据可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/?pg=blog&plcmt=body-txt/)
 - 灵活的布局选项
 
 用 Scenes 构建的应用还与 Grafana UI 和导航功能无缝集成，包括带 tab 的动态页面和下钻视图。
@@ -133,11 +133,11 @@ Scenes 是今后构建 Grafana 应用的方式。得益于其覆盖几乎所有�
 
 ## 上手
 
-想进一步了解 Grafana Scenes，请查阅我们的 [Scenes 文档](/developers/scenes/?pg=blog&plcmt=body-txt)，并观看 GrafanaCON 2023 点播场次「[How to build dynamic, customizable dashboards with Grafana Scenes](/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)」。近期的一期「[Grafana Office Hours](/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today&plcmt=in-text)」，以及我们 [Scenes 应用插件示例的 GitHub 仓库](https://github.com/grafana/grafana-plugin-examples/tree/main/examples/app-with-scenes)，也都是很好的资源。
+想进一步了解 Grafana Scenes，请查阅我们的 [Scenes 文档](https://grafana.com/developers/scenes/?pg=blog&plcmt=body-txt)，并观看 GrafanaCON 2023 点播场次「[How to build dynamic, customizable dashboards with Grafana Scenes](https://grafana.com/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)」。近期的一期「[Grafana Office Hours](https://grafana.com/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today&plcmt=in-text)」，以及我们 [Scenes 应用插件示例的 GitHub 仓库](https://github.com/grafana/grafana-plugin-examples/tree/main/examples/app-with-scenes)，也都是很好的资源。
 
 > 💡 **译注**：Grafana 插件分三类 —— panel（可视化）、datasource（数据源）与 app（应用）。app 插件能注册自己的页面、导航与后端资源，适合承载一整套功能（如 Synthetic Monitoring）。Scenes 是这类 app 插件的前端构建库，把「看板级」能力（查询、时间范围、变量、布局）以声明式 API 形式暴露出来。
 
-*上手 Grafana 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) —— 慷慨的永久免费套餐加上覆盖各种场景的付费方案。* *[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*上手 Grafana 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) —— 慷慨的永久免费套餐加上覆盖各种场景的付费方案。* *[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

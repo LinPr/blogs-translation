@@ -27,8 +27,7 @@ Swisscom 把网络资源管理做成了 GitOps：NetBox 是唯一事实源，Kub
 
 下图示意一次前缀申请的完整链路：
 
-{{< figure src="/images/posts/cncf/931-a-deep-dive-into-netbox-operator/01-claim-flow.svg"
-    caption="claim 模型：用户只声明意图，operator 查询 NetBox 选出合适的父前缀区间，再生成 Prefix CR 代表真正被占用的资源；父前缀在申请期间被 leaselocker 锁定。" >}}
+![claim 模型：用户只声明意图，operator 查询 NetBox 选出合适的父前缀区间，再生成 Prefix CR 代表真正被占用的资源；父前缀在申请期间被 leaselocker 锁定。](/images/posts/cncf/931-a-deep-dive-into-netbox-operator/01-claim-flow.svg)
 
 NetBox Operator 使用 Kubernetes 的「claim」模型来区分期望状态与实际状态。用户可以通过一个 claim 方便地表达高层意图，比如在某个父前缀里预留一个特定前缀。operator 随后查询 NetBox，找出最符合你要求的前缀。接着，Kubernetes 集群里会创建一个 Prefix CR（自定义资源），它代表由该 prefix claim CR 实际申请到的资源。同样地，IP 地址也可以通过相同机制从父前缀里申请。operator 使用 [leaselocker 库](https://github.com/swisscom/leaselocker)（灵感来自 [client-go](https://github.com/kubernetes/client-go)）提供分布式锁，避免「同一个资源被分配给不同 claim」的竞态条件。借助 leaselocker 库，父前缀会在资源预留完成之前一直处于锁定状态。
 

@@ -21,25 +21,25 @@
 
 ---
 
-用 Grafana Cloud，你就能做到这一点。在 Grafana Labs，我们支持对用户重要的任何数据源，多年来我们一直通过一个全托管的 CloudWatch 指标集成来[支持 AWS](/blog/2021/11/17/2021/11/17/grafana-aws-cloudwatch-integration/?pg=blog&plcmt=body-txt)。但现在，我们把这份支持提升到了另一个层次：更新后的体验大幅扩展了你可以在 Grafana Cloud 中监控的 AWS 服务数量。
+用 Grafana Cloud，你就能做到这一点。在 Grafana Labs，我们支持对用户重要的任何数据源，多年来我们一直通过一个全托管的 CloudWatch 指标集成来[支持 AWS](https://grafana.com/blog/2021/11/17/2021/11/17/grafana-aws-cloudwatch-integration/?pg=blog&plcmt=body-txt)。但现在，我们把这份支持提升到了另一个层次：更新后的体验大幅扩展了你可以在 Grafana Cloud 中监控的 AWS 服务数量。
 
 现在，你可以用 Grafana Cloud 连接 60 多个最流行的 AWS 服务，包括 EC2、Lambda、EBS、RDS、S3、ECS、ELB 与 Billing。我们还改进了你在我们的云中与这些服务交互的方式，给你一个统一入口来搭建与管理你的 AWS 可观测性策略。我们仔细看看这些令人兴奋的变化，以及它们如何帮助你更轻松地管理 AWS 环境。
 
 ## 为什么用 Grafana Cloud 做 AWS 可观测性
 
-当你的可观测性数据分散在许多系统里时，诊断与解决问题会很困难，这会导致更长的解决时间。我们会支持用户的基础设施与应用，无论它们在哪里、无论数据类型或来源，但我们相信你需要集中化的可观测性才能完整理解系统的状态。事实上，我们的 Grafana Labs 可观测性调查发现，已实现集中化可观测性的公司中有 83% [因此节省了时间或精力](/observability-survey-2023/?pg=blog&plcmt=body-txt)。
+当你的可观测性数据分散在许多系统里时，诊断与解决问题会很困难，这会导致更长的解决时间。我们会支持用户的基础设施与应用，无论它们在哪里、无论数据类型或来源，但我们相信你需要集中化的可观测性才能完整理解系统的状态。事实上，我们的 Grafana Labs 可观测性调查发现，已实现集中化可观测性的公司中有 83% [因此节省了时间或精力](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt)。
 
 许多组织已经在用 Grafana 监控其核心基础设施与服务，而这些新增与改进的 AWS 集成帮助用户把关键可观测性数据集中到一处，从而在问题出现时更容易排查。
 
-除了通过 AWS 集成可连接到 Grafana Cloud 的[不断增长的 AWS 服务目录](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/?pg=blog&plcmt=body-txt#services)之外，这套方案还有其他关键好处：
+除了通过 AWS 集成可连接到 Grafana Cloud 的[不断增长的 AWS 服务目录](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/?pg=blog&plcmt=body-txt#services)之外，这套方案还有其他关键好处：
 
 - **配置简单。** 我们遵循 [AWS 授予第三方访问权限的最佳实践](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html)，无需交换凭据。
-- **全托管后端。** 用 Grafana Cloud，你得到一个快速、[可扩展且无需你管理的后端](/products/cloud/?pg=blog&plcmt=body-txt)。
-- **支持 PromQL。** 用[原生 Prometheus 查询语言](/oss/prometheus/?pg=blog&plcmt=body-txt)——可观测性领域的事实标准——探索你的数据。
-- **基于资源的标签。** 按[资源标签](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/?pg=blog&plcmt=body-txt#querying-tag-data)查询你的 CloudWatch 指标数据。
-- **数据一致性。** 在同一个数据集上使用[一致语言做单次数据查询](/products/cloud/metrics/?pg=blog&plcmt=body-txt)。
+- **全托管后端。** 用 Grafana Cloud，你得到一个快速、[可扩展且无需你管理的后端](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。
+- **支持 PromQL。** 用[原生 Prometheus 查询语言](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)——可观测性领域的事实标准——探索你的数据。
+- **基于资源的标签。** 按[资源标签](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/?pg=blog&plcmt=body-txt#querying-tag-data)查询你的 CloudWatch 指标数据。
+- **数据一致性。** 在同一个数据集上使用[一致语言做单次数据查询](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt)。
 - **不限查询。** 而且没有速率限制。
-- **集中化。** 只依赖[一个监控工具](/grafana/?pg=blog&plcmt=body-txt)，并通过 Grafana 仪表盘与团队分享数据。
+- **集中化。** 只依赖[一个监控工具](https://grafana.com/grafana/?pg=blog&plcmt=body-txt)，并通过 Grafana 仪表盘与团队分享数据。
 - **基数管理（Cardinality management）。** 精确筛选到你需要的指标与统计，减少未使用的指标以提升效率。
 
 > 💡 **译注**：这里最不显眼、但技术上最重要的一条是「**no exchange of credentials required**（无需交换凭据）」。它和「配置简单」不是同一件事——它决定了这套集成在安全模型上的位置。值得把两种做法画出来对比：
@@ -105,7 +105,7 @@
 
 你可以在几分钟内开始在 Grafana Cloud 中监控你的 AWS 账号。按以下步骤上手即可。
 
-1. 登录你的 Grafana Cloud 账号。如果你没有，可以[今天就注册一个永久免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 登录你的 Grafana Cloud 账号。如果你没有，可以[今天就注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 导航到 **Connections** 页面，点击 **Add new connection**。
 3. 搜索 AWS，点击 **AWS** 卡片。
 4. 选择 **CloudWatch metrics** 选项。
@@ -128,9 +128,9 @@
 - 更精细的控制，让你能为每个服务定义不同的抓取间隔
 - 以及更多由 Grafana 仪表盘之力驱动的精选体验——比如用于理解 AWS 成本与用量的开箱即用视图
 
-想了解更多？注册一个 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号——我们有[慷慨的永久免费套餐](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)——今天就试用 AWS 集成。
+想了解更多？注册一个 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号——我们有[慷慨的永久免费套餐](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)——今天就试用 AWS 集成。
 
-你甚至可以通过 [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-anxuqzhheaoya) 获取 Grafana Cloud。现有的 AWS 客户只需点几下就能采购、部署并扩展全托管的 Grafana LGTM 可观测性栈（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责 Prometheus 指标）。通过 AWS Marketplace 购买，你还能享受简化、合并的账单，并且在大多数情况下可以用你的 AWS 消费承诺（commitment）来抵扣 Grafana Cloud 的采购。
+你甚至可以通过 [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-anxuqzhheaoya) 获取 Grafana Cloud。现有的 AWS 客户只需点几下就能采购、部署并扩展全托管的 Grafana LGTM 可观测性栈（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责 Prometheus 指标）。通过 AWS Marketplace 购买，你还能享受简化、合并的账单，并且在大多数情况下可以用你的 AWS 消费承诺（commitment）来抵扣 Grafana Cloud 的采购。
 
 如果你想监控某个 AWS 服务但在我们的集成列表里没看到，请发邮件到 [integrations@grafana.com](mailto:integrations@grafana.com) 申请将来加入。
 

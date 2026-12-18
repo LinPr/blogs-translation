@@ -83,7 +83,7 @@ Kubernetes 社区写了一篇关于这次弃用的[详细博客](https://blog.k8
 
 一个存在已久的、关于 exec probe 超时的缺陷已被修复，这个缺陷可能影响已有的 Pod 定义。在此修复之前，exec probe 不遵守 `timeoutSeconds` 字段：探针会无限期运行，即使超过了配置的截止时间，也要等到返回结果才结束。有了这项变更，如果没有指定值，将应用默认值 `1 秒`；如果某个探针耗时超过一秒，已有的 Pod 定义可能不再够用。本次修复同时引入了一个名为 `ExecProbeTimeout` 的特性门控，让集群运维者可以回到旧行为，但它会在后续版本中被锁定并移除。要回到旧行为，集群运维者应把该特性门控设为 `false`。
 
-关于配置探针的更多细节，请查看更新后的文档[配置探针](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes)。
+关于配置探针的更多细节，请查看更新后的文档[配置探针](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes)。
 
 > 💡 **译注**：这条比 dockershim 更容易踩坑，因为它改变的是「已经写好并且一直能跑」的 Pod 定义的行为。旧行为下 `timeoutSeconds` 对 exec probe 形同虚设，所以很多团队实际上依赖了「探针会一直等到出结果」这个副作用，比如把耗时十几秒的数据库健康检查塞进 exec probe。升级到 1.20 后这类探针会被 1 秒的默认超时打断，表现为 Pod 反复重启。正确做法是显式设置 `timeoutSeconds`，而不是靠 `ExecProbeTimeout=false` 续命——后者只是临时开关。
 

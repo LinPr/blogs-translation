@@ -17,7 +17,7 @@
 
 ## 导读
 
-我们很高兴推出专为 Apache CouchDB 打造的 [Grafana Cloud 集成](/solutions/apache-couchdb/monitor/?pg=blog&plcmt=body-txt)——它是一个 NoSQL 文档数据库，以基于 JSON 的文档格式存储数据。（全文分 3 个小节展开。）
+我们很高兴推出专为 Apache CouchDB 打造的 [Grafana Cloud 集成](https://grafana.com/solutions/apache-couchdb/monitor/?pg=blog&plcmt=body-txt)——它是一个 NoSQL 文档数据库，以基于 JSON 的文档格式存储数据。（全文分 3 个小节展开。）
 
 ---
 
@@ -27,11 +27,11 @@
 
 ## 如何用 Grafana Cloud 配置 Apache CouchDB 集成
 
-Apache CouchDB 集成利用 Apache CouchDB 内置的 Prometheus 指标端点，并使用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt)，让你在自己的环境中更容易运行它，并用单个 agent 与单份配置开始采集指标。要开始用 Grafana Cloud 监控你的 Apache CouchDB 集群，按以下简单步骤操作：
+Apache CouchDB 集成利用 Apache CouchDB 内置的 Prometheus 指标端点，并使用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，让你在自己的环境中更容易运行它，并用单个 agent 与单份配置开始采集指标。要开始用 Grafana Cloud 监控你的 Apache CouchDB 集群，按以下简单步骤操作：
 
-1. 使用 Apache CouchDB 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册永久免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 使用 Apache CouchDB 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册永久免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 在 Grafana Cloud 上的 Grafana 实例中，用左侧导航进入 Connections Console（**Home** > **Connections** > **Connect data**）。
-3. 安装 **Apache CouchDB Infrastructure Integration**，并配置 Grafana Agent 采集它的日志与指标。更多信息请参考我们关于[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)的文档。关于为该集成配置 Grafana Agent 的细节，请参考[相应文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-couchdb/?pg=blog&plcmt=body-txt)。
+3. 安装 **Apache CouchDB Infrastructure Integration**，并配置 Grafana Agent 采集它的日志与指标。更多信息请参考我们关于[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)的文档。关于为该集成配置 Grafana Agent 的细节，请参考[相应文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-couchdb/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：CouchDB 的 `/metrics` 端点默认**不一定开启**，而且它的指标命名自成一套（很多是 `couchdb_*` 前缀的计数器，而非 Prometheus 社区惯用的 `_total`/`_bucket` 组合）。这带来两个实操上的注意点：其一，`couchdb_request_time_seconds` 是 Summary 类型，因此会有 `_sum` 与 `_count` 两条伴随序列——计算平均延迟必须用 `rate(sum)/rate(count)`，直接用 `_sum` 会得到累计值，看着像「延迟无限增长」；其二，CouchDB 的集群健康不是靠 `up` 判断的，而是靠 `couchdb_couch_replicator_cluster_is_stable` 这个布尔指标（0/1），这正是下文告警特意提到「替代典型 `up` 指标」的原因。
 
@@ -109,7 +109,7 @@ Apache CouchDB Nodes 仪表盘以单节点为单位，提供 Overview 仪表盘�
 
 Grafana Cloud 的 Apache CouchDB 集成包含一组 10 条告警规则，用于帮助你监控 Apache CouchDB 部署。这些告警覆盖若干不同领域，例如集群健康、入站请求状态码，以及集群中各 CouchDB 实例内部的复制状态。
 
-下面这些告警是所包含内容的示例，完整清单见 [Apache CouchDB 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-couchdb/?pg=how-to-monitor-an-apache-couchdb-cluster-with-grafana-cloud&plcmt=in-text#alerts)。
+下面这些告警是所包含内容的示例，完整清单见 [Apache CouchDB 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-couchdb/?pg=how-to-monitor-an-apache-couchdb-cluster-with-grafana-cloud&plcmt=in-text#alerts)。
 
 **Apache CouchDB Unhealthy Cluster**
 
@@ -135,9 +135,9 @@ Grafana Cloud 的 Apache CouchDB 集成包含一组 10 条告警规则，用于�
 
 试试我们的 Apache CouchDB 集成，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道找到我们。
 
-如果你想监控更多环境，请看我们的[解决方案页面](/solutions/?pg=how-to-monitor-an-apache-couchdb-cluster-with-grafana-cloud&plcmt=in-text)，那里列出了你可以用 Grafana Cloud 可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)：在尽可能多的数据源与环境上提供一致的体验，我们也在持续扩展集成以满足社区的需求。
+如果你想监控更多环境，请看我们的[解决方案页面](https://grafana.com/solutions/?pg=how-to-monitor-an-apache-couchdb-cluster-with-grafana-cloud&plcmt=in-text)，那里列出了你可以用 Grafana Cloud 可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)：在尽可能多的数据源与环境上提供一致的体验，我们也在持续扩展集成以满足社区的需求。
 
-*Grafana Cloud 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

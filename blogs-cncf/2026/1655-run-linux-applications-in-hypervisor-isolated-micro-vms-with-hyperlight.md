@@ -33,8 +33,7 @@ Hyperlight 是一个库形式的虚拟机监视器（VMM）。它不像 QEMU 或
 
 下图是嵌入方、Hyperlight 库与 micro-VM 之间的边界关系：
 
-{{< figure src="/images/posts/cncf/1655-run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/01-embed-arch.svg"
-    caption="Hyperlight 作为库被链接进应用进程：应用通过 SDK 请求沙箱，库经宿主 hypervisor（KVM／MSHV／WHP／Hypervisor.framework）建出 micro-VM，宿主与客户机之间只有嵌入方显式声明的那几条 capability 通道。" >}}
+![Hyperlight 作为库被链接进应用进程：应用通过 SDK 请求沙箱，库经宿主 hypervisor（KVM／MSHV／WHP／Hypervisor.framework）建出 micro-VM，宿主与客户机之间只有嵌入方显式声明的那几条 capability 通道。](/images/posts/cncf/1655-run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/01-embed-arch.svg)
 
 你可能通过 `hyperlight-wasm` 和 `hyperlight-js` 了解 Hyperlight——它们在其中运行 WebAssembly 和 JavaScript，其 guest 是为 Hyperlight 专门构建的。本文讲的是这个家族的最新成员 [hyperlight-unikraft](https://github.com/hyperlight-dev/hyperlight-unikraft)，它运行未修改的 Linux 程序。
 
@@ -56,8 +55,7 @@ Python、Node.js 或 .NET 程序的启动延迟，很少是操作系统造成的
 
 每个运行时镜像都有一个小驱动，负责启动运行时，然后等待来自宿主的调用。当驱动停下来待命时，运行时已经完全启动并且空闲，`hluk` 就在这个点上取快照。项目可以加上自己的预热代码（`warm_exec = "import flask, pandas"`），这样快照里就带上了它用到的库。之后的运行直接恢复这个快照，只需几毫秒，而不是重新引导。
 
-{{< figure src="/images/posts/cncf/1655-run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/02-snapshot.svg"
-    caption="快照的取点决定了收益：冷路径只走一次（引导 + 预热），把「运行时已就绪」这一刻存进镜像，之后每次运行都走毫秒级恢复的热路径。" >}}
+![快照的取点决定了收益：冷路径只走一次（引导 + 预热），把「运行时已就绪」这一刻存进镜像，之后每次运行都走毫秒级恢复的热路径。](/images/posts/cncf/1655-run-linux-applications-in-hypervisor-isolated-micro-vms-with-hyperlight/02-snapshot.svg)
 
 加速幅度取决于运行时在启动阶段做了多少工作。下表是同一脚本在同一台机器上的中位实际耗时（一台 8 vCPU 的 Azure VM，在嵌套虚拟化下运行 KVM，`hluk` 0.20.1，2026 年 11 月），两边都计入进程启动时间（[benchmark harness 在 GitHub 上](https://github.com/danbugs/hluk-startup-bench)）：
 

@@ -42,7 +42,7 @@
 
 所以，如果你发现自己淹没在告警里，或者干脆对它们麻木了，这本身就是一个信号：有些东西需要改变。**是时候采取行动了。**
 
-请阅读 [Phuong Le](/authors/phuong-le/) 写的这篇出色文章 [Prometheus Alerting 101: Rules, Recording Rules, and Alertmanager](/blog/alerting-recording-rules-alertmanager/)，了解 VictoriaMetrics 生态中告警的基础知识。
+请阅读 [Phuong Le](https://victoriametrics.com/authors/phuong-le/) 写的这篇出色文章 [Prometheus Alerting 101: Rules, Recording Rules, and Alertmanager](https://victoriametrics.com/blog/alerting-recording-rules-alertmanager/)，了解 VictoriaMetrics 生态中告警的基础知识。
 本文余下部分将专注于改善告警体验的实用技巧。
 
 > 💡 **译注**：vmalert 的告警规则由 `alert`、`expr`、`for`、`keep_firing_for`、`labels`、`annotations` 六个主要字段构成。理解这些字段之间的相互作用是本文的核心：`for` 控制「持续多久才触发」，`keep_firing_for` 控制「多久后才恢复」，而 `expr` 的 lookbehind window 又决定了「能看见多久的数据」。三者配错，就会出现「永远触发」「来回抖动」或「漏报」这三类典型问题。
@@ -252,9 +252,9 @@ replay 的结果可以用 `Alerts history` dashboard 验证。
 
 VictoriaMetrics 生态提供了定义、测试和监控告警流程所需的全部工具。请参考以下资源：
 
-1. [Prometheus Alerting 101: Rules, Recording Rules, and Alertmanager](/blog/alerting-recording-rules-alertmanager/)
-2. [VictoriaMetrics Monitoring](/blog/victoriametrics-monitoring/)
-3. [Never-firing alerts: What are they and how to deal with them](/blog/never-firing-alerts/)
+1. [Prometheus Alerting 101: Rules, Recording Rules, and Alertmanager](https://victoriametrics.com/blog/alerting-recording-rules-alertmanager/)
+2. [VictoriaMetrics Monitoring](https://victoriametrics.com/blog/victoriametrics-monitoring/)
+3. [Never-firing alerts: What are they and how to deal with them](https://victoriametrics.com/blog/never-firing-alerts/)
 4. <https://docs.victoriametrics.com/victoriametrics/vmalert>
 5. <https://docs.victoriametrics.com/victoriametrics/vmalert-tool/>
 

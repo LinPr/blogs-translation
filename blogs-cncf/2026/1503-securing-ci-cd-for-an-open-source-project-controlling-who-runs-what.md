@@ -108,8 +108,7 @@ triggers:
 
 下图示意这个两段式 checkout 的数据流：
 
-{{< figure src="/images/posts/cncf/1503-securing-ci-cd-for-an-open-source-project-controlling-who-runs-what/01-two-phase-checkout.svg"
-    caption="可信半区（base 分支）提供脚本、composite action 与 CI 凭证；不可信半区（PR head）只作为 docker build 上下文，唯一的跨区通道是被校验过的运行时镜像引用。" >}}
+![可信半区（base 分支）提供脚本、composite action 与 CI 凭证；不可信半区（PR head）只作为 docker build 上下文，唯一的跨区通道是被校验过的运行时镜像引用。](/images/posts/cncf/1503-securing-ci-cd-for-an-open-source-project-controlling-who-runs-what/01-two-phase-checkout.svg)
 
 我们相当有规律地收到关于这个模式的漏洞报告。自动化扫描器和好意的研究员看到「`pull_request_target` 加第二次 checkout」就把它标成漏洞。一般情况下他们是对的。但在我们这个例子里，workflow 是被刻意设计成安全的：
 

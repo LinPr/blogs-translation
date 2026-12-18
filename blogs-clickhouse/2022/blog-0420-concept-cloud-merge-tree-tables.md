@@ -82,7 +82,7 @@ cloud 节点被选来承载云表各分片的副本。节点还会向 coordinato
 
 于是，这个复合结构形成了从分片键到若干副本服务器的映射。
 
-{{< figure src="/images/posts/clickhouse/blog-0420-concept-cloud-merge-tree-tables/01-flow.svg" caption="Cloud 表的两级映射：第一级按键范围把 [0,1) 二分出虚拟分片并把边界值存进 coordinator，第二级把每个虚拟分片映射到按机架与空闲空间选出的服务器副本。" >}}
+![Cloud 表的两级映射：第一级按键范围把 \[0,1) 二分出虚拟分片并把边界值存进 coordinator，第二级把每个虚拟分片映射到按机架与空闲空间选出的服务器副本。](/images/posts/clickhouse/blog-0420-concept-cloud-merge-tree-tables/01-flow.svg)
 
 这里假定在运行过程中，这个映射的两部分都可能变化。
 

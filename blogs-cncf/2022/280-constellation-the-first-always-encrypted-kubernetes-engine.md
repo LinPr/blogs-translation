@@ -48,8 +48,7 @@ CLI 让搭建 Constellation 集群变得简单。CLI 会用 Constellation 的节
 
 下图是这套结构的信任边界：
 
-{{< figure src="/images/posts/cncf/280-constellation-the-first-always-encrypted-kubernetes-engine/01-trust-boundary.svg"
-    caption="Constellation 的信任边界：整个节点（含 control plane）运行在 CVM 内，镜像签名发布到公共透明日志，节点通过 attestation 后才获得网络与存储加密所需的密钥。" >}}
+![Constellation 的信任边界：整个节点（含 control plane）运行在 CVM 内，镜像签名发布到公共透明日志，节点通过 attestation 后才获得网络与存储加密所需的密钥。](/images/posts/cncf/280-constellation-the-first-always-encrypted-kubernetes-engine/01-trust-boundary.svg)
 
 ### 集群 attestation / 验证
 

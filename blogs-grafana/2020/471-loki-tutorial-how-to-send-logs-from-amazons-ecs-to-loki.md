@@ -22,13 +22,13 @@
 
 Elastic Container Service（[ECS](https://aws.amazon.com/ecs/)）是 Amazon 提供的全托管容器编排服务。配合 [Fargate](https://aws.amazon.com/fargate/)——Amazon 面向容器的无服务器计算引擎——你可以在不自行准备计算资源的情况下运行容器工作负载。
 
-但这些工作负载的所有日志和元数据，要怎么集中起来统一查询呢？这就要请出 Loki，Grafana Labs 的日志聚合系统，它已经被证明可以[提升性能](/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)、[降低成本](/blog/2019/11/19/how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)。
+但这些工作负载的所有日志和元数据，要怎么集中起来统一查询呢？这就要请出 Loki，Grafana Labs 的日志聚合系统，它已经被证明可以[提升性能](https://grafana.com/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)、[降低成本](https://grafana.com/blog/2019/11/19/how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)。
 
-本教程会教你如何利用 [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) 这个 AWS 日志路由器，把日志和工作负载元数据转发到一个 [Loki](/oss/loki/?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 实例。
+本教程会教你如何利用 [FireLens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html) 这个 AWS 日志路由器，把日志和工作负载元数据转发到一个 [Loki](https://grafana.com/oss/loki/?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 实例。
 
-最终效果是：你可以用 [Grafana](/grafana/?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 在[一个地方查询所有日志](https://github.com/grafana/loki/pull/2331)。
+最终效果是：你可以用 [Grafana](https://grafana.com/grafana/?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 在[一个地方查询所有日志](https://github.com/grafana/loki/pull/2331)。
 
-如果你用的是 [Promtail agent](/docs/loki/latest/clients/promtail?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)，可以看我之前的两篇教程：如何在 [AWS EC2](/blog/2020/07/13/loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 实例上、以及如何在 [AWS EKS](/blog/2020/07/21/loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 上部署 Promtail。
+如果你用的是 [Promtail agent](https://grafana.com/docs/loki/latest/clients/promtail?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)，可以看我之前的两篇教程：如何在 [AWS EC2](https://grafana.com/blog/2020/07/13/loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 实例上、以及如何在 [AWS EKS](https://grafana.com/blog/2020/07/21/loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 上部署 Promtail。
 
 本文会涵盖：- [前置条件](#前置条件) - [创建 ECS 集群](#创建-ecs-集群) - [编写任务定义](#编写任务定义) - [运行服务](#运行服务)
 
@@ -36,7 +36,7 @@ Elastic Container Service（[ECS](https://aws.amazon.com/ecs/)）是 Amazon 提�
 
 开始之前你需要：- [AWS CLI](https://aws.amazon.com/cli/) 已配置好（执行 `aws configure`）。- 一个已经配好 Loki 数据源的 Grafana 实例。- VPC 中一个可以从互联网路由到的子网。（如果需要创建，按[这些步骤](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-subnets-commands-example.html)操作。）- 为容器准备一个自选的安全组。（如果需要创建，按[这些步骤](https://docs.aws.amazon.com/cli/latest/userguide/cli-services-ec2-sg.html)操作。）
 
-为简化起见，我们会使用 Grafana Cloud 的 Loki 与 Grafana 实例（可以领取 [Grafana Cloud Loki](/products/cloud/?pg=blog&cta=loki-ECS-tutorial&plcmt=in-text) 的 30 天免费试用），不过如果你跑的是自己部署的开源版 Loki 和 Grafana，所有步骤同样适用。
+为简化起见，我们会使用 Grafana Cloud 的 Loki 与 Grafana 实例（可以领取 [Grafana Cloud Loki](https://grafana.com/products/cloud/?pg=blog&cta=loki-ECS-tutorial&plcmt=in-text) 的 30 天免费试用），不过如果你跑的是自己部署的开源版 Loki 和 Grafana，所有步骤同样适用。
 
 ## 创建 ECS 集群
 
@@ -129,7 +129,7 @@ curl https://raw.githubusercontent.com/grafana/loki/master/docs/aws/ecs/ecs-task
 },
 ```
 
-`log_router` 容器的镜像就是 [fluentbit Loki docker 镜像](https://hub.docker.com/r/grafana/fluent-bit-plugin-loki)，里面预装了 Loki 插件。可以看到，`firelensConfiguration` 的 type 设为 `fluentbit`，我们还加了 `options` 来启用 ECS 日志元数据。这在用 Loki 的 [LogQL](/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 标签匹配器查询日志时很有用。
+`log_router` 容器的镜像就是 [fluentbit Loki docker 镜像](https://hub.docker.com/r/grafana/fluent-bit-plugin-loki)，里面预装了 Loki 插件。可以看到，`firelensConfiguration` 的 type 设为 `fluentbit`，我们还加了 `options` 来启用 ECS 日志元数据。这在用 Loki 的 [LogQL](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 标签匹配器查询日志时很有用。
 
 > `logConfiguration` 主要是为了调试 fluentbit 容器用的，测试和配置结束后完全可以删掉这部分。
 
@@ -158,7 +158,7 @@ curl https://raw.githubusercontent.com/grafana/loki/master/docs/aws/ecs/ecs-task
 
 第二个容器是我们的 `sample-app`，一个简单的 [alpine](https://hub.docker.com/_/alpin) 容器，往 stdout 打印欢迎信息。为了把这些日志送到 Loki，我们把它的日志驱动配置成 `awsfirelens`。
 
-接下来请把 `Url` 属性换成本人的 [GrafanaCloud](/auth/sign-up/create-user?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 凭证。可以在[账号](/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)的 Loki 实例页面里找到它们。如果你跑的是自己的 Loki 实例，则整体替换这个 URL（例如 `http://my-loki.com:3100/loki/api/v1/push`）。
+接下来请把 `Url` 属性换成本人的 [GrafanaCloud](https://grafana.com/auth/sign-up/create-user?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 凭证。可以在[账号](https://grafana.com/?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)的 Loki 实例页面里找到它们。如果你跑的是自己的 Loki 实例，则整体替换这个 URL（例如 `http://my-loki.com:3100/loki/api/v1/push`）。
 
 `logConfiguration` 里所有的 `options` 都会被自动翻译成 [fluentbit 的 output 配置](https://fluentbit.io/documentation/0.14/output)。比如上面的 options 会产生这样一段 fluent bit `OUTPUT` 配置：
 
@@ -173,7 +173,7 @@ curl https://raw.githubusercontent.com/grafana/loki/master/docs/aws/ecs/ecs-task
     LineFormat key_value
 ```
 
-这段 `OUTPUT` 配置会把日志转发到 [GrafanaCloud](/auth/sign-up/create-user?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 的 Loki。想深入了解这些选项，一定要读 [Loki output 的文档](https://github.com/grafana/loki/tree/master/cmd/fluent-bit)。我们保留了 `container_name`、`ecs_task_definition`、`source` 和 `ecs_cluster` 这几个有意思也有用的标签，你也可以通过 `Labels` 选项静态地再加一些。
+这段 `OUTPUT` 配置会把日志转发到 [GrafanaCloud](https://grafana.com/auth/sign-up/create-user?isource=blog&pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text) 的 Loki。想深入了解这些选项，一定要读 [Loki output 的文档](https://github.com/grafana/loki/tree/master/cmd/fluent-bit)。我们保留了 `container_name`、`ecs_task_definition`、`source` 和 `ecs_cluster` 这几个有意思也有用的标签，你也可以通过 `Labels` 选项静态地再加一些。
 
 > 如果你想在一个任务里跑多个容器，它们都需要各自的 `logConfiguration` 段。这正好给了你按容器加不同标签的机会。
 
@@ -217,7 +217,7 @@ aws ecs create-service --cluster ecs-firelens-cluster \
 
 > 一定要启用公网 IP（`assignPublicIp`），否则 ECS 连不上互联网，也就无法拉取外部 docker 镜像。
 
-{{< figure src="/images/posts/grafana/471-loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki/01-flow.svg" caption="ECS 任务内的日志路径：业务容器把 stdout 交给 awsfirelens 驱动，同一任务里的 log_router 用 Fluent Bit 的 Loki 插件把日志 push 到 Loki，Grafana 再从 Loki 数据源查询。" >}}
+![ECS 任务内的日志路径：业务容器把 stdout 交给 awsfirelens 驱动，同一任务里的 log_router 用 Fluent Bit 的 Loki 插件把日志 push 到 Loki，Grafana 再从 Loki 数据源查询。](/images/posts/grafana/471-loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki/01-flow.svg)
 
 现在可以打开 ECS 控制台了，应该能看到任务正在运行。接着打开 Grafana，用 Loki 数据源进入 Explore 查看任务日志。输入查询 `{job="firelens"}`，你就应该看到 `sample-app` 的日志，如下所示。
 
@@ -225,7 +225,7 @@ aws ecs create-service --cluster ecs-firelens-cluster \
 
 用 `Log Labels` 下拉框，你可以借助 ECS 元数据发现自己的工作负载，展开某条日志也能看到这些元数据。
 
-就是这样！记得去看看 [LogQL](/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)，了解一下 Loki 这套强大的查询语言。
+就是这样！记得去看看 [LogQL](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki&plcmt=in-text)，了解一下 Loki 这套强大的查询语言。
 
 ## 总结
 

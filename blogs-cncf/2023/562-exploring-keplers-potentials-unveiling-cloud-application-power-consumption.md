@@ -43,8 +43,7 @@ Kepler 通过 BPF 程序采集的进程 ID（PID）信息来判断某个进程�
 
 下图示意 Kepler 的数据采集与聚合路径：
 
-{{< figure src="/images/posts/cncf/562-exploring-keplers-potentials-unveiling-cloud-application-power-consumption/01-kepler-architecture.svg"
-    caption="Kepler 的数据路径：BPF 取进程资源利用率，节点组件提供实时功耗，Ratio Power 模型按占比拆分后逐级聚合到容器与 Pod，最终由 Prometheus 存储。" >}}
+![Kepler 的数据路径：BPF 取进程资源利用率，节点组件提供实时功耗，Ratio Power 模型按占比拆分后逐级聚合到容器与 Pod，最终由 Prometheus 存储。](/images/posts/cncf/562-exploring-keplers-potentials-unveiling-cloud-application-power-consumption/01-kepler-architecture.svg)
 
 ## 采集系统功耗——VM 与 BM 之别
 
@@ -68,8 +67,7 @@ Model Server 使用来自某个特定裸金属节点的 Prometheus 指标来训�
 
 现在我们深入看 Model Server 训练功耗模型的流水线过程。下图展示了创建这些模型所涉及的步骤。一切从通过各类查询从 Prometheus 采集数据开始。这些数据包含来自节点的功耗相关指标，其 source 标签标明 RAPL 这类组件以及来自 ACPI 的平台功耗，还包含 CPU 型号与架构这类节点规格。此外，它还会采集与节点、容器以及 OS/系统后台进程的资源利用率相关的指标。数据采集之后，下一步是数据提取。数据提取涉及用 Prometheus 的 *irate* 与 *rate* 这类函数，把 counter 指标转换成带每秒值的 gauge 指标——这些函数可以按指定区间对数据做平滑。我们把这个数据集称为 absolute data（绝对数据），因为它同时包含动态功耗与空闲功耗，以及所有进程聚合后的资源利用率。
 
-{{< figure src="/images/posts/cncf/562-exploring-keplers-potentials-unveiling-cloud-application-power-consumption/02-training-pipeline.svg"
-    caption="功耗模型的训练流水线：从 Prometheus 取数，counter 转 gauge，用 isolator 剥离空闲与后台功耗，归一化后以多种回归算法训练，取均方误差最小者发布到 GitHub。" >}}
+![功耗模型的训练流水线：从 Prometheus 取数，counter 转 gauge，用 isolator 剥离空闲与后台功耗，归一化后以多种回归算法训练，取均方误差最小者发布到 GitHub。](/images/posts/cncf/562-exploring-keplers-potentials-unveiling-cloud-application-power-consumption/02-training-pipeline.svg)
 
 在完成 gauge 指标提取之后，出于训练目的，动态功耗会从绝对数据中被隔离出来。因此，在数据隔离之后创建的模型被称为动态功耗模型（DynPower）。请注意，不进行这种数据隔离而创建的模型被称为绝对功耗模型（AbsPower），它估算的是绝对功耗：空闲 + 动态功耗。使用动态功耗模型的好处是估算动态功耗的精度更好。
 

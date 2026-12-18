@@ -43,13 +43,13 @@
 
 下图示意 Pod 级信封与容器级 request 的嵌套关系：
 
-{{< figure src="/images/posts/kubernetes/677-kubernetes-v1-34-pod-level-resources/01-pod-envelope.svg" caption="Pod 级 limits 是所有容器合计用量的绝对上限，Pod 级 requests 决定调度与 QoS；容器级 request 只在信封内部充当资源竞争时的优先级排序。" >}}
+![Pod 级 limits 是所有容器合计用量的绝对上限，Pod 级 requests 决定调度与 QoS；容器级 request 只在信封内部充当资源竞争时的优先级排序。](/images/posts/kubernetes/677-kubernetes-v1-34-pod-level-resources/01-pod-envelope.svg)
 
 > 💡 **译注**：为什么要让 Pod 级优先，而不是「取两者较大值」？因为这两种声明回答的是不同问题：Pod 级 limit 回答「这个 Pod 最多可以从节点拿走多少」，容器级 request 回答「Pod 内部资源紧张时谁先被满足」。如果按最大值合并，只要有人在某个容器上写了很高的 limit，就等于悄悄抬高了整 Pod 的天花板，管理员基于 Pod 级设置的整体边界就失效了。所以 Kubernetes 选择「Pod 级即真理」，容器级只在信封内做相对排序——这也解释了为什么原地修改 Pod 级资源会被直接拒绝：那等于在运行中重画边界。
 
 ## 如何为整个 Pod 指定资源
 
-使用 `PodLevelResources` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/) 要求所有集群组件都运行 Kubernetes v1.34 或更高版本，包括控制面和每个节点。该特性门控处于 Beta，在 v1.34 中默认启用。
+使用 `PodLevelResources` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) 要求所有集群组件都运行 Kubernetes v1.34 或更高版本，包括控制面和每个节点。该特性门控处于 Beta，在 v1.34 中默认启用。
 
 ### 示例 manifest
 
@@ -131,14 +131,14 @@ spec:
 
 ## 限制
 
-- 首先要说明：[原地调整](/docs/concepts/workloads/pods/#pod-update-and-replacement) Pod 级资源在 Kubernetes v1.34（及更早版本）中**不受支持**。尝试修改运行中 Pod 的*Pod 级*资源 limits 或 requests 会返回错误：该调整被拒绝。v1.34 的 Pod 级资源实现侧重于允许在初始声明时给出一个适用于**整个 Pod** 的整体资源信封。这与原地 Pod 调整（in-place pod resize）是两回事——后者（尽管名字容易让人误解）允许你在*运行中*的 Pod 内动态调整*容器*的资源 requests 和 limits，并且可能不需要重启容器。原地调整本身也还不是稳定特性，它在 v1.33 进入 Beta。
+- 首先要说明：[原地调整](https://kubernetes.io/docs/concepts/workloads/pods/#pod-update-and-replacement) Pod 级资源在 Kubernetes v1.34（及更早版本）中**不受支持**。尝试修改运行中 Pod 的*Pod 级*资源 limits 或 requests 会返回错误：该调整被拒绝。v1.34 的 Pod 级资源实现侧重于允许在初始声明时给出一个适用于**整个 Pod** 的整体资源信封。这与原地 Pod 调整（in-place pod resize）是两回事——后者（尽管名字容易让人误解）允许你在*运行中*的 Pod 内动态调整*容器*的资源 requests 和 limits，并且可能不需要重启容器。原地调整本身也还不是稳定特性，它在 v1.33 进入 Beta。
 - 只有 CPU、memory 和 hugepages 资源可以在 Pod 级指定。
 - Windows Pod 不支持 Pod 级资源。如果 Pod spec 显式以 Windows 为目标（例如设置了 `spec.os.name: "windows"`），API server 会在校验阶段拒绝该 Pod。如果 Pod 未显式标记为 Windows，但被调度到了 Windows 节点（例如通过 nodeSelector），该 Windows 节点上的 kubelet 会在准入过程中拒绝这个 Pod。
 - Topology Manager、Memory Manager 和 CPU Manager 不会依据 Pod 级资源来做 Pod 与容器的对齐，因为这些资源管理器目前不支持 Pod 级资源。
 
 #### 上手与反馈
 
-准备好探索 *Pod 级资源*特性了吗？你需要一个运行 1.34 或更高版本的 Kubernetes 集群。记得在控制面和所有节点上启用 `PodLevelResources` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+准备好探索 *Pod 级资源*特性了吗？你需要一个运行 1.34 或更高版本的 Kubernetes 集群。记得在控制面和所有节点上启用 `PodLevelResources` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 在这个特性走向 Beta 的过程中，你的反馈非常宝贵。请通过 Kubernetes 的标准沟通渠道报告问题或分享使用体验：
 

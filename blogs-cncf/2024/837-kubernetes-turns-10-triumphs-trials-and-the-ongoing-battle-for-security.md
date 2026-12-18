@@ -53,8 +53,7 @@ Kubernetes 也经历过不少备受关注的 bug。其中值得注意的漏洞�
 
 把上文这几条实践按攻击者的推进顺序排开，它们各自守的是不同关卡，缺一层就会留下一段可通行的路径：
 
-{{< figure src="/images/posts/cncf/837-kubernetes-turns-10-triumphs-trials-and-the-ongoing-battle-for-security/01-defense-layers.svg"
-    caption="沿攻击者路径排列的四道控制点：拿到凭证（RBAC）→ 建 Pod（准入）→ 拉镜像（供应链扫描）→ 横向移动（网络策略），每一层都是一次拦截机会。" >}}
+![沿攻击者路径排列的四道控制点：拿到凭证（RBAC）→ 建 Pod（准入）→ 拉镜像（供应链扫描）→ 横向移动（网络策略），每一层都是一次拦截机会。](/images/posts/cncf/837-kubernetes-turns-10-triumphs-trials-and-the-ongoing-battle-for-security/01-defense-layers.svg)
 
 ### Kubernetes 安全的未来
 

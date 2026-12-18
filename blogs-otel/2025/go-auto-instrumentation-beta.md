@@ -19,7 +19,7 @@ OpenTelemetry 社区宣布 Go 自动仪表化项目进入 Beta 阶段；该项�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

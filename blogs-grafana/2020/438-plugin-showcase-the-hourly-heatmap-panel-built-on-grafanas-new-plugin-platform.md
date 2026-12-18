@@ -39,7 +39,7 @@
 
 下图对比两种面板的坐标轴语义：
 
-{{< figure src="/images/posts/grafana/438-plugin-showcase-the-hourly-heatmap-panel-built-on-grafanas-new-plugin-platform/01-axis-compare.svg" caption="内置 heatmap 的 Y 轴是数值分桶区间，横轴为时间；Hourly heatmap 把 Y 轴换成一天中的小时、X 轴换成日期，于是「每天几点流量高」直接成为可读的二维图。" >}}
+![内置 heatmap 的 Y 轴是数值分桶区间，横轴为时间；Hourly heatmap 把 Y 轴换成一天中的小时、X 轴换成日期，于是「每天几点流量高」直接成为可读的二维图。](/images/posts/grafana/438-plugin-showcase-the-hourly-heatmap-panel-built-on-grafanas-new-plugin-platform/01-axis-compare.svg)
 
 让我展示一下具体含义。下图是一个用最近 7 天数据绘制的 hourly heatmap 示例。偏暖的颜色表示流量更高，偏冷的颜色表示流量较低。
 

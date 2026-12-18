@@ -16,14 +16,14 @@
 
 ## 导读
 
-OpenTelemetry Collector 的 [`kubeletstats`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.127.0/receiver/kubeletstatsreceiver/README.md) receiver 是收集 Kubernetes 节点、Pod 和容器指标的关键组件。为提高指标准确性并遵循 [OpenTelemetry 语义约定](/docs/specs/semconv/general/naming/#instrument-naming)， 我们正在更新 CPU 指标的命名和输出方式。（全文分 7 个小节展开。）
+OpenTelemetry Collector 的 [`kubeletstats`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.127.0/receiver/kubeletstatsreceiver/README.md) receiver 是收集 Kubernetes 节点、Pod 和容器指标的关键组件。为提高指标准确性并遵循 [OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/general/naming/#instrument-naming)， 我们正在更新 CPU 指标的命名和输出方式。（全文分 7 个小节展开。）
 
 ---
 
 OpenTelemetry Collector 的
 [`kubeletstats`](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.127.0/receiver/kubeletstatsreceiver/README.md)
 receiver 是收集 Kubernetes 节点、Pod 和容器指标的关键组件。为提高指标准确性并遵循
-[OpenTelemetry 语义约定](/docs/specs/semconv/general/naming/#instrument-naming)，
+[OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/general/naming/#instrument-naming)，
 我们正在更新 CPU 指标的命名和输出方式。
 
 本篇博客解释了此变更背后的动机、对用户的影响、为此变更引入的 feature gate 的作用，以及迁移指导。
@@ -44,7 +44,7 @@ receiver 输出的 CPU 指标以 `.cpu.utilization` 标记，例如：
 字段，该字段是 CPU 使用量的绝对度量（以纳核为单位）。
 
 术语 _utilization（利用率）_ 通常指一个相对指标，一般表示为已用 CPU 与总 CPU 容量或限制的比率或百分比。对绝对使用量值使用 `.cpu.utilization` 违反了
-[语义约定](/docs/specs/semconv/general/naming/#instrument-naming)，
+[语义约定](https://opentelemetry.io/docs/specs/semconv/general/naming/#instrument-naming)，
 可能误导用户和期望利用率指标为相对值的工具。
 
 ## 变更了什么？
@@ -112,7 +112,7 @@ receiver 输出的 CPU 指标以 `.cpu.utilization` 标记，例如：
 - [PR #35139 - 引入 `.cpu.usage` 指标和 feature gate（alpha）](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/35139)
 - [PR #39488 - 将 feature gate 提升至 beta 并默认启用](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/39488)
 - [Issue #39650 - 将 feature gate 推进到稳定的计划](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/39650)
-- [OpenTelemetry 指标语义约定](/docs/specs/semconv/general/metrics/)
+- [OpenTelemetry 指标语义约定](https://opentelemetry.io/docs/specs/semconv/general/metrics/)
 - [Kubernetes Kubelet Stats API](https://pkg.go.dev/k8s.io/kubernetes@v1.19.16/pkg/kubelet/apis/stats/v1alpha1)
 
 ## 结语

@@ -55,7 +55,7 @@ Prometheus 是 CNCF 使用最广泛的项目之一，提供云原生监控系统
 
 两次评估的 Source 与 Build 部分结论一致，差别只出现在 Provenance 这一栏：
 
-{{< figure src="/images/posts/cncf/380-building-secure-software-supply-chains-in-cncf-with-slsa-assessments/01-levels.svg" caption="同一次评估中 Argo CD 与 Prometheus 的得分差异：差距不在源码与构建，而在发布产物缺少 provenance。" >}}
+![同一次评估中 Argo CD 与 Prometheus 的得分差异：差距不在源码与构建，而在发布产物缺少 provenance。](/images/posts/cncf/380-building-secure-software-supply-chains-in-cncf-with-slsa-assessments/01-levels.svg)
 
 > 💡 **译注**：为什么签名不够、还要 provenance？签名只回答「这个包是谁发布的」，它给的是**发布者身份**；provenance 回答的是「这个包是怎么被构建出来的」，它给的是**构建过程**。攻击者完全可以拿一个被植入后门的包，用维护者的合法密钥签名发布——签名验证会通过，但 provenance 会暴露构建来源不对（不是来自预期的仓库、预期的 CI、预期的提交）。所以 SLSA 把 provenance 单列为一部分评分，而不是把它当作签名的附属品；Prometheus 拿到 Level 3 / Level 3 / Level 0 这个组合，正是「流程可信、产物不可追溯」的典型画像。
 

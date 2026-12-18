@@ -17,11 +17,11 @@
 
 ## 导读
 
-2025 年第三季度对 [VictoriaMetrics Cloud](/products/cloud/) 来说是忙碌的一个季度！ 我们在全球范围扩张、打磨用户体验、引入新的企业级调试工具，并交付更聪明的告警，帮助用户充分利用他们的可观测性数据。（全文分 8 个小节展开。）
+2025 年第三季度对 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 来说是忙碌的一个季度！ 我们在全球范围扩张、打磨用户体验、引入新的企业级调试工具，并交付更聪明的告警，帮助用户充分利用他们的可观测性数据。（全文分 8 个小节展开。）
 
 ---
 
-2025 年第三季度对 [VictoriaMetrics Cloud](/products/cloud/) 来说是忙碌的一个季度！
+2025 年第三季度对 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 来说是忙碌的一个季度！
 我们在全球范围扩张、打磨用户体验、引入新的企业级调试工具，并交付更聪明的告警，帮助用户充分利用他们的可观测性数据。
 
 如果你错过了我们的**季度直播更新（Quarterly Live Update）**，不用担心！可以在这里观看完整录像：
@@ -33,7 +33,7 @@
 正如最近公布的，VictoriaMetrics Cloud 现在已在 **Asia-Pacific（ap-southeast-1）** 区域可用。
 这意味着该区域的用户能获得更快的性能与更低的延迟，同时享有你已熟悉的 VictoriaMetrics Cloud 的可靠性与可扩展性。
 
-阅读完整公告请见[专门的博客文章](/blog/cloud-new-region-ap-southeast-1/)，或直接启动你的 VictoriaMetrics Cloud 部署：
+阅读完整公告请见[专门的博客文章](https://victoriametrics.com/blog/cloud-new-region-ap-southeast-1/)，或直接启动你的 VictoriaMetrics Cloud 部署：
 
 这对在亚洲拥有基础设施、应用（甚至自己的用户！）的用户很重要。我们刚刚消除了不必要的网络往返与数据传输开销，有助于：
 
@@ -43,7 +43,7 @@
 如果你已经是 VictoriaMetrics Cloud 用户，现在可以通过控制台（区域选择器）在 ap-southeast-1（Singapore）启动新部署。
 如果你正在评估 VictoriaMetrics Cloud，可以直接[注册](https://console.victoriametrics.cloud/signUp)，在免费一个月内测试我们的性能。
 
-当然，如果你希望我们扩张到更多区域，请[联系我们](/contact-us/)告诉我们！你的需求会帮助指导我们的路线图。
+当然，如果你希望我们扩张到更多区域，请[联系我们](https://victoriametrics.com/contact-us/)告诉我们！你的需求会帮助指导我们的路线图。
 
 下图示意新区域对数据路径的缩短：
 
@@ -142,7 +142,7 @@ VictoriaMetrics Cloud 会自动管理你的部署，但**保持在所选 tier �
 - **Prometheus 3.0 MetricsQL 支持** —— 包括带引号的 label 名称
 - **适配紧凑屏幕分辨率的新样式**
 - **VM Single 的 API：**启用了 `log_new_series` 以跟踪新序列、定位 churn 来源
-- **常规安全更新**，包括如[此前公告](/blog/q2-2025-whats-new-victoriametrics-cloud/#important-update-tls-versions-support-change)所述的 **TLS 1.0 与 1.1 弃用**
+- **常规安全更新**，包括如[此前公告](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/#important-update-tls-versions-support-change)所述的 **TLS 1.0 与 1.1 弃用**
 
 ---
 

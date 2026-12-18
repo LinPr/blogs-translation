@@ -20,7 +20,7 @@
 
 ---
 
-在 6 月的 GrafanaCONline 上，我们聊过 [Grafana Labs 的机器学习未来](/go/grafanaconline/2021/machine-learning/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)。四个月后，我们很高兴地推出面向 [Grafana Cloud](/products/cloud/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text) 的 Grafana Machine Learning，首个能力是指标预测。Pro 或 Advanced 套餐的所有客户现在就可以使用。如果你还没在用 Grafana Cloud，可以[在这里注册 14 天的 Grafana Cloud Pro 免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+在 6 月的 GrafanaCONline 上，我们聊过 [Grafana Labs 的机器学习未来](https://grafana.com/go/grafanaconline/2021/machine-learning/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)。四个月后，我们很高兴地推出面向 [Grafana Cloud](https://grafana.com/products/cloud/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text) 的 Grafana Machine Learning，首个能力是指标预测。Pro 或 Advanced 套餐的所有客户现在就可以使用。如果你还没在用 Grafana Cloud，可以[在这里注册 14 天的 Grafana Cloud Pro 免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 这篇文章里，我们会过一遍 Grafana Machine Learning 的几个用例和真实案例。
 
@@ -72,7 +72,7 @@ MediaKind 是全球媒体技术与服务的变革引领者。它的使命是与�
 
 ### 要花多少钱？
 
-如果你保持在（相当宽裕的）免费配额之内，不需要额外付费。对确实想大规模上量的客户，我们乐意坐下来谈。请[联系我们](/contact?about=grafana-cloud&topic=volume-pricing&value=volume%2Bbased%2Bpricing%2Binquiry&pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)，或联系你的客户经理、支持工程师、技术客户经理。
+如果你保持在（相当宽裕的）免费配额之内，不需要额外付费。对确实想大规模上量的客户，我们乐意坐下来谈。请[联系我们](https://grafana.com/contact?about=grafana-cloud&topic=volume-pricing&value=volume%2Bbased%2Bpricing%2Binquiry&pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)，或联系你的客户经理、支持工程师、技术客户经理。
 
 ### 如果我在用 Grafana Cloud 免费套餐呢？
 
@@ -82,10 +82,10 @@ MediaKind 是全球媒体技术与服务的变革引领者。它的使命是与�
 
 看指标预测最好的方式，就是真的去预测几个指标！
 
-打开你的 [Grafana Cloud](/products/cloud/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text) 实例，在左侧导航里找 Machine Learning 图标即可开始。
+打开你的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text) 实例，在左侧导航里找 Machine Learning 图标即可开始。
 
-- 你也可以跟着[「入门」教程](/docs/grafana-cloud/machine-learning/tutorial/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)看 Machine Learning 实际跑起来。
-- 欢迎[阅读 Machine Learning 文档](/docs/grafana-cloud/machine-learning/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)了解更多。
+- 你也可以跟着[「入门」教程](https://grafana.com/docs/grafana-cloud/machine-learning/tutorial/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)看 Machine Learning 实际跑起来。
+- 欢迎[阅读 Machine Learning 文档](https://grafana.com/docs/grafana-cloud/machine-learning/?pg=introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting&plcmt=in-text)了解更多。
 
 ## 来聊聊
 

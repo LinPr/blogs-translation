@@ -23,7 +23,7 @@
 
 现代运行时安全对于理解复杂系统、检测并防御攻击至关重要，在快速演进的云原生架构中尤其如此。然而对许多安全团队来说，实现对运行时风险的深度可见性仍然是一个移动靶。
 
-为应对这一挑战，Grafana Labs 与 [Miggo Security](https://www.miggo.io/)——AI 驱动的运行时安全与应用检测响应（ADR）领域的领导者——合作推出了一套联合方案，在不承担典型运行时成本的前提下交付基于证据的运行时安全。该方案直接构建在 [Grafana Cloud](/products/cloud/?pg=grafana-cloud-and-miggo-for-runtime-protection&plcmt=in-text) 中已有的生产遥测之上，帮助组织判断什么真正暴露了、生产环境实际执行了什么，以及哪些漏洞构成真实、可利用的风险。最重要的是，它不需要重复插桩，也不引入额外运营开销。
+为应对这一挑战，Grafana Labs 与 [Miggo Security](https://www.miggo.io/)——AI 驱动的运行时安全与应用检测响应（ADR）领域的领导者——合作推出了一套联合方案，在不承担典型运行时成本的前提下交付基于证据的运行时安全。该方案直接构建在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-cloud-and-miggo-for-runtime-protection&plcmt=in-text) 中已有的生产遥测之上，帮助组织判断什么真正暴露了、生产环境实际执行了什么，以及哪些漏洞构成真实、可利用的风险。最重要的是，它不需要重复插桩，也不引入额外运营开销。
 
 本文中，我们将探讨为什么保护现代云原生工作负载历来困难、传统运行时做法的局限，以及把安全直接构建在 Grafana Cloud 之上，对 CISO、应用负责人和平台工程团队为何是重大进步。
 

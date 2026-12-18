@@ -38,8 +38,7 @@ Kubernetes 长期以来一直用 watch cache 来优化读操作。watch cache �
 
 下图展示一次一致读请求的路径：
 
-{{< figure src="/images/posts/kubernetes/593-consistent-read-from-cache-beta/01-consistent-read-path.svg"
-    caption="apiserver 先判断 watch cache 是否足够新；不够新时只向 etcd 索取 progress notification（少量元数据），追平后仍从缓存返回完整结果集。" >}}
+![apiserver 先判断 watch cache 是否足够新；不够新时只向 etcd 索取 progress notification（少量元数据），追平后仍从缓存返回完整结果集。](/images/posts/kubernetes/593-consistent-read-from-cache-beta/01-consistent-read-path.svg)
 
 **重要说明：** 要享受这项特性的收益，你的 Kubernetes 集群必须运行 etcd 3.4.31+ 或 3.5.13+。对于更老的 etcd 版本，Kubernetes 会自动回退为直接从 etcd 提供一致读。
 

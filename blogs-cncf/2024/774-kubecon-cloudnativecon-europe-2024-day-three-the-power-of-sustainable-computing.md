@@ -58,8 +58,7 @@ Deutsche Bahn 平台战略与赋能方向首席顾问 Gualter Barbas Baptista �
 
 下图是这三层的关系：
 
-{{< figure src="/images/posts/cncf/774-kubecon-cloudnativecon-europe-2024-day-three-the-power-of-sustainable-computing/01-green-three-layers.svg"
-    caption="Deutsche Bahn 的可持续性三层：技术平台先做到可优化，Visibility 让能耗可见到容器级，Data 层再把观测结果变成决策依据。" >}}
+![Deutsche Bahn 的可持续性三层：技术平台先做到可优化，Visibility 让能耗可见到容器级，Data 层再把观测结果变成决策依据。](/images/posts/cncf/774-kubecon-cloudnativecon-europe-2024-day-three-the-power-of-sustainable-computing/01-green-three-layers.svg)
 
 Deutsche Bahn 在「如何度量能耗」这件事上仍处在早期阶段。Barbas Baptista 建议处于类似境况的公司从小处着手，把重点放在赋能开发者、让他们做出最好的决策上。
 

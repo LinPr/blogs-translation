@@ -57,8 +57,7 @@ eBPF 是什么？
 
 eBPF 有很多从运行中的系统里捕获数据的方式。内核允许使用 eBPF 的开发者把程序挂到各种类型的 **probe** 上——probe 是内核或应用代码中的位置，执行到这里时，挂在它上面的程序会在原有代码执行之前或之后运行。下图是 eBPF 常用的一些挂载点：
 
-{{< figure src="/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/01-probe-types.svg"
-    caption="eBPF 常见挂载点：kprobe/kretprobe 挂在任意内核函数上，tracepoint 是内核预置的稳定埋点，uprobe 面向用户态进程，XDP/tc 则位于网络包进出协议栈的位置。" >}}
+![eBPF 常见挂载点：kprobe/kretprobe 挂在任意内核函数上，tracepoint 是内核预置的稳定埋点，uprobe 面向用户态进程，XDP/tc 则位于网络包进出协议栈的位置。](/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/01-probe-types.svg)
 
 ### 从基础做起
 
@@ -88,8 +87,7 @@ eBPF 有很多从运行中的系统里捕获数据的方式。内核允许使用
 
 下图把采集与聚合的链路串起来：
 
-{{< figure src="/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/02-data-path.svg"
-    caption="Caretta 的数据链路：两个内核探针把 socket 活动写入 BPF map，用户态聚合器把 socket 归一为 Link 并累加吞吐，最终以 Prometheus 指标暴露、由 Grafana 渲染成图。" >}}
+![Caretta 的数据链路：两个内核探针把 socket 活动写入 BPF map，用户态聚合器把 socket 归一为 Link 并累加吞吐，最终以 Prometheus 指标暴露、由 Grafana 渲染成图。](/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/02-data-path.svg)
 
 ### 聚合
 
@@ -121,8 +119,7 @@ Caretta 自带一个 Grafana dashboard，由一个 Node Graph 面板和一些 Pr
 
 下图把这种部署形态抽象出来：
 
-{{< figure src="/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/03-deployment.svg"
-    caption="部署形态：每个节点一个 eBPF agent（DaemonSet），各自暴露 Prometheus 指标，由中心 scraper 拉取汇总后交给 Grafana 的 Node Graph 面板渲染。" >}}
+![部署形态：每个节点一个 eBPF agent（DaemonSet），各自暴露 Prometheus 指标，由中心 scraper 拉取汇总后交给 Grafana 的 Node Graph 面板渲染。](/images/posts/cncf/297-navigate-your-way-to-production-bliss-with-caretta/03-deployment.svg)
 
 ## 获得全局洞察
 

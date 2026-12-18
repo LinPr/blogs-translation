@@ -48,7 +48,7 @@ Mandala 主题映照出社区的互联性——一幅由爱好者和专家共同
 
 ### ReadWriteOncePod PersistentVolume 访问模式（[SIG Storage](https://github.com/kubernetes/community/tree/master/sig-storage)）
 
-在 Kubernetes 中，卷[访问模式](/docs/concepts/storage/persistent-volumes/#access-modes)是你定义持久存储如何被使用的方式。这些访问模式是 PersistentVolume（PV）和 PersistentVolumeClaim（PVC）spec 的一部分。使用存储时，有几种方式去建模它被使用的方式。例如，像网络文件共享这样的存储系统，可以允许许多用户同时读写数据；另一些场景里，可能允许所有人读但不允许写；对于高度敏感的数据，可能只允许一个用户读写，其他人一概不行。
+在 Kubernetes 中，卷[访问模式](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)是你定义持久存储如何被使用的方式。这些访问模式是 PersistentVolume（PV）和 PersistentVolumeClaim（PVC）spec 的一部分。使用存储时，有几种方式去建模它被使用的方式。例如，像网络文件共享这样的存储系统，可以允许许多用户同时读写数据；另一些场景里，可能允许所有人读但不允许写；对于高度敏感的数据，可能只允许一个用户读写，其他人一概不行。
 
 在 v1.22 之前，Kubernetes 为 PV 和 PVC 提供三种访问模式：
 
@@ -149,12 +149,12 @@ Kubernetes v1.29 增加了根据使用镜像的 Pod 的 RuntimeClass 来拉取�
 
 Kubernetes v1.29 默认以*不包含*任何云厂商内置集成的方式运行。如果你此前依赖 in-tree 的云厂商集成（Azure、GCE 或 vSphere），可以选择：
 
-- 启用等价的外部 [cloud controller manager](/docs/concepts/architecture/cloud-controller/) 集成 *（推荐）*
+- 启用等价的外部 [cloud controller manager](https://kubernetes.io/docs/concepts/architecture/cloud-controller/) 集成 *（推荐）*
 - 通过把相关 feature gate 设为 `false` 来重新启用遗留集成；需要改的 feature gate 是 `DisableCloudProviders` 和 `DisableKubeletCloudCredentialProviders`
 
 启用外部 cloud controller manager 意味着你必须在集群控制面中运行一个合适的 cloud controller manager；同时还需要为 kubelet（在每个相关节点上）以及整个控制面（kube-apiserver 和 kube-controller-manager）设置命令行参数 `--cloud-provider=external`。
 
-关于如何启用和运行外部 cloud controller manager 的更多信息，请阅读 [Cloud Controller Manager 管理](/docs/tasks/administer-cluster/running-cloud-controller/)和[把复制的控制面迁移到 Cloud Controller Manager](/docs/tasks/administer-cluster/controller-manager-leader-migration/)。
+关于如何启用和运行外部 cloud controller manager 的更多信息，请阅读 [Cloud Controller Manager 管理](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/)和[把复制的控制面迁移到 Cloud Controller Manager](https://kubernetes.io/docs/tasks/administer-cluster/controller-manager-leader-migration/)。
 
 如果你需要某个遗留 in-tree provider 对应的 cloud controller manager，请看以下链接：
 
@@ -170,7 +170,7 @@ Kubernetes v1.29 默认以*不包含*任何云厂商内置集成的方式运行�
 
 已弃用的 *flowcontrol.apiserver.k8s.io/v1beta2* 版本的 FlowSchema 和 PriorityLevelConfiguration 在 Kubernetes v1.29 中不再提供。
 
-如果你的 manifest 或客户端软件使用了这个已弃用的 beta API group，应该在升级到 v1.29 之前改掉。细节与建议见[已弃用 API 迁移指南](/docs/reference/using-api/deprecation-guide/#v1-29)。
+如果你的 manifest 或客户端软件使用了这个已弃用的 beta API group，应该在升级到 v1.29 之前改掉。细节与建议见[已弃用 API 迁移指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-29)。
 
 #### 弃用 Node 的 `status.nodeInfo.kubeProxyVersion` 字段
 
@@ -184,7 +184,7 @@ Node 对象的 `.status.kubeProxyVersion` 字段现在已弃用，Kubernetes 项
 
 这些遗留仓库在 2023 年 9 月被冻结，并将在 2024 年 1 月彻底下线。如果你目前仍依赖它们，**必须**迁移。
 
-*这项弃用与 v1.29 发布没有直接关系。*包括影响范围与应对方式在内的更多细节，请阅读[遗留包仓库弃用公告](/blog/2023/08/31/legacy-package-repository-deprecation/)。
+*这项弃用与 v1.29 发布没有直接关系。*包括影响范围与应对方式在内的更多细节，请阅读[遗留包仓库弃用公告](https://kubernetes.io/blog/2023/08/31/legacy-package-repository-deprecation/)。
 
 ## 发布说明
 
@@ -192,7 +192,7 @@ Kubernetes v1.29 发布的完整细节见[发布说明](https://github.com/kuber
 
 ## 可用性
 
-Kubernetes v1.29 已在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.29.0) 上提供下载。要开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)，或者用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm) 轻松安装 v1.29。
+Kubernetes v1.29 已在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.29.0) 上提供下载。要开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或者用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm) 轻松安装 v1.29。
 
 ## 发布团队
 

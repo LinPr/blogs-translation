@@ -53,7 +53,7 @@
 ## 对生态的意义
 
 这次集成的价值不止于方便。通过把仅含 Prometheus 的环境替换为全栈 VictoriaMetrics 后端，这个 demo 现在更贴近生产就绪的可观测性架构。
-[VictoriaMetrics](https://docs.victoriametrics.com/quick-start/)以可扩展性、成本效益和[性能](/blog/opentelemetry-prometheus-and-more/)著称，这意味着开发者在 demo 中学到的经验可以直接应用到真实环境。统一的技术栈也降低了复杂度，因为不再需要为 metrics、logs 和 traces 分别维护独立系统。
+[VictoriaMetrics](https://docs.victoriametrics.com/quick-start/)以可扩展性、成本效益和[性能](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/)著称，这意味着开发者在 demo 中学到的经验可以直接应用到真实环境。统一的技术栈也降低了复杂度，因为不再需要为 metrics、logs 和 traces 分别维护独立系统。
 
 为了展示新功能，我们在 demo 中提供了几个示例。开发者可以在 Grafana 中运行 MetricsQL 查询来分析应用性能，检查结构化日志来调试服务行为，并跟踪跨微服务的分布式 traces 来理解请求流。这些功能共同营造出比以往更丰富、更整体的学习体验。
 
@@ -71,7 +71,7 @@ OpenTelemetry Astronomy Shop demo 的 VictoriaMetrics fork 通过整合 Victoria
 
 这样做，开发者不仅能加深对 OpenTelemetry 的理解，还能亲身感受用 VictoriaMetrics 实现**简单而有效的统一可观测性**是什么样子。
 
-查看我们的 VictoriaMetrics、VictoriaLogs、VictoriaTraces 了解更多细节，并加入我们的[社区](/community/)。如果你发现任何过时内容或有疑问，欢迎联系我们。你可以在 [LinkedIn](https://www.linkedin.com/in/diana-todea-b2a79968/) 上私信我。
+查看我们的 VictoriaMetrics、VictoriaLogs、VictoriaTraces 了解更多细节，并加入我们的[社区](https://victoriametrics.com/community/)。如果你发现任何过时内容或有疑问，欢迎联系我们。你可以在 [LinkedIn](https://www.linkedin.com/in/diana-todea-b2a79968/) 上私信我。
 
 ## 相关文章
 

@@ -30,7 +30,7 @@
 
 这也反映了 Grafana Labs 对投资 OpenTelemetry 的承诺。没有公司的支持，没有把正式工作时间投入到这件事上的自由，我不会成为候选人。
 
-Grafana Labs 对 OpenTelemetry 的兴趣并非新鲜事：自 [Grafana Tempo](/oss/tempo/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 诞生以来，我们就支持把 OTLP 作为其可能的输入协议；我们的 [Grafana Agent](/docs/agent/latest/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 也内嵌了 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 的部分组件。
+Grafana Labs 对 OpenTelemetry 的兴趣并非新鲜事：自 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 诞生以来，我们就支持把 OTLP 作为其可能的输入协议；我们的 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 也内嵌了 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 的部分组件。
 
 作为董事会成员，我的目标与我[提交的竞选纲领](https://github.com/open-telemetry/community/blob/main/elections/2021/governance-committee-candidates.md#Juraci-Paix%C3%A3o-Kr%C3%B6hling)一致：
 
@@ -39,7 +39,7 @@ Grafana Labs 对 OpenTelemetry 的兴趣并非新鲜事：自 [Grafana Tempo](/o
 
 我期待在接下来的两年里与董事会成员协作！
 
-你有兴趣[加入 Grafana Labs](/about/careers/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 吗？来和我以及其他 Grafanista 一起做 OpenTelemetry 和可观测性生态的其他部分吧！
+你有兴趣[加入 Grafana Labs](https://grafana.com/about/careers/?pg=my-goals-as-a-newly-elected-opentelemetry-governance-committee-member&plcmt=in-text) 吗？来和我以及其他 Grafanista 一起做 OpenTelemetry 和可观测性生态的其他部分吧！
 
 ---
 

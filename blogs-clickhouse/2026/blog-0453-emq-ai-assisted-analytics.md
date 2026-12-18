@@ -50,7 +50,7 @@ EMQX 用一个包含两类节点的云架构解决它：管理会话状态的 **
 
 2024 年，团队部署了一个能处理 1 亿并发连接的集群。「我们在这个云上实现了极高的吞吐，达到每秒 200 万条消息，」Cheng 说。「当时我们最多跑 23 个节点。最近我们已经能构建多达 75 个节点的大规模 IoT 云。」
 
-{{< figure src="/images/posts/clickhouse/blog-0453-emq-ai-assisted-analytics/01-flow.svg" caption="EMQ 的数据链路：NeuronEX 在边缘把 OPC-UA / Modbus 等南向协议归一化，经 MQTT 交给 EMQX，再由 sink 与 Kafka 送入 ClickHouse Cloud 做实时聚合。" >}}
+![EMQ 的数据链路：NeuronEX 在边缘把 OPC-UA / Modbus 等南向协议归一化，经 MQTT 交给 EMQX，再由 sink 与 Kafka 送入 ClickHouse Cloud 做实时聚合。](/images/posts/clickhouse/blog-0453-emq-ai-assisted-analytics/01-flow.svg)
 
 ## 用 ClickHouse 做实时分析
 

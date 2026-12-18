@@ -36,7 +36,7 @@ Energy Weather 的后端系统承担所有数据处理与计算，用 C# 写成�
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/grafana/148-visualizing-the-future-with-grafana/01-flow.svg" caption="Energy Weather 的数据链路：全球格点预报经 C# 后端解包插值后，以「每小时一批新序列」的方式写入 InfluxDB，最终由 Grafana 呈现给内部气象学家与外部客户。" >}}
+![Energy Weather 的数据链路：全球格点预报经 C# 后端解包插值后，以「每小时一批新序列」的方式写入 InfluxDB，最终由 Grafana 呈现给内部气象学家与外部客户。](/images/posts/grafana/148-visualizing-the-future-with-grafana/01-flow.svg)
 
 **Grafana 之前的图表**
 

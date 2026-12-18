@@ -38,7 +38,7 @@
 
 德国慕尼黑（CET）。
 
-> **3. 请讲讲你在 [Prometheus](/oss/prometheus/?pg=meet-the-grafana-labs-team-richard-richih-hartmann&plcmt=in-text) 社区的参与。**
+> **3. 请讲讲你在 [Prometheus](https://grafana.com/oss/prometheus/?pg=meet-the-grafana-labs-team-richard-richih-hartmann&plcmt=in-text) 社区的参与。**
 
 在 Prometheus 团队里，我做的是社区工作和类似的事情；也就是说，我是那个指定的清洁工和赶猫人。我组织 PromCon，确保我们在相关会议上有维护者到场，负责 dev summit/offsite，与其他项目和 CNCF 对接，等等。大多数人看不到这些，但一个成功的软件项目背后有*大量*幕后的、不写代码的工作。
 
@@ -92,7 +92,7 @@ Amarena 樱桃、香草（最好是带一点茴香味的 gelato al puffo），�
 
 倾听和观察，在彼此什么都谈不拢的各方之间找到共同点，甚至共识。
 
-[Carl](/author/carlb/?pg=meet-the-grafana-labs-team-richard-richih-hartmann&plcmt=in-text) 提议说，我至今仍用 LaTeX Beamer 写演示文稿——但那太公开了。那不如说说我所有信件和正式沟通都用 LaTeX KOMA-Script 写？这个他之前不知道。
+[Carl](https://grafana.com/author/carlb/?pg=meet-the-grafana-labs-team-richard-richih-hartmann&plcmt=in-text) 提议说，我至今仍用 LaTeX Beamer 写演示文稿——但那太公开了。那不如说说我所有信件和正式沟通都用 LaTeX KOMA-Script 写？这个他之前不知道。
 
 > **15. 你最近从人生清单上划掉的一件事？**
 

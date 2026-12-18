@@ -28,7 +28,7 @@ Grafana Labs 团队的成员也会到场，和大家交流，回答关于 Grafan
 
 我们会在 2 月 13 日和 14 日出现在 Oakland Convention Center 的 DeveloperWeek Expo。展位上我们的位置是 **#504**。欢迎在展会时段（13 日周四 8:30–18:00、14 日周五 8:30–16:00）过来，与应用副总裁 Ryan McKinley、解决方案工程师 Christine Wang，以及企业客户主管 Sam Leavitt 和 Sean Saunders 聊聊。
 
-或者你也可以填写这张[联系表单](/contact?pg=come-see-us-at-developerweek-2020-next-week&plcmt=in-text)来预约沟通时间。
+或者你也可以填写这张[联系表单](https://grafana.com/contact?pg=come-see-us-at-developerweek-2020-next-week&plcmt=in-text)来预约沟通时间。
 
 期待在 Oakland 见到你！
 

@@ -62,8 +62,7 @@ Linkerd 从 2020 年发布 2.8 起就支持多集群 Kubernetes 部署。那个�
 
 下图对比两种路径在中间那一跳上的差异：
 
-{{< figure src="/images/posts/cncf/484-enterprise-multi-cluster-at-scale-supporting-flat-networks-in-linkerd/01-gateway-vs-flat.svg"
-    caption="同一套 Linkerd 多集群语义，网关模式把跨集群流量收束到网关再转发，扁平网络模式让源 Pod 直连目标 Pod，身份与延迟的差别都来自这一跳。" >}}
+![同一套 Linkerd 多集群语义，网关模式把跨集群流量收束到网关再转发，扁平网络模式让源 Pod 直连目标 Pod，身份与延迟的差别都来自这一跳。](/images/posts/cncf/484-enterprise-multi-cluster-at-scale-supporting-flat-networks-in-linkerd/01-gateway-vs-flat.svg)
 
 （给 Kubernetes 专家的备注：这个实现受 [Multi-Cluster Services API 提案（KEP-1645）](https://github.com/kubernetes/enhancements/tree/master/keps/sig-multicluster/1645-multi-cluster-services-api)启发，并与之大致对齐。严格符合该 KEP 目前不是我们的目标，但我们很期待看到这个提案如何演进。）
 

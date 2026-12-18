@@ -60,7 +60,7 @@ StockHouse 由五个组件构成，串成一条直白的流式管线：
 
 下面看这套设计背后的几个关键技术决策。
 
-{{< figure src="/images/posts/clickhouse/blog-0146-building-stockhouse/01-flow.svg" caption="StockHouse 的五段式管线：Massive 推 WebSocket 行情，Go ingester 以 Native 二进制格式批量写入，ClickHouse 用物化视图在写入时预聚合并以 Arrow 返回结果，Node.js 连接池承接查询，Perspective 在 WebAssembly 里渲染。" >}}
+![StockHouse 的五段式管线：Massive 推 WebSocket 行情，Go ingester 以 Native 二进制格式批量写入，ClickHouse 用物化视图在写入时预聚合并以 Arrow 返回结果，Node.js 连接池承接查询，Perspective 在 WebAssembly 里渲染。](/images/posts/clickhouse/blog-0146-building-stockhouse/01-flow.svg)
 
 ## 用 Go 写 ingester
 

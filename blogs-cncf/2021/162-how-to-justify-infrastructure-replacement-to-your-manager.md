@@ -36,8 +36,7 @@
 
 整个论证链条可以拆成四步：
 
-{{< figure src="/images/posts/cncf/162-how-to-justify-infrastructure-replacement-to-your-manager/01-justification-chain.svg"
-    caption="从「理解业务靠什么赚钱」到「讲给业务听」的四步链条：每一步的产出都是下一步的输入，跳过量化就直接算 ROI，是提案最常见的失效点。" >}}
+![从「理解业务靠什么赚钱」到「讲给业务听」的四步链条：每一步的产出都是下一步的输入，跳过量化就直接算 ROI，是提案最常见的失效点。](/images/posts/cncf/162-how-to-justify-infrastructure-replacement-to-your-manager/01-justification-chain.svg)
 
 ## 学会技术如何服务于业务
 

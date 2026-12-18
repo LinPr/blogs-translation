@@ -46,8 +46,7 @@ reclaimPolicy: Delete
 
 下图把这个过程拆成四段，注意前两段只是「声明」，真正让容器用到新空间的是最后一段：
 
-{{< figure src="/images/posts/kubernetes/225-resizing-persistent-volumes-using-kubernetes/01-resize-stages.svg"
-    caption="PVC 扩容的四段流程：改 PVC 请求 → 门控与准入校验 → 存储后端扩 PV → 节点上扩文件系统，块存储的最后一段依赖 Pod 重启。" >}}
+![PVC 扩容的四段流程：改 PVC 请求 → 门控与准入校验 → 存储后端扩 PV → 节点上扩文件系统，块存储的最后一段依赖 Pod 重启。](/images/posts/kubernetes/225-resizing-persistent-volumes-using-kubernetes/01-resize-stages.svg)
 
 ## 文件系统扩容
 
@@ -104,8 +103,7 @@ Kubernetes v1.11 还引入了一个名为在线文件系统扩容的 alpha 特�
 
 两条路径的差异集中在「要不要重启 Pod」这一件事上：
 
-{{< figure src="/images/posts/kubernetes/225-resizing-persistent-volumes-using-kubernetes/02-offline-vs-online.svg"
-    caption="离线扩容依赖 Pod 重启来完成节点上的文件系统扩容，在线扩容（alpha，需 ExpandInUsePersistentVolumes）则在 Pod 运行中完成。" >}}
+![离线扩容依赖 Pod 重启来完成节点上的文件系统扩容，在线扩容（alpha，需 ExpandInUsePersistentVolumes）则在 Pod 运行中完成。](/images/posts/kubernetes/225-resizing-persistent-volumes-using-kubernetes/02-offline-vs-online.svg)
 
 ## 延伸阅读
 

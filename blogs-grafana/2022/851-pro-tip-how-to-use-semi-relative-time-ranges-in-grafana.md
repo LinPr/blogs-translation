@@ -20,16 +20,15 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 ---
 
-只要你对 [Grafana](/oss/?pg=blog&plcmt=body-txt) 仪表盘的工作原理有最粗浅的了解，大概就已经意识到[时间范围选择器](/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)是最重要的功能之一。毕竟，当你用 Grafana 可视化时间序列和日志时，metrics 查询和 logs 查询都必须先定义时间范围。你可以选择[绝对时间范围](/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)（从 2021-12-02 00:00:00 到 2021-12-05 23:59:59），也可以选择[相对时间范围](/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)（从 2 天前到现在）；而修改时间范围会自动用新的范围刷新所有面板查询。（更多细节见[时间范围控制](/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)文档页。）
+只要你对 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 仪表盘的工作原理有最粗浅的了解，大概就已经意识到[时间范围选择器](https://grafana.com/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)是最重要的功能之一。毕竟，当你用 Grafana 可视化时间序列和日志时，metrics 查询和 logs 查询都必须先定义时间范围。你可以选择[绝对时间范围](https://grafana.com/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)（从 2021-12-02 00:00:00 到 2021-12-05 23:59:59），也可以选择[相对时间范围](https://grafana.com/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)（从 2 天前到现在）；而修改时间范围会自动用新的范围刷新所有面板查询。（更多细节见[时间范围控制](https://grafana.com/docs/grafana/latest/dashboards/time-range-controls/?pg=blog&plcmt=body-txt)文档页。）
 
 但你是否知道，除了绝对和相对时间范围之外，还可以用**半相对**时间范围？我的意思是：你可以把开始时间设成一个绝对的时刻，把结束时间设成一个相对于当前时间的「现在」。这很有用，因为它让你能*实时*观察从一个固定时间点到现在发生了什么。
 
-随着时间推移，图会自动、渐进地向后拉远，显示更多历史、更少细节（因为数据点之间的 [interval](/docs/grafana/latest/panels/queries/?pg=pro-tip-how-to-use-semi-relative-time-ranges-in-grafana&plcmt=in-text#query-options/?pg=blog&plcmt=body-txt) 变大了）。同理，高数据分辨率的重要性会下降，而查看整段时间里历史趋势的价值会上升。
+随着时间推移，图会自动、渐进地向后拉远，显示更多历史、更少细节（因为数据点之间的 [interval](https://grafana.com/docs/grafana/latest/panels/queries/?pg=pro-tip-how-to-use-semi-relative-time-ranges-in-grafana&plcmt=in-text#query-options/?pg=blog&plcmt=body-txt) 变大了）。同理，高数据分辨率的重要性会下降，而查看整段时间里历史趋势的价值会上升。
 
 两者的差别可以这样对照：
 
-{{< figure src="/images/posts/grafana/851-pro-tip-how-to-use-semi-relative-time-ranges-in-grafana/01-compare.svg"
-    caption="相对时间范围的窗口宽度恒定在 7 天，视图一直在滑动；半相对时间范围把起点钉死，窗口随时间单调变宽，代价是早期细节被逐渐压缩。" >}}
+![相对时间范围的窗口宽度恒定在 7 天，视图一直在滑动；半相对时间范围把起点钉死，窗口随时间单调变宽，代价是早期细节被逐渐压缩。](/images/posts/grafana/851-pro-tip-how-to-use-semi-relative-time-ranges-in-grafana/01-compare.svg)
 
 ![时间选择器里的半相对时间范围](https://a-us.storyblok.com/f/1022730/11a740c010/semirelative1.png/m/filters:format(webp):quality(90)/)
 
@@ -65,7 +64,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 这个可视化是排查该问题的正确工具，因为我关心的是观察一个不断增长的时间范围，用来分析并找出故障发生的模式。数据点之间相隔很远，整个流程从发现到解决花了几个月加几周。如果我用了相对时间范围（比如最近七天），就很难看出这个模式在数周、数月尺度上是如何逐步变化的。
 
-想了解如何配置类似的东西，可以看[这篇博客](/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/?pg=blog&plcmt=body-txt?pg=blog&plcmt=body-txt)和 [Loki 注解查询的文档](/docs/grafana/latest/datasources/loki/?pg=pro-tip-how-to-use-semi-relative-time-ranges-in-grafana&plcmt=in-text#annotations/?pg=blog&plcmt=body-txt)。
+想了解如何配置类似的东西，可以看[这篇博客](https://grafana.com/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/?pg=blog&plcmt=body-txt?pg=blog&plcmt=body-txt)和 [Loki 注解查询的文档](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=pro-tip-how-to-use-semi-relative-time-ranges-in-grafana&plcmt=in-text#annotations/?pg=blog&plcmt=body-txt)。
 
 # 只在特定工作时段监控
 
@@ -91,7 +90,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 我想把这些进阶技巧分享出来，以凸显 Grafana 作为可视化工具的灵活性。现在我在想，还有哪些场合半相对时间范围能派上用场。如果你有想法，来我们的[公开 Slack 工作区](https://slack.grafana.com/?pg=pro-tip-how-to-use-semi-relative-time-ranges-in-grafana&plcmt=in-text)聊聊，或者发邮件到 [alexandre@grafana.com](mailto:alexandre@grafana.com) 告诉我！
 
-*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，并有适配各种场景的套餐。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，并有适配各种场景的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

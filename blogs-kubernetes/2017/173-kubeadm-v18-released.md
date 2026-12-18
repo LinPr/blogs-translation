@@ -22,7 +22,7 @@ kubeadm 从 2016 年 9 月首次亮相，到 v1.8 这一步的重心从「安全
 
 ---
 
-***编者按：**本文是 [Kubernetes 1.8 新特性深度系列](/blog/2017/10/five-days-of-kubernetes-18) 中的一篇。*
+***编者按：**本文是 [Kubernetes 1.8 新特性深度系列](https://kubernetes.io/blog/2017/10/five-days-of-kubernetes-18) 中的一篇。*
 
 自 [2016 年 9 月](https://kubernetes.io/blog/2016/09/how-we-made-kubernetes-easy-to-install)首次亮相以来，Cluster Lifecycle Special Interest Group（SIG）已经把 kubeadm 打造为最简单的 Kubernetes bootstrap 方式。现在，我们与 [Kubernetes v1.8.0](https://kubernetes.io/blog/2017/09/kubernetes-18-security-workloads-and) 同步发布 kubeadm v1.8.0。本文会带你走过自上次更新以来我们对 kubeadm 所做的改动、kubeadm 的适用范围，以及你可以如何参与这项工作。
 
@@ -70,8 +70,7 @@ Self-hosting 要到 v1.9.0 才会成为默认，但用户可以在实验性集�
 $ kubeadm init --feature-gates=SelfHosting=true
 ```
 
-{{< figure src="/images/posts/kubernetes/173-kubeadm-v18-released/01-self-hosting.svg"
-    caption="self-hosting 前后控制平面的位置差异：从宿主机上的 systemd unit / 静态 Pod，变成集群内由 DaemonSet 管理的工作负载，从而复用滚动升级与 leader election 等原语。" >}}
+![self-hosting 前后控制平面的位置差异：从宿主机上的 systemd unit / 静态 Pod，变成集群内由 DaemonSet 管理的工作负载，从而复用滚动升级与 leader election 等原语。](/images/posts/kubernetes/173-kubeadm-v18-released/01-self-hosting.svg)
 
 ## 可扩展性
 

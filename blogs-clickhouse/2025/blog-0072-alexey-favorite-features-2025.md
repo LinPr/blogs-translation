@@ -92,8 +92,7 @@ ClickHouse 会创建一个 patch part，为被删除的行设置 `_row_exists = 
 * [附加篇：ClickHouse vs PostgreSQL](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql)
   我们在相同硬件、数据对齐的条件下，把 ClickHouse 的新 SQL UPDATE 与 PostgreSQL 在点更新上正面对比，批量变更场景下最多快 4,000 倍。
 
-{{< figure src="/images/posts/clickhouse/blog-0072-alexey-favorite-features-2025/01-flow.svg"
-    caption="轻量级更新的写入路径：UPDATE 只落一个记录变更行的小 patch part，后台 merge 时应用到 data part，未合并的补丁在读取时即时对齐。" >}}
+![轻量级更新的写入路径：UPDATE 只落一个记录变更行的小 patch part，后台 merge 时应用到 data part，未合并的补丁在读取时即时对齐。](/images/posts/clickhouse/blog-0072-alexey-favorite-features-2025/01-flow.svg)
 
 > 💡 **译注**：为什么非要引入 patch part，而不是直接在行上改？因为 ClickHouse 的列存布局把同一列的所有行连续放在一起，改一行意味着读出整列、改一个值、再写回整列——这就是经典 mutation 昂贵的根源，成本与列宽和数据量成正比，而不是与命中行数成正比。patch part 把「改哪几行」的记录与「原始列数据」分离，写入量与命中行数成正比，代价只是把合并推迟到本来就要做的后台 merge 里。这也是它能在「读时对齐未合并补丁」的同时不破坏并行扫描的原因。
 

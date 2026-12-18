@@ -21,31 +21,31 @@
 
 ---
 
-[Grafana](/grafana?pg=the-future-of-grafanas-ui&plcmt=in-text) 的目标一直是帮人对自己负责的可观测性基础设施保持掌控感。用户往往是带着一条告警进来的：告警把他带到一块 [dashboard](/grafana/dashboards?pg=the-future-of-grafanas-ui&plcmt=in-text)；他在上面做 ad hoc 查询；然后再用日志聚合或分布式追踪，找到能解决这次事件或问题的修复方案。
+[Grafana](https://grafana.com/grafana?pg=the-future-of-grafanas-ui&plcmt=in-text) 的目标一直是帮人对自己负责的可观测性基础设施保持掌控感。用户往往是带着一条告警进来的：告警把他带到一块 [dashboard](https://grafana.com/grafana/dashboards?pg=the-future-of-grafanas-ui&plcmt=in-text)；他在上面做 ad hoc 查询；然后再用日志聚合或分布式追踪，找到能解决这次事件或问题的修复方案。
 
 Grafana Labs 用户体验总监 David Kaltschmidt 说：「我们假设 Grafana dashboard 是某个人为了某个目的、为解决某个问题而设计的。他们把 dashboard 当作『看清楚某个问题域』的解决方案，这意味着这些 dashboard 通常被当作不可变的。如果有人改了它，那是有理由的，而且这个改动是永久的、是为了大家好。」
 
-Kaltschmidt 说，随着 Grafana 演进，我们希望守住自己的[使命](/about/mission/?pg=the-future-of-grafanas-ui&plcmt=in-text)——用一个界面把可观测性基础设施里的日志、指标和链路串起来。「我们正在研究各种办法，让这些元素都更容易访问、彼此连接得更紧密。」
+Kaltschmidt 说，随着 Grafana 演进，我们希望守住自己的[使命](https://grafana.com/about/mission/?pg=the-future-of-grafanas-ui&plcmt=in-text)——用一个界面把可观测性基础设施里的日志、指标和链路串起来。「我们正在研究各种办法，让这些元素都更容易访问、彼此连接得更紧密。」
 
 下面看看 Grafana Labs 现在正在怎么做，以及我们如何为未来梳理各种可能性。
 
 ## Grafana 今天
 
-[可观测性三大支柱](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=the-future-of-grafanas-ui&plcmt=in-text)中，人们已经可以在 Grafana 内部穿行于其中两个——日志和指标。「挑战在于，随着数据越堆越大，我们必须给用户更强的能力去排除掉他们不需要的信息，同时保留那些能帮助他们提升排障效率的必要上下文」，Kaltschmidt 说。
+[可观测性三大支柱](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=the-future-of-grafanas-ui&plcmt=in-text)中，人们已经可以在 Grafana 内部穿行于其中两个——日志和指标。「挑战在于，随着数据越堆越大，我们必须给用户更强的能力去排除掉他们不需要的信息，同时保留那些能帮助他们提升排障效率的必要上下文」，Kaltschmidt 说。
 
 举个例子：大多数人只有一个 Grafana，但取决于公司规模，背后可能有多个指标数据源。
 
-「在 Grafana Labs，我们有一堆日志源和两三个指标数据源。早期采用我们的客户情况类似」，Kaltschmidt 说。「再往后是我们的大客户，他们可能用 Grafana 做绘图、用 Splunk 做日志——这正好落在 Grafana [可插拔](/grafana/plugins?pg=the-future-of-grafanas-ui&plcmt=in-text)的叙事里——用 Metrictank 做指标系统。他们甚至可能有一套自研的工单系统，配一个自定义插件。」
+「在 Grafana Labs，我们有一堆日志源和两三个指标数据源。早期采用我们的客户情况类似」，Kaltschmidt 说。「再往后是我们的大客户，他们可能用 Grafana 做绘图、用 Splunk 做日志——这正好落在 Grafana [可插拔](https://grafana.com/grafana/plugins?pg=the-future-of-grafanas-ui&plcmt=in-text)的叙事里——用 Metrictank 做指标系统。他们甚至可能有一套自研的工单系统，配一个自定义插件。」
 
-借助 [Grafana 6.3](/blog/2019/08/06/grafana-v6.3-released/?pg=the-future-of-grafanas-ui&plcmt=in-text) 提供的一些特性，「我们已经能帮用户优化这些个性化的系统与多数据源的组合」，Kaltschmidt 说。
+借助 [Grafana 6.3](https://grafana.com/blog/2019/08/06/grafana-v6.3-released/?pg=the-future-of-grafanas-ui&plcmt=in-text) 提供的一些特性，「我们已经能帮用户优化这些个性化的系统与多数据源的组合」，Kaltschmidt 说。
 
 ![幻灯片：Grafana 6.3 时代多数据源并存的使用场景](https://a-us.storyblok.com/f/1022730/eb8d27954b/lgtm_ux_slide5.png)
 
-其中一个特性是 [data links](/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=the-future-of-grafanas-ui&plcmt=in-text)：你可以把它配成从 dashboard 数据点的悬停菜单里跳出去，并且能拿到该点的数据、所属 time series、x 值与 y 值，从而动态生成跳转目标。「这些链接可以从一个系统跳到另一个系统」，Kaltschmidt 说。
+其中一个特性是 [data links](https://grafana.com/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=the-future-of-grafanas-ui&plcmt=in-text)：你可以把它配成从 dashboard 数据点的悬停菜单里跳出去，并且能拿到该点的数据、所属 time series、x 值与 y 值，从而动态生成跳转目标。「这些链接可以从一个系统跳到另一个系统」，Kaltschmidt 说。
 
-另一项「把不同系统[拼起来](/blog/2019/08/14/new-in-grafana-v6.3-introducing-lokis-log-row-context-viewer/?pg=the-future-of-grafanas-ui&plcmt=in-text)」的能力是 [Explore](/docs/features/explore/?pg=the-future-of-grafanas-ui&plcmt=in-text)。你可以在左边放一个数据源、右边放另一个，而且「两者可以不同」，Kaltschmidt 解释道。「你可以指标配指标，也可以指标配日志。」
+另一项「把不同系统[拼起来](https://grafana.com/blog/2019/08/14/new-in-grafana-v6.3-introducing-lokis-log-row-context-viewer/?pg=the-future-of-grafanas-ui&plcmt=in-text)」的能力是 [Explore](https://grafana.com/docs/features/explore/?pg=the-future-of-grafanas-ui&plcmt=in-text)。你可以在左边放一个数据源、右边放另一个，而且「两者可以不同」，Kaltschmidt 解释道。「你可以指标配指标，也可以指标配日志。」
 
-我们还有一套逻辑来在切换数据源时[保留查询上下文](/blog/2019/06/27/how-to-mix-metrics-and-logs-with-grafana-and-influx/?pg=the-future-of-grafanas-ui&plcmt=in-text)。一个例子是 PromQL 与 LogQL 之间的查询语言翻译：保留标签集，这样你就能拿到「刚才看的那些指标」对应的日志。
+我们还有一套逻辑来在切换数据源时[保留查询上下文](https://grafana.com/blog/2019/06/27/how-to-mix-metrics-and-logs-with-grafana-and-influx/?pg=the-future-of-grafanas-ui&plcmt=in-text)。一个例子是 PromQL 与 LogQL 之间的查询语言翻译：保留标签集，这样你就能拿到「刚才看的那些指标」对应的日志。
 
 ## 把更多数据混进 Grafana
 
@@ -93,7 +93,7 @@ Kaltschmidt 说，快速查看这些数据的一个想法是引入 modal，在 G
 
 从指标到日志的这条路径，可以画成一条单向链路：
 
-{{< figure src="/images/posts/grafana/259-the-future-of-grafanas-ui/01-flow.svg" caption="跨信号下钻的关键是每一步都能带上上一步的身份：heatmap 的 bucket 通过 exemplar 指向一次具体请求，这次请求再通过 traceID 与 label 集指向它自己的日志。" >}}
+![跨信号下钻的关键是每一步都能带上上一步的身份：heatmap 的 bucket 通过 exemplar 指向一次具体请求，这次请求再通过 traceID 与 label 集指向它自己的日志。](/images/posts/grafana/259-the-future-of-grafanas-ui/01-flow.svg)
 
 ## 实现标签页
 
@@ -113,7 +113,7 @@ Kaltschmidt 的一个主要目标是把 Grafana 变成排障用的 IDE。
 
 「所有这些目前都只是想法」，Kaltschmidt 说。「其中有些比另一些更激进一些。」
 
-最后，Kaltschmidt 和整个 Grafana Labs [团队](/about/team/?pg=the-future-of-grafanas-ui&plcmt=in-text)保证有一件事永远不会变。「Grafana dashboard 会一直是那块让你汇集大量数据的单一玻璃面板」，他说。「我们只是想让产品和服务继续演进，帮你把日志、链路和指标推得更近。」
+最后，Kaltschmidt 和整个 Grafana Labs [团队](https://grafana.com/about/team/?pg=the-future-of-grafanas-ui&plcmt=in-text)保证有一件事永远不会变。「Grafana dashboard 会一直是那块让你汇集大量数据的单一玻璃面板」，他说。「我们只是想让产品和服务继续演进，帮你把日志、链路和指标推得更近。」
 
 ## 总结
 

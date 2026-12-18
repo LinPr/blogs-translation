@@ -28,13 +28,13 @@
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目为特性制定了[有据可查的弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定版 API 只有在存在更新的稳定版本时才能被弃用；每个稳定级别都有最短寿命要求。已被弃用并标记为将在未来版本移除的 API，在真正移除之前仍然可用（弃用后至少一年），使用时会显示告警。已移除的 API 在当前版本中不再提供，你必须迁移到替代实现。
+Kubernetes 项目为特性制定了[有据可查的弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定版 API 只有在存在更新的稳定版本时才能被弃用；每个稳定级别都有最短寿命要求。已被弃用并标记为将在未来版本移除的 API，在真正移除之前仍然可用（弃用后至少一年），使用时会显示告警。已移除的 API 在当前版本中不再提供，你必须迁移到替代实现。
 
 - 正式发布（GA）或稳定版 API 可以被标记为弃用，但不得在同一个 Kubernetes 大版本内被移除。
 - Beta 或预发布 API 在弃用之后必须继续支持 3 个版本。
 - Alpha 或实验性 API 可以在任意版本中被移除，无需事先的弃用通知；如果同一特性已有其他实现，这一过程也可能表现为「撤回」。
 
-无论某个 API 被移除是因为特性从 Beta 晋升为 Stable，还是因为这个 API 本身没有成功，所有移除都遵循上述弃用策略。每当有 API 被移除，迁移方案都会在[弃用指南](/docs/reference/using-api/deprecation-guide/)中说明。
+无论某个 API 被移除是因为特性从 Beta 晋升为 Stable，还是因为这个 API 本身没有成功，所有移除都遵循上述弃用策略。每当有 API 被移除，迁移方案都会在[弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)中说明。
 
 ## 关于撤回旧 DRA 实现的说明
 
@@ -50,18 +50,17 @@ Kubernetes 项目为特性制定了[有据可查的弃用策略](/docs/reference
 
 下图对比两代实现的差别：
 
-{{< figure src="/images/posts/kubernetes/609-kubernetes-1-32-upcoming-changes/01-dra-migration.svg"
-    caption="旧 DRA 靠运行时协商，资源可用性对调度器与 autoscaler 不透明；新 DRA 用 Structured Parameter 把设备与参数显式写进声明，让调度与扩缩容都能基于同一份结构化信息决策。" >}}
+![旧 DRA 靠运行时协商，资源可用性对调度器与 autoscaler 不透明；新 DRA 用 Structured Parameter 把设备与参数显式写进声明，让调度与扩缩容都能基于同一份结构化信息决策。](/images/posts/kubernetes/609-kubernetes-1-32-upcoming-changes/01-dra-migration.svg)
 
 > 💡 **译注**：DRA 的两代实现差别，本质上是「谁掌握设备清单」的问题。旧实现把可用设备的判断留在 API 调用链上，调度器问一次、autoscaler 再问一次，每次得到的答案可能不同，扩容决策就无从谈起；Structured Parameter 把设备类别、参数、选择规则变成对象里可读的字段，等于把答案提前写进声明。这也是为什么一个「还不够完善」的 API 会被整体删除而不是继续演进——只要资源可用性仍然是调用出来的而非声明出来的，autoscaler 就永远无法参与决策。
 
 ## API 移除
 
-[Kubernetes v1.32](/docs/reference/using-api/deprecation-guide/#v1-32) 只计划了一项 API 移除：
+[Kubernetes v1.32](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32) 只计划了一项 API 移除：
 
 - FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta3` API 版本已被移除。为做好准备，你可以编辑现有 manifest，并重写客户端软件以使用自 v1.29 起提供的 `flowcontrol.apiserver.k8s.io/v1` API 版本。所有已持久化的对象都可以通过新 API 访问。`flowcontrol.apiserver.k8s.io/v1beta3` 中值得注意的变化包括：PriorityLevelConfiguration 的 `spec.limited.nominalConcurrencyShares` 字段仅在未指定时才默认为 30，显式设置为 0 时不再被改成 30。
 
-更多信息请参阅 [API 弃用指南](/docs/reference/using-api/deprecation-guide/#v1-32)。
+更多信息请参阅 [API 弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32)。
 
 ## Kubernetes v1.32 抢先看
 
@@ -89,8 +88,7 @@ KEP [#1860](https://github.com/kubernetes/enhancements/issues/1860) 升为 GA，
 
 下图对比两种模式的流量路径：
 
-{{< figure src="/images/posts/kubernetes/609-kubernetes-1-32-upcoming-changes/02-loadbalancer-ipmode.svg"
-    caption="ipMode 决定负载均衡发生在哪一跳：VIP 模式保留 kube-proxy 这一层，Proxy 模式把转发责任交给云厂商的负载均衡器。" >}}
+![ipMode 决定负载均衡发生在哪一跳：VIP 模式保留 kube-proxy 这一层，Proxy 模式把转发责任交给云厂商的负载均衡器。](/images/posts/kubernetes/609-kubernetes-1-32-upcoming-changes/02-loadbalancer-ipmode.svg)
 
 ### 为资源重试生成名称
 

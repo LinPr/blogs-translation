@@ -17,13 +17,13 @@
 
 ## 导读
 
-文化在 Grafana Labs 一直是、也始终是件大事。我们努力互相支持、协作，并营造一个能激励人们学习、成长，并且简简单单就能[做出他们最好的工作](/blog/2023/05/09/grafana-labs-named-to-the-inc.-best-workplaces-2023-list/?pg=grafana-labs-internships-what-its-like-to-be-an-engineering-intern&plcmt=in-text)的环境。
+文化在 Grafana Labs 一直是、也始终是件大事。我们努力互相支持、协作，并营造一个能激励人们学习、成长，并且简简单单就能[做出他们最好的工作](https://grafana.com/blog/2023/05/09/grafana-labs-named-to-the-inc.-best-workplaces-2023-list/?pg=grafana-labs-internships-what-its-like-to-be-an-engineering-intern&plcmt=in-text)的环境。
 
 ---
 
 所有这些原则也同样适用于我们的暑期实习项目。
 
-不过在 Grafana Labs 做一名工程实习生到底什么感觉？我们[远程优先、关系优先的文化](/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt)又如何塑造整体实习体验？我们最近和两位这方面的专家——Ben Sully 与 Jessie Luk——坐下来聊了聊。
+不过在 Grafana Labs 做一名工程实习生到底什么感觉？我们[远程优先、关系优先的文化](https://grafana.com/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=blog&plcmt=body-txt)又如何塑造整体实习体验？我们最近和两位这方面的专家——Ben Sully 与 Jessie Luk——坐下来聊了聊。
 
 Ben 是 Grafana Labs 机器学习（ML）与 AI 小组的资深软件工程师，这个团队开发新特性，帮助 Grafana 用户和我们的 Grafanista 们利用机器学习算法与技术。
 
@@ -41,7 +41,7 @@ Jessie 是一名计算机科学硕士生，最近刚在 ML 团队完成 12 周�
 
 **Ben：** 我们还确保为 Jessie 准备了一份入职文档，让她有一份清单可以逐项去过——要见的人、要读的文档、要装的工具，诸如此类。
 
-显然要考虑不同时区，所以我们需要确保即使我一天的工作结束了，Jessie 也总有事情可以做。在最初的几天和几周里我们开了不少会，只为确保她适应得舒服。我们做了大量屏幕共享与结对编程，确保她能访问完成某些项目（比如 [Grafana Machine Learning](/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=blog&plcmt=body-txt)）所需的所有工具与开发环境。我还想解释清楚一个成熟代码库所附带的所有隐性上下文，这样她就能有信心地开始做事。起初这些结对编程大多和我做，但随着实习推进，Jessie 也被鼓励和其他团队成员结对，而且这种情况相当多。
+显然要考虑不同时区，所以我们需要确保即使我一天的工作结束了，Jessie 也总有事情可以做。在最初的几天和几周里我们开了不少会，只为确保她适应得舒服。我们做了大量屏幕共享与结对编程，确保她能访问完成某些项目（比如 [Grafana Machine Learning](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=blog&plcmt=body-txt)）所需的所有工具与开发环境。我还想解释清楚一个成熟代码库所附带的所有隐性上下文，这样她就能有信心地开始做事。起初这些结对编程大多和我做，但随着实习推进，Jessie 也被鼓励和其他团队成员结对，而且这种情况相当多。
 
 **Jessie：** 顺便说一句，那份入职文档真的是一份很好的参考。我很高兴有它，我会反复回去翻。并不是说第一周我就记住了所有东西；那段时间感觉像在用消防水龙头喝水，甚至比消防栓还猛。
 
@@ -53,11 +53,11 @@ Jessie 是一名计算机科学硕士生，最近刚在 ML 团队完成 12 周�
 
 **实习期间有没有哪个项目特别难忘？或者你特别自豪的？**
 
-**Jessie：** 我在这里的时候团队正聚焦于大语言模型（LLM）与 [Sift](/docs/grafana-cloud/alerting-and-irm/machine-learning/sift/?pg=blog&plcmt=body-txt)。Sift 当时正在为 8 月中旬的公开预览（public preview）做准备。它是一个通过分析你的基础设施遥测来辅助诊断事故根因、并提供有用洞察的工具。
+**Jessie：** 我在这里的时候团队正聚焦于大语言模型（LLM）与 [Sift](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/sift/?pg=blog&plcmt=body-txt)。Sift 当时正在为 8 月中旬的公开预览（public preview）做准备。它是一个通过分析你的基础设施遥测来辅助诊断事故根因、并提供有用洞察的工具。
 
 我帮 Sift 项目做了各种任务，这也是我开始学 Golang 的好方式——我之前从没写过这门语言——并熟悉 ML 团队一直在用的代码库。
 
-然后是[Grafana Labs 黑客松](/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=grafana-labs-internships-what-its-like-to-be-an-engineering-intern&plcmt=in-text)项目，我们实际上是跨团队合作的，我在那里也学到很多。比如，我几乎没做过前端工程，所以在做黑客松时这块是我能上手的，我请了商业智能（BI）团队的一位同事帮我很多。这也是看到公司里其他人在做什么的有趣方式。
+然后是[Grafana Labs 黑客松](https://grafana.com/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=grafana-labs-internships-what-its-like-to-be-an-engineering-intern&plcmt=in-text)项目，我们实际上是跨团队合作的，我在那里也学到很多。比如，我几乎没做过前端工程，所以在做黑客松时这块是我能上手的，我请了商业智能（BI）团队的一位同事帮我很多。这也是看到公司里其他人在做什么的有趣方式。
 
 总体而言，我真正喜欢 ML 团队的一点是它的研发面——不怕探索。黑客松是我第一次实验 LLM，非常有意思。所以，能贡献不同的想法、看看我们能用这些工具走到哪里——这是我最喜欢这个团队的地方之一。
 
@@ -121,7 +121,7 @@ Jessie 是一名计算机科学硕士生，最近刚在 ML 团队完成 12 周�
 >
 > 另一个值得对照的细节是「消防水龙头」那个比喻和那份入职文档的关系。第一周的信息密度必然远超吸收能力，这是结构性的、无法靠「讲慢一点」解决。所以唯一可行的办法是**让信息可以被重复读取**——文档、清单、录屏。Jessie 说她「反复回去翻」，正好印证了：同步讲解的功能不是「传递信息」，而是「标注哪些信息值得以后回来查」。
 
-*了解一下 [Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)以及我们的[远程优先文化](/categories/culture/?pg=blog&plcmt=body-txt)。想探索成为未来实习生或 Grafanista 的机会，请访问我们的[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)。我们期待听到你的消息！*
+*了解一下 [Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)以及我们的[远程优先文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)。想探索成为未来实习生或 Grafanista 的机会，请访问我们的[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)。我们期待听到你的消息！*
 
 ---
 

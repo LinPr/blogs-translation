@@ -21,9 +21,9 @@
 
 ---
 
-> *注意：Grafana Agent Flow 的现有用户会很快在 Alloy 里找到家的感觉，因为 Alloy 使用的组件、代码与概念，正是最早在 Grafana Agent Flow 中引入的那一套。更多内容见我们的* *[Agent 到 Alloy 博客文章](/blog/2024/04/09/grafana-agent-to-grafana-alloy-opentelemetry-collector-faq/?pg=grafana-alloy-opentelemetry-collector-with-prometheus-pipelines&plcmt=in-text)**。*
+> *注意：Grafana Agent Flow 的现有用户会很快在 Alloy 里找到家的感觉，因为 Alloy 使用的组件、代码与概念，正是最早在 Grafana Agent Flow 中引入的那一套。更多内容见我们的* *[Agent 到 Alloy 博客文章](https://grafana.com/blog/2024/04/09/grafana-agent-to-grafana-alloy-opentelemetry-collector-faq/?pg=grafana-alloy-opentelemetry-collector-with-prometheus-pipelines&plcmt=in-text)**。*
 
-在 GrafanaCON 2024 的开场主题演讲里，我们宣布了最新的 OSS 项目：[Grafana Alloy](/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt)，它是我们的开源 OpenTelemetry Collector 发行版。Alloy 是一个 100% 兼容 OTLP 的遥测采集器，为 OpenTelemetry 与 Prometheus 两种遥测格式提供原生 pipeline，支持 metric、log、trace 与 profile。
+在 GrafanaCON 2024 的开场主题演讲里，我们宣布了最新的 OSS 项目：[Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt)，它是我们的开源 OpenTelemetry Collector 发行版。Alloy 是一个 100% 兼容 OTLP 的遥测采集器，为 OpenTelemetry 与 Prometheus 两种遥测格式提供原生 pipeline，支持 metric、log、trace 与 profile。
 
 有些人可能在想：等等，*又*一个 collector？
 
@@ -39,11 +39,11 @@ Alloy 把 Grafana Agent 十年积累的业界领先可观测性代码库，与�
 >
 > Grafana Agent —— 我们现有的 OSS 遥测 agent —— 以及 Grafana Agent Operator 现已弃用，并从今天（2024 年 4 月 9 日）起进入长期支持（Long-Term Support，LTS）阶段。这意味着 Grafana Agent 与 Grafana Agent Operator 都不再接收任何新功能更新，但仍会接收关键 bug 修复与安全修复。商业支持将在 LTS 阶段结束后终止，我们预计该阶段持续约 18 个月，直到 **2025 年 10 月 31 日**。Grafana Agent 与 Grafana Agent Operator 的生命周期终止（End-of-Life，EOL）阶段将在 LTS 结束后开始。Grafana Agent 与 Grafana Agent Operator 预计在 **2025 年 11 月 1 日**到达 EOL。
 >
-> 我们建议你开始规划向新的 Grafana Alloy collector 的过渡。想了解更多，请阅读我们的 [Agent 到 Alloy FAQ 博客文章](/blog/2024/04/09/grafana-agent-to-grafana-alloy-opentelemetry-collector-faq/?pg=grafana-alloy-opentelemetry-collector-with-prometheus-pipelines&plcmt=in-text)。
+> 我们建议你开始规划向新的 Grafana Alloy collector 的过渡。想了解更多，请阅读我们的 [Agent 到 Alloy FAQ 博客文章](https://grafana.com/blog/2024/04/09/grafana-agent-to-grafana-alloy-opentelemetry-collector-faq/?pg=grafana-alloy-opentelemetry-collector-with-prometheus-pipelines&plcmt=in-text)。
 
 ## 用 Alloy 处理 OpenTelemetry 与 Prometheus 遥测
 
-根据 Grafana Labs 的 [2024 可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt)，绝大多数受访者表示他们正在投入 Prometheus（89%）或 OpenTelemetry（85%）。近 40% 的受访者在生产里两者都用，超过 50% 在过去一年里增加了对这两个项目的使用。
+根据 Grafana Labs 的 [2024 可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)，绝大多数受访者表示他们正在投入 Prometheus（89%）或 OpenTelemetry（85%）。近 40% 的受访者在生产里两者都用，超过 50% 在过去一年里增加了对这两个项目的使用。
 
 这也说得通。Prometheus 仍是核心基础设施监控用例中最成熟的生态，过去十年里开源社区在野外构建了超过 10,000 个 exporter 与集成。然后是 OpenTelemetry —— 过去一年里它无处不在，尤其在去年 11 月 KubeCon 上[项目宣布 GA](https://www.youtube.com/watch?v=OEGgmTNfYsU&t=295s) 之后，以及最近[把 profiling 加入 OpenTelemetry 信号](https://www.cncf.io/blog/2024/03/19/opentelemetry-announces-support-for-profiling/)之后。
 
@@ -59,20 +59,20 @@ Alloy 也能与 Grafana Cloud 或任何其他厂商的兼容后端配合使用�
 
 - **生产就绪的 pipeline：** Alloy module 能把一个臃肿的大配置文件浓缩成只有几行的单个 module，让 SRE 可以立刻上手。
 - **对 GitOps 友好：** Alloy 引入了一个可从任何地方拉取配置的框架，例如 GitHub、Amazon S3 与 HTTP 端点。
-- **[为规模而构建：](/docs/alloy/latest/concepts/clustering/?pg=blog&plcmt=body-txt)** 借助内置的原生 clustering，成群的 collector 可以协同工作，对基于拉取（pull-based）的工作负载实现更好的负载分布与高可用。你能以极少的资源与运维开销构建水平可扩展的部署。
-- **[安全](/docs/alloy/latest/reference/components/remote.vault/?pg=blog&plcmt=body-txt)****：** 用户可以连接 HashiCorp Vault server 来获取 secret，从而避免在本地管理认证凭证与 token。
+- **[为规模而构建：](https://grafana.com/docs/alloy/latest/concepts/clustering/?pg=blog&plcmt=body-txt)** 借助内置的原生 clustering，成群的 collector 可以协同工作，对基于拉取（pull-based）的工作负载实现更好的负载分布与高可用。你能以极少的资源与运维开销构建水平可扩展的部署。
+- **[安全](https://grafana.com/docs/alloy/latest/reference/components/remote.vault/?pg=blog&plcmt=body-txt)****：** 用户可以连接 HashiCorp Vault server 来获取 secret，从而避免在本地管理认证凭证与 token。
 - **调试工具：** Alloy 让用户在配置阶段就能轻松排查问题 —— 它有一个内嵌 UI，可从 Alloy 的 HTTP server 访问。
 
 ## Alloy + Grafana Cloud
 
-Alloy 可用于任何自管理场景，但它也是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 天然的伙伴。
+Alloy 可用于任何自管理场景，但它也是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 天然的伙伴。
 
 把 Alloy 与 Grafana Cloud 搭配，用户就能用上一套「有立场」的可观测性方案 —— 它构建在最好的开源可观测性项目之上。Alloy 让把你所有遥测数据接到 Grafana Cloud 来驱动这些方案变得更简单：
 
 1. **Grafana Cloud Collector UI：** Alloy 的全新主页，用来轻松管理你接入的 collector，并快速查看它们的健康度与性能。
-2. **Application Observability：** 我们用于观测和监控组织应用性能的方案。由 Grafana Cloud、OpenTelemetry 语义约定与 Prometheus 数据模型驱动，[Application Observability](/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 让你发现异常、定位根因、更快修复问题，从而降低 MTTR。我们还通过直接内嵌 [Grafana Beyla](/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 让应用插桩更简单 —— Beyla 是我们基于 eBPF 的开源自动插桩工具，兼容 OpenTelemetry 与 Prometheus。
-3. **Kubernetes Monitoring：** 我们[首屈一指的基础设施监控方案](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，让你更容易从集群层级一路分析到单个 pod。你可以用一个简单的 Helm chart 起步，它包含可直接执行的 Alloy 指引。
-4. **开箱即用的集成：** Grafana Cloud 维护着一个[超过 100 个集成](/solutions/?pg=blog&plcmt=body-txt)的目录，借助预先构建的配置、仪表盘与告警实现即刻可监控。Alloy 用户既可以混搭 OpenTelemetry 与 Prometheus 两种信号做自定义遥测插桩，也可以结合 Linux、AWS、Docker 等流行服务的集成。预计这些 Grafana Cloud 方案对 Alloy 的完整兼容会在接下来几周内铺开。
+2. **Application Observability：** 我们用于观测和监控组织应用性能的方案。由 Grafana Cloud、OpenTelemetry 语义约定与 Prometheus 数据模型驱动，[Application Observability](https://grafana.com/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 让你发现异常、定位根因、更快修复问题，从而降低 MTTR。我们还通过直接内嵌 [Grafana Beyla](https://grafana.com/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 让应用插桩更简单 —— Beyla 是我们基于 eBPF 的开源自动插桩工具，兼容 OpenTelemetry 与 Prometheus。
+3. **Kubernetes Monitoring：** 我们[首屈一指的基础设施监控方案](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，让你更容易从集群层级一路分析到单个 pod。你可以用一个简单的 Helm chart 起步，它包含可直接执行的 Alloy 指引。
+4. **开箱即用的集成：** Grafana Cloud 维护着一个[超过 100 个集成](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)的目录，借助预先构建的配置、仪表盘与告警实现即刻可监控。Alloy 用户既可以混搭 OpenTelemetry 与 Prometheus 两种信号做自定义遥测插桩，也可以结合 Linux、AWS、Docker 等流行服务的集成。预计这些 Grafana Cloud 方案对 Alloy 的完整兼容会在接下来几周内铺开。
 
 ## Grafana Alloy 的下一步
 
@@ -88,7 +88,7 @@ Grafana Alloy 引入了一套新的配置语法，让编排 pipeline 更容易�
 
 ### 健康元监控
 
-Grafana Cloud 的现有用户可能已经熟悉 [Grafana Agent 健康集成](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-grafana-agent/?pg=blog&plcmt=body-txt) —— 它让监控众多已接入 agent 的健康度与性能变得容易。我们正把同样的开箱即用体验带给 Grafana Cloud 里的 Alloy，并把体验提升到仪表盘之上。可以期待一个经过精心编排的体验，帮你更好地理解 collector 的健康与状态。
+Grafana Cloud 的现有用户可能已经熟悉 [Grafana Agent 健康集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-grafana-agent/?pg=blog&plcmt=body-txt) —— 它让监控众多已接入 agent 的健康度与性能变得容易。我们正把同样的开箱即用体验带给 Grafana Cloud 里的 Alloy，并把体验提升到仪表盘之上。可以期待一个经过精心编排的体验，帮你更好地理解 collector 的健康与状态。
 
 下图把 Alloy 在整体架构里的位置与它的两类输入画出来：
 
@@ -132,8 +132,8 @@ Grafana Cloud 的现有用户可能已经熟悉 [Grafana Agent 健康集成](/do
 
 我们有一系列迁移指南与工具，帮你轻松上手 Grafana Alloy。
 
-- [迁移工具与转换器](/docs/alloy/latest/reference/cli/?pg=blog&plcmt=body-txt)
-- [按用例分类的迁移指南](/docs/alloy/latest/tasks/migrate/?pg=blog&plcmt=body-txt)
+- [迁移工具与转换器](https://grafana.com/docs/alloy/latest/reference/cli/?pg=blog&plcmt=body-txt)
+- [按用例分类的迁移指南](https://grafana.com/docs/alloy/latest/tasks/migrate/?pg=blog&plcmt=body-txt)
 
 一如既往，欢迎并感谢社区的反馈！请在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-alloy-opentelemetry-collector-with-prometheus-pipelines&plcmt=in-text) 的 #alloy 频道找我们，或者看看 [GitHub 上的 Grafana Alloy](https://github.com/grafana/alloy/)。
 

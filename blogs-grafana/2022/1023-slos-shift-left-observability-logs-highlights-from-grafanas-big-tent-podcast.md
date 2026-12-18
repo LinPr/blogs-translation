@@ -21,7 +21,7 @@
 
 ---
 
-自 [「Grafana's Big Tent」播客](https://bigtent.fm/)在[四月开播](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/)以来，每一集都在聊可观测性背后的人、社区、工具和技术。从[多重宇宙里最悲伤的一行日志](/blog/2022/05/16/all-things-logs-best-practices-for-logging-and-grafana-loki/)，到[指标、日志、链路追踪为何像母酱](https://grafana.com/blog/2022/07/01/what-is-observability-best-practices-key-metrics-methodologies-and-more/)，我们无畏的主持人 Mat Ryer、Matt Toback 和 Tom Wilkie 与各位嘉宾一起覆盖了广泛的话题（当然也免不了几次跑题）。
+自 [「Grafana's Big Tent」播客](https://bigtent.fm/)在[四月开播](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/)以来，每一集都在聊可观测性背后的人、社区、工具和技术。从[多重宇宙里最悲伤的一行日志](https://grafana.com/blog/2022/05/16/all-things-logs-best-practices-for-logging-and-grafana-loki/)，到[指标、日志、链路追踪为何像母酱](https://grafana.com/blog/2022/07/01/what-is-observability-best-practices-key-metrics-methodologies-and-more/)，我们无畏的主持人 Mat Ryer、Matt Toback 和 Tom Wilkie 与各位嘉宾一起覆盖了广泛的话题（当然也免不了几次跑题）。
 
 作为第一季的收官，Mat、Matt 和 Tom 聚在一起做了一期特别加更：分享他们过去一季最喜欢的几集，并谋划下一季的安排。
 

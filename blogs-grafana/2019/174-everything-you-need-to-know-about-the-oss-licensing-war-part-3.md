@@ -22,7 +22,7 @@
 
 ---
 
-在本系列的[第一部](/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)和[第二部](/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)里，我们回顾了仍在进行中的开源许可证之战，重点关注 Elastic N.V. 与 AWS 之间不断演变的局势。在这最后一篇里，我们会谈谈对这件事的一些看法，也分享 Grafana Labs 自己的应对思路。
+在本系列的[第一部](https://grafana.com/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)和[第二部](https://grafana.com/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)里，我们回顾了仍在进行中的开源许可证之战，重点关注 Elastic N.V. 与 AWS 之间不断演变的局势。在这最后一篇里，我们会谈谈对这件事的一些看法，也分享 Grafana Labs 自己的应对思路。
 
 ## 那么谁是对的？
 
@@ -44,7 +44,7 @@
 
 ## 或者，是一场变化的开端？
 
-在[第二部](/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)里，我琢磨过：新一代开源公司能否足够快地变现，以支撑它们那些令人瞠目的估值？能否捕获自己开源项目所创造价值的足够份额？
+在[第二部](https://grafana.com/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2./?pg=everything-you-need-to-know-about-the-oss-licensing-war-part-3&plcmt=in-text)里，我琢磨过：新一代开源公司能否足够快地变现，以支撑它们那些令人瞠目的估值？能否捕获自己开源项目所创造价值的足够份额？
 
 可以说，成为自己社区的「重心（center of mass）」，正是 Elastic N.V. 和 MongoDB Inc. 这类公司最宝贵的资产。
 

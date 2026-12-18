@@ -30,7 +30,7 @@
 
 结果是碎片化：工作流 span、活动 span 和用户级 span 出现在追踪后端中，但它们不形成一个连贯的层级结构。
 
-![Dapr 工作流 gRPC 流](dapr-workflow.png)
+![Dapr 工作流 gRPC 流](https://opentelemetry.io/blog/2026/dapr-workflow-observability/dapr-workflow.png)
 
 此图说明了问题：即使工作流引擎在产生 span，上下文在 gRPC 流边界处断开，因此活动代码无法将自己附加到工作流的 trace 上。
 
@@ -68,7 +68,7 @@ OpenTelemetry Operator 在这些实验中发挥了重要作用，它自动将 Ja
 
 工作流最终呈现为一个连贯的生命周期。
 
-![Jaeger trace](jaeger.jpg)
+![Jaeger trace](https://opentelemetry.io/blog/2026/dapr-workflow-observability/jaeger.jpg)
 
 连续的瀑布图不仅使工作流的结构清晰，也使其节奏易于理解。等待期、重试、状态转换和长时间运行的操作都出现在它们应在的位置。
 

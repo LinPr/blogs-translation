@@ -328,8 +328,8 @@
 
 > 💡 **译注**：为什么这一版里三十多条 `kubelet/rkt` 的 PR 值得单独看一眼？因为在此之前，kubelet 的代码里到处是 `dockertools`、`DockerManager`、`DockerCache` 这样的名字——容器运行时是被写死在逻辑里的，而不是一个可替换的接口。0.17 把它们逐个抽象成 `Runtime` 接口（`RunPod` / `SyncPod` / `PullImage` / `GetPodStatus` / `GetContainerLogs`），再用 rkt 作为第二个实现来「压测」这个接口抽得对不对：如果只有一个实现，接口很容易长成某个实现的私有形状。这条路线后来演化为 CRI（Container Runtime Interface），于是 containerd、CRI-O 才可能插进来。换句话说，这一版真正的产出不是一个新功能，而是「容器运行时不该是 kubelet 的一部分」这个结构性判断。
 
-- [←上一篇](/blog/2015/05/resource-usage-monitoring-kubernetes/)
-- [下一篇→](/blog/2015/05/weekly-kubernetes-community-hangout_18/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/resource-usage-monitoring-kubernetes/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/weekly-kubernetes-community-hangout_18/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

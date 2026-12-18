@@ -46,7 +46,7 @@
 
 ### cgroup v1 支持将在未来移除
 
-对 cgroup v1 的支持正在逐步退出。自 v1.35 起，在使用 cgroup v1 的节点上，除非在 kubelet 配置中设置 `failCgroupV1: false`，否则 kubelet 会启动失败。该选项在 v1.38 中仍然可用，但应当作短期补救看待——对 cgroup v1 的支持计划在未来的某个版本中移除。如果你还没开始，请规划向 [cgroup v2](/docs/concepts/architecture/cgroups/) 的迁移。
+对 cgroup v1 的支持正在逐步退出。自 v1.35 起，在使用 cgroup v1 的节点上，除非在 kubelet 配置中设置 `failCgroupV1: false`，否则 kubelet 会启动失败。该选项在 v1.38 中仍然可用，但应当作短期补救看待——对 cgroup v1 的支持计划在未来的某个版本中移除。如果你还没开始，请规划向 [cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/) 的迁移。
 
 要了解更多，参见 [KEP-5573: Remove cgroup v1 support](https://kubernetes.dev/resources/keps/5573)。
 
@@ -70,8 +70,7 @@
 
 作为本次发布的一部分，kubelet 配置文件中的 `cgroupDriver` 字段将被弃用。不只是指定该字段会被弃用——除非你通过启用（临时的）`LegacyCgroupDriverFallback` 特性门控重新激活遗留机制，否则 kubelet 实际上会直接拒绝它。kubeadm 也不再默认把 `cgroupDriver` 设为 `systemd`，如果运行时不支持该 RPC，它的预检会报错。如果你的节点上跑着较旧的、不兼容的容器运行时，应遵循 v1.38 官方发布说明中关于如何升级的指引。
 
-{{< figure src="/images/posts/kubernetes/778-kubernetes-v1-38-sneak-peek/01-cgroup-driver.svg"
-    caption="v1.38 的节点启动顺序变了：kubelet 不再从自己的配置文件里读 cgroup driver，而是在启动时调用 CRI 的 RuntimeConfig RPC 向运行时索取，因此运行时必须先起来；重试仍拿不到就直接退出，不会带着错误的 cgroup driver 注册节点。" >}}
+![v1.38 的节点启动顺序变了：kubelet 不再从自己的配置文件里读 cgroup driver，而是在启动时调用 CRI 的 RuntimeConfig RPC 向运行时索取，因此运行时必须先起来；重试仍拿不到就直接退出，不会带着错误的 cgroup driver 注册节点。](/images/posts/kubernetes/778-kubernetes-v1-38-sneak-peek/01-cgroup-driver.svg)
 
 要了解更多，参见 [KEP-4033: Discover cgroup driver from CRI](https://kubernetes.dev/resources/keps/4033) 和 [kubernetes/kubernetes#136731](https://github.com/kubernetes/kubernetes/pull/136731)。
 
@@ -93,19 +92,19 @@
 
 kuberc 是 kubectl 独立的用户偏好配置文件，可用来存放别名、默认选项和凭据插件策略，预计在 v1.38 转为稳定。
 
-要了解更多，请阅读 [Kubectl user preferences (kuberc)](/docs/reference/kubectl/kuberc/)，或参见 [KEP-3104: Separate kubectl user preferences from cluster configs](https://kubernetes.dev/resources/keps/3104)。
+要了解更多，请阅读 [Kubectl user preferences (kuberc)](https://kubernetes.io/docs/reference/kubectl/kuberc/)，或参见 [KEP-3104: Separate kubectl user preferences from cluster configs](https://kubernetes.dev/resources/keps/3104)。
 
 ### Pod 级资源转稳定
 
 Pod 级资源允许你为整个 Pod 设置 CPU、内存和 hugepages 的 request 与 limit，预计在 v1.38 转为稳定。如果你运行使用 `LimitedSwap` 的 Linux 节点，升级前请先看上文的「Pod 级资源：`LimitedSwap` 节点上的 swap 行为变化」一节。
 
-要了解更多，请阅读 [Assign Pod-level CPU and memory resources](/docs/tasks/configure-pod-container/assign-pod-level-resources/)，或参见 [KEP-2837: Pod Level Resource Specifications](https://kubernetes.dev/resources/keps/2837)。
+要了解更多，请阅读 [Assign Pod-level CPU and memory resources](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/)，或参见 [KEP-2837: Pod Level Resource Specifications](https://kubernetes.dev/resources/keps/2837)。
 
 ### DRA 对可分区设备的支持转稳定
 
-可分区设备（Partitionable devices）让 [Dynamic Resource Allocation](/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）驱动既能把一块设备（比如 GPU）作为整体对外提供，也能把它拆成更小的分区提供，调度器只会分配能装进同一块物理设备的组合。该特性预计在 v1.38 转为稳定，`DRAPartitionableDevices` 特性门控随后会被锁定为开启。
+可分区设备（Partitionable devices）让 [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）驱动既能把一块设备（比如 GPU）作为整体对外提供，也能把它拆成更小的分区提供，调度器只会分配能装进同一块物理设备的组合。该特性预计在 v1.38 转为稳定，`DRAPartitionableDevices` 特性门控随后会被锁定为开启。
 
-要了解更多，请阅读 [Partitionable devices](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)，或参见 [KEP-4815: DRA: Add support for partitionable devices](https://kubernetes.dev/resources/keps/4815)。
+要了解更多，请阅读 [Partitionable devices](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)，或参见 [KEP-4815: DRA: Add support for partitionable devices](https://kubernetes.dev/resources/keps/4815)。
 
 ### EvictionRequest API（alpha）
 
@@ -117,8 +116,7 @@ EvictionRequest API 引入了一种更有协调性的 Pod 驱逐方式。它给�
 
 如果没有可用的自定义 responder，或者 responder 没有走完流程，Kubernetes 可以回退到现有的 API 发起的驱逐机制，该机制继续遵守 PodDisruptionBudget（PDB）。EvictionRequest API 并不取代 PDB。它给应用一个参与驱逐过程的机会。
 
-{{< figure src="/images/posts/kubernetes/778-kubernetes-v1-38-sneak-peek/02-evictionrequest.svg"
-    caption="EvictionRequest 把「驱逐」从一次 SIGTERM 变成一段有协商的过程：控制器为 Pod 创建驱逐请求，eviction controller 依次协调 Pod 上配置的 responder 做收尾，最后才终止 Pod；没有 responder 或协调超时则回退到原本的 API 发起的驱逐，PDB 依然生效。" >}}
+![EvictionRequest 把「驱逐」从一次 SIGTERM 变成一段有协商的过程：控制器为 Pod 创建驱逐请求，eviction controller 依次协调 Pod 上配置的 responder 做收尾，最后才终止 Pod；没有 responder 或协调超时则回退到原本的 API 发起的驱逐，PDB 依然生效。](/images/posts/kubernetes/778-kubernetes-v1-38-sneak-peek/02-evictionrequest.svg)
 
 由于这是 alpha 特性，你需要启用 `EvictionRequestAPI` 特性门控**和**相关的 alpha API group。等 v1.38 的发布说明和文档就绪后，查阅它们以确认具体要求。
 

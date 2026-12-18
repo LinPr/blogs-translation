@@ -65,7 +65,7 @@ Cloud 里的 VictoriaTraces 给你一个托管的 tracing 后端，可用来监�
 
 VictoriaMetrics Cloud 中的 VictoriaTraces 是一个完全托管的分布式 tracing 服务。你负责写入、存储与查询分布式 tracing 数据，而不需要自己运行 tracing 后端。
 
-VictoriaMetrics 团队负责供给、鉴权、监控、审计日志、备份、软件更新与部署生命周期。这一切都由我们托管，并受 [VictoriaMetrics Cloud SLA](/legal/cloud/terms-of-service/#service-levels) 覆盖。
+VictoriaMetrics 团队负责供给、鉴权、监控、审计日志、备份、软件更新与部署生命周期。这一切都由我们托管，并受 [VictoriaMetrics Cloud SLA](https://victoriametrics.com/legal/cloud/terms-of-service/#service-levels) 覆盖。
 
 ### 部署
 
@@ -82,7 +82,7 @@ VictoriaMetrics 团队负责供给、鉴权、监控、审计日志、备份、�
    
 6. 点击 **Create**
 
-就这样。你的 VictoriaTraces 部署通常几分钟内就能用了。如果有疑问，看看[快速开始](https://docs.victoriametrics.com/victoriametrics-cloud/get-started/)指南，或者[联系我们](/contact-us/)。
+就这样。你的 VictoriaTraces 部署通常几分钟内就能用了。如果有疑问，看看[快速开始](https://docs.victoriametrics.com/victoriametrics-cloud/get-started/)指南，或者[联系我们](https://victoriametrics.com/contact-us/)。
 
 ### 发送数据
 
@@ -170,7 +170,7 @@ VictoriaMetrics Cloud 中的集成指南。
 | 4 | 19.64 | 11.9 |
 | 5 | 21.9 | 14.9 |
 
-点击几下就能切换档位，且不丢任何数据。如果你需要帮助，我们可以随时提供[按需的 POC（概念验证）](/products/cloud/#cloudpocrequest)，为你的场景找出最合适的方案。
+点击几下就能切换档位，且不丢任何数据。如果你需要帮助，我们可以随时提供[按需的 POC（概念验证）](https://victoriametrics.com/products/cloud/#cloudpocrequest)，为你的场景找出最合适的方案。
 
 > 💡 **译注**：这里的 **stream** 是 VictoriaTraces 里的存储单元概念，大致对应「一组共享相同资源属性的 trace 数据流」，与 VictoriaLogs 的 stream 概念一脉相承而非 Prometheus 的 series。因此「24 小时内新增 stream 数」这个限度，衡量的是你标签组合的新鲜度——一旦属性组合爆炸（例如把用户 ID、请求 ID 放进 resource attributes），会很快撞到上限，而不是撞到写入速率上限。调 tracing 时优先怀疑 resource attributes 的基数，比怀疑 span 数量更有用。
 
@@ -196,11 +196,11 @@ VictoriaMetrics Cloud 中的集成指南。
 
 **我能先试用吗？** 可以。新账号有 200 美元额度，可在 30 天内使用，无需信用卡。我们也会按需为现有 Cloud 用户提供免费额度来测试 VictoriaTraces。
 
-- [victoriatraces](/blog/tags/victoriatraces/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [roadmap](/blog/tags/roadmap/)
+- [victoriatraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
 
 ---
 

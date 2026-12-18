@@ -63,8 +63,7 @@ CNF Test Suite 的[最小安装](https://github.com/cncf/cnf-testsuite/blob/main
 
 在每类里跑完一系列测试后，CNF Test Suite 会针对每个类别（若你在 CLI 里指定了，就只针对那一类）输出灵活的评分与整改建议，给你提升 CNF、更好遵循云原生最佳实践的实操下一步。对电信行业来说，这是一个强大且仍在成长的方案：它让拥抱云原生这件事变得可控、可观测，并由 CNCF 伞下所有专业知识来验证。
 
-{{< figure src="/images/posts/cncf/199-testing-cloud-native-best-practices-with-the-cnf-test-suite/01-suite-flow.svg"
-    caption="CNF Test Suite 的执行链路：以 .yml 描述的 CNF 为输入，在同一集群里跑 7 类约 60 个测试，输出分类评分与整改建议，无需通过/失败门禁也能逐类改进。" >}}
+![CNF Test Suite 的执行链路：以 .yml 描述的 CNF 为输入，在同一集群里跑 7 类约 60 个测试，输出分类评分与整改建议，无需通过/失败门禁也能逐类改进。](/images/posts/cncf/199-testing-cloud-native-best-practices-with-the-cnf-test-suite/01-suite-flow.svg)
 
 ## CNF Test Suite 的下一步
 

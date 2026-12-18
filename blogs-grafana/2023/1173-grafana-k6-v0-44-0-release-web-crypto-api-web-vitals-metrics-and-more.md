@@ -29,7 +29,7 @@
 
 本次发布包含一个新的实验性 [web crypto 模块](https://k6.io/docs/javascript-api/k6-experimental/webcrypto/)，让你可以在 k6 测试中执行签名、哈希、验证、加密与解密等基础密码学操作。该模块实现了 [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) 规范，首个版本覆盖了最常见 API 的一个子集。
 
-[tracing 模块](https://k6.io/docs/javascript-api/k6-experimental/tracing/)现在新增概率采样支持。通过采样选项，你可以配置带 tracing 数据的 HTTP 请求百分比，以降低成本。[负载测试](/blog/2023/02/14/load-testing-grafana-k6-peak-spike-and-soak-tests/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)可能产生海量数据，但分析系统行为、定位根因未必需要对所有请求都做 tracing。
+[tracing 模块](https://k6.io/docs/javascript-api/k6-experimental/tracing/)现在新增概率采样支持。通过采样选项，你可以配置带 tracing 数据的 HTTP 请求百分比，以降低成本。[负载测试](https://grafana.com/blog/2023/02/14/load-testing-grafana-k6-peak-spike-and-soak-tests/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)可能产生海量数据，但分析系统行为、定位根因未必需要对所有请求都做 tracing。
 
 > 💡 **译注**：k6 是 Grafana 的负载测试工具，测试脚本用 JavaScript 编写。虚拟用户（VU，Virtual User）是 k6 的并发执行单元，一个 VU 相当于一个独立的脚本运行实例。tracing 模块负责向被测服务注入 trace context，便于在 Tempo 等后端串起完整调用链。
 
@@ -50,7 +50,7 @@
 
 ## 隆重推出 Grafana Cloud k6
 
-3 月，我们宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text) 正式可用——这是我们在 [Grafana Cloud](/products/cloud/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text) 中提供的托管式性能测试方案。想试用的话，Grafana Cloud 提供永久免费方案，每月含 500 虚拟用户小时。（[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+3 月，我们宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text) 正式可用——这是我们在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text) 中提供的托管式性能测试方案。想试用的话，Grafana Cloud 提供永久免费方案，每月含 500 虚拟用户小时。（[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 *注：现有的 k6 Cloud 客户**不会**受到影响——他们将在稍后迁移到新体验。*
 
@@ -62,7 +62,7 @@
 - 支持管理 Grafana API Stack Token。
 - 保存并设置基线测试运行。
 
-更多信息请参阅[博客公告](/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)与 [Grafana Cloud k6 文档](/docs/grafana-cloud/k6/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)，或收看最新一期 [k6 Office Hours](https://www.youtube.com/watch?v=oIBNIsZaN_8)。
+更多信息请参阅[博客公告](https://grafana.com/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)与 [Grafana Cloud k6 文档](https://grafana.com/docs/grafana-cloud/k6/?pg=grafana-k6-v0-44-0-release-web-crypto-api-web-vitals-metrics-and-more&plcmt=in-text)，或收看最新一期 [k6 Office Hours](https://www.youtube.com/watch?v=oIBNIsZaN_8)。
 
 ## k6-operator 改进
 
@@ -129,7 +129,7 @@
 
 测试愉快！
 
-*Grafana Cloud 是上手性能测试与 Grafana k6 最便捷的方式。我们提供慷慨的永久免费额度，包含 500 k6 虚拟用户小时（VUh），并为各种使用场景提供方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手性能测试与 Grafana k6 最便捷的方式。我们提供慷慨的永久免费额度，包含 500 k6 虚拟用户小时（VUh），并为各种使用场景提供方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 下图示意一次 k6 测试的指标流向：
 

@@ -20,11 +20,11 @@
 
 ---
 
-关于可观测性的[三大支柱](/blog/2019/10/21/whats-next-for-observability/?pg=k6-introduces-browser-automation-and-prometheus-support-in-k6-oss&plcmt=in-text)，大家谈的多数是如何看清生产环境里的应用表现；而负载测试是可观测性故事的另一面。
+关于可观测性的[三大支柱](https://grafana.com/blog/2019/10/21/whats-next-for-observability/?pg=k6-introduces-browser-automation-and-prometheus-support-in-k6-oss&plcmt=in-text)，大家谈的多数是如何看清生产环境里的应用表现；而负载测试是可观测性故事的另一面。
 
-借助开源负载测试工具 [k6](https://k6.io/)——Grafana Labs [于今年早些时候收购](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=k6-introduces-browser-automation-and-prometheus-support-in-k6-oss&plcmt=in-text)了它——开发者可以模拟真实世界的流量，验证软件改动与新功能的可靠性和性能，更能在影响终端用户*之前*就发现性能问题。
+借助开源负载测试工具 [k6](https://k6.io/)——Grafana Labs [于今年早些时候收购](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=k6-introduces-browser-automation-and-prometheus-support-in-k6-oss&plcmt=in-text)了它——开发者可以模拟真实世界的流量，验证软件改动与新功能的可靠性和性能，更能在影响终端用户*之前*就发现性能问题。
 
-在 [ObservabilityCON 2021](/go/observabilitycon/2021/k6-load-testing/?pg=blog&plcmt=in-text) 上，k6 团队发布了两个新特性，它们展示了这个工具的灵活性，以及它如何有效提升应用的性能、可靠性和稳定性。
+在 [ObservabilityCON 2021](https://grafana.com/go/observabilitycon/2021/k6-load-testing/?pg=blog&plcmt=in-text) 上，k6 团队发布了两个新特性，它们展示了这个工具的灵活性，以及它如何有效提升应用的性能、可靠性和稳定性。
 
 ![ObservabilityCON 2021 上的 k6 专场](https://a-us.storyblok.com/f/1022730/f905af3acd/obscon21_tuesday9_session7_ondemand.png)
 
@@ -54,14 +54,13 @@ xk6-browser 也允许混用浏览器级与协议级 API。你现在可以照常�
 
 下图是这个输出扩展所在的位置：
 
-{{< figure src="/images/posts/grafana/799-k6-introduces-browser-automation-and-prometheus-support-in-k6-oss/01-metrics-pipeline.svg"
-    caption="k6 在一个 test run 内同时跑协议级与浏览器级 VU，指标在进程内汇聚后由 xk6-output-prometheus-remote 以 remote write 推给 Prometheus 兼容后端，再由 Grafana 用 PromQL 查询。" >}}
+![k6 在一个 test run 内同时跑协议级与浏览器级 VU，指标在进程内汇聚后由 xk6-output-prometheus-remote 以 remote write 推给 Prometheus 兼容后端，再由 Grafana 用 PromQL 查询。](/images/posts/grafana/799-k6-introduces-browser-automation-and-prometheus-support-in-k6-oss/01-metrics-pipeline.svg)
 
 > 💡 **译注**：为什么这里必须走 remote write，而不是让 Prometheus 直接 scrape？因为 Prometheus 是拉模型，它只认长期存活、能被定时抓取的端点；而 k6 是一个跑完就退出的短命进程，压测期间地址还会随容器调度变化。remote write 把「谁被动」这件事翻转了过来：由 k6 主动把样本推给接收端，进程消失也不影响已经落库的数据。这也是为什么文中强调「任何兼容 remote-write 的后端都能用」——协议对了，后端是 Prometheus、Mimir 还是别的实现都无所谓。
 
 ### 用 Grafana 可视化 k6 指标
 
-一旦[配置好 Prometheus 输出扩展](https://k6.io/blog/k6-loves-prometheus/#getting-started)，k6 OSS 就能与 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 和 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=in-text) 直接配合。
+一旦[配置好 Prometheus 输出扩展](https://k6.io/blog/k6-loves-prometheus/#getting-started)，k6 OSS 就能与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 和 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=in-text) 直接配合。
 
 k6 每次 test run 默认会产生最多 25 个[内置指标](https://k6.io/docs/using-k6/metrics/#built-in-metrics)，例如虚拟用户数、迭代次数及其时长，以及数据流量相关的测量值：
 
@@ -91,7 +90,7 @@ k6 中大多数耗时类指标属于 Trend 类型，每一条都由多个值组�
 
 如果你卡住了，或者有问题要问团队，也请通过 [k6 Forum](https://community.k6.io/c/xk6-browser/14)、[GitHub](https://github.com/grafana/xk6-browser/issues) 或 [Slack](http://k6.io/slack) 联系我们。
 
-*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试时长以及更多。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试时长以及更多。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

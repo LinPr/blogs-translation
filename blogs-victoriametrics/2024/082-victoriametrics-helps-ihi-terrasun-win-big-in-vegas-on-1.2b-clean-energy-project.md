@@ -25,13 +25,13 @@
 
 VictoriaMetrics 先进的开源数据库与监控解决方案在优化超过 180 万个太阳能组件的发电输出、以及维护[其 1.4 GWh 储能系统（全球最大储能系统之一）](https://www.energy-storage.news/contractors-1416mwh-bess-colocated-gemini-project-in-nevada/)的电池健康方面，发挥着关键作用。
 
-![](/blog/victoriametrics-helps-ihi-terrasun-win-big-in-vegas-on-clean-energy-project/Gemini.webp)
+![](https://victoriametrics.com/blog/victoriametrics-helps-ihi-terrasun-win-big-in-vegas-on-clean-energy-project/Gemini.webp)
 
 > 💡 **译注**：储能 + 光伏这类工业场景产生的监控数据属于典型的 high cardinality 遥测：每块组件、每组电池簇、每个逆变器都带有一整套 label，产生的 time series 数量可达每秒数百万条。传统 TSDB 在这种写入压力下容易膨胀甚至崩溃，而这正是 VictoriaMetrics 强调「高基数、高写入吞吐、低成本长期存储」的用武之地。
 
 ## 企业版成为首选的数据管理方案
 
-为了有效管理 Gemini 的太阳能板与电池储能系统所产生的海量数据，IHI Terrasun 需要一套能以极高准确度和效率处理每秒数百万条指标（metric）的方案。传统的数据处理系统无法随数据需求增长而扩展，因此 IHI Terrasun 的数据科学与数据管理团队转而寻求更先进的方案。经过仔细评估与市场调研，选择 [VictoriaMetrics 企业版](/products/enterprise/) 成为显而易见的选择。
+为了有效管理 Gemini 的太阳能板与电池储能系统所产生的海量数据，IHI Terrasun 需要一套能以极高准确度和效率处理每秒数百万条指标（metric）的方案。传统的数据处理系统无法随数据需求增长而扩展，因此 IHI Terrasun 的数据科学与数据管理团队转而寻求更先进的方案。经过仔细评估与市场调研，选择 [VictoriaMetrics 企业版](https://victoriametrics.com/products/enterprise/) 成为显而易见的选择。
 
 *「VictoriaMetrics 是 Gemini 项目数据管理不可或缺的一部分，也是 IHI Terrasun 数据采集与管理系统的骨干。该平台轻松处理超大规模数据集的能力非常宝贵。」*——**IHI Terrasun 项目与产品工程高级副总裁 Larry Kane** 解释道。*「我们用这些数据生成运维洞察，用于维护与优化，这对项目的健康至关重要。VictoriaMetrics 团队的机智与快速响应，使他们成为这项技术挑战性事业中的优秀伙伴。」*
 
@@ -65,7 +65,7 @@ VictoriaMetrics 先进的开源数据库与监控解决方案在优化超过 180
 
 ## 稳定可靠、高性价比的实时可扩展性
 
-[VictoriaMetrics 企业版](/products/enterprise/) 先进的架构与强大的特性，使其成为 Gemini 这类大型项目的理想方案，原因有四：
+[VictoriaMetrics 企业版](https://victoriametrics.com/products/enterprise/) 先进的架构与强大的特性，使其成为 Gemini 这类大型项目的理想方案，原因有四：
 
 - **可扩展性（Scalability）**：VictoriaMetrics 能在不牺牲性能的前提下处理数百万个数据点，确保 Gemini 的运营保持高效可靠。
 - **实时洞察（Real-time Insights）**：该平台为 IHI Terrasun 的实时 Assured Insights™ 仪表盘与电池健康、电网稳定性监控提供数据，让 IHI Terrasun 专职的 Field Services 团队能够做出明智决策并优化现场运维。
@@ -81,7 +81,7 @@ VictoriaMetrics 先进的开源数据库与监控解决方案在优化超过 180
 ## VictoriaMetrics 企业版
 
 想开始使用 VictoriaMetrics 企业版，可在此申请免费试用：
-[https://victoriametrics.com/products/enterprise/trial/](/products/enterprise/trial/)
+[https://victoriametrics.com/products/enterprise/trial/](https://victoriametrics.com/products/enterprise/trial/)
 
 **关于 VictoriaMetrics**
 
@@ -99,15 +99,15 @@ IHI Terrasun Solutions 是 IHI Corporation 的子公司，后者是一家总部�
 
 欲了解更多信息，请访问 [www.ihiterrasun.com](http://www.ihiterrasun.com/) 或在 [LinkedIn](https://linkedin.com/company/ihiterrasun) 上找到我们。
 
-- [clean energy](/blog/tags/clean-energy/)
-- [monitoring](/blog/tags/monitoring/)
-- [open source](/blog/tags/open-source/)
-- [timeseries](/blog/tags/timeseries/)
-- [database](/blog/tags/database/)
-- [data management](/blog/tags/data-management/)
-- [energy storage](/blog/tags/energy-storage/)
-- [ihi terrasun](/blog/tags/ihi-terrasun/)
-- [gemini solar](/blog/tags/gemini-solar/)
+- [clean energy](https://victoriametrics.com/blog/tags/clean-energy/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [data management](https://victoriametrics.com/blog/tags/data-management/)
+- [energy storage](https://victoriametrics.com/blog/tags/energy-storage/)
+- [ihi terrasun](https://victoriametrics.com/blog/tags/ihi-terrasun/)
+- [gemini solar](https://victoriametrics.com/blog/tags/gemini-solar/)
 
 ---
 

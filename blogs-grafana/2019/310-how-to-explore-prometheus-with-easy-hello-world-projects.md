@@ -21,7 +21,7 @@
 
 ---
 
-在这篇博客里，我想分享几个我用过的项目，它们帮我更好地理解了 [Prometheus](/oss/prometheus/?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text) 能做什么。我属于非常偏动手的学习类型，通常想探索一门新技术时，会从 "hello world" 应用和小玩具项目开始。所以这篇博客的主要目标，是让你看到搭起 Prometheus 有多容易、创建能被 Prometheus 监控并在 Grafana 里可视化的简单项目有多快。🧡 我在[这份精选清单](https://github.com/roaldnefs/awesome-prometheus)上找到了大量好材料和灵感。🚀
+在这篇博客里，我想分享几个我用过的项目，它们帮我更好地理解了 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text) 能做什么。我属于非常偏动手的学习类型，通常想探索一门新技术时，会从 "hello world" 应用和小玩具项目开始。所以这篇博客的主要目标，是让你看到搭起 Prometheus 有多容易、创建能被 Prometheus 监控并在 Grafana 里可视化的简单项目有多快。🧡 我在[这份精选清单](https://github.com/roaldnefs/awesome-prometheus)上找到了大量好材料和灵感。🚀
 
 ## 搭起 Prometheus
 
@@ -51,13 +51,13 @@ Node Exporter 是一个 Prometheus exporter，对外暴露大量硬件和内核�
 
 ### 用 Grafana 可视化你系统的指标
 
-如果你刚接触 Grafana，第一步请跟着 Grafana 的[安装指南](/docs/installation/mac/?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text#installing-on-macos)做。Grafana 一跑起来，就把你的 Prometheus 数据源连上（我把它命名为 Datasource Prometheus - Node Exporter），它服务于 <http://localhost:9090/>。
+如果你刚接触 Grafana，第一步请跟着 Grafana 的[安装指南](https://grafana.com/docs/installation/mac/?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text#installing-on-macos)做。Grafana 一跑起来，就把你的 Prometheus 数据源连上（我把它命名为 Datasource Prometheus - Node Exporter），它服务于 <http://localhost:9090/>。
 
-连好数据源之后，你可以导入 [Node Exporter Server Metrics Dashboard](/grafana/dashboards/405?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text)，里面是预置好的、用来可视化你计算机指标的面板。导入方式很简单：复制它的 Dashboard ID（405），然后使用 Import。
+连好数据源之后，你可以导入 [Node Exporter Server Metrics Dashboard](https://grafana.com/grafana/dashboards/405?pg=how-to-explore-prometheus-with-easy-hello-world-projects&plcmt=in-text)，里面是预置好的、用来可视化你计算机指标的面板。导入方式很简单：复制它的 Dashboard ID（405），然后使用 Import。
 
 现在你就能看到自己计算机系统的可视化指标了。
 
-{{< figure src="/images/posts/grafana/310-how-to-explore-prometheus-with-easy-hello-world-projects/01-scrape-topology.svg" caption="三个练手项目共用的拓扑：Prometheus 主动 pull 各 exporter 的 /metrics，Grafana 只查 Prometheus、不直接碰 exporter。" >}}
+![三个练手项目共用的拓扑：Prometheus 主动 pull 各 exporter 的 /metrics，Grafana 只查 Prometheus、不直接碰 exporter。](/images/posts/grafana/310-how-to-explore-prometheus-with-easy-hello-world-projects/01-scrape-topology.svg)
 
 ## 2. 用 Prometheus Middleware 监控 Express 应用
 

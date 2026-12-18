@@ -21,7 +21,7 @@
 
 ---
 
-如果没有恰当的监控，当你想调试 agent 失败、理解性能瓶颈、追踪成本时，往往会觉得自己在盲飞。我们希望把控制权交还用户，因此在本次教程中，你将学会如何在 Amazon Bedrock AgentCore 上部署一个 AI agent，并由 OpenTelemetry 与 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 提供完整的可观测性。
+如果没有恰当的监控，当你想调试 agent 失败、理解性能瓶颈、追踪成本时，往往会觉得自己在盲飞。我们希望把控制权交还用户，因此在本次教程中，你将学会如何在 Amazon Bedrock AgentCore 上部署一个 AI agent，并由 OpenTelemetry 与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 提供完整的可观测性。
 
 更具体地说，你将学到如何：
 
@@ -35,7 +35,7 @@
 
 5. 通过追踪 token 用量与模型性能来优化成本
 
-> **Note：** 本文聚焦 AI 应用层的可观测性。本指南的第二部分将聚焦[基础设施层的 AI 可观测性](/blog/2025/11/26/how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud/?pg=how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud&plcmt=in-text)。
+> **Note：** 本文聚焦 AI 应用层的可观测性。本指南的第二部分将聚焦[基础设施层的 AI 可观测性](https://grafana.com/blog/2025/11/26/how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud/?pg=how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud&plcmt=in-text)。
 
 # 什么是 Amazon Bedrock AgentCore？
 
@@ -126,7 +126,7 @@ aws configure
 
    - Bedrock 模型访问（具体是 `meta.llama3-8b-instruct-v1:0`）
 
-4. Grafana Cloud 账号（如果还没有，可以现在就[注册永久免费额度](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。）
+4. Grafana Cloud 账号（如果还没有，可以现在就[注册永久免费额度](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。）
 
 5. 已安装 AgentCore CLI：
 
@@ -248,7 +248,7 @@ ENV OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic%20<your-base64-encoded-crede
 6. 点击 **Close without copying the token**
 7. 复制并替换 Dockerfile 环境变量中 `OTEL_EXPORTER_OTLP_ENDPOINT` 与 `OTEL_EXPORTER_OTLP_HEADERS` 的值
 
-更多信息请参考我们关于为 Grafana Cloud [手动配置 OpenTelemetry 的指南](/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud&plcmt=in-text#manual-opentelemetry-setup-for-advanced-users)。
+更多信息请参考我们关于为 Grafana Cloud [手动配置 OpenTelemetry 的指南](https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud&plcmt=in-text#manual-opentelemetry-setup-for-advanced-users)。
 
 接下来，确保 Dockerfile 中的 CMD 行使用 OpenLit 的埋点包装器：
 

@@ -47,11 +47,11 @@
 | ![](https://2.bp.blogspot.com/-Gcb6gxzqDkE/VvHJHE7yD3I/AAAAAAAAA4Y/4EZD83OV_8goqodV2pcaQKYeinokf9UuA/s1600/tensorflowserving-3.png) |
 | Inception-v3 的结构示意图 |
 
-幸运的是，这正是 Kubernetes 能帮上忙的地方。Kubernetes 通过它的 [External Load Balancer](/docs/user-guide/load-balancer/) 把推理请求的处理分发到整个集群。集群里的每个 [pod](/docs/user-guide/pods/) 都包含一个 [TensorFlow Serving Docker 镜像](https://tensorflow.github.io/serving/docker)，里面有基于 TensorFlow Serving 的 gRPC 服务端和一个训练好的 Inception-v3 模型。模型被表示为一[组文件](https://github.com/tensorflow/serving/blob/master/tensorflow_serving/session_bundle/README.md)，描述 TensorFlow 图的结构、模型权重、assets 等。由于所有东西都被整齐地打包在一起，我们可以用 [Kubernetes Replication Controller](/docs/user-guide/replication-controller/operations/) 动态调整副本 Pod 的数量，以跟上服务需求。
+幸运的是，这正是 Kubernetes 能帮上忙的地方。Kubernetes 通过它的 [External Load Balancer](https://kubernetes.io/docs/user-guide/load-balancer/) 把推理请求的处理分发到整个集群。集群里的每个 [pod](https://kubernetes.io/docs/user-guide/pods/) 都包含一个 [TensorFlow Serving Docker 镜像](https://tensorflow.github.io/serving/docker)，里面有基于 TensorFlow Serving 的 gRPC 服务端和一个训练好的 Inception-v3 模型。模型被表示为一[组文件](https://github.com/tensorflow/serving/blob/master/tensorflow_serving/session_bundle/README.md)，描述 TensorFlow 图的结构、模型权重、assets 等。由于所有东西都被整齐地打包在一起，我们可以用 [Kubernetes Replication Controller](https://kubernetes.io/docs/user-guide/replication-controller/operations/) 动态调整副本 Pod 的数量，以跟上服务需求。
 
 下图示意一次分类请求的完整路径：
 
-{{< figure src="/images/posts/kubernetes/066-scaling-neural-network-image-classification-using-kubernetes-with-tensorflow-serving/01-flow.svg" caption="客户端只认识一个稳定的入口；Kubernetes 用 External Load Balancer 把 gRPC 请求分到各个副本 Pod，每个 Pod 内是同一个自包含镜像（TensorFlow Serving gRPC 服务端加 Inception-v3 模型文件），扩缩容只改副本数、不动镜像。" >}}
+![客户端只认识一个稳定的入口；Kubernetes 用 External Load Balancer 把 gRPC 请求分到各个副本 Pod，每个 Pod 内是同一个自包含镜像（TensorFlow Serving gRPC 服务端加 Inception-v3 模型文件），扩缩容只改副本数、不动镜像。](/images/posts/kubernetes/066-scaling-neural-network-image-classification-using-kubernetes-with-tensorflow-serving/01-flow.svg)
 
 为了让你自己动手试试，我们写了一份[分步教程](https://tensorflow.github.io/serving/serving_inception)，其中展示了如何创建用于提供 Inception-v3 图像分类模型的 TensorFlow Serving Docker 容器、配置一个 Kubernetes 集群，并对其发起分类请求。我们希望这能让你更容易地把机器学习集成到自己的应用中，并用 Kubernetes 扩展它！想进一步了解 TensorFlow Serving，请看 [tensorflow.github.io/serving](http://tensorflow.github.io/serving)。
 

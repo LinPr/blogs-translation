@@ -47,7 +47,7 @@ LLM 和 AI 如今无处不在。每个人都想做出下一个大东西、尽快
 
 下图把四层加固叠在一起看——注意它们是串联的，任何一层缺失都会让上一层的努力打折：
 
-{{< figure src="/images/posts/cncf/1318-a-blueprint-for-zero-trust-ai-on-kubernetes/01-defense-layers.svg" caption="从入口到可观测的四层：入口管加密、集群内管横向移动、出向管身份、观测管「实际发生了什么」，缺任一层都构不成零信任闭环。" >}}
+![从入口到可观测的四层：入口管加密、集群内管横向移动、出向管身份、观测管「实际发生了什么」，缺任一层都构不成零信任闭环。](/images/posts/cncf/1318-a-blueprint-for-zero-trust-ai-on-kubernetes/01-defense-layers.svg)
 
 ### 加固端点的入口（先锁好前门）
 

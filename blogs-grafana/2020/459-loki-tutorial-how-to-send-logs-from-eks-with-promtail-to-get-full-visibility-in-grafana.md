@@ -23,9 +23,9 @@
 
 Amazon Elastic Kubernetes Service（[Amazon EKS](https://aws.amazon.com/eks/)）是 AWS 上的全托管 Kubernetes 服务。如果你正在用它，并且想知道怎么在一个地方查询所有日志，答案就是 Loki。通过这篇教程，你会学到如何在 EKS 上部署 Promtail，从而在使用 Grafana 时对集群日志获得完整可见性。我们从转发 Pod 日志开始，然后是节点上的服务，最后是 Kubernetes events。
 
-想在 AWS EC2 上部署 [Promtail agent](https://github.com/grafana/loki/tree/master/docs/clients/promtail) 来查找和分析日志？看我[上一篇教程](/blog/2020/07/13/loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
+想在 AWS EC2 上部署 [Promtail agent](https://github.com/grafana/loki/tree/master/docs/clients/promtail) 来查找和分析日志？看我[上一篇教程](https://grafana.com/blog/2020/07/13/loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
 
-想更深入了解 Loki？希望你能参加我们今天这场 [**Logging with Loki: Essential configuration settings**](/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars) webinar。现在[注册](/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)，可以现场参加，也可以之后收到回放链接。
+想更深入了解 Loki？希望你能参加我们今天这场 [**Logging with Loki: Essential configuration settings**](https://grafana.com/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars) webinar。现在[注册](https://grafana.com/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)，可以现场参加，也可以之后收到回放链接。
 
 ## 前提条件
 
@@ -35,7 +35,7 @@ Amazon Elastic Kubernetes Service（[Amazon EKS](https://aws.amazon.com/eks/)）
 - 已安装 [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/) 与 [eksctl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)。
 - 一个已配置好 Loki 数据源的 Grafana 实例。
 
-为简单起见，我们会使用 Grafana Cloud 的 Loki 与 Grafana 实例（在[这里](/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)获取 Grafana Cloud Loki 的 30 天免费试用），但如果你运行自己的 Loki 与 Grafana 实例，所有步骤完全一样。
+为简单起见，我们会使用 Grafana Cloud 的 Loki 与 Grafana 实例（在[这里](https://grafana.com/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)获取 Grafana Cloud Loki 的 30 天免费试用），但如果你运行自己的 Loki 与 Grafana 实例，所有步骤完全一样。
 
 ## 搭建集群
 
@@ -65,7 +65,7 @@ Server Version: version.Info{Major:"1", Minor:"16+", GitVersion:"v1.16.8-eks-fd1
 
 要把所有 Pod 日志发出去，我们会在集群里把 [Promtail](https://github.com/cyriltovena/loki/blob/f1db6e61c67e11a622ff90556ee9c43692364176/docs/clients/promtail/README.md) 部署成 DaemonSet。这意味着它会在集群的每个节点上运行。然后我们配置它去宿主机上找到容器的日志。
 
-Promtail 的好处是它使用与 [Prometheus 相同的 service discovery](https://prometheus.io/docs/prometheus/latest/configuration/configuration/)。请确保 Promtail 的 `scrape_configs` 与 Prometheus 的一致。这不仅配置起来更简单，还意味着指标与日志会带上由 Prometheus service discovery 附加的同一套元数据（label）。之后在 Grafana 里查询时，你就能非常快地关联指标与日志。（更多内容见[这里](/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。）
+Promtail 的好处是它使用与 [Prometheus 相同的 service discovery](https://prometheus.io/docs/prometheus/latest/configuration/configuration/)。请确保 Promtail 的 `scrape_configs` 与 Prometheus 的一致。这不仅配置起来更简单，还意味着指标与日志会带上由 Prometheus service discovery 附加的同一套元数据（label）。之后在 Grafana 里查询时，你就能非常快地关联指标与日志。（更多内容见[这里](https://grafana.com/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。）
 
 我们使用 helm 3，但用 helm 2 也可以，只要确认已正确[安装 tiller](https://v2.helm.sh/docs/using_helm/)。
 
@@ -84,13 +84,13 @@ loki/loki-stack        0.38.1          v1.5.0          Loki: like Prometheus, bu
 loki/promtail          0.23.2          v1.5.0          Responsible for gathering logs and sending them...
 ```
 
-如果你想一起安装 Loki、Grafana、[Prometheus](/oss/prometheus/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text) 和 Promtail，可以用 `loki-stack` chart。现在我们先专注 Promtail。新建一个 helm values 文件，我们把[默认值](https://github.com/grafana/loki/blob/master/production/helm/promtail/values.yaml)拉下来，在它基础上改：
+如果你想一起安装 Loki、Grafana、[Prometheus](https://grafana.com/oss/prometheus/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text) 和 Promtail，可以用 `loki-stack` chart。现在我们先专注 Promtail。新建一个 helm values 文件，我们把[默认值](https://github.com/grafana/loki/blob/master/production/helm/promtail/values.yaml)拉下来，在它基础上改：
 
 ```
 curl https://raw.githubusercontent.com/grafana/loki/master/production/helm/promtail/values.yaml > values.yaml
 ```
 
-首先要告诉 Promtail 把日志发到我们的 Loki 实例。下面的例子演示如何发到 [GrafanaCloud](/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)。（替换成你自己的凭据。）如果你用的是 loki-chart 仓库，默认值会发到你自己的 Loki 与 Grafana 实例。
+首先要告诉 Promtail 把日志发到我们的 Loki 实例。下面的例子演示如何发到 [GrafanaCloud](https://grafana.com/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)。（替换成你自己的凭据。）如果你用的是 loki-chart 仓库，默认值会发到你自己的 Loki 与 Grafana 实例。
 
 ```
 loki:
@@ -186,9 +186,9 @@ helm upgrade  promtail loki/promtail -n monitoring -f values.yaml
 {unit="kubelet.service"} |= "Volume"
 ```
 
-[Filter](/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text#filter-expression) 表达式在 [LogQL](/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text) 里非常强大——它们帮你扫描日志内容。在这个例子里，它会过滤掉所有不含 `Volume` 这个词的 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 日志。
+[Filter](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text#filter-expression) 表达式在 [LogQL](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text) 里非常强大——它们帮你扫描日志内容。在这个例子里，它会过滤掉所有不含 `Volume` 这个词的 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 日志。
 
-工作流很简单：永远先用一组 label matcher 缩小范围，这样能减少要扫描的数据量（比如某个应用、某个 namespace，甚至某个集群）。然后应用一组 [Filter](/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text#filter-expression) 找到你想要的日志。
+工作流很简单：永远先用一组 label matcher 缩小范围，这样能减少要扫描的数据量（比如某个应用、某个 namespace，甚至某个集群）。然后应用一组 [Filter](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text#filter-expression) 找到你想要的日志。
 
 > Promtail 也支持 [syslog](https://github.com/grafana/loki/tree/master/production/helm/promtail#run-promtail-with-syslog-support)。
 
@@ -213,7 +213,7 @@ pipelineStages:
                     namespace: ""
 ```
 
-> Pipeline stage 是解析日志内容并创建 label 的好办法（label 是[被索引的](/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)）。想配置更多 stage，见[文档](/docs/loki/latest/clients/promtail/pipelines?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
+> Pipeline stage 是解析日志内容并创建 label 的好办法（label 是[被索引的](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)）。想配置更多 stage，见[文档](https://grafana.com/docs/loki/latest/clients/promtail/pipelines?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
 
 再次更新 Promtail：
 
@@ -233,11 +233,11 @@ configmap/eventrouter-cm created
 deployment.apps/eventrouter created
 ```
 
-进入 [Grafana Explore](/docs/grafana/latest/features/explore/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)，用 `{app="eventrouter",namespace="monitoring"}` 查询我们新建的 `monitoring` namespace 的事件。关于 `eventrouter` 的更多信息，请阅读 Goutham 的[这篇博客](/blog/2019/08/21/how-grafana-labs-effectively-pairs-loki-and-kubernetes-events/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
+进入 [Grafana Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)，用 `{app="eventrouter",namespace="monitoring"}` 查询我们新建的 `monitoring` namespace 的事件。关于 `eventrouter` 的更多信息，请阅读 Goutham 的[这篇博客](https://grafana.com/blog/2019/08/21/how-grafana-labs-effectively-pairs-loki-and-kubernetes-events/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)。
 
 三条采集路径到此全部打通，下图把各自的来源与关键配置并排列出：
 
-{{< figure src="/images/posts/grafana/459-loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/01-log-paths.svg" caption="EKS 上的三条采集路径：Promtail 以 DaemonSet 跑在每个节点，分别读容器 stdout、systemd journal（拿到 kubelet 日志）与 eventrouter 的 stdout（拿到 Kubernetes Events），统一 push 到 Loki 再由 Grafana 查询。" >}}
+![EKS 上的三条采集路径：Promtail 以 DaemonSet 跑在每个节点，分别读容器 stdout、systemd journal（拿到 kubelet 日志）与 eventrouter 的 stdout（拿到 Kubernetes Events），统一 push 到 Loki 再由 Grafana 查询。](/images/posts/grafana/459-loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/01-log-paths.svg)
 
 ## 结论
 
@@ -245,7 +245,7 @@ deployment.apps/eventrouter created
 
 你的 EKS 集群现在就绪了，当前和未来所有应用日志都会由 Promtail 送到 Loki。你还能探索 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 与 Kubernetes events。因为我们用的是 DaemonSet，随着节点扩缩容，你会自动抓到所有节点上的日志。
 
-如果想更进一步，看看 [Joe 的博客](/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)，讲的是在部署新的 Kubernetes 应用时如何用 Loki 自动创建 Grafana 仪表盘 annotation。
+如果想更进一步，看看 [Joe 的博客](https://grafana.com/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/?pg=loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana&plcmt=in-text)，讲的是在部署新的 Kubernetes 应用时如何用 Loki 自动创建 Grafana 仪表盘 annotation。
 
 如果你需要删除 EKS 集群，直接执行 `eksctl delete cluster --name loki-promtail`。
 

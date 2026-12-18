@@ -43,11 +43,11 @@ Grafana 会成为理想可观测性平台的一个原因是：它既是开源的
 
 Grafana 想让这件事变容易，但需要几个前提：
 
-- **应用插桩。** 具体来说你需要 [Prometheus](/oss/prometheus/?pg=how-to-successfully-correlate-metrics-logs-and-traces-in-grafana&plcmt=in-text) 和 Loki，它们是第一批实现了正确 API 的数据源插件。
+- **应用插桩。** 具体来说你需要 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-successfully-correlate-metrics-logs-and-traces-in-grafana&plcmt=in-text) 和 Loki，它们是第一批实现了正确 API 的数据源插件。
 - **两个系统使用匹配的标签。** Prometheus 和 Loki 都用 label 给数据打标记，也用 label 做查询。两边使用同样的 label，你就能从 Prometheus 查询里取出关键部分，放进 Loki 查询。
 - **配置好数据源的 Grafana。** 像配置其他任何数据源那样配置它们。
 
-{{< figure src="/images/posts/grafana/380-how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/01-correlate.svg" caption="三类信号的关联链路：Prometheus 与 Loki 共享 label 完成 metrics→logs，日志里的 traceId 完成 logs→traces；反向的 metrics→trace 依赖 exemplars，trace→logs 依赖 Grafana 内置 trace viewer。" >}}
+![三类信号的关联链路：Prometheus 与 Loki 共享 label 完成 metrics→logs，日志里的 traceId 完成 logs→traces；反向的 metrics→trace 依赖 exemplars，trace→logs 依赖 Grafana 内置 trace viewer。](/images/posts/grafana/380-how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/01-correlate.svg)
 
 > 💡 **译注**：为什么「标签一致」是整件事的地基，而不是可选的优化？因为 Grafana 的关联能力不是自己去理解两种查询语言，而是把 A 查询里的**变量值**填进 B 查询的模板位置。Prometheus 和 Loki 恰好共享同一套 label 模型，所以 `container_name`、`namespace`、`pod` 这类键值可以直接搬过去；一旦两边的 label 名不同（比如一边叫 `app` 一边叫 `job`），关联就退化成人工复制粘贴。反过来讲，只要标签对齐，你甚至可以不用 Grafana 的联动功能，在自己写的 Explore 查询里手工完成同样的跳转。
 

@@ -23,7 +23,7 @@ Rules 和 skills 可以交织使用：rules 里可以放高层概述（例如"�
 
 ## Skills 与 rules 的区别
 
-看到这里，你可能会想：Assistant skills 与 [Assistant rules](/docs/grafana-cloud/machine-learning/assistant/configure/rules/?pg=blog&plcmt=body-txt) 有什么不同？下面简单说明二者的区别。
+看到这里，你可能会想：Assistant skills 与 [Assistant rules](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/configure/rules/?pg=blog&plcmt=body-txt) 有什么不同？下面简单说明二者的区别。
 
 Rules 总是生效。Skills 则是在运行时根据用户提示词以及 agent 在调查过程中发现的内容被"发现"并加载的。
 
@@ -53,7 +53,7 @@ Skills 是活文档，不是静态检查清单。让它们保持最新的最有�
 
 ### 做实验
 
-[Skills](/docs/grafana-cloud/machine-learning/assistant/guides/skills/?pg=blog&plcmt=body-txt) 应该被仔细编写并在广泛分享前先试用，以确保它们能有效引导和加速工作流。作者可以先让 playbook 只对自己和自己的 agent 可见，等准备好后再向所有人推出。
+[Skills](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/guides/skills/?pg=blog&plcmt=body-txt) 应该被仔细编写并在广泛分享前先试用，以确保它们能有效引导和加速工作流。作者可以先让 playbook 只对自己和自己的 agent 可见，等准备好后再向所有人推出。
 
 下图对比 rules 与 skills 的加载方式：
 

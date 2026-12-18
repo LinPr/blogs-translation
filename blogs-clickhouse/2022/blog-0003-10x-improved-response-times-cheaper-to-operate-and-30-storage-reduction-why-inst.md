@@ -88,7 +88,7 @@ Instabug 是一个 SDK，让用户能在整个移动应用开发生命周期里�
 
 我们的 SDK 以极高的速率上报事件数据，所以我们做了一个非常轻量、快速的网关服务，把这个高速率规整成恒定的后台任务流。然后事件处理器 worker 从队列系统里消费这些后台任务，执行业务逻辑——校验、分类并把事件归入父分组，分组数据随后写入 MySQL。事件数据本身则被索引进 ClickHouse 集群。
 
-{{< figure src="/images/posts/clickhouse/blog-0003-10x-improved-response-times-cheaper-to-operate-and-30-storage-reduction-why-inst/01-flow.svg" caption="写入链路：SDK 的高速率事件先被网关规整成速率恒定的后台任务，worker 消费后把分组元数据写进 MySQL、把事件明细写入 ClickHouse——把「削峰」放在网关，是为了让写入天然成批。" >}}
+![写入链路：SDK 的高速率事件先被网关规整成速率恒定的后台任务，worker 消费后把分组元数据写进 MySQL、把事件明细写入 ClickHouse——把「削峰」放在网关，是为了让写入天然成批。](/images/posts/clickhouse/blog-0003-10x-improved-response-times-cheaper-to-operate-and-30-storage-reduction-why-inst/01-flow.svg)
 
 我们的 ClickHouse 数据方案如下：
 
@@ -98,7 +98,7 @@ Instabug 是一个 SDK，让用户能在整个移动应用开发生命周期里�
 
 我们的 ClickHouse 基础设施由多个集群组成，每个集群采用主副本（primary-replicas）配置，复制由 ZooKeeper 管理。这里我们尽量选用适合任务的实例类型；例如数据库节点用针对 CPU、内存、存储和网络优化的实例类型是合理的，而 ZooKeeper 节点则用适合做内存缓存的实例类型。
 
-{{< figure src="/images/posts/clickhouse/blog-0003-10x-improved-response-times-cheaper-to-operate-and-30-storage-reduction-why-inst/02-layers.svg" caption="ClickHouse 内部的写入管线：buffer tables 先吸收突发写入，再落进 main tables；物化视图随插入被触发，把结果推进各自的 MV 数据表，所有查询都只读最后一层。" >}}
+![ClickHouse 内部的写入管线：buffer tables 先吸收突发写入，再落进 main tables；物化视图随插入被触发，把结果推进各自的 MV 数据表，所有查询都只读最后一层。](/images/posts/clickhouse/blog-0003-10x-improved-response-times-cheaper-to-operate-and-30-storage-reduction-why-inst/02-layers.svg)
 
 > 💡 **译注**：为什么"只查 MV、不查原始表"能带来量级差别？MV 在写入时就把聚合算完并落成一张独立的表，查询时扫描的是行数少一到几个数量级的预聚合结果，而不是几十亿行明细；代价是写放大（一次插入触发多次 MV 写入）和存储翻倍。所以作者强调"设计好的 MV 需要非常小心"——MV 的粒度、维度基数、是否需要按 `date` 分区，决定它是把查询从秒级拉到毫秒级，还是变成一块又大又慢的负担。
 

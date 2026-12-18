@@ -29,13 +29,13 @@
 
 *谁用不到 12 秒差距跑完了 Kessel Run？*
 
-这些只是 Grot —— 我们全新的 AI 驱动聊天机器人（显然还是个《星球大战》迷）—— 能快速且准确回答的问题的一小部分。Grot 与 [Pal](https://www.pal.ai/) 合作构建，后者是一家为企业打造 AI 助手的公司；灵感则来自我们那个[圆滚滚的恐龙吉祥物](/about/events/grafanacon/2023/golden-grot-awards/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)。聊天机器人 Grot 用大型语言模型（LLM）在 Grafana Labs 自有内容上做了训练。它几乎能帮你轻松回答关于我们的 Grafana LGTM Stack、我们开放且可组合的托管平台 Grafana Cloud 等任何问题 —— 无论提问范围多窄多宽，也无论你的浏览器设成什么语言。
+这些只是 Grot —— 我们全新的 AI 驱动聊天机器人（显然还是个《星球大战》迷）—— 能快速且准确回答的问题的一小部分。Grot 与 [Pal](https://www.pal.ai/) 合作构建，后者是一家为企业打造 AI 助手的公司；灵感则来自我们那个[圆滚滚的恐龙吉祥物](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)。聊天机器人 Grot 用大型语言模型（LLM）在 Grafana Labs 自有内容上做了训练。它几乎能帮你轻松回答关于我们的 Grafana LGTM Stack、我们开放且可组合的托管平台 Grafana Cloud 等任何问题 —— 无论提问范围多窄多宽，也无论你的浏览器设成什么语言。
 
 ## Grot 如何工作
 
 如今你屏幕上可能冒出过大量不同的聊天机器人，但请先听我们说完 —— Grot 不一样。它不是简单地把你指向别处的信息，而是按需回答你的问题，方式自然、容易理解。Grot 甚至能根据你浏览器所选语言，提供我们博客的翻译摘要。（目前该提示支持西班牙语、德语、中文、俄语、韩语、日语、法语、意大利语与葡萄牙语。*De nada！*）
 
-Grot 目前处于 beta 阶段，过去几个月里它在多个 Grafana Labs 仓库上训练，包括 [文档](/docs/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)、[博客](/blog/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)以及 [GitHub](https://github.com/grafana/grafana)。它还经过专门调校，使体验能体现我们社区的气质 —— 高度技术化，同时带着恰到好处的幽默。（是的，那条 beta 免责声明里同时提到了吸血鬼和斗鱼。）
+Grot 目前处于 beta 阶段，过去几个月里它在多个 Grafana Labs 仓库上训练，包括 [文档](https://grafana.com/docs/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)、[博客](https://grafana.com/blog/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text)以及 [GitHub](https://github.com/grafana/grafana)。它还经过专门调校，使体验能体现我们社区的气质 —— 高度技术化，同时带着恰到好处的幽默。（是的，那条 beta 免责声明里同时提到了吸血鬼和斗鱼。）
 
 开始使用很简单：点击网站顶部的搜索图标，Grot 就会提示你提问。
 
@@ -91,7 +91,7 @@ Grot 目前处于 beta 阶段，过去几个月里它在多个 Grafana Labs 仓�
 2. 用清晰的语言：避免含糊或模糊的表述。明确说出你想达成什么、面临什么问题。这有助于我给出更精确的答案。
 3. 继续追问：如果我的初步回答没有完全解决你的问题，不要犹豫，继续要求澄清或补充上下文。我在这里协助你，会尽力提供你需要的信息。
 4. 有耐心：虽然我力求快速响应，但请理解复杂问题可能需要多一些时间来研究并给出周全答案。这种情况下我很感谢你的耐心。
-5. 查阅文档：Grafana 在 [https://grafana.com/docs/](/docs/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text) 有全面的文档。针对各类 Grafana 主题查阅官方文档、寻找详细说明与指南，总是好主意。
+5. 查阅文档：Grafana 在 [https://grafana.com/docs/](https://grafana.com/docs/?pg=ask-grot-how-were-building-a-chatbot-thats-actually-helpful-on-our-website&plcmt=in-text) 有全面的文档。针对各类 Grafana 主题查阅官方文档、寻找详细说明与指南，总是好主意。
 
 记住，我在这里帮你最大程度用好 Grafana，所以有任何问题或疑虑都不要犹豫，尽管提出！
 

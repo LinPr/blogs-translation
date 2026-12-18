@@ -49,8 +49,7 @@ Weaveworks 的 Priyanka Ravi 与 Microsoft 的 Joaquin Rodriguez 演示了 Flux 
 
 第二天，来自 Akuity 的 Christian Hernandez 描述了一种新模式：把 Kustomize 或 Helm 的渲染责任从 GitOps 控制器里拿走，放进 CI 流水线。做法是在 CI 流水线中把部署清单渲染出来，这样在 CI 阶段就能看到可能的漂移。
 
-{{< figure src="/images/posts/cncf/677-gitopscon-europe-2023-and-beyond/01-rendered-manifests.svg"
-    caption="Rendered Manifests 模式：渲染发生在 CI 而不是控制器里，渲染产物本身进入 Git，漂移在合并前即可用 diff 发现。" >}}
+![Rendered Manifests 模式：渲染发生在 CI 而不是控制器里，渲染产物本身进入 Git，漂移在合并前即可用 diff 发现。](/images/posts/cncf/677-gitopscon-europe-2023-and-beyond/01-rendered-manifests.svg)
 
 控制器侧渲染与 CI 侧渲染的差别，本质是把「不确定」提前暴露：前者要等集群里的对象与仓库内容对账时才知道渲染结果，后者在 PR 里就能看到最终 YAML 的差异。
 

@@ -21,13 +21,13 @@
 
 ---
 
-Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)为用户省钱。
+Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)为用户省钱。
 
-不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在为实现这一目标而开发关键特性。接下来几周，我们会陆续介绍其中一些。本篇是关于查询优化工作的多篇系列文章中的第一篇。
+不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在为实现这一目标而开发关键特性。接下来几周，我们会陆续介绍其中一些。本篇是关于查询优化工作的多篇系列文章中的第一篇。
 
 ### 前言
 
-Loki 把日志数据存放在我们称为 "chunk" 的东西里。完全压缩后，一个 Loki chunk 大约 2.1 MB，可以包含 10 万行以上的日志。chunk 按时间以及它所持有的 [Prometheus](/oss/prometheus/) 标签的哈希做索引。要在不消耗过多资源的前提下完成这些 chunk 的拉取、过滤与处理是很有挑战的，因为一次查询可能涉及超过 1 万个 chunk（也就是 10 亿行）。
+Loki 把日志数据存放在我们称为 "chunk" 的东西里。完全压缩后，一个 Loki chunk 大约 2.1 MB，可以包含 10 万行以上的日志。chunk 按时间以及它所持有的 [Prometheus](https://grafana.com/oss/prometheus/) 标签的哈希做索引。要在不消耗过多资源的前提下完成这些 chunk 的拉取、过滤与处理是很有挑战的，因为一次查询可能涉及超过 1 万个 chunk（也就是 10 亿行）。
 
 本文会介绍我们在加载与处理这些日志 chunk 时，为改善 Loki 的 CPU 与内存占用所做的改动和采用的技术。整个优化过程中我们大量使用了 pprof 工具和 Go benchmark。我推荐 Shopify 的 Julia Evans 写的[这篇 pprof 入门](https://jvns.ca/blog/2017/09/24/profiling-go-with-pprof/)，以及 Go 团队成员 Dave Cheney 关于[如何写好 Go benchmark](https://dave.cheney.net/2013/06/30/how-to-write-benchmarks-in-go)的文章。Julia 很好地解释了 pprof 到底是如何对内存做 profiler 的，当你试图理解应用行为时，这一点至关重要（而且对 Go 来说尤为特殊）。
 
@@ -63,7 +63,7 @@ go tool pprof -http :8080  memprofile.out
 
 下图是这篇文章反复用到的工作回路——先立基准、再采样、再改、再回到同一个基准复测：
 
-{{< figure src="/images/posts/grafana/243-lokis-path-to-ga-query-optimization-part-one/01-loop.svg" caption="每一轮优化都以同一个 benchmark 为参照物，改完必须复测，否则无法判断收益是否真实。" >}}
+![每一轮优化都以同一个 benchmark 为参照物，改完必须复测，否则无法判断收益是否真实。](/images/posts/grafana/243-lokis-path-to-ga-query-optimization-part-one/01-loop.svg)
 
 ### Benchmark
 
@@ -119,7 +119,7 @@ go tool pprof -http :8080  memprofile.out
 
 ## 更多关于 Loki
 
-在其他博文里，我们介绍了 Loki 的几个关键特性，包括[loki-canary 对日志缺失的早期发现](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及用 [pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志加上结构。欢迎回来查看更多[关于 Loki 的内容](/categories/loki/)。
+在其他博文里，我们介绍了 Loki 的几个关键特性，包括[loki-canary 对日志缺失的早期发现](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及用 [pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志加上结构。欢迎回来查看更多[关于 Loki 的内容](https://grafana.com/categories/loki/)。
 
 ## 总结
 

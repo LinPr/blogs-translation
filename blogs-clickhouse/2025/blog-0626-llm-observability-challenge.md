@@ -1479,7 +1479,7 @@ token 用量在不同模型和场景之间差异极大，从几千到数百万�
 
 这种不可预测性，使得在成本敏感时把 LLM 放进自动化可观测性工作流是件有风险的事。
 
-{{< figure src="/images/posts/clickhouse/blog-0626-llm-observability-challenge/01-flow.svg" caption="实验的四段数据通路：OTel demo 产出注入异常的数据集，经 ClickStack 存储，模型只能通过 MCP server 用 SQL 访问，LibreChat 负责驱动对话并记录 token 与调用次数。" >}}
+![实验的四段数据通路：OTel demo 产出注入异常的数据集，经 ClickStack 存储，模型只能通过 MCP server 用 SQL 访问，LibreChat 负责驱动对话并记录 token 与调用次数。](/images/posts/clickhouse/blog-0626-llm-observability-challenge/01-flow.svg)
 
 ## 换个焦点：从 RCA 检测转向文档撰写
 

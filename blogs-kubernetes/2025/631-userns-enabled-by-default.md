@@ -28,7 +28,7 @@ v1.33 之前，user namespace 一直是一个需要显式打开 feature gate 的
 
 ## 什么是 user namespace？
 
-注意：Linux 的 user namespace 与 [Kubernetes namespace](/docs/concepts/overview/working-with-objects/namespaces/) 是两个不同的概念。前者是 Linux 内核特性，后者是 Kubernetes 的特性。
+注意：Linux 的 user namespace 与 [Kubernetes namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) 是两个不同的概念。前者是 Linux 内核特性，后者是 Kubernetes 的特性。
 
 Linux 提供多种 namespace 来隔离进程。例如，一个典型的 Kubernetes Pod 运行在 network namespace 中以隔离网络标识，运行在 PID namespace 中以隔离进程。
 
@@ -42,7 +42,7 @@ Linux 提供多种 namespace 来隔离进程。例如，一个典型的 Kubernet
 
 下图对比同一个容器在有无 user namespace 时的权限差异：
 
-{{< figure src="/images/posts/kubernetes/631-userns-enabled-by-default/01-userns-contrast.svg" caption="左侧：容器内 UID 0 直接对应节点上的 root，逃逸即提权。右侧：容器内 UID 0 映射到节点上一段普通 UID，逃逸后只有普通用户权限，且 capability 不跨命名空间生效。" >}}
+![左侧：容器内 UID 0 直接对应节点上的 root，逃逸即提权。右侧：容器内 UID 0 映射到节点上一段普通 UID，逃逸后只有普通用户权限，且 capability 不跨命名空间生效。](/images/posts/kubernetes/631-userns-enabled-by-default/01-userns-contrast.svg)
 
 #### user namespace ID 的分配
 
@@ -62,13 +62,13 @@ Rodrigo 制作了一些演示，用来展示在启用 user namespace 时某些 C
 
 **1. 使用它有什么要求？**
 
-要求记录在[这里](/docs/concepts/workloads/pods/user-namespaces/#before-you-begin)。不过我们会在后面的问题里再展开一些细节。
+要求记录在[这里](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/#before-you-begin)。不过我们会在后面的问题里再展开一些细节。
 
 注意这是仅限 Linux 的特性。
 
 **2. 如何配置一个 Pod 来选择启用？**
 
-完整的分步指南在[这里](/docs/tasks/configure-pod-container/user-namespaces/)。简短版是：在 Pod spec 中设置 `hostUsers: false` 字段。例如这样：
+完整的分步指南在[这里](https://kubernetes.io/docs/tasks/configure-pod-container/user-namespaces/)。简短版是：在 Pod spec 中设置 `hostUsers: false` 字段。例如这样：
 
 ```yaml
 apiVersion: v1
@@ -105,7 +105,7 @@ idmap mount 是一个 Linux 内核特性：在访问某个挂载点时使用一�
 
 下图说明卷为什么需要文件系统层的配合：
 
-{{< figure src="/images/posts/kubernetes/631-userns-enabled-by-default/02-idmap-mount.svg" caption="idmap mount 在挂载时套用 UID/GID 映射表：卷里文件的属主在节点上是某个普通 UID，进入容器视图后变成容器内期望的 UID，因此不必对卷做 chown。" >}}
+![idmap mount 在挂载时套用 UID/GID 映射表：卷里文件的属主在节点上是某个普通 UID，进入容器视图后变成容器内期望的 UID，因此不必对卷做 chown。](/images/posts/kubernetes/631-userns-enabled-by-default/02-idmap-mount.svg)
 
 **4. 能否明确说明，究竟是哪些文件系统需要支持 idmap mount？**
 
@@ -131,9 +131,9 @@ kubelet 还会为容器创建一些额外文件，例如 `/etc/hostname`、`/etc
 
 **6. 如果我的技术栈支持 user namespace，我还需要配置别的东西吗？**
 
-不需要。如果你的技术栈支持它、并且你使用 Kubernetes v1.33，那么没有什么是你*必须*配置的。你应当能直接按这个任务操作：[Use a user namespace with a pod](/docs/tasks/configure-pod-container/user-namespaces/)。
+不需要。如果你的技术栈支持它、并且你使用 Kubernetes v1.33，那么没有什么是你*必须*配置的。你应当能直接按这个任务操作：[Use a user namespace with a pod](https://kubernetes.io/docs/tasks/configure-pod-container/user-namespaces/)。
 
-不过，如果你有特定需求，可以配置若干选项。更多信息见[这里](/docs/concepts/workloads/pods/user-namespaces/#set-up-a-node-to-support-user-namespaces)。你也可以启用一个[放宽 PSS 规则的 feature gate](/docs/concepts/workloads/pods/user-namespaces/#integration-with-pod-security-admission-checks)。
+不过，如果你有特定需求，可以配置若干选项。更多信息见[这里](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/#set-up-a-node-to-support-user-namespaces)。你也可以启用一个[放宽 PSS 规则的 feature gate](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/#integration-with-pod-security-admission-checks)。
 
 **7. 演示是不错，但它还缓解了更多 CVE 吗？**
 

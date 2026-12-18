@@ -184,7 +184,7 @@ Headlamp 既能跑在你的桌面，也能跑在集群里。两种都可用，�
 
 下面的对比概括了这两种形态的取舍：
 
-{{< figure src="/images/posts/kubernetes/748-kubernetes-dashboard-to-headlamp/01-deploy-models.svg" caption="桌面版跟随每个用户的 kubeconfig 与 RBAC，不占集群资源；集群内版以 ServiceAccount 身份运行，需要 ingress + OIDC 才能给多用户共享。" >}}
+![桌面版跟随每个用户的 kubeconfig 与 RBAC，不占集群资源；集群内版以 ServiceAccount 身份运行，需要 ingress + OIDC 才能给多用户共享。](/images/posts/kubernetes/748-kubernetes-dashboard-to-headlamp/01-deploy-models.svg)
 
 ## 4. 安装 Headlamp（桌面与集群内）
 

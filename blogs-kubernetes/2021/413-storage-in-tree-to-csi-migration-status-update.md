@@ -22,20 +22,19 @@ in-tree 存储插件是 Kubernetes 二进制里内嵌的厂商驱动，每个新
 
 ---
 
-Kubernetes in-tree 存储插件向[容器存储接口（CSI）](/blog/2019/01/15/container-storage-interface-ga/)迁移的基础设施，自 v1.17 起就[处于 beta](/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/)。CSI 迁移在 Kubernetes v1.14 中作为 alpha 引入。
+Kubernetes in-tree 存储插件向[容器存储接口（CSI）](https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/)迁移的基础设施，自 v1.17 起就[处于 beta](https://kubernetes.io/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/)。CSI 迁移在 Kubernetes v1.14 中作为 alpha 引入。
 
 此后，SIG Storage 以及 Kubernetes 的其他特别兴趣小组一直在努力确保特性的稳定性与兼容性，为 GA 做准备。本文旨在给出该特性的状态更新，以及 Kubernetes 1.17 到 1.23 之间的变化。此外，我也会介绍各存储插件的 CSI 迁移走向 GA 的未来路线图。
 
 ## 快速回顾：什么是 CSI 迁移，为什么要迁移？
 
-容器存储接口（CSI）的设计初衷，是帮助 Kubernetes 替换其现有的 in-tree 存储驱动机制——尤其是厂商特定的插件。Kubernetes 对[容器存储接口](https://github.com/container-storage-interface/spec/blob/master/spec.md#README)的支持自 v1.13 起就已[正式可用](/blog/2019/01/15/container-storage-interface-ga/)。引入对 CSI driver 的支持，是为了让 Kubernetes 与存储后端技术之间的新集成更容易添加和维护。使用 CSI driver 带来了更好的可维护性（驱动作者可以定义自己的发布周期与支持生命周期），也减少了漏洞出现的可能（in-tree 代码越少，出错的风险越低，集群运维者也可以只选择其集群所需的存储驱动）。
+容器存储接口（CSI）的设计初衷，是帮助 Kubernetes 替换其现有的 in-tree 存储驱动机制——尤其是厂商特定的插件。Kubernetes 对[容器存储接口](https://github.com/container-storage-interface/spec/blob/master/spec.md#README)的支持自 v1.13 起就已[正式可用](https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/)。引入对 CSI driver 的支持，是为了让 Kubernetes 与存储后端技术之间的新集成更容易添加和维护。使用 CSI driver 带来了更好的可维护性（驱动作者可以定义自己的发布周期与支持生命周期），也减少了漏洞出现的可能（in-tree 代码越少，出错的风险越低，集群运维者也可以只选择其集群所需的存储驱动）。
 
 随着越来越多 CSI Driver 被创建并达到生产可用，SIG Storage 希望所有 Kubernetes 用户都能从 CSI 模型中受益。然而，我们不能破坏与现有存储 API 类型的兼容性。我们想出的解决方案就是 CSI 迁移：它把 in-tree API 翻译成等价的 CSI API，并把操作委托给一个替代的 CSI driver。
 
 下图是迁移在调用链上的位置：
 
-{{< figure src="/images/posts/kubernetes/413-storage-in-tree-to-csi-migration-status-update/01-migration-path.svg"
-    caption="CSI 迁移做的是「翻译」：kubelet 与 controller-manager 仍收到 in-tree 的 API 请求，但经过 translation 层后转成 CSI 调用，由外部 CSI driver 落到真实存储后端。" >}}
+![CSI 迁移做的是「翻译」：kubelet 与 controller-manager 仍收到 in-tree 的 API 请求，但经过 translation 层后转成 CSI 调用，由外部 CSI driver 落到真实存储后端。](/images/posts/kubernetes/413-storage-in-tree-to-csi-migration-status-update/01-migration-path.svg)
 
 CSI 迁移工作使得用存储后端对应的 [CSI driver](https://kubernetes-csi.github.io/docs/introduction.html) 替换 `kubernetes.io/gce-pd` 或 `kubernetes.io/aws-ebs` 等现有 in-tree 存储插件成为可能。如果 CSI 迁移工作正常，Kubernetes 最终用户不会感到任何差别。已有的 `StorageClass`、`PersistentVolume` 和 `PersistentVolumeClaim` 对象应继续工作。当 Kubernetes 集群管理员升级集群以启用 CSI 迁移时，那些使用了由 in-tree 存储插件支撑的 PVC 的现有工作负载，会和以往一样继续运行。但在幕后，Kubernetes 把所有存储管理操作（此前指向 in-tree driver）的控制权交给了 CSI driver。
 

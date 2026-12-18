@@ -35,8 +35,7 @@ KServe 已在不同行业与地域展现出持续且增长的采用度，生产�
 
 下图是 KServe 在云原生生态里的位置——上接网关与路由，下接各类推理后端：
 
-{{< figure src="/images/posts/cncf/1351-kserve-becomes-a-cncf-incubating-project/01-kserve-stack.svg"
-    caption="请求从 Gateway API / Envoy AI Gateway 进来，由 KServe controller 把 InferenceService、LLMInferenceService 这类 CRD 翻译成 Knative 的弹性伸缩与具体 runtime 的 Pod；多框架后端（vLLM、TensorFlow、PyTorch、ONNX 等）通过 Open Inference Protocol 暴露统一接口。" >}}
+![请求从 Gateway API / Envoy AI Gateway 进来，由 KServe controller 把 InferenceService、LLMInferenceService 这类 CRD 翻译成 Knative 的弹性伸缩与具体 runtime 的 Pod；多框架后端（vLLM、TensorFlow、PyTorch、ONNX 等）通过 Open Inference Protocol 暴露统一接口。](/images/posts/cncf/1351-kserve-becomes-a-cncf-incubating-project/01-kserve-stack.svg)
 
 ## 与云原生版图的集成
 

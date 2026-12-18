@@ -57,7 +57,7 @@ ClickHouse 用户经常要处理快速变化的数据：**IoT（传感器读数�
 
 - **本篇（第 1 部分）**，我们探索专用引擎如何工作，以及它们为什么仍然如此有效。
 
-- **[第 2 部分](/blog/updates-in-clickhouse-2-sql-style-updates)**，转向声明式的标准 SQL UPDATE，由一种叫 **patch part** 的新机制驱动。
+- **[第 2 部分](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates)**，转向声明式的标准 SQL UPDATE，由一种叫 **patch part** 的新机制驱动。
 
 - **[第 3 部分](https://clickhouse.com/blog/updates-in-clickhouse-3-benchmarks)**，我们对所有方案做基准测试，看它们各自的排名。
 
@@ -101,7 +101,7 @@ ClickHouse 用户经常要处理快速变化的数据：**IoT（传感器读数�
 
 这条轻量的*插入加合并*路径之所以可行，完全取决于 ClickHouse 如何在磁盘上组织数据：划分成有序、不可变的数据 part，并在后台持续合并。
 
-{{< figure src="/images/posts/clickhouse/blog-0893-updates-in-clickhouse-1-purpose-built-engines/01-flow.svg" caption="把 UPDATE 变成 INSERT 的写入路径：写入侧不定位旧行、不加锁，版本选择与清理全部推迟到后台 merge。" >}}
+![把 UPDATE 变成 INSERT 的写入路径：写入侧不定位旧行、不加锁，版本选择与清理全部推迟到后台 merge。](/images/posts/clickhouse/blog-0893-updates-in-clickhouse-1-purpose-built-engines/01-flow.svg)
 
 ## 理解 part 与 merge
 
@@ -346,7 +346,7 @@ SELECT * FROM orders FINAL;
 
 于是 ClickHouse 演进了。
 
-在[第 2 部分](/blog/updates-in-clickhouse-2-sql-style-updates)中，我们会展示如何把**快速的 SQL 式 UPDATE** 带给 ClickHouse，同时不牺牲性能。
+在[第 2 部分](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates)中，我们会展示如何把**快速的 SQL 式 UPDATE** 带给 ClickHouse，同时不牺牲性能。
 
 我们会走完整条演进路径：从经典的「重型」mutation，到轻量的即时更新，最后到由 **patch part** 驱动的快速声明式更新——这个可扩展的新机制**受我们刚刚探索的这些引擎启发，但被完全泛化，并包装进熟悉的 SQL 语法**。
 

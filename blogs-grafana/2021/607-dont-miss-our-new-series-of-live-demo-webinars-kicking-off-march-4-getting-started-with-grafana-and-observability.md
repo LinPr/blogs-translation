@@ -20,19 +20,19 @@
 
 ---
 
-本周，我们启动一个每月一次的 webinar 系列，由 Grafana Labs solutions engineering 团队的成员带来 30 分钟的线上 demo。3 月 4 日 17:30 UTC，Vijay Tolani 和 John O’Brien 将演示[如何上手 Grafana 栈](/go/webinar/march-live-demo-days/?pg=blog&plcmt=in-text)，让你在几分钟内就从零走到可观测性。
+本周，我们启动一个每月一次的 webinar 系列，由 Grafana Labs solutions engineering 团队的成员带来 30 分钟的线上 demo。3 月 4 日 17:30 UTC，Vijay Tolani 和 John O’Brien 将演示[如何上手 Grafana 栈](https://grafana.com/go/webinar/march-live-demo-days/?pg=blog&plcmt=in-text)，让你在几分钟内就从零走到可观测性。
 
 Vijay 和 John 会带你过一遍 Grafana 的用户界面，并演示如何：
 
-- 为一个使用 [Prometheus](/oss/prometheus/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text) 存指标、[Loki](/oss/loki/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text) 存日志的 Web 服务搭起监控，
+- 为一个使用 [Prometheus](https://grafana.com/oss/prometheus/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text) 存指标、[Loki](https://grafana.com/oss/loki/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text) 存日志的 Web 服务搭起监控，
 - 在 Grafana 里连接、探索并关联数据，从而获得对应用的有价值洞察，
 - 以及对数据设置告警。
 
-[现在就报名](/go/webinar/march-live-demo-days/?pg=blog&plcmt=in-text) 3 月 4 日的《Live demo: Getting started with Grafana and observability》。也欢迎告诉我们，你希望我们的 solutions engineer 在后续 webinar 里演示什么！
+[现在就报名](https://grafana.com/go/webinar/march-live-demo-days/?pg=blog&plcmt=in-text) 3 月 4 日的《Live demo: Getting started with Grafana and observability》。也欢迎告诉我们，你希望我们的 solutions engineer 在后续 webinar 里演示什么！
 
 > 💡 **译注**：为什么这场 demo 特意把 Prometheus 和 Loki 放在一起讲？因为「入门可观测性」最容易卡住的地方不是装 Grafana，而是让指标和日志**能互相对上**——同一次请求在 Prometheus 里是一个时间点，在 Loki 里是一行日志，只有标签（label）对齐了，才能从曲线直接跳到日志。所以官方 demo 的路径是「先建两个数据源，再演示关联」，而不是逐个产品介绍功能。
 
-*上手 Grafana、Prometheus、Loki 和 [Tempo](/oss/tempo/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text)（链路追踪）最省事的方式是 Grafana Cloud，[我们最近还新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
+*上手 Grafana、Prometheus、Loki 和 [Tempo](https://grafana.com/oss/tempo/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text)（链路追踪）最省事的方式是 Grafana Cloud，[我们最近还新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=dont-miss-our-new-series-of-live-demo-webinars-kicking-off-march-4-getting-started-with-grafana-and-observability&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
 
 ---
 

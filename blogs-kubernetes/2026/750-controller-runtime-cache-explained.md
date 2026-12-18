@@ -101,7 +101,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 先把几个术语集中放在这里，免得后面来回翻。如果都熟悉，略过即可。
 
 - **GVK（GroupVersionKind）**——在 Kubernetes 中唯一标识一个 API 类型的三元组：group、version、kind，例如 `apps/v1/Deployment`。`controller-runtime` 里几乎所有 API 都以 GVK 为参数，而不是你在 `kubectl` 里打的名字（例如 `deployments`）。
-- **resourceVersion**——一个由 API server 自动维护的[单调计数器](/docs/reference/using-api/api-concepts/#resource-versions)，对象每次被写入它都会变化。虽然它是十进制数字，但这个字段以字符串形式表示。resource version 有两个主要用途。第一个是*乐观并发控制*（例如：在 **update** 时，API server 检查你提供的 `resourceVersion` 是否与 `etcd` 中的一致，否则返回 `409 Conflict`）。你在控制器里会见到 resource version 的第二个地方，是用来恢复 **watch**。读一读 [watch bookmarks](/docs/reference/using-api/api-concepts/#watch-bookmarks) 了解更多。
+- **resourceVersion**——一个由 API server 自动维护的[单调计数器](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-versions)，对象每次被写入它都会变化。虽然它是十进制数字，但这个字段以字符串形式表示。resource version 有两个主要用途。第一个是*乐观并发控制*（例如：在 **update** 时，API server 检查你提供的 `resourceVersion` 是否与 `etcd` 中的一致，否则返回 `409 Conflict`）。你在控制器里会见到 resource version 的第二个地方，是用来恢复 **watch**。读一读 [watch bookmarks](https://kubernetes.io/docs/reference/using-api/api-concepts/#watch-bookmarks) 了解更多。
 - **Manager**——`controller-runtime` 中的 `ctrl.Manager` 对象。这是你在 `main.go` 里构造、并通过 `mgr.Start(ctx)` 运行的东西。它编排一切：拥有共享缓存、构建 client、启动控制器、webhook、healthz 端点和其他 runnable。一个进程通常正好有一个 manager，里面住着许多控制器。
 - **Informer**——来自 `client-go` 的实体，对单个 GVK 维持一个 watch、维护一个带索引的本地 store，并把事件分发给订阅者。在 `controller-runtime` 中，当你注册 `Watches(...)` 或对某个类型执行第一次 `Get`/`List` 时，informer 会被自动创建。
 - **Store**——informer 的内存后备存储，对象本体就住在里面。`controller-runtime` 里每个 informer 有自己的 store。
@@ -122,7 +122,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 
 一眼看去，这条管线是这样的：
 
-{{< figure src="/images/posts/kubernetes/750-controller-runtime-cache-explained/01-cache-pipeline.svg" caption="cache 包内部：Reflector 单独负责与 API server 通信，delta 队列按序保存变更事实，Indexer 存对象并维护索引，最后事件分发到 Predicate 与 EventHandler。" >}}
+![cache 包内部：Reflector 单独负责与 API server 通信，delta 队列按序保存变更事实，Indexer 存对象并维护索引，最后事件分发到 Predicate 与 EventHandler。](/images/posts/kubernetes/750-controller-runtime-cache-explained/01-cache-pipeline.svg)
 
 下面逐段走一遍。
 
@@ -132,7 +132,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 
 `resourceVersion` 就是在这里体现价值的。API server 在给出对象的同时，会报告这份快照是在哪个版本产生的。Reflector 于是对 API server 说：「从这个版本 X 开始开一个 **watch**」，然后收到该版本之后发生的一切事件流。这就是一致性的基础：快照与流之间没有缝隙，因为流正好从快照结束的地方继续。
 
-这个快照默认不再以一次单独的 **list** 调用到来。当前版本使用的是 [streaming list](/docs/reference/using-api/api-concepts/#streaming-lists)：Reflector 用 `sendInitialEvents=true` 打开 **watch**，API server 以针对当前全量状态的合成 `ADDED` 事件开始这条流，之后切换到实时变更。一次请求而不是两次，而普通 **list** 成为回退路径。模式没有变——先快照，再流式——这也是为什么本文和 Kubernetes 文档一样一直说 **list** + **watch**。
+这个快照默认不再以一次单独的 **list** 调用到来。当前版本使用的是 [streaming list](https://kubernetes.io/docs/reference/using-api/api-concepts/#streaming-lists)：Reflector 用 `sendInitialEvents=true` 打开 **watch**，API server 以针对当前全量状态的合成 `ADDED` 事件开始这条流，之后切换到实时变更。一次请求而不是两次，而普通 **list** 成为回退路径。模式没有变——先快照，再流式——这也是为什么本文和 Kubernetes 文档一样一直说 **list** + **watch**。
 
 如果连接断开，Reflector 用最后已知的 `resourceVersion` 重连。如果 API server 回以 `410 Gone`（「那个版本已经不在历史里，你落后太远了」），Reflector 就取一份新快照重新开始。这被称为 *relist*，它不是按计划发生的——只在这些失败场景下发生。
 
@@ -197,7 +197,7 @@ SharedIndexInformer 把 Reflector、delta 队列和 Indexer 熔在一起，并�
 
 名字里的关键词是 **Shared**。manager 为每个 GVK 创建**一个** informer，该 manager 内的每个控制器、webhook 和事件源都订阅它：
 
-{{< figure src="/images/posts/kubernetes/750-controller-runtime-cache-explained/02-shared-informer.svg" caption="Shared 的含义：进程内多个控制器订阅同一个 GVK 的同一个 informer，从 API server 看只有一次快照加一条 watch，与 reconciler 数量无关。" >}}
+![Shared 的含义：进程内多个控制器订阅同一个 GVK 的同一个 informer，从 API server 看只有一次快照加一条 watch，与 reconciler 数量无关。](/images/posts/kubernetes/750-controller-runtime-cache-explained/02-shared-informer.svg)
 
 换句话说：informer 就是那个一次性订阅了 Pods、把对象保存在本地、并在进程内向每个感兴趣的参与方提供服务的实体。从 API server 的视角看，那就是每个 GVK 一次快照和一条 **watch**，无论你的进程里住着多少 reconciler。
 
@@ -258,11 +258,11 @@ if !exists {
 
 这就是*乐观并发控制*。没有真的取锁；所有人并行写；但只有竞争的 `Update` 调用中带着当前版本到达的那一个会赢。其他人得到 `409`，并被期望重新读取后再试。
 
-为什么这对缓存重要？如果你天真地把缓存里「属于你的」`resourceVersion` 塞进 PUT，而有人在你读之后更新过这个对象，你就会拿到 `409`。那**不是 bug**。那正是系统应该给你的保护。不带 `resourceVersion` 检查的写入（通过不带乐观锁的 `Patch`，或通过 [Server-Side Apply](/docs/reference/using-api/server-side-apply/)）也是可能的，但那是另一个话题。
+为什么这对缓存重要？如果你天真地把缓存里「属于你的」`resourceVersion` 塞进 PUT，而有人在你读之后更新过这个对象，你就会拿到 `409`。那**不是 bug**。那正是系统应该给你的保护。不带 `resourceVersion` 检查的写入（通过不带乐观锁的 `Patch`，或通过 [Server-Side Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)）也是可能的，但那是另一个话题。
 
 「写 → 可见」这个循环现在看起来是这样：`client.Update` 到 API server，server 发出 watch 事件，事件再流回缓存。在「你执行了 `Update`」和「缓存反映新状态」之间存在一个窗口——通常是毫秒级，但没有保证的上界。在这个窗口内，对同一对象的 `r.Get` 返回的是上一个版本。下一节本质上就是一份由这个窗口滋生的错误清单。
 
-{{< figure src="/images/posts/kubernetes/750-controller-runtime-cache-explained/03-write-visibility.svg" caption="写请求带着 resourceVersion 直达 API server，版本不匹配就得到 409；缓存只能通过 watch 异步追上来，所以在这段没有上界的窗口内读到的仍是旧版本。" >}}
+![写请求带着 resourceVersion 直达 API server，版本不匹配就得到 409；缓存只能通过 watch 异步追上来，所以在这段没有上界的窗口内读到的仍是旧版本。](/images/posts/kubernetes/750-controller-runtime-cache-explained/03-write-visibility.svg)
 
 ## 每个人都会犯的常见错误
 

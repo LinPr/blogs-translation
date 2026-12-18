@@ -206,7 +206,7 @@ Kubernetes 集群中 Windows 节点的优雅关机支持已经加上。在此版
 
 ### 弃用与移除
 
-随着 Kubernetes 的发展与成熟，为了项目整体健康，一些特性可能被弃用、移除或替换为更好的方案。关于这个流程的更多细节，请见 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。
+随着 Kubernetes 的发展与成熟，为了项目整体健康，一些特性可能被弃用、移除或替换为更好的方案。关于这个流程的更多细节，请见 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。
 
 #### 撤回旧的 DRA 实现
 
@@ -222,11 +222,11 @@ Kubernetes 集群中 Windows 节点的优雅关机支持已经加上。在此版
 
 #### API 移除
 
-[Kubernetes v1.32](/docs/reference/using-api/deprecation-guide/#v1-32) 中有一项 API 移除：
+[Kubernetes v1.32](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32) 中有一项 API 移除：
 
 - FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta3` API 版本已被移除。为此做准备，你可以编辑现有 manifest，并重写客户端软件改用自 v1.29 起可用的 `flowcontrol.apiserver.k8s.io/v1` API 版本。所有已持久化的对象都可以通过新 API 访问。`flowcontrol.apiserver.k8s.io/v1beta3` 中值得注意的变化包括：PriorityLevelConfiguration 的 `spec.limited.nominalConcurrencyShares` 字段在未指定时只默认取 30，而显式写 0 不会被改成 30。
 
-更多信息请参阅 [API 弃用指南](/docs/reference/using-api/deprecation-guide/#v1-32)。
+更多信息请参阅 [API 弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32)。
 
 ### 发布说明与升级所需操作
 
@@ -234,9 +234,9 @@ Kubernetes 集群中 Windows 节点的优雅关机支持已经加上。在此版
 
 ## 可用性
 
-Kubernetes v1.32 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.32.0) 或 [Kubernetes 下载页](/releases/download/)下载。
+Kubernetes v1.32 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.32.0) 或 [Kubernetes 下载页](https://kubernetes.io/releases/download/)下载。
 
-想开始使用 Kubernetes，可以看这些[交互式教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 跑本地集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.32。
+想开始使用 Kubernetes，可以看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 跑本地集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.32。
 
 ## 发布团队
 

@@ -319,7 +319,7 @@ ORDER BY table DESC
 
 检索时，比较向量之间的接近程度或距离。距离接近的两个向量代表相似的概念。在集合中距离**_最接近_**的两个向量，就是最相似的两个。
 
-{{< figure src="/images/posts/clickhouse/blog-0903-vector-search-clickhouse-p2/01-flow.svg" caption="向量检索的端到端链路：原始素材在 ClickHouse 之外被 CLIP 编码成 768 维向量，落表后一次查询就是把输入向量与整列做并行距离计算并取 Top-K。" >}}
+![向量检索的端到端链路：原始素材在 ClickHouse 之外被 CLIP 编码成 768 维向量，落表后一次查询就是把输入向量与整列做并行距离计算并取 Top-K。](/images/posts/clickhouse/blog-0903-vector-search-clickhouse-p2/01-flow.svg)
 
 ### 选择距离函数 {#choosing-a-distance-function}
 

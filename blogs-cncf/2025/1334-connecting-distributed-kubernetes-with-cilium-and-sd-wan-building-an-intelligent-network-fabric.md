@@ -54,8 +54,7 @@
 
 我们建议借助 Kubernetes operator 这一概念来弥合这道鸿沟。operator 持续监视 Kubernetes API，把服务需求翻译成 SD-WAN 策略，根据你声明的意图自动把跨集群流量映射到合适的网络路径。你只需给 Kubernetes 的 service manifest 加注解，剩下的交给 operator。本指南中我们使用一个极简的 [SD-WAN operator](https://github.com/l7mp/sdwan-operator)。其他 SD-WAN operator（例如 Cisco Catalyst SD-WAN Operator）提供的 Kubernetes 集成程度各不相同。
 
-{{< figure src="/images/posts/cncf/1334-connecting-distributed-kubernetes-with-cilium-and-sd-wan-building-an-intelligent-network-fabric/01-topology.svg"
-    caption="单集群跨站点场景：Cilium 在节点边界把 pod-to-pod 流量交给 SD-WAN fabric，由后者按隧道承载；业务服务与 best-effort 服务从此走上两条不同的路径。" >}}
+![单集群跨站点场景：Cilium 在节点边界把 pod-to-pod 流量交给 SD-WAN fabric，由后者按隧道承载；业务服务与 best-effort 服务从此走上两条不同的路径。](/images/posts/cncf/1334-connecting-distributed-kubernetes-with-cilium-and-sd-wan-building-an-intelligent-network-fabric/01-topology.svg)
 
 > 💡 **译注**：为什么必须强调 Cilium 的 **Native Routing Mode**？在隧道模式（VXLAN/Geneve）下，pod-to-pod 流量被打包进节点间的 overlay 封装里，SD-WAN 设备只能看到 node IP 与封装后的头部，看不到真实的 Pod 五元组。而 Native Routing 让 Pod IP 在底层网络里直接可路由，SD-WAN 才能按「源/目的 Pod IP + 端口」做流量识别与分流——文末提到的「流量识别」能力完全建立在这个前提上。换句话说，这套方案把「可见性」和「可策略化」两件事绑在了同一个部署决策里。
 
@@ -103,8 +102,7 @@ Kubernetes operator 可以把这些能力以及更多能力带入 Kubernetes 生
 
 > *图 4：SD-WAN operator 读取的 Kubernetes 对象，用于为业务服务实例化 SD-WAN 规则。*
 
-{{< figure src="/images/posts/cncf/1334-connecting-distributed-kubernetes-with-cilium-and-sd-wan-building-an-intelligent-network-fabric/02-operator.svg"
-    caption="翻译链路：Service 上的注解被 operator 解析为端点三元组，再变成 SD-WAN 侧的隧道选择与流量识别规则；开发者全程不需要懂 SD-WAN。" >}}
+![翻译链路：Service 上的注解被 operator 解析为端点三元组，再变成 SD-WAN 侧的隧道选择与流量识别规则；开发者全程不需要懂 SD-WAN。](/images/posts/cncf/1334-connecting-distributed-kubernetes-with-cilium-and-sd-wan-building-an-intelligent-network-fabric/02-operator.svg)
 
 ## 未来方向：可观测性与 SLO 感知
 

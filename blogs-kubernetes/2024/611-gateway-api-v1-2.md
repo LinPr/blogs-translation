@@ -313,10 +313,10 @@ Gateway API 1.2.0 是第一个采用新流程的版本，尽管任何新事物�
 ## 相关 Kubernetes 博客文章
 
 - [Gateway API v1.1：服务网格、GRPCRoute，还有更多](https://kubernetes.io/blog/2024/05/09/gateway-api-v1-1/)
-- [Gateway API v1.0 中的新实验性特性](/blog/2023/11/28/gateway-api-ga/) 11/2023
-- [Gateway API v1.0：GA 发布](/blog/2023/10/31/gateway-api-ga/) 10/2023
-- [推出 ingress2gateway：简化向 Gateway API 的升级](/blog/2023/10/25/introducing-ingress2gateway/) 10/2023
-- [Gateway API v0.8.0：引入服务网格支持](/blog/2023/08/29/gateway-api-v0-8/) 08/2023
+- [Gateway API v1.0 中的新实验性特性](https://kubernetes.io/blog/2023/11/28/gateway-api-ga/) 11/2023
+- [Gateway API v1.0：GA 发布](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/) 10/2023
+- [推出 ingress2gateway：简化向 Gateway API 的升级](https://kubernetes.io/blog/2023/10/25/introducing-ingress2gateway/) 10/2023
+- [Gateway API v0.8.0：引入服务网格支持](https://kubernetes.io/blog/2023/08/29/gateway-api-v0-8/) 08/2023
 
 ---
 

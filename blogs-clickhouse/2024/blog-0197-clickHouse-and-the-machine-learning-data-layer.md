@@ -54,7 +54,7 @@ _[不断扩张的机器学习版图](https://mattturck.com/landscape/mad2023.pdf
 
 ![Machine learning data layer](https://clickhouse.com/uploads/304872904_1e2ab8d1_7001_4156_8c21_0cd06b055e79_95aaddef0d.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0197-clickHouse-and-the-machine-learning-data-layer/01-flow.svg" caption="机器学习数据层的各环节——探查与准备、离线/在线特征存储、推理、向量检索、可观测性——都可以落在同一个实时数仓上，省掉环节之间的数据搬运。" >}}
+![机器学习数据层的各环节——探查与准备、离线/在线特征存储、推理、向量检索、可观测性——都可以落在同一个实时数仓上，省掉环节之间的数据搬运。](/images/posts/clickhouse/blog-0197-clickHouse-and-the-machine-learning-data-layer/01-flow.svg)
 
 ## 数据探查与准备
 

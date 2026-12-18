@@ -26,7 +26,7 @@ Apache Cassandra 是一个高度可扩展的开源 NoSQL 数据库系统，设�
 
 Apache Cassandra 集群常用于关键的高流量应用。因此，监控它们的可用性与性能没有商量余地。集群性能不佳或不可用会带来收入损失、品牌声誉受损，甚至可能导致法律或监管后果。通过监控集群的性能与可用性，运维人员可以在问题影响业务运营之前发现并解决它们。
 
-为了让这件事更简单，我们很高兴地宣布 Grafana Cloud 现在提供 [Apache Cassandra 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-cassandra/)，其中包含一组预置 Grafana 仪表盘、帮助你跟踪数据库延迟与 compaction 的告警，以及更多内容。
+为了让这件事更简单，我们很高兴地宣布 Grafana Cloud 现在提供 [Apache Cassandra 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-cassandra/)，其中包含一组预置 Grafana 仪表盘、帮助你跟踪数据库延迟与 compaction 的告警，以及更多内容。
 
 下面走一遍如何轻松创建 Grafana Cloud 账号并开始监控你的 Apache Cassandra 集群！
 
@@ -36,9 +36,9 @@ Apache Cassandra 集成利用开源 [jmx_exporter](https://github.com/prometheus
 
 按以下简单步骤，你就可以开始用 Grafana Cloud 监控 Apache Cassandra 部署：
 
-1. 使用 Apache Cassandra 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](/auth/sign-up/create-user)。
+1. 使用 Apache Cassandra 集成需要一个 Grafana Cloud 账号。如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](https://grafana.com/auth/sign-up/create-user)。
 2. 在 Grafana Cloud 上的 Grafana 实例中，用左侧导航找到 **Connections Console**（Home > Connections > Connect data）。
-3. 安装 **Apache Cassandra Infrastructure Integration**，并配置 Grafana Agent 采集它的日志与指标。更多信息请参考[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/)的文档。关于为该集成配置 [Grafana Agent](/docs/agent/latest/) 的细节，请参考 [Apache Cassandra 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-cassandra/)文档。
+3. 安装 **Apache Cassandra Infrastructure Integration**，并配置 Grafana Agent 采集它的日志与指标。更多信息请参考[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/)的文档。关于为该集成配置 [Grafana Agent](https://grafana.com/docs/agent/latest/) 的细节，请参考 [Apache Cassandra 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-apache-cassandra/)文档。
 
 > 💡 **译注**：为什么非得每个节点都装 `jmx_exporter`？因为 Cassandra 的绝大多数指标是**节点本地**的 JMX mBean——每个节点自己维护 SSTable 数量、compaction 队列、GC 统计、缓存命中率，没有跨节点的汇总端点。jmx_exporter 以 Java agent 形式挂在同一台机器的 JVM 进程上，通过本地 JMX 连接读取这些 mBean，再暴露成 `/metrics`。所以少装一个节点，在仪表盘上就表现为「这个节点的所有面板空着」，而不是报错——排查时先看 `up` 序列是否少了一个 instance，比盯着延迟图更有效。
 
@@ -130,7 +130,7 @@ Grafana Cloud 这个新的 Apache Cassandra 集成所打包的仪表盘、指标
 
 试试我们的 Apache Cassandra 集成，并告诉我们你的想法！你可以在 [Grafana Labs 社区 Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
 
-*Grafana Cloud 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](/auth/sign-up/create-user)！*
+*Grafana Cloud 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user)！*
 
 ---
 

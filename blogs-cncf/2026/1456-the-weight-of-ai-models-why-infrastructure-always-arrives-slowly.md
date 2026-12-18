@@ -177,8 +177,7 @@ $ modctl push harbor.registry.com/models/qwen2.5-0.5b:v1
 
 下图是这四段流程在项目上的落地形态：
 
-{{< figure src="/images/posts/cncf/1456-the-weight-of-ai-models-why-infrastructure-always-arrives-slowly/01-pipeline.svg"
-    caption="模型交付流水线：Hugging Face Hub 上的权重经 modctl 打成不可变 OCI Artifact，存进 Harbor 并由 Dragonfly 分发，最后以 Volume 形式挂载给 vLLM 等推理引擎。" >}}
+![模型交付流水线：Hugging Face Hub 上的权重经 modctl 打成不可变 OCI Artifact，存进 Harbor 并由 Dragonfly 分发，最后以 Volume 形式挂载给 vLLM 等推理引擎。](/images/posts/cncf/1456-the-weight-of-ai-models-why-infrastructure-always-arrives-slowly/01-pipeline.svg)
 
 ### 管理
 
@@ -208,8 +207,7 @@ Harbor 通过以下方式标准化 AI 模型管理：
 
 下图示意 Dragonfly 在这条链路上的分发形态——Harbor 作为源，节点之间互相共享分片：
 
-{{< figure src="/images/posts/cncf/1456-the-weight-of-ai-models-why-infrastructure-always-arrives-slowly/02-p2p.svg"
-    caption="Dragonfly 的 P2P 分发：源站只需把分片送到一部分节点，节点之间再互相回源，带宽随节点数近似线性放大，而不是把源站打满。" >}}
+![Dragonfly 的 P2P 分发：源站只需把分片送到一部分节点，节点之间再互相回源，带宽随节点数近似线性放大，而不是把源站打满。](/images/posts/cncf/1456-the-weight-of-ai-models-why-infrastructure-always-arrives-slowly/02-p2p.svg)
 
 #### 预热
 

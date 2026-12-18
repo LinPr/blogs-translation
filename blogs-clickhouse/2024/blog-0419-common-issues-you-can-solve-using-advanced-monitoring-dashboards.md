@@ -153,7 +153,7 @@ ClickHouse Cloud 用对象存储（S3 类型）存放数据，监控这个接口
 -   Network receive bytes/sec：跟踪出向网络流量的当前速度。
 -   Concurrent network connections：跟踪当前并发网络连接数。
 
-{{< figure src="/images/posts/clickhouse/blog-0419-common-issues-you-can-solve-using-advanced-monitoring-dashboards/01-flow.svg" caption="Advanced Dashboard 的三层结构：metric_log 与 asynchronous_metric_log 提供指标历史，system.dashboards 存图表定义，浏览器以专用用户执行这些 SQL 并画图。" >}}
+![Advanced Dashboard 的三层结构：metric_log 与 asynchronous_metric_log 提供指标历史，system.dashboards 存图表定义，浏览器以专用用户执行这些 SQL 并画图。](/images/posts/clickhouse/blog-0419-common-issues-you-can-solve-using-advanced-monitoring-dashboards/01-flow.svg)
 
 > 💡 **译注**：为什么这套面板「加一张图只是插一条记录」却不能随手乱加？因为面板的每条 `query` 都是由浏览器以面板用户的身份直接打到 ClickHouse 上的，它既享受不到查询缓存之外的特殊待遇，也不是预先算好的物化结果。这意味着每多一张图，就多一条周期性执行的真实查询，指标窗口越长（`{seconds:UInt32}`）、`merge('system', '^asynchronous_metric_log')` 扫的表越多，代价越明显。这也是官方建议单独建 `dashboard_user` 而不是用 `default` 的真正原因——不只是权限最小化，更是为了让这些查询可以被单独限流、单独观察。
 

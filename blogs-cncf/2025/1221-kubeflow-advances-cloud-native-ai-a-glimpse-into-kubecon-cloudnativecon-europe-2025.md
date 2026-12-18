@@ -26,7 +26,7 @@
 
 下图把 Kubeflow 各组件在 AI/ML 生命周期中的位置串起来——注意这是逻辑分层，不是部署拓扑：
 
-{{< figure src="/images/posts/cncf/1221-kubeflow-advances-cloud-native-ai-a-glimpse-into-kubecon-cloudnativecon-europe-2025/01-ml-lifecycle.svg" caption="Kubeflow 覆盖的 AI/ML 生命周期：Pipelines 定义 DAG，Trainer 承载分布式训练，KServe 提供推理入口，Model Registry 记录版本与血缘；Katib 与 Notebooks 横向服务于各阶段。" >}}
+![Kubeflow 覆盖的 AI/ML 生命周期：Pipelines 定义 DAG，Trainer 承载分布式训练，KServe 提供推理入口，Model Registry 记录版本与血缘；Katib 与 Notebooks 横向服务于各阶段。](/images/posts/cncf/1221-kubeflow-advances-cloud-native-ai-a-glimpse-into-kubecon-cloudnativecon-europe-2025/01-ml-lifecycle.svg)
 
 > 💡 **译注**：Kubeflow 早期是一个单体项目（用 kfctl 一次装全套），2019 年之后拆成了"可组合组件"的形态，每个组件独立发版、可以只装需要的那几个。所以这里说 1.10 是"Platform 1.10"而不是"Kubeflow 1.10"——它打包的是各组件的兼容版本组合，而非单一二进制的版本号。理解这一点，才能读懂下面路线图里 Trainer 2.0、Pipelines 2.5 各走各的节奏。
 

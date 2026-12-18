@@ -39,8 +39,7 @@
 
 我们会把最新的[开源 Gloo](https://github.com/solo-io/gloo) 安装到 `gloo-system` 命名空间，并把示例应用的 `v1` 版本部署到 `echo` 命名空间。我们会通过在 Gloo 中创建一条路由，把这个应用暴露到集群外，最终得到这样一幅图景：
 
-{{< figure src="/images/posts/kubernetes/324-Two-phased-Canary-Rollout-With-Gloo/01-architecture.svg"
-    caption="组件连接：客户端经 gateway-proxy 进入，VirtualService 决定命中哪个 subset，Upstream 按 version 标签把流量分到 v1/v2 的 Pod。" >}}
+![组件连接：客户端经 gateway-proxy 进入，VirtualService 决定命中哪个 subset，Upstream 按 version 标签把流量分到 v1/v2 的 Pod。](/images/posts/kubernetes/324-Two-phased-Canary-Rollout-With-Gloo/01-architecture.svg)
 
 ### 部署 Gloo
 
@@ -566,8 +565,7 @@ version:v1
 
 下图把整个阶段 2 的权重变迁画在一起：
 
-{{< figure src="/images/posts/kubernetes/324-Two-phased-Canary-Rollout-With-Gloo/02-traffic-shift.svg"
-    caption="两阶段切流：Phase 1 靠 header 命中 v2 做验证，Phase 2 靠权重把比例从 100:0 推到 0:100。" >}}
+![两阶段切流：Phase 1 靠 header 命中 v2 做验证，Phase 2 靠权重把比例从 100:0 推到 0:100。](/images/posts/kubernetes/324-Two-phased-Canary-Rollout-With-Gloo/02-traffic-shift.svg)
 
 ### 完成发布
 

@@ -93,7 +93,7 @@ routine->GetForeignUpperPaths = clickhouseGetForeignUpperPaths;
 
 因此，下推不是对整条查询的「是/否」判断，而是一连串更小的判断：Postgres 是否暴露了钩子、pg_clickhouse 能否翻译这个表达式、ClickHouse 能否以相同语义执行它？
 
-{{< figure src="/images/posts/clickhouse/blog-0761-postgres-fdw-pushdown-negotiation/01-flow.svg" caption="一条查询的推下协商：应用仍然只连 Postgres，规划器让 FDW 提交 foreign path，选中后由 deparser 生成 ClickHouse SQL，最后只有结果行回传。" >}}
+![一条查询的推下协商：应用仍然只连 Postgres，规划器让 FDW 提交 foreign path，选中后由 deparser 生成 ClickHouse SQL，最后只有结果行回传。](/images/posts/clickhouse/blog-0761-postgres-fdw-pushdown-negotiation/01-flow.svg)
 
 ## 演进：一条查询，我们发布过的每一步 {#3-the-progression-one-query-every-step-weve-shipped}
 
@@ -298,7 +298,7 @@ LIMIT 100;
 
 wire 上承载 100 行。Postgres 收到它们并返回给客户端。与第 1 步 wire 上要搬数千万行相比，差距是几个数量级。
 
-{{< figure src="/images/posts/clickhouse/blog-0761-postgres-fdw-pushdown-negotiation/02-compare.svg" caption="一个子句决定数量级差异：上层节点是 all-or-nothing，只要窗口函数没被映射，整个分组结果就得回落本地计算，wire 上也就从 100 行变成数千万行。" >}}
+![一个子句决定数量级差异：上层节点是 all-or-nothing，只要窗口函数没被映射，整个分组结果就得回落本地计算，wire 上也就从 100 行变成数千万行。](/images/posts/clickhouse/blog-0761-postgres-fdw-pushdown-negotiation/02-compare.svg)
 
 ### 历史背景 {#historical-context}
 

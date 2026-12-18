@@ -50,7 +50,7 @@ TimesFM 推理在 ClickHouse 进程之外运行。一个可执行的 Python UDF 
 
 预测功能本质上是对 `timesfm3.TimesFM3Evaluator.predict_batch` 的包装。下文的例子都不做训练或微调。
 
-{{< figure src="/images/posts/clickhouse/blog-0364-clickhouse-time-series-foundation-models/01-flow.svg" caption="调用链路：SQL 负责把事件聚合成按时间排好序的数值数组，可执行 UDF 原样转交给外部的模型服务，TimesFM 返回的元组数组再回到 SQL，继续参与 JOIN、过滤与入库。" >}}
+![调用链路：SQL 负责把事件聚合成按时间排好序的数值数组，可执行 UDF 原样转交给外部的模型服务，TimesFM 返回的元组数组再回到 SQL，继续参与 JOIN、过滤与入库。](/images/posts/clickhouse/blog-0364-clickhouse-time-series-foundation-models/01-flow.svg)
 
 下载到的 TimesFM 3.0 权重带有[非商业、非生产用途限制](https://huggingface.co/google/timesfm-3.0-pytorch/blob/43046b85ec22d584a13f8098c2ed39c889e129c2/LICENSE)。在把这套方案用于本地评估之外的场景前，请先核对适用的模型条款。这些函数属于 demo，还不是 ClickHouse 内置的 [AI functions](https://clickhouse.com/docs/reference/functions/regular-functions/ai-functions)（目前还不是！）。
 

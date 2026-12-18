@@ -92,8 +92,7 @@ Metaflow-Argo Workflows 集成最初由 [SAP](https://sap.com/) 发起——这�
 
 下图是三个阶段与两种后端选择的对应关系：
 
-{{< figure src="/images/posts/cncf/207-human-centric-data-science-on-kubernetes-with-metaflow/01-three-stages.svg"
-    caption="同一份 Python flow 从笔记本走到生产：第二阶段把算力外包给 Batch 或 K8s，第三阶段把调度外包给 Step Functions 或 Argo Workflows，代码始终不变。" >}}
+![同一份 Python flow 从笔记本走到生产：第二阶段把算力外包给 Batch 或 K8s，第三阶段把调度外包给 Step Functions 或 Argo Workflows，代码始终不变。](/images/posts/cncf/207-human-centric-data-science-on-kubernetes-with-metaflow/01-three-stages.svg)
 
 ## 下一步
 

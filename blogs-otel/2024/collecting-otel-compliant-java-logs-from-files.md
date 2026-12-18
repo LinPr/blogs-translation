@@ -39,7 +39,7 @@ OpenTelemetry Java 插桩 agent 和 SDK 现在提供了一种简便方案，可�
 - 第二部分展示如何配置 OpenTelemetry Collector 摄取日志。
 - 最后展示针对 Kubernetes 容器日志的专门配置。
 
-![OTLP/JSON 架构](otlpjson-architecture.png)
+![OTLP/JSON 架构](<https://opentelemetry.io/blog/2024/collecting-otel-compliant-java-logs-from-files/otlpjson-architecture.png)
 
 > 💡 **译注**：
 > - **OTLP（OpenTelemetry Protocol）** 是 OTel 的标准数据传输协议，用于在 SDK、Collector 与后端之间传输 traces/metrics/logs。**OTLP/JSON** 是 OTLP 的一种编码格式（另有一种基于 protobuf 的二进制编码）。
@@ -67,7 +67,7 @@ logger.atInfo().
    .log("placeOrder");
 ```
 
-用 OTel JSON 格式（即 [OTLP/JSON](/docs/specs/otlp/#json-protobuf-encoding)）把 OTel Java 插桩捕获的日志导出到 stdout。[Logback](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/afc68b59e011138621bff449432e88de79c54d1f/instrumentation/logback/logback-appender-1.0/javaagent?from_branch=main) 和 [Log4j](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/afc68b59e011138621bff449432e88de79c54d1f/instrumentation/log4j/log4j-appender-2.17/javaagent?from_branch=main) 的配置参数是可选的，但推荐使用。
+用 OTel JSON 格式（即 [OTLP/JSON](https://opentelemetry.io/docs/specs/otlp/#json-protobuf-encoding)）把 OTel Java 插桩捕获的日志导出到 stdout。[Logback](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/afc68b59e011138621bff449432e88de79c54d1f/instrumentation/logback/logback-appender-1.0/javaagent?from_branch=main) 和 [Log4j](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/afc68b59e011138621bff449432e88de79c54d1f/instrumentation/log4j/log4j-appender-2.17/javaagent?from_branch=main) 的配置参数是可选的，但推荐使用。
 
 ```bash
 # Tested with opentelemetry-javaagent v2.10.0
@@ -342,7 +342,7 @@ exporters:
 
 如果哪一步不清楚或遇到问题，请参考这份[部署在 Kubernetes 上的示例应用](https://github.com/open-telemetry/opentelemetry-java-examples/blob/022fdfb8bdfb95a4e9d424af41441b7188b7d347/logging-k8s-stdout-otlp-json/README.md?from_branch=main)，它会持续更新并针对最新版本做测试。
 
-有任何反馈或问题？请在 [GitHub](https://github.com/open-telemetry/opentelemetry-specification/pull/4183) 或 [Slack](/community/#develop-and-contribute)（`#otel-collector`）上联系。
+有任何反馈或问题？请在 [GitHub](https://github.com/open-telemetry/opentelemetry-specification/pull/4183) 或 [Slack](https://opentelemetry.io/community/#develop-and-contribute)（`#otel-collector`）上联系。
 
 ---
 

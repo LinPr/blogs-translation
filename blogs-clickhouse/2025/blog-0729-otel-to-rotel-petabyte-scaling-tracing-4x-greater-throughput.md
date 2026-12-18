@@ -72,7 +72,7 @@ ClickHouse 越来越多地被选来承载大规模 OpenTelemetry 负载，因为
 
 ![rotel-pipeline-1.jpg](https://clickhouse.com/uploads/rotel_pipeline_1_04c5704b11.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0729-otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput/01-flow.svg" caption="基准测试的追踪管道：负载生成器把 span 发给边缘 collector，边缘 collector 优化批次后写入 Kafka，网关 collector 从 Kafka 拉取并批写入 ClickHouse。两种数据面在这条链路上可以互换，所以吞吐差异只来自网关机本身。" >}}
+![基准测试的追踪管道：负载生成器把 span 发给边缘 collector，边缘 collector 优化批次后写入 Kafka，网关 collector 从 Kafka 拉取并批写入 ClickHouse。两种数据面在这条链路上可以互换，所以吞吐差异只来自网关机本身。](/images/posts/clickhouse/blog-0729-otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput/01-flow.svg)
 
 ### 评估方法
 
@@ -372,7 +372,7 @@ perf stat -c cycles,instructions,cache-misses,cache-references,context-switches,
 
 ![rotel-threading-new.jpg](https://clickhouse.com/uploads/rotel_threading_new_8936c04ae2.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0729-otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput/02-compare.svg" caption="锁竞争的前后对比：内存由谁分配、由谁释放决定了要不要跨 arena 加锁。把 unmarshaling 挪到与释放相同的阻塞线程池后，arena 数量随线程池一起增长，竞争自然消失，CPU 从 93% 降到 40%，吞吐反而翻倍。" >}}
+![锁竞争的前后对比：内存由谁分配、由谁释放决定了要不要跨 arena 加锁。把 unmarshaling 挪到与释放相同的阻塞线程池后，arena 数量随线程池一起增长，竞争自然消失，CPU 从 93% 降到 40%，吞吐反而翻倍。](/images/posts/clickhouse/blog-0729-otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput/02-compare.svg)
 
 ### 用 jemalloc 确认 arena 锁竞争
 

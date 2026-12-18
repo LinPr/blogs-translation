@@ -41,11 +41,11 @@
 
 #### 博客圈精选
 
-[**关于开源许可证之战，你需要知道的一切（第二部分）**](/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2.)：我们这个开源许可证之战系列的第二篇接着上次讲：2015 年 AWS 拿走了 Elasticsearch 软件并上线了自己的云服务，而 Elastic N.V. 加码押注"开放核心策略"。
+[**关于开源许可证之战，你需要知道的一切（第二部分）**](https://grafana.com/blog/2019/03/28/everything-you-need-to-know-about-the-oss-licensing-war-part-2.)：我们这个开源许可证之战系列的第二篇接着上次讲：2015 年 AWS 拿走了 Elasticsearch 软件并上线了自己的云服务，而 Elastic N.V. 加码押注"开放核心策略"。
 
 [**用 Loki 做 Grafana 日志**](https://blog.giantswarm.io/grafana-logging-using-loki/)：Julien 深入介绍 Loki 的架构、配置以及若干使用场景。
 
-[**Tinder 与 Grafana：一段关于指标与监控的爱情故事**](/blog/2019/03/26/tinder-grafana-a-love-story-in-metrics-and-monitoring/)：两年前，这家总部位于洛杉矶的公司要为自己寻找并落地一个完美的指标监控伙伴时，整个过程更像一场慢热的恋爱，而不是一场旋风式的浪漫。
+[**Tinder 与 Grafana：一段关于指标与监控的爱情故事**](https://grafana.com/blog/2019/03/26/tinder-grafana-a-love-story-in-metrics-and-monitoring/)：两年前，这家总部位于洛杉矶的公司要为自己寻找并落地一个完美的指标监控伙伴时，整个过程更像一场慢热的恋爱，而不是一场旋风式的浪漫。
 
 [**把 Graphite 扩展到数百万指标**](https://klaviyo.tech/scaling-graphite-to-millions-of-metrics-543b830877f7)：Klaviyo 的团队讨论了他们在扩展 Graphite 栈时克服的挑战——要稳定支撑任意时刻 100 万以上的活跃指标键，总指标键数达 1700 万。
 
@@ -55,11 +55,11 @@
 
 [**时序，还是时序（第二部分）**](https://leonallen22.github.io/2019/03/26/timeseries-and-timeseries-again-pt-2.html)：Leon 在这个围绕他工作所用指标栈的系列第二篇里，描述了他使用我们受 Prometheus 启发的日志聚合项目 Loki 的初步印象。想跟上进度可以先看[第一部分](https://leonallen22.github.io/2019/02/16/timeseries-and-timeseries-again.html)。
 
-[**为 Grafana 编写 React 插件**](/blog/2019/03/26/writing-react-plugins/)：在 Grafana 6.0 中我们开始了向使用 React 迁移的工作。这篇文章将带你了解如何用 [ReactJS](https://reactjs.org/) 为 Grafana 创建插件。
+[**为 Grafana 编写 React 插件**](https://grafana.com/blog/2019/03/26/writing-react-plugins/)：在 Grafana 6.0 中我们开始了向使用 React 迁移的工作。这篇文章将带你了解如何用 [ReactJS](https://reactjs.org/) 为 Grafana 创建插件。
 
 [**如何用 Puppet Bolt 部署 Telegraf、InfluxDB 和 Grafana**](https://puppet.com/blog/how-deploy-telegraf-influxdb-and-grafana-puppet-bolt)：看一个通过 Puppet 模块配置并部署监控栈的演示。
 
-[**Prometheus 2.8 有什么新东西：基于 WAL 的 remote write**](/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/)：了解 Prometheus 为 `remote_write` API 新增的预写日志（WAL），它包含在 Prometheus 2.8 版本中。这项改动旨在面对任何网络问题时保护客户端指标。
+[**Prometheus 2.8 有什么新东西：基于 WAL 的 remote write**](https://grafana.com/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/)：了解 Prometheus 为 `remote_write` API 新增的预写日志（WAL），它包含在 Prometheus 2.8 版本中。这项改动旨在面对任何网络问题时保护客户端指标。
 
 #### Grafana 插件更新
 
@@ -108,7 +108,7 @@
 
             5 月 22 日 - Tom Wilkie，Deep Dive: Cortex
 
-            Cortex 为 [Prometheus](/oss/prometheus/) 指标提供水平可扩展、高可用、多租户的长期存储，以及一个水平可扩展、兼容 Prometheus 的查询 API。Cortex 让用户可以部署一个集中式、全局聚合的视图来覆盖所有 Prometheus 实例，并无限期存储数据。本次演讲我们会讨论完全解耦、面向微服务的 Cortex 架构的好处与部署方式。我们还会讨论大规模运维 Cortex 的一些挑战，以及 Cortex 的未来。Cortex 是一个 CNCF sandbox 项目。
+            Cortex 为 [Prometheus](https://grafana.com/oss/prometheus/) 指标提供水平可扩展、高可用、多租户的长期存储，以及一个水平可扩展、兼容 Prometheus 的查询 API。Cortex 让用户可以部署一个集中式、全局聚合的视图来覆盖所有 Prometheus 实例，并无限期存储数据。本次演讲我们会讨论完全解耦、面向微服务的 Cortex 架构的好处与部署方式。我们还会讨论大规模运维 Cortex 的一些挑战，以及 Cortex 的未来。Cortex 是一个 CNCF sandbox 项目。
 
             5 月 23 日 - Tom Wilkie，Grafana Loki：像 Prometheus，但为日志而生。
 
@@ -155,7 +155,7 @@
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user)。
 
 ## 总结
 

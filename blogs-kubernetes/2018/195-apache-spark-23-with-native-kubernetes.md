@@ -42,8 +42,7 @@ Apache Spark 是数据科学家必不可少的工具，从大规模数据转换�
 
 下图示意一次 `spark-submit` 在集群里引发的变化：
 
-{{< figure src="/images/posts/kubernetes/195-apache-spark-23-with-native-kubernetes/01-submit-flow.svg"
-    caption="提交路径：spark-submit 通过 k8s:// 把请求发给 API server，由它创建 driver pod；driver 再以控制器身份创建并 watch executor pod，不再依赖任何集群侧常驻组件。" >}}
+![提交路径：spark-submit 通过 k8s:// 把请求发给 API server，由它创建 driver pod；driver 再以控制器身份创建并 watch executor pod，不再依赖任何集群侧常驻组件。](/images/posts/kubernetes/195-apache-spark-23-with-native-kubernetes/01-submit-flow.svg)
 
 > 💡 **译注**：为什么「不改集群」也能做到？因为 Spark 没有往 Kubernetes 里装任何东西，它只是把 Kubernetes 当成一个可用 REST 调用的资源池：`spark-submit` 用 `--master k8s://` 指向 API server，然后用自己的 service account 直接创建 pod。driver 进程内部保留了 Spark 的调度逻辑，对外表现为一个 reconcile 循环——这就是它被称为 custom controller 的原因。代价是权限必须提前给足（RBAC），否则 driver 连 executor 都创建不出来。
 

@@ -79,7 +79,7 @@ Agentic 应用最容易讲成概念，这篇文章反过来给了一份能跑的
 5. MCP Client 调用 ClickHouse MCP Server，传入 SQL 查询，取回曼彻斯特地区过去 10 年的价格数据。
 6. 数据连同当前上下文一起返回给 LLM。模型识别出 `generateChart` 动作，并按期望的图表参数格式化数据、准备响应。
 
-{{< figure src="/images/posts/clickhouse/blog-0134-building-an-agentic-application-with-clickhouse-mcp-server-and-copilotkit/01-flow.svg" caption="一次「给我看曼彻斯特 10 年房价」请求的完整链路：CopilotKit runtime 负责编排，LLM 只产出 SQL 与动作调用，真正的取数由 MCP Client 经 ClickHouse MCP Server 完成，图表则由前端预定义的 action 渲染。" >}}
+![一次「给我看曼彻斯特 10 年房价」请求的完整链路：CopilotKit runtime 负责编排，LLM 只产出 SQL 与动作调用，真正的取数由 MCP Client 经 ClickHouse MCP Server 完成，图表则由前端预定义的 action 渲染。](/images/posts/clickhouse/blog-0134-building-an-agentic-application-with-clickhouse-mcp-server-and-copilotkit/01-flow.svg)
 
 这个流程展示了 agentic 应用各部分如何协作：模型解析用户 prompt，通过 MCP Server 从 ClickHouse 取数，再调用预定义动作更新 UI。
 

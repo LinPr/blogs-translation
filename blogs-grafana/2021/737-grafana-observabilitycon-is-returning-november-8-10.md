@@ -24,7 +24,7 @@
 
 ![Grafana ObservabilityCON 2021 宣传图](https://a-us.storyblok.com/f/1022730/fcbfef39ca/grafana_observabilitycon_blog.png)
 
-去年，来自全球的 9,000 多名可观测性从业者与爱好者线上参加了我们首届 Grafana ObservabilityCON。把社区聚在一起分享他们的可观测性成功案例、策略、开源项目和经验教训，让我们非常开心！Grafana Labs 团队还在这场活动上塞进了一批相当有颠覆性的 [Grafana 技术栈发布公告](/blog/2020/10/26/observabilitycon-2020-your-guide-to-the-newest-announcements-from-grafana-labs/?pg=grafana-observabilitycon-is-returning-november-8-10&plcmt=in-text)：Grafana Loki 2.0、Grafana 7.3 的 exemplar 支持，以及我们的开源追踪后端 Grafana Tempo 的首次亮相。
+去年，来自全球的 9,000 多名可观测性从业者与爱好者线上参加了我们首届 Grafana ObservabilityCON。把社区聚在一起分享他们的可观测性成功案例、策略、开源项目和经验教训，让我们非常开心！Grafana Labs 团队还在这场活动上塞进了一批相当有颠覆性的 [Grafana 技术栈发布公告](https://grafana.com/blog/2020/10/26/observabilitycon-2020-your-guide-to-the-newest-announcements-from-grafana-labs/?pg=grafana-observabilitycon-is-returning-november-8-10&plcmt=in-text)：Grafana Loki 2.0、Grafana 7.3 的 exemplar 支持，以及我们的开源追踪后端 Grafana Tempo 的首次亮相。
 
 在 Grafana Labs，我们相信可观测性是一段旅程，而不是一个终点。这正是 Grafana ObservabilityCON 的意义所在。无论你是刚刚起步，还是想改进当前的可观测性策略或架构，今年的活动都不容错过！
 
@@ -49,7 +49,7 @@ CFP 从即日起开放至 9 月 22 日。欢迎并鼓励首次会议演讲者和
 
 ## 注册以获取更新
 
-还在等什么？Grafana ObservabilityCON 2021 的注册是免费的！请务必在[活动页面报名](/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt)，以接收演讲阵容、每日日程和工作坊名额的更新。敬请期待更多消息。
+还在等什么？Grafana ObservabilityCON 2021 的注册是免费的！请务必在[活动页面报名](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt)，以接收演讲阵容、每日日程和工作坊名额的更新。敬请期待更多消息。
 
 ---
 

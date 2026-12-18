@@ -22,19 +22,19 @@ Splunk 用户在 Grafana 里看日志，过去想追一条 trace 只能自己切
 
 > 编辑更新：本文已更新，以反映 Splunk 数据源插件对 Grafana Cloud 用户可用性方面的变化。
 
-大家好！我是 Solutions Engineering 团队的 Éamon Ryan。进入 2021 年，[Splunk 数据源插件](/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=blog&plcmt=body-txt)发布了新版本 v2.1.0——拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户都可以用它。这个版本修掉了一些边缘场景的 bug，不过我认为最大的变化是新增了对 data link 的支持！
+大家好！我是 Solutions Engineering 团队的 Éamon Ryan。进入 2021 年，[Splunk 数据源插件](https://grafana.com/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=blog&plcmt=body-txt)发布了新版本 v2.1.0——拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户都可以用它。这个版本修掉了一些边缘场景的 bug，不过我认为最大的变化是新增了对 data link 的支持！
 
 ## 什么是 data link？
 
-[Data link](/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt) 其实出现在 [Grafana](/oss/?pg=blog&plcmt=body-txt) 内部的多个位置。它让你从某个数据点链接到另一个地方，目标可以在 Grafana 内部，也可以在 Grafana 之外，比如新开一个浏览器标签页。最近的一个例子是 exemplar 支持——它在 [Grafana 7.4](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=blog&plcmt=body-txt) 中引入，并且[已经加到 Grafana Cloud](/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt) 里。
+[Data link](https://grafana.com/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt) 其实出现在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 内部的多个位置。它让你从某个数据点链接到另一个地方，目标可以在 Grafana 内部，也可以在 Grafana 之外，比如新开一个浏览器标签页。最近的一个例子是 exemplar 支持——它在 [Grafana 7.4](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=blog&plcmt=body-txt) 中引入，并且[已经加到 Grafana Cloud](https://grafana.com/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt) 里。
 
-它们可以配合 [time series panel](/docs/grafana/latest/visualizations/time-series/?pg=blog&plcmt=body-txt)、[stat panel](/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)、[gauge panel](/docs/grafana/latest/visualizations/gauge-panel/?pg=blog&plcmt=body-txt) 或 [bar gauge panel](/docs/grafana/latest/visualizations/bar-gauge-panel/?pg=blog&plcmt=body-txt) 使用。反过来，一些数据源本身就支持 data link，例如 [Elasticsearch](/docs/grafana/latest/datasources/elasticsearch/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#data-links?pg=blog&plcmt=body-txt) 和 [Grafana Loki](/docs/grafana/latest/datasources/loki/?pg=blog&plcmt=body-txt) 数据源插件。（Loki 把它叫作「[derived fields](/docs/grafana/latest/datasources/loki/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#derived-fields?pg=blog&plcmt=body-txt)」，因为中间要先做一层解析。）
+它们可以配合 [time series panel](https://grafana.com/docs/grafana/latest/visualizations/time-series/?pg=blog&plcmt=body-txt)、[stat panel](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)、[gauge panel](https://grafana.com/docs/grafana/latest/visualizations/gauge-panel/?pg=blog&plcmt=body-txt) 或 [bar gauge panel](https://grafana.com/docs/grafana/latest/visualizations/bar-gauge-panel/?pg=blog&plcmt=body-txt) 使用。反过来，一些数据源本身就支持 data link，例如 [Elasticsearch](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#data-links?pg=blog&plcmt=body-txt) 和 [Grafana Loki](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=blog&plcmt=body-txt) 数据源插件。（Loki 把它叫作「[derived fields](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#derived-fields?pg=blog&plcmt=body-txt)」，因为中间要先做一层解析。）
 
 ## 我会拿 data link 做什么？
 
 比方说你想点一下某条曲线或某个柱子，或者想把某个日志字段送到另一个工具里去。这正是 data link 的用武之地。
 
-这个特性最强大的用法之一，是在 Grafana 内部从日志跳到 trace，而且不丢失任何上下文。你可能已经知道，从 Grafana 7.0 起就可以把 Zipkin 或 Jaeger 这些 trace 后端加成数据源；Grafana 7.3 又加上了 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 这个 trace 后端数据源。于是你有三种可选的 trace 方案，都能在 Grafana 里跳转并可视化。
+这个特性最强大的用法之一，是在 Grafana 内部从日志跳到 trace，而且不丢失任何上下文。你可能已经知道，从 Grafana 7.0 起就可以把 Zipkin 或 Jaeger 这些 trace 后端加成数据源；Grafana 7.3 又加上了 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 这个 trace 后端数据源。于是你有三种可选的 trace 方案，都能在 Grafana 里跳转并可视化。
 
 ## 如何上手
 
@@ -42,7 +42,7 @@ Splunk 用户在 Grafana 里看日志，过去想追一条 trace 只能自己切
 
 假设你已经具备：
 
-- 配置了 Splunk 插件 v2.1.0 及以上的 Grafana Enterprise（如果暂时没有 Grafana Enterprise 许可，也可以通过 Grafana Cloud 使用 Splunk 插件。[立即注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=splunk)！）
+- 配置了 Splunk 插件 v2.1.0 及以上的 Grafana Enterprise（如果暂时没有 Grafana Enterprise 许可，也可以通过 Grafana Cloud 使用 Splunk 插件。[立即注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=splunk)！）
 - 已配置好一个 trace 后端数据源：Tempo、Jaeger 或 Zipkin
 - 应用代码已经插桩，会把 trace ID 打进日志
 
@@ -70,8 +70,7 @@ Splunk 数据源的配置项里，底部多了一个新区域。点 `Add` 之后
 
 **Zipkin：** Zipkin 后端同理。
 
-{{< figure src="/images/posts/grafana/592-the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces/01-log-to-trace.svg"
-    caption="同一个 Splunk 日志行里带三种 trace ID，data link 用正则把它们分别解析成标签，点击后按各自后端的方式加载同一条 trace。" >}}
+![同一个 Splunk 日志行里带三种 trace ID，data link 用正则把它们分别解析成标签，点击后按各自后端的方式加载同一条 trace。](/images/posts/grafana/592-the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces/01-log-to-trace.svg)
 
 ## 这有什么帮助？
 
@@ -79,7 +78,7 @@ Splunk 数据源的配置项里，底部多了一个新区域。点 `Add` 之后
 
 第一，它体现了 Grafana 的一个核心目标和优势：让数据民主化，让所有东西更容易在一个地方看到。你不再需要单独跳到 trace 后端、再重新建立上下文才能缩小到相关 trace，因此可以更快地排查、观测并解决问题。
 
-第二，如果你选择用 Grafana Tempo，帮助会更大。关于 Tempo 是什么，已经有一篇[非常棒的博文](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text)，也有[可点播的网络研讨会](/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=blog&plcmt=body-txt)。这里只结合本文给出几条要点：
+第二，如果你选择用 Grafana Tempo，帮助会更大。关于 Tempo 是什么，已经有一篇[非常棒的博文](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text)，也有[可点播的网络研讨会](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=blog&plcmt=body-txt)。这里只结合本文给出几条要点：
 
 - 现有的 trace 方案必须为 trace 建大索引（借助 Cassandra 或 Elasticsearch 之类的工具），才能让它们可被搜索。
 - 大索引很贵，所以把所有 trace 样本都存下来，成本可能高到不可行。
@@ -94,11 +93,11 @@ Splunk 数据源的配置项里，底部多了一个新区域。点 `Add` 之后
 
 ## 了解更多
 
-Splunk 插件的这些改进是对 trace 故事的一次很好的补充。如果你还没听说，在「指标 → trace」这一侧最近也有新进展，即 [Grafana 7.4](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#prometheus-exemplar-support?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt) 中对 Prometheus exemplar 的支持。
+Splunk 插件的这些改进是对 trace 故事的一次很好的补充。如果你还没听说，在「指标 → trace」这一侧最近也有新进展，即 [Grafana 7.4](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=the-splunk-plugin-for-grafana-now-supports-data-links-for-jumping-directly-from-logs-to-traces&plcmt=in-text#prometheus-exemplar-support?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](https://grafana.com/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt) 中对 Prometheus exemplar 的支持。
 
-要了解更多或开始使用 Splunk 数据源插件，可以阅读 [Splunk 解决方案页](/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)上的内容，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Splunk&pg=blog&plcmt=body-txt)。
+要了解更多或开始使用 Splunk 数据源插件，可以阅读 [Splunk 解决方案页](https://grafana.com/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)上的内容，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Splunk&pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——开始做可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=splunk)* *，不限指标、日志、trace 和用户数量，支持长期保留，并可使用一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——开始做可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=splunk)* *，不限指标、日志、trace 和用户数量，支持长期保留，并可使用一个 Enterprise 插件。*
 
 ---
 

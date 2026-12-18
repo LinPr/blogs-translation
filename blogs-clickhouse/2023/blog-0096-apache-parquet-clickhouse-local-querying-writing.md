@@ -34,7 +34,7 @@ Parquet 几乎无处不在，但大多数人对它的认识停在「一种列式
 
 示例中我们使用本地和 S3 上的 Parquet 文件，通过 [ClickHouse Local](https://clickhouse.com/blog/extracting-converting-querying-local-files-with-sql-clickhouse-local) 来查询它们。ClickHouse Local 是 ClickHouse 的一个易用版本，适合那些需要用 SQL 对本地与远端文件做快速处理、又不想装一整套数据库服务的开发者。它专为利用你笔记本或工作站的本地算力做数据分析而设计与优化，用户可以只用 SQL 查询、过滤、转换几乎任何格式的数据文件，不用写一行 Python 代码。关于这个工具能力的概览，我们推荐阅读最近这篇博文。最关键的一点是：ClickHouse Local 与 ClickHouse Server 共享同一套 Parquet 读写代码，所以这里的所有解释对两者都成立。
 
-{{< figure src="/images/posts/clickhouse/blog-0096-apache-parquet-clickhouse-local-querying-writing/01-compare.svg" caption="ClickHouse 读写 Parquet 的两组入口：读侧是 file() / s3() / s3Cluster() 三个表函数，写侧是 INSERT INTO FUNCTION、INTO OUTFILE 与 FORMAT 重定向；两侧共用同一套表函数抽象，但产出的文件体积并不一样。" >}}
+![ClickHouse 读写 Parquet 的两组入口：读侧是 file() / s3() / s3Cluster() 三个表函数，写侧是 INSERT INTO FUNCTION、INTO OUTFILE 与 FORMAT 重定向；两侧共用同一套表函数抽象，但产出的文件体积并不一样。](/images/posts/clickhouse/blog-0096-apache-parquet-clickhouse-local-querying-writing/01-compare.svg)
 
 ## 什么是 Parquet？
 

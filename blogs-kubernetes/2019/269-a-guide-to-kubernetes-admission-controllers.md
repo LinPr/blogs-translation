@@ -29,7 +29,7 @@ Kubernetes 大大提升了生产环境中后端集群的速度与可管理性。
 
 下图示意一个写请求进入 apiserver 后经过的准入链路：
 
-{{< figure src="/images/posts/kubernetes/269-a-guide-to-kubernetes-admission-controllers/01-admission-phases.svg" caption="准入控制的两个阶段：先由 mutating 控制器补默认值或改写对象，再由 validating 控制器校验最终形态，通过后才写入 etcd。" >}}
+![准入控制的两个阶段：先由 mutating 控制器补默认值或改写对象，再由 validating 控制器校验最终形态，通过后才写入 etcd。](/images/posts/kubernetes/269-a-guide-to-kubernetes-admission-controllers/01-admission-phases.svg)
 
 值得指出的是，Kubernetes 运行时的一些方面，很多用户以为它们是内置行为，实际上是由准入控制器管理的。例如，当一个 namespace 被删除、随后进入 `Terminating` 状态时，正是 [`NamespaceLifecycle`](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#namespacelifecycle) 准入控制器阻止了在此 namespace 中创建任何新对象。
 

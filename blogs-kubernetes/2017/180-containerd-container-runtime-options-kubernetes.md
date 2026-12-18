@@ -21,7 +21,7 @@
 
 ---
 
-*更新：Kubernetes 通过 `dockershim` 对 Docker 的支持现已废弃。更多信息请阅读[废弃公告](/blog/2020/12/08/kubernetes-1-20-release-announcement/#dockershim-deprecation)。你也可以通过专门的 [GitHub issue](https://github.com/kubernetes/kubernetes/issues/106917) 参与讨论。*
+*更新：Kubernetes 通过 `dockershim` 对 Docker 的支持现已废弃。更多信息请阅读[废弃公告](https://kubernetes.io/blog/2020/12/08/kubernetes-1-20-release-announcement/#dockershim-deprecation)。你也可以通过专门的 [GitHub issue](https://github.com/kubernetes/kubernetes/issues/106917) 参与讨论。*
 
 **容器运行时**（container runtime）是在节点上执行容器、管理容器镜像的软件。今天最广为人知的容器运行时是 [Docker](https://www.docker.com/)，但生态里还有别的选择，例如 [rkt](https://coreos.com/rkt/)、[containerd](https://containerd.io/) 和 [lxd](https://linuxcontainers.org/lxd/)。在生产环境的 Kubernetes 里，Docker 是迄今为止最常见的容器运行时，但 Docker 那个更小的「后代」——containerd——可能是个更好的选择。这篇文章讲的就是如何把 containerd 用在 Kubernetes 上。
 
@@ -51,8 +51,7 @@ Containerd 的范围比 Docker 小得多，它提供 golang 客户端 API，更�
 
 与当前的 Docker CRI 实现（[dockershim](https://github.com/kubernetes/kubernetes/tree/master/pkg/kubelet/dockershim)）相比，cri-containerd 消除了栈中多余的一跳，让整个栈更稳定、更高效。
 
-{{< figure src="/images/posts/kubernetes/180-containerd-container-runtime-options-kubernetes/01-cri-stack-compare.svg"
-    caption="两条 CRI 实现路径：dockershim 要经过 dockerd 再落到 containerd，cri-containerd 直接对接 containerd，少一层转发。" >}}
+![两条 CRI 实现路径：dockershim 要经过 dockerd 再落到 containerd，cri-containerd 直接对接 containerd，少一层转发。](/images/posts/kubernetes/180-containerd-container-runtime-options-kubernetes/01-cri-stack-compare.svg)
 
 ## 架构
 
@@ -70,8 +69,7 @@ Cri-containerd 用 containerd 管理完整的容器生命周期与所有容器�
 
 走完这些步骤，一个 Pod 及其对应的应用容器就创建并运行起来了。
 
-{{< figure src="/images/posts/kubernetes/180-containerd-container-runtime-options-kubernetes/02-pod-create-path.svg"
-    caption="Pod 创建时的调用链：Kubelet 只认 CRI，cri-containerd 负责翻译成 containerd 请求，最后由 runc 真正拉起进程。" >}}
+![Pod 创建时的调用链：Kubelet 只认 CRI，cri-containerd 负责翻译成 containerd 请求，最后由 runc 真正拉起进程。](/images/posts/kubernetes/180-containerd-container-runtime-options-kubernetes/02-pod-create-path.svg)
 
 > 💡 **译注**：这里值得讲清「为什么是 CRI，而不是直接调 Docker API」。Docker 的 API 语义单位是 **container**，而 Kubernetes 的调度、网络、存储单位是 **Pod**——一个 Pod 里的多个容器要共享 network namespace 和 cgroups。为了让这层语义对得上，CRI 特意把 Pod 抽象成 `PodSandbox`：先创建一个 pause 容器占住 namespace，再把业务容器「塞」进去。同时 CRI 把 image service 和 runtime service 拆成两个独立接口，这样镜像拉取可以独立限流、独立重试，也允许不同运行时复用同一套镜像服务。正因为有这层抽象，dockershim 才能被整体替换掉，而 Kubelet 侧一行代码都不用改。
 
@@ -108,7 +106,7 @@ Cri-containerd v1.0.0-alpha.0 于 2017 年 9 月 25 日发布。
 - 易用性：
 
   - 改进 [*crictl*](https://github.com/kubernetes-incubator/cri-tools/blob/master/docs/crictl.md) 的用户体验。Crictl 是一个适用于所有 CRI 容器运行时的便携命令行工具，目标是让调试和开发场景用起来更顺手。
-  - 把 cri-containerd 集成进 [*kube-up.sh*](/docs/getting-started-guides/gce/)，帮助用户用 cri-containerd 加 containerd 拉起生产级的 Kubernetes 集群。
+  - 把 cri-containerd 集成进 [*kube-up.sh*](https://kubernetes.io/docs/getting-started-guides/gce/)，帮助用户用 cri-containerd 加 containerd 拉起生产级的 Kubernetes 集群。
   - 改进面向用户和管理员的文档。
 
 计划在 2017 年底发布 v1.0.0-beta.0。

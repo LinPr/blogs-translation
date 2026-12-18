@@ -94,7 +94,7 @@ metrics-server 通过 kubelet summary 等接口获取节点与 Pod 的资源使�
 
 下图是把 requests / limits 一路落到 cgroup 的调用链，理解它有助于判断每个组件各自需要改什么：
 
-{{< figure src="/images/posts/cncf/443-embracing-cgroup-v2-best-practices-for-migrating-kubernetes-clusters-to-almalinux/01-runtime-chain.svg" caption="kubelet 通过 CRI 调 containerd，containerd 经 OCI 调 runc，runc 以 systemd cgroup driver 请求 systemd 创建并委托 cgroup 子树，最终由内核执行限额。" >}}
+![kubelet 通过 CRI 调 containerd，containerd 经 OCI 调 runc，runc 以 systemd cgroup driver 请求 systemd 创建并委托 cgroup 子树，最终由内核执行限额。](/images/posts/cncf/443-embracing-cgroup-v2-best-practices-for-migrating-kubernetes-clusters-to-almalinux/01-runtime-chain.svg)
 
 #### Systemd 与 Cilium 的配合
 

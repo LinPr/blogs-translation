@@ -21,7 +21,7 @@
 
 ---
 
-但最大的一件事是 [VictoriaTraces 在 VictoriaMetrics Cloud 上线](/blog/announcing-victoriatraces-in-cloud/)。终于，我们可以提供一套完整的托管可观测性栈：metrics、logs 与 traces。我们运维，你使用。
+但最大的一件事是 [VictoriaTraces 在 VictoriaMetrics Cloud 上线](https://victoriametrics.com/blog/announcing-victoriatraces-in-cloud/)。终于，我们可以提供一套完整的托管可观测性栈：metrics、logs 与 traces。我们运维，你使用。
 
 本次生态更新包括：
 
@@ -194,13 +194,13 @@ VictoriaTraces 现在自带内置的 Trace Explorer UI
 
 > 💡 **译注**：文中「LTS 版本」在 VictoriaLogs 这类自研存储上的含义，与一般软件不同：它承诺的不仅是 patch 修复，还包括**数据格式与 API 的稳定窗口**——企业版用户在 12 个月内可以放心升级而无需担心存储格式迁移或 LogsQL 行为变化。这也是为什么本文特意把 v1.52.1 与 v1.53.0 分开发布：前者进 LTS 分支只收安全与关键修复，后者继续吸收新特性。规划升级路径时，把「功能跟进线」与「LTS 稳定线」当成两条并行轨道会更清晰。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vmestimator](/blog/tags/vmestimator/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [victoriatraces](/blog/tags/victoriatraces/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [observability](/blog/tags/observability/)
-- [new features](/blog/tags/new-features/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vmestimator](https://victoriametrics.com/blog/tags/vmestimator/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [victoriatraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [new features](https://victoriametrics.com/blog/tags/new-features/)
 
 ---
 

@@ -218,8 +218,7 @@ rate(cassandra_ClientRequest_Read_Latency_Count{host=~\"$host\"}[$__rate_interva
 
 把上面这些步骤串起来，单条查询的转换就是一条固定的链路：
 
-{{< figure src="/images/posts/cncf/333-open-source-metrics-monitoring-with-prometheus-influxdb-and-grafana/02-query-conversion.svg"
-    caption="单条查询的转换步骤：先把离散的 JSON 字段重新拼成一条 InfluxQL，再用正则捕获组抽出指标名、label 和聚合，最后按映射表拼成 PromQL 表达式。" >}}
+![单条查询的转换步骤：先把离散的 JSON 字段重新拼成一条 InfluxQL，再用正则捕获组抽出指标名、label 和聚合，最后按映射表拼成 PromQL 表达式。](/images/posts/cncf/333-open-source-metrics-monitoring-with-prometheus-influxdb-and-grafana/02-query-conversion.svg)
 
 ## 导入、处理、导出仪表盘的可插拔方案
 
@@ -229,8 +228,7 @@ rate(cassandra_ClientRequest_Read_Latency_Count{host=~\"$host\"}[$__rate_interva
 
 整套工具的三段式结构如下：
 
-{{< figure src="/images/posts/cncf/333-open-source-metrics-monitoring-with-prometheus-influxdb-and-grafana/01-pipeline.svg"
-    caption="转换工具的处理流水线：importer 取回仪表盘 JSON，processor 改写指标名，exporter 把结果推到目标 Grafana 或本地目录；三段都可替换、可单独配置。" >}}
+![转换工具的处理流水线：importer 取回仪表盘 JSON，processor 改写指标名，exporter 把结果推到目标 Grafana 或本地目录；三段都可替换、可单独配置。](/images/posts/cncf/333-open-source-metrics-monitoring-with-prometheus-influxdb-and-grafana/01-pipeline.svg)
 
 ### 示例配置
 

@@ -21,15 +21,15 @@
 
 ---
 
-得益于我们与 Amazon CloudWatch、Amazon Data Firehose 的[新集成](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt)，你现在可以把指标以近实时方式流式导入 Grafana Cloud 中的 [AWS Observability app](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/?pg=blog&plcmt=body-txt)。我们已经在内部使用它，发现它不仅更易运维，而且至少省钱 10 倍。
+得益于我们与 Amazon CloudWatch、Amazon Data Firehose 的[新集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt)，你现在可以把指标以近实时方式流式导入 Grafana Cloud 中的 [AWS Observability app](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/?pg=blog&plcmt=body-txt)。我们已经在内部使用它，发现它不仅更易运维，而且至少省钱 10 倍。
 
 本文将解释这个新集成如何工作，以及你今天就能怎么用起来。
 
 ## Push——而不是 pull——换来安心
 
-我们的方案基于 [CloudWatch Metric Streams](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt)，它把指标通过一条 Data Firehose 投递流（delivery stream）输送到我们自定义的 HTTP endpoint。对大多数用例来说，这是对 AWS Observability app 中另一种采集方式（按固定间隔从 AWS pull 指标）的升级。
+我们的方案基于 [CloudWatch Metric Streams](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt)，它把指标通过一条 Data Firehose 投递流（delivery stream）输送到我们自定义的 HTTP endpoint。对大多数用例来说，这是对 AWS Observability app 中另一种采集方式（按固定间隔从 AWS pull 指标）的升级。
 
-这个设计的优点是：它只需要在 AWS 侧定义好资源、在 Grafana Cloud 侧提供凭证。而且由于全都是托管基础设施，相比自己跑一个 [Grafana Alloy](/products/cloud/?pg=blog&plcmt=body-txt) 实例，运维负担极小。
+这个设计的优点是：它只需要在 AWS 侧定义好资源、在 Grafana Cloud 侧提供凭证。而且由于全都是托管基础设施，相比自己跑一个 [Grafana Alloy](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 实例，运维负担极小。
 
 下图示意这个过程如何运作：
 
@@ -69,7 +69,7 @@
 
 我们内部一直在用 CloudWatch Metric Streams 观测自己的 AWS 资源，发现它比旧的 scrape job 至少省钱 10 倍。原因是 **Amazon Data Firehose 的操作费用低于 Amazon CloudWatch API 调用费用**。
 
-我们用的是[配置指南](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt#configure-metric-streams-with-terraform)里描述的那套 Terraform 脚本。
+我们用的是[配置指南](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt#configure-metric-streams-with-terraform)里描述的那套 Terraform 脚本。
 
 这些脚本会：
 
@@ -90,7 +90,7 @@ pull 式 scrape job 默认每 5 分钟向 CloudWatch 查询一次新指标。这
 
 AWS resource metadata scrape job 在 Grafana Cloud 中配置并运行，它会为你的 AWS 资源生成 info metrics，把元数据作为 label 携带。这些 label 之后可以在摄取时用来丰富流式 AWS 指标，附带关联资源的 ARN 与 tags。
 
-按照我们的[配置指南](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt#configure-an-aws-resource-metadata-scrape-job-in-terraform)，为每个你正在流式摄取指标的 AWS 账号、以及你需要的所有 region，各配置一个 AWS resource metadata scrape job。我们建议把这个 scrape job 配置成与你为 metric stream 配置的那一组 AWS namespace 相同的集合。这样你才能最大限度发挥流式指标的价值。
+按照我们的[配置指南](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/config-cw-metric-streams/?pg=blog&plcmt=body-txt#configure-an-aws-resource-metadata-scrape-job-in-terraform)，为每个你正在流式摄取指标的 AWS 账号、以及你需要的所有 region，各配置一个 AWS resource metadata scrape job。我们建议把这个 scrape job 配置成与你为 metric stream 配置的那一组 AWS namespace 相同的集合。这样你才能最大限度发挥流式指标的价值。
 
 ### 迁移，以及什么时候该继续用 scrape job
 
@@ -102,7 +102,7 @@ AWS resource metadata scrape job 在 Grafana Cloud 中配置并运行，它会�
 
 通过这次更新，我们已经达到了与 CloudWatch scrape job 的功能对等，但我们的计划不止于此。未来，我们打算提供一些配置指标摄取体验的方式。其中一项功能是能够选择 resource metadata 中哪些 tag 被附加到流式指标上。另一项是能够对流式指标的 label 应用 Prometheus relabel 规则。
 
-同时，也欢迎看看我们自去年推出 AWS Observability app 以来做的其他一些改进，包括[支持流式日志](/blog/2024/05/07/logs-with-firehose-cost-effective-aws-log-streaming-to-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)与[以代码方式管理该 app](/blog/2025/06/24/grafana-cloud-manage-the-aws-observability-app-as-code-with-terraform/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)。我们还将可观测性方案扩展到了 [Google Cloud](/blog/2025/02/11/monitor-google-cloud-simplify-and-centralize-your-cloud-provider-observability-with-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text) 与 [Microsoft Azure](/blog/2025/02/26/monitor-microsoft-azure-in-grafana-cloud-simplify-and-centralize-your-cloud-provider-observability-with-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)，给你一个统一的枢纽来监控所有云厂商资源。
+同时，也欢迎看看我们自去年推出 AWS Observability app 以来做的其他一些改进，包括[支持流式日志](https://grafana.com/blog/2024/05/07/logs-with-firehose-cost-effective-aws-log-streaming-to-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)与[以代码方式管理该 app](https://grafana.com/blog/2025/06/24/grafana-cloud-manage-the-aws-observability-app-as-code-with-terraform/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)。我们还将可观测性方案扩展到了 [Google Cloud](https://grafana.com/blog/2025/02/11/monitor-google-cloud-simplify-and-centralize-your-cloud-provider-observability-with-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text) 与 [Microsoft Azure](https://grafana.com/blog/2025/02/26/monitor-microsoft-azure-in-grafana-cloud-simplify-and-centralize-your-cloud-provider-observability-with-grafana-cloud/?pg=aws-metric-ingestion-for-less-save-money-and-get-near-real-time-stream-into-grafana-cloud&plcmt=in-text)，给你一个统一的枢纽来监控所有云厂商资源。
 
 > 💡 **译注**：**「省 10 倍」的根因是计费模型差异，而不是技术更先进，这一点非常值得掰清**。`GetMetricData` / `GetMetricStatistics` 这类 **CloudWatch API 调用是按"请求数 × 指标数 × 数据点"计费的**，而 pull 模式下你每 5 分钟就要对所有 namespace 的所有指标拉一遍——**拉取频率越高、指标越多，费用线性上升**。而 **Data Firehose 是按"写入的数据量（GB）"计费**的，还有相当宽裕的免费额度。**关键差别在于：pull 模式下你付出的是"查询"成本，push 模式下你付出的是"传输"成本**，而在可观测性这个场景里，数据的体量远小于查询的次数×维度。**这也是为什么文中强调「Firehose 操作费用低于 CloudWatch API 调用费用」**——它说的是计费维度不同，不是说 Firehose 更便宜。**对你的实践含义**：如果你在 AWS 上可观测性账单偏高，先算清楚钱花在 API 调用上还是数据传输上；如果是前者，push 式集成几乎一定能省下大头。
 

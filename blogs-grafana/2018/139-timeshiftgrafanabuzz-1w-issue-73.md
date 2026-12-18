@@ -91,7 +91,7 @@ Kentik Connect Pro app 本周更新，以更好地展示 API 错误。详情与�
 
 2018 年的 TimeShift 到此收官。希望你喜欢我们的周报。2019 年你想在这里看到什么？发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_73&pg=timeshiftgrafanabuzz-1w-issue-73&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_73&pg=timeshiftgrafanabuzz-1w-issue-73&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_73&pg=timeshiftgrafanabuzz-1w-issue-73&plcmt=in-text)。
 
 > 💡 **译注**：这两条修复都指向同一个工程痛点——**配置的可重复性**。「同名数据源无法新建（#14467）」的根源在于数据源名称曾被当作唯一标识，于是删掉一个数据源后想用同样的名字重建会被拦住；这类「名字即主键」的设计在 Terraform/Ansible 这类声明式运维脚本里最容易踩，脚本跑第二遍就失败。「OAuth 自动登录改用环境变量（#14435）」则把原本只能落在 `grafana.ini` 里的开关搬到了环境变量上（命名沿用 Grafana 的 `GF_` 前缀约定），使容器与 Kubernetes 部署不必再维护配置文件模板。两条合起来看，都是让「同一份配置能在任何环境下重建」。
 

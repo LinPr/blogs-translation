@@ -121,8 +121,7 @@ pass: 0, fail: 1, warn: 0, error: 0, skip: 2
 
 下图展示了 Kyverno 在请求路径上的位置 — 策略是在对象落库前、由 admission webhook 求值的：
 
-{{< figure src="/images/posts/cncf/329-my-first-experience-with-kyverno/01-admission-flow.svg"
-    caption="Kyverno 的准入拦截链路：API Server 在 admission 阶段回调 Kyverno webhook，规则不通过则整个请求被拒，同时由 background 扫描生成 PolicyReport。" >}}
+![Kyverno 的准入拦截链路：API Server 在 admission 阶段回调 Kyverno webhook，规则不通过则整个请求被拒，同时由 background 扫描生成 PolicyReport。](/images/posts/cncf/329-my-first-experience-with-kyverno/01-admission-flow.svg)
 
 > 💡 **译注**：为什么「拦住请求」比「事后告警」更有价值？因为进入 etcd 的对象会立刻被控制器消费——`Deployment` 一旦落库，ReplicaSet 和 Pod 就开始创建，此时再补救意味着要清理已经跑起来的负载。准入阶段拦截相当于把校验点前移到「写操作提交之前」，代价是 webhook 必须高可用：Kyverno 不可用会直接阻塞集群的写路径，所以它默认以 `failurePolicy` 和独立命名空间的形式部署。
 

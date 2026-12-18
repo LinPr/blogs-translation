@@ -106,7 +106,7 @@
 
 ![基于实时数据仓库的现代数据栈](https://clickhouse.com/uploads/unbundling_02_b261708864.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0873-the-unbundling-of-the-cloud-data-warehouse/01-flow.svg" caption="两种数据栈的分工差异：传统云数仓承担了它并不擅长的交互式负载，实时数据仓库则把交互式查询留在近实时层，仅把冷数据下沉到湖或归档。" >}}
+![两种数据栈的分工差异：传统云数仓承担了它并不擅长的交互式负载，实时数据仓库则把交互式查询留在近实时层，仅把冷数据下沉到湖或归档。](/images/posts/clickhouse/blog-0873-the-unbundling-of-the-cloud-data-warehouse/01-flow.svg)
 
 ## 云数据仓库的解绑
 
@@ -143,9 +143,9 @@
 
 ## ClickHouse 作为实时数据仓库
 
-这些正是我们构建 [ClickHouse Cloud](/cloud?loc=unbundling-blog) 时所依据的要求，因此它在实时应用中比传统数据仓库快出数量级。
+这些正是我们构建 [ClickHouse Cloud](https://clickhouse.com/cloud?loc=unbundling-blog) 时所依据的要求，因此它在实时应用中比传统数据仓库快出数量级。
 
-ClickHouse Cloud 基于 [ClickHouse](/clickhouse?loc=unbundling-blog) 构建，后者目前被视为最流行的开源实时分析数据库。自 2016 年开源以来，它在各类用例与行业垂直领域获得了广泛采用。
+ClickHouse Cloud 基于 [ClickHouse](https://clickhouse.com/clickhouse?loc=unbundling-blog) 构建，后者目前被视为最流行的开源实时分析数据库。自 2016 年开源以来，它在各类用例与行业垂直领域获得了广泛采用。
 
 ![Star 数曲线](https://clickhouse.com/uploads/unbundling_05_0a743d4dc3.png)
 
@@ -167,11 +167,11 @@ ClickHouse Cloud 在这些基础之上做了扩展。它让用户和管理员能
 
 要了解 ClickHouse 在这些用例中如何被采用，请参阅：
 
-- [ClickHouse 作为实时分析的后端数据库](/use-cases/real-time-analytics?loc=unbundling-blog)
-- [ClickHouse 作为 Snowflake 的替代方案](/comparison/snowflake?loc=unbundling-blog?loc=unbundling-blog)
-- [ClickHouse 作为 Redshift 的替代方案](/comparison/redshift?loc=unbundling-blog)
-- [ClickHouse 作为 BigQuery 的替代方案](/comparison/bigquery?loc=unbundling-blog)
-- [ClickHouse 作为构建机器学习应用的平台](/use-cases/machine-learning-and-data-science?loc=unbundling-blog)
+- [ClickHouse 作为实时分析的后端数据库](https://clickhouse.com/use-cases/real-time-analytics?loc=unbundling-blog)
+- [ClickHouse 作为 Snowflake 的替代方案](https://clickhouse.com/comparison/snowflake?loc=unbundling-blog?loc=unbundling-blog)
+- [ClickHouse 作为 Redshift 的替代方案](https://clickhouse.com/comparison/redshift?loc=unbundling-blog)
+- [ClickHouse 作为 BigQuery 的替代方案](https://clickhouse.com/comparison/bigquery?loc=unbundling-blog)
+- [ClickHouse 作为构建机器学习应用的平台](https://clickhouse.com/use-cases/machine-learning-and-data-science?loc=unbundling-blog)
 
 ## 总结
 

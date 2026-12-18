@@ -21,7 +21,7 @@
 
 ---
 
-许多工程师逃不开这种「值班生活（On-Call Life）」，Grafana Labs 的工程师也不例外。正因如此，我们一直在通过 [Grafana OnCall](/products/cloud/oncall/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text) 这一值班管理工具，持续改善值班工程师的生活质量。我们的最新成果？Grafana OnCall 移动应用，现已在 [Google Play](https://play.google.com/store/apps/details?id=com.grafana.oncall.prod&referrer=utm_source%3Dblogpost%26utm_medium%3Dblog%26utm_campaign%3Dga_launch) 与 [Apple App Store](https://apps.apple.com/app/apple-store/id1669759048?pt=125902855&ct=ga_launch_blogpost&mt=8) 上架。新的 OnCall 移动应用基于开源 Flutter 框架构建，为值班管理提供个性化的移动体验，并与 Grafana OnCall OSS 或 Grafana Cloud 中的 Grafana OnCall 无缝集成。
+许多工程师逃不开这种「值班生活（On-Call Life）」，Grafana Labs 的工程师也不例外。正因如此，我们一直在通过 [Grafana OnCall](https://grafana.com/products/cloud/oncall/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text) 这一值班管理工具，持续改善值班工程师的生活质量。我们的最新成果？Grafana OnCall 移动应用，现已在 [Google Play](https://play.google.com/store/apps/details?id=com.grafana.oncall.prod&referrer=utm_source%3Dblogpost%26utm_medium%3Dblog%26utm_campaign%3Dga_launch) 与 [Apple App Store](https://apps.apple.com/app/apple-store/id1669759048?pt=125902855&ct=ga_launch_blogpost&mt=8) 上架。新的 OnCall 移动应用基于开源 Flutter 框架构建，为值班管理提供个性化的移动体验，并与 Grafana OnCall OSS 或 Grafana Cloud 中的 Grafana OnCall 无缝集成。
 
 所以，虽然很遗憾我们*无法*阻止事故在随机时刻发生，但我们*可以*改善你的值班体验：接收与管理告警、配置通知策略、解决告警组、查看值班日历——全部都能在手机上顺手完成。
 
@@ -62,7 +62,7 @@ Grafana OnCall 移动应用与 Grafana OnCall 完全集成，包括 OSS 版与 G
 
 ## 在勿扰模式下也能收到关键告警
 
-一个有趣的事实：OnCall 移动应用最初是一个 [Grafana Labs 黑客松项目](/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text)，起因是某位工程师睡得太沉。结果就是，他值班时会把手机静音关掉睡觉，以免错过升级告警——这让他妻子很崩溃，整夜听着各种通知音。催生这个应用的另一个主要原因？用户发现，手机处于勿扰（DND）模式时，与升级相关的电话会被拦截。
+一个有趣的事实：OnCall 移动应用最初是一个 [Grafana Labs 黑客松项目](https://grafana.com/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text)，起因是某位工程师睡得太沉。结果就是，他值班时会把手机静音关掉睡觉，以免错过升级告警——这让他妻子很崩溃，整夜听着各种通知音。催生这个应用的另一个主要原因？用户发现，手机处于勿扰（DND）模式时，与升级相关的电话会被拦截。
 
 OnCall 移动应用的设计目标是**配合**而非对抗你设备的 DND 模式。对于关键告警，你可以配置 OnCall 移动应用穿透 DND，同时不影响你对其他通知的设置（即不会开始收到其他应用的消息）。同样，你可以专门为重要与默认告警组覆盖音量。这消除了错过关键通知的担忧，同时保留你设备上的个人偏好。
 
@@ -78,7 +78,7 @@ OnCall 移动应用的设计目标是**配合**而非对抗你设备的 DND 模�
 
 ## 今天就下载 Grafana OnCall 移动应用
 
-Grafana OnCall 移动应用旨在为值班工程师提供无缝体验。未来，我们计划增加按需值班报告能力（你最近这次值班期间到底收到了*多少*条告警？）、在移动端覆盖或交换班次，以及与 Grafana Cloud 上 [Grafana IRM](/products/cloud/irm/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text) 工具更深的集成。
+Grafana OnCall 移动应用旨在为值班工程师提供无缝体验。未来，我们计划增加按需值班报告能力（你最近这次值班期间到底收到了*多少*条告警？）、在移动端覆盖或交换班次，以及与 Grafana Cloud 上 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text) 工具更深的集成。
 
 *你今天就可以下载 Grafana OnCall 移动应用*。如果你希望帮助我们塑造这款应用的未来，并在新功能发布时第一时间体验，我们鼓励你注册我们的*公开测试版*。你的宝贵反馈将帮助我们改进与完善应用，更好地服务值班专业人员的需求。
 
@@ -86,9 +86,9 @@ Android 用户在 Google Play 上，可以[在应用商店中](https://play.goog
 
 iOS 用户在 Apple App Store 上，可以下载[稳定版](https://apps.apple.com/app/apple-store/id1669759048?pt=125902855&ct=ga_launch_blogpost&mt=8)或注册[测试版](https://testflight.apple.com/join/mGMAjYml)（注册并遵循说明操作）。
 
-想了解更多并开始使用，请查看我们详尽的 [Grafana OnCall 移动应用文档](/docs/oncall/latest/mobile-app/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text)，并在 [Grafana OnCall GitHub 仓库](https://github.com/grafana/oncall)留下你的反馈或问题。
+想了解更多并开始使用，请查看我们详尽的 [Grafana OnCall 移动应用文档](https://grafana.com/docs/oncall/latest/mobile-app/?pg=on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app&plcmt=in-text)，并在 [Grafana OnCall GitHub 仓库](https://github.com/grafana/oncall)留下你的反馈或问题。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

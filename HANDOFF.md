@@ -108,7 +108,7 @@ PY
 - 正文至少 1 条 `> 💡 **译注**：…`
 - 图**按需**：讲架构 / 数据流 / 组件连接 / 决策流程时画；公告、活动、访谈、观点类不画
 - 图用 `tools/diagrams/kit.py` 生成（`flow` / `layers` / `compare` / `fanout` / `loop_flow` / `timeline`），
-  路径 `site/static/images/posts/<section>/<slug>/NN-xxx.svg`，
+  路径 `images/posts/<section>/<slug>/NN-xxx.svg`，
   正文用 `{{< figure src="/images/posts/..." caption="…" >}}` 引用
 - **画了图就必须在正文引用**，否则 `verify_batch.py` 判硬伤
 - 正文里的伪标签（如 `<service>`）要写成行内代码，否则 Hugo 当 HTML 处理

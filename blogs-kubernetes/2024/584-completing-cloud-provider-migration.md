@@ -37,14 +37,13 @@
 
 下图是四个子系统与它们各自接管的 in-tree 职责：
 
-{{< figure src="/images/posts/kubernetes/584-completing-cloud-provider-migration/01-subsystems.svg"
-    caption="in-tree 云厂商代码从核心仓库移除后，节点初始化与负载均衡、控制面到节点的代理、镜像仓库凭证、卷存储四块能力分别由外部子系统接管。" >}}
+![in-tree 云厂商代码从核心仓库移除后，节点初始化与负载均衡、控制面到节点的代理、镜像仓库凭证、卷存储四块能力分别由外部子系统接管。](/images/posts/kubernetes/584-completing-cloud-provider-migration/01-subsystems.svg)
 
 ### Cloud controller manager
 
 cloud controller manager 是这项工作中引入的第一个外部组件，它取代了 kube-controller-manager 和 kubelet 中直接与云 API 交互的功能。这个关键组件负责节点的初始化：为节点打上标明其所处云区域（region）和可用区（zone）的元数据标签，以及只有云厂商才知道的 IP 地址。此外，它还运行 service controller，负责为 `LoadBalancer` 类型的 Service 创建云负载均衡器。
 
-想了解更多，请阅读 Kubernetes 文档中的 [Cloud Controller Manager](/docs/concepts/architecture/cloud-controller/)。
+想了解更多，请阅读 Kubernetes 文档中的 [Cloud Controller Manager](https://kubernetes.io/docs/concepts/architecture/cloud-controller/)。
 
 ### API server network proxy
 
@@ -60,7 +59,7 @@ Kubelet 凭证提供者插件的开发目的是取代 kubelet 中为 Google Clou
 
 凭证提供者插件机制于 2019 年引入，它为 kubelet 提供了一个通用的扩展点：执行插件二进制文件，由这些插件动态地为托管在各种云上的镜像提供凭证。这种可扩展性把 kubelet 获取短期 token 的能力扩展到了最初那三家云厂商之外。
 
-想了解更多，请阅读[为经过认证的镜像拉取配置 kubelet 凭证提供者](/docs/concepts/containers/images/#kubelet-credential-provider)。
+想了解更多，请阅读[为经过认证的镜像拉取配置 kubelet 凭证提供者](https://kubernetes.io/docs/concepts/containers/images/#kubelet-credential-provider)。
 
 ### 存储插件从 in-tree 迁移到 CSI
 
@@ -78,7 +77,7 @@ Container Storage Interface（CSI）是一个用于在 Kubernetes 及其他容�
 
 在规划所有这些新特性、工具和框架的同时，SIG Cloud Provider 并没有忘记天平的另一端：测试。SIG 未来活动的另一个重点是改进云控制器测试以覆盖更多 provider。这项工作的最终目标是建立一个尽可能覆盖更多 provider 的测试框架，从而让 Kubernetes 社区对自己的 Kubernetes 环境有最高程度的信心。
 
-如果你使用的 Kubernetes 版本低于 v1.29 且尚未迁移到外部云厂商，我们建议看看之前那篇博客 [Kubernetes 1.29：云厂商集成现在是独立组件](/blog/2023/12/14/cloud-provider-integration-changes/)。它详细说明了我们做的改动，并给出了迁移到外部 provider 的指引。从 v1.31 开始，in-tree 云厂商将被永久禁用，并从核心 Kubernetes 组件中移除。
+如果你使用的 Kubernetes 版本低于 v1.29 且尚未迁移到外部云厂商，我们建议看看之前那篇博客 [Kubernetes 1.29：云厂商集成现在是独立组件](https://kubernetes.io/blog/2023/12/14/cloud-provider-integration-changes/)。它详细说明了我们做的改动，并给出了迁移到外部 provider 的指引。从 v1.31 开始，in-tree 云厂商将被永久禁用，并从核心 Kubernetes 组件中移除。
 
 如果你有兴趣贡献，欢迎来参加我们的[双周 SIG 会议](https://github.com/kubernetes/community/tree/master/sig-cloud-provider#meetings)！
 

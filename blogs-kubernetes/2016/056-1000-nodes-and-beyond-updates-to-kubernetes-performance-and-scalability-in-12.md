@@ -21,7 +21,7 @@
 
 ---
 
-***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](/blog/2016/03/five-days-of-kubernetes-12)的第一篇。*
+***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第一篇。*
 
 我们很高兴地宣布，随着 [1.2 版本的发布](https://kubernetes.io/blog/2016/03/kubernetes-1-2-even-more-performance-upgrades-plus-easier-application-deployment-and-management)，Kubernetes 现在支持 1000 节点的集群，并且大多数 API 操作的 99 分位尾延迟降低了 80%。这意味着仅用六个月，我们把整体规模提升了 10 倍，同时保持了良好的用户体验——99 分位的 Pod 启动时间小于 3 秒，大多数 API 操作的 99 分位延迟是几十毫秒（例外是 LIST 操作，在超大集群里需要几百毫秒）。
 
@@ -42,7 +42,7 @@
 
 ### 面向用户级抽象对象的 API 响应性[2](https://www.blogger.com/blogger.g?blogID=112706738355446097#2)
 
-Kubernetes 为用户提供高层抽象来表达他们的应用。例如 ReplicationController 就是「一组 [pod](/docs/user-guide/pods/)」的抽象。列出所有 ReplicationController，或者列出某个 ReplicationController 下的所有 pod，是非常常见的用法。反过来，几乎没有人会想列出系统里所有 pod——举例来说，30000 个 pod（1000 节点、每节点 30 个 pod）大约对应 150MB 数据（约 5kB/pod × 30k pods）。所以这项测试使用 ReplicationController。
+Kubernetes 为用户提供高层抽象来表达他们的应用。例如 ReplicationController 就是「一组 [pod](https://kubernetes.io/docs/user-guide/pods/)」的抽象。列出所有 ReplicationController，或者列出某个 ReplicationController 下的所有 pod，是非常常见的用法。反过来，几乎没有人会想列出系统里所有 pod——举例来说，30000 个 pod（1000 节点、每节点 30 个 pod）大约对应 150MB 数据（约 5kB/pod × 30k pods）。所以这项测试使用 ReplicationController。
 
 对这项测试（假设 N 是集群节点数），我们会：
 
@@ -94,7 +94,7 @@ LIST 操作我们单独呈现，因为这类延迟明显更高。注意这期间
 
 下图示意读缓存带来的变化——读请求不再穿透到 etcd：
 
-{{< figure src="/images/posts/kubernetes/056-1000-nodes-and-beyond-updates-to-kubernetes-performance-and-scalability-in-12/01-read-cache.svg" caption="1.2 在 apiserver 内部加了一层内存读缓存，缓存由后台 watch etcd 持续刷新；能容忍数十毫秒滞后的读请求全部由缓存服务，etcd 的负载随之下降。" >}}
+![1.2 在 apiserver 内部加了一层内存读缓存，缓存由后台 watch etcd 持续刷新；能容忍数十毫秒滞后的读请求全部由缓存服务，etcd 的负载随之下降。](/images/posts/kubernetes/056-1000-nodes-and-beyond-updates-to-kubernetes-performance-and-scalability-in-12/01-read-cache.svg)
 
 - \_ **在 API server 层引入「读缓存」** \_
   （<https://github.com/kubernetes/kubernetes/issues/15945> ）
@@ -115,7 +115,7 @@ Kubelet（Kubernetes 的节点代理）为每个 pod 维护一个 worker 线程�
 
 下图示意轮询被收敛成单点之后的数据流：
 
-{{< figure src="/images/posts/kubernetes/056-1000-nodes-and-beyond-updates-to-kubernetes-performance-and-scalability-in-12/02-pleg.svg" caption="1.1 之前每个 pod worker 各自轮询 Docker，密度一高就把运行时打爆；PLEG 把轮询收敛到单一组件，再以事件形式广播给各 worker。" >}}
+![1.1 之前每个 pod worker 各自轮询 Docker，密度一高就把运行时打爆；PLEG 把轮询收敛到单一组件，再以事件形式广播给各 worker。](/images/posts/kubernetes/056-1000-nodes-and-beyond-updates-to-kubernetes-performance-and-scalability-in-12/02-pleg.svg)
 
 - **提升调度器吞吐**：来自 CoreOS 的社区成员 Hongchao Deng 和 Xiang Li 深入 Kubernetes 调度器，在不牺牲准确性或灵活性的前提下大幅提升吞吐——他们把调度 30000 个 pod 的总耗时缩短了近 1400%！他们如何切入这个问题，可以看这篇很棒的博文：<https://coreos.com/blog/improving-kubernetes-scheduler-performance.html>
 - **更高效的 JSON 解析器**：Go 标准库自带一个灵活易用的 JSON 解析器，能借助反射 API 编解码任意 Go struct。但这份灵活性有代价——反射会分配大量小对象，需要运行时跟踪并做垃圾回收。我们的 profiling 证实了这一点：客户端和服务端都有相当大比例的时间花在序列化上。考虑到我们的类型并不频繁变化，我们怀疑其中很大一部分反射可以被代码生成绕开。

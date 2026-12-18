@@ -29,7 +29,7 @@
 - [Slack](https://slack.victoriametrics.com/) 用户：3.4K
 - [Telegram](https://t.me/VictoriaMetrics_en) 用户：2K
 - 贡献者：254
-- 20（！）个 [VictoriaLogs](/products/victorialogs/) 版本发布 😎
+- 20（！）个 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 版本发布 😎
 - GitHub 上 15K stars
 
 ## VictoriaMetrics 在 2024 Q2 的新变化
@@ -56,7 +56,7 @@ Operator 简化了 VictoriaMetrics cluster 的安装、升级与管理。[查看
 
 ## 云上的 VictoriaMetrics：更新
 
-- [VictoriaMetrics Cloud](/products/cloud/) 试用期延长至 30 天，从你创建第一个 deployment 时开始计算
+- [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 试用期延长至 30 天，从你创建第一个 deployment 时开始计算
 - 新的 API Keys
   - 提供全局与按 deployment 两种作用域
   - 支持告警规则与 recording rules 管理
@@ -80,13 +80,13 @@ Operator 简化了 VictoriaMetrics cluster 的安装、升级与管理。[查看
 
 ## VictoriaLogs 最新进展：一周年快乐
 
-- [面向日志的开源数据库](/products/victorialogs/)
+- [面向日志的开源数据库](https://victoriametrics.com/products/victorialogs/)
 - 易于部署与运维——单个可执行文件，默认配置即可用
 - 对结构化日志与纯文本日志都能很好地工作
 - 相比 Elasticsearch，最多节省 30 倍内存与 15 倍磁盘空间
-- 为 VictoriaLogs 提供简单而强大的查询语言——[LogsQL](/products/logsql/)
+- 为 VictoriaLogs 提供简单而强大的查询语言——[LogsQL](https://victoriametrics.com/products/logsql/)
 
-[](/blog/q2-2024-round-up-victoriametrics-and-victorialogs-updates/victorialogs-one-year-anniversary.webp)
+[](https://victoriametrics.com/blog/q2-2024-round-up-victoriametrics-and-victorialogs-updates/victorialogs-one-year-anniversary.webp)
 
 ## 新功能亮点
 
@@ -190,11 +190,11 @@ Operator 简化了 VictoriaMetrics cluster 的安装、升级与管理。[查看
 
 ## 我们最近的博文
 
-- [通过 Managed VictoriaMetrics 监控 Proxmox VE](/blog/proxmox-monitoring-with-vmcloud/)
-- [托管监控入门](/blog/introduction-to-managed-monitoring/)
-- [如何降低监控开销：在数据上更聪明](/blog/reducing-costs-p2/)
-- [VictoriaMetrics 以全球最具成本效益的监控方案削减 90% 数据存储账单](/blog/victoriametrics-slashes-data-storage-bills-with-worlds-most-cost-efficient-monitoring/)
-- [ilert 如何通过 VictoriaMetrics 集成增强你的监控能力](/blog/using-victoriametrics-and-ilert/)
+- [通过 Managed VictoriaMetrics 监控 Proxmox VE](https://victoriametrics.com/blog/proxmox-monitoring-with-vmcloud/)
+- [托管监控入门](https://victoriametrics.com/blog/introduction-to-managed-monitoring/)
+- [如何降低监控开销：在数据上更聪明](https://victoriametrics.com/blog/reducing-costs-p2/)
+- [VictoriaMetrics 以全球最具成本效益的监控方案削减 90% 数据存储账单](https://victoriametrics.com/blog/victoriametrics-slashes-data-storage-bills-with-worlds-most-cost-efficient-monitoring/)
+- [ilert 如何通过 VictoriaMetrics 集成增强你的监控能力](https://victoriametrics.com/blog/using-victoriametrics-and-ilert/)
 
 2024 Q2 的总结就到这里！
 
@@ -224,16 +224,16 @@ Operator 简化了 VictoriaMetrics cluster 的安装、升级与管理。[查看
 
 > 💡 **译注**：文中的「Availability Zone（可用区）」指同一地域内电力与网络相对独立的机房单元，`victoriametrics-distributed` chart 把这些 cluster 实例分散到多个 AZ，从而在一个 AZ 故障时仍可查询——这也是「更快读取查询」的来源：查询可以就近路由到本地 AZ 的实例。另外，VictoriaLogs 的「cluster 版本」在这篇写作时仍在路线图上，因此作者特意强调先用单节点版本验证「单节点替代 30 节点 Elasticsearch」的可行性。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [roadmap](/blog/tags/roadmap/)
-- [achievements](/blog/tags/achievements/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [timeseries](/blog/tags/timeseries/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [logs management](/blog/tags/logs-management/)
-- [observability](/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
+- [achievements](https://victoriametrics.com/blog/tags/achievements/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [logs management](https://victoriametrics.com/blog/tags/logs-management/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

@@ -24,8 +24,7 @@
 
 3 月 20 日（周一），`k8s.gcr.io` 仓库[将被重定向到社区自有的仓库](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)，也就是 **`registry.k8s.io`**。
 
-{{< figure src="/images/posts/kubernetes/496-image-registry-redirect/01-redirect-path.svg"
-    caption="重定向之后的拉取路径：kubelet 先向 k8s.gcr.io 发起请求，拿到 307 后被送往 registry.k8s.io 的区域后端。受限环境的断点就在这一步——被拦截的新域名会以证书错误的形态暴露出来。" >}}
+![重定向之后的拉取路径：kubelet 先向 k8s.gcr.io 发起请求，拿到 307 后被送往 registry.k8s.io 的区域后端。受限环境的断点就在这一步——被拦截的新域名会以证书错误的形态暴露出来。](/images/posts/kubernetes/496-image-registry-redirect/01-redirect-path.svg)
 
 ## TL;DR：这次变更你需要知道什么
 
@@ -104,7 +103,7 @@ kubectl community-images
 
 **方案 4**：如果你想禁止基于 `k8s.gcr.io` 的镜像在集群中运行，[Gatekeeper](https://open-policy-agent.github.io/gatekeeper-library/website/) 和 [Kyverno](https://kyverno.io/) 的示例策略可以在 [AWS EKS Best Practices 仓库](https://github.com/aws/aws-eks-best-practices/tree/master/policies/k8s-registry-deprecation)里找到，它们会阻止这类镜像被拉取。这些第三方策略可以用在任何 Kubernetes 集群上。
 
-**方案 5**：作为**最后**的选择，你可以用[变更准入 Webhook（Mutating Admission Webhook）](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)动态改写镜像地址。这只能算过渡手段，直到你的清单更新完毕。[k8s-gcr-quickfix](https://github.com/abstractinfrastructure/k8s-gcr-quickfix) 里有一个（第三方）变更 Webhook 和 Kyverno 策略可以参考。
+**方案 5**：作为**最后**的选择，你可以用[变更准入 Webhook（Mutating Admission Webhook）](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)动态改写镜像地址。这只能算过渡手段，直到你的清单更新完毕。[k8s-gcr-quickfix](https://github.com/abstractinfrastructure/k8s-gcr-quickfix) 里有一个（第三方）变更 Webhook 和 Kyverno 策略可以参考。
 
 > 💡 **译注**：为什么一个 HTTP 重定向会让镜像拉不下来？因为容器运行时拉镜像不是「跟着跳转走」那么简单：它先向 `/v2/` 发请求协商协议，再按 manifest、layer 逐个下载，每一步都是独立的 HTTPS 请求。当 `k8s.gcr.io` 返回 307 时，运行时会去请求重定向目标——而这个目标域名（例如 `us-west1-docker.pkg.dev`）和它背后的 IP 段，很可能不在你的出网白名单里。所以「白名单只放了 `k8s.gcr.io`」的环境会在这里断开，报错常常伪装成证书问题（`x509: certificate signed by unknown authority`），因为被拦截的其实是中间代理。方案 1–3 是「找出来」，方案 4–5 是「硬拦截」，官方明确说方案 5 只应作为过渡：它把镜像地址的真相藏进了 Webhook 里，日后排查会非常痛苦。
 
@@ -112,7 +111,7 @@ kubectl community-images
 
 `k8s.gcr.io` 托管在一个专为 Kubernetes 项目搭建的 [Google Container Registry（GCR）](https://cloud.google.com/container-registry)自定义域名上。自项目诞生以来这套方案一直运转良好，我们也感谢 Google 提供这些资源；但今天，其他云厂商和供应商也愿意托管镜像，以便为自家平台上的用户提供更好的体验。除了 Google 去年[重申捐赠 300 万美元](https://www.cncf.io/google-cloud-recommits-3m-to-kubernetes/)支持项目基础设施之外，Amazon Web Services 也在 [KubeCon NA 2022 底特律站的主题演讲](https://youtu.be/PPdimejomWo?t=236)中宣布了一笔对等金额的捐赠。这会让用户体验更好（服务器更近 = 下载更快），同时也降低了 GCR 的出网带宽与成本。
 
-关于这次变更的更多细节，请参阅 [registry.k8s.io：更快、更便宜、正式可用（GA）](/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
+关于这次变更的更多细节，请参阅 [registry.k8s.io：更快、更便宜、正式可用（GA）](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
 
 ## 为什么要设置重定向
 
@@ -126,9 +125,9 @@ kubectl community-images
 
 ## 我还有问题，该去哪里
 
-想进一步了解 `registry.k8s.io` 以及它为什么被开发出来，请看 [registry.k8s.io：更快、更便宜、正式可用](/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
+想进一步了解 `registry.k8s.io` 以及它为什么被开发出来，请看 [registry.k8s.io：更快、更便宜、正式可用](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)。
 
-想了解镜像冻结以及最后一批可用镜像，请参阅这篇博客：[k8s.gcr.io 镜像仓库将于 2023 年 4 月 3 日起冻结](/blog/2023/02/06/k8s-gcr-io-freeze-announcement/)。
+想了解镜像冻结以及最后一批可用镜像，请参阅这篇博客：[k8s.gcr.io 镜像仓库将于 2023 年 4 月 3 日起冻结](https://kubernetes.io/blog/2023/02/06/k8s-gcr-io-freeze-announcement/)。
 
 关于 `registry.k8s.io` 的架构与它的[请求处理决策树](https://github.com/kubernetes/registry.k8s.io/blob/8408d0501a88b3d2531ff54b14eeb0e3c900a4f3/cmd/archeio/docs/request-handling.md)，可以在 [kubernetes/registry.k8s.io 仓库](https://github.com/kubernetes/registry.k8s.io)里找到。
 

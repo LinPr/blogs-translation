@@ -30,7 +30,7 @@
 
 **现居地/时区：** 瑞典斯德哥尔摩（CEST）。
 
-**你在 Grafana Labs 做什么？** 我是后端开发者。目前我带队改进 [Grafana Enterprise](/enterprise?pg=meet-the-grafana-labs-team-leonard-gram&plcmt=in-text)。
+**你在 Grafana Labs 做什么？** 我是后端开发者。目前我带队改进 [Grafana Enterprise](https://grafana.com/enterprise?pg=meet-the-grafana-labs-team-leonard-gram&plcmt=in-text)。
 
 **你参与哪些开源项目？** 现在只有 [Grafana](https://github.com/grafana/grafana)。严格说，我是 [GroovyCSV](https://github.com/xlson/groovycsv) 的作者，那是一个简化 Groovy 里 CSV 解析的库。不过它现在并不怎么需要维护了。
 

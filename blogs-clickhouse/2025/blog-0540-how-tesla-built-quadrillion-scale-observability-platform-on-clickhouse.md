@@ -58,7 +58,7 @@
 
 > 「在我们看来，数据放在 ClickHouse 里比放在任何其它地方都更好，」Alon 说，「没有别的系统能让你这样切分、组合数据，提出有意思的问题，并在可接受的时间内拿到答案。」
 
-这种思路把可观测性框定成一个数据分析问题，也正是我们[构建高性价比可观测性架构的 playbook](/resources/engineering/observability-cost-optimization-playbook) 里详述的核心原则。
+这种思路把可观测性框定成一个数据分析问题，也正是我们[构建高性价比可观测性架构的 playbook](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook) 里详述的核心原则。
 
 「ClickHouse 把每一项都勾上了，」他补充道，「我们有可用性、有速度、有持久性。我们想要的一切它都有。」它甚至还提供了意想不到的优势，比如支持[可执行用户定义函数（UDF）](https://clickhouse.com/docs/sql-reference/functions/udf)。这一点后来被证明特别有用，因为正如 Alon 所说，「并不是所有东西都能轻易用 SQL 表达。有 UDF 作为一个逃生出口，非常好。」
 

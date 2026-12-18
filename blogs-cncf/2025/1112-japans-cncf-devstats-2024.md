@@ -41,8 +41,7 @@ GitHub 上的贡献很难直接比较：一次 review 和一次 commit 谁也不
 
 下图示意 DevStats 的统计链路：同一批 GitHub 事件先被折算成指标，再按不同维度聚合出榜单。
 
-{{< figure src="/images/posts/cncf/1112-japans-cncf-devstats-2024/01-devstats-pipeline.svg"
-    caption="DevStats 统计链路：GitHub 事件 → Contribution / Number 指标 → 按 repo、按 organization、按个人与国家的多维聚合。榜单口径的差别全部发生在这最后一层。" >}}
+![DevStats 统计链路：GitHub 事件 → Contribution / Number 指标 → 按 repo、按 organization、按个人与国家的多维聚合。榜单口径的差别全部发生在这最后一层。](/images/posts/cncf/1112-japans-cncf-devstats-2024/01-devstats-pipeline.svg)
 
 ### Kubernetes
 

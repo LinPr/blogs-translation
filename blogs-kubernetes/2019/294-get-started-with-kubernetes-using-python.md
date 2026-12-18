@@ -237,8 +237,7 @@ kubectl get pods
 
 下图把这条链路串起来：镜像只在本地构建过一次，Kubernetes 那边靠 `imagePullPolicy: Never` 直接复用，Service 再把四个副本暴露成一个端口。
 
-{{< figure src="/images/posts/kubernetes/294-get-started-with-kubernetes-using-python/01-build-and-run.svg"
-    caption="从源码到可访问服务的链路：`docker build` 产出本地镜像，Deployment 起四个副本并复用本地镜像，Service 把集群内 5000 端口映射为外部可见的 6000。" >}}
+![从源码到可访问服务的链路：`docker build` 产出本地镜像，Deployment 起四个副本并复用本地镜像，Service 把集群内 5000 端口映射为外部可见的 6000。](/images/posts/kubernetes/294-get-started-with-kubernetes-using-python/01-build-and-run.svg)
 
 ### 更多信息
 

@@ -23,7 +23,7 @@
 
 制定可观测性策略很像拼乐高：需要一块块小积木才能拼出全貌，但只要有一块放错，整个作品就可能垮掉——而且往往是在很后期才发现，只好把花了好几天拼好的~~霍格沃茨城堡~~基础设施拆了重修。
 
-在最新一期 [「Grafana's Big Tent」](https://bigtent.fm/)——我们那档聊可观测性相关的人、社区、技术和工具的[新播客](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=observability-strategies-that-work-and-some-that-dont&plcmt=in-text)——主持人 Mat Ryer 和 Matt Toback 请来了一位既懂可观测性、又懂乐高的专家：乐高集团首席工程师 Nayana Shetty。
+在最新一期 [「Grafana's Big Tent」](https://bigtent.fm/)——我们那档聊可观测性相关的人、社区、技术和工具的[新播客](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=observability-strategies-that-work-and-some-that-dont&plcmt=in-text)——主持人 Mat Ryer 和 Matt Toback 请来了一位既懂可观测性、又懂乐高的专家：乐高集团首席工程师 Nayana Shetty。
 
 可以听这一期[「Observability in the wild」](https://bigtent.fm/6)，了解为什么组织已经负担不起「把可观测性当后补事项」的代价，以及哪些策略（和不那么有效的策略）能真正帮你把可观测性做成。
 
@@ -31,7 +31,7 @@
 
 ## 可观测性策略 #1：胡萝卜加大棒
 
-**Nayana Shetty：** 这些年来我待过不少构建微服务的团队。当你规模上去、有了几百个微服务，怎么让它们可靠、并且一直保持可靠？这才是我感兴趣的问题。我[在 Financial Times 工作过](/go/grafanaconline/2021/grafana-wfh-habits/?pg=observability-strategies-that-work-and-some-that-dont&plcmt=in-text)，那里有几百个微服务；现在我在乐高集团，正经历一场大规模的数字化转型。我们想构建几百个微服务，那么现在就该关心可靠性吗？还是可以等十年后真有这些微服务时再说？
+**Nayana Shetty：** 这些年来我待过不少构建微服务的团队。当你规模上去、有了几百个微服务，怎么让它们可靠、并且一直保持可靠？这才是我感兴趣的问题。我[在 Financial Times 工作过](https://grafana.com/go/grafanaconline/2021/grafana-wfh-habits/?pg=observability-strategies-that-work-and-some-that-dont&plcmt=in-text)，那里有几百个微服务；现在我在乐高集团，正经历一场大规模的数字化转型。我们想构建几百个微服务，那么现在就该关心可靠性吗？还是可以等十年后真有这些微服务时再说？
 
 **Mat Ryer：** 过去它基本上就是个后补事项，对吧？所以我觉得 SRE 其实是 sorry 的缩写，对吧？
 

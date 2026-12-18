@@ -58,7 +58,7 @@ Kinvolk 是从负载生成器的视角测量延迟的，这意味着这些延迟
 
 下图示意延迟数字是在哪一段路径上测出来的——这决定了「6.7ms」到底包含了几次代理转发：
 
-{{< figure src="/images/posts/cncf/043-linkerd-benchmarks/01-flow.svg" caption="Kinvolk 从负载生成器侧测量端到端延迟：一次请求要穿过负载生成器、数据面 sidecar、被测应用三段，因此绝对值随调用图深度变化，只有同一夹具下的对比才有意义。" >}}
+![Kinvolk 从负载生成器侧测量端到端延迟：一次请求要穿过负载生成器、数据面 sidecar、被测应用三段，因此绝对值随调用图深度变化，只有同一夹具下的对比才有意义。](/images/posts/cncf/043-linkerd-benchmarks/01-flow.svg)
 
 ## 内存消耗
 

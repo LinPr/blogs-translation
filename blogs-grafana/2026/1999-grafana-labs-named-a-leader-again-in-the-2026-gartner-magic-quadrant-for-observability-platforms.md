@@ -87,7 +87,7 @@
 
 **我在哪里可以了解更多或开始使用？**
 
-- [阅读完整的 Gartner 魔力象限报告](/analyst-reports/gartner-magic-quadrant-observability-platforms?pg=grafana-labs-named-a-leader-again-in-the-2026-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)
+- [阅读完整的 Gartner 魔力象限报告](https://grafana.com/analyst-reports/gartner-magic-quadrant-observability-platforms?pg=grafana-labs-named-a-leader-again-in-the-2026-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)
 - [了解更多关于 Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)
 - [今天创建一个永久免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 

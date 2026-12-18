@@ -23,7 +23,7 @@
 
 我们与 AWS 团队合作，刚刚上线了又一个 AWS 集成：X-Ray 数据源。结合 CloudWatch 与 Timestream 两个集成，AWS X-Ray 数据源让你在一个 Grafana 控制台里完成监控与排障。
 
-加入 AWS X-Ray 数据源，体现了 Grafana 想成为完整可观测性平台的承诺——既支持分布式链路追踪，也支持 metrics 与 logs。这是我们的第三个链路追踪集成，此前是 Jaeger 与 Zipkin，[它们自 Grafana 7.0 起获得原生支持](/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text)。
+加入 AWS X-Ray 数据源，体现了 Grafana 想成为完整可观测性平台的承诺——既支持分布式链路追踪，也支持 metrics 与 logs。这是我们的第三个链路追踪集成，此前是 Jaeger 与 Zipkin，[它们自 Grafana 7.0 起获得原生支持](https://grafana.com/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text)。
 
 如果你还不了解 AWS X-Ray：它是一项帮助你分析与调试分布式应用的服务，例如那些用微服务架构构建的应用。AWS X-Ray 可用于定位性能问题与错误的成因、调试与排障分布式应用，以及更好地理解你的应用与服务如何工作。
 
@@ -33,7 +33,7 @@
 
 X-Ray 数据源兼容 Grafana 7.2+ 的开源版或 Enterprise 版。
 
-你可以访问[插件页](/grafana/plugins?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text)下载 X-Ray 数据源插件，或在你的 Grafana Cloud 实例上直接安装。
+你可以访问[插件页](https://grafana.com/grafana/plugins?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text)下载 X-Ray 数据源插件，或在你的 Grafana Cloud 实例上直接安装。
 
 ## 功能
 
@@ -41,11 +41,11 @@ X-Ray 数据源兼容 Grafana 7.2+ 的开源版或 Enterprise 版。
 
 用 X-Ray 查询编辑器，你可以选择要跑哪种查询。每种查询类型提供不同的能力与输出，并对应 AWS X-Ray 控制台 UI 的某个子集，因此你可以在 Grafana 里访问全部 AWS X-Ray 数据，用于探索、做面板和告警。
 
-{{< figure src="/images/posts/grafana/515-introducing-the-aws-x-ray-integration-with-grafana/01-query-paths.svg" caption="X-Ray 数据源的四种查询类型：Trace list 与 Trace analytics 返回链路明细或分组聚合，Trace statistics 额外把结果转成时间序列（因此可画图、可告警），Insights 返回 AWS 异常检测的结论。" >}}
+![X-Ray 数据源的四种查询类型：Trace list 与 Trace analytics 返回链路明细或分组聚合，Trace statistics 额外把结果转成时间序列（因此可画图、可告警），Insights 返回 AWS 异常检测的结论。](/images/posts/grafana/515-introducing-the-aws-x-ray-integration-with-grafana/01-query-paths.svg)
 
 ### Trace list
 
-这种查询类型是从 AWS X-Ray 访问 trace 的主要方式，它会根据查询条件与所选 group 返回一个 trace 列表。这个列表与我们[在 Grafana 7.0 引入的 Trace View](/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text) 打通，导航因此直观得多。同时，如果你手上已经有一个 trace ID，可以直接把它填进 Query 字段里搜。这一查询类型对应 AWS X-Ray 控制台里的 Traces 与 Trace detail 视图。关于如何用它的查询语言精确拿到你想要的 trace，请见 AWS [X-Ray 文档](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html?icmpid=docs_xray_console)。
+这种查询类型是从 AWS X-Ray 访问 trace 的主要方式，它会根据查询条件与所选 group 返回一个 trace 列表。这个列表与我们[在 Grafana 7.0 引入的 Trace View](https://grafana.com/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=introducing-the-aws-x-ray-integration-with-grafana&plcmt=in-text) 打通，导航因此直观得多。同时，如果你手上已经有一个 trace ID，可以直接把它填进 Query 字段里搜。这一查询类型对应 AWS X-Ray 控制台里的 Traces 与 Trace detail 视图。关于如何用它的查询语言精确拿到你想要的 trace，请见 AWS [X-Ray 文档](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html?icmpid=docs_xray_console)。
 
 ### Trace statistics
 

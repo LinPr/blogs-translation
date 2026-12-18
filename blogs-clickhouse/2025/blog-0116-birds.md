@@ -196,7 +196,7 @@ ORDER BY mortonEncode(mercator_x, mercator_y)
 
 此外，我还创建了两个物化列 `mercator_x` 和 `mercator_y`，把经纬度映射到 [Web Mercator](https://en.wikipedia.org/wiki/Web_Mercator_projection) 投影。Mercator 投影上的坐标用两个 `UInt32` 表示，便于把地图切成瓦片。更进一步，我用一条[空间填充曲线](https://en.wikipedia.org/wiki/Space-filling_curve)按这两个数给表排序，并建了两个 `minmax` 索引加速检索。做实时地图应用需要的一切，ClickHouse 都有！
 
-{{< figure src="/images/posts/clickhouse/blog-0116-birds/02-layers.svg" caption="四个表设计决策叠在一起：Morton 排序键决定物理相邻性，两个 minmax 索引补单维度过滤，MATERIALIZED 列固化派生规则，EPHEMERAL 列让原始字段不落盘。" >}}
+![四个表设计决策叠在一起：Morton 排序键决定物理相邻性，两个 minmax 索引补单维度过滤，MATERIALIZED 列固化派生规则，EPHEMERAL 列让原始字段不落盘。](/images/posts/clickhouse/blog-0116-birds/02-layers.svg)
 
 > 💡 **译注**：这段是整篇的技术核心，值得拆开看「为什么」。地图上的用户视口是一个矩形，但 ClickHouse 的主键是**一维**的——你没法直接说「取出经度在 A~B、纬度在 C~D 之间的行」。Morton 编码（Z-order 曲线）的作用就是把二维坐标映射成一维整数，同时尽可能保持空间邻近性：地理上挨得近的点，编码出来的值也大致相邻。这样一来，`ORDER BY mortonEncode(...)` 就把表按空间局部性排好了序，视口查询退化成主键上的几个**连续区间**，ClickHouse 只需读这些 granule。坐标系选 UInt32 而不是浮点，一是让编码可逆、可精确比较，二是 32 位整数正好对齐 Web Mercator 的瓦片网格（z/x/y），瓦片边界和数值边界能对上。两个 `minmax` 索引则是补充：当查询只按经度或只按纬度过滤时，Morton 排序不再完全适用，minmax 能给出「这个 granule 里 x 的范围」，帮助跳过不可能命中的数据。
 
@@ -215,7 +215,7 @@ ch --progress --query "
 
 这里我用 `clickhouse-local`（安装后可通过 `ch` 别名调用）过滤掉超出范围的经纬度（Mercator 投影要求如此），并把结果转成 `Native` 格式——插入时的最优格式。结果通过管道送进 `clickhouse-client`，插入到我在 ClickHouse Cloud 里的服务器。
 
-{{< figure src="/images/posts/clickhouse/blog-0116-birds/01-flow.svg" caption="加载链路：clickhouse-local 在不解压的前提下读 zip 内的 CSV、滤掉越界经纬度并以 Native 格式流出，clickhouse-client 把它灌进 clickhouse-server，之后地图查询直接走 Morton 排序键。" >}}
+![加载链路：clickhouse-local 在不解压的前提下读 zip 内的 CSV、滤掉越界经纬度并以 Native 格式流出，clickhouse-client 把它灌进 clickhouse-server，之后地图查询直接走 Morton 排序键。](/images/posts/clickhouse/blog-0116-birds/01-flow.svg)
 
 这张表在 ClickHouse 里只占了 **16.8 GB**，远小于 58 GB 的 zip 文件，这正是 ClickHouse 压缩的功劳！对 15 亿条鸟类观测记录平摊下来，每条平均只花 **11 字节**。
 

@@ -29,7 +29,7 @@
 
 ## 什么是 k6 Champions 计划
 
-k6 于 2016 年发布，我们非常自豪它已经成为公认的、开发者体验最好的性能测试工具。看到活跃的社区里满是贡献者、分享他们关于 [k6 与性能测试](/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)的知识，这让我们非常欣喜。
+k6 于 2016 年发布，我们非常自豪它已经成为公认的、开发者体验最好的性能测试工具。看到活跃的社区里满是贡献者、分享他们关于 [k6 与性能测试](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)的知识，这让我们非常欣喜。
 
 随着社区成长，我们意识到需要一个计划来更好地支持贡献者，给他们提供资源，以及来自 k6 团队的额外指导。k6 Champions 计划的目标是认可我们遍布全球社区中的性能测试专家，并放大他们的贡献。
 
@@ -55,7 +55,7 @@ Jose Luis 是 Azure 认证工程师，也是前 Microsoft MVP。他乐于把知�
 
 ### [José Wenceslao Castillo](https://www.linkedin.com/in/jwcastillo/)
 
-José 是 Globant 的性能工程师。他维护着其中一个 [Grafana 仪表盘](/grafana/dashboards/15574-k6-load-testing-results/?pg=introducing-the-grafana-k6-champions-program&plcmt=in-text)，用 InfluxDB 可视化 k6 OSS 的测试结果。José 参与了智利的[测试社区](https://youtu.be/ImTIBC8Uno0)以及拉丁美洲的其他社区。他通过[演讲](https://more.globant.com/es/quality-summit-2022)和 [workshop](https://www.youtube.com/watch?v=ImTIBC8Uno0)来推广 k6。
+José 是 Globant 的性能工程师。他维护着其中一个 [Grafana 仪表盘](https://grafana.com/grafana/dashboards/15574-k6-load-testing-results/?pg=introducing-the-grafana-k6-champions-program&plcmt=in-text)，用 InfluxDB 可视化 k6 OSS 的测试结果。José 参与了智利的[测试社区](https://youtu.be/ImTIBC8Uno0)以及拉丁美洲的其他社区。他通过[演讲](https://more.globant.com/es/quality-summit-2022)和 [workshop](https://www.youtube.com/watch?v=ImTIBC8Uno0)来推广 k6。
 
 ### [Krzystof Widera](https://www.linkedin.com/in/krzysztof-widera-741a278b)
 

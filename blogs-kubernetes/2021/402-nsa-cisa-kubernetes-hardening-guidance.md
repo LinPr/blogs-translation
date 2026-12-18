@@ -54,7 +54,7 @@
 
 例如，当集群外的一个工作负载与集群共享同一物理网络时，它就能访问 kubelet 以及控制面组件：etcd、controller manager、scheduler 和 API server。因此，指南建议做网络层隔离，把 Kubernetes 集群与那些不需要连到 Kubernetes 控制面节点的其他工作负载分开。具体来说，scheduler、controller-manager、etcd 只需要对 API server 可达。任何来自集群外部的 Kubernetes 交互，都可以通过开放 API server 端口来实现。
 
-这些组件各自使用的端口与协议定义在 Kubernetes 文档的[端口与协议](/docs/reference/ports-and-protocols/)一节中。
+这些组件各自使用的端口与协议定义在 Kubernetes 文档的[端口与协议](https://kubernetes.io/docs/reference/ports-and-protocols/)一节中。
 
 > 特别提示：kube-scheduler 与 kube-controller-manager 使用的端口与指南中提到的端口不同
 
@@ -62,8 +62,7 @@ CNCF [云原生安全白皮书 + 地图](https://github.com/cncf/tag-security/tr
 
 下图把「控制面只对谁可达」这件事画清楚，它是指南里最容易被忽略、也最容易配错的一层：
 
-{{< figure src="/images/posts/kubernetes/402-nsa-cisa-kubernetes-hardening-guidance/01-control-plane-reachability.svg"
-    caption="控制面组件的最小暴露面：etcd、scheduler、controller-manager 只需对 API server 可达；集群外部访问统一收敛到 API server 端口，而不是把 etcd 或 kubelet 暴露在共享网络上。" >}}
+![控制面组件的最小暴露面：etcd、scheduler、controller-manager 只需对 API server 可达；集群外部访问统一收敛到 API server 端口，而不是把 etcd 或 kubelet 暴露在共享网络上。](/images/posts/kubernetes/402-nsa-cisa-kubernetes-hardening-guidance/01-control-plane-reachability.svg)
 
 ## Kubernetes Pod 安全
 
@@ -81,9 +80,9 @@ Kubernetes 默认并不保证同一节点上运行的 Pod 之间有严格的工�
 
 不过，这些情况的影响都远不如「以 root 运行的容器能够以 root 用户身份逃逸到宿主机」——后者能让攻击者完全控制工作节点，进而横向移动到其他工作节点或控制面节点。
 
-Kubernetes 1.22 引入了一个[Alpha 特性](/docs/tasks/administer-cluster/kubelet-in-userns/)，它通过 user namespace 专门降低这类以 root 用户运行的控制面组件所带来的影响，把 root 映射为非 root 用户。
+Kubernetes 1.22 引入了一个[Alpha 特性](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-in-userns/)，它通过 user namespace 专门降低这类以 root 用户运行的控制面组件所带来的影响，把 root 映射为非 root 用户。
 
-这种对 user namespace / 无 root 模式的（[Alpha 阶段](/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)）支持在以下容器运行时中可用：
+这种对 user namespace / 无 root 模式的（[Alpha 阶段](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)）支持在以下容器运行时中可用：
 
 - [Docker Engine](https://docs.docker.com/engine/security/rootless/)
 - [Podman](https://developers.redhat.com/blog/2020/09/25/rootless-containers-with-podman-the-basics)
@@ -122,13 +121,13 @@ NSA/CISA 的 Kubernetes 加固指南强调了一个常被忽视的特性 `readOn
 
 ### Pod 安全策略
 
-自 Kubernetes v1.21 起，[PodSecurityPolicy](/docs/concepts/security/pod-security-policy/) API 及相关特性已被[废弃](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，但这一节的部分建议在未来几年内仍然适用，直到集群运维者把集群升级到更新的 Kubernetes 版本。
+自 Kubernetes v1.21 起，[PodSecurityPolicy](https://kubernetes.io/docs/concepts/security/pod-security-policy/) API 及相关特性已被[废弃](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，但这一节的部分建议在未来几年内仍然适用，直到集群运维者把集群升级到更新的 Kubernetes 版本。
 
-Kubernetes 项目正在为 PodSecurityPolicy 开发替代方案。Kubernetes v1.22 包含一个名为 [Pod Security Admission](/docs/concepts/security/pod-security-admission/) 的 Alpha 特性，旨在强制实施 Pod 之间最低程度的隔离。
+Kubernetes 项目正在为 PodSecurityPolicy 开发替代方案。Kubernetes v1.22 包含一个名为 [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/) 的 Alpha 特性，旨在强制实施 Pod 之间最低程度的隔离。
 
-Pod Security Admission 内置的隔离级别源自 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)，后者是指南第 10 页[表 I](https://media.defense.gov/2021/Aug/03/2002820425/-1/-1/1/CTR_KUBERNETES%20HARDENING%20GUIDANCE.PDF#page=17) 中提到的所有组件的超集。
+Pod Security Admission 内置的隔离级别源自 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)，后者是指南第 10 页[表 I](https://media.defense.gov/2021/Aug/03/2002820425/-1/-1/1/CTR_KUBERNETES%20HARDENING%20GUIDANCE.PDF#page=17) 中提到的所有组件的超集。
 
-从 PodSecurityPolicy 迁移到 Pod Security Admission 特性的信息见[从 PodSecurityPolicy 迁移到内置 PodSecurity Admission 控制器](/docs/tasks/configure-pod-container/migrate-from-psp/)。
+从 PodSecurityPolicy 迁移到 Pod Security Admission 特性的信息见[从 PodSecurityPolicy 迁移到内置 PodSecurity Admission 控制器](https://kubernetes.io/docs/tasks/configure-pod-container/migrate-from-psp/)。
 
 指南中提到的一个在 PodSecurityPolicy 与其替代方案之间保持不变的重要行为是：强制执行其中任何一个都不影响已经在运行的 Pod。无论 PodSecurityPolicy 还是 Pod Security Admission，强制都发生在 Pod 创建阶段。
 
@@ -136,7 +135,7 @@ Pod Security Admission 内置的隔离级别源自 [Pod Security Standards](/doc
 
 有些容器工作负载的可信度低于其他工作负载，但可能需要在同一个集群中运行。在这种情况下，把它们运行在包含加固过的容器运行时、提供更严格 Pod 隔离边界的专用节点上，可以作为一种有用的安全控制手段。
 
-Kubernetes 支持一个名为 [RuntimeClass](/docs/concepts/containers/runtime-class/) 的 API，它在 Kubernetes v1.20 已处于 stable/GA（因此默认启用）阶段。RuntimeClass 让你可以确保需要强隔离的 Pod 被调度到能提供强隔离的节点上。
+Kubernetes 支持一个名为 [RuntimeClass](https://kubernetes.io/docs/concepts/containers/runtime-class/) 的 API，它在 Kubernetes v1.20 已处于 stable/GA（因此默认启用）阶段。RuntimeClass 让你可以确保需要强隔离的 Pod 被调度到能提供强隔离的节点上。
 
 一些可以与 RuntimeClass 配合使用的第三方项目：
 
@@ -163,7 +162,7 @@ Kubernetes 网络可能很棘手，这一节聚焦于如何保护与加固相关
 
 ### 资源策略
 
-除了配置 ResourceQuota 与限制之外，还要考虑限制给定 Pod 能使用多少进程 ID（PID），并为节点级用途保留一些 PID 以免资源耗尽。应用这些限制的更多细节见[进程 ID 限制与预留](/docs/concepts/policy/pid-limiting/)。
+除了配置 ResourceQuota 与限制之外，还要考虑限制给定 Pod 能使用多少进程 ID（PID），并为节点级用途保留一些 PID 以免资源耗尽。应用这些限制的更多细节见[进程 ID 限制与预留](https://kubernetes.io/docs/concepts/policy/pid-limiting/)。
 
 ### 控制面加固
 
@@ -179,7 +178,7 @@ Kubernetes 网络可能很棘手，这一节聚焦于如何保护与加固相关
 
 ### Secrets
 
-Kubernetes [Secrets](/docs/concepts/configuration/secret/) 是把 secret 作为 Kubernetes API 对象管理的原生方式。然而在某些场景下，比如希望所有应用 secret 有单一事实来源、而不论它们是否运行在 Kubernetes 上，可以让 secret 管理与 Kubernetes 松耦合，由 Pod 通过 sidecar 或 init container 消费，尽量少用 Kubernetes Secrets API。
+Kubernetes [Secrets](https://kubernetes.io/docs/concepts/configuration/secret/) 是把 secret 作为 Kubernetes API 对象管理的原生方式。然而在某些场景下，比如希望所有应用 secret 有单一事实来源、而不论它们是否运行在 Kubernetes 上，可以让 secret 管理与 Kubernetes 松耦合，由 Pod 通过 sidecar 或 init container 消费，尽量少用 Kubernetes Secrets API。
 
 [外部 secret 提供方](https://github.com/external-secrets/kubernetes-external-secrets)与 [csi-secrets-store](https://github.com/kubernetes-sigs/secrets-store-csi-driver) 是 Kubernetes Secrets 的一些替代方案。
 
@@ -191,7 +190,7 @@ NSA/CISA 指南强调基于日志的监控与告警。要点包括在宿主机�
 
 有一个领域值得更多关注：到底什么应该告警、什么应该被记录。文档在[附录 L：审计策略](https://media.defense.gov/2021/Aug/03/2002820425/-1/-1/1/CTR_KUBERNETES%20HARDENING%20GUIDANCE.PDF#page=55)中给出了一个示例策略，它记录所有 RequestResponse，包括 metadata 与请求/响应体。这对演示有帮助，但对生产环境可能不实用。
 
-每个组织都需要评估自己的威胁模型，构建一个能补足或帮助事件响应排查的审计策略。想一想别人会怎么攻击你的组织，什么审计轨迹能够识别出来。在官方[审计日志文档](/docs/tasks/debug/debug-cluster/audit/#audit-policy)中查看调优审计日志的更高级选项。把审计日志调优到只包含符合你威胁模型的事件至关重要。一个把所有事件都记录在 `metadata` 级别的最小审计策略也可以作为不错的起点。
+每个组织都需要评估自己的威胁模型，构建一个能补足或帮助事件响应排查的审计策略。想一想别人会怎么攻击你的组织，什么审计轨迹能够识别出来。在官方[审计日志文档](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/#audit-policy)中查看调优审计日志的更高级选项。把审计日志调优到只包含符合你威胁模型的事件至关重要。一个把所有事件都记录在 `metadata` 级别的最小审计策略也可以作为不错的起点。
 
 审计日志配置也可以用 kind 按[这些说明](https://kind.sigs.k8s.io/docs/user/auditing)测试。
 
@@ -221,7 +220,7 @@ Kubernetes API 审计日志可以流式发送到 webhook，[附录 N：Webhook �
 
 Kubernetes 每年发布三次，所以升级相关的琐事对运行生产集群的人来说是常见问题。除此之外，运维者必须定期升级底层节点的操作系统和运行的应用。这是确保持续获得支持、降低 bug 或漏洞可能性的最佳实践。
 
-Kubernetes 支持最近三个稳定版本。虽然每个 Kubernetes 版本发布前都经过大量测试，但有些团队要等一段时间才愿意跑最新稳定版。无论你运行的是哪个版本，都要确保补丁升级频繁发生或是自动进行。更多信息见[版本偏差](/releases/version-skew-policy/)策略页面。
+Kubernetes 支持最近三个稳定版本。虽然每个 Kubernetes 版本发布前都经过大量测试，但有些团队要等一段时间才愿意跑最新稳定版。无论你运行的是哪个版本，都要确保补丁升级频繁发生或是自动进行。更多信息见[版本偏差](https://kubernetes.io/releases/version-skew-policy/)策略页面。
 
 在考虑如何管理节点操作系统升级时，可以想想临时性节点（ephemeral nodes）。具备销毁和添加节点的能力可以让你的团队更快响应节点问题。此外，拥有能容忍节点不稳定的部署（以及鼓励频繁部署的文化）能让集群升级更容易。
 

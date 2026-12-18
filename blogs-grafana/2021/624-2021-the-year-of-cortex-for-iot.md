@@ -20,11 +20,11 @@
 
 ---
 
-我的 Grafana Labs 同事 [RichiH](/author/richih/) 最近聊了[为什么 IoT 和时序数据库天生一对](/blog/2021/03/10/the-basics-of-iot-and-why-prometheus-works-so-well-with-it/)。恰好我们手边就有一个高度可扩展的时序数据库，那就来聊聊它。
+我的 Grafana Labs 同事 [RichiH](https://grafana.com/author/richih/) 最近聊了[为什么 IoT 和时序数据库天生一对](https://grafana.com/blog/2021/03/10/the-basics-of-iot-and-why-prometheus-works-so-well-with-it/)。恰好我们手边就有一个高度可扩展的时序数据库，那就来聊聊它。
 
-我叫 Goutham，是 [Cortex](/oss/cortex/) 的 maintainer。项目存在了四年半，我在里面干了将近三年。Cortex 的定位是 [Prometheus](/oss/prometheus/) 的可扩展长期存储：它通过 Prometheus remote-write 协议接收数据，你可以用 PromQL 和 Prometheus remote-read 把数据查回来。
+我叫 Goutham，是 [Cortex](https://grafana.com/oss/cortex/) 的 maintainer。项目存在了四年半，我在里面干了将近三年。Cortex 的定位是 [Prometheus](https://grafana.com/oss/prometheus/) 的可扩展长期存储：它通过 Prometheus remote-write 协议接收数据，你可以用 PromQL 和 Prometheus remote-read 把数据查回来。
 
-我要做一个大胆的预测：2021 年，Cortex 会朝着「IoT 数据库」迈出一大步。我不是 IoT 专家，但我见过不少人为了把传感器数据送进 [Grafana Cloud](/products/cloud/)（Grafana Labs 由 Cortex 驱动的托管可观测性栈）而挣扎，我想把这件事修好。
+我要做一个大胆的预测：2021 年，Cortex 会朝着「IoT 数据库」迈出一大步。我不是 IoT 专家，但我见过不少人为了把传感器数据送进 [Grafana Cloud](https://grafana.com/products/cloud/)（Grafana Labs 由 Cortex 驱动的托管可观测性栈）而挣扎，我想把这件事修好。
 
 我计划搭一个 homelab，把传感器数据推到 Grafana Cloud，同时和那些来找 Grafana Labs 要 IoT 数据库方案的客户聊，把市场摸清楚。我先写这篇文章把想法落到纸面，顺便确认自己没有漏掉什么大问题。如果你觉得有该写而没写的东西，请给我发邮件。
 
@@ -55,9 +55,9 @@ Cortex 目前最大的优势就是它的 TSDB。我们造出了一个可扩展�
 
 但 Cortex 目前只接受 Prometheus remote-write 协议，也就是 snappy 压缩的 protobuf，这对 IoT 用例完全不合适。在这方面，我认为 Influx 设计了一个很好的协议，既容易生成也容易消费。我很快拼出了 [influx2cortex](https://github.com/grafana/influx2cortex)——一个写代理，接受不同协议并写入 Cortex。目前 influx2cortex 只支持 [Influx Line protocol](https://docs.influxdata.com/influxdb/v2.0/reference/syntax/line-protocol/)，但我计划未来加更多协议（主要是 JSON；MQTT push 怎么做我还需要研究）。这只是临时方案，我们打算把这块能力合并进 Cortex 上游。我们先用 influx2cortex 当试验田，理解用例、试错代码，然后再往上游合。
 
-{{< figure src="/images/posts/grafana/624-2021-the-year-of-cortex-for-iot/01-ingest-path.svg" caption="IoT 数据进入 Cortex 的路径：设备侧只需生成 Influx Line protocol，influx2cortex 把它翻译成 Prometheus series 后走标准 remote-write，Cortex 再按既有写入路径落成对象存储里的 block。" >}}
+![IoT 数据进入 Cortex 的路径：设备侧只需生成 Influx Line protocol，influx2cortex 把它翻译成 Prometheus series 后走标准 remote-write，Cortex 再按既有写入路径落成对象存储里的 block。](/images/posts/grafana/624-2021-the-year-of-cortex-for-iot/01-ingest-path.svg)
 
-现在你可以把 Telegraf 或其它往 Influx 推数据的系统指向这个代理，它会写出等价的 Prometheus series 到 Cortex。Grafana Cloud 已经支持，你可以[直接试一把](/docs/grafana-cloud/metrics/prometheus/push-from-telegraf/)。
+现在你可以把 Telegraf 或其它往 Influx 推数据的系统指向这个代理，它会写出等价的 Prometheus series 到 Cortex。Grafana Cloud 已经支持，你可以[直接试一把](https://grafana.com/docs/grafana-cloud/metrics/prometheus/push-from-telegraf/)。
 
 > 💡 **译注**：`influx2cortex` 干的事本质上是「命名模型转换」。Influx Line protocol 的 measurement + tag set 可以直接映射成 Prometheus 的 metric name + label set，时间戳和数值字段一一对应，所以这层代理不需要理解语义，只做格式搬运。真正的难点在写入端：Influx 允许同一个 series 重复写同一个时间戳（后写覆盖），也允许乱序写，而 Cortex 的写入路径假设「同一 series 按时间单调递增」，这正是下文乱序问题绕不过去的原因。
 
@@ -71,7 +71,7 @@ Cortex 目前最大的优势就是它的 TSDB。我们造出了一个可扩展�
 
 我认为我们用 Cortex 造出了既强大又漂亮的东西，我想把它的用例从「Prometheus 长期存储」扩展到 IoT 甚至更多。我认为当前的状态已经足够好，人们可以开始试验，看看 Cortex 是不是他们时序数据的好存储。同时，我们会继续一点一点打磨。Cortex 常规的写入路径已经被优化到极限，现在需要为其它协议做同样的事。
 
-随着我在 IoT homelab 上做更多实验、研究 Grafana Cloud 上的一些客户如何在 IoT 场景使用 Cortex，我会在这里发一系列文章。如果你想玩一个全托管、同时对 Prometheus 数据也很友好的时序数据库，看看 [Grafana Cloud](/products/cloud/)。[Grafana Cloud 的免费套餐](/auth/sign-up/create-user)很适合试验和摸底，注册不需要信用卡。
+随着我在 IoT homelab 上做更多实验、研究 Grafana Cloud 上的一些客户如何在 IoT 场景使用 Cortex，我会在这里发一系列文章。如果你想玩一个全托管、同时对 Prometheus 数据也很友好的时序数据库，看看 [Grafana Cloud](https://grafana.com/products/cloud/)。[Grafana Cloud 的免费套餐](https://grafana.com/auth/sign-up/create-user)很适合试验和摸底，注册不需要信用卡。
 
 最后，我 2021 年的目标是让 10 个 hobby 用户和至少 1 个正式客户用 Grafana Cloud 跑 IoT，帮我为更大的受众打磨这个用例。如果这听起来有意思，欢迎[联系我](mailto:cloudbeta@grafana.com)——我很想聊。
 

@@ -285,7 +285,7 @@ Query id: f5931796-62d1-4577-9a80-dbaf21a43049
 | MemoryTracker: **Peak memory usage (for query): 73.20 MiB.** | MemoryTracker: **Peak memory usage (for query): 1.73 MiB.** |
 | `<Debug>` TCPHandler: **Processed in 1.209767078 sec.** | `<Debug>` TCPHandler: **Processed in 0.028087551 sec.** |
 
-{{< figure src="/images/posts/clickhouse/blog-0665-monitoring-troubleshooting-select-queries-clickhouse/01-compare.svg" caption="同一查询加 projection 前后的代价对比：主键 marks 从 3401 降到 266，读行数与耗时随之下降一个数量级。" >}}
+![同一查询加 projection 前后的代价对比：主键 marks 从 3401 降到 266，读行数与耗时随之下降一个数量级。](/images/posts/clickhouse/blog-0665-monitoring-troubleshooting-select-queries-clickhouse/01-compare.svg)
 
 如你所见，`send_logs_level` 提供的日志确实很有用，能帮助你更好地理解 ClickHouse 在做什么，以及你的改动给每个查询带来了多少改善。
 

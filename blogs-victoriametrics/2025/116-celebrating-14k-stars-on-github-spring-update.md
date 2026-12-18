@@ -27,7 +27,7 @@
 
 - 想理解你的数据复杂度与读取模式是否匹配？VictoriaMetrics 的 [Cardinality Explorer](https://docs.victoriametrics.com/victoriametrics/#cardinality-explorer) 是理解已存数据及其对资源使用影响的有用工具。在最新更新中，我们把[跟踪指标名使用情况](https://docs.victoriametrics.com/victoriametrics/#track-ingested-metrics-usage)（也就是 unused metrics）的功能与基数结合了起来。现在你可以看到哪些指标拥有最多的 time series，同时还能看到它们出现在查询中的次数。
 - 自从我们发布两个 MCP server 之后，VictoriaMetrics 与 VictoriaLogs 对新手更友好了：[mcp-victoriametrics](https://github.com/VictoriaMetrics-Community/mcp-victoriametrics) 与 [mcp-victorialogs](https://github.com/VictoriaMetrics-Community/mcp-victorialogs)。它为在你的 VictoriaLogs 实例里管理日志、可观测性与调试任务提供了完整接口，同时为工程师与工具（以及想深入探索的人）提供了高级自动化与交互能力。
-- 看看 VictoriaMetrics Cloud 的新功能：为更好协作而重构的 Organizations 功能、无缝的 OpenTelemetry 集成、强大的新 Explore 标签页，以及增强自动化与控制的新 API 端点，还有大量基于你们宝贵反馈的改进。[详情见这篇文章](/blog/q1-2025-whats-new-victoriametrics-cloud/)。
+- 看看 VictoriaMetrics Cloud 的新功能：为更好协作而重构的 Organizations 功能、无缝的 OpenTelemetry 集成、强大的新 Explore 标签页，以及增强自动化与控制的新 API 端点，还有大量基于你们宝贵反馈的改进。[详情见这篇文章](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/)。
 
 ### 我们的团队在路上，也在线上与用户交流
 
@@ -78,11 +78,11 @@
 
 > 💡 **译注**：Cardinality Explorer 里的「基数」（cardinality）指的是 time series 的总数量，即 `指标名 × 各标签值组合` 的数量；它与内存占用、索引大小、查询耗时几乎成正比，是 Prometheus 类系统最常见的成本来源。文中提到把「unused metrics（从未被查询过的指标）」与基数结合，意义在于：一个高基数指标如果从没被任何查询或规则用到，那它就是纯粹的成本浪费，可以安全删除或降采样。
 
-- [github](/blog/tags/github/)
-- [stars](/blog/tags/stars/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [achievements](/blog/tags/achievements/)
+- [github](https://victoriametrics.com/blog/tags/github/)
+- [stars](https://victoriametrics.com/blog/tags/stars/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [achievements](https://victoriametrics.com/blog/tags/achievements/)
 
 ---
 

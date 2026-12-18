@@ -21,11 +21,11 @@ Prometheus histogram 是最好用也最容易被误读的指标类型之一：�
 
 ---
 
-你手上有一个 [Prometheus](/oss/prometheus/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) histogram，也问过自己该怎么在 Grafana 里把它可视化吗？你并不孤单。下面就来讲怎么做。
+你手上有一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) histogram，也问过自己该怎么在 Grafana 里把它可视化吗？你并不孤单。下面就来讲怎么做。
 
-本文假定你已经对 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 和 [Grafana](/grafana/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 有基本了解，并且会站在 [Grafana 7.0](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 的视角来看 Prometheus histogram。
+本文假定你已经对 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 和 [Grafana](https://grafana.com/grafana/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 有基本了解，并且会站在 [Grafana 7.0](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 的视角来看 Prometheus histogram。
 
-如果你想从技术层面理解 Prometheus histogram，应该读 [Björn “Beorn” Rabenstein](/author/beorn/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 那篇 [histogram 如何改变了 Prometheus 时间序列监控](https://grafana.com/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 的文章，以及配套的演讲。
+如果你想从技术层面理解 Prometheus histogram，应该读 [Björn “Beorn” Rabenstein](https://grafana.com/author/beorn/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 那篇 [histogram 如何改变了 Prometheus 时间序列监控](https://grafana.com/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 的文章，以及配套的演讲。
 
 ## 认识我们的数据
 
@@ -57,7 +57,7 @@ uploaded_image_bytes_count
 
 下面这张图把累积关系摊开看：每个桶的值都已经包含它左边所有桶的样本，所以任何区间的数量都要靠相减得到。
 
-{{< figure src="/images/posts/grafana/442-how-to-visualize-prometheus-histograms-in-grafana/01-cumulative-buckets.svg" caption="Prometheus histogram 的桶是累积计数：le 越大值越大，区间数量只能由两个桶相减得出，而 le=+Inf 恒等于 _count。" >}}
+![Prometheus histogram 的桶是累积计数：le 越大值越大，区间数量只能由两个桶相减得出，而 le=+Inf 恒等于 _count。](/images/posts/grafana/442-how-to-visualize-prometheus-histograms-in-grafana/01-cumulative-buckets.svg)
 
 在继续之前，关于我的数据还有几点说明：
 
@@ -157,7 +157,7 @@ histogram_quantile(0.75, uploaded_image_bytes_bucket)
 
 下图按你要回答的问题，把面板与格式选择分开：
 
-{{< figure src="/images/posts/grafana/442-how-to-visualize-prometheus-histograms-in-grafana/02-panel-choice.svg" caption="同一个 histogram 有三种用法：单点取值用 stat、看桶分布用 bar gauge 并改 format、看分布随时间变化用 Heatmap 并改成 Time series buckets。" >}}
+![同一个 histogram 有三种用法：单点取值用 stat、看桶分布用 bar gauge 并改 format、看分布随时间变化用 Heatmap 并改成 Time series buckets。](/images/posts/grafana/442-how-to-visualize-prometheus-histograms-in-grafana/02-panel-choice.svg)
 
 ## 结论
 
@@ -165,7 +165,7 @@ histogram_quantile(0.75, uploaded_image_bytes_bucket)
 
 我很想看到真实世界的 histogram 用例——如果你有的话，请把 Grafana 实例的截图发推特给 [@grafana](https://twitter.com/grafana)，或者贴到我们的社区论坛 [community.grafana.com](https://community.grafana.com?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text)。
 
-*用 Grafana 和 Prometheus 几分钟就能上手，配合 [Grafana Cloud](/products/cloud/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 更省事。我们有免费和付费的 Grafana Cloud 套餐，适配各种使用场景 —— [现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
+*用 Grafana 和 Prometheus 几分钟就能上手，配合 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-visualize-prometheus-histograms-in-grafana&plcmt=in-text) 更省事。我们有免费和付费的 Grafana Cloud 套餐，适配各种使用场景 —— [现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
 
 ---
 

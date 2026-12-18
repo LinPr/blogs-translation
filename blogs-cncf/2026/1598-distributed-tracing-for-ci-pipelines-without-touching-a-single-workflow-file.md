@@ -40,13 +40,11 @@ GitHub 已经知道几乎所有你想知道的东西。每次工作流运行、�
 
 一个带着 `githubreceiver` 组件的 [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/receiver/githubreceiver) 挂在一个组织级 GitHub webhook 后面，把进来的 `workflow_run` 与 `workflow_job` 事件直接转成 OTLP span。
 
-{{< figure src="/images/posts/cncf/1598-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file/01-collector-flow.svg"
-    caption="采集路径：组织级 webhook 只配一次，githubreceiver 把事件转成 OTLP span，再由 exporter 送往任意 OTLP 后端。工作流文件完全不用改。" >}}
+![采集路径：组织级 webhook 只配一次，githubreceiver 把事件转成 OTLP span，再由 exporter 送往任意 OTLP 后端。工作流文件完全不用改。](/images/posts/cncf/1598-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file/01-collector-flow.svg)
 
 有一点值得提前知道：它是 contrib 里的组件，稳定性仍处于 alpha，所以配置面会变。固定一个具体的 Collector 版本而不是跟 latest，升级前先扫一遍 changelog——这是很便宜的保险，免得某个配置字段在你眼皮底下悄悄改了形状。如果你对 tracing 还不熟，这个映射关系一看就懂：一次 workflow 变成一个外层 span，其中的每个 job 是一个子 span，job 里的每个 step 又是该 job 的子 span，所以你得到的是一棵能真正下钻的树，而不是平铺的一堆事件。
 
-{{< figure src="/images/posts/cncf/1598-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file/02-span-hierarchy.svg"
-    caption="事件到 span 的层级映射：workflow_run → workflow_job → step，逐层成为子 span，因此可以按某次慢运行一路下钻到具体步骤。" >}}
+![事件到 span 的层级映射：workflow_run → workflow_job → step，逐层成为子 span，因此可以按某次慢运行一路下钻到具体步骤。](/images/posts/cncf/1598-distributed-tracing-for-ci-pipelines-without-touching-a-single-workflow-file/02-span-hierarchy.svg)
 
 还有个不错的细节：span 与 trace ID 是**确定性**生成的，由 workflow 的 run ID 和每个 job 的 check run ID 哈希而来。如果你以后想在某个 step 内部发出自己的 telemetry，有工具可以做这件事：它能算出匹配的 ID，直接挂进同一条 trace，完全不需要和 Collector 协调。
 

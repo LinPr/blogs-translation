@@ -29,8 +29,7 @@ Ambient 把 Istio 的功能拆成两个层次：一个安全覆盖层，一个 L
 
 和 sidecar 类似，waypoint proxy 同样基于 Envoy，由 Istio 动态下发配置，为你的应用提供配置支撑。waypoint 的独特之处在于，它按 namespace 运行（默认），也可以按 service account 运行。因为运行在应用 Pod 之外，waypoint 的安装、升级和扩缩容都可以与应用解耦，同时还能降低运维成本。
 
-{{< figure src="/images/posts/cncf/388-istio-ambient-waypoint-proxy-made-simple/01-waypoint-path.svg"
-    caption="Ambient 下的请求路径：源 Pod 的 ztunnel 用 HBONE 把流量送到目的端 waypoint，waypoint 在 15008 端口终止连接，再交给 main_internal 内部 listener 执行策略并转发给 reviews 的各版本。" >}}
+![Ambient 下的请求路径：源 Pod 的 ztunnel 用 HBONE 把流量送到目的端 waypoint，waypoint 在 15008 端口终止连接，再交给 main_internal 内部 listener 执行策略并转发给 reviews 的各版本。](/images/posts/cncf/388-istio-ambient-waypoint-proxy-made-simple/01-waypoint-path.svg)
 
 waypoint proxy 通过 Kubernetes Gateway 资源声明式部署，也可以用方便的 `istioctl` 命令生成：
 
@@ -69,8 +68,7 @@ Istiod 会监听这些资源，自动为用户部署并管理对应的 waypoint 
 
 而在 waypoint 架构里，配置被大幅简化：每个 waypoint 只持有自己 namespace 的配置。
 
-{{< figure src="/images/posts/cncf/388-istio-ambient-waypoint-proxy-made-simple/02-config-scale.svg"
-    caption="两种架构的配置分发对比：源端代理要为每个源端准备全网配置，目的端 waypoint 只需要本 namespace 的配置。" >}}
+![两种架构的配置分发对比：源端代理要为每个源端准备全网配置，目的端 waypoint 只需要本 namespace 的配置。](/images/posts/cncf/388-istio-ambient-waypoint-proxy-made-simple/02-config-scale.svg)
 
 这里的情况完全不同了。我们只有 2 个 waypoint proxy，因为每个 waypoint 就能服务整个 namespace，而每个 waypoint 只需要自己 namespace 的配置。即使在这样简单的例子里，配置分发量也只有原来的 25%。
 
@@ -208,8 +206,8 @@ envoy://connect_originate/10.244.2.11:9080          HEALTHY OK            inboun
 envoy://connect_originate/10.244.2.14:9080          HEALTHY OK            inbound-vip|9080|http/v3|reviews.default.svc.cluster.local
 envoy://connect_originate/10.244.2.14:9080          HEALTHY OK            inbound-vip|9080|http|reviews.default.svc.cluster.local
 envoy://main_internal/                              HEALTHY OK            main_internal
-unix://./etc/istio/proxy/XDS                        HEALTHY OK            xds-grpc
-unix://./var/run/secrets/workload-spiffe-uds/socket HEALTHY OK            sds-grpc
+unix://etc/istio/proxy/XDS                        HEALTHY OK            xds-grpc
+unix://var/run/secrets/workload-spiffe-uds/socket HEALTHY OK            sds-grpc
 ```
 
 注意除了 reviews 之外，你不会看到任何其他服务的 endpoint，哪怕 `default` 和 `istio-system` namespace 里还有好几个别的服务。

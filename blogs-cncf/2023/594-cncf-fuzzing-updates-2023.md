@@ -59,8 +59,7 @@ Kyverno 的 fuzzing 审计新增了一套完整的连续 fuzzing 套件，包含
 
 Knative 的 fuzzing 审计聚焦于 Knative 核心子项目：Eventing、Serving 与 Pkg。审计员围绕 OSS-Fuzz 构建了 Knative 的连续 fuzzing 套件，为复杂数据处理以及 Knative 的自定义资源类型新增了 fuzzer。复杂的数据路径是通过人工审阅识别出来的。Knative 源码树中原本已有用于测试其自定义资源类型缺陷的 fuzzer，审计员重写了这些 fuzzer，以便更高效地利用 fuzzing 插桩提供的覆盖率反馈。审计期间编写的所有 fuzzer 都被加入 Knative 的连续 fuzzing 套件，并在审计完成数月之后仍在运行。
 
-{{< figure src="/images/posts/cncf/594-cncf-fuzzing-updates-2023/01-audit-flow.svg"
-    caption="一次专项 fuzzing 审计的产出不是「一份报告」，而是一条持续运行的流水线：目标代码 + fuzzer 接入 OSS-Fuzz 后持续跑覆盖率引导的变异，新提交不断把语料推向更深的路径，最终产出可分诊的问题。" >}}
+![一次专项 fuzzing 审计的产出不是「一份报告」，而是一条持续运行的流水线：目标代码 + fuzzer 接入 OSS-Fuzz 后持续跑覆盖率引导的变异，新提交不断把语料推向更深的路径，最终产出可分诊的问题。](/images/posts/cncf/594-cncf-fuzzing-updates-2023/01-audit-flow.svg)
 
 ### 2023 年 CNCF Fuzzing 的延展
 

@@ -36,7 +36,7 @@
 
 这一变化在插件刚安装、要求用户配置数据源时就会立刻显现。除了能配置默认数据库（现在还加上默认表），用户还能为日志和链路数据指定配置。最简单的形式下，这意味着只需为日志和/或 traces 数据指定默认数据库和表。不过，你也可以声明数据符合 OTel 规范（以及你使用的具体版本）。如果你改动过默认的 OTel schema，或者偏好用自己的格式，列名可以被覆盖。
 
-![logs_config.png](/uploads/logs_config_94ddef3f4a.png)
+![logs_config.png](https://clickhouse.com/uploads/logs_config_94ddef3f4a.png)
 
 这里的 Logs 配置相当简单——要让日志被渲染得好看（稍后你会看到），需要一个时间列、一个日志级别列和一个 message 列。
 
@@ -54,7 +54,7 @@ _版本 3_
 ![version4_grafana_plugin.png](https://clickhouse.com/uploads/version4_grafana_plugin_3f438d44ef.png)
 _版本 4_
 
-{{< figure src="/images/posts/clickhouse/blog-0276-clickhouse-grafana-plugin-4-0/01-flow.svg" caption="4.0 的查询生成路径：数据源里配好 OTel 列映射，Query Type 只决定构建器布局，构建器据此生成 SQL，渲染则完全交给 Grafana 面板。" >}}
+![4.0 的查询生成路径：数据源里配好 OTel 列映射，Query Type 只决定构建器布局，构建器据此生成 SQL，渲染则完全交给 Grafana 面板。](/images/posts/clickhouse/blog-0276-clickhouse-grafana-plugin-4-0/01-flow.svg)
 
 ## 查询 traces
 
@@ -62,19 +62,19 @@ Grafana 提供了丰富的链路查询与渲染能力。这要求目标存储能
 
 在 4.0 中，用户可以直接用过滤器搜索链路，例如把结果限制在耗时超过 SLA 的那些。识别顶层 trace 所需的查询会自动为用户生成，结果以表格形式返回，如下所示。这要求用户指定映射到必要概念的列，例如 TraceId。幸运的是，使用 OTel schema 的用户这些映射会自动填好。
 
-![trace_view.png](/uploads/trace_view_09977cc3df.png)
+![trace_view.png](https://clickhouse.com/uploads/trace_view_09977cc3df.png)
 
 注意上面还包含钻取单个链路、以及取回其关联日志的能力。后者是提供统一可观测性体验的基础——用户可以毫不费力地在不同数据类型之间穿梭。
 
-![traces_to_logs.gif](/uploads/traces_to_logs_f56012eeed.gif)
+![traces_to_logs.gif](https://clickhouse.com/uploads/traces_to_logs_f56012eeed.gif)
 
 "View trace" 链接会以 Grafana 所需格式取回一个链路的各个 span，从而能在分栏视图右侧渲染成瀑布图。
 
-![traces_to_trace.gif](/uploads/traces_to_trace_1e2969dccc.gif)
+![traces_to_trace.gif](https://clickhouse.com/uploads/traces_to_trace_1e2969dccc.gif)
 
 如果用户想检查某个特定链路及其 span，现在也支持按 id 搜索。同样无需 SQL，输入 id 搜索即可。这个具体流程是给那些从其他可观测性来源（例如日志）中发现目标链路的用户准备的。
 
-![trace_id_search.png](/uploads/trace_id_search_7f32364799.png)
+![trace_id_search.png](https://clickhouse.com/uploads/trace_id_search_7f32364799.png)
 
 这些无需写查询就能搜索并渲染链路的简单手段，让非 SQL 从业者也有机会享受 ClickHouse 的高压缩率和极快的取数时间。
 
@@ -82,21 +82,21 @@ Grafana 提供了丰富的链路查询与渲染能力。这要求目标存储能
 
 Logs 查询构建器主要面向 Grafana 的 Explore 视图，用户可以在那里列出日志事件并做钻取。假设你在用 OTel，那么查询日志数据现在只需要把 `Query Type` 选成 `Logs`，调整时间范围，点 `Run Query`。
 
-![logs_view.png](/uploads/logs_view_8e80b5809c.png)
+![logs_view.png](https://clickhouse.com/uploads/logs_view_8e80b5809c.png)
 
 如你所见，我们还会得到一个按时间展示各级别日志数量的直方图。由于现在有了 schema 中 level 字段和时间字段的必要信息，我们能够自动发出支撑这个可视化所需的 GROUP BY 查询。
 
 用户还可以选择给这些结果加过滤器、修改排序或限制结果条数，全都无需写 SQL。想深入的用户，SQL 查询会通过经典编辑器呈现出来可供编辑。
 
-![filtered_logs.png](/uploads/filtered_logs_54aeb30c28.png)
+![filtered_logs.png](https://clickhouse.com/uploads/filtered_logs_54aeb30c28.png)
 
 和链路类似，调试问题时日志也不是孤立消费的——用户会关心产生某条日志的请求所对应的链路。现在这项能力已支持：从日志中提取出的任何 trace 都会以可点击链接暴露。点击后会触发前面演示过的分栏视图（搜索链路并点击 traceid 时出现的那个）。
 
-![logs_to_traces.gif](/uploads/logs_to_traces_857e10ec4c.gif)
+![logs_to_traces.gif](https://clickhouse.com/uploads/logs_to_traces_857e10ec4c.gif)
 
 或者，用户可以用 "View trace logs" 按钮，只过滤出与某个特定链路相关的其他日志行。
 
-![logs_to_logs.gif](/uploads/logs_to_logs_e363ab5f75.gif)
+![logs_to_logs.gif](https://clickhouse.com/uploads/logs_to_logs_e363ab5f75.gif)
 
 ## 其他数据类型
 
@@ -104,15 +104,15 @@ Logs 查询构建器主要面向 Grafana 的 Explore 视图，用户可以在那
 
 TimeSeries 构建器提供一个用于按时间聚合数据的简洁构建器。用户既可以选 "Simple" 模式——按时间顺序直接取行用于渲染，也可以做按时间聚合，用 ClickHouse 的任意分析函数计算指标。两种情况下都必须指定时间字段，默认为第一个检测到的时间字段。任一模式下都可以指定一个 series 列，从而自动渲染成多行。下面展示 2020 到 2023 年北伦敦的英国房价均值。
 
-![mult_series.png](/uploads/mult_series_245c94a587.png)
+![mult_series.png](https://clickhouse.com/uploads/mult_series_245c94a587.png)
 
 如果你查的不是时间序列、日志或链路，Table 构建器可以看作第一个"逃生舱口"。通常这意味着你要画柱状图、表格或单个指标。下面我们再次用房价数据，以 bar gauge 展示全英排名前 10 的邮编。
 
-![column_bar.png](/uploads/column_bar_303ec94a4a.png)
+![column_bar.png](https://clickhouse.com/uploads/column_bar_303ec94a4a.png)
 
 记住，上面这些都不适用时你永远还有经典 SQL……或者，像我们一样，你就是爱 SQL！最后，所有这些新特性都可以组装成 Grafana 仪表盘里的 panel。
 
-![grafana_v4_dashboard.png](/uploads/grafana_v4_dashboard_1338edc6e8.png)
+![grafana_v4_dashboard.png](https://clickhouse.com/uploads/grafana_v4_dashboard_1338edc6e8.png)
 
 ## 展望
 

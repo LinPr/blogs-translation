@@ -21,7 +21,7 @@
 
 ---
 
-我们的总体使命是[让指标民主化](/blog/2015/09/30/democratize-metrics-what-does-it-mean/?pg=friends-dont-let-friends-abuse-pie-charts&plcmt=in-text)，但我们还有第二条座右铭，叫做 ***Don't get in the way of the data***（别挡着数据）。这条内部的信条逼着我们不断自问：我们现在做的事，对数据来说是最优解吗？Grafana 是一个把指标漂亮地展示出来的工具，但它同时也是一辆车，帮人们快速回答问题，并且让他们有能力提出新的问题。
+我们的总体使命是[让指标民主化](https://grafana.com/blog/2015/09/30/democratize-metrics-what-does-it-mean/?pg=friends-dont-let-friends-abuse-pie-charts&plcmt=in-text)，但我们还有第二条座右铭，叫做 ***Don't get in the way of the data***（别挡着数据）。这条内部的信条逼着我们不断自问：我们现在做的事，对数据来说是最优解吗？Grafana 是一个把指标漂亮地展示出来的工具，但它同时也是一辆车，帮人们快速回答问题，并且让他们有能力提出新的问题。
 
 我们经常做决定，试图保证用户能成功。大多数人大概都不知道，Grafana 的配色方案背后花了多少功夫、做了多少测试——要确保那些颜色在同一张图上、在深色和浅色两种主题下都能和谐共处。这只是一个很小的细节，但我相信它正是 Grafana 成功的原因之一：你不需要自己重新发明轮子，就能做出有效又好看的图。
 
@@ -65,7 +65,7 @@ Grafana 专精于时间序列数据，因此被展示的许多指标都带有某
 
 你立刻就能看出 2014 年第三季度和 2015 年第二季度之间的差别。你的视觉 CPU 划一条水平线过去，瞬间就知道哪个更大。
 
-{{< figure src="/images/posts/grafana/017-friends-dont-let-friends-abuse-pie-charts/01-pie-vs-bar.svg" caption="同一组数值的两种编码：饼图要先从角度换算成占比、再靠颜色对回图例，柱状图共享一条基线，比较直接发生在感知层。" >}}
+![同一组数值的两种编码：饼图要先从角度换算成占比、再靠颜色对回图例，柱状图共享一条基线，比较直接发生在感知层。](/images/posts/grafana/017-friends-dont-let-friends-abuse-pie-charts/01-pie-vs-bar.svg)
 
 ### 饼图不是用来长大的
 
@@ -105,7 +105,7 @@ Grafana 是活的！你创建 dashboard 的时候，query 可能只返回两三�
 
 饼图什么时候会来到 Grafana？盯住那条 GitHub issue 吧。
 
-{{< figure src="/images/posts/grafana/017-friends-dont-let-friends-abuse-pie-charts/02-panel-decision.svg" caption="加饼图之前的三问：依次判断是否时间序列、扇区是否 ≤ 2–3 个、扇区会不会增长，任一问不通过就改用 Graph、Table 或 Bar chart。" >}}
+![加饼图之前的三问：依次判断是否时间序列、扇区是否 ≤ 2–3 个、扇区会不会增长，任一问不通过就改用 Graph、Table 或 Bar chart。](/images/posts/grafana/017-friends-dont-let-friends-abuse-pie-charts/02-panel-decision.svg)
 
 ---
 

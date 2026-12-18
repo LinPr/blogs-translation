@@ -46,7 +46,7 @@ SIG API Machinery 提出的方案就是**声明式校验**：直接在 `types.go
 
 这些生成的函数随后被无缝注册到 API scheme。该生成器在设计上是一个可扩展框架：开发者只需描述自己解析哪些标签、应当产出什么 Go 逻辑，就能插入新的「Validator」。
 
-{{< figure src="/images/posts/kubernetes/728-kubernetes-v1-36-declarative-validation-ga/01-pipeline.svg" caption="从 types.go 的 +k8s: 标签到运行时校验：validation-gen 生成 Go 校验函数并注册到 scheme，请求进来时由生成的函数求值。" >}}
+![从 types.go 的 +k8s: 标签到运行时校验：validation-gen 生成 Go 校验函数并注册到 scheme，请求进来时由生成的函数求值。](/images/posts/kubernetes/728-kubernetes-v1-36-declarative-validation-ga/01-pipeline.svg)
 
 ### 一整套 +k8s: 标签
 
@@ -78,7 +78,7 @@ type ReplicationControllerSpec struct {
 
 有了声明式校验，这个安全机制是内置的。当用户更新一个已存在的对象时，校验框架会把传入对象与 `oldObject` 做比较。如果某个字段的值与其先前状态语义等价（也就是用户没动它），新的校验规则就会被跳过。这种「随处可用的棘轮」意味着我们可以立即放宽或收紧校验，并以尽可能小的破坏性落地。
 
-{{< figure src="/images/posts/kubernetes/728-kubernetes-v1-36-declarative-validation-ga/02-ratcheting.svg" caption="棘轮机制：更新时逐字段比较新旧对象，未变更的字段跳过新规则，只在真正被改动的字段上执行收紧后的校验。" >}}
+![棘轮机制：更新时逐字段比较新旧对象，未变更的字段跳过新规则，只在真正被改动的字段上执行收紧后的校验。](/images/posts/kubernetes/728-kubernetes-v1-36-declarative-validation-ga/02-ratcheting.svg)
 
 ## 用 `kube-api-linter` 扩展 API 评审
 

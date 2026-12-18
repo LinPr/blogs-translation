@@ -22,7 +22,7 @@
 
 ---
 
-7 月 19 日周五，Grafana Cloud 的托管 [Prometheus](/oss/prometheus/) 服务经历了约 30 分钟的中断。对受影响的客户，我深表歉意。我们的职责是提供你需要的监控工具，而当它们不可用时，我们让你的日子更难过。我们对这次中断非常重视。这篇博客说明发生了什么、我们如何响应，以及我们在做什么来确保它不再发生。
+7 月 19 日周五，Grafana Cloud 的托管 [Prometheus](https://grafana.com/oss/prometheus/) 服务经历了约 30 分钟的中断。对受影响的客户，我深表歉意。我们的职责是提供你需要的监控工具，而当它们不可用时，我们让你的日子更难过。我们对这次中断非常重视。这篇博客说明发生了什么、我们如何响应，以及我们在做什么来确保它不再发生。
 
 ## 背景
 
@@ -44,7 +44,7 @@ Kubernetes 集群上没有足够资源容纳这个新 Cortex 集群，而既有�
 
 下图是这个正反馈是怎么一圈圈放大的：
 
-{{< figure src="/images/posts/grafana/230-how-a-production-outage-was-caused-using-kubernetes-pod-priorities/01-preemption-cascade.svg" caption="每一轮抢占都产生一个持默认 medium 优先级的新 Pod，它又去抢占下一个未打高优先级的 Ingester，环环相扣直到所有 Ingester 都被赶走。" >}}
+![每一轮抢占都产生一个持默认 medium 优先级的新 Pod，它又去抢占下一个未打高优先级的 Ingester，环环相扣直到所有 Ingester 都被赶走。](/images/posts/grafana/230-how-a-production-outage-was-caused-using-kubernetes-pod-priorities/01-preemption-cascade.svg)
 
 Cortex 的 Ingester 是有状态的，最多持有最近 12 小时的数据。这样我们可以在写入长期存储之前更高效地压缩数据。为此，Cortex 用分布式哈希表（DHT）按 series 对数据分片，并以 Dynamo 风格的 quorum 一致性把每个 series 复制到三个 Ingester。Cortex 不会向正在关闭的 Ingester 写数据。因此，当大量 Ingester 同时离开 DHT 时，Cortex 无法达到写入所需的副本数，写入就会失败。
 
@@ -58,7 +58,7 @@ Cortex 的 Ingester 是有状态的，最多持有最近 12 小时的数据。�
 
 ## 影响
 
-中断总时长 26 分钟。没有数据丢失：Ingester 成功把它们内存里的全部数据刷到了长期存储。中断期间，客户的 Prometheus 服务器使用新的[基于 WAL 的 remote write](/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/) 代码（由 Grafana Labs 的 [Callum Styan](https://github.com/cstyan) 编写）缓冲了远端写入，并在中断结束后重放了失败的写入。
+中断总时长 26 分钟。没有数据丢失：Ingester 成功把它们内存里的全部数据刷到了长期存储。中断期间，客户的 Prometheus 服务器使用新的[基于 WAL 的 remote write](https://grafana.com/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/) 代码（由 Grafana Labs 的 [Callum Styan](https://github.com/cstyan) 编写）缓冲了远端写入，并在中断结束后重放了失败的写入。
 
 *（图：原文此处是一张「生产集群写入量」的嵌入面板，抓取时该嵌入已损坏、无法复原，故略去。）*
 
@@ -74,7 +74,7 @@ Cortex 的 Ingester 是有状态的，最多持有最近 12 小时的数据。�
 
 最后，我们会把前端鉴权反向代理的容量规划自动化，避免过载时出现我们看到的 OOM 行为；同时调查 Prometheus 的默认退避与扩缩容行为，避免「惊群」效应。
 
-这次中断也不全是坏消息：一旦给了足够容量，Cortex 自动恢复了，不需要额外干预。我们还获得了用 [Grafana Loki](/oss/loki)（我们新的日志聚合系统）来确认 Ingester 是否优雅退出的宝贵经验。
+这次中断也不全是坏消息：一旦给了足够容量，Cortex 自动恢复了，不需要额外干预。我们还获得了用 [Grafana Loki](https://grafana.com/oss/loki)（我们新的日志聚合系统）来确认 Ingester 是否优雅退出的宝贵经验。
 
 ## 总结
 

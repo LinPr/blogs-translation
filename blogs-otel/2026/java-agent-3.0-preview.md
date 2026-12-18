@@ -26,7 +26,7 @@
 
 ## 试用预览版
 
-下面的示例同时给出环境变量与[声明式配置](/docs/zero-code/java/agent/declarative-configuration/)。Java agent 中的声明式配置支持仍是实验性的。如果你决定尝试，[configuration converter](/docs/zero-code/java/agent/declarative-configuration/#convert-your-existing-configuration) 与 Ecosystem Explorer 的 [configuration builder](https://explorer.opentelemetry.io/java-agent/configuration/builder) 可以帮你上手。用 `-Dotel.config.file=/path/to/otel-config.yaml` 传入 YAML 文件。
+下面的示例同时给出环境变量与[声明式配置](https://opentelemetry.io/docs/zero-code/java/agent/declarative-configuration/)。Java agent 中的声明式配置支持仍是实验性的。如果你决定尝试，[configuration converter](https://opentelemetry.io/docs/zero-code/java/agent/declarative-configuration/#convert-your-existing-configuration) 与 Ecosystem Explorer 的 [configuration builder](https://explorer.opentelemetry.io/java-agent/configuration/builder) 可以帮你上手。用 `-Dotel.config.file=/path/to/otel-config.yaml` 传入 YAML 文件。
 
 下文先给环境变量（原网页的第一个选项卡），再给声明式配置（第二个选项卡）。YAML 片段是供你合并进现有配置文件的片段；请保留你自己的 resource、exporter 及其他设置。
 
@@ -137,7 +137,7 @@ instrumentation/development:
 
 ### 数据库端点标识
 
-关于数据库迁移的细节，请从[数据库语义约定稳定性迁移指南](/docs/specs/semconv/non-normative/db-migration/)开始。
+关于数据库迁移的细节，请从[数据库语义约定稳定性迁移指南](https://opentelemetry.io/docs/specs/semconv/non-normative/db-migration/)开始。
 
 对于受支持的数据库客户端，`server.address` 描述的是**配置的目标**，而 `network.peer.address` 标识**实际连接的端点**（在可得的情况下）。对于集群，配置的目标可能是一组端点而不是单个主机。请复查按 `server.address` 分组的服务图和仪表盘：即使属性名称没有变，分组也可能发生变化。
 

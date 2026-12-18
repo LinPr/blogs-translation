@@ -77,8 +77,7 @@ Manager 会定期同步 peer 的信息，也允许手动刷新。此外，它会
 
 客户端启动时会把 hostname 和 IP 上报给 Manager。Manager 随后根据集群作用域（cluster scopes）的配置，把最匹配的集群（含 scheduler 与 seed peer）返回给客户端。
 
-{{< figure src="/images/posts/cncf/1082-dragonfly-v2-2-0-has-been-released/01-cluster-match.svg"
-    caption="客户端归属匹配：客户端上报 hostname 与 IP，Manager 按 cluster scopes（v2.2.0 起支持 hostname 正则与 CIDR）选出最匹配的集群，再把该集群的 scheduler 与 seed peer 返回给客户端。" >}}
+![客户端归属匹配：客户端上报 hostname 与 IP，Manager 按 cluster scopes（v2.2.0 起支持 hostname 正则与 CIDR）选出最匹配的集群，再把该集群的 scheduler 与 seed peer 返回给客户端。](/images/posts/cncf/1082-dragonfly-v2-2-0-has-been-released/01-cluster-match.svg)
 
 #### **支持跨集群创建任务的分布式限流**
 

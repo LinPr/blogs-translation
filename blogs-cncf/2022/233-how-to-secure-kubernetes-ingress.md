@@ -30,8 +30,7 @@ Ingress 在保护 Kubernetes 应用安全方面也扮演着重要角色，因为
 
 下图是配置完成后一次请求的实际路径：TLS 在 Ingress Controller 处终止，进入集群后的转发已经是明文 HTTP。
 
-{{< figure src="/images/posts/cncf/233-how-to-secure-kubernetes-ingress/01-request-path.svg"
-    caption="TLS 在 Ingress Controller 终止：外部到 Controller 是 HTTPS，Controller 到 Service、Pod 是集群内 HTTP，因此 Controller 才是证书的实际持有者。" >}}
+![TLS 在 Ingress Controller 终止：外部到 Controller 是 HTTPS，Controller 到 Service、Pod 是集群内 HTTP，因此 Controller 才是证书的实际持有者。](/images/posts/cncf/233-how-to-secure-kubernetes-ingress/01-request-path.svg)
 
 ## Kubernetes Ingress 的 SSL/TLS
 
@@ -227,8 +226,7 @@ spec:
 
 证书从申请到落地的完整回路如下图：注解只是触发器，Secret 才是 Ingress 真正读取的对象，而续期靠的是同一个回路重跑。
 
-{{< figure src="/images/posts/cncf/233-how-to-secure-kubernetes-ingress/02-cert-lifecycle.svg"
-    caption="证书生命周期回路：Ingress 注解触发 cert-manager，cert-manager 走 ACME http01 找 Let's Encrypt 签证书，产物写回 Secret，到期前再由同一回路续期。" >}}
+![证书生命周期回路：Ingress 注解触发 cert-manager，cert-manager 走 ACME http01 找 Let's Encrypt 签证书，产物写回 Secret，到期前再由同一回路续期。](/images/posts/cncf/233-how-to-secure-kubernetes-ingress/02-cert-lifecycle.svg)
 
 ## 结论
 

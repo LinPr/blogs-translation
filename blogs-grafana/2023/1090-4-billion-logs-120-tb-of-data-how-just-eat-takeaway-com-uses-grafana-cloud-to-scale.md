@@ -26,7 +26,7 @@
 
 今天，他们的努力已经支撑起一个数字惊人的可观测性生态。JET 拥有 9400 万客户，一支 900 人的工程师与开发者团队管理着 700 多个微服务。折算下来是每天 40 亿条日志、20 亿个数据点、800 万条活跃 metric series，以及近 120 TB 可用数据。
 
-在最近一场 [ObservabilityCON 2022](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上，Murray 与首席平台工程师 Andrew Marwood 做了题为[「Grafana Cloud 如何为 Just Eat Takeaway.com 平台提供近实时可见性」](/go/observabilitycon/2022/how-grafana-cloud-enables-near-real-time-visibility-into-the-just-eat-takeaway-platform/?pg=blog&plcmt=body-txt)的分享，完整梳理了他们的可观测性旅程，包括如何借助 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，以及接下来为什么把重心放在 OpenTelemetry 上。
+在最近一场 [ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上，Murray 与首席平台工程师 Andrew Marwood 做了题为[「Grafana Cloud 如何为 Just Eat Takeaway.com 平台提供近实时可见性」](https://grafana.com/go/observabilitycon/2022/how-grafana-cloud-enables-near-real-time-visibility-into-the-just-eat-takeaway-platform/?pg=blog&plcmt=body-txt)的分享，完整梳理了他们的可观测性旅程，包括如何借助 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，以及接下来为什么把重心放在 OpenTelemetry 上。
 
 ## 转向 Graphite 与 Grafana Cloud 的混合模式
 
@@ -38,7 +38,7 @@ JET 最初维护着好几套自建 Graphite 栈，把数据分片到多个实例
 
 下图是这个混合模型的分工：
 
-{{< figure src="/images/posts/grafana/1090-4-billion-logs-120-tb-of-data-how-just-eat-takeaway-com-uses-grafana-cloud-to-scale/01-hybrid-model.svg" caption="JET 的混合可观测性模型：同一份遥测数据走两条留存路径——本地 Graphite 留短期窗口供告警求值，Grafana Cloud 承担 dashboard 与长期查询。" >}}
+![JET 的混合可观测性模型：同一份遥测数据走两条留存路径——本地 Graphite 留短期窗口供告警求值，Grafana Cloud 承担 dashboard 与长期查询。](/images/posts/grafana/1090-4-billion-logs-120-tb-of-data-how-just-eat-takeaway-com-uses-grafana-cloud-to-scale/01-hybrid-model.svg)
 
 这个分工的关键在于：告警要的是「快」和「我能控制」，长期查询要的是「便宜」和「不用我运维」。把两者拆开，才让团队从「既要扩容 Graphite 又要伺候它」里脱身。
 
@@ -56,9 +56,9 @@ JET 最初维护着好几套自建 Graphite 栈，把数据分片到多个实例
 
 ## 下一步？
 
-他们演进的下一阶段，是把重心放到 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 上。「有了它，我们拥有了一种不被特定厂商或工具绑架的通用可观测性语言。」Murray 说。他补充道，最初的 POC 聚焦在用 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 做 OpenTelemetry tracing，并且已经带来了性能提升。长期来看，「这会带来一致性，并把我们的工程团队解放出来」，Murray 说，「这是一个非常令人鼓舞、令人兴奋的位置。」
+他们演进的下一阶段，是把重心放到 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 上。「有了它，我们拥有了一种不被特定厂商或工具绑架的通用可观测性语言。」Murray 说。他补充道，最初的 POC 聚焦在用 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 做 OpenTelemetry tracing，并且已经带来了性能提升。长期来看，「这会带来一致性，并把我们的工程团队解放出来」，Murray 说，「这是一个非常令人鼓舞、令人兴奋的位置。」
 
-*想进一步了解 Just Eat Takeaway.com 用 Grafana Cloud 扩展可观测性的方法论，可以[观看他们的完整演讲](/go/observabilitycon/2022/how-grafana-cloud-enables-near-real-time-visibility-into-the-just-eat-takeaway-platform/?pg=blog&plcmt=body-txt)。我们在 [ObservabilityCON 2022](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播。*
+*想进一步了解 Just Eat Takeaway.com 用 Grafana Cloud 扩展可观测性的方法论，可以[观看他们的完整演讲](https://grafana.com/go/observabilitycon/2022/how-grafana-cloud-enables-near-real-time-visibility-into-the-just-eat-takeaway-platform/?pg=blog&plcmt=body-txt)。我们在 [ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播。*
 
 ---
 

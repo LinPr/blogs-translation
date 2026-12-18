@@ -21,7 +21,7 @@
 
 ---
 
-***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
+***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](https://kubernetes.io/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
 
 [OpenAPI](https://www.openapis.org/) 让 API 提供者可以定义自己的操作与模型，并让开发者能自动化他们的工具、生成自己喜欢的语言的客户端来与该 API server 通信。Kubernetes 支持 swagger 1.2（OpenAPI spec 的旧版本）已经有一段时间了，但那份 spec 既不完整也不合法，导致基于它生成工具/客户端很困难。
 
@@ -33,7 +33,7 @@ spec 是模块化的，按 GroupVersion 划分：这是面向未来的做法，�
 
 下图示意这份 spec 的来源与去向——它是构建产物，而不是手工维护的文档：
 
-{{< figure src="/images/posts/kubernetes/132-kubernetes-supports-openapi/01-spec-pipeline.svg" caption="1.5 起 swagger.json 由 API 类型定义加 tag 自动生成，再作为输入喂给 codegen，产出客户端与文档；spec 不再是需要单独维护的一份文件。" >}}
+![1.5 起 swagger.json 由 API 类型定义加 tag 自动生成，再作为输入喂给 codegen，产出客户端与文档；spec 不再是需要单独维护的一份文件。](/images/posts/kubernetes/132-kubernetes-supports-openapi/01-spec-pipeline.svg)
 
 spec 的结构在 [OpenAPI spec 定义](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md)中有详细说明。我们用[操作的 tags](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/2.0.md#tag-object) 来分隔各个 GroupVersion，并尽可能填满了关于 paths/operations 与模型的信息。对某个具体操作，所有参数、调用方法和响应都有文档。
 

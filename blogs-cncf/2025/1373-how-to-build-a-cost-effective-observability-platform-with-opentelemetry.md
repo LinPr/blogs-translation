@@ -60,8 +60,7 @@
 
 这套结构保证了 dev 环境的指标突增只会节流那个租户，生产环境不受影响。
 
-{{< figure src="/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/01-centralized-backend.svg"
-    caption="集中式后端、分布式 Collector：每个集群的 Collector 只负责注入租户头并前送 OTLP，隔离与限流发生在中心后端的 tenant 维度上。" >}}
+![集中式后端、分布式 Collector：每个集群的 Collector 只负责注入租户头并前送 OTLP，隔离与限流发生在中心后端的 tenant 维度上。](/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/01-centralized-backend.svg)
 
 > 💡 **译注**：`X-Scope-OrgID` 是 Grafana 系（Mimir、Loki、Tempo 共用）的租户标识约定，本质是一个 HTTP 头。它的价值在于把「多租户」从应用侧下沉到网关侧：业务代码不需要知道自己属于哪个租户，只要 Collector 统一注入，后端就能按租户拆分配额、单独限流。这也是为什么作者强调「分布式 Collector + 中心化后端」比「每个集群一套 LGTM」便宜得多——后者要为每套后端付出固定资源成本。
 
@@ -105,8 +104,7 @@ runtimeConfig:
 3. 过滤/转换（`filter`、`transform`）
 4. `batch` 放最后（投递效率最高）
 
-{{< figure src="/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/03-processor-order.svg"
-    caption="processor 顺序：memory_limiter 必须最前、batch 必须最后，中间的补标签步骤要早于依赖标签的过滤规则。" >}}
+![processor 顺序：memory_limiter 必须最前、batch 必须最后，中间的补标签步骤要早于依赖标签的过滤规则。](/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/03-processor-order.svg)
 
 ## 关键挑战
 
@@ -128,8 +126,7 @@ opentelemetryCollector:
 
 *DaemonSet 配 `per-node`*
 
-{{< figure src="/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/02-target-allocator.svg"
-    caption="目标分配前后对比：不分配时每个 collector 各自维护全量目标池，抓取量随节点数相乘；per-node 分配后每个 collector 只抓本节点任务，抓取量回到线性增长。" >}}
+![目标分配前后对比：不分配时每个 collector 各自维护全量目标池，抓取量随节点数相乘；per-node 分配后每个 collector 只抓本节点任务，抓取量回到线性增长。](/images/posts/cncf/1373-how-to-build-a-cost-effective-observability-platform-with-opentelemetry/02-target-allocator.svg)
 
 **需要监控这些指标：**
 

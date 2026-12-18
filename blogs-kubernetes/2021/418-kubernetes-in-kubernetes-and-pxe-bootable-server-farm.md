@@ -62,8 +62,7 @@
 
 在 release [部署完成](https://asciinema.org/a/407280)之后，你会看到一组 Pod：**admin-container**、两个副本的 **apiserver**、**controller-manager**、**etcd-cluster**、**scheduller**，以及一个初始化集群的 job。最后你还会得到一条命令，可以借此获得 admin 容器的 shell，用它来观察内部发生了什么：
 
-{{< figure src="/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/01-kink-architecture.svg"
-    caption="Kubernetes-in-Kubernetes 的部署形态：一套完整的控制面（etcd / apiserver / controller-manager / scheduler）以 Pod 形式跑在父集群里，admin 容器负责用 kubeadm 和 kubectl 完成初始化，证书由 cert-manager 签发。" >}}
+![Kubernetes-in-Kubernetes 的部署形态：一套完整的控制面（etcd / apiserver / controller-manager / scheduler）以 Pod 形式跑在父集群里，admin 容器负责用 kubeadm 和 kubectl 完成初始化，证书由 cert-manager 签发。](/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/01-kink-architecture.svg)
 
 另外，我们来看看证书。如果你安装过 Kubernetes，就会知道它有一个*吓人*的目录 `/etc/kubernetes/pki`，里面放着一堆证书。在 Kubernetes-in-Kubernetes 的场景下，这些证书完全由 cert-manager 自动管理。因此，你只需要在安装时把所有证书参数传给 Helm，所有证书都会为你的集群自动生成。
 
@@ -109,8 +108,7 @@
 
 下图是物理节点的引导链路：
 
-{{< figure src="/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/02-pxe-boot-flow.svg"
-    caption="节点上电后从指定 MAC 发 DHCP 请求，被重定向到对应的 PXE 服务器；内核与 initrd 经 HTTP 下载，rootfs 镜像随后载入内存并以 loop 方式挂载，最后 systemd 拉起 kubelet 完成 kubeadm join。" >}}
+![节点上电后从指定 MAC 发 DHCP 请求，被重定向到对应的 PXE 服务器；内核与 initrd 经 HTTP 下载，rootfs 镜像随后载入内存并以 loop 方式挂载，最后 systemd 拉起 kubelet 完成 kubeadm join。](/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/02-pxe-boot-flow.svg)
 
 但这个简单的例子并不总是够用，有时你可能需要修改引导时的逻辑。例如这里有一个 [advanced\_network](https://github.com/kvaps/kubefarm/tree/v0.13.1/examples/advanced_network) 目录，里面有一个带简单 shell 脚本的 [values 文件](https://github.com/kvaps/kubefarm/tree/v0.13.1/examples/advanced_network)。我们把它叫做 `network.sh`：
 
@@ -166,8 +164,7 @@
 
 这时 Konnectivity 就来救场了。Konnectivity 是为 Kubernetes 专门开发的一个巧妙代理服务器。它可以作为 server 部署在 apiserver 旁边。而 Konnectivity-agent 以多个副本直接部署在你想要访问的集群里。agent 与 server 建立连接，并搭建一条稳定的通道，使 apiserver 能够访问该集群中的所有 webhook 和所有 kubelet。于是，现在与该集群的所有通信都经过 Konnectivity-server 完成：
 
-{{< figure src="/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/03-konnectivity.svg"
-    caption="apiserver 在父集群、webhook 与 kubelet 在子集群时，直接访问会失败：kube-apiserver 解析不出子集群内的 ClusterIP 与 DNS 名。Konnectivity-agent 主动外连 Konnectivity-server 建立隧道，把这批反向请求（webhook 调用、logs、exec）统一代理进子集群。" >}}
+![apiserver 在父集群、webhook 与 kubelet 在子集群时，直接访问会失败：kube-apiserver 解析不出子集群内的 ClusterIP 与 DNS 名。Konnectivity-agent 主动外连 Konnectivity-server 建立隧道，把这批反向请求（webhook 调用、logs、exec）统一代理进子集群。](/images/posts/kubernetes/418-kubernetes-in-kubernetes-and-pxe-bootable-server-farm/03-konnectivity.svg)
 
 ## 我们的计划
 

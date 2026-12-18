@@ -20,7 +20,7 @@
 
 ---
 
-这一空白正在补上。OpenTelemetry 社区宣布 [OpenTelemetry Go 编译期插桩](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) 的首个稳定版本发布。当我们在 2025 年初[宣布这个 SIG](/blog/2025/go-compile-time-instrumentation/) 时，Alibaba 与 Datadog 联手，要构建一种统一、厂商中立的、在构建期为 Go 做插桩的方式。v1 就是这个项目的首个稳定版本。
+这一空白正在补上。OpenTelemetry 社区宣布 [OpenTelemetry Go 编译期插桩](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation) 的首个稳定版本发布。当我们在 2025 年初[宣布这个 SIG](https://opentelemetry.io/blog/2025/go-compile-time-instrumentation/) 时，Alibaba 与 Datadog 联手，要构建一种统一、厂商中立的、在构建期为 Go 做插桩的方式。v1 就是这个项目的首个稳定版本。
 
 如果你构建并运行 Go 服务，只需在构建二进制或容器镜像的方式上改一行，就能为应用及其依赖获得 OpenTelemetry 的 traces 和 metrics，且无需改代码。对平台工程师或 SRE 而言，这意味着无需等待每个团队各自给代码插桩，就能为整个机群的服务补上可观测性。
 
@@ -35,7 +35,7 @@ Go 编译成单个静态二进制，长久以来这让自动插桩比解释型�
 - **零代码插桩**：无需手工改代码，即可为应用及其依赖插桩。
 - **编译期注入，无额外运行时开销**：插桩被编译进二进制，而非运行时挂载。
 - **第三方与标准库覆盖**：可为你不拥有的依赖和标准库包插桩。
-- **v1 支持的插桩**：常见库和框架，包括 `net/http`、`database/sql`、gRPC、Redis，以及 Go runtime metrics，后续还会持续增加。完整最新列表见[支持的库](/docs/zero-code/go/compile-time/supported-libraries/)。
+- **v1 支持的插桩**：常见库和框架，包括 `net/http`、`database/sql`、gRPC、Redis，以及 Go runtime metrics，后续还会持续增加。完整最新列表见[支持的库](https://opentelemetry.io/docs/zero-code/go/compile-time/supported-libraries/)。
 - **基于规则且可扩展**：通过 SIG 的 instrumentation-rule 格式即可为新库添加支持。参见[插桩指南](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.0.0/docs/instrument-guide.md)和[规则参考](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/blob/v1.0.0/docs/rules.md)。
 - **符合语义约定**：产出的遥测遵循当前 OpenTelemetry 语义约定。
 - **CI/CD 友好**：可在开发期运行，或直接放入构建流水线。
@@ -46,15 +46,15 @@ Go 编译成单个静态二进制，长久以来这让自动插桩比解释型�
 
 项目附带一个名为 `otelc` 的命令行工具，它封装了标准 Go 工具链。构建改动只有一行：在原本运行 `go build` 的地方改为运行 `otelc go build`。`go` 之后的所有参数都会转发给工具链，因此构建的其余部分保持不变；同样的替换也适用于容器构建。默认情况下，`otelc` 会自动发现你模块中受支持的库并插桩，无需配置，无需改代码。
 
-要安装 `otelc`、通过它构建应用并查看产出的遥测，请遵循[快速入门指南](/docs/zero-code/go/compile-time/getting-started/)。其他内容——配置、支持的库、问题排查——请见[编译期插桩文档](/docs/zero-code/go/compile-time/)。
+要安装 `otelc`、通过它构建应用并查看产出的遥测，请遵循[快速入门指南](https://opentelemetry.io/docs/zero-code/go/compile-time/getting-started/)。其他内容——配置、支持的库、问题排查——请见[编译期插桩文档](https://opentelemetry.io/docs/zero-code/go/compile-time/)。
 
 ## 什么时候该用它？
 
 如果你编写或运维 Go 服务，现在有三种互补的方式获取 OpenTelemetry 遥测，编译期插桩正是成立公告里承诺的第三种：
 
 - **编译期插桩（本项目）**：适用于可以重新构建应用，且希望不改代码、无额外运行时开销、覆盖依赖与标准库的场景。
-- **eBPF 插桩（[OpenTelemetry eBPF Instrumentation，即 OBI](/docs/zero-code/obi/)）**：适用于无法重新构建二进制，或希望从进程外做零代码、多语言插桩的场景。
-- **用 [OpenTelemetry Go API](/docs/languages/go/) 手工插桩**：适用于自定义 span 和领域特定遥测，可与其他两种组合使用。
+- **eBPF 插桩（[OpenTelemetry eBPF Instrumentation，即 OBI](https://opentelemetry.io/docs/zero-code/obi/)）**：适用于无法重新构建二进制，或希望从进程外做零代码、多语言插桩的场景。
+- **用 [OpenTelemetry Go API](https://opentelemetry.io/docs/languages/go/) 手工插桩**：适用于自定义 span 和领域特定遥测，可与其他两种组合使用。
 
 v1 发布的是一组聚焦的插桩，而非整个 Go 生态的全集，覆盖范围会随每个版本扩展。如果你依赖的库尚未覆盖，可以为它加一条规则，或把编译期插桩与手工 span 结合使用。上述三种方式以不同手段解决相互重叠的问题，因此我们正与 OBI 和 Go SIG 合作撰写后续文章，深入比较它们。
 
@@ -63,7 +63,7 @@ v1 发布的是一组聚焦的插桩，而非整个 Go 生态的全集，覆盖�
 v1 覆盖了编译期方案的核心。接下来的优先事项：
 
 - **更多插桩**：扩展对常用 Go 库和框架的覆盖，让更多应用在换上 `otelc` 后即刻可用。
-- **基于 Registry 的发现**：利用现有的 [OpenTelemetry Registry](/ecosystem/registry/) 发现并分发插桩，让你无需等待新的 `otelc` 版本即可获得对新库的支持。
+- **基于 Registry 的发现**：利用现有的 [OpenTelemetry Registry](https://opentelemetry.io/ecosystem/registry/) 发现并分发插桩，让你无需等待新的 `otelc` 版本即可获得对新库的支持。
 - **性能**：持续降低构建期与运行时成本。
 - **采用与认知**：投入文档、示例和布道，让团队知道有这个工具以及如何融入构建。
 

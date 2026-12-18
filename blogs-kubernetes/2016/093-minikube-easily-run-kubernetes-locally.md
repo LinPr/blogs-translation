@@ -64,7 +64,7 @@ Minikube 构建在 Docker 的 [libmachine](https://github.com/docker/machine/tre
 
 [RedSpread](https://redspread.com/) 慷慨地把他们的 [localkube](https://github.com/redspread/localkube) 代码库捐给了 Minikube 仓库，我们用它在一个虚拟机里拉起单进程的 Kubernetes 集群。localkube 把 etcd、DNS、Kubelet 和全部 Kubernetes master 组件打包进一个 Go 二进制，通过各自独立的 goroutine 运行它们。
 
-{{< figure src="/images/posts/kubernetes/093-minikube-easily-run-kubernetes-locally/01-layers.svg" caption="Minikube 省掉的是多节点与云厂商集成，不是 API：master 组件和 etcd 都被压进同一个进程，用 goroutine 隔离。" >}}
+![Minikube 省掉的是多节点与云厂商集成，不是 API：master 组件和 etcd 都被压进同一个进程，用 goroutine 隔离。](/images/posts/kubernetes/093-minikube-easily-run-kubernetes-locally/01-layers.svg)
 
 > 💡 **译注**：把 master 组件塞进一个进程（localkube）是这里最关键的取舍。真实集群里 apiserver、scheduler、controller-manager、etcd 各自是独立进程、独立故障域，跨进程用网络通信；localkube 把它们变成同一进程内的 goroutine，网络退化成内存调用。好处是资源占用小、启动快；代价是部分「跨组件网络行为」在本地测不出来，所以本地跑通不等于线上一定没问题。
 

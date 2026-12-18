@@ -65,7 +65,7 @@ locals {
 
 软件工程师早就用「Design by Contract（按契约设计）」来构建可靠、可组合的系统。这套方法在组件之间建立正式约定：各自提供什么、各自需要什么。把这些原则搬到基础设施上，会通过四根支柱改变组件之间的交互方式：
 
-{{< figure src="/images/posts/cncf/1288-beyond-terraform-modules-infrastructure-design-by-contract/01-traditional-vs-contract.svg" caption="传统模块拼接与契约驱动的核心差别：类型是否承载语义、校验落在哪一阶段、环境差异写进契约还是靠目录复制。" >}}
+![传统模块拼接与契约驱动的核心差别：类型是否承载语义、校验落在哪一阶段、环境差异写进契约还是靠目录复制。](/images/posts/cncf/1288-beyond-terraform-modules-infrastructure-design-by-contract/01-traditional-vs-contract.svg)
 
 ### 1. 契约驱动的组合：组件之间的显式接口
 
@@ -111,7 +111,7 @@ inputs:
 
 就像软件契约保证函数行为一样，这些基础设施契约保证组合与集成是正确的。
 
-{{< figure src="/images/posts/cncf/1288-beyond-terraform-modules-infrastructure-design-by-contract/02-contract-composition.svg" caption="契约把「字符串对接」换成「类型对接」：VPC 模块只声明产出 @output/aws-vpc，K8s 模块只声明需要该类型，编排器在组合期完成匹配校验，错配不必等到 apply。" >}}
+![契约把「字符串对接」换成「类型对接」：VPC 模块只声明产出 @output/aws-vpc，K8s 模块只声明需要该类型，编排器在组合期完成匹配校验，错配不必等到 apply。](/images/posts/cncf/1288-beyond-terraform-modules-infrastructure-design-by-contract/02-contract-composition.svg)
 
 > 💡 **译注**：为什么非要把 VPC 和 EKS 之间的连接做成类型，而不是继续用 `string`？关键在于**校验发生的时机**。Terraform 的变量类型只表达「形状」（是字符串还是字符串列表），不表达「语义」（这个 `vpc_id` 是不是来自同一个 VPC、同一个 region 的私有子网）。所以错误只能在 plan/apply 时以「资源创建失败」的形式出现，此时已经动过云上资源了。引入带语义的类型后，校验可以挪到合成（composition）阶段——也就是还没碰任何云 API 的时候，失败成本从「回滚半个集群」降到「改一行 YAML」。这也是所有基础设施即代码方案共同的进化方向：把错误尽量左移。
 

@@ -41,8 +41,7 @@
 
 > 💡 **译注**：`--no-remote-bases=true` 之所以被建议在生产环境打开，是因为 Kustomize 的 remote base 会让 `kustomize-controller` 在 reconcile 时去外部 URL 拉取清单——这条路径绕过了 Flux 的 Source 抽象，既可能是 SSRF 面（谁能改那个 URL 上放的内容，谁就能改你的集群状态），也把 reconcile 的确定性押在了外部服务的可用性上。打开这个开关等于把「集群状态只由 Git 里的 Source Artifact 决定」变成一条硬约束，而这恰好是 GitOps 可审计性的前提。代价是：任何依赖 remote base 的现有 overlay 会直接 reconcile 失败，升级前要先 `kustomize build` 逐个验证。
 
-{{< figure src="/images/posts/cncf/217-flux-may-2022-update/01-no-remote-bases.svg"
-    caption="是否打开 remote base 的取舍：它决定了「谁能影响集群状态」这个问题的答案范围。" >}}
+![是否打开 remote base 的取舍：它决定了「谁能影响集群状态」这个问题的答案范围。](/images/posts/cncf/217-flux-may-2022-update/01-no-remote-bases.svg)
 
 ### 🔒 Flux 安全公告
 

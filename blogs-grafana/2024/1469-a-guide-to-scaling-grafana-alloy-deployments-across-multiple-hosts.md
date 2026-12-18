@@ -17,7 +17,7 @@
 
 ## 导读
 
-上周我们[介绍了 Grafana Alloy](/blog/2024/04/09/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text) —— 它是我们的 OpenTelemetry Collector 发行版，内置 Prometheus pipeline，支持 metric、log、trace 与 profile。看到社区接纳 Alloy 我们很兴奋，也希望能帮大家尽可能轻松地使用它、扩展它。（全文分 6 个小节展开。）
+上周我们[介绍了 Grafana Alloy](https://grafana.com/blog/2024/04/09/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text) —— 它是我们的 OpenTelemetry Collector 发行版，内置 Prometheus pipeline，支持 metric、log、trace 与 profile。看到社区接纳 Alloy 我们很兴奋，也希望能帮大家尽可能轻松地使用它、扩展它。（全文分 6 个小节展开。）
 
 ---
 
@@ -139,13 +139,13 @@ Ansible inventory 保存在名为 `inventory` 的文件里，每行列出主机 
 sudo systemctl status alloy.service
 ```
 
-如果 Alloy 服务没在运行，可能是配置语法有问题，或者需要进一步调试。需要帮助时，可以看看关于[正确配置 Alloy](/docs/alloy/latest/concepts/configuration-syntax/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text) 与[排查常见问题](/docs/alloy/latest/tasks/debug/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text)的文档。
+如果 Alloy 服务没在运行，可能是配置语法有问题，或者需要进一步调试。需要帮助时，可以看看关于[正确配置 Alloy](https://grafana.com/docs/alloy/latest/concepts/configuration-syntax/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text) 与[排查常见问题](https://grafana.com/docs/alloy/latest/tasks/debug/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text)的文档。
 
 ## 下一步：配置 clustering
 
-一旦你在多台 Linux 主机上把 [Grafana Alloy](/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) 跑起来了，下一步就是把它配置成 clustering，以提升性能与可靠性。这套设置让各个 Alloy 实例协作起来，高效分担工作负载，并确保你的监控系统即便在高负载下依然可用。
+一旦你在多台 Linux 主机上把 [Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) 跑起来了，下一步就是把它配置成 clustering，以提升性能与可靠性。这套设置让各个 Alloy 实例协作起来，高效分担工作负载，并确保你的监控系统即便在高负载下依然可用。
 
-关于如何为 Alloy 配置 clustering 的详细指引（包含分步说明与最佳实践），请参考我们的[文档](/docs/alloy/latest/concepts/clustering/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text)。
+关于如何为 Alloy 配置 clustering 的详细指引（包含分步说明与最佳实践），请参考我们的[文档](https://grafana.com/docs/alloy/latest/concepts/clustering/?pg=a-guide-to-scaling-grafana-alloy-deployments-across-multiple-hosts&plcmt=in-text)。
 
 下图把这份指南的部署链路画出来：
 
@@ -193,7 +193,7 @@ sudo systemctl status alloy.service
 
 > 💡 **译注**：几个要点。第一，**role 与 playbook 的分工**：`grafana.grafana.alloy` 这个 role 负责「装包、写配置、起服务、设开机自启」这一整串动作，而 playbook 里的 `config:` 变量就是你写给 Alloy 的 `.alloy` 配置正文 —— 所以你在 playbook 里看到的 `prometheus.scrape` / `prometheus.remote_write` 就是 Alloy 组件语法（也就是本文发布时刚从 River 改名过来的那套语法），不是 Prometheus 的 YAML。第二，**`forward_to` 是 Alloy 组件的连线方式**：每个组件声明自己的输出 receiver 列表，接收方是另一个组件的 `.receiver` 字段 —— 这就是 Alloy 里「pipeline」的实现方式，靠引用而非隐式传递。第三，**`become: true` 不能省**：安装系统包、注册 systemd 服务都需要 root，这也是 `ansible.cfg` 里 `remote_user=root` 的原因；生产环境更推荐普通用户 + sudo。第四，**`ansible.cfg` 在原文里是被压成一行的**（因为 staging 里换行丢失），这里保留原样；实际使用时应该按标准 INI 格式分行写，否则 Ansible 解析会报错。第五，**clustering 解决的是「同一目标被多台重复抓取」的问题**：多主机各自 `prometheus.scrape` 本机目标没问题，但如果多台 Alloy 都去抓同一批集中式目标（例如一批 Exporter），就会产生重复样本；开 clustering 后它们按哈希分片，各自只抓一部分，并且互为副本保证高可用 —— 这也是 1463 那篇里说 Alloy「原生 clustering」的实际用途。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

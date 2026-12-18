@@ -21,7 +21,7 @@
 
 ---
 
-Grafana v4.1 现已[开放下载](/grafana/download?pg=grafana-4-1-release&plcmt=in-text)。新版本包含大量改进，其中绝大多数来自 pull request。4.1.0 能在 4.0 之后这么快发布，全靠 Grafana 社区和所有贡献者。向大家竖个大拇指！
+Grafana v4.1 现已[开放下载](https://grafana.com/grafana/download?pg=grafana-4-1-release&plcmt=in-text)。新版本包含大量改进，其中绝大多数来自 pull request。4.1.0 能在 4.0 之后这么快发布，全靠 Grafana 社区和所有贡献者。向大家竖个大拇指！
 
 ## 发布亮点
 
@@ -39,7 +39,7 @@ Grafana v4.1 现已[开放下载](/grafana/download?pg=grafana-4-1-release&plcmt
 
 三种模式的差别在于「跟着鼠标走的是什么」：
 
-{{< figure src="/images/posts/grafana/033-grafana-4-1-release/01-tooltip-modes.svg" caption="三种 tooltip 模式：默认只有被悬停的面板弹值；共享 tooltip 让所有面板在同一时间点一起弹值；共享 crosshair 只画竖线、不弹值。" >}}
+![三种 tooltip 模式：默认只有被悬停的面板弹值；共享 tooltip 让所有面板在同一时间点一起弹值；共享 crosshair 只画竖线、不弹值。](/images/posts/grafana/033-grafana-4-1-release/01-tooltip-modes.svg)
 
 > 💡 **译注**：这三者是互斥的全局模式，而不是每个面板各自的开关，原因是它们改变的是「面板之间的对齐方式」——共享 tooltip 的价值在于把同一时刻的 CPU、延迟、错误率并排放在一起看，如果允许逐面板开关，读者反而会看到一半有一半没有、对不齐。共享 crosshair 是它的轻量版本：只同步一条竖线、不逐个渲染 tooltip，所以面板很多（比如一屏 20 个）时不必为每次悬停都重算 20 份 tooltip 内容——代价是你得自己扫一眼各个面板的纵轴。
 
@@ -55,7 +55,7 @@ Grafana v4.1 现已[开放下载](/grafana/download?pg=grafana-4-1-release&plcmt
 
 在 Grafana 4.1.0 中，你可以直接在数据源配置页为 Cloudwatch 数据源填写 `access key` 和 `secret key`。这样一来，即使无法访问 Grafana 运行所在的文件系统，也能使用 Cloudwatch 数据源。
 
-{{< figure src="/images/posts/grafana/033-grafana-4-1-release/02-cloudwatch-credentials.svg" caption="CloudWatch 凭证的两条来源：4.0 及之前只能靠服务器上的凭证文件或实例角色，4.1 起可以直接在数据源配置页填写、存进 Grafana 数据库。" >}}
+![CloudWatch 凭证的两条来源：4.0 及之前只能靠服务器上的凭证文件或实例角色，4.1 起可以直接在数据源配置页填写、存进 Grafana 数据库。](/images/posts/grafana/033-grafana-4-1-release/02-cloudwatch-credentials.svg)
 
 `access key` 与 `secret key` 一旦保存，用户就无法再查看它们。
 
@@ -71,7 +71,7 @@ Elasticsearch 1.x 不再受支持，请升级到 Elasticsearch 2.x 或 5.x。除
 
 ### 下载
 
-前往 [v4.1 下载页](/grafana/download?pg=grafana-4-1-release&plcmt=in-text) 获取下载链接与安装说明。
+前往 [v4.1 下载页](https://grafana.com/grafana/download?pg=grafana-4-1-release&plcmt=in-text) 获取下载链接与安装说明。
 
 ### 致谢
 

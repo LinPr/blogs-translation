@@ -63,7 +63,7 @@ Grafana v5.2 带来改进后、支持跨平台的构建流水线。这让 Grafan
 
 ## 改进的 Docker 镜像
 
-Grafana docker 镜像新增对 Docker secrets 的支持，让你可以通过文件向 Grafana 提供配置。更多信息见[使用 Docker 安装的文档](/docs/installation/docker/?pg=grafana-v5-2-released&plcmt=in-text#reading-secrets-from-files-support-for-docker-secrets)。
+Grafana docker 镜像新增对 Docker secrets 的支持，让你可以通过文件向 Grafana 提供配置。更多信息见[使用 Docker 安装的文档](https://grafana.com/docs/installation/docker/?pg=grafana-v5-2-released&plcmt=in-text#reading-secrets-from-files-support-for-docker-secrets)。
 
 > 💡 **译注**：Docker secrets 之所以比环境变量「更安全」，是因为它把密钥以文件形式挂进容器（通常是 `/run/secrets/<name>`），而环境变量会出现在 `docker inspect`、`/proc/1/environ` 以及各种编排系统的 UI 里，随手一个截图或工单附件就泄露了。代价是 Grafana 的配置项必须写成 `$__file{/run/secrets/xxx}` 这种读文件的语法——这份支持正是 5.2 才补上的。
 
@@ -73,7 +73,7 @@ Grafana docker 镜像新增对 Docker secrets 的支持，让你可以通过文�
 
 ## Prometheus
 
-[Prometheus](/oss/prometheus/?pg=grafana-v5-2-released&plcmt=in-text) 数据源现在会把发给 Prometheus 的查询起止时间对齐到 step 上，从而保证带 *rate* 类函数的 PromQL 表达式得到一致的结果，也就避免了刷新页面时曲线来回跳动。
+[Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-v5-2-released&plcmt=in-text) 数据源现在会把发给 Prometheus 的查询起止时间对齐到 step 上，从而保证带 *rate* 类函数的 PromQL 表达式得到一致的结果，也就避免了刷新页面时曲线来回跳动。
 
 ## InfluxDB
 

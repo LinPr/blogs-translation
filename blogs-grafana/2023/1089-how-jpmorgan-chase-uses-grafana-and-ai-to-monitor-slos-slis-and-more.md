@@ -24,13 +24,13 @@
 
 「我们的业务就是确保交易被顺利执行、系统稳定运行，让客户有良好的体验，」资产财富管理（产品与集成交付）副总裁 Askari Imam 说。「但一旦出问题，就是*真的*出了大问题。」
 
-在他们最近于 [ObservabilityCON 2022](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上的专场「[Monitoring on steroids: How JPMorgan Chase uses Grafana for their trading platform to spot issues quickly and proactively](/go/observabilitycon/2022/monitoring-on-steroids-how-jpmorgan-chase-uses-grafana-for-their-trading-platform-to-spot-issues-quickly-and-proactively/?pg=blog&plcmt=body-txt)」中，Imam、产品负责人 Crystal Sorensen，以及全球技术副总裁 Rich Mirsberger 一起回顾了他们构建这套主动监控工具的历程。
+在他们最近于 [ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上的专场「[Monitoring on steroids: How JPMorgan Chase uses Grafana for their trading platform to spot issues quickly and proactively](https://grafana.com/go/observabilitycon/2022/monitoring-on-steroids-how-jpmorgan-chase-uses-grafana-for-their-trading-platform-to-spot-issues-quickly-and-proactively/?pg=blog&plcmt=body-txt)」中，Imam、产品负责人 Crystal Sorensen，以及全球技术副总裁 Rich Mirsberger 一起回顾了他们构建这套主动监控工具的历程。
 
 Sorensen 用 Tesla 和 Meme 股票作为例子，演示了一个缺少集中监控的复杂订单执行系统可能出现哪些故障（以及因成交失败带来的财务影响）。
 
 「我们看不到各个部分是怎么关联的、一件事怎么影响另一件事。我们需要某种可度量、可靠的东西，」Sorensen 说。他们想要的不只是能快速定位并修复问题，还要能预判问题。
 
-把 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 纳入他们新的可观测性方案是毫不犹豫的选择。「我们喜欢从 Grafana 工具集里拿到的开放遥测数据。毕竟谁想从头再来呢？」Sorensen 说。「你已经有这些东西了，你要做的是把它们串起来，让它们能工作，而且工作得好。」
+把 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 纳入他们新的可观测性方案是毫不犹豫的选择。「我们喜欢从 Grafana 工具集里拿到的开放遥测数据。毕竟谁想从头再来呢？」Sorensen 说。「你已经有这些东西了，你要做的是把它们串起来，让它们能工作，而且工作得好。」
 
 ## 提升可观测性：「我们现在领先太多了」
 
@@ -50,14 +50,13 @@ Sorensen 用 Tesla 和 Meme 股票作为例子，演示了一个缺少集中监�
 
 下图是这套监控链路与 SLO 模型校验闭环：
 
-{{< figure src="/images/posts/grafana/1089-how-jpmorgan-chase-uses-grafana-and-ai-to-monitor-slos-slis-and-more/01-tracemon-flow.svg"
-    caption="订单执行系统的指标由 Prometheus 抓取，经 Grafana / TradeMon 呈现给交易台与高管；AIOps 自动生成的 SLO 曲线与团队手工模型逐点对照，两者相差在 1 个百分点以内。" >}}
+![订单执行系统的指标由 Prometheus 抓取，经 Grafana / TradeMon 呈现给交易台与高管；AIOps 自动生成的 SLO 曲线与团队手工模型逐点对照，两者相差在 1 个百分点以内。](/images/posts/grafana/1089-how-jpmorgan-chase-uses-grafana-and-ai-to-monitor-slos-slis-and-more/01-tracemon-flow.svg)
 
 > 💡 **译注**：这里的关键不是「AI 比人准」，而是「AI 的结论能被人的模型验证」。错误预算（error budget）是 SLO 的反面表达 —— 允许失败的额度；阈值曲线一旦画错，要么告警泛滥、要么真出事时静默。这也是他们选择用两套独立方法互相校验、而不是直接用 AI 输出替换人工判断的原因。
 
 现在，他们正把这项努力扩展到别处。他们计划引入更多 AIOps 与机器学习，来自动识别新的 SLO 与市场波动异常。他们还希望覆盖非交易时段，并增加报告生成工具。Sorensen 说：「每个人都想要更大、更好、更快、更多。」
 
-*想深入了解 JPMorgan Chase 这套自研可观测性工具怎么运作，* *[请观看 JPMC 团队的完整专场](/go/observabilitycon/2022/monitoring-on-steroids-how-jpmorgan-chase-uses-grafana-for-their-trading-platform-to-spot-issues-quickly-and-proactively/?pg=blog&plcmt=body-txt)**。我们在 [ObservabilityCON 2022](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上的所有专场现在都可以点播。*
+*想深入了解 JPMorgan Chase 这套自研可观测性工具怎么运作，* *[请观看 JPMC 团队的完整专场](https://grafana.com/go/observabilitycon/2022/monitoring-on-steroids-how-jpmorgan-chase-uses-grafana-for-their-trading-platform-to-spot-issues-quickly-and-proactively/?pg=blog&plcmt=body-txt)**。我们在 [ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt) 上的所有专场现在都可以点播。*
 
 ---
 

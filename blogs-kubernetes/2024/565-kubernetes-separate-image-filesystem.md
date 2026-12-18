@@ -21,7 +21,7 @@
 
 ---
 
-在运行和运维 Kubernetes 集群时，一个常见问题是磁盘空间被用尽。在给节点做配置时，你应该为容器镜像和正在运行的容器预留充足的存储空间。[容器运行时](/docs/setup/production-environment/container-runtimes/)通常写入 `/var`。这个路径可能位于独立分区上，也可能就在根文件系统里。CRI-O 默认把容器和镜像写到 `/var/lib/containers`，而 containerd 写到 `/var/lib/containerd`。
+在运行和运维 Kubernetes 集群时，一个常见问题是磁盘空间被用尽。在给节点做配置时，你应该为容器镜像和正在运行的容器预留充足的存储空间。[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)通常写入 `/var`。这个路径可能位于独立分区上，也可能就在根文件系统里。CRI-O 默认把容器和镜像写到 `/var/lib/containers`，而 containerd 写到 `/var/lib/containerd`。
 
 这篇博客想提请注意的是：你可以把容器运行时配置成把内容存放在默认分区之外。这为配置 Kubernetes 提供了更大的灵活性，也支持在保持默认文件系统不动的前提下，为容器存储额外挂一块更大的磁盘。
 
@@ -45,7 +45,7 @@ Pod 和容器在运行过程中可能需要临时或瞬态的本地存储。临�
 
 默认情况下，Kubernetes 会把每个运行中容器的日志以文件形式存放在 `/var/log` 下。这些日志是临时的，由 kubelet 监控，确保它们在 Pod 运行期间不会长得过大。
 
-你可以为每个节点自定义[日志轮转](/docs/concepts/cluster-administration/logging/#log-rotation)设置来控制这些日志的大小，并配置日志外发（使用第三方方案），从而不必依赖节点本地存储。
+你可以为每个节点自定义[日志轮转](https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation)设置来控制这些日志的大小，并配置日志外发（使用第三方方案），从而不必依赖节点本地存储。
 
 ### 容器运行时
 
@@ -58,8 +58,7 @@ Pod 和容器在运行过程中可能需要临时或瞬态的本地存储。临�
 
 下图示意两块文件系统各自承载什么：
 
-{{< figure src="/images/posts/kubernetes/565-kubernetes-separate-image-filesystem/01-nodefs-vs-imagefs.svg"
-    caption="把运行时存储挪到独立磁盘后，nodefs 与 imagefs 各管一段；kubelet 的 eviction manager 同时观测两侧的 available 与 inodesfree，任一侧不足都算 DiskPressure。" >}}
+![把运行时存储挪到独立磁盘后，nodefs 与 imagefs 各管一段；kubelet 的 eviction manager 同时观测两侧的 available 与 inodesfree，任一侧不足都算 DiskPressure。](/images/posts/kubernetes/565-kubernetes-separate-image-filesystem/01-nodefs-vs-imagefs.svg)
 
 ## 容器运行时配置
 
@@ -109,7 +108,7 @@ containerd 运行时使用 TOML 配置文件来控制持久数据与临时数据
 
 如果容器文件系统与节点文件系统是分开的，Kubernetes 会自动检测到。当两者分离时，Kubernetes 负责同时监控节点文件系统和容器运行时文件系统。Kubernetes 文档把节点文件系统和容器运行时文件系统分别称为 nodefs 与 imagefs。如果 nodefs 或 imagefs 任一方磁盘空间不足，整个节点就被认为存在磁盘压力。
 
-Kubernetes 会先通过删除未使用的容器和镜像来回收空间，然后才会退而驱逐 Pod。在一个同时有 nodefs 与 imagefs 的节点上，kubelet 会在 imagefs 上[垃圾回收](/docs/concepts/architecture/garbage-collection/#containers-images)未使用的容器镜像，并从 nodefs 上移除已死亡的 Pod 及其容器。如果只有 nodefs，那么 Kubernetes 的垃圾回收范围包括已死亡的容器、已死亡的 Pod 和未使用的镜像。
+Kubernetes 会先通过删除未使用的容器和镜像来回收空间，然后才会退而驱逐 Pod。在一个同时有 nodefs 与 imagefs 的节点上，kubelet 会在 imagefs 上[垃圾回收](https://kubernetes.io/docs/concepts/architecture/garbage-collection/#containers-images)未使用的容器镜像，并从 nodefs 上移除已死亡的 Pod 及其容器。如果只有 nodefs，那么 Kubernetes 的垃圾回收范围包括已死亡的容器、已死亡的 Pod 和未使用的镜像。
 
 Kubernetes 允许更多配置来决定磁盘是否已满。kubelet 内的驱逐管理器（eviction manager）有一些配置项，让你控制相关阈值。对文件系统来说，相关的度量指标是 `nodefs.available`、`nodefs.inodesfree`、`imagefs.available` 和 `imagefs.inodesfree`。如果没有为容器运行时准备专用磁盘，imagefs 会被忽略。
 
@@ -132,10 +131,9 @@ Kubernetes 允许你在 kubelet 配置文件的 `EvictionHard` 与 `EvictionSoft
 
 下图是空间不足时的处理顺序：
 
-{{< figure src="/images/posts/kubernetes/565-kubernetes-separate-image-filesystem/02-reclaim-order.svg"
-    caption="越过阈值后先做无损的 GC（删未使用的镜像与已退出容器），空间仍不足才驱逐 Pod；EvictionSoft 走宽限期，EvictionHard 一到就直接驱逐。" >}}
+![越过阈值后先做无损的 GC（删未使用的镜像与已退出容器），空间仍不足才驱逐 Pod；EvictionSoft 走宽限期，EvictionHard 一到就直接驱逐。](/images/posts/kubernetes/565-kubernetes-separate-image-filesystem/02-reclaim-order.svg)
 
-例如，下面这份 kubelet 配置可用于设置[驱逐信号](/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals-and-thresholds)与宽限期选项。
+例如，下面这份 kubelet 配置可用于设置[驱逐信号](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals-and-thresholds)与宽限期选项。
 
 ```
 apiVersion: kubelet.config.k8s.io/v1beta1

@@ -87,7 +87,7 @@ AND event = 'createDashboard';
 
 我们确定了几个要追踪的关键绩效指标（KPI），包括创建 dashboard 的用户数、浏览 dashboard 的用户数，以及查询执行次数。我们用 SQL 定义这些 KPI 并保存为查询，以此支撑我们的数据模型。
 
-{{< figure src="/images/posts/clickhouse/blog-0232-clickhouse-cloud-dashboards-tracking-the-adoption-of-a-new-feature/01-flow.svg" caption="采纳分析的链路：前端事件写入单表 forensics_v2，查询时 join 组织属性表做富化，KPI 由保存的 SELECT 在每次打开看板时现算，最后用 Dashboards 本身呈现。" >}}
+![采纳分析的链路：前端事件写入单表 forensics_v2，查询时 join 组织属性表做富化，KPI 由保存的 SELECT 在每次打开看板时现算，最后用 Dashboards 本身呈现。](/images/posts/clickhouse/blog-0232-clickhouse-cloud-dashboards-tracking-the-adoption-of-a-new-feature/01-flow.svg)
 
 查询就位之后，我创建了一个 dashboard 来可视化这些 KPI，并识别出最活跃的 dashboard 用户。这些数据帮我们排定路线图优先级，也让我们能主动联系重度用户、收集有针对性的反馈。
 

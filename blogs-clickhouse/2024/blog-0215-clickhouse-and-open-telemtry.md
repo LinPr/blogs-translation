@@ -28,7 +28,7 @@
 
 OTel 还为多种语言提供埋点库，能以极少的代码改动实现数据自动采集。OTel Collector 负责管理这条数据流，充当把遥测数据导出到各种后端平台的网关。通过提供一致的可观测性标准，OTel 帮助团队高效地采集遥测数据，并洞察复杂系统的运行状况。
 
-{{< figure src="/images/posts/clickhouse/blog-0215-clickhouse-and-open-telemtry/01-flow.svg" caption="OTel 到 ClickHouse 的完整链路：SDK 产出遥测，Collector 接收处理后交给 clickhouseexporter，exporter 负责解析属性并批量写入，最终由 SQL 查询。" >}}
+![OTel 到 ClickHouse 的完整链路：SDK 产出遥测，Collector 接收处理后交给 clickhouseexporter，exporter 负责解析属性并批量写入，最终由 SQL 查询。](/images/posts/clickhouse/blog-0215-clickhouse-and-open-telemtry/01-flow.svg)
 
 ## 为什么 OpenTelemetry 重要？
 

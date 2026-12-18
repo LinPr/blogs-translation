@@ -48,8 +48,7 @@ Vitess 现在会为查询执行计划（execution plan）输出指标，帮助�
 
 下图示意这条新流水线：
 
-{{< figure src="/images/posts/cncf/1197-announcing-vitess-22/01-prepare-pipeline.svg"
-    caption="Prepare 阶段只缓存原始 SQL，execute 阶段带着真实 bind 值生成执行计划，单分片查询还会跳过 merge sort。" >}}
+![Prepare 阶段只缓存原始 SQL，execute 阶段带着真实 bind 值生成执行计划，单分片查询还会跳过 merge sort。](/images/posts/cncf/1197-announcing-vitess-22/01-prepare-pipeline.svg)
 
 ##### 视图与原子分布式事务
 

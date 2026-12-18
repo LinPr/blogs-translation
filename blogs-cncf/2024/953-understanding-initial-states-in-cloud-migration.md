@@ -39,8 +39,7 @@
 
 每一种场景都需要不同的迁移打法。我们逐一拆解。
 
-{{< figure src="/images/posts/cncf/953-understanding-initial-states-in-cloud-migration/01-three-initial-states.svg"
-    caption="三种初始状态的判定与对应打法：先看基础设施是否已 IaC 化、是否已现代化，再决定迁移是「搬」、是「边搬边改」，还是「先补课再搬」。" >}}
+![三种初始状态的判定与对应打法：先看基础设施是否已 IaC 化、是否已现代化，再决定迁移是「搬」、是「边搬边改」，还是「先补课再搬」。](/images/posts/cncf/953-understanding-initial-states-in-cloud-migration/01-three-initial-states.svg)
 
 ### 1. 完整自动化 + 现代化基础设施
 

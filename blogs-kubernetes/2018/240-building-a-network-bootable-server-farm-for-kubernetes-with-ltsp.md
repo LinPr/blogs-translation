@@ -69,8 +69,7 @@ LTSP 提供了一个 initramfs 模块、一些辅助脚本，以及一套配置�
 
 下图是启动期的服务端组件与协议分工——两段式下载是最关键的设计点：
 
-{{< figure src="/images/posts/kubernetes/240-building-a-network-bootable-server-farm-for-kubernetes-with-ltsp/01-boot-flow.svg"
-    caption="DHCP 只负责指路，TFTP 下发内核与 initramfs，NBD 负责把整个根文件系统以块设备形式喂给节点。" >}}
+![DHCP 只负责指路，TFTP 下发内核与 initramfs，NBD 负责把整个根文件系统以块设备形式喂给节点。](/images/posts/kubernetes/240-building-a-network-bootable-server-farm-for-kubernetes-with-ltsp/01-boot-flow.svg)
 
 ### 节点启动过程
 
@@ -88,8 +87,7 @@ LTSP 提供了一个 initramfs 模块、一些辅助脚本，以及一套配置�
 
 下图把这一串步骤按时间顺序排开，标出每一步由谁执行：
 
-{{< figure src="/images/posts/kubernetes/240-building-a-network-bootable-server-farm-for-kubernetes-with-ltsp/02-boot-sequence.svg"
-    caption="从 DHCP 到 kubeadm join：前五步在 initramfs 里完成，ltsp-init 接管后交给 systemd，最后靠 rc.local 把节点加入集群。" >}}
+![从 DHCP 到 kubeadm join：前五步在 initramfs 里完成，ltsp-init 接管后交给 systemd，最后靠 rc.local 把节点加入集群。](/images/posts/kubernetes/240-building-a-network-bootable-server-farm-for-kubernetes-with-ltsp/02-boot-sequence.svg)
 
 ## 准备服务端
 

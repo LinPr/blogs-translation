@@ -56,7 +56,7 @@ ClickHouse MCP server 让你可以用自然语言查询数据，把自然语言�
 
 因为 ClickHouse 本身就是为速度而建的，查询结果返回很快，你可以和自己的数据实时对话。
 
-{{< figure src="/images/posts/clickhouse/blog-0502-google-antigravity/01-flow.svg" caption="一次提问在 Antigravity 里的完整链路：agent 把意图译成 SQL 交给 MCP server 的查询工具，ClickHouse 执行后把结果交给 Artifact 渲染，agent 再回到浏览器里验证渲染结果。" >}}
+![一次提问在 Antigravity 里的完整链路：agent 把意图译成 SQL 交给 MCP server 的查询工具，ClickHouse 执行后把结果交给 Artifact 渲染，agent 再回到浏览器里验证渲染结果。](/images/posts/clickhouse/blog-0502-google-antigravity/01-flow.svg)
 
 ## 生成 Antigravity Artifacts {#generating_antigravity_artifacts}
 

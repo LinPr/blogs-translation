@@ -111,8 +111,7 @@ Nelm 取代了 werf 蹄下的 Helm fork，并经历了 werf 的各个发布通�
 
 这次替换的关键取舍是：宁可让少数用户改 chart，也不放弃更严格的校验：
 
-{{< figure src="/images/posts/cncf/839-werf-2-0-with-nelm-and-what-it-brings-to-the-cloud-native-community/01-3wm-vs-ssa.svg"
-    caption="3WM 与 SSA 的判定依据差异：前者以「上次渲染结果」为基线做三方比较，后者由 API server 记录字段归属；判定依据越精确，能容忍的历史脏数据就越少。" >}}
+![3WM 与 SSA 的判定依据差异：前者以「上次渲染结果」为基线做三方比较，后者由 API server 记录字段归属；判定依据越精确，能容忍的历史脏数据就越少。](/images/posts/cncf/839-werf-2-0-with-nelm-and-what-it-brings-to-the-cloud-native-community/01-3wm-vs-ssa.svg)
 
 ## 原文小结
 

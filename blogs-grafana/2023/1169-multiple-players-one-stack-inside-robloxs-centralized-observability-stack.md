@@ -24,9 +24,9 @@ Roblox 有 2.14 亿月活用户、3,000 万个体验，而它的可观测性团�
 
 但当 Roblox 的可观测性团队登录时，他们可不是在玩。Roblox 的可观测性工程师要让这个极受欢迎的游戏平台在全球范围内保持高可用，从而让 2.14 亿多月活用户保持开心与投入。
 
-「想象一下，如果 Roblox 变慢、不可用，或者你的游戏体验很卡，你或者你的孩子会有多难过，」Roblox 工程总监 Xiaofeng Han 在最近于旧金山湾区举办的 [ObservabilityCON on the Road](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 活动上对观众说。「我们一直在非常努力地让基础设施具备可扩展性、可靠性，并且智能化。」
+「想象一下，如果 Roblox 变慢、不可用，或者你的游戏体验很卡，你或者你的孩子会有多难过，」Roblox 工程总监 Xiaofeng Han 在最近于旧金山湾区举办的 [ObservabilityCON on the Road](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 活动上对观众说。「我们一直在非常努力地让基础设施具备可扩展性、可靠性，并且智能化。」
 
-还别忘了集中化。在最近那场题为[「Roblox 走向统一、智能可观测性基础设施的旅程」](/go/webinar/the-journey-to-unified-and-intelligent-observability-infrastructure-at-roblox/?pg=blog&plcmt=body-txt)的演讲中（现在可以点播观看），Roblox 团队概述了他们如何把公司各处相互独立的可观测性栈，汇聚成一个由 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 托管的统一可视化平台。他们还讲解了为什么最近采纳了 [Grafana Cloud Traces](/traces/?pg=blog&plcmt=body-txt)，以便在 Grafana 仪表盘中关联所有遥测数据。
+还别忘了集中化。在最近那场题为[「Roblox 走向统一、智能可观测性基础设施的旅程」](https://grafana.com/go/webinar/the-journey-to-unified-and-intelligent-observability-infrastructure-at-roblox/?pg=blog&plcmt=body-txt)的演讲中（现在可以点播观看），Roblox 团队概述了他们如何把公司各处相互独立的可观测性栈，汇聚成一个由 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 托管的统一可视化平台。他们还讲解了为什么最近采纳了 [Grafana Cloud Traces](https://grafana.com/traces/?pg=blog&plcmt=body-txt)，以便在 Grafana 仪表盘中关联所有遥测数据。
 
 ## 数据孤岛的游戏结束：用 Grafana Cloud 做集中式可观测性
 
@@ -50,8 +50,7 @@ Dai 说：「如今，我们团队处在一个舒服得多的位置，可以去�
 
 下图对比了「各自为政」与「集中式平台」两种形态的差异：
 
-{{< figure src="/images/posts/grafana/1169-multiple-players-one-stack-inside-robloxs-centralized-observability-stack/01-before-after.svg"
-    caption="收敛前后：左侧每个团队各自维护 Prometheus/InfluxDB + Grafana + 自研 RCity，右侧全公司共用一个 Grafana 实例，前端是 VictoriaMetrics 与 Grafana Cloud。" >}}
+![收敛前后：左侧每个团队各自维护 Prometheus/InfluxDB + Grafana + 自研 RCity，右侧全公司共用一个 Grafana 实例，前端是 VictoriaMetrics 与 Grafana Cloud。](/images/posts/grafana/1169-multiple-players-one-stack-inside-robloxs-centralized-observability-stack/01-before-after.svg)
 
 > 💡 **译注**：为什么「一套栈」能同时解决 MTTR 和可用性两个问题？因为在拆分栈的形态下，一次故障的排查路径是「先猜哪个团队的系统出问题，再登录那个团队的工具」——这段「找入口」的时间完全是浪费。集中之后，on-call 只需要打开一个仪表盘，metrics、logs、traces 按同一个 service 维度对齐，排查路径变成「看同一个屏幕上的三块信号」。这也是后面 Roblox 一定要把 trace 迁进 Grafana 的根本原因：信号放在一起才有相关性可言。
 
@@ -69,7 +68,7 @@ Dai 说：「如今，我们团队处在一个舒服得多的位置，可以去�
 
 「重点不在于你的系统里存了多少数据，」Han 说。「而在于人们能从这些数据里拿到多少真正的价值。」
 
-*想了解更多关于 Roblox 如何把公司范围内相互独立的栈集中化、以及他们可观测性策略的下一步，请点播观看他们的 [ObservabilityCON on the Road 演讲](/go/webinar/the-journey-to-unified-and-intelligent-observability-infrastructure-at-roblox/?pg=blog&plcmt=body-txt)。*
+*想了解更多关于 Roblox 如何把公司范围内相互独立的栈集中化、以及他们可观测性策略的下一步，请点播观看他们的 [ObservabilityCON on the Road 演讲](https://grafana.com/go/webinar/the-journey-to-unified-and-intelligent-observability-infrastructure-at-roblox/?pg=blog&plcmt=body-txt)。*
 
 ---
 

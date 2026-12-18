@@ -22,9 +22,9 @@
 
 Grafana dashboard 常被用来监控公司的指标，那用它监控自己呢？
 
-这就是我们在 2020 年初做 [Strava 插件](/grafana/plugins/grafana-strava-datasource/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)时的想法。Strava 是一个让运动员记录和分析训练的服务，在跑步、骑行等活动中被广泛使用。在一次训练过程中，应用会采集各类数据（GPS 轨迹、速度、心率等等）并发送给 Strava 处理。之后你可以分析自己的表现，和别人比较或分享成绩——而这些指标非常适合在 Grafana dashboard 里可视化。
+这就是我们在 2020 年初做 [Strava 插件](https://grafana.com/grafana/plugins/grafana-strava-datasource/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)时的想法。Strava 是一个让运动员记录和分析训练的服务，在跑步、骑行等活动中被广泛使用。在一次训练过程中，应用会采集各类数据（GPS 轨迹、速度、心率等等）并发送给 Strava 处理。之后你可以分析自己的表现，和别人比较或分享成绩——而这些指标非常适合在 Grafana dashboard 里可视化。
 
-[Strava 插件](/grafana/plugins/grafana-strava-datasource/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)最初的版本查询选项很有限，但我们改掉了这一点。最近发布的 1.3.0 更新带来一堆新功能，让「取出特定统计与数据、并画成图表」变得可行（也很容易）。
+[Strava 插件](https://grafana.com/grafana/plugins/grafana-strava-datasource/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)最初的版本查询选项很有限，但我们改掉了这一点。最近发布的 1.3.0 更新带来一堆新功能，让「取出特定统计与数据、并画成图表」变得可行（也很容易）。
 
 以下是部分亮点：
 
@@ -56,7 +56,7 @@ Grafana dashboard 常被用来监控公司的指标，那用它监控自己呢�
 
 运动愉快！
 
-*上手 Grafana 和插件最省事的方式是* *[Grafana Cloud](/products/cloud/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)**。* *[我们新增了慷慨的免费方案并升级了付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)**。如果你还没在用 Grafana Cloud，*[*现在免费注册*](/auth/sign-up/create-user?pg=blog&plcmt=in-text)*，看看哪个方案符合你的场景。*
+*上手 Grafana 和插件最省事的方式是* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)**。* *[我们新增了慷慨的免费方案并升级了付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-the-updated-strava-plugin-for-grafana&plcmt=in-text)**。如果你还没在用 Grafana Cloud，*[*现在免费注册*](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)*，看看哪个方案符合你的场景。*
 
 ## 总结
 

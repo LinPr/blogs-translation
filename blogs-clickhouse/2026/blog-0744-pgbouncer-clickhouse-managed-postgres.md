@@ -28,8 +28,7 @@ PgBouncer 是单线程的。不管机器有多少核，一个进程只用一个 
 
 进程组里的每个进程都启用 `so_reuseport` 绑定同一个端口。内核把进来的连接在进程之间做负载均衡，所以客户端仍然连的是一个端点，根本不知道背后不止一个 PgBouncer。这正是 PgBouncer 官方文档给出的「如何用上多核」的路径：每个进程单线程，而 `so_reuseport` 就是把每个核都用起来的办法。
 
-{{< figure src="/images/posts/clickhouse/blog-0744-pgbouncer-clickhouse-managed-postgres/01-flow.svg"
-    caption="PgBouncer 进程组的连接路径：客户端只连一个 host:port，内核靠 so_reuseport 把新连接轮转到不同进程，进程之间通过 peering 转发错投的取消请求，连接预算则按进程数均分后才落到 Postgres。" >}}
+![PgBouncer 进程组的连接路径：客户端只连一个 host:port，内核靠 so_reuseport 把新连接轮转到不同进程，进程之间通过 peering 转发错投的取消请求，连接预算则按进程数均分后才落到 Postgres。](/images/posts/clickhouse/blog-0744-pgbouncer-clickhouse-managed-postgres/01-flow.svg)
 
 ![pgbouncer_jul2026_image5.png](https://clickhouse.com/uploads/pgbouncer_jul2026_image5_331a55a410.png)
 

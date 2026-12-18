@@ -21,44 +21,44 @@
 
 ---
 
-[ObservabilityCON 2025](/events/observabilitycon/?pg=blog&plcmt=body-txt) 的注册已正式开放——这是我们旗舰级的可观测性大会，将于 10 月 7–9 日在伦敦举行！来跟我们一起探索 Grafana Cloud 与 AI 解决方案的最新最强特性，从交互式 demo 与动手 workshop 中学习技巧与窍门，并获得可执行的建议来推进你的可观测性战略。
+[ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt) 的注册已正式开放——这是我们旗舰级的可观测性大会，将于 10 月 7–9 日在伦敦举行！来跟我们一起探索 Grafana Cloud 与 AI 解决方案的最新最强特性，从交互式 demo 与动手 workshop 中学习技巧与窍门，并获得可执行的建议来推进你的可观测性战略。
 
-你现在就可以[注册](/events/observabilitycon/?pg=blog&plcmt=body-txt)以锁定早鸟价——这是我们折扣最大的档位，为标准票价的一半（5 折）。数量有限，票会很快售完，今天就预留你的席位！
+你现在就可以[注册](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt)以锁定早鸟价——这是我们折扣最大的档位，为标准票价的一半（5 折）。数量有限，票会很快售完，今天就预留你的席位！
 
-[注册 ObservabilityCON 2025](/events/observabilitycon/?pg=blog&plcmt=body-txt)
+[注册 ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt)
 
 ## ObservabilityCON 2025 上有什么？
 
-[ObservabilityCON 2025 议程](/events/observabilitycon/2025/agenda/?pg=blog&plcmt=body-txt)也已正式上线——我们对即将呈现的内容再兴奋不过了。下面细看。
+[ObservabilityCON 2025 议程](https://grafana.com/events/observabilitycon/2025/agenda/?pg=blog&plcmt=body-txt)也已正式上线——我们对即将呈现的内容再兴奋不过了。下面细看。
 
 ### 动手 workshop
 
 更喜欢通过实际*动手*来学习？我们替你准备好了。
 
-ObservabilityCON 2025 将于 10 月 7 日以一系列[动手 workshop](/events/observabilitycon/2025/workshops/?pg=blog&plcmt=body-txt) 开场，让你亲身体验构建 Grafana dashboard、监控与排查 OpenTelemetry 工作流等。Grafana Labs 专家将主持这些交互式、深入的场次，包括：
+ObservabilityCON 2025 将于 10 月 7 日以一系列[动手 workshop](https://grafana.com/events/observabilitycon/2025/workshops/?pg=blog&plcmt=body-txt) 开场，让你亲身体验构建 Grafana dashboard、监控与排查 OpenTelemetry 工作流等。Grafana Labs 专家将主持这些交互式、深入的场次，包括：
 
-- **[Grafana 可观测性入门](/events/observabilitycon/2025/workshops/introduction-to-observability-morning/?pg=blog&plcmt=body-txt)**（上午场与下午场）
-- **[OpenTelemetry 入门](/events/observabilitycon/2025/workshops/introduction-to-opentelemetry/?pg=blog&plcmt=body-txt)**（上午场）
-- **[用 Grafana Tempo 做 tracing 入门](/events/observabilitycon/2025/workshops/introduction-to-tracing-grafana-tempo/?pg=blog&plcmt=body-txt)**（上午场）
-- **[用 Grafana Alloy 构建遥测 pipeline](/events/observabilitycon/2025/workshops/building-telemetry-pipelines-grafana-alloy/?pg=blog&plcmt=body-txt)**（下午场）
-- **[Grafana Cloud 中的 AWS 可观测性入门](/events/observabilitycon/2025/workshops/introduction-to-aws-observability-in-grafana-cloud/?pg=blog&plcmt=body-txt)**（下午场）
+- **[Grafana 可观测性入门](https://grafana.com/events/observabilitycon/2025/workshops/introduction-to-observability-morning/?pg=blog&plcmt=body-txt)**（上午场与下午场）
+- **[OpenTelemetry 入门](https://grafana.com/events/observabilitycon/2025/workshops/introduction-to-opentelemetry/?pg=blog&plcmt=body-txt)**（上午场）
+- **[用 Grafana Tempo 做 tracing 入门](https://grafana.com/events/observabilitycon/2025/workshops/introduction-to-tracing-grafana-tempo/?pg=blog&plcmt=body-txt)**（上午场）
+- **[用 Grafana Alloy 构建遥测 pipeline](https://grafana.com/events/observabilitycon/2025/workshops/building-telemetry-pipelines-grafana-alloy/?pg=blog&plcmt=body-txt)**（下午场）
+- **[Grafana Cloud 中的 AWS 可观测性入门](https://grafana.com/events/observabilitycon/2025/workshops/introduction-to-aws-observability-in-grafana-cloud/?pg=blog&plcmt=body-txt)**（下午场）
 
-*注意：参加 workshop 需要[单独购票](/events/observabilitycon/2025/workshops/?pg=blog&plcmt=body-txt)，且只能与完整大会门票一同购买。你最多可注册两场 workshop（上午一场、下午一场），但票量有限，今天就报名！*
+*注意：参加 workshop 需要[单独购票](https://grafana.com/events/observabilitycon/2025/workshops/?pg=blog&plcmt=body-txt)，且只能与完整大会门票一同购买。你最多可注册两场 workshop（上午一场、下午一场），但票量有限，今天就报名！*
 
 ### 开幕主题演讲
 
-与 Grafana Labs CEO/联合创始人 Raj Dutt、CTO Tom Wilkie、Principal Software Engineer Mat Ryer 以及工程团队其它成员一起参加 ObservabilityCON 2025 的[开幕主题演讲](/events/observabilitycon/2025/keynote/?pg=blog&plcmt=body-txt)，他们将在其中分享 Grafana Cloud 的新特性与 AI 进展，帮助你确保可靠性、更快解决问题、优化可观测性实践。
+与 Grafana Labs CEO/联合创始人 Raj Dutt、CTO Tom Wilkie、Principal Software Engineer Mat Ryer 以及工程团队其它成员一起参加 ObservabilityCON 2025 的[开幕主题演讲](https://grafana.com/events/observabilitycon/2025/keynote/?pg=blog&plcmt=body-txt)，他们将在其中分享 Grafana Cloud 的新特性与 AI 进展，帮助你确保可靠性、更快解决问题、优化可观测性实践。
 
 ### 来自 Grafana Labs 与社区的技术深度分享
 
-主题演讲之后，我们将开启一系列由 Grafana Labs 团队成员与业界领袖主讲的技术场次。下面是核心主题的一部分预览，但请查看 [ObservabilityCON 2025 议程](/events/observabilitycon/2025/agenda/?pg=blog&plcmt=body-txt)以了解完整场次阵容。
+主题演讲之后，我们将开启一系列由 Grafana Labs 团队成员与业界领袖主讲的技术场次。下面是核心主题的一部分预览，但请查看 [ObservabilityCON 2025 议程](https://grafana.com/events/observabilitycon/2025/agenda/?pg=blog&plcmt=body-txt)以了解完整场次阵容。
 
-- **可观测性中的 AI**：探索 AI 与 LLM 如何帮你加速根因分析、降低可观测性成本、简化整体可观测性工作流。了解 [Grafana 智能体式（agentic）AI 系统的最新更新](/events/observabilitycon/2025/agentic-ai-observability-grafana/?pg=blog&plcmt=body-txt)、可观测性领导者们如何拥抱 AI 等。
-- **规模化地管理可观测性**：当系统的规模与复杂度都在增长，你需要一个能跟得上的可观测性方案。听听来自 [DeliveryHero](/events/observabilitycon/2025/deliveryhero-grafana-cloud-migration-at-scale/?pg=blog&plcmt=body-txt) 与 [Intelligent Growth Solutions](/events/observabilitycon/2025/iot-agritech-observability-with-grafana-cloud/?pg=blog&plcmt=body-txt) 等公司的真实经验——前者把超过 2,000 名用户从旧的遗留可观测性平台迁移到了 Grafana Cloud，后者用 Grafana Cloud 支撑 IoT 驱动的工业化垂直农业。
-- **可观测性中的开放标准**：了解各公司如何拥抱开源软件与开放标准来推进其可观测性战略。例如 [Finastra](/events/observabilitycon/2025/finastra-opentelemetry-ebpf-internal-dos-attack-prevention/?pg=blog&plcmt=body-txt) 将分享他们如何用 eBPF 与 OpenTelemetry，把一次潜在的内部 DoS 转化为一套新的、更有韧性的可观测性架构（是的，你没读错）。
-- **改善终端用户体验**：了解 Grafana Cloud Synthetic Monitoring 与 Frontend Observability 的所有最新更新，它们能帮你的团队真正理解并改善终端用户体验。此外，[听听 Just Eat Takeaway.com](/events/observabilitycon/2025/just-eat-takeaway-load-testing-grafana-cloud-k6/?pg=blog&plcmt=body-txt) 如何用 Grafana Cloud k6 预防系统故障，确保数百万人可靠地收到外卖。
+- **可观测性中的 AI**：探索 AI 与 LLM 如何帮你加速根因分析、降低可观测性成本、简化整体可观测性工作流。了解 [Grafana 智能体式（agentic）AI 系统的最新更新](https://grafana.com/events/observabilitycon/2025/agentic-ai-observability-grafana/?pg=blog&plcmt=body-txt)、可观测性领导者们如何拥抱 AI 等。
+- **规模化地管理可观测性**：当系统的规模与复杂度都在增长，你需要一个能跟得上的可观测性方案。听听来自 [DeliveryHero](https://grafana.com/events/observabilitycon/2025/deliveryhero-grafana-cloud-migration-at-scale/?pg=blog&plcmt=body-txt) 与 [Intelligent Growth Solutions](https://grafana.com/events/observabilitycon/2025/iot-agritech-observability-with-grafana-cloud/?pg=blog&plcmt=body-txt) 等公司的真实经验——前者把超过 2,000 名用户从旧的遗留可观测性平台迁移到了 Grafana Cloud，后者用 Grafana Cloud 支撑 IoT 驱动的工业化垂直农业。
+- **可观测性中的开放标准**：了解各公司如何拥抱开源软件与开放标准来推进其可观测性战略。例如 [Finastra](https://grafana.com/events/observabilitycon/2025/finastra-opentelemetry-ebpf-internal-dos-attack-prevention/?pg=blog&plcmt=body-txt) 将分享他们如何用 eBPF 与 OpenTelemetry，把一次潜在的内部 DoS 转化为一套新的、更有韧性的可观测性架构（是的，你没读错）。
+- **改善终端用户体验**：了解 Grafana Cloud Synthetic Monitoring 与 Frontend Observability 的所有最新更新，它们能帮你的团队真正理解并改善终端用户体验。此外，[听听 Just Eat Takeaway.com](https://grafana.com/events/observabilitycon/2025/just-eat-takeaway-load-testing-grafana-cloud-k6/?pg=blog&plcmt=body-txt) 如何用 Grafana Cloud k6 预防系统故障，确保数百万人可靠地收到外卖。
 
-我们相信你从 ObservabilityCON 2025 带走的是能直接用到工作中的实操建议，第二天就能和团队分享。但如果你需要帮忙说明出差理由，你可以[定制并发送这封现成的信](/events/observabilitycon/2025/justify-your-attendance/?pg=blog&plcmt=body-txt)给你的经理。
+我们相信你从 ObservabilityCON 2025 带走的是能直接用到工作中的实操建议，第二天就能和团队分享。但如果你需要帮忙说明出差理由，你可以[定制并发送这封现成的信](https://grafana.com/events/observabilitycon/2025/justify-your-attendance/?pg=blog&plcmt=body-txt)给你的经理。
 
 ### 交流机会、交互式 demo 等
 
@@ -67,21 +67,21 @@ ObservabilityCON 2025 将于 10 月 7 日以一系列[动手 workshop](/events/o
 以下是你在 ObservabilityCON 2025 上可以期待的：
 
 - **一直很受欢迎的 Ask the Experts 展位**：与 Grafana Labs 团队面对面，为你最紧迫的可观测性问题找到答案。
-- **交互式 demo 站**：亲手试用 [Grafana Assistant](/blog/2025/05/07/llm-grafana-assistant/?pg=observabilitycon-2025-registration-and-agenda-are-officially-live&plcmt=in-text)——内置于 Grafana Cloud 的 LLM agent。
+- **交互式 demo 站**：亲手试用 [Grafana Assistant](https://grafana.com/blog/2025/05/07/llm-grafana-assistant/?pg=observabilitycon-2025-registration-and-agenda-are-officially-live&plcmt=in-text)——内置于 Grafana Cloud 的 LLM agent。
 - **欢迎招待会**：干杯！来和社区伙伴们一起，在饮品与小食中交换想法。
 
 ## 来不了伦敦？
 
 没关系——我们把 ObservabilityCON 带到了世界巡演。
 
-[ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt) 是这个活动的一日版，我们将在以下城市举办（更多地点与日期待公布！）：
+[ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt) 是这个活动的一日版，我们将在以下城市举办（更多地点与日期待公布！）：
 
-- [11 月 4 日 圣保罗](/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=blog&plcmt=body-txt)（葡萄牙语场）
-- [11 月 5 日 华盛顿特区](/events/observabilitycon-on-the-road/2025/washington-dc/?pg=blog&plcmt=body-txt)
-- [11 月 18 日 达拉斯](/events/observabilitycon-on-the-road/2025/dallas/?pg=blog&plcmt=body-txt)
-- [11 月 18 日 马德里](/events/observabilitycon-on-the-road/2025/madrid/?pg=blog&plcmt=body-txt)（西班牙语场）
+- [11 月 4 日 圣保罗](https://grafana.com/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=blog&plcmt=body-txt)（葡萄牙语场）
+- [11 月 5 日 华盛顿特区](https://grafana.com/events/observabilitycon-on-the-road/2025/washington-dc/?pg=blog&plcmt=body-txt)
+- [11 月 18 日 达拉斯](https://grafana.com/events/observabilitycon-on-the-road/2025/dallas/?pg=blog&plcmt=body-txt)
+- [11 月 18 日 马德里](https://grafana.com/events/observabilitycon-on-the-road/2025/madrid/?pg=blog&plcmt=body-txt)（西班牙语场）
 
-*[ObservabilityCON 2025](/events/observabilitycon/?pg=blog&plcmt=body-txt) 的倒计时已正式开始，我们迫不及待想在 10 月见到你。如果你想了解其它即将举行的活动——线上或线下——请查看 Grafana Labs 的[活动页面](/about/events/?pg=blog&plcmt=body-txt)。*
+*[ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt) 的倒计时已正式开始，我们迫不及待想在 10 月见到你。如果你想了解其它即将举行的活动——线上或线下——请查看 Grafana Labs 的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)。*
 
 ---
 

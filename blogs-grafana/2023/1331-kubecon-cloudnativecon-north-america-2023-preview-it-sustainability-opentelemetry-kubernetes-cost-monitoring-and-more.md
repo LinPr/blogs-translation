@@ -23,7 +23,7 @@ KubeCon + CloudNativeCon 北美 2023 就在眼前，OSS 与云原生社区正热
 
 对还不了解的人来说，KubeCon 是[云原生计算基金会（CNCF）的旗舰大会](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/)，被广泛视作一年一度的聚会：工程师们可以在这里与异地和线上的朋友重逢、探索新技术与新厂商，并跟上云原生技术的新兴趋势。
 
-Grafana 是今年 KubeCon 北美大会的[自豪的金牌赞助商](/about/events/kubecon/2023/?pg=blog&plcmt=body-txt)，其中也包括 [Observability Day 2023](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/observability-day/#about) —— 一场 11 月 6 日举行的厂商中立活动，旨在促进围绕云原生可观测性项目的协作，并探索可观测性领域的新兴最佳实践。
+Grafana 是今年 KubeCon 北美大会的[自豪的金牌赞助商](https://grafana.com/about/events/kubecon/2023/?pg=blog&plcmt=body-txt)，其中也包括 [Observability Day 2023](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/observability-day/#about) —— 一场 11 月 6 日举行的厂商中立活动，旨在促进围绕云原生可观测性项目的协作，并探索可观测性领域的新兴最佳实践。
 
 我们邀请你到 KubeCon 赞助商解决方案展示区的 C18 展位来找我们。我们已准备好提供深入演示、回答你的问题，当然还会发一些周边礼品。
 
@@ -87,7 +87,7 @@ Grafana 是今年 KubeCon 北美大会的[自豪的金牌赞助商](/about/event
 
 > 💡 **译注**：OpenCost 是 CNCF 的孵化项目，也是 Kubernetes 成本监控的事实标准实现之一。它把 kube-state-metrics 提供的资源请求/实际用量指标，与云厂商的计费模型结合，输出按 namespace、workload 等维度拆分的成本数据，从而回答「哪个团队/哪个服务花了多少钱」。
 
-*想寻找与 Grafana Labs 互动的更多方式？看看我们的[活动页面](/about/events/?pg=blog&plcmt=body-txt)，了解即将到来的线下与线上活动。*
+*想寻找与 Grafana Labs 互动的更多方式？看看我们的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)，了解即将到来的线下与线上活动。*
 
 ---
 

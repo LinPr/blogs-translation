@@ -29,8 +29,7 @@ Sandwich view 是一种查看火焰图的模式，由 [Jamie Wong](https://jamie
 - **Callers**：调用该函数的那些函数（它的「父级」）
 - **Callees**：该函数调用的那些函数（它的「子级」）
 
-{{< figure src="/images/posts/grafana/1075-flame-graph-sandwich-view-mode-what-it-is-and-how-to-use-it/01-sandwich-structure.svg"
-    caption="sandwich view 的三段结构：中间的聚焦函数是被观察对象，向上看是聚合后的全部调用来源，向下看是它自己调用的子函数；两者相减剩下的才是函数自身的开销。" >}}
+![sandwich view 的三段结构：中间的聚焦函数是被观察对象，向上看是聚合后的全部调用来源，向下看是它自己调用的子函数；两者相减剩下的才是函数自身的开销。](/images/posts/grafana/1075-flame-graph-sandwich-view-mode-what-it-is-and-how-to-use-it/01-sandwich-structure.svg)
 
 > 💡 **译注**：为什么必须把 callers 单独拎出来？因为同一个函数可能从几十条路径被调用，标准火焰图里这些路径分散在不同的横向位置上，你得来回扫视才能拼出全貌。sandwich view 做的是「按被调函数反查调用方」——把所有指向该函数的边聚合成一张父级列表，等价于在调用图上做一次反向聚合。这也是它比标准视图更适合排查「基础设施函数被高频调用」这类问题的原因：小函数的问题不在单次耗时，而在调用次数。
 

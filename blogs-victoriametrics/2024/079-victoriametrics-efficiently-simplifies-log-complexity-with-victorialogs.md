@@ -23,7 +23,7 @@
 
 # VictoriaLogs 正式发布：带来无与伦比的性能与可扩展性
 
-**犹他州盐湖城，2024 年 11 月 13 日**——今天我们非常高兴地宣布，我们的创新日志方案 [VictoriaLogs](/products/victorialogs/) 正式 GA 发布。
+**犹他州盐湖城，2024 年 11 月 13 日**——今天我们非常高兴地宣布，我们的创新日志方案 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 正式 GA 发布。
 
 这是我们易用、开源的日志管理方案，它把强大的查询语言（便于日志检索）与极低的资源需求结合在一起。它非常适合管理和分析海量日志数据，尤其是在 Kubernetes 这类容器化环境中。
 
@@ -60,7 +60,7 @@ VictoriaLogs 针对高效存储与查询包含数百个字段的 wide events 做
 **面向高性价比运维的智能架构**
 VictoriaLogs 高效的数据管理还体现在磁盘 I/O 性能上，这解决了日志分析中的关键瓶颈。由于所需磁盘空间大幅减少，该方案在资源密集的查询中读取的数据量也显著下降。行业测试表明，这种方式能把查询性能提升最多两个数量级，重度查询在同等方案上的执行速度快最多 100 倍。
 
-试用并告诉我们你的反馈：[https://victoriametrics.com/products/victorialogs/](/products/victorialogs/)
+试用并告诉我们你的反馈：[https://victoriametrics.com/products/victorialogs/](https://victoriametrics.com/products/victorialogs/)
 
 ```
    VictoriaLogs 与 Loki 的 log stream 差异
@@ -87,17 +87,17 @@ VictoriaLogs 高效的数据管理还体现在磁盘 I/O 性能上，这解决�
 
 > 💡 **译注**：文中的 "haystack search" 指「在一大堆数据里找一根针」式的大范围检索，对应 LogsQL 里的 `*` 全字段搜索与 `_msg:"..."` 过滤，其加速依赖 bloom filter 的「肯定不存在」判定：过滤器说没有就一定没有，说可能有才去解包读取。另外要注意，bloom filter 有假阳性（false positive）但没有假阴性（false negative），这正是它能在日志检索中安全使用的原因。
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [log management](/blog/tags/log-management/)
-- [kubernetes](/blog/tags/kubernetes/)
-- [elastic](/blog/tags/elastic/)
-- [grafana](/blog/tags/grafana/)
-- [loki](/blog/tags/loki/)
-- [wide events](/blog/tags/wide-events/)
-- [syslog](/blog/tags/syslog/)
-- [log collector](/blog/tags/log-collector/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [log management](https://victoriametrics.com/blog/tags/log-management/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [elastic](https://victoriametrics.com/blog/tags/elastic/)
+- [grafana](https://victoriametrics.com/blog/tags/grafana/)
+- [loki](https://victoriametrics.com/blog/tags/loki/)
+- [wide events](https://victoriametrics.com/blog/tags/wide-events/)
+- [syslog](https://victoriametrics.com/blog/tags/syslog/)
+- [log collector](https://victoriametrics.com/blog/tags/log-collector/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

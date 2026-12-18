@@ -123,7 +123,7 @@ Grafana Assistant 的使命是放大知识。开发者驱动整个过程，但�
 
 下次你在调试、在写一个棘手的查询、或者在摸索一个新工作流时，让 Assistant 帮把手。Grafana Assistant 目前处于 **public preview**，在每个 Grafana Cloud 实例中都可用。你不需要额外安装任何东西——只要登录 Grafana Cloud，找那个 pulsar 图标。你会发现 Assistant 已经在你的 dashboard、Explore 等地方待命。
 
-如果你还没试过 Grafana Cloud，今天就可以[注册一个永久免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，立刻开始用 Grafana Assistant 探索。
+如果你还没试过 Grafana Cloud，今天就可以[注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，立刻开始用 Grafana Assistant 探索。
 
 想了解更多关于 Grafana Cloud AI 的信息，包括 Assistant 与其它 AI 能力的常见问题，请看我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
 

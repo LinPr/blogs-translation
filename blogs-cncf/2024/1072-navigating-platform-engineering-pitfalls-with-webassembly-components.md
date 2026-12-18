@@ -66,8 +66,7 @@ Wasm 组件本身是沙箱化、无状态的，而且**默认就是安全的**�
 
 容器与组件在体积、启动开销和隔离模型上的差别，可以并排来看：
 
-{{< figure src="/images/posts/cncf/1072-navigating-platform-engineering-pitfalls-with-webassembly-components/01-wasm-vs-containers.svg"
-    caption="容器与 WebAssembly 组件的关键差异：交付单元从 MB–GB 降到 KB–MB，冷启动从秒级降到亚毫秒，且同一份二进制不再绑定架构。" >}}
+![容器与 WebAssembly 组件的关键差异：交付单元从 MB–GB 降到 KB–MB，冷启动从秒级降到亚毫秒，且同一份二进制不再绑定架构。](/images/posts/cncf/1072-navigating-platform-engineering-pitfalls-with-webassembly-components/01-wasm-vs-containers.svg)
 
 ## 组件……到处都是！
 
@@ -105,8 +104,7 @@ wasmCloud 还允许工程师编写自己的定制能力与接口——考虑到�
 
 从业务逻辑到平台能力，wasmCloud 的分层可以这样理解：
 
-{{< figure src="/images/posts/cncf/1072-navigating-platform-engineering-pitfalls-with-webassembly-components/02-wasmcloud-layers.svg"
-    caption="wasmCloud 的组件分层：业务逻辑编译成 .wasm，经 WIT/WASI 使用 capability provider 提供的平台能力，host 既可独立部署也可跑在 Kubernetes 上。" >}}
+![wasmCloud 的组件分层：业务逻辑编译成 .wasm，经 WIT/WASI 使用 capability provider 提供的平台能力，host 既可独立部署也可跑在 Kubernetes 上。](/images/posts/cncf/1072-navigating-platform-engineering-pitfalls-with-webassembly-components/02-wasmcloud-layers.svg)
 
 ## 工业界的采用情况
 

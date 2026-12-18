@@ -20,7 +20,7 @@
 
 ---
 
-## Grafana + [Prometheus](/oss/prometheus/?pg=everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration&plcmt=in-text) + GitLab = <3
+## Grafana + [Prometheus](https://grafana.com/oss/prometheus/?pg=everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration&plcmt=in-text) + GitLab = <3
 
 你很可能错过了它。
 
@@ -47,7 +47,7 @@ GitLab 与 Prometheus 的集成分为两个不同的部分：
 
 GitLab 面向服务的架构天然适合用 Prometheus 作为监控系统。GitLab 软件的各个组件都暴露 Prometheus endpoint，供 GitLab 采集数据。按 Ben 的说法，这是顺理成章的搭配。
 
-本着 Ben 所说的「一家透明到离谱的公司」的精神，GitLab [把自家的 Grafana dashboard 公开了](/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration&plcmt=in-text)。
+本着 Ben 所说的「一家透明到离谱的公司」的精神，GitLab [把自家的 Grafana dashboard 公开了](https://grafana.com/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration&plcmt=in-text)。
 
 ## Grafana/Prometheus 与你的应用
 
@@ -59,7 +59,7 @@ GitLab 团队想把「监控即服务」作为开发者工具链的一部分构�
 
 下图把两条集成线并排对照：一条监控 GitLab 自身，一条监控你部署到 Kubernetes 的应用。
 
-{{< figure src="/images/posts/grafana/328-everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration/01-integration-lines.svg" caption="两条集成线对照：Omnibus 线由同机 Prometheus 抓取 GitLab 各组件的 /metrics，Kubernetes 线则由 GitLab CI 在部署应用时注入 Prometheus 来监控业务应用。" >}}
+![两条集成线对照：Omnibus 线由同机 Prometheus 抓取 GitLab 各组件的 /metrics，Kubernetes 线则由 GitLab CI 在部署应用时注入 Prometheus 来监控业务应用。](/images/posts/grafana/328-everything-you-need-to-know-about-the-grafana-prometheus-gitlab-integration/01-integration-lines.svg)
 
 > 💡 **译注**：为什么 Omnibus 里自带一套 Prometheus 反而是一种限制？打包的目的是「零配置可用」：Prometheus 以单进程、本地磁盘存储的方式跑在同一台机器上，抓取目标由 Omnibus 的配置模板写死。这对「看清这台 GitLab 自己过得怎么样」足够了，但它既不适合长期保留指标（没有远程写入、没有降采样），也不适合跨多台 GitLab 实例做全局视图——真要做容量规划，还是得把这套自监控指到外部的 Prometheus 或 Grafana Cloud。理解这一点，才能判断什么时候该用「开箱即用」、什么时候该自己搭。
 

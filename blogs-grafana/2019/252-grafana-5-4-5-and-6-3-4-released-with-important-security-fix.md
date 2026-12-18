@@ -23,12 +23,12 @@
 
 5.x 的最新稳定版：
 
-- [下载 Grafana 5.4.5](/grafana/download/5.4.5)
+- [下载 Grafana 5.4.5](https://grafana.com/grafana/download/5.4.5)
 - [Release notes](https://community.grafana.com/t/release-notes-v5-4-x/12215)
 
 6.x 的最新稳定版：
 
-- [下载 Grafana 6.3.4](/grafana/download/6.3.4)
+- [下载 Grafana 6.3.4](https://grafana.com/grafana/download/6.3.4)
 - [Release notes](https://community.grafana.com/t/release-notes-v6-3-x/19202)
 
 ## 访问控制不当漏洞（CVE-2019-15043）
@@ -37,7 +37,7 @@
 
 该漏洞允许用户/客户端在**未通过身份认证**的情况下访问 Grafana HTTP API 的某些部分，从而可以对运行 Grafana 的服务器实施拒绝服务（DoS）攻击。
 
-{{< figure src="/images/posts/grafana/252-grafana-5-4-5-and-6-3-4-released-with-important-security-fix/01-flow.svg" caption="漏洞的入口是 HTTP API 的鉴权缺口：未认证请求直接穿过认证层抵达 API 处理逻辑，进而消耗服务器资源。" >}}
+![漏洞的入口是 HTTP API 的鉴权缺口：未认证请求直接穿过认证层抵达 API 处理逻辑，进而消耗服务器资源。](/images/posts/grafana/252-grafana-5-4-5-and-6-3-4-released-with-important-security-fix/01-flow.svg)
 
 ### 受影响版本
 
@@ -47,7 +47,7 @@ Grafana 2.0.0 至 6.3.3
 
 下载并安装与你所用 Grafana 版本对应的补丁。
 
-[Grafana Cloud](/cloud) 实例已完成修补，[Grafana Enterprise](/products/enterprise) 客户也已拿到更新后的二进制文件。
+[Grafana Cloud](https://grafana.com/cloud) 实例已完成修补，[Grafana Enterprise](https://grafana.com/products/enterprise) 客户也已拿到更新后的二进制文件。
 
 > 💡 **译注**：为什么公告强调「未认证访问」而不是「数据泄露」？因为这类访问控制缺口本身不直接给出数据，它的危害是让**未登录的请求也能进入昂贵的 API 路径**——例如触发重查询或大范围元数据遍历。这正是它能被用作 DoS 的原因：攻击者不需要任何凭据，只靠并发请求就能把 CPU 和内存吃满。反过来说，如果你的实例完全不暴露在公网、前面还有一层认证代理，实际风险会显著降低；但只要攻击者能直连 3000 端口，就必须升级。
 
@@ -107,7 +107,7 @@ Grafana 2.0.0 至 6.3.3
 
 ## 上报安全问题
 
-如果你认为自己发现了安全漏洞，请访问我们的[上报安全问题页面](/legal/report-a-security-issue/)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请访问我们的[上报安全问题页面](https://grafana.com/legal/report-a-security-issue/)，了解如何提交安全报告。
 
 ## 安全公告
 
@@ -115,7 +115,7 @@ Grafana 2.0.0 至 6.3.3
 
 ## 结论
 
-如果你运行的 Grafana 实例版本在 2.0.0 到 6.3.3 之间，请尽快升级到 Grafana [5.4.5](/grafana/download/5.4.5) 或 [6.3.4](/grafana/download/6.3.4)。
+如果你运行的 Grafana 实例版本在 2.0.0 到 6.3.3 之间，请尽快升级到 Grafana [5.4.5](https://grafana.com/grafana/download/5.4.5) 或 [6.3.4](https://grafana.com/grafana/download/6.3.4)。
 
 ## 总结
 

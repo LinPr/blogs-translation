@@ -199,8 +199,7 @@ docker push docker.io/cr7258/wasm-demo-app:v1
 
 下图对比前面两种打包方式的关键差别：
 
-{{< figure src="/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/01-run-modes.svg"
-    caption="左边把 .wasm 放进带 wasmedge 的精简 Linux 镜像，右边用 scratch 只装字节码；后者体积约为前者的 1/4，代价是需要运行时能直接加载 Wasm。" >}}
+![左边把 .wasm 放进带 wasmedge 的精简 Linux 镜像，右边用 scratch 只装字节码；后者体积约为前者的 1/4，代价是需要运行时能直接加载 Wasm。](/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/01-run-modes.svg)
 
 ### 通过低层容器运行时运行 Wasm 模块
 
@@ -484,8 +483,7 @@ Containerd 可以用两种方式管理 Wasm 模块：
 
 下图示意从 CLI 到 Wasm 模块的完整调用栈，两条 shim 路径正是上面这两类方式：
 
-{{< figure src="/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/02-containerd-shim.svg"
-    caption="containerd 到 Wasm 模块的调用栈：shim 层分叉成两条路——走 crun/youki 的低层运行时，或由 runwasi 直接对接 Wasm 运行时。" >}}
+![containerd 到 Wasm 模块的调用栈：shim 层分叉成两条路——走 crun/youki 的低层运行时，或由 runwasi 直接对接 Wasm 运行时。](/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/02-containerd-shim.svg)
 
 #### Containerd + Crun
 
@@ -786,8 +784,7 @@ spec:
 
 下图是这个自动装配过程的四个步骤：
 
-{{< figure src="/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/03-kwasm-bootstrap.svg"
-    caption="Kwasm 给节点加 Wasm 能力的链路：打节点注解触发 Operator，Operator 下发 Job 安装 WasmEdge shim 并改写 containerd 配置，最后靠 RuntimeClass 完成调度绑定。" >}}
+![Kwasm 给节点加 Wasm 能力的链路：打节点注解触发 Operator，Operator 下发 Job 安装 WasmEdge shim 并改写 containerd 配置，最后靠 RuntimeClass 完成调度绑定。](/images/posts/cncf/783-webassembly-on-kubernetes-the-practice-guide-part-02/03-kwasm-bootstrap.svg)
 
 用 kind 创建一个单节点 Kubernetes 集群。
 

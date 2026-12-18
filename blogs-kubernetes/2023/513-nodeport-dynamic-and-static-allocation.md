@@ -61,7 +61,7 @@ spec:
 
 ## 如何避免 NodePort Service 端口冲突
 
-Kubernetes 1.24 针对 `type: ClusterIP` 的 Service 做了改动，把集群 IP 地址的 CIDR 范围划分成两个区段，使用不同的分配策略来[降低冲突风险](/docs/reference/networking/virtual-ips/#avoiding-collisions)。在 Kubernetes 1.27 中，作为 Alpha 特性，你可以对 `type: NodePort` 的 Service 采用类似策略：启用新的[特性门控](/docs/reference/command-line-tools-reference/feature-gates/) `ServiceNodePortStaticSubrange`。打开它之后，`type: NodePort` 的 Service 会使用不同的端口分配策略，从而降低冲突风险。
+Kubernetes 1.24 针对 `type: ClusterIP` 的 Service 做了改动，把集群 IP 地址的 CIDR 范围划分成两个区段，使用不同的分配策略来[降低冲突风险](https://kubernetes.io/docs/reference/networking/virtual-ips/#avoiding-collisions)。在 Kubernetes 1.27 中，作为 Alpha 特性，你可以对 `type: NodePort` 的 Service 采用类似策略：启用新的[特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `ServiceNodePortStaticSubrange`。打开它之后，`type: NodePort` 的 Service 会使用不同的端口分配策略，从而降低冲突风险。
 
 `NodePort` 的端口范围会按公式 `min(max(16, nodeport-size / 32), 128)` 进行划分。该公式的结果是一个 16 到 128 之间的数字，并且随着 nodeport 范围变大，步长也随之增大。公式的结果决定了静态端口范围的大小。当端口范围小于 16 时，静态端口范围的大小会被设为 0，这意味着所有端口都将动态分配。
 
@@ -69,8 +69,7 @@ Kubernetes 1.24 针对 `type: ClusterIP` 的 Service 做了改动，把集群 IP
 
 > 💡 **译注**：为什么动态分配要先从高端开始？因为静态端口是「有人明确要」的，而静态段被安排在范围的低端；动态段从另一端（高端）长过来，两者只有在端口池几乎耗尽时才会相遇。也就是说，这个设计不是把冲突概率减小一点，而是把「动态分配占用了你想预留的端口」这个原因彻底从正常路径上移除。反过来说，如果你的静态端口写在了动态段里，保护就失效了——所以公式算出的静态段边界值得记住。
 
-{{< figure src="/images/posts/kubernetes/513-nodeport-dynamic-and-static-allocation/01-port-bands.svg"
-    caption="NodePort 范围被切成静态段与动态段：手动指定的 nodePort 应落在低端静态段，动态分配从高端出发、仅在耗尽后才下沉。" >}}
+![NodePort 范围被切成静态段与动态段：手动指定的 nodePort 应落在低端静态段，动态分配从高端出发、仅在耗尽后才下沉。](/images/posts/kubernetes/513-nodeport-dynamic-and-static-allocation/01-port-bands.svg)
 
 ## 示例
 

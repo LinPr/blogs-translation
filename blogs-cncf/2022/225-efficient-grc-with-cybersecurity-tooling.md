@@ -70,7 +70,7 @@ WAF 能识别恶意流量和常见攻击向量，阻止恶意用户和 Bot 造�
 
 部署 WAF 最常见的方式是作为反向代理，即 WAF 充当客户端与后端系统之间的中介。客户端只与 WAF 通信，绝不直接与你的后端系统通信。这一过程对客户端透明，客户端并不知道自己在和一个中介通信。入站的客户端请求与出站的服务端响应都双向穿过 WAF。WAF 可以拒绝违反其安全策略的流量。
 
-{{< figure src="/images/posts/cncf/225-efficient-grc-with-cybersecurity-tooling/01-waf-position.svg" caption="WAF 作为反向代理夹在客户端与后端之间，请求和响应双向都经过它，客户端始终看不到真实后端。" >}}
+![WAF 作为反向代理夹在客户端与后端之间，请求和响应双向都经过它，客户端始终看不到真实后端。](/images/posts/cncf/225-efficient-grc-with-cybersecurity-tooling/01-waf-position.svg)
 
 WAF 是为网络安全实施 GRC 措施的有力工具。
 

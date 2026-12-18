@@ -189,7 +189,7 @@ Cloud 的认证在设计上被拆成两半。基于浏览器的 OAuth 只给你�
 
 之所以这样拆，是因为 `chctl` 是一个 agent 也能驱动的工具。获取 API key 需要在 Cloud 控制台做一次刻意的操作，这就逼出那个问题：我是否真的想给这个 CLI（以及随之而来的、运行它的任何东西）对我 Cloud 账户的写权限？
 
-{{< figure src="/images/posts/clickhouse/blog-0500-getting-started-clickhousectl/01-flow.svg" caption="clickhousectl 的三层职责与权限：local 无需认证，Cloud 读走浏览器 OAuth，Cloud 写必须显式 API key——写入权限被刻意做成独立的一步。" >}}
+![clickhousectl 的三层职责与权限：local 无需认证，Cloud 读走浏览器 OAuth，Cloud 写必须显式 API key——写入权限被刻意做成独立的一步。](/images/posts/clickhouse/blog-0500-getting-started-clickhousectl/01-flow.svg)
 
 以只读方式认证：
 
@@ -363,7 +363,7 @@ chctl cloud service list --json | jq '.[0].id'
 
 ## 下一步
 
-clickhousectl 在 [github.com/ClickHouse/clickhousectl](https://github.com/ClickHouse/clickhousectl) 开源。想了解它背后的设计思路，请看 [Introducing clickhousectl](/blog/introducing-clickhousectl-official-cli-for-clickhouse-local-and-cloud)。
+clickhousectl 在 [github.com/ClickHouse/clickhousectl](https://github.com/ClickHouse/clickhousectl) 开源。想了解它背后的设计思路，请看 [Introducing clickhousectl](https://clickhouse.com/blog/introducing-clickhousectl-official-cli-for-clickhouse-local-and-cloud)。
 
 如果你还没有 ClickHouse Cloud 账户，[注册](https://clickhouse.cloud)一个，然后把最后两节对着一个真实服务跑一遍。
 

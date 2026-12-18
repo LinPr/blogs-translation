@@ -63,8 +63,7 @@ CANedge 以一种标准化的二进制日志格式 [MF4](https://www.csselectron
 
 下图是这个脚本的数据流：
 
-{{< figure src="/images/posts/grafana/750-with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery/01-decode-pipeline.svg"
-    caption="从原始 CAN 帧到看板：log 文件经 mdf_iter 转成 DataFrame，再由 can_decoder 结合 DBC 解出车速、转速等信号，最后经 InfluxDB Python API 落库供 Grafana 查询。" >}}
+![从原始 CAN 帧到看板：log 文件经 mdf_iter 转成 DataFrame，再由 can_decoder 结合 DBC 解出车速、转速等信号，最后经 InfluxDB Python API 落库供 Grafana 查询。](/images/posts/grafana/750-with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery/01-decode-pipeline.svg)
 
 脚本的第一步是取回相关的日志文件。我们通过 [fsspec](https://github.com/intake/filesystem_spec) 和我们的 API 模块 [canedge\_browser](https://github.com/CSS-Electronics/canedge_browser) 实现这一点。这让我们可以按指定的时间段，以不依赖具体存储的方式，从本地磁盘和 S3 两处列出日志文件。
 
@@ -74,7 +73,7 @@ CANedge 以一种标准化的二进制日志格式 [MF4](https://www.csselectron
 
 最后，脚本通过 [InfluxDB Python API](https://github.com/influxdata/influxdb-client-python) 把解码后的 dataframe 推送到用户自己的 InfluxDB 数据库。数据推送完成后，就可以通过 Grafana 查询了。
 
-虽然可以用 InfluxDB 之外的其它数据库，但我们发现它非常契合，尤其是因为——和 [Grafana Cloud](/products/cloud/?pg=with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery&plcmt=in-text) 一样——InfluxDB 提供免费的云 starter，让初始搭建非常简单。InfluxDB 还支持高频数据，这在比如 CAN bus 诊断场景中很重要。
+虽然可以用 InfluxDB 之外的其它数据库，但我们发现它非常契合，尤其是因为——和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery&plcmt=in-text) 一样——InfluxDB 提供免费的云 starter，让初始搭建非常简单。InfluxDB 还支持高频数据，这在比如 CAN bus 诊断场景中很重要。
 
 初次测试完成之后，脚本集成可以通过任务调度或 AWS Lambda 函数轻松自动化。
 
@@ -86,7 +85,7 @@ CANedge 以一种标准化的二进制日志格式 [MF4](https://www.csselectron
 
 1. Grafana 提供了市面上视觉上最吸引人的自定义看板。
 2. Grafana 整套方案可以在几分钟内搭好，不需要编码经验。
-3. Grafana 和 InfluxDB 都提供[免费云 starter](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，缩短了「到惊艳」的时间。
+3. Grafana 和 InfluxDB 都提供[免费云 starter](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，缩短了「到惊艳」的时间。
 4. 两个工具都是开源的，同时也提供付费云方案以便利。
 5. Grafana 前端可以完全自定义，无需写代码。
 6. 100 多个 Grafana 插件提供了很大的灵活性，比如 geomap 可视化。
@@ -103,7 +102,7 @@ CANedge 以一种标准化的二进制日志格式 [MF4](https://www.csselectron
 
 ## 结论
 
-总体而言，我们与 Grafana 和 InfluxDB 的集成对许多终端用户来说已被证明是改变游戏规则的。展望未来，我们看到了进一步集成 Grafana 各种看板特性的巨大机会，比如 8.0 版本中作为 [Grafana Live](/docs/grafana/latest/live/?pg=with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery&plcmt=in-text) 一部分引入的实时流式方案——它会让设备诊断、云端指标存储和基于故障的日志采集变得更健壮、更顺畅。
+总体而言，我们与 Grafana 和 InfluxDB 的集成对许多终端用户来说已被证明是改变游戏规则的。展望未来，我们看到了进一步集成 Grafana 各种看板特性的巨大机会，比如 8.0 版本中作为 [Grafana Live](https://grafana.com/docs/grafana/latest/live/?pg=with-grafana-and-influxdb-css-electronics-visualizes-can-iot-data-to-monitor-vehicles-and-machinery&plcmt=in-text) 一部分引入的实时流式方案——它会让设备诊断、云端指标存储和基于故障的日志采集变得更健壮、更顺畅。
 
 ---
 

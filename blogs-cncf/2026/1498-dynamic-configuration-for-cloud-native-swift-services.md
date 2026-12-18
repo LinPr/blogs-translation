@@ -65,8 +65,7 @@ allowMissing: true),
 
 下图是这条 provider 链的查找顺序：
 
-{{< figure src="/images/posts/cncf/1498-dynamic-configuration-for-cloud-native-swift-services/01-provider-chain.svg"
-    caption="provider 链：自上而下查找，第一个有值的 provider 生效后即停止；把 InMemoryProvider 放在最底层作为兜底，意味着任何 key 都有一个确定值，不会出现「未配置」导致的运行时崩溃。" >}}
+![provider 链：自上而下查找，第一个有值的 provider 生效后即停止；把 InMemoryProvider 放在最底层作为兜底，意味着任何 key 都有一个确定值，不会出现「未配置」导致的运行时崩溃。](/images/posts/cncf/1498-dynamic-configuration-for-cloud-native-swift-services/01-provider-chain.svg)
 
 把一个或多个 provider 收集起来传给 `ConfigReader`，之后就用它读取值：
 
@@ -152,8 +151,7 @@ volumeMounts:
 
 下图是从 ConfigMap 到读者的完整重载路径：
 
-{{< figure src="/images/posts/cncf/1498-dynamic-configuration-for-cloud-native-swift-services/02-reload-snapshot.svg"
-    caption="重载路径：Kubernetes 负责让新文件可见（1–2 分钟量级），ReloadingFileProvider 负责在检测到变化后原子地替换整份快照；解析失败时保留上一个好快照，因此坏配置不会导致服务不可用。" >}}
+![重载路径：Kubernetes 负责让新文件可见（1–2 分钟量级），ReloadingFileProvider 负责在检测到变化后原子地替换整份快照；解析失败时保留上一个好快照，因此坏配置不会导致服务不可用。](/images/posts/cncf/1498-dynamic-configuration-for-cloud-native-swift-services/02-reload-snapshot.svg)
 
 ## 监视特定的值
 

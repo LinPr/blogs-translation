@@ -67,7 +67,7 @@
 
 ---
 
-{{< figure src="/images/posts/grafana/027-dear-graphite-users-and-developers/01-graphite-ecosystem.svg" caption="Grafana 与 Graphite 的分层：Grafana 只负责查询与展示，graphite-web、carbon、whisper 各自承担查询 API、接收聚合与存储；右侧三项是这封信点名要补的短板。" >}}
+![Grafana 与 Graphite 的分层：Grafana 只负责查询与展示，graphite-web、carbon、whisper 各自承担查询 API、接收聚合与存储；右侧三项是这封信点名要补的短板。](/images/posts/grafana/027-dear-graphite-users-and-developers/01-graphite-ecosystem.svg)
 
 ## 总结
 

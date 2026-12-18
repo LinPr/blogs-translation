@@ -23,7 +23,7 @@
 
 ## 什么是 TCP 检查？
 
-Grafana Cloud Synthetic Monitoring 让你能从遍布全球的[公有与私有 probe](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt) 主动监控应用与服务的性能。它支持配置多种 *check*，包括 [ping check](/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[browser check](/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[scripted check](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6/?pg=blog&plcmt=body-txt)、[DNS check](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/dns/?pg=blog&plcmt=body-txt) 以及 TCP check。
+Grafana Cloud Synthetic Monitoring 让你能从遍布全球的[公有与私有 probe](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt) 主动监控应用与服务的性能。它支持配置多种 *check*，包括 [ping check](https://grafana.com/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[browser check](https://grafana.com/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[scripted check](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6/?pg=blog&plcmt=body-txt)、[DNS check](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/dns/?pg=blog&plcmt=body-txt) 以及 TCP check。
 
 TCP check 会连接指定 hostname、IP 地址与端口上的端点，验证服务器是否接受连接。与聚焦于 Web 服务的 HTTP check 不同，TCP check 工作在**传输层**，因此非常适合监控任何通过 TCP 通信的服务。TCP check 的主要好处包括：
 
@@ -39,7 +39,7 @@ TCP check 会连接指定 hostname、IP 地址与端口上的端点，验证服�
 
 #### 1. 创建一个 Grafana Cloud 账号
 
-如果你还没有，注册一个[免费的 Grafana Cloud 账号](/auth/sign-up/?pg=blog&plcmt=body-txt)。
+如果你还没有，注册一个[免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/?pg=blog&plcmt=body-txt)。
 
 #### 2. 进入 Synthetic Monitoring
 
@@ -51,7 +51,7 @@ TCP check 会连接指定 hostname、IP 地址与端口上的端点，验证服�
 
 #### 4. 添加一个请求
 
-接着，给一个 job 名。我们就用 **Example:TCP**。请求类型选 **TCP**，请求目标填 `smtp.gmail.com:587`。指定请求目标时，你还可以附带其它选项，例如 [TLS config](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/tcp/?pg=blog&plcmt=body-txt#tls-config)。
+接着，给一个 job 名。我们就用 **Example:TCP**。请求类型选 **TCP**，请求目标填 `smtp.gmail.com:587`。指定请求目标时，你还可以附带其它选项，例如 [TLS config](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/tcp/?pg=blog&plcmt=body-txt#tls-config)。
 
 #### 5. 设置超时
 
@@ -65,7 +65,7 @@ TCP check 加好后，点 **Add query/response** 按钮。查询（query）是 `
 
 #### 7. 选择 probe 位置
 
-Grafana Cloud 提供 20 多个全球分布的 [probe 位置](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)。这个例子里我们选 **Calgary, Canada** 与 **Stockholm, Sweden**。我们建议选择最靠近你的用户或基础设施的位置，以便最好地反映他们的体验。
+Grafana Cloud 提供 20 多个全球分布的 [probe 位置](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)。这个例子里我们选 **Calgary, Canada** 与 **Stockholm, Sweden**。我们建议选择最靠近你的用户或基础设施的位置，以便最好地反映他们的体验。
 
 #### 8. 设置测试频率
 
@@ -73,7 +73,7 @@ Grafana Cloud 提供 20 多个全球分布的 [probe 位置](/docs/grafana-cloud
 
 #### 9. 创建告警
 
-告警是 synthetic monitoring 的核心组成。当指标偏离预期性能时，告警是基于这些指标触发必要动作的最有效方式。这个例子里我们使用 [per-check alert](/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-per-check-alerts/?pg=blog&plcmt=body-txt)，把「最近五分钟内 10 次执行中有 2 次失败」设为触发告警的阈值。
+告警是 synthetic monitoring 的核心组成。当指标偏离预期性能时，告警是基于这些指标触发必要动作的最有效方式。这个例子里我们使用 [per-check alert](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/configure-alerts/configure-per-check-alerts/?pg=blog&plcmt=body-txt)，把「最近五分钟内 10 次执行中有 2 次失败」设为触发告警的阈值。
 
 #### 10. 保存并运行检查
 
@@ -81,7 +81,7 @@ Grafana Cloud 提供 20 多个全球分布的 [probe 位置](/docs/grafana-cloud
 
 ### 可视化检查结果
 
-让 TCP check 跑上几个小时，就该看结果了。[Grafana Cloud Synthetic Monitoring](/docs/grafana-cloud/testing/synthetic-monitoring/viewing-data/view-results/?pg=blog&plcmt=body-txt) 为每个 check 提供预配置的 dashboard，给出评估性能的关键洞察。在这个 dashboard 上，你会看到 uptime、reachability、平均延迟、SSL Chain Expiry 与频率等重要指标。
+让 TCP check 跑上几个小时，就该看结果了。[Grafana Cloud Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/viewing-data/view-results/?pg=blog&plcmt=body-txt) 为每个 check 提供预配置的 dashboard，给出评估性能的关键洞察。在这个 dashboard 上，你会看到 uptime、reachability、平均延迟、SSL Chain Expiry 与频率等重要指标。
 
 ![一个 Grafana Cloud Synthetic Monitoring dashboard，展示随时间变化的错误率、可达性与延迟等网络性能指标。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x1364%2Fed29b35314%2Fexample-dashboard_tcp-checks.jpg&w=3840&q=75)
 
@@ -91,11 +91,11 @@ Grafana Cloud 提供 20 多个全球分布的 [probe 位置](/docs/grafana-cloud
 
 TCP check 能为你的非 HTTP 服务提供关于连通性与性能的额外可见性。借助 Grafana Cloud Synthetic Monitoring，你可以毫不费力地实施与管理 TCP check，确保最关键的后端服务的可靠性。
 
-想进一步了解 Grafana Cloud 中的 Synthetic Monitoring，请参考我们的[技术文档](/docs/grafana-cloud/testing/synthetic-monitoring/?pg=blog&plcmt=body-txt)。你也可以看看 [Grafana Play 上的这个 dashboard](/grafana/dashboard/script/dashboardLoader.js?dashboardURL=https://grafana.com/api/dashboards/23693/revisions/1/download)，里面有示例 check。
+想进一步了解 Grafana Cloud 中的 Synthetic Monitoring，请参考我们的[技术文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/?pg=blog&plcmt=body-txt)。你也可以看看 [Grafana Play 上的这个 dashboard](https://grafana.com/grafana/dashboard/script/dashboardLoader.js?dashboardURL=https://grafana.com/api/dashboards/23693/revisions/1/download)，里面有示例 check。
 
-若想超越 TCP check、理解真实用户如何体验你的应用，可以探索 [Grafana Cloud Frontend Observability](/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt)，这是一个 real user monitoring 服务，能提供关于性能、错误与用户旅程的实时、可执行的洞察。想了解更多，请参考[技术文档](/docs/grafana-cloud/observe/frontend-observability/?pg=blog&plcmt=body-txt)。
+若想超越 TCP check、理解真实用户如何体验你的应用，可以探索 [Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt)，这是一个 real user monitoring 服务，能提供关于性能、错误与用户旅程的实时、可执行的洞察。想了解更多，请参考[技术文档](https://grafana.com/docs/grafana-cloud/observe/frontend-observability/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是开始使用 synthetic monitoring 的最简单方式。我们有一个慷慨的免费套餐，包含每月 100k 次测试执行等等。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是开始使用 synthetic monitoring 的最简单方式。我们有一个慷慨的免费套餐，包含每月 100k 次测试执行等等。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

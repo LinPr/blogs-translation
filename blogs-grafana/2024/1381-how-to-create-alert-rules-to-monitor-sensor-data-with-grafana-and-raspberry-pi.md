@@ -23,11 +23,11 @@
 
 这些告警还可以通过多种通信渠道接收，例如 email、SMS 或 webhook endpoint。
 
-本文我们就来演示这个过程。具体来说，我们会走一遍如何用 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text) 把与温湿度水平相关的通知发送到 webhook endpoint。
+本文我们就来演示这个过程。具体来说，我们会走一遍如何用 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text) 把与温湿度水平相关的通知发送到 webhook endpoint。
 
 ## 开始之前
 
-本文建立在[用 Grafana 与 Raspberry Pi 监控温湿度教程](/blog/2023/10/23/monitor-temperature-and-humidity-with-grafana-and-raspberry-pi/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)之上。在那篇教程里，我们安装了一个温湿度传感器，用 Python 应用导出传感器数据，用 Prometheus 收集并存储，再用 Grafana 可视化数据。如果你已经熟悉如何用 Prometheus 与 Grafana 拉取传感器数据、并且只对为它构建告警感兴趣，那就继续往下读！否则，先暂停一下、参考之前那篇教程，然后再回来可能更好。
+本文建立在[用 Grafana 与 Raspberry Pi 监控温湿度教程](https://grafana.com/blog/2023/10/23/monitor-temperature-and-humidity-with-grafana-and-raspberry-pi/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)之上。在那篇教程里，我们安装了一个温湿度传感器，用 Python 应用导出传感器数据，用 Prometheus 收集并存储，再用 Grafana 可视化数据。如果你已经熟悉如何用 Prometheus 与 Grafana 拉取传感器数据、并且只对为它构建告警感兴趣，那就继续往下读！否则，先暂停一下、参考之前那篇教程，然后再回来可能更好。
 
 ### 搭建 Grafana stack
 
@@ -48,11 +48,11 @@
 
 ## 用 Grafana Alerting 监控传感器数据
 
-使用 [Grafana 托管的告警规则](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)时，你会查询数据源、变换返回的数据，然后设定告警应该触发的条件。于是，当告警触发或恢复时，你会收到通知。如果你把告警关联到一个可视化，还能以 annotation 的形式在图上看到被告警的事件。
+使用 [Grafana 托管的告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)时，你会查询数据源、变换返回的数据，然后设定告警应该触发的条件。于是，当告警触发或恢复时，你会收到通知。如果你把告警关联到一个可视化，还能以 annotation 的形式在图上看到被告警的事件。
 
 除了创建告警规则，我们还需要创建一个 **contact point**，用来发送通知。
 
-既然我们已经回顾了这些与 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text) 相关的关键概念，那就来创建一条告警规则，去查询我们的数据库并为传感器数据建立告警规则。
+既然我们已经回顾了这些与 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text) 相关的关键概念，那就来创建一条告警规则，去查询我们的数据库并为传感器数据建立告警规则。
 
 ## 对传感器数据告警：一个实用场景
 
@@ -86,7 +86,7 @@
 
 为了演示这个实用场景，你可以用 ID 导入一个示例 dashboard。
 
-1. 在 Grafana 中，进入 **Home > Dashboards > Import**，输入 ID `22406`，然后点击 **Load**。*注：这个 dashboard 是针对 DHT 温湿度传感器制作的。你可以查看* *[用 Grafana 与 Raspberry Pi 监控温湿度教程](/blog/2023/10/23/monitor-temperature-and-humidity-with-grafana-and-raspberry-pi/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)** 了解如何搭建。*
+1. 在 Grafana 中，进入 **Home > Dashboards > Import**，输入 ID `22406`，然后点击 **Load**。*注：这个 dashboard 是针对 DHT 温湿度传感器制作的。你可以查看* *[用 Grafana 与 Raspberry Pi 监控温湿度教程](https://grafana.com/blog/2023/10/23/monitor-temperature-and-humidity-with-grafana-and-raspberry-pi/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)** 了解如何搭建。*
 2. 在 dashboard 中，编辑 Temperature panel（把鼠标悬停在 panel 上，然后在键盘上按「**e**」）。
 3. 点击图表下方的 **Alert** 标签页。
 4. 点击 **New alert rule.**
@@ -100,7 +100,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-此时，我们的告警实例应该是可用的（它应处于*[Firing 或 Normal](/docs/grafana/latest/alerting/manage-notifications/view-state-health/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text#alert-rule-state)* 状态）。如果返回错误，请按错误信息中的说明操作。如果返回「No data」，请从 Metrics browser 重新选择指标。如果仍然卡住，非常欢迎你向[仓库](https://github.com/tonypowa/sensor-data-monitoring-grafana)提交 issue。
+此时，我们的告警实例应该是可用的（它应处于*[Firing 或 Normal](https://grafana.com/docs/grafana/latest/alerting/manage-notifications/view-state-health/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text#alert-rule-state)* 状态）。如果返回错误，请按错误信息中的说明操作。如果返回「No data」，请从 Metrics browser 重新选择指标。如果仍然卡住，非常欢迎你向[仓库](https://github.com/tonypowa/sensor-data-monitoring-grafana)提交 issue。
 
 #### 设置评估行为
 
@@ -117,7 +117,7 @@
 
 #### 配置通知消息
 
-在这一节，我们可以给告警通知加上一小段摘要，说明发生了什么以及为什么。摘要 annotation 可以混合纯文本与模板代码，模板会在告警规则触发时求值。我们通过[模板](/docs/grafana/latest/alerting/alerting-rules/templates/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)来实现这一点。
+在这一节，我们可以给告警通知加上一小段摘要，说明发生了什么以及为什么。摘要 annotation 可以混合纯文本与模板代码，模板会在告警规则触发时求值。我们通过[模板](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/templates/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)来实现这一点。
 
 下面是一个使用 labels 与 values 插值出告警规则实际细节的 **Summary** 示例：
 
@@ -147,7 +147,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-告警通知除了我们写的 annotation 摘要之外，还带有额外信息，例如用于执行某些操作的链接，比如[静默](/docs/grafana/latest/alerting/manage-notifications/create-silence/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)你的告警规则，或者访问告警规则所关联的 panel。
+告警通知除了我们写的 annotation 摘要之外，还带有额外信息，例如用于执行某些操作的链接，比如[静默](https://grafana.com/docs/grafana/latest/alerting/manage-notifications/create-silence/?pg=how-to-create-alert-rules-to-monitor-sensor-data-with-grafana-and-raspberry-pi&plcmt=in-text)你的告警规则，或者访问告警规则所关联的 panel。
 
 一旦告警规则变为「Resolved」，也会发送一条带更新的通知。
 
@@ -180,7 +180,7 @@
 
 > 💡 **译注**：文中把 pending period 设为 `0s` 是个有意的选择 —— 默认情况下 Grafana 会要求条件持续满足一段时间才真正触发，用来过滤瞬时抖动。设为 0 意味着「一超出区间就立刻告警」，在温湿度这类变化缓慢的传感器数据上通常可以接受，但如果数据本身噪声很大，就容易产生告警风暴。另外，Summary 里的 `{{ index $values "B" }}` 是在引用查询结果中的某个具体值字段（Grafana 会用字母 A、B、C… 标记多个查询/表达式），所以你在自己的环境里可能要换成对应的标签。
 
-*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。上手最省事的方式是使用 Grafana Cloud 慷慨的永久免费套餐。* *[现在就免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。上手最省事的方式是使用 Grafana Cloud 慷慨的永久免费套餐。* *[现在就免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

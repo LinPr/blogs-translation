@@ -74,8 +74,7 @@ Solo.io 提供一套核心的 [Istio 培训课程](https://academy.solo.io/path/
 
 下图是 ambient 数据面的两层分工：
 
-{{< figure src="/images/posts/cncf/281-no-cost-istio-training-from-fundamentals-to-ambient-to-production-readiness/01-ambient.svg"
-    caption="Ambient 数据面：ztunnel 以 DaemonSet 形式驻留在每个节点，用 mTLS 处理 L4；需要 L7 语义（HTTP 路由、授权、可观测性）的流量再被引流到 waypoint，waypoint 由 Envoy 承载，按 service account 部署。" >}}
+![Ambient 数据面：ztunnel 以 DaemonSet 形式驻留在每个节点，用 mTLS 处理 L4；需要 L7 语义（HTTP 路由、授权、可观测性）的流量再被引流到 waypoint，waypoint 由 Envoy 承载，按 service account 部署。](/images/posts/cncf/281-no-cost-istio-training-from-fundamentals-to-ambient-to-production-readiness/01-ambient.svg)
 
 听说过 Ambient Mesh 吗？想了解细节吗？甚至想亲手试一试？
 

@@ -62,8 +62,7 @@ TAG App Delivery 在 2021 年底成立了 Cooperative Delivery 工作组，用�
 
 下图对比了这两条路径的差异所在：
 
-{{< figure src="/images/posts/cncf/259-infrastructure-for-apps-platforms-for-cooperative-delivery/01-two-paths.svg"
-    caption="供给路径在应用部署前就把能力创建好，靠 GitOps 调和消除漂移；注入路径让应用只声明需求，由 sidecar 或运行时在部署时绑定具体实现。" >}}
+![供给路径在应用部署前就把能力创建好，靠 GitOps 调和消除漂移；注入路径让应用只声明需求，由 sidecar 或运行时在部署时绑定具体实现。](/images/posts/cncf/259-infrastructure-for-apps-platforms-for-cooperative-delivery/01-two-paths.svg)
 
 ## 结论
 

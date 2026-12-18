@@ -79,7 +79,7 @@ ZooKeeper 是 ClickHouse 中用于协调和同步分布式操作的共享信息�
 
 上图说明业务 A 和业务 B 需要物理隔离，ClickHouse 集群 1（15 个 shard，每 shard 2 副本）服务 A，ClickHouse 集群 2（5 个 shard，每 shard 2 副本）服务 B。查询按集群名映射到不同物理资源上的 ClickHouse 实例，从而实现资源隔离。ClickHouse 集群 1 中每组 5 个 shard 的 part 元数据由专属的 ZooKeeper 集群（`ZK1`、`ZK2`、`ZK3`）管理，`ZK4` 管理 ClickHouse 集群 2 的 5 个 shard 的 part 元数据。ClickHouse 集群 1 和集群 2 的全部表元数据则存放在共享的 ZooKeeper（`ZK5`）集群上，以保证稳定性。维护 5 套 ZooKeeper 集群（5 乘 3 节点 = 15 节点）非常繁琐，而且性能和稳定性会随时间退化。
 
-{{< figure src="/images/posts/clickhouse/blog-0119-bonree-replaces-zookeeper-with-clickhouse-keeper-for-drastically-improved-perfor/01-compare.svg" caption="架构演进对比：ZooKeeper 时代按 shard 分组堆出 5 套元数据集群共 15 个节点，Keeper 时代因为单节点吞吐足够，拓扑被压平成一套 3 节点集群来覆盖 15 个以上 shard。" >}}
+![架构演进对比：ZooKeeper 时代按 shard 分组堆出 5 套元数据集群共 15 个节点，Keeper 时代因为单节点吞吐足够，拓扑被压平成一套 3 节点集群来覆盖 15 个以上 shard。](/images/posts/clickhouse/blog-0119-bonree-replaces-zookeeper-with-clickhouse-keeper-for-drastically-improved-perfor/01-compare.svg)
 
 ### 基于 ClickHouse Keeper 的新方案
 
@@ -144,7 +144,7 @@ startClickHouses()
 checkClickHouseSelectData()
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0119-bonree-replaces-zookeeper-with-clickhouse-keeper-for-drastically-improved-perfor/02-flow.svg" caption="迁移流水线的五个阶段：先停写并停掉合并等后台任务冻结元数据，再取 ZooKeeper 快照、转换为 Keeper 快照并合并多套，接着用 pathLog 采样比对，最后才改配置切流并恢复写入。" >}}
+![迁移流水线的五个阶段：先停写并停掉合并等后台任务冻结元数据，再取 ZooKeeper 快照、转换为 Keeper 快照并合并多套，接着用 pathLog 采样比对，最后才改配置切流并恢复写入。](/images/posts/clickhouse/blog-0119-bonree-replaces-zookeeper-with-clickhouse-keeper-for-drastically-improved-perfor/02-flow.svg)
 
 ## 挑战
 

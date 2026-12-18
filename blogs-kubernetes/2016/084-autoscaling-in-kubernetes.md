@@ -21,7 +21,7 @@
 
 ---
 
-***编者注：**本文是 Kubernetes 1.3 新特性[深度文章系列](/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
+***编者注：**本文是 Kubernetes 1.3 新特性[深度文章系列](https://kubernetes.io/blog/2016/07/five-days-of-kubernetes-1-3)中的一篇。*
 
 使用 Kubernetes 的客户能够快速响应终端用户请求，并以比以往更快的速度交付软件。但如果你构建的服务比预期更受欢迎、把算力用光了，会发生什么？在 [Kubernetes 1.3](https://kubernetes.io/blog/2016/07/kubernetes-1-3-bridging-cloud-native-and-enterprise-workloads/) 中，我们很高兴地宣布有了解决方案：自动扩缩容。在 [Google Compute Engine](https://cloud.google.com/compute/)（GCE）和 [Google Container Engine](https://cloud.google.com/container-engine/)（GKE）上（以及[ AWS](https://aws.amazon.com/) 上即将支持），Kubernetes 会在你需要时自动扩容集群，在你不需要时自动缩回去帮你省钱。
 
@@ -280,7 +280,7 @@ kubernetes-minion-group-yhdx   Ready                      36m
 
 > 💡 **译注**：为什么两个 autoscaler 之间要用 Pending Pod 当信号？因为 Pod 的「期望副本数」是 HPA 决定的，而「能不能装下」是调度器决定的，两者之间的唯一共同语言就是调度结果。HPA 扩出的副本如果无处可去，会以 `Pending` 加 `FailedScheduling` 事件的形式暴露出来，Cluster Autoscaler 只需 watch 这类 Pod 就知道该不该加节点，完全不用关心 CPU 百分比。这种「用调度失败作为扩容触发条件」的设计，让两个组件可以独立演进、各自只看自己那侧的输入。缩容慢的根因也在这里：扩容可以赌一把（加错节点最多少花点钱），缩容却要证明「未来一段时间都不需要」，只能靠等待和观察来换取确定性。
 
-{{< figure src="/images/posts/kubernetes/084-autoscaling-in-kubernetes/01-loop.svg" caption="两个 autoscaler 构成一条级联的控制回路：HPA 依据 CPU 指标改副本数，副本变多后出现 Pending Pod，Cluster Autoscaler 再依据 Pending 改节点数；负载下降时同一个回路反向运行，只是缩节点需要等待更长的冷却窗口。" >}}
+![两个 autoscaler 构成一条级联的控制回路：HPA 依据 CPU 指标改副本数，副本变多后出现 Pending Pod，Cluster Autoscaler 再依据 Pending 改节点数；负载下降时同一个回路反向运行，只是缩节点需要等待更长的冷却窗口。](/images/posts/kubernetes/084-autoscaling-in-kubernetes/01-loop.svg)
 
 ### 其他使用场景
 

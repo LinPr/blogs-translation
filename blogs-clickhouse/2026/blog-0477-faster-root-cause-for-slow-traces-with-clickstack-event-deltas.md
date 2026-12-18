@@ -52,7 +52,7 @@ ClickStack 的 Event Deltas 功能就是为了彻底免掉这套手工、重复�
 
 不必再手工过滤、逐条查看 trace，Event Deltas 会直接给出驱动延迟差异的关键因素。这让诊断性能回退、定位可能的根因、并把二者在视觉上与受影响的 trace 关联起来都更容易。最终得到的是一种快速、交互式的可观测性数据探索方式，也契合 ClickStack 的核心精神——让用户以最小的力气从「看到现象」走到「获得洞察」。
 
-{{< figure src="/images/posts/clickhouse/blog-0477-faster-root-cause-for-slow-traces-with-clickstack-event-deltas/01-flow.svg" caption="Event Deltas 的归因流程：在密度热力图上框选偏慢的 span 作为离群组，对离群组与正常组各取一份样本，再按属性值在两组间的偏置程度排序输出候选根因。" >}}
+![Event Deltas 的归因流程：在密度热力图上框选偏慢的 span 作为离群组，对离群组与正常组各取一份样本，再按属性值在两组间的偏置程度排序输出候选根因。](/images/posts/clickhouse/blog-0477-faster-root-cause-for-slow-traces-with-clickstack-event-deltas/01-flow.svg)
 
 ## Event Deltas 的独特之处在哪？
 

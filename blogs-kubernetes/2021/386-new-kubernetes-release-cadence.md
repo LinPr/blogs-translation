@@ -60,8 +60,7 @@
 
 下图对比了新旧两种节奏在关键维度上的差别：
 
-{{< figure src="/images/posts/kubernetes/386-new-kubernetes-release-cadence/01-cadence-compare.svg"
-    caption="每年 4 次改为 3 次：单周期拉长到约 15 周、周期之间插入至少 2 周休整，代价是特性从 alpha 到 stable 的时间从约 9 个月变成约 12 个月。" >}}
+![每年 4 次改为 3 次：单周期拉长到约 15 周、周期之间插入至少 2 周休整，代价是特性从 alpha 到 stable 的时间从约 9 个月变成约 12 个月。](/images/posts/kubernetes/386-new-kubernetes-release-cadence/01-cadence-compare.svg)
 
 ## 这对终端用户意味着什么
 

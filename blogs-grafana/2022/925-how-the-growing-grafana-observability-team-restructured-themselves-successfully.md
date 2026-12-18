@@ -23,7 +23,7 @@
 
 过去一年，Grafana Labs 从 300 名员工增长到 700 名 Grafanista。展望未来，我们预计会继续保持很高的变化速率；要维持这一点，就必须保证团队\* 的组建方式足够灵活。
 
-我们大多数工程 squad 的规模与结构都变了——我所在的 Grafana Observability 团队也一样。仅在过去几个月里，我这个组就重组了两次，规模从 6 人翻倍到 12 人（职责也随之翻倍），随后又拆分成三个 squad。这期间我们还在持续 onboarding 新的 Grafanista。我是这个团队的高级工程经理（[想更多了解我可以看这里](/blog/2022/02/18/meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team/?pg=blog&plcmt=body-txt)），在这个故事里，我的角色是变革的推动者。
+我们大多数工程 squad 的规模与结构都变了——我所在的 Grafana Observability 团队也一样。仅在过去几个月里，我这个组就重组了两次，规模从 6 人翻倍到 12 人（职责也随之翻倍），随后又拆分成三个 squad。这期间我们还在持续 onboarding 新的 Grafanista。我是这个团队的高级工程经理（[想更多了解我可以看这里](https://grafana.com/blog/2022/02/18/meet-the-grafana-labs-team-mihaela-maior-senior-engineering-manager-on-the-grafana-experience-team/?pg=blog&plcmt=body-txt)），在这个故事里，我的角色是变革的推动者。
 
 上一次重组是在六个月前，当时很多成员对变动的过程并不满意。我们留下了大量不确定性，尽管大家都认同变革的目的，结果的达成却花了很久。正因如此，下一次做得更好对我们很重要。而我们确实做到了！
 
@@ -33,13 +33,13 @@
 
 ## 我们是谁
 
-Grafana Observability 团队的使命，是在 Grafana 之上构建高效排障所需的工作流，让关联遥测信号——主要是 logs、metrics 和 traces——变得容易。我们负责查询与结果体验、数据源关联、可观测性核心数据源（[OSS](/oss/?pg=blog&plcmt=body-txt) 与 [Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt)）以及 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)。
+Grafana Observability 团队的使命，是在 Grafana 之上构建高效排障所需的工作流，让关联遥测信号——主要是 logs、metrics 和 traces——变得容易。我们负责查询与结果体验、数据源关联、可观测性核心数据源（[OSS](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 与 [Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt)）以及 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)。
 
 ## 我们的挑战
 
 到 2021 年底，由于部门重组，我们的规模和职责都翻了一倍。这样做的初衷是提升所有同事的工作满意度与投入度，让大家对未来充满干劲和期待。Observability 团队的成员当时专注于分享知识、定义新的工作方式，以及建立我们的新品牌。
 
-很快问题就显现了：团队的规模带来了挑战——12 人站会真不是开玩笑，哪怕是线上的——而我们承担的职责又格外多样：[plugins](/grafana/plugins/?pg=blog&plcmt=body-txt)、o11y 工作流、Explore 等等。
+很快问题就显现了：团队的规模带来了挑战——12 人站会真不是开玩笑，哪怕是线上的——而我们承担的职责又格外多样：[plugins](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)、o11y 工作流、Explore 等等。
 
 我们观察到的问题包括：
 
@@ -102,7 +102,7 @@ Grafana Observability 团队的使命，是在 Grafana 之上构建高效排障�
 
 这里说的是团队价值观与规则、流程、工具，以及其间的一切。这是持续进行的工作，但起步时我们复核了原先为大会 squad 定下的东西，并就基础项达成一致：职责、仪式、启动流程、何时复核与改进。
 
-我们清楚这份清单只是起点，工作方式与结构都会随时间演进。毕竟，[Grafana Labs 一直在成长](/about/careers/?pg=blog&plcmt=body-txt)，我们也乐于随之成长。🪴
+我们清楚这份清单只是起点，工作方式与结构都会随时间演进。毕竟，[Grafana Labs 一直在成长](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)，我们也乐于随之成长。🪴
 
 ## 我们的结果
 
@@ -114,7 +114,7 @@ Grafana Observability 团队的使命，是在 Grafana 之上构建高效排障�
 - 由于目标共享、并能专注于最重要的事，绩效更高
 - 每个 squad 内部在知识分享上的投入增加
 - 对 Explore 及其他关键领域的投入更聚焦
-- 关键特性的交付加速（请留意 [GrafanaCon 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的消息！）
+- 关键特性的交付加速（请留意 [GrafanaCon 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的消息！）
 
 我们确实达成了目标，过程中也学到了很多。
 
@@ -147,7 +147,7 @@ Grafana Observability 团队比以往任何时候都更有干劲。我们的工�
 
 TL;DR 我们并不是说自己发现了团队重组的「终极答案」，但在很多场景下，与受影响的团队一起定义新结构，会带来更少的混乱、更好的投入度，以及有价值的反馈。我把它叫做「以人为先的领导」。✌️
 
-*进一步了解 [Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)和我们的[远程优先文化](/categories/culture/?pg=blog&plcmt=body-txt)，并访问[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)了解如何成为正式的 Grafanista。*
+*进一步了解 [Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)和我们的[远程优先文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)，并访问[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)了解如何成为正式的 Grafanista。*
 
 ---
 

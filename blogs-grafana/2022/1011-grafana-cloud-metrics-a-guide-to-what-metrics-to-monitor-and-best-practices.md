@@ -20,7 +20,7 @@
 
 ---
 
-[Metrics](/docs/grafana-cloud/fundamentals/intro-to-metrics-and-visualizations/?pg=blog&plcmt=body-txt) 是可观测系统的基石——它们告诉你系统被测量到的输出，让你看见客户正在经历什么、什么时候出了问题。不过，把系统输出[记录并保存成指标的方式](/docs/grafana-cloud/fundamentals/gs-metrics/?pg=blog&plcmt=body-txt)并不都一样。把你的系统指标送到 Grafana Cloud 的最佳方式取决于很多因素，从指标数据的来源，到你对可观测性工具的熟悉程度。
+[Metrics](https://grafana.com/docs/grafana-cloud/fundamentals/intro-to-metrics-and-visualizations/?pg=blog&plcmt=body-txt) 是可观测系统的基石——它们告诉你系统被测量到的输出，让你看见客户正在经历什么、什么时候出了问题。不过，把系统输出[记录并保存成指标的方式](https://grafana.com/docs/grafana-cloud/fundamentals/gs-metrics/?pg=blog&plcmt=body-txt)并不都一样。把你的系统指标送到 Grafana Cloud 的最佳方式取决于很多因素，从指标数据的来源，到你对可观测性工具的熟悉程度。
 
 Grafana Cloud 的客户在确定自己偏好的指标投递方式之前，通常会考虑下面这类问题中的一个或几个：
 
@@ -35,7 +35,7 @@ Grafana Cloud 的客户在确定自己偏好的指标投递方式之前，通常
 
 创建、部署、管理应用和核心基础设施本身就已经够复杂了，没必要再额外操心去托管一套冗余的指标库或时序数据库，只为了让监控和数据可观测性足够可靠。
 
-[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是一项托管服务，让你几乎立刻就能接入并开始把玩 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 这样的开源工具——省掉自己部署服务时那段耗时的安装与维护。
+[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是一项托管服务，让你几乎立刻就能接入并开始把玩 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 这样的开源工具——省掉自己部署服务时那段耗时的安装与维护。
 
 一旦在 Grafana Cloud 上跑起来，你会享受到一种安心感：我们会随着你的用量自动扩缩容。更不用说我们还会代表你的组织定期处理安全修复和版本升级。
 
@@ -112,8 +112,7 @@ Grafana Cloud 的客户在确定自己偏好的指标投递方式之前，通常
 
 下图把三条路径的取舍摆在了一起：
 
-{{< figure src="/images/posts/grafana/1011-grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/01-shipping-options.svg"
-    caption="三条投递路径的取舍：HTTP Write 换取最大灵活度，Agent 用集成换最少的配置量，Remote write 面向活跃序列数超过 10 万的 Prometheus 重度场景。" >}}
+![三条投递路径的取舍：HTTP Write 换取最大灵活度，Agent 用集成换最少的配置量，Remote write 面向活跃序列数超过 10 万的 Prometheus 重度场景。](/images/posts/grafana/1011-grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/01-shipping-options.svg)
 
 ### 最灵活：HTTP Write
 
@@ -135,7 +134,7 @@ Prometheus 示例（走 InfluxDB Line Protocol）
 
 ### 最省事：Agent
 
-针对 Linux、[Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、Nginx、[Docker](/blog/2022/08/10/the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics/?pg=blog&plcmt=body-txt) 这类常见服务器工具，提供了几十个[集成](/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。只要在服务器上复制粘贴一条命令就能开始，然后就能用预置好的仪表盘在几分钟内把指标可视化出来。
+针对 Linux、[Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、Nginx、[Docker](https://grafana.com/blog/2022/08/10/the-updated-docker-integration-in-grafana-cloud-now-supports-logs-and-metrics/?pg=blog&plcmt=body-txt) 这类常见服务器工具，提供了几十个[集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。只要在服务器上复制粘贴一条命令就能开始，然后就能用预置好的仪表盘在几分钟内把指标可视化出来。
 
 推荐给想知道自己基础设施性能指标的人。
 
@@ -149,7 +148,7 @@ Prometheus 示例（走 InfluxDB Line Protocol）
 
 ## Grafana Explore
 
-[Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 工具让你能快速、轻松地构建查询，把指标以图和表的形式返回，之后你可以把它们加到仪表盘里，用来展示数据中的趋势。这里是开始挖掘你数据的最佳起点，也很适合判断数据的哪些部分最适合做仪表盘、告警等等。
+[Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 工具让你能快速、轻松地构建查询，把指标以图和表的形式返回，之后你可以把它们加到仪表盘里，用来展示数据中的趋势。这里是开始挖掘你数据的最佳起点，也很适合判断数据的哪些部分最适合做仪表盘、告警等等。
 
 ### 使用 Explore
 
@@ -161,10 +160,9 @@ Prometheus 示例（走 InfluxDB Line Protocol）
 
 下图是这条路径的四个动作：
 
-{{< figure src="/images/posts/grafana/1011-grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/02-explore-flow.svg"
-    caption="Explore 的探索循环：选数据源 → 写查询 → 执行 → 满意后固化进仪表盘；探索阶段不需要先建面板再试查询。" >}}
+![Explore 的探索循环：选数据源 → 写查询 → 执行 → 满意后固化进仪表盘；探索阶段不需要先建面板再试查询。](/images/posts/grafana/1011-grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/02-explore-flow.svg)
 
-了解更多关于 [Grafana Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 的内容。
+了解更多关于 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 的内容。
 
 ## 进一步了解 Grafana Cloud Metrics
 
@@ -174,35 +172,35 @@ Prometheus 示例（走 InfluxDB Line Protocol）
 
 ### Grafana Cloud 资源
 
-- [把数据接入 Grafana Cloud](/docs/grafana-cloud/data-configuration/get-started-data/?pg=blog&plcmt=body-txt)
-- [发送指标与日志](/docs/grafana-cloud/fundamentals/gs-metrics/?pg=blog&plcmt=body-txt)
+- [把数据接入 Grafana Cloud](https://grafana.com/docs/grafana-cloud/data-configuration/get-started-data/?pg=blog&plcmt=body-txt)
+- [发送指标与日志](https://grafana.com/docs/grafana-cloud/fundamentals/gs-metrics/?pg=blog&plcmt=body-txt)
 
 ### Graphite 资源
 
 Grafana Cloud 文档
 
-- [Graphite metrics](/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/?pg=blog&plcmt=body-txt)
-- [Graphite HTTP API for Grafana Cloud](/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/http-api/?pg=blog&plcmt=body-txt)
-- [Grafana Cloud 中的 Graphite 数据配置](/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/?pg=blog&plcmt=body-txt)
+- [Graphite metrics](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/?pg=blog&plcmt=body-txt)
+- [Graphite HTTP API for Grafana Cloud](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/http-api/?pg=blog&plcmt=body-txt)
+- [Grafana Cloud 中的 Graphite 数据配置](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/metrics-graphite/?pg=blog&plcmt=body-txt)
 
 博客文章
 
-- [如何用 Grafana Cloud 监控跑着 Bitcoin 节点的 Umbrel 服务器](/blog/2022/05/25/how-to-monitor-an-umbrel-server-running-a-bitcoin-node-with-grafana-cloud/?pg=blog&plcmt=body-txt)
-- [用 Grafana Cloud 监控家里的硬水软化器](/blog/2022/06/24/monitoring-a-hard-water-softener-at-home-with-grafana-cloud/?pg=blog&plcmt=body-txt)
+- [如何用 Grafana Cloud 监控跑着 Bitcoin 节点的 Umbrel 服务器](https://grafana.com/blog/2022/05/25/how-to-monitor-an-umbrel-server-running-a-bitcoin-node-with-grafana-cloud/?pg=blog&plcmt=body-txt)
+- [用 Grafana Cloud 监控家里的硬水软化器](https://grafana.com/blog/2022/06/24/monitoring-a-hard-water-softener-at-home-with-grafana-cloud/?pg=blog&plcmt=body-txt)
 
 ### Prometheus 资源
 
 Grafana Cloud 文档
 
-- [Prometheus metrics](/docs/grafana-cloud/data-configuration/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt)
-- [构建自定义 Agent 指标 exporter](/docs/grafana-cloud/data-configuration/metrics/agent-config-exporter/?pg=blog&plcmt=body-txt)
-- [把 Datadog 指标转发到 Grafana Cloud](/docs/grafana-cloud/data-configuration/metrics/metrics-datadog/?pg=blog&plcmt=body-txt)
+- [Prometheus metrics](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt)
+- [构建自定义 Agent 指标 exporter](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/agent-config-exporter/?pg=blog&plcmt=body-txt)
+- [把 Datadog 指标转发到 Grafana Cloud](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/metrics-datadog/?pg=blog&plcmt=body-txt)
 
 博客文章
 
-- [Prometheus remote write 的未来](/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=blog&plcmt=body-txt)
-- [Grafana Mimir 新特性：把 Graphite、Datadog、Influx 和 Prometheus 指标摄入同一个存储后端](/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/?pg=blog&plcmt=body-txt)
-- [如何用 Grafana Cloud 监控一辆 Tesla](/blog/2022/06/02/how-to-monitor-a-tesla-with-grafana-cloud/?pg=blog&plcmt=body-txt)
+- [Prometheus remote write 的未来](https://grafana.com/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=blog&plcmt=body-txt)
+- [Grafana Mimir 新特性：把 Graphite、Datadog、Influx 和 Prometheus 指标摄入同一个存储后端](https://grafana.com/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/?pg=blog&plcmt=body-txt)
+- [如何用 Grafana Cloud 监控一辆 Tesla](https://grafana.com/blog/2022/06/02/how-to-monitor-a-tesla-with-grafana-cloud/?pg=blog&plcmt=body-txt)
 
 ---
 

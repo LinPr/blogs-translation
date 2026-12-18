@@ -109,10 +109,10 @@
                  └──────────────────────────────────────┘
 ```
 
-- [vmalert](/blog/tags/vmalert/)
-- [alerting](/blog/tags/alerting/)
-- [monitoring](/blog/tags/monitoring/)
-- [victoriaMetrics](/blog/tags/victoriametrics/)
+- [vmalert](https://victoriametrics.com/blog/tags/vmalert/)
+- [alerting](https://victoriametrics.com/blog/tags/alerting/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [victoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
 
 ---
 

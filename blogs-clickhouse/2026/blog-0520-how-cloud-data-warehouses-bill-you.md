@@ -754,7 +754,7 @@ RPU-时间 = （wall-clock 运行时）×（活跃使用的 RPU 数）
 
 ---
 
-{{< figure src="/images/posts/clickhouse/blog-0520-how-cloud-data-warehouses-bill-you/01-flow.svg" caption="两类计费模型的分野：Snowflake、Databricks、ClickHouse Cloud 卖的是「容量时间」，BigQuery 与 Redshift Serverless 卖的是「实际消耗」，因此绝不能拿价目表上的单位价格直接横比。" >}}
+![两类计费模型的分野：Snowflake、Databricks、ClickHouse Cloud 卖的是「容量时间」，BigQuery 与 Redshift Serverless 卖的是「实际消耗」，因此绝不能拿价目表上的单位价格直接横比。](/images/posts/clickhouse/blog-0520-how-cloud-data-warehouses-bill-you/01-flow.svg)
 
 ## 这一切告诉我们关于云数据仓库经济学的什么
 

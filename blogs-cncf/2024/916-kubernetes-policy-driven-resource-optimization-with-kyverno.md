@@ -64,7 +64,7 @@ Kubernetes VPA 由[三个组件](https://github.com/kubernetes/autoscaler/tree/m
 
 下图示意这条闭环：Kyverno 负责生成与核对，VPA Recommender 负责给出数字，policy report 负责把差异送回应用团队。
 
-{{< figure src="/images/posts/cncf/916-kubernetes-policy-driven-resource-optimization-with-kyverno/01-policy-loop.svg" caption="仅推荐模式的资源优化闭环：Kyverno 为 pod controller 生成 VPA，Recommender 基于真实用量算出推荐值，检查策略定期比对 request 并写入 policy report；应用团队改完 request，violation 自动消失。" >}}
+![仅推荐模式的资源优化闭环：Kyverno 为 pod controller 生成 VPA，Recommender 基于真实用量算出推荐值，检查策略定期比对 request 并写入 policy report；应用团队改完 request，violation 自动消失。](/images/posts/cncf/916-kubernetes-policy-driven-resource-optimization-with-kyverno/01-policy-loop.svg)
 
 ### Kyverno 策略实战
 

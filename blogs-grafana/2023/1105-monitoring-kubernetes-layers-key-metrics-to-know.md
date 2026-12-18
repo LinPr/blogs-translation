@@ -70,7 +70,7 @@ Kubernetes 监控是一个庞大的话题——远不是一篇文章能覆盖的
 
 值得说明的是，这里引用的各个组件所暴露的指标虽然并不相同，但依然密切相关，因为它们各自提供了每一层的不同视角。回到前面的内存泄漏例子，你可以用 cAdvisor 采集某个特定容器的总内存使用量指标。不过要走到那一步，你得先用 `kube-state-metrics` 的信息确定该容器属于哪个节点、哪个 pod。
 
-虽然 `kube-state-metrics` [暴露了大量指标](https://github.com/kubernetes/kube-state-metrics/tree/master/docs#exposed-metrics)，但并非所有指标都能方便地用 `kubectl` 分析。要在每一层抓取这些指标，一个有效的方案是 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)，它可以配合 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 做分析与可视化。
+虽然 `kube-state-metrics` [暴露了大量指标](https://github.com/kubernetes/kube-state-metrics/tree/master/docs#exposed-metrics)，但并非所有指标都能方便地用 `kubectl` 分析。要在每一层抓取这些指标，一个有效的方案是 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)，它可以配合 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 做分析与可视化。
 
 下图是这三类指标来源各自负责的层次，以及它们汇聚到 Prometheus + Grafana 的路径：
 
@@ -96,8 +96,7 @@ Kubernetes 监控是一个庞大的话题——远不是一篇文章能覆盖的
 
 以下是 Kubernetes 各层值得监控的关键指标。
 
-{{< figure src="/images/posts/grafana/1105-monitoring-kubernetes-layers-key-metrics-to-know/01-layers.svg"
-    caption="Kubernetes 的五层监控：cluster、control plane、node、pod、application。每降一层定位精度提高一档，单看集群层会被聚合平均值掩盖问题。" >}}
+![Kubernetes 的五层监控：cluster、control plane、node、pod、application。每降一层定位精度提高一档，单看集群层会被聚合平均值掩盖问题。](/images/posts/grafana/1105-monitoring-kubernetes-layers-key-metrics-to-know/01-layers.svg)
 
 ### 1. Kubernetes cluster 指标
 
@@ -145,7 +144,7 @@ lima-rancher-desktop   Ready    control-plane,master   3h57m   v1.23.6+k3s1
 - `kubelet_running_container_count` 展示节点上当前正在运行的容器数量。
 - `kubelet_runtime_operations_latency_microseconds` 以微秒为单位表示各类型操作的延迟。与其他延迟指标一样，它对优化与瓶颈定位很有用。
 
-作为可观测性策略的一部分，必须包含节点专属指标，让你能盯住系统负载、内存使用、磁盘 I/O、可用磁盘空间、网络流量等等——简言之，就是你在传统虚拟机上会监控的那些常规指标。为此，你可以使用预定义的 dashboard，例如 Grafana 上的 [Kubernetes Node Dashboard](/grafana/dashboards/3140-nodes/?pg=blog&plcmt=body-txt)。
+作为可观测性策略的一部分，必须包含节点专属指标，让你能盯住系统负载、内存使用、磁盘 I/O、可用磁盘空间、网络流量等等——简言之，就是你在传统虚拟机上会监控的那些常规指标。为此，你可以使用预定义的 dashboard，例如 Grafana 上的 [Kubernetes Node Dashboard](https://grafana.com/grafana/dashboards/3140-nodes/?pg=blog&plcmt=body-txt)。
 
 ### 4. Pod 指标
 
@@ -159,7 +158,7 @@ Pod 指标从资源角度监控 pod 的表现。如果运行在 pod 中的应用
 
 思考应用端点暴露了哪些指标同样有意义。例如，如果它是一个 Web 应用，你可能需要判断前端是否仍然可达。
 
-*如果你有兴趣监控自己的 Kubernetes 集群，但又不想全部自己动手，我们提供* *[Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)* *—— 覆盖各层级 Kubernetes 使用场景的完整方案，开箱即用地提供 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，以及预构建的 dashboard 与告警。Kubernetes Monitoring 对所有* *[Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt)* *用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天注册一个免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)* *！*
+*如果你有兴趣监控自己的 Kubernetes 集群，但又不想全部自己动手，我们提供* *[Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)* *—— 覆盖各层级 Kubernetes 使用场景的完整方案，开箱即用地提供 Kubernetes 基础设施的指标、日志与 Kubernetes 事件，以及预构建的 dashboard 与告警。Kubernetes Monitoring 对所有* *[Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)* *用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天注册一个免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)* *！*
 
 ## 总结
 

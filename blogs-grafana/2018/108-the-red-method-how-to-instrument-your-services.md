@@ -49,7 +49,7 @@
 - Errors（错误：这些请求中失败的数目）
 - Duration（耗时：这些请求花费的时间）
 
-（可看他的[演讲幻灯片](/files/grafanacon_eu_2018/Tom_Wilkie_GrafanaCon_EU_2018.pdf?pg=the-red-method-how-to-instrument-your-services&plcmt=in-text)，讲的是 RED 方法在 [Prometheus](/oss/prometheus/?pg=the-red-method-how-to-instrument-your-services&plcmt=in-text) 上的实现）
+（可看他的[演讲幻灯片](https://grafana.com/files/grafanacon_eu_2018/Tom_Wilkie_GrafanaCon_EU_2018.pdf?pg=the-red-method-how-to-instrument-your-services&plcmt=in-text)，讲的是 RED 方法在 [Prometheus](https://grafana.com/oss/prometheus/?pg=the-red-method-how-to-instrument-your-services&plcmt=in-text) 上的实现）
 
 「每个人都应该了解错误率、请求速率，以及这些请求时延的某种分布，」Tom 解释道，「你为架构里的每一个服务都建这套模型，就能得到架构运行状况的一个漂亮而一致的视图。给服务之间带来这种一致性，能让你的运维团队可扩展，也能让你安排人去为不是他们写的代码值班。」
 
@@ -59,7 +59,7 @@
 
 下图对比两种方法的关注对象与落点：
 
-{{< figure src="/images/posts/grafana/108-the-red-method-how-to-instrument-your-services/01-compare.svg" caption="USE 面向资源、指标抽象难落地；RED 面向服务、三指标一致可复制，这是它适合做跨团队标准的根本原因。" >}}
+![USE 面向资源、指标抽象难落地；RED 面向服务、三指标一致可复制，这是它适合做跨团队标准的根本原因。](/images/posts/grafana/108-the-red-method-how-to-instrument-your-services/01-compare.svg)
 
 #### Four Golden Signals（四大黄金信号）
 
@@ -76,7 +76,7 @@
 
 下图给出从用户体验一路落到机器资源的三层视图，以及每层该采集什么：
 
-{{< figure src="/images/posts/grafana/108-the-red-method-how-to-instrument-your-services/02-layers.svg" caption="从上到下依次是 SLO/告警、RED、加饱和度的 Four Golden Signals、以及面向硬件的 USE；越往下越接近机器，也越不适合直接对用户承诺。" >}}
+![从上到下依次是 SLO/告警、RED、加饱和度的 Four Golden Signals、以及面向硬件的 USE；越往下越接近机器，也越不适合直接对用户承诺。](/images/posts/grafana/108-the-red-method-how-to-instrument-your-services/02-layers.svg)
 
 #### 同一枚硬币的两面
 

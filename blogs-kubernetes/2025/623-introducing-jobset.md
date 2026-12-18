@@ -46,7 +46,7 @@ Kubernetes 也非常可扩展：开发者可以定义自己的 Kubernetes API、
 
 - **多模板 Pod**：大多数 HPC 或 ML 训练作业都包含不止一种 Pod。这些不同的 Pod 属于同一个负载，但需要运行不同的容器、申请不同的资源，或者拥有不同的失败策略。常见例子是 driver-worker 模式。
 - **Job 分组**：大规模训练负载会横跨多种网络拓扑，例如跨多个机架运行。这类负载对网络延迟敏感，目标是让通信本地化、尽量减少跨越高延迟网络链路的流量。为此，负载需要被拆分成若干组 Pod，每组分配到一个网络拓扑。
-- **Pod 间通信**：创建并管理在作业的各 Pod 之间建立通信所需的资源（例如 [headless Service](/docs/concepts/services-networking/service/#headless-services)）。
+- **Pod 间通信**：创建并管理在作业的各 Pod 之间建立通信所需的资源（例如 [headless Service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services)）。
 - **启动顺序**：有些作业要求 Pod 按特定顺序启动；有时 driver 应当先启动（如 Ray 或 Spark），另一些情况下则要求 worker 先就绪、再启动 driver（如 MPI）。
 
 JobSet 以 Job API 为积木，为大规模分布式 HPC 与 ML 场景构建更丰富的 API，从而弥补这些缺口。
@@ -68,7 +68,7 @@ JobSet 把分布式批处理负载建模为一组 Kubernetes Job。这样用户�
 
 下图是 JobSet 的对象层级——注意 ReplicatedJob 不直接产生 Pod，它产生的是 Job：
 
-{{< figure src="/images/posts/kubernetes/623-introducing-jobset/01-object-hierarchy.svg" caption="JobSet 的对象层级：JobSet 管理若干 ReplicatedJob，ReplicatedJob 按副本数生成同构子 Job，子 Job 再按 Job API 的语义拉起 Pod。" >}}
+![JobSet 的对象层级：JobSet 管理若干 ReplicatedJob，ReplicatedJob 按副本数生成同构子 Job，子 Job 再按 Job API 的语义拉起 Pod。](/images/posts/kubernetes/623-introducing-jobset/01-object-hierarchy.svg)
 
 ## 示例用例
 
@@ -129,7 +129,7 @@ spec:
 
 > 💡 **译注**：为什么 `failurePolicy` 值得单独存在，而不是复用 Job 自己的 `backoffLimit`？因为两者的作用范围不同。`backoffLimit` 只管单个 Job 内部 Pod 的重试次数，而分布式训练的一致性单元是**整个作业**：只要有一组 worker 挂了，其余组持有的梯度或通信组（process group）就已经失效，继续跑下去只会得到错误的梯度。所以 JobSet 选择把「重启」的粒度提到作业级别——任一子 Job 失败就整体重建，让训练代码从 checkpoint 重新建立通信组；代价是重建期间所有 Pod 都要重新调度，这也是 `maxRestarts` 必须有上限的原因。
 
-{{< figure src="/images/posts/kubernetes/623-introducing-jobset/02-failure-policy.svg" caption="failurePolicy 的重建循环：子 Job 失败触发判定，maxRestarts 未耗尽则整个 JobSet 被重建，训练代码从最近一次 checkpoint 续跑。" >}}
+![failurePolicy 的重建循环：子 Job 失败触发判定，maxRestarts 未耗尽则整个 JobSet 被重建，训练代码从最近一次 checkpoint 续跑。](/images/posts/kubernetes/623-introducing-jobset/02-failure-policy.svg)
 
 ## 后续工作与参与方式
 

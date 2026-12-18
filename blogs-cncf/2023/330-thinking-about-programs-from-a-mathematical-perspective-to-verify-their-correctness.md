@@ -173,8 +173,7 @@ Lamport 在[**Leslie Lamport 的 TLA+ 视频课程**](https://www.youtube.com/pl
 
 下图把这个过程画成一条消息链 — 注意「全体同意」这一步是协议的关键分叉点：
 
-{{< figure src="/images/posts/cncf/330-thinking-about-programs-from-a-mathematical-perspective-to-verify-their-correctness/01-2pc-flow.svg"
-    caption="两阶段提交的四步推进：TM 广播 prepare，全体 RM 同意后 TM 才决定 commit，RM 据此落库或回滚。" >}}
+![两阶段提交的四步推进：TM 广播 prepare，全体 RM 同意后 TM 才决定 commit，RM 据此落库或回滚。](/images/posts/cncf/330-thinking-about-programs-from-a-mathematical-perspective-to-verify-their-correctness/01-2pc-flow.svg)
 
 先定义一些常量、变量及其初始状态：
 

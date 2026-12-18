@@ -24,11 +24,11 @@
 
 ## 问题所在
 
-Kubernetes v1.24 引入了一个 alpha 级别的新特性，用于阻止未授权用户修改集群中「基于已有 [`VolumeSnapshot`](/docs/concepts/storage/volume-snapshots/) 创建出来的 [`PersistentVolumeClaim`](/docs/concepts/storage/persistent-volumes/)」的卷模式。
+Kubernetes v1.24 引入了一个 alpha 级别的新特性，用于阻止未授权用户修改集群中「基于已有 [`VolumeSnapshot`](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) 创建出来的 [`PersistentVolumeClaim`](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)」的卷模式。
 
-[Volume Mode](/docs/concepts/storage/persistent-volumes/#volume-mode) 决定一个卷是被格式化成文件系统，还是以原始块设备（raw block device）的形式呈现。
+[Volume Mode](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-mode) 决定一个卷是被格式化成文件系统，还是以原始块设备（raw block device）的形式呈现。
 
-用户可以借助 `VolumeSnapshot` 特性——它从 Kubernetes v1.20 起就已是稳定特性——基于集群中已有的 `VolumeSnapshot` 创建一个 `PersistentVolumeClaim`（简称 PVC）。PVC 的 spec 中包含 `dataSource` 字段，可以指向一个已有的 `VolumeSnapshot` 实例。细节参见[从卷快照创建 PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#create-persistent-volume-claim-from-volume-snapshot)。
+用户可以借助 `VolumeSnapshot` 特性——它从 Kubernetes v1.20 起就已是稳定特性——基于集群中已有的 `VolumeSnapshot` 创建一个 `PersistentVolumeClaim`（简称 PVC）。PVC 的 spec 中包含 `dataSource` 字段，可以指向一个已有的 `VolumeSnapshot` 实例。细节参见[从卷快照创建 PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#create-persistent-volume-claim-from-volume-snapshot)。
 
 在走上面这条路径时，并没有任何逻辑去校验「被快照的原始卷的模式」是否等于「新建卷的模式」。
 
@@ -38,8 +38,7 @@ Kubernetes v1.24 引入了一个 alpha 级别的新特性，用于阻止未授�
 
 下图示意一次 PVC 创建请求沿途会经过的三道关卡：
 
-{{< figure src="/images/posts/kubernetes/435-prevent-unauthorised-volume-mode-conversion-alpha/01-mode-check-flow.svg"
-    caption="从快照创建 PVC 的校验链路：validation webhook 在准入阶段检查注解，external-provisioner 才去调用 CSI 的 CreateVolume。" >}}
+![从快照创建 PVC 的校验链路：validation webhook 在准入阶段检查注解，external-provisioner 才去调用 CSI 的 CreateVolume。](/images/posts/kubernetes/435-prevent-unauthorised-volume-mode-conversion-alpha/01-mode-check-flow.svg)
 
 > 💡 **译注**：为什么校验点选在 `VolumeSnapshotContent` 而不是 PVC 上？因为 `VolumeSnapshotContent` 是集群级资源，只有真正管理快照的人（通常是备份厂商的控制器或集群管理员）才有权改动它。把「允许改模式」这个开关放在这里，等价于要求操作者先证明自己有能力操作快照本身——权限模型因此收敛到一个已有的、可被 RBAC 精确表达的资源上，而不需要为 PVC 引入新的信任判断。
 
@@ -58,7 +57,7 @@ Kubernetes v1.24 引入了一个 alpha 级别的新特性，用于阻止未授�
 kubectl get volumesnapshot -n <namespace>
 ```
 
-3. 给该 `VolumeSnapshotContent` 添加注解 [`snapshot.storage.kubernetes.io/allowVolumeModeChange`](/docs/reference/labels-annotations-taints/#snapshot-storage-kubernetes-io-allowvolumemodechange)。
+3. 给该 `VolumeSnapshotContent` 添加注解 [`snapshot.storage.kubernetes.io/allowVolumeModeChange`](https://kubernetes.io/docs/reference/labels-annotations-taints/#snapshot-storage-kubernetes-io-allowvolumemodechange)。
 4. 这个注解既可以由软件添加，也可以由授权用户手工添加。`VolumeSnapshotContent` 的注解应形如以下清单片段：
 
 ```
@@ -97,8 +96,7 @@ spec:
 
 下图对比同一类请求在两种权限下的不同结局：
 
-{{< figure src="/images/posts/kubernetes/435-prevent-unauthorised-volume-mode-conversion-alpha/02-authorized-vs-not.svg"
-    caption="默认拒绝与显式放行：分界点只在于目标 VolumeSnapshotContent 上有没有 allowVolumeModeChange 注解。" >}}
+![默认拒绝与显式放行：分界点只在于目标 VolumeSnapshotContent 上有没有 allowVolumeModeChange 注解。](/images/posts/kubernetes/435-prevent-unauthorised-volume-mode-conversion-alpha/02-authorized-vs-not.svg)
 
 > 💡 **译注**：注意这个注解的粒度是「快照内容对象」，而不是「某一次特定的转换请求」。一旦某个 `VolumeSnapshotContent` 被打上注解，后续基于它创建 PVC 时 Kubernetes 都不再阻止卷模式转换，校验相当于对该对象整体关闭。原文因此专门提醒「在给任何 `VolumeSnapshotContent` 添加注解之前要记住这一点」——更稳妥的用法是由备份控制器在操作期间临时打上、结束后移除，而不是让它长期停留在一个共享对象的 metadata 里。
 

@@ -98,7 +98,7 @@ Postgres 提供了业界最丰富的工具与集成生态之一，而 ClickHouse
 
 ![Unified Data Stack：Postgres 负责 OLTP，ClickHouse 负责 OLAP，两者之间持续复制，并由 pg_clickhouse 提供统一查询层。](https://clickhouse.com/uploads/postgres_clickhouse_jul2026_image2_9947261abd.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0064-ai-best-of-breed-data-stack/01-fanout.svg" caption="三条连接线各有分工：ClickPipes / PeerDB 在写侧把 Postgres 的变更流复制进 ClickHouse，pg_clickhouse 在读侧让 Postgres 只做入口、把分析查询下推，pg_stat_ch 则单独把查询遥测引流到 ClickHouse，避免观测本身拖慢 OLTP。" >}}
+![三条连接线各有分工：ClickPipes / PeerDB 在写侧把 Postgres 的变更流复制进 ClickHouse，pg_clickhouse 在读侧让 Postgres 只做入口、把分析查询下推，pg_stat_ch 则单独把查询遥测引流到 ClickHouse，避免观测本身拖慢 OLTP。](/images/posts/clickhouse/blog-0064-ai-best-of-breed-data-stack/01-fanout.svg)
 
 #### 对比 best-of-breed 与统一存储架构 {#comparing_best_of_breed_and_unified_storage_architectures}
 

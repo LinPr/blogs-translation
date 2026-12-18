@@ -46,8 +46,7 @@ Kruise 一直致力于增强用户的工作负载管理能力。在 Kruise 1.8 �
 
 下图对比了两种资源变更路径的差别：
 
-{{< figure src="/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/01-inplace-vpa.svg"
-    caption="传统 VPA 走「重建实例」路径，运行态与 Pod 模板会漂移；Kruise 1.8 由工作负载控制器代为原地伸缩，仅当 QoS 变化时才回退到重建。" >}}
+![传统 VPA 走「重建实例」路径，运行态与 Pod 模板会漂移；Kruise 1.8 由工作负载控制器代为原地伸缩，仅当 QoS 变化时才回退到重建。](/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/01-inplace-vpa.svg)
 
 ### 1.2 启用该特性
 
@@ -170,8 +169,7 @@ status:
 
 下图展示两种 PVC 更新模式在时序上的差异：
 
-{{< figure src="/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/02-pvc-resize.svg"
-    caption="OnPodRollingUpdate 把扩容挂到 Pod 滚动升级上，PVC 原地变大；OnDelete 则必须等 PVC 删除重建，新模板才生效，因此新老 PVC 容量会短暂不一致。" >}}
+![OnPodRollingUpdate 把扩容挂到 Pod 滚动升级上，PVC 原地变大；OnDelete 则必须等 PVC 删除重建，新模板才生效，因此新老 PVC 容量会短暂不一致。](/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/02-pvc-resize.svg)
 
 ## 3. 用 WorkloadSpread 的能力赋能 AI 工作负载
 
@@ -225,8 +223,7 @@ PodProbeMarker 协议在 serverless 场景下的扩展方式如下：
 
 下图示意 serverless 场景下的探针协议闭环：
 
-{{< figure src="/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/03-probe-serverless.svg"
-    caption="Kruise-Daemon 无法部署在 serverless 节点上，于是探针配置改用 annotation 下发、结果改用 Pod status conditions 回传，双方只依赖两个标准 Kubernetes 面。" >}}
+![Kruise-Daemon 无法部署在 serverless 节点上，于是探针配置改用 annotation 下发、结果改用 Pod status conditions 回传，双方只依赖两个标准 Kubernetes 面。](/images/posts/cncf/1269-openkruise-v1-8-unlocking-infinite-possibilities-in-cloud-native-application-management/03-probe-serverless.svg)
 
 ## 5. SidecarSet 渐进注入：更细粒度的版本控制
 

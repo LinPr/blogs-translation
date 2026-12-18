@@ -48,7 +48,7 @@ client-side apply 的工作方式有几个严重缺陷。最明显的一个（�
 
 ## 发现 SSA
 
-我一直不满意上面这套方案，后来不知怎么就撞上了 [server-side apply](/docs/reference/using-api/server-side-apply/)——当时它还在 beta。用 `kubectl apply --server-side` 试了一下，立刻发现 SSA 的真正威力没法靠 shell 调用 `kubectl` 来发挥。
+我一直不满意上面这套方案，后来不知怎么就撞上了 [server-side apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)——当时它还在 beta。用 `kubectl apply --server-side` 试了一下，立刻发现 SSA 的真正威力没法靠 shell 调用 `kubectl` 来发挥。
 
 `kubectl` 里 SSA 的实现不允许对冲突解决做足够细的控制，它只能在「什么都不 force，直接报错退出」和「全部 force，毫不留情」之间切换。
 
@@ -74,8 +74,7 @@ client-side apply 的工作方式有几个严重缺陷。最明显的一个（�
 
 下图就是一个 manifest 从提交到最终落地的完整回路：
 
-{{< figure src="/images/posts/kubernetes/467-live-and-let-live-with-kluctl-and-ssa/01-ssa-conflict-flow.svg"
-    caption="SSA 冲突处理回路：409 响应把「哪些字段被谁占了」交给 Kluctl，Kluctl 逐字段判定后只对允许覆盖的字段带 force 重试。" >}}
+![SSA 冲突处理回路：409 响应把「哪些字段被谁占了」交给 Kluctl，Kluctl 逐字段判定后只对允许覆盖的字段带 force 重试。](/images/posts/kubernetes/467-live-and-let-live-with-kluctl-and-ssa/01-ssa-conflict-flow.svg)
 
 基本就是这些。要用好 SSA，需要做的就这么多。非常感谢 Kubernetes 的开发者们让它成为可能！
 
@@ -115,7 +114,7 @@ Server-side apply 是个很棒的特性，对 Kubernetes 中控制器与工具�
 
 甚至可能是个好主意：大家坐到一起，为 CI/CD 相关工具的冲突解决控制制定一套标准化的 annotation。
 
-另一方面，非 CI/CD 相关的控制器应当确保自己在修改对象时不制造无谓的冲突。按照 [server-side apply 文档](/docs/reference/using-api/server-side-apply/#using-server-side-apply-in-a-controller) 的建议，控制器应当始终执行强制覆盖。遵循这条建议时，控制器就必须真的保证提交的对象里只包含与自己相关的字段，否则无谓冲突必然发生。
+另一方面，非 CI/CD 相关的控制器应当确保自己在修改对象时不制造无谓的冲突。按照 [server-side apply 文档](https://kubernetes.io/docs/reference/using-api/server-side-apply/#using-server-side-apply-in-a-controller) 的建议，控制器应当始终执行强制覆盖。遵循这条建议时，控制器就必须真的保证提交的对象里只包含与自己相关的字段，否则无谓冲突必然发生。
 
 在很多情况下，控制器只应修改它所管理对象的 status 子资源。此时控制器应当只 patch status 子资源，而不碰实际的对象。照此执行，冲突就不可能发生。
 

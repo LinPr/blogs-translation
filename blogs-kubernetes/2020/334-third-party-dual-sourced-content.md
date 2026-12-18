@@ -21,7 +21,7 @@
 
 ---
 
-去年夏天快结束时，SIG Docs 发起了一场关于 Kubernetes 文档中第三方内容的社区讨论。这场讨论变成了一个 [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/pull/1327)（KEP），经过五个月的评审与意见征集，SIG Architecture 批准该 KEP 成为 Kubernetes 文档的[内容指南](/docs/contribute/style/content-guide/)。
+去年夏天快结束时，SIG Docs 发起了一场关于 Kubernetes 文档中第三方内容的社区讨论。这场讨论变成了一个 [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/pull/1327)（KEP），经过五个月的评审与意见征集，SIG Architecture 批准该 KEP 成为 Kubernetes 文档的[内容指南](https://kubernetes.io/docs/contribute/style/content-guide/)。
 
 以下是 Kubernetes 文档现在处理第三方内容的方式：
 

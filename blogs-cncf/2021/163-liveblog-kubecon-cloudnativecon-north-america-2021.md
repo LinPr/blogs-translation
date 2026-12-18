@@ -187,8 +187,7 @@ Gibbs 通过两个知名的 Prometheus 远程存储方案 M3 与 Thanos 的视�
 - 两个方案都用聚合来提升在规模下查询高基数指标的性能。
 - 每种方式的优缺点。
 
-{{< figure src="/images/posts/cncf/163-liveblog-kubecon-cloudnativecon-north-america-2021/01-stream-vs-batch.svg"
-    caption="流式与批量聚合的差别不在目标，而在聚合成本落在哪一段：M3 把它前移到写入路径的内存聚合，Thanos 把它压在 recording rules 的周期性计算窗口上。" >}}
+![流式与批量聚合的差别不在目标，而在聚合成本落在哪一段：M3 把它前移到写入路径的内存聚合，Thanos 把它压在 recording rules 的周期性计算窗口上。](/images/posts/cncf/163-liveblog-kubecon-cloudnativecon-north-america-2021/01-stream-vs-batch.svg)
 
 ## KubeCon 第三天 — 周五
 

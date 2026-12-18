@@ -24,9 +24,9 @@ OpenTelemetry PHP SIG 非常高兴地宣布 [OpenTelemetry PHP](https://github.c
 
 可以通过多种方式上手我们的项目：
 
-- 仓库中有 [示例](/docs/languages/php/examples/) 帮你入门。
-- [入门指南](/docs/languages/php/getting-started/) 可带你为一份示例 PHP 文件做插桩。
-- [quote 服务](/docs/demo/services/quote/) 是用 PHP 构建的演示应用，用来展示该库。
+- 仓库中有 [示例](https://opentelemetry.io/docs/languages/php/examples/) 帮你入门。
+- [入门指南](https://opentelemetry.io/docs/languages/php/getting-started/) 可带你为一份示例 PHP 文件做插桩。
+- [quote 服务](https://opentelemetry.io/docs/demo/services/quote/) 是用 PHP 构建的演示应用，用来展示该库。
 
 有问题？欢迎到 CNCF [#otel-php](https://cloud-native.slack.com/archives/C01NFPCV44V) Slack 频道与我们交流，或参加我们的 SIG 会议，会议信息可在 [OTel 公开日历](https://calendar.google.com/calendar/embed?src=google.com_b79e3e90j7bbsa2n2p5an5lf60%40group.calendar.google.com) 上找到。
 

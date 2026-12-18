@@ -14,12 +14,12 @@
 
 ## 导读
 
-我们又回来了，这是 [Humans of OpenTelemetry](/blog/2024/humans-of-otel-na-2024/) 的第四期，这次来自英国伦敦的 KubeCon EU。[Reese Lee](https://github.com/reese-lee) 和我采访了 OpenTelemetry 的贡献者和终端用户，了解他们是如何与 OTel 结缘的：（全文分 2 个小节展开。）
+我们又回来了，这是 [Humans of OpenTelemetry](https://opentelemetry.io/blog/2024/humans-of-otel-na-2024/) 的第四期，这次来自英国伦敦的 KubeCon EU。[Reese Lee](https://github.com/reese-lee) 和我采访了 OpenTelemetry 的贡献者和终端用户，了解他们是如何与 OTel 结缘的：（全文分 2 个小节展开。）
 
 ---
 
 我们又回来了，这是
-[Humans of OpenTelemetry](/blog/2024/humans-of-otel-na-2024/)
+[Humans of OpenTelemetry](https://opentelemetry.io/blog/2024/humans-of-otel-na-2024/)
 的第四期，这次来自英国伦敦的 KubeCon EU。[Reese Lee](https://github.com/reese-lee) 和我采访了 OpenTelemetry 的贡献者和终端用户，了解他们是如何与 OTel 结缘的：
 
 - [Marylia Gutierrez](https://github.com/maryliag)（Grafana Labs）
@@ -149,8 +149,8 @@
   [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf)
   的
   [#otel-sig-end-user 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
-- 参加我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 活动
-- 在 [OpenTelemetry 博客](/docs/contributing/blog/)上分享你的故事
+- 参加我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 活动
+- 在 [OpenTelemetry 博客](https://opentelemetry.io/docs/contributing/blog/)上分享你的故事
 - 在
   [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf)
   联系我们，告诉我们你想看到的其他类型活动！

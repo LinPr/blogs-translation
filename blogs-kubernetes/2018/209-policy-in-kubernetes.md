@@ -59,8 +59,7 @@ Kubernetes Policy WG 一直聚焦于设计提案文档，并通过每周会议�
 
 等这些具体提案更清晰之后，WG 就能提供一份高层次的 Kubernetes 策略架构——这也正是成立 Policy WG 的动机之一。
 
-{{< figure src="/images/posts/kubernetes/209-policy-in-kubernetes/01-scenario-to-proposal.svg"
-    caption="三个场景各自对应一个提案与一个执行点：工作组做的是把散落在各组件里的策略收敛成一张可对照的图，而不是替换已有实现。" >}}
+![三个场景各自对应一个提案与一个执行点：工作组做的是把散落在各组件里的策略收敛成一张可对照的图，而不是替换已有实现。](/images/posts/kubernetes/209-policy-in-kubernetes/01-scenario-to-proposal.svg)
 
 ## 迈向云原生策略驱动架构
 

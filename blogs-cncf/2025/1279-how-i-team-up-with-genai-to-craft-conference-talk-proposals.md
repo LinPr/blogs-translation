@@ -103,8 +103,7 @@
 
 要写一份会议演讲摘要，我走的流程是这样的。我以交互方式使用 GenAI，更像把它当成一个队友，帮我从自己的亲身经历和兴趣里把一个演讲/故事的想法梳理出来。
 
-{{< figure src="/images/posts/cncf/1279-how-i-team-up-with-genai-to-craft-conference-talk-proposals/01-process.svg"
-    caption="五步协作流程：前两步由人主导（挖选题、定取舍），中间两步由 GenAI 起草而人负责收敛，最后一步让 GenAI 站到评审的位置上挑毛病。" >}}
+![五步协作流程：前两步由人主导（挖选题、定取舍），中间两步由 GenAI 起草而人负责收敛，最后一步让 GenAI 站到评审的位置上挑毛病。](/images/posts/cncf/1279-how-i-team-up-with-genai-to-craft-conference-talk-proposals/01-process.svg)
 
 ## **我的流程**
 
@@ -239,8 +238,7 @@ Rhetorical questions are welcome if they spark curiosity—but tie them to somet
 
 参会者会带着对 VAP 与 Kyverno 之间取舍的更清晰理解离开，从而能在自己的 Kubernetes 环境里对策略执行方式做出有依据的决定。
 
-{{< figure src="/images/posts/cncf/1279-how-i-team-up-with-genai-to-craft-conference-talk-proposals/02-compare.svg"
-    caption="同一份提案的两个版本：左侧命中全部四条形式标准，却能被一眼认出是机器产物；右侧多了真实取舍、现场演示与立场，才构成评审愿意给出时段的那类提案。" >}}
+![同一份提案的两个版本：左侧命中全部四条形式标准，却能被一眼认出是机器产物；右侧多了真实取舍、现场演示与立场，才构成评审愿意给出时段的那类提案。](/images/posts/cncf/1279-how-i-team-up-with-genai-to-craft-conference-talk-proposals/02-compare.svg)
 
 ## **提交之前**
 

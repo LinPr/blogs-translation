@@ -21,9 +21,9 @@
 
 ---
 
-我们此前已经提供了 [GitLab 数据源插件](/grafana/plugins/grafana-gitlab-datasource/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)，让你能在 Grafana 仪表盘上查询与可视化 GitLab 实例中的数据。它能访问并可视化 GitLab 实例中的各类数据，例如仓库统计、合并请求（merge request）、流水线与 issue。这个插件侧重的是在 Grafana 内获取并展示特定的 GitLab 数据。
+我们此前已经提供了 [GitLab 数据源插件](https://grafana.com/grafana/plugins/grafana-gitlab-datasource/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)，让你能在 Grafana 仪表盘上查询与可视化 GitLab 实例中的数据。它能访问并可视化 GitLab 实例中的各类数据，例如仓库统计、合并请求（merge request）、流水线与 issue。这个插件侧重的是在 Grafana 内获取并展示特定的 GitLab 数据。
 
-现在我们很自豪地推出[另一种 GitLab 集成](/solutions/gitlab/monitor/?pg=blog&plcmt=body-txt)——一个全新的**可观测性集成**，帮助你**监控系统本身**。它旨在帮助你监控与观测 GitLab 实例相关的特定指标与日志，并给出对 HTTP 请求速率、HTTP 请求延迟、CI 流水线创建速率等指标的洞察。
+现在我们很自豪地推出[另一种 GitLab 集成](https://grafana.com/solutions/gitlab/monitor/?pg=blog&plcmt=body-txt)——一个全新的**可观测性集成**，帮助你**监控系统本身**。它旨在帮助你监控与观测 GitLab 实例相关的特定指标与日志，并给出对 HTTP 请求速率、HTTP 请求延迟、CI 流水线创建速率等指标的洞察。
 
 此外，该集成支持通过 Promtail 之类的 agent 抓取 Rails 错误日志。它提供预置仪表盘来可视化这些指标与日志，让你全面掌握 GitLab 环境的可观测性状况。
 
@@ -33,9 +33,9 @@
 
 GitLab 集成使用 Grafana Agent 采集用于监控 GitLab EE（企业版）实例的指标。这样我们就能用单个 agent 与单份配置同时采集服务器的指标和日志，你只需几个简单步骤就能用 Grafana Cloud 监控 GitLab 部署：
 
-1. 使用 GitLab 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[立即注册免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 使用 GitLab 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[立即注册免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 在 Grafana Cloud 上的 Grafana 实例中，使用左侧导航进入 Connections Console（Home > Connections > Connect data）。
-3. 安装 GitLab Infrastructure Integration，并配置 Grafana Agent 从中采集日志与指标。详情请参考[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)文档。关于为本集成配置 Grafana Agent 的细节，请参考 [GitLab 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-gitlab?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)。
+3. 安装 GitLab Infrastructure Integration，并配置 Grafana Agent 从中采集日志与指标。详情请参考[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)文档。关于为本集成配置 Grafana Agent 的细节，请参考 [GitLab 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-gitlab?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)。
 
 > 💡 **译注**：要注意这里有两类「集成」的分野：**数据源插件（datasource plugin）**把 GitLab 当作数据源去查询它里面*有什么*（仓库、MR、issue），本质是业务数据可视化；**可观测性集成（observability integration）**关注的是 GitLab 这个*服务本身健康不健康*（请求速率、延迟、5xx、CI runner 认证失败），本质是 SRE 视角。同一个产品，两个完全不同的观测目标。
 
@@ -126,11 +126,11 @@ Overview 仪表盘让你确信一切都按预期运行，顶部面板按响应�
 
 这些仪表盘与告警能帮你立刻把 GitLab 实例纳入监控。集成跑起来之后，你就能更快排查问题，确保软件开发生命周期顺畅推进。
 
-试试我们的 [GitLab 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-gitlab/?pg=blog&plcmt=body-txt)，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
+试试我们的 [GitLab 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-gitlab/?pg=blog&plcmt=body-txt)，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
 
-如果你想监控更多环境，请看看我们的[解决方案页面](/solutions/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)，尽可能在更多数据源与环境之间提供一致的体验，并持续扩展集成以满足社区需求。
+如果你想监控更多环境，请看看我们的[解决方案页面](https://grafana.com/solutions/?pg=start-monitoring-gitlab-with-our-new-grafana-cloud-integration&plcmt=in-text)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台。在 Grafana Labs，我们秉持[「大帐篷」（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZGYza3bMKJE)，尽可能在更多数据源与环境之间提供一致的体验，并持续扩展集成以满足社区需求。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

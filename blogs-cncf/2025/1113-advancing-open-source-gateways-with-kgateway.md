@@ -79,8 +79,7 @@ Ambient mode 把 Istio 的功能拆成安全覆盖层（ztunnel）和七层处�
 
 下图示意 ambient mode 下流量的分层：ztunnel 负责 L4 的加密覆盖，L7 处理则按需交给作为 waypoint 的 kgateway。
 
-{{< figure src="/images/posts/cncf/1113-advancing-open-source-gateways-with-kgateway/01-ambient-waypoint.svg"
-    caption="ambient mode 的两层结构：ztunnel 为所有 Pod 提供 mTLS 覆盖，只有需要 L7 策略的流量才被引导到 kgateway 这个 waypoint，因此非 L7 路径的开销保持很低。" >}}
+![ambient mode 的两层结构：ztunnel 为所有 Pod 提供 mTLS 覆盖，只有需要 L7 策略的流量才被引导到 kgateway 这个 waypoint，因此非 L7 路径的开销保持很低。](/images/posts/cncf/1113-advancing-open-source-gateways-with-kgateway/01-ambient-waypoint.svg)
 
 > 💡 **译注**：为什么 kgateway 要挤进 ambient mode 做 waypoint？因为 ambient 把「加密」和「策略」拆成了两层：ztunnel 是每节点一个的 L4 组件，只做 mTLS 与基本鉴权，便宜但不能理解 HTTP；一旦你要改写请求头、做重试、或者按模型名把请求路由到不同 LLM，就必须有一层 L7 代理来处理，这层就是 waypoint。Istio 自己提供 waypoint 实现，但架构上允许替换成别的代理——kgateway 的机会就在这里：它本身已经是 Envoy 之上的网关，同时懂 Gateway API 和南北向的场景，把同一个数据面复用到东西向，就能让运维在南北向和东西向之间共享同一套策略与经验。反过来说，这也是对 Istio 生态的一个压力测试：waypoint 是否真的可插拔。
 

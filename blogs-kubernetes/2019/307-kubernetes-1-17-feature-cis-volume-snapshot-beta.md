@@ -252,8 +252,7 @@ spec:
 
 下图是动态创建一次快照时各个组件的分工：
 
-{{< figure src="/images/posts/kubernetes/307-kubernetes-1-17-feature-cis-volume-snapshot-beta/01-snapshot-flow.svg"
-    caption="动态创建卷快照的调用链：通用 controller 负责 Kubernetes 侧的编排，external-snapshotter sidecar 负责把请求翻译成 CSI 调用。" >}}
+![动态创建卷快照的调用链：通用 controller 负责 Kubernetes 侧的编排，external-snapshotter sidecar 负责把请求翻译成 CSI 调用。](/images/posts/kubernetes/307-kubernetes-1-17-feature-cis-volume-snapshot-beta/01-snapshot-flow.svg)
 
 当卷快照创建被触发时，通用快照控制器首先创建一个 VolumeSnapshotContent 对象，写入 `volumeSnapshotRef`、来源 `volumeHandle`、`volumeSnapshotClassName`（如果指定了）、`driver` 与 `deletionPolicy`。
 
@@ -303,8 +302,7 @@ Status:
 
 下图把这种双向绑定关系画了出来——两个对象互相引用，任何一方都不能单独「认为」绑定已完成：
 
-{{< figure src="/images/posts/kubernetes/307-kubernetes-1-17-feature-cis-volume-snapshot-beta/02-object-model.svg"
-    caption="VolumeSnapshot（命名空间级）与 VolumeSnapshotContent（集群级）的双向绑定：Spec 指回去，Status 指过来，snapshotHandle 再把内容落到真实存储对象。" >}}
+![VolumeSnapshot（命名空间级）与 VolumeSnapshotContent（集群级）的双向绑定：Spec 指回去，Status 指过来，snapshotHandle 再把内容落到真实存储对象。](/images/posts/kubernetes/307-kubernetes-1-17-feature-cis-volume-snapshot-beta/02-object-model.svg)
 
 在此提醒所有使用卷快照 API 构建控制器的开发者：在使用某个 VolumeSnapshot API 对象之前，请先校验 VolumeSnapshot 与其绑定的 VolumeSnapshotContent 之间的双向绑定，确认绑定完整且正确（不这么做可能引发安全问题）。
 

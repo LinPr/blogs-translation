@@ -26,8 +26,7 @@
 
 先交代背景：这是一套保护受监管生产环境的内部实时安全运营平台，目前处于活跃开发阶段，推广正在进行中。agent 之间的协调用 A2A 协议（2025 年开源，现由 Linux Foundation 治理）。环境集成用 MCP（托管在 Linux Foundation 旗下的 Agentic AI Foundation）。Falco 借助 eBPF 拦截我们所监控工作负载上的每一次系统调用；事件经 Kafka 流入一个经典的 Isolation Forest 异常模型，由它在 LLM 驱动的 agents 前面做预筛。目标很明确：实质性地缩短平均检测与响应时间，并把规则编写的负担从人类分析师转移到 agent 层。下面的经验是为这个场景写的，但同样适用于任何由 SOC 团队和平台团队共同为生产环境负责的云原生资产。
 
-{{< figure src="/images/posts/cncf/1512-why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/01-overview.svg"
-    caption="系统总览（改编自作者在 KubeCon + CloudNativeCon Europe 2026 的演讲）：Kafka 承载 Falco 事件，Isolation Forest 预筛后交给 Coordinator，Coordinator 通过 A2A 编排 Detect（Falco + ML）、Analyse（威胁分析师）、Remediate、Notify（Mattermost）四个专职 agent，另有 Human-in-the-Loop 分支与一条重训异常模型的反馈回路。" >}}
+![系统总览（改编自作者在 KubeCon + CloudNativeCon Europe 2026 的演讲）：Kafka 承载 Falco 事件，Isolation Forest 预筛后交给 Coordinator，Coordinator 通过 A2A 编排 Detect（Falco + ML）、Analyse（威胁分析师）、Remediate、Notify（Mattermost）四个专职 agent，另有 Human-in-the-Loop 分支与一条重训异常模型的反馈回路。](/images/posts/cncf/1512-why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/01-overview.svg)
 
 下面是五条到目前为止站得住的技术经验，然后是我们在团队与社区之间怎么分工，最后收一句：为什么 CNCF 与 Linux Foundation 的技术栈是这类系统的正确基底。
 
@@ -75,8 +74,7 @@ Isolation Forest 按设计每周重训一次，而特征分布漂移本身就是
 
 下图是从异常样本到三种终态的判定路径，注意策略判定被夹在 LLM 之前和之后各一次：
 
-{{< figure src="/images/posts/cncf/1512-why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/02-decision-path.svg"
-    caption="判定路径：Isolation Forest 先把海量事件压成少量疑似新型样本，威胁分析师给出 MITRE ATT&CK 分类，reviewer 通过 MCP 调用 OPA 拿到确定性裁决，最终落到自动执行、自动拒绝或按常驻升级规则升级给 SOC 分析师。" >}}
+![判定路径：Isolation Forest 先把海量事件压成少量疑似新型样本，威胁分析师给出 MITRE ATT&CK 分类，reviewer 通过 MCP 调用 OPA 拿到确定性裁决，最终落到自动执行、自动拒绝或按常驻升级规则升级给 SOC 分析师。](/images/posts/cncf/1512-why-cloud-native-belongs-at-the-heart-of-agentic-ai-lessons-from-building-a-multi-agent-security-platform-on-kubernetes/02-decision-path.svg)
 
 ## 开发到推广实际是怎么走的
 

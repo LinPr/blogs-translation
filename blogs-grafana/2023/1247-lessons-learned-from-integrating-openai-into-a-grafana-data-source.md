@@ -92,7 +92,7 @@ LLM（大语言模型）是一个生成文本（语言）的模型。在最基�
 
 如我们目前所见，我们手上是一个可能对、也可能错的系统——但当它正确时，效果惊人地好。那么，这样一个系统如何融入像 Grafana 数据源这样传统的、确定性的系统？一个可能的落点是查询编辑器。
 
-从根本上说，[数据源](/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)让用户可以从外部系统查询数据，并把查询结果展示在 Grafana 中。为了探索如何把 LLM 集成进这类插件，我们从 [Azure Data Explorer](/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=blog&plcmt=body-txt)（ADX）数据源起步，它的查询编辑器支持 [Kusto 查询语言](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)（KQL）。
+从根本上说，[数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)让用户可以从外部系统查询数据，并把查询结果展示在 Grafana 中。为了探索如何把 LLM 集成进这类插件，我们从 [Azure Data Explorer](https://grafana.com/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=blog&plcmt=body-txt)（ADX）数据源起步，它的查询编辑器支持 [Kusto 查询语言](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)（KQL）。
 
 ### Copilot 模式
 

@@ -26,15 +26,15 @@
 
 在最新的 [Kubernetes 1.4](https://kubernetes.io/blog/2016/09/kubernetes-1-4-making-it-easy-to-run-on-kuberentes-anywhere/) 版本中，我们扩展了集群联邦，使其支持 Replica Set、Secret、Namespace 和 Ingress 对象。这意味着你不再需要在每个联邦集群里单独部署和管理这些对象。只需在联邦中创建一次，其内置控制器就会自动为你处理。
 
-[**Federated Replica Set**](/docs/user-guide/federation/replicasets/) 复用与非联邦 Kubernetes Replica Set 相同的配置，并自动把 Pod 分发到一个或多个联邦集群上。默认情况下副本会在所有集群间均匀分布；对于不期望这种行为的场景，我们引入了 Replica Set preferences，允许副本只分布到部分集群，或按不等的比例分布（[定义注解](https://github.com/kubernetes/kubernetes/blob/master/federation/apis/federation/types.go#L114)）。
+[**Federated Replica Set**](https://kubernetes.io/docs/user-guide/federation/replicasets/) 复用与非联邦 Kubernetes Replica Set 相同的配置，并自动把 Pod 分发到一个或多个联邦集群上。默认情况下副本会在所有集群间均匀分布；对于不期望这种行为的场景，我们引入了 Replica Set preferences，允许副本只分布到部分集群，或按不等的比例分布（[定义注解](https://github.com/kubernetes/kubernetes/blob/master/federation/apis/federation/types.go#L114)）。
 
-从 Google Cloud Platform（GCP）开始，我们引入了 [**Federated Ingress**](/docs/user-guide/federation/federated-ingress/)，作为 Kubernetes 1.4 的一个 alpha 特性：它让外部客户端只需指向一个 IP 地址，请求就会被送到联邦中任意 region、任意 zone 里最近且仍有可用容量的集群。
+从 Google Cloud Platform（GCP）开始，我们引入了 [**Federated Ingress**](https://kubernetes.io/docs/user-guide/federation/federated-ingress/)，作为 Kubernetes 1.4 的一个 alpha 特性：它让外部客户端只需指向一个 IP 地址，请求就会被送到联邦中任意 region、任意 zone 里最近且仍有可用容量的集群。
 
-[**Federated Secret**](/docs/user-guide/federation/secrets/) 自动在整个联邦的所有集群中创建和管理 secret，自动保证这些内容全局一致且保持最新——即使原始更新被应用时某些集群处于离线状态。
+[**Federated Secret**](https://kubernetes.io/docs/user-guide/federation/secrets/) 自动在整个联邦的所有集群中创建和管理 secret，自动保证这些内容全局一致且保持最新——即使原始更新被应用时某些集群处于离线状态。
 
-[**Federated Namespace**](/docs/user-guide/federation/namespaces/) 与传统 [Kubernetes Namespace](/docs/user-guide/namespaces/) 类似，提供相同的功能。在联邦控制面中创建它们，可确保它们在联邦的所有集群之间同步。
+[**Federated Namespace**](https://kubernetes.io/docs/user-guide/federation/namespaces/) 与传统 [Kubernetes Namespace](https://kubernetes.io/docs/user-guide/namespaces/) 类似，提供相同的功能。在联邦控制面中创建它们，可确保它们在联邦的所有集群之间同步。
 
-[**Federated Event**](/docs/user-guide/federation/events/) 与传统 Kubernetes Event 类似，提供相同的功能。联邦 Event 只存储在联邦控制面中，不会传递到底层的 Kubernetes 集群。
+[**Federated Event**](https://kubernetes.io/docs/user-guide/federation/events/) 与传统 Kubernetes Event 类似，提供相同的功能。联邦 Event 只存储在联邦控制面中，不会传递到底层的 Kubernetes 集群。
 
 下面我们来走一遍这套东西是怎么工作的。我们将按 region 各建 3 个集群，覆盖 3 个大洲（欧洲、北美和亚洲）。
 
@@ -68,7 +68,7 @@ gce-us-central1-c    Ready     39s
 | ingress/ingress.yaml | 创建一个带全局 VIP 的负载均衡器，把请求分发到最近的 nginx 后端 |
 | services/nginx.yaml | 把 nginx 后端暴露为外部服务 |
 
-在我们的示例中，将使用联邦控制面来部署 service 和 ingress 对象。[ConfigMap](/docs/user-guide/configmap/) 对象目前尚未被联邦支持，所以我们会手动在每个底层联邦集群中部署它。我们的集群部署结构如下：
+在我们的示例中，将使用联邦控制面来部署 service 和 ingress 对象。[ConfigMap](https://kubernetes.io/docs/user-guide/configmap/) 对象目前尚未被联邦支持，所以我们会手动在每个底层联邦集群中部署它。我们的集群部署结构如下：
 
 我们将部署一个分片到 9 个集群上的 Service。后端部署由一个含 2 个容器的 Pod 组成：
 
@@ -100,7 +100,7 @@ Endpoints:              <none>
 Session Affinity:       None
 ```
 
-现在创建 Federated Ingress。Federated Ingress 的创建方式与传统 [Kubernetes Ingress](/docs/user-guide/ingress/) 大体相同：发起一次 API 调用，指定你期望的逻辑 ingress 入口属性。对 Federated Ingress 而言，这次 API 调用打到的是联邦 API 端点，而不是某个 Kubernetes 集群的 API 端点。Federated Ingress 的 API 与传统 Kubernetes Service 的 API 100% 兼容。
+现在创建 Federated Ingress。Federated Ingress 的创建方式与传统 [Kubernetes Ingress](https://kubernetes.io/docs/user-guide/ingress/) 大体相同：发起一次 API 调用，指定你期望的逻辑 ingress 入口属性。对 Federated Ingress 而言，这次 API 调用打到的是联邦 API 端点，而不是某个 Kubernetes 集群的 API 端点。Federated Ingress 的 API 与传统 Kubernetes Service 的 API 100% 兼容。
 
 ```
 $ cat ingress/ingress.yaml   
@@ -158,7 +158,7 @@ nginx     \*         130.211.40.xxx   80        56m
 
 下图是这个联邦的请求路径：
 
-{{< figure src="/images/posts/kubernetes/115-globally-distributed-services-kubernetes-cluster-federation/01-fanout.svg" caption="客户端只认一个全局静态 VIP，全局 L7 负载均衡器按网络距离和集群剩余容量，把请求改道到对应 region 里的健康分片。" >}}
+![客户端只认一个全局静态 VIP，全局 L7 负载均衡器按网络距离和集群剩余容量，把请求改道到对应 region 里的健康分片。](/images/posts/kubernetes/115-globally-distributed-services-kubernetes-cluster-federation/01-fanout.svg)
 
 联邦集群内部的客户端（即 Pod）会被自动路由到自己所在集群中承载该 Ingress 的联邦 Service 的本地分片——前提是该分片存在且健康；如果不存在，则路由到其他集群中最近的健康分片。注意这会产生一次到 HTTP(S) 负载均衡器的网络往返，该负载均衡器位于你本地 Kubernetes 集群之外，但在同一个 GCP region 之内。
 

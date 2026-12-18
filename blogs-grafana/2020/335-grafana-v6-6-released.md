@@ -96,9 +96,9 @@ Bar Gauge 可视化新增了一个显示选项：`Unfilled`。这个选项默认
 
 ## Cookie 管理变更
 
-为了对齐 [Chrome 80 的一项变更](https://www.chromestatus.com/feature/5088147346030592)，Grafana 的 [`cookie_samesite`](/docs/installation/configuration/?pg=grafana-v6-6-released&plcmt=in-text#cookie-samesite)[设置](/docs/installation/configuration/?pg=grafana-v6-6-released&plcmt=in-text#cookie-samesite)引入了一项破坏性变更。当该设置为 `none` 时，Grafana 现在会正确地渲染带 `SameSite=None` 属性的 cookie。此前 `none` 的行为是：cookie 上完全省略 `SameSite` 属性。当 `cookie_samesite` 设为 `disabled` 时，Grafana 会沿用旧行为。
+为了对齐 [Chrome 80 的一项变更](https://www.chromestatus.com/feature/5088147346030592)，Grafana 的 [`cookie_samesite`](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-6-released&plcmt=in-text#cookie-samesite)[设置](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-6-released&plcmt=in-text#cookie-samesite)引入了一项破坏性变更。当该设置为 `none` 时，Grafana 现在会正确地渲染带 `SameSite=None` 属性的 cookie。此前 `none` 的行为是：cookie 上完全省略 `SameSite` 属性。当 `cookie_samesite` 设为 `disabled` 时，Grafana 会沿用旧行为。
 
-更多内容请阅读[升级说明](/docs/installation/upgrading/?pg=grafana-v6-6-released&plcmt=in-text#important-changes-regarding-samesite-cookie-attribute)。
+更多内容请阅读[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-6-released&plcmt=in-text#important-changes-regarding-samesite-cookie-attribute)。
 
 > 💡 **译注**：这里容易踩的坑是「省略 `SameSite`」和「`SameSite=None`」在浏览器眼里并不等价。Chrome 80 起，未声明 `SameSite` 的 cookie 会被当作 `Lax` 处理，于是把 Grafana 嵌进 iframe（比如自建门户里的 dashboard）就会出现登录态丢失。Grafana 6.6 的修法是显式写出 `SameSite=None`，但浏览器同时要求这类 cookie 必须带 `Secure`，所以升级前要确认 Grafana 是以 HTTPS 暴露的，否则 cookie 会被直接丢弃。
 
@@ -147,7 +147,7 @@ footer_links_guides_url = http://your.guides.site
 
 ## Enterprise 的 APT 与 YUM 仓库
 
-现在你可以从 APT 和 YUM 仓库安装企业版。下表给出各 Grafana 版本对应的 APT 仓库（操作说明见[安装文档](/docs/grafana/latest/installation/debian/?pg=grafana-v6-6-released&plcmt=in-text#install-from-apt-repository)）：
+现在你可以从 APT 和 YUM 仓库安装企业版。下表给出各 Grafana 版本对应的 APT 仓库（操作说明见[安装文档](https://grafana.com/docs/grafana/latest/installation/debian/?pg=grafana-v6-6-released&plcmt=in-text#install-from-apt-repository)）：
 
 |  |  |  |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ footer_links_guides_url = http://your.guides.site
 | Grafana Enterprise | grafana-enterprise | `https://packages.grafana.com/enterprise/deb stable main` |
 | Grafana Enterprise (Beta) | grafana-enterprise | `https://packages.grafana.com/enterprise/deb beta main` |
 
-下表给出各 Grafana 版本对应的 YUM 仓库（操作说明见[安装文档](/docs/grafana/latest/installation/rpm/?pg=grafana-v6-6-released&plcmt=in-text#install-from-yum-repository)）：
+下表给出各 Grafana 版本对应的 YUM 仓库（操作说明见[安装文档](https://grafana.com/docs/grafana/latest/installation/rpm/?pg=grafana-v6-6-released&plcmt=in-text#install-from-yum-repository)）：
 
 |  |  |  |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ footer_links_guides_url = http://your.guides.site
 | Grafana Enterprise | grafana-enterprise | `https://packages.grafana.com/enterprise/rpm` |
 | Grafana Enterprise (Beta) | grafana-enterprise | `https://packages.grafana.com/enterprise/rpm-beta` |
 
-我们建议所有用户都安装 Grafana 企业版（Grafana Enterprise Edition），它可以通过 Grafana Enterprise [订阅](/products/enterprise/?utm_source=grafana-install-page&pg=grafana-v6-6-released&plcmt=in-text)无缝升级。
+我们建议所有用户都安装 Grafana 企业版（Grafana Enterprise Edition），它可以通过 Grafana Enterprise [订阅](https://grafana.com/products/enterprise/?utm_source=grafana-install-page&pg=grafana-v6-6-released&plcmt=in-text)无缝升级。
 
 ## Stackdriver：Meta labels
 
@@ -183,7 +183,7 @@ footer_links_guides_url = http://your.guides.site
 
 ## 升级
 
-见[升级说明](/docs/installation/upgrading/?pg=grafana-v6-6-released&plcmt=in-text#upgrading-to-v6-6)。
+见[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-6-released&plcmt=in-text#upgrading-to-v6-6)。
 
 ## 变更日志
 
@@ -208,7 +208,7 @@ backendSrv.get(‘http://your.url/api’).then(result => {
 
 ## 下载
 
-前往[下载页](/grafana/download?utm_source=blog&utm_campaign=v66&pg=grafana-v6-6-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v66&pg=grafana-v6-6-released&plcmt=in-text)获取下载链接与说明。
 
 ## 致谢
 

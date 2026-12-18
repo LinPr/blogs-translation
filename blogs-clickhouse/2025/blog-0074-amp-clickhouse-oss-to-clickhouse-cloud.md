@@ -70,8 +70,7 @@ AMP 转向 ClickHouse Cloud 的过程包含了一些巧妙的问题拆解和几�
 
 最后，借助 ClickHouse Cloud 的 Terraform provider，他们把基础设施管理变得顺畅得多。Chris 说，有了 IaC，他们可以创建可复现的实例，「覆盖我们所有环境——dev、测试、staging、生产，随你怎么叫——全都一键搞定」。再加上 ClickHouse Cloud 的监控、自动扩缩容和自动更新，AMP 现在有了支撑增长所需的灵活性，而无须承受通常的基础设施头疼。
 
-{{< figure src="/images/posts/clickhouse/blog-0074-amp-clickhouse-oss-to-clickhouse-cloud/01-flow.svg"
-    caption="AMP 的实时管道：Shopify webhook 触发事件，经 EventBridge 与 Lambda 处理后由 Firehose 缓冲成 S3 上的 JSON 批，再以异步插入写入 ClickHouse Cloud。" >}}
+![AMP 的实时管道：Shopify webhook 触发事件，经 EventBridge 与 Lambda 处理后由 Firehose 缓冲成 S3 上的 JSON 批，再以异步插入写入 ClickHouse Cloud。](/images/posts/clickhouse/blog-0074-amp-clickhouse-oss-to-clickhouse-cloud/01-flow.svg)
 
 > 💡 **译注**：为什么「攒批」是这套架构里最关键的转折点？ClickHouse 的写入路径以 part 为单位：每次插入都会生成新的 data part，而后台 merge 要不断把 part 合并。小批高频插入会产生大量细碎 part，后台合并线程跟不上，查询时待合并的 part 越多、要扫描的文件就越多，最终表现为写入排队、查询变慢——这就是典型的 "too many parts"。把更新在 Firehose/S3 或异步插入缓冲区里先攒到千行以上，本质上是在用延迟换 part 数量，而这点延迟（秒级）相比旧架构的 30 小时完全不是一个量级。
 

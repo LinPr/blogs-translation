@@ -25,13 +25,13 @@ Kubernetes v1.36 为 Cloud Controller Manager（CCM）的路由控制器实现�
 
 ## A/B 对比基于 watch 的路由调谐
 
-这个指标是为了帮助运维人员验证 [Kubernetes v1.35](/blog/2025/12/30/kubernetes-v1-35-watch-based-route-reconciliation-in-ccm/) 引入的 `CloudControllerManagerWatchBasedRoutesReconciliation` 特性门控而加的。该门控把路由控制器从固定间隔循环切换成基于 watch 的方式，只在节点真正发生变化时才调谐。这减少了对基础设施供应商的不必要 API 调用，降低对被限流 API 的压力，让运维人员能更高效地使用手头的配额。
+这个指标是为了帮助运维人员验证 [Kubernetes v1.35](https://kubernetes.io/blog/2025/12/30/kubernetes-v1-35-watch-based-route-reconciliation-in-ccm/) 引入的 `CloudControllerManagerWatchBasedRoutesReconciliation` 特性门控而加的。该门控把路由控制器从固定间隔循环切换成基于 watch 的方式，只在节点真正发生变化时才调谐。这减少了对基础设施供应商的不必要 API 调用，降低对被限流 API 的压力，让运维人员能更高效地使用手头的配额。
 
 做 A/B 对比的方法，是比较特性门控关闭（默认）与开启两种情况下 `route_controller_route_sync_total` 的走势。在节点变动不频繁的集群里，开启门控后应当能看到同步频率显著下降。
 
 下图是两种模式在同一段稳定期里的节奏差异：
 
-{{< figure src="/images/posts/kubernetes/735-ccm-new-metric-route-sync-total/01-sync-cadence.svg" caption="固定间隔模式按时间累加，基于 watch 的模式按事件累加；稳定集群里后者的曲线几乎是平的。" >}}
+![固定间隔模式按时间累加，基于 watch 的模式按事件累加；稳定集群里后者的曲线几乎是平的。](/images/posts/kubernetes/735-ccm-new-metric-route-sync-total/01-sync-cadence.svg)
 
 ### 示例：预期行为
 

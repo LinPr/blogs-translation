@@ -50,8 +50,7 @@
 | 一个活着的引擎 | sleep/wake 与热实例 | vLLM sleep、SGLang memory saver、llm-d FMA | 恢复已释放的资源 |
 | 已初始化的执行状态 | 引擎或容器快照 | vLLM snapshots、SGLang snapshot 提案、Snapshot、llm-d/GKE | 校验、恢复与善后工作 |
 
-{{< figure src="/images/posts/cncf/1651-faster-llm-inference-startup-what-you-need-to-know/01-reuse-layers.svg"
-    caption="五层复用模型：往下每走一层，被省掉的启动工作更多、恢复后更接近可用，但对硬件、驱动、并行配置和软件版本的约束也越严格。" >}}
+![五层复用模型：往下每走一层，被省掉的启动工作更多、恢复后更接近可用，但对硬件、驱动、并行配置和软件版本的约束也越严格。](/images/posts/cncf/1651-faster-llm-inference-startup-what-you-need-to-know/01-reuse-layers.svg)
 
 这些方法可以在一个系统中同时出现，集成条件则因具体实现而异。例如，一个引擎可能在复用编译产物的同时，通过专用 loader 加载权重。快照工作流可能在捕获前丢弃一个空的 key/value（KV）cache，并在恢复后重建它。这个 cache 保存的是处理 token 时计算出的 attention 状态。
 
@@ -115,8 +114,7 @@ CRI 把 checkpoint 文件及其布局留给运行时决定。OCI 处理的是另
 
 针对 checkpoint 的 OCI 镜像提案 issue #962 仍处于开放状态。Podman 可以创建 checkpoint 镜像，checkpointctl 可以从 checkpoint 归档构建兼容 OCI 的镜像，containerd 也有自己的 checkpoint media type。这些是已经存在的打包实践，与一个尚未解决的统一定义提案并存。仅有仓库存储并不能建立跨运行时或跨 GPU 环境的恢复兼容性。参见 [checkpoint 镜像提案](https://github.com/opencontainers/image-spec/issues/962)、[checkpointctl](https://github.com/checkpoint-restore/checkpointctl)、[containerd media type](https://github.com/containerd/containerd/blob/main/core/images/mediatypes.go)。
 
-{{< figure src="/images/posts/cncf/1651-faster-llm-inference-startup-what-you-need-to-know/02-snapshot-flow.svg"
-    caption="一次捕获、多次恢复的典型链路：首实例预热并准备可捕获状态，节点 agent 执行 CRIU/CUDA checkpoint 并归档，后续实例在相同的机器、驱动与环境约束下恢复并校验。" >}}
+![一次捕获、多次恢复的典型链路：首实例预热并准备可捕获状态，节点 agent 执行 CRIU/CUDA checkpoint 并归档，后续实例在相同的机器、驱动与环境约束下恢复并校验。](/images/posts/cncf/1651-faster-llm-inference-startup-what-you-need-to-know/02-snapshot-flow.svg)
 
 ## 正在探索的方向
 

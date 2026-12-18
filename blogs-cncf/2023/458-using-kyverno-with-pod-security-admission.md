@@ -46,8 +46,7 @@ PSA 与 Kyverno 之间的交集点很多，以下是我们识别出、也常见�
 
 两者的能力边界大致如下：
 
-{{< figure src="/images/posts/cncf/458-using-kyverno-with-pod-security-admission/01-psa-vs-kyverno.svg"
-    caption="PSA 与 Kyverno 的分工：PSA 的优势是一次性覆盖三档标准，短板是粒度与可见性；Kyverno 复用 PSA 的策略库，但把策略单位细化到单个 control，并补上集群内的 Policy Report 与 CLI 前置校验。" >}}
+![PSA 与 Kyverno 的分工：PSA 的优势是一次性覆盖三档标准，短板是粒度与可见性；Kyverno 复用 PSA 的策略库，但把策略单位细化到单个 control，并补上集群内的 Policy Report 与 CLI 前置校验。](/images/posts/cncf/458-using-kyverno-with-pod-security-admission/01-psa-vs-kyverno.svg)
 
 ### 用 Kyverno 强制要求 PSA Namespace 标签
 

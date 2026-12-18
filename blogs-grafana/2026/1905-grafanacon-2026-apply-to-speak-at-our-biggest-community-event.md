@@ -35,7 +35,7 @@ GrafanaCON 2026 将包含 20 多场与 Grafana、Prometheus、OpenTelemetry、Lo
 
 ## GrafanaCON 应该提交什么主题
 
-去年，GrafanaCON 的用户故事覆盖了从[监控登月](/events/grafanacon/2025/firefly-blue-ghost-grafana-dashboards-to-the-moon/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)到[追踪大学宿舍的洗衣机](/events/grafanacon/2025/monitor-laundry-with-grafana/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)的一切。我们对从入门到进阶的广泛主题都开放，尤其喜欢那些体现你的好奇心、创造力和对某个主题的热爱的提案。
+去年，GrafanaCON 的用户故事覆盖了从[监控登月](https://grafana.com/events/grafanacon/2025/firefly-blue-ghost-grafana-dashboards-to-the-moon/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)到[追踪大学宿舍的洗衣机](https://grafana.com/events/grafanacon/2025/monitor-laundry-with-grafana/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)的一切。我们对从入门到进阶的广泛主题都开放，尤其喜欢那些体现你的好奇心、创造力和对某个主题的热爱的提案。
 
 我们要找的提案有三种类型：
 
@@ -52,9 +52,9 @@ GrafanaCON 2026 将包含 20 多场与 Grafana、Prometheus、OpenTelemetry、Lo
 - **技术选择要有策略：** 把演讲围绕核心 OSS 技术展开，例如 Grafana、Prometheus 或 OpenTelemetry。
 - **尽可能协作：** 有来自不同组织的联合演讲者的演讲往往更出彩。
 
-想要更多灵感，你也可以[看看我们 2025 年最受欢迎的社区仪表盘](/blog/grafana-community-dashboards-memorable-use-cases-of-2025/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)，以及这些往届 GrafanaCON 演讲：
+想要更多灵感，你也可以[看看我们 2025 年最受欢迎的社区仪表盘](https://grafana.com/blog/grafana-community-dashboards-memorable-use-cases-of-2025/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)，以及这些往届 GrafanaCON 演讲：
 
-**[Loki at Dropbox: Strategies for reliable petabyte-scale logging](/events/grafanacon/2025/loki-at-dropbox-logging-at-petabyte-scale/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)**
+**[Loki at Dropbox: Strategies for reliable petabyte-scale logging](https://grafana.com/events/grafanacon/2025/loki-at-dropbox-logging-at-petabyte-scale/?pg=grafanacon-2026-apply-to-speak-at-our-biggest-community-event&plcmt=in-text)**
 
 如何在 PB 级规模上管理日志？在这场演讲中，基础设施软件工程师 Chris Hodges 分享了在 Dropbox 把 Grafana Loki 扩展到为 1000 多个服务管理数 PB 非结构化日志过程中得到的血泪经验。
 

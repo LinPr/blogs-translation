@@ -39,13 +39,11 @@ OpenKruise 已于 2023 年 3 月 31 日发布最新版本 v1.4（[ChangeLog](htt
 
 为此，我们在 Kruise 中新增了一个名为 SidecarTerminator 的控制器。该控制器专门用于监听这类场景下主容器的完成状态，并在合适的时机终止 Pod 中的 sidecar 容器，而**不需要对主容器和 sidecar 容器做侵入式修改**。
 
-{{< figure src="/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/01-two-paths.svg"
-    caption="两条终止路径：节点上能跑 Kruise Daemon 时用 ContainerRecreateRequest 重建容器；虚拟节点上跑不了 Daemon，只能把镜像换成「启动即退出」的 quick-exit 镜像。" >}}
+![两条终止路径：节点上能跑 Kruise Daemon 时用 ContainerRecreateRequest 重建容器；虚拟节点上跑不了 Daemon，只能把镜像换成「启动即退出」的 quick-exit 镜像。](/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/01-two-paths.svg)
 
 下图对比社区方案与 SidecarTerminator 的差别——核心问题其实是「谁负责让 sidecar 退出」：
 
-{{< figure src="/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/02-compare.svg"
-    caption="社区做法把退出责任推给容器自身，因此必须改容器；SidecarTerminator 把责任交给外部控制器，容器只需一个环境变量。" >}}
+![社区做法把退出责任推给容器自身，因此必须改容器；SidecarTerminator 把责任交给外部控制器，容器只需一个环境变量。](/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/02-compare.svg)
 
 ### 运行在真实节点上的 Pod
 
@@ -103,8 +101,7 @@ spec:
 - 在 **Never** 重启策略下，主容器一旦退出，就会被认为「已完成」。
 - 在 **OnFailure** 重启策略下，主容器的退出码必须为 **0** 才算「已完成」。
 
-{{< figure src="/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/03-lifecycle.svg"
-    caption="启用后的 Pod 生命周期：主容器按 RestartPolicy 判定完成，控制器随后用 CRR 或换镜像的方式终止 sidecar，Pod 才进入 Completed。" >}}
+![启用后的 Pod 生命周期：主容器按 RestartPolicy 判定完成，控制器随后用 CRR 或换镜像的方式终止 sidecar，Pod 才进入 Completed。](/images/posts/cncf/401-openkruise-v1-4-release-new-job-sidecar-terminator-capability/03-lifecycle.svg)
 
 > 💡 **译注**：Kubernetes 早期没有原生 sidecar 概念，sidecar 就是一个普通容器，它跑着自己的长驻进程，不会因为「主容器干完活」而主动退出——Job 控制器只关心主容器的退出码，于是 Pod 卡在 Running。社区从共享 Volume 到 kubectl 侧注入标记，都是在绕这个语义缺口；Kubernetes 后来引入的 native sidecar（restartPolicy: Always 的 init container）才算正面解决。OpenKruise 这个特性走的是另一条路：不改 Kubernetes 语义，而是在控制面加一个「收尾者」，所以它对已经存在的第三方 sidecar 镜像也生效。
 

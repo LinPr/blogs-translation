@@ -57,8 +57,7 @@
 
 下图示意了各控制器的分工，理解它有助于看懂上面这份清单为什么一半都落在 helm-controller 上：
 
-{{< figure src="/images/posts/cncf/372-flux-march-2023-update/01-controllers.svg"
-    caption="Flux 的控制器分工：source-controller 统一产出制品，kustomize-controller 与 helm-controller 各自负责一种交付方式，notification-controller 负责把事件推出去。" >}}
+![Flux 的控制器分工：source-controller 统一产出制品，kustomize-controller 与 helm-controller 各自负责一种交付方式，notification-controller 负责把事件推出去。](/images/posts/cncf/372-flux-march-2023-update/01-controllers.svg)
 
 ### Flux 生态
 

@@ -237,7 +237,7 @@ SETTINGS max_threads = 2, join_algorithm = 'hash';" | dot -Tpdf > pipeline.pdf
 
 如前所述，默认的 hash join 算法在把右侧表的行插入哈希表时不是线程安全的。因此上面的流水线里用一个 resize stage 把两个负责读取右侧表数据的线程收敛成单线程的 fill stage。这会成为查询运行时的瓶颈。如果右侧表很大——就像上面两次查询运行中，把大 `roles` 表放在右侧的那个慢了 5 倍。
 
-{{< figure src="/images/posts/clickhouse/blog-0270-clickhouse-fully-supports-joins-hash-joins-part2/01-flow.svg" caption="hash join 的 query pipeline：右侧表由 2 个 stream stage 并行读入，经 resize 收敛成单线程的 fill stage 建表，左侧表再以 2 个 stream stage 读入并做哈希查找。瓶颈就在中间那一个 fill stage。" >}}
+![hash join 的 query pipeline：右侧表由 2 个 stream stage 并行读入，经 resize 收敛成单线程的 fill stage 建表，左侧表再以 2 个 stream stage 读入并做哈希查找。瓶颈就在中间那一个 fill stage。](/images/posts/clickhouse/blog-0270-clickhouse-fully-supports-joins-hash-joins-part2/01-flow.svg)
 
 不过[从](https://presentations.clickhouse.com/release_22.7/#14) ClickHouse 22.7 版本起，对于大表，从右侧表构建哈希表的过程可以用 parallel hash 算法显著加速。
 

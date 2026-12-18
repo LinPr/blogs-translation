@@ -38,8 +38,7 @@ Kubeflow SDK 是 Kubeflow 社区对「ML 工程师上生产要跨过多少道坎
 
 在单个 `import kubeflow` 之下，它把干净的 Python 翻译成集群所需的 Kubernetes 资源（如 `TrainJob`、`Experiment` 及其他 CRD），而你完全不必碰任何 manifest。
 
-{{< figure src="/images/posts/cncf/1563-kubeflow-sdk-evolution-one-million-downloads-and-counting/01-train-path.svg"
-    caption="一次 client.train() 的背后：SDK 序列化训练函数、生成 TrainJob CRD、交由 Kubeflow Trainer 编排节点并注入分布式环境变量。" >}}
+![一次 client.train() 的背后：SDK 序列化训练函数、生成 TrainJob CRD、交由 Kubeflow Trainer 编排节点并注入分布式环境变量。](/images/posts/cncf/1563-kubeflow-sdk-evolution-one-million-downloads-and-counting/01-train-path.svg)
 
 ## 它凭什么好用：SDK 背后的设计原则
 
@@ -78,8 +77,7 @@ SDK 在 Kubeflow 服务的两类用户之间划出了清晰界线：
 | [Spark](https://sdk.kubeflow.org/en/latest/spark/index.html) | ✅ 可用 | 大规模数据与特征处理 |
 | [Pipelines](https://sdk.kubeflow.org/en/latest/pipelines/index.html) | ✅ 可用 | ML 工作流编排的原生实现 |
 
-{{< figure src="/images/posts/cncf/1563-kubeflow-sdk-evolution-one-million-downloads-and-counting/02-clients.svg"
-    caption="一个 import kubeflow 之下，五个子项目各自对应一个客户端模块，共享同一套认证、资源描述与执行后端。" >}}
+![一个 import kubeflow 之下，五个子项目各自对应一个客户端模块，共享同一套认证、资源描述与执行后端。](/images/posts/cncf/1563-kubeflow-sdk-evolution-one-million-downloads-and-counting/02-clients.svg)
 
 ## **15 行代码完成分布式 PyTorch 训练**
 

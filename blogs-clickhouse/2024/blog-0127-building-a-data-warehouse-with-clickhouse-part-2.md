@@ -29,7 +29,7 @@
 
 ![DWH 架构总览](https://clickhouse.com/uploads/01_unnamed_4_e8a54ce5b4.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0127-building-a-data-warehouse-with-clickhouse-part-2/01-flow.svg" caption="DWH 的数据流：19 个原始数据源按小时或按天入库到 ClickHouse Cloud，dbt 在此之上维护批处理模型，实时事件则保留原始与聚合两种形态，最后由 SQL console、Growthbook、Salesforce 等访问点消费。" >}}
+![DWH 的数据流：19 个原始数据源按小时或按天入库到 ClickHouse Cloud，dbt 在此之上维护批处理模型，实时事件则保留原始与聚合两种形态，最后由 SQL console、Growthbook、Salesforce 等访问点消费。](/images/posts/clickhouse/blog-0127-building-a-data-warehouse-with-clickhouse-part-2/01-flow.svg)
 
 目前我们配置了 19 个原始数据源，按小时或按天执行插入作业。未压缩计算，每天大约有 60 亿行、50 TB 数据写入 DWH，再由 ClickHouse 压缩并存储。当前我们存储了 470 TB（压缩后）近两年的数据，这个数字在过去 30 天里增长了 23%。一周之内，通常能看到约 70 个独立用户至少生成一条 `SELECT` 查询。
 

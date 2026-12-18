@@ -152,7 +152,7 @@ Peak memory usage: 132.20 MiB.
 
 这把执行时间压到了 20 秒以内！
 
-{{< figure src="/images/posts/clickhouse/blog-0296-clickhouse-one-billion-row-challenge/01-flow.svg" caption="ClickHouse Local 的 1BRC 处理链路：用 LineAsString 绕过 CSV 解析器，按 ; 切列后 GROUP BY 聚合，最后用 CustomSeparated 直接产出挑战要求的 {city=min/avg/max, ...} 格式。" >}}
+![ClickHouse Local 的 1BRC 处理链路：用 LineAsString 绕过 CSV 解析器，按 ; 切列后 GROUP BY 聚合，最后用 CustomSeparated 直接产出挑战要求的 {city=min/avg/max, ...} 格式。](/images/posts/clickhouse/blog-0296-clickhouse-one-billion-row-challenge/01-flow.svg)
 
 ## 测试其他方案
 

@@ -20,17 +20,17 @@
 
 ---
 
-我们最初在 [Grafana 7.0](/docs/grafana/latest/enterprise/usage-insights/) 中发布了 usage insights 这项 Enterprise 功能，起因是客户反馈：他们希望更清楚地了解自己的用户是怎么使用 Grafana 的——访问了哪些 dashboard、查询了哪些信息、在什么地方遇到问题。
+我们最初在 [Grafana 7.0](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/) 中发布了 usage insights 这项 Enterprise 功能，起因是客户反馈：他们希望更清楚地了解自己的用户是怎么使用 Grafana 的——访问了哪些 dashboard、查询了哪些信息、在什么地方遇到问题。
 
 我们从中得到的结论是：dashboard 蔓延（dashboard sprawl）是个真问题。**管理员估计，将近 60% 的 dashboard 可能根本没有人用。**
 
-dashboard 越多，效率也越低；反过来，**usage insights 可以成为修复坏掉的 dashboard 和数据源的起点，或者说一种变通手段**。借助[改进后的 dashboard 排序](/docs/grafana/latest/enterprise/usage-insights/improved-search/)，管理员可以聚焦在报错最多的那些 dashboard 上；而[数据源洞察（data source insights）](/docs/grafana/latest/enterprise/usage-insights/dashboard-datasource-insights/#data-source-insights)把每个数据源的全部信息集中在一处，让管理员既能优先处理最容易出错的面板，也能更了解它们的使用情况。
+dashboard 越多，效率也越低；反过来，**usage insights 可以成为修复坏掉的 dashboard 和数据源的起点，或者说一种变通手段**。借助[改进后的 dashboard 排序](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/improved-search/)，管理员可以聚焦在报错最多的那些 dashboard 上；而[数据源洞察（data source insights）](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/dashboard-datasource-insights/#data-source-insights)把每个数据源的全部信息集中在一处，让管理员既能优先处理最容易出错的面板，也能更了解它们的使用情况。
 
 但客户想要更细的用量数据和更强的定制能力。虽然像上面说的那样，一部分 usage insights 已经可以可视化，但用户拿不到原始数据，所以能做的事很有限。
 
-于是有了 [Grafana 7.4](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/)。在这个版本里，Grafana Enterprise 客户可以把[原始的 usage insights 事件以日志形式导出](/docs/grafana/latest/enterprise/usage-insights/export-logs/)到 [Loki](/oss/loki/)，再用这些数据做出细粒度的 dashboard，展示用户究竟是怎样在 Grafana 里工作的。
+于是有了 [Grafana 7.4](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/)。在这个版本里，Grafana Enterprise 客户可以把[原始的 usage insights 事件以日志形式导出](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/export-logs/)到 [Loki](https://grafana.com/oss/loki/)，再用这些数据做出细粒度的 dashboard，展示用户究竟是怎样在 Grafana 里工作的。
 
-{{< figure src="/images/posts/grafana/608-new-in-grafana-7-4-export-usage-data-to-loki-to-help-manage-dashboard-sprawl-and-troubleshoot-faster/01-usage-insights-to-loki.svg" caption="usage insights 的原始事件由 Grafana Enterprise 内的 Loki exporter 以日志形式写出，落进 Loki 后再用 LogQL 查询、在 Grafana 里出图——观测对象从「被监控系统」变成了「Grafana 自己」。" >}}
+![usage insights 的原始事件由 Grafana Enterprise 内的 Loki exporter 以日志形式写出，落进 Loki 后再用 LogQL 查询、在 Grafana 里出图——观测对象从「被监控系统」变成了「Grafana 自己」。](/images/posts/grafana/608-new-in-grafana-7-4-export-usage-data-to-loki-to-help-manage-dashboard-sprawl-and-troubleshoot-faster/01-usage-insights-to-loki.svg)
 
 日志包含每次 dashboard 访问和每次数据源查询的细节，因此 Grafana 管理员可以更快地排障、更快地帮到具体某个用户。管理员也可以按自己的需要组织和展示这些数据，例如：
 
@@ -54,13 +54,13 @@ Loki 里的用量数据还能帮你找出网络里那些在不同方面特别擅
 
 ## 进一步了解 Grafana Enterprise Logs
 
-这个功能的发布，恰好赶上 [Grafana Enterprise Logs](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/) 上线。Grafana Enterprise Logs 建立在 Loki 之上，在日志索引、存储和管理控制上走的是一条独特的路子，让企业能够安全地大规模运行它。组织里的每个人都能访问到与自己相关的全部日志数据；而那些有特定安全策略、或身处受监管行业的公司，可以借助内置的 Grafana 界面轻松管理权限和设置、把资源授权给需要的人，同时不牺牲成本。
+这个功能的发布，恰好赶上 [Grafana Enterprise Logs](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/) 上线。Grafana Enterprise Logs 建立在 Loki 之上，在日志索引、存储和管理控制上走的是一条独特的路子，让企业能够安全地大规模运行它。组织里的每个人都能访问到与自己相关的全部日志数据；而那些有特定安全策略、或身处受监管行业的公司，可以借助内置的 Grafana 界面轻松管理权限和设置、把资源授权给需要的人，同时不牺牲成本。
 
 我要感谢我的同事 Jon Gyllenswärd 和 Joan López de la Franca 在这个功能上的工作，以及 Michelle Tan 和 Mitch Seaman 对这篇博文的帮助。
 
-3 月 18 日我们有一场一小时的网络研讨会，会更深入地讲 Grafana Enterprise Logs。现在就注册[「Grafana Enterprise Logs: Logging with security and scale」](/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/)。
+3 月 18 日我们有一场一小时的网络研讨会，会更深入地讲 Grafana Enterprise Logs。现在就注册[「Grafana Enterprise Logs: Logging with security and scale」](https://grafana.com/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/)。
 
-你也可以[进一步了解 Grafana Enterprise Logs](/docs/enterprise-logs/latest/)，如果想试用，[联系我们](/contact?about=grafana-enterprise-logs)。
+你也可以[进一步了解 Grafana Enterprise Logs](https://grafana.com/docs/enterprise-logs/latest/)，如果想试用，[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs)。
 
 ---
 

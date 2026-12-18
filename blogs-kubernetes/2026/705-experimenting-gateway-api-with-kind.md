@@ -151,8 +151,7 @@ gateway   cloud-provider-kind   172.18.0.3   True         5m6s
 
 下图是这类配置里请求从客户端走到 Pod 所经过的对象：
 
-{{< figure src="/images/posts/kubernetes/705-experimenting-gateway-api-with-kind/01-request-path.svg"
-    caption="Gateway API 请求链路：curl 通过 --resolve 把域名指向 Gateway 地址，Gateway 按 listener 的 hostname 接收，HTTPRoute 用 parentRefs 跨 namespace 挂载并匹配路径，最后转发到 echo 的 Service 与 Pod。" >}}
+![Gateway API 请求链路：curl 通过 --resolve 把域名指向 Gateway 地址，Gateway 按 listener 的 hostname 接收，HTTPRoute 用 parentRefs 跨 namespace 挂载并匹配路径，最后转发到 echo 的 Service 与 Pod。](/images/posts/kubernetes/705-experimenting-gateway-api-with-kind/01-request-path.svg)
 
 ### 部署演示应用
 

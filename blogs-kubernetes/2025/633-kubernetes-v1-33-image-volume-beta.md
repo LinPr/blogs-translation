@@ -21,13 +21,13 @@ OCI 镜像本来只用于「运行」，Image Volume 把它变成「挂载」：
 
 ---
 
-Image Volume 随 Kubernetes v1.31 发布、作为 [KEP-4639](https://github.com/kubernetes/enhancements/issues/4639) 的一部分以 Alpha 特性引入（见[当时的文章](/blog/2024/08/16/kubernetes-1-31-image-volume-source)）。在 Kubernetes v1.33 中，这个特性晋级为 **Beta**。
+Image Volume 随 Kubernetes v1.31 发布、作为 [KEP-4639](https://github.com/kubernetes/enhancements/issues/4639) 的一部分以 Alpha 特性引入（见[当时的文章](https://kubernetes.io/blog/2024/08/16/kubernetes-1-31-image-volume-source)）。在 Kubernetes v1.33 中，这个特性晋级为 **Beta**。
 
-请注意，该特性**默认仍然关闭**，因为并非所有[容器运行时](/docs/setup/production-environment/container-runtimes/)都完整支持它。[CRI-O](https://cri-o.io) 自 v1.31 起支持最初的特性形态，并将在 v1.33 中补齐对 Beta 版 Image Volume 的支持。[containerd 已合并](https://github.com/containerd/containerd/pull/10579)对该 Alpha 特性的支持，将随 v2.1.0 发布，并且正在通过 [PR #11578](https://github.com/containerd/containerd/pull/11578) 推进 Beta 支持。
+请注意，该特性**默认仍然关闭**，因为并非所有[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)都完整支持它。[CRI-O](https://cri-o.io) 自 v1.31 起支持最初的特性形态，并将在 v1.33 中补齐对 Beta 版 Image Volume 的支持。[containerd 已合并](https://github.com/containerd/containerd/pull/10579)对该 Alpha 特性的支持，将随 v2.1.0 发布，并且正在通过 [PR #11578](https://github.com/containerd/containerd/pull/11578) 推进 Beta 支持。
 
 ### 新增内容
 
-Image Volume 晋级 Beta 的主要变化，是支持通过 `spec.containers[*].volumeMounts.[subPath,subPathExpr]` 为容器挂载 [`subPath`](/docs/concepts/storage/volumes/#using-subpath) 与 [`subPathExpr`](/docs/concepts/storage/volumes/#using-subpath-expanded-environment)。这让最终用户可以挂载镜像卷中的某个子目录，而该卷仍然以只读（`ro`）方式挂载。这意味着默认情况下不存在的子目录无法被挂载。与其他 `subPath`、`subPathExpr` 取值一样，Kubernetes 会确保指定的子路径中不包含绝对路径或相对路径成分。出于安全考虑，容器运行时也被要求再次校验这些要求。如果指定的子目录在卷中不存在，运行时应当在创建容器时失败，并借助已有的 kubelet 事件向用户反馈。
+Image Volume 晋级 Beta 的主要变化，是支持通过 `spec.containers[*].volumeMounts.[subPath,subPathExpr]` 为容器挂载 [`subPath`](https://kubernetes.io/docs/concepts/storage/volumes/#using-subpath) 与 [`subPathExpr`](https://kubernetes.io/docs/concepts/storage/volumes/#using-subpath-expanded-environment)。这让最终用户可以挂载镜像卷中的某个子目录，而该卷仍然以只读（`ro`）方式挂载。这意味着默认情况下不存在的子目录无法被挂载。与其他 `subPath`、`subPathExpr` 取值一样，Kubernetes 会确保指定的子路径中不包含绝对路径或相对路径成分。出于安全考虑，容器运行时也被要求再次校验这些要求。如果指定的子目录在卷中不存在，运行时应当在创建容器时失败，并借助已有的 kubelet 事件向用户反馈。
 
 除此之外，还为镜像卷新增了三个 kubelet 指标：
 
@@ -37,11 +37,11 @@ Image Volume 晋级 Beta 的主要变化，是支持通过 `spec.containers[*].v
 
 下图示意镜像卷从镜像仓库到容器内挂载点的路径：
 
-{{< figure src="/images/posts/kubernetes/633-kubernetes-v1-33-image-volume-beta/01-image-volume-flow.svg" caption="kubelet 请求容器运行时把 OCI 镜像以只读方式挂载为卷，卷在节点上只解包一次、可被多个 Pod 共享；Beta 新增的 subPath 让容器只挂载其中某个子目录。" >}}
+![kubelet 请求容器运行时把 OCI 镜像以只读方式挂载为卷，卷在节点上只解包一次、可被多个 Pod 共享；Beta 新增的 subPath 让容器只挂载其中某个子目录。](/images/posts/kubernetes/633-kubernetes-v1-33-image-volume-beta/01-image-volume-flow.svg)
 
 > 💡 **译注**：为什么 `subPath` 对 Image Volume 特别重要，值得专门做一个 Beta 特性？因为镜像里的文件布局是按「运行」设计的，不是按「挂载」设计的——你想要的配置文件常常深埋在 `/etc/app/conf/` 这类目录里，而直接把整个镜像根挂到 `/config` 会把整个 rootfs（含 `/usr/bin` 之类几千个文件）暴露给容器。`subPath` 让你只取出那一个子目录，既避免污染容器文件系统，也让「镜像根目录长什么样」不再是使用约束。同时它保持只读、且不创建不存在的目录，语义上不给任何越界写入口。
 
-要使用某个镜像卷中已存在的子目录，只需把它用作容器 `volumeMounts` 的 [`subPath`](/docs/concepts/storage/volumes/#using-subpath)（或 [`subPathExpr`](/docs/concepts/storage/volumes/#using-subpath-expanded-environment)）取值：
+要使用某个镜像卷中已存在的子目录，只需把它用作容器 `volumeMounts` 的 [`subPath`](https://kubernetes.io/docs/concepts/storage/volumes/#using-subpath)（或 [`subPathExpr`](https://kubernetes.io/docs/concepts/storage/volumes/#using-subpath-expanded-environment)）取值：
 
 ```yaml
 apiVersion: v1
@@ -96,8 +96,8 @@ cat /volume/file
 
 ## 延伸阅读
 
-- [Use an Image Volume With a Pod](/docs/tasks/configure-pod-container/image-volumes/)
-- [`image` 卷概览](/docs/concepts/storage/volumes/#image)
+- [Use an Image Volume With a Pod](https://kubernetes.io/docs/tasks/configure-pod-container/image-volumes/)
+- [`image` 卷概览](https://kubernetes.io/docs/concepts/storage/volumes/#image)
 
 ---
 

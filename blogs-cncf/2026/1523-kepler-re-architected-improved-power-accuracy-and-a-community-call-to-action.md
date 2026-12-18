@@ -40,8 +40,7 @@ Kepler 把硬件功耗表读数归因到 Linux 进程、再关联到 Kubernetes 
 
 在功耗指标方面，此前 Kepler 假设了一种硬编码的功耗结构（例如 RAPL 由 core、DRAM 与其他部分组成）。然而我们发现，实际硬件拓扑差异很大，这意味着旧设计是在把数据归因到一个并不存在的真值上。重架构后的 Kepler 会在运行时动态发现主机的功耗表结构。通过适配底层硬件的实际布局，Kepler 现在能依据真实的可用性，在多样化的环境中报告精确的能耗指标。
 
-{{< figure src="/images/posts/cncf/1523-kepler-re-architected-improved-power-accuracy-and-a-community-call-to-action/01-arch-compare.svg"
-    caption="重写前后采集路径的差别：旧版靠 eBPF 在内核探针里跟踪进程生命周期，新版只读 /proc 与 /sys 并在采样时刻做快照对齐；后者权限更低，也不会漏掉在上报前就退出的短命进程。" >}}
+![重写前后采集路径的差别：旧版靠 eBPF 在内核探针里跟踪进程生命周期，新版只读 /proc 与 /sys 并在采样时刻做快照对齐；后者权限更低，也不会漏掉在上报前就退出的短命进程。](/images/posts/cncf/1523-kepler-re-architected-improved-power-accuracy-and-a-community-call-to-action/01-arch-compare.svg)
 
 ## 验证精度提升
 

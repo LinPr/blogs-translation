@@ -21,7 +21,7 @@
 
 ---
 
-正因如此，今天我们很高兴推出 [Anthropic integration for Grafana Cloud](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)，一个让你能在 Grafana Cloud 内直接连接 [Anthropic Usage and Cost API](https://docs.anthropic.com/en/api/usage-cost-api) 的新方案。
+正因如此，今天我们很高兴推出 [Anthropic integration for Grafana Cloud](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)，一个让你能在 Grafana Cloud 内直接连接 [Anthropic Usage and Cost API](https://docs.anthropic.com/en/api/usage-cost-api) 的新方案。
 
 通过利用 [Anthropic](https://www.anthropic.com/)——开发 Claude 大语言模型（LLM）的那家 AI 公司——的用量数据，这个集成能在 Grafana Cloud 内提供关于你 Claude LLM 成本与性能的实时洞察。而借助预构建的 dashboard 与告警，你可以立刻开始可视化并基于 Claude 数据采取行动。
 
@@ -38,7 +38,7 @@
 
 ## 这个集成如何工作
 
-这个**无需 collector** 的集成（构建在 [Grafana Cloud Metrics Endpoint](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-metrics-endpoint/?pg=blog&plcmt=body-txt) 特性之上）直接从 Usage and Cost API 拉取用量数据，转换成 Prometheus 格式的 metrics，并存到 Grafana Cloud 中。你只需在集成设置里填入你的 Anthropic Admin API key——不需要额外的 agent 或 exporter。
+这个**无需 collector** 的集成（构建在 [Grafana Cloud Metrics Endpoint](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-metrics-endpoint/?pg=blog&plcmt=body-txt) 特性之上）直接从 Usage and Cost API 拉取用量数据，转换成 Prometheus 格式的 metrics，并存到 Grafana Cloud 中。你只需在集成设置里填入你的 Anthropic Admin API key——不需要额外的 agent 或 exporter。
 
 一旦启用，Grafana Cloud 就开始自动收集 metrics，并提供预构建的 dashboard 与告警以实现即时可见性（详见下文）。原始用量数据会被转换成两个核心 Prometheus metrics：
 
@@ -60,7 +60,7 @@ Grafana Cloud 的 Anthropic 集成包含一个预构建的 API 用量 dashboard�
 - 模型使用分布
 - 带时间趋势的性能指标
 
-所有面板都支持[模板变量](/docs/grafana/latest/dashboards/variables/?pg=how-to-monitor-claude-usage-and-costs-introducing-the-anthropic-integration-for-grafana-cloud&plcmt=in-text)，让你能按 data source、job name、workspace 与模型动态过滤。
+所有面板都支持[模板变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=how-to-monitor-claude-usage-and-costs-introducing-the-anthropic-integration-for-grafana-cloud&plcmt=in-text)，让你能按 data source、job name、workspace 与模型动态过滤。
 
 ### 可自定义的告警规则
 
@@ -76,7 +76,7 @@ Grafana Cloud 的 Anthropic 集成包含一个预构建的 API 用量 dashboard�
 
 1. **进入 Grafana Cloud**
 
-   - 登录你的 Grafana Cloud 账号。（如果你还没有，今天就可以[注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) Grafana Cloud 免费套餐。）
+   - 登录你的 Grafana Cloud 账号。（如果你还没有，今天就可以[注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) Grafana Cloud 免费套餐。）
    - 在左侧菜单中进入 **Connections**。
 2. **配置集成**
 
@@ -110,7 +110,7 @@ Grafana Cloud 的 Anthropic 集成包含一个预构建的 API 用量 dashboard�
 
 除了预构建的 dashboard，你还可以用 `gen_ai_cost` 与 `gen_ai_usage_tokens_total` 这两个核心 metric 创建自定义面板。按 job name 过滤来构建面向应用的视图，制作用于高管的成本趋势与用量增长摘要报告，或者为对你的运维最重要的特定模型或服务层级设置专门的告警。
 
-想了解更多关于 Grafana Cloud 新 Anthropic 集成的信息，请查看我们的[技术文档](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)。
+想了解更多关于 Grafana Cloud 新 Anthropic 集成的信息，请查看我们的[技术文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)。
 
 ---
 

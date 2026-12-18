@@ -86,7 +86,7 @@ ClickHouse 之所以从根上就适合可观测性，是因为它是列式数据
 
 原文此处嵌入了一段动画，展示 OTel 数据在列式存储下的压缩过程。
 
-{{< figure src="/images/posts/clickhouse/blog-0592-is-clickhouse-winning-the-observability-wars/01-layers.svg" caption="「赢下可观测性」只发生在中间的存储与查询层：上面的采集建模和下面的产品体验仍要自己建，好的引擎打下地基但不做产品决策。" >}}
+![「赢下可观测性」只发生在中间的存储与查询层：上面的采集建模和下面的产品体验仍要自己建，好的引擎打下地基但不做产品决策。](/images/posts/clickhouse/blog-0592-is-clickhouse-winning-the-observability-wars/01-layers.svg)
 
 这个结论并非 ClickHouse 独有。Honeycomb 很早就得出了它，围绕丰富宽事件构建了自己的分布式列存 Retriever。Datadog 在 2022 年为日志和其他事件数据引入列式事件存储 Husky，也得出了类似的架构结论。它们的产品模型不同——Honeycomb 主张把上下文保留在宽事件里，Datadog 则继续提供围绕指标、日志、链路组织的熟悉体验。但在存储层，两者都走到了「列」。
 

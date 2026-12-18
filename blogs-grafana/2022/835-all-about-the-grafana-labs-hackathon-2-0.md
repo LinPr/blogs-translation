@@ -20,7 +20,7 @@
 
 ---
 
-去年 6 月，我们的[首届全公司黑客松](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=all-about-the-grafana-labs-hackathon-2-0&plcmt=in-text)大获成功，此后我们便承诺每年多办几场。
+去年 6 月，我们的[首届全公司黑客松](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=all-about-the-grafana-labs-hackathon-2-0&plcmt=in-text)大获成功，此后我们便承诺每年多办几场。
 
 于是到了 12 月，Grafana Labs 再次邀请全体员工按下日常工作的暂停键，把五天时间投入到第二届黑客松。
 
@@ -38,7 +38,7 @@ Grafanistas 们如约而至：148 名员工（比上一届多出近 20%）报名
 
 > 💡 **译注**：为什么评审标准里要放进「商业潜力」和「成长性」，而不是单纯投票定胜负？因为黑客松的真实产出往往不是可交付的产品，而是**路线图的候选池**——五天内做出的原型主要价值在于暴露「哪条技术路径值得投人」。所以评分必须同时覆盖「能不能变成生意」（商业潜力）、「值不值得继续」（成长性）与「能不能讲清楚」（pitch）：三者缺一，要么选出漂亮但无法落地的 Demo，要么选出正确的方向却没人愿意买单。全员投票只决定「前三名」的名次，属于认可度信号，不是唯一的筛选器。
 
-*想进一步了解在 Grafana Labs 工作是什么样？欢迎参加我们的* *[线上招聘会](/go/virtual-career-fair/?pg=blog&plcmt=in-text)* *，或查看我们的* *[招聘页面](/about/careers/open-positions/?pg=blog&plcmt=in-text)* *。*
+*想进一步了解在 Grafana Labs 工作是什么样？欢迎参加我们的* *[线上招聘会](https://grafana.com/go/virtual-career-fair/?pg=blog&plcmt=in-text)* *，或查看我们的* *[招聘页面](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=in-text)* *。*
 
 ---
 

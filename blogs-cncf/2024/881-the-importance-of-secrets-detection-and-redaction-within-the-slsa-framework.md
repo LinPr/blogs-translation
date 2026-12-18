@@ -58,8 +58,7 @@ SLSA 的核心有两个概念：attestation 与 build provenance。项目的定�
 
 要阻止攻击者直接从日志文件里读明文凭据，你需要清洗日志文件。希望你已经有工具来处理这个众所周知的问题。幸运的是，你很可能可以用同一套工具去扫描这些 provenance 文件里的密钥，并把它们清除掉。
 
-{{< figure src="/images/posts/cncf/881-the-importance-of-secrets-detection-and-redaction-within-the-slsa-framework/01-secrets-pipeline.svg"
-    caption="凭据进入 provenance 的路径：构建平台记录参数与输出 → 元数据落盘成 provenance → 文件被分发给下游。脱敏必须发生在「对外分发」之前的落盘环节，否则补救就要追溯已发出的所有副本。" >}}
+![凭据进入 provenance 的路径：构建平台记录参数与输出 → 元数据落盘成 provenance → 文件被分发给下游。脱敏必须发生在「对外分发」之前的落盘环节，否则补救就要追溯已发出的所有副本。](/images/posts/cncf/881-the-importance-of-secrets-detection-and-redaction-within-the-slsa-framework/01-secrets-pipeline.svg)
 
 在考虑如何解决 [SLSA 框架](https://blog.gitguardian.com/supply-chain-security-what-is-the-slsa-part-i/)相关文档中的密钥问题时，可以考虑以下三点：
 

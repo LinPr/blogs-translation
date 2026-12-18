@@ -20,15 +20,15 @@
 
 ---
 
-在历史上，配置正确的 cgroup driver 一直是运行新 Kubernetes 集群的用户的一块心病。在 Linux 系统上有两种不同的 cgroup driver：`cgroupfs` 和 `systemd`。过去，[kubelet](/docs/reference/command-line-tools-reference/kubelet/) 和 CRI 实现（比如 CRI-O 或 containerd）必须被配置成使用同一个 cgroup driver，否则 kubelet 会出现异常行为，而且不会有任何明确的错误信息。这曾是许多集群管理员的头痛来源。如今，我们（几乎）走到了这块心病的终点。
+在历史上，配置正确的 cgroup driver 一直是运行新 Kubernetes 集群的用户的一块心病。在 Linux 系统上有两种不同的 cgroup driver：`cgroupfs` 和 `systemd`。过去，[kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 和 CRI 实现（比如 CRI-O 或 containerd）必须被配置成使用同一个 cgroup driver，否则 kubelet 会出现异常行为，而且不会有任何明确的错误信息。这曾是许多集群管理员的头痛来源。如今，我们（几乎）走到了这块心病的终点。
 
 ## cgroup driver 的自动探测
 
-在 v1.28.0 中，SIG Node 社区引入了特性门控 `KubeletCgroupDriverFromCRI`，它指示 kubelet 去询问 CRI 实现该使用哪个 cgroup driver。更多内容可以看[这里](/blog/2024/08/21/cri-cgroup-driver-lookup-now-beta/)。经过多个版本的等待——等每个 CRI 实现都发布了带此能力的大版本、并被打包进主流操作系统——这个特性已经随 Kubernetes 1.34.0 转为 GA。
+在 v1.28.0 中，SIG Node 社区引入了特性门控 `KubeletCgroupDriverFromCRI`，它指示 kubelet 去询问 CRI 实现该使用哪个 cgroup driver。更多内容可以看[这里](https://kubernetes.io/blog/2024/08/21/cri-cgroup-driver-lookup-now-beta/)。经过多个版本的等待——等每个 CRI 实现都发布了带此能力的大版本、并被打包进主流操作系统——这个特性已经随 Kubernetes 1.34.0 转为 GA。
 
 下图对比了配置方式的根本变化：
 
-{{< figure src="/images/posts/kubernetes/671-kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/01-compare.svg" caption="1.28 之前需要人工把 kubelet 与运行时的 cgroup driver 配成一致；1.34 起 kubelet 直接向 CRI 实现取值，配置的权威来源只剩运行时一侧。" >}}
+![1.28 之前需要人工把 kubelet 与运行时的 cgroup driver 配成一致；1.34 起 kubelet 直接向 CRI 实现取值，配置的权威来源只剩运行时一侧。](/images/posts/kubernetes/671-kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/01-compare.svg)
 
 除了设置特性门控，集群管理员还需要确保自己的 CRI 实现足够新：
 
@@ -43,7 +43,7 @@ CRI-O 发布的版本号与 Kubernetes 版本号对齐，因此不带这套行�
 
 Kubernetes SIG Node 社区已经正式商定了 containerd v1.y 的最终支持时间线。最后一个提供这项支持的 Kubernetes 版本，将是 v1.35 的最后一个已发布版本，而在 v1.36.0 中支持会被移除。为了帮助管理员应对这次未来的迁移，新增了一套探测机制。你可以监控 `kubelet_cri_losing_support` 指标，判断集群里是否有节点正在使用即将过时的 containerd 版本。当这个指标出现、且 `version` 标签为 `1.36.0` 时，就说明该节点的 containerd 运行时不足以满足即将到来的要求。因此，管理员需要在把 kubelet 升级到 v1.36.0 之前、或与之同时，把 containerd 升级到 v2.0 或更高版本。
 
-{{< figure src="/images/posts/kubernetes/671-kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/02-timeline.svg" caption="从门控引入到 containerd 1.y 退场的时间线：1.28 起步，1.34 GA，1.35 是最后一个兼容版本，1.36 起强制 containerd ≥ 2.0。" >}}
+![从门控引入到 containerd 1.y 退场的时间线：1.28 起步，1.34 GA，1.35 是最后一个兼容版本，1.36 起强制 containerd ≥ 2.0。](/images/posts/kubernetes/671-kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/02-timeline.svg)
 
 ## 总结
 

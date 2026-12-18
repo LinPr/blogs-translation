@@ -37,15 +37,13 @@ SPO 让 seccomp profile 的分发到 Kubernetes 节点变得更容易。这里�
 
 下图示意这条采集链路：
 
-{{< figure src="/images/posts/cncf/1313-auditing-user-activity-in-pods-and-nodes-with-the-security-profiles-operator/01-audit-pipeline.svg"
-    caption="SPO 节点级审计链路：seccomp profile 把进程创建记为 SCMP_AUDIT 事件而非拒绝，enricher 尾随主机 audit.log 并用 /proc 与 eBPF 富化后输出 JSON Lines。" >}}
+![SPO 节点级审计链路：seccomp profile 把进程创建记为 SCMP_AUDIT 事件而非拒绝，enricher 尾随主机 audit.log 并用 /proc 与 eBPF 富化后输出 JSON Lines。](/images/posts/cncf/1313-auditing-user-activity-in-pods-and-nodes-with-the-security-profiles-operator/01-audit-pipeline.svg)
 
 默认情况下，**kubectl exec** 不会把用户认证（user）细节传入容器上的 exec 会话，这使得审计针对具体用户的操作变得困难。SPO 中的审计日志器用 **mutating webhook** 解决了这个问题：它把 Kubernetes API Server 的 **request UID** 作为环境变量注入会话。每一次发往 API Server 的请求——包括启动新 exec 会话的请求——都带有 request UID。该 ID 随后会被 SPO 的审计日志 enricher 记录下来，可用于与 API Server 的审计日志（[annotations](https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/#audit-k8s-io-v1-Event)）做关联，从而形成完整的「谁做了什么」链条。
 
 这条关联路径是本特性的核心：
 
-{{< figure src="/images/posts/cncf/1313-auditing-user-activity-in-pods-and-nodes-with-the-security-profiles-operator/02-uid-correlation.svg"
-    caption="request UID 是两侧日志的连接键：webhook 把它注入 exec 会话环境，enricher 写入每条容器内事件，apiserver audit log 在 annotations 里记录同一个 UID。" >}}
+![request UID 是两侧日志的连接键：webhook 把它注入 exec 会话环境，enricher 写入每条容器内事件，apiserver audit log 在 annotations 里记录同一个 UID。](/images/posts/cncf/1313-auditing-user-activity-in-pods-and-nodes-with-the-security-profiles-operator/02-uid-correlation.svg)
 
 该特性通过一组过滤规则引入了[**高级日志过滤**](https://github.com/kubernetes-sigs/security-profiles-operator/blob/main/installation-usage.md#filtering-logs)。这些规则定义在 SPOD 资源上，让用户可以控制哪些日志条目被输出（"Metadata"）、哪些被丢弃（"None"）。规则按其 **priority** 升序求值，第一条匹配的规则决定动作。当日志条目包含规则中指定的全部 **matchKeys** 时即为匹配；如果还提供了 **matchValues**，则至少有一个值需要匹配。这套机制提供细粒度控制，确保只记录相关的安全事件；如果没有规则匹配，则应用默认的记录行为。在审计用户操作时，过滤器会被配置为只记录包含目标 UID 的那些条目。
 

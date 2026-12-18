@@ -17,7 +17,7 @@
 
 ## 导读
 
-当你使用 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) SDK 从基础设施或应用收集日志、指标与 trace 时，你会发现很多资料里人们都在用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 与 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)。他们从发送遥测数据的应用或基础设施开始，数据被送到 collector，collector 再把它送到 Grafana 这类后端，后端可能执行包括可视化在内的许多功能。架构长这样：（全文分 5 个小节展开。）
+当你使用 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) SDK 从基础设施或应用收集日志、指标与 trace 时，你会发现很多资料里人们都在用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 与 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)。他们从发送遥测数据的应用或基础设施开始，数据被送到 collector，collector 再把它送到 Grafana 这类后端，后端可能执行包括可视化在内的许多功能。架构长这样：（全文分 5 个小节展开。）
 
 ---
 
@@ -27,9 +27,9 @@
 
 ## 什么是 collector，我需要一个吗？
 
-上图中中间的遥测「Collector」是一个能连接各类数据源以收集遥测（日志、指标、trace）的工具。这些 collector 充当中间人，从不同地方抓取并收集数据，再传给存储后端，从而把数据收集与存储的复杂性抽象掉。这种 collector 模式在遥测世界里很常见；[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 也被用作中间件，例如从 NGINX 这类应用收集指标再送给 Grafana。
+上图中中间的遥测「Collector」是一个能连接各类数据源以收集遥测（日志、指标、trace）的工具。这些 collector 充当中间人，从不同地方抓取并收集数据，再传给存储后端，从而把数据收集与存储的复杂性抽象掉。这种 collector 模式在遥测世界里很常见；[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 也被用作中间件，例如从 NGINX 这类应用收集指标再送给 Grafana。
 
-但如果应用已经在推送遥测数据，为什么还要多管一个软件组件，而不是直接把遥测发到后端？毕竟，通过给 OTel SDK 配置这样的环境变量，确实可以不用 collector 或 agent 而直接发到 [Grafana 的 OpenTelemetry Protocol（OTLP）端点](/docs/grafana-cloud/monitor-infrastructure/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)：
+但如果应用已经在推送遥测数据，为什么还要多管一个软件组件，而不是直接把遥测发到后端？毕竟，通过给 OTel SDK 配置这样的环境变量，确实可以不用 collector 或 agent 而直接发到 [Grafana 的 OpenTelemetry Protocol（OTLP）端点](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)：
 
 
 ```
@@ -51,7 +51,7 @@ OTEL_SERVICE_NAME="my-cool-service"
 
 一个常见情形：你在从某个不是你写的服务采集遥测，而这个服务恰好会记录自己的 API token；或者它记录了某类用户输入，而用户可以输入国民身份号码、信用卡号等敏感值。当然，如果应用写法能避免这点会更好，但这是人们常遇到的场景。
 
-如果遥测是从基础设施或应用直接写到 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 这类后端，你就有一个潜在问题：任何有权访问你 Grafana 系统的人都可能看到用户 PII，而不只是发送它的基础设施的所有者。
+如果遥测是从基础设施或应用直接写到 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 这类后端，你就有一个潜在问题：任何有权访问你 Grafana 系统的人都可能看到用户 PII，而不只是发送它的基础设施的所有者。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -77,7 +77,7 @@ service:
       exporters: [...]
 ```
 
-在 Grafana Agent 中，你可以用封装好的 [otelcol.processor.transform](/docs/agent/latest/flow/reference/components/otelcol.processor.transform/?pg=do-you-need-an-opentelemetry-collector&plcmt=in-text) 组件配合 Flow 配置做同样的事：
+在 Grafana Agent 中，你可以用封装好的 [otelcol.processor.transform](https://grafana.com/docs/agent/latest/flow/reference/components/otelcol.processor.transform/?pg=do-you-need-an-opentelemetry-collector&plcmt=in-text) 组件配合 Flow 配置做同样的事：
 
 
 ```
@@ -95,9 +95,9 @@ otelcol.processor.transform "redact_info" {
 
 ## 支持 collector 的理由之二：管理成本
 
-collector 的第二个用例：在发送前清洗与过滤遥测数据，以此帮你管理账单。因为 Grafana [按摄入数据量（GB）计费](/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/contract-pricing-terms/?pg=blog&plcmt=body-txt)，你可以用 collector 丢掉那些你确定不会被用到、或特别占空间的数据。换句话说：发多少，就花多少。
+collector 的第二个用例：在发送前清洗与过滤遥测数据，以此帮你管理账单。因为 Grafana [按摄入数据量（GB）计费](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/contract-pricing-terms/?pg=blog&plcmt=body-txt)，你可以用 collector 丢掉那些你确定不会被用到、或特别占空间的数据。换句话说：发多少，就花多少。
 
-最近发布的 [Adaptive Metrics](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt) 特性让成本决策可以在后端做出，取得了长足进展，但许多组织仍希望从源头控制发送量。而如果你跑的是 Grafana OSS 或 Grafana Enterprise，你发送的数据量终究要落到某块磁盘上，按量计费。
+最近发布的 [Adaptive Metrics](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt) 特性让成本决策可以在后端做出，取得了长足进展，但许多组织仍希望从源头控制发送量。而如果你跑的是 Grafana OSS 或 Grafana Enterprise，你发送的数据量终究要落到某块磁盘上，按量计费。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -111,7 +111,7 @@ collector 的第二个用例：在发送前清洗与过滤遥测数据，以此�
 
 更糟的是：如果端点变了，你可能得重启服务，因为它的环境配置指向了错误的地方。这些就是把遥测上报服务直接耦合到后端的缺点。
 
-当你拥有大量微服务、或几百台不同的 Linux 机器时，这个问题会变得尤其尖锐。把所有那些遥测上报方都配置为指向单个 collector（[或 collector 集群](/docs/agent/latest/static/operation-guide/?pg=do-you-need-an-opentelemetry-collector&plcmt=in-text#horizontal-scaling)）显然更合理。这些 collector 带来了大得多的运维灵活性，因为：
+当你拥有大量微服务、或几百台不同的 Linux 机器时，这个问题会变得尤其尖锐。把所有那些遥测上报方都配置为指向单个 collector（[或 collector 集群](https://grafana.com/docs/agent/latest/static/operation-guide/?pg=do-you-need-an-opentelemetry-collector&plcmt=in-text#horizontal-scaling)）显然更合理。这些 collector 带来了大得多的运维灵活性，因为：
 
 - 它们可以在一个地方统一管理
 - 你的应用与基础设施只与 collector 耦合
@@ -157,7 +157,7 @@ collector 的第二个用例：在发送前清洗与过滤遥测数据，以此�
 
 > 💡 **译注**：collector 的「缓冲」能力来自 exporter 的 sending queue 与 retry 机制 —— 数据先入内存（或持久化）队列，失败后按退避策略重试。需要注意这并非无限缓冲：队列满后最旧的数据会被丢弃，所以它只能吸收短时抖动（后端滚动升级、网络抖动），不能替代真正的持久化管道。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐新增了特性，包括三名用户可访问全部 Enterprise 插件。此外还有适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们最近为慷慨的永久免费套餐新增了特性，包括三名用户可访问全部 Enterprise 插件。此外还有适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

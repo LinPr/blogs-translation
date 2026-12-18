@@ -84,8 +84,7 @@
 
 下面这条回路就是本文主张的形态：
 
-{{< figure src="/images/posts/cncf/1628-dont-give-ai-agents-root-make-them-propose-the-next-system-state/01-propose-loop.svg"
-    caption="Agent 只在回路的一端读状态、在另一端提提议；中间那段「评审 → 测试 → 构建 → 签名 → 发布」不可绕过，运行时不做即兴修改。" >}}
+![Agent 只在回路的一端读状态、在另一端提提议；中间那段「评审 → 测试 → 构建 → 签名 → 发布」不可绕过，运行时不做即兴修改。](/images/posts/cncf/1628-dont-give-ai-agents-root-make-them-propose-the-next-system-state/01-propose-loop.svg)
 
 最近在 Kairos Trusted Boot 镜像的探索性 QA 中，一个 Agent 帮我们把多分钟的启动卡顿和固件重置循环，追溯到了 go-ukify 里错误的 PE section 对齐——那是 AuroraBoot 用来组装 UKI 的库。它的 section 被按 512 字节边界对齐，而 systemd stub 要求 4 KB 对齐。我们修了这个库，发布了 go-ukify v0.5.2，[更新了 AuroraBoot](https://github.com/kairos-io/AuroraBoot/pull/850)，并让 Agent 验证了修正后的镜像，于是 Kairos 和 Hadron 现在都能拿到这个修复。
 
@@ -101,8 +100,7 @@ Agent 不该做的，是通过 root 权限直接应用这些改动，或者就�
 
 仅靠不可变性不够，仅靠 workload 隔离也不够。但它们和软件工厂放在一起，给出的是一种分层模型：保护基础系统不受运行时改动，按 Agent 的能力和威胁模型隔离它，并把任何改进提议变成一次经评审、可复现的状态迁移。
 
-{{< figure src="/images/posts/cncf/1628-dont-give-ai-agents-root-make-them-propose-the-next-system-state/02-boundaries.svg"
-    caption="三层边界各自挡住一类风险：不可变性管住基础系统，workload 隔离管住 Agent 的可触达面，软件工厂管住变更如何成真。" >}}
+![三层边界各自挡住一类风险：不可变性管住基础系统，workload 隔离管住 Agent 的可触达面，软件工厂管住变更如何成真。](/images/posts/cncf/1628-dont-give-ai-agents-root-make-them-propose-the-next-system-state/02-boundaries.svg)
 
 我们不需要信任模型。我们需要信任它周围的边界，以及它的提议变成系统状态的那条流程。
 

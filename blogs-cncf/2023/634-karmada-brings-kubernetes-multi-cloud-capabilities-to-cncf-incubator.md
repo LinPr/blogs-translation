@@ -39,8 +39,7 @@ Karmada 于 2021 年由多家组织联合发起，包括[一汽](http://www.faw.
 - etcd 用作 API 资源的后端存储。
 - karmada-agent 通过从控制面同步配置，负责管理某一个特定集群。
 
-{{< figure src="/images/posts/cncf/634-karmada-brings-kubernetes-multi-cloud-capabilities-to-cncf-incubator/01-control-plane.svg"
-    caption="Karmada 控制面：karmada-apiserver 承载 Karmada API 与 etcd 存储，scheduler 负责选集群、controller-manager 负责下发，agent 则驻留在成员集群侧同步配置。" >}}
+![Karmada 控制面：karmada-apiserver 承载 Karmada API 与 etcd 存储，scheduler 负责选集群、controller-manager 负责下发，agent 则驻留在成员集群侧同步配置。](/images/posts/cncf/634-karmada-brings-kubernetes-multi-cloud-capabilities-to-cncf-incubator/01-control-plane.svg)
 
 **重要里程碑：**
 

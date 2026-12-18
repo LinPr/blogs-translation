@@ -26,7 +26,7 @@
 
 ## {verb} {object}
 
-这个模式具有描述性、易于理解，并有助于保持低[基数](/docs/concepts/glossary/#cardinality)——一个我们稍后会涉及的关键概念。
+这个模式具有描述性、易于理解，并有助于保持低[基数](https://opentelemetry.io/docs/concepts/glossary/#cardinality)——一个我们稍后会涉及的关键概念。
 
 - **{verb}**：描述所执行工作的动词（例如：process、send、calculate、render）。
 - **{object}**：描述被操作对象的名词（例如：payment、invoice、shopping_cart、ad）。

@@ -17,7 +17,7 @@
 
 ## 导读
 
-当我们发起 [Golden Grot Awards](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)，以表彰过去十年中最优秀、最耀眼的 Grafana 仪表盘时，我们预料会看到一些相当惊艳的作品。但涌入收件箱的仪表盘数量之多、质量之高，确实让我们大为震撼。（全文分 2 个小节展开。）
+当我们发起 [Golden Grot Awards](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)，以表彰过去十年中最优秀、最耀眼的 Grafana 仪表盘时，我们预料会看到一些相当惊艳的作品。但涌入收件箱的仪表盘数量之多、质量之高，确实让我们大为震撼。（全文分 2 个小节展开。）
 
 ---
 
@@ -25,9 +25,9 @@
 
 但在介绍提名者之前，我们想说声谢谢：感谢每一位提交仪表盘的人，感谢帮助我们传播 Golden Grot Awards 消息的人，也感谢每一位在场外为我们加油的人。
 
-现在，我们想再请你帮一次忙。评委已根据技术能力、实用性、设计与影响力，在每个类别中选出五名入围者。但我们需要你来参与，帮助选出最终大奖得主。你的投票将占每个仪表盘最终得分的 20%，获奖者将在[今年 6 月 GrafanaCON 2023 的舞台上现场公布](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)（所以一定要报名参加直播）。
+现在，我们想再请你帮一次忙。评委已根据技术能力、实用性、设计与影响力，在每个类别中选出五名入围者。但我们需要你来参与，帮助选出最终大奖得主。你的投票将占每个仪表盘最终得分的 20%，获奖者将在[今年 6 月 GrafanaCON 2023 的舞台上现场公布](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)（所以一定要报名参加直播）。
 
-继续往下读，了解每位入围者，然后前往 Golden Grot Awards 官方网站，在[太平洋时间 5 月 5 日（周五）晚上 11:59 投票截止前投出你的一票](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。另外请记住，受篇幅所限，本文中的部分仪表盘只是局部视图。要看这些入围者的全部精彩作品，请务必前往投票页。
+继续往下读，了解每位入围者，然后前往 Golden Grot Awards 官方网站，在[太平洋时间 5 月 5 日（周五）晚上 11:59 投票截止前投出你的一票](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。另外请记住，受篇幅所限，本文中的部分仪表盘只是局部视图。要看这些入围者的全部精彩作品，请务必前往投票页。
 
 ## 个人仪表盘入围者
 
@@ -113,7 +113,7 @@ Felix Tsang 的仪表盘可视化香港一所中学的 IoT 能源设备指标，
 
 「我们在让学生认识 IoT 设备、保护环境，并教他们如何节约能源，」Tsang 说。
 
-*希望这些仪表盘给你的启发，和它们给我们的启发一样多——我们迫不及待想知道哪一个最让你惊叹。* *[在 5 月 5 日（周五）投票截止前投出你的一票](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)* *，并务必报名* *[参加 GrafanaCON 2023 开幕式](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)* *，届时我们将公布获奖者。*
+*希望这些仪表盘给你的启发，和它们给我们的启发一样多——我们迫不及待想知道哪一个最让你惊叹。* *[在 5 月 5 日（周五）投票截止前投出你的一票](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)* *，并务必报名* *[参加 GrafanaCON 2023 开幕式](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)* *，届时我们将公布获奖者。*
 
 ---
 

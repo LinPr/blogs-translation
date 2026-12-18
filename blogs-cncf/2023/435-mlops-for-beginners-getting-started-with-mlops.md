@@ -86,8 +86,7 @@ MLOps 流水线通常包含这些步骤：数据接入、数据预处理、模�
 
 下图是四个阶段的闭环关系：
 
-{{< figure src="/images/posts/cncf/435-mlops-for-beginners-getting-started-with-mlops/01-mlops-loop.svg"
-    caption="MLOps 闭环流水线：前三个阶段正向推进，第四个阶段的监控结果回流到数据准备，触发下一轮重训。" >}}
+![MLOps 闭环流水线：前三个阶段正向推进，第四个阶段的监控结果回流到数据准备，触发下一轮重训。](/images/posts/cncf/435-mlops-for-beginners-getting-started-with-mlops/01-mlops-loop.svg)
 
 #### #1 数据准备与管理
 

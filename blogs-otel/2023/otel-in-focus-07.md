@@ -26,17 +26,17 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范](/docs/specs/otel/)
+##### [规范](https://opentelemetry.io/docs/specs/otel/)
 
 [版本 1.23](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.23.0) 不包含重大变更，但对 `TracerProvider` 和 `MeterProvider` 的配置做了一些改进。
 
-##### [语义约定](/docs/specs/semconv/)
+##### [语义约定](https://opentelemetry.io/docs/specs/semconv/)
 
 [版本 1.21](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.21.0) 是语义约定的首个独立发布版本，与规范分开发布。这是一个重大版本，对 `messaging`、`http` 和 `net` 命名空间进行了若干重要的**破坏性变更**。更多详情请见发布说明。
 
 > 💡 **译注**：语义约定（Semantic Conventions，SemConv）规定了属性名称与取值的统一标准。此前 SemConv 作为规范的一部分发布，从 v1.21 起独立发布，便于更快速地演进。`messaging`、`http`、`net` 等命名空间定义了不同领域（消息队列、HTTP 通信、网络）的标准化属性名。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 [版本 0.82.0](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.82.0) 已发布，同时还有 0.81。
 
@@ -44,21 +44,21 @@
 
 [collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.82.0) 也有许多更新、增强和 bug 修复。值得注意的是，许多 receiver 现在使用 opaque string 进行配置。这可能需要你修改 collector 配置。还新增了 connectors 和 exporters，例如 `exceptionsconnector` 和 `opensearchexporter`。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [版本 1.28](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.28.0) 包含各种更新和 bug 修复。
 
 [Java Instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.28.0) 也已发布，由于语义约定更新，需要进行一些迁移。
 
-#### [Python](/docs/languages/python/)
+#### [Python](https://opentelemetry.io/docs/languages/python/)
 
 [版本 1.19](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.19.0) 包含 OTLP 和日志支持的更新。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [版本 1.15.1](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.15.1) 包含 histograms 和 exponential histograms 的 metric bug 修复。此外，OTLP 支持也已更新。
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [版本 1.6.0-alpha.1](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.6.0-alpha.1) 已发布。1.6 重新引入了对 exemplars 的支持，并实现了 logs bridge API。还包含其他更新和 bug 修复。
 

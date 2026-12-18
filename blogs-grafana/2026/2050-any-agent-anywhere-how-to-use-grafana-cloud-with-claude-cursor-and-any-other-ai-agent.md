@@ -37,8 +37,7 @@ AI agent 正在成为日常工程流程的一部分，帮团队写代码、排�
 
 下图示意这三种方式共用同一份数据源，区别只在「谁来提问、在哪里提问」：
 
-{{< figure src="/images/posts/grafana/2050-any-agent-anywhere-how-to-use-grafana-cloud-with-claude-cursor-and-any-other-ai-agent/01-three-ways.svg"
-    caption="三种接入方式：Grafana Assistant 在平台内，MCP server 面向兼容的外部客户端，gcx 面向终端与脚本；三者读的是同一套 Grafana Cloud 遥测。" >}}
+![三种接入方式：Grafana Assistant 在平台内，MCP server 面向兼容的外部客户端，gcx 面向终端与脚本；三者读的是同一套 Grafana Cloud 遥测。](/images/posts/grafana/2050-any-agent-anywhere-how-to-use-grafana-cloud-with-claude-cursor-and-any-other-ai-agent/01-three-ways.svg)
 
 无论你是在 Grafana Cloud 里直接用 Grafana Assistant，还是用自己的 AI agent，都可以选最适合自己的方式。接下来看看 Grafana Cloud MCP server 和 gcx 是如何让这一切在 Grafana Cloud 之外也成为可能的。
 
@@ -121,8 +120,7 @@ gcx
 
 下图示意这条链路：提问在 Slack 里发生，实际的数据访问由 Hermes 通过 gcx 命令或 MCP 工具完成：
 
-{{< figure src="/images/posts/grafana/2050-any-agent-anywhere-how-to-use-grafana-cloud-with-claude-cursor-and-any-other-ai-agent/02-slack-hermes.svg"
-    caption="Hermes 把 Slack 对话与 Grafana Cloud 连起来：它既能执行 shell 命令调 gcx，也能调用 MCP server 暴露的工具，两条路读的是同一份遥测。" >}}
+![Hermes 把 Slack 对话与 Grafana Cloud 连起来：它既能执行 shell 命令调 gcx，也能调用 MCP server 暴露的工具，两条路读的是同一份遥测。](/images/posts/grafana/2050-any-agent-anywhere-how-to-use-grafana-cloud-with-claude-cursor-and-any-other-ai-agent/02-slack-hermes.svg)
 
 举个例子，设想你的团队报告转账成功率下降，但流量看起来正常。你可以直接在 Slack 里让 Hermes 调查，提供受影响的应用、时间窗口与相关上下文。
 

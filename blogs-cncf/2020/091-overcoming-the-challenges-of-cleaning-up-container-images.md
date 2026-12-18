@@ -69,7 +69,7 @@
 
 下图把这两种能力放在一起对比，差异集中在「能不能看到 registry 之外的状态」：
 
-{{< figure src="/images/posts/cncf/091-overcoming-the-challenges-of-cleaning-up-container-images/02-compare.svg" caption="内置策略的输入只有 registry 自己的元数据，因此它能表达的规则上限就是「名字 + 时间 + 数量」；而回滚版本与在跑镜像这两类信息分别存在 Helm 记录和 Kubernetes 里，registry 无论如何都读不到，这就是必须把清理逻辑搬到外部的根本原因。" >}}
+![内置策略的输入只有 registry 自己的元数据，因此它能表达的规则上限就是「名字 + 时间 + 数量」；而回滚版本与在跑镜像这两类信息分别存在 Helm 记录和 Kubernetes 里，registry 无论如何都读不到，这就是必须把清理逻辑搬到外部的根本原因。](/images/posts/cncf/091-overcoming-the-challenges-of-cleaning-up-container-images/02-compare.svg)
 
 # Git 工作流示意
 
@@ -133,7 +133,7 @@
 
 下图是清理算法本身的四步形状：
 
-{{< figure src="/images/posts/cncf/091-overcoming-the-challenges-of-cleaning-up-container-images/01-flow.svg" caption="关键在前两步的排除顺序：先用 Kubernetes API 拿到「正在跑」的集合，再用 Git 历史按策略裁掉「不需要」的，最后才是删除。若把顺序反过来，就可能把正在被调度的镜像删掉，导致创建新副本时拉取失败。" >}}
+![关键在前两步的排除顺序：先用 Kubernetes API 拿到「正在跑」的集合，再用 Git 历史按策略裁掉「不需要」的，最后才是删除。若把顺序反过来，就可能把正在被调度的镜像删掉，导致创建新副本时拉取失败。](/images/posts/cncf/091-overcoming-the-challenges-of-cleaning-up-container-images/01-flow.svg)
 
 # 最终配置与总体算法
 

@@ -144,7 +144,7 @@ constant_request_rate ✓ [======================================] 148/148 VUs  
 
 这张图把一次调度决策画清楚：
 
-{{< figure src="/images/posts/grafana/474-how-to-generate-a-constant-request-rate-in-grafana-k6-with-the-new-scenarios-api/01-arrival-rate.svg" caption="constant-arrival-rate 的调度机制：到达计时器按 rate/timeUnit 触发，有空闲 VU 就直接复用，没有就向 maxVUs 申请扩容；两者都跟不上时该次 iteration 记为 dropped_iterations，而不是拖慢后续到达。" >}}
+![constant-arrival-rate 的调度机制：到达计时器按 rate/timeUnit 触发，有空闲 VU 就直接复用，没有就向 maxVUs 申请扩容；两者都跟不上时该次 iteration 记为 dropped_iterations，而不是拖慢后续到达。](/images/posts/grafana/474-how-to-generate-a-constant-request-rate-in-grafana-k6-with-the-new-scenarios-api/01-arrival-rate.svg)
 
 关键点在于：**到达速率是自变量，VU 数是因变量**。传统 `constant-vus` executor 固定并发、让速率随响应时间浮动；`constant-arrival-rate` 反过来固定速率、让并发浮动。这就是为什么它能把 SUT 压在一个明确的 RPS 上，也是为什么它更容易暴露出「服务端变慢」——慢下来不会让压力变小，只会让 VU 池被抽干。
 

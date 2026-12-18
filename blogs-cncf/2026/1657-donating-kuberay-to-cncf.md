@@ -53,8 +53,7 @@ KubeRay 提供三个 Kubernetes 自定义资源定义（CRD），用于在生产
 - **用 Kueue、Volcano 和 KAI 做批调度与配额管理：** 当组织要在稀缺的 GPU 与 TPU 资源上扩展分布式训练时，KubeRay 与不同调度器原生集成，把 Kubernetes 原生的作业排队能力带给 `RayJob` 和 `RayCluster`。这实现了 gang scheduling（全有或全无的 Pod 放置）、多租户资源配额、优先级抢占和拓扑感知调度。
 - **工作负载安全与隔离：** 随着 AI 工作负载规模扩大，健壮的安全与多租户能力变得至关重要。KubeRay 提供了用自动化 mTLS 与 Kubernetes 网络策略来保护 Ray 集群的基础。
 
-{{< figure src="/images/posts/cncf/1657-donating-kuberay-to-cncf/01-kuberay-ecosystem.svg"
-    caption="KubeRay 在栈中的位置：向上把 RayCluster / RayJob / RayService 三种生命周期语义暴露给平台团队，向下复用 OpenTelemetry、Prometheus、Fluent Bit 做可观测，复用 Kueue、Volcano、KAI 做调度与配额，并用 mTLS 与 NetworkPolicy 做隔离。" >}}
+![KubeRay 在栈中的位置：向上把 RayCluster / RayJob / RayService 三种生命周期语义暴露给平台团队，向下复用 OpenTelemetry、Prometheus、Fluent Bit 做可观测，复用 Kueue、Volcano、KAI 做调度与配额，并用 mTLS 与 NetworkPolicy 做隔离。](/images/posts/cncf/1657-donating-kuberay-to-cncf/01-kuberay-ecosystem.svg)
 
 ## 接下来
 

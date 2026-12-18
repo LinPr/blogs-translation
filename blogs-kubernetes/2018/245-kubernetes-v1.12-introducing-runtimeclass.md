@@ -44,7 +44,7 @@ RuntimeClass 资源代表 Kubernetes 集群中受支持的一种容器运行时�
 
 ## 下一步是什么？
 
-RuntimeClass 资源是把运行时属性呈现给控制平面的重要基础。例如，要为支持不同运行时的异构节点集群实现调度器支持，我们可能会在 RuntimeClass 定义中加上 [NodeAffinity](/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) 条目。另一个要处理的领域是管理运行不同运行时 Pod 所需的可变资源开销。[Pod Overhead 提案](https://docs.google.com/document/d/1EJKT4gyl58-kzt2bnwkv08MIUZ6lkDpXcxkHqCvvAp4/preview)是对此的早期尝试，它与 RuntimeClass 的设计契合得很好，可能会进一步推进。
+RuntimeClass 资源是把运行时属性呈现给控制平面的重要基础。例如，要为支持不同运行时的异构节点集群实现调度器支持，我们可能会在 RuntimeClass 定义中加上 [NodeAffinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) 条目。另一个要处理的领域是管理运行不同运行时 Pod 所需的可变资源开销。[Pod Overhead 提案](https://docs.google.com/document/d/1EJKT4gyl58-kzt2bnwkv08MIUZ6lkDpXcxkHqCvvAp4/preview)是对此的早期尝试，它与 RuntimeClass 的设计契合得很好，可能会进一步推进。
 
 许多其他 RuntimeClass 扩展也已被提出，将随着特性的持续开发和成熟重新讨论。正在考虑的另外一些扩展包括：
 
@@ -58,12 +58,11 @@ RuntimeClass 至少在 2019 年全年都会处于活跃开发中，我们很期�
 
 下图是这套间接寻址的关系：
 
-{{< figure src="/images/posts/kubernetes/245-kubernetes-v1.12-introducing-runtimeclass/01-runtimeclass-select.svg"
-    caption="RuntimeClass 只做一层名字到 handler 的映射；handler 具体对应哪个运行时由节点上的 CRI 实现决定，调度器则要靠节点标签或未来的 NodeAffinity 才能把 Pod 送到对的节点。" >}}
+![RuntimeClass 只做一层名字到 handler 的映射；handler 具体对应哪个运行时由节点上的 CRI 实现决定，调度器则要靠节点标签或未来的 NodeAffinity 才能把 Pod 送到对的节点。](/images/posts/kubernetes/245-kubernetes-v1.12-introducing-runtimeclass/01-runtimeclass-select.svg)
 
 ## 了解更多
 
-- 动手试试！作为一个 alpha 特性，使用 RuntimeClass 需要一些额外的设置步骤。参考 [RuntimeClass 文档](/docs/concepts/containers/runtime-class/#runtime-class)了解如何把它跑起来。
+- 动手试试！作为一个 alpha 特性，使用 RuntimeClass 需要一些额外的设置步骤。参考 [RuntimeClass 文档](https://kubernetes.io/docs/concepts/containers/runtime-class/#runtime-class)了解如何把它跑起来。
 - 查看 [RuntimeClass Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/runtime-class.md) 获取更底层、更细节的设计信息。
 - [Sandbox Isolation Level Decision](https://docs.google.com/document/d/1fe7lQUjYKR0cijRmSbH_y0_l3CYPkwtQa5ViywuNo8Q/preview) 记录了最初把 RuntimeClass 做成 Pod 级选择时的思考过程。
 - 加入 [SIG-Node 社区](https://github.com/kubernetes/community/tree/master/sig-node)的讨论，一起塑造 RuntimeClass 的未来。

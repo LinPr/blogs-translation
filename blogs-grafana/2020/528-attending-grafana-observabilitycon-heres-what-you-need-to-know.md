@@ -21,7 +21,7 @@
 
 ---
 
-ObservabilityCON 马上就要开始了！我们期待用四天时间把 Grafana 社区聚到一起，这是我们第一次为 IT 可观测性举办线上活动。大会在 10 月 26 日（周一）16:00 UTC 以[开幕主题演讲](/go/observabilitycon/2020/keynote-what-is-observability/?pg=blog&plcmt=in-text)开场，里面有大量你不想错过的发布。
+ObservabilityCON 马上就要开始了！我们期待用四天时间把 Grafana 社区聚到一起，这是我们第一次为 IT 可观测性举办线上活动。大会在 10 月 26 日（周一）16:00 UTC 以[开幕主题演讲](https://grafana.com/go/observabilitycon/2020/keynote-what-is-observability/?pg=blog&plcmt=in-text)开场，里面有大量你不想错过的发布。
 
 为了帮你做好准备，这里有一份快速指南，让你从 ObservabilityCON 里拿到最多的东西：
 
@@ -29,7 +29,7 @@ ObservabilityCON 马上就要开始了！我们期待用四天时间把 Grafana 
 
 ## 观看场次与参与 Q&A
 
-[ObservabilityCON 活动页](/about/events/observabilitycon/2020/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)会是你观看场次、参与实时 Q&A 的主入口。日程和每个场次的详情页也都在那里。对于结尾设有 Q&A 的场次，讲者会通过直播视频回答问题。要提交问题，直接找活动页上的 Q&A 提交框即可。
+[ObservabilityCON 活动页](https://grafana.com/about/events/observabilitycon/2020/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)会是你观看场次、参与实时 Q&A 的主入口。日程和每个场次的详情页也都在那里。对于结尾设有 Q&A 的场次，讲者会通过直播视频回答问题。要提交问题，直接找活动页上的 Q&A 提交框即可。
 
 ## Slack 与 Ask the Experts
 
@@ -39,16 +39,16 @@ Slack 同时也是我们 Ask the Experts 频道的所在地。这是一个绝佳
 
 Ask the Experts 频道在大会期间（10 月 26 日至 29 日）每天 16:00–19:00 UTC 有人值守。加入 Slack 的 #observabilitycon-ask-the-experts 频道，告诉我们你想听哪方面的建议。我们会直接回答，或者通过 Slack、Google Meet 安排一对一。
 
-请记住，我们的 [Grafana Labs 活动行为准则](/about/events/events-code-of-conduct/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)适用于我们所有的活动。通过一贯、迅速地执行它，我们才能保证每个人都有一场好的活动体验，也才能让社区保持健康。
+请记住，我们的 [Grafana Labs 活动行为准则](https://grafana.com/about/events/events-code-of-conduct/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)适用于我们所有的活动。通过一贯、迅速地执行它，我们才能保证每个人都有一场好的活动体验，也才能让社区保持健康。
 
 ## 与项目维护者一起动手的 workshop
 
-想在 Loki 或 Prometheus 上获得手把手的帮助？[Prometheus](/oss/prometheus/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text) 和 Loki 的维护者，以及我们的解决方案工程师，将主持动手 workshop。名额有限，现在就注册：
+想在 Loki 或 Prometheus 上获得手把手的帮助？[Prometheus](https://grafana.com/oss/prometheus/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text) 和 Loki 的维护者，以及我们的解决方案工程师，将主持动手 workshop。名额有限，现在就注册：
 
-- 10 月 27 日（周二）15:00 UTC：[Prometheus workshop](/go/observabilitycon/hands-on-prometheus-workshop-ama/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)
-- 10 月 29 日（周四）15:00 UTC：[Loki workshop](/go/observabilitycon/loki-workshop-ama/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)
+- 10 月 27 日（周二）15:00 UTC：[Prometheus workshop](https://grafana.com/go/observabilitycon/hands-on-prometheus-workshop-ama/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)
+- 10 月 29 日（周四）15:00 UTC：[Loki workshop](https://grafana.com/go/observabilitycon/loki-workshop-ama/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)
 
-刚接触 Grafana、想要一节 101 入门课？我们还提供「Intro to Grafana」workshop。这是面向所有刚开始用 Grafana 的人的入门场，不需要任何开发或编码经验。课程只有一小时，人数不限。点[这里](/go/webinar/intro-to-grafana-workshop/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)注册。
+刚接触 Grafana、想要一节 101 入门课？我们还提供「Intro to Grafana」workshop。这是面向所有刚开始用 Grafana 的人的入门场，不需要任何开发或编码经验。课程只有一小时，人数不限。点[这里](https://grafana.com/go/webinar/intro-to-grafana-workshop/?pg=attending-grafana-observabilitycon-heres-what-you-need-to-know&plcmt=in-text)注册。
 
 > 💡 **译注**：为什么 Prometheus / Loki 的 workshop 要限名额，而「Intro to Grafana」不限？看主持人就明白了：前两场由项目维护者和解决方案工程师带着做，本质是小规模、能当场提问的动手环节，人一多就会退化成单向听讲，所以用名额换互动质量；入门场是面向零基础的纯讲解，多一个人只是多占一份带宽，不限人数反而更合理。
 

@@ -56,8 +56,7 @@
 
 下图对比这三条路径的取舍：
 
-{{< figure src="/images/posts/cncf/1049-kubernetes-for-databases-weighing-the-pros-and-cons/01-three-paths.svg"
-    caption="三条落地路径的取舍：易用性、成本与可控性构成三角，没有同时最优的选项；自建平台省下的是授权费，付出的是 operator 与监控体系的长期维护成本。" >}}
+![三条落地路径的取舍：易用性、成本与可控性构成三角，没有同时最优的选项；自建平台省下的是授权费，付出的是 operator 与监控体系的长期维护成本。](/images/posts/cncf/1049-kubernetes-for-databases-weighing-the-pros-and-cons/01-three-paths.svg)
 
 ## 数据库管理的未来
 

@@ -28,11 +28,11 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范](/docs/specs/otel/)
+##### [规范](https://opentelemetry.io/docs/specs/otel/)
 
 [版本 1.24](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.24.0) 包含 metrics 和 logs 方面的更新。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 [版本 0.84.0](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.84.0) 已发布，同时还有 0.83。
 
@@ -57,27 +57,27 @@
 - `postgresqlreceiver` 新增了 postgresql.temp_files 指标。
 - `receiver/azuremonitor` 为指标新增了 name、type 和 resource_group 等属性。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [版本 1.29](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.29.0) 包含 tracing 和 metrics 的 API 和 SDK 更新。请注意 `zpages` 扩展已被移除。
 
 [Java Instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.29.0) 包含对 Ktor 和 ElasticSearch Rest Client 的支持。
 
-#### [Python](/docs/languages/python/)
+#### [Python](https://opentelemetry.io/docs/languages/python/)
 
 [版本 1.20](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.20.0) 修改了 Prometheus exporter，将非单调 Sum 转换为 Gauge。
 
-#### [Go](/docs/languages/go/)
+#### [Go](https://opentelemetry.io/docs/languages/go/)
 
 [版本 1.17.0](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.17.0) 包含 API 和 SDK 的更新。亮点包括新增对指数直方图聚合（exponential histogram aggregation）的支持、对语义约定 1.21 的支持以及 bug 修复。请注意 Jaeger exporter 已被弃用，取而代之的是 OTLP exporter。
 
 > 💡 **译注**：指数直方图（Exponential Histogram）是一种高效的直方图聚合方式，相比传统固定边界直方图，它使用指数增长的桶边界，能在更低的内存开销下提供更高的分辨率，特别适合表示长尾延迟分布。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [版本 1.15.2](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.15.1) 修复了若干 bug。
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [版本 1.6.0-rc.1](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.6.0-rc.1) 已发布，带来 metrics 和 export 的小幅变更，以及 Log Bridge 的实验性实现。
 

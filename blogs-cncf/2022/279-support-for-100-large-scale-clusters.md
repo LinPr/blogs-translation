@@ -51,8 +51,7 @@ Karmada Controller Manager 运行各类 controller，这些 controller 监听 Ka
 
 下图示意控制面组件与成员集群之间的连接方式：
 
-{{< figure src="/images/posts/cncf/279-support-for-100-large-scale-clusters/01-karmada-arch.svg"
-    caption="Karmada 控制面继承 Kubernetes 的分层：apiserver 是唯一入口，etcd 存 API 对象，controller-manager 与 scheduler 通过 apiserver 读写并下发给成员集群。Push 模式由控制面直连成员集群 apiserver，Pull 模式则由成员侧的 karmada-agent 反向拉取。" >}}
+![Karmada 控制面继承 Kubernetes 的分层：apiserver 是唯一入口，etcd 存 API 对象，controller-manager 与 scheduler 通过 apiserver 读写并下发给成员集群。Push 模式由控制面直连成员集群 apiserver，Pull 模式则由成员侧的 karmada-agent 反向拉取。](/images/posts/cncf/279-support-for-100-large-scale-clusters/01-karmada-arch.svg)
 
 ## 多集群可扩展性的维度与阈值
 
@@ -318,8 +317,7 @@ Pull 模式下，控制面的主要资源消耗集中在 karmada-apiserver，而
 
 下图对比两种模式下控制面的压力落点：
 
-{{< figure src="/images/posts/cncf/279-support-for-100-large-scale-clusters/02-push-vs-pull.svg"
-    caption="Push 模式下控制面的压力集中在 karmada-controller-manager（它要替所有集群发请求）；Pull 模式下压力前移到 karmada-apiserver（每个 member 的 agent 各占一条长连接），因此两者的调优参数完全不同。" >}}
+![Push 模式下控制面的压力集中在 karmada-controller-manager（它要替所有集群发请求）；Pull 模式下压力前移到 karmada-apiserver（每个 member 的 agent 各占一条长连接），因此两者的调优参数完全不同。](/images/posts/cncf/279-support-for-100-large-scale-clusters/02-push-vs-pull.svg)
 
 ## 总结与展望
 

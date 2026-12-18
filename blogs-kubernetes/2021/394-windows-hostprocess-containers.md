@@ -36,17 +36,16 @@ Windows HostProcess 容器是用 Windows *Job Objects* 实现的，这与之前�
 
 HostProcess 容器与 Linux 特权容器支撑着相似的场景，但实现方式差异很大（命名不同正源于此）。HostProcess 容器有自己的一套 pod 安全策略。那些用于配置 Linux 特权容器的策略**不适用**于它。为 Windows 宿主机开启特权访问与 Linux 是完全不同的过程，因此两者在配置和能力上差异显著。下图说明了 Windows HostProcess 容器的整体架构：
 
-{{< figure src="/images/posts/kubernetes/394-windows-hostprocess-containers/01-hostprocess-arch.svg"
-    caption="HostProcess 容器跳过 server silo 隔离，与宿主机共享文件系统、网络与用户身份；同一 Job Object 内的所有进程随 init 进程一起退出。" >}}
+![HostProcess 容器跳过 server silo 隔离，与宿主机共享文件系统、网络与用户身份；同一 Job Object 内的所有进程随 init 进程一起退出。](/images/posts/kubernetes/394-windows-hostprocess-containers/01-hostprocess-arch.svg)
 
 ## 我该怎么用它？
 
-HostProcess 容器可以在 [HostProcess Pod](/docs/tasks/configure-pod-container/create-hostprocess-pod/) 中运行。在 Kubernetes 1.22 上启用该特性、使用 containerd 1.5.4 或更高版本的容器运行时，以及最新版本的 hcsshim，那么部署一个带有[正确 HostProcess 配置](/docs/tasks/configure-pod-container/create-hostprocess-pod/#before-you-begin)的 pod spec，就能运行 HostProcess 容器。想开始运行 Windows 容器，请参阅 [Windows in Kubernetes](/docs/setup/production-environment/windows/) 的通用指引。
+HostProcess 容器可以在 [HostProcess Pod](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/) 中运行。在 Kubernetes 1.22 上启用该特性、使用 containerd 1.5.4 或更高版本的容器运行时，以及最新版本的 hcsshim，那么部署一个带有[正确 HostProcess 配置](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/#before-you-begin)的 pod spec，就能运行 HostProcess 容器。想开始运行 Windows 容器，请参阅 [Windows in Kubernetes](https://kubernetes.io/docs/setup/production-environment/windows/) 的通用指引。
 
 ## 我能在哪里了解更多？
 
-- 动手实践 [Create a Windows HostProcess Pod](/docs/tasks/configure-pod-container/create-hostprocess-pod/)
-- 阅读 Kubernetes 的 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)
+- 动手实践 [Create a Windows HostProcess Pod](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)
+- 阅读 Kubernetes 的 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)
 - 阅读增强提案 [Windows Privileged Containers and Host Networking Mode](https://github.com/kubernetes/enhancements/tree/master/keps/sig-windows/1981-windows-privileged-container-support)（KEP-1981）
 
 ## 我该如何参与？

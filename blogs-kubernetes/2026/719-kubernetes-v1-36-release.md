@@ -69,15 +69,15 @@ Kubernetes v1.36 塞满了新特性与改进。以下是发布团队特别想强
 
 ### Alpha：Workload Aware Scheduling（WAS）系列特性
 
-此前，Kubernetes 调度器与 Job 控制器把 Pod 当作彼此独立的单位来管理，对复杂的分布式工作负载来说，这常常导致调度碎片化或资源浪费。Kubernetes v1.36 以 Alpha 形式引入一整套 Workload Aware Scheduling（WAS）特性，把 Job 控制器与修订后的 [Workload](/docs/concepts/workloads/workload-api/) API 原生集成，并新增解耦的 PodGroup API，从而把相关联的 Pod 当作单一逻辑实体对待。
+此前，Kubernetes 调度器与 Job 控制器把 Pod 当作彼此独立的单位来管理，对复杂的分布式工作负载来说，这常常导致调度碎片化或资源浪费。Kubernetes v1.36 以 Alpha 形式引入一整套 Workload Aware Scheduling（WAS）特性，把 Job 控制器与修订后的 [Workload](https://kubernetes.io/docs/concepts/workloads/workload-api/) API 原生集成，并新增解耦的 PodGroup API，从而把相关联的 Pod 当作单一逻辑实体对待。
 
-Kubernetes v1.35 已经通过「必须有一定数量的 Pod 可调度，才会把其中任何一个绑定到节点」的方式支持了 [gang scheduling](/docs/concepts/scheduling-eviction/gang-scheduling/)。v1.36 更进一步，引入新的 PodGroup 调度周期，以原子方式评估整个组：组内所有 Pod 一起绑定，或者一个都不绑。
+Kubernetes v1.35 已经通过「必须有一定数量的 Pod 可调度，才会把其中任何一个绑定到节点」的方式支持了 [gang scheduling](https://kubernetes.io/docs/concepts/scheduling-eviction/gang-scheduling/)。v1.36 更进一步，引入新的 PodGroup 调度周期，以原子方式评估整个组：组内所有 Pod 一起绑定，或者一个都不绑。
 
 这项工作横跨多个 KEP（包括 [#4671](https://kep.k8s.io/4671)、[#5547](https://kep.k8s.io/5547)、[#5832](https://kep.k8s.io/5832)、[#5732](https://kep.k8s.io/5732) 与 [#5710](https://kep.k8s.io/5710)），由 SIG Scheduling 与 SIG Apps 主导。
 
 下图对比了两代组调度语义的差别：
 
-{{< figure src="/images/posts/kubernetes/719-kubernetes-v1-36-release/01-was-podgroup.svg" caption="v1.35 的 gang scheduling 用 minMember 门槛近似「整组可跑」，v1.36 的 PodGroup 调度周期改为原子评估：全组一起绑定或一个都不绑。" >}}
+![v1.35 的 gang scheduling 用 minMember 门槛近似「整组可跑」，v1.36 的 PodGroup 调度周期改为原子评估：全组一起绑定或一个都不绑。](/images/posts/kubernetes/719-kubernetes-v1-36-release/01-was-podgroup.svg)
 
 ## 晋级 Stable 的特性
 
@@ -117,7 +117,7 @@ Kubernetes v1.35 已经通过「必须有一定数量的 Pod 可调度，才会�
 
 ### Mutating admission policies
 
-随着 [MutatingAdmissionPolicies](/docs/reference/access-authn-authz/mutating-admission-policy/) 晋级 Stable，声明式集群管理在 Kubernetes v1.36 中达到了新的精巧程度。这一里程碑提供了传统 webhook 的原生、高性能替代方案：允许管理员使用 Common Expression Language（CEL）在 API server 内直接定义资源变更，对许多常见用例而言彻底不再需要外部基础设施。
+随着 [MutatingAdmissionPolicies](https://kubernetes.io/docs/reference/access-authn-authz/mutating-admission-policy/) 晋级 Stable，声明式集群管理在 Kubernetes v1.36 中达到了新的精巧程度。这一里程碑提供了传统 webhook 的原生、高性能替代方案：允许管理员使用 Common Expression Language（CEL）在 API server 内直接定义资源变更，对许多常见用例而言彻底不再需要外部基础设施。
 
 现在，集群运维者可以修改进入的请求，而无需承担第三方准入 webhook 带来的延迟与运维复杂度。通过把变更逻辑移入声明式、带版本号的策略，组织可以获得更可预测的集群行为、更低的网络开销，以及长期 API 稳定性保证下的更坚固安全模型。
 
@@ -219,15 +219,15 @@ Kubernetes 控制器中的 staleness 是一个影响众多控制器、会隐性�
 
 ### DRA 中的 Beta 特性
 
-随着若干核心特性晋级 Beta 并默认启用，[Dynamic Resource Allocation（DRA）](/docs/concepts/resource-management/dynamic-resource-allocation/)框架在 Kubernetes v1.36 中到达又一个成熟里程碑。这一转变让 DRA 超越基础分配：[分区设备](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)与[可消费容量](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity)晋级，允许对 GPU 之类的硬件做更细粒度的共享；而[设备污点与容忍](/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations)确保专用资源只被合适的工作负载使用。
+随着若干核心特性晋级 Beta 并默认启用，[Dynamic Resource Allocation（DRA）](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)框架在 Kubernetes v1.36 中到达又一个成熟里程碑。这一转变让 DRA 超越基础分配：[分区设备](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices)与[可消费容量](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#consumable-capacity)晋级，允许对 GPU 之类的硬件做更细粒度的共享；而[设备污点与容忍](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations)确保专用资源只被合适的工作负载使用。
 
-现在，用户通过 [ResourceClaim 设备状态](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status)以及在 Pod 调度前确保设备挂载的能力，获得更可靠、更可观测的资源生命周期。把这些特性与[扩展资源](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource)支持集成后，Kubernetes 为遗留的 device plugin 体系提供了健壮的生产可用替代方案，使复杂的 AI 与 HPC 工作负载能够以前所未有的精度与操作安全性管理硬件。
+现在，用户通过 [ResourceClaim 设备状态](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resourceclaim-device-status)以及在 Pod 调度前确保设备挂载的能力，获得更可靠、更可观测的资源生命周期。把这些特性与[扩展资源](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource)支持集成后，Kubernetes 为遗留的 device plugin 体系提供了健壮的生产可用替代方案，使复杂的 AI 与 HPC 工作负载能够以前所未有的精度与操作安全性管理硬件。
 
 这项工作横跨多个 KEP（包括 [#5004](https://kep.k8s.io/5004)、[#4817](https://kep.k8s.io/4817)、[#5055](https://kep.k8s.io/5055)、[#5075](https://kep.k8s.io/5075)、[#4815](https://kep.k8s.io/4815) 与 [#5007](https://kep.k8s.io/issues/5007)），由 SIG Scheduling 与 SIG Node 主导。
 
 ### Kubernetes 组件的 Statusz
 
-在 Kubernetes v1.36 中，核心 Kubernetes 组件的 `ComponentStatusz` 特性门控晋级 Beta，提供（默认启用的）`/statusz` 端点，暴露每个组件实时的构建与版本细节。这个低开销的 [z-page](/docs/reference/instrumentation/zpages/) 暴露启动时间、uptime、Go 版本、二进制版本、仿真版本与最小兼容版本等信息，使运维者与开发者能快速看清到底跑着什么，而不必翻日志或配置。
+在 Kubernetes v1.36 中，核心 Kubernetes 组件的 `ComponentStatusz` 特性门控晋级 Beta，提供（默认启用的）`/statusz` 端点，暴露每个组件实时的构建与版本细节。这个低开销的 [z-page](https://kubernetes.io/docs/reference/instrumentation/zpages/) 暴露启动时间、uptime、Go 版本、二进制版本、仿真版本与最小兼容版本等信息，使运维者与开发者能快速看清到底跑着什么，而不必翻日志或配置。
 
 该端点默认提供人类可读的文本视图，另有一个带版本号的结构化 API（`config.k8s.io/v1beta1`），可经显式内容协商以 JSON、YAML 或 CBOR 做程序化访问。访问权限授予 `system:monitoring` 组，与既有的健康与指标端点保护方式保持一致，避免暴露敏感数据。
 
@@ -275,7 +275,7 @@ Kubernetes 现在在 Linux cgroup v2 节点上增强了内存 QoS，提供了更
 
 从历史上看，Dynamic Resource Allocation（DRA）框架缺乏与高层控制器的无缝集成，对设备特定的元数据或可用性的可见性也有限。Kubernetes v1.36 以 Alpha 形式引入一波 DRA 增强，包括为工作负载提供原生 ResourceClaim 支持，以及 DRA native resources，把 DRA 的灵活性带给 CPU 管理。
 
-现在，用户可以利用 [downward API](/docs/concepts/workloads/pods/downward-api/) 把复杂的资源属性直接暴露给容器，并从改进的资源可用性可见性中受益，获得更可预测的调度。这些更新，加上对设备属性中 list 类型的支持，把 DRA 从一个底层原语转变为能够应对现代 AI 与高性能计算（HPC）栈复杂网络与算力需求的健壮系统。
+现在，用户可以利用 [downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) 把复杂的资源属性直接暴露给容器，并从改进的资源可用性可见性中受益，获得更可预测的调度。这些更新，加上对设备属性中 list 类型的支持，把 DRA 从一个底层原语转变为能够应对现代 AI 与高性能计算（HPC）栈复杂网络与算力需求的健壮系统。
 
 这项工作横跨多个 KEP（包括 [#5729](https://kep.k8s.io/5729)、[#5304](https://kep.k8s.io/5304)、[#5517](https://kep.k8s.io/5517)、[#5677](https://kep.k8s.io/5677) 与 [#5491](https://kep.k8s.io/5491)），由 SIG Scheduling 与 SIG Node 主导。
 
@@ -309,7 +309,7 @@ Kubernetes 现在在 Linux cgroup v2 节点上增强了内存 QoS，提供了更
 
 为优先保障生态的安全与可靠，Kubernetes SIG Network 与 Security Response Committee 已于 2026 年 3 月 24 日让 Ingress NGINX 退役。自该日起，不再有新版本、不再有 bug 修复，也不再有针对新发现安全漏洞的更新。既有的 Ingress NGINX 部署将继续工作，Helm chart 与容器镜像等安装制品也仍然可用。
 
-完整细节请参阅[官方退役公告](/blog/2025/11/11/ingress-nginx-retirement/)。
+完整细节请参阅[官方退役公告](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 
 ### 更快的卷 SELinux 标签（GA）
 
@@ -319,7 +319,7 @@ Kubernetes v1.36 让 SELinux 卷挂载改进正式可用。该变更用 `mount -
 
 不过，我们预计该特性会在未来的 Kubernetes 版本中带来破坏性变更的风险，可能是由于在同一节点上让特权与非特权 Pod 共享同一个卷。开发者有责任为 Pod 设置 `seLinuxChangePolicy` 字段与 SELinux 卷标签。无论你是在写 Deployment、StatefulSet、DaemonSet，还是包含 Pod 模板的自定义资源，对这些设置掉以轻心都可能导致一系列问题，例如 Pod 共享卷时无法正确启动。
 
-Kubernetes v1.36 是审计集群的理想版本。了解更多请参阅博客 [SELinux 卷标签变更进入 GA（以及可能在 v1.37 带来的影响）](/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
+Kubernetes v1.36 是审计集群的理想版本。了解更多请参阅博客 [SELinux 卷标签变更进入 GA（以及可能在 v1.37 带来的影响）](https://kubernetes.io/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
 
 关于该增强的更多细节，请参阅 [KEP-1710：加速递归 SELinux 标签变更](https://kep.k8s.io/1710)。
 
@@ -360,7 +360,7 @@ Kubernetes v1.36 是审计集群的理想版本。了解更多请参阅博客 [S
 
 如果你的 Service 仍依赖 `externalIPs`，可以考虑改用 LoadBalancer service 做云上托管入口、用 NodePort 做简单端口暴露，或使用 [Gateway API](https://gateway-api.sigs.k8s.io/) 以更灵活、更安全地处理外部流量。
 
-关于该字段及其弃用的更多细节，请参阅 [External IPs](/docs/concepts/services-networking/service/#external-ips)，或阅读 [KEP-5707：弃用 service.spec.externalIPs](https://kep.k8s.io/5707)。
+关于该字段及其弃用的更多细节，请参阅 [External IPs](https://kubernetes.io/docs/concepts/services-networking/service/#external-ips)，或阅读 [KEP-5707：弃用 service.spec.externalIPs](https://kep.k8s.io/5707)。
 
 ### 移除 `gitRepo` 卷驱动
 

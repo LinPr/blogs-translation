@@ -23,7 +23,7 @@
 
 ## v6.1 稳定版发布了！
 
-距离 GrafanaCon 上 Grafana 6.0 大版本发布的热闹场面已经过去几周，这意味着又一个 Grafana 版本该来了。Grafana 6.1 在权限系统上做了迭代，让团队能更自治。它还带来一项 [Prometheus](/oss/prometheus/?pg=grafana-v6-1-released&plcmt=in-text) 相关的特性，让仪表盘可以支持更具探索性的工作流。
+距离 GrafanaCon 上 Grafana 6.0 大版本发布的热闹场面已经过去几周，这意味着又一个 Grafana 版本该来了。Grafana 6.1 在权限系统上做了迭代，让团队能更自治。它还带来一项 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-v6-1-released&plcmt=in-text) 相关的特性，让仪表盘可以支持更具探索性的工作流。
 
 ## Grafana v6.1 的新内容
 
@@ -49,7 +49,7 @@ ad hoc 过滤特性让你可以即时创建新的 key/value 过滤条件，键�
 
 我们认为这更符合 Grafana 的理念，因为它能让团队更自治。如果社区反馈正面，这个选项将被永久保留，所以请到 [GitHub 上的 issue](https://github.com/grafana/grafana/issues/15590) 告诉我们你的想法。
 
-要开启该特性，请在你的 Grafana ini 文件的 `users` 段里加上下面这个[配置项](/docs/installation/configuration/?pg=grafana-v6-1-released&plcmt=in-text#editors-can-admin)，然后重启 Grafana 服务器：
+要开启该特性，请在你的 Grafana ini 文件的 `users` 段里加上下面这个[配置项](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-1-released&plcmt=in-text#editors-can-admin)，然后重启 Grafana 服务器：
 
 ```
 [users]
@@ -60,7 +60,7 @@ editors_can_admin = true
 
 ### 在 API 中列出与吊销用户认证 token
 
-作为「让你列出某用户已登录的设备/会话、并从 Grafana UI 上登出这些设备」这一特性的第一步，我们为 [API 增加了列出与吊销用户认证 token 的支持](/docs/http_api/admin/?pg=grafana-v6-1-released&plcmt=in-text#auth-tokens-for-user)。
+作为「让你列出某用户已登录的设备/会话、并从 Grafana UI 上登出这些设备」这一特性的第一步，我们为 [API 增加了列出与吊销用户认证 token 的支持](https://grafana.com/docs/http_api/admin/?pg=grafana-v6-1-released&plcmt=in-text#auth-tokens-for-user)。
 
 ### 小特性与修复
 
@@ -80,7 +80,7 @@ editors_can_admin = true
 
 ## 下载
 
-前往[下载页](/grafana/download?utm_source=blog&utm_campaign=v61&pg=grafana-v6-1-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v61&pg=grafana-v6-1-released&plcmt=in-text)获取下载链接与说明。
 
 ## 致谢
 

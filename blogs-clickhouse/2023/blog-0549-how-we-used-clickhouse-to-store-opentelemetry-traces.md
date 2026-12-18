@@ -32,7 +32,7 @@
 
 一开始，我们想用 S3 和 Athena。我们 fork 了 OpenTelemetry collector，让它直接把 Parquet 文件写到 S3，并把非常常见的 span 属性（比如 tenant 和 user ID）加成额外列以便高效查询。但尽管 Athena 能查询海量数据，它有 2–3 秒的固定启动延迟。这对最简单的查询来说也很烦人，比如我们只按 ID 查找 trace，或者做简单的切片聚合。另外为了效率，Parquet 文件是每 60 秒生成一次的。Athena 的性能会随生成文件的数量下降，而且最终拿到的数据仍然有延迟。意识到 Athena 可能不是最佳前进方向后，我们决定试试 ClickHouse。当时 [OpenTelemetry contrib 仓库](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/clickhouseexporter)里已经有可用的 exporter 了。虽然它还处于 alpha 状态，但自我们 3 个月前实施以来，没有遇到过任何问题。
 
-{{< figure src="/images/posts/clickhouse/blog-0549-how-we-used-clickhouse-to-store-opentelemetry-traces/01-flow.svg" caption="为什么放弃 S3+Athena：同一批 trace 既可落成每分钟一个的 Parquet 文件再等 Athena 冷启动，也可由 ClickHouse exporter 直接写入本地表立即可查——省掉的不是存储，而是那条 2–3 秒的固定等待。" >}}
+![为什么放弃 S3+Athena：同一批 trace 既可落成每分钟一个的 Parquet 文件再等 Athena 冷启动，也可由 ClickHouse exporter 直接写入本地表立即可查——省掉的不是存储，而是那条 2–3 秒的固定等待。](/images/posts/clickhouse/blog-0549-how-we-used-clickhouse-to-store-opentelemetry-traces/01-flow.svg)
 
 ## 存储与压缩
 

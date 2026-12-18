@@ -60,8 +60,7 @@ Helm 的适应速度不够快。这种迟缓导致了贡献者的摩擦，Helm �
 
 这三个里程碑排在同一条时间轴上：
 
-{{< figure src="/images/posts/cncf/1103-a-new-era-for-helm/01-timeline.svg"
-    caption="把大会日期当锚点：换血赶在 KubeCon NA '24 前完成，v4 开发同年 11 月开放，发布锚定次年大会，中间正好一年。" >}}
+![把大会日期当锚点：换血赶在 KubeCon NA '24 前完成，v4 开发同年 11 月开放，发布锚定次年大会，中间正好一年。](/images/posts/cncf/1103-a-new-era-for-helm/01-timeline.svg)
 
 ## 活动策略
 

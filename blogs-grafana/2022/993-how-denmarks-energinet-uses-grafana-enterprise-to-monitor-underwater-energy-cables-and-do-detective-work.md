@@ -21,16 +21,15 @@
 
 这条链路从场站数据出发，最终落到一次索赔：
 
-{{< figure src="/images/posts/grafana/993-how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work/01-flow.svg"
-    caption="Energinet 的监控链路：10–15 个数据源的指标汇入 Grafana Enterprise，告警把工程师叫到现场，再用 geomap 与历史数据交叉比对完成溯源。" >}}
+![Energinet 的监控链路：10–15 个数据源的指标汇入 Grafana Enterprise，告警把工程师叫到现场，再用 geomap 与历史数据交叉比对完成溯源。](/images/posts/grafana/993-how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work/01-flow.svg)
 
 如果一条穿过丹麦周边海域的电力电缆被过路船只撞坏，它会发出声音吗？
 
-会……那是 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 告警在 [Energinet](https://energinet.dk/) 办公室里响起的提示音。Energinet 是一家独立的公共企业，归丹麦气候、能源与公用事业部所有。
+会……那是 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 告警在 [Energinet](https://energinet.dk/) 办公室里响起的提示音。Energinet 是一家独立的公共企业，归丹麦气候、能源与公用事业部所有。
 
 这家公司维护着穿越北海、波罗的海以及斯卡格拉克海峡（丹麦、瑞典、挪威之间的海峡）的高压变电站与电缆。对 Energinet 的资产应急（Asset Preparedness）团队来说，持续掌握数据、确保一切正常运行至关重要——既要能察觉问题，也要知道问题的成因。毕竟，只要有一套系统停摆，公司的收入也会随之减少。Energinet 资产应急部门的电气工程师 Henrik Roland Hansen 说：「我们对保护自己的资产、以及在有人损坏电缆时提供证据，有着很强的诉求。」
 
-Hansen 所在的团队负责管理和修复系统中的故障，并尽量缩短停电时间。自 2022 年初以来，帮助他们做到这一点的是一个监控工具：[Grafana Enterprise](/products/enterprise/?pg=how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work&plcmt=in-text)。
+Hansen 所在的团队负责管理和修复系统中的故障，并尽量缩短停电时间。自 2022 年初以来，帮助他们做到这一点的是一个监控工具：[Grafana Enterprise](https://grafana.com/products/enterprise/?pg=how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work&plcmt=in-text)。
 
 能够按公司的具体需求搭建告警和定制化的监控方案，「让我们离自己的设备更近了」，他说。
 
@@ -44,7 +43,7 @@ Hansen 所在的团队负责管理和修复系统中的故障，并尽量缩短�
 
 告警能力让 Hansen 的团队能在问题演变成大故障之前就发现它。「我们发现过油缆的泄漏，因为我们在 Grafana 里看到一个油罐的液位在快速下降。」他回忆道。
 
-Grafana 的 [geomap](/docs/grafana/latest/visualizations/geomap/?pg=how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work&plcmt=in-text) 面板是他在这套仪表盘上最喜欢的功能之一。「我把它做成了显示电缆和保护区的地图。」他说。当 Energinet 收到电缆故障告警后，Hansen 的团队就开始他们的侦探工作。通过分析他们在 Grafana 里监控的数据，他们可以判断故障是由内部原因造成的，还是——比如——某艘船的锚或渔具撞上了电缆。
+Grafana 的 [geomap](https://grafana.com/docs/grafana/latest/visualizations/geomap/?pg=how-denmarks-energinet-uses-grafana-enterprise-to-monitor-underwater-energy-cables-and-do-detective-work&plcmt=in-text) 面板是他在这套仪表盘上最喜欢的功能之一。「我把它做成了显示电缆和保护区的地图。」他说。当 Energinet 收到电缆故障告警后，Hansen 的团队就开始他们的侦探工作。通过分析他们在 Grafana 里监控的数据，他们可以判断故障是由内部原因造成的，还是——比如——某艘船的锚或渔具撞上了电缆。
 
 团队能精确定位船舶的位置，并与该位置的历史数据交叉比对。这些年来，他们已经抓到好几艘拖锚船和渔船撞击、损坏电缆。责任方被判定负有责任，必须赔偿损失，金额可能高达数百万。
 
@@ -56,7 +55,7 @@ Energinet 刚上 Grafana 时，大约有 30 人在用。目前公司约有 120 �
 
 他唯一不愿想象的是那样一个未来：没有 Grafana，又回到电子表格：「我和同事们会哭的。」
 
-*想进一步了解 Energinet 如何使用 Grafana Enterprise，请阅读他们的* *[完整成功案例](/success/energinet/?pg=blog&plcmt=body-txt)**。*
+*想进一步了解 Energinet 如何使用 Grafana Enterprise，请阅读他们的* *[完整成功案例](https://grafana.com/success/energinet/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

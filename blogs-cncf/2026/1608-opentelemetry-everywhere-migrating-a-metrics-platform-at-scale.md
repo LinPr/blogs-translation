@@ -38,8 +38,7 @@ gostatsd 为我们服务了很多很多年。但在过去几年里，社区持�
 
 随之而来的是两件事。我们在四个阶段（采集、摄取、聚合、转发）各放了一个目的明确的 OTel Collector 发行版，这样改任何一段都不会碰到其他段。我们还让采集侧同时会说 StatsD 和 OTLP：在我们能开始之前，谁都不需要把 StatsD 客户端换成 OTel SDK。有个便利之处是 OTel Collector 在 Atlassian 内部并不新：tracing 团队已经把它当作流水线核心和主机指标 sidecar 跑了好几年，所以「它在我们的规模上是否生产可用」这个问题早就有人答过了。
 
-{{< figure src="/images/posts/cncf/1608-opentelemetry-everywhere-migrating-a-metrics-platform-at-scale/01-pipeline.svg"
-    caption="四个阶段各是一个专用 OTel Collector 发行版：采集侧同时接受 StatsD 与 OTLP，摄取层按 streamID 一致性哈希，聚合层把 4.8B 点/分压到 220M 点/分，转发层 fan-out 到多个后端。" >}}
+![四个阶段各是一个专用 OTel Collector 发行版：采集侧同时接受 StatsD 与 OTLP，摄取层按 streamID 一致性哈希，聚合层把 4.8B 点/分压到 220M 点/分，转发层 fan-out 到多个后端。](/images/posts/cncf/1608-opentelemetry-everywhere-migrating-a-metrics-platform-at-scale/01-pipeline.svg)
 
 ## 我们到底建了什么
 
@@ -51,8 +50,7 @@ gostatsd 为我们服务了很多很多年。但在过去几年里，社区持�
 
 改动之后的景象：每个分片的 CPU 从「几根很高的柱子和一堆闲置副本」变成了平坦均匀的分布。负载均匀意味着更紧的自动扩缩区间、真正能在非高峰缩容，以及再也不会有热分片导致的告警了。
 
-{{< figure src="/images/posts/cncf/1608-opentelemetry-everywhere-migrating-a-metrics-platform-at-scale/02-shard-routing.svg"
-    caption="路由粒度的差别：按 service 哈希时大服务把整台分片压垮，按 streamID 哈希时以时间序列为单位打散，同时仍满足「同序列固定落同一分片」这一有状态聚合的前提。" >}}
+![路由粒度的差别：按 service 哈希时大服务把整台分片压垮，按 streamID 哈希时以时间序列为单位打散，同时仍满足「同序列固定落同一分片」这一有状态聚合的前提。](/images/posts/cncf/1608-opentelemetry-everywhere-migrating-a-metrics-platform-at-scale/02-shard-routing.svg)
 
 **聚合（Aggregation）。** 这是让数字变得可负担的那一段：我们每分钟接收约 48 亿个数据点，落库约 2.2 亿个，大致压缩 96%。我们的指标大多是 delta temporality，而上游没有任何东西按用户期待的方式聚合 delta，所以我们自己写了一个 delta 聚合处理器，并[以 atlassian-labs 名义开源](https://github.com/atlassian-labs)。同样的流量，聚合层现在只用大约一半的 CPU（聚合器不再解析 gostatsd，负载更均匀，还继承了社区的调优成果）。
 

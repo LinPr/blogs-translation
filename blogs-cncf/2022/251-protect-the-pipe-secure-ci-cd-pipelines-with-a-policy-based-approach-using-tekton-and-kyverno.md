@@ -145,8 +145,7 @@ spec:
 
 下图概括了这些策略在流水线生命周期中的作用位置：
 
-{{< figure src="/images/posts/cncf/251-protect-the-pipe-secure-ci-cd-pipelines-with-a-policy-based-approach-using-tekton-and-kyverno/01-guardrail-flow.svg"
-    caption="策略化的防护链：PipelineRun 在准入阶段被 Kyverno 拦下校验签名与上下文，执行阶段由 securityContext 约束收敛权限，最后由 Tekton Chains 生成可在部署时验证的 provenance。" >}}
+![策略化的防护链：PipelineRun 在准入阶段被 Kyverno 拦下校验签名与上下文，执行阶段由 securityContext 约束收敛权限，最后由 Tekton Chains 生成可在部署时验证的 provenance。](/images/posts/cncf/251-protect-the-pipe-secure-ci-cd-pipelines-with-a-policy-based-approach-using-tekton-and-kyverno/01-guardrail-flow.svg)
 
 ## 结论
 

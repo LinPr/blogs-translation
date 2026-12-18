@@ -21,11 +21,11 @@ Windows 被开发者、企业和个人广泛使用。这个操作系统以适应
 
 ---
 
-考虑到它如此普及，我们的 [Windows 集成](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-windows-exporter/?pg=blog&plcmt=body-txt)成为最受欢迎的 [Grafana Cloud 解决方案](/solutions/?pg=blog&plcmt=body-txt)之一 —— 通过预置 dashboard、指标与告警来监控第三方软件 —— 一点也不意外。也正因如此，我们很高兴宣布最近的增强，进一步提升了 Windows 集成在 Grafana Cloud 中的实用性！
+考虑到它如此普及，我们的 [Windows 集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-windows-exporter/?pg=blog&plcmt=body-txt)成为最受欢迎的 [Grafana Cloud 解决方案](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)之一 —— 通过预置 dashboard、指标与告警来监控第三方软件 —— 一点也不意外。也正因如此，我们很高兴宣布最近的增强，进一步提升了 Windows 集成在 Grafana Cloud 中的实用性！
 
 这些更新让 Grafana Cloud 的 Windows 集成更全面、更易用，满足不同环境下用户的多样需求，包括需要同时管理 Linux 与 Windows 的环境。以下是关键改进速览：
 
-- **与 Linux 监控对齐。** 我们把 Windows dashboard 的风格与体验同 [Linux 集成](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-linux-node/?pg=blog&plcmt=body-txt)所用的保持一致。
+- **与 Linux 监控对齐。** 我们把 Windows dashboard 的风格与体验同 [Linux 集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-linux-node/?pg=blog&plcmt=body-txt)所用的保持一致。
 - **三层视图。** 用新的 dashboard 类型监控 Windows 节点：机群视图（fleet view）、单节点概览、以及高级下钻。
 - **增强导航。** 用数据链接在不同 dashboard 之间更顺畅地切换。
 - **新增告警。** 通过追踪高资源占用或其他问题，更好地控制 Windows 实例。
@@ -37,7 +37,7 @@ Windows 被开发者、企业和个人广泛使用。这个操作系统以适应
 
 我们相信[监控即代码（monitoring-as-code）](https://thenewstack.io/monitoring-as-code-what-it-is-and-why-you-need-it/)是构建现代可观测系统的正确方式。因此我们用最近重构的 Jsonnet 库 [Grafonnet](https://grafana.github.io/grafonnet/index.html) 这类工具来构建集成 dashboard。Jsonnet 的灵活性与 Grafonnet 对 Grafana schema 版本 10 及以上的完整支持，让我们能在其上构建自己的辅助库，例如 [commonlib](https://jsonnet.org/)或 [logs-lib](https://github.com/grafana/jsonnet-libs/tree/master/logs-lib)。
 
-但这对我们的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用户意味着什么？简单说，有了新的工具栈，我们可以把 dashboard 的不同部分模块化 —— 比如常用 panel —— 在一处定义，在多处复用。这意味着我们能轻松提供具有统一风格与用户体验的 dashboard 与集成。
+但这对我们的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用户意味着什么？简单说，有了新的工具栈，我们可以把 dashboard 的不同部分模块化 —— 比如常用 panel —— 在一处定义，在多处复用。这意味着我们能轻松提供具有统一风格与用户体验的 dashboard 与集成。
 
 这正是这里发生的事：Linux 与 Windows 集成的 dashboard 布局与 panel 风格尽可能保持一致。例如，下面是 Linux 集成的概览 dashboard：
 
@@ -81,11 +81,11 @@ Windows 被开发者、企业和个人广泛使用。这个操作系统以适应
 
 ## 新增告警
 
-对于大规模的 Windows 机群，新的机群视图配合告警，在监控与处理潜在问题方面发挥关键作用。本次更新包含[三个新增告警](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-windows-exporter/?pg=blog&plcmt=body-txt#alerts)，用于追踪实例的高资源占用或其他问题。例如 `WindowsNTPTimeOffset` 告警可以帮你发现系统时钟同步的延迟与失败。
+对于大规模的 Windows 机群，新的机群视图配合告警，在监控与处理潜在问题方面发挥关键作用。本次更新包含[三个新增告警](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-windows-exporter/?pg=blog&plcmt=body-txt#alerts)，用于追踪实例的高资源占用或其他问题。例如 `WindowsNTPTimeOffset` 告警可以帮你发现系统时钟同步的延迟与失败。
 
 ## 用 Grafana annotation 关联事件与指标
 
-正如我们在 Linux 集成的[博文](/blog/2023/05/16/monitor-linux-with-ease-the-grafana-cloud-integration-gets-a-major-update/?pg=blog&plcmt=body-txt)中指出的，事件可以是可观测性战略中的重要信号，而 [Grafana annotation](/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=blog&plcmt=body-txt)非常适合可视化关键事件并将它们与指标趋势关联。
+正如我们在 Linux 集成的[博文](https://grafana.com/blog/2023/05/16/monitor-linux-with-ease-the-grafana-cloud-integration-gets-a-major-update/?pg=blog&plcmt=body-txt)中指出的，事件可以是可观测性战略中的重要信号，而 [Grafana annotation](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations/?pg=blog&plcmt=body-txt)非常适合可视化关键事件并将它们与指标趋势关联。
 
 在本次更新中，我们加入了三类事件作为 annotation：系统重启、日志中的严重事件、以及 Windows 服务失败。
 
@@ -127,7 +127,7 @@ Windows 被开发者、企业和个人广泛使用。这个操作系统以适应
 
 > 💡 **译注**：这里说的「与 Linux 集成对齐」不只是视觉统一，背后是 Jsonnet 层面的复用 —— panel 定义在 commonlib 里一份，Linux 与 Windows 两个集成都从同一份代码生成，因此字段名、阈值、单位、颜色映射天然一致。这也意味着两边的改进会同时受益：修一个 panel，两个集成一起修。
 
-*Grafana Cloud 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

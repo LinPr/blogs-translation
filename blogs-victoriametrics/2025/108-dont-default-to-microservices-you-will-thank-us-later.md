@@ -95,7 +95,7 @@ Prometheus 不提供集群，但他们没有隐瞒这个事实。这是一个有
 
 要让这一策略完整体现在客户使用并伴随产品成长的方式上，还有工作要做。迁移到集群版所需步骤比我们希望的多，而我们至今没能简化这个流程，因为在不破坏向后兼容的前提下几乎不可能改变数据布局。
 
-不过，当我们在 2024 年 11 月宣布 [VictoriaLogs 正式可用](/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)时，我们得以把这一教训落到实处。只要你准备好扩容，VictoriaLogs 就会在单节点版与即将到来的集群版之间提供无缝迁移。
+不过，当我们在 2024 年 11 月宣布 [VictoriaLogs 正式可用](https://victoriametrics.com/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)时，我们得以把这一教训落到实处。只要你准备好扩容，VictoriaLogs 就会在单节点版与即将到来的集群版之间提供无缝迁移。
 
 ## 为真实理由上集群，而不是理论理由
 
@@ -134,14 +134,14 @@ Prometheus 不提供集群，但他们没有隐瞒这个事实。这是一个有
 
 > 💡 **译注**：文中反复出现的「复杂度成本」（complexity cost）指的是分布式系统相对单体额外付出的代价：网络往返与序列化/反序列化的 CPU、跨节点一致性协议、部分失败（partial failure）的处理、可观测性与排障难度、部署与配置的运维负担等。这些成本在你真正需要横向扩展之前就已经开始支付，而且会随组件数量复利增长。所以作者的主张不是「永远别用微服务」，而是「让规模需求来触发架构演进」，而不是让对规模的想象来触发。
 
-- [monitoring](/blog/tags/monitoring/)
-- [microservices](/blog/tags/microservices/)
-- [monoliths](/blog/tags/monoliths/)
-- [clustering](/blog/tags/clustering/)
-- [open source](/blog/tags/open-source/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [prometheus](/blog/tags/prometheus/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [microservices](https://victoriametrics.com/blog/tags/microservices/)
+- [monoliths](https://victoriametrics.com/blog/tags/monoliths/)
+- [clustering](https://victoriametrics.com/blog/tags/clustering/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
 
 ---
 

@@ -21,9 +21,9 @@ Grafana Labs 内部原本就有一档由文化副总裁 Matt Toback 主持的播
 
 ---
 
-在 Grafana Labs，我们经常谈「大帐篷」（the big tent）——不是因为我们痴迷露营（不过谁不喜欢一堆好篝火呢？），而是因为我们相信：无论数据存在哪里，你都应该能访问它；并且应该由你选择最适合自己可观测性策略的工具。这也是为什么今天的 [Grafana](/oss/?pg=blog&plcmt=body-txt) 能与[100 多个数据源](/grafana/plugins/?pg=blog&plcmt=body-txt)互通。
+在 Grafana Labs，我们经常谈「大帐篷」（the big tent）——不是因为我们痴迷露营（不过谁不喜欢一堆好篝火呢？），而是因为我们相信：无论数据存在哪里，你都应该能访问它；并且应该由你选择最适合自己可观测性策略的工具。这也是为什么今天的 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 能与[100 多个数据源](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)互通。
 
-这些年来，随着 Grafana Labs 快速扩张，我们的目录里加入了更多[开源工具](/oss/?pg=blog&plcmt=body-txt)、[数据源](/grafana/plugins/?pg=blog&plcmt=body-txt)和[服务](/products/cloud/?pg=welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability&plcmt=in-text)，我们做了一档内部播客，由文化副总裁 Matt Toback 主持，邀请公司内部一些了不起的同事聊开源、可观测性，以及我们如何用「大帐篷」哲学来对待这两者。
+这些年来，随着 Grafana Labs 快速扩张，我们的目录里加入了更多[开源工具](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[数据源](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)和[服务](https://grafana.com/products/cloud/?pg=welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability&plcmt=in-text)，我们做了一档内部播客，由文化副总裁 Matt Toback 主持，邀请公司内部一些了不起的同事聊开源、可观测性，以及我们如何用「大帐篷」哲学来对待这两者。
 
 很快我们就觉得，是时候把这场对话开放给更大的社区了。所以我们很高兴邀请所有人走进 [「Grafana's Big Tent」](https://bigtent.fm/)——一档聊人、社区、技术与可观测性周边工具的新播客。
 

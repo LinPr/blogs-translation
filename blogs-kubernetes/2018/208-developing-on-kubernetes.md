@@ -31,12 +31,11 @@
 
 作为开发者，你需要考虑两件事：你开发时对着的那个 Kubernetes 集群跑在哪，以及你的开发环境放在哪。从概念上分，有四种开发模式：
 
-{{< figure src="/images/posts/kubernetes/208-developing-on-kubernetes/01-dev-four-modes.svg"
-    caption="四种开发模式：离线（代码与集群都在本地）、代理（代码在本地，经代理接进远端集群）、实时（构建/部署到远端集群）、纯在线（开发环境与集群都在远端）。" >}}
+![四种开发模式：离线（代码与集群都在本地）、代理（代码在本地，经代理接进远端集群）、实时（构建/部署到远端集群）、纯在线（开发环境与集群都在远端）。](/images/posts/kubernetes/208-developing-on-kubernetes/01-dev-four-modes.svg)
 
 不少工具支持纯离线开发，包括 Minikube、Docker for Mac/Windows、Minishift，以及下面我们会详细讨论的那些。有时，比如在微服务环境里某些微服务已经跑在集群中了，那么代理式配置（把流量转发进集群、也从集群转发出来）会更合适，Telepresence 就是这一类工具的例子。实时（live）模式本质上是指你对着远端集群做构建和/或部署；而纯在线模式则是开发环境和集群都在远端，例如 [Eclipse Che](https://www.eclipse.org/che/docs/che-7/introduction-to-eclipse-che/) 或 [Cloud 9](https://github.com/errordeveloper/k9c) 就是这种情况。现在我们仔细看看离线开发的基础：在本地跑 Kubernetes。
 
-[Minikube](/docs/getting-started-guides/minikube/) 是那些倾向于在本地 VM 里跑 Kubernetes 的人的热门选择。更近一些，Docker for [Mac](https://docs.docker.com/docker-for-mac/kubernetes/) 和 [Windows](https://docs.docker.com/docker-for-windows/kubernetes/) 开始把 Kubernetes 作为实验性组件提供（在 "edge" 渠道里）。相比 Docker 桌面版，你可能更愿意用 Minikube 的一些理由：
+[Minikube](https://kubernetes.io/docs/getting-started-guides/minikube/) 是那些倾向于在本地 VM 里跑 Kubernetes 的人的热门选择。更近一些，Docker for [Mac](https://docs.docker.com/docker-for-mac/kubernetes/) 和 [Windows](https://docs.docker.com/docker-for-windows/kubernetes/) 开始把 Kubernetes 作为实验性组件提供（在 "edge" 渠道里）。相比 Docker 桌面版，你可能更愿意用 Minikube 的一些理由：
 
 - 你本地已经装好并跑着 Minikube 了
 - 你想等到 Docker 提供稳定版组件再说
@@ -166,8 +165,7 @@
 
 总体来看，这个应用的默认搭建是这样的：
 
-{{< figure src="/images/posts/kubernetes/208-developing-on-kubernetes/02-app-topology.svg"
-    caption="实战用的股市模拟器：stock-gen 生成数据，stock-con 消费并暴露 /average 与 /healthz；三个方案都通过 kubectl port-forward 把 9898 端口转出来，用 watch curl 观察 /healthz 的变化。" >}}
+![实战用的股市模拟器：stock-gen 生成数据，stock-con 消费并暴露 /average 与 /healthz；三个方案都通过 kubectl port-forward 把 9898 端口转出来，用 watch curl 观察 /healthz 的变化。](/images/posts/kubernetes/208-developing-on-kubernetes/02-app-topology.svg)
 
 下面我们会针对上面讨论过的工具做一个有代表性的实战：ksync、用本地构建的 Minikube，以及 Skaffold。对每个工具我们都做同样的两件事：
 

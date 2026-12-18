@@ -52,17 +52,17 @@ Apache HTTP Server 的 OpenTelemetry 模块将被配置并安装到目标位置�
 
 要向 Apache HTTP Server 发送请求，你可以在终端使用 curl（`curl localhost:9004`），或在任意浏览器中访问 [localhost:9004][]。CentOS 上 Apache HTTP Server 的默认着陆页会显示"Testing 123..."，如下所示：
 
-![Testing](testing.png)
+![Testing](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/testing.png)
 
 现在，可以在 Zipkin 后端查看 trace 和 span。要查看它们，请在浏览器中访问 [localhost:9411][]，然后点击 **Run Query** 按钮。以下是 Zipkin UI 显示 Apache HTTP Server 发出的 span 的截图。
 
-![Span-List](span-list.png)
+![Span-List](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/span-list.png)
 
 这显示了已被触发到 Apache HTTP Server 的查询或端点列表，例如 `/noindex/css`。
 
 要查看详情，点击任意 **SHOW** 按钮。以下是 Zipkin UI 显示 span 层级的截图。
 
-![A screenshot from the Zipkin UI showing the span hierarchy](span-hierarchy.png)
+![A screenshot from the Zipkin UI showing the span hierarchy](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/span-hierarchy.png)
 
 上图显示，作为此请求的一部分，`mod_proxy`、`mod_proxy_balancer` 和 `mod_dav` 参与了请求处理，并显示了每个模块所消耗的时间。
 
@@ -79,7 +79,7 @@ Apache HTTP Server 的 OpenTelemetry 模块将被配置并安装到目标位置�
 
 - 在 `/etc/httpd/conf/httpd.conf` 中添加 `AddType application/x-httpd-php .html`，如下所示：
 
-  ![Php-Config](php-config.png)
+  ![Php-Config](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/php-config.png)
 
 - 在 `**/var/www/html**` 目录中创建一个名为 `index.html` 的文件，并添加以下内容
 
@@ -105,11 +105,11 @@ Apache HTTP Server 的 OpenTelemetry 模块将被配置并安装到目标位置�
 
 - 现在，访问 [localhost:9004/index.html][]。你应该看到类似这样的内容：
 
-  ![Php-Response](php-response.png)
+  ![Php-Response](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/php-response.png)
 
 - 现在，可以在 Zipkin 后端查看 trace 和 span。要查看它们，在浏览器中输入 [localhost:9411][]，点击 **Run Query** 按钮。要查看详情，点击 `/index.html` 对应的 **SHOW** 按钮。
 
-  ![Span-Delay](span-delay.png)
+  ![Span-Delay](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/span-delay.png)
 
 - 我们可以看到，`mod_php5.c_handler` 消耗了约 **1 秒**，这构成了请求整体耗时的一部分。
 
@@ -169,39 +169,39 @@ Apache HTTP Server 的 OpenTelemetry 模块将被配置并安装到目标位置�
 
 - 编辑 `/etc/httpd/conf/httpd.conf`，在文件末尾添加 `Include conf/opentelemetry_module.conf`，如下所示：
 
-  ![Conf](conf.png)
+  ![Conf](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/conf.png)
 
 - 现在来看看 opentelemetry_module.conf 及其内容：
 
   - 以下 LoadFile 是随包提供的依赖库。
 
-    ![LoadFile](loadfile.png)
+    ![LoadFile](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/loadfile.png)
 
   - 以下是 OpenTelemetry 模块的配置
 
-    ![LoadModule](loadmodule.png)
+    ![LoadModule](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/loadmodule.png)
 
     对于 Apache HTTP Server 2.2，需要使用 `libmod_apache_otel22.so` 而非 `libmod_apache_otel.so`
 
   - 以下指令必须为 ON 才能启用 OpenTelemetry 模块，否则模块将被禁用。
 
-    ![enabled](enabled.png)
+    ![enabled](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/enabled.png)
 
   - 由于该模块与 Collector 配合工作并以 OTLP 格式发送数据，因此以下指令是必需的。
 
-    ![exporter](exporter.png)
+    ![exporter](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/exporter.png)
 
     _ApacheModuleOtelExporterEndpoint_ 应指向 collector 的端点
 
   - ServiceNamespace、ServiceName 和 ServiceInstanceId 应通过以下指令提供。
 
-    ![service](service.png)
+    ![service](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/service.png)
 
   - 所有其他指令均为可选，本指南中保持默认即可
 
 - 要验证 OpenTelemetry 模块是否正确启用到 Apache HTTP Server 中，输入 `httpd -M` 并查找 `otel_apache_module (shared)`
 
-  ![verify-module](verify-module.png)
+  ![verify-module](<https://opentelemetry.io/blog/2022/instrument-apache-httpd-server/verify-module.png)
 
 - 现在，重启 Apache HTTP Server，OpenTelemetry 模块即完成插桩。
 

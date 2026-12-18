@@ -26,7 +26,7 @@
 
 下图是从库内部事件到 Grafana 面板的完整指标链路：
 
-{{< figure src="/images/posts/grafana/649-get-instant-grafana-dashboards-for-prometheus-metrics-with-the-elixir-promex-library/01-metrics-pipeline.svg" caption="PromEx 的指标链路：各库通过 :telemetry.execute 抛事件，PromEx 插件挂 handler 并把事件聚合成 Prometheus 指标暴露在 /metrics，再由 Grafana 抓取渲染。" >}}
+![PromEx 的指标链路：各库通过 :telemetry.execute 抛事件，PromEx 插件挂 handler 并把事件聚合成 Prometheus 指标暴露在 /metrics，再由 Grafana 抓取渲染。](/images/posts/grafana/649-get-instant-grafana-dashboards-for-prometheus-metrics-with-the-elixir-promex-library/01-metrics-pipeline.svg)
 
 ## PromEx 的内部实现
 
@@ -96,11 +96,11 @@ end
 
 我在使用各种监控方案时最大的痛点之一，就是 dashboard 的开发与部署。流程永远是：应用部署完成之后，手工进到我的 Grafana 实例里，调整已有的可视化、再加上新的可视化。此外，dashboard 从来不在任何源码管理系统中，所以你无法对可视化里的 PromQL 查询做 code review，也就无法确认自己可视化的东西是否正确。最后，当应用从 DEV 走到 STAGING 再到 PROD 时，也从来没有任何把 Grafana dashboard 在环境间晋级（promote）的流程。在我看来，既然 dashboard 呈现的是某个特定版本应用的指标，它的生命周期就应该和应用的生命周期对齐。
 
-为了修补这些痛点，PromEx 随包提供对应的 Grafana dashboard，用来可视化每个插件采集到的指标（你也可以自己写插件与 dashboard，用与官方插件、官方 dashboard 完全相同的方式来复用 PromEx）。于是，随着 PromEx 发布新版本，你会自动获得新的 Prometheus 指标与 Grafana dashboard，什么都不用做。实现上，PromEx 利用 Grafana 的 [Dashboard API](/docs/grafana/latest/http_api/dashboard/) 在应用初始化时上传 dashboard，这样你永远不必再操心上传或编辑 dashboard。此外，通过 [Annotations API](/docs/grafana/latest/http_api/annotations/)，PromEx 还会给 dashboard 打注解，让你能拿到应用实例启动与停止的生命周期标记。这意味着你可以完全不投入精力，就得到这样的 dashboard。（原文此处配有一张成品 dashboard 的截图，抓取时丢失。）
+为了修补这些痛点，PromEx 随包提供对应的 Grafana dashboard，用来可视化每个插件采集到的指标（你也可以自己写插件与 dashboard，用与官方插件、官方 dashboard 完全相同的方式来复用 PromEx）。于是，随着 PromEx 发布新版本，你会自动获得新的 Prometheus 指标与 Grafana dashboard，什么都不用做。实现上，PromEx 利用 Grafana 的 [Dashboard API](https://grafana.com/docs/grafana/latest/http_api/dashboard/) 在应用初始化时上传 dashboard，这样你永远不必再操心上传或编辑 dashboard。此外，通过 [Annotations API](https://grafana.com/docs/grafana/latest/http_api/annotations/)，PromEx 还会给 dashboard 打注解，让你能拿到应用实例启动与停止的生命周期标记。这意味着你可以完全不投入精力，就得到这样的 dashboard。（原文此处配有一张成品 dashboard 的截图，抓取时丢失。）
 
 下图是这套自动部署逻辑用到的两个 API 入口：
 
-{{< figure src="/images/posts/grafana/649-get-instant-grafana-dashboards-for-prometheus-metrics-with-the-elixir-promex-library/02-grafana-http-api.svg" caption="应用启动时 PromEx 同时调用两个接口：Dashboard API 上传或覆盖面板定义，Annotations API 写入实例启动/停止标记。" >}}
+![应用启动时 PromEx 同时调用两个接口：Dashboard API 上传或覆盖面板定义，Annotations API 写入实例启动/停止标记。](/images/posts/grafana/649-get-instant-grafana-dashboards-for-prometheus-metrics-with-the-elixir-promex-library/02-grafana-http-api.svg)
 
 ## PromEx 的下一步
 
@@ -108,7 +108,7 @@ end
 
 - 可选地把 [Grafana Agent](https://github.com/grafana/agent) 打包并由 PromEx 监管，这样指标可以直接从应用通过 remote_write 推送到远端的 Prometheus 实例。
 - 增加更多库插件。PromEx 目前有 6 个官方插件，而使用 Telemetry 的社区库有 134 个，还有相当多的工作要做。
-- 与 OpenTelemetry Erlang/Elixir 项目集成，并提供对 [exemplar](/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/) 的支持。
+- 与 OpenTelemetry Erlang/Elixir 项目集成，并提供对 [exemplar](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/) 的支持。
 
 > 💡 **译注**：把 dashboard JSON 当发布物、启动时用 API 覆盖上传，本质上是把 Grafana 当成「可视化的运行时」而不是「配置中心」。这个思路的代价要注意：`POST /api/dashboards/db` 默认是覆盖同名 dashboard，多个实例同时启动会互相覆盖同一个 uid；生产上通常要配合 `overwrite` 语义、固定 uid，或者干脆每个环境一套独立的 Grafana 与固定 `datasource_id`（也就是上面 `dashboard_assigns` 的作用）。这也是为什么作者强调 dashboard 应该跟应用版本一起晋级，而不是在共享实例上被多版本反复改写。
 

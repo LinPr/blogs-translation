@@ -25,7 +25,7 @@
 
 ## Pyroscope 的网约车示例
 
-说明：Pyroscope pip 包的文档见我们的 [Python 文档](/docs/pyroscope/latest/?pg=profiling-in-python-with-pyroscopes-pip-package&plcmt=in-text)。
+说明：Pyroscope pip 包的文档见我们的 [Python 文档](https://grafana.com/docs/pyroscope/latest/?pg=profiling-in-python-with-pyroscopes-pip-package&plcmt=in-text)。
 
 ## 背景
 
@@ -48,8 +48,7 @@ Pyroscope 最有用的能力之一，是能按对你有意义的方式给数据�
 
 这两个标签一路被带进服务端，之后所有查询与聚合都靠它们切片：
 
-{{< figure src="/images/posts/grafana/768-profiling-in-python-with-pyroscopes-pip-package/01-data-flow.svg"
-    caption="Pyroscope 的数据流：SDK 采样时挂上 app_name 与 tag，服务端据此建索引，火焰图、标签过滤、对比视图都是在这份带标签的数据上做聚合。" >}}
+![Pyroscope 的数据流：SDK 采样时挂上 app_name 与 tag，服务端据此建索引，火焰图、标签过滤、对比视图都是在这份带标签的数据上做聚合。](/images/posts/grafana/768-profiling-in-python-with-pyroscopes-pip-package/01-data-flow.svg)
 
 ## 给静态的 region 打标签
 
@@ -129,8 +128,7 @@ docker-compose up --build
 
 当我们选一段低 CPU 利用率的时段和一段高 CPU 利用率的时段，可以清楚看到 `mutex_lock()` 函数的行为明显不同：低 CPU 时段它占 **51% CPU**，高 CPU 时段占 **78% CPU**。
 
-{{< figure src="/images/posts/grafana/768-profiling-in-python-with-pyroscopes-pip-package/02-compare.svg"
-    caption="对比视图：同一份代码、同一组 tag，只改时间区间，mutex_lock 的 CPU 占比从 51% 涨到 78%，说明锁竞争随负载放大。" >}}
+![对比视图：同一份代码、同一组 tag，只改时间区间，mutex_lock 的 CPU 占比从 51% 涨到 78%，说明锁竞争随负载放大。](/images/posts/grafana/768-profiling-in-python-with-pyroscopes-pip-package/02-compare.svg)
 
 ## 把两张火焰图的差异可视化
 

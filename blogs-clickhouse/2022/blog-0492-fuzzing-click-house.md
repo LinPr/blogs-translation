@@ -69,9 +69,9 @@ fuzzer 找到的错误并非都有意义，有些相当无聊无害，比如越�
 
 让 fuzzing 对我们真正高效的一个主要因素，是代码里有大量断言和其他程序逻辑检查。对仅用于 debug 的检查，我们使用 `<cassert>` 里普通的 `assert` 宏。对 release 模式下也需要的检查，我们使用带特殊错误码 `LOGICAL_ERROR` 的异常，它代表内部程序错误。我们做了一些工作来确保这些错误与用户操作不当导致的错误区分开来。对随机生成的查询报告用户错误是正常的（例如它引用了不存在的列），但当我们看到内部程序错误时，就知道那肯定是 bug，和断言失败一样。当然，即便没有断言，操作系统也会提供一些内存错误检查（段错误）。给程序加运行时检查的另一条路是使用某种 sanitizer。我们已经把大部分测试跑在 clang 的 Address、Memory、UndefinedBehavior 和 Thread sanitizer 下。把它们与这个 fuzzer 结合使用也被证明非常高效。
 
-想亲眼看看 fuzzer 怎么工作，你只需要普通的 ClickHouse 客户端。启动 `clickhouse-client --query-fuzzer-runs=100`，输入任意查询，然后欣赏客户端「发疯」——它会改为运行一百个随机查询。当前会话里的所有查询都会成为 fuzzing 表达式的来源，所以试着输入几个不同的查询，结果会更有意思。注意不要在生产环境这么做！做完这个实验，你很快会注意到 fuzzer 倾向于生成运行时间极长的查询。这就是为什么在 CI 的 fuzzer 运行里，我们必须用相应的[服务器设置](/docs/en/operations/settings/query-complexity/#:~:text=In%20the%20default%20configuration%20file,query%20within%20a%20single%20server.)来限制查询执行时间、内存用量等。之后我们遇到过一个啼笑皆非的场面：fuzzer 摸清了怎么解除限制——它生成了一条 `SET max_execution_time = 0` 查询，然后生成一条永不结束的查询，把自己搞失败了。所幸我们用[设置约束（settings constraints）](/docs/en/operations/settings/constraints-on-settings/)打败了它的聪明。
+想亲眼看看 fuzzer 怎么工作，你只需要普通的 ClickHouse 客户端。启动 `clickhouse-client --query-fuzzer-runs=100`，输入任意查询，然后欣赏客户端「发疯」——它会改为运行一百个随机查询。当前会话里的所有查询都会成为 fuzzing 表达式的来源，所以试着输入几个不同的查询，结果会更有意思。注意不要在生产环境这么做！做完这个实验，你很快会注意到 fuzzer 倾向于生成运行时间极长的查询。这就是为什么在 CI 的 fuzzer 运行里，我们必须用相应的[服务器设置](https://clickhouse.com/docs/en/operations/settings/query-complexity/#:~:text=In%20the%20default%20configuration%20file,query%20within%20a%20single%20server.)来限制查询执行时间、内存用量等。之后我们遇到过一个啼笑皆非的场面：fuzzer 摸清了怎么解除限制——它生成了一条 `SET max_execution_time = 0` 查询，然后生成一条永不结束的查询，把自己搞失败了。所幸我们用[设置约束（settings constraints）](https://clickhouse.com/docs/en/operations/settings/constraints-on-settings/)打败了它的聪明。
 
-{{< figure src="/images/posts/clickhouse/blog-0492-fuzzing-click-house/01-flow.svg" caption="基于 AST 的查询 fuzzer：回归测试里的 SQL 既当种子又当变异素材，变异后的查询在带断言与 sanitizer 的服务端执行，任何内部错误即判定为新 bug。" >}}
+![基于 AST 的查询 fuzzer：回归测试里的 SQL 既当种子又当变异素材，变异后的查询在带断言与 sanitizer 的服务端执行，任何内部错误即判定为新 bug。](/images/posts/clickhouse/blog-0492-fuzzing-click-house/01-flow.svg)
 
 > 💡 **译注**：为什么「AST 变异」能比「按文法生成」更快出成果？因为查询的**语义合法性**绝大部分由 AST 结构本身保证——你把 `ORDER BY` 列表里的一个表达式换掉，得到的仍是一条能解析、能执行的查询；而语法生成器要先教会程序 ClickHouse 专有的文法、函数签名和类型规则，才有资格产出第一条合法查询。省下这笔前期投入，代价是变异只会在「已有测试覆盖的功能组合」附近探索，所以这套方法的收益高度依赖回归测试语料的广度——7.3 万行 SQL 测试在这里不只是测试，还是 fuzzer 的燃料。
 

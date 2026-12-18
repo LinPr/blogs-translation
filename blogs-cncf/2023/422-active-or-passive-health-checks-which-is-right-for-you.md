@@ -96,8 +96,7 @@ NGINX Open Source 的优势是成本（显然，免费）、可配置性，以�
 
 下图对比两种检查在「何时发现故障」上的位置差异：
 
-{{< figure src="/images/posts/cncf/422-active-or-passive-health-checks-which-is-right-for-you/01-active-vs-passive.svg"
-    caption="被动检查从真实请求的失败中顺带发现故障（故障已发生），主动检查用独立探测在故障处理请求之前发现（故障可能尚未发生）。" >}}
+![被动检查从真实请求的失败中顺带发现故障（故障已发生），主动检查用独立探测在故障处理请求之前发现（故障可能尚未发生）。](/images/posts/cncf/422-active-or-passive-health-checks-which-is-right-for-you/01-active-vs-passive.svg)
 
 > 💡 **译注**：为什么被动检查在只有一台上游时会失效？因为它的判定依据是「这次真实请求失败了」——单上游配置下没有第二台服务器可以接管，NGINX 无处可转发，也就没有「标记为不可用」的意义，用户直接看到故障。同理，`max_fails` 调高会让判定更宽容，但代价是更多真实用户请求先失败一次；`fail_timeout` 调高则让恢复更慢。这两个参数本质是在「误判为坏」和「发现太晚」之间做取舍。
 

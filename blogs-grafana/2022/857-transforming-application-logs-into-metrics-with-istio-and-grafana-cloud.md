@@ -30,7 +30,7 @@
 
 日志痕迹是很好的起点，因为它们通常包含关于客户兴趣的有用信息。你只需要把它们转换一下。
 
-这篇博客会展示如何把 Promtail 采集到的 Istio 访问日志原始数据，转换成有价值的指标，并在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 里可视化。
+这篇博客会展示如何把 Promtail 采集到的 Istio 访问日志原始数据，转换成有价值的指标，并在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 里可视化。
 
 ## 场景
 
@@ -44,8 +44,7 @@
 
 下图把这条链路上每一跳的职责标了出来：
 
-{{< figure src="/images/posts/grafana/857-transforming-application-logs-into-metrics-with-istio-and-grafana-cloud/01-pipeline.svg"
-    caption="日志与指标是同一条管道上的两种产物：Promtail 一边把原始日志推给 Loki，一边在 pipeline_stages 里累加 counter 并暴露在 /metrics 上供 Prometheus 抓取。" >}}
+![日志与指标是同一条管道上的两种产物：Promtail 一边把原始日志推给 Loki，一边在 pipeline_stages 里累加 counter 并暴露在 /metrics 上供 Prometheus 抓取。](/images/posts/grafana/857-transforming-application-logs-into-metrics-with-istio-and-grafana-cloud/01-pipeline.svg)
 
 ## 动手搭起来！
 
@@ -58,7 +57,7 @@
 
 先来配置你的 Grafana Cloud 栈：
 
-- 如果还没有账号，先创建一个[免费的 Grafana Cloud 账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+- 如果还没有账号，先创建一个[免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 - 用已有的凭据（Google、Github 等）注册，创建账号，并在 Grafana Cloud Portal 上获得属于你的栈。
 
 ![Grafana Cloud Portal](https://a-us.storyblok.com/f/1022730/4e71508789/logs-to-metrics-istio-grafana-cloud-portal.png)
@@ -144,8 +143,7 @@ EOF
 
 上面那段 Promtail 配置里的 `pipeline_stages` 拆开看就是四个阶段：
 
-{{< figure src="/images/posts/grafana/857-transforming-application-logs-into-metrics-with-istio-and-grafana-cloud/02-pipeline-stages.svg"
-    caption="同一行日志依次流过 regex 提取、labels 打标、metrics 累加三个阶段：日志本身继续送往 Loki，counter 从这里分叉出去被 Prometheus 抓走。" >}}
+![同一行日志依次流过 regex 提取、labels 打标、metrics 累加三个阶段：日志本身继续送往 Loki，counter 从这里分叉出去被 Prometheus 抓走。](/images/posts/grafana/857-transforming-application-logs-into-metrics-with-istio-and-grafana-cloud/02-pipeline-stages.svg)
 
 把 Prometheus 和 Promtail 都做端口转发。
 
@@ -162,7 +160,7 @@ kubectl -n logging port-forward ds/promtail 9080:9080
 
 在 <http://localhost:9090> 上，执行 **analytics\_filter** 时 Prometheus 会在 graph 区域把指标画出来。这些条目随后会被转发到 Grafana Cloud。
 
-> *补充说明：另一种搭法是使用 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)，它把 Prometheus 的服务发现、WAL 与 remote_write 能力打包在一起而无需本地 TSDB，同时还打包了 Promtail。参见 [Grafana Agent 快速上手指南](/docs/grafana-cloud/kubernetes/agent-k8s/?pg=blog&plcmt=body-txt)。*
+> *补充说明：另一种搭法是使用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt)，它把 Prometheus 的服务发现、WAL 与 remote_write 能力打包在一起而无需本地 TSDB，同时还打包了 Promtail。参见 [Grafana Agent 快速上手指南](https://grafana.com/docs/grafana-cloud/kubernetes/agent-k8s/?pg=blog&plcmt=body-txt)。*
 
 现在到 Grafana Cloud 上查看数据！在 Grafana Cloud Portal 上点 "Log In" 就能登录 Grafana 开始使用。在 Grafana 的 General/Home 页面，你可以新建一块看板来可视化生成的指标。
 

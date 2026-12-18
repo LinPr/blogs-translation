@@ -43,12 +43,11 @@ kubectl edit pod <pod-name> --subresource resize
 ```
 
 详细的使用说明和示例，请参考 Kubernetes 官方文档：
-[调整分配给容器的 CPU 和内存资源](/docs/tasks/configure-pod-container/resize-container-resources/)。
+[调整分配给容器的 CPU 和内存资源](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)。
 
 下图是一次 resize 的完整路径，注意「期望」与「实际」两个字段分别在链路的哪一端：
 
-{{< figure src="/images/posts/kubernetes/647-kubernetes-v1-33-in-place-pod-resize-beta/01-resize-path.svg"
-    caption="resize 子资源只负责改 spec 里的期望值，真正落到容器 cgroup 上是 kubelet 的职责；status 里的实际值由 kubelet 回写，二者短暂不一致是正常状态。" >}}
+![resize 子资源只负责改 spec 里的期望值，真正落到容器 cgroup 上是 kubelet 的职责；status 里的实际值由 kubelet 回写，二者短暂不一致是正常状态。](/images/posts/kubernetes/647-kubernetes-v1-33-in-place-pod-resize-beta/01-resize-path.svg)
 
 ## 为什么就地 Pod 调整很重要？
 
@@ -74,8 +73,7 @@ Kubernetes 依然擅长横向扩缩容（增减副本数），而就地 Pod 调�
 
 下图是 resize 请求在 Kubelet 侧的状态流转：
 
-{{< figure src="/images/posts/kubernetes/647-kubernetes-v1-33-in-place-pod-resize-beta/02-resize-conditions.svg"
-    caption="resize 被接受后进入 PodResizeInProgress；暂时不满足条件会先挂到 PodResizePending 并给出 Deferred 原因，节点上根本放不下则是 Infeasible，需要改小请求量或换节点。" >}}
+![resize 被接受后进入 PodResizeInProgress；暂时不满足条件会先挂到 PodResizePending 并给出 Deferred 原因，节点上根本放不下则是 Infeasible，需要改小请求量或换节点。](/images/posts/kubernetes/647-kubernetes-v1-33-in-place-pod-resize-beta/02-resize-conditions.svg)
 
 ### 稳定性与可靠性增强
 
@@ -91,14 +89,14 @@ Kubernetes 依然擅长横向扩缩容（增减副本数），而就地 Pod 调�
 
 - **稳定性与生产化：** 继续打磨该特性、提升性能，并确保它在生产环境中足够健壮。
 - **处理限制：** 努力放宽文档中记录的一些当前限制，例如允许降低内存 limit。
-- **[VerticalPodAutoscaler](/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically)（VPA）集成：** 让 VPA 利用就地 Pod 调整的工作已经启动。新的 `InPlaceOrRecreate` 更新模式会先尝试无中断的 resize，必要时再回退到重建 Pod。这将让用户能以显著更小的中断幅度享受 VPA 的推荐值。
+- **[VerticalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/#scaling-workloads-vertically)（VPA）集成：** 让 VPA 利用就地 Pod 调整的工作已经启动。新的 `InPlaceOrRecreate` 更新模式会先尝试无中断的 resize，必要时再回退到重建 Pod。这将让用户能以显著更小的中断幅度享受 VPA 的推荐值。
 - **用户反馈：** 从采用 Beta 特性的用户那里收集反馈，对确定后续增强的优先级、以及发现未覆盖的问题和 bug 至关重要。
 
 ## 开始使用并提供反馈
 
 由于 `InPlacePodVerticalScaling` 特性门控在 v1.33 中已默认启用，你可以立刻开始试验就地 Pod 调整！
 
-详细指南和示例见[文档](/docs/tasks/configure-pod-container/resize-container-resources/)。
+详细指南和示例见[文档](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)。
 
 在这个特性走向 Beta 的过程中，你的反馈非常宝贵。请通过 Kubernetes 的标准沟通渠道（GitHub issue、邮件列表、Slack）报告问题或分享经验。你也可以查看 [KEP-1287: In-place Update of Pod Resources](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/1287-in-place-update-pod-resources) 了解完整的设计细节。
 

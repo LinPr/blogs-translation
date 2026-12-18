@@ -37,7 +37,7 @@ MySQL、PostgreSQL、Oracle 等关系型数据库里，锁着大量时序数据�
 
 写 SQL 查询很重复，尤其是当你需要为仪表盘的许多面板写很多查询时。而在 Grafana 仪表盘的语境下，你还得考虑仪表盘覆盖的时间窗口（比如是最近五分钟还是过去两年）。
 
-让我们先看一条[用上所有合适宏](/docs/grafana/latest/datasources/mysql/?pg=blog&plcmt=body-txt#macros)的完整 SQL 查询，然后再逐步拆解它在做什么、怎么工作。如果你用的是 MySQL 之外的 SQL 数据库，像 [PostgreSQL](/docs/grafana/latest/datasources/postgres/?pg=blog&plcmt=body-txt#macros) 和 [Oracle](/docs/plugins/grafana-oracle-datasource/latest/?pg=blog&plcmt=body-txt#macros) 也支持大部分相同的宏。请查阅你所使用数据库数据源的文档中的宏章节。
+让我们先看一条[用上所有合适宏](https://grafana.com/docs/grafana/latest/datasources/mysql/?pg=blog&plcmt=body-txt#macros)的完整 SQL 查询，然后再逐步拆解它在做什么、怎么工作。如果你用的是 MySQL 之外的 SQL 数据库，像 [PostgreSQL](https://grafana.com/docs/grafana/latest/datasources/postgres/?pg=blog&plcmt=body-txt#macros) 和 [Oracle](https://grafana.com/docs/plugins/grafana-oracle-datasource/latest/?pg=blog&plcmt=body-txt#macros) 也支持大部分相同的宏。请查阅你所使用数据库数据源的文档中的宏章节。
 
 ```
 SELECT
@@ -151,7 +151,7 @@ SELECT
 
 ## 可视化时序
 
-Grafana 的 [time series 可视化面板文档](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)包含你可以使用的所有选项。
+Grafana 的 [time series 可视化面板文档](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)包含你可以使用的所有选项。
 
 在我们一开始的支付数据例子中，我们用了默认选项，只有两处例外——为了视觉美观和更明确，我们配置了面板标题：
 
@@ -161,7 +161,7 @@ Grafana 的 [time series 可视化面板文档](/docs/grafana/latest/panels-visu
 
 构建这类可视化时最常见的错误，是查询没正确运行、没能返回数据。有时这可能是 SQL 里一个很细微的错误，通常你会在运行窗口底部看到一个 `db error`，而可视化里完全不显示数据。
 
-下面的截图里，SQL 中犯了一个细微的错误，导致执行直接失败却没有给出好的错误信息。为了清理你的查询、回到正轨，可以试着调整查询，或者在 Explore 模式下运行它，看看实际执行的到底是什么。你也可以用前面提到的 Query Inspector 功能来[帮助理解和排查](/docs/grafana/latest/explore/explore-inspector/?pg=blog&plcmt=body-txt)你的查询。
+下面的截图里，SQL 中犯了一个细微的错误，导致执行直接失败却没有给出好的错误信息。为了清理你的查询、回到正轨，可以试着调整查询，或者在 Explore 模式下运行它，看看实际执行的到底是什么。你也可以用前面提到的 Query Inspector 功能来[帮助理解和排查](https://grafana.com/docs/grafana/latest/explore/explore-inspector/?pg=blog&plcmt=body-txt)你的查询。
 
 另一个常见错误是返回太多数据，或者返回了多余的列。这里我生成了些随机数字，只是为了给查询加点「噪声」。你会注意到 time series 可视化已经尽力去理解这些数据了，但看起来就是一团乱；而且随机数字和美元金额并不是同一种指标。
 
@@ -169,11 +169,11 @@ Grafana 的 [time series 可视化面板文档](/docs/grafana/latest/panels-visu
 
 ## 把这个例子适配到其他场景
 
-因为 Grafana 自带[仪表盘、插件、查询与转换这一灵活架构](/docs/grafana/latest/fundamentals/dashboards-overview/?pg=blog&plcmt=body-txt)，你可以用本文覆盖的这些选项，做出任何你能想象到的时序可视化。一切始于一条简单的 SQL 查询，以及使用一些宏——它们确保你的查询性能良好，并贴合仪表盘指定的时间范围。
+因为 Grafana 自带[仪表盘、插件、查询与转换这一灵活架构](https://grafana.com/docs/grafana/latest/fundamentals/dashboards-overview/?pg=blog&plcmt=body-txt)，你可以用本文覆盖的这些选项，做出任何你能想象到的时序可视化。一切始于一条简单的 SQL 查询，以及使用一些宏——它们确保你的查询性能良好，并贴合仪表盘指定的时间范围。
 
 同样的基本技巧适用于所有 SQL 数据库，所以无论你用的是 MySQL、PostgreSQL 还是任何其他关系型数据库，都可以[在 Grafana Play 上查看这个示例](https://play.grafana.org/d/f9Oiow97k/mysql-8-sakila-video-store-dummy-data?orgId=1?pg=blog&plcmt=body-txt)，在你构建下一条查询时把它当作参照。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

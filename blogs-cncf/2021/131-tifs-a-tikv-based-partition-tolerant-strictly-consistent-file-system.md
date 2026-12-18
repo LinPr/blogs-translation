@@ -256,8 +256,7 @@ TiKV 同时支持乐观事务和悲观事务。不过，由于 Rust 客户端对
 
 下图是一次 I/O 请求经过的完整路径：
 
-{{< figure src="/images/posts/cncf/131-tifs-a-tikv-based-partition-tolerant-strictly-consistent-file-system/01-io-path.svg"
-    caption="TiFS 把每次 POSIX 调用翻译成一组 TiKV 乐观事务，单次操作延迟由 FUSE、TiFS 逻辑、网络与 TiKV 逻辑四段线性叠加而成。" >}}
+![TiFS 把每次 POSIX 调用翻译成一组 TiKV 乐观事务，单次操作延迟由 FUSE、TiFS 逻辑、网络与 TiKV 逻辑四段线性叠加而成。](/images/posts/cncf/131-tifs-a-tikv-based-partition-tolerant-strictly-consistent-file-system/01-io-path.svg)
 
 ## 测试与基准
 

@@ -24,7 +24,7 @@
 
 ![SOC 2.png](https://clickhouse.com/uploads/SOC_2_1a99b636eb.png)
 
-我们为数据而存在。数据给我们洞察，帮我们讲出有说服力的故事，驱动创新。我们开发 [ClickHouse Cloud](/cloud)，是为了把世界上最快的数据库放到你指尖，让你能做出最好的工作，而不必操心交付可靠基础设施所伴随的一切琐事。正因如此，我们很高兴宣布：ClickHouse Cloud 现已通过 SOC 2 Type II 合规认证！
+我们为数据而存在。数据给我们洞察，帮我们讲出有说服力的故事，驱动创新。我们开发 [ClickHouse Cloud](https://clickhouse.com/cloud)，是为了把世界上最快的数据库放到你指尖，让你能做出最好的工作，而不必操心交付可靠基础设施所伴随的一切琐事。正因如此，我们很高兴宣布：ClickHouse Cloud 现已通过 SOC 2 Type II 合规认证！
 
 ## 这对你意味着什么？
 

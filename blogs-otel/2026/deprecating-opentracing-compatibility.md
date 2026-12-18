@@ -57,8 +57,8 @@ Zipkin exporter。
 
 可先阅读：
 
-- [从 OpenTracing 迁移](/docs/compatibility/migration/opentracing/)
-- [OpenTracing 兼容性规范页面](/docs/specs/otel/compatibility/opentracing/)
+- [从 OpenTracing 迁移](https://opentelemetry.io/docs/compatibility/migration/opentracing/)
+- [OpenTracing 兼容性规范页面](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)
 
 ---
 

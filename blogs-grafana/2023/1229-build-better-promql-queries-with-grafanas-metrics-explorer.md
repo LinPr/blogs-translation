@@ -17,11 +17,11 @@
 
 ## 导读
 
-随着越来越多的人与组织采用 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 与 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 做可观测性，我们 Grafana Labs 希望让这批不断扩大的用户更容易回答关于他们系统的问题，无论他们是专家还是新手。（全文分 3 个小节展开。）
+随着越来越多的人与组织采用 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 与 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 做可观测性，我们 Grafana Labs 希望让这批不断扩大的用户更容易回答关于他们系统的问题，无论他们是专家还是新手。（全文分 3 个小节展开。）
 
 ---
 
-正因如此，我们在 Prometheus 查询构建器中除了原有的 metric select 之外，新增了一个增强指标浏览的功能。这个分页、可搜索的 **metrics explorer** 将帮助工程师更自如地使用 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)，从而帮他们构建更好、更有洞察的查询。（高级用户也别觉得被冷落，其中有些特性同样能帮到你。）
+正因如此，我们在 Prometheus 查询构建器中除了原有的 metric select 之外，新增了一个增强指标浏览的功能。这个分页、可搜索的 **metrics explorer** 将帮助工程师更自如地使用 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)，从而帮他们构建更好、更有洞察的查询。（高级用户也别觉得被冷落，其中有些特性同样能帮到你。）
 
 从 Grafana 10.1 开始，该特性将正式可用。在 v9.5.0 及以上版本中，可以通过打开 feature flag `prometheusMetricEncyclopedia` 使用实验版本。在这篇博客中，我们会分享为什么加入这个组件，然后讨论你今天就能如何用这些新能力改善查询：
 
@@ -35,9 +35,9 @@
 
 Prometheus 已成为监控应用与服务的行业标准，但对新手来说它可能有点吓人。例如，当你在自己的环境中部署 Prometheus 时，开箱就有几百个指标。Prometheus 的好处在于你可以不断往上叠加，对各种更新做插桩，采集海量自定义指标——但如果你不熟悉用 PromQL（Prometheus 的查询语言）构建查询，这也会带来问题。
 
-如果你是超级用户，你大概一直很习惯用 Grafana 之前的 [Prometheus 查询构建器](/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=blog&plcmt=body-txt)或代码编辑器，因为 Prometheus 的插桩就是你自己做的。你熟悉这些指标，而且大概已经把同样几个查询了成百上千次。但不是每个人都这样。
+如果你是超级用户，你大概一直很习惯用 Grafana 之前的 [Prometheus 查询构建器](https://grafana.com/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=blog&plcmt=body-txt)或代码编辑器，因为 Prometheus 的插桩就是你自己做的。你熟悉这些指标，而且大概已经把同样几个查询了成百上千次。但不是每个人都这样。
 
-如果你是新手，你大概不熟悉自己在采集的指标——不知道它们的名字，也不知道它们实际在度量什么——而且你可能不确定[如何构建正确的查询](/blog/2022/01/27/video-how-to-build-a-prometheus-query-in-grafana/?pg=blog&plcmt=body-txt)。又或者你是个 SRE，正处在一次问题升级处理中，你不太信任之前看过的仪表盘，所以想亲自试一试、探索一些新指标。
+如果你是新手，你大概不熟悉自己在采集的指标——不知道它们的名字，也不知道它们实际在度量什么——而且你可能不确定[如何构建正确的查询](https://grafana.com/blog/2022/01/27/video-how-to-build-a-prometheus-query-in-grafana/?pg=blog&plcmt=body-txt)。又或者你是个 SRE，正处在一次问题升级处理中，你不太信任之前看过的仪表盘，所以想亲自试一试、探索一些新指标。
 
 无论你是查询构建的新手，还是只是对眼前这批指标不熟，你面对的都是「一堆你不知道自己不知道的东西」（unknown unknowns）。你想要更多关于指标的信息，想要更轻松地浏览这些信息，于是你需要一定程度上的灵活性，而旧的指标选择下拉框提供不了。
 
@@ -92,11 +92,11 @@ Prometheus 有四类指标：gauge、counter、histogram 与 summary。这里的
 
 ## 自信地把你的查询提升到下一个层次
 
-metrics explorer 让你更深入地理解 Prometheus 查询的基础，也就是指标。而这种更深的理解能帮你写出更复杂的查询，也让你作为 PromQL 用户更有信心。通过用户测试与指标专家访谈，我们发现这是引导新用户上手的好工具，也是浏览大量指标名时视觉上更舒适的方式。metrics explorer 让用户能够探索、[获取知识](/blog/2021/01/29/basics-and-best-practices-for-getting-started-with-promql/?pg=blog&plcmt=body-txt)，并在写查询时更有信心。
+metrics explorer 让你更深入地理解 Prometheus 查询的基础，也就是指标。而这种更深的理解能帮你写出更复杂的查询，也让你作为 PromQL 用户更有信心。通过用户测试与指标专家访谈，我们发现这是引导新用户上手的好工具，也是浏览大量指标名时视觉上更舒适的方式。metrics explorer 让用户能够探索、[获取知识](https://grafana.com/blog/2021/01/29/basics-and-best-practices-for-getting-started-with-promql/?pg=blog&plcmt=body-txt)，并在写查询时更有信心。
 
 metrics explorer 接下来的计划包括增加标签过滤器、打磨额外设置项，以及探索模糊搜索的更多能力。我们也很想听听你对这个新特性的反馈。欢迎在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 或 [GitHub](https://github.com/grafana/grafana/discussions/64574) 上找我们。你也可以在这份[简短问卷](https://docs.google.com/forms/d/e/1FAIpQLSeMsdPrHfKOyynT-zlbFF22gtCfU_Fw5V7UU3ufZ34ZtZlbzg/viewform?usp=sf_link)里分享你的看法。
 
-Grafana Cloud 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！
+Grafana Cloud 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！
 
 ---
 

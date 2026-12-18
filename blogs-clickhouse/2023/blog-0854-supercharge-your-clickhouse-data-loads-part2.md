@@ -26,8 +26,8 @@
 
 本文是 `Supercharging your large ClickHouse data loads` 系列的一部分：
 
-- [性能与资源占用因素](/blog/supercharge-your-clickhouse-data-loads-part1)
-- [让大规模数据加载具备韧性](/blog/supercharge-your-clickhouse-data-loads-part3)
+- [性能与资源占用因素](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1)
+- [让大规模数据加载具备韧性](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3)
 
 ## 走上赛道
 
@@ -66,7 +66,7 @@
 
 ### 用于内省性能指标的查询
 
-我们使用下面这些针对[系统表](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables)的 SQL 查询，来内省测试[结果](/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)中可视化的摄入性能指标：
+我们使用下面这些针对[系统表](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables)的 SQL 查询，来内省测试[结果](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)中可视化的摄入性能指标：
 
 - [摄入结束时的活跃 part 数](https://gist.github.com/tom-clickhouse/5c17431de8716041e10acde1ef379a8a)
 - [活跃 part 数降到 3k 以下所需的时间](https://gist.github.com/tom-clickhouse/d4df796c10a318a4c95061362e486ab5)
@@ -79,7 +79,7 @@
 
 为了说明 insert block 大小如何影响产生的 part 数量（以及需要合并的 part 数量），下图把各种 [insert block 大小](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#insert-block-size)（以行数计）与单个 block 在内存中的（未压缩）平均大小、以及对应单个[数据 part](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)在磁盘上的（[压缩](https://clickhouse.com/docs/en/about-us/distinctive-features#data-compression)）平均大小画在一起，并叠加了写入存储的 part 平均总数。之所以给的是平均值，是因为如[第一篇](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#configuration-when-data-is-pulled-by-clickhouse-servers)所述，由于 ClickHouse 是[流式](https://clickhouse.com/company/events/query-performance-introspection)地按行-[block](https://clickhouse.com/docs/en/operations/settings/settings#setting-max_block_size)处理数据，实际创建的 block 和 part 很少恰好等于配置的行数或字节数。也就是说，这些配置项给出的是下限阈值。
 
-_另外请注意，这些数字取自下一节中不同摄入测试跑的[结果](/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)。_
+_另外请注意，这些数字取自下一节中不同摄入测试跑的[结果](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)。_
 
 ![large_data_loads-p2-04.png](https://clickhouse.com/uploads/large_data_loads_p2_04_1b4f466d4f.png)
 
@@ -91,7 +91,7 @@ _另外请注意，这些数字取自下一节中不同摄入测试跑的[结果
 
 ![large_data_loads-p2-05.png](https://clickhouse.com/uploads/large_data_loads_p2_05_8bcb732865.png)
 
-在 ClickHouse Cloud 默认的 4 个摄入线程下（OSS 版默认不开并行摄入线程），每台服务器峰值内存占用为 7 GiB。从摄入开始，到[最初创建的 6.5 万个 part](/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears) 合并到健康水位（少于 3000 个 part，见[此处定义](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#parts-to-throw-insert)），需要 4 小时以上。默认设置下，ClickHouse 试图在资源占用上取得良好平衡，以支撑并发用户的并发任务；但一套配置并不适合所有场景。我们这里的目标是：为一个只服务于单一用途的专用服务做调优——以最高速度插入我们的数据集。
+在 ClickHouse Cloud 默认的 4 个摄入线程下（OSS 版默认不开并行摄入线程），每台服务器峰值内存占用为 7 GiB。从摄入开始，到[最初创建的 6.5 万个 part](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears) 合并到健康水位（少于 3000 个 part，见[此处定义](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#parts-to-throw-insert)），需要 4 小时以上。默认设置下，ClickHouse 试图在资源占用上取得良好平衡，以支撑并发用户的并发任务；但一套配置并不适合所有场景。我们这里的目标是：为一个只服务于单一用途的专用服务做调优——以最高速度插入我们的数据集。
 
 如果我们把使用的并行 insert 线程数提高到与 59 个可用 CPU 核匹配，那么相比更低的线程配置，达到 3k 活跃 part 的时间反而变长。
 
@@ -111,15 +111,15 @@ _另外请注意，这些数字取自下一节中不同摄入测试跑的[结果
 
 对每个 block 大小，我们都把 insert 线程数翻倍（从 4 开始），直到峰值内存占用（蓝色竖条）几乎顶到每台服务器的可用内存（蓝色横线）。黄色圆圈表示从摄入开始、到最初创建的所有 part 全部合并到少于 3000 个的健康水位所耗的时间。
 
-我们达到最高速度的配置是：32 个并行 insert 线程、insert block 大小 1000 万行，把数据集的 653.3 亿行摄入完毕。这就是 59 核 / 236 GiB 这一服务器规格的甜点。它产生的[初始 part 数量适中，约 6500 个](/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，剩余 27 个 CPU 核（32 个核被用于并行读取和摄入数据）可以在后台把它们快速合并到 3000 个以下。若只有 16 个及更少的 insert 线程，插入并行度太低；而用 59 个 insert 线程时，1000 万行的 block 又装不进内存。
+我们达到最高速度的配置是：32 个并行 insert 线程、insert block 大小 1000 万行，把数据集的 653.3 亿行摄入完毕。这就是 59 核 / 236 GiB 这一服务器规格的甜点。它产生的[初始 part 数量适中，约 6500 个](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，剩余 27 个 CPU 核（32 个核被用于并行读取和摄入数据）可以在后台把它们快速合并到 3000 个以下。若只有 16 个及更少的 insert 线程，插入并行度太低；而用 59 个 insert 线程时，1000 万行的 block 又装不进内存。
 
-500 万行 block 配 59 个 insert 线程是可以跑通的。但它会产生[约 1.3 万个初始 part](/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，而且没有留下任何专属 CPU 核给高效的后台合并，结果就是资源争抢，达到 3k 活跃 part 的耗时很长。用 32 和 16 个 insert 线程时数据被处理得更慢，但由于有更多专属 CPU 核可用于后台合并，合并反而更快。500 万行 block 配 4 和 8 个 insert 线程，则无法提供足够的插入并行度。
+500 万行 block 配 59 个 insert 线程是可以跑通的。但它会产生[约 1.3 万个初始 part](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，而且没有留下任何专属 CPU 核给高效的后台合并，结果就是资源争抢，达到 3k 活跃 part 的耗时很长。用 32 和 16 个 insert 线程时数据被处理得更慢，但由于有更多专属 CPU 核可用于后台合并，合并反而更快。500 万行 block 配 4 和 8 个 insert 线程，则无法提供足够的插入并行度。
 
-2000 万行及以上的 insert block 会产生[很少的初始 part](/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，但高昂的内存开销把插入限制在很少的线程数上，插入并行度不足。
+2000 万行及以上的 insert block 会产生[很少的初始 part](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#shifting-gears)，但高昂的内存开销把插入限制在很少的线程数上，插入并行度不足。
 
 **用我们找到的甜点配置，摄入速度提升了接近 3 倍。** 底层硬件完全相同，只是我们针对数据摄入更有效地利用了它：半油门（32 个 insert 线程）挂最高挡（1000 万行 block），同时没有产生过多的初始 part。
 
-{{< figure src="/images/posts/clickhouse/blog-0854-supercharge-your-clickhouse-data-loads-part2/01-compare.svg" caption="调优前后的对照：默认的低挡位高线程配置把内存闲置、把 CPU 全给 insert，结果 6.5 万个 part 只能靠抢占式合并；甜点配置用 1000 万行 block 把 part 压到约 6500 个，并留出 27 个核专职后台合并。" >}}
+![调优前后的对照：默认的低挡位高线程配置把内存闲置、把 CPU 全给 insert，结果 6.5 万个 part 只能靠抢占式合并；甜点配置用 1000 万行 block 把 part 压到约 6500 个，并留出 27 个核专职后台合并。](/images/posts/clickhouse/blog-0854-supercharge-your-clickhouse-data-loads-part2/01-compare.svg)
 
 ## 一级方程式
 
@@ -151,7 +151,7 @@ _另外请注意，这些数字取自下一节中不同摄入测试跑的[结果
 
 ![large_data_loads-p2-09.png](https://clickhouse.com/uploads/large_data_loads_p2_09_92bb211121.png)
 
-每次摄入测试我们都使用[上一节](/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)找出的最优调优配置（32 个并行 insert 线程、1000 万行 block）。
+每次摄入测试我们都使用[上一节](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#top-speed)找出的最优调优配置（32 个并行 insert 线程、1000 万行 block）。
 
 可以看到，摄入吞吐随 CPU 核数与 ClickHouse 服务器数量完美线性扩展。这让我们可以把你那个大插入跑得要多快有多快。
 
@@ -161,7 +161,7 @@ ClickHouse Cloud 让你可以简单地通过增加 CPU 核或服务器，让摄�
 
 ![large_data_loads-p2-10.png](https://clickhouse.com/uploads/large_data_loads_p2_10_ad4238e5c3.png)
 
-单台 ClickHouse Cloud 服务器（59 个 CPU 核、236 GB RAM）以[约 400 万行/秒](/blog/supercharge-your-clickhouse-data-loads-part2#breaking-the-speed-limit-with-clickhouse-cloud)的吞吐摄入我们这个 650 亿行的数据集，耗时约 240 分钟。基于[上文](/blog/supercharge-your-clickhouse-data-loads-part2#breaking-the-speed-limit-with-clickhouse-cloud)证明线性扩展性的摄入测试，我们推算了增加服务器后吞吐与摄入耗时的改善幅度。
+单台 ClickHouse Cloud 服务器（59 个 CPU 核、236 GB RAM）以[约 400 万行/秒](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#breaking-the-speed-limit-with-clickhouse-cloud)的吞吐摄入我们这个 650 亿行的数据集，耗时约 240 分钟。基于[上文](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2#breaking-the-speed-limit-with-clickhouse-cloud)证明线性扩展性的摄入测试，我们推算了增加服务器后吞吐与摄入耗时的改善幅度。
 
 ## 小结
 

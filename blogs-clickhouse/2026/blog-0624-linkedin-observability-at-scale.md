@@ -65,7 +65,7 @@ LinkedIn 的 ClickHouse 之旅始于两年前的分布式追踪。正如 Arun Gu
 
 到 2025 年，三套现有服务都撞上了各自的扩展上限，管理三套独立系统成了运维负担，而且即使合在一起，它们也无法服务工程师提出的一部分查询。他们需要一个更好的方案。
 
-{{< figure src="/images/posts/clickhouse/blog-0624-linkedin-observability-at-scale/01-compare.svg" caption="指标元数据索引迁移前后：三套各自撞到扩展上限的系统，被收拢为单一 ClickHouse 索引，并顺带拿到了旧栈答不出的分析能力。" >}}
+![指标元数据索引迁移前后：三套各自撞到扩展上限的系统，被收拢为单一 ClickHouse 索引，并顺带拿到了旧栈答不出的分析能力。](/images/posts/clickhouse/blog-0624-linkedin-observability-at-scale/01-compare.svg)
 
 ## 在 LinkedIn 构建 ClickHouse 生态 {#developing_a_clickhouse_ecosystem_at_linkedin}
 
@@ -93,7 +93,7 @@ Jacob 说，那个网关让迁移变得"透明"。公司里每个工具和服务
 
 [Projections](https://clickhouse.com/docs/sql-reference/statements/alter/projection)承接旧系统跑不动的那批更重的聚合，包括 service 到 metric 的计数、service 到唯一 RRD 的计数，以及数据中心到主机的清单。schema 还直接暴露了各个维度，因此过去要对完整 RRD 字符串跑正则的工程师，现在改成在某一列上过滤。"这要高效得多，"Jacob 说。
 
-{{< figure src="/images/posts/clickhouse/blog-0624-linkedin-observability-at-scale/02-flow.svg" caption="指标元数据的数据供给链路：时序数据库经变更捕获写入 ReplacingMergeTree，网关把元数据查询改写成 SQL，下游数十个工具无需改动即完成迁移。" >}}
+![指标元数据的数据供给链路：时序数据库经变更捕获写入 ReplacingMergeTree，网关把元数据查询改写成 SQL，下游数十个工具无需改动即完成迁移。](/images/posts/clickhouse/blog-0624-linkedin-observability-at-scale/02-flow.svg)
 
 > 💡 **译注**：这里最值得学的是「别名切换表指针」这一步。指标元数据是**被几十个下游系统实时依赖**的，所以不可能停机重建。做法是：先离线把当日全量数据在另一张表里建好，用变更捕获流把它追到跟线上齐平，然后把「别名」指向新表——切换本身是一次元数据操作，近乎瞬时；旧表在确认无流量后再删。这套「影子表 + 追平 + 别名切换」的模式在 ClickHouse 里很常见，原因是它能绕开「大表 ALTER 要重写数据」这个代价，把重建成本摊到离线链路上。代价则是有两倍存储峰值，以及切换瞬间的一次跳变需要验证。
 

@@ -44,8 +44,7 @@ Huawei 基于 eBPF 的新 Istio 数据面，打算把 L4 与 L7 的能力实现�
 
 ![IstioCon China 2023，与观众互动](https://istio.io/latest/blog/2023/istiocon-china/users-engaging.jpg)
 
-{{< figure src="/images/posts/cncf/556-istiocon-china-2023-wrap-up/01-sidecar-vs-ebpf.svg"
-    caption="三条 eBPF 路线共同的动机：sidecar 模式下每个请求都要在内核态与用户态之间往返，把这层处理下沉进内核就是为了省掉这段切换开销。" >}}
+![三条 eBPF 路线共同的动机：sidecar 模式下每个请求都要在内核态与用户态之间往返，把这层处理下沉进内核就是为了省掉这段切换开销。](/images/posts/cncf/556-istiocon-china-2023-wrap-up/01-sidecar-vs-ebpf.svg)
 
 > 💡 **译注**：为什么 ambient 与 sidecar 的「共存」会成为一场专门演讲的题目？因为 ambient 把数据面拆成了两层——节点上的 ztunnel 负责 L4，需要 L7 时再起 waypoint proxy，而现实中绝大多数集群已经有大量注入 sidecar 的工作负载。迁移不可能是开关式的，只能按命名空间逐个切换，于是「同一个网格里两种模式并存时，流量怎么走、策略以谁为准」就成了落地时第一个必须回答的问题。
 

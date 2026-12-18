@@ -24,9 +24,9 @@
 
 客户选择 Embrace，是为了帮助移动开发团队打造出色的移动 App 体验。Embrace 提供一流的移动洞察，帮用户对问题排优先级、理解问题并解决问题，这一切最终都指向更好的开发决策。
 
-但在现代软件工程里，没有哪个团队活在真空里。要构建出色的用户体验，通常需要与专业化团队（比如服务端应用团队、商业智能、数据科学、产品分析）协作分析更广的数据集，而这些团队往往各有各的数据源和平台。[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 在大多数交付优秀开源软件的公司里几乎无处不在，全球数以百万计的工程师用它做可观测性、可靠地运行自己的应用、服务和基础设施。所以当我们思考如何为客户构建一个开箱即用、能合并多源数据的体验时，Grafana 是自然而然的选择。
+但在现代软件工程里，没有哪个团队活在真空里。要构建出色的用户体验，通常需要与专业化团队（比如服务端应用团队、商业智能、数据科学、产品分析）协作分析更广的数据集，而这些团队往往各有各的数据源和平台。[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 在大多数交付优秀开源软件的公司里几乎无处不在，全球数以百万计的工程师用它做可观测性、可靠地运行自己的应用、服务和基础设施。所以当我们思考如何为客户构建一个开箱即用、能合并多源数据的体验时，Grafana 是自然而然的选择。
 
-今天，我们很高兴推出全新的 Embrace data source plugin for Grafana。现在移动团队有了一条简单的路径，可以直接在 Grafana 里可视化与分析 Embrace 的移动 golden signals，把移动 App 的健康与性能实时、端到端地与 [Grafana 300+ 插件](/grafana/plugins/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)中的任意数据放在一起看。
+今天，我们很高兴推出全新的 Embrace data source plugin for Grafana。现在移动团队有了一条简单的路径，可以直接在 Grafana 里可视化与分析 Embrace 的移动 golden signals，把移动 App 的健康与性能实时、端到端地与 [Grafana 300+ 插件](https://grafana.com/grafana/plugins/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)中的任意数据放在一起看。
 
 ## 为什么是 Embrace + Grafana？
 
@@ -63,13 +63,13 @@ Embrace 插件自带一套 App 健康与性能 widget，放在一个开箱即用
 
 ## 如何安装 Embrace data source plugin for Grafana
 
-Embrace data source plugin for Grafana 安装简单，能让你以最小配置查询 Embrace Metrics API。要开始，只需从 [Grafana 官网](/grafana/plugins/embraceio-metric-app/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)下载 Embrace 插件，用你的 Embrace API key 完成安装，就能立即访问实时流入的 Embrace 指标。具体上手可以参考 [Embrace 的 Grafana 文档](https://embrace.io/docs/embrace-api/grafana_integrations/)。
+Embrace data source plugin for Grafana 安装简单，能让你以最小配置查询 Embrace Metrics API。要开始，只需从 [Grafana 官网](https://grafana.com/grafana/plugins/embraceio-metric-app/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)下载 Embrace 插件，用你的 Embrace API key 完成安装，就能立即访问实时流入的 Embrace 指标。具体上手可以参考 [Embrace 的 Grafana 文档](https://embrace.io/docs/embrace-api/grafana_integrations/)。
 
 ## 进一步了解 Embrace 插件
 
-Embrace plugin for Grafana [现已可用](/grafana/plugins/embraceio-metric-app/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)，面向所有 Grafana 与 Embrace 客户。更多信息可以[向 Embrace 申请演示](https://go.embrace.io/PART-Grafana-RAD_1GO.html)，或访问 [embrace.io](http://embrace.io) 了解。
+Embrace plugin for Grafana [现已可用](https://grafana.com/grafana/plugins/embraceio-metric-app/?pg=visualize-real-time-mobile-app-data-with-the-embrace-data-source-plugin-for-grafana&plcmt=in-text)，面向所有 Grafana 与 Embrace 客户。更多信息可以[向 Embrace 申请演示](https://go.embrace.io/PART-Grafana-RAD_1GO.html)，或访问 [embrace.io](http://embrace.io) 了解。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与 dashboard 最省事的方式。你可以* *[注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *免费永久额度，并了解我们面向各种场景的方案。*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与 dashboard 最省事的方式。你可以* *[注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *免费永久额度，并了解我们面向各种场景的方案。*
 
 ---
 

@@ -24,9 +24,9 @@
 
 「对我们来说，身处这个行业，关键在于通过自家产品的可靠性和性能为用户提供出色的体验，」[Medallia](https://www.medallia.com/) 高级软件工程师 Anugrah Vijay 说。
 
-要走到能自信实现这些目标的位置需要时间。但经过多年迭代，Medallia 找到了成功路径：让 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 成为可观测性的统一工具。Grafana 与 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 日志以及 Jaeger 链路追踪配合，使他们能够跟上公司收购、客户增长与创新的加速节奏。
+要走到能自信实现这些目标的位置需要时间。但经过多年迭代，Medallia 找到了成功路径：让 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 成为可观测性的统一工具。Grafana 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 日志以及 Jaeger 链路追踪配合，使他们能够跟上公司收购、客户增长与创新的加速节奏。
 
-在最近一次 GrafanaCONline 演讲「[Medallia 的集中式可观测性之路：由 Grafana dashboard 统一起来](/go/grafanaconline/2022/medallia-centralized-observability-use-case/?pg=blog&plcmt=body-txt)」中，Medallia 性能与可观测性工程团队的成员分享了转型经验。他们讨论了踩过的坑，希望这些经验能引起其他准备踏上同样旅程的公司共鸣。
+在最近一次 GrafanaCONline 演讲「[Medallia 的集中式可观测性之路：由 Grafana dashboard 统一起来](https://grafana.com/go/grafanaconline/2022/medallia-centralized-observability-use-case/?pg=blog&plcmt=body-txt)」中，Medallia 性能与可观测性工程团队的成员分享了转型经验。他们讨论了踩过的坑，希望这些经验能引起其他准备踏上同样旅程的公司共鸣。
 
 ## 成长的阵痛促使 Medallia 统一可观测性
 
@@ -52,8 +52,7 @@
 
 下图示意这条六年迭代路径：
 
-{{< figure src="/images/posts/grafana/1059-how-grafana-unites-medallias-observability-stack-for-faster-better-insights/01-journey.svg"
-    caption="Medallia 可观测性的演进阶段：从云托管 metrics 平台被账单逼走，到 TICK stack 自建，再到 Prometheus + Thanos 统一采集、存储与查询，最后以 Grafana 作为所有指标的单一入口。" >}}
+![Medallia 可观测性的演进阶段：从云托管 metrics 平台被账单逼走，到 TICK stack 自建，再到 Prometheus + Thanos 统一采集、存储与查询，最后以 Grafana 作为所有指标的单一入口。](/images/posts/grafana/1059-how-grafana-unites-medallias-observability-stack-for-faster-better-insights/01-journey.svg)
 
 「经过六年和许多次迭代，我们已经能够用 Prometheus 和 Thanos 统一采集、存储与查询，」Vijay 说。「这让 Grafana 成为我们所有指标的唯一访问点，无论环境、来源或用途是什么。」
 
@@ -61,7 +60,7 @@
 
 借助 Grafana 统一并可视化海量数据，「我们能够向工程管理层交付以前交付不了的洞察，」Thomas 说。「这很有力量，因为它能真正影响组织高层决策的质量。」
 
-*观看完整场次，可以进一步了解 Medallia 的 Grafana 之旅，并弄清他们为什么考虑引入包括 OpenTelemetry、[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 在内的其他开源工具。我们 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现已可点播观看。*
+*观看完整场次，可以进一步了解 Medallia 的 Grafana 之旅，并弄清他们为什么考虑引入包括 OpenTelemetry、[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 在内的其他开源工具。我们 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现已可点播观看。*
 
 ## 总结
 

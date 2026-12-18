@@ -99,7 +99,7 @@
 
 **问：** 怎么找到不同语言（例如 [Dart](https://dart.dev)、[Lua](https://www.lua.org)）的 OTel 实现信息？
 
-**答：** [CNCF Slack](https://communityinviter.com/apps/cloud-native/cncf) 总是个不错的起点。有按语言划分的频道，命名规则为 **otel-&lt;language_name>**。如果没找到你所用语言的频道，欢迎在 [OpenTelemetry CNCF Slack 频道](https://cloud-native.slack.com/archives/CJFCJHG4Q) 或 [GitHub](https://github.com/open-telemetry/community) 上发起讨论，例如 [这个关于 OTel for Perl 的 issue](https://github.com/open-telemetry/community/issues/828)。也可以查看 [此页面](/docs/languages/other/) 了解更多信息。
+**答：** [CNCF Slack](https://communityinviter.com/apps/cloud-native/cncf) 总是个不错的起点。有按语言划分的频道，命名规则为 **otel-&lt;language_name>**。如果没找到你所用语言的频道，欢迎在 [OpenTelemetry CNCF Slack 频道](https://cloud-native.slack.com/archives/CJFCJHG4Q) 或 [GitHub](https://github.com/open-telemetry/community) 上发起讨论，例如 [这个关于 OTel for Perl 的 issue](https://github.com/open-telemetry/community/issues/828)。也可以查看 [此页面](https://opentelemetry.io/docs/languages/other/) 了解更多信息。
 
 #### 2- Python 插桩
 
@@ -111,9 +111,9 @@
 
 #### 1- OpenTelemetry exemplars
 
-**问：** 用户在哪里可以深入了解 [Exemplars](/docs/specs/otel/metrics/data-model/) 及其在真实场景中的使用？
+**问：** 用户在哪里可以深入了解 [Exemplars](https://opentelemetry.io/docs/specs/otel/metrics/data-model/) 及其在真实场景中的使用？
 
-**答：** [Exemplars](/docs/specs/otel/metrics/data-model/) 用于把 OpenTelemetry 的 [metrics](/docs/concepts/signals/metrics/) 与 [traces](/docs/concepts/signals/traces/) 关联起来。Exemplars 目前仍处于早期开发阶段，还有更多工作要做。关于 exemplars 的最新进展，可查看 CNCF 上的 [#otel-metrics 频道](https://cloud-native.slack.com/archives/C01NP3BV26R) Slack。也可参考 [Michael Hausenblas 近期关于该话题的演讲](https://www.slideshare.net/Altinity/osa-con-2022-signal-correlation-the-ho11y-grail-michael-hausenblas-awspdf)。
+**答：** [Exemplars](https://opentelemetry.io/docs/specs/otel/metrics/data-model/) 用于把 OpenTelemetry 的 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 与 [traces](https://opentelemetry.io/docs/concepts/signals/traces/) 关联起来。Exemplars 目前仍处于早期开发阶段，还有更多工作要做。关于 exemplars 的最新进展，可查看 CNCF 上的 [#otel-metrics 频道](https://cloud-native.slack.com/archives/C01NP3BV26R) Slack。也可参考 [Michael Hausenblas 近期关于该话题的演讲](https://www.slideshare.net/Altinity/osa-con-2022-signal-correlation-the-ho11y-grail-michael-hausenblas-awspdf)。
 
 > 💡 **译注**：**Exemplars** 是附在 metric 数据点上的示例引用（例如一条 trace 的 trace ID、span ID），用于把指标与其来源的链路关联起来，是 metrics/traces 信号关联的关键机制。
 
@@ -153,9 +153,9 @@
 
 如果你有关于所在组织如何使用 OpenTelemetry 的故事，我们很想听！分享方式：
 
-- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 参加我们每月的 [终端用户讨论组会议](/community/end-user/discussion-group/)
-- [参加我们的 OTel in Practice 系列活动](/community/end-user/otel-in-practice/)
+- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 参加我们每月的 [终端用户讨论组会议](https://opentelemetry.io/community/end-user/discussion-group/)
+- [参加我们的 OTel in Practice 系列活动](https://opentelemetry.io/community/end-user/otel-in-practice/)
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post) 上分享你的故事
 
 请关注 OpenTelemetry 的 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [Twitter](https://twitter.com/opentelemetry)，并用 **#OpenTelemetry** 标签分享你的故事！

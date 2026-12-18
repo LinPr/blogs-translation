@@ -23,7 +23,7 @@ Metrics 是任何可观测性策略的关键部分，但指标越多是否意味
 
 Grafana Labs 的 Jen Villa 和 Ali Gerrard 将讲解扩展 metrics 的好处与挑战，重点放在 Prometheus 和 Graphite 上。随后他们会做一次 demo，展示我们的可观测性技术栈如何让你把跨多个系统的既有 metrics 统一起来，同时进行实时分析与历史分析——无论是在 Grafana Cloud 中，还是在自有基础设施上自托管。
 
-现在就报名「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/)」。
+现在就报名「[Intro to metrics with Grafana: Prometheus, Graphite, and beyond](https://grafana.com/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond/)」。
 
 > 💡 **译注**：这里把 Prometheus 和 Graphite 并列，不只是「两个数据源」的并列。两者的存储模型差异很大：Prometheus 是拉取式、按 series 建索引的 TSDB；Graphite 是推模式、基于 carbon/whisper 的路径式命名空间。所谓「统一查询」要解决的核心矛盾是同一份业务指标在两套命名规则下如何对齐——这也是为什么 demo 强调「跨系统」而不是「多数据源」。
 

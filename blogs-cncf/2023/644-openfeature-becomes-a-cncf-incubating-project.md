@@ -42,8 +42,7 @@ OpenFeature 是一个开放规范，为功能开关（feature flagging）提供�
 
 下图是这套分层在代码中的落点：业务代码只认 `Client.evaluate` 这类稳定调用，SDK 之下换掉 provider，就等于换掉了开关后端。
 
-{{< figure src="/images/posts/cncf/644-openfeature-becomes-a-cncf-incubating-project/01-layering.svg"
-    caption="OpenFeature 的分层：业务代码 → OpenFeature SDK → provider → 开关后端；厂商差异被收敛在 provider 这一层。" >}}
+![OpenFeature 的分层：业务代码 → OpenFeature SDK → provider → 开关后端；厂商差异被收敛在 provider 这一层。](/images/posts/cncf/644-openfeature-becomes-a-cncf-incubating-project/01-layering.svg)
 
 **重要里程碑：**
 

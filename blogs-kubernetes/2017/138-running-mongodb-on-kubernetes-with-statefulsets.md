@@ -28,7 +28,7 @@
 
 传统观念认为数据库不能跑在容器里。「容器是无状态的！」他们说，而「数据库没有状态就毫无意义！」
 
-当然，这完全不对。在 Google，一切都在容器里跑，包括数据库。你需要的只是合适的工具。[Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 引入了新的 [StatefulSet](/docs/concepts/abstractions/controllers/statefulsets/) API 对象（在更早的版本中，StatefulSet 被称为 PetSet）。有了 StatefulSet，Kubernetes 让运行数据库这类有状态负载变得容易得多。
+当然，这完全不对。在 Google，一切都在容器里跑，包括数据库。你需要的只是合适的工具。[Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 引入了新的 [StatefulSet](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/) API 对象（在更早的版本中，StatefulSet 被称为 PetSet）。有了 StatefulSet，Kubernetes 让运行数据库这类有状态负载变得容易得多。
 
 如果你读过我之前的文章，你会知道如何[用 Docker 创建一个 MEAN Stack 应用](http://blog.sandeepdinesh.com/2015/07/running-mean-web-application-in-docker.html)、然后[把它迁到 Kubernetes](https://medium.com/google-cloud/running-a-mean-stack-on-google-cloud-platform-with-kubernetes-149ca81c2b5d) 以获得更简单的管理与更高的可靠性，以及[创建一个 MongoDB replica set](https://medium.com/google-cloud/mongodb-replica-sets-with-kubernetes-d96606bd9474) 来提供冗余与高可用。
 
@@ -40,7 +40,7 @@
 
 **前置条件与初始设置**
 
-在开始之前，你需要一个 Kubernetes 1.5+ 以及 [Kubernetes 命令行工具](/docs/user-guide/prereqs/)。如果你想跟着这个教程并在 Google Cloud Platform 上操作，你还需要 [Google Cloud SDK](http://cloud.google.com/sdk)。
+在开始之前，你需要一个 Kubernetes 1.5+ 以及 [Kubernetes 命令行工具](https://kubernetes.io/docs/user-guide/prereqs/)。如果你想跟着这个教程并在 Google Cloud Platform 上操作，你还需要 [Google Cloud SDK](http://cloud.google.com/sdk)。
 
 一旦你[创建好 Google Cloud 项目](https://console.cloud.google.com/projectcreate)并配置好 Google Cloud SDK（提示：`gcloud init`），我们就可以创建集群了。
 
@@ -60,7 +60,7 @@ gcloud container clusters get-credentials test-cluster
 
 **搭建 MongoDB replica set**
 
-要搭建 MongoDB replica set，你需要三样东西：一个 [StorageClass](/docs/user-guide/persistent-volumes/#storageclasses)、一个 [Headless Service](/docs/user-guide/services/#headless-services)，以及一个 [StatefulSet](/docs/concepts/abstractions/controllers/statefulsets/)。
+要搭建 MongoDB replica set，你需要三样东西：一个 [StorageClass](https://kubernetes.io/docs/user-guide/persistent-volumes/#storageclasses)、一个 [Headless Service](https://kubernetes.io/docs/user-guide/services/#headless-services)，以及一个 [StatefulSet](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/)。
 
 我已经写好了这些配置文件，你可以从 GitHub 克隆这个示例：
 
@@ -82,13 +82,13 @@ kubectl apply -f mongo-statefulset.yaml
 
 从高层看，它大致长这样：
 
-{{< figure src="/images/posts/kubernetes/138-running-mongodb-on-kubernetes-with-statefulsets/01-replicaset.svg" caption="StatefulSet 按序号逐个创建 Pod，每个 Pod 经 volumeClaimTemplates 从 StorageClass 拿到自己的 100Gi 盘，Headless Service 再为它们提供 mongo-N.mongo 这样的稳定 DNS。" >}}
+![StatefulSet 按序号逐个创建 Pod，每个 Pod 经 volumeClaimTemplates 从 StorageClass 拿到自己的 100Gi 盘，Headless Service 再为它们提供 mongo-N.mongo 这样的稳定 DNS。](/images/posts/kubernetes/138-running-mongodb-on-kubernetes-with-statefulsets/01-replicaset.svg)
 
 我们来逐块细看。
 
 **StorageClass**
 
-StorageClass 告诉 Kubernetes 为数据库节点使用哪种存储。你可以在大量不同环境中配置许多不同类型的 StorageClass。举例来说，如果你在自己的机房运行 Kubernetes，可以用 [GlusterFS](https://www.gluster.org/)。在 GCP 上，你的[存储选择](https://cloud.google.com/compute/docs/disks/)是 SSD 和硬盘。目前已有面向 [AWS](/docs/user-guide/persistent-volumes/#aws)、[Azure](/docs/user-guide/persistent-volumes/#azure-disk)、[Google Cloud](/docs/user-guide/persistent-volumes/#gce)、[GlusterFS](/docs/user-guide/persistent-volumes/#glusterfs)、[OpenStack Cinder](/docs/user-guide/persistent-volumes/#openstack-cinder)、[vSphere](/docs/user-guide/persistent-volumes/#vsphere)、[Ceph RBD](/docs/user-guide/persistent-volumes/#ceph-rbd) 和 [Quobyte](/docs/user-guide/persistent-volumes/#quobyte) 的驱动。
+StorageClass 告诉 Kubernetes 为数据库节点使用哪种存储。你可以在大量不同环境中配置许多不同类型的 StorageClass。举例来说，如果你在自己的机房运行 Kubernetes，可以用 [GlusterFS](https://www.gluster.org/)。在 GCP 上，你的[存储选择](https://cloud.google.com/compute/docs/disks/)是 SSD 和硬盘。目前已有面向 [AWS](https://kubernetes.io/docs/user-guide/persistent-volumes/#aws)、[Azure](https://kubernetes.io/docs/user-guide/persistent-volumes/#azure-disk)、[Google Cloud](https://kubernetes.io/docs/user-guide/persistent-volumes/#gce)、[GlusterFS](https://kubernetes.io/docs/user-guide/persistent-volumes/#glusterfs)、[OpenStack Cinder](https://kubernetes.io/docs/user-guide/persistent-volumes/#openstack-cinder)、[vSphere](https://kubernetes.io/docs/user-guide/persistent-volumes/#vsphere)、[Ceph RBD](https://kubernetes.io/docs/user-guide/persistent-volumes/#ceph-rbd) 和 [Quobyte](https://kubernetes.io/docs/user-guide/persistent-volumes/#quobyte) 的驱动。
 
 StorageClass 的配置如下：
 
@@ -136,7 +136,7 @@ spec:
 
 **StatefulSet**
 
-压轴的部分。StatefulSet 真正运行 MongoDB，并把一切编排在一起。StatefulSet 与 Kubernetes [ReplicaSet](/docs/user-guide/replicasets/)（别和 MongoDB 的 replica set 搞混了！）在某些方面不同，这让它更适合有状态应用。与 Kubernetes ReplicaSet 不同，StatefulSet 下创建的 Pod 有几个独特属性。Pod 的名字不是随机的，每个 Pod 会得到一个带序号的名称。与 Headless Service 结合，这让 Pod 拥有稳定的身份标识。此外，Pod 是一个一个创建而非一次性全部创建，这在引导一个有状态的系统时很有帮助。你可以在[文档](/docs/concepts/abstractions/controllers/statefulsets/)中读到更多关于 StatefulSet 的内容。
+压轴的部分。StatefulSet 真正运行 MongoDB，并把一切编排在一起。StatefulSet 与 Kubernetes [ReplicaSet](https://kubernetes.io/docs/user-guide/replicasets/)（别和 MongoDB 的 replica set 搞混了！）在某些方面不同，这让它更适合有状态应用。与 Kubernetes ReplicaSet 不同，StatefulSet 下创建的 Pod 有几个独特属性。Pod 的名字不是随机的，每个 Pod 会得到一个带序号的名称。与 Headless Service 结合，这让 Pod 拥有稳定的身份标识。此外，Pod 是一个一个创建而非一次性全部创建，这在引导一个有状态的系统时很有帮助。你可以在[文档](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/)中读到更多关于 StatefulSet 的内容。
 
 和之前一样，[这个「sidecar」容器](https://github.com/cvallance/mongo-k8s-sidecar)会自动配置 MongoDB replica set。"sidecar" 是一个辅助容器，帮助主容器完成它的工作。
 

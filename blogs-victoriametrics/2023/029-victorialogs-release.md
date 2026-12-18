@@ -23,13 +23,13 @@
 
 ## **新的可扩展开源方案，简化用户与企业的日志复杂度**
 
-今天我们很高兴地宣布我们的新开源可扩展日志方案 [VictoriaLogs](/products/victorialogs)，它帮助用户与企业把当前的应用程序监控扩展为更具战略意义的、企业范围的「全系统状态」可观测性。
+今天我们很高兴地宣布我们的新开源可扩展日志方案 [VictoriaLogs](https://victoriametrics.com/products/victorialogs)，它帮助用户与企业把当前的应用程序监控扩展为更具战略意义的、企业范围的「全系统状态」可观测性。
 
 当今市场上许多现有日志方案，只能给 IT 专业人员提供一个观察数据库与集群实时运行的有限窗口。
 
 随着运维在全球范围扩大、复杂度上升，这些早期世代的监控方案已无法提供所需的「既细粒度又简化」的视角——而这正是准确观察 time series 数据如何近乎实时地影响业务表现所必需的。
 
-[VictoriaLogs](/products/victorialogs) 由曾在 Google 与 Lyft 工作过的工程师打造，解决了这个问题。
+[VictoriaLogs](https://victoriametrics.com/products/victorialogs) 由曾在 Google 与 Lyft 工作过的工程师打造，解决了这个问题。
 
 它建立在自 VictoriaMetrics 创立以来一直坚持的同一套原则之上：简单、可靠、成本高效。
 
@@ -37,9 +37,9 @@
 
 - 在生产负载下，所需磁盘空间与内存最多比 ElasticSearch 少 10x
 - 比 ElasticSearch 与 Grafana Loki 更易配置与运维
-- [LogsQL](/products/logsql)：一门简单却强大的查询语言
+- [LogsQL](https://victoriametrics.com/products/logsql)：一门简单却强大的查询语言
 
-[](/blog/victorialogs-release/image1.webp)
+[](https://victoriametrics.com/blog/victorialogs-release/image1.webp)
 
 关于该 benchmark 的细节，请查看：
 
@@ -57,7 +57,7 @@
 
 ## **高效、易用的监控，带来更好的可观测性**
 
-[VictoriaLogs](/products/victorialogs) 在运行上高度高效，可处理结构化与非结构化日志，从而与用户所需的复杂大规模基础设施保持最大程度的向后兼容——无论用户来自学术还是商业领域，处于电商还是视频游戏团队。
+[VictoriaLogs](https://victoriametrics.com/products/victorialogs) 在运行上高度高效，可处理结构化与非结构化日志，从而与用户所需的复杂大规模基础设施保持最大程度的向后兼容——无论用户来自学术还是商业领域，处于电商还是视频游戏团队。
 
 VictoriaLogs 以易于安装与使用为设计目标，加速基础设施性能分析，并缩短复杂问题的平均修复时间——这些问题在实时 time series 环境中出现得很快，每一秒都很重要。
 
@@ -65,9 +65,9 @@ VictoriaLogs 还显著提升了系统的可观测性，帮助企业识别与分�
 
 ## **更快的日志查询**
 
-为进一步提升易用性，VictoriaMetrics 的新查询语言 [LogsQL](/products/logsql) 是一门易用而强大的 VictoriaLogs 查询语言。它提供全文检索能力，可对数十亿条日志做任意分析查询。VictoriaLogs 接受来自现有日志 agent、流水线与 stream 的日志，把它们高效存储在一个高度优化的日志数据库中，之后可用 LogsQL 以闪电般的速度查询。
+为进一步提升易用性，VictoriaMetrics 的新查询语言 [LogsQL](https://victoriametrics.com/products/logsql) 是一门易用而强大的 VictoriaLogs 查询语言。它提供全文检索能力，可对数十亿条日志做任意分析查询。VictoriaLogs 接受来自现有日志 agent、流水线与 stream 的日志，把它们高效存储在一个高度优化的日志数据库中，之后可用 LogsQL 以闪电般的速度查询。
 
-VictoriaMetrics 联合创始人 Roman Khavronenko 表示：「作为工程师，我们都太熟悉现代日志系统带来的挫败感了——它们制造了更多复杂度，而不是消除复杂度。日志存在的时间远比监控更久，所以人们很容易忘记它们对现代可观测性有多有用。我们已经成功打造了一个简单易用、易于扩展的监控方案，转向日志是自然而然的下一步。[VictoriaLogs](/products/victorialogs) 为承压的团队提供了对复杂系统及其交互的更强可观测性。它非常适合需要快速识别数据离群点与异常，或识别站点可靠性与可用性的团队。」
+VictoriaMetrics 联合创始人 Roman Khavronenko 表示：「作为工程师，我们都太熟悉现代日志系统带来的挫败感了——它们制造了更多复杂度，而不是消除复杂度。日志存在的时间远比监控更久，所以人们很容易忘记它们对现代可观测性有多有用。我们已经成功打造了一个简单易用、易于扩展的监控方案，转向日志是自然而然的下一步。[VictoriaLogs](https://victoriametrics.com/products/victorialogs) 为承压的团队提供了对复杂系统及其交互的更强可观测性。它非常适合需要快速识别数据离群点与异常，或识别站点可靠性与可用性的团队。」
 
 VictoriaLogs 非常适合需要为公司或团队整体提供日志解决方案的 SRE、DevOps 与系统工程师。
 
@@ -109,8 +109,8 @@ VictoriaLogs 非常适合需要为公司或团队整体提供日志解决方案�
 
 ## **相关资源**
 
-- [VictoriaLogs 产品页](/products/victorialogs)
-- [LogsQL 页面](/products/logsql)
+- [VictoriaLogs 产品页](https://victoriametrics.com/products/victorialogs)
+- [LogsQL 页面](https://victoriametrics.com/products/logsql)
 - [GitHub 上的 VictoriaLogs 与 LogsQL](https://github.com/VictoriaMetrics/VictoriaMetrics)
 - [VictoriaLogs 与 LogsQL 文档](https://docs.victoriametrics.com/victorialogs/)
 - [开源 benchmark](https://github.com/VictoriaMetrics/VictoriaLogs/tree/master/deployment/logs-benchmark)

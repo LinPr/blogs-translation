@@ -31,7 +31,7 @@ Metrics、logs 和 traces 都以带时间戳的遥测形式到达，这让「用
 
 把三者放进一个通用数据库，意味着存储格式对谁都不够贴合。你会在内存、磁盘和查询延迟上付出代价，而且你必须按增长最快的那个信号来扩展整个部署。多年前我们用 VictoriaMetrics 采取了相反的做法，并在加入 logs 和 traces 时保持了下来：每种信号都得到一个围绕其数据如何写入、如何读取而设计的存储与查询引擎。
 
-这个设计正是 DreamHost 从 Prometheus 迁移之后[在跑 7600 万条活跃 time series 的同时把内存用量削减 80%](/blog/dreamhost-case-study/)的原因。VictoriaStack 把同样的设计应用到三种信号上。
+这个设计正是 DreamHost 从 Prometheus 迁移之后[在跑 7600 万条活跃 time series 的同时把内存用量削减 80%](https://victoriametrics.com/blog/dreamhost-case-study/)的原因。VictoriaStack 把同样的设计应用到三种信号上。
 
 下图示意「一个通用库」与「三个专用库」在读写路径上的差异：
 
@@ -67,9 +67,9 @@ VictoriaStack 结合了三个开源产品。VictoriaMetrics 已经在 Spotify、
 
 | Component | Signal | Query language | Ingestion | Query and visualization |
 | --- | --- | --- | --- | --- |
-| [VictoriaMetrics](/products/victoriametrics/) | Metrics | MetricsQL (PromQL-compatible) | OTLP, Prometheus remote write, InfluxDB, Graphite, OpenTSDB, Datadog agent | Grafana, Perses; vmalert for alerting and recording rules |
-| [VictoriaLogs](/products/victorialogs/) | Logs | LogsQL | OTLP, popular log shippers | Grafana, Perses; vmalert for alerting and recording rules |
-| [VictoriaTraces](/products/victoriatraces/) | Traces | LogsQL | OTLP | Grafana, Perses; vmalert for alerting and recording rules |
+| [VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/) | Metrics | MetricsQL (PromQL-compatible) | OTLP, Prometheus remote write, InfluxDB, Graphite, OpenTSDB, Datadog agent | Grafana, Perses; vmalert for alerting and recording rules |
+| [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) | Logs | LogsQL | OTLP, popular log shippers | Grafana, Perses; vmalert for alerting and recording rules |
+| [VictoriaTraces](https://victoriametrics.com/products/victoriatraces/) | Traces | LogsQL | OTLP | Grafana, Perses; vmalert for alerting and recording rules |
 
 VictoriaTraces 构建在 VictoriaLogs 之上。它把 span 存成结构化日志条目，让你用 LogsQL 查询它们，所以已经在跑 VictoriaLogs 的团队加上追踪时不用学一门新的查询语言。
 
@@ -123,22 +123,22 @@ VictoriaMetrics 为 VictoriaMetrics、VictoriaLogs 和 VictoriaTraces 发布了�
 
 ## 从一种信号开始
 
-你不必一次性采用整个 VictoriaStack。大多数团队从当前最花钱的那个信号开始。对很多人来说，那是一套内存预算已经撑不住的 Prometheus、Thanos 或 Mimir；对另一些人来说，那是不断上涨的日志账单。先让那个组件跑一阵，等下一个组件挣得它的位置再加进来。[VictoriaStack 的任何组件都不要求另外两个必须存在](/products/victoriastack/)。
+你不必一次性采用整个 VictoriaStack。大多数团队从当前最花钱的那个信号开始。对很多人来说，那是一套内存预算已经撑不住的 Prometheus、Thanos 或 Mimir；对另一些人来说，那是不断上涨的日志账单。先让那个组件跑一阵，等下一个组件挣得它的位置再加进来。[VictoriaStack 的任何组件都不要求另外两个必须存在](https://victoriametrics.com/products/victoriastack/)。
 
-VictoriaMetrics、VictoriaLogs 和 VictoriaTraces 都是开源的，你可以读、可以跑、可以贡献，完全不需要和我们联系。想要商业支持、长期支持版本和额外能力的团队，可以在自己的基础设施上以 [VictoriaMetrics Enterprise](/products/enterprise/) 运行 VictoriaMetrics 和 VictoriaLogs。完全不想运维后端的团队可以使用 [VictoriaMetrics Cloud](/products/cloud/)，由我们负责开通、升级、监控和备份。选适合你团队的运营模式。
+VictoriaMetrics、VictoriaLogs 和 VictoriaTraces 都是开源的，你可以读、可以跑、可以贡献，完全不需要和我们联系。想要商业支持、长期支持版本和额外能力的团队，可以在自己的基础设施上以 [VictoriaMetrics Enterprise](https://victoriametrics.com/products/enterprise/) 运行 VictoriaMetrics 和 VictoriaLogs。完全不想运维后端的团队可以使用 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)，由我们负责开通、升级、监控和备份。选适合你团队的运营模式。
 
 VictoriaStack 的代码在 [GitHub](https://github.com/VictoriaMetrics) 上，[快速开始](https://docs.victoriametrics.com/victoriastack/quick-start/) 和[部署文档](https://docs.victoriametrics.com/victoriastack/deployment/)覆盖了在 Kubernetes 或裸金属上安装每个方案。欢迎提问、提交 bug 报告和 pull request，正如自 VictoriaMetrics 第一个版本发布以来一直如此。
 
 By engineers, for engineers.
 
-- [victoriastack](/blog/tags/victoriastack/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [victoriatraces](/blog/tags/victoriatraces/)
-- [open source](/blog/tags/open-source/)
-- [observability](/blog/tags/observability/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [kubernetes](/blog/tags/kubernetes/)
+- [victoriastack](https://victoriametrics.com/blog/tags/victoriastack/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [victoriatraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
 
 ---
 

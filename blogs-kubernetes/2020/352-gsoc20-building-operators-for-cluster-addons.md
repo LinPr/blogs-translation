@@ -48,8 +48,7 @@ addon operator 能解决很多问题，但它们自身也有挑战。[cluster-ad
 
 [kubebuilder-declarative-pattern](https://github.com/kubernetes-sigs/kubebuilder-declarative-pattern)（下文简称 KDP）仓库是在 [kubebuilder](https://github.com/kubernetes-sigs/kubebuilder) SDK 之上加的一层 addon 专用工具。给 `kubebuilder create` 命令传入实验性的 `--pattern=addon` 参数即可启用它。两者一起生成 addon operator 的基础代码。实习期间，我在 KDP 和 cluster-addons 里做了若干功能。
 
-{{< figure src="/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/01-build-stack.svg"
-    caption="addon operator 的构建栈：kubebuilder 生成骨架，KDP 以 --pattern=addon 在其上补 addon 专用工具，最终产出带 CRD 与 controller 的 operator。" >}}
+![addon operator 的构建栈：kubebuilder 生成骨架，KDP 以 --pattern=addon 在其上补 addon 专用工具，最终产出带 CRD 与 controller 的 operator。](/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/01-build-stack.svg)
 
 ### operator 版本检查
 
@@ -59,8 +58,7 @@ addon operator 能解决很多问题，但它们自身也有挑战。[cluster-ad
 
 此前只支持用本地文件目录和 HTTPS 仓库存放 manifest。让 addon operator 的创建者能够把 manifest 存进 GitHub 仓库，可以加快开发并获得版本控制能力。启动 controller 时，你可以传一个 flag 来指定 channels 目录的位置。channels 目录里存放着不同版本的 manifest，controller 从这个目录拉取 manifest 并应用到集群。实习期间，我把它扩展到了 Git 仓库。
 
-{{< figure src="/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/02-reconcile-loop.svg"
-    caption="reconcile 循环：CR 声明期望的 addon 版本，controller 从 channels 目录取出对应版本的 manifest 并 apply 到集群，变更事件再把 CR 送回队列。" >}}
+![reconcile 循环：CR 声明期望的 addon 版本，controller 从 channels 目录取出对应版本的 manifest 并 apply 到集群，变更事件再把 CR 送回队列。](/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/02-reconcile-loop.svg)
 
 > 💡 **译注**：为什么要把 manifest 放进一个可版本化的 channels 目录，而不是写进 operator？因为 addon 的升级在 Kubernetes 里应该只是「改一个字段」——把 CR 指到新版本，由 controller 找到该版本的 manifest 并 apply。这样 operator 代码里不需要内置任何 addon 知识，新增版本只是往目录里加一个子目录，回滚也只是把字段改回去。
 
@@ -94,8 +92,7 @@ operator 最大的顾虑之一就是 RBAC。你得手动翻遍 manifest，为每
 
 通用 controller 可以在不需要太多配置的 addon 之间共享。这减少了集群的资源消耗，因为它减少了需要运行的 controller 数量。此外，你不必自己构建 operator，直接用通用 controller 即可；当你觉得需求已经增长、需要一个更复杂的 operator 时，随时可以用 kubebuilder 脚手架生成代码，从通用 operator 停下的地方继续。要使用通用 controller，你可以用这个工具（[generic-addon](https://github.com/kubernetes-sigs/cluster-addons/blob/master/tools/generic-addon/README.md)）生成 CustomResourceDefinition（CRD）。你传入 kind、group，以及 channels 目录的位置（它也可以是 Git 仓库！）。这个工具会为你生成 CRD、RBAC manifest 以及两个自定义资源。
 
-{{< figure src="/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/03-generic-controller.svg"
-    caption="共享的通用 controller：一个 controller 按 CR 里的 objectKind 找到各自的 channels 目录，从而同时管理多个无需额外配置的 addon。" >}}
+![共享的通用 controller：一个 controller 按 CR 里的 objectKind 找到各自的 channels 目录，从而同时管理多个无需额外配置的 addon。](/images/posts/kubernetes/352-gsoc20-building-operators-for-cluster-addons/03-generic-controller.svg)
 
 流程如下：
 

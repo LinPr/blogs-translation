@@ -118,8 +118,7 @@ z/c .   .   .   .   .   .   .   .   .
 
 下图是这套验证回路：
 
-{{< figure src="/images/posts/kubernetes/377-defining-networkpolicy-conformance-cni-providers/01-conformance-loop.svg"
-    caption="先跑一次全通的控制组拿到 81 个基线数据点，再施加策略 / 标签扰动并重采矩阵，最后与预期比对：差异模式本身就是 bug 的定位线索。" >}}
+![先跑一次全通的控制组拿到 81 个基线数据点，再施加策略 / 标签扰动并重采矩阵，最后与预期比对：差异模式本身就是 bug 的定位线索。](/images/posts/kubernetes/377-defining-networkpolicy-conformance-cni-providers/01-conformance-loop.svg)
 
 ## Cyclonus：迈向 NetworkPolicy 一致性的下一步
 
@@ -346,8 +345,8 @@ Cyclonus 与 e2e 测试用同一套策略来验证 NetworkPolicy——通过 TCP
 
 除了把实现了 NetworkPolicy 的 CNI 插件的一致性验证方案理清，子项目贡献者还花了一些时间，为几个常见需求改进 Kubernetes NetworkPolicy API。经过数月讨论，我们最终确定了几处核心改进方向：
 
-- 端口范围策略：我们现在允许为策略指定一个**范围**的端口。这让对 FTP 或虚拟化等场景感兴趣的用户可以启用更高级的策略。NetworkPolicy 的端口范围选项将在 Kubernetes 1.21 中可用。详情见[以端口范围为目标](/docs/concepts/services-networking/network-policies/#targeting-a-range-of-ports)。
-- 用名字引用命名空间的策略：从 Kubernetes 1.21 起，用户在构造 Network Policy 对象时可以用名字作为命名空间的目标。这是与 API Machinery 侧的 Jordan Liggitt 和 Tim Hockin 合作完成的。这个改动让我们在不真正改动 API 的前提下改善了 Network Policy 的用户体验！更多细节可阅读 Namespace 页面中的[自动打标签](/docs/concepts/overview/working-with-objects/namespaces/#automatic-labelling)。简而言之，对于 Kubernetes 1.21 及之后版本，**所有命名空间**默认都会带上下面这个标签：
+- 端口范围策略：我们现在允许为策略指定一个**范围**的端口。这让对 FTP 或虚拟化等场景感兴趣的用户可以启用更高级的策略。NetworkPolicy 的端口范围选项将在 Kubernetes 1.21 中可用。详情见[以端口范围为目标](https://kubernetes.io/docs/concepts/services-networking/network-policies/#targeting-a-range-of-ports)。
+- 用名字引用命名空间的策略：从 Kubernetes 1.21 起，用户在构造 Network Policy 对象时可以用名字作为命名空间的目标。这是与 API Machinery 侧的 Jordan Liggitt 和 Tim Hockin 合作完成的。这个改动让我们在不真正改动 API 的前提下改善了 Network Policy 的用户体验！更多细节可阅读 Namespace 页面中的[自动打标签](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/#automatic-labelling)。简而言之，对于 Kubernetes 1.21 及之后版本，**所有命名空间**默认都会带上下面这个标签：
 
   ```
   kubernetes.io/metadata.name: <name-of-namespace>

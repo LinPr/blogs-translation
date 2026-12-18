@@ -22,7 +22,7 @@ Kubernetes 早期版本对 swap 的态度是「发现就拒绝启动」，原因
 
 ---
 
-1.22 版本[引入了 Alpha 支持](/blog/2021/08/09/run-nodes-with-swap-alpha/)，可以按节点为运行在 Linux 上的 Kubernetes 工作负载配置 swap 内存的使用。现在，在 1.28 版本中，Linux 节点上的 swap 支持已晋级为 Beta，并带来了诸多新改进。
+1.22 版本[引入了 Alpha 支持](https://kubernetes.io/blog/2021/08/09/run-nodes-with-swap-alpha/)，可以按节点为运行在 Linux 上的 Kubernetes 工作负载配置 swap 内存的使用。现在，在 1.28 版本中，Linux 节点上的 swap 支持已晋级为 Beta，并带来了诸多新改进。
 
 在 1.22 版本之前，Kubernetes 并不为 Linux 系统上的 swap 内存提供支持。这是因为在涉及 swap 内存时，要保证并核算 Pod 的内存使用本身就存在固有困难。因此，swap 支持在 Kubernetes 的初始设计中被视为超出范围，而 kubelet 的默认行为是：一旦在节点上检测到 swap 内存，就启动失败。
 
@@ -45,7 +45,7 @@ memorySwap:
 `swapBehavior` 可用的配置项有：
 
 - `UnlimitedSwap`（默认）：Kubernetes 工作负载可以使用它们所请求的任意多 swap 内存，直到系统上限。
-- `LimitedSwap`：Kubernetes 工作负载对 swap 内存的使用受到限制。只有 [Burstable](/docs/concepts/workloads/pods/pod-qos/#burstable) QoS 的 Pod 被允许使用 swap。
+- `LimitedSwap`：Kubernetes 工作负载对 swap 内存的使用受到限制。只有 [Burstable](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#burstable) QoS 的 Pod 被允许使用 swap。
 
 如果未指定 `memorySwap` 配置且特性门控已启用，kubelet 默认会采用与 `UnlimitedSwap` 设置相同的行为。
 
@@ -57,7 +57,7 @@ memorySwap:
 
 ### 开始之前
 
-本演示要求已安装 kubeadm 工具，安装步骤见 [kubeadm 安装指南](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。如果节点上已启用 swap，可以继续创建集群；如果未启用 swap，请参考给出的说明来启用它。
+本演示要求已安装 kubeadm 工具，安装步骤见 [kubeadm 安装指南](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。如果节点上已启用 swap，可以继续创建集群；如果未启用 swap，请参考给出的说明来启用它。
 
 ### 创建 swap 文件并打开 swap
 
@@ -112,8 +112,7 @@ swap 限额的配置方式为：
 
 需要强调的是，对于 Burstable QoS Pod 中的容器，可以通过把内存请求设置为与内存限制相等来退出 swap 使用。以这种方式配置的容器将无法访问 swap 内存。
 
-{{< figure src="/images/posts/kubernetes/530-swap-linux-beta/01-swap-limit-path.svg"
-    caption="swap 上限的落地链路：kubelet 只负责按比例算出配额，把值交给 CRI，由运行时写入容器级 cgroup 的 memory.swap.max，内核据此执行限制。" >}}
+![swap 上限的落地链路：kubelet 只负责按比例算出配额，把值交给 CRI，由运行时写入容器级 cgroup 的 memory.swap.max，内核据此执行限制。](/images/posts/kubernetes/530-swap-linux-beta/01-swap-limit-path.svg)
 
 ## 它是如何工作的？
 
@@ -122,15 +121,15 @@ swap 限额的配置方式为：
 - 它能够在启用 swap 的情况下启动。
 - 默认情况下，它会指示容器运行时接口（CRI）为 Kubernetes 工作负载分配零 swap 内存。
 
-节点上的 swap 配置通过 [KubeletConfiguration 中的 `memorySwap`](/docs/reference/config-api/kubelet-config.v1/) 暴露给集群管理员。作为集群管理员，你可以通过设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
+节点上的 swap 配置通过 [KubeletConfiguration 中的 `memorySwap`](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1/) 暴露给集群管理员。作为集群管理员，你可以通过设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
 
-kubelet [使用 CRI](/docs/concepts/architecture/cri/)（容器运行时接口）API，指示 CRI 以某种方式配置特定的 cgroup v2 参数（例如 `memory.swap.max`），从而为容器启用所需的 swap 配置。随后由 CRI 负责把这些设置写入容器级别的 cgroup。
+kubelet [使用 CRI](https://kubernetes.io/docs/concepts/architecture/cri/)（容器运行时接口）API，指示 CRI 以某种方式配置特定的 cgroup v2 参数（例如 `memory.swap.max`），从而为容器启用所需的 swap 配置。随后由 CRI 负责把这些设置写入容器级别的 cgroup。
 
 ## 我该如何监控 swap？
 
 Alpha 版本的一个明显缺陷是无法监控和内省 swap 使用情况。这个问题在 Kubernetes 1.28 引入的 Beta 版本中已经得到解决，现在可以通过多种不同的方式监控 swap 使用情况。
 
-Beta 版本的 kubelet 现在会收集[节点级指标统计](/docs/reference/instrumentation/node-metrics/)，可以通过 kubelet 的 `/metrics/resource` 和 `/stats/summary` HTTP 端点访问。这使得能够直接查询 kubelet 的客户端在使用 `LimitedSwap` 时监控 swap 使用量和剩余 swap 内存。此外，cadvisor 新增了 `machine_swap_bytes` 指标，用于展示机器的物理 swap 总容量。
+Beta 版本的 kubelet 现在会收集[节点级指标统计](https://kubernetes.io/docs/reference/instrumentation/node-metrics/)，可以通过 kubelet 的 `/metrics/resource` 和 `/stats/summary` HTTP 端点访问。这使得能够直接查询 kubelet 的客户端在使用 `LimitedSwap` 时监控 swap 使用量和剩余 swap 内存。此外，cadvisor 新增了 `machine_swap_bytes` 指标，用于展示机器的物理 swap 总容量。
 
 ## 注意事项
 
@@ -144,13 +143,13 @@ Beta 版本的 kubelet 现在会收集[节点级指标统计](/docs/reference/in
 
 ### 安全风险
 
-在未加密的系统上启用 swap 会带来安全风险，因为关键信息（例如代表 Kubernetes Secrets 的卷）[可能被换出到磁盘上](/docs/concepts/configuration/secret/#information-security-for-secrets)。如果未授权人员获得了对磁盘的访问权，他们就有可能获取这些机密数据。为缓解这一风险，Kubernetes 项目强烈建议对 swap 空间加密。不过，处理加密 swap 不在 kubelet 的职责范围内；它属于通用的操作系统配置问题，应当在那个层面解决。为管理员提供加密的 swap 以缓解该风险，是管理员的责任。
+在未加密的系统上启用 swap 会带来安全风险，因为关键信息（例如代表 Kubernetes Secrets 的卷）[可能被换出到磁盘上](https://kubernetes.io/docs/concepts/configuration/secret/#information-security-for-secrets)。如果未授权人员获得了对磁盘的访问权，他们就有可能获取这些机密数据。为缓解这一风险，Kubernetes 项目强烈建议对 swap 空间加密。不过，处理加密 swap 不在 kubelet 的职责范围内；它属于通用的操作系统配置问题，应当在那个层面解决。为管理员提供加密的 swap 以缓解该风险，是管理员的责任。
 
 此外，如前所述，在 `LimitedSwap` 下用户可以通过把内存请求设置为与内存限制相等，来选择对某个容器完全禁用 swap。这样就能阻止相应容器访问 swap 内存。
 
 ## 展望
 
-Kubernetes 1.28 版本引入了 Linux 节点上 swap 内存的 Beta 支持，我们将继续朝着该特性的[正式可用](/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)努力。我希望这包括：
+Kubernetes 1.28 版本引入了 Linux 节点上 swap 内存的 Beta 支持，我们将继续朝着该特性的[正式可用](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)努力。我希望这包括：
 
 - 增加从 kubelet 在宿主机上检测到的 swap 中预留一部分给系统的能力。
 - 增加通过 cgroups 在 Pod 级别控制 swap 消耗的支持。
@@ -160,7 +159,7 @@ Kubernetes 1.28 版本引入了 Linux 节点上 swap 内存的 Beta 支持，我
 
 ## 我怎样才能了解更多？
 
-你可以查阅当前关于在 Kubernetes 中使用 swap 的[文档](/docs/concepts/architecture/nodes/#swap-memory)。
+你可以查阅当前关于在 Kubernetes 中使用 swap 的[文档](https://kubernetes.io/docs/concepts/architecture/nodes/#swap-memory)。
 
 更多信息，以及协助测试和提供反馈，请参阅 [KEP-2400](https://github.com/kubernetes/enhancements/issues/4128) 及其[设计方案](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2400-node-swap/README.md)。
 

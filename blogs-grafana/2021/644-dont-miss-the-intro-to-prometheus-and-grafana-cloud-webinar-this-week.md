@@ -21,11 +21,11 @@
 
 明天（4 月 22 日）12:30 ET / 16:30 UTC，欢迎参加一场入门级的 Prometheus 直播网络研讨会，主讲人是该项目维护者 Goutham Veeramachaneni。
 
-在这场一小时的研讨会上，Goutham 会先概述这个开源项目——它已经成为监控 Kubernetes 和现代云原生系统的事实标准。之后他会演示，用 [Grafana Cloud（我们可组合的可观测性平台）](/products/cloud/) 上手 Prometheus 有多容易。面向 Prometheus 的完全新手，他会展示 Grafana Labs 团队为了让 Prometheus 变得极易采用和易用都做了哪些工作：几分钟内就能让 metrics 和告警跑起来。
+在这场一小时的研讨会上，Goutham 会先概述这个开源项目——它已经成为监控 Kubernetes 和现代云原生系统的事实标准。之后他会演示，用 [Grafana Cloud（我们可组合的可观测性平台）](https://grafana.com/products/cloud/) 上手 Prometheus 有多容易。面向 Prometheus 的完全新手，他会展示 Grafana Labs 团队为了让 Prometheus 变得极易采用和易用都做了哪些工作：几分钟内就能让 metrics 和告警跑起来。
 
 > 💡 **译注**：把「入门 Prometheus」和「用 Grafana Cloud 演示」放在同一场会里，是刻意的组合。原生 Prometheus 是单进程、本地 TSDB、不带内建的高可用和长期存储，想让它「能用」通常要先解决数据保留、扩容和双副本去重这几件事——对新手来说，这些运维细节比写第一条 PromQL 难得多。托管的 hosted Prometheus 用 remote_write 把数据接走，这些负担被平台吸收，于是入门成本从「搭一套存储」降到了「申请一个端点 + 一个 API key」。这也解释了文案里「几分钟」这个说法的底气。
 
-[在这里报名「Prometheus 与 Grafana Cloud 入门」](/go/webinar/intro-to-prometheus-and-grafana/)。如果你还没在用 Grafana Cloud，我们新推出了免费和付费套餐，覆盖各种用例——[现在就可以免费注册](/auth/sign-up/create-user/)。
+[在这里报名「Prometheus 与 Grafana Cloud 入门」](https://grafana.com/go/webinar/intro-to-prometheus-and-grafana/)。如果你还没在用 Grafana Cloud，我们新推出了免费和付费套餐，覆盖各种用例——[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user/)。
 
 ---
 

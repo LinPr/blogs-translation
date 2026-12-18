@@ -20,14 +20,13 @@
 
 ---
 
-全新的 [Sqlyze Enterprise 插件](/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt) 让你能把 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 实例连接到所有你常用的 SQL 数据库、许多 NoSQL 数据库，以及诸多其他非 SQL 数据源——从文档数据库到 ERP 系统，甚至 Slack。你不需要了解这些数据源的原生查询语法，直接用 SQL 就行。
+全新的 [Sqlyze Enterprise 插件](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt) 让你能把 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 实例连接到所有你常用的 SQL 数据库、许多 NoSQL 数据库，以及诸多其他非 SQL 数据源——从文档数据库到 ERP 系统，甚至 Slack。你不需要了解这些数据源的原生查询语法，直接用 SQL 就行。
 
 Sqlyze Enterprise 插件的核心是 ODBC。市面上有数百个针对不同数据库/数据源的 ODBC 驱动。因此，只要存在对应的 ODBC 驱动，你现在就能在 Grafana 里用 SQL 查询它。
 
 下图是从 Databricks 到 Grafana 面板的完整链路，注意每一跳的协议都在变：
 
-{{< figure src="/images/posts/grafana/928-monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin/01-query-path.svg"
-    caption="查询链路：Grafana 面板发出 SQL，Sqlyze 数据源把它交给 ODBC 驱动，由驱动翻译成 Databricks 能理解的语句，结果再原路返回。" >}}
+![查询链路：Grafana 面板发出 SQL，Sqlyze 数据源把它交给 ODBC 驱动，由驱动翻译成 Databricks 能理解的语句，结果再原路返回。](/images/posts/grafana/928-monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin/01-query-path.svg)
 
 ## 什么是 Databricks？
 
@@ -66,7 +65,7 @@ Driver=/Library/simba/spark/lib/libsparkodbc.so
 
 ![Databricks 集群的 JDBC/ODBC 连接参数页](https://a-us.storyblok.com/f/1022730/3c45668dd4/databricks-driver-settings.png/m/filters:format(webp):quality(90)/)
 
-**第 3 步：** 在 Grafana 上安装 [Sqlyze 插件](/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)
+**第 3 步：** 在 Grafana 上安装 [Sqlyze 插件](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)
 
 **第 4 步：** 用你的驱动设置创建一个新的 Sqlyze 数据源，示例见下。注意：Driver 必须与 `odbcinst.ini` 文件中的条目名一致。
 
@@ -98,21 +97,21 @@ Driver=/Library/simba/spark/lib/libsparkodbc.so
 
 ### 如何按州和县查询 COVID-19 污水数据
 
-这个数据集还提供了该污水厂服务范围内的人口数。再加一条查询和一个 [stat 面板](/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)来展示这个指标。
+这个数据集还提供了该污水厂服务范围内的人口数。再加一条查询和一个 [stat 面板](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)来展示这个指标。
 
 ![用 stat 面板展示服务人口](https://a-us.storyblok.com/f/1022730/bd6f83d496/dashboard-covid19-wastewater-population-served.png/m/filters:format(webp):quality(90)/)
 
-我们还能看到这家污水处理厂管辖范围内的具体县。把受影响的县列出来会很有意思。由于可能涉及多个县，我们再加一个面板，用[表格](/docs/grafana/latest/visualizations/table/?pg=blog&plcmt=body-txt)来展示。
+我们还能看到这家污水处理厂管辖范围内的具体县。把受影响的县列出来会很有意思。由于可能涉及多个县，我们再加一个面板，用[表格](https://grafana.com/docs/grafana/latest/visualizations/table/?pg=blog&plcmt=body-txt)来展示。
 
 ![用表格展示该污水厂覆盖的多个县](https://a-us.storyblok.com/f/1022730/f564e0b819/dashboard-covid19-wastewater-counties.png/m/filters:format(webp):quality(90)/)
 
-再加一个[文本面板](/docs/grafana/latest/visualizations/text-panel/?pg=blog&plcmt=body-txt)来解释这个指标。到这里，一个完整的仪表盘已经有雏形了。
+再加一个[文本面板](https://grafana.com/docs/grafana/latest/visualizations/text-panel/?pg=blog&plcmt=body-txt)来解释这个指标。到这里，一个完整的仪表盘已经有雏形了。
 
 ![加入文本面板说明指标含义](https://a-us.storyblok.com/f/1022730/795474bd09/dashboard-covid19-wastewater-text-panel.png/m/filters:format(webp):quality(90)/)
 
-我此前把查询硬编码成了密歇根州。现在来加一些[模板变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，让用户可以选择州和县，查看其他地方的污水处理厂——也许是离家更近的，或者他们未来要去旅行的地方——的病毒水平。
+我此前把查询硬编码成了密歇根州。现在来加一些[模板变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，让用户可以选择州和县，查看其他地方的污水处理厂——也许是离家更近的，或者他们未来要去旅行的地方——的病毒水平。
 
-首先，添加一个[查询类型的变量](/docs/grafana/latest/variables/variable-types/add-query-variable/?pg=blog&plcmt=body-txt)来获取州列表。
+首先，添加一个[查询类型的变量](https://grafana.com/docs/grafana/latest/variables/variable-types/add-query-variable/?pg=blog&plcmt=body-txt)来获取州列表。
 
 ![用查询变量拉取州列表](https://a-us.storyblok.com/f/1022730/d68afd420e/dashboard-covid19-wastewater-state-query-type-variable.png/m/filters:format(webp):quality(90)/)
 
@@ -120,7 +119,7 @@ Driver=/Library/simba/spark/lib/libsparkodbc.so
 
 ![县列表查询引用 state 变量](https://a-us.storyblok.com/f/1022730/c0bef8781c/dashboard-covid19-wastewater-county-query-type-variable.png/m/filters:format(webp):quality(90)/)
 
-现在编辑我们的 [time series 面板](/docs/grafana/latest/visualizations/time-series/?pg=blog&plcmt=body-txt)，把查询改成使用这些新变量。
+现在编辑我们的 [time series 面板](https://grafana.com/docs/grafana/latest/visualizations/time-series/?pg=blog&plcmt=body-txt)，把查询改成使用这些新变量。
 
 ```
 select date_start as time, wwtp_jurisdiction, percentile
@@ -146,11 +145,11 @@ and county_names = '$county'
 
 ![多选县之后，同一张图里对比多个县的曲线](https://a-us.storyblok.com/f/1022730/bc8352d833/dashboard-covid19-in-wastewater-for-5-months.png/m/filters:format(webp):quality(90)/)
 
-就是这样——借助 [Sqlyze 数据源插件](/grafana/plugins/grafana-odbc-datasource/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)，我们能在 [Databricks](https://databricks.com/) 上查询 [COVID-19 污水监测数据](https://covid.cdc.gov/covid-data-tracker/#wastewater-surveillance)。
+就是这样——借助 [Sqlyze 数据源插件](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)，我们能在 [Databricks](https://databricks.com/) 上查询 [COVID-19 污水监测数据](https://covid.cdc.gov/covid-data-tracker/#wastewater-surveillance)。
 
-请记住，[Sqlyze 插件](/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)还能连接许多其他数据源，例如 [REST API](/blog/2022/07/12/how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)。更多示例敬请期待！
+请记住，[Sqlyze 插件](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)还能连接许多其他数据源，例如 [REST API](https://grafana.com/blog/2022/07/12/how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)。更多示例敬请期待！
 
-*Sqlyze Enterprise 插件面向拥有 Grafana Enterprise 许可证的用户提供。想了解更多信息或开始使用，请查看 **[Sqlyze 插件页面](/grafana/plugins/grafana-odbc-datasource/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)** 或 **[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=sqlyze&pg=blog&plcmt=body-txt)**。*
+*Sqlyze Enterprise 插件面向拥有 Grafana Enterprise 许可证的用户提供。想了解更多信息或开始使用，请查看 **[Sqlyze 插件页面](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin&plcmt=in-text)** 或 **[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=sqlyze&pg=blog&plcmt=body-txt)**。*
 
 ---
 

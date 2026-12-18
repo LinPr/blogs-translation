@@ -61,8 +61,7 @@ profiles:
 
 这四个指标其实是同一块 GPU 上由粗到细的四个观测层次，选错层次就会看到「很忙」却找不到瓶颈：
 
-{{< figure src="/images/posts/cncf/836-tackling-gpu-underutilization-in-kubernetes-runtimes/01-util-metrics.svg"
-    caption="GPU 利用率指标的四个层次：从整卡是否有 kernel 在跑，逐级下钻到 SM 活跃比例与 warp 占用率；最上层的 `DCGM_FI_DEV_GPU_UTIL` 名字最直白，却已过时且不兼容 MIG。" >}}
+![GPU 利用率指标的四个层次：从整卡是否有 kernel 在跑，逐级下钻到 SM 活跃比例与 warp 占用率；最上层的 `DCGM_FI_DEV_GPU_UTIL` 名字最直白，却已过时且不兼容 MIG。](/images/posts/cncf/836-tackling-gpu-underutilization-in-kubernetes-runtimes/01-util-metrics.svg)
 
 ## 提升 GPU 利用率的项目与方案
 
@@ -125,8 +124,7 @@ spec:
 
 一条 Pod 从声明到真正拿到切片，要经过 claim、参数对象与 DRA driver 三段接力：
 
-{{< figure src="/images/posts/cncf/836-tackling-gpu-underutilization-in-kubernetes-runtimes/02-dra-claim-flow.svg"
-    caption="DRA 的分配链路：工作负载引用 ResourceClaim，claim 通过 parametersRef 指向 GpuClaimParameters（MIG 或 MPS 策略），最终由 DRA driver 落成具体的 GPU 切片。" >}}
+![DRA 的分配链路：工作负载引用 ResourceClaim，claim 通过 parametersRef 指向 GpuClaimParameters（MIG 或 MPS 策略），最终由 DRA driver 落成具体的 GPU 切片。](/images/posts/cncf/836-tackling-gpu-underutilization-in-kubernetes-runtimes/02-dra-claim-flow.svg)
 
 > 💡 **译注**：MIG 与 MPS 是两条互补的切分路径，这也是 DRA 同时支持两者的原因。MIG 在硬件层面把 GPU 切成固定的实例档位（如 `1g.10gb`），隔离性强、故障域清晰，但档位不可任意组合；MPS 在软件层面让多个进程共享同一块 GPU 的 SM 与显存，粒度自由（可按显存、按线程百分比），代价是隔离弱、一个进程崩了可能影响同卡其他进程。也正因为 MIG 档位固定，只靠 device plugin 报「整卡」或「固定切片」永远无法贴合波动负载，动态切分才成为必需。
 

@@ -115,8 +115,7 @@ spec:
 
 下图示意这条护栏在请求链路上的位置：
 
-{{< figure src="/images/posts/cncf/1148-automating-nis2-compliance-in-kubernetes-with-kyverno-a-practical-guide/01-admission-flow.svg"
-    caption="Kyverno 护栏的准入路径：策略在 API Server 的准入链里对即将落库的对象求值，Audit 模式只记录违规，Enforce 模式直接拒绝。" >}}
+![Kyverno 护栏的准入路径：策略在 API Server 的准入链里对即将落库的对象求值，Audit 模式只记录违规，Enforce 模式直接拒绝。](/images/posts/cncf/1148-automating-nis2-compliance-in-kubernetes-with-kyverno-a-practical-guide/01-admission-flow.svg)
 
 ## 实用实现示例
 

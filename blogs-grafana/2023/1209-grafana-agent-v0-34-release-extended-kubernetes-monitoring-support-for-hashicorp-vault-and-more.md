@@ -21,7 +21,7 @@
 
 ---
 
-v0.34 版本包含远程机密（remote secrets）、更好的 Kubernetes 集成等特性，而最重要的是，更多社区参与。Grafana Agent 团队也很高兴继续推动 [Grafana Agent Flow](/docs/agent/latest/flow/?pg=blog&plcmt=body-tx) 的成长——这是一种让 Grafana Agent 更易用、更强大的配置模式。
+v0.34 版本包含远程机密（remote secrets）、更好的 Kubernetes 集成等特性，而最重要的是，更多社区参与。Grafana Agent 团队也很高兴继续推动 [Grafana Agent Flow](https://grafana.com/docs/agent/latest/flow/?pg=blog&plcmt=body-tx) 的成长——这是一种让 Grafana Agent 更易用、更强大的配置模式。
 
 我们的「大帐篷」与厂商中立路线，让 Agent 能用你已经在用的协议与格式来满足需求，而不是要求你改造应用去适配它。
 
@@ -52,22 +52,22 @@ v0.34 版本包含远程机密（remote secrets）、更好的 Kubernetes 集成
 
 ## Grafana Agent Flow 新组件
 
-v0.34 通过新增若干 exporter，继续推进 Grafana Agent Flow 与 [Grafana Agent static 模式](/docs/agent/latest/static/?pg=blog&plcmt=body-txt)之间的功能对齐。本次发布还包含一个令人兴奋的新组件 [remote.vault](/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt)，它让 Grafana Agent 得以避免内嵌机密或其他类型的敏感数据。
+v0.34 通过新增若干 exporter，继续推进 Grafana Agent Flow 与 [Grafana Agent static 模式](https://grafana.com/docs/agent/latest/static/?pg=blog&plcmt=body-txt)之间的功能对齐。本次发布还包含一个令人兴奋的新组件 [remote.vault](https://grafana.com/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt)，它让 Grafana Agent 得以避免内嵌机密或其他类型的敏感数据。
 
 v0.34 新增组件包括：
 
-- [loki.source.api](/docs/agent/next/flow/reference/components/loki.source.api/?pg=blog&plcmt=body-txt)：通过 HTTP 接收 [Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 日志
-- [loki.source.awsfirehose](/docs/agent/next/flow/reference/components/loki.source.awsfirehose/?pg=blog&plcmt=body-txt)：接收来自 Amazon Kinesis Data Firehose 的日志条目
-- [prometheus.exporter.snowflake](/docs/agent/latest/flow/reference/components/prometheus.exporter.snowflake/?pg=blog&plcmt=body-txt)：监控 Snowflake
-- [prometheus.exporter.mssql](/docs/agent/latest/flow/reference/components/prometheus.exporter.mssql/?pg=blog&plcmt=body-txt)：监控 Microsoft SQL Server
-- [prometheus.exporter.dnsmasq](/docs/agent/latest/flow/reference/components/prometheus.exporter.dnsmasq/?pg=blog&plcmt=body-txt)：监控 DNS 信息
-- [prometheus.operator.servicemonitors](/docs/agent/next/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt)：监控 Kubernetes 内的 ServiceMonitor
-- [prometheus.receive\_http](/docs/agent/next/flow/reference/components/prometheus.receive_http/?pg=blog&plcmt=body-txt)：通过 remote\_write 接收 Prometheus 指标
-- [remote.vault](/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt)：把存放在 HashiCorp Vault 中的机密作为机密供其他组件使用
+- [loki.source.api](https://grafana.com/docs/agent/next/flow/reference/components/loki.source.api/?pg=blog&plcmt=body-txt)：通过 HTTP 接收 [Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 日志
+- [loki.source.awsfirehose](https://grafana.com/docs/agent/next/flow/reference/components/loki.source.awsfirehose/?pg=blog&plcmt=body-txt)：接收来自 Amazon Kinesis Data Firehose 的日志条目
+- [prometheus.exporter.snowflake](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.snowflake/?pg=blog&plcmt=body-txt)：监控 Snowflake
+- [prometheus.exporter.mssql](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.mssql/?pg=blog&plcmt=body-txt)：监控 Microsoft SQL Server
+- [prometheus.exporter.dnsmasq](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.dnsmasq/?pg=blog&plcmt=body-txt)：监控 DNS 信息
+- [prometheus.operator.servicemonitors](https://grafana.com/docs/agent/next/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt)：监控 Kubernetes 内的 ServiceMonitor
+- [prometheus.receive\_http](https://grafana.com/docs/agent/next/flow/reference/components/prometheus.receive_http/?pg=blog&plcmt=body-txt)：通过 remote\_write 接收 Prometheus 指标
+- [remote.vault](https://grafana.com/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt)：把存放在 HashiCorp Vault 中的机密作为机密供其他组件使用
 
 ## Kubernetes 监控：ServiceMonitor
 
-Grafana Agent Flow 持续引入[监控 Kubernetes 集群](/blog/2023/05/03/grafana-agent-v0.33-release-reusable-pipelines-monitoring-kubernetes-pods-and-more/?pg=blog&plcmt=body-txt)的能力。[prometheus.operator.servicemonitors](/docs/agent/next/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt)组件在 [prometheus.operator.podmonitors](/docs/agent/latest/flow/reference/components/prometheus.operator.podmonitors/?pg=blog&plcmt=body-txt) 的基础上继续推进 Flow 的 Kubernetes 路径，让你能够发现并抓取 ServiceMonitor。
+Grafana Agent Flow 持续引入[监控 Kubernetes 集群](https://grafana.com/blog/2023/05/03/grafana-agent-v0.33-release-reusable-pipelines-monitoring-kubernetes-pods-and-more/?pg=blog&plcmt=body-txt)的能力。[prometheus.operator.servicemonitors](https://grafana.com/docs/agent/next/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt)组件在 [prometheus.operator.podmonitors](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.operator.podmonitors/?pg=blog&plcmt=body-txt) 的基础上继续推进 Flow 的 Kubernetes 路径，让你能够发现并抓取 ServiceMonitor。
 
 下面的示例把发现的 ServiceMonitor 限定为特定命名空间 `my-app` 中、带标签 `team=ops` 的那些：
 
@@ -87,7 +87,7 @@ prometheus.operator.servicemonitors "services" {
 
 ## 支持 HashiCorp Vault
 
-Agent 现在通过新的 [remote.vault](/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt) 组件支持 [Vault](https://www.hashicorp.com/products/vault)。这让你可以把机密存放在安全的集中位置，并在需要时把它们传给任何受信任的 Flow 组件。
+Agent 现在通过新的 [remote.vault](https://grafana.com/docs/agent/next/flow/reference/components/remote.vault/?pg=blog&plcmt=body-txt) 组件支持 [Vault](https://www.hashicorp.com/products/vault)。这让你可以把机密存放在安全的集中位置，并在需要时把它们传给任何受信任的 Flow 组件。
 
 下面的示例从 Vault 读取，并用 Vault 中的机密作为用户名与密码。
 
@@ -123,13 +123,13 @@ Grafana Agent v0.34 包含来自 Grafana Labs 之外的重要贡献。社区成�
 
 我们要特别感谢 [Jan-Otto Kröpke](https://github.com/jkroepke/)。Jan 在 Grafana Agent Slack 频道里持续发声，也是代码库的贡献者。这包括以下贡献：
 
-- 新增 [prometheus.exporter.windows](/docs/agent/next/flow/reference/components/prometheus.exporter.windows/?pg=blog&plcmt=body-txt) 并将其更新到最新版本
+- 新增 [prometheus.exporter.windows](https://grafana.com/docs/agent/next/flow/reference/components/prometheus.exporter.windows/?pg=blog&plcmt=body-txt) 并将其更新到最新版本
 - 为 /debug/pprof 增加开关
-- 为 River 标准库新增 [coalesce](/docs/agent/next/flow/reference/stdlib/coalesce/?pg=blog&plcmt=body-txt)
+- 为 River 标准库新增 [coalesce](https://grafana.com/docs/agent/next/flow/reference/stdlib/coalesce/?pg=blog&plcmt=body-txt)
 
 ## 进一步了解 Grafana Agent
 
-关于最新版本的更多信息，请参阅我们的 [Grafana Agent 文档](/docs/agent/latest/?pg=blog&plcmt=body-txt)，或查看 [Grafana Agent 升级指南](/docs/agent/latest/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
+关于最新版本的更多信息，请参阅我们的 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，或查看 [Grafana Agent 升级指南](https://grafana.com/docs/agent/latest/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 一如既往，我们很希望听到你的声音，欢迎来我们的 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-agent-v0-34-release-extended-kubernetes-monitoring-support-for-hashicorp-vault-and-more&plcmt=in-text) 工作区，或直接查看 [Grafana Agent 仓库](https://github.com/grafana/agent)。期待你的评论与反馈！
 

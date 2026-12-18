@@ -21,7 +21,7 @@
 
 ---
 
-这一周，除了我们从网上各处收集的文章、以及一批新插件和更新之外，还有一个特别公告：**GrafanaCon EU 正式公布！** 2018 年 3 月 1–2 日，阿姆斯特丹见。[call for papers](/grafanacon-cfp?utm_source=blog&utm_campaign=timeshift_10&pg=timeshiftgrafanabuzz-1w-issue-10&plcmt=in-text) 已经开放！细节逐步补齐，我们会持续更新。
+这一周，除了我们从网上各处收集的文章、以及一批新插件和更新之外，还有一个特别公告：**GrafanaCon EU 正式公布！** 2018 年 3 月 1–2 日，阿姆斯特丹见。[call for papers](https://grafana.com/grafanacon-cfp?utm_source=blog&utm_campaign=timeshift_10&pg=timeshiftgrafanabuzz-1w-issue-10&plcmt=in-text) 已经开放！细节逐步补齐，我们会持续更新。
 
 #### Grafana <3 Prometheus
 
@@ -41,7 +41,7 @@
 
 这五篇文章看起来毫无关系，但把它们拆开，链路是同一个形状：**某个系统里已经有数据 → 用采集脚本或导出器取成时间序列 → 存进时序库 → 在 Grafana 里画**。差别只在最左边那一格。
 
-{{< figure src="/images/posts/grafana/046-timeshiftgrafanabuzz-1w-issue-10/01-issue-stack.svg" caption="本期 5 篇教程的共同形状：左边换的是「数据从哪来」，右边始终是同一块 Grafana——它不存指标，只在面板刷新时发一条查询。" >}}
+![本期 5 篇教程的共同形状：左边换的是「数据从哪来」，右边始终是同一块 Grafana——它不存指标，只在面板刷新时发一条查询。](/images/posts/grafana/046-timeshiftgrafanabuzz-1w-issue-10/01-issue-stack.svg)
 
 > 💡 **译注**：这 5 篇教程之所以能长得这么像，是因为 Grafana 从设计上就不碰「数据从哪来」这件事。面板刷新时，它只把当前时间范围和查询语句交给数据源插件，由插件翻译成 HTTP / Gremlin / SQL 之类的请求打到外部系统，拿回结果再交给面板插件渲染。所以「接一个新系统」在 2017 年基本等于「写一个数据源插件」——本期新增的 IBM APM 和 Skydive 就是这么来的。也正因如此，mgstat 那篇真正的难点不在 Grafana 侧：mgstat 是 Caché 自带的性能监控工具，得先有人把它输出的指标变成时间序列，这个「中间环节」才是该系列第一篇要解决的问题。
 
@@ -103,7 +103,7 @@
 
 本期这「2 新 3 更」正好覆盖了插件的两种类型：**IBM APM** 与 **Skydive** 是数据源插件，决定 Grafana 能不能连上、能查什么；**Datatable** 与 **D3 Gauge** 是面板插件，决定同一份查询结果画成什么样；**PNP4Nagios** 属于前者，它的更新让查询本身变得可参数化。
 
-{{< figure src="/images/posts/grafana/046-timeshiftgrafanabuzz-1w-issue-10/02-plugin-kinds.svg" caption="两类插件的分工：数据源插件把面板查询翻译成外部系统的接口调用，面板插件把返回的时间序列或表格画成图。Grafana 核心只做调度，两头都可替换。" >}}
+![两类插件的分工：数据源插件把面板查询翻译成外部系统的接口调用，面板插件把返回的时间序列或表格画成图。Grafana 核心只做调度，两头都可替换。](/images/posts/grafana/046-timeshiftgrafanabuzz-1w-issue-10/02-plugin-kinds.svg)
 
 > 💡 **译注**：这里最容易被忽略的是 Datatable 那条 `BUGFIX: CSS files now load when Grafana has a subpath`。Grafana 默认从站点根路径 `/` 加载插件资源，一旦你把它挂在 `https://example.com/grafana/` 这种子路径下，插件的前端资源就会 404，表现是「面板装上了但样式全丢」。这类问题在插件生态里非常典型：插件作者只在自己根路径的实例上测过，边界条件要靠用户踩出来再修。
 
@@ -133,7 +133,7 @@
 
 以上就是 timeShift 第 10 期的全部内容。请告诉我们做得如何！在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_10&pg=timeshiftgrafanabuzz-1w-issue-10&plcmt=in-text)发帖。帮我们把它做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_10&pg=timeshiftgrafanabuzz-1w-issue-10&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_10&pg=timeshiftgrafanabuzz-1w-issue-10&plcmt=in-text)。
 
 ---
 

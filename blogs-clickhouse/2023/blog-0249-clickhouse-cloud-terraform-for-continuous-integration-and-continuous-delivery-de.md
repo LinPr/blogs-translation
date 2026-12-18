@@ -39,7 +39,7 @@ Terraform 是 HashiCorp 创建的开源基础设施即代码软件工具，允�
 
 由于 ClickHouse provider 依赖 ClickHouse API，开通和管理服务需要一个认证密钥。用户可以通过 ClickHouse Cloud 界面创建一个 token 及其 secret。这个简单过程如下所示：
 
-![创建 API key 的过程](/uploads/create_api_key_0f1c1acf18.gif)
+![创建 API key 的过程](https://clickhouse.com/uploads/create_api_key_0f1c1acf18.gif)
 
 用户还应记录下自己的 organization id，如图所示。
 
@@ -218,9 +218,9 @@ Terraform provider 承诺为这些问题提供一个简单解法：每个客户�
 
 ![github_actions_architectures.png](https://clickhouse.com/uploads/github_actions_architectures_80aab4421c.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0249-clickhouse-cloud-terraform-for-continuous-integration-and-continuous-delivery-de/01-flow.svg" caption="临时服务的生命周期：每次触发都完整走一遍 init → apply → test → destroy，服务只在测试期间存在。" >}}
+![临时服务的生命周期：每次触发都完整走一遍 init → apply → test → destroy，服务只在测试期间存在。](/images/posts/clickhouse/blog-0249-clickhouse-cloud-terraform-for-continuous-integration-and-continuous-delivery-de/01-flow.svg)
 
-{{< figure src="/images/posts/clickhouse/blog-0249-clickhouse-cloud-terraform-for-continuous-integration-and-continuous-delivery-de/02-compare.svg" caption="两种测试基础设施形态的对比：共享常开服务 vs 每次运行独占的临时服务。" >}}
+![两种测试基础设施形态的对比：共享常开服务 vs 每次运行独占的临时服务。](/images/posts/clickhouse/blog-0249-clickhouse-cloud-terraform-for-continuous-integration-and-continuous-delivery-de/02-compare.svg)
 
 这种做法有若干优势：
 

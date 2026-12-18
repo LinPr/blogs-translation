@@ -127,8 +127,7 @@ spec:
 
 下图是四类 CEL 策略与两条执行路径的关系：
 
-{{< figure src="/images/posts/cncf/1286-announcing-kyverno-release-1-15/01-policy-execution-paths.svg"
-    caption="MutatingPolicy 与 ValidatingPolicy 可以编译成 Kubernetes 原生准入资源、由 API Server 直接执行；GeneratingPolicy 和 DeletingPolicy 依赖后台循环，仍由 Kyverno 控制器驱动。" >}}
+![MutatingPolicy 与 ValidatingPolicy 可以编译成 Kubernetes 原生准入资源、由 API Server 直接执行；GeneratingPolicy 和 DeletingPolicy 依赖后台循环，仍由 Kyverno 控制器驱动。](/images/posts/cncf/1286-announcing-kyverno-release-1-15/01-policy-execution-paths.svg)
 
 > 💡 **译注**：这张表的右列之所以几乎全是「Kyverno 有、Kubernetes 没有」，是因为 MAP 的设计目标是**最小可用的准入原语**：它只管「请求进来时改一下 / 拦一下」，不管后台扫描、不管报表、不管分发。Kyverno 的定位因此变成一个「策略编译器 + 补位执行器」——把能下沉的交出去换取性能，把原生能力覆盖不到的场景（比如对存量资源做后台变更）自己接住。选型时该问的不是「哪个功能多」，而是「我的策略里有多少比例属于每次请求都要跑的热路径」。
 

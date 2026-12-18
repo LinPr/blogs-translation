@@ -25,17 +25,17 @@ Grafana 8.3 来了！
 
 对 Grafana Labs 来说，这是一个令人兴奋的版本。本次发布包含新的 Candlestick 面板、全新的可视化建议引擎、对 AWS Metrics Insights 的支持，以及面向 Grafana Enterprise 用户的 recorded queries。
 
-[获取 8.3](/get/?utm_source=blog&utm_campaign=v83)
+[获取 8.3](https://grafana.com/get/?utm_source=blog&utm_campaign=v83)
 
-几分钟就能在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 上开始使用 Grafana。我们提供免费与付费的 Grafana Cloud 套餐，覆盖各种用例——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+几分钟就能在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 上开始使用 Grafana。我们提供免费与付费的 Grafana Cloud 套餐，覆盖各种用例——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 下面详细看看 8.3 中的重要新功能。
 
 ## 录制查询（Enterprise）
 
-Recorded queries 让你把某些非时序查询的结果导出到任何 Prometheus 兼容后端，例如 [Grafana Cloud Metrics](/products/cloud/?pg=blog&plcmt=in-text) 或 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=in-text)。这个新功能把「时间点」数据转换为时间序列，让既有数据能以全新的方式轻松可视化。
+Recorded queries 让你把某些非时序查询的结果导出到任何 Prometheus 兼容后端，例如 [Grafana Cloud Metrics](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 或 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=in-text)。这个新功能把「时间点」数据转换为时间序列，让既有数据能以全新的方式轻松可视化。
 
-对于使用[数据源插件](/grafana/plugins/?pg=blog&plcmt=in-text)的 Enterprise 客户，recorded queries 尤其有用。许多插件——比如 ServiceNow 和 Jira——在某一时刻只返回单个值，例如未关闭工单的数量，或每张工单的平均解决时长。
+对于使用[数据源插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=in-text)的 Enterprise 客户，recorded queries 尤其有用。许多插件——比如 ServiceNow 和 Jira——在某一时刻只返回单个值，例如未关闭工单的数量，或每张工单的平均解决时长。
 
 > 💡 **译注**：为什么要把「一个点」变成「一条序列」？因为 Grafana 的图表、告警和模板变量全都建立在时间序列之上，而 Prometheus 兼容后端只认带时间戳的 series。单值插件返回的是「此刻是多少」，没有历史就无法画趋势、也无法触发「连续 5 分钟高于阈值」这类告警。周期性地把单值查询结果写进时序库，等于给这些数据补上了时间维度；同时它也是昂贵查询的缓存层——把「扫几千条日志算错误率」这类操作放到后台定时执行，面板刷新时只读已落库的结果。
 
@@ -43,7 +43,7 @@ Recorded queries 让你把某些非时序查询的结果导出到任何 Promethe
 
 现在，不必为了计算错误率这类单个指标而反复遍历成千上万条日志：你可以在 Grafana 里后台运行该查询、把结果存下来，随后加载图表会快得多。
 
-如何在 Grafana 中开启并使用它，请参阅文档中的 [Recorded Queries](/docs/grafana/next/enterprise/recorded-queries/?src=youtube&mdm=osm&camp=m46bppE3alc&tech=target&pg=graf&plcmt=top-promo-banner)。
+如何在 Grafana 中开启并使用它，请参阅文档中的 [Recorded Queries](https://grafana.com/docs/grafana/next/enterprise/recorded-queries/?src=youtube&mdm=osm&camp=m46bppE3alc&tech=target&pg=graf&plcmt=top-promo-banner)。
 
 ## 面板建议（Enterprise 与 OSS）
 
@@ -59,13 +59,13 @@ Candlestick 面板是 Grafana 令人兴奋的新成员，它为金融数据带�
 
 ## Grafana Alerting 正式落地（OSS）
 
-Grafana Alerting 现在是 Grafana OSS 的默认告警体验。所有 8.3+ 的全新安装都会包含我们下一代的 [Grafana Alerting](/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 界面与功能。v8.3 新增了 contact point 测试能力。我们还支持把外部的、Prometheus 兼容的 alert manager 接入 Grafana Alerting，确保你在一个视图里看到所有需要关注的关键告警。更多细节请参阅[告警文档](/docs/grafana/latest/alerting/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text)。
+Grafana Alerting 现在是 Grafana OSS 的默认告警体验。所有 8.3+ 的全新安装都会包含我们下一代的 [Grafana Alerting](https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 界面与功能。v8.3 新增了 contact point 测试能力。我们还支持把外部的、Prometheus 兼容的 alert manager 接入 Grafana Alerting，确保你在一个视图里看到所有需要关注的关键告警。更多细节请参阅[告警文档](https://grafana.com/docs/grafana/latest/alerting/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text)。
 
 ## 支持 Amazon CloudWatch Metrics Insights（OSS 与 Enterprise）
 
-Grafana 与 [Amazon Managed Grafana](/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 现在支持 [Amazon CloudWatch Metrics Insights](https://aws.amazon.com/about-aws/whats-new/2021/11/amazon-cloudwatch-metrics-insights-preview/)——一个快速、灵活、基于 SQL 的查询引擎，可让你实时在数百万条运维指标中识别趋势与模式。
+Grafana 与 [Amazon Managed Grafana](https://grafana.com/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 现在支持 [Amazon CloudWatch Metrics Insights](https://aws.amazon.com/about-aws/whats-new/2021/11/amazon-cloudwatch-metrics-insights-preview/)——一个快速、灵活、基于 SQL 的查询引擎，可让你实时在数百万条运维指标中识别趋势与模式。
 
-你可以在 [AWS CloudWatch 插件](/docs/grafana/latest/datasources/aws-cloudwatch/?pg=blog&plcmt=in-text) 中使用 Metrics Insights。使用这项新功能只需要选择 Metric Query 查询类型。Metric Query 类型有两种模式：Builder 模式与 Code editor 模式。
+你可以在 [AWS CloudWatch 插件](https://grafana.com/docs/grafana/latest/datasources/aws-cloudwatch/?pg=blog&plcmt=in-text) 中使用 Metrics Insights。使用这项新功能只需要选择 Metric Query 查询类型。Metric Query 类型有两种模式：Builder 模式与 Code editor 模式。
 
 下面的示例展示了如何用新的 Metrics Insights 能力查看平均 CPU 利用率最高的前 5 个实例，按最大值降序排列。代码编辑器内置自动补全，在编写查询的全过程中都会给出建议。
 
@@ -73,7 +73,7 @@ Grafana 与 [Amazon Managed Grafana](/blog/2020/12/15/announcing-amazon-managed-
 
 Grafana 的数据库里存放着敏感信息，例如用于查询数据源、发送告警通知以及执行 Grafana 内其他功能的凭据。这些敏感信息用密钥加密，而密钥通常存放在 Grafana 的配置文件中。
 
-现在你可以从 Amazon KMS、Azure Key Vault 或 [Hashicorp Vault](/blog/2021/11/02/introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 获取加密密钥。这样你就能集中管理 Grafana 的加密密钥，降低泄漏风险。
+现在你可以从 Amazon KMS、Azure Key Vault 或 [Hashicorp Vault](https://grafana.com/blog/2021/11/02/introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text) 获取加密密钥。这样你就能集中管理 Grafana 的加密密钥，降低泄漏风险。
 
 为了支持这一能力，我们把 Grafana Enterprise 升级为使用信封加密（envelope encryption），它在加密过程中加入一层间接寻址，与 KMS 集成互补。
 
@@ -87,27 +87,27 @@ Grafana 不再用单一密钥加密所有敏感信息，而是用一组称为数
 
 我们在 Grafana Enterprise 中支持了合并用户定价（combined user pricing）：所有用户价格相同，并归入同一个许可桶。这是一个特定的许可选项，需要在合同中更新。
 
-更多信息请参阅我们的[许可文档](/docs/grafana/latest/enterprise/license/license-restrictions/?pg=blog&plcmt=in-text)。要切换到合并用户定价，请联系你的 Grafana Labs 客户团队。
+更多信息请参阅我们的[许可文档](https://grafana.com/docs/grafana/latest/enterprise/license/license-restrictions/?pg=blog&plcmt=in-text)。要切换到合并用户定价，请联系你的 Grafana Labs 客户团队。
 
 ## 用 resource caching 更快地编写仪表盘（Enterprise）
 
 你的查询编辑器变快了。
 
-[查询缓存（query caching）](/docs/grafana/latest/enterprise/query-caching/?pg=blog&plcmt=in-text) 通过减少对数据源的重复查询来提升查询性能，有时还能降低成本。
+[查询缓存（query caching）](https://grafana.com/docs/grafana/latest/enterprise/query-caching/?pg=blog&plcmt=in-text) 通过减少对数据源的重复查询来提升查询性能，有时还能降低成本。
 
 resource caching 做的是同样的事，只不过对象是资源类调用，例如在 AppDynamics 编辑器中获取应用列表、从 Datadog 获取指标列表，或填充模板变量下拉框里的候选值。这让每个在 Grafana 中编写查询的人都获得更顺畅的体验。
 
 ## 获取更多信息
 
-想快速了解更多新功能，请查看 [8.3 新特性](/docs/grafana/latest/whatsnew/whats-new-in-v8-3/?pg=blog&plcmt=in-text) 页面。完整的新功能、变更与缺陷修复列表，请参阅文档与[发布说明](/docs/grafana/next/release-notes/release-notes-8-3-0/?pg=blog&plcmt=in-text)。
+想快速了解更多新功能，请查看 [8.3 新特性](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v8-3/?pg=blog&plcmt=in-text) 页面。完整的新功能、变更与缺陷修复列表，请参阅文档与[发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-8-3-0/?pg=blog&plcmt=in-text)。
 
 欢迎加入我们的[社区论坛](https://community.grafana.com/?pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text)，讨论任何新功能、工作流，或如何把这些变化融入你的仪表盘、查询与可视化。
 
 ## 升级 Grafana
 
-[今天就在云端下载或试用 Grafana 8.3](/get/?utm_source=blog&utm_campaign=v83&pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text)。
+[今天就在云端下载或试用 Grafana 8.3](https://grafana.com/get/?utm_source=blog&utm_campaign=v83&pg=grafana-8-3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more&plcmt=in-text)。
 
-关于升级 Grafana 安装的更多信息，请参阅[升级指南](/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=in-text)。
+关于升级 Grafana 安装的更多信息，请参阅[升级指南](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=in-text)。
 
 ## 感谢社区！
 

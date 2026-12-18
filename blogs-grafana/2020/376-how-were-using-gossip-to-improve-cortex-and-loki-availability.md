@@ -21,7 +21,7 @@
 
 ---
 
-你[听说](/blog/2020/01/16/how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#the-need-for-hashrings)过在 [Loki](/oss/loki/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text) 和 Cortex 里[用](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#architecture)[hash ring](https://cortexmetrics.io/docs/architecture/#hashing) 吗？
+你[听说](https://grafana.com/blog/2020/01/16/how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#the-need-for-hashrings)过在 [Loki](https://grafana.com/oss/loki/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text) 和 Cortex 里[用](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#architecture)[hash ring](https://cortexmetrics.io/docs/architecture/#hashing) 吗？
 
 简短版本是这样的：在 Cortex 和 Loki 中，ring 是一个由 token 切分成若干段的空间。每一段属于单个「ingester」（Cortex 和 Loki 中接收数据的组件），用来把 series/logs 分片到多个 ingester 上。除了 token，每个 ingester 还有一条记录，包含它的 ID、地址，以及周期性更新的最新心跳时间戳。这让其他组件（distributor 和 querier）能够发现哪些 ingester 可用、还活着。
 
@@ -33,7 +33,7 @@
 
 一个问题与更新有关。每次更新都要对 KV store 做两次操作：一次把 ring 读进内存，一次用 Compare-and-Set（也叫 Compare-and-Swap，CAS）把更新后的值写回去。CAS 只在值自读取以来未被改动时才写入。如果多个 ingester 同时更新 ring，只有一个会成功，其他 ingester 需要重试这次更新。这意味着又一轮读取、内存中更新、CAS。随着 ingester 数量增长，CAS 失败率也随之上升，于是 ingester 侧和 KV store 侧都浪费了大量工作。
 
-另一个问题出在 watch ring 变更的组件上。假设我们有 30 个 ingester，每个每 10 秒写一次心跳。那总共就是每秒 3 次更新。再假设我们有 20 个 distributor 和 20 个 querier，各自在 watch ring。也就是 40 个 watcher，每秒收到 3 次更新 = KV store 每秒必须往外发 120 次更新。这个问题可以通过给 watcher 加限流来缓解——我们最近在 Consul 客户端里就这么做了，它帮助 [Consul 少用了 CPU 和带宽](/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#fixing-our-use-of-the-api)。
+另一个问题出在 watch ring 变更的组件上。假设我们有 30 个 ingester，每个每 10 秒写一次心跳。那总共就是每秒 3 次更新。再假设我们有 20 个 distributor 和 20 个 querier，各自在 watch ring。也就是 40 个 watcher，每秒收到 3 次更新 = KV store 每秒必须往外发 120 次更新。这个问题可以通过给 watcher 加限流来缓解——我们最近在 Consul 客户端里就这么做了，它帮助 [Consul 少用了 CPU 和带宽](https://grafana.com/blog/2020/02/11/how-were-abusing-hashicorps-consul-at-grafana-labs/?pg=how-were-using-gossip-to-improve-cortex-and-loki-availability&plcmt=in-text#fixing-our-use-of-the-api)。
 
 还有两个问题值得一提……由于 ring 目前是作为单个 value 存储的，每次读取或 CAS 操作都需要传输整份 ring。最后，独立的 KV store 本身就是又一个需要运维的依赖和组件。
 
@@ -51,7 +51,7 @@ Consul 或 etcd 之外的一种替代方案，是用 gossip 在节点之间传�
 
 下一轮，更多节点拿到信息，并开始往外发。再经过几轮，所有节点都会拥有它。把一条信息铺满全网所需的轮数，取决于节点总数，以及每轮随机选择多少个节点（在我们的例子里是 3 个）。
 
-{{< figure src="/images/posts/grafana/376-how-were-using-gossip-to-improve-cortex-and-loki-availability/01-gossip-rounds.svg" caption="gossip 的扩散节奏：每个节点每轮随机推给 3 个目标，覆盖范围逐轮指数式扩大，直到全集群收敛。" >}}
+![gossip 的扩散节奏：每个节点每轮随机推给 3 个目标，覆盖范围逐轮指数式扩大，直到全集群收敛。](/images/posts/grafana/376-how-were-using-gossip-to-improve-cortex-and-loki-availability/01-gossip-rounds.svg)
 
 如我们所见，[gossip 算法](https://en.wikipedia.org/wiki/Gossip_protocol)（有时也叫 gossip 或 epidemic protocol）具备这些特征：
 
@@ -91,7 +91,7 @@ watch ring 变更（distributor 和 querier 做的事）现在也不需要额外
 
 gossip 的更新消息很小，因为它们只包含 ring 的一小部分，而且大小稳定：单条更新的大小不随 ingester 数量增长。这一点与 Consul/etcd 相反，因为后者上的所有操作都要传输整份 ring。
 
-{{< figure src="/images/posts/grafana/376-how-were-using-gossip-to-improve-cortex-and-loki-availability/02-kv-vs-gossip.svg" caption="两种 ring 存法的取舍：集中式 KV 保证强一致但每次操作搬整份 ring，gossip 只传增量、省掉外部依赖，代价是节点视图短暂分叉。" >}}
+![两种 ring 存法的取舍：集中式 KV 保证强一致但每次操作搬整份 ring，gossip 只传增量、省掉外部依赖，代价是节点视图短暂分叉。](/images/posts/grafana/376-how-were-using-gossip-to-improve-cortex-and-loki-availability/02-kv-vs-gossip.svg)
 
 不过也不是一切都好。通过 gossip 传播信息意味着每个节点看到的 ring 视图略有不同。如果没有任何更新，它们最终会收敛到同一状态，但 ingester 一直在更新 ring，所以这种向单一状态的收敛永远不会发生。不过这不算大问题。ingester 跑起来之后只更新心跳时间戳，而 watcher 只有在时间戳超过 1 分钟未更新时才把它们当作「不健康」。这个时间通常足够更新通过 gossip 扩散开。
 

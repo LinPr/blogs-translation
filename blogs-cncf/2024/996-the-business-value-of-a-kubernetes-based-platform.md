@@ -86,8 +86,7 @@
 
 四条路线的差别不在「能不能加密」，而在「责任落在谁身上、维护成本付几次」。下图把这个分歧画了出来：
 
-{{< figure src="/images/posts/cncf/996-the-business-value-of-a-kubernetes-based-platform/01-options-compare.svg"
-    caption="方案 1–3 把 HTTPS/HSTS 与证书轮换的责任摊到每个应用团队，方案 4 把它们收敛到一张 Ingress 加 cert-manager 上，维护成本只付一次。" >}}
+![方案 1–3 把 HTTPS/HSTS 与证书轮换的责任摊到每个应用团队，方案 4 把它们收敛到一张 Ingress 加 cert-manager 上，维护成本只付一次。](/images/posts/cncf/996-the-business-value-of-a-kubernetes-based-platform/01-options-compare.svg)
 
 ## 推荐决策
 

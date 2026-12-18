@@ -23,14 +23,14 @@
 
 这一路走来真是漫长！
 
-起点是 2016 年 9 月的最初那篇博客[《How we made Kubernetes insanely easy to install》](/blog/2016/09/how-we-made-kubernetes-easy-to-install/)，随后是一段激动人心的成长，并在两年后达到正式可用（GA）——[《Production-Ready Kubernetes Cluster Creation with kubeadm》](/blog/2018/12/04/production-ready-kubernetes-cluster-creation-with-kubeadm/)。
+起点是 2016 年 9 月的最初那篇博客[《How we made Kubernetes insanely easy to install》](https://kubernetes.io/blog/2016/09/how-we-made-kubernetes-easy-to-install/)，随后是一段激动人心的成长，并在两年后达到正式可用（GA）——[《Production-Ready Kubernetes Cluster Creation with kubeadm》](https://kubernetes.io/blog/2018/12/04/production-ready-kubernetes-cluster-creation-with-kubeadm/)。
 
 再之后，是一股持续、稳定、可靠的小改进之流，直到今天仍在继续。
 
 ## kubeadm 是什么？（快速回顾）
 
-kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一组不可或缺的维护任务。kubeadm 接口的核心相当简单：新的控制平面节点通过运行 [`kubeadm init`](/docs/reference/setup-tools/kubeadm/kubeadm-init/) 创建，
-工作节点则通过运行 [`kubeadm join`](/docs/reference/setup-tools/kubeadm/kubeadm-join/) 加入控制平面。
+kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一组不可或缺的维护任务。kubeadm 接口的核心相当简单：新的控制平面节点通过运行 [`kubeadm init`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/) 创建，
+工作节点则通过运行 [`kubeadm join`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/) 加入控制平面。
 此外还包含管理已引导集群的工具，例如控制平面升级、token 与证书续期。
 
 为了让 kubeadm 保持精简、专注且不绑定厂商与基础设施，以下任务不在其范围内：
@@ -42,7 +42,7 @@ kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一
 
 举例来说，基础设施准备被留给 SIG Cluster Lifecycle 的其他项目，例如
 [Cluster API](https://cluster-api.sigs.k8s.io/)。kubeadm 只覆盖每个 Kubernetes 集群共有的那部分：
-[控制平面](/docs/concepts/architecture/#control-plane-components)。
+[控制平面](https://kubernetes.io/docs/concepts/architecture/#control-plane-components)。
 用户可以在集群创建**之后**，在自己的 Kubernetes 之上安装偏好的网络方案和其他 add-on。
 
 在幕后，kubeadm 做的事情很多。这个工具确保你拥有全部关键组件：
@@ -79,7 +79,7 @@ etcd、API server、scheduler、controller manager。你可以加入更多控制
 
 保持关注，也随时欢迎联系我们！
 
-- 今天就用 [kubeadm](/docs/setup/) 安装 Kubernetes
+- 今天就用 [kubeadm](https://kubernetes.io/docs/setup/) 安装 Kubernetes
 - 在 [GitHub](https://github.com/kubernetes/kubernetes) 上参与 Kubernetes 项目
 - 在 [Slack](http://slack.k8s.io/) 上与社区交流
 - 在 Twitter 上关注 [@Kubernetesio](https://twitter.com/kubernetesio) 获取最新动态

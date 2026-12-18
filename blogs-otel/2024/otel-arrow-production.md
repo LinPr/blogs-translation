@@ -129,7 +129,7 @@ receivers:
 
 实验设置如下图所示。数据从左向右流动：被 OpenTelemetry 插桩的应用通过 OpenTelemetry 标准 OTLP over gRPC、以轮询负载均衡方式将遥测数据生产到一组 gateway collector 部署中。gateway collector 应用多种 processor，包括上文所述的 concurrent batch processor，随后接 OTel-Arrow exporter。
 
-![一组 gateway collector 把数据发送到负载均衡器，再到后端服务。](setup.png)
+![一组 gateway collector 把数据发送到负载均衡器，再到后端服务。](<https://opentelemetry.io/blog/2024/otel-arrow-production/setup.png)
 
 在桥接的另一侧，一组 Envoy 负载均衡器在终结 TLS 之后把流分配到一组运行 OTel-Arrow receiver 的 collector 上。我们对 Envoy 使用轮询配置，因为我们发现对于长生存期流的均衡，轮询策略表现优于最少连接策略。我们将 Envoy 与 OTel-Arrow receiver 的 HTTP/2 `max_concurrent_streams` 都设为 1 以改善负载均衡。
 

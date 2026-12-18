@@ -134,7 +134,7 @@ docker run --log-driver=fluentd --log-opt tag="docker.{.ID}}" hello-world
 
 这条管道里，数据在各组件之间的流动关系如下：
 
-{{< figure src="/images/posts/cncf/057-cncf-tools-overview-fluentd-unified-logging-layer/01-flow.svg" caption="多个 source 各自带 tag 进入 Fluentd，由 match 的通配符决定路由；copy 型输出可以把同一批日志同时投给多个下游，因此一份 Docker 日志既能进 Elasticsearch 又能打到 stdout。" >}}
+![多个 source 各自带 tag 进入 Fluentd，由 match 的通配符决定路由；copy 型输出可以把同一批日志同时投给多个下游，因此一份 Docker 日志既能进 Elasticsearch 又能打到 stdout。](/images/posts/cncf/057-cncf-tools-overview-fluentd-unified-logging-layer/01-flow.svg)
 
 > 💡 **译注**：为什么 `<match *.*>` 和 `<match docker.**>` 能同时生效？Fluentd 的路由是「一个事件可以被多个 match 命中」，只要 tag 匹配，每个命中的 match 都会执行——这和传统 syslog 的「一条规则命中即停」不一样。于是 `<match docker.**>` 里的 `@type stdout` 是**追加**一路输出，而不是把 Docker 日志从 Elasticsearch 那条路上抢走。真正决定「分流」的是 tag 的命名规范：`docker.{.ID}` 让容器日志带上 `docker.` 前缀，才能被更具体的 match 单独选中。反过来说，如果两条 match 都写 `**`，同一份日志就会被写两次，这类重复入库是统一日志层里最常见的坑。
 

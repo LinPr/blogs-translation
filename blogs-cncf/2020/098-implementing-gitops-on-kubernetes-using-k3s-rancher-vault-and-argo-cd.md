@@ -237,7 +237,7 @@ application.argoproj.io/umbrella-apps created
 
 下图展示了这条链路的关键角色——Git 是唯一事实来源，Argo CD 持续比对并拉回差异：
 
-{{< figure src="/images/posts/cncf/098-implementing-gitops-on-kubernetes-using-k3s-rancher-vault-and-argo-cd/01-flow.svg" caption="GitOps 同步链路：Git 仓库里的 manifest 由 Argo CD 比对并同步到 K3s 集群，手工改动会被自动回滚。" >}}
+![GitOps 同步链路：Git 仓库里的 manifest 由 Argo CD 比对并同步到 K3s 集群，手工改动会被自动回滚。](/images/posts/cncf/098-implementing-gitops-on-kubernetes-using-k3s-rancher-vault-and-argo-cd/01-flow.svg)
 
 > 💡 **译注**：Argo CD 的「自动回滚」并不是一个额外的保护机制，而是「Git 为唯一事实来源」这条原则的必然结果：控制器持续比较 Git 中的期望状态与集群实际状态，任何只在集群里发生的改动都会被识别为漂移（drift）并被覆盖。这也是为什么 Vault 注入密钥这一步必须用 Admission Webhook 而不能靠 `kubectl edit`——凡是手工写入集群的东西，GitOps 都会视为偏差。
 

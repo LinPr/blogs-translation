@@ -214,13 +214,13 @@ Peak memory usage: 258.10 MiB.
 
 ![Blog-query condition cache.002.png](https://clickhouse.com/uploads/Blog_query_condition_cache_002_e474c9cd4d.png)
 
-如[上面的](/blog/introducing-the-clickhouse-query-condition-cache#initial-trace-log-analysis) trace 日志所示，被选中的 granule 由 ① 32 条并行处理流（图中的蓝色虚线）送进查询引擎，② 执行一条统计 Bluesky 事件的查询，用 ③ 一个筛选带椒盐卷饼 emoji 帖子的谓词。每条流 ④ 处理特定的 granule 区间，⑤ 用查询谓词过滤每个 granule 里的所有行，⑥ 统计匹配的行数，所有部分结果 ⑦ 合并成最终输出。
+如[上面的](https://clickhouse.com/blog/introducing-the-clickhouse-query-condition-cache#initial-trace-log-analysis) trace 日志所示，被选中的 granule 由 ① 32 条并行处理流（图中的蓝色虚线）送进查询引擎，② 执行一条统计 Bluesky 事件的查询，用 ③ 一个筛选带椒盐卷饼 emoji 帖子的谓词。每条流 ④ 处理特定的 granule 区间，⑤ 用查询谓词过滤每个 granule 里的所有行，⑥ 统计匹配的行数，所有部分结果 ⑦ 合并成最终输出。
 
 在第 ⑤ 步中，对每个处理过的 granule，⑧ 会往 ⑨ 查询条件缓存里写一条记录：缓存键由表 ID、该 granule 所属的 data part 名称、以及查询谓词的哈希三部分构成。它映射到一个数组，数组每个位置对应 granule 在 data part 内的索引，值表示谓词是没有任何行匹配（`0`）还是至少有一行匹配（`1`）。对于选择性过滤（只放行少数行的过滤条件），数组里会有大量 0。
 
 ⊛ 要注意的是，如果处理不当，读写缓存本身就可能变成性能问题。为了避免缓存成为瓶颈，ClickHouse 会把多个 granule 攒成一批，一次性把它们的匹配结果写入缓存。
 
-{{< figure src="/images/posts/clickhouse/blog-0586-introducing-the-clickhouse-query-condition-cache/01-flow.svg" caption="查询条件缓存的剪枝链路：谓词先在主键索引处几乎无损地通过，再按「表 ID + part 名 + 谓词哈希」查到 0/1 位图，位图为 0 的 granule 整块跳过，引擎只读剩下的部分。" >}}
+![查询条件缓存的剪枝链路：谓词先在主键索引处几乎无损地通过，再按「表 ID + part 名 + 谓词哈希」查到 0/1 位图，位图为 0 的 granule 整块跳过，引擎只读剩下的部分。](/images/posts/clickhouse/blog-0586-introducing-the-clickhouse-query-condition-cache/01-flow.svg)
 
 > 💡 **译注**：缓存键取的是**谓词哈希**而不是整条 SQL 的哈希，这是它比 query result cache 更通用的根本原因——仪表盘换个 `GROUP BY`、换个排序，只要 WHERE 那一段没变，就能复用同一份「哪些 granule 里根本没有匹配行」的知识。反过来，这也意味着谓词里出现非确定性函数、或者参数值总在变（例如 `WHERE user_id = ?` 每次不同），缓存的命中率会很低。
 
@@ -295,7 +295,7 @@ SETTINGS use_query_condition_cache = true, send_logs_level='trace';
 ④ <Debug> ...: Reading approx. 1376256 rows with 18 streams
 ```
 
-在 ① 主键索引剪掉少量 granule 之后，ClickHouse 查了查询条件缓存，② 找到匹配记录，跳过了大部分 granule。[相比](/blog/introducing-the-clickhouse-query-condition-cache#initial-trace-log-analysis)必须扫描 10 个大区间上的约 12,000 个 granule，现在 ③ 只需读取 73 个更小区间上的 168 个 granule。因为只有约 130 万行需要处理，ClickHouse ④ 在这台 32 核机器上用了 18 条而不是 32 条流——每条流都必须用[足够](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_rows_for_concurrent_read)的工作量来证明自己存在的价值。
+在 ① 主键索引剪掉少量 granule 之后，ClickHouse 查了查询条件缓存，② 找到匹配记录，跳过了大部分 granule。[相比](https://clickhouse.com/blog/introducing-the-clickhouse-query-condition-cache#initial-trace-log-analysis)必须扫描 10 个大区间上的约 12,000 个 granule，现在 ③ 只需读取 73 个更小区间上的 168 个 granule。因为只有约 130 万行需要处理，ClickHouse ④ 在这台 32 核机器上用了 18 条而不是 32 条流——每条流都必须用[足够](https://clickhouse.com/docs/operations/settings/settings#merge_tree_min_rows_for_concurrent_read)的工作量来证明自己存在的价值。
 
 下面我们图示基于查询条件缓存的 granule 剪枝：
 

@@ -44,7 +44,7 @@ Samuel 拿着这个插件继续推进，补了一些 Kubernetes 部署脚本。"
 
 在后端，过去用于把日志、指标和事件送进平台的自建 API，被"更 cloud native 的机制"取代，目的是让日志和指标更简单。日志方面，用户只要告诉监控团队日志文件在哪，团队负责采集投递。指标方面，Samuel 说："用 Prometheus 给代码埋点；如果你跑在 Kubernetes 上，就写几条 annotation 说明我们在哪个端口暴露指标。剩下的采集和投递交给我们。"
 
-{{< figure src="/images/posts/grafana/167-how-ebay-moved-from-custom-uis-to-grafana-plugins/01-flow.svg" caption="eBay 迁移前后的采集链路对比：原先每条信号都要经过自建投递 API，迁移后日志走文件采集、指标走 Prometheus 抓取，Grafana 只作为统一的可视化与标注层。" >}}
+![eBay 迁移前后的采集链路对比：原先每条信号都要经过自建投递 API，迁移后日志走文件采集、指标走 Prometheus 抓取，Grafana 只作为统一的可视化与标注层。](/images/posts/grafana/167-how-ebay-moved-from-custom-uis-to-grafana-plugins/01-flow.svg)
 
 一路走来，eBay 的监控团队开始更多投入开源。"如果你发现一个产品值得投，又发现它有缺口，我们就开始往里贡献，"Samuel 说。（他们贡献很多的一个项目是 [Elastic Beats](https://github.com/elastic/beats)。）
 
@@ -52,7 +52,7 @@ Samuel 拿着这个插件继续推进，补了一些 Kubernetes 部署脚本。"
 
 他们学到的最大的教训是："成为社区的一部分永远是好事，"他说，"每当我们发现缺一个特性，都会很努力地把它做成通用的形式，再回馈给社区。"
 
-{{< figure src="/images/posts/grafana/167-how-ebay-moved-from-custom-uis-to-grafana-plugins/02-compare.svg" caption="同一个诉求（给开发者一套画图能力）的两种交付方式：左侧是把画图责任推给业务团队，右侧是把定制收敛进一个插件、由平台团队维护。" >}}
+![同一个诉求（给开发者一套画图能力）的两种交付方式：左侧是把画图责任推给业务团队，右侧是把定制收敛进一个插件、由平台团队维护。](/images/posts/grafana/167-how-ebay-moved-from-custom-uis-to-grafana-plugins/02-compare.svg)
 
 对比他最初做图时的痛苦经历，他说："现在建 dashboard 很容易。"事实上，eBay 的自定义数据源插件一天就写完了。"这对 Grafana 是很好的证明，"他补充道，"如果像我这样一个不算资深的 UI 人员都能一天做完，那你可以想象这个产品给了每个开发者多大的能力……从自建 API 转向更 cloud native 的构造，让我们接入了远超想象数量的用例。"
 

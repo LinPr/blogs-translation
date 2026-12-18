@@ -65,8 +65,7 @@
 
 下图概括两者的先后关系与各自回答的问题：
 
-{{< figure src="/images/posts/cncf/876-authentication-vs-authorization-understanding-the-difference/01-authn-authz.svg"
-    caption="认证先确认「你是谁」，授权再判定「你能做什么」；前者产出的是身份，后者消费身份并检查策略。" >}}
+![认证先确认「你是谁」，授权再判定「你能做什么」；前者产出的是身份，后者消费身份并检查策略。](/images/posts/cncf/876-authentication-vs-authorization-understanding-the-difference/01-authn-authz.svg)
 
 #### 顺序性流程
 

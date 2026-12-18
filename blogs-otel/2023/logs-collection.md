@@ -15,11 +15,11 @@
 
 ## 导读
 
-下面，我们将逐步介绍如何使用 OpenTelemetry（OTel）进行[日志收集](/docs/concepts/signals/logs/)。为简单起见，我们将使用 Python 作为演示语言，但请注意，在撰写本文时，Python 的日志支持仍处于早期阶段，因此部分内容可能需要更新。（全文分 5 个小节展开。）
+下面，我们将逐步介绍如何使用 OpenTelemetry（OTel）进行[日志收集](https://opentelemetry.io/docs/concepts/signals/logs/)。为简单起见，我们将使用 Python 作为演示语言，但请注意，在撰写本文时，Python 的日志支持仍处于早期阶段，因此部分内容可能需要更新。（全文分 5 个小节展开。）
 
 ---
 
-我们将展示从使用 print 语句进行日志记录（_Baby Grogu_ 级别）到将日志写入文件并结合 [OpenTelemetry Collector](/docs/collector/)（_Expert Grogu_ 级别），再到使用 OTel 日志桥接 API 直接以 [OTLP](/docs/specs/otlp/) 格式（_Yoda_ 级别）将日志摄入 Collector 的演进过程。
+我们将展示从使用 print 语句进行日志记录（_Baby Grogu_ 级别）到将日志写入文件并结合 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)（_Expert Grogu_ 级别），再到使用 OTel 日志桥接 API 直接以 [OTLP](https://opentelemetry.io/docs/specs/otlp/) 格式（_Yoda_ 级别）将日志摄入 Collector 的演进过程。
 
 如果你想跟着动手实践，需要安装 Docker，首先执行 `git clone https://github.com/mhausenblas/ref.otel.help.git` 并切换到 `how-to/logs-collection/` 目录。
 
@@ -391,12 +391,12 @@ yoda-baby-grogu-1  | =`;*'+.|,+?):(*-<}~}
 
 现在你已经熟悉了 _The Telemetry_ 及其最佳实践，你可以扩展 Yoda 的代码来做以下事情：
 
-1. 添加更多上下文。例如，尝试使用 [OTel resource 属性](/docs/concepts/resources/)和[语义约定](/docs/concepts/semantic-conventions/)来使执行上下文更明确。
-1. 在 OTel Collector 中丰富日志内容或过滤特定严重级别，使用 [transform 或 attributes processor](/docs/collector/transforming-telemetry/) 等 processor。
-1. 在合理的地方通过发射 span 来添加[追踪](/docs/concepts/signals/traces/)支持。
+1. 添加更多上下文。例如，尝试使用 [OTel resource 属性](https://opentelemetry.io/docs/concepts/resources/)和[语义约定](https://opentelemetry.io/docs/concepts/semantic-conventions/)来使执行上下文更明确。
+1. 在 OTel Collector 中丰富日志内容或过滤特定严重级别，使用 [transform 或 attributes processor](https://opentelemetry.io/docs/collector/transforming-telemetry/) 等 processor。
+1. 在合理的地方通过发射 span 来添加[追踪](https://opentelemetry.io/docs/concepts/signals/traces/)支持。
 1. 在设置中添加 OpenSearch 等可观测性后端（连同 [Data Prepper][]），以 OTLP 格式摄入 span 和日志。
 1. 一旦在后端摄入了 traces 和 logs，尝试在后端配合 Grafana 等前端关联这两种遥测信号类型。
-1. 使用[自动插桩](/docs/concepts/instrumentation/zero-code/)进一步丰富遥测数据。
+1. 使用[自动插桩](https://opentelemetry.io/docs/concepts/instrumentation/zero-code/)进一步丰富遥测数据。
 
 社区目前正在开发 [Events API Interface][otel-logs-events]，这是你继续研究并可能提供反馈的好地方。
 

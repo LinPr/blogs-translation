@@ -58,7 +58,7 @@ OpenTelemetry API 和 SDK 正在为所有信号添加对以下属性类型的支
 
 示例包括：
 
-- **[LLM 操作](/docs/specs/semconv/gen-ai/non-normative/examples-llm-calls)**
+- **[LLM 操作](https://opentelemetry.io/docs/specs/semconv/gen-ai/non-normative/examples-llm-calls)**
   —— 工具定义和输入/输出消息等输入参数本身就是结构化的
 - **GraphQL** —— 响应可能包含
   [结构化错误列表](https://graphql.org/learn/response/#errors)

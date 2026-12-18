@@ -21,15 +21,15 @@
 
 ---
 
-每年三次，世界各地的 Grafanista 会放下日常职责整整一周，把创造力投入到一件已经迅速成为 Grafana Labs 文化符号的事情上：[我们全公司范围的黑客松](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)。
+每年三次，世界各地的 Grafanista 会放下日常职责整整一周，把创造力投入到一件已经迅速成为 Grafana Labs 文化符号的事情上：[我们全公司范围的黑客松](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)。
 
-在短短 8 个月里，Grafana Labs 已经办了三场黑客松，平均每场约 130 人参与，累计产出 150 多个不同的项目——从已经进入产品路线图的亮眼新功能，到回答「人生的终极问题」，比如「[Grafana 能跑 Doom 吗？](/blog/2022/03/31/can-grafana-run-doom/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)」（答案：能。）
+在短短 8 个月里，Grafana Labs 已经办了三场黑客松，平均每场约 130 人参与，累计产出 150 多个不同的项目——从已经进入产品路线图的亮眼新功能，到回答「人生的终极问题」，比如「[Grafana 能跑 Doom 吗？](https://grafana.com/blog/2022/03/31/can-grafana-run-doom/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)」（答案：能。）
 
-在[「Grafana's Big Tent」](https://bigtent.fm/)的最新一期里——这是我们[新开的播客](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)，聊可观测性周边的人、社区、技术和工具——主持人 Tom Wilkie 和 Mat Ryer（他是 Hackathon 2.0 冠军队成员！）邀请到了 Grafana Labs 企业发展副总裁、也是黑客松的负责人 Ash Mazhari。
+在[「Grafana's Big Tent」](https://bigtent.fm/)的最新一期里——这是我们[新开的播客](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)，聊可观测性周边的人、社区、技术和工具——主持人 Tom Wilkie 和 Mat Ryer（他是 Hackathon 2.0 冠军队成员！）邀请到了 Grafana Labs 企业发展副总裁、也是黑客松的负责人 Ash Mazhari。
 
 你还会听到 Grafana Labs 高级首席解决方案工程师 Ward Bekker——他所在的团队拿下了 Hackathon 1.0 的头奖——以及 Grafana Labs 应用副总裁 Ryan McKinley，代表 Hackathon 3.0 的获胜者。他们会一起带你走进黑客松那种既竞争又协作的氛围。
 
-另外，如果你想看更多黑客松项目，可以点播 GrafanaCONline 2022 上的[「Hackathon showcase」](/go/grafanaconline/2022/hackathon-showcase-doom-drone-tracking-and-more/?pg=blog&plcmt=body-txt)。
+另外，如果你想看更多黑客松项目，可以点播 GrafanaCONline 2022 上的[「Hackathon showcase」](https://grafana.com/go/grafanaconline/2022/hackathon-showcase-doom-drone-tracking-and-more/?pg=blog&plcmt=body-txt)。
 
 *注：本篇文字稿经过删减与整理，以保证简洁清晰。*
 
@@ -73,9 +73,9 @@
 
 **Tom：**（对获奖者）你们怎么看评比这件事？如果没有游戏化，你们还会参加吗？
 
-**Ward：** 哦，这问题问得好。我觉得会，因为对我来说，这只是一个机会，让我拿到一个我想在 Grafana 里拥有很久很久的东西。可能有人不知道，我们做的项目叫 [Stonks 'n' Crypto](/blog/2021/10/08/grafana-labs-hackathon-2021-meet-team-stonks-n-crypto/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)，其中一个关键部分是 Grafana 里一个新的可视化，用来真正把股票画出来——因为我当时在做副业项目，要搭一个算法交易的基础设施。我想把数据发到 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，然后在 [candlestick 图](/docs/grafana/latest/visualizations/candlestick/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)里可视化——这在股票和加密世界非常标准。但当时没有，所以我就想确保它存在。（注：candlestick 可视化在 [Grafana 8.3](/blog/2021/12/01/grafana-8.3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text) 中发布；下面是他们黑客松展示的一段节选。）
+**Ward：** 哦，这问题问得好。我觉得会，因为对我来说，这只是一个机会，让我拿到一个我想在 Grafana 里拥有很久很久的东西。可能有人不知道，我们做的项目叫 [Stonks 'n' Crypto](https://grafana.com/blog/2021/10/08/grafana-labs-hackathon-2021-meet-team-stonks-n-crypto/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)，其中一个关键部分是 Grafana 里一个新的可视化，用来真正把股票画出来——因为我当时在做副业项目，要搭一个算法交易的基础设施。我想把数据发到 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，然后在 [candlestick 图](https://grafana.com/docs/grafana/latest/visualizations/candlestick/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text)里可视化——这在股票和加密世界非常标准。但当时没有，所以我就想确保它存在。（注：candlestick 可视化在 [Grafana 8.3](https://grafana.com/blog/2021/12/01/grafana-8.3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text) 中发布；下面是他们黑客松展示的一段节选。）
 
-**Mat：** 有意思的是，对我来说吸引力不在竞争那一面，更多在协作。上一次黑客松里，有人在 [Grafana Incident](/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text) 工具里加了点东西，而那正是我所在的小组在做的产品，我们还专门抽出时间去帮他们。我们希望那个项目也成功，即使它和我们自己在做的东西有竞争。所以，虽然它有竞争的一面，但我觉得大家参与（黑客松）的心态非常正面。没有人搞破坏。既然我说了这句话，以后大概会有了……
+**Mat：** 有意思的是，对我来说吸引力不在竞争那一面，更多在协作。上一次黑客松里，有人在 [Grafana Incident](https://grafana.com/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap&plcmt=in-text) 工具里加了点东西，而那正是我所在的小组在做的产品，我们还专门抽出时间去帮他们。我们希望那个项目也成功，即使它和我们自己在做的东西有竞争。所以，虽然它有竞争的一面，但我觉得大家参与（黑客松）的心态非常正面。没有人搞破坏。既然我说了这句话，以后大概会有了……
 
 **Ryan：** 回到你那个问题——竞争是不是驱动力。我会说它挺好，能把真实的赌注摆到桌面上是好事，但我不认为它是大多数人的主要动机。我真的认为主要动机是：和我们共事的每个人都有想法，而竞争有助于获得可见性。
 

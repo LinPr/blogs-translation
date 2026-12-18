@@ -30,7 +30,7 @@
 
 ### 从 kubelet 中移除 Dockershim
 
-在 v1.20 被弃用之后，dockershim 组件已在 Kubernetes v1.24 中从 kubelet 移除。从 v1.24 起，你需要使用其他[受支持的运行时](/docs/setup/production-environment/container-runtimes/)之一（例如 containerd 或 CRI-O），或者在你依赖 Docker Engine 作为容器运行时的情况下改用 cri-dockerd。关于如何确保集群已为这次移除做好准备，请参阅[这篇指南](/blog/2022/03/31/ready-for-dockershim-removal/)。
+在 v1.20 被弃用之后，dockershim 组件已在 Kubernetes v1.24 中从 kubelet 移除。从 v1.24 起，你需要使用其他[受支持的运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)之一（例如 containerd 或 CRI-O），或者在你依赖 Docker Engine 作为容器运行时的情况下改用 cri-dockerd。关于如何确保集群已为这次移除做好准备，请参阅[这篇指南](https://kubernetes.io/blog/2022/03/31/ready-for-dockershim-removal/)。
 
 ### Beta API 默认关闭
 
@@ -40,7 +40,7 @@
 
 ### 签名发布产物
 
-发布产物使用 [cosign](https://github.com/sigstore/cosign) 签名进行[签名](https://github.com/kubernetes/enhancements/issues/3031)，并且对[验证镜像签名](/docs/tasks/administer-cluster/verify-signed-artifacts/)提供了实验性支持。发布产物的签名与验证，是[提升 Kubernetes 发布流程软件供应链安全性](https://github.com/kubernetes/enhancements/issues/3027)工作的一部分。
+发布产物使用 [cosign](https://github.com/sigstore/cosign) 签名进行[签名](https://github.com/kubernetes/enhancements/issues/3031)，并且对[验证镜像签名](https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/)提供了实验性支持。发布产物的签名与验证，是[提升 Kubernetes 发布流程软件供应链安全性](https://github.com/kubernetes/enhancements/issues/3027)工作的一部分。
 
 ### OpenAPI v3
 
@@ -48,7 +48,7 @@ Kubernetes 1.24 为以 [OpenAPI v3 格式](https://github.com/kubernetes/enhance
 
 ### 存储容量与卷扩容正式可用
 
-[存储容量跟踪](https://github.com/kubernetes/enhancements/issues/1472)支持通过 [CSIStorageCapacity 对象](/docs/concepts/storage/storage-capacity/#api)暴露当前可用的存储容量，并增强了对使用延迟绑定 CSI 卷的 Pod 的调度能力。
+[存储容量跟踪](https://github.com/kubernetes/enhancements/issues/1472)支持通过 [CSIStorageCapacity 对象](https://kubernetes.io/docs/concepts/storage/storage-capacity/#api)暴露当前可用的存储容量，并增强了对使用延迟绑定 CSI 卷的 Pod 的调度能力。
 
 [卷扩容](https://github.com/kubernetes/enhancements/issues/284)增加了调整现有持久卷大小的支持。
 
@@ -62,11 +62,11 @@ Kubernetes 1.24 为以 [OpenAPI v3 格式](https://github.com/kubernetes/enhance
 
 ### gRPC 探针进入 Beta
 
-在 Kubernetes 1.24 中，[gRPC 探针功能](https://github.com/kubernetes/enhancements/issues/2727)已进入 beta 并默认可用。现在你可以[为 gRPC 应用配置启动、存活与就绪探针](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes)，直接在 Kubernetes 中原生完成，无需暴露 HTTP 端点或使用额外的可执行文件。
+在 Kubernetes 1.24 中，[gRPC 探针功能](https://github.com/kubernetes/enhancements/issues/2727)已进入 beta 并默认可用。现在你可以[为 gRPC 应用配置启动、存活与就绪探针](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes)，直接在 Kubernetes 中原生完成，无需暴露 HTTP 端点或使用额外的可执行文件。
 
 ### Kubelet 凭据提供者进入 Beta
 
-最初在 Kubernetes 1.20 以 Alpha 形式发布的 kubelet [镜像凭据提供者](/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/)支持，现已进入 Beta。这让 kubelet 可以通过 exec 插件动态获取容器镜像仓库的凭据，而不必把凭据存放在节点的文件系统上。
+最初在 Kubernetes 1.20 以 Alpha 形式发布的 kubelet [镜像凭据提供者](https://kubernetes.io/docs/tasks/kubelet-credential-provider/kubelet-credential-provider/)支持，现已进入 Beta。这让 kubelet 可以通过 exec 插件动态获取容器镜像仓库的凭据，而不必把凭据存放在节点的文件系统上。
 
 ### 上下文日志（Alpha）
 
@@ -141,7 +141,7 @@ Service 的 `ClusterIP` 是唯一的；因此，如果试图创建一个 `Cluste
 
 ### 可用性
 
-Kubernetes 1.24 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.24.0) 上下载。要开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)，或者用 [kind](https://kind.sigs.k8s.io/) 以容器作为"节点"在本地运行 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.24。
+Kubernetes 1.24 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.24.0) 上下载。要开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或者用 [kind](https://kind.sigs.k8s.io/) 以容器作为"节点"在本地运行 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.24。
 
 ### 发布团队
 

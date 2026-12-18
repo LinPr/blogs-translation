@@ -62,7 +62,7 @@ OpenFaaS 的主要目标是用 Docker 容器简化 serverless 函数，让你能
 
 OpenFaaS 的架构基于云原生标准，包含以下组件：API Gateway、Function Watchdog，以及容器编排器 Kubernetes、Docker Swarm、Prometheus 和 Docker。按照下面这张架构图，开发者使用 OpenFaaS 时，流程从安装 Docker 开始，到 Gateway API 结束。
 
-{{< figure src="/images/posts/cncf/060-serverless-open-source-frameworks-openfaas-knative-more/01-openfaas-flow.svg" caption="一次函数调用要穿过 Gateway → 容器内 Watchdog → handler 三层；旁边的 Prometheus/AlertManager 是扩缩容的判断链路，与请求路径并行。" >}}
+![一次函数调用要穿过 Gateway → 容器内 Watchdog → handler 三层；旁边的 Prometheus/AlertManager 是扩缩容的判断链路，与请求路径并行。](/images/posts/cncf/060-serverless-open-source-frameworks-openfaas-knative-more/01-openfaas-flow.svg)
 
 Gateway 本身不执行函数，它只维护「函数名 → 副本」的路由表；真正把 HTTP 请求翻译成函数调用的是每个容器里的 Watchdog。
 
@@ -198,7 +198,7 @@ Knative 让你可以开发并部署基于容器的 server 应用，并且能在�
 
 Knative 架构由 Building、Eventing 和 Serving 三个组件构成。
 
-{{< figure src="/images/posts/cncf/060-serverless-open-source-frameworks-openfaas-knative-more/02-knative-layers.svg" caption="Building、Serving、Eventing 是三层职责划分，不是一条调用流水线；三者可独立安装，容器调度仍由 Kubernetes 负责。" >}}
+![Building、Serving、Eventing 是三层职责划分，不是一条调用流水线；三者可独立安装，容器调度仍由 Kubernetes 负责。](/images/posts/cncf/060-serverless-open-source-frameworks-openfaas-knative-more/02-knative-layers.svg)
 
 #### Building
 

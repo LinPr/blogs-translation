@@ -116,7 +116,7 @@ emptyDir: {}
 
 下图是这四类日志来源的分布，它们落在节点文件系统的不同位置，采集方式也因此不同：
 
-{{< figure src="/images/posts/cncf/089-a-practical-guide-to-kubernetes-logging/01-layers.svg" caption="最上面一层是业务应用，只要规范地写 stdout/stderr 就能被 kubelet 接管；往下两层是 Kubernetes 自身的组件，systemd 托管的那部分进 journald、容器化的那部分进 /var/log；最下面是 events 与 audit log 这两类结构性数据，它们不走文本日志通道。" >}}
+![最上面一层是业务应用，只要规范地写 stdout/stderr 就能被 kubelet 接管；往下两层是 Kubernetes 自身的组件，systemd 托管的那部分进 journald、容器化的那部分进 /var/log；最下面是 events 与 audit log 这两类结构性数据，它们不走文本日志通道。](/images/posts/cncf/089-a-practical-guide-to-kubernetes-logging/01-layers.svg)
 
 ### Kubernetes 节点日志
 
@@ -292,7 +292,7 @@ Kubernetes 自身不提供日志聚合。不过 Kubernetes 发行版本中包含
 
 下图是这条链路的形状，注意元数据补齐发生在 agent 侧，而不是后端：
 
-{{< figure src="/images/posts/cncf/089-a-practical-guide-to-kubernetes-logging/02-flow.svg" caption="DaemonSet 保证每个节点上都有且只有一个采集器实例，它读到的是本节点 /var/log 下的容器日志文件；元数据必须在离开节点前补上，因为后端只看得到日志内容，无法反查它来自哪个 Pod、哪个集群。" >}}
+![DaemonSet 保证每个节点上都有且只有一个采集器实例，它读到的是本节点 /var/log 下的容器日志文件；元数据必须在离开节点前补上，因为后端只看得到日志内容，无法反查它来自哪个 Pod、哪个集群。](/images/posts/cncf/089-a-practical-guide-to-kubernetes-logging/02-flow.svg)
 
 ### Fluentd
 

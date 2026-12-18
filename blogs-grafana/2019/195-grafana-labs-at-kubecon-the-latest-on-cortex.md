@@ -21,7 +21,7 @@
 
 ---
 
-Grafana Labs 已经用 [Cortex](https://github.com/cortexproject/cortex) 跑了一年多，为 [Grafana Cloud](/cloud?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text) 里的 Hosted [Prometheus](/oss/prometheus/?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text) 提供支撑。我们非常满意：它一直极其稳定，而且最近变得快得惊人。下面说说 Cortex 是什么、过去一年我们对它做了什么、以及未来几个月打算做什么。
+Grafana Labs 已经用 [Cortex](https://github.com/cortexproject/cortex) 跑了一年多，为 [Grafana Cloud](https://grafana.com/cloud?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text) 里的 Hosted [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text) 提供支撑。我们非常满意：它一直极其稳定，而且最近变得快得惊人。下面说说 Cortex 是什么、过去一年我们对它做了什么、以及未来几个月打算做什么。
 
 ## Cortex 是什么？
 
@@ -39,7 +39,7 @@ Cortex 是水平可扩展的，不受单机性能限制。它可以通过集群�
 
 下图示意多集群汇聚的形态：
 
-{{< figure src="/images/posts/grafana/195-grafana-labs-at-kubecon-the-latest-on-cortex/01-flow.svg" caption="每个集群部署一对高可用 Prometheus，通过 remote_write 写入同一个 Cortex 集群；写入时去重，查询侧因此拿到跨集群的全局视图，而不是 N 份互相孤立的数据。" >}}
+![每个集群部署一对高可用 Prometheus，通过 remote_write 写入同一个 Cortex 集群；写入时去重，查询侧因此拿到跨集群的全局视图，而不是 N 份互相孤立的数据。](/images/posts/grafana/195-grafana-labs-at-kubecon-the-latest-on-cortex/01-flow.svg)
 
 **容量规划与长期趋势**
 
@@ -59,9 +59,9 @@ Cortex 支持原生多租户；单个 Cortex 集群内可以有多个互相隔�
 
 收购 Kausal 之后，Grafana Labs 在过去一年里对 Cortex 项目投入很大。以下是我们推动的一些变化：
 
-**「易用版 Cortex」：** 我们构建了单进程/单二进制的单体 Cortex 架构，让上手和试水更容易。同一个二进制在生产上也可以用于一组拆分开的微服务。这项工作深受 [Loki 里类似做法的成功](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text)启发。
+**「易用版 Cortex」：** 我们构建了单进程/单二进制的单体 Cortex 架构，让上手和试水更容易。同一个二进制在生产上也可以用于一组拆分开的微服务。这项工作深受 [Loki 里类似做法的成功](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-the-latest-on-cortex&plcmt=in-text)启发。
 
-{{< figure src="/images/posts/grafana/195-grafana-labs-at-kubecon-the-latest-on-cortex/02-compare.svg" caption="同一份代码的两种运行形态：单二进制把全部组件塞进一个进程，适合起步；生产环境再按 distributor / ingester / querier 拆开、各自横向扩展。" >}}
+![同一份代码的两种运行形态：单二进制把全部组件塞进一个进程，适合起步；生产环境再按 distributor / ingester / querier 拆开、各自横向扩展。](/images/posts/grafana/195-grafana-labs-at-kubecon-the-latest-on-cortex/02-compare.svg)
 
 **查询性能：** 过去一年我们为 Cortex 构建了并行化、带缓存的查询引擎，并优化了 Cortex 的索引与查询处理。部分查询快了 100 倍。在生产集群里最重的负载上，我们现在能做到平均查询延迟约 40ms、P99 低于 400ms。
 

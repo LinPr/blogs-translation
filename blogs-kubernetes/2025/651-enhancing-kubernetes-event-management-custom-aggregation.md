@@ -23,7 +23,7 @@ Events 是 Kubernetes 里最便宜也最容易被浪费的可观测数据：它�
 
 ## Kubernetes 事件带来的挑战
 
-Kubernetes [Events](/docs/reference/kubernetes-api/cluster-resources/event-v1/) 提供了观察集群操作的关键线索，但随着集群变大，管理和分析这些事件会越来越困难。本文探讨如何构建自定义的事件聚合系统，帮助工程团队更好地理解集群行为、更高效地排查问题。
+Kubernetes [Events](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/event-v1/) 提供了观察集群操作的关键线索，但随着集群变大，管理和分析这些事件会越来越困难。本文探讨如何构建自定义的事件聚合系统，帮助工程团队更好地理解集群行为、更高效地排查问题。
 
 在 Kubernetes 集群里，从 Pod 调度、容器启动到卷挂载、网络配置，各类操作都会产生事件。这些事件对调试和监控极为宝贵，但在生产环境中会浮现几个挑战：
 
@@ -35,7 +35,7 @@ Kubernetes [Events](/docs/reference/kubernetes-api/cluster-resources/event-v1/) 
 
 > 💡 **译注**：默认只留 1 小时的根因不在 kubelet，而在 etcd——Events 是和 Pod、ConfigMap 一样存在 API server 背后的对象，每条都要占 etcd 的键空间并触发 watch 事件。集群一大，事件写入就会和正常控制面流量抢配额，所以社区用 TTL controller 强制一小时清一次。这也解释了为什么「事件聚合」本质上不是分析问题，而是**先把它搬出 etcd** 的问题。
 
-想进一步了解 Kubernetes 中的 Events，可以读 [Event](/docs/reference/kubernetes-api/cluster-resources/event-v1/) 的 API 参考。
+想进一步了解 Kubernetes 中的 Events，可以读 [Event](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/event-v1/) 的 API 参考。
 
 ## 真实场景中的价值
 
@@ -61,8 +61,7 @@ Kubernetes [Events](/docs/reference/kubernetes-api/cluster-resources/event-v1/) 
 
 下图是三个组件之间的数据流：
 
-{{< figure src="/images/posts/kubernetes/651-enhancing-kubernetes-event-management-custom-aggregation/01-aggregation-pipeline.svg"
-    caption="Watcher 只负责取（对空命名空间 watch 即覆盖全集群），Processor 把原始 Event 富化成带 Category/Severity/CorrelationID 的 ProcessedEvent，Backend 负责长期保留与聚合查询——三段之间用一条 channel 和一个结构体解耦。" >}}
+![Watcher 只负责取（对空命名空间 watch 即覆盖全集群），Processor 把原始 Event 富化成带 Category/Severity/CorrelationID 的 ProcessedEvent，Backend 负责长期保留与聚合查询——三段之间用一条 channel 和一个结构体解耦。](/images/posts/kubernetes/651-enhancing-kubernetes-event-management-custom-aggregation/01-aggregation-pipeline.svg)
 
 下面是事件 watcher 的一种实现骨架：
 
@@ -348,7 +347,7 @@ func (a *AlertManager) EvaluateEvents(events []ProcessedEvent) {
 - 面向应用专属事件的自定义事件 API
 - 更强的可视化与报表能力
 
-想进一步了解 Kubernetes 事件与自定义 [controller](/docs/concepts/architecture/controller/)，请参阅 Kubernetes 官方[文档](/docs/)。
+想进一步了解 Kubernetes 事件与自定义 [controller](https://kubernetes.io/docs/concepts/architecture/controller/)，请参阅 Kubernetes 官方[文档](https://kubernetes.io/docs/)。
 
 ---
 

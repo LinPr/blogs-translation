@@ -20,7 +20,7 @@
 
 ---
 
-*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](/about/team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)一直是以 remote-first 的文化来[招聘](/about/careers/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)和运作的。为了帮大家顺利过渡到[家庭办公](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)环境，我们推出了一个全新的居家办公系列，由 Grafana 团队成员分享他们[保持高效](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)的最佳建议——哪怕你身边[有孩子](/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)围着也一样。*
+*COVID-19 疫情迫使许多公司要求员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](https://grafana.com/about/team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)一直是以 remote-first 的文化来[招聘](https://grafana.com/about/careers/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)和运作的。为了帮大家顺利过渡到[家庭办公](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)环境，我们推出了一个全新的居家办公系列，由 Grafana 团队成员分享他们[保持高效](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)的最佳建议——哪怕你身边[有孩子](https://grafana.com/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)围着也一样。*
 
 随着越来越多的人远程工作，一件正在发生的事是：你的日历上很可能塞满了排到墙角的视频会议。我想分享几条提升视频会议技能的建议，也许能帮你避开那些让体验变得痛苦的坑。
 
@@ -34,7 +34,7 @@
 
 作为会议组织者，请在别人不发言时要求大家静音。很多情况下视频会议软件允许主持人把其他人静音。如果别人制造了干扰性的背景噪音，可以放心用这个功能，但务必私信告知对方。
 
-首席软件工程师 [Björn Rabenstein](/blog/2019/08/02/meet-the-grafana-labs-team-bj%C3%B6rn-beorn-rabenstein/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text) 提了一个我们已经在团队会议里落地的做法：想发言的人主动取消静音，以此向组织者示意。在超过几个人的会议里，这对减少抢话非常有效。
+首席软件工程师 [Björn Rabenstein](https://grafana.com/blog/2019/08/02/meet-the-grafana-labs-team-bj%C3%B6rn-beorn-rabenstein/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text) 提了一个我们已经在团队会议里落地的做法：想发言的人主动取消静音，以此向组织者示意。在超过几个人的会议里，这对减少抢话非常有效。
 
 > 💡 **译注**：「取消静音即举手」这条规则之所以有效，是因为它把「发言权」变成了一个所有人都能看到的显式状态，而不是靠听动静去猜。电话会议没有视觉线索，几个人的声音又都在同一个混音里，一旦有人抢话，双方都得停下来重新确认谁在说，这段协商时间才是真正的效率损失。用静音状态当信号灯，等于用一层很小的约定换掉了每次抢话的协商成本——这也是为什么它在大群里收益最明显。
 
@@ -46,7 +46,7 @@
 
 **电脑内置麦克风只作为最后手段。** 这类麦克风对房间噪音过分敏感，还会把每一次按键声都收进去——在听的人那儿，听起来就像有人拿锤子敲你的头。
 
-另外也要警惕录音棚 / 播客 / 直播用的麦克风，它们是为安静环境优化的，而[带娃居家办公](/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)恰恰相反。
+另外也要警惕录音棚 / 播客 / 直播用的麦克风，它们是为安静环境优化的，而[带娃居家办公](https://grafana.com/blog/2020/03/17/how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team/?pg=wfh-tips-a-technical-guide-to-video-conference-calls&plcmt=in-text)恰恰相反。
 
 ### 用电脑入会，不要用电话
 
@@ -135,7 +135,7 @@
 
 ### 带宽或延迟有问题：然后呢？
 
-{{< figure src="/images/posts/grafana/379-wfh-tips-a-technical-guide-to-video-conference-calls/01-diagnose.svg" caption="「卡」的定位路径：先分清是个别人卡还是所有人都卡，再用 ping 网关与 ping 公网两步把问题收敛到本机、局域网或运营商链路。" >}}
+![「卡」的定位路径：先分清是个别人卡还是所有人都卡，再用 ping 网关与 ping 公网两步把问题收敛到本机、局域网或运营商链路。](/images/posts/grafana/379-wfh-tips-a-technical-guide-to-video-conference-calls/01-diagnose.svg)
 
 弄清是什么占用了你的带宽、导致内网 ping 飙高，是一个反复试错的过程。盯着 ping 值，开始关掉电脑上的程序。然后逐步扩展到网络上的其他设备。如果你能登录路由器的管理页面，看看连了哪些设备。你可能会惊讶于设备的数量。
 

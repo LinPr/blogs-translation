@@ -30,9 +30,9 @@ Grafana Labs [登上了这份榜单](https://www.inc.com/profile/grafana-labs)�
 
 > 💡 **译注**：这类榜单的评选逻辑值得留意——最终决定名次的不是公司自述材料，而是匿名员工调查的得分。也就是说，389 家入围公司之间的差异，本质上反映的是「员工在多大程度上信任管理层、相信公司的方向」，而不是营收或增速。这也解释了公告里为什么把 98% 这个内部数字放在奖项之前：对外它是背书，对内它是一次可对比的基线，后续年份的同一项调查结果才有参照意义。
 
-有一件事肯定让我们与众不同：[我们是一家 remote-first 公司](https://enterprisersproject.com/article/2020/3/remote-work-lessons)，而且一直如此。甚至在 COVID-19 疫情让居家办公（WFH）成为新常态之前，我们就相信远程工作是高产且包容的职场的未来。（我们也[分享过自己的经验](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=grafana-labs-named-one-of-inc-s-2020-best-workplaces&plcmt=in-text)，帮助那些正在做这个转变的人。）
+有一件事肯定让我们与众不同：[我们是一家 remote-first 公司](https://enterprisersproject.com/article/2020/3/remote-work-lessons)，而且一直如此。甚至在 COVID-19 疫情让居家办公（WFH）成为新常态之前，我们就相信远程工作是高产且包容的职场的未来。（我们也[分享过自己的经验](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=grafana-labs-named-one-of-inc-s-2020-best-workplaces&plcmt=in-text)，帮助那些正在做这个转变的人。）
 
-我们非常高兴能进入 2020 年 Inc. 最佳职场榜单。（另外，没错，你也可以去看看我们的[招聘页面](/about/careers/?pg=grafana-labs-named-one-of-inc-s-2020-best-workplaces&plcmt=in-text)。）
+我们非常高兴能进入 2020 年 Inc. 最佳职场榜单。（另外，没错，你也可以去看看我们的[招聘页面](https://grafana.com/about/careers/?pg=grafana-labs-named-one-of-inc-s-2020-best-workplaces&plcmt=in-text)。）
 
 ---
 

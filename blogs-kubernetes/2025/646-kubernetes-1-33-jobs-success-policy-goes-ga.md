@@ -28,13 +28,13 @@
 
 在这种情况下，即使某些 index 失败了，你也可能希望把 Job 标记为成功。不幸的是，一个没有使用 success policy 的 leader-follower 型 Kubernetes Job，在多数情况下必须要求**所有** Pod 都成功结束，该 Job 才能达到整体的成功状态。
 
-对 Kubernetes Job 而言，API 允许你通过 `.spec.successPolicy` 字段指定提前退出条件（`.spec.successPolicy` 字段只能用于 [indexed Job](/docs/concept/workloads/controllers/job/#completion-mode)）。该字段用一组规则来描述条件，既可以用 Job 的成功 index 列表来表达，也可以定义所需成功 index 的最小数量。
+对 Kubernetes Job 而言，API 允许你通过 `.spec.successPolicy` 字段指定提前退出条件（`.spec.successPolicy` 字段只能用于 [indexed Job](https://kubernetes.io/docs/concept/workloads/controllers/job/#completion-mode)）。该字段用一组规则来描述条件，既可以用 Job 的成功 index 列表来表达，也可以定义所需成功 index 的最小数量。
 
 这个新晋稳定的字段对科学仿真、AI/ML 与高性能计算（HPC）批处理负载尤其有价值。这些领域的用户常常跑大量实验，可能只需要其中特定数量的实验成功，而不要求全部成功。在这种情况下，leader index 的失败才是唯一相关的 Job 退出条件，单个 follower Pod 的结果只通过 leader index 的状态被间接处理。而且，follower 并不知道自己什么时候可以终止。
 
 一旦 Job 满足任意一条 **Success Policy**，Job 就会被标记为成功，并且所有 Pod（包括仍在运行中的）都会被终止。
 
-{{< figure src="/images/posts/kubernetes/646-kubernetes-1-33-jobs-success-policy-goes-ga/01-success-state-flow.svg" caption="命中 success policy 之后的状态推进：job-controller 先写入 SuccessCriteriaMet 这个 condition，随即启动清理与终止（含仍在运行的 Pod），等清理完成后才置为 Complete——中间状态的存在是为了让「已判定成功」和「已收拾干净」两件事可区分。" >}}
+![命中 success policy 之后的状态推进：job-controller 先写入 SuccessCriteriaMet 这个 condition，随即启动清理与终止（含仍在运行的 Pod），等清理完成后才置为 Complete——中间状态的存在是为了让「已判定成功」和「已收拾干净」两件事可区分。](/images/posts/kubernetes/646-kubernetes-1-33-jobs-success-policy-goes-ga/01-success-state-flow.svg)
 
 ## 如何工作
 
@@ -69,7 +69,7 @@ successPolicy:
 
 ## 进一步了解
 
-- 阅读 [success policy](/docs/concepts/workloads/controllers/job/#success-policy) 的文档。
+- 阅读 [success policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#success-policy) 的文档。
 - 阅读 [Job success/completion policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3998-job-success-completion-policy) 的 KEP。
 
 ## 参与进来

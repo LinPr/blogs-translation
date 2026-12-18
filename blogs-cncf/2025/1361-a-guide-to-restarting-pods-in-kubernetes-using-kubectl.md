@@ -76,8 +76,7 @@ Failed 状态意味着 Pod 中有一个或多个容器已停止运行，原因�
 
 下图示意这几种状态在生命周期中的位置：
 
-{{< figure src="/images/posts/cncf/1361-a-guide-to-restarting-pods-in-kubernetes-using-kubectl/01-pod-states.svg"
-    caption="Pending 是调度与拉镜像阶段；进入 Running 之后只有三种出口：Succeeded、Failed、Unknown——后两者通常意味着需要人工介入。" >}}
+![Pending 是调度与拉镜像阶段；进入 Running 之后只有三种出口：Succeeded、Failed、Unknown——后两者通常意味着需要人工介入。](/images/posts/cncf/1361-a-guide-to-restarting-pods-in-kubernetes-using-kubectl/01-pod-states.svg)
 
 ### 如何用 kubectl 重启 Pod
 
@@ -225,8 +224,7 @@ kubectl apply -f pod-backup.yaml
 
 下图对比两类做法的差别：
 
-{{< figure src="/images/posts/cncf/1361-a-guide-to-restarting-pods-in-kubernetes-using-kubectl/02-restart-methods.svg"
-    caption="左边的做法由控制器完成「新先旧后」的替换；右边的做法是显式下线再重建，因此一定存在中断窗口。" >}}
+![左边的做法由控制器完成「新先旧后」的替换；右边的做法是显式下线再重建，因此一定存在中断窗口。](/images/posts/cncf/1361-a-guide-to-restarting-pods-in-kubernetes-using-kubectl/02-restart-methods.svg)
 
 ### 结论
 

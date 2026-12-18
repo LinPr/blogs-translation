@@ -24,9 +24,9 @@
 
 ## 工作原理
 
-完整的功能说明可以在[官方文档](/docs/reference/kubectl/kuberc/)里找到，而这篇博客会回答文章开头提出的那两个问题。
+完整的功能说明可以在[官方文档](https://kubernetes.io/docs/reference/kubectl/kuberc/)里找到，而这篇博客会回答文章开头提出的那两个问题。
 
-在深入细节之前，先快速说说用户偏好文件长什么样、该放在哪里。默认情况下，`kubectl` 会在你的默认 [kubeconfig](/docs/concepts/configuration/organize-cluster-access-kubeconfig/) 目录（即 `$HOME/.kube`）里找 `kuberc` 文件。你也可以用 `--kuberc` 选项或 `KUBERC` 环境变量来指定这个位置。
+在深入细节之前，先快速说说用户偏好文件长什么样、该放在哪里。默认情况下，`kubectl` 会在你的默认 [kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) 目录（即 `$HOME/.kube`）里找 `kuberc` 文件。你也可以用 `--kuberc` 选项或 `KUBERC` 环境变量来指定这个位置。
 
 和每个 Kubernetes 清单一样，`kuberc` 文件也以 `apiVersion` 和 `kind` 开头：
 
@@ -38,7 +38,7 @@ kind: Preference
 
 下图示意这个文件在一次调用中介入的位置：
 
-{{< figure src="/images/posts/kubernetes/660-kubernetes-v1-34-kubectl-kuberc-beta/01-kuberc-pipeline.svg" caption="kuberc 在 kubectl 客户端进程内生效：先匹配内置命令并展开别名，再注入默认值，最后用改写后的参数发起请求。" >}}
+![kuberc 在 kubectl 客户端进程内生效：先匹配内置命令并展开别名，再注入默认值，最后用改写后的参数发起请求。](/images/posts/kubernetes/660-kubernetes-v1-34-kubectl-kuberc-beta/01-kuberc-pipeline.svg)
 
 ### 默认值
 
@@ -54,7 +54,7 @@ defaults:
 
 在上面的例子里，我引入了 `defaults` 段，它允许用户为 `kubectl` 选项定义默认值。这里我们把 `kubectl delete` 的 interactive 选项默认设为 `true`。如果用户显式提供了别的值，比如 `kubectl delete --interactive=false`，这个默认值就会被覆盖——显式选项优先。
 
-SIG-CLI 另一个强烈推荐的默认项是使用 [Server-Side Apply](/docs/reference/using-api/server-side-apply/)。要做到这一点，在偏好文件里加上这段：
+SIG-CLI 另一个强烈推荐的默认项是使用 [Server-Side Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)。要做到这一点，在偏好文件里加上这段：
 
 ```
 # continuing defaults section
@@ -107,7 +107,7 @@ aliases:
 
 我们希望 kubectl 的用户偏好能为用户打开新的可能性。任何时候有疑问，都可以带着更高的日志等级运行 `kubectl`。在 `-v=5` 时，你应该能拿到这个特性所有可能的调试信息，这在报问题时非常关键。
 
-想了解更多，我建议读一读[官方文档](/docs/reference/kubectl/kuberc/)和[实际的提案](https://git.k8s.io/enhancements/keps/sig-cli/3104-introduce-kuberc/README.md)。
+想了解更多，我建议读一读[官方文档](https://kubernetes.io/docs/reference/kubectl/kuberc/)和[实际的提案](https://git.k8s.io/enhancements/keps/sig-cli/3104-introduce-kuberc/README.md)。
 
 ## 参与其中
 

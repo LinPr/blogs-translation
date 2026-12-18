@@ -23,7 +23,7 @@
 
 10 月 5 日，我们举办了首场面向 EMEA 地区受众的 Grafana 线上 Meetup。
 
-每场 Grafana meetup 都有来自用户社区和 [Grafana Labs 团队](/about/careers/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 的「bite-sized」短演讲。我们希望（哪怕在线上）给社区成员提供彼此连接、分享正在做的事或学到的东西的机会。
+每场 Grafana meetup 都有来自用户社区和 [Grafana Labs 团队](https://grafana.com/about/careers/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 的「bite-sized」短演讲。我们希望（哪怕在线上）给社区成员提供彼此连接、分享正在做的事或学到的东西的机会。
 
 如果你有兴趣在将来的 [Grafana Meetup](https://www.meetup.com/topics/grafana/) 上演讲，记得用你的话题想法填写我们的[演讲嘉宾申请表](https://grafana-labs.typeform.com/to/VG7Zhmqp)！
 
@@ -33,9 +33,9 @@
 
 在 Grafana，我们从 Web 标准的角度处理可访问性，同时也在努力寻找让软件更易用的新办法、创新办法。
 
-在一次[内部黑客松](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)上，住在希腊的 Grafana Labs 软件工程师 Kostas Pelelis 和常驻柏林的工程总监 David Kaltschmidt 尝试用 sonification（声音化）技术让数据变得可及。
+在一次[内部黑客松](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)上，住在希腊的 Grafana Labs 软件工程师 Kostas Pelelis 和常驻柏林的工程总监 David Kaltschmidt 尝试用 sonification（声音化）技术让数据变得可及。
 
-他们从一位视障天文学家——了不起的 Wanda Diaz Merced——那里了解到，用声音化去理解天文光谱是可行的。于是他们决定把 Grafana 的[时间序列](/docs/grafana/next/visualizations/time-series/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)转成音频，并给 Grafana 的告警系统加上声音。
+他们从一位视障天文学家——了不起的 Wanda Diaz Merced——那里了解到，用声音化去理解天文光谱是可行的。于是他们决定把 Grafana 的[时间序列](https://grafana.com/docs/grafana/next/visualizations/time-series/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)转成音频，并给 Grafana 的告警系统加上声音。
 
 这个特性的下一步包括识别不同的指标、给特定告警分配不同的声音。虽然项目还在「实验阶段」、尚未合并，Kostas 邀请所有人反馈意见：加入 Grafana 社区 Slack 的 `#accessibility` 频道告诉我们你的想法！
 
@@ -54,11 +54,11 @@
 
 ## 用 k6 + Grafana 做测试：合起来更好
 
-> 更新：Grafana k6 负载与性能测试现已在 Grafana Cloud 中原生提供。既有 k6 Cloud 客户不受影响，他们会在稍后被迁移到新的体验。[开始使用 Grafana Cloud k6 →](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
+> 更新：Grafana k6 负载与性能测试现已在 Grafana Cloud 中原生提供。既有 k6 Cloud 客户不受影响，他们会在稍后被迁移到新的体验。[开始使用 Grafana Cloud k6 →](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
 
-Nicole van der Hoeven 是 k6 的 Developer Advocate，住在荷兰。k6 是 Grafana Labs 家族的[最新成员之一](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，为开放、可组合的 [Grafana 可观测性栈](/products/enterprise/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)带来了可扩展的测试能力。
+Nicole van der Hoeven 是 k6 的 Developer Advocate，住在荷兰。k6 是 Grafana Labs 家族的[最新成员之一](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，为开放、可组合的 [Grafana 可观测性栈](https://grafana.com/products/enterprise/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)带来了可扩展的测试能力。
 
-Grafana 提供可观测性，k6 提供数据。Nicole 演示了怎么用 k6、怎么写贴近真实的负载测试脚本，以及怎么[把 k6 和 Grafana 集成](/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)——用 Grafana 的 [k6 data source 插件](/grafana/plugins/grafana-k6cloud-datasource/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)或者 [Prometheus Remote Write](https://k6.io/docs/cloud/integrations/prometheus-remote-write/)。
+Grafana 提供可观测性，k6 提供数据。Nicole 演示了怎么用 k6、怎么写贴近真实的负载测试脚本，以及怎么[把 k6 和 Grafana 集成](https://grafana.com/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)——用 Grafana 的 [k6 data source 插件](https://grafana.com/grafana/plugins/grafana-k6cloud-datasource/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)或者 [Prometheus Remote Write](https://k6.io/docs/cloud/integrations/prometheus-remote-write/)。
 
 在一场现场 demo 里，Nicole 展示了怎么使用命令行工具（CLI），并论证了在大规模测试和持续测试场景下使用云的能力（以及 [k6 Cloud SaaS 方案](https://k6.io/docs/cloud/)）的理由。
 
@@ -70,10 +70,9 @@ Bram Vogelaar 职业生涯的第一段是分子生物学家，后来转向用开
 
 多 DC 真的是必需的吗？按 Bram 的说法，应该是；他引用了去年 3 月的 [OVH 园区火灾](https://www.reuters.com/article/us-france-ovh-fire-idUSKBN2B20NU)，那场火灾造成了大规模宕机。
 
-Bram 展示了如何跨两个数据中心配置一套监控：指标用 Prometheus，日志用 [Grafana Loki](/oss/loki/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，链路用 [Grafana Tempo](/oss/tempo/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，再加 Prometheus 的 Alertmanager、[Grafana](/oss/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 和 HashiCorp Consul。
+Bram 展示了如何跨两个数据中心配置一套监控：指标用 Prometheus，日志用 [Grafana Loki](https://grafana.com/oss/loki/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，链路用 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text)，再加 Prometheus 的 Alertmanager、[Grafana](https://grafana.com/oss/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 和 HashiCorp Consul。
 
-{{< figure src="/images/posts/grafana/770-grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks/01-multi-dc.svg"
-    caption="多 DC 观测栈的两种收口方式：Grafana 作为统一查询端点分别查各数据中心的 Prometheus，或者用 Thanos 的全局查询层跨集群聚合。" >}}
+![多 DC 观测栈的两种收口方式：Grafana 作为统一查询端点分别查各数据中心的 Prometheus，或者用 Thanos 的全局查询层跨集群聚合。](/images/posts/grafana/770-grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks/01-multi-dc.svg)
 
 ## 用 Thanos 统一查询多个集群
 
@@ -87,7 +86,7 @@ Thanos 的用途之一，就是提供全局查询视图，或者通过让你跨�
 
 > 💡 **译注**：Thanos 能做到「全局视图 + 无限保留」，靠的是把 Prometheus 的本地 TSDB block 上传到对象存储，再由 Querier 层统一检索——这也是它和「联邦（federation）」的关键区别：federation 是上游再抓一次、数据重复存一份，Thanos 则是让历史数据只存一处、按需下推查询。代价是查询路径变长（Querier 要跨 StoreAPI 拉数据），延迟敏感的场景要配缓存或分层 Store 才能压住。
 
-*我们会在 12 月 8 日（周三）回来办下一场 EMEA 版 Grafana 线上 Meetup。在那之前，你可以通过 [grafana.com/about/events](/about/events/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 或 [Meetup.com](https://www.meetup.com/pro/grafana) 找到更多活动、网络研讨会和工作坊。*
+*我们会在 12 月 8 日（周三）回来办下一场 EMEA 版 Grafana 线上 Meetup。在那之前，你可以通过 [grafana.com/about/events](https://grafana.com/about/events/?pg=grafana-emea-meetup-recap-accessibility-k6-testing-and-multi-dc-observability-stacks&plcmt=in-text) 或 [Meetup.com](https://www.meetup.com/pro/grafana) 找到更多活动、网络研讨会和工作坊。*
 
 ---
 

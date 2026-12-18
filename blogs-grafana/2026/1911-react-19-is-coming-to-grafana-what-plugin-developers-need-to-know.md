@@ -17,7 +17,7 @@
 
 ## 导读
 
-作为 4 月即将发布的 Grafana 13 的一部分，我们将升级到 React 19——这个用于构建用户界面的前端库[最新的主版本](https://react.dev/versions)。Grafana [使用 React](/blog/an-inside-look-at-how-react-powers-grafanas-frontend/?pg=react-19-is-coming-to-grafana-what-plugin-developers-need-to-know&plcmt=in-text)作为其前端 UI 及活跃插件生态的核心技术。这次升级确保我们与更广泛的 React 生态保持一致，并让我们得以利用 React 持续的性能增强与新 API 功能。（全文分 3 个小节展开。）
+作为 4 月即将发布的 Grafana 13 的一部分，我们将升级到 React 19——这个用于构建用户界面的前端库[最新的主版本](https://react.dev/versions)。Grafana [使用 React](https://grafana.com/blog/an-inside-look-at-how-react-powers-grafanas-frontend/?pg=react-19-is-coming-to-grafana-what-plugin-developers-need-to-know&plcmt=in-text)作为其前端 UI 及活跃插件生态的核心技术。这次升级确保我们与更广泛的 React 生态保持一致，并让我们得以利用 React 持续的性能增强与新 API 功能。（全文分 3 个小节展开。）
 
 ---
 

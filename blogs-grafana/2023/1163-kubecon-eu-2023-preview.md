@@ -30,7 +30,7 @@ KubeCon + CloudNativeCon EU 2023 是[云原生社区最重要的聚会](https://
 
 **4 月 18 日（周二）| 9:50 CET**
 
-Grafana Labs 首席软件工程师 Björn “Beorn” Rabenstein 对直方图一点也不陌生。作为 Prometheus maintainer，他[多次演讲和撰文](/blog/2020/08/24/kubecon--cloudnativecon-eu-recap-better-histograms-for-prometheus/?pg=kubecon-eu-2023-preview&plcmt=in-text)谈过直方图，这一次他把使用新的 native histograms 特性的经验推到聚光灯下。虽然该特性当时仍是实验性的，Beorn 会展示这些直方图「在真实环境里」如何工作，同时分享当你提高分辨率、或把直方图切分到多个维度时的性能结果。
+Grafana Labs 首席软件工程师 Björn “Beorn” Rabenstein 对直方图一点也不陌生。作为 Prometheus maintainer，他[多次演讲和撰文](https://grafana.com/blog/2020/08/24/kubecon--cloudnativecon-eu-recap-better-histograms-for-prometheus/?pg=kubecon-eu-2023-preview&plcmt=in-text)谈过直方图，这一次他把使用新的 native histograms 特性的经验推到聚光灯下。虽然该特性当时仍是实验性的，Beorn 会展示这些直方图「在真实环境里」如何工作，同时分享当你提高分辨率、或把直方图切分到多个维度时的性能结果。
 
 > 💡 **译注**：Prometheus 传统的直方图是「预定义桶 + `_bucket` 计数器」的模型，桶边界一旦写死就无法事后调整，分位数只能靠桶插值估算。native histograms 把桶结构内置到样本里（采用指数分桶），因此能以远低于传统模型的序列基数换到高得多的分辨率，也让「提高精度」这件事不再意味着改写 instrumentation。这也是为什么它值得单独开一场生产实践分享：能力上去了，代价（存储、查询、兼容性）必须实测。
 
@@ -38,7 +38,7 @@ Grafana Labs 首席软件工程师 Björn “Beorn” Rabenstein 对直方图一
 
 **4 月 18 日（周二）| 10:50 CET**
 
-Grafana Labs 高级软件工程师 Ruslan Kovalov（同时也是 OpenTelemetry maintainer）与 Ganesh Vernekar（同时也是 Prometheus maintainer）将联手展示 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 与 Prometheus 中新的高分辨率直方图的能力与设计。
+Grafana Labs 高级软件工程师 Ruslan Kovalov（同时也是 OpenTelemetry maintainer）与 Ganesh Vernekar（同时也是 Prometheus maintainer）将联手展示 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 与 Prometheus 中新的高分辨率直方图的能力与设计。
 
 你会学到如何在 Prometheus 里使用 OpenTelemetry 的高分辨率直方图 —— 借助 Prometheus 对其原生支持的翻译能力 —— 以及它们相较 Prometheus 中传统直方图带来的一整套新能力，包括但不限于：更好的存储效率、更高的分位数估算精度、更灵活的直方图桶，以及更简单的配置。
 
@@ -66,9 +66,9 @@ Grafana Labs 软件工程师 Juraci Paixão Kröhling —— OpenTelemetry 项�
 
 **4 月 19 日（周三）| 17:25 CET**
 
-去年秋天，Grafana Labs [宣布与 Cilium 的创建者 Isovalent 达成战略合作](/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)，目标是让平台团队与应用团队都能轻松深入地了解跑在 Kubernetes 上的应用在连通性、安全与性能方面的表现 —— 靠的正是开源 Grafana LGTM Stack（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）。在这场分享中，Isovalent 首席开源官 Liz Rice 会介绍 Cilium 作为项目是如何演进的，并带来最新进展与未来路线图；Grafana Labs 社区总监 Richard “RichiH” Hartmann 则会讲讲 Grafana Labs 如何利用这个项目、又如何回馈它。
+去年秋天，Grafana Labs [宣布与 Cilium 的创建者 Isovalent 达成战略合作](https://grafana.com/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)，目标是让平台团队与应用团队都能轻松深入地了解跑在 Kubernetes 上的应用在连通性、安全与性能方面的表现 —— 靠的正是开源 Grafana LGTM Stack（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）。在这场分享中，Isovalent 首席开源官 Liz Rice 会介绍 Cilium 作为项目是如何演进的，并带来最新进展与未来路线图；Grafana Labs 社区总监 Richard “RichiH” Hartmann 则会讲讲 Grafana Labs 如何利用这个项目、又如何回馈它。
 
-*想找更多与 Grafana Labs 互动的机会？看看我们的* *[活动页面](/about/events/?pg=blog&plcmt=body-txt)* *，那里列了即将到来的线下与线上活动。*
+*想找更多与 Grafana Labs 互动的机会？看看我们的* *[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)* *，那里列了即将到来的线下与线上活动。*
 
 ---
 

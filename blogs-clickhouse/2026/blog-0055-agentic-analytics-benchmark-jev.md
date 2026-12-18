@@ -105,7 +105,7 @@ resp.nouls["correct_despite_fail"].noul    # a calibrated probability, 0 to 1
 
 第一，排序不能简单替换 schema。大约每六道题里有一道，答案需要的某张表排在前五之外，所以把排名靠后的表从 prompt 里删掉会让那道题无法回答。完整 schema 留在 prompt 里，排序只说明先看哪里。
 
-{{< figure src="/images/posts/clickhouse/blog-0055-agentic-analytics-benchmark-jev/01-fanout.svg" caption="表排序的两条注入路径：事前把 top-5 拼到 prompt 前面，或循环内由门在查询结果后附注记。两条路径都不从 schema 里删任何表，因为约六分之一的题目需要排在前五之外的表。" >}}
+![表排序的两条注入路径：事前把 top-5 拼到 prompt 前面，或循环内由门在查询结果后附注记。两条路径都不从 schema 里删任何表，因为约六分之一的题目需要排在前五之外的表。](/images/posts/clickhouse/blog-0055-agentic-analytics-benchmark-jev/01-fanout.svg)
 
 第二，把排好序的表放进 system prompt 没有帮助。在一个双模型试点里，给每道题前面加上前五张表，让 GPT-4.1 的通过数变成 +6/136、Qwen3-Coder 30B 变成 +7/125，而重新评分同一批基线运行就翻转了 21 和 28 个判定：在评分噪声之内。只对漏掉过所需表的那些运行加上去效果更好。GPT-4.1 找回了 11 道题且没有回退，Qwen3-Coder 30B 找回了 13 道、回退了 3 道。但要做这种筛选，需要 gold 答案。
 

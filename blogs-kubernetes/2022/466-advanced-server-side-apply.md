@@ -22,7 +22,7 @@
 
 ---
 
-[Server-side apply](/docs/reference/using-api/server-side-apply/)（SSA）现在已经 [GA 了好几个版本](/blog/2021/08/06/server-side-apply-ga/)，而我在不少对话里都在建议处于各种处境的人或团队使用它。所以我想把这些理由写下来。
+[Server-side apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)（SSA）现在已经 [GA 了好几个版本](https://kubernetes.io/blog/2021/08/06/server-side-apply-ga/)，而我在不少对话里都在建议处于各种处境的人或团队使用它。所以我想把这些理由写下来。
 
 ## SSA 显而易见（以及不那么显而易见）的好处
 
@@ -45,8 +45,7 @@
   - SSA 把这件事卸给了服务端——你只在真正冲突时才需要重试，而你能遇到的冲突都是有意义的，比如你确实想从系统中的另一个 actor 手里拿走某个字段。
   - 换种说法：如果 10 个 actor 同时做一轮 GET-modify-PUT，会有 9 个遇到乐观并发失败并重试，然后 8 个，依此类推，最坏情况下总共约 50 次 GET-PUT 尝试（N 个 actor 同时修改时约为 `0.5N²` 次 GET 和 PUT 调用）。如果这些 actor 改用 SSA，而改动并不真正争抢具体字段，那么所有改动可以以任意顺序写入。此外，SSA 改动往往根本不需要 GET。也就是说 N 个 actor 只需要 N 次 **apply** 请求，这是巨大的改进！
 
-{{< figure src="/images/posts/kubernetes/466-advanced-server-side-apply/01-gmp-vs-ssa.svg"
-    caption="两种写法在并发下的代价差异：GET-modify-PUT 需要每个客户端自己做冲突重试，SSA 把字段归属记账放在服务端，N 个写入者只需 N 次 apply。" >}}
+![两种写法在并发下的代价差异：GET-modify-PUT 需要每个客户端自己做冲突重试，SSA 把字段归属记账放在服务端，N 个写入者只需 N 次 apply。](/images/posts/kubernetes/466-advanced-server-side-apply/01-gmp-vs-ssa.svg)
 
 ## 我该怎么用 SSA？
 
@@ -62,7 +61,7 @@
 
 #### 使用 GET-modify-PUT 或 PATCH 的 controller
 
-这类 controller 会 GET 一个对象（可能来自 [**watch**](/docs/reference/using-api/api-concepts/#efficient-detection-of-changes)），修改它，然后 PUT 回去写入自己的改动。有时它会构造自定义 PATCH，但语义相同。大多数现有 controller（尤其是 in-tree 的那些）都是这样工作的。
+这类 controller 会 GET 一个对象（可能来自 [**watch**](https://kubernetes.io/docs/reference/using-api/api-concepts/#efficient-detection-of-changes)），修改它，然后 PUT 回去写入自己的改动。有时它会构造自定义 PATCH，但语义相同。大多数现有 controller（尤其是 in-tree 的那些）都是这样工作的。
 
 如果你的 controller 已经很完美，很好！你不需要改。但如果你确实想改，可以利用新客户端库的 *extract* 工作流——也就是 **get** 现有对象，提取出自己已有的期望，做出修改，然后重新 **apply**。对很多此前在计算「尽可能小的 API 变更」的 controller 来说，这只是对现有实现的一处小改动。
 
@@ -78,8 +77,7 @@
 
 为了绕开这个缺点，为什么不 GET 对象、只在需要时才发 **apply** 呢？意外的是，这帮助不大——对 API server 来说，一次空操作 **apply** 并不比多一次 GET 多多少工作；而一次真的产生变更的 **apply**，比「先 GET 再 apply」更便宜。更糟的是，由于这是分布式系统，你的 GET 和 **apply** 之间可能发生变化，让你的计算失效。你可以把这种优化用在从缓存取到的对象上——那它确实能减轻系统负载（代价是需要变更时会有延迟，因为缓存略微滞后）。
 
-{{< figure src="/images/posts/kubernetes/466-advanced-server-side-apply/02-ssa-request-path.svg"
-    caption="一次 SSA 请求在 API Server 中的处理位置：客户端只声明字段意图，服务端按 managedFields 记账后决定合并落盘还是报冲突，这也是重建式 controller 敢「每次都全量 describe 一遍」的前提。" >}}
+![一次 SSA 请求在 API Server 中的处理位置：客户端只声明字段意图，服务端按 managedFields 记账后决定合并落盘还是报冲突，这也是重建式 controller 敢「每次都全量 describe 一遍」的前提。](/images/posts/kubernetes/466-advanced-server-side-apply/02-ssa-request-path.svg)
 
 #### CI/CD 系统
 

@@ -21,13 +21,13 @@ PromQL 的强大和它的劝退是同一件事：函数嵌套、参数远离函�
 
 ---
 
-[Grafana 起步](/blog/2019/09/03/the-mostly-complete-history-of-grafana-ux/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)于 2014 年，当时的主要目标是为 Graphite 做一个出色的 dashboard 方案。差不多同一时期，Prometheus 项目开始起势，但要不要把它加进 Grafana 并不明确。毕竟 Grafana 当时是 Graphite 的前端，Prometheus 会不会流行起来还不确定，而且做这件事会占用 Grafana 创立初衷的资源。
+[Grafana 起步](https://grafana.com/blog/2019/09/03/the-mostly-complete-history-of-grafana-ux/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)于 2014 年，当时的主要目标是为 Graphite 做一个出色的 dashboard 方案。差不多同一时期，Prometheus 项目开始起势，但要不要把它加进 Grafana 并不明确。毕竟 Grafana 当时是 Graphite 的前端，Prometheus 会不会流行起来还不确定，而且做这件事会占用 Grafana 创立初衷的资源。
 
-快进到今天，我们已经知道把 Prometheus 纳入 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 是个关键决定，因为它已成为指标的行业标准，也是 Grafana 及其用户使用最多的数据源。但直到不久前，在 Grafana 里与 Prometheus 交互的唯一方式还是文本输入。没错，我们加了很多让体验更好的功能——语法高亮、自动补全、metrics browser。但主要操作方式仍然是[手写 PromQL 代码](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，而对很多人来说这门语言并不直观。这与 Graphite 或 SQL 数据源形成鲜明反差——那些数据源我们同时提供代码输入和可视化查询构建器，让用户不必知道确切语法也能构造查询。
+快进到今天，我们已经知道把 Prometheus 纳入 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 是个关键决定，因为它已成为指标的行业标准，也是 Grafana 及其用户使用最多的数据源。但直到不久前，在 Grafana 里与 Prometheus 交互的唯一方式还是文本输入。没错，我们加了很多让体验更好的功能——语法高亮、自动补全、metrics browser。但主要操作方式仍然是[手写 PromQL 代码](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，而对很多人来说这门语言并不直观。这与 Graphite 或 SQL 数据源形成鲜明反差——那些数据源我们同时提供代码输入和可视化查询构建器，让用户不必知道确切语法也能构造查询。
 
-不过，随着 [Grafana 9](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 在 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 上发布，Prometheus 查询构建器终于登场了。
+不过，随着 [Grafana 9](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 在 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 上发布，Prometheus 查询构建器终于登场了。
 
-和我们在 Grafana Labs 发布的许多好玩功能一样，Prometheus 查询构建器起源于一个 [Grafana Labs hackathon 项目](/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，它为后来的构建器打下了基础。那次精彩的 demo 让 Grafana Labs 所有人当场就爱上了它，之后又花了六个月，Prometheus 查询构建器才做到可以为 Grafana 9 生产交付。这是一个很好的例子：在 Grafana Labs，创新可以由任何人启动，而好点子不会被丢在某个 Git 分支上烂掉。那就来看看 Prometheus 查询构建器实际是怎么工作的吧。
+和我们在 Grafana Labs 发布的许多好玩功能一样，Prometheus 查询构建器起源于一个 [Grafana Labs hackathon 项目](https://grafana.com/blog/2022/06/17/inside-grafana-labs-hackathons-how-they-work-and-what-projects-ended-up-on-the-product-roadmap/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，它为后来的构建器打下了基础。那次精彩的 demo 让 Grafana Labs 所有人当场就爱上了它，之后又花了六个月，Prometheus 查询构建器才做到可以为 Grafana 9 生产交付。这是一个很好的例子：在 Grafana Labs，创新可以由任何人启动，而好点子不会被丢在某个 Git 分支上烂掉。那就来看看 Prometheus 查询构建器实际是怎么工作的吧。
 
 ## Grafana Prometheus 查询构建器如何帮助写查询
 
@@ -75,16 +75,15 @@ Prometheus 查询构建器从几个不同角度帮助理解查询。
 
 Grafana 9 良好体验的一部分，就是你能在 Code、Builder、Explain 三种模式间随时跳转，而查询内容保持不变。所以如果你卡在 Code 模式里不知道怎么补完或扩展查询，切到 Builder 把需要的运算加上；如果你对裸 PromQL 更有把握，也可以切回 Code。
 
-{{< figure src="/images/posts/grafana/971-new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/01-two-way-sync.svg"
-    caption="两种视图共享同一份查询：Code 模式的文本经 lezer-promql 解析成 AST，再转换成 Builder 用的可视化查询模型；反方向则由每个运算的 renderer 把模型重新渲染回文本，因此切换模式不会丢改动。" >}}
+![两种视图共享同一份查询：Code 模式的文本经 lezer-promql 解析成 AST，再转换成 Builder 用的可视化查询模型；反方向则由每个运算的 renderer 把模型重新渲染回文本，因此切换模式不会丢改动。](/images/posts/grafana/971-new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/01-two-way-sync.svg)
 
 ## Prometheus 查询构建器背后的技术设计
 
-如果你对底层实现不感兴趣，可以跳过这一节，直接用 Grafana 9 体验新交互。上手 Grafana 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，它有慷慨的免费层，也有适配各种场景的套餐。（[现在注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)吧！）
+如果你对底层实现不感兴趣，可以跳过这一节，直接用 Grafana 9 体验新交互。上手 Grafana 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，它有慷慨的免费层，也有适配各种场景的套餐。（[现在注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)吧！）
 
 但如果你好奇，就继续读下去！或者你好奇但想自己探索，可以直接去 GitHub [读代码](https://github.com/grafana/grafana/tree/v9.0.x/public/app/plugins/datasource/prometheus/querybuilder)。
 
-一开始，这只是个为 Prometheus 构建可视化编辑器的项目，但很快就清楚了：「选择器 + 运算」这个模式适用于更多数据源。[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 是显而易见的例子，因为 Loki 的查询语言 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 从设计之初就尽量贴近 PromQL。但其他数据源也有类似的模式。
+一开始，这只是个为 Prometheus 构建可视化编辑器的项目，但很快就清楚了：「选择器 + 运算」这个模式适用于更多数据源。[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 是显而易见的例子，因为 Loki 的查询语言 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text) 从设计之初就尽量贴近 PromQL。但其他数据源也有类似的模式。
 
 所以目标之一就是让这套功能能方便地在其他工具里复用，你可以在[代码](https://github.com/grafana/grafana/blob/v9.0.x/public/app/plugins/datasource/prometheus/querybuilder/operations.ts#L20)里看到这一点。所有运算都由一个通用对象定义，不绑定具体数据源或查询语言。该模型的主要组成部分是参数（arguments）和一个 renderer 函数，后者定义该运算如何翻译成查询的实际文本。这样我们就能为 Loki 定义一套覆盖 LogQL 的不同运算，然后（几乎）就完事了。
 
@@ -96,13 +95,13 @@ Grafana 9 良好体验的一部分，就是你能在 Code、Builder、Explain �
 
 我们坚信这只是 Prometheus 查询构建器的起点。我们的目标是确保所有 Prometheus 用户在 Grafana 里处理查询时都有最好的体验。如果你对如何让 Prometheus 查询构建器更好用有任何想法、点子或反馈，请在 [GitHub discussion](https://github.com/grafana/grafana/discussions/47693) 里告诉我们，也可以来我们的 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C0Y4TLW74)。
 
-另外，如果你想全职参与 Prometheus 查询构建器以及 Grafana 其他出色功能的开发，[我们正在招人](/about/careers/open-positions/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)！
+另外，如果你想全职参与 Prometheus 查询构建器以及 Grafana 其他出色功能的开发，[我们正在招人](https://grafana.com/about/careers/open-positions/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)！
 
-如果你想看 Prometheus 与 Grafana Loki 查询构建器的实际效果，欢迎参加 7 月 21 日 16:00 UTC 的 [Grafana Community call](https://docs.google.com/document/d/1GpgvanMeNqf-CDegv6E0yAV1s2f7H2knUFuNouqwX3A/edit#heading=h.o5pubmw3u3so)，届时 [Grafana 的可观测性小队](/blog/2022/05/13/how-the-growing-grafana-observability-team-restructured-themselves-successfully/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)将主持关于这些查询构建器及其他功能的讨论。最后但同样重要的是，如果你想参与 Prometheus 查询构建器的用户研究，可以[联系我们的团队](https://docs.google.com/forms/d/e/1FAIpQLSeB90MeiRP-FKg5IbSEICKW2UrV_akpXtlJoaNbu11zIoR4nA/viewform)。
+如果你想看 Prometheus 与 Grafana Loki 查询构建器的实际效果，欢迎参加 7 月 21 日 16:00 UTC 的 [Grafana Community call](https://docs.google.com/document/d/1GpgvanMeNqf-CDegv6E0yAV1s2f7H2knUFuNouqwX3A/edit#heading=h.o5pubmw3u3so)，届时 [Grafana 的可观测性小队](https://grafana.com/blog/2022/05/13/how-the-growing-grafana-observability-team-restructured-themselves-successfully/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)将主持关于这些查询构建器及其他功能的讨论。最后但同样重要的是，如果你想参与 Prometheus 查询构建器的用户研究，可以[联系我们的团队](https://docs.google.com/forms/d/e/1FAIpQLSeB90MeiRP-FKg5IbSEICKW2UrV_akpXtlJoaNbu11zIoR4nA/viewform)。
 
-想看 [Grafana 9 全部最新功能](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)的演示，包括 [Grafana Loki 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)、新的[命令面板](/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)、增强的[搜索与导航功能](/blog/2022/07/11/new-in-grafana-9-search-grafana-panel-titles-preview-dashboards-better-navigation-and-more/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，以及改进的[基于角色的访问控制](/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)（RBAC），请观看 GrafanaCONline 2022 的[「Deep dive into Grafana 9」演讲](/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)。
+想看 [Grafana 9 全部最新功能](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)的演示，包括 [Grafana Loki 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)、新的[命令面板](https://grafana.com/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)、增强的[搜索与导航功能](https://grafana.com/blog/2022/07/11/new-in-grafana-9-search-grafana-panel-titles-preview-dashboards-better-navigation-and-more/?pg=new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier&plcmt=in-text)，以及改进的[基于角色的访问控制](https://grafana.com/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)（RBAC），请观看 GrafanaCONline 2022 的[「Deep dive into Grafana 9」演讲](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费层，以及适配每种场景的套餐。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费层，以及适配每种场景的套餐。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

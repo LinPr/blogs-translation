@@ -40,8 +40,7 @@ OpenTelemetry 的目标是给不同（也就是分布式）技术提供一套统
 
 下图示意事件与其 trace 的走向：
 
-{{< figure src="/images/posts/cncf/584-opentelemetry-in-decoupled-event-driven-architectures-solving-for-the-black-box-when-your-consuming-applications-are-constantly-changing/01-event-trace-path.svg"
-    caption="生产者发布事件时带上 trace context，broker 在原生层继续这个 trace 并把 trace 数据送到独立的非独占队列、再转给 OTel Collector；消费端接续同一个 trace，链路才不会在中间件处断开。" >}}
+![生产者发布事件时带上 trace context，broker 在原生层继续这个 trace 并把 trace 数据送到独立的非独占队列、再转给 OTel Collector；消费端接续同一个 trace，链路才不会在中间件处断开。](/images/posts/cncf/584-opentelemetry-in-decoupled-event-driven-architectures-solving-for-the-black-box-when-your-consuming-applications-are-constantly-changing/01-event-trace-path.svg)
 
 > 💡 **译注**：为什么 broker 这一跳最容易断？因为 trace context 的传播依赖「调用」——HTTP 请求有 header，gRPC 有 metadata，都是同步的。而消息发布是异步的：生产者把消息扔进队列就走，消费者可能在几秒、几小时之后、在另一个集群里才把它取出来。context 只能随消息体或消息头一起旅行，一旦 broker 不解析、不注入、不产生自己的 span，这条链在这里就断了，你只能看到「生产端发出去了」和「消费端收到了」，中间的路由、排队、重试、死信全凭猜。
 
@@ -99,8 +98,7 @@ topic 用于事件的发布、发现、订阅与按消费者需求路由。很�
 
 下图对比两类 broker 在 tracing 上的能力边界：
 
-{{< figure src="/images/posts/cncf/584-opentelemetry-in-decoupled-event-driven-architectures-solving-for-the-black-box-when-your-consuming-applications-are-constantly-changing/02-broker-compare.svg"
-    caption="队列型 broker 把队列、投递保证、TTL、死信、ACL 都暴露在原生插桩层，trace 能覆盖这些运营语义；日志型 broker 只有 API 层插桩，事件进入 broker 之后的转换与流转不可见。" >}}
+![队列型 broker 把队列、投递保证、TTL、死信、ACL 都暴露在原生插桩层，trace 能覆盖这些运营语义；日志型 broker 只有 API 层插桩，事件进入 broker 之后的转换与流转不可见。](/images/posts/cncf/584-opentelemetry-in-decoupled-event-driven-architectures-solving-for-the-black-box-when-your-consuming-applications-are-constantly-changing/02-broker-compare.svg)
 
 ### tracing 听起来是完美方案——但你仍然要规划容量
 

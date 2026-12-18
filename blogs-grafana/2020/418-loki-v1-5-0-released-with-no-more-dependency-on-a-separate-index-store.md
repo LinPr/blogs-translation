@@ -25,13 +25,13 @@
 
 ## 重大消息
 
-这个版本里我最希望大家记住的特性，是引入了一个名为 `boltdb-shipper` 的新索引选项。感谢 [Sandeep Sukhani](/author/sandeep/?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text) 和团队为这个[特性](https://github.com/grafana/loki/pull/1837)付出的巨大努力。这个新索引让你可以只用一个对象存储（S3、GCS、Filesystem 等）来运行 Loki；你不再需要一个专用的独立索引存储（DynamoDB、Bigtable、Cassandra 等）！
+这个版本里我最希望大家记住的特性，是引入了一个名为 `boltdb-shipper` 的新索引选项。感谢 [Sandeep Sukhani](https://grafana.com/author/sandeep/?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text) 和团队为这个[特性](https://github.com/grafana/loki/pull/1837)付出的巨大努力。这个新索引让你可以只用一个对象存储（S3、GCS、Filesystem 等）来运行 Loki；你不再需要一个专用的独立索引存储（DynamoDB、Bigtable、Cassandra 等）！
 
 `boltdb-shipper` 索引使用内存中的 boltdb 索引，但会按固定间隔把快照发送到对象存储。这样就能通过对象存储来共享索引信息。这个方案还有很多挑战、要修的 bug 和要做的改动，但**这就是 Loki 前进的方向**。收益是巨大的：它极大地简化了 Loki 的部署，并进一步降低了运维成本。
 
-**这个特性非常新，而且非常实验性**——尽管如此，它在 1.5.0 里[今天就可以试](/docs/loki/latest/operations/storage/boltdb-shipper?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)。所以去试试吧！告诉我们它用起来怎么样，帮我们在把它做成 Loki 未来索引存储的过程中把 bug 清干净！
+**这个特性非常新，而且非常实验性**——尽管如此，它在 1.5.0 里[今天就可以试](https://grafana.com/docs/loki/latest/operations/storage/boltdb-shipper?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)。所以去试试吧！告诉我们它用起来怎么样，帮我们在把它做成 Loki 未来索引存储的过程中把 bug 清干净！
 
-{{< figure src="/images/posts/grafana/418-loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store/01-boltdb-shipper.svg" caption="boltdb-shipper 的索引路径：ingester 在内存里维护 boltdb 索引，按周期把快照上传到对象存储，querier 从对象存储取快照再回对象存储读 chunk，独立索引库被整个移除。" >}}
+![boltdb-shipper 的索引路径：ingester 在内存里维护 boltdb 索引，按周期把快照上传到对象存储，querier 从对象存储取快照再回对象存储读 chunk，独立索引库被整个移除。](/images/posts/grafana/418-loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store/01-boltdb-shipper.svg)
 
 > 💡 **译注**：关键在「快照」而非「复制」——每个 ingester 各自持有一份内存 boltdb，里面只装自己写入的那部分索引，上传到对象存储时按「表 + 时间窗」命名，于是不同 ingester 的快照天然互补、不会互相覆盖。查询侧因此要做两件事：先按时间范围把相关快照下载到本地（这也解释了为什么 querier 需要可写的本地盘），再合并成一份只读索引去定位 chunk。代价是索引有延迟——最新写入的数据要等到下一个快照周期才对其他组件可见，所以近期数据的查询依然要走 ingester 的实时路径。之所以敢去掉独立索引库，是因为 Loki 的索引是**按标签哈希分桶、按时间分表**的，本身就能切成互不依赖的片段；换成需要全局有序的倒排索引，这个方案立刻不成立。
 
@@ -49,7 +49,7 @@
 
 最后，如果你通过 docker-compose 或直接用 docker 运行 Loki，并挂载 volume 来持久化存储，那么 Loki 默认查找文件的目录已经从 `/tmp/loki/index` 变成 `/loki/index`，从 `/tmp/loki/chunks` 变成 `/loki/chunks`。你可能需要相应地调整挂载。
 
-[升级指南](/docs/loki/latest/operations/upgrade?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)里有关于所有这些改动的更详细信息。
+[升级指南](https://grafana.com/docs/loki/latest/operations/upgrade?pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)里有关于所有这些改动的更详细信息。
 
 > 💡 **译注**：这次「配置破坏」的根因不是 Loki 自己改了设计，而是它在库层面跟着 Cortex 走。Cortex 1.0 为了让 OSS、Cloud、Enterprise 共用一套配置，把历史遗留的别名、拼写不一致的键、默认值所在的层级统一了——老配置里那些 `auth_enabled` 的旧位置、`chunk_store_config` 与 `storage_config` 的重叠项，都被视为非法。选择「快速失败」而非「兼容别名」是有意的：一个静默生效的错配置，比一次启动失败危险得多，后者最多耽误一次重启，前者可能让你以为限流、保留策略在生效而实际没有。所以升级的正确顺序是先跑 `-config.file` 做一次 dry run，再动生产。
 
@@ -57,7 +57,7 @@
 
 如果你对 Loki 的新特性和改进还意犹未尽，可以看看[完整 changelog](https://github.com/grafana/loki/blob/v1.5.0/CHANGELOG.md)里的更多亮点。这个版本实际上合入了近 140 个 PR！
 
-如果你想听更多关于 boltdb-shipper、其他新特性乃至更令人兴奋的后续特性的内容，可以看明天（5 月 21 日周四，太平洋时间 9:30 / 美东时间 12:30 / UTC 16:30）我和 Cyril Tovena 关于 [Loki 的未来](/go/grafanaconline/loki-future/?isource=blog&pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)的 GrafanaCONline 演讲！
+如果你想听更多关于 boltdb-shipper、其他新特性乃至更令人兴奋的后续特性的内容，可以看明天（5 月 21 日周四，太平洋时间 9:30 / 美东时间 12:30 / UTC 16:30）我和 Cyril Tovena 关于 [Loki 的未来](https://grafana.com/go/grafanaconline/loki-future/?isource=blog&pg=loki-v1-5-0-released-with-no-more-dependency-on-a-separate-index-store&plcmt=in-text)的 GrafanaCONline 演讲！
 
 ---
 

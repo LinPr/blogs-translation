@@ -34,8 +34,7 @@ K8sGPT 是一个年轻的开源项目，用生成式 AI 把 Kubernetes 的超能
 
 传统上，SRE 要手动在日志、事件和配置文件里翻找，试图辨明问题的根因。这个过程耗时且容易出错，往往导致解决延迟和业务中断。正是这些痛点促使 Alex Jones 创建了 K8sGPT，后来 Thomas 作为第二位维护者加入。
 
-{{< figure src="/images/posts/cncf/843-generative-ai-for-kubernetes-meet-k8sgpt-open-source-project/01-architecture.svg"
-    caption="K8sGPT 的诊断链路：analyzers 只挑相关字段，脱敏后再把 prompt 发给外部或本地 AI 后端，最后输出自然语言解释与修复建议。" >}}
+![K8sGPT 的诊断链路：analyzers 只挑相关字段，脱敏后再把 prompt 发给外部或本地 AI 后端，最后输出自然语言解释与修复建议。](/images/posts/cncf/843-generative-ai-for-kubernetes-meet-k8sgpt-open-source-project/01-architecture.svg)
 
 ## K8sGPT 如何工作
 

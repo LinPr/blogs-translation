@@ -102,8 +102,7 @@ OTel 的[语义约定](https://opentelemetry.io/docs/concepts/semantic-conventio
 
 下图把两端的运行约束并排放在一起：
 
-{{< figure src="/images/posts/cncf/1051-why-does-opentelemetry-work-differently-on-mobile-versus-backend-apps/01-backend-vs-mobile.svg"
-    caption="同一套 OTel 语义，两套完全不同的运行约束：差异不在 API 层，而在数据产生、持久化与发送的物理条件——这正是移动端 SDK 必须重新设计的根本原因。" >}}
+![同一套 OTel 语义，两套完全不同的运行约束：差异不在 API 层，而在数据产生、持久化与发送的物理条件——这正是移动端 SDK 必须重新设计的根本原因。](/images/posts/cncf/1051-why-does-opentelemetry-work-differently-on-mobile-versus-backend-apps/01-backend-vs-mobile.svg)
 
 ## OTel 在移动端未来可能如何演进？
 

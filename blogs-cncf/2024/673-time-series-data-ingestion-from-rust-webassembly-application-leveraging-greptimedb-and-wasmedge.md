@@ -88,8 +88,7 @@ tokio_wasi = { version = "1", features = [ "io-util", "fs", "net", "time", "rt",
 
 下图示意整个链路的形状——注意 Rust 应用是被编译成 wasm 文件，再由 WasmEdge 提供 socket 能力去连库的：
 
-{{< figure src="/images/posts/cncf/673-time-series-data-ingestion-from-rust-webassembly-application-leveraging-greptimedb-and-wasmedge/01-ingest-path.svg"
-    caption="Rust 应用编译成 greptimedb.wasm，在 WasmEdge 的 WASI 运行时里通过 mysql_async_wasi 走 MySQL 协议写入 GreptimeDB，表由 ts 时间索引与标签主键共同定义。" >}}
+![Rust 应用编译成 greptimedb.wasm，在 WasmEdge 的 WASI 运行时里通过 mysql_async_wasi 走 MySQL 协议写入 GreptimeDB，表由 ts 时间索引与标签主键共同定义。](/images/posts/cncf/673-time-series-data-ingestion-from-rust-webassembly-application-leveraging-greptimedb-and-wasmedge/01-ingest-path.svg)
 
 ### 定义数据结构
 

@@ -27,17 +27,17 @@ Grafana Cloud 提供了若干系统级设置和选项，可以改善平台上的
 
 ### **使用 recording rules**
 
-[Recording rules（记录规则）](/docs/grafana-cloud/alerting-and-irm/alerting/alerting-rules/create-recording-rules/?pg=blog&plcmt=body-txt) 让你预先计算昂贵的表达式，并把结果保存为新的时间序列指标。因为规则是持续求值的（而不是每次打开仪表盘时重算），仪表盘取结果可以快得多。
+[Recording rules（记录规则）](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/alerting-rules/create-recording-rules/?pg=blog&plcmt=body-txt) 让你预先计算昂贵的表达式，并把结果保存为新的时间序列指标。因为规则是持续求值的（而不是每次打开仪表盘时重算），仪表盘取结果可以快得多。
 
-> **专业提示：** Grafana 有两种 recording rules：较新的 Grafana 托管型 recording rules，以及更传统的 datasource 托管型 recording rules。我们[建议](/blog/grafana-alerting-save-time-and-effort-with-grafana-managed-recording-rules/?pg=grafana-dashboards-tips-for-optimizing-query-performance&plcmt=in-text)尽可能使用 Grafana 托管型 recording rules，因为它们支持非 Prometheus 格式的数据源，例如 MySQL。
+> **专业提示：** Grafana 有两种 recording rules：较新的 Grafana 托管型 recording rules，以及更传统的 datasource 托管型 recording rules。我们[建议](https://grafana.com/blog/grafana-alerting-save-time-and-effort-with-grafana-managed-recording-rules/?pg=grafana-dashboards-tips-for-optimizing-query-performance&plcmt=in-text)尽可能使用 Grafana 托管型 recording rules，因为它们支持非 Prometheus 格式的数据源，例如 MySQL。
 
 ### **启用增量查询**
 
-Grafana 为 Prometheus 数据源支持[增量查询（incremental querying）](/docs/grafana/latest/datasources/prometheus/configure/?pg=blog&plcmt=body-txt)（beta）。启用后，后续查询只获取新的数据点，而不是重新拉取整个时间范围。
+Grafana 为 Prometheus 数据源支持[增量查询（incremental querying）](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/?pg=blog&plcmt=body-txt)（beta）。启用后，后续查询只获取新的数据点，而不是重新拉取整个时间范围。
 
 ### **启用数据源缓存**
 
-Grafana Cloud [支持](/blog/2021/09/02/reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/?pg=grafana-dashboards-tips-for-optimizing-query-performance&plcmt=in-text)数据源查询缓存，从而获得更好的查询性能。如果某个查询被反复执行，其结果将存放在 Grafana 缓存中，而不是每次都去数据源取。
+Grafana Cloud [支持](https://grafana.com/blog/2021/09/02/reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/?pg=grafana-dashboards-tips-for-optimizing-query-performance&plcmt=in-text)数据源查询缓存，从而获得更好的查询性能。如果某个查询被反复执行，其结果将存放在 Grafana 缓存中，而不是每次都去数据源取。
 
 这项功能在 Grafana Cloud Metrics、Logs 和 Traces 中已经开箱即用，因此在那些地方你无需任何额外配置就已受益于缓存。不过，如果你有连接到 Grafana Cloud 的自建 Prometheus 数据源，或者 MySQL 之类其他数据库，那么数据源缓存会有帮助。
 

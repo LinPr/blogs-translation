@@ -40,8 +40,7 @@ cloud-native 应用通常采用微服务架构。也就是说，它们由一组�
 
 两种路径在架构上的差别，直接决定了运维时的行为：
 
-{{< figure src="/images/posts/cncf/505-cloud-based-versus-cloud-native-whats-the-difference/01-cloud-based-vs-cloud-native.svg"
-    caption="同为「跑在云上」，左侧应用把耦合与停机风险一并带上云，右侧应用把故障域拆到单个服务，交付与扩缩容的单位也随之变小。" >}}
+![同为「跑在云上」，左侧应用把耦合与停机风险一并带上云，右侧应用把故障域拆到单个服务，交付与扩缩容的单位也随之变小。](/images/posts/cncf/505-cloud-based-versus-cloud-native-whats-the-difference/01-cloud-based-vs-cloud-native.svg)
 
 > 💡 **译注**：判断一个应用属于哪一类，最实用的检验方式是「改一个功能要发多大范围」。如果一次小改动需要整套系统停机窗口，那它大概率是 cloud-based；如果只需滚动更新某个服务、其余部分不受影响，那才具备 cloud-native 的基本特征。用是否跑在 Kubernetes 上来判断是不准的——把单体应用原样塞进容器，它仍然是 cloud-based。
 

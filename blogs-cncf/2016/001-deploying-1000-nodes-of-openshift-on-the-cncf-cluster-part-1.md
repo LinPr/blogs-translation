@@ -74,7 +74,7 @@ OpenShift Container Platform 跑在 OpenStack 之上也是常见的客户配置�
 
 下图是这套环境的逻辑结构：一个 [TripleO](https://wiki.openstack.org/wiki/TripleO) director 节点同时充当 jumpbox/utility 节点，三台 OpenStack controller 通过镜像服务（Glance）为 300 个 OpenStack 节点提供镜像。
 
-{{< figure src="/images/posts/cncf/001-deploying-1000-nodes-of-openshift-on-the-cncf-cluster-part-1/01-topology.svg" caption="三层结构：300 个 CNCF 节点先被 OpenStack 切成虚拟机（VM 落在本地 NVMe，镜像由 Glance 分发），OpenShift 3.3 再装在这些 VM 上；上层看到的是 1000 个节点，而物理机只有 300 台。" >}}
+![三层结构：300 个 CNCF 节点先被 OpenStack 切成虚拟机（VM 落在本地 NVMe，镜像由 Glance 分发），OpenShift 3.3 再装在这些 VM 上；上层看到的是 1000 个节点，而物理机只有 300 台。](/images/posts/cncf/001-deploying-1000-nodes-of-openshift-on-the-cncf-cluster-part-1/01-topology.svg)
 
 这套部署拓扑代表了大规模 OpenShift-on-OpenStack 部署的最佳实践。
 
@@ -118,7 +118,7 @@ cluster-loader 为 Kubernetes 提供了灵活、成熟、功能丰富的扩展�
 
 下图是这次压测的写入链路，以及故障点在链路上的位置：
 
-{{< figure src="/images/posts/cncf/001-deploying-1000-nodes-of-openshift-on-the-cncf-cluster-part-1/02-load-path.svg" caption="cluster-loader 按 yaml 批量建对象，经 OpenShift master 写入 etcd；panic 循环发生在 master 这一环（Kubernetes #29093），而 etcd 的 12.5GB 峰值是同一批对象的另一面。" >}}
+![cluster-loader 按 yaml 批量建对象，经 OpenShift master 写入 etcd；panic 循环发生在 master 这一环（Kubernetes #29093），而 etcd 的 12.5GB 峰值是同一批对象的另一面。](/images/posts/cncf/001-deploying-1000-nodes-of-openshift-on-the-cncf-cluster-part-1/02-load-path.svg)
 
 由于这次测试创建了数量惊人的 Kubernetes「对象」，我们注意到 etcd 占用了相当多的磁盘空间，因此我们对大环境的 etcd 容量建议提高到了 20GB（测试中的峰值为 12.5GB；原文此处附监控截图，staging 抓取时未保留）。
 

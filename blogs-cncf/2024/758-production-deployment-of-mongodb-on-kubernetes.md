@@ -41,8 +41,7 @@ MongoDB 是[目前最流行的](https://db-engines.com/en/ranking/document+store
 
 MongoDB 是一个相当复杂的数据库，尤其是在涉及分片（sharding）、仲裁者（arbiter）和非投票成员（non-voting member）的时候。更别说多 Kubernetes 集群了。考虑到这种复杂性，显然需要好的工具来把部署和管理自动化。Operator 擅长消除重复劳动，把复杂应用在 Kubernetes 上的部署和管理完全自动化。用户在 Custom Resource 清单里声明期望状态，Operator 就把剩下的事自动做完：
 
-{{< figure src="/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/01-operator-flow.svg"
-    caption="Operator 的工作方式：用户只写 Custom Resource 里的期望状态，Operator 持续对比实际状态并收敛到 StatefulSet，最终由 StatefulSet 保证每个 mongod 一个 Pod 与一份 PVC。" >}}
+![Operator 的工作方式：用户只写 Custom Resource 里的期望状态，Operator 持续对比实际状态并收敛到 StatefulSet，最终由 StatefulSet 保证每个 mongod 一个 Pod 与一份 PVC。](/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/01-operator-flow.svg)
 
 ## **可用性**
 
@@ -137,8 +136,7 @@ Kubernetes 中的扩缩容很直接，且被大多数 Operator 自动化：
 
 借助 Operator（比如 Percona Operator for MongoDB），shard 会被自动创建与配置。
 
-{{< figure src="/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/02-sharding-topology.svg"
-    caption="分片集群拓扑：mongos 无状态地承接查询并按 shard key 路由，每个 shard 自身是一个 StatefulSet 副本集（写入落在其主节点），Config Servers 另存元数据。" >}}
+![分片集群拓扑：mongos 无状态地承接查询并按 shard key 路由，每个 shard 自身是一个 StatefulSet 副本集（写入落在其主节点），Config Servers 另存元数据。](/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/02-sharding-topology.svg)
 
 ## **安全**
 
@@ -164,8 +162,7 @@ Kubernetes 中的扩缩容很直接，且被大多数 Operator 自动化：
 
 强烈建议把备份存放在不同的可用区、不同的数据中心或不同的区域。公有云的区域级故障发生频率比我们想象的更高。这可能因为网络出口费用而更贵，但保证数据安全更重要。
 
-{{< figure src="/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/03-backup-restore.svg"
-    caption="备份与恢复链路：RPO 由 oplog 上传频率决定，RTO 由逻辑还是物理备份决定，而备份放在哪个区域决定了能否扛住区域性故障。" >}}
+![备份与恢复链路：RPO 由 oplog 上传频率决定，RTO 由逻辑还是物理备份决定，而备份放在哪个区域决定了能否扛住区域性故障。](/images/posts/cncf/758-production-deployment-of-mongodb-on-kubernetes/03-backup-restore.svg)
 
 ## **结论**
 

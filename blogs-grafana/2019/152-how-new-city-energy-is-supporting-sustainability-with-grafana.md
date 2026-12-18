@@ -60,7 +60,7 @@ Rodgers 一直在做的一件事，是把能耗与运行数据拆分到单个房
 
 下图示意从建筑设备到 Grafana 的数据通路：
 
-{{< figure src="/images/posts/grafana/152-how-new-city-energy-is-supporting-sustainability-with-grafana/01-flow.svg" caption="VOLTTRON 网关用统一标准轮询多品牌设备，写入 AWS 上的 CrateDB 集群，再由 Grafana 查询；Grafana 只做查询与呈现，不做采集。" >}}
+![VOLTTRON 网关用统一标准轮询多品牌设备，写入 AWS 上的 CrateDB 集群，再由 Grafana 查询；Grafana 只做查询与呈现，不做采集。](/images/posts/grafana/152-how-new-city-energy-is-supporting-sustainability-with-grafana/01-flow.svg)
 
 ### 技术人员自己搭 dashboard
 

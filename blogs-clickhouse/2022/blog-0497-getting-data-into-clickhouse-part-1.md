@@ -244,7 +244,7 @@ Ok.
 
 这个 schema 还有很多可以优化——加编解码器、为 `text` 列支持分词只是起步，但我们留到后面的文章再探讨。
 
-{{< figure src="/images/posts/clickhouse/blog-0497-getting-data-into-clickhouse-part-1/01-flow.svg" caption="两条导入路径的实测对比：同样 2873 万行 CSV，走远程 url() 加自动推断是 203.7 秒且关键列被推成 Nullable，走本地 INFILE 加显式 schema 是 93.8 秒。" >}}
+![两条导入路径的实测对比：同样 2873 万行 CSV，走远程 url() 加自动推断是 203.7 秒且关键列被推成 Nullable，走本地 INFILE 加显式 schema 是 93.8 秒。](/images/posts/clickhouse/blog-0497-getting-data-into-clickhouse-part-1/01-flow.svg)
 
 
 > 💡 **译注**：为什么仅仅改类型就能快一倍多？两个原因。一是 `Nullable(Float64)` 承载 `id`，每行要多存一个 null 标记位，读的时候还要逐行判断，而 `UInt32` 只要 4 字节；二是更重要的，推断出的 `time` 是 `String`，`DateTime` 才是 4 字节的整数，且 `WHERE time >= ...` 这类过滤可以直接在整数上比较、还能命中主键索引。`ORDER BY id` 又把插入时的排序成本和查询时的扫描组织成有序块，压缩率也跟着上去。注意这里的 93.8 秒还包含了「从本地磁盘读」的差异，不能把全部提升都归给 schema，但方向是确定的：**先定 schema，再谈调参**。

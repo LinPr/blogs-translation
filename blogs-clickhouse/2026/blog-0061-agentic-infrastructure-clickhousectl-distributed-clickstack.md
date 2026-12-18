@@ -55,13 +55,13 @@
 
 对 EU 数据的查询完全留在欧洲；只有在查询确实需要时，才会去连 US 和 JP 的服务。
 
-{{< figure src="/images/posts/clickhouse/blog-0061-agentic-infrastructure-clickhousectl-distributed-clickstack/01-flow.svg" caption="写入路径不出境：每个区域的微服务把 OTLP 数据发给本地 collector，collector 自动建表后写入同区域的 ClickHouse 服务，日志/链路/指标就地留存。" >}}
+![写入路径不出境：每个区域的微服务把 OTLP 数据发给本地 collector，collector 自动建表后写入同区域的 ClickHouse 服务，日志/链路/指标就地留存。](/images/posts/clickhouse/blog-0061-agentic-infrastructure-clickhousectl-distributed-clickstack/01-flow.svg)
 
 ![image1.png](https://clickhouse.com/uploads/image1_f6618db4eb.png)
 
 *图 2. 完整部署。每个区域通过自己的 OpenTelemetry collector 摄入到本地 ClickHouse 服务，欧洲用 remoteSecure 和 Merge 引擎把三者联合在 ClickStack UI 之后。*
 
-{{< figure src="/images/posts/clickhouse/blog-0061-agentic-infrastructure-clickhousectl-distributed-clickstack/02-read-federation.svg" caption="读取路径：otel_global 里的 Merge 表把 EU 本地表与 US/JP 两个 remoteSecure 指针并成一张逻辑表，读到哪一行才拉哪一行，ClickStack UI 因此不必知道拓扑。" >}}
+![读取路径：otel_global 里的 Merge 表把 EU 本地表与 US/JP 两个 remoteSecure 指针并成一张逻辑表，读到哪一行才拉哪一行，ClickStack UI 因此不必知道拓扑。](/images/posts/clickhouse/blog-0061-agentic-infrastructure-clickhousectl-distributed-clickstack/02-read-federation.svg)
 
 ## 立即开始
 

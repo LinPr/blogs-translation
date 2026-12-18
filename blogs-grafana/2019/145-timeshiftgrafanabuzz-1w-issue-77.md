@@ -24,7 +24,7 @@
 
 我们补充了 [GrafanaCon LA](https://grafanacon.org) 即将进行的演讲的更多信息，看着议程逐渐成形，我们很兴奋。趁最后的机会拿下门票，2 月 25–26 日来参加两天的精彩演讲与动手 workshop。
 
-本周我们很高兴分享这些文章：如何在 Grafana 中查看 Azure Monitor Log Analytics 数据、一个可视化 Fitbit 数据的概念验证、如何快速上手 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)，以及更多。
+本周我们很高兴分享这些文章：如何在 Grafana 中查看 Azure Monitor Log Analytics 数据、一个可视化 Fitbit 数据的概念验证、如何快速上手 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)，以及更多。
 
 看到我们漏掉的文章？[联系我们](mailto:hello@grafana.com)。
 
@@ -48,7 +48,7 @@
 
 #### 博客圈精选
 
-[**Grafana 中的 Azure Monitor 日志——现已进入 public preview**](https://azure.microsoft.com/en-us/blog/azure-monitor-logs-in-grafana-now-in-public-preview/)：[Azure Monitor 数据源](/plugins/grafana-azure-monitor-datasource?pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)插件的最新更新让你可以在 Grafana 中查看 Azure Monitor Log Analytics 数据。看看有哪些新东西、如何上手，并深入[文档](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/grafana-plugin?toc=%2Fazure%2Fazure-monitor%2Ftoc.json)了解更多。
+[**Grafana 中的 Azure Monitor 日志——现已进入 public preview**](https://azure.microsoft.com/en-us/blog/azure-monitor-logs-in-grafana-now-in-public-preview/)：[Azure Monitor 数据源](https://grafana.com/plugins/grafana-azure-monitor-datasource?pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)插件的最新更新让你可以在 Grafana 中查看 Azure Monitor Log Analytics 数据。看看有哪些新东西、如何上手，并深入[文档](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/grafana-plugin?toc=%2Fazure%2Fazure-monitor%2Ftoc.json)了解更多。
 
 [**[视频] 用 Prometheus 和 Grafana 搭起服务器监控**](https://www.youtube.com/watch?v=4WWW2ZLEg74)：在这段视频演示里，你会学到如何安装和配置 Prometheus，并导入一个现成的 Grafana dashboard，快速把服务器指标可视化出来。
 
@@ -92,7 +92,7 @@
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_77&pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_77&pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_77&pg=timeshiftgrafanabuzz-1w-issue-77&plcmt=in-text)。
 
 ## 总结
 

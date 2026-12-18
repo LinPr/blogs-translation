@@ -25,21 +25,21 @@
 
 又见面了！我们是 Eldin 和 Christine——或者按我们可爱的编辑给我们起的绰号，Regis 和 Kelly——回来写新一篇了。
 
-本周，为了呼应「大帐篷」和社区主题，我们要写的是：把 [Datadog 插件](/grafana/plugins/grafana-datadog-datasource/)与其他数据源（比如 [Prometheus](/oss/prometheus/) 和 [Grafana Loki](/oss/loki/)）的可视化放在一起，如何帮助你在 [Grafana](/oss/) 里获得更完整的运营视图。
+本周，为了呼应「大帐篷」和社区主题，我们要写的是：把 [Datadog 插件](https://grafana.com/grafana/plugins/grafana-datadog-datasource/)与其他数据源（比如 [Prometheus](https://grafana.com/oss/prometheus/) 和 [Grafana Loki](https://grafana.com/oss/loki/)）的可视化放在一起，如何帮助你在 [Grafana](https://grafana.com/oss/) 里获得更完整的运营视图。
 
 Datadog 是一个流行的监控与分析平台，装个 agent 就能立刻开始采集指标。自从 2018 年我们发布 Enterprise 版 Datadog 数据源以来，这个插件一直在演进。这篇博客里，我们想展示几个自己最喜欢的特性，让你确实能在一个地方、用很少的时间看到全部信息。
 
 ## 快速上手
 
-在我们的示例仪表盘里，我们用 graph panel（现已被 [time series panel](/docs/grafana/latest/visualizations/time-series/) 取代）、[stat panel](/docs/grafana/latest/visualizations/stat-panel/) 和 [bar gauge panel](/docs/grafana/latest/visualizations/bar-gauge-panel/) 来可视化一些基础设施指标。
+在我们的示例仪表盘里，我们用 graph panel（现已被 [time series panel](https://grafana.com/docs/grafana/latest/visualizations/time-series/) 取代）、[stat panel](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/) 和 [bar gauge panel](https://grafana.com/docs/grafana/latest/visualizations/bar-gauge-panel/) 来可视化一些基础设施指标。
 
-要开始把 Datadog 当作数据源用，先[安装](/grafana/plugins/grafana-datadog-datasource) Datadog 插件。然后在 Grafana 里进入 Configuration > Data Sources > Add data source 添加数据源，找到 Datadog 数据源并填写连接信息（你需要 API key 和 App key，更多信息见[这里](https://docs.datadoghq.com/api/?lang=bash#authentication)）：
+要开始把 Datadog 当作数据源用，先[安装](https://grafana.com/grafana/plugins/grafana-datadog-datasource) Datadog 插件。然后在 Grafana 里进入 Configuration > Data Sources > Add data source 添加数据源，找到 Datadog 数据源并填写连接信息（你需要 API key 和 App key，更多信息见[这里](https://docs.datadoghq.com/api/?lang=bash#authentication)）：
 
 *提示：对于会发起大量查询的大型仪表盘，有可能被 Datadog API 限流。`Cache Interval`（缓存间隔）特性通过缓存唯一查询来帮你绕过这些限制。默认是 60 秒，可在配置页调整。*
 
 > 💡 **译注**：这里说的「缓存唯一查询」是以查询语句本身作为缓存键——同一份 PromQL 式的查询在 60 秒内重复发起时直接命中本地缓存，不再打到 Datadog。所以它对「多个面板共用一个查询」和「自动刷新间隔短于 60 秒」这两种情况最有效；反过来，如果每个面板的查询都不一样，缓存基本不命中，真正该做的是合并查询或拉长刷新间隔。另外要注意代价：缓存期内的新数据看不到，排障时把间隔调小、日常看板调大，是常见做法。
 
-{{< figure src="/images/posts/grafana/389-pro-tips-for-making-the-most-of-your-datadog-metrics-in-grafana-with-the-enterprise-plugin/01-query-path.svg" caption="一次面板查询的链路：插件把面板上的指标、聚合、标签与函数翻译成 Datadog 查询，60 秒的 Cache Interval 挡在 API 之前，命中就直接返回、不再消耗 Datadog 的速率配额。" >}}
+![一次面板查询的链路：插件把面板上的指标、聚合、标签与函数翻译成 Datadog 查询，60 秒的 Cache Interval 挡在 API 之前，命中就直接返回、不再消耗 Datadog 的速率配额。](/images/posts/grafana/389-pro-tips-for-making-the-most-of-your-datadog-metrics-in-grafana-with-the-enterprise-plugin/01-query-path.svg)
 
 ## 查询技巧
 
@@ -67,7 +67,7 @@ Datadog 是一个流行的监控与分析平台，装个 agent 就能立刻开�
 
 ## 模板变量！
 
-从[模板变量](/docs/grafana/latest/variables/syntax/)取值有几种方式：指标和标签。要获取可用指标列表，在 `Query` 字段里填星号（`*`）（要返回所有标签，则填入 `tag` 或 `scope`）。
+从[模板变量](https://grafana.com/docs/grafana/latest/variables/syntax/)取值有几种方式：指标和标签。要获取可用指标列表，在 `Query` 字段里填星号（`*`）（要返回所有标签，则填入 `tag` 或 `scope`）。
 
 要返回某个指定标签组的标签，使用以下默认类别值之一：
 
@@ -83,17 +83,17 @@ Datadog 是一个流行的监控与分析平台，装个 agent 就能立刻开�
 
 ## 最后一点
 
-我们最后一个技巧是利用 [ad-hoc filters](/docs/grafana/latest/variables/variable-types/add-ad-hoc-filters/)。这个变量会作用于仪表盘内所有使用了它的 Datadog 查询，所以你可以把它当作快速筛选器用。Datadog 的 ad-hoc 变量会从标签里取出所有键值对（例如 `region:east`、`region:west`），并把它们用作查询标签。
+我们最后一个技巧是利用 [ad-hoc filters](https://grafana.com/docs/grafana/latest/variables/variable-types/add-ad-hoc-filters/)。这个变量会作用于仪表盘内所有使用了它的 Datadog 查询，所以你可以把它当作快速筛选器用。Datadog 的 ad-hoc 变量会从标签里取出所有键值对（例如 `region:east`、`region:west`），并把它们用作查询标签。
 
 要创建这个变量，选择 `Ad-hoc` 过滤器类型并选好你的 Datadog 数据源。变量名你可以随便取。
 
 ## 了解更多
 
-今天就到这里。Datadog 企业版插件面向拥有 [Grafana Cloud](/products/cloud/) 账号或 [Grafana Enterprise](/products/enterprise/grafana/) 许可的客户提供。更多信息与上手方式，请看 [Datadog 解决方案页面](/solutions/datadog/visualize/)或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Datadog)。
+今天就到这里。Datadog 企业版插件面向拥有 [Grafana Cloud](https://grafana.com/products/cloud/) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/) 许可的客户提供。更多信息与上手方式，请看 [Datadog 解决方案页面](https://grafana.com/solutions/datadog/visualize/)或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Datadog)。
 
 欢迎在 [Twitter](https://twitter.com/grafana) 上找到我们，分享你的反馈和可视化作品。祝仪表盘愉快，下次见：Kelly 和 Regis 下线！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?cta=Datadog)**，包含不限量指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?cta=Datadog)**，包含不限量指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件。*
 
 ---
 

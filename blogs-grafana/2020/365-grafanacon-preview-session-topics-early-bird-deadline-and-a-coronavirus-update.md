@@ -19,7 +19,7 @@
 
 ---
 
-关于 COVID-19 可能如何影响我们对 GrafanaCon 2020 的安排，请查看我们在 [GrafanaCon 站点上的完整声明](/about/events/grafanacon/covid-19/?pg=grafanacon-preview-session-topics-early-bird-deadline-and-a-coronavirus-update&plcmt=in-text)。我们目前的意向是照常在 5 月 13–14 日于阿姆斯特丹举办大会；最终决定将在 3 月 31 日之前做出。
+关于 COVID-19 可能如何影响我们对 GrafanaCon 2020 的安排，请查看我们在 [GrafanaCon 站点上的完整声明](https://grafana.com/about/events/grafanacon/covid-19/?pg=grafanacon-preview-session-topics-early-bird-deadline-and-a-coronavirus-update&plcmt=in-text)。我们目前的意向是照常在 5 月 13–14 日于阿姆斯特丹举办大会；最终决定将在 3 月 31 日之前做出。
 
 以下是 5 月 13 日和 14 日已排定议题的抢先预览：
 

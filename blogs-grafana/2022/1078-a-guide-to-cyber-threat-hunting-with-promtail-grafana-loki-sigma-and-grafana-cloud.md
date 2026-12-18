@@ -28,16 +28,15 @@
 
 有一个项目专门帮助安全团队识别可疑甚至恶意活动，那就是[开源的 Sigma 项目](https://github.com/SigmaHQ/Sigma)。Sigma 是一种通用的结构化格式，用来共享「如何在日志文件中识别这类活动」的方法。用他们自己的话说：Sigma 之于日志文件，就像 [Snort](https://www.snort.org/) 之于网络流量、[YARA](https://virustotal.github.io/yara/) 之于文件。热情的 Sigma 社区持续创建并扩充着一个[庞大的规则库](https://github.com/SigmaHQ/sigma/tree/master/rules)，覆盖 Windows、Linux、MacOS 以及许多其他产品。
 
-但 Sigma 规则不能直接用来查询你的日志。要做到这一点，你需要一个翻译器——用 Sigma 的话说是一个后端库——来把 Sigma 规则转换成对应的查询语言，例如 [Grafana Loki 的 LogQL](/docs/loki/latest/logql/log_queries/)。
+但 Sigma 规则不能直接用来查询你的日志。要做到这一点，你需要一个翻译器——用 Sigma 的话说是一个后端库——来把 Sigma 规则转换成对应的查询语言，例如 [Grafana Loki 的 LogQL](https://grafana.com/docs/loki/latest/logql/log_queries/)。
 
 这正是我们安全团队一直在做的事。在 [pySigma 项目](https://github.com/SigmaHQ/pySigma)的基础上，我们构建了 [pySigma Grafana Loki 后端](https://github.com/grafana/pySigma-backend-loki/)，它接收你关心的 Sigma 规则，产出可以直接用来在你的基础设施和服务上查找可疑活动的 LogQL 查询。
 
-那么，该如何开始用日志搜索入侵行为？首先，你得确保正确的日志正被送进 [Grafana Loki](/oss/loki/)。大多数 Sigma 规则针对的是 [Windows 日志数据](https://github.com/SigmaHQ/sigma/tree/master/rules/windows)，所以我们下面会一步步演示：如何用 Sysmon 产生日志数据、用 [Promtail](/docs/loki/latest/clients/promtail/) 采集数据、把数据存进 Loki，再用 Sigma 规则在 [Grafana Cloud](/products/cloud/) 中查询它们。
+那么，该如何开始用日志搜索入侵行为？首先，你得确保正确的日志正被送进 [Grafana Loki](https://grafana.com/oss/loki/)。大多数 Sigma 规则针对的是 [Windows 日志数据](https://github.com/SigmaHQ/sigma/tree/master/rules/windows)，所以我们下面会一步步演示：如何用 Sysmon 产生日志数据、用 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/) 采集数据、把数据存进 Loki，再用 Sigma 规则在 [Grafana Cloud](https://grafana.com/products/cloud/) 中查询它们。
 
 下图是这条链路的全貌：
 
-{{< figure src="/images/posts/grafana/1078-a-guide-to-cyber-threat-hunting-with-promtail-grafana-loki-sigma-and-grafana-cloud/01-threat-hunt-pipeline.svg"
-    caption="Sysmon 把 Windows 事件写入事件日志，Promtail 以 eventlog 方式读取并通过 push API 送进 Loki，最后在 Explore 里用 LogQL 检索。" >}}
+![Sysmon 把 Windows 事件写入事件日志，Promtail 以 eventlog 方式读取并通过 push API 送进 Loki，最后在 Explore 里用 LogQL 检索。](/images/posts/grafana/1078-a-guide-to-cyber-threat-hunting-with-promtail-grafana-loki-sigma-and-grafana-cloud/01-threat-hunt-pipeline.svg)
 
 ### 日志组件安装与配置
 
@@ -60,11 +59,11 @@ Sysmon64 started.
 
 到这里，日志数据已经在 Windows 上产生并落盘了。接下来要把这些数据送进 Grafana Loki。
 
-本文我们用 Promtail 把数据传到 Grafana Cloud，当然也可以用自托管的 Grafana 和 Loki 实例做到同样的事。如果你还没有 Grafana Cloud 实例，可以[创建一个免费账号](/auth/sign-up/create-user/)，按（很简单的）步骤搭好自己的 Grafana 栈。
+本文我们用 Promtail 把数据传到 Grafana Cloud，当然也可以用自托管的 Grafana 和 Loki 实例做到同样的事。如果你还没有 Grafana Cloud 实例，可以[创建一个免费账号](https://grafana.com/auth/sign-up/create-user/)，按（很简单的）步骤搭好自己的 Grafana 栈。
 
 Grafana 和 Loki 跑起来之后，需要安装并配置 Promtail，让它能把采集到的数据安全地写进 Loki。安装 Promtail 相对简单：从 [Loki 的 GitHub 仓库](https://github.com/grafana/loki/releases)下载最新版本。在[最新 release](https://github.com/grafana/loki/releases/tag/v2.7.1) 页面展开 **Assets** 列表，下载对应版本的 Promtail（我们用的是最新 2.7.1 release 里的 [promtail-windows-amd64.exe.zip](https://github.com/grafana/loki/releases/download/v2.7.1/promtail-windows-amd64.exe.zip)）。把下载的压缩包解压到你选定的目录即可。
 
-至于 Promtail 的配置，Grafana Cloud 可以[自动生成一份模板配置文件](/docs/grafana-cloud/data-configuration/logs/collect-logs-with-promtail/)。在你的 Grafana Cloud 实例里，点击左侧菜单的 **Integrations and Connections** 闪电图标，再点页面顶部的 **Custom data** 按钮，然后从下方选项中选择 **Hosted logs**。为 API key 取个名字并点击 **Create API key**，一份示例 `config.yaml` 会立刻出现，内容大致如下：
+至于 Promtail 的配置，Grafana Cloud 可以[自动生成一份模板配置文件](https://grafana.com/docs/grafana-cloud/data-configuration/logs/collect-logs-with-promtail/)。在你的 Grafana Cloud 实例里，点击左侧菜单的 **Integrations and Connections** 闪电图标，再点页面顶部的 **Custom data** 按钮，然后从下方选项中选择 **Hosted logs**。为 API key 取个名字并点击 **Create API key**，一份示例 `config.yaml` 会立刻出现，内容大致如下：
 
 ```yaml
 server:
@@ -174,8 +173,7 @@ Parsing Sigma rules  [####################################]  100%
 
 下图示意转换过程：
 
-{{< figure src="/images/posts/grafana/1078-a-guide-to-cyber-threat-hunting-with-promtail-grafana-loki-sigma-and-grafana-cloud/02-sigma-to-logql.svg"
-    caption="sigma-cli 用 -t 选目标语言、用 -p 选字段映射 pipeline，产出能直接粘进 Explore 的 LogQL。" >}}
+![sigma-cli 用 -t 选目标语言、用 -p 选字段映射 pipeline，产出能直接粘进 Explore 的 LogQL。](/images/posts/grafana/1078-a-guide-to-cyber-threat-hunting-with-promtail-grafana-loki-sigma-and-grafana-cloud/02-sigma-to-logql.svg)
 
 要用这条查询做搜索，回到 Grafana Cloud 的 **Explore** 页面，用右侧的切换开关把查询模式从 **Builder** 改成 **Code**。把生成的查询粘贴到文本框里（覆盖原有内容），再点右上角的 **Run query** 按钮搜索你的日志。假设你的 Windows 环境里没有异常活动，这条查询应该什么也查不到。
 
@@ -191,11 +189,11 @@ Parsing Sigma rules  [####################################]  100%
 
 本文我们探讨了如何在日志数据中识别可疑与入侵活动的相关概念，并介绍了 Sigma 格式，把它作为共享检测规则的一种方式。我们演示了一条端到端流程：如何用 Sysmon 产生与安全相关的 Windows 日志数据，Promtail 如何采集这些数据并推送到 Grafana Cloud 中运行的 Loki，以及 Sigma 规则现在如何被转换成 Loki 查询，进而用来搜索日志、发现基础设施中的潜在入侵。
 
-后续文章中，我们会展示如何结合 [Grafana Alerting](/products/alerting/) 使用 Sigma 规则，在规则被触发时通知你。我们也会探索更多可以用 Grafana Loki 和 Sigma 来监控安全事件的系统。
+后续文章中，我们会展示如何结合 [Grafana Alerting](https://grafana.com/products/alerting/) 使用 Sigma 规则，在规则被触发时通知你。我们也会探索更多可以用 Grafana Loki 和 Sigma 来监控安全事件的系统。
 
 我们也很想听听你使用这些工具的经验！如果有任何意见或建议，欢迎发到 [Grafana 社区论坛](https://community.grafana.com/)、[Grafana Labs 社区 Slack](https://grafana.slack.com/)，或者[我们的 GitHub 仓库](https://github.com/grafana/pySigma-backend-loki)。
 
-*[Grafana Cloud](/products/cloud/) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user/)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/)**！*
 
 ---
 

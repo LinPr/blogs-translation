@@ -63,8 +63,7 @@ Kubernetes 同时也在收紧配置工作流的「最后一公里」。从 v1.35
 
 下图把 v1.35 的几项改动放回它们各自缓解的那层压力上：
 
-{{< figure src="/images/posts/cncf/1411-kubernetes-as-ais-operating-system-1-35-release-signals/01-ai-operating-surface.svg"
-    caption="v1.35 的三层改动各自对应一类 AI 负载的痛点：放置层解决「一组 Pod 必须同时落地」，资源层解决「调参不要重启」，配置层解决「manifest 别在 apply 时才暴露歧义」。" >}}
+![v1.35 的三层改动各自对应一类 AI 负载的痛点：放置层解决「一组 Pod 必须同时落地」，资源层解决「调参不要重启」，配置层解决「manifest 别在 apply 时才暴露歧义」。](/images/posts/cncf/1411-kubernetes-as-ais-operating-system-1-35-release-signals/01-ai-operating-surface.svg)
 
 ### 平台工程的含义
 

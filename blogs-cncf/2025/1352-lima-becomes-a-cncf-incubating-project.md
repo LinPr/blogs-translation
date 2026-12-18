@@ -38,8 +38,7 @@ Lima 是 *"Linux Machines"* 的缩写，它提供针对本地开发环境优化�
 
 下图是该项目的运行栈：命令行的 `limactl` 与模板站在最上层，往下逐层落到 VM 驱动，最后进入 guest Linux 系统：
 
-{{< figure src="/images/posts/cncf/1352-lima-becomes-a-cncf-incubating-project/01-stack.svg"
-    caption="Lima 的四层结构：limactl 读模板并启动 VM，VM 驱动负责把虚拟机真正跑起来，guest 里才谈得上容器引擎；文件系统、网络、端口转发这组横切能力则贯穿每一层。" >}}
+![Lima 的四层结构：limactl 读模板并启动 VM，VM 驱动负责把虚拟机真正跑起来，guest 里才谈得上容器引擎；文件系统、网络、端口转发这组横切能力则贯穿每一层。](/images/posts/cncf/1352-lima-becomes-a-cncf-incubating-project/01-stack.svg)
 
 ## 适用场景
 

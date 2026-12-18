@@ -84,11 +84,11 @@ payment authorized trace_id=4bf92f3577b34da6a3ce929d0e0e4736 span_id=00f067aa0ba
 
 对 frontend 发起一次请求，就会在 Jaeger 中产生一条分布式 trace——OBI 还会在两个服务之间传播 trace context，因此 frontend 与 backend 的 span 会归到同一条 trace 下：
 
-![Jaeger 展示同一条 trace 中 frontend 与 backend 的 span](jaeger-trace.png)
+![Jaeger 展示同一条 trace 中 frontend 与 backend 的 span](<https://opentelemetry.io/blog/2026/obi-trace-log-correlation/jaeger-trace.png)
 
 两个服务都只写了不含任何 trace 字段的普通 JSON；OBI 注入了匹配的 context——两个服务里是同一个 `trace_id`，各自带自己的 `span_id`：
 
-![两个服务被增强后的日志携带同一个 trace ID](logs-and-trace.png)
+![两个服务被增强后的日志携带同一个 trace ID](<https://opentelemetry.io/blog/2026/obi-trace-log-correlation/logs-and-trace.png)
 
 用任意一行日志里的 `trace_id` 去 Jaeger 中搜索，都会精确落到上图那条 trace。
 
@@ -136,7 +136,7 @@ extensions:
 
 `plain_text` 块控制 `key=value` 标注在非 JSON 日志中的位置，以及多行写入时哪一行会获得标注。注入的字段名默认是 `trace_id` 和 `span_id`，可通过 `field_names` 配置，使输出与你日志管道已有的预期相符。
 
-使用 version 1 配置时，同样的选择位于 `ebpf.log_enricher.services` 下——详见 [trace-log 关联文档](/docs/zero-code/obi/trace-log-correlation/)。
+使用 version 1 配置时，同样的选择位于 `ebpf.log_enricher.services` 下——详见 [trace-log 关联文档](https://opentelemetry.io/docs/zero-code/obi/trace-log-correlation/)。
 
 还需要一处管道改动：对于每一行被增强的日志，容器日志中原本未增强的那一行会被替换为空白占位符（NUL 字节），增强后的行则追加到它的位置。请在日志采集器里加一条过滤规则，丢弃这些空白占位行——一条能匹配全 NUL 记录的规则即可。
 
@@ -152,7 +152,7 @@ extensions:
 trace-log 关联已随 OBI 发布。把它指向一个服务，给你的日志采集器加上占位符过滤规则，你现有的日志——无需重新构建或重新部署应用——就会开始携带上次故障时你急需的那些 trace ID。
 
 - 亲手跑一遍本文的 demo：[docker compose 示例](https://gist.github.com/mmat11/f3f23707e7bc9c94bce144f56276251d)
-- [OBI 文档](/docs/zero-code/obi/)
+- [OBI 文档](https://opentelemetry.io/docs/zero-code/obi/)
 - [OBI 仓库](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation)
 - 好奇它在底层如何工作？eBPF 内部细节见[开发者文档](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/6a9df076223faff5bb94ea75f15a8e24c7a1ca0d/devdocs/trace-log-correlation.md)
 - 有问题或反馈：CNCF Slack 上的 [#otel-ebpf-instrumentation](https://cloud-native.slack.com/archives/C06DQ7S2YEP) 频道

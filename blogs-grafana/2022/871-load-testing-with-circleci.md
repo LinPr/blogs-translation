@@ -27,7 +27,7 @@ CI 里跑单元测试已经是默认动作，但「这次改动会不会让接�
 
 ## 前置条件
 
-- [k6](https://k6.io/open-source)：一款开源的[负载测试工具](/load-testing/load-testing-tools/?pg=load-testing-with-circleci&plcmt=in-text)，用来测试网站、API、微服务与系统基础设施的性能和可靠性。
+- [k6](https://k6.io/open-source)：一款开源的[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=load-testing-with-circleci&plcmt=in-text)，用来测试网站、API、微服务与系统基础设施的性能和可靠性。
 - [CircleCI](https://circleci.com/)：一款持续集成与交付工具，用来把你的开发流程自动化。
 
 本教程里的示例都能在[这里](https://github.com/grafana/k6-example-circleci-orb)找到。为了获得最好的体验，你可以把仓库克隆下来并执行这些测试。
@@ -53,7 +53,7 @@ export default function () {
 }
 ```
 
-你可以用下面的命令在本地运行这个测试。只是记得先[安装 k6](/docs/k6/latest/get-started/installation/?pg=load-testing-with-circleci&plcmt=in-text)。
+你可以用下面的命令在本地运行这个测试。只是记得先[安装 k6](https://grafana.com/docs/k6/latest/get-started/installation/?pg=load-testing-with-circleci&plcmt=in-text)。
 
 ```
 k6 run loadtests/performance-test.js
@@ -100,7 +100,7 @@ default ✓ [======================================] 5 VUs  08.3s/30s  10/10 sha
 
 下一步是为你的应用性能加上服务等级目标（SLO）。SLO 是确保系统与应用可靠性的关键一环。如果你目前还没有定义任何 SLA 或 SLO，现在正是开始考虑你的需求的好时机。
 
-然后你就可以在测试脚本里用 [thresholds](/docs/k6/latest/using-k6/thresholds/?pg=load-testing-with-circleci&plcmt=in-text) 把你的 SLO 配成通过/失败判据。k6 会在测试执行过程中评估这些阈值，并把结果告诉你。
+然后你就可以在测试脚本里用 [thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=load-testing-with-circleci&plcmt=in-text) 把你的 SLO 配成通过/失败判据。k6 会在测试执行过程中评估这些阈值，并把结果告诉你。
 
 如果测试里的某个阈值没有达标，k6 会以非零退出码结束，这就把「该步骤失败」传达给了 CI 工具。
 
@@ -144,8 +144,7 @@ export default function () {
 
 整条路径上没有额外的调度层：一次 push 触发流水线，流水线读配置文件，配置里指定的 orb 负责把 k6 拉起来，而 k6 的退出码就是流水线这一步的结论。
 
-{{< figure src="/images/posts/grafana/871-load-testing-with-circleci/01-pipeline.svg"
-    caption="一次 push 到一次测试判定的完整路径：CircleCI 读 .circleci/config.yml，由 grafana/k6 orb 执行脚本；加 cloud: true 即改为在 Grafana Cloud k6 上发压。" >}}
+![一次 push 到一次测试判定的完整路径：CircleCI 读 .circleci/config.yml，由 grafana/k6 orb 执行脚本；加 cloud: true 即改为在 Grafana Cloud k6 上发压。](/images/posts/grafana/871-load-testing-with-circleci/01-pipeline.svg)
 
 ### 搭建仓库
 
@@ -189,18 +188,18 @@ workflows:
 在 CI 流程中运行 k6 测试，常见的有两种方式：
 
 - `k6 run`：在 CI 服务器上本地跑一个测试。
-- `k6 cloud`：在一个或多个地理位置，用 [Grafana Cloud k6](/products/cloud/k6/?pg=load-testing-with-circleci&plcmt=in-text) 跑一个测试。
+- `k6 cloud`：在一个或多个地理位置，用 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=load-testing-with-circleci&plcmt=in-text) 跑一个测试。
 
 下面这些常见情况，你可能会想触发云端测试：
 
-- 你想从一个或多个地理位置（[load zone](/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-circleci&plcmt=in-text)）运行测试。
+- 你想从一个或多个地理位置（[load zone](https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-circleci&plcmt=in-text)）运行测试。
 - 你想跑一个高负载测试，而它需要的算力超过了 CI 服务器能提供的资源。
 
 只要其中任一条符合你的需求，那跑云端测试就是你的正确选择。
 
-> 在开始配置 CircleCI 之前，先熟悉一下云端执行是怎么工作的比较好——我们建议你先在自己机器上试着触发一次**云端测试**。看看[从 CLI 运行云端测试](/docs/grafana-cloud/k6/get-started/run-cloud-tests-from-the-cli/?pg=load-testing-with-circleci&plcmt=in-text)这份指南，了解如何把测试负载分散到多个地理位置，以及云端执行的更多信息。
+> 在开始配置 CircleCI 之前，先熟悉一下云端执行是怎么工作的比较好——我们建议你先在自己机器上试着触发一次**云端测试**。看看[从 CLI 运行云端测试](https://grafana.com/docs/grafana-cloud/k6/get-started/run-cloud-tests-from-the-cli/?pg=load-testing-with-circleci&plcmt=in-text)这份指南，了解如何把测试负载分散到多个地理位置，以及云端执行的更多信息。
 
-现在我们演示怎么从 CircleCI 触发云端测试。如果你还没有 [Grafana Cloud k6](/products/cloud/k6/?pg=load-testing-with-circleci&plcmt=in-text) 账号，先[注册一个试用账号](/auth/sign-up/create-user?src=k6io&pg=load-testing-with-circleci&plcmt=in-text)。之后打开 [token 页面](/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-circleci&plcmt=in-text)，复制你的 API token。
+现在我们演示怎么从 CircleCI 触发云端测试。如果你还没有 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=load-testing-with-circleci&plcmt=in-text) 账号，先[注册一个试用账号](https://grafana.com/auth/sign-up/create-user?src=k6io&pg=load-testing-with-circleci&plcmt=in-text)。之后打开 [token 页面](https://grafana.com/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-circleci&plcmt=in-text)，复制你的 API token。
 
 接着在 CircleCI 里进到项目设置，选 `Environment Variables` 页面，新增一个环境变量：
 
@@ -208,7 +207,7 @@ workflows:
 
 ![CircleCI 环境变量：k6 API token 与 k6 项目 ID](https://a-us.storyblok.com/f/1022730/3b2e048ddf/circleci-environment-variable.png)
 
-> 如果你要在一个指定的项目里跑云端测试，需要把项目 ID 设成环境变量，或者写在 k6 脚本里。项目 ID 显示在[项目页面](/docs/grafana-cloud/k6/projects-and-users/projects/?pg=load-testing-with-circleci&plcmt=in-text)的项目名下方。
+> 如果你要在一个指定的项目里跑云端测试，需要把项目 ID 设成环境变量，或者写在 k6 脚本里。项目 ID 显示在[项目页面](https://grafana.com/docs/grafana-cloud/k6/projects-and-users/projects/?pg=load-testing-with-circleci&plcmt=in-text)的项目名下方。
 
 然后 `.circleci/config.yml` 应该长这样：
 
@@ -272,7 +271,7 @@ workflows:
 
 我们可以把 k6 的结果作为 [artifact](https://circleci.com/docs/2.0/artifacts/) 存进 CircleCI，方便日后查看。
 
-这段 CircleCI 配置演示了怎么配合 [JSON 输出](/docs/k6/latest/results-output/real-time/json/?pg=load-testing-with-circleci&plcmt=in-text)和 [k6 Docker 镜像](https://hub.docker.com/r/grafana/k6/)来做这件事。
+这段 CircleCI 配置演示了怎么配合 [JSON 输出](https://grafana.com/docs/k6/latest/results-output/real-time/json/?pg=load-testing-with-circleci&plcmt=in-text)和 [k6 Docker 镜像](https://hub.docker.com/r/grafana/k6/)来做这件事。
 
 ```yaml
 version: 2.1
@@ -287,11 +286,11 @@ load_test:
 
 在上面的片段里，我们用 `> /tmp/artifacts` 把输出定义到 CircleCI artifact，CircleCI 会把它理解为 orb 里用来存放 artifact 的卷。
 
-`full.json` 会提供 k6 采集到的所有指标点，文件体积可能非常大。如果你不需要处理原始数据，可以把 [k6 测试结束总结](/docs/k6/latest/results-output/end-of-test/?pg=load-testing-with-circleci&plcmt=in-text)存成 CircleCI artifact。
+`full.json` 会提供 k6 采集到的所有指标点，文件体积可能非常大。如果你不需要处理原始数据，可以把 [k6 测试结束总结](https://grafana.com/docs/k6/latest/results-output/end-of-test/?pg=load-testing-with-circleci&plcmt=in-text)存成 CircleCI artifact。
 
 ### 用 handleSummary 回调生成测试总结
 
-k6 也能把测试结果的总体概览（测试结束总结）写进一个自定义文件。为此我们需要导出一个 [`handleSummary`](/docs/k6/latest/results-output/end-of-test/custom-summary/?pg=load-testing-with-circleci&plcmt=in-text) 函数，如下面这段 `performance-test.js` 脚本的代码：
+k6 也能把测试结果的总体概览（测试结束总结）写进一个自定义文件。为此我们需要导出一个 [`handleSummary`](https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/?pg=load-testing-with-circleci&plcmt=in-text) 函数，如下面这段 `performance-test.js` 脚本的代码：
 
 ```js
 import { sleep } from 'k6';
@@ -336,7 +335,7 @@ load_test:
         script: loadtests/performance-test.js > /tmp/artifacts
 ```
 
-看执行过程，可以看到我们的 console 语句以 INFO 消息的形式出现了。我们也能验证测试执行完之后确实生成了一个 `summary.json` 文件，如下所示。更多信息可以读一读 `handleSummary` 回调函数的[文档](/docs/k6/latest/results-output/end-of-test/custom-summary/?pg=load-testing-with-circleci&plcmt=in-text)。
+看执行过程，可以看到我们的 console 语句以 INFO 消息的形式出现了。我们也能验证测试执行完之后确实生成了一个 `summary.json` 文件，如下所示。更多信息可以读一读 `handleSummary` 回调函数的[文档](https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/?pg=load-testing-with-circleci&plcmt=in-text)。
 
 ```
           /\      |‾‾| /‾‾/   /‾‾/
@@ -379,7 +378,7 @@ INFO[0009] Finished executing performance test           source=console
 
 ## 运行 k6 扩展
 
-[k6 扩展](/docs/k6/latest/extensions/?pg=load-testing-with-circleci&plcmt=in-text)让用户能用基于 Go 的 k6 扩展来拓展 k6 的用法，这些扩展随后可以作为 js 模块被 import 进来。有了扩展，我们不仅能在 k6 之上构建功能，还为把 k6 拓展到自定义需求打开了无限可能。
+[k6 扩展](https://grafana.com/docs/k6/latest/extensions/?pg=load-testing-with-circleci&plcmt=in-text)让用户能用基于 Go 的 k6 扩展来拓展 k6 的用法，这些扩展随后可以作为 js 模块被 import 进来。有了扩展，我们不仅能在 k6 之上构建功能，还为把 k6 拓展到自定义需求打开了无限可能。
 
 这一节里，我们会搭一个 Docker 环境来运行我们的 k6 扩展。我们这里用一个简单的扩展 `xk6-counter`，用下面的片段在 Docker 里把它搭起来。
 
@@ -449,7 +448,7 @@ workflows:
 
 这篇教程里，我们学会了如何执行一个基础的 k6 测试、如何把 k6 与 CircleCI 集成并在 CI 平台上执行测试、如何执行云端测试，以及如何用 xk6 执行 k6 扩展。我们还学会了怎么使用其他工作流，比如夜间构建，以及用 summary flag 或新的 k6 `handleSummary` 回调选项来输出结果。以上都覆盖到了，希望你喜欢读这篇文章，就像我们喜欢写它一样。我们也很乐意听到你的反馈。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 Grafana k6 与性能测试最省事的方式。我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。**[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 Grafana k6 与性能测试最省事的方式。我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。**[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

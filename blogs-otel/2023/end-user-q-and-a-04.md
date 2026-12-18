@@ -20,7 +20,7 @@
 
 ---
 
-2023 年 OpenTelemetry（OTel）终端用户工作组的第四次[终端用户问答 session](/community/end-user/interviews-feedback/)中，我们与 [Jacob Aronoff](https://www.linkedin.com/in/jaronoff97) 进行了交谈，他是 [Lightstep from ServiceNow](https://lightstep.com/) 的 Staff Software Engineer，同时也是 OpenTelemetry Operator 维护者。如果你想了解一家厂商如何在内部使用 OTel，请继续阅读！
+2023 年 OpenTelemetry（OTel）终端用户工作组的第四次[终端用户问答 session](https://opentelemetry.io/community/end-user/interviews-feedback/)中，我们与 [Jacob Aronoff](https://www.linkedin.com/in/jaronoff97) 进行了交谈，他是 [Lightstep from ServiceNow](https://lightstep.com/) 的 Staff Software Engineer，同时也是 OpenTelemetry Operator 维护者。如果你想了解一家厂商如何在内部使用 OTel，请继续阅读！
 
 这一系列访谈是与在生产环境中使用 OpenTelemetry 的团队的月度轻松讨论。目标是与社区分享我们学到的他们的做法、成功经验和面临的挑战，以便我们共同改进 OpenTelemetry。
 
@@ -197,7 +197,7 @@ DaemonSet 对扩展很有用，因为它保证在每个匹配其 selector 的节
 
 ### 集中式 OTel Collector 网关
 
-目前有一个[集中式网关](/docs/collector/deploy/gateway/)正在推进中，这是 Jacob 之前提到的 Collector 链的一部分。这项工作以 [Arrow](https://arrow.apache.org/) 为中心。Lightstep 在改进"OTel 数据的处理速度和入口成本方面做了大量工作，使用 Apache Arrow——一个用于列式数据表示的项目，"Jacob 解释道。
+目前有一个[集中式网关](https://opentelemetry.io/docs/collector/deploy/gateway/)正在推进中，这是 Jacob 之前提到的 Collector 链的一部分。这项工作以 [Arrow](https://arrow.apache.org/) 为中心。Lightstep 在改进"OTel 数据的处理速度和入口成本方面做了大量工作，使用 Apache Arrow——一个用于列式数据表示的项目，"Jacob 解释道。
 
 他们目前正在做一些实现验证来调查其性能，并确认一切按预期工作。
 
@@ -213,7 +213,7 @@ Jacob 指出保持遥测最新很重要，因为库作者和维护者一直在�
 
 - 在 [OTel YouTube 频道](https://youtu.be/dpXhgZL9tzU)观看完整对话
 - 要了解更多关于 OTel Operator 的信息，请在 [CNCF Slack](https://communityinviter.com/apps/cloud-native/cncf) 的 [#OTel-operator 频道](https://cloud-native.slack.com/archives/C033BJ8BASU)联系我们
-- Jacob 将在 8 月 17 日 13:00 ET/10:00 PT 的 [OTel in Practice](/community/end-user/otel-in-practice/) 上与终端用户工作组再次交流。请务必[标记你的日历](https://shorturl.at/cIJT2)！
+- Jacob 将在 8 月 17 日 13:00 ET/10:00 PT 的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 上与终端用户工作组再次交流。请务必[标记你的日历](https://shorturl.at/cIJT2)！
 
 ## 结语
 
@@ -221,10 +221,10 @@ OpenTelemetry 一切关于社区，没有贡献者、维护者和用户，我们
 
 以下是与我们联系的方式：
 
-- [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 每月 [End Users Discussion Group 会议](/community/end-user/discussion-group/)
-- [OTel in Practice session](/community/end-user/otel-in-practice/)
-- [每月访谈/反馈 session](/community/end-user/interviews-feedback/)
+- [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 每月 [End Users Discussion Group 会议](https://opentelemetry.io/community/end-user/discussion-group/)
+- [OTel in Practice session](https://opentelemetry.io/community/end-user/otel-in-practice/)
+- [每月访谈/反馈 session](https://opentelemetry.io/community/end-user/interviews-feedback/)
 - [OpenTelemetry LinkedIn](https://www.linkedin.com/groups/14081251)
 - [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/368f811f81c27798a031b4c92024ecdd65cddc19/README.md?from_branch=main#submitting-a-blog-post)
 

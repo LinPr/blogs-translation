@@ -17,17 +17,17 @@
 
 ## 导读
 
-本文延续我们的季度 **"What's New"** 系列，向更广泛的读者介绍 [VictoriaMetrics Anomaly Detection](/products/enterprise/anomaly-detection/)（简称 `vmanomaly`）的最新特性与改进。本篇覆盖 2024 Q3 的进展，并顺带包含 Q4 初期内容，以配合发布节奏的略微调整——既然这样，何不顺势利用一下？（全文分 7 个小节展开。）
+本文延续我们的季度 **"What's New"** 系列，向更广泛的读者介绍 [VictoriaMetrics Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/)（简称 `vmanomaly`）的最新特性与改进。本篇覆盖 2024 Q3 的进展，并顺带包含 Q4 初期内容，以配合发布节奏的略微调整——既然这样，何不顺势利用一下？（全文分 7 个小节展开。）
 
 ---
 
-敬请关注后续关于[异常检测](/blog/tags/anomaly-detection/)的内容。
+敬请关注后续关于[异常检测](https://victoriametrics.com/blog/tags/anomaly-detection/)的内容。
 
 **系列文章：**
 
-- 上一篇：[H1'24 更新](/blog/victoriametrics-anomaly-detection-updates-2024-q1-2/)
+- 上一篇：[H1'24 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2024-q1-2/)
 - **H2'24 更新——你正在读**
-- 下一篇：[2025 更新](/blog/victoriametrics-anomaly-detection-updates-2025/)
+- 下一篇：[2025 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/)
 
 ## 发布版本
 
@@ -310,15 +310,15 @@ reader:
 
 ---
 
-想试试 [**VictoriaMetrics Anomaly Detection**](/products/enterprise/anomaly-detection) 如何增强你的监控吗？在[此处](/products/enterprise/trial/)申请试用，或[联系我们](/contact-us/)咨询任何问题。
+想试试 [**VictoriaMetrics Anomaly Detection**](https://victoriametrics.com/products/enterprise/anomaly-detection) 如何增强你的监控吗？在[此处](https://victoriametrics.com/products/enterprise/trial/)申请试用，或[联系我们](https://victoriametrics.com/contact-us/)咨询任何问题。
 
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [product updates](/blog/tags/product-updates/)
-- [timeseries](/blog/tags/timeseries/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vmanomaly](/blog/tags/vmanomaly/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [product updates](https://victoriametrics.com/blog/tags/product-updates/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
 
 ---
 

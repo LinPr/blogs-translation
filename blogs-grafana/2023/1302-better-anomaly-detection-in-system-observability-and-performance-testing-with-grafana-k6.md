@@ -54,7 +54,7 @@
 
 ## 寻找异常
 
-我已经知道异常可能出现在应用的所有层面 —— 从内存使用，到响应时间，再到连接数上限 —— 但要覆盖所有层面，就需要一个能分析来自多种[数据源](/docs/grafana/latest/datasources/?pg=better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6&plcmt=in-text#built-in-core-data-sources/?pg=blog&plcmt=body-txt)的异常的工具，要么已有、要么自建。由于我每天用 k6，而我主要关心的是该工具采集的指标，自然的选择就是聚焦于从 k6 中提取的指标。
+我已经知道异常可能出现在应用的所有层面 —— 从内存使用，到响应时间，再到连接数上限 —— 但要覆盖所有层面，就需要一个能分析来自多种[数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6&plcmt=in-text#built-in-core-data-sources/?pg=blog&plcmt=body-txt)的异常的工具，要么已有、要么自建。由于我每天用 k6，而我主要关心的是该工具采集的指标，自然的选择就是聚焦于从 k6 中提取的指标。
 
 用于扩展 k6 能力的工具是 [xk6](https://github.com/grafana/xk6)。它是因为 k6 日益流行、性能测试人员需求越来越复杂而开发的。xk6 允许用 Go 写代码，然后与 k6 核心版本集成。这使得引入自定义方案成为可能，例如操作 Apache Kafka。
 
@@ -202,7 +202,7 @@ export default function () {
 }
 ```
 
-执行完并把数据发到 InfluxDB 之后，指标可以在 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 中可视化。（该示例中看板链接见[这里](https://github.com/gpiechnik2/xk6-anomaly/blob/main/dashboards/k6%20Load%20Testing%20Results.json)。）你可以看到其中某次测试运行中的异常已被检测出来。
+执行完并把数据发到 InfluxDB 之后，指标可以在 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 中可视化。（该示例中看板链接见[这里](https://github.com/gpiechnik2/xk6-anomaly/blob/main/dashboards/k6%20Load%20Testing%20Results.json)。）你可以看到其中某次测试运行中的异常已被检测出来。
 
 观察到问题之后，你可以采取的下一步包括接入自动报告，并通过 Slack、Microsoft Teams 或邮件发送通知。务必记住：取决于具体应用，每个异常检测函数都应单独设定错误检测的阈值。
 
@@ -240,7 +240,7 @@ export default function () {
 
 > 💡 **译注**：LOF 与 OneClassSVM 的适用条件不同：LOF 是**无监督**的局部密度比较，只要有足够样本即可运行（文中要求 ≥40）；OneClassSVM 需要一份「正常数据」训练集来学习边界，因此更适合已有历史基线、想检测「相对偏离」的场景。选型时先问清楚手头有没有可信的训练数据。
 
-*准备好成为 Grafana k6 champion、向更大社区分享你的性能测试心得了吗？在我们的[近期博客](/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6&plcmt=in-text#what-is-the-k6-champions-program)中了解 champion 计划。或者，如果你想向社区分享你的 Grafana 故事，给我们发邮件：[stories@grafana.com](mailto:stories@grafana.com)。*
+*准备好成为 Grafana k6 champion、向更大社区分享你的性能测试心得了吗？在我们的[近期博客](https://grafana.com/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=better-anomaly-detection-in-system-observability-and-performance-testing-with-grafana-k6&plcmt=in-text#what-is-the-k6-champions-program)中了解 champion 计划。或者，如果你想向社区分享你的 Grafana 故事，给我们发邮件：[stories@grafana.com](mailto:stories@grafana.com)。*
 
 ---
 

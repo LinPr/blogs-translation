@@ -70,7 +70,7 @@ Kubernetes 核心镜像的生产提升任务经常要跑 30 分钟以上，并�
 
 提升流水线现在有七个清晰分离的阶段：
 
-{{< figure src="/images/posts/kubernetes/712-image-promoter-rewrite/01-pipeline.svg" caption="kpromo 的七阶段提升流水线：阶段串行执行，因此每一段都独占完整的限流预算；签名复制不再是流水线的一部分，改由独立的 Prow 周期任务负责。" >}}
+![kpromo 的七阶段提升流水线：阶段串行执行，因此每一段都独占完整的限流预算；签名复制不再是流水线的一部分，改由独立的 Prow 周期任务负责。](/images/posts/kubernetes/712-image-promoter-rewrite/01-pipeline.svg)
 
 | 阶段 | 做什么 |
 | --- | --- |
@@ -102,7 +102,7 @@ Kubernetes 核心镜像的生产提升任务经常要跑 30 分钟以上，并�
 
 下面是这次重写的整体画像。
 
-{{< figure src="/images/posts/kubernetes/712-image-promoter-rewrite/02-before-after.svg" caption="同一个提升任务在重写前后的差异：限流、超时、重试、并发从「散落在单体函数里」变成「由分阶段流水线统一承担」，代码量减少两成而能力增加。" >}}
+![同一个提升任务在重写前后的差异：限流、超时、重试、并发从「散落在单体函数里」变成「由分阶段流水线统一承担」，代码量减少两成而能力增加。](/images/posts/kubernetes/712-image-promoter-rewrite/02-before-after.svg)
 
 - 合入 40+ 个 PR，发布 3 个版本（[v4.2.0](https://github.com/kubernetes-sigs/promo-tools/releases/tag/v4.2.0)、[v4.3.0](https://github.com/kubernetes-sigs/promo-tools/releases/tag/v4.3.0)、[v4.4.0](https://github.com/kubernetes-sigs/promo-tools/releases/tag/v4.4.0)）
 - 新增 10,000+ 行、删除 16,000+ 行，净减少约 5,000 行（代码库缩小 20%）

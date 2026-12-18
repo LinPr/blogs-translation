@@ -50,7 +50,7 @@
 - **L4 负载均衡器**——把应用暴露到互联网，并把流量路由进你的 Kubernetes ingress（或你实际的应​​用栈）。
 - **站点到站点 VPN**——让托管在私有 IP 地址空间上的应用，与位于另一个数据中心或远程办公点的私有 IP 应用通信（通过互联网上的加密隧道传输）。
 
-{{< figure src="/images/posts/cncf/182-how-to-select-a-network-gateway-for-your-private-cloud/01-gateway-layers.svg" caption="私有云出口的四类网关服务：入向流量经边界路由器交给 L4 负载均衡器进集群，出向流量经 NAT 出网，跨站点走加密隧道。" >}}
+![私有云出口的四类网关服务：入向流量经边界路由器交给 L4 负载均衡器进集群，出向流量经 NAT 出网，跨站点走加密隧道。](/images/posts/cncf/182-how-to-select-a-network-gateway-for-your-private-cloud/01-gateway-layers.svg)
 
 ### 私有云对网关/边界服务的最低期望是什么？
 
@@ -102,7 +102,7 @@
 
 把 SmartNIC 和 DPDK 结合起来，就可以把一部分网络功能卸载到 ASIC 上，从而绕过标准的中断与内核处理，在用户态（使用预分配的 CPU 核）处理网络流量。
 
-{{< figure src="/images/posts/cncf/182-how-to-select-a-network-gateway-for-your-private-cloud/02-forwarding-path.svg" caption="同一台 Linux 服务器上的两条转发路径：默认走内核，每个包一次中断；DPDK 在用户态轮询预分配的核，把中断开销从关键路径上摘掉。" >}}
+![同一台 Linux 服务器上的两条转发路径：默认走内核，每个包一次中断；DPDK 在用户态轮询预分配的核，把中断开销从关键路径上摘掉。](/images/posts/cncf/182-how-to-select-a-network-gateway-for-your-private-cloud/02-forwarding-path.svg)
 
 > 💡 **译注**：这里的瓶颈不是「CPU 不够快」，而是「每个包都要打断一次 CPU」。百万 pps 对应百万次中断，核数与中断开销直接封死了单机上限，再强的 CPU 也只能线性地往上堆。DPDK 的做法是彻底改模型：把收发队列交给 PMD（poll mode driver）轮询，网卡 DMA 直接把包写进用户态预分配的内存池，包根本不进内核协议栈——所以性能提升是台阶式的，不是百分点的优化。代价是那些核不能再给别人用，这也是为什么方案里必须写「使用预分配的 CPU 核」。
 

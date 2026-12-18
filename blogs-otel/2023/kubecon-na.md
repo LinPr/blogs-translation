@@ -27,7 +27,7 @@ OpenTelemetry 项目维护者、治理委员会和技术委员会成员非常高
 我们很高兴地宣布，你首次可以与 OpenTelemetry 维护者一起，在 2023 年 11 月 8 日星期三下午 2:30 - 3:55 的 [OpenTelemetry Contribfest](https://sched.co/1R2rQ) 上为 OpenTelemetry 做贡献。届时将有多种贡献机会：
 
 - 与 Collector 维护者一起修复 bug、添加新功能并添加新的转换函数。
-- 帮助 OTel JS 维护者更新插桩库，并确保它们输出[符合语义约定](/docs/specs/semconv/)的遥测数据。
+- 帮助 OTel JS 维护者更新插桩库，并确保它们输出[符合语义约定](https://opentelemetry.io/docs/specs/semconv/)的遥测数据。
 
 > 💡 **译注**：语义约定（Semantic Conventions，SemConv）规定了属性名称与取值的统一标准，使不同插桩库产生的数据能被一致地查询与分析。
 

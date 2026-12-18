@@ -148,7 +148,7 @@ gohangout 是由 trip.com 开发和维护的开源应用，作为 Logstash 的�
 
  ## 撞上玻璃天花板
 
-很多人用 Elasticsearch 做可观测性，但这个选择在现代[基础设施监控工具](https://clickhouse.com/resources/engineering/top-infrastructure-monitoring-tools-comparison)面前暴露了一个关键的架构性挑战。它在数据量较小时表现出色，但在我们这样的规模上部署时，它有一批众所周知的难题。它提供了易用的软件、免 schema 的体验、丰富的功能，以及一个流行的 UI（Kibana）。然而它面向搜索的架构在规模上带来了显著的成本与性能挑战——这个核心问题在我们的[可观测性成本优化手册](/resources/engineering/observability-cost-optimization-playbook)里有详细讨论。
+很多人用 Elasticsearch 做可观测性，但这个选择在现代[基础设施监控工具](https://clickhouse.com/resources/engineering/top-infrastructure-monitoring-tools-comparison)面前暴露了一个关键的架构性挑战。它在数据量较小时表现出色，但在我们这样的规模上部署时，它有一批众所周知的难题。它提供了易用的软件、免 schema 的体验、丰富的功能，以及一个流行的 UI（Kibana）。然而它面向搜索的架构在规模上带来了显著的成本与性能挑战——这个核心问题在我们的[可观测性成本优化手册](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook)里有详细讨论。
 
 当我们在 Elasticsearch 里存下 4PB 数据时，我们开始遭遇一系列围绕**集群稳定性**的问题：
 
@@ -308,7 +308,7 @@ TTL toDateTime(timestamp) + toIntervalHour(168)
 
 从上图可以看到，每个查询会根据它的 `WHERE` 子句，被代理智能地重定向到含有所需表的正确集群。
 
-{{< figure src="/images/posts/clickhouse/blog-0547-how-trip.com-migrated-from-elasticsearch-and-built-a-50pb-logging-solution-with-/01-flow.svg" caption="虚拟表分区的路由机制：日志按天切进不同集群，每张分布式表只覆盖一段日期，代理解析 WHERE 里的时间条件后只把查询发给命中的那些集群——表因此可以在集群间「移动」，而磁盘占用自然均衡。" >}}
+![虚拟表分区的路由机制：日志按天切进不同集群，每张分布式表只覆盖一段日期，代理解析 WHERE 里的时间条件后只把查询发给命中的那些集群——表因此可以在集群间「移动」，而磁盘占用自然均衡。](/images/posts/clickhouse/blog-0547-how-trip.com-migrated-from-elasticsearch-and-built-a-50pb-logging-solution-with-/01-flow.svg)
 
 这套架构也能帮助应对随时间演进的 schema。由于列可以增删，有些表的列会多、有些会少。上面的路由可以下沉到列级别来处理这件事，代理能够过滤掉那些不包含查询所需列的表。
 

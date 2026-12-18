@@ -28,9 +28,9 @@
 **博客系列导航**：
 
 - 第 1 章：导论（你在这里）
-- [第 2 章：异常类型](/blog/victoriametrics-anomaly-detection-handbook-chapter-2/)
-- [第 3 章：技术与模型](/blog/victoriametrics-anomaly-detection-handbook-chapter-3/)
-- 敬请期待下一章：[异常检测](/tags/anomaly-detection/)中的根因分析！
+- [第 2 章：异常类型](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-2/)
+- [第 3 章：技术与模型](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-3/)
+- 敬请期待下一章：[异常检测](https://victoriametrics.com/tags/anomaly-detection/)中的根因分析！
 
 本篇博客**（第 1 章）**聚焦于：
 
@@ -101,7 +101,7 @@
 
 一个完备的监控方案让你可以观察数据，为检测到的异常提供有价值的上下文。此外，[告警工具](#vmalert)确保在异常发生时及时通知你，从而能快速响应与缓解。
 
-本质上，把异常检测与健壮的监控、告警机制结合起来，才构成端到端的可观测性系统。这个系统不仅识别异常，还提供可行动的洞察，使其成为管理与理解数据的重要资产。举例来说，[VictoriaMetrics 产品生态](#victoriametrics-vm)包含 [Anomaly Detection](/products/enterprise/anomaly-detection/) 与 [Alerting](#vmalert)，正是为提供这样一套完备方案而设计的。
+本质上，把异常检测与健壮的监控、告警机制结合起来，才构成端到端的可观测性系统。这个系统不仅识别异常，还提供可行动的洞察，使其成为管理与理解数据的重要资产。举例来说，[VictoriaMetrics 产品生态](#victoriametrics-vm)包含 [Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/) 与 [Alerting](#vmalert)，正是为提供这样一套完备方案而设计的。
 
 ## **为什么简单的基于规则的告警不够？**
 
@@ -113,9 +113,9 @@
 
 因此需要更精细的方案，这正是[异常检测](#anomaly-specifics)发挥作用的地方。
 
-接下来，我们会更详细地讨论异常检测，并把它放在 [`vmanomaly`](/products/enterprise/anomaly-detection/) 的上下文中——它是 VictoriaMetrics 的企业级方案，利用现代异常检测算法有效识别 time series 数据中的异常。它与其他 [VictoriaMetrics 生态组件](https://docs.victoriametrics.com/)无缝集成，为你的监控与可观测性需求提供**完整的端到端方案**。
+接下来，我们会更详细地讨论异常检测，并把它放在 [`vmanomaly`](https://victoriametrics.com/products/enterprise/anomaly-detection/) 的上下文中——它是 VictoriaMetrics 的企业级方案，利用现代异常检测算法有效识别 time series 数据中的异常。它与其他 [VictoriaMetrics 生态组件](https://docs.victoriametrics.com/)无缝集成，为你的监控与可观测性需求提供**完整的端到端方案**。
 
-想测试 **VictoriaMetrics Anomaly Detection** 如何增强你的监控？在[这里](/products/enterprise/trial/)申请试用；如有任何问题，[联系我们](/contact-us/)。
+想测试 **VictoriaMetrics Anomaly Detection** 如何增强你的监控？在[这里](https://victoriametrics.com/products/enterprise/trial/)申请试用；如有任何问题，[联系我们](https://victoriametrics.com/contact-us/)。
 
 下图示意异常检测在端到端可观测性系统中的位置：
 
@@ -442,9 +442,9 @@ Recall（也称敏感度）是相关实例中被检索到的比例：
 
 ### VictoriaMetrics Anomaly Detection
 
-[vmanomaly](/products/enterprise/anomaly-detection/) 是由 [VictoriaMetrics](/) 专为 time series 数据异常检测打造的企业级方案。它利用最先进的算法，以最少配置高效定位异常，同时提供自定义的灵活性。此外，客户可以选择通过简单的 API 集成自己的检测算法。
+[vmanomaly](https://victoriametrics.com/products/enterprise/anomaly-detection/) 是由 [VictoriaMetrics](/) 专为 time series 数据异常检测打造的企业级方案。它利用最先进的算法，以最少配置高效定位异常，同时提供自定义的灵活性。此外，客户可以选择通过简单的 API 集成自己的检测算法。
 
-**注意**：`vmanomaly` 是我们企业版产品的一部分。在[这里](/products/enterprise/trial/)申请试用。
+**注意**：`vmanomaly` 是我们企业版产品的一部分。在[这里](https://victoriametrics.com/products/enterprise/trial/)申请试用。
 
 ### VMAgent
 

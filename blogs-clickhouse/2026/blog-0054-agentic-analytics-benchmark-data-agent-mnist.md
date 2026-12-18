@@ -107,7 +107,7 @@ DWAINE 接入了 [Langfuse](https://langfuse.com)，我们记录每一次交互�
 
 整条构建链路从上到下是：真实流量进来，先策展再匿名化，然后重建一个能种入这些实体的合成仓库，用委员会定出 ground truth，最后交给陪审团评分。箭头上的数字是这一阶段的题目余量，最终留下 201 题。
 
-{{< figure src="/images/posts/clickhouse/blog-0054-agentic-analytics-benchmark-data-agent-mnist/01-flow.svg" caption="data-agent-mnist 的构建流水线：501 个候选经策展剩 475、过 schema 兼容门剩 243、委员会裁到 204、法务去掉 3 个，最终 201 题；因为每题都点名具体实体，合成仓库必须把这些实体按原标识符种进去才可答。" >}}
+![data-agent-mnist 的构建流水线：501 个候选经策展剩 475、过 schema 兼容门剩 243、委员会裁到 204、法务去掉 3 个，最终 201 题；因为每题都点名具体实体，合成仓库必须把这些实体按原标识符种进去才可答。](/images/posts/clickhouse/blog-0054-agentic-analytics-benchmark-data-agent-mnist/01-flow.svg)
 
 DWAINE 的原始问题没有一个能直接变成基准条目。每个候选项都要过三道关：
 

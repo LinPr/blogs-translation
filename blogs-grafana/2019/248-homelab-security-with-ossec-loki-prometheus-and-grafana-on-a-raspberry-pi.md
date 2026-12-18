@@ -25,7 +25,7 @@
 
 换句话说，再也不用 ssh 登录进去、在日志里翻找或查看告警了！
 
-{{< figure src="/images/posts/grafana/248-homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/01-flow.svg" caption="同一块树莓派上的两条链路：OSSEC 的告警与防火墙日志经 Promtail 的 pipeline 进入 Loki，Promtail 与 ossec-metrics 暴露的计数端点由 Prometheus 抓取，Grafana 同时查询两个数据源。" >}}
+![同一块树莓派上的两条链路：OSSEC 的告警与防火墙日志经 Promtail 的 pipeline 进入 Loki，Promtail 与 ossec-metrics 暴露的计数端点由 Prometheus 抓取，Grafana 同时查询两个数据源。](/images/posts/grafana/248-homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/01-flow.svg)
 
 下面是最终 dashboard 的几个例子（原为截图，此处从略）。
 
@@ -35,7 +35,7 @@
 
 **免责声明：**
 
-这个项目对我来说是玩 Loki、顺便解决一个有趣问题的机会。这里的东西不是生产级质量的。我会把所有东西都跑在 `pi` 用户的家目录 `/home/pi` 下，而不是 `/usr/bin`、`/srv`、`/var/run` 这类更合适的目录。此外我的目录结构也不完全一致：Grafana 和 [Prometheus](/oss/prometheus/?pg=homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi&plcmt=in-text) 被解压到带版本号的目录，Loki/Promtail 则没有，因此升级组件会有点繁琐。如果你打算把这套系统用到自己的业务里，请花时间把东西放到该放的位置，并用正确的参数去设置数据目录等。
+这个项目对我来说是玩 Loki、顺便解决一个有趣问题的机会。这里的东西不是生产级质量的。我会把所有东西都跑在 `pi` 用户的家目录 `/home/pi` 下，而不是 `/usr/bin`、`/srv`、`/var/run` 这类更合适的目录。此外我的目录结构也不完全一致：Grafana 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi&plcmt=in-text) 被解压到带版本号的目录，Loki/Promtail 则没有，因此升级组件会有点繁琐。如果你打算把这套系统用到自己的业务里，请花时间把东西放到该放的位置，并用正确的参数去设置数据目录等。
 
 ### OSSEC
 
@@ -204,7 +204,7 @@ scrape_configs:
 
 这份配置会尾随 JSON 格式的告警日志和非 JSON 的防火墙日志，设置一些便于查询的 label，并导出指标供 Prometheus 抓取。
 
-{{< figure src="/images/posts/grafana/248-homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/02-fanout.svg" caption="Promtail 的分叉点：同一次 pipeline 解析出的 label 一路写进 Loki 变成日志索引，一路由 metrics stage 汇总成 Counter 暴露给 Prometheus。" >}}
+![Promtail 的分叉点：同一次 pipeline 解析出的 label 一路写进 Loki 变成日志索引，一路由 metrics stage 汇总成 Counter 暴露给 Prometheus。](/images/posts/grafana/248-homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/02-fanout.svg)
 
 为了确保 Promtail 重启后总能起来，我们还会配一个 systemd service，在同一个目录里创建 `promtail.service`：
 

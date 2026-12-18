@@ -39,17 +39,17 @@
 
 ## 安全 —— 外部 credential provider（alpha）
 
-已经高度可扩展的 Kubernetes 在 1.10 中获得又一个扩展点：[外部 kubectl credential provider](https://github.com/kubernetes/features/issues/541)（alpha）。云提供商、厂商以及其他平台开发者现在可以发布二进制插件，为特定云厂商的 IAM 服务处理认证，或对接 in-tree 尚不支持的内部认证系统（例如 Active Directory）。这补齐了 1.9 引入的 [Cloud Controller Manager](/docs/tasks/administer-cluster/running-cloud-controller/) 特性。
+已经高度可扩展的 Kubernetes 在 1.10 中获得又一个扩展点：[外部 kubectl credential provider](https://github.com/kubernetes/features/issues/541)（alpha）。云提供商、厂商以及其他平台开发者现在可以发布二进制插件，为特定云厂商的 IAM 服务处理认证，或对接 in-tree 尚不支持的内部认证系统（例如 Active Directory）。这补齐了 1.9 引入的 [Cloud Controller Manager](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/) 特性。
 
 ## 网络 —— 用 CoreDNS 作为 DNS 提供商（beta）
 
-在[安装时](/docs/tasks/administer-cluster/coredns/)把 [DNS 服务](https://github.com/kubernetes/website/pull/7638)切换为 CoreDNS 的能力现已进入 beta。CoreDNS 的活动部件更少：它是一个单一可执行文件、单一进程，并支持更多用例。
+在[安装时](https://kubernetes.io/docs/tasks/administer-cluster/coredns/)把 [DNS 服务](https://github.com/kubernetes/website/pull/7638)切换为 CoreDNS 的能力现已进入 beta。CoreDNS 的活动部件更少：它是一个单一可执行文件、单一进程，并支持更多用例。
 
 社区中的每个特别兴趣小组（SIG）都在持续为自己的专业领域交付呼声最高的增强、修复与功能。完整的 SIG 收录清单请见[发布说明](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.10.md#110-release-notes)。
 
 ## 可用性
 
-Kubernetes 1.10 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.10.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)。
+Kubernetes 1.10 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.10.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)。
 
 ## 两天的特性博客系列
 

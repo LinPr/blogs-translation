@@ -20,11 +20,11 @@
 
 ---
 
-在[上一篇文章](/blog/2020/02/10/monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/)里，我们演示了如何用 prometheus-ksonnet 库配合 Tanka [安装 Prometheus 和 Grafana](/blog/2020/02/10/monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/)。这套东西很适合起步，把一套管理良好的监控装起来，但有时候对于监控更大的集群来说还不够。
+在[上一篇文章](https://grafana.com/blog/2020/02/10/monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/)里，我们演示了如何用 prometheus-ksonnet 库配合 Tanka [安装 Prometheus 和 Grafana](https://grafana.com/blog/2020/02/10/monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/)。这套东西很适合起步，把一套管理良好的监控装起来，但有时候对于监控更大的集群来说还不够。
 
 如果你有多个集群想在同一个仪表盘上看，或者需要长期存储，或者需要监控数据本身具备高可用，那么这套安装单独用就不够了。
 
-好在 Grafana Labs 提供的 [Grafana Cloud](/products/cloud/) Hosted [Prometheus](/oss/prometheus/) 产品把这些问题都解决了：它支持长期存储、能接收来自多个集群的指标，而且本身就是按高可用设计的。
+好在 Grafana Labs 提供的 [Grafana Cloud](https://grafana.com/products/cloud/) Hosted [Prometheus](https://grafana.com/oss/prometheus/) 产品把这些问题都解决了：它支持长期存储、能接收来自多个集群的指标，而且本身就是按高可用设计的。
 
 把 Prometheus-Ksonnet 接到 Grafana Cloud 上也很简单，这篇博客就来讲怎么接。
 
@@ -99,15 +99,15 @@
 
 有了这个 Grafana 实例，我们现在既能查询集群内的本地 Prometheus，*也*能查询 Grafana Cloud 的 Hosted Prometheus 实例。如果后者里面存着其他集群的数据，我们就可以从任意一个 Grafana 实例访问到那些数据。
 
-{{< figure src="/images/posts/grafana/354-connecting-prometheus-ksonnet-to-grafana-cloud/01-remote-write.svg" caption="接入路径：集群内 Prometheus 抓取并求值告警规则，通过带 basic auth 的 remote_write 推送到 Grafana Cloud 的 /api/prom/push；同一个集群标签让 Grafana 侧可以用模板变量区分数据来源。" >}}
+![接入路径：集群内 Prometheus 抓取并求值告警规则，通过带 basic auth 的 remote_write 推送到 Grafana Cloud 的 /api/prom/push；同一个集群标签让 Grafana 侧可以用模板变量区分数据来源。](/images/posts/grafana/354-connecting-prometheus-ksonnet-to-grafana-cloud/01-remote-write.svg)
 
 ## 想了解更多？
 
-想判断 Grafana Cloud——这个高可用、快速、全托管的日志与指标平台——是否适合你的组织，[点这里了解更多](/products/cloud/)。
+想判断 Grafana Cloud——这个高可用、快速、全托管的日志与指标平台——是否适合你的组织，[点这里了解更多](https://grafana.com/products/cloud/)。
 
 准备好现在就试试？
 
-[注册 Grafana Cloud](/auth/sign-up/create-user)
+[注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user)
 
 ## 总结
 

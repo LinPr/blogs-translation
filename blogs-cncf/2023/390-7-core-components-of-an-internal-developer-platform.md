@@ -31,8 +31,7 @@
 
 不过从我们的经验看，这 7 个组件在大多数场景下都被证明是关键的。
 
-{{< figure src="/images/posts/cncf/390-7-core-components-of-an-internal-developer-platform/01-seven-components.svg"
-    caption="7 个核心组件大致沿着软件生命周期排列：从代码流水线，到制品、运行时、对外网关，再到监控与成本/数据治理。箭头只表示常见的先后关系，并非严格的数据流。" >}}
+![7 个核心组件大致沿着软件生命周期排列：从代码流水线，到制品、运行时、对外网关，再到监控与成本/数据治理。箭头只表示常见的先后关系，并非严格的数据流。](/images/posts/cncf/390-7-core-components-of-an-internal-developer-platform/01-seven-components.svg)
 
 ### Pipelines（流水线）
 

@@ -40,8 +40,7 @@ Cilium 则相反，它是拓扑感知的。运维人员用 `CiliumNetworkPolicy`
 
 把两者放在一起，就得到一类问题：每个系统做出的决定单独看都是对的，合起来却是错的。协调进程落在一个区，GPU worker 落在另一个区，网络静默地阻断了它们之间的连接。没有任何一方手里握着那张同时画出「Pod 放在哪」和「哪扇门锁着」的地图。
 
-{{< figure src="/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/01-two-correct-systems.svg"
-    caption="调度器只看资源余量，Cilium 只看策略边界：训练协调进程落在可用区 A，GPU worker 落在可用区 B，梯度同步的连接被区边界策略拒绝，而所有 Pod 的健康状态依然是绿的。" >}}
+![调度器只看资源余量，Cilium 只看策略边界：训练协调进程落在可用区 A，GPU worker 落在可用区 B，梯度同步的连接被区边界策略拒绝，而所有 Pod 的健康状态依然是绿的。](/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/01-two-correct-systems.svg)
 
 > 💡 **译注**：为什么这类问题难查？因为可观测性信号全在「进程是否活着」这一层，而故障发生在「两个进程之间是否连得上」这一层。Pod phase、restart count、OOMKill、应用日志都属于前者；只有网络指标（连接建立失败、跨区流量、RTT）才属于后者。这也解释了作者后面那句「先埋点再出事」：没有 pod-zone 维度的指标，你根本看不到 Pod 被放到了两个区。
 
@@ -55,8 +54,7 @@ Cilium 则相反，它是拓扑感知的。运维人员用 `CiliumNetworkPolicy`
 
 我们搭的演示复现的是第一种情况，因为它失败得干净、看得见。但真正在真实集群里悄悄烧预算的，是第二种和第三种。
 
-{{< figure src="/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/02-symptom-spectrum.svg"
-    caption="同一根因按「多久才能发现」排成一道光谱：硬阻断以秒计，但可见；跨区延迟以小时计，只体现为吞吐下降；跨 AZ egress 以天计，只在账单上可见。" >}}
+![同一根因按「多久才能发现」排成一道光谱：硬阻断以秒计，但可见；跨区延迟以小时计，只体现为吞吐下降；跨 AZ egress 以天计，只在账单上可见。](/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/02-symptom-spectrum.svg)
 
 ### 修复
 
@@ -68,8 +66,7 @@ Cilium 则相反，它是拓扑感知的。运维人员用 `CiliumNetworkPolicy`
 
 在我们的实验环境里，训练组被放到同一区的那一刻，GPU 利用率从约 **40%** 升到约 **85%**。
 
-{{< figure src="/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/03-one-fix.svg"
-    caption="修复只落在 workload spec 一处：让整个训练组同区之后，网络层的三个症状同时消失——策略不再拒绝、AllReduce 不再跨区、流量不再跨 AZ 计费。" >}}
+![修复只落在 workload spec 一处：让整个训练组同区之后，网络层的三个症状同时消失——策略不再拒绝、AllReduce 不再跨区、流量不再跨 AZ 计费。](/images/posts/cncf/1551-when-kubeflow-meets-cilium-debugging-60-idle-gpus-in-kubernetes/03-one-fix.svg)
 
 ### 我们学到了什么
 

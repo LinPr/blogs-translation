@@ -24,7 +24,7 @@
 
 本周的大新闻是 **Grafana v5.1.0-beta1** 的发布。这个 beta 版本新增了一批特性与增强，包括 MSSQL 支持、更多告警通知渠道、改进的 dashboard provisioning 能力，以及一些重要的 UX 修复——其中最值得一提的是最近被反复报的页面滚动问题。
 
-Grafana Labs 团队接下来几周也要上路了：先是 4 月 23–25 日在加州圣克拉拉的 [Percona Live](https://www.percona.com/live/18/)，我们在那里演讲并赞助；然后是 5 月 2–4 日在丹麦哥本哈根的 [KubeCon + CloudNativeCon Europe 2018](https://events.linuxfoundation.org/events/kubecon-cloudnativecon-europe-2018/)，同样演讲并赞助。希望能在其中某个会议上跟你打个招呼。你可以在[这里](/events?pg=timeshiftgrafanabuzz-1w-issue-41&plcmt=in-text)看到我们所有即将参加的活动。
+Grafana Labs 团队接下来几周也要上路了：先是 4 月 23–25 日在加州圣克拉拉的 [Percona Live](https://www.percona.com/live/18/)，我们在那里演讲并赞助；然后是 5 月 2–4 日在丹麦哥本哈根的 [KubeCon + CloudNativeCon Europe 2018](https://events.linuxfoundation.org/events/kubecon-cloudnativecon-europe-2018/)，同样演讲并赞助。希望能在其中某个会议上跟你打个招呼。你可以在[这里](https://grafana.com/events?pg=timeshiftgrafanabuzz-1w-issue-41&plcmt=in-text)看到我们所有即将参加的活动。
 
 #### 最新 Beta 版本
 
@@ -59,7 +59,7 @@ Grafana Labs 团队接下来几周也要上路了：先是 4 月 23–25 日在�
 Grafana 5.1.0-beta1 已可下载。主要增强包括：
 
 - **MSSQL**：新增 Microsoft SQL Server 数据源（#10093、#11298，感谢 @linuxchips）
-- **Prometheus**：Heatmap 面板现在支持 [Prometheus](/oss/prometheus/) 直方图（#10009）
+- **Prometheus**：Heatmap 面板现在支持 [Prometheus](https://grafana.com/oss/prometheus/) 直方图（#10009）
 - **Postgres/MySQL**：可以为缺失的时间区间插入 0 或 null（#9487，感谢 @svenklemm）
 - **Postgres/MySQL/MSSQL**：修复表模式下时间列的精度问题（#11306）
 - **Graph**：把左右 Y 轴对齐到同一刻度（#1271、#2740，感谢 @ilgizar）
@@ -211,7 +211,7 @@ TSDB 是支撑 Prometheus 2.0 的存储引擎，也是它在速度与资源利�
 
 感谢你读完又一期 timeShift。你希望在这里看到什么内容？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_41&pg=timeshiftgrafanabuzz-1w-issue-41&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_41&pg=timeshiftgrafanabuzz-1w-issue-41&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_41&pg=timeshiftgrafanabuzz-1w-issue-41&plcmt=in-text)。
 
 ## 总结
 

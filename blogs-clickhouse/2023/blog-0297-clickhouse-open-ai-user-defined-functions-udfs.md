@@ -333,7 +333,7 @@ sentiment: POSITIVE
 
 这里的 UDF 只在最终结果归拢之后才执行——也就是说只需要发两次请求。这种方式很理想，因为一次 OpenAI 请求的延迟通常远高于 ClickHouse 执行查询的时间。
 
-{{< figure src="/images/posts/clickhouse/blog-0297-clickhouse-open-ai-user-defined-functions-udfs/01-flow.svg" caption="可执行 UDF 的调用链路：ClickHouse 在执行管道末端（或插入时）把列值通过 stdin 交给常驻命令池，命令池再逐条请求 OpenAI API，结果经 stdout 回填成函数返回值。" >}}
+![可执行 UDF 的调用链路：ClickHouse 在执行管道末端（或插入时）把列值通过 stdin 交给常驻命令池，命令池再逐条请求 OpenAI API，结果经 stdout 回填成函数返回值。](/images/posts/clickhouse/blog-0297-clickhouse-open-ai-user-defined-functions-udfs/01-flow.svg)
 
 进一步延伸，我们可以用一次简单聚合算出 ClickHouse 相关帖子中正面与负面的数量。这会带来更多开销，因为我们需要对 OpenAI API 发起超过 1600 次调用。这反映在最终耗时上。
 

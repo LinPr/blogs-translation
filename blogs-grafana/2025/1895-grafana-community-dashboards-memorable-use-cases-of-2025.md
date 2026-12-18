@@ -36,12 +36,12 @@ McCollam 为 Falcon 的导弹发射管做了读数面板，为护盾和激光做
 
 2025 年，Grafana 社区的创意比以往走得更远。以下是我们在这一年里发现的另外一些独特仪表盘：
 
-- 一个 [March Madness 仪表盘](/blog/2025/03/17/how-to-build-the-ultimate-march-madness-dashboard-in-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)把实时比分流、对阵预测和胜率可视化结合起来，服务 NCAA 篮球锦标赛，让球迷能同时追踪几十场比赛。
-- Grafana Cloud、Arduino 和 Prometheus 结合起来，帮一个家庭[监控自家的室内植物](/blog/2025/04/18/stem-in-the-garden-how-to-monitor-plants-with-iot-sensors-and-grafana-cloud/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)。IoT 传感器把土壤湿度、光照强度和温度数据送进仪表盘，作为植物养护与可观测性的动手课程。
-- [Project Bob](/blog/2025/08/29/project-bob-the-open-source-boat-attempting-to-circle-the-globe/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)，一艘立志环绕地球的开源自主船，在海上航行期间用仪表盘追踪 GPS 位置、电量和系统健康。
+- 一个 [March Madness 仪表盘](https://grafana.com/blog/2025/03/17/how-to-build-the-ultimate-march-madness-dashboard-in-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)把实时比分流、对阵预测和胜率可视化结合起来，服务 NCAA 篮球锦标赛，让球迷能同时追踪几十场比赛。
+- Grafana Cloud、Arduino 和 Prometheus 结合起来，帮一个家庭[监控自家的室内植物](https://grafana.com/blog/2025/04/18/stem-in-the-garden-how-to-monitor-plants-with-iot-sensors-and-grafana-cloud/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)。IoT 传感器把土壤湿度、光照强度和温度数据送进仪表盘，作为植物养护与可观测性的动手课程。
+- [Project Bob](https://grafana.com/blog/2025/08/29/project-bob-the-open-source-boat-attempting-to-circle-the-globe/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)，一艘立志环绕地球的开源自主船，在海上航行期间用仪表盘追踪 GPS 位置、电量和系统健康。
 - [Neuralink 分享了一个 Grafana 仪表盘](https://x.com/neuralink/status/1965528520777716119)，展示 12 位植入脑机接口用户的情况，用图表呈现他们使用设备的时间长度与使用小时数。
-- [会议成本计算器](/blog/2025/10/17/show-me-the-meeting-money-how-to-monitor-the-real-time-costs-of-a-meeting-in-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)通过分析参会者角色与薪资，实时计算商务会议的成本，并用一张交互式的"流行语 bingo 卡"增加趣味。
-- 另一个仪表盘通过追踪喷嘴温度、热床温度、打印耗时与剩余时间，[监控 Original Prusa 3D 打印任务的实时进度](/blog/2025/05/09/how-to-monitor-your-prusa-3d-printer-with-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)。
+- [会议成本计算器](https://grafana.com/blog/2025/10/17/show-me-the-meeting-money-how-to-monitor-the-real-time-costs-of-a-meeting-in-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)通过分析参会者角色与薪资，实时计算商务会议的成本，并用一张交互式的"流行语 bingo 卡"增加趣味。
+- 另一个仪表盘通过追踪喷嘴温度、热床温度、打印耗时与剩余时间，[监控 Original Prusa 3D 打印任务的实时进度](https://grafana.com/blog/2025/05/09/how-to-monitor-your-prusa-3d-printer-with-grafana/?pg=grafana-community-dashboards-memorable-use-cases-of-2025&plcmt=in-text)。
 - 一个[家庭能耗仪表盘](https://ounapuu.ee/posts/2025/10/14/fridge-power-consumption/)用智能插座传感器追踪冰箱的功耗，帮助识别用电模式与潜在的节省空间。
 
 2025 年最出色的 Grafana 仪表盘几乎触及我们生活的每个方面，从工作到音乐、到体育、到旅行——既在地球上，也在太空中。通过把所有数据都当作值得可视化的东西，并分享这些可视化背后的故事，可观测性能帮助各地的人们做出更好的决策。

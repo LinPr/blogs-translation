@@ -60,7 +60,7 @@ Grafana 是 UMH 开源 [IT/OT 集成平台](https://www.umh.app/)的核心组件
 
 越来越多的公司借助 Grafana 为自己的商业应用与服务提供支撑，面向工业自动化与 IIoT 市场。
 
-这些公司通过 [OEM 合作](/partnerships/oem-partners/?pg=industrial-iot-visualization-how-grafana-powers-industrial-automation-and-iiot&plcmt=in-text)与 Grafana Labs 合作，通常会把 Grafana 嵌入、白标或随自己的产品一起分发，从而直接向终端用户提供数据可视化、告警与报表能力。
+这些公司通过 [OEM 合作](https://grafana.com/partnerships/oem-partners/?pg=industrial-iot-visualization-how-grafana-powers-industrial-automation-and-iiot&plcmt=in-text)与 Grafana Labs 合作，通常会把 Grafana 嵌入、白标或随自己的产品一起分发，从而直接向终端用户提供数据可视化、告警与报表能力。
 
 例如，在转型木材加工领域处于领先地位的 Comact，就把 Grafana 白标并分发作 [OPER8](https://www.comact.com/en/digital-technologies/oper8/) 的监控界面——OPER8 是他们的 IIoT 解决方案，为客户提供生产与资产健康度的实时可见性。
 

@@ -246,7 +246,7 @@ Couchbase Web Console 会更新，显示已加入一个新的 Couchbase 节点�
 
 下图是这套「master 引导 + worker 加入」的完整流程：
 
-{{< figure src="/images/posts/kubernetes/102-create-couchbase-cluster-using-kubernetes/01-flow.svg" caption="master RC 先以 TYPE=MASTER 起一个节点并把 8091 暴露成 LoadBalancer，worker 再用 COUCHBASE_MASTER 指向那个 Service 加入；AUTO_REBALANCE=false 使「加入」与「搬数据」两步解耦，可以先把节点加齐再统一重平衡。" >}}
+![master RC 先以 TYPE=MASTER 起一个节点并把 8091 暴露成 LoadBalancer，worker 再用 COUCHBASE_MASTER 指向那个 Service 加入；AUTO_REBALANCE=false 使「加入」与「搬数据」两步解耦，可以先把节点加齐再统一重平衡。](/images/posts/kubernetes/102-create-couchbase-cluster-using-kubernetes/01-flow.svg)
 
 **扩缩 Couchbase 集群**
 

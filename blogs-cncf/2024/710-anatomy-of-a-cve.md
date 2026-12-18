@@ -46,8 +46,7 @@ Snyk Security Labs 团队的安全研究员 *Rory McNamara* 于 2023 年 11 月 
 
 云原生安全的 4C 分层。来源：[https://kubernetes.io/docs/concepts/security/overview/](https://kubernetes.io/docs/concepts/security/overview/)
 
-{{< figure src="/images/posts/cncf/710-anatomy-of-a-cve/02-four-cs.svg"
-    caption="云原生安全的 4C：Cloud → Cluster → Container → Code。越往内层越脆弱，因此外层必须能在内层已被攻破时仍然拦住攻击者——CVE-2024-21626 恰好打穿了 Container 这层。" >}}
+![云原生安全的 4C：Cloud → Cluster → Container → Code。越往内层越脆弱，因此外层必须能在内层已被攻破时仍然拦住攻击者——CVE-2024-21626 恰好打穿了 Container 这层。](/images/posts/cncf/710-anatomy-of-a-cve/02-four-cs.svg)
 
 正如 Kubernetes 官方文档中「[云原生安全概览](https://kubernetes.io/docs/concepts/security/overview/)」一页所述，按照**纵深防御（defense in depth）**的安全思路，我们可以把安全理解成分层的（见上图）。
 
@@ -173,8 +172,7 @@ rago:$6$VkGpCuSTtDWbUeDE$gXojzoP4Lyd…（余下为 SHA-512 加盐哈希，此�
 
 下图把这条利用链路串起来：
 
-{{< figure src="/images/posts/cncf/710-anatomy-of-a-cve/01-breakout-chain.svg"
-    caption="CVE-2024-21626 的利用链路：恶意镜像把 WORKDIR 指向 /proc/self/fd/8；runc 未设 O_CLOEXEC 的 fd 泄漏进 runc init；pid1 的 cwd 因此解析到宿主机 mount namespace 根；容器进程用 ../.. 就能读到宿主文件。" >}}
+![CVE-2024-21626 的利用链路：恶意镜像把 WORKDIR 指向 /proc/self/fd/8；runc 未设 O_CLOEXEC 的 fd 泄漏进 runc init；pid1 的 cwd 因此解析到宿主机 mount namespace 根；容器进程用 ../.. 就能读到宿主文件。](/images/posts/cncf/710-anatomy-of-a-cve/01-breakout-chain.svg)
 
 ## 可以怎样缓解
 

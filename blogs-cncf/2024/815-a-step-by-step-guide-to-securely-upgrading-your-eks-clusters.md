@@ -66,8 +66,7 @@ Kubernetes 社区遵循 N-2 支持策略，即为最近三个 minor 版本提供
 
 下图是环境推进的顺序与节奏：
 
-{{< figure src="/images/posts/cncf/815-a-step-by-step-guide-to-securely-upgrading-your-eks-clusters/02-env-promotion.svg"
-    caption="环境推进顺序：先在开发环境暴露版本本身的问题，再在 staging 浸泡一到两周捕获遗留问题，最后才升生产；浸泡期满后应尽快推进而不是继续拖延。" >}}
+![环境推进顺序：先在开发环境暴露版本本身的问题，再在 staging 浸泡一到两周捕获遗留问题，最后才升生产；浸泡期满后应尽快推进而不是继续拖延。](/images/posts/cncf/815-a-step-by-step-guide-to-securely-upgrading-your-eks-clusters/02-env-promotion.svg)
 
 ## 共担责任模型
 
@@ -92,8 +91,7 @@ AWS 负责管理 EKS 控制面的升级过程，确保从一个 Kubernetes 版�
 
 下图是这六个阶段的顺序：
 
-{{< figure src="/images/posts/cncf/815-a-step-by-step-guide-to-securely-upgrading-your-eks-clusters/01-control-plane-upgrade.svg"
-    caption="AWS 托管侧的控制面升级六阶段：旧控制面在新控制面通过兼容性测试之前持续服务，endpoint 切换是整条链路上真正不可逆的一步。" >}}
+![AWS 托管侧的控制面升级六阶段：旧控制面在新控制面通过兼容性测试之前持续服务，endpoint 切换是整条链路上真正不可逆的一步。](/images/posts/cncf/815-a-step-by-step-guide-to-securely-upgrading-your-eks-clusters/01-control-plane-upgrade.svg)
 
 ## 升级顺序
 

@@ -39,12 +39,11 @@ node-lifecycle-controller 此前把两个相互独立的功能合在一起：
 - `pod_deletion_duration_seconds` 度量从污点对某个 Pod 生效，到该 Pod 被 taint-eviction-controller 删除之间的延迟。
 - `pod_deletions_total` 报告 taint-eviction-controller 自启动以来删除的 Pod 总数。
 
-{{< figure src="/images/posts/kubernetes/561-kubernetes-1-29-taint-eviction-controller/01-split.svg"
-    caption="职责拆分前后：v1.28 及更早，节点状态判定与 Pod 驱逐挤在 node-lifecycle-controller 里；v1.29 把驱逐单独抽成 taint-eviction-controller，两者通过 Node 上的 NoExecute 污点与 Pod 列表这两个 API 对象衔接，中间多出一个可替换的实现位。" >}}
+![职责拆分前后：v1.28 及更早，节点状态判定与 Pod 驱逐挤在 node-lifecycle-controller 里；v1.29 把驱逐单独抽成 taint-eviction-controller，两者通过 Node 上的 NoExecute 污点与 Pod 列表这两个 API 对象衔接，中间多出一个可替换的实现位。](/images/posts/kubernetes/561-kubernetes-1-29-taint-eviction-controller/01-split.svg)
 
 ## 如何使用这个新特性？
 
-新增了一个特性门 `SeparateTaintEvictionController`。该特性在 Kubernetes 1.29 中以 Beta 级别默认开启。请参阅[特性门文档](/docs/reference/command-line-tools-reference/feature-gates/)。
+新增了一个特性门 `SeparateTaintEvictionController`。该特性在 Kubernetes 1.29 中以 Beta 级别默认开启。请参阅[特性门文档](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 启用该特性后，用户可以选择通过在 kube-controller-manager 中设置 `--controllers=-taint-eviction-controller` 来关闭基于污点的驱逐。
 

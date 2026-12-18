@@ -79,8 +79,7 @@ http_req_duration..........: avg=430.43ms min=98.94ms med=382.43ms max=2.07s   p
 
 从图中可以清楚看到，检查预条件（preconditions）和拷贝 JSON 占用了大量时间。
 
-{{< figure src="/images/posts/cncf/707-the-need-for-speed-optimizing-kyvernos-performance/01-admission-path.svg"
-    caption="Kyverno 准入链路上的四个阶段：策略匹配早于变量求值，而 pprof 显示真正的开销集中在后者——Context 的 JSON 往返与解释器构造。" >}}
+![Kyverno 准入链路上的四个阶段：策略匹配早于变量求值，而 pprof 显示真正的开销集中在后者——Context 的 JSON 往返与解释器构造。](/images/posts/cncf/707-the-need-for-speed-optimizing-kyvernos-performance/01-admission-path.svg)
 
 进一步排查后发现，它使用内部的「Context」来存储关于请求规则与流程变量的信息。这个 Context 以 JSON 结构存储，因此每次查询都需要一次 marshal 和 unmarshal 操作。
 
@@ -150,8 +149,7 @@ http_req_duration..........: avg=64.34ms  min=13.06ms med=51.61ms max=236.42ms p
 
 把平均请求延迟画成图，得到：
 
-{{< figure src="/images/posts/cncf/707-the-need-for-speed-optimizing-kyvernos-performance/02-before-after.svg"
-    caption="同一套 k6 压测下的前后对比：100 vus / 1000 次迭代时平均延迟从 430.43ms 降到 64.34ms，p95 从 782.91ms 降到 160.19ms。" >}}
+![同一套 k6 压测下的前后对比：100 vus / 1000 次迭代时平均延迟从 430.43ms 降到 64.34ms，p95 从 782.91ms 降到 160.19ms。](/images/posts/cncf/707-the-need-for-speed-optimizing-kyvernos-performance/02-before-after.svg)
 
 从结果可以看出，即使在高负载下，Kyverno 的平均处理时间也远低于 100 毫秒。
 

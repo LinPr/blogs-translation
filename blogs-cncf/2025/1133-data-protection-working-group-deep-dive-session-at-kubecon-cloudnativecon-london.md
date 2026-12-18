@@ -58,8 +58,7 @@ Volume Group Snapshots（卷组快照）是另一项支持数据保护的 Kubern
 
 下面这张图对比了两种取快照的方式：
 
-{{< figure src="/images/posts/cncf/1133-data-protection-working-group-deep-dive-session-at-kubecon-cloudnativecon-london/01-snapshot-compare.svg"
-    caption="逐卷快照会让卷与卷之间留下时间差，恢复时跨卷事务断裂；卷组快照通过统一时间点与 quiesce 换取一致性。" >}}
+![逐卷快照会让卷与卷之间留下时间差，恢复时跨卷事务断裂；卷组快照通过统一时间点与 quiesce 换取一致性。](/images/posts/cncf/1133-data-protection-working-group-deep-dive-session-at-kubecon-cloudnativecon-london/01-snapshot-compare.svg)
 
 Volume Group Snapshot KEP：<https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/3476-volume-group-snapshot>
 

@@ -467,8 +467,7 @@ def register():
 
 下图汇总了本文四个用例里，开关值从平台配置到应用进程内求值的路径：
 
-{{< figure src="/images/posts/cncf/289-how-to-implement-feature-flags-using-launchdarkly/01-evaluation-path.svg"
-    caption="LaunchDarkly 不在请求链路上做代理：平台只负责下发开关定义与定向规则，真正的求值发生在 Flask 进程内的服务端 SDK 与浏览器里的 JavaScript SDK 中，因此一次 variation() 调用是本地内存读。" >}}
+![LaunchDarkly 不在请求链路上做代理：平台只负责下发开关定义与定向规则，真正的求值发生在 Flask 进程内的服务端 SDK 与浏览器里的 JavaScript SDK 中，因此一次 variation() 调用是本地内存读。](/images/posts/cncf/289-how-to-implement-feature-flags-using-launchdarkly/01-evaluation-path.svg)
 
 > 💡 **译注**：为什么 LaunchDarkly 要在应用进程内求值，而不是让应用每次请求都去问服务端？因为开关求值处在请求的热路径上——如果每次渲染页面都要一次网络往返，开关本身就会成为延迟源与故障点（本文「应用性能」那条陷阱说的正是这件事）。所以 SDK 用长连接在后台同步一份完整的 flag 规则快照到 `InMemoryFeatureStore`，`variation()` 只在本地对这份快照做匹配，断网时也能继续按最后一次已知规则求值并走 default 值兜底。代价是「开关变更到生效」有一个秒级传播窗口，这也解释了为什么 SDK 要以单例模式常驻。
 

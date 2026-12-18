@@ -16,7 +16,7 @@
 
 ## 导读
 
-我们很高兴地宣布 OpenTelemetry 官网现可提供多语言版本！本地化团队已经开始将网站页面翻译为[中文](/zh)、[日语](/ja)、[葡萄牙语](/pt)和[西班牙语](/es)。
+我们很高兴地宣布 OpenTelemetry 官网现可提供多语言版本！本地化团队已经开始将网站页面翻译为[中文](https://opentelemetry.io/zh)、[日语](https://opentelemetry.io/ja)、[葡萄牙语](https://opentelemetry.io/pt)和[西班牙语](https://opentelemetry.io/es)。
 
 ---
 

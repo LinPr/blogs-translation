@@ -51,8 +51,7 @@ Istio Ambient 模式用「无 sidecar」换来了更轻的运维，但代价是 
 
 下图对比这两种部署里「谁负责隧道、谁负责 L7」：
 
-{{< figure src="/images/posts/cncf/1281-use-envoy-gateway-as-the-unified-ingress-gateway-and-waypoint-proxy-for-ambient-mesh/02-waypoint-sandwich.svg"
-    caption="默认 waypoint 既终结并新建 HBONE 隧道、又施加 L7 策略；三明治模型把隧道职责整体交给 ztunnel，waypoint 退化为纯 L7 组件，于是可以被 Envoy Gateway 顶替。" >}}
+![默认 waypoint 既终结并新建 HBONE 隧道、又施加 L7 策略；三明治模型把隧道职责整体交给 ztunnel，waypoint 退化为纯 L7 组件，于是可以被 Envoy Gateway 顶替。](/images/posts/cncf/1281-use-envoy-gateway-as-the-unified-ingress-gateway-and-waypoint-proxy-for-ambient-mesh/02-waypoint-sandwich.svg)
 
 > 💡 **译注**：为什么「谁管隧道」这件事值得单独拆出来？因为 HBONE 隧道涉及 mTLS 与连接复用，属于身份与传输层的职责；L7 策略涉及路由、限流、熔断，属于应用语义。默认 waypoint 把两件事揽在一起，替换它就得同时接管隧道；而三明治模型把隧道职责留给 ztunnel，waypoint 退化成一个纯 L7 组件——这才使得「换一个 L7 实现」变成可选项，而不是重写数据面。
 
@@ -64,8 +63,7 @@ Istio Ambient 模式用「无 sidecar」换来了更轻的运维，但代价是 
 
 下图是流量进入网格时经过的组件关系：
 
-{{< figure src="/images/posts/cncf/1281-use-envoy-gateway-as-the-unified-ingress-gateway-and-waypoint-proxy-for-ambient-mesh/01-ingress-sandwich.svg"
-    caption="Ingress 场景下 Envoy Gateway 只被 ztunnel 包在后面：外部流量不来自 HBONE，所以前侧不需要 ztunnel；Envoy Gateway 终结入站请求并施加 L7 策略，再交给 ztunnel 以 HBONE 转发到目标服务。" >}}
+![Ingress 场景下 Envoy Gateway 只被 ztunnel 包在后面：外部流量不来自 HBONE，所以前侧不需要 ztunnel；Envoy Gateway 终结入站请求并施加 L7 策略，再交给 ztunnel 以 HBONE 转发到目标服务。](/images/posts/cncf/1281-use-envoy-gateway-as-the-unified-ingress-gateway-and-waypoint-proxy-for-ambient-mesh/01-ingress-sandwich.svg)
 
 ## 把 Envoy Gateway 配置成 Ingress Gateway
 

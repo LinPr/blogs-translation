@@ -20,13 +20,13 @@
 
 ---
 
-在 Grafana Labs 担任高级解决方案工程师的第一年里，我最享受的经历之一，就是从社区和客户那里了解他们各自的 Grafana 之旅。有些仪表盘让我印象深刻：家庭自动化、个人健康数据可视化、家里的 Minecraft 统计、用电量项目。同时，我也看到网络性能管理团队分享他们对 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 的喜爱，运维团队则欣赏他们能以多快的速度摄入并搜索 PB 级的实时日志——用 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。每个人都有自己的可观测性故事，下面是我的一个……
+在 Grafana Labs 担任高级解决方案工程师的第一年里，我最享受的经历之一，就是从社区和客户那里了解他们各自的 Grafana 之旅。有些仪表盘让我印象深刻：家庭自动化、个人健康数据可视化、家里的 Minecraft 统计、用电量项目。同时，我也看到网络性能管理团队分享他们对 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 的喜爱，运维团队则欣赏他们能以多快的速度摄入并搜索 PB 级的实时日志——用 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。每个人都有自己的可观测性故事，下面是我的一个……
 
 今年年初，我发现了 [WeatherFlow Tempest](https://weatherflow.com/tempest-weather-system/)——一个无线、太阳能供电、一体式的 IoT 智能家居气象站。它提供实时气象遥测数据，传感器可测量温度、风速、降雨等。我从小就是个气象站迷，看到 Tempest 功能丰富、家用安装又灵活，就买了一个。此后，我用 Grafana 收集和可视化 Tempest 实时数据的热情变成了一种痴迷。
 
 以下是过去九个月里我学到的一些东西：
 
-- 我有多[热爱 Loki](/blog/2021/03/23/how-i-fell-in-love-with-logs-thanks-to-grafana-loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)（Import/Export、CLI、logs to metrics）。
+- 我有多[热爱 Loki](https://grafana.com/blog/2021/03/23/how-i-fell-in-love-with-logs-thanks-to-grafana-loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)（Import/Export、CLI、logs to metrics）。
 - 一个仪表盘可以变成十几个。
 - 在同一套出色的 UI 下，我可以有多种灵活的数据源选择。
 - 把可观测性内建到自己的项目里有什么价值。
@@ -58,10 +58,9 @@
 
 下图是这套数据路径：
 
-{{< figure src="/images/posts/grafana/753-how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards/01-data-path.svg"
-    caption="Tempest 本地走 UDP，云端走 WebSocket 或 REST；采集器统一把数据写进时序库，Grafana 这层只换查询语言就能复用同一套面板。" >}}
+![Tempest 本地走 UDP，云端走 WebSocket 或 REST；采集器统一把数据写进时序库，Grafana 这层只换查询语言就能复用同一套面板。](/images/posts/grafana/753-how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards/01-data-path.svg)
 
-我之前一直用 [Grafana Loki](/oss/loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 或 [Prometheus](/oss/prometheus/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 作数据源，但考虑到我想做和需要做的所有事情，我换成了 InfluxDB。这个转变让我能够：
+我之前一直用 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 或 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 作数据源，但考虑到我想做和需要做的所有事情，我换成了 InfluxDB。这个转变让我能够：
 
 - 使用每条指标记录自带的时间戳，从而写入延迟和乱序的测量数据。
 - 构建预报仪表盘，复用未来的时间戳（未来十天逐小时的测量），同时修订已有指标对应的测量值。举个例子：假设我在看三天后下午 2 点的逐小时温度预报变化，而我每小时轮询一次，那我需要仪表盘用那些之前已测量、带时间戳的数据点来更新。
@@ -80,23 +79,23 @@
 
 （原文此处为展示数月气象数据的仪表盘截图，抓取时丢失。）
 
-我还想给「雨与闪电」单独做一个仪表盘，用[热力图](/docs/grafana/latest/visualizations/heatmap/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)展示雷击次数与距离。我建了一个「当前状况」页面，把尽可能多的测量结果合理地摆在一处。现在我最喜欢的新仪表盘里有两个：一个是可下钻、可交互的多日预报仪表盘，另一个是能对比多日预报与实际观测的仪表盘。（如果这些数据教会了我一件事，那就是预判天气真的很难！）
+我还想给「雨与闪电」单独做一个仪表盘，用[热力图](https://grafana.com/docs/grafana/latest/visualizations/heatmap/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)展示雷击次数与距离。我建了一个「当前状况」页面，把尽可能多的测量结果合理地摆在一处。现在我最喜欢的新仪表盘里有两个：一个是可下钻、可交互的多日预报仪表盘，另一个是能对比多日预报与实际观测的仪表盘。（如果这些数据教会了我一件事，那就是预判天气真的很难！）
 
 （原文此处为 Ten-Day Forecast 仪表盘截图，抓取时丢失。）
 
-有了这么多相互关联的仪表盘，我还需要一种办法把它们串起来。我在 Grafana 里建了一个 Overview 仪表盘，使用 [Dashboard List](/docs/grafana/next/visualizations/dashboard-list-panel/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 可视化面板，作为一个入口，方便我连接并下钻到每一个仪表盘。每个仪表盘也充分使用了[仪表盘链接](/docs/grafana/latest/linking/dashboard-links/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)把它们串在一起，整体用户体验更好。
+有了这么多相互关联的仪表盘，我还需要一种办法把它们串起来。我在 Grafana 里建了一个 Overview 仪表盘，使用 [Dashboard List](https://grafana.com/docs/grafana/next/visualizations/dashboard-list-panel/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 可视化面板，作为一个入口，方便我连接并下钻到每一个仪表盘。每个仪表盘也充分使用了[仪表盘链接](https://grafana.com/docs/grafana/latest/linking/dashboard-links/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)把它们串在一起，整体用户体验更好。
 
 随着我开始和更多 WeatherFlow 社区成员打交道，我很快意识到用户账号和设备配置的种类相当多。除了我最熟悉的最新 Tempest 设备，还有更早的 WeatherFlow Air 和 Sky；有些情况下，用户还有多个 hub 和多个位置。
 
 我的第一版采集器，是为每台设备和每种 API 采集类型各建一个 Docker 容器。对只有一台 WeatherFlow 设备、只需要本地网络采集的场景来说，这还能用；但要管理多台设备、还要为不同 API 采集器提供灵活性，就变得极其复杂。我需要一种办法简化 WeatherFlow Collector 的部署并让它更易维护。最终我基于单个 access key 重写了整个采集器，在单个 Docker 实例里运行多个可自配置的采集服务。这次重写也让我能刷新自己使用 Grafana Loki 的方式。
 
-我最初用的是 [Grafana Loki](/oss/loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 配合第一个本地网络 WeatherFlow 采集器来收集和存储原始 IoT 设备日志，并做了我最初那版「日志转指标」仪表盘[（我在个人博客上写过）](https://labs.lux4rd0.com/2021/02/weatherflow-tempest-log-collector/)。现在我会给这些 JSON 日志补充额外的元信息，同时应用更合适的 Loki labels。这样采集器就能重放处理日志，而不需要访问原始的 WeatherFlow Cloud 账号信息。
+我最初用的是 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 配合第一个本地网络 WeatherFlow 采集器来收集和存储原始 IoT 设备日志，并做了我最初那版「日志转指标」仪表盘[（我在个人博客上写过）](https://labs.lux4rd0.com/2021/02/weatherflow-tempest-log-collector/)。现在我会给这些 JSON 日志补充额外的元信息，同时应用更合适的 Loki labels。这样采集器就能重放处理日志，而不需要访问原始的 WeatherFlow Cloud 账号信息。
 
-用 Loki 的命令行工具 [logcli](/docs/loki/latest/getting-started/logcli/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)「重放」日志，让我有灵活性给采集器加上新更新或新的转换，并且能很快作用到更老的数据上。（WeatherFlow Cloud 里并非所有数据都能按历史取回——大部分只能实时获取。）
+用 Loki 的命令行工具 [logcli](https://grafana.com/docs/loki/latest/getting-started/logcli/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)「重放」日志，让我有灵活性给采集器加上新更新或新的转换，并且能很快作用到更老的数据上。（WeatherFlow Cloud 里并非所有数据都能按历史取回——大部分只能实时获取。）
 
 ## 多种后端选项，同一套出色的 UI
 
-尽管我把后端数据存储换成了 InfluxDB，但那些技术理由大多与我的预报仪表盘和日志重放有关。对那些想用我的采集器但不需要这些功能的 WeatherFlow 用户来说，发布到其他时序后端的能力依然保留。例如，只要提供 User ID 和 API key，就支持把指标和日志发布到 [Grafana Cloud](/products/cloud/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。Grafana 的 [Influx2Cortex](https://github.com/grafana/influx2cortex) 代理服务则让你能发送 InfluxDB line protocol 格式的指标，同时用 PromQL 查询复用一套大致等价的面板。
+尽管我把后端数据存储换成了 InfluxDB，但那些技术理由大多与我的预报仪表盘和日志重放有关。对那些想用我的采集器但不需要这些功能的 WeatherFlow 用户来说，发布到其他时序后端的能力依然保留。例如，只要提供 User ID 和 API key，就支持把指标和日志发布到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。Grafana 的 [Influx2Cortex](https://github.com/grafana/influx2cortex) 代理服务则让你能发送 InfluxDB line protocol 格式的指标，同时用 PromQL 查询复用一套大致等价的面板。
 
 理解每种查询语言怎么用，能帮我理解「要把每个仪表盘的可视化呈现成等价效果」需要哪些相同点与不同点。例如，下面是用各类数据源展示「气温」所需的查询：
 
@@ -134,10 +133,9 @@
 
 对可能刚开始用 Grafana Stack 的新成员，我做了 [WeatherFlow Dashboard AIO](https://github.com/lux4rd0/weatherflow-dashboards-aio)（All-In-One）。这套 AIO 系统部署三个 Docker 容器。第一个是预构建的 Grafana OSS 基础镜像，预先配好插件、已供应的数据源，以及一套带版本号的 WeatherFlow 仪表盘。第二个容器提供预配置的 InfluxDB。第三个容器是我的 WeatherFlow Collector，预配置为把指标发布到 InfluxDB。
 
-{{< figure src="/images/posts/grafana/753-how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards/02-aio-containers.svg"
-    caption="AIO 的三个容器：采集器写字，InfluxDB 存字，Grafana 展示；三者都用预配置镜像，用户不需要手写任何配置。" >}}
+![AIO 的三个容器：采集器写字，InfluxDB 存字，Grafana 展示；三者都用预配置镜像，用户不需要手写任何配置。](/images/posts/grafana/753-how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards/02-aio-containers.svg)
 
-为了让这套仪表盘能在任意数量的 WeatherFlow 设备和部署上工作，我的采集器和仪表盘使用了 labels 和 tags。Grafana 的[变量](/docs/grafana/latest/variables/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)让多设备能动态切换，并且用站名而不是难分辨的设备 ID。附带采集器 key 和主机运行环境，可以追踪每个 Docker 容器部署在哪里。
+为了让这套仪表盘能在任意数量的 WeatherFlow 设备和部署上工作，我的采集器和仪表盘使用了 labels 和 tags。Grafana 的[变量](https://grafana.com/docs/grafana/latest/variables/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)让多设备能动态切换，并且用站名而不是难分辨的设备 ID。附带采集器 key 和主机运行环境，可以追踪每个 Docker 容器部署在哪里。
 
 AIO 的目标，是让它成为 WeatherFlow 社区成员的「Easy 按钮」——面向那些刚开始可视化自己的数据、刚刚接触 Grafana 和时序数据库的人。
 
@@ -145,17 +143,17 @@ AIO 的目标，是让它成为 WeatherFlow 社区成员的「Easy 按钮」—�
 
 随着我从更多设备收集更多数据，我总会去寻找各种不同而有趣的、可视化数据与趋势的方式。Grafana 每天都让我印象深刻，一路上的每一步都是，因为它让一切都如此易用。它的灵活性让我能访问自己选择的数据源、创建展示任何我想要内容的仪表盘，并让可观测性变得相关且有趣。
 
-在整个 WeatherFlow 项目里，我不断打磨自己利用所收集数据的技能，也更熟悉了 Grafana 一些有用的特性，比如[转换](/docs/grafana/latest/panels/transformations/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)、[链式变量](/docs/grafana/latest/variables/variable-types/chained-variables/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)、[数据链接](/docs/grafana/latest/linking/data-links/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)和强大的[字段覆盖](/docs/grafana/latest/panels/field-overrides/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。（我在 GrafanaCONline 上做过一个 lightning talk，用了一些 WeatherFlow 仪表盘的例子，可以[在这里](/go/grafanaconline/2021/advanced-grafana/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)观看。）
+在整个 WeatherFlow 项目里，我不断打磨自己利用所收集数据的技能，也更熟悉了 Grafana 一些有用的特性，比如[转换](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)、[链式变量](https://grafana.com/docs/grafana/latest/variables/variable-types/chained-variables/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)、[数据链接](https://grafana.com/docs/grafana/latest/linking/data-links/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)和强大的[字段覆盖](https://grafana.com/docs/grafana/latest/panels/field-overrides/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。（我在 GrafanaCONline 上做过一个 lightning talk，用了一些 WeatherFlow 仪表盘的例子，可以[在这里](https://grafana.com/go/grafanaconline/2021/advanced-grafana/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)观看。）
 
-我发现自己的「下一步待办」列表增长得比预想快得多！我已经开始做另一套 WeatherFlow 仪表盘，以 [kiosk 模式](/blog/2019/05/02/grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)运行、用[播放列表](/docs/grafana/latest/dashboards/playlist/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)在专用 Android 平板上轮播。
+我发现自己的「下一步待办」列表增长得比预想快得多！我已经开始做另一套 WeatherFlow 仪表盘，以 [kiosk 模式](https://grafana.com/blog/2019/05/02/grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)运行、用[播放列表](https://grafana.com/docs/grafana/latest/dashboards/playlist/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)在专用 Android 平板上轮播。
 
 （原文此处为作者正在做的 Android 平板 kiosk 仪表盘截图，抓取时丢失。）
 
-我还在做另一套仪表盘，让社区成员可以在公制和英制单位之间选择。最后，还有用 [Marcus Olsson](/author/marcusolsson/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 那款出色的 [JSON API](/grafana/plugins/marcusolsson-json-datasource/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 数据源插件做的 WeatherFlow 仪表盘。
+我还在做另一套仪表盘，让社区成员可以在公制和英制单位之间选择。最后，还有用 [Marcus Olsson](https://grafana.com/author/marcusolsson/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 那款出色的 [JSON API](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text) 数据源插件做的 WeatherFlow 仪表盘。
 
 现在是时候开始把 Grafana WeatherFlow 告警接入我的家庭自动化系统，「看」着雷暴滚滚而来了……
 
-*想进一步了解 Grafana 现在如何支持工业 / IoT 场景？看看 GrafanaCONline 2021 的[这个演讲](/go/grafanaconline/2021/grafana-iot/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。*
+*想进一步了解 Grafana 现在如何支持工业 / IoT 场景？看看 GrafanaCONline 2021 的[这个演讲](https://grafana.com/go/grafanaconline/2021/grafana-iot/?pg=how-to-visualize-real-time-data-from-an-iot-smart-home-weather-station-with-grafana-dashboards&plcmt=in-text)。*
 
 ---
 

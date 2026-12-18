@@ -86,8 +86,7 @@
 - [#81117 环境变量泄露敏感数据](https://github.com/kubernetes/kubernetes/issues/81117)
 - [#81130 iSCSI 卷存储明文 secret 进日志](https://github.com/kubernetes/kubernetes/issues/81130)
 
-{{< figure src="/images/posts/kubernetes/465-current-state-2019-third-party-audit/01-secret-logging-analysis.svg"
-    caption="KEP-1933 的落地链路：污点分析工具以 go vet 插件形式进入 hack 脚本，最终作为阻塞性 Prow presubmit，从「人工审查 secret 是否进日志」变成「提交即拦截」。" >}}
+![KEP-1933 的落地链路：污点分析工具以 go vet 插件形式进入 hack 脚本，最终作为阻塞性 Prow presubmit，从「人工审查 secret 是否进日志」变成「提交即拦截」。](/images/posts/kubernetes/465-current-state-2019-third-party-audit/01-secret-logging-analysis.svg)
 
 ## 遗留工作
 

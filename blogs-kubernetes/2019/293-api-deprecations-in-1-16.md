@@ -62,8 +62,7 @@ Kubernetes 的 API 一旦「废弃」并不会立刻消失，中间隔着若干�
 
 换一个角度看这次移除：对象没有被删掉，消失的只是访问它的那条 URL。
 
-{{< figure src="/images/posts/kubernetes/293-api-deprecations-in-1-16/01-api-version-paths.svg"
-    caption="废弃 API 移除的实质：etcd 里只存一份内部表示，旧 apiVersion 只是一个即将关闭的读写入口；同一个对象改从新版本端点读出来仍然完好，字段语义按新 schema 解释。" >}}
+![废弃 API 移除的实质：etcd 里只存一份内部表示，旧 apiVersion 只是一个即将关闭的读写入口；同一个对象改从新版本端点读出来仍然完好，字段语义按新 schema 解释。](/images/posts/kubernetes/293-api-deprecations-in-1-16/01-api-version-paths.svg)
 
 把上面的对应关系压缩成一张表：
 

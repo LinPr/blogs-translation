@@ -336,7 +336,7 @@ PhotoFunian Dünyasın takımız halles en kulları - TEZ
 
 试完四种方法后，我对这个问题已经厌倦到极点，是时候挑一个方案、做成能用的工具、然后公布答案了。我选了「随机置换 + 以密钥参数化的马尔可夫模型」这条路。它实现为 **clickhouse-obfuscator** 程序，用起来非常简单。输入是任意受支持格式的表 dump（比如 CSV 或 JSONEachRow），命令行参数指定表结构（列名与类型）和密钥（任意字符串，用完立刻忘掉也没关系）。输出是同样行数的混淆数据。
 
-{{< figure src="/images/posts/clickhouse/blog-0483-five-methods-of-database-obfuscation/01-flow.svg" caption="clickhouse-obfuscator 的处理链路：dump 逐行进工具，按 `--structure` 声明的列类型分派——数值列走以 `--seed` 参数化的 Feistel 置换，文本列走 Order-N 马尔可夫模型加 8 字节滑动窗口哈希——输出行数不变，压缩率、基数与前后缀结构因此得以保留。" >}}
+![clickhouse-obfuscator 的处理链路：dump 逐行进工具，按 `--structure` 声明的列类型分派——数值列走以 `--seed` 参数化的 Feistel 置换，文本列走 Order-N 马尔可夫模型加 8 字节滑动窗口哈希——输出行数不变，压缩率、基数与前后缀结构因此得以保留。](/images/posts/clickhouse/blog-0483-five-methods-of-database-obfuscation/01-flow.svg)
 
 这个程序随 `clickhouse-client` 一起安装，没有依赖，几乎能在任何 Linux 发行版上运行。你可以把它用在任何数据库的 dump 上，不只是 ClickHouse。例如，你可以用 MySQL 或 PostgreSQL 数据库生成测试数据，或者造出与你生产库相似的开发库。
 

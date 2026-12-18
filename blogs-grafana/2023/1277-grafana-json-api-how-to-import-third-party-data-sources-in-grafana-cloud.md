@@ -17,7 +17,7 @@
 
 ## 导读
 
-你有没有想过试试 Grafana Cloud，但手头没有任何可监控的数据？别担心！用 [Grafana JSON API 插件](/grafana/plugins/marcusolsson-json-datasource/?pg=grafana-json-api-how-to-import-third-party-data-sources-in-grafana-cloud&plcmt=in-text)，你可以查询公开可用的 JSON 端点。（全文分 2 个小节展开。）
+你有没有想过试试 Grafana Cloud，但手头没有任何可监控的数据？别担心！用 [Grafana JSON API 插件](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?pg=grafana-json-api-how-to-import-third-party-data-sources-in-grafana-cloud&plcmt=in-text)，你可以查询公开可用的 JSON 端点。（全文分 2 个小节展开。）
 
 ---
 
@@ -31,11 +31,11 @@ JSON API 是开始使用 Grafana Cloud 的绝佳方式。你可以快速看到�
 
 ### 1. 找到 JSON API 卡片
 
-登录你的 Grafana Cloud 账号，导航到 **Connections** 面板。搜索 **JSON API**，点击对应卡片。（如果你之前没用过 Grafana Cloud，可以[今天就注册一个永久免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+登录你的 Grafana Cloud 账号，导航到 **Connections** 面板。搜索 **JSON API**，点击对应卡片。（如果你之前没用过 Grafana Cloud，可以[今天就注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 ### 2. 创建你的数据源
 
-进入 JSON API 数据源页面后，你会看到一个安装按钮，它会带你到[插件首页](/grafana/plugins/marcusolsson-json-datasource/?pg=grafana-json-api-how-to-import-third-party-data-sources-in-grafana-cloud&plcmt=in-text)。在那里点击 **get plugin**，选择你的 stack，安装插件。安装好 JSON API 数据源后，点击 **Create a JSON API data source**。
+进入 JSON API 数据源页面后，你会看到一个安装按钮，它会带你到[插件首页](https://grafana.com/grafana/plugins/marcusolsson-json-datasource/?pg=grafana-json-api-how-to-import-third-party-data-sources-in-grafana-cloud&plcmt=in-text)。在那里点击 **get plugin**，选择你的 stack，安装插件。安装好 JSON API 数据源后，点击 **Create a JSON API data source**。
 
 ### 3. 构建你的仪表盘
 

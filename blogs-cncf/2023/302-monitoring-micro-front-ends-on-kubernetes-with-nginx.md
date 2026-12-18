@@ -74,8 +74,7 @@ nginx_up 1
 
 下图把这条链路完整画出来：
 
-{{< figure src="/images/posts/cncf/302-monitoring-micro-front-ends-on-kubernetes-with-nginx/01-guard-flow.svg"
-    caption="端点保护链路：map 按来源地址算出 0/1，越权请求返回 418，再由 error_page 转到 @block_traffic 重写为 /404 页面。" >}}
+![端点保护链路：map 按来源地址算出 0/1，越权请求返回 418，再由 error_page 转到 @block_traffic 重写为 /404 页面。](/images/posts/cncf/302-monitoring-micro-front-ends-on-kubernetes-with-nginx/01-guard-flow.svg)
 
 这意味着当用户请求 **/stub_status** 或 **/metrics** 时，他们得到的是 **/index.html** 页面。在这个示例配置里，用户会被重定向到 Web 服务器的根路径。但在我们的微前端应用里，我们用这条 rewrite 指令把请求路由到 8080 端口上的 **/404** 页面：
 
@@ -91,8 +90,7 @@ nginx_up 1
 
 下图是从数据源到展示的完整链路：
 
-{{< figure src="/images/posts/cncf/302-monitoring-micro-front-ends-on-kubernetes-with-nginx/02-metrics-path.svg"
-    caption="指标链路：NGINX 在同 pod 的 sidecar 里暴露 /stub_status，exporter 在 9113 端口转成 /metrics，Prometheus 抓取后写入 TSDB 供 Grafana 展示。" >}}
+![指标链路：NGINX 在同 pod 的 sidecar 里暴露 /stub_status，exporter 在 9113 端口转成 /metrics，Prometheus 抓取后写入 TSDB 供 Grafana 展示。](/images/posts/cncf/302-monitoring-micro-front-ends-on-kubernetes-with-nginx/02-metrics-path.svg)
 
 ## 生成告警
 

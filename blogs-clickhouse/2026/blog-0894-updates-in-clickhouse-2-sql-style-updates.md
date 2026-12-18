@@ -235,9 +235,9 @@ on-the-fly mutation 改善了响应性，但没有消除后台重写。如果积
 
 patch part 从我们的[专用引擎](https://clickhouse.com/blog/updates-in-clickhouse-1-purpose-built-engines)借来两个久经验证的想法——**快速插入**和**后台 merge**——并把它们泛化、完全封装，以支撑灵活的 SQL 式更新：
 
-1. **快速插入**：ClickHouse 以[高吞吐](/blog/updates-in-clickhouse-1-purpose-built-engines#inserts-are-so-fast-we-turned-updates-into-inserts)处理插入（例如某生产环境里[每秒超过 10 亿行](https://clickhouse.com/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse#proving-the-system-at-scale)）。我们用它把更新和删除建模成轻量插入。
+1. **快速插入**：ClickHouse 以[高吞吐](https://clickhouse.com/blog/updates-in-clickhouse-1-purpose-built-engines#inserts-are-so-fast-we-turned-updates-into-inserts)处理插入（例如某生产环境里[每秒超过 10 亿行](https://clickhouse.com/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse#proving-the-system-at-scale)）。我们用它把更新和删除建模成轻量插入。
 
-2. **后台 merge**：MergeTree 本来就在扫描并重写数据。在这个过程里套用更新或删除行只增加[近乎为零的开销](/blog/updates-in-clickhouse-1-purpose-built-engines#merges-are-fast-thanks-to-sorted-parts)。
+2. **后台 merge**：MergeTree 本来就在扫描并重写数据。在这个过程里套用更新或删除行只增加[近乎为零的开销](https://clickhouse.com/blog/updates-in-clickhouse-1-purpose-built-engines#merges-are-fast-thanks-to-sorted-parts)。
 
 我们用一个简单例子走一遍，理解它如何工作。（*我们先从小处入手建立直觉，下一节再讲内部实现。*）
 
@@ -290,7 +290,7 @@ WHERE order_id = 1001 AND item_id = 'mouse';
 
 > [基于 patch part 的更新使用标准 SQL UPDATE 语法](https://www.w3schools.com/sql/sql_update.asp)。这个新特性在 ClickHouse 里叫作 [lightweight update](https://clickhouse.com/docs/sql-reference/statements/update)。与经典 mutation 不同，它更像行级更新：小而频繁的改动既高效又有良好性能。
 
-此时更新后的值**已经对查询可见**，不需要等任何后台工作完成。我们[稍后](/blog/updates-in-clickhouse-2-sql-style-updates#how-patch-on-read-works)解释这是怎么做到的。
+此时更新后的值**已经对查询可见**，不需要等任何后台工作完成。我们[稍后](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#how-patch-on-read-works)解释这是怎么做到的。
 
 ### patch part 是增量，不是替换
 
@@ -399,7 +399,7 @@ WHERE quantity >= 40;
 | 系统列 | 描述与用途 |
 |--------|-----------|
 | `_part_offset` | 该行在所属 part 内的序数位置；用于 merge 期间对齐行并高效套用 patch。 |
-| `_block_number`、`_block_offset` | 插入时的 [block 号](/blog/updates-in-clickhouse-1-purpose-built-engines#how-blocks-make-up-a-part) 与该行在 block 内的偏移；用于在 merge 之后 `_part_offset` 已失效时定位该行。（*本例未使用*） |
+| `_block_number`、`_block_offset` | 插入时的 [block 号](https://clickhouse.com/blog/updates-in-clickhouse-1-purpose-built-engines#how-blocks-make-up-a-part) 与该行在 block 内的偏移；用于在 merge 之后 `_part_offset` 已失效时定位该行。（*本例未使用*） |
 
 *（这些系统列[默认是虚拟的](https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree#virtual-columns)。和前面那个简化例子一样，我们为了清晰在此把它们画成物化列；实际上它们只有在一次 merge 之后才会被物理存储。）*
 
@@ -435,7 +435,7 @@ ClickHouse 用 patch part 的 `source part index` 快速判断这次更新作用
 
 ### 通过系统列驱动的排序快速合并 patch
 
-如前所述，**[patch part 搭在后台已在运行的 merge 上](/blog/updates-in-clickhouse-2-sql-style-updates#theyre-efficient)**。因为所有 part 都按 `_part_offset` 有序（隐式或显式），ClickHouse 能在**单趟高效的 merge** 中应用 patch。
+如前所述，**[patch part 搭在后台已在运行的 merge 上](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#theyre-efficient)**。因为所有 part 都按 `_part_offset` 有序（隐式或显式），ClickHouse 能在**单趟高效的 merge** 中应用 patch。
 
 ### 在 merge 期间保持行身份
 
@@ -497,7 +497,7 @@ ClickHouse 的更新是**非阻塞**的：它们不等 merge 完成。每次更�
 
 ## 轻量删除现在更轻了
 
-在[阶段 1.5](/blog/updates-in-clickhouse-2-sql-style-updates#stage-15-lightweight-deletes-still-mutations-but-faster) 里，**lightweight DELETE** 已经带来了一次胜利：它只通过一次 ALTER UPDATE 重写 `_row_exists` 删除掩码，避免了整行重写。
+在[阶段 1.5](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#stage-15-lightweight-deletes-still-mutations-but-faster) 里，**lightweight DELETE** 已经带来了一次胜利：它只通过一次 ALTER UPDATE 重写 `_row_exists` 删除掩码，避免了整行重写。
 
 但我们还能更轻。
 
@@ -533,13 +533,13 @@ ClickHouse 不会等 patch part 物化完成才返回更新后的结果。相反
 
 要完整理解 patch part，还得看它的生命周期：ClickHouse 如何在后台合并、去重并清理它们。
 
-{{< figure src="/images/posts/clickhouse/blog-0894-updates-in-clickhouse-2-sql-style-updates/01-flow.svg" caption="patch part 的生命周期：UPDATE 只在磁盘上留一枚增量，查询时在内存叠加，物化交给本来就在跑的后台 merge。" >}}
+![patch part 的生命周期：UPDATE 只在磁盘上留一枚增量，查询时在内存叠加，物化交给本来就在跑的后台 merge。](/images/posts/clickhouse/blog-0894-updates-in-clickhouse-2-sql-style-updates/01-flow.svg)
 
 ## patch part 随时间会怎样
 
 patch part 看着特殊，但在底层，它们只是 ClickHouse 里的普通 part。这意味着：
 
-- 它们用 *[ReplacingMergeTree](/blog/updates-in-clickhouse-1-purpose-built-engines#replacingmergetree-replace-rows-by-inserting-new-ones)* 算法互相合并，以 `_data_version` 为[版本列](https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree#replacingmergetree-parameters)。这保证每个 patch part 只保存每个被更新行的最新版本。
+- 它们用 *[ReplacingMergeTree](https://clickhouse.com/blog/updates-in-clickhouse-1-purpose-built-engines#replacingmergetree-replace-rows-by-inserting-new-ones)* 算法互相合并，以 `_data_version` 为[版本列](https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree#replacingmergetree-parameters)。这保证每个 patch part 只保存每个被更新行的最新版本。
 
 - 一旦变更被完全物化进所有受影响的数据 part，或与另一个 patch part 合并，它们就**被自动清理**。后台清理线程会安全地处理这件事。
 

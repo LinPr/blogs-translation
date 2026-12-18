@@ -77,8 +77,7 @@ Luca Galante 把[平台工程](https://platformengineering.org/what-is-platform-
 
 给个提示：我们分析了全球 1850 多套配置，你的团队遇到「配置变更」的概率远高于「新增服务」。答案就在那里。
 
-{{< figure src="/images/posts/cncf/223-the-top-10-fallacies-in-platform-engineering/01-prioritization-method.svg"
-    caption="排优先级不是「哪个最痛先修哪个」，而是把每次活动折算成人时总量：频率乘以「开发耗时 + 运维耗时（含等待与纠错）」，乘积大的先做。" >}}
+![排优先级不是「哪个最痛先修哪个」，而是把每次活动折算成人时总量：频率乘以「开发耗时 + 运维耗时（含等待与纠错）」，乘积大的先做。](/images/posts/cncf/223-the-top-10-fallacies-in-platform-engineering/01-prioritization-method.svg)
 
 > 💡 **译注**：表里「耗时」一列为什么要把「等待」和「纠错」算进去？因为这两项恰恰是不能靠加人解决的沉没成本——开发者在等环境时并没有在写代码，而是被挂起了。只统计「动手的 45 分钟」会把等待环境这类操作的成本低估一个数量级，优先级排序也就跟着错了。同理，跨团队等待（6.30%）看着频率最高，但它真正的代价是上下文的反复切换，而不只是那 16 小时。
 

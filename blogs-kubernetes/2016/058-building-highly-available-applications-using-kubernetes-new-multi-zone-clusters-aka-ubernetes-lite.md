@@ -21,7 +21,7 @@
 
 ---
 
-***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](/blog/2016/03/five-days-of-kubernetes-12)的第三篇。*
+***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第三篇。*
 
 ### 引言
 
@@ -41,7 +41,7 @@ Ubernetes Lite 的做法是利用 Kubernetes 平台通过 label 实现的可扩�
 
 下图示意从建集群到调度落位的链路：
 
-{{< figure src="/images/posts/kubernetes/058-building-highly-available-applications-using-kubernetes-new-multi-zone-clusters-aka-ubernetes-lite/01-multizone-flow.svg" caption="kube-up 逐 zone 追加节点并写入 failure-domain 标签，调度器据此跨 zone 打散 pod，而带持久卷的 pod 会被 VolumeZonePredicate 钉在卷所在的那个 zone。" >}}
+![kube-up 逐 zone 追加节点并写入 failure-domain 标签，调度器据此跨 zone 打散 pod，而带持久卷的 pod 会被 VolumeZonePredicate 钉在卷所在的那个 zone。](/images/posts/kubernetes/058-building-highly-available-applications-using-kubernetes-new-multi-zone-clusters-aka-ubernetes-lite/01-multizone-flow.svg)
 
 ### 实操走查
 

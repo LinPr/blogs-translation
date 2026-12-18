@@ -41,17 +41,17 @@ Grafana 3.0 稳定版现在可以下载了！过去一个月我们一直在打�
   - 对 on-prem Grafana 的监控与备份（即将推出）
 - **Annotation** 弹层里可以放可点击的链接
 - **模板化数据源（templated data source）**：同一份 dashboard 可轻松复用于多个数据源实例
-- **支持 OSX Homebrew** [Homebrew 安装说明](/docs/installation/mac/?pg=grafana-3-0-stable-released&plcmt=in-text)
+- **支持 OSX Homebrew** [Homebrew 安装说明](https://grafana.com/docs/installation/mac/?pg=grafana-3-0-stable-released&plcmt=in-text)
 - **支持** InfluxDB 0.11+（以及新函数）
 - [完整 changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md)
 
-{{< figure src="/images/posts/grafana/025-grafana-3-0-stable-released/01-plugin-install-path.svg" caption="3.0 的插件安装链路：插件住在 Grafana.net 仓库里，grafana-cli 把它解到本地 plugins/ 目录，Grafana 启动时读 plugin.json 完成注册——升级插件只是换目录里的文件。" >}}
+![3.0 的插件安装链路：插件住在 Grafana.net 仓库里，grafana-cli 把它解到本地 plugins/ 目录，Grafana 启动时读 plugin.json 完成注册——升级插件只是换目录里的文件。](/images/posts/grafana/025-grafana-3-0-stable-released/01-plugin-install-path.svg)
 
 > 💡 **译注**：为什么「重写插件架构」被排在亮点第二位，而不是 UI？因为在 3.0 之前，data source 和 panel 插件基本是长在 Grafana 主仓库里的 in-tree 代码，想加一种数据源或一种图表，得改 Grafana 源码、重新构建、把新二进制发出去。3.0 把插件变成「本地目录 + `plugin.json` 描述文件」的运行时加载物，于是第三方作者可以自己发插件、用户可以自己装插件，而 Grafana 本体不必跟着重编译。这条变化本身不产生任何新图表，但它决定了后面几年 Clock、Worldmap 这类插件能不能存在。
 
 ## 3.0 新特性视频（screencast）
 
-我录了一段 19 分钟的视频，演示这个版本里所有主要的新特性。如果你更愿意读文字，可以看 [What's new in Grafana 3.0](/docs/guides/whats-new-in-v3/?pg=grafana-3-0-stable-released&plcmt=in-text) 这篇文章。
+我录了一段 19 分钟的视频，演示这个版本里所有主要的新特性。如果你更愿意读文字，可以看 [What's new in Grafana 3.0](https://grafana.com/docs/guides/whats-new-in-v3/?pg=grafana-3-0-stable-released&plcmt=in-text) 这篇文章。
 
 ## 商业支持
 
@@ -97,7 +97,7 @@ Grafana 3.0 稳定版现在可以下载了！过去一个月我们一直在打�
 
 完整插件列表见 [Grafana.net](https://grafana.net/plugins)。
 
-{{< figure src="/images/posts/grafana/025-grafana-3-0-stable-released/02-plugin-types.svg" caption="Panel 与 DataSource 是单一能力的零件，App 是把零件加页面打包起来的容器：装 WorldPing 或 Zabbix 时，面板、数据源、页面会一次到位。" >}}
+![Panel 与 DataSource 是单一能力的零件，App 是把零件加页面打包起来的容器：装 WorldPing 或 Zabbix 时，面板、数据源、页面会一次到位。](/images/posts/grafana/025-grafana-3-0-stable-released/02-plugin-types.svg)
 
 ## 即将举行的网络研讨会
 

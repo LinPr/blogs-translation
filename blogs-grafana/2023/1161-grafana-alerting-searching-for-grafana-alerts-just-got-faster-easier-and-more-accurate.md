@@ -21,9 +21,9 @@ Grafana Alerting 把告警规则做成了可复用的独立实体，好处是能
 
 ---
 
-Grafana Alerting 让用户把告警规则创建并定制成独立实体，再把它们关联到 Grafana 面板上。它还支持带内置告警引擎的多种数据源，例如 [Prometheus](/oss/prometheus/)、[Grafana Mimir](/oss/mimir/) 和 [Grafana Loki](/oss/loki/)，用户可以直接在 Grafana UI 里管理告警规则。借助 [Grafana Alerting](/products/alerting/)，用户可以轻松设计并管理告警工作流，确保潜在问题被及时处理，从而提升系统可靠性与可用时间。
+Grafana Alerting 让用户把告警规则创建并定制成独立实体，再把它们关联到 Grafana 面板上。它还支持带内置告警引擎的多种数据源，例如 [Prometheus](https://grafana.com/oss/prometheus/)、[Grafana Mimir](https://grafana.com/oss/mimir/) 和 [Grafana Loki](https://grafana.com/oss/loki/)，用户可以直接在 Grafana UI 里管理告警规则。借助 [Grafana Alerting](https://grafana.com/products/alerting/)，用户可以轻松设计并管理告警工作流，确保潜在问题被及时处理，从而提升系统可靠性与可用时间。
 
-但 [Grafana](/blog/2023/02/28/grafana-9-4-release/) 提供的功能面非常宽，再加上我们的[大帐篷（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZDN0exXMI-Q)，给 Grafana Alerting 团队带来了一组新的挑战。我们很快发现，管理数百乃至数千条告警规则是常见情况——而且对 Grafana 用户来说正变得越来越笨重。
+但 [Grafana](https://grafana.com/blog/2023/02/28/grafana-9-4-release/) 提供的功能面非常宽，再加上我们的[大帐篷（big tent）理念](https://vmblog.com/archive/2022/05/12/grafana-s-big-tent-more-than-just-choosing-your-own-observability-strategy.aspx#.ZDN0exXMI-Q)，给 Grafana Alerting 团队带来了一组新的挑战。我们很快发现，管理数百乃至数千条告警规则是常见情况——而且对 Grafana 用户来说正变得越来越笨重。
 
 为解决这个问题，我们实现了**一个新的搜索引擎**，帮助用户快速在告警中找到特定信息，简化大量告警规则与复杂告警工作流的管理。
 
@@ -105,7 +105,7 @@ foo!~ba.* // Negative regex matcher. Matches foo labels not matching ba.* regex
 
 从零开发一个自定义语法解析器可能很复杂。好在已有现成工具可以简化「写文法 + 构建配套解析器」的过程。
 
-[Lezer](https://github.com/lezer-parser) 是一个基于 JavaScript 的解析系统，在 Grafana 之前的项目中被证明非常有效。例如 PromQL 就把 Lezer 用作前端解析器。同样地，Grafana 也用它为 Loki 的 [LogQL 查询语言](/blog/2022/05/12/10-things-you-didnt-know-about-logql/)构建了前端解析器。
+[Lezer](https://github.com/lezer-parser) 是一个基于 JavaScript 的解析系统，在 Grafana 之前的项目中被证明非常有效。例如 PromQL 就把 Lezer 用作前端解析器。同样地，Grafana 也用它为 Loki 的 [LogQL 查询语言](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/)构建了前端解析器。
 
 Lezer 在 PromQL 与 LogQL 上的成功，进一步印证了它适合我们的需求。于是我们着手用 Lezer 为告警规则搜索的查询语法构建文法。
 
@@ -158,8 +158,7 @@ Lezer 的[文档](https://lezer.codemirror.net/docs/guide/)把文法词汇描述
 
 当用户在 UI 里切换某个过滤器开关时，过滤状态改变，搜索查询也随之改变；相应地，当搜索框里的查询输入变化时，改动也会反映到过滤状态以及 UI 元素上。
 
-{{< figure src="/images/posts/grafana/1161-grafana-alerting-searching-for-grafana-alerts-just-got-faster-easier-and-more-accurate/01-search-state-sync.svg"
-    caption="搜索串与 UI 开关的双向绑定：任何一侧的改动都要先过 Lezer 解析成过滤状态，再按原有顺序拼回搜索串，UI 只负责呈现状态的一个子集。" >}}
+![搜索串与 UI 开关的双向绑定：任何一侧的改动都要先过 Lezer 解析成过滤状态，再按原有顺序拼回搜索串，UI 只负责呈现状态的一个子集。](/images/posts/grafana/1161-grafana-alerting-searching-for-grafana-alerts-just-got-faster-easier-and-more-accurate/01-search-state-sync.svg)
 
 #### 过滤器的稳定顺序
 
@@ -173,7 +172,7 @@ Lezer 的[文档](https://lezer.codemirror.net/docs/guide/)把文法词汇描述
 
 总而言之，在 Grafana Alerting 里管理多条告警规则可能很有挑战，但有了新的过滤能力，用户可以高效管理复杂的告警工作流。新搜索引擎的灵活性确保你能快速准确地找到需要的信息。归根结底，借助 Grafana Alerting，你可以及时处理潜在问题，提升系统的可靠性与可用时间。
 
-想了解更多，请查阅 [Grafana Alerting 文档](/docs/grafana/latest/alerting/)，或访问我们的 [Grafana Incident & Response Management 页面](/irm/)。你也可以点播观看 GrafanaCON 2022 上的入门演讲「[Alerting in Grafana 9](/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/)」。
+想了解更多，请查阅 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/)，或访问我们的 [Grafana Incident & Response Management 页面](https://grafana.com/irm/)。你也可以点播观看 GrafanaCON 2022 上的入门演讲「[Alerting in Grafana 9](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/)」。
 
 ---
 

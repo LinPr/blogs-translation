@@ -255,7 +255,7 @@ Payment Service 不是无脑放行一切；它模拟真实的失败模式，好�
 
 `OrderService` 为订单处理的每个步骤创建 span，做法与上面支付服务一致。最终得到的 trace 瀑布图展示了完整旅程：`place-order` → `validate-order` → `call-payment-service` → `HTTP POST /payments` →（Payment Service 的各 span）→ `SaveChanges`（EF Core/SQLite）。
 
-{{< figure src="/images/posts/clickhouse/blog-0629-logging-metrics-distributed-tracing-dotnet-otel-clickstack/01-flow.svg" caption="一次下单的三段式链路：Order API 通过 HTTP 调用 Payment Service（traceparent 头携带上下文），两侧各自写 SQLite，三种信号统一经 OTLP/gRPC 送入 ClickStack。" >}}
+![一次下单的三段式链路：Order API 通过 HTTP 调用 Payment Service（traceparent 头携带上下文），两侧各自写 SQLite，三种信号统一经 OTLP/gRPC 送入 ClickStack。](/images/posts/clickhouse/blog-0629-logging-metrics-distributed-tracing-dotnet-otel-clickstack/01-flow.svg)
 
 ## SQLite 与 Entity Framework Core 的数据层 {#database-layer-with-sqlite-and-entity-framework-core}
 

@@ -49,8 +49,7 @@
 
 下图示意这四种信号在事故排查中如何互相引路：
 
-{{< figure src="/images/posts/cncf/1513-telemetry-that-matters-designing-sustainable-high-impact-observability-pipelines/01-signal-mesh.svg"
-    caption="观测网格：RED 指标先指出「哪个服务出问题」，traces 顺着一次请求定位到具体 span，logs 补齐那一刻的文本证据，profiles 解释代码为什么慢——四者靠 trace_id / exemplar / resource 属性互相跳转，而不是四个割裂的标签页。" >}}
+![观测网格：RED 指标先指出「哪个服务出问题」，traces 顺着一次请求定位到具体 span，logs 补齐那一刻的文本证据，profiles 解释代码为什么慢——四者靠 trace_id / exemplar / resource 属性互相跳转，而不是四个割裂的标签页。](/images/posts/cncf/1513-telemetry-that-matters-designing-sustainable-high-impact-observability-pipelines/01-signal-mesh.svg)
 
 ### 平衡天平：零代码 vs 手工插桩
 
@@ -82,8 +81,7 @@
 
 下图把「过度采集 → 流水线削减 → 后端」这条路径与常见的削减手段放在一起：
 
-{{< figure src="/images/posts/cncf/1513-telemetry-that-matters-designing-sustainable-high-impact-observability-pipelines/02-pipeline-reduction.svg"
-    caption="流水线削减：所有信号先进入 Collector receiver，由 processor 依次做采样、打码、基数限流、去重与富化，再经 exporter 发往对应后端；应用侧只负责产出标准化数据，削减规则的变更不需要重新发版。" >}}
+![流水线削减：所有信号先进入 Collector receiver，由 processor 依次做采样、打码、基数限流、去重与富化，再经 exporter 发往对应后端；应用侧只负责产出标准化数据，削减规则的变更不需要重新发版。](/images/posts/cncf/1513-telemetry-that-matters-designing-sustainable-high-impact-observability-pipelines/02-pipeline-reduction.svg)
 
 ### 追踪概率前沿：Agentic 与 AI 驱动的流程
 

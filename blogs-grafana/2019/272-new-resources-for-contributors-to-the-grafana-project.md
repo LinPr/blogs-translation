@@ -27,7 +27,7 @@
 - 新增 `#docs` Slack 频道
 - [Contributing to Documentation](https://github.com/grafana/grafana/blob/master/contribute/documentation.md)
 - [Documentation Style Guide](https://github.com/grafana/grafana/blob/master/contribute/style-guides/documentation-style-guide.md)
-- 常用术语的[术语表](/docs/guides/glossary/?pg=new-resources-for-contributors-to-the-grafana-project&plcmt=in-text)
+- 常用术语的[术语表](https://grafana.com/docs/guides/glossary/?pg=new-resources-for-contributors-to-the-grafana-project&plcmt=in-text)
 
 ## `#docs` Slack 频道
 
@@ -51,7 +51,7 @@
 
 ## 呼叫所有文档爱好者！
 
-任何好产品都需要出色的文档来支撑它的开发者和用户。在 [Grafana 6.0 发布](/blog/2019/02/25/grafana-v6.0-released/?pg=new-resources-for-contributors-to-the-grafana-project&plcmt=in-text)时，UI 做了大幅更新，但文档没有跟上。这导致大量图片、操作演示和细节过时，或者严重碎片化。有很多章节的格式不一致，也和文档站的其他部分不搭。
+任何好产品都需要出色的文档来支撑它的开发者和用户。在 [Grafana 6.0 发布](https://grafana.com/blog/2019/02/25/grafana-v6.0-released/?pg=new-resources-for-contributors-to-the-grafana-project&plcmt=in-text)时，UI 做了大幅更新，但文档没有跟上。这导致大量图片、操作演示和细节过时，或者严重碎片化。有很多章节的格式不一致，也和文档站的其他部分不搭。
 
 去看看 Grafana 文档站，再看一眼 [Grafana Play](http://play.grafana.org)——它是 Grafana 的 demo 版。两者的差异相当明显。
 

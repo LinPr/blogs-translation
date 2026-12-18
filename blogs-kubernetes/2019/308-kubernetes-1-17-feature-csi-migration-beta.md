@@ -41,8 +41,7 @@ Kubernetes 团队为确保存储 API 的稳定性、以及兑现平滑升级体�
 
 下图是迁移前后的结构对比：
 
-{{< figure src="/images/posts/kubernetes/308-kubernetes-1-17-feature-csi-migration-beta/01-migration-architecture.svg"
-    caption="CSI migration 的结构：legacy API 与用户清单保持不变，中间多出一层把请求翻译成 CSI 调用，真正的存储逻辑交给集群外部的 CSI driver。" >}}
+![CSI migration 的结构：legacy API 与用户清单保持不变，中间多出一层把请求翻译成 CSI 调用，真正的存储逻辑交给集群外部的 CSI driver。](/images/posts/kubernetes/308-kubernetes-1-17-feature-csi-migration-beta/01-migration-architecture.svg)
 
 ## 如何试用已有插件的 CSI migration？
 

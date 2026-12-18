@@ -23,7 +23,7 @@
 
 然而实验室数据并未涵盖一个非常重要的测试要素：真实用户体验。现场数据（field data）采集自各种条件下的真实用户，反映你的应用在真实世界中的使用情况。
 
-正因如此，要获得 Web 性能测试的整体性方法，最好的做法是用真实用户监控（RUM）方案采集的现场数据来补充实验室数据。其中一种做法，就是把 [Grafana k6 browser](https://github.com/grafana/xk6-browser) 与 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt) 搭配使用。
+正因如此，要获得 Web 性能测试的整体性方法，最好的做法是用真实用户监控（RUM）方案采集的现场数据来补充实验室数据。其中一种做法，就是把 [Grafana k6 browser](https://github.com/grafana/xk6-browser) 与 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt) 搭配使用。
 
 本文中我们将：
 
@@ -41,7 +41,7 @@
 
 现场数据与 RUM 相关，采集自各种真实世界条件下的真实用户。回到我们的类比，现场数据就像在真实道路上测试车辆性能，比如繁忙的城市街道或高速公路。路况与车流模式必然各不相同，不同的驾驶员处理车辆的方式也不同。
 
-现场数据反映用户如何从不同设备与位置、在不同网络条件下访问站点。这些用户可能使用各种浏览器与连接速度，正如真实道路上的真实驾驶员技能与行为各不相同。现场数据通过在应用中注入一段脚本或一个库来采集。[Grafana Faro](/oss/faro/?pg=the-benefits-of-web-performance-testing-with-grafana-k6-browser-and-grafana-faro&plcmt=in-text) 是一个 Web SDK，你可以配置它自动采集应用所有相关的日志、错误与性能指标。
+现场数据反映用户如何从不同设备与位置、在不同网络条件下访问站点。这些用户可能使用各种浏览器与连接速度，正如真实道路上的真实驾驶员技能与行为各不相同。现场数据通过在应用中注入一段脚本或一个库来采集。[Grafana Faro](https://grafana.com/oss/faro/?pg=the-benefits-of-web-performance-testing-with-grafana-k6-browser-and-grafana-faro&plcmt=in-text) 是一个 Web SDK，你可以配置它自动采集应用所有相关的日志、错误与性能指标。
 
 当你使用基于实验室数据的工具时，Web 性能指标可能与基于现场数据或 RUM 的工具生成的结果不同。用实验室数据你的 Web 性能分数可能很棒，但换成现场数据就不一定 —— 反之亦然。这是因为测试环境与用户行为存在差异，而且如果你完全依赖实验室数据，就没有考虑真实世界条件。
 
@@ -181,9 +181,9 @@ page.close()
 
 ## 下一步
 
-想进一步了解如何用实验室数据与现场数据度量应用的 Web 性能，请查看我们的 [Grafana k6 browser 模块文档](https://k6.io/docs/using-k6-browser/overview/)与 [Grafana Faro 文档](/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt)。你也可以在 YouTube 上观看 [k6 Office Hours #75](https://www.youtube.com/watch?v=NDqmW9kmIy8&list=PLJdv3RhAQXNE1TFXn2pp9h_Ul1q_kJrEZ&index=26)，了解关于把 Faro 与 k6 browser 搭配使用的更多信息。
+想进一步了解如何用实验室数据与现场数据度量应用的 Web 性能，请查看我们的 [Grafana k6 browser 模块文档](https://k6.io/docs/using-k6-browser/overview/)与 [Grafana Faro 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt)。你也可以在 YouTube 上观看 [k6 Office Hours #75](https://www.youtube.com/watch?v=NDqmW9kmIy8&list=PLJdv3RhAQXNE1TFXn2pp9h_Ul1q_kJrEZ&index=26)，了解关于把 Faro 与 k6 browser 搭配使用的更多信息。
 
-*上手 k6 最省事的方式是 Grafana Cloud k6。永久免费套餐包含每月 500 虚拟用户小时的 k6 测试等额度。你也可以用我们的免费套餐开始使用 [Grafana Cloud Frontend Observability](/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) —— 这是我们由 Grafana Faro 驱动的托管式真实用户监控服务。[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*上手 k6 最省事的方式是 Grafana Cloud k6。永久免费套餐包含每月 500 虚拟用户小时的 k6 测试等额度。你也可以用我们的免费套餐开始使用 [Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) —— 这是我们由 Grafana Faro 驱动的托管式真实用户监控服务。[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

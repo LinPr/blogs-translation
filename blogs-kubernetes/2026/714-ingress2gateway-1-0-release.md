@@ -22,7 +22,7 @@ Ingress2Gateway 1.0 既是发布公告，也是一份可以直接照着做的迁
 
 ---
 
-随着 Ingress-NGINX 的[退役](/blog/2025/11/11/ingress-nginx-retirement/)定于 2026 年 3 月，Kubernetes 网络格局正处在一个转折点。对大多数组织来说，问题不再是「要不要」迁移到 [Gateway API](https://gateway-api.sigs.k8s.io/)，而是「怎么」安全地迁移。
+随着 Ingress-NGINX 的[退役](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)定于 2026 年 3 月，Kubernetes 网络格局正处在一个转折点。对大多数组织来说，问题不再是「要不要」迁移到 [Gateway API](https://gateway-api.sigs.k8s.io/)，而是「怎么」安全地迁移。
 
 从 Ingress 迁移到 Gateway API，是 API 设计上的一次根本性转变。Gateway API 提供模块化、可扩展的 API，并对 Kubernetes 原生 RBAC 有强力支持。反过来，Ingress API 很简洁，而像 Ingress-NGINX 这样的实现则通过晦涩的注解、ConfigMap 与 CRD 扩展这个 API。要从 Ingress-NGINX 这类 Ingress 控制器迁走，就得先把该控制器的所有细微之处捕捉下来，再把这些行为映射到 Gateway API——这是一项令人生畏的任务。
 
@@ -48,7 +48,7 @@ Ingress2Gateway 是一个助手，帮助团队有信心地从 Ingress 走向 Gat
 - 用 `ingress2gateway` 把 Ingress 资源翻译成 Gateway API，并应用生成的 manifest
 - 验证 Gateway API 控制器与 Ingress 控制器的行为是否等价
 
-一套全面的测试不仅能在开发阶段抓出 bug，也确保了翻译的正确性——考虑到[那些出人意料的边界情况与意外默认值](/blog/2026/02/27/ingress-nginx-before-you-migrate)，这一点尤其重要，否则你会在生产里才发现它们。
+一套全面的测试不仅能在开发阶段抓出 bug，也确保了翻译的正确性——考虑到[那些出人意料的边界情况与意外默认值](https://kubernetes.io/blog/2026/02/27/ingress-nginx-before-you-migrate)，这一点尤其重要，否则你会在生产里才发现它们。
 
 ### 通知与错误处理
 
@@ -349,7 +349,7 @@ spec:
 
 回头再看整条路径，从那份带 6 条注解的 Ingress 出发，到最终卸载 Ingress 控制器，每一步都是一个可以停下来复核的检查点：
 
-{{< figure src="/images/posts/kubernetes/714-ingress2gateway-1-0-release/01-migration-path.svg" caption="从 Ingress 到 Gateway API 的迁移路径：翻译只是第一步，逐条审阅告警、在开发集群比对行为、再灰度切流量，才是避免生产事故的部分。" >}}
+![从 Ingress 到 Gateway API 的迁移路径：翻译只是第一步，逐条审阅告警、在开发集群比对行为、再灰度切流量，才是避免生产事故的部分。](/images/posts/kubernetes/714-ingress2gateway-1-0-release/01-migration-path.svg)
 
 ## 结论
 

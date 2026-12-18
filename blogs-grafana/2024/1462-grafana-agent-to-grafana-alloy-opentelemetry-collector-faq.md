@@ -17,15 +17,15 @@
 
 ## 导读
 
-当我们在 2020 年首次[推出 Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=grafana-agent-to-grafana-alloy-opentelemetry-collector-faq&plcmt=in-text)时，它是一个宽泛的 OSS 方案，用来解决 Prometheus 日益流行、用例日益复杂之后出现的常见问题。Grafana Agent 的设计目标是灵活、高性能、兼容多个生态 —— 无论最终目的是 Grafana Cloud、自建的 Grafana LGTM Stack（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标），还是传统的 Prometheus server。（全文分 7 个小节展开。）
+当我们在 2020 年首次[推出 Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=grafana-agent-to-grafana-alloy-opentelemetry-collector-faq&plcmt=in-text)时，它是一个宽泛的 OSS 方案，用来解决 Prometheus 日益流行、用例日益复杂之后出现的常见问题。Grafana Agent 的设计目标是灵活、高性能、兼容多个生态 —— 无论最终目的是 Grafana Cloud、自建的 Grafana LGTM Stack（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标），还是传统的 Prometheus server。（全文分 7 个小节展开。）
 
 ---
 
-Grafana Agent 也被证明是与 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 完美的一对 —— 后者是为了解决规模化之后 Prometheus 数据的集中化与长期存储问题而生的。Grafana Agent 成了那套方案的关键部分，主要充当转发器，只需要很小的本地对象存储用于备份与恢复。
+Grafana Agent 也被证明是与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 完美的一对 —— 后者是为了解决规模化之后 Prometheus 数据的集中化与长期存储问题而生的。Grafana Agent 成了那套方案的关键部分，主要充当转发器，只需要很小的本地对象存储用于备份与恢复。
 
 这些年里，我们开发了更多 agent。我们为 Loki 日志推出了 Promtail，为 Kubernetes 特定场景推出了 Grafana Agent Operator。虽然我们喜欢在用户所在的地方去满足他们，但提供太多选项常常让人更难判断该用哪个 agent、哪种部署方式。而且当你整体架构里同时存在两种需求（例如 VM 与 Kubernetes 集群）时，多个独立的二进制意味着你要管理和安装不同的服务。
 
-于是有了 [Grafana Alloy](/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) —— Grafana Agent 的精神继任者。Alloy 是我们新的开源 OpenTelemetry Collector 发行版，100% 兼容 OTLP，并为 OpenTelemetry 与 Prometheus 两种遥测格式提供原生 pipeline，支持 metric、log、trace 与 profile。它做到了你对 Grafana Agent 项目及其他 agent 所期待的一切 —— 而且远不止于此。如果你现在的可观测性栈里正在用 Grafana Agent，我们鼓励你迁移到 Alloy。去读我们的 [Grafana Alloy 发布博客](/blog/2024/04/09/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=grafana-agent-to-grafana-alloy-opentelemetry-collector-faq&plcmt=in-text)了解更多。
+于是有了 [Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt) —— Grafana Agent 的精神继任者。Alloy 是我们新的开源 OpenTelemetry Collector 发行版，100% 兼容 OTLP，并为 OpenTelemetry 与 Prometheus 两种遥测格式提供原生 pipeline，支持 metric、log、trace 与 profile。它做到了你对 Grafana Agent 项目及其他 agent 所期待的一切 —— 而且远不止于此。如果你现在的可观测性栈里正在用 Grafana Agent，我们鼓励你迁移到 Alloy。去读我们的 [Grafana Alloy 发布博客](https://grafana.com/blog/2024/04/09/grafana-alloy-opentelemetry-collector-with-prometheus-pipelines/?pg=grafana-agent-to-grafana-alloy-opentelemetry-collector-faq&plcmt=in-text)了解更多。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -39,29 +39,29 @@ Grafana Agent 与 Grafana Agent Operator 的生命周期终止（End-of-Life，E
 
 ## 2. Grafana Agent 的 Flow mode 会怎样？
 
-随着 Alloy 的发布，Grafana Agent 的 [Flow mode](/docs/agent/latest/flow/?pg=blog&plcmt=body-txt) 也将被弃用。它是这个如今已弃用的 Grafana Agent 的实验性模式，为 Grafana Alloy 打下了基础。它对我们推出新 collector 起了关键作用，我们感谢每一位早期试用、提供反馈、从而帮助塑造 Alloy 发布的人。向 Alloy 的过渡同时也是我们把构成新 collector 的组件进一步简化的机会。在 Grafana Alloy 里，不再是 Flow mode 与 River 概念，你只需与 `.alloy` 文件打交道，使用 Alloy 语法。
+随着 Alloy 的发布，Grafana Agent 的 [Flow mode](https://grafana.com/docs/agent/latest/flow/?pg=blog&plcmt=body-txt) 也将被弃用。它是这个如今已弃用的 Grafana Agent 的实验性模式，为 Grafana Alloy 打下了基础。它对我们推出新 collector 起了关键作用，我们感谢每一位早期试用、提供反馈、从而帮助塑造 Alloy 发布的人。向 Alloy 的过渡同时也是我们把构成新 collector 的组件进一步简化的机会。在 Grafana Alloy 里，不再是 Flow mode 与 River 概念，你只需与 `.alloy` 文件打交道，使用 Alloy 语法。
 
 对于当前的 Flow 用户，我们鼓励你把工作负载迁到 Alloy，过渡之后体验几乎完全一致。你需要下载新的二进制，并把配置搬到新 collector 上，然后就能用上 Grafana Alloy 里最新最好的功能。
 
 ## 3. 上手 Alloy 最好的方式是什么？
 
-注册一个[免费的 Grafana Cloud 账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，然后用我们易用的集成或方案之一完成接入，例如 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 或 [Application Observability](/products/cloud/application-observability/?pg=blog&plcmt=body-txt)。我们为配置这些产品提供了清晰的分步指引，以便利用 Alloy。
+注册一个[免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，然后用我们易用的集成或方案之一完成接入，例如 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 或 [Application Observability](https://grafana.com/products/cloud/application-observability/?pg=blog&plcmt=body-txt)。我们为配置这些产品提供了清晰的分步指引，以便利用 Alloy。
 
 ## 4. 我怎么从 Agent 及其他 Grafana 工具迁到 Alloy？
 
 如果你目前在用 Grafana 的工具，例如 Grafana Agent 或 Grafana Agent Operator，我们提供了按用例分类的转换器与工具，帮你迁到 Grafana Alloy。
 
-- [从 Operator 迁移](/docs/alloy/latest/tasks/migrate/from-operator/?pg=blog&plcmt=body-txt)
-- [从 Prometheus 迁移](/docs/alloy/latest/tasks/migrate/from-prometheus/?pg=blog&plcmt=body-txt)
-- [从 Promtail 迁移](/docs/alloy/latest/tasks/migrate/from-promtail/?pg=blog&plcmt=body-txt)
-- [从 Grafana Agent Static 迁移](/docs/alloy/latest/tasks/migrate/from-static/?pg=blog&plcmt=body-txt)
-- [从 Grafana Agent Flow 迁移](/docs/alloy/latest/tasks/migrate/from-flow/?pg=blog&plcmt=body-txt)
+- [从 Operator 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-operator/?pg=blog&plcmt=body-txt)
+- [从 Prometheus 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-prometheus/?pg=blog&plcmt=body-txt)
+- [从 Promtail 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-promtail/?pg=blog&plcmt=body-txt)
+- [从 Grafana Agent Static 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-static/?pg=blog&plcmt=body-txt)
+- [从 Grafana Agent Flow 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-flow/?pg=blog&plcmt=body-txt)
 
 ## 5. 我怎么从已有的工具（比如原版 OpenTelemetry Collector）迁移？
 
 这个也有转换器和指南！
 
-- [从 OpenTelemetry Collector 迁移](/docs/alloy/latest/tasks/migrate/from-otelcol/?pg=blog&plcmt=body-txt)
+- [从 OpenTelemetry Collector 迁移](https://grafana.com/docs/alloy/latest/tasks/migrate/from-otelcol/?pg=blog&plcmt=body-txt)
 
 ## 6. 我还能用 OpenTelemetry Collector 向 Grafana Cloud 发送数据吗？
 
@@ -110,7 +110,7 @@ Grafana Agent 与 Grafana Agent Operator 的生命周期终止（End-of-Life，E
 
 我们很乐意听到社区更多的声音！如果你对 Grafana Alloy 有疑问或反馈，请在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-agent-to-grafana-alloy-opentelemetry-collector-faq&plcmt=in-text) 的 #alloy 频道找团队，或者看看 [GitHub 上的 Grafana Alloy](https://github.com/grafana/alloy/)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

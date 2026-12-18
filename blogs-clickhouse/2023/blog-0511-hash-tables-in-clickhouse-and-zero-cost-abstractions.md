@@ -159,7 +159,7 @@ Google Flat Hash Map 用的就是这个方法。它的主要缺点是必须让�
 |   Abseil HashMap   | 0.307s      |
 | std::unordered_map | 0.466s      |
 
-{{< figure src="/images/posts/clickhouse/blog-0511-hash-tables-in-clickhouse-and-zero-cost-abstractions/01-flow.svg" caption="哈希表的三层设计决策：哈希函数决定 CPU 成本、冲突解决方式决定缓存局部性（链地址法 vs 开放寻址）、扩容策略决定取模能否退化成位移；三者叠加决定了最终的查找吞吐。" >}}
+![哈希表的三层设计决策：哈希函数决定 CPU 成本、冲突解决方式决定缓存局部性（链地址法 vs 开放寻址）、扩容策略决定取模能否退化成位移；三者叠加决定了最终的查找吞吐。](/images/posts/clickhouse/blog-0511-hash-tables-in-clickhouse-and-zero-cost-abstractions/01-flow.svg)
 
 ## C++ 哈希表设计
 

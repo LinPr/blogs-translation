@@ -41,7 +41,7 @@ OpenSSL 的 SSL 协议库依赖实现密码学函数的 libcrypto。很长一段
 
 对于云上部署，理想场景是让这些模块随容器负载一起分发。负载会被调度到一个能提供该模块所需底层硬件的节点上。另一方面，无论加密加速硬件是否存在，负载都应当以相同方式运行、且不需要修改代码。OpenSSL 动态 engine 正是为此而生。下面的图 1 以一个典型的 Ingress controller 容器为例，说明了这两种场景。标准容器与启用了加密硬件 engine 的容器之间的差异，集中在硬件适配库、engine 模块与若干配置项上。值得指出的是，这些配置变化并不必然要求另做一个容器版本，因为这些配置可以通过例如 ConfigMap 来管理。
 
-{{< figure src="/images/posts/kubernetes/280-hardware-accelerated-ssl-tls-termination-in-ingress-controllers-using-kubernetes-device-plugins-and-runtimeclass/01-compare.svg" caption="同一套镜像的两个版本：右侧仅多出硬件适配库与 OpenSSL engine 模块，以及指向 qat 的配置项，业务代码不变。" >}}
+![同一套镜像的两个版本：右侧仅多出硬件适配库与 OpenSSL engine 模块，以及指向 qat 的配置项，业务代码不变。](/images/posts/kubernetes/280-hardware-accelerated-ssl-tls-termination-in-ingress-controllers-using-kubernetes-device-plugins-and-runtimeclass/01-compare.svg)
 
 ## 硬件资源与隔离
 
@@ -70,7 +70,7 @@ OCI 兼容的 [Kata Containers 运行时](https://katacontainers.io/)为负载�
 
 图 2 展示了前面描述的容器 A 的完整搭建。
 
-{{< figure src="/images/posts/kubernetes/280-hardware-accelerated-ssl-tls-termination-in-ingress-controllers-using-kubernetes-device-plugins-and-runtimeclass/02-topology.svg" caption="调度侧由 device plugin 向 kubelet 注册 qat.intel.com 资源，运行侧由 Kata VM 把 vfio 设备 passthrough 进容器，OpenSSL 再通过 QAT engine 调用硬件。" >}}
+![调度侧由 device plugin 向 kubelet 注册 qat.intel.com 资源，运行侧由 Kata VM 把 vfio 设备 passthrough 进容器，OpenSSL 再通过 QAT engine 调用硬件。](/images/posts/kubernetes/280-hardware-accelerated-ssl-tls-termination-in-ingress-controllers-using-kubernetes-device-plugins-and-runtimeclass/02-topology.svg)
 
 ## 参考搭建
 

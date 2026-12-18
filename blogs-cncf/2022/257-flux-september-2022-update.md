@@ -55,8 +55,7 @@
 
 本月的多数特性都落在这条链路的某一环上：OCI 支持改变了第一环的来源，Class 类型的前置调和改变了最后一环的顺序。
 
-{{< figure src="/images/posts/cncf/257-flux-september-2022-update/01-reconcile.svg"
-    caption="Flux 调和链路：source-controller 在拉取 OCI artifact 时用 Cosign 校验签名，kustomize/helm 控制器把期望状态渲染后应用，ClusterClass 等 Class 类型在专门阶段先于引用它们的资源调和。" >}}
+![Flux 调和链路：source-controller 在拉取 OCI artifact 时用 Cosign 校验签名，kustomize/helm 控制器把期望状态渲染后应用，ClusterClass 等 Class 类型在专门阶段先于引用它们的资源调和。](/images/posts/cncf/257-flux-september-2022-update/01-reconcile.svg)
 
 关于 OCI 与 Cosign 支持的更多信息，见 [Flux 文档](https://fluxcd.io/docs/cheatsheets/oci-artifacts/#signing-and-verification)。
 

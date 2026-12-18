@@ -20,7 +20,7 @@
 
 ---
 
-刚推了一个新版本！v1.5.3 现在可以[下载](/get?pg=grafana-1-5-3-released&plcmt=in-text)。这次没有大的新功能，只是一批小改进和 bug 修复。最近一直在忙做这个新站点，实在没时间做大功能。
+刚推了一个新版本！v1.5.3 现在可以[下载](https://grafana.com/get?pg=grafana-1-5-3-released&plcmt=in-text)。这次没有大的新功能，只是一批小改进和 bug 修复。最近一直在忙做这个新站点，实在没时间做大功能。
 
 这个版本里比较值得一提的新东西是错误检查器（error inspector）。现在遇到 `"Oops! Graphite HTTP Request Error"` 横幅时，你还会看到一个 **view details** 链接，点开就进入检查器。
 
@@ -38,7 +38,7 @@ Response tab 用 iframe 展示 graphite 返回的完整 HTTP 响应。想拿到�
 
 ---
 
-{{< figure src="/images/posts/grafana/001-grafana-1-5-3-released/01-error-inspector.svg" caption="Graphite 查询失败的链路：面板直接 GET `/render`，graphite-web 返回 500 后，1.5.3 把请求与原始响应体一起摊进 error inspector。" >}}
+![Graphite 查询失败的链路：面板直接 GET `/render`，graphite-web 返回 500 后，1.5.3 把请求与原始响应体一起摊进 error inspector。](/images/posts/grafana/001-grafana-1-5-3-released/01-error-inspector.svg)
 
 ## 总结
 

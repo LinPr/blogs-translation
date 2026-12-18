@@ -407,8 +407,7 @@ valueFrom:
 
 最后 9 行定义了 `{YOUR_DB_PASSWORD}` 对应的 secret，在你第一次应用这份 manifest 之后就可以删掉，因为它只在初始化时使用。
 
-{{< figure src="/images/posts/cncf/898-build-an-api-in-next-js-and-deploy-with-rancher/01-request-path.svg"
-    caption="请求路径上有五个环节：ngrok 边缘负责公网入口与隧道，Ingress Controller 按 host 匹配规则，Service 把 80 端口转到 Pod 的 3000 端口，最后才落到 Route Handler。" >}}
+![请求路径上有五个环节：ngrok 边缘负责公网入口与隧道，Ingress Controller 按 host 匹配规则，Service 把 80 端口转到 Pod 的 3000 端口，最后才落到 Route Handler。](/images/posts/cncf/898-build-an-api-in-next-js-and-deploy-with-rancher/01-request-path.svg)
 
 ### 通过 ngrok ingress 向你的 API 发送请求
 

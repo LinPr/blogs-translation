@@ -53,7 +53,7 @@ v3.7.0 中最重要的改动包括：
 
 在协同发布中，RangeStream 特性将通过开启 `EtcdRangeStream` feature gate，提供给运行即将到来的 Kubernetes v1.37 的用户。这种提前且有计划的采纳之所以可行，得益于 2023 年 etcd 与 Kubernetes 开发的合并。
 
-{{< figure src="/images/posts/kubernetes/746-announcing-etcd-3.7/01-rangestream.svg" caption="RangeStream 前后的大结果集读取路径：v3.6 及更早由服务端把整个结果集缓冲完再一次性发送，客户端也要全量收下；v3.7 改成按 chunk 边读边发、客户端逐个消费，峰值内存从「结果集大小」降到「单个 chunk 大小」。" >}}
+![RangeStream 前后的大结果集读取路径：v3.6 及更早由服务端把整个结果集缓冲完再一次性发送，客户端也要全量收下；v3.7 改成按 chunk 边读边发、客户端逐个消费，峰值内存从「结果集大小」降到「单个 chunk 大小」。](/images/posts/kubernetes/746-announcing-etcd-3.7/01-rangestream.svg)
 
 > 💡 **译注**：为什么「分块」比「一次发完」重要？etcd 的 Range 请求在服务端要从 bbolt 把匹配的 key-value 全读出来、序列化成一个巨大的 gRPC 响应，客户端还得一次性反序列化到内存。结果集一旦到百万级，服务端和客户端的内存峰值同时被这一个请求拉满，而这个请求本身还占着 gRPC 的并发额度——延迟抖动会扩散到同节点的其他请求。RangeStream 把这份内存压力切成可控的小块，代价是调用方必须按流式接口写代码。`EtcdRangeStream` 这个 feature gate 的存在也意味着：升级后行为不会自动改变，需要显式开启。
 

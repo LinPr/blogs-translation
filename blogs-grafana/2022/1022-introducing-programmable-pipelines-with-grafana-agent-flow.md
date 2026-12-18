@@ -23,13 +23,13 @@ Grafana Agent 已经用一套二进制统一了 metrics、logs、traces 的采�
 
 Grafana [Agent 团队](https://github.com/grafana/agent/blob/main/MAINTAINERS.md)很高兴地宣布 Grafana Agent Flow——在今天发布的 Grafana Agent [v0.28.0](https://github.com/grafana/agent/releases/tag/v0.28.0) 中，这是我们最新的实验性特性。
 
-Flow 是一种更简单、也更强大的方式来配置、运行和调试 [Grafana Agent](/docs/agent/latest/)。**🎉**
+Flow 是一种更简单、也更强大的方式来配置、运行和调试 [Grafana Agent](https://grafana.com/docs/agent/latest/)。**🎉**
 
 ## 为什么要做 Grafana Agent Flow
 
 Grafana Agent 是一个遥测采集器，针对 Grafana LGTM（Loki、Grafana、Tempo、Mimir）技术栈做了优化。
 
-Grafana Agent 最初发布时，运作方式类似 Prometheus，但只把抓取（scrape）与 `remote_write` 相关的那部分功能单独拎了出来。之后，Agent 通过内嵌 Promtail 和 OpenTelemetry Collector，分别扩展出对日志与链路追踪的支持。它也是今天 [Prometheus Agent](/blog/2021/11/16/why-we-created-a-prometheus-agent-mode-from-the-grafana-agent/) 的前身。
+Grafana Agent 最初发布时，运作方式类似 Prometheus，但只把抓取（scrape）与 `remote_write` 相关的那部分功能单独拎了出来。之后，Agent 通过内嵌 Promtail 和 OpenTelemetry Collector，分别扩展出对日志与链路追踪的支持。它也是今天 [Prometheus Agent](https://grafana.com/blog/2021/11/16/why-we-created-a-prometheus-agent-mode-from-the-grafana-agent/) 的前身。
 
 Grafana Agent 在「把所有遥测信号统一到一处采集」这件事上是成功的，还加上了实用的扩缩容机制和通用集成。但 Agent 团队想提供一种更连贯的用户体验，让它和用户心里「搭建遥测流水线」的心智模型对得上。
 
@@ -101,8 +101,7 @@ prometheus.remote_write "default" {
 
 组件串联后的样子如下：
 
-{{< figure src="/images/posts/grafana/1022-introducing-programmable-pipelines-with-grafana-agent-flow/01-components.svg"
-    caption="三个 Flow 组件串成一条 metrics 管道：node_exporter 导出 targets，scrape 消费 targets 并 forward_to 远端写入组件。" >}}
+![三个 Flow 组件串成一条 metrics 管道：node_exporter 导出 targets，scrape 消费 targets 并 forward_to 远端写入组件。](/images/posts/grafana/1022-introducing-programmable-pipelines-with-grafana-agent-flow/01-components.svg)
 
 下面来细看它是怎么运作的。
 
@@ -142,8 +141,7 @@ prometheus.scrape "my_scrape_job" {
 
 从配置文件到组件运行，中间的分层与职责如下：
 
-{{< figure src="/images/posts/grafana/1022-introducing-programmable-pipelines-with-grafana-agent-flow/02-controller-layers.svg"
-    caption="Flow 的内部分层：River 配置被解析成组件，按依赖排成 DAG，由 component controller 调度并事件驱动地重算 arguments/exports，最终驱动各组件子系统。" >}}
+![Flow 的内部分层：River 配置被解析成组件，按依赖排成 DAG，由 component controller 调度并事件驱动地重算 arguments/exports，最终驱动各组件子系统。](/images/posts/grafana/1022-introducing-programmable-pipelines-with-grafana-agent-flow/02-controller-layers.svg)
 
 例如，我们可以修改 `prometheus.remote_write` 组件的定义，让它用一个新组件从文件里读取密码（`local.file.token.content`）：
 
@@ -192,7 +190,7 @@ $ ./agent run example.river
 
 作为一个实验性特性，当前的 proof of concept 只包含 Prometheus metrics 流水线；对日志与链路追踪的支持正在路上。我们相信 Flow 能成为更强大的 Grafana Agent 的基础，值得期待的东西很多。请放心，我们会继续维护并改进当前的「静态」Agent 体验，它仍是默认模式。
 
-我们准备了一系列 [Grafana Agent Flow 教程](/docs/agent/latest/flow/tutorials/)，供你逐步上手。你可能还想翻阅详尽的 [Grafana Agent Flow 文档](/docs/agent/next/flow/)，或者直接看[配置语言参考](/docs/agent/latest/flow/config-language/)，以获得更完整的全貌。
+我们准备了一系列 [Grafana Agent Flow 教程](https://grafana.com/docs/agent/latest/flow/tutorials/)，供你逐步上手。你可能还想翻阅详尽的 [Grafana Agent Flow 文档](https://grafana.com/docs/agent/next/flow/)，或者直接看[配置语言参考](https://grafana.com/docs/agent/latest/flow/config-language/)，以获得更完整的全貌。
 
 作为 Grafana「big tent」理念的一部分，OpenTelemetry Collector 组件也[即将到来](https://github.com/grafana/agent/issues/2213)，让用户能在 Prometheus 与 OpenTelemetry Collector 两个生态之间无缝衔接。
 
@@ -204,7 +202,7 @@ $ ./agent run example.river
 
 你也可以在专设的 [Grafana Agent Flow 反馈](https://github.com/grafana/agent/discussions/1969) GitHub discussion 里告诉我们你的想法。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在就可以注册，获得 14 天 Grafana Cloud Pro 免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、链路追踪和用户数，长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在就可以注册，获得 14 天 Grafana Cloud Pro 免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、链路追踪和用户数，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ## 总结
 

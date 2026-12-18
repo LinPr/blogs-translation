@@ -199,7 +199,7 @@ tempo:
 
 对于一个 span 吞吐量很高的系统，100% 的 span 都存下来并不现实，所以把 batching、队列和重试逻辑调到匹配你自己的网络用量，对有效的 tracing 至关重要。
 
-{{< figure src="/images/posts/grafana/545-tracing-with-the-grafana-cloud-agent-and-grafana-tempo/01-span-pipeline.svg" caption="Agent 里一份 tempo config 的组成：receiver 收 span，attributes 与 scrape_configs 补标签，batch 攒批，remote_write 以 OTLP 发出——最后一段才是决定「发不发得出去」的地方。" >}}
+![Agent 里一份 tempo config 的组成：receiver 收 span，attributes 与 scrape_configs 补标签，batch 攒批，remote_write 以 OTLP 发出——最后一段才是决定「发不发得出去」的地方。](/images/posts/grafana/545-tracing-with-the-grafana-cloud-agent-and-grafana-tempo/01-span-pipeline.svg)
 
 > 💡 **译注**：为什么说「丢 span 往往比无限重试更好」？trace 的定位是排障样本，不是账本——少一批 span 只是采样率下降，而队列积压会把整个 Agent 的内存吃光，连带 metrics 和 logs 一起停摆。所以 `max_elapsed_time` 应当按「能接受多久的延迟」来定，而不是按「一条都不能丢」来定。
 

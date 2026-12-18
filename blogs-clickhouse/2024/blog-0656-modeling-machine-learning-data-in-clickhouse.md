@@ -65,7 +65,7 @@
 
 下图把这五步在 ClickHouse 里对应的表与算子连成一条链路——每一段箭头都是一次 `INSERT INTO SELECT`，产物是下一段的输入：
 
-{{< figure src="/images/posts/clickhouse/blog-0656-modeling-machine-learning-data-in-clickhouse/01-flow.svg" caption="离线特征存储的五步数据流：原始事件先收窄成特征子集表，再按需生成特征表，用 ASOF JOIN 拼成模型表，最后按固定比例切成训练与测试集。" >}}
+![离线特征存储的五步数据流：原始事件先收窄成特征子集表，再按需生成特征表，用 ASOF JOIN 拼成模型表，最后按固定比例切成训练与测试集。](/images/posts/clickhouse/blog-0656-modeling-machine-learning-data-in-clickhouse/01-flow.svg)
 
 
 下面我们逐项展开，并提出一种能充分利用 ClickHouse 特性的灵活方案，让用户可以高效迭代。

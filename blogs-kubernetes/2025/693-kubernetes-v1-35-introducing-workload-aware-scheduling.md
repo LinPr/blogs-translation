@@ -87,8 +87,7 @@ spec:
 
 下图示意这条调度路径：
 
-{{< figure src="/images/posts/kubernetes/693-kubernetes-v1-35-introducing-workload-aware-scheduling/01-gang-path.svg"
-    caption="gang 的关键是 Permit 关口：Pod 已经算好落点但先不绑定，等整组都凑齐才一次性放行，否则在 5 分钟超时后整组回退。" >}}
+![gang 的关键是 Permit 关口：Pod 已经算好落点但先不绑定，等整组都凑齐才一次性放行，否则在 5 分钟超时后整组回退。](/images/posts/kubernetes/693-kubernetes-v1-35-introducing-workload-aware-scheduling/01-gang-path.svg)
 
 我们想指出：虽然这只是第一个实现，但 Kubernetes 项目坚定地打算在未来版本中改进和扩展 gang scheduling 算法。我们希望能带来的收益包括：为整个 gang 提供单周期（single-cycle）调度阶段、workload 级抢占等等，从而朝北星目标迈进。
 
@@ -106,14 +105,14 @@ Opportunistic batching 在特定条件下才生效。`kube-scheduler` 用来寻�
 
 注意，你可能需要检查 `kube-scheduler` 的配置，确保它没有在隐式地为你的工作负载关闭 batching。
 
-关于限制条件的更多细节，参见[文档](/docs/concepts/scheduling-eviction/scheduler-perf-tuning/#enabling-opportunistic-batching)。
+关于限制条件的更多细节，参见[文档](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduler-perf-tuning/#enabling-opportunistic-batching)。
 
 ## 北星愿景
 
 项目有一个宏大的目标：交付 workload aware scheduling。这些新 API 和调度增强只是第一步。在不远的将来，这项工作旨在解决：
 
 - 引入工作负载调度阶段（workload scheduling phase）
-- 改进对多节点 [DRA](/docs/concepts/resource-management/dynamic-resource-allocation/) 和拓扑感知调度的支持
+- 改进对多节点 [DRA](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/) 和拓扑感知调度的支持
 - workload 级抢占
 - 改善调度与自动扩缩之间的集成
 - 改善与外部工作负载调度器的交互
@@ -126,9 +125,9 @@ Opportunistic batching 在特定条件下才生效。`kube-scheduler` 用来寻�
 
 要试用 workload aware scheduling 的改进：
 
-- Workload API：在 `kube-apiserver` 和 `kube-scheduler` 上开启 [`GenericWorkload`](/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控，并确保 `scheduling.k8s.io/v1alpha1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")已启用。
-- Gang scheduling：在 `kube-scheduler` 上开启 [`GangScheduling`](/docs/reference/command-line-tools-reference/feature-gates/#GangScheduling) 特性门控（需要先启用 Workload API）。
-- Opportunistic batching：作为 Beta 特性，它在 v1.35 中默认开启。如有需要，可以用 `kube-scheduler` 上的 [`OpportunisticBatching`](/docs/reference/command-line-tools-reference/feature-gates/#OpportunisticBatching) 特性门控关闭它。
+- Workload API：在 `kube-apiserver` 和 `kube-scheduler` 上开启 [`GenericWorkload`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控，并确保 `scheduling.k8s.io/v1alpha1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")已启用。
+- Gang scheduling：在 `kube-scheduler` 上开启 [`GangScheduling`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#GangScheduling) 特性门控（需要先启用 Workload API）。
+- Opportunistic batching：作为 Beta 特性，它在 v1.35 中默认开启。如有需要，可以用 `kube-scheduler` 上的 [`OpportunisticBatching`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#OpportunisticBatching) 特性门控关闭它。
 
 我们鼓励你在测试集群中试用 workload aware scheduling，并分享体验，帮助塑造 Kubernetes 调度的未来。你可以通过以下方式反馈：
 

@@ -21,11 +21,11 @@ Grafana 是一个丰富的数据可视化平台，让你完全掌控数据该怎
 
 ---
 
-多年来，跨站脚本（XSS）一直位居最常见的 Web 应用安全漏洞之列。其中一个主要原因很简单——XSS 是个难解的问题，尤其当应用需要接受用户提供的数据、有时甚至是 HTML 时就更是如此。Grafana 在 [XSS 漏洞方面有一些历史](https://github.com/grafana/bugbounty/security/advisories/GHSA-qrrg-gw7w-vp76)，这在预料之中，因为它[支持太多第三方插件](/grafana/plugins/?pg=blog&plcmt=body-txt)，其中一些插件允许在面板里使用任意 HTML。
+多年来，跨站脚本（XSS）一直位居最常见的 Web 应用安全漏洞之列。其中一个主要原因很简单——XSS 是个难解的问题，尤其当应用需要接受用户提供的数据、有时甚至是 HTML 时就更是如此。Grafana 在 [XSS 漏洞方面有一些历史](https://github.com/grafana/bugbounty/security/advisories/GHSA-qrrg-gw7w-vp76)，这在预料之中，因为它[支持太多第三方插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)，其中一些插件允许在面板里使用任意 HTML。
 
 过去，我们通过严格的内容安全策略（CSP）以及严格的 HTML 净化（sanitize）来缓解 Grafana 中的 XSS 漏洞，但仍有一类 XSS 能绕过这些防护：DOM XSS。
 
-为解决这个问题，我们为自托管的 [Grafana 10](/grafana/download/10.0.0?pg=blog&plcmt=body-txt) 实例实现了 [Trusted Types](https://github.com/w3c/trusted-types/blob/main/explainer.md)，作为一个实验性特性。本文会讲清 Trusted Types 是什么、我们为什么决定采用它，以及我们如何在 Grafana 中实现它。我们还会走过一些遇到的挑战，并给出一些建议——万一你也想在自己的安全框架里做类似的事。
+为解决这个问题，我们为自托管的 [Grafana 10](https://grafana.com/grafana/download/10.0.0?pg=blog&plcmt=body-txt) 实例实现了 [Trusted Types](https://github.com/w3c/trusted-types/blob/main/explainer.md)，作为一个实验性特性。本文会讲清 Trusted Types 是什么、我们为什么决定采用它，以及我们如何在 Grafana 中实现它。我们还会走过一些遇到的挑战，并给出一些建议——万一你也想在自己的安全框架里做类似的事。
 
 ## 什么是 DOM XSS？
 
@@ -150,13 +150,13 @@ TrustedScript 是一个接口，当传入注入汇时，它能执行由字符串
 
 ## 度量 Grafana 中 Trusted Types 的有效性
 
-实现 Trusted Types 时，我们想找到一种方式来验证我们的实现是否足够。我们使用的一种方法是禁用所有 [HTML 净化](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#disable_sanitize_html)——这基本上让 Grafana 在设计上就易受 XSS 攻击。然后我们启用 CSP 与 Trusted Types，用一个注入了各种 [XSS payload](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet) 的 Text 面板，看 XSS 是否仍然可行。
+实现 Trusted Types 时，我们想找到一种方式来验证我们的实现是否足够。我们使用的一种方法是禁用所有 [HTML 净化](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#disable_sanitize_html)——这基本上让 Grafana 在设计上就易受 XSS 攻击。然后我们启用 CSP 与 Trusted Types，用一个注入了各种 [XSS payload](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet) 的 Text 面板，看 XSS 是否仍然可行。
 
 下面你会看到，事件处理器被标准 CSP 阻断了，但 script 标签仍被执行。
 
 当 Trusted Types 生效时，script 标签会被编码，不会执行 JavaScript。
 
-我们使用的第二种方法是度量这个实现有多有效。我们还针对历史漏洞做了测试，确保我们的实现有效。在应用 CSP 与 Trusted Types 之后，我们没能利用任何[历史 XSS 漏洞](/security/security-advisories/?pg=blog&plcmt=body-txt)。
+我们使用的第二种方法是度量这个实现有多有效。我们还针对历史漏洞做了测试，确保我们的实现有效。在应用 CSP 与 Trusted Types 之后，我们没能利用任何[历史 XSS 漏洞](https://grafana.com/security/security-advisories/?pg=blog&plcmt=body-txt)。
 
 *（注：关于 Grafana OnCall 和 Grafana Incident 相关的 JavaScript 链接，你可以分别在[这里](https://github.com/grafana/oncall-private/issues/1656)和[这里](https://github.com/grafana/incident/issues/2775)找到所开的 issue。）*
 

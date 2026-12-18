@@ -161,7 +161,7 @@ end
 
 所以当所有机制都失败时，控制平面仍然会提升。我们是故意这样设计的：设计是 fail-open，而且仓库里有一个测试把这个行为钉住了。更严格的设计会在没有任何栅栏成功时给人发告警，数据库则在有人处理之前处于无主状态。在这个取舍里，我们选了可用性。
 
-{{< figure src="/images/posts/clickhouse/blog-0478-fencing-a-postgres-primary-that-might-still-be-alive/01-flow.svg" caption="lockout 阶段：控制平面为每种可用机制各起一个子任务并行执行，谁先成功谁算数——三种环境的差别只在被调用的那一层（宿主机 ssh、EC2 API、GCP Compute API），状态机代码是同一份。" >}}
+![lockout 阶段：控制平面为每种可用机制各起一个子任务并行执行，谁先成功谁算数——三种环境的差别只在被调用的那一层（宿主机 ssh、EC2 API、GCP Compute API），状态机代码是同一份。](/images/posts/clickhouse/blog-0478-fencing-a-postgres-primary-that-might-still-be-alive/01-flow.svg)
 
 > 💡 **译注**：fail-open 在这里的含义不是「忽略风险」，而是把风险控制在「可能脑裂」而不是「必然长时间不可用」。注意日志里那个细节：`detach_nic` 成功的那一刻，旧 VM 其实正在经历 ACPI 电源键断电（`will power off in 5 sec`），也就是说它本来就是垂死的——栅栏的收益在于把「不确定它死没死」变成「确定它碰不到网络」。反过来，如果你的业务不能容忍任何双写，就得把这里换成 fail-closed，并接受「没有栅栏成功就永远没有主库」的后果。
 

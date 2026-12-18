@@ -85,8 +85,7 @@ libbpf: prog 'sys_enter': relo #3: patched insn #22 (ALU/ALU64) imm 16 -> 16
 
 下图展示录制阶段的数据流：
 
-{{< figure src="/images/posts/kubernetes/517-seccomp-profiles-edge/01-record.svg"
-    caption="spoc record 用 sys_enter tracepoint 做全局观测，再按 mount namespace 把事件归到目标进程，最后补上 OCI runtime 必需的 base syscalls 并落盘。" >}}
+![spoc record 用 sys_enter tracepoint 做全局观测，再按 mount namespace 把事件归到目标进程，最后补上 OCI runtime 必需的 base syscalls 并落盘。](/images/posts/kubernetes/517-seccomp-profiles-edge/01-record.svg)
 
 生成的 profile 现在位于 `/tmp/profile.yaml`，默认位置可以用 `--output-file value`/`-o` 参数修改：
 
@@ -212,8 +211,7 @@ main.main()
 
 下图把这个调试流程收成一个闭环：
 
-{{< figure src="/images/posts/kubernetes/517-seccomp-profiles-edge/02-run-loop.svg"
-    caption="ERRNO 与 LOG 两种默认动作的差别：前者只告诉你「不允许」，后者把被拦的 syscall 名字写进审计日志，再由 log enricher 读出，于是「改哪里」变成可推导的。" >}}
+![ERRNO 与 LOG 两种默认动作的差别：前者只告诉你「不允许」，后者把被拦的 syscall 名字写进审计日志，再由 log enricher 读出，于是「改哪里」变成可推导的。](/images/posts/kubernetes/517-seccomp-profiles-edge/02-run-loop.svg)
 
 > 💡 **译注**：为什么默认动作选 ERRNO 还是冒烟测试里的 LOG 决定了调试体验？seccomp 的默认动作对未在允许列表中的系统调用生效，`SCMP_ACT_ERRNO` 让它直接返回 EPERM——应用只能看到「没权限」，而这个错误在 Go 里会被翻译成一个泛化的 panic，与真正的权限问题、文件系统问题混在一起难以区分。`SCMP_ACT_LOG` 则让调用照常放行（或按规则继续），只往审计子系统写一条记录；代价是每次命中都要落一条审计事件，这既是性能负担，也意味着「本该被拒绝的调用真的被执行了」，所以只适合在受控环境里做诊断。
 

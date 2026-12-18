@@ -97,8 +97,7 @@ Section 变量解决的是仪表盘**内部**的作用域问题。而一直呼�
 
 下图示意四级作用域与就近覆盖的关系：
 
-{{< figure src="/images/posts/grafana/2049-whats-new-with-grafana-variables-less-clutter-easier-reuse-across-dashboards-and-more/01-scope-precedence.svg"
-    caption="四级变量作用域：Global / Folder 由独立的 Variable 资源承载，Dashboard / Section 存在仪表盘 v2 schema 里；解析时由内向外，最近的定义胜出。" >}}
+![四级变量作用域：Global / Folder 由独立的 Variable 资源承载，Dashboard / Section 存在仪表盘 v2 schema 里；解析时由内向外，最近的定义胜出。](/images/posts/grafana/2049-whats-new-with-grafana-variables-less-clutter-easier-reuse-across-dashboards-and-more/01-scope-precedence.svg)
 
 ### 以代码方式管理跨仪表盘变量
 

@@ -24,9 +24,9 @@
 
 我们为 [Metrictank](https://github.com/grafana/metrictank/)——我们的大规模 Graphite 方案——正在推进的主要项目之一，就是 meta tags 特性。这个项目去年启动，目标是几个月后发布。
 
-很多人没意识到，[Graphite 支持标签](/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/)已经一年多了。Metrictank 的使命是提供一个更具扩展性的 Graphite 版本，所以引入 meta tags 是顺理成章的下一步。
+很多人没意识到，[Graphite 支持标签](https://grafana.com/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/)已经一年多了。Metrictank 的使命是提供一个更具扩展性的 Graphite 版本，所以引入 meta tags 是顺理成章的下一步。
 
-meta tags 特性由 Bloomberg 赞助，它是 [Metrictank 规模最大的用户之一](/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，监控着数万台主机，每个 Metrictank 实例的索引里有 400 万条 series。
+meta tags 特性由 Bloomberg 赞助，它是 [Metrictank 规模最大的用户之一](https://grafana.com/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，监控着数万台主机，每个 Metrictank 实例的索引里有 400 万条 series。
 
 ## 问题
 
@@ -52,7 +52,7 @@ Bloomberg 团队希望给指标打上大量标签——比如机房、主机操�
 
 Metrictank 的常规标签是 intrinsic，而 meta tags 是 extrinsic，因为它们与指标身份并不紧耦合。你可以改动它们，但你处理的仍是同一批指标。
 
-## 与 [Prometheus](/oss/prometheus/) series joining 的对比
+## 与 [Prometheus](https://grafana.com/oss/prometheus/) series joining 的对比
 
 meta tags 的功能，与 Prometheus 里通过 series joining 能达到的效果类似。要在 Prometheus 里加标签，你必须让单独的 series 来声明这些额外标签。举例来说，你会有一条带 host 值的 series，然后另有一条为该主机打上某个机房和操作系统的 series。
 
@@ -66,7 +66,7 @@ meta tags 的功能，与 Prometheus 里通过 series joining 能达到的效果
 
 在 meta tags 项目里，我们新增了另一组 postings list，把 meta tag 的 key/value 关联到"metarecord"。一条 meta record 定义了应当追加哪些标签（meta tags），以及作用于哪个查询表达式。这样，命中 meta tag 的查询模式可以复用同一套查询执行系统，只是多一个步骤。（先在 meta tag 的 postings list 上执行查询，再拿它对应的标签查询——连同剩余作用在常规标签上的查询组件——去常规 postings list 上解析指标元数据。）
 
-{{< figure src="/images/posts/grafana/168-metrictank-meta-tags/01-flow.svg" caption="带 meta tag 的查询求值多了一步：先在 meta postings list 上解析出 metarecord，再用它给出的标签表达式回到常规 postings list 解析指标，最后把 meta tag 当作普通标签补进返回结果。" >}}
+![带 meta tag 的查询求值多了一步：先在 meta postings list 上解析出 metarecord，再用它给出的标签表达式回到常规 postings list 解析指标，最后把 meta tag 当作普通标签补进返回结果。](/images/posts/grafana/168-metrictank-meta-tags/01-flow.svg)
 
 至于如何以无缝的方式返回数据，我们做了一步"enrichment"：把 meta tags 当作常规标签加到返回的 series 上，让用户察觉不到差别。这部分很可能还会配一个缓存，用来加速对高频查询 series 的 enrichment。
 

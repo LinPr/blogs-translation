@@ -48,7 +48,7 @@ const tracer = opentelemetry.trace.getTracer('example-basic-tracer-node');
 
 下图是一次 span 从产生到送达后端的完整链路：
 
-{{< figure src="/images/posts/cncf/069-opentelemetry-best-practices-overview-part-2-2/01-flow.svg" caption="插桩代码只与 API 对话；SDK 里的 processor 决定攒批策略，exporter 决定发往哪里。这正是「换后端不改业务代码」能成立的结构原因。" >}}
+![插桩代码只与 API 对话；SDK 里的 processor 决定攒批策略，exporter 决定发往哪里。这正是「换后端不改业务代码」能成立的结构原因。](/images/posts/cncf/069-opentelemetry-best-practices-overview-part-2-2/01-flow.svg)
 
 > 💡 **译注**：为什么「初始化与插桩分离」值得被列为第一条最佳实践？因为它把一个会变的东西（后端是谁、导不导出、采样率多少）和一个不该变的东西（业务代码里的打点位置）解耦了。如果直接在业务代码里 `new JaegerExporter()`，那么每次换后端、每次在 CI 里关掉导出，都要改业务代码并且重新评审；而把装配收拢到入口处之后，业务代码里只剩 `getTracer('name')` 这种纯 API 调用，切换就变成了改启动参数。这也是 OpenTelemetry 与早期 OpenTracing/OpenCensus 实现最大的工程差异之一。
 

@@ -42,11 +42,11 @@ Kubernetes 1.19 终于来了。这是 2020 年的第二个版本，也是迄今�
 
 ### 存储容量跟踪
 
-传统上，Kubernetes 调度器基于这样的假设：集群里到处都有额外的持久存储可用，而且容量无限。拓扑约束解决了前半个问题，但直到现在，Pod 调度时仍然没有考虑剩余存储容量可能不足以启动一个新 Pod。[存储容量跟踪（storage capacity tracking）](/docs/concepts/storage/storage-capacity/)是一个新的 alpha 特性，它通过增加一个让 CSI 驱动上报存储容量的 API 来解决这个问题，并在 Kubernetes 调度器为 Pod 选择节点时使用这些信息。这个特性是支持本地卷以及其他容量更受限卷类型动态供给的垫脚石。
+传统上，Kubernetes 调度器基于这样的假设：集群里到处都有额外的持久存储可用，而且容量无限。拓扑约束解决了前半个问题，但直到现在，Pod 调度时仍然没有考虑剩余存储容量可能不足以启动一个新 Pod。[存储容量跟踪（storage capacity tracking）](https://kubernetes.io/docs/concepts/storage/storage-capacity/)是一个新的 alpha 特性，它通过增加一个让 CSI 驱动上报存储容量的 API 来解决这个问题，并在 Kubernetes 调度器为 Pod 选择节点时使用这些信息。这个特性是支持本地卷以及其他容量更受限卷类型动态供给的垫脚石。
 
 #### 通用临时卷
 
-Kubernetes 提供了一些生命周期与 Pod 绑定的卷插件，它们可以用作暂存空间（比如内置的 `emptydir` 卷类型），或用于把一些数据加载进 Pod（比如内置的 `configmap`、`secret` 卷类型，以及「CSI inline volumes」）。新的[通用临时卷（generic ephemeral volumes）](/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes) alpha 特性允许任何支持动态供给的既有存储驱动被用作临时卷，卷的生命周期绑定到 Pod 上。
+Kubernetes 提供了一些生命周期与 Pod 绑定的卷插件，它们可以用作暂存空间（比如内置的 `emptydir` 卷类型），或用于把一些数据加载进 Pod（比如内置的 `configmap`、`secret` 卷类型，以及「CSI inline volumes」）。新的[通用临时卷（generic ephemeral volumes）](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes) alpha 特性允许任何支持动态供给的既有存储驱动被用作临时卷，卷的生命周期绑定到 Pod 上。
 
 它可以用来提供与根磁盘不同的暂存存储，例如持久内存，或该节点上的一块独立本地磁盘。
 

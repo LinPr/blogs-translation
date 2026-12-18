@@ -52,8 +52,7 @@ Connect 运营在高度监管的环境中，因此必须考虑一些重要因素
 
 下图对比了两种网格在「配置成本」上的差别：
 
-{{< figure src="/images/posts/cncf/190-operating-multiple-high-density-bare-metal-clusters-in-a-highly-regulated-industry/01-istio-vs-linkerd.svg"
-    caption="Istio 的配置粒度落到每个服务，服务数量增长会线性放大维护面；Linkerd 以命名空间为默认注入范围，配置成本与服务数量基本脱钩。" >}}
+![Istio 的配置粒度落到每个服务，服务数量增长会线性放大维护面；Linkerd 以命名空间为默认注入范围，配置成本与服务数量基本脱钩。](/images/posts/cncf/190-operating-multiple-high-density-bare-metal-clusters-in-a-highly-regulated-industry/01-istio-vs-linkerd.svg)
 
 ## Linkerd：一小时内装完，一周内上生产
 
@@ -65,8 +64,7 @@ Linkerd 的安装花了不到一小时；整体生产环境的搭建大概一周
 
 mTLS 之所以能不碰业务代码就实现，靠的是把加密放在 Pod 之间的代理层，而不是应用里：
 
-{{< figure src="/images/posts/cncf/190-operating-multiple-high-density-bare-metal-clusters-in-a-highly-regulated-industry/02-mtls-path.svg"
-    caption="业务容器只与本地回环上的 linkerd-proxy 通信，代理之间用自动轮换的证书建立 mTLS 隧道，应用无感知。" >}}
+![业务容器只与本地回环上的 linkerd-proxy 通信，代理之间用自动轮换的证书建立 mTLS 隧道，应用无感知。](/images/posts/cncf/190-operating-multiple-high-density-bare-metal-clusters-in-a-highly-regulated-industry/02-mtls-path.svg)
 
 > 💡 **译注**：为什么「server-speaks-first 协议」在服务网格里是个坑？mTLS 握手由代理发起，但有些协议（如 MySQL、SMTP、部分数据库二进制协议）是服务端先发 banner 的。如果代理在握手期间就等着客户端先说话，双方会互相等死，表现为连接超时。这类问题的根因不在加密本身，而在「谁先开口」的时序假设，所以修复方式通常是显式声明协议类型，让代理提前进入透传状态。
 

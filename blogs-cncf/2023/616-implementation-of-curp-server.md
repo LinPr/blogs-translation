@@ -61,8 +61,7 @@
 
 下图是这四个角色的位置与数据流向：
 
-{{< figure src="/images/posts/cncf/616-implementation-of-curp-server/01-architecture.svg"
-    caption="CURP Server 的前后端分层：CurpNode 收 RPC 并持有 spec_pool / cmd_board，RawCurp 负责冲突判定与日志复制，命令经 conflict_checked_channel 交给 cmd_worker，结果回写 cmd_board 后唤醒 CurpNode。" >}}
+![CURP Server 的前后端分层：CurpNode 收 RPC 并持有 spec_pool / cmd_board，RawCurp 负责冲突判定与日志复制，命令经 conflict_checked_channel 交给 cmd_worker，结果回写 cmd_board 后唤醒 CurpNode。](/images/posts/cncf/616-implementation-of-curp-server/01-architecture.svg)
 
 > 💡 **译注**：为什么要费劲把 `CurpNode` 和 `RawCurp` 拆成两层？核心不是「分层好看」，而是 Rust 的 `Send` 与 `'static` 约束会顺着 `.await` 传染。只要同步代码（持有 `MutexGuard`）与异步代码（`await`）出现在同一个函数里，编译器就会拒绝，人只能靠加块作用域或提前 `drop` 来绕，代码越写越深。把同步那段关在 `CurpNode` 里、异步那段关在 `RawCurp` 里，两边各自满足自己的约束，边界处的交接退化成「投一个 channel、回一个结果」，代价是最多加一次跨任务通知。这个取舍在其它 Rust 存储/共识项目里也很常见。
 
@@ -308,8 +307,7 @@ async fn fast_round(
 
 回到我们的例子。Curp Server 处理请求 `PUT A=1` 时没有遇到冲突，于是它在 `fast_round` 中顺利结束。对 Leader 节点来说，请求依次经过 `CurpNode` → `RawCurp` → 冲突检测队列 `Conflict_Checked_MPMC`，最后交给 `cmd_worker` 执行。`cmd_worker` 执行完 `PUT A=1` 后，把对应结果插入 `cmd_board`，通知 `CurpNode` 向 Client 返回命令执行响应。下图描绘了 fast round 过程中的事件顺序：
 
-{{< figure src="/images/posts/cncf/616-implementation-of-curp-server/02-fast-vs-slow.svg"
-    caption="快路径与慢路径的分野：无冲突时靠 superquorum 在 execute 阶段就返回；有冲突时先落日志、回 KeyConflict，客户端转去等 WaitSynced，走完 after_sync 才返回。" >}}
+![快路径与慢路径的分野：无冲突时靠 superquorum 在 execute 阶段就返回；有冲突时先落日志、回 KeyConflict，客户端转去等 WaitSynced，走完 after_sync 才返回。](/images/posts/cncf/616-implementation-of-curp-server/02-fast-vs-slow.svg)
 
 ### Curp 共识流程——Slow Round
 

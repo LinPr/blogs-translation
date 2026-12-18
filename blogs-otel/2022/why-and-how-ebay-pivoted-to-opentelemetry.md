@@ -19,7 +19,7 @@ eBay 做出转向 OpenTelemetry 的关键决策，以更好地与可观测性的
 
 ---
 
-![header](header.jpeg)
+![header](<https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/header.jpeg)
 
 ## 引言
 
@@ -78,7 +78,7 @@ eBay 平台工程团队提供的框架内置了插桩客户端，并暴露多种
 ```
 
 <!-- prettier-ignore -->
-![daemonset](daemonset.jpeg)
+![daemonset](<https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/daemonset.jpeg)
 {.border-0}
 
 ## 转向集群本地抓取
@@ -114,7 +114,7 @@ eBay 平台工程团队提供的框架内置了插桩客户端，并暴露多种
 ```
 
 <!-- prettier-ignore -->
-![clusterlocal](cluster-local.jpeg)
+![clusterlocal](<https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/cluster-local.jpeg)
 {.border-0}
 
 ## 解耦 Autodiscover
@@ -154,7 +154,7 @@ eBay 平台工程团队提供的框架内置了插桩客户端，并暴露多种
 ```
 
 <!-- prettier-ignore -->
-![config](config.jpeg)
+![config](<https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/config.jpeg)
 {.border-0}
 
 如上所示，我们保持了 Pod/Namespace 注解这一终端用户契约不变，仅在底层替换 agent。这极大简化了推出新 agent 的实际工作。最后的障碍是 Elastic Beats、OpenTelemetry，乃至 Prometheus 抓取管理器之间的语义差异。我们在这里花了好几个月，才最终在生产中全面替换 Metricbeat。我们看到并帮助修补 OpenTelemetry Collector 项目的部分差异包括：

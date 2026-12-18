@@ -26,17 +26,17 @@
 
 6.1.5 仅包含安全修复：
 
-- [下载 Grafana 6.1.5](/grafana/download/6.1.5?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 6.1.5](https://grafana.com/grafana/download/6.1.5?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 - [发布说明](https://community.grafana.com/t/release-notes-v6-1-x/15772?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 
 5.x 系列最新的稳定版本：
 
-- [下载 Grafana 5.4.4](/grafana/download/5.4.4?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 5.4.4](https://grafana.com/grafana/download/5.4.4?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 - [发布说明](https://community.grafana.com/t/release-notes-v5-4-x/12215?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 
 6.x 系列最新的稳定版本：
 
-- [下载 Grafana 6.1.6](/grafana/download/6.1.6?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 6.1.6](https://grafana.com/grafana/download/6.1.6?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 - [发布说明](https://community.grafana.com/t/release-notes-v6-1-x/15772?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)
 
 ### 文件外泄漏洞（CVE-2018-19039）
@@ -59,7 +59,7 @@ Grafana 6.0.0 到 6.1.4
 
 所有处于 5.4.0 到 6.1.4 之间、且存在不应访问 Grafana 所在文件系统的用户的安装，都必须尽快升级。如果你无法升级，应把所有用户设为 Viewer，并删除所有包含 text panel 的 dashboard。
 
-[Grafana Cloud](/cloud?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 实例不受此漏洞影响。Grafana Enterprise 客户已在此次披露之前获得了更新后的二进制文件。
+[Grafana Cloud](https://grafana.com/cloud?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 实例不受此漏洞影响。Grafana Enterprise 客户已在此次披露之前获得了更新后的二进制文件。
 
 ### 时间线与事后复盘
 
@@ -85,15 +85,15 @@ Grafana 6.0.0 到 6.1.4
 
 ### 报告安全问题
 
-如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ### 安全公告
 
-我们在社区站点维护了一个名为[安全公告](https://community.grafana.com/c/security-announcements?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)的分类，任何包含安全修复的补丁都会在这里发布摘要、修复和缓解细节。如果你有 [grafana.com](/?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
+我们在社区站点维护了一个名为[安全公告](https://community.grafana.com/c/security-announcements?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)的分类，任何包含安全修复的补丁都会在这里发布摘要、修复和缓解细节。如果你有 [grafana.com](https://grafana.com/?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
 
 ### 结论
 
-如果你运行的 Grafana 实例版本在 5.4.0 到 6.1.4 之间，且存在不应访问 Grafana 所在文件系统的用户，请尽快升级到 Grafana [5.4.4](/grafana/download/5.4.4?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 或 [6.1.5](/grafana/download/6.1.5?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)。
+如果你运行的 Grafana 实例版本在 5.4.0 到 6.1.4 之间，且存在不应访问 Grafana 所在文件系统的用户，请尽快升级到 Grafana [5.4.4](https://grafana.com/grafana/download/5.4.4?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text) 或 [6.1.5](https://grafana.com/grafana/download/6.1.5?pg=grafana-5-4-4-and-6-1-6-released-with-important-security-fix&plcmt=in-text)。
 
 ## 总结
 

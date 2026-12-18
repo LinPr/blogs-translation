@@ -66,8 +66,7 @@ DORA 第 5 条对金融实体做同样的事。管理层定义、批准、监督
 
 下图就是这条链的形状：前三个步骤是解释，后三个步骤是交付，中间的交接物是产物本身。
 
-{{< figure src="/images/posts/cncf/1631-who-owns-nis2-and-dora-on-a-kubernetes-platform-team/01-traceability-chain.svg"
-    caption="可追溯链的两段：范围 / 控制问题 / 证据定义由风险、法务、安全负责；操作产物 / sprint 工作项 / 例行运营由平台与应用团队负责。交接物必须是 artifact，而不是条款编号；第 6 步产出的证据按例行节奏回流给第 3 步。" >}}
+![可追溯链的两段：范围 / 控制问题 / 证据定义由风险、法务、安全负责；操作产物 / sprint 工作项 / 例行运营由平台与应用团队负责。交接物必须是 artifact，而不是条款编号；第 6 步产出的证据按例行节奏回流给第 3 步。](/images/posts/cncf/1631-who-owns-nis2-and-dora-on-a-kubernetes-platform-team/01-traceability-chain.svg)
 
 步骤一到三是解释，属于风险、法务和安全。步骤四到六是交付，属于平台和应用团队。交接物是产物，不是条款编号。一张写着「实现 NIS2 第 21(2)(d) 条」的工单跳过了链条中段，还要求一名工程师去扮演「判定这部法律适用的律师」。
 

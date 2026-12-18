@@ -78,8 +78,7 @@ OPA 的关键特性如下：
 
 下图是我们在一个由 OPA 驱动的网络数据存储前搭建的抽取、校验与变换框架（EVTF）。
 
-{{< figure src="/images/posts/cncf/789-applicability-of-open-policy-agent-opa-in-telecom-domain/01-evtf-pipeline.svg"
-    caption="EVTF 的六个阶段：采集层把多协议数据推入消息总线，校验与变换两步都调用 OPA 执行 Rego 策略，合规数据落 Raw Store，变换后落 Transformed Store，最后由供数层组装成产品模型。" >}}
+![EVTF 的六个阶段：采集层把多协议数据推入消息总线，校验与变换两步都调用 OPA 执行 Rego 策略，合规数据落 Raw Store，变换后落 Transformed Store，最后由供数层组装成产品模型。](/images/posts/cncf/789-applicability-of-open-policy-agent-opa-in-telecom-domain/01-evtf-pipeline.svg)
 
 该框架的整体流程如下：
 
@@ -179,8 +178,7 @@ allow[result] = mappings {
 
 下图展示了人工智能运维（AIOPS）平台如何与各网络域编排器和系统集成，其间由 OPA 驱动的关联与编排策略引擎（COPE）承担策略职责。
 
-{{< figure src="/images/posts/cncf/789-applicability-of-open-policy-agent-opa-in-telecom-domain/02-cope-loop.svg"
-    caption="COPE 的闭环：AIOPS 平台用 AI/ML 挖出网络异常与模式，运维管理员审核后沉淀为关联策略，写入 COPE 供运行时求值，进而驱动各域编排器主动处置问题。" >}}
+![COPE 的闭环：AIOPS 平台用 AI/ML 挖出网络异常与模式，运维管理员审核后沉淀为关联策略，写入 COPE 供运行时求值，进而驱动各域编排器主动处置问题。](/images/posts/cncf/789-applicability-of-open-policy-agent-opa-in-telecom-domain/02-cope-loop.svg)
 
 AIOPS 平台利用自身的 AI/ML 能力挖掘网络异常和模式。这些结果由运维管理员评审，进行新增、修改和批准，然后作为关联策略存储起来。随后这些策略被更新到 COPE，供运行时使用，以主动解决网络问题。
 

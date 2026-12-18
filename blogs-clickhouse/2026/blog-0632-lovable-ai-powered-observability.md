@@ -44,7 +44,7 @@ Lovable 运行着一套深度分布式的 AI 系统，由多个分布式服务�
 
 ClickHouse 给了他们所需的高吞吐写入能力，以及跨数千亿事件的快速查询。而由于 ClickHouse 的 schema 模型足够灵活，团队可以在新服务、新模型、新工作流上线时持续演进而不会拖慢开发。
 
-{{< figure src="/images/posts/clickhouse/blog-0632-lovable-ai-powered-observability/01-flow.svg" caption="Lovable 的可观测链路：Go API、Cloudflare Workers、沙箱、Temporal 与 K8s 的日志和 trace 经 OpenTelemetry 管道汇入同一套 ClickHouse schema，再在 Grafana 中按 endpoint 观察流量。" >}}
+![Lovable 的可观测链路：Go API、Cloudflare Workers、沙箱、Temporal 与 K8s 的日志和 trace 经 OpenTelemetry 管道汇入同一套 ClickHouse schema，再在 Grafana 中按 endpoint 观察流量。](/images/posts/clickhouse/blog-0632-lovable-ai-powered-observability/01-flow.svg)
 
 ## 场景二：AI 辅助排障
 
@@ -66,7 +66,7 @@ ClickHouse 给了他们所需的高吞吐写入能力，以及跨数千亿事件
 
 尽管流量差异极大，系统依然很快、运维也省心，查询大约 50 毫秒返回。同样值得一提的是，这条管道「由一名工程师在一周内完成」，Tomas 说。「搭起来太容易了，完全不用犹豫。」
 
-{{< figure src="/images/posts/clickhouse/blog-0632-lovable-ai-powered-observability/02-analytics.svg" caption="应用分析链路：每次页面渲染产生一个轻量事件，经 Cloudflare Workers 直写 ClickHouse，4 张表加 4 个物化视图在写入时完成聚合，实时看板查询约 50 毫秒返回。" >}}
+![应用分析链路：每次页面渲染产生一个轻量事件，经 Cloudflare Workers 直写 ClickHouse，4 张表加 4 个物化视图在写入时完成聚合，实时看板查询约 50 毫秒返回。](/images/posts/clickhouse/blog-0632-lovable-ai-powered-observability/02-analytics.svg)
 
 ## 场景四：更多 ClickHouse 应用
 

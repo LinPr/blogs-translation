@@ -129,8 +129,7 @@ nctl scan terraform -r tofuplan.json -p check-ecs-image-tag.yaml
 
 下图是这条链路的数据流：
 
-{{< figure src="/images/posts/cncf/722-__trashed-3/01-scan-flow.svg"
-    caption="OpenTofu 生成计划并转成 JSON，nctl 加载 Kyverno 策略读取该 JSON，逐条 assert 后输出 pass 或 fail，可直接作为 CI 的门禁。" >}}
+![OpenTofu 生成计划并转成 JSON，nctl 加载 Kyverno 策略读取该 JSON，逐条 assert 后输出 pass 或 fail，可直接作为 CI 的门禁。](/images/posts/cncf/722-__trashed-3/01-scan-flow.svg)
 
 ## 结论
 

@@ -21,9 +21,9 @@
 
 ---
 
-我们非常高兴地[宣布 ClickHouse Cloud 现已在 Google Cloud Platform（GCP）上正式可用](/blog/clickhouse-cloud-expands-choice-with-launch-on-google-cloud-platform)，覆盖三个地理区域——美国（爱荷华）、欧洲（荷兰）与亚洲（新加坡）。
+我们非常高兴地[宣布 ClickHouse Cloud 现已在 Google Cloud Platform（GCP）上正式可用](https://clickhouse.com/blog/clickhouse-cloud-expands-choice-with-launch-on-google-cloud-platform)，覆盖三个地理区域——美国（爱荷华）、欧洲（荷兰）与亚洲（新加坡）。
 
-这次发布是我们云上旅程的一个重要里程碑，因为我们通过扩展为用户提供了更多部署 ClickHouse 服务的灵活性与选择。5 月初，我们宣布了 GCP 上 ClickHouse Cloud 的[公开 Beta](/blog/clickhouse-cloud-on-gcp-available-in-public-beta)。那个里程碑包含了与 Google Cloud Storage 的集成、端到端加密、基于 IP Access List 的端点安全控制等能力。
+这次发布是我们云上旅程的一个重要里程碑，因为我们通过扩展为用户提供了更多部署 ClickHouse 服务的灵活性与选择。5 月初，我们宣布了 GCP 上 ClickHouse Cloud 的[公开 Beta](https://clickhouse.com/blog/clickhouse-cloud-on-gcp-available-in-public-beta)。那个里程碑包含了与 Google Cloud Storage 的集成、端到端加密、基于 IP Access List 的端点安全控制等能力。
 
 在 GA 版本中，我们新增了以下能力：
 
@@ -54,11 +54,11 @@
 * Production：为生产环境、以及需要更多存储与内存的工作负载而设计
     * 存储：不限
     * 内存：总内存 24 GiB 起
-* Dedicated：即将推出！如有需要请[联系我们](/pricing/contact?loc=gcp-ga)讨论这一档是否适合你。该档位面向需要性能与隔离保证的重负载。
+* Dedicated：即将推出！如有需要请[联系我们](https://clickhouse.com/pricing/contact?loc=gcp-ga)讨论这一档是否适合你。该档位面向需要性能与隔离保证的重负载。
 
-试用期满后，你可以添加信用卡，按月度按量付费方案继续使用，也可以[联系我们](/company/contact?loc=gcp-ga)洽谈批量折扣。
+试用期满后，你可以添加信用卡，按月度按量付费方案继续使用，也可以[联系我们](https://clickhouse.com/company/contact?loc=gcp-ga)洽谈批量折扣。
 
-想了解更多，请[联系我们](/company/contact?loc=gcp-ga)，或访问[定价页面](/pricing?loc=gcp-ga)查看细节。
+想了解更多，请[联系我们](https://clickhouse.com/company/contact?loc=gcp-ga)，或访问[定价页面](https://clickhouse.com/pricing?loc=gcp-ga)查看细节。
 
 > 💡 **译注**：「每日备份免费保留两天」这条容易被读成「有备份就安全了」。实际上两天只是免费窗口，超过之后备份会被清理，真正的恢复点目标（RPO）取决于你自己额外做的策略。对生产库来说，GA 意味着责任边界清楚了，但不等于灾备方案齐活了——把备份导出到自己的 GCS 桶仍然需要自己动手。
 

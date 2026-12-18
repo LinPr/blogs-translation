@@ -58,7 +58,7 @@ Harbor 覆盖以下常见用例：
 
 下图是这些组件的连接关系——重活集中在 Core Services，其余组件各司其职：
 
-{{< figure src="/images/posts/cncf/035-harbor-into-incubator/01-components.svg" caption="Harbor 的组件分工：Core Services 是唯一收口 API/UI 与鉴权的地方，Distribution 只管 blob，PostgreSQL/Redis 存元数据与缓存，Clair 与 Notary 分别负责扫描与签名。" >}}
+![Harbor 的组件分工：Core Services 是唯一收口 API/UI 与鉴权的地方，Distribution 只管 blob，PostgreSQL/Redis 存元数据与缓存，Clair 与 Notary 分别负责扫描与签名。](/images/posts/cncf/035-harbor-into-incubator/01-components.svg)
 
 图中蓝色的 Harbor 自有组件是项目的心脏，承担 Harbor 里大部分重活：
 
@@ -70,7 +70,7 @@ Harbor 覆盖以下常见用例：
 
 下图是一次 `docker push` 经过的路径——注意鉴权发生在 Core 而不是 Distribution：
 
-{{< figure src="/images/posts/cncf/035-harbor-into-incubator/02-push-path.svg" caption="push 的路径：nginx 反代到 Core 完成鉴权，blob 由 Distribution 落盘，Clair 异步扫描并把结果回写，后续 pull 时由 Core 依据结果决定放行或阻断。" >}}
+![push 的路径：nginx 反代到 Core 完成鉴权，blob 由 Distribution 落盘，Clair 异步扫描并把结果回写，后续 pull 时由 Core 依据结果决定放行或阻断。](/images/posts/cncf/035-harbor-into-incubator/02-push-path.svg)
 
 ## 想了解更多？
 

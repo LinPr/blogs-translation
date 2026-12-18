@@ -21,7 +21,7 @@
 
 ---
 
-关于 Loki 值得称道的地方太多了——我最近在[这里](/blog/2020/09/09/all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/)写过。但今天我想聊点技术上的事：有一件事对 Loki 用户来说一直是*难点*，以及我们可以怎样把它变得更容易——用 Loki 来处理短生命周期服务。
+关于 Loki 值得称道的地方太多了——我最近在[这里](https://grafana.com/blog/2020/09/09/all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/)写过。但今天我想聊点技术上的事：有一件事对 Loki 用户来说一直是*难点*，以及我们可以怎样把它变得更容易——用 Loki 来处理短生命周期服务。
 
 历史上，Loki 的一个盲区是采集你不掌控的基础设施上的日志，因为你没法把 promtail 这样的转发 agent 与你的应用日志部署在同一处。
 
@@ -58,7 +58,7 @@ Loki 有一个我们称为**有序性约束（ordering constraint）**的东西�
 
 而这组数据跨所有标签的*总*基数是 4，也就是唯一键/值标签组合的数量。
 
-Ed 已经写过一篇考虑周到的[文章](/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/)，讲怎么设计标签，这里不再展开。总结一句：一组键/值对构成一个流，而该流内的所有日志行都必须按时间递增的顺序写入。
+Ed 已经写过一篇考虑周到的[文章](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/)，讲怎么设计标签，这里不再展开。总结一句：一组键/值对构成一个流，而该流内的所有日志行都必须按时间递增的顺序写入。
 
 ## 案例：AWS Lambda
 
@@ -74,7 +74,7 @@ Ed 已经写过一篇考虑周到的[文章](/blog/2020/04/21/how-labels-in-loki
 
 这正是把 `promtail` 用作中间层的用武之地。
 
-{{< figure src="/images/posts/grafana/500-how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/01-lambda-pipeline.svg" caption="Loki 采集 Lambda 日志的中间层：lambda-promtail 从 CloudWatch 拉取并转发，promtail 用 Push API 接收后重新打时间戳、按 log group 收敛标签，再写入 Loki。" >}}
+![Loki 采集 Lambda 日志的中间层：lambda-promtail 从 CloudWatch 拉取并转发，promtail 用 Push API 接收后重新打时间戳、按 log group 收敛标签，再写入 Loki。](/images/posts/grafana/500-how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/01-lambda-pipeline.svg)
 
 ### promtail 基础
 
@@ -91,11 +91,11 @@ Ed 已经写过一篇考虑周到的[文章](/blog/2020/04/21/how-labels-in-loki
 
 > 💡 **译注**：这两个动作是一对，拆开任何一个都不成立。`use_incoming_timestamp: false` 让 promtail 用「到达时间」覆盖「原始时间」，于是多个 CloudWatch log stream 的日志在时间轴上不再有交叉，合并进同一个 Loki 流就不会违反有序性约束；而给每个 promtail 打唯一标签，是因为**不同 promtail 之间**仍然没有共享时钟，两个 promtail 各自合并后的流如果标签完全相同，Loki 会认为是同一个流，照样乱序报错。换句话说，有序性约束并没有被消除，只是被收敛到了「单个 promtail 的接收顺序」这个足够窄的范围内。
 
-为了做到这一点，我们借助 Loki 的 [`lambda-promtail`](https://github.com/grafana/loki/tree/master/tools/lambda-promtail) AWS [SAM](https://aws.amazon.com/serverless/sam/) 模板，它包含一个 lambda 函数，用于读取 AWS [CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html) 并发送给 Loki。相关文档在[这里](/docs/loki/latest/clients/lambda-promtail/)。
+为了做到这一点，我们借助 Loki 的 [`lambda-promtail`](https://github.com/grafana/loki/tree/master/tools/lambda-promtail) AWS [SAM](https://aws.amazon.com/serverless/sam/) 模板，它包含一个 lambda 函数，用于读取 AWS [CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html) 并发送给 Loki。相关文档在[这里](https://grafana.com/docs/loki/latest/clients/lambda-promtail/)。
 
 ### 打标签
 
-使用这个 Lambda 转发器时，进来的日志会带上三个特殊标签，可以在[重新打标签（relabeling）](/docs/loki/latest/clients/promtail/configuration/#relabel_config)或 promtail [流水线（pipeline）](/docs/loki/latest/clients/promtail/pipelines/)的后续阶段中使用：
+使用这个 Lambda 转发器时，进来的日志会带上三个特殊标签，可以在[重新打标签（relabeling）](https://grafana.com/docs/loki/latest/clients/promtail/configuration/#relabel_config)或 promtail [流水线（pipeline）](https://grafana.com/docs/loki/latest/clients/promtail/pipelines/)的后续阶段中使用：
 
 - `__aws_cloudwatch_log_group`：这条日志所属的 CloudWatch Log Group。
 - `__aws_cloudwatch_log_stream`：这条日志所属的 CloudWatch Log Stream。

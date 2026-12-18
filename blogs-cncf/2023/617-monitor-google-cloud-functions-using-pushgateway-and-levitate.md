@@ -32,8 +32,7 @@
 
 下图是整条链路：
 
-{{< figure src="/images/posts/cncf/617-monitor-google-cloud-functions-using-pushgateway-and-levitate/01-push-flow.svg"
-    caption="函数执行完主动把指标 POST 给 Pushgateway，Prometheus 照常 scrape Pushgateway 的 /metrics，再通过 remote write 转存到 Levitate。" >}}
+![函数执行完主动把指标 POST 给 Pushgateway，Prometheus 照常 scrape Pushgateway 的 /metrics，再通过 remote write 转存到 Levitate。](/images/posts/cncf/617-monitor-google-cloud-functions-using-pushgateway-and-levitate/01-push-flow.svg)
 
 [Pushgateway](https://prometheus.io/docs/practices/pushing/) 是 Prometheus 生态中的一个组件，正好可以用在这个场景里接收推送的指标。
 

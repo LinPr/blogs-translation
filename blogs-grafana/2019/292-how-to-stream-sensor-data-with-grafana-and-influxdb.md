@@ -23,7 +23,7 @@
 
 做实时流式数据的面板、并且支持交互式查询，是件很有挑战的事。在最近于旧金山举办的 [InfluxDays 大会](https://influxdays.com/san-francisco-2019/)上，Grafana Labs 应用副总裁 Ryan McKinley 讨论了把实时数据接入 Grafana dashboard 的一些新方法。
 
-在加入 Grafana 之前，McKinley 在一家做水电涡轮机的可再生能源创业公司 Natel Energy 工作。在那里，他用 Grafana 和 Influx 展示[系统运行情况的整体视图](/blog/2018/06/20/running-a-power-plant-with-grafana/?pg=how-to-stream-sensor-data-with-grafana-and-influxdb&plcmt=in-text)。
+在加入 Grafana 之前，McKinley 在一家做水电涡轮机的可再生能源创业公司 Natel Energy 工作。在那里，他用 Grafana 和 Influx 展示[系统运行情况的整体视图](https://grafana.com/blog/2018/06/20/running-a-power-plant-with-grafana/?pg=how-to-stream-sensor-data-with-grafana-and-influxdb&plcmt=in-text)。
 
 ![Natel Energy 用 Grafana 展示水电系统的运行概况](https://a-us.storyblok.com/f/1022730/40bc31cef9/natel_new_dashboard.jpg)
 
@@ -43,7 +43,7 @@
 
 下面这张图是他在演讲里描述的两层结构：现场那层只需要撑住「实时」，云端那层才负责「长期」与「聚合」。
 
-{{< figure src="/images/posts/grafana/292-how-to-stream-sensor-data-with-grafana-and-influxdb/01-flow.svg" caption="实时数据留在本地、由本地 Grafana 直接查询；只有聚合数据与关键事件上云，长期 roll-up 与跨时间尺度的分析在云端完成。" >}}
+![实时数据留在本地、由本地 Grafana 直接查询；只有聚合数据与关键事件上云，长期 roll-up 与跨时间尺度的分析在云端完成。](/images/posts/grafana/292-how-to-stream-sensor-data-with-grafana-and-influxdb/01-flow.svg)
 
 ## 跨查询共享 Dashboard
 

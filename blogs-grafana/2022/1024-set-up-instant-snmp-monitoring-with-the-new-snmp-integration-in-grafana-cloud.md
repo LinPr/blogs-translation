@@ -25,20 +25,19 @@
 
 SNMP 有三个版本（v1、v2 和 v3），最常运行在 UDP 端口 161 和 162 上，目前使用最广的是 v1 和 v2。数据通过 SNMP 以轮询（polling）的方式从网络设备采集。
 
-我们很高兴宣布 Grafana Cloud 的全新 SNMP 集成，现在对所有 [Grafana Cloud](/oss/grafana) 用户开放，也包括我们[相当慷慨的永久免费套餐](/auth/sign-up/create-user)的用户。该集成使用 Grafana Agent 中内嵌的 [SNMP exporter](/docs/agent/latest/configuration/integrations/snmp-config/) 来自动从配置好的 SNMP target 采集数据。
+我们很高兴宣布 Grafana Cloud 的全新 SNMP 集成，现在对所有 [Grafana Cloud](https://grafana.com/oss/grafana) 用户开放，也包括我们[相当慷慨的永久免费套餐](https://grafana.com/auth/sign-up/create-user)的用户。该集成使用 Grafana Agent 中内嵌的 [SNMP exporter](https://grafana.com/docs/agent/latest/configuration/integrations/snmp-config/) 来自动从配置好的 SNMP target 采集数据。
 
 下面就走一遍流程，看看怎样轻松开通 Grafana Cloud 账号并开始监控你的 SNMP 设备。
 
 设备和云之间的数据通路如下：
 
-{{< figure src="/images/posts/grafana/1024-set-up-instant-snmp-monitoring-with-the-new-snmp-integration-in-grafana-cloud/01-snmp-flow.svg"
-    caption="SNMP 集成的工作方式：Grafana Agent 内嵌 SNMP exporter，按配置轮询网络设备的 161/162 端口，再以 remote_write 写入 Grafana Cloud。" >}}
+![SNMP 集成的工作方式：Grafana Agent 内嵌 SNMP exporter，按配置轮询网络设备的 161/162 端口，再以 remote_write 写入 Grafana Cloud。](/images/posts/grafana/1024-set-up-instant-snmp-monitoring-with-the-new-snmp-integration-in-grafana-cloud/01-snmp-flow.svg)
 
 ## 如何在 Grafana Cloud 中配置 SNMP 集成
 
 在 Grafana Cloud 中配置 SNMP 集成只需三个简单步骤：
 
-1. 使用 SNMP 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天就注册一个免费账号](/auth/sign-up/create-user)。
+1. 使用 SNMP 集成需要一个 Grafana Cloud 账号。如果你还没有，可以[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user)。
 2. 在你的 Grafana 实例中点击 **Integrations and Connections**（闪电图标），然后点击 **SNMP** 磁贴来安装该集成。
 3. 按提示在一台服务器上安装并配置 Grafana Agent，开始向你的 Grafana Cloud 实例发送指标。（Grafana Agent 必须能通过 UDP/TCP 端口 161 和 162 访问你的网络设备。）
 
@@ -73,11 +72,11 @@ SNMP 上报 agent 也可以安装在任意 Linux 主机上。在不同 Linux 发
 
 ## 进一步了解 Grafana Cloud SNMP 集成
 
-Grafana Cloud 的 SNMP 集成提供了一条开始监控网络设备的便捷路径。更多信息请查阅 [SNMP 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-snmp/)。
+Grafana Cloud 的 SNMP 集成提供了一条开始监控网络设备的便捷路径。更多信息请查阅 [SNMP 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-snmp/)。
 
 试试我们的 SNMP 集成，并告诉我们你的想法！你可以通过 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 `#integrations` 频道联系团队。
 
-*Grafana Cloud 是上手指标、日志、链路追踪和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。* *[立即免费注册](/auth/sign-up/create-user)**！*
+*Grafana Cloud 是上手指标、日志、链路追踪和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user)**！*
 
 ## 总结
 

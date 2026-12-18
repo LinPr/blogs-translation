@@ -40,8 +40,7 @@ Istio 以控制面的形式运作，管理着与你的容器一起部署的 Envo
 
 下图是入口链路上源 IP 传递的位置：
 
-{{< figure src="/images/posts/cncf/1381-using-istio-to-manage-high-traffic-services/01-traffic-path.svg"
-    caption="源 IP 在 AWS NLB 之后就不可见了，因此由 NLB 在 TCP 连接前面加一段 PROXY protocol 头，把原始地址带给后面的 Envoy 网关。" >}}
+![源 IP 在 AWS NLB 之后就不可见了，因此由 NLB 在 TCP 连接前面加一段 PROXY protocol 头，把原始地址带给后面的 Envoy 网关。](/images/posts/cncf/1381-using-istio-to-manage-high-traffic-services/01-traffic-path.svg)
 
 **说明：** 想深入了解源 IP 保留与网络拓扑配置，我们强烈推荐参考 Istio 官方博客的这篇文章：[Configuring Gateway Network Topology](https://istio.io/latest/blog/2020/show-source-ip/)。
 
@@ -105,8 +104,7 @@ Istio 以控制面的形式运作，管理着与你的容器一起部署的 Envo
 
 下图把这五个阶段放在同一条时间轴上：
 
-{{< figure src="/images/posts/cncf/1381-using-istio-to-manage-high-traffic-services/02-shutdown.svg"
-    caption="优雅关闭时序：两个超时的关系必须留出 60 秒余量，否则 SIGKILL 会在 Envoy 还在排空连接时就把进程杀掉，之前的所有等待都白费。" >}}
+![优雅关闭时序：两个超时的关系必须留出 60 秒余量，否则 SIGKILL 会在 Envoy 还在排空连接时就把进程杀掉，之前的所有等待都白费。](/images/posts/cncf/1381-using-istio-to-manage-high-traffic-services/02-shutdown.svg)
 
 结果是：
 

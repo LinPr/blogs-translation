@@ -247,7 +247,7 @@ clickhousectl cloud activity list
 curl https://clickhouse.com/cli | sh
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0660-monitor-and-scale-clickhouse-cloud-with-clickhousectl/01-flow.svg" caption="SLA 闭环的五个环节：查询用 log_comment 打标，标签随 query_duration_ms 落进 system.query_log，cron 每分钟算出这份工作负载的 p99，越界后先靠 query_log 分桶与 Prometheus 指标定位根因，最后才决定横向加副本还是纵向调内存。" >}}
+![SLA 闭环的五个环节：查询用 log_comment 打标，标签随 query_duration_ms 落进 system.query_log，cron 每分钟算出这份工作负载的 p99，越界后先靠 query_log 分桶与 Prometheus 指标定位根因，最后才决定横向加副本还是纵向调内存。](/images/posts/clickhouse/blog-0660-monitor-and-scale-clickhouse-cloud-with-clickhousectl/01-flow.svg)
 
 ## 总结
 

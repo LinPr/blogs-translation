@@ -43,8 +43,7 @@ ICT 在这些影响中占多大分量？就导致气候变化的温室气体排�
 
 > 原文此处有一张「评估服务器及其组件能耗的方式图谱」，staging 中未保留该图。下图按原文语义重绘：左侧是能给出主数据的手段，右侧是模型/估算类手段。
 
-{{< figure src="/images/posts/cncf/564-the-road-to-scaphandre-v1-0-challenges-and-improvements-to-come-on-it-energy-consumption-evaluation/01-eval-map.svg"
-    caption="能耗数据的两个来源：左侧主数据由传感器/电表直接提供，右侧估算由模型推算；两类手段覆盖的粒度与可信度互补，不能互相替代。" >}}
+![能耗数据的两个来源：左侧主数据由传感器/电表直接提供，右侧估算由模型推算；两类手段覆盖的粒度与可信度互补，不能互相替代。](/images/posts/cncf/564-the-road-to-scaphandre-v1-0-challenges-and-improvements-to-come-on-it-energy-consumption-evaluation/01-eval-map.svg)
 
 必须区分两类指标：一类来自硬件厂商提供的低层传感器，或来自功率计 / SmartPDU 这样的专用测量设备，我们称之为「自下而上（bottom-up）」或「主数据（primary）」；另一类是通过模型生成的。说清楚一点，模型指的是一个公式或算法，它基于能拿到的某些主数据去推测真实的指标，这类我们称为「估算（estimation）」或「模型（models）」。一些高层/用户态工具会同时提供「主数据」和「估算」两类指标。
 
@@ -70,8 +69,7 @@ ICT 在这些影响中占多大分量？就导致气候变化的温室气体排�
 
 > 原文此处有一张 Scaphandre 的「GNU/Linux 与 Windows 实现对比」图，staging 中未保留。下图按原文要点重绘。
 
-{{< figure src="/images/posts/cncf/564-the-road-to-scaphandre-v1-0-challenges-and-improvements-to-come-on-it-energy-consumption-evaluation/02-linux-vs-windows.svg"
-    caption="同一份 RAPL 数据在两种系统上的取数路径：Linux 靠 powercap/sysfs 把 MSR 抽象成文件，Windows 需要自备内核态驱动并自行处理多路机器的绑核。" >}}
+![同一份 RAPL 数据在两种系统上的取数路径：Linux 靠 powercap/sysfs 把 MSR 抽象成文件，Windows 需要自备内核态驱动并自行处理多路机器的绑核。](/images/posts/cncf/564-the-road-to-scaphandre-v1-0-challenges-and-improvements-to-come-on-it-energy-consumption-evaluation/02-linux-vs-windows.svg)
 
 ### RAPL 生存指南
 

@@ -31,7 +31,7 @@ Grafana v4.4.3 现在可以下载了。完整[改动记录（changelog）](https
 
 我们自己人 Carl Bergquist 昨天在慕尼黑的 PromCon 2017 上做了分享，介绍了 Grafana 近期的一些特性和增强。
 
-我们也借这个机会，首次展示了**即将推出**的 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-9&plcmt=in-text) 查询编辑器，带了一堆新功能；看起来社区是认可的——事实上这是我们迄今转发量最高的一条推文！
+我们也借这个机会，首次展示了**即将推出**的 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-9&plcmt=in-text) 查询编辑器，带了一堆新功能；看起来社区是认可的——事实上这是我们迄今转发量最高的一条推文！
 
 > 我们刚刚在 #PromCon2017 上揭晓了即将推出的 @PrometheusIO 查询编辑器，支持语法高亮、函数文档和自动补全，来看看吧！[pic.twitter.com/7ZD30ltCBi](http://pic.twitter.com/7ZD30ltCBi)
 >
@@ -39,7 +39,7 @@ Grafana v4.4.3 现在可以下载了。完整[改动记录（changelog）](https
 
 这三项能力各自解决的是写查询时的一个具体卡点，而它们都只发生在浏览器里：
 
-{{< figure src="/images/posts/grafana/045-timeshiftgrafanabuzz-1w-issue-9/01-prometheus-editor.svg" caption="Prometheus 查询编辑器的三项编辑期能力（高亮 / 补全 / 函数文档）与一条查询路径：前面三项都在浏览器里完成，点 Run 之后才是一次发往 Prometheus 的 HTTP 请求，序列返回后由 Grafana 画成面板。" >}}
+![Prometheus 查询编辑器的三项编辑期能力（高亮 / 补全 / 函数文档）与一条查询路径：前面三项都在浏览器里完成，点 Run 之后才是一次发往 Prometheus 的 HTTP 请求，序列返回后由 Grafana 画成面板。](/images/posts/grafana/045-timeshiftgrafanabuzz-1w-issue-9/01-prometheus-editor.svg)
 
 > 💡 **译注**：把「语法高亮、函数文档、自动补全」归到同一类，是因为它们改变的是**编辑时的反馈延迟**，而不是查询能力。2017 年之前写 PromQL，你得记住 `rate()` 接的是区间向量而不是瞬时向量、得知道 `histogram_quantile()` 的签名、得把整套函数清单开在另一个标签页里对着抄；写错之后唯一的结果是面板上一片空白或者一条 400。编辑器把这三件事拉到了敲字的位置，等于把「试错」从一次网络往返压成零成本。但也要看清边界：这三项全是纯前端行为，面板刷新时发出去的 PromQL 一个字符都没变，真正执行 `rate(...)`、真正做 range query 求值的始终是 Prometheus 服务端——所以「编辑器变聪明了」并不等于「查询变快了」，慢查询还是得回到 Prometheus 那边看 `query_range` 的耗时。
 
@@ -73,7 +73,7 @@ Grafana v4.4.3 现在可以下载了。完整[改动记录（changelog）](https
 
 又一期结束了。希望你觉着这些周报有价值，也欢迎告诉我们做得如何！在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-9&plcmt=in-text)发帖。帮我们把它做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-9&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_8&pg=timeshiftgrafanabuzz-1w-issue-9&plcmt=in-text)。
 
 ---
 

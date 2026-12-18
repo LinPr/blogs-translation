@@ -374,7 +374,7 @@ SETTINGS max_threads = 1, input_format_parquet_skip_columns_with_unsupported_typ
 
 关于性能还有一点小说明。上面的做法并不比原来的 Python 实现（耗时 227 秒）快很多，内存效率也更差——因为 Python 实现是逐 block 完成 join 的，在这一点上我们的 Python 脚本因为是针对问题定制的方案而占了优势。我们还被迫用单线程读取以保留行序。不过它是通用的，对大多数数据集已经够用。对于那些想跨多个文件并行处理的人，也可以用一条相对简单的 bash 命令实现。
 
-{{< figure src="/images/posts/clickhouse/blog-0317-clickhouse-release-23-10/01-flow.svg" caption="npy 合并链路的约束：npy 只有浮点数组、没有列名，因此只能靠 row_number 对行号 join，而保序又要求 max_threads = 1，并行度与正确性在这里互斥。" >}}
+![npy 合并链路的约束：npy 只有浮点数组、没有列名，因此只能靠 row_number 对行号 join，而保序又要求 max_threads = 1，并行度与正确性在这里互斥。](/images/posts/clickhouse/blog-0317-clickhouse-release-23-10/01-flow.svg)
 
 ---
 

@@ -23,17 +23,17 @@
 
 建立一套可观测性策略是一回事。但把可观测性有效地引入组织并规模化推广，又是另一回事。
 
-在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的一场广泛交流中，来自 Snyk、TripAdvisor 和 Citibank 的三位技术专家，与 Grafana Labs 全球解决方案工程副总裁 Steve Mayzak 同台——他们加起来有超过 75 年的经验——分享了各自可观测性旅程中的成功与波折。
+在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的一场广泛交流中，来自 Snyk、TripAdvisor 和 Citibank 的三位技术专家，与 Grafana Labs 全球解决方案工程副总裁 Steve Mayzak 同台——他们加起来有超过 75 年的经验——分享了各自可观测性旅程中的成功与波折。
 
 ## Buy 还是 build
 
-在监控系统的地基上，每位专家都是从不同的出发点开始，最终被 [Grafana](/oss/?pg=blog&plcmt=in-text) 吸引。
+在监控系统的地基上，每位专家都是从不同的出发点开始，最终被 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 吸引。
 
-「在条件允许的地方，我是 buy 而非 build 的坚定支持者，」开发者安全平台 Snyk 的工程总监 Crystal Hirschorn 说。她带着一支小团队支撑 150 多名开发者，因此把精力放在建**一个**可观测性平台上，而不是从多个厂商那里分别采用工具。「我们从 Prometheus 和 Grafana 起步，最近开始试 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text)。」
+「在条件允许的地方，我是 buy 而非 build 的坚定支持者，」开发者安全平台 Snyk 的工程总监 Crystal Hirschorn 说。她带着一支小团队支撑 150 多名开发者，因此把精力放在建**一个**可观测性平台上，而不是从多个厂商那里分别采用工具。「我们从 Prometheus 和 Grafana 起步，最近开始试 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)。」
 
 在 TripAdvisor，Nathan Berkley 担任首席软件工程师。团队最初摆弄 Grafana，是想避开自建可复用仪表盘的高昂成本，同时换上一个图表更可交互、前端更友好的工具。
 
-「自从接触到这套技术栈，它在我们策略中的位置就越来越核心，」Berkley 说。他目前正从本地部署转向云上，也在试 Tempo 和 [Loki](/oss/loki/?pg=blog&plcmt=in-text)。「我们在努力把技术栈现代化，并且不再自己运维这些东西。我们就是这样开始接触 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 的，具体是为了支持我们迁往 [AWS](/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text) 时的第一批采纳者。」
+「自从接触到这套技术栈，它在我们策略中的位置就越来越核心，」Berkley 说。他目前正从本地部署转向云上，也在试 Tempo 和 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)。「我们在努力把技术栈现代化，并且不再自己运维这些东西。我们就是这样开始接触 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 的，具体是为了支持我们迁往 [AWS](https://grafana.com/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text) 时的第一批采纳者。」
 
 Citibank 全球支持工程与数字支付支持负责人 Michael Johnson，则从与遗留技术栈打交道的角度回顾了上云的历程。「我们的架构是按垂直条线划分的。每个应用团队只管自己那一块，但从支持组织出发，我们需要看整体业务流程，」Johnson 解释道。「我们有很多支撑不同技术的细分工具，我们正用 Grafana 把所有这些数据收集起来，在一个地方看到端到端的业务流。」
 
@@ -41,7 +41,7 @@ Citibank 全球支持工程与数字支付支持负责人 Michael Johnson，则�
 
 ## **大帐篷 vs. 拆掉重来**
 
-有了 Grafana 的[「大帐篷」理念](/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)，随着支撑生态的技术和各类技术栈数量增长，这三家组织扩展监控能力就变得更容易了。
+有了 Grafana 的[「大帐篷」理念](https://grafana.com/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)，随着支撑生态的技术和各类技术栈数量增长，这三家组织扩展监控能力就变得更容易了。
 
 「与其费力把其中每一项都做成到某个统一仓库的集成，不如直接把这个数据源加进 Grafana，让数据留在它本来该在的地方，」Berkley 说。「我们可以花精力把所有数据都导进 Prometheus，也可以省下时间、只付一次存储的钱。」
 
@@ -49,13 +49,13 @@ Johnson 同样更青睐大帐篷而不是拆掉重来：「我们在很多工具
 
 影响不止于数据。「[Grafana] 确实改变了团队之间协作的方式，」Johnson 说。「以前我们的应用图是按垂直条线画的。现在更多是横向的、跟着应用自身的流程走，大家会去考虑自己在上下游要关注什么。看到这么多团队横向协同工作，是个很有意思的转变。」
 
-这种新生的协作如何推动创新？开放遥测的未来是什么？小组成员最期待探索的工具又有哪些？（两个词：[机器学习](/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)。）[SLO](/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)、SLA 和 SLI 又将在下一步中扮演什么角色？
+这种新生的协作如何推动创新？开放遥测的未来是什么？小组成员最期待探索的工具又有哪些？（两个词：[机器学习](https://grafana.com/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)。）[SLO](https://grafana.com/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=how-snyk-tripadvisor-and-citibank-use-grafana-to-effectively-scale-observability&plcmt=in-text)、SLA 和 SLI 又将在下一步中扮演什么角色？
 
 小组随后回答了所有这些问题，并反思他们希望自己的策略如何推动业务前进，以及如何让可观测性成为企业里的一等公民。
 
 「我们正站在那扇门前，」Johnson 说。「我认为，通往端到端可观测性的旅程就在那里。」
 
-*想进一步了解 Snyk、TripAdvisor 和 Citibank 的可观测性实践，以及小组成员对 shift left 可观测性趋势的真实看法，请查看完整的 [ObservabilityCON 场次](/go/observabilitycon/2021/scaling-observability-panel/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现已可点播观看。*
+*想进一步了解 Snyk、TripAdvisor 和 Citibank 的可观测性实践，以及小组成员对 shift left 可观测性趋势的真实看法，请查看完整的 [ObservabilityCON 场次](https://grafana.com/go/observabilitycon/2021/scaling-observability-panel/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现已可点播观看。*
 
 ---
 

@@ -37,8 +37,7 @@ worldPing 曾是一个很好用的工具，可以「一眼」看清基础设施�
 
 合成监控最值得注意的变化是：它使用你已经在 Grafana Cloud 中拥有的托管指标和日志，来存储检查产生的数据。
 
-{{< figure src="/images/posts/grafana/583-how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/01-synthetic-pipeline.svg"
-    caption="探针执行检查后，结果以普通 Prometheus 指标和 Loki 日志的形式写进你的托管存储，面板与告警再从这里查询。" >}}
+![探针执行检查后，结果以普通 Prometheus 指标和 Loki 日志的形式写进你的托管存储，面板与告警再从这里查询。](/images/posts/grafana/583-how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/01-synthetic-pipeline.svg)
 
 ## Prometheus 的力量
 

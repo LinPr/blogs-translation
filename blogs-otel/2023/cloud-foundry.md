@@ -32,7 +32,7 @@
 </a>
 
 
-[Cloud Foundry](https://www.cloudfoundry.org/) 最近集成了 [OpenTelemetry Collector](/docs/collector/) 用于指标导出，在此过程中我们学到了很多。我们对这项集成目前所提供的功能以及它为我们开启的诸多可能性感到兴奋。
+[Cloud Foundry](https://www.cloudfoundry.org/) 最近集成了 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 用于指标导出，在此过程中我们学到了很多。我们对这项集成目前所提供的功能以及它为我们开启的诸多可能性感到兴奋。
 
 ## 我们的诉求
 
@@ -95,9 +95,9 @@ Cloud Foundry 是一个大型多租户平台即服务（PaaS），用于运行 1
 
 当我们考察 Fluent Bit 时，发现它是用 C 语言编写的，这可能带来一些性能优势，但我们主要使用 Go。我们很早就排除了 Fluent Bit，因为我们对其代码库的贡献能力有限，这让我们担心未来会受限。
 
-然后我们更认真地考察了 Telegraf 和 OpenTelemetry。两者都用 Go 编写，这方面没问题。我们选择 OpenTelemetry 的主要原因是可以自定义构建流程：OpenTelemetry 允许我们[构建一个 Collector](/docs/collector/extend/ocb/)，包含我们自己精选的组件和社区组件。
+然后我们更认真地考察了 Telegraf 和 OpenTelemetry。两者都用 Go 编写，这方面没问题。我们选择 OpenTelemetry 的主要原因是可以自定义构建流程：OpenTelemetry 允许我们[构建一个 Collector](https://opentelemetry.io/docs/collector/extend/ocb/)，包含我们自己精选的组件和社区组件。
 
-此外，在考察 OpenTelemetry 时，我们发现许多[工具](/ecosystem/integrations/)和[厂商](/ecosystem/vendors/)正在添加对 [OpenTelemetry Protocol](/docs/specs/otlp/)（OTLP）的原生支持。这让我们有信心将 OpenTelemetry Collector 作为 OTLP 的广泛采用的一等实现。
+此外，在考察 OpenTelemetry 时，我们发现许多[工具](https://opentelemetry.io/ecosystem/integrations/)和[厂商](https://opentelemetry.io/ecosystem/vendors/)正在添加对 [OpenTelemetry Protocol](https://opentelemetry.io/docs/specs/otlp/)（OTLP）的原生支持。这让我们有信心将 OpenTelemetry Collector 作为 OTLP 的广泛采用的一等实现。
 
 我们[在一份 RFC 中提议将 OpenTelemetry Collector 加入 Cloud Foundry](https://github.com/cloudfoundry/community/blob/0365df129e52ae7b784957a5569b16b7e133f97e/toc/rfc/rfc-0018-aggregate-metric-egress-with-opentelemetry-collector.md)，并征求了社区反馈。该 RFC 于 2023 年 7 月 7 日被接受，我们随即开始工作。
 
@@ -105,7 +105,7 @@ Cloud Foundry 是一个大型多租户平台即服务（PaaS），用于运行 1
 
 在 Cloud Foundry 中，我们有一套负责转发日志和指标的 agent。前端是一个"Forwarder Agent"，它接受我们自定义格式的日志和指标，并将它们多路复用到其他 agent。
 
-我们在 agent 中添加了将指标转换为 OTLP 并转发到 OpenTelemetry Collector 的支持。这只需[约 200 行 Go 代码](https://github.com/cloudfoundry/loggregator-agent-release/blob/1fd275fe85d6190bac73dc1195007cc8726c1871/src/pkg/otelcolclient/otelcolclient.go#L108-L153)，其中很多行只是闭合花括号。在编写这些代码时，我们需要考虑如何将现有数据模型转换为 OpenTelemetry 的 protobuf 数据模型。我们发现 OpenTelemetry 已经考虑了我们过去遇到的许多边界情况，以及许多我们尚未遇到的情况。我们希望有朝一日能学会有效地使用 [Scopes](/docs/concepts/instrumentation-scope/) 和 [Resources](/docs/concepts/resources/)。
+我们在 agent 中添加了将指标转换为 OTLP 并转发到 OpenTelemetry Collector 的支持。这只需[约 200 行 Go 代码](https://github.com/cloudfoundry/loggregator-agent-release/blob/1fd275fe85d6190bac73dc1195007cc8726c1871/src/pkg/otelcolclient/otelcolclient.go#L108-L153)，其中很多行只是闭合花括号。在编写这些代码时，我们需要考虑如何将现有数据模型转换为 OpenTelemetry 的 protobuf 数据模型。我们发现 OpenTelemetry 已经考虑了我们过去遇到的许多边界情况，以及许多我们尚未遇到的情况。我们希望有朝一日能学会有效地使用 [Scopes](https://opentelemetry.io/docs/concepts/instrumentation-scope/) 和 [Resources](https://opentelemetry.io/docs/concepts/resources/)。
 
 > 💡 **译注**：Resource 是 OpenTelemetry 中描述遥测数据来源的实体（如服务名、主机名、云厂商等），Instrumentation Scope 则描述插桩的来源（如某个库的名称和版本）。
 

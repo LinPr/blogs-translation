@@ -80,7 +80,7 @@
 
 手动插桩的数据会经过下面这条链路：
 
-{{< figure src="/images/posts/cncf/151-understand-opentelemetry-part-4-instrument-a-java-app-with-opentelemetry/01-manual-pipeline.svg" caption="API 只负责在业务代码里产生 span 与指标，SDK 决定聚合与采样策略，最后由 exporter 送出应用。" >}}
+![API 只负责在业务代码里产生 span 与指标，SDK 决定聚合与采样策略，最后由 exporter 送出应用。](/images/posts/cncf/151-understand-opentelemetry-part-4-instrument-a-java-app-with-opentelemetry/01-manual-pipeline.svg)
 
 下面的视频解释了为什么必须在发送数据之前配置好 Java SDK，并演示具体做法。
 
@@ -119,7 +119,7 @@
 
 两条路径的分工可以这样理解：
 
-{{< figure src="/images/posts/cncf/151-understand-opentelemetry-part-4-instrument-a-java-app-with-opentelemetry/02-manual-vs-auto.svg" caption="自动插桩负责覆盖主流库与框架的调用边界，手动插桩负责补齐业务语义与自定义属性，生产环境通常两者并用。" >}}
+![自动插桩负责覆盖主流库与框架的调用边界，手动插桩负责补齐业务语义与自定义属性，生产环境通常两者并用。](/images/posts/cncf/151-understand-opentelemetry-part-4-instrument-a-java-app-with-opentelemetry/02-manual-vs-auto.svg)
 
 下面的视频演示如何用 Java agent 运行 OpenTelemetry。
 

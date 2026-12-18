@@ -29,8 +29,7 @@ k0rdent 把自己定位成「超级控制平面」：它不直接跑业务负载
 
 下图示意 k0rdent 的分层结构与组件分工：
 
-{{< figure src="/images/posts/cncf/1263-announcing-k0rdent-v1-0-0-manage-distributed-infrastructure-at-massive-scale-leveraging-kubernetes/01-architecture.svg"
-    caption="k0rdent 作为超级控制平面：KCM 通过 Cluster API 管集群生命周期，KSM 用 ServiceTemplate 在受管集群上装服务，kOF 收集指标、日志与成本数据落到 VictoriaMetrics / VictoriaLogs，再由 Grafana 展示、OpenCost 做成本分摊。" >}}
+![k0rdent 作为超级控制平面：KCM 通过 Cluster API 管集群生命周期，KSM 用 ServiceTemplate 在受管集群上装服务，kOF 收集指标、日志与成本数据落到 VictoriaMetrics / VictoriaLogs，再由 Grafana 展示、OpenCost 做成本分摊。](/images/posts/cncf/1263-announcing-k0rdent-v1-0-0-manage-distributed-infrastructure-at-massive-scale-leveraging-kubernetes/01-architecture.svg)
 
 ### 你已经熟悉的核心组件
 

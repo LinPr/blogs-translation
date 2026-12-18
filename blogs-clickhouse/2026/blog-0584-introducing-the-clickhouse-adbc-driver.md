@@ -48,7 +48,7 @@ ADBC 在设计上还是跨语言的。数据库厂商可以只做一个驱动，
 
 大多数数据库在内部仍然按行处理数据，只在客户端边界处转换成 Arrow。其他驱动还会增加一个中间暂存步骤来从行变到列。ClickHouse 不一样。数据以 Arrow 离开数据库，也以 Arrow 到达你的应用，没有转换、没有暂存。无论你是把结果装进 Polars 或 pandas、跑 dbt Fusion 模型，还是流式读大结果集，端到端列式都意味着更少的开销和查询一完成就更快到手的数据。
 
-{{< figure src="/images/posts/clickhouse/blog-0584-introducing-the-clickhouse-adbc-driver/01-flow.svg" caption="ADBC 把 ClickHouse 的列式结果原样以 Arrow 交给客户端：服务端不再拆成行，客户端也不必把行重新拼回列，两条转换路径都被省掉。" >}}
+![ADBC 把 ClickHouse 的列式结果原样以 Arrow 交给客户端：服务端不再拆成行，客户端也不必把行重新拼回列，两条转换路径都被省掉。](/images/posts/clickhouse/blog-0584-introducing-the-clickhouse-adbc-driver/01-flow.svg)
 
 驱动用 Rust 编写，通过 ClickHouse 的 HTTP 接口连接，开箱支持 TLS。连接时，你向 ADBC 驱动管理器传入一个 `clickhouse://` URI，它会自动检测并加载正确的驱动，无论你用的是 ClickHouse Cloud 还是自建部署。
 

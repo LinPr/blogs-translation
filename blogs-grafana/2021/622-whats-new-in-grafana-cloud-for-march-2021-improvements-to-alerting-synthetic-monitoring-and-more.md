@@ -21,15 +21,15 @@
 
 ---
 
-作为 [Grafana Cloud](/products/cloud/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text) 的产品经理，我一直紧密跟进工程团队在做的所有新功能，从最开始的构思一直到发布。我们总乐于和社区分享进展，让大家都能试用并反馈。所以从本月起，我会在博客上每月汇总 Grafana Cloud 的最新功能与改进。
+作为 [Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text) 的产品经理，我一直紧密跟进工程团队在做的所有新功能，从最开始的构思一直到发布。我们总乐于和社区分享进展，让大家都能试用并反馈。所以从本月起，我会在博客上每月汇总 Grafana Cloud 的最新功能与改进。
 
-如果你还不熟悉它：Grafana Cloud 是上手观测指标（[Prometheus](/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text) 与 Graphite）、日志（Grafana Loki）、链路追踪（Grafana Tempo）和面板最省事的方式。我们提供[免费与付费的 Grafana Cloud 套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)适配各种场景——你现在就可以[免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+如果你还不熟悉它：Grafana Cloud 是上手观测指标（[Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text) 与 Graphite）、日志（Grafana Loki）、链路追踪（Grafana Tempo）和面板最省事的方式。我们提供[免费与付费的 Grafana Cloud 套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)适配各种场景——你现在就可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 以下是我们最近在做的事！Grafana Cloud 用户将在接下来几周内陆续看到这些功能上线。
 
 ## Agent 与 integrations
 
-我们持续对 agent 和 integrations 做大改进，给你更多方式以[尽可能小的摩擦](/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)开始监控你的系统。
+我们持续对 agent 和 integrations 做大改进，给你更多方式以[尽可能小的摩擦](https://grafana.com/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)开始监控你的系统。
 
 - agent 和 integrations 现在比以往更容易安装，已按 RedHat 系或 Debian 系操作系统为不同架构分别打包。这意味着你现在只需**一条**复制粘贴的命令就能配置一个新集成，而不是三条。
 
@@ -62,8 +62,8 @@ Checks 页做了一次中等规模的重设计以提升可用性。现在一眼�
 
 最后，看看我们发布的这几篇指南，它们能帮你上手 Grafana Cloud：
 
-- [通过 Grafana Agent 把现有日志发送到 Grafana Cloud 的 QuickStart 教程](/docs/grafana-cloud/quickstart/logs_agent_linuxnode/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)
-- [把 Kubernetes 指标发送到 Grafana Cloud 的 QuickStart 教程](/docs/grafana-cloud/quickstart/prometheus_operator/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)
+- [通过 Grafana Agent 把现有日志发送到 Grafana Cloud 的 QuickStart 教程](https://grafana.com/docs/grafana-cloud/quickstart/logs_agent_linuxnode/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)
+- [把 Kubernetes 指标发送到 Grafana Cloud 的 QuickStart 教程](https://grafana.com/docs/grafana-cloud/quickstart/prometheus_operator/?pg=whats-new-in-grafana-cloud-for-march-2021-improvements-to-alerting-synthetic-monitoring-and-more&plcmt=in-text)
 
 下个月我会带着更多更新回来。在那之前，请告诉我们你对这些新功能和改进的看法！
 

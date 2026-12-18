@@ -22,20 +22,19 @@
 
 ---
 
-Kubernetes 1.20 在 HorizontalPodAutoscaler（HPA）中引入了 [`ContainerResource` 类型指标](/docs/tasks/run-application/horizontal-pod-autoscale/#container-resource-metrics)。
+Kubernetes 1.20 在 HorizontalPodAutoscaler（HPA）中引入了 [`ContainerResource` 类型指标](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#container-resource-metrics)。
 
 在 Kubernetes 1.27 中，该特性进入 Beta，相应的特性门控（`HPAContainerMetrics`）默认启用。
 
 下图对比了同一个 Pod 在两种口径下的计算结果：
 
-{{< figure src="/images/posts/kubernetes/508-hpa-container-resource-metric/01-resource-vs-containerresource.svg"
-    caption="同一组示例数字，两种口径给出相反的结论：Resource 类型把空闲 sidecar 的大 request 算进分母，混合利用率被摊薄到 60% 目标值以下，扩容被抑制。" >}}
+![同一组示例数字，两种口径给出相反的结论：Resource 类型把空闲 sidecar 的大 request 算进分母，混合利用率被摊薄到 60% 目标值以下，扩容被抑制。](/images/posts/kubernetes/508-hpa-container-resource-metric/01-resource-vs-containerresource.svg)
 
 ## 什么是 ContainerResource 类型指标
 
 `ContainerResource` 类型指标让我们可以基于**单个容器**的资源使用情况来配置自动伸缩。
 
-在下面这个例子中，HPA 控制器会伸缩目标对象，使得所有 Pod 中 `application` 容器的 CPU 平均利用率维持在 60% 左右。（期望副本数到底怎么算，见[算法细节](/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details)。）
+在下面这个例子中，HPA 控制器会伸缩目标对象，使得所有 Pod 中 `application` 容器的 CPU 平均利用率维持在 60% 左右。（期望副本数到底怎么算，见[算法细节](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details)。）
 
 ```
 type: ContainerResource
@@ -49,7 +48,7 @@ containerResource:
 
 ## 与 Resource 类型指标的区别
 
-HPA 早就有了 [Resource 类型指标](/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-resource-metrics)。
+HPA 早就有了 [Resource 类型指标](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-resource-metrics)。
 
 你可以像下面这样定义目标资源利用率，然后 HPA 会依据当前利用率对副本数做扩缩容。
 
@@ -107,7 +106,7 @@ sum{每个容器的资源用量} / sum{每个容器的资源 request}
 
 ## 想了解更多
 
-- [ContainerResource 类型指标的官方文档](/docs/tasks/run-application/horizontal-pod-autoscale/#container-resource-metrics)
+- [ContainerResource 类型指标的官方文档](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#container-resource-metrics)
 - [KEP-1610: Container Resource based Autoscaling](https://github.com/kubernetes/enhancements/tree/master/keps/sig-autoscaling/1610-container-resource-autoscaling)
 
 ---

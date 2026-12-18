@@ -121,7 +121,7 @@
 
 通过这套配置，我们可以保证调度吞吐与现有 kube-scheduler 相近，同时让自定义调度器本身具备冗余。我们还以最小的干扰提升了集群资源利用率。
 
-{{< figure src="/images/posts/clickhouse/blog-0731-packing-kubernetes-pods-more-efficiently-saving-money/01-compare.svg" caption="LeastAllocated 把 Pod 打散到空闲节点、让缩容难以发生；MostAllocated 反其道而行，把 Pod 往已用率高的节点上挤，使老节点能跌破阈值被回收。" >}}
+![LeastAllocated 把 Pod 打散到空闲节点、让缩容难以发生；MostAllocated 反其道而行，把 Pod 往已用率高的节点上挤，使老节点能跌破阈值被回收。](/images/posts/clickhouse/blog-0731-packing-kubernetes-pods-more-efficiently-saving-money/01-compare.svg)
 
 ## 系统工具类工作负载
 

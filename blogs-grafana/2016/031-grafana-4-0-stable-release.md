@@ -21,7 +21,7 @@
 
 ---
 
-Grafana v4.0.2 已稳定，现在可以[下载](/get?pg=grafana-4-0-stable-release&plcmt=in-text)。经过了大约 4 周的 beta 修复与测试，我们很自豪地宣布 Grafana v4.0 稳定版正式发布，已经可以上生产环境。这个版本包含大量小新功能、修复与 UX 改进。但在这些常规更新之上，还有一个核心新功能：**告警（Alerting）**！下面详细介绍 Grafana v4 带来了哪些新东西。
+Grafana v4.0.2 已稳定，现在可以[下载](https://grafana.com/get?pg=grafana-4-0-stable-release&plcmt=in-text)。经过了大约 4 周的 beta 修复与测试，我们很自豪地宣布 Grafana v4.0 稳定版正式发布，已经可以上生产环境。这个版本包含大量小新功能、修复与 UX 改进。但在这些常规更新之上，还有一个核心新功能：**告警（Alerting）**！下面详细介绍 Grafana v4 带来了哪些新东西。
 
 ## 告警（Alerting）
 
@@ -29,7 +29,7 @@ Grafana v4.0.2 已稳定，现在可以[下载](/get?pg=grafana-4-0-stable-relea
 
 这个功能做了一年多，中间经历过许多次迭代与重写，只为了让地基足够稳固。能最终发布出来，我们非常自豪！由于告警的执行在后端完成，并非所有数据源插件都被支持。目前支持 Graphite、Prometheus、InfluxDB 和 OpenTSDB。Elasticsearch 正在做，但赶不上 v4 发布。
 
-{{< figure src="/images/posts/grafana/031-grafana-4-0-stable-release/01-alert-eval-loop.svg" caption="4.0 的告警评估回路：grafana-server 按规则频率在后端拉数据、压成单值、比阈值；状态变化写入 annotation store，并按渠道发出通知，通知里的图表图片取自外部图片存储。" >}}
+![4.0 的告警评估回路：grafana-server 按规则频率在后端拉数据、压成单值、比阈值；状态变化写入 annotation store，并按渠道发出通知，通知里的图表图片取自外部图片存储。](/images/posts/grafana/031-grafana-4-0-stable-release/01-alert-eval-loop.svg)
 
 > 💡 **译注**：为什么告警一上来就把数据源砍到四个？因为 4.0 的告警不是浏览器里的 JS，而是 grafana-server 里的一个后端调度器：它得自己按时去拉数据、自己算阈值。这就要求数据源插件具备**后端查询**能力。当时 Graphite、Prometheus、InfluxDB、OpenTSDB 的插件已经把查询逻辑搬进了 Go 后端，而 Elasticsearch 插件还停留在「浏览器直连」的形态——服务端拿不到查询结果，告警就无从评估。这也是之后几年 Grafana 一直推 backend plugin 的根本原因：告警、记录规则这类服务端能力，天生要求数据源能在服务端被查询。
 
@@ -59,7 +59,7 @@ Grafana v4.0.2 已稳定，现在可以[下载](/get?pg=grafana-4-0-stable-relea
 
 这是一种全新、且和以往很不一样的模板变量。它让你能在运行时即时创建新的 key/value 过滤器，key 和 value 都带自动补全。过滤条件会自动应用到所有使用该数据源的查询上。这个功能打开了更具探索性的 dashboard 的可能。右侧的 gif 动画里是一个用于 Elasticsearch 日志数据的 dashboard。它用一个 query 变量来快速切换数据的分组方式，又用一个 interval 变量控制时间桶的粒度。缺的那一块，是动态给日志查询加过滤条件的手段。有了 `Ad-Hoc Filters` 变量，你可以给任何日志属性动态加过滤器！
 
-{{< figure src="/images/posts/grafana/031-grafana-4-0-stable-release/02-adhoc-filter.svg" caption="Ad-hoc filter 的作用范围：运行时输入的 key/value 不会改 dashboard 定义，而是被附加到该数据源上每一条查询里，所以一个过滤器能同时影响多个面板。" >}}
+![Ad-hoc filter 的作用范围：运行时输入的 key/value 不会改 dashboard 定义，而是被附加到该数据源上每一条查询里，所以一个过滤器能同时影响多个面板。](/images/posts/grafana/031-grafana-4-0-stable-release/02-adhoc-filter.svg)
 
 > 💡 **译注**：在 ad-hoc filter 之前，模板变量都是「预先枚举好的选项」——query 变量从数据源里拉一批值，custom 变量由作者手写列表，interval 变量给几个固定粒度。也就是说，dashboard 作者必须先猜到读者会按哪些维度切分，再把下拉框摆上去。ad-hoc filter 把顺序倒了过来：不预置维度，探索时现场敲 key/value，条件自动追加到该数据源的每条查询。它之所以重要，是因为排障的真实路径往往是「先看到错误率飙了，才想起来要按 `host` 或 `level` 再切一刀」，而这一刀在写 dashboard 的时候根本预料不到。
 
@@ -121,7 +121,7 @@ grafana-cli plugins update-all
 
 ### 下载
 
-前往 [v4 下载页](/grafana/download?pg=grafana-4-0-stable-release&plcmt=in-text) 获取下载链接与安装说明。
+前往 [v4 下载页](https://grafana.com/grafana/download?pg=grafana-4-0-stable-release&plcmt=in-text) 获取下载链接与安装说明。
 
 非常感谢所有帮忙提 bug 报告、功能请求和 pull request 的 Grafana 用户与开发者！
 

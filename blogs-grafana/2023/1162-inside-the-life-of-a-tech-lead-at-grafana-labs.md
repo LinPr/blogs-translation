@@ -21,7 +21,7 @@
 
 ---
 
-在 Grafana Labs，我是 Data Visualization squad 的一员，做的是 [Grafana](/oss/grafana) 项目里的 [Geomap](/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/) 和 [Canvas](/docs/grafana/latest/panels-visualizations/visualizations/canvas/) 这类面板功能。大约八个月前，我的 skip-level manager 问我，愿不愿意在 squad 里担任 tech lead。
+在 Grafana Labs，我是 Data Visualization squad 的一员，做的是 [Grafana](https://grafana.com/oss/grafana) 项目里的 [Geomap](https://grafana.com/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/) 和 [Canvas](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/canvas/) 这类面板功能。大约八个月前，我的 skip-level manager 问我，愿不愿意在 squad 里担任 tech lead。
 
 我很快就答应了，但说实话，我并不真的理解这个角色到底包含什么、怎样才能做好。我熬了几个不眠之夜，在 Google 上搜「What is a tech lead?」，读博客、看 YouTube 视频。后来我意识到，要拿到我需要的答案，应该有更健康、也更有益的方式。
 

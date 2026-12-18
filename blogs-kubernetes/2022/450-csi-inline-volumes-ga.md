@@ -28,12 +28,11 @@ CSI 内联卷与 `configMap`、`downwardAPI`、`secret` 等其他临时卷类型
 
 下图是从 Pod spec 到最终挂载点的链路：
 
-{{< figure src="/images/posts/kubernetes/450-csi-inline-volumes-ga/01-mount-path.svg"
-    caption="内联卷没有独立的 PV 对象：kubelet 依据 Pod spec 里的 csi 声明直接调用驱动的 NodePublishVolume，把卷挂进容器。" >}}
+![内联卷没有独立的 PV 对象：kubelet 依据 Pod spec 里的 csi 声明直接调用驱动的 NodePublishVolume，把卷挂进容器。](/images/posts/kubernetes/450-csi-inline-volumes-ga/01-mount-path.svg)
 
 ## 1.25 有什么新变化？
 
-1.25 中与该特性相关的是一些 bug 修复，同时随着转为 GA，[`CSIInlineVolume` 特性门控](/docs/reference/command-line-tools-reference/feature-gates/)已被锁定为 `True`。没有新的 API 变更，因此在 beta 期间使用该特性的用户除了这些 bug 修复之外，不会察觉到明显变化。
+1.25 中与该特性相关的是一些 bug 修复，同时随着转为 GA，[`CSIInlineVolume` 特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)已被锁定为 `True`。没有新的 API 变更，因此在 beta 期间使用该特性的用户除了这些 bug 修复之外，不会察觉到明显变化。
 
 - [#89290 - CSI 内联卷应支持 fsGroup](https://github.com/kubernetes/kubernetes/issues/89290)
 - [#79980 - CSI 卷重建对临时卷不生效](https://github.com/kubernetes/kubernetes/issues/79980)
@@ -50,8 +49,7 @@ CSI 内联卷面向的是那些应当跟随 Pod 生命周期的简单本地卷�
 
 > 💡 **译注**：最后一条是最容易出事的边界。常规做法里，`volumeAttributes` 写在 `StorageClass` 里，而 `StorageClass` 是集群级资源、通常只有管理员能创建；内联卷则把这份参数搬进了 Pod spec，等于把"传什么参数给驱动"的决定权交给了能创建 Pod 的人。一个驱动如果原本只暴露给管理员，它的 `volumeAttributes` 里可能包含后端地址、桶名、访问路径之类的信息，一旦允许内联使用，普通用户就能自己填。所以开放 `Ephemeral` 生命周期模式本身就是一个授权决定，而不是纯粹的启用便利。
 
-{{< figure src="/images/posts/kubernetes/450-csi-inline-volumes-ga/02-when-to-use.svg"
-    caption="判据收敛为一条：卷的生死是否应当跟着 Pod 走。需要快照、克隆、扩容或长期保留的场景都不属于内联卷。" >}}
+![判据收敛为一条：卷的生死是否应当跟着 Pod 走。需要快照、克隆、扩容或长期保留的场景都不属于内联卷。](/images/posts/kubernetes/450-csi-inline-volumes-ga/02-when-to-use.svg)
 
 ## 如何使用这个特性
 
@@ -115,16 +113,16 @@ spec:
 
 对于哪些 CSI 驱动可以用于内联卷，需要特别斟酌。`volumeAttributes` 通常通过 `StorageClass` 控制，其中可能包含应当只由集群管理员掌控的参数。允许某个 CSI 驱动用于内联临时卷，意味着任何有权限创建 Pod 的用户，都可以通过 Pod spec 向该驱动提供 `volumeAttributes`。
 
-集群管理员可以选择在 CSIDriver spec 中省略（或移除）`Ephemeral`，以阻止该驱动被用作内联临时卷；也可以使用[准入 webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/) 来限制该驱动的使用方式。
+集群管理员可以选择在 CSIDriver spec 中省略（或移除）`Ephemeral`，以阻止该驱动被用作内联临时卷；也可以使用[准入 webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/) 来限制该驱动的使用方式。
 
 ## 参考资料
 
 关于该特性的更多信息，参见：
 
-- [Kubernetes 文档](/docs/concepts/storage/ephemeral-volumes/#csi-ephemeral-volumes)
+- [Kubernetes 文档](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#csi-ephemeral-volumes)
 - [CSI 文档](https://kubernetes-csi.github.io/docs/ephemeral-local-volumes.html)
 - [KEP-596](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/596-csi-inline-volumes/README.md)
-- [CSI 内联卷的 Beta 公告博客](/blog/2020/01/21/csi-ephemeral-inline-volumes/)
+- [CSI 内联卷的 Beta 公告博客](https://kubernetes.io/blog/2020/01/21/csi-ephemeral-inline-volumes/)
 
 ---
 

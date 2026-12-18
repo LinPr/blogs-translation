@@ -52,7 +52,7 @@
 
 ## 选择 ClickHouse 来扩展可观测性
 
-2024 年底，Maruth 和 Anthropic 团队开始寻找更好的数据库方案。他们的愿望清单相当激进："我们需要实时摄取海量数据；需要对半结构化数据做快速、交互式、功能丰富的分析；需要它部署在 Anthropic 的安全计算环境里；还需要一套[可扩展的成本结构](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。"
+2024 年底，Maruth 和 Anthropic 团队开始寻找更好的数据库方案。他们的愿望清单相当激进："我们需要实时摄取海量数据；需要对半结构化数据做快速、交互式、功能丰富的分析；需要它部署在 Anthropic 的安全计算环境里；还需要一套[可扩展的成本结构](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。"
 
 在此之上，他们还想要一个能和业界标准可观测性工具配合良好、并且不需要人天天盯着的数据库。"我的团队在 1 月之前只有三个人，"Maruth 说，"我们不想把自己逼疯。"
 

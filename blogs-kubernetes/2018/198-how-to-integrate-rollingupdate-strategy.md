@@ -41,8 +41,7 @@ MySQL 分片集群是一种横向扩展的数据库架构。它基于哈希算�
 
 下图示意 Proxy 与各分片的关系：
 
-{{< figure src="/images/posts/kubernetes/198-how-to-integrate-rollingupdate-strategy/01-sharding-arch.svg"
-    caption="分片集群组成：客户端只面对 Proxy，由它按 hash 把请求路由到 8 个分片；每个分片背后是一个 StatefulSet 加一个独立的 MySQL 实例。" >}}
+![分片集群组成：客户端只面对 Proxy，由它按 hash 把请求路由到 8 个分片；每个分片背后是一个 StatefulSet 加一个独立的 MySQL 实例。](/images/posts/kubernetes/198-how-to-integrate-rollingupdate-strategy/01-sharding-arch.svg)
 
 所有分片都由 Kubernetes StatefulSet、Service、StorageClass、ConfigMap、Secret 和 MySQL 构成。WQ-RDS 管理整个分片集群的生命周期。分片集群的优势很明显：
 
@@ -139,8 +138,7 @@ Kubernetes 1.7 引入了一个重要特性：为 StatefulSet 增加自动更新�
 
 下图示意「严格递减」的具体顺序：
 
-{{< figure src="/images/posts/kubernetes/198-how-to-integrate-rollingupdate-strategy/02-rolling-order.svg"
-    caption="滚动顺序：从序号最大的分片开始，逐个递减、等待前一个就绪后才推进；区别在于 WQ-RDS 是就地更新分片，而不是重建 pod。" >}}
+![滚动顺序：从序号最大的分片开始，逐个递减、等待前一个就绪后才推进；区别在于 WQ-RDS 是就地更新分片，而不是重建 pod。](/images/posts/kubernetes/198-how-to-integrate-rollingupdate-strategy/02-rolling-order.svg)
 
 ### WQ-RDS 中的 Controller revision
 

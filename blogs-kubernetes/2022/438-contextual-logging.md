@@ -85,8 +85,7 @@ I1126 10:31:50.378228  121736 structured_logging.go:60] "using InfoS with\nthe m
 
 下图示意 logger 如何沿调用链流动：
 
-{{< figure src="/images/posts/kubernetes/438-contextual-logging/01-logger-propagation.svg"
-    caption="上下文日志的数据流：调用方把带名字与键值的 logger 放进 ctx，库函数用 FromContext 取出，最终由二进制选定的后端（zapr 的 JSON 或 klog 文本）输出。" >}}
+![上下文日志的数据流：调用方把带名字与键值的 logger 放进 ctx，库函数用 FromContext 取出，最终由二进制选定的后端（zapr 的 JSON 或 klog 文本）输出。](/images/posts/kubernetes/438-contextual-logging/01-logger-propagation.svg)
 
 在 Kubernetes 1.24 中，上下文日志是一个新的 alpha 特性，特性门控名为 `ContextualLogging`。当它被禁用（默认即如此）时，新的 klog 上下文日志 API 调用（见下文）会变成空操作，以避免性能或功能上的回归。
 
@@ -112,8 +111,7 @@ klog 的示例代码里还包含一个[示例](https://github.com/kubernetes/klo
 
 下图对比全局 logger 与上下文 logger 的差别：
 
-{{< figure src="/images/posts/kubernetes/438-contextual-logging/02-global-vs-contextual.svg"
-    caption="两种日志接入方式的差异：全局 logger 让并发操作的输出混在一起，上下文 logger 让每条输出都带上调用方的名字与字段。" >}}
+![两种日志接入方式的差异：全局 logger 让并发操作的输出混在一起，上下文 logger 让每条输出都带上调用方的名字与字段。](/images/posts/kubernetes/438-contextual-logging/02-global-vs-contextual.svg)
 
 ## klog 的增强
 

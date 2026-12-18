@@ -21,11 +21,11 @@
 
 ---
 
-你可以查看 [changelog](https://github.com/grafana/agent/blob/v0.40.0/CHANGELOG.md) 了解完整的变更列表，以及我们的[升级指南](/docs/agent/v0.40/flow/release-notes/?pg=blog&plcmt=body-txt)了解破坏性变更，不过我们在下面汇总了本次 Agent 发布的一些亮点。
+你可以查看 [changelog](https://github.com/grafana/agent/blob/v0.40.0/CHANGELOG.md) 了解完整的变更列表，以及我们的[升级指南](https://grafana.com/docs/agent/v0.40/flow/release-notes/?pg=blog&plcmt=body-txt)了解破坏性变更，不过我们在下面汇总了本次 Agent 发布的一些亮点。
 
 ## 自定义组件（Custom components）
 
-为了让 [Flow](/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-v0-40-custom-components-and-modules-for-easier-configuration&plcmt=in-text) —— Grafana Agent 基于组件的那个版本 —— 更加*可定制*，我们引入了声明[自定义组件](/docs/agent/latest/flow/concepts/custom_components/?pg=blog&plcmt=body-txt)的能力。自定义组件可以使用已有的组件与标准库，从而让你创建自己的可复用组件。
+为了让 [Flow](https://grafana.com/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-v0-40-custom-components-and-modules-for-easier-configuration&plcmt=in-text) —— Grafana Agent 基于组件的那个版本 —— 更加*可定制*，我们引入了声明[自定义组件](https://grafana.com/docs/agent/latest/flow/concepts/custom_components/?pg=blog&plcmt=body-txt)的能力。自定义组件可以使用已有的组件与标准库，从而让你创建自己的可复用组件。
 
 举个例子，假设你的某个 JSON 文件里有一个 URL，需要在整条 pipeline 里以不同方式复用，你可以这样写：
 
@@ -64,9 +64,9 @@ prometheus.remote_write "demo" {
 
 随着 Grafana Agent 0.40 的发布，我们带来了全新的模块配置方式！
 
-自定义组件可以用来减少单个配置文件内部的重复，但如果你想在**多条 pipeline 之间**复用配置，那就该用[模块（modules）](/docs/agent/latest/flow/concepts/modules/?pg=blog&plcmt=body-txt)了。
+自定义组件可以用来减少单个配置文件内部的重复，但如果你想在**多条 pipeline 之间**复用配置，那就该用[模块（modules）](https://grafana.com/docs/agent/latest/flow/concepts/modules/?pg=blog&plcmt=body-txt)了。
 
-设想你在 [Kubernetes 环境](/solutions/kubernetes/?pg=blog&plcmt=body-txt)里跑一组应用。如果你想统一所有被监控应用与基础设施发送的 label 集合，可以创建一个模块，让这件事变得很简单！
+设想你在 [Kubernetes 环境](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)里跑一组应用。如果你想统一所有被监控应用与基础设施发送的 label 集合，可以创建一个模块，让这件事变得很简单！
 
 `kubernetes_helper.river`
 
@@ -196,7 +196,7 @@ prometheus.remote_write "cloud" {
 
 和往常一样，我们很想听到你的反馈，欢迎来 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-agent-v0-40-custom-components-and-modules-for-easier-configuration&plcmt=in-text)，或直接看 [Agent 仓库](https://github.com/grafana/agent)。期待你的评论与建议！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

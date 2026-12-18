@@ -141,7 +141,7 @@ AI 系统可以随时间保留并回忆信息，这有助于它们做出更好�
 
 我们最近发布了官方的 [ClickHouse MCP server](https://github.com/ClickHouse/mcp-clickhouse/)，可在 AI 模型与 ClickHouse 实例之间搭桥。它只暴露 3 个简单的工具，让 LLM 能列出所连 ClickHouse 实例上的数据库、列出表，以及最重要的——执行 select 查询。
 
-{{< figure src="/images/posts/clickhouse/blog-0051-agent-facing-analytics/01-flow.svg" caption="一次 Agent 查询的完整链路：含糊的自然语言问题经 LLM 拆成多轮 SQL，由 MCP Server 的 3 个工具转发给 ClickHouse，结果再回到模型组织成结论与可视化。" >}}
+![一次 Agent 查询的完整链路：含糊的自然语言问题经 LLM 拆成多轮 SQL，由 MCP Server 的 3 个工具转发给 ClickHouse，结果再回到模型组织成结论与可视化。](/images/posts/clickhouse/blog-0051-agent-facing-analytics/01-flow.svg)
 
 > 💡 **译注**：为什么 3 个工具就够了？关键在于 `run_query` 让 Agent 能拿到「任意 SQL 的结果」，而不是被限制在一组预定义指标上。表结构探测（`list_tables`）加自由查询这两件事，等价于把数据库的「探索能力」整体交出去；MCP 的作用不是增加能力，而是把这条通道标准化——换成任何兼容 MCP 的客户端和模型，接法都一样。
 

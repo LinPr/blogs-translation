@@ -72,8 +72,7 @@ TL;DR：这篇博客讲的是用 Devtron 做临时环境会容易很多——降
 
 下图对比两种做法的资源边界：
 
-{{< figure src="/images/posts/cncf/870-unlocking-the-power-of-ephemeral-environments-with-devtron/01-approach-compare.svg"
-    caption="两代做法对比：左侧为每条分支拉起独立集群或虚拟机，隔离彻底但创建慢、闲置贵；右侧在同一集群内用 namespace 划分，配合 KEDA 把副本数在 0 与 N 之间自动摆动。" >}}
+![两代做法对比：左侧为每条分支拉起独立集群或虚拟机，隔离彻底但创建慢、闲置贵；右侧在同一集群内用 namespace 划分，配合 KEDA 把副本数在 0 与 N 之间自动摆动。](/images/posts/cncf/870-unlocking-the-power-of-ephemeral-environments-with-devtron/01-approach-compare.svg)
 
 ### 如何在 K8s 里手动搭一个临时环境？
 
@@ -195,8 +194,7 @@ Step 6：在 Devtron 仪表盘里，它会自动识别 ingress 的 host 并显�
 
 下图是这套按需伸缩的时序：
 
-{{< figure src="/images/posts/cncf/870-unlocking-the-power-of-ephemeral-environments-with-devtron/02-http-scale-sequence.svg"
-    caption="从零副本到可服务流量：HTTPScaledObject 拦截首个请求，KEDA 把 Deployment 从 0 拉到 1；空闲一段时间后 interceptor 判定无流量，再缩回 0。" >}}
+![从零副本到可服务流量：HTTPScaledObject 拦截首个请求，KEDA 把 Deployment 从 0 拉到 1；空闲一段时间后 interceptor 判定无流量，再缩回 0。](/images/posts/cncf/870-unlocking-the-power-of-ephemeral-environments-with-devtron/02-http-scale-sequence.svg)
 
 > 💡 **译注**：为什么「缩到零」在 Kubernetes 上需要额外一层组件，而不是 HPA 直接搞定？标准 HPA 只能基于已有的指标（CPU、内存、自定义指标）做伸缩，而副本数为 0 时既没有 Pod 也没有指标，HPA 自己的规则就形成了死循环——没有流量→没有指标→无法判断该不该扩容→永远起不来。KEDA 的 HTTP Add-on 用 interceptor 在 Service 前面挂了常驻的代理：请求先到这里，代理据此把副本数从 0 拉起，同时把请求挂住等 Pod 就绪，然后再转发。代价是这条关键路径上多了一个必须高可用的组件，interceptor 挂了整个环境的冷启动入口就没了。
 

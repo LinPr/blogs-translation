@@ -52,7 +52,7 @@
 
 单条查询约束逼出一条固定的骨架：解析 → 展开 → 折叠 → 聚合。下面每一道题的解法都可以放回这条流水线上看——区别只在于用 `arrayJoin` 还是 `ngrams` 展开、用 `arrayFold` 还是递归 CTE 折叠。
 
-{{< figure src="/images/posts/clickhouse/blog-0210-clickhouse-advent-of-code-2025/01-flow.svg" caption="单条查询的通用骨架：原始输入在 CTE 内被解析成列、展开成行，再由累加器折叠出状态，最后聚合出两问结果，全程不落任何表。" >}}
+![单条查询的通用骨架：原始输入在 CTE 内被解析成列、展开成行，再由累加器折叠出状态，最后聚合出两问结果，全程不落任何表。](/images/posts/clickhouse/blog-0210-clickhouse-advent-of-code-2025/01-flow.svg)
 
 ## Day 1：秘密入口
 

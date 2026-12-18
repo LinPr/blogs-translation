@@ -20,19 +20,19 @@
 
 ---
 
-Grafana Labs 在 GKE 上有 8 个以上集群，运行着 270 个不同规格的节点，所有托管指标与托管日志的 [Grafana Cloud](/products/cloud?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text) 产品都跑在 16 核 64G 的机器上。在柏林最近的 [All Systems Go! 大会](https://all-systems-go.io/)上，用户体验总监 David Kaltschmidt 做了一场演讲，讲 Grafana Labs 内部怎么监控这些集群和服务器，并分享了一些最佳实践。
+Grafana Labs 在 GKE 上有 8 个以上集群，运行着 270 个不同规格的节点，所有托管指标与托管日志的 [Grafana Cloud](https://grafana.com/products/cloud?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text) 产品都跑在 16 核 64G 的机器上。在柏林最近的 [All Systems Go! 大会](https://all-systems-go.io/)上，用户体验总监 David Kaltschmidt 做了一场演讲，讲 Grafana Labs 内部怎么监控这些集群和服务器，并分享了一些最佳实践。
 
-这套基础设施监控涉及用 [Prometheus](https://prometheus.io/) 采指标、用 [Loki](https://github.com/grafana/loki) 收日志、用 [Jaeger](https://github.com/jaegertracing/jaeger) 做分布式追踪，另外还用了[监控 mixin](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text)。
+这套基础设施监控涉及用 [Prometheus](https://prometheus.io/) 采指标、用 [Loki](https://github.com/grafana/loki) 收日志、用 [Jaeger](https://github.com/jaegertracing/jaeger) 做分布式追踪，另外还用了[监控 mixin](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text)。
 
 ## 告警
 
 在 Grafana Labs，「我们做的是 dashboard 软件，但我们并不想整天盯着 dashboard 看，」Kaltschmidt 说。「所以我们尽量把监控做成基于告警的：用我们自己产出的时序数据写告警，只在真的有事发生时通知我们。」
 
-这就要求团队确保：任何收到 page 的人，手里都有能用的 dashboard 和靠谱的处置流程。这件事靠 [Prometheus](/oss/prometheus/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text) 配合 [node exporter](https://github.com/prometheus/node_exporter) 完成——后者是跑在主机上的服务，采集 \*NIX 内核暴露的硬件与操作系统指标。它用 Go 写成，指标采集器是可插拔的。
+这就要求团队确保：任何收到 page 的人，手里都有能用的 dashboard 和靠谱的处置流程。这件事靠 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text) 配合 [node exporter](https://github.com/prometheus/node_exporter) 完成——后者是跑在主机上的服务，采集 \*NIX 内核暴露的硬件与操作系统指标。它用 Go 写成，指标采集器是可插拔的。
 
 下图示意这条「只靠告警」的回路里各环节的分工：
 
-{{< figure src="/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/01-flow.svg" caption="采集与规则评估是全天候在跑的；dashboard 不在日常路径上，它只在有人被 page 叫起来之后才被打开，用来把告警指向的问题定位到具体节点与时间点。" >}}
+![采集与规则评估是全天候在跑的；dashboard 不在日常路径上，它只在有人被 page 叫起来之后才被打开，用来把告警指向的问题定位到具体节点与时间点。](/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/01-flow.svg)
 
 采集模块这么多，Kaltschmidt 说他去请教了 GitLab 的 [Ben Kochie](https://gitlab.com/bjk-gitlab)，对方给他指了这张图：
 
@@ -42,7 +42,7 @@ Grafana Labs 在 GKE 上有 8 个以上集群，运行着 270 个不同规格的
 
 下图按同样的映射关系，把后面几节要逐个讲的口径放到一起对照：
 
-{{< figure src="/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/02-fanout.svg" caption="一个 node exporter 进程合并了多个可插拔 collector，每个模块对应一组以模块名命名的 node_ 前缀指标；后面几节按「利用率、饱和度」两类口径分别挑用它们。" >}}
+![一个 node exporter 进程合并了多个可插拔 collector，每个模块对应一组以模块名命名的 node_ 前缀指标；后面几节按「利用率、饱和度」两类口径分别挑用它们。](/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/02-fanout.svg)
 
 ## 用到的指标
 
@@ -91,13 +91,13 @@ Kaltschmidt 提醒听众：跑 node exporter 时，一定要清楚自己产出�
 
 这个技巧的本质是把「日常抓取」和「深度排查」两种负载隔离开：
 
-{{< figure src="/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/03-compare.svg" caption="两个实例共享同一台主机，但被抓取的频率与模块范围不同：常规路径只碰最小集，排障时才轮到全集，因此高频抓取不再为全量指标付出存储代价。" >}}
+![两个实例共享同一台主机，但被抓取的频率与模块范围不同：常规路径只碰最小集，排障时才轮到全集，因此高频抓取不再为全量指标付出存储代价。](/images/posts/grafana/274-how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana/03-compare.svg)
 
 另一位 Grafana Labs 成员 [Björn Rabenstein](https://github.com/beorn7) 推荐 [textfile collector](https://github.com/prometheus-community/node-exporter-textfile-collector-scripts)。「它会把指定目录下文件里的小段文本，加到 Prometheus 正在抓取的导出指标文本里，」Kaltschmidt 说。「举个例子，如果你有备份、推送系统更新这类维护作业，你可以写一行小文件记录上一轮是什么时候跑的，然后创建一个告警，检查这个时间戳并与当前时间比较。如果你的备份已经三天没跑了，那大概该告警了。」
 
 另一个用例是：如果你有大量应用软件跑在裸金属上，整个机队里有些机器开了某些特性、有些没开。「能有一个总体视图，看到机队里有多大比例开了某个特性，是件好事，」Kaltschmidt 说。「像 `my_feature_enabled` 这样设为 0 或 1 的指标能帮你跟踪它。」
 
-Kaltschmidt 还建议研究 [GitLab 的基础设施监控 dashboard](https://dashboards.gitlab.com/d/RZmbBr7mk/gitlab-triage?orgId=1&refresh=30s)，GitLab 已经把[它公开了](/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text)。
+Kaltschmidt 还建议研究 [GitLab 的基础设施监控 dashboard](https://dashboards.gitlab.com/d/RZmbBr7mk/gitlab-triage?orgId=1&refresh=30s)，GitLab 已经把[它公开了](https://grafana.com/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/?pg=how-to-do-effective-infrastructure-monitoring-for-linux-with-grafana&plcmt=in-text)。
 
 ## 如何组织这一切
 

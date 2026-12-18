@@ -22,7 +22,7 @@
 
 ---
 
-我们很高兴听到 OpenMeter 的 CEO 兼联合创始人 Peter Marton 在[最近一次 ClickHouse 旧金山 meetup](/videos/kafka-and-clickhouse) 上分享他们公司的数据摄取方案，重点是他们的 Kafka + ClickHouse 架构。
+我们很高兴听到 OpenMeter 的 CEO 兼联合创始人 Peter Marton 在[最近一次 ClickHouse 旧金山 meetup](https://clickhouse.com/videos/kafka-and-clickhouse) 上分享他们公司的数据摄取方案，重点是他们的 Kafka + ClickHouse 架构。
 
 [OpenMeter](https://openmeter.io) 帮助 AI 与云公司采用按用量定价的模式。为了满足 AI 业务的需求、支撑用量上限执行这类实时场景，OpenMeter 团队打造了一套可扩展、健壮的计量系统，能够处理每秒数百万条可计费事件，底层建在 ClickHouse Cloud 之上。今天，按用量定价与计费对许多云基础设施、开发者工具和 AI SaaS 服务来说都是关键能力。然而很多采用这种模式的公司都会在两点上遇到挑战：一是保证计量精确以支撑准确计费，二是向用户提供实时的用量反馈。
 

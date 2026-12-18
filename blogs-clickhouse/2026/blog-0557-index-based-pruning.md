@@ -24,7 +24,7 @@
 
 ClickHouse 有若干种方式来实现这件事。这篇博客里，我们会用一份英国房产成交数据集，走一遍三种基于索引的裁剪技术——让你清楚知道什么时候该抓哪一个。
 
-{{< figure src="/images/posts/clickhouse/blog-0557-index-based-pruning/01-flow.svg" caption="三种裁剪技术的分工：主键索引负责排序键前缀、轻量投影负责非主键列、skip index 补充与主键相关的列，每一层都在缩小要读的 granule 数。" >}}
+![三种裁剪技术的分工：主键索引负责排序键前缀、轻量投影负责非主键列、skip index 补充与主键相关的列，每一层都在缩小要读的 granule 数。](/images/posts/clickhouse/blog-0557-index-based-pruning/01-flow.svg)
 
 ## 裁剪技术之一：主键索引 {#pruning_technique_1_primary_index}
 

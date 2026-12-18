@@ -40,13 +40,13 @@
 
 **6. 过滤日志。** 如果你收到的日志量很大，可以把不关心的那些过滤掉。日志可以按不同条件过滤，比如 level、status、body 等等。
 
-**7. 添加注解。** 如果这还不够，你随时可以[基于日志数据库添加注解](/blog/2019/10/10/new-in-grafana-6-4-loki-annotations/?pg=new-in-grafana-6-4-the-logs-panel&plcmt=in-text)。进入 dashboard settings 添加新的 Annotation，选择你的日志数据库作为数据源，填入相关查询。在我们的例子里，就是错误日志。
+**7. 添加注解。** 如果这还不够，你随时可以[基于日志数据库添加注解](https://grafana.com/blog/2019/10/10/new-in-grafana-6-4-loki-annotations/?pg=new-in-grafana-6-4-the-logs-panel&plcmt=in-text)。进入 dashboard settings 添加新的 Annotation，选择你的日志数据库作为数据源，填入相关查询。在我们的例子里，就是错误日志。
 
 **8. 现在你就能看到带实际错误信息的注解了。**
 
 下图概括了这套「从指标复制出一个日志面板」的构造思路：
 
-{{< figure src="/images/posts/grafana/278-new-in-grafana-6-4-the-logs-panel/01-flow.svg" caption="复制面板保留时间范围与模板变量，先复制查询再切换数据源，最后把可视化换成 Logs，并把查询改写成 LogQL。" >}}
+![复制面板保留时间范围与模板变量，先复制查询再切换数据源，最后把可视化换成 Logs，并把查询改写成 LogQL。](/images/posts/grafana/278-new-in-grafana-6-4-the-logs-panel/01-flow.svg)
 
 两个面板共享时间窗口与变量，因此指标上的那个错误尖峰和日志里的错误行是同一时刻的同一件事，排查时不需要在两个页面之间对时间。
 
@@ -54,7 +54,7 @@
 
 监控日志至关重要。每个系统管理员都应该做这件事，因为它给你的日志提供了可视化反馈，从而让你能赋予它们意义。使用 Logs 面板，你还可以按特定词、标签或时间范围快速过滤。
 
-关于 Logs 面板的更多信息，请看[文档](/docs/features/panels/logs/?pg=new-in-grafana-6-4-the-logs-panel&plcmt=in-text)，以及 Grafana Labs 团队成员制作的[这段视频](https://www.linkedin.com/posts/wardbekker_grafana-prometheus-loki-ugcPost-6587272710215262208-Gi__/)里的演示。
+关于 Logs 面板的更多信息，请看[文档](https://grafana.com/docs/features/panels/logs/?pg=new-in-grafana-6-4-the-logs-panel&plcmt=in-text)，以及 Grafana Labs 团队成员制作的[这段视频](https://www.linkedin.com/posts/wardbekker_grafana-prometheus-loki-ugcPost-6587272710215262208-Gi__/)里的演示。
 
 > 💡 **译注**：为什么一定要「复制现有面板」而不是「新建面板」？因为 Grafana 的模板变量（如 `$namespace`）和时间范围是 dashboard 级别的，但每条查询是在面板编辑时对数据源求值的。复制面板能保证新旧两个面板的变量求值结果、时间窗口、面板宽度完全一致，视觉上才能一眼对齐；新建面板则要手工再对一遍这些条件，很容易出现「看起来在同一屏、其实差了几分钟」的假关联。
 

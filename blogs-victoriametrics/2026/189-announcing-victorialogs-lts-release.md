@@ -83,7 +83,7 @@ VictoriaLogs v1.52 是适合作为长寿命线的好基础。它把 Docker 镜�
 
 同时，我们会继续以平常节奏在社区版本中交付 VictoriaLogs 新特性。LTS 不会让开源版变慢。相反，它给了那些需要稳定性的团队一个在我们前进时仍然站得住的地方。
 
-想让你的 VictoriaLogs 部署用上 LTS？[联系我们](/contact-us/)，或开始[免费企业版试用](/products/enterprise/)。
+想让你的 VictoriaLogs 部署用上 LTS？[联系我们](https://victoriametrics.com/contact-us/)，或开始[免费企业版试用](https://victoriametrics.com/products/enterprise/)。
 
 > 💡 **译注**：这里的「backport（回移）」指的是把在主干（最新版本）上修好的补丁，移植到更老的稳定分支上。它只搬迁修复、不搬迁新功能，这正是 LTS 能在 12 个月内保持行为稳定的前提。企业用户升级时需要注意的隐含约束是：LTS 只接收安全与重要 bug 修复，因此任何你依赖的新特性都不会反向出现在 LTS 线上——如果某次故障需要某个仅存在于新版本的修复，标准做法是升级到下一条 LTS 线而不是等待回移。
 
@@ -99,13 +99,13 @@ VictoriaLogs v1.52 是适合作为长寿命线的好基础。它把 Docker 镜�
 
 **下一条 LTS 线什么时候？** 新的 LTS 线每 6 个月发布一次。下一条发布之后，v1.52.x 与新线会并行支持，给你最多 6 个月迁移时间。
 
-**哪里能了解更多？** 见 [LTS 文档](https://docs.victoriametrics.com/victorialogs/lts-releases/)、[联系我们](/contact-us/)，或者在我们的 [公开 Slack](https://inviter.co/victoriametrics) 里提问。
+**哪里能了解更多？** 见 [LTS 文档](https://docs.victoriametrics.com/victorialogs/lts-releases/)、[联系我们](https://victoriametrics.com/contact-us/)，或者在我们的 [公开 Slack](https://inviter.co/victoriametrics) 里提问。
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [lts](/blog/tags/lts/)
-- [observability](/blog/tags/observability/)
-- [logs](/blog/tags/logs/)
-- [roadmap](/blog/tags/roadmap/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [lts](https://victoriametrics.com/blog/tags/lts/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [logs](https://victoriametrics.com/blog/tags/logs/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
 
 ---
 

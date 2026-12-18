@@ -48,8 +48,7 @@ AI agent 不只是调用 API。它们会跑 shell、安装软件包、读文件�
 
 gateway 创建 Kubernetes 对象，Agent Sandbox 创建 agent Pod。agent Pod 自身没有出站网络访问能力；supervisor 打开通向它的唯一一条连接，agent 发出的每个请求都要沿这条连接回来做策略检查。Kyverno 在准入阶段检查这些 Kubernetes 对象。
 
-{{< figure src="/images/posts/cncf/1664-openshell-on-kubernetes-a-guide-for-platform-engineers/01-control-path.svg"
-    caption="控制路径：客户端不碰 Kubernetes API，请求全部经 gateway 落到对象上；NetworkPolicy 与处于 suspended 状态的 Sandbox 先落地，workload Pod 被调度门挡住，直到 supervisor 就位。" >}}
+![控制路径：客户端不碰 Kubernetes API，请求全部经 gateway 落到对象上；NetworkPolicy 与处于 suspended 状态的 Sandbox 先落地，workload Pod 被调度门挡住，直到 supervisor 就位。](/images/posts/cncf/1664-openshell-on-kubernetes-a-guide-for-platform-engineers/01-control-path.svg)
 
 1. **准备集群。** 装一个同时能执行 ingress 和 egress NetworkPolicy 的 CNI——demo 用 Cilium 替换了 kindnet。然后安装 Agent Sandbox 控制器和 CRD，再装 OpenShell gateway 的 Helm chart。
 2. **创建沙箱。** `openshell sandbox create --workspace demo --name policy-demo --from nicolaka/netshoot@sha256:… --no-auto-providers` 通过 mTLS 把请求发给 gateway。客户端从不直接与 Kubernetes API 对话。workspace（这里是 `demo`）把沙箱、策略和日志归到一组。
@@ -66,8 +65,7 @@ OpenShell 只检查它维持安全所必需的 Pod 设置。至于跑哪些镜�
 
 刚才那 10 步在数据面上是一条闭合环路：agent 的进程活在 Pod 里，但它发出的每一个出站请求都得沿唯一那条连接回到 supervisor，由 supervisor 完成策略判定后才决定是否打开上游连接。
 
-{{< figure src="/images/posts/cncf/1664-openshell-on-kubernetes-a-guide-for-platform-engineers/02-request-path.svg"
-    caption="数据路径：agent Pod 没有自己的出站通路，所有请求在 supervisor 处汇聚并接受检查；被拒绝时返回 policy_denied 与机器可读的原因，让 agent 改请求而不是反复撞墙。" >}}
+![数据路径：agent Pod 没有自己的出站通路，所有请求在 supervisor 处汇聚并接受检查；被拒绝时返回 policy_denied 与机器可读的原因，让 agent 改请求而不是反复撞墙。](/images/posts/cncf/1664-openshell-on-kubernetes-a-guide-for-platform-engineers/02-request-path.svg)
 
 > 💡 **译注**：为什么非要在沙箱外面再放一个 supervisor，而不是把策略交给 NetworkPolicy 或容器本身？因为 NetworkPolicy 的作用点是「Pod 之间的 L3/L4 连接」，它无法区分同一个 Pod 里 `curl` 和 `python` 谁发的包，也看不到 HTTP method。而 agent 的行为特征是「在一个容器里跑任意代码」，所以唯一能同时看到**调用者身份、发起调用的二进制、以及应用层语义**的位置，只能是容器外面那个被强制代理所有出站流量的进程。这也是 OpenShell 把「凭据占位符」放在 supervisor 里做替换的原因：真实的 key 从来没进过沙箱，即使 agent 被提示注入攻陷，能泄露的也只有占位符。
 

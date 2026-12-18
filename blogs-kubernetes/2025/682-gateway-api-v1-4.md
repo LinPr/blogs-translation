@@ -53,7 +53,7 @@ BackendTLSPolicy 的 `validation` 配置还要求提供 `caCertificateRefs` 或 
 
 下图是这一跳的位置与 `validation` 的构成：
 
-{{< figure src="/images/posts/kubernetes/682-gateway-api-v1-4/01-backend-tls.svg" caption="客户端到 Gateway 的 TLS 一直存在，BackendTLSPolicy 补的是 Gateway 到后端 Pod 这一段：hostname 决定 SNI 与默认校验目标，CA 来源二选一，SAN 一旦指定就接管认证。" >}}
+![客户端到 Gateway 的 TLS 一直存在，BackendTLSPolicy 补的是 Gateway 到后端 Pod 这一段：hostname 决定 SNI 与默认校验目标，CA 来源二选一，SAN 一旦指定就接管认证。](/images/posts/kubernetes/682-gateway-api-v1-4/01-backend-tls.svg)
 
 在下面这个示例中，BackendTLSPolicy 被配置为使用 `auth-cert` ConfigMap 中定义的证书，与一个 TLS 加密的上游连接通信，其中支撑 auth Service 的 Pod 需要为 `auth.example.com` 提供有效证书。它使用了 Hostname 类型的 `subjectAltNames`，但你也可以使用 URI 类型。
 
@@ -319,7 +319,7 @@ GEP-91：[解决连接合并（connection coalescing）的安全问题](https://
 
 下图对比了两种访问顺序下的行为差异：
 
-{{< figure src="/images/posts/kubernetes/682-gateway-api-v1-4/02-connection-reuse.svg" caption="先连严格 listener 再连通配 listener 一切正常；反过来先连通配 listener、再复用同一条连接访问严格 listener，客户端证书不会被重新校验，严格 listener 的 mTLS 要求就被绕过了。" >}}
+![先连严格 listener 再连通配 listener 一切正常；反过来先连通配 listener、再复用同一条连接访问严格 listener，客户端证书不会被重新校验，严格 listener 的 mTLS 要求就被绕过了。](/images/posts/kubernetes/682-gateway-api-v1-4/02-connection-reuse.svg)
 
 #### 为什么基于 SNI 的 mTLS 不是答案
 
@@ -449,11 +449,11 @@ Gateway API 子项目对 HTTPRoute 中的实验性 CORS 支持引入了一处破
 
 ## 相关 Kubernetes 博客文章
 
-- [Gateway API v1.3.0：请求镜像、CORS、Gateway 合并与重试预算的进展](/blog/2025/06/02/gateway-api-v1-3/)（2025 年 6 月）
-- [Gateway API v1.2：WebSocket、超时、重试及更多](/blog/2024/11/21/gateway-api-v1-2/)（2024 年 11 月）
-- [Gateway API v1.1：Service mesh、GRPCRoute 以及一大堆其他内容](/blog/2024/05/09/gateway-api-v1-1/)（2024 年 5 月）
-- [Gateway API v1.0 中的新实验性特性](/blog/2023/11/28/gateway-api-ga/)（2023 年 11 月）
-- [Gateway API v1.0：GA 发布](/blog/2023/10/31/gateway-api-ga/)（2023 年 10 月）
+- [Gateway API v1.3.0：请求镜像、CORS、Gateway 合并与重试预算的进展](https://kubernetes.io/blog/2025/06/02/gateway-api-v1-3/)（2025 年 6 月）
+- [Gateway API v1.2：WebSocket、超时、重试及更多](https://kubernetes.io/blog/2024/11/21/gateway-api-v1-2/)（2024 年 11 月）
+- [Gateway API v1.1：Service mesh、GRPCRoute 以及一大堆其他内容](https://kubernetes.io/blog/2024/05/09/gateway-api-v1-1/)（2024 年 5 月）
+- [Gateway API v1.0 中的新实验性特性](https://kubernetes.io/blog/2023/11/28/gateway-api-ga/)（2023 年 11 月）
+- [Gateway API v1.0：GA 发布](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/)（2023 年 10 月）
 
 ---
 

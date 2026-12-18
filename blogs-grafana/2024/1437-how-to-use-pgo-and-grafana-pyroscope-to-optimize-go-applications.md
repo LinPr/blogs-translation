@@ -17,7 +17,7 @@
 
 ## 导读
 
-Profile-guided optimization（PGO，基于剖析的优化）是一项编译器特性，它用运行时剖析数据来优化代码。PGO 现在已完全集成进 Go 1.21+，是提升应用性能的强大工具 —— 而借助 [Grafana Pyroscope](/docs/pyroscope/latest/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)（我们开源的持续剖析数据库），你可以显著放大 PGO 的价值。（全文分 3 个小节展开。）
+Profile-guided optimization（PGO，基于剖析的优化）是一项编译器特性，它用运行时剖析数据来优化代码。PGO 现在已完全集成进 Go 1.21+，是提升应用性能的强大工具 —— 而借助 [Grafana Pyroscope](https://grafana.com/docs/pyroscope/latest/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)（我们开源的持续剖析数据库），你可以显著放大 PGO 的价值。（全文分 3 个小节展开。）
 
 ---
 
@@ -150,7 +150,7 @@ func greet(g Greeter) {
 
 1. 构建带剖析能力的初始 Go 二进制
 2. 从生产环境收集运行时 profile
-3. 用 Pyroscope 的 [profilecli](/docs/pyroscope/latest/ingest-and-analyze-profile-data/profile-cli/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 查出最合适的 PGO 数据文件
+3. 用 Pyroscope 的 [profilecli](https://grafana.com/docs/pyroscope/latest/ingest-and-analyze-profile-data/profile-cli/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 查出最合适的 PGO 数据文件
 4. 应用并验证该 PGO 文件
 
 如果你想看一个使用 PGO 的可运行示例，可以访问我们 [Pyroscope 仓库中的 PGO 示例](https://github.com/grafana/pyroscope/tree/685506f01b4dd31de0d5d13575f9cd42301a4ddf/examples/golang-pgo)。
@@ -170,7 +170,7 @@ profile 数据最好的来源是你的应用生产环境。使用 Pyroscope 的 
 
 ### 用 Pyroscope 的 profilecli 查出最合适的 PGO 数据文件
 
-PGO 的成败在很大程度上取决于剖析数据的质量与相关性（通过 [`profilecli`](/docs/pyroscope/latest/ingest-and-analyze-profile-data/profile-cli/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 导出）。Pyroscope 的 `profilecli` 工具让你能够聚焦到真正重要的特定性能数据上。
+PGO 的成败在很大程度上取决于剖析数据的质量与相关性（通过 [`profilecli`](https://grafana.com/docs/pyroscope/latest/ingest-and-analyze-profile-data/profile-cli/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 导出）。Pyroscope 的 `profilecli` 工具让你能够聚焦到真正重要的特定性能数据上。
 
 通过筛选最近时间段或特定应用 label 的负载，你可以排除过去构建留下的过时数据。这种灵活、有针对性的选择过程，确保你的 PGO 文件反映应用的当前状态，从而带来更准确、更有效的优化。
 
@@ -212,7 +212,7 @@ Go 团队的 [PGO 文档](https://go.dev/doc/pgo)提到，对一组有代表性�
 
 虽然这个百分比看起来不大，但在你的 Go 工作流中使用 PGO 收益很高、代价很小，所以我们推荐试试！
 
-本文提到的所有做法都可用于[开源的 Grafana Pyroscope](/oss/pyroscope/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 或 [Grafana Cloud Profiles](/docs/grafana-cloud/monitor-applications/profiles/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)。如果有任何问题，欢迎在我们的 [Slack 频道](https://slack.grafana.com/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)或 [GitHub](https://github.com/grafana/pyroscope) 上联系我们！
+本文提到的所有做法都可用于[开源的 Grafana Pyroscope](https://grafana.com/oss/pyroscope/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text) 或 [Grafana Cloud Profiles](https://grafana.com/docs/grafana-cloud/monitor-applications/profiles/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)。如果有任何问题，欢迎在我们的 [Slack 频道](https://slack.grafana.com/?pg=how-to-use-pgo-and-grafana-pyroscope-to-optimize-go-applications&plcmt=in-text)或 [GitHub](https://github.com/grafana/pyroscope) 上联系我们！
 
 下图展示 PGO 的完整闭环：
 
@@ -251,7 +251,7 @@ Go 团队的 [PGO 文档](https://go.dev/doc/pgo)提到，对一组有代表性�
 
 > 💡 **译注**：几个概念需要分清。**PGO 的收益来源**只有两个机制（内联与去虚拟化），本质都是「让编译器掌握程序实际怎么跑」，而不是换算法。**内联**消除了函数调用时序言/尾声的开销；**去虚拟化**把「通过接口间接调用」变成「直接调用」，从而让内联能作用到它 —— 两者是串联关系，文中也点明了这一点。术语上，`process_cpu:cpu:nanoseconds:cpu:nanoseconds` 是 Pyroscope 的 profile 类型命名格式（`<样本类型>:<单位>...`），`pprof` 是 Go 生态通用的 profile 格式。注意 PGO 数据必须来自**当前版本**的生产负载，过期的 profile 会把编译器引向错误的优化方向 —— 这也是 `profilecli` 支持按时间窗与 label 过滤的原因。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手持续剖析、指标、日志、链路与仪表盘最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手持续剖析、指标、日志、链路与仪表盘最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

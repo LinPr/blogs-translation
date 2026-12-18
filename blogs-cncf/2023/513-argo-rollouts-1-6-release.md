@@ -40,8 +40,7 @@ trafficRouting:
 
 多个入口共享同一个 `rootService`，再由 ALB 按权重把流量分给 stable 与 canary：
 
-{{< figure src="/images/posts/cncf/513-argo-rollouts-1-6-release/01-multi-alb-ingress.svg"
-    caption="1.6 的多 ingress 模型：Rollout 在 trafficRouting.alb.ingresses 里声明多个 ALB Ingress，它们共用同一个 rootService，由 ALB 按权重把流量分给 stable 与 canary 两个 Service。" >}}
+![1.6 的多 ingress 模型：Rollout 在 trafficRouting.alb.ingresses 里声明多个 ALB Ingress，它们共用同一个 rootService，由 ALB 按权重把流量分给 stable 与 canary 两个 Service。](/images/posts/cncf/513-argo-rollouts-1-6-release/01-multi-alb-ingress.svg)
 
 贡献者：[n888](https://github.com/n888)
 
@@ -51,8 +50,7 @@ Argo Rollouts 现在允许团队自助配置通知。在 1.6 之前，如果 Arg
 
 从 1.6 开始，用户可以通过控制器上的一个 CLI 参数开启该特性：`--self-service-notification-enabled`。开启后，控制器会到 Rollout 资源自身所在的 namespace 里查找名为 `argo-rollouts-notification-configmap` 的 configmap 和名为 `argo-rollouts-notification-secret` 的 secret。这样团队就可以在 namespace 边界内自行配置。
 
-{{< figure src="/images/posts/cncf/513-argo-rollouts-1-6-release/02-self-service-notification.svg"
-    caption="通知配置的查找范围变化：1.6 之前只认控制器所在 namespace、由管理员统一维护；1.6 之后 controller 到 Rollout 自己的 namespace 里找同名 configmap 与 secret，团队可以自助配置。" >}}
+![通知配置的查找范围变化：1.6 之前只认控制器所在 namespace、由管理员统一维护；1.6 之后 controller 到 Rollout 自己的 namespace 里找同名 configmap 与 secret，团队可以自助配置。](/images/posts/cncf/513-argo-rollouts-1-6-release/02-self-service-notification.svg)
 
 贡献者：[Zach Aller](https://github.com/zachaller) 与 [May Zhang](https://github.com/mayzhang2000)
 

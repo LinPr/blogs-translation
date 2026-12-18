@@ -21,15 +21,15 @@ kubeadm 的配置文件格式每换一次大版本，都会牵动所有自建集
 
 ---
 
-作为 Kubernetes v1.31 发布的一部分，[`kubeadm`](/docs/reference/setup-tools/kubeadm/) 开始采用新版本（[v1beta4](/docs/reference/config-api/kubeadm-config.v1beta4/)）的配置文件格式。旧的 v1beta3 格式配置现在被正式弃用，这意味着它仍然受支持，但你应该迁移到 v1beta4 并停止使用已弃用的格式。对 v1beta3 配置的支持将在**至少 3 个 Kubernetes 小版本**之后移除。
+作为 Kubernetes v1.31 发布的一部分，[`kubeadm`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/) 开始采用新版本（[v1beta4](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/)）的配置文件格式。旧的 v1beta3 格式配置现在被正式弃用，这意味着它仍然受支持，但你应该迁移到 v1beta4 并停止使用已弃用的格式。对 v1beta3 配置的支持将在**至少 3 个 Kubernetes 小版本**之后移除。
 
 本文会带你过一遍关键变更：说明 kubeadm v1beta4 配置格式，以及如何从 v1beta3 迁移到 v1beta4。
 
-v1beta4 配置格式的完整参考可以看这里：[kubeadm Configuration (v1beta4)](/docs/reference/config-api/kubeadm-config.v1beta4/)。
+v1beta4 配置格式的完整参考可以看这里：[kubeadm Configuration (v1beta4)](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/)。
 
 ### 自 v1beta3 以来的变更清单
 
-这个版本在 [v1beta3](/docs/reference/config-api/kubeadm-config.v1beta3/) 格式的基础上修复了一些小问题，并增加了几个新字段。
+这个版本在 [v1beta3](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta3/) 格式的基础上修复了一些小问题，并增加了几个新字段。
 
 简单说来：
 
@@ -40,7 +40,7 @@ v1beta4 配置格式的完整参考可以看这里：[kubeadm Configuration (v1b
 - `extraArgs` 从 map 改成支持重复项的结构化 extra arguments
 - 为 init、join、upgrade、reset 增加 `timeouts` 结构
 
-细节可以看下面的[官方文档](/docs/reference/config-api/kubeadm-config.v1beta4/)：
+细节可以看下面的[官方文档](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta4/)：
 
 - 支持在 `ClusterConfiguration` 下为控制面组件自定义环境变量。使用 `apiServer.extraEnvs`、`controllerManager.extraEnvs`、`scheduler.extraEnvs`、`etcd.local.extraEnvs`。
 - `ResetConfiguration` API 类型现在在 v1beta4 中受支持。用户可以通过给 `kubeadm reset` 传入 `--config` 文件来重置节点。
@@ -55,21 +55,19 @@ v1beta4 配置格式的完整参考可以看这里：[kubeadm Configuration (v1b
 
 下图把两个格式的关键差异并排放置：
 
-{{< figure src="/images/posts/kubernetes/604-kubernetes-1-31-kubeadm-v1beta4/01-v1beta3-vs-v1beta4.svg"
-    caption="v1beta3 到 v1beta4 的差异集中在三类：extraArgs 的数据结构、超时与证书策略的集中化、以及 Reset/Upgrade 两个新配置类型的补齐。" >}}
+![v1beta3 到 v1beta4 的差异集中在三类：extraArgs 的数据结构、超时与证书策略的集中化、以及 Reset/Upgrade 两个新配置类型的补齐。](/images/posts/kubernetes/604-kubernetes-1-31-kubeadm-v1beta4/01-v1beta3-vs-v1beta4.svg)
 
 这些改动简化了使用 kubeadm 的工具的配置方式，也提升了 kubeadm 自身的可扩展性。
 
 ### 如何把 v1beta3 配置迁移到 v1beta4？
 
-如果你的配置没有使用最新版本，建议用 [kubeadm config migrate](/docs/reference/setup-tools/kubeadm/kubeadm-config/#cmd-config-migrate) 命令迁移。
+如果你的配置没有使用最新版本，建议用 [kubeadm config migrate](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-config/#cmd-config-migrate) 命令迁移。
 
 该命令读取一个使用旧格式的现有配置文件，然后写出一个使用当前格式的新文件。
 
 迁移链路很短，本质是一次结构映射：
 
-{{< figure src="/images/posts/kubernetes/604-kubernetes-1-31-kubeadm-v1beta4/02-migrate-path.svg"
-    caption="kubeadm config migrate 只做格式转换、不接触集群状态；产出仍需人工复核，尤其是 extraArgs 由 map 变列表后同名参数的顺序。" >}}
+![kubeadm config migrate 只做格式转换、不接触集群状态；产出仍需人工复核，尤其是 extraArgs 由 map 变列表后同名参数的顺序。](/images/posts/kubernetes/604-kubernetes-1-31-kubeadm-v1beta4/02-migrate-path.svg)
 
 #### 示例
 

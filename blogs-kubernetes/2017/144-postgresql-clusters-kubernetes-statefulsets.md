@@ -23,7 +23,7 @@
 
 *编者按：今天的客座文章来自 Crunchy Data 的开发者 Jeff McCormick，演示如何用 Kubernetes 新的 StatefulSet 特性搭建一个 PostgreSQL 集群。*
 
-在[早前的一篇文章](https://kubernetes.io/blog/2016/09/creating-postgresql-cluster-using-helm)里，我描述了如何用 Kubernetes 包管理器 [Helm](https://github.com/kubernetes/helm) 部署 PostgreSQL 集群。下面这个示例给出的是用 Kubernetes 新的 [StatefulSets](/docs/concepts/abstractions/controllers/statefulsets/) 特性搭建 PostgreSQL 集群的步骤。
+在[早前的一篇文章](https://kubernetes.io/blog/2016/09/creating-postgresql-cluster-using-helm)里，我描述了如何用 Kubernetes 包管理器 [Helm](https://github.com/kubernetes/helm) 部署 PostgreSQL 集群。下面这个示例给出的是用 Kubernetes 新的 [StatefulSets](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/) 特性搭建 PostgreSQL 集群的步骤。
 
 **StatefulSets 示例**
 
@@ -31,7 +31,7 @@
 
 StatefulSets 是在 [Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 中实现的新特性（更早的版本里它叫 PetSets）。因此，跑这个示例需要一套 1.5.0 或更高版本的 Kubernetes 环境。
 
-本文的示例在 CentOS 7 上使用 [kubeadm](/docs/admin/kubeadm/) 部署。关于 kubeadm 提供了什么、如何部署 Kubernetes 集群，可以参考[这里](http://linoxide.com/containers/setup-kubernetes-kubeadm-centos)。
+本文的示例在 CentOS 7 上使用 [kubeadm](https://kubernetes.io/docs/admin/kubeadm/) 部署。关于 kubeadm 提供了什么、如何部署 Kubernetes 集群，可以参考[这里](http://linoxide.com/containers/setup-kubernetes-kubeadm-centos)。
 
 **步骤 2** - 安装 NFS
 
@@ -142,11 +142,11 @@ StatefulSet 提供的唯一 ordinal 值总是从 0 开始。容器初始化时�
 
 下图是这个机制的效果——序号是静态分配的，角色也就跟着静态确定：
 
-{{< figure src="/images/posts/kubernetes/144-postgresql-clusters-kubernetes-statefulsets/01-ordinal-roles.svg" caption="StatefulSet 保证每个成员拿到稳定的序号与主机名，容器启动时只需判断 ordinal 是否为 0 就能决定当主库还是副本；扩容出来的新成员天然是副本，不需要额外的选主组件参与。" >}}
+![StatefulSet 保证每个成员拿到稳定的序号与主机名，容器启动时只需判断 ordinal 是否为 0 就能决定当主库还是副本；扩容出来的新成员天然是副本，不需要额外的选主组件参与。](/images/posts/kubernetes/144-postgresql-clusters-kubernetes-statefulsets/01-ordinal-roles.svg)
 
 PostgreSQL 副本被配置为通过一个专用于 master 数据库的 Service 连接主库。为了支撑这种复制关系，示例为 master 角色和 replica 角色分别创建了一个 Service。副本一旦连上，就开始从 master 复制状态。
 
-在容器初始化过程中，master 容器会使用一个 [Service Account](/docs/user-guide/service-accounts/)（pgset-sa）把自己的容器标签改成与 master Service 的选择器匹配。修改标签这件事很重要，它让发往 master 数据库的流量能够到达 StatefulSet 中正确的那个容器。集合中其他所有 Pod 默认采用 replica Service 的标签。
+在容器初始化过程中，master 容器会使用一个 [Service Account](https://kubernetes.io/docs/user-guide/service-accounts/)（pgset-sa）把自己的容器标签改成与 master Service 的选择器匹配。修改标签这件事很重要，它让发往 master 数据库的流量能够到达 StatefulSet 中正确的那个容器。集合中其他所有 Pod 默认采用 replica Service 的标签。
 
 **步骤 6** - 部署图
 
@@ -214,7 +214,7 @@ StatefulSet 中的每个容器都绑定到示例脚本创建的那一个 NFS Per
 
 容器被设计成在该路径下按 Pod 主机名创建子目录，以此保证唯一性。
 
-{{< figure src="/images/posts/kubernetes/144-postgresql-clusters-kubernetes-statefulsets/02-persistence.svg" caption="持久化链路：NFS 导出目录被静态供给成三个 PV，三个 Pod 共享同一个 PVC，最终靠 Pod 主机名在共享路径下分出 pgset-0 / pgset-1 / pgset-2 三个互不覆盖的子目录。" >}}
+![持久化链路：NFS 导出目录被静态供给成三个 PV，三个 Pod 共享同一个 PVC，最终靠 Pod 主机名在共享路径下分出 pgset-0 / pgset-1 / pgset-2 三个互不覆盖的子目录。](/images/posts/kubernetes/144-postgresql-clusters-kubernetes-statefulsets/02-persistence.svg)
 
 **结论**
 

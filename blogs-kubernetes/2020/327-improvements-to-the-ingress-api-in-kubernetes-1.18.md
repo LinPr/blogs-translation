@@ -38,8 +38,7 @@ Kubernetes 中的 Ingress API 让大量控制器得以用简单而强大的方�
 
 同一个 `path: /example`，两种类型的命中结果并不相同：`Exact` 只认全等，`Prefix` 则把 `/example` 之后的所有子路径都算进来。
 
-{{< figure src="/images/posts/kubernetes/327-improvements-to-the-ingress-api-in-kubernetes-1.18/01-pathtype.svg"
-    caption="Exact 与 Prefix 的匹配差异：Exact 要求整条路径全等，Prefix 按 / 分段后逐段比较，因此 /example/sub 在 Prefix 下命中、在 Exact 下不命中。" >}}
+![Exact 与 Prefix 的匹配差异：Exact 要求整条路径全等，Prefix 按 / 分段后逐段比较，因此 /example/sub 在 Prefix 下命中、在 Exact 下不命中。](/images/posts/kubernetes/327-improvements-to-the-ingress-api-in-kubernetes-1.18/01-pathtype.svg)
 
 > 💡 **译注**：`pathType` 之所以是「必填项」而不是「可选优化」，是因为此前 Ingress 的路径语义完全由各 Controller 自己解释——同一个 `path: /example`，Nginx Ingress 默认按前缀处理，某些实现却按全等处理。这意味着把清单从一个集群搬到另一个集群，路由行为可能悄悄改变。`ImplementationSpecific` 保留了旧行为的兼容空间，而 `Exact`/`Prefix` 提供了跨实现一致的可移植语义；从 1.18 起，凡是关心可移植性的清单都应当显式写出 `pathType`。
 
@@ -64,8 +63,7 @@ spec:
 
 从「Ingress 声明自己要哪个 class」，到「Controller 按 class 认领」，这条链路在 1.18 中第一次成为可以显式表达的 API 关系：
 
-{{< figure src="/images/posts/kubernetes/327-improvements-to-the-ingress-api-in-kubernetes-1.18/02-ingressclass.svg"
-    caption="Ingress 通过 ingressClassName 指向 IngressClass，IngressClass 用 controller 字段声明实现方，parameters 则可引用自定义 CRD 传递实现相关的配置。" >}}
+![Ingress 通过 ingressClassName 指向 IngressClass，IngressClass 用 controller 字段声明实现方，parameters 则可引用自定义 CRD 传递实现相关的配置。](/images/posts/kubernetes/327-improvements-to-the-ingress-api-in-kubernetes-1.18/02-ingressclass.svg)
 
 ### 指定 Ingress 的 Class
 

@@ -29,7 +29,7 @@ Kubernetes v1.25 已于本月早些时候发布，它引入了一个新特性：
 
 在 Kubernetes v1.24 之前，你可以定义一个使用 [StorageClass Secret](https://kubernetes-csi.github.io/docs/secrets-and-credentials-storage-class.html) 的集群级 StorageClass，但没有任何机制可以指定：当存储在节点上被挂载、当卷必须在节点侧扩容时，那些操作该用哪套凭证。
 
-Kubernetes CSI 已经为特定类型的卷扩容实现了类似机制，也就是 PersistentVolume 的扩容，且这次扩容与任何节点无关，称为 Controller Expansion（控制器扩容）。在这种情况下，你把 PersistentVolume 与一个包含卷扩容操作凭证的 Secret 关联起来，控制器扩容就能进行。CSI 也支持 `nodeExpandVolume` 操作，CSI driver 可以独立于 Controller Expansion 使用它，也可以与 Controller Expansion 一起使用——此时扩容由卷所挂载的那个节点发起。请参阅 [Kubernetes 1.24: Volume Expansion Now A Stable Feature](/blog/2022/05/05/volume-expansion-ga/)。
+Kubernetes CSI 已经为特定类型的卷扩容实现了类似机制，也就是 PersistentVolume 的扩容，且这次扩容与任何节点无关，称为 Controller Expansion（控制器扩容）。在这种情况下，你把 PersistentVolume 与一个包含卷扩容操作凭证的 Secret 关联起来，控制器扩容就能进行。CSI 也支持 `nodeExpandVolume` 操作，CSI driver 可以独立于 Controller Expansion 使用它，也可以与 Controller Expansion 一起使用——此时扩容由卷所挂载的那个节点发起。请参阅 [Kubernetes 1.24: Volume Expansion Now A Stable Feature](https://kubernetes.io/blog/2022/05/05/volume-expansion-ga/)。
 
 - 有时 CSI driver 需要在执行节点级文件系统扩容之前，先检查后端块存储（或镜像）的实际大小。这样可以避免在文件系统扩容期间从后端存储集群拿到假阳性的返回。
 - 当 PersistentVolume 表示加密的块存储时（例如使用 LUKS），你需要提供一个 passphrase 才能扩容设备，也才能让该设备上的文件系统增长。
@@ -52,12 +52,11 @@ csi.storage.k8s.io/node-expand-secret-namespace: default
 
 下图示意这条凭证链路的走向：
 
-{{< figure src="/images/posts/kubernetes/459-kubernetes-1-25-use-secrets-while-expanding-csi-volumes-on-node-alpha/01-node-expand-secret.svg"
-    caption="kubelet 发起 NodeExpandVolume 时，把 PV 上 nodeExpandSecretRef 指向的凭证一并交给 CSI driver，后者据此访问需要认证的后端存储。" >}}
+![kubelet 发起 NodeExpandVolume 时，把 PV 上 nodeExpandSecretRef 指向的凭证一并交给 CSI driver，后者据此访问需要认证的后端存储。](/images/posts/kubernetes/459-kubernetes-1-25-use-secrets-while-expanding-csi-volumes-on-node-alpha/01-node-expand-secret.svg)
 
 ## 试用一下
 
-1. 启用 `CSINodeExpandSecret` 特性门控（请参考 [Feature Gates](/docs/reference/command-line-tools-reference/feature-gates/)）。
+1. 启用 `CSINodeExpandSecret` 特性门控（请参考 [Feature Gates](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)）。
 2. 创建一个 Secret，然后创建一个使用该 Secret 的 StorageClass。
 
 下面是一个保存凭证的 Secret 示例清单：
@@ -161,7 +160,7 @@ I0330 03:29:51.966360       1 nodeserver.go:459] req:volume_id:"e21c7809-aabb-11
 
 该增强提案（KEP）包含了关于此特性历史与技术实现的大量细节。
 
-想进一步了解 Kubernetes 中基于 StorageClass 的动态供给，请参考 [Storage Classes](/docs/concepts/storage/storage-classes/) 与 [Persistent Volumes](/docs/concepts/storage/persistent-volumes/)。
+想进一步了解 Kubernetes 中基于 StorageClass 的动态供给，请参考 [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/) 与 [Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)。
 
 欢迎加入 Kubernetes [Storage SIG](https://github.com/kubernetes/community/blob/master/sig-storage/README.md)（Special Interest Group）来帮助我们增强这个特性。已经有不少好想法，我们也非常期待更多人的加入！
 

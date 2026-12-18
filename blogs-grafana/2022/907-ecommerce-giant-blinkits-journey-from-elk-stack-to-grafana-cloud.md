@@ -33,11 +33,11 @@
 
 ## 为客户成功选择 Grafana Loki
 
-Krishna 意识到，这不是一个团队该有的运作方式，更不用说一家在激烈竞争中估值 10 亿美元的企业了。在考察了一批新的替代方案之后，Krishna 决定采用 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，因为它是一个能轻松融入其环境的开源工具。
+Krishna 意识到，这不是一个团队该有的运作方式，更不用说一家在激烈竞争中估值 10 亿美元的企业了。在考察了一批新的替代方案之后，Krishna 决定采用 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，因为它是一个能轻松融入其环境的开源工具。
 
 “Grafana Loki 是我们新的日志聚合系统，它存储并允许我们查询来自所有应用以及整个基础设施的日志，”Krishna 说，“它和我们的生态非常契合。”
 
-这个团队此前已经在使用开源软件，例如用 [Grafana](/oss/?pg=blog&plcmt=body-txt) 做 dashboard，用 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 在 AWS 上的 Kubernetes 环境中每月流入约 150 万条指标。把 Grafana Loki 加入技术栈后，Blinkit 现在把所有应用日志都送进自己的 Loki 实例，日志数据量每月可达 60TB。
+这个团队此前已经在使用开源软件，例如用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 做 dashboard，用 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 在 AWS 上的 Kubernetes 环境中每月流入约 150 万条指标。把 Grafana Loki 加入技术栈后，Blinkit 现在把所有应用日志都送进自己的 Loki 实例，日志数据量每月可达 60TB。
 
 ![Blinkit 内部的 Grafana 首页，用定制化的 stat 面板展示关键生产与应用数据](https://a-us.storyblok.com/f/1022730/a1eb1560ec/blinkit-grafana-cloud-case-study-dashboard.png)
 
@@ -47,10 +47,9 @@ Krishna 意识到，这不是一个团队该有的运作方式，更不用说一
 
 下图对比了迁移前后两套栈的关键差异：
 
-{{< figure src="/images/posts/grafana/907-ecommerce-giant-blinkits-journey-from-elk-stack-to-grafana-cloud/01-elk-vs-grafana-cloud.svg"
-    caption="迁移前，日志采集、存储、分片与保留策略全部由团队自己维护，日志和指标分属两套系统；迁移后 Loki 以每月约 60TB 的规模托管在 Grafana Cloud Logs，与 Prometheus 指标在同一处查询，日志还能用 LogQL 派生指标。" >}}
+![迁移前，日志采集、存储、分片与保留策略全部由团队自己维护，日志和指标分属两套系统；迁移后 Loki 以每月约 60TB 的规模托管在 Grafana Cloud Logs，与 Prometheus 指标在同一处查询，日志还能用 LogQL 派生指标。](/images/posts/grafana/907-ecommerce-giant-blinkits-journey-from-elk-stack-to-grafana-cloud/01-elk-vs-grafana-cloud.svg)
 
-尽管团队最初用的是自建 Loki 实例，他们很快意识到不想重蹈覆辙。于是——除了为遗留系统继续使用 InfluxDB 和 AWS CloudWatch 之外——他们迅速迁移到了[托管的 Grafana Cloud Logs 服务](/products/cloud/?pg=blog&plcmt=body-txt)，这现在让 Blinkit 能把指标和日志无缝整合在一个地方，并以新的、更有影响力的方式使用这些综合数据。
+尽管团队最初用的是自建 Loki 实例，他们很快意识到不想重蹈覆辙。于是——除了为遗留系统继续使用 InfluxDB 和 AWS CloudWatch 之外——他们迅速迁移到了[托管的 Grafana Cloud Logs 服务](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，这现在让 Blinkit 能把指标和日志无缝整合在一个地方，并以新的、更有影响力的方式使用这些综合数据。
 
 “在 Loki 和 Grafana 之间，你可以把日志和从日志里得到的指标放在一处，”Krishna 说，“在某些用例里，Grafana Loki 就是关键的监控工具，我们已经开始像依赖 Prometheus 一样，把 Loki 当作主要的指标来源之一。”
 
@@ -62,19 +61,19 @@ Krishna 说，无论问题多复杂，Grafana 开源社区和 Grafana Labs 总�
 
 “Grafana 的开源成分让我们非常有动力，”Krishna 说，“我们很喜欢和社区互动。很容易看出 Grafana 投入了大量精力去建设和维护一个活跃的社区。我觉得这很酷。”
 
-Blinkit 也开发了一个开源工具来反哺社区。这个名为 [Legend](https://github.com/grofers/legend) 的工具，让用户可以批量生成 Grafana dashboard，并自带预填的指标与告警配置。Krishna 最近在 Grafana Labs 的 [ObservabilityCon](/go/observabilitycon/2020/always-enabled-monitoring-with-loki-prometheus-and-grafana/?pg=blog&plcmt=body-txt) 上对 Legend 做了深入讲解，可以点播观看。
+Blinkit 也开发了一个开源工具来反哺社区。这个名为 [Legend](https://github.com/grofers/legend) 的工具，让用户可以批量生成 Grafana dashboard，并自带预填的指标与告警配置。Krishna 最近在 Grafana Labs 的 [ObservabilityCon](https://grafana.com/go/observabilitycon/2020/always-enabled-monitoring-with-loki-prometheus-and-grafana/?pg=blog&plcmt=body-txt) 上对 Legend 做了深入讲解，可以点播观看。
 
 > 💡 **译注**：Legend 解决的是 dashboard 的“复制粘贴税”：同一个应用要在 dev/staging/prod、多个服务、多个团队之间复制十几份几乎一样的看板，手改一次就要同步十几遍，指标名写错还会静默失效。用代码生成看板，本质上是把 dashboard 也纳入基础设施即代码的工作流——这也正是后来 Grafana 官方主推 Jsonnet 与自建 dashboard 仓库的原因。
 
 ## 有了 Grafana，Blinkit 的未来看起来很光明
 
-Krishna 说，Blinkit 正在设想在 Grafana Stack 上加入分布式追踪与 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)。他也在用 Grafana 分析告警与监控相关的 SLA、SLO。
+Krishna 说，Blinkit 正在设想在 Grafana Stack 上加入分布式追踪与 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)。他也在用 Grafana 分析告警与监控相关的 SLA、SLO。
 
 “Blinkit 对 Grafana Cloud 的未来感到兴奋，随着我们扩展规模、保持印度领先的即时配送平台地位，我们会继续拥抱它。”Krishna 说。
 
-想了解 Blinkit 迁移到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的全部细节，以及他们团队接下来的计划，请看[完整的成功案例](/success/blinkit/?pg=blog&plcmt=body-txt)。
+想了解 Blinkit 迁移到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的全部细节，以及他们团队接下来的计划，请看[完整的成功案例](https://grafana.com/success/blinkit/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

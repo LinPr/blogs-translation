@@ -28,9 +28,9 @@
 
 **背景**
 
-Kubernetes 被设计为可在任意 IaaS 上运行，[方案指南](/docs/getting-started-guides/#table-of-solutions)也覆盖了许多平台，包括 [Google Compute Engine](/docs/getting-started-guides/gce/)、[AWS](/docs/getting-started-guides/aws/)、[Azure](/docs/getting-started-guides/coreos/azure/) 和 [Rackspace](/docs/getting-started-guides/rackspace/)。但 Kubernetes 项目把这些称为「versioned distro」，因为它们只针对某个特定的 Kubernetes 二进制发行版做过测试。另一方面，「development distro」被自动化 e2e 测试每天用来验证最新的 Kubernetes 源码，并作为代码提交的门禁检查。
+Kubernetes 被设计为可在任意 IaaS 上运行，[方案指南](https://kubernetes.io/docs/getting-started-guides/#table-of-solutions)也覆盖了许多平台，包括 [Google Compute Engine](https://kubernetes.io/docs/getting-started-guides/gce/)、[AWS](https://kubernetes.io/docs/getting-started-guides/aws/)、[Azure](https://kubernetes.io/docs/getting-started-guides/coreos/azure/) 和 [Rackspace](https://kubernetes.io/docs/getting-started-guides/rackspace/)。但 Kubernetes 项目把这些称为「versioned distro」，因为它们只针对某个特定的 Kubernetes 二进制发行版做过测试。另一方面，「development distro」被自动化 e2e 测试每天用来验证最新的 Kubernetes 源码，并作为代码提交的门禁检查。
 
-当我们第一次调研 Azure 上已有的 Kubernetes 支持时，我们找到了用 CoreOS 和 Weave 在 Azure 上运行 Kubernetes 的文档。文档里包含[部署脚本](/docs/getting-started-guides/coreos/azure/)，但这些脚本不符合「development distro」所要求的 `cluster/kube-up.sh` 自动建集群框架。更进一步，也不存在一个持续集成 job 用这些脚本来跑端到端测试场景（即 Kubernetes 仓库 `test/e2e` 里的那些）验证 Kubernetes。
+当我们第一次调研 Azure 上已有的 Kubernetes 支持时，我们找到了用 CoreOS 和 Weave 在 Azure 上运行 Kubernetes 的文档。文档里包含[部署脚本](https://kubernetes.io/docs/getting-started-guides/coreos/azure/)，但这些脚本不符合「development distro」所要求的 `cluster/kube-up.sh` 自动建集群框架。更进一步，也不存在一个持续集成 job 用这些脚本来跑端到端测试场景（即 Kubernetes 仓库 `test/e2e` 里的那些）验证 Kubernetes。
 
 在对项目历史做了一些额外调查之后（旁注：`git log --all --grep='azure' --oneline` 相当有用），我们发现此前存在过一组与 `cluster/kube-up.sh` 框架集成的脚本。这些脚本在 2015 年 10 月 16 日被丢弃（[commit 8e8437d](https://github.com/kubernetes/kubernetes/pull/15790)），因为它们在 Kubernetes 1.0 之前就已经不工作了。我们以这些提交为起点，着手把脚本更新到可用状态，并创建一个受支持的持续集成 job 来帮助长期维护。
 
@@ -52,7 +52,7 @@ Kubernetes 的各服务之间通信时必须认证。例如 minion 要向 master
 
 下图示意这套脚本铺出来的网络分层：
 
-{{< figure src="/images/posts/kubernetes/080-bringing-end-to-end-testing-to-azure/01-layers.svg" caption="从 SaltStack 拉起的控制面，到 OpenVPN 隧道，再到 minion 上 cbr0 → tun0 的 Pod 出口，三层叠起来才构成一个可用的 development distro。" >}}
+![从 SaltStack 拉起的控制面，到 OpenVPN 隧道，再到 minion 上 cbr0 → tun0 的 Pod 出口，三层叠起来才构成一个可用的 development distro。](/images/posts/kubernetes/080-bringing-end-to-end-testing-to-azure/01-layers.svg)
 
 ###### master
 

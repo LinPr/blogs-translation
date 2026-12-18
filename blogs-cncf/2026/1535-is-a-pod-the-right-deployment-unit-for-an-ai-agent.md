@@ -146,8 +146,7 @@ kagent      hello-substrate-linsun3   asr-ce96fc0ee592bf1e12336461              
 
 下图把这两层的关系画出来，注意 Kubernetes 只参与下半部分：
 
-{{< figure src="/images/posts/cncf/1535-is-a-pod-the-right-deployment-unit-for-an-ai-agent/01-substrate-layers.svg"
-    caption="agent-substrate 的分层：Kubernetes 只看得见 WorkerPool 与 ActorTemplate 两类 CR，并由其管理真实存在的 Pod（Worker）；Actor 是 substrate 自己维护的逻辑执行单元，任务到达时才被调度到某个空闲 Worker 上。" >}}
+![agent-substrate 的分层：Kubernetes 只看得见 WorkerPool 与 ActorTemplate 两类 CR，并由其管理真实存在的 Pod（Worker）；Actor 是 substrate 自己维护的逻辑执行单元，任务到达时才被调度到某个空闲 Worker 上。](/images/posts/cncf/1535-is-a-pod-the-right-deployment-unit-for-an-ai-agent/01-substrate-layers.svg)
 
 重要的区别在于：**Actor**——它代表（「扮演」）一个 AI agent——本身不再是 Kubernetes Pod。
 

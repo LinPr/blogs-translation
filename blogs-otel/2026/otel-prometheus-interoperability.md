@@ -21,7 +21,7 @@
 
 ## 关键结论
 
-1. 自[2024 年调研](/blog/2024/prometheus-compatibility-survey/)以来，互操作性已有可度量的改善：易用性平均评分从 3.1 升至 3.6，相当于每两位受访者中就有一位把评价提升了一整个档位；认为两者一起使用很困难的受访者比例从 29% 降到 10%。
+1. 自[2024 年调研](https://opentelemetry.io/blog/2024/prometheus-compatibility-survey/)以来，互操作性已有可度量的改善：易用性平均评分从 3.1 升至 3.6，相当于每两位受访者中就有一位把评价提升了一整个档位；认为两者一起使用很困难的受访者比例从 29% 降到 10%。
 2. 在基础设施插桩方面，Prometheus exporter 仍是最常用的方式（72%），OTel receiver 紧随其后（57%），近一半受访者同时运行两者，而不是从一种迁移到另一种。
 3. 在应用插桩方面，OTel SDK 以 65% 位居最常用，Prometheus SDK 为 52%，41% 的受访者只用 OTel 风格的应用插桩。
 4. Prometheus relabeling 规则（54%）与开源 OTel Collector（53%）是最常见的两个处理环节，65% 的受访者运行「原味栈（vanilla stack）」——只用其中之一或两者兼有，管道中没有任何厂商转换或自建 Collector。

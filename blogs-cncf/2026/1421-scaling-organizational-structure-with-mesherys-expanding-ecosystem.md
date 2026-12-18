@@ -83,8 +83,7 @@ Meshery 是一个高度可扩展的自助式管理平台。每一个功能在设
 
 下图对照两个组织在治理强度上的差异：
 
-{{< figure src="/images/posts/cncf/1421-scaling-organizational-structure-with-mesherys-expanding-ecosystem/01-two-orgs.svg"
-    caption="核心平台与 meshery-extensions 的治理对照：越靠核心，准入与决策越重；越靠扩展，迭代越快但支持承诺越弱。" >}}
+![核心平台与 meshery-extensions 的治理对照：越靠核心，准入与决策越重；越靠扩展，迭代越快但支持承诺越弱。](/images/posts/cncf/1421-scaling-organizational-structure-with-mesherys-expanding-ecosystem/01-two-orgs.svg)
 
 > 💡 **译注**：把「治理强度」和「支持承诺」绑定到仓库归属上，是这类拆分真正的关键。如果两个组织的代码在用户眼里没有区别，那么「社区维护的集成随时可能失修」这条信息就永远传不出去。Meshery 用 GitHub 组织边界把它变成了结构性事实，而不是靠每条 README 的口头免责声明。
 
@@ -141,8 +140,7 @@ Kubernetes 则提供了一个成熟的去中心化治理模型：核心组件放
 
 下图描述一个扩展从立项到可能回归核心的路径：
 
-{{< figure src="/images/posts/cncf/1421-scaling-organizational-structure-with-mesherys-expanding-ecosystem/02-extension-lifecycle.svg"
-    caption="扩展的生命周期：meshery-extensions 是入口也是孵化器，采用度与稳定性达标后才会被考虑迁入核心。" >}}
+![扩展的生命周期：meshery-extensions 是入口也是孵化器，采用度与稳定性达标后才会被考虑迁入核心。](/images/posts/cncf/1421-scaling-organizational-structure-with-mesherys-expanding-ecosystem/02-extension-lifecycle.svg)
 
 通过把仓库划分到 [github.com/meshery](https://github.com/meshery) 和 [github.com/meshery-extensions](http://github.com/meshery-extensions)，Meshery 朝着「更好的模块化、可扩展性与社区参与」这一总体目标迈出了战略性的一步。
 

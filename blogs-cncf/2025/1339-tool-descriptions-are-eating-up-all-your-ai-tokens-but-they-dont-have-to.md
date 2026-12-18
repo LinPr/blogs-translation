@@ -49,7 +49,7 @@
 
 下图把「同一句请求、两种上下文体积」摆在一起看，两侧的差距完全来自被强制附带的工具描述：
 
-{{< figure src="/images/posts/cncf/1339-tool-descriptions-are-eating-up-all-your-ai-tokens-but-they-dont-have-to/01-token-compare.svg" caption="全量注入 vs 按需检索：左侧每一项开销都发生在模型读到你的问题之前，右侧则把上下文预算留给真正相关的工具。" >}}
+![全量注入 vs 按需检索：左侧每一项开销都发生在模型读到你的问题之前，右侧则把上下文预算留给真正相关的工具。](/images/posts/cncf/1339-tool-descriptions-are-eating-up-all-your-ai-tokens-but-they-dont-have-to/01-token-compare.svg)
 
 ## 用更聪明的工具选择来减少 token 浪费
 
@@ -67,7 +67,7 @@
 
 下图是这条调用链的顺序，关键差别在于：工具描述不再随每次请求全量下发，而是「用到哪个查哪个」：
 
-{{< figure src="/images/posts/cncf/1339-tool-descriptions-are-eating-up-all-your-ai-tokens-but-they-dont-have-to/02-find-call-tool.svg" caption="选择性工具发现：模型先通过 find_tool 检索候选，再由 broker 只回传少量工具描述，最后用 call_tool 执行。" >}}
+![选择性工具发现：模型先通过 find_tool 检索候选，再由 broker 只回传少量工具描述，最后用 call_tool 执行。](/images/posts/cncf/1339-tool-descriptions-are-eating-up-all-your-ai-tokens-but-they-dont-have-to/02-find-call-tool.svg)
 
 这种做法大幅缩小了每个请求的体积——token 用量下降超过 50%——同时没有拖慢响应，也没有损失准确率。
 

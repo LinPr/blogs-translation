@@ -47,7 +47,7 @@ overrides:
         selector: '{container="distributor"}'
 ```
 
-详见 [Loki 存储保留期文档](/docs/loki/latest/operations/storage/retention/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#retention-configuration)。
+详见 [Loki 存储保留期文档](https://grafana.com/docs/loki/latest/operations/storage/retention/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#retention-configuration)。
 
 > 💡 **译注**：为什么要专门做一个 Compactor 来管保留期？因为在 Loki 的存储模型里，一条日志的物理位置由「索引 + chunk」共同决定，对象存储只能按对象路径（通常是时间前缀）做生命周期清理，看不到 tenant 和 stream 这两个逻辑维度。Compactor 拿着索引去遍历 chunk，才知道「这个块属于哪个租户、哪条流」，于是才能把保留策略下沉到租户和流这一层；同时它也是唯一能真正把 chunk 从对象存储里删掉的组件。
 
@@ -59,11 +59,11 @@ Loki 现在支持删除指定 stream 在指定时间区间内的日志条目。
 
 这个特性的初始实现只支持删除到「当前时间减去 24 小时」为止的数据，也就是最近 24 小时内的数据删不掉。这样设计主要是为了确保 Loki 能合规地响应删除个人信息的请求。删除到当前时间在技术上也能做到，但实现复杂得多，后续我们大概率会迭代补上这个能力。
 
-该特性是实验性的，并且只在 [BoltDB shipper 索引存储](/docs/loki/latest/operations/storage/boltdb-shipper/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)下受支持。更多内容见[日志条目删除文档](/docs/loki/latest/operations/storage/logs-deletion/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
+该特性是实验性的，并且只在 [BoltDB shipper 索引存储](https://grafana.com/docs/loki/latest/operations/storage/boltdb-shipper/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)下受支持。更多内容见[日志条目删除文档](https://grafana.com/docs/loki/latest/operations/storage/logs-deletion/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
 
 ## Recording rules
 
-Loki 现在支持 Prometheus 风格的 recording rules。recording rules 让你可以按固定间隔对日志跑指标查询，并把产生的指标发送给 [Prometheus](/oss/prometheus/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text) 以及 Cortex、Thanos 这类与 Prometheus 兼容的系统。
+Loki 现在支持 Prometheus 风格的 recording rules。recording rules 让你可以按固定间隔对日志跑指标查询，并把产生的指标发送给 [Prometheus](https://grafana.com/oss/prometheus/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text) 以及 Cortex、Thanos 这类与 Prometheus 兼容的系统。
 
 recording rules 有一个非常有说服力的场景：那些无法被插桩、吐不出 Prometheus 指标的老软件。**只靠日志，你也能造出指标！**
 
@@ -83,7 +83,7 @@ quantile_over_time(0.99,
 
 用 Prometheus 加 histogram 也能做到同样的事，但我们这种做法的好处是：不需要生成一个带 tenant 标签维度的 histogram，因此能减少存进 Prometheus 的 series 数量。每个租户只产生一条 series，而不是「每个租户 × histogram 的桶数」那么多条 series。在 Prometheus 里用 recording rules 也能把结果压到每租户一条 series，但在某些场景下，Loki 这条路对你更合适。
 
-该特性是实验性的。细节见 [recording rules 文档](/docs/loki/latest/rules/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#recording-rules)。
+该特性是实验性的。细节见 [recording rules 文档](https://grafana.com/docs/loki/latest/rules/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#recording-rules)。
 
 > 💡 **译注**：这里省下的是「基数」而不是「存储时间」。histogram 一旦带上 tenant 标签，每个观测桶都是一条独立的 series，租户数量乘以桶数量级地放大索引与内存开销；而 recording rule 先做聚合、后写回，Prometheus 收到的是每个租户一条已经算好的分位数。代价是精度：分位数是在日志侧算好再落成普通 gauge 的，不像原生 histogram 那样能在查询时再重新聚合。
 
@@ -116,7 +116,7 @@ quantile_over_time(0.99,
 
 > 💡 **译注**：原文这一段的表达式在网页渲染时被当成 HTML 标签吃掉了：`<ip>`、`<method>`、`<uri>`、`<status>`、`<size>`、`<agent>` 这些命名捕获全部消失，只有形如 `<_>` 的匿名捕获（`_` 不是合法标签名开头，所以被当成普通文本保留）留了下来。把上面的完整表达式按同样规则删掉命名捕获，得到的正是原文残片 `- - <_> "  <_>"   <_> "" <_>`，因此可以确认还原无误。`<name>` 是命名捕获，`<_>` 是匿名捕获、匹配到的内容直接丢弃。
 
-语法细节见 [LogQL 文档](/docs/loki/latest/logql/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#pattern)。
+语法细节见 [LogQL 文档](https://grafana.com/docs/loki/latest/logql/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text#pattern)。
 
 ## Ingester sharding
 
@@ -148,7 +148,7 @@ Summary.TotalLinesProcessed      142086646
 Summary.ExecTime                 5.878385063s
 ```
 
-{{< figure src="/images/posts/grafana/718-loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/01-sharding-flow.svg" caption="query frontend 按时间范围与 stream 把一条查询切成多个 shard 并行下发；v2.3 之后「最近的数据」也进入这条并行链路，不再由单个 ingester 串行扫描。累计处理字节数不变，耗时降到约 1/19。" >}}
+![query frontend 按时间范围与 stream 把一条查询切成多个 shard 并行下发；v2.3 之后「最近的数据」也进入这条并行链路，不再由单个 ingester 串行扫描。累计处理字节数不变，耗时降到约 1/19。](/images/posts/grafana/718-loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/01-sharding-flow.svg)
 
 ingester sharding 默认开启，但只有在有 query frontend 组件运行时才真正生效——切分和分片是由它生成、再发给 ingester 的。
 
@@ -176,15 +176,15 @@ ingester sharding 默认开启，但只有在有 query frontend 组件运行时�
 
 `{container="nginx"} |= ip("192.168.4.0/24")`
 
-更多语法见 [LogQL 文档](/docs/loki/latest/logql/ip?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
+更多语法见 [LogQL 文档](https://grafana.com/docs/loki/latest/logql/ip?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
 
 ## 了解更多
 
-务必读一遍 [Changelog](https://github.com/grafana/loki/blob/main/CHANGELOG.md#230-20210806) 了解这个版本的全部细节，以及[升级指南](/docs/loki/latest/upgrading/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)，让你的升级过程顺利一些。
+务必读一遍 [Changelog](https://github.com/grafana/loki/blob/main/CHANGELOG.md#230-20210806) 了解这个版本的全部细节，以及[升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)，让你的升级过程顺利一些。
 
-v2.3 是 Loki 第一个以 AGPLv3 许可发布的版本，[许可说明见这里](/licensing/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
+v2.3 是 Loki 第一个以 AGPLv3 许可发布的版本，[许可说明见这里](https://grafana.com/licensing/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。
 
-*上手 Loki 最省事的方式是 Grafana Cloud，我们[有慷慨的免费额度（含 50 GB 日志）和付费方案](/products/cloud/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个方案适合你的场景。*
+*上手 Loki 最省事的方式是 Grafana Cloud，我们[有慷慨的免费额度（含 50 GB 日志）和付费方案](https://grafana.com/products/cloud/?pg=loki-2-3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个方案适合你的场景。*
 
 ---
 

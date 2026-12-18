@@ -78,7 +78,7 @@
 
 复现这项基准分析所需的信息与方法论也公开在 [https://github.com/ClickHouse/clickhouse_vs_snowflake](https://github.com/ClickHouse/clickhouse_vs_snowflake)。
 
-{{< figure src="/images/posts/clickhouse/blog-0373-clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis/01-flow.svg" caption="对比流程：导入、聚类、查询、折算成本四段中，Snowflake 的聚类是 ClickHouse 完全没有的一项开销——540 分钟、450 credit、$900。" >}}
+![对比流程：导入、聚类、查询、折算成本四段中，Snowflake 的聚类是 ClickHouse 完全没有的一项开销——540 分钟、450 credit、$900。](/images/posts/clickhouse/blog-0373-clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis/01-flow.svg)
 
 ## 基准测试
 

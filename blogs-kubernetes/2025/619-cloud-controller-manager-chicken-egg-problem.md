@@ -22,7 +22,7 @@
 ---
 
 Kubernetes 1.31
-[完成了 Kubernetes 历史上规模最大的一次迁移](/blog/2024/05/20/completing-cloud-provider-migration/)，
+[完成了 Kubernetes 历史上规模最大的一次迁移](https://kubernetes.io/blog/2024/05/20/completing-cloud-provider-migration/)，
 移除了 in-tree cloud provider。组件迁移本身已经完成，但它给用户和安装器项目（例如 kOps 或
 Cluster API）留下了一些额外的复杂度。下面我们会逐一过一遍这些附加步骤与失败点，并对集群
 所有者给出建议。这次迁移相当复杂，有些逻辑必须从核心组件中抽出来，为此新建了四个子系统：
@@ -32,7 +32,7 @@ Cluster API）留下了一些额外的复杂度。下面我们会逐一过一遍
 3. **kubelet credential provider plugins**（[KEP-2133](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2133-kubelet-credential-providers)）
 4. **存储迁移到 [CSI](https://github.com/container-storage-interface/spec?tab=readme-ov-file#container-storage-interface-csi-specification-)**（[KEP-625](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/625-csi-migration/README.md)）
 
-[cloud controller manager 是控制平面的一部分](/docs/concepts/architecture/cloud-controller/)。
+[cloud controller manager 是控制平面的一部分](https://kubernetes.io/docs/concepts/architecture/cloud-controller/)。
 它是一个关键组件，接替了原先位于 kube-controller-manager 和 kubelet 中的一部分功能。
 
 cloud controller manager 最关键的职能之一是 node controller，它负责节点的初始化。
@@ -41,14 +41,13 @@ cloud controller manager 最关键的职能之一是 node controller，它负责
 cloud-controller-manager 优先处理它。刚注册的 Node 缺少云厂商相关的信息，例如 Node Addresses，
 以及携带云厂商信息的 Labels，比如 Node、Region 和实例类型。
 
-{{< figure src="/images/posts/kubernetes/619-cloud-controller-manager-chicken-egg-problem/01-node-init-flow.svg"
-    caption="节点初始化链路：kubelet 注册一个带 uninitialized 污点的 Node，CCM 的 node controller 补齐云厂商信息并移除污点，节点才算真正就绪。" >}}
+![节点初始化链路：kubelet 注册一个带 uninitialized 污点的 Node，CCM 的 node controller 补齐云厂商信息并移除污点，节点才算真正就绪。](/images/posts/kubernetes/619-cloud-controller-manager-chicken-egg-problem/01-node-init-flow.svg)
 
 这个新的初始化流程会给节点就绪引入一些延迟。以前 kubelet 在创建节点的同时就能完成初始化；
 现在逻辑挪到了 cloud-controller-manager 上，对于那些不像控制平面其他组件那样部署 controller
 manager 的 Kubernetes 架构（常见做法是静态 Pod、独立二进制，或带污点容忍并使用
 `hostNetwork` 的 DaemonSet/Deployment，详见下文），就会在集群引导阶段引发一个
-[先有鸡还是先有蛋的问题](/docs/tasks/administer-cluster/running-cloud-controller/#chicken-and-egg)。
+[先有鸡还是先有蛋的问题](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/#chicken-and-egg)。
 
 > 💡 **译注**：这个顺序问题之所以棘手，是因为它把「节点就绪」和「CCM 可运行」两件事绑成了环：
 > CCM 需要被 kube-scheduler 调度到一个可接受的节点上，而节点要变得可接受，又必须先由 CCM
@@ -67,7 +66,7 @@ cloud-controller-manager，就必须格外小心，确保它真的能调度成�
 ### 实例：CCM 因 uninitialized 污点而无法调度
 
 正如
-[Kubernetes 文档所述](/docs/tasks/administer-cluster/running-cloud-controller/#running-cloud-controller-manager)，
+[Kubernetes 文档所述](https://kubernetes.io/docs/tasks/administer-cluster/running-cloud-controller/#running-cloud-controller-manager)，
 当 kubelet 以命令行参数 `--cloud-provider=external` 启动时，它对应的 `Node` 对象会被加上一个
 名为 `node.cloudprovider.kubernetes.io/uninitialized` 的 no schedule 污点。由于
 cloud-controller-manager 正是负责移除这个 no schedule 污点的一方，就可能出现这样的局面：
@@ -85,7 +84,7 @@ cloud-controller-manager 正是负责移除这个 no schedule 污点的一方，
 下一个例子可能出现在这样的情形中：容器网络接口（CNI）正在等待 cloud-controller-manager
 （CCM）提供 IP 地址信息，而 CCM 又没有容忍那个本应由 CNI 移除的污点。
 
-[Kubernetes 文档](/docs/reference/labels-annotations-taints/#node-kubernetes-io-not-ready)
+[Kubernetes 文档](https://kubernetes.io/docs/reference/labels-annotations-taints/#node-kubernetes-io-not-ready)
 对 `node.kubernetes.io/not-ready` 污点的描述是：
 
 > "Node controller 通过监控节点健康状态来判断节点是否就绪，并相应地添加或移除该污点。"
@@ -102,8 +101,7 @@ cloud-controller-manager 无法运行，它就不会去初始化节点。这会�
 
 下图把这条自我维持的环路画了出来：
 
-{{< figure src="/images/posts/kubernetes/619-cloud-controller-manager-chicken-egg-problem/02-dependency-loop.svg"
-    caption="依赖环：CCM 一旦被污点挡住，就没人能清污点；污点不清，CNI 与节点都起不来，集群引导卡死。" >}}
+![依赖环：CCM 一旦被污点挡住，就没人能清污点；污点不清，CNI 与节点都起不来，集群引导卡死。](/images/posts/kubernetes/619-cloud-controller-manager-chicken-egg-problem/02-dependency-loop.svg)
 
 ## 我们的建议
 

@@ -24,7 +24,7 @@ seccomp 能把进程对内核的 syscall 收窄到一个白名单，但 Kubernet
 
 seccomp 是 secure computing mode 的缩写，自 Linux 内核 2.6.12 版本起就是内核的一项特性。它可以把进程的权限沙箱化，限制进程从用户态向内核发起的系统调用。Kubernetes 允许你自动把加载到节点上的 seccomp 配置文件应用到 Pod 与容器上。
 
-但在 Kubernetes 中分发这些 seccomp 配置文件是一大难题，因为 JSON 文件必须存在于工作负载可能运行的**所有**节点上。[Security Profiles Operator](https://sigs.k8s.io/security-profiles-operator) 这类项目通过在集群内以 Daemon 形式运行解决了这个问题，这让我不禁想：这份分发工作中，有哪一部分可以交给[容器运行时](/docs/setup/production-environment/container-runtimes/)来做？
+但在 Kubernetes 中分发这些 seccomp 配置文件是一大难题，因为 JSON 文件必须存在于工作负载可能运行的**所有**节点上。[Security Profiles Operator](https://sigs.k8s.io/security-profiles-operator) 这类项目通过在集群内以 Daemon 形式运行解决了这个问题，这让我不禁想：这份分发工作中，有哪一部分可以交给[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)来做？
 
 运行时通常从本地路径应用配置文件，例如：
 
@@ -75,8 +75,7 @@ Events:
 
 两种分发方式的差别只在于「profile 从哪里来」：
 
-{{< figure src="/images/posts/kubernetes/568-cri-o-seccomp-oci-artifacts/02-compare.svg"
-    caption="Localhost 把 profile 的内容责任推给节点运维；OCI artifact 把 profile 变成仓库里的一个对象，由运行时按引用拉取。securityContext 这一层的语义两者完全一致。" >}}
+![Localhost 把 profile 的内容责任推给节点运维；OCI artifact 把 profile 变成仓库里的一个对象，由运行时按引用拉取。securityContext 这一层的语义两者完全一致。](/images/posts/kubernetes/568-cri-o-seccomp-oci-artifacts/02-compare.svg)
 
 ## CRI-O 来救场
 
@@ -99,8 +98,7 @@ Kubernetes 容器运行时 [CRI-O](https://github.com/cri-o/cri-o) 通过自定�
 
 整条路径如下——注意注解本身只是「引用」，真正的内容由运行时去仓库取：
 
-{{< figure src="/images/posts/kubernetes/568-cri-o-seccomp-oci-artifacts/01-pull-path.svg"
-    caption="kubelet 把 Pod 上的注解透传给 CRI-O；CRI-O 解析出 OCI 引用后按 digest 拉取 artifact，取出其中的 seccomp.json 写进 OCI runtime spec，最终由 crun 在容器启动时生效。" >}}
+![kubelet 把 Pod 上的注解透传给 CRI-O；CRI-O 解析出 OCI 引用后按 digest 拉取 artifact，取出其中的 seccomp.json 写进 OCI runtime spec，最终由 crun 在容器启动时生效。](/images/posts/kubernetes/568-cri-o-seccomp-oci-artifacts/01-pull-path.svg)
 
 光有注解对分发配置文件帮助不大，但注解**引用 profile 的方式**很关键！例如，你现在可以像指定普通容器镜像那样，用 OCI artifact 来指定 seccomp 配置文件：
 

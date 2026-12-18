@@ -56,7 +56,7 @@
 
 *（编者注：如果你还没看出来，RC 也是一位自豪的加拿大人。🇨🇦）*
 
-*进一步了解 **[Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)** 和我们的 **[远程优先文化](/categories/culture/?pg=blog&plcmt=body-txt)**，想知道如何成为一名正式的 Grafanista，请访问我们的 **[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**。*
+*进一步了解 **[Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)** 和我们的 **[远程优先文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)**，想知道如何成为一名正式的 Grafanista，请访问我们的 **[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

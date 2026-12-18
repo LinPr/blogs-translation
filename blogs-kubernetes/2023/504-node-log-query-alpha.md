@@ -29,8 +29,7 @@ Kubernetes 1.27 引入了一个叫 *Node log query* 的新特性，可以查看�
 
 下图展示了一次节点日志查询经过的路径：
 
-{{< figure src="/images/posts/kubernetes/504-node-log-query-alpha/01-flow.svg"
-    caption="kubectl 的原始请求经 kube-apiserver 的 node proxy 反向代理到 kubelet，kubelet 再 shell out 到宿主机的 journalctl 或 Get-WinEvent，把过滤后的日志原路返回。" >}}
+![kubectl 的原始请求经 kube-apiserver 的 node proxy 反向代理到 kubelet，kubelet 再 shell out 到宿主机的 journalctl 或 Get-WinEvent，把过滤后的日志原路返回。](/images/posts/kubernetes/504-node-log-query-alpha/01-flow.svg)
 
 ## 它是怎么工作的？
 
@@ -40,7 +39,7 @@ kubelet 本来就有一个可通过 node proxy 端点访问的 `/var/log/` 查�
 
 #### 警告：
 
-授予 `nodes/proxy` 权限（哪怕只是 **get** 权限）同时也授权访问一些强大的 kubelet API，这些 API 可以用来在节点上任何运行中的容器里执行命令，因此请谨慎管理这些权限。更多信息见 [Kubelet authentication/authorization](/docs/reference/access-authn-authz/kubelet-authn-authz/#get-nodes-proxy-warning)。
+授予 `nodes/proxy` 权限（哪怕只是 **get** 权限）同时也授权访问一些强大的 kubelet API，这些 API 可以用来在节点上任何运行中的容器里执行命令，因此请谨慎管理这些权限。更多信息见 [Kubelet authentication/authorization](https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/#get-nodes-proxy-warning)。
 
 *（这条警告是 2026 年初补进文章的）*
 
@@ -48,7 +47,7 @@ kubelet 本来就有一个可通过 node proxy 端点访问的 `/var/log/` 查�
 
 ## 我要怎么用？
 
-要使用该特性，确保该节点的 `NodeLogQuery` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) 已启用，并且 kubelet 配置项 `enableSystemLogHandler` 和 `enableSystemLogQuery` 都设为 true。之后你就可以查询所有节点、或其中一部分节点的日志。下面是从某个节点获取 kubelet 服务日志的例子：
+要使用该特性，确保该节点的 `NodeLogQuery` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) 已启用，并且 kubelet 配置项 `enableSystemLogHandler` 和 `enableSystemLogQuery` 都设为 true。之后你就可以查询所有节点、或其中一部分节点的日志。下面是从某个节点获取 kubelet 服务日志的例子：
 
 ```
 # Fetch kubelet logs from a node named node-1.example
@@ -68,7 +67,7 @@ kubectl get --raw "/api/v1/nodes/node-1.example/proxy/logs/?query=kubelet&patter
 kubectl get --raw "/api/v1/nodes/<insert-node-name-here>/proxy/logs/?query=/<insert-log-file-name-here>"
 ```
 
-所有可用选项请阅读[文档](/docs/concepts/cluster-administration/system-logs/#log-query)。
+所有可用选项请阅读[文档](https://kubernetes.io/docs/concepts/cluster-administration/system-logs/#log-query)。
 
 > 💡 **译注**：注意这里用的是 `kubectl get --raw`，而不是某种新的子命令。这意味着返回的是一段**未解析的原始响应体**——它就是纯文本日志，不会经过 kubectl 的表格化处理。这也解释了为什么过滤参数要写在 URL 的 query string 里（`query=`、`pattern=`）：kubelet 把请求原样转成 `journalctl` 的参数，参数名由 kubelet 定义，而不是由 kubectl 的参数解析器定义。
 

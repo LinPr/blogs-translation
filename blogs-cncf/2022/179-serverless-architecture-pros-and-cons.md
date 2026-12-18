@@ -96,7 +96,7 @@ Serverless 环境移除了这些限制，让公司可以**先小规模起步，�
 
 这带来的缺点是有时会出现**激活延迟（冷启动）**。冷启动指的是从函数被调用那一刻，到实例完成激活并响应请求之间所耗的延迟。
 
-{{< figure src="/images/posts/cncf/179-serverless-architecture-pros-and-cons/01-cold-start.svg" caption="冷启动的成本落在「实例已被回收」到「代码开始执行」之间：平台要先拉起实例、下载代码包并初始化运行时，这段重建耗时就是请求多出来的延迟。" >}}
+![冷启动的成本落在「实例已被回收」到「代码开始执行」之间：平台要先拉起实例、下载代码包并初始化运行时，这段重建耗时就是请求多出来的延迟。](/images/posts/cncf/179-serverless-architecture-pros-and-cons/01-cold-start.svg)
 
 有若干因素会**影响冷启动问题**，包括：
 

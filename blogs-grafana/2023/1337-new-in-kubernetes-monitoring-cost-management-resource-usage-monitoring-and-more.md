@@ -25,7 +25,7 @@ KubeCon + CloudNativeCon North America 2023 就在眼前，OSS 与云原生社�
 
 一如既往，KubeCon 的核心主题之一是 Kubernetes，我们非常兴奋地分享 Grafana Cloud 中 Kubernetes Monitoring 方案取得的所有激动人心的进展与改进。
 
-我们邀请你[参加由 Grafana Labs 专家主讲的 KubeCon 议程](/about/events/kubecon/2023/?pg=new-in-kubernetes-monitoring-cost-management-resource-usage-monitoring-and-more&plcmt=in-text)，并到 C18 展位找我们。我们会准备深入的演示、回答你的问题，当然也会送些周边。我们还将展示下文所述 Grafana Cloud 中 Kubernetes Monitoring 的最新特性。
+我们邀请你[参加由 Grafana Labs 专家主讲的 KubeCon 议程](https://grafana.com/about/events/kubecon/2023/?pg=new-in-kubernetes-monitoring-cost-management-resource-usage-monitoring-and-more&plcmt=in-text)，并到 C18 展位找我们。我们会准备深入的演示、回答你的问题，当然也会送些周边。我们还将展示下文所述 Grafana Cloud 中 Kubernetes Monitoring 的最新特性。
 
 ## 用 Grafana Cloud 做 Kubernetes 成本管理
 
@@ -33,9 +33,9 @@ KubeCon + CloudNativeCon North America 2023 就在眼前，OSS 与云原生社�
 
 Kubernetes Monitoring 中的成本监控包含有主见的、开箱即用的可视化，帮你轻松找出成本密集的组件，从而在集群中合理重新分配资源。它包含一个 overview 标签页，给出成本归因的分解视图；以及一个 savings 标签页，提供可执行的洞察，帮你降低 Kubernetes 基础设施成本。
 
-把基于开源工具 [OpenCost](https://www.opencost.io/) 的成本监控特性，与 Kubernetes Monitoring 中的[资源利用效率特性](/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt#resource-utilization-efficiency)结合起来，你就能获得实时洞察，并对集群中可用资源如何被利用、每项资源的相关成本有更强的掌控。
+把基于开源工具 [OpenCost](https://www.opencost.io/) 的成本监控特性，与 Kubernetes Monitoring 中的[资源利用效率特性](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt#resource-utilization-efficiency)结合起来，你就能获得实时洞察，并对集群中可用资源如何被利用、每项资源的相关成本有更强的掌控。
 
-更多内容见我们关于 [Grafana Cloud 中 Kubernetes Monitoring 的成本监控](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/manage-costs/?pg=new-in-kubernetes-monitoring-cost-management-resource-usage-monitoring-and-more&plcmt=in-text)的博客文章。
+更多内容见我们关于 [Grafana Cloud 中 Kubernetes Monitoring 的成本监控](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/manage-costs/?pg=new-in-kubernetes-monitoring-cost-management-resource-usage-monitoring-and-more&plcmt=in-text)的博客文章。
 
 ## 用 Grafana Cloud 预测 Kubernetes 的 CPU 与内存用量
 
@@ -55,9 +55,9 @@ Kubernetes Monitoring 中的成本监控包含有主见的、开箱即用的可�
 
 ## 进一步了解 Grafana Cloud 中的 Kubernetes Monitoring
 
-通过持续监控与优化，你可以消除不必要的支出、提升效率，并最大化投资回报。借助 Kubernetes 成本监控，你能掌控预算，并实施[主动告警机制](/blog/2023/03/17/how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt#migrating-existing-kubernetes-alerts-to-grafana-cloud)，在资源分配、扩缩策略与技术投资上做出数据驱动的决策。
+通过持续监控与优化，你可以消除不必要的支出、提升效率，并最大化投资回报。借助 Kubernetes 成本监控，你能掌控预算，并实施[主动告警机制](https://grafana.com/blog/2023/03/17/how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt#migrating-existing-kubernetes-alerts-to-grafana-cloud)，在资源分配、扩缩策略与技术投资上做出数据驱动的决策。
 
-想进一步了解 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，或点播观看我们[用 Grafana Cloud 开箱即用做 Kubernetes Monitoring](/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt) 的 webinar。
+想进一步了解 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，或点播观看我们[用 Grafana Cloud 开箱即用做 Kubernetes Monitoring](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt) 的 webinar。
 
 下图示意从集群到成本洞察的数据链路：
 
@@ -94,7 +94,7 @@ Kubernetes Monitoring 中的成本监控包含有主见的、开箱即用的可�
 
 > 💡 **译注**：`CrashLoopBackOff`、`ImagePullBackOff` 这类状态是 Kubernetes 在 `kubectl get pods` 的 STATUS 列中给出的「原因」推断，并非 pod 的真实 phase（真实 phase 只有 Pending / Running / Succeeded / Failed / Unknown）。把这类状态直接做成首页指标的价值在于：它们是排障的第一跳，而不是需要先翻日志才知道的信息。
 
-*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
+*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
 
 ---
 

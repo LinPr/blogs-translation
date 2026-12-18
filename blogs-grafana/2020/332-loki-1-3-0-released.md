@@ -31,7 +31,7 @@ Query Frontend 位于 querier 之前，允许按时间对查询做分片。这�
 
 ## 1.1.0 与 1.2.0
 
-这两个版本主要解决了 Loki HTTP API 与 [Prometheus](/oss/prometheus/?pg=loki-1-3-0-released&plcmt=in-text) API 之间的一些不兼容问题。但我们也发现，用于计算 stream 指纹（fingerprint）的标签哈希算法比我们以为的更容易碰撞，所以在 Promtail 和 Loki 内部修改了这个行为来缓解。这一缓解应当有助于减少你从 Loki 收到的乱序（out of order）错误——这些错误可能正是哈希指纹碰撞导致的。
+这两个版本主要解决了 Loki HTTP API 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=loki-1-3-0-released&plcmt=in-text) API 之间的一些不兼容问题。但我们也发现，用于计算 stream 指纹（fingerprint）的标签哈希算法比我们以为的更容易碰撞，所以在 Promtail 和 Loki 内部修改了这个行为来缓解。这一缓解应当有助于减少你从 Loki 收到的乱序（out of order）错误——这些错误可能正是哈希指纹碰撞导致的。
 
 这两个版本里还合并了相当多的其他 PR。我建议你看看 [1.1.0](https://github.com/grafana/loki/blob/v1.1.0/CHANGELOG.md#110-2019-12-04) 和 [1.2.0](https://github.com/grafana/loki/blob/v1.2.0/CHANGELOG.md#120-2019-12-09) 的变更日志。
 
@@ -61,7 +61,7 @@ Snappy 目前是我们选定的压缩算法。它在速度上远胜 gzip，但�
 
 我们也计划单独写一篇文章来更好地解释它是怎么工作的、以及怎么用！
 
-{{< figure src="/images/posts/grafana/332-loki-1-3-0-released/01-write-path.svg" caption="Loki 1.3 的写入去重路径：三个 ingester 各自压缩同一份日志，周期性同步后因为内容和 checksum 一致，刷到后端存储时只落一份——这也是压缩算法必须输出确定的原因。" >}}
+![Loki 1.3 的写入去重路径：三个 ingester 各自压缩同一份日志，周期性同步后因为内容和 checksum 一致，刷到后端存储时只落一份——这也是压缩算法必须输出确定的原因。](/images/posts/grafana/332-loki-1-3-0-released/01-write-path.svg)
 
 ### Promtail 支持 syslog
 

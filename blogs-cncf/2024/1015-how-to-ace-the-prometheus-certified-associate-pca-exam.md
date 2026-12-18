@@ -112,8 +112,7 @@
 - **规则类型**：Prometheus 里有两类规则。**记录规则（recording rules）**用于预计算那些经常用到或计算代价高昂的表达式；**告警规则（alerting rules）**让你用 PromQL 查询来定义告警条件。
 - **元监控（Meta-Monitoring）**：理解元监控的概念，即监控 Prometheus 实例自身。
 
-{{< figure src="/images/posts/cncf/1015-how-to-ace-the-prometheus-certified-associate-pca-exam/01-push-vs-pull.svg"
-    caption="Push 与 Pull 的取舍：拉取模式下由 Prometheus 主动轮询目标，抓取失败本身就是目标失活的信号；推送模式下应用把指标送到接收端，适合短生命周期与批量任务，但「没收到」不再等于「目标挂了」。" >}}
+![Push 与 Pull 的取舍：拉取模式下由 Prometheus 主动轮询目标，抓取失败本身就是目标失活的信号；推送模式下应用把指标送到接收端，适合短生命周期与批量任务，但「没收到」不再等于「目标挂了」。](/images/posts/cncf/1015-how-to-ace-the-prometheus-certified-associate-pca-exam/01-push-vs-pull.svg)
 
 ## 关键学习目标
 

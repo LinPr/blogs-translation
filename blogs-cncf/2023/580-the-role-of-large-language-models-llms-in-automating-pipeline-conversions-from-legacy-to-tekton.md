@@ -112,8 +112,7 @@ Tekton 是一个开源项目，正迅速成为 CI/CD Pipeline 领域的游戏规
 
 下图示意这条转换链路：
 
-{{< figure src="/images/posts/cncf/580-the-role-of-large-language-models-llms-in-automating-pipeline-conversions-from-legacy-to-tekton/01-conversion-flow.svg"
-    caption="遗留流水线 YAML 经「上下文 + 角色 + 提示模板」注入后由 LLM 生成 Tekton YAML，再经人工评审补回上下文库。" >}}
+![遗留流水线 YAML 经「上下文 + 角色 + 提示模板」注入后由 LLM 生成 Tekton YAML，再经人工评审补回上下文库。](/images/posts/cncf/580-the-role-of-large-language-models-llms-in-automating-pipeline-conversions-from-legacy-to-tekton/01-conversion-flow.svg)
 
 ### 让模型适配真实用例
 

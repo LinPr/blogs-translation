@@ -161,8 +161,7 @@ SaaS 创业公司中的去中心化成本治理是一种不太常见、但长期
 
 下图把这七条策略按「它们各自作用在哪一层」归了类：
 
-{{< figure src="/images/posts/cncf/733-cloud-spend-optimization-in-saas-7-overlooked-and-underused-strategies/01-cost-layers.svg"
-    caption="七条策略分属四个层面：度量口径决定能不能看清成本，部署形态与云可选性决定成本结构上限，归属与治理决定谁来优化，预算边界决定短期能省多少。" >}}
+![七条策略分属四个层面：度量口径决定能不能看清成本，部署形态与云可选性决定成本结构上限，归属与治理决定谁来优化，预算边界决定短期能省多少。](/images/posts/cncf/733-cloud-spend-optimization-in-saas-7-overlooked-and-underused-strategies/01-cost-layers.svg)
 
 **最后的话**
 

@@ -35,8 +35,7 @@ OpenTelemetry 普及之后，可观测性领域的瓶颈从「能不能采到」
 
 两种数据模型的差别可以这样对照：
 
-{{< figure src="/images/posts/cncf/1285-the-signal-in-the-storm-why-chasing-more-data-misses-the-point/01-data-model-shift.svg"
-    caption="左边是现在的主流做法：全量原始信号运到中心、出事后再查询；右边是实体模型：在边缘侧就结合实体与关系判定异常，只把结构化结论送出集群。" >}}
+![左边是现在的主流做法：全量原始信号运到中心、出事后再查询；右边是实体模型：在边缘侧就结合实体与关系判定异常，只把结构化结论送出集群。](/images/posts/cncf/1285-the-signal-in-the-storm-why-chasing-more-data-misses-the-point/01-data-model-shift.svg)
 
 > 💡 **译注**：把 entity 当一等信号，本质上是换了一个数据模型：现在的主流模型以「请求」为中心（一个 trace 是一次请求的生命周期），而 entity 模型以「被观测对象」为中心（一个 pod、一个 service、一个数据库实例，它有什么状态、它依赖谁）。这个差别在事故中很致命——按请求查，你只能看到「这次调用失败了」；按实体查，你能问「这个 service 的下游全都超时了，是它自己坏了还是网络坏了」。代价是必须有人持续维护实体与关系的图谱，这也是为什么它需要成为标准而不是各家的私有扩展。
 

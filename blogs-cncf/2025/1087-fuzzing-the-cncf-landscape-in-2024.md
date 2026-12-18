@@ -34,8 +34,7 @@ Fuzzing 是一种通过向给定 API 或代码库执行海量任意输入来发�
 
 下图示意一个项目接入 OSS-Fuzz 之后，工作流被托管到了哪些环节：
 
-{{< figure src="/images/posts/cncf/1087-fuzzing-the-cncf-landscape-in-2024/01-oss-fuzz-pipeline.svg"
-    caption="项目只需提交 fuzz harness 与构建脚本，构建、规模化运行、语料 pruning、崩溃去重与通知都由 OSS-Fuzz 承担——这是 CNCF 能把 fuzzing 铺到几十个项目的前提。" >}}
+![项目只需提交 fuzz harness 与构建脚本，构建、规模化运行、语料 pruning、崩溃去重与通知都由 OSS-Fuzz 承担——这是 CNCF 能把 fuzzing 铺到几十个项目的前提。](/images/posts/cncf/1087-fuzzing-the-cncf-landscape-in-2024/01-oss-fuzz-pipeline.svg)
 
 大量 CNCF 项目通过 OSS-Fuzz 运行 fuzzing 套件，而且每年都有更多 CNCF 项目接入 OSS-Fuzz。为给出一个大致规模，原文附有一张时间线，列出当前已接入 OSS-Fuzz 的 CNCF 项目以及它们完成接入的时间。
 
@@ -47,8 +46,7 @@ CNCF 项目在其毕业流程的不同阶段都会接受专门的 fuzzing 审计
 
 下图把这三项审计的投入（接入的 fuzz 测试数）放在一起对比：
 
-{{< figure src="/images/posts/cncf/1087-fuzzing-the-cncf-landscape-in-2024/02-audits-2024.svg"
-    caption="2024 年三项审计的 fuzz 测试接入量：Lima 8 个、Keycloak 24 个、OpenTelemetry Collector 49 个（核心仓库 + collector-contrib）；第四项审计当时仍在进行。" >}}
+![2024 年三项审计的 fuzz 测试接入量：Lima 8 个、Keycloak 24 个、OpenTelemetry Collector 49 个（核心仓库 + collector-contrib）；第四项审计当时仍在进行。](/images/posts/cncf/1087-fuzzing-the-cncf-landscape-in-2024/02-audits-2024.svg)
 
 ## 发现
 

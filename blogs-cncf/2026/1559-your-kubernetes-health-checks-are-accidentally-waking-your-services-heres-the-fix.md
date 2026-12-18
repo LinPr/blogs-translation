@@ -119,8 +119,7 @@ probeResponse:
 
 下图对比 resolver 在两种模式下的位置，以及 ProbeResponse 只在其中一种模式下参与判定：
 
-{{< figure src="/images/posts/cncf/1559-your-kubernetes-health-checks-are-accidentally-waking-your-services-heres-the-fix/01-modes.svg"
-    caption="proxy 模式下 resolver 是拦截层，规则命中就直接应答、不扩容；serve 模式下 resolver 退出请求路径，因此运行期没有任何额外开销。" >}}
+![proxy 模式下 resolver 是拦截层，规则命中就直接应答、不扩容；serve 模式下 resolver 退出请求路径，因此运行期没有任何额外开销。](/images/posts/cncf/1559-your-kubernetes-health-checks-are-accidentally-waking-your-services-heres-the-fix/01-modes.svg)
 
 ## 架构层面的洞察
 

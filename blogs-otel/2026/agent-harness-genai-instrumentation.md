@@ -21,7 +21,7 @@
 
 ---
 
-我们一直在试验：让一队 agent 来完成其中大部分工作。这些 agent 检查某个框架、提出方案、按 [OpenTelemetry GenAI 语义约定](/docs/specs/semconv/gen-ai/)实现，并用 [OpenTelemetry Weaver](https://github.com/open-telemetry/weaver) 检查产出的遥测数据。工程师负责评审方案与最终产出的 pull request。
+我们一直在试验：让一队 agent 来完成其中大部分工作。这些 agent 检查某个框架、提出方案、按 [OpenTelemetry GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)实现，并用 [OpenTelemetry Weaver](https://github.com/open-telemetry/weaver) 检查产出的遥测数据。工程师负责评审方案与最终产出的 pull request。
 
 ## 为什么要把插桩自动化？
 
@@ -207,13 +207,13 @@ runner 中与领域无关的 advice 策略把「插桩把 span 状态设为 OK�
 
 同一个 runner 还会产出覆盖矩阵，显示某个插件发出了哪些注册表定义的属性、漏掉了哪些。覆盖率是度量而非门禁，所以这类运行使用 `--report-only`：缺失属性会被记录，但不会导致构建失败。
 
-![14 个 LoongSuite Python 插桩、29 个属性下 invoke-agent internal span 的覆盖矩阵](invoke-agent-internal-spans-loongsuite.svg)
+![14 个 LoongSuite Python 插桩、29 个属性下 invoke-agent internal span 的覆盖矩阵](<https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/invoke-agent-internal-spans-loongsuite.svg)
 
 矩阵展示了 14 个 LoongSuite Python 插桩、29 个属性的覆盖情况。社区的[实时一致性矩阵](https://open-telemetry.github.io/semantic-conventions-conformance/?link-check=no&last-validated=2026-10-29#/signals/span%3Agen_ai.invoke_agent.internal)展示了同一信号在公开场景下的表现；它目前还不包含上面这些 LoongSuite 插件。
 
 另外，对于 agent 发出、但注册表未定义的属性，Weaver live-check 会报为 `missing_attribute` violation。当我们临时接受某个已知 violation 时，会在 `expected_violations` 中列出其 finding `id` 与原因。如果 Weaver 不再报出该 violation，这次运行同样会失败，提示该条目已过期、应当删除。覆盖率只统计注册表定义的属性，因此自定义扩展不会抬高插件的分数。如果多个框架需要同一个注册表未定义的属性，我们会提议把它加入 GenAI 语义约定。
 
-Coding Agent 曾为 CrewAI 插件添加 `gen_ai.crewai.*` 属性，用于承载 GenAI 语义约定中缺失的细节；由于 [OpenTelemetry 的命名指南](/docs/specs/semconv/general/naming/)警告该前缀可能与未来的标准属性冲突，未来的 prompt 应要求 agent 只发出注册表定义的 GenAI 属性。
+Coding Agent 曾为 CrewAI 插件添加 `gen_ai.crewai.*` 属性，用于承载 GenAI 语义约定中缺失的细节；由于 [OpenTelemetry 的命名指南](https://opentelemetry.io/docs/specs/semconv/general/naming/)警告该前缀可能与未来的标准属性冲突，未来的 prompt 应要求 agent 只发出注册表定义的 GenAI 属性。
 
 ## 目前已经交付的内容
 

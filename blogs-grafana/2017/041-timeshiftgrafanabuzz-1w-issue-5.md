@@ -25,8 +25,8 @@
 
 #### 博客圈
 
-- [**开源监控实践第三部分：监控 Kubernetes 与服务的 10 个最有用 Grafana 仪表盘**](https://medium.com/@SergeyNuzhdin/going-open-source-in-monitoring-part-iii-10-most-useful-grafana-dashboards-to-monitor-kubernetes-7d22ac4645db)：我们已经准备了上百个[仪表盘](/dashboards?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text)可以直接装进自建或托管的 Grafana，但并不是每一个都贴合你的具体监控需求。系列第三篇里，Sergey 讲了他挑选仪表盘的经验，并展示了十个用来监控 Kubernetes 集群及其上服务的优秀仪表盘。
-- [**用 AWS Lambda 和 API Gateway 实现 serverless 的 Grafana 适配器**](https://www.linkedin.com/pulse/using-aws-lambda-api-gateway-server-less-grafana-adapters-jonas-birm%C3%A9)：有时你想可视化的指标来自一个 Grafana 尚未原生支持的数据源。借助 Grafana 3.0 引入的插件机制，任何人都能创建自己的数据源。Jonas 介绍了自己如何用 [SimpleJson](/plugins/grafana-simple-json-datasource?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text) 数据源，配合 AWS Lambda 与 AWS API Gateway 来为 Grafana 编写数据源适配器。
+- [**开源监控实践第三部分：监控 Kubernetes 与服务的 10 个最有用 Grafana 仪表盘**](https://medium.com/@SergeyNuzhdin/going-open-source-in-monitoring-part-iii-10-most-useful-grafana-dashboards-to-monitor-kubernetes-7d22ac4645db)：我们已经准备了上百个[仪表盘](https://grafana.com/dashboards?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text)可以直接装进自建或托管的 Grafana，但并不是每一个都贴合你的具体监控需求。系列第三篇里，Sergey 讲了他挑选仪表盘的经验，并展示了十个用来监控 Kubernetes 集群及其上服务的优秀仪表盘。
+- [**用 AWS Lambda 和 API Gateway 实现 serverless 的 Grafana 适配器**](https://www.linkedin.com/pulse/using-aws-lambda-api-gateway-server-less-grafana-adapters-jonas-birm%C3%A9)：有时你想可视化的指标来自一个 Grafana 尚未原生支持的数据源。借助 Grafana 3.0 引入的插件机制，任何人都能创建自己的数据源。Jonas 介绍了自己如何用 [SimpleJson](https://grafana.com/plugins/grafana-simple-json-datasource?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text) 数据源，配合 AWS Lambda 与 AWS API Gateway 来为 Grafana 编写数据源适配器。
 - [**如何用 Grafana 监控 JMeter 非 GUI 模式的结果（第二篇）**](https://www.blazemeter.com/blog/how-to-use-grafana-to-monitor-jmeter-non-gui-results-part-2)：几期之前我们推荐过一篇用 Grafana 监控 JMeter 非 GUI 结果的教程，那篇需要若干不简单的步骤才能跑通。这一篇给出了一条更省事的路径，不需要对 InfluxDB 做额外配置。
 - [**给你的个人天气图表编程**](http://robstechlog.com/2017/06/30/personal-weather-chart-module/)：看到 Grafana 被用在典型 DevOps 场景之外，总是让人高兴。这篇文章带你一步步做出自己的天气图表，把你所在地区的天气数据展示在 Grafana 里。**附赠**：Rob 还展示了他做的一块[魔镜](http://robstechlog.com/2017/06/25/building-a-big-magicmirror-with-metal-frame-the-summary/)，可以把这些数据投在上面。
 - [**vSphere 性能数据（第六部分）：仪表盘**](http://www.rudimartinsen.com/2017/07/21/vsphere-performance-data-part-6-the-dashboards/)：这个六篇的系列非常细致，带你把获取 vSphere 性能数据的各种方法、把数据存进 TSDB、再为这些指标创建仪表盘全走一遍。第六部分专门讲 Grafana，但我强烈建议把六篇都读了——它记录的是一位此前完全没有时间序列数据经验的人，如何一路摸索指标采集、存储与可视化的过程。
@@ -34,7 +34,7 @@
 
 上面 Jonas 那篇里的适配器链路大致是这样一条数据流：
 
-{{< figure src="/images/posts/grafana/041-timeshiftgrafanabuzz-1w-issue-5/01-simplejson-adapter.svg" caption="SimpleJson 适配器链路：Grafana 用固定契约访问 `/search` 与 `/query`，中间层把查询翻译成上游系统的原生 API，再把结果折回 Grafana 要求的 JSON 结构。" >}}
+![SimpleJson 适配器链路：Grafana 用固定契约访问 `/search` 与 `/query`，中间层把查询翻译成上游系统的原生 API，再把结果折回 Grafana 要求的 JSON 结构。](/images/posts/grafana/041-timeshiftgrafanabuzz-1w-issue-5/01-simplejson-adapter.svg)
 
 > 💡 **译注**：`SimpleJson` 是 Grafana 3.0 随插件机制一起给出的一个「数据源契约」——它把数据源要实现的接口收敛成两个 HTTP 端点：`/`（返回 200 即表示可用）、`/search`（返回可选的目标列表）、`/query`（接收时间范围与目标列表，返回时间序列数组）。只要你的服务能吐出这种 JSON，Grafana 就把它当成一等公民的数据源，不用写一行前端代码、也不用重新编译 Grafana。Jonas 那篇的价值在于把这个契约落到 serverless 上：API Gateway 负责路由与鉴权，Lambda 负责把 SimpleJson 的查询翻译成上游系统的私有 API，于是「Grafana 不支持某系统」这个问题，就从等官方发版变成了自己写两百行函数。
 
@@ -86,7 +86,7 @@ Dave，这个仪表盘真漂亮！也谢谢你不断加新功能、持续维护�
 
 我们很想听听你对内容的偏好——喜欢哪类题材、篇幅多长、什么形式等等，请继续把意见发给我们！你可以在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text)发帖。帮我们把它做得更好。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_5&pg=timeshiftgrafanabuzz-1w-issue-5&plcmt=in-text)。
 
 ---
 

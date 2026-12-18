@@ -24,11 +24,11 @@
 
 在 Seniorlink，我们提供服务和技术的支持，帮助家庭照护他们在家中的亲人。过去两年我们把项目扩展到全美，因此观察应用系统的需求也随之增长。
 
-从 [Grafana Loki](/oss/loki/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text) 和 [Grafana Tempo](/oss/tempo/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text) 发布起，我们就一直在密切关注它们的发展；我们计划用 Loki 替换掉一套昂贵又难维护的 Graylog（Elasticsearch）集群，并引入基于 Tempo 的分布式链路追踪来提升服务可观测性。
+从 [Grafana Loki](https://grafana.com/oss/loki/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text) 和 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text) 发布起，我们就一直在密切关注它们的发展；我们计划用 Loki 替换掉一套昂贵又难维护的 Graylog（Elasticsearch）集群，并引入基于 Tempo 的分布式链路追踪来提升服务可观测性。
 
 Loki 和 Tempo 都从 Cortex 继承了核心模块，架构模式也很相似。数据经 distributor 和 ingester 写入存储后端，读取则经 query frontend 和 query worker。系统里的每个环节都可以独立伸缩。理解这套系统架构以及写入、读取两条路径的流向，对你实施 AWS Fargate 部署会有极大帮助。
 
-{{< figure src="/images/posts/grafana/721-a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate/01-topology.svg" caption="纯 Fargate 部署的组件关系：ALB 按路径把写入与查询分流到不同 target group，CloudMap 为 memberlist 提供可解析的地址，ingester 把 chunk 刷进 S3 —— 这也是「没有持久盘时必须优雅关停」的根源。" >}}
+![纯 Fargate 部署的组件关系：ALB 按路径把写入与查询分流到不同 target group，CloudMap 为 memberlist 提供可解析的地址，ingester 把 chunk 刷进 S3 —— 这也是「没有持久盘时必须优雅关停」的根源。](/images/posts/grafana/721-a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate/01-topology.svg)
 
 我们的应用目前仍主要部署在 EC2 上。无论规模还是复杂度，都还没到适合上 Kubernetes 的程度，但我们希望 Loki/Tempo 的部署尽可能「无状态、可随时重建」。最终我们为两套系统都选择了纯 AWS ECS Fargate 部署。Fargate 是 AWS 的 serverless 容器编排方案，能让我们跑容器负载而不用操心宿主机管理。
 
@@ -175,7 +175,7 @@ done
 
 Kubernetes 里的 ingester 可以用 persistent volume claim，在重启或关停之间无损恢复数据。在 Fargate 上，第一步是捕获并转发 SIGTERM，让 ingester 有足够时间把 chunk 刷到存储。第二步是调大 ECS Container Definition 里的 `stop_timeout` 参数。AWS 允许的最大值是 120 秒，超过之后 Fargate 会发出最终的 SIGKILL 结束任务。
 
-Loki 和 Tempo 的服务 API 最近还新增了一个 [flush 端点](/docs/loki/latest/api/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text#post-ingesterflush_shutdown)，用于强制 ingester 把 chunk 提交到后端存储（我们的场景是 AWS S3）并关闭该 ingester。我们强烈建议把这个端点接进你的 init 系统或自动化流程，以避免数据丢失。
+Loki 和 Tempo 的服务 API 最近还新增了一个 [flush 端点](https://grafana.com/docs/loki/latest/api/?pg=a-guide-to-deploying-grafana-loki-and-grafana-tempo-without-kubernetes-on-aws-fargate&plcmt=in-text#post-ingesterflush_shutdown)，用于强制 ingester 把 chunk 提交到后端存储（我们的场景是 AWS S3）并关闭该 ingester。我们强烈建议把这个端点接进你的 init 系统或自动化流程，以避免数据丢失。
 
 > 💡 **译注**：为什么「先刷盘再退出」在 Fargate 上比在 Kubernetes 上更关键？Kubernetes 的 ingester 通常挂 PVC，进程被强杀之后，未刷盘的 chunk 还在磁盘上，重启后能被恢复；而 Fargate 的容器存储随任务销毁，SIGKILL 之后那些 chunk 就彻底没了。所以在这里，`stop_timeout` 与 flush 端点不是「优化项」，而是保证不丢数据的唯一手段——而且它只给你 120 秒。
 

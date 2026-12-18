@@ -56,7 +56,7 @@ TimescaleDB 扩展引入了 **hypertable**——自动分区的表，专为时�
 
 ![timescalediagramfinal.png](https://clickhouse.com/uploads/timescalediagramfinal_cb752d0018.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0875-timescale-to-clickhouse-clickpipe-cdc/01-flow.svg" caption="TimescaleDB 的变更在 chunk 级产生，PeerDB 逐条回查父 hypertable，把它折算成目标 ClickHouse 表的一行。" >}}
+![TimescaleDB 的变更在 chunk 级产生，PeerDB 逐条回查父 hypertable，把它折算成目标 ClickHouse 表的一行。](/images/posts/clickhouse/blog-0875-timescale-to-clickhouse-clickpipe-cdc/01-flow.svg)
 
 要管理新建的 chunk，需要知道 TimescaleDB 把它们放在 `_timescaledb_internal` schema 下。把这个 schema 加进 Postgres publication，我们就能捕获未来所有 chunk。这需要一点前置配置，但一旦配好，用 ClickPipes 就得到**完全免运维的复制体验**。
 

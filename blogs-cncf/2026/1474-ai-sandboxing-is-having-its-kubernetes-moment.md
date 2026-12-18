@@ -69,8 +69,7 @@ Kubernetes 是基础设施的 SRE 时刻——是「为失败而设计」最成�
 
 这个做法并不消除安全策略的必要性。你依然需要网络分段、最小权限 IAM 和供应链安全。变化的是「策略写错」的后果。有了结构性隔离，一次策略失效被限制在它所影响的负载内。前置防护变成了「带安全网的最佳努力加固」，而不是最后一道防线。
 
-{{< figure src="/images/posts/cncf/1474-ai-sandboxing-is-having-its-kubernetes-moment/01-blast-radius.svg"
-    caption="共享内核模型下，一次内核提权打穿整节点，且用于检测的 eBPF/LSM/seccomp 与被检测对象同在内核；把故障域拆到独立内核实例后，同一次提权只影响单个负载。" >}}
+![共享内核模型下，一次内核提权打穿整节点，且用于检测的 eBPF/LSM/seccomp 与被检测对象同在内核；把故障域拆到独立内核实例后，同一次提权只影响单个负载。](/images/posts/cncf/1474-ai-sandboxing-is-having-its-kubernetes-moment/01-blast-radius.svg)
 
 ### AI agent 给出的证明
 

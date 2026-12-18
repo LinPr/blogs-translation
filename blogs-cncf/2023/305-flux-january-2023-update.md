@@ -76,8 +76,7 @@ Flux 0.39——[下一个即将发布的版本](https://github.com/fluxcd/flux2/
 
 Flamingo 的分工可以这样理解：
 
-{{< figure src="/images/posts/cncf/305-flux-january-2023-update/01-flamingo-layers.svg"
-    caption="Flamingo 的分层：上层复用 Argo CD 的界面与 ApplicationSet，下层仍由 Flux controller 完成 reconcile，最终收敛到集群的实际状态。" >}}
+![Flamingo 的分层：上层复用 Argo CD 的界面与 ApplicationSet，下层仍由 Flux controller 完成 reconcile，最终收敛到集群的实际状态。](/images/posts/cncf/305-flux-january-2023-update/01-flamingo-layers.svg)
 
 在最近的几个版本中，团队更新 Flamingo 以支持 Flux v0.38 与 Argo CD v2.5.7、v2.4.19、v2.3.13。请注意，Argo CD v2.2 将不再被 Flamingo 支持与更新。
 

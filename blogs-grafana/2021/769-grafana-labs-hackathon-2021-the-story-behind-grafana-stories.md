@@ -22,7 +22,7 @@
 
 我去年加入 Grafana Labs，在 Enterprise Plugins 团队做软件工程师，今年转到 Cloud Data Sources 团队做工程经理。
 
-当 [6 月宣布公司史上第一届全员黑客松](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-labs-hackathon-2021-the-story-behind-grafana-stories&plcmt=in-text) 时，我决定参加，原因有几个。转管理岗之后，我觉得这是一个在会议之间写点代码的好机会。其次，Grafana Labs 一直鼓励想法，也总有有意思、有挑战的项目，但这次是个难得的机会，可以坐下来专注做点更跳出框框、更有创意的东西。最后，我想给团队做个示范。在个人成长或个人项目上，我经常鼓励团队从日常业务（Business As Usual，BAU）里抽身出来；如果我一边建议大家参加黑客松、一边自己不参加，那就有点虚伪了。
+当 [6 月宣布公司史上第一届全员黑客松](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=grafana-labs-hackathon-2021-the-story-behind-grafana-stories&plcmt=in-text) 时，我决定参加，原因有几个。转管理岗之后，我觉得这是一个在会议之间写点代码的好机会。其次，Grafana Labs 一直鼓励想法，也总有有意思、有挑战的项目，但这次是个难得的机会，可以坐下来专注做点更跳出框框、更有创意的东西。最后，我想给团队做个示范。在个人成长或个人项目上，我经常鼓励团队从日常业务（Business As Usual，BAU）里抽身出来；如果我一边建议大家参加黑客松、一边自己不参加，那就有点虚伪了。
 
 ## 电梯演讲
 
@@ -53,7 +53,7 @@
 
 我讲完项目之后，看到其他 Grafanista 在 Slack 上发消息说很喜欢我的 pitch（风格非常*Dragons' Den* / *Shark Tank*），那感觉很棒。但黑客松最好的部分，是看到 Grafana Labs 每个人都这么有创意，以及看完他们所有的展示。很明显大家都玩得很投入，也深深钻进了自己的项目。
 
-*Grafana Labs 正在招聘！我们是一个完全远程的团队，分布在全球 6 大洲、40 多个国家。[点这里查看职位](/about/careers/?pg=grafana-labs-hackathon-2021-the-story-behind-grafana-stories&plcmt=in-text)。*
+*Grafana Labs 正在招聘！我们是一个完全远程的团队，分布在全球 6 大洲、40 多个国家。[点这里查看职位](https://grafana.com/about/careers/?pg=grafana-labs-hackathon-2021-the-story-behind-grafana-stories&plcmt=in-text)。*
 
 ---
 

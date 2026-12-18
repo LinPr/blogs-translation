@@ -69,13 +69,13 @@
 
 下图对比了旧方案与最终采用的编码：
 
-{{< figure src="/images/posts/grafana/288-lifting-the-index-size-limit-of-prometheus-with-postings-compression/01-compare.svg" caption="直接升到 64 位会让索引变大、遍历变慢；前缀压缩把 posting 拆成「块内共享的 48 位 key」加「每条 16 位后缀」，靠字节对齐把性能拉回原水平。" >}}
+![直接升到 64 位会让索引变大、遍历变慢；前缀压缩把 posting 拆成「块内共享的 48 位 key」加「每条 16 位后缀」，靠字节对齐把性能拉回原水平。](/images/posts/grafana/288-lifting-the-index-size-limit-of-prometheus-with-postings-compression/01-compare.svg)
 
 ## 问题所在
 
 目前 posting 被存成 32 位无符号整数，并且按 16 字节对齐。因此总的可寻址空间被限制在 16\*2^32=64GiB。
 
-我们见过这样的情况：一个 [Prometheus](/oss/prometheus/?pg=lifting-the-index-size-limit-of-prometheus-with-postings-compression&plcmt=in-text) 处理 800 万条 series、block 大小限制在 9 天（按保留期的十分之一与 31 天取更小值计算），索引大小达到了 18 GiB。如果外推到 31 天的上限，就是 62 GiB。如果再外推到 1000 万条 series——一个 Prometheus 完全可能达到的规模——就会摸到 77 GiB，而这个大小 Prometheus 目前处理不了。还要注意，如果每条 series 的标签值很大（或者数量更多），在更低的规模下也会撞上 64 GiB。这个上限在 [Thanos 这类软件里也很容易触达](https://github.com/prometheus/prometheus/issues/5868)，因为它要处理超大的 TSDB block。
+我们见过这样的情况：一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=lifting-the-index-size-limit-of-prometheus-with-postings-compression&plcmt=in-text) 处理 800 万条 series、block 大小限制在 9 天（按保留期的十分之一与 31 天取更小值计算），索引大小达到了 18 GiB。如果外推到 31 天的上限，就是 62 GiB。如果再外推到 1000 万条 series——一个 Prometheus 完全可能达到的规模——就会摸到 77 GiB，而这个大小 Prometheus 目前处理不了。还要注意，如果每条 series 的标签值很大（或者数量更多），在更低的规模下也会撞上 64 GiB。这个上限在 [Thanos 这类软件里也很容易触达](https://github.com/prometheus/prometheus/issues/5868)，因为它要处理超大的 TSDB block。
 
 ## 解决方案
 

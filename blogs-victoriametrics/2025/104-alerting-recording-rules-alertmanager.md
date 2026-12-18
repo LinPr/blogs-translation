@@ -23,9 +23,9 @@
 
 本文是基础监控系列的一部分，该系列致力于为初学者与有经验的用户厘清监控概念：
 
-1. [Counter、Gauge、Histogram 与 Summary](/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
-2. [即时查询与范围查询详解](/blog/prometheus-monitoring-instant-range-query/)
-3. [函数、子查询、操作符与修饰符](/blog/prometheus-monitoring-function-operator-modifier/)
+1. [Counter、Gauge、Histogram 与 Summary](https://victoriametrics.com/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
+2. [即时查询与范围查询详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)
+3. [函数、子查询、操作符与修饰符](https://victoriametrics.com/blog/prometheus-monitoring-function-operator-modifier/)
 4. 告警规则、Recording Rules 与 Alertmanager（我们在这里）
 
 ## 规则（Rules）
@@ -88,7 +88,7 @@ expr: avg by (instance) (rate(cpu_usage[5m]))
 
 系统定期运行这条查询，生成一个即时向量，其中保存每个实例过去 5 分钟的平均 CPU 使用率。随后告警系统通过 remote write 机制把这个向量以 `instance:cpu_usage:avg5m` 为名写入监控系统。
 
-如果向量和查询听起来陌生，请参阅[即时查询与范围查询详解](/blog/prometheus-monitoring-instant-range-query/)。
+如果向量和查询听起来陌生，请参阅[即时查询与范围查询详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)。
 
 这条时间序列一旦被存储，就可以在需要时用于仪表盘或告警，而无需每次都重新计算原始查询。
 
@@ -373,13 +373,13 @@ receivers:
 
 如果你发现任何过时内容或有疑问，别犹豫，联系我们。你可以在 [X(@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [indexdb](/blog/tags/indexdb/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [indexdb](https://victoriametrics.com/blog/tags/indexdb/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

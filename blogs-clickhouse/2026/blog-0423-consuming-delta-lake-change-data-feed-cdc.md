@@ -250,7 +250,7 @@ $ python main.py
 ...
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0423-consuming-delta-lake-change-data-feed-cdc/01-flow.svg" caption="Delta Lake CDC 的两条输入路径：一条从 _delta_log 与 _change_data 重建行级变更后分批写入，一条用 INSERT INTO SELECT 做全量快照；两者写入同一张 ReplacingMergeTree，由 _commit_version 决定最终保留哪一版。" >}}
+![Delta Lake CDC 的两条输入路径：一条从 _delta_log 与 _change_data 重建行级变更后分批写入，一条用 INSERT INTO SELECT 做全量快照；两者写入同一张 ReplacingMergeTree，由 _commit_version 决定最终保留哪一版。](/images/posts/clickhouse/blog-0423-consuming-delta-lake-change-data-feed-cdc/01-flow.svg)
 
 ## 快照
 

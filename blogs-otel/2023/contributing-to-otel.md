@@ -18,7 +18,7 @@
 
 ---
 
-![橙色天空下的水面日落，前景是长长的草](turks-sunset.jpg)
+![橙色天空下的水面日落，前景是长长的草](https://opentelemetry.io/blog/2023/contributing-to-otel/turks-sunset.jpg)
 
 你是 [OpenTelemetry](/)（OTel）实践者吗？你是否曾想为 OpenTelemetry 做贡献，却不知从何开始？那么，朋友，你来对地方了！
 
@@ -47,33 +47,33 @@
 
 > ✨ **注：**✨ 第二点 _尤其_ 重要，因为让 OTel 文档成为“所有 OTel 事务的真理之源”的最佳方式，就是让像我们这样的人在发现空白时为文档做贡献。
 
-了解更多关于[为 OTel 文档做贡献](/docs/contributing/)。
+了解更多关于[为 OTel 文档做贡献](https://opentelemetry.io/docs/contributing/)。
 
 > ✨ **注：**✨ 如果你发现 OTel 文档的贡献指南令人困惑或有错误，改进它们也是一种很棒的贡献方式！😉
 
 ### 在 OTel 博客上写文章
 
-为 OTel 做贡献的另一种好方式是在 [OpenTelemetry 博客](/blog)上写文章。如果你在 OpenTelemetry 中做了一些有趣的事情，或在组织内做过复杂的 OTel 实现，OpenTelemetry 博客是向广大社区分享的好方式。只要你的内容不是在推销产品，或要求读者付费才能复现你的工作，你的博客文章都受欢迎！
+为 OTel 做贡献的另一种好方式是在 [OpenTelemetry 博客](https://opentelemetry.io/blog)上写文章。如果你在 OpenTelemetry 中做了一些有趣的事情，或在组织内做过复杂的 OTel 实现，OpenTelemetry 博客是向广大社区分享的好方式。只要你的内容不是在推销产品，或要求读者付费才能复现你的工作，你的博客文章都受欢迎！
 
-你可以看看我之前博客文章的一个示例：[Running the OpenTelemetry Demo App on HashiCorp Nomad](/blog/2022/otel-demo-app-nomad/)。
+你可以看看我之前博客文章的一个示例：[Running the OpenTelemetry Demo App on HashiCorp Nomad](https://opentelemetry.io/blog/2022/otel-demo-app-nomad/)。
 
-了解更多关于[向 OTel 博客投稿](/docs/contributing/blog/)。
+了解更多关于[向 OTel 博客投稿](https://opentelemetry.io/docs/contributing/blog/)。
 
 ### 加入 OTel 终端用户工作组
 
 你刚开始使用 OTel，想与其他 OTel 实践者交流？你有想与更广大 OTel 社区分享的反馈？或者你是更资深的 OTel 实践者，想与社区分享你的故事或用例？那么 OTel 终端用户工作组（End User Working Group，EUWG）可能正是你要找的地方！这个小组由 OpenTelemetry 实践者组成，每月聚几次：
 
-- 通过 [OTel End User Discussions](/community/end-user/discussion-group/) 分享反馈并提问
-- 通过 [OTel Q&A](/community/end-user/interviews-feedback/) 分享 OpenTelemetry 采用故事
-- 通过 [OTel in Practice (OTiP)](/community/end-user/otel-in-practice/) 分享 OpenTelemetry 特定领域的知识
+- 通过 [OTel End User Discussions](https://opentelemetry.io/community/end-user/discussion-group/) 分享反馈并提问
+- 通过 [OTel Q&A](https://opentelemetry.io/community/end-user/interviews-feedback/) 分享 OpenTelemetry 采用故事
+- 通过 [OTel in Practice (OTiP)](https://opentelemetry.io/community/end-user/otel-in-practice/) 分享 OpenTelemetry 特定领域的知识
 
 顺便说一句，我也是 co-chair 之一。就这样…😉
 
-了解更多关于 [OTel EUWG](/community/end-user/)。
+了解更多关于 [OTel EUWG](https://opentelemetry.io/community/end-user/)。
 
 ### 为 OpenTelemetry Demo 做贡献
 
-如果你想贡献代码，但还没准备好为核心 OTel 代码做贡献，那也许可以看看 [OTel Demo](/docs/demo/)。OTel Demo 是一个分布式在线望远镜商店应用，包含多种语言编写的服务，并使用 OpenTelemetry 进行插桩。这是学习用你选择的语言为代码插桩的好方式。
+如果你想贡献代码，但还没准备好为核心 OTel 代码做贡献，那也许可以看看 [OTel Demo](https://opentelemetry.io/docs/demo/)。OTel Demo 是一个分布式在线望远镜商店应用，包含多种语言编写的服务，并使用 OpenTelemetry 进行插桩。这是学习用你选择的语言为代码插桩的好方式。
 
 [根据 OTel Demo 文档](https://github.com/open-telemetry/opentelemetry-demo#welcome-to-the-opentelemetry-astronomy-shop-demo)，demo 的目的是：
 
@@ -81,7 +81,7 @@
 - 为厂商、工具作者和其他人构建一个基础，以扩展和演示他们的 OpenTelemetry 集成。
 - 为 OpenTelemetry 贡献者创建一个活的示例，用于测试新版本的 API、SDK 和其他组件或增强。
 
-OTel Demo [刚迎来一周岁生日](/blog/2023/demo-birthday/)，自首次发布以来已走过了很长一段路。随着 OTel 演进，OTel Demo 也必须同步演进，以确保使用最新最好的 [OTel Collector](/docs/collector/) 和各语言插桩版本。简而言之，总有工作要做！
+OTel Demo [刚迎来一周岁生日](https://opentelemetry.io/blog/2023/demo-birthday/)，自首次发布以来已走过了很长一段路。随着 OTel 演进，OTel Demo 也必须同步演进，以确保使用最新最好的 [OTel Collector](https://opentelemetry.io/docs/collector/) 和各语言插桩版本。简而言之，总有工作要做！
 
 你可以看看我的一个贡献示例：[Integrate with existing metrics code](https://github.com/open-telemetry/opentelemetry-demo/pull/432)。
 
@@ -89,7 +89,7 @@ OTel Demo [刚迎来一周岁生日](/blog/2023/demo-birthday/)，自首次发�
 
 ### 加入一个特别兴趣小组
 
-想再冒险一点？那为什么不加入其他 OTel [特别兴趣小组](https://en.wikipedia.org/wiki/Special_interest_group)（SIG）？加入 SIG 后，你可以为 SDK 开发、库的自动插桩、[OTel Collector](/docs/collector/) 和 [OTel Operator](/docs/platforms/kubernetes/operator/) 等做贡献。你甚至不需要是常规贡献者。有时贡献源于需求。比如你可能在 Collector 中发现了一个 bug。为什么不试着修一下？或者你和你团队迫切需要某个功能。为什么不试着实现它？
+想再冒险一点？那为什么不加入其他 OTel [特别兴趣小组](https://en.wikipedia.org/wiki/Special_interest_group)（SIG）？加入 SIG 后，你可以为 SDK 开发、库的自动插桩、[OTel Collector](https://opentelemetry.io/docs/collector/) 和 [OTel Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/) 等做贡献。你甚至不需要是常规贡献者。有时贡献源于需求。比如你可能在 Collector 中发现了一个 bug。为什么不试着修一下？或者你和你团队迫切需要某个功能。为什么不试着实现它？
 
 不过，在你开始写代码之前，应确保：
 
@@ -101,7 +101,7 @@ OTel Demo [刚迎来一周岁生日](/blog/2023/demo-birthday/)，自首次发�
 
 你可以看看我的一个贡献示例：[Specify gRPC endpoint in otlp receiver config](https://github.com/open-telemetry/opentelemetry-helm-charts/pull/531)。
 
-了解更多关于 [OTel SIGs](/community/#special-interest-groups)。
+了解更多关于 [OTel SIGs](https://opentelemetry.io/community/#special-interest-groups)。
 
 ### 最后的想法
 

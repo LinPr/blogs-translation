@@ -28,7 +28,7 @@
 
 在两周时间里，我们将举办 20 多场线上直播、demo、workshop 等活动。我们迫不及待想和大家分享我们为 Grafana 8.0 发布一直在打磨的下一代功能。
 
-[现在就可以注册 GrafanaCONline](/about/events/grafanacon/2021/)。
+[现在就可以注册 GrafanaCONline](https://grafana.com/about/events/grafanacon/2021/)。
 
 没有社区的故事，任何 Grafana 活动都不算完整。所以如果你正在做一些特别的事情并愿意分享，[GrafanaCONline 的 CFP 现在已经开放](https://grafana-labs.typeform.com/to/j4cDsPwi#src=launch-blog)。我们在征集 20 分钟和 40 分钟两种时长的演讲，主题围绕 IT 可观测性、健康与科学、IoT、商业智能 dashboard、homelab 项目等等。我们尤其鼓励首次演讲者和来自代表性不足群体的演讲者投稿。CFP 开放至太平洋夏令时 4 月 9 日（周五）23:59（即 UTC 时间 4 月 10 日周六 06:59）。[更多信息和官方 CFP 申请表在这里](https://grafana-labs.typeform.com/to/j4cDsPwi#src=launch-blog)。
 

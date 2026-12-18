@@ -35,8 +35,7 @@ Gardener 的主要原则是为所有操作复用 Kubernetes 原语，这通常�
 
 下图是这三个层次的关系：
 
-{{< figure src="/images/posts/kubernetes/305-gardener-project-update/01-kubeception.svg"
-    caption="kubeception 的三层：garden 集群只提供 Gardener API 与调度逻辑，seed 集群用 Kubernetes 自身承载 shoot 的控制平面，shoot 是最终交付给用户的业务集群。" >}}
+![kubeception 的三层：garden 集群只提供 Gardener API 与调度逻辑，seed 集群用 Kubernetes 自身承载 shoot 的控制平面，shoot 是最终交付给用户的业务集群。](/images/posts/kubernetes/305-gardener-project-update/01-kubeception.svg)
 
 Gardener 以同质化的方式提供原生 Kubernetes 集群即服务，与底层基础设施 provider 无关，使用上游提供的 `k8s.gcr.io/*` 镜像作为开放发行版（更新：`k8s.gcr.io` 已被弃用，改用 `registry.k8s.io`）。这个项目完全构建在 Kubernetes 扩展概念之上，因此它自己增加了一个 custom API server、一个 controller-manager 和一个 scheduler，用来创建并管理 Kubernetes 集群的生命周期。它用自定义资源扩展 Kubernetes API，其中最核心的是 Gardener 的集群规格（`Shoot` 资源），你可以用它以声明式的方式「订购」一个 Kubernetes 集群（用于 day-1，也用于调谐 day-2 的所有管理活动）。
 
@@ -56,8 +55,7 @@ Gardener 扩展概念的总体思路，是让[这个流程](https://github.com/g
 
 下图把这条流程里最关键的几个扩展点抽了出来：
 
-{{< figure src="/images/posts/kubernetes/305-gardener-project-update/02-reconcile-flow.svg"
-    caption="reconcile 流程中的扩展点：每个阶段都是一个 CRD，由对应的 extension controller 消费；Gardener 核心只负责按顺序推进状态机，不关心 provider 细节。" >}}
+![reconcile 流程中的扩展点：每个阶段都是一个 CRD，由对应的 extension controller 消费；Gardener 核心只负责按顺序推进状态机，不关心 provider 细节。](/images/posts/kubernetes/305-gardener-project-update/02-reconcile-flow.svg)
 
 借助 Gardener 的 flow 框架，我们隐式地为所有基础设施、所有可能的集群状态都得到了一个可复现的状态机。
 
@@ -239,8 +237,7 @@ gardener-controller-manager 仍会保留它针对 Gardener API 其他资源的�
 
 下图对比了控制回路位置的变化：
 
-{{< figure src="/images/posts/kubernetes/305-gardener-project-update/03-gardenlet.svg"
-    caption="gardenlet 把控制回路从 garden 下推到每个 seed：controller-manager 只处理 Gardener API 资源，每个 seed 上的 gardenlet 只处理本 seed 内的 shoot，机制上等价于 kubelet。" >}}
+![gardenlet 把控制回路从 garden 下推到每个 seed：controller-manager 只处理 Gardener API 资源，每个 seed 上的 gardenlet 只处理本 seed 内的 shoot，机制上等价于 kubelet。](/images/posts/kubernetes/305-gardener-project-update/03-gardenlet.svg)
 
 反转控制流甚至可以让 seed/shoot 集群被放在防火墙之后，不再需要（通过 VPN 隧道）直连它们。
 

@@ -21,7 +21,7 @@
 
 ---
 
-我们还[发布了 vmestimator](/blog/vmestimator-announcement/)，这是一个新的开源组件，用于实时估算 metric
+我们还[发布了 vmestimator](https://victoriametrics.com/blog/vmestimator-announcement/)，这是一个新的开源组件，用于实时估算 metric
 cardinality。它持续跟踪各 label 组合上的 cardinality，让你能在增长与 churn 导致查询变慢、存储用量上升
 或意外成本飙升之前，就尽早发现它们。
 
@@ -116,12 +116,12 @@ VictoriaMetrics v1.148.0 是我们最新的 LTS 版本。这意味着 **对
 
 ## 博客与教程
 
-- [VictoriaMetrics 2026 年中回顾](/blog/victoriametrics-2026-mid-year-roundup/)：快速回顾 2026 上半年我们交付的
+- [VictoriaMetrics 2026 年中回顾](https://victoriametrics.com/blog/victoriametrics-2026-mid-year-roundup/)：快速回顾 2026 上半年我们交付的
   最重要变更。
-- [LLM 应用与 Agent 的可观测性：OpenLIT SDK + VictoriaMetrics observability stack](/blog/victoriametrics-openlit-agents-observability/)：
+- [LLM 应用与 Agent 的可观测性：OpenLIT SDK + VictoriaMetrics observability stack](https://victoriametrics.com/blog/victoriametrics-openlit-agents-observability/)：
   一份实用指南，讲如何用 OpenLIT 给 LLM 应用与 agent 插桩，然后把 metrics、logs 与 traces 送入
   VictoriaMetrics 栈实现自托管可观测性。
-- [用 OpenLIT Collector 与 VictoriaMetrics observability stack 做 GPU 可观测性](/blog/victoriametrics-openlit-gpu-observability/)：
+- [用 OpenLIT Collector 与 VictoriaMetrics observability stack 做 GPU 可观测性](https://victoriametrics.com/blog/victoriametrics-openlit-gpu-observability/)：
   一步步讲解如何用 OpenLIT 与 VictoriaMetrics 监控 GPU，从而把应用行为与底层硬件上正在发生的事关联起来。
 
 ## 社区动态
@@ -148,15 +148,15 @@ VictoriaMetrics 最近一次 Virtual Meetup 于 7 月 16 日举行，
 
 请继续关注 VictoriaMetrics 团队更多的生态更新。感谢阅读！
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vmestimator](/blog/tags/vmestimator/)
-- [observability](/blog/tags/observability/)
-- [new features](/blog/tags/new-features/)
-- [vmauth](/blog/tags/vmauth/)
-- [vmagent](/blog/tags/vmagent/)
-- [release notes](/blog/tags/release-notes/)
-- [vmsingle](/blog/tags/vmsingle/)
-- [vmbackup](/blog/tags/vmbackup/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vmestimator](https://victoriametrics.com/blog/tags/vmestimator/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [new features](https://victoriametrics.com/blog/tags/new-features/)
+- [vmauth](https://victoriametrics.com/blog/tags/vmauth/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [release notes](https://victoriametrics.com/blog/tags/release-notes/)
+- [vmsingle](https://victoriametrics.com/blog/tags/vmsingle/)
+- [vmbackup](https://victoriametrics.com/blog/tags/vmbackup/)
 
 ---
 

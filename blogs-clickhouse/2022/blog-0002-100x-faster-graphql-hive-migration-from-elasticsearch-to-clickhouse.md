@@ -130,7 +130,7 @@ GraphQL Hive 会存储每一个 HTTP 请求的细节。
 
 所以我们决定同时往两个目的地写数据，写满一整个月。这让我们能无缝地把读操作切到 ClickHouse，且零停机。
 
-{{< figure src="/images/posts/clickhouse/blog-0002-100x-faster-graphql-hive-migration-from-elasticsearch-to-clickhouse/01-flow.svg" caption="零停机迁移的机制：双写覆盖一个完整 TTL 周期后，两份数据在保留窗口内完全等价，因此读路径切换只是改一个开关，回退成本为零。" >}}
+![零停机迁移的机制：双写覆盖一个完整 TTL 周期后，两份数据在保留窗口内完全等价，因此读路径切换只是改一个开关，回退成本为零。](/images/posts/clickhouse/blog-0002-100x-faster-graphql-hive-migration-from-elasticsearch-to-clickhouse/01-flow.svg)
 
 ## GraphQL Hive 与 ClickHouse
 

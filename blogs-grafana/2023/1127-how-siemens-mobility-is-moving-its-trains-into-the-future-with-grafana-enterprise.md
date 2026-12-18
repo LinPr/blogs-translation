@@ -28,9 +28,9 @@ Siemens Mobility 与 3000 多个合作伙伴共事，其客户包括 Eurostar �
 
 Siemens Mobility 把自己的列车视为「带轮子的数据中心」，因此这家公司对可观测性充满热情。这不仅是让老旧列车尽可能长时间保持更新与可运行的关键，也是打造未来高科技车辆的基础。
 
-让 Klimmek 的可观测性团队走上正轨的工具，是 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt)。
+让 Klimmek 的可观测性团队走上正轨的工具，是 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt)。
 
-借助 Grafana，Siemens Mobility 能在三秒内把来自在用列车传感器的数百万个数据点汇聚到一起。随后它可以拿这些信息帮客户识别潜在故障。（该公司在这方面的工作，正是 GrafanaCONline 2021 演讲「[用 Grafana 从 IoT 列车传感器数据中创造价值](/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)」的主题，该演讲可点播观看。）
+借助 Grafana，Siemens Mobility 能在三秒内把来自在用列车传感器的数百万个数据点汇聚到一起。随后它可以拿这些信息帮客户识别潜在故障。（该公司在这方面的工作，正是 GrafanaCONline 2021 演讲「[用 Grafana 从 IoT 列车传感器数据中创造价值](https://grafana.com/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)」的主题，该演讲可点播观看。）
 
 Grafana Enterprise 不仅很适合 Siemens Mobility 最高科技的车辆，还帮公司给老旧列车做了一次「数字化改造」——用 Klimmek 的话说，「把笨列车变聪明」。
 
@@ -58,7 +58,7 @@ Siemens Mobility 转向 Grafana 时，正在设法解决几个高层面的问题
 
 在 Klimmek 看来，使用 Grafana——并且能实时呈现当前物理服务的状态——为 Siemens Mobility 带来了「一种关于『可能性之艺术』的新视野」。
 
-想进一步了解 Siemens Mobility 如何使用 Grafana，请阅读他们的[完整成功案例](/success/siemens/?pg=blog&plcmt=body-txt)。
+想进一步了解 Siemens Mobility 如何使用 Grafana，请阅读他们的[完整成功案例](https://grafana.com/success/siemens/?pg=blog&plcmt=body-txt)。
 
 下图是这条数据链路的形态：
 

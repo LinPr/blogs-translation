@@ -80,12 +80,12 @@
 
 下图示意 ansible 装配集群的链路，以及讨论中提出的「只保留 kubelet 在宿主机」这一方向：
 
-{{< figure src="/images/posts/kubernetes/026-Weekly-Kubernetes-Community-Hangout/01-provision.svg" caption="ansible 借助 SSH 把一台最小镜像收敛成可运行的节点：装 kubelet 与 docker、配 flannel、拉起 add-on；共识是这条链路上只有 kubelet 值得留在宿主机。" >}}
+![ansible 借助 SSH 把一台最小镜像收敛成可运行的节点：装 kubelet 与 docker、配 flannel、拉起 add-on；共识是这条链路上只有 kubelet 值得留在宿主机。](/images/posts/kubernetes/026-Weekly-Kubernetes-Community-Hangout/01-provision.svg)
 
 > 💡 **译注**：为什么「除 kubelet 外都跑在容器里」这句话重要？因为它把「安装」问题拆成了两半：二进制怎么分发（用镜像解决）和机器怎么收敛（用 kubelet + manifest 解决）。2015 年时这里还有个死结——kubelet 自己是容器运行时和 API server 的客户端，它必须先于一切存在，所以没法用 Pod 自举自己。这个死结直到 kubelet 支持以静态 Pod（`/etc/kubernetes/manifests`）方式运行，并通过 `hostPath` 挂载自己所需的证书之后才解开，也就是后来 kubeadm 采用的 self-hosting / static pod 方案。纪要里「预配置镜像只差数据包（证书等）」这句话，正是这条路线的最早表述。
 
-- [←上一篇](/blog/2015/07/announcing-first-kubernetes-enterprise/)
-- [下一篇→](/blog/2015/07/strong-simple-ssl-for-kubernetes/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/announcing-first-kubernetes-enterprise/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/strong-simple-ssl-for-kubernetes/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -36,11 +36,11 @@
 
 **你在 Grafana Labs 做什么？**
 
-我的工作内容就是给 [Prometheus](/oss/prometheus/) 和 Cortex OSS 做贡献。Grafana Labs 当时非常小，而我一出校门就能和一群很棒的人共事、看到指数级增长的巨大潜力。另外，它在 Prometheus 领域的投入很重。所以加入这个团队、继续我的 Prometheus 之旅，对我来说是自然而然的选择。:)
+我的工作内容就是给 [Prometheus](https://grafana.com/oss/prometheus/) 和 Cortex OSS 做贡献。Grafana Labs 当时非常小，而我一出校门就能和一群很棒的人共事、看到指数级增长的巨大潜力。另外，它在 Prometheus 领域的投入很重。所以加入这个团队、继续我的 Prometheus 之旅，对我来说是自然而然的选择。:)
 
 **你为哪些开源项目做贡献？**
 
-主要是 Prometheus 和 Cortex，偶尔也有 Thanos。最近我在 Prometheus 里加了 [head chunks 的内存映射](/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/)。顺着这个方向，我正在做 Prometheus 的 [关机时 head chunks 快照](https://github.com/prometheus/prometheus/pull/7229)，目的是让重启更快。我同时也在做 Cortex 新的 blocks storage，这项工作包含对上游 Prometheus 的许多优化。:)
+主要是 Prometheus 和 Cortex，偶尔也有 Thanos。最近我在 Prometheus 里加了 [head chunks 的内存映射](https://grafana.com/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/)。顺着这个方向，我正在做 Prometheus 的 [关机时 head chunks 快照](https://github.com/prometheus/prometheus/pull/7229)，目的是让重启更快。我同时也在做 Cortex 新的 blocks storage，这项工作包含对上游 Prometheus 的许多优化。:)
 
 > 💡 **译注**：「head chunks 内存映射」解决的是 Prometheus 内存占用的一个结构性浪费：最新两小时的 head block 数据在内存里要有一份、在 WAL 里还要落一份磁盘副本，同一个 chunk 被存了两遍。改成 mmap 之后，内存里的那份变成对 WAL 文件的映射，页缓存由内核统一管理，进程的 RSS 直接降下来——这就是「最多 40%」的来源。而他要做的下一件事（关机时快照）针对的是另一个痛点：Prometheus 重启必须把整个 WAL 重放一遍才能恢复 head，WAL 越大启动越慢；先在关机时把 head 落成快照，重启时读快照加少量 WAL 重放，就能把这段等待砍掉。
 

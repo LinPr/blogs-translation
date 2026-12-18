@@ -105,8 +105,7 @@ DevOps 成熟度被视为一种模型，用来界定组织在 DevOps 旅程中�
 
 下图示意成熟度评估的四个衡量维度如何落到三条评估支线上：
 
-{{< figure src="/images/posts/cncf/288-importance-of-measuring-long-term-business-values-for-driving-devops-transformation/01-maturity-model.svg"
-    caption="DevOps 成熟度模型的两个切面：横向四个维度回答「组织能力到了哪一步」，纵向三条支线回答「哪些资产要被评估」，两者交叉才得出可执行的改进清单。" >}}
+![DevOps 成熟度模型的两个切面：横向四个维度回答「组织能力到了哪一步」，纵向三条支线回答「哪些资产要被评估」，两者交叉才得出可执行的改进清单。](/images/posts/cncf/288-importance-of-measuring-long-term-business-values-for-driving-devops-transformation/01-maturity-model.svg)
 
 ## DevOps 成熟度旅程的 5 个阶段
 

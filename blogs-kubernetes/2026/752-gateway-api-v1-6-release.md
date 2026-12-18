@@ -116,8 +116,7 @@ spec:
 
 下图是这两份清单背后的挂载关系：
 
-{{< figure src="/images/posts/kubernetes/752-gateway-api-v1-6-release/01-l4-routing.svg"
-    caption="L4 路由模型：listener 用 protocol + port 声明入口，allowedRoutes 放行对应 kind，路由通过 parentRefs 的 sectionName 精确挂到某个 listener，再由 backendRefs 指向后端 Service。" >}}
+![L4 路由模型：listener 用 protocol + port 声明入口，allowedRoutes 放行对应 kind，路由通过 parentRefs 的 sectionName 精确挂到某个 listener，再由 backendRefs 指向后端 Service。](/images/posts/kubernetes/752-gateway-api-v1-6-release/01-l4-routing.svg)
 
 > 💡 **译注**：为什么 L4 路由「不做 L7 解析」反而是关键设计？HTTPRoute 能按 path、header、query 匹配，是因为它必须看懂 HTTP 报文；而 TCPRoute/UDPRoute 只看 `parentRefs`（挂哪）和 `backendRefs`（转给谁），意味着转发可以做到零拷贝、零协议解析，也就能承载任意自定义协议——包括加密流量和二进制协议。代价是**没有路径级语义**：一个 listener 上一个端口只能对应一组后端，想在 L4 上做「按域名分流」是做不到的，那属于 HTTPRoute 或 TLSRoute 的职责。
 

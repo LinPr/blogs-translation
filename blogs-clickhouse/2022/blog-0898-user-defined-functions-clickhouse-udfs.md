@@ -176,7 +176,7 @@ CREATE FUNCTION file_path_history_04 AS (n) -> if(isNull(n), [], arrayConcat([n]
 CREATE FUNCTION file_path_history_05 AS (n) -> if(isNull(n), [], [n]);
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0898-user-defined-functions-clickhouse-udfs/01-flow.svg" caption="人工递归的链路：每层函数先查一次 file_changes 拿到 old_path，用 arrayConcat 累积当前路径，再把 old_path 传给下一层；返回 Null 或走到第 5 层就终止，最终层层回收成一个路径数组。" >}}
+![人工递归的链路：每层函数先查一次 file_changes 拿到 old_path，用 arrayConcat 累积当前路径，再把 old_path 传给下一层；返回 Null 或走到第 5 层就终止，最终层层回收成一个路径数组。](/images/posts/clickhouse/blog-0898-user-defined-functions-clickhouse-udfs/01-flow.svg)
 
 > 💡 **译注**：为什么非得手工展开成 6 个函数，而不是「让函数调用自己」？因为 UDF 在定义期就要解析出确定的调用图：`CREATE FUNCTION` 的函数体里引用一个尚不存在的函数会直接报错，而自引用又构成循环依赖，所以 ClickHouse 只能禁止递归。手工展开的本质是**把递归改成有界展开**——每一层都是独立的、可解析的具名函数，深度上限被硬编码进定义里。代价很明显：要支持 6 次重命名就得再写一个 `_06`；但换来的是查询优化器能像对待普通函数一样处理它，不必引入运行时栈。另外注意终止条件写成 `isNull(n)` 而不是 `empty(n)`：`old_path` 为空字符串时经 `if(empty(...), Null, ...)` 变成了真正的 NULL，两个判定不能混用。
 

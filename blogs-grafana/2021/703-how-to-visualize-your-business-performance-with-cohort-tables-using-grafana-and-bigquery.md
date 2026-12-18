@@ -25,20 +25,20 @@ Grafana 提供的是最通用的工具之一，用来可视化和理解系统的
 
 我们的答案大多数情况下是**能**。过去几年里，Grafana 和 Grafana 社区开发了不少新的数据源，让深入挖掘业务数据变得更快、更容易。其中面向业务的数据源包括：
 
-- [Salesforce](/grafana/plugins/grafana-salesforce-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
-- [SAP HANA](/grafana/plugins/grafana-saphana-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
-- [Oracle Database](/grafana/plugins/grafana-oracle-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
-- [SQLite](/grafana/plugins/frser-sqlite-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
-- [MySQL](/grafana/plugins/mysql/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
-- [PostgreSQL](/grafana/plugins/postgres/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
-- [Google Sheets](/grafana/plugins/grafana-googlesheets-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
-- [Google BigQuery](/grafana/plugins/doitintl-bigquery-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
+- [Salesforce](https://grafana.com/grafana/plugins/grafana-salesforce-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
+- [SAP HANA](https://grafana.com/grafana/plugins/grafana-saphana-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
+- [Oracle Database](https://grafana.com/grafana/plugins/grafana-oracle-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)（仅 Enterprise 版）
+- [SQLite](https://grafana.com/grafana/plugins/frser-sqlite-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
+- [MySQL](https://grafana.com/grafana/plugins/mysql/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
+- [PostgreSQL](https://grafana.com/grafana/plugins/postgres/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
+- [Google Sheets](https://grafana.com/grafana/plugins/grafana-googlesheets-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
+- [Google BigQuery](https://grafana.com/grafana/plugins/doitintl-bigquery-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)
 
 你可能会想：「这些数据源里，Grafana 团队自己用哪个？」
 
 我们大部分业务数据最终都落在 BigQuery 里。所以当我们要问「我们的举措对业务产生了什么影响」时，通常就是去查 BigQuery。
 
-尤其是在我们开始做 [Grafana Cloud](/products/cloud/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text) 这个产品的过程中，我们发现有些问题是我们自己会定期问的——而这些问题，只要把业务的某些部分可视化出来，就能轻松回答。
+尤其是在我们开始做 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text) 这个产品的过程中，我们发现有些问题是我们自己会定期问的——而这些问题，只要把业务的某些部分可视化出来，就能轻松回答。
 
 其中一些关键问题是：
 
@@ -54,9 +54,9 @@ Grafana 提供的是最通用的工具之一，用来可视化和理解系统的
 
 什么是 cohort 表？cohort 表是对数据集做 [cohort 分析](https://en.wikipedia.org/wiki/Cohort_analysis)的结果。
 
-换句话说，cohort 表按「在某个明确划定的时间跨度内具有共同特征」把我们关心的对象分组展示——在这个例子里，对象就是 Grafana Cloud 用户（[在这里注册 Grafana Cloud 免费试用](/products/cloud/?pg=blog&plcmt=in-text)）。通过按时间跨度给用户分组，cohort 表能揭示：我们挑选的那个行为是否在随时间改善，以及某个 cohort 里的用户要花多久才能完成期望的行为。
+换句话说，cohort 表按「在某个明确划定的时间跨度内具有共同特征」把我们关心的对象分组展示——在这个例子里，对象就是 Grafana Cloud 用户（[在这里注册 Grafana Cloud 免费试用](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)）。通过按时间跨度给用户分组，cohort 表能揭示：我们挑选的那个行为是否在随时间改善，以及某个 cohort 里的用户要花多久才能完成期望的行为。
 
-现在，让我们设想一个场景：我们分析访问 Grafana 博客的 Grafana Cloud 用户 cohort。举例来说，我们相信如果一个 Grafana Cloud 用户多次访问我们的博客去寻找我们定期发布的[更新与教程](/tags/grafana-cloud/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)，那么 Grafana 博客就在帮助用户学习、让用户更了解 Grafana 这件事上，为整体的 Grafana Cloud 体验做出了贡献。
+现在，让我们设想一个场景：我们分析访问 Grafana 博客的 Grafana Cloud 用户 cohort。举例来说，我们相信如果一个 Grafana Cloud 用户多次访问我们的博客去寻找我们定期发布的[更新与教程](https://grafana.com/tags/grafana-cloud/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)，那么 Grafana 博客就在帮助用户学习、让用户更了解 Grafana 这件事上，为整体的 Grafana Cloud 体验做出了贡献。
 
 **采集数据**
 
@@ -68,11 +68,11 @@ Grafana 提供的是最通用的工具之一，用来可视化和理解系统的
 
 整条链路如下：
 
-{{< figure src="/images/posts/grafana/703-how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery/01-cohort-pipeline.svg" caption="pageview 事件从博客埋点脚本经 RudderStack 转发进 BigQuery 表，Grafana 的 BigQuery 插件用自定义 SQL 把同一周首访的用户分成 cohort，输出到 Table 面板。" >}}
+![pageview 事件从博客埋点脚本经 RudderStack 转发进 BigQuery 表，Grafana 的 BigQuery 插件用自定义 SQL 把同一周首访的用户分成 cohort，输出到 Table 面板。](/images/posts/grafana/703-how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery/01-cohort-pipeline.svg)
 
 **创建 cohort 表**
 
-> 前置条件：在直接用 Grafana 创建 cohort 表之前，你需要确认已安装 BigQuery 插件。访问 [BigQuery 插件页面](/grafana/plugins/doitintl-bigquery-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)，在你的 Grafana Cloud 实例上安装 BigQuery。
+> 前置条件：在直接用 Grafana 创建 cohort 表之前，你需要确认已安装 BigQuery 插件。访问 [BigQuery 插件页面](https://grafana.com/grafana/plugins/doitintl-bigquery-datasource/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)，在你的 Grafana Cloud 实例上安装 BigQuery。
 
 接下来我们掸一掸 SQL 技能上的灰，进入 Grafana，写一组查询，最终得到一张正好展示我们关心的 cohort 数据的表格。在 Grafana 里创建 cohort 表的步骤如下：
 
@@ -113,7 +113,7 @@ Grafana 提供的是最通用的工具之一，用来可视化和理解系统的
 
 来看看我们加了样式的 cohort 表最终长什么样：
 
-你会注意到，在 2021 年 6 月 5 日那一周，Grafana 博客的互动量特别高。那一周首次访问 Grafana 博客的 Grafana Cloud 用户中，超过 2/3 后来又有回访，其中 22% 回访超过 5 次。这不是巧合：[GrafanaCONline 2021](/about/events/grafanacon/2021/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text) 正是在那一周开幕，而这样的结果证明了这段时间里 Grafana 博客上发布的那些[新闻和更新](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)确实有吸引力。
+你会注意到，在 2021 年 6 月 5 日那一周，Grafana 博客的互动量特别高。那一周首次访问 Grafana 博客的 Grafana Cloud 用户中，超过 2/3 后来又有回访，其中 22% 回访超过 5 次。这不是巧合：[GrafanaCONline 2021](https://grafana.com/about/events/grafanacon/2021/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text) 正是在那一周开幕，而这样的结果证明了这段时间里 Grafana 博客上发布的那些[新闻和更新](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=how-to-visualize-your-business-performance-with-cohort-tables-using-grafana-and-bigquery&plcmt=in-text)确实有吸引力。
 
 就这样！如果你读到了这里，请给自己点个赞。你已经在用 Grafana 为自己的组织交付出色的商业智能结果的路上走得很远了。
 

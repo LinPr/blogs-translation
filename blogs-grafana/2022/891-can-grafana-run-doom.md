@@ -25,11 +25,11 @@
 
 像所有好项目一样，这一切始于 Rick Astley。
 
-我们看到了[如何用 Grafana 整蛊朋友](/blog/2021/07/30/how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/?pg=blog&plcmt=body-txt)这个项目——一个看似无害的超链接，点开却是用 Prometheus 和 Grafana 渲染出来的 Astley 经典名曲《Never Gonna Give You Up》MV——于是问题来了：Grafana 能跑 Doom 吗？
+我们看到了[如何用 Grafana 整蛊朋友](https://grafana.com/blog/2021/07/30/how-to-use-grafana-and-prometheus-to-rickroll-your-friends-or-enemies/?pg=blog&plcmt=body-txt)这个项目——一个看似无害的超链接，点开却是用 Prometheus 和 Grafana 渲染出来的 Astley 经典名曲《Never Gonna Give You Up》MV——于是问题来了：Grafana 能跑 Doom 吗？
 
 三月，Grafana Labs 全公司范围的 hackathon 临近，我们三个人决定，为什么不接这个挑战？这个问题的答案几乎适用于任何技术设备或平台；我们可以把时间序列推流压到极限；还能顺便试试实时流式数据源。
 
-现在，在 [Doom 64](https://doom.fandom.com/wiki/Doom_64) 发布 25 周年之际，我们可以很高兴地说：[Grafana](/oss/?pg=blog&plcmt=body-txt) 不仅能查询、可视化、告警并理解你存在任何地方的数据——借助时间序列面板和 Grafana Live 流式能力，我们还可以自豪地宣布：Grafana 也能跑 Doom！
+现在，在 [Doom 64](https://doom.fandom.com/wiki/Doom_64) 发布 25 周年之际，我们可以很高兴地说：[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 不仅能查询、可视化、告警并理解你存在任何地方的数据——借助时间序列面板和 Grafana Live 流式能力，我们还可以自豪地宣布：Grafana 也能跑 Doom！
 
 想试试的话，可以玩[全分辨率](https://play.grafana.org/d/pcRk_9Lnz/doom-full-resolution)或[半分辨率](https://play.grafana.org/d/ePolu9Lnk/doom-half-resolution)的「Doomfana」。代码在我们的 [GitHub 仓库](https://github.com/grafana/doom-datasource)里。
 
@@ -45,8 +45,7 @@
 
 要跑 Doom，有两条路：要么在服务端运行、通过 WebSocket 把数据发给客户端；要么用 [Doom WASM](https://github.com/cloudflare/doom-wasm) 在浏览器里跑 Doom，再从浏览器里取数据。下面是两个方案的优劣对比。
 
-{{< figure src="/images/posts/grafana/891-can-grafana-run-doom/01-two-routes.svg"
-    caption="两条路线的取舍：WebSockets 方案要把原生 Doom 跑在服务端、用大量 C 代码把帧搬给客户端；WebAssembly 方案把 Doom 编译进浏览器，像素本身就能直接变成 metrics。" >}}
+![两条路线的取舍：WebSockets 方案要把原生 Doom 跑在服务端、用大量 C 代码把帧搬给客户端；WebAssembly 方案把 Doom 编译进浏览器，像素本身就能直接变成 metrics。](/images/posts/grafana/891-can-grafana-run-doom/01-two-routes.svg)
 
 ### WebSockets
 
@@ -65,8 +64,7 @@
 
 你现在就可以玩[全分辨率](https://play.grafana.org/d/pcRk_9Lnz/doom-full-resolution)或[半分辨率](https://play.grafana.org/d/ePolu9Lnk/doom-half-resolution)的「Doomfana」。单是半分辨率模式（100x160），就有 256 条活跃时间序列（一种颜色一条）和 1.6 万个数据点，以约 30 帧每秒渲染。
 
-{{< figure src="/images/posts/grafana/891-can-grafana-run-doom/02-data-path.svg"
-    caption="Doomfana 的数据通路：WASM 里的 Doom 用 WebGL 画进 canvas，像素被逐颗读出、映射成时间序列上的点，再经 Grafana Live 推给面板，由面板按点渲染回画面。" >}}
+![Doomfana 的数据通路：WASM 里的 Doom 用 WebGL 画进 canvas，像素被逐颗读出、映射成时间序列上的点，再经 Grafana Live 推给面板，由面板按点渲染回画面。](/images/posts/grafana/891-can-grafana-run-doom/02-data-path.svg)
 
 *上图：Doom 跑在 Grafana 主图表可视化里，使用 256 条活跃时间序列，流式数据以点阵形式呈现。*
 
@@ -78,19 +76,19 @@
 - 在 `window.requestAnimationFrame` 的 tick 上推送新帧。
 - 如果用 Chrome，请确认开启了「Canvas 2d out of process rasterization」，可在 `chrome://gpu` 查看。
 
-任务还没有结束！我们还有很多想实现的改进：把 Doom 的全部统计数据搬进 Grafana 面板、提高帧率、修掉一些小的图形瑕疵、用新的 [heatmap 面板](/docs/grafana/latest/visualizations/heatmap/?pg=blog&plcmt=body-txt)作为时间序列面板的替代方案，以及更多。
+任务还没有结束！我们还有很多想实现的改进：把 Doom 的全部统计数据搬进 Grafana 面板、提高帧率、修掉一些小的图形瑕疵、用新的 [heatmap 面板](https://grafana.com/docs/grafana/latest/visualizations/heatmap/?pg=blog&plcmt=body-txt)作为时间序列面板的替代方案，以及更多。
 
-我们已经在考虑给 Doomfana 加入更多内容（原文写作 "more starts"）、录制功能和其他很酷的能力；最近 [Grafana Mimir 的消息](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)只会帮我们更快做到这些。
+我们已经在考虑给 Doomfana 加入更多内容（原文写作 "more starts"）、录制功能和其他很酷的能力；最近 [Grafana Mimir 的消息](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)只会帮我们更快做到这些。
 
 > 💡 **译注**：为什么「像素当 metrics」这个看似取巧的做法值得认真对待？因为 Grafana 的渲染管线本来就不关心一条时间序列代表的是 CPU 使用率还是一个像素——只要数据是「时间戳 + 值」的流，它就能画。Doomfana 的真正意义不是让游戏跑起来，而是把 Grafana Live 的推流通道和面板渲染路径当成一个高频、低压力的压测靶：30 fps × 256 条序列意味着每秒近 8000 次数据点写入，这比真实监控场景严苛得多，暴露出来的瓶颈（字段重建、Y 轴自动计算、数组 push）在常规看板上同样存在，只是不易察觉。
 
 ## MAP27：游乐场
 
-[Grafana Labs 的 hackathon](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=blog&plcmt=body-txt)本身就是这个项目里最棒的部分。它让我们可以专注于一件未必与工作直接相关的事，结果我们发现了几个可以落地到 Grafana 的改进点，玩得很开心，也试了一些平时不会主动使用的技术。顺带说一句，[Grafana 的实时流式功能](/docs/grafana/latest/live/?pg=blog&plcmt=body-txt)真的很赞！
+[Grafana Labs 的 hackathon](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=blog&plcmt=body-txt)本身就是这个项目里最棒的部分。它让我们可以专注于一件未必与工作直接相关的事，结果我们发现了几个可以落地到 Grafana 的改进点，玩得很开心，也试了一些平时不会主动使用的技术。顺带说一句，[Grafana 的实时流式功能](https://grafana.com/docs/grafana/latest/live/?pg=blog&plcmt=body-txt)真的很赞！
 
 分享 Doomfana 之后，我们看到了很多让我们会心一笑的反应；但最让我们感觉良好的一条，出现在一次演示中——另一个团队的同事评论说：「这才是真正的 hackathon 项目。」
 
-*如果你想玩点酷技术、顺便享受乐趣，并参加 Grafana Labs 的 hackathon，我们正在招人！访问[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)，看看怎么成为正式的 Grafanista。*
+*如果你想玩点酷技术、顺便享受乐趣，并参加 Grafana Labs 的 hackathon，我们正在招人！访问[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)，看看怎么成为正式的 Grafanista。*
 
 ## 总结
 

@@ -14,12 +14,12 @@
 
 ## 导读
 
-在最新一期的 [OTel in Practice](/community/end-user/otel-in-practice/) 中，工程师 [Huxing Zhang](https://github.com/ralf0131) 和 [Steve Rao](https://github.com/steverao) 分享了阿里巴巴在其服务中采用 OpenTelemetry 的历程。
+在最新一期的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 中，工程师 [Huxing Zhang](https://github.com/ralf0131) 和 [Steve Rao](https://github.com/steverao) 分享了阿里巴巴在其服务中采用 OpenTelemetry 的历程。
 
 ---
 
 在最新一期的
-[OTel in Practice](/community/end-user/otel-in-practice/) 中，工程师
+[OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 中，工程师
 [Huxing Zhang](https://github.com/ralf0131) 和
 [Steve Rao](https://github.com/steverao) 分享了阿里巴巴在其服务中采用
 OpenTelemetry 的历程。
@@ -33,7 +33,7 @@ OpenTelemetry 的历程。
 他们向我们介绍了迁移过程：最初如何 fork OTel Java agent，以便快速添加所需的自定义功能，例如 profiling 能力以及对中国流行框架的支持；以及他们现在如何转向一种更易于维护的模式——直接依赖官方/上游 agent，并将其与自定义扩展打包在一起。
 
 他们分享的另一项关键创新是 Go 编译期插桩（compile-time instrumentation）方案，它能为 Go 应用提供自动插桩，而无需修改任何代码。该项目已捐赠给 OTel 社区，现在是一个
-[由阿里巴巴、Datadog 和 Quesma 协作推进的项目](/blog/2025/go-compile-time-instrumentation/)。
+[由阿里巴巴、Datadog 和 Quesma 协作推进的项目](https://opentelemetry.io/blog/2025/go-compile-time-instrumentation/)。
 
 OpenTelemetry 如今在阿里巴巴得到广泛应用，为云服务和现代应用提供端到端可观测性，团队也持续致力于将增强功能回馈给上游项目。
 

@@ -41,8 +41,7 @@
 
 API 网关的演进可以划分为九个不同阶段，每个阶段都代表其能力上的进步与变化。这些阶段反映了 API 网关为满足现代应用架构与 API 管理不断演变的需求，所做的持续发展与适应。
 
-{{< figure src="/images/posts/cncf/483-the-future-of-api-gateways-on-kubernetes/01-gateway-evolution.svg"
-    caption="九个阶段可以归成四组：协议转换 → 负载均衡与流量管理 → 面向 Web API 的中介 → 云原生与边缘。每一次跃迁都对应底层部署形态的改变，而不只是功能叠加。" >}}
+![九个阶段可以归成四组：协议转换 → 负载均衡与流量管理 → 面向 Web API 的中介 → 云原生与边缘。每一次跃迁都对应底层部署形态的改变，而不只是功能叠加。](/images/posts/cncf/483-the-future-of-api-gateways-on-kubernetes/01-gateway-evolution.svg)
 
 - ***早期网关***充当转换器，在不同网络架构之间实现通信，让异构系统彼此连通。
 - ***代理服务器***，包括 Apache HTTP Server 和 Squid，作为网关流行起来，在多个端点之间管理流量，并提供缓存、安全与访问控制等功能。
@@ -131,8 +130,7 @@ API 管理在动态的 API 版图中扮演着关键角色。随着 API 标准化
 
 ## API 网关的单一控制面
 
-{{< figure src="/images/posts/cncf/483-the-future-of-api-gateways-on-kubernetes/02-single-control-plane.svg"
-    caption="标准化之后的分工：控制面统一承担 API 管理与发现，数据面可以由 Envoy Gateway 或不同厂商的网关实现组成，按环境与用例挑选。" >}}
+![标准化之后的分工：控制面统一承担 API 管理与发现，数据面可以由 Envoy Gateway 或不同厂商的网关实现组成，按环境与用例挑选。](/images/posts/cncf/483-the-future-of-api-gateways-on-kubernetes/02-single-control-plane.svg)
 
 API 标准化把 API 网关变成了商品，为一个涵盖 API 管理与发现的统一控制面铺平了道路。与此同时，数据面可以由来自不同厂商的一个或多个 API 网关实现组成。这一范式转变带来诸多影响与机会。
 

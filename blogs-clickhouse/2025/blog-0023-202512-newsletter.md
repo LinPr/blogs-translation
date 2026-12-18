@@ -106,7 +106,7 @@ David Wheeler 宣布发布 pg_clickhouse，这是一个 PostgreSQL 扩展，通�
 
 你可以在 Postgres 里查询 ClickHouse 表，并享受智能的下推优化——聚合与过滤会下推到 ClickHouse 内部执行以获得最佳性能，因此不用离开 Postgres 环境，就能访问海量分析数据集。
 
-{{< figure src="/images/posts/clickhouse/blog-0023-202512-newsletter/01-flow.svg" caption="下推与全量拉取的差别：同一个聚合查询，前者只把结果带回 Postgres，后者要把明细行全部搬过来再算。" >}}
+![下推与全量拉取的差别：同一个聚合查询，前者只把结果带回 Postgres，后者要把明细行全部搬过来再算。](/images/posts/clickhouse/blog-0023-202512-newsletter/01-flow.svg)
 
 > 💡 **译注**：下推之所以是这类联邦查询的性能分水岭，在于跨系统搬数据的成本远高于在本机算。没有下推时，`SELECT count() ... WHERE ...` 会先被翻译成「把整表读回 Postgres」，网络和内存都要为明细行买单；有了下推，`WHERE` 与聚合被改写成 ClickHouse 的 SQL 发下去执行，只把一行结果传回来。这也是为什么 FDW 类扩展的能力高低，主要看它能识别并下推多少种表达式——JOIN、`GROUP BY`、函数分别属于不同的下推等级。
 

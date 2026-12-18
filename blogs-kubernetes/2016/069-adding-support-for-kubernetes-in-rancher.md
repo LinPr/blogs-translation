@@ -30,7 +30,7 @@
 
 下图示意 Rancher 管理面与 Kubernetes 的接入关系：
 
-{{< figure src="/images/posts/kubernetes/069-adding-support-for-kubernetes-in-rancher/01-fanout.svg" caption="Rancher 用一个统一管理面同时承载 Kubernetes 编排、原生 Docker 部署与基于 git 的应用目录，Kubernetes 侧复用 Rancher 已有的网络、存储、DNS 等基础设施服务。" >}}
+![Rancher 用一个统一管理面同时承载 Kubernetes 编排、原生 Docker 部署与基于 git 的应用目录，Kubernetes 侧复用 Rancher 已有的网络、存储、DNS 等基础设施服务。](/images/posts/kubernetes/069-adding-support-for-kubernetes-in-rancher/01-fanout.svg)
 
 加入 Kubernetes，让用户得以用上增长最快的生产级容器部署与管理平台之一。今后我们会在 Rancher 中提供一等的 Kubernetes 支持，同时继续支持原生 Docker 部署。
 

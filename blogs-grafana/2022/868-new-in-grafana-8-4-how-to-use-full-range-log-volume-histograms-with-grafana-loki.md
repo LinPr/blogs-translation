@@ -21,7 +21,7 @@ Grafana 8.4 里一个不太起眼但很实用的默认行为变更：Loki 的日
 
 ---
 
-在刚刚发布的 [Grafana 8.4](/blog/2022/02/17/grafana-8.4-release-new-panels-better-query-caching-increased-security-accessibility-features-and-more/?pg=blog&plcmt=body-txt) 中，我们把 Grafana Loki 数据源的全范围日志量直方图设为默认开启。此前，这个直方图只会显示「最先返回的 1,000 行日志」所落在的那个时间范围内的数值。现在，用 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 查询 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的人看到的直方图，会反映所选时间范围内日志行的分布。
+在刚刚发布的 [Grafana 8.4](https://grafana.com/blog/2022/02/17/grafana-8.4-release-new-panels-better-query-caching-increased-security-accessibility-features-and-more/?pg=blog&plcmt=body-txt) 中，我们把 Grafana Loki 数据源的全范围日志量直方图设为默认开启。此前，这个直方图只会显示「最先返回的 1,000 行日志」所落在的那个时间范围内的数值。现在，用 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 查询 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的人看到的直方图，会反映所选时间范围内日志行的分布。
 
 如果你想深入了解日志量，顺便学几个技巧，这里都给你备好了！
 
@@ -31,10 +31,9 @@ Grafana 8.4 里一个不太起眼但很实用的默认行为变更：Loki 的日
 
 ## 1. 日志量展示了什么？
 
-它展示所选时间范围内日志行的分布。底层它会跑下面这条查询 `sum by (level) (count_over_time({log query}[log volume interval]))`。[Grafana](/oss/?pg=blog&plcmt=body-txt) 会根据所选时间跨度自动把 interval 调整成简单友好的值（比如 1 分钟、1 小时、1 天）。
+它展示所选时间范围内日志行的分布。底层它会跑下面这条查询 `sum by (level) (count_over_time({log query}[log volume interval]))`。[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 会根据所选时间跨度自动把 interval 调整成简单友好的值（比如 1 分钟、1 小时、1 天）。
 
-{{< figure src="/images/posts/grafana/868-new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki/01-query-flow.svg"
-    caption="日志量直方图的真实身份：Explore 把你的日志查询改写成一条带 count_over_time 的 metric 查询，这也解释了为什么 pipeline 报错会连带把直方图搞挂。" >}}
+![日志量直方图的真实身份：Explore 把你的日志查询改写成一条带 count_over_time 的 metric 查询，这也解释了为什么 pipeline 报错会连带把直方图搞挂。](/images/posts/grafana/868-new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki/01-query-flow.svg)
 
 ## 2. 缩放：拉近时间范围
 
@@ -42,7 +41,7 @@ Grafana 8.4 里一个不太起眼但很实用的默认行为变更：Loki 的日
 
 ## 3. 如何按级别查看日志量
 
-如果日志行里带有日志级别，试着用 parser（JSON、logfmt、regex……）把级别信息抽取到用于判断日志级别的 `level` 标签里。这样日志量直方图就会显示成按各种日志级别堆叠的柱状图。支持的日志级别清单、以及级别缩写与表达式的映射关系可以在[这里](/docs/grafana/latest/explore/logs-integration/?pg=new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki&plcmt=in-text#log-level?pg=blog&plcmt=body-txt)找到。如果用来表示级别的标签不叫 `level`，你可以用 [label\_format](/docs/loki/latest/logql/log_queries/?pg=new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki&plcmt=in-text#labels-format-expression) 函数把标签重命名为 `level`。举例来说，如果你用 `error_level` 这个标签表示级别信息，可以用下面这条查询把它重命名为 `level` 来得到堆叠柱状图：`{error_level="WARN"} | json | label_format level=error_level`。在我们[在线演示站](https://play.grafana.org/explore?orgId=1&left=%7B%22datasource%22:%22Loki%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Berror_level%3D%5C%22WARN%5C%22%7D%20%7C%20json%20%7C%20label_format%20level%3Derror_level%22%7D%5D,%22range%22:%7B%22from%22:%22now-1h%22,%22to%22:%22now%22%7D%7D)上可以亲手试试！
+如果日志行里带有日志级别，试着用 parser（JSON、logfmt、regex……）把级别信息抽取到用于判断日志级别的 `level` 标签里。这样日志量直方图就会显示成按各种日志级别堆叠的柱状图。支持的日志级别清单、以及级别缩写与表达式的映射关系可以在[这里](https://grafana.com/docs/grafana/latest/explore/logs-integration/?pg=new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki&plcmt=in-text#log-level?pg=blog&plcmt=body-txt)找到。如果用来表示级别的标签不叫 `level`，你可以用 [label\_format](https://grafana.com/docs/loki/latest/logql/log_queries/?pg=new-in-grafana-8-4-how-to-use-full-range-log-volume-histograms-with-grafana-loki&plcmt=in-text#labels-format-expression) 函数把标签重命名为 `level`。举例来说，如果你用 `error_level` 这个标签表示级别信息，可以用下面这条查询把它重命名为 `level` 来得到堆叠柱状图：`{error_level="WARN"} | json | label_format level=error_level`。在我们[在线演示站](https://play.grafana.org/explore?orgId=1&left=%7B%22datasource%22:%22Loki%22,%22queries%22:%5B%7B%22refId%22:%22A%22,%22expr%22:%22%7Berror_level%3D%5C%22WARN%5C%22%7D%20%7C%20json%20%7C%20label_format%20level%3Derror_level%22%7D%5D,%22range%22:%7B%22from%22:%22now-1h%22,%22to%22:%22now%22%7D%7D)上可以亲手试试！
 
 ## 4. 如何处理 pipeline 处理错误
 
@@ -54,7 +53,7 @@ Grafana 8.4 里一个不太起眼但很实用的默认行为变更：Loki 的日
 
 假设你跑的查询是 `{filename="/var/log/nginx/access.log"} | logfmt`，但直方图因为 pipeline 处理错误加载失败。比如，也许只有一部分行是 logfmt 格式。把查询改成 `{filename="/var/log/nginx/access.log"} | logfmt | __error__ = ""` 之后，日志量直方图就能加载出来了。它会展示 `/var/log/nginx/access.log` 中 logfmt parser 成功应用的那些日志行的分布，忽略其余的行。
 
-更多信息见 [LogQL 文档](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)中的「Pipeline Errors」一节。
+更多信息见 [LogQL 文档](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)中的「Pipeline Errors」一节。
 
 ## 告诉我们你的想法！
 

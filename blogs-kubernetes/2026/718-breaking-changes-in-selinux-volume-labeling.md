@@ -22,7 +22,7 @@ SELinux 卷标签这件事，性能收益和破坏性风险来自同一个设计
 
 ---
 
-如果你在 Linux 上以 SELinux enforcing 模式运行 Kubernetes，请提前规划：未来某个版本（预计是 v1.37）会把 `SELinuxMount` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)默认打开。这让大多数工作负载的卷设置变快，但**它可能以微妙的方式破坏**那些仍依赖旧递归重标模型的应用程序（例如在同一节点上让特权 Pod 与非特权 Pod 共享一个卷）。Kubernetes v1.36 正是审计集群、修好问题或选择退出的合适版本。
+如果你在 Linux 上以 SELinux enforcing 模式运行 Kubernetes，请提前规划：未来某个版本（预计是 v1.37）会把 `SELinuxMount` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)默认打开。这让大多数工作负载的卷设置变快，但**它可能以微妙的方式破坏**那些仍依赖旧递归重标模型的应用程序（例如在同一节点上让特权 Pod 与非特权 Pod 共享一个卷）。Kubernetes v1.36 正是审计集群、修好问题或选择退出的合适版本。
 
 如果你的节点不使用 SELinux，那对你没有任何变化：当 SELinux 在内核中不可用或被禁用时，kubelet 会跳过整套 SELinux 逻辑。你完全可以跳过这篇文章。
 
@@ -52,7 +52,7 @@ SELinux 卷标签这件事，性能收益和破坏性风险来自同一个设计
 如果 Pod 及其卷满足**以下全部**条件，Kubernetes 就会直接用正确的 SELinux 标签挂载该卷。这样的挂载在恒定时间内完成，容器运行时也无需递归重标其上的任何文件。要发生这样的挂载：
 
 1. 操作系统必须支持 SELinux。如果没有检测到 SELinux 支持，kubelet 和容器运行时在 SELinux 方面什么都不做。
-2. [特性门控](/docs/reference/command-line-tools-reference/feature-gates/) `SELinuxMountReadWriteOncePod` 必须启用。如果你运行的是 Kubernetes v1.36，该特性已无条件启用。
+2. [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `SELinuxMountReadWriteOncePod` 必须启用。如果你运行的是 Kubernetes v1.36，该特性已无条件启用。
 3. Pod 必须使用带合适 `accessModes` 的 PersistentVolumeClaim：
 
    - 要么卷的 `accessModes` 为 `["ReadWriteOncePod"]`
@@ -61,18 +61,18 @@ SELinux 卷标签这件事，性能收益和破坏性风险来自同一个设计
    特性门控 `SELinuxMount` 在 Kubernetes 1.36 中处于 Beta 且默认关闭。其余所有与 SELinux 相关的特性门控现在都是 General Availability（GA）。
 
    只要其中任何一个特性门控被禁用，SELinux 标签就始终由容器运行时通过递归遍历卷（或其 subPath）来应用。
-4. Pod 必须在[安全上下文](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context)中至少设置了 `seLinuxOptions.level`，或者该 Pod 中所有容器都在各自容器级[安全上下文](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1)中设置了它。Kubernetes 会从操作系统默认值中读取默认的 `user`、`role` 和 `type`（通常是 `system_u`、`system_r` 和 `container_t`）。
+4. Pod 必须在[安全上下文](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context)中至少设置了 `seLinuxOptions.level`，或者该 Pod 中所有容器都在各自容器级[安全上下文](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1)中设置了它。Kubernetes 会从操作系统默认值中读取默认的 `user`、`role` 和 `type`（通常是 `system_u`、`system_r` 和 `container_t`）。
 
    如果 Kubernetes 至少不知道 SELinux 的 `level`，容器运行时会在卷挂载之后分配一个随机的 level。这种情况下容器运行时仍会递归重标这些卷。
 5. 负责该卷的卷插件或 CSI 驱动支持用 SELinux 挂载选项挂载。
 
    以下 in-tree 卷插件支持用 SELinux 挂载选项挂载：`fc` 和 `iscsi`。
 
-   支持 SELinux 挂载选项的 CSI 驱动必须在其 [CSIDriver](/docs/reference/kubernetes-api/config-and-storage-resources/csi-driver-v1/) 实例中通过设置 `seLinuxMount` 字段来声明这一能力。
+   支持 SELinux 挂载选项的 CSI 驱动必须在其 [CSIDriver](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/csi-driver-v1/) 实例中通过设置 `seLinuxMount` 字段来声明这一能力。
 
    由其他卷插件管理、或由未设置 `seLinuxMount: true` 的 CSI 驱动管理的卷，仍会由容器运行时递归重标。
 
-{{< figure src="/images/posts/kubernetes/718-breaking-changes-in-selinux-volume-labeling/01-decision.svg" caption="kubelet 的判定路径：上面五项条件全部满足才用挂载选项一次性打标签（恒定时间），任意一项不满足就退回容器运行时的递归重标。" >}}
+![kubelet 的判定路径：上面五项条件全部满足才用挂载选项一次性打标签（恒定时间），任意一项不满足就退回容器运行时的递归重标。](/images/posts/kubernetes/718-breaking-changes-in-selinux-volume-labeling/01-decision.svg)
 
 ## 破坏性变化
 
@@ -87,7 +87,7 @@ SELinux 卷标签这件事，性能收益和破坏性风险来自同一个设计
 
 第一种情况非常小众，实践中尚未见到。虽然第二种情况也仍然相当罕见，但已有应用被观察到使用这种配置。Kubernetes v1.36 提供指标和事件来识别这些 Pod，并允许集群管理员通过 Pod 字段 `spec.securityContext.seLinuxChangePolicy` 退出挂载选项。
 
-{{< figure src="/images/posts/kubernetes/718-breaking-changes-in-selinux-volume-labeling/02-models.svg" caption="两种模型的差异不在「快慢」，而在「标签的作用域」：递归重标可以按文件、按 subPath 区分标签，挂载选项只能给整个卷一个标签视图，因此共享卷的异标签 Pod 必然有一方让路。" >}}
+![两种模型的差异不在「快慢」，而在「标签的作用域」：递归重标可以按文件、按 subPath 区分标签，挂载选项只能给整个卷一个标签视图，因此共享卷的异标签 Pod 必然有一方让路。](/images/posts/kubernetes/718-breaking-changes-in-selinux-volume-labeling/02-models.svg)
 
 ### `seLinuxChangePolicy`
 
@@ -137,7 +137,7 @@ selinux_warning_controller_selinux_volume_conflict{pod1_name="my-other-pod",pod1
 3. 检查 `volume_manager_selinux_volume_context_mismatch_warnings_total` 指标。该指标由 kubelet 在它真正启动一个「在 `SELinuxMount` 禁用时能运行、但 `SELinuxMount` 启用后起不来」的 Pod 时输出。这个指标列出了将会遇到真实冲突的 Pod 数量。遗憾的是，该指标并不以标签形式暴露确切的 Pod 名。完整的 Pod 名只在 `selinux_warning_controller_selinux_volume_conflict` 指标中可用。
 4. 两个指标都处理完之后，再升级到启用了 `SELinuxMount` 的 Kubernetes 版本。
 
-可以考虑使用 [MutatingAdmissionPolicy](/docs/reference/access-authn-authz/mutating-admission-policy/)、[mutating webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks_)，或 [Kyverno](https://github.com/kyverno/kyverno/)、[Gatekeeper](https://github.com/open-policy-agent/gatekeeper) 这类策略引擎，把退出设置应用到某个 namespace 或整个集群的所有 Pod 上。
+可以考虑使用 [MutatingAdmissionPolicy](https://kubernetes.io/docs/reference/access-authn-authz/mutating-admission-policy/)、[mutating webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks_)，或 [Kyverno](https://github.com/kyverno/kyverno/)、[Gatekeeper](https://github.com/open-policy-agent/gatekeeper) 这类策略引擎，把退出设置应用到某个 namespace 或整个集群的所有 Pod 上。
 
 当 `SELinuxMount` 启用后，kubelet 会输出指标 `volume_manager_selinux_volume_context_mismatch_errors_total`，其值为因 SELinux 标签与使用同一卷的既有 Pod 冲突而无法启动的 Pod 数量。如果启用了 selinux-warning-controller，确切的 Pod 名仍应能在 `selinux_warning_controller_selinux_volume_conflict` 指标中找到。
 
@@ -146,7 +146,7 @@ selinux_warning_controller_selinux_volume_conflict{pod1_name="my-other-pod",pod1
 - KEP：[Speed up SELinux volume relabeling using mounts](https://kep.k8s.io/1710)
 - [SELinux Volume Relabeling Feature Gates](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#feature-gates)
 - [Story 3: cluster upgrade](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/1710-selinux-relabeling#story-3-cluster-upgrade)
-- [Configure a security context for a Pod](/docs/tasks/configure-pod-container/security-context/) —— 高效的 SELinux 卷重标与 selinux-warning-controller
+- [Configure a security context for a Pod](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) —— 高效的 SELinux 卷重标与 selinux-warning-controller
 
 ## 致谢
 

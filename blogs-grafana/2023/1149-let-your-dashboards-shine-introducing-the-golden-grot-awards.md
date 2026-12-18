@@ -21,13 +21,13 @@
 
 ---
 
-自 [Grafana dashboard](/grafana/dashboards/?pg=blog&plcmt=body-txt) 诞生以来，我们就看到社区成员做出令人惊叹的可视化，从个人爱好到关键业务指标，什么都有人盯着。过去十年里，我们不断往 dashboard 工具箱里加功能——histogram、饼图、复古 LED 条形 gauge 都曾让我们相当兴奋——而你们做的可视化也一年比一年更酷。
+自 [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt) 诞生以来，我们就看到社区成员做出令人惊叹的可视化，从个人爱好到关键业务指标，什么都有人盯着。过去十年里，我们不断往 dashboard 工具箱里加功能——histogram、饼图、复古 LED 条形 gauge 都曾让我们相当兴奋——而你们做的可视化也一年比一年更酷。
 
-现在，我们想把这些出色的 dashboard 和做出它们的社区成员正式表彰一番。作为[今年 6 月 GrafanaCON 庆祝活动](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)的一部分，我们很高兴推出首个奖项计划：[Golden Grot Awards](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。
+现在，我们想把这些出色的 dashboard 和做出它们的社区成员正式表彰一番。作为[今年 6 月 GrafanaCON 庆祝活动](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)的一部分，我们很高兴推出首个奖项计划：[Golden Grot Awards](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)。
 
 ## Golden Grot Awards 是什么
 
-这个奖诞生于每一次 dashboard 成功后的击掌与欢呼。[Golden Grot Awards 将在两个类别中评出三个最佳 dashboard](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)：个人（personal）与专业（professional）。
+这个奖诞生于每一次 dashboard 成功后的击掌与欢呼。[Golden Grot Awards 将在两个类别中评出三个最佳 dashboard](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)：个人（personal）与专业（professional）。
 
 社区成员每类最多可提交 1 个 dashboard，截止 4 月 21 日；随后由内部评委团把提交作品筛成一份短名单。接着从 5 月 1 日到 5 月 5 日，整个 Grafana 社区都有机会为自己喜欢的作品投票。社区投票与内部投票合并统计后，决出获奖者。
 
@@ -52,7 +52,7 @@
 
 ## 拿出你最好的 Grot，放马过来！
 
-Grafana 社区是世界上最好的社区，所以我们迫不及待想看到像你这样的人今天正在用的那些又酷又炫的 dashboard。[在 4 月 21 日前提交你的 dashboard](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)，关注我们的社交媒体频道以便[在投票开启时第一批进场](https://twitter.com/grafana)，并报名[参加 GrafanaCON 直播](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)——我们会在那里一起为获奖者庆祝！
+Grafana 社区是世界上最好的社区，所以我们迫不及待想看到像你这样的人今天正在用的那些又酷又炫的 dashboard。[在 4 月 21 日前提交你的 dashboard](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)，关注我们的社交媒体频道以便[在投票开启时第一批进场](https://twitter.com/grafana)，并报名[参加 GrafanaCON 直播](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)——我们会在那里一起为获奖者庆祝！
 
 ---
 

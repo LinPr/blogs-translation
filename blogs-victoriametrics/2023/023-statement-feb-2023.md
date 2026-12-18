@@ -25,7 +25,7 @@
 
 这是整整一年前的 2022 年 2 月 24 日，发布在我们公司 Slack 频道里的第一条消息。
 
-随后而来的是高强度的一天又一天、一周又一周，最终让我们在最近的 [2022 momentum 博客文章](/blog/momentum-2022/)中把「韧性（Resilience）」定为 2022 年的年度词。
+随后而来的是高强度的一天又一天、一周又一周，最终让我们在最近的 [2022 momentum 博客文章](https://victoriametrics.com/blog/momentum-2022/)中把「韧性（Resilience）」定为 2022 年的年度词。
 
 今天我们重申对俄罗斯侵略乌克兰战争的立场：
 
@@ -41,7 +41,7 @@ VictoriaMetrics 团队的每一位成员都安好，我们继续着工作，未�
 
 今天，VictoriaMetrics 团队分布在全球——北美、亚洲以及欧洲数个国家和地区，而它的心为乌克兰跳动、也跳动在乌克兰。
 
-这是对我们 2022 年 [2 月 28 日](/blog/no-war/)与 [4 月 15 日](/blog/april-2022-company-status-update/)声明的后续。
+这是对我们 2022 年 [2 月 28 日](https://victoriametrics.com/blog/no-war/)与 [4 月 15 日](https://victoriametrics.com/blog/april-2022-company-status-update/)声明的后续。
 
 #### **关于俄罗斯一年前、即 2022 年 2 月 24 日对乌克兰发动的、至今仍在持续的进攻与战争，我们的最新声明。**
 
@@ -95,7 +95,7 @@ VictoriaMetrics 团队
                └─────────────────────────────────────────────┘
 ```
 
-> 💡 **译注**：VictoriaMetrics 与 Ihor Dvoretskyi 等人一样，属于「团队核心成员位于乌克兰」的开源项目。理解这一点有助于解释该项目 2022 年的几篇非技术博客为何存在——[no-war](/blog/no-war/)、[april-2022-company-status-update](/blog/april-2022-company-status-update/) 与本文，构成了一个连续的公开记录：既要向用户说明「项目不会停摆」，也要说明「团队立场」。文中提到的 Come Back Alive Foundation 是乌克兰官方的众筹基金会之一，2014 年起为乌军提供装备与训练支持。
+> 💡 **译注**：VictoriaMetrics 与 Ihor Dvoretskyi 等人一样，属于「团队核心成员位于乌克兰」的开源项目。理解这一点有助于解释该项目 2022 年的几篇非技术博客为何存在——[no-war](https://victoriametrics.com/blog/no-war/)、[april-2022-company-status-update](https://victoriametrics.com/blog/april-2022-company-status-update/) 与本文，构成了一个连续的公开记录：既要向用户说明「项目不会停摆」，也要说明「团队立场」。文中提到的 Come Back Alive Foundation 是乌克兰官方的众筹基金会之一，2014 年起为乌军提供装备与训练支持。
 
 ---
 

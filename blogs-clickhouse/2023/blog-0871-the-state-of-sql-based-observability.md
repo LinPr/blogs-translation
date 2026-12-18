@@ -33,7 +33,7 @@
 
 在下面这篇文章里，我们会看看两个成熟范式各自的背景：SQL 与[可观测性](https://clickhouse.com/resources/engineering/what-is-observability)。我们会解释它们如何相撞，并共同在可观测性领域创造出一批新的机会。最后，我们会给读者提供必要的材料，来回答这个问题：**基于 SQL 的可观测性适用于我的场景吗？**
 
-如果你没时间读完全文（约 10 分钟），主要结论在[总结](/blog/the-state-of-sql-based-observability#is-sql-based-observability-applicable-to-my-use-case)一节。
+如果你没时间读完全文（约 10 分钟），主要结论在[总结](https://clickhouse.com/blog/the-state-of-sql-based-observability#is-sql-based-observability-applicable-to-my-use-case)一节。
 
 ## 通用语（Lingua Franca）
 
@@ -163,7 +163,7 @@ ClickHouse SQL 支持 1474 个以上的聚合与分析[函数](https://sql.click
 
 我们在 ClickHouse 内部部署了上面这套栈，作为 ClickHouse Cloud 的集中式日志平台，代号"LogHouse"。它是一个多区域的 ClickHouse Cloud 部署，采集用 OpenTelemetry 的 Kubernetes 集成，存储用 ClickHouse Cloud，仪表盘与日志探索用 Grafana。它目前管理着超过 10 PB 的遥测数据，压缩后在 ClickHouse 里只有 600 TB（16 倍压缩比！），并成功为我们管理的所有服务满足了日志需求。我们最近估算，LogHouse 相比某头部商业 SaaS 可观测性厂商的成本节省倍数为 300 倍。
 
-{{< figure src="/images/posts/clickhouse/blog-0871-the-state-of-sql-based-observability/01-flow.svg" caption="LogHouse 的四段式管线：OpenTelemetry 在 Kubernetes 侧采集，ClickHouse Cloud 承接存储与压缩，Grafana 负责仪表盘与日志探索，告警由 Grafana 内置能力发出。" >}}
+![LogHouse 的四段式管线：OpenTelemetry 在 Kubernetes 侧采集，ClickHouse Cloud 承接存储与压缩，Grafana 负责仪表盘与日志探索，告警由 Grafana 内置能力发出。](/images/posts/clickhouse/blog-0871-the-state-of-sql-based-observability/01-flow.svg)
 
 同样地，许多运行大规模用例的用户已经成功落地了基于 SQL 的可观测性管线。例子包括：
 

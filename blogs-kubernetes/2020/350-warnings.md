@@ -28,8 +28,7 @@
 
 `kubectl` v1.19+ 会把警告显示在 `stderr` 输出里，`k8s.io/client-go` 客户端库 v0.19.0+ 会把它输出到日志里。`k8s.io/client-go` 的行为可以按进程或按客户端覆盖（见下文「定制客户端处理方式」）。
 
-{{< figure src="/images/posts/kubernetes/350-warnings/01-warning-path.svg"
-    caption="警告的传递路径：服务端把 Warning 头附在原本的响应上返回，客户端按自己的策略决定打印、去重还是直接忽略，状态码与响应体完全不变。" >}}
+![警告的传递路径：服务端把 Warning 头附在原本的响应上返回，客户端按自己的策略决定打印、去重还是直接忽略，状态码与响应体完全不变。](/images/posts/kubernetes/350-warnings/01-warning-path.svg)
 
 ## 弃用警告
 
@@ -37,7 +36,7 @@
 
 Kubernetes 是一个[庞大且快速演进的项目](https://www.cncf.io/cncf-kubernetes-project-journey/#development-velocity)。跟上每个版本的[变更](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.19.md#changelog-since-v1180)，即使对全职参与项目的人来说也可能令人望而生畏。其中一类重要的变更就是 API 弃用。当 Kubernetes 中的 API 晋升到 GA 版本后，预发布版本的 API 会被弃用并最终移除。
 
-尽管有[延长的弃用期](/docs/reference/using-api/deprecation-policy/)，而且弃用信息也[写进了 release notes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.19.md#deprecation)，它们依然很难被跟踪到。在弃用期内，预发布 API 仍然可用，从而允许若干个版本的时间来完成向稳定 API 版本的迁移。然而我们发现，用户往往直到升级到「不再提供该 API」的那个版本时，才意识到自己依赖了一个已弃用的 API 版本。
+尽管有[延长的弃用期](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)，而且弃用信息也[写进了 release notes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.19.md#deprecation)，它们依然很难被跟踪到。在弃用期内，预发布 API 仍然可用，从而允许若干个版本的时间来完成向稳定 API 版本的迁移。然而我们发现，用户往往直到升级到「不再提供该 API」的那个版本时，才意识到自己依赖了一个已弃用的 API 版本。
 
 从 v1.19 开始，每当有请求发往已弃用的 REST API，都会在 API 响应的同时返回一条警告。这条警告包含该 API 将在哪个版本不再可用，以及替代的 API 版本。
 
@@ -160,14 +159,13 @@ group_right() apiserver_request_total
 
 ### 审计注解
 
-指标是快速检查「已弃用 API 是否在被使用、速率如何」的手段，但它们不包含足够的信息来定位具体的客户端或 API 对象。从 Kubernetes v1.19 开始，发往已弃用 API 的请求所对应的[审计事件](/docs/tasks/debug/debug-cluster/audit/)会带有一个 `"k8s.io/deprecated":"true"` 的审计注解。管理员可以用这些审计事件定位到需要更新的具体客户端或对象。
+指标是快速检查「已弃用 API 是否在被使用、速率如何」的手段，但它们不包含足够的信息来定位具体的客户端或 API 对象。从 Kubernetes v1.19 开始，发往已弃用 API 的请求所对应的[审计事件](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)会带有一个 `"k8s.io/deprecated":"true"` 的审计注解。管理员可以用这些审计事件定位到需要更新的具体客户端或对象。
 
-{{< figure src="/images/posts/kubernetes/350-warnings/02-observability.svg"
-    caption="同一次请求留下的三条痕迹：metric 适合看趋势与速率，audit 注解适合定位责任方，响应头则让使用者在当下就知道该改什么。" >}}
+![同一次请求留下的三条痕迹：metric 适合看趋势与速率，audit 注解适合定位责任方，响应头则让使用者在当下就知道该改什么。](/images/posts/kubernetes/350-warnings/02-observability.svg)
 
 ## 自定义资源定义（CRD）
 
-除了 API server 能够对已弃用 API 的使用发出警告之外，从 v1.19 开始，一个 CustomResourceDefinition 也可以标明[它所定义的资源的某个特定版本已被弃用](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/#version-deprecation)。当有 API 请求发往自定义资源的已弃用版本时，会返回一条警告消息，行为与内置 API 一致。
+除了 API server 能够对已弃用 API 的使用发出警告之外，从 v1.19 开始，一个 CustomResourceDefinition 也可以标明[它所定义的资源的某个特定版本已被弃用](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/#version-deprecation)。当有 API 请求发往自定义资源的已弃用版本时，会返回一条警告消息，行为与内置 API 一致。
 
 CustomResourceDefinition 的作者还可以按版本自定义警告文案。这让作者可以在需要时给出迁移指南的链接或其他信息。
 
@@ -198,7 +196,7 @@ spec:
 
 ## 准入 Webhook
 
-[准入 webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/)是把自定义策略或校验集成到 Kubernetes 中的主要方式。从 v1.19 开始，准入 webhook 可以[返回警告消息](/docs/reference/access-authn-authz/extensible-admission-controllers/#response)，这些消息会被传递给发起请求的 API 客户端。警告可以随「允许」或「拒绝」的准入响应一起返回。
+[准入 webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/)是把自定义策略或校验集成到 Kubernetes 中的主要方式。从 v1.19 开始，准入 webhook 可以[返回警告消息](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#response)，这些消息会被传递给发起请求的 API 客户端。警告可以随「允许」或「拒绝」的准入响应一起返回。
 
 举个例子：要允许一个请求、但就某个已知表现不佳的配置给出警告，准入 webhook 可以发送这样的响应：
 
@@ -283,7 +281,7 @@ func getClientWithoutWarnings(config *rest.Config) (kubernetes.Interface, error)
 
 ## 未来的可能性
 
-既然我们已经有了在上下文中向用户传达有用信息的方式，我们就已经在考虑用它来改善人们使用 Kubernetes 体验的其他途径。我们接下来关注的两个方向是：对[已知有问题的取值](http://issue.k8s.io/64841#issuecomment-395141013)发出警告（这些取值出于兼容性原因无法直接拒绝），以及对已弃用字段或字段取值的警告（例如使用 beta 的 os/arch 节点标签的选择器，这类标签[在 v1.14 中已弃用](/docs/reference/labels-annotations-taints/#beta-kubernetes-io-arch-deprecated)）。我很期待看到这个方向的进展，让 Kubernetes 继续变得更好用。
+既然我们已经有了在上下文中向用户传达有用信息的方式，我们就已经在考虑用它来改善人们使用 Kubernetes 体验的其他途径。我们接下来关注的两个方向是：对[已知有问题的取值](http://issue.k8s.io/64841#issuecomment-395141013)发出警告（这些取值出于兼容性原因无法直接拒绝），以及对已弃用字段或字段取值的警告（例如使用 beta 的 os/arch 节点标签的选择器，这类标签[在 v1.14 中已弃用](https://kubernetes.io/docs/reference/labels-annotations-taints/#beta-kubernetes-io-arch-deprecated)）。我很期待看到这个方向的进展，让 Kubernetes 继续变得更好用。
 
 ---
 

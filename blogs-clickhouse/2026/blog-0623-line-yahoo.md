@@ -53,7 +53,7 @@ LY Corporation 用 ClickHouse 观测着全球最大规模的 Kafka 部署之一�
 
 但当事情出问题时，最重要的那一层是由 ClickHouse 支撑的 Kafka API 请求日志管道——因为正是在那里，LY 能看到系统在任意给定时刻到底在做什么。每一笔发往 Kafka 的请求——produce、fetch、consume、broker 间复制、管理操作——都会被拦截、通过 Protocol Buffers 序列化、推入一个内部 Kafka 集群，然后由一个 "log ingestor" 消费并大批量写入 ClickHouse。
 
-{{< figure src="/images/posts/clickhouse/blog-0623-line-yahoo/01-flow.svg" caption="Kafka API 请求日志链路：每笔请求在 broker 侧被拦截并序列化为 Protobuf，经内部 Kafka 削峰后由 log ingestor 批量写入 ClickHouse，形成可 SQL 查询的取证数据源。" >}}
+![Kafka API 请求日志链路：每笔请求在 broker 侧被拦截并序列化为 Protobuf，经内部 Kafka 削峰后由 log ingestor 批量写入 ClickHouse，形成可 SQL 查询的取证数据源。](/images/posts/clickhouse/blog-0623-line-yahoo/01-flow.svg)
 
 ![Line Yahoo User Story Issue 1233.jpg](https://clickhouse.com/uploads/Line_Yahoo_User_Story_Issue_1233_23e232957b.jpg)
 
@@ -61,7 +61,7 @@ Kafka API 请求经拦截器流入 ClickHouse，形成高吞吐、可查询的�
 
 这产生了极其庞大的数据量。LY 在 ClickHouse 中每秒存储 700 万行 API 请求日志。随着时间推移，这已经长成一个超过 4.1 万亿行的数据集。正如 Haruki 所说，"摄入 ClickHouse 的数据量极其庞大。"
 
-{{< figure src="/images/posts/clickhouse/blog-0623-line-yahoo/02-layers.svg" caption="LY 的多层可观测性栈：从端到端探测逐层下沉到 JVM、内核与硬件，最底层的 API 请求日志提供「任意时刻系统在做什么」的完整证据。" >}}
+![LY 的多层可观测性栈：从端到端探测逐层下沉到 JVM、内核与硬件，最底层的 API 请求日志提供「任意时刻系统在做什么」的完整证据。](/images/posts/clickhouse/blog-0623-line-yahoo/02-layers.svg)
 
 ## 为什么选 ClickHouse
 

@@ -43,7 +43,7 @@ kubeadm 的接口核心非常简单：新的控制平面节点由你运行 **`ku
 
 这些任务由 SIG Cluster Lifecycle 的其他项目承担，比如用 [Cluster API](https://github.com/kubernetes-sigs/cluster-api) 做基础设施的供应与管理。
 
-反过来说，kubeadm 只覆盖每个 Kubernetes 集群都有的那个共同部分：[控制平面](/docs/concepts/overview/components/#control-plane-components)。
+反过来说，kubeadm 只覆盖每个 Kubernetes 集群都有的那个共同部分：[控制平面](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components)。
 
 ## kubeadm v1.15 有什么新东西？
 
@@ -82,8 +82,7 @@ kubeadm 的接口核心非常简单：新的控制平面节点由你运行 **`ku
 
 下图是这套拓扑的形状：所有客户端与节点只认识负载均衡器，控制平面节点躲在它后面，每个节点上的 etcd 以 static pod 形式组成一个集群。
 
-{{< figure src="/images/posts/kubernetes/291-automated-high-availability-in-kubeadm-v1.15-batteries-included-but-swappable/01-ha-topology.svg"
-    caption="kubeadm 高可用拓扑：`controlPlaneEndpoint` 指向外部负载均衡器，流量再分发到各控制平面节点的 kube-apiserver；不接外部 etcd 时，每节点上的 etcd 成员以 static pod 运行，共同组成 stacked etcd 集群。" >}}
+![kubeadm 高可用拓扑：`controlPlaneEndpoint` 指向外部负载均衡器，流量再分发到各控制平面节点的 kube-apiserver；不接外部 etcd 时，每节点上的 etcd 成员以 static pod 运行，共同组成 stacked etcd 集群。](/images/posts/kubernetes/291-automated-high-availability-in-kubeadm-v1.15-batteries-included-but-swappable/01-ha-topology.svg)
 
 对于想了解细节的人：让这个功能成立的东西不少，其中最值一提的是这几项：
 
@@ -94,8 +93,7 @@ kubeadm 的接口核心非常简单：新的控制平面节点由你运行 **`ku
 
 下图单独展开证书这一环，因为它是「为什么不再需要手工 scp」的关键：
 
-{{< figure src="/images/posts/kubernetes/291-automated-high-availability-in-kubeadm-v1.15-batteries-included-but-swappable/02-cert-flow.svg"
-    caption="证书传输流程：`kubeadm init --upload-certs` 把共享的 CA 证书与密钥写进集群内的 `kubeadm-certs` Secret，新控制平面节点执行 `kubeadm join --control-plane` 时凭 `--certificate-key` 取回并落盘。" >}}
+![证书传输流程：`kubeadm init --upload-certs` 把共享的 CA 证书与密钥写进集群内的 `kubeadm-certs` Secret，新控制平面节点执行 `kubeadm join --control-plane` 时凭 `--certificate-key` 取回并落盘。](/images/posts/kubernetes/291-automated-high-availability-in-kubeadm-v1.15-batteries-included-but-swappable/02-cert-flow.svg)
 
 最后也值得注意：专门为「确保 kubeadm 的高可用长期稳定」而新建了一整套测试套件。
 

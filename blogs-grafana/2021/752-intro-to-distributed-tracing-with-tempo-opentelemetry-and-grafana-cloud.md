@@ -42,8 +42,7 @@
 
 下图对比了两种形态下「调试能力」的差异：
 
-{{< figure src="/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/01-monolith-vs-distributed.svg"
-    caption="单体应用靠控制流天然给出调用顺序；分布式系统里控制流被进程边界切断，只能靠传播的元数据重建因果关系。" >}}
+![单体应用靠控制流天然给出调用顺序；分布式系统里控制流被进程边界切断，只能靠传播的元数据重建因果关系。](/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/01-monolith-vs-distributed.svg)
 
 曾经直截了当的调试方式不再是选项。各服务之间的调用不再有任何显而易见的相关性，而想靠时间戳或其他元数据把它们拼起来，很快就会变得无法管理。在一个每秒只有 10 个请求的系统里，手工劳动就已经让人吃不消，而且我们多半会经常搞错。
 
@@ -93,8 +92,7 @@
 
 下图示意 span 的嵌套关系（只画其中一条分支）：
 
-{{< figure src="/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/02-span-nesting.svg"
-    caption="root span 结束得最晚、包住整次请求；每跨一次进程边界就多一层 childOf，trace id 始终不变。" >}}
+![root span 结束得最晚、包住整次请求；每跨一次进程边界就多一层 childOf，trace id 始终不变。](/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/02-span-nesting.svg)
 
 这种层层嵌套的图看起来是不是有点眼熟？你大概见过类似的东西——虽然不完全一样，但现代浏览器开发者工具里的网络瀑布图做的事情很类似，只是数据采集的方式有所不同。（原文此处有两张对照截图，抓取时丢失。）
 
@@ -504,10 +502,9 @@ service:
 
 下图是这套导出链路：
 
-{{< figure src="/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/03-export-path.svg"
-    caption="三个服务把 span 送到 Collector 的 jaeger receiver，经 batch 处理后由 otlp exporter 以 Basic Auth 发往 Grafana Cloud 的 Tempo。" >}}
+![三个服务把 span 送到 Collector 的 jaeger receiver，经 batch 处理后由 otlp exporter 以 Basic Auth 发往 Grafana Cloud 的 Tempo。](/images/posts/grafana/752-intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/03-export-path.svg)
 
-当然，你可以用任何你想要的追踪后端（和 UI），但本文里我们用的是开源项目 [Tempo](/oss/tempo/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text) 的托管版本，搭配 [Grafana Cloud](/products/cloud/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text)。这样我们可以快速、轻松地把 trace 可视化、分析和探索。
+当然，你可以用任何你想要的追踪后端（和 UI），但本文里我们用的是开源项目 [Tempo](https://grafana.com/oss/tempo/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text) 的托管版本，搭配 [Grafana Cloud](https://grafana.com/products/cloud/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text)。这样我们可以快速、轻松地把 trace 可视化、分析和探索。
 
 配置齐了，我们把整套 stack 部署起来。
 
@@ -545,7 +542,7 @@ INFO  Reporting span c3d3fa296e838a66:c3d3fa296e838a66:0:1
 
 你会很快积累起一批「追踪救了我一命」的案例；有了这些案例，你在推动组织给予支持时就有了强得多的论据，从而持续迭代、完善插桩，慢慢走向「把这件事做对」！
 
-*上手 Tempo 和追踪最简单的方式是 [Grafana Cloud](/products/cloud/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text)。我们为各种使用场景都准备了免费和付费套餐，[现在就注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=in-text)吧！*
+*上手 Tempo 和追踪最简单的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud&plcmt=in-text)。我们为各种使用场景都准备了免费和付费套餐，[现在就注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)吧！*
 
 ---
 

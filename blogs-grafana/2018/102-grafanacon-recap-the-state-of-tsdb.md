@@ -39,7 +39,7 @@
 
 #### 为什么人人都提供 PromQL 支持？
 
-**Dix：**「[Prometheus](/oss/prometheus/?pg=grafanacon-recap-the-state-of-tsdb&plcmt=in-text) 的特点在于，按设计它背后没有商业公司，所以现在所有人当然都在抢地盘。」
+**Dix：**「[Prometheus](https://grafana.com/oss/prometheus/?pg=grafanacon-recap-the-state-of-tsdb&plcmt=in-text) 的特点在于，按设计它背后没有商业公司，所以现在所有人当然都在抢地盘。」
 
 **Wilkie：**「我认为 Prometheus 之所以流行、Prometheus 查询语言之所以流行，是有原因的，尤其是在监控与可观测性领域。因为它在简洁与表达力之间代表了一组非常好的取舍。」
 
@@ -63,7 +63,7 @@
 
 下图示意这段讨论想拆掉的往返：
 
-{{< figure src="/images/posts/grafana/102-grafanacon-recap-the-state-of-tsdb/01-loop.svg" caption="今天的模型是「每次刷新都全量问一遍」：浏览器 → Grafana → TSDB 计算 → 渲染，形成一条闭环。圆桌上提出的替代方案是把闭环的一段换成订阅：Grafana 通过 websocket 告诉 TSDB 它想订阅哪个查询，由 TSDB 增量推送结果。" >}}
+![今天的模型是「每次刷新都全量问一遍」：浏览器 → Grafana → TSDB 计算 → 渲染，形成一条闭环。圆桌上提出的替代方案是把闭环的一段换成订阅：Grafana 通过 websocket 告诉 TSDB 它想订阅哪个查询，由 TSDB 增量推送结果。](/images/posts/grafana/102-grafanacon-recap-the-state-of-tsdb/01-loop.svg)
 
 #### 关键结论
 

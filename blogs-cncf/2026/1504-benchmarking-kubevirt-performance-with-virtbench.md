@@ -40,8 +40,7 @@
 
 下图是按正文描述重绘的测量链路：
 
-{{< figure src="/images/posts/cncf/1504-benchmarking-kubevirt-performance-with-virtbench/01-measure-pipeline.svg"
-    caption="virtbench 的就绪度测量链路：CLI 在客户端编排，经 API server 生成 DataVolume/PVC，由 CSI 完成克隆与块设备绑定，最后探针压到 VMI 的 guest 网络上；计时器只在 TCP 握手成功后才关闭。" >}}
+![virtbench 的就绪度测量链路：CLI 在客户端编排，经 API server 生成 DataVolume/PVC，由 CSI 完成克隆与块设备绑定，最后探针压到 VMI 的 guest 网络上；计时器只在 TCP 握手成功后才关闭。](/images/posts/cncf/1504-benchmarking-kubevirt-performance-with-virtbench/01-measure-pipeline.svg)
 
 **多盘 VM 下的 CSI provisioner 负载。** 生产 VM 常常每个实例需要多个 PVC——一个启动卷、一个 swap 卷，外加一个或多个高 IOPS 数据卷。以容器为中心的基准测试，不会去压 CSI 驱动同时为单个 VMI 供给并热挂载多块块设备的能力。virtbench 模拟这类配置，在负载下跑完整个 `DataVolume → PVC → 块设备` 的挂载流水线。
 
@@ -49,8 +48,7 @@
 
 下图对比了两种「就绪」的含义为何不能互换：
 
-{{< figure src="/images/posts/cncf/1504-benchmarking-kubevirt-performance-with-virtbench/02-readiness-compare.svg"
-    caption="同一个时刻的两个不同问题：容器 Ready 只说明进程已启动，VMI Ready 要求 guest 内核引导、用户态服务初始化和 guest agent 心跳全部完成，两者差值正是基准测试必须计入的部分。" >}}
+![同一个时刻的两个不同问题：容器 Ready 只说明进程已启动，VMI Ready 要求 guest 内核引导、用户态服务初始化和 guest agent 心跳全部完成，两者差值正是基准测试必须计入的部分。](/images/posts/cncf/1504-benchmarking-kubevirt-performance-with-virtbench/02-readiness-compare.svg)
 
 ### virtbench 如何测量 VM 就绪度
 

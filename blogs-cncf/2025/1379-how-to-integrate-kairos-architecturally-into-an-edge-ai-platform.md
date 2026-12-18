@@ -44,8 +44,7 @@
 
 下图就是这条链路：
 
-{{< figure src="/images/posts/cncf/1379-how-to-integrate-kairos-architecturally-into-an-edge-ai-platform/01-upgrade-flow.svg"
-    caption="Kairos 的镜像式升级：CI 把 CUDA、固件、驱动一起打进镜像，设备上的 K3s 通过 operator 拉取新镜像并重启切换，A/B 分区负责失败回退。" >}}
+![Kairos 的镜像式升级：CI 把 CUDA、固件、驱动一起打进镜像，设备上的 K3s 通过 operator 拉取新镜像并重启切换，A/B 分区负责失败回退。](/images/posts/cncf/1379-how-to-integrate-kairos-architecturally-into-an-edge-ai-platform/01-upgrade-flow.svg)
 
 维护 Kairos OS 的工作量并不大，因为我们用一个 Dockerfile 把我们这套配置需要的所有软件包（公开的或自定义的）都声明出来。这里面既可能是 NVIDIA CUDA 二进制，也可能是 LTE 模组或相机专属的固件。现在给某个外设应用一个固件 overlay 修复是件轻而易举的事，并且可以在所有设备上远程、同时完成——只要它们有稳定的网络连接。
 
@@ -53,8 +52,7 @@
 
 从分层角度看，这套设计把变更频率不同的东西放在了不同层：
 
-{{< figure src="/images/posts/cncf/1379-how-to-integrate-kairos-architecturally-into-an-edge-ai-platform/02-stack.svg"
-    caption="边缘设备的四层栈：应用容器随业务迭代，K3s 承载调度与升级控制器，OS 镜像把 JetPack、CUDA、固件与驱动固化在一起，最下面是 Jetson 硬件。" >}}
+![边缘设备的四层栈：应用容器随业务迭代，K3s 承载调度与升级控制器，OS 镜像把 JetPack、CUDA、固件与驱动固化在一起，最下面是 Jetson 硬件。](/images/posts/cncf/1379-how-to-integrate-kairos-architecturally-into-an-edge-ai-platform/02-stack.svg)
 
 > 💡 **译注**：为什么「替换整个镜像」比「apt 升级几个包」更适合这类设备？关键在于原子性。逐包升级是多次、可中断的写操作，中途掉电或断网就会留下「一半旧、一半新」的状态，而这种状态往往既不能回滚也无法诊断——对一台在田里、几百公里外、没人能碰的设备来说基本等于变砖。镜像式升级把一次变更收敛成「换一个可启动的完整根文件系统」，配合 A/B 两个槽位：新镜像写在不活跃的那个槽，写完才改引导顺序，失败就跳回旧槽。代价是每次都要传输整个镜像（而不是几个包），所以文中强调设备要「有稳定的网络连接」，镜像体积和分发带宽才是这套方案真实的成本项。
 

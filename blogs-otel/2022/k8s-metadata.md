@@ -21,17 +21,17 @@ k8s.node.name：节点名称；k8s.pod.name：Pod 名称；k8s.pod.uid：Pod UID
 
 > [!NOTE]
 >
-> 关于如何用 Kubernetes 元数据增强遥测数据的最新信息，请参阅文档。详见 [Kubernetes 入门](/docs/platforms/kubernetes/getting-started/)。
+> 关于如何用 Kubernetes 元数据增强遥测数据的最新信息，请参阅文档。详见 [Kubernetes 入门](https://opentelemetry.io/docs/platforms/kubernetes/getting-started/)。
 
 将 Kubernetes 资源元数据附加到 OpenTelemetry trace 上，有助于识别哪个资源（例如某个 pod）出现故障或性能问题。它也有助于跨信号关联，例如：你可以关联由同一个 pod 生成的日志和 span。
 
 在本文中，你将学习如何在不同场景下配置 OpenTelemetry Collector 以使用 [k8sattributesprocessor][]。
 
-本文不会涉及 OpenTelemetry Collector pipeline 的细节。相关详情请参阅 [collector 文档](/docs/collector/)。
+本文不会涉及 OpenTelemetry Collector pipeline 的细节。相关详情请参阅 [collector 文档](https://opentelemetry.io/docs/collector/)。
 
 ## K8s 属性是如何附加的
 
-从高层来看，K8s 属性作为[资源](/docs/concepts/glossary/#resource)附加到 trace 上。这样做有两个原因：
+从高层来看，K8s 属性作为[资源](https://opentelemetry.io/docs/concepts/glossary/#resource)附加到 trace 上。这样做有两个原因：
 
 1. K8s 属性符合资源的定义：遥测数据所记录的实体。
 2. 它将这些元数据集中化，而这些元数据对任何生成的 span 都相关。
@@ -58,7 +58,7 @@ k8s.node.name：节点名称；k8s.pod.name：Pod 名称；k8s.pod.uid：Pod UID
 
 该 processor 在内部维护一个 pod 列表和一个关联属性（通常是 pod 的 IP 地址），并使用这个属性来确定某个 span 由哪个 pod 生成。
 
-![k8sattributes processor data flow](k8sprocessor.png)
+![k8sattributes processor data flow](<https://opentelemetry.io/blog/2022/k8s-metadata/k8sprocessor.png)
 
 在上图中你可以看到数据流：pod 表通过 Kubernetes API 获取，而 pod IP 则从 pod 与 collector 之间的连接上下文中提取。
 
@@ -139,7 +139,7 @@ spec:
 
 接下来，部署清单和 [vert.x 示例应用][vert.x example app] 以生成一些 trace。
 
-![Jaeger UI showing the span attributes](jaeger-k8sattributes.png)
+![Jaeger UI showing the span attributes](<https://opentelemetry.io/blog/2022/k8s-metadata/jaeger-k8sattributes.png)
 
 如你所见，trace 的每个 span 现在都附加了相应的 pod 属性。
 
@@ -220,7 +220,7 @@ spec:
 
 - [K8sattributes processor 文档][k8sattributesprocessor]
 - [K8sattributes processor RBAC](https://pkg.go.dev/github.com/open-telemetry/opentelemetry-collector-contrib/processor/k8sattributesprocessor#hdr-RBAC)
-- [OpenTelemetry Kubernetes 属性](/docs/specs/semconv/resource/k8s)
+- [OpenTelemetry Kubernetes 属性](https://opentelemetry.io/docs/specs/semconv/resource/k8s)
 - [资源检测 processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/549e115b28292c164eb671618c0ec8b728b69d2a/processor/resourcedetectionprocessor/README.md?from_branch=main)
 
 [pr#832]: https://github.com/open-telemetry/opentelemetry-operator/pull/832

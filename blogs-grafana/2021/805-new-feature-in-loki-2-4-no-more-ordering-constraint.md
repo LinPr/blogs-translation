@@ -21,9 +21,9 @@
 
 ---
 
-[Loki](/oss/loki/?pg=blog&plcmt=in-text) 的新版本[在 11 月发布了](/blog/2021/11/10/loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)，我想借此聊聊其中最令人兴奋的特性之一。Loki 2.4 终于移除了「所有数据必须以时间戳升序摄入」的要求。取而代之的是，Loki 现在允许乱序日志，只要落在可配置的**有效期窗口（validity window）**之内（后面会细说）。本文会讲清这一切意味着什么，以及我们为什么为此激动。
+[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 的新版本[在 11 月发布了](https://grafana.com/blog/2021/11/10/loki-2-4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)，我想借此聊聊其中最令人兴奋的特性之一。Loki 2.4 终于移除了「所有数据必须以时间戳升序摄入」的要求。取而代之的是，Loki 现在允许乱序日志，只要落在可配置的**有效期窗口（validity window）**之内（后面会细说）。本文会讲清这一切意味着什么，以及我们为什么为此激动。
 
-如果你想了解更多，并想看看 Loki 团队的演示，请查看我们的 [ObservabilityCON 专场](/go/observabilitycon/2021/easy-to-use-loki/?pg=blog&plcmt=in-text)。
+如果你想了解更多，并想看看 Loki 团队的演示，请查看我们的 [ObservabilityCON 专场](https://grafana.com/go/observabilitycon/2021/easy-to-use-loki/?pg=blog&plcmt=in-text)。
 
 ## 简要背景
 
@@ -57,7 +57,7 @@ Loki 把**压缩后的**日志存放在对象存储中，这有助于维持极�
 
 **与 Loki 集成的第三方开发者：** Loki 团队维护 promtail agent，但还有很多其他 agent 可以把日志发送到 Loki。有时它们会加入批处理与重试这类优化。在负载之下，这些优化可能导致较新的批次*先于*较旧的批次被接受，于是 Loki 就会拒绝较旧的批次。这同样是一个难以排查、令人恼火的问题。
 
-我还应该提一下**顺序与基数（cardinality，即存在多少个不同的日志流）的棘手交叉点**。有时摄入高基数数据源会极其低效，比如引入一个取值多且无上界的标签，例如 `request_id`。试图修正这个问题，往往最终会变成乱序日志、被覆盖的时间戳，或基数问题。这个坑我不打算挖太深，但可以看看我之前的[这篇文章](/blog/2020/09/16/how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)（正是本文例子的来源），以及 Ed Welch 那篇出色的[标签指南](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)，深入阅读。
+我还应该提一下**顺序与基数（cardinality，即存在多少个不同的日志流）的棘手交叉点**。有时摄入高基数数据源会极其低效，比如引入一个取值多且无上界的标签，例如 `request_id`。试图修正这个问题，往往最终会变成乱序日志、被覆盖的时间戳，或基数问题。这个坑我不打算挖太深，但可以看看我之前的[这篇文章](https://grafana.com/blog/2020/09/16/how-were-making-it-easier-to-use-the-loki-logging-system-with-aws-lambda-and-other-short-lived-services/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)（正是本文例子的来源），以及 Ed Welch 那篇出色的[标签指南](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text)，深入阅读。
 
 ## 我们是怎么做到的
 
@@ -113,8 +113,7 @@ ts0         ts1          ts2        ts3
 
 下图说明默认配置下这两条路径的差别：
 
-{{< figure src="/images/posts/grafana/805-new-feature-in-loki-2-4-no-more-ordering-constraint/02-ordered-vs-unordered.svg"
-    caption="有序数据仍享受「跳过 block」与「免重排」两项优化；高度乱序数据要检查更多 block 并在 flush 前重排序，代价体现在查询与刷写两端。" >}}
+![有序数据仍享受「跳过 block」与「免重排」两项优化；高度乱序数据要检查更多 block 并在 flush 前重排序，代价体现在查询与刷写两端。](/images/posts/grafana/805-new-feature-in-loki-2-4-no-more-ordering-constraint/02-ordered-vs-unordered.svg)
 
 > 💡 **译注**：为什么排序这件事必须发生在内存里的 head block，而不能放到查询时做？因为 Loki 的存储形态是「压缩后的 block 拼成 chunk 写对象存储」，压缩后的 block 是不可变的——想在里面插一条早于块内时间范围的日志，唯一办法是解压、插入、重压，代价极高。所以要么在写入端要求有序（旧方案，把负担外推给用户和中间层），要么在内存里维护一个可任意插入且能按序遍历的结构（新方案，负担落回 ingester 的内存与 CPU）。这就是为什么选型的两个评价维度是「空间」和「时间」——它们恰好是 ingester 唯一的两项资源。
 
@@ -126,14 +125,13 @@ Loki 接受的乱序日志最早可回溯到 `highest_timestamp_written - ingest
 
 下图示意一条日志从乱序到达，到被排序、压缩并最终落盘的完整路径：
 
-{{< figure src="/images/posts/grafana/805-new-feature-in-loki-2-4-no-more-ordering-constraint/01-ingester-write-path.svg"
-    caption="乱序写入把排序推迟到 ingester 内存中的 head block（range tree），切块压缩后的 block 再拼成 chunk 刷写到对象存储。" >}}
+![乱序写入把排序推迟到 ingester 内存中的 head block（range tree），切块压缩后的 block 再拼成 chunk 刷写到对象存储。](/images/posts/grafana/805-new-feature-in-loki-2-4-no-more-ordering-constraint/01-ingester-write-path.svg)
 
 这个新特性的设计与实现过程让我们极为兴奋，它既催生了一批新的用例，也拆除了既有用例的门槛。这种「开箱即用」的特性会改善 Loki 的使用体验，而这正是我们一直坚持的目标，尤其是在项目不断成长的过程中。
 
-希望你喜欢 [Loki 2.4](/oss/loki/?pg=blog&plcmt=in-text)！欢迎保持联系并告诉我们你的想法——无论是在 GitHub 上、[Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text) 的 #loki 频道，还是在我们的社区会议中！
+希望你喜欢 [Loki 2.4](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)！欢迎保持联系并告诉我们你的想法——无论是在 GitHub 上、[Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text) 的 #loki 频道，还是在我们的社区会议中！
 
-*上手 [Grafana Loki](/oss/loki/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text) 最简便的方式是 Grafana Cloud，它有[免费与付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=in-text)覆盖各种用例。如果你还没在用 Grafana Cloud，[现在就免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 [Grafana Loki](https://grafana.com/oss/loki/?pg=new-feature-in-loki-2-4-no-more-ordering-constraint&plcmt=in-text) 最简便的方式是 Grafana Cloud，它有[免费与付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=in-text)覆盖各种用例。如果你还没在用 Grafana Cloud，[现在就免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ---
 

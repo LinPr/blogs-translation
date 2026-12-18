@@ -53,8 +53,7 @@ Kubernetes 的成本问题很少是「单价太贵」，而更多是「看不见
 
 下图示意从多集群原始用量到可执行成本决策的链路：
 
-{{< figure src="/images/posts/cncf/735-the-kubernetes-cost-features-you-need-in-2024/01-cost-pipeline.svg"
-    caption="成本能力的四个阶段：先把多集群数据集中，再按 workload/namespace/label 归因，然后接入云账单校准，最后用 rightsizing 与 QoS 控制把优化真正落地。" >}}
+![成本能力的四个阶段：先把多集群数据集中，再按 workload/namespace/label 归因，然后接入云账单校准，最后用 rightsizing 与 QoS 控制把优化真正落地。](/images/posts/cncf/735-the-kubernetes-cost-features-you-need-in-2024/01-cost-pipeline.svg)
 
 ### 分摊工作负载成本
 

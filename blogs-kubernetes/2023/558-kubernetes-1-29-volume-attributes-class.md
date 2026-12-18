@@ -43,8 +43,7 @@ Kubernetes v1.29 引入了一个 alpha 特性，支持通过修改 PersistentVol
 
 下图是这个改动从 API 对象传播到 CSI 调用的完整链路：
 
-{{< figure src="/images/posts/kubernetes/558-kubernetes-1-29-volume-attributes-class/01-modify-flow.svg"
-    caption="VolumeAttributesClass 的生效链路：PVC spec 里换一个类名，external-resizer 通过 informer 感知后调用 CSI 的 ControllerModifyVolume，状态写回 ModifyVolumeStatus。" >}}
+![VolumeAttributesClass 的生效链路：PVC spec 里换一个类名，external-resizer 通过 informer 感知后调用 CSI 的 ControllerModifyVolume，状态写回 ModifyVolumeStatus。](/images/posts/kubernetes/558-kubernetes-1-29-volume-attributes-class/01-modify-flow.svg)
 
 > 💡 **译注**：为什么要把卷属性抽成「类」而不是直接在 PVC 上写键值对？因为卷属性是驱动专属的、且需要被复用和版本化：IOPS/吞吐这种参数在 GCE PD、EBS、Ceph 上名字和取值完全不同，写成 PVC 上的散字段既没法校验也无法迁移。抽成 `VolumeAttributesClass` 之后，它就成了和 StorageClass 同构的集群级对象——运维定义档位，用户只写档位名，驱动负责翻译成真实参数。这也解释了为什么这个特性必须依赖 external-resizer：只有在 sidecar 里做，才能在不改 kubelet 和 CSI 规范的前提下完成「原地改属性」。
 

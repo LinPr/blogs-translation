@@ -17,7 +17,7 @@
 
 ## 导读
 
-2023 年 8 月 24 日，我们[通报了用于为软件包签名的 GPG 私钥和口令被无意共享](/blog/2023/08/24/grafana-security-update-gpg-signing-key-rotation/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)一事。按照最佳实践，我们立即在[完整的 GPG 公钥链](https://apt.grafana.com/gpg-full.key?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)上吊销了已暴露的证书，并签发了新的公钥。随后我们建议 `apt` 与 `yum` 仓库的用户更新受信任证书，以安全地继续使用我们的仓库。（全文分 6 个小节展开。）
+2023 年 8 月 24 日，我们[通报了用于为软件包签名的 GPG 私钥和口令被无意共享](https://grafana.com/blog/2023/08/24/grafana-security-update-gpg-signing-key-rotation/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)一事。按照最佳实践，我们立即在[完整的 GPG 公钥链](https://apt.grafana.com/gpg-full.key?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)上吊销了已暴露的证书，并签发了新的公钥。随后我们建议 `apt` 与 `yum` 仓库的用户更新受信任证书，以安全地继续使用我们的仓库。（全文分 6 个小节展开。）
 
 ---
 
@@ -27,7 +27,7 @@
 
 ## 摘要
 
-2023 年 8 月 24 日，我们用于为软件包签名的 [GPG 私钥与口令](/blog/2023/08/24/grafana-security-update-gpg-signing-key-rotation/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)在我们自己的 CI 日志中被暴露。在一次可复现构建（reproducible build）改造中，我们对 CI 服务如何处理密钥脱敏与子 shell 做了错误假设。
+2023 年 8 月 24 日，我们用于为软件包签名的 [GPG 私钥与口令](https://grafana.com/blog/2023/08/24/grafana-security-update-gpg-signing-key-rotation/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)在我们自己的 CI 日志中被暴露。在一次可复现构建（reproducible build）改造中，我们对 CI 服务如何处理密钥脱敏与子 shell 做了错误假设。
 
 不幸的是，密钥是以明文被记录到日志中的，因此我们启动了密钥轮换与包重签流程。在大量日志中，我们只发现另一次该密钥暴露的记录，时间是在它被发现之前的 8 月 1 日。
 
@@ -35,7 +35,7 @@
 
 签名密钥并不存放在 CI/CD 中；但对于某些流水线，我们目前确实需要密钥在构建期可用。在少数遗留的 CI 流水线里，我们仍会把签名密钥提供给构建用于签名。我们此前已在推进改造构建机制以移除这一依赖，但泄漏发生时，这项变更尚未推广到 Grafana 的构建中。
 
-需要澄清的是，密钥并非因任何形式的权限提升而暴露，第三方在任何时候都未获得访问权。我们也未在通过安全渠道分发的产物中发现任何异常 —— 包括我们的[下载页面](/grafana/download?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)、[apt 仓库](https://apt.grafana.com/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)和 [rpm 仓库](https://rpm.grafana.com/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)。我们相信构建是正确的，完整性始终得以保持。密钥泄漏是由内部流程发现的，且泄漏的密钥并不容易被发现，它只被写入少量日志文件。
+需要澄清的是，密钥并非因任何形式的权限提升而暴露，第三方在任何时候都未获得访问权。我们也未在通过安全渠道分发的产物中发现任何异常 —— 包括我们的[下载页面](https://grafana.com/grafana/download?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)、[apt 仓库](https://apt.grafana.com/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)和 [rpm 仓库](https://rpm.grafana.com/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)。我们相信构建是正确的，完整性始终得以保持。密钥泄漏是由内部流程发现的，且泄漏的密钥并不容易被发现，它只被写入少量日志文件。
 
 ## 影响
 
@@ -80,7 +80,7 @@
 
 ## 报告安全问题
 
-如果你认为发现了安全漏洞，请发送报告至 [security@grafana.com](mailto:security@grafana.com)。该邮箱可用于 Grafana Labs 全部开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)）。该地址仅接受漏洞报告。我们希望你能用我们的 PGP 公钥加密消息。密钥指纹为
+如果你认为发现了安全漏洞，请发送报告至 [security@grafana.com](mailto:security@grafana.com)。该邮箱可用于 Grafana Labs 全部开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](https://grafana.com/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)）。该地址仅接受漏洞报告。我们希望你能用我们的 PGP 公钥加密消息。密钥指纹为
 
 `225E 6A9B BB15 A37E 95EB 6312 C66A 51CC B44C 27E0`
 
@@ -88,9 +88,9 @@
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复方案与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复方案与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation&plcmt=in-text)。
 
 ---
 

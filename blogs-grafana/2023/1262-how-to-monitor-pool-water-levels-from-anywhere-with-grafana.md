@@ -23,11 +23,11 @@
 
 这可能是阳光和高温造成的。也可能发生在夜间温度下降而泳池仍在加热的时候——水温高于气温，导致水分蒸发。当水位降得太低，水泵就会开始吸进空气而不是水，从而很快把自己烧坏。替换大多数泳池泵的成本远超 1,000 美元，所以在水泵运行期间保持足够的水量是绝对必要的。
 
-Grafana Labs 是一家[远程优先的公司](/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)，所以我在家办公，这让我很容易留意泳池水位。我的日常习惯之一就是走到屋外查看泳池。你可以把它理解成在办公室上班时走去饮水机接水的家庭版。
+Grafana Labs 是一家[远程优先的公司](https://grafana.com/blog/2023/05/12/inside-grafana-labs-remote-first-is-relationship-first/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)，所以我在家办公，这让我很容易留意泳池水位。我的日常习惯之一就是走到屋外查看泳池。你可以把它理解成在办公室上班时走去饮水机接水的家庭版。
 
 不过，我最近参加了为期一周的线下入职培训（我的新岗位是高级解决方案工程师）。回到家时，我发现水泵正在运转，但里面没有水流通过。幸运的是，我觉得这应该就是当天才发生的，水泵没有受到任何损伤。但我意识到，必须在几周后全家出门度 10 天假之前想出某种解决方案。
 
-本文中，我将介绍我用一个机械装置、一个 IoT 设备、一个家庭气象站、一台 Raspberry Pi、[Prometheus](/oss/prometheus/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text) 与 [Grafana Cloud](/products/cloud/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)（含 Grafana Cloud Metrics 与 Grafana Cloud Logs）搭建的方案。跟我一起走一遍，学习如何随时随地监控你的泳池，并把数据在单一视图（single pane of glass）上可视化，以回答这些问题：
+本文中，我将介绍我用一个机械装置、一个 IoT 设备、一个家庭气象站、一台 Raspberry Pi、[Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text) 与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)（含 Grafana Cloud Metrics 与 Grafana Cloud Logs）搭建的方案。跟我一起走一遍，学习如何随时随地监控你的泳池，并把数据在单一视图（single pane of glass）上可视化，以回答这些问题：
 
 - 过去 24 小时里有多少加仑水被自动加进我的泳池？
 - 泳池是否被加到了期望的水位？
@@ -63,7 +63,7 @@ Grafana Labs 是一家[远程优先的公司](/blog/2023/05/12/inside-grafana-la
 LinkTap API -> Python Listener -> Grafana Cloud Logs <- Grafana
 ```
 
-我翻出一台积灰已久的旧 Raspberry Pi，[在上面部署了 Raspberry Pi OS](https://www.raspberrypi.com/documentation/)。我用 [Docker](https://docs.docker.com/engine/install/raspbian/) [安装了 Promtail](/docs/loki/latest/clients/promtail/installation/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text) 与 [Prometheus](https://prometheus.io/docs/prometheus/latest/installation/)，并写了一个简短的 [Python 脚本](https://github.com/uvmskier/pythonListener/blob/main/webhook.py)充当接收事件的 listener。我还希望服务在意外重启后能自动起来，所以用 [systemd](https://linuxhandbook.com/create-systemd-services/) 给它创建了一个 [service](https://github.com/uvmskier/pythonListener/blob/main/python-listener.service)。
+我翻出一台积灰已久的旧 Raspberry Pi，[在上面部署了 Raspberry Pi OS](https://www.raspberrypi.com/documentation/)。我用 [Docker](https://docs.docker.com/engine/install/raspbian/) [安装了 Promtail](https://grafana.com/docs/loki/latest/clients/promtail/installation/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text) 与 [Prometheus](https://prometheus.io/docs/prometheus/latest/installation/)，并写了一个简短的 [Python 脚本](https://github.com/uvmskier/pythonListener/blob/main/webhook.py)充当接收事件的 listener。我还希望服务在意外重启后能自动起来，所以用 [systemd](https://linuxhandbook.com/create-systemd-services/) 给它创建了一个 [service](https://github.com/uvmskier/pythonListener/blob/main/python-listener.service)。
 
 接下来，我把 Promtail 与 Prometheus 连接到 Grafana Cloud，这样日志数据与指标就都进到 Grafana 里了。不过原始日志数据可没有时序图那么有意思。把数据弄进 Grafana 的整个意义，就在于能有一个可视化呈现！我不得不向 Grafana Labs 的同事们请教，弄清楚如何使用 unwrap 函数把指标从日志里分离出来，从而展示成时间序列：
 
@@ -79,7 +79,7 @@ sum(sum_over_time({filename="/home/brian/python-scripts/logs/linktapEvents.log"}
 
 我还用 Prometheus 的 [BlackBox exporter](https://www.opsramp.com/guides/prometheus-monitoring/prometheus-blackbox-exporter/)创建了一个探针，用来监控我的 Python Listener 状态，并把它加到了仪表盘上。这样我就能知道 Python Listener 是不是出了问题。
 
-这些就位之后，又引出了其他问题：如果某天没往泳池里加水，是因为下雨了吗？以及，我怎么知道气温是否变冷，从而能解释低温造成的水分流失？为了解决这些问题，在同事们的推荐下，我安装了一个 [Tempest 气象站](https://weatherflow.com/tempest-home-weather-system/)。我用 Docker 跑起了在 GitHub 上找到的一个 [exporter](https://github.com/nalbury/tempest-exporter)，把数据导出到 Prometheus，随后由 Prometheus 将指标数据远程写入 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)——它由 Grafana Mimir 驱动。
+这些就位之后，又引出了其他问题：如果某天没往泳池里加水，是因为下雨了吗？以及，我怎么知道气温是否变冷，从而能解释低温造成的水分流失？为了解决这些问题，在同事们的推荐下，我安装了一个 [Tempest 气象站](https://weatherflow.com/tempest-home-weather-system/)。我用 Docker 跑起了在 GitHub 上找到的一个 [exporter](https://github.com/nalbury/tempest-exporter)，把数据导出到 Prometheus，随后由 Prometheus 将指标数据远程写入 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=how-to-monitor-pool-water-levels-from-anywhere-with-grafana&plcmt=in-text)——它由 Grafana Mimir 驱动。
 
 ```
 `Tempest -> Tempest Cloud <- Tempest Exporter <- Prometheus -> Grafana Cloud Metrics`

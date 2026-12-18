@@ -308,7 +308,7 @@ WHERE active AND database = 'default' AND `table` = 'lineitem_base_tbl_1part';
 
 结果相当醒目。现在我们钻到引擎盖下面，理解 ClickHouse 为什么会这样表现。
 
-{{< figure src="/images/posts/clickhouse/blog-0895-updates-in-clickhouse-3-benchmarks/01-flow.svg" caption="两条路的分界线：改动覆盖面小、频率高时 patch part 更划算；覆盖面大时经典 mutation 一次重写反而更干净。" >}}
+![两条路的分界线：改动覆盖面小、频率高时 patch part 更划算；覆盖面大时经典 mutation 一次重写反而更干净。](/images/posts/clickhouse/blog-0895-updates-in-clickhouse-3-benchmarks/01-flow.svg)
 
 ## 深入分析：结果为什么长这样
 
@@ -361,7 +361,7 @@ WHERE l_commitdate = '1996-02-01' AND l_quantity = 1;
 
 > **lightweight update 是为频繁、小范围的改动设计的（大约 ≤ 表的 10%）**。
 >
-> 当你希望更新几乎即时呈现、并且几乎不带来[更新后最坏情况](/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)查询慢化时，就用它。
+> 当你希望更新几乎即时呈现、并且几乎不带来[更新后最坏情况](https://clickhouse.com/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)查询慢化时，就用它。
 
 lightweight update 在**小而频繁的更正**上表现最好，比如每次只更新表里几个百分点。
 
@@ -405,13 +405,13 @@ lightweight update 在**小而频繁的更正**上表现最好，比如每次只
 
 ### patch-on-read 的两种模式：快速与 join 回落
 
-我们[前面](/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)看到，在我们的数据集里，当 patch part 通过 **[快速 merge 模式](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#fast-source-part-matching-via-index)的 patch-on-read** 应用——也就是原始源 part 仍然存在时——慢化范围是 **8% 到 21%**，**平均 15.3%**。
+我们[前面](https://clickhouse.com/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)看到，在我们的数据集里，当 patch part 通过 **[快速 merge 模式](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#fast-source-part-matching-via-index)的 patch-on-read** 应用——也就是原始源 part 仍然存在时——慢化范围是 **8% 到 21%**，**平均 15.3%**。
 
 如[第 2 部分](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates)所解释，多数情况下 **patch 的源 part 仍然存在**，无论 patch 最终被下一次后台 merge 物化，还是在 merge 之前被查询通过 patch-on-read **在内存中**应用。
 
 少数情况下会出现一次**良性的时序重叠**：patch part 是针对 **UPDATE 开始时源 part 的[快照](https://clickhouse.com/blog/clickhouse-release-25-06#single-snapshot-for-select)** 创建的，但如果那些 part 在 patch 写入期间**被并发合并**，patch 现在指向的源 part 就已经不再活跃（对快速 merge 模式的 patch-on-read 而言）。
 
-这时 ClickHouse 会**自动回落**到 **[较慢的 join 模式](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#patch-application-via-join-on-block-based-system-columns)的 patch-on-read**——正如我们[前面](/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)所见，它有更高的开销：在我们基准里是 **39% 到 121%**，平均 **68%**。这个模式会在 patch 与合并后数据之间做一次**内存 join**。
+这时 ClickHouse 会**自动回落**到 **[较慢的 join 模式](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#patch-application-via-join-on-block-based-system-columns)的 patch-on-read**——正如我们[前面](https://clickhouse.com/blog/updates-in-clickhouse-3-benchmarks#worst-case-post-update-query-time--bulk-updates)所见，它有更高的开销：在我们基准里是 **39% 到 121%**，平均 **68%**。这个模式会在 patch 与合并后数据之间做一次**内存 join**。
 
 > **我们如何测量——较慢的 join 模式 patch-on-read**
 > 为了显式测量这个场景，我们用[禁用 `apply_patches_on_merge`](https://github.com/ClickHouse/examples/blob/71456ae42e3bd75d23b41f5636fa7e593b941b16/blog-examples/clickhouse-fast-updates/multi-row-updates/run_updates_sequential.sh#L121) 的方式，[强制对表的单一数据 part 做一次自合并](https://github.com/ClickHouse/examples/blob/71456ae42e3bd75d23b41f5636fa7e593b941b16/blog-examples/clickhouse-fast-updates/multi-row-updates/run_updates_sequential.sh#L126)。这次合并用新名字重写了该 part，使 patch 的[源索引](https://clickhouse.com/blog/updates-in-clickhouse-2-sql-style-updates#patch-part-indexes)失效，从而在查询时触发较慢的 join 模式回落。

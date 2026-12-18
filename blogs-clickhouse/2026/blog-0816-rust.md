@@ -68,7 +68,7 @@ ClickHouse 方言下的一条 SQL 查询示例：
 
 这正是 Rust 日益流行最能发挥作用的地方。最近 Databricks 用 Rust 创建了 [Delta Lake 的官方库](https://github.com/delta-io/delta-kernel-rs)，我们用了它，替换掉原来的 C++ 代码。可以看 Databricks 软件工程师 Oussama Saoudi 在我们 release call 上的[分享](https://www.youtube.com/live/1XnA9_s5YOM?si=YIgOs84TiP9RmfvC&t=2115)。我们还顺带为所有人提升了这个库的质量：我们找到一个 bug 并[修掉了](https://github.com/delta-io/delta-kernel-rs/pull/656)，还[加了一个特性](https://github.com/delta-io/delta-kernel-rs/pull/659)。这是[把 Rust 集成进 ClickHouse 最复杂、也最真实的一次](https://github.com/ClickHouse/ClickHouse/pull/74884)。那就来看看我们不得不解决哪些问题……
 
-{{< figure src="/images/posts/clickhouse/blog-0816-rust/01-flow.svg" caption="四个组件依次落地：每个都比前一个更深入构建系统，暴露出的问题类型也逐级上升——从「能不能编译链接」到「能不能在多租户服务里安全运行」。">}}
+![四个组件依次落地：每个都比前一个更深入构建系统，暴露出的问题类型也逐级上升——从「能不能编译链接」到「能不能在多租户服务里安全运行」。](/images/posts/clickhouse/blog-0816-rust/01-flow.svg)
 
 ## 问题
 

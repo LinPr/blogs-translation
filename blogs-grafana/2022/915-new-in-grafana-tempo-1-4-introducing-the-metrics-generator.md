@@ -25,11 +25,11 @@ Tempo 1.4 最值得关注的变化不是修了几个 bug，而是它开始「一
 
 我们正在把 metrics generator 服务逐步推向自家的 Grafana Cloud 产品，并且正在寻找希望提前试用的 Grafana Cloud Traces 客户。如果你感兴趣，可以[发邮件给我们的支持团队](mailto:support@grafana.com)了解详情。
 
-最新版本 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 带来的新功能、更新与 bug 修复，也同样出现在 [Grafana Enterprise Traces](/docs/enterprise-traces/latest/?pg=blog&plcmt=body-txt)（GET）1.3 中——这是我们自托管、[企业就绪版 Tempo](/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=new-in-grafana-tempo-1-4-introducing-the-metrics-generator&plcmt=in-text) 的最新版本。
+最新版本 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 带来的新功能、更新与 bug 修复，也同样出现在 [Grafana Enterprise Traces](https://grafana.com/docs/enterprise-traces/latest/?pg=blog&plcmt=body-txt)（GET）1.3 中——这是我们自托管、[企业就绪版 Tempo](https://grafana.com/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=new-in-grafana-tempo-1-4-introducing-the-metrics-generator&plcmt=in-text) 的最新版本。
 
 如果你想钻研细节，随时可以翻阅 [v1.4 changelog](https://github.com/grafana/tempo/releases/tag/v1.4.0)。如果 changelog 太长，这篇文章会覆盖其中的重点。
 
-你也可以观看我们的「[Getting started with tracing and Grafana Tempo](/go/webinar/getting-started-with-tracing-and-grafana-tempo-amer/?pg=blog&plcmt=body-txt)」网络研讨会，了解如何部署并扩展 Grafana Tempo，该视频可按需回看。
+你也可以观看我们的「[Getting started with tracing and Grafana Tempo](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo-amer/?pg=blog&plcmt=body-txt)」网络研讨会，了解如何部署并扩展 Grafana Tempo，该视频可按需回看。
 
 ## Grafana Tempo 1.4 中 metrics generator 的工作原理
 
@@ -37,14 +37,13 @@ metrics generator 是一个新的可选组件，它消费 span 并生成指标�
 
 下图是这条新增的旁路：trace 写入路径不变，指标从 generator 出发走 remote write 落到 Prometheus 兼容后端。
 
-{{< figure src="/images/posts/grafana/915-new-in-grafana-tempo-1-4-introducing-the-metrics-generator/01-metrics-generator-flow.svg"
-    caption="metrics generator 位于写入链路一侧：distributor 按 trace id 把 span 分发给 generator，生成的 RED 指标与 service graph 指标通过 Prometheus remote write 落到后端，同时把 exemplar 写回存储。" >}}
+![metrics generator 位于写入链路一侧：distributor 按 trace id 把 span 分发给 generator，生成的 RED 指标与 service graph 指标通过 Prometheus remote write 落到后端，同时把 exemplar 写回存储。](/images/posts/grafana/915-new-in-grafana-tempo-1-4-introducing-the-metrics-generator/01-metrics-generator-flow.svg)
 
 > 💡 **译注**：为什么要在 Tempo 里做「traces 转 metrics」？因为两者的成本结构完全不同：trace 数据量大、保留期短、按查询扫描；指标数据量小、可长期保留、聚合查询极快。把 span 在写入时折算成 RED 指标（Rate、Error、Duration），就把「按服务看整体健康度」这类高频查询从昂贵的 trace 扫描里挪了出来。exemplar 则是反向的一根线——指标点上挂一个 trace ID，用户从指标异常直接跳到那条具体的 trace，这才是这套设计真正的闭环。
 
-metrics generator 会创建一批新指标，用于跟踪 span 的耗时、计数，甚至会跟踪跨进程调用以生成 service graph 指标。你可以翻阅我们的[服务端指标文档](/docs/tempo/latest/server_side_metrics/?pg=blog&plcmt=body-txt)，或者直接看看我们自己的 [Heds Simons](/author/heds_simons/?pg=blog&plcmt=body-txt) 完全用新的 Tempo metrics generator 做出来的这块 dashboard。
+metrics generator 会创建一批新指标，用于跟踪 span 的耗时、计数，甚至会跟踪跨进程调用以生成 service graph 指标。你可以翻阅我们的[服务端指标文档](https://grafana.com/docs/tempo/latest/server_side_metrics/?pg=blog&plcmt=body-txt)，或者直接看看我们自己的 [Heds Simons](https://grafana.com/author/heds_simons/?pg=blog&plcmt=body-txt) 完全用新的 Tempo metrics generator 做出来的这块 dashboard。
 
-Grafana 还以 beta 形式支持用 Tempo [生成的指标](/docs/tempo/latest/server_side_metrics/service_graphs/?pg=blog&plcmt=body-txt)来构建依赖图。
+Grafana 还以 beta 形式支持用 Tempo [生成的指标](https://grafana.com/docs/tempo/latest/server_side_metrics/service_graphs/?pg=blog&plcmt=body-txt)来构建依赖图。
 
 这些新指标可能最棒的一点是：Tempo 还会把 exemplar 写入存储后端。这样一来，无需对现有插桩做任何改动，就能从指标跳到 trace。你只需要把 traces 发给 Tempo，剩下的它来做。
 
@@ -98,7 +97,7 @@ Happy tracing！
 
 如果你对更多 Tempo 新闻或搜索进展感兴趣，欢迎加入 Grafana Labs 社区 Slack 的 #tempo 频道，在[论坛](https://community.grafana.com/c/grafana-tempo/40?pg=new-in-grafana-tempo-1-4-introducing-the-metrics-generator&plcmt=in-text)里提问，在 [Twitter](https://twitter.com/actually_chores) 上找我们，或者参加我们的[月度社区电话会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时候见！
 
-*上手 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 最简单的途径是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，我们的永久免费套餐现在包含 50GB traces、50GB logs 和 10K series 的 metrics。你可以[免费注册](/signup/cloud/connect-account/?pg=blog&plcmt=body-txt)。*
+*上手 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 最简单的途径是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，我们的永久免费套餐现在包含 50GB traces、50GB logs 和 10K series 的 metrics。你可以[免费注册](https://grafana.com/signup/cloud/connect-account/?pg=blog&plcmt=body-txt)。*
 
 ## 总结
 

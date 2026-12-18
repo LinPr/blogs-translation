@@ -23,37 +23,37 @@
 
 今年秋天，准备好把你的心留在旧金山。
 
-[ObservabilityCON 2026](/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，我们的旗舰可观测性大会，现已正式开放注册——活动将于 10 月 19 日至 21 日在旧金山 Pier 27 举行。
+[ObservabilityCON 2026](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，我们的旗舰可观测性大会，现已正式开放注册——活动将于 10 月 19 日至 21 日在旧金山 Pier 27 举行。
 
 无论你是在本地环境里构建，还是在生产中运营 agentic 工作流，ObservabilityCON 都把最新的创新、思想领袖与专家聚在一起，帮助你和你的 agent 穿越飞速演进的 AI 时代。
 
 从互动演示与动手 workshop 中学到技巧与诀窍，并获得可落地的建议来推进你的可观测性策略。
 
-你现在就可以[注册](/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)锁定早鸟价——标准票价的五折。数量有限，票会很快售完，今天就订下你的位置！
+你现在就可以[注册](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)锁定早鸟价——标准票价的五折。数量有限，票会很快售完，今天就订下你的位置！
 
-[注册 ObservabilityCON 2026](/events/observabilitycon/2026/)
+[注册 ObservabilityCON 2026](https://grafana.com/events/observabilitycon/2026/)
 
 ## ObservabilityCON 2026 上会发生什么
 
-我们提前放出一份排满的[议程](/events/observabilitycon/2026/agenda/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)预告。我们对准备的一切都很兴奋——不久还会公布更多演讲。下面仔细看看。
+我们提前放出一份排满的[议程](https://grafana.com/events/observabilitycon/2026/agenda/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)预告。我们对准备的一切都很兴奋——不久还会公布更多演讲。下面仔细看看。
 
 ### 动手 workshop
 
 更喜欢边做边学？我们为你想到了。
 
-ObservabilityCON 2026 将于 10 月 19 日以一系列[动手 workshop](/events/observabilitycon/2026/workshops/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)开场，让你第一手体验如何观测、治理与改进生产环境中的 AI 系统，如何用 Alloy 构建遥测流水线等等。Grafana Labs 专家将带领这些互动且深入的课程，包括：
+ObservabilityCON 2026 将于 10 月 19 日以一系列[动手 workshop](https://grafana.com/events/observabilitycon/2026/workshops/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)开场，让你第一手体验如何观测、治理与改进生产环境中的 AI 系统，如何用 Alloy 构建遥测流水线等等。Grafana Labs 专家将带领这些互动且深入的课程，包括：
 
-- **[AI 时代的可观测性入门](/events/observabilitycon/2026/workshops/intro-to-observability-ai-era?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场）
-- **[进阶 Grafana：从 dashboard 到 AI 指挥中心](/events/observabilitycon/2026/workshops/advanced-grafana-dashboard-to-ai-command-center?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
-- **[Grafana Cloud 中 AI assistant 高阶用户指南](/events/observabilitycon/2026/workshops/power-users-guide-ai-grafana-assistant?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
-- **[用 Grafana Cloud 与 AWS 为生产级 agentic 应用加埋点并观测](/events/observabilitycon/2026/workshops/instrument-observe-agentic-apps-grafana-cloud-aws?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
-- **[用 Grafana Alloy 构建遥测流水线](/events/observabilitycon/2026/workshops/building-telemetry-pipelines-grafana-alloy?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（下午场）
+- **[AI 时代的可观测性入门](https://grafana.com/events/observabilitycon/2026/workshops/intro-to-observability-ai-era?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场）
+- **[进阶 Grafana：从 dashboard 到 AI 指挥中心](https://grafana.com/events/observabilitycon/2026/workshops/advanced-grafana-dashboard-to-ai-command-center?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
+- **[Grafana Cloud 中 AI assistant 高阶用户指南](https://grafana.com/events/observabilitycon/2026/workshops/power-users-guide-ai-grafana-assistant?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
+- **[用 Grafana Cloud 与 AWS 为生产级 agentic 应用加埋点并观测](https://grafana.com/events/observabilitycon/2026/workshops/instrument-observe-agentic-apps-grafana-cloud-aws?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（上午场与下午场）
+- **[用 Grafana Alloy 构建遥测流水线](https://grafana.com/events/observabilitycon/2026/workshops/building-telemetry-pipelines-grafana-alloy?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**（下午场）
 
 Workshop 将在 Hyatt Centric Fisherman's Wharf 举行，距主会场约一英里。参加 workshop 需要单独购票，且只能与完整大会门票一起购买。你最多可注册两场 workshop（一场上午场、一场下午场）。名额有限，请趁还没报满时把 workshop 加入你的注册。
 
 ### 开幕主题演讲
 
-欢迎与 Grafana Labs CEO/联合创始人 Raj Dutt、CTO Tom Wilkie 以及工程团队成员一起参加 [ObservabilityCON 2026 的开幕](/events/observabilitycon/2026/agenda/opening-keynote?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，他们将分享"用于可观测性的 AI"、"面向 AI 的可观测性"以及面向所有人的解决方案。
+欢迎与 Grafana Labs CEO/联合创始人 Raj Dutt、CTO Tom Wilkie 以及工程团队成员一起参加 [ObservabilityCON 2026 的开幕](https://grafana.com/events/observabilitycon/2026/agenda/opening-keynote?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，他们将分享"用于可观测性的 AI"、"面向 AI 的可观测性"以及面向所有人的解决方案。
 
 ### 技术专场与用户成功故事
 
@@ -61,12 +61,12 @@ Workshop 将在 Hyatt Centric Fisherman's Wharf 举行，距主会场约一英�
 
 在周二与周三两天，专场围绕定义 AI 时代可观测性的几个主题聚集，包括：
 
-- **[任何 agent，任何地方：Grafana Cloud 是开放的 agentic 可观测性平台](/events/observabilitycon/2026/agenda/any-agent-anywhere-open-agentic-observability-platform?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：看任何 agent——无论是 Grafana Assistant、Cursor 或 Claude Code 这样的第三方工具，还是自研的——如何与 Grafana Cloud 交互，帮助分诊、排查，或推进你的业务需求。
-- **[为什么可观测性是信任你 AI agent 的关键](/events/observabilitycon/2026/agenda/open-the-black-box-why-observability-is-the-key-to-trusting-your-AI-agents?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：向黑盒 agent 说再见。Grafana Cloud 让 agent 会话成为一种新的遥测信号——与 metrics、logs、traces 与 profiles 相关联——帮助你理解 agent 不只是"是否在工作"，还有它是如何以及为何工作。
-- **[新的 Grafana Cloud IRM：给人也给 agent 的一幅完整画面](/events/observabilitycon/2026/agenda/grafana-cloud-irm-humans-and-agents?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：近距离了解 Grafana Cloud 如何简化事件响应与管理，使事故从上下文开始、复盘自己写出来、每次事故都让下一次更快解决。
-- **[用全栈可观测性把业务影响映射到根因](/events/observabilitycon/2026/agenda/map-business-impact-to-root-cause-with-full-stack-observability?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：了解 Grafana Cloud 如何借助一套围绕 OpenTelemetry 标准构建的端到端 playbook，快速把你业务侧看到的东西与系统正在做的事连接起来。
+- **[任何 agent，任何地方：Grafana Cloud 是开放的 agentic 可观测性平台](https://grafana.com/events/observabilitycon/2026/agenda/any-agent-anywhere-open-agentic-observability-platform?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：看任何 agent——无论是 Grafana Assistant、Cursor 或 Claude Code 这样的第三方工具，还是自研的——如何与 Grafana Cloud 交互，帮助分诊、排查，或推进你的业务需求。
+- **[为什么可观测性是信任你 AI agent 的关键](https://grafana.com/events/observabilitycon/2026/agenda/open-the-black-box-why-observability-is-the-key-to-trusting-your-AI-agents?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：向黑盒 agent 说再见。Grafana Cloud 让 agent 会话成为一种新的遥测信号——与 metrics、logs、traces 与 profiles 相关联——帮助你理解 agent 不只是"是否在工作"，还有它是如何以及为何工作。
+- **[新的 Grafana Cloud IRM：给人也给 agent 的一幅完整画面](https://grafana.com/events/observabilitycon/2026/agenda/grafana-cloud-irm-humans-and-agents?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：近距离了解 Grafana Cloud 如何简化事件响应与管理，使事故从上下文开始、复盘自己写出来、每次事故都让下一次更快解决。
+- **[用全栈可观测性把业务影响映射到根因](https://grafana.com/events/observabilitycon/2026/agenda/map-business-impact-to-root-cause-with-full-stack-observability?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：了解 Grafana Cloud 如何借助一套围绕 OpenTelemetry 标准构建的端到端 playbook，快速把你业务侧看到的东西与系统正在做的事连接起来。
 
-更多关于各专场的信息见我们的[议程](/events/observabilitycon/2026/agenda/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)——内容充满可带回团队的实操干货——请持续回来看，我们会继续加入更多技术演讲与成功故事。
+更多关于各专场的信息见我们的[议程](https://grafana.com/events/observabilitycon/2026/agenda/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)——内容充满可带回团队的实操干货——请持续回来看，我们会继续加入更多技术演讲与成功故事。
 
 ### 社交机会、互动演示以及更多
 
@@ -82,14 +82,14 @@ Workshop 将在 Hyatt Centric Fisherman's Wharf 举行，距主会场约一英�
 
 别担心：我们会把 ObservabilityCON 带到世界各地。
 
-[ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text) 今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。这个为期一天的活动包含技术深度讲解、动手 AI 演示以及一个 Ask the Experts 展台。
+[ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text) 今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。这个为期一天的活动包含技术深度讲解、动手 AI 演示以及一个 Ask the Experts 展台。
 
 以下是今年各站的日期：
 
-- **[圣保罗](/events/observabilitycon-on-the-road/sao-paulo?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 4 日（葡萄牙语演讲）
-- **[伦敦](/events/observabilitycon-on-the-road/london?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 5 日
-- **[马德里](/events/observabilitycon-on-the-road/madrid?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 24 日（西班牙语演讲）
-- **[班加罗尔](/events/observabilitycon-on-the-road/bengaluru?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：12 月 8 日
+- **[圣保罗](https://grafana.com/events/observabilitycon-on-the-road/sao-paulo?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 4 日（葡萄牙语演讲）
+- **[伦敦](https://grafana.com/events/observabilitycon-on-the-road/london?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 5 日
+- **[马德里](https://grafana.com/events/observabilitycon-on-the-road/madrid?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：11 月 24 日（西班牙语演讲）
+- **[班加罗尔](https://grafana.com/events/observabilitycon-on-the-road/bengaluru?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)**：12 月 8 日
 
 另外，我们很快还会把更多城市加入名单！
 
@@ -97,7 +97,7 @@ Workshop 将在 Hyatt Centric Fisherman's Wharf 举行，距主会场约一英�
 
 **ObservabilityCON 2026 是什么？**
 
-[ObservabilityCON 2026](/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text) 是 Grafana Labs 的旗舰可观测性大会，把最新的创新、思想领袖与专家聚在一起，帮助你和你的 agent 穿越飞速演进的 AI 时代。活动包含三天的技术专场、动手 workshop，以及大量与同行交流的机会。
+[ObservabilityCON 2026](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text) 是 Grafana Labs 的旗舰可观测性大会，把最新的创新、思想领袖与专家聚在一起，帮助你和你的 agent 穿越飞速演进的 AI 时代。活动包含三天的技术专场、动手 workshop，以及大量与同行交流的机会。
 
 **ObservabilityCON 2026 什么时候举行？**
 
@@ -109,15 +109,15 @@ ObservabilityCON 2026 于 10 月 19 日至 21 日举行。（[动手 workshop](e
 
 **我在哪里注册？**
 
-你可以在我们的网站上购票[注册](/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)。限时早鸟价可省 50%。
+你可以在我们的网站上购票[注册](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)。限时早鸟价可省 50%。
 
 **如果我去不了旧金山怎么办？**
 
-看看 [ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，这是活动的一日版，今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。
+看看 [ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)，这是活动的一日版，今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。
 
 **我在哪里可以了解更多关于 ObservabilityCON 2026 的信息？**
 
-你可以在活动[官网](/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)了解更多，并找到更多 [FAQ](/events/observabilitycon/2026/questions?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)。
+你可以在活动[官网](https://grafana.com/events/observabilitycon/2026/?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)了解更多，并找到更多 [FAQ](https://grafana.com/events/observabilitycon/2026/questions?pg=observabilitycon-2026-register-today-and-preview-this-year-s-agenda&plcmt=in-text)。
 
 下图示意大会结构与报名要点：
 

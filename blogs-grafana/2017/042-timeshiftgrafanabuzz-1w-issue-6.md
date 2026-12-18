@@ -21,11 +21,11 @@
 
 ---
 
-欢迎阅读新一期 timeShift！本周除了我们在网上搜罗到的好文章之外，还有两个新插件要公布，以及三个数据源插件的更新——它们将被归入我们的 [**80 个插件**](/plugins?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)清单。废话不多说，直接开始吧！
+欢迎阅读新一期 timeShift！本周除了我们在网上搜罗到的好文章之外，还有两个新插件要公布，以及三个数据源插件的更新——它们将被归入我们的 [**80 个插件**](https://grafana.com/plugins?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)清单。废话不多说，直接开始吧！
 
 #### 博客圈 —— [**Hawkular 数据源：为 Grafana 打造的全新查询界面**](http://www.hawkular.org/blog/2017/07/grafana-new-query-interface.html)
 
-Hawkular 的朋友们最近一直在给他们的 [Hawkular 数据源插件](/plugins/hawkular-datasource?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)做大更新。其中最显著的变化之一就是全新的查询界面！很值得读一读，看看他们在这个插件上投入了多少功夫。
+Hawkular 的朋友们最近一直在给他们的 [Hawkular 数据源插件](https://grafana.com/plugins/hawkular-datasource?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)做大更新。其中最显著的变化之一就是全新的查询界面！很值得读一读，看看他们在这个插件上投入了多少功夫。
 
 - [**借助 Docker 和 Grafana，毫不费力地从 Express 应用中取出指标**](https://medium.com/@chamerling/getting-metrics-from-your-express-app-without-effort-with-docker-and-grafana-ac8f6c42cbfb)：Christophe 写了一篇上手指南，讲怎么把 Express 应用的指标导出来。他把需要用到的各个部件都拆解了一遍，并给了一个非常简单的示例。虽然他提到这种过于简化的做法大概不该用于生产环境，但作为一份给应用搭监控的入门指引，它确实很好跟。
 - [**Collectd、Graphite 与 Grafana 的安装（第一部分）**](https://mnt-tech.fr/blog/installation-collectd-graphite-grafana-partie-1/)：这是一组即将连载的文章的第一篇，主题是搭起一套 Graphite 技术栈。本文深入讲 Collectd 的安装和各种配置项，第二、三部分会分别聚焦 Graphite 和 Grafana。
@@ -68,7 +68,7 @@ Hawkular 数据源插件有大更新——全新的 tag 查询语言，以及能
 
 下面这张图对比了 Zabbix 插件在 3.6.1 里同时支持的两种查询路径：
 
-{{< figure src="/images/posts/grafana/042-timeshiftgrafanabuzz-1w-issue-6/01-zabbix-query-paths.svg" caption="Zabbix 数据源的两条查询路径：路径 A 走 Zabbix server 的 API，路径 B 借 Grafana 4.3 内建的 MySQL 数据源直连 zabbix 库，少了 server 这一跳，但要自行承担 SQL 与历史表的取数逻辑。" >}}
+![Zabbix 数据源的两条查询路径：路径 A 走 Zabbix server 的 API，路径 B 借 Grafana 4.3 内建的 MySQL 数据源直连 zabbix 库，少了 server 这一跳，但要自行承担 SQL 与历史表的取数逻辑。](/images/posts/grafana/042-timeshiftgrafanabuzz-1w-issue-6/01-zabbix-query-paths.svg)
 
 > 💡 **译注**：Zabbix 直连数据库之所以值得单独拎出来说，是因为它把一条「必须经过 Zabbix server」的链路砍掉了一环。走 API 时，Grafana 的每一次面板刷新都会变成 Zabbix server 上的一次 `history.get` 调用，而 Zabbix server 本身是单进程的事件处理器——仪表盘开得越多、刷新越频繁，越容易和告警评估抢资源；此外 API 的参数模型受版本约束，插件得跟着 Zabbix 的版本做兼容。直连 MySQL 走的是另一条路：Grafana 用内建的 MySQL 数据源把面板查询翻译成 SQL，直接打 `history` / `history_uint` / `trends` 这些表。代价也很清楚——库里躺着的是原始行，聚合与去重逻辑得自己写，`consolidateBy` 这个新函数正是为这件事准备的；同时数据库账号、网络可达性、以及历史表的数据保留期（Zabbix 的 housekeeper 会定期删旧数据）都变成了你需要自己负责的部分。一句话：API 是省心的默认选项，直连是给大规模仪表盘留的后门。
 
@@ -98,7 +98,7 @@ Hawkular 数据源插件有大更新——全新的 tag 查询语言，以及能
 
 我们希望你能从这些周报里获得最大的价值，所以请不要吝惜反馈。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)发帖。帮我们把它做得更好。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_6&pg=timeshiftgrafanabuzz-1w-issue-6&plcmt=in-text)。
 
 ---
 

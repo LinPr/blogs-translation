@@ -95,8 +95,7 @@ Alternatively, you can write to the default kubeconfig:
 
 本地集群起来之后，Kubernetes 用户就可以调度带资源的 Pod，并通过 kubectl 调整这些 Pod。下面的演示视频展示了如何使用这个特性（原文嵌入的是 YouTube 视频 `1m2FOuB6Bh0`）。
 
-{{< figure src="/images/posts/kubernetes/514-in-place-pod-resize-alpha/01-resize-path.svg"
-    caption="原地调整的执行路径：kubectl patch 改的是 Pod spec（意图），kubelet 经 CRI 把新值下发给 containerd 落到 cgroup，实际生效值再经 CRI 查回写入 Pod status。" >}}
+![原地调整的执行路径：kubectl patch 改的是 Pod spec（意图），kubelet 经 CRI 把新值下发给 containerd 落到 cgroup，实际生效值再经 CRI 查回写入 Pod status。](/images/posts/kubernetes/514-in-place-pod-resize-alpha/01-resize-path.svg)
 
 ## 用例示例
 
@@ -114,7 +113,7 @@ Alternatively, you can write to the default kubeconfig:
 
 ## 已知问题
 
-该特性以 [Alpha 阶段](/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)进入 v1.27。以下是用户可能遇到的一些已知问题：
+该特性以 [Alpha 阶段](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)进入 v1.27。以下是用户可能遇到的一些已知问题：
 
 - containerd 低于 v1.6.9 的版本缺少该特性完整端到端运行所需的 CRI 支持。此时对 Pod 的 resize 会看起来*卡*在 `InProgress` 状态，并且即使新资源可能已经在运行中的容器上生效，Pod status 里的 `resources` 字段也永远不会更新。
 - Pod resize 可能与其他 Pod 更新发生竞态，导致 resize 的生效被延后。
@@ -151,14 +150,14 @@ Alternatively, you can write to the default kubeconfig:
 
 ### 面向应用开发者
 
-- [调整分配给容器的 CPU 与内存资源](/docs/tasks/configure-pod-container/resize-container-resources/)
-- [为容器与 Pod 分配内存资源](/docs/tasks/configure-pod-container/assign-memory-resource/)
-- [为容器与 Pod 分配 CPU 资源](/docs/tasks/configure-pod-container/assign-cpu-resource/)
+- [调整分配给容器的 CPU 与内存资源](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)
+- [为容器与 Pod 分配内存资源](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/)
+- [为容器与 Pod 分配 CPU 资源](https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/)
 
 ### 面向集群管理员
 
-- [为命名空间配置默认的内存 request 与 limit](/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/)
-- [为命名空间配置默认的 CPU request 与 limit](/docs/tasks/administer-cluster/manage-resources/cpu-default-namespace/)
+- [为命名空间配置默认的内存 request 与 limit](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/)
+- [为命名空间配置默认的 CPU request 与 limit](https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/cpu-default-namespace/)
 
 ## 总结
 

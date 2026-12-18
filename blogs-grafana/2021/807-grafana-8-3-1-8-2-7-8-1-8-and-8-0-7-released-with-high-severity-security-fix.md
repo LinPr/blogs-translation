@@ -26,29 +26,29 @@
 
 v8.3.1 发布，仅包含安全修复：
 
-- [下载 Grafana 8.3.1](/grafana/download/8.3.1/?pg=blog&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-8-3-1/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)
+- [下载 Grafana 8.3.1](https://grafana.com/grafana/download/8.3.1/?pg=blog&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-3-1/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)
 
 v8.2.7 发布，仅包含安全修复：
 
-- [下载 Grafana 8.2.7](/grafana/download/8.2.7/?pg=blog&plcmt=in-text)
+- [下载 Grafana 8.2.7](https://grafana.com/grafana/download/8.2.7/?pg=blog&plcmt=in-text)
 - [发布说明](https://github.com/grafana/grafana/blob/main/docs/sources/release-notes/release-notes-8-2-7.md)
 
 v8.1.8 发布，仅包含安全修复：
 
-- [下载 Grafana 8.1.8](/grafana/download/8.1.8/?pg=blog&plcmt=in-text)
+- [下载 Grafana 8.1.8](https://grafana.com/grafana/download/8.1.8/?pg=blog&plcmt=in-text)
 - [发布说明](https://github.com/grafana/grafana/blob/main/docs/sources/release-notes/release-notes-8-1-8.md)
 
 v8.0.7 发布，仅包含安全修复：
 
-- [下载 Grafana 8.0.7](/grafana/download/8.0.7/?pg=blog&plcmt=in-text)
+- [下载 Grafana 8.0.7](https://grafana.com/grafana/download/8.0.7/?pg=blog&plcmt=in-text)
 - [发布说明](https://github.com/grafana/grafana/blob/main/docs/sources/release-notes/release-notes-8-0-7.md)
 
 ## 目录遍历（[CVE-2021-43798](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-43798)）
 
 ### 概述
 
-2021-12-03，我们收到一份报告，称 Grafana 存在目录遍历漏洞，可被用来访问本地文件。我们已确认 v8.0.0-beta1 至 v8.3.0 受影响。得益于我们的纵深防御方案，[Grafana Cloud](/cloud/?pg=blog&plcmt=in-text) 在任何时刻都不曾受此漏洞影响。
+2021-12-03，我们收到一份报告，称 Grafana 存在目录遍历漏洞，可被用来访问本地文件。我们已确认 v8.0.0-beta1 至 v8.3.0 受影响。得益于我们的纵深防御方案，[Grafana Cloud](https://grafana.com/cloud/?pg=blog&plcmt=in-text) 在任何时刻都不曾受此漏洞影响。
 
 **存在漏洞的 URL 路径是：** <grafana\_host\_url>*/public/plugins/<"plugin-id">*，其中 *<"plugin-id">* 是任意已安装插件的插件 ID。
 
@@ -109,7 +109,7 @@ Grafana 8.0.0-beta1 至 8.3.0
 
 如果无法升级，在 Grafana 前面运行一个会规范化请求 PATH 的反向代理即可缓解该漏洞，例如 Envoy 中的 [normalize\_path](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/network/http_connection_manager/v3/http_connection_manager.proto#envoy-v3-api-field-extensions-filters-network-http-connection-manager-v3-httpconnectionmanager-normalize-path) 设置。
 
-得益于我们纵深防御的方案，[Grafana Cloud](/cloud/?pg=blog&plcmt=in-text) 实例没有受到该漏洞影响。
+得益于我们纵深防御的方案，[Grafana Cloud](https://grafana.com/cloud/?pg=blog&plcmt=in-text) 实例没有受到该漏洞影响。
 
 一如既往，我们与所有获授权提供 Grafana Pro 的云厂商保持了紧密协同。他们在 embargo 下提前获得了通知，并确认其产品在本公告发布时是安全的。按字母序，这适用于 Amazon Managed Grafana 与 Azure Managed Grafana。
 
@@ -130,13 +130,13 @@ Grafana 8.0.0-beta1 至 8.3.0
 
 ## 上报安全问题
 
-如果你认为自己发现了一个安全漏洞，请访问我们的[上报安全问题页面](/legal/report-a-security-issue/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请访问我们的[上报安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-8-3-1-8-2-7-8-1-8-and-8-0-7-released-with-high-severity-security-fix&plcmt=in-text)。
 
 ## 总结
 

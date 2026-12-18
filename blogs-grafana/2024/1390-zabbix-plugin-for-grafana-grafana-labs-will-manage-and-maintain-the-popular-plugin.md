@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana 的 Zabbix 插件](/grafana/plugins/alexanderzobnin-zabbix-app/?pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)让你能可视化来自 [Zabbix](https://www.zabbix.com/) 监控系统的数据，提供一种快速而强大的方式来创建 dashboard。我本人于 2015 年启动了这个项目，目标是给 Zabbix 用户带来更好的 dashboard 体验。
+[Grafana 的 Zabbix 插件](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/?pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)让你能可视化来自 [Zabbix](https://www.zabbix.com/) 监控系统的数据，提供一种快速而强大的方式来创建 dashboard。我本人于 2015 年启动了这个项目，目标是给 Zabbix 用户带来更好的 dashboard 体验。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -39,7 +39,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-现在，Zabbix 插件是最受欢迎的第三方 Grafana 插件之一，安装的活跃实例约 6 万个，也是最受欢迎的非核心数据源之一（事实上它排第二，仅次于 [simple-json-datasource](/grafana/plugins/grafana-simple-json-datasource/?tab=overview&pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)）。
+现在，Zabbix 插件是最受欢迎的第三方 Grafana 插件之一，安装的活跃实例约 6 万个，也是最受欢迎的非核心数据源之一（事实上它排第二，仅次于 [simple-json-datasource](https://grafana.com/grafana/plugins/grafana-simple-json-datasource/?tab=overview&pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)）。
 
 # 这对社区意味着什么？
 
@@ -71,7 +71,7 @@ Zabbix 插件仍将[开源](https://github.com/grafana/grafana-zabbix)并免费�
 
 > 💡 **译注**：Grafana 的「核心数据源」（core data sources）指随 Grafana 主程序一起发布、由 Grafana Labs 直接维护的那些（Prometheus、Loki、Tempo 等）；其余都算第三方插件，通过插件目录单独安装。插件被官方接管后仍以开源方式发布在 GitHub 上，这与「变成闭源商业功能」是两回事 —— 变化的是维护主体和长期投入，而不是许可协议。
 
-*想进一步了解 Zabbix 插件，可以看[插件概览页](/grafana/plugins/alexanderzobnin-zabbix-app/?tab=overview&pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)和 [GitHub 仓库](https://github.com/grafana/grafana-zabbix)。* *另外，如果你对 Grafana 的整体历史感兴趣，别错过我们的新纪录片* *[「The Story of Grafana」](/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)。*
+*想进一步了解 Zabbix 插件，可以看[插件概览页](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/?tab=overview&pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)和 [GitHub 仓库](https://github.com/grafana/grafana-zabbix)。* *另外，如果你对 Grafana 的整体历史感兴趣，别错过我们的新纪录片* *[「The Story of Grafana」](https://grafana.com/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=zabbix-plugin-for-grafana-grafana-labs-will-manage-and-maintain-the-popular-plugin&plcmt=in-text)。*
 
 ---
 

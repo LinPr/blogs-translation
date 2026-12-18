@@ -17,19 +17,19 @@
 
 ## 导读
 
-我们会持续在我们完全托管的可观测性平台 Grafana Cloud 中推出有用的更新和有趣的功能，它由开源 Grafana LGTM Stack 驱动（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责 metrics）。（全文分 8 个小节展开。）
+我们会持续在我们完全托管的可观测性平台 Grafana Cloud 中推出有用的更新和有趣的功能，它由开源 Grafana LGTM Stack 驱动（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责 metrics）。（全文分 8 个小节展开。）
 
 ---
 
-如果你错过了它们，下面是本月最棒的 Grafana Cloud 更新汇总。你也可以在我们的 [What's New in Grafana Cloud 文档](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt)中读到我们为 Grafana Cloud 添加的全部功能。
+如果你错过了它们，下面是本月最棒的 Grafana Cloud 更新汇总。你也可以在我们的 [What's New in Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt)中读到我们为 Grafana Cloud 添加的全部功能。
 
-如果你还不是 Grafana Cloud 用户，今天就来[注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号！你可以用我们慷慨的 Cloud Free 套餐免费试用这些功能（以及更多）。
+如果你还不是 Grafana Cloud 用户，今天就来[注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号！你可以用我们慷慨的 Cloud Free 套餐免费试用这些功能（以及更多）。
 
 ## 更简单地上手 Grafana Cloud：Grafana Assistant 现已公开预览
 
-在 Grafana Labs，我们[相信](/blog/2025/08/14/ai-in-observability-at-grafana-labs-making-observability-easy-and-accessible-for-everyone/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) AI 在可观测性中不只是一时的潮流。它将成为组织未来维持系统全面运转的不可或缺的一环。
+在 Grafana Labs，我们[相信](https://grafana.com/blog/2025/08/14/ai-in-observability-at-grafana-labs-making-observability-easy-and-accessible-for-everyone/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) AI 在可观测性中不只是一时的潮流。它将成为组织未来维持系统全面运转的不可或缺的一环。
 
-这个信念持续影响着我们打造的工具。比如本月，我们很高兴地分享：Grafana Assistant——Grafana Cloud 中一个 AI 驱动的 agent，帮你用自然语言更快地查询、构建和排障——现已[进入公开预览](/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
+这个信念持续影响着我们打造的工具。比如本月，我们很高兴地分享：Grafana Assistant——Grafana Cloud 中一个 AI 驱动的 agent，帮你用自然语言更快地查询、构建和排障——现已[进入公开预览](https://grafana.com/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
 
 Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这类常见工作流——同时始终把控制权留给你。它通过让你能够做下面这些事来减少琐务、提升生产力：
 
@@ -51,7 +51,7 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 有了 Grafana Cloud Synthetic Monitoring 中的 secrets management，你可以：
 
 - 创建 secret，并给它附加元数据，比如描述与标签。
-- 在 [k6 scripted](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6/?pg=blog&plcmt=body-txt) 与 [k6 browser](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6-browser/?pg=blog&plcmt=body-txt) 合成检查中按名字引用 secret。
+- 在 [k6 scripted](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6/?pg=blog&plcmt=body-txt) 与 [k6 browser](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/checks/k6-browser/?pg=blog&plcmt=body-txt) 合成检查中按名字引用 secret。
 - 重置与撤销 secret 值。
 
 目前创建、更新、删除 secret 的权限仅限 admin 用户。不过，任何有权限编辑 check 的人都可以使用 secret——前提是他们知道 secret 的名字。
@@ -60,13 +60,13 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 
 目前 secret 只能在 scripted 与 browser check 中访问，未来会支持更多 check 类型。
 
-想了解更多，请参考我们的[博客文章](/blog/2025/08/20/secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及我们的 [secrets management 文档](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=blog&plcmt=body-txt)。
+想了解更多，请参考我们的[博客文章](https://grafana.com/blog/2025/08/20/secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及我们的 [secrets management 文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=blog&plcmt=body-txt)。
 
 ## 为追踪数据带来 LLM 驱动的洞察：Grafana Cloud Traces 支持 MCP
 
 分布式追踪数据是一种独特而强大的可观测性信号，让你能理解服务之间如何交互、彼此关系如何。然而，有时把原始追踪数据变成可行动的洞察是困难的。
 
-为帮你克服这个挑战，我们在 [Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt)（我们完全托管的分布式追踪系统，由 [Grafana Tempo](/oss/tempo/?pg=grafana-cloud-updates-on-board-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 驱动）中[添加了对 Model Context Protocol（MCP）的直接支持](https://grafana.com/whats-new/2025-08-08-access-tracing-data-using-mcp-server-in-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
+为帮你克服这个挑战，我们在 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)（我们完全托管的分布式追踪系统，由 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=grafana-cloud-updates-on-board-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 驱动）中[添加了对 Model Context Protocol（MCP）的直接支持](https://grafana.com/whats-new/2025-08-08-access-tracing-data-using-mcp-server-in-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
 
 [MCP](https://modelcontextprotocol.io/overview) 是由 Anthropic 开发、被广泛采用的协议，它标准化了应用如何向大语言模型（LLM）提供上下文。通过把 MCP 与 Grafana Cloud Traces 集成，你现在可以利用 [Claude Code](https://www.anthropic.com/claude-code) 或 [Cursor](https://cursor.com/en) 这类 LLM 驱动的工具来分析你的追踪数据并从中获取价值。
 
@@ -76,13 +76,13 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 - **诊断与调查错误**：LLM 能帮你辨识并诊断系统中的错误。
 - **优化性能、降低延迟**：LLM 能帮你找出延迟的成因，并指导你的优化工作。
 
-为 Grafana Cloud Traces 配置 LLM agent 需要一个 Grafana Cloud API token 以及[相关配置](/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt)。该功能目前处于公开预览阶段。想了解更多，请看[这篇博客文章](/blog/2025/08/13/llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及[我们的技术文档](/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt)。
+为 Grafana Cloud Traces 配置 LLM agent 需要一个 Grafana Cloud API token 以及[相关配置](https://grafana.com/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt)。该功能目前处于公开预览阶段。想了解更多，请看[这篇博客文章](https://grafana.com/blog/2025/08/13/llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及[我们的技术文档](https://grafana.com/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt)。
 
 ## 安全地查询数据源：Tailscale 与 Grafana Cloud 集成
 
 我们知道用户想利用 Grafana Cloud 这类平台来可视化数据、获得有价值的洞察，同时又想让自己的数据源保持私有与安全。
 
-这正是我们推出 [Tailscale](https://tailscale.com/) 与 Grafana Cloud 之间新集成所要达成的目标。该集成现处于私有预览阶段，让你可以借助 [Private Data Source Connect](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)，直接从你的 Grafana Cloud stack 查询你 Tailscale 网络（即 [tailnet](https://tailscale.com/kb/1136/tailnet)）中的数据源。
+这正是我们推出 [Tailscale](https://tailscale.com/) 与 Grafana Cloud 之间新集成所要达成的目标。该集成现处于私有预览阶段，让你可以借助 [Private Data Source Connect](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)，直接从你的 Grafana Cloud stack 查询你 Tailscale 网络（即 [tailnet](https://tailscale.com/kb/1136/tailnet)）中的数据源。
 
 这个集成的关键好处包括：
 
@@ -90,15 +90,15 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 - **配置简化、运维开销降低**：用 Tailscale 做 Private Data Source Connect，是运行 PDC agent 之外更简单的选择。要连接 tailnet 上的数据源，你只需用 MagicDNS 输入该数据源的 tailnet 地址或机器名，并提供一个 Tailscale auth key。
 - **用 Grafana Cloud 扩展可观测性**：相比自建 stack，Grafana Cloud 提供先进的可观测性方案与更高的便利性。你可以从任何地方查询私有网络中的数据源，这对分布式团队与远程办公非常理想。
 
-想了解更多关于 Tailscale 与 Grafana Cloud 集成及其工作方式的信息，请访问[这篇博客文章](/blog/2025/07/24/securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及我们的 [Private Data Source Connect 文档](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)。
+想了解更多关于 Tailscale 与 Grafana Cloud 集成及其工作方式的信息，请访问[这篇博客文章](https://grafana.com/blog/2025/07/24/securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)以及我们的 [Private Data Source Connect 文档](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)。
 
 ## Frontend Observability 的开箱即用告警
 
-[Grafana Cloud Frontend Observability](/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 是我们托管的真实用户监控（RUM）服务，它能为 web 应用的最终用户体验提供即时、清晰、可行动的洞察。
+[Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 是我们托管的真实用户监控（RUM）服务，它能为 web 应用的最终用户体验提供即时、清晰、可行动的洞察。
 
 本月，为 Frontend Observability 配置告警的流程变得简单得多。
 
-借助现已[正式可用](https://grafana.com/whats-new/2025-07-22-frontend-observability-out-of-the-box-alerting/?pg=blog&plcmt=body-txt)的 Grafana Cloud Frontend Observability 开箱即用告警，我们迈出了第一步，帮你配置 [Grafana 托管的告警](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)，而你无需任何 Grafana Cloud 告警方面的经验。
+借助现已[正式可用](https://grafana.com/whats-new/2025-07-22-frontend-observability-out-of-the-box-alerting/?pg=blog&plcmt=body-txt)的 Grafana Cloud Frontend Observability 开箱即用告警，我们迈出了第一步，帮你配置 [Grafana 托管的告警](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)，而你无需任何 Grafana Cloud 告警方面的经验。
 
 用我们简单的工作流，你可以：
 
@@ -106,13 +106,13 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 - 更快地找到并排查问题，因为告警配置与规则是自动处理的。
 - 开发模板，帮你的前端应用扩大告警覆盖范围。
 
-你可以访问我们的 [Frontend Observability 文档](/docs/grafana-cloud/monitor-applications/frontend-observability/alerting/?pg=blog&plcmt=body-txt)了解更多。
+你可以访问我们的 [Frontend Observability 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/alerting/?pg=blog&plcmt=body-txt)了解更多。
 
 ## Grafana Cloud IRM 中增强的事件管理
 
 ### 沟通事件状态更新
 
-你现在可以在 [Grafana Cloud IRM](/blog/2025/03/11/oncall-management-incident-response-grafana-cloud-irm/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 的事件中[添加状态更新（Status updates）](https://grafana.com/whats-new/2025-07-23-communicate-incident-status-updates-with-grafana-irm/?pg=blog&plcmt=body-txt)，帮助你在事件期间让团队与干系人保持知情。
+你现在可以在 [Grafana Cloud IRM](https://grafana.com/blog/2025/03/11/oncall-management-incident-response-grafana-cloud-irm/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 的事件中[添加状态更新（Status updates）](https://grafana.com/whats-new/2025-07-23-communicate-incident-status-updates-with-grafana-irm/?pg=blog&plcmt=body-txt)，帮助你在事件期间让团队与干系人保持知情。
 
 状态更新是结构化消息，在整个事件生命周期中传达关键信息。无论你是在确认影响范围、升级给另一个团队，还是解决该问题，都可以用状态更新来以一致、高信号的方式跟踪与分享进展。
 
@@ -121,7 +121,7 @@ Assistant 简化了写 PromQL、LogQL 或 TraceQL 查询、创建 dashboard 这�
 - 用 `/grafana incident update add <content>` 从 Slack 发布一条新的状态更新。
 - 用 `/grafana incident update` 查看最新的状态更新。
 
-该功能现已正式可用。要开始使用，在 Grafana Cloud IRM 中打开任意事件，找到**活动时间线（activity timeline）**中的 **Status updates** 区块。想了解更多，请访问[我们的文档](/docs/grafana-cloud/alerting-and-irm/irm/use/incident-management/status-updates/?pg=blog&plcmt=body-txt)。
+该功能现已正式可用。要开始使用，在 Grafana Cloud IRM 中打开任意事件，找到**活动时间线（activity timeline）**中的 **Status updates** 区块。想了解更多，请访问[我们的文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/use/incident-management/status-updates/?pg=blog&plcmt=body-txt)。
 
 ### 全新的 incident webhook 体验
 
@@ -137,13 +137,13 @@ Grafana Cloud IRM 的出站 webhook（outgoing webhooks）[现已支持事件事
 
 旧的 Incident Outgoing Webhooks 应用与现有配置将继续工作。但我们建议迁移到共享的 IRM webhook 体验（现已正式可用），以利用最新特性并确保长期支持。
 
-在[我们的文档](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/webhooks/outgoing-webhooks/?pg=blog&plcmt=body-txt)中了解更多。
+在[我们的文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/webhooks/outgoing-webhooks/?pg=blog&plcmt=body-txt)中了解更多。
 
 ## Grafana Cloud k6 中的扩展与版本支持
 
-我们很高兴宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 中 k6 扩展的[正式可用](https://grafana.com/whats-new/2025-08-18-extensions-and-version-support-in-grafana-cloud-k6/?pg=grafana-cloud-updates-on-board-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。Grafana Cloud k6 是由 [Grafana k6](/docs/k6/latest/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 驱动的托管性能测试平台。
+我们很高兴宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 中 k6 扩展的[正式可用](https://grafana.com/whats-new/2025-08-18-extensions-and-version-support-in-grafana-cloud-k6/?pg=grafana-cloud-updates-on-board-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。Grafana Cloud k6 是由 [Grafana k6](https://grafana.com/docs/k6/latest/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text) 驱动的托管性能测试平台。
 
-[k6 扩展](/docs/k6/latest/extensions/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)是一种扩展 k6 核心功能的方式。对 k6 开源用户来说，他们可以编写自定义扩展，然后构建一个新的 k6 二进制来在本地使用。对 Grafana Cloud k6 用户来说，你可以在运行测试脚本时使用这些扩展的一个子集，而无需构建自定义 k6 二进制。
+[k6 扩展](https://grafana.com/docs/k6/latest/extensions/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)是一种扩展 k6 核心功能的方式。对 k6 开源用户来说，他们可以编写自定义扩展，然后构建一个新的 k6 二进制来在本地使用。对 Grafana Cloud k6 用户来说，你可以在运行测试脚本时使用这些扩展的一个子集，而无需构建自定义 k6 二进制。
 
 现在你可以无缝地在 Grafana Cloud 与 k6 CLI 两处使用扩展：
 
@@ -151,7 +151,7 @@ Grafana Cloud IRM 的出站 webhook（outgoing webhooks）[现已支持事件事
 - 云端执行：`k6 cloud run test.js`
 - 本地执行、流式输出测试结果：`k6 cloud run test.js --local-execution`
 
-想了解更多，请访问[我们的文档](/docs/grafana-cloud/testing/k6/author-run/use-k6-extensions/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
+想了解更多，请访问[我们的文档](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/use-k6-extensions/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
 
 ## Grafana Cloud 最新的 Enterprise 数据源与集成
 
@@ -159,17 +159,17 @@ Grafana Cloud IRM 的出站 webhook（outgoing webhooks）[现已支持事件事
 
 ### 用 Anthropic 集成监控 Claude 的用量与成本
 
-新的 [Anthropic integration for Grafana Cloud](/blog/2025/08/19/how-to-monitor-claude-usage-and-costs-introducing-the-anthropic-integration-for-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)让你能在 Grafana Cloud 内直接连接 [Anthropic Usage and Cost API](https://docs.anthropic.com/en/api/admin-api/usage-cost)。
+新的 [Anthropic integration for Grafana Cloud](https://grafana.com/blog/2025/08/19/how-to-monitor-claude-usage-and-costs-introducing-the-anthropic-integration-for-grafana-cloud/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)让你能在 Grafana Cloud 内直接连接 [Anthropic Usage and Cost API](https://docs.anthropic.com/en/api/admin-api/usage-cost)。
 
 通过利用 Anthropic——开发 Claude 大语言模型（LLM）的那家 AI 公司——的用量数据，这个新集成能在 Grafana Cloud 内提供关于你 Claude LLM 成本与性能的实时洞察。而借助预构建的 dashboard 与告警，你可以立刻开始可视化并基于 Claude 数据采取行动。
 
 ![Grafana Cloud 预构建 dashboard 截图，展示 Anthropic API 用量指标](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F3024x1726%2Fcca55f846c%2Fanthropic-usage-dashboard_1.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-想了解更多关于 Grafana Cloud 的 Anthropic 集成，请查看[我们的文档](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)。
+想了解更多关于 Grafana Cloud 的 Anthropic 集成，请查看[我们的文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-anthropic/?pg=blog&plcmt=body-txt)。
 
 ### 可视化 Jenkins 数据
 
-新的 [Jenkins Enterprise 数据源](/grafana/plugins/grafana-jenkins-datasource/?pg=blog&plcmt=body-txt)让你能在 Grafana Cloud 或 Grafana Enterprise 中查询并可视化 [Jenkins](https://www.jenkins.io/) 的指标。Jenkins 是一个开源自动化服务器，用于在持续集成（CI）与持续部署（CD）流水线中构建和部署项目。
+新的 [Jenkins Enterprise 数据源](https://grafana.com/grafana/plugins/grafana-jenkins-datasource/?pg=blog&plcmt=body-txt)让你能在 Grafana Cloud 或 Grafana Enterprise 中查询并可视化 [Jenkins](https://www.jenkins.io/) 的指标。Jenkins 是一个开源自动化服务器，用于在持续集成（CI）与持续部署（CD）流水线中构建和部署项目。
 
 这个数据源内置两个 dashboard，帮你快速开始可视化 Jenkins 数据：
 
@@ -178,9 +178,9 @@ Grafana Cloud IRM 的出站 webhook（outgoing webhooks）[现已支持事件事
 
 ![Grafana dashboard 截图，展示四张图：部署频率、变更前置时间、变更失败率、服务恢复时间，跨 30 天](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x901%2F5520ac54db%2Fjenkins-enterprise-data-source-dashboard.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-想了解更多关于 Jenkins Enterprise 数据源（目前处于公开预览阶段）的信息，请查看我们的[文档](/docs/plugins/grafana-jenkins-datasource/latest/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
+想了解更多关于 Jenkins Enterprise 数据源（目前处于公开预览阶段）的信息，请查看我们的[文档](https://grafana.com/docs/plugins/grafana-jenkins-datasource/latest/?pg=grafana-cloud-updates-onboard-teams-with-new-ai-powered-tooling-secrets-management-for-enhanced-security-and-more&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

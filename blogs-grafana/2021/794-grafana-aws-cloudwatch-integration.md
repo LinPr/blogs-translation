@@ -23,13 +23,13 @@
 
 在 Grafana Labs，我们一直在构建集成，让你不管选用哪些工具或软件，都能比以往更容易地观测自己的系统。
 
-今天我们要聊聊 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 里最新可用的集成：[AWS CloudWatch](/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text) 指标集成。它是我们第一个全托管集成，能让你简单地把数据接入 [Grafana](/oss/?pg=blog&plcmt=in-text) 并做可视化。
+今天我们要聊聊 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 里最新可用的集成：[AWS CloudWatch](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text) 指标集成。它是我们第一个全托管集成，能让你简单地把数据接入 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 并做可视化。
 
 ## AWS CloudWatch：插件与集成的区别
 
 AWS CloudWatch 是监控你在云上预置的资源、理解其用量、利用率和性能的强大工具。事实上，CloudWatch 是如此重要的 AWS 服务监控工具，以至于它早已是 Grafana 最受欢迎的核心数据源插件之一。
 
-有了 CloudWatch 集成，你现在只需点几下，就能快速轻松地把 AWS 指标导出到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)。
+有了 CloudWatch 集成，你现在只需点几下，就能快速轻松地把 AWS 指标导出到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)。
 
 要判断集成还是插件更贴合你的场景，关键是理解两者的差异：
 
@@ -39,8 +39,7 @@ AWS CloudWatch 是监控你在云上预置的资源、理解其用量、利用�
 
 下图对比两条查询路径的差异：
 
-{{< figure src="/images/posts/grafana/794-grafana-aws-cloudwatch-integration/01-plugin-vs-integration.svg"
-    caption="插件路径每次查询都回源 CloudWatch API 且不落数据；集成路径由开源 exporter 持续拉取并写入 Grafana Cloud 的 Prometheus 存储，之后的查询与告警都在本地完成。" >}}
+![插件路径每次查询都回源 CloudWatch API 且不落数据；集成路径由开源 exporter 持续拉取并写入 Grafana Cloud 的 Prometheus 存储，之后的查询与告警都在本地完成。](/images/posts/grafana/794-grafana-aws-cloudwatch-integration/01-plugin-vs-integration.svg)
 
 用 CloudWatch 指标集成，你不需要自己运行 [Grafana Agent](https://github.com/grafana/agent) 或某个特定 exporter。你只需通过 AWS 账号委派，授权 Grafana 去抓取你的 CloudWatch 指标。（这是什么、怎么设置，下面会讲！）除存储数据外，指标采集（抓取）也一并被接管，进一步降低运维复杂度。
 
@@ -98,9 +97,9 @@ S3 仪表盘让你监控对象存储桶，跟踪其大小、数据量和对象�
 
 我们认为这个最新集成会让监控 AWS 服务变得更简单，不必再担心额外的运维复杂度——而这一切只需几个简单步骤。
 
-更多细节，请查看我们的[文档](/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text)，或观看我们在 ObservabilityCON 2021 上关于 Grafana 30 多个集成的[分享](/go/observabilitycon/2021/metrics-solutions/?pg=blog&plcmt=in-text)，其中就包括 [AWS CloudWatch](/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text)、[Kubernetes](/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=grafana-aws-cloudwatch-integration&plcmt=in-text) 和 [Datadog](/solutions/datadog/visualize/?pg=grafana-aws-cloudwatch-integration&plcmt=in-text)。
+更多细节，请查看我们的[文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text)，或观看我们在 ObservabilityCON 2021 上关于 Grafana 30 多个集成的[分享](https://grafana.com/go/observabilitycon/2021/metrics-solutions/?pg=blog&plcmt=in-text)，其中就包括 [AWS CloudWatch](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-cloudwatch/?pg=blog&plcmt=in-text)、[Kubernetes](https://grafana.com/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=grafana-aws-cloudwatch-integration&plcmt=in-text) 和 [Datadog](https://grafana.com/solutions/datadog/visualize/?pg=grafana-aws-cloudwatch-integration&plcmt=in-text)。
 
-或者你也可以直接在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 里试一试 AWS CloudWatch 指标集成——这是上手指标、日志、链路和仪表盘最省事的方式。（想了解我们慷慨的永久免费额度和覆盖各种场景的方案，[现在就注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)！）
+或者你也可以直接在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 里试一试 AWS CloudWatch 指标集成——这是上手指标、日志、链路和仪表盘最省事的方式。（想了解我们慷慨的永久免费额度和覆盖各种场景的方案，[现在就注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)！）
 
 未来我们会继续增加更多 AWS CloudWatch 服务和数据类型。同时，欢迎到 Grafana 社区 Slack 的 #integrations 频道分享你的想法和反馈。
 

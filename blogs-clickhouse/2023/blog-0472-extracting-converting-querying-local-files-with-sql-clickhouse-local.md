@@ -30,7 +30,7 @@
 
 幸运的是，`clickhouse-local` 正是为此而生！名字里的「local」表示它面向的是用你笔记本或工作站本地的算力做数据分析。这篇博客会介绍 `clickhouse-local` 的能力，以及它如何提升数据科学家和工程师在这类场景下的效率。
 
-{{< figure src="/images/posts/clickhouse/blog-0472-extracting-converting-querying-local-files-with-sql-clickhouse-local/01-flow.svg" caption="clickhouse-local 的结构：输入侧全部通过表函数接入（本地文件、HTTP、S3、MySQL/Postgres），中间是与 server 同源的向量化引擎，输出侧可以是文件、管道或远端表——全程没有常驻服务进程。" >}}
+![clickhouse-local 的结构：输入侧全部通过表函数接入（本地文件、HTTP、S3、MySQL/Postgres），中间是与 server 同源的向量化引擎，输出侧可以是文件、管道或远端表——全程没有常驻服务进程。](/images/posts/clickhouse/blog-0472-extracting-converting-querying-local-files-with-sql-clickhouse-local/01-flow.svg)
 
 ## 安装
 

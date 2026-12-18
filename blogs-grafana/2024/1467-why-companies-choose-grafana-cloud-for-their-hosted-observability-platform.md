@@ -21,7 +21,7 @@
 
 ---
 
-但他们从迁移到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 以及与 Grafana Labs 合作中得到的远不止这些。「工程团队非常敏锐。他们是专家。这是最顶尖的那一批，」SailPoint 可观测性团队负责人 Omar Lopez 说。「这体现在产品本身，也体现在我们有问题或需要方案时得到的支持上。」
+但他们从迁移到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 以及与 Grafana Labs 合作中得到的远不止这些。「工程团队非常敏锐。他们是专家。这是最顶尖的那一批，」SailPoint 可观测性团队负责人 Omar Lopez 说。「这体现在产品本身，也体现在我们有问题或需要方案时得到的支持上。」
 
 Kushki 的 IT 架构经理 Javier Valencia 在把公司现有的可观测性平台迁到 Grafana Cloud 时，感受到了同等程度的支持。「有了 Grafana Cloud，我们有一个在整过程中帮助我们的供应商，」Valencia 说。「这是双赢。」
 
@@ -33,17 +33,17 @@ Kushki 的 IT 架构经理 Javier Valencia 在把公司现有的可观测性平�
 
 「我们有一个工具看技术问题，另一个工具看业务问题，而它们又都和我们做可视化的工具分开，」Valencia 说。「所以我们最主要的目标，是找到一个能让我们完整看清系统的单一工具。我们还想更好地理解一笔交易为什么没成功 —— 是技术原因？业务原因？还是开发团队的某个改动？」
 
-借助 Grafana Cloud 超过 100 个数据源插件的广泛网络，Kushki 无缝集成了来自 [MongoDB](/solutions/mongodb/monitor/?pg=blog&plcmt=body-txt)、[Prometheus](/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt)、[AWS XRay](/grafana/plugins/grafana-x-ray-datasource/?pg=why-companies-choose-grafana-cloud-for-their-hosted-observability-platform&plcmt=in-text) 与 [Amazon CloudWatch](/docs/grafana/latest/datasources/aws-cloudwatch/?pg=blog&plcmt=body-txt) 的数据，构建成一个统一的监控方案。
+借助 Grafana Cloud 超过 100 个数据源插件的广泛网络，Kushki 无缝集成了来自 [MongoDB](https://grafana.com/solutions/mongodb/monitor/?pg=blog&plcmt=body-txt)、[Prometheus](https://grafana.com/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt)、[AWS XRay](https://grafana.com/grafana/plugins/grafana-x-ray-datasource/?pg=why-companies-choose-grafana-cloud-for-their-hosted-observability-platform&plcmt=in-text) 与 [Amazon CloudWatch](https://grafana.com/docs/grafana/latest/datasources/aws-cloudwatch/?pg=blog&plcmt=body-txt) 的数据，构建成一个统一的监控方案。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-现在，他们能「在一个地方以可视化方式理解交易流转」，Kushki 云基础设施经理 Giacomo Orizzonte 说。此外，他们用 [Grafana Alerting](/products/cloud/alerting/?pg=blog&plcmt=body-txt) 配置多维告警，优化响应时间。（他们立刻把 API 响应时间缩短了 3 秒。）
+现在，他们能「在一个地方以可视化方式理解交易流转」，Kushki 云基础设施经理 Giacomo Orizzonte 说。此外，他们用 [Grafana Alerting](https://grafana.com/products/cloud/alerting/?pg=blog&plcmt=body-txt) 配置多维告警，优化响应时间。（他们立刻把 API 响应时间缩短了 3 秒。）
 
 除了可观测性上的收益，Kushki 团队也看重 Grafana Labs 团队带来的透明度。「Grafana Labs 对他们的开发过程很诚实，」Valencia 说。「路线图里有哪些功能、说得清清楚楚，这对我们非常重要。」
 
 他们也喜欢自己看到的一切。Orizzonte 说：「有 Grafana，未来很棒。」
 
-想了解 Kushki 与 Grafana Cloud 的更多故事，[阅读他们的成功案例](/success/kushki/?pg=blog&plcmt=body-txt)。
+想了解 Kushki 与 Grafana Cloud 的更多故事，[阅读他们的成功案例](https://grafana.com/success/kushki/?pg=blog&plcmt=body-txt)。
 
 ## 2. 为你的系统提供支持系统
 
@@ -55,23 +55,23 @@ Flexcity 的 CTO Mathias Deshayes 强调了 Grafana Cloud 托管服务的好处 
 
 除了技术上的优势，Flexcity 对 Grafana Labs 提供的出色支持印象深刻。「我们在巴黎有一位专属的客户支持联系人，」Deshayes 说。「我们每两周和他开一次会，这非常有帮助。」这份额外的资源也让 Flexcity 能轻松探索新功能，Deshayes 说：「现在用 Grafana 做上线活动时，压力更小，整体上信心更足。」
 
-想了解更多，请看看 [Flexcity 可观测性旅程背后的完整故事](/blog/2023/10/20/how-flexcity-used-grafana-cloud-to-help-balance-the-national-power-grid-in-france/?pg=blog&plcmt=body-txt)。
+想了解更多，请看看 [Flexcity 可观测性旅程背后的完整故事](https://grafana.com/blog/2023/10/20/how-flexcity-used-grafana-cloud-to-help-balance-the-national-power-grid-in-france/?pg=blog&plcmt=body-txt)。
 
 ### 3. 在持续扩展的同时降低 TCO
 
 身份管理方案的领导者 SailPoint，苦于管理一套不断扩张的 Prometheus 部署 —— 这需要大量人工投入，账单也一路上涨。
 
-随着 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 的出现，这一切都变了 —— 那是 Grafana Cloud 里的指标管理功能，它让团队能把未被使用或部分使用的指标聚合为基数更低的版本，从而降低成本。在应用 Adaptive Metrics 的聚合建议几个月内，加上工程团队的内部努力，SailPoint 把指标量减少了 33%。
+随着 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 的出现，这一切都变了 —— 那是 Grafana Cloud 里的指标管理功能，它让团队能把未被使用或部分使用的指标聚合为基数更低的版本，从而降低成本。在应用 Adaptive Metrics 的聚合建议几个月内，加上工程团队的内部努力，SailPoint 把指标量减少了 33%。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-「[Adaptive Metrics](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=why-companies-choose-grafana-cloud-for-their-hosted-observability-platform&plcmt=in-text) 真的帮我们从此高效地增长，而不是让指标和成本一路爆炸，」SailPoint 可观测性负责人 Omar Lopez 说。「我们把数字算清楚后发现，Grafana Labs 愿意以更低的成本替我们运行这一切，还能减轻工程团队的负担。那就是我们的『啊哈』时刻。」
+「[Adaptive Metrics](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=why-companies-choose-grafana-cloud-for-their-hosted-observability-platform&plcmt=in-text) 真的帮我们从此高效地增长，而不是让指标和成本一路爆炸，」SailPoint 可观测性负责人 Omar Lopez 说。「我们把数字算清楚后发现，Grafana Labs 愿意以更低的成本替我们运行这一切，还能减轻工程团队的负担。那就是我们的『啊哈』时刻。」
 
-在 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=blog&plcmt=body-txt) 上尝到甜头后，他们决定把可视化与监控从 [Grafana OSS](/oss/grafana/?pg=blog&plcmt=body-txt) 迁到 Grafana Cloud。而且他们很渴望往自己的 Grafana Cloud 栈里加更多东西。Lopez 称 Grafana Labs 工程团队「简直非凡」，他说：「当他们发布新工具，或者做日志、链路以及可观测性的其他方面时，背后一定有扎实的工程思考，值得看一看、考虑一下。」
+在 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt) 上尝到甜头后，他们决定把可视化与监控从 [Grafana OSS](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 迁到 Grafana Cloud。而且他们很渴望往自己的 Grafana Cloud 栈里加更多东西。Lopez 称 Grafana Labs 工程团队「简直非凡」，他说：「当他们发布新工具，或者做日志、链路以及可观测性的其他方面时，背后一定有扎实的工程思考，值得看一看、考虑一下。」
 
 而这正是他的团队现在有更多时间去做的事。「我们在越来越多地探索 Grafana Cloud 的功能与服务，」Lopez 说。「就像小孩进了糖果店 —— 我们什么都想看看。」
 
-想进一步了解 [Sailpoint 的可观测性栈](/success/sailpoint/?pg=blog&plcmt=body-txt)。
+想进一步了解 [Sailpoint 的可观测性栈](https://grafana.com/success/sailpoint/?pg=blog&plcmt=body-txt)。
 
 下图把三家公司的处境、所用能力与结果并列出来：
 
@@ -98,7 +98,7 @@ Flexcity 的 CTO Mathias Deshayes 强调了 Grafana Cloud 托管服务的好处 
 
 > 💡 **译注**：几个要点。第一，**Adaptive Metrics 的原理值得说清**：它统计指标的实际使用情况（哪些 label 被查询过、哪些从没被查），把「部分未使用」的 label 维度聚合掉，生成低基数版本，同时保留原始指标一段时间以便回滚 —— 所以文中 SailPoint 是「应用聚合建议」而不是「删指标」，减量 33% 是可逆操作的结果。第二，**TCO（Total Cost of Ownership）在这里的关键不是单价**：Lopez 说的「算清数字后发现更便宜」，算的是单价 + 自建 Prometheus 的人力 + 存储扩容 + 值班成本，托管把这个换算关系颠倒了。第三，**白标（white-labeling）是 Flexcity 这类 to-B 业务的刚需**：他们要把电力数据以自家品牌交付给客户，所以「Grafana 长什么样」反而不重要。第四，**「多维告警」在这里的作用**：Kushki 要区分技术失败与业务失败，单条指标告警做不到，得靠多 label 组合的规则（这就是第 1456 篇讲的 notification policy + label 路由那套），运营上才有意义。第五，**注意本文标题层级有出入**：第 3 节在原文里是 `###` 而非 `##`，这里按原样保留。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与仪表盘最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与仪表盘最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

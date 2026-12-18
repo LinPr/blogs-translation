@@ -37,7 +37,7 @@
 
 也正因为如此，这些年我戴过很多顶不同的帽子。早期我主要做 [Worldping](https://worldping.raintank.io/)。它需要告警，于是我去做 Grafana 后端；它需要一个 TSDB，于是我试了很多不同方案，最终开始做我们自己的原型——[MetricTank](https://github.com/grafana/metrictank)。想听更多来龙去脉，可以看我的 [GrafanaCon 演讲](https://youtu.be/jy4ZWyxkdw0?t=1320)。
 
-当我们转向 [Grafana Cloud](/cloud?pg=meet-the-grafana-labs-team-dieter-plaetinck&plcmt=in-text)（当时还只有 Hosted Metrics Graphite）之后，MetricTank 得到了更多投入。到现在为止，我基本上只在这一个项目上做了大约四年。
+当我们转向 [Grafana Cloud](https://grafana.com/cloud?pg=meet-the-grafana-labs-team-dieter-plaetinck&plcmt=in-text)（当时还只有 Hosted Metrics Graphite）之后，MetricTank 得到了更多投入。到现在为止，我基本上只在这一个项目上做了大约四年。
 
 我的职责范围已经扩展到包含 Hosted Metrics Graphite 的部分产品管理工作、招聘管理，以及担任 Metrictank 项目的主理人（tech lead）、支撑一个约 5 人的团队。剩下的时间刚好够我偶尔亲自写一点有意思的代码。哦对，还有 PR review，大量的 PR review。
 

@@ -17,15 +17,15 @@
 
 ## 导读
 
-欢迎来到《Loki 简明指南》第二部分。这是一个多篇系列，我将围绕我们最爱的日志数据库 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的一些最重要话题展开。在回顾 Loki 五周年之际，我觉得这是个好机会，来总结它如何工作、如何构建、如何运维等等重要内容。正如系列名字所说，我会尽量简明地讲。（全文分 3 个小节展开。）
+欢迎来到《Loki 简明指南》第二部分。这是一个多篇系列，我将围绕我们最爱的日志数据库 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的一些最重要话题展开。在回顾 Loki 五周年之际，我觉得这是个好机会，来总结它如何工作、如何构建、如何运维等等重要内容。正如系列名字所说，我会尽量简明地讲。（全文分 3 个小节展开。）
 
 ---
 
-在[上周的文章](/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=blog&plcmt=body-txt)中 —— 那篇是日志聚合工具的简明指南 —— 我简要地把 Loki 的索引描述为「Prometheus 风格的标签，用来定义我们所谓的 log stream」。但这到底是什么意思？本周的文章我们深入 Loki 的标签：它们如何工作、这些年有什么变化，以及你需要注意什么才能最大化发挥 Loki 索引的效果。
+在[上周的文章](https://grafana.com/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=blog&plcmt=body-txt)中 —— 那篇是日志聚合工具的简明指南 —— 我简要地把 Loki 的索引描述为「Prometheus 风格的标签，用来定义我们所谓的 log stream」。但这到底是什么意思？本周的文章我们深入 Loki 的标签：它们如何工作、这些年有什么变化，以及你需要注意什么才能最大化发挥 Loki 索引的效果。
 
 ## 标签在 Grafana Loki 中如何工作
 
-[标签](/docs/loki/latest/get-started/labels/?pg=blog&plcmt=body-txt)既是 Loki 对传入数据做分片的键空间，也是查询时用来找到你日志的索引。正确使用标签对用好这个应用至关重要，所以在这个系列里专门写一篇讲它们如何工作以及相关最佳实践，是很自然的选择。
+[标签](https://grafana.com/docs/loki/latest/get-started/labels/?pg=blog&plcmt=body-txt)既是 Loki 对传入数据做分片的键空间，也是查询时用来找到你日志的索引。正确使用标签对用好这个应用至关重要，所以在这个系列里专门写一篇讲它们如何工作以及相关最佳实践，是很自然的选择。
 
 从概念上说，标签很简单：它们就是你在摄取时赋给日志的一组任意键值对。但在实践中，标签会给新用户制造一些问题。人们可能基于对其他数据库的经验，对「Loki 的索引应该怎样工作」有先入为主的看法；或者他们会试图在 Loki 标签里用上与 Prometheus 指标相同的基数。
 
@@ -76,7 +76,7 @@ Loki 从来不是为支持高基数标签值而设计或构建的。事实上，
 
 这种场景最常见于从 Pub/Sub、Kafka 或其他能聚合大量日志的系统拉取日志的时候。因为 Loki 键空间里的键是 stream，如果某个 stream 的数据量无界增长，拥有它的那个 ingester 就必须纵向扩容、用更多 CPU/RAM 来应对。
 
-从运维角度看这并不理想，所以大约一年前我们引入了[自动 stream 分片](/docs/loki/latest/operations/automatic-stream-sharding/?pg=the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels&plcmt=in-text)。这段代码会识别出超过期望最大 stream 速率的 stream，并自动引入一个额外标签 `__stream_shard__`，把这个 stream 拆成多个。
+从运维角度看这并不理想，所以大约一年前我们引入了[自动 stream 分片](https://grafana.com/docs/loki/latest/operations/automatic-stream-sharding/?pg=the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels&plcmt=in-text)。这段代码会识别出超过期望最大 stream 速率的 stream，并自动引入一个额外标签 `__stream_shard__`，把这个 stream 拆成多个。
 
 随着 stream 数据量增长，`__stream_shard__` 标签会被自动赋予越来越多的值，从而把高流量 stream 均匀分布到更多 stream 上，避免压垮单个 ingester。
 
@@ -84,19 +84,19 @@ Loki 从来不是为支持高基数标签值而设计或构建的。事实上，
 
 *[Pod](https://kubernetes.io/docs/concepts/workloads/pods/)* 是 Kubernetes 里的概念，定义为「最小的可部署计算单元」。对某些 Kubernetes 工作负载来说，pod 会得到临时性的名字。这给 Loki 造成一个有趣的困境：查询时可能需要 pod 标签来做重要区分。然而，由于自动扩缩或工作调度，pod 可能很短命，从而导致很高的基数，接着就是 Loki 不高兴。
 
-历史上我们用两种方式之一来解决。如果总体基数能控制在比如每小时 10 万个 stream 以内，我们就把 pod 标签索引起来；如果超过这个量，我们就用 [Promtail](/docs/loki/latest/send-data/promtail/?pg=blog&plcmt=body-txt) 里的 `pack` stage 把基数嵌进日志行。这两种方案都不算好。
+历史上我们用两种方式之一来解决。如果总体基数能控制在比如每小时 10 万个 stream 以内，我们就把 pod 标签索引起来；如果超过这个量，我们就用 [Promtail](https://grafana.com/docs/loki/latest/send-data/promtail/?pg=blog&plcmt=body-txt) 里的 `pack` stage 把基数嵌进日志行。这两种方案都不算好。
 
-幸运的是，Loki 现在对这个场景有了更好的方案：[structured metadata](/docs/loki/latest/get-started/labels/structured-metadata/?pg=blog&plcmt=body-txt)（在 2.9 中是 Experimental，3.0 将 GA）。Structured metadata 是一个可以存放键值对的地方，这些键值对伴随日志行存在，而不进索引。这样我们就能保持「长命 stream + 低基数标签」，同时还有一个地方存高基数数据 —— 而查询时的过滤与分组恰恰需要这些数据。
+幸运的是，Loki 现在对这个场景有了更好的方案：[structured metadata](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/?pg=blog&plcmt=body-txt)（在 2.9 中是 Experimental，3.0 将 GA）。Structured metadata 是一个可以存放键值对的地方，这些键值对伴随日志行存在，而不进索引。这样我们就能保持「长命 stream + 低基数标签」，同时还有一个地方存高基数数据 —— 而查询时的过滤与分组恰恰需要这些数据。
 
 ### 我想在全部日志里搜一个唯一 ID
 
 我们在 Loki 用户身上观察到一个一致的行为：他们跑很多「大海捞针」式的查询。具体来说，他们在很大的时间范围、用非常宽泛的标签匹配器去找类似 order ID 或 UID 的东西。这样的查询可能长这样：`{env=”prod”} |= “603e0dcf-9b24-4c37-8f0d-6d8ebe5c5c8a”`
 
-当 `{env=”prod”}` 匹配到 TB 级甚至几十 TB 级数据时，这类查询对 Loki 来说负担很重。[Loki 的并行能力](/docs/loki/latest/configure/query-frontend/?pg=blog&plcmt=body-txt#parallelization)让它能以相当惊人的速度处理这些查询，大约每秒半个 TB！但我知道，数据量可能太大、时间范围可能太长，以至于连这个速度都不够快。
+当 `{env=”prod”}` 匹配到 TB 级甚至几十 TB 级数据时，这类查询对 Loki 来说负担很重。[Loki 的并行能力](https://grafana.com/docs/loki/latest/configure/query-frontend/?pg=blog&plcmt=body-txt#parallelization)让它能以相当惊人的速度处理这些查询，大约每秒半个 TB！但我知道，数据量可能太大、时间范围可能太长，以至于连这个速度都不够快。
 
 意识到这个用例足够普遍之后，团队决定扩展 Loki 来优化这类搜索。有人可能会想把这些 ID 放进标签、也就是放进 Loki 的索引，对吧？这当然能让你更快地找到包含某个 UID 的日志。但正如上面演示的，这有糟糕的副作用，其中之一就是造出一个大得多的索引。事实上，它本质上把 Loki 的索引变成了[倒排索引](https://en.wikipedia.org/wiki/Inverted_index) —— 后者有许多已知的扩展性挑战，而且与 Loki 的设计背道而驰。
 
-于是我们最终确定了一个使用 [Bloom filter](https://en.wikipedia.org/wiki/Bloom_filter) 的设计。Bloom filter 是空间高效的、概率型数据结构，非常适合这个应用。Bloom filter 不去构建一个告诉 Loki **必须**去哪里查的倒排索引，而是告诉 Loki **不需要**去哪里查 —— 并且是以空间高效得多、可扩展得多的方式。我猜将来会有专门的文章讲 Bloom filter，或者你也可以看看 Grafana Labs 软件工程师 Vlad Diachenko 在 [ObservabilityCON](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 上做的精彩入门分享：
+于是我们最终确定了一个使用 [Bloom filter](https://en.wikipedia.org/wiki/Bloom_filter) 的设计。Bloom filter 是空间高效的、概率型数据结构，非常适合这个应用。Bloom filter 不去构建一个告诉 Loki **必须**去哪里查的倒排索引，而是告诉 Loki **不需要**去哪里查 —— 并且是以空间高效得多、可扩展得多的方式。我猜将来会有专门的文章讲 Bloom filter，或者你也可以看看 Grafana Labs 软件工程师 Vlad Diachenko 在 [ObservabilityCON](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 上做的精彩入门分享：
 
 Bloom filter 目前正在构建与测试中，将随即将发布的 Loki 3.0 一起提供。
 
@@ -106,7 +106,7 @@ Bloom filter 目前正在构建与测试中，将随即将发布的 Loki 3.0 一
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-哈哈，我在努力。但既然我们讲了它们如何工作、如何变化，接下来我想回答关于在 Loki 中使用标签的常见问题。类似于我在本系列[之前一篇文章](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels&plcmt=in-text)中所做的，下面我用例子总结一些最佳实践。
+哈哈，我在努力。但既然我们讲了它们如何工作、如何变化，接下来我想回答关于在 Loki 中使用标签的常见问题。类似于我在本系列[之前一篇文章](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels&plcmt=in-text)中所做的，下面我用例子总结一些最佳实践。
 
 > 我怎样用某个 trace ID 查询我的全部日志？
 
@@ -119,7 +119,7 @@ Bloom filter 目前正在构建与测试中，将随即将发布的 Loki 3.0 一
 
 > 但如果标签是低基数的呢？比如你把日志级别抽取成标签，而我们的日志级别只有五个值？
 
-这些年来 `level` 一直是个有点争议的标签，因为它会导致小 stream 被切得更小。不过 `level` 标签在查询时的实用性相当高，而且它还有助于在 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 的日志量直方图中提供更好的体验。
+这些年来 `level` 一直是个有点争议的标签，因为它会导致小 stream 被切得更小。不过 `level` 标签在查询时的实用性相当高，而且它还有助于在 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 的日志量直方图中提供更好的体验。
 
 所以就用它吧：你可以把日志行里的 `level` 抽取出来作为标签。
 
@@ -187,4 +187,4 @@ Loki 2.0 引入了能在查询时把任意内容抽取为标签的查询语言�
 
 > 💡 **译注**：**log stream** 是 Loki 的核心数据模型 —— 一个标签集合（例如 `{host="rook",app="ftp"}`）对应的全部日志序列，共享同一套标签，日志行本身是追加写入的。Loki 以 stream 为键做哈希分片，所以 stream 数量直接决定了索引体积与 ingester 的负载分布。这就是为什么把订单号做成标签会「炸」：标签一变，stream 就变，百万个订单号意味着百万条互不相干的 stream，每条都要单独建索引条目、单独写 chunk 文件。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*

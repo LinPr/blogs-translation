@@ -15,20 +15,20 @@
 
 ## 导读
 
-![西雅图的雷尼尔山从云层中升起，从飞机上拍摄。照片由 Adriana Villela 提供](mount-rainier.jpg)（全文分 1 个小节展开。）
+![西雅图的雷尼尔山从云层中升起，从飞机上拍摄。照片由 Adriana Villela 提供](<https://opentelemetry.io/blog/2024/otel-operator-q-and-a/mount-rainier.jpg)（全文分 1 个小节展开。）
 
 ---
 
 [OpenTelemetry (OTel) Operator](https://github.com/open-telemetry/opentelemetry-operator) 是一个 [Kubernetes Operator](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)，在你的 Kubernetes 集群中为你管理 OTel，让生活稍微轻松一些。它做以下事情：
 
-- 管理 [OpenTelemetry Collector](/docs/collector/) 的部署，由 [`OpenTelemetryCollector`](https://github.com/open-telemetry/opentelemetry-operator?tab=readme-ov-file#getting-started) [自定义资源 (CR)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 支持。
-- 通过 [OpAMP](/docs/specs/opamp/) 集成管理一组 OpenTelemetry Collector 的配置，由 [`OpAMPBridge`](https://github.com/open-telemetry/opentelemetry-operator/blob/6022a4fef5b60f8812069a54bac44e631ef5ec8c/docs/api/opampbridges.md?from_branch=main) 自定义资源支持。
+- 管理 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 的部署，由 [`OpenTelemetryCollector`](https://github.com/open-telemetry/opentelemetry-operator?tab=readme-ov-file#getting-started) [自定义资源 (CR)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 支持。
+- 通过 [OpAMP](https://opentelemetry.io/docs/specs/opamp/) 集成管理一组 OpenTelemetry Collector 的配置，由 [`OpAMPBridge`](https://github.com/open-telemetry/opentelemetry-operator/blob/6022a4fef5b60f8812069a54bac44e631ef5ec8c/docs/api/opampbridges.md?from_branch=main) 自定义资源支持。
 - 提供[与 Prometheus Operator 的 `PodMonitor` 和 `ServiceMonitor` CR 的集成](https://github.com/open-telemetry/opentelemetry-operator/tree/de81a64ae8d7d2f4f48945049d8ef9ad3509f89e/cmd/otel-allocator?from_branch=main)。
 - 向你的 Pod 注入并配置[自动插桩](https://www.honeycomb.io/blog/what-is-auto-instrumentation)，由 [`Instrumentation`](https://github.com/open-telemetry/opentelemetry-operator?tab=readme-ov-file#opentelemetry-auto-instrumentation-injection) 自定义资源支持。
 
 过去一年我有机会使用 Operator，学到了一些非常酷的东西，因此我觉得以问答形式分享我在过程中收集的一些 OTel Operator 小知识可能会有帮助。
 
-请注意，本文假设你对 OpenTelemetry、[OpenTelemetry Collector](/docs/collector/)、[OpenTelemetry Operator](https://github.com/open-telemetry/opentelemetry-operator)（包括 [Target Allocator](https://adri-v.medium.com/prometheus-opentelemetry-better-together-41dc637f2292)）和 [Kubernetes](https://kubernetes.io) 有一定了解。
+请注意，本文假设你对 OpenTelemetry、[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)、[OpenTelemetry Operator](https://github.com/open-telemetry/opentelemetry-operator)（包括 [Target Allocator](https://adri-v.medium.com/prometheus-opentelemetry-better-together-41dc637f2292)）和 [Kubernetes](https://kubernetes.io) 有一定了解。
 
 > 💡 **译注**：OpenTelemetry Operator 是一个 Kubernetes Operator，通过自定义资源（CR）声明式地管理 Collector 的部署和配置。Target Allocator（TA）是 Operator 的一个组件，负责将 Prometheus 服务发现的目标分配给 Collector 实例，实现负载均衡。OpAMP（Open Agent Management Protocol）是远程管理 OTel Collector 的协议。
 
@@ -50,7 +50,7 @@
 
 ### Q2：如何在 Collector 的配置中安全地引用访问令牌？
 
-要将 OpenTelemetry 数据发送到可观测性后端，你必须定义至少一个 [exporter](/docs/collector/configuration/#exporters)。无论你使用 [OTLP](/docs/specs/otel/protocol/) 还是[某种厂商专有格式](/docs/specs/otel/protocol/)，大多数导出器通常要求你在向厂商后端发送数据时指定端点和访问令牌。
+要将 OpenTelemetry 数据发送到可观测性后端，你必须定义至少一个 [exporter](https://opentelemetry.io/docs/collector/configuration/#exporters)。无论你使用 [OTLP](https://opentelemetry.io/docs/specs/otel/protocol/) 还是[某种厂商专有格式](https://opentelemetry.io/docs/specs/otel/protocol/)，大多数导出器通常要求你在向厂商后端发送数据时指定端点和访问令牌。
 
 使用 OpenTelemetry Operator 管理 OTel Collector 时，OTel Collector 配置 YAML 定义在 [OpenTelemetryCollector](https://github.com/open-telemetry/opentelemetry-operator?tab=readme-ov-file#getting-started) CR 中。此文件应该版本控制，因此不应包含任何敏感数据，包括以纯文本存储的访问令牌。
 
@@ -85,17 +85,17 @@ exporters:
 
 ### Q3：Operator 版本与 Collector 版本一致吗？
 
-每个 Collector 版本发布时，都有一个对应的 Operator 版本提供对该 Collector 版本的支持。例如，截至本文撰写时，最新的 Operator 版本是 0.98.0。因此，Operator 使用的默认 Collector 镜像是 [核心发行版](/blog/2024/otel-collector-anti-patterns/#3--not-using-the-right-collector-distribution-or-not-building-your-own-distribution) 的 0.98.0 版本（而非 contrib 发行版）。
+每个 Collector 版本发布时，都有一个对应的 Operator 版本提供对该 Collector 版本的支持。例如，截至本文撰写时，最新的 Operator 版本是 0.98.0。因此，Operator 使用的默认 Collector 镜像是 [核心发行版](https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/#3--not-using-the-right-collector-distribution-or-not-building-your-own-distribution) 的 0.98.0 版本（而非 contrib 发行版）。
 
 ### Q4：我可以覆盖基础 OTel Collector 镜像吗？
 
 可以！事实上，[你可能应该这样做](https://cloud-native.slack.com/archives/C033BJ8BASU/p1713894678225579)！
 
-如前所述，[核心发行版](https://github.com/open-telemetry/opentelemetry-collector)是 `OpenTelemetryCollector` CR 使用的默认 Collector 发行版。核心发行版是 Collector 的精简发行版，供 OTel 开发者开发和测试使用。它包含一组基础组件——即[扩展](/docs/collector/configuration/#service-extensions)、[连接器](/docs/collector/configuration/#connectors)、[接收器](/docs/collector/configuration/#receivers)、[处理器](/docs/collector/configuration/#processors)和[导出器](/docs/collector/configuration/#exporters)。
+如前所述，[核心发行版](https://github.com/open-telemetry/opentelemetry-collector)是 `OpenTelemetryCollector` CR 使用的默认 Collector 发行版。核心发行版是 Collector 的精简发行版，供 OTel 开发者开发和测试使用。它包含一组基础组件——即[扩展](https://opentelemetry.io/docs/collector/configuration/#service-extensions)、[连接器](https://opentelemetry.io/docs/collector/configuration/#connectors)、[接收器](https://opentelemetry.io/docs/collector/configuration/#receivers)、[处理器](https://opentelemetry.io/docs/collector/configuration/#processors)和[导出器](https://opentelemetry.io/docs/collector/configuration/#exporters)。
 
 如果你想使用比核心提供的更多组件，可以使用 Collector 的 [Kubernetes 发行版](https://github.com/open-telemetry/opentelemetry-collector-releases/tree/b590e8bc74a5aacca1236f02b10bafeb4959dd96/distributions/otelcol-k8s?from_branch=main)。此发行版专为在 Kubernetes 集群中使用而设计，用于监控 Kubernetes 和在 Kubernetes 中运行的服务。它包含 [OpenTelemetry Collector Core](https://github.com/open-telemetry/opentelemetry-collector) 和 [OpenTelemetry Collector Contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib) 中组件的子集。
 
-如果你想使用自己特定的 Collector 组件，可以使用 [OpenTelemetry Collector Builder](/docs/collector/extend/ocb/) (OCB) 构建自己的发行版，仅包含你需要的组件。
+如果你想使用自己特定的 Collector 组件，可以使用 [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/) (OCB) 构建自己的发行版，仅包含你需要的组件。
 
 无论哪种方式，`OpenTelemetryCollector` CR 允许你通过在 YAML 中添加 `spec.image` 来用更适合你需求的镜像覆盖默认 Collector 镜像。此外，你还可以通过添加 `spec.replicas` 来指定 Collector 副本数。这与是否覆盖 Collector 镜像完全独立。
 

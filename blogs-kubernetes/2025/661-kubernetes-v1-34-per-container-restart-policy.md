@@ -32,7 +32,7 @@
 
 下图对比了两代的控制粒度：
 
-{{< figure src="/images/posts/kubernetes/661-kubernetes-v1-34-per-container-restart-policy/01-pod-vs-container.svg" caption="Pod 级 restartPolicy 让所有容器共享一种策略；容器级 restartPolicy 与 restartPolicyRules 把决定权下沉到单个容器和它的退出码。" >}}
+![Pod 级 restartPolicy 让所有容器共享一种策略；容器级 restartPolicy 与 restartPolicyRules 把决定权下沉到单个容器和它的退出码。](/images/posts/kubernetes/661-kubernetes-v1-34-per-container-restart-policy/01-pod-vs-container.svg)
 
 ## 引入容器级重启策略
 
@@ -146,13 +146,13 @@ spec:
 
 把规则与策略的优先级串起来看，一次退出是这样被判定的：
 
-{{< figure src="/images/posts/kubernetes/661-kubernetes-v1-34-per-container-restart-policy/02-decision.svg" caption="判定顺序：先按 restartPolicyRules 匹配退出码，未命中再看容器级 restartPolicy，容器没设才回落到 Pod 级策略。" >}}
+![判定顺序：先按 restartPolicyRules 匹配退出码，未命中再看容器级 restartPolicy，容器没设才回落到 Pod 级策略。](/images/posts/kubernetes/661-kubernetes-v1-34-per-container-restart-policy/02-decision.svg)
 
 > 💡 **译注**：为什么"写了 rules 就必须写 restartPolicy"？因为 rules 只回答"命中时怎么办"，它并不提供"没命中时怎么办"的兜底。Kubernetes 不愿意替用户猜这个默认值（猜 `Always` 会让 `restartPolicy: Never` 的容器语义被悄悄改掉，猜 `Never` 又会掩盖配置遗漏），所以要求两者一起写清楚。这也是 alpha 阶段常见的做法：宁可让配置显式报错，也不引入隐式约定。
 
 ## 了解更多
 
-- 阅读[容器重启策略](/docs/concepts/workloads/pods/pod-lifecycle/#container-restart-rules)的文档。
+- 阅读[容器重启策略](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restart-rules)的文档。
 - 阅读 [Container Restart Rules](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/5307-container-restart-policy) 的 KEP。
 
 ## 路线图

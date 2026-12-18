@@ -57,7 +57,7 @@ Kubernetes v1.27 的主题是 *Chill Vibes*（松弛感）。
 
 ### `SeccompDefault` 晋级 Stable
 
-要使用 seccomp 配置默认化，你必须在需要启用它的每个节点上，用 `--seccomp-default` [命令行参数](/docs/reference/command-line-tools-reference/kubelet/) 启动 kubelet。启用后，kubelet 将默认使用由容器运行时定义的 `RuntimeDefault` seccomp 配置，而不是 `Unconfined` 模式（即禁用 seccomp）。这些默认配置的目标是提供一组较强的安全默认值，同时保持工作负载的功能。不同容器运行时及其发布版本之间的默认配置可能有所差异。
+要使用 seccomp 配置默认化，你必须在需要启用它的每个节点上，用 `--seccomp-default` [命令行参数](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 启动 kubelet。启用后，kubelet 将默认使用由容器运行时定义的 `RuntimeDefault` seccomp 配置，而不是 `Unconfined` 模式（即禁用 seccomp）。这些默认配置的目标是提供一组较强的安全默认值，同时保持工作负载的功能。不同容器运行时及其发布版本之间的默认配置可能有所差异。
 
 关于可能的升级与降级策略的详细信息，可以参阅相关的 Kubernetes 增强提案（KEP）：[Enable seccomp by default](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2413-seccomp-by-default)。
 
@@ -67,11 +67,11 @@ Kubernetes v1.27 的主题是 *Chill Vibes*（松弛感）。
 
 这个特性在 v1.22 引入，最初是 beta 级别，现在已是 stable。大多数情况下，并行 Job 会希望 Pod 在带约束的条件下运行，比如全部在同一个 zone，或者全部在 GPU 型号 x 或 y 上，而不是两者混用。`suspend` 字段是实现这些语义的第一步。`suspend` 允许自定义队列控制器决定 Job 何时开始。但一旦 Job 被取消挂起，自定义队列控制器就无法影响 Job 的 Pod 最终落到哪里。
 
-这个特性允许在 Job 启动前更新它的调度指令，这给自定义队列控制器提供了影响 Pod 放置位置的能力，同时把实际的 Pod 到节点分配工作交给 kube-scheduler。这只对从未被取消挂起过的、处于挂起状态的 Job 允许。Job 的 Pod 模板中可以更新的字段包括 node affinity、node selector、tolerations、labels、annotations 以及[调度门（scheduling gates）](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)。更多细节见 KEP：[Allow updating scheduling directives of jobs](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/2926-job-mutable-scheduling-directives)。
+这个特性允许在 Job 启动前更新它的调度指令，这给自定义队列控制器提供了影响 Pod 放置位置的能力，同时把实际的 Pod 到节点分配工作交给 kube-scheduler。这只对从未被取消挂起过的、处于挂起状态的 Job 允许。Job 的 Pod 模板中可以更新的字段包括 node affinity、node selector、tolerations、labels、annotations 以及[调度门（scheduling gates）](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)。更多细节见 KEP：[Allow updating scheduling directives of jobs](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/2926-job-mutable-scheduling-directives)。
 
 ### `DownwardAPIHugePages` 晋级 Stable
 
-在 Kubernetes v1.20 中，[downward API](/docs/concepts/workloads/pods/downward-api/) 增加了对 `requests.hugepages-<pagesize>` 和 `limits.hugepages-<pagesize>` 的支持，以与 cpu、memory、ephemeral storage 等其他资源保持一致。这个特性在本次发布中晋级 Stable。更多细节见 KEP：[Downward API HugePages](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2053-downward-api-hugepages)。
+在 Kubernetes v1.20 中，[downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) 增加了对 `requests.hugepages-<pagesize>` 和 `limits.hugepages-<pagesize>` 的支持，以与 cpu、memory、ephemeral storage 等其他资源保持一致。这个特性在本次发布中晋级 Stable。更多细节见 KEP：[Downward API HugePages](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2053-downward-api-hugepages)。
 
 ### Pod 调度就绪（Pod Scheduling Readiness）进入 Beta
 
@@ -83,15 +83,15 @@ Pod 创建后即处于可调度状态。Kubernetes 调度器会尽力为所有�
 
 ### 通过 Kubernetes API 访问节点日志
 
-这个特性帮助集群管理员调试节点上运行的服务，允许他们查询服务日志。要使用该特性，请确保该节点上启用了 `NodeLogQuery` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)，并且 kubelet 配置项 `enableSystemLogHandler` 和 `enableSystemLogQuery` 都设为 true。在 Linux 上，我们假定服务日志可通过 journald 获取；在 Windows 上，我们假定服务日志在 application log provider 中可用。你也可以从 Linux 的 `/var/log/` 与 Windows 的 `C:\var\log` 目录获取日志。
+这个特性帮助集群管理员调试节点上运行的服务，允许他们查询服务日志。要使用该特性，请确保该节点上启用了 `NodeLogQuery` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)，并且 kubelet 配置项 `enableSystemLogHandler` 和 `enableSystemLogQuery` 都设为 true。在 Linux 上，我们假定服务日志可通过 journald 获取；在 Windows 上，我们假定服务日志在 application log provider 中可用。你也可以从 Linux 的 `/var/log/` 与 Windows 的 `C:\var\log` 目录获取日志。
 
 集群管理员可以在集群的所有节点上试用该 alpha 特性，也可以只在部分节点上试用。
 
 ### ReadWriteOncePod 持久卷访问模式进入 Beta
 
-Kubernetes `v1.22` 为[持久卷](/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）和[持久卷声明](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）引入了一个新的访问模式 `ReadWriteOncePod`。该访问模式让你可以把卷的访问限制在集群中的单个 Pod，确保同一时刻只有一个 Pod 可以写入该卷。这对要求单写者访问存储的有状态工作负载尤其有用。
+Kubernetes `v1.22` 为[持久卷](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）和[持久卷声明](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）引入了一个新的访问模式 `ReadWriteOncePod`。该访问模式让你可以把卷的访问限制在集群中的单个 Pod，确保同一时刻只有一个 Pod 可以写入该卷。这对要求单写者访问存储的有状态工作负载尤其有用。
 
-ReadWriteOncePod 的 Beta 版本增加了对使用 ReadWriteOncePod PVC 的 Pod 的[调度器抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/)支持。调度器抢占允许高优先级 Pod 抢占低优先级 Pod。例如，当一个使用 `ReadWriteOncePod` PVC 的 Pod（A）正在被调度时，如果发现另一个 Pod（B）正在使用同一个 PVC 且 Pod（A）优先级更高，调度器会返回 `Unschedulable` 状态并尝试抢占 Pod（B）。更多背景见 KEP：[ReadWriteOncePod PersistentVolume AccessMode](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode)。
+ReadWriteOncePod 的 Beta 版本增加了对使用 ReadWriteOncePod PVC 的 Pod 的[调度器抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)支持。调度器抢占允许高优先级 Pod 抢占低优先级 Pod。例如，当一个使用 `ReadWriteOncePod` PVC 的 Pod（A）正在被调度时，如果发现另一个 Pod（B）正在使用同一个 PVC 且 Pod（A）优先级更高，调度器会返回 `Unschedulable` 状态并尝试抢占 Pod（B）。更多背景见 KEP：[ReadWriteOncePod PersistentVolume AccessMode](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode)。
 
 ### 滚动升级后仍然遵守 Pod 拓扑分布
 
@@ -162,7 +162,7 @@ Kubernetes v1.27 发布的完整细节见[发布说明](https://github.com/kuber
 
 ## 可用性
 
-Kubernetes v1.27 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.27.0) 下载。要开始使用 Kubernetes，你可以用 [minikube](https://minikube.sigs.k8s.io/docs/)、[kind](https://kind.sigs.k8s.io/) 等在本地运行集群。也可以用 [kubeadm](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.27。
+Kubernetes v1.27 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.27.0) 下载。要开始使用 Kubernetes，你可以用 [minikube](https://minikube.sigs.k8s.io/docs/)、[kind](https://kind.sigs.k8s.io/) 等在本地运行集群。也可以用 [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.27。
 
 ## 发布团队
 

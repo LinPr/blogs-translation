@@ -95,8 +95,7 @@ AI Gateway 是用 Envoy 的 extproc 功能实现的：所有发往 LLM 服务商
 
 下图把请求路径与 trace 的出口画在一起：
 
-{{< figure src="/images/posts/cncf/1327-adding-distributed-tracing-to-ai-gateway-my-lfx-mentorship-journey/01-trace-path.svg"
-    caption="control plane 通过 GatewayParameters 下发 tracing 配置；data plane 在 extproc 中拦截请求并生成 span，经 OTLP 送到 Collector / Tempo / Grafana。" >}}
+![control plane 通过 GatewayParameters 下发 tracing 配置；data plane 在 extproc 中拦截请求并生成 span，经 OTLP 送到 Collector / Tempo / Grafana。](/images/posts/cncf/1327-adding-distributed-tracing-to-ai-gateway-my-lfx-mentorship-journey/01-trace-path.svg)
 
 ## 开发过程中的重要教训
 

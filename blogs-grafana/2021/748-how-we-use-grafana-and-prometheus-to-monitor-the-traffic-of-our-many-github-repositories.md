@@ -37,12 +37,11 @@
 
 我们设计并构建了 GitHub Traffic 工具，它会以程序化的方式遍历我们所有的仓库，取回流量数据，并把这些数据暴露为 Prometheus metrics。为了让这个工具能拿到组织下的全部仓库以及我们需要的全部流量数据，我们用了 GitHub 提供的 [REST APIs](https://docs.github.com/en/rest/reference/repos#traffic)。
 
-这个做法的妙处在于：我们可以把这个工具当成任何一个普通的服务来对待。我们可以依靠现有的那批 Grafana Agents 去抓取这些 metrics，并把它们送到我们的 [Grafana Cloud](/products/cloud/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text) Prometheus 实例。
+这个做法的妙处在于：我们可以把这个工具当成任何一个普通的服务来对待。我们可以依靠现有的那批 Grafana Agents 去抓取这些 metrics，并把它们送到我们的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text) Prometheus 实例。
 
 下图是这个工具在整条链路里的位置：
 
-{{< figure src="/images/posts/grafana/748-how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories/01-traffic-pipeline.svg"
-    caption="github-traffic 站在 GitHub REST API 与 Prometheus 之间：它把 14 天窗口的仓库流量拉成 metrics，由 Grafana Agent 抓取后写入 Grafana Cloud，看板再从那里查询。" >}}
+![github-traffic 站在 GitHub REST API 与 Prometheus 之间：它把 14 天窗口的仓库流量拉成 metrics，由 Grafana Agent 抓取后写入 Grafana Cloud，看板再从那里查询。](/images/posts/grafana/748-how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories/01-traffic-pipeline.svg)
 
 但只有这些 metrics 还不够。我们需要一种把它们可视化的方式！于是我们做了一块小看板来把这件事办成：
 
@@ -77,7 +76,7 @@ level=INFO msg="Gather insights" repo="jmeter-to-k6" views=1 unique_views=1 clon
 
 做完之后，访问 <http://localhost:8001/metrics> 就能先睹为快，看到暴露出来的 metrics。
 
-在仓库里，你可以找到关于支持哪些配置项的更多文档。我们还发布了一块 [Grafana 看板](/grafana/dashboards/15000?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)，可以作为可视化这些新 Prometheus metrics 的起点。
+在仓库里，你可以找到关于支持哪些配置项的更多文档。我们还发布了一块 [Grafana 看板](https://grafana.com/grafana/dashboards/15000?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)，可以作为可视化这些新 Prometheus metrics 的起点。
 
 > 💡 **译注**：为什么这个方案值得抄，而不是直接用 GitHub 的 API 写个定时脚本？因为「自己写脚本算数」和「进监控体系」是两件事。一旦数据变成 Prometheus metrics，它就自动获得了长期留存（GitHub 只给 14 天）、告警规则、与其它指标做联合查询（join）的能力，以及统一的查询入口。关键在于这个 exporter 不需要新的抓取链路——它暴露标准的 `/metrics`，现有的 Grafana Agent 顺手就抓走了。这也是为什么文中特意强调「可以把它当成任何其他服务」：接入成本接近零，是这套方案能落地的主因。
 
@@ -85,9 +84,9 @@ level=INFO msg="Gather insights" repo="jmeter-to-k6" views=1 unique_views=1 clon
 
 请期待我们后续关于如何把 Grafana 和 GitHub 深度集成的内容。也欢迎告诉我们你想看到什么！合适的联系渠道是 [GitHub 仓库](https://github.com/grafana/github-traffic)的 issue，或者 Grafana 的 [Community Slack](https://grafana.slack.com/archives/C02258LJ6HY)。
 
-最后，如果你喜欢这篇文章，我建议你看看我们的 [Grafana GitHub 插件](/grafana/plugins/grafana-github-datasource/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)，并读一读这篇博客：[《我们如何用 Grafana GitHub 插件跟踪待处理的 pull request》](/blog/2020/09/21/how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)。
+最后，如果你喜欢这篇文章，我建议你看看我们的 [Grafana GitHub 插件](https://grafana.com/grafana/plugins/grafana-github-datasource/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)，并读一读这篇博客：[《我们如何用 Grafana GitHub 插件跟踪待处理的 pull request》](https://grafana.com/blog/2020/09/21/how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/?pg=how-we-use-grafana-and-prometheus-to-monitor-the-traffic-of-our-many-github-repositories&plcmt=in-text)。
 
-*Grafana Cloud 是上手 metrics、logs、traces 和看板最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 和看板最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
 
 ---
 

@@ -16,7 +16,7 @@
 
 ## 导读
 
-2024 年，End User SIG 进行了一次 [Collector 调研](/blog/2024/otel-collector-survey/)，收集关于 [OpenTelemetry Collector](/docs/collector/) 实际使用情况和用户体验的反馈。该调研的见解为社区内的若干开发和优先级决策提供了依据。（全文分 4 个小节展开。）
+2024 年，End User SIG 进行了一次 [Collector 调研](https://opentelemetry.io/blog/2024/otel-collector-survey/)，收集关于 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 实际使用情况和用户体验的反馈。该调研的见解为社区内的若干开发和优先级决策提供了依据。（全文分 4 个小节展开。）
 
 ---
 
@@ -26,7 +26,7 @@
 
 - Collector 部署持续增长（65% 运行超过 10 个 Collector），Kubernetes 仍占主导（81%），同时虚拟机（VM）使用率从 33% 大幅增长至 51%。
 - 部署规模较小的用户中约有四分之一，部署规模较大的用户中约有一半，同时使用 Kubernetes 和 VM。
-- 又有 13% 的人现在自行构建 Collector，而 61% 的 OTel 用户无法认同 [OpenTelemetry Collector Builder](/docs/collector/extend/ocb/) 易于使用。
+- 又有 13% 的人现在自行构建 Collector，而 61% 的 OTel 用户无法认同 [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/) 易于使用。
 - 大型组织（>100 个 Collector）采集更多 metrics 和 logs。另一方面，较小组织（<100 个 Collector）采集更多 traces。
 - otlphttpexporter、datadogexporter、filelogreceiver、k8sclusterreceiver、filereceiver、attributesprocessor、transformprocessor、routingconnector、datadogconnector、storage、zpages 和 filestorage 的使用量增加，而 memorylimiterprocessor 减少。
 - 配置管理与解析、稳定性以及 Collector 可观测性是最主要的改进诉求。
@@ -43,20 +43,20 @@
 
 VM 使用率 18% 的增长引发了一些问题：有多少 VM 用户同时也使用 Kubernetes？他们的部署规模如何？我们发现，部署规模较小（<100 个 Collector）的用户中约有四分之一，部署规模较大（>100 个 Collector）的用户中约有一半，同时使用 Kubernetes 和 VM。
 
-![image1](collectors-in-production-2024-2025.png)
+![image1](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collectors-in-production-2024-2025.png)
 
-![image2](collectors-in-prod-2025.png)
-![image3](collector-deployment-location.png)
+![image2](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collectors-in-prod-2025.png)
+![image3](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collector-deployment-location.png)
 
 带 * 的部署位置表示在 90% 置信水平下显著
 
-![image4](k8s-vm-deployment-2025.png)
+![image4](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/k8s-vm-deployment-2025.png)
 
 ### 使用与部署场景
 
 Kubernetes 使用场景呈现与去年调研类似的趋势：58%（-7%）gateway，50%（-2%）daemonset，23%（-1%）sidecar，14%（+1%）statefulset。这些百分比差异可以忽略不计。
 
-![image5](K8s-scenarios.png)
+![image5](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/K8s-scenarios.png)
 
 ### 定制与配置
 
@@ -64,16 +64,16 @@ Kubernetes 使用场景呈现与去年调研类似的趋势：58%（-7%）gatewa
 
 同样值得注意的是，仅 39% 的受访者确信认同 Collector Builder 易于使用，其余 61% 表示中立或难以使用（表明有很大改进空间）。
 
-![image6](build-own-collector.png) ![image7](otel-use-collector-builder-n55.png)
-![image8](use-otel-collector-builder.png)
+![image6](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/build-own-collector.png) ![image7](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/otel-use-collector-builder-n55.png)
+![image8](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/use-otel-collector-builder.png)
 
 ### 监控与可观测性
 
 关于 Collector 的监控，约 23%（比去年减少 6%）报告不监控 Collector。然而，2024 年调研中 82% 报告采集内部 metrics 和 logs，而 2025 年调研显示 83% 采集 metrics，61% 采集 logs，25% 采集 traces。这表明 metrics 是最常采集的内部遥测。此外，我们检查了 Collector 数量是否影响所监控的遥测类型。我们发现运行 100+ 个 Collector 的人确实采集 metrics 但很少采集 traces。
 
-![image9](monitor-collector-using-internals.png)
-![image10](collector-telemetry-types.png)
-![image11](collectors-vs-telemetry-types.png)
+![image9](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/monitor-collector-using-internals.png)
+![image10](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collector-telemetry-types.png)
+![image11](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collectors-vs-telemetry-types.png)
 
 ### OTel 组件使用情况
 
@@ -85,8 +85,8 @@ Kubernetes 使用场景呈现与去年调研类似的趋势：58%（-7%）gatewa
 - **Connectors**：routingconnector 和 datadogconnector 增加
 - **Extensions**：storage、zpages 和 filestorage 增加
 
-![image13](receivers.png) ![image14](processors.png) ![image12](exporters.png)
-![image15](connectors.png) ![image16](extensions.png)
+![image13](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/receivers.png) ![image14](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/processors.png) ![image12](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/exporters.png)
+![image15](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/connectors.png) ![image16](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/extensions.png)
 
 ## 改进领域
 
@@ -96,7 +96,7 @@ OTel 用户在多选回答中表达了希望改进的领域：约 63% 表示配�
 >
 > 我们无法将 2024 年结果与 2025 年结果直接比较，因为提问方式不同。
 
-![image17](collector-improvment-request.png)
+![image17](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/collector-improvment-request.png)
 
 更详细地，用户用文字表达了他们关于应改进之处的建议：
 

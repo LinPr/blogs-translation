@@ -148,7 +148,7 @@ topic 的分区数会影响插入量和批量大小（可以想见，也会增�
 
 我们遇到过 "Too Many Parts" 错误——ClickHouse 是为大批量（经过恰当攒批的）数据优化的，而不是为高频的小插入（经典的「碎而频繁」对「大而批量」之争）。插入是**按任务**处理的——每个任务负责把它那部分数据插进 ClickHouse——所以更多分区/任务并不总是更好。
 
-{{< figure src="/images/posts/clickhouse/blog-0643-measure-visaualize-minimize-kafka-latency-clickhouse/01-flow.svg" caption="数据从 producer 经 topic、Kafka Connect 落到 ClickHouse，两段网络边界各有独立的抓取、攒批与确认逻辑，延迟要分段测量、分段调。" >}}
+![数据从 producer 经 topic、Kafka Connect 落到 ClickHouse，两段网络边界各有独立的抓取、攒批与确认逻辑，延迟要分段测量、分段调。](/images/posts/clickhouse/blog-0643-measure-visaualize-minimize-kafka-latency-clickhouse/01-flow.svg)
 
 ### Kafka Connect 与 ClickHouse Cloud 之间的延迟
 

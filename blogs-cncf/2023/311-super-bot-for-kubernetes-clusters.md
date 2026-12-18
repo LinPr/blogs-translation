@@ -39,8 +39,7 @@
 
 后端与 Kubernetes API Server 通信以监控 Kubernetes 事件（注意，它关注的是 events），并把它们转发到 Slack（或 Mattermost）这类通信媒介。它同时读取用户的消息（命令），并据此发送响应（输出）。后端安装在 Kubernetes 集群上。
 
-{{< figure src="/images/posts/cncf/311-super-bot-for-kubernetes-clusters/01-architecture.svg"
-    caption="Super Bot 的消息与命令闭环：① 后端 watch 集群事件 → ② 推送到聊天频道；③ 人在频道里发命令 → ④ 后端代为执行调试命令并回传输出。" >}}
+![Super Bot 的消息与命令闭环：① 后端 watch 集群事件 → ② 推送到聊天频道；③ 人在频道里发命令 → ④ 后端代为执行调试命令并回传输出。](/images/posts/cncf/311-super-bot-for-kubernetes-clusters/01-architecture.svg)
 
 - **它支持以下 Kubernetes 资源**：Pod、node、service、namespace、replicationcontroller、persistentvolume、persistentvolumeclaim、secret、configmap、deployment、daemonset、replicaset、ingress、job、role、rolebinding、clusterrole、clusterrolebinding。
 

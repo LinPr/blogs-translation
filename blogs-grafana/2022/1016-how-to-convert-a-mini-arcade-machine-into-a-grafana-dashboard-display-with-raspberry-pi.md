@@ -26,7 +26,7 @@
 
 Wix 当时刚上线一个新服务，Mevorach 想格外关注对应的 dashboard，以便微调它们的指标和限额。但只有一个问题：突然被隔离在家办公，他手上只剩一台显示器。
 
-在他最近的 GrafanaCONline 2022 演讲《给电子设备动手改造以显示 Grafana dashboard 的初学者指南》（[现已可点播](/go/grafanaconline/2022/wix-electronics-hacking-to-display-grafana-dashboards-use-case/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text)）中，这位 web 开发者讲述了当新服务的流量开始涌进来时，他不得不发挥创造力。
+在他最近的 GrafanaCONline 2022 演讲《给电子设备动手改造以显示 Grafana dashboard 的初学者指南》（[现已可点播](https://grafana.com/go/grafanaconline/2022/wix-electronics-hacking-to-display-grafana-dashboards-use-case/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text)）中，这位 web 开发者讲述了当新服务的流量开始涌进来时，他不得不发挥创造力。
 
 "我环顾桌子，心想：'我真的很想念那块专门用来看 Grafana 的额外显示器'，尤其是在这个新服务的关键时期，"Mevorach 说，"然后我注意到我有这台印着 [Wix Engineering](https://www.wix.engineering/) 的迷你街机，是我们某次内部会议上发的。"
 
@@ -40,8 +40,7 @@ Wix 当时刚上线一个新服务，Mevorach 想格外关注对应的 dashboard
 
 下图是他拆解后重新组装的部件连接关系，也是后面几节的技术主线：
 
-{{< figure src="/images/posts/grafana/1016-how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi/01-parts-wiring.svg"
-    caption="改造后的部件连接：街机原有的 10 个按键经排线接到 Raspberry Pi Zero 的 GPIO，2.4 英寸 LCD 通过 display driver 接收帧，而帧的来源是 Pi 上运行的代码向 Grafana API 取回渲染好的图表。" >}}
+![改造后的部件连接：街机原有的 10 个按键经排线接到 Raspberry Pi Zero 的 GPIO，2.4 英寸 LCD 通过 display driver 接收帧，而帧的来源是 Pi 上运行的代码向 Grafana API 取回渲染好的图表。](/images/posts/grafana/1016-how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi/01-parts-wiring.svg)
 
 ## 破解引脚之谜
 
@@ -57,7 +56,7 @@ Wix 当时刚上线一个新服务，Mevorach 想格外关注对应的 dashboard
 
 > 💡 **译注**：为什么这个项目对可观测性团队有参考价值？因为它把"监控的可见性"从屏幕里搬到了物理空间——值班室里那块一直在轮播的墙屏，比任何告警配置都更早让人注意到异常趋势。真正的技术门槛其实不在硬件：GPIO 接按键、LCD 接排线都是照着教程就能做的事，难的是最后一步"用 Grafana API 取渲染好的图"。这也是这类项目的通用模式：Raspberry Pi 只当浏览器/渲染终端，图表渲染放在服务端，屏上不过是把图片或 kiosk 页面刷出来——这样 dashboard 的定义仍然只有一份，不会在设备上分叉。
 
-[观看完整演讲](/go/grafanaconline/2022/wix-electronics-hacking-to-display-grafana-dashboards-use-case/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text)，看这位 Wix 开发者一步步改造显示 Grafana dashboard 的项目。我们的全部 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text) 场次现在都可以点播。
+[观看完整演讲](https://grafana.com/go/grafanaconline/2022/wix-electronics-hacking-to-display-grafana-dashboards-use-case/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text)，看这位 Wix 开发者一步步改造显示 Grafana dashboard 的项目。我们的全部 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=how-to-convert-a-mini-arcade-machine-into-a-grafana-dashboard-display-with-raspberry-pi&plcmt=in-text) 场次现在都可以点播。
 
 ---
 

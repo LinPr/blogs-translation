@@ -73,8 +73,7 @@ Kyverno 提供了一个命令行界面（CLI），可以在把策略应用到集
 
 下图对比了优化前后的执行路径：
 
-{{< figure src="/images/posts/cncf/1369-optimizing-kyverno-cli-performance-my-lfx-mentorship-journey/01-before-after.svg"
-    caption="优化前：每个 GVK 串行拉取、每个资源重取 namespace、每个资源重建 RestMapper，三处固定开销被乘以资源数量。优化后：worker pool 并发拉取 GVK，namespace 走本地缓存，RestMapper 只在首次需要时发现一次。" >}}
+![优化前：每个 GVK 串行拉取、每个资源重取 namespace、每个资源重建 RestMapper，三处固定开销被乘以资源数量。优化后：worker pool 并发拉取 GVK，namespace 走本地缓存，RestMapper 只在首次需要时发现一次。](/images/posts/cncf/1369-optimizing-kyverno-cli-performance-my-lfx-mentorship-journey/01-before-after.svg)
 
 ### 结果与影响
 

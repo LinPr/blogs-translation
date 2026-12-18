@@ -21,13 +21,13 @@
 
 ---
 
-我们很高兴地宣布 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的 Grafana usage groups 功能正式发布。这项新功能在 Grafana Cloud Advanced 套餐中提供，帮助集中式可观测性团队和管理员追踪 metrics 用量，并把它归属回同一个共享 Grafana stack 内既有的各个组。
+我们很高兴地宣布 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的 Grafana usage groups 功能正式发布。这项新功能在 Grafana Cloud Advanced 套餐中提供，帮助集中式可观测性团队和管理员追踪 metrics 用量，并把它归属回同一个共享 Grafana stack 内既有的各个组。
 
 归根结底，Grafana usage groups 有助于治理与成本控制。本文将演示如何在 Grafana Cloud 中把 metrics 归属到不同团队。
 
 ## 如何组织和部署 Grafana stack
 
-在真实环境中，我们看到用户以几种方式[维护自己的 Grafana stack](/docs/grafana-cloud/fundamentals/cloud-portal/?pg=blog&plcmt=body-txt#your-grafana-cloud-stack)：
+在真实环境中，我们看到用户以几种方式[维护自己的 Grafana stack](https://grafana.com/docs/grafana-cloud/fundamentals/cloud-portal/?pg=blog&plcmt=body-txt#your-grafana-cloud-stack)：
 
 - **全组织共用一个 Grafana stack：** 很多客户把所有团队的指标都放进同一个托管 metrics 实例。这种做法的好处是透明和简单——默认情况下每个用户都能访问全部数据。
 - **每个团队一个 Grafana stack：** 一些管理员按团队、部门或业务单元分别部署 stack。这样管理员可以向对应团队做成本分摊（chargeback）或追踪归属用量。它把管理成本的责任交回给这些团队，让它们能独立、自主地管理自己的开销。
@@ -42,8 +42,7 @@
 
 下图对比了三种 stack 划分方式，以及 usage groups 在其中扮演的角色：
 
-{{< figure src="/images/posts/grafana/987-grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/01-stack-models.svg"
-    caption="三种常见的 Grafana stack 划分：全组织共享一个栈追求透明与简单，按团队分栈便于成本分摊，按环境分栈便于财务划分直接与间接成本。usage groups 在任一模型里都能在栈内部再切出成本视角，但它不改变限额与数据访问的边界——那两项仍以 stack 为单位。" >}}
+![三种常见的 Grafana stack 划分：全组织共享一个栈追求透明与简单，按团队分栈便于成本分摊，按环境分栈便于财务划分直接与间接成本。usage groups 在任一模型里都能在栈内部再切出成本视角，但它不改变限额与数据访问的边界——那两项仍以 stack 为单位。](/images/posts/grafana/987-grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/01-stack-models.svg)
 
 ## Grafana Cloud 中的 Grafana 用量洞察
 
@@ -62,7 +61,7 @@
 
 在测试账号上添加这段配置后，我们的 usage groups 会出现在 **Billing and Usage** dashboard 的 **Metrics Instance Usage Group Stats** 一行下面。
 
-再仔细看，可以确认这个例子里用量最大的 service 是 ingress-nginx。要进一步下钻了解这些用量是怎么累积起来的，可以去看 [cardinality dashboard](/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)。
+再仔细看，可以确认这个例子里用量最大的 service 是 ingress-nginx。要进一步下钻了解这些用量是怎么累积起来的，可以去看 [cardinality dashboard](https://grafana.com/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)。
 
 注意：每个 usage group 的 active series 计数只从该 usage group 配置生效的那一刻起可用。在此前写入的指标不会被回溯分析，也不会被归属到任何 usage group。
 
@@ -92,9 +91,9 @@
 
 我们很高兴展示 Grafana Cloud Advanced 中的 usage groups 功能，为你提供一种新方式，根据对团队或公司最合理的划分来搭建和维护 Grafana stack。
 
-如果你有兴趣为自己的 Grafana stack 配置 usage groups 并分享反馈，或者想进一步了解 Grafana Cloud Advanced，请联系[客户支持](/contact?about=grafana-cloud&topic=volume-pricing&value=volume%2Bbased%2Bpricing%2Binquiry&pg=grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud&plcmt=in-text)。
+如果你有兴趣为自己的 Grafana stack 配置 usage groups 并分享反馈，或者想进一步了解 Grafana Cloud Advanced，请联系[客户支持](https://grafana.com/contact?about=grafana-cloud&topic=volume-pricing&value=volume%2Bbased%2Bpricing%2Binquiry&pg=grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种使用场景的套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费层，以及适配各种使用场景的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -267,7 +267,7 @@ Peak memory usage: 1.36 GiB.
 
 与只在接收节点上执行的普通 s3 函数不同，这个函数 ① 先对桶做一次 listing。协调节点用这份列表 ② 把待处理的文件发送给集群中的每个节点，从而把工作并行化 ③。随后协调节点 ④ 汇集集群中各节点的中间结果，以 ⑤ 返回最终响应。下图展示了这一流程：
 
-{{< figure src="/images/posts/clickhouse/blog-0201-clickhouse-1-trillion-row-challenge/01-flow.svg" caption="s3Cluster 的执行路径：协调节点先列桶，再把文件分派到各节点并行读取聚合，最后汇集中间结果返回——与只在本节点执行的 s3 函数相比，多了一次 listing 和一次结果汇总。" >}}
+![s3Cluster 的执行路径：协调节点先列桶，再把文件分派到各节点并行读取聚合，最后汇集中间结果返回——与只在本节点执行的 s3 函数相比，多了一次 listing 和一次结果汇总。](/images/posts/clickhouse/blog-0201-clickhouse-1-trillion-row-challenge/01-flow.svg)
 
 我们最终的查询：
 

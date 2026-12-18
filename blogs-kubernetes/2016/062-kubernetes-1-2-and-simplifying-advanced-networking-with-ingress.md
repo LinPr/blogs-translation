@@ -22,14 +22,14 @@
 
 ---
 
-***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](/blog/2016/03/five-days-of-kubernetes-12)的第六篇。*
+***编者按：**这是[深入解读 Kubernetes 1.2 新特性系列](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第六篇。*
 *Ingress 目前处于 beta 阶段，正在活跃开发中。*
 
 在 Kubernetes 中，Service 和 Pod 的 IP 默认只能由集群网络路由。所有最终抵达边缘路由器的流量，要么被丢弃，要么被转发到别处。在 Kubernetes 1.2 里，我们改进了 Ingress 对象，以简化「让入站连接抵达集群服务」这件事。它可以被配置为给服务提供外部可达的 URL、对流量的负载均衡、终止 SSL、提供基于域名的虚拟主机等等。
 
 ### Ingress controller
 
-如今用容器或虚拟机时，配置一个 Web 服务器或负载均衡器比它本该有的难度要难。大多数 Web 服务器配置文件彼此非常相似。有一些应用带着奇怪的小癖好，往往会把事情搞砸，但大多数情况下你可以对它们套用同样的逻辑并得到想要的结果。在 Kubernetes 1.2 中，Ingress 资源体现了这个想法：Ingress controller 的职责就是处理某一「类」Ingress 的所有怪癖（这一类可能只是负载均衡器的一个实例，也可能是更复杂的前端组合，提供 GSLB、CDN、DDoS 防护等）。Ingress Controller 是一个守护进程，以 Kubernetes Pod 形式部署，它 watch ApiServer 的 `/ingresses` 端点，以获知 [Ingress 资源](/docs/user-guide/ingress/)的更新。它的工作就是满足入口（ingress）请求。
+如今用容器或虚拟机时，配置一个 Web 服务器或负载均衡器比它本该有的难度要难。大多数 Web 服务器配置文件彼此非常相似。有一些应用带着奇怪的小癖好，往往会把事情搞砸，但大多数情况下你可以对它们套用同样的逻辑并得到想要的结果。在 Kubernetes 1.2 中，Ingress 资源体现了这个想法：Ingress controller 的职责就是处理某一「类」Ingress 的所有怪癖（这一类可能只是负载均衡器的一个实例，也可能是更复杂的前端组合，提供 GSLB、CDN、DDoS 防护等）。Ingress Controller 是一个守护进程，以 Kubernetes Pod 形式部署，它 watch ApiServer 的 `/ingresses` 端点，以获知 [Ingress 资源](https://kubernetes.io/docs/user-guide/ingress/)的更新。它的工作就是满足入口（ingress）请求。
 
 你的 Kubernetes 集群必须有且只有一个支持 TLS 的 Ingress controller，下面的示例才能工作。如果你在云厂商上，先到 `kube-system` namespace 里找一个 Ingress controller 的 RC。如果没有，你可以部署 [nginx controller](https://github.com/kubernetes/contrib/tree/master/ingress/controllers/nginx)，或者[自己写一个](https://github.com/kubernetes/contrib/tree/master/ingress/controllers#writing-an-ingress-controller)，代码不到 100 行。
 
@@ -37,7 +37,7 @@
 
 下图示意流量与控制面的分工：
 
-{{< figure src="/images/posts/kubernetes/062-kubernetes-1-2-and-simplifying-advanced-networking-with-ingress/01-flow.svg" caption="Ingress controller 监听 ApiServer 的 /ingresses 端点，把 Ingress 规则翻译成自己的入口配置（如 nginx.conf）；外部 HTTPS 流量先到控制器，再由它按规则转发到后端 Service，最后到达 Pod。控制器是唯一真正干活的组件，Ingress 对象本身只是一份声明。" >}}
+![Ingress controller 监听 ApiServer 的 /ingresses 端点，把 Ingress 规则翻译成自己的入口配置（如 nginx.conf）；外部 HTTPS 流量先到控制器，再由它按规则转发到后端 Service，最后到达 Pod。控制器是唯一真正干活的组件，Ingress 对象本身只是一份声明。](/images/posts/kubernetes/062-kubernetes-1-2-and-simplifying-advanced-networking-with-ingress/01-flow.svg)
 
 ### TLS 终止与 HTTP 负载均衡
 
@@ -134,7 +134,7 @@ CLIENT VALUES:client\_address=10.48.0.1command=GETreal path=/
 
 ### 后续工作
 
-你可以通过文中的链接进一步了解 [Ingress API](/docs/user-guide/ingress/) 或各类 controller。Ingress 仍处于 beta，我们很希望听到你的意见来把它养大。你可以通过编写 controller 或演进 API 来贡献。所有与「[ingress](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=ingress%20meaning)」这个词含义相关的都在范围内，包括 DNS、不同的 TLS 模式、SNI、四层负载均衡、内容缓存、更多算法、更好的健康检查，这个清单还会继续。
+你可以通过文中的链接进一步了解 [Ingress API](https://kubernetes.io/docs/user-guide/ingress/) 或各类 controller。Ingress 仍处于 beta，我们很希望听到你的意见来把它养大。你可以通过编写 controller 或演进 API 来贡献。所有与「[ingress](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=ingress%20meaning)」这个词含义相关的都在范围内，包括 DNS、不同的 TLS 模式、SNI、四层负载均衡、内容缓存、更多算法、更好的健康检查，这个清单还会继续。
 
 参与的方式有很多。如果你对 Kubernetes 和网络特别感兴趣，可以关注：
 

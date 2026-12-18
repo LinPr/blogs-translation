@@ -48,7 +48,7 @@ Hacktoberfest 由 DigitalOcean 创办，今年这一届有全球各地组织主�
 
 ## 为 Hacktoberfest 贡献 Grafana LGTM Stack
 
-在 Grafana Labs，我们的使命是让指标民主化，让可观测性与监控人人都能用。我们相信开源软件是实现这一目标的关键。像 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 与 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 这样的开源工具，是全球可观测性技术栈的骨干。
+在 Grafana Labs，我们的使命是让指标民主化，让可观测性与监控人人都能用。我们相信开源软件是实现这一目标的关键。像 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 这样的开源工具，是全球可观测性技术栈的骨干。
 
 通过参与 Grafana Labs 的 Hacktoberfest，你为行业领先的可观测性工具做贡献，并与 Grafanista 们协作，直接影响我们的用户。你的贡献将帮助改进与扩展这些关键工具，让全球的组织与个人用上更强大、更易用的产品。
 
@@ -56,7 +56,7 @@ Hacktoberfest 由 DigitalOcean 创办，今年这一届有全球各地组织主�
 
 [现在就贡献](https://github.com/issues?q=is%3Aopen+is%3Aissue+label%3Ahacktoberfest+user%3Agrafana+)
 
-OSS 是 Grafana Labs 所做事情的[核心](/oss/?pg=join-grafana-labs-for-the-10th-hacktoberfest&plcmt=in-text)。正因如此，我们任何时候都欢迎贡献，每次能与社区协作都让我们兴奋。想获得温和入门的新贡献者可以搜索「[good first issue](https://github.com/issues?q=is%3Aopen+is%3Aissue+archived%3Afalse+label%3A%22good+first+issue%22+user%3Agrafana+)」标签，更有经验的贡献者可以看「help wanted」issue。
+OSS 是 Grafana Labs 所做事情的[核心](https://grafana.com/oss/?pg=join-grafana-labs-for-the-10th-hacktoberfest&plcmt=in-text)。正因如此，我们任何时候都欢迎贡献，每次能与社区协作都让我们兴奋。想获得温和入门的新贡献者可以搜索「[good first issue](https://github.com/issues?q=is%3Aopen+is%3Aissue+archived%3Afalse+label%3A%22good+first+issue%22+user%3Agrafana+)」标签，更有经验的贡献者可以看「help wanted」issue。
 
 为便于你贡献，我们一直在审核 issue，并给适合、且能在时间范围内完成的 issue 加上「hacktoberfest」标签。整个十月我们也会专门安排时间评审这些 PR，非常期待看到你的成果。
 

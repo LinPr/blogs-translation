@@ -24,9 +24,9 @@ Grafana 怎么就成了隐身斗篷？
 
 在 [Adobe](https://www.adobe.com/)，这只是他们把可观测性直接建进 CI/CD 流水线所用的四个工具之一，因此它对组织内数千名日常使用它的开发者来说基本上是隐形的——但影响依然实在。
 
-借助 [OpenTelemetry](https://opentelemetry.io/)、[Grafana](/grafana/?pg=blog&plcmt=body-txt)、Grafana [Mimir](/metrics/?pg=blog&plcmt=body-txt) 和 Grafana [Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)，Adobe 团队采纳了一套灵活且开放的可观测性策略，缩短了开发者的 mean time to hello world（从零到跑通第一个可观测性视图的时间），同时在 Grafana 中提供预置好的 dashboard。
+借助 [OpenTelemetry](https://opentelemetry.io/)、[Grafana](https://grafana.com/grafana/?pg=blog&plcmt=body-txt)、Grafana [Mimir](https://grafana.com/metrics/?pg=blog&plcmt=body-txt) 和 Grafana [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)，Adobe 团队采纳了一套灵活且开放的可观测性策略，缩短了开发者的 mean time to hello world（从零到跑通第一个可观测性视图的时间），同时在 Grafana 中提供预置好的 dashboard。
 
-在最近一场 ObservabilityCON 2022 演讲中——题为「[Observability strategy at Adobe with OpenTelemetry, Grafana, Mimir, and Tempo](/go/observabilitycon/2022/observability-strategy-adobe-with-open-telemetry-grafana-mimir-and-tempo/?pg=blog&plcmt=body-txt)」——可观测性高级经理 Sachin Garg 与软件开发高级经理 Chris Featherstone 分享了驱动其可观测性策略的三条原则，并演示了他们的开发者如何能在不到 5 分钟内搭起 Grafana dashboard，用来观察性能、跟踪 SLO。
+在最近一场 ObservabilityCON 2022 演讲中——题为「[Observability strategy at Adobe with OpenTelemetry, Grafana, Mimir, and Tempo](https://grafana.com/go/observabilitycon/2022/observability-strategy-adobe-with-open-telemetry-grafana-mimir-and-tempo/?pg=blog&plcmt=body-txt)」——可观测性高级经理 Sachin Garg 与软件开发高级经理 Chris Featherstone 分享了驱动其可观测性策略的三条原则，并演示了他们的开发者如何能在不到 5 分钟内搭起 Grafana dashboard，用来观察性能、跟踪 SLO。
 
 > 💡 **译注**：为什么「mean time to hello world」值得单独当成一个指标？因为它衡量的不是系统有多强，而是新团队接入所需的人力和等待时间。指标再全、后端再快，如果需要平台团队手工配置一周才能看到第一个图，可观测性在组织里的采用率就会被这道摩擦卡死——这正是 Adobe 把「自助开通耗时」设为北极星指标的原因。
 
@@ -46,8 +46,7 @@ Garg 分享了驱动 Adobe 现代化可观测性策略的三条关键原则：
 
 下图示意这套栈里数据的走向：采集统一走 OpenTelemetry，再按信号类型分流到 Mimir 与 Tempo，最后统一在 Grafana 里查看。
 
-{{< figure src="/images/posts/grafana/1098-reduce-mean-time-to-hello-world-with-opentelemetry-grafana-mimir-grafana-tempo-and-grafana-inside-adobes-observability-stack/01-adobe-stack.svg"
-    caption="Adobe 的可观测性数据流：OpenTelemetry 负责采集，指标落 Mimir、链路落 Tempo，Grafana 作为统一查询与展示层，开发者通过自助式部署拿到预置 dashboard。" >}}
+![Adobe 的可观测性数据流：OpenTelemetry 负责采集，指标落 Mimir、链路落 Tempo，Grafana 作为统一查询与展示层，开发者通过自助式部署拿到预置 dashboard。](/images/posts/grafana/1098-reduce-mean-time-to-hello-world-with-opentelemetry-grafana-mimir-grafana-tempo-and-grafana-inside-adobes-observability-stack/01-adobe-stack.svg)
 
 ## 五分钟或更短时间内建好 Grafana dashboard
 
@@ -57,7 +56,7 @@ Garg 分享了驱动 Adobe 现代化可观测性策略的三条关键原则：
 
 默认 dashboard 展示了从 Kubernetes namespace 指标到 SLO 的各类内容。
 
-Featherstone 的团队还能构建深度下钻的 dashboard，用来可视化通过 OpenTelemetry 采集并存储在 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 中的指标与链路。
+Featherstone 的团队还能构建深度下钻的 dashboard，用来可视化通过 OpenTelemetry 采集并存储在 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 中的指标与链路。
 
 「我们测试过四五种不同的链路后端：Cassandra、Elasticsearch、OpenSearch，以及一些商业方案，」Featherstone 说，「最后我们选了 Tempo，因为我们的目标是每秒 100 万样本，而我们就是在这个量级上测的 Tempo。」
 
@@ -67,7 +66,7 @@ Featherstone 的团队还能构建深度下钻的 dashboard，用来可视化通
 
 所有这些造就了一个无摩擦、隐形的可观测性流程，开发者用起来毫不费力。「我希望（我们的工程师）多想想功能开发，少想可观测性，」Featherstone 说。而有了 Grafana，他们恰好可以做到这一点。
 
-*[观看完整的 ObservabilityCON 演讲](/go/observabilitycon/2022/observability-strategy-adobe-with-open-telemetry-grafana-mimir-and-tempo/?pg=blog&plcmt=body-txt)，了解 Adobe 如何构建一个提供「Kevin Bacon 视图」的 dashboard，把指标、链路、日志、profiling 等关联起来。我们在 [ObservabilityCON 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播观看。*
+*[观看完整的 ObservabilityCON 演讲](https://grafana.com/go/observabilitycon/2022/observability-strategy-adobe-with-open-telemetry-grafana-mimir-and-tempo/?pg=blog&plcmt=body-txt)，了解 Adobe 如何构建一个提供「Kevin Bacon 视图」的 dashboard，把指标、链路、日志、profiling 等关联起来。我们在 [ObservabilityCON 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播观看。*
 
 ---
 

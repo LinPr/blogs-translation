@@ -75,8 +75,7 @@ KubeadmControlPlane 和 MachineDeployment 都支持基于新 update extension �
 
 想深入了解这个特性，请务必参加 KubeCon EU（阿姆斯特丹）的专场 [In-place Updates with Cluster API: The Sweet Spot Between Immutable and Mutable Infrastructure](https://kccnceu2026.sched.com/event/2CW1r/in-place-updates-with-cluster-api-the-sweet-spot-between-immutable-and-mutable-infrastructure-fabrizio-pandini-stefan-buringer-broadcom?iframe=yes&w=100%&sidebar=yes&bg=no)！
 
-{{< figure src="/images/posts/cncf/1403-cluster-api-v1-12-introducing-in-place-updates-and-chained-upgrades/01-rollout-vs-inplace.svg"
-    caption="两条路径都被保留：改 spec 之后由 Cluster API 判断该重建机器还是原地打补丁，用户不需要在 YAML 里选边。" >}}
+![两条路径都被保留：改 spec 之后由 Cluster API 判断该重建机器还是原地打补丁，用户不需要在 YAML 里选边。](/images/posts/cncf/1403-cluster-api-v1-12-introducing-in-place-updates-and-chained-upgrades/01-rollout-vs-inplace.svg)
 
 > 💡 **译注**：判断标准其实很朴素——这次变更会不会让节点上的 Pod 必须重启。换 kubelet 参数、打 OS 补丁、改容器运行时版本，这些都要重启 kubelet 或重启节点，那就老老实实 rollout；改的是云厂商账号凭据、机器标签、或者某个不需要重启就生效的 agent 配置，原地改才划算。原文特意强调「不是二选一」，是因为一旦用户能自由选择，就必须自己承担「为省一次重建而放弃不可变性」的代价——这也是为什么它被做成可插拔的 extension 而非默认行为。
 
@@ -96,8 +95,7 @@ Cluster API 会负责优化并减少工作节点的升级步骤；事实上，�
 
 同样，可扩展性是这个特性的核心：[upgrade plan runtime extension](https://cluster-api.sigs.k8s.io/tasks/experimental-features/runtime-sdk/implement-upgrade-plan-hooks) 可用于影响升级计划的计算方式；类似地，[lifecycle hooks](https://cluster-api.sigs.k8s.io/tasks/experimental-features/runtime-sdk/implement-lifecycle-hooks) 可用于在升级期间自动化其他必须完成的任务，例如在控制面更新完成后升级某个 addon。
 
-{{< figure src="/images/posts/cncf/1403-cluster-api-v1-12-introducing-in-place-updates-and-chained-upgrades/02-chained-upgrade.svg"
-    caption="用户只声明目标版本，中间的 minor 升级由控制器编排：控制面逐级走，工作节点在允许时跳过中间版本。" >}}
+![用户只声明目标版本，中间的 minor 升级由控制器编排：控制面逐级走，工作节点在允许时跳过中间版本。](/images/posts/cncf/1403-cluster-api-v1-12-introducing-in-place-updates-and-chained-upgrades/02-chained-upgrade.svg)
 
 从我们的视角看，链式升级最适合那些难以跟上 Kubernetes minor 发布节奏的用户——比如他们想一年只升一次，然后一次跨三个版本（n-3 → n）。但请注意：能轻松跨多个 minor 版本升级，并不构成不经常给集群打补丁的借口！
 

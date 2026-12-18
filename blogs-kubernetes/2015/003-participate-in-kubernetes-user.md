@@ -54,8 +54,8 @@
 
 只有走到“完成访谈”这一步的人才会收到礼品码，这条约束写在原文的脚注里，避免读者误以为填问卷即有奖励。
 
-- [←上一篇](/blog/2015/03/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/04/Weekly-Kubernetes-Community-Hangout/)
+- [←上一篇](https://kubernetes.io/blog/2015/03/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/Weekly-Kubernetes-Community-Hangout/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -21,7 +21,7 @@
 
 ---
 
-就是今天！我们很高兴宣布 Grafana 3.0 beta 发布，同时带来 [Grafana.net](/?pg=grafana-3-0-beta-released&plcmt=in-text) 的预览版。距离上一个版本大约三个月，这段时间我们一直非常忙。这是 Grafana 有史以来最大的一次更新，包含 30 多位贡献者提交的 1500 多个 commit。
+就是今天！我们很高兴宣布 Grafana 3.0 beta 发布，同时带来 [Grafana.net](https://grafana.com/?pg=grafana-3-0-beta-released&plcmt=in-text) 的预览版。距离上一个版本大约三个月，这段时间我们一直非常忙。这是 Grafana 有史以来最大的一次更新，包含 30 多位贡献者提交的 1500 多个 commit。
 
 继续往下读，了解 3.0 都有哪些新东西，或者：
 
@@ -50,11 +50,11 @@ Raintank 承诺 Grafana 走 100% 开源的路线。我们不想走「open core�
 
 > 💡 **译注**：三种插件不是并列关系，而是「一层套一层」。Data Source 只负责把查询翻译成后端能懂的语言、把返回结果塞回时序结构；Panel 只负责把时序数据画出来；App 则是前两者的**分发容器**——它可以把「一套 Zabbix 数据源 + 两个专用面板 + 三张预置 Dashboard + 一个配置页」打成一个包，用户 `grafana-cli` 装一次就得到完整体验。这一层容器是 3.0 真正的设计增量：它把「装插件」从「装一个零件」变成「装一个产品」。
 
-{{< figure src="/images/posts/grafana/022-grafana-3-0-beta-released/01-plugin-architecture.svg" caption="Grafana 3.0 的插件模型与分发链路：三类插件构成公共契约，grafana-cli 从 Grafana.net 拉包落到本地插件目录，Grafana 启动时扫描注册，无需重新编译。" >}}
+![Grafana 3.0 的插件模型与分发链路：三类插件构成公共契约，grafana-cli 从 Grafana.net 拉包落到本地插件目录，Grafana 启动时扫描注册，无需重新编译。](/images/posts/grafana/022-grafana-3-0-beta-released/01-plugin-architecture.svg)
 
 ### Grafana.net
 
-一个 [Grafana.net](/?pg=grafana-3-0-beta-released&plcmt=in-text) 的预览版随本次发布一起上线。我们认为它是 Grafana 的完美补充。
+一个 [Grafana.net](https://grafana.com/?pg=grafana-3-0-beta-released&plcmt=in-text) 的预览版随本次发布一起上线。我们认为它是 Grafana 的完美补充。
 
 [Grafana.net](http://Grafana.net) 目前提供一个中央仓库，社区可以在这里发现并分享面向 Grafana 3.0 及以上版本的插件（Data Source、Panel、App）和 Dashboard。
 
@@ -90,7 +90,7 @@ Playlist 甚至不必包含多个 Dashboard；你可以用这个特性周期性�
 
 > 💡 **译注**：远程控制能成立的关键在于「Playlist 的 URL 就是全部状态」——大堂那台机器不是被远程操作的，它只是一个停在某个 URL 上的浏览器，屏幕内容完全由服务端这份 Playlist 配置决定。所以「改配置」和「换屏幕」是同一个动作的两个时刻，中间隔着一个轮播周期。反过来说，这就是它的边界：延迟至少一个周期，且必须等这一轮跑完才切换，不适合需要秒级响应的场景。
 
-{{< figure src="/images/posts/grafana/022-grafana-3-0-beta-released/02-playlist-remote-control.svg" caption="Playlist 的远程控制模型：编辑者只改服务端配置，大堂电视停在 Playlist URL 上，改动在下一个轮播周期生效；只放一个 dashboard 时它等价于远程定时整页刷新。" >}}
+![Playlist 的远程控制模型：编辑者只改服务端配置，大堂电视停在 Playlist URL 上，改动在下一个轮播周期生效；只放一个 dashboard 时它等价于远程定时整页刷新。](/images/posts/grafana/022-grafana-3-0-beta-released/02-playlist-remote-control.svg)
 
 ### 改进的 UI
 
@@ -116,7 +116,7 @@ Grafana 3.0 的 UI 有大幅更新，不仅更好看，还包含了不少可用�
 
 #### Prometheus
 
-[Prometheus](/oss/prometheus/?pg=grafana-3-0-beta-released&plcmt=in-text) 数据源现在支持 annotation。
+[Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-3-0-beta-released&plcmt=in-text) 数据源现在支持 annotation。
 
 #### InfluxDB
 
@@ -149,8 +149,8 @@ Grafana 3.0 还带来了对 InfluxDB 0.11 的支持。
 来自 v2.6 的 Dashboard 是兼容的，应该不需要手工修改。但在一些边缘场景下，使用了模板化（templating）的 Dashboard 可能会失效。如果遇到这种情况，进入该模板变量的编辑视图并点击 Update 按钮即可。原因是我们简化了变量格式系统：模板变量现在存储时不带任何格式（glob/regex 等），这些格式在变量被插值（interpolate）时才即时应用。
 
 - 插件 API：插件 API 发生了变化，因此如果你在使用自定义的数据源（或面板），它们也需要相应更新。
-- InfluxDB 0.8：这个数据源不再随版本发布，你仍然可以从 [Grafana.net](/?pg=grafana-3-0-beta-released&plcmt=in-text) 手工安装。
-- KairosDB：这个数据源同样不再随 Grafana 发布，你可以从 [Grafana.net](/?pg=grafana-3-0-beta-released&plcmt=in-text) 手工安装。
+- InfluxDB 0.8：这个数据源不再随版本发布，你仍然可以从 [Grafana.net](https://grafana.com/?pg=grafana-3-0-beta-released&plcmt=in-text) 手工安装。
+- KairosDB：这个数据源同样不再随 Grafana 发布，你可以从 [Grafana.net](https://grafana.com/?pg=grafana-3-0-beta-released&plcmt=in-text) 手工安装。
 
 ### Changelog
 

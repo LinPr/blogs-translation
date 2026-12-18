@@ -80,7 +80,7 @@ ClickCannon 是一个可以用 OpenTelemetry 日志与 trace 对 ClickHouse 实�
 
 有了这些基础设施，我们就能快速评估 schema 改动、跨迭代比较结果，并在可控、可重复的条件下度量它们的影响。
 
-{{< figure src="/images/posts/clickhouse/blog-0638-making-clickstack-5x-faster-clickhouse-observability/01-flow.svg" caption="ClickStack 的 schema 优化闭环：热点查询模式先被枚举成固定工作负载，任何 schema 改动都要在同一套基准环境里过五项指标，任一项回退就放弃或改写方案。" >}}
+![ClickStack 的 schema 优化闭环：热点查询模式先被枚举成固定工作负载，任何 schema 改动都要在同一套基准环境里过五项指标，任一项回退就放弃或改写方案。](/images/posts/clickhouse/blog-0638-making-clickstack-5x-faster-clickhouse-observability/01-flow.svg)
 
 ## 测试方法 {#testing_approach}
 

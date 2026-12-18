@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-我很高兴地宣布，GrafanaCon EU 的所有演讲都可以在我们的 [YouTube 频道](https://www.youtube.com/playlist?list=PLDGkOdUX1UjpXR6BexaDoOIc0ksE2MzFI) 上看到了！我也会把这些视频嵌入官网的 [GrafanaCon 页面](/grafanacon?pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text)，并陆续补上所有演讲者幻灯片的下载链接。我还在整理这次活动的几百张照片，之后会搭一个相册，让你看看大家在 GrafanaCon 上玩得多开心。希望你喜欢本周的文章与更新清单！
+我很高兴地宣布，GrafanaCon EU 的所有演讲都可以在我们的 [YouTube 频道](https://www.youtube.com/playlist?list=PLDGkOdUX1UjpXR6BexaDoOIc0ksE2MzFI) 上看到了！我也会把这些视频嵌入官网的 [GrafanaCon 页面](https://grafana.com/grafanacon?pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text)，并陆续补上所有演讲者幻灯片的下载链接。我还在整理这次活动的几百张照片，之后会搭一个相册，让你看看大家在 GrafanaCon 上玩得多开心。希望你喜欢本周的文章与更新清单！
 
 #### 最新稳定版本
 
@@ -34,7 +34,7 @@ Grafana **5.0.3** 现已可用。查看完整的 release notes 了解 Grafana v5
 
 [**GrafanaCon EU：设计与可观测性**](https://victorops.com/blog/grafanacon-eu-design-and-observability)：VictorOps 今年作为金牌赞助商参与了 GrafanaCon EU，我们很高兴他们参与其中。在一次以设计为中心的对话之后，Hannah 开始思考：为什么设计对数据驱动的团队如此重要？监控、数据与设计领域的专家恰好都聚在一处，GrafanaCon 正是提出这个问题的完美场合。
 
-[**Cloudprober：开源的黑盒监控软件**](https://opensource.googleblog.com/2018/03/cloudprober-open-source-black-box.html)：Google Open Source 刚刚发布了关于他们黑盒监控项目 [Cloudprober](http://github.com/google/cloudprober) 的文章。Cloudprober 提供了一种简单的方式，与你的 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text) 和 Grafana 技术栈集成。
+[**Cloudprober：开源的黑盒监控软件**](https://opensource.googleblog.com/2018/03/cloudprober-open-source-black-box.html)：Google Open Source 刚刚发布了关于他们黑盒监控项目 [Cloudprober](http://github.com/google/cloudprober) 的文章。Cloudprober 提供了一种简单的方式，与你的 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text) 和 Grafana 技术栈集成。
 
 [**用 Zipkin 和 OpenTracing 追踪你的微服务应用**](https://www.cncf.io/blog/2018/03/19/trace-your-microservices-application-with-zipkin-and-opentracing/)：在第一次 CNCF Italy Meetup 上，Walter 分享了他用 Zipkin 和 OpenTracing 给一个 PHP 微服务环境做插桩的经验。他讨论了追踪的重要性与价值，并展示了一些漂亮的 Grafana dashboard。文章底部附有视频。
 
@@ -70,7 +70,7 @@ Grafana **5.0.3** 现已可用。查看完整的 release notes 了解 Grafana v5
 
 好了，这一期又结束了。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_37&pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_37&pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_37&pg=timeshiftgrafanabuzz-1w-issue-37&plcmt=in-text)。
 
 ## 总结
 

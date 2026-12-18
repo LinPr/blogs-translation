@@ -229,7 +229,7 @@ Scale to: 80 / 0.53 = 151 cores (same as before!)
 
 关键洞察是：**不同的时间窗口擅长不同的事**——短窗口负责灵敏的缩容，长窗口负责稳定的扩容决策。把两个窗口的推荐合并起来，我们同时拿到了两者的好处。
 
-{{< figure src="/images/posts/clickhouse/blog-0838-smarter-auto-scaling/01-flow.svg" caption="双窗口推荐器的决策链路：10 分钟中位数平滑出峰值用量后，两窗各自出推荐，再按方向合并（分歧时跑 hunting check），最后由目标追踪算出新规格。" >}}
+![双窗口推荐器的决策链路：10 分钟中位数平滑出峰值用量后，两窗各自出推荐，再按方向合并（分歧时跑 hunting check），最后由目标追踪算出新规格。](/images/posts/clickhouse/blog-0838-smarter-auto-scaling/01-flow.svg)
 
 配合基于内存的推荐与空闲机制，这些改动让我们的 ClickHouse 自动扩缩系统更快、更稳、更省钱，让客户可以放心地跑生产负载。双窗口推荐器与目标追踪算法提供了扎实的基础，我们也在继续打磨扩缩算法，让分配量更贴近真实利用率。
 

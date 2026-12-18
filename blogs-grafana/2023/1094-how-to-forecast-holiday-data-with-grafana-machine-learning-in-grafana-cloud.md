@@ -21,7 +21,7 @@
 
 ---
 
-一年多一点之前，我们[发布了 Grafana Machine Learning](/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)，让 Grafana Cloud Pro 与 Advanced 用户能方便地查看自己时间序列的预测值。最近我们又为 Grafana Machine Learning 增加了[异常检测（Outlier Detection）](/blog/2022/12/22/introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)：它让你能监控一组同类对象（比如 Kubernetes 中经负载均衡的一组 pod），并在其中某个对象的行为开始偏离同伴时告警。今天我们要谈的是 Grafana Machine Learning 的另一个新特性，它帮助用户把预测做得更准：Holidays。
+一年多一点之前，我们[发布了 Grafana Machine Learning](https://grafana.com/blog/2021/10/13/introducing-grafana-machine-learning-for-grafana-cloud-with-metrics-forecasting/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)，让 Grafana Cloud Pro 与 Advanced 用户能方便地查看自己时间序列的预测值。最近我们又为 Grafana Machine Learning 增加了[异常检测（Outlier Detection）](https://grafana.com/blog/2022/12/22/introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)：它让你能监控一组同类对象（比如 Kubernetes 中经负载均衡的一组 pod），并在其中某个对象的行为开始偏离同伴时告警。今天我们要谈的是 Grafana Machine Learning 的另一个新特性，它帮助用户把预测做得更准：Holidays。
 
 ## 问题：预测为什么会失准
 
@@ -41,7 +41,7 @@ Grafana Machine Learning 的 Holidays 特性正是为此而生。它把特定、
 
 下图示意假日从外部日历进入预测模型的过程：
 
-{{< figure src="/images/posts/grafana/1094-how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud/01-holidays-flow.svg" caption="Holidays 的接入路径：iCalendar 提供事件日期，Holiday 对象是这些事件的集合，可关联到多个 forecast，并在每日重训时被 Prophet 消费。" >}}
+![Holidays 的接入路径：iCalendar 提供事件日期，Holiday 对象是这些事件的集合，可关联到多个 forecast，并在每日重训时被 Prophet 消费。](/images/posts/grafana/1094-how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud/01-holidays-flow.svg)
 
 > 💡 **译注**：Prophet 本身不认识「节假日」这个概念，它只认识两类输入——时间序列本身的周期结构，以及一张「日期 → 事件名」的外部表。Holidays 功能做的就是把 iCalendar 转成后者，让假日成为模型里的一个显式回归项，而不是指望它从数据里自己猜出来。为什么必须显式给？因为每年假日日期浮动（感恩节是 11 月第四个星期四）、且单个假日在一年的样本里只出现一次，模型的年季节性根本无从学到「这一天应该低」。这也解释了为什么假日事件要带上**历史**日期：模型是靠过去几年同一假日的表现来估这个偏移量的。
 
@@ -92,9 +92,9 @@ Grafana Machine Learning 的 Holidays 特性正是为此而生。它把特定、
 
 Grafana Machine Learning 的目标是预测你的时间序列数据，无论数据来自哪里——存在 Prometheus、Postgres，甚至 Grafana Loki 里都可以。但现实世界中总有一些事件是模型根本无法提前知道的。新的 Holidays 特性让你仅凭一份自己惯用的 iCalendar，就能把这类知识带进预测。对于我们上面这种由人行为驱动的指标来说，这一点至关重要：它能帮你避免在那些你明知会表现不同的日子里，被毫无意义的告警叫醒。
 
-想了解更多，请看 [Grafana Machine Learning 文档](/docs/grafana-cloud/machine-learning/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)。你也可以在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text) 的 #machine-learning 频道找到 Grafana Machine Learning 团队。
+想了解更多，请看 [Grafana Machine Learning 文档](https://grafana.com/docs/grafana-cloud/machine-learning/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text)。你也可以在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text) 的 #machine-learning 频道找到 Grafana Machine Learning 团队。
 
-*Grafana Machine Learning 面向所有处于 [Grafana Cloud](/products/cloud/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text) Pro 或 Advanced 套餐的客户。如果你还没在用 Grafana Cloud，可以[注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
+*Grafana Machine Learning 面向所有处于 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-forecast-holiday-data-with-grafana-machine-learning-in-grafana-cloud&plcmt=in-text) Pro 或 Advanced 套餐的客户。如果你还没在用 Grafana Cloud，可以[注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
 
 ---
 

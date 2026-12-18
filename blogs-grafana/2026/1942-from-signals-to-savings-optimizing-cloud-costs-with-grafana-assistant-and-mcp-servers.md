@@ -25,9 +25,9 @@
 
 上手上面这套方案只需要几步：
 
-1. **部署 [Grafana Kubernetes Monitoring Helm chart](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/configuration/helm-chart-config/helm-chart/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**，采集 Kubernetes 成本优化所需的遥测数据。
-2. **可选地启用 [Cloud Provider Observability](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**，以便在你希望优化云成本时采集云基础设施与服务的指标。
-3. **把源码控制系统**（例如 GitHub 或 GitLab）**与 [Grafana Assistant 通过 MCP 集成](/docs/grafana-cloud/machine-learning/assistant/configure/mcp-servers/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**。
+1. **部署 [Grafana Kubernetes Monitoring Helm chart](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/configuration/helm-chart-config/helm-chart/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**，采集 Kubernetes 成本优化所需的遥测数据。
+2. **可选地启用 [Cloud Provider Observability](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**，以便在你希望优化云成本时采集云基础设施与服务的指标。
+3. **把源码控制系统**（例如 GitHub 或 GitLab）**与 [Grafana Assistant 通过 MCP 集成](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/configure/mcp-servers/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)**。
 4. **提示 Assistant** 分析你的环境并识别节省成本的机会。
 
 从那里开始，Assistant 可以帮你从原始遥测自动走向真实的成本节省。
@@ -53,9 +53,9 @@ Grafana Assistant 可以帮你在云原生环境中快速识别成本优化机�
 - **Jenkins**：提问"最新的 Jenkins pipeline 错误是什么？"，以排查近期的 CI/CD 失败。
 - **LaunchDarkly**：提问"最近哪些 feature flag 有变化？"，以了解近期的功能发布或配置更新。
 
-想更深入了解 Assistant 以及如何配置 MCP 集成，请查看我们的 [Assistant 文档](/docs/grafana-cloud/machine-learning/assistant/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)。
+想更深入了解 Assistant 以及如何配置 MCP 集成，请查看我们的 [Assistant 文档](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=from-signals-to-savings-optimizing-cloud-costs-with-grafana-assistant-and-mcp-servers&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费套餐以及适配各种场景的付费方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费套餐以及适配各种场景的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 下图示意从遥测数据到成本节省的闭环：
 

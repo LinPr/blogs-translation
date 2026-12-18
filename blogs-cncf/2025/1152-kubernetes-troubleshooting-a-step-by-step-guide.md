@@ -37,8 +37,7 @@
 
 下图把这个退避节奏按时间轴摊开：
 
-{{< figure src="/images/posts/cncf/1152-kubernetes-troubleshooting-a-step-by-step-guide/01-crashloop-backoff.svg"
-    caption="CrashLoopBackOff 的退避节奏：容器每崩一次，重启间隔就拉长一次，所以日志里崩溃的时间戳会越来越稀。" >}}
+![CrashLoopBackOff 的退避节奏：容器每崩一次，重启间隔就拉长一次，所以日志里崩溃的时间戳会越来越稀。](/images/posts/cncf/1152-kubernetes-troubleshooting-a-step-by-step-guide/01-crashloop-backoff.svg)
 
 > 💡 **译注**：退避（backoff）递增的意义在于避免「崩溃—重启」把节点 CPU 打满。如果 Kubelet 不做退避，一个启动即崩的容器会以秒级频率反复拉起，日志与镜像拉取会把节点拖垮，而真正的错误信息反而被淹没。所以看到 `CrashLoopBackOff` 时，别急着加资源，先看 `restartCount` 与 `Last State` 里的退出码：`OOMKilled` 指向内存，`Error` + 非零退出码指向应用代码，`Completed` 则可能是启动命令写错。
 

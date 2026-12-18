@@ -35,8 +35,7 @@ Cloud Native Spotlight: KEDA & Dapr Projects | OpenObservability Talks
 
 [Dapr](https://dapr.io/) 为在 Kubernetes 上构建微服务提供了应用运行时。一个与应用并排的智能 sidecar 接管了消息、pub-sub、服务间通信、存储、缓存、密钥管理等事务，因此你的应用除了本机 sidecar 之外，不需要再操心别的。
 
-{{< figure src="/images/posts/cncf/1366-building-microservices-the-easy-way-with-dapr/01-dapr-sidecar.svg"
-    caption="Dapr 把中间件细节挡在 sidecar 里：应用只与本机进程对话，组件实现（Kafka、Redis、数据库）可替换，扩缩交给 KEDA。" >}}
+![Dapr 把中间件细节挡在 sidecar 里：应用只与本机进程对话，组件实现（Kafka、Redis、数据库）可替换，扩缩交给 KEDA。](/images/posts/cncf/1366-building-microservices-the-easy-way-with-dapr/01-dapr-sidecar.svg)
 
 ### 走向开源
 

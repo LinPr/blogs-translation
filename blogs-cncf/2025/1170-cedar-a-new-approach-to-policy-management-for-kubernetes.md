@@ -40,8 +40,7 @@ Cedar 与 Kubernetes 的集成克服了这些挑战。管理员可以使用同�
 
 如下图所示，Cedar 可以校验 Kubernetes API 的多个扩展点；而在传统做法里，授权与准入校验各自使用不同的策略格式来实现 Kubernetes 中的访问控制。
 
-{{< figure src="/images/posts/cncf/1170-cedar-a-new-approach-to-policy-management-for-kubernetes/01-cedar-vs-rbac.svg"
-    caption="左：传统做法里 RBAC 管授权、webhook 管准入，两套格式两处求值；右：Cedar 让授权与准入两个 webhook 复用同一引擎，策略本身以 CRD 存在集群内。" >}}
+![左：传统做法里 RBAC 管授权、webhook 管准入，两套格式两处求值；右：Cedar 让授权与准入两个 webhook 复用同一引擎，策略本身以 CRD 存在集群内。](/images/posts/cncf/1170-cedar-a-new-approach-to-policy-management-for-kubernetes/01-cedar-vs-rbac.svg)
 
 > 💡 **译注**：理解 Cedar 价值的关键是看清 Kubernetes 里「策略」其实是两个不同时刻的判断。授权发生在请求被 API server 受理之前，回答「这个身份能不能做这件事」；准入发生在对象即将落盘之前，回答「这个对象长这个样子行不行」。过去两者的表达力天然不同（RBAC 只有角色绑定，准入 webhook 却能读完整对象），于是同一个业务规则被拆成两处、两种语言、两个团队维护——安全缝隙就是这么产生的。Cedar 的做法是把两者都归约成「对请求/对象的属性判断」，于是「能创建 pod」和「pod 必须有 owner 标签」可以写进同一份策略。代价是求值必须快：Cedar 强调有界延迟的实时求值，因为它在请求路径上同步执行。
 

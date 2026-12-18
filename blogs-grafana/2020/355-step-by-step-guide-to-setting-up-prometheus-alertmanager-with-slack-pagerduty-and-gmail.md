@@ -20,15 +20,15 @@
 
 ---
 
-> 更新：如果你想要开箱即用的 on-call 管理方案，我们现在提供 [Grafana Cloud IRM](/blog/2025/03/11/oncall-management-incident-response-grafana-cloud-irm/)，把 on-call 与事件响应管理放进同一个应用里。你可以现在就试用 [Grafana Cloud 免费版](/auth/sign-up/create-user?pg=blog&redirectPath=irm&plcmt=in-text)。
+> 更新：如果你想要开箱即用的 on-call 管理方案，我们现在提供 [Grafana Cloud IRM](https://grafana.com/blog/2025/03/11/oncall-management-incident-response-grafana-cloud-irm/)，把 on-call 与事件响应管理放进同一个应用里。你可以现在就试用 [Grafana Cloud 免费版](https://grafana.com/auth/sign-up/create-user?pg=blog&redirectPath=irm&plcmt=in-text)。
 
-在上一篇博客[《用简单的 Hello World 项目来探索 Prometheus》](/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/)里，我介绍了三个用来感受 Prometheus 能做什么的项目。这一篇我想分享自己是怎么进一步熟悉 [Prometheus Alertmanager](/docs/grafana/latest/datasources/alertmanager/)、以及如何为 Slack、PagerDuty 和 Gmail 配置告警通知的。
+在上一篇博客[《用简单的 Hello World 项目来探索 Prometheus》](https://grafana.com/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/)里，我介绍了三个用来感受 Prometheus 能做什么的项目。这一篇我想分享自己是怎么进一步熟悉 [Prometheus Alertmanager](https://grafana.com/docs/grafana/latest/datasources/alertmanager/)、以及如何为 Slack、PagerDuty 和 Gmail 配置告警通知的。
 
 （下文会多次引用上一篇博客，建议先读完它再继续。）
 
 ## 基础概念
 
-你可以用 [Grafana Cloud](/products/cloud/) 在几分钟内上手 [Prometheus](/oss/prometheus/)。我们有免费和付费的 Grafana Cloud 方案，覆盖各种使用场景——现在就可以免费注册。
+你可以用 [Grafana Cloud](https://grafana.com/products/cloud/) 在几分钟内上手 [Prometheus](https://grafana.com/oss/prometheus/)。我们有免费和付费的 Grafana Cloud 方案，覆盖各种使用场景——现在就可以免费注册。
 
 用 Prometheus 配告警是两步流程：
 
@@ -43,7 +43,7 @@
 
 ### 第 1 步：在 Prometheus 里创建告警规则
 
-我们从之前为每个项目准备好的四个子目录开始：**server、node_exporter、github_exporter 和 prom_middleware**。具体过程在[这篇](/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/)博客里讲过。
+我们从之前为每个项目准备好的四个子目录开始：**server、node_exporter、github_exporter 和 prom_middleware**。具体过程在[这篇](https://grafana.com/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/)博客里讲过。
 
 我们进入 **server** 子目录，用代码编辑器打开其中的内容，然后新建一个规则文件。在 **rules.yml** 里，你要写明希望被通知的条件。
 
@@ -267,7 +267,7 @@ receivers:
 
 就这些了！
 
-{{< figure src="/images/posts/grafana/355-step-by-step-guide-to-setting-up-prometheus-alertmanager-with-slack-pagerduty-and-gmail/01-alert-flow.svg" caption="告警链路：Prometheus 按 evaluation_interval 求值 rules.yml，把触发的告警推给 Alertmanager 的 9093 端口，再由 route 选中 receiver，分别投递到 Slack、PagerDuty 与 Gmail。" >}}
+![告警链路：Prometheus 按 evaluation_interval 求值 rules.yml，把触发的告警推给 Alertmanager 的 9093 端口，再由 route 选中 receiver，分别投递到 Slack、PagerDuty 与 Gmail。](/images/posts/grafana/355-step-by-step-guide-to-setting-up-prometheus-alertmanager-with-slack-pagerduty-and-gmail/01-alert-flow.svg)
 
 ## 总结
 

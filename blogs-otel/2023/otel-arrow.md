@@ -37,7 +37,7 @@
 
 OpenTelemetry Protocol with Apache Arrow 应运而生，是满足这一日益增长需求的关键方案。
 
-![OpenTelemetry + Apache Arrow Logos](./otel-arrow.png)
+![OpenTelemetry + Apache Arrow Logos](<https://opentelemetry.io/blog/2023/otel-arrow/otel-arrow.png)
 
 历史上，当遥测数据量适中时，其网络表示并不构成重大问题。这类数据通常使用各种序列化框架封装为结构化对象。直到最近，OpenTelemetry 主要支持 JSON 或更常用的基于 protobuf 的二进制格式来传输 metrics、logs 和 traces。这种选择（尤其是 protobuf）在简单性、数据表示效率和性能之间提供了良好的平衡，特别是在网络上传输低到中等量的复杂遥测对象时。
 
@@ -55,7 +55,7 @@ OpenTelemetry Protocol with Apache Arrow 应运而生，是满足这一日益增
    重复字段名，压缩率低                  字典编码/压缩率更高
 ```
 
-![Visualization how column-oriented representation achieves higher compression rates and is more CPU friendly compared to a row-oriented representation](./row-vs-columnar.png)
+![Visualization how column-oriented representation achieves higher compression rates and is more CPU friendly compared to a row-oriented representation](<https://opentelemetry.io/blog/2023/otel-arrow/row-vs-columnar.png)
 图 1：内存表示：行式 vs 列式数据。
 
 为了进一步优化 OTel 实体批次的传输，这种新协议使用 gRPC 流来高效利用字典编码。批次之间的大量文本数据是冗余的——属性名和值经常重复。Apache Arrow 支持字典编码，面向流的协议允许我们只在连续批次之间发送这些字典的增量（delta）。这些技术增强了协议的可压缩性。
@@ -64,7 +64,7 @@ OpenTelemetry Protocol with Apache Arrow 应运而生，是满足这一日益增
 
 下面的热力图展示了，在不同批次大小和连接时长（表示为每个流的批次数）组合下，这种新协议相比 OTLP（两者都使用 zstd 压缩）的额外压缩增益百分比。这里使用的数据来自生产环境中捕获的 span 流量。在大多数情况下增益都很可观。还值得注意的是，相比 OTLP+zstd，这些增益在中等大小的批次（例如每批 100 和 1000 个 span）中更为显著，这使得该协议也适用于必须最小化批处理引入额外延迟的场景。几乎没有哪种场景下微批次（例如每批 10 个 span）会使 Arrow schema 的开销过高到不可接受，列式表示的优势变得微不足道。在其他情况下，这种初始开销在头几批之后就会被迅速抵消。列式组织也更有利于压缩。对于非常大的批次大小，只要压缩窗口足够大，zstd 表现优异，但即使在这种情况下，新协议仍然更优。如前所述，对于主要包含多变量指标的流量，这些压缩增益可能更高。
 
-![Avg % of Compressed Size Improvement of OpenTelemetry Protocol with Apache Arrow over OTLP](average-improvement-heatmap.png)
+![Avg % of Compressed Size Improvement of OpenTelemetry Protocol with Apache Arrow over OTLP](<https://opentelemetry.io/blog/2023/otel-arrow/average-improvement-heatmap.png)
 
 进步不止于此。在项目的后续阶段，我们计划利用列式布局，在扩展的、原生支持新 Arrow 流水线的 OpenTelemetry Collector 架构中显著提升数据处理速度。根据我们的概念验证，我们预计这个更新后的 collector 的数据处理速度至少提升一个数量级。
 
@@ -76,7 +76,7 @@ OpenTelemetry Protocol with Apache Arrow 应运而生，是满足这一日益增
 
 在项目的初始阶段，我们的主要目标是优化两个 collector 之间的通信。这常见于遥测流量在通过一个或多个 collector 后再跨互联网转发到后端处理的场景。鉴于 OpenTelemetry Protocol with Apache Arrow 比原始 OTLP 更复杂，将其限定在两个 collector 之间提供了一个更容易实现的目标，并减少对更广泛生态系统的潜在干扰。现有的客户端 SDK、processor、receiver 和 exporter 可以继续无缝工作。只需重新配置两个 collector 之间的 exporter 和 receiver。直接收益是网络带宽的降低，从而直接节省网络成本（metrics 最多 7 倍，logs 和 traces 2 倍）。关于此部署的详细说明，请点击[构建 collector](https://github.com/open-telemetry/otel-arrow/blob/7e6a02a7dc83fabb627dcb5f0f9131cc936dab8a/collector/BUILDING.md?from_branch=main)。
 
-![Internet Traffic Reduction](./traffic-reduction.png)
+![Internet Traffic Reduction](<https://opentelemetry.io/blog/2023/otel-arrow/traffic-reduction.png)
 
 一如既往，没有放之四海而皆准的解决方案。资源有限或生成遥测数据很少的部署应继续使用基于 OTLP 的标准 collector。此外，OpenTelemetry Protocol with Apache Arrow 需要支持双向 gRPC 流以及一定程度的批处理才能充分受益于列式表示。这使得该方案在某些特定场景下不适用。还需注意的是，在项目的这一阶段，collector 中的 CPU 和内存使用量预计会有小幅增加。这是由于自动将 OTLP 对象转换为 OpenTelemetry Protocol with Apache Arrow 对象的开销。然而，在项目的后续阶段，这种开销将被完全消除。
 
@@ -112,7 +112,7 @@ OpenTelemetry Protocol with Apache Arrow 应运而生，是满足这一日益增
 - **考虑添加 Parquet exporter**：这得益于 Apache Arrow 与 [Apache Parquet](https://parquet.apache.org/) 之间现有的桥接。
 - 预期更广泛的社区还将开发更精简的 exporter，以更好地与特定遥测后端集成。
 
-![OTel Collector](./otel-arrow-collector.png)
+![OTel Collector](<https://opentelemetry.io/blog/2023/otel-arrow/otel-arrow-collector.png)
 
 ## 结论
 

@@ -21,15 +21,15 @@
 
 ---
 
-过去一年，我们一直在试验[使用和运营 Prometheus 的新方式](https://prometheus.io/docs/visualization/grafana/)。每一个成功的 [Grafana Agent](/docs/grafana-cloud/agent/) 实验，最终都会变成对上游的贡献，让整个 [Prometheus](/oss/prometheus/) 社区受益。
+过去一年，我们一直在试验[使用和运营 Prometheus 的新方式](https://prometheus.io/docs/visualization/grafana/)。每一个成功的 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/) 实验，最终都会变成对上游的贡献，让整个 [Prometheus](https://grafana.com/oss/prometheus/) 社区受益。
 
 在这篇文章里，我梳理一下 Agent 那些成功——以及不那么成功——的实验历史。
 
 ## Grafana Agent 简史
 
-我们 2020 年 3 月[宣布](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)的 [Grafana Agent](/blog/2020/07/02/getting-started-with-the-grafana-cloud-agent-a-remote_write-focused-prometheus-agent/) 最初版本相当简陋：基本上就是拿 Prometheus 把 TSDB 存储删掉——如果你主要通过 remote write endpoint 消费指标，那部分你可能本来也不想用。但这只是我们最终想造的东西的三分之一：一个 Agent 覆盖 Grafana Labs 整套有主张的可观测性栈。
+我们 2020 年 3 月[宣布](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/)的 [Grafana Agent](https://grafana.com/blog/2020/07/02/getting-started-with-the-grafana-cloud-agent-a-remote_write-focused-prometheus-agent/) 最初版本相当简陋：基本上就是拿 Prometheus 把 TSDB 存储删掉——如果你主要通过 remote write endpoint 消费指标，那部分你可能本来也不想用。但这只是我们最终想造的东西的三分之一：一个 Agent 覆盖 Grafana Labs 整套有主张的可观测性栈。
 
-我们在 2020 年剩下的时间里完成了这个目标。9 月，我们发布 [v0.6.0](https://github.com/grafana/agent/releases/tag/v0.6.0)，支持 [Grafana Loki](/oss/loki/) 日志；一个月后又发布 [v0.7.0](https://github.com/grafana/agent/releases/tag/v0.7.0)，支持 [Grafana Tempo](/oss/tempo/) 链路。
+我们在 2020 年剩下的时间里完成了这个目标。9 月，我们发布 [v0.6.0](https://github.com/grafana/agent/releases/tag/v0.6.0)，支持 [Grafana Loki](https://grafana.com/oss/loki/) 日志；一个月后又发布 [v0.7.0](https://github.com/grafana/agent/releases/tag/v0.7.0)，支持 [Grafana Tempo](https://grafana.com/oss/tempo/) 链路。
 
 随着时间推移，Grafana Agent 变成了一大堆把不同项目粘在一起的胶水代码。尽管如此，我们还是想看看能在这层胶水之上造出什么，于是就在上面叠加了实验性功能。
 
@@ -45,7 +45,7 @@
 
 由于 Agent 只为自己拥有的配置文件做服务发现，这解决了服务发现问题。但它带来了新问题：如果某份配置文件发现了一百万个 target，而另一份只发现一个 target，那么这一百万个 target 会被分配给一台机器。原因在于它依赖的是对**配置文件**的静态分片，而不是对**已发现的 target** 做运行时分片。
 
-{{< figure src="/images/posts/grafana/627-how-were-graduating-grafana-agent-experiments-into-the-official-prometheus-project/01-sharding-compare.svg" caption="两种分片粒度的差别：按配置文件静态切分时，单个配置文件的规模直接决定单机负载；只有把分片单位下沉到 target、并在运行时再平衡，才能避免「一个文件压垮一台机器」。" >}}
+![两种分片粒度的差别：按配置文件静态切分时，单个配置文件的规模直接决定单机负载；只有把分片单位下沉到 target、并在运行时再平衡，才能避免「一个文件压垮一台机器」。](/images/posts/grafana/627-how-were-graduating-grafana-agent-experiments-into-the-official-prometheus-project/01-sharding-compare.svg)
 
 我们还在继续做这个实验，也会持续改进它。我们最近发布了两份设计文档，一份关于[在集群化 Agent 之间分发抓取负载](https://docs.google.com/document/d/1JI804iaut6bKvZprOydes3Gb5Awo_J0sX-3ORlyc5l0/edit)，另一份关于[让配置存储变成可选的](https://docs.google.com/document/d/1fiLXOMzX-ljOYeBIf-bN4FMPnDT2db807lf6k41daVQ/edit)。我相信这两份提案一旦结合，会让分发抓取负载变得显著更简单，你不需要再操心跑多少个 Agent、也不需要再想怎么切分你的 Prometheus 服务器。
 
@@ -53,7 +53,7 @@
 
 ## 把成功的实验上游化
 
-可以说，「只做 remote write 的 Prometheus」整个概念本身就是最初的实验。我们相当确定 [Grafana Cloud](/products/cloud/)（我们集成 metrics、logs、traces 并以服务形式托管的可观测性平台）的用户如果只是把所有数据发给我们，就不想再跑 Prometheus 了，但我们完全没料到这个概念在 Grafana Cloud 之外会这么受欢迎。Agent 的概念被证明是成功的，使用 Cortex 等开源项目的用户也为它找到了合理的用例。需求增长如此之大，以至于 2020 年 12 月 17 日，[Prometheus 团队同意在官方项目中覆盖 Agent 类功能](https://docs.google.com/document/d/1iO1QHRyABaIpc6xXB1oqu91jYL1QQibEpvQqXfQF-WA/edit)。
+可以说，「只做 remote write 的 Prometheus」整个概念本身就是最初的实验。我们相当确定 [Grafana Cloud](https://grafana.com/products/cloud/)（我们集成 metrics、logs、traces 并以服务形式托管的可观测性平台）的用户如果只是把所有数据发给我们，就不想再跑 Prometheus 了，但我们完全没料到这个概念在 Grafana Cloud 之外会这么受欢迎。Agent 的概念被证明是成功的，使用 Cortex 等开源项目的用户也为它找到了合理的用例。需求增长如此之大，以至于 2020 年 12 月 17 日，[Prometheus 团队同意在官方项目中覆盖 Agent 类功能](https://docs.google.com/document/d/1iO1QHRyABaIpc6xXB1oqu91jYL1QQibEpvQqXfQF-WA/edit)。
 
 这是我们第一次有机会把实验变成官方能力。一个月后，我[提议通过把我们的代码贡献上游来启动 Prometheus Agent](https://docs.google.com/document/d/1cCcoFgjDFwU2n823tKuMvrIhzHty4UDyn0IcfUHiyyI/edit#heading=h.k685q93408c1)，我们已经获得共识，计划在未来几个月内实施。
 
@@ -69,7 +69,7 @@ Prometheus 的很多部分正在被越来越多的项目和厂商当作库来使
 
 举个例子：Grafana Agent 从 2020 年 6 月起就把若干 exporter 及其配置作为稳定功能提供了，而 Prometheus 直到今年 3 月才为功能对齐发布设计文档。
 
-我很兴奋能继续折腾新东西，让用户轻松采集指标，并把所有有效的部分贡献给 Prometheus。如果你想帮我们做这些实验，[我们正在招人](/about/careers)！
+我很兴奋能继续折腾新东西，让用户轻松采集指标，并把所有有效的部分贡献给 Prometheus。如果你想帮我们做这些实验，[我们正在招人](https://grafana.com/about/careers)！
 
 感谢阅读！
 

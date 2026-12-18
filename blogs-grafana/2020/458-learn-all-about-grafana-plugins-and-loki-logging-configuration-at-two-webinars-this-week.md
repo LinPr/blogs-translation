@@ -22,27 +22,27 @@
 
 本周我们有两场由 Grafana Labs 技术专家主讲的 webinar，希望你能参加。你可以注册现场出席，也可以注册后另择时间收到回放链接。
 
-## [用 Loki 做日志：关键配置项](/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)
+## [用 Loki 做日志：关键配置项](https://grafana.com/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)
 
 2020 年 7 月 21 日 @ 9:30 AM PT / 12:30 PM ET / 18:30 CET
 
-这场 webinar 由 Loki 项目维护者主讲，内容接续他们在 [Loki 入门 webinar](/go/webinar-intro-to-loki-like-prometheus-but-for-logs/?pg=blog&plcmt=body-txt&cta=upcoming-webinars) 结束时留下的部分。强烈建议提前观看入门场，因为本次会直接深入讲解如何设置与配置：
+这场 webinar 由 Loki 项目维护者主讲，内容接续他们在 [Loki 入门 webinar](https://grafana.com/go/webinar-intro-to-loki-like-prometheus-but-for-logs/?pg=blog&plcmt=body-txt&cta=upcoming-webinars) 结束时留下的部分。强烈建议提前观看入门场，因为本次会直接深入讲解如何设置与配置：
 
 - Promtail 与 Docker driver，Loki 最流行的两个 agent；
 - Loki server，包括最常见、最重要的配置项；
 - Loki 针对几种最流行存储后端的存储配置。
 
-[在此注册 Loki 配置 webinar](/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)。
+[在此注册 Loki 配置 webinar](https://grafana.com/go/logging-with-loki-essential-configuration-settings/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)。
 
 > 💡 **译注**：这里把 Promtail 和 Docker driver 并列成「agent」，是理解 Loki 采集侧的关键：Promtail 是独立进程，按 `scrape_configs` 去发现并 tail 文件；Docker driver 是装在 Docker daemon 上的插件，由容器运行时直接回调，不需要在宿主机上跑一个 tail 进程。前者适合 Kubernetes 与裸机（能用与 Prometheus 一致的 service discovery 打标签），后者适合纯 Docker 环境——选错的直接后果是标签体系与指标对不上，日志和指标就没法关联。
 
-## [Grafana 插件全解：把异构数据源可视化的同一个地方](/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)
+## [Grafana 插件全解：把异构数据源可视化的同一个地方](https://grafana.com/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)
 
 2020 年 7 月 22 日 @ 9:30 AM PT / 12:30 PM ET / 18:30 CET
 
 向 Grafana Labs 的解决方案工程师学习：我们的数据源插件如何让你在 Grafana 里继续利用对 Elasticsearch、Splunk、Oracle、ServiceNow 等流行数据与监控平台的既有投入。这场 webinar 还会聚焦我们顶级企业版插件的独特能力——它们让你能为团队做出可执行的仪表盘——以及如何利用 Grafana 的功能来转换既有数据，从指标和日志里榨出最大价值。
 
-[在此注册 Grafana 插件 webinar](/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)。
+[在此注册 Grafana 插件 webinar](https://grafana.com/go/grafana-plugins-overview-and-demo-webinar/?pg=blog&plcmt=body-txt&cta=upcoming-webinars)。
 
 ---
 

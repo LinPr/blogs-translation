@@ -26,11 +26,11 @@
 
 #### 视频：GrafanaCon 上完整的 Flux 演讲
 
-#### 下载[演讲幻灯片](/files/grafanacon_eu_2018/Paul_Dix_GrafanaCon_EU_2018.pdf?pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text)。
+#### 下载[演讲幻灯片](https://grafana.com/files/grafanacon_eu_2018/Paul_Dix_GrafanaCon_EU_2018.pdf?pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text)。
 
 #### Flux + Grafana = ❤
 
-鉴于大家对 Flux 的热情，我们刚刚发布了一个为 Grafana 增加 Flux 支持的插件。「Flux 是很有威力的东西，而且你今天就能在 Grafana 里用上它，」Grafana Labs UX 总监 David Kaltschmidt 说，他最近对这个插件做了现场演示。你只需从 [grafana.com](/?pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text) [下载这个新插件](/plugins/grafana-influxdb-flux-datasource?utm_source=blog&utm_campaign=grafanacon-recap&pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text)即可安装。唯一的硬性要求是，「你需要一个非常新的 Grafana 版本（v5.1+），因为我们扩展了数据源插件模型，」他说。「插件有语法高亮、tag 补全、原始表格预览和内联函数文档，我觉得这真的很有帮助，尤其是当你刚开始学一门新语言的时候。」
+鉴于大家对 Flux 的热情，我们刚刚发布了一个为 Grafana 增加 Flux 支持的插件。「Flux 是很有威力的东西，而且你今天就能在 Grafana 里用上它，」Grafana Labs UX 总监 David Kaltschmidt 说，他最近对这个插件做了现场演示。你只需从 [grafana.com](https://grafana.com/?pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text) [下载这个新插件](https://grafana.com/plugins/grafana-influxdb-flux-datasource?utm_source=blog&utm_campaign=grafanacon-recap&pg=how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana&plcmt=in-text)即可安装。唯一的硬性要求是，「你需要一个非常新的 Grafana 版本（v5.1+），因为我们扩展了数据源插件模型，」他说。「插件有语法高亮、tag 补全、原始表格预览和内联函数文档，我觉得这真的很有帮助，尤其是当你刚开始学一门新语言的时候。」
 
 #### 视频：Grafana 中的 Flux 支持
 
@@ -58,7 +58,7 @@ Dix 的方案还应该能提升功能交付速度，这一点得益于**存储�
 
 下图示意这次重构想要达成的分层结构：
 
-{{< figure src="/images/posts/grafana/106-how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/01-layers.svg" caption="Flux 的重构把原先「存储 + InfluxQL 引擎」与「Kapacitor + TICKscript」两套栈压成三层：语言层统一表达，查询处理器层变成无状态可容器化的服务，存储层不动——所以换语言不等于迁移数据。" >}}
+![Flux 的重构把原先「存储 + InfluxQL 引擎」与「Kapacitor + TICKscript」两套栈压成三层：语言层统一表达，查询处理器层变成无状态可容器化的服务，存储层不动——所以换语言不等于迁移数据。](/images/posts/grafana/106-how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/01-layers.svg)
 
 #### ~~IFQL~~ Flux
 

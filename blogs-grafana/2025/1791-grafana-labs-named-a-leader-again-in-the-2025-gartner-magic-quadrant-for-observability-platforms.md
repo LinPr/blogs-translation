@@ -17,7 +17,7 @@
 
 ## 导读
 
-我们很高兴地宣布，**[Grafana Labs 在 2025 年 Gartner® 可观测性平台魔力象限™ 中再次被认定为领导者（Leader）](/analyst-reports/gartner-magic-quadrant-observability-platforms/?pg=blog&plcmt=body-txt)**——连续第二年。（全文分 4 个小节展开。）
+我们很高兴地宣布，**[Grafana Labs 在 2025 年 Gartner® 可观测性平台魔力象限™ 中再次被认定为领导者（Leader）](https://grafana.com/analyst-reports/gartner-magic-quadrant-observability-platforms/?pg=blog&plcmt=body-txt)**——连续第二年。（全文分 4 个小节展开。）
 
 ---
 
@@ -37,17 +37,17 @@
 
 ## 我们的表现与影响
 
-我们认为今年魔力象限中的位置，反映了我们在开放可观测性技术栈上交付的创新所带来的真实影响。Gartner 指出了 Grafana Labs 表现突出的若干领域——尤其是成本优化与开源生态领导力——但我们也为过去一年[持续交付的创新](/blog/2025/05/07/grafanacon-2025-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)与[产品更新](/blog/2024/09/24/observabilitycon-2024-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)[感到自豪](/blog/2025/05/07/grafanacon-2025-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)。
+我们认为今年魔力象限中的位置，反映了我们在开放可观测性技术栈上交付的创新所带来的真实影响。Gartner 指出了 Grafana Labs 表现突出的若干领域——尤其是成本优化与开源生态领导力——但我们也为过去一年[持续交付的创新](https://grafana.com/blog/2025/05/07/grafanacon-2025-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)与[产品更新](https://grafana.com/blog/2024/09/24/observabilitycon-2024-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)[感到自豪](https://grafana.com/blog/2025/05/07/grafanacon-2025-announcements/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)。
 
-正如关键能力报告所述，一个主要差异化优势是我们的 [Adaptive Telemetry](/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text) 套件，它帮客户大幅降低可观测性成本——指标平均节省 20% 到 50%，日志节省 20% 到 40%。这些成本效率不牺牲可见性与性能，让团队能更可持续地扩展可观测性。
+正如关键能力报告所述，一个主要差异化优势是我们的 [Adaptive Telemetry](https://grafana.com/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text) 套件，它帮客户大幅降低可观测性成本——指标平均节省 20% 到 50%，日志节省 20% 到 40%。这些成本效率不牺牲可见性与性能，让团队能更可持续地扩展可观测性。
 
-Gartner 也指出了我们在开源社区中的深度参与，尤其是 Prometheus 与 OpenTelemetry——根据我们最近的[可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt)，如今已有 71% 的组织在使用它们。我们对开放标准的承诺不仅体现在贡献上，也体现在领导力上：我们最近[欢迎 OpenTelemetry 联合创始人 Ted Young 加入 Grafana Labs](/blog/2025/03/27/meet-ted-young-opentelemetry-co-founder-and-the-newest-grafanista/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)，并[把我们的 eBPF 自动插桩工具](/blog/2025/05/07/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text) Beyla 捐赠给了 OpenTelemetry 项目，进一步强化我们建设一个以互操作性与透明度为常态的未来的投入。
+Gartner 也指出了我们在开源社区中的深度参与，尤其是 Prometheus 与 OpenTelemetry——根据我们最近的[可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)，如今已有 71% 的组织在使用它们。我们对开放标准的承诺不仅体现在贡献上，也体现在领导力上：我们最近[欢迎 OpenTelemetry 联合创始人 Ted Young 加入 Grafana Labs](https://grafana.com/blog/2025/03/27/meet-ted-young-opentelemetry-co-founder-and-the-newest-grafanista/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)，并[把我们的 eBPF 自动插桩工具](https://grafana.com/blog/2025/05/07/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text) Beyla 捐赠给了 OpenTelemetry 项目，进一步强化我们建设一个以互操作性与透明度为常态的未来的投入。
 
 虽然 Gartner 的评估中没有明确提及，但我们在过去一年引入的两项重大增强获得了客户的强烈正面反馈，二者都聚焦于帮团队跑得更快、更少摩擦地拿到洞察。
 
-第一，[Grafana Drilldown 应用](/blog/2025/02/20/grafana-drilldown-apps-the-improved-queryless-experience-formerly-known-as-the-explore-apps/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)让探索数据变得前所未有地容易，无需编写复杂查询。第二，越来越多客户在采用 [Grafana Cloud Asserts](/products/cloud/asserts/?pg=blog&plcmt=body-txt)——我们的持续关联与根因分析工具。Asserts 自动映射你技术栈中的依赖关系、持续分析信号、呈现相关洞察，让你能在问题升级之前发现、理解并解决它。
+第一，[Grafana Drilldown 应用](https://grafana.com/blog/2025/02/20/grafana-drilldown-apps-the-improved-queryless-experience-formerly-known-as-the-explore-apps/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)让探索数据变得前所未有地容易，无需编写复杂查询。第二，越来越多客户在采用 [Grafana Cloud Asserts](https://grafana.com/products/cloud/asserts/?pg=blog&plcmt=body-txt)——我们的持续关联与根因分析工具。Asserts 自动映射你技术栈中的依赖关系、持续分析信号、呈现相关洞察，让你能在问题升级之前发现、理解并解决它。
 
-组织已经在用这些工具更聪明地工作、更快地响应，我们也很兴奋能把它们汇聚到 [Grafana Assistant](/blog/2025/05/07/llm-grafana-assistant/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)（目前为私有预览）——一个上下文感知、集成式的对话 agent，帮用户了解 Grafana、探索并查询其可观测性数据、管理 dashboard、执行调查，全部用自然语言完成。
+组织已经在用这些工具更聪明地工作、更快地响应，我们也很兴奋能把它们汇聚到 [Grafana Assistant](https://grafana.com/blog/2025/05/07/llm-grafana-assistant/?pg=grafana-labs-named-a-leader-again-in-the-2025-gartner-magic-quadrant-for-observability-platforms&plcmt=in-text)（目前为私有预览）——一个上下文感知、集成式的对话 agent，帮用户了解 Grafana、探索并查询其可观测性数据、管理 dashboard、执行调查，全部用自然语言完成。
 
 ## 用户怎么说
 
@@ -91,7 +91,7 @@ Gartner 可观测性平台关键能力报告对厂商做更深入、以用例驱
 
 **在哪里可以了解更多或开始使用？**
 
-- [阅读完整的 Gartner 魔力象限报告](/analyst-reports/gartner-magic-quadrant-observability-platforms/?pg=blog&plcmt=body-txt)
+- [阅读完整的 Gartner 魔力象限报告](https://grafana.com/analyst-reports/gartner-magic-quadrant-observability-platforms/?pg=blog&plcmt=body-txt)
 - [进一步了解 Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)
 - [今天创建一个永久免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 

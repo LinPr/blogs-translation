@@ -83,7 +83,7 @@ Dutt 接着解释了传统监控与可观测性的区别。
 
 「我们相信你的数据永远会存在于不同的数据库里，会彼此割裂，而你持续的整合动作大概会持续很久，因为永远不会有一个数据库能统治所有这些数据。」
 
-Dutt 说，这个巢里有很多开源项目，包括 Elasticsearch、InfluxDB、Prometheus 和 Graphite。Grafana Labs 深度参与社区和项目——比如 [Prometheus](/oss/prometheus/?pg=the-benefits-of-observability&plcmt=in-text) 项目或 Graphite 项目——「但作为一家公司，对我们真正重要的是为所有这些不同的提供方提供一等公民级的集成。」
+Dutt 说，这个巢里有很多开源项目，包括 Elasticsearch、InfluxDB、Prometheus 和 Graphite。Grafana Labs 深度参与社区和项目——比如 [Prometheus](https://grafana.com/oss/prometheus/?pg=the-benefits-of-observability&plcmt=in-text) 项目或 Graphite 项目——「但作为一家公司，对我们真正重要的是为所有这些不同的提供方提供一等公民级的集成。」
 
 Dutt 补充了一件值得记住的事：「很多其他厂商会做类似的宣称，但他们仍然是数据库厂商。要用他们的平台，你就得把数据全都存到他们的后端。Grafana 允许你继续用现有的后端：不搬数据、不做 ETL 导出、不把数据批量加载进 Grafana。Grafana 会实时地通过原生的 Splunk API 或原生的 Elasticsearch API 拉取相关数据——在你需要做分析时、在你打开的那个 dashboard 需要时、在你需要运行的那条告警需要时。我们没有推倒重来的心态。」
 

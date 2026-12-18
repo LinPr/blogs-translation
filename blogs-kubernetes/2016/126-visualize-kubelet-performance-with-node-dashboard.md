@@ -28,7 +28,7 @@
 
 **背景**
 
-一个 Kubernetes 集群由 master 节点和 worker 节点组成。master 节点管理集群状态，worker 节点承担运行和管理 Pod 的实际工作。为此，每个 worker 节点上都有一个名为 [Kubelet](/docs/admin/kubelet/) 的二进制程序，它监视 Pod 配置的任何变更，并采取相应动作确保容器成功运行。Kubelet 的高性能——例如以低延迟收敛到新的 Pod 配置、以低资源消耗高效完成日常维护——对整个 Kubernetes 集群至关重要。为度量这一性能，Kubernetes 使用[端到端（e2e）测试](https://github.com/kubernetes/kubernetes/blob/master/docs/devel/e2e-tests.md#overview)持续监控带新特性的最新构建的基准变化。
+一个 Kubernetes 集群由 master 节点和 worker 节点组成。master 节点管理集群状态，worker 节点承担运行和管理 Pod 的实际工作。为此，每个 worker 节点上都有一个名为 [Kubelet](https://kubernetes.io/docs/admin/kubelet/) 的二进制程序，它监视 Pod 配置的任何变更，并采取相应动作确保容器成功运行。Kubelet 的高性能——例如以低延迟收敛到新的 Pod 配置、以低资源消耗高效完成日常维护——对整个 Kubernetes 集群至关重要。为度量这一性能，Kubernetes 使用[端到端（e2e）测试](https://github.com/kubernetes/kubernetes/blob/master/docs/devel/e2e-tests.md#overview)持续监控带新特性的最新构建的基准变化。
 
 **Kubernetes 的 SLO 由以下基准定义**：
 
@@ -90,7 +90,7 @@ Pod 启动延迟是 Kubelet 的一项重要指标，尤其是在每节点创建�
 
 下图把一次 Pod 启动在各追踪探针上的时间轴摊开，可以直观看出延迟究竟堆在哪一段：
 
-{{< figure src="/images/posts/kubernetes/126-visualize-kubelet-performance-with-node-dashboard/01-flow.svg" caption="同一份 Kubernetes 代码、同样的 105 Pod 测试，延迟差异集中在 status manager 回写状态这一段——它受 Kubelet 对 API server 的 QPS 限制约束。" >}}
+![同一份 Kubernetes 代码、同样的 105 Pod 测试，延迟差异集中在 status manager 回写状态这一段——它受 Kubelet 对 API server 的 QPS 限制约束。](/images/posts/kubernetes/126-visualize-kubelet-performance-with-node-dashboard/01-flow.svg)
 
 > 💡 **译注**：为什么调大 Kubelet 的 QPS 就能让延迟掉下来？Kubelet 对 API server 的客户端是带限速器（rate limiter）的，默认 QPS 5、burst 10；当 105 个 Pod 在几秒内创建完成，每个 Pod 的状态变更都要走客户端回写，请求在限速器里排队，`pod_status_running` 就被拖出秒级尾巴。端到端测试测到的是「创建 + 回写」的总时间，所以会把这段排队时间算到 Kubelet 头上。这也解释了为什么后来 kubectl 和各类 controller 的限速参数会成为大规模集群的必调项——默认值是为小集群设计的。
 

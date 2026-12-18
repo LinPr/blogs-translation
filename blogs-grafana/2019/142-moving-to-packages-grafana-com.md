@@ -36,8 +36,8 @@
 
 你需要的所有信息都在文档里。
 
-- [Ubuntu/Debian](/docs/installation/debian/?pg=moving-to-packages-grafana-com&plcmt=in-text)
-- [Centos/Redhat](/docs/installation/rpm/?pg=moving-to-packages-grafana-com&plcmt=in-text)
+- [Ubuntu/Debian](https://grafana.com/docs/installation/debian/?pg=moving-to-packages-grafana-com&plcmt=in-text)
+- [Centos/Redhat](https://grafana.com/docs/installation/rpm/?pg=moving-to-packages-grafana-com&plcmt=in-text)
 
 > 💡 **译注**：为什么换成自有仓库就能顺带解决 ARM 包的问题？因为 packagecloud 这类托管服务对每个「包 + 架构」组合都有额外配置成本，而 Grafana 只需要维护自己的发布流水线——一旦发布流程里加上 `GOARCH=arm`/`arm64` 的构建步骤，暴露出去就是同一套 apt/yum 索引。更实际的一点是**静默失效**：旧的 `sources.list` 指向的 URL 返回 404 时，`apt-get update` 只会打印一行 `404 Not Found` 然后跳过该源，`apt-get upgrade` 依然显示「已是最新」——这就是为什么「不修改配置」的后果不是报错，而是永远停在旧版本。
 

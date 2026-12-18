@@ -36,12 +36,12 @@ Docker 在让容器技术民主化、让外部世界都能用上容器这件事�
 
 下图示意这一版改动在架构上的落点——运行时从"唯一实现"变成"节点侧的可替换组件"：
 
-{{< figure src="/images/posts/kubernetes/015-appc-support-for-kubernetes-through-rkt/01-pluggable-runtime.svg" caption="Pod spec 仍然只描述应用本身，kubelet 按节点配置选择运行时，Docker 与 rkt 并排存在；换运行时不需要重建集群。" >}}
+![Pod spec 仍然只描述应用本身，kubelet 按节点配置选择运行时，Docker 与 rkt 并排存在；换运行时不需要重建集群。](/images/posts/kubernetes/015-appc-support-for-kubernetes-through-rkt/01-pluggable-runtime.svg)
 
 > 💡 **译注**：为什么"多接一个运行时"值得专门写一篇博客？因为在 2015 年，容器运行时在 Kubernetes 里并不是一个抽象层，而是硬编码在 kubelet 里的实现细节。这次改动第一次把"运行时"变成了一个可装配点，也迫使代码里出现"运行时接口"的雏形——一年半后 Kubernetes v1.5 引入 CRI（Container Runtime Interface），把这种插拔关系固化成 gRPC 接口。代价是 rkt 本身没能走远：项目在 2019 年被归档，其集成也随之中止，但"编排器不该绑定某一个运行时"这个结论留了下来，dockershim 在 v1.24 被移除正是同一逻辑的延续。
 
-- [←上一篇](/blog/2015/04/weekly-kubernetes-community-hangout_29/)
-- [下一篇→](/blog/2015/05/kubernetes-release-0160/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/weekly-kubernetes-community-hangout_29/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/kubernetes-release-0160/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

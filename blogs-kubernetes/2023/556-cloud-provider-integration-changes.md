@@ -45,8 +45,7 @@ beta 之后的下一阶段是完全移除；从那个版本开始，你将无法
 
 下图是变化前后的控制流对比：
 
-{{< figure src="/images/posts/kubernetes/556-cloud-provider-integration-changes/01-ccm-split.svg"
-    caption="v1.29 默认把云厂商逻辑从 kube-apiserver / kube-controller-manager / kubelet 中剥离，改由独立的 cloud controller manager 承担；内置 provider 只有在把两个 feature gate 显式设回 false 时才恢复。" >}}
+![v1.29 默认把云厂商逻辑从 kube-apiserver / kube-controller-manager / kubelet 中剥离，改由独立的 cloud controller manager 承担；内置 provider 只有在把两个 feature gate 显式设回 false 时才恢复。](/images/posts/kubernetes/556-cloud-provider-integration-changes/01-ccm-split.svg)
 
 ## 你需要做什么？
 

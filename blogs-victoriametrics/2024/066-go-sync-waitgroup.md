@@ -23,14 +23,14 @@ Go 1.11 的方案是精简：把 state（含 counter 与 waiter）和 sema 合�
 
 本文是 Go 并发处理系列的一部分：
 
-- [Go sync.Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
+- [Go sync.Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
 - Go sync.WaitGroup and The Alignment Problem（就是本文）
-- [Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)
-- [Go sync.Cond, the Most Overlooked Sync Mechanism](/blog/go-sync-cond/)
-- [Go sync.Map: The Right Tool for the Right Job](/blog/go-sync-map/)
-- [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)
-- [Go Sync.Once is Simple… Does It Really?](/blog/go-sync-once/)
-- [Go Singleflight Melts in Your Code, Not in Your DB](/blog/go-singleflight/)
+- [Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond, the Most Overlooked Sync Mechanism](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map: The Right Tool for the Right Job](https://victoriametrics.com/blog/go-sync-map/)
+- [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
+- [Go Sync.Once is Simple… Does It Really?](https://victoriametrics.com/blog/go-sync-once/)
+- [Go Singleflight Melts in Your Code, Not in Your DB](https://victoriametrics.com/blog/go-singleflight/)
 
 WaitGroup 基本上是「等待若干个 goroutine 完成工作」的一种手段。
 
@@ -163,7 +163,7 @@ for i := 0; i < 10; i++ {
 
 我们先看看 sync.WaitGroup 的源码。你会注意到 `sync.Mutex` 中也有类似的模式。
 
-再说一次，如果你不熟悉 mutex 的工作方式，我强烈建议先读这篇文章：[Go Sync Mutex: Normal & Starvation Mode](/blog/go-sync-mutex/)。
+再说一次，如果你不熟悉 mutex 的工作方式，我强烈建议先读这篇文章：[Go Sync Mutex: Normal & Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)。
 
 ```
 type WaitGroup struct {
@@ -573,13 +573,13 @@ func (wg *WaitGroup) Wait() {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -587,10 +587,10 @@ func (wg *WaitGroup) Wait() {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [waitgroup](/blog/tags/waitgroup/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [waitgroup](https://victoriametrics.com/blog/tags/waitgroup/)
 
 ---
 

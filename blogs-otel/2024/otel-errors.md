@@ -17,7 +17,7 @@
 
 ## 导读
 
-![一只困惑的企鹅正在学习错误和异常的知识。图片由 AI 通过 Dalle3 via Bing Copilot 生成](penguin-chalkboard.jpg)（全文分 5 个小节展开。）
+![一只困惑的企鹅正在学习错误和异常的知识。图片由 AI 通过 Dalle3 via Bing Copilot 生成](https://opentelemetry.io/blog/2024/otel-errors/penguin-chalkboard.jpg)（全文分 5 个小节展开。）
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## OTel 中的错误处理
 
-那么 OTel 如何处理不同语言间的这些概念差异呢？这时就要用到[规范](/docs/specs/otel/)（简称 "spec"）。规范为参与项目各部分的开发者提供了蓝图，并标准化了所有语言的实现。
+那么 OTel 如何处理不同语言间的这些概念差异呢？这时就要用到[规范](https://opentelemetry.io/docs/specs/otel/)（简称 "spec"）。规范为参与项目各部分的开发者提供了蓝图，并标准化了所有语言的实现。
 
 由于语言 API 和 SDK 是规范的实现，因此有一项一般性规则：不实现规范中未涵盖的内容。这为组织项目贡献提供了指导原则。实际上也有一些例外；例如，某种语言可能作为向规范添加新功能的一部分而进行原型开发，但该功能可能在对应语言添加之前就已发布（通常作为 alpha 或实验性）。
 
@@ -58,15 +58,15 @@
 
 在 OTel 中，span 是分布式链路追踪的基本构建块，表示分布式系统中的单个工作单元。各 span 通过 context 相互关联并与 trace 关联。简单来说，context 是把一组数据粘合成统一 trace 的粘合剂。Context propagation（上下文传播）允许我们跨多个系统传递信息，从而把它们关联起来。Trace 可以通过元数据和 span 事件告诉我们应用的各种信息。
 
-![展示一个 trace 中各 span 的图](OTel-spans.png)
+![展示一个 trace 中各 span 的图](https://opentelemetry.io/blog/2024/otel-errors/OTel-spans.png)
 
 > 💡 **译注**：Span 是分布式链路追踪中的一个工作单元；多个 Span 通过 Context Propagation（上下文传播）串联成一条 Trace。SpanContext 是承载追踪上下文的核心数据结构。
 
 ### 用元数据增强 span
 
-OTel 允许你以键值对形式的元数据（[attributes](/docs/concepts/signals/traces/#attributes)）增强 span。通过把相关信息附加到 span 上（例如用户 ID、请求参数或环境变量），你可以更深入地了解错误发生时的情形，并快速定位根因。这种元数据丰富的错误处理方式可以显著减少诊断和解决问题所需的时间和精力，最终提升应用的可靠性和可维护性。
+OTel 允许你以键值对形式的元数据（[attributes](https://opentelemetry.io/docs/concepts/signals/traces/#attributes)）增强 span。通过把相关信息附加到 span 上（例如用户 ID、请求参数或环境变量），你可以更深入地了解错误发生时的情形，并快速定位根因。这种元数据丰富的错误处理方式可以显著减少诊断和解决问题所需的时间和精力，最终提升应用的可靠性和可维护性。
 
-Span 还有一个 [span kind](/docs/concepts/signals/traces/#span-kind) 字段，提供额外的元数据帮助开发者排查错误。OTel 定义了多种 span kind，每种对错误报告有不同影响：
+Span 还有一个 [span kind](https://opentelemetry.io/docs/concepts/signals/traces/#span-kind) 字段，提供额外的元数据帮助开发者排查错误。OTel 定义了多种 span kind，每种对错误报告有不同影响：
 
 - **client**：用于发出的同步远程调用（例如发出的 HTTP 请求或 DB 调用）
 - **server**：用于接收的同步远程调用（例如进入的 HTTP 请求或远程过程调用）
@@ -76,13 +76,13 @@ Span 还有一个 [span kind](/docs/concepts/signals/traces/#span-kind) 字段�
 
 Span kind 由所使用的插桩库自动确定。
 
-Span 还可以通过 [span status](/docs/concepts/signals/traces/#span-status) 进一步增强。默认情况下，span status 标记为 `Unset`，除非另有指定。如果该 span 表示一个错误，你可以将 span status 标记为 `Error`；如果该 span 无错误，则标记为 `Ok`。
+Span 还可以通过 [span status](https://opentelemetry.io/docs/concepts/signals/traces/#span-status) 进一步增强。默认情况下，span status 标记为 `Unset`，除非另有指定。如果该 span 表示一个错误，你可以将 span status 标记为 `Error`；如果该 span 无错误，则标记为 `Ok`。
 
 ### 用 span 事件增强 span
 
-[span 事件](/docs/concepts/signals/traces/#span-events)是嵌入在 span 中的结构化日志消息。Span 事件通过提供关于 span 的描述性信息来增强 span。[Span 事件也可以有自己的属性](/docs/languages/ruby/instrumentation/#add-span-events)。
+[span 事件](https://opentelemetry.io/docs/concepts/signals/traces/#span-events)是嵌入在 span 中的结构化日志消息。Span 事件通过提供关于 span 的描述性信息来增强 span。[Span 事件也可以有自己的属性](https://opentelemetry.io/docs/languages/ruby/instrumentation/#add-span-events)。
 
-前面我们提到过一个叫 `RecordException` 的方法。根据[规范](/docs/specs/otel/trace/api/#record-exception)（重点为我们所加）：“为便于记录异常，**如果语言使用异常**，语言应提供 RecordException 方法……该方法的签名由每种语言决定，并可适当重载。”
+前面我们提到过一个叫 `RecordException` 的方法。根据[规范](https://opentelemetry.io/docs/specs/otel/trace/api/#record-exception)（重点为我们所加）：“为便于记录异常，**如果语言使用异常**，语言应提供 RecordException 方法……该方法的签名由每种语言决定，并可适当重载。”
 
 由于 Go 不支持“传统”意义上的异常概念，它转而支持
 [`RecordError`](https://github.com/open-telemetry/opentelemetry-go/blob/61f0e4855c3ab6997d6e1a1e9d3aebc636040240/sdk/trace/span.go?from_branch=main#L445-L467)，两者在习惯用法上基本等价。你必须额外调用一次以把 status 设为 `Error`（如果应该如此），因为它不会自动设置为该值。类似地，`RecordException` 可以在不把 span 状态设为 `Error` 的情况下记录 span 事件，这意味着你可以用它记录关于 span 的任何附加数据。
@@ -96,7 +96,7 @@ Span 还可以通过 [span status](/docs/concepts/signals/traces/#span-status) �
 OTel 允许把日志与 trace 关联起来，通过 trace context correlation，一条日志消息可以与 trace 中的某个 span 关联。因此，查找一条级别为 `ERROR` 或 `CRITICAL` 的日志消息，可以通过调出关联的 trace 来获得更多关于错误起因的信息。
 
 要在日志中记录一个错误，必须提供 `exception.type` 或 `exception.message`，同时建议提供 `exception.stacktrace`。更多信息请参见
-[Logs 中异常的 Semantic Conventions](/docs/specs/semconv/exceptions/exceptions-logs/)。
+[Logs 中异常的 Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/exceptions/exceptions-logs/)。
 
 > 💡 **译注**：Semantic Conventions（语义约定，SemConv）是 OTel 对遥测属性名称和取值的标准化约定，保证跨语言、跨系统的数据可互操作。
 
@@ -122,11 +122,11 @@ Span 很适合捕获错误，因为如果操作出错，把 span 标记为错误
 [py-otel-server](https://github.com/avillela/otel-errors-talk/blob/6eced0ad6585da19595b1c702fb9232851a9aa59/src/python/server.py?from_branch=main)
 的 trace 视图。如下所示，错误 span 显示为红点：
 
-![Jaeger UI 中的 trace 列表](jaeger-high-level-view.png)
+![Jaeger UI 中的 trace 列表](https://opentelemetry.io/blog/2024/otel-errors/jaeger-high-level-view.png)
 
 如果我们下钻并聚焦于错误 span，可以点击 `Logs`（这是 span 事件在 Jaeger 中的表达方式），查看其上捕获的信息：
 
-![Jaeger 中错误 span 的 attributes 及其他元数据](jaeger-error.png)
+![Jaeger 中错误 span 的 attributes 及其他元数据](https://opentelemetry.io/blog/2024/otel-errors/jaeger-error.png)
 
 该 span 被明确标记为错误，并包含一个记录了异常的 span 事件。Jaeger 把 span 事件表达为 log，但不展示 span 之外的日志。
 
@@ -149,7 +149,7 @@ Span 很适合捕获错误，因为如果操作出错，把 span 标记为错误
 一旦这些数据进入你的可观测性后端，如果你之前使用过其专有监控 agent，你可能会注意到 OTel 插桩的错误可视化方式与 agent 插桩的错误可视化方式存在差异。这主要是因为 OTel 对错误建模的方式与厂商以往的做法不同。
 
 通过利用 OTel 通过日志和 span 记录错误的能力，并用元数据增强它们，你可以更深入地洞察应用行为，更高效地排查问题。你将更好地构建和维护在今天动态且要求严苛的环境中的弹性、可靠、高性能的软件应用。要了解更多，请参见
-[Error handling in OpenTelemetry](/docs/specs/otel/error-handling/)。
+[Error handling in OpenTelemetry](https://opentelemetry.io/docs/specs/otel/error-handling/)。
 
 _本文的一个版本[最初发布](https://newrelic.com/blog/how-to-relic/dude-wheres-my-error)在 New Relic 博客上。_
 

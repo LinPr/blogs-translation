@@ -24,14 +24,13 @@ Kubernetes 已经成为开发者与公司部署大规模应用、快速迭代、
 
 在 Grafana Labs，我们意识到用户需要更强大的能力，才能成功盯住集群内部发生的一切。无论你是在滚动发布新变更的应用开发者、想找到更好方式排查基础设施故障的 SRE，还是维护集群底层裸金属服务器的 DevOps 管理员，我们都想帮上忙。
 
-这就是 [Kubernetes Monitoring in Grafana Cloud](/solutions/kubernetes/?pg=blog&plcmt=body-txt)——面向组织内所有 Kubernetes 使用层级的完整方案。Kubernetes Monitoring 对所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括慷慨的免费层用户。（如果你还没有 Grafana Cloud 账号，可以[现在注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+这就是 [Kubernetes Monitoring in Grafana Cloud](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)——面向组织内所有 Kubernetes 使用层级的完整方案。Kubernetes Monitoring 对所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括慷慨的免费层用户。（如果你还没有 Grafana Cloud 账号，可以[现在注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 Grafana Cloud 用户只需把 Grafana Agent 装到自己的 Kubernetes 集群上，几分钟内 kube-state metrics 就会被送到 Prometheus 和 Grafana。此后，Grafana Cloud 用户就能开箱获得 Kubernetes 基础设施的指标、日志、Kubernetes 事件，以及预制的 dashboard 和告警。
 
 *注意：已经在用现有 Kubernetes 集成接收数据的 Grafana Cloud 用户，账号会自动获得新的 Kubernetes Monitoring 方案，不需要额外配置。*
 
-{{< figure src="/images/posts/grafana/968-introducing-kubernetes-monitoring-in-grafana-cloud/01-data-flow.svg"
-    caption="一次安装完成全部采集：Grafana Agent 从 kube-state-metrics 与 kubelet 侧取指标、抓容器日志与 Kubernetes 事件，remote_write 到 Grafana Cloud 的 Prometheus，再由集群导航视图与预制 dashboard 统一呈现。" >}}
+![一次安装完成全部采集：Grafana Agent 从 kube-state-metrics 与 kubelet 侧取指标、抓容器日志与 Kubernetes 事件，remote_write 到 Grafana Cloud 的 Prometheus，再由集群导航视图与预制 dashboard 统一呈现。](/images/posts/grafana/968-introducing-kubernetes-monitoring-in-grafana-cloud/01-data-flow.svg)
 
 ## Kubernetes Monitoring：集群导航来了
 
@@ -47,17 +46,17 @@ Grafana Cloud 用户只需把 Grafana Agent 装到自己的 Kubernetes 集群上
 
 ## 为 Kubernetes Monitoring 预制的 Grafana dashboard
 
-除了集群导航视图，安装 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 还会带给你一批预制的 Kubernetes dashboard 与告警，用于在集群、namespace、workload、pod 四个层级监控 CPU 使用率。因此 Grafana Cloud 用户可以直接在 dashboard 里开始跟踪资源用量、运行中的 pod 和存储操作。
+除了集群导航视图，安装 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 还会带给你一批预制的 Kubernetes dashboard 与告警，用于在集群、namespace、workload、pod 四个层级监控 CPU 使用率。因此 Grafana Cloud 用户可以直接在 dashboard 里开始跟踪资源用量、运行中的 pod 和存储操作。
 
 ## 进一步了解 Kubernetes Monitoring
 
 我们非常兴奋能分享这套完整的 Kubernetes Monitoring 方案，各个层级的 Kubernetes 用户都能从中受益。
 
-这次发布只是个开始。我们还在做开箱即用的配置，好把 trace 直接发到托管的 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 端点，请留意后续更新。我们很想听听你对 Grafana Cloud 里 Kubernetes Monitoring 的看法，以及接下来希望看到哪些功能。欢迎来 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=introducing-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text) 直接找我们聊。
+这次发布只是个开始。我们还在做开箱即用的配置，好把 trace 直接发到托管的 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 端点，请留意后续更新。我们很想听听你对 Grafana Cloud 里 Kubernetes Monitoring 的看法，以及接下来希望看到哪些功能。欢迎来 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=introducing-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text) 直接找我们聊。
 
-想了解如何上手 Grafana Cloud 里的 Kubernetes Monitoring，请访问 [Kubernetes Monitoring 方案页](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，并查阅 [Kubernetes Monitoring 文档](/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)。
+想了解如何上手 Grafana Cloud 里的 Kubernetes Monitoring，请访问 [Kubernetes Monitoring 方案页](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，并查阅 [Kubernetes Monitoring 文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)。
 
-*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享不限量指标、日志、trace 与用户数，长期保留，以及一个 Enterprise 插件。*
+*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享不限量指标、日志、trace 与用户数，长期保留，以及一个 Enterprise 插件。*
 
 ---
 

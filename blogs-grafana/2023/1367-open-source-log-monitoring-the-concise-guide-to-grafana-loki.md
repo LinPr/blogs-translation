@@ -17,17 +17,17 @@
 
 ## 导读
 
-五年前的今天，[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 在 [KubeconNA 2018](https://www.forbes.com/sites/oracle/2018/12/27/at-kubecon-2018-kubernetes-lifts-cloud-native-coders-to-new-heights/) 的舞台上向世界亮相 —— 现任 Grafana Labs 工程高级总监 David Kaltschmidt 在坐满全场的观众面前点下按钮，[把 Loki 仓库公开](https://github.com/grafana/loki)。当时 Loki 还只是一个原型：我们把 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 当作 UI、把 Cortex 的内部实现和 Prometheus 的 label 拼在一起，想验证一下是否真的需要一个新的开源工具来管理日志。（全文分 3 个小节展开。）
+五年前的今天，[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 在 [KubeconNA 2018](https://www.forbes.com/sites/oracle/2018/12/27/at-kubecon-2018-kubernetes-lifts-cloud-native-coders-to-new-heights/) 的舞台上向世界亮相 —— 现任 Grafana Labs 工程高级总监 David Kaltschmidt 在坐满全场的观众面前点下按钮，[把 Loki 仓库公开](https://github.com/grafana/loki)。当时 Loki 还只是一个原型：我们把 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 当作 UI、把 Cortex 的内部实现和 Prometheus 的 label 拼在一起，想验证一下是否真的需要一个新的开源工具来管理日志。（全文分 3 个小节展开。）
 
 ---
 
-那么，还有另一个日志聚合工具的市场吗？绝对有，毫无疑问。而且这些年来它只会越来越流行。今天已有远超 10 万个活跃的 Loki 集群；项目在 [GitHub 上收获超过 20,000 颗星](/blog/2023/09/11/grafana-loki-hits-20k-github-stars-20-fun-facts-about-the-open-source-logging-project/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text)；我们也在各种各样的用例中见到 Loki —— 无论是跑在家庭实验室的树莓派上，还是跑在拥有数万 CPU 核的大型多租户集群上。最重要的是，我们感谢近 900 名贡献者组成的社区，是你们帮助这个原型演化成一件令人印象深刻、能力极强的软件。
+那么，还有另一个日志聚合工具的市场吗？绝对有，毫无疑问。而且这些年来它只会越来越流行。今天已有远超 10 万个活跃的 Loki 集群；项目在 [GitHub 上收获超过 20,000 颗星](https://grafana.com/blog/2023/09/11/grafana-loki-hits-20k-github-stars-20-fun-facts-about-the-open-source-logging-project/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text)；我们也在各种各样的用例中见到 Loki —— 无论是跑在家庭实验室的树莓派上，还是跑在拥有数万 CPU 核的大型多租户集群上。最重要的是，我们感谢近 900 名贡献者组成的社区，是你们帮助这个原型演化成一件令人印象深刻、能力极强的软件。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-为庆祝 Loki 五周年，我想回顾一下我们的日志聚合工具这些年是如何演进的，这样挺好。我知道我自己这些年也学习和成长了不少。我与 Loki 的缘分始于发布公告后仅仅几周。事实上，就在同一天我正在面试 Grafana Labs —— 当时我在更新自制的气象站，看到 [grafana.com](/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text) 上的「我们在招人」横幅后就投了简历。
+为庆祝 Loki 五周年，我想回顾一下我们的日志聚合工具这些年是如何演进的，这样挺好。我知道我自己这些年也学习和成长了不少。我与 Loki 的缘分始于发布公告后仅仅几周。事实上，就在同一天我正在面试 Grafana Labs —— 当时我在更新自制的气象站，看到 [grafana.com](https://grafana.com/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text) 上的「我们在招人」横幅后就投了简历。
 
-2020 年我写了一篇博客，叫 [Concise guide to labels](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text)，我觉得它可能是我为 Loki 创作过的最有用的内容 —— 短小精悍、聚焦、容易分享与消化。接下来几周，我打算围绕若干 Loki 主题，以类似的风格写一系列文章（免责声明：顺序与确切内容可能变动，它们还没写呢 😏）：
+2020 年我写了一篇博客，叫 [Concise guide to labels](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text)，我觉得它可能是我为 Loki 创作过的最有用的内容 —— 短小精悍、聚焦、容易分享与消化。接下来几周，我打算围绕若干 Loki 主题，以类似的风格写一系列文章（免责声明：顺序与确切内容可能变动，它们还没写呢 😏）：
 
 - Labels：2020 年以来有什么变化
 - 日志排序与导入旧数据
@@ -54,7 +54,7 @@
 
 完全无 schema、无结构的数据模型让采集尽可能简单 —— 不需要在日志格式、schema 或结构上达成一致。取而代之，Loki 采取的做法是在查询时解析并给日志加上结构，这常被称为「schema at query」（查询时 schema）。
 
-我们希望 Loki 采集日志非常快、非常省成本。无延迟拿到日志信息对做出运维决策至关重要，对产生指标与告警也非常重要。Loki 没有前置处理要求。它在采集端可以极快且保持低成本。使用 [Grafana Agent](/oss/agent/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text) 的默认设置，日志从产生到可读的典型延迟低于 2 秒。
+我们希望 Loki 采集日志非常快、非常省成本。无延迟拿到日志信息对做出运维决策至关重要，对产生指标与告警也非常重要。Loki 没有前置处理要求。它在采集端可以极快且保持低成本。使用 [Grafana Agent](https://grafana.com/oss/agent/?pg=open-source-log-monitoring-the-concise-guide-to-grafana-loki&plcmt=in-text) 的默认设置，日志从产生到可读的典型延迟低于 2 秒。
 
 我们还希望 Loki 能轻松、快速、无上限地扩展。这也是它被设计成分布式系统的原因 —— 这样可以轻松加入更多硬件来快速应对更高负载。
 
@@ -167,7 +167,7 @@ Loki 的查询语言随时间演进，支持越来越复杂的查询与用例；
 
 > 💡 **译注**：Log stream 是 Loki 的基本存储单位，由一组 label 唯一确定（例如 `{job="mysql", instance="10.0.0.1:3306"}`），同一 stream 内的日志按时间顺序追加、成块压缩（chunk）后写入对象存储。因为「哪些行属于哪个 stream」完全由 label 决定，索引只需记录「哪个 chunk 包含哪组 label、时间范围是多少」，无需触碰正文 —— 这正是索引能比数据小几个数量级的原因。反过来，查询时必须先由 label 圈定 chunk 范围，再并行扫描这些 chunk 里的正文做过滤，所以过滤条件越精确（或用 Bloom filter 提前排除）越关键。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

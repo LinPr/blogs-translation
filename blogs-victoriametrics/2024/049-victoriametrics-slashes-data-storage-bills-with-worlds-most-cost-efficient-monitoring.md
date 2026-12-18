@@ -27,13 +27,13 @@ VictoriaMetrics 优化的数据结构与高效编码的算法相结合，把数�
 
 真实世界的成果显示，客户在技术栈中采用 VictoriaMetrics 后，可以节省能源成本，并更快达成 Net Zero 碳中和合规。
 
-VictoriaMetrics 优化的数据结构与高效编码的算法相结合，把数据处理与[存储的能源成本降低多达 90%](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)。与 InfluxDB、Prometheus 等同类方案相比，VictoriaMetrics 的客户与用户所需的中央处理器（CPU）算力与随机存取存储器（RAM）显著更少。实践中，这可带来 10 倍的云成本节省，并[最多节省 4 倍](/blog/victoriametrics-remote-write/)网络成本。
+VictoriaMetrics 优化的数据结构与高效编码的算法相结合，把数据处理与[存储的能源成本降低多达 90%](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)。与 InfluxDB、Prometheus 等同类方案相比，VictoriaMetrics 的客户与用户所需的中央处理器（CPU）算力与随机存取存储器（RAM）显著更少。实践中，这可带来 10 倍的云成本节省，并[最多节省 4 倍](https://victoriametrics.com/blog/victoriametrics-remote-write/)网络成本。
 
 在 IT 预算压力加大之际，VictoriaMetrics 最小化了数据存储所需的硬件，减少了对物理服务器的依赖——物理服务器往往昂贵、不可靠且难以管理。VictoriaMetrics 运行所需的硬件与计算资源更少，却不必牺牲性能，从而在设备升级上进一步省钱。
 
 ## VictoriaMetrics 把 Prometheus 甩在身后
 
-作为全球使用最广泛的开源监控系统 Prometheus 的 drop-in replacement（直接替换），VictoriaMetrics 提供了更高效的软件方案。在一项基准测试中，[VictoriaMetrics 全面胜出 Prometheus](/blog/reducing-costs-p1/)：内存使用少 1.7 倍、磁盘空间少 2.5 倍，平均查询延迟快 16 倍。这一显著的性能提升可转化为可观的成本节省。
+作为全球使用最广泛的开源监控系统 Prometheus 的 drop-in replacement（直接替换），VictoriaMetrics 提供了更高效的软件方案。在一项基准测试中，[VictoriaMetrics 全面胜出 Prometheus](https://victoriametrics.com/blog/reducing-costs-p1/)：内存使用少 1.7 倍、磁盘空间少 2.5 倍，平均查询延迟快 16 倍。这一显著的性能提升可转化为可观的成本节省。
 
 现有监控方案价格高昂，且因架构复杂、资源消耗大而在可扩展性上受限。这些限制迫使企业要么只监控一部分数据，要么承担高额费用。VictoriaMetrics 的开源路线打破了这道成本壁垒，企业可以优化性能、减少数据搬运相关成本，并获得对整体数据图景的全面视图——避免专有软件通常伴随的高昂许可费与硬件投入。
 
@@ -82,13 +82,13 @@ VictoriaMetrics 即将宣布其开源、易用的日志数据库 VictoriaLogs �
 
 > 💡 **译注**：文中「30x bigger data volumes on the same hardware」与「成本降低 10x」这类倍数都来自厂商自测或客户案例，对比基数（数据量、查询模式、硬件规格）各不相同，不能直接横向拼成一条结论。阅读这类收益数字时，重点看它比的是什么：磁盘压缩率、CPU 指令效率，还是运维人力成本。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [open source](/blog/tags/open-source/)
-- [prometheus](/blog/tags/prometheus/)
-- [metrics](/blog/tags/metrics/)
-- [cost-efficiency](/blog/tags/cost-efficiency/)
-- [cost savings](/blog/tags/cost-savings/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [cost-efficiency](https://victoriametrics.com/blog/tags/cost-efficiency/)
+- [cost savings](https://victoriametrics.com/blog/tags/cost-savings/)
 
 ---
 

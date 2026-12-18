@@ -165,7 +165,7 @@ LTS 版本中包含的所有 bug 修复与安全修复，都能在[最新的开�
 
 如果你使用开源版本，建议定期将 VictoriaMetrics 各产品[升级](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#how-to-upgrade-victoriametrics)到[其当前最新的发布版本](https://docs.victoriametrics.com/victoriametrics/changelog/)。
 
-如需进一步了解 VictoriaMetrics Enterprise 版本的 LTS 发布机制，[请联系我们](/contact-us/)。
+如需进一步了解 VictoriaMetrics Enterprise 版本的 LTS 发布机制，[请联系我们](https://victoriametrics.com/contact-us/)。
 
 如果你有任何疑问或需要帮助，欢迎在我们的[公共 Slack 频道](https://inviter.co/victoriametrics)联系团队。
 

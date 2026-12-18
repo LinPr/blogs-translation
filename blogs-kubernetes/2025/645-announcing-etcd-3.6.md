@@ -74,7 +74,7 @@ Downgrade enable success, cluster version 3.6
 
 细节请参考 [Downgrade-3.6](https://etcd.io/docs/v3.6/downgrades/downgrade_3_6/) 指南。
 
-{{< figure src="/images/posts/kubernetes/645-announcing-etcd-3.6/01-downgrade-flow.svg" caption="降级的三段式顺序：validate 只做可行性校验、不改状态；enable 打开降级门控，集群版本仍报 3.6；schema 后台迁移完成后才可以真正把二进制换成 3.5。" >}}
+![降级的三段式顺序：validate 只做可行性校验、不改状态；enable 打开降级门控，集群版本仍报 3.6；schema 后台迁移完成后才可以真正把二进制换成 3.5。](/images/posts/kubernetes/645-announcing-etcd-3.6/01-downgrade-flow.svg)
 
 ### Feature gate
 
@@ -105,7 +105,7 @@ etcd 现在支持 `/livez` 与 `/readyz` 端点，与 Kubernetes 的 Liveness �
 
 ***图 1：** etcd v3.5.20 与 v3.6.0-rc.2 在不同读写比下的内存占用对比。每个子图展示某一特定读写比下内存占用随时间的变化。红线代表 etcd v3.5.20，青绿线代表 v3.6.0-rc.2。在所有测试过的比例下，v3.6.0-rc.2 的内存占用都更低、更稳定。*
 
-{{< figure src="/images/posts/kubernetes/645-announcing-etcd-3.6/02-memory-reduction.svg" caption="内存下降的两个来源殊途同归：snapshot-count 决定一次快照之间累积多少条记录，history 压缩决定已应用的条目多久被回收，两者都在减少「常驻内存里的历史」。代价是快照更频繁、磁盘 I/O 略增。" >}}
+![内存下降的两个来源殊途同归：snapshot-count 决定一次快照之间累积多少条记录，history 压缩决定已应用的条目多久被回收，两者都在减少「常驻内存里的历史」。代价是快照更频繁、磁盘 I/O 略增。](/images/posts/kubernetes/645-announcing-etcd-3.6/02-memory-reduction.svg)
 
 ### 吞吐
 

@@ -62,7 +62,7 @@ ClickHouse Agents 本来就能让你构建由 ClickHouse Cloud 数据支撑的�
 
 我们观察到的一个常见模式是：随着 Postgres 增长，分析查询变慢，团队想把这部分负载迁到 ClickHouse。一个迁移 agent 可以带你走完整个过程，记录步骤，并基于你的数据实际被怎么查询，推荐适合 ClickHouse 的数据模型。
 
-我们把这套流程打包成了一个 skill，引导 agent 走完完整工作流：发现、访问模式分析、ClickHouse schema 设计（引擎、ORDER BY、分区、物化视图）、Postgres 到 ClickHouse 的类型映射、ClickPipes / PeerDB CDC 摄取，以及验证。完整内容见 [Postgres 到 ClickHouse 迁移 skill](/uploads/Postgres_to_Clickhouse_Migration_Skill_f2d94fed1c.md)。
+我们把这套流程打包成了一个 skill，引导 agent 走完完整工作流：发现、访问模式分析、ClickHouse schema 设计（引擎、ORDER BY、分区、物化视图）、Postgres 到 ClickHouse 的类型映射、ClickPipes / PeerDB CDC 摄取，以及验证。完整内容见 [Postgres 到 ClickHouse 迁移 skill](https://clickhouse.com/uploads/Postgres_to_Clickhouse_Migration_Skill_f2d94fed1c.md)。
 
 <video autoplay="1" muted="1" loop="1" controls="0">
   <source src="https://clickhouse.com/uploads/ai_agent_skill_A_1280p_crf28_cfa9107793.mp4" type="video/mp4" />
@@ -99,7 +99,7 @@ Agent 是基于完整画面工作的。原生指标以分桶时间序列的形�
 
 问 agent 某个服务为什么慢。Query Insights 会指出最重的查询，EXPLAIN 揭示最糟那条的执行计划，服务指标显示服务器是否承压。举例来说，对大表做顺序扫描往往指向缺少索引；把索引加上，查询就会快很多。
 
-我们开发了一个 skill，帮 agent 自己跑完整个闭环。[Postgres 性能调优 skill](/uploads/Postgres_Performance_Tuning_c0271d3463.md) 会找出慢查询模式、执行 EXPLAIN、检查指标，并返回按优先级排序的修复建议。
+我们开发了一个 skill，帮 agent 自己跑完整个闭环。[Postgres 性能调优 skill](https://clickhouse.com/uploads/Postgres_Performance_Tuning_c0271d3463.md) 会找出慢查询模式、执行 EXPLAIN、检查指标，并返回按优先级排序的修复建议。
 
 ## 下一步
 

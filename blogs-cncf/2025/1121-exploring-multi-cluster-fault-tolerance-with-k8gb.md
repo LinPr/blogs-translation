@@ -62,8 +62,7 @@ k8gb 的核心是基于 DNS 的负载均衡。下面是它工作方式的简化�
 
 下图是这条解析路径的全貌——注意 k8gb 不在数据面里，它只影响「域名解析成哪个地址」：
 
-{{< figure src="/images/posts/cncf/1121-exploring-multi-cluster-fault-tolerance-with-k8gb/01-dns-flow.svg"
-    caption="客户端照常递归查询，上游 DNS 仅把子域委派给 k8gb；真正的 A 记录由各集群的 coreDNS 依据健康状态动态给出。" >}}
+![客户端照常递归查询，上游 DNS 仅把子域委派给 k8gb；真正的 A 记录由各集群的 coreDNS 依据健康状态动态给出。](/images/posts/cncf/1121-exploring-multi-cluster-fault-tolerance-with-k8gb/01-dns-flow.svg)
 
 > 💡 **译注**：为什么用 DNS 而不是在数据面做全局负载均衡？因为 DNS 是唯一「客户端一定已经实现好」的全局寻址机制——不需要改应用、不需要在每个入口部署代理、也不要求跨集群打通网络。代价也很明确：DNS 记录会被客户端和本地解析器缓存，TTL 决定了故障后「还有多少比例的请求会继续打到坏集群」，因此 k8gb 类方案的切换速度上限由 TTL 而非控制器延迟决定。
 
@@ -98,8 +97,7 @@ k8gb 的核心是基于 DNS 的负载均衡。下面是它工作方式的简化�
 
 同一个域名、两种应答的差别如下：
 
-{{< figure src="/images/posts/cncf/1121-exploring-multi-cluster-fault-tolerance-with-k8gb/02-failover.svg"
-    caption="健康时两个集群地址都在应答里（active-active，就近访问）；故障时该地址从记录中消失，解析结果只剩健康集群。" >}}
+![健康时两个集群地址都在应答里（active-active，就近访问）；故障时该地址从记录中消失，解析结果只剩健康集群。](/images/posts/cncf/1121-exploring-multi-cluster-fault-tolerance-with-k8gb/02-failover.svg)
 
 ### 使用 k8gb 的好处
 

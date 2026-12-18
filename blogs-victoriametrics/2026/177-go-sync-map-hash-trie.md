@@ -23,16 +23,16 @@
 
 本文是「Go 并发处理」系列的一部分：
 
-- [Go sync.Mutex：Normal 与 Starvation 模式](/blog/go-sync-mutex/)
-- [Go sync.WaitGroup 与对齐问题](/blog/go-sync-waitgroup/)
-- [Go sync.Pool 及其背后的机制](/blog/go-sync-pool/)
-- [Go sync.Cond，最被忽视的同步机制](/blog/go-sync-cond/)
-- [Go sync.Map：正确的工具用在正确的地方](/blog/go-sync-map/)
+- [Go sync.Mutex：Normal 与 Starvation 模式](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go sync.WaitGroup 与对齐问题](https://victoriametrics.com/blog/go-sync-waitgroup/)
+- [Go sync.Pool 及其背后的机制](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond，最被忽视的同步机制](https://victoriametrics.com/blog/go-sync-cond/)
+- [Go sync.Map：正确的工具用在正确的地方](https://victoriametrics.com/blog/go-sync-map/)
 - 从 API 到 Hash Trie：深入理解 Go 的 sync.Map（就是本文）
-- [Go Sync.Once 很简单……真的吗？](/blog/go-sync-once/)
-- [Go Singleflight 融化在你的代码里，而不是你的 DB 里](/blog/go-singleflight/)
+- [Go Sync.Once 很简单……真的吗？](https://victoriametrics.com/blog/go-sync-once/)
+- [Go Singleflight 融化在你的代码里，而不是你的 DB 里](https://victoriametrics.com/blog/go-singleflight/)
 
-自从我上[一篇 sync.Map 文章](/blog/go-sync-map/)之后，`sync.Map` 已经变了。它的公开 API 没变，但 Go 1.24 把默认实现换成了一个实验性的 hash trie。
+自从我上[一篇 sync.Map 文章](https://victoriametrics.com/blog/go-sync-map/)之后，`sync.Map` 已经变了。它的公开 API 没变，但 Go 1.24 把默认实现换成了一个实验性的 hash trie。
 
 Go 1.26 移除了实验开关，正式把 hash trie 定为标准库中 `sync.Map` 的实现。
 
@@ -950,11 +950,11 @@ hash trie 不再同时使用 `read` 与 `dirty` 两张 map。加载会立即沿�
 
 我们是 VictoriaMetrics，一个提供开源、高可扩展且高性价比的监控、日志与追踪方案的团队，全球用户信赖我们以降低他们的可观测性成本。想了解更多，请查看 [VictoriaMetrics](https://docs.victoriametrics.com/)、[VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) 与 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [map](/blog/tags/map/)
-- [concurrency](/blog/tags/concurrency/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [map](https://victoriametrics.com/blog/tags/map/)
+- [concurrency](https://victoriametrics.com/blog/tags/concurrency/)
 
 ---
 

@@ -90,7 +90,7 @@ Grafana Cloud 显著减轻了我们团队的工作量。我们不再操心管理
 
 让我们措手不及的是 Grafana Cloud Metrics 上成本上涨能有多快。预测某个指标要花多少钱很难，但我们确实注意到，每新增一个服务或 exporter，都伴随着显著的支出增长。
 
-我们用 Grafana Cloud 中的 [Cardinality Management](/docs/grafana-cloud/cost-management-and-billing/analyze-costs/metrics-costs/prometheus-metrics-costs/cardinality-management/?pg=blog&plcmt=body-txt) dashboard 来识别推动支出增长的指标，但这并没有立刻转化为节约，因为要等代码变更与部署完成才能实现成本下降。不过，我们确实在 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 上找到了快速、低成本的支出应对方式 —— 它把未使用或部分使用的指标聚合成基数更低的版本。这个特性的工作方式像是 metrics 的「loglevel」。当我们正在主动调试、需要提供细粒度细节的 labels 时，可以调高指标的详细程度。调试完成后，Adaptive Metrics 允许我们通过重新聚合 labels 回到不那么详细的指标。这把我们在 Grafana Cloud Metrics 上的支出降低了 50%！
+我们用 Grafana Cloud 中的 [Cardinality Management](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/analyze-costs/metrics-costs/prometheus-metrics-costs/cardinality-management/?pg=blog&plcmt=body-txt) dashboard 来识别推动支出增长的指标，但这并没有立刻转化为节约，因为要等代码变更与部署完成才能实现成本下降。不过，我们确实在 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 上找到了快速、低成本的支出应对方式 —— 它把未使用或部分使用的指标聚合成基数更低的版本。这个特性的工作方式像是 metrics 的「loglevel」。当我们正在主动调试、需要提供细粒度细节的 labels 时，可以调高指标的详细程度。调试完成后，Adaptive Metrics 允许我们通过重新聚合 labels 回到不那么详细的指标。这把我们在 Grafana Cloud Metrics 上的支出降低了 50%！
 
 我们也很满意 Grafana Cloud 帮我们省钱的方式，包括一些意想不到的方面。首先，我们与 Grafana Labs 一起调整了合同，使我们能基于预期用量采用预付费承诺模式。这一项改动帮我们避免了潜在的超支，并在总体账单上省了 20%。它也给了我们在 Grafana Cloud 中分配资源的一些灵活性。最后，它为我们的支出提供了可预测性，这在近期经济不确定性之下非常重要。
 
@@ -98,9 +98,9 @@ Grafana Cloud 显著减轻了我们团队的工作量。我们不再操心管理
 
 现在，把这些节约与总体账单的下降结合起来，我们准备把更多能力对齐到这套由关键 labels 粘合起来的可观测性框架之下。我们计划把这些节约再投入到 Grafana Cloud 中。
 
-我们将采用 [Frontend Observability](/products/cloud/frontend-observability-for-real-user-monitoring/?pg=inside-teletrackings-journey-to-build-a-better-observability-platform-with-grafana-cloud&plcmt=in-text)，以获得实时前端指标，让我们能把浏览器中的用户体验与后端服务关联起来。而 [Grafana Incident](/products/cloud/irm/?pg=blog&plcmt=body-txt) 将被采用，以把值班的服务线团队成员与他们用来加速服务恢复的 logs 和 metrics 更紧密地集成。
+我们将采用 [Frontend Observability](https://grafana.com/products/cloud/frontend-observability-for-real-user-monitoring/?pg=inside-teletrackings-journey-to-build-a-better-observability-platform-with-grafana-cloud&plcmt=in-text)，以获得实时前端指标，让我们能把浏览器中的用户体验与后端服务关联起来。而 [Grafana Incident](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 将被采用，以把值班的服务线团队成员与他们用来加速服务恢复的 logs 和 metrics 更紧密地集成。
 
-迁移到 Frontend Observability（由开源 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt) web SDK 驱动）与 Grafana Incident（[Grafana Incident & Response Management](/products/cloud/irm/?pg=blog&plcmt=body-txt) 服务套件的一部分），将让我们能显著减少在竞品上的支出 —— 那些竞品我们会在今年晚些时候迁走。
+迁移到 Frontend Observability（由开源 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt) web SDK 驱动）与 Grafana Incident（[Grafana Incident & Response Management](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 服务套件的一部分），将让我们能显著减少在竞品上的支出 —— 那些竞品我们会在今年晚些时候迁走。
 
 这与短短几年前相比已是天壤之别。我们不再只是维持灯火通明和四处救火。今天我们变得主动，寻找支持业务的新方式，帮助开发者更轻松、更快速、更出色地完成工作。
 
@@ -142,7 +142,7 @@ Grafana Cloud 显著减轻了我们团队的工作量。我们不再操心管理
 
 > 💡 **译注**：RED 是 USE 之外另一套常用的指标范式，指 Rate（请求速率）、Errors（错误数）、Duration（耗时），面向「请求驱动的服务」；而 USE（Utilization / Saturation / Errors）更适合资源类对象。文中说「获得整个平台 RED 指标的可见性」，意思是通过统一 label 可以一次算出全平台范围的请求黄金信号，再逐层下钻。另外 `up` 与 `absent` 是 Prometheus 里两类经典告警：`up == 0` 表示目标抓取失败，`absent(metric)` 表示该指标彻底消失 —— 后者常用来发现「连抓取目标都不见了」的情况。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -20,7 +20,7 @@
 
 ---
 
-还在为点开又一个 Zoom 链接而疲倦？好奇屏幕那头的人到底多高、肩膀以下长什么样？想和其他可观测性专家与爱好者面对面聊？我们懂你——所以我们很高兴把 Grafana 社区聚到一起，举办 [GrafanaLive](/about/events/grafana-live/?pg=blog&plcmt=body-txt)：一个全新的线下迷你会议系列，主题全部围绕可观测性与开源技术。
+还在为点开又一个 Zoom 链接而疲倦？好奇屏幕那头的人到底多高、肩膀以下长什么样？想和其他可观测性专家与爱好者面对面聊？我们懂你——所以我们很高兴把 Grafana 社区聚到一起，举办 [GrafanaLive](https://grafana.com/about/events/grafana-live/?pg=blog&plcmt=body-txt)：一个全新的线下迷你会议系列，主题全部围绕可观测性与开源技术。
 
 从 7 月 26 日开始，我们将陆续在湾区、华盛顿特区、芝加哥和伦敦举办一系列 GrafanaLive 活动——你有机会从 Grafana Labs 的专家，以及来自 Adobe、Defense Unicorns、IG Group、DRW Trading Group 等公司的可观测性专家那里，直接带走技巧与最佳实践。
 
@@ -28,7 +28,7 @@
 
 ## GrafanaLive 2022：可以期待什么
 
-每一场 GrafanaLive 都是一个上手实操 Grafana Labs **LGTM 开源栈**的机会：[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责 metrics。我们还会设一个 Ask the Experts 摊位，帮你解答具体的疑难问题，并邀请本地的 Grafana 用户分享他们最好用的技巧和建议，助你在可观测性之路上走得更顺。
+每一场 GrafanaLive 都是一个上手实操 Grafana Labs **LGTM 开源栈**的机会：[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责 metrics。我们还会设一个 Ask the Experts 摊位，帮你解答具体的疑难问题，并邀请本地的 Grafana 用户分享他们最好用的技巧和建议，助你在可观测性之路上走得更顺。
 
 > 💡 **译注**：LGTM 是 Loki、Grafana、Tempo、Mimir 四个项目首字母的缩写，恰好与英文口语「looks good to me」同形——这是 Grafana Labs 自己乐于玩的双关。它强调的是一种设计取向：四种信号（日志、可视化、trace、metrics）不靠一个万能后端硬扛，而是各用一套针对性存储，再在 Grafana 这一层统一查询与关联。理解这一点，后面看 Mimir 为什么要自研查询分片、Tempo 为什么把 trace 存对象存储，就顺理成章了。
 
@@ -36,10 +36,10 @@
 
 每个城市的容量都有限。想留个位置，请今天就注册你附近的那一场：
 
-- [湾区 7 月 26 日](/about/events/grafana-live/2022/san-francisco/?pg=blog&plcmt=body-txt)
-- [芝加哥 8 月 23 日](/about/events/grafana-live/2022/chicago/?pg=blog&plcmt=body-txt)
-- [华盛顿特区 9 月 7 日](/about/events/grafana-live/2022/dc/?pg=blog&plcmt=body-txt)
-- [伦敦 9 月 28 日](/about/events/grafana-live/2022/london/?pg=blog&plcmt=body-txt)
+- [湾区 7 月 26 日](https://grafana.com/about/events/grafana-live/2022/san-francisco/?pg=blog&plcmt=body-txt)
+- [芝加哥 8 月 23 日](https://grafana.com/about/events/grafana-live/2022/chicago/?pg=blog&plcmt=body-txt)
+- [华盛顿特区 9 月 7 日](https://grafana.com/about/events/grafana-live/2022/dc/?pg=blog&plcmt=body-txt)
+- [伦敦 9 月 28 日](https://grafana.com/about/events/grafana-live/2022/london/?pg=blog&plcmt=body-txt)
 
 *注：与 COVID 相关的政策更新，请查阅各城市对应的活动页面。*
 
@@ -54,7 +54,7 @@
 
 来参加一个下午的演示吧：与 Grafana Labs 团队成员和专家面对面交流，还有本地社区的可观测性专家带来的特别分享。
 
-*想了解 Grafana Labs 所有即将举行的活动和网络研讨会，请访问我们的* *[活动页面](/about/events/?pg=blog&plcmt=body-txt)**。*
+*想了解 Grafana Labs 所有即将举行的活动和网络研讨会，请访问我们的* *[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

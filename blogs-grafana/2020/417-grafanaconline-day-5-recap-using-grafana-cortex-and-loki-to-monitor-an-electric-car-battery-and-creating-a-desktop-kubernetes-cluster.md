@@ -19,7 +19,7 @@
 
 ---
 
-GrafanaCONline 正在直播！希望你能赶上我们安排的那些精彩[线上场次](/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text#schedule)。
+GrafanaCONline 正在直播！希望你能赶上我们安排的那些精彩[线上场次](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text#schedule)。
 
 如果你还没跟上这些演讲，下面是大会第五天你错过的内容：
 
@@ -27,7 +27,7 @@ GrafanaCONline 正在直播！希望你能赶上我们安排的那些精彩[线�
 
 Grafana Labs 高级软件工程师、也是一台纯电 Nissan Leaf 车主的 Ed Welch，讲了他如何通过分析和改进自己的驾驶行为与行驶路线，把这块车用电池的续航榨到最大。他的做法是在一台 35 美元的 Raspberry Pi 上运行 Grafana、Cortex、Loki 以及其他开源技术，处理并存储来自车辆 CAN bus 的每秒 1000 条以上的消息，连同 GPS 数据与摄像头图像。他演示了如何把数据实时流到一个 dashboard 上，在驾驶过程中提供即时反馈。他还解释了事后如何用同一批数据做进一步分析，以及如何做事件回放（event playback）。Welch 提到，将来他想把这个项目扩展到其他车辆，也可能把这些思路用于监控非电动车的燃油消耗。
 
-完整演讲看[这里](/go/grafanaconline/nissan-leaf-cloud-all-the-things/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)。
+完整演讲看[这里](https://grafana.com/go/grafanaconline/nissan-leaf-cloud-all-the-things/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)。
 
 > 💡 **译注**：这里的分工值得留意——Cortex 存指标、Loki 存日志、Grafana 负责查询与展示，三者都跑在同一块树莓派上。之所以能这么干，是因为 Loki 只索引标签、正文以压缩块存对象存储（此处即本地 `filesystem`），索引体量远小于「全文倒排」的方案；而 Cortex 在这个规模下是单进程模式，把 distributor、ingester、querier 塞进一个二进制。1000 msg/s 听起来吓人，但 CAN bus 的信号是**低基数、高频率**：车速、电池温度、单体电压这些 series 数量有限，真正吃资源的是写入频率与 chunk 刷盘，正好落在 Loki/Cortex 擅长的「按标签分片、按时间切片」模式上。换成高基数标签（比如把每帧消息 ID 当标签），这块树莓派撑不了几分钟。
 
@@ -35,16 +35,16 @@ Grafana Labs 高级软件工程师、也是一台纯电 Nissan Leaf 车主的 Ed
 
 开发者关系布道师 Jonan Scheffler 详细讲了要在 Raspberry Pi 上装 Kubernetes、拼出一个桌面集群需要做哪些事。在这个过程中，他解释了 container、pod 与 node，讨论了如何用 `k3sup` 引导 Kubernetes，并给出了若干技巧、窍门与潜在的坑。
 
-点播看[这里](/go/grafanaconline/slicing-kubernetes-raspberry-pis-monitoring-and-chaos/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)。
+点播看[这里](https://grafana.com/go/grafanaconline/slicing-kubernetes-raspberry-pis-monitoring-and-chaos/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)。
 
 ## 今天的场次
 
-- [Tanka: Declarative Dashboards for Declarative Clusters](/go/grafanaconline/tanka-declarative-dashboards-for-declarative-clusters/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Malcolm Holmes**
-- [What's the bee-weather & how to correct particulate-matter readings (in Grafana, of course)](/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)，演讲者是 The Hiveeyes Project 的数据艺术家 **Matthias Mehldau**
+- [Tanka: Declarative Dashboards for Declarative Clusters](https://grafana.com/go/grafanaconline/tanka-declarative-dashboards-for-declarative-clusters/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Malcolm Holmes**
+- [What's the bee-weather & how to correct particulate-matter readings (in Grafana, of course)](https://grafana.com/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?isource=blog&pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)，演讲者是 The Hiveeyes Project 的数据艺术家 **Matthias Mehldau**
 
 别忘了，活动期间你可以在 Slack 上与 Grafana 社区交流，并从 Grafana Labs 团队获取最新消息。在[这里](https://slack.grafana.com/?pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text)注册，并加入 `#grafanaconline` 频道。
 
-完整日程见[这里](/about/events/grafanacon/2020/?pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text#schedule)。
+完整日程见[这里](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-day-5-recap-using-grafana-cortex-and-loki-to-monitor-an-electric-car-battery-and-creating-a-desktop-kubernetes-cluster&plcmt=in-text#schedule)。
 
 ---
 

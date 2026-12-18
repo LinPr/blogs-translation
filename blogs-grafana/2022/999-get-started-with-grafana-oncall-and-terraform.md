@@ -24,7 +24,7 @@ OnCall 的排班和升级链长期只能在 UI 里点，跨团队维护时既容
 
 在 Grafana OnCall 团队，我们专注于让 Grafana OnCall 尽可能好用。我们希望帮你更轻松地减少 on-call 排班中的错误、快速创建排班与升级模板，并让 on-call 管理融入你已有的 as-code 模式。
 
-这就是我们兴奋地宣布 [Grafana OnCall OSS](/oss/oncall/) 和 [Grafana Cloud 中的 Grafana OnCall](/products/oncall/) 的 Terraform provider 正式发布的原因。（还没有 Grafana Cloud 账号？[今天就注册一个免费账号](/auth/sign-up/create-user/)！）这个 Terraform provider 让你可以把 Grafana OnCall 里的 integration、schedule 和 escalation 当作代码来管理。
+这就是我们兴奋地宣布 [Grafana OnCall OSS](https://grafana.com/oss/oncall/) 和 [Grafana Cloud 中的 Grafana OnCall](https://grafana.com/products/oncall/) 的 Terraform provider 正式发布的原因。（还没有 Grafana Cloud 账号？[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user/)！）这个 Terraform provider 让你可以把 Grafana OnCall 里的 integration、schedule 和 escalation 当作代码来管理。
 
 这篇上手教程会帮你快速开始使用 Grafana OnCall 与 Terraform。我们开始吧。
 
@@ -85,7 +85,7 @@ provider "grafana" {
 
 ### 创建 integration
 
-现在你有了 API token，我们来创建一个 integration。Grafana OnCall 的 integration 用来连接你选择的监控系统——包括 [Grafana Alerting](/docs/grafana/latest/alerting/)——把告警发送到 Grafana OnCall。Grafana Cloud 用户还可以把 Grafana OnCall 接到 Datadog 和 New Relic。
+现在你有了 API token，我们来创建一个 integration。Grafana OnCall 的 integration 用来连接你选择的监控系统——包括 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/)——把告警发送到 Grafana OnCall。Grafana Cloud 用户还可以把 Grafana OnCall 接到 Datadog 和 New Relic。
 
 我们来建一个！下面是示例：
 
@@ -170,8 +170,7 @@ resource "grafana_oncall_integration" "prod_alertmanager" {
 
 下图把这四个资源的引用关系画成了一条链——告警从左端进入，最终落到某个人身上：
 
-{{< figure src="/images/posts/grafana/999-get-started-with-grafana-oncall-and-terraform/01-oncall-model.svg"
-    caption="integration 是告警入口，route 按 payload 正则分流，escalation chain 按 position 顺序执行通知步骤，schedule 决定此刻该通知谁。" >}}
+![integration 是告警入口，route 按 payload 正则分流，escalation chain 按 position 顺序执行通知步骤，schedule 决定此刻该通知谁。](/images/posts/grafana/999-get-started-with-grafana-oncall-and-terraform/01-oncall-model.svg)
 
 ## 在 Grafana OnCall 中设置排班
 
@@ -310,13 +309,13 @@ resource "grafana_oncall_escalation" "notify_schedule_critical" {
 
 对于已经在用 Grafana OnCall OSS 和 Grafana Cloud 中的 Grafana OnCall、并计划转向 Infrastructure as Code 的团队，我们计划用一个即将发布的 **Terraform exporter** 帮他们迁移！
 
-想进一步了解 Grafana OnCall OSS，可以阅读我们的[文档](/docs/oncall/latest/open-source/)，或访问 [Grafana OnCall GitHub 仓库](https://github.com/grafana/oncall)。
+想进一步了解 Grafana OnCall OSS，可以阅读我们的[文档](https://grafana.com/docs/oncall/latest/open-source/)，或访问 [Grafana OnCall GitHub 仓库](https://github.com/grafana/oncall)。
 
-想进一步了解 Grafana Cloud 中的 Grafana OnCall，请阅读我们的的 [Grafana OnCall 文档](/docs/grafana-cloud/infrastructure-as-code/terraform/terraform-oncall/)，了解如何用 Terraform 管理 Grafana Cloud 中的 Grafana OnCall，或点播我们的[Grafana Cloud 中 Grafana OnCall 上手指南网络研讨会](/go/webinar/getting-started-with-grafana-oncall/)。
+想进一步了解 Grafana Cloud 中的 Grafana OnCall，请阅读我们的的 [Grafana OnCall 文档](https://grafana.com/docs/grafana-cloud/infrastructure-as-code/terraform/terraform-oncall/)，了解如何用 Terraform 管理 Grafana Cloud 中的 Grafana OnCall，或点播我们的[Grafana Cloud 中 Grafana OnCall 上手指南网络研讨会](https://grafana.com/go/webinar/getting-started-with-grafana-oncall/)。
 
 如果你没看到想要的功能，欢迎参加我们的社区会议，或到 Grafana OnCall 的 [GitHub discussion](https://github.com/grafana/oncall/discussions) 提出来。
 
-*上手 [Grafana OnCall](/products/oncall/) 最简单的方式是使用 [Grafana Cloud](/products/cloud/)。它提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user/)！*
+*上手 [Grafana OnCall](https://grafana.com/products/oncall/) 最简单的方式是使用 [Grafana Cloud](https://grafana.com/products/cloud/)。它提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/)！*
 
 ---
 

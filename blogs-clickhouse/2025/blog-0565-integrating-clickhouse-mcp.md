@@ -63,7 +63,7 @@ env = {
 
 我们还使用了 Anthropic 的模型，并通过 `ANTHROPIC_API_KEY` 环境变量提供 API key。
 
-{{< figure src="/images/posts/clickhouse/blog-0565-integrating-clickhouse-mcp/01-flow.svg" caption="MCP 的分工：客户端只负责把工具描述交给模型，mcp-clickhouse 服务端把「调工具」翻译成对 ClickHouse SQL Playground 的真实查询。" >}}
+![MCP 的分工：客户端只负责把工具描述交给模型，mcp-clickhouse 服务端把「调工具」翻译成对 ClickHouse SQL Playground 的真实查询。](/images/posts/clickhouse/blog-0565-integrating-clickhouse-mcp/01-flow.svg)
 
 ### 1. Agno
 

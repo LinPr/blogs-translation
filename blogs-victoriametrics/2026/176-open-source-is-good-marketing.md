@@ -21,7 +21,7 @@
 
 ---
 
-这是「开源与营销的关系」系列的第二篇。该系列[第一篇文章](/blog/creating-a-sustainable-open-source-business-model/)讨论的是可持续的开源商业模式。本文则阐述我们的策略——如何把 VictoriaMetrics 打造成开源可观测性领域公认的标准。
+这是「开源与营销的关系」系列的第二篇。该系列[第一篇文章](https://victoriametrics.com/blog/creating-a-sustainable-open-source-business-model/)讨论的是可持续的开源商业模式。本文则阐述我们的策略——如何把 VictoriaMetrics 打造成开源可观测性领域公认的标准。
 
 在开源领域，商业与非商业之间一直存在张力。有一种观念认为开源应当保持「纯粹」：它不该有利润或增长目标，也不该有任何商业利益。营销常常被当作那条分界线：真正的开源项目根本不做营销。
 
@@ -70,8 +70,8 @@ We Are Social 2025 年的一项调查发现，[32.7% 的美国人使用广告拦
 
 - 我们在 2025 年底突破了 10 亿次下载。
 - [VictoriaMetrics 仓库](https://github.com/VictoriaMetrics/VictoriaMetrics/)在 GitHub 上有超过 17k star。
-- VictoriaLogs 达成[正式可用（GA）](/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)。
-- [VictoriaTraces](/products/victoriatraces/)加入技术栈，补齐了 metrics、logs、traces 三大信号。
+- VictoriaLogs 达成[正式可用（GA）](https://victoriametrics.com/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)。
+- [VictoriaTraces](https://victoriametrics.com/products/victoriatraces/)加入技术栈，补齐了 metrics、logs、traces 三大信号。
 
 截至 2026/07 的 star 数：17373
 
@@ -154,7 +154,7 @@ PLG 并不是第一个「用产品本身驱动增长」的做法。开源项目�
 
 开源是口碑分发的理想引擎。如果你喜欢我们的项目，你可以推荐它而不觉得自己在推销什么。你也可以立刻试用——不需要 demo、不需要销售沟通、不需要信用卡注册、也不需要订阅邮件。
 
-为了鼓励这一点，我们在 [VictoriaMetrics Slack](https://slack.victoriametrics.com/) 与 [Telegram](https://t.me/VictoriaMetrics_en) 上运营社区空间，让用户可以互相交流。把面临相似挑战、提出相似问题的用户聚在一起，有助于他们共享解决方案。我们也鼓励用户贡献（通过 pull request、评论与 issue），并[分享他们使用项目的经验](/blog/observability-lessons-from-openai/)（通过博客文章、社交媒体等）。
+为了鼓励这一点，我们在 [VictoriaMetrics Slack](https://slack.victoriametrics.com/) 与 [Telegram](https://t.me/VictoriaMetrics_en) 上运营社区空间，让用户可以互相交流。把面临相似挑战、提出相似问题的用户聚在一起，有助于他们共享解决方案。我们也鼓励用户贡献（通过 pull request、评论与 issue），并[分享他们使用项目的经验](https://victoriametrics.com/blog/observability-lessons-from-openai/)（通过博客文章、社交媒体等）。
 
 我们也喜欢出现在开发者聚集的地方。产品固然会说话，但我们必须保持可见、必须出现在活动和会议上，才能让开发者把我们纳入讨论。
 
@@ -172,7 +172,7 @@ PLG 并不是第一个「用产品本身驱动增长」的做法。开源项目�
 - 教程
 - 指南
 
-在每一类内容里，我们都能为周边生态做出贡献。例如，在一篇关于[告警最佳实践](/blog/alerting-best-practices/)的文章里，我们可以教大家如何更有效地设计告警，同时让读者意识到我们确实懂这一块。通过[对 OpenTelemetry、Prometheus 与 vmagent 做基准测试](/blog/opentelemetry-prometheus-and-more/)，我们收集到有价值且客观的数据，这让我们在更多知名项目的语境中被看见。
+在每一类内容里，我们都能为周边生态做出贡献。例如，在一篇关于[告警最佳实践](https://victoriametrics.com/blog/alerting-best-practices/)的文章里，我们可以教大家如何更有效地设计告警，同时让读者意识到我们确实懂这一块。通过[对 OpenTelemetry、Prometheus 与 vmagent 做基准测试](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/)，我们收集到有价值且客观的数据，这让我们在更多知名项目的语境中被看见。
 
 如果博客更靠近漏斗顶部，那么文档更靠近底部。在[我们的开发目标](https://docs.victoriametrics.com/victoriametrics/goals/)里，文档被明确点出：
 
@@ -266,9 +266,9 @@ PLG 并不是第一个「用产品本身驱动增长」的做法。开源项目�
 
 由工程师打造，为工程师服务。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [open source](/blog/tags/open-source/)
-- [marketing](/blog/tags/marketing/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [marketing](https://victoriametrics.com/blog/tags/marketing/)
 
 ---
 

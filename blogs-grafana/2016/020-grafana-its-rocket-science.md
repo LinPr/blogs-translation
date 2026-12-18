@@ -32,7 +32,7 @@
 
 要跟上 Grafana 那些了不起的用法已经很难了，更别说搞清楚是谁在用。难以识别用户与成功案例，这本来不是多数软件公司或 SaaS 公司会遇到的问题，但在开源圈子里却相当普遍。这正是 raintank 今年要重点改善的事情。
 
-{{< figure src="/images/posts/grafana/020-grafana-its-rocket-science/01-opensaas-model.svg" caption="OpenSaaS 的三段式：开源软件免费扩散出去，托管服务向少数用户收费，中间最难的一环是「看得见用户」。" >}}
+![OpenSaaS 的三段式：开源软件免费扩散出去，托管服务向少数用户收费，中间最难的一环是「看得见用户」。](/images/posts/grafana/020-grafana-its-rocket-science/01-opensaas-model.svg)
 
 很多情况下，我们是通过最间接的途径才发现有人在用 Grafana：一条推文、一则提到它的招聘启事、一篇博客、一个提交的 issue、一个 PR，有时候甚至是一封感谢信。
 

@@ -70,8 +70,7 @@ Kubernetes 原生的服务质量（QoS）体系无法满足大规模生产环境
 
 下图示意 Katalyst 重构后的分层结构：
 
-{{< figure src="/images/posts/cncf/653-katalyst-a-qos-based-resource-management-system-for-workload-colocation-on-kubernetes/01-architecture.svg"
-    caption="Katalyst 分层架构：访问层保留 Kubernetes 与 Yarn 两套 API 入口，控制层把元数据与资源控制收敛为单一 Kubernetes-native 实现，再往下是调度层与节点侧的 QRM。" >}}
+![Katalyst 分层架构：访问层保留 Kubernetes 与 Yarn 两套 API 入口，控制层把元数据与资源控制收敛为单一 Kubernetes-native 实现，再往下是调度层与节点侧的 QRM。](/images/posts/cncf/653-katalyst-a-qos-based-resource-management-system-for-workload-colocation-on-kubernetes/01-architecture.svg)
 
 在控制层，我们把原本基于 Kubernetes 与 Yarn 两套系统的融合体系，整合成了单一的基于 Kubernetes 的系统。具体来说，我们在访问层保留了 Kubernetes 与 Yarn 的 API 入口，而在内部统一了元数据管理与资源控制的实现——这部分是 Kubernetes-native 的。
 

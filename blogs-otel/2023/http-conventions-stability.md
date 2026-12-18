@@ -16,7 +16,7 @@
 
 ## 导读
 
-OpenTelemetry 社区正在开始最后的冲刺，目标是宣布 HTTP [tracing](/docs/specs/semconv/http/http-spans/) 与 [metrics](/docs/specs/semconv/http/http-metrics/) 的语义约定（semantic conventions）稳定化！
+OpenTelemetry 社区正在开始最后的冲刺，目标是宣布 HTTP [tracing](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) 与 [metrics](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/) 的语义约定（semantic conventions）稳定化！
 
 ---
 

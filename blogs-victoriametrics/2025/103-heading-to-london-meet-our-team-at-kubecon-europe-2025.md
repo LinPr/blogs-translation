@@ -45,7 +45,7 @@ Cloud Native Computing Foundation 最知名的这场大会汇聚了来自领先�
 
 自首次发布以来，VictoriaLogs 一直走在 VictoriaMetrics 的脚印上，致力于在不提出苛刻资源需求的前提下提供顶尖性能。相比 Elasticsearch 与 Grafana Loki 这类替代方案，它最多少用 30 倍内存、最多少用 15 倍磁盘空间。这种效率意味着 VictoriaLogs 可以顺畅运行在从树莓派到拥有数百 CPU 核与数 TB 内存的高端服务器的各种环境上。
 VictoriaLogs 是一个快速、灵活且经过优化的开源日志管理方案。
-今天就[开始使用](/blog/victorialogs-status-update-heading-towards-the-cluster-version/)，并在大会上来找我们聊更多信息。
+今天就[开始使用](https://victoriametrics.com/blog/victorialogs-status-update-heading-towards-the-cluster-version/)，并在大会上来找我们聊更多信息。
 
 ## VictoriaMetrics：高性能开源时间序列数据库与监控方案
 
@@ -57,7 +57,7 @@ VictoriaMetrics 是解决海量时间序列数据场景的理想选择，也是�
 
 它[专为存储 10 倍数据量](https://docs.victoriametrics.com/victoriametrics/#prominent-features)而设计，使用的计算与存储资源与现有方案相当，是极为高效的选择。
 
-[今天就上手！](/products/victoriametrics/)
+[今天就上手！](https://victoriametrics.com/products/victoriametrics/)
 
 ## VictoriaMetrics Enterprise：面向苛刻可观测性架构的特性与支持
 
@@ -74,7 +74,7 @@ VictoriaMetrics Enterprise 包含由我们核心团队直接提供的支持，�
 
 VictoriaMetrics Enterprise 受到拥有大规模监控环境的组织信赖。它提供稳定性、长期支持与企业级安全。凭借优先级的特性请求，你的监控需求能被快速、精准地满足。
 
-[从这里开始免费试用](/products/enterprise/trial/)，或在 KubeCon Europe 2025 与我们的开发者关系专家聊聊。
+[从这里开始免费试用](https://victoriametrics.com/products/enterprise/trial/)，或在 KubeCon Europe 2025 与我们的开发者关系专家聊聊。
 
 ## VictoriaMetrics Cloud：最具成本效益的托管监控平台
 
@@ -93,7 +93,7 @@ VictoriaMetrics Cloud 为需要强大、易用且能随需求成长的监控方�
 - 写入 Prometheus、OpenTelemetry、InfluxDB、DataDog、NewRelic、OpenTSDB 与 Graphite 数据。
 - 使用内置 VictoriaMetrics UI，或与你现有栈无缝集成，在 Grafana 或 [Perses](https://perses.dev/) 中查询与可视化数据。
 
-[开始免费试用](/products/cloud/)并[立即上手](https://docs.victoriametrics.com/victoriametrics-cloud/get-started/quickstart/)，或在伦敦找我们要个 demo。
+[开始免费试用](https://victoriametrics.com/products/cloud/)并[立即上手](https://docs.victoriametrics.com/victoriametrics-cloud/get-started/quickstart/)，或在伦敦找我们要个 demo。
 
 ## VictoriaMetrics 异常检测：ML 优化的可观测性
 
@@ -101,7 +101,7 @@ VictoriaMetrics [Anomaly Detection](https://docs.victoriametrics.com/anomaly-det
 
 > 💡 **译注**：静态阈值（如 `cpu_usage > 80%`）的问题在于它不知道「正常」是什么：业务有周期性波动（日/周）、有促销峰值、有长期缓慢的增长趋势，一个固定数字要么误报要么漏报。异常检测的做法是先为每条 time series 学习一个季节性与趋势模型，再比较实际值与模型预测值的偏离程度（残差），输出标准化的异常分数。关键在于「可解释」：分数异常时你能回溯到具体是哪个时间点的哪条 series 偏离了预期，而不是面对一个黑盒结论。
 
-[立即试用](/products/enterprise/anomaly-detection/)
+[立即试用](https://victoriametrics.com/products/enterprise/anomaly-detection/)
 
 在伦敦 KubeCon Europe 2025 见 🇬🇧💷💂‍♀️。
 
@@ -122,14 +122,14 @@ VictoriaMetrics [Anomaly Detection](https://docs.victoriametrics.com/anomaly-det
   └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [KubeCon](/blog/tags/kubecon/)
-- [kubecon2025](/blog/tags/kubecon2025/)
-- [Kubernetes](/blog/tags/kubernetes/)
-- [conference](/blog/tags/conference/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [KubeCon](https://victoriametrics.com/blog/tags/kubecon/)
+- [kubecon2025](https://victoriametrics.com/blog/tags/kubecon2025/)
+- [Kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [conference](https://victoriametrics.com/blog/tags/conference/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

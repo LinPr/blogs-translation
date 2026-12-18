@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-本周我们分享 Azure Data Explorer 插件的消息、[GrafanaCon LA 演讲嘉宾名单](https://grafanacon.org)的更新、[polystat 面板插件](/plugins/grafana-polystat-panel?utm_source=blog&utm_campaign=timeshift_76&pg=timeshiftgrafanabuzz-1w-issue-76&plcmt=in-text)新增的功能，以及更多内容。
+本周我们分享 Azure Data Explorer 插件的消息、[GrafanaCon LA 演讲嘉宾名单](https://grafanacon.org)的更新、[polystat 面板插件](https://grafana.com/plugins/grafana-polystat-panel?utm_source=blog&utm_campaign=timeshift_76&pg=timeshiftgrafanabuzz-1w-issue-76&plcmt=in-text)新增的功能，以及更多内容。
 
 看到我们漏掉的文章？[联系我们](mailto:hello@grafana.com)。
 
@@ -84,7 +84,7 @@
 
 2019 年你想在这里看到什么内容？发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_76&pg=timeshiftgrafanabuzz-1w-issue-76&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_76&pg=timeshiftgrafanabuzz-1w-issue-76&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_76&pg=timeshiftgrafanabuzz-1w-issue-76&plcmt=in-text)。
 
 ## 总结
 

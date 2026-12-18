@@ -35,7 +35,7 @@
 
 它分三层：**LibreChat** 作为对话界面，**ClickHouse + MCP** 作为数据层，**Langfuse** 负责 LLM 可观测性。LibreChat 给团队一个与模型供应商无关、通过 MCP 连接的对话式分析界面；ClickHouse 加上 MCP 让数据库成为 agent 推理回路里可以被查询的一环；Langfuse 本身就跑在 ClickHouse 上，补上追踪、prompt 管理以及成本与延迟监控。三者合起来，构成一份可落地的 [agentic analytics](https://clickhouse.com/blog/agent-facing-analytics) 参考架构。
 
-{{< figure src="/images/posts/clickhouse/blog-0125-building-a-data-platform-for-agents/01-flow.svg" caption="Agent 一次分析调用的链路：对话层把自然语言问题交给 MCP server，MCP 负责列库表、看 schema、执行 SQL，ClickHouse 秒级返回结果供 agent 观察后继续迭代；Langfuse 在旁路记录追踪、成本与延迟。" >}}
+![Agent 一次分析调用的链路：对话层把自然语言问题交给 MCP server，MCP 负责列库表、看 schema、执行 SQL，ClickHouse 秒级返回结果供 agent 观察后继续迭代；Langfuse 在旁路记录追踪、成本与延迟。](/images/posts/clickhouse/blog-0125-building-a-data-platform-for-agents/01-flow.svg)
 
 ![AI_is_Redrawing_the_Database_Market_1409_eac7cc339d.jpg](https://clickhouse.com/uploads/AI_is_Redrawing_the_Database_Market_1409_eac7cc339d_90321404d6.jpg)
 

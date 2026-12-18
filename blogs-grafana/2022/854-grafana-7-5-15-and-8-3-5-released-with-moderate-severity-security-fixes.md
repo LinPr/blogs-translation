@@ -24,15 +24,15 @@
 
 v8.3.5 版本，仅包含一项安全修复：
 
-- [下载 Grafana 8.3.5](/grafana/download/8.3.5?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-8-3-5/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
+- [下载 Grafana 8.3.5](https://grafana.com/grafana/download/8.3.5?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-3-5/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
 
 v7.5.15 版本，仅包含一项安全修复：
 
-- [下载 Grafana 7.5.15](/grafana/download/7.5.15?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
-- [发布说明](/docs/grafana/latest/release-notes/release-notes-7-5-15/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
+- [下载 Grafana 7.5.15](https://grafana.com/grafana/download/7.5.15?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-7-5-15/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)
 
-相应的补丁已经应用到 [Grafana Cloud](/cloud?pg=blog&plcmt=body-txt)；一如既往，我们与所有获授权提供 Grafana Pro 的云厂商做了紧密协调。他们已在禁运期（embargo）内收到提前通知，并确认其产品在本公告发布之时是安全的。这一点同样适用于 Amazon Managed Grafana。
+相应的补丁已经应用到 [Grafana Cloud](https://grafana.com/cloud?pg=blog&plcmt=body-txt)；一如既往，我们与所有获授权提供 Grafana Pro 的云厂商做了紧密协调。他们已在禁运期（embargo）内收到提前通知，并确认其产品在本公告发布之时是安全的。这一点同样适用于 Amazon Managed Grafana。
 
 ## 漏洞概览
 
@@ -171,13 +171,13 @@ v7.5.15 版本，仅包含一项安全修复：
 
 ## 报告安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)；任何包含安全修复的补丁，我们都会在那里发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)；任何包含安全修复的补丁，我们都会在那里发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-7-5-15-and-8-3-5-released-with-moderate-severity-security-fixes&plcmt=in-text)。
 
 ## 总结
 

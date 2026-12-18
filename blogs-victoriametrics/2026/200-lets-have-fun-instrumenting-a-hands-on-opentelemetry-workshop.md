@@ -113,8 +113,7 @@ OTLP 支持传输 metrics、logs 和 traces，为各组件之间提供了统一�
 
 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 可以坐在应用和目的地之间，提供一个统一的地方来接收、处理和导出遥测。
 
-{{< figure src="/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/01-pipeline.svg"
-    caption="OpenTelemetry 遥测链路：应用只用 SDK 或 zero-code agent 产生 telemetry，经 OTLP 交给 Collector 收、处理、分发，三种信号最终各落一个后端。" >}}
+![OpenTelemetry 遥测链路：应用只用 SDK 或 zero-code agent 产生 telemetry，经 OTLP 交给 Collector 收、处理、分发，三种信号最终各落一个后端。](/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/01-pipeline.svg)
 
 ### OpenTelemetry Collector 到底在做什么？
 
@@ -132,8 +131,7 @@ Collector 并不是每个 OpenTelemetry 部署都必须有的，但在团队需�
 
 在[第 5 个模块](https://github.com/jespino/observability-workshop/blob/main/modules/05-the-collector.md)里，Jesús 介绍了 Collector，并解释它如何处理工作坊应用产生的遥测。
 
-{{< figure src="/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/02-collector.svg"
-    caption="Collector 内部：receivers 进、processors 改、exporters 出；同一组组件按三种信号拆成不同的 pipeline 分别配置。" >}}
+![Collector 内部：receivers 进、processors 改、exporters 出；同一组组件按三种信号拆成不同的 pipeline 分别配置。](/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/02-collector.svg)
 
 ### VictoriaMetrics 在管道里的位置
 
@@ -197,8 +195,7 @@ Logs 提供应用内部发生的事件细节。
 
 合在一起，这些信号支撑起更有针对性的排查。
 
-{{< figure src="/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/03-troubleshooting.svg"
-    caption="三种信号的分工：metrics 先缩小范围并指出起点，traces 定位时间花在哪个 span 或依赖上，logs 用 trace ID 关联出具体原因。" >}}
+![三种信号的分工：metrics 先缩小范围并指出起点，traces 定位时间花在哪个 span 或依赖上，logs 用 trace ID 关联出具体原因。](/images/posts/victoriametrics/200-lets-have-fun-instrumenting-a-hands-on-opentelemetry-workshop/03-troubleshooting.svg)
 
 **Metrics 帮助识别症状，traces 显示时间花在哪里，logs 提供关于发生了什么的额外上下文。**
 

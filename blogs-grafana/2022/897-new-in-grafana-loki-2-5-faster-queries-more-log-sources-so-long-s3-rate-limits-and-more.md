@@ -21,9 +21,9 @@
 
 ---
 
-我很高兴向大家介绍最新的 [Grafana Loki](/oss/loki/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 版本——2.5！从 [v2.4](/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 到现在，[Loki](https://github.com/grafana/loki) 之间投入了巨量的工作，[近 500 个 PR](https://github.com/grafana/loki/compare/v2.4.0...v2.5.0)。这个版本的主题是：更好的性能、持续的运维简易性，以及更多把日志送进来的方式。
+我很高兴向大家介绍最新的 [Grafana Loki](https://grafana.com/oss/loki/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 版本——2.5！从 [v2.4](https://grafana.com/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 到现在，[Loki](https://github.com/grafana/loki) 之间投入了巨量的工作，[近 500 个 PR](https://github.com/grafana/loki/compare/v2.4.0...v2.5.0)。这个版本的主题是：更好的性能、持续的运维简易性，以及更多把日志送进来的方式。
 
-我们也发布了自托管、企业就绪版本 Loki 的新版本——[Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=body-txt)（GEL）。GEL 1.4 构建在 Loki 2.5 之上，这意味着它继承了下面要讲的全部特性、增强与 bug 修复。为简洁起见，全文我会统一说 Loki 2.5，但凡是 Loki 2.5 提到的内容同样适用于 GEL 1.4。
+我们也发布了自托管、企业就绪版本 Loki 的新版本——[Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=body-txt)（GEL）。GEL 1.4 构建在 Loki 2.5 之上，这意味着它继承了下面要讲的全部特性、增强与 bug 修复。为简洁起见，全文我会统一说 Loki 2.5，但凡是 Loki 2.5 提到的内容同样适用于 GEL 1.4。
 
 我通常对性能改进最兴奋，那就从性能开始。
 
@@ -39,7 +39,7 @@
 
 ### Hedged requests
 
-这个功能最初引入 [Grafana Tempo](/blog/2021/08/27/grafana-tempo-1.1-released-new-hedged-requests-reduce-latency-by-45/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)，用于削减查询的长尾延迟，现在我们把它也加到了 Grafana Loki 中。该功能目前默认关闭，你可以在配置中[启用 hedged requests](/docs/loki/latest/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#hedging)。
+这个功能最初引入 [Grafana Tempo](https://grafana.com/blog/2021/08/27/grafana-tempo-1.1-released-new-hedged-requests-reduce-latency-by-45/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)，用于削减查询的长尾延迟，现在我们把它也加到了 Grafana Loki 中。该功能目前默认关闭，你可以在配置中[启用 hedged requests](https://grafana.com/docs/loki/latest/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#hedging)。
 
 > 💡 **译注**：hedged request 的思路是「同一份请求，发两份」。客户端先向一个副本发出请求，如果在设定的延迟阈值内没返回，就再向另一个副本发一份同样的请求，谁先回来用谁的结果。它并不减少总工作量（反而多花一点资源），换来的是把极少数慢副本造成的高分位延迟削掉——所以叫「对冲」而不是「重试」：重试是失败后才做，对冲是还没失败就先补一手。对 Loki 这种一个查询要扇出到多个 store-gateway/ingester 的场景，尾延迟往往由最慢的那个副本决定，这正是它有效的原因。
 
@@ -49,7 +49,7 @@
 
 在我们的测试中，我们得以把读请求推到超过每秒 5,500 次的限制之上。
 
-关于[更换 schema](/docs/loki/latest/operations/storage/schema/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 的细节，请查阅文档。
+关于[更换 schema](https://grafana.com/docs/loki/latest/operations/storage/schema/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text) 的细节，请查阅文档。
 
 ## 在 Loki 中摄取更多日志
 
@@ -59,11 +59,11 @@
 
 这可以有几种用法：你可以用 Promtail 的 file target 做服务发现，类似我们通常做 Kubernetes 日志尾部读取的方式——Docker daemon 能给出唯一的容器 ID，用它可以构造出磁盘日志文件的路径。
 
-不过，也可以[配置一个全新的抓取目标](/docs/loki/next/clients/promtail/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#docker_sd_config)，直接从 Docker Daemon 的 API 拉取日志。这样就完全不需要直接访问磁盘文件，也大大简化了在 Docker 中配置和运行 Promtail。
+不过，也可以[配置一个全新的抓取目标](https://grafana.com/docs/loki/next/clients/promtail/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#docker_sd_config)，直接从 Docker Daemon 的 API 拉取日志。这样就完全不需要直接访问磁盘文件，也大大简化了在 Docker 中配置和运行 Promtail。
 
 ### 直接从 Cloudflare 拉取日志
 
-Promtail 已扩展为可以直接通过 Cloudflare 的 [logpull API](https://developers.cloudflare.com/logs/logpull/) 拉取日志。请查阅[文档](/docs/loki/next/clients/promtail/scraping/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#cloudflare)试用。
+Promtail 已扩展为可以直接通过 Cloudflare 的 [logpull API](https://developers.cloudflare.com/logs/logpull/) 拉取日志。请查阅[文档](https://grafana.com/docs/loki/next/clients/promtail/scraping/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#cloudflare)试用。
 
 ### 在 Promtail 中直接接收 Graylog Extended Log Format（GELF）
 
@@ -71,16 +71,15 @@ Promtail 现在可以开放一个端口，通过 UDP 直接接收 GELF 消息。
 
 下图是这三条新采集路径与既有写入链路的连接关系：
 
-{{< figure src="/images/posts/grafana/897-new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more/01-ingest-paths.svg"
-    caption="Docker Daemon、Cloudflare logpull、GELF over UDP 三条新路径都在 Promtail 侧收口，下游仍是同一套 distributor → ingester → 对象存储的写入路径。" >}}
+![Docker Daemon、Cloudflare logpull、GELF over UDP 三条新路径都在 Promtail 侧收口，下游仍是同一套 distributor → ingester → 对象存储的写入路径。](/images/posts/grafana/897-new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more/01-ingest-paths.svg)
 
 ## Simple Scalable Deployment（SSD）改进与新 Helm chart
 
-在 Grafana Loki 2.4 中，我们引入了 [SSD 运行模式](/docs/loki/latest/fundamentals/architecture/deployment-modes/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#simple-scalable-deployment-mode)，它介于单二进制 Loki 与完整的微服务部署之间。我们对 SSD 模式非常满意，它看起来确实是 Loki 运维的未来：无论云原生 Kubernetes 安装，还是直接跑在机器上（无需 Kubernetes），都能更容易地把 Loki 运行在更大的规模上。
+在 Grafana Loki 2.4 中，我们引入了 [SSD 运行模式](https://grafana.com/docs/loki/latest/fundamentals/architecture/deployment-modes/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#simple-scalable-deployment-mode)，它介于单二进制 Loki 与完整的微服务部署之间。我们对 SSD 模式非常满意，它看起来确实是 Loki 运维的未来：无论云原生 Kubernetes 安装，还是直接跑在机器上（无需 Kubernetes），都能更容易地把 Loki 运行在更大的规模上。
 
 对于在 Kubernetes 中并想尝试它的用户，SSD 模式有了新的 [Helm Chart](https://github.com/grafana/helm-charts/tree/main/charts/loki-simple-scalable)。对企业版用户，我们还新增了[用于以 SSD 模式部署 Grafana Enterprise Logs 的 Helm Chart](https://github.com/grafana/helm-charts/tree/main/charts/enterprise-logs-simple/)。
 
-如果你想看在 Docker 中如何以 SSD 模式运行 Loki 与 GEL，请看 Trevor Whitney 的[这篇关于 Grafana Loki 与 Grafana Enterprise Logs 的博客](/blog/2021/11/18/video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)。
+如果你想看在 Docker 中如何以 SSD 模式运行 Loki 与 GEL，请看 Trevor Whitney 的[这篇关于 Grafana Loki 与 Grafana Enterprise Logs 的博客](https://grafana.com/blog/2021/11/18/video-the-new-simple-scalable-deployment-for-grafana-loki-and-grafana-enterprise-logs/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)。
 
 ## 使用统计上报
 
@@ -90,7 +89,7 @@ Grafana Loki 2.5 包含了我们新增的代码，用于向 Grafana Labs 上报�
 
 如果可能的话，我们请求你保留使用统计功能开启，帮助我们更多地了解 Loki！我们也在研究如何把这些信息分享给社区，让每个人都能看着 Loki 成长。
 
-如果你*不希望*参与使用统计上报，[可以在配置中关闭该功能](/docs/loki/latest/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#analytics)：
+如果你*不希望*参与使用统计上报，[可以在配置中关闭该功能](https://grafana.com/docs/loki/latest/configuration/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#analytics)：
 
 ```yaml
 analytics:
@@ -101,13 +100,13 @@ analytics:
 
 感谢所有持续帮助项目成长的 Grafana Loki 用户与贡献者。我们的团队正在快速扩张以跟上需求，我们都对 Loki 的未来无比兴奋。事实上，我们已经有宏大的计划来进一步改进 Loki 的存储、用户体验与运维体验，以确保它继续稳居对象存储日志方案的顶端。
 
-如果你在运行 Loki，请务必查看[发布说明](/docs/loki/latest/release-notes/v2-5/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)与[升级指南](/docs/loki/latest/upgrading/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#250)，了解今天就开始使用 Grafana Loki 2.5 的更多细节。
+如果你在运行 Loki，请务必查看[发布说明](https://grafana.com/docs/loki/latest/release-notes/v2-5/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text)与[升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=new-in-grafana-loki-2-5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more&plcmt=in-text#250)，了解今天就开始使用 Grafana Loki 2.5 的更多细节。
 
-如果你在运行 Grafana Enterprise Logs，请务必查看 GEL 1.4 的[发布说明](/docs/enterprise-logs/latest/release-notes/v1-4/?pg=blog&plcmt=body-txt)与[文档](/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)。GEL 1.4 基于 Loki 2.5，你可以享受上游 OSS 项目的全部出色改动。
+如果你在运行 Grafana Enterprise Logs，请务必查看 GEL 1.4 的[发布说明](https://grafana.com/docs/enterprise-logs/latest/release-notes/v1-4/?pg=blog&plcmt=body-txt)与[文档](https://grafana.com/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)。GEL 1.4 基于 Loki 2.5，你可以享受上游 OSS 项目的全部出色改动。
 
-想看 Grafana Loki 2.5 最新特性的完整演示，请参加我们在 4 月 20 日举办的「[Getting started with logging and Loki](/go/webinar/getting-started-with-logging-and-grafana-loki/?pg=blog&plcmt=body-txt)」网络研讨会。今天就免费注册！
+想看 Grafana Loki 2.5 最新特性的完整演示，请参加我们在 4 月 20 日举办的「[Getting started with logging and Loki](https://grafana.com/go/webinar/getting-started-with-logging-and-grafana-loki/?pg=blog&plcmt=body-txt)」网络研讨会。今天就免费注册！
 
-上手 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 最简单的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，它提供[免费与付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=body-txt)以适配各种使用场景。如果你还没在用 Grafana Cloud，[现在就可以免费注册](/signup/cloud/connect-account?pg=blog&plcmt=body-txt)。
+上手 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 最简单的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，它提供[免费与付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=blog&plcmt=body-txt)以适配各种使用场景。如果你还没在用 Grafana Cloud，[现在就可以免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=body-txt)。
 
 ---
 

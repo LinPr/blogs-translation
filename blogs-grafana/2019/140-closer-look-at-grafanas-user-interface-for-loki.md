@@ -23,11 +23,11 @@
 
 ### 引言
 
-在 Grafana Labs，我们为托管服务运行着大量微服务。我们对用 Graphite 和 Prometheus 做监控一直很满意，也用 Jaeger 做分布式追踪。但我们一直很难找到符合需求的日志聚合系统。现有方案提供了很多功能，可正是这些功能在某种程度上妨碍了快速找到日志。于是我们决定自建一个简化的日志聚合系统：[Loki](/loki?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text)。它[被设计成后端极简](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text)。此外，我们试图把它与一种干净、直观的日志阅读方式配对，放在 Grafana 里。本文详细说明我们为「更简单、更快速地把日志交付出去」定下的若干 UX 目标。
+在 Grafana Labs，我们为托管服务运行着大量微服务。我们对用 Graphite 和 Prometheus 做监控一直很满意，也用 Jaeger 做分布式追踪。但我们一直很难找到符合需求的日志聚合系统。现有方案提供了很多功能，可正是这些功能在某种程度上妨碍了快速找到日志。于是我们决定自建一个简化的日志聚合系统：[Loki](https://grafana.com/loki?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text)。它[被设计成后端极简](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text)。此外，我们试图把它与一种干净、直观的日志阅读方式配对，放在 Grafana 里。本文详细说明我们为「更简单、更快速地把日志交付出去」定下的若干 UX 目标。
 
 这张图是全文的结构：Loki 负责「取回足够多的行」，Grafana 负责「把这些行变成可以扫读、可以搜索、可以就地统计的东西」。
 
-{{< figure src="/images/posts/grafana/140-closer-look-at-grafanas-user-interface-for-loki/01-flow.svg" caption="从后端定位到浏览器内操作的五段链路：查询靠 LogQL 与标签定位 stream，limit 决定一次取回多少行，渲染分阶段完成，最后一步的搜索与统计全部在浏览器本地进行。" >}}
+![从后端定位到浏览器内操作的五段链路：查询靠 LogQL 与标签定位 stream，limit 决定一次取回多少行，渲染分阶段完成，最后一步的搜索与统计全部在浏览器本地进行。](/images/posts/grafana/140-closer-look-at-grafanas-user-interface-for-loki/01-flow.svg)
 
 ### 没有分页
 
@@ -37,7 +37,7 @@
 
 第二个问题是延迟。我每翻一页，就要发一个请求加载新的一批。而既然这个请求返回的也只是同样少的一批行，那我很可能还得再请求下一页。然而我们发现最糟的问题是，分页把控制权从用户手里拿走了。如果渲染出来的行数很少，浏览器自带的搜索能力就大打折扣。
 
-{{< figure src="/images/posts/grafana/140-closer-look-at-grafanas-user-interface-for-loki/02-compare.svg" caption="分页与无分页的取舍对照：前三条是无分页换来的能力，最后一条是它付出的代价——主线程约 500 ms 的阻塞，靠分阶段渲染摊掉。" >}}
+![分页与无分页的取舍对照：前三条是无分页换来的能力，最后一条是它付出的代价——主线程约 500 ms 的阻塞，靠分阶段渲染摊掉。](/images/posts/grafana/140-closer-look-at-grafanas-user-interface-for-loki/02-compare.svg)
 
 那我们怎么做？我们返回并渲染数量可观的日志行，多到足以让你在向下滚动时发现模式。由于这些日志已经加载进浏览器，你可以用浏览器的搜索功能在它们之间进一步查找。默认上限目前是 1000 行，但可以配置。
 
@@ -65,11 +65,11 @@
 
 ### Explore 与 Split view
 
-Grafana 里为 Loki 打造的这套界面，是名为 [Explore](/docs/features/explore/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 的新功能的一部分。Explore 最初是围绕用 [Prometheus](https://prometheus.io) 指标排障这种更偏查询的工作流起步的。
+Grafana 里为 Loki 打造的这套界面，是名为 [Explore](https://grafana.com/docs/features/explore/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 的新功能的一部分。Explore 最初是围绕用 [Prometheus](https://prometheus.io) 指标排障这种更偏查询的工作流起步的。
 
 *图：指标与日志并排显示。*
 
-当你的 [Prometheus](/oss/prometheus/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 查询已经调好、能显现出不健康行为之后，你大概已经定位到某个服务或某个实例出了问题。这正是 Loki 上场的地方。Loki 使用与 Prometheus 相同的选择器逻辑。想想你用来定位故障实例的 Prometheus 查询 `http_requests_total{job="app-server",instance="app1",route="/foo"}`。切到 Loki 时，它会复用那些确实存在日志的相关选择器标签，例如 `{job="app-server",instance="app1"}`。注意它自动丢掉了 `route` 标签和指标名。因此，用 Explore 的 Split view，你可以让 Prometheus 与 Loki 并排展示相关的指标与日志。
+当你的 [Prometheus](https://grafana.com/oss/prometheus/?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 查询已经调好、能显现出不健康行为之后，你大概已经定位到某个服务或某个实例出了问题。这正是 Loki 上场的地方。Loki 使用与 Prometheus 相同的选择器逻辑。想想你用来定位故障实例的 Prometheus 查询 `http_requests_total{job="app-server",instance="app1",route="/foo"}`。切到 Loki 时，它会复用那些确实存在日志的相关选择器标签，例如 `{job="app-server",instance="app1"}`。注意它自动丢掉了 `route` 标签和指标名。因此，用 Explore 的 Split view，你可以让 Prometheus 与 Loki 并排展示相关的指标与日志。
 
 > 💡 **译注**：Split view 里「自动丢掉 `route` 标签」这一步是整个设计的枢纽。Prometheus 的 `http_requests_total{route="/foo"}` 之所以能按 `route` 切分，是因为它是**指标维度**；而 Loki 的标签是**流标签**（stream labels），必须在写入时就固定下来，只有低基数、稳定不变的维度才应该做标签（`job`、`instance`、`namespace` 这类）。`route` 的取值随 URL 千变万化，放进 Loki 标签会造成标签爆炸，所以它只能作为日志内容、用 `|=` 或正则去过滤。Loki 复用的正是「两套系统里语义等价的那部分标签」，这也是同一套 selector 语法能在指标和日志之间平移的原因。
 
@@ -77,7 +77,7 @@ Grafana 里为 Loki 打造的这套界面，是名为 [Explore](/docs/features/e
 
 Loki 与 Grafana 是完美的一对。后端保持精简、空间高效，而界面支持 ad-hoc 字段解析和简单统计。眼下我们还答不了跨长时间范围的「X 的 Top n」这类问题，但我们仍然相信这个取舍对排障非常有用。现在还很早期，请试用一下，在 [GitHub 上给反馈](https://github.com/grafana/grafana/issues/new)，或者直接贡献代码，让我们把这件事对所有人都做得更好。
 
-Loki 可以自建运行，也可以在 Grafana Cloud 上作为免费 demo 试用。访问 [Loki 主页](/loki?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 开始使用。
+Loki 可以自建运行，也可以在 Grafana Cloud 上作为免费 demo 试用。访问 [Loki 主页](https://grafana.com/loki?pg=closer-look-at-grafanas-user-interface-for-loki&plcmt=in-text) 开始使用。
 
 ## 总结
 

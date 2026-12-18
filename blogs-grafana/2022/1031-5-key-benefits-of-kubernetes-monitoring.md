@@ -26,7 +26,7 @@ Kubernetes 大幅简化了容器化应用的部署与扩缩容，但它也为希
 
 运维团队需要对自己的 Kubernetes 集群有恰当的可见性，才能追踪性能指标、审计已部署环境的变更，并检索有助于排查应用崩溃的日志。而且，尽管 Kubernetes 监控所需的工具与技术不同于旧版基础设施监控，目标依然相同——确保系统正常运行，并在问题出现时快速响应。
 
-本文会介绍 Kubernetes 监控最重要的几个收益，也会讨论为什么 [Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 能帮你更高效地拿到这些收益。
+本文会介绍 Kubernetes 监控最重要的几个收益，也会讨论为什么 [Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 能帮你更高效地拿到这些收益。
 
 ## Kubernetes 监控的 5 个收益
 
@@ -34,8 +34,7 @@ Kubernetes 大幅简化了容器化应用的部署与扩缩容，但它也为希
 
 下面是 Grafana Cloud 接入这条链路的样子：
 
-{{< figure src="/images/posts/grafana/1031-5-key-benefits-of-kubernetes-monitoring/01-k8s-monitoring-flow.svg"
-    caption="在 Grafana Cloud 里开启集成后，Grafana Agent 以 DaemonSet + Deployment 形式采集 kube-state metrics，经 remote_write 写入 Prometheus，再由预置的 dashboard 与告警直接消费。" >}}
+![在 Grafana Cloud 里开启集成后，Grafana Agent 以 DaemonSet + Deployment 形式采集 kube-state metrics，经 remote_write 写入 Prometheus，再由预置的 dashboard 与告警直接消费。](/images/posts/grafana/1031-5-key-benefits-of-kubernetes-monitoring/01-k8s-monitoring-flow.svg)
 
 ### 1. 实时告警与早期错误发现
 
@@ -63,19 +62,19 @@ Kubernetes 监控能产出独特的洞察，指出提升服务的机会。除了
 
 显然，监控 Kubernetes 集群有很多理由。但如果手工去做，要获得这些收益会极其费力，还会提高出错概率，而错误可能在不知不觉中把小问题放大。
 
-这就是我们[最近推出 Grafana Cloud 中的 Kubernetes Monitoring](/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/?pg=5-key-benefits-of-kubernetes-monitoring&plcmt=in-text) 的原因——它帮你处理了许多手工难点，让你能专注于把 Kubernetes 监控的价值发挥到最大。无论你是 SRE、应用开发者还是 DevOps 管理员，[Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 都能让排查事故、发布变更和维护服务器变得更容易。
+这就是我们[最近推出 Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/?pg=5-key-benefits-of-kubernetes-monitoring&plcmt=in-text) 的原因——它帮你处理了许多手工难点，让你能专注于把 Kubernetes 监控的价值发挥到最大。无论你是 SRE、应用开发者还是 DevOps 管理员，[Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 都能让排查事故、发布变更和维护服务器变得更容易。
 
 *原文配图：Grafana Cloud 中的 Kubernetes Monitoring 集群概览。*
 
-Kubernetes Monitoring 对所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户可用，包括使用慷慨的[免费层](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)的用户。要开始使用，你只需要在 Grafana Cloud 账号里启用该集成，并[安装 Grafana Agent](/docs/agent/latest/?pg=5-key-benefits-of-kubernetes-monitoring&plcmt=in-text) 到你的集群上。几分钟之内，kube-state metrics 就会被送到 Prometheus 和 Grafana，用户即可访问自己所有的 Kubernetes 指标、日志和事件，以及预置的 dashboard 和告警。
+Kubernetes Monitoring 对所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户可用，包括使用慷慨的[免费层](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)的用户。要开始使用，你只需要在 Grafana Cloud 账号里启用该集成，并[安装 Grafana Agent](https://grafana.com/docs/agent/latest/?pg=5-key-benefits-of-kubernetes-monitoring&plcmt=in-text) 到你的集群上。几分钟之内，kube-state metrics 就会被送到 Prometheus 和 Grafana，用户即可访问自己所有的 Kubernetes 指标、日志和事件，以及预置的 dashboard 和告警。
 
 *原文配图：预置的 Kubernetes 指标 dashboard。*
 
-想了解更多，请看我们的 [Kubernetes 监控入门指南](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt)。
+想了解更多，请看我们的 [Kubernetes 监控入门指南](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt)。
 
-如果你有兴趣探索 Grafana Cloud 中的 Kubernetes Monitoring 如何帮助你的组织，可以前往我们的 [Kubernetes 解决方案页](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、阅读[相关的 Kubernetes Monitoring 文档](/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)，或点播我们的 webinar [《用 Grafana Cloud 开箱即用地做 Kubernetes 监控》](/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)。
+如果你有兴趣探索 Grafana Cloud 中的 Kubernetes Monitoring 如何帮助你的组织，可以前往我们的 [Kubernetes 解决方案页](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、阅读[相关的 Kubernetes Monitoring 文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)，或点播我们的 webinar [《用 Grafana Cloud 开箱即用地做 Kubernetes 监控》](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)。
 
-> *如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享受不限量的 metrics、logs、traces 与用户席位，长期保留，以及一个 Enterprise 插件的使用权。*
+> *如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享受不限量的 metrics、logs、traces 与用户席位，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

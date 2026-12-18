@@ -70,7 +70,7 @@ Seek diverse perspectives（寻求多元视角）： 我们的团队成员分布
 
 开始干活吧。
 
-*了解更多关于 **[Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)** 和**我们**[远程优先的文化](/categories/culture/?pg=blog&plcmt=body-txt)**。想探索成为未来 Grafanista 的机会，请访问我们的**[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**。期待收到你的消息！*
+*了解更多关于 **[Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)** 和**我们**[远程优先的文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)**。想探索成为未来 Grafanista 的机会，请访问我们的**[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**。期待收到你的消息！*
 
 下图把十条原则按"决策取向 / 协作方式 / 交付节奏"三类归拢：
 

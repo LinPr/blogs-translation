@@ -44,8 +44,7 @@ agent 的输出是关于下一个动作的概率分布，条件化于上下文�
 
 Safe Operating Model 把这套机制组织成最小权限的同心环。每一环约束关于 agent 的一个问题，每一外环都依赖它内侧的那一环。这个顺序不是装饰。不知道谁在连接，就无法执行触达控制；不知道谁在行动，就无法执行能力控制。身份是核心，因为其他所有控制都要对着它做解析。
 
-{{< figure src="/images/posts/cncf/1647-the-boundary-problem-in-agentic-ai-is-a-platform-problem/01-safe-operating-model.svg"
-    caption="Safe Operating Model：Identity 为核，Reach / Capability / Data 由内向外依次依赖；常被忘掉的 keystone 在最外层，禁止 agent 改写定义自身权限的对象。" >}}
+![Safe Operating Model：Identity 为核，Reach / Capability / Data 由内向外依次依赖；常被忘掉的 keystone 在最外层，禁止 agent 改写定义自身权限的对象。](/images/posts/cncf/1647-the-boundary-problem-in-agentic-ai-is-a-platform-problem/01-safe-operating-model.svg)
 
 ### 核心：身份（Identity）
 
@@ -81,8 +80,7 @@ Safe Operating Model 把这套机制组织成最小权限的同心环。每一�
 
 以上这些都不是在反对 agent 自主。它讨论的是自主应该放在哪里。有用的框架是：一条确定性主干，挂载着非确定性的执行。主干是系统中必须可重复、可审计、正确的那部分：拥有受监管流程的工作流、状态、审批、以及「谁在何时做了什么」的记录。它属于确定性基础设施——持久化工作流引擎与版本化策略，那类每次失败都失败得一样、并且留下痕迹的软件。agent 活在这条主干内部，出现在判断真正有价值的地方：解读一份文档、权衡一个信号、起草一份建议。它做真实的认知工作。它不拥有结果。
 
-{{< figure src="/images/posts/cncf/1647-the-boundary-problem-in-agentic-ai-is-a-platform-problem/02-deterministic-spine.svg"
-    caption="确定性主干 + 非确定性执行：agent 只产出提案，审批与施加由它不控制的确定性门禁完成，审计证据是运行过程的副产品。" >}}
+![确定性主干 + 非确定性执行：agent 只产出提案，审批与施加由它不控制的确定性门禁完成，审计证据是运行过程的副产品。](/images/posts/cncf/1647-the-boundary-problem-in-agentic-ai-is-a-platform-problem/02-deterministic-spine.svg)
 
 在受监管的工作流里，这不是风格问题。以贷款受理为例。agent 可以读取申请、拉取相关信号、权衡风险，并产出附带推理过程的建议。它**不能**做的事是批准贷款、绕开政策定价，或移动资金。那些是确定性门禁与人类决策，而平台正是让它们保持确定性的东西。这件事最稳健的表达方式，是让 agent 输出一个「拟议变更」——一份草稿、一条建议、一个针对期望状态的 pull request——由人评审、由流水线施加。审批不再是 agent 能靠话术绕过的一步，而成了一项系统属性：agent 抵达结果的路径上，只有一道它不控制的门。
 

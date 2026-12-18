@@ -20,11 +20,11 @@
 
 ---
 
-上月发布的 [Grafana 8.0](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 有几个重大新闻，其中之一就是 Grafana 全新的统一告警系统。长期以来，告警一直是 Grafana 项目里呼声最高的功能需求之一；在 8.0 中我们完成了一次彻底的改造，把 Prometheus 告警和 Grafana 告警统一到同一个用户界面里查看与编辑。这让所有 Grafana 用户和所有数据源都拥有了同一套告警体验——不管你用的是开源版本，还是 [Enterprise](/products/enterprise/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 与 [Cloud](/products/cloud/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 这两套技术栈。
+上月发布的 [Grafana 8.0](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 有几个重大新闻，其中之一就是 Grafana 全新的统一告警系统。长期以来，告警一直是 Grafana 项目里呼声最高的功能需求之一；在 8.0 中我们完成了一次彻底的改造，把 Prometheus 告警和 Grafana 告警统一到同一个用户界面里查看与编辑。这让所有 Grafana 用户和所有数据源都拥有了同一套告警体验——不管你用的是开源版本，还是 [Enterprise](https://grafana.com/products/enterprise/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 与 [Cloud](https://grafana.com/products/cloud/?pg=learn-more-about-the-new-alerting-system-in-grafana-in-this-weeks-webinar&plcmt=in-text) 这两套技术栈。
 
 > 💡 **译注**：这里说的「统一」并不是把两套告警引擎合并成一个，而是把两套告警的**管理入口**合并。Grafana 8.0 之前，dashboard 告警由 Grafana 自己的 scheduler 评估，Prometheus 告警则留在 Prometheus server 侧、由 Alertmanager 负责路由与通知，用户在两个完全不同的界面里操作；统一之后，Prometheus 风格的告警规则可以由 Grafana 的 ruler 评估，但存储位置和评估位置仍需按实际部署确认——这正是迁移时最容易踩坑的地方。
 
-那么这对你意味着什么？请参加我们的 [「Intro to unified alerting in Grafana」网络研讨会](/go/webinar/intro-to-unified-alerting-in-grafana/?pg=blog&plcmt=in-text)，时间是明天，7 月 22 日，9:30 PT / 12:30 ET / 16:30 UTC，届时会有新告警系统的完整演示。
+那么这对你意味着什么？请参加我们的 [「Intro to unified alerting in Grafana」网络研讨会](https://grafana.com/go/webinar/intro-to-unified-alerting-in-grafana/?pg=blog&plcmt=in-text)，时间是明天，7 月 22 日，9:30 PT / 12:30 ET / 16:30 UTC，届时会有新告警系统的完整演示。
 
 在这场研讨会上，工程总监 Dee Kitchen 和高级产品经理 Richard Lam 将一步步演示如何在新系统里创建一条告警、以及如何与告警交互。
 

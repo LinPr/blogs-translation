@@ -254,7 +254,7 @@ CREATE FUNCTION sortableSemVer AS version ->
   );
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0827-semantic-versioning-udf/01-flow.svg" caption="sortableSemVer 的三段处理：正则先把版本段抽出来，splitByChar 按点切开，arrayMap 逐段转成整数，最后交给 ORDER BY 做逐元素比较。" >}}
+![sortableSemVer 的三段处理：正则先把版本段抽出来，splitByChar 按点切开，arrayMap 逐段转成整数，最后交给 ORDER BY 做逐元素比较。](/images/posts/clickhouse/blog-0827-semantic-versioning-udf/01-flow.svg)
 
 再加一些版本字符串，看看它的表现。
 

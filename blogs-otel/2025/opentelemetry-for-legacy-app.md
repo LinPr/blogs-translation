@@ -100,7 +100,7 @@ export _JAVA_OPTIONS="-javaagent:./opentelemetry-javaagent.jar"
 
 一切都汇聚到这一刻。我们现在可以前往 Grafana，仅用三个简单查询，就能立即构建第一个仪表板。就这样，我们有了应用的基本监控，涵盖平均 CPU 利用率、平均内存消耗和垃圾回收耗时。
 
-![基本监控仪表板](basic-monitoring.png)
+![基本监控仪表板](https://opentelemetry.io/blog/2025/opentelemetry-for-legacy-app/basic-monitoring.png)
 
 结果：获得遗留应用的基础健康指标！
 
@@ -118,7 +118,7 @@ export _JAVA_OPTIONS="-javaagent:./opentelemetry-javaagent.jar"
 
 #### 步骤 1：更新环境
 
-我们添加更多环境变量，告诉 agent 专门测量此方法。对于无法修改应用源代码的场景，OpenTelemetry 的 Java agent 提供了一个强大的解决方案：[otel.instrumentation.methods.include](/docs/zero-code/java/agent/annotations/#creating-spans-around-methods-with-otelinstrumentationmethodsinclude)。此设置允许你指示 agent 自动在特定方法周围创建 span。
+我们添加更多环境变量，告诉 agent 专门测量此方法。对于无法修改应用源代码的场景，OpenTelemetry 的 Java agent 提供了一个强大的解决方案：[otel.instrumentation.methods.include](https://opentelemetry.io/docs/zero-code/java/agent/annotations/#creating-spans-around-methods-with-otelinstrumentationmethodsinclude)。此设置允许你指示 agent 自动在特定方法周围创建 span。
 
 ```bash
 # --- 第二部分：应用性能配置 ---
@@ -136,7 +136,7 @@ export OTEL_INSTRUMENTATION_METHODS_INCLUDE="LegacyJavaProcessor[processData]"
 
 我们现在收集的追踪 span 是更丰富仪表板的原始素材。我们的 OTel Collector 已配置为分析这些 span 并生成应用监控的"黄金信号"。让我们回到 Grafana，为三个核心指标添加图表：每分钟调用数、平均响应时间和每分钟错误数。
 
-![扩展监控仪表板](extended-monitoring.png)
+![扩展监控仪表板](https://opentelemetry.io/blog/2025/opentelemetry-for-legacy-app/extended-monitoring.png)
 
 结果：获得遗留应用的核心业务 KPI！
 

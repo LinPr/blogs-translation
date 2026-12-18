@@ -59,7 +59,7 @@ AgentHouse 就是这么建起来的，地址是 [llm.clickhouse.com](https://llm
 
 ![把 ClickHouse 变成 AI Agent 的分析后端](https://clickhouse.com/uploads/Images_Powering_AI_Agents_Analytics_202504_FNL_1_54be5a6747.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0052-agenthouse-demo-clickhouse-llm-mcp/01-layers.svg" caption="AgentHouse 的四层结构：LibreChat 只负责对话界面，Claude Sonnet 负责把问题变成 SQL，ClickHouse MCP Server 是唯一与数据库接触的组件，ClickHouse Cloud 承载 37 个公开数据集。" >}}
+![AgentHouse 的四层结构：LibreChat 只负责对话界面，Claude Sonnet 负责把问题变成 SQL，ClickHouse MCP Server 是唯一与数据库接触的组件，ClickHouse Cloud 承载 37 个公开数据集。](/images/posts/clickhouse/blog-0052-agenthouse-demo-clickhouse-llm-mcp/01-layers.svg)
 
 > 💡 **译注**：为什么这个演示要把「分四层、各管一段」讲得这么细？因为 LLM 应用最常见的失败模式是把职责混在一起——让模型直接拼连接串、自己管权限。MCP Server 单独抽出来做一层，才能把「模型能查什么」收敛到 3 个工具（列库、列表、跑 SELECT）上，模型再不可控也只能在这三个动作范围内活动。这也是它敢公开给所有人用的前提。
 

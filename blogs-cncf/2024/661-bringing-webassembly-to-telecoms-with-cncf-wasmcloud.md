@@ -75,8 +75,7 @@ ODA Component 通过 TM Forum 的 Open API（REST）集成。相比早期的容�
 
 下图是这些 actor 在运行时是怎么串起来的——注意能力（网络、存储）不是链接进来的，而是由 provider 在运行时注入：
 
-{{< figure src="/images/posts/cncf/661-bringing-webassembly-to-telecoms-with-cncf-wasmcloud/02-call-path.svg"
-    caption="wasmCloud 上 ODA Component 的调用路径：外部请求经 HTTP provider 进入 Actor，Actor 通过 circuit 消息与其它 actor 通信，持久化交给 Redis provider。" >}}
+![wasmCloud 上 ODA Component 的调用路径：外部请求经 HTTP provider 进入 Actor，Actor 通过 circuit 消息与其它 actor 通信，持久化交给 Redis provider。](/images/posts/cncf/661-bringing-webassembly-to-telecoms-with-cncf-wasmcloud/02-call-path.svg)
 
 ### 为什么这很重要？
 
@@ -100,8 +99,7 @@ ODA Canvas 已经在 wasmCloud 上实现，依靠 Wasm actor 与 capability prov
 
 把这两种剖面并排看，差异不在业务逻辑，而在两次调用之间究竟发生了多少件事：
 
-{{< figure src="/images/posts/cncf/661-bringing-webassembly-to-telecoms-with-cncf-wasmcloud/01-rest-vs-native.svg"
-    caption="REST 与原生契约两条集成路径的固定开销差异：多出来的 HTTP server/client provider 与外部网络，就是原文里黄色区段的来源。" >}}
+![REST 与原生契约两条集成路径的固定开销差异：多出来的 HTTP server/client provider 与外部网络，就是原文里黄色区段的来源。](/images/posts/cncf/661-bringing-webassembly-to-telecoms-with-cncf-wasmcloud/01-rest-vs-native.svg)
 
 项目证明 WebAssembly Canvas 显著比建在 Kubernetes 上的 ODA Canvas 更精简、更高效。据该 CSP 项目的推动者所说，WebAssembly 有潜力带来几项主要收益：
 

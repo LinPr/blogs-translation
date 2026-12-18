@@ -92,8 +92,7 @@ seq "$OLDEST_UNSUPPORTED_MI" "$LAST_SUPPORTED_MI" \
 
 下图概括了这条瘦身路径：
 
-{{< figure src="/images/posts/cncf/669-scaling-down-a-git-repo-a-tidy-up-of-cncf-k8s-conformance/01-size-reduction.svg"
-    caption="从 7.6 GB 到 2.7 GB：先剔除历史中的打包产物，再按 release 版本目录批量裁剪旧提交，最后靠 git gc 让不可达对象真正消失。" >}}
+![从 7.6 GB 到 2.7 GB：先剔除历史中的打包产物，再按 release 版本目录批量裁剪旧提交，最后靠 git gc 让不可达对象真正消失。](/images/posts/cncf/669-scaling-down-a-git-repo-a-tidy-up-of-cncf-k8s-conformance/01-size-reduction.svg)
 
 ## 一则警告
 

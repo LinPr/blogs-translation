@@ -75,8 +75,7 @@ Sandbox 应用容器
   -> 外部服务，或一个被阻断的响应
 ```
 
-{{< figure src="/images/posts/cncf/1649-openkruise-agents-v0-6-0-leaping-ahead-in-agent-sandbox-security-and-automation/01-egress-path.svg"
-    caption="出站流量的两段式接管：节点侧 traffic-proxy 先做 L4 判定（命中 Deny 就地丢弃，不进网关），通过后才由出站网关上的 EPE 做 L7 深检与凭据注入。" >}}
+![出站流量的两段式接管：节点侧 traffic-proxy 先做 L4 判定（命中 Deny 就地丢弃，不进网关），通过后才由出站网关上的 EPE 做 L7 深检与凭据注入。](/images/posts/cncf/1649-openkruise-agents-v0-6-0-leaping-ahead-in-agent-sandbox-security-and-automation/01-egress-path.svg)
 
 **L4 过滤在节点侧完成，延迟极低；L7 深检集中在网关**，以便统一运维、可观测性和安全审计。这个切分是刻意的：L4 的拒绝发生在流量抵达网关**之前**，而 L7 永远无法推翻 L4 的拒绝。
 
@@ -240,8 +239,7 @@ spec:
 
 预热池是 OpenKruise Agents 能在亚秒级领到 Sandbox 的原因，也是平台账单在夜里无人使用时仍持续上涨的原因。`PoolAutoscaler` 把池容量从"跑 `kubectl scale` 的 cron job"变成**声明式策略**：它改写 `SandboxSet.spec.replicas`，基于**可用**容量提供水位反馈，并叠加时间驱动的 cron 覆写。
 
-{{< figure src="/images/posts/cncf/1649-openkruise-agents-v0-6-0-leaping-ahead-in-agent-sandbox-security-and-automation/02-warm-pool.svg"
-    caption="预热池的两层调节：PoolAutoscaler 持续改写 SandboxSet 的副本数来维持可用容量水位；SandboxClaim 领到实例后，再通过原地 resize 把资源调整到该任务实际需要的规格。" >}}
+![预热池的两层调节：PoolAutoscaler 持续改写 SandboxSet 的副本数来维持可用容量水位；SandboxClaim 领到实例后，再通过原地 resize 把资源调整到该任务实际需要的规格。](/images/posts/cncf/1649-openkruise-agents-v0-6-0-leaping-ahead-in-agent-sandbox-security-and-automation/02-warm-pool.svg)
 
 ```
 apiVersion: agents.kruise.io/v1alpha1

@@ -21,13 +21,13 @@ PersistentVolume 的回收策略写的是 `Delete`，但它在一种特定操作
 
 ---
 
-[PersistentVolume](/docs/concepts/storage/persistent-volumes/)（简称 PV）与[回收策略（Reclaim Policy）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaim-policy)相关联。回收策略用来决定在 PV 被删除时，存储后端需要执行哪些动作。当回收策略为 `Delete` 时，预期是存储后端释放掉为该 PV 分配的那份存储资源。本质上，回收策略必须在 PV 删除时被遵守。
+[PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)（简称 PV）与[回收策略（Reclaim Policy）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaim-policy)相关联。回收策略用来决定在 PV 被删除时，存储后端需要执行哪些动作。当回收策略为 `Delete` 时，预期是存储后端释放掉为该 PV 分配的那份存储资源。本质上，回收策略必须在 PV 删除时被遵守。
 
 在最近的 Kubernetes v1.23 版本中，一个 Alpha 特性让你可以配置集群按这种方式行事，真正遵守所配置的回收策略。
 
 ## 以往的 Kubernetes 版本中回收是如何工作的？
 
-[PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新建了某个 PV，或找到了匹配的 PV，这个 PV 与 PVC 就被视为已[绑定（Bound）](/docs/concepts/storage/persistent-volumes/#Binding)。PV 本身由存储后端分配的卷来支撑。
+[PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新建了某个 PV，或找到了匹配的 PV，这个 PV 与 PVC 就被视为已[绑定（Bound）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Binding)。PV 本身由存储后端分配的卷来支撑。
 
 通常情况下，如果要删除卷，预期是先删掉那对已绑定的 PV-PVC 中的 PVC。然而，在删除 PVC 之前就删除 PV，并没有任何限制。
 
@@ -106,12 +106,11 @@ PV 虽然被删了，底层存储资源却没有被删除，需要人工移除�
 
 下图对比了两种删除顺序的结果：
 
-{{< figure src="/images/posts/kubernetes/414-kubernetes-1-23-prevent-persistentvolume-leaks-when-deleting-out-of-order/01-delete-order.svg"
-    caption="先删 PVC：控制器看到 PV 仍存在且回收策略为 Delete，正常触发后端删除；先删 PV：旧版本 PV 对象直接消失，回收动作失去触发点，后端卷变成孤儿。" >}}
+![先删 PVC：控制器看到 PV 仍存在且回收策略为 Delete，正常触发后端删除；先删 PV：旧版本 PV 对象直接消失，回收动作失去触发点，后端卷变成孤儿。](/images/posts/kubernetes/414-kubernetes-1-23-prevent-persistentvolume-leaks-when-deleting-out-of-order/01-delete-order.svg)
 
 #### 如何启用新行为？
 
-要使用新行为，你必须已经把集群升级到 Kubernetes v1.23 版本。需要确保运行的是 CSI [`external-provisioner`](https://github.com/kubernetes-csi/external-provisioner) `4.0.0` 或更高版本。你还必须为 `external-provisioner` 和 `kube-controller-manager` 启用 `HonorPVReclaimPolicy` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+要使用新行为，你必须已经把集群升级到 Kubernetes v1.23 版本。需要确保运行的是 CSI [`external-provisioner`](https://github.com/kubernetes-csi/external-provisioner) `4.0.0` 或更高版本。你还必须为 `external-provisioner` 和 `kube-controller-manager` 启用 `HonorPVReclaimPolicy` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 如果你没有使用 CSI driver 来对接存储后端，这个修复不可用。Kubernetes 项目目前没有为 in-tree 存储驱动修复该 bug 的计划：那些 in-tree driver 的未来就是被弃用并迁移到 CSI。
 
@@ -164,7 +163,7 @@ status:
   phase: Bound
 ```
 
-finalizer 的存在阻止了 PV 对象从集群中被移除。如前所述，只有在该 PV 已从存储后端成功删除之后，这个 finalizer 才会从 PV 对象上移除。想进一步了解 finalizer，请参考[用 Finalizer 控制删除](/blog/2021/05/14/using-finalizers-to-control-deletion/)。
+finalizer 的存在阻止了 PV 对象从集群中被移除。如前所述，只有在该 PV 已从存储后端成功删除之后，这个 finalizer 才会从 PV 对象上移除。想进一步了解 finalizer，请参考[用 Finalizer 控制删除](https://kubernetes.io/blog/2021/05/14/using-finalizers-to-control-deletion/)。
 
 > 💡 **译注**：为什么用 finalizer 而不是在删除路径上「顺手调一次 CSI 删除」？因为后端删除可能失败、可能超时、可能需要重试数十次。如果没有一个持久化的标记，PV 对象一旦被 API server 删掉，控制器就失去了「还有一件事没做完」的记录，重试队列里的条目也无处依附。finalizer 的作用是把「对象存在」这件事本身变成待办清单：只要 finalizer 还在，delete 请求就只能把对象置为 `Terminating`，控制器可以放心地反复重试后端删除，成功后再摘掉 finalizer 放行。这也解释了为什么该修复必须同时升级 `external-provisioner`——finalizer 的摘除逻辑在那里。
 

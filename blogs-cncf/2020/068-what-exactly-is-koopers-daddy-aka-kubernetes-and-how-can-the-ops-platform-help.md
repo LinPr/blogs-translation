@@ -48,7 +48,7 @@ Kubernetes 是由 Google 构建并支持的 DevOps 软件开发工具，让团�
 
 下图对比这两条部署路径的差别：
 
-{{< figure src="/images/posts/cncf/068-what-exactly-is-koopers-daddy-aka-kubernetes-and-how-can-the-ops-platform-help/01-compare.svg" caption="旧做法的停机窗口等于「停掉进程」到「新进程就绪」之间的全部时间；声明式做法把更新拆成逐个实例的替换，任何时刻都有实例在提供服务。" >}}
+![旧做法的停机窗口等于「停掉进程」到「新进程就绪」之间的全部时间；声明式做法把更新拆成逐个实例的替换，任何时刻都有实例在提供服务。](/images/posts/cncf/068-what-exactly-is-koopers-daddy-aka-kubernetes-and-how-can-the-ops-platform-help/01-compare.svg)
 
 > 💡 **译注**：为什么一条 `kubectl apply` 就能替代那七个步骤？关键在于 Kubernetes 采用**声明式**模型：你提交的是「我要 N 个副本、镜像是这个 tag」这样的期望状态，而不是「先停、再拉、再起」这样的操作序列。控制面里的 controller 会持续把实际状态朝期望状态收敛，滚动更新正是这个收敛过程的副产物——它先起新 Pod、健康检查通过后再摘掉旧 Pod，所以服务不中断。这也解释了为什么 `kubectl apply` 可以反复执行：幂等性来自「对齐期望状态」这件事本身，而不是命令层面的特殊处理。
 

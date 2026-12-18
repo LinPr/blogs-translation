@@ -23,11 +23,11 @@ Protobuf 有 5 种 wire type；更大的数字需要更多字节——完整的 
 
 本文是通信协议系列的一部分：
 
-- [在 Go 应用中从 net/rpc 到 gRPC](/blog/go-net-rpc/)
-- [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)
-- [实用 Protobuf——从基础到最佳实践](/blog/go-protobuf-basic/)
+- [在 Go 应用中从 net/rpc 到 gRPC](https://victoriametrics.com/blog/go-net-rpc/)
+- [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)
+- [实用 Protobuf——从基础到最佳实践](https://victoriametrics.com/blog/go-protobuf-basic/)
 - Protobuf 如何工作——数据编码的艺术（就是本篇）
-- [Go 中的 gRPC：流式 RPC、拦截器与 metadata](/blog/go-grpc-basic-streaming-interceptor/)
+- [Go 中的 gRPC：流式 RPC、拦截器与 metadata](https://victoriametrics.com/blog/go-grpc-basic-streaming-interceptor/)
 
 Protobuf（Protocol Buffers）是一种把数据序列化成紧凑二进制格式的方法。这让数据体积更小、在网络中传输更快，代价是可读性变差。
 
@@ -436,18 +436,18 @@ type Person struct {
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的陷阱](/blog/go-array/)
-- [Go 中的 Slice：要么长大，要么回家](/blog/go-slice/)
-- [Go Map 详解：键值对究竟如何存储](/blog/go-map/)
-- [Golang Defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring 或 go mod vendor：它是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的陷阱](https://victoriametrics.com/blog/go-array/)
+- [Go 中的 Slice：要么长大，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go Map 详解：键值对究竟如何存储](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring 或 go mod vendor：它是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [protobuf](/blog/tags/protobuf/)
-- [rpc](/blog/tags/rpc/)
-- [grpc](/blog/tags/grpc/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [protobuf](https://victoriametrics.com/blog/tags/protobuf/)
+- [rpc](https://victoriametrics.com/blog/tags/rpc/)
+- [grpc](https://victoriametrics.com/blog/tags/grpc/)
 
 ---
 

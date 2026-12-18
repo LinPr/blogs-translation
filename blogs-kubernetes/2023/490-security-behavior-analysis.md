@@ -49,8 +49,7 @@
 
 把这两种方法结合起来，可以为已部署的、存在漏洞的服务增加一层防护，大幅降低任何人成功利用任何一个已部署服务的概率。下面这张图把利用链路上的两个可观测点标了出来：
 
-{{< figure src="/images/posts/kubernetes/490-security-behavior-analysis/01-detection-points.svg"
-    caption="同一条利用链上有两个检测位：客户端行为异常可以在请求到达服务前阻断，服务行为异常（异常下游调用、异常耗时、异常响应体）则能在利用已经发生之后暴露它。" >}}
+![同一条利用链上有两个检测位：客户端行为异常可以在请求到达服务前阻断，服务行为异常（异常下游调用、异常耗时、异常响应体）则能在利用已经发生之后暴露它。](/images/posts/kubernetes/490-security-behavior-analysis/01-detection-points.svg)
 
 接下来，让我们识别出四个需要使用安全行为监控的用例。
 
@@ -75,8 +74,7 @@ Kubernetes 常被用来支撑按微服务架构设计的工作负载。按设计
 
 在微服务环境中，按设计每个微服务预期提供更明确的服务、处理定义更清晰的请求类型。这让观察者更容易识别不规则的客户端行为和不规则的服务行为。此外，微服务设计会暴露内部请求和内部服务，为观察者提供了更多可用于识别异常的安全行为数据。总体而言，这让微服务设计模式更适合安全行为监控与控制。
 
-{{< figure src="/images/posts/kubernetes/490-security-behavior-analysis/02-monolith-vs-microservices.svg"
-    caption="单体把多种请求揉成一团、内部调用对观察者不可见；微服务边界清晰、内部调用成为独立可观测面，异常更容易被识别。" >}}
+![单体把多种请求揉成一团、内部调用对观察者不可见；微服务边界清晰、内部调用成为独立可观测面，异常更容易被识别。](/images/posts/kubernetes/490-security-behavior-analysis/02-monolith-vs-microservices.svg)
 
 ## Kubernetes 上的安全行为监控
 

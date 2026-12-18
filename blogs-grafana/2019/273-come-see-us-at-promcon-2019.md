@@ -26,11 +26,11 @@
 
 **11 月 7 日（周四）16:15：** **[Two Households, Both Alike in Dignity: Cortex and Thanos](https://promcon.io/2019-munich/talks/two-households-both-alike-in-dignity-cortex-and-thanos/)**
 
-[Cortex](https://github.com/cortexproject/cortex) 和 [Thanos](https://github.com/thanos-io/thanos) 都是 CNCF 项目，都为「把你的 [Prometheus](/oss/prometheus/?pg=come-see-us-at-promcon-2019&plcmt=in-text) 部署扩展到多站点」提供方案。它们与 Prometheus 共享很多组件，但在「这些部件如何拼在一起」上走的是根本不同的路线。Grafana Labs 的 [Tom Wilkie](https://github.com/tomwilkie) 和 Red Hat 的 [Bartlomiej Plotka](https://github.com/bwplotka) 会帮你理解这两个项目各自的取舍与长处，好让你判断哪一个更适合你的组织。
+[Cortex](https://github.com/cortexproject/cortex) 和 [Thanos](https://github.com/thanos-io/thanos) 都是 CNCF 项目，都为「把你的 [Prometheus](https://grafana.com/oss/prometheus/?pg=come-see-us-at-promcon-2019&plcmt=in-text) 部署扩展到多站点」提供方案。它们与 Prometheus 共享很多组件，但在「这些部件如何拼在一起」上走的是根本不同的路线。Grafana Labs 的 [Tom Wilkie](https://github.com/tomwilkie) 和 Red Hat 的 [Bartlomiej Plotka](https://github.com/bwplotka) 会帮你理解这两个项目各自的取舍与长处，好让你判断哪一个更适合你的组织。
 
 **11 月 8 日（周五）11:15：** **[Prometheus and Jaeger: A Match Made in Heaven!](https://promcon.io/2019-munich/talks/prometheus-and-jaeger-a-match-made-in-heaven/)**
 
-Prometheus 维护者、Grafanista [Goutham Veeramachaneni](https://github.com/Gouthamve) 会深入讲解 Grafana Labs 如何用 Prometheus 大规模运行 [Jaeger](https://github.com/jaegertracing/jaeger)——由 CNCF 托管的开源分布式追踪方案——从而让 [Cortex](https://github.com/cortexproject/cortex) 快了 10 倍。他还会演示 Prometheus 如何帮上忙：[提供 Exemplar](/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=come-see-us-at-promcon-2019&plcmt=in-text)，让你能从延迟 dashboard 直接跳到对应的 trace。
+Prometheus 维护者、Grafanista [Goutham Veeramachaneni](https://github.com/Gouthamve) 会深入讲解 Grafana Labs 如何用 Prometheus 大规模运行 [Jaeger](https://github.com/jaegertracing/jaeger)——由 CNCF 托管的开源分布式追踪方案——从而让 [Cortex](https://github.com/cortexproject/cortex) 快了 10 倍。他还会演示 Prometheus 如何帮上忙：[提供 Exemplar](https://grafana.com/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=come-see-us-at-promcon-2019&plcmt=in-text)，让你能从延迟 dashboard 直接跳到对应的 trace。
 
 **11 月 8 日（周五）13:00：** **[TSDB: 1 Year In](https://promcon.io/2019-munich/talks/tsdb-1-year-in/)**
 
@@ -42,9 +42,9 @@ Grafana Labs 的 [Ganesh Vernekar](https://github.com/codesome) 会讲 [TSDB](ht
 
 ## 约个会吧
 
-如果你想知道 Grafana Labs 能在你的 Prometheus 之旅上帮什么忙——包括面向自建 Prometheus 部署的支持，以及我们的 Grafana Cloud Hosted Prometheus 服务——[给我们留个信](/contact?pg=come-see-us-at-promcon-2019&plcmt=in-text)，我们会在慕尼黑安排时间聊聊。
+如果你想知道 Grafana Labs 能在你的 Prometheus 之旅上帮什么忙——包括面向自建 Prometheus 部署的支持，以及我们的 Grafana Cloud Hosted Prometheus 服务——[给我们留个信](https://grafana.com/contact?pg=come-see-us-at-promcon-2019&plcmt=in-text)，我们会在慕尼黑安排时间聊聊。
 
-[在 PromCon 安排一次会面](/contact)
+[在 PromCon 安排一次会面](https://grafana.com/contact)
 
 > 💡 **译注**：为什么 2019 年「Cortex 还是 Thanos」会被单独拿出来讲一场？因为两者要解决的其实是同一个约束的另一半。Prometheus 单机在存储和查询上都有天花板，走出单机的办法有两种：Cortex 把 Prometheus 拆成可水平扩展的微服务（distributor / ingester / querier 等），数据写进对象存储，本地基本不留东西；Thanos 则尽量保留原生 Prometheus 不变，在它旁边加一个 sidecar 把块上传到对象存储，再用一套跨块的 querier 做全局查询。前者是「重写这条流水线」，后者是「旁挂一层」。所以选型的实际判断标准不是谁性能好，而是你愿不愿意改现有 Prometheus 的部署形态：能接受重写就选 Cortex（换更好的多租户与写入扩展性），希望 Prometheus 原样不动就选 Thanos（代价是有 sidecar 与查询层的额外复杂度）。顺带一提，TSDB 那场列出的 backfilling 和按磁盘大小保留（size-based retention）都是运维最直接的痛点——前者解决「历史数据怎么补进来」，后者解决「磁盘先满还是时间先到」这两件一直互相打架的事。
 

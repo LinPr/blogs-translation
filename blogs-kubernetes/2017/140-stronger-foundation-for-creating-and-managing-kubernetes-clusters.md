@@ -36,7 +36,7 @@
 
 分工可以用一张图概括：
 
-{{< figure src="/images/posts/kubernetes/140-stronger-foundation-for-creating-and-managing-kubernetes-clusters/02-kubeadm-vs-kops.svg" caption="kubeadm 只覆盖所有部署方式共有的 bootstrap 阶段，不碰机器 provisioning；kops 覆盖从安装到删除的整条生命周期，包括云上资源。两者是分层复用关系，不是竞品。" >}}
+![kubeadm 只覆盖所有部署方式共有的 bootstrap 阶段，不碰机器 provisioning；kops 覆盖从安装到删除的整条生命周期，包括云上资源。两者是分层复用关系，不是竞品。](/images/posts/kubernetes/140-stronger-foundation-for-creating-and-managing-kubernetes-clusters/02-kubeadm-vs-kops.svg)
 
 **SIG-Cluster-Lifecycle 的职责范围是什么？**
 [SIG-Cluster-Lifecycle](https://github.com/kubernetes/community/tree/master/sig-cluster-lifecycle) 在积极尝试简化 Kubernetes 的安装与管理叙事。这件事在很多情况下是通过修改 Kubernetes 自身、并把公共任务抽取出来完成的。我们也在试图解决集群生命周期中的常见问题（就像这个名字说的那样！）。我们维护并负责 kubeadm 和 kops。我们会讨论当前在 AWS（以及其他平台）上 bootstrap 集群的方式存在什么问题，并设法让它更简单。我们在 Slack 上的 [#sig-cluster-lifecycle](https://kubernetes.slack.com/messages/sig-cluster-lifecycle/) 和 #kubeadm 频道。我们每周在 Zoom 上[碰面讨论](https://github.com/kubernetes/community/tree/master/sig-cluster-lifecycle)当前议题。欢迎过来打个招呼！另外，也请不要害羞，来[贡献](https://github.com/kubernetes/kubeadm/issues)吧；我们很想要你的评论和洞见。
@@ -57,7 +57,7 @@
 
 下图是这一阶段要做的事——控制面自身先被注入成 API 对象，再由 kubelet 接管：
 
-{{< figure src="/images/posts/kubernetes/140-stronger-foundation-for-creating-and-managing-kubernetes-clusters/01-self-hosting.svg" caption="self-hosting 的本质是一次自举：临时控制面只用来把控制面自身写成 Deployment / ConfigMap / DaemonSet，之后由 kubelet 按普通 API 对象来维持它，因此可以直接用 kubectl 和 kubeadm 打补丁升级。" >}}
+![self-hosting 的本质是一次自举：临时控制面只用来把控制面自身写成 Deployment / ConfigMap / DaemonSet，之后由 kubelet 按普通 API 对象来维持它，因此可以直接用 kubectl 和 kubeadm 打补丁升级。](/images/posts/kubernetes/140-stronger-foundation-for-creating-and-managing-kubernetes-clusters/01-self-hosting.svg)
 
 在稳定化方面，我们想开始跑 kubeadm 的 e2e 测试。在这个 v1.5 周期里我们加了单元测试，接下来会继续提高覆盖率。我们想把它扩展成 per-PR 的 e2e 测试：用 *kubeadm init* 和 *kubeadm join* 起一个集群，跑一些 kubeadm 特有的测试，并可选地跑 Conformance 测试套件。
 

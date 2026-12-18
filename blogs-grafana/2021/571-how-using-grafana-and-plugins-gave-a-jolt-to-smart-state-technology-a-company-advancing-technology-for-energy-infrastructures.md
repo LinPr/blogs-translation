@@ -47,19 +47,19 @@ SST 在多种不同的机器上使用 Grafana：实验室工作站、笔记本�
 
 更具体地说，他们的 Grafana dashboard 可视化了：
 
-- 测量点的地理位置（[alexandra-trackmap](/grafana/plugins/alexandra-trackmap-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
+- 测量点的地理位置（[alexandra-trackmap](https://grafana.com/grafana/plugins/alexandra-trackmap-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
 - 变电站功率/电压/电流总览（flowcharting 插件）
 - 变电站馈线总览（flowcharting）与历史测量值（graph）
 
 他们还用自己的 JSON data source 做了实时 dashboard，用来展示：
 
 - 最近 3 秒的电压/电流/功率数值快照（graph panel）
-- 以旋转箭头表示的电压/电流/功率相量（[SVG 插件](/grafana/plugins/marcuscalidus-svg-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
+- 以旋转箭头表示的电压/电流/功率相量（[SVG 插件](https://grafana.com/grafana/plugins/marcuscalidus-svg-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
 - 最近 2 个周期（50 Hz）的（4 kHz）原始采样（不带 x 轴的 graph panel）
-- 谐波（[plotly panel](/grafana/plugins/natel-plotly-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
+- 谐波（[plotly panel](https://grafana.com/grafana/plugins/natel-plotly-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)）
 - 展示完整处理流程及其中间输出的 DSP flow dashboard
 
-Bijwaard 觉得 [FlowCharting 插件](/grafana/plugins/agenty-flowcharting-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)特别有用。“它的好处是，我们能把设计和可视化——包括参数化——合并在同一类图里，而这些图我们都能用 [draw.io](http://draw.io) 画出来。”
+Bijwaard 觉得 [FlowCharting 插件](https://grafana.com/grafana/plugins/agenty-flowcharting-panel?pg=how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures&plcmt=in-text)特别有用。“它的好处是，我们能把设计和可视化——包括参数化——合并在同一类图里，而这些图我们都能用 [draw.io](http://draw.io) 画出来。”
 
 SST 在 Grafana 之外还用了多种技术：Python/Flask 做 Web Server 与监听实时测量值的 JSON datasource；C++ 和 Python 写软件 DSP；InfluxDB 作为实时数据库；ZeroMQ 负责软件 DSP 之间的实时通信；CBOR 负责 ZMQ 上的二进制消息。
 
@@ -67,7 +67,7 @@ SST 在 Grafana 之外还用了多种技术：Python/Flask 做 Web Server 与监
 
 下图把这条测量与取数链路摊开：
 
-{{< figure src="/images/posts/grafana/571-how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures/01-query-path.svg" caption="SST 的取数链路：实时测量由 JSON data source 插件从 Flask 端点拉进 Grafana，浏览器端再由 SVG / FlowCharting / plotly 插件负责相量、接线图与谐波的渲染。" >}}
+![SST 的取数链路：实时测量由 JSON data source 插件从 Flask 端点拉进 Grafana，浏览器端再由 SVG / FlowCharting / plotly 插件负责相量、接线图与谐波的渲染。](/images/posts/grafana/571-how-using-grafana-and-plugins-gave-a-jolt-to-smart-state-technology-a-company-advancing-technology-for-energy-infrastructures/01-query-path.svg)
 
 > 💡 **译注**：这里有个值得注意的架构选择——SST 没有把测量数据塞进任何「Grafana 官方支持」的时序库路径，而是自己写了一个 JSON data source 插件去拉 Flask 端点。这样做绕开了 InfluxDB 的写入延迟，能做到 3 秒级甚至更细的快照，代价是每块面板的查询压力都落在自己的 Flask 服务上，无法享受 Loki/Mimir 那类后端查询下推。同时也能看出为什么他们反复提「插件里能写多少 JS」：真正吃紧的不是取数，而是浏览器端对单个数据点做自定义变换（比如把复数相量转成极坐标的幅值与角度），这类计算当时只能在 SVG 插件里用 JavaScript 完成。
 

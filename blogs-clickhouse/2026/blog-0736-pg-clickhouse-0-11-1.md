@@ -24,7 +24,7 @@
 
 别被小版本号骗了：上周发布的 [pg_clickhouse v0.11.1](https://github.com/ClickHouse/pg_clickhouse/releases/tag/v0.11.1) 带来了一大批改进与缺陷修复，包括 `UPDATE`、`DELETE`、`TRUNCATE` 以及 [pgvector](https://github.com/pgvector/pgvector) 检索下推。
 
-{{< figure src="/images/posts/clickhouse/blog-0736-pg-clickhouse-0-11-1/01-flow.svg" caption="pg_clickhouse 的下推路径：PostgreSQL 侧的 planner 判断能推多少，重写成 Remote SQL 发给 ClickHouse 执行，返回结果再按 PostgreSQL 语义补齐——所以只看 EXPLAIN 里的 Remote SQL 行，就知道哪些工作真的落在 ClickHouse 上。" >}}
+![pg_clickhouse 的下推路径：PostgreSQL 侧的 planner 判断能推多少，重写成 Remote SQL 发给 ClickHouse 执行，返回结果再按 PostgreSQL 语义补齐——所以只看 EXPLAIN 里的 Remote SQL 行，就知道哪些工作真的落在 ClickHouse 上。](/images/posts/clickhouse/blog-0736-pg-clickhouse-0-11-1/01-flow.svg)
 
 ## pgvector 类型映射 {#pgvector_type_mapping}
 

@@ -57,8 +57,7 @@ Open Cluster Management 的主要[组件](https://github.com/open-cluster-manage
 - **clusteradm：** 用于引导 hub 并加入集群的命令行工具。
 - **内置扩展：** 用于集群生命周期的 Cluster API 集成、用于 pull 式应用交付的 Argo CD add-on，以及治理、风险与合规（GRC）策略控制器。
 
-{{< figure src="/images/posts/cncf/1661-open-cluster-management-ocm-becomes-a-cncf-incubating-project/01-hub-spoke.svg"
-    caption="OCM 的 hub-and-spoke 拓扑：hub 侧的 Cluster Manager 只保存声明与状态，Klusterlet 主动拉取 ManifestWork 并上报结果，被管集群的凭据不离开本地。" >}}
+![OCM 的 hub-and-spoke 拓扑：hub 侧的 Cluster Manager 只保存声明与状态，Klusterlet 主动拉取 ManifestWork 并上报结果，被管集群的凭据不离开本地。](/images/posts/cncf/1661-open-cluster-management-ocm-becomes-a-cncf-incubating-project/01-hub-spoke.svg)
 
 **值得注意的数字**
 

@@ -27,7 +27,7 @@
 
 ## **1. 统一可观测性成为默认的企业模式**
 
-2025 年，[接近四分之三](/blog/2025/10/06/the-observability-maturity-curve-how-it-leaders-are-shifting-from-tools-to-outcomes/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text)（73%）的高管表示他们要么已经采用统一可观测性，要么正在积极转向它。但数据里更深层的故事不是工具选择，而是组织如何重构团队、流程和所有权来支撑统一的运营模式。只有 3% 完全没有策略，可见转变显然已在路上，即便执行仍不均衡。
+2025 年，[接近四分之三](https://grafana.com/blog/2025/10/06/the-observability-maturity-curve-how-it-leaders-are-shifting-from-tools-to-outcomes/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text)（73%）的高管表示他们要么已经采用统一可观测性，要么正在积极转向它。但数据里更深层的故事不是工具选择，而是组织如何重构团队、流程和所有权来支撑统一的运营模式。只有 3% 完全没有策略，可见转变显然已在路上，即便执行仍不均衡。
 
 关键在于，*统一*并不意味着*完全整合*。工具整合更多是愿景而非现实：77% 的领导者称其"重要"，但只有 14% 说他们的努力"非常成功"。组织在统一"怎么工作"这件事上，远远走在统一"用什么工具"之前。
 
@@ -39,7 +39,7 @@
 
 多年来，团队把数据采集当成规模的竞赛。实践中，这往往意味着更高的云成本、更多噪音和更难管理的系统。2026 年，焦点将从"你采集了多少数据"转向"你保留的数据是否真能帮你理解正在发生什么、下一步该做什么"。
 
-[Adaptive Telemetry](/blog/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text) 正引领这一变化：按价值智能过滤数据，在保留关键内容的同时少存 50%–80%。随着[自主调查（autonomous investigation）](/blog/a-tale-of-two-incident-responses-how-our-ai-assist-helped-us-find-the-cause-3-5x-faster/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text)等能力持续成熟，团队将更有能力把高价值信号连接到更快的诊断与响应，帮助工程师聚焦真正重要的事。
+[Adaptive Telemetry](https://grafana.com/blog/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text) 正引领这一变化：按价值智能过滤数据，在保留关键内容的同时少存 50%–80%。随着[自主调查（autonomous investigation）](https://grafana.com/blog/a-tale-of-two-incident-responses-how-our-ai-assist-helped-us-find-the-cause-3-5x-faster/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text)等能力持续成熟，团队将更有能力把高价值信号连接到更快的诊断与响应，帮助工程师聚焦真正重要的事。
 
 > "可观测性的未来不是采集一切，而是只保留值得关注的数据。" —— Sean Porter，杰出工程师
 
@@ -55,7 +55,7 @@
 
 2025 年，84% 的组织表示在可观测性领域探索或试点 AI。随着它们开始看到真正有用的 AI 在系统中带来的价值，2026 年会有更多从原型走向实践。但除了驱动查询生成、事故检测、自动分诊和降低告警噪音之外——我们将开始看到按意图行动的自主 agent 登场，它们帮助调查事故、总结上下文，并在人类打开仪表盘之前就给出修复建议。
 
-Gartner 预测，到 2028 年[三分之一的生成式 AI 交互将涉及自主 agent](https://www.gartner.com/en/articles/agentic-ai-for-vendors)，可观测性正走在相似的道路上。AI 不会取代人的判断，而是[放大它](/blog/ai-in-observability-at-grafana-labs-making-observability-easy-and-accessible-for-everyone/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text#keeping-humans-in-the-loop)：自动化例行工作，同时比以往更快地呈现洞察。
+Gartner 预测，到 2028 年[三分之一的生成式 AI 交互将涉及自主 agent](https://www.gartner.com/en/articles/agentic-ai-for-vendors)，可观测性正走在相似的道路上。AI 不会取代人的判断，而是[放大它](https://grafana.com/blog/ai-in-observability-at-grafana-labs-making-observability-easy-and-accessible-for-everyone/?pg=2026-observability-trends-predictions-from-grafana-labs-unified-intelligent-and-open&plcmt=in-text#keeping-humans-in-the-loop)：自动化例行工作，同时比以往更快地呈现洞察。
 
 > "最好的 AI 不会让人觉得是个功能，而会让人觉得是个队友。" —— Dmitry Filimonov，首席软件工程师
 
@@ -95,7 +95,7 @@ Prometheus 和 OpenTelemetry 等开放标准的兴起，让任何团队都能接
 
 ## 一起见证 2026 如何展开
 
-如果你想进一步了解塑造可观测性未来的这些趋势，我们会在 [GrafanaCON 2026](/events/grafanacon/?pg=blog&plcmt=body-txt)（4 月 20 日在巴塞罗那开幕）以及全年全球各地的 [ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt) 活动中进一步展开这些想法。期待你的参与！
+如果你想进一步了解塑造可观测性未来的这些趋势，我们会在 [GrafanaCON 2026](https://grafana.com/events/grafanacon/?pg=blog&plcmt=body-txt)（4 月 20 日在巴塞罗那开幕）以及全年全球各地的 [ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt) 活动中进一步展开这些想法。期待你的参与！
 
 > 💡 **译注**：这里的"可靠性债务"（reliability debt）是相对"技术债"的类比：技术债拖慢开发速度，需要时间才能显现；可靠性债则在事故发生时立刻兑现为收入损失和客户信任流失。把 SLO 从"报表指标"变成"决策依据"，本质上是把可靠性纳入与非功能需求同等的优先级排序机制中。
 

@@ -282,7 +282,7 @@ Elasticsearch 不支持原生读取 Parquet，所以数据从 Parquet 文件流�
 
 在这些磁盘单元内部，两个系统都把数据组织进专门的结构，服务于四个主要目的：快速聚合、全文检索、返回原始文档，以及在查询执行期间裁剪无关数据。
 
-{{< figure src="/images/posts/clickhouse/blog-0451-elasticsearch-log-analytics-clickhouse/01-layers.svg" caption="OTel 日志在两种引擎里的磁盘结构：两侧都只用倒排索引处理 Body，但 Elasticsearch 额外承担 stored fields、_source 与 points/norms 的体积，ClickHouse 则靠列式压缩与稀疏主索引裁剪。" >}}
+![OTel 日志在两种引擎里的磁盘结构：两侧都只用倒排索引处理 Body，但 Elasticsearch 额外承担 stored fields、_source 与 points/norms 的体积，ClickHouse 则靠列式压缩与稀疏主索引裁剪。](/images/posts/clickhouse/blog-0451-elasticsearch-log-analytics-clickhouse/01-layers.svg)
 
 ### 列式存储，为快速聚合
 

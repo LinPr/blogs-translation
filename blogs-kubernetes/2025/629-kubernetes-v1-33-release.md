@@ -26,7 +26,7 @@
 
 本次发布包含 64 项增强。其中 18 项已晋级至 Stable，20 项进入 Beta，24 项进入 Alpha，另有 2 项被弃用或撤回。
 
-{{< figure src="/images/posts/kubernetes/629-kubernetes-v1-33-release/01-enhancement-split.svg" caption="64 项增强按成熟度分流：18 项晋级 Stable、20 项进入 Beta、24 项进入 Alpha、2 项被弃用或撤回。" >}}
+![64 项增强按成熟度分流：18 项晋级 Stable、20 项进入 Beta、24 项进入 Alpha、2 项被弃用或撤回。](/images/posts/kubernetes/629-kubernetes-v1-33-release/01-enhancement-split.svg)
 
 本次发布还有一些值得注意的[弃用与移除](#弃用与移除)；如果你已经在运行旧版本的 Kubernetes，请务必阅读这部分。
 
@@ -57,7 +57,7 @@ Kubernetes 把 sidecar 实现为一类特殊的 init container，其 `restartPol
 
 此外，sidecar 可以使用探针（startup、readiness、liveness）来表明自身的运行状态；它们的内存不足（OOM）分值调整也与主容器对齐，避免在内存压力下被提前杀掉。
 
-想了解更多，请阅读 [Sidecar 容器](/docs/concepts/workloads/pods/sidecar-containers/)。
+想了解更多，请阅读 [Sidecar 容器](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)。
 
 这项工作属于 [KEP-753: Sidecar Containers](https://kep.k8s.io/753)，由 SIG Node 主导。
 
@@ -75,7 +75,7 @@ Kubernetes 把 sidecar 实现为一类特殊的 init container，其 `restartPol
 
 ### Alpha：kubectl 新增 `.kuberc` 用户偏好配置
 
-在 v1.33 中，`kubectl` 引入了一个新的 Alpha 特性：用可选启用的配置文件 `.kuberc` 存放用户偏好。这个文件可以包含 `kubectl` 别名与覆盖项（例如默认使用[服务端应用](/docs/reference/using-api/server-side-apply/)），而集群凭据与主机信息仍留在 kubeconfig 中。这种分离让你可以跨不同目标集群、不同 kubeconfig 共用同一套 `kubectl` 使用偏好。
+在 v1.33 中，`kubectl` 引入了一个新的 Alpha 特性：用可选启用的配置文件 `.kuberc` 存放用户偏好。这个文件可以包含 `kubectl` 别名与覆盖项（例如默认使用[服务端应用](https://kubernetes.io/docs/reference/using-api/server-side-apply/)），而集群凭据与主机信息仍留在 kubeconfig 中。这种分离让你可以跨不同目标集群、不同 kubeconfig 共用同一套 `kubectl` 使用偏好。
 
 要启用这个 Alpha 特性，用户可以设置环境变量 `KUBECTL_KUBERC=true` 并创建 `.kuberc` 配置文件。默认情况下，`kubectl` 会在 `~/.kube/kuberc` 查找该文件。你也可以用 `--kuberc` 参数指定其他位置，例如：`kubectl --kuberc /var/kube/rc`。
 
@@ -105,7 +105,7 @@ Kubernetes 把 sidecar 实现为一类特殊的 init container，其 `restartPol
 
 ### kubectl 支持 subresource
 
-`--subresource` 参数现已对 `get`、`patch`、`edit`、`apply`、`replace` 等 kubectl 子命令正式可用，让用户可以读取和更新所有支持子资源的资源的子资源。想了解支持哪些子资源，请参阅 [kubectl 参考文档](/docs/reference/kubectl/conventions/#subresources)。
+`--subresource` 参数现已对 `get`、`patch`、`edit`、`apply`、`replace` 等 kubectl 子命令正式可用，让用户可以读取和更新所有支持子资源的资源的子资源。想了解支持哪些子资源，请参阅 [kubectl 参考文档](https://kubernetes.io/docs/reference/kubectl/conventions/#subresources)。
 
 这项工作属于 [KEP-2590: Add subresource support to kubectl](https://kep.k8s.io/2590)，由 SIG CLI 主导。
 
@@ -117,7 +117,7 @@ Kubernetes 把 sidecar 实现为一类特殊的 init container，其 `restartPol
 
 ### kube-proxy 的 `nftables` 后端
 
-kube-proxy 的 `nftables` 后端现已稳定，它带来了一套新实现，显著提升了 Kubernetes 集群中 Service 实现的性能与可伸缩性。出于兼容性考虑，Linux 节点上 `iptables` 仍是默认后端。如果你想试试，请查看[迁移指南](/docs/reference/networking/virtual-ips/#migrating-from-iptables-mode-to-nftables)。
+kube-proxy 的 `nftables` 后端现已稳定，它带来了一套新实现，显著提升了 Kubernetes 集群中 Service 实现的性能与可伸缩性。出于兼容性考虑，Linux 节点上 `iptables` 仍是默认后端。如果你想试试，请查看[迁移指南](https://kubernetes.io/docs/reference/networking/virtual-ips/#migrating-from-iptables-mode-to-nftables)。
 
 这项工作属于 [KEP-3866: nftables kube-proxy backend](https://kep.k8s.io/3866)，由 SIG Network 主导。
 
@@ -179,7 +179,7 @@ DSR 支持最初在 v1.14 引入，现由 SIG Windows 作为 [KEP-5100: Support 
 
 ### 网络接口的 Dynamic Resource Allocation（DRA）
 
-通过 DRA 标准化上报网络接口数据的能力在 v1.32 引入，并在 v1.33 晋级 Beta。这让更原生的 Kubernetes 网络集成成为可能，简化了网络设备的管理与开发。此前的 [v1.32 发布公告](/blog/2024/12/11/kubernetes-v1-32-release/#dra-standardized-network-interface-data-for-resource-claim-status)已介绍过这一内容。
+通过 DRA 标准化上报网络接口数据的能力在 v1.32 引入，并在 v1.33 晋级 Beta。这让更原生的 Kubernetes 网络集成成为可能，简化了网络设备的管理与开发。此前的 [v1.32 发布公告](https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/#dra-standardized-network-interface-data-for-resource-claim-status)已介绍过这一内容。
 
 这项工作属于 [KEP-4817: DRA: Resource Claim Status with possible standardized network interface data](https://kep.k8s.io/4817)，由 SIG Network、SIG Node 与 WG Device Management 主导。
 
@@ -217,9 +217,9 @@ ClusterTrustBundle 是一种集群级的资源，用于存放 X.509 信任锚（
 
 ### Linux Pod 内支持 user namespace
 
-截至撰写时，最古老的未关闭 KEP 之一是 [KEP-127](https://kep.k8s.io/127)：通过为 Pod 使用 Linux [user namespace](/docs/concepts/workloads/pods/user-namespaces/)来改善 Pod 安全性。这个 KEP 最早在 2016 年末提出，经过多次迭代，在 v1.25 发布 Alpha，在 v1.30 首次 Beta（默认关闭），并在 v1.33 转为默认开启的 Beta。
+截至撰写时，最古老的未关闭 KEP 之一是 [KEP-127](https://kep.k8s.io/127)：通过为 Pod 使用 Linux [user namespace](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)来改善 Pod 安全性。这个 KEP 最早在 2016 年末提出，经过多次迭代，在 v1.25 发布 Alpha，在 v1.30 首次 Beta（默认关闭），并在 v1.33 转为默认开启的 Beta。
 
-除非你手动指定 `pod.spec.hostUsers` 显式选择启用，否则这项支持不会影响既有的 Pod。正如 [v1.30 前瞻文章](/blog/2024/03/12/kubernetes-1-30-upcoming-changes/)所强调的，这是缓解漏洞的一个重要里程碑。
+除非你手动指定 `pod.spec.hostUsers` 显式选择启用，否则这项支持不会影响既有的 Pod。正如 [v1.30 前瞻文章](https://kubernetes.io/blog/2024/03/12/kubernetes-1-30-upcoming-changes/)所强调的，这是缓解漏洞的一个重要里程碑。
 
 这项工作属于 [KEP-127: Support User Namespaces in pods](https://kep.k8s.io/127)，由 SIG Node 主导。
 
@@ -351,11 +351,11 @@ kubelet 的磁盘凭据提供者现在支持可选的 Kubernetes ServiceAccount�
 
 ### 弃用与移除
 
-随着 Kubernetes 的发展与成熟，特性可能被弃用、移除，或被更好的方案取代，以改善项目的整体健康度。关于这一流程的更多细节，请参见 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。其中许多弃用与移除已在[弃用与移除博文](/blog/2025/03/26/kubernetes-v1-33-upcoming-changes/)中预告。
+随着 Kubernetes 的发展与成熟，特性可能被弃用、移除，或被更好的方案取代，以改善项目的整体健康度。关于这一流程的更多细节，请参见 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。其中许多弃用与移除已在[弃用与移除博文](https://kubernetes.io/blog/2025/03/26/kubernetes-v1-33-upcoming-changes/)中预告。
 
 #### 稳定 API Endpoints 的弃用
 
-[EndpointSlices](/docs/concepts/services-networking/endpoint-slices/) API 自 v1.21 起就是稳定的，它实际上取代了最初的 Endpoints API。虽然最初的 Endpoints API 简单直接，但当网络 endpoint 数量很大时，它在伸缩上存在一些问题。EndpointSlice API 引入了双栈网络等新特性，使得最初的 Endpoints API 已具备被弃用的条件。
+[EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) API 自 v1.21 起就是稳定的，它实际上取代了最初的 Endpoints API。虽然最初的 Endpoints API 简单直接，但当网络 endpoint 数量很大时，它在伸缩上存在一些问题。EndpointSlice API 引入了双栈网络等新特性，使得最初的 Endpoints API 已具备被弃用的条件。
 
 这次弃用只影响那些直接从工作负载或脚本中使用 Endpoints API 的用户；这些用户应改用 EndpointSlices。之后会有一篇专门的博文，详细说明这次弃用的影响与迁移方案。
 
@@ -363,7 +363,7 @@ kubelet 的磁盘凭据提供者现在支持可选的 Kubernetes ServiceAccount�
 
 #### 移除节点状态中的 kube-proxy 版本信息
 
-继 v1.31 中弃用之后（详见 v1.31 [发布公告](/blog/2024/07/19/kubernetes-1-31-upcoming-changes/#deprecation-of-status-nodeinfo-kubeproxyversion-field-for-nodes-kep-4004-https-github-com-kubernetes-enhancements-issues-4004)），Node 的 `.status.nodeInfo.kubeProxyVersion` 字段在 v1.33 中被移除。
+继 v1.31 中弃用之后（详见 v1.31 [发布公告](https://kubernetes.io/blog/2024/07/19/kubernetes-1-31-upcoming-changes/#deprecation-of-status-nodeinfo-kubeproxyversion-field-for-nodes-kep-4004-https-github-com-kubernetes-enhancements-issues-4004)），Node 的 `.status.nodeInfo.kubeProxyVersion` 字段在 v1.33 中被移除。
 
 这个字段由 kubelet 设置，但其值并不总是准确。由于它自 v1.31 起就已默认禁用，在 v1.33 中被彻底移除。
 
@@ -379,13 +379,13 @@ kubelet 中的特性门控与 in-tree 插件代码计划在 v1.39 发布中移�
 
 更多内容参见 [KEP-5040: Remove gitRepo volume driver](https://kep.k8s.io/5040)。
 
-{{< figure src="/images/posts/kubernetes/629-kubernetes-v1-33-release/02-gitrepo-timeline.svg" caption="gitRepo 从 v1.11 弃用到 v1.33 移除 in-tree 代码，中间留了 22 个版本；特性门控本身要等到 v1.39 才删。" >}}
+![gitRepo 从 v1.11 弃用到 v1.33 移除 in-tree 代码，中间留了 22 个版本；特性门控本身要等到 v1.39 才删。](/images/posts/kubernetes/629-kubernetes-v1-33-release/02-gitrepo-timeline.svg)
 
 #### 移除 Windows Pod 的 host network 支持
 
 Windows Pod 网络曾致力于与 Linux 达成特性对等，并通过允许容器使用节点的网络命名空间来提升集群密度。最初的实现在 v1.26 作为 Alpha 落地，但由于遇到了意外的 containerd 行为、且已有替代方案可用，Kubernetes 项目决定撤回相关的 KEP。相关支持在 v1.33 中被完全移除。
 
-请注意，这不影响 [HostProcess 容器](/docs/tasks/configure-pod-container/create-hostprocess-pod/)，后者同时提供 host network 与主机级访问能力。v1.33 撤回的这个 KEP 只涉及提供 host network，由于 Windows 网络逻辑上的技术限制，它从未稳定过。
+请注意，这不影响 [HostProcess 容器](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)，后者同时提供 host network 与主机级访问能力。v1.33 撤回的这个 KEP 只涉及提供 host network，由于 Windows 网络逻辑上的技术限制，它从未稳定过。
 
 更多内容参见 [KEP-3503: Host network support for Windows pods](https://kep.k8s.io/3503)。
 
@@ -395,9 +395,9 @@ Windows Pod 网络曾致力于与 Linux 达成特性对等，并通过允许容�
 
 ## 可用性
 
-Kubernetes v1.33 可以从 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.33.0) 或 [Kubernetes 下载页面](/releases/download/)获取。
+Kubernetes v1.33 可以从 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.33.0) 或 [Kubernetes 下载页面](https://kubernetes.io/releases/download/)获取。
 
-要开始使用 Kubernetes，请查看这些[交互式教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/)运行本地 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)轻松安装 v1.33。
+要开始使用 Kubernetes，请查看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/)运行本地 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)轻松安装 v1.33。
 
 ## 发布团队
 
@@ -409,7 +409,7 @@ Kubernetes 的成就离不开社区的支持、投入与辛勤工作。发布团
 
 CNCF 的 K8s [DevStats](https://k8s.devstats.cncf.io/d/11/companies-contributing-in-repository-groups?orgId=1&var-period=m&var-repogroup_name=All) 项目汇总了若干关于 Kubernetes 及各子项目活跃度的有趣数据点。它涵盖从个人贡献到参与公司数量的方方面面，展示了投入这个生态演进的努力的深度与广度。
 
-在 v1.33 发布周期内（从 2025 年 1 月 13 日到 4 月 23 日，共 15 周），Kubernetes 收到了来自多达 121 家公司和 570 位个人的贡献（截至撰写时，距发布日期还有几周）。在更广的云原生生态中，这个数字上升到 435 家公司、共 2400 位贡献者。你可以在[这个仪表盘](https://k8s.devstats.cncf.io/d/11/companies-contributing-in-repository-groups?orgId=1&var-period=d28&var-repogroup_name=All&var-repo_name=kubernetes%2Fkubernetes&from=1736755200000&to=1745477999000)找到数据来源。与[上一个版本 v1.32 的活跃度数据](/blog/2024/12/11/kubernetes-v1-32-release/#project-velocity)相比，我们看到的公司与个人贡献水平相近，说明社区兴趣与参与度依然强劲。
+在 v1.33 发布周期内（从 2025 年 1 月 13 日到 4 月 23 日，共 15 周），Kubernetes 收到了来自多达 121 家公司和 570 位个人的贡献（截至撰写时，距发布日期还有几周）。在更广的云原生生态中，这个数字上升到 435 家公司、共 2400 位贡献者。你可以在[这个仪表盘](https://k8s.devstats.cncf.io/d/11/companies-contributing-in-repository-groups?orgId=1&var-period=d28&var-repogroup_name=All&var-repo_name=kubernetes%2Fkubernetes&from=1736755200000&to=1745477999000)找到数据来源。与[上一个版本 v1.32 的活跃度数据](https://kubernetes.io/blog/2024/12/11/kubernetes-v1-32-release/#project-velocity)相比，我们看到的公司与个人贡献水平相近，说明社区兴趣与参与度依然强劲。
 
 注意，「贡献」的计数口径包括：提交 commit、代码评审、评论、创建 issue 或 PR、评审 PR（含博客与文档），以及对 issue 和 PR 的评论。如果你有兴趣贡献，请访问贡献者网站的[入门指南](https://www.kubernetes.dev/docs/guide/#getting-started)。
 

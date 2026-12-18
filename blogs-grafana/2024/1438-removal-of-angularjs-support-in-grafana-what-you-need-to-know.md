@@ -21,7 +21,7 @@
 
 ---
 
-> *更新：我们在 2025 年 4 月发表了[另一篇博客文章](/blog/2025/04/03/angularjs-support-will-be-removed-in-grafana-12-what-you-need-to-know/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)，带来关于 Grafana 移除 AngularJS 支持的最新进展。*
+> *更新：我们在 2025 年 4 月发表了[另一篇博客文章](https://grafana.com/blog/2025/04/03/angularjs-support-will-be-removed-in-grafana-12-what-you-need-to-know/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)，带来关于 Grafana 移除 AngularJS 支持的最新进展。*
 
 在 Grafana 11（4 月发布预览版、5 月正式可用）中，对所有自建与云端 Grafana 实例，AngularJS 支持将默认关闭。这会阻止任何依赖 AngularJS 的插件被加载，并有可能显著干扰你的仪表盘体验。
 
@@ -41,13 +41,13 @@ AngularJS v1 是一个较老的前端 JavaScript 框架，其活跃开发多年�
 
 Grafana 受益于它出色的用户、贡献者与插件开发者社区；后者为生态带来了数百个强大的可视化与数据源，支持了我们从未想象过的用例。这些特性中许多诞生于 Grafana 的早期，当时项目的能力要有限得多。如果没有这些贡献，我们绝不可能如此有用、如此成功，我们对此永远心怀感激。
 
-今天，[Grafana 插件目录](/grafana/plugins/?pg=blog&plcmt=body-txt)拥有超过 200 个插件，来自 Grafana、我们的商业伙伴以及社区。我们提供大量内置的[数据源](/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)、[可视化](/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)，以及我们的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 应用套件，帮助你监控任何东西：从 [Kubernetes 集群](/blog/2023/07/12/monitor-the-past-present-and-future-of-your-kubernetes-resource-utilization/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)到[发电厂](/blog/2023/10/20/how-flexcity-used-grafana-cloud-to-help-balance-the-national-power-grid-in-france/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)，乃至一次登月。
+今天，[Grafana 插件目录](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)拥有超过 200 个插件，来自 Grafana、我们的商业伙伴以及社区。我们提供大量内置的[数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)、[可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)，以及我们的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 应用套件，帮助你监控任何东西：从 [Kubernetes 集群](https://grafana.com/blog/2023/07/12/monitor-the-past-present-and-future-of-your-kubernetes-resource-utilization/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)到[发电厂](https://grafana.com/blog/2023/10/20/how-flexcity-used-grafana-cloud-to-help-balance-the-national-power-grid-in-france/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text)，乃至一次登月。
 
-对插件开发者，我们提供 [create-plugin](/developers/plugin-tools/?pg=blog&plcmt=body-txt) —— 一个用于搭建与更新新 app、panel 与数据源的开源工具，还有我们[新的开发者门户](/developers/?pg=blog&plcmt=body-txt)（含教程与指引），以及一组[示例](https://github.com/grafana/grafana-plugin-examples/?pg=blog&plcmt=body-txt)。
+对插件开发者，我们提供 [create-plugin](https://grafana.com/developers/plugin-tools/?pg=blog&plcmt=body-txt) —— 一个用于搭建与更新新 app、panel 与数据源的开源工具，还有我们[新的开发者门户](https://grafana.com/developers/?pg=blog&plcmt=body-txt)（含教程与指引），以及一组[示例](https://github.com/grafana/grafana-plugin-examples/?pg=blog&plcmt=body-txt)。
 
 许多插件与我们一起走过了从 AngularJS 到 React 的旅程，至今仍在目录中，被全球数百万 Grafana 用户使用。另一些插件所支持的服务已经式微或停止运营。还有一些，开发者离开了、优先级变了，无法再维护自己的项目。
 
-我们最近建立的[弃用政策](/legal/plugin-deprecation/?pg=blog&plcmt=body-txt)旨在为用户与插件开发者双方提供更多清晰度，说明我们如何策展目录以确保良好的用户体验。
+我们最近建立的[弃用政策](https://grafana.com/legal/plugin-deprecation/?pg=blog&plcmt=body-txt)旨在为用户与插件开发者双方提供更多清晰度，说明我们如何策展目录以确保良好的用户体验。
 
 依赖 AngularJS 且未给出迁移计划的插件已从目录中移除。以这种方式下架会抑制进一步采用 —— 否则就会给该插件的用户带来中断。
 
@@ -71,7 +71,7 @@ Grafana 受益于它出色的用户、贡献者与插件开发者社区；后者
 
 ### 在 Grafana 文档中
 
-在 [Grafana 文档](/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)中，我们列出了每一个曾经依赖过 AngularJS 的插件。
+在 [Grafana 文档](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)中，我们列出了每一个曾经依赖过 AngularJS 的插件。
 
 我们给出了「若该插件后续已更新到 React，则最低需升级到的版本」，以及可能可以替换原插件或提供类似功能的备选插件。
 
@@ -133,14 +133,14 @@ GRAFANA_TOKEN=glsa_aaaaaaaaaaa ./detect-angular-dashboards http://my-grafana.exa
 
 1. **检查你是否在运行插件的最新版本。** 大量基于 Angular 的插件已更新到 React，仅通过更新就能避免中断。请务必查看 breaking change 文档，以防插件在版本之间有过变更。
 
-   要更新插件，请前往插件详情页 **Administration** > **Plugins and Data** > **Plugins** > **Plugin\_name**，点击 **Update**。Grafana Cloud 用户还可以在 [grafana.com](/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text) 的实例详情页一次性更新所有插件。
-2. **在我们的[文档](/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)中搜索该插件，寻找可用的迁移建议。** 如果没有，请根据你的用例，在我们的可视化、数据源与插件目录中浏览最合适的替代品。
-3. **开始迁移。** 一旦知道自己受何种影响，就先处理最重要的受影响仪表盘。如果使用 Grafana Enterprise 或 Grafana Cloud，你可以用 [usage insights](/docs/grafana/latest/dashboards/assess-dashboard-usage/?pg=blog&plcmt=body-txt) 帮助排定优先级。然后编辑受影响的 panel，改用替代插件。
-4. **在 Grafana 11 之前先在你的实例上尝试移除 AngularJS 支持**，验证一切符合预期 —— 这是终极测试。可以通过添加[配置参数](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#angular_support_enabled) `angular_support_enabled=false` 来完成；Grafana Cloud 用户则可通过联系 Grafana support 完成。
+   要更新插件，请前往插件详情页 **Administration** > **Plugins and Data** > **Plugins** > **Plugin\_name**，点击 **Update**。Grafana Cloud 用户还可以在 [grafana.com](https://grafana.com/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text) 的实例详情页一次性更新所有插件。
+2. **在我们的[文档](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)中搜索该插件，寻找可用的迁移建议。** 如果没有，请根据你的用例，在我们的可视化、数据源与插件目录中浏览最合适的替代品。
+3. **开始迁移。** 一旦知道自己受何种影响，就先处理最重要的受影响仪表盘。如果使用 Grafana Enterprise 或 Grafana Cloud，你可以用 [usage insights](https://grafana.com/docs/grafana/latest/dashboards/assess-dashboard-usage/?pg=blog&plcmt=body-txt) 帮助排定优先级。然后编辑受影响的 panel，改用替代插件。
+4. **在 Grafana 11 之前先在你的实例上尝试移除 AngularJS 支持**，验证一切符合预期 —— 这是终极测试。可以通过添加[配置参数](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt#angular_support_enabled) `angular_support_enabled=false` 来完成；Grafana Cloud 用户则可通过联系 Grafana support 完成。
 
 ## 如何从 AngularJS 插件迁移
 
-对某些 Grafana 核心插件（无需安装的内置可视化），可以自动迁移。当实例移除 AngularJS 支持时，会自动发生迁移；也可在 panel 编辑器中手动触发；或者通过启用 [feature toggle](/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/?pg=blog&plcmt=body-txt) `autoMigrateOldPanels` 触发。对于后者，你需要保存改动，才能把新的插件 ID 持久化到 `dashboard.json` 中。
+对某些 Grafana 核心插件（无需安装的内置可视化），可以自动迁移。当实例移除 AngularJS 支持时，会自动发生迁移；也可在 panel 编辑器中手动触发；或者通过启用 [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/feature-toggles/?pg=blog&plcmt=body-txt) `autoMigrateOldPanels` 触发。对于后者，你需要保存改动，才能把新的插件 ID 持久化到 `dashboard.json` 中。
 
 自动迁移支持下表所示插件。每个目标插件也都内置于 Grafana，无需安装。
 
@@ -175,12 +175,12 @@ GRAFANA_TOKEN=glsa_aaaaaaaaaaa ./detect-angular-dashboards http://my-grafana.exa
 
 这种规模的弃用从来都不轻松。我们不得不与社区中许多优秀的插件告别，我们也知道对 Grafana 用户而言一定程度的干扰不可避免。
 
-然而前景是光明的。目录仍在扩展，出现了令人兴奋的新插件，例如 [variable panel](/grafana/plugins/volkovlabs-variable-panel/?pg=blog&plcmt=body-txt) 与 [funnel panel](/grafana/plugins/mckn-funnel-panel/?pg=blog&plcmt=body-txt)。我们的工具与平台已经演进，让插件更强大 —— 例如新的 [Scenes](/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text) 框架，以及用 [create-plugin 工具](/developers/plugin-tools/?pg=blog&plcmt=body-txt)简化插件的开发与维护。连使用插件都变得更简单，比如 Grafana Cloud 中[最近的改进](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#install-plugins-from-within-grafana)让你能直接在 Grafana 内管理插件生命周期。
+然而前景是光明的。目录仍在扩展，出现了令人兴奋的新插件，例如 [variable panel](https://grafana.com/grafana/plugins/volkovlabs-variable-panel/?pg=blog&plcmt=body-txt) 与 [funnel panel](https://grafana.com/grafana/plugins/mckn-funnel-panel/?pg=blog&plcmt=body-txt)。我们的工具与平台已经演进，让插件更强大 —— 例如新的 [Scenes](https://grafana.com/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=removal-of-angularjs-support-in-grafana-what-you-need-to-know&plcmt=in-text) 框架，以及用 [create-plugin 工具](https://grafana.com/developers/plugin-tools/?pg=blog&plcmt=body-txt)简化插件的开发与维护。连使用插件都变得更简单，比如 Grafana Cloud 中[最近的改进](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#install-plugins-from-within-grafana)让你能直接在 Grafana 内管理插件生命周期。
 
 所以再强调一遍：
 
 - 通过产品内警告与我们的工具，检查是否存在对 AngularJS 插件的依赖。
-- 查阅[指引](/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)，按需更新或迁移。
+- 查阅[指引](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)，按需更新或迁移。
 - 为 Grafana 11 默认移除 AngularJS 支持做好规划，避免意外。
 
 下图展示一次版本升级的判定路径：
@@ -226,7 +226,7 @@ GRAFANA_TOKEN=glsa_aaaaaaaaaaa ./detect-angular-dashboards http://my-grafana.exa
 
 > 💡 **译注**：几个要点。第一，`angular_support_enabled` 是**配置参数**（写在 `grafana.ini` 或环境变量里），而 `autoMigrateOldPanels` 是 **feature toggle**，两者机制不同：前者决定是否加载 Angular 插件，后者决定是否自动把旧 panel 换成新的。第二，文中说「配置不会丢失」是基于 `dashboard.json` 仍然保留旧插件 ID —— 只要重新打开 Angular 支持，旧配置就能复活；但这只在 Grafana 11 阶段成立，到 Grafana 12 开关被删掉后就没有回头路了。第三，AngularJS v1 与 Angular（2+）是两个完全不同的框架，Grafana 说的是前者。第四，迁移 Graph (old) 时不要机械地选 Time series：单值展示选 Stat、分类对比选 Bar chart、分布选 Histogram 才更贴合原意。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -27,7 +27,7 @@ IoT 安全的尴尬之处在于：设备出厂就带着一堆开放端口，而�
 
 ## 「安全是一个移动的目标」
 
-IoT Spy 是一个开源的 tcpdump 流式解决方案，用于采集和可视化 IoT 安全指标。在 ObservabilityCon 2021 上题为[「IoT spy：用 Telegraf、InfluxDB 和 Grafana 为智能设备做安全指标」](/go/observabilitycon/2021/security-metrics-smart-devices/?pg=blog&plcmt=in-text)的演讲中，Dr. X 分享了她这套开源方案里的 [Grafana](/oss/?pg=blog&plcmt=in-text) 仪表盘，如何让以全新方式可视化 IoT 安全指标成为可能。
+IoT Spy 是一个开源的 tcpdump 流式解决方案，用于采集和可视化 IoT 安全指标。在 ObservabilityCon 2021 上题为[「IoT spy：用 Telegraf、InfluxDB 和 Grafana 为智能设备做安全指标」](https://grafana.com/go/observabilitycon/2021/security-metrics-smart-devices/?pg=blog&plcmt=in-text)的演讲中，Dr. X 分享了她这套开源方案里的 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 仪表盘，如何让以全新方式可视化 IoT 安全指标成为可能。
 
 安全指标之所以难以度量，是因为它本质上是在试图度量未知。「安全是一个移动的目标，它还是一组属性。它不是我们系统里的某个单一特性，」Dr. X 说。
 
@@ -41,8 +41,7 @@ IoT Spy 是一个开源的 tcpdump 流式解决方案，用于采集和可视化
 
 下图是这条数据链路：
 
-{{< figure src="/images/posts/grafana/798-visualizing-iot-security-metrics-with-grafana-at-network-to-code/01-tig-flow.svg"
-    caption="IoT Spy 的 TIG 链路：tcpdump 抓包，Telegraf 解析并按 MAC 补齐设备元数据，InfluxDB 存时序指标，Grafana 出 CDF、直方图与透视表。" >}}
+![IoT Spy 的 TIG 链路：tcpdump 抓包，Telegraf 解析并按 MAC 补齐设备元数据，InfluxDB 存时序指标，Grafana 出 CDF、直方图与透视表。](/images/posts/grafana/798-visualizing-iot-security-metrics-with-grafana-at-network-to-code/01-tig-flow.svg)
 
 这些图表全部对齐到探索性数据分析框架——发现模式、提取重要变量、检测异常。
 
@@ -56,7 +55,7 @@ IoT Spy 是一个开源的 tcpdump 流式解决方案，用于采集和可视化
 
 展望未来，Network to Code 团队将聚焦于用 Z 分数展示相对均值的偏离程度，并把实现泛化为一个 Telegraf 插件——这一切都是为了让更多智能设备保持安全。Dr. X 说：「未来的工作会围绕用这些指标做更好的异常检测。」
 
-*想进一步了解 IoT Spy 项目，并查看 Dr. X 为监控联网设备安全而创建的所有 Grafana 仪表盘，请[观看完整场次](/go/observabilitycon/2021/security-metrics-smart-devices/?pg=visualizing-iot-security-metrics-with-grafana-at-network-to-code&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现已可点播观看。*
+*想进一步了解 IoT Spy 项目，并查看 Dr. X 为监控联网设备安全而创建的所有 Grafana 仪表盘，请[观看完整场次](https://grafana.com/go/observabilitycon/2021/security-metrics-smart-devices/?pg=visualizing-iot-security-metrics-with-grafana-at-network-to-code&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现已可点播观看。*
 
 ---
 

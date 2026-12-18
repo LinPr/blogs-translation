@@ -27,7 +27,7 @@
 
 ### **1. 采用 GitOps 工作流**
 
-- 把 Alloy pipeline 配置（`.alloy` 片段）存放在 [Git 仓库](/docs/writers-toolkit/write/tooling-and-workflows/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text#use-git)中
+- 把 Alloy pipeline 配置（`.alloy` 片段）存放在 [Git 仓库](https://grafana.com/docs/writers-toolkit/write/tooling-and-workflows/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text#use-git)中
 - 用 Terraform 在合并时把变更同步到 Fleet Management（例如通过 GitHub Actions 之类的 CI/CD 工具）
 - 在应用前于 CI 中校验 Alloy 语法（使用 Fleet Management 的检查器或本地工具）
 
@@ -46,7 +46,7 @@
 
 ### **3. 有效使用基于属性的定向（targeting）**
 
-- 用 `grafana_fleet_management_collector` 预先注册 collector，提前设置远端[属性](/docs/grafana-cloud/cost-management-and-billing/cost-attributions/labels/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text)
+- 用 `grafana_fleet_management_collector` 预先注册 collector，提前设置远端[属性](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/cost-attributions/labels/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text)
 - 定义表达力强的匹配器（例如：`"env=\"prod\" AND region=\"us-east\""`）
 - 把本地属性（在 Alloy 的 `remotecfg` 块中）与远端属性（通过 Terraform）结合使用，以获得灵活性
 
@@ -70,7 +70,7 @@
 ### **6. 扩展与维护**
 
 - 部署前预先注册 collector，实现无缝入驻
-- [与 Kubernetes 集成](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/configuration/config-other-methods/helm-terraform-config/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text)：用 Helm 部署 Alloy，用 Terraform 管理 fleet 资源
+- [与 Kubernetes 集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/configuration/config-other-methods/helm-terraform-config/?pg=fleet-management-and-terraform-use-cases-and-best-practices-for-managing-collectors-in-grafana-cloud&plcmt=in-text)：用 Helm 部署 Alloy，用 Terraform 管理 fleet 资源
 - 用 `terraform plan` 监控漂移；在 CI/CD 中自动 apply
 - 密钥处理：在 pipeline 中集成 HashiCorp Vault
 

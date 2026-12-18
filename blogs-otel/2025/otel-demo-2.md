@@ -20,7 +20,7 @@ Demo 可伸缩性：在扩展 Demo 场景的同时保持 Demo 易于在本地运
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
@@ -49,15 +49,15 @@ OpenTelemetry Demo 包含以下 CNCF 项目：
 
 本版本包含大量令人振奋的升级和变更。以下是亮点速览：
 
-- **引入 Flagd-ui**：自 1.9.0 版本以来最被怀念的功能回归了！你可以再次直接在 Demo 中管理 feature flag。详情见 [Feature Flags](/docs/demo/feature-flags/) 页面。
+- **引入 Flagd-ui**：自 1.9.0 版本以来最被怀念的功能回归了！你可以再次直接在 Demo 中管理 feature flag。详情见 [Feature Flags](https://opentelemetry.io/docs/demo/feature-flags/) 页面。
 - **引入 Image-provider**：自 1.10.0 版本起，我们引入了名为 Image Provider 的新服务，提供静态产品图片。该服务基于 NGINX，为每个产品返回图片，并演示如何使用 NGINX 原生 OpenTelemetry 模块对 NGINX 代理进行 OpenTelemetry 插桩。
 - **用 Valkey 替换 Redis**：自 1.11.0 版本起，我们用 Valkey 替换了 Redis 服务，把又一个 CNCF 项目引入 OTel Demo。
 - **构建参数移到 `.env` 文件**：如果你 fork 了 Demo 并使用自定义镜像，让 fork 与上游保持同步一直是件麻烦事。为简化操作，我们把大多数配置移到了 `.env` 文件。我们还添加了 `_DOCKERFILE` 环境变量，让你可以指定构建指令的位置。
 - **服务重命名**：如果你从 Demo 诞生起就在使用，大概已经习惯每个服务的冗长命名。在 2.0 中，我们精简了命名，从所有服务名中去掉了 `-service` 后缀。现在你看到的不再是 `ad-service`、`cart-service`、`checkout-service`，而是简单的 `Ad`、`Cart`、`Checkout`。
 - **用 .NET 重写 Accounting**：我们想在 Demo 中展示 OTel 的 .NET 自动插桩，又不想新增服务。由于 Accounting 服务原本用 Go 编写，而我们已有另一个 Go 服务，于是决定用 .NET 重写它。现在 Demo 中的 `Accounting` 和 `Cart` 服务分别演示了 .NET 应用的不同插桩方式。
-- **加入 exemplars**：`Cart` 服务现在为 `GetCart` 和 `AddItem` 操作记录 exemplars，支持 metrics 与 span 的关联。详见 [Cart 文档的 Exemplars 章节](/docs/demo/services/cart/#exemplars)。
-- **React Native 示例应用**：本版本最重大的新增之一是全新的 React Native 应用示例。它可构建为 Android 或 iOS 版本（目前仅支持本地运行）。运行和测试说明见 [React Native App 文档页](/docs/demo/services/react-native-app/)。
-- **消息 span 的 Span links**：遵循 OTel 关于始终关联生产者和消费者 span 的建议（[Messaging spans - Trace structure](/docs/specs/semconv/messaging/messaging-spans/#trace-structure)），Demo 现在演示了这一最佳实践。`Accounting` 和 `Fraud-Detection` 的消费者 span 与生产者 span（`Checkout/orders publish`）进行了关联。
+- **加入 exemplars**：`Cart` 服务现在为 `GetCart` 和 `AddItem` 操作记录 exemplars，支持 metrics 与 span 的关联。详见 [Cart 文档的 Exemplars 章节](https://opentelemetry.io/docs/demo/services/cart/#exemplars)。
+- **React Native 示例应用**：本版本最重大的新增之一是全新的 React Native 应用示例。它可构建为 Android 或 iOS 版本（目前仅支持本地运行）。运行和测试说明见 [React Native App 文档页](https://opentelemetry.io/docs/demo/services/react-native-app/)。
+- **消息 span 的 Span links**：遵循 OTel 关于始终关联生产者和消费者 span 的建议（[Messaging spans - Trace structure](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/#trace-structure)），Demo 现在演示了这一最佳实践。`Accounting` 和 `Fraud-Detection` 的消费者 span 与生产者 span（`Checkout/orders publish`）进行了关联。
 - **多架构构建**：为确保更多用户能在本地运行 Demo，我们引入了新的 `make` target 以支持多平台镜像构建（同时支持 `arm64` 和 `amd64` 架构）。
 - **配置 Dependabot**：我们之前在某些依赖上落后了，现在 Dependabot 已配置好，可自动保持 Demo 最新。
 

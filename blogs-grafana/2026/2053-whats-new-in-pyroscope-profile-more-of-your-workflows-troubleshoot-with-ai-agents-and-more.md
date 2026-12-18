@@ -35,8 +35,7 @@
 
 下图示意这条链路的四个环节，以及这一轮更新分别落在哪一端：
 
-{{< figure src="/images/posts/grafana/2053-whats-new-in-pyroscope-profile-more-of-your-workflows-troubleshoot-with-ai-agents-and-more/01-pipeline.svg"
-    caption="profile 从 SDK 上报到 Pyroscope 存储，再经由 Grafana UI 或 gcx 被读取；这一轮能力集中在采集侧（内存、Windows）与消费侧（gcx 命令、exemplars、Call Tree）。" >}}
+![profile 从 SDK 上报到 Pyroscope 存储，再经由 Grafana UI 或 gcx 被读取；这一轮能力集中在采集侧（内存、Windows）与消费侧（gcx 命令、exemplars、Call Tree）。](/images/posts/grafana/2053-whats-new-in-pyroscope-profile-more-of-your-workflows-troubleshoot-with-ai-agents-and-more/01-pipeline.svg)
 
 继续读下去了解这些最新更新。完整的近期变更列表见 [Pyroscope](https://grafana.com/docs/pyroscope/latest/release-notes/?pg=whats-new-in-pyroscope-profile-more-of-your-workflows-troubleshoot-with-ai-agents-and-more&plcmt=in-text) 与 [Profiles Drilldown](https://github.com/grafana/profiles-drilldown/releases) 的 release notes。
 
@@ -125,8 +124,7 @@ Using gcx with the play context, find which services used the most CPU over the 
 
 下图示意这条下钻路径：
 
-{{< figure src="/images/posts/grafana/2053-whats-new-in-pyroscope-profile-more-of-your-workflows-troubleshoot-with-ai-agents-and-more/02-drilldown.svg"
-    caption="聚合视图把同一时间范围内的所有实例合并，exemplars 保留了单个 profile 并按其取值排序，拿到 profile ID 后即可只查那一个 profile 的火焰图，或用 -o pprof 导出。" >}}
+![聚合视图把同一时间范围内的所有实例合并，exemplars 保留了单个 profile 并按其取值排序，拿到 profile ID 后即可只查那一个 profile 的火焰图，或用 -o pprof 导出。](/images/posts/grafana/2053-whats-new-in-pyroscope-profile-more-of-your-workflows-troubleshoot-with-ai-agents-and-more/02-drilldown.svg)
 
 `gcx profiles exemplars` 会列出最贵的单个 profile，你可以把其中一个的 profile ID 传给 `gcx profiles query`，只看那一个 profile 里最顶部的函数：
 

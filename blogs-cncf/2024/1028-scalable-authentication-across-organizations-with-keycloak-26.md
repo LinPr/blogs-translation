@@ -54,8 +54,7 @@ Keycloak 是安全产品，保持版本更新、并且让运维足够简单，�
 
 下图示意这条登录链路：
 
-{{< figure src="/images/posts/cncf/1028-scalable-authentication-across-organizations-with-keycloak-26/01-org-login-flow.svg"
-    caption="organizations 把「邮箱域名 → 组织 → 企业 IdP」固化成一条映射，Keycloak 作为中间方完成联邦认证，并把用户归属的组织信息带进令牌交给应用。" >}}
+![organizations 把「邮箱域名 → 组织 → 企业 IdP」固化成一条映射，Keycloak 作为中间方完成联邦认证，并把用户归属的组织信息带进令牌交给应用。](/images/posts/cncf/1028-scalable-authentication-across-organizations-with-keycloak-26/01-org-login-flow.svg)
 
 这让 Keycloak 上的 B2B（business-to-business）与 B2B2C（business-to-business-to-customer）场景大大简化，也让客户身份与访问管理（CIAM）和多租户成为可能。接入一个新组织只需几分钟，与该组织的用户数量无关。
 

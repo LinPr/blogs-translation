@@ -96,7 +96,7 @@ ORDER BY sortableSemVer(introduced_in) ASC;
 
 正因为它们是原语之上的别名，你可以用 `::` 语法从底层原语类型转型到具名地理类型：
 
-{{< figure src="/images/posts/clickhouse/blog-0844-state-of-geospatial-march-2026/01-flow.svg" caption="几何类型的三层结构：六个具名类型只是 Tuple/Array 的别名（不新增存储格式），Geometry 再用 Variant 把这些子类型收进同一列，所以转型是元数据层面的改名而非数据重编码。" >}}
+![几何类型的三层结构：六个具名类型只是 Tuple/Array 的别名（不新增存储格式），Geometry 再用 Variant 把这些子类型收进同一列，所以转型是元数据层面的改名而非数据重编码。](/images/posts/clickhouse/blog-0844-state-of-geospatial-march-2026/01-flow.svg)
 
 ```sql
 SELECT

@@ -20,15 +20,15 @@
 
 ---
 
-自我们发布日志聚合系统 [Loki](/oss/loki?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 以来，客户一直在问：能不能不只拿它存日志，也拿它存那些不那么频繁的事件？Loki 的强项确实在于易运维、能给高频日志自动打标签，但它开箱即可用于事件，这一点常被忽略。
+自我们发布日志聚合系统 [Loki](https://grafana.com/oss/loki?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 以来，客户一直在问：能不能不只拿它存日志，也拿它存那些不那么频繁的事件？Loki 的强项确实在于易运维、能给高频日志自动打标签，但它开箱即可用于事件，这一点常被忽略。
 
 不过在 Grafana 里一直缺一样东西：把 Loki 配成 annotations 的查询来源。注解（annotation）是 Grafana 里非常好用的功能，它允许你把任意类型的事件叠加到图表上，从而对系统获得更多洞察。比如，你可以把温室的窗户开合叠加到温度曲线上，把应用发布叠加到 Web 服务的错误率上，或者把家人进出叠加到智能家居的用电量上。
 
-在 [Grafana 6.4](/docs/guides/whats-new-in-v6-4/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 之前，Loki 的数据在 dashboard 上根本无处可见。现在你不只可以在 Logs 面板里可视化日志，还可以让 Loki 提供注解：要么把现有日志流里的数据直接叠成注解，要么把 Loki 当成一个承载其他有价值事件的轻量方案。这能帮你更好地理解系统行为。
+在 [Grafana 6.4](https://grafana.com/docs/guides/whats-new-in-v6-4/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 之前，Loki 的数据在 dashboard 上根本无处可见。现在你不只可以在 Logs 面板里可视化日志，还可以让 Loki 提供注解：要么把现有日志流里的数据直接叠成注解，要么把 Loki 当成一个承载其他有价值事件的轻量方案。这能帮你更好地理解系统行为。
 
 上手有两条路：如果事件本来就在你的日志流里，那就直接从现有日志中取；否则，你可以把事件作为一条新的日志流手动发进去。
 
-如果要用现有日志，你可以用 [LogQL](/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#querying-logs) 过滤日志，只留下相关事件。例如只筛出 panic 消息：
+如果要用现有日志，你可以用 [LogQL](https://grafana.com/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#querying-logs) 过滤日志，只留下相关事件。例如只筛出 panic 消息：
 
 ```
 {app=your-app} |= "panic"
@@ -42,13 +42,13 @@
 
 > 💡 **译注**：注解查询之所以能直接复用 LogQL，是因为 Loki 里「事件」并不需要特殊类型——它只是标签集合相同、写入频率很低的一条日志流。Grafana 执行注解查询时拿到的是一批带时间戳的结果，于是每条日志自然就成了时间轴上的一个点。这也解释了为什么下面的脚本只做一件事：往 `/api/prom/push` 塞一条带时间戳的日志。
 
-另一种做法是手动把事件发给 Loki。[Loki 的 API](/docs/loki/latest/api?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 支持用简单的 POST 加 JSON 负载提交事件，因此很容易与你已有的工具集成。
+另一种做法是手动把事件发给 Loki。[Loki 的 API](https://grafana.com/docs/loki/latest/api?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 支持用简单的 POST 加 JSON 负载提交事件，因此很容易与你已有的工具集成。
 
 下面就看看怎样通过手动生成事件，快速把 Loki 用起来做注解：
 
-**1. 如果本地还没有 Loki 实例，先跑一个。** 你可以按[这里](/docs/loki/latest/installation/local?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)的说明安装，也可以直接用现成的 [Docker 镜像](https://hub.docker.com/r/grafana/loki)。
+**1. 如果本地还没有 Loki 实例，先跑一个。** 你可以按[这里](https://grafana.com/docs/loki/latest/installation/local?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)的说明安装，也可以直接用现成的 [Docker 镜像](https://hub.docker.com/r/grafana/loki)。
 
-**2. 默认情况下 Loki 用 [Promtail agent](/docs/loki/latest/clients/promtail/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 抓取日志并给日志流打标签。** 本演示中我们用一个简单的 bash 脚本，从命令行手动把事件推给 Loki：
+**2. 默认情况下 Loki 用 [Promtail agent](https://grafana.com/docs/loki/latest/clients/promtail/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 抓取日志并给日志流打标签。** 本演示中我们用一个简单的 bash 脚本，从命令行手动把事件推给 Loki：
 
 - 创建脚本（该脚本假定 Loki 运行在本地 3100 端口）
 
@@ -74,11 +74,11 @@
   $ ./loki_push.sh "My message"
   ```
 
-**3. 如果还没配 Loki 数据源，先配上。** 参见[这里](/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#adding-the-data-source-to-grafana)的说明。
+**3. 如果还没配 Loki 数据源，先配上。** 参见[这里](https://grafana.com/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#adding-the-data-source-to-grafana)的说明。
 
-**4. 可以用 [Explore](/docs/features/explore/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 加查询 `{application="my-test-application",type="events"}`，确认消息已经进了 Loki。** 查询语言的更多内容见[文档](/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#querying-logs)。
+**4. 可以用 [Explore](https://grafana.com/docs/features/explore/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text) 加查询 `{application="my-test-application",type="events"}`，确认消息已经进了 Loki。** 查询语言的更多内容见[文档](https://grafana.com/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text#querying-logs)。
 
-**5. 创建一个带简单 Graph 面板的 dashboard。** 你可以用 [Test Data 数据源](/docs/features/datasources/testdata/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)的 random walk。
+**5. 创建一个带简单 Graph 面板的 dashboard。** 你可以用 [Test Data 数据源](https://grafana.com/docs/features/datasources/testdata/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)的 random walk。
 
 **6. 打开 dashboard settings。**
 
@@ -90,7 +90,7 @@
 
 下图是从「事件产生」到「图上出现标记」的完整链路：
 
-{{< figure src="/images/posts/grafana/275-new-in-grafana-6-4-loki-annotations/01-flow.svg" caption="事件先进 Loki 成为一条日志流，Annotation Query 再用同一套 LogQL 把它读出来，每条命中日志在图上一个标记；链路的关键只在中间那一步。" >}}
+![事件先进 Loki 成为一条日志流，Annotation Query 再用同一套 LogQL 把它读出来，每条命中日志在图上一个标记；链路的关键只在中间那一步。](/images/posts/grafana/275-new-in-grafana-6-4-loki-annotations/01-flow.svg)
 
 链路的关键只在中间那一步：注解查询把「日志行」重新解释成「带时间戳的事件」，之后的渲染和普通注解没有区别。
 
@@ -98,9 +98,9 @@
 
 希望这能帮你把 Loki 和 annotations 用起来。关于 Loki 以及如何在 Grafana dashboard 里使用注解，可以看各自的文档：
 
-[Annotations](/docs/reference/annotations/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)
+[Annotations](https://grafana.com/docs/reference/annotations/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)
 
-[Loki documentation](/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)
+[Loki documentation](https://grafana.com/docs/features/datasources/loki/?pg=new-in-grafana-6-4-loki-annotations&plcmt=in-text)
 
 ### 排错
 

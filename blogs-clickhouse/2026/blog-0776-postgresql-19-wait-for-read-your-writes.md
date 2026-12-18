@@ -133,7 +133,7 @@ WAIT FOR LSN '0/306EE20' WITH (TIMEOUT '100ms', NO_THROW);
 
 现在设想同一个会话正在等待 WAL 回放到某个特定 LSN。回放被它的快照卡在后面，而这个会话在回放到达它的目标之前不会释放快照。这就是提交信息里提到的***「自死锁」***。
 
-{{< figure src="/images/posts/clickhouse/blog-0776-postgresql-19-wait-for-read-your-writes/01-loop.svg" caption="自死锁的闭环：会话持快照 → 等回放 → 回放被该快照挡住 → 快照不释放，所以 WAIT FOR 必须不持快照地运行。" >}}
+![自死锁的闭环：会话持快照 → 等回放 → 回放被该快照挡住 → 快照不释放，所以 WAIT FOR 必须不持快照地运行。](/images/posts/clickhouse/blog-0776-postgresql-19-wait-for-read-your-writes/01-loop.svg)
 
 为避免这种情况，`WAIT FOR` 必须在完全不持快照的情况下运行。SQL 函数作为查询的一部分运行，因此总是持有快照，那条路从来就走不通。于是 `WAIT FOR` 被实现为一条在顶层无快照运行的 utility 命令，与 `VACUUM` 或 `CHECKPOINT` 同属一类。
 

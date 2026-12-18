@@ -48,8 +48,7 @@ kagent 建立在三个关键层上：**Tools、Agents 和 Framework**。
 
 下图示意这三层的依赖关系：
 
-{{< figure src="/images/posts/cncf/1185-kagent-bringing-agentic-ai-to-cloud-native/01-layers.svg"
-    caption="kagent 的三层结构：Framework 负责运行与声明式编排，Agents 负责规划与执行，Tools 落到底层的 Kubernetes / Prometheus / Istio / Argo 操作。" >}}
+![kagent 的三层结构：Framework 负责运行与声明式编排，Agents 负责规划与执行，Tools 落到底层的 Kubernetes / Prometheus / Istio / Argo 操作。](/images/posts/cncf/1185-kagent-bringing-agentic-ai-to-cloud-native/01-layers.svg)
 
 > 💡 **译注**：为什么 agent 框架要强调「Tools 可扩展」而不是「功能齐全」？因为云原生运维的动作天然是发散的——查 Pod 日志、查 Prometheus 指标、读 Istio 的 mTLS 配置、触发 Argo 的一次 rollback，每个动作对应一个 API、一套鉴权。如果把这些动作硬编码进产品，agent 能解决的问题就被产品路线图锁死了；把动作抽象成 tool 并把 tool 的接入方式开放（本例中是 MCP），agent 的能力上限就取决于社区往目录里放了多少 tool。这也是 kagent 强调「agent 目录」而不是「功能列表」的原因。
 

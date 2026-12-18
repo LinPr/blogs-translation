@@ -31,7 +31,7 @@
 
 ## Kubernetes 中的实现
 
-在 Kubernetes 中，[sidecar 容器](/docs/concepts/workloads/pods/sidecar-containers/)与主应用运行在同一个 Pod 内，从而可以通信并共享资源。
+在 Kubernetes 中，[sidecar 容器](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)与主应用运行在同一个 Pod 内，从而可以通信并共享资源。
 
 听起来这不就是在 Pod 里并排定义多个容器吗？确实如此，这也正是 Kubernetes v1.29.0 引入 sidecar 原生支持之前，sidecar 只能这么实现的原因。
 
@@ -48,11 +48,11 @@ initContainers:
         mountPath: /opt
 ```
 
-`spec.initContainers` 这个字段名可能让人困惑：想定义一个 sidecar 容器，为什么得往 `spec.initContainers` 数组里塞一条记录？`spec.initContainers` 是在主应用启动之前运行到完成的，属于一次性任务，而 sidecar 往往与主应用容器并行运行。正是带 `restartPolicy:Always` 的 `spec.initContainers`，把经典 [init container](/docs/concepts/workloads/pods/init-containers/) 与 Kubernetes 原生的 sidecar 容器区分开来，并确保它们始终保持运行。
+`spec.initContainers` 这个字段名可能让人困惑：想定义一个 sidecar 容器，为什么得往 `spec.initContainers` 数组里塞一条记录？`spec.initContainers` 是在主应用启动之前运行到完成的，属于一次性任务，而 sidecar 往往与主应用容器并行运行。正是带 `restartPolicy:Always` 的 `spec.initContainers`，把经典 [init container](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) 与 Kubernetes 原生的 sidecar 容器区分开来，并确保它们始终保持运行。
 
 下图对比这两者的差别：
 
-{{< figure src="/images/posts/kubernetes/628-multi-container-pods-overview/02-init-vs-sidecar.svg" caption="两者都写在 spec.initContainers 里，唯一区别是 restartPolicy：不写就是跑完即退出的 init container，写 Always 才是常驻的 sidecar。" >}}
+![两者都写在 spec.initContainers 里，唯一区别是 restartPolicy：不写就是跑完即退出的 init container，写 Always 才是常驻的 sidecar。](/images/posts/kubernetes/628-multi-container-pods-overview/02-init-vs-sidecar.svg)
 
 > 💡 **译注**：为什么 Kubernetes 要把 sidecar 塞进 `initContainers` 而不是新开一个字段？关键在于**启动顺序与退出顺序**。init container 天生具备「在主容器之前按顺序执行」的保证，复用它意味着 sidecar 一定先于应用就绪（比如日志收集器先起来，才不会漏掉应用的第一行日志）；而 `restartPolicy: Always` 又让它不会「跑完就退出」，并在主容器结束后被自动终止。代价是字段名和语义对不上，读 manifest 的人必须先看到 `restartPolicy` 才能判断这条到底是哪种容器——这也是这篇文章要专门解释这件事的原因。
 
@@ -78,7 +78,7 @@ sidecar 模式在很多场景下都有用，但除非用例确实站得住脚，
 
 下图是这四种模式的分工：
 
-{{< figure src="/images/posts/kubernetes/628-multi-container-pods-overview/01-patterns.svg" caption="同一个 Pod 内共享网络命名空间与卷，四种旁路容器分别承担初始化、出向代理、配置下发和协议转换。" >}}
+![同一个 Pod 内共享网络命名空间与卷，四种旁路容器分别承担初始化、出向代理、配置下发和协议转换。](/images/posts/kubernetes/628-multi-container-pods-overview/01-patterns.svg)
 
 ### Init container 模式
 

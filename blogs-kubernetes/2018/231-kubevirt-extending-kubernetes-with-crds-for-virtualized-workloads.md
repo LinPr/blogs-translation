@@ -23,7 +23,7 @@
 
 ## 什么是 KubeVirt？
 
-[KubeVirt](https://github.com/kubevirt/kubevirt) 是一个 Kubernetes addon，让用户可以把传统虚拟机工作负载与容器工作负载并排调度。借助 [Custom Resource Definitions](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）和其他 Kubernetes 特性，KubeVirt 无缝扩展既有的 Kubernetes 集群，提供一整套可用于管理虚拟机的虚拟化 API。
+[KubeVirt](https://github.com/kubevirt/kubevirt) 是一个 Kubernetes addon，让用户可以把传统虚拟机工作负载与容器工作负载并排调度。借助 [Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）和其他 Kubernetes 特性，KubeVirt 无缝扩展既有的 Kubernetes 集群，提供一整套可用于管理虚拟机的虚拟化 API。
 
 ## 为什么用 CRD 而不是 aggregated API server？
 
@@ -55,8 +55,7 @@
 
 这些 KubeVirt 对象（VMI、VM、VMIRS）中的每一个，都会在 KubeVirt 安装 manifest 提交到集群时作为 CRD 注册进 Kubernetes。通过把我们的 API 作为 CRD 注册给 Kubernetes，所有与管理 Kubernetes 集群相关的工具（比如 kubectl）都能访问 KubeVirt API，就像它们是原生 Kubernetes 对象一样。
 
-{{< figure src="/images/posts/kubernetes/231-kubevirt-extending-kubernetes-with-crds-for-virtualized-workloads/01-object-layers.svg"
-    caption="KubeVirt 的三层对象与核心 API 一一对齐：Pod↔VMI、ReplicaSet↔VMIRS、StatefulSet(size=1)↔VM，左下是最底层的一次性负载，越往上是越「像宠物」的控制器。" >}}
+![KubeVirt 的三层对象与核心 API 一一对齐：Pod↔VMI、ReplicaSet↔VMIRS、StatefulSet(size=1)↔VM，左下是最底层的一次性负载，越往上是越「像宠物」的控制器。](/images/posts/kubernetes/231-kubevirt-extending-kubernetes-with-crds-for-virtualized-workloads/01-object-layers.svg)
 
 ## 用于 API 校验的动态 Webhook
 
@@ -64,7 +63,7 @@ Kubernetes API server 的职责之一，是在允许对象持久化进 etcd 之�
 
 这个校验发生在称为准入控制（admission control）的过程中。直到不久前，若不修改代码并编译、部署一个全新的 Kubernetes API server，是无法扩展默认 Kubernetes 准入控制器的。这意味着，如果我们想在 KubeVirt 的 CRD 对象提交到集群时对它们执行准入控制，就得构建自己的 Kubernetes API server 版本，并说服用户改用那个版本。这对我们不是可行方案。
 
-借助最早在 Kubernetes 1.9 落地的 [Dynamic Admission Control](/docs/reference/access-authn-authz/extensible-admission-controllers/) 特性，我们现在有了一条路径：通过 [ValidatingAdmissionWebhook](/docs/reference/access-authn-authz/extensible-admission-controllers/#external-admission-webhooks) 对 KubeVirt API 执行自定义校验。这个特性允许 KubeVirt 在安装时动态向 Kubernetes 注册一个 HTTPS webhook。注册自定义 webhook 之后，所有与 KubeVirt API 对象相关的请求都会从 Kubernetes API server 转发到我们的 HTTPS 端点做校验。如果我们的端点因任何原因拒绝请求，对象就不会被持久化进 etcd，客户端会收到我们给出的拒绝原因。
+借助最早在 Kubernetes 1.9 落地的 [Dynamic Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/) 特性，我们现在有了一条路径：通过 [ValidatingAdmissionWebhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#external-admission-webhooks) 对 KubeVirt API 执行自定义校验。这个特性允许 KubeVirt 在安装时动态向 Kubernetes 注册一个 HTTPS webhook。注册自定义 webhook 之后，所有与 KubeVirt API 对象相关的请求都会从 Kubernetes API server 转发到我们的 HTTPS 端点做校验。如果我们的端点因任何原因拒绝请求，对象就不会被持久化进 etcd，客户端会收到我们给出的拒绝原因。
 
 例如，如果有人提交了一个格式错误的 VirtualMachine 对象，他会收到一个指出问题所在的错误：
 
@@ -77,7 +76,7 @@ Error from server: error when creating "my-vm.yaml": admission webhook "virtualm
 
 ## CRD 的 OpenAPIv3 校验
 
-除了 validating webhook，KubeVirt 还使用了在向集群注册 CRD 时提供 [OpenAPIv3 校验 schema](/docs/tasks/access-kubernetes-API/extend-api-custom-resource-definitions/#advanced-topics) 的能力。虽然 OpenAPIv3 schema 无法表达校验 webhook 所提供的某些更高级的校验检查，但它确实能强制执行简单的校验，比如必填字段、最大/最小值长度，以及验证值的格式是否匹配某个正则表达式字符串。
+除了 validating webhook，KubeVirt 还使用了在向集群注册 CRD 时提供 [OpenAPIv3 校验 schema](https://kubernetes.io/docs/tasks/access-kubernetes-API/extend-api-custom-resource-definitions/#advanced-topics) 的能力。虽然 OpenAPIv3 schema 无法表达校验 webhook 所提供的某些更高级的校验检查，但它确实能强制执行简单的校验，比如必填字段、最大/最小值长度，以及验证值的格式是否匹配某个正则表达式字符串。
 
 ## 用于「类 PodPreset」行为的动态 Webhook
 
@@ -109,14 +108,13 @@ API 里有两个 GroupName 稍有不便，因为这意味着服务 KubeVirt 子�
 
 注意第一个请求用的是 **kubevirt.io**，第二个请求用的是 **subresource.kubevirt.io**。我们不喜欢这样，但这就是我们把 CRD 与无状态 aggregated API server 组合起来支持子资源的方式。
 
-{{< figure src="/images/posts/kubernetes/231-kubevirt-extending-kubernetes-with-crds-for-virtualized-workloads/02-api-paths.svg"
-    caption="KubeVirt 的两条 API 路径：资源请求经 CRD 与准入 webhook 最终写入 etcd；VNC / console / SPICE 子资源请求由一个无状态的 aggregated API server 承接，不碰 etcd，因此需要第二个 GroupName。" >}}
+![KubeVirt 的两条 API 路径：资源请求经 CRD 与准入 webhook 最终写入 etcd；VNC / console / SPICE 子资源请求由一个无状态的 aggregated API server 承接，不碰 etcd，因此需要第二个 GroupName。](/images/posts/kubernetes/231-kubevirt-extending-kubernetes-with-crds-for-virtualized-workloads/02-api-paths.svg)
 
 值得一提的是，Kubernetes 1.10 增加了一种非常基础的 CRD 子资源支持形式，即 `/status` 和 `/scale` 子资源。这种支持无助于我们交付想要子资源的那些虚拟化特性。不过已经有人在讨论，在未来某个 Kubernetes 版本中把自定义 CRD 子资源以 webhook 的形式暴露出来。如果这个功能落地，我们会很乐意放弃无状态 aggregated API server 这个变通方案，转而使用子资源 webhook 特性。
 
 ## CRD 的 Finalizer
 
-[CRD finalizer](/docs/tasks/access-kubernetes-API/extend-api-custom-resource-definitions/#advanced-topics) 是一个让我们提供删除前钩子（pre-delete hook）的特性，用来在允许 CRD 对象从持久化存储中移除之前执行一些动作。在 KubeVirt 中，我们用 finalizer 来保证虚拟机已完全终止，然后才允许对应的 VMI 对象从 etcd 中移除。
+[CRD finalizer](https://kubernetes.io/docs/tasks/access-kubernetes-API/extend-api-custom-resource-definitions/#advanced-topics) 是一个让我们提供删除前钩子（pre-delete hook）的特性，用来在允许 CRD 对象从持久化存储中移除之前执行一些动作。在 KubeVirt 中，我们用 finalizer 来保证虚拟机已完全终止，然后才允许对应的 VMI 对象从 etcd 中移除。
 
 ## CRD 的 API 版本管理
 

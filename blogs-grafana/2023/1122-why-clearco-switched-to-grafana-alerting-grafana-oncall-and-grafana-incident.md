@@ -24,9 +24,9 @@ Clearco 的可观测性团队在 2022 年遇到一个尴尬问题：告警系统
 
 「作为一家成长中的技术公司，故障在行业里太常见了，」Clearco 的 Senior Infrastructure Engineer Paul Shahid 说，他属于可观测性团队。「事故应该被尽早发现，而且要用我们可衡量的东西去发现，因为它会直接影响客户。」
 
-对 Clearco 来说，答案是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。这家公司此前已经在用 Grafana 做 dashboard，但他们意识到 Grafana Cloud 的 [Incident Response and Management（IRM）套件](/irm/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)——包含 [Grafana Alerting](/products/alerting/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)、[Grafana OnCall](/products/oncall/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 和 [Grafana Incident](/products/incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)——还能给告警与事故管理提供一条新路径。Shahid 和他的团队推动了这次迁移，让 Clearco 从 2022 年夏末起成为最早使用 [IRM 套件](/irm/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 客户之一。六个月后，整个 40 人的工程团队都已登录 Grafana Cloud，其中约 50% 在用 Alerting、OnCall 和 metrics 等功能。
+对 Clearco 来说，答案是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。这家公司此前已经在用 Grafana 做 dashboard，但他们意识到 Grafana Cloud 的 [Incident Response and Management（IRM）套件](https://grafana.com/irm/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)——包含 [Grafana Alerting](https://grafana.com/products/alerting/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)、[Grafana OnCall](https://grafana.com/products/oncall/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 和 [Grafana Incident](https://grafana.com/products/incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)——还能给告警与事故管理提供一条新路径。Shahid 和他的团队推动了这次迁移，让 Clearco 从 2022 年夏末起成为最早使用 [IRM 套件](https://grafana.com/irm/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 客户之一。六个月后，整个 40 人的工程团队都已登录 Grafana Cloud，其中约 50% 在用 Alerting、OnCall 和 metrics 等功能。
 
-在 ObservabilityCON 2022 的演讲[《用 Grafana Alerting、OnCall 和 Incident 简化事故响应》](/go/observabilitycon/2022/incident-response-made-easier-with-grafana-alerting-oncall-and-incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)（现已可点播观看）中，Clearco 分享了团队到目前为止使用 Grafana Cloud IRM 套件取得的成果。我们想了解更多关于这次切换的细节，于是和 Shahid 聊了他的决策过程以及这些 IRM 工具带来的收益。以下是对话中的一些亮点。
+在 ObservabilityCON 2022 的演讲[《用 Grafana Alerting、OnCall 和 Incident 简化事故响应》](https://grafana.com/go/observabilitycon/2022/incident-response-made-easier-with-grafana-alerting-oncall-and-incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text)（现已可点播观看）中，Clearco 分享了团队到目前为止使用 Grafana Cloud IRM 套件取得的成果。我们想了解更多关于这次切换的细节，于是和 Shahid 聊了他的决策过程以及这些 IRM 工具带来的收益。以下是对话中的一些亮点。
 
 *为篇幅与清晰度考虑，本访谈经过编辑。*
 
@@ -34,7 +34,7 @@ Clearco 的可观测性团队在 2022 年遇到一个尴尬问题：告警系统
 
 ### 你在 2022 年 3 月加入 Clearco。当时公司的可观测性处于什么状态？
 
-公司在用 [Grafana 的开源仪表盘平台](/oss/grafana?pg=blog&plcmt=body-txt)，但没有用它做告警。当时我们和 Grafana Labs 还处在早期沟通阶段，我被交付的任务是：确认 Grafana 是不是对的工具，或者找出替代方案。我研究得越深，就越觉得「对，绝对是」。Grafana 做得非常出色——尤其是在 [Grafana Incident](/docs/grafana-cloud/incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 和 [Grafana OnCall](/docs/oncall/latest/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 上——它能把你需要的信息集中到一个地方。
+公司在用 [Grafana 的开源仪表盘平台](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)，但没有用它做告警。当时我们和 Grafana Labs 还处在早期沟通阶段，我被交付的任务是：确认 Grafana 是不是对的工具，或者找出替代方案。我研究得越深，就越觉得「对，绝对是」。Grafana 做得非常出色——尤其是在 [Grafana Incident](https://grafana.com/docs/grafana-cloud/incident/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 和 [Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident&plcmt=in-text) 上——它能把你需要的信息集中到一个地方。
 
 ### 为什么决定迁到 Grafana Cloud？
 
@@ -54,12 +54,11 @@ Clearco 的可观测性团队在 2022 年遇到一个尴尬问题：告警系统
 
 下图是 Clearco 描述的响应链路：
 
-{{< figure src="/images/posts/grafana/1122-why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident/01-incident-flow.svg"
-    caption="Clearco 的事故响应链路：Alerting 判定规则、OnCall 按值班表分派、Incident 自动开好 Slack 频道与 Google Meet，并同步生成 postmortem 模板。" >}}
+![Clearco 的事故响应链路：Alerting 判定规则、OnCall 按值班表分派、Incident 自动开好 Slack 频道与 Google Meet，并同步生成 postmortem 模板。](/images/posts/grafana/1122-why-clearco-switched-to-grafana-alerting-grafana-oncall-and-grafana-incident/01-incident-flow.svg)
 
 关键点在于每一步都是系统自动搭好的，值班工程师不需要在高压下临时决定「该拉谁、在哪儿聊、怎么记录」。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboards 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboards 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

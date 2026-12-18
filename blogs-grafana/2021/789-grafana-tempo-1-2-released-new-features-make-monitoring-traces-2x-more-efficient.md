@@ -21,19 +21,19 @@
 
 ---
 
-Grafana Tempo 1.2 发布了！除其他内容之外，我们很自豪地带来第一个支持搜索的版本，以及有史以来性能最好的 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text)。此外还有几处小的破坏性变更，请务必查看下文。
+Grafana Tempo 1.2 发布了！除其他内容之外，我们很自豪地带来第一个支持搜索的版本，以及有史以来性能最好的 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)。此外还有几处小的破坏性变更，请务必查看下文。
 
 如果你想要**全部**细节，随时可以看 [v1.2 changelog](https://github.com/grafana/tempo/releases/tag/v1.2.0)；如果那太多了，本文会覆盖所有重点条目。
 
-你也可以收看我们在 ObservabilityCON 2021 上专门讲追踪、Tempo 以及最新产品 [Grafana Enterprise Traces](/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text) 的[专场](/go/observabilitycon/2021/tracing/?pg=blog&plcmt=in-text)。
+你也可以收看我们在 ObservabilityCON 2021 上专门讲追踪、Tempo 以及最新产品 [Grafana Enterprise Traces](https://grafana.com/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text) 的[专场](https://grafana.com/go/observabilitycon/2021/tracing/?pg=blog&plcmt=in-text)。
 
 ## Grafana Tempo 1.2 的新特性
 
 ### 近期 trace 搜索（Recent traces search）
 
-近期 trace 搜索让 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 用户可以在 Tempo 中搜索那些仍留在 ingester 里的 trace。这个时长默认至少 15 分钟，但可以通过 [ingester 配置块](/docs/tempo/latest/configuration/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#ingester)里的 `complete_block_timeout` 修改。搜索目前围绕 tag、时长、服务和 span 名称的基本过滤来设计。一定要试试！
+近期 trace 搜索让 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 用户可以在 Tempo 中搜索那些仍留在 ingester 里的 trace。这个时长默认至少 15 分钟，但可以通过 [ingester 配置块](https://grafana.com/docs/tempo/latest/configuration/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#ingester)里的 `complete_block_timeout` 修改。搜索目前围绕 tag、时长、服务和 span 名称的基本过滤来设计。一定要试试！
 
-Tempo 中的搜索和 [Grafana](/grafana/?pg=blog&plcmt=in-text) 中的搜索仍被视为实验性功能，需要设置 feature flag。请查阅[文档](/docs/tempo/latest/getting-started/tempo-in-grafana/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#tempo-search)了解如何在这两个应用中启用。它确实会带来资源开销，但开启了搜索的 v1.2 实际上比 v1.1 性能更好（见下文）。
+Tempo 中的搜索和 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=in-text) 中的搜索仍被视为实验性功能，需要设置 feature flag。请查阅[文档](https://grafana.com/docs/tempo/latest/getting-started/tempo-in-grafana/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#tempo-search)了解如何在这两个应用中启用。它确实会带来资源开销，但开启了搜索的 v1.2 实际上比 v1.1 性能更好（见下文）。
 
 这个版本是通往完整后端搜索的垫脚石，而完整后端搜索正是团队当前的优先事项。通过先聚焦近期 trace，团队得以试验 trace 格式和其他为让 trace 查询高效快速而设计的数据结构。我们很期待在不久的将来交付下一步！
 
@@ -43,10 +43,9 @@ Tempo 中的搜索和 [Grafana](/grafana/?pg=blog&plcmt=in-text) 中的搜索仍
 
 Tempo 1.2 还带来一种新的运行模式，我们称之为可扩展单二进制。在 v1.2 之前，Tempo 可以以单二进制运行，也可以作为一组彼此独立的分布式组件运行：
 
-[可扩展单二进制](/docs/tempo/latest/operations/deployment/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#scalable-single-binary) 允许横向扩展一个包含全部组件的单二进制。这些组件的行为仍与完全分布式部署时一致（即每个 distributor 都向每个 ingester 推送），但由于打包成一个二进制，运维负担可以降低。
+[可扩展单二进制](https://grafana.com/docs/tempo/latest/operations/deployment/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#scalable-single-binary) 允许横向扩展一个包含全部组件的单二进制。这些组件的行为仍与完全分布式部署时一致（即每个 distributor 都向每个 ingester 推送），但由于打包成一个二进制，运维负担可以降低。
 
-{{< figure src="/images/posts/grafana/789-grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient/01-scalable-single-binary.svg"
-    caption="可扩展单二进制：每个实例都装着全套组件，实例之间通过共享的 ring 协同；distributor 仍向所有 ingester 广播（与分布式一致），只是部署单元从十几个缩成一个。" >}}
+![可扩展单二进制：每个实例都装着全套组件，实例之间通过共享的 ring 协同；distributor 仍向所有 ingester 广播（与分布式一致），只是部署单元从十几个缩成一个。](/images/posts/grafana/789-grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient/01-scalable-single-binary.svg)
 
 这种部署方式不具备完全分布式部署那样的灵活性，也没有那么紧凑的故障域。不过，对于正试图从单二进制过渡到高可用配置的工程师来说，它提供了一个不错的中间态。
 
@@ -66,7 +65,7 @@ Tempo 1.2 里有一串不算短的次要破坏性变更。对普通运维者／�
 
 - 如 Tempo v1.1 时公告的那样，对 v0 和 v1 block 的支持已被移除。详情参见 [v1.1 changelog](https://github.com/grafana/tempo/releases/tag/v1.1.0)。
 - Querier API 做了[小幅调整](https://github.com/grafana/tempo/pull/1007)。滚动升级期间，在所有 query 与 query frontend 都升级到最新版本之前，会存在读不可用的情况。
-- API 改进：把 informational 端点合并进了 [status 端点](/docs/tempo/latest/api_docs/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#status)。
+- API 改进：把 informational 端点合并进了 [status 端点](https://grafana.com/docs/tempo/latest/api_docs/?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text#status)。
 - 指标 `ingester_bytes_metric_total` 由 [PR 979](https://github.com/grafana/tempo/pull/979) 改名为 `ingester_bytes_received_total`。
 - 指标 `cortex_runtime_config_last_reload_successful` 由 [PR 945](https://github.com/grafana/tempo/pull/945) 改名为 `tempo_runtime_config_last_reload_successful`。
 - `tempo-cli` 的 flag `--storage.trace.maintenance-cycle` 由 [PR 897](https://github.com/grafana/tempo/pull/897) 改名为 `--storage.trace.blocklist_poll`。
@@ -77,7 +76,7 @@ Tempo 1.2 里有一串不算短的次要破坏性变更。对普通运维者／�
 
 如果你对更多 Tempo 消息或搜索进展感兴趣，欢迎来 Grafana 公共 Slack 频道 #tempo，在[论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-1-2-released-new-features-make-monitoring-traces-2x-more-efficient&plcmt=in-text)提问，在 [Twitter](https://twitter.com/actually_chores) 上找我们，或参加我们的[月度社区电话会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时候见！
 
-*上手 Tempo 最简单的方式是 Grafana Cloud，[我们的免费额度现在包含 50GB trace](/products/cloud/?pg=blog&plcmt=in-text)，以及 50GB 日志和 10K series 指标。你可以在[这里免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 Tempo 最简单的方式是 Grafana Cloud，[我们的免费额度现在包含 50GB trace](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，以及 50GB 日志和 10K series 指标。你可以在[这里免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ---
 

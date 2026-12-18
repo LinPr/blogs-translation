@@ -23,7 +23,7 @@
 
 Grafana Labs 完全投身于 OpenTelemetry，在我们的开源项目与产品中内建兼容性，同时积极参与 OTel 社区。
 
-过去一年里，我们在 OpenTelemetry 上的两个主要关注点是[与 Prometheus 的互操作性](/blog/2023/07/20/a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)和[插桩 SDK](/docs/grafana-cloud/monitor-applications/application-observability/setup/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。我们还在 OTel Collector 中贡献了对 Prometheus native histogram 的支持。事实上，Grafana Labs 是唯一一家同时在这两个项目中都是主要贡献者的公司（Prometheus 第一大企业贡献者，OTel 前十大贡献者）。
+过去一年里，我们在 OpenTelemetry 上的两个主要关注点是[与 Prometheus 的互操作性](https://grafana.com/blog/2023/07/20/a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)和[插桩 SDK](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。我们还在 OTel Collector 中贡献了对 Prometheus native histogram 的支持。事实上，Grafana Labs 是唯一一家同时在这两个项目中都是主要贡献者的公司（Prometheus 第一大企业贡献者，OTel 前十大贡献者）。
 
 下面是我们基于常见问题、高频讨论话题以及自身经验整理出的 OpenTelemetry 最佳实践汇编。希望你能在其中找到一些在整个实施过程中值得留意的技巧与提示。
 
@@ -33,7 +33,7 @@ Grafana Labs 完全投身于 OpenTelemetry，在我们的开源项目与产品�
 
 自动插桩被设计为覆盖尽可能多的使用场景，所以它不会总是提供专门的信息（例如你自研的专有 IP 或业务代码）。如果你拿不准，就从自动插桩开始；如果发现有缺失，再考虑在细节不足的地方补充手动插桩，并把不需要的部分去掉。
 
-你可以进一步了解 [Grafana 面向 .NET 的自动插桩](/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-.net-optimized-for-application-observability/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)与 [Grafana 面向 Java 的自动插桩](/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-java-optimized-for-application-observability/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
+你可以进一步了解 [Grafana 面向 .NET 的自动插桩](https://grafana.com/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-.net-optimized-for-application-observability/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)与 [Grafana 面向 Java 的自动插桩](https://grafana.com/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-java-optimized-for-application-observability/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
 
 ## 先初始化 OpenTelemetry
 
@@ -73,7 +73,7 @@ OpenTelemetry [语义约定](https://github.com/open-telemetry/semantic-conventi
 
 *TL;DR：对指标、日志、trace 的用例要有策略、也要务实，生成正确的遥测类型来回答问题。*
 
-确保你能够无缝地关联这些数据，这样无论数据存在哪个后端，你都能跳到正确的数据。例如，在你插桩的应用日志中记录 traceID，并充分利用元数据。更多策略请读[这篇文章](/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)！
+确保你能够无缝地关联这些数据，这样无论数据存在哪个后端，你都能跳到正确的数据。例如，在你插桩的应用日志中记录 traceID，并充分利用元数据。更多策略请读[这篇文章](https://grafana.com/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)！
 
 ## OpenTelemetry 批处理
 
@@ -87,7 +87,7 @@ OpenTelemetry [语义约定](https://github.com/open-telemetry/semantic-conventi
 
 *TL;DR：找到适合你用例的采样策略。*
 
-采样很可能是个好主意，但这取决于你的用例。虽然 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 完全有能力存储全保真的 trace 数据，但到某个点时它可能成为成本问题，或根据吞吐量成为摄取量问题。
+采样很可能是个好主意，但这取决于你的用例。虽然 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 完全有能力存储全保真的 trace 数据，但到某个点时它可能成为成本问题，或根据吞吐量成为摄取量问题。
 
 对你来说最佳的采样策略取决于系统的具体需求。可能需要考虑的因素包括：正在产生的数据量、系统的性能要求，以及遥测消费方的具体需求。没有一刀切的解决方案，你需要做实验来找到最适合自己的策略。
 
@@ -103,7 +103,7 @@ OpenTelemetry [语义约定](https://github.com/open-telemetry/semantic-conventi
 - 排查问题可能更困难，因为问题的完整上下文可能不可得
 - 实施与管理可能较难，因为需要仔细考虑系统的具体需求
 
-在许多情况下，带远程控制的 head sampling 配合概率式 tail sampling 已能覆盖大多数用例。不同策略请读我们的[《trace 采样入门》](/blog/2022/05/11/an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
+在许多情况下，带远程控制的 head sampling 配合概率式 tail sampling 已能覆盖大多数用例。不同策略请读我们的[《trace 采样入门》](https://grafana.com/blog/2022/05/11/an-introduction-to-trace-sampling-with-grafana-tempo-and-grafana-agent/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
 
 ## Span 事件
 
@@ -127,11 +127,11 @@ Baggage 使用 HTTP header 在 span 之间传播键值对，适用于那些更�
 
 Span 指标让你基于 span 数据的聚合进行查询、分析并构建自定义可视化，形式是随时间变化的请求速率、错误率与时长（RED 指标）。
 
-在全托管的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 平台中，span 指标与 service graph 指标可以从你摄取的 trace 自动生成。这与 OpenTelemetry 通过这些 connector 提供的能力相同，你当然也可以在 Collector 侧实现生成，或按偏好使用 Flow 模式的 Grafana Agent。这不重要 —— 重要的是 span 指标必须在某个地方被生成出来！
+在全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 平台中，span 指标与 service graph 指标可以从你摄取的 trace 自动生成。这与 OpenTelemetry 通过这些 connector 提供的能力相同，你当然也可以在 Collector 侧实现生成，或按偏好使用 Flow 模式的 Grafana Agent。这不重要 —— 重要的是 span 指标必须在某个地方被生成出来！
 
 你可以在 GitHub 上进一步了解如何配置 Collector 中的 [span metrics connector](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/connector/spanmetricsconnector/README.md)与 [service graph connector](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/connector/servicegraphconnector/README.md)。
 
-你也可以参考我们的文档，了解 [metrics generator](/docs/tempo/latest/metrics-generator/service_graphs/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text#how-they-work)与 [span 指标](/docs/tempo/latest/metrics-generator/span_metrics/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的生成在 Grafana Cloud 中如何工作。还可以看看我们关于[用 Grafana Tempo 生成即时 RED 指标](/blog/2023/12/07/traces-to-metrics-ad-hoc-red-metrics-in-grafana-tempo-with-aggregate-by/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的文章。
+你也可以参考我们的文档，了解 [metrics generator](https://grafana.com/docs/tempo/latest/metrics-generator/service_graphs/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text#how-they-work)与 [span 指标](https://grafana.com/docs/tempo/latest/metrics-generator/span_metrics/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的生成在 Grafana Cloud 中如何工作。还可以看看我们关于[用 Grafana Tempo 生成即时 RED 指标](https://grafana.com/blog/2023/12/07/traces-to-metrics-ad-hoc-red-metrics-in-grafana-tempo-with-aggregate-by/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的文章。
 
 > ### 生成 RED 指标的几种选择
 >
@@ -153,11 +153,11 @@ Span 指标让你基于 span 数据的聚合进行查询、分析并构建自定
 
 OpenTelemetry Collector 通用架构图
 
-如果你对 Collector 仍有疑问，请看看我们最近的文章[《你需要 OpenTelemetry Collector 吗？》](/blog/2023/11/21/do-you-need-an-opentelemetry-collector/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
+如果你对 Collector 仍有疑问，请看看我们最近的文章[《你需要 OpenTelemetry Collector 吗？》](https://grafana.com/blog/2023/11/21/do-you-need-an-opentelemetry-collector/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
 
 ### OpenTelemetry Collector 的部署架构
 
-在决定生产架构时需要考虑很多因素。想了解不同的部署选项，请参考我们关于[用例](/docs/grafana-cloud/monitor-applications/application-observability/setup/architecture/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的文档。
+在决定生产架构时需要考虑很多因素。想了解不同的部署选项，请参考我们关于[用例](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/architecture/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)的文档。
 
 ## 使用 exporter
 
@@ -173,15 +173,15 @@ OpenTelemetry Collector 通用架构图
 
 ## 用 Grafana Cloud 充分释放你的 OpenTelemetry 数据价值
 
-Grafana Cloud 是开始高效地可视化、查询并关联 OpenTelemetry 数据的最省事方式。通过启用[Application Observability](/blog/2023/11/14/announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text) —— 它兼容 OpenTelemetry 与 Prometheus —— 你将拥有一套与 OpenTelemetry 数据原生集成的预置 Grafana dashboard。开箱即用的 dashboard 固然好，但有时你可能想自己动手。下面只是一个示例，展示如何基于你的 OpenTelemetry trace 与 span 指标构建自定义 dashboard。
+Grafana Cloud 是开始高效地可视化、查询并关联 OpenTelemetry 数据的最省事方式。通过启用[Application Observability](https://grafana.com/blog/2023/11/14/announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text) —— 它兼容 OpenTelemetry 与 Prometheus —— 你将拥有一套与 OpenTelemetry 数据原生集成的预置 Grafana dashboard。开箱即用的 dashboard 固然好，但有时你可能想自己动手。下面只是一个示例，展示如何基于你的 OpenTelemetry trace 与 span 指标构建自定义 dashboard。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-如果你在使用 Grafana Cloud，还可以跳出固有思维，把 OpenTelemetry 数据与其他特性结合起来。例如，用 [Grafana Machine Learning](/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)来发现你的应用是否在按日期、时段或季节性预期值之外出现了请求异常增长，这不是很棒吗？
+如果你在使用 Grafana Cloud，还可以跳出固有思维，把 OpenTelemetry 数据与其他特性结合起来。例如，用 [Grafana Machine Learning](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)来发现你的应用是否在按日期、时段或季节性预期值之外出现了请求异常增长，这不是很棒吗？
 
-想进一步了解 OpenTelemetry 与 Grafana Cloud，请阅读我们的[文档](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
+想进一步了解 OpenTelemetry 与 Grafana Cloud，请阅读我们的[文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 下图把上面这些建议串成一条数据通路的层次模型：
 
@@ -212,7 +212,7 @@ Grafana Cloud 是开始高效地可视化、查询并关联 OpenTelemetry 数据
 
 > 💡 **译注**：head sampling 与 tail sampling 的分界点决定了采样的「可观测代价」。head sampling 在 trace 出生时就决定去留，此时 Collector 还没见过这条 trace，因此被丢弃的部分连指标都不会留下；tail sampling 则在 Collector 里等整条 trace 收齐后再判断，所以 span metrics connector 有机会在丢弃前先统计一遍 —— 这就是文中强调「靠 collector 本地生成指标仍能反映采样前全貌」的原因。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

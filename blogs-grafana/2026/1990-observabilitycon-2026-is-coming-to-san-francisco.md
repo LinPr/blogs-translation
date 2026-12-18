@@ -17,7 +17,7 @@
 
 ## 导读
 
-ObservabilityCON 2026 将前往旧金山，即便金门大桥上雾气弥漫，可观测性的未来也从未如此清晰。欢迎参加我们的[旗舰可观测性大会](/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)——2026 年 10 月 19 日至 21 日，地点在 Pier 27，届时社区将聚集在这座科技震中，共同穿越快速演进的 AI 时代。（全文分 3 个小节展开。）
+ObservabilityCON 2026 将前往旧金山，即便金门大桥上雾气弥漫，可观测性的未来也从未如此清晰。欢迎参加我们的[旗舰可观测性大会](https://grafana.com/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)——2026 年 10 月 19 日至 21 日，地点在 Pier 27，届时社区将聚集在这座科技震中，共同穿越快速演进的 AI 时代。（全文分 3 个小节展开。）
 
 ---
 
@@ -29,13 +29,13 @@ ObservabilityCON 2026 将前往旧金山，即便金门大桥上雾气弥漫，�
 - 围绕 AI 可观测性、数字体验监控等主题的动手 workshop 与技术深度讲解。
 - 大量社交机会，与数百位可观测性同好建立联系。
 
-完整的 [ObservabilityCON 2026](/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text) 议程将于 7 月公布，敬请期待更多细节。
+完整的 [ObservabilityCON 2026](https://grafana.com/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text) 议程将于 7 月公布，敬请期待更多细节。
 
 ## 如何注册
 
-注册尚未开放，但你现在就可以[登记早期访问](/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)，从而第一时间获得门票与折扣价格的信息。有限量的 5 折门票，所以你要在售罄之前锁定名额。
+注册尚未开放，但你现在就可以[登记早期访问](https://grafana.com/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)，从而第一时间获得门票与折扣价格的信息。有限量的 5 折门票，所以你要在售罄之前锁定名额。
 
-[我要 ObservabilityCON 门票 5 折！](/events/observabilitycon/?pg=blog&plcmt=body-txt)
+[我要 ObservabilityCON 门票 5 折！](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt)
 
 ## 演讲与赞助机会
 
@@ -51,20 +51,20 @@ ObservabilityCON 2026 演讲者的[演讲征集（CFP）](https://pretalx.com/ob
 
 别担心：我们会把 ObservabilityCON 带到世界各地。
 
-[ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text) 今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。这个为期一天的活动包含技术深度讲解、动手 AI 演示，以及一个 Ask the Experts 展台。
+[ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text) 今年秋天将前往四座城市：圣保罗、伦敦、马德里与班加罗尔。这个为期一天的活动包含技术深度讲解、动手 AI 演示，以及一个 Ask the Experts 展台。
 
 以下是今年各站的日期：
 
-- [圣保罗](/events/observabilitycon-on-the-road/sao-paulo?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 4 日（葡萄牙语演讲）
-- [伦敦](/events/observabilitycon-on-the-road/london?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 5 日
-- [马德里](/events/observabilitycon-on-the-road/madrid?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 24 日（西班牙语演讲）
-- [班加罗尔](/events/observabilitycon-on-the-road/bengaluru?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：12 月 8 日
+- [圣保罗](https://grafana.com/events/observabilitycon-on-the-road/sao-paulo?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 4 日（葡萄牙语演讲）
+- [伦敦](https://grafana.com/events/observabilitycon-on-the-road/london?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 5 日
+- [马德里](https://grafana.com/events/observabilitycon-on-the-road/madrid?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：11 月 24 日（西班牙语演讲）
+- [班加罗尔](https://grafana.com/events/observabilitycon-on-the-road/bengaluru?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)：12 月 8 日
 
 另外，我们很快还会把更多城市加入名单！
 
-预览 AI 驱动的方案、深化你的可观测性专业能力、推动更大的业务影响，并与 Grafana Labs 专家面对面交流。[找到你的场次](/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)并登记早期访问。
+预览 AI 驱动的方案、深化你的可观测性专业能力、推动更大的业务影响，并与 Grafana Labs 专家面对面交流。[找到你的场次](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)并登记早期访问。
 
-*ObservabilityCON 2026 的倒计时已经正式开始了！* *[今天就来登记](/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)* *，这样我们就能把所有最新消息都通知到你。*
+*ObservabilityCON 2026 的倒计时已经正式开始了！* *[今天就来登记](https://grafana.com/events/observabilitycon/?pg=observabilitycon-2026-is-coming-to-san-francisco&plcmt=in-text)* *，这样我们就能把所有最新消息都通知到你。*
 
 下图示意今年主会场与巡回站的日程分布：
 

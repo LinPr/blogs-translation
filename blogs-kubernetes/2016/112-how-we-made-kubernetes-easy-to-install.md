@@ -32,13 +32,13 @@
 
 我们很早就意识到，用户**供给**机器的方式极其多样。
 
-他们使用各种各样的公有云、私有云、裸金属，甚至树莓派，而且几乎总有自己的偏好工具来自动化机器供给：Terraform 或 CloudFormation、Chef、Puppet 或 Ansible，甚至是裸金属的 PXE 启动。于是我们做了一个重要决定：**kubeadm 不做机器供给**。它唯一的假设是，用户手上已有一些[运行 Linux 的计算机](/docs/getting-started-guides/kubeadm/#prerequisites)。
+他们使用各种各样的公有云、私有云、裸金属，甚至树莓派，而且几乎总有自己的偏好工具来自动化机器供给：Terraform 或 CloudFormation、Chef、Puppet 或 Ansible，甚至是裸金属的 PXE 启动。于是我们做了一个重要决定：**kubeadm 不做机器供给**。它唯一的假设是，用户手上已有一些[运行 Linux 的计算机](https://kubernetes.io/docs/getting-started-guides/kubeadm/#prerequisites)。
 
 另一个重要约束是，我们不想只是再造一个「从外部把各个部件戳到位、从而配置 Kubernetes」的工具。外面已经有很多这类外部项目，但我们想要更高的目标：我们选择真正去改进 Kubernetes 核心本身，让它更容易安装。幸运的是，实现这一点所需的许多基础工作已经有人开始了。
 
 我们意识到，如果我们能让 Kubernetes 的手工安装简单到极致，那么用户用任何工具把它自动化，都应该是显而易见的事。
 
-于是，[kubeadm](/docs/getting-started-guides/kubeadm/) 登场了。它没有任何基础设施依赖，满足上面的要求。它易于使用，也应该易于自动化。它仍处于 **alpha** 阶段，但工作方式是这样的：
+于是，[kubeadm](https://kubernetes.io/docs/getting-started-guides/kubeadm/) 登场了。它没有任何基础设施依赖，满足上面的要求。它易于使用，也应该易于自动化。它仍处于 **alpha** 阶段，但工作方式是这样的：
 
 - 你安装 Docker，以及适用于你的发行版的官方 Kubernetes 软件包。
 - 选择一台 master 主机，运行 `kubeadm init`。
@@ -46,17 +46,17 @@
 - 在每一台被选为 worker 节点的主机上，运行上面那条 `kubeadm join [...]` 命令。
 - 安装一个 pod 网络。[Weave Net](https://github.com/weaveworks/weave-kube) 在这里是个很好的起点，只需用 `kubectl apply -f <https://git.io/weave-kube>` 安装。
 
-Presto！你就有了一个能工作的 Kubernetes 集群！[今天就来试试 kubeadm](/docs/getting-started-guides/kubeadm/)。
+Presto！你就有了一个能工作的 Kubernetes 集群！[今天就来试试 kubeadm](https://kubernetes.io/docs/getting-started-guides/kubeadm/)。
 
 上面这条链路的分工可以画成这样：
 
-{{< figure src="/images/posts/kubernetes/112-how-we-made-kubernetes-easy-to-install/01-flow.svg" caption="kubeadm 明确不碰 provisioning：机器从哪来由你已有的工具（Terraform、Ansible、PXE 等）决定；它只负责在既有 Linux 机器上 bootstrap 控制面与节点，并把 add-on 收敛成一条 kubectl apply。" >}}
+![kubeadm 明确不碰 provisioning：机器从哪来由你已有的工具（Terraform、Ansible、PXE 等）决定；它只负责在既有 Linux 机器上 bootstrap 控制面与节点，并把 add-on 收敛成一条 kubectl apply。](/images/posts/kubernetes/112-how-we-made-kubernetes-easy-to-install/01-flow.svg)
 
 > 💡 **译注**：为什么 kubeadm 宁可不做机器供给？因为供给这一层的抽象成本极高——不同云的 API 完全不同，裸金属甚至连 API 都没有，而幂等、重试、回滚这些语义在每家环境里表现都不同。一旦 kubeadm 试图覆盖供给，它就必须维护 N 套云适配器，任何一套出问题都会让「装不上」的责任落到它头上。把边界划在「已有 Linux 机器」这个共同的收敛点上，kubeadm 就只需要面对一个同构的输入，这也是它后来能和 Cluster API、各云厂商的托管方案并存而不冲突的原因。
 
 想看作视频演示，可以看这里：
 
-按 [kubeadm 入门指南](/docs/getting-started-guides/kubeadm/) 自己试一次，并请在 [GitHub 上给我们反馈](https://github.com/kubernetes/kubernetes/issues/new)，记得提到 **@kubernetes/sig-cluster-lifecycle**！
+按 [kubeadm 入门指南](https://kubernetes.io/docs/getting-started-guides/kubeadm/) 自己试一次，并请在 [GitHub 上给我们反馈](https://github.com/kubernetes/kubernetes/issues/new)，记得提到 **@kubernetes/sig-cluster-lifecycle**！
 
 最后，我想向 SIG-cluster-lifecycle 中的许多人致以巨大的谢意，没有他们这一切不可能实现。这里我只提几位：
 
@@ -71,7 +71,7 @@ Presto！你就有了一个能工作的 Kubernetes 集群！[今天就来试试 
 
 这真是一项出色的跨公司、跨时区成就，参与者是一群可爱的人。SIG-cluster-lifecycle 还有很多工作要做，如果你对这些挑战感兴趣，欢迎加入我们的 SIG。期待与大家协作！
 
-- 今天就用 [kubeadm](/docs/getting-started-guides/kubeadm/) 安装 Kubernetes
+- 今天就用 [kubeadm](https://kubernetes.io/docs/getting-started-guides/kubeadm/) 安装 Kubernetes
 - 在 [GitHub](https://github.com/kubernetes/kubernetes) 上参与 Kubernetes 项目
 - 在 [Stack Overflow](http://stackoverflow.com/questions/tagged/kubernetes) 上提问（或回答问题）
 - 在 [Slack](http://slack.k8s.io/) 上与社区交流

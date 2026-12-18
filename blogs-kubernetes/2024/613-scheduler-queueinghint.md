@@ -22,9 +22,9 @@
 
 ---
 
-Kubernetes [调度器](/docs/concepts/scheduling-eviction/kube-scheduler/)是选择新 Pod 在哪些节点上运行的核心组件。调度器**逐个**处理这些新 Pod。因此集群越大，调度器的吞吐就越重要。
+Kubernetes [调度器](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)是选择新 Pod 在哪些节点上运行的核心组件。调度器**逐个**处理这些新 Pod。因此集群越大，调度器的吞吐就越重要。
 
-多年来，Kubernetes SIG Scheduling 通过多项增强提升了调度器的吞吐。这篇博客介绍 Kubernetes v1.32 中调度器的一项重大改进：一个名为 *QueueingHint* 的[调度上下文元素](/docs/concepts/scheduling-eviction/scheduling-framework/#extension-points)。本文提供调度器的背景知识，并解释 QueueingHint 如何提升调度吞吐。
+多年来，Kubernetes SIG Scheduling 通过多项增强提升了调度器的吞吐。这篇博客介绍 Kubernetes v1.32 中调度器的一项重大改进：一个名为 *QueueingHint* 的[调度上下文元素](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/#extension-points)。本文提供调度器的背景知识，并解释 QueueingHint 如何提升调度吞吐。
 
 ## 调度队列
 
@@ -36,16 +36,15 @@ Kubernetes [调度器](/docs/concepts/scheduling-eviction/kube-scheduler/)是选
 - **BackoffQ**：存放可以重试、但仍在等待退避期结束的 Pod。退避时长取决于调度器对该 Pod 执行失败调度尝试的次数。
 - **Unschedulable Pod Pool**：存放调度器因以下原因之一暂不尝试调度的 Pod：
   - 调度器此前尝试过但无法调度这些 Pod。自那次尝试以来，集群没有发生可能让这些 Pod 变得可调度的变化。
-  - 这些 Pod 被 PreEnqueue 插件阻止进入调度周期，例如它们带有[调度门控（scheduling gate）](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/#configuring-pod-schedulinggates)，被调度门控插件挡下。
+  - 这些 Pod 被 PreEnqueue 插件阻止进入调度周期，例如它们带有[调度门控（scheduling gate）](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/#configuring-pod-schedulinggates)，被调度门控插件挡下。
 
-{{< figure src="/images/posts/kubernetes/613-scheduler-queueinghint/01-scheduling-queue.svg"
-    caption="调度队列的三个组成部分：ActiveQ 是调度周期的入口，BackoffQ 是等待退避的重试队列，Unschedulable Pod Pool 则收容「当前没有希望」的 Pod。" >}}
+![调度队列的三个组成部分：ActiveQ 是调度周期的入口，BackoffQ 是等待退避的重试队列，Unschedulable Pod Pool 则收容「当前没有希望」的 Pod。](/images/posts/kubernetes/613-scheduler-queueinghint/01-scheduling-queue.svg)
 
 ## 调度框架与插件
 
-Kubernetes 调度器是按照 Kubernetes [调度框架](/docs/concepts/scheduling-eviction/scheduling-framework/)实现的。
+Kubernetes 调度器是按照 Kubernetes [调度框架](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)实现的。
 
-并且，所有调度特性都以插件形式实现（例如 [Pod 亲和性](/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity) 就实现在 `InterPodAffinity` 插件里）。
+并且，所有调度特性都以插件形式实现（例如 [Pod 亲和性](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity) 就实现在 `InterPodAffinity` 插件里）。
 
 调度器按称为*周期*（cycle）的阶段处理待调度的 Pod，如下所示：
 
@@ -78,8 +77,7 @@ Kubernetes 调度器是按照 Kubernetes [调度框架](/docs/concepts/schedulin
 
 下图示意 `pod-a` 的完整流转——从被拒绝，到被 QueueingHint 精确地拉回队列：
 
-{{< figure src="/images/posts/kubernetes/613-scheduler-queueinghint/02-queueinghint.svg"
-    caption="pod-a 被 InterPodAffinity 拒绝后进入 Unschedulable Pod Pool；只有当 InterPodAffinity 的 QueueingHint 判定某个 Pod 标签更新确实能解决它的失败时，它才被移回 ActiveQ / BackoffQ。" >}}
+![pod-a 被 InterPodAffinity 拒绝后进入 Unschedulable Pod Pool；只有当 InterPodAffinity 的 QueueingHint 判定某个 Pod 标签更新确实能解决它的失败时，它才被移回 ActiveQ / BackoffQ。](/images/posts/kubernetes/613-scheduler-queueinghint/02-queueinghint.svg)
 
 `pod-a` 进入 Unschedulable Pod Pool。调度队列会记录是哪个插件造成了该 Pod 的调度失败。对 `pod-a` 来说，调度队列记录的是 `InterPodAffinity` 插件拒绝了该 Pod。
 

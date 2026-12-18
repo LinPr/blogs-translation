@@ -37,7 +37,7 @@ Pod failure policy 扩展了 backoff limit 机制，通过以下方式帮你降�
 - 让你能够在发生不可重试的 Pod 失败时立即让 Job 失败。
 - 允许你在不增大 `backoffLimit` 字段的前提下忽略可重试错误。
 
-例如，你可以用 Pod failure policy 在更便宜的 spot 机器上运行工作负载，只需忽略由[节点优雅关机](/docs/concepts/cluster-administration/node-shutdown/#graceful-node-shutdown)导致的 Pod 失败。
+例如，你可以用 Pod failure policy 在更便宜的 spot 机器上运行工作负载，只需忽略由[节点优雅关机](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/#graceful-node-shutdown)导致的 Pod 失败。
 
 该策略允许你根据失败 Pod 中容器的退出码或 Pod condition，区分可重试与不可重试的 Pod 失败。
 
@@ -54,7 +54,7 @@ Pod failure policy 扩展了 backoff limit 机制，通过以下方式帮你降�
 
 - `Ignore`：不把该失败计入 `backoffLimit` 或 `backoffLimitPerIndex`。
 - `FailJob`：让整个 Job 失败并终止所有正在运行的 Pod。
-- `FailIndex`：让失败 Pod 对应的 index 失败。该动作需与 [Backoff limit per index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 特性配合。
+- `FailIndex`：让失败 Pod 对应的 index 失败。该动作需与 [Backoff limit per index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 特性配合。
 - `Count`：把该失败计入 `backoffLimit` 或 `backoffLimitPerIndex`。这是默认行为。
 
 当运行中的 Job 出现 Pod 失败时，Kubernetes 会按指定顺序把失败 Pod 的状态与 Pod failure policy 规则列表逐一匹配，并对第一条命中的规则执行相应动作。
@@ -65,15 +65,15 @@ Pod failure policy 扩展了 backoff limit 机制，通过以下方式帮你降�
 
 为了能让 Pod failure policy 的规则匹配由 Kubernetes 主动发起的中断所导致的失败，该特性引入了 `DisruptionTarget` Pod condition。
 
-对于任何因可重试的[中断场景](/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions)而失败的 Pod，无论它是否由 Job 控制器管理，Kubernetes 都会添加这个 condition。`DisruptionTarget` condition 会带上以下与这些中断场景相对应的原因之一：
+对于任何因可重试的[中断场景](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions)而失败的 Pod，无论它是否由 Job 控制器管理，Kubernetes 都会添加这个 condition。`DisruptionTarget` condition 会带上以下与这些中断场景相对应的原因之一：
 
-- `PreemptionByKubeScheduler`：`kube-scheduler` 为了给优先级更高的新 Pod 腾位置而进行的[抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/)。
-- `DeletionByTaintManager`：Pod 即将被 `kube-controller-manager` 删除，原因是它不容忍某个 `NoExecute` [污点](/docs/concepts/scheduling-eviction/taint-and-toleration/)。
-- `EvictionByEvictionAPI`：Pod 即将因[由 API 发起的驱逐](/docs/concepts/scheduling-eviction/api-eviction/)而被删除。
-- `DeletionByPodGC`：Pod 绑定的节点已不存在，即将被 [Pod 垃圾回收](/docs/concepts/workloads/pods/pod-termination/#pod-garbage-collection)删除。
-- `TerminationByKubelet`：Pod 被 [节点优雅关机](/docs/concepts/cluster-administration/node-shutdown/#graceful-node-shutdown)、[节点压力驱逐](/docs/concepts/scheduling-eviction/node-pressure-eviction/)或针对[系统关键 Pod](/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/)的抢占所终止。
+- `PreemptionByKubeScheduler`：`kube-scheduler` 为了给优先级更高的新 Pod 腾位置而进行的[抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)。
+- `DeletionByTaintManager`：Pod 即将被 `kube-controller-manager` 删除，原因是它不容忍某个 `NoExecute` [污点](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)。
+- `EvictionByEvictionAPI`：Pod 即将因[由 API 发起的驱逐](https://kubernetes.io/docs/concepts/scheduling-eviction/api-eviction/)而被删除。
+- `DeletionByPodGC`：Pod 绑定的节点已不存在，即将被 [Pod 垃圾回收](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/#pod-garbage-collection)删除。
+- `TerminationByKubelet`：Pod 被 [节点优雅关机](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/#graceful-node-shutdown)、[节点压力驱逐](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)或针对[系统关键 Pod](https://kubernetes.io/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods/)的抢占所终止。
 
-在所有其他中断场景中，例如因超出 [Pod 容器限制](/docs/concepts/configuration/manage-resources-containers/)而被驱逐，Pod 不会获得 `DisruptionTarget` condition，因为这类中断很可能是由 Pod 自身引起的，重试后还会再次发生。
+在所有其他中断场景中，例如因超出 [Pod 容器限制](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)而被驱逐，Pod 不会获得 `DisruptionTarget` condition，因为这类中断很可能是由 Pod 自身引起的，重试后还会再次发生。
 
 > 💡 **译注**：这条例外的取舍很关键——如果 Pod 因为自身 OOM 或超限被驱逐也打上 `DisruptionTarget`，那么配上 `Ignore` 动作后这类失败会被无限忽略，Job 永远跑不完。所以 `DisruptionTarget` 只标注「外部原因、换台机器大概就能过」的中断，把「自身原因」留在 `backoffLimit` 的计数里。
 
@@ -105,16 +105,15 @@ podFailurePolicy:
 
 下图是规则评估的推进顺序：
 
-{{< figure src="/images/posts/kubernetes/598-kubernetes-1-31-pod-failure-policy-for-jobs-goes-ga/01-rule-evaluation.svg"
-    caption="Pod failure policy 的规则是有序列表：Pod 失败后从第一条规则开始匹配，第一条命中的规则决定动作，后续规则不再评估，所以把 Ignore 放在 Count 之前还是之后会直接改变 Job 的成败。" >}}
+![Pod failure policy 的规则是有序列表：Pod 失败后从第一条规则开始匹配，第一条命中的规则决定动作，后续规则不再评估，所以把 Ignore 放在 Count 之前还是之后会直接改变 Job 的成败。](/images/posts/kubernetes/598-kubernetes-1-31-pod-failure-policy-for-jobs-goes-ga/01-rule-evaluation.svg)
 
 ## 进一步了解
 
 - 想要动手实践 Pod failure policy，见
-  [Handling retriable and non-retriable pod failures with Pod failure policy](/docs/tasks/job/pod-failure-policy/)
-- 阅读 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 与
-  [Backoff limit per index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 的文档
-- 阅读 [Pod disruption conditions](/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions) 的文档
+  [Handling retriable and non-retriable pod failures with Pod failure policy](https://kubernetes.io/docs/tasks/job/pod-failure-policy/)
+- 阅读 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 与
+  [Backoff limit per index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 的文档
+- 阅读 [Pod disruption conditions](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions) 的文档
 - 阅读 [Pod failure policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures) 的 KEP
 
 ## 相关工作

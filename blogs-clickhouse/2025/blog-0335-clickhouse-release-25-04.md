@@ -87,7 +87,7 @@ Peak memory usage: 3.80 MiB.
 同一个查询。同一张表。同一台机器。
 我们唯一改的是什么？ClickHouse **什么时候**去读数据。
 
-{{< figure src="/images/posts/clickhouse/blog-0335-clickhouse-release-25-04/01-flow.svg" caption="惰性物化把一次全列扫描拆成两步：先只读排序键定位 Top N 行，再按行号回读这几行的其余列。" >}}
+![惰性物化把一次全列扫描拆成两步：先只读排序键定位 Top N 行，再按行号回读这几行的其余列。](/images/posts/clickhouse/blog-0335-clickhouse-release-25-04/01-flow.svg)
 
 Tom Schreiber 最近写了一篇博文 [ClickHouse gets lazier (and faster): Introducing lazy materialization](https://clickhouse.com/blog/clickhouse-gets-lazier-and-faster-introducing-lazy-materialization)，详细讲解了这个特性。
 

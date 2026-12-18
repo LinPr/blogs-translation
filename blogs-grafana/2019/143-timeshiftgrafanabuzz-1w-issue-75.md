@@ -40,7 +40,7 @@
 
 [**Western Digital 在云上做 HDD 仿真：250 万 HPC 任务、4 万个 EC2 Spot 实例**](https://aws.amazon.com/blogs/aws/western-digital-hdd-simulation-at-cloud-scale-2-5-million-hpc-tasks-40k-ec2-spot-instances/)：这篇文章里有大量 Grafana 图表和 dashboard，讲的是 Western Digital 如何在 AWS 上搭起一个云规模的 HPC 集群，并用它来仿真下一代 HDD 磁头设计中的关键要素。
 
-[**把 Grafana 接到 Azure Log Analytics**](https://www.ciraltos.com/connect-grafana-to-azure-log-analytics/)：这是「用 [Azure Monitor 数据源插件](/plugins/grafana-azure-monitor-datasource?pg=timeshiftgrafanabuzz-1w-issue-75&plcmt=in-text)连接 Azure Log Analytics」系列的第一篇，后续一篇会讲如何在 Grafana 里建 dashboard 并查询数据。
+[**把 Grafana 接到 Azure Log Analytics**](https://www.ciraltos.com/connect-grafana-to-azure-log-analytics/)：这是「用 [Azure Monitor 数据源插件](https://grafana.com/plugins/grafana-azure-monitor-datasource?pg=timeshiftgrafanabuzz-1w-issue-75&plcmt=in-text)连接 Azure Log Analytics」系列的第一篇，后续一篇会讲如何在 Grafana 里建 dashboard 并查询数据。
 
 [**用 Prometheus 和 Grafana 监控 Java 应用（第一部分）**](http://blog.klocwork.com/open-source/monitoring-java-applications-prometheus-grafana-part-1/)：一份用 Prometheus 和 Grafana 监控 Java 应用的逐步指南。第一部分讲如何在 Prometheus 中采集和存储指标，第二部分会深入讲 Grafana 配置和第一个 dashboard 的搭建。
 
@@ -100,7 +100,7 @@
 
 2019 年你想在这里看到什么内容？发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_75&pg=timeshiftgrafanabuzz-1w-issue-75&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_75&pg=timeshiftgrafanabuzz-1w-issue-75&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_75&pg=timeshiftgrafanabuzz-1w-issue-75&plcmt=in-text)。
 
 ## 总结
 

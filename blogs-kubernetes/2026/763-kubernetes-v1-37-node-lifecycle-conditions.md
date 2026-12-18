@@ -22,9 +22,9 @@ Kubernetes 描述 Node 状态的信号很多——Ready 条件、taint、Pod 状
 
 ---
 
-Kubernetes 有很多种方式描述一台 Node 上正在发生什么。Readiness、taint、Pod 状态、label、annotation，以及厂商专属 API，各自暴露了其中一部分。缺的是一种共享的、由 Kubernetes 自己拥有的方式，用来声明某台 Node 正在 [drain](/docs/tasks/administer-cluster/safely-drain-node/)、正在维护，或正在执行 [Graceful Node Shutdown](/docs/concepts/cluster-administration/node-shutdown/)。
+Kubernetes 有很多种方式描述一台 Node 上正在发生什么。Readiness、taint、Pod 状态、label、annotation，以及厂商专属 API，各自暴露了其中一部分。缺的是一种共享的、由 Kubernetes 自己拥有的方式，用来声明某台 Node 正在 [drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)、正在维护，或正在执行 [Graceful Node Shutdown](https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/)。
 
-Kubernetes v1.37 引入了 5 个 well-known 的 [Node 条件](/docs/reference/node/node-status/#condition)，用来提供这种描述：
+Kubernetes v1.37 引入了 5 个 well-known 的 [Node 条件](https://kubernetes.io/docs/reference/node/node-status/#condition)，用来提供这种描述：
 
 - `DrainInProgress`
 - `Drained`
@@ -79,7 +79,7 @@ v1.37 把这些名字保留为 well-known 的 `NodeConditionType` 常量，并�
 
 例如，维护自动化可以在一个未来的维护窗口被排定时设置 `MaintenancePlanned`，在开始动工时设置 `MaintenanceInProgress`。drain 自动化可以在开始驱逐 Pod 时设置 `DrainInProgress`，在管理员选定的 drain 标准被满足后设置 `Drained`。`GracefulNodeShutdownInProgress` 则用来报告该 Node 上 Graceful Node Shutdown 正在进行。
 
-推荐的模式是：用生命周期条件**报告状态**，而生命周期操作本身交给其他机制管理。继续使用 Kubernetes 现有的机制——如 [`kubectl cordon`](/docs/reference/kubectl/generated/kubectl_cordon/)、[`kubectl drain`](/docs/tasks/administer-cluster/safely-drain-node/)、[taints](/docs/concepts/scheduling-eviction/taint-and-toleration/)，以及工作负载专属的控制手段——去改变调度或驱逐行为。生命周期条件的作用，是让这些工作的状态对人、仪表盘、告警和愿意消费该信号的自动化可见。
+推荐的模式是：用生命周期条件**报告状态**，而生命周期操作本身交给其他机制管理。继续使用 Kubernetes 现有的机制——如 [`kubectl cordon`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cordon/)、[`kubectl drain`](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)、[taints](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)，以及工作负载专属的控制手段——去改变调度或驱逐行为。生命周期条件的作用，是让这些工作的状态对人、仪表盘、告警和愿意消费该信号的自动化可见。
 
 设置条件时，在生命周期状态活跃期间使用 `True`。当状态不再活跃时，把条件设为 `False`，或直接移除它。使用稳定的 `reason` 值和清晰的 `message`，让人和自动化都能理解条件为什么变化。集群管理员还应当决定每个生命周期条件归哪个组件所有，以避免写入冲突。
 
@@ -99,7 +99,7 @@ Node 生命周期会影响集群里的多个组件。`kubelet`、node lifecycle 
 
 下图对比了两代信号在「谁掌握事实」上的差别：
 
-{{< figure src="/images/posts/kubernetes/763-kubernetes-v1-37-node-lifecycle-conditions/01-signal-compare.svg" caption="左侧是 v1.37 之前的状态：调度器、DaemonSet 控制器、Job 控制器、存储 operator 各自从 readiness、taint、Pod 状态反推 Node 正在发生什么，结论可能互相冲突；右侧是生命周期条件把事实写在 Node 上，多个消费者读同一份声明。" >}}
+![左侧是 v1.37 之前的状态：调度器、DaemonSet 控制器、Job 控制器、存储 operator 各自从 readiness、taint、Pod 状态反推 Node 正在发生什么，结论可能互相冲突；右侧是生命周期条件把事实写在 Node 上，多个消费者读同一份声明。](/images/posts/kubernetes/763-kubernetes-v1-37-node-lifecycle-conditions/01-signal-compare.svg)
 
 ## 面向生命周期感知的 Kubernetes 的基础
 

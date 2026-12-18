@@ -32,8 +32,7 @@
 
 下图示意授权模型为解决规模问题而走过的路径：
 
-{{< figure src="/images/posts/cncf/709-when-do-you-need-attributes-in-fine-grained-authorization/01-model-evolution.svg"
-    caption="RBAC 因角色爆炸催生 ABAC；ABAC 在需要精确到单个资源时同样爆炸，于是催生以关系图为中心的 ReBAC；最终属性作为「条件与状态」的补位者回到同一份策略里。" >}}
+![RBAC 因角色爆炸催生 ABAC；ABAC 在需要精确到单个资源时同样爆炸，于是催生以关系图为中心的 ReBAC；最终属性作为「条件与状态」的补位者回到同一份策略里。](/images/posts/cncf/709-when-do-you-need-attributes-in-fine-grained-authorization/01-model-evolution.svg)
 
 ## 关系可以帮忙
 
@@ -75,8 +74,7 @@
 
 下图对比两类模型各自擅长的判定：
 
-{{< figure src="/images/posts/cncf/709-when-do-you-need-attributes-in-fine-grained-authorization/02-relationship-vs-attributes.svg"
-    caption="关系负责「结构」——谁和谁有关系、权限如何沿层级传递；属性负责「状态与条件」——全局开关、数值表达式、时间地点设备。硬要把后者塞进关系，就得造出合成关系。" >}}
+![关系负责「结构」——谁和谁有关系、权限如何沿层级传递；属性负责「状态与条件」——全局开关、数值表达式、时间地点设备。硬要把后者塞进关系，就得造出合成关系。](/images/posts/cncf/709-when-do-you-need-attributes-in-fine-grained-authorization/02-relationship-vs-attributes.svg)
 
 ## 把属性与关系合在一起
 

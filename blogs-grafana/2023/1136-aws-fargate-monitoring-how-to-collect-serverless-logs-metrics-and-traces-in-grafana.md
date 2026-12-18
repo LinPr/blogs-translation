@@ -45,19 +45,19 @@ Grafana 帮你监控应用、容器，以及支撑这一切的短生命周期 Fa
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/grafana/1136-aws-fargate-monitoring-how-to-collect-serverless-logs-metrics-and-traces-in-grafana/01-fargate-pipeline.svg" caption="Fargate 监控的数据链路：Agent 以 sidecar 形式与业务容器同处一个 task，采集三类信号后写入 Grafana Cloud 的各后端，再由 Grafana 统一查询。" >}}
+![Fargate 监控的数据链路：Agent 以 sidecar 形式与业务容器同处一个 task，采集三类信号后写入 Grafana Cloud 的各后端，再由 Grafana 统一查询。](/images/posts/grafana/1136-aws-fargate-monitoring-how-to-collect-serverless-logs-metrics-and-traces-in-grafana/01-fargate-pipeline.svg)
 
 > 💡 **译注**：为什么一定要 sidecar，而不能像 EC2 那样在宿主机上装一个 Agent？因为 Fargate 是「一个 task 一个隔离边界」，你既拿不到宿主机，也无法保证 task 被调度到哪台机器上；只有把采集器放进 task 定义里，它才会跟着业务容器一起被调度、一起被销毁，采集生命周期与业务生命周期严格对齐。这也是 Fargate 上做 sidecar 采集会比 DaemonSet 模式更贵的原因——每个 task 都要多跑一个容器。
 
 ## 如何开始
 
-第一步，在 Grafana Cloud 上开一个账号，这样才能可视化你的 Fargate 数据。（已有账号可跳过；没有的话可以[在这里免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+第一步，在 Grafana Cloud 上开一个账号，这样才能可视化你的 Fargate 数据。（已有账号可跳过；没有的话可以[在这里免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 
-接下来，我们用 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 采集指标并发送到 Grafana Cloud 实例。Grafana Agent 是一个遥测采集器，用一份 YAML 文件就能把 metrics、logs、traces 送到你的 Grafana 栈。无服务器监控通常受限于宿主平台提供的指标，而这个方案能给出 AWS 原生没有的粒度。
+接下来，我们用 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 采集指标并发送到 Grafana Cloud 实例。Grafana Agent 是一个遥测采集器，用一份 YAML 文件就能把 metrics、logs、traces 送到你的 Grafana 栈。无服务器监控通常受限于宿主平台提供的指标，而这个方案能给出 AWS 原生没有的粒度。
 
-Grafana 账号跑起来之后，[安装 Grafana Agent](/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)，以 sidecar 形式部署到你的 Fargate 集群上。（完整的文档即将发布！）然后就结束了——真的就这么简单！配置好 Grafana Agent 的 YAML 文件之后，Agent 会把 metrics、logs、traces 送到你的 Grafana 栈，无需再操心额外的步骤或配置选择。
+Grafana 账号跑起来之后，[安装 Grafana Agent](https://grafana.com/docs/agent/latest/set-up/?pg=blog&plcmt=body-txt)，以 sidecar 形式部署到你的 Fargate 集群上。（完整的文档即将发布！）然后就结束了——真的就这么简单！配置好 Grafana Agent 的 YAML 文件之后，Agent 会把 metrics、logs、traces 送到你的 Grafana 栈，无需再操心额外的步骤或配置选择。
 
-请务必按你在 Fargate 上使用的操作系统选择对应说明。如果你用的是 Amazon Linux，需要参照[这里](/docs/agent/latest/set-up/install-agent-linux/?pg=aws-fargate-monitoring-how-to-collect-serverless-logs-metrics-and-traces-in-grafana&plcmt=in-text)基于 RPM 的 Linux 安装说明。
+请务必按你在 Fargate 上使用的操作系统选择对应说明。如果你用的是 Amazon Linux，需要参照[这里](https://grafana.com/docs/agent/latest/set-up/install-agent-linux/?pg=aws-fargate-monitoring-how-to-collect-serverless-logs-metrics-and-traces-in-grafana&plcmt=in-text)基于 RPM 的 Linux 安装说明。
 
 ## 与多种数据源集成
 
@@ -69,7 +69,7 @@ Grafana 还有许多其他集成，可以从用户的系统中取数，从 Amazo
 
 例如在下面的 dashboard 中，用户可以看到集群里哪些 pod 占用的 CPU 最多，以及关联的 Lambda 函数是否受影响。这种无缝、可关联的环境视图，让你更快定位问题根因。
 
-*想进一步了解如何用 Grafana 监控无服务器环境、或如何利用我们的互操作性，可以查阅 [Grafana Agent 文档](/docs/agent/latest/about-agent/?pg=blog&plcmt=body-txt)，并阅读其他关于[如何使用 Grafana 众多集成](/tags/integrations/?pg=blog&plcmt=body-txt)的文章。*
+*想进一步了解如何用 Grafana 监控无服务器环境、或如何利用我们的互操作性，可以查阅 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/about-agent/?pg=blog&plcmt=body-txt)，并阅读其他关于[如何使用 Grafana 众多集成](https://grafana.com/tags/integrations/?pg=blog&plcmt=body-txt)的文章。*
 
 ---
 

@@ -68,8 +68,7 @@ CI/CD 流水线长期以来是观测盲区：每一步都跑在独立进程里�
 
 下图示意 CI/CD 遥测从流水线跑到后端的大致路径：
 
-{{< figure src="/images/posts/cncf/1006-opentelemetry-is-expanding-into-ci-cd-observability/01-flow.svg"
-    caption="CI/CD 遥测链路：每个 stage 用同一套 SemConv 属性打 span，环境变量把 trace context 传给下一个进程，Collector 统一处理后写入后端。" >}}
+![CI/CD 遥测链路：每个 stage 用同一套 SemConv 属性打 span，环境变量把 trace context 传给下一个进程，Collector 统一处理后写入后端。](/images/posts/cncf/1006-opentelemetry-is-expanding-into-ci-cd-observability/01-flow.svg)
 
 ## CI/CD 已进入最新的 OpenTelemetry Semantic Conventions
 
@@ -77,8 +76,7 @@ CI/CD 流水线长期以来是观测盲区：每一步都跑在独立进程里�
 
 下图把这条发布链路和对应的命名空间摆在一起：
 
-{{< figure src="/images/posts/cncf/1006-opentelemetry-is-expanding-into-ci-cd-observability/02-pipeline-semconv.svg"
-    caption="source → build → test → deploy 各阶段分别落到 vcs.*、artifacts.*、test.*、deployment.* 命名空间，属性统一之后跨工具追踪才成立。" >}}
+![source → build → test → deploy 各阶段分别落到 vcs.*、artifacts.*、test.*、deployment.* 命名空间，属性统一之后跨工具追踪才成立。](/images/posts/cncf/1006-opentelemetry-is-expanding-into-ci-cd-observability/02-pipeline-semconv.svg)
 
 但这到底意味着什么？它带来什么价值？我们来看两个命名空间的真实例子。
 

@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-本周的大新闻是 Grafana v5.2.2 发布，修复了 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text) 图表、dashboard 链接、外部插件加载、SQL 连接泄漏等问题。另外，也请看看我们新的 Grafana Flux 插件，以及用 Grafana 加 openweathermap API 监控温度与天气预报的玩法。
+本周的大新闻是 Grafana v5.2.2 发布，修复了 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text) 图表、dashboard 链接、外部插件加载、SQL 连接泄漏等问题。另外，也请看看我们新的 Grafana Flux 插件，以及用 Grafana 加 openweathermap API 监控温度与天气预报的玩法。
 
 有想在后续 TimeShift 里推荐的文章？[联系我们](mailto:hello@grafana.com)。
 
@@ -45,7 +45,7 @@
 
 #### 博客圈精选
 
-[**新的 Influx 查询引擎是怎么设计的——以及如何在 Grafana 里用它**](/blog/2018/07/26/how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/?utm_source=blog&utm_campaign=timeshift_54&pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text)：从 GrafanaCon EU 的回顾里了解 InfluxData 新函数式查询引擎 Flux 的设计，并试试 Grafana 新的 Flux 插件，今天就能开始用！
+[**新的 Influx 查询引擎是怎么设计的——以及如何在 Grafana 里用它**](https://grafana.com/blog/2018/07/26/how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/?utm_source=blog&utm_campaign=timeshift_54&pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text)：从 GrafanaCon EU 的回顾里了解 InfluxData 新函数式查询引擎 Flux 的设计，并试试 Grafana 新的 Flux 插件，今天就能开始用！
 
 [**如何采集 Docker daemon 指标**](https://ops.tips/gists/how-to-collect-docker-daemon-metrics/)：Docker 自带原生 Prometheus 集成——Docker daemon 能生成关于自身的指标并让你去抓取。看看在 Linux 与 macOS 上如何收集 Docker daemon 指标。
 
@@ -118,7 +118,7 @@ OpenNMS 本周更新了他们的 Helm app。取决于你的 Grafana 安装方式
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_54&pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_54&pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_54&pg=timeshiftgrafanabuzz-1w-issue-54&plcmt=in-text)。
 
 ## 总结
 

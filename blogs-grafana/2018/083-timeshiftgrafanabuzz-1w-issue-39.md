@@ -58,7 +58,7 @@ Grafana 5.0.4 已可下载。最新版本中的 bug 修复包括：
 
 #### 博客圈精选
 
-[**把 Worldmap 面板与 Prometheus 一起用**](https://www.robustperception.io/using-the-worldmap-panel-with-prometheus/)：Worldmap 面板是我们最喜欢的 Grafana 面板之一，顾名思义，它把指标画在地图上。我们在 [WorldPing](/cloud/worldping?utm_source=blog&utm_campaign=timeshift_39&pg=timeshiftgrafanabuzz-1w-issue-39&plcmt=in-text) 里用它来展示各端点的 OK/Error 事件。来自 Robust Perception 的 Brian Brazil 写了一篇小文章，讲怎么把 Worldmap 面板和 Prometheus 搭配使用。
+[**把 Worldmap 面板与 Prometheus 一起用**](https://www.robustperception.io/using-the-worldmap-panel-with-prometheus/)：Worldmap 面板是我们最喜欢的 Grafana 面板之一，顾名思义，它把指标画在地图上。我们在 [WorldPing](https://grafana.com/cloud/worldping?utm_source=blog&utm_campaign=timeshift_39&pg=timeshiftgrafanabuzz-1w-issue-39&plcmt=in-text) 里用它来展示各端点的 OK/Error 事件。来自 Robust Perception 的 Brian Brazil 写了一篇小文章，讲怎么把 Worldmap 面板和 Prometheus 搭配使用。
 
 [**用 Grafana 做多层 Dashboard —— 案例：NetEye ITOA | Alyvix**](http://www.neteye-blog.com/2018/03/multi-level-dashboarding-with-grafana-use-case-neteye-itoa-alyvix/)：这篇文章关注的是「可视化指标时要有上下文」，以及为什么针对数据提出正确的问题很重要。取决于你选择的细节层级与图表类型，数据可能把你引向答案，也可能让你更糊涂。
 
@@ -152,7 +152,7 @@ Raj Dutt —— *metrictank：为 GrafanaCloud 构建新的时间序列引擎*
 
 **KubeCon + CloudNativeCon Europe 2018 | 丹麦哥本哈根 - 2018 年 5 月 2–4 日**
 
-Tom Wilkie —— [Prometheus](/oss/prometheus/) *Monitoring Mixins：用 Jsonnet 把 Dashboard、告警与 Exporter 打包在一起*
+Tom Wilkie —— [Prometheus](https://grafana.com/oss/prometheus/) *Monitoring Mixins：用 Jsonnet 把 Dashboard、告警与 Exporter 打包在一起*
 
 在这场演讲中，我们介绍一种用 Jsonnet（Google 的一种配置语言）打包与部署「Monitoring Mixins」的技巧——它是 dashboard、告警定义与 exporter 的可扩展、可定制的组合。这个技巧让开源项目的开发者可以把最佳实践的监控配置随代码一起发布，让用户可以消费、定制并保持更新。我们会给出 Kubernetes 以及 Consul、Cassandra 等其他服务的示例 Mixins。
 
@@ -176,7 +176,7 @@ Tom Wilkie —— [Prometheus](/oss/prometheus/) *Monitoring Mixins：用 Jsonne
 
 感谢你读完又一期 timeShift。你希望在这里看到什么内容？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_39&pg=timeshiftgrafanabuzz-1w-issue-39&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_39&pg=timeshiftgrafanabuzz-1w-issue-39&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_39&pg=timeshiftgrafanabuzz-1w-issue-39&plcmt=in-text)。
 
 ## 总结
 

@@ -22,7 +22,7 @@
 
 ---
 
-我代表 Kubernetes 项目宣布，作为 Kubernetes 1.30 发布的一部分，**ValidatingAdmissionPolicy 已达到正式可用（general availability）**。如果你还没有读过关于这个新的声明式方案（用于替代 validating admission webhook）的介绍，那么此前那篇关于该新特性的[文章](/blog/2022/12/20/validating-admission-policies-alpha/)可能值得一读。如果你已经听说过 ValidatingAdmissionPolicy 并迫不及待想试一试，那现在就是最好的时机。
+我代表 Kubernetes 项目宣布，作为 Kubernetes 1.30 发布的一部分，**ValidatingAdmissionPolicy 已达到正式可用（general availability）**。如果你还没有读过关于这个新的声明式方案（用于替代 validating admission webhook）的介绍，那么此前那篇关于该新特性的[文章](https://kubernetes.io/blog/2022/12/20/validating-admission-policies-alpha/)可能值得一读。如果你已经听说过 ValidatingAdmissionPolicy 并迫不及待想试一试，那现在就是最好的时机。
 
 让我们通过替换一个简单的 webhook，来尝一尝 ValidatingAdmissionPolicy 的味道。
 
@@ -57,7 +57,7 @@ func verifyDeployment(deploy *appsv1.Deployment) error {
 }
 ```
 
-可以看看[什么是 admission webhook？](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)，或者查看这个 webhook 的[完整代码](webhook.go)，跟着本文的演练走一遍。
+可以看看[什么是 admission webhook？](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)，或者查看这个 webhook 的[完整代码](webhook.go)，跟着本文的演练走一遍。
 
 ## 策略
 
@@ -143,7 +143,7 @@ spec:
 kubectl create namespace policy-test
 ```
 
-然后，我把策略绑定到该 namespace。但此时我把动作设为 `Warn`，这样策略会打印出[警告](/blog/2020/09/03/warnings/)而不是拒绝请求。这在开发和自动化测试期间收集所有表达式的结果时特别有用。
+然后，我把策略绑定到该 namespace。但此时我把动作设为 `Warn`，这样策略会打印出[警告](https://kubernetes.io/blog/2020/09/03/warnings/)而不是拒绝请求。这在开发和自动化测试期间收集所有表达式的结果时特别有用。
 
 ```
 apiVersion: admissionregistration.k8s.io/v1
@@ -289,8 +289,7 @@ The deployments "nginx" is invalid: : ValidatingAdmissionPolicy 'pod-security.po
 
 下图示意一个请求进来后策略与绑定的协作路径，以及两种动作在评估行为上的差异：
 
-{{< figure src="/images/posts/kubernetes/578-validating-admission-policy-ga/01-request-path.svg"
-    caption="请求先按 policy 的 matchConstraints 与 binding 的 matchResources 双重筛选；动作是 Warn 时所有表达式都会评估并汇总警告，动作是 Deny 时命中第一条失败表达式即终止。" >}}
+![请求先按 policy 的 matchConstraints 与 binding 的 matchResources 双重筛选；动作是 Warn 时所有表达式都会评估并汇总警告，动作是 Deny 时命中第一条失败表达式即终止。](/images/posts/kubernetes/578-validating-admission-policy-ga/01-request-path.svg)
 
 ## 设置监控
 
@@ -310,7 +309,7 @@ histogram_quantile(0.95, sum(rate(apiserver_validating_admission_policy_check_du
 rate(apiserver_validating_admission_policy_check_total{policy="pod-security.policy.example.com"}[5m])
 ```
 
-你可以阅读[指标参考](/docs/reference/instrumentation/metrics/)来进一步了解上述指标。ValidatingAdmissionPolicy 的指标目前处于 Alpha，随着稳定性在未来版本中提升，会有更多更好的指标出现。
+你可以阅读[指标参考](https://kubernetes.io/docs/reference/instrumentation/metrics/)来进一步了解上述指标。ValidatingAdmissionPolicy 的指标目前处于 Alpha，随着稳定性在未来版本中提升，会有更多更好的指标出现。
 
 ---
 

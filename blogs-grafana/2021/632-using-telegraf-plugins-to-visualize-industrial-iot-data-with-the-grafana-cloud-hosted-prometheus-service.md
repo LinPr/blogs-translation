@@ -20,7 +20,7 @@
 
 ---
 
-对复杂软件系统做数据可视化，最大的难点之一往往不是画图，而是快速拿到底层数据、并把它接到某种云端方案上。传统做法需要不少中间件，还要提前搭好一堆额外工具。但随着 [Grafana Cloud](/products/cloud?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text) 这类托管服务的出现，以及 [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) 这类开源工具基础设施的普及，把数据从高度专业化的复杂系统里抽出来、送进 Prometheus 与 Grafana 这种久经考验的开源指标与可视化工具，已经容易得多。额外的好处是长期存储成本低、方案也灵活。
+对复杂软件系统做数据可视化，最大的难点之一往往不是画图，而是快速拿到底层数据、并把它接到某种云端方案上。传统做法需要不少中间件，还要提前搭好一堆额外工具。但随着 [Grafana Cloud](https://grafana.com/products/cloud?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text) 这类托管服务的出现，以及 [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) 这类开源工具基础设施的普及，把数据从高度专业化的复杂系统里抽出来、送进 Prometheus 与 Grafana 这种久经考验的开源指标与可视化工具，已经容易得多。额外的好处是长期存储成本低、方案也灵活。
 
 本文聚焦工业 IoT 领域里的一个具体场景：一套基于 Modbus 的 PLC 系统，用 Telegraf 插件加 Grafana Cloud 把它接起来。
 
@@ -28,7 +28,7 @@
 
 **[Modbus](https://en.wikipedia.org/wiki/Modbus)** 是 Modicon（现属 Schneider Electric）在 1970 年代末为其 PLC 发布的数据通信协议，如今已是事实标准之一，也是连接工业电子设备最常见的手段。
 
-**[Grafana Cloud](/products/cloud/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)** 是一个可组合的可观测性平台，把指标、日志、链路与 Grafana 集成在一起。它让用户直接用上最好的开源可观测性软件——包括 [Prometheus](/oss/prometheus/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)、[Grafana Loki](/oss/loki/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)、[Grafana Tempo](/oss/tempo/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)——却不必承担安装、维护和扩容的负担。
+**[Grafana Cloud](https://grafana.com/products/cloud/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)** 是一个可组合的可观测性平台，把指标、日志、链路与 Grafana 集成在一起。它让用户直接用上最好的开源可观测性软件——包括 [Prometheus](https://grafana.com/oss/prometheus/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)、[Grafana Loki](https://grafana.com/oss/loki/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)、[Grafana Tempo](https://grafana.com/oss/tempo/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)——却不必承担安装、维护和扩容的负担。
 
 为了演示时能有比较真实的数据流，我们做了一个简单的实时 PLC 模拟器，基于 [Codesys Control SoftPLC 系统](https://www.codesys.com/products/codesys-runtime/control.html)。
 
@@ -64,17 +64,17 @@
 
 > 💡 **译注**：Prometheus 的默认模型是「拉」，由服务端定时来抓；这里反过来了，是 Telegraf 主动推。原因是工业现场的设备往往在专网里、地址不固定、也不允许 Prometheus 反向穿透进去，推模型能绕开这个方向性问题。三个 HTTP 头不是可选项：`prometheusremotewrite` 的请求体是 snappy 压缩的 protobuf，缺了 `Content-Type` 和 `Content-Encoding` 接收端会直接判格式错误；`X-Prometheus-Remote-Write-Version` 则是协议版本协商，写错版本号同样会被拒。换句话说，这份配置看着只有四行关键值，但每一行都对应接收端的一道校验。
 
-*注：你可以在自己的* *[Grafana.com](/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)* *账号门户里拿到 Grafana Cloud Hosted Prometheus 实例所需的配置参数。*
+*注：你可以在自己的* *[Grafana.com](https://grafana.com/?pg=using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service&plcmt=in-text)* *账号门户里拿到 Grafana Cloud Hosted Prometheus 实例所需的配置参数。*
 
 下图是这条链路的全貌——整段工作里唯一需要你自己维护的，只有中间那个 Telegraf 进程：
 
-{{< figure src="/images/posts/grafana/632-using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service/01-data-path.svg" caption="Modbus 寄存器经 Telegraf 转成 remote write 请求推进 Grafana Cloud，Hosted Prometheus 存储、Grafana 出面板。" >}}
+![Modbus 寄存器经 Telegraf 转成 remote write 请求推进 Grafana Cloud，Hosted Prometheus 存储、Grafana 出面板。](/images/posts/grafana/632-using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service/01-data-path.svg)
 
 接下来就是照常用托管的 Grafana 实例做可视化。所有导出的指标都能通过 Prometheus 数据源在 Grafana 里查到。下面是我们做的一个简单 dashboard。Tada! 🎉
 
 ## 结论
 
-这个简单演示说明：用 Telegraf 插件把指标送进 Grafana Cloud 有多省事——你完全不必为 Prometheus、Loki、Tempo 自己搭实例。这些工具本来就是 Grafana Cloud 提供给你的完整可观测性栈的一部分，价格也相当可负担。我们还推出了一个很实用的免费额度：Prometheus 或 Graphite 指标 10K series，外加 50GB 日志——拿来在现有应用上做实验正合适。你可以[在这里创建免费账号](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。
+这个简单演示说明：用 Telegraf 插件把指标送进 Grafana Cloud 有多省事——你完全不必为 Prometheus、Loki、Tempo 自己搭实例。这些工具本来就是 Grafana Cloud 提供给你的完整可观测性栈的一部分，价格也相当可负担。我们还推出了一个很实用的免费额度：Prometheus 或 Graphite 指标 10K series，外加 50GB 日志——拿来在现有应用上做实验正合适。你可以[在这里创建免费账号](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。
 
 ---
 

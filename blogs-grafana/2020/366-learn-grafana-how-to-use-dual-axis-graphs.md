@@ -20,13 +20,13 @@
 
 ---
 
-> ***更新***：*现在为图表添加第二（或第三）个轴的首选做法，是创建一个* *[field override](/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text)* *来定制* *[Y-axis 设置](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#multiple-y-axes)**。可以* *[在这里](/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#example-2-format-temperature-and-humidity)* *看到一个示例* *。*
+> ***更新***：*现在为图表添加第二（或第三）个轴的首选做法，是创建一个* *[field override](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text)* *来定制* *[Y-axis 设置](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#multiple-y-axes)**。可以* *[在这里](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#example-2-format-temperature-and-humidity)* *看到一个示例* *。*
 
-你已经在 [Grafana](/oss/?pg=blog&plcmt=body-txt) 里搭好了第一批图表面板。你想再往深走一点，翻看可视化设置，发现了 X 轴和 Y 轴的配置项。然后你撞上了「Right Y」轴的配置，心里冒出一个问题：「我到底*为什么*需要一个额外的 Y 轴？」
+你已经在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 里搭好了第一批图表面板。你想再往深走一点，翻看可视化设置，发现了 X 轴和 Y 轴的配置项。然后你撞上了「Right Y」轴的配置，心里冒出一个问题：「我到底*为什么*需要一个额外的 Y 轴？」
 
 你把它来回开关、改了几项设置，可图却毫无变化。这算怎么回事？
 
-别慌。本文属于 *Learn Grafana* 系列——这个系列讲怎么搭[动态](/blog/2020/06/09/learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/?pg=blog&plcmt=body-txt)且[高效](/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)的 dashboard——下面我们就来讲讲 Grafana 里的*双轴图*，以及什么时候该用它。
+别慌。本文属于 *Learn Grafana* 系列——这个系列讲怎么搭[动态](https://grafana.com/blog/2020/06/09/learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/?pg=blog&plcmt=body-txt)且[高效](https://grafana.com/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)的 dashboard——下面我们就来讲讲 Grafana 里的*双轴图*，以及什么时候该用它。
 
 ## 配置双轴图
 
@@ -71,7 +71,7 @@
 
 要让人更容易分辨哪个序列属于哪个轴，就给每个轴用不同的可视化选项。可以试试让属于右 Y 轴的序列用点表示，或者换一种线宽。
 
-Grafana 里大多数可视化设置会作用于图中的所有序列。要针对特定序列改可视化选项，请参考 [series overrides](/docs/grafana/latest/features/panels/graph/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#series-overrides)。
+Grafana 里大多数可视化设置会作用于图中的所有序列。要针对特定序列改可视化选项，请参考 [series overrides](https://grafana.com/docs/grafana/latest/features/panels/graph/?pg=learn-grafana-how-to-use-dual-axis-graphs&plcmt=in-text#series-overrides)。
 
 ### 对齐基线
 
@@ -87,7 +87,7 @@ Grafana 里大多数可视化设置会作用于图中的所有序列。要针对
 
 减少歧义的一个办法是把两个轴都对齐到 0：在 **Visualization settings** -> **Axes** -> **Y-axis** 中启用 **Align**。
 
-{{< figure src="/images/posts/grafana/366-learn-grafana-how-to-use-dual-axis-graphs/01-decision.svg" caption="双轴图的取舍：只有当两条序列量级或单位不同、且你只关心趋势是否同步时才用它；一旦开始比较高度与斜率，图就已经在骗人了。" >}}
+![双轴图的取舍：只有当两条序列量级或单位不同、且你只关心趋势是否同步时才用它；一旦开始比较高度与斜率，图就已经在骗人了。](/images/posts/grafana/366-learn-grafana-how-to-use-dual-axis-graphs/01-decision.svg)
 
 ## 小结
 
@@ -101,11 +101,11 @@ Grafana 里大多数可视化设置会作用于图中的所有序列。要针对
 
 想更充分地使用 Grafana，可以看我的 *Learn Grafana* 系列里更多易上手的指南：
 
-- [如何在动态 dashboard 中自动重复 row 和 panel](/blog/2020/06/09/learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/?pg=blog&plcmt=body-txt)
-- [如何在 Grafana 7.0 中构建散点图插件](/blog/2020/06/24/learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7.0/?pg=blog&plcmt=body-txt)
-- [在面板之间共享查询结果以缩短加载时间](/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)
+- [如何在动态 dashboard 中自动重复 row 和 panel](https://grafana.com/blog/2020/06/09/learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/?pg=blog&plcmt=body-txt)
+- [如何在 Grafana 7.0 中构建散点图插件](https://grafana.com/blog/2020/06/24/learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7.0/?pg=blog&plcmt=body-txt)
+- [在面板之间共享查询结果以缩短加载时间](https://grafana.com/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 dashboard、metrics、logs 和 traces 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。现在就开始* *[免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *吧！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 dashboard、metrics、logs 和 traces 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。现在就开始* *[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)* *吧！*
 
 ---
 

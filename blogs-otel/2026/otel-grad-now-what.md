@@ -28,7 +28,7 @@
 
 ![OpenTelemetry 时间线](./otel-timeline.png 'OpenTelemetry 时间线')
 
-为了形成统一标准，OpenCensus 与 OpenTracing 于 2019 年 5 月合并为 [OpenTelemetry](https://opentelemetry.io)。OpenTelemetry 取两者之长并更进一步，提供了 traces、metrics 和 logs 规范，一套标准化 API，以及这些 API 的多语言实现，外加 [Collector](/docs/collector)。
+为了形成统一标准，OpenCensus 与 OpenTracing 于 2019 年 5 月合并为 [OpenTelemetry](https://opentelemetry.io)。OpenTelemetry 取两者之长并更进一步，提供了 traces、metrics 和 logs 规范，一套标准化 API，以及这些 API 的多语言实现，外加 [Collector](https://opentelemetry.io/docs/collector)。
 
 OpenCensus 与 OpenTracing 现已正式归档。OpenTracing 于 2022 年 1 月归档，OpenCensus 于 2023 年 7 月归档。
 
@@ -40,7 +40,7 @@ OpenCensus 与 OpenTracing 现已正式归档。OpenTracing 于 2022 年 1 月�
 
 [OpenTelemetry 是 CNCF 中活跃度排名第二的项目](https://www.cncf.io/blog/2026/02/09/what-cncf-project-velocity-in-2025-reveals-about-cloud-natives-future/)，仅次于 Kubernetes。[据 CNCF](https://www.cncf.io/announcements/2026/05/21/cloud-native-computing-foundation-announces-opentelemetrys-graduation-solidifying-status-as-the-de-facto-observability-standard/)，OpenTelemetry 有“超过 12,000 次贡献，来自超过 2,800 家公司和数百位遍布各语言 SIG 的维护者”。
 
-自诞生以来，traces、logs、metrics 已达到正式可用（GA）。[Profiling](/blog/2024/profiling) 作为新的 OTel 信号被加入。[OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo) 持续扩展。[OTel Collector](https://github.com/open-telemetry/opentelemetry-collector) 不断壮大，新组件定期加入。我们还看到 OTel 生态为了更易用而新增了若干组件，包括 [OpAMP](/docs/specs/opamp/)、[OTel Operator](/docs/platforms/kubernetes/operator/)、[OTel Weaver](https://github.com/open-telemetry/weaver) 和 [OTel Arrow](https://github.com/open-telemetry/otel-arrow)。
+自诞生以来，traces、logs、metrics 已达到正式可用（GA）。[Profiling](https://opentelemetry.io/blog/2024/profiling) 作为新的 OTel 信号被加入。[OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo) 持续扩展。[OTel Collector](https://github.com/open-telemetry/opentelemetry-collector) 不断壮大，新组件定期加入。我们还看到 OTel 生态为了更易用而新增了若干组件，包括 [OpAMP](https://opentelemetry.io/docs/specs/opamp/)、[OTel Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/)、[OTel Weaver](https://github.com/open-telemetry/weaver) 和 [OTel Arrow](https://github.com/open-telemetry/otel-arrow)。
 
 考虑到 OpenTelemetry 仅有七年历史，这是一项非常了不起的成就。它发出了清晰的信号：OpenTelemetry 会长期存在。而毕业进一步巩固了这一点。
 
@@ -50,7 +50,7 @@ OpenTelemetry 于 2026 年 5 月取得毕业状态，其毕业之路始于 2025 
 
 要成为 CNCF 毕业项目需要满足哪些条件？项目须达成以下标准：
 
-1. **生产级采用。** [许多不同组织](/ecosystem/adopters/)，如 [GitHub](https://www.youtube.com/live/vB9_SiTV5CI?si=F3jRi2w83Gp1lp_F) 和 [Farfetch](https://youtu.be/9iaGG-YZw5I?si=YDjY8N4Z4zI4uKiV)，在生产环境运行 OpenTelemetry。
+1. **生产级采用。** [许多不同组织](https://opentelemetry.io/ecosystem/adopters/)，如 [GitHub](https://www.youtube.com/live/vB9_SiTV5CI?si=F3jRi2w83Gp1lp_F) 和 [Farfetch](https://youtu.be/9iaGG-YZw5I?si=YDjY8N4Z4zI4uKiV)，在生产环境运行 OpenTelemetry。
 2. **健全的治理。** OTel 有成文的[治理模型](https://github.com/open-telemetry/community/blob/96374af6e5b681664d80402bdc08d9a2d439a966/governance-charter.md)，对选举与退出有明确角色定义，并保持透明的沟通与决策。
 3. **社区健康。** OpenTelemetry 建立了 PR 评审与管理流程。项目[有来自多个组织的众多常规贡献者](https://www.cncf.io/projects/opentelemetry)。评审者响应及时，确保 issue 和修复及时处理。
 4. **安全。** OTel 至少经历过一次独立安全审计，所有被识别出的关键问题均已修复。
@@ -66,7 +66,7 @@ OpenTelemetry 于 2026 年 5 月取得毕业状态，其毕业之路始于 2025 
 
 那么，OpenTelemetry 毕业对你，亲爱的读者，意味着什么？
 
-[OTel End User SIG](/community/end-user/) 的维护者之一 Dan Gomez Blanco 在[最近一篇 LinkedIn 帖子](https://www.linkedin.com/feed/update/urn:li:activity:7459538615640010752/)里说得很到位：
+[OTel End User SIG](https://opentelemetry.io/community/end-user/) 的维护者之一 Dan Gomez Blanco 在[最近一篇 LinkedIn 帖子](https://www.linkedin.com/feed/update/urn:li:activity:7459538615640010752/)里说得很到位：
 
 > 对最终用户而言，这次毕业标志着 OTel 远非“新兴标准”。其贡献者健康度、安全与质量标准、治理流程以及广泛采用，都已被评估为达到任何规模企业所需水平。所以，如果你还属于那 25% 没用 OTel 的怀疑者，真的再没有借口了。现在正是采纳它的最好时机！
 
@@ -76,7 +76,7 @@ OpenTelemetry 于 2026 年 5 月取得毕业状态，其毕业之路始于 2025 
 
 软件从来不真正“完成”，OpenTelemetry 也不例外。它将持续增长与演进：从规范到 API 与 SDK，再到 Collector，乃至更远。
 
-展望未来，我们看到围绕新型工作负载（如 agentic workflow）的强烈可观测性需求，这一领域正由新兴的[生成式 AI 语义约定](/docs/specs/semconv/gen-ai/)覆盖。我们也正在攻克此前关注较少的领域，例如浏览器与移动端可观测性。
+展望未来，我们看到围绕新型工作负载（如 agentic workflow）的强烈可观测性需求，这一领域正由新兴的[生成式 AI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)覆盖。我们也正在攻克此前关注较少的领域，例如浏览器与移动端可观测性。
 
 更成熟的团队正在寻找大规模使用 OpenTelemetry 的指引。这正是 [Weaver](https://github.com/open-telemetry/weaver) 这类工具的用武之地，它帮助团队定义并治理自己的遥测 schema。我们也在通过 [OpenTelemetry Packaging](https://github.com/open-telemetry/opentelemetry-packaging) 把组件打包成可安装模块，并通过 [OpenTelemetry Injector](https://github.com/open-telemetry/opentelemetry-injector) 实现零代码插桩，让 OTel 更易推广。
 

@@ -21,7 +21,7 @@
 
 ---
 
-第 24 场全球 ClickHouse meetup、也是中国的第 3 场，在端午假期周末于北京举办。端午这个节日历史底蕴深厚，也是中国人出游的热门时机。尽管如此，ClickHouse meetup 的场地还是照例爆满——这次由 Gaea Mobile 慷慨提供，线上还有数百人观看直播。ClickHouse 团队充分利用了这次行程来加强与 ClickHouse 中国社区的联系：他们还在[中国科学院计算技术研究所做了一场公开讲座](/blog/click-house-lecture-at-institute-of-computing-technology-chinese-academy-of-science-on-june-11-2019)，并与字节跳动、京东等最活跃的本地企业用户进行了私下交流。
+第 24 场全球 ClickHouse meetup、也是中国的第 3 场，在端午假期周末于北京举办。端午这个节日历史底蕴深厚，也是中国人出游的热门时机。尽管如此，ClickHouse meetup 的场地还是照例爆满——这次由 Gaea Mobile 慷慨提供，线上还有数百人观看直播。ClickHouse 团队充分利用了这次行程来加强与 ClickHouse 中国社区的联系：他们还在[中国科学院计算技术研究所做了一场公开讲座](https://clickhouse.com/blog/click-house-lecture-at-institute-of-computing-technology-chinese-academy-of-science-on-june-11-2019)，并与字节跳动、京东等最活跃的本地企业用户进行了私下交流。
 
 Analysys（易观）CTO William Kwok 致欢迎辞。他在促成这次活动、以及建立 ClickHouse 中国社区方面都起到了关键作用：
 

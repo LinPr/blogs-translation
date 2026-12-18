@@ -20,7 +20,7 @@ KubeCon + CloudNativeCon Japan 2026 于 2026 年 7 月 28-30 日在日本横滨�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

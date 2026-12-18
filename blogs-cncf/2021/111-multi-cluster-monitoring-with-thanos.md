@@ -157,8 +157,7 @@ Thanos 与 Prometheus 并行运行（以 sidecar 形式），每 2 小时把 Pro
 
 下图是两个集群之间的组件关系与两条数据路径：
 
-{{< figure src="/images/posts/cncf/111-multi-cluster-monitoring-with-thanos/01-architecture.svg"
-    caption="写路径：observee 的 sidecar 每 2 小时把 block 上传 S3，compactor 在桶上做压缩与降采样。查路径：observer 的 query 把请求分发给 storegateway（读历史 block）和 tls-querier（经 Ingress 以 mTLS 访问 observee 的 sidecar）。" >}}
+![写路径：observee 的 sidecar 每 2 小时把 block 上传 S3，compactor 在桶上做压缩与降采样。查路径：observer 的 query 把请求分发给 storegateway（读历史 block）和 tls-querier（经 Ingress 以 mTLS 访问 observee 的 sidecar）。](/images/posts/cncf/111-multi-cluster-monitoring-with-thanos/01-architecture.svg)
 
 #### Observer 集群
 

@@ -65,7 +65,7 @@
 
 [观看端到端演示视频](https://www.youtube.com/watch?v=SIW-lWawvNc)
 
-{{< figure src="/images/posts/clickhouse/blog-0852-supabase-partnership-native-postgres-replication-clickhouse-fdw/01-flow.svg" caption="双向链路：写入路径上 PeerDB（经 Supabase 原生 OAuth）把 Postgres 的 CDC 复制进 ClickHouse；查询路径上 clickhouse_fdw 让 Supabase 里的 Postgres 反向读 ClickHouse，从而在同一处 JOIN 事务数据与分析数据。" >}}
+![双向链路：写入路径上 PeerDB（经 Supabase 原生 OAuth）把 Postgres 的 CDC 复制进 ClickHouse；查询路径上 clickhouse_fdw 让 Supabase 里的 Postgres 反向读 ClickHouse，从而在同一处 JOIN 事务数据与分析数据。](/images/posts/clickhouse/blog-0852-supabase-partnership-native-postgres-replication-clickhouse-fdw/01-flow.svg)
 
 请注意，`clickhouse_fdw` 支持 `LIMIT`、`WHERE`、`ORDER BY` 等子句下推，但不支持聚合或 JOIN 的下推。若要下推 JOIN，可以使用 FDW 对[参数化视图](https://fdw.dev/catalog/clickhouse/#foreign-table-options)的支持——这是 Supabase 最近新增的一个令人兴奋的特性。演示里展示了它的实际效果。如果你的用例需要更高级的 SQL 查询，比如数十行、包含子查询、`GROUP BY`、JOIN 等，建议直接查询 ClickHouse。
 

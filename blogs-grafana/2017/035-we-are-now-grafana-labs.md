@@ -40,8 +40,7 @@
 
 下图是这次改名的站点收敛过程，以及 GrafanaCloud 最初的两个组件：
 
-{{< figure src="/images/posts/grafana/035-we-are-now-grafana-labs/01-rebrand-and-cloud.svg"
-    caption="三个旧域名收敛到 grafana.com 单一入口；GrafanaCloud 首批只由 Hosted Grafana（分析）与 Hosted Metrics（存储与转换）两个托管组件构成。" >}}
+![三个旧域名收敛到 grafana.com 单一入口；GrafanaCloud 首批只由 Hosted Grafana（分析）与 Hosted Metrics（存储与转换）两个托管组件构成。](/images/posts/grafana/035-we-are-now-grafana-labs/01-rebrand-and-cloud.svg)
 
 ### 这对 Grafana 意味着什么
 

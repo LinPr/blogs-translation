@@ -209,7 +209,7 @@ Prometheus 做的正好相反。在 Prometheus 里，每种新的标签组合都
 
     因此，聚合性能不像面向序列的模型那样直接与基数挂钩，而更接近**匹配查询过滤条件的行数**。对匹配的行，只需读取相关的指标列。对高基数列的过滤往往是有利的，因为它们倾向于减少需要扫描的行数。相比之下，没有过滤条件、或只在低基数列上过滤的查询通常需要读取更多数据，这就要靠并行读取来保证性能。
 
-{{< figure src="/images/posts/clickhouse/blog-0371-clickhouse-vs-promethous-high-cardinality-part-2-cardinality-in-clickhouse/01-flow.svg" caption="宽事件的写入与读取路径：标签以 Map 存储、后台 merge 时分桶，物化列进入排序键供稀疏索引剪枝，基数成本最终只落在读时的 GROUP BY 上。" >}}
+![宽事件的写入与读取路径：标签以 Map 存储、后台 merge 时分桶，物化列进入排序键供稀疏索引剪枝，基数成本最终只落在读时的 GROUP BY 上。](/images/posts/clickhouse/blog-0371-clickhouse-vs-promethous-high-cardinality-part-2-cardinality-in-clickhouse/01-flow.svg)
 
 ### 示例
 

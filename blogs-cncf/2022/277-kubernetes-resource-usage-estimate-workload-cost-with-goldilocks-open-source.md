@@ -46,8 +46,7 @@ API key 输入完成后，提示框会被一个 `Cost Settings` 对话框取代�
 
 下图示意成本估算在 Goldilocks 内部的数据来源与流向：
 
-{{< figure src="/images/posts/cncf/277-kubernetes-resource-usage-estimate-workload-cost-with-goldilocks-open-source/01-cost-flow.svg"
-    caption="Goldilocks 自身不产生用量数据：VPA 基于 metrics-server 的历史用量给出推荐值，dashboard 再把推荐值与 Cost Settings 里的单价相乘，得到「当前成本 vs 建议后成本」的对比。" >}}
+![Goldilocks 自身不产生用量数据：VPA 基于 metrics-server 的历史用量给出推荐值，dashboard 再把推荐值与 Cost Settings 里的单价相乘，得到「当前成本 vs 建议后成本」的对比。](/images/posts/cncf/277-kubernetes-resource-usage-estimate-workload-cost-with-goldilocks-open-source/01-cost-flow.svg)
 
 对于运行少量 Kubernetes 集群的团队，Goldilocks 是个很好的选择。当需要更深入的 Kubernetes 成本可见性与优化能力时，用户应考虑 Fairwinds Insights，也就是我们的 Kubernetes 治理平台。
 

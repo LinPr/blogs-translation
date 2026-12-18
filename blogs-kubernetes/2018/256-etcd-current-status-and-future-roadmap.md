@@ -39,8 +39,7 @@ etcd 是一个分布式键值存储，为管理分布式系统的协调状态提
 
 etcd v3.1 的特性带来了更好的读性能，以及版本升级期间更好的可用性。考虑到 etcd 至今在生产中的高使用率，这些特性对用户非常有用。它实现了 Raft read index，对线性一致读绕过了 [Raft WAL](https://godoc.org/github.com/etcd-io/etcd/wal) 的磁盘写入。follower 向 leader 请求 read index，leader 的响应会表明该 follower 是否已追平到与 leader 相同的进度。当 follower 的日志是最新的，quorum read 就在本地完成，不必走完整的 Raft 协议。因此读请求不再需要任何磁盘写入。etcd v3.1 还引入了自动领导权移交：当 etcd leader 收到中断信号时，它会自动把领导权移交给某个 follower。这在集群增加或失去成员时提供了更高的可用性。
 
-{{< figure src="/images/posts/kubernetes/256-etcd-current-status-and-future-roadmap/02-read-index.svg"
-    caption="Raft read index：follower 先向 leader 确认自己日志已追平，随后在本地完成 quorum read，整条读路径不产生 WAL 写入。" >}}
+![Raft read index：follower 先向 leader 确认自己日志已追平，随后在本地完成 quorum read，整条读路径不产生 WAL 写入。](/images/posts/kubernetes/256-etcd-current-status-and-future-roadmap/02-read-index.svg)
 
 ## etcd v3.2（2017 年夏）
 
@@ -66,8 +65,7 @@ etcd v3 的存储使用多版本并发控制（MVCC）模型，把键的更新�
 
 此外，etcd 维护者将继续改进 Kubernetes 的测试框架：面向可扩展性测试的 kubemark 集成、针对 etcd 的 Kubernetes API server 符合性测试（以提供发布建议与版本偏移策略）、为各云厂商明确符合性测试要求，等等。
 
-{{< figure src="/images/posts/kubernetes/256-etcd-current-status-and-future-roadmap/01-version-timeline.svg"
-    caption="etcd 各版本的演进主线：每一版都在回应 Kubernetes 在生产中暴露出的具体问题，从读放大、慢 follower，到选举风暴与磁盘膨胀。" >}}
+![etcd 各版本的演进主线：每一版都在回应 Kubernetes 在生产中暴露出的具体问题，从读放大、慢 follower，到选举风暴与磁盘膨胀。](/images/posts/kubernetes/256-etcd-current-status-and-future-roadmap/01-version-timeline.svg)
 
 ## etcd 加入 CNCF
 

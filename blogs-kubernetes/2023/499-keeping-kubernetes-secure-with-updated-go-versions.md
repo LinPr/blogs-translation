@@ -44,8 +44,7 @@
 
 下图示意了缺口是怎么产生的：Kubernetes 次版本的支持窗口比它构建时所用 Go 版本的支持窗口更长，两者不重合的那一段，就是没有任何 Go 安全修复可以采纳的「裸奔期」。
 
-{{< figure src="/images/posts/kubernetes/499-keeping-kubernetes-secure-with-updated-go-versions/01-support-gap.svg"
-    caption="Kubernetes 1.26 的支持期（约 14 个月）明显长于 Go 1.19 的支持期（约 12 个月，Go 1.21 发布即 EOL）；尾部约半年里 Kubernetes 分支仍受支持，但它所依赖的 Go 已经不再接收安全修复。" >}}
+![Kubernetes 1.26 的支持期（约 14 个月）明显长于 Go 1.19 的支持期（约 12 个月，Go 1.21 发布即 EOL）；尾部约半年里 Kubernetes 分支仍受支持，但它所依赖的 Go 已经不再接收安全修复。](/images/posts/kubernetes/499-keeping-kubernetes-secure-with-updated-go-versions/01-support-gap.svg)
 
 ## 解决方案
 

@@ -24,12 +24,12 @@
 
 5.x 的最新稳定版：
 
-- [下载 Grafana 5.2.3](/grafana/download/5.2.3?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 5.2.3](https://grafana.com/grafana/download/5.2.3?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
 - [Release notes](https://community.grafana.com/t/release-notes-v5-2-x/7894?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
 
 4.x 的最新稳定版：
 
-- [下载 Grafana 4.6.4](/grafana/download/4.6.4?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 4.6.4](https://grafana.com/grafana/download/4.6.4?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
 - [Release notes](https://community.grafana.com/t/release-notes-v4-6-x/3179?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)
 
 ## LDAP 与 OAuth 登录漏洞（CVE-2018-558213）
@@ -38,7 +38,7 @@
 
 ### 受影响版本
 
-Grafana 2.0 到 5.2.2 的版本都受此漏洞影响。[Grafana Cloud](/cloud?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 上的所有实例都已更新到 5.2.3。
+Grafana 2.0 到 5.2.2 的版本都受此漏洞影响。[Grafana Cloud](https://grafana.com/cloud?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 上的所有实例都已更新到 5.2.3。
 
 ### 解决方案与缓解措施
 
@@ -88,15 +88,15 @@ Grafana 2.0 到 5.2.2 的版本都受此漏洞影响。[Grafana Cloud](/cloud?pg
 
 ## 报送安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报送安全问题页面](/legal/report-a-security-issue/?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)，了解如何发送安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报送安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)，了解如何发送安全报告。
 
 ## 安全公告
 
-我们在社区站点上新建了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 的分类，之后任何包含安全修复的补丁都会在此发布摘要、修复方案与缓解细节。如果你有 [grafana.com](/?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 账号，可以在社区站点登录并订阅该分类的邮件更新，也可以通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
+我们在社区站点上新建了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 的分类，之后任何包含安全修复的补丁都会在此发布摘要、修复方案与缓解细节。如果你有 [grafana.com](https://grafana.com/?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 账号，可以在社区站点登录并订阅该分类的邮件更新，也可以通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
 
 ## 结论
 
-如果你运行的 Grafana 安装使用了 LDAP 或 OAuth，请尽快升级到 Grafana [5.2.3](/grafana/download/5.2.3?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 或 [4.6.4](/grafana/download/4.6.4?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)。
+如果你运行的 Grafana 安装使用了 LDAP 或 OAuth，请尽快升级到 Grafana [5.2.3](https://grafana.com/grafana/download/5.2.3?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text) 或 [4.6.4](https://grafana.com/grafana/download/4.6.4?pg=grafana-5-2-3-and-4-6-4-released-with-important-security-fix&plcmt=in-text)。
 
 ## 总结
 

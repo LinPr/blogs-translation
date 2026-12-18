@@ -143,8 +143,7 @@ oc get machineconfigpool worker -w
 
 下图是这一整条链路的落点：
 
-{{< figure src="/images/posts/cncf/1431-registry-mirror-authentication-with-kubernetes-secrets-2/01-mco-rollout.svg"
-    caption="OpenShift 4.21 的接线方式：MachineConfig 经 Machine Config Operator 滚动到 worker 节点，落到两个固定路径的文件上，kubelet 因为路径复用而自动启用 CRI-O credential provider。" >}}
+![OpenShift 4.21 的接线方式：MachineConfig 经 Machine Config Operator 滚动到 worker 节点，落到两个固定路径的文件上，kubelet 因为路径复用而自动启用 CRI-O credential provider。](/images/posts/cncf/1431-registry-mirror-authentication-with-kubernetes-secrets-2/01-mco-rollout.svg)
 
 ### 准备一个选定的节点用于测试
 
@@ -235,8 +234,7 @@ journalctl _COMM=crio-credential
 
 这条链路在 pod 侧的时序是这样的：
 
-{{< figure src="/images/posts/cncf/1431-registry-mirror-authentication-with-kubernetes-secrets-2/02-pull-sequence.svg"
-    caption="一次镜像拉取中，credential provider 按 pod 的 namespace 解析 Secret、匹配 mirror，并把认证写到 namespace 级 auth 文件，最后由 CRI-O 用该文件去拉镜像。" >}}
+![一次镜像拉取中，credential provider 按 pod 的 namespace 解析 Secret、匹配 mirror，并把认证写到 namespace 级 auth 文件，最后由 CRI-O 用该文件去拉镜像。](/images/posts/cncf/1431-registry-mirror-authentication-with-kubernetes-secrets-2/02-pull-sequence.svg)
 
 > 💡 **译注**：为什么日志里 `defaultCacheDuration` 被设成了夸张的 `1s`？因为 credential provider 的缓存是按「返回的 auth 文件」为粒度的，缓存太久会让 Secret 轮换无法及时生效——下一篇的验证里，如果改了 Secret 却仍旧拉到旧凭证，多半就是缓存窗口在起作用。教程把它压到 1 秒是为了让每次拉取都重新走一遍解析流程，便于观察日志；生产里应当根据 Secret 的轮换频率取一个折中值，而不是照抄 1s。
 

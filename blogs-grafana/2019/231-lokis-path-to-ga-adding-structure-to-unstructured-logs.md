@@ -21,9 +21,9 @@
 
 ---
 
-Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
+Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
 
-不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性，接下来几周会陆续介绍其中一些。本文聚焦于 Loki 的 pipeline stage。
+不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性，接下来几周会陆续介绍其中一些。本文聚焦于 Loki 的 pipeline stage。
 
 从一开始，Loki 最受期待、被要求最多的功能之一就围绕着同一件事：操作日志行。这件事的用例很多，包括提取标签、提取指标、从日志内容里设置时间戳，或者在日志行被发送给 Loki 之前先把它改掉。
 
@@ -33,7 +33,7 @@ Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus �
 
 下图是一条日志行在 Promtail 里经过 pipeline 时的大致路径，注意标签与日志正文在出口处分道扬镳：标签成为索引，正文只被压缩存储。
 
-{{< figure src="/images/posts/grafana/231-lokis-path-to-ga-adding-structure-to-unstructured-logs/01-pipeline.svg" caption="提取阶段负责把无结构文本拆成字段，改写阶段决定哪些字段升级为标签、时间戳取哪个值、正文留什么，最后的标签集进入 Loki 索引，正文则被压缩后落盘。" >}}
+![提取阶段负责把无结构文本拆成字段，改写阶段决定哪些字段升级为标签、时间戳取哪个值、正文留什么，最后的标签集进入 Loki 索引，正文则被压缩后落盘。](/images/posts/grafana/231-lokis-path-to-ga-adding-structure-to-unstructured-logs/01-pipeline.svg)
 
 目前有两类从日志中提取信息的阶段：JSON 与 regex。两者都会把提取出来的数据放进一张 *metadata map*（元数据映射，下文沿用代码里的叫法 `extracted`）。在此基础上，还有若干阶段可以用这些数据设置时间戳、改变输出、设置标签，以及/或者提取指标。
 
@@ -66,7 +66,7 @@ pipeline_stages:
 
 要记住标签存在基数（cardinality）上限。你不会希望标签出现大量不同的取值。举例来说，你通常会给日志打上一个 level，用来表示它的重要程度：info 或 debug；或者 warn 或 error，表示出了问题。这类维度的取值是有限的，于是你可以查询「level 等于 error 的所有日志」，从而拿到与错误相关的关键信息。
 
-所有日志阶段的详细说明以及更多示例可以在[文档](/docs/loki/latest/clients/promtail/pipelines)里找到。
+所有日志阶段的详细说明以及更多示例可以在[文档](https://grafana.com/docs/loki/latest/clients/promtail/pipelines)里找到。
 
 用这些积木，可以做出相当精巧的日志解析。下面是我们某个环境里的一个例子：
 
@@ -155,7 +155,7 @@ type Stage interface {
 {group=~”.+authentication_failed.+”}
 ```
 
-但假如这条日志行被复制成多份，每份都带上 `group` 标签，并且每份只保留一个逗号分隔值呢？这会带来一些不必要的日志行重复，但同时也能简化 `group` 标签本身以及对它的使用，让人不必再写正则，并且让 [Explore](/docs/features/explore/) 里标签值的自动补全变得直观得多。这种做法可能很值得，尤其考虑到 Loki 的压缩能相当高效地处理这种重复。
+但假如这条日志行被复制成多份，每份都带上 `group` 标签，并且每份只保留一个逗号分隔值呢？这会带来一些不必要的日志行重复，但同时也能简化 `group` 标签本身以及对它的使用，让人不必再写正则，并且让 [Explore](https://grafana.com/docs/features/explore/) 里标签值的自动补全变得直观得多。这种做法可能很值得，尤其考虑到 Loki 的压缩能相当高效地处理这种重复。
 
 把一条日志行拆成多条的另一个用例，是既保留原始未改动的日志行，又单独提取其中最常用的那部分、用标签区分：
 
@@ -174,11 +174,11 @@ type Stage interface {
 
 最后，我们也在探索并乐于听取关于「如何让用户分享自己的日志处理 pipeline 配置」的想法：可能是在 Loki 仓库里维护一份精选列表，也可能是更花哨的方案——让 Promtail 指向某个「仓库」来下载共享配置。
 
-去看[文档](/docs/loki/latest/clients/promtail/pipelines)，了解如何开始操作并提取日志行里的数据。
+去看[文档](https://grafana.com/docs/loki/latest/clients/promtail/pipelines)，了解如何开始操作并提取日志行里的数据。
 
 ## 更多关于 Loki
 
-在其他博文里，我们聚焦了 Loki 的关键特性，包括 [loki-canary 对日志缺失的早期发现](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及查询优化。欢迎回来看更多关于 Loki 的内容。
+在其他博文里，我们聚焦了 Loki 的关键特性，包括 [loki-canary 对日志缺失的早期发现](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及查询优化。欢迎回来看更多关于 Loki 的内容。
 
 ## 总结
 

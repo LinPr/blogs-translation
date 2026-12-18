@@ -76,15 +76,15 @@ WiFi 是适用面最广的选择。只要能设法拿到供电，你的设备就
 
 ## Prometheus 与时序数据
 
-现在你有了来自更多地方的更多数据，往哪儿放？你可能会说我偏心，但我会说是 [Prometheus](/oss/prometheus/)。;)
+现在你有了来自更多地方的更多数据，往哪儿放？你可能会说我偏心，但我会说是 [Prometheus](https://grafana.com/oss/prometheus/)。;)
 
-传感器记录的是某个值随时间的变化。这就是时序数据的定义本身。不论是温度、相对湿度、绝对湿度、物理距离，还是它们的组合——用来[观察你的牛油果](/blog/2021/03/08/how-i-built-a-monitoring-system-for-my-avocado-plant-with-arduino-and-grafana-cloud)——这些都是 Prometheus 生来就要处理的数据。几年前，[Goutham Veeramachaneni 玩过公开气象数据](https://promcon.io/2017-munich/talks/using-tsdb-as-a-library/)，借助 Prometheus TSDB 的设计拿到了好几个数量级的压缩比。此外，PromQL 允许对数据做[向量运算](https://en.wikipedia.org/wiki/Vector_processor)，这对任何和气象数据打交道的人来说都是福音。
+传感器记录的是某个值随时间的变化。这就是时序数据的定义本身。不论是温度、相对湿度、绝对湿度、物理距离，还是它们的组合——用来[观察你的牛油果](https://grafana.com/blog/2021/03/08/how-i-built-a-monitoring-system-for-my-avocado-plant-with-arduino-and-grafana-cloud)——这些都是 Prometheus 生来就要处理的数据。几年前，[Goutham Veeramachaneni 玩过公开气象数据](https://promcon.io/2017-munich/talks/using-tsdb-as-a-library/)，借助 Prometheus TSDB 的设计拿到了好几个数量级的压缩比。此外，PromQL 允许对数据做[向量运算](https://en.wikipedia.org/wiki/Vector_processor)，这对任何和气象数据打交道的人来说都是福音。
 
 Prometheus 所依赖的许多数学与科学，最初正是为了处理气象数据而创造出来的。对我来说，这以一种特别愉快的方式闭环了。
 
 ## 后续工作
 
-Goutham 会写一篇后续博客。如果你能猜到它会讲什么，而且那个领域又正好让你感兴趣，可以[在这里领取你的奖品](/about/careers/#jobs)。
+Goutham 会写一篇后续博客。如果你能猜到它会讲什么，而且那个领域又正好让你感兴趣，可以[在这里领取你的奖品](https://grafana.com/about/careers/#jobs)。
 
 ---
 

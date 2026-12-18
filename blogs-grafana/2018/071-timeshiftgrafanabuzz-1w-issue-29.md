@@ -39,7 +39,7 @@
 
 #### 博客圈
 
-[**Graphite 1.1：教老狗学新把戏**](/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/?utm_source=blog&utm_campaign=graphite&pg=timeshiftgrafanabuzz-1w-issue-29&plcmt=in-text)：Grafana Labs 自家的 Dan Cech 是 Graphite 项目的贡献者，几个最新特性的落地都离不开他。这篇文章讨论了其中五项最大的新增能力、它们如何工作，以及这个项目未来可以期待什么。
+[**Graphite 1.1：教老狗学新把戏**](https://grafana.com/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/?utm_source=blog&utm_campaign=graphite&pg=timeshiftgrafanabuzz-1w-issue-29&plcmt=in-text)：Grafana Labs 自家的 Dan Cech 是 Graphite 项目的贡献者，几个最新特性的落地都离不开他。这篇文章讨论了其中五项最大的新增能力、它们如何工作，以及这个项目未来可以期待什么。
 
 [**用 Prometheus 和 Grafana 给应用插桩**](https://chrismarchbanks.com/post/instrument-app-prometheus-grafana/)：Chris 带我们走了一遍从应用里取出有用指标有多容易，以及如何借此理解瓶颈与性能表现。文中他分享了自己写的一个应用——把 Gmail 账号的内容索引进 Elasticsearch，同时把指标送到 Prometheus；随后演示如何配置 Grafana，做出有意义的图和仪表盘。
 
@@ -90,7 +90,7 @@
 
 本期这 5 个更新里，Clickhouse 与 OpenHistorian 属于数据源插件，BT Status Dot 与 Carpet Plot 属于面板插件，Zabbix App 则是把两者打包在一起的「App」。区分它们的分工，是判断一次更新值不值得装的前提：
 
-{{< figure src="/images/posts/grafana/071-timeshiftgrafanabuzz-1w-issue-29/01-plugin-kinds.svg" caption="两类插件的分工：数据源插件把面板查询翻译成外部系统的请求，面板插件把返回的序列或表格画成图。Grafana 核心只负责调度，两头都可替换。" >}}
+![两类插件的分工：数据源插件把面板查询翻译成外部系统的请求，面板插件把返回的序列或表格画成图。Grafana 核心只负责调度，两头都可替换。](/images/posts/grafana/071-timeshiftgrafanabuzz-1w-issue-29/01-plugin-kinds.svg)
 
 > 💡 **译注**：这里要分清插件的两种类型，否则评估「一个更新值不值得装」时会看错重点。**数据源插件**（Clickhouse、OpenHistorian）负责把面板发出的查询翻译成外部系统的请求，它决定 Grafana「能连什么、能查什么」；**面板插件**（BT Status Dot、Carpet Plot）只负责把查询回来的数据画成什么样的图，它决定「看得见什么」。Zabbix App 属于打包型插件，一次安装会同时带来数据源与一组预置仪表盘，所以它的更新往往同时改动查询能力和展示方式。另外，`$from` / `$to` 这类模板变量是 Grafana 在查询下发前做的字符串替换，插件必须自己做类型转换——Clickhouse 那条「支持 round 取整」就是补上了这个转换。
 
@@ -164,7 +164,7 @@ IT 监控能在硬件损坏或性能瓶颈造成实际业务损失或中断之�
 
 感谢阅读本期的 timeShift。告诉我们你的想法！可以在下方本文评论区留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_29&pg=timeshiftgrafanabuzz-1w-issue-29&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_29&pg=timeshiftgrafanabuzz-1w-issue-29&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_29&pg=timeshiftgrafanabuzz-1w-issue-29&plcmt=in-text)。
 
 ---
 

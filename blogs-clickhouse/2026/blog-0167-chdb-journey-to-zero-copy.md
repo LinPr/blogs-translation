@@ -264,7 +264,7 @@ conn.close()
 
 从 DataFrame 进入 `Python()` 表函数到结果回到 DataFrame，全程不再有一次 Parquet 编解码往返：
 
-{{< figure src="/images/posts/clickhouse/blog-0167-chdb-journey-to-zero-copy/01-flow.svg" caption="chDB v4 的零拷贝生命周期：输入侧由 Python 表引擎直接读列缓冲，引擎在 GIL 之外并行执行，输出侧按列类型直映射为 NumPy dtype 返回。" >}}
+![chDB v4 的零拷贝生命周期：输入侧由 Python 表引擎直接读列缓冲，引擎在 GIL 之外并行执行，输出侧按列类型直映射为 NumPy dtype 返回。](/images/posts/clickhouse/blog-0167-chdb-journey-to-zero-copy/01-flow.svg)
 
 ### 输出侧零拷贝是怎么做的
 

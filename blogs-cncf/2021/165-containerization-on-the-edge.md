@@ -43,7 +43,7 @@ WebAssembly 另一个有意思的地方是：WebAssembly 程序往往可以像 s
 
 seL4 microkernel 可以充当 hypervisor。它能让一个 seL4 RTOS 与一个 Linux OS（下称 guest OS）在同一块硬件上并列运行。Linux guest OS 拥有文件系统、网络、用户账号、shell、CLI 等一整套功能与工具，但它不是实时的。seL4 这一侧是实时的，但没有图形界面、没有 shell（headless）。我们的做法是在 guest Linux 里运行 WasmEdge agent：把 WasmEdge 字节码文件上传并保存在 guest Linux 中，然后用 agent 调用安装在 seL4 里的 WasmEdge runner，热部署并执行这些字节码。架构如下图所示。
 
-{{< figure src="/images/posts/cncf/165-containerization-on-the-edge/01-layers.svg" caption="WasmEdge on seL4 的 agent / runner 分工：易用性与实时性分居两个 guest，agent 把字节码热部署给 seL4 侧的 runner 执行。" >}}
+![WasmEdge on seL4 的 agent / runner 分工：易用性与实时性分居两个 guest，agent 把字节码热部署给 seL4 侧的 runner 执行。](/images/posts/cncf/165-containerization-on-the-edge/01-layers.svg)
 
 这种 agent 与 runner 分离的架构，让我们能把 guest Linux 的易用性同 seL4 的健壮性、安全性与实时性能结合起来。
 

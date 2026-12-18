@@ -41,8 +41,7 @@ AI 是一个令人兴奋、快速演进的世界，有潜力增强每一个主�
 - 展示一个 Kanister Blueprint，它表达了某个主流向量数据库详细的备份与恢复操作。
 - 演示如何创建一个 ActionSet，把备份执行到对象存储，并把数据库恢复回你的环境。
 
-{{< figure src="/images/posts/cncf/994-backup-and-recovery-for-vector-databases-on-kubernetes-using-kanister/01-kanister-flow.svg"
-    caption="Kanister 的两层抽象与执行链路：ActionSet 是「这一次要做备份」的实例，Blueprint 是「备份某类数据库要经过哪些步骤」的模板，控制器按模板逐步执行并把结果推到对象存储。" >}}
+![Kanister 的两层抽象与执行链路：ActionSet 是「这一次要做备份」的实例，Blueprint 是「备份某类数据库要经过哪些步骤」的模板，控制器按模板逐步执行并把结果推到对象存储。](/images/posts/cncf/994-backup-and-recovery-for-vector-databases-on-kubernetes-using-kanister/01-kanister-flow.svg)
 
 这场实操演示会给你一条清晰的路线图，用 Kanister 保护你的 AI/ML 数据，并确保韧性与效率。
 

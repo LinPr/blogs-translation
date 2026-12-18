@@ -33,7 +33,7 @@
 
 对你——终端用户来说，这意味着你的反馈更加可见。你的 👍 不再是一条消失在长串讨论中的"+1"评论，而是成为一个可量化的数据点，帮助提升 issue 的权重。
 
-为了让这一改变落地，我们推出了几项措施。我们发布了面向 OpenTelemetry 维护者的[建议](https://github.com/open-telemetry/community/blob/706839937eb5886bb07da6bd9d63245839e3cc2f/guides/maintainer/popular-issues.md?from_branch=main)，说明如何管理和解读这些反应；我们的网站现在有一个部分解释[这对终端用户意味着什么](/community/end-user/issue-participation/)。你还会在所有 OTel 仓库的[issue 模板](https://github.com/open-telemetry/community/blob/706839937eb5886bb07da6bd9d63245839e3cc2f/guides/maintainer/popular-issues.md?from_branch=main#recommended-footnote-on-issue-templates)上看到新的脚注友情提醒。如果你要新建 issue，请保留该脚注，以便其他人能直接获取此建议。
+为了让这一改变落地，我们推出了几项措施。我们发布了面向 OpenTelemetry 维护者的[建议](https://github.com/open-telemetry/community/blob/706839937eb5886bb07da6bd9d63245839e3cc2f/guides/maintainer/popular-issues.md?from_branch=main)，说明如何管理和解读这些反应；我们的网站现在有一个部分解释[这对终端用户意味着什么](https://opentelemetry.io/community/end-user/issue-participation/)。你还会在所有 OTel 仓库的[issue 模板](https://github.com/open-telemetry/community/blob/706839937eb5886bb07da6bd9d63245839e3cc2f/guides/maintainer/popular-issues.md?from_branch=main#recommended-footnote-on-issue-templates)上看到新的脚注友情提醒。如果你要新建 issue，请保留该脚注，以便其他人能直接获取此建议。
 
 ## 产生影响快速指南
 

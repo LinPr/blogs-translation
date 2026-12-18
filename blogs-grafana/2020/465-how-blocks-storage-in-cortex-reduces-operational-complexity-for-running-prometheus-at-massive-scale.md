@@ -21,7 +21,7 @@
 
 ---
 
-[Cortex](https://cortexmetrics.io) 是 **Prometheus 的长期分布式存储**。它提供水平扩展能力、高可用、多租户，以及在查询高基数序列或大时间范围时[极快的查询性能](/blog/2019/12/18/even-more-blazin-fast-promql/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)。
+[Cortex](https://cortexmetrics.io) 是 **Prometheus 的长期分布式存储**。它提供水平扩展能力、高可用、多租户，以及在查询高基数序列或大时间范围时[极快的查询性能](https://grafana.com/blog/2019/12/18/even-more-blazin-fast-promql/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)。
 
 今天，已经有大型 Cortex 集群在存储数千万到数亿条活跃序列，99.5 分位查询延迟低于 2.5 秒。然而，支撑这种规模的架构本身可能带来可观的运维复杂度，并让「按租户设置保留期」「删除数据」这类功能的实现变得困难。
 
@@ -29,7 +29,7 @@
 
 ## 背景
 
-典型的部署方式是：一台或多台 [Prometheus](/oss/prometheus/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text) 服务器配置为把抓取到的序列 remote-write 到 Cortex，然后把 Grafana（或你惯用的查询工具）配置为从 Cortex 查回数据。在这种场景下，Prometheus 可以设置非常短的保留期，因为所有查询实际上是由 Cortex 自己服务的。
+典型的部署方式是：一台或多台 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text) 服务器配置为把抓取到的序列 remote-write 到 Cortex，然后把 Grafana（或你惯用的查询工具）配置为从 Cortex 查回数据。在这种场景下，Prometheus 可以设置非常短的保留期，因为所有查询实际上是由 Cortex 自己服务的。
 
 Cortex 暴露的是 100% 兼容 Prometheus 的 API，因此任何能查询 Prometheus 的客户端工具，都能用它对着 Cortex 跑一模一样的查询。
 
@@ -63,7 +63,7 @@ Cortex 暴露的是 100% 兼容 Prometheus 的 API，因此任何能查询 Prome
 
 下图是写路径的四个环节：
 
-{{< figure src="/images/posts/grafana/465-how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/01-architecture.svg" caption="Cortex blocks storage 的写路径：Prometheus 经 remote-write 推到 distributor，distributor 分片并以 3 倍复制投递给 ingester；ingester 每 2 小时产出一个 TSDB block 上传到对象存储，并多保留一段时间供 querier 与 store-gateway 发现。" >}}
+![Cortex blocks storage 的写路径：Prometheus 经 remote-write 推到 distributor，distributor 分片并以 3 倍复制投递给 ingester；ingester 每 2 小时产出一个 TSDB block 上传到对象存储，并多保留一段时间供 querier 与 store-gateway 发现。](/images/posts/grafana/465-how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/01-architecture.svg)
 
 **distributor** 是写路径的入口。典型部署是在一组 distributor 前面放一个负载均衡器，你的 Prometheus 服务器通过负载均衡器 remote-write 到 distributor。
 
@@ -101,11 +101,11 @@ query frontend 还提供其他能力，比如对齐起止时间戳让查询可�
 
 举个例子：过去几个月我们做了一个实验，把完全相同的一批序列（约 10M 活跃序列）同时写进两个 Cortex 集群，一个跑 chunks 存储，一个跑 blocks 存储。所有查询都通过 [Cortex query-tee](https://cortexmetrics.io/docs/operations/query-tee/) 同时发给两个集群，让它们在性能上直接对打。blocks storage 的表现并没有差多少——你自己看吧！
 
-后续几周的博客里我们会展开更多细节，但在收尾之前，我要说明：这些工作绝不是一个人的独角戏。它是一群人协作的成果，包括 Peter Stibrany（Cortex maintainer）、Ganesh Vernekar（Prometheus maintainer）、由 Bartek Plotka（Thanos 合著者）带领的 Thanos 社区、Cortex 社区，以及我。事实上，这项工作开启了 Thanos 与 Cortex 两个项目之间更紧密的协作，[Bartek 和我最近在 PromCon Online 上聊过这件事](/blog/2020/07/16/how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)。
+后续几周的博客里我们会展开更多细节，但在收尾之前，我要说明：这些工作绝不是一个人的独角戏。它是一群人协作的成果，包括 Peter Stibrany（Cortex maintainer）、Ganesh Vernekar（Prometheus maintainer）、由 Bartek Plotka（Thanos 合著者）带领的 Thanos 社区、Cortex 社区，以及我。事实上，这项工作开启了 Thanos 与 Cortex 两个项目之间更紧密的协作，[Bartek 和我最近在 PromCon Online 上聊过这件事](https://grafana.com/blog/2020/07/16/how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)。
 
-能每天和这么优秀的人一起工作，真的很棒，我非常感激有机会站在他们身边。如果这一切听起来有意思，考虑[加入我们](/about/careers/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)：我们在招人！
+能每天和这么优秀的人一起工作，真的很棒，我非常感激有机会站在他们身边。如果这一切听起来有意思，考虑[加入我们](https://grafana.com/about/careers/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text)：我们在招人！
 
-最后提醒一句：如果你在找一个能横向扩展 Prometheus 的托管方案，Cortex 正是驱动 [Grafana Cloud Hosted Metrics for Prometheus](/docs/grafana-cloud/metrics/prometheus/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text) 服务的底层技术。去看看！
+最后提醒一句：如果你在找一个能横向扩展 Prometheus 的托管方案，Cortex 正是驱动 [Grafana Cloud Hosted Metrics for Prometheus](https://grafana.com/docs/grafana-cloud/metrics/prometheus/?pg=how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale&plcmt=in-text) 服务的底层技术。去看看！
 
 感谢阅读，回头见！
 

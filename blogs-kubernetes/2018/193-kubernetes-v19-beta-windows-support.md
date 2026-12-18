@@ -46,8 +46,7 @@ Kubernetes 上 Windows Server 容器的一些关键特性改进包括：
 
 下图把 Linux 与 Windows 两条网络栈并排放，可以看出「Pod 共享网络」「Service 负载均衡」「CNI 插件」这三层在 Windows 上都需要另一套实现：
 
-{{< figure src="/images/posts/kubernetes/193-kubernetes-v19-beta-windows-support/01-linux-vs-windows.svg"
-    caption="Linux 与 Windows 的网络模型对照：netns → network compartment、iptables → VFP、CNI 插件可选范围；控制面始终留在 Linux。" >}}
+![Linux 与 Windows 的网络模型对照：netns → network compartment、iptables → VFP、CNI 插件可选范围；控制面始终留在 Linux。](/images/posts/kubernetes/193-kubernetes-v19-beta-windows-support/01-linux-vs-windows.svg)
 
 随着 Windows Server 1709 的发布，Microsoft 在操作系统和 Windows Host Networking Service（HNS）中启用了关键的网络能力，为产出一批能在 Kubernetes 中配合 Windows Server 容器工作的 CNI 插件铺平了道路。Kubernetes 1.9 支持的三层路由与网络 overlay 插件如下：
 
@@ -55,7 +54,7 @@ Kubernetes 上 Windows Server 容器的一些关键特性改进包括：
 2. Host-Gateway —— 在每台主机上配置 IP 路由
 3. Open vSwitch（OVS）与 Open Virtual Network（OVN）overlay —— 支持 STT 与 Geneve 隧道类型
 
-你可以阅读各自[配置、安装与运行时能力](/docs/getting-started-guides/windows/)的更多内容，为 Kubernetes 中的网络栈做出有依据的选择。
+你可以阅读各自[配置、安装与运行时能力](https://kubernetes.io/docs/getting-started-guides/windows/)的更多内容，为 Kubernetes 中的网络栈做出有依据的选择。
 
 尽管你仍需在 Linux 上运行 Kubernetes 控制面与 master 组件，你现在已经可以把 Windows Server 作为 Kubernetes 中的一个 Node 引入。对整个社区而言，这是一个巨大的里程碑与成就。我们将开始看到 .NET、.NET Core、ASP.NET、IIS、Windows 服务、Windows 可执行文件以及更多基于 Windows 的应用运行在 Kubernetes 中。
 

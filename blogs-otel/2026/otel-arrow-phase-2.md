@@ -19,7 +19,7 @@ OTel-Arrow 的[第一阶段](https://github.com/open-telemetry/otel-arrow/blob/c
 
 ---
 
-[第二阶段](/blog/2025/otel-arrow-phase-2/)提出了一个不同的问题：如果 Arrow 不仅用作线上传输格式，还作为管道内部的工作表示，会怎样？
+[第二阶段](https://opentelemetry.io/blog/2025/otel-arrow-phase-2/)提出了一个不同的问题：如果 Arrow 不仅用作线上传输格式，还作为管道内部的工作表示，会怎样？
 
 遥测数据量正在快速增长，这由更广泛的 OpenTelemetry 采用、更丰富的插桩以及更具动态性的 AI 与 agentic 工作负载共同推动。在这种规模下，删除一个属性、重命名字段、添加元数据、路由信号等常见管道操作，应当成本尽可能低。许多操作简单且重复：如果一个 processor 在一条记录里动了某个属性，它往往会在同一批里许多记录中动同一个属性。
 
@@ -29,7 +29,7 @@ OTel-Arrow 的[第一阶段](https://github.com/open-telemetry/otel-arrow/blob/c
 
 ## 一个为验证 Arrow 路径而构建的 Dataflow Engine
 
-为探索这个想法，我们构建了 OTel-Arrow Dataflow Engine——一个以 OTAP 为管道内主要表示、用 Rust 编写的运行时。它能端到端地消费和产出 OTAP 流，同时通过一条独立的一等公民数据路径支持 [OTLP](/docs/specs/otlp/)（OpenTelemetry Protocol）。
+为探索这个想法，我们构建了 OTel-Arrow Dataflow Engine——一个以 OTAP 为管道内主要表示、用 Rust 编写的运行时。它能端到端地消费和产出 OTAP 流，同时通过一条独立的一等公民数据路径支持 [OTLP](https://opentelemetry.io/docs/specs/otlp/)（OpenTelemetry Protocol）。
 
 这种双路径设计让我们能在同一运行时里比较两种模式：保持遥测在 Arrow record batch 里的 OTAP 直通路径，以及在显式边界上做 OTLP 与 OTAP 互转的 OTLP 兼容路径。结论很清楚：当遥测端到端留在 OTAP 路径上时，传输与处理成本显著下降。
 
@@ -61,7 +61,7 @@ Dataflow Engine 采用对 [NUMA 友好](https://www.kernel.org/doc/html/v4.18/vm
 
 ## 结果一：OTAP 保持处理低成本，背压约束过载
 
-![三张基准汇总图：OTAP 转换随重命名规则增加而增量 CPU 成本很低，更大批次 CPU 使用更低，过载下内存有界](3-takeaways.svg)
+![三张基准汇总图：OTAP 转换随重命名规则增加而增量 CPU 成本很低，更大批次 CPU 使用更低，过载下内存有界](<https://opentelemetry.io/blog/2026/otel-arrow-phase-2/3-takeaways.svg)
 
 图 1：转换基准测试汇总，展示对转换规则数量、批次大小行为以及过载行为的敏感度。
 
@@ -81,7 +81,7 @@ OTel Collector OTLP 路径代表当前 Collector。它先付出高昂的解码 O
 
 ## 结果二：扩展接近线性
 
-![比较 Dataflow Engine 在 1 到 16 核 OTLP 摄入下实测加速与理想线性扩展的图，16 核时达 14.6x](otlp-scaling.svg)
+![比较 Dataflow Engine 在 1 到 16 核 OTLP 摄入下实测加速与理想线性扩展的图，16 核时达 14.6x](<https://opentelemetry.io/blog/2026/otel-arrow-phase-2/otlp-scaling.svg)
 
 图 2：OTLP 扩展测试，比较 1 到 16 核的实测加速与理想线性扩展。
 
@@ -91,7 +91,7 @@ OTel Collector OTLP 路径代表当前 Collector。它先付出高昂的解码 O
 
 ## 结果三：OTAP 在同一运行时上提供更高吞吐
 
-![比较 Dataflow Engine 上 OTAP 与 OTLP 在不同核数下吞吐的图，OTAP 路径约为 10 到 20 倍吞吐](otap-scaling.svg)
+![比较 Dataflow Engine 上 OTAP 与 OTLP 在不同核数下吞吐的图，OTAP 路径约为 10 到 20 倍吞吐](<https://opentelemetry.io/blog/2026/otel-arrow-phase-2/otap-scaling.svg)
 
 图 3：OTel-Arrow Dataflow Engine 上 OTAP 与 OTLP 路径的吞吐比较。
 

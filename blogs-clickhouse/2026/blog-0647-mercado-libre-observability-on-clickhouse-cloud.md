@@ -71,7 +71,7 @@ O11y events 的第一版遵循标准的 OpenTelemetry 生产部署模式。应�
 
 *Mercado Libre 当前的架构，ClickHouse 前面有一个读代理和 O11y MCP server*
 
-{{< figure src="/images/posts/clickhouse/blog-0647-mercado-libre-observability-on-clickhouse-cloud/01-flow.svg" caption="写入链路整体未动：应用与 SDK、OTel collector、stream、consumer 都保持原样，只有最后的落点换成 ClickHouse Cloud，重活也随之从客户端挪到库内。" >}}
+![写入链路整体未动：应用与 SDK、OTel collector、stream、consumer 都保持原样，只有最后的落点换成 ClickHouse Cloud，重活也随之从客户端挪到库内。](/images/posts/clickhouse/blog-0647-mercado-libre-observability-on-clickhouse-cloud/01-flow.svg)
 
 在新架构里，重操作从客户端移到数据库中。转换、过滤和聚合现在通过 [materialized views](https://clickhouse.com/docs/materialized-views) 在 ClickHouse 内部执行。旧架构的复杂度随「用户总数 × span 总数」增长，而当前架构只随用户数增长。
 
@@ -85,7 +85,7 @@ O11y events 的第一版遵循标准的 OpenTelemetry 生产部署模式。应�
 
 *Mercado Libre 的分层表结构：原始数据以一天 TTL 落地，随后由 materialized view 填充 span 表（保留 30 天）与 metric 表（保留 90 天）*
 
-{{< figure src="/images/posts/clickhouse/blog-0647-mercado-libre-observability-on-clickhouse-cloud/02-layers.svg" caption="分层存储与 TTL：原始事件只留 1 天作为中转，span 表留 30 天供 trace 查询，metric 表留 90 天让分位数有足够长的历史窗口可比。" >}}
+![分层存储与 TTL：原始事件只留 1 天作为中转，span 表留 30 天供 trace 查询，metric 表留 90 天让分位数有足够长的历史窗口可比。](/images/posts/clickhouse/blog-0647-mercado-libre-observability-on-clickhouse-cloud/02-layers.svg)
 
 ## 高基数下的 trace 查询
 

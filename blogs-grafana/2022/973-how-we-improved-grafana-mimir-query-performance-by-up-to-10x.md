@@ -23,16 +23,15 @@ Grafana Mimir 承诺与 PromQL 完全兼容，做法是直接复用 Prometheus �
 
 本文的核心机制可以概括成一条链路：
 
-{{< figure src="/images/posts/grafana/973-how-we-improved-grafana-mimir-query-performance-by-up-to-10x/01-query-sharding.svg"
-    caption="query-frontend 把一条 PromQL 按 series 哈希切成 N 份，分发给多个 querier 并行执行，最后用 concat 把部分结果合并回完整结果。" >}}
+![query-frontend 把一条 PromQL 按 series 哈希切成 N 份，分发给多个 querier 并行执行，最后用 concat 把部分结果合并回完整结果。](/images/posts/grafana/973-how-we-improved-grafana-mimir-query-performance-by-up-to-10x/01-query-sharding.svg)
 
-今年早些时候，我们向世界介绍了 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)——一个面向 Prometheus 的高可扩展[开源时序数据库](https://github.com/grafana/mimir)。
+今年早些时候，我们向世界介绍了 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)——一个面向 Prometheus 的高可扩展[开源时序数据库](https://github.com/grafana/mimir)。
 
-Mimir 的承诺之一是 100% 兼容 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)，实现方式是复用 Prometheus 的 PromQL 引擎。但 Prometheus PromQL 引擎执行一条查询时**只用单线程**，所以无论你堆多少 CPU 核上去，单条查询永远只会占用一个核。这让引擎的实现与长期维护更简单，但不幸的是，对于那些高基数或 CPU 密集型的查询来说它很慢——通常查询求值时间会随需要处理的样本数直接增长。
+Mimir 的承诺之一是 100% 兼容 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)，实现方式是复用 Prometheus 的 PromQL 引擎。但 Prometheus PromQL 引擎执行一条查询时**只用单线程**，所以无论你堆多少 CPU 核上去，单条查询永远只会占用一个核。这让引擎的实现与长期维护更简单，但不幸的是，对于那些高基数或 CPU 密集型的查询来说它很慢——通常查询求值时间会随需要处理的样本数直接增长。
 
 > 💡 **译注**：为什么 Prometheus 的引擎坚持单线程？因为它要为每个查询构造一个稳定的、可预测的执行计划，而并行化会引入结果合并顺序、时间对齐、内存放大等一系列语义细节。Prometheus 单机场景下这个取舍是划算的：单条查询慢一点，但实现简单、bug 少。到了 Mimir 这种「一个集群服务成千上万租户、单条查询可能扫几十亿样本」的场景，这个取舍就不再成立了——所以 Mimir 没有去改引擎，而是在引擎外面做并行化，把「一条查询」拆成「多条等价子查询 + 一次合并」。这也是为什么兼容性得以保住：真正跑 PromQL 的还是那个引擎，只是被调用了更多次。
 
-Mimir 采用[微服务架构](/docs/mimir/latest/operators-guide/architecture/about-grafana-mimir-architecture/?pg=blog&plcmt=body-txt)，其所有[组件](/docs/mimir/latest/operators-guide/architecture/components/?pg=blog&plcmt=body-txt)都可以水平扩展。其中一个组件是 [querier](/docs/mimir/latest/operators-guide/architecture/components/querier/?pg=blog&plcmt=body-txt)，它负责求值 PromQL 查询：从 [ingester](/docs/mimir/latest/operators-guide/architecture/components/ingester/?pg=blog&plcmt=body-txt) 拉取最近的时序数据，并通过 [store-gateway](/docs/mimir/latest/operators-guide/architecture/components/store-gateway/?pg=blog&plcmt=body-txt) 从长期存储拉取历史数据。
+Mimir 采用[微服务架构](https://grafana.com/docs/mimir/latest/operators-guide/architecture/about-grafana-mimir-architecture/?pg=blog&plcmt=body-txt)，其所有[组件](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/?pg=blog&plcmt=body-txt)都可以水平扩展。其中一个组件是 [querier](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/querier/?pg=blog&plcmt=body-txt)，它负责求值 PromQL 查询：从 [ingester](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/ingester/?pg=blog&plcmt=body-txt) 拉取最近的时序数据，并通过 [store-gateway](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/store-gateway/?pg=blog&plcmt=body-txt) 从长期存储拉取历史数据。
 
 随着我们不断扩展、摄入越来越多的指标，能不能高效地查询它们就变得同样重要。也就是说，不只是能承接更多查询（这是传统上增加 querier 副本数能达到的效果），还要能在不牺牲性能的前提下处理更大、基数更高的查询。
 
@@ -45,7 +44,7 @@ Mimir 采用[微服务架构](/docs/mimir/latest/operators-guide/architecture/ab
 
 ## 查询分片在 Grafana Mimir 中的工作方式
 
-查询分片的工作方式是把一条查询分发到多个 querier 上（每个分片一个），每个部分查询只针对一部分 series 求值。结果的合并方式取决于查询里的聚合类型。分片的拆分与合并都由 [query-frontend](/docs/mimir/latest/operators-guide/architecture/components/query-frontend/?pg=blog&plcmt=body-txt) 完成，每个部分查询再被派发给一个 `querier`。
+查询分片的工作方式是把一条查询分发到多个 querier 上（每个分片一个），每个部分查询只针对一部分 series 求值。结果的合并方式取决于查询里的聚合类型。分片的拆分与合并都由 [query-frontend](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/query-frontend/?pg=blog&plcmt=body-txt) 完成，每个部分查询再被派发给一个 `querier`。
 
 一条查询里每个可分片的部分，都可能被拆成 `-query-frontend.query-sharding-total-shards` 个部分查询。例如把这个参数设为 `3`，那么 `sum(rate(metric[1m]))` 会这样执行：
 
@@ -67,9 +66,9 @@ sum(
 
 所有部分查询完成后，结果会被重新合并到一起。
 
-查询分片还能与 [split-and-merge compactor](/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt) 分片生成的存储块协同工作。这个进阶版 compactor 把 series 按分片写进不同的块，从而绕过 Prometheus TSDB 格式的一些限制。
+查询分片还能与 [split-and-merge compactor](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt) 分片生成的存储块协同工作。这个进阶版 compactor 把 series 按分片写进不同的块，从而绕过 Prometheus TSDB 格式的一些限制。
 
-querier 知道存储里哪些块是分片的，因此能只查询包含该分片指标的那些块。这个技巧进一步加快了查询执行，因为它把负载更均匀地分摊到了各个 [store-gateway](/docs/mimir/latest/operators-guide/architecture/components/store-gateway/?pg=blog&plcmt=body-txt) 上。你可以阅读我们[关于 Mimir compactor 工作原理的博客](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=blog&plcmt=body-txt)，了解它给查询分片带来的好处。
+querier 知道存储里哪些块是分片的，因此能只查询包含该分片指标的那些块。这个技巧进一步加快了查询执行，因为它把负载更均匀地分摊到了各个 [store-gateway](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/store-gateway/?pg=blog&plcmt=body-txt) 上。你可以阅读我们[关于 Mimir compactor 工作原理的博客](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=blog&plcmt=body-txt)，了解它给查询分片带来的好处。
 
 把上面的例子扩展到分片存储：当执行 `2_of_3` 这个分片的查询时，如果存储里一共有 6 个分片块，querier 只会查询块 2 和块 5——因为它能保证只有这两个块包含查询分片 `2_of_3` 的指标。
 
@@ -131,8 +130,7 @@ sum(
 
 所有生成的部分查询（这个例子里是 9 个）可以在 querier 池上并行执行：
 
-{{< figure src="/images/posts/grafana/973-how-we-improved-grafana-mimir-query-performance-by-up-to-10x/02-time-splitting-x-sharding.svg"
-    caption="两种分片是相乘关系：3 天的时间切分叠上每段 3 个 shard，一条查询展开成 9 个部分查询，在 querier 池里并行执行。" >}}
+![两种分片是相乘关系：3 天的时间切分叠上每段 3 个 shard，一条查询展开成 9 个部分查询，在 querier 池里并行执行。](/images/posts/grafana/973-how-we-improved-grafana-mimir-query-performance-by-up-to-10x/02-time-splitting-x-sharding.svg)
 
 你可能注意到，例子中 `-query-frontend.query-sharding-total-shards` 设为 3，但实际生成并执行了 9 个部分查询。这是因为该参数会与时间切分相乘，也可能再乘以查询类型与所用方法带来的倍数。因此，`-query-frontend.query-sharding-max-sharded-queries` 用来限制生成的部分查询总数（拆分顺序是先按时间、后按分片）。
 
@@ -142,7 +140,7 @@ sum(
 
 原文在此处配了一张对比截图：同一条高基数查询跑在同一个 Mimir 集群上，左侧未开启查询分片、右侧开启。在这个案例里，执行时间从约 38 秒降到了 4 秒。
 
-在 Grafana Labs，我们用 Grafana Mimir 支撑 [Grafana Cloud Metrics](/products/cloud/features/?pg=how-we-improved-grafana-mimir-query-performance-by-up-to-10x&plcmt=in-text#cloud-metrics)。尽管并非所有查询都可分片，但 Grafana Cloud 上运行的所有客户查询中，大约 60% 是被分片执行的——这带来了巨大的性能收益。
+在 Grafana Labs，我们用 Grafana Mimir 支撑 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=how-we-improved-grafana-mimir-query-performance-by-up-to-10x&plcmt=in-text#cloud-metrics)。尽管并非所有查询都可分片，但 Grafana Cloud 上运行的所有客户查询中，大约 60% 是被分片执行的——这带来了巨大的性能收益。
 
 原文配的 Grafana 面板展示了 Grafana Cloud 中被分片的查询占比。这样我们就能看到平均有多少查询是可分片的，从而知道多大概率能拿到性能收益。
 
@@ -152,9 +150,9 @@ sum(
 
 我们期待继续改进查询性能，并让 Grafana Mimir 的查询分片支持更多查询类型。
 
-你可以在 [Grafana Mimir 查询分片文档](/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)里进一步了解查询分片以及如何启用它。也可以按需观看我们的「[Grafana Mimir 入门](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」网络研讨会，或者在 [GitHub](https://github.com/grafana/mimir)、[grafana.com](/oss/mimir/?pg=blog&plcmt=body-txt) 上了解更多关于 Mimir 的内容。
+你可以在 [Grafana Mimir 查询分片文档](https://grafana.com/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)里进一步了解查询分片以及如何启用它。也可以按需观看我们的「[Grafana Mimir 入门](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」网络研讨会，或者在 [GitHub](https://github.com/grafana/mimir)、[grafana.com](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 上了解更多关于 Mimir 的内容。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费额度，以及适配各种使用场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 和 dashboard 最简便的方式。我们提供慷慨的永久免费额度，以及适配各种使用场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

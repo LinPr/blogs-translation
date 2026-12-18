@@ -22,17 +22,17 @@ Kubernetes 有集群认证、也有 AI 一致性认证，偏偏缺了「跑在�
 
 ---
 
-我们很高兴地宣布，Kubernetes 社区现在有了一个 [Workload Conformance 工作组](https://www.kubernetes.dev/community/community-groups/wg/workload-conformance/)。该工作组正在编写一份共享标准，描述[工作负载](/docs/concepts/workloads/)在 Kubernetes 上运行时的行为。要把它做对，我们需要两类人的输入：构建这些工作负载的人，以及运行承载这些工作负载的集群的人。
+我们很高兴地宣布，Kubernetes 社区现在有了一个 [Workload Conformance 工作组](https://www.kubernetes.dev/community/community-groups/wg/workload-conformance/)。该工作组正在编写一份共享标准，描述[工作负载](https://kubernetes.io/docs/concepts/workloads/)在 Kubernetes 上运行时的行为。要把它做对，我们需要两类人的输入：构建这些工作负载的人，以及运行承载这些工作负载的集群的人。
 
 ## 为什么工作负载需要一份共享标准
 
 [Certified Kubernetes](https://www.cncf.io/training/certification/software-conformance/) 测试的是集群，[Kubernetes AI Conformance](https://github.com/cncf/k8s-ai-conformance) 测试的是集群能否运行 AI 与 ML 工作负载。而工作负载本身没有任何同类的东西，于是集群运维者在例行维护或 Kubernetes 升级之前，仍然要逐个应用手工检查。
 
-他们发现的问题都很眼熟。一次例行的[节点 drain](/docs/tasks/administer-cluster/safely-drain-node/) 往往就是发现「某个应用无法容忍中断」的时机。一次升级可能打挂一个仍然依赖[已被移除的 API 版本](/docs/reference/using-api/deprecation-guide/)的应用。还有一些问题出现在日常运行中：工作负载申请了它并不需要的权限，或者预留了它从未使用的资源。
+他们发现的问题都很眼熟。一次例行的[节点 drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) 往往就是发现「某个应用无法容忍中断」的时机。一次升级可能打挂一个仍然依赖[已被移除的 API 版本](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)的应用。还有一些问题出现在日常运行中：工作负载申请了它并不需要的权限，或者预留了它从未使用的资源。
 
 > 💡 **译注**：节点 drain 之所以是这套评估的天然试金石，是因为它是 Kubernetes 里少数会**同时**触发 Pod 驱逐、重调度、优雅终止与 PDB（PodDisruptionBudget）约束的日常操作。一个应用在这条路径上暴露的问题——没有 readiness 探针、terminationGracePeriodSeconds 太短、单副本部署、本地存储依赖——平时都藏着，只有在 drain 时才一次性显形。工作负载一致性标准本质上就是把这些「只在维护窗口暴露」的隐性契约变成可测的显性条款。
 
-Kubernetes 已经记录了其中大部分内容，包括[安全](/docs/concepts/security/)和[处理中断](/docs/concepts/workloads/pods/disruptions/)。即便这样，每个集群运维者最终还是会重复同一套评估，而应用维护者也会从它支持的每一个环境收到同样的问题。一份共享的规范加上可重复的测试，能让这两拨人从同一条基线出发。
+Kubernetes 已经记录了其中大部分内容，包括[安全](https://kubernetes.io/docs/concepts/security/)和[处理中断](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)。即便这样，每个集群运维者最终还是会重复同一套评估，而应用维护者也会从它支持的每一个环境收到同样的问题。一份共享的规范加上可重复的测试，能让这两拨人从同一条基线出发。
 
 ## 工作组将交付什么
 

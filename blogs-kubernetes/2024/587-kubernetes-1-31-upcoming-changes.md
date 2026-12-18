@@ -26,18 +26,17 @@
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目为特性制定了[有据可查的弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定版 API 只有在存在更新的稳定版本时才能被弃用；每个稳定级别都有最短寿命要求。被弃用的 API 已标记为将在未来版本中移除，在真正移除之前它仍然可用（弃用后至少一年），但使用时会收到告警。已移除的 API 在当前版本中不再提供，你必须迁移到替代方案。
+Kubernetes 项目为特性制定了[有据可查的弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定版 API 只有在存在更新的稳定版本时才能被弃用；每个稳定级别都有最短寿命要求。被弃用的 API 已标记为将在未来版本中移除，在真正移除之前它仍然可用（弃用后至少一年），但使用时会收到告警。已移除的 API 在当前版本中不再提供，你必须迁移到替代方案。
 
 - 正式发布（GA）或稳定版 API 可以被标记为弃用，但不得在同一个 Kubernetes 大版本内被移除。
 - Beta 或预发布 API 在弃用之后必须继续支持 3 个版本。
 - Alpha 或实验性 API 可以在任意版本中被移除，无需事先的弃用通知。
 
-无论某个 API 被移除是因为特性从 Beta 晋升为 Stable，还是因为这个 API 本身没有成功，所有移除都遵循上述弃用策略。每当有 API 被移除，迁移方案都会在[文档](/docs/reference/using-api/deprecation-guide/)中说明。
+无论某个 API 被移除是因为特性从 Beta 晋升为 Stable，还是因为这个 API 本身没有成功，所有移除都遵循上述弃用策略。每当有 API 被移除，迁移方案都会在[文档](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)中说明。
 
 下图概括了 API 的生命周期与对应的移除规则：
 
-{{< figure src="/images/posts/kubernetes/587-kubernetes-1-31-upcoming-changes/01-api-lifecycle.svg"
-    caption="Kubernetes API 的生命周期：稳定级别越低，允许被移除的窗口越早；越靠近 Stable，拆除成本越高，也越需要提前一年以上做迁移准备。" >}}
+![Kubernetes API 的生命周期：稳定级别越低，允许被移除的窗口越早；越靠近 Stable，拆除成本越高，也越需要提前一年以上做迁移准备。](/images/posts/kubernetes/587-kubernetes-1-31-upcoming-changes/01-api-lifecycle.svg)
 
 > 💡 **译注**：这套规则解决的是一个很现实的问题——控制面组件、控制器、Operator、CI 脚本遍布整个生态，它们各自以不同节奏升级。如果 API 可以随意消失，任何一次集群升级都会变成「先升级谁」的排雷游戏。把「稳定级别」绑定到「最短寿命」，等于给所有客户端一个可预算的时间窗口：Alpha 随时可能消失所以不能用于生产，Beta 至少给你三个版本，Stable 则承诺不会在同一个大版本内消失。
 
@@ -57,15 +56,15 @@ Kubernetes 项目为特性制定了[有据可查的弃用策略](/docs/reference
 
 Node 的 `.status.nodeInfo.kubeProxyVersion` 字段在 Kubernetes v1.31 中被弃用，并将在后续版本中移除。弃用的原因是这个字段的值过去（现在也一样）并不准确：该字段由 kubelet 设置，而 kubelet 并没有关于 kube-proxy 版本、甚至 kube-proxy 是否在运行的可靠信息。
 
-`DisableNodeKubeProxyVersion` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)在 v1.31 中默认置为 `true`，kubelet 将不再尝试为其对应的 Node 设置 `.status.kubeProxyVersion` 字段。
+`DisableNodeKubeProxyVersion` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)在 v1.31 中默认置为 `true`，kubelet 将不再尝试为其对应的 Node 设置 `.status.kubeProxyVersion` 字段。
 
 ### 移除所有云厂商的 in-tree 集成
 
-正如[此前一篇文章](/blog/2024/05/20/completing-cloud-provider-migration/)所强调的，v1.31 发布将移除最后残留的云厂商 in-tree 集成支持。这并不意味着你无法再与云厂商集成，而是你现在**必须**采用推荐的外部集成方式。有些集成属于 Kubernetes 项目本身，有些则是第三方软件。
+正如[此前一篇文章](https://kubernetes.io/blog/2024/05/20/completing-cloud-provider-migration/)所强调的，v1.31 发布将移除最后残留的云厂商 in-tree 集成支持。这并不意味着你无法再与云厂商集成，而是你现在**必须**采用推荐的外部集成方式。有些集成属于 Kubernetes 项目本身，有些则是第三方软件。
 
 这个里程碑标志着所有云厂商集成从 Kubernetes 核心外部化的过程（[KEP-2395](https://github.com/kubernetes/enhancements/blob/master/keps/sig-cloud-provider/2395-removing-in-tree-cloud-providers/README.md)）已经完成——该过程始于 Kubernetes v1.26。这一变更让 Kubernetes 更接近一个真正厂商中立的平台。
 
-关于云厂商集成的更多细节，请阅读我们的 [v1.29 云厂商集成特性博客](/blog/2023/12/14/cloud-provider-integration-changes/)。关于 in-tree 代码移除的更多背景，建议查看 [v1.29 弃用博客](/blog/2023/11/16/kubernetes-1-29-upcoming-changes/#removal-of-in-tree-integrations-with-cloud-providers-kep-2395-https-kep-k8s-io-2395)。
+关于云厂商集成的更多细节，请阅读我们的 [v1.29 云厂商集成特性博客](https://kubernetes.io/blog/2023/12/14/cloud-provider-integration-changes/)。关于 in-tree 代码移除的更多背景，建议查看 [v1.29 弃用博客](https://kubernetes.io/blog/2023/11/16/kubernetes-1-29-upcoming-changes/#removal-of-in-tree-integrations-with-cloud-providers-kep-2395-https-kep-k8s-io-2395)。
 
 后一篇博客还包含了对需要迁移到 v1.29 及更高版本的用户有用的信息。
 
@@ -79,7 +78,7 @@ kubelet 的 `--keep-terminated-pod-volumes` 参数早在 2017 年就被弃用，
 
 ### 移除 CephFS 卷插件
 
-[CephFS 卷插件](/docs/concepts/storage/volumes/#cephfs)在本版本中被移除，`cephfs` 卷类型不再可用。
+[CephFS 卷插件](https://kubernetes.io/docs/concepts/storage/volumes/#cephfs)在本版本中被移除，`cephfs` 卷类型不再可用。
 
 建议改用 [CephFS CSI 驱动](https://github.com/ceph/ceph-csi/)作为第三方存储驱动。如果你在把集群升级到 v1.31 之前使用了 CephFS 卷插件，必须重新部署应用以使用新驱动。
 
@@ -87,7 +86,7 @@ CephFS 卷插件在 v1.28 中已被正式标记为弃用。
 
 ### 移除 Ceph RBD 卷插件
 
-v1.31 发布将移除 [Ceph RBD 卷插件](/docs/concepts/storage/volumes/#rbd)及其 CSI 迁移支持，`rbd` 卷类型不再可用。
+v1.31 发布将移除 [Ceph RBD 卷插件](https://kubernetes.io/docs/concepts/storage/volumes/#rbd)及其 CSI 迁移支持，`rbd` 卷类型不再可用。
 
 建议在集群中改用 [RBD CSI 驱动](https://github.com/ceph/ceph-csi/)。如果你在把集群升级到 v1.31 之前使用了 Ceph RBD 卷插件，必须重新部署应用以使用新驱动。
 
@@ -97,24 +96,24 @@ Ceph RBD 卷插件在 v1.28 中已被正式标记为弃用。
 
 ### 弃用 kube-scheduler 中的非 CSI 卷限制插件
 
-v1.31 发布将弃用所有非 CSI 的卷限制调度插件，并从[默认插件](/docs/reference/scheduling/config/)中移除若干早已弃用的插件，包括：
+v1.31 发布将弃用所有非 CSI 的卷限制调度插件，并从[默认插件](https://kubernetes.io/docs/reference/scheduling/config/)中移除若干早已弃用的插件，包括：
 
 - `AzureDiskLimits`
 - `CinderLimits`
 - `EBSLimits`
 - `GCEPDLimits`
 
-建议改用 `NodeVolumeLimits` 插件，因为上述卷类型都已完成 CSI 迁移，`NodeVolumeLimits` 能够承担与被移除插件相同的功能。如果你在[调度器配置](/docs/reference/scheduling/config/)中显式使用了这些插件，请替换为 `NodeVolumeLimits`。`AzureDiskLimits`、`CinderLimits`、`EBSLimits`、`GCEPDLimits` 将在未来版本中被移除。
+建议改用 `NodeVolumeLimits` 插件，因为上述卷类型都已完成 CSI 迁移，`NodeVolumeLimits` 能够承担与被移除插件相同的功能。如果你在[调度器配置](https://kubernetes.io/docs/reference/scheduling/config/)中显式使用了这些插件，请替换为 `NodeVolumeLimits`。`AzureDiskLimits`、`CinderLimits`、`EBSLimits`、`GCEPDLimits` 将在未来版本中被移除。
 
 这些插件自 Kubernetes v1.14 起就已弃用，因此将从默认调度器插件列表中移除。
 
 ## 展望未来
 
-[Kubernetes v1.32](/docs/reference/using-api/deprecation-guide/#v1-32) 计划中的 API 移除清单包括：
+[Kubernetes v1.32](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32) 计划中的 API 移除清单包括：
 
 - FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta3` API 版本将被移除。为做好准备，你可以编辑现有 manifest，并把客户端软件改写成使用自 v1.29 起提供的 `flowcontrol.apiserver.k8s.io/v1` 版本。所有已持久化的对象都能通过新 API 访问。`flowcontrol.apiserver.k8s.io/v1beta3` 中值得注意的变化是：PriorityLevelConfiguration 的 `spec.limited.nominalConcurrencyShares` 字段仅在未指定时才默认为 30，显式写 0 不会再被改成 30。
 
-更多信息请参阅 [API 弃用指南](/docs/reference/using-api/deprecation-guide/#v1-32)。
+更多信息请参阅 [API 弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-32)。
 
 ## 想了解更多？
 

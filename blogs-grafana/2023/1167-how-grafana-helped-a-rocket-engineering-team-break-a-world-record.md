@@ -31,7 +31,7 @@ T-5、4、3、2、1。点火！
 
 作为 Project Ares 电子子团队的负责人，我亲眼见证了这个破纪录的特殊时刻——也见证了它之前控制掩体里那些紧张的场面。（下文我会详细讲。）看着一个自己做了将近两年的产品最终在一团火焰中圆满成功，那种感觉相当不真实。
 
-要走到能成功发射这一步，需要在实验室里投入无数个小时。我们团队重度依赖的工具之一就是 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)。借助仪表盘，我们可以快速把数据可视化，并在测试与发射的关键阶段监控潜在的硬件问题。
+要走到能成功发射这一步，需要在实验室里投入无数个小时。我们团队重度依赖的工具之一就是 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)。借助仪表盘，我们可以快速把数据可视化，并在测试与发射的关键阶段监控潜在的硬件问题。
 
 在本文中，我将分享我们典型的开发周期里发生了什么，并解释我们如何用 Grafana 来开发、测试和发射这些破纪录的火箭。
 
@@ -47,10 +47,9 @@ T-5、4、3、2、1。点火！
 
 压力传感器把压力转换成以变化电压表示的电子信号。热电偶做的事情本质上一样，只不过它的电压随温度变化。把压力传感器与热电偶结合起来，我们就能从液氧罐和燃料罐取得压力与温度数据，确认系统是否在标称状态下工作。
 
-我们今年的软件栈包括 Flask、Telegraf、InfluxDB 和 [Grafana](/docs/?pg=blog&plcmt=body-txt)。下图是整个地面系统的架构总览：
+我们今年的软件栈包括 Flask、Telegraf、InfluxDB 和 [Grafana](https://grafana.com/docs/?pg=blog&plcmt=body-txt)。下图是整个地面系统的架构总览：
 
-{{< figure src="/images/posts/grafana/1167-how-grafana-helped-a-rocket-engineering-team-break-a-world-record/01-ground-system.svg"
-    caption="地面系统数据流：压力传感器/热电偶/称重传感器输出原始电压，Telegraf 采集后写入 InfluxDB，Grafana 负责实时仪表盘与回放。" >}}
+![地面系统数据流：压力传感器/热电偶/称重传感器输出原始电压，Telegraf 采集后写入 InfluxDB，Grafana 负责实时仪表盘与回放。](/images/posts/grafana/1167-how-grafana-helped-a-rocket-engineering-team-break-a-world-record/01-ground-system.svg)
 
 > 💡 **译注**：这里值得注意的是「为什么不直接在串口终端里看数字」。火箭测试的数据是**带时间轴的多路信号**：阀门动作、继电器吸合、罐体压力曲线必须对齐到同一条时间轴上才能看出因果关系（比如「压力掉了」是发生在阀门打开之前还是之后）。InfluxDB 这类时序库负责把多路信号按时间对齐存储，Grafana 负责把对齐后的曲线画出来并支持事后回放——这正是纯串口日志做不到的事。
 

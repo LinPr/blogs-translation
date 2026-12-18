@@ -37,7 +37,7 @@
 
 下图是写入侧：指标从应用一直流到 whisper 文件，每一跳都在做「校验 + 分发」。
 
-{{< figure src="/images/posts/grafana/156-how-booking-com-handles-millions-of-metrics-per-second-with-graphite/01-ingest-flow.svg" caption="写入链路：应用以 line protocol 推到本地 relay，本地 relay 再转发到中心 relay 做分片与改写，最终由内嵌 carbonserver 的 go-carbon 落到 whisper 文件；故障时 relay 负责缓冲，避免丢点。" >}}
+![写入链路：应用以 line protocol 推到本地 relay，本地 relay 再转发到中心 relay 做分片与改写，最终由内嵌 carbonserver 的 go-carbon 落到 whisper 文件；故障时 relay 负责缓冲，避免丢点。](/images/posts/grafana/156-how-booking-com-handles-millions-of-metrics-per-second-with-graphite/01-ingest-flow.svg)
 
 ## 重写 relay
 
@@ -61,7 +61,7 @@
 
 查询方向正好相反：一次查询必须打到所有可能持有该指标的后端，再把碎片拼回完整序列。
 
-{{< figure src="/images/posts/grafana/156-how-booking-com-handles-millions-of-metrics-per-second-with-graphite/02-query-fanout.svg" caption="查询链路：CarbonAPI（含 Carbon Zipper）把一次渲染请求扇出到所有后端，缺失的空洞用其他副本补齐——这就是「两台服务器数据量不同、刷新结果就不同」被治好的原因。" >}}
+![查询链路：CarbonAPI（含 Carbon Zipper）把一次渲染请求扇出到所有后端，缺失的空洞用其他副本补齐——这就是「两台服务器数据量不同、刷新结果就不同」被治好的原因。](/images/posts/grafana/156-how-booking-com-handles-millions-of-metrics-per-second-with-graphite/02-query-fanout.svg)
 
 他们还决定替换掉那个不好维护的 carbon cache，换成一个叫 [Go Carbon](https://github.com/lomik/go-carbon) 的开源项目。「我们给它贡献了一些代码，让它能读取指标并以 Graphite web 期望的方式呈现，」Smirnov 说。「这也解决了部分查询速度问题：在我们的测试里，Graphite web 查 carbon cache 大概能做到每秒 80 次请求，而用 Go 重写之后，每个后端接近每秒 3000 次请求。」
 

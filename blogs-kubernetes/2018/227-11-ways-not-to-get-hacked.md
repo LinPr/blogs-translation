@@ -46,8 +46,7 @@ Kubernetes 的安全性自项目诞生以来已经走了很长一段路，但仍
 
 下图是文章的加固顺序，也是攻击者通常会走的路径：从 API server 与 etcd 往里打，再借工作负载逃逸到节点，最后横移到其他服务。
 
-{{< figure src="/images/posts/kubernetes/227-11-ways-not-to-get-hacked/01-hardening-layers.svg"
-    caption="三层加固与逐层的具体手段：控制平面守住 API server 与 etcd，工作负载守住容器边界与 Pod 间流量，服务网格用 mTLS 身份替代静态 IP 与防火墙。" >}}
+![三层加固与逐层的具体手段：控制平面守住 API server 与 etcd，工作负载守住容器边界与 Pod 间流量，服务网格用 mTLS 身份替代静态 IP 与防火墙。](/images/posts/kubernetes/227-11-ways-not-to-get-hacked/01-hardening-layers.svg)
 
 ### 1. 处处 TLS
 
@@ -55,7 +54,7 @@ Kubernetes 的安全性自项目诞生以来已经走了很长一段路，但仍
 
 > 注意：某些组件和安装方式可能会在本地端口上启用 HTTP，管理员应熟悉每个组件的设置，识别出潜在的不安全流量。
 
-[来源](/docs/tasks/administer-cluster/securing-a-cluster/#use-transport-level-security-tls-for-all-api-traffic)
+[来源](https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/#use-transport-level-security-tls-for-all-api-traffic)
 
 [Lucas Käldström](https://docs.google.com/presentation/d/1Gp-2blk5WExI_QR59EUZdwfO2BWLJqa626mK2ej-huo/edit#slide=id.g1e639c415b_0_56) 的这张网络图展示了 TLS 理想情况下应该被应用的位置：master 上每个组件之间，以及 Kubelet 与 API server 之间。[Kelsey Hightower](https://twitter.com/kelseyhightower/) 的经典教程 [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way/blob/1.9.0/docs/04-certificate-authority.md) 给出了详细的手工操作步骤，[etcd 的安全模型](https://coreos.com/etcd/docs/latest/op-guide/security.html)文档同样如此。
 
@@ -79,11 +78,11 @@ Kubernetes 的安全性自项目诞生以来已经走了很长一段路，但仍
 --no-enable-legacy-authorization
 ```
 
-关于集群服务的 RBAC 策略，有大量[不错的示例](https://docs.bitnami.com/kubernetes/how-to/configure-rbac-in-your-kubernetes-cluster/)（以及[这些策略合集](https://github.com/uruddarraju/kubernetes-rbac-policies)），还有[官方文档](/docs/admin/authorization/rbac/#role-binding-examples)。而且事情不必到此为止——细粒度的 RBAC 策略可以从审计日志里用 [audit2rbac](https://github.com/liggitt/audit2rbac) 反推出来。
+关于集群服务的 RBAC 策略，有大量[不错的示例](https://docs.bitnami.com/kubernetes/how-to/configure-rbac-in-your-kubernetes-cluster/)（以及[这些策略合集](https://github.com/uruddarraju/kubernetes-rbac-policies)），还有[官方文档](https://kubernetes.io/docs/admin/authorization/rbac/#role-binding-examples)。而且事情不必到此为止——细粒度的 RBAC 策略可以从审计日志里用 [audit2rbac](https://github.com/liggitt/audit2rbac) 反推出来。
 
 错误或过度宽松的 RBAC 策略，在 Pod 被攻破时就是安全隐患。维持最小权限，并持续评审、改进 RBAC 规则，应该被视为团队开发流程里的「技术债卫生」的一部分。
 
-[审计日志](/docs/tasks/debug/debug-cluster/audit/)（在 1.10 中为 beta）提供可定制的 API 日志，既能记到 payload 层（例如请求与响应），也能记到 metadata 层。日志级别可以按组织的安全策略调整——[GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/audit-logging#audit_policy) 提供了合理的默认值帮你起步。
+[审计日志](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)（在 1.10 中为 beta）提供可定制的 API 日志，既能记到 payload 层（例如请求与响应），也能记到 metadata 层。日志级别可以按组织的安全策略调整——[GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/audit-logging#audit_policy) 提供了合理的默认值帮你起步。
 
 对于 get、list、watch 这类读请求，审计日志里只保存请求对象，不保存响应对象。对于涉及敏感数据的请求（如 Secret 和 ConfigMap），只导出 metadata。对于其他所有请求，请求对象与响应对象都会写入审计日志。
 
@@ -113,9 +112,9 @@ etcd 应配置 [peer 与 client TLS 证书](https://github.com/coreos/etcd/blob/
 
 **安全上的一个最佳实践是定期轮换加密密钥与证书，以限制密钥泄露时的「爆炸半径」。**
 
-Kubernetes 会[自动轮换一部分证书](/docs/tasks/tls/certificate-rotation/)（尤其是 kubelet 的客户端与服务端证书），做法是在既有凭据过期时创建新的 CSR。
+Kubernetes 会[自动轮换一部分证书](https://kubernetes.io/docs/tasks/tls/certificate-rotation/)（尤其是 kubelet 的客户端与服务端证书），做法是在既有凭据过期时创建新的 CSR。
 
-然而，API server 用来加密 etcd 中值的[对称加密密钥](/docs/tasks/administer-cluster/encrypt-data/)并不会自动轮换——必须[手工轮换](https://www.twistlock.com/2017/08/02/kubernetes-secrets-encryption/)。这需要 master 访问权限，因此托管服务（如 GKE 或 AKS）会把这个麻烦从运维人员那里抽象掉。
+然而，API server 用来加密 etcd 中值的[对称加密密钥](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/)并不会自动轮换——必须[手工轮换](https://www.twistlock.com/2017/08/02/kubernetes-secrets-encryption/)。这需要 master 访问权限，因此托管服务（如 GKE 或 AKS）会把这个麻烦从运维人员那里抽象掉。
 
 ## 第二部分：工作负载
 
@@ -127,7 +126,7 @@ Kubernetes 会[自动轮换一部分证书](/docs/tasks/tls/certificate-rotation
 
 像 [bane](https://github.com/genuinetools/bane) 这样的工具可以帮助生成 AppArmor 配置，[docker-slim](https://github.com/docker-slim/docker-slim#quick-seccomp-example) 可以生成 seccomp 配置，但要当心——在验证这些策略生效后的副作用时，需要一套完整的测试集来走遍应用的所有代码路径。
 
-[PodSecurityPolicy](/docs/concepts/policy/pod-security-policy/) 可以用来强制要求使用安全扩展以及其他 Kubernetes 安全指令。它们提供了 Pod 被提交到 API server 时必须满足的最低契约——包括安全配置、特权标志，以及对 host 网络、进程或 IPC namespace 的共享。
+[PodSecurityPolicy](https://kubernetes.io/docs/concepts/policy/pod-security-policy/) 可以用来强制要求使用安全扩展以及其他 Kubernetes 安全指令。它们提供了 Pod 被提交到 API server 时必须满足的最低契约——包括安全配置、特权标志，以及对 host 网络、进程或 IPC namespace 的共享。
 
 这些指令很重要，因为它们有助于防止容器化进程逃出隔离边界。[Tim Allclair](https://twitter.com/tallclair) 的[示例 PodSecurityPolicy](https://gist.github.com/tallclair/11981031b6bfa829bb1fb9dcb7e026b0) 是一份全面的参考资料，你可以按自己的用例定制。
 
@@ -215,7 +214,7 @@ spec:
 
 ### 9. 使用 NetworkPolicy
 
-**默认情况下，Kubernetes 的网络允许所有 Pod 到 Pod 的流量；这可以用 [Network Policy](/docs/concepts/services-networking/network-policies/) 来限制。**
+**默认情况下，Kubernetes 的网络允许所有 Pod 到 Pod 的流量；这可以用 [Network Policy](https://kubernetes.io/docs/concepts/services-networking/network-policies/) 来限制。**
 
 传统服务用防火墙来做限制，防火墙为每个服务使用静态 IP 与端口范围。由于这些 IP 极少变化，它们在历史上被当作一种身份形式。容器则很少有静态 IP——它们被设计成快速失败、快速重新调度，并使用服务发现而不是静态 IP 地址。这些特性意味着防火墙变得远为难以配置和评审。
 
@@ -279,7 +278,7 @@ k8s: # used for Kubernetes pods
 
 **Web 服务器给它所连接的网络带来一块攻击面：扫描镜像内已安装的文件能确保不存在攻击者可以用来获得容器远程访问权限的已知漏洞。如果攻击者真的进来了，IDS（Intrusion Detection System，入侵检测系统）能发现他们。**
 
-Kubernetes 通过一系列[准入控制器](/docs/admin/admission-controllers/)闸门来允许 Pod 进入集群，这些闸门作用于 Pod 以及 Deployment 之类的其他资源。这些闸门可以校验每个 Pod 是否准入、或改变它的内容，而且现在支持后端 webhook。
+Kubernetes 通过一系列[准入控制器](https://kubernetes.io/docs/admin/admission-controllers/)闸门来允许 Pod 进入集群，这些闸门作用于 Pod 以及 Deployment 之类的其他资源。这些闸门可以校验每个 Pod 是否准入、或改变它的内容，而且现在支持后端 webhook。
 
 容器镜像扫描工具可以利用这些 webhook，在镜像被部署到集群之前做校验。未通过检查的镜像可以被拒绝准入。
 

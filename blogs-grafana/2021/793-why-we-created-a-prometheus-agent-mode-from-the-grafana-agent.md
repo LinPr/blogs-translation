@@ -24,7 +24,7 @@
 
 这个特性的历史有点长：
 
-- 2020-03-18，我们[发布](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=why-we-created-a-prometheus-agent-mode-from-the-grafana-agent&plcmt=in-text)了 Grafana Agent——一个不需要 TSDB、仅靠 [remote write](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write) 发送指标的 Prometheus 子集。
+- 2020-03-18，我们[发布](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=why-we-created-a-prometheus-agent-mode-from-the-grafana-agent&plcmt=in-text)了 Grafana Agent——一个不需要 TSDB、仅靠 [remote write](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write) 发送指标的 Prometheus 子集。
 - 2020-12-17，Prometheus 团队召开开发者峰会，[同意](https://docs.google.com/document/d/1iO1QHRyABaIpc6xXB1oqu91jYL1QQibEpvQqXfQF-WA/edit)在官方 Prometheus 项目中覆盖类似 Grafana Agent 的功能。
 - 2021-01-27，我发布了一份[提案](https://docs.google.com/document/d/1cCcoFgjDFwU2n823tKuMvrIhzHty4UDyn0IcfUHiyyI/edit#)，说明可以如何通过把 Grafana Agent 代码上移来实现这件事。
 - 2021-05-05，把 Grafana Agent 代码上移的初始 [PR](https://github.com/prometheus/prometheus/pull/8785) 被打开。
@@ -34,21 +34,20 @@
 
 ## Grafana Agent
 
-2020 年我们首次发布 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=in-text) 时只有一个目标：成为 Prometheus 面向云优化的子集，并且复用同一套久经考验的 Prometheus 代码。做法是把 Prometheus 裁剪成「agent 模式」——除依赖 TSDB 的部分之外，复用全部 Prometheus 代码。
+2020 年我们首次发布 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=in-text) 时只有一个目标：成为 Prometheus 面向云优化的子集，并且复用同一套久经考验的 Prometheus 代码。做法是把 Prometheus 裁剪成「agent 模式」——除依赖 TSDB 的部分之外，复用全部 Prometheus 代码。
 
 这带来几个独特的取舍。当目标是一个兼容 Prometheus 的 remote write 端点时，你用的内存和存储更少，但本地会失去依赖 TSDB 的功能，比如查询、recording rules 和告警。
 
 下图对比两种形态的能力边界：
 
-{{< figure src="/images/posts/grafana/793-why-we-created-a-prometheus-agent-mode-from-the-grafana-agent/01-agent-vs-prometheus.svg"
-    caption="全功能 Prometheus 抓取后写入本地 TSDB 再提供查询与告警；Agent 模式复用同一套抓取与 remote_write 代码，但省掉 TSDB，因此本地无查询、无 recording rules、无告警。" >}}
+![全功能 Prometheus 抓取后写入本地 TSDB 再提供查询与告警；Agent 模式复用同一套抓取与 remote_write 代码，但省掉 TSDB，因此本地无查询、无 recording rules、无告警。](/images/posts/grafana/793-why-we-created-a-prometheus-agent-mode-from-the-grafana-agent/01-agent-vs-prometheus.svg)
 
-十九个版本之后，变化很大。我们陆续加了内置 Prometheus exporter 的支持（称为[集成](/docs/agent/latest/configuration/integrations/?pg=blog&plcmt=in-text)）、面向把 Grafana Agent 当作服务托管的运维方的[可扩展模式](/docs/agent/latest/scraping-service/?pg=blog&plcmt=in-text)、对 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text) 兼容日志的支持，最后还有面向 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 的 OTLP 链路支持。
+十九个版本之后，变化很大。我们陆续加了内置 Prometheus exporter 的支持（称为[集成](https://grafana.com/docs/agent/latest/configuration/integrations/?pg=blog&plcmt=in-text)）、面向把 Grafana Agent 当作服务托管的运维方的[可扩展模式](https://grafana.com/docs/agent/latest/scraping-service/?pg=blog&plcmt=in-text)、对 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 兼容日志的支持，最后还有面向 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 的 OTLP 链路支持。
 
 今天我会说，Grafana Agent 作为一个项目有三个主要目标：
 
 1. 成为一套有主见的开源遥测栈的最佳搭档：指标用 Prometheus、日志用 Grafana Loki、链路用 Grafana Tempo。这三个项目有大量共同点，彼此配合得很好。
-2. 支撑新的用例（即人们会怎么用 Grafana Agent 转发遥测数据），而这些用例又反过来服务第一个目标。[host filtering 模式](/docs/agent/latest/operation-guide/?pg=why-we-created-a-prometheus-agent-mode-from-the-grafana-agent&plcmt=in-text#host-filtering/?pg=blog)和「一个没有存储的 Prometheus」这个概念都是例子。
+2. 支撑新的用例（即人们会怎么用 Grafana Agent 转发遥测数据），而这些用例又反过来服务第一个目标。[host filtering 模式](https://grafana.com/docs/agent/latest/operation-guide/?pg=why-we-created-a-prometheus-agent-mode-from-the-grafana-agent&plcmt=in-text#host-filtering/?pg=blog)和「一个没有存储的 Prometheus」这个概念都是例子。
 3. 把验证过的用例分享给更大的生态，从而整体强化开源可观测性。我们把 [SigV4 支持](https://github.com/prometheus/prometheus/pull/8509)共享给 Prometheus 就是这么做的一次，Prometheus Agent 则是又一个例子。
 
 我不会假装第一个目标不模糊。「最佳」是主观的，不过我倾向于用性能、兼容性和可用用例三者的组合来衡量它。可用用例会延续到第二个目标，而我认为这也正是这个项目对用户、维护者和贡献者最令人兴奋的地方。

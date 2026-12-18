@@ -99,8 +99,7 @@ kubectl apply -f podfail.yaml
 
 为便于演示，本文的所有混沌实验都跑在 [TiDB](http://github.com/pingcap/tidb) 上——一个开源的分布式 SQL 数据库。要生成日报，你需要采集日志、过滤 error 与 warning、绘制图表，最后输出 PDF。
 
-{{< figure src="/images/posts/cncf/192-develop-a-daily-reporting-system-for-chaos-mesh-to-improve-system-resilience/01-daily-report-pipeline.svg"
-    caption="日报系统的每日链路：CI/CD 产出的最新镜像在清晨被 Chaos Mesh 注入网络与 Pod 类故障，日志经采集、过滤后由 gnuplot 出图并生成 PDF，最终落到 static 目录供 Web 前端读取。" >}}
+![日报系统的每日链路：CI/CD 产出的最新镜像在清晨被 Chaos Mesh 注入网络与 Pod 类故障，日志经采集、过滤后由 gnuplot 出图并生成 PDF，最终落到 static 目录供 Web 前端读取。](/images/posts/cncf/192-develop-a-daily-reporting-system-for-chaos-mesh-to-improve-system-resilience/01-daily-report-pipeline.svg)
 
 ### 采集日志
 

@@ -29,7 +29,7 @@
 
 1. 把指标逻辑构建进应用
 2. 使用 Kubernetes sidecar 容器
-3. 部署 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt)
+3. 部署 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)
 
 我们还会讨论在 Kubernetes 中监控应用时可能遇到的一些挑战，以及一些可行的解决办法。
 
@@ -65,7 +65,7 @@ Kubernetes APM 关注的是运行在你 Kubernetes 集群上的某个应用或�
 - **持久存储使用（Persistent storage usage）。** 这个指标同样与应用所需资源有关，但视角是永久存储。在 Kubernetes 中，管理持久存储与管理 CPU、内存使用同样重要，所以把这一指标纳入分析很关键。
 - **在线时长（Uptime）。** 与错误率一起，这个指标对盯住 SLA 极其有用，因为它让你能算出应用保持在线的时长百分比。
 
-想进一步了解为什么要用指标、以及如何使用与可视化它们，可以看这篇关于流行 [RED 方法](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=blog&plcmt=body-txt)的博客。
+想进一步了解为什么要用指标、以及如何使用与可视化它们，可以看这篇关于流行 [RED 方法](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=blog&plcmt=body-txt)的博客。
 
 ## 如何在 Kubernetes 中监控应用性能
 
@@ -81,13 +81,13 @@ Kubernetes APM 关注的是运行在你 Kubernetes 集群上的某个应用或�
 
 下图先把三条路径的采集位置摆在一起，它们的关键差别在于「指标由谁产生、在哪个层级被读取」：
 
-{{< figure src="/images/posts/grafana/1109-a-beginners-guide-to-kubernetes-application-monitoring/01-three-methods.svg" caption="三条采集路径的取数位置：代码埋点在进程内产生指标，sidecar 在同一 Pod 内旁路读取，Grafana Agent 在节点层级统一抓取所有 Pod 暴露的端点。" >}}
+![三条采集路径的取数位置：代码埋点在进程内产生指标，sidecar 在同一 Pod 内旁路读取，Grafana Agent 在节点层级统一抓取所有 Pod 暴露的端点。](/images/posts/grafana/1109-a-beginners-guide-to-kubernetes-application-monitoring/01-three-methods.svg)
 
 ### 方法一：把指标逻辑构建进应用
 
 第一种方法对有经验的开发者来说很熟悉，因为在 Kubernetes 与云计算出现之前很久它就已经在用了。基本做法是：把插桩直接写进应用代码，例如使用与你开发语言对应的 [Prometheus 客户端库](https://prometheus.io/docs/instrumenting/clientlibs/)。
 
-Prometheus 提供 Go、Java、Scala、Python、Ruby 和 Rust 库，用于监控你的应用与服务。此外，Bash、C、C++、Node.js、Perl、PHP 以及许多其他流行语言也有非官方的第三方客户端库。这些库都通过一个 HTTP 端点暴露指标，可被 Prometheus 这样的聚合器抓取。接着，Prometheus 可以把指标发送到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 这样的可观测性平台，用于可视化与分析。
+Prometheus 提供 Go、Java、Scala、Python、Ruby 和 Rust 库，用于监控你的应用与服务。此外，Bash、C、C++、Node.js、Perl、PHP 以及许多其他流行语言也有非官方的第三方客户端库。这些库都通过一个 HTTP 端点暴露指标，可被 Prometheus 这样的聚合器抓取。接着，Prometheus 可以把指标发送到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 这样的可观测性平台，用于可视化与分析。
 
 换句话说，这个方法包含几个步骤：在待监控应用或服务的代码里实现插桩、抓取指标、再把指标导出到外部平台做分析与可视化。
 
@@ -167,11 +167,11 @@ spec:
 
 ### 方法三：部署 Grafana Agent
 
-目前，从容器中拉取监控数据的首选做法是安装一个监控 agent，例如 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt)。这是对第一种方法的扩展。如果你使用 Grafana Agent，它会采集遥测数据并转发到 Grafana OSS Stack 的开源部署、Grafana Cloud 或 Grafana Enterprise，你的数据随后可以在那里被分析。一言以蔽之：当这个 agent 被安装在 Kubernetes 集群的每个节点上，它就能从应用及其依赖中拉取指标，并发送到外部监控平台——在这个例子里就是 Grafana。
+目前，从容器中拉取监控数据的首选做法是安装一个监控 agent，例如 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)。这是对第一种方法的扩展。如果你使用 Grafana Agent，它会采集遥测数据并转发到 Grafana OSS Stack 的开源部署、Grafana Cloud 或 Grafana Enterprise，你的数据随后可以在那里被分析。一言以蔽之：当这个 agent 被安装在 Kubernetes 集群的每个节点上，它就能从应用及其依赖中拉取指标，并发送到外部监控平台——在这个例子里就是 Grafana。
 
-配置这个 agent 的过程相对简单，因为它是通过一个 ConfigMap 完成的，可以按你的需求来配置。你可以在[快速开始指南](/docs/grafana-cloud/kubernetes-monitoring/agent-k8s/k8s_agent_metrics/?pg=blog&plcmt=body-txt)里查看它的 manifest。
+配置这个 agent 的过程相对简单，因为它是通过一个 ConfigMap 完成的，可以按你的需求来配置。你可以在[快速开始指南](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/agent-k8s/k8s_agent_metrics/?pg=blog&plcmt=body-txt)里查看它的 manifest。
 
-一个更方便的办法是安装 [Grafana Agent Operator](/docs/grafana-cloud/kubernetes-monitoring/agent-k8s/k8s_agent_operator/?pg=blog&plcmt=body-txt)。这个自定义资源简化了流程，因为它会自动安装并配置 Grafana Agent。它免去了手工配置的工作，提供一个开箱即用的完整方案。
+一个更方便的办法是安装 [Grafana Agent Operator](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/agent-k8s/k8s_agent_operator/?pg=blog&plcmt=body-txt)。这个自定义资源简化了流程，因为它会自动安装并配置 Grafana Agent。它免去了手工配置的工作，提供一个开箱即用的完整方案。
 
 > ### **优点**
 >
@@ -199,9 +199,9 @@ spec:
 
 没有恰当的监控与可观测性，你永远不会知道一个应用表现如何，甚至不知道它是否已经宕机。把 APM 实践用于 Kubernetes，会在解决潜在问题、维持集群与应用健康方面带来决定性的差别。
 
-如你在本文中所见，[Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 提供多种方式让你在 Kubernetes 集群上落地 APM。它带来的额外可见性与分析能力，可以帮助你提升应用质量，也提升你的 Kubernetes 工作流。
+如你在本文中所见，[Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 提供多种方式让你在 Kubernetes 集群上落地 APM。它带来的额外可见性与分析能力，可以帮助你提升应用质量，也提升你的 Kubernetes 工作流。
 
-*如果你对托管监控方案感兴趣，可以看看* *[Kubernetes Monitoring in Grafana Cloud](/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，它面向所有 Grafana Cloud 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天就注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*如果你对托管监控方案感兴趣，可以看看* *[Kubernetes Monitoring in Grafana Cloud](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，它面向所有 Grafana Cloud 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

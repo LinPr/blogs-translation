@@ -24,7 +24,7 @@
 
 [Yandex.Metrica](https://metrica.yandex.com/) 接收的是一条事件流，代表在网站上或 App 中发生的行为。我们的任务是保存这些数据，并把它以一种可分析的形式呈现出来。真正的挑战在于：处理后的结果该以什么形式保存，才能方便使用。在开发过程中，我们不得不彻底改变数据存储的组织方式好几次。最初用的是 MyISAM 表，后来用 LSM 树，最终做出了列式数据库 ClickHouse。
 
-{{< figure src="/images/posts/clickhouse/blog-0465-evolution-of-data-structures-in-yandexmetrica/01-flow.svg" caption="Yandex.Metrica 存储结构的四次演进：换的虽是存储引擎，背后的约束始终是同一个——报表的聚合方式能否推迟到查询时决定，而不是写入时就固定下来。" >}}
+![Yandex.Metrica 存储结构的四次演进：换的虽是存储引擎，背后的约束始终是同一个——报表的聚合方式能否推迟到查询时决定，而不是写入时就固定下来。](/images/posts/clickhouse/blog-0465-evolution-of-data-structures-in-yandexmetrica/01-flow.svg)
 
 Metrica 创立时是作为 Yandex.Direct（搜索广告服务）的一个分支设计的。Direct 里用 MyISAM 引擎的 MySQL 表存统计信息，在 Metrica 里沿用同样的做法很自然。最初面向网站的 Yandex.Metrica 有 40 多种「固定」报表（例如访客地域报表）、若干页面内分析工具（比如点击热图）、Webvisor（细致研究单个用户行为的工具），以及独立的报表构造器。但随着时间推移，为了跟上业务目标，系统必须变得更灵活，给客户更多定制空间。如今 Metrica 不再用固定报表，而是允许自由添加新维度（例如在关键词报表里进一步按落地页拆分）、分段与对比（比如「全部访客的流量来源」对比「来自莫斯科的访客的流量来源」）、改变指标集合等等。这些特性要求一套与 MyISAM 完全不同的存储方式，下面我们从技术角度讨论这次转变。
 

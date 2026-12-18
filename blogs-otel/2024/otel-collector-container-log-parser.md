@@ -17,7 +17,7 @@
 
 ## 导读
 
-[Filelog receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/72087f655403778da46f4168dca2433fa0775098/receiver/filelogreceiver?from_branch=main) 是 [OpenTelemetry Collector](/docs/collector) 最常用的组件之一，这在最近的[调查](/blog/2024/otel-collector-survey/#otel-components-usage)中得到了证实。同一调查显示，[Kubernetes 是 Collector 部署的领先平台（80.6%）](/blog/2024/otel-collector-survey/#deployment-scale-and-environment)。基于这两个事实，我们可以认识到在 Kubernetes 环境中无缝日志采集的重要性。（全文分 6 个小节展开。）
+[Filelog receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/72087f655403778da46f4168dca2433fa0775098/receiver/filelogreceiver?from_branch=main) 是 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector) 最常用的组件之一，这在最近的[调查](https://opentelemetry.io/blog/2024/otel-collector-survey/#otel-components-usage)中得到了证实。同一调查显示，[Kubernetes 是 Collector 部署的领先平台（80.6%）](https://opentelemetry.io/blog/2024/otel-collector-survey/#deployment-scale-and-environment)。基于这两个事实，我们可以认识到在 Kubernetes 环境中无缝日志采集的重要性。（全文分 6 个小节展开。）
 
 ---
 
@@ -67,7 +67,7 @@
 
 容器日志文件遵循特定的命名模式，从中可以在解析时提取有用的元数据信息。例如，从 `/var/log/pods/kube-system_kube-scheduler-kind-control-plane_49cc7c1fd3702c40b2686ea7486091d3/kube-scheduler/1.log` 中，你可以提取 namespace、Pod 名称和 UID，以及容器名称。
 
-提取这些元数据后，你需要按照[语义约定](/docs/specs/semconv/resource/k8s/)使用适当的属性正确存储它们。这种处理也可以封装在解析器的实现中，无需用户手动定义。
+提取这些元数据后，你需要按照[语义约定](https://opentelemetry.io/docs/specs/semconv/resource/k8s/)使用适当的属性正确存储它们。这种处理也可以封装在解析器的实现中，无需用户手动定义。
 
 ## 使用新的容器解析器
 

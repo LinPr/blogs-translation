@@ -17,7 +17,7 @@
 
 ## 导读
 
-[Functions-as-a-Service (FaaS) SIG](https://docs.google.com/document/d/187XYoQcXQ9JxS_5v2wvZ0NEysaJ02xoOYNXj08pT0zc)非常高兴地宣布 OpenTelemetry Lambda layers 的发布，以及关于如何监控 Amazon Web Services (AWS) Lambda 的配套[文档](/docs/platforms/faas/)。（全文分 3 个小节展开。）
+[Functions-as-a-Service (FaaS) SIG](https://docs.google.com/document/d/187XYoQcXQ9JxS_5v2wvZ0NEysaJ02xoOYNXj08pT0zc)非常高兴地宣布 OpenTelemetry Lambda layers 的发布，以及关于如何监控 Amazon Web Services (AWS) Lambda 的配套[文档](https://opentelemetry.io/docs/platforms/faas/)。（全文分 3 个小节展开。）
 
 ---
 
@@ -37,7 +37,7 @@ FaaS SIG 已针对上述不足做出改进：
 
 - 我们编写了新的 GitHub Actions，由我们自己来发布 Lambda layers，从而让社区有能力自行决定发布。
 - 把 Collector 层和插桩层分离开，给用户在插桩 Lambda 时提供更多选择。我们目前提供独立的 Collector Lambda layer，以及 JavaScript、Java 和 Python 的自动插桩 layer。
-- 在 OTel 网站上新增了官方的社区 Lambda 文档，位于新的 [FaaS 板块](/docs/platforms/faas/)。
+- 在 OTel 网站上新增了官方的社区 Lambda 文档，位于新的 [FaaS 板块](https://opentelemetry.io/docs/platforms/faas/)。
 
 ## 下一步
 

@@ -60,7 +60,7 @@ SIG Instrumentation 解决的正是这件事：它提供最佳实践与工具，
 
 **Imran (INM)**：在 1.26 版本中，我们可以看到流水线里有相当数量的 metrics、logs 和 tracing [KEP](https://www.k8s.dev/resources/keps/)。你愿意指出上一个版本（也许还有 alpha 与 stable 的里程碑候选）里重要的事情吗？
 
-**Han (HK)**：我们现在可以为主 Kubernetes 代码库中的**每一个**指标生成[文档](/docs/reference/instrumentation/metrics/)了！我们有一套相当精巧的静态分析流水线来实现这个能力。我们还新增了 feature metrics，这样你可以通过查看指标来判断集群在某个时刻启用了哪些特性。最后，我们新增了一个 `component-sli` 端点，它应该能让人很容易地为 *control-plane* 组件创建可用性 SLO。
+**Han (HK)**：我们现在可以为主 Kubernetes 代码库中的**每一个**指标生成[文档](https://kubernetes.io/docs/reference/instrumentation/metrics/)了！我们有一套相当精巧的静态分析流水线来实现这个能力。我们还新增了 feature metrics，这样你可以通过查看指标来判断集群在某个时刻启用了哪些特性。最后，我们新增了一个 `component-sli` 端点，它应该能让人很容易地为 *control-plane* 组件创建可用性 SLO。
 
 **Elana (EH)**：我们还在推进 *API server* 与 *kubelet* 的 tracing KEP，不过两者都没能在 1.26 毕业。我还对 Han 在 WG Reliability 中做的工作感到兴奋：扩展并改进我们的 metrics 稳定性框架。
 

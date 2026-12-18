@@ -23,7 +23,7 @@
 
 今年 1 月入职 Grafana 时，我习惯了私有云和本地机房环境，所以作为 Grafana Mimir 客户团队的高级软件工程师，这里几乎一切都是新的：Golang、Docker、Kubernetes、gRPC、公有云服务等等。
 
-[Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 尤其有挑战性。在 [Grafana Mimir](https://github.com/grafana/mimir) 和 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 相关工作中，我体验到的 k8s 是两种极端。做本地开发时，我把所有东西跑在 Docker 或 k3d 里，想怎么破坏、怎么调试都行——这对写代码很好，但我体会不到操作一个「真实」集群的感觉。
+[Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 尤其有挑战性。在 [Grafana Mimir](https://github.com/grafana/mimir) 和 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 相关工作中，我体验到的 k8s 是两种极端。做本地开发时，我把所有东西跑在 Docker 或 k3d 里，想怎么破坏、怎么调试都行——这对写代码很好，但我体会不到操作一个「真实」集群的感觉。
 
 另一个极端是云上集群，它们非常真实、性能也相当好。但目标是不破坏 SLO，所以我与这些集群的交互方式，基本是小心翼翼地按计划滚动发布新版本和变更。
 
@@ -49,10 +49,9 @@
 4. Beelink 自带 SSD，少买一样东西。
 5. Beelink 自带机箱、风扇等，我唯一需要动手做的就是那个乐高「机架」。
 
-homelab 基础设施的另一块关键拼图，是我去年自建的 TrueNAS 服务器。除了 70TB 存储（可用 42TB），它为 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)提供 S3 存储、为 Kubernetes 卷提供 NFS 存储、跑了一个 Nexus 私有 Docker 镜像仓库，还运行着 Pi-Hole（DNS）和 Traefik（反向代理）的虚拟机。下面是 homelab 配置示意图：
+homelab 基础设施的另一块关键拼图，是我去年自建的 TrueNAS 服务器。除了 70TB 存储（可用 42TB），它为 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)提供 S3 存储、为 Kubernetes 卷提供 NFS 存储、跑了一个 Nexus 私有 Docker 镜像仓库，还运行着 Pi-Hole（DNS）和 Traefik（反向代理）的虚拟机。下面是 homelab 配置示意图：
 
-{{< figure src="/images/posts/grafana/941-how-i-installed-grafana-mimir-on-my-homelab-cluster/01-homelab-flow.svg"
-    caption="homelab 数据链路：4 台 Beelink 组成 k3s 集群（kube-vip + MetalLB），Prometheus 抓取指标后经 remote write 推给 Mimir，Mimir 把 TSDB 块写入 TrueNAS 提供的 S3。" >}}
+![homelab 数据链路：4 台 Beelink 组成 k3s 集群（kube-vip + MetalLB），Prometheus 抓取指标后经 remote write 推给 Mimir，Mimir 把 TSDB 块写入 TrueNAS 提供的 S3。](/images/posts/grafana/941-how-i-installed-grafana-mimir-on-my-homelab-cluster/01-homelab-flow.svg)
 
 ## 安装 Kubernetes
 
@@ -92,7 +91,7 @@ operator 和额外的 exporter 都装好之后，我通过端口转发确认既�
 ❯ helm install mimir grafana/mimir-distributed -f mimir.yaml
 ```
 
-不过 values 文件里有一些[配置细节](/docs/mimir/latest/operators-guide/deploying-grafana-mimir/?pg=blog&plcmt=body-txt)需要按你的集群覆写。在我这里是这几处：
+不过 values 文件里有一些[配置细节](https://grafana.com/docs/mimir/latest/operators-guide/deploying-grafana-mimir/?pg=blog&plcmt=body-txt)需要按你的集群覆写。在我这里是这几处：
 
 - 给 Prometheus 用的 ServiceMonitor
 - 对象存储
@@ -115,7 +114,7 @@ serviceMonitor:
 
 关键在于 `release: kube-prometheus-stack` 这个标签——正是它让 Prometheus operator 能发现该抓取哪些 exporter 服务。这部分可能因 Prometheus 的部署方式不同而略有差异。
 
-装好之后，我在 Prometheus 界面里确认 Mimir 的指标正在被抓取。然后按照 [Grafana Mimir 文档](/docs/mimir/latest/operators-guide/visualizing-metrics/installing-dashboards-and-alerts/?pg=blog&plcmt=body-txt)里的说明生成 Mimir 仪表盘。这个过程产出了一组 JSON 文件，我把它们导入到由 Prometheus operator 创建的那个 Grafana Pod 里。
+装好之后，我在 Prometheus 界面里确认 Mimir 的指标正在被抓取。然后按照 [Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/operators-guide/visualizing-metrics/installing-dashboards-and-alerts/?pg=blog&plcmt=body-txt)里的说明生成 Mimir 仪表盘。这个过程产出了一组 JSON 文件，我把它们导入到由 Prometheus operator 创建的那个 Grafana Pod 里。
 
 ### 对象存储
 
@@ -155,8 +154,7 @@ ruler_storage:
 
 装完 Helm chart 并等了一会儿之后，我就能从对象存储的 Web 界面看到数据开始出现在 bucket 里：
 
-{{< figure src="/images/posts/grafana/941-how-i-installed-grafana-mimir-on-my-homelab-cluster/02-object-storage.svg"
-    caption="Mimir 的对象存储要分三段配：alertmanager_storage、blocks_storage、ruler_storage 各有一段 s3 stanza，默认都指向 chart 内置的 minio，需要分别改成自己的 endpoint 与 bucket。" >}}
+![Mimir 的对象存储要分三段配：alertmanager_storage、blocks_storage、ruler_storage 各有一段 s3 stanza，默认都指向 chart 内置的 minio，需要分别改成自己的 endpoint 与 bucket。](/images/posts/grafana/941-how-i-installed-grafana-mimir-on-my-homelab-cluster/02-object-storage.svg)
 
 > 💡 **译注**：为什么必须改三处而不是一处？因为 Alertmanager 的状态、TSDB 的长期块、ruler 的规则与状态是三条独立的持久化路径，在 Mimir 里对应三组配置结构，各自可以落到不同的 bucket 甚至不同的存储后端。只改 `blocks_storage` 的话，告警静默历史和 recording rules 仍会写进 chart 自带的 minio——而 minio 默认是临时卷，Pod 重建就没了。
 
@@ -178,13 +176,13 @@ ruler_storage:
 
 ## 写在最后
 
-从零搭起一个 Kubernetes 集群并安装 Grafana Mimir，让我对我们[最新的开源产品](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)及其价值有了更深的理解。从运维角度，它也给了我校准性能预期的一个基线——知道在这个集群规模下该期待什么样的表现。现在再看我们的云上集群，我对数据如何流经各个组件有了更多洞察，也对它们扩展得如此之好多了几分敬意。
+从零搭起一个 Kubernetes 集群并安装 Grafana Mimir，让我对我们[最新的开源产品](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)及其价值有了更深的理解。从运维角度，它也给了我校准性能预期的一个基线——知道在这个集群规模下该期待什么样的表现。现在再看我们的云上集群，我对数据如何流经各个组件有了更多洞察，也对它们扩展得如此之好多了几分敬意。
 
 最后，我玩得非常开心。
 
 感谢所有耐心回答我无数问题的人，尤其是 Ed Welch、Patrick Oyarzun、Krajo Krajcsovits、Tyler Reid，以及我的经理 Matt Mendick。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、链路和仪表盘最简便的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、链路和仪表盘最简便的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)！*
 
 ## 总结
 

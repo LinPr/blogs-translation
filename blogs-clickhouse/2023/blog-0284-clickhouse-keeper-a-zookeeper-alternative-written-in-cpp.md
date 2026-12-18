@@ -65,7 +65,7 @@ ClickHouse Keeper 的开发[始于](https://github.com/ClickHouse/ClickHouse/pul
 * [访问控制](https://clickhouse.com/docs/en/operations/access-rights)信息可以[存储](https://github.com/ClickHouse/ClickHouse/pull/27426)在 Keeper 里
 * 在 [ClickHouse Cloud](https://clickhouse.com/cloud) 中，Keeper [被用作](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates)所有元数据的共享中央存储
 
-{{< figure src="/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/02-fanout.svg" caption="ClickHouse 里依赖 Keeper 的组件：凡是需要多台 server 达成一致的状态——复制协调、去重日志、part 合并分配、库表元数据、ACL 与 UDF——都落在 Keeper 上。" >}}
+![ClickHouse 里依赖 Keeper 的组件：凡是需要多台 server 达成一致的状态——复制协调、去重日志、part 合并分配、库表元数据、ACL 与 UDF——都落在 Keeper 上。](/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/02-fanout.svg)
 
 ## 观察 Keeper
 
@@ -281,13 +281,13 @@ ClickHouse Keeper 的运行时间与 ZooKeeper 很接近，尽管用的主存（
 
 ## 扩展 Keeper
 
-我们[观察到](/blog/clickhouse-keeper-a-zookeeper-alternative-written-in-cpp#observing-keeper)，ClickHouse Cloud 与 Keeper 的交互中经常使用多写事务。我们再深入看看 ClickHouse Cloud 与 Keeper 的交互，勾勒出 ClickHouse server 使用的这类 Keeper 事务的两个主要场景。
+我们[观察到](https://clickhouse.com/blog/clickhouse-keeper-a-zookeeper-alternative-written-in-cpp#observing-keeper)，ClickHouse Cloud 与 Keeper 的交互中经常使用多写事务。我们再深入看看 ClickHouse Cloud 与 Keeper 的交互，勾勒出 ClickHouse server 使用的这类 Keeper 事务的两个主要场景。
 
 ### 自动插入去重
 ![Keeper-08.png](https://clickhouse.com/uploads/Keeper_08_3b3e4bbd75.png)
 在上面勾勒的场景中，server-2 ① 按[块](https://clickhouse.com/docs/en/development/architecture#block)[为](https://clickhouse.com/docs/en/operations/settings/settings#max_insert_block_size)单位处理插入表中的数据。对当前块，server-2 ② 把数据写进对象存储里一个新的数据 part，然后 ③ [使用](https://github.com/ClickHouse/ClickHouse/blob/776f232ec0b1b19b91d741f8fb76a437548b86c2/src/Storages/MergeTree/EphemeralLockInZooKeeper.cpp#L56)一个 Keeper 多写[事务](https://zookeeper.apache.org/doc/r3.4.3/api/org/apache/zookeeper/ZooKeeper.html#multi(java.lang.Iterable))在 Keeper 里存储关于这个新 part 的元数据，例如 part 文件对应的 blob 在对象存储中位于何处。在存储这些元数据之前，事务会先尝试把步骤 ① 中处理的块的哈希和，存到 Keeper 里一个 `deduplication log` znode 中。如果同样的哈希和值[已经](https://github.com/ClickHouse/ClickHouse/blob/776f232ec0b1b19b91d741f8fb76a437548b86c2/src/Storages/MergeTree/EphemeralLockInZooKeeper.cpp#L49)存在于去重日志里，那么整个事务就[失败](https://github.com/ClickHouse/ClickHouse/blob/776f232ec0b1b19b91d741f8fb76a437548b86c2/src/Storages/MergeTree/EphemeralLockInZooKeeper.cpp#L61)（被回滚）。此外，步骤 ② 得到的数据 part 会被删除，因为该 part 里的数据在过去已经被插入过。这种自动插入[去重](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#5-deduplication-at-insert-time)让 ClickHouse 的插入变得[幂等](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#inserts-are-idempotent)，因而能容忍故障，让客户端可以重试插入而不冒数据重复的风险。成功后，该事务会触发子 [watch](https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html#ch_zkWatches)，然后 ④ 所有[订阅](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#sharedmergetree-for-cloud-native-data-processing)了 part 元数据 znode 事件的 ClickHouse server 都会自动被 Keeper 通知有新条目。这使它们从 Keeper 把元数据更新拉取到本地元数据缓存中。
 
-{{< figure src="/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/01-dedup.svg" caption="插入去重走的一次 Keeper 事务：block 哈希先写进去重日志，重复则整个多写事务回滚、新 part 被删掉，因此客户端重试插入不会造成数据重复。" >}}
+![插入去重走的一次 Keeper 事务：block 哈希先写进去重日志，重复则整个多写事务回滚、新 part 被删掉，因此客户端重试插入不会造成数据重复。](/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/01-dedup.svg)
 
 > 💡 **译注**：为什么这里必须是一个"多写事务"而不是两次独立写入？因为"记录哈希"和"登记 part 元数据"这两步要么都生效、要么都不生效。如果哈希写进去了但元数据写失败，后续同一个 block 重试时就会被误判为重复而直接丢弃数据——那才是真正的丢数据。Keeper 的 all-or-nothing 多写事务加线性化写入，正是为了封死这个窗口。
 
@@ -315,7 +315,7 @@ ZooKeeper 与 ClickHouse Keeper 都分别以 1、3、6 个 CPU 核运行，处�
 
 （非线性的）读请求与辅助任务（管理网络请求、批量处理数据等）的性能在 ZAB 与 Raft 中理论上都能随 CPU 核数扩展。我们的基准结果总体显示 ZooKeeper 目前在这件事上做得比 ClickHouse Keeper 好，不过我们一直在持续改进自己的性能（[三个](https://github.com/ClickHouse/ClickHouse/pull/43686)[近期](https://github.com/ClickHouse/ClickHouse/pull/47978)[例子](https://github.com/ClickHouse/ClickHouse/pull/53049)）。
 
-{{< figure src="/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/03-multiraft.svg" caption="线性化写入为什么难以扩展：所有事务必须进同一个串行队列，加核数没用；多组 Raft 把数据分片、每片一个 Raft 实例，让互不相关的事务天然并行。" >}}
+![线性化写入为什么难以扩展：所有事务必须进同一个串行队列，加核数没用；多组 Raft 把数据分片、每片一个 Raft 实例，让互不相关的事务天然并行。](/images/posts/clickhouse/blog-0284-clickhouse-keeper-a-zookeeper-alternative-written-in-cpp/03-multiraft.svg)
 
 ### Keeper 的下一步：多组 Raft，以及更多
 
@@ -330,7 +330,7 @@ ZooKeeper 与 ClickHouse Keeper 都分别以 1、3、6 个 CPU 核运行，处�
 听起来很激动人心？那我们邀请你加入 Keeper 社区。
 
 * [这里](https://clickhouse.com/docs/en/guides/sre/keeper/clickhouse-keeper)是如何在 ClickHouse 中使用 Keeper
-* 要在 ClickHouse 之外成为 Keeper 的用户——看[这个](/clickhouse/keeper)页面了解什么时候该用、什么时候不该用
+* 要在 ClickHouse 之外成为 Keeper 的用户——看[这个](https://clickhouse.com/clickhouse/keeper)页面了解什么时候该用、什么时候不该用
 * [这里](https://clickhouse.com/slack)是你提问的地方；你可以在 [X](https://twitter.com/ClickHouseDB) 上关注我们，并[参加](https://github.com/ClickHouse/ClickHouse#upcoming-events)我们的 meetup 与活动。
 
 我们欢迎对 Keeper 代码库的贡献。路线图在[这里](https://github.com/ClickHouse/ClickHouse/labels/comp-keeper)，贡献者指南在[这里](https://github.com/ClickHouse/ClickHouse/blob/master/CONTRIBUTING.md)。

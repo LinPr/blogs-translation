@@ -44,7 +44,7 @@ Ingress 控制器的格局是一堆各有想法的厂商拼在一起。它们都
 
 下图对比两代入口标准的分工方式：
 
-{{< figure src="/images/posts/cncf/1222-securing-kubernetes-traffic-with-calico-ingress-gateway/02-role-split.svg" caption="Ingress 把职责压在一堆厂商注解上；Gateway API 用 Gateway / HTTPRoute 两个 CRD 把基础设施职责与应用职责切开，切开的边界同时也就是 RBAC 的授权边界。" >}}
+![Ingress 把职责压在一堆厂商注解上；Gateway API 用 Gateway / HTTPRoute 两个 CRD 把基础设施职责与应用职责切开，切开的边界同时也就是 RBAC 的授权边界。](/images/posts/cncf/1222-securing-kubernetes-traffic-with-calico-ingress-gateway/02-role-split.svg)
 
 > 💡 **译注**：角色分离之所以是"最大的收益"，关键不在可读性而在权限模型。Ingress 时代，改一条路由通常意味着要能改 Ingress 资源本身，而 Ingress 资源往往和 TLS Secret、负载均衡配置挤在一起，于是应用团队实际上拿到了远超其应用范围的权限。Gateway API 把这块切成两个对象：`Gateway`（集群级入口，由平台团队授予 `gateway.networking.k8s.io` 的写权限）+ `HTTPRoute`（命名空间级路由，应用团队自己管）。`parentRefs` 就是这两个对象之间的显式契约——没有 `allowedRoutes` 授权，应用团队写不出能生效的路由。
 
@@ -299,7 +299,7 @@ EOF
 
 下面的图把这条请求路径画出来——注意两个 listener 各自挂一条 HTTPRoute：
 
-{{< figure src="/images/posts/cncf/1222-securing-kubernetes-traffic-with-calico-ingress-gateway/01-request-path.svg" caption="请求路径：:80 的 listener 由 http-redirect 路由接管，除 ACME 挑战路径外一律 301 跳转到 :443；:443 的 listener 终止 TLS 后由 https-access 路由转发到 frontend Service。" >}}
+![请求路径：:80 的 listener 由 http-redirect 路由接管，除 ACME 挑战路径外一律 301 跳转到 :443；:443 的 listener 终止 TLS 后由 https-access 路由转发到 frontend Service。](/images/posts/cncf/1222-securing-kubernetes-traffic-with-calico-ingress-gateway/01-request-path.svg)
 
 ### HTTPRoute
 

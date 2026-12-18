@@ -50,8 +50,7 @@ worker 之间可用的带宽，取决于它们在集群中彼此的相对位置�
 
 不同负载对延迟的容忍度不同。在一个由大量 worker 组成的预训练作业里，每一步都要等最慢的 worker 完成它在集合通信中的份额。这里的任何跨机架延迟都会快速累积，拉低有效的 GPU 利用率。小的微调作业 worker 更少、交换的梯度更小，同样的跨机架惩罚在每步总耗时中占的比例就小得多。
 
-{{< figure src="/images/posts/cncf/1666-gang-scheduling-and-topology-aware-placement-for-ai-training-in-kubernetes/01-topology-domains.svg"
-    caption="三级拓扑域：同节点走 NVLink/NVSwitch，同机架走高速网络但需穿 PCIe，跨机架要过 InfiniBand。worker 数量越多、每步集合通信越频繁，跨域代价在每步耗时里的占比越高。" >}}
+![三级拓扑域：同节点走 NVLink/NVSwitch，同机架走高速网络但需穿 PCIe，跨机架要过 InfiniBand。worker 数量越多、每步集合通信越频繁，跨域代价在每步耗时里的占比越高。](/images/posts/cncf/1666-gang-scheduling-and-topology-aware-placement-for-ai-training-in-kubernetes/01-topology-domains.svg)
 
 没有拓扑感知时，Kubernetes 调度器会把 worker 放到任意合格节点上，不管它们在集群里的物理关系。gang 组装起来了，训练作业也跑起来了，但每一步被通信开销——而不是计算——吃掉了一大块。作业完成得更慢、成本更高。关键在于，**基础设施指标看不出这种低效**，因为它们度量的是「活动」而不是「产出」。从基础设施视角看没有任何异常，但训练吞吐相对硬件应有的水平依然很低。
 
@@ -63,8 +62,7 @@ Kueue 在**准入时**执行这个放置决定。它是一个开源、Kubernetes
 
 下图展示了 Pod 从作业提交到绑定所走的路径。**Kueue 先动手**：在准入时写入拓扑约束，为作业放行调度。Job 控制器创建 Pod，但这些 Pod 此刻只是 etcd 里的对象，既没有分配节点，也没有运行容器。**Coscheduling 随后动手**：让每个 Pod 保持等待，直到整个 gang 可以同时绑定。
 
-{{< figure src="/images/posts/cncf/1666-gang-scheduling-and-topology-aware-placement-for-ai-training-in-kubernetes/02-admission-to-bind.svg"
-    caption="两个 out-of-tree 组件的先后顺序：Kueue 在准入阶段把关卡与拓扑约束写进 pod template，Coscheduling 在绑定阶段等齐 minMember 个 Pod 再一起绑定。任何一段卡住，故障现象完全不同。" >}}
+![两个 out-of-tree 组件的先后顺序：Kueue 在准入阶段把关卡与拓扑约束写进 pod template，Coscheduling 在绑定阶段等齐 minMember 个 Pod 再一起绑定。任何一段卡住，故障现象完全不同。](/images/posts/cncf/1666-gang-scheduling-and-topology-aware-placement-for-ai-training-in-kubernetes/02-admission-to-bind.svg)
 
 ## 如何在 Kubernetes 中验证 gang scheduling 与 TAS
 

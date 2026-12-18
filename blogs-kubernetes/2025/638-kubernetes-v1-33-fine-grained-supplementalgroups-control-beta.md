@@ -113,7 +113,7 @@ uid=1000 gid=3000 groups=3000,4000
 
 因此，确保 `supplementalGroupsPolicy: Strict`（由某种策略机制强制）有助于阻止 Pod 中出现隐式的补充组。
 
-{{< figure src="/images/posts/kubernetes/638-kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/01-merge-vs-strict.svg" caption="同一份 Pod manifest 在两种策略下的 gid 与 groups 结果：Merge 会把镜像 /etc/group 中的 50000 并进来，Strict 只保留 manifest 里显式声明的组。" >}}
+![同一份 Pod manifest 在两种策略下的 gid 与 groups 结果：Merge 会把镜像 /etc/group 中的 50000 并进来，Strict 只保留 manifest 里显式声明的组。](/images/posts/kubernetes/638-kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/01-merge-vs-strict.svg)
 
 > 💡 **译注**：为什么这个隐式组会真的导致越权，而不只是「多了一个数字」？因为 Linux 判断文件访问权限时看的是进程的 GID 集合，而不是这个 GID 从哪来。挂载进来的卷（尤其是 `fsGroup` 与 Secret/ConfigMap）一旦对某个组开放了读写，镜像里某个无关的组 `50000` 就自动获得了同样的权限——而这一切在 Pod 的 YAML 里完全不可见，审计与准入策略都无从下手。这也是为什么该特性强调的是「可观测」与「可控」两件事。
 
@@ -205,7 +205,7 @@ involvedObject:
 
 ## 如何进一步了解？
 
-- [为 Pod 或容器配置 Security Context](/docs/tasks/configure-pod-container/security-context/)：`supplementalGroupsPolicy` 的更多细节
+- [为 Pod 或容器配置 Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)：`supplementalGroupsPolicy` 的更多细节
 - [KEP-3619: Fine-grained SupplementalGroups control](https://github.com/kubernetes/enhancements/issues/3619)
 
 ## 总结

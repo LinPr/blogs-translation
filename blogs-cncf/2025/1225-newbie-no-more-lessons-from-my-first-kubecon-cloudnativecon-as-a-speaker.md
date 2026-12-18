@@ -42,8 +42,7 @@
 
 感谢 [DevZero](https://www.devzero.io/) 团队放大这项工作，也感谢你们一路以来的支持与鼓励。❤️
 
-{{< figure src="/images/posts/cncf/1225-newbie-no-more-lessons-from-my-first-kubecon-cloudnativecon-as-a-speaker/01-kubeflow-tracks.svg"
-    caption="两条能力扩展挂在同一套 Training Operator 之上：向下把 JAX 的分布式训练编排进 Kubernetes，向上用一个高层 API 把 LLM 超参搜索自动化。" >}}
+![两条能力扩展挂在同一套 Training Operator 之上：向下把 JAX 的分布式训练编排进 Kubernetes，向上用一个高层 API 把 LLM 超参搜索自动化。](/images/posts/cncf/1225-newbie-no-more-lessons-from-my-first-kubecon-cloudnativecon-as-a-speaker/01-kubeflow-tracks.svg)
 
 ### 我听过的演讲
 

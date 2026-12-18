@@ -62,7 +62,7 @@
 
 下图对比两代平台的定位差异——同样是把应用放进容器，但抽象层级与交付方式已经完全不同：
 
-{{< figure src="/images/posts/kubernetes/143-inside-jd-com-shift-to-kubernetes-from-openstack/02-jdos-1-vs-2.svg" caption="JDOS 1.0 是 IaaS 层的容器化，镜像里只有操作系统与运行时，应用仍靠自动部署工具铺开；JDOS 2.0 把应用栈打进镜像，用 system / application / Pod 三层建模，交付的边界从「机器」挪到了「应用」。" >}}
+![JDOS 1.0 是 IaaS 层的容器化，镜像里只有操作系统与运行时，应用仍靠自动部署工具铺开；JDOS 2.0 把应用栈打进镜像，用 system / application / Pod 三层建模，交付的边界从「机器」挪到了「应用」。](/images/posts/kubernetes/143-inside-jd-com-shift-to-kubernetes-from-openstack/02-jdos-1-vs-2.svg)
 
 JDOS 2.0 的大多数组件（GitLab / Jenkins / Harbor / Logstash / Elastic Search / Prometheus）本身也以容器方式部署在 Kubernetes 平台上。
 
@@ -80,7 +80,7 @@ JDOS 2.0 的大多数组件（GitLab / Jenkins / Harbor / Logstash / Elastic Sea
 
 上面这九步在平台内部收敛成一条链路，其中最难的一步——为一次构建临时准备一台机器——被 Kubernetes 直接消掉了：
 
-{{< figure src="/images/posts/kubernetes/143-inside-jd-com-shift-to-kubernetes-from-openstack/01-cicd.svg" caption="JDOS 2.0 的 CI/CD 链路：Jenkins master 不再维护固定的 slave 池，而是让 Kubernetes 为一个构建任务临时创建 slave Pod，构建结束即回收。" >}}
+![JDOS 2.0 的 CI/CD 链路：Jenkins master 不再维护固定的 slave 池，而是让 Kubernetes 为一个构建任务临时创建 slave Pod，构建结束即回收。](/images/posts/kubernetes/143-inside-jd-com-shift-to-kubernetes-from-openstack/01-cicd.svg)
 
 JDOS 1.0 中的 docker 镜像主要由操作系统与应用的运行时软件栈组成，因此应用部署仍依赖自动部署等工具。而在 JDOS 2.0 中，应用部署在镜像构建阶段就完成了，镜像包含完整的软件栈（包括应用本身）。有了这样的镜像，我们就能在任何环境中实现「按设计运行应用」的目标。
 

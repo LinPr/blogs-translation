@@ -39,8 +39,7 @@ Agentic Enterprise 改变了这个假设。
 
 因此，平台工程的下一步演进，是扩展现有平台，让它能同时把人和 AI agent 当作一级消费者来支持，使他们能够在一个统一的运营模型里协作构建、运维和治理应用、资源与 AI agent。
 
-{{< figure src="/images/posts/cncf/1543-platform-engineering-for-the-agentic-enterprise-managing-applications-resources-and-ai-agents/01-agentic-platform.svg"
-    caption="Agentic Enterprise 下的平台结构：人类与 AI agent 通过各自合适的接口进入同一套共享上下文模型，应用、资源、AI agent 三类一级对象共享同一套身份、策略与可观测性治理。" >}}
+![Agentic Enterprise 下的平台结构：人类与 AI agent 通过各自合适的接口进入同一套共享上下文模型，应用、资源、AI agent 三类一级对象共享同一套身份、策略与可观测性治理。](/images/posts/cncf/1543-platform-engineering-for-the-agentic-enterprise-managing-applications-resources-and-ai-agents/01-agentic-platform.svg)
 
 ## Agentic 企业
 

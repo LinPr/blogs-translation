@@ -24,13 +24,13 @@
 
 其中一个场合，就是 [ACID](https://en.wikipedia.org/wiki/ACID) 这个缩写里的 I。ACID 概括了维护数据库事务完整性所需的关键属性。内嵌在 Prometheus server 里的时序数据库（TSDB）已经具备 C（一致性）、D（持久性），以及——有些争议的——A（原子性）。
 
-但直到 [Prometheus](/oss/prometheus/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text) v2.16（含）为止，它都没有 I（隔离性）。在 Prometheus 的语境里，缺少隔离性意味着：一个与某次抓取并发执行的查询，只能看到这次抓取已写入样本中的一部分。要触发它，需要时机恰好、查询类型也恰好。而且即便触发了，影响往往也很难察觉。
+但直到 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text) v2.16（含）为止，它都没有 I（隔离性）。在 Prometheus 的语境里，缺少隔离性意味着：一个与某次抓取并发执行的查询，只能看到这次抓取已写入样本中的一部分。要触发它，需要时机恰好、查询类型也恰好。而且即便触发了，影响往往也很难察觉。
 
 但有时候，它会带来非常诡异的结果。而由于原因既难找又难懂，一旦真的撞上，可能会伤得很重。
 
 最常见的问题与直方图有关。[`histogram_quantile`](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) 函数会遍历一个直方图的各个 bucket，如果其中一些 bucket 来自本次抓取、另一些来自上一次抓取，它就会被严重带偏。
 
-你可能从我[上一篇博客](/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text)里知道，直方图是我在 Prometheus 宇宙里最喜欢的主题之一。所以，隔离性终于在 3 月发布的 2.17 版里被加入 Prometheus TSDB，让我非常兴奋。
+你可能从我[上一篇博客](https://grafana.com/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text)里知道，直方图是我在 Prometheus 宇宙里最喜欢的主题之一。所以，隔离性终于在 3 月发布的 2.17 版里被加入 Prometheus TSDB，让我非常兴奋。
 
 > 💡 **译注**：这里的「隔离」不是指网络隔离或租户隔离，而是数据库术语：一个读操作要么看到某次写之前的全貌，要么看到写之后的全貌，不能看到「写了一半」的中间态。Prometheus 的写入单位是一次 scrape——一次抓取会在一个事务里追加该 target 暴露的成百上千个样本。没有隔离性时，查询在追加事务提交之前就能读到已落盘的那部分样本，于是同一个 `histogram_quantile` 里，`le` 较小的 bucket 可能已经是新值、`le` 较大的 bucket 还是旧值。由于 Prometheus 的 bucket 是累积计数、必须单调不减，这种跨周期混用会直接破坏单调性，分位数就被算到不可能的区间里去。这也是为什么症状看起来像「查询函数有 bug」，而实际根因在存储层的可见性语义。
 
@@ -38,7 +38,7 @@
 
 所有地基、背后的理论以及隔离性的初版实现，很早以前就由 [Prometheus 团队成员](https://prometheus.io/governance/#team-members) Brian Brazil 完成了。他在 [PromCon 2017](https://promcon.io/2017-munich/) 的史诗级演讲 [Staleness and Isolation in Prometheus 2.0](https://promcon.io/2017-munich/talks/staleness-in-prometheus-2-0/) 的[后半段](https://youtu.be/GcTzd2CLH7I?t=1561)里把这一切都讲清楚了。我真心建议你全神贯注地看完这个视频。它信息密度很高，但我也没法讲得比他更好。
 
-理论从那时起并没有真正变化，不过你可能已经注意到，隔离性这个特性并没有进 v2.0。不知怎么的，[最初的 pull request](https://github.com/prometheus-junkyard/tsdb/pull/105) 被遗忘了。一年之后，另一位 Prometheus 团队成员、也是[我在 Grafana Labs 的同事](/blog/2019/09/13/meet-the-grafana-labs-team-goutham-veeramachaneni/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text) [Goutham Veeramachaneni](https://github.com/gouthamve) 在做大学课题时把它捡了起来。但[新的 PR](https://github.com/prometheus-junkyard/tsdb/pull/306) 遭遇了和上一个同样的命运。
+理论从那时起并没有真正变化，不过你可能已经注意到，隔离性这个特性并没有进 v2.0。不知怎么的，[最初的 pull request](https://github.com/prometheus-junkyard/tsdb/pull/105) 被遗忘了。一年之后，另一位 Prometheus 团队成员、也是[我在 Grafana Labs 的同事](https://grafana.com/blog/2019/09/13/meet-the-grafana-labs-team-goutham-veeramachaneni/?pg=how-isolation-improves-queries-in-prometheus-2-17&plcmt=in-text) [Goutham Veeramachaneni](https://github.com/gouthamve) 在做大学课题时把它捡了起来。但[新的 PR](https://github.com/prometheus-junkyard/tsdb/pull/306) 遭遇了和上一个同样的命运。
 
 在我追求[更好的 Prometheus 直方图](https://kccnceu20.sched.com/event/ZekL/better-histograms-for-prometheus-bjorn-rabenstein-grafana-labs)的过程中，我给了那个 PR [第三次生命](https://github.com/prometheus/prometheus/pull/6841)。原则上这活儿不多。我只是得把代码调整到适应又两年繁忙开发带来的变化，还得追掉一些 bug。但现在它终于完成了，故事有了一个圆满的结局。
 
@@ -122,7 +122,7 @@ $ docker run --net=host -v $(pwd):/etc/prometheus prom/prometheus:v2.17.2
 
 ---
 
-{{< figure src="/images/posts/grafana/406-how-isolation-improves-queries-in-prometheus-2-17/01-isolation-compare.svg" caption="同一条记录规则在 v2.16 与 v2.17 下的差别：缺少隔离性时查询会读到跨两次抓取的桶计数，桶的单调性被打破，`this_should_not_happen` 便有了值。" >}}
+![同一条记录规则在 v2.16 与 v2.17 下的差别：缺少隔离性时查询会读到跨两次抓取的桶计数，桶的单调性被打破，`this_should_not_happen` 便有了值。](/images/posts/grafana/406-how-isolation-improves-queries-in-prometheus-2-17/01-isolation-compare.svg)
 
 ## 总结
 

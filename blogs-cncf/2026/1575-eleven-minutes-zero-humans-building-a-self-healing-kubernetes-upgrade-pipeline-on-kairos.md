@@ -48,8 +48,7 @@ SSH 进每一台节点。手动执行升级。全程盯着 etcd 健康状态，�
 
 下图是六个工具串成的完整链路：
 
-{{< figure src="/images/posts/cncf/1575-eleven-minutes-zero-humans-building-a-self-healing-kubernetes-upgrade-pipeline-on-kairos/01-pipeline.svg"
-    caption="上半排是「发版 → 开 PR → 校验 → 验签」，下半排是「同步 → 执行 → 换分区 → 重新入列」；真正保证 etcd 仲裁不破的，是 NodeOpUpgrade 里那一个 concurrency: 1。" >}}
+![上半排是「发版 → 开 PR → 校验 → 验签」，下半排是「同步 → 执行 → 换分区 → 重新入列」；真正保证 etcd 仲裁不破的，是 NodeOpUpgrade 里那一个 concurrency: 1。](/images/posts/cncf/1575-eleven-minutes-zero-humans-building-a-self-healing-kubernetes-upgrade-pipeline-on-kairos/01-pipeline.svg)
 
 ### 完整流水线
 
@@ -115,8 +114,7 @@ kairos-operator —— 真正的升级执行者。它 watch `NodeOpUpgrade` 自�
 
 下图对比升级前后的两个分区：
 
-{{< figure src="/images/posts/cncf/1575-eleven-minutes-zero-humans-building-a-self-healing-kubernetes-upgrade-pipeline-on-kairos/02-ab-slot.svg"
-    caption="Kairos 把新系统写进非活动的 B 分区（v0.4.0 / kernel 7.1.0），重启后从 B 引导；如果引导失败，把引导目标指回 A 就完成回滚，整个过程不下载、不重装。" >}}
+![Kairos 把新系统写进非活动的 B 分区（v0.4.0 / kernel 7.1.0），重启后从 B 引导；如果引导失败，把引导目标指回 A 就完成回滚，整个过程不下载、不重装。](/images/posts/cncf/1575-eleven-minutes-zero-humans-building-a-self-healing-kubernetes-upgrade-pipeline-on-kairos/02-ab-slot.svg)
 
 ### 我没想到的那个 bug
 

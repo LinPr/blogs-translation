@@ -35,7 +35,7 @@ VictoriaMetrics 很荣幸成为 KubeCon North America 2024 的 Silver Sponsor。
 
 我们的两位创始人 Roman Khavronenko 与 Dima Lazerka 将与我们的工程师和开发者关系专家团队一同到场。
 
-[](/blog/meet-our-team-at-kubecon-north-america-2024/meet-team-booth-R17.webp)
+[](https://victoriametrics.com/blog/meet-our-team-at-kubecon-north-america-2024/meet-team-booth-R17.webp)
 
 # 可以期待什么
 
@@ -55,9 +55,9 @@ VictoriaLogs 是我们高性能、易用的日志数据库，为满足现代基�
 
 VictoriaLogs 支持对 `trace_id`、`user_id`、IP 这类高基数日志字段做快速全文检索，也能与 `grep`、`less`、`sort`、`jq` 等传统 Unix 日志分析工具顺畅配合。它还提供多租户支持，满足多样化需求。
 
-今天就[开始使用](/products/victorialogs/)，并在大会期间来找我们聊更多。
+今天就[开始使用](https://victoriametrics.com/products/victorialogs/)，并在大会期间来找我们聊更多。
 
-[](/blog/meet-our-team-at-kubecon-north-america-2024/simple-reliable-logs-solution.webp)
+[](https://victoriametrics.com/blog/meet-our-team-at-kubecon-north-america-2024/simple-reliable-logs-solution.webp)
 
 ## VictoriaMetrics：高性能开源时间序列数据库与监控方案
 
@@ -69,7 +69,7 @@ VictoriaMetrics 非常适合解决海量时间序列数据的场景，是采集�
 
 它的设计目标是用与现有方案相同的计算与存储资源存储 10 倍的数据，因此极为高效。
 
-[在这里开始使用并获取更多信息](/products/victoriametrics/)，也欢迎到 R17 展台与我们的专家团队讨论你的具体场景。
+[在这里开始使用并获取更多信息](https://victoriametrics.com/products/victoriametrics/)，也欢迎到 R17 展台与我们的专家团队讨论你的具体场景。
 
 ## VictoriaMetrics Enterprise：面向苛刻可观测性场景的特性与支持
 
@@ -86,7 +86,7 @@ VictoriaMetrics Enterprise 包含由我们核心团队直接提供的支持，�
 
 VictoriaMetrics Enterprise 受到大规模监控环境组织的信任。它提供稳定性、长期支持与企业级安全。凭借优先处理的特性请求，你的监控需求能被快速且精准地满足。
 
-[从这里开始](/products/enterprise/)，或者在大会期间与我们的开发者关系专家交流。
+[从这里开始](https://victoriametrics.com/products/enterprise/)，或者在大会期间与我们的开发者关系专家交流。
 
 ## VictoriaMetrics Cloud：最具成本效益的托管监控平台
 
@@ -102,7 +102,7 @@ VictoriaMetrics Cloud 是我们的托管监控平台，为指标提供托管服�
 
 VictoriaMetrics Cloud 面向需要强大、易用且能随需求成长的监控方案的组织。
 
-现在[开启免费试用](/products/cloud/)，或者在盐湖城找我们做 demo。
+现在[开启免费试用](https://victoriametrics.com/products/cloud/)，或者在盐湖城找我们做 demo。
 
 ## VictoriaMetrics Anomaly Detection：AI 优化的可观测性
 
@@ -110,9 +110,9 @@ VictoriaMetrics Anomaly Detection 作为 VictoriaMetrics Enterprise 的一部分
 
 VictoriaMetrics Anomaly Detection 非常适合需要为整个公司或特定团队提升可观测性的 SRE、DevOps 与 SE 工程师。
 
-[立即试用](/products/enterprise/anomaly-detection/)，或者在 KubeCon 上和我们聊聊异常检测！
+[立即试用](https://victoriametrics.com/products/enterprise/anomaly-detection/)，或者在 KubeCon 上和我们聊聊异常检测！
 
-[](/blog/meet-our-team-at-kubecon-north-america-2024/anomaly-detection.webp)
+[](https://victoriametrics.com/blog/meet-our-team-at-kubecon-north-america-2024/anomaly-detection.webp)
 
 盐湖城见 😎
 
@@ -143,15 +143,15 @@ VictoriaMetrics Anomaly Detection 非常适合需要为整个公司或特定团�
 
 > 💡 **译注**：文中「30 倍」「10 倍」这类数字都来自 VictoriaMetrics 自家的 benchmark，比较基线是 Elasticsearch / Grafana Loki 与既有 TSDB 的默认配置，硬件与数据分布不同结果会差很多。选型时建议用自己的真实数据跑一遍，尤其注意高基数（high cardinality）与高 churn 场景，那才是差异最大的地方。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [kubecon](/blog/tags/kubecon/)
-- [kubecon2024](/blog/tags/kubecon2024/)
-- [kubernetes](/blog/tags/kubernetes/)
-- [CNCF](/blog/tags/cncf/)
-- [conference](/blog/tags/conference/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [kubecon](https://victoriametrics.com/blog/tags/kubecon/)
+- [kubecon2024](https://victoriametrics.com/blog/tags/kubecon2024/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [CNCF](https://victoriametrics.com/blog/tags/cncf/)
+- [conference](https://victoriametrics.com/blog/tags/conference/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

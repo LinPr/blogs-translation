@@ -232,7 +232,7 @@ DPsub 把表的子集当作位掩码枚举，并为每个子集找出「用两�
 - **构建侧。** DPsub 的代价模型对 join 两侧方向一视同仁地计费，所以在搜索结束后，我们把较小的输入放到哈希 join 的构建侧；对外连接做 `LEFT` ↔ `RIGHT` 的镜像，但对 `ANY`、`SEMI`、`ANTI` join 从不动手，因为它们语义依赖于侧。
 - **有界搜索。** 带检测器的 DPsub 能对最多 12 张表的 join 树做计划，半连接、反连接、外连接都算在内。更大的 join 树交给贪心优化器。
 
-{{< figure src="/images/posts/clickhouse/blog-0869-the-new-cost-based-join-optimizer-with-reordering-support-for-non-inner-joins/01-flow.svg" caption="DPsub 搜索流程：join 树压平成一张表图后，冲突检测器先把代数约束转成必需集合与条件规则，枚举器每提出一次切分就用位掩码测试校验，只有通过校验的候选才进入代价比较。" >}}
+![DPsub 搜索流程：join 树压平成一张表图后，冲突检测器先把代数约束转成必需集合与条件规则，枚举器每提出一次切分就用位掩码测试校验，只有通过校验的候选才进入代价比较。](/images/posts/clickhouse/blog-0869-the-new-cost-based-join-optimizer-with-reordering-support-for-non-inner-joins/01-flow.svg)
 
 ## 验证 I：对着理论验
 

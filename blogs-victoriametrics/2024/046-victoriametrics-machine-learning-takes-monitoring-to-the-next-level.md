@@ -23,7 +23,7 @@
 
 ## 异常检测为被「一片红」告警淹没的企业 IT 团队减负
 
-今天我们很高兴宣布全新的 [VictoriaMetrics Anomaly Detection](/products/enterprise/anomaly-detection/) 解决方案，它借助机器学习，让数据库告警对企业客户而言更相关、更准确、更可行动。
+今天我们很高兴宣布全新的 [VictoriaMetrics Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/) 解决方案，它借助机器学习，让数据库告警对企业客户而言更相关、更准确、更可行动。
 
 VictoriaMetrics Anomaly Detection 减轻了超负荷数据工程师的压力，让他们能把有限的精力集中在组织最关键的那些告警上。
 
@@ -33,7 +33,7 @@ VictoriaMetrics Anomaly Detection 减轻了超负荷数据工程师的压力，�
 
 随着监控复杂度螺旋式上升、数据库之间愈发互联互依，工程团队很快就会淹没在告警之中。过于简单的告警无法区分「轻微的性能隐患」与「可能致命的故障」。
 
-为了简化企业如今依赖的超大数据集的监控，我们从零开发了 [VictoriaMetrics Anomaly Detection](/products/enterprise/anomaly-detection/)，用于识别数据趋势，只为真正重要的信号告警。如今，首次借助神经网络，可以设置「理解」数据的告警，从而能结合数据的上下文得出结论。这把时间序列数据的挑战变成了优势。
+为了简化企业如今依赖的超大数据集的监控，我们从零开发了 [VictoriaMetrics Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/)，用于识别数据趋势，只为真正重要的信号告警。如今，首次借助神经网络，可以设置「理解」数据的告警，从而能结合数据的上下文得出结论。这把时间序列数据的挑战变成了优势。
 
 *「机器学习以能耗高著称，作为一家以效率为傲的公司，我们必须在使用能耗与它为业务创造的价值之间取得平衡。VictoriaMetrics Anomaly Detection 在设计上与我们的其他产品一样高效，并且在校准之后能确保企业获得清晰的投资回报。」*
 
@@ -47,7 +47,7 @@ VictoriaMetrics Anomaly Detection 减轻了超负荷数据工程师的压力，�
 
 ### 几分钟内完成训练
 
-VictoriaMetrics 监控工具已被全球一些最大的数据库使用，用户包括 [Grammarly](/case-studies/grammarly/)、[Wix](https://docs.victoriametrics.com/casestudies/#wixcom) 和 [CERN](https://docs.victoriametrics.com/casestudies/#cern)。异常检测可以摄取企业已经产生的历史数据来自我校准，几乎无需人工干预。
+VictoriaMetrics 监控工具已被全球一些最大的数据库使用，用户包括 [Grammarly](https://victoriametrics.com/case-studies/grammarly/)、[Wix](https://docs.victoriametrics.com/casestudies/#wixcom) 和 [CERN](https://docs.victoriametrics.com/casestudies/#cern)。异常检测可以摄取企业已经产生的历史数据来自我校准，几乎无需人工干预。
 
 作为对效率承诺的一部分，VictoriaMetrics 团队设计所有新技术时都以减少数据库工作量为目标。以前，这种级别的数据库监控需要工程团队持续 on-call；现在，监控团队有了一个类似 AI 的工具持续观测系统。
 
@@ -92,17 +92,17 @@ VictoriaMetrics Anomaly Detection 可以处理以下情况：
 
 上手很简单：按照[快速开始指南](https://docs.victoriametrics.com/anomaly-detection/quickstart/)操作，其中有如何在 Docker 或 Kubernetes 中运行 VictoriaMetrics Anomaly Detection 的说明。
 
-- [申请试用许可](/products/enterprise/trial/)
+- [申请试用许可](https://victoriametrics.com/products/enterprise/trial/)
 - [访问 Docker Hub 仓库](https://hub.docker.com/r/victoriametrics/vmanomaly)
 
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [root cause analysis](/blog/tags/root-cause-analysis/)
-- [machine learning](/blog/tags/machine-learning/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [timeseries](/blog/tags/timeseries/)
-- [alerting](/blog/tags/alerting/)
-- [alerts](/blog/tags/alerts/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [root cause analysis](https://victoriametrics.com/blog/tags/root-cause-analysis/)
+- [machine learning](https://victoriametrics.com/blog/tags/machine-learning/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [alerting](https://victoriametrics.com/blog/tags/alerting/)
+- [alerts](https://victoriametrics.com/blog/tags/alerts/)
 
 ---
 

@@ -60,8 +60,7 @@ OVHcloud 有托管 Kubernetes 服务（Managed Kubernetes Services），但如�
 
 下图是这套演示的最终形态：Rancher 并不托管业务流量，它只负责把注册命令发给每台机器，集群的角色分配由命令行参数决定。
 
-{{< figure src="/images/posts/cncf/908-how-to-create-a-kubernetes-cluster-in-a-local-zone-through-managed-rancher-service/01-topology.svg"
-    caption="MRS 为两类节点生成两条注册命令，带 --etcd --controlplane 的 3 台实例构成 quorum，带 --worker 的 2 台只承载业务 Pod。" >}}
+![MRS 为两类节点生成两条注册命令，带 --etcd --controlplane 的 3 台实例构成 quorum，带 --worker 的 2 台只承载业务 Pod。](/images/posts/cncf/908-how-to-create-a-kubernetes-cluster-in-a-local-zone-through-managed-rancher-service/01-topology.svg)
 
 ## 创建 Compute 实例
 

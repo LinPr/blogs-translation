@@ -42,8 +42,7 @@ Linux 上运行的进程最多可以使用 4294967296 个不同的 UID 和 GID�
 
 进程可以保留那些通常只授予特权 Pod 的 capability，而且是以安全的方式保留——因为在新用户命名空间中授予的 capability 不会作用于主机初始命名空间。
 
-{{< figure src="/images/posts/kubernetes/463-userns-alpha/01-uid-mapping.svg"
-    caption="用户命名空间切断的是「身份重叠」：同一进程在 Pod 内仍是 uid 0 与特权身份，在节点侧则只是一个非特权 ID，capability 也被限制在 Pod 自己的 namespace 内。" >}}
+![用户命名空间切断的是「身份重叠」：同一进程在 Pod 内仍是 uid 0 与特权身份，在节点侧则只是一个非特权 ID，capability 也被限制在 Pod 自己的 namespace 内。](/images/posts/kubernetes/463-userns-alpha/01-uid-mapping.svg)
 
 > 💡 **译注**：关键在「权限判定发生在哪个命名空间」。Linux 检查权限时看的是进程所在 user namespace 里的 capability 集合，而内核对象（节点上的某个文件、某块网卡）归属于创建它的那个 namespace。于是 Pod 里的 uid 0 即便握着 `CAP_NET_ADMIN`，也只能动自己 namespace 内的资源，碰不到节点初始命名空间里的东西。这就是「看着像 root、实际不是」的机制基础，也是它比单纯 drop capabilities 更强的地方：能力仍在，但作用域被缩小了。
 

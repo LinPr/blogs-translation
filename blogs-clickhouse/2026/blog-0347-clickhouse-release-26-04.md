@@ -373,7 +373,7 @@ Peak memory usage: 2.07 MiB.
 
 不过，这很大程度上是给多核机器准备的优化——我在 Mac M2 Max（12 核）上用 HackerNews 数据集试了一下，完全没有看到提升！
 
-{{< figure src="/images/posts/clickhouse/blog-0347-clickhouse-release-26-04/01-flow.svg" caption="合并中间哈希表的两种方式：旧路径每个线程只处理一张表、线程池要初始化 N 次；新路径全线程池在一轮里跨表处理同一个桶，初始化降到 1 次。" >}}
+![合并中间哈希表的两种方式：旧路径每个线程只处理一张表、线程池要初始化 N 次；新路径全线程池在一轮里跨表处理同一个桶，初始化降到 1 次。](/images/posts/clickhouse/blog-0347-clickhouse-release-26-04/01-flow.svg)
 
 ## 更漂亮的 EXPLAIN
 

@@ -22,11 +22,11 @@ Job 与 Deployment、StatefulSet 这类「永远运行」的工作负载有个�
 
 ---
 
-[Job](/docs/concepts/workloads/controllers/job/) 是 Kubernetes API 的关键组成部分。其他类型的工作负载，例如 [Deployment](/docs/concepts/workloads/controllers/deployment/)、[ReplicaSet](/docs/concepts/workloads/controllers/replicaset/)、[StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 和 [DaemonSet](/docs/concepts/workloads/controllers/daemonset/)，解决的是需要 Pod 永久运行的用例；而 Job 则在 Pod 需要运行到完成时才有用。Job 常用于并行批处理，可应用于多种场景，从视频渲染、数据库维护到批量发送邮件和科学计算。
+[Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) 是 Kubernetes API 的关键组成部分。其他类型的工作负载，例如 [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)、[ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)、[StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 和 [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)，解决的是需要 Pod 永久运行的用例；而 Job 则在 Pod 需要运行到完成时才有用。Job 常用于并行批处理，可应用于多种场景，从视频渲染、数据库维护到批量发送邮件和科学计算。
 
 并行度与 Job 完成条件都是可配置的，但 Kubernetes API 一直缺少挂起与恢复 Job 的能力。当集群资源有限、需要让优先级更高的 Job 取代另一个 Job 执行时，这往往是必需的。删除优先级较低的 Job 是一种糟糕的变通做法，因为 Pod 完成历史以及与该 Job 关联的其他指标都会丢失。
 
-在最近的 Kubernetes 1.21 发布中，你已可以通过更新 Job 的 spec 来挂起它。该特性目前处于 **alpha** 阶段，需要你在 [API server](/docs/reference/command-line-tools-reference/kube-apiserver/)和[控制器管理器](/docs/reference/command-line-tools-reference/kube-controller-manager/)上启用 `SuspendJob` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)才能使用。
+在最近的 Kubernetes 1.21 发布中，你已可以通过更新 Job 的 spec 来挂起它。该特性目前处于 **alpha** 阶段，需要你在 [API server](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/)和[控制器管理器](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/)上启用 `SuspendJob` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)才能使用。
 
 ## API 变更
 
@@ -54,14 +54,13 @@ Job 默认不会被挂起，所以我在上面这个 Job manifest 的 `.spec` �
 
 下图是 `suspend` 驱动 Job 在「挂起」与「运行」之间切换的状态图：
 
-{{< figure src="/images/posts/kubernetes/370-introducing-suspended-jobs/02-suspend-states.svg"
-    caption="挂起与恢复只是切换「要不要创建 Pod」；Job 对象本身、历史 Pod 记录与完成计数都不会被销毁。" >}}
+![挂起与恢复只是切换「要不要创建 Pod」；Job 对象本身、历史 Pod 记录与完成计数都不会被销毁。](/images/posts/kubernetes/370-introducing-suspended-jobs/02-suspend-states.svg)
 
-再看另一个例子：假设一个 Job 在创建时省略了 `suspend` 字段，Job 控制器会正常地创建 Pod 去推进 Job 完成。然而，如果在这个 Job 完成之前，我通过一次 Job 更新把该字段显式设为 true，那么 Job 控制器就会终止所有正在运行的活动 Pod，并无限期等待该标志被翻回 false。通常，Pod 的终止是通过向 Pod 内所有容器进程发送 SIGTERM 信号完成的；Pod spec 中定义的[优雅终止期](/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)会被遵守。以这种方式被终止的 Pod 不会被 Job 控制器计为失败。
+再看另一个例子：假设一个 Job 在创建时省略了 `suspend` 字段，Job 控制器会正常地创建 Pod 去推进 Job 完成。然而，如果在这个 Job 完成之前，我通过一次 Job 更新把该字段显式设为 true，那么 Job 控制器就会终止所有正在运行的活动 Pod，并无限期等待该标志被翻回 false。通常，Pod 的终止是通过向 Pod 内所有容器进程发送 SIGTERM 信号完成的；Pod spec 中定义的[优雅终止期](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)会被遵守。以这种方式被终止的 Pod 不会被 Job 控制器计为失败。
 
 需要理解的重要一点是：你挂起 Job 之后，过去那些成功与失败的 Pod 会继续存在。也就是说，当你恢复 Job 时，它们仍会计入 Job 完成数。你可以对比挂起前后 Job 的 status 来验证这一点。
 
-阅读[文档](/docs/concepts/workloads/controllers/job/#suspending-a-job)可以了解这个新特性的完整概览。
+阅读[文档](https://kubernetes.io/docs/concepts/workloads/controllers/job/#suspending-a-job)可以了解这个新特性的完整概览。
 
 > 💡 **译注**：为什么「被挂起而终止的 Pod 不算失败」这一点很关键？Job 的完成判定是靠 `succeeded` / `failed` 计数器与 `backoffLimit` 推进的。如果挂起产生的终止被记为失败，那么一次挂起操作就可能把 Job 推向失败状态，让它再也无法恢复——那样 `suspend` 就成了一个破坏性操作，而不是可逆的暂停键。这条语义正是「挂起可以反复来回切换」的基础。
 
@@ -71,13 +70,13 @@ Job 默认不会被挂起，所以我在上面这个 Job manifest 的 `.spec` �
 
 另一个有说服力的用例：设想一个云厂商，其计算资源在夜间比在早晨便宜。如果我有一个需要数天才能完成的长时间运行的 Job，能够每天早上挂起它、晚上再恢复，就可以每天降低成本。
 
-由于这个字段是 Job spec 的一部分，[CronJob](/docs/concepts/workloads/controllers/cron-jobs/)也自动免费获得了这个特性。
+由于这个字段是 Job spec 的一部分，[CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)也自动免费获得了这个特性。
 
 ## 参考资料与后续步骤
 
-如果你有兴趣深入了解这个特性背后的理由以及我们做出的决策，不妨读一读[增强提案](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/2232-suspend-jobs)。关于挂起与恢复 Job 的更多细节，见 [Job](/docs/concepts/workloads/controllers/job/#suspending-a-job) 的文档。
+如果你有兴趣深入了解这个特性背后的理由以及我们做出的决策，不妨读一读[增强提案](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/2232-suspend-jobs)。关于挂起与恢复 Job 的更多细节，见 [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/#suspending-a-job) 的文档。
 
-如前所述，该特性目前处于 alpha，只有通过 `SuspendJob` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)显式 opt-in 后才可用。如果你对这个特性感兴趣，请考虑在你的集群中测试挂起的 Job 并提供反馈。你可以在 [GitHub](https://github.com/kubernetes/enhancements/issues/2232) 上讨论该增强。SIG Apps 社区也[定期开会](https://github.com/kubernetes/community/tree/master/sig-apps#meetings)，并可通过 [Slack 或邮件列表](https://github.com/kubernetes/community/tree/master/sig-apps#contact)联系。如果没有对 API 的意外变更，我们打算在 Kubernetes 1.22 中把该特性提升为 beta，让它默认可用。
+如前所述，该特性目前处于 alpha，只有通过 `SuspendJob` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)显式 opt-in 后才可用。如果你对这个特性感兴趣，请考虑在你的集群中测试挂起的 Job 并提供反馈。你可以在 [GitHub](https://github.com/kubernetes/enhancements/issues/2232) 上讨论该增强。SIG Apps 社区也[定期开会](https://github.com/kubernetes/community/tree/master/sig-apps#meetings)，并可通过 [Slack 或邮件列表](https://github.com/kubernetes/community/tree/master/sig-apps#contact)联系。如果没有对 API 的意外变更，我们打算在 Kubernetes 1.22 中把该特性提升为 beta，让它默认可用。
 
 ---
 

@@ -435,7 +435,7 @@ SETTINGS ttl_only_drop_parts = 1;
         Console.Error.WriteLine($"Failed to write {count} events: {exception.Message}"));
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0829-serilog/01-flow.svg" caption="Serilog 直写链路的四个环节：应用内 enrichment 与关联 ID 注入，sink 在进程内攒批，通过 HTTP 接口写入 ClickHouse 表，最后由 ClickStack 读取。" >}}
+![Serilog 直写链路的四个环节：应用内 enrichment 与关联 ID 注入，sink 在进程内攒批，通过 HTTP 接口写入 ClickHouse 表，最后由 ClickStack 读取。](/images/posts/clickhouse/blog-0829-serilog/01-flow.svg)
 
 ### 用物化视图做实时告警 {#real-time-alerting-with-materialized-views}
 

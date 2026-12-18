@@ -21,9 +21,9 @@
 
 ---
 
-在开发新的 [React](/blog/2019/03/26/writing-react-plugins/?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 版 Gauge 面板时，我们也想顺便更新面板的控件，尤其是阈值（thresholds）控件。
+在开发新的 [React](https://grafana.com/blog/2019/03/26/writing-react-plugins/?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 版 Gauge 面板时，我们也想顺便更新面板的控件，尤其是阈值（thresholds）控件。
 
-在 [Grafana](/grafana?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 的语境里，阈值就是一个数值：一旦越过它，就触发某个条件。举个例子，一个绿色背景的 single stat 面板，在阈值被突破时把背景改成红色。
+在 [Grafana](https://grafana.com/grafana?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 的语境里，阈值就是一个数值：一旦越过它，就触发某个条件。举个例子，一个绿色背景的 single stat 面板，在阈值被突破时把背景改成红色。
 
 ![旧版阈值编辑器：一个逗号分隔的输入框，加三个含义不明的颜色方块](https://a-us.storyblok.com/f/1022730/7aa46def53/thresholds_bp01.png)
 
@@ -109,7 +109,7 @@ single stat 面板至今仍在使用旧的阈值编辑器，所以你可以拿�
 
 > 💡 **译注**：为什么要把 Min/Max 从阈值控件里踢出去？因为「阈值控件」是一个要被多个面板复用的通用组件，而 Min/Max 只对 Gauge 有意义。如果把它们留在通用控件里，其他面板就得渲染两个自己用不到的输入框，用户也会误以为这两个值会影响自己面板的渲染。把宿主专属配置（Min/Max）留在宿主面板、把通用概念（阈值 + 基础色）留在共享控件，是 Grafana 后来所有面板控件演进的固定套路。
 
-Grafana Labs 联合创始人 [Torkel Ödegaard](/author/torkel/?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 也一直在[尝试](https://twitter.com/torkelo/status/1175762805057888257?s=20)各种改进 single stat 面板 UX 的做法，所以很快可能还会有更多更新可以分享。
+Grafana Labs 联合创始人 [Torkel Ödegaard](https://grafana.com/author/torkel/?pg=behind-the-grafana-ux-redesigning-the-thresholds-editor&plcmt=in-text) 也一直在[尝试](https://twitter.com/torkelo/status/1175762805057888257?s=20)各种改进 single stat 面板 UX 的做法，所以很快可能还会有更多更新可以分享。
 
 与此同时，如果你对新的阈值编辑器——或者对 Grafana 整体——有任何反馈，欢迎在[这里](https://github.com/grafana/grafana/issues)提出。
 

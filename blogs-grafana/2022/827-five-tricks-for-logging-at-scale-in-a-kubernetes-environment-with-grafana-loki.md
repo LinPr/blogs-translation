@@ -26,14 +26,13 @@
 
 「随着我们的基础设施和应用部署变得越来越复杂、越来越分散，我们的日志方案乃至整个可观测性栈都必须跟着需求一起扩容，」Civo 的站点可靠性工程师 Anaïs Urlichs 说。
 
-在最近一场 ObservabilityCon 2021 的分享中——标题是「[学习 Grafana Loki 的技巧：在 Kubernetes 环境中做大规模分布式日志](/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=blog&plcmt=in-text)」——Urlichs 和她的同事、首席工程师 Alex Jones 介绍了 Civo 如何把 [Promtail](/docs/loki/latest/clients/promtail/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text) 与 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text)、[Grafana 看板](/grafana/dashboards/?pg=blog&plcmt=in-text)配合使用，在整个基础设施范围内采集并可视化日志。他们还顺带分享了沿途总结出的五条成功经验。
+在最近一场 ObservabilityCon 2021 的分享中——标题是「[学习 Grafana Loki 的技巧：在 Kubernetes 环境中做大规模分布式日志](https://grafana.com/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=blog&plcmt=in-text)」——Urlichs 和她的同事、首席工程师 Alex Jones 介绍了 Civo 如何把 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text) 与 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)、[Grafana 看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=in-text)配合使用，在整个基础设施范围内采集并可视化日志。他们还顺带分享了沿途总结出的五条成功经验。
 
 ## 用 Grafana Loki 做分布式日志的起步
 
-这场分享先给了 Civo 可观测性栈的整体视图，以及 Loki 是如何无缝嵌进去的。团队用 Promtail 在 k8s 集群里采集和读取日志，再把日志转发进 Grafana Loki 做[聚合](/blog/2021/01/11/how-to-use-logql-range-aggregations-in-loki/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)；日志最终在 Grafana 看板里可视化，为 Civo 各团队提供洞察。
+这场分享先给了 Civo 可观测性栈的整体视图，以及 Loki 是如何无缝嵌进去的。团队用 Promtail 在 k8s 集群里采集和读取日志，再把日志转发进 Grafana Loki 做[聚合](https://grafana.com/blog/2021/01/11/how-to-use-logql-range-aggregations-in-loki/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)；日志最终在 Grafana 看板里可视化，为 Civo 各团队提供洞察。
 
-{{< figure src="/images/posts/grafana/827-five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki/01-log-pipeline.svg"
-    caption="Civo 的采集链路：Promtail 以 DaemonSet 形式跑在每个节点上，采集容器日志并打上标签后推给 Loki；Loki 只对标签建索引、把日志正文压成 chunk 落对象存储，查询时再由 Grafana 用 LogQL 拉取。" >}}
+![Civo 的采集链路：Promtail 以 DaemonSet 形式跑在每个节点上，采集容器日志并打上标签后推给 Loki；Loki 只对标签建索引、把日志正文压成 chunk 落对象存储，查询时再由 Grafana 用 LogQL 拉取。](/images/posts/grafana/827-five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki/01-log-pipeline.svg)
 
 *上图：Civo 使用 Promtail、Grafana Loki 和 Grafana 看板，在 Kubernetes 环境中实现大规模日志。*
 
@@ -59,9 +58,9 @@ Civo 的工程师随后做了一段简短演示，展示了如何上手 Grafana 
 
 Civo 团队已经在自己的 Kubernetes 环境里把大规模日志玩明白了，接下来他们计划实现跨区域的日志能力、交付供应链可观测性，并为租户集群部署更多的合成监控。
 
-*想看到完整演示、了解更多 Civo 团队用 Grafana Loki 做大规模日志的心得，可以* *[观看这场分享的完整录像](/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)**。ObservabilityCON 2021 的所有场次现已提供点播。*
+*想看到完整演示、了解更多 Civo 团队用 Grafana Loki 做大规模日志的心得，可以* *[观看这场分享的完整录像](https://grafana.com/go/observabilitycon/2021/loki-logging-at-scale-civo/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)**。ObservabilityCON 2021 的所有场次现已提供点播。*
 
-*想在 Kubernetes 上更快地扩展日志能力，可以用* *[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)**：通过* *[永久免费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)* *最多可获 50GB 免费日志存储，也可以看这份把日志送进 Grafana Cloud 的* *[快速入门指南](/docs/grafana-cloud/kubernetes/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=in-text)**。*
+*想在 Kubernetes 上更快地扩展日志能力，可以用* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)**：通过* *[永久免费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=five-tricks-for-logging-at-scale-in-a-kubernetes-environment-with-grafana-loki&plcmt=in-text)* *最多可获 50GB 免费日志存储，也可以看这份把日志送进 Grafana Cloud 的* *[快速入门指南](https://grafana.com/docs/grafana-cloud/kubernetes/agent-k8s/k8s_agent_logs/?pg=blog&plcmt=in-text)**。*
 
 ---
 

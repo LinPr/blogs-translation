@@ -45,8 +45,7 @@ KEDA 是以 `CGO_ENABLED=0` 构建的。NVIDIA Management Library（NVML）—�
 
 下图是完整的调用链：
 
-{{< figure src="/images/posts/cncf/1495-gpu-autoscaling-on-kubernetes-with-keda-building-an-external-scaler/01-external-scaler-arch.svg"
-    caption="每个 GPU 节点一个 DaemonSet pod 负责本地 NVML 读取，KEDA operator 通过 gRPC 的 ExternalScaler 接口取指标并驱动 HPA。指标读取留在节点本地，跨节点的那一段走网络——这正是本地调用无法跨越单 Deployment operator 的解法。" >}}
+![每个 GPU 节点一个 DaemonSet pod 负责本地 NVML 读取，KEDA operator 通过 gRPC 的 ExternalScaler 接口取指标并驱动 HPA。指标读取留在节点本地，跨节点的那一段走网络——这正是本地调用无法跨越单 Deployment operator 的解法。](/images/posts/cncf/1495-gpu-autoscaling-on-kubernetes-with-keda-building-an-external-scaler/01-external-scaler-arch.svg)
 
 > 💡 **译注**：为什么一定要 DaemonSet，而不是一个中心化的 exporter？因为 NVML 是**节点本地**的库调用（本质是读 `/dev/nvidia*` 与驱动），没有远程查询接口。任何想知道某块 GPU 状态的东西，都必须在该 GPU 所在的节点上运行。这和 device plugin、node-exporter、metrics-server 的形态是同一个原因：硬件事实只能由本机代理上报。KEDA 的 `ExternalScaler` 接口恰好把「谁去读」和「谁来决策」解耦了，于是可以在节点上读、在控制面决策。
 

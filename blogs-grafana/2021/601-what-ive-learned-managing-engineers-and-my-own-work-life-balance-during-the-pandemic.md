@@ -21,7 +21,7 @@
 
 ---
 
-我是 Grafana Labs 的 director，带三个团队。整个工程组织大约 150 多人，包含开发、设计和经理。我之所以讲这些具体数字，是因为 Grafana Labs 已经不是我三年前加入时那个小地方了。仅过去一年，全公司人数就翻倍到接近 300，而过程中几乎没有出什么岔子（[非常感谢我们的 PeopleOps 团队](/about/careers/?pg=what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic&plcmt=in-text)）。Grafana Labs 有着斯堪的纳维亚的根，向来推崇良好的工作生活平衡；随着近来的成长与成功，我们也有了更多空间去创造性地组织工作、[把人放在第一位](/blog/2020/05/06/grafana-labs-named-one-of-inc.s-2020-best-workplaces/?pg=what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic&plcmt=in-text)。你的情况肯定和我不一样，但这场疫情里，我们这个行业的工程管理或许有一些共通的规律。
+我是 Grafana Labs 的 director，带三个团队。整个工程组织大约 150 多人，包含开发、设计和经理。我之所以讲这些具体数字，是因为 Grafana Labs 已经不是我三年前加入时那个小地方了。仅过去一年，全公司人数就翻倍到接近 300，而过程中几乎没有出什么岔子（[非常感谢我们的 PeopleOps 团队](https://grafana.com/about/careers/?pg=what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic&plcmt=in-text)）。Grafana Labs 有着斯堪的纳维亚的根，向来推崇良好的工作生活平衡；随着近来的成长与成功，我们也有了更多空间去创造性地组织工作、[把人放在第一位](https://grafana.com/blog/2020/05/06/grafana-labs-named-one-of-inc.s-2020-best-workplaces/?pg=what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic&plcmt=in-text)。你的情况肯定和我不一样，但这场疫情里，我们这个行业的工程管理或许有一些共通的规律。
 
 这些文字是我在柏林家中写的，德国正深陷第二波疫情。一轮温和的封锁之后病例数有所下降，国家也启动了（缓慢的）疫苗接种计划。不过我的大多数朋友和同事，都属于最后才轮到接种的那批人群。
 

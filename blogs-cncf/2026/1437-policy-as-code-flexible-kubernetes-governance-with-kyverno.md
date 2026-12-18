@@ -172,8 +172,7 @@ Kyverno 社区的 [policies](https://github.com/kyverno/policies) 项目提供�
 
 下图示意一次变更请求在 Kyverno 侧的完整准入路径——无论是校验、改写还是生成，都走同一条通道：
 
-{{< figure src="/images/posts/cncf/1437-policy-as-code-flexible-kubernetes-governance-with-kyverno/01-admission-path.svg"
-    caption="Kyverno 的准入路径：apiserver 收到变更后回调 Kyverno webhook，匹配到的策略在对象落盘前求值，返回拒绝、改写或生成结果。" >}}
+![Kyverno 的准入路径：apiserver 收到变更后回调 Kyverno webhook，匹配到的策略在对象落盘前求值，返回拒绝、改写或生成结果。](/images/posts/cncf/1437-policy-as-code-flexible-kubernetes-governance-with-kyverno/01-admission-path.svg)
 
 > 💡 **译注**：为什么 `Generate` 这类策略必须配 `evaluation.synchronize.enabled: true`？生成出来的 `NetworkPolicy` 是一个独立的真实对象，它可能被人手工删掉或改掉——如果没有持续同步，策略就只在创建那一刻生效一次，之后集群会悄悄偏离基线。打开 synchronize 后，Kyverno 会持续把生成物对回策略声明的样子，代价是它需要持有对这些资源的所有权，手工改动会被覆盖。这正是「声明式治理」与「一次性脚本」的分界线。
 
@@ -191,8 +190,7 @@ Kyverno 社区的 [policies](https://github.com/kyverno/policies) 项目提供�
 
 下图展示了一个部署在集群内的 Kyverno Agent 实例。它集成了来自 [kyverno-mcp](https://github.com/nirmata/kyverno-mcp) 的 Tools，支持在多集群环境中加载与切换上下文，并通过 kyverno CLI 完成策略治理巡检，从而快速发现安全与合规风险。配合 Kyverno 专属的 Skills，Agent 进一步优化了策略治理工作流：如交互截图所示，它能迅速调用 Tools 对照最佳实践策略集评估命名空间级风险，最终产出表格式的合规报告与汇总后的违规摘要。
 
-{{< figure src="/images/posts/cncf/1437-policy-as-code-flexible-kubernetes-governance-with-kyverno/02-agent-loop.svg"
-    caption="Kyverno × Agent 的治理闭环：Agent 负责扫描与生成策略，Kyverno 负责在准入时拦截，合规报告再回流驱动下一轮策略收敛。" >}}
+![Kyverno × Agent 的治理闭环：Agent 负责扫描与生成策略，Kyverno 负责在准入时拦截，合规报告再回流驱动下一轮策略收敛。](/images/posts/cncf/1437-policy-as-code-flexible-kubernetes-governance-with-kyverno/02-agent-loop.svg)
 
 ### Kyverno 守护 AI Agent：从「风险预防」到「安全运行」
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-在 [Grafana Tempo 2.3](https://github.com/grafana/tempo/releases/tag/v2.3.0) 中，我们引入了新的存储格式（vParquet3），它带来了一个令人兴奋的新特性（[dedicated attribute columns](/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt)，专用属性列），聚焦在读路径上。专用属性列带来一系列好处，主要围绕查询性能与内存占用。
+在 [Grafana Tempo 2.3](https://github.com/grafana/tempo/releases/tag/v2.3.0) 中，我们引入了新的存储格式（vParquet3），它带来了一个令人兴奋的新特性（[dedicated attribute columns](https://grafana.com/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt)，专用属性列），聚焦在读路径上。专用属性列带来一系列好处，主要围绕查询性能与内存占用。
 
 ---
 
@@ -25,7 +25,7 @@
 
 # 理解 TraceQL 按属性检索时的查询性能
 
-在深入专用属性列的细节之前，先理解一些 Tempo 架构的背景会很有帮助。用 [TraceQL](/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt)，你可以在海量 tracing 数据上执行复杂搜索。Grafana Tempo 的后端格式基于 [Apache Parquet](https://parquet.apache.org/)，非常适合这类负载。Apache Parquet 支持以[列式](https://en.wikipedia.org/wiki/Column-oriented_DBMS)格式存储高度结构化与嵌套的数据（例如 traces），同时仍保留原始结构。
+在深入专用属性列的细节之前，先理解一些 Tempo 架构的背景会很有帮助。用 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt)，你可以在海量 tracing 数据上执行复杂搜索。Grafana Tempo 的后端格式基于 [Apache Parquet](https://parquet.apache.org/)，非常适合这类负载。Apache Parquet 支持以[列式](https://en.wikipedia.org/wiki/Column-oriented_DBMS)格式存储高度结构化与嵌套的数据（例如 traces），同时仍保留原始结构。
 
 如果你已经熟悉分布式追踪，你大概知道 traces 常包含基数非常高的数据，例如唯一 ID、时间戳和用户自定义属性。存储这类数据很有挑战，尤其是属性。虽然 Tempo 会把 [OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/http/http-spans/)定义的一些众所周知属性存进专用列，但绝大多数属性仍然待在通用键值列里。
 
@@ -83,7 +83,7 @@ name: k8s.replicaset.uid             size: 42 MB    (8.61%)
 ...
 ```
 
-这些信息随后可用来为专用列创建有效的[配置](/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt#configuration)。
+这些信息随后可用来为专用列创建有效的[配置](https://grafana.com/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt#configuration)。
 
 
 ```
@@ -188,7 +188,7 @@ storage:
 
 > 💡 **译注**：字典编码（dictionary encoding）把重复出现的字符串映射成整数 ID 再压缩存储，是列式格式处理低基数文本的常用手段；但当下游要按原文过滤时，字典必须整体载入内存 —— 这正是高基数属性（如整条 SQL 语句）会造成内存压力的原因。另外 `tempo-cli analyse blocks` 里的 analyse 用的是英式拼写，不是笔误。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

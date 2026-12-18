@@ -17,11 +17,11 @@
 
 ## 导读
 
-我们非常高兴地宣布 Grafana 生态中新增一个强大的 Enterprise 插件：[面向 Grafana 的 Sumo Logic Enterprise 数据源插件](/solutions/sumo-logic/visualize/?pg=blog&plcmt=body-txt)。现在你可以轻松把 Sumo Logic 接入你的 Grafana 实例，并在同一块统一的 Grafana 仪表盘中，把日志数据与来自所有数据源的遥测数据关联起来。（全文分 4 个小节展开。）
+我们非常高兴地宣布 Grafana 生态中新增一个强大的 Enterprise 插件：[面向 Grafana 的 Sumo Logic Enterprise 数据源插件](https://grafana.com/solutions/sumo-logic/visualize/?pg=blog&plcmt=body-txt)。现在你可以轻松把 Sumo Logic 接入你的 Grafana 实例，并在同一块统一的 Grafana 仪表盘中，把日志数据与来自所有数据源的遥测数据关联起来。（全文分 4 个小节展开。）
 
 ---
 
-Sumo Logic 是我们 20 多个 Enterprise 插件目录中的最新一员，该目录还包括 [ServiceNow](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Snowflake](/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)、[Datadog](/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[MongoDB](/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)、[Oracle](/solutions/oracle-database/visualize/?pg=blog&plcmt=body-txt)、[New Relic](/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt)、[Wavefront](/solutions/wavefront/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。所有 Enterprise 插件都在 Grafana Enterprise 以及 Grafana Cloud 各档（包括我们慷慨的永久免费档）中提供 —— 这是我们[在 GrafanaCON 2023 上宣布的更新](/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text#more-features-added-to-grafana-clouds-free-tier)。（如果你还没有 Grafana Cloud 账号，可以[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+Sumo Logic 是我们 20 多个 Enterprise 插件目录中的最新一员，该目录还包括 [ServiceNow](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)、[Splunk](https://grafana.com/solutions/splunk/visualize/?pg=blog&plcmt=body-txt)、[Snowflake](https://grafana.com/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)、[Datadog](https://grafana.com/solutions/datadog/visualize/?pg=blog&plcmt=body-txt)、[MongoDB](https://grafana.com/solutions/mongodb/visualize/?pg=blog&plcmt=body-txt)、[Oracle](https://grafana.com/solutions/oracle-database/visualize/?pg=blog&plcmt=body-txt)、[New Relic](https://grafana.com/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)、[Dynatrace](https://grafana.com/solutions/dynatrace/visualize/?pg=blog&plcmt=body-txt)、[Wavefront](https://grafana.com/solutions/wavefront/visualize/?pg=blog&plcmt=body-txt) 与 [AppDynamics](https://grafana.com/solutions/appdynamics/visualize/?pg=blog&plcmt=body-txt)。所有 Enterprise 插件都在 Grafana Enterprise 以及 Grafana Cloud 各档（包括我们慷慨的永久免费档）中提供 —— 这是我们[在 GrafanaCON 2023 上宣布的更新](https://grafana.com/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text#more-features-added-to-grafana-clouds-free-tier)。（如果你还没有 Grafana Cloud 账号，可以[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 Sumo Logic Enterprise 插件的设计以简单为先。只需点几下配置好数据源，你就能在 Grafana 中探索并可视化 Sumo Logic 的日志与指标。Grafana 还提供注解（annotation）与告警能力，让用户能基于指标与日志数据设置告警，从而在检测到某些条件或模式时及时通知。
 
@@ -50,7 +50,7 @@ Sumo Logic Enterprise 插件具备我们现有 20 多个 Grafana Enterprise 插�
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-key 准备好之后，你需要下载并安装面向 Grafana 的 Sumo Logic Enterprise [插件](/grafana/plugins/grafana-sumologic-datasource/?pg=blog&plcmt=body-txt&tab=installation)。（关于如何安装插件，请参见我们的[数据源插件文档](/docs/grafana/latest/administration/plugin-management/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text#data-source-plugins)。）
+key 准备好之后，你需要下载并安装面向 Grafana 的 Sumo Logic Enterprise [插件](https://grafana.com/grafana/plugins/grafana-sumologic-datasource/?pg=blog&plcmt=body-txt&tab=installation)。（关于如何安装插件，请参见我们的[数据源插件文档](https://grafana.com/docs/grafana/latest/administration/plugin-management/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text#data-source-plugins)。）
 
 插件装好后，进入 **Connections > Data sources > Add data source** 把 Sumo 配置为数据源。选择 `SumoLogic`，在配置页从下拉框中选择你的 API 区域（Sumo Logic 文档会帮你确认[该用哪个端点](https://help.sumologic.com/docs/api/getting-started/#which-endpoint-should-i-should-use)），然后填入认证凭据，也就是上一步生成的 Sumo Logic Access Key 与 AccessID。
 
@@ -86,7 +86,7 @@ key 准备好之后，你需要下载并安装面向 Grafana 的 Sumo Logic Ente
 
 ## 如何在 Grafana 中为 Sumo Logic 数据使用注解
 
-如前所述，Sumo Logic Enterprise 插件支持[注解](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)，我们来看看如何在一块 Grafana 仪表盘中实现这个功能。只要有相关事件发生，注解图层就会在时序图上叠加可视化标记，并附带事件描述、事件标签等重要上下文。我们来试着把它加到一块新面板上。
+如前所述，Sumo Logic Enterprise 插件支持[注解](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)，我们来看看如何在一块 Grafana 仪表盘中实现这个功能。只要有相关事件发生，注解图层就会在时序图上叠加可视化标记，并附带事件描述、事件标签等重要上下文。我们来试着把它加到一块新面板上。
 
 首先创建一块面板，让它帮我们取一些 Sumo Logic 指标数据。
 
@@ -102,17 +102,17 @@ key 准备好之后，你需要下载并安装面向 Grafana 的 Sumo Logic Ente
 
 瞧！现在我们就能在每次发生错误时画出对应的标记线了。
 
-为了将来能主动发现此类事件，我们可以使用另一项受支持的功能 —— [告警](/docs/grafana/latest/alerting/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text)，为我们的面板配置告警。
+为了将来能主动发现此类事件，我们可以使用另一项受支持的功能 —— [告警](https://grafana.com/docs/grafana/latest/alerting/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text)，为我们的面板配置告警。
 
 ## 进一步了解 Sumo Logic 与 Grafana
 
-Sumo Logic Enterprise 插件由 Grafana Labs 全面支持，面向所有 Grafana Enterprise 与 Grafana Cloud 用户开放，包括永久免费档用户。想了解更多，请查阅我们的 [Sumo Logic 数据源插件文档](/docs/plugins/grafana-sumologic-datasource/latest/?pg=blog&plcmt=body-txt)。你也可以[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SumoLogic&pg=blog&plcmt=body-txt)获取更多信息。
+Sumo Logic Enterprise 插件由 Grafana Labs 全面支持，面向所有 Grafana Enterprise 与 Grafana Cloud 用户开放，包括永久免费档用户。想了解更多，请查阅我们的 [Sumo Logic 数据源插件文档](https://grafana.com/docs/plugins/grafana-sumologic-datasource/latest/?pg=blog&plcmt=body-txt)。你也可以[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=SumoLogic&pg=blog&plcmt=body-txt)获取更多信息。
 
 我们希望你能为这个新数据源找到许多用例。一如既往，我们期待在社区论坛与 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=visualize-sumo-logic-metrics-and-logs-with-grafana-introducing-the-sumo-logic-enterprise-plugin&plcmt=in-text) 中听到你的反馈。
 
 > 💡 **译注**：Grafana 的 `annotation`（注解）与日志本身不是一回事，值得区分清楚：日志是数据，注解是把「某个时间点发生过某件事」画到任意时序图上的一个标记层。文中的做法是用 Sumo Logic 的日志查询作为注解的来源 —— 一旦某条错误日志命中，就在指标曲线上打一根竖线。这样你可以直接把「延迟抖动」和「当时的报错」在同一个时间轴上对齐，而不必在两个面板之间来回对时间。它的局限是标记数量有限，不适合用来展示高频事件。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等一切最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等一切最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

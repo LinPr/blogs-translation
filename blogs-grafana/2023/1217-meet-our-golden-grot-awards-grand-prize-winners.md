@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana 这个月就满 10 岁了，我们用 [GrafanaCON 2023](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)、[Grafana 10 的发布](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)以及我们有史以来第一届 [Golden Grot Awards](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)来庆祝！Golden Grot Awards 是一种方式，用来突出社区在过去十年中创造的出色 Grafana 仪表盘。投稿先由 Grafana Labs 的专家组筛选，然后交由社区投票。（全文分 2 个小节展开。）
+Grafana 这个月就满 10 岁了，我们用 [GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)、[Grafana 10 的发布](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)以及我们有史以来第一届 [Golden Grot Awards](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt)来庆祝！Golden Grot Awards 是一种方式，用来突出社区在过去十年中创造的出色 Grafana 仪表盘。投稿先由 Grafana Labs 的专家组筛选，然后交由社区投票。（全文分 2 个小节展开。）
 
 ---
 
@@ -100,7 +100,7 @@ Raymond 的仪表盘提供系统健康的高层概览，但各个小部件会链
 
 ### 仪表盘细节
 
-**搭建方式：** 这张 Grafana 仪表盘是专门为 JD Edwards 构建的，但 JD Edwards 运行在 Oracle 与 Web 应用服务器之上。Raymond 用 Docker 上的 [Grafana OSS](/oss/grafana/?pg=meet-our-golden-grot-awards-grand-prize-winners&plcmt=in-text) 构建了仪表盘，并依赖监控软件——包括在操作系统、Oracle 数据库、WebLogic 以及应用自身（通过提供的 REST API）上原生运行的专有脚本。「我们也为 SQL Server 铺开了仪表盘，所以使用它的不只是我的 JD Edwards 团队，」Raymond 说。「而是整个 RadixTrie 公司。」
+**搭建方式：** 这张 Grafana 仪表盘是专门为 JD Edwards 构建的，但 JD Edwards 运行在 Oracle 与 Web 应用服务器之上。Raymond 用 Docker 上的 [Grafana OSS](https://grafana.com/oss/grafana/?pg=meet-our-golden-grot-awards-grand-prize-winners&plcmt=in-text) 构建了仪表盘，并依赖监控软件——包括在操作系统、Oracle 数据库、WebLogic 以及应用自身（通过提供的 REST API）上原生运行的专有脚本。「我们也为 SQL Server 铺开了仪表盘，所以使用它的不只是我的 JD Edwards 团队，」Raymond 说。「而是整个 RadixTrie 公司。」
 
 **神奇的顿悟时刻：** 「我们的顿悟时刻，是能在 Grafana 仪表盘里实时看到后端与前端正在发生什么。那时我们知道自己做出了一些特别的东西。」
 
@@ -112,7 +112,7 @@ Raymond 的仪表盘提供系统健康的高层概览，但各个小部件会链
 
 **获奖心态：** 「被 Grafana 和评委认可，让我非常谦卑。」
 
-*错过了 GrafanaCON 2023？别担心！你仍然可以[按需](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)观看全部议程，包括主题演讲中的颁奖环节。*
+*错过了 GrafanaCON 2023？别担心！你仍然可以[按需](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)观看全部议程，包括主题演讲中的颁奖环节。*
 
 ---
 

@@ -78,8 +78,7 @@ use: 'https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3' [y/n]
 
 下图是这几层之间的关系，理解了它就能明白为什么 `helmfile diff` 的输出和 `helm diff` 一模一样：
 
-{{< figure src="/images/posts/cncf/671-installing-multiple-helm-charts-in-one-go-approach-2-using-helmfile/01-layers.svg"
-    caption="helmfile 只负责读 state file 并拼出 helm 命令，真正执行 build dependency、diff 与 upgrade 的仍是 helm 及其插件。" >}}
+![helmfile 只负责读 state file 并拼出 helm 命令，真正执行 build dependency、diff 与 upgrade 的仍是 helm 及其插件。](/images/posts/cncf/671-installing-multiple-helm-charts-in-one-go-approach-2-using-helmfile/01-layers.svg)
 
 下面是个简单例子：我有一个三层应用，由前端（frontend）、后端（backend）与数据库（database）组成，三者各有独立的 chart。
 

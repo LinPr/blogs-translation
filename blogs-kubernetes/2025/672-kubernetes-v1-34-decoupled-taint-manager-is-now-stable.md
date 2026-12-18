@@ -24,7 +24,7 @@
 
 下图是解耦之后的职责链路：
 
-{{< figure src="/images/posts/kubernetes/672-kubernetes-v1-34-decoupled-taint-manager-is-now-stable/01-split.svg" caption="node lifecycle controller 只负责打 NoExecute 污点，taint eviction controller 监听污点后执行驱逐，两个控制器各有一处可替换的接缝。" >}}
+![node lifecycle controller 只负责打 NoExecute 污点，taint eviction controller 监听污点后执行驱逐，两个控制器各有一处可替换的接缝。](/images/posts/kubernetes/672-kubernetes-v1-34-decoupled-taint-manager-is-now-stable/01-split.svg)
 
 ## 有什么新变化？
 
@@ -34,7 +34,7 @@
 
 ## 我该如何进一步了解？
 
-更多细节请参考 [KEP](http://kep.k8s.io/3902)，以及 beta 阶段的公告文章：[Kubernetes 1.29: Decoupling taint manager from node lifecycle controller](/blog/2023/12/19/kubernetes-1-29-taint-eviction-controller/)。
+更多细节请参考 [KEP](http://kep.k8s.io/3902)，以及 beta 阶段的公告文章：[Kubernetes 1.29: Decoupling taint manager from node lifecycle controller](https://kubernetes.io/blog/2023/12/19/kubernetes-1-29-taint-eviction-controller/)。
 
 ## 如何参与贡献？
 

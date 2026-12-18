@@ -21,7 +21,7 @@
 
 ---
 
-OpenTelemetry 的[生成式 AI 语义约定](/docs/specs/semconv/gen-ai/)给你这种可见性。它们标准化了 GenAI 操作的记录方式——被调用的模型、输入输出 token 数，以及在用户选择开启时，prompt、completion、tool call 和 tool result 的完整内容。
+OpenTelemetry 的[生成式 AI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)给你这种可见性。它们标准化了 GenAI 操作的记录方式——被调用的模型、输入输出 token 数，以及在用户选择开启时，prompt、completion、tool call 和 tool result 的完整内容。
 
 > 💡 **译注**：GenAI（生成式 AI）可观测性是 OTel 为 LLM/Agent 工作负载新增的关注方向；语义约定（Semantic Conventions / SemConv）规定了 `gen_ai.*` 一系列属性名与取值含义，便于跨框架、跨后端的数据可关联与可查询。
 
@@ -73,7 +73,7 @@ VS Code Copilot 的 GenAI 操作现在被记录且可观测。在 VS Code 中向
 
 选中一条 trace 可看到 span 树：顶层 `invoke_agent` span，下面是每次 LLM 调用的 `chat` 子 span 和每次工具调用的 `execute_tool` span。
 
-![Aspire Dashboard 展示 GenAI trace 的 span 树](dashboard-spans.png)
+![Aspire Dashboard 展示 GenAI trace 的 span 树](<https://opentelemetry.io/blog/2026/genai-observability/dashboard-spans.png)
 
 span 详情里能看到 GenAI 语义约定属性：
 
@@ -85,7 +85,7 @@ span 详情里能看到 GenAI 语义约定属性：
 
 可观测性工具可包含专门查看 GenAI 遥测的 UI。这里我们用一个 [GenAI 遥测可视化器](https://aspire.dev/dashboard/explore/#genai-telemetry-visualization)，它解析这些属性并以聊天式视图渲染对话，展示系统 prompt、用户消息、助手响应以及工具调用参数与结果。
 
-![Aspire Dashboard GenAI 遥测可视化器以聊天式视图展示 prompt 与响应](dashboard-genai-visualizer.png)
+![Aspire Dashboard GenAI 遥测可视化器以聊天式视图展示 prompt 与响应](<https://opentelemetry.io/blog/2026/genai-observability/dashboard-genai-visualizer.png)
 
 再也不用猜 LLM 用了多少 token，也不用在一堆原始 JSON 里翻找。有了 GenAI 遥测，每次 prompt、响应和工具调用都一目了然。
 
@@ -98,7 +98,7 @@ span 详情里能看到 GenAI 语义约定属性：
 
 这些 metrics 让你估算每次请求的成本，在 token 消耗大的 prompt 上生产前发现它，检测延迟回归，并监控跨模型和 agent 的使用模式。
 
-![Dashboard metrics 页展示 GenAI metrics](dashboard-metrics.png)
+![Dashboard metrics 页展示 GenAI metrics](<https://opentelemetry.io/blog/2026/genai-observability/dashboard-metrics.png)
 
 ## 演示之外
 

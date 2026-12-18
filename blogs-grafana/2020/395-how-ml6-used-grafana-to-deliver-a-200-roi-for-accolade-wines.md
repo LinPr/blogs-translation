@@ -43,7 +43,7 @@
 
 为了找出装瓶流程中真正的瓶颈，由 Hagen 领导的 ML6 团队从运营的各个阶段提取数据，例如罐体容量、流速、过滤等级、已灌装瓶数，然后把这些信息放进 Grafana 里过滤呈现。
 
-{{< figure src="/images/posts/grafana/395-how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines/01-data-flow.svg" caption="数据流的关键在「同一时间轴」：各 OEM 设备的数据被逐环节取出后汇进 Grafana，体积差在这里才第一次可计算，规则告警也就有了判据。" >}}
+![数据流的关键在「同一时间轴」：各 OEM 设备的数据被逐环节取出后汇进 Grafana，体积差在这里才第一次可计算，规则告警也就有了判据。](/images/posts/grafana/395-how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines/01-data-flow.svg)
 
 「我们做了一张实时 Grafana dashboard，把端到端流程可视化出来，帮助识别酒液损耗发生的时间点，让操作员可以直接处理，」Hagen 说。对 Accolade 而言，ML6 把 Grafana 跑在 Google Cloud 上。（ML6 是 Google 认证的机器学习合作伙伴。）
 
@@ -81,7 +81,7 @@ ML6 团队目前正在实现一个叫聚类（clustering）的机器学习应用
 
 ML6 已经计划把这套机器学习方案复制到其他客户身上。「很多制造商都面临完全一样的挑战：他们有各种不同的设备，却没有办法把每台机器的数据统一到一张可视化里，」Brooke 说。「我确实认为我们会在帮助其他制造商解决这个问题上做得更多。」
 
-而在当下人们正于 [COVID-19 疫情](/blog/2020/03/20/letter-to-our-customers-grafana-labs-and-covid-19/?pg=how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines&plcmt=in-text)中[重新安排生活](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines&plcmt=in-text)的大环境里，「我们也在关注生命科学领域，」Brooke 补充道。
+而在当下人们正于 [COVID-19 疫情](https://grafana.com/blog/2020/03/20/letter-to-our-customers-grafana-labs-and-covid-19/?pg=how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines&plcmt=in-text)中[重新安排生活](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-ml6-used-grafana-to-deliver-a-200-roi-for-accolade-wines&plcmt=in-text)的大环境里，「我们也在关注生命科学领域，」Brooke 补充道。
 
 「我们在制造业做的工作，和其他行业之间有很多相通之处，这些对制药行业尤其相关，特别是在研究与发现环节以及药物生产工艺开发上，」她说。「我们认为那里有巨大的潜力。」
 

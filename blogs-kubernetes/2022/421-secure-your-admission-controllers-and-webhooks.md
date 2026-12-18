@@ -22,7 +22,7 @@
 
 ---
 
-[准入控制](/docs/reference/access-authn-authz/admission-controllers/)是 Kubernetes 安全的关键一环，与认证、鉴权并列。Webhook 准入控制器被广泛用于提升 Kubernetes 集群的安全性，方式多种多样，包括限制工作负载的权限、确保部署到集群的镜像满足组织的安全要求。
+[准入控制](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)是 Kubernetes 安全的关键一环，与认证、鉴权并列。Webhook 准入控制器被广泛用于提升 Kubernetes 集群的安全性，方式多种多样，包括限制工作负载的权限、确保部署到集群的镜像满足组织的安全要求。
 
 不过，和任何额外加入集群的组件一样，安全风险也会随之出现。一个典型的安全风险是：准入控制器的部署与管理没有被正确处理。为了帮助准入控制器的使用者与设计者恰当地管理这些风险，SIG Security 的[安全文档](https://github.com/kubernetes/community/tree/master/sig-security#security-docs)小组花了一些时间制定了一份[准入控制器威胁模型](https://github.com/kubernetes/sig-security/tree/main/sig-security-docs/papers/admission-control)。这份威胁模型考察了准入控制器被错误使用可能引发的风险——这些风险可能让安全策略被绕过，甚至让攻击者未授权地访问集群。
 
@@ -34,8 +34,7 @@
 
 下图示意准入控制在一份 API 请求中的位置：
 
-{{< figure src="/images/posts/kubernetes/421-secure-your-admission-controllers-and-webhooks/01-admission-chain.svg"
-    caption="请求通过认证与鉴权之后才进入 mutating / validating webhook，两类 webhook 都通过 HTTPS 调用、只能拿到对象内容，最终决定这次写入是否落到 etcd。" >}}
+![请求通过认证与鉴权之后才进入 mutating / validating webhook，两类 webhook 都通过 HTTPS 调用、只能拿到对象内容，最终决定这次写入是否落到 etcd。](/images/posts/kubernetes/421-secure-your-admission-controllers-and-webhooks/01-admission-chain.svg)
 
 ### 安全的 webhook 配置
 
@@ -48,16 +47,15 @@
 
 下图对比两种 `failurePolicy` 的取舍：
 
-{{< figure src="/images/posts/kubernetes/421-secure-your-admission-controllers-and-webhooks/02-fail-closed-vs-open.svg"
-    caption="fail closed 把可用性换成策略确定性，fail open 反过来；现实中通常是关键控制 fail closed、次要控制 fail open 的混用。" >}}
+![fail closed 把可用性换成策略确定性，fail open 反过来；现实中通常是关键控制 fail closed、次要控制 fail open 的混用。](/images/posts/kubernetes/421-secure-your-admission-controllers-and-webhooks/02-fail-closed-vs-open.svg)
 
 ### 为准入控制准备安全的集群配置
 
 大多数情况下，集群使用的准入控制器 webhook 会以工作负载的形式安装在集群内。因此，确保可能影响其运行的 Kubernetes 安全特性配置得当就很重要。
 
-- **限制 [RBAC](/docs/reference/access-authn-authz/rbac/) 权限**。任何拥有权限、能够修改 webhook 对象配置或修改准入控制器所用工作负载的用户，都可能破坏其运行。所以要确保只有集群管理员拥有这些权限。
+- **限制 [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) 权限**。任何拥有权限、能够修改 webhook 对象配置或修改准入控制器所用工作负载的用户，都可能破坏其运行。所以要确保只有集群管理员拥有这些权限。
 - **禁止特权工作负载**。容器系统的一个现实是：一旦给工作负载某些特权，就有可能突破到下层集群节点，并影响该节点上的其他容器。当准入控制器服务运行在它所保护的集群里时，务必仔细审查任何对特权工作负载的需求，并尽可能加以限制。
-- **严格控制外部系统访问**。作为集群中的安全服务，准入控制器系统会接触到凭据之类的敏感信息。为降低这些信息被传出集群的风险，应当使用[网络策略](/docs/concepts/services-networking/network-policies/)限制准入控制器服务对外部网络的访问。
+- **严格控制外部系统访问**。作为集群中的安全服务，准入控制器系统会接触到凭据之类的敏感信息。为降低这些信息被传出集群的风险，应当使用[网络策略](https://kubernetes.io/docs/concepts/services-networking/network-policies/)限制准入控制器服务对外部网络的访问。
 - **每个集群使用专属 webhook**。虽然让一个准入控制器 webhook 服务多个集群是可行的，但这种模式存在风险：一旦 webhook 服务被攻击，共享它的场景影响面更大。另外，多个集群共用一个准入控制器也会增加复杂度和访问需求，使其更难被保护。
 
 ### 准入控制器的规则

@@ -15,7 +15,7 @@
 
 ## 导读
 
-[OpenTelemetry Java Agent](/docs/zero-code/java/agent/) 是为 Java 应用做插桩的一种便捷且成熟的方式。然而，截至目前，[它还无法与 GraalVM Native Image 一起使用](https://github.com/oracle/graal/issues/1065)。（全文分 2 个小节展开。）
+[OpenTelemetry Java Agent](https://opentelemetry.io/docs/zero-code/java/agent/) 是为 Java 应用做插桩的一种便捷且成熟的方式。然而，截至目前，[它还无法与 GraalVM Native Image 一起使用](https://github.com/oracle/graal/issues/1065)。（全文分 2 个小节展开。）
 
 ---
 
@@ -39,7 +39,7 @@ OpenTelemetry Spring Boot Starter 允许在不使用字节码插桩的情况下�
 
 > 💡 **译注**：OTLP（OpenTelemetry Protocol）是 OpenTelemetry 用于传输遥测数据的标准协议，支持通过 HTTP 和 gRPC 发送 traces、metrics、logs。
 
-为了获得更全面的可见性，Starter 还可以与[插桩库](/docs/languages/java/instrumentation/)组合使用。为此，OpenTelemetry Java 贡献者改进了 JDBC（数据库）库和日志插桩库。例如，针对 Logback 日志库，他们添加了 GraalVM 配置，使该库能在 native 模式下工作[^1]。
+为了获得更全面的可见性，Starter 还可以与[插桩库](https://opentelemetry.io/docs/languages/java/instrumentation/)组合使用。为此，OpenTelemetry Java 贡献者改进了 JDBC（数据库）库和日志插桩库。例如，针对 Logback 日志库，他们添加了 GraalVM 配置，使该库能在 native 模式下工作[^1]。
 
 此外，他们还致力于减少配置 Starter 日志和数据库插桩所需的工作量。例如，如果你的应用未声明 DataSource bean，只需在 `application.properties` 文件中添加两个属性即可启用数据库：
 
@@ -48,7 +48,7 @@ spring.datasource.url=jdbc:otel:h2:mem:db
 spring.datasource.driver-class-name=io.opentelemetry.instrumentation.jdbc.OpenTelemetryDriver
 ```
 
-了解更多请参阅 [Spring Boot Starter](/docs/zero-code/java/spring-boot-starter/)。你可以使用 [opentelemetry-java-examples/spring-native](https://github.com/open-telemetry/opentelemetry-java-examples/tree/6f6e932bbeb8f7826dfe2ade71c901271ea76091/spring-native?from_branch=main) 运行一个 Spring Boot Native Image 应用，并查看生成的日志以及 HTTP 和数据库遥测数据。
+了解更多请参阅 [Spring Boot Starter](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/)。你可以使用 [opentelemetry-java-examples/spring-native](https://github.com/open-telemetry/opentelemetry-java-examples/tree/6f6e932bbeb8f7826dfe2ade71c901271ea76091/spring-native?from_branch=main) 运行一个 Spring Boot Native Image 应用，并查看生成的日志以及 HTTP 和数据库遥测数据。
 
 最后，OpenTelemetry Java 贡献者还在 OpenTelemetry Java 项目中添加了 GraalVM Native 自动化测试，以检测与 native 模式执行相关的回归。
 

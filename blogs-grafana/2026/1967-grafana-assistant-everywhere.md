@@ -36,7 +36,7 @@
 - 供 Assistant 处理大量数据的 Python 运行时
 - 与其它 15 个 Grafana Cloud 服务或特性、以及 50 多个第三方数据源的集成
 
-想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的[公告博客](/blog/grafanacon-2026-announcements?pg=grafana-assistant-everywhere&plcmt=in-text)了解全部消息。想了解更多关于 Grafana Cloud AI 的信息，包括关于 Assistant 与我们其它 AI 能力的常见问题，请见我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
+想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的[公告博客](https://grafana.com/blog/grafanacon-2026-announcements?pg=grafana-assistant-everywhere&plcmt=in-text)了解全部消息。想了解更多关于 Grafana Cloud AI 的信息，包括关于 Assistant 与我们其它 AI 能力的常见问题，请见我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
 
 下图示意 Assistant 的接入面：
 

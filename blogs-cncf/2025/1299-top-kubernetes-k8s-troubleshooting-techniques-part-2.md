@@ -94,8 +94,7 @@ kubectl get storageclass
 
 下图把这条排查链路按顺序串起来：
 
-{{< figure src="/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/01-pvc-pending-flow.svg"
-    caption="PVC Pending 的四步收敛：先看状态，再读 describe 的 Events，最后核对 StorageClass 的 provisioner 是否存在。" >}}
+![PVC Pending 的四步收敛：先看状态，再读 describe 的 Events，最后核对 StorageClass 的 provisioner 是否存在。](/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/01-pvc-pending-flow.svg)
 
 > 💡 **译注**：`ProvisioningFailed` 事件里的报错字符串比 PVC 的 Phase 有用得多——`Pending` 只是个状态，而 Events 会告诉你到底卡在「找不到 StorageClass」「找不到匹配 PV」还是「provisioner 报错」。这也是为什么排障顺序应该是「先 describe 再看配置」，而不是一上来就改 YAML：一个拼写错误和一个容量不足，在 Phase 字段上长得一模一样。
 
@@ -425,8 +424,7 @@ spec:
 - Liveness Probe：startup 探针成功后，liveness 探针接管。它确保容器保持健康。如果连续三次检查失败，Kubernetes 会自动重启容器。
 - Readiness Probe：它确保容器已准备好处理进来的流量。如果检查失败（例如数据库临时不可用），Kubernetes 会临时把该 Pod 从负载均衡中移除，但不重启它。
 
-{{< figure src="/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/02-probe-lifecycle.svg"
-    caption="探针的接管关系：startup 未通过前另两个探针被暂停，通过后 liveness 与 readiness 并行生效，但失败后的动作不同。" >}}
+![探针的接管关系：startup 未通过前另两个探针被暂停，通过后 liveness 与 readiness 并行生效，但失败后的动作不同。](/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/02-probe-lifecycle.svg)
 
 ## 10. 进阶调试技巧
 
@@ -558,8 +556,7 @@ kubectl debug web-app-7d4b8c9f-xyz -it --image=golang:1.21 --target=web-app
 
 下图按「影响范围」排列这三种入口，从最小侵入到最大视野：
 
-{{< figure src="/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/03-debug-modes.svg"
-    caption="kubectl debug 的三种入口：临时容器注入活 Pod、copy-to 复制副本、node/<name> 进入节点，代价与视野同步放大。" >}}
+![kubectl debug 的三种入口：临时容器注入活 Pod、copy-to 复制副本、node/<name> 进入节点，代价与视野同步放大。](/images/posts/cncf/1299-top-kubernetes-k8s-troubleshooting-techniques-part-2/03-debug-modes.svg)
 
 **为什么这些技巧重要**
 

@@ -62,8 +62,7 @@ Winter Soldier 以 Kubernetes Operator 的形式提供，需要名为 `Hibernato
 
 它的工作路径可以用一张图概括：一条 `Hibernator` CR 同时约束「何时」和「对谁」：
 
-{{< figure src="/images/posts/cncf/933-winter-soldier-scale-down-kubernetes-made-easy/01-operator-path.svg"
-    caption="Winter Soldier 的作用路径：Hibernator CR 里的时间窗与对象选择器，由 Operator 翻译成对 Deployment / Rollout / StatefulSet 的 replicas 调整。" >}}
+![Winter Soldier 的作用路径：Hibernator CR 里的时间窗与对象选择器，由 Operator 翻译成对 Deployment / Rollout / StatefulSet 的 replicas 调整。](/images/posts/cncf/933-winter-soldier-scale-down-kubernetes-made-easy/01-operator-path.svg)
 
 ## Winter Soldier 实战
 
@@ -190,8 +189,7 @@ Winter Soldier 的 `sleep` 动作对 dev 环境应用的影响：部署 Winter S
 
 如果你喜欢 winter-soldier，欢迎去 [GitHub 上给个 ⭐️](https://github.com/devtron-labs/winter-soldier/?ref=devtron.ai)。加入它活跃成长的 [Discord 社区](https://discord.devtron.ai/?ref=devtron.ai)，有问题就提出来。
 
-{{< figure src="/images/posts/cncf/933-winter-soldier-scale-down-kubernetes-made-easy/02-time-vs-load.svg"
-    caption="两种缩容驱动方式的差别：时间驱动按计划提前腾出容量，负载驱动要等请求到达才反应；非生产环境的用法选前者。" >}}
+![两种缩容驱动方式的差别：时间驱动按计划提前腾出容量，负载驱动要等请求到达才反应；非生产环境的用法选前者。](/images/posts/cncf/933-winter-soldier-scale-down-kubernetes-made-easy/02-time-vs-load.svg)
 
 ## 总结
 

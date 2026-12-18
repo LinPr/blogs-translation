@@ -54,8 +54,7 @@
 
 另一部分是 AWS Chaos 的定义及其 [controller](https://github.com/chaos-mesh/chaos-mesh/pull/1919)，用 Go 写。AWS Chaos 的 controller 会创建一个跑着「Kotlin CLI 镜像」的 Pod，并通过它向 AWS 发指令。
 
-{{< figure src="/images/posts/cncf/132-from-a-newbie-in-software-engineering-to-a-graduated-lfx-mentee/01-aws-chaos.svg"
-    caption="AWS Chaos 的两段式实现：Go controller 只负责 watch CRD 并拉起 runner Pod，真正的 AWS API 调用由 Kotlin 写的 awsssmchaosrunner 完成，语言与职责都解耦。" >}}
+![AWS Chaos 的两段式实现：Go controller 只负责 watch CRD 并拉起 runner Pod，真正的 AWS API 调用由 Kotlin 写的 awsssmchaosrunner 完成，语言与职责都解耦。](/images/posts/cncf/132-from-a-newbie-in-software-engineering-to-a-graduated-lfx-mentee/01-aws-chaos.svg)
 
 > 💡 **译注**：为什么要拆成两种语言、两个进程？因为 `awsssmchaosrunner` 是 AWS 官方用 Kotlin 写的库，它通过 SSM 的 `send-command` 在目标实例上执行故障注入，逻辑已经成熟；Chaos Mesh 的 controller 则是 Go + controller-runtime 的生态。硬把 Kotlin 逻辑重写成 Go 既费力又容易和上游脱节，所以让它以「一个被 controller 创建出来的 Pod」的形态存在，Chaos Mesh 只负责编排，这也是很多混沌工程工具接入外部执行器时的通用做法。
 

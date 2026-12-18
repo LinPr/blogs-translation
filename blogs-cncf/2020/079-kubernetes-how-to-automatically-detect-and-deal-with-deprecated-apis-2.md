@@ -87,7 +87,7 @@ kubectl get ingress.v1beta1.extensions -o yaml
 
 下图是这条排查链路的走向：
 
-{{< figure src="/images/posts/cncf/079-kubernetes-how-to-automatically-detect-and-deal-with-deprecated-apis-2/01-flow.svg" caption="kubent 并不去读你的 Git 仓库，而是回到集群里找「部署时留下的原始 manifest」——kubectl 的 last-applied-configuration 注解或 Helm 存下的 ConfigMap/Secret；拿到旧 apiVersion 之后，迁移方向不是「手改 apiVersion」，而是让 API Server 把资源转换成新版本再读回。" >}}
+![kubent 并不去读你的 Git 仓库，而是回到集群里找「部署时留下的原始 manifest」——kubectl 的 last-applied-configuration 注解或 Helm 存下的 ConfigMap/Secret；拿到旧 apiVersion 之后，迁移方向不是「手改 apiVersion」，而是让 API Server 把资源转换成新版本再读回。](/images/posts/cncf/079-kubernetes-how-to-automatically-detect-and-deal-with-deprecated-apis-2/01-flow.svg)
 
 # 欢迎反馈！
 

@@ -40,9 +40,9 @@ OpenTelemetry 通过导师计划、本地化小组和异步协作积极支持包
 
 ## 贡献不只是代码
 
-![展示 OTel 最受欢迎页面的图表](graph-contributions.webp)
+![展示 OTel 最受欢迎页面的图表](https://opentelemetry.io/blog/2026/alternative-approaches-to-contributing/graph-contributions.webp)
 
-展示 [OpenTelemetry.io](/docs/) 网站自 2026 年 1 月至 2026 年 3 月最受欢迎页面的图表
+展示 [OpenTelemetry.io](https://opentelemetry.io/docs/) 网站自 2026 年 1 月至 2026 年 3 月最受欢迎页面的图表
 
 一个 pull request 不仅仅是代码改动。它是讨论、反馈以及与项目方向的对齐。维护者、approver 和 SIG 成员引导优先级。阅读 issue 讨论串和 PR 讨论能让你了解决策如何做出，以及真正的摩擦在哪里。这种意识会让你的贡献更强。
 
@@ -98,7 +98,7 @@ OpenTelemetry 包括多种语言的 SDK、Collector、插桩库，以及 OTLP、
 
 官方文档提供了基础。为清晰度、示例和本地化做贡献能改善可访问性和采用率。一些具体领域目前人手不足，需要更多贡献者。
 
-[文档](/docs/contributing/localization/)本地化是一项重大需求；一些语言社区（如日语和中文）在翻译 OpenTelemetry 文档方面非常活跃，但其他语言才刚刚起步。如果你熟练掌握英语以外的任何语言，通过本地化贡献可以带来很大改变。当文档以更多语言存在并反映真实用例时，它能扩大可参与的人群。
+[文档](https://opentelemetry.io/docs/contributing/localization/)本地化是一项重大需求；一些语言社区（如日语和中文）在翻译 OpenTelemetry 文档方面非常活跃，但其他语言才刚刚起步。如果你熟练掌握英语以外的任何语言，通过本地化贡献可以带来很大改变。当文档以更多语言存在并反映真实用例时，它能扩大可参与的人群。
 
 ## 搭建本地沙箱
 

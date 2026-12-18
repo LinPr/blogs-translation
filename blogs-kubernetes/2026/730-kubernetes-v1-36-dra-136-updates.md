@@ -32,33 +32,33 @@ Dynamic Resource Allocation（DRA）从根本上改变了平台管理员在 Kube
 
 社区一直在努力稳定 DRA 的核心概念。在 Kubernetes 1.36 中，若干备受期待的特性已毕业到 Beta 和 Stable。
 
-{{< figure src="/images/posts/kubernetes/730-kubernetes-v1-36-dra-136-updates/01-graduation.svg" caption="v1.36 的 DRA 特性版图：左侧 1 项 Stable、5 项 Beta 属收敛，右侧 6 项 Alpha 是能力扩张。" >}}
+![v1.36 的 DRA 特性版图：左侧 1 项 Stable、5 项 Beta 属收敛，右侧 6 项 Alpha 是能力扩张。](/images/posts/kubernetes/730-kubernetes-v1-36-dra-136-updates/01-graduation.svg)
 
 ### Prioritized list（稳定）
 
-硬件异构在大多数集群里是现实。[Prioritized list](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 特性让你在请求设备时能放心地定义回退偏好。不用把请求硬编码成某个设备型号，你可以指定一组有顺序的偏好（比如「给我一块 H100，没有的话退到 A100」）。调度器会按顺序评估这些请求，大幅提升调度灵活性和集群利用率。
+硬件异构在大多数集群里是现实。[Prioritized list](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#prioritized-list) 特性让你在请求设备时能放心地定义回退偏好。不用把请求硬编码成某个设备型号，你可以指定一组有顺序的偏好（比如「给我一块 H100，没有的话退到 A100」）。调度器会按顺序评估这些请求，大幅提升调度灵活性和集群利用率。
 
 ### Extended resource support（Beta）
 
-随着 DRA 成为资源分配的标准，与遗留系统之间搭桥就变得至关重要。DRA 的 [Extended resource](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource) 特性允许用户仍然通过 Pod 上传统的 extended resource 来请求资源。这带来了一条渐进式迁移到 DRA 的路径：集群运维可以把集群迁到 DRA，而让应用开发者按自己的节奏采纳 ResourceClaim API。
+随着 DRA 成为资源分配的标准，与遗留系统之间搭桥就变得至关重要。DRA 的 [Extended resource](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#extended-resource) 特性允许用户仍然通过 Pod 上传统的 extended resource 来请求资源。这带来了一条渐进式迁移到 DRA 的路径：集群运维可以把集群迁到 DRA，而让应用开发者按自己的节奏采纳 ResourceClaim API。
 
 > 💡 **译注**：为什么「渐进迁移」这一步非有不可？Device Plugin 的 `nvidia.com/gpu: 1` 这种写法在无数 Helm chart、Operator 和 CI 模板里硬编码着，不可能一次性改完。Extended resource 这层兼容让集群侧的资源模型先换掉，而应用侧的 YAML 暂时不动——两个变更被解耦成两条独立的时间表，这是任何大规模基础设施迁移能否落地的关键。
 
 ### Partitionable devices（Beta）
 
-硬件加速器很强，但有时单个工作负载并不需要一整块设备。[Partitionable devices](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices) 特性为「按工作负载需求把物理硬件动态切成更小的逻辑实例」（例如 Multi-Instance GPU）提供了原生 DRA 支持。这让管理员能够安全、高效地在多个 Pod 之间共享昂贵的加速器。
+硬件加速器很强，但有时单个工作负载并不需要一整块设备。[Partitionable devices](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#partitionable-devices) 特性为「按工作负载需求把物理硬件动态切成更小的逻辑实例」（例如 Multi-Instance GPU）提供了原生 DRA 支持。这让管理员能够安全、高效地在多个 Pod 之间共享昂贵的加速器。
 
 ### Device taints（Beta）
 
-就像你可以给 Kubernetes Node 打污点，你也可以把污点直接打在特定的 DRA 设备上。[Device taints and tolerations](/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations) 让集群管理员能更有效地管理硬件。你可以给故障设备打上污点，防止它们被分配给普通 claim；也可以把特定硬件保留给专属团队、专用工作负载或实验用途。最终，只有带匹配 toleration 的 Pod 才被允许申领这些打过污点的设备。
+就像你可以给 Kubernetes Node 打污点，你也可以把污点直接打在特定的 DRA 设备上。[Device taints and tolerations](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/device-taints/#device-taints-and-tolerations) 让集群管理员能更有效地管理硬件。你可以给故障设备打上污点，防止它们被分配给普通 claim；也可以把特定硬件保留给专属团队、专用工作负载或实验用途。最终，只有带匹配 toleration 的 Pod 才被允许申领这些打过污点的设备。
 
 ### Device binding conditions（Beta）
 
-为了提升调度可靠性，Kubernetes 调度器可以用 [Binding conditions](/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions) 特性，把「将 Pod 承诺到某个 Node」这个动作推迟到其所需的外部资源——例如可挂载设备或 FPGA——完全就绪之后。通过把资源就绪状态显式建模，这避免了过早绑定导致的 Pod 失败，使部署过程更健壮、更可预测。
+为了提升调度可靠性，Kubernetes 调度器可以用 [Binding conditions](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#device-binding-conditions) 特性，把「将 Pod 承诺到某个 Node」这个动作推迟到其所需的外部资源——例如可挂载设备或 FPGA——完全就绪之后。通过把资源就绪状态显式建模，这避免了过早绑定导致的 Pod 失败，使部署过程更健壮、更可预测。
 
 ### Resource health status（Beta）
 
-知道设备何时故障或变得不健康，对跑在专用硬件上的工作负载至关重要。[Resource health status](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#device-health-monitoring) 让 Kubernetes 直接把设备健康信息暴露在 Pod status 里，给用户和控制器提供了快速识别并响应硬件故障的关键可见性。该特性支持人类可读的健康状态消息，让你不必扎进复杂的驱动日志就能诊断问题。
+知道设备何时故障或变得不健康，对跑在专用硬件上的工作负载至关重要。[Resource health status](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#device-health-monitoring) 让 Kubernetes 直接把设备健康信息暴露在 Pod status 里，给用户和控制器提供了快速识别并响应硬件故障的关键可见性。该特性支持人类可读的健康状态消息，让你不必扎进复杂的驱动日志就能诊断问题。
 
 ## 新特性
 
@@ -66,17 +66,17 @@ Dynamic Resource Allocation（DRA）从根本上改变了平台管理员在 Kube
 
 ### 工作负载的 ResourceClaim 支持
 
-为了优化依赖严格拓扑调度的大规模 AI/ML 工作负载，[工作负载的 ResourceClaim 支持](/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#workload-resource-claims) 特性让 Kubernetes 能够无缝地在海量 Pod 集合之间管理共享资源。通过把 ResourceClaim 或 ResourceClaimTemplate 与 PodGroup 关联，该特性消除了此前的扩展瓶颈——比如可以共享同一个 claim 的 Pod 数量上限——也免去了专用编排器手工管理 claim 的负担。
+为了优化依赖严格拓扑调度的大规模 AI/ML 工作负载，[工作负载的 ResourceClaim 支持](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-api/#workload-resource-claims) 特性让 Kubernetes 能够无缝地在海量 Pod 集合之间管理共享资源。通过把 ResourceClaim 或 ResourceClaimTemplate 与 PodGroup 关联，该特性消除了此前的扩展瓶颈——比如可以共享同一个 claim 的 Pod 数量上限——也免去了专用编排器手工管理 claim 的负担。
 
 ### Node 可分配资源
 
-凭什么 DRA 只能管外部加速器？在 v1.36 中，我们引入了用 DRA API 管理*节点可分配*基础设施资源（如 CPU 与内存）的第一个版本。通过 DRA 的 [Node allocatable resources](/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#node-allocatable-resources) 特性把 CPU 与内存分配纳入 DRA 版图，用户就能对标准计算资源使用 DRA 的高级放置、NUMA 感知和优先级语义，为极其精细的性能调优铺路。
+凭什么 DRA 只能管外部加速器？在 v1.36 中，我们引入了用 DRA API 管理*节点可分配*基础设施资源（如 CPU 与内存）的第一个版本。通过 DRA 的 [Node allocatable resources](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/how-dra-works/#node-allocatable-resources) 特性把 CPU 与内存分配纳入 DRA 版图，用户就能对标准计算资源使用 DRA 的高级放置、NUMA 感知和优先级语义，为极其精细的性能调优铺路。
 
 ### DRA 资源可用性可见性
 
-集群管理员呼声最高的功能之一，就是能更好地看到硬件容量。新的 [Resource pool status](/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resource-pool-status) 特性让你可以查询 DRA 资源池中设备的可用情况。通过创建一个 `ResourcePoolStatusRequest` 对象，你能拿到某个 driver 所管理的每个池在某一时刻的设备计数快照——总数、已分配、可用和不可用。这让与仪表盘和容量规划工具的集成更容易实现。
+集群管理员呼声最高的功能之一，就是能更好地看到硬件容量。新的 [Resource pool status](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-observability/#resource-pool-status) 特性让你可以查询 DRA 资源池中设备的可用情况。通过创建一个 `ResourcePoolStatusRequest` 对象，你能拿到某个 driver 所管理的每个池在某一时刻的设备计数快照——总数、已分配、可用和不可用。这让与仪表盘和容量规划工具的集成更容易实现。
 
-{{< figure src="/images/posts/kubernetes/730-kubernetes-v1-36-dra-136-updates/02-pool-status.svg" caption="ResourcePoolStatusRequest 的查询路径：请求按 driver 打到各资源池，返回的是某一时刻的计数快照，而不是实时订阅。" >}}
+![ResourcePoolStatusRequest 的查询路径：请求按 driver 打到各资源池，返回的是某一时刻的计数快照，而不是实时订阅。](/images/posts/kubernetes/730-kubernetes-v1-36-dra-136-updates/02-pool-status.svg)
 
 > 💡 **译注**：注意这是「某一时刻的快照」而不是持续订阅。这种设计取舍很关键：容量规划与看板只需要周期性采样，用 CRD 请求-响应模型实现简单、不会因为成千上万个集群的长期 watch 而压垮 API server；代价是它不能用来做实时告警，需要秒级反应请走监控指标而非这个 API。
 
@@ -92,7 +92,7 @@ Kubernetes 调度器已更新为按资源池名和 ResourceSlice 名的字典序
 
 ### 容器内可发现的设备元数据
 
-跑在带 DRA 设备节点上的工作负载，常常需要在不查询 Kubernetes API 的前提下发现所分配设备的细节，比如 PCI 总线地址或网络接口配置。通过 [Device metadata](/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#device-metadata)，Kubernetes 定义了一套标准协议，规定 DRA driver 如何把设备属性以带版本号的 JSON 文件形式，暴露在众所周知的路径上。用 [DRA kubelet plugin library](https://pkg.go.dev/k8s.io/dynamic-resource-allocation/kubeletplugin) 构建的驱动会透明地获得这个行为；它们只需提供元数据，库负责文件布局、CDI bind-mount、版本管理和生命周期。这为应用提供了一种一致、与驱动无关的方式来发现和消费设备元数据，消除了编写自定义控制器、或通过 attribute 去查 ResourceSlice 对象才能拿到元数据的需要。
+跑在带 DRA 设备节点上的工作负载，常常需要在不查询 Kubernetes API 的前提下发现所分配设备的细节，比如 PCI 总线地址或网络接口配置。通过 [Device metadata](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/dra-features/#device-metadata)，Kubernetes 定义了一套标准协议，规定 DRA driver 如何把设备属性以带版本号的 JSON 文件形式，暴露在众所周知的路径上。用 [DRA kubelet plugin library](https://pkg.go.dev/k8s.io/dynamic-resource-allocation/kubeletplugin) 构建的驱动会透明地获得这个行为；它们只需提供元数据，库负责文件布局、CDI bind-mount、版本管理和生命周期。这为应用提供了一种一致、与驱动无关的方式来发现和消费设备元数据，消除了编写自定义控制器、或通过 attribute 去查 ResourceSlice 对象才能拿到元数据的需要。
 
 ## 下一步
 

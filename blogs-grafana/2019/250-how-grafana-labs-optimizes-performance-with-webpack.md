@@ -48,17 +48,17 @@ Chrome 开发者工具有一个很方便的「coverage」功能，能让我们�
 
 有几种办法可以改善这一点。其中之一是 [dynamic import](https://webpack.js.org/guides/code-splitting/)，这是 webpack 的一个特性，允许我们把某些资源从 bundle 里拆出来，在真正需要它们之前一刻才「懒加载」。
 
-我们已经对 [Explore](/docs/features/explore/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text) 这么做了。理想情况下[懒加载](/blog/2019/07/08/a-closer-look-at-lazy-loading-grafana-dashboards/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text)应该用在每个包上，但一个好的起点是先把这项技术用在体积大、使用频率低的包上。
+我们已经对 [Explore](https://grafana.com/docs/features/explore/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text) 这么做了。理想情况下[懒加载](https://grafana.com/blog/2019/07/08/a-closer-look-at-lazy-loading-grafana-dashboards/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text)应该用在每个包上，但一个好的起点是先把这项技术用在体积大、使用频率低的包上。
 
 对 Grafana Labs 来说，符合这个描述的两个候选是 [brace](https://github.com/thlorenz/brace) 和 [rst2html](https://github.com/thoward/rst2html)。使用 dynamic import 之后，webpack 会分别为这两个包各产出一个 bundle，但只有当应用真正需要它们时才会去下载。这很好，因为这意味着我们不再下载用不到的资源，同时在这个过程中省下了空间和带宽。
 
 dynamic import 的另一个绝佳用例是基于路由的代码分割。与其一次性加载 Explore 和 dashboard 的资源，我们可以用基于路由的代码分割，只下载与当前在 Grafana 里做的那件事相关的资源。
 
-我们也可以把这种做法用到 Grafana 的[内置数据源](/docs/features/datasources/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text)上，这样只会加载当前正在使用的那个数据源所对应的插件代码。
+我们也可以把这种做法用到 Grafana 的[内置数据源](https://grafana.com/docs/features/datasources/?pg=how-grafana-labs-optimizes-performance-with-webpack&plcmt=in-text)上，这样只会加载当前正在使用的那个数据源所对应的插件代码。
 
 下图是这三层优化手段叠加后的效果：从「一个大 vendor 包」逐层收缩到「按需加载」。
 
-{{< figure src="/images/posts/grafana/250-how-grafana-labs-optimizes-performance-with-webpack/01-layers.svg" caption="优化路径自上而下逐层收窄：先按「大而无用」挑出候选包做 dynamic import，再把入口按路由切开，最后把数据源插件也纳入按需加载，于是首屏只需要下载当前场景真正用到的那一小块。" >}}
+![优化路径自上而下逐层收窄：先按「大而无用」挑出候选包做 dynamic import，再把入口按路由切开，最后把数据源插件也纳入按需加载，于是首屏只需要下载当前场景真正用到的那一小块。](/images/posts/grafana/250-how-grafana-labs-optimizes-performance-with-webpack/01-layers.svg)
 
 这些改动之后，coverage 面板里未被使用的比例明显下降（原为截图，此处从略）。同时，bundle analyzer 里的产物从三个大块变成了多个按需加载的小块，首屏需要下载的字节数随之减少。
 

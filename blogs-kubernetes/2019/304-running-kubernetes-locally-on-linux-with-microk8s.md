@@ -21,14 +21,13 @@
 
 ---
 
-本文是[关于 Linux 本地部署方案的系列文章](/blog/2019/03/28/running-kubernetes-locally-on-linux-with-minikube-now-with-kubernetes-1.14-support/)中的第二篇，主题是 [MicroK8s](https://microk8s.io/)。MicroK8s 是本地部署 Kubernetes 集群的「点一下就运行」方案，最初由 Ubuntu 的发行方 Canonical 开发。
+本文是[关于 Linux 本地部署方案的系列文章](https://kubernetes.io/blog/2019/03/28/running-kubernetes-locally-on-linux-with-minikube-now-with-kubernetes-1.14-support/)中的第二篇，主题是 [MicroK8s](https://microk8s.io/)。MicroK8s 是本地部署 Kubernetes 集群的「点一下就运行」方案，最初由 Ubuntu 的发行方 Canonical 开发。
 
 Minikube 通常会为 Kubernetes 集群启动一台本地虚拟机（VM），而 MicroK8s 不需要 VM。它使用 [snap](https://snapcraft.io/) 包——一种应用打包与隔离技术。
 
 这个差异有利也有弊。下面我们会讨论几个有意思的区别，并比较基于 VM 的方案与非 VM 方案各自的优势。下图先把两者的取舍并排放：Minikube 走 VM 路线，多出 Hypervisor 与客户机操作系统两层，换来跨平台可移植性；MicroK8s 走 snap 路线，让 Kubernetes 组件直接落在宿主机上，把开销压到最低，代价是绑定 Linux + snapd。
 
-{{< figure src="/images/posts/kubernetes/304-running-kubernetes-locally-on-linux-with-microk8s/01-vm-vs-snap.svg"
-    caption="Minikube 与 MicroK8s 的四点取舍：可移植性、资源开销、平台绑定、多节点成熟度。走 VM 还是走 snap，决定了你优先牺牲哪一列。" >}}
+![Minikube 与 MicroK8s 的四点取舍：可移植性、资源开销、平台绑定、多节点成熟度。走 VM 还是走 snap，决定了你优先牺牲哪一列。](/images/posts/kubernetes/304-running-kubernetes-locally-on-linux-with-microk8s/01-vm-vs-snap.svg)
 
 第一个因素就是跨平台可移植性。Minikube 的 VM 可以跨操作系统移植——它不仅支持 Linux，还支持 Windows、macOS 甚至 FreeBSD；而 MicroK8s 要求 Linux，并且只支持那些[支持 snap 的发行版](https://snapcraft.io/docs/installing-snapd)。大多数流行的 Linux 发行版都在支持之列。
 

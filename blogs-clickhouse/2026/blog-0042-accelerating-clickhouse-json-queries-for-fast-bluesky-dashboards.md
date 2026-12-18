@@ -55,7 +55,7 @@
 
 > **只想看结论？直接跳到关键要点！**
 > 如果你只想要最终结果和优化洞察，可以跳到
-> [任务完成：持续保持 <100ms 查询时间](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#mission-accomplished-sustained-100ms-query-performance)。
+> [任务完成：持续保持 <100ms 查询时间](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#mission-accomplished-sustained-100ms-query-performance)。
 
 ## Bluesky JSON 数据集
 
@@ -63,7 +63,7 @@
 
 ### 我们如何在 ClickHouse 中存储 Bluesky JSON 数据
 
-下面是存储完整、持续增长的 Bluesky 数据集的 ClickHouse 表 schema，你可以通过我们的 [ClickHouse SQL playground](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)访问它：
+下面是存储完整、持续增长的 Bluesky 数据集的 ClickHouse 表 schema，你可以通过我们的 [ClickHouse SQL playground](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)访问它：
 
 ```sql
 CREATE TABLE bluesky.bluesky
@@ -179,7 +179,7 @@ WHERE kind = 'commit'
 GROUP BY event, hour_of_day;
 ```
 
-⚠️ 给上面这条查询按 ▶️ 不会有太大作用，因为它很可能超出我们公开 playground [强制执行](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的最大运行时长限制与查询复杂度限制。
+⚠️ 给上面这条查询按 ▶️ 不会有太大作用，因为它很可能超出我们公开 playground [强制执行](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的最大运行时长限制与查询复杂度限制。
 
 通过 `clickhouse-client`、在没有 playground 配额和限制的情况下运行该查询的执行统计：
 
@@ -192,7 +192,7 @@ Peak memory usage: 775.96 MiB.
 
 **>2s（太慢了）** —— 感觉无响应。用户会失去注意力。
 
-> ClickHouse 用上面这条聚合查询处理 Bluesky JSON 数据的速度，比其他主流 JSON 数据存储[快](/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#aggregation-performance-of-query--2)数千倍。在我们的[硬件](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#our-clickhouse-hardware-setup)上，它达到了每秒 9,184 万文档（4.21 GB/s）的吞吐。
+> ClickHouse 用上面这条聚合查询处理 Bluesky JSON 数据的速度，比其他主流 JSON 数据存储[快](https://clickhouse.com/blog/json-bench-clickhouse-vs-mongodb-elasticsearch-duckdb-postgresql#aggregation-performance-of-query--2)数千倍。在我们的[硬件](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#our-clickhouse-hardware-setup)上，它达到了每秒 9,184 万文档（4.21 GB/s）的吞吐。
 
 纯粹的数据量（40 亿+ 条文档且持续增长）使得直接做到亚 100 ms 响应成为不可能。与其每次查询都扫描数十亿行，我们能不能在新事件到达时就预聚合数据？这正是增量物化视图的用武之地。
 
@@ -233,7 +233,7 @@ WHERE (kind = 'commit')
 GROUP BY event, hour_of_day;
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0042-accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards/01-flow.svg" caption="增量预聚合的四段链路：源表的每次 INSERT 只触发对新增块的聚合，写进聚合状态表后由后台合并继续累加，所以仪表盘查询的输入规模只取决于唯一键的个数，与源表行数无关。" >}}
+![增量预聚合的四段链路：源表的每次 INSERT 只触发对新增块的聚合，写进聚合状态表后由后台合并继续累加，所以仪表盘查询的输入规模只取决于唯一键的个数，与源表行数无关。](/images/posts/clickhouse/blog-0042-accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards/01-flow.svg)
 
 ### 预聚合带来的存储影响
 
@@ -280,7 +280,7 @@ GROUP BY event, hour_of_day
 ORDER BY hour_of_day;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 0.006 sec.
@@ -301,7 +301,7 @@ Elapsed: 0.006 sec.
 | **内存占用** | 775.96 MiB | 314.74 MiB | 186.15 KiB |
 | **处理行数** | 41.2 亿 | 每次更新约 646.76k | 892 行 |
 | **耗时** | 44.9 秒 | 每次更新约 998 ms | 瞬时 |
-| **指标来源** | [执行统计](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-events-by-hour-44s) | [query_views_log](https://gist.github.com/tom-clickhouse/564538c9170e1c85654947c37b80f80c) | [query_log](https://gist.github.com/tom-clickhouse/6168828baf620ae6c7a23da3968cba1e) |
+| **指标来源** | [执行统计](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-events-by-hour-44s) | [query_views_log](https://gist.github.com/tom-clickhouse/564538c9170e1c85654947c37b80f80c) | [query_log](https://gist.github.com/tom-clickhouse/6168828baf620ae6c7a23da3968cba1e) |
 
 最终查询只用 **186 KiB 内存**，相比基线查询的 **775.96 MiB** 是断崖式下降。即便把增量物化视图处理新行所需的 **314 MiB** 也算进去，总内存占用仍远低于基线——从而在规模化场景下保证实时性能。
 
@@ -328,7 +328,7 @@ GROUP BY event
 ORDER BY count DESC;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 55.966 sec. Processed 4.41 billion rows, 387.45 GB (78.80 million rows/s., 6.92 GB/s.)
@@ -411,7 +411,7 @@ GROUP BY event
 ORDER BY count DESC;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 0.007 sec.
@@ -432,7 +432,7 @@ Elapsed: 0.007 sec.
 | **内存占用** | 1 GiB | 276.47 MiB | 16.58 MiB |
 | **处理行数** | 完整数据集 | 每次更新约 571.42k | 109 行 |
 | **耗时** | 56 秒 | 每次更新约 746 ms | 瞬时 |
-| **指标来源** | [执行统计](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-unique-users-56s) | [query_views_log](https://gist.github.com/tom-clickhouse/ee2ebbd5868fc99e1ff03439b76a7043) | [query_log](https://gist.github.com/tom-clickhouse/7bc8ba48b32b1c4bd39a97a4d8971b79) |
+| **指标来源** | [执行统计](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-unique-users-56s) | [query_views_log](https://gist.github.com/tom-clickhouse/ee2ebbd5868fc99e1ff03439b76a7043) | [query_log](https://gist.github.com/tom-clickhouse/7bc8ba48b32b1c4bd39a97a4d8971b79) |
 
 优化后的查询只消耗 **16 MiB** 内存，与基线查询的 **1 GiB** 形成鲜明对比。即便把增量物化视图处理新行所需的 **276 MiB** 也算进去，总内存占用依然显著更低——保证快速、高效的实时分析。
 
@@ -475,7 +475,7 @@ ORDER BY cid DESC
 LIMIT 10;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 37.234 sec. Processed 4.14 billion rows, 376.91 GB (111.26 million rows/s., 10.12 GB/s.)
@@ -555,7 +555,7 @@ ORDER BY reposts DESC
 LIMIT 10;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 1.732 sec. Processed 50.62 million rows, 3.85 GB (29.23 million rows/s., 2.22 GB/s.)
@@ -609,9 +609,9 @@ LIMIT 10;
 
 > 增量物化视图会实时更新其目标表、与源保持同步；而刷新式物化视图按固定间隔更新，其下限由更新查询本身的耗时决定。
 
-直接在完整数据集上运行这个刷新式物化视图的查询[会](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#why-repost-queries-are-slow--baseline-37s-execution-time)耗时 37 秒、消耗 45 GiB 内存——对频繁执行来说太重了。
+直接在完整数据集上运行这个刷新式物化视图的查询[会](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#why-repost-queries-are-slow--baseline-37s-execution-time)耗时 37 秒、消耗 45 GiB 内存——对频繁执行来说太重了。
 
-然而，查询那份已预聚合且始终同步的 `reposts_per_post` 表，[只](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s)需 1.7 秒、只用 10 GiB 内存，资源消耗显著降低。
+然而，查询那份已预聚合且始终同步的 `reposts_per_post` 表，[只](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s)需 1.7 秒、只用 10 GiB 内存，资源消耗显著降低。
 
 > 我们把刷新式物化视图与增量物化视图配对使用，以最大化资源效率。
 
@@ -647,7 +647,7 @@ FROM bluesky.reposts_per_post_top10
 ORDER BY reposts DESC;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 0.002 sec.
@@ -663,14 +663,14 @@ Elapsed: 0.002 sec.
 
 | **指标** | **基线查询** | **① 增量物化视图** | **② 刷新式物化视图** | **③ 优化后查询** |
 |---|---|---|---|---|
-| **内存占用** | 45 GiB | 37.62 MiB | [~10 GiB](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | 28.44 KiB |
+| **内存占用** | 45 GiB | 37.62 MiB | [~10 GiB](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | 28.44 KiB |
 | **处理行数** | 完整数据集 | 每次更新约 647.18k | 每次刷新 5440 万 | 10 行（Top 10） |
 | **耗时** | 37 秒 | 每次更新约 412 ms | 每次刷新 2.6 秒 | 瞬时 |
-| **指标来源** | [执行统计](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-unique-users-56s) | [query_views_log](https://gist.github.com/tom-clickhouse/6a60bdf39a6d92f306e90d134c240255) | [view_refreshes_log](https://gist.github.com/tom-clickhouse/477fe6f00a56b0061619ad2c8332a476) | [query_log](https://gist.github.com/tom-clickhouse/2974298dbe6e3037a6e398088aa01f57) |
+| **指标来源** | [执行统计](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#baseline-query-counting-unique-users-56s) | [query_views_log](https://gist.github.com/tom-clickhouse/6a60bdf39a6d92f306e90d134c240255) | [view_refreshes_log](https://gist.github.com/tom-clickhouse/477fe6f00a56b0061619ad2c8332a476) | [query_log](https://gist.github.com/tom-clickhouse/2974298dbe6e3037a6e398088aa01f57) |
 
 > 即便在峰值使用量下，这三个组件的内存占用总和仍显著低于原先 **45 GiB 的基线**，印证了这套方案的效率。
 
-{{< figure src="/images/posts/clickhouse/blog-0042-accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards/02-layers.svg" caption="仪表盘 3 的四级链路：两层增量视图负责新鲜度与正文索引，刷新式视图每 10 分钟把结果收敛成 10 行，查询时再用内存字典把 DID 换成 handle——每层都把数据量往下压一个量级。" >}}
+![仪表盘 3 的四级链路：两层增量视图负责新鲜度与正文索引，刷新式视图每 10 分钟把结果收敛成 10 行，查询时再用内存字典把 DID 换成 handle——每层都把数据量往下压一个量级。](/images/posts/clickhouse/blog-0042-accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards/02-layers.svg)
 
 ## 用帖子正文补全转发结果
 
@@ -686,7 +686,7 @@ Elapsed: 0.002 sec.
 
 ![Blog-bluesky-faster.010.png](https://clickhouse.com/uploads/Blog_bluesky_faster_010_f70827c6c9.png)
 
-完整 Bluesky 数据集[表](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#how-we-store-bluesky-json-data-in-clickhouse)的主键 `(kind, bluesky_ts)` 并不是按 CID 快速查正文的最优选择，尤其在数十亿行的规模下。为解决这个问题，我们建了一张专用的 `cid_to_text` 表，其主键专门为按 CID 高效检索正文而优化：
+完整 Bluesky 数据集[表](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#how-we-store-bluesky-json-data-in-clickhouse)的主键 `(kind, bluesky_ts)` 并不是按 CID 快速查正文的最优选择，尤其在数十亿行的规模下。为解决这个问题，我们建了一张专用的 `cid_to_text` 表，其主键专门为按 CID 高效检索正文而优化：
 
 ```sql
 CREATE TABLE bluesky.cid_to_text
@@ -739,7 +739,7 @@ LEFT JOIN bluesky.cid_to_text AS t2
 ON t1.cid = t2.cid;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 295.427 sec. Processed 379.42 million rows, 85.14 GB (1.28 million rows/s., 288.18 MB/s.)
@@ -774,7 +774,7 @@ LEFT JOIN
 ) AS t2 ON t1.cid = t2.cid;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 3.681 sec. Processed 102.37 million rows, 7.78 GB (27.81 million rows/s., 2.11 GB/s.)
@@ -859,7 +859,7 @@ FROM bluesky.reposts_per_post_top10_v2
 ORDER BY reposts DESC;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 0.003 sec.
@@ -875,10 +875,10 @@ Elapsed: 0.003 sec.
 
 | **指标** | **基线查询** | **① 增量物化视图**（`reposts_per_post_mv`） | **② 增量物化视图**（`cid_to_text_mv`） | **③ 刷新式物化视图**（`reposts_per_post_top10_mv_v2`） | **④ 优化后查询** |
 |---|---|---|---|---|---|
-| **内存占用** | 45 GiB | 37.62 MiB | 327.70 MiB | [~10 GiB](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimizing-the-join-for-fast-text-lookup) | 45.71 KiB |
+| **内存占用** | 45 GiB | 37.62 MiB | 327.70 MiB | [~10 GiB](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimizing-the-join-for-fast-text-lookup) | 45.71 KiB |
 | **处理行数** | 完整数据集 | 每次更新约 647.18k | 每次更新约 646.20k | 每次刷新 1.097 亿 | 10 行（Top 10） |
 | **耗时** | 37 秒 | 每次更新约 412 ms | 每次更新约 1.27 秒 | 每次刷新 3.65 秒 | 瞬时 |
-| **指标来源** | [执行统计](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | [query_views_log](https://gist.github.com/tom-clickhouse/85f68107989a9dcc15c88069b50b46f5) | [query_views_log](https://gist.github.com/tom-clickhouse/b31067309822b73d52beaee2ba147837) | [view_refreshes_log](https://gist.github.com/tom-clickhouse/7ca341f1813bfc97c2dc9f8caa0c050a) | [query_log](https://gist.github.com/tom-clickhouse/6877b725afe4229316a1b622f2caf1fb) |
+| **指标来源** | [执行统计](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | [query_views_log](https://gist.github.com/tom-clickhouse/85f68107989a9dcc15c88069b50b46f5) | [query_views_log](https://gist.github.com/tom-clickhouse/b31067309822b73d52beaee2ba147837) | [view_refreshes_log](https://gist.github.com/tom-clickhouse/7ca341f1813bfc97c2dc9f8caa0c050a) | [query_log](https://gist.github.com/tom-clickhouse/6877b725afe4229316a1b622f2caf1fb) |
 
 > 四个组件的内存占用总和——37.62 MiB、327.70 MiB、10 GiB 和 45.71 KiB——仍低于基线查询消耗的 45 GiB。
 
@@ -1002,7 +1002,7 @@ FROM bluesky.reposts_per_post_top10_v2
 ORDER BY reposts DESC;
 ```
 
-通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
+通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查到的执行统计：
 
 ```text
 Elapsed: 0.003 sec.
@@ -1012,7 +1012,7 @@ Elapsed: 0.003 sec.
 
 理论上，字典的条目数可能和 Bluesky 用户数一样多——目前[约 3000 万](https://www.theverge.com/news/602049/bluesky-now-has-30-million-users)。但由于我们是从 2024 年 12 月才开始实时摄入 Bluesky 事件数据，它只包含此日期之后记录的 handle 或改名事件的映射。
 
-截至 2025 年 3 月，字典包含**约 800 万条目**，消耗 **1.12 GiB** 内存（通过[不受限制](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查询）：
+截至 2025 年 3 月，字典包含**约 800 万条目**，消耗 **1.12 GiB** 内存（通过[不受限制](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#test-all-queries-live)的 `clickhouse-client` 查询）：
 
 ```sql
 SELECT
@@ -1045,9 +1045,9 @@ WHERE database = 'bluesky' AND name = 'handle_per_user_dict';
 | **内存占用** | 45 GiB | 5.77 KiB | 479 MiB | 1.12 GiB → **4.5 GiB（估算）** |
 | **处理行数** | 完整数据集 | 每次更新约 645.87k | 每次刷新 889 万 | 3000 万条目（估算） |
 | **耗时** | 长跑型 | 每次更新约 285 ms | 每次刷新 106 ms | 不适用 |
-| **指标来源** | [执行统计](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | [query_views_log](https://gist.github.com/tom-clickhouse/1ef72e5ea818ee5a374d10e195e8fb3e) | [query_log](https://gist.github.com/tom-clickhouse/f317a1926455cf66c95adcc7ecda0861) | 基于 [dictionaries](https://gist.github.com/tom-clickhouse/d852e414aa8f8d098009f4ee6a51eefc) 指标估算 |
+| **指标来源** | [执行统计](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#optimized-query-still-not-fast-enough-17s) | [query_views_log](https://gist.github.com/tom-clickhouse/1ef72e5ea818ee5a374d10e195e8fb3e) | [query_log](https://gist.github.com/tom-clickhouse/f317a1926455cf66c95adcc7ecda0861) | 基于 [dictionaries](https://gist.github.com/tom-clickhouse/d852e414aa8f8d098009f4ee6a51eefc) 指标估算 |
 
-即便把字典及其更新、再加上[先前分析过](/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#memory-usage-of-accelerated-query-45-kib-vs-45-gib)的优化后仪表盘查询都算进去，**所有组件的总内存占用仍远低于 45 GiB 的基线查询**。
+即便把字典及其更新、再加上[先前分析过](https://clickhouse.com/blog/accelerating-clickhouse-json-queries-for-fast-bluesky-dashboards#memory-usage-of-accelerated-query-45-kib-vs-45-gib)的优化后仪表盘查询都算进去，**所有组件的总内存占用仍远低于 45 GiB 的基线查询**。
 
 > 通过精心设计增量更新与周期性字典刷新，我们实现了高效、低延迟的查找，而不必承担全数据集扫描的内存负担。
 

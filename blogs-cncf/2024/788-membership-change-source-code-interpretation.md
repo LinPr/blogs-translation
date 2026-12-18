@@ -32,8 +32,7 @@
 
 由于网络延迟等原因，无法保证每个节点同时从 `C_old` 切换到 `C_new`，可能出现的后果如下图所示。
 
-{{< figure src="/images/posts/cncf/788-membership-change-source-code-interpretation/01-two-leaders.svg"
-    caption="两套配置各自满足多数派：S1 在 C_old 中拿到 2/3 选票，S5 在 C_new 中拿到 3/3 选票，于是同时出现两个 Leader。" >}}
+![两套配置各自满足多数派：S1 在 C_old 中拿到 2/3 选票，S5 在 C_new 中拿到 3/3 选票，于是同时出现两个 Leader。](/images/posts/cncf/788-membership-change-source-code-interpretation/01-two-leaders.svg)
 
 假设此时 Server 1 和 Server 5 同时开始竞选：Server 1 拿到 Server 2 的选票，在 `C_old` 中满足多数派要求，成为 Leader；Server 5 拿到 Server 3 和 Server 4 的选票，在 `C_new` 中满足多数派要求，也成为 Leader。于是同时存在两个 Leader，一致性就被破坏了。
 
@@ -50,8 +49,7 @@ Joint Consensus 的本质是在成员变更过程中插入一个中间状态。
 
 当 Leader 收到成员变更请求，它会创建一个 `C_(old, new)` 配置，并通过 AppendEntries 同步给 Follower。收到 `C_(old, new)` 的节点会用两份配置共同做决策，也就是说选举等操作必须同时得到 `C_old` 和 `C_new` 的同意才能成功。等 `C_(old, new)` 提交之后，Leader 再创建 `C_new` 配置并同步给 Follower。
 
-{{< figure src="/images/posts/cncf/788-membership-change-source-code-interpretation/02-joint-consensus.svg"
-    caption="Joint Consensus 的三段式：先在 C_old 上暂存 C_(old, new)，等它提交后再切到 C_new；中间阶段任何一次选举都要同时满足两份配置的多数派。" >}}
+![Joint Consensus 的三段式：先在 C_old 上暂存 C_(old, new)，等它提交后再切到 C_new；中间阶段任何一次选举都要同时满足两份配置的多数派。](/images/posts/cncf/788-membership-change-source-code-interpretation/02-joint-consensus.svg)
 
 在这种场景下，集群成员变更的中间状态有几种可能：
 
@@ -66,8 +64,7 @@ Joint Consensus 的本质是在成员变更过程中插入一个中间状态。
 
 该方案没有中间状态，一步操作即可完成变更。它的逻辑比 Joint Consensus 更简洁，没有那么多复杂的中间状态，实现起来也稍微简单一些；当然，它的功能也不如 Joint Consensus 强大。
 
-{{< figure src="/images/posts/cncf/788-membership-change-source-code-interpretation/03-two-approaches.svg"
-    caption="两种方案的取舍：Joint Consensus 功能完整但状态多；单步变更靠「多数派必然相交」这一几何性质，用更简单的实现换取了功能上的限制。" >}}
+![两种方案的取舍：Joint Consensus 功能完整但状态多；单步变更靠「多数派必然相交」这一几何性质，用更简单的实现换取了功能上的限制。](/images/posts/cncf/788-membership-change-source-code-interpretation/03-two-approaches.svg)
 
 Xline 目前采用的正是单步成员变更，未来我们会加上对 Joint Consensus 的支持。
 
@@ -75,8 +72,7 @@ Xline 目前采用的正是单步成员变更，未来我们会加上对 Joint C
 
 成员变更的主流程可以通过后端 Raft 完成，但这个过程可能打乱前端 Curp 协议的流程。正常处理时，Curp 客户端会把 Propose 请求广播给集群中所有节点，并根据「成功 propose 的数量是否大于当前集群成员的 superquorum 数量」来判断该 propose 在 Curp 中是否已经提交，而成员集合是在客户端创建时就确定下来的。引入成员变更之后就不一样了：变更之前所有成员在客户端创建时就已固定，变更之后则需要一套机制，保证客户端在使用旧配置时也能发现服务端已经换用了新配置，并用新配置重试当前请求，否则 Curp 协议可能无法正常工作。
 
-{{< figure src="/images/posts/cncf/788-membership-change-source-code-interpretation/04-curp-cluster-version.svg"
-    caption="cluster_version 的闭环：服务端用版本号拒绝旧配置的请求，客户端收到新版本后重拉成员列表并重试整条请求。" >}}
+![cluster_version 的闭环：服务端用版本号拒绝旧配置的请求，客户端收到新版本后重拉成员列表并重试整条请求。](/images/posts/cncf/788-membership-change-source-code-interpretation/04-curp-cluster-version.svg)
 
 如图所示，假设 Client 向一个三节点集群广播 Propose，随后收到三个（3 个节点的 superquorum）成功响应，就认为这个 Propose 已在 Curp 中提交。而在这个 Propose 的处理过程中，集群成员发生了变更，Server 4 加入了集群。可是 4 个节点的 superquorum 是 4，这意味着刚刚在 3 节点集群中被 Curp 判定为提交的请求，在成员变更之后不再满足 Curp 的提交条件，于是可能丢失一个已经返回给 Client 的请求。
 

@@ -108,7 +108,7 @@ POST /apis/net.alpha.kubernetes.io/v1alpha1/namespaces/tenant-a/networkpolicys/
 
 外部策略控制软件（具体细节因实现而异）会监听新的 API 端点，关注 Pod 被创建和/或新策略被应用的事件。当出现需要配置策略的事件时，监听者会识别到变化，控制器则通过配置接口并应用策略来响应。下图展示了一个 API 监听器与策略控制器，通过 host agent 在本地应用网络策略来响应更新。Pod 上的网络接口由宿主机上的 CNI 插件配置（图中未画出）。
 
-{{< figure src="/images/posts/kubernetes/074-kubernetes-network-policy-apis/01-enforcement.svg" caption="策略的执行是一条两段式链路：控制面把声明式的 NetworkPolicy 对象暴露为 API，节点侧的监听器与控制器负责把它翻译成具体的封包过滤规则并写入 host agent；Kubernetes 本身只提供表达意图的接口，实际拦截发生在节点上。" >}}
+![策略的执行是一条两段式链路：控制面把声明式的 NetworkPolicy 对象暴露为 API，节点侧的监听器与控制器负责把它翻译成具体的封包过滤规则并写入 host agent；Kubernetes 本身只提供表达意图的接口，实际拦截发生在节点上。](/images/posts/kubernetes/074-kubernetes-network-policy-apis/01-enforcement.svg)
 
 如果你之前因为网络隔离和/或安全顾虑而对用 Kubernetes 开发应用持观望态度，这些新的网络策略在提供你所需的控制力方面前进了一大步。不必等到 Kubernetes 1.3——网络策略现在就可以用，它以实验性 API 的形式作为 ThirdPartyResource 启用。
 

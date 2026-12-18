@@ -20,17 +20,17 @@ Kafka 生态的监控难点不在指标本身，而在组件太多：Broker、Zo
 
 ---
 
-我们很高兴地宣布，[Grafana Cloud](/products/cloud/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text) 现已支持 Kafka 集成。Grafana Cloud 是我们把 metrics、logs、traces 与 Grafana 结合起来的可组合可观测性平台。
+我们很高兴地宣布，[Grafana Cloud](https://grafana.com/products/cloud/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text) 现已支持 Kafka 集成。Grafana Cloud 是我们把 metrics、logs、traces 与 Grafana 结合起来的可组合可观测性平台。
 
 [Apache Kafka](https://kafka.apache.org/) 是一个开源的分布式事件流平台，提供高性能的数据管道、流式分析、数据集成，以及支撑关键业务应用的能力。Kafka 是全球使用最广的事件流平台，其生态包含大量用于数据治理、查询、批处理和连接器的组件。
 
 我们的 Grafana Cloud 集成大量参考了 [Confluent 的这篇博客](https://www.confluent.io/blog/monitor-kafka-clusters-with-prometheus-grafana-and-confluent/)，为 Kafka Broker 集群、Zookeeper 集群、Kafka Connect 集群、Schema Registry 集群和 ksqldb 集群提供 dashboard，另外还有一个专门展示 topic 信息与消费 lag 的 dashboard。
 
-大多数 dashboard 依赖的采集方式是：在你的每个 Kafka 组件实例旁路运行一个 JMX exporter，作为 agent 采集数据。只有消费 lag dashboard 的数据来自一个[外部 exporter](https://github.com/davidmparrott/kafka_exporter)，它已被内嵌进 [Grafana Agent](https://github.com/grafana/agent/) 以便使用。关于[如何配置 JMX exporter 与 Grafana Agent 的细节可以在这里找到](/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text#configuring-the-jmx-exporters)。
+大多数 dashboard 依赖的采集方式是：在你的每个 Kafka 组件实例旁路运行一个 JMX exporter，作为 agent 采集数据。只有消费 lag dashboard 的数据来自一个[外部 exporter](https://github.com/davidmparrott/kafka_exporter)，它已被内嵌进 [Grafana Agent](https://github.com/grafana/agent/) 以便使用。关于[如何配置 JMX exporter 与 Grafana Agent 的细节可以在这里找到](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text#configuring-the-jmx-exporters)。
 
 下图是这两条采集路径：
 
-{{< figure src="/images/posts/grafana/709-get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud/01-kafka-collection.svg" caption="Kafka 集成的两条采集路径：JMX exporter 采组件内部指标，内嵌在 Grafana Agent 里的 kafka_exporter 采消费 lag，最终都写进 Grafana Cloud 驱动预置 dashboard。" >}}
+![Kafka 集成的两条采集路径：JMX exporter 采组件内部指标，内嵌在 Grafana Agent 里的 kafka_exporter 采消费 lag，最终都写进 Grafana Cloud 驱动预置 dashboard。](/images/posts/grafana/709-get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud/01-kafka-collection.svg)
 
 > 💡 **译注**：为什么消费 lag 不能走 JMX？因为 lag = 分区最新 offset − 消费组已提交 offset，后者属于 Kafka 的消费组协议状态，JMX 里的 broker 指标拿不到「某个消费组读到哪」这种粒度的视图。kafka_exporter 是直接调 Kafka 的 offset 查询 API 才拿到的，所以必须单独一路。这也是为什么它被内嵌进 Agent：多一个 exporter 就多一套部署和版本管理，能塞进已有 agent 里最省事。
 
@@ -66,11 +66,11 @@ Kafka 生态的监控难点不在指标本身，而在组件太多：Broker、Zo
 
 ## 开始使用！
 
-[Kafka 集成](/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text)现在已对 Grafana Cloud 用户开放。
+[Kafka 集成](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text)现在已对 Grafana Cloud 用户开放。
 
-如果你还没有在用 Grafana Cloud，我们有新的免费与付费方案来适配各种使用场景——[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。这是开始观测 metrics、logs、traces 和 dashboard 最省事的方式。
+如果你还没有在用 Grafana Cloud，我们有新的免费与付费方案来适配各种使用场景——[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。这是开始观测 metrics、logs、traces 和 dashboard 最省事的方式。
 
-想了解更多关于 Grafana Cloud 与 Kafka 的监控和告警信息，请[查看我们的文档](/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text)，或者加入 Grafana Community Slack 的 #integrations 频道。
+想了解更多关于 Grafana Cloud 与 Kafka 的监控和告警信息，请[查看我们的文档](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-kafka/?pg=get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud&plcmt=in-text)，或者加入 Grafana Community Slack 的 #integrations 频道。
 
 ## 告诉我们你的想法
 

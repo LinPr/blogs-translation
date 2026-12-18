@@ -21,7 +21,7 @@
 
 ---
 
-我们的 [Metrictank](https://github.com/grafana/metrictank) 和 [Grafana Cloud](/cloud?pg=how-weve-made-it-easy-to-migrate-data-using-metrictank-importer-tools&plcmt=in-text) 客户里，有大量需求是希望能把已有的 Graphite 数据导入进来，所以我们[最近重构了](https://github.com/grafana/metrictank/pull/1291) importer 工具，让这个过程更简单。
+我们的 [Metrictank](https://github.com/grafana/metrictank) 和 [Grafana Cloud](https://grafana.com/cloud?pg=how-weve-made-it-easy-to-migrate-data-using-metrictank-importer-tools&plcmt=in-text) 客户里，有大量需求是希望能把已有的 Graphite 数据导入进来，所以我们[最近重构了](https://github.com/grafana/metrictank/pull/1291) importer 工具，让这个过程更简单。
 
 几年前我写过一个把 Whisper 数据导入 Cassandra 的小工具。那时候 Cassandra 是 Metrictank 唯一支持的存储。但从那时起我们加了 Bigtable，而且很可能还会加更多存储。所以我们需要改造这些重要的工具，让它们能把数据导入 Metrictank 现在支持、以及将来支持的所有类型的存储。
 
@@ -31,7 +31,7 @@ reader 运行在客户自己的基础设施上、也就是源数据所在的地�
 
 下面这张图是这两个进程与存储之间的关系：
 
-{{< figure src="/images/posts/grafana/262-how-weve-made-it-easy-to-migrate-data-using-metrictank-importer-tools/01-flow.svg" caption="reader 与 writer 分处两侧：reader 在客户环境读 Whisper 并完成 schema 转换，writer 只认内部 chunk 格式，再经由标准 Store 接口写进任意受支持的存储。" >}}
+![reader 与 writer 分处两侧：reader 在客户环境读 Whisper 并完成 schema 转换，writer 只认内部 chunk 格式，再经由标准 Store 接口写进任意受支持的存储。](/images/posts/grafana/262-how-weve-made-it-easy-to-migrate-data-using-metrictank-importer-tools/01-flow.svg)
 
 重构 writer 时，我们把它改成使用标准的 Store 接口。这意味着它可以向 Metrictank 里已有的所有存储导入数据。而且每次我们给 Metrictank 增加一种新存储，importer writer 就自动能用了。一个很大的额外好处是：由于我们复用了已经为 Metrictank 实现的存储，我们也顺带得到了这些存储里已有的那些优化。
 

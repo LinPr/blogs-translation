@@ -61,8 +61,7 @@ Istio 是平台工程师用来在生产 Kubernetes 环境里执行安全策略�
 
 下图是这个链条的演化路径——每一环单独看都是合理的设计，串起来才成为漏洞：
 
-{{< figure src="/images/posts/cncf/300-istio-publishes-results-of-2022-security-audit/01-h2c-smuggling.svg"
-    caption="h2c 升级链：Go 库把整个请求读入内存，官方建议用 MaxBytesHandler 限流，而限流改动使前后端对「请求在哪里结束」的判断不一致，从而产生走私空间。" >}}
+![h2c 升级链：Go 库把整个请求读入内存，官方建议用 MaxBytesHandler 限流，而限流改动使前后端对「请求在哪里结束」的判断不一致，从而产生走私空间。](/images/posts/cncf/300-istio-publishes-results-of-2022-security-audit/01-h2c-smuggling.svg)
 
 > 💡 **译注**：h2c 是「明文 HTTP/2」，没有 TLS 的 ALPN 协商，客户端只能靠 HTTP/1.1 的 `Upgrade: h2c` 头来请求升级。升级握手时，同一个 TCP 连接上既有按 HTTP/1.1 解析的字节，又有按 HTTP/2 帧解析的字节，中间的代理必须和前后的组件对「从哪里开始算 HTTP/2」达成一致。只要有一方算错边界，攻击者就能把一段请求「藏」在另一段请求里偷运过去——这就是请求走私。真正值得记住的是它的发现路径：**给 h2c 加内存上限的那个补丁，反而打开了走私通道**。安全修复本身也会引入新缺陷，所以每次修复都要重新评估威胁模型，而不是只验证「原来的洞堵上了」。
 

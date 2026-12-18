@@ -22,7 +22,7 @@
 
 *本文由 ClickHouse 开发者关系高级总监 Tyler Hannan 与 Grafana Labs 软件工程师 Andrew Hackmann 共同撰写。*
 
-我们非常高兴地推出全新的 [Grafana 官方 ClickHouse 插件](/grafana/plugins/grafana-clickhouse-datasource/?pg=introducing-the-official-clickhouse-plugin-for-grafana&plcmt=in-text)，它由 Grafana 与 ClickHouse 合作开发。Grafana 会继续投入这段合作并维护该插件，我们也期待为它加入更多功能，与 ClickHouse 一起成长。
+我们非常高兴地推出全新的 [Grafana 官方 ClickHouse 插件](https://grafana.com/grafana/plugins/grafana-clickhouse-datasource/?pg=introducing-the-official-clickhouse-plugin-for-grafana&plcmt=in-text)，它由 Grafana 与 ClickHouse 合作开发。Grafana 会继续投入这段合作并维护该插件，我们也期待为它加入更多功能，与 ClickHouse 一起成长。
 
 但为什么是 Grafana + ClickHouse？
 
@@ -42,8 +42,7 @@ ClickHouse 以极高的查询处理速度和出色的数据存储效率著称；
 
 下图是查询从 Grafana 到 ClickHouse 的路径：
 
-{{< figure src="/images/posts/grafana/919-introducing-the-official-clickhouse-plugin-for-grafana/01-query-path.svg"
-    caption="官方 ClickHouse 插件的数据路径：React 前端负责编辑器与可视化，Go 后端经 sqlds 转发查询，最终通过 Native TCP 协议访问 ClickHouse。" >}}
+![官方 ClickHouse 插件的数据路径：React 前端负责编辑器与可视化，Go 后端经 sqlds 转发查询，最终通过 Native TCP 协议访问 ClickHouse。](/images/posts/grafana/919-introducing-the-official-clickhouse-plugin-for-grafana/01-query-path.svg)
 
 然后就是最令人兴奋的部分：用 ClickHouse 数据源做可视化。最简单的场景下，你只需要一条返回表格数据的 ClickHouse SQL 查询，把它交给任意 Grafana 可视化组件，再配置好展示形式即可（注意大多数可视化对源数据有要求，尤其是数据类型）。如果想玩得更花，[插件支持 Grafana 宏](https://github.com/grafana/clickhouse-datasource#macros)，可以增加灵活性，支持下钻之类的动态行为。
 
@@ -55,13 +54,13 @@ ClickHouse 以极高的查询处理速度和出色的数据存储效率著称；
 
 ## 进一步了解 ClickHouse 插件
 
-如果想试试这个插件，可以跟着[基于 COVID 数据集的 Grafana + ClickHouse 教程](https://clickhouse.com/learn/lessons/covidtutorial-grafana/)走一遍。也可以阅读我们的 [ClickHouse 插件文档](/grafana/plugins/grafana-clickhouse-datasource/?pg=blog&plcmt=body-txt)，在你的（预）生产 Grafana 实例上装起来玩一玩。
+如果想试试这个插件，可以跟着[基于 COVID 数据集的 Grafana + ClickHouse 教程](https://clickhouse.com/learn/lessons/covidtutorial-grafana/)走一遍。也可以阅读我们的 [ClickHouse 插件文档](https://grafana.com/grafana/plugins/grafana-clickhouse-datasource/?pg=blog&plcmt=body-txt)，在你的（预）生产 Grafana 实例上装起来玩一玩。
 
-你还可以观看点播网络研讨会 [「大规模实时 SQL 分析：用 ClickHouse 和 Grafana 讲一个开源 GitHub 活动的故事」](/go/webinar/clickhouse-and-grafana/?pg=blog&plcmt=body-txt)，了解那些成功使用 Grafana ClickHouse 插件的开源项目。
+你还可以观看点播网络研讨会 [「大规模实时 SQL 分析：用 ClickHouse 和 Grafana 讲一个开源 GitHub 活动的故事」](https://grafana.com/go/webinar/clickhouse-and-grafana/?pg=blog&plcmt=body-txt)，了解那些成功使用 Grafana ClickHouse 插件的开源项目。
 
 如果你已经是 Grafana 用户但刚接触 ClickHouse，可以直接用公开的 [ClickHouse Playground](https://clickhouse.com/docs/en/getting-started/playground/) 跳过初始安装，更快上手。
 
-如果你是 Grafana 新手，[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。你可以[注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)我们慷慨的永久免费套餐，并了解针对各种使用场景的付费方案。
+如果你是 Grafana 新手，[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。你可以[注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)我们慷慨的永久免费套餐，并了解针对各种使用场景的付费方案。
 
 当然，要感谢 ClickHouse 团队与我们一起打造这个新插件！关于后续开发，ClickHouse 插件走的是典型的开源流程：所有新特性和 issue 都会[在 GitHub 上](https://github.com/grafana/clickhouse-datasource/issues)发布与讨论，也经常出现在 [ClickHouse 新闻邮件](https://clickhouse.com/blog/)里。我们欢迎你参与讨论，也欢迎直接贡献代码！
 

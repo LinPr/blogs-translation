@@ -60,7 +60,7 @@ OpenTelemetry 指标目前有六种 [instrument][] 类型：counter、up down co
 
 例如，一个直方图可以跟踪两个六面骰子点数之和被掷出的次数，每个可能的结果（2 到 12）各有一个桶。在大量投掷后，你预期 7 这个桶的计数最高，因为掷出总和为 7 的概率最大；而 2 和 12 这两个桶的计数最低，因为它们出现的概率最小，如下例所示。
 
-![histogram outcomes 200 rolls two 6 sided dice](histogram-outcomes-200-rolls-two-6-sided-dice.webp)
+![histogram outcomes 200 rolls two 6 sided dice](<https://opentelemetry.io/blog/2022/exponential-histograms/histogram-outcomes-200-rolls-two-6-sided-dice.webp)
 
 OpenTelemetry 有两种类型的直方图。先从相对简单的 [显式桶直方图][] 说起。它的桶边界在初始化时被显式定义。例如，如果你配置边界为 _[0,5,10]_，则有 _N+1_ 个桶，边界为 _(-∞, 0],(0,5],(5,10],(10,+∞]_。每个桶跟踪落入其边界内的值的出现次数。此外，直方图还跟踪所有值的总和、所有值的计数、最大值和最小值。完整定义请参阅 [opentelemetry-proto][explicit bucket histogram proto]。
 
@@ -95,7 +95,7 @@ OpenTelemetry 的第二种直方图是 [指数桶直方图][]。指数桶直方�
 
 我希望样本分布能反映实际 HTTP 服务器中可能看到的情况，不同操作对应不同的响应时间带。看起来类似这样：
 
-![target probability distribution response time](target-probability-distribution-response-time.webp)
+![target probability distribution response time](<https://opentelemetry.io/blog/2022/exponential-histograms/target-probability-distribution-response-time.webp)
 
 为此，我使用了多种不同的概率分布，每种对应曲线中的一个带，各占一定比例的样本。
 
@@ -105,21 +105,21 @@ OpenTelemetry 的第二种直方图是 [指数桶直方图][]。指数桶直方�
 
 这是毫秒级指数桶直方图：
 
-![millisecond scale exponential bucket histogram](millisecond-scale-exponential-bucket-histogram.webp)
+![millisecond scale exponential bucket histogram](<https://opentelemetry.io/blog/2022/exponential-histograms/millisecond-scale-exponential-bucket-histogram.webp)
 
 这是毫秒级显式桶直方图：
 
-![millisecond scale explicit bucket histogram](millisecond-scale-explicit-bucket-histogram.webp)
+![millisecond scale explicit bucket histogram](<https://opentelemetry.io/blog/2022/exponential-histograms/millisecond-scale-explicit-bucket-histogram.webp)
 
 这个演示对显式桶直方图其实相当宽容，因为我选择在默认桶的最佳范围内上报值（例如 0 到 1000）。下面两个例子展示了当同样的值以纳秒精度而非毫秒精度记录时会发生什么（所有值乘以 10<sup>6</sup>）。这正是指数桶直方图免配置、自动伸缩的特性真正大放异彩之处。在默认显式桶边界下，所有样本都落入了一个桶中。指数桶直方图相比上一个毫秒级示例损失了一些细节，但你仍然能看到响应时间带。
 
 这是纳秒级指数桶直方图：
 
-![nanosecond scale exponential bucket histogram](nanosecond-scale-exponential-bucket-histogram.webp)
+![nanosecond scale exponential bucket histogram](<https://opentelemetry.io/blog/2022/exponential-histograms/nanosecond-scale-exponential-bucket-histogram.webp)
 
 这是纳秒级显式桶直方图：
 
-![nanosecond scale explicit bucket histogram](nanosecond-scale-explicit-bucket-histogram.webp)
+![nanosecond scale explicit bucket histogram](<https://opentelemetry.io/blog/2022/exponential-histograms/nanosecond-scale-explicit-bucket-histogram.webp)
 
 ## 后续步骤
 

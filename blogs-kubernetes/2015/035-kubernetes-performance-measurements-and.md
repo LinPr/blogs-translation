@@ -54,7 +54,7 @@
 
 下图示意这套持续测试的循环：
 
-{{< figure src="/images/posts/kubernetes/035-kubernetes-performance-measurements-and/01-loop.svg" caption="每 2–3 小时在 HEAD 上重建一个满负载集群，跑完固定四步后抓取指标与 1s / 5s 目标比对，不达标就把瓶颈回灌到代码里。" >}}
+![每 2–3 小时在 HEAD 上重建一个满负载集群，跑完固定四步后抓取指标与 1s / 5s 目标比对，不达标就把瓶颈回灌到代码里。](/images/posts/kubernetes/035-kubernetes-performance-measurements-and/01-loop.svg)
 
 ##### 性能数据
 

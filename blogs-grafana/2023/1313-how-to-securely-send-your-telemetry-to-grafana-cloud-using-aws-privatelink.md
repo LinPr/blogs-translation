@@ -17,7 +17,7 @@
 
 ## 导读
 
-用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 来管理和监控你 AWS 服务中最敏感的数据，现在变得更简单了。如果你的组织工作负载托管在 AWS，而你使用的 Grafana Cloud 实例也托管在 AWS，那么你现在可以用 AWS PrivateLink 在虚拟私有云（VPC）网络与 Grafana Cloud 之间为所有数据建立安全连接。（全文分 3 个小节展开。）
+用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 来管理和监控你 AWS 服务中最敏感的数据，现在变得更简单了。如果你的组织工作负载托管在 AWS，而你使用的 Grafana Cloud 实例也托管在 AWS，那么你现在可以用 AWS PrivateLink 在虚拟私有云（VPC）网络与 Grafana Cloud 之间为所有数据建立安全连接。（全文分 3 个小节展开。）
 
 ---
 
@@ -91,19 +91,19 @@ PrivateLink 用于**发送遥测数据** —— 指标、日志、trace 与 prof
 
 PDC 用于从 Grafana Cloud **查询你自己的数据源**，如 SQL 或 MongoDB 数据库、Elasticsearch 集群或自建 Splunk 实例，以便对这些数据做可视化与告警。
 
-你可以把两者一起用，在 Grafana Cloud 中组合出真正统一的可观测性技术栈，无论数据位于何处，都能确保软件与基础设施的可靠性。想了解更多关于 PDC 的信息，请看我们[近期关于 Grafana Cloud 中 Private Data Source Connect 的博客](/blog/2023/10/05/unify-and-query-private-network-data-in-grafana-cloud-private-data-source-connect-is-now-ga/?pg=how-to-securely-send-your-telemetry-to-grafana-cloud-using-aws-privatelink&plcmt=in-text)。
+你可以把两者一起用，在 Grafana Cloud 中组合出真正统一的可观测性技术栈，无论数据位于何处，都能确保软件与基础设施的可靠性。想了解更多关于 PDC 的信息，请看我们[近期关于 Grafana Cloud 中 Private Data Source Connect 的博客](https://grafana.com/blog/2023/10/05/unify-and-query-private-network-data-in-grafana-cloud-private-data-source-connect-is-now-ga/?pg=how-to-securely-send-your-telemetry-to-grafana-cloud-using-aws-privatelink&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 ## 进一步了解 Grafana Cloud 中的 AWS PrivateLink
 
-AWS PrivateLink 集成现已面向所有 Grafana Cloud 用户正式可用，包括永久免费套餐用户。要在 AWS 私有基础设施内用 AWS PrivateLink 安全地把指标、日志、trace 与 profile 发送到 Grafana Cloud，请看我们的 [AWS PrivateLink 文档](/docs/grafana-cloud/monitor-infrastructure/aws-privatelink/?pg=blog&plcmt=body-txt)。我们还有一份关于如何[在 Grafana Cloud 中配置 AWS PrivateLink](/docs/grafana-cloud/monitor-infrastructure/aws-privatelink/configure-privatelink/?pg=blog&plcmt=body-txt) 的详细指南。
+AWS PrivateLink 集成现已面向所有 Grafana Cloud 用户正式可用，包括永久免费套餐用户。要在 AWS 私有基础设施内用 AWS PrivateLink 安全地把指标、日志、trace 与 profile 发送到 Grafana Cloud，请看我们的 [AWS PrivateLink 文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/aws-privatelink/?pg=blog&plcmt=body-txt)。我们还有一份关于如何[在 Grafana Cloud 中配置 AWS PrivateLink](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/aws-privatelink/configure-privatelink/?pg=blog&plcmt=body-txt) 的详细指南。
 
-想第一时间听到 Grafana Cloud 更多最新最强的功能，请于 11 月 14–15 日来伦敦参加 [ObservabilityCON 2023](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)！
+想第一时间听到 Grafana Cloud 更多最新最强的功能，请于 11 月 14–15 日来伦敦参加 [ObservabilityCON 2023](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)！
 
 > 💡 **译注**：PrivateLink 走的是 **AWS 私有网络**，只解决「同云同区到 SaaS」的传输路径；PDC 走的是 **Grafana Cloud 主动出站到你的网络**（通过一个轻量 agent 建立隧道），用于查询你侧的数据源。方向相反：一个是你推数据出去，一个是他拉数据进来。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费套餐增加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有面向各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费套餐增加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有面向各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

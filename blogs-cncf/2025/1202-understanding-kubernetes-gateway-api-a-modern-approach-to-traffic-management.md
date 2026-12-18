@@ -68,8 +68,7 @@ Kubernetes Gateway API 是一份规范，它标准化了 Kubernetes 集群内流
 
 下图是一次外部请求穿过这三类资源的完整路径：
 
-{{< figure src="/images/posts/cncf/1202-understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/01-request-path.svg"
-    caption="客户端连到 Gateway 的 listener，HTTPRoute 用 host/path 匹配把请求指向后端 Service，再由 Service 通过 selector 落到具体 Pod。Gateway 与 HTTPRoute 之间是引用关系（parentRefs），可以把它们当作「入口」与「入口上的规则」两件事。" >}}
+![客户端连到 Gateway 的 listener，HTTPRoute 用 host/path 匹配把请求指向后端 Service，再由 Service 通过 selector 落到具体 Pod。Gateway 与 HTTPRoute 之间是引用关系（parentRefs），可以把它们当作「入口」与「入口上的规则」两件事。](/images/posts/cncf/1202-understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/01-request-path.svg)
 
 ## Gateway API 如何工作
 
@@ -151,8 +150,7 @@ spec:
 
 下图把三层资源与三类角色的对应关系画出来：
 
-{{< figure src="/images/posts/cncf/1202-understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/02-roles.svg"
-    caption="GatewayClass 由基础设施提供方定义（集群级、长期复用），Gateway 由集群运维创建（真实入口），HTTPRoute 由应用开发者编写（路由规则）。这正是 Ingress 时代被 annotation 混在一起的三件事。" >}}
+![GatewayClass 由基础设施提供方定义（集群级、长期复用），Gateway 由集群运维创建（真实入口），HTTPRoute 由应用开发者编写（路由规则）。这正是 Ingress 时代被 annotation 混在一起的三件事。](/images/posts/cncf/1202-understanding-kubernetes-gateway-api-a-modern-approach-to-traffic-management/02-roles.svg)
 
 ## 安装与使用 Gateway API
 

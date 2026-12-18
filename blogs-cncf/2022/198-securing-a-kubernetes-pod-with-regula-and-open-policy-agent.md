@@ -188,8 +188,7 @@ metadata:
 
 六条违规与五处改动之间的对应关系如下图所示——注意 capabilities 那条是「两条规则、一个修法」，而 security context 那条是被前两处改动**顺带**满足的。
 
-{{< figure src="/images/posts/cncf/198-securing-a-kubernetes-pod-with-regula-and-open-policy-agent/01-violation-map.svg"
-    caption="6 条 Regula 违规到 5 处 manifest 改动的映射：drop ALL 同时覆盖 NET_RAW 与默认 capabilities，两处 securityContext 又共同满足 5.7.3。" >}}
+![6 条 Regula 违规到 5 处 manifest 改动的映射：drop ALL 同时覆盖 NET_RAW 与默认 capabilities，两处 securityContext 又共同满足 5.7.3。](/images/posts/cncf/198-securing-a-kubernetes-pod-with-regula-and-open-policy-agent/01-violation-map.svg)
 
 ## 再跑一次 Regula
 

@@ -63,8 +63,7 @@ Gödel Scheduler 是一个分布式系统，用于统一调度在线与离线工
 
 下图是 Gödel Scheduler 的架构。
 
-{{< figure src="/images/posts/cncf/786-godel-scheduler-open-sourced-a-unified-scheduler-for-online-and-offline-workloads/01-architecture.svg"
-    caption="Gödel Scheduler 的三组件架构：Dispatcher 单实例负责排队与分发并把集群切成节点分区，Scheduler 多分片并发做匹配打分，Binder 单实例做冲突检测、抢占执行与最终绑定，全部通过 kube-apiserver 读写对象。" >}}
+![Gödel Scheduler 的三组件架构：Dispatcher 单实例负责排队与分发并把集群切成节点分区，Scheduler 多分片并发做匹配打分，Binder 单实例做冲突检测、抢占执行与最终绑定，全部通过 kube-apiserver 读写对象。](/images/posts/cncf/786-godel-scheduler-open-sourced-a-unified-scheduler-for-online-and-offline-workloads/01-architecture.svg)
 
 如上所述，Gödel Scheduler 由三个主要组件构成：Dispatcher、Scheduler 和 Binder。其架构的核心是 Scheduler 组件，它通常以多个分片部署来支撑乐观并发调度。这种多分片部署提升了效率与可伸缩性。另一方面，Dispatcher 和 Binder 各自以单实例部署，这个配置契合它们在 Gödel Scheduler 体系中的角色与职责。
 
@@ -100,8 +99,7 @@ Scheduler 在调度与抢占应用的决策过程中起关键作用，尽管它�
 
 下图是决策链路的三个阶段与执行侧的分工：
 
-{{< figure src="/images/posts/cncf/786-godel-scheduler-open-sourced-a-unified-scheduler-for-online-and-offline-workloads/02-decision-flow.svg"
-    caption="调度决策三段式：Node Organizing 先用 Locating/Grouping 缩小候选节点范围，Unit Scheduling 再做 Filter 与 Score，找不到节点才进入 Unit Preempting 挑受害者；决策完成后交给 Binder 做冲突检测与绑定，冲突则立即拒绝并重新调度。" >}}
+![调度决策三段式：Node Organizing 先用 Locating/Grouping 缩小候选节点范围，Unit Scheduling 再做 Filter 与 Score，找不到节点才进入 Unit Preempting 挑受害者；决策完成后交给 Binder 做冲突检测与绑定，冲突则立即拒绝并重新调度。](/images/posts/cncf/786-godel-scheduler-open-sourced-a-unified-scheduler-for-online-and-offline-workloads/02-decision-flow.svg)
 
 ### Binder
 

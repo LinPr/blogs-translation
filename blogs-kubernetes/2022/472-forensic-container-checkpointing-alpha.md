@@ -48,7 +48,7 @@
 
 同样需要说明的是，写作时该检查点功能在 CRI-O 和 Kubernetes 中都属于 Alpha 级别，其安全影响仍在评估之中。
 
-容器与 Pod 跑起来之后就可以创建检查点了。[检查点](/docs/reference/node/kubelet-checkpoint-api/)目前只在 **kubelet** 层暴露。要检查点一个容器，你可以在该容器所在节点上执行 `curl` 来触发：
+容器与 Pod 跑起来之后就可以创建检查点了。[检查点](https://kubernetes.io/docs/reference/node/kubelet-checkpoint-api/)目前只在 **kubelet** 层暴露。要检查点一个容器，你可以在该容器所在节点上执行 `curl` 来触发：
 
 ```
 curl -X POST "https://localhost:10250/checkpoint/namespace/podId/container"
@@ -70,8 +70,7 @@ curl -X POST "https://localhost:10250/checkpoint/default/counters/counter"
 
 下图是这次跨进程调用的完整路径：
 
-{{< figure src="/images/posts/kubernetes/472-forensic-container-checkpointing-alpha/01-checkpoint-path.svg"
-    caption="检查点链路：kubelet 收到 POST /checkpoint 后请求 CRI-O，CRI-O 再请求 runc，最终由 criu 把容器状态写成 tar 归档。" >}}
+![检查点链路：kubelet 收到 POST /checkpoint 后请求 CRI-O，CRI-O 再请求 runc，最终由 criu 把容器状态写成 tar 归档。](/images/posts/kubernetes/472-forensic-container-checkpointing-alpha/01-checkpoint-path.svg)
 
 检查点完成后，归档应位于 `/var/lib/kubelet/checkpoints/checkpoint-<pod-name>_<namespace-name>-<container-name>-<timestamp>.tar`
 
@@ -154,8 +153,7 @@ Kubernetes 会把新 Pod 调度到某个节点上。该节点上的 kubelet 指�
 
 两条恢复路径对比如下——区别不在 tar 本身，而在于「谁有权读它」：
 
-{{< figure src="/images/posts/kubernetes/472-forensic-container-checkpointing-alpha/02-restore-paths.svg"
-    caption="同一个检查点归档的两条恢复路径：crictl 直接引用 tar 做沙箱分析，或打成未标准化镜像经 registry 分发后在集群内恢复。" >}}
+![同一个检查点归档的两条恢复路径：crictl 直接引用 tar 做沙箱分析，或打成未标准化镜像经 registry 分发后在集群内恢复。](/images/posts/kubernetes/472-forensic-container-checkpointing-alpha/02-restore-paths.svg)
 
 ## 我该如何参与？
 
@@ -166,7 +164,7 @@ Kubernetes 会把新 Pod 调度到某个节点上。该节点上的 kubelet 指�
 
 ## 进一步阅读
 
-关于如何分析容器检查点，请参阅后续文章[取证式容器分析](/blog/2023/03/10/forensic-container-analysis/)。
+关于如何分析容器检查点，请参阅后续文章[取证式容器分析](https://kubernetes.io/blog/2023/03/10/forensic-container-analysis/)。
 
 ---
 

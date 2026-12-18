@@ -21,17 +21,17 @@
 
 ---
 
-继上一季的 [2026 Q1 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q1/)之后，本文说明这些改动如何互相配合，以及对于「从监控想法走向生产级异常告警」的团队意味着什么。
+继上一季的 [2026 Q1 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q1/)之后，本文说明这些改动如何互相配合，以及对于「从监控想法走向生产级异常告警」的团队意味着什么。
 
 **系列文章：**
 
-- 上一篇：[Q1'26 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q1/)
+- 上一篇：[Q1'26 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q1/)
 - **Q2'26 更新 —— 就是本文**
-- 下一篇：[Q3'26 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q3/)
+- 下一篇：[Q3'26 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q3/)
 
 ### 引言
 
-[VictoriaMetrics Anomaly Detection（vmanomaly）](/products/enterprise/anomaly-detection/)是我们面向企业客户提供的异常检测产品。它帮助团队发现 timeseries 类数据中的意外变化——无论数据来自 metrics、由日志派生出的 metrics，还是由 trace 派生出的 metrics。目标是简化告警、降低维护开销，并提升整套可观测性栈的信号质量。详见[官方文档](https://docs.victoriametrics.com/anomaly-detection/)。
+[VictoriaMetrics Anomaly Detection（vmanomaly）](https://victoriametrics.com/products/enterprise/anomaly-detection/)是我们面向企业客户提供的异常检测产品。它帮助团队发现 timeseries 类数据中的意外变化——无论数据来自 metrics、由日志派生出的 metrics，还是由 trace 派生出的 metrics。目标是简化告警、降低维护开销，并提升整套可观测性栈的信号质量。详见[官方文档](https://docs.victoriametrics.com/anomaly-detection/)。
 
 Q1 的重点是让异常检测「更容易探索」。到了 Q2，我们沿着这条工作流继续推进：**从探索，走向一份可以持续在生产中运行的配置**。
 
@@ -300,11 +300,11 @@ Q2 还带来了一些不太显眼、但能让长期运行部署更值得信任�
 
 *我是 Fred Navruzov，此前曾在 Competera、Rozetka、TiltingPoint 等乌克兰及国际公司担任 Data Science Lead。自 2023 年起，我在 VictoriaMetrics 带领 Anomaly Detection 团队。*
 
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [observability](/blog/tags/observability/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [artificial intelligence](/blog/tags/artificial-intelligence/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [artificial intelligence](https://victoriametrics.com/blog/tags/artificial-intelligence/)
 
 ---
 

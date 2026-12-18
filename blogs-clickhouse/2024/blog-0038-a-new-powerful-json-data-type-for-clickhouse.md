@@ -355,7 +355,7 @@ LIMIT 1;
 
 > 目前，出于性能原因，点号语法不会读取嵌套对象。数据被组织成按路径读取字面值非常高效，但按路径读取所有子对象需要读取多得多的数据，有时会更慢。因此当我们想返回一个对象时，需要用 `^` 而不是点号。我们[计划](https://github.com/ClickHouse/ClickHouse/issues/68428)统一这两种不同的 `.` 语法。
 
-{{< figure src="/images/posts/clickhouse/blog-0038-a-new-powerful-json-data-type-for-clickhouse/01-layers.svg" caption="JSON 列在磁盘上的分层：有类型提示的路径落到普通列文件，其余路径落到 Dynamic 子列，再往下是 Variant 的类型变体文件与判别列，超出限额的部分进 SharedVariant。" >}}
+![JSON 列在磁盘上的分层：有类型提示的路径落到普通列文件，其余路径落到 Dynamic 子列，再往下是 Variant 的类型变体文件与判别列，超出限额的部分进 SharedVariant。](/images/posts/clickhouse/blog-0038-a-new-powerful-json-data-type-for-clickhouse/01-layers.svg)
 
 ## 还有一个细节——判别值的紧凑序列化
 

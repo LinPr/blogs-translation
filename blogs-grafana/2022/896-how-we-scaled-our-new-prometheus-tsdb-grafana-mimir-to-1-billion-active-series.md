@@ -21,7 +21,7 @@
 
 ---
 
-上周，我们[发布了自己的新开源 TSDB](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)——[Grafana Mimir](https://github.com/grafana/mimir/?pg=blog&plcmt=body-txt)，它让你的指标监控可以扩展到 10 亿活跃 series 乃至更多。这次发布收获了大量的关注与兴趣，也带来了一些疑问。具体来说就是：真的吗，10 亿？
+上周，我们[发布了自己的新开源 TSDB](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)——[Grafana Mimir](https://github.com/grafana/mimir/?pg=blog&plcmt=body-txt)，它让你的指标监控可以扩展到 10 亿活跃 series 乃至更多。这次发布收获了大量的关注与兴趣，也带来了一些疑问。具体来说就是：真的吗，10 亿？
 
 是的，真的。
 
@@ -33,7 +33,7 @@
 
 2021 年，我们测试了一个单租户拥有 10 亿活跃 series 的 Grafana Mimir 集群。自那次测试之后，我们对 Grafana Mimir 做了大量改进。对于商业客户，我们能够在更高规模上进行测试，并明确以事后公开结果为意图。
 
-跨集群查询（cross-cluster querying）是 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 的一项提升整体可扩展性的功能，不在本文讨论范围内。
+跨集群查询（cross-cluster querying）是 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 的一项提升整体可扩展性的功能，不在本文讨论范围内。
 
 你可以通过在一个跨 1,500 个副本、约 7,000 核 CPU、30 TiB 内存的 Grafana Mimir 集群上运行[这个 Grafana k6 脚本](https://github.com/grafana/mimir/tree/main/operations/k6)来复现我们的结果。
 
@@ -61,8 +61,7 @@ Grafana Mimir 使用如下命名体系：
 
 下图是这层换算关系：
 
-{{< figure src="/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/01-active-series-path.svg"
-    caption="10 亿活跃 series 经 3 副本复制后在系统中是 30 亿 time series，compaction 去重后落盘回 10 亿；按 20s 抓取间隔折算，写入侧约为 5,000 万样本/秒。" >}}
+![10 亿活跃 series 经 3 副本复制后在系统中是 30 亿 time series，compaction 去重后落盘回 10 亿；按 20s 抓取间隔折算，写入侧约为 5,000 万样本/秒。](/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/01-active-series-path.svg)
 
 ## 用 Grafana k6 做压测
 
@@ -98,7 +97,7 @@ Mimir 对收到的 series 做 3 路复制，所以 10 亿*活跃 series* 会变�
 
 ### Hash ring
 
-Mimir 使用 [hash ring](/docs/mimir/latest/operators-guide/architecture/hash-ring/?pg=blog&plcmt=body-txt) 在某个组件的多个副本之间分担工作。例如，集群中所有 ingester 副本共同构成一个 ingester hash ring，用于对收到的 time series 做分片与复制。
+Mimir 使用 [hash ring](https://grafana.com/docs/mimir/latest/operators-guide/architecture/hash-ring/?pg=blog&plcmt=body-txt) 在某个组件的多个副本之间分担工作。例如，集群中所有 ingester 副本共同构成一个 ingester hash ring，用于对收到的 time series 做分片与复制。
 
 hash ring 是一个借助 key-value 存储在各 Mimir 副本之间共享的数据结构。Mimir 支持 Consul、etcd 或 memberlist（基于 Gossip 协议）。
 
@@ -127,7 +126,7 @@ memberlist 克服了这一限制，也是运行 Mimir 的推荐方式。然而�
 
 ### Compactor
 
-[Mimir compactor](/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt) 负责把 ingester 上传的多个 TSDB block 压实成一个更大的 block。
+[Mimir compactor](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt) 负责把 ingester 上传的多个 TSDB block 压实成一个更大的 block。
 
 在为一个拥有数亿活跃 series 的租户运行 compactor 时，我们遇到了几个严重问题。
 
@@ -139,8 +138,7 @@ memberlist 克服了这一限制，也是运行 Mimir 的推荐方式。然而�
 
 下图是它的两段式流程：
 
-{{< figure src="/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/02-split-and-merge.svg"
-    caption="split-and-merge 先把源 block 分成多组、每组独立压实产出 N 个分片，再把同一分片的 block 归并，最终每个 shard 每个时间范围得到一个 block。" >}}
+![split-and-merge 先把源 block 分成多组、每组独立压实产出 N 个分片，再把同一分片的 block 归并，最终每个 shard 每个时间范围得到一个 block。](/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/02-split-and-merge.svg)
 
 split-and-merge compactor 先把源 block 分成多个组、对每组做压实，并产出 N 个分片；随后属于同一分片的 block 再进一步合并，最终每个分片、每个时间范围得到一个 block。
 
@@ -148,7 +146,7 @@ split-and-merge compactor 先把源 block 分成多个组、对每组做压实�
 
 运行 split-and-merge compactor 后，我们成功地为一个拥有 10 亿活跃 series 的测试租户完成了 block 的分片与压实。**所有 compaction 都在 12 小时内完成，从而保证不会有未压实的 block 被查询。**
 
-想进一步了解 split-and-merge compactor，请参阅我们深入剖析 [Mimir compactor 如何工作](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series&plcmt=in-text)的博客，以及 [Mimir compactor 文档](/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt)。
+想进一步了解 split-and-merge compactor，请参阅我们深入剖析 [Mimir compactor 如何工作](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series&plcmt=in-text)的博客，以及 [Mimir compactor 文档](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt)。
 
 ### 高基数查询
 
@@ -171,7 +169,7 @@ Mimir 使用 Prometheus 的 PromQL 引擎，而它是单线程的。单个查询
 
 我们正在努力让更多查询类型支持分片。目前，Grafana Cloud 上运行的客户查询中有 60% 是分片的。
 
-想了解更多，请参阅 [Mimir 查询分片文档](/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)。
+想了解更多，请参阅 [Mimir 查询分片文档](https://grafana.com/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=blog&plcmt=body-txt)。
 
 ### Ingester 磁盘 I/O 的分布
 
@@ -205,15 +203,15 @@ chunk 是一段数据，包含单条 time series 最多 120 个样本。chunk �
 
 我们在[这里](https://github.com/grafana/mimir-prometheus/pull/15)和[这里](https://github.com/grafana/mimir-prometheus/pull/19)引入了一些优化标签正则匹配器的技巧，**对我们在 Grafana Cloud 中见到的一些常见正则表达式降低了最多 90% 的 CPU 占用**。我们还在[这里](https://github.com/grafana/mimir-prometheus/pull/66)和[这里](https://github.com/grafana/mimir-prometheus/pull/67)引入了 compactor 打开与写入 block 的并行化支持。我们已经提议把其中一些改动上游化，目前正在讨论它们是否适合 Prometheus 的使用场景（例如[这里](https://github.com/prometheus/prometheus/pull/10116)）。
 
-最后，我们在 Mimir ingester 中关闭了 TSDB isolation。[TSDB isolation](/blog/2020/05/05/how-isolation-improves-queries-in-prometheus-2.17/?pg=blog&plcmt=body-txt) 是一项在 Mimir 中因分布式架构而未被使用的功能，但它会因 TSDB isolation 锁上的高锁竞争而对写入延迟造成显著的负面影响。**在我们的 10 亿活跃 series 测试集群中，关闭 TSDB isolation 使 ingester 的 99 分位延迟降低了 90%。**
+最后，我们在 Mimir ingester 中关闭了 TSDB isolation。[TSDB isolation](https://grafana.com/blog/2020/05/05/how-isolation-improves-queries-in-prometheus-2.17/?pg=blog&plcmt=body-txt) 是一项在 Mimir 中因分布式架构而未被使用的功能，但它会因 TSDB isolation 锁上的高锁竞争而对写入延迟造成显著的负面影响。**在我们的 10 亿活跃 series 测试集群中，关闭 TSDB isolation 使 ingester 的 99 分位延迟降低了 90%。**
 
 ### 多 zone 滚动发布
 
-运行大型 Mimir 集群，即便是发布变更也会带来严峻挑战。当 Mimir 以[微服务模式](/docs/mimir/latest/operators-guide/architecture/deployment-modes/?plcmt=footer&pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series#microservices-mode)部署时，ingester 与 store-gateway 应当逐个滚动发布，以保证发布期间读写路径不出错。
+运行大型 Mimir 集群，即便是发布变更也会带来严峻挑战。当 Mimir 以[微服务模式](https://grafana.com/docs/mimir/latest/operators-guide/architecture/deployment-modes/?plcmt=footer&pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series#microservices-mode)部署时，ingester 与 store-gateway 应当逐个滚动发布，以保证发布期间读写路径不出错。
 
 在一个有 600 个 ingester 的 Mimir 集群中，假设每个 ingester 需要 5 分钟完成滚动（大部分时间花在重放 WAL 上），要把一项变更滚动到所有 ingester 需要 50 小时。这显然无法扩展。
 
-为了加速发布，我们利用了 [Mimir 的 zone-aware replication](/docs/mimir/latest/operators-guide/configuring/configuring-zone-aware-replication/?plcmt=footer&pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series)。我们不再把 ingester 当作独立个体，而是按 zone 分组处理。在 zone 层面，发布仍然必须串行；而在 zone 内部，任意数量的 ingester 都可以并发发布。
+为了加速发布，我们利用了 [Mimir 的 zone-aware replication](https://grafana.com/docs/mimir/latest/operators-guide/configuring/configuring-zone-aware-replication/?plcmt=footer&pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series)。我们不再把 ingester 当作独立个体，而是按 zone 分组处理。在 zone 层面，发布仍然必须串行；而在 zone 内部，任意数量的 ingester 都可以并发发布。
 
 为了协调跨多个 zone 的发布，我们构建并开源了一个通用的 [Kubernetes operator](https://github.com/grafana/rollout-operator)，它支持同一 zone 内多个 StatefulSet Pod 的并发发布，并保证不同 zone 的 Pod 不会同时发布。[Mimir jsonnet](https://github.com/grafana/mimir/tree/main/operations/mimir) 也支持配合 rollout-operator 做多 zone 部署。
 
@@ -221,19 +219,18 @@ chunk 是一段数据，包含单条 time series 最多 120 个样本。chunk �
 
 下图对比了两种发布策略：
 
-{{< figure src="/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/03-multi-zone-rollout.svg"
-    caption="逐个 ingester 滚动时发布耗时随副本数线性增长（600 × 5 分钟 ≈ 50 小时）；改为按 zone 分组后，zone 内并发、zone 间串行，耗时只与 zone 数相关。" >}}
+![逐个 ingester 滚动时发布耗时随副本数线性增长（600 × 5 分钟 ≈ 50 小时）；改为按 zone 分组后，zone 内并发、zone 间串行，耗时只与 zone 数相关。](/images/posts/grafana/896-how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/03-multi-zone-rollout.svg)
 
 ## 自己用起 Grafana Mimir
 
 想了解更多关于 Mimir 的信息以及如何自行部署：
 
-- [阅读我们详尽的文档](/docs/mimir/latest/?pg=blog&plcmt=body-txt)
-- [跟随我们的教程上手](/tutorials/play-with-grafana-mimir/?pg=blog&plcmt=body-txt)
-- [报名 4 月 26 日的网络研讨会](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)
+- [阅读我们详尽的文档](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt)
+- [跟随我们的教程上手](https://grafana.com/tutorials/play-with-grafana-mimir/?pg=blog&plcmt=body-txt)
+- [报名 4 月 26 日的网络研讨会](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)
 - [加入 Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt)
 
-如果你有兴趣帮我们把 Mimir 扩展到下一个数量级，[我们正在招聘](/about/careers/open-positions/?pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series&plcmt=in-text)！
+如果你有兴趣帮我们把 Mimir 扩展到下一个数量级，[我们正在招聘](https://grafana.com/about/careers/open-positions/?pg=how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series&plcmt=in-text)！
 
 ---
 

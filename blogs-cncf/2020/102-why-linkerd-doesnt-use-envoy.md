@@ -68,7 +68,7 @@ Envoy 是一个灵活、通用的 proxy，这也是它流行的主要原因。�
 
 下图把两种取舍并排放在一起：
 
-{{< figure src="/images/posts/cncf/102-why-linkerd-doesnt-use-envoy/01-compare.svg" caption="同一类 sidecar 位置上，通用代理与专用 micro-proxy 的代价差异：能力面越宽，代码量、配置面与常驻内存一起上涨；而 sidecar 是按 Pod 复制的，单实例开销会被副本数放大成整个数据面的成本。" >}}
+![同一类 sidecar 位置上，通用代理与专用 micro-proxy 的代价差异：能力面越宽，代码量、配置面与常驻内存一起上涨；而 sidecar 是按 Pod 复制的，单实例开销会被副本数放大成整个数据面的成本。](/images/posts/cncf/102-why-linkerd-doesnt-use-envoy/01-compare.svg)
 
 ### 资源消耗
 

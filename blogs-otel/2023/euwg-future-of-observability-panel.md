@@ -17,11 +17,11 @@
 
 ## 导读
 
-过去几年里，OpenTelemetry 极大地影响了[可观测性](/docs/concepts/observability-primer/)领域。虽然它为遥测数据的生成与采集引入了开放标准，但真正改善可观测性团队工作的是什么？（全文分 6 个小节展开。）
+过去几年里，OpenTelemetry 极大地影响了[可观测性](https://opentelemetry.io/docs/concepts/observability-primer/)领域。虽然它为遥测数据的生成与采集引入了开放标准，但真正改善可观测性团队工作的是什么？（全文分 6 个小节展开。）
 
 ---
 
-嘉宾 [David Wynn](https://www.linkedin.com/in/davidbwynn/)、[Austin Parker](https://www.linkedin.com/in/austinlparker/)、[Vijay Samuel](https://www.linkedin.com/in/vjsamuel/)、[Nočnica Mellifera](https://www.linkedin.com/in/otel-mom/) 和 [Iris Dyrmishi](https://www.linkedin.com/in/iris-dyrmishi-b15a9a164/) 在这场由 [OpenTelemetry 终端用户工作组](/community/end-user/)主持的圆桌讨论中齐聚一堂，分享他们在可观测性实践演进方面的经验与见解。讨论围绕他们与 OpenTelemetry 的旅程以及 OpenTelemetry 如何塑造他们的可观测性实践展开。观看完整录像：
+嘉宾 [David Wynn](https://www.linkedin.com/in/davidbwynn/)、[Austin Parker](https://www.linkedin.com/in/austinlparker/)、[Vijay Samuel](https://www.linkedin.com/in/vjsamuel/)、[Nočnica Mellifera](https://www.linkedin.com/in/otel-mom/) 和 [Iris Dyrmishi](https://www.linkedin.com/in/iris-dyrmishi-b15a9a164/) 在这场由 [OpenTelemetry 终端用户工作组](https://opentelemetry.io/community/end-user/)主持的圆桌讨论中齐聚一堂，分享他们在可观测性实践演进方面的经验与见解。讨论围绕他们与 OpenTelemetry 的旅程以及 OpenTelemetry 如何塑造他们的可观测性实践展开。观看完整录像：
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/zSeKL2-_sVg?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -34,7 +34,7 @@
 
 嘉宾们首先谈到了 OpenTelemetry 出现之前的经历。挑战包括缺乏标准化、使用专有客户端，以及监控大型复杂系统的困难。可观测性实践往往由特定工具与技术驱动，导致方案碎片化。
 
-像 [eBay](/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/) 和 [Farfetch](/blog/2023/end-user-q-and-a-03/) 这样的公司，由于 OpenTelemetry 对遥测数据的标准化和厂商中立性，在采用它时发现了价值。
+像 [eBay](https://opentelemetry.io/blog/2022/why-and-how-ebay-pivoted-to-opentelemetry/) 和 [Farfetch](https://opentelemetry.io/blog/2023/end-user-q-and-a-03/) 这样的公司，由于 OpenTelemetry 对遥测数据的标准化和厂商中立性，在采用它时发现了价值。
 
 ## 2- OpenTelemetry 作为变革者
 
@@ -42,7 +42,7 @@ OpenTelemetry 作为一种变革性的可观测性解决方案出现。它提供
 
 ## 3- OpenTelemetry Collector
 
-嘉宾们谈到了 [OpenTelemetry Collector](/docs/collector/)，以及他们如何用它替代厂商专有的 agent。一些组织使用 [Collector Builder 工具](/docs/collector/extend/ocb/) 构建自己的 Collector 发行版以满足自身需求。这样，他们可以只包含适用于自己用例的组件，包括使用自定义 processor。
+嘉宾们谈到了 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)，以及他们如何用它替代厂商专有的 agent。一些组织使用 [Collector Builder 工具](https://opentelemetry.io/docs/collector/extend/ocb/) 构建自己的 Collector 发行版以满足自身需求。这样，他们可以只包含适用于自己用例的组件，包括使用自定义 processor。
 
 > 💡 **译注**：OpenTelemetry Collector 是厂商无关的遥测数据处理/转发组件，内部由 receiver（接收）、processor（处理）、exporter（导出）等构成一条 pipeline。下图为典型数据流：
 
@@ -57,7 +57,7 @@ OpenTelemetry 作为一种变革性的可观测性解决方案出现。它提供
 
 ## 4- OpenTelemetry 采用中令人意外的方面
 
-挑战包括说服团队采用 OpenTelemetry，尤其是当 [Logs](/docs/concepts/signals/logs/) 等组件尚未稳定时。OpenTelemetry 不断演进，有时让人难以跟上新功能和更新的步伐，同时又要确保团队不落后。
+挑战包括说服团队采用 OpenTelemetry，尤其是当 [Logs](https://opentelemetry.io/docs/concepts/signals/logs/) 等组件尚未稳定时。OpenTelemetry 不断演进，有时让人难以跟上新功能和更新的步伐，同时又要确保团队不落后。
 
 ## 5- 可观测性中的人的问题
 
@@ -67,9 +67,9 @@ OpenTelemetry 作为一种变革性的可观测性解决方案出现。它提供
 
 如果你有关于在你所在组织使用 OpenTelemetry 的故事想分享，我们很愿意倾听！分享方式：
 
-- 加入 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组会议](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 环节
+- 加入 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组会议](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 环节
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 - 如有其他想看的会议形式，请通过 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 联系我们！
 

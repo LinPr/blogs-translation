@@ -26,7 +26,7 @@
 
 大多数客户都有一个共同点：或多或少，证书过期都造成过问题。理论上不该如此——确切的到期日期是已知的，更新流程也是已知的。但问题依然存在！
 
-这篇博客给出一个简单而有效的方案：用 [Prometheus](/oss/prometheus?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text) 监控证书到期时间，用 [Grafana](/oss/grafana?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text) 可视化，并借助 Grafana 7 里[新版 table 可视化](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text#ux-enhancements-and-unified-data-model)的能力。
+这篇博客给出一个简单而有效的方案：用 [Prometheus](https://grafana.com/oss/prometheus?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text) 监控证书到期时间，用 [Grafana](https://grafana.com/oss/grafana?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text) 可视化，并借助 Grafana 7 里[新版 table 可视化](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text#ux-enhancements-and-unified-data-model)的能力。
 
 效果长这样——一眼看尽所有证书：距离过期还有多久、HTTP 响应码，以及连接相关的指标。
 
@@ -83,7 +83,7 @@ blackbox exporter 的配置非常简单，由两部分组成：
 
 既然指标已经有了，就能很快在 Grafana 里做可视化。我们在 Grafana 7 里做了一个新的 table 面板，把所有相关指标放进同一张表。
 
-下面逐步说明，同时我们也把这张表做成的 dashboard 上传到了开源 Grafana dashboard 仓库：[Dashboard ID: 13230](/grafana/dashboards/13230?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text)。欢迎导入、探索，并改成你自己的版本！
+下面逐步说明，同时我们也把这张表做成的 dashboard 上传到了开源 Grafana dashboard 仓库：[Dashboard ID: 13230](https://grafana.com/grafana/dashboards/13230?pg=how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus&plcmt=in-text)。欢迎导入、探索，并改成你自己的版本！
 
 ### 几条 Prometheus 查询
 
@@ -123,7 +123,7 @@ table 可视化里我们最喜欢的新功能之一，是每一列都可以设�
 
 下图是这条链路的数据流向：
 
-{{< figure src="/images/posts/grafana/550-how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus/01-cert-flow.svg" caption="证书到期监控链路：blackbox exporter 主动探测每个 HTTPS 端点，一次 probe 同时产出证书到期时间与 resolve/connect/tls/processing/transfer 五段耗时，Prometheus 只负责抓取与求值，Grafana 再把多行结果 join 成一行。" >}}
+![证书到期监控链路：blackbox exporter 主动探测每个 HTTPS 端点，一次 probe 同时产出证书到期时间与 resolve/connect/tls/processing/transfer 五段耗时，Prometheus 只负责抓取与求值，Grafana 再把多行结果 join 成一行。](/images/posts/grafana/550-how-we-eliminated-service-outages-from-certificate-expired-by-setting-up-alerts-with-grafana-and-prometheus/01-cert-flow.svg)
 
 ## 告警
 

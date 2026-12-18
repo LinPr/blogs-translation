@@ -101,8 +101,8 @@ Mesosphere 把 Kubernetes 作为一等公民纳入了其数据中心操作系统
 
 > 💡 **译注**：为什么这份名单上的公司几乎都在做「安装 + 认证 + 网络 + 培训」？因为 1.0 的上游只承诺了 API 与核心控制器（apiserver、scheduler、controller-manager、kubelet、kubectl），而把集群从零台机器变成可用状态所需的证书生成、CNI 网络、认证授权、审计这些都交给外部。于是 2015 年的差异化空间天然落在「最后一公里」：谁能把 241 步安装收敛成一键、谁能把 RBAC 和 Kerberos 拼进企业已有的目录服务，谁就能卖。反过来说，这也解释了后来几年发行商不断被「上游化」挤压的原因——kubeadm（2016 年 alpha）、RBAC 进核心（1.6 起默认）、authentication webhook，一项项把外挂搬进了上游。读这份名单时不妨把它当成为「哪些能力终将被内核吸收」的清单。
 
-- [←上一篇](/blog/2015/07/weekly-kubernetes-community-hangout_23/)
-- [下一篇→](/blog/2015/08/Weekly-Kubernetes-Community-Hangout/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/weekly-kubernetes-community-hangout_23/)
+- [下一篇→](https://kubernetes.io/blog/2015/08/Weekly-Kubernetes-Community-Hangout/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

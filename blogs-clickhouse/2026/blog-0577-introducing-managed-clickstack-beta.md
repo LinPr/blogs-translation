@@ -82,7 +82,7 @@ Managed ClickStack 更进一步。建立在 ClickHouse Cloud 的存算分离之�
 
 这意味着**保留期实质上不再是一个有意义的成本维度**。高基数 OpenTelemetry 数据可以保留数年，**每 GB 每月不到一美分**，无需采样、rollup 或强制数据过期。频繁访问的数据会被自动缓存，以低延迟被查询。较少访问的数据依然完全可查，性能与成本都可预期。
 
-{{< figure src="/images/posts/clickhouse/blog-0577-introducing-managed-clickstack-beta/01-flow.svg" caption="Managed ClickStack 的计价结构：所有数据统一落在低成本对象存储，缓存层按访问热度自动填充，不再按数据年龄切冷热；读取与写入算力池彼此隔离，可各自独立伸缩。" >}}
+![Managed ClickStack 的计价结构：所有数据统一落在低成本对象存储，缓存层按访问热度自动填充，不再按数据年龄切冷热；读取与写入算力池彼此隔离，可各自独立伸缩。](/images/posts/clickhouse/blog-0577-introducing-managed-clickstack-beta/01-flow.svg)
 
 ### 高效且可调的算力
 

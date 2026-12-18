@@ -44,8 +44,7 @@ agent 并没有在这里引入一个新类别的风险，它们改变的是错�
 
 没有任何单一防护能拦住所有错误，尤其是在 AI 生成的变更进入开发流程之后。引入的自动化越多，就越需要把保护机制嵌进变更被测试、配置、部署、评审的每一个环节。我们把韧性当成一系列层来处理，每一层专门拦截那些可能从其他层漏过去的错误。
 
-{{< figure src="/images/posts/cncf/1660-one-flag-many-guardrails-making-a-platform-safe-enough-to-delegate/01-five-layers.svg"
-    caption="五层防护由下往上依次是测试、配置与抽象、Kubernetes 内置护栏、云厂商保护、人工评审：越靠下拦截成本越低，越靠上越接近生产。" >}}
+![五层防护由下往上依次是测试、配置与抽象、Kubernetes 内置护栏、云厂商保护、人工评审：越靠下拦截成本越低，越靠上越接近生产。](/images/posts/cncf/1660-one-flag-many-guardrails-making-a-platform-safe-enough-to-delegate/01-five-layers.svg)
 
 **1. 测试：尽早抓住错误**
 
@@ -94,8 +93,7 @@ agent 并没有在这里引入一个新类别的风险，它们改变的是错�
 
 强制生效本身很重要，但更重要的是 diff 的形状。一个 agent 如果认为换个 region 集群可用性会更好，它没法直接改 region。人也一样。唯一的前进路径是先把 `protected: false` 设上，而这是一行位于文件顶部、在评审中不可能被忽略的变更。
 
-{{< figure src="/images/posts/cncf/1660-one-flag-many-guardrails-making-a-platform-safe-enough-to-delegate/02-protected-flag.svg"
-    caption="一个 protected 字段扇出到四路护栏：云厂商删除保护、region 锁定、自定义 finalizer、Kyverno 阻断策略，把四次独立决定收束为一次可见的变更。" >}}
+![一个 protected 字段扇出到四路护栏：云厂商删除保护、region 锁定、自定义 finalizer、Kyverno 阻断策略，把四次独立决定收束为一次可见的变更。](/images/posts/cncf/1660-one-flag-many-guardrails-making-a-platform-safe-enough-to-delegate/02-protected-flag.svg)
 
 这就是把 Zero Trust 用在基础设施自动化上。我们不再去判断某个 AI agent 是否足够可信、可以修改集群定义，而是把系统设计成：无论 agent 还是人，都不能在没有显式请求许可的情况下做出破坏性变更。信任不被假设，护栏也不取决于发起请求的是哪个模型。
 

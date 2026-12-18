@@ -30,24 +30,24 @@ Grafana Labs 代表 AWS 对开源 Cortex 项目做了一些改进，例如扩展
 
 > 💡 **译注**：这三个改动分别解决 Cortex 在多租户大集群下的三个不同瓶颈，值得分清楚。shuffle sharding 解决的是「吵闹邻居」——它把每个租户的实例集合从「全体」缩小到「随机抽出的一个小子集」，于是故障和热点只影响少量租户，而不是所有人。Query Scheduler 解决的是查询放大——Query Frontend 把一个大查询拆成许多子查询后，如果直接并发打给 querier，慢租户会挤占全部并发；加一层调度器才能做队列、租户级限流与公平调度。AZ 容错则是把「单副本失效」提升到「整机房失效」级别，靠的是副本跨 AZ 放置与 quorum 读写，这也是托管服务敢承诺 SLA 的前提。
 
-既然你从 AWS 就能拿到 Hosted Prometheus，那为什么还要用 [Grafana Cloud](/products/cloud/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text)？我们认为关键差异可以归为三类：
+既然你从 AWS 就能拿到 Hosted Prometheus，那为什么还要用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text)？我们认为关键差异可以归为三类：
 
 **Grafana Cloud 不只是 Cortex**：我们在开源 Cortex 项目之上加了许多功能，例如：
 
 - 细粒度访问控制，让你能限制谁能访问哪些指标；
 - 一套精心设计的 integrations 向导，把 Dashboard、Alert 与 Exporter 打包在一起，让监控目标系统变得快速而简单；
-- 与同样受 Prometheus 启发的日志聚合方案 [Loki](/oss/loki/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 以及追踪方案 [Tempo](/oss/tempo/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 的深度集成；
+- 与同样受 Prometheus 启发的日志聚合方案 [Loki](https://grafana.com/oss/loki/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 以及追踪方案 [Tempo](https://grafana.com/oss/tempo/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 的深度集成；
 - 一个专属的 Grafana 实例，自带原生集成的 Prometheus Alerts 与 Rules UI。
 
-**Grafana Cloud 可以更简单、更具成本效益**：我们的定价结构只考虑写入量，在可比负载下成本可能比 AWS 低 5 倍以上。我们还提供更长的保留期（13 个月），并且借助 Grafana Agent，只有一样东西需要部署和管理——这简化了你的 Prometheus 之旅。我们刚刚公布了新的 Grafana Cloud 免费与付费方案，以适配各种使用场景——[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+**Grafana Cloud 可以更简单、更具成本效益**：我们的定价结构只考虑写入量，在可比负载下成本可能比 AWS 低 5 倍以上。我们还提供更长的保留期（13 个月），并且借助 Grafana Agent，只有一样东西需要部署和管理——这简化了你的 Prometheus 之旅。我们刚刚公布了新的 Grafana Cloud 免费与付费方案，以适配各种使用场景——[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
-**Grafana Labs 是 [Prometheus](/oss/prometheus/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 与 [Cortex](/oss/cortex/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 的专家**：Grafana Labs 的员工创建了 Cortex 项目，并推动它发展了四年多；8 位 Cortex 维护者中有 5 位是我们雇佣的，我们加起来有十多年运行 Cortex 的经验。我们还雇佣了 17 位 Prometheus 维护者中的 6 位，确保这两个项目保持紧密一致。我们帮助过许多组织采用 Prometheus，吸取过那些惨痛的教训，也看清了我们可以帮你避开的常见陷阱。
+**Grafana Labs 是 [Prometheus](https://grafana.com/oss/prometheus/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 与 [Cortex](https://grafana.com/oss/cortex/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text) 的专家**：Grafana Labs 的员工创建了 Cortex 项目，并推动它发展了四年多；8 位 Cortex 维护者中有 5 位是我们雇佣的，我们加起来有十多年运行 Cortex 的经验。我们还雇佣了 17 位 Prometheus 维护者中的 6 位，确保这两个项目保持紧密一致。我们帮助过许多组织采用 Prometheus，吸取过那些惨痛的教训，也看清了我们可以帮你避开的常见陷阱。
 
-{{< figure src="/images/posts/grafana/563-why-grafana-labs-delivers-the-best-prometheus-in-the-cloud/01-stack-compare.svg" caption="两者的分层关系：AWS 托管服务与 Grafana Cloud 共享同一套开源底座（Prometheus + Cortex），差异集中在底座之上的企业功能、计费模型与运维界面。" >}}
+![两者的分层关系：AWS 托管服务与 Grafana Cloud 共享同一套开源底座（Prometheus + Cortex），差异集中在底座之上的企业功能、计费模型与运维界面。](/images/posts/grafana/563-why-grafana-labs-delivers-the-best-prometheus-in-the-cloud/01-stack-compare.svg)
 
 近年涌现出大量提供托管 Prometheus 的公司，这只会让你更容易为可观测性栈挑选多样化的服务商组合，并避免相关性故障。我们很兴奋能进入 Cortex 与 Prometheus 项目的新阶段，也期待在未来多年里与 AWS 合作。
 
-P.S. 想要扩展 Prometheus 的最佳方案，但用不了云？我们还提供 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text)，把 Grafana Cloud 的全部功能带到本地部署或自管理环境中。
+P.S. 想要扩展 Prometheus 的最佳方案，但用不了云？我们还提供 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=why-grafana-labs-delivers-the-best-prometheus-in-the-cloud&plcmt=in-text)，把 Grafana Cloud 的全部功能带到本地部署或自管理环境中。
 
 ---
 

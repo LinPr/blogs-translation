@@ -22,20 +22,20 @@
 
 ---
 
-***编者按**：本文是[「Kubernetes 1.5 五日谈」系列](/blog/2016/12/five-days-of-kubernetes-1-5/)中深入解读 1.5 新特性的一篇。*
+***编者按**：本文是[「Kubernetes 1.5 五日谈」系列](https://kubernetes.io/blog/2016/12/five-days-of-kubernetes-1-5/)中深入解读 1.5 新特性的一篇。*
 
 在最新的 [Kubernetes 1.5 版本](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/)中，你会注意到集群联邦（Cluster Federation）的支持正在走向成熟。这项能力在 Kubernetes 1.3 中引入，1.5 又带来了若干新特性，包括更容易上手的搭建体验，以及向「支持所有 Kubernetes API 对象」又靠近了一步。
 
-1.5 引入了一个名为 **[kubefed](/docs/admin/federation/kubefed/)** 的新命令行工具，让集群联邦的上手过程简单了许多。同时，Federated DaemonSet、Federated Deployment 和 Federated ConfigMap 获得了 alpha 级别的支持。概括如下：
+1.5 引入了一个名为 **[kubefed](https://kubernetes.io/docs/admin/federation/kubefed/)** 的新命令行工具，让集群联邦的上手过程简单了许多。同时，Federated DaemonSet、Federated Deployment 和 Federated ConfigMap 获得了 alpha 级别的支持。概括如下：
 
-- **DaemonSet** 是一种 Kubernetes 部署规则，保证当新节点加入集群时，指定的 Pod 始终存在于每个节点上（更多[信息](/docs/admin/daemons/)）。
-- **Deployment** 描述 Replica Set 的期望状态（更多[信息](/docs/user-guide/deployments/)）。
-- **ConfigMap** 是施加到 Replica Set 上的变量（它让镜像的可复用性大幅提升，因为参数可以被外置——更多[信息](/docs/user-guide/configmap/)）。
+- **DaemonSet** 是一种 Kubernetes 部署规则，保证当新节点加入集群时，指定的 Pod 始终存在于每个节点上（更多[信息](https://kubernetes.io/docs/admin/daemons/)）。
+- **Deployment** 描述 Replica Set 的期望状态（更多[信息](https://kubernetes.io/docs/user-guide/deployments/)）。
+- **ConfigMap** 是施加到 Replica Set 上的变量（它让镜像的可复用性大幅提升，因为参数可以被外置——更多[信息](https://kubernetes.io/docs/user-guide/configmap/)）。
 - **Federated DaemonSet**、**Federated Deployment**、**Federated ConfigMap** 把基础概念的特性又推高了一层。例如，Federated DaemonSet 保证 Pod 会被部署到「新加入的那个集群」的每个节点上。
 
 但「联邦」到底是什么？我们用它满足的需求来解释。设想一个全球运营的服务：用户自然期望无论身处亚洲、欧洲还是美国，都能得到同样质量的服务。这意味着服务在每个位置都必须以同样快的速度响应请求。听起来简单，背后却有大量逻辑。这正是 Kubernetes 集群联邦要解决的问题。
 
-它是怎么工作的？必须有一个 Kubernetes 集群运行**联邦控制面（Federation Control Plane）**，从而成为主集群。实践上，这就是一个监控其他集群健康状况、并提供统一管理入口的控制器。这个入口的行为像一个典型的 Kubernetes 集群：它允许创建 [ReplicaSet](/docs/user-guide/replicasets/)、[Deployment](/docs/user-guide/deployments/)、[Service](/docs/user-guide/services/)，但联邦控制面会把资源下发到底层集群。这意味着，如果我们要求联邦控制面创建一个 1000 副本的 ReplicaSet，它会把请求分散到所有底层集群。如果联邦里有 5 个集群，默认每个集群会分到 200 个副本。
+它是怎么工作的？必须有一个 Kubernetes 集群运行**联邦控制面（Federation Control Plane）**，从而成为主集群。实践上，这就是一个监控其他集群健康状况、并提供统一管理入口的控制器。这个入口的行为像一个典型的 Kubernetes 集群：它允许创建 [ReplicaSet](https://kubernetes.io/docs/user-guide/replicasets/)、[Deployment](https://kubernetes.io/docs/user-guide/deployments/)、[Service](https://kubernetes.io/docs/user-guide/services/)，但联邦控制面会把资源下发到底层集群。这意味着，如果我们要求联邦控制面创建一个 1000 副本的 ReplicaSet，它会把请求分散到所有底层集群。如果联邦里有 5 个集群，默认每个集群会分到 200 个副本。
 
 这本身已经是强大的机制。但还有更多：你还可以创建一个 Federated Ingress。实际上，这是一个全局的应用层负载均衡器。由于它理解应用层，负载均衡可以做得「更聪明」——例如把客户端和服务器的地理位置纳入考量，在两者之间以最优方式路由流量。
 
@@ -43,7 +43,7 @@
 
 下图是这里「单一访问点」的实际形态：
 
-{{< figure src="/images/posts/kubernetes/127-cluster-federation-in-kubernetes-1-5/01-fanout.svg" caption="联邦控制面是唯一入口：kubectl 指向 federation 上下文时只看到一个「集群」，实际资源被均分下发到每个成员集群，承载控制面的那个集群同时也是工作集群。" >}}
+![联邦控制面是唯一入口：kubectl 指向 federation 上下文时只看到一个「集群」，实际资源被均分下发到每个成员集群，承载控制面的那个集群同时也是工作集群。](/images/posts/kubernetes/127-cluster-federation-in-kubernetes-1-5/01-fanout.svg)
 
 **创建联邦控制面**
 
@@ -74,7 +74,7 @@ export FED\_PROJECT=\<YOUR PROJECT e.g. company-project\>
 export FED\_DNS\_ZONE=\<YOUR DNS SUFFIX e.g. example.com\>
 ```
 
-然后获取 kubectl 和 kubefed 两个二进制文件（安装说明见[这里](/docs/user-guide/prereqs/)和[这里](/docs/admin/federation/kubefed/#getting-kubefed)）。
+然后获取 kubectl 和 kubefed 两个二进制文件（安装说明见[这里](https://kubernetes.io/docs/user-guide/prereqs/)和[这里](https://kubernetes.io/docs/admin/federation/kubefed/#getting-kubefed)）。
 
 现在环境就绪，可以用 `gcloud container clusters create` 创建几个 Google Container Engine（GKE）集群了（1-create.sh）。本例中一个在美国、一个在欧洲、一个在亚洲。
 
@@ -196,7 +196,7 @@ $ kubectl --context=federation create -f service/k8shserver
 
 **创建 Ingress**
 
-Service 就绪之后，我们就可以创建 [Ingress](/docs/user-guide/ingress/)——也就是全局负载均衡器。命令如下：
+Service 就绪之后，我们就可以创建 [Ingress](https://kubernetes.io/docs/user-guide/ingress/)——也就是全局负载均衡器。命令如下：
 
 ```
 kubectl --context=federation create -f ingress/k8shserver.yaml

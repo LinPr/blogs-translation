@@ -79,7 +79,7 @@ JSON 的难点从来不是存下来，而是**路径数一多，读取就退化�
 
 这**避免了把无关路径的数据读进内存，大幅提升查询性能**。
 
-{{< figure src="/images/posts/clickhouse/blog-0602-json-data-type-gets-even-better/01-flow.svg" caption="advanced 格式的读取链路：先用 .structure 判断该 granule 是否含目标路径，命中才去 .paths_marks 取偏移，最后只从 .data 里读这一段——两层裁剪把「读整列丢内存过滤」变成「按粒定位、按偏移取数」。" >}}
+![advanced 格式的读取链路：先用 .structure 判断该 granule 是否含目标路径，命中才去 .paths_marks 取偏移，最后只从 .data 里读这一段——两层裁剪把「读整列丢内存过滤」变成「按粒定位、按偏移取数」。](/images/posts/clickhouse/blog-0602-json-data-type-gets-even-better/01-flow.svg)
 
 ### 支持嵌套路径
 

@@ -26,8 +26,7 @@
 
 当 API 是数据面、而 API 网关是多个不同的控制面时，安全监管、性能监控、API schema、结构以及开发者体验上都会冒出无数问题。
 
-{{< figure src="/images/posts/cncf/343-managing-api-sprawl-the-case-for-standards-and-consistency-in-api-operations/01-three-planes.svg"
-    caption="API 蔓延下的三层结构：数据面是 API 本身，控制面是一个个各自为政的网关，管理面若要生效就必须用与技术无关的标准把策略统一下发。" >}}
+![API 蔓延下的三层结构：数据面是 API 本身，控制面是一个个各自为政的网关，管理面若要生效就必须用与技术无关的标准把策略统一下发。](/images/posts/cncf/343-managing-api-sprawl-the-case-for-standards-and-consistency-in-api-operations/01-three-planes.svg)
 
 ## 你需要一个一致的管理面
 

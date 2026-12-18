@@ -36,7 +36,7 @@ Fluid EDL 包含一个 [Kubernetes controller](https://github.com/kubernetes/com
 
 各组件与调度回路长这样：
 
-{{< figure src="/images/posts/kubernetes/186-paddle-paddle-fluid-elastic-learning/01-fluid-arch.svg" caption="Fluid EDL 的进程结构：master 协调 trainers 与 parameter servers；独立的 auto-scaler 从 API server 读取全局资源视图，直接增删作业内的进程数，因此缩容不等于作业失败。" >}}
+![Fluid EDL 的进程结构：master 协调 trainers 与 parameter servers；独立的 auto-scaler 从 API server 读取全局资源视图，直接增删作业内的进程数，因此缩容不等于作业失败。](/images/posts/kubernetes/186-paddle-paddle-fluid-elastic-learning/01-fluid-arch.svg)
 
 > 💡 **译注**：为什么强调「还剩 3 个进程」这个下限？分布式训练里，每个 worker 通常要持有自己那部分数据与梯度状态，任意一个进程消失都可能让整个作业无法继续。Fluid 的做法是把「状态归谁管」重新切分：训练进度与参数由 parameter servers 持有，作业的生命周期由新增的 master 进程持有，trainer 变成相对无状态的执行单元。于是杀掉若干 trainer 只是减小并行度，master 仍在、PS 仍在，作业就能继续收敛。反过来说，如果连 PS 或 master 都被清掉，3 个进程的下限就守不住了——这也是为什么这个数字不是随便定的。
 

@@ -25,7 +25,7 @@
 
 「当时法国的气氛非常紧张。」Flexcity 的 CTO [Mathias Deshayes](https://www.linkedin.com/in/mathias-deshayes-aa2654105/) 回忆道。Flexcity 的业务遍及多个欧洲国家，包括法国、比利时、意大利与荷兰。
 
-最终，法国电网运营商 [RTE](https://www.rte-france.com/en/home) 找到 Flexcity，希望其帮助平衡电力供需、把短缺风险降到最低。随着公司因这些努力登上新闻头条，Flexcity 的技术团队把功劳归于 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) —— 它帮助法国度过了那个格外艰难的冬天。
+最终，法国电网运营商 [RTE](https://www.rte-france.com/en/home) 找到 Flexcity，希望其帮助平衡电力供需、把短缺风险降到最低。随着公司因这些努力登上新闻头条，Flexcity 的技术团队把功劳归于 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) —— 它帮助法国度过了那个格外艰难的冬天。
 
 > ### Flexcity 与电力灵活性是怎么回事
 >

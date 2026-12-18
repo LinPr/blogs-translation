@@ -45,7 +45,7 @@
 
 下图是整条执行链：从声明式对象到 etcd 中的最终编码。
 
-{{< figure src="/images/posts/kubernetes/757-kubernetes-v1-37-storage-version-migration-ga/01-svm-flow.svg" caption="Storage Version Migration 的执行链：Migrator 控制器 watch StorageVersionMigration 对象，通过 API server 把存量对象按目标版本读出再写回，最终在 etcd 中以新的 storage version 落盘。" >}}
+![Storage Version Migration 的执行链：Migrator 控制器 watch StorageVersionMigration 对象，通过 API server 把存量对象按目标版本读出再写回，最终在 etcd 中以新的 storage version 落盘。](/images/posts/kubernetes/757-kubernetes-v1-37-storage-version-migration-ga/01-svm-flow.svg)
 
 ### 示例：迁移一个自定义资源 API
 
@@ -119,8 +119,8 @@ spec:
 
 ## 接下来
 
-- 进一步了解 [Storage Versions](/docs/concepts/overview/working-with-objects/storage-version/) 背后的概念。
-- 阅读分步操作指南：[Migrate Kubernetes Objects Using Storage Version Migration](/docs/tasks/manage-kubernetes-objects/storage-version-migration/)。
+- 进一步了解 [Storage Versions](https://kubernetes.io/docs/concepts/overview/working-with-objects/storage-version/) 背后的概念。
+- 阅读分步操作指南：[Migrate Kubernetes Objects Using Storage Version Migration](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/storage-version-migration/)。
 
 SIG API Machinery 非常希望在你在集群中采用内置 Storage Version Migration 的过程中听到反馈。欢迎在 Slack 的 [#sig-api-machinery](https://kubernetes.slack.com/messages/sig-api-machinery) 频道联系我们，或参与社区讨论！
 

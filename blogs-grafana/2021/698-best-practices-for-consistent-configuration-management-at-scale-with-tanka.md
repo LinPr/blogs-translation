@@ -20,7 +20,7 @@
 
 ---
 
-Grafana Labs 用 [Tanka](/oss/tanka/?pg=best-practices-for-consistent-configuration-management-at-scale-with-tanka&plcmt=in-text) 把工作负载部署到我们的 Kubernetes 集群。随着组织长大，我们开始问自己：在规模化场景下，应该怎样以一致的方式管理工作负载配置？
+Grafana Labs 用 [Tanka](https://grafana.com/oss/tanka/?pg=best-practices-for-consistent-configuration-management-at-scale-with-tanka&plcmt=in-text) 把工作负载部署到我们的 Kubernetes 集群。随着组织长大，我们开始问自己：在规模化场景下，应该怎样以一致的方式管理工作负载配置？
 
 ## 一点背景
 
@@ -157,8 +157,7 @@ local tanka = import 'github.com/grafana/jsonnet-libs/tanka-util/main.libsonnet'
 
 下图示意这套「单一数据源扇出到各环境」的结构：
 
-{{< figure src="/images/posts/grafana/698-best-practices-for-consistent-configuration-management-at-scale-with-tanka/01-meta-fanout.svg"
-    caption="lib/meta 里的集群与 namespace 是唯一事实来源，inline environment 按它循环展开成每个集群一套环境，新增集群只需改数据源。" >}}
+![lib/meta 里的集群与 namespace 是唯一事实来源，inline environment 按它循环展开成每个集群一套环境，新增集群只需改数据源。](/images/posts/grafana/698-best-practices-for-consistent-configuration-management-at-scale-with-tanka/01-meta-fanout.svg)
 
 我知道你要说：「但是但是但是……我有一个集群跟别的不一样，那个『漂移』是我故意的！」集群特有的覆盖，直接扩展 `envs` 对象就行：
 
@@ -315,8 +314,7 @@ local meta = import 'meta/meta.libsonnet';
 
 下图示意 namespace 这条链路的推导过程：
 
-{{< figure src="/images/posts/grafana/698-best-practices-for-consistent-configuration-management-at-scale-with-tanka/02-namespace-chain.svg"
-    caption="tk env list 把环境现状导出成 JSON，经 meta 库反转成 namespace→集群映射，再由 cluster-resources 环境在各集群里创建 namespace。" >}}
+![tk env list 把环境现状导出成 JSON，经 meta 库反转成 namespace→集群映射，再由 cluster-resources 环境在各集群里创建 namespace。](/images/posts/grafana/698-best-practices-for-consistent-configuration-management-at-scale-with-tanka/02-namespace-chain.svg)
 
 现在，如果我们创建了一个带新 namespace 的 Tanka 环境，就更新 `lib/meta/raw/environments.json`，随后那个新 namespace 会被创建出来。只要该集群里还存在使用 `grafana` 这个 namespace 的 Tanka 环境，对应的 namespace manifest 就会一直在。最后，一条 CI 检查会验证 `tk env list --json` 的输出与 raw 文件一致。
 

@@ -23,7 +23,7 @@
 
 你有没有遇到过这样的项目经理：认为某个任务只要几分钟，实际上要几小时？有一家公司开发了一个有用的监控工具，不仅帮助项目经理做出更现实的估算，还帮助产品团队节省时间、提升效率、改善整体绩效。
 
-在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上，Dell 的产品设计师 Walter Ritzel Paixão Côrtes 做了一场[演讲](/go/observabilitycon/2021/product-team-performance-metrics/?pg=blog&plcmt=in-text)，介绍他团队开发的一套数据驱动方案，名为 Product Team Observability。它使用 [Grafana](/grafana/?pg=blog&plcmt=in-text)、[Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text) 和 Oracle，用指标来监控绩效并追踪目标。
+在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上，Dell 的产品设计师 Walter Ritzel Paixão Côrtes 做了一场[演讲](https://grafana.com/go/observabilitycon/2021/product-team-performance-metrics/?pg=blog&plcmt=in-text)，介绍他团队开发的一套数据驱动方案，名为 Product Team Observability。它使用 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=in-text)、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text) 和 Oracle，用指标来监控绩效并追踪目标。
 
 随着 Dell 踏上数字化转型之旅，Ritzel 的团队最近开始从以*项目*为中心的方式转向以*产品*为中心的方式。「我们注意到最不同的一点是，我们对产品拥有极大的所有权，」他说。因此，团队正在学习使用一套新工具，做以前没做过的事情。
 
@@ -35,12 +35,11 @@
 
 Product Team Observability 建立在可观测性三大支柱之上：指标（用户、业务、干系人 KPI 这类数据）、追踪（用于成熟度等级推进和合规报告）、以及日志（关注点包括流水线日志和漏洞日志）。Ritzel 解释说，他们构建了一条 ETL 流程，从不同的地方抽取信息，主要使用 API。
 
-存放在数据库中那些关键信息，之后通过两种方式被查询。时序数据经 API 送入 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=in-text)，其他非时序数据则直接送入 Grafana。
+存放在数据库中那些关键信息，之后通过两种方式被查询。时序数据经 API 送入 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=in-text)，其他非时序数据则直接送入 Grafana。
 
 下图示意这条数据流：
 
-{{< figure src="/images/posts/grafana/822-how-product-teams-can-manage-their-performance-using-grafana-prometheus-and-oracle-metrics/01-data-flow.svg"
-    caption="一条 ETL 统一抽取并落库，再按数据形态分流：时序指标走 Prometheus 兼容的 Grafana Enterprise Metrics，非时序的成熟度评分与调研结果直接查库，最终在同一块主看板汇合。" >}}
+![一条 ETL 统一抽取并落库，再按数据形态分流：时序指标走 Prometheus 兼容的 Grafana Enterprise Metrics，非时序的成熟度评分与调研结果直接查库，最终在同一块主看板汇合。](/images/posts/grafana/822-how-product-teams-can-manage-their-performance-using-grafana-prometheus-and-oracle-metrics/01-data-flow.svg)
 
 大约 15 个不同的指标在这块主看板上被监控：
 
@@ -59,9 +58,9 @@ Product Team Observability 建立在可观测性三大支柱之上：指标（�
 - 提供可直接使用的度量，提升团队在制定行动项时评估绩效的能力
 - 在组织中带来文化变革。「高管和其他团队开始以不同的方式看待指标，」他说。他们不再把指标看作「好」或「坏」，而是可以让指标「成为规划变更与规划改进的驱动力」。
 
-*想了解更多关于管理和改进产品团队绩效的内容，请查看完整的 [ObservabilityCON 场次](/go/observabilitycon/2021/product-team-performance-metrics/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
+*想了解更多关于管理和改进产品团队绩效的内容，请查看完整的 [ObservabilityCON 场次](https://grafana.com/go/observabilitycon/2021/product-team-performance-metrics/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
 
-*如果你想进一步了解或试用 Grafana Enterprise Metrics，[请联系我们](/contact?about=grafana-enterprise-metrics&pg=blog&plcmt=in-text)！*
+*如果你想进一步了解或试用 Grafana Enterprise Metrics，[请联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics&pg=blog&plcmt=in-text)！*
 
 ## 总结
 

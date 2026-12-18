@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-本周 Grafana Labs 团队齐聚西雅图参加 KubeCon + CloudNativeCon NA 2018，并在会上公布了我们一直在做的、受 Prometheus 启发的开源日志项目 Loki。过去几天里它的热烈反响和由此引发的讨论让我们受宠若惊。请[在本地或云端](/loki?pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)试一试，并给我们反馈。你可以在下面的博客圈里读到更多关于这个项目的内容、我们的动机，并查看那份演讲。
+本周 Grafana Labs 团队齐聚西雅图参加 KubeCon + CloudNativeCon NA 2018，并在会上公布了我们一直在做的、受 Prometheus 启发的开源日志项目 Loki。过去几天里它的热烈反响和由此引发的讨论让我们受宠若惊。请[在本地或云端](https://grafana.com/loki?pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)试一试，并给我们反馈。你可以在下面的博客圈里读到更多关于这个项目的内容、我们的动机，并查看那份演讲。
 
 有我们漏掉的文章？[联系我们](mailto:hello@grafana.com)。
 
@@ -39,7 +39,7 @@
 
 #### 博客圈精选
 
-[**Loki：受 Prometheus 启发、面向云原生的开源日志系统**](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?utm_source=blog&utm_campaign=timeshift_72&pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)：一篇深入介绍 Grafana Loki 的动机、架构，以及 Grafana 中日志未来的文章。
+[**Loki：受 Prometheus 启发、面向云原生的开源日志系统**](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?utm_source=blog&utm_campaign=timeshift_72&pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)：一篇深入介绍 Grafana Loki 的动机、架构，以及 Grafana 中日志未来的文章。
 
 [**[演讲幻灯片] 用 OSS 走完通向完整可观测性之路（暨 Loki 发布）**](https://speakerdeck.com/davkal/on-the-path-to-full-observability-with-oss-and-launch-of-loki)：David Kaltschmidt 在 KubeCon 2018 上讲了如何用 Prometheus 和 Jaeger 给应用插桩、如何调试应用，以及 Grafana 新的日志聚合方案 Loki。视频一旦可用我们会分享出来。
 
@@ -96,7 +96,7 @@
 
 又一期 TimeShift 到此结束。你觉得怎么样？还有别的类型的内容想在这里看到吗？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_72&pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_72&pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_72&pg=timeshiftgrafanabuzz-1w-issue-72&plcmt=in-text)。
 
 ## 总结
 

@@ -52,8 +52,7 @@
 
 下图是端到端的链路：
 
-{{< figure src="/images/posts/cncf/1461-peer-to-peer-acceleration-for-ai-model-distribution-with-dragonfly/01-p2p-flow.svg"
-    caption="图 1：Dragonfly 中 P2P 模型分发的端到端流程——Seed Peer 从源 hub 拉取模型一次（步骤 1），Dragonfly Scheduler 计算 P2P 拓扑（步骤 3），GPU 节点通过微任务分发共享 piece（步骤 5），在 200 节点集群上把源站流量从 26 TB 降到约 130 GB。" >}}
+![图 1：Dragonfly 中 P2P 模型分发的端到端流程——Seed Peer 从源 hub 拉取模型一次（步骤 1），Dragonfly Scheduler 计算 P2P 拓扑（步骤 3），GPU 节点通过微任务分发共享 piece（步骤 5），在 200 节点集群上把源站流量从 26 TB 降到约 130 GB。](/images/posts/cncf/1461-peer-to-peer-acceleration-for-ai-model-distribution-with-dragonfly/01-p2p-flow.svg)
 
 其中的魔法在于：Dragonfly 把文件切成小片（piece）并在 P2P 网格中分发。源站（Hugging Face Hub 或 ModelScope Hub）只会被 Seed Peer 命中一次。至关重要的是，Seed Peer 不需要把整个模型下载完才能共享——只要任意一个 piece 下载完成，它就可以立刻被共享出去。这种**基于 piece 的流式下载**意味着分发与首次拉取并行开始，从而大幅缩短总传输时间。对于一个 130 GB 模型、200 个节点，源站流量从 26 TB 降到约 130 GB——**降低了 99.5%**。
 
@@ -187,8 +186,7 @@ self.backends.insert(
 
 下图是这套分层：
 
-{{< figure src="/images/posts/cncf/1461-peer-to-peer-acceleration-for-ai-model-distribution-with-dragonfly/02-backend-layers.svg"
-    caption="可插拔 backend 的分层：每个 URL scheme 对应一个 Backend trait 实现，hf 与 modelscope 作为内置项注册进 BackendFactory，向下对接各平台不同的 API 形态。" >}}
+![可插拔 backend 的分层：每个 URL scheme 对应一个 Backend trait 实现，hf 与 modelscope 作为内置项注册进 BackendFactory，向下对接各平台不同的 API 形态。](/images/posts/cncf/1461-peer-to-peer-acceleration-for-ai-model-distribution-with-dragonfly/02-backend-layers.svg)
 
 这意味着两个 scheme 在 dfget 或 Dragonfly daemon 运行的任何地方都可用——无需额外配置。
 

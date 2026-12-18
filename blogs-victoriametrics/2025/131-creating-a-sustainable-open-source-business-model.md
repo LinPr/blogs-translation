@@ -194,7 +194,7 @@ Battery Open Source Software Index（BOSS）
 6. 他们会看看我们的企业版产品，判断那是否是他们需要的。有些人会自己想办法继续下去。有些人会联系我们。
 7. 最终就商业产品联系我们、并走到成交的组织，往往是成熟的、中大型的公司，拥有复杂或大规模的数据与基础设施。
 
-我们销售本地部署许可（[VictoriaMetrics Enterprise](/products/enterprise/)），其主体内容是为客户提供专业服务。我们也销售附加的专有功能，并通过 [VictoriaMetrics Cloud](/products/cloud/)运营 SaaS 模式。
+我们销售本地部署许可（[VictoriaMetrics Enterprise](https://victoriametrics.com/products/enterprise/)），其主体内容是为客户提供专业服务。我们也销售附加的专有功能，并通过 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)运营 SaaS 模式。
 
 下图示意这条 inbound 漏斗：
 

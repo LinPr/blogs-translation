@@ -31,8 +31,7 @@ Envoy Gateway 1.1 控制面让你能把 Envoy Proxy 1.31 作为 Kubernetes Gatew
 
 下图是这次发版涉及的两层结构：
 
-{{< figure src="/images/posts/cncf/907-announcing-envoy-proxy-1-31-0-and-envoy-gateway-1-1/01-architecture.svg"
-    caption="Envoy Gateway 作为控制面 watch Gateway API 资源并翻译为 Envoy 配置，通过 xDS 下发给 Envoy Proxy 数据面执行转发。" >}}
+![Envoy Gateway 作为控制面 watch Gateway API 资源并翻译为 Envoy 配置，通过 xDS 下发给 Envoy Proxy 数据面执行转发。](/images/posts/cncf/907-announcing-envoy-proxy-1-31-0-and-envoy-gateway-1-1/01-architecture.svg)
 
 > 💡 **译注**：为什么「支持 Gateway API 1.1」值得单独拿出来讲？因为 Envoy Gateway 的定位是**把 Envoy 的 xDS 复杂度藏在声明式 API 后面**：用户只写 `GatewayClass` / `Gateway` / `HTTPRoute`，控制面负责翻译与校验，数据面只认 xDS。Gateway API 每升一个版本，都会带来新的字段与语义（比如后端协议、流量切分），控制面必须跟上，否则用户没法用上游标准能力。这也解释了为什么 Envoy Gateway 的发版节奏常常紧跟 Gateway API。
 

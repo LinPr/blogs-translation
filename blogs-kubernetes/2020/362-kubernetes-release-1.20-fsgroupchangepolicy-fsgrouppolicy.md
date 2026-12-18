@@ -53,8 +53,7 @@ securityContext:
 
 CSIDriver 自定义资源现在有了 `.spec.fsGroupPolicy` 字段，允许存储驱动显式地选择加入或退出这些递归修改。通过让 CSI 驱动为后端卷指定策略，Kubernetes 可以避免无谓的修改尝试。这项优化有助于缩短卷挂载时间，也能减少那些「本来就不可能成功」的修改所导致的误报错误。
 
-{{< figure src="/images/posts/kubernetes/362-kubernetes-release-1.20-fsgroupchangepolicy-fsgrouppolicy/01-two-knobs.svg"
-    caption="控制卷权限修改的两个开关：Pod 侧的 fsGroupChangePolicy 决定这次挂载要不要跳过修改，CSIDriver 侧的 fsGroupPolicy 声明这类卷需不需要修改。" >}}
+![控制卷权限修改的两个开关：Pod 侧的 fsGroupChangePolicy 决定这次挂载要不要跳过修改，CSIDriver 侧的 fsGroupPolicy 声明这类卷需不需要修改。](/images/posts/kubernetes/362-kubernetes-release-1.20-fsgroupchangepolicy-fsgrouppolicy/01-two-knobs.svg)
 
 #### CSIDriver FSGroupPolicy API
 

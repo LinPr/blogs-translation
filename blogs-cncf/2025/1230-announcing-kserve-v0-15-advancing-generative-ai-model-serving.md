@@ -34,7 +34,7 @@ KServe 现在提供一种在 Kubernetes 上托管 LLM 的**轻量**安装方式�
 
 下图是 v0.15 里一条生成式推理请求的典型路径：
 
-{{< figure src="/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/01-serving-path.svg" caption="客户端以 OpenAI 兼容协议访问 Envoy AI Gateway，网关按模型路由并做 token 级限流，再交给 InferenceService 定义的 predictor（通常是 vLLM Pod）执行推理。" >}}
+![客户端以 OpenAI 兼容协议访问 Envoy AI Gateway，网关按模型路由并做 token 级限流，再交给 InferenceService 定义的 predictor（通常是 vLLM Pod）执行推理。](/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/01-serving-path.svg)
 
 ## v0.15 的关键生成式 AI 特性
 
@@ -82,7 +82,7 @@ spec:
       tensorParallelSize: 1
 ```
 
-{{< figure src="/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/02-multi-node.svg" caption="一个 InferenceService 通过 workerSpec 声明并行切分方式：pipelineParallelSize 决定切成几个流水线阶段（即几个节点），tensorParallelSize 决定每个阶段内部把单层张量切到几张卡。" >}}
+![一个 InferenceService 通过 workerSpec 声明并行切分方式：pipelineParallelSize 决定切成几个流水线阶段（即几个节点），tensorParallelSize 决定每个阶段内部把单层张量切到几张卡。](/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/02-multi-node.svg)
 
 上面这份 YAML 的含义是：模型被切成 2 个 pipeline stage，分别落在两个 worker 上，每个 stage 内部不做张量并行。流水线并行的代价是节点间要传递激活值，所以 stage 越多、通信开销越大；张量并行的代价则是每一步都要做 all-reduce。选哪种切法取决于模型大小、单卡显存和节点间带宽——这也是为什么两者要分开配置，而不是给一个"总卡数"。
 
@@ -134,7 +134,7 @@ Key-Value（KV）缓存卸载是 LLM 服务化中常用的一种技术：把模�
 
 KServe 集成了 [LMCache](https://lmcache.ai/)——由 LMCache Lab 开发的当前最先进的 KV cache 层库——以降低推理成本，并在规模化下同时保障时延与吞吐的 SLO。请参照 [LMCache 集成文档](https://kserve.github.io/website/0.15/modelserving/v1beta1/llm/huggingface/kv_cache_offloading/#overview)来优化你的 GenAI 推理负载。
 
-{{< figure src="/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/03-kv-cache.svg" caption="KV cache 的三层归属：GPU HBM 只放当前请求，LMCache 把历史 prefix 缓存到主机内存或远端存储，命中时省掉 prefill 的前向计算，直接进入 decode。" >}}
+![KV cache 的三层归属：GPU HBM 只放当前请求，LMCache 把历史 prefix 缓存到主机内存或远端存储，命中时省掉 prefill 的前向计算，直接进入 decode。](/images/posts/cncf/1230-announcing-kserve-v0-15-advancing-generative-ai-model-serving/03-kv-cache.svg)
 
 ```
 apiVersion: serving.kserve.io/v1beta1

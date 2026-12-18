@@ -102,7 +102,7 @@ func main() {
 - 创建类似 `Close`、`Release`、`Dispose` 的方法（随你偏好），让用户能通过程序释放资源，掌握控制权，而不是把事情交给垃圾回收器。
 - 然后把 finalizer 作为兜底，确保用户失误时资源仍被释放，也许再加一条警告日志，指向具体的文件与行号，帮助排查资源泄漏。
 
-简而言之，finalizer 应该是安全网，而不是显式清理的替代品。这个套路在 [Go I/O Closer, Seeker, WriterTo, and ReaderFrom](/blog/go-io-closer-seeker-readfrom-writeto/) 一文里讨论过，我当时提到了 `os.File`。
+简而言之，finalizer 应该是安全网，而不是显式清理的替代品。这个套路在 [Go I/O Closer, Seeker, WriterTo, and ReaderFrom](https://victoriametrics.com/blog/go-io-closer-seeker-readfrom-writeto/) 一文里讨论过，我当时提到了 `os.File`。
 
 我们稍微后退一步：
 
@@ -352,12 +352,12 @@ func main() {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -365,9 +365,9 @@ func main() {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [runtime](/blog/tags/runtime/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [runtime](https://victoriametrics.com/blog/tags/runtime/)
 
 ---
 

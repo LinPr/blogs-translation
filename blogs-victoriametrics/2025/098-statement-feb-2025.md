@@ -86,8 +86,8 @@ VictoriaMetrics 的创立初衷是成为一个开放讨论的空间。我们支�
 
 VictoriaMetrics 团队
 
-- [ukraine](/blog/tags/ukraine/)
-- [standwithukraine](/blog/tags/standwithukraine/)
+- [ukraine](https://victoriametrics.com/blog/tags/ukraine/)
+- [standwithukraine](https://victoriametrics.com/blog/tags/standwithukraine/)
 
 ---
 

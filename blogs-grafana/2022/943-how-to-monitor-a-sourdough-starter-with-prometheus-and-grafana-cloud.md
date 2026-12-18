@@ -21,10 +21,9 @@
 
 一个嵌入式设备要直接写托管时序库，链路其实只有四段：
 
-{{< figure src="/images/posts/grafana/943-how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud/01-pipeline.svg"
-    caption="传感器读数由 ESP32 采集，经 Arduino 库直接写入 Grafana Cloud 托管的 Prometheus 兼容后端，Grafana 再从同一实例里查询出图并触发告警。" >}}
+![传感器读数由 ESP32 采集，经 Arduino 库直接写入 Grafana Cloud 托管的 Prometheus 兼容后端，Grafana 再从同一实例里查询出图并触发告警。](/images/posts/grafana/943-how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud/01-pipeline.svg)
 
-两年前，我[在这个博客上坦白过一件事](/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud&plcmt=in-text)：我就是封控期间在家做面包的那批人之一——甚至还自己养了一罐酸面团酵头。
+两年前，我[在这个博客上坦白过一件事](https://grafana.com/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/?pg=how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud&plcmt=in-text)：我就是封控期间在家做面包的那批人之一——甚至还自己养了一罐酸面团酵头。
 
 就像一罐好的酸面团酵头——那种让面包发起来的含酵母混合物（我喜欢 [King Arthur Flour 的配方](http://kingarthurflour.com/recipes/sourdough-starter-recipe.)）——我对做面包的热爱只增不减。而监控酵头生长过程的乐趣，同样与日俱增。
 
@@ -32,7 +31,7 @@
 
 一套酸面团监控系统能帮你追踪酵头的温度、湿度和高度。我的装置用一块 ESP32 开发板，从贴在酵母罐盖上的传感器采集数据。测酵头高度用的是超声波距离传感器，测温湿度用的是 DHT11。
 
-在早先那套装置里，我用 InfluxDB 存数据、用 Grafana Cloud 做看板。为了这篇博客和 *Make* 杂志，我把装置升级了：现在采集到的数据会送进 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 里的 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)——那个存储 Prometheus 指标的开源时序数据库——然后在 [Grafana](/oss/?pg=blog&plcmt=body-txt) 里以漂亮的图表呈现。在 Grafana 中，你可以观察指标随时间的变化，甚至可以设置告警，提醒你什么时候该喂酵头了。
+在早先那套装置里，我用 InfluxDB 存数据、用 Grafana Cloud 做看板。为了这篇博客和 *Make* 杂志，我把装置升级了：现在采集到的数据会送进 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 里的 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)——那个存储 Prometheus 指标的开源时序数据库——然后在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 里以漂亮的图表呈现。在 Grafana 中，你可以观察指标随时间的变化，甚至可以设置告警，提醒你什么时候该喂酵头了。
 
 > 💡 **译注**：这里有个容易被忽略的架构变化——从「自建 InfluxDB + Grafana Cloud 做图」改成「数据直接写进托管 Prometheus」。前者需要自己维护一个带认证、备份、容量规划的数据库；后者把这层运维交给了托管服务，代价是设备端必须按 Prometheus 的写入协议（remote write / push）发数据，而不是任意的 HTTP POST。这也是为什么后文的库清单里会出现 SnappyProto——Prometheus remote write 的请求体是 Snappy 压缩的 protobuf。
 
@@ -48,7 +47,7 @@
 
 接下来很关键的一步，是准备一个用来存放传感器数据的数据库。这个项目里我们用 Grafana Cloud。
 
-先打开 [Grafana Cloud 注册页](/auth/sign-up/create-user?pg=how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud&plcmt=in-text)，创建一个免费账号，它自带 10K metrics 额度和用于可视化的 Grafana。账号建好之后，你就能看到控制台，里面有托管的 Grafana 和 Prometheus 实例。
+先打开 [Grafana Cloud 注册页](https://grafana.com/auth/sign-up/create-user?pg=how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud&plcmt=in-text)，创建一个免费账号，它自带 10K metrics 额度和用于可视化的 Grafana。账号建好之后，你就能看到控制台，里面有托管的 Grafana 和 Prometheus 实例。
 
 完成后，点击 Prometheus 卡片旁边的 **Send Metrics** 按钮，创建一个新的 API key。把这个 API key 和 User 信息一起记下来，稍后我们会用它们把数据发到数据库。
 
@@ -159,7 +158,7 @@ Grafana 里的数据会告诉你更多关于酵头生长环境以及酵头本身
 
 非常希望你去试一试，然后告诉我效果如何！另外，如果你有一些好玩有趣的 IoT 点子，我会 **非常** 想听。直接在 [@ivanahuckova](https://twitter.com/ivanahuckova?lang=en) 上给我发消息吧。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 和看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

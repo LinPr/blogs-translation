@@ -21,11 +21,11 @@
 
 ---
 
-11 月 8 日，我以新任首席信息与安全官（Chief Information and Security Officer）的身份加入 Grafana Labs。在最初的五周里，我见了大约 100 位非常出色的人；学习并初步吸收了关于我们工作文化的经验；为我们 2022 年的各项计划启动了工作组（bug bounty 万岁）；还参与了 Grafana 史上首个 [0day](/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text) 的应对。
+11 月 8 日，我以新任首席信息与安全官（Chief Information and Security Officer）的身份加入 Grafana Labs。在最初的五周里，我见了大约 100 位非常出色的人；学习并初步吸收了关于我们工作文化的经验；为我们 2022 年的各项计划启动了工作组（bug bounty 万岁）；还参与了 Grafana 史上首个 [0day](https://grafana.com/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text) 的应对。
 
 在这一切之中，我也做了大量思考。我坚信在问「做什么」和「怎么做」之前，先要理解一个处境背后的「为什么」。所以我最先关注的事情之一，就是我们希望在安全团队内部创造、并在团队之外支持的价值观。
 
-文化是关键。在 Grafana Labs，我们有一些相当独特的文化价值观。我说的「独特」不是「这里有几条我们或多或少向往的价值宣言」那个意思，而是就现实与结果而言的独特。到目前为止，这种文化看起来是关于影响力的——包括在逆境中体现的影响力，比如团队齐心协力应对[我们最近的 0day](/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text)。\*
+文化是关键。在 Grafana Labs，我们有一些相当独特的文化价值观。我说的「独特」不是「这里有几条我们或多或少向往的价值宣言」那个意思，而是就现实与结果而言的独特。到目前为止，这种文化看起来是关于影响力的——包括在逆境中体现的影响力，比如团队齐心协力应对[我们最近的 0day](https://grafana.com/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text)。\*
 
 以此为根基，我认为我们有机会在 Grafana Labs 的安全上做一些了不起的、全新的事情。
 
@@ -116,7 +116,7 @@ Grafana 的成功部分归因于我们的产品就是那么好用、那么讨人
 
 这很有野心，但它是我至今经验与个人偏见的提炼总结。我认为这令人兴奋，而且是我们能在 Grafana Labs 把它变成现实的事情。
 
-另外我提过吗，[安全团队正在招人](/about/careers/open-positions/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text)？;-)
+另外我提过吗，[安全团队正在招人](https://grafana.com/about/careers/open-positions/?pg=the-values-behind-scaling-cloud-native-security-at-grafana-labs&plcmt=in-text)？;-)
 
 \* *补充说明——我只来了六周，但我认为这不是蜜月效应。我很确定这是一件不可思议的事。*
 

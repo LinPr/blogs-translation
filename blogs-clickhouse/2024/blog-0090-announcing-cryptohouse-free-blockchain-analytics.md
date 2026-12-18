@@ -138,7 +138,7 @@ FROM solana.stage_tokens
 
 > 查询时用户可能注意到，部分 Solana 区块和交易的 `timestamp` 值是 `1970-01-01`、`height` 为 0。Goldsky 提供的是新数据，而 2024 年 6 月之前的行是从 BigQuery 回填的。那份数据里某些 timestamp 和 height 是 Null，在 ClickHouse 里就变成了对应类型的默认值——Date 和 Int64。我们打算长期修复这些数据质量问题。
 
-{{< figure src="/images/posts/clickhouse/blog-0090-announcing-cryptohouse-free-blockchain-analytics/01-flow.svg" caption="CryptoHouse 的数据链路：Goldsky 从 Solana 节点抽取事件、经 Mirror 管道以 ClickHouse sink 写入，ClickHouse 侧再用 Null 表加物化视图把 JSON 转成 tuple，最终由 CryptoHouse UI 用 SQL 实时查询。" >}}
+![CryptoHouse 的数据链路：Goldsky 从 Solana 节点抽取事件、经 Mirror 管道以 ClickHouse sink 写入，ClickHouse 侧再用 Null 表加物化视图把 JSON 转成 tuple，最终由 CryptoHouse UI 用 SQL 实时查询。](/images/posts/clickhouse/blog-0090-announcing-cryptohouse-free-blockchain-analytics/01-flow.svg)
 
 ## ClickHouse 侧的挑战
 

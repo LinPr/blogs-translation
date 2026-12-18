@@ -32,8 +32,7 @@ GA 是一种承诺的等级、一枚信心的印章，也是「项目已可用�
 
 下图是 Envoy Gateway 在架构中的位置——控制面负责把声明式配置翻译成 Envoy 的数据面配置：
 
-{{< figure src="/images/posts/cncf/1227-a-year-of-envoy-gateway-ga-building-growing-and-innovating-together/01-control-data-plane.svg"
-    caption="Envoy Gateway 是控制面：watch Gateway API 资源、翻译成 Envoy 配置并通过 xDS 下发给 Envoy Proxy 数据面，实际转发由数据面完成。" >}}
+![Envoy Gateway 是控制面：watch Gateway API 资源、翻译成 Envoy 配置并通过 xDS 下发给 Envoy Proxy 数据面，实际转发由数据面完成。](/images/posts/cncf/1227-a-year-of-envoy-gateway-ga-building-growing-and-innovating-together/01-control-data-plane.svg)
 
 ## Envoy Gateway 的 DNA：在开放中构建
 
@@ -51,8 +50,7 @@ GA 是一种承诺的等级、一枚信心的印章，也是「项目已可用�
 
 Envoy Gateway 的影响力超出了在自身应用与系统中使用它的最终用户。其他项目，例如 [Knative](https://knative.dev/docs/)、[KServe](https://kserve.github.io/website/latest/)、[AIBrix](https://aibrix.readthedocs.io/latest/)、[k0rdent](https://k0rdent.io/) 与 [Kuadrant](https://kuadrant.io/)，也在各自的方案中利用了 Envoy Gateway。
 
-{{< figure src="/images/posts/cncf/1227-a-year-of-envoy-gateway-ga-building-growing-and-innovating-together/02-ecosystem.svg"
-    caption="下游项目把 Envoy Gateway 当作 north-south 流量的基础设施复用：Serverless 运行时、模型推理路由、LLM 网关底座、集群模板与 API 管理层各自内嵌它。" >}}
+![下游项目把 Envoy Gateway 当作 north-south 流量的基础设施复用：Serverless 运行时、模型推理路由、LLM 网关底座、集群模板与 API 管理层各自内嵌它。](/images/posts/cncf/1227-a-year-of-envoy-gateway-ga-building-growing-and-innovating-together/02-ecosystem.svg)
 
 最后，在 [Envoy](https://envoyproxy.io) 生态内部，[Envoy AI Gateway](https://aigateway.envoyproxy.io) 已经演进为对 Envoy Gateway 功能的扩展，以应对 AI 流量处理快速涌现、不断变化的需求。
 

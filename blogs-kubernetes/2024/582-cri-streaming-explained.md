@@ -22,15 +22,15 @@
 
 ---
 
-Kubernetes 的 [Container Runtime Interface（CRI）](/docs/concepts/architecture/cri) 是 [kubelet](/docs/reference/command-line-tools-reference/kubelet/) 与[容器运行时](/docs/setup/production-environment/container-runtimes/)之间的主要连接点。这些运行时必须提供一个 [gRPC](https://grpc.io) 服务器，实现 Kubernetes 定义的 [Protocol Buffer](https://protobuf.dev) 接口。[这份 API 定义](https://github.com/kubernetes/cri-api/blob/63929b3/pkg/apis/runtime/v1/api.proto)会随时间演进，例如贡献者添加新特性，或某些字段即将被弃用。
+Kubernetes 的 [Container Runtime Interface（CRI）](https://kubernetes.io/docs/concepts/architecture/cri) 是 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 与[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)之间的主要连接点。这些运行时必须提供一个 [gRPC](https://grpc.io) 服务器，实现 Kubernetes 定义的 [Protocol Buffer](https://protobuf.dev) 接口。[这份 API 定义](https://github.com/kubernetes/cri-api/blob/63929b3/pkg/apis/runtime/v1/api.proto)会随时间演进，例如贡献者添加新特性，或某些字段即将被弃用。
 
 在这篇文章里，我想深入介绍三个特别的远程过程调用（RPC）的功能与历史——它们在运作方式上确实与众不同：`Exec`、`Attach` 和 `PortForward`。
 
-**Exec** 可用于在容器内运行指定的命令，并把输出流式传给 [kubectl](/docs/reference/kubectl/) 或 [crictl](/docs/tasks/debug/debug-cluster/crictl/) 这类客户端。它还允许通过标准输入（stdin）与该进程交互，例如用户想在已有负载里运行一个新的 shell 实例。
+**Exec** 可用于在容器内运行指定的命令，并把输出流式传给 [kubectl](https://kubernetes.io/docs/reference/kubectl/) 或 [crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/) 这类客户端。它还允许通过标准输入（stdin）与该进程交互，例如用户想在已有负载里运行一个新的 shell 实例。
 
 **Attach** 通过[标准 I/O](https://en.wikipedia.org/wiki/Standard_streams) 把当前正在运行的进程的输出从容器流式传给客户端，同样允许与之交互。当用户想看清容器里发生了什么、并且能对进程做交互时，这一点尤其有用。
 
-**PortForward** 可以用来把主机上的端口转发到容器，从而借助第三方网络工具与容器交互。这样就能绕过 [Kubernetes service](/docs/concepts/services-networking/service/) 直接访问某个工作负载的网络接口。
+**PortForward** 可以用来把主机上的端口转发到容器，从而借助第三方网络工具与容器交互。这样就能绕过 [Kubernetes service](https://kubernetes.io/docs/concepts/services-networking/service/) 直接访问某个工作负载的网络接口。
 
 ## 它们特殊在哪里？
 
@@ -82,8 +82,7 @@ message PortForwardResponse {
 
 crictl 或 kubelet（经由 kubectl）这类客户端，通过 gRPC 接口向运行时请求一个新的 exec、attach 或 port forward 会话。运行时实现一个流式服务器，同时管理活跃会话。这个流式服务器为客户端提供一个可连接的 HTTP 端点。客户端把连接升级为 [SPDY](https://en.wikipedia.org/wiki/SPDY) 流式协议，或者（在未来）升级为 [WebSocket](https://en.wikipedia.org/wiki/WebSocket) 连接，然后开始来回传输数据。
 
-{{< figure src="/images/posts/kubernetes/582-cri-streaming-explained/01-streaming-flow.svg"
-    caption="CRI 流式接口的两段式握手：gRPC 调用只返回一个 URL 端点，客户端再把这个端点升级为 WebSocket 或 SPDY 连接，数据才真正开始流动。" >}}
+![CRI 流式接口的两段式握手：gRPC 调用只返回一个 URL 端点，客户端再把这个端点升级为 WebSocket 或 SPDY 连接，数据才真正开始流动。](/images/posts/kubernetes/582-cri-streaming-explained/01-streaming-flow.svg)
 
 这种实现让运行时有充分的灵活性，可以用自己希望的方式实现 `Exec`、`Attach` 和 `PortForward`，也留出了一条简单的测试路径。运行时可以改变底层实现来支持任何特性，完全不需要修改 CRI。
 
@@ -130,8 +129,7 @@ Kubernetes 把 **Exec** 和 **Attach** 定义为*远程命令（remote commands�
 | `4` | stream resize | 终端 resize 事件 |
 | `255` | stream close | 流应当被关闭（用于 WebSocket） |
 
-{{< figure src="/images/posts/kubernetes/582-cri-streaming-explained/02-channel-byte.svg"
-    caption="Exec / Attach 的带内协议：同一路连接上复用多条逻辑流，靠每个数据帧的首字节区分 stdin、stdout、stderr、错误、resize 与 close。" >}}
+![Exec / Attach 的带内协议：同一路连接上复用多条逻辑流，靠每个数据帧的首字节区分 stdin、stdout、stderr、错误、resize 与 close。](/images/posts/kubernetes/582-cri-streaming-explained/02-channel-byte.svg)
 
 那么运行时如何利用 kubelet 提供的库来实现 **Exec** 和 **Attach** 的流式服务端方法？关键在于，kubelet 中的流式服务端实现[定义了一个接口](https://github.com/kubernetes/kubernetes/blob/db9fcfe/staging/src/k8s.io/kubelet/pkg/cri/streaming/server.go#L63-L68)，名为 `Runtime`；容器运行时若想使用该库，就必须实现它：
 
@@ -207,8 +205,7 @@ func (s StreamService) PortForward(
 
 CRI-O 走了一条实验性的路线：把流式服务器实现下沉到 [conmon-rs](https://github.com/containers/conmon-rs)（容器监控进程 [conmon](https://github.com/containers/conmon) 的替代品）。conmon-rs 是原始容器监控进程的 [Rust](https://www.rust-lang.org) 实现，可以借助所支持的库直接流式传输 WebSocket（[#2070](https://github.com/containers/conmon-rs/pull/2070)）。这种做法的主要好处是：CRI-O 甚至不必一直运行着，conmon-rs 就能把活跃的 **Exec**、**Attach** 和 **PortForward** 会话保持打开。直接使用 crictl 时的简化流程将变成这样：
 
-{{< figure src="/images/posts/kubernetes/582-cri-streaming-explained/03-conmon-rs.svg"
-    caption="conmon-rs 方案下的会话建立时序：CRI-O 只做一次转发（Cap'n Proto）拿到端点 URL 就退出路径，真正持有连接的是 conmon-rs。" >}}
+![conmon-rs 方案下的会话建立时序：CRI-O 只做一次转发（Cap'n Proto）拿到端点 URL 就退出路径，真正持有连接的是 conmon-rs。](/images/posts/kubernetes/582-cri-streaming-explained/03-conmon-rs.svg)
 
 所有这些增强都需要反复迭代的设计决策，而最初那个考虑周全的实现是它们的基础。真心希望你喜欢这段关于 CRI RPC 历史的简短旅程。有任何建议或反馈，欢迎随时通过[官方 Kubernetes Slack](https://kubernetes.slack.com/team/U53SUDBD4) 联系我。
 

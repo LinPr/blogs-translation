@@ -45,7 +45,7 @@
 
 这三篇看起来互不相干，但把链路摊开就会发现形状完全不同：前两篇的终点都是「能被 Grafana 查询的时序库」，第三篇讲的是日志系统自带的 GUI，从头到尾没有 Grafana 参与。
 
-{{< figure src="/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/01-three-pipelines.svg" caption="本期三篇文章的取数链路：气象数据经 Kafka 落到 Graphite、JMeter 指标经 Prometheus 落到 Grafana，而 syslog 那篇止步于日志系统自己的查询界面。" >}}
+![本期三篇文章的取数链路：气象数据经 Kafka 落到 Graphite、JMeter 指标经 Prometheus 落到 Grafana，而 syslog 那篇止步于日志系统自己的查询界面。](/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/01-three-pipelines.svg)
 
 > 💡 **译注**：第一篇的关键不在 Grafana，而在「只有最近 24 小时的数据」这个约束。源系统只保留一个滑动窗口，窗口一过数据就没了，所以要先把它接进 Kafka——Kafka 在这里不是数据库，而是一段可重放、可多消费者并行读取的缓冲：消费者按自己的节奏读，写进 Graphite 之后就变成了任意时间范围都能查的历史，落库慢一点也不会丢数据。这也解释了为什么这三篇文章里 Grafana 的配置部分总是很短：真正决定「能看什么」的是图左边那几格，Grafana 只负责在面板刷新时把查询发给数据源，本身不存任何指标。
 
@@ -62,7 +62,7 @@
 
 #### Grafana 插件
 
-这一周我们给不断增长的插件列表添了一个 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-17&plcmt=in-text) Alertmanager Data Source，GLPI 数据源有一堆更新，WorldMap Panel 则有一个紧急 bugfix。要从自建 Grafana 更新插件，用 `grafana-cli` 工具；如果你用的是 Hosted Grafana，一键即可。
+这一周我们给不断增长的插件列表添了一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-17&plcmt=in-text) Alertmanager Data Source，GLPI 数据源有一堆更新，WorldMap Panel 则有一个紧急 bugfix。要从自建 Grafana 更新插件，用 `grafana-cli` 工具；如果你用的是 Hosted Grafana，一键即可。
 
 ```
             新插件
@@ -101,11 +101,11 @@
 
 这一周的三个动作补的是不同的东西：Alertmanager 是新的数据源插件，决定「能不能查、查出什么」；WorldMap 是面板插件，决定同一份查询结果画成什么样；GLPI App 则是一个把数据源、面板、dashboard 打包在一起的 app 插件。
 
-{{< figure src="/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/02-alertmanager-datasource.svg" caption="Alertmanager 数据源的数据流：Grafana 后端去问 Alertmanager「现在有哪些告警」，拿回状态列表后交给 Table 或 SingleStat 渲染，全程没有时间序列参与。" >}}
+![Alertmanager 数据源的数据流：Grafana 后端去问 Alertmanager「现在有哪些告警」，拿回状态列表后交给 Table 或 SingleStat 渲染，全程没有时间序列参与。](/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/02-alertmanager-datasource.svg)
 
 > 💡 **译注**：为什么这个数据源「只能」出表格和单值？因为 Alertmanager 根本不是时序数据库。它维护的是每条告警此刻的状态、标签、以及它被归到了哪个分组里，随着告警触发与恢复不断变化，但不会按固定间隔采样留下序列。没有序列就没有横轴，折线和柱状图无从画起，能表达的只有「现在这一屏上有哪些告警」。如果你的问题不是「现在有哪些告警」，而是「过去一周告警什么时候开始、持续了多久」，那要看的是 Prometheus 自己生成的 `ALERTS` 指标——它才是被采样的时间序列。
 
-{{< figure src="/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/03-worldmap-last-geohash.svg" caption="WorldMap 的「以最后一个 geohash 为中心」：每次刷新都取最近收到的那个 geohash 当地图中心，配合自动刷新就能把移动中的目标一直留在视野里。" >}}
+![WorldMap 的「以最后一个 geohash 为中心」：每次刷新都取最近收到的那个 geohash 当地图中心，配合自动刷新就能把移动中的目标一直留在视野里。](/images/posts/grafana/054-timeshiftgrafanabuzz-1w-issue-17/03-worldmap-last-geohash.svg)
 
 > 💡 **译注**：geohash 就是把经纬度编成一段短字符串，前缀越长精度越高，而且前缀相同就表示位置相近——所以「最后一个 geohash」实际上是拿字符串顺序当时间顺序用。这个技巧成立的前提很具体：写入方向是按时间递增的，且最新一条就是目标的当前位置。一旦你的文档里有乱序写入、或者地图上同时在追多个目标，中心点就会飘。4.5.0 之所以能把 geohash 地图搞坏，是因为面板依赖的字段格式在那次发布里变了，而这类「字段即契约」的耦合在插件体系里非常常见：核心一改，插件就得跟着发补丁。
 
@@ -149,7 +149,7 @@
 
 我们希望这些文章一直有意思、有相关性，所以请告诉我们做得如何。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_17&pg=timeshiftgrafanabuzz-1w-issue-17&plcmt=in-text)发帖。帮我们把这些周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-17&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-17&plcmt=in-text)。
 
 ---
 

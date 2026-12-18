@@ -17,7 +17,7 @@
 
 ## 导读
 
-随着 [Grafana 10](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)——我们这个数据可视化平台的最新大版本——的发布，我们想探索一些赋能开发者社区的新方式。一个典型例子就是 [Grafana Scenes](https://grafana.github.io/scenes/?pg=blog&plcmt=body-txt)：一个新的前端库，让开发者可以直接在自己的 Grafana 应用插件里，创建类似仪表盘的体验——包括查询与转换、动态面板渲染、时间范围等。
+随着 [Grafana 10](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)——我们这个数据可视化平台的最新大版本——的发布，我们想探索一些赋能开发者社区的新方式。一个典型例子就是 [Grafana Scenes](https://grafana.github.io/scenes/?pg=blog&plcmt=body-txt)：一个新的前端库，让开发者可以直接在自己的 Grafana 应用插件里，创建类似仪表盘的体验——包括查询与转换、动态面板渲染、时间范围等。
 
 ---
 
@@ -103,9 +103,9 @@ Scenes 框架依赖 Grafana 运行时。这一点未必永远成立；我们有�
   Scenes 应用：声明模型 ──▶ 持续运行的状态树  （可读写、可响应）
 ```
 
-*Grafana Scenes 目前处于公开预览阶段，可用于* *[Grafana OSS](/oss/?pg=blog&plcmt=in-text)**,* *[Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=in-text)**, 以及* *[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)* *（Free、Pro、Advanced）。想在我们永久免费的 Grafana Cloud 层级里试用 Grafana Scenes，* *[请在此注册！](/signup/cloud/connect-account?pg=blog&plcmt=in-text)*
+*Grafana Scenes 目前处于公开预览阶段，可用于* *[Grafana OSS](https://grafana.com/oss/?pg=blog&plcmt=in-text)**,* *[Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=in-text)**, 以及* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)* *（Free、Pro、Advanced）。想在我们永久免费的 Grafana Cloud 层级里试用 Grafana Scenes，* *[请在此注册！](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)*
 
-*想了解更多 Scenes 的内容，请观看* *[GrafanaCON 2023 的这场点播会议](/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)**。想了解更多整个 Grafana LGTM 技术栈（**[Loki](/oss/loki/?pg=blog&plcmt=body-txt)* *做日志,* *[Grafana](/oss/grafana/?pg=blog&plcmt=body-txt)* *做可视化,* *[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)* *做追踪,* *[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)* *做指标），请看* *[这场网络研讨会](/go/webinar/scaling-your-observability-with-grafana-lgtm-stack/?pg=blog&plcmt=body-txt)**。*
+*想了解更多 Scenes 的内容，请观看* *[GrafanaCON 2023 的这场点播会议](https://grafana.com/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)**。想了解更多整个 Grafana LGTM 技术栈（**[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)* *做日志,* *[Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt)* *做可视化,* *[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)* *做追踪,* *[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)* *做指标），请看* *[这场网络研讨会](https://grafana.com/go/webinar/scaling-your-observability-with-grafana-lgtm-stack/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

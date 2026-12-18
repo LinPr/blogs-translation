@@ -16,7 +16,7 @@
 
 ## 导读
 
-[OpenTelemetry（OTel）Collector](/docs/collector/) 已经成为观测和监控现代软件应用的基石工具。近期，End User SIG（终端用户特别兴趣小组）开展了一项调查，收集用户使用 OTel Collector 的反馈。虽然我们收到的 186 份反馈在统计意义上可能并不显著，但这是一个很好的开端，并提供了有价值的洞察。这些反馈包括用户的部署实践和实施挑战，对推动 OTel Collector 的未来方向很有帮助。（全文分 3 个小节展开。）
+[OpenTelemetry（OTel）Collector](https://opentelemetry.io/docs/collector/) 已经成为观测和监控现代软件应用的基石工具。近期，End User SIG（终端用户特别兴趣小组）开展了一项调查，收集用户使用 OTel Collector 的反馈。虽然我们收到的 186 份反馈在统计意义上可能并不显著，但这是一个很好的开端，并提供了有价值的洞察。这些反馈包括用户的部署实践和实施挑战，对推动 OTel Collector 的未来方向很有帮助。（全文分 3 个小节展开。）
 
 ---
 
@@ -39,17 +39,17 @@
 
 我们的发现表明 OTel Collector 在大规模场景下被广泛使用，53.8%（100/186）的受访者部署了 10 个以上的 Collector，13.4%（25/186）运行 5 到 10 个 Collector，22%（41/186）运行 2 到 5 个 Collector。
 
-![展示组织内运行 OTel Collector 数量的图表](deployment-scale.png)
+![展示组织内运行 OTel Collector 数量的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/deployment-scale.png)
 
 Kubernetes 是 Collector 部署的主要平台（80.6%），其次是虚拟机（33.3%）和裸金属（10.8%）。
 
-![展示 OTel Collector 部署位置的图表](deployment-environment.png)
+![展示 OTel Collector 部署位置的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/deployment-environment.png)
 
 ### 使用场景
 
 OTel Collector 主要作为网关使用（64.5%），这体现了它在聚合来自各种来源的遥测数据方面的关键作用。Daemonset（51.6%）和 sidecar（23.7%）也是流行的部署模型，展示了 OTel Collector 在不同运维场景下的灵活性。
 
-![展示 OTel Collector 使用场景的图表](usage-scenarios.png)
+![展示 OTel Collector 使用场景的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/usage-scenarios.png)
 
 ### 定制化与配置
 
@@ -57,13 +57,13 @@ OTel Collector 主要作为网关使用（64.5%），这体现了它在聚合来
 [OTel Collector Builder（OCB）](https://github.com/open-telemetry/opentelemetry-collector-builder)
 （49/61）。在 49 位使用 OCB 的受访者中，大多数都能摸索出用法，只有 2 位表示它太难使用。
 
-![展示 OTel Collector Builder 使用难易程度的图表](ocb-usage.png)
+![展示 OTel Collector Builder 使用难易程度的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/ocb-usage.png)
 
 ### 监控与可观测性
 
 在监控 Collector 方面，绝大多数受访者依赖 Collector 的指标和日志（81.7%），只有少数完全不监控他们的 Collector（16.6%）。深入查看数据后我们发现，在 125 位拥有 5 个以上 Collector 的受访者中，只有 15 位不进行监控；在 100 位拥有 10 个以上 Collector 的受访者中，只有 9 位不进行监控。这似乎表明用户在 Collector 部署达到一定成熟度后，会认真对待 Collector 的监控工作。
 
-![展示用户如何监控 OTel Collector 的图表](monitoring.png)
+![展示用户如何监控 OTel Collector 的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/monitoring.png)
 
 ### OTel 组件使用情况
 
@@ -120,7 +120,7 @@ OTel Collector 的灵活性生动体现在各环境中使用的各种 exporter�
 
 受访者明确表达了对以下方面的增强期望：稳定性（30.6%）、配置管理与解析（30.1%）、自我可观测性（28%），而对新组件的需求不到 8%。
 
-![展示 OTel Collector 改进方向兴趣的图表](areas-of-improvement.png)
+![展示 OTel Collector 改进方向兴趣的图表](https://opentelemetry.io/blog/2024/otel-collector-survey/areas-of-improvement.png)
 
 [OTel Collector 调查结果](https://github.com/open-telemetry/sig-end-user/blob/684fca78b4f13c8ac5009d7a99638f78b336b8d7/end-user-surveys/otel-collector/otel-collector-survey.csv?from_branch=main)
 提供了 Collector 部署和使用现状的快照。显然，虽然 OTel Collector 被广泛采用且高度可定制，但仍有空间让它变得更加用户友好和健壮。
@@ -132,7 +132,7 @@ OTel Collector 的灵活性生动体现在各环境中使用的各种 exporter�
 我们将在以下渠道发布后续调查：
 [#otel-sig-end-user Slack 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
 ——你也可以在这里联系我们！
-[终端用户资源页面](/community/end-user/)
+[终端用户资源页面](https://opentelemetry.io/community/end-user/)
 
 ---
 

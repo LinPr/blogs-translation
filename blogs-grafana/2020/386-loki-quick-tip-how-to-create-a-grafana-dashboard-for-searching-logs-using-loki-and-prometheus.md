@@ -20,7 +20,7 @@
 
 ---
 
-大家好，我是 Eldin，和我一起的是 Ronald，我们来自 Grafana Labs 的 Solutions Engineering 团队。你可能看过[我们同事 Christine 和 Aengus 的往期文章](/blog/2020/03/24/how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)，或者看过 [Ward 放在 YouTube 上那些精彩的 Loki 视频](https://www.youtube.com/watch?v=WzlHH_ZGDAU&list=PLplnm7IbC8Qva6o9RiNRjKY0q6pcOQHyn)。这周，Ronald 和我会带你走一遍：如何把 Prometheus 和 Loki 当作数据源，做出一个简单但好用的 Grafana 面板，用来快速搜索日志。
+大家好，我是 Eldin，和我一起的是 Ronald，我们来自 Grafana Labs 的 Solutions Engineering 团队。你可能看过[我们同事 Christine 和 Aengus 的往期文章](https://grafana.com/blog/2020/03/24/how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)，或者看过 [Ward 放在 YouTube 上那些精彩的 Loki 视频](https://www.youtube.com/watch?v=WzlHH_ZGDAU&list=PLplnm7IbC8Qva6o9RiNRjKY0q6pcOQHyn)。这周，Ronald 和我会带你走一遍：如何把 Prometheus 和 Loki 当作数据源，做出一个简单但好用的 Grafana 面板，用来快速搜索日志。
 
 我们俩都很爱 Loki！它的设计参考了大规模部署和管理 Cortex 得到的经验，所以天生就是高可用、水平可扩展的。此外，它复用了与 Prometheus 非常相似的查询语言，让你能用同一套变量和查询同时处理日志与 Prometheus 指标。最后这一点，在你凌晨 3 点被叫起来、想搞清楚该去哪儿找故障根因的时候，真的能救命！
 
@@ -32,7 +32,7 @@ Loki 在很小的空间里塞进了惊人的搜索能力。但并不是每个人
 
 在深入讲怎么做之前，先说说它背后的故事。
 
-去年的 GrafanaCon L.A. 上，我们发布了 Grafana 6.0。这个版本最受关注的功能之一叫 [Explore](/docs/grafana/latest/features/explore/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)。它非常适合做临时查询、测试、排障，以及在你隐约觉得有问题但还不知道怎么找的时候到处戳一戳。
+去年的 GrafanaCon L.A. 上，我们发布了 Grafana 6.0。这个版本最受关注的功能之一叫 [Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)。它非常适合做临时查询、测试、排障，以及在你隐约觉得有问题但还不知道怎么找的时候到处戳一戳。
 
 有位客户问我们：能不能做一个带简单搜索、label 已经预设好的面板，帮一些团队在排障时快速找到想要的东西？Explore 确实完美契合这个用例，但对第一次使用的人、或者半夜被叫醒的人来说，它还是有点让人发怵。
 
@@ -46,7 +46,7 @@ Loki 在很小的空间里塞进了惊人的搜索能力。但并不是每个人
 
 首先你会注意到，它只有一个 panel 和几个模板变量。魔法在最后一个叫「text box」的变量上。它让我们选定要搜索的日志子集（基于 Prometheus 指标 label），然后提供一个简单的方式来对日志执行搜索（经由 Loki）。
 
-要做出来，第一步是把几个 [Prometheus](/oss/prometheus/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text) 变量串联起来：
+要做出来，第一步是把几个 [Prometheus](https://grafana.com/oss/prometheus/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text) 变量串联起来：
 
 我们一共用了三个变量。
 
@@ -54,17 +54,17 @@ Loki 在很小的空间里塞进了惊人的搜索能力。但并不是每个人
 
 接下来是 `$pod`，内容是：`label_values(container_network_receive_bytes_total{namespace=~"$namespace"},pod)`。它用于选出具体的 pod，从而收窄日志搜索空间。（注意我们是用 `container_network_receive_bytes_total` 这个指标名来找可用 pod 的，但你可以换成任何能代表你环境中全部 pod 的指标。）
 
-最后一个是一个名为 search 的 [text box](/docs/grafana/latest/reference/templating/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text#variable-types) 类型变量。如你所猜，它用来真正执行搜索。
+最后一个是一个名为 search 的 [text box](https://grafana.com/docs/grafana/latest/reference/templating/?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text#variable-types) 类型变量。如你所猜，它用来真正执行搜索。
 
 呼！变量串好了，现在加上 logs panel，并把 `{namespace="$namespace", instance=~"$pod"} |~ "$search"` 作为查询发给 Loki 数据源。
 
-{{< figure src="/images/posts/grafana/386-loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus/01-variable-chain.svg" caption="三个变量的串联方式：Prometheus 逐级收窄出 namespace 与 pod，text box 提供关键字，最后拼成一条 LogQL 交给 Loki。" >}}
+![三个变量的串联方式：Prometheus 逐级收窄出 namespace 与 pod，text box 提供关键字，最后拼成一条 LogQL 交给 Loki。](/images/posts/grafana/386-loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus/01-variable-chain.svg)
 
 注意 `$pod` 在 Prometheus 那边是 pod 名，在 Loki 这边填进的是 `instance` label 的位置——这两者能对上，前提是你的日志采集器（当时是 Promtail）把 pod 名写进了 `instance`。这也是这类面板最容易翻车的地方：变量能取到值，但 Loki 里一个日志都查不出来。
 
 全部拼起来，就得到一个好看又简单的日志搜索界面——而你的用户甚至不用写一行 LogQL！
 
-想看看的话，[这里是面板 JSON](/grafana/dashboards/12019?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)。
+想看看的话，[这里是面板 JSON](https://grafana.com/grafana/dashboards/12019?pg=loki-quick-tip-how-to-create-a-grafana-dashboard-for-searching-logs-using-loki-and-prometheus&plcmt=in-text)。
 
 最后是个小彩蛋！Loki 团队为这个用例做了一些进一步的[增强](https://github.com/grafana/loki/issues/1792)，已经包含在最近发布的 Loki v1.4.0 里。记得升级！
 

@@ -45,7 +45,7 @@
 
 ## 进军日志管理
 
-你可能已经看到，我们正式宣布了 [VictoriaLogs](/products/victorialogs/) 的正式可用（GA）发布，
+你可能已经看到，我们正式宣布了 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 的正式可用（GA）发布，
 这是一个开源日志管理方案，重新定义了日志存储与分析上的简洁性。凭借用户友好的设计，VictoriaLogs
 让日志处理更快、更易上手，使组织能毫不费力地从数据中挖掘有价值的洞见。
 
@@ -53,15 +53,15 @@
 
 ## 可观测性创新
 
-VictoriaLogs 的发布，与我们更早推出的、包含在 [Enterprise](/products/enterprise/anomaly-detection/) 方案中的
+VictoriaLogs 的发布，与我们更早推出的、包含在 [Enterprise](https://victoriametrics.com/products/enterprise/anomaly-detection/) 方案中的
 AI 驱动的异常检测系统形成互补。这个进阶方案利用神经网络识别关键数据趋势、过滤噪声，
 确保团队只会在出现显著异常时被提醒。
 
-随后，当我们宣布 [VictoriaMetrics Cloud](/products/cloud/) 时，VictoriaMetrics 生态进一步扩展。
+随后，当我们宣布 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 时，VictoriaMetrics 生态进一步扩展。
 这是我们的托管监控方案，可轻松扩展，同时把监控成本降低 5 倍。VictoriaMetrics Cloud 已经吸引了
 云优化方案公司 Granulate 等客户。
 
-正如 Granulate 高级软件工程师 Timothy Sleptsov [在这篇文章中解释的](/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)：「得益于 VictoriaMetrics 的高优化特性，它能在相对适中的硬件上处理我们的 time series 规模，把我们的指标存储成本降低了约五倍。我们也开始使用 VictoriaMetrics 的写入与告警工具，功能非常丰富，我们的开发者很喜欢用 MetricsQL（PromQL 的一个很好的扩展），它简化了我们许多查询。」
+正如 Granulate 高级软件工程师 Timothy Sleptsov [在这篇文章中解释的](https://victoriametrics.com/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)：「得益于 VictoriaMetrics 的高优化特性，它能在相对适中的硬件上处理我们的 time series 规模，把我们的指标存储成本降低了约五倍。我们也开始使用 VictoriaMetrics 的写入与告警工具，功能非常丰富，我们的开发者很喜欢用 MetricsQL（PromQL 的一个很好的扩展），它简化了我们许多查询。」
 
 下图示意产品线的三个方向：
 
@@ -139,13 +139,13 @@ Cloud Native Computing Foundation 的旗舰会议，汇集来自领先开源与�
 
 我们期待在全球各地的会议与聚会中见到你！
 
-- [open source](/blog/tags/open-source/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [growth](/blog/tags/growth/)
-- [hiring](/blog/tags/hiring/)
-- [observability](/blog/tags/observability/)
-- [monitoring](/blog/tags/monitoring/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [growth](https://victoriametrics.com/blog/tags/growth/)
+- [hiring](https://victoriametrics.com/blog/tags/hiring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
 
 ---
 

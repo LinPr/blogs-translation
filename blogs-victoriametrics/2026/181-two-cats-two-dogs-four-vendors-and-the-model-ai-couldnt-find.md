@@ -143,9 +143,9 @@ vmanomaly 为这种情形在 UI 里自带[一个助手](https://docs.victoriamet
 
 ## 跑起来要多少成本
 
-指标、日志、追踪、[vmanomaly](/products/enterprise/anomaly-detection/)，以及它们之间所有的胶水，都跑在他实验室里 2 个 CPU、4 到 6 GB 内存上。用他的话说：机器学习不必在地下室摆一机架 H100。如果你地下室真有一机架服务器——或者更可能的是一个需要被盯着的数据中心——同一套栈可以用 Kubernetes operator 与集群版本扩展上去。
+指标、日志、追踪、[vmanomaly](https://victoriametrics.com/products/enterprise/anomaly-detection/)，以及它们之间所有的胶水，都跑在他实验室里 2 个 CPU、4 到 6 GB 内存上。用他的话说：机器学习不必在地下室摆一机架 H100。如果你地下室真有一机架服务器——或者更可能的是一个需要被盯着的数据中心——同一套栈可以用 Kubernetes operator 与集群版本扩展上去。
 
-上面大部分是开源核心。vmanomaly 是我们企业版的一部分，需要 license key；它读写你已经在跑的那个 VictoriaMetrics，无论开源还是企业版，vmalert 与 Grafana 都不用动。如果你想在家试试猫砂盆那件事，有个[试用 license](/products/enterprise/trial/)。
+上面大部分是开源核心。vmanomaly 是我们企业版的一部分，需要 license key；它读写你已经在跑的那个 VictoriaMetrics，无论开源还是企业版，vmalert 与 Grafana 都不用动。如果你想在家试试猫砂盆那件事，有个[试用 license](https://victoriametrics.com/products/enterprise/trial/)。
 
 整件事，包括调参与上线，他花了不到 90 分钟。
 
@@ -167,12 +167,12 @@ Gizmo，我们那只住在车库的户外猫
 
 *由工程师写，为工程师而写。*
 
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [Tech Talk](/blog/tags/tech-talk/)
-- [vmalert](/blog/tags/vmalert/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [Home Assistant](/blog/tags/home-assistant/)
-- [Video](/blog/tags/video/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [Tech Talk](https://victoriametrics.com/blog/tags/tech-talk/)
+- [vmalert](https://victoriametrics.com/blog/tags/vmalert/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [Home Assistant](https://victoriametrics.com/blog/tags/home-assistant/)
+- [Video](https://victoriametrics.com/blog/tags/video/)
 
 ---
 

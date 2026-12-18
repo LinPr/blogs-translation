@@ -100,7 +100,7 @@ Peak memory usage: 536.51 MiB.
 
 数据装好了，该写查询了。我们会主要用到 `pickup_datetime` 和 `dropoff_datetime` 这两列：
 
-{{< figure src="/images/posts/clickhouse/blog-0792-querying-datetimes/01-flow.svg" caption="按时间查询的四步套路：先把 DateTime 对齐到时间桶，再按时间范围过滤，最后才聚合；::Time 强转把日期从分组维度里摘掉。" >}}
+![按时间查询的四步套路：先把 DateTime 对齐到时间桶，再按时间范围过滤，最后才聚合；::Time 强转把日期从分组维度里摘掉。](/images/posts/clickhouse/blog-0792-querying-datetimes/01-flow.svg)
 
 ## 按小时看行程 {#trips_by_hour}
 

@@ -19,7 +19,7 @@ OpenTelemetry Demo 3.0 是一次有意的破坏性升级；如果你一直在运
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
@@ -43,7 +43,7 @@ OTel Demo 一直是一个活的参考实现，是社区展示 OTel 能做什么�
 
 每一个都是。`app.product.id` 现在是 `demo.product.id`。`app.order.id` 现在是 `demo.order.id`。`app.payment.amount` 现在是 `demo.payment.amount`。如此等等，跨所有服务。但为什么？
 
-当我们在 2022 年开始 OTel Demo 时，`app.*` 还不是保留属性，我们用那个命名空间构建了所有自定义属性和指标。时间过去，2023 年 `app.*` 被加入项目，用于[描述与客户端应用（如 Web 应用或移动应用）相关的属性](/docs/specs/semconv/registry/attributes/app/)。
+当我们在 2022 年开始 OTel Demo 时，`app.*` 还不是保留属性，我们用那个命名空间构建了所有自定义属性和指标。时间过去，2023 年 `app.*` 被加入项目，用于[描述与客户端应用（如 Web 应用或移动应用）相关的属性](https://opentelemetry.io/docs/specs/semconv/registry/attributes/app/)。
 
 但如果它在 2023 年就引入了，为什么 Demo 还在用它？
 

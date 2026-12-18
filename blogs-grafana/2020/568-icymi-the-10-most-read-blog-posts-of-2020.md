@@ -22,45 +22,45 @@
 
 2020 年即将结束，我们回头盘点了这一年里阅读量最高的 10 篇博客文章。如果你当时错过了，这里是再读一次的机会。
 
-### 1. [Grafana v7.0 发布：新的插件架构、可视化、transformations、原生 trace 支持等](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 1. [Grafana v7.0 发布：新的插件架构、可视化、transformations、原生 trace 支持等](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 这次大版本于 5 月在 GrafanaCONline 上宣布，目标是扩展 Grafana 平台：让老用户用起来更容易、更一致，让不熟悉 Grafana 的人也能凭直觉上手。
 
-### 2. [一步步教你配置 Prometheus Alertmanager 接 Slack、PagerDuty 和 Gmail](/blog/2020/02/25/step-by-step-guide-to-setting-up-prometheus-alertmanager-with-slack-pagerduty-and-gmail/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 2. [一步步教你配置 Prometheus Alertmanager 接 Slack、PagerDuty 和 Gmail](https://grafana.com/blog/2020/02/25/step-by-step-guide-to-setting-up-prometheus-alertmanager-with-slack-pagerduty-and-gmail/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 跟着 Ivana Huckova 的这篇博客，可以拿到一份面向初学者的指南，把告警通知接到 Slack、PagerDuty 和 Gmail。
 
-### 3. [PromQL 入门：Prometheus 的查询语言](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 3. [PromQL 入门：Prometheus 的查询语言](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
-又是一篇 101 级别的 [Prometheus](/oss/prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 文章，Emil Tullstedt 的这篇聚焦 PromQL 查询语言的各项特性。
+又是一篇 101 级别的 [Prometheus](https://grafana.com/oss/prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 文章，Emil Tullstedt 的这篇聚焦 PromQL 查询语言的各项特性。
 
-### 4. [如何用代码配置 Grafana](/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 4. [如何用代码配置 Grafana](https://grafana.com/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 在 FOSDEM 2020 上，Malcolm Holmes 和 Julien Pivotto 讨论了如何用 Grafonnet 生成完全可复现的 Grafana dashboard，以及为什么这样做能带来更好的工作流。
 
-### 5. [发布 Grafana Tempo：一个可大规模扩展的分布式追踪系统](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 5. [发布 Grafana Tempo：一个可大规模扩展的分布式追踪系统](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 Tempo 的创造者 Joe Elliott 讲了这个开源项目的细节：它被设计成一个健壮的 trace ID 查找存储，唯一依赖是对象存储（GCS/S3）。
 
 > 💡 **译注**：把「唯一依赖是对象存储」当作卖点，是因为 trace 数据的查询模式极其单一——绝大多数查询都是「给我这个 trace ID 的完整链路」，而不需要像日志那样做全文检索、也不像指标那样做聚合。既然不需要倒排索引和自建数据库，就可以把海量 trace 直接按块丢进最便宜的 S3/GCS，成本和运维复杂度都随之下一个量级。代价是查询必须从 trace ID 出发，不能像 Jaeger 那样先按 service/tag 泛搜再收敛（这也是 Tempo 后续要靠 TraceQL 与 parquet 二次检索补上的短板）。
 
-### 6. [Loki 入门（勉强算技术向）：一个受 Prometheus 启发的开源日志系统](/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 6. [Loki 入门（勉强算技术向）：一个受 Prometheus 启发的开源日志系统](https://grafana.com/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
-你的组织需要投资日志管理吗？Grafana Labs 解决方案工程师 Ward Bekker 把关于 [Loki](/oss/loki/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 你需要知道的东西都拆开讲了一遍。
+你的组织需要投资日志管理吗？Grafana Labs 解决方案工程师 Ward Bekker 把关于 [Loki](https://grafana.com/oss/loki/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 你需要知道的东西都拆开讲了一遍。
 
-### 7. [如何在 Grafana 中可视化 Prometheus 直方图](/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 7. [如何在 Grafana 中可视化 Prometheus 直方图](https://grafana.com/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 这篇教程讲怎么把 Prometheus histogram 变成 Grafana 里的 stat panel、bar gauge 或 heatmap。
 
-### 8. [学 Grafana：如何使用双 Y 轴图表](/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 8. [学 Grafana：如何使用双 Y 轴图表](https://grafana.com/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 到底为什么要第二个 Y 轴？这篇里 Marcus Olsson 解释了 Grafana 的双 Y 轴图表，以及什么情况下才该用它。
 
-### 9. [介绍 Tanka：我们部署到 Kubernetes 的方式](/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 9. [介绍 Tanka：我们部署到 Kubernetes 的方式](https://grafana.com/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
-YAML 烂透了！Tom Braack 这篇博客引起了广泛共鸣：他讲了现有工具为什么几乎没能缓解这种痛苦，以及 Grafana Labs 用新项目 [Tanka](/oss/tanka/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 做了什么。
+YAML 烂透了！Tom Braack 这篇博客引起了广泛共鸣：他讲了现有工具为什么几乎没能缓解这种痛苦，以及 Grafana Labs 用新项目 [Tanka](https://grafana.com/oss/tanka/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text) 做了什么。
 
-### 10. [Pro tip：如何用 Prometheus 监控客户端证书过期](/blog/2020/03/04/pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
+### 10. [Pro tip：如何用 Prometheus 监控客户端证书过期](https://grafana.com/blog/2020/03/04/pro-tip-how-to-monitor-client-certificate-expirations-with-prometheus/?pg=icymi-the-10-most-read-blog-posts-of-2020&plcmt=in-text)
 
 这篇展示了如何用 Prometheus 和 Grafana 轻松跟踪证书过期时间。
 

@@ -22,15 +22,15 @@
 
 > *本文已更新，以反映 Honeycomb 数据源插件在 Grafana Cloud 用户中的可用性变化。*
 
-这些年来，我们听过许多版本相同的故事：大型企业苦于可观测性数据散落在好几个不同的系统里。在 Grafana Labs，我们的「大帐篷」（big tent）理念基于这样一条信念：用户应该自己决定可观测性策略、自己挑选工具。[Grafana](/oss/?pg=blog&plcmt=body-txt) 让他们把所有数据汇集起来并理解它们，无论数据存在哪里。
+这些年来，我们听过许多版本相同的故事：大型企业苦于可观测性数据散落在好几个不同的系统里。在 Grafana Labs，我们的「大帐篷」（big tent）理念基于这样一条信念：用户应该自己决定可观测性策略、自己挑选工具。[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 让他们把所有数据汇集起来并理解它们，无论数据存在哪里。
 
-最近社区里对 [Honeycomb](https://www.honeycomb.io/) 产生了兴趣——这是一个专注于调试[高基数（high cardinality）](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)与高维度数据的可观测性工具。尤其是我们的一位客户，希望用 Honeycomb 的 Query Data（[现在可以通过新 API 访问](https://docs.honeycomb.io/api/query-results/)）来监控应用性能，并与其它可观测性工具以及 Grafana 的特性（例如 [annotation](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)）结合使用。由于 Honeycomb 团队当时正在构建它的 Query Data API，这看起来是个好时机：我们与他们合作，为 Grafana 做一个官方插件。
+最近社区里对 [Honeycomb](https://www.honeycomb.io/) 产生了兴趣——这是一个专注于调试[高基数（high cardinality）](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)与高维度数据的可观测性工具。尤其是我们的一位客户，希望用 Honeycomb 的 Query Data（[现在可以通过新 API 访问](https://docs.honeycomb.io/api/query-results/)）来监控应用性能，并与其它可观测性工具以及 Grafana 的特性（例如 [annotation](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)）结合使用。由于 Honeycomb 团队当时正在构建它的 Query Data API，这看起来是个好时机：我们与他们合作，为 Grafana 做一个官方插件。
 
-我们很高兴宣布，[Grafana 的 Honeycomb 插件](/grafana/plugins/grafana-honeycomb-datasource/?pg=blog&plcmt=body-txt) 现在对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用。此外所有用户还需要有一个 Honeycomb Enterprise 账号。（Grafana 用来连接的 Query Data API，本身就是 Honeycomb Enterprise 的功能。）
+我们很高兴宣布，[Grafana 的 Honeycomb 插件](https://grafana.com/grafana/plugins/grafana-honeycomb-datasource/?pg=blog&plcmt=body-txt) 现在对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用。此外所有用户还需要有一个 Honeycomb Enterprise 账号。（Grafana 用来连接的 Query Data API，本身就是 Honeycomb Enterprise 的功能。）
 
 这个数据源插件让你可以在 Grafana 内部查询、可视化 Honeycomb 数据，并链接到 Honeycomb 的查询。你可以先在 Grafana 里锁定问题区域，再直接跳到 Honeycomb 进一步分析和调试，比如查看单条 trace，或者利用 Honeycomb 的分析特性。
 
-{{< figure src="/images/posts/grafana/735-introducing-the-honeycomb-plugin-for-grafana/01-panel-and-drilldown.svg" caption="插件把两件事分开：看板上的聚合数据通过 Query Data API 回到 Grafana，点开数据点则带着查询上下文跳到 Honeycomb 界面看明细。" >}}
+![插件把两件事分开：看板上的聚合数据通过 Query Data API 回到 Grafana，点开数据点则带着查询上下文跳到 Honeycomb 界面看明细。](/images/posts/grafana/735-introducing-the-honeycomb-plugin-for-grafana/01-panel-and-drilldown.svg)
 
 > 💡 **译注**：为什么插件不干脆把所有 trace 都拉进 Grafana 显示？因为 Honeycomb 的价值恰恰建立在「数据留在原处、按需下钻」上——高基数数据的存储和检索成本很高，把明细全量搬进 Grafana 既不经济，也会丢掉 Honeycomb 那套分析能力（例如 BubbleUp 需要在它的数据模型里做差异比较）。所以插件走的是一条分工路线：聚合值进 Grafana，明细留在 Honeycomb，用链接衔接。理解这一点，就不会误以为装完插件就等于「Honeycomb 变成 Grafana 的又一个数据源」。
 
@@ -50,9 +50,9 @@
 
 ## 了解更多
 
-想进一步了解 Grafana 的 Honeycomb 插件，请参考 [Honeycomb 解决方案页面](/solutions/honeycomb/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Honeycomb&pg=blog&plcmt=body-txt)。你也可以[观看这个演示，了解如何用 Grafana 插件统一你的数据](/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana 的 Honeycomb 插件，请参考 [Honeycomb 解决方案页面](https://grafana.com/solutions/honeycomb/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Honeycomb&pg=blog&plcmt=body-txt)。你也可以[观看这个演示，了解如何用 Grafana 插件统一你的数据](https://grafana.com/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Honeycomb)，包含不限量的指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Honeycomb)，包含不限量的指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

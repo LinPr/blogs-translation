@@ -104,7 +104,7 @@ UNION ALL
 
 有了这个方案，物化视图的刷新频率就决定了查询被执行得有多频繁，默认保证它最多每 60 秒跑一次。这同时还能防止某个行为异常或配置错误的 agent 给服务施加查询压力、白白占用计算资源。
 
-{{< figure src="/images/posts/clickhouse/blog-0242-clickhouse-cloud-now-supports-prometheus-monitoring/01-flow.svg" caption="指标采集链路：分散在 system 表里的指标由 Refreshable Materialized View 每分钟聚合一次写入 Memory 表，Cloud API 端点只读这张小表，因此抓取频率再高也不会压到实例。" >}}
+![指标采集链路：分散在 system 表里的指标由 Refreshable Materialized View 每分钟聚合一次写入 Memory 表，Cloud API 端点只读这张小表，因此抓取频率再高也不会压到实例。](/images/posts/clickhouse/blog-0242-clickhouse-cloud-now-supports-prometheus-monitoring/01-flow.svg)
 
 ## 使用该端点
 

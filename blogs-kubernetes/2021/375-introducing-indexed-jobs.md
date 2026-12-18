@@ -21,7 +21,7 @@
 
 ---
 
-一旦你把一个非并行的 [Job](/docs/concepts/workloads/controllers/job/) 容器化，让它在 Kubernetes 上跑起来是相当容易的，二进制都不需要改。但在跑并行分布式 Job 的多数场景里，你得另外搭一套系统，把工作划分给各个 worker。比如你可以架一个任务队列，[给每个 Pod 分配一个工作项](/docs/tasks/job/coarse-parallel-processing-work-queue/)，或者[持续给每个 Pod 分配多个工作项，直到队列被取空](/docs/tasks/job/fine-parallel-processing-work-queue/)。
+一旦你把一个非并行的 [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) 容器化，让它在 Kubernetes 上跑起来是相当容易的，二进制都不需要改。但在跑并行分布式 Job 的多数场景里，你得另外搭一套系统，把工作划分给各个 worker。比如你可以架一个任务队列，[给每个 Pod 分配一个工作项](https://kubernetes.io/docs/tasks/job/coarse-parallel-processing-work-queue/)，或者[持续给每个 Pod 分配多个工作项，直到队列被取空](https://kubernetes.io/docs/tasks/job/fine-parallel-processing-work-queue/)。
 
 Kubernetes 1.21 引入了一个新字段来控制 Job 的**完成模式**（completion mode）。这是一个配置项，让你控制 Pod 的完成情况如何影响 Job 的整体进度，目前有两个取值：
 
@@ -32,8 +32,7 @@ Kubernetes 1.21 引入了一个新字段来控制 Job 的**完成模式**（comp
 
 下图对比两种做法：
 
-{{< figure src="/images/posts/kubernetes/375-introducing-indexed-jobs/01-queue-vs-indexed.svg"
-    caption="任务队列模式需要在集群外维护一个队列服务、由 worker 竞争取任务；Indexed Job 由控制面把索引直接注入 Pod，分片在启动前就已确定。" >}}
+![任务队列模式需要在集群外维护一个队列服务、由 worker 竞争取任务；Indexed Job 由控制面把索引直接注入 Pod，分片在启动前就已确定。](/images/posts/kubernetes/375-introducing-indexed-jobs/01-queue-vs-indexed.svg)
 
 > 💡 **译注**：为什么索引非要是「静态分配」的？因为很多数据处理框架——尤其是需要 shuffle、需要 worker 之间互相通信的——要求每个 worker 在启动那一刻就知道自己的身份（我是第几号分片），而不是启动后再去队列里抢一个任务号。队列模式把「身份」变成运行时的不确定值，Indexed Job 把它变回声明式字段，这才是能省掉一整套协调系统的根本原因。
 
@@ -62,11 +61,11 @@ spec:
         name: 'sample-load'
 ```
 
-注意，完成模式在 1.21 中是 alpha 特性。要在集群里使用它，请确保在 [API server](/docs/reference/command-line-tools-reference/kube-apiserver/) 和 [controller manager](/docs/reference/command-line-tools-reference/kube-controller-manager/) 上开启了 `IndexedJob` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)。
+注意，完成模式在 1.21 中是 alpha 特性。要在集群里使用它，请确保在 [API server](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/) 和 [controller manager](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/) 上开启了 `IndexedJob` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
-运行这个例子时，你会看到创建出的三个 Pod 各自拿到不同的完成索引。为了方便用户，控制面会设置 `JOB_COMPLETION_INDEX` 环境变量，但你也可以选择[自己设置](/docs/tasks/inject-data-application/environment-variable-expose-pod-information/)，或者[把索引暴露成文件](/docs/tasks/inject-data-application/downward-api-volume-expose-pod-information/)。
+运行这个例子时，你会看到创建出的三个 Pod 各自拿到不同的完成索引。为了方便用户，控制面会设置 `JOB_COMPLETION_INDEX` 环境变量，但你也可以选择[自己设置](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/)，或者[把索引暴露成文件](https://kubernetes.io/docs/tasks/inject-data-application/downward-api-volume-expose-pod-information/)。
 
-分步指南和更多示例见 [Indexed Job for parallel processing with static work assignment](/docs/tasks/job/indexed-parallel-processing-static/)。
+分步指南和更多示例见 [Indexed Job for parallel processing with static work assignment](https://kubernetes.io/docs/tasks/job/indexed-parallel-processing-static/)。
 
 ## 未来计划
 

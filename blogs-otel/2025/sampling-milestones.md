@@ -68,7 +68,7 @@ OpenTelemetry 的 `TraceIdRatioBased` 概率 sampler 从一开始就打算保持
 
 OpenTelemetry 带着这个更大的问题求助于 W3C Trace Context 工作组。我们能否——包括 OpenTelemetry 和非 OpenTelemetry 追踪系统——就 TraceID 有多少位是随机的达成一致？
 
-[W3C TraceContext Level 2][TRACECONTEXT2] 规范（目前为[候选推荐草案](https://www.w3.org/standards/types/#x4-2-1-candidate-recommendation-draft)）通过新的 [`Random` Trace Flag 值](https://www.w3.org/TR/trace-context-2/#random-trace-id-flag)回答了这个问题。有了这个 flag，新 W3C 规范要求 TraceID 的最低 56 位“充分”随机。这意味着，例如，当我们[将 TraceID 表示为 32 个十六进制数字](/docs/specs/otel/trace/api/#retrieving-the-traceid-and-spanid)时，最后、最右边的 14 位数字是随机的。以 16 字节表示时，最后、最右边的 7 字节是随机的。
+[W3C TraceContext Level 2][TRACECONTEXT2] 规范（目前为[候选推荐草案](https://www.w3.org/standards/types/#x4-2-1-candidate-recommendation-draft)）通过新的 [`Random` Trace Flag 值](https://www.w3.org/TR/trace-context-2/#random-trace-id-flag)回答了这个问题。有了这个 flag，新 W3C 规范要求 TraceID 的最低 56 位“充分”随机。这意味着，例如，当我们[将 TraceID 表示为 32 个十六进制数字](https://opentelemetry.io/docs/specs/otel/trace/api/#retrieving-the-traceid-and-spanid)时，最后、最右边的 14 位数字是随机的。以 16 字节表示时，最后、最右边的 7 字节是随机的。
 
 [TRACECONTEXT2]: https://www.w3.org/TR/trace-context-2
 
@@ -87,7 +87,7 @@ OpenTelemetry 正在采用 W3C TraceContext Level 2 草案推荐作为一致采�
 - 自适应采样
 - 一致多阶段采样
 
-下面总结我们设计的关键要点，好奇的读者可参阅[完整规范](/docs/specs/otel/trace/tracestate-probability-sampling/)。
+下面总结我们设计的关键要点，好奇的读者可参阅[完整规范](https://opentelemetry.io/docs/specs/otel/trace/tracestate-probability-sampling/)。
 
 已知位数后，需要规定的内容并不多。不过，我们希望方案能够：
 
@@ -150,9 +150,9 @@ tracestate: ot=rv:abcdef01234567
 
 以下是我们的主要规范文档：
 
-- [Trace Probability Sampling](/docs/specs/otel/trace/tracestate-probability-sampling/)
-- [Trace SDK Samplers](/docs/specs/otel/trace/sdk/#sampler)
-- [TraceID Randomness](/docs/specs/otel/trace/sdk/#traceid-randomness)
+- [Trace Probability Sampling](https://opentelemetry.io/docs/specs/otel/trace/tracestate-probability-sampling/)
+- [Trace SDK Samplers](https://opentelemetry.io/docs/specs/otel/trace/sdk/#sampler)
+- [TraceID Randomness](https://opentelemetry.io/docs/specs/otel/trace/sdk/#traceid-randomness)
 
 ---
 

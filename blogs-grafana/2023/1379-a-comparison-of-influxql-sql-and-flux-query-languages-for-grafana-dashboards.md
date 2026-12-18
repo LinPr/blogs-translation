@@ -17,7 +17,7 @@
 
 ## 导读
 
-*Grant Pinkos 在密歇根州底特律附近经营两家企业。他热爱工业 IoT、Industry 4.0、吉他独奏和博美犬，拥有工程学学士学位与 MBA。Grant 是* *[Grafana Champion](/community/champions/?pg=blog&plcmt=body-txt)* *，在社区讨论中* *[非常活跃](https://community.grafana.com/u/grant2/summary?pg=blog&plcmt=body-txt)* *。他也曾在* *[GrafanaCON](/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=body-txt)* *上演讲，并撰写过* *[一篇教程](/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)**。*（全文分 3 个小节展开。）
+*Grant Pinkos 在密歇根州底特律附近经营两家企业。他热爱工业 IoT、Industry 4.0、吉他独奏和博美犬，拥有工程学学士学位与 MBA。Grant 是* *[Grafana Champion](https://grafana.com/community/champions/?pg=blog&plcmt=body-txt)* *，在社区讨论中* *[非常活跃](https://community.grafana.com/u/grant2/summary?pg=blog&plcmt=body-txt)* *。他也曾在* *[GrafanaCON](https://grafana.com/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=body-txt)* *上演讲，并撰写过* *[一篇教程](https://grafana.com/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)**。*（全文分 3 个小节展开。）
 
 ---
 
@@ -28,7 +28,7 @@ InfluxDB 与 Grafana 组合在一起，是数据管理与可视化方面的强�
 不过在开始之前，把数据存在 InfluxDB 里的 Grafana 用户需要从三种可能的查询语言中选择一种：
 
 - **InfluxQL**：这是一种类 SQL 的查询语言，用于与 InfluxDB 交互。它刻意让来自其他 SQL 或类 SQL 环境的人感到熟悉，同时也针对时序数据的存储与分析提供了专门特性。
-- **SQL**：随着 [InfluxDB 3.0](https://www.influxdata.com/products/influxdb-overview/) 的发布，InfluxData（InfluxDB 背后的公司）推出了一个[名为 FlightSQL 的新 Grafana 插件](/grafana/plugins/influxdata-flightsql-datasource/?pg=blog&plcmt=body-txt)。这个插件通过让查询走 FlightSQL API，使你能够用 SQL 查询并可视化数据。未来，Grafana 将原生[支持基于 SQL 的查询](https://github.com/grafana/grafana/issues/72169) InfluxDB，从而轻松连接 InfluxDB 3.0 系统并简化查询编辑流程。
+- **SQL**：随着 [InfluxDB 3.0](https://www.influxdata.com/products/influxdb-overview/) 的发布，InfluxData（InfluxDB 背后的公司）推出了一个[名为 FlightSQL 的新 Grafana 插件](https://grafana.com/grafana/plugins/influxdata-flightsql-datasource/?pg=blog&plcmt=body-txt)。这个插件通过让查询走 FlightSQL API，使你能够用 SQL 查询并可视化数据。未来，Grafana 将原生[支持基于 SQL 的查询](https://github.com/grafana/grafana/issues/72169) InfluxDB，从而轻松连接 InfluxDB 3.0 系统并简化查询编辑流程。
 - **Flux**：这是一种开源函数式数据脚本语言，用于对数据进行查询、分析与响应。Flux 在标准库中提供了近 400 个函数，可检索、转换、处理并输出数据。
 
 本文会梳理在这三种查询语言之间做选择时的首要考虑点，然后展示一些用这些语言创建的 Grafana dashboard 示例。
@@ -86,7 +86,7 @@ Flux
 - 多种可视化，包括 time series、柱状图、饼图、stat panel 和表格。
 - 常用函数，包括按日/周/月聚合，以及创建一个展示 top 事件及其发生日期的列表。
 - 模板变量的使用 —— 根据选中的值动态改变 panel。
-- Grafana [transformations](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)，用于整理从查询得到的数据并使其更直观。
+- Grafana [transformations](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)，用于整理从查询得到的数据并使其更直观。
 
 这些 dashboard 使用美国本土 48 州的电力数据，由 [eia.gov](https://www.eia.gov/electricity/gridmonitor/dashboard/electric_overview/US48/US48) 每小时发布。这包括 13 个独立地理区域的逐小时用电需求、发电量与交换电量数据，其中发电数据还进一步细分为 8 种不同的燃料类型，例如太阳能、风能或水电。
 
@@ -130,7 +130,7 @@ Flux
 
 在可观测性领域，InfluxDB 与 Grafana 是强大的组合 —— 无论你选择哪种查询语言。
 
-想进一步了解如何把 Grafana 与 InfluxDB 一起使用，可以看 Grafana Labs 的[技术文档](/docs/grafana/latest/datasources/influxdb/?pg=blog&plcmt=body-txt)，以及这份分步[入门指南](/docs/grafana/latest/getting-started/get-started-grafana-influxdb/?pg=blog&plcmt=body-txt)。此外，你还可以跟着[这篇教程](/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)学习如何用 InfluxDB 和 Flux 查询语言创建 Grafana 告警。
+想进一步了解如何把 Grafana 与 InfluxDB 一起使用，可以看 Grafana Labs 的[技术文档](https://grafana.com/docs/grafana/latest/datasources/influxdb/?pg=blog&plcmt=body-txt)，以及这份分步[入门指南](https://grafana.com/docs/grafana/latest/getting-started/get-started-grafana-influxdb/?pg=blog&plcmt=body-txt)。此外，你还可以跟着[这篇教程](https://grafana.com/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)学习如何用 InfluxDB 和 Flux 查询语言创建 Grafana 告警。
 
 下图把同一份「取 Florida 与 New York 逐小时用电需求」的意图，在三种查询语言下的写法并列摆出来：
 

@@ -26,7 +26,7 @@ GA 的是 kubelet 里的那个「中间人」，不是 API——这是本文最�
 
 在 kubelet 内部，Device Manager 通过 Unix socket 上的 gRPC 与设备插件通信。Device Manager 与设备插件都同时扮演 gRPC server 与 client 的角色，分别提供与连接各自暴露的 gRPC 服务。设备插件提供的 gRPC 服务由 kubelet 连接，用于设备发现、上报（作为 extended resource）与分配。而 Device Manager 连接的则是 kubelet 提供的 `Registration` gRPC 服务，以此向 kubelet 注册自己。
 
-一个 Pod 如何申请由设备插件暴露给集群的设备，请参阅文档中的[示例](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#example-pod)。
+一个 Pod 如何申请由设备插件暴露给集群的设备，请参阅文档中的[示例](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#example-pod)。
 
 以下是一些设备插件的示例实现：
 
@@ -58,8 +58,7 @@ GA 的是 kubelet 里的那个「中间人」，不是 API——这是本文最�
 
 下图展示 kubelet 内 Device Manager 与设备插件之间的交互：
 
-{{< figure src="/images/posts/kubernetes/478-devicemanager-ga/01-device-plugin-arch.svg"
-    caption="Device Manager 与设备插件的 gRPC 交互：插件作为 server 提供 ListAndWatch 与 Allocate，kubelet 作为 client 调用；而注册方向相反，由插件连接 kubelet 暴露的 Registration 服务。图中下方是注册阶段声明的三个可选端点。" >}}
+![Device Manager 与设备插件的 gRPC 交互：插件作为 server 提供 ListAndWatch 与 Allocate，kubelet 作为 client 调用；而注册方向相反，由插件连接 kubelet 暴露的 Registration 服务。图中下方是注册阶段声明的三个可选端点。](/images/posts/kubernetes/478-devicemanager-ga/01-device-plugin-arch.svg)
 
 ### 设备插件注册流程语义的变化
 
@@ -69,7 +68,7 @@ GA 的是 kubelet 里的那个「中间人」，不是 API——这是本文最�
 
 ### 动态资源分配
 
-在 Kubernetes 1.26 中，受 Kubernetes 处理[持久卷](/docs/concepts/storage/persistent-volumes/)方式的启发，引入了[动态资源分配](/docs/concepts/resource-management/dynamic-resource-allocation/)，以满足那些资源需求更复杂的设备，例如：
+在 Kubernetes 1.26 中，受 Kubernetes 处理[持久卷](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)方式的启发，引入了[动态资源分配](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)，以满足那些资源需求更复杂的设备，例如：
 
 1. 把设备初始化与分配从 Pod 生命周期中解耦。
 2. 支持在容器与 Pod 之间动态共享设备。

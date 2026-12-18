@@ -24,7 +24,7 @@
 
 能帮到他的产品，要么对业余园艺爱好者来说太贵，要么需要特殊的网络连接，于是 Mann 决定自己去了解 IoT，并搭一套自己的方案。不到一年，他就有了自己的「garden bot」，上面挂着一堆环境传感器。再配上一台无人机，即使人不在，他也能照料菜园。
 
-这个私人项目很快长成了 [AgriTech](https://www.smartgrowagritech.com/)——Mann 在弗吉尼亚创办的农业科技咨询公司。公司用传感器数据分析、AI、IoT 和 [Grafana](/oss/?pg=blog&plcmt=body-txt) 帮农户改善作物健康、把产量（以及随之而来的利润）最大化、降低成本，并抵消碳排放。
+这个私人项目很快长成了 [AgriTech](https://www.smartgrowagritech.com/)——Mann 在弗吉尼亚创办的农业科技咨询公司。公司用传感器数据分析、AI、IoT 和 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 帮农户改善作物健康、把产量（以及随之而来的利润）最大化、降低成本，并抵消碳排放。
 
 如今，AgriTech 与 [Pure Shenandoah](https://pureshenandoah.com/) 建立了紧密合作，后者是弗吉尼亚最大的工业大麻纤维种植者之一。与更广为人知的开花型大麻植株不同，工业大麻不是供人食用的。它的原纤维可以加工成建筑材料（hemp-crete，大麻混凝土！）、编织布料、卫生纸等等。工业大麻的种植曾被禁止多年，Mann 说，他们用 Grafana 监控的数据，让农户得以把关于最佳种植实践的知识重新拿回来。
 
@@ -32,14 +32,13 @@
 
 ## 开发的种子
 
-为了搭建自己的监控方案，Mann 从一块 Raspberry Pi 和基于 Python 的 Home Assistant OS 起步，然后开始把 [Grafana](/oss/?pg=blog&plcmt=body-txt) 插件以本地容器的形式跑在这台 Raspberry Pi 服务器上。他装了一台 Tempest 气象站来监控温度等数据，并利用 Tempest 的 API 把数据直接送进 InfluxDB，再从那里直接进 Grafana。
+为了搭建自己的监控方案，Mann 从一块 Raspberry Pi 和基于 Python 的 Home Assistant OS 起步，然后开始把 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 插件以本地容器的形式跑在这台 Raspberry Pi 服务器上。他装了一台 Tempest 气象站来监控温度等数据，并利用 Tempest 的 API 把数据直接送进 InfluxDB，再从那里直接进 Grafana。
 
 Mann 的目标是理想情况下每 60 秒有约 70 个环境数据点进来，他们还会深挖土壤 pH 值和紫外线暴露这类细节。
 
 下图的数据通路概括了这套采集链路：
 
-{{< figure src="/images/posts/grafana/900-how-agritech-used-iot-and-grafana-to-help-industrial-hemp-farmers-hit-a-new-production-high/01-data-path.svg"
-    caption="AgriTech 的采集链路：Tempest 气象站与各类环境传感器把读数通过 Tempest API 写入 InfluxDB，同一台 Raspberry Pi 上的 Grafana 容器直接查询 InfluxDB 出图并触发告警。" >}}
+![AgriTech 的采集链路：Tempest 气象站与各类环境传感器把读数通过 Tempest API 写入 InfluxDB，同一台 Raspberry Pi 上的 Grafana 容器直接查询 InfluxDB 出图并触发告警。](/images/posts/grafana/900-how-agritech-used-iot-and-grafana-to-help-industrial-hemp-farmers-hit-a-new-production-high/01-data-path.svg)
 
 原文展示的那张仪表盘，给出了 Pure Shenandoah 一座温室 90 天数据点的快照，可视化温度与湿度传感器、降雨、风速等指标。
 
@@ -55,7 +54,7 @@ Mann 为 Pure Shenandoah 搭建的管理系统自带一个应用，内含多张�
 
 Mann 相信 AgriTech 能帮助创造就业、支持农户、让社区更富足。「我真的很想尽我所能，让人们了解工业大麻的好处，以及技术如何在农业领域被用于正道。」他说。
 
-*想进一步了解 AgriTech 如何使用 Grafana，请阅读他们的[完整成功案例](/success/agritech/?pg=blog&plcmt=body-txt)。*
+*想进一步了解 AgriTech 如何使用 Grafana，请阅读他们的[完整成功案例](https://grafana.com/success/agritech/?pg=blog&plcmt=body-txt)。*
 
 ---
 

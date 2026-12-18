@@ -82,8 +82,7 @@ Grafana 里有四块开箱即用的看板：
 
 在我的例子里，我能看到示例应用发往 Redis 的全部网络流量，包括请求数。
 
-{{< figure src="/images/posts/cncf/133-automate-service-mesh-observability-with-kuma/01-metrics.svg"
-    caption="Traffic Metrics 链路：Mesh 打开 metrics 后端后，Prometheus 自动发现每个数据面的侧车并抓取 /metrics，Grafana 只负责查询展示。" >}}
+![Traffic Metrics 链路：Mesh 打开 metrics 后端后，Prometheus 自动发现每个数据面的侧车并抓取 /metrics，Grafana 只负责查询展示。](/images/posts/cncf/133-automate-service-mesh-observability-with-kuma/01-metrics.svg)
 
 我也可以查看控制面自身的指标，判断控制面的整体性能。随着服务网格规模扩大，这些信息会很有用：它能帮你判断控制面是否正处于瓶颈状态。
 
@@ -179,8 +178,7 @@ kubectl apply -f -
 
 现在你应该能可视化 span 和耗时。你也可以把数据推给任何提供 service map 的系统。下面这张截图展示了 Jaeger 提供的基础 service map。
 
-{{< figure src="/images/posts/cncf/133-automate-service-mesh-observability-with-kuma/02-tracing.svg"
-    caption="Traffic Trace 链路：TrafficTrace 按 kuma.io/service 选中数据面后，Envoy sidecar 以 Zipkin v2 格式把 span 推到 jaeger-collector，再由 Jaeger UI 查询展示。" >}}
+![Traffic Trace 链路：TrafficTrace 按 kuma.io/service 选中数据面后，Envoy sidecar 以 Zipkin v2 格式把 span 推到 jaeger-collector，再由 Jaeger UI 查询展示。](/images/posts/cncf/133-automate-service-mesh-observability-with-kuma/02-tracing.svg)
 
 ## 用 Kuma 自动化服务网格可观测性
 

@@ -69,8 +69,7 @@
 
 下图把这四个角色放在一起，标出策略与属性数据各自从哪里流进来：
 
-{{< figure src="/images/posts/cncf/585-its-time-for-authorization-standards-authzen/01-authz-roles.svg"
-    caption="XACML 术语定义了授权系统的四个角色：PEP 拦截访问并请求决策，PDP 结合策略与属性算出决策，PAP 下发策略，PIP 提供用户/资源/环境属性。AuthZEN 要做的是给这三条交互线各自定义协议。" >}}
+![XACML 术语定义了授权系统的四个角色：PEP 拦截访问并请求决策，PDP 结合策略与属性算出决策，PAP 下发策略，PIP 提供用户/资源/环境属性。AuthZEN 要做的是给这三条交互线各自定义协议。](/images/posts/cncf/585-its-time-for-authorization-standards-authzen/01-authz-roles.svg)
 
 ### 协议与消息交换模式
 

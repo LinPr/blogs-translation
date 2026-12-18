@@ -41,14 +41,13 @@ Kubernetes 会在字段上提供某些注解，而这些注解在 OpenAPI v2 中
 
 下图对比了两代标准在表达能力上的差距：
 
-{{< figure src="/images/posts/kubernetes/505-openapi-v3-field-validation-ga/01-compare.svg"
-    caption="v2 丢掉了 default 与默认值语义，也表达不了 oneOf / anyOf / not，因此 CRD 的结构化 schema 必然有损；v3 把这些能力补齐，客户端与服务端终于看到同一份 schema。" >}}
+![v2 丢掉了 default 与默认值语义，也表达不了 oneOf / anyOf / not，因此 CRD 的结构化 schema 必然有损；v3 把这些能力补齐，客户端与服务端终于看到同一份 schema。](/images/posts/kubernetes/505-openapi-v3-field-validation-ga/01-compare.svg)
 
 > 💡 **译注**：为什么「无损表达」这件事比听起来重要得多？因为校验是一份 schema 的**消费方**。只要 OpenAPI v2 丢掉了 `default`，客户端就无法区分「用户没写这个字段」和「用户写的就是默认值」；只要 v2 表达不了 `oneOf`，客户端就只能对所有分支都放行。这不是精度问题，而是方向问题：漏掉的信息会让校验器倾向于放过，而放过恰恰是 `replica: 1000` 那类事故的成因。v3 的 `default` + `oneOf` 让 apiserver 能明确说出「这个字段必须是这两个形状之一，缺省时取此值」。
 
 ### 我要怎么用它？
 
-OpenAPI v3 的根发现端点位于 Kubernetes API server 的 `/openapi/v3`。OpenAPI v3 文档按 group-version 分组，以减少传输的数据量，各个文档可以分别在 `/openapi/v3/apis/<group>/<version>` 访问，而 `/openapi/v3/api/v1` 表示传统的 group version。关于该端点的更多信息，请参阅 [Kubernetes API Documentation](/docs/concepts/overview/kubernetes-api/)。
+OpenAPI v3 的根发现端点位于 Kubernetes API server 的 `/openapi/v3`。OpenAPI v3 文档按 group-version 分组，以减少传输的数据量，各个文档可以分别在 `/openapi/v3/apis/<group>/<version>` 访问，而 `/openapi/v3/api/v1` 表示传统的 group version。关于该端点的更多信息，请参阅 [Kubernetes API Documentation](https://kubernetes.io/docs/concepts/overview/kubernetes-api/)。
 
 许多 OpenAPI 的消费方已经更新为使用 v3，包括 kubectl 的全部功能以及 server side apply。[client-go](https://github.com/kubernetes/client-go/blob/release-1.27/openapi3/root.go) 中提供了 OpenAPI v3 的 Golang 客户端。
 
@@ -64,10 +63,9 @@ OpenAPI v3 的根发现端点位于 Kubernetes API server 的 `/openapi/v3`。Op
 
 下图展示了三种模式在「发现问题时怎么办」上的区别：
 
-{{< figure src="/images/posts/kubernetes/505-openapi-v3-field-validation-ga/02-modes.svg"
-    caption="同一份校验逻辑，三种失败处理方式：Strict 直接拒绝请求，Warn 只记一条警告，Ignore 完全不校验。默认值是 Warn，这正是升级期不打断存量请求的关键。" >}}
+![同一份校验逻辑，三种失败处理方式：Strict 直接拒绝请求，Warn 只记一条警告，Ignore 完全不校验。默认值是 Warn，这正是升级期不打断存量请求的关键。](/images/posts/kubernetes/505-openapi-v3-field-validation-ga/02-modes.svg)
 
-在客户端校验时代，我们不得不格外宽松，因为 OpenAPI v2 里缺少某些字段，而我们不想拒绝可能合法的对象。这些问题在服务端校验中都已修复。更多文档见[这里](/docs/reference/using-api/api-concepts/#field-validation)。
+在客户端校验时代，我们不得不格外宽松，因为 OpenAPI v2 里缺少某些字段，而我们不想拒绝可能合法的对象。这些问题在服务端校验中都已修复。更多文档见[这里](https://kubernetes.io/docs/reference/using-api/api-concepts/#field-validation)。
 
 > 💡 **译注**：`Warn` 作为默认值是一个刻意的迁移设计。如果默认 `Strict`，那些在 YAML 里多写了几个废弃字段的存量清单会在升级到 1.27 后突然被拒绝，这会变成一次大面积停服事件。`Warn` 的效果是：请求照常成功，但 apiserver 在响应里回一条 warning——你可以先在预发和生产观察一段时间，确认没有大面积误报，再逐步把调用方切到 `Strict`。而 `kubectl` 直接上 `Strict` 是合理的，因为交互式操作的人能立刻看到错误并修正。
 
@@ -75,7 +73,7 @@ OpenAPI v3 的根发现端点位于 Kubernetes API server 的 `/openapi/v3`。Op
 
 随着服务端字段校验与 OpenAPI v3 作为 GA 发布，我们提供了对 Kubernetes 资源更准确的表示。推荐使用服务端字段校验而非客户端校验；不过有了 OpenAPI v3，客户端也可以自由实现自己的校验（也就是「左移」），我们保证 OpenAPI 发布的是完整无损的 schema。
 
-一些已有的工作会进一步改进通过 OpenAPI 可获得的信息，包括 [CEL 校验与准入](/docs/reference/using-api/cel/)，以及内置类型上的 OpenAPI 注解。
+一些已有的工作会进一步改进通过 OpenAPI 可获得的信息，包括 [CEL 校验与准入](https://kubernetes.io/docs/reference/using-api/cel/)，以及内置类型上的 OpenAPI 注解。
 
 利用 OpenAPI v3 中的类型信息，还可以构建许多用于编写与转换资源的其他工具。
 

@@ -26,20 +26,20 @@
 
 本文概述如何设计你的产品，让用户在需要时可以把 logs、traces 和 metrics 导出到 OTel 后端。
 
-![通过 OTLP 标准启用遥测导出，让用户在自己选择的平台上拥有并分析自己的数据。](cover.png)
+![通过 OTLP 标准启用遥测导出，让用户在自己选择的平台上拥有并分析自己的数据。](<https://opentelemetry.io/blog/2026/otel-native-by-design/cover.png)
 
 ## 四种可观测性信号
 
-OpenTelemetry 定义了四种信号类型，它们都通过标准的 [OpenTelemetry Protocol（OTLP）](/docs/specs/otlp/) 传输：
+OpenTelemetry 定义了四种信号类型，它们都通过标准的 [OpenTelemetry Protocol（OTLP）](https://opentelemetry.io/docs/specs/otlp/) 传输：
 
-- **[Logs](/docs/concepts/signals/logs/)：** 事件记录、请求/访问日志，以及带时间戳和元数据的应用日志。
-- **[Traces](/docs/concepts/signals/traces/)：** 分布式 trace 与 span，让用户看到跨服务的请求流转，并将其与日志关联起来。
-- **[Metrics](/docs/concepts/signals/metrics/)：** Counter、gauge 和 histogram（例如请求速率、延迟、错误率）。
-- **[Profiles](/docs/concepts/signals/profiles/)：** 采样剖析数据，展示应用在执行过程中把资源消耗在哪些地方。
+- **[Logs](https://opentelemetry.io/docs/concepts/signals/logs/)：** 事件记录、请求/访问日志，以及带时间戳和元数据的应用日志。
+- **[Traces](https://opentelemetry.io/docs/concepts/signals/traces/)：** 分布式 trace 与 span，让用户看到跨服务的请求流转，并将其与日志关联起来。
+- **[Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/)：** Counter、gauge 和 histogram（例如请求速率、延迟、错误率）。
+- **[Profiles](https://opentelemetry.io/docs/concepts/signals/profiles/)：** 采样剖析数据，展示应用在执行过程中把资源消耗在哪些地方。
 
 > [!NOTE] Profiles 处于 public alpha
 >
-> Profiles 已于 2026 年 3 月 26 日进入 [public alpha](/blog/2026/profiles-alpha/)。作为一种信号，OpenTelemetry 希望 profiles 能与当前三大可观测性信号并列，通过捕获整个代码库中的资源使用模式，帮助用户排查生产事故。
+> Profiles 已于 2026 年 3 月 26 日进入 [public alpha](https://opentelemetry.io/blog/2026/profiles-alpha/)。作为一种信号，OpenTelemetry 希望 profiles 能与当前三大可观测性信号并列，通过捕获整个代码库中的资源使用模式，帮助用户排查生产事故。
 >
 > 尽管本文只聚焦 logs、traces 和 metrics，我们也很期待看到 profiles 如何成形，以及社区如何在各自的可观测性系统中使用它。
 
@@ -51,10 +51,10 @@ OpenTelemetry 定义了四种信号类型，它们都通过标准的 [OpenTeleme
 
 一个扎实的导出方案，对你支持的每种信号都应有几个清晰属性：
 
-- **厂商中立：** 用户可以指向任意兼容 OTel 的端点——一个 [Collector 实例](/docs/collector/)，或[众多直接支持 OTLP 的后端](/ecosystem/vendors/)之一——而不必为每家单独开发集成。
-- **无需深度定制开发：** 外部平台（或用户自己的工具链）可以用标准 [OTel SDK](/docs/languages/) 和 OTLP 协议接入，而不是专有 API。
+- **厂商中立：** 用户可以指向任意兼容 OTel 的端点——一个 [Collector 实例](https://opentelemetry.io/docs/collector/)，或[众多直接支持 OTLP 的后端](https://opentelemetry.io/ecosystem/vendors/)之一——而不必为每家单独开发集成。
+- **无需深度定制开发：** 外部平台（或用户自己的工具链）可以用标准 [OTel SDK](https://opentelemetry.io/docs/languages/) 和 OTLP 协议接入，而不是专有 API。
 - **保留丰富上下文：** 导出的数据应包含元数据、时间戳，以及在可得情况下的 trace/span 关联（例如把日志记录链接到 trace ID），这样用户在自己的后端里调试和分析时不会丢失上下文。
-- **支持 Semantic Conventions：** 遵循[语义约定](/docs/specs/semconv/)，可以确保遥测数据保持标准化，任何兼容后端都能轻易解读。它也降低了终端用户理解软件系统行为的认知负担——无论该系统是第一方还是第三方。
+- **支持 Semantic Conventions：** 遵循[语义约定](https://opentelemetry.io/docs/specs/semconv/)，可以确保遥测数据保持标准化，任何兼容后端都能轻易解读。它也降低了终端用户理解软件系统行为的认知负担——无论该系统是第一方还是第三方。
 
 如果你针对所发出的信号遵循了这些原则，你的设计就与当代平台对待可观测性导出的思路是一致的。
 
@@ -68,9 +68,9 @@ OpenTelemetry 定义了四种信号类型，它们都通过标准的 [OpenTeleme
 
 你的产品是一个应用或系统（例如身份服务器、service mesh、数据库），客户在**他们自己的**环境（他们的数据中心、他们的云、他们的 Kubernetes 集群）里安装并运行它。
 
-在这种情况下，你**用 OpenTelemetry 为产品做插桩**。当客户配置好 endpoint（例如通过[环境变量](/docs/specs/otel/configuration/sdk-environment-variables/)或配置文件）后，你的应用就从他们正在运行的进程里导出遥测。
+在这种情况下，你**用 OpenTelemetry 为产品做插桩**。当客户配置好 endpoint（例如通过[环境变量](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/)或配置文件）后，你的应用就从他们正在运行的进程里导出遥测。
 
-由于 OpenTelemetry 提供了[如此标准的配置选项](/docs/specs/otel/configuration/)，用户可以预期获得与他们已经用过的其他 OTel 插桩系统一致的配置体验。
+由于 OpenTelemetry 提供了[如此标准的配置选项](https://opentelemetry.io/docs/specs/otel/configuration/)，用户可以预期获得与他们已经用过的其他 OTel 插桩系统一致的配置体验。
 
 导出发生在客户的环境中；二进制和目的地都由他们掌控。_示例：Keycloak、Kuma。_
 
@@ -111,7 +111,7 @@ OpenTelemetry 定义了四种信号类型，它们都通过标准的 [OpenTeleme
 
 ## 别人是怎么做的
 
-本文聚焦四个集成——Kuma、Keycloak、Cloudflare 和 Heroku——作为上述两种语境下的代表性示例，但它们远非仅有的已通过 OTLP 原生导出遥测的产品。[OpenTelemetry Integrations](/ecosystem/integrations/) 页面列出了提供原生插桩或一等公民插件（first-class plugin）的库与服务。
+本文聚焦四个集成——Kuma、Keycloak、Cloudflare 和 Heroku——作为上述两种语境下的代表性示例，但它们远非仅有的已通过 OTLP 原生导出遥测的产品。[OpenTelemetry Integrations](https://opentelemetry.io/ecosystem/integrations/) 页面列出了提供原生插桩或一等公民插件（first-class plugin）的库与服务。
 
 下面介绍这四者如何处理**全部三种信号**（或其子集），以及你可以从中学到什么。
 
@@ -322,11 +322,11 @@ _但不要止步于此！_
 
 在底层，你有两个主要选项：在各服务中直接使用 OpenTelemetry SDK 发出数据，或运行一个内部 OTel Collector，汇总系统遥测后再导出到用户的 endpoint。
 
-坚持使用标准的 OpenTelemetry 环境变量（例如 [`OTEL_EXPORTER_OTLP_ENDPOINT`](/docs/languages/sdk-configuration/otlp-exporter/#otel_exporter_otlp_endpoint)），可以让底层管道可靠、易文档化、易推理。
+坚持使用标准的 OpenTelemetry 环境变量（例如 [`OTEL_EXPORTER_OTLP_ENDPOINT`](https://opentelemetry.io/docs/languages/sdk-configuration/otlp-exporter/#otel_exporter_otlp_endpoint)），可以让底层管道可靠、易文档化、易推理。
 
 #### 保持语义一致
 
-除了基于 OTel 的环境变量，还要确保所有信号的语义保持一致。[Semantic Conventions](/docs/specs/semconv/) 是你保持属性命名与 schema 一致的参考，也说明了 logs 和 metrics 究竟如何关联回 trace 与 span ID。[Weaver](/blog/2025/otel-weaver/) 建立在 Semantic Conventions 之上，让你定义自己的属性名与 schema、与不断演进的代码和基础设施保持同步，并维护联邦式的语义约定注册表。
+除了基于 OTel 的环境变量，还要确保所有信号的语义保持一致。[Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) 是你保持属性命名与 schema 一致的参考，也说明了 logs 和 metrics 究竟如何关联回 trace 与 span ID。[Weaver](https://opentelemetry.io/blog/2025/otel-weaver/) 建立在 Semantic Conventions 之上，让你定义自己的属性名与 schema、与不断演进的代码和基础设施保持同步，并维护联邦式的语义约定注册表。
 
 当用户把你的遥测摄取到他们的可观测性后端时，一切都能端到端衔接起来，讲述完整的故事。
 
@@ -346,7 +346,7 @@ _但不要止步于此！_
 
 规模较大的客户，或管理复杂可观测性设置的客户，可能希望把不同信号发往不同平台。
 
-OTLP 原生支持这一点：`OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` 模式的按信号变量，以及相应的 [header 配置](/docs/languages/sdk-configuration/otlp-exporter/#header-configuration)。例如，要为 logs 配置单独的 endpoint，你会用 [`OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`](/docs/languages/sdk-configuration/otlp-exporter/#otel_exporter_otlp_logs_endpoint)。
+OTLP 原生支持这一点：`OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` 模式的按信号变量，以及相应的 [header 配置](https://opentelemetry.io/docs/languages/sdk-configuration/otlp-exporter/#header-configuration)。例如，要为 logs 配置单独的 endpoint，你会用 [`OTEL_EXPORTER_OTLP_LOGS_ENDPOINT`](https://opentelemetry.io/docs/languages/sdk-configuration/otlp-exporter/#otel_exporter_otlp_logs_endpoint)。
 
 在应用中暴露这种按信号的路由在技术上可选，但对高级用户来说是很大的价值增量。
 
@@ -354,7 +354,7 @@ OTLP 原生支持这一点：`OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` 模式的按
 
 一旦你通过 OTLP push 数据（logs、traces、metrics 的任意组合），仍需决定如何运行 Collector 来管理多个租户。
 
-你的 Collector 架构需要沿两个增长维度[扩展](/docs/collector/scaling/)：接纳更多用户，以及随着你发布新功能而带来的遥测量增长。
+你的 Collector 架构需要沿两个增长维度[扩展](https://opentelemetry.io/docs/collector/scaling/)：接纳更多用户，以及随着你发布新功能而带来的遥测量增长。
 
 #### 每个租户一个 Collector
 
@@ -362,23 +362,23 @@ OTLP 原生支持这一点：`OTEL_EXPORTER_OTLP_<SIGNAL>_ENDPOINT` 模式的按
 
 这提供了很强的逻辑隔离保证：某个客户管道中的变慢或配置错误不会影响其他客户。
 
-尽管你可以[构建自定义 Collector 二进制](/docs/collector/extend/ocb/)，只打包必需组件，但部署成百上千个 Collector 实例会变得很吃资源。
+尽管你可以[构建自定义 Collector 二进制](https://opentelemetry.io/docs/collector/extend/ocb/)，只打包必需组件，但部署成百上千个 Collector 实例会变得很吃资源。
 
 正因为这个权衡，该架构通常最适合企业级 SaaS 产品——强多租户隔离是硬要求，且客户可能有复杂的 endpoint 配置。
 
-![每租户一个 Collector 的架构提供强隔离保证，代价是更高的资源占用。](collector-per-tenant.png)
+![每租户一个 Collector 的架构提供强隔离保证，代价是更高的资源占用。](<https://opentelemetry.io/blog/2026/otel-native-by-design/collector-per-tenant.png)
 
 #### 共享 Collector + 每租户静态 pipeline
 
 这里的「静态」是指每个租户的 pipeline 与路由规则都预先定义在 Collector 的配置文件中，而不是在运行时动态下发。
 
-这在思路上接近 [gateway 部署模式](/docs/collector/deploy/gateway/)：你平台的所有遥测都汇入一个集中式的 Collector。在其内部为每个租户定义独立的 pipeline——[routing connector](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.158.0/connector/routingconnector#readme) 在这里非常合适，它根据租户 ID 之类的 resource 属性把数据导向正确的 pipeline（从而导向正确的外部 endpoint）。
+这在思路上接近 [gateway 部署模式](https://opentelemetry.io/docs/collector/deploy/gateway/)：你平台的所有遥测都汇入一个集中式的 Collector。在其内部为每个租户定义独立的 pipeline——[routing connector](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.158.0/connector/routingconnector#readme) 在这里非常合适，它根据租户 ID 之类的 resource 属性把数据导向正确的 pipeline（从而导向正确的外部 endpoint）。
 
 这种模式适合处于早期或中等规模的团队：运维一套部署比管理每租户的实例更简单。你只需监控和扩缩一套部署，所有路由都集中在一处配置。
 
 不过，随着客户群增长，你必须能接受维护一份不断变大的动态配置文件。
 
-![共享 Collector 模式更易监控与维护，因为所有导出都经由同一个 Collector 实例。](shared-collector.png)
+![共享 Collector 模式更易监控与维护，因为所有导出都经由同一个 Collector 实例。](<https://opentelemetry.io/blog/2026/otel-native-by-design/shared-collector.png)
 
 ```
                  共享 Collector + 每租户静态 pipeline
@@ -430,7 +430,7 @@ OpenTelemetry 的统一协议保留丰富上下文、近乎实时地投递数据
 从一开始就用开放标准为三种信号做设计，可以消除摩擦、降低工程开销，并让客户能够按自己的方式充分利用自己的数据。
 
 <!-- 如果你已经在产品中实现了 OTel-native 导出，可以考虑
-[把它加入 OpenTelemetry Integrations](/ecosystem/integrations/#how-to-add)。
+[把它加入 OpenTelemetry Integrations](https://opentelemetry.io/ecosystem/integrations/#how-to-add)。
 这是向更广泛社区展示你工作的绝佳方式。 -->
 
 > [!NOTE]

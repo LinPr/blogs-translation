@@ -69,12 +69,12 @@
 
 下图示意这次讨论里私有 registry 方案的两种走向——节点本地代理，与每节点直连对象存储的 registry：
 
-{{< figure src="/images/posts/kubernetes/033-Weekly-Kubernetes-Community-Hangout/01-compare.svg" caption="两条路线共享同一个目标（让 kubelet 从本地地址拉到镜像），差别在于代理后面接的是什么：接一个上游 registry，还是接每节点自己的对象存储后端。" >}}
+![两条路线共享同一个目标（让 kubelet 从本地地址拉到镜像），差别在于代理后面接的是什么：接一个上游 registry，还是接每节点自己的对象存储后端。](/images/posts/kubernetes/033-Weekly-Kubernetes-Community-Hangout/01-compare.svg)
 
 > 💡 **译注**：为什么 2015 年要在每个节点上跑一个 registry 代理？因为当时 kubelet 的镜像拉取认证能力很有限：凭据得放在节点上，而各节点共享同一套凭据既不安全也不好轮转。把 registry 伪装成 `localhost:5000` 之后，认证问题就被降级成「节点本地的信任问题」——kubelet 以为自己在拉一个不需要认证的本地镜像。这条思路一直延续到今天的 `kubelet` 凭据提供者（credential provider）与节点级镜像缓存；而会上提出的「用 DNS 取代 localhost」其实是在问：能不能不靠固定端口约定，改用服务发现来定位 registry，但那要求解析镜像引用里的 host 部分，也就是他们说的「拆解镜像字符串」。
 
-- [←上一篇](/blog/2015/07/the-growing-kubernetes-ecosystem/)
-- [下一篇→](/blog/2015/08/using-kubernetes-namespaces-to-manage/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/the-growing-kubernetes-ecosystem/)
+- [下一篇→](https://kubernetes.io/blog/2015/08/using-kubernetes-namespaces-to-manage/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

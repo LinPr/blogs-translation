@@ -24,9 +24,9 @@
 本文是基础监控系列的一部分，旨在为初学者和有经验的用户澄清监控概念：
 
 1. Counter、Gauge、Histogram 与 Summary（就是本篇）
-2. [instant 查询与 range 查询详解](/blog/prometheus-monitoring-instant-range-query/)
-3. [函数、子查询、操作符与修饰符](/blog/prometheus-monitoring-function-operator-modifier/)
-4. [告警规则、记录规则与 Alertmanager](/blog/alerting-recording-rules-alertmanager/)
+2. [instant 查询与 range 查询详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)
+3. [函数、子查询、操作符与修饰符](https://victoriametrics.com/blog/prometheus-monitoring-function-operator-modifier/)
+4. [告警规则、记录规则与 Alertmanager](https://victoriametrics.com/blog/alerting-recording-rules-alertmanager/)
 
 ## 指标
 
@@ -324,7 +324,7 @@ go_gc_duration_seconds_count 4695
 
 更多细节请查看 Prometheus 的[指标与 label 命名](https://prometheus.io/docs/concepts/data_model/#metric-names-and-labels)。
 
-下一篇：[instant 查询与 range 查询详解](/blog/prometheus-monitoring-instant-range-query/)
+下一篇：[instant 查询与 range 查询详解](https://victoriametrics.com/blog/prometheus-monitoring-instant-range-query/)
 
 ## 保持联系
 
@@ -334,12 +334,12 @@ go_gc_duration_seconds_count 4695
 
 如果你想监控服务、追踪指标、了解一切运行情况，可以看看 [VictoriaMetrics](https://docs.victoriametrics.com/)。它是一种快速、**开源**且省钱的方式，帮你盯住基础设施。
 
-- [prometheus](/blog/tags/prometheus/)
-- [promql](/blog/tags/promql/)
-- [metricsql](/blog/tags/metricsql/)
-- [time series database](/blog/tags/time-series-database/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [promql](https://victoriametrics.com/blog/tags/promql/)
+- [metricsql](https://victoriametrics.com/blog/tags/metricsql/)
+- [time series database](https://victoriametrics.com/blog/tags/time-series-database/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
 
 ---
 

@@ -39,9 +39,9 @@
 
 ### 安全性改进
 
-数据源现在默认把密码与 basic auth 密码以加密形式存放在 `secureJsonData` 中。已存在的、密码未加密的数据源会继续正常工作。如何把现有数据源迁移到加密存储，请阅读[升级说明](/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
+数据源现在默认把密码与 basic auth 密码以加密形式存放在 `secureJsonData` 中。已存在的、密码未加密的数据源会继续正常工作。如何把现有数据源迁移到加密存储，请阅读[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
 
-为缓解 [Clickjacking](https://www.owasp.org/index.php/Clickjacking) 风险，默认不再允许嵌入 Grafana。这会对你的部署产生什么影响，详见[升级说明](/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
+为缓解 [Clickjacking](https://www.owasp.org/index.php/Clickjacking) 风险，默认不再允许嵌入 Grafana。这会对你的部署产生什么影响，详见[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
 
 为缓解用户登出后敏感信息仍被浏览器缓存的风险，现在对整页请求禁用了浏览器缓存。
 
@@ -49,18 +49,18 @@
 
 ### Provisioning
 
-- 支持环境变量：详见[使用环境变量](/docs/administration/provisioning/?pg=grafana-v6-2-released&plcmt=in-text#using-environment-variables)。
-- 重载 provisioning 配置：详见 [Admin HTTP API](/docs/http_api/admin/?pg=grafana-v6-2-released&plcmt=in-text#reload-provisioning-configurations)。
+- 支持环境变量：详见[使用环境变量](https://grafana.com/docs/administration/provisioning/?pg=grafana-v6-2-released&plcmt=in-text#using-environment-variables)。
+- 重载 provisioning 配置：详见 [Admin HTTP API](https://grafana.com/docs/http_api/admin/?pg=grafana-v6-2-released&plcmt=in-text#reload-provisioning-configurations)。
 - 不再允许删除通过 provisioning 生成的 dashboard。
 - 尝试删除或保存一个通过 provisioning 生成的 dashboard 时，对话框里会显示该文件对应的相对路径。
 
 ### 官方支持 Elasticsearch 7
 
-Grafana v6.2 自带对 Elasticsearch v7 的官方支持。详见[在 Grafana 中使用 Elasticsearch](/docs/features/datasources/elasticsearch/?pg=grafana-v6-2-released&plcmt=in-text#elasticsearch-version)。
+Grafana v6.2 自带对 Elasticsearch v7 的官方支持。详见[在 Grafana 中使用 Elasticsearch](https://grafana.com/docs/features/datasources/elasticsearch/?pg=grafana-v6-2-released&plcmt=in-text#elasticsearch-version)。
 
 ### Bar Gauge Panel
 
-Grafana v6.2 带来一个令人兴奋的新 panel！这个名为 Bar Gauge 的新 panel 与现有的 Gauge panel 非常相似，几乎共享它所有的选项。主要区别是 Bar Gauge 对横向与纵向空间的利用都更好，无论横排还是竖排堆叠都更高效。Bar Gauge 还带来三种独特的显示模式：Basic、Gradient 和 Retro LED。想了解这个新 panel 的设计与功能，请读[这篇预览文章](/blog/2019/04/11/sneak-preview-of-new-visualizations-coming-to-grafana/?pg=grafana-v6-2-released&plcmt=in-text)。
+Grafana v6.2 带来一个令人兴奋的新 panel！这个名为 Bar Gauge 的新 panel 与现有的 Gauge panel 非常相似，几乎共享它所有的选项。主要区别是 Bar Gauge 对横向与纵向空间的利用都更好，无论横排还是竖排堆叠都更高效。Bar Gauge 还带来三种独特的显示模式：Basic、Gradient 和 Retro LED。想了解这个新 panel 的设计与功能，请读[这篇预览文章](https://grafana.com/blog/2019/04/11/sneak-preview-of-new-visualizations-coming-to-grafana/?pg=grafana-v6-2-released&plcmt=in-text)。
 
 *（图：Retro LED 显示模式）*
 
@@ -88,8 +88,8 @@ Grafana v6.2 带来一个令人兴奋的新 panel！这个名为 Bar Gauge 的�
 
 这个版本包含大量小特性与修复：
 
-- Explore：增加用户时区支持，支持对失败的数据源重连，并修复了一个在加载 Histogram 指标时会杀掉 [Prometheus](/oss/prometheus/?pg=grafana-v6-2-released&plcmt=in-text) 实例的问题。
-- Alerting：支持配置 timeout 时长与重试次数。详见[配置](/docs/installation/configuration/?pg=grafana-v6-2-released&plcmt=in-text#evaluation-timeout-seconds)。
+- Explore：增加用户时区支持，支持对失败的数据源重连，并修复了一个在加载 Histogram 指标时会杀掉 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-v6-2-released&plcmt=in-text) 实例的问题。
+- Alerting：支持配置 timeout 时长与重试次数。详见[配置](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-2-released&plcmt=in-text#evaluation-timeout-seconds)。
 - Azure Monitor：支持每个数据源配置多个 subscription。
 - Elasticsearch：一个小 bug 修复，让百分位指标能在 table panel 里正确显示。
 - InfluxDB：支持 POST HTTP 方法。
@@ -98,7 +98,7 @@ Grafana v6.2 带来一个令人兴奋的新 panel！这个名为 Bar Gauge 的�
 
 ### 移除旧的、已废弃的包仓库
 
-五个月前，我们废弃了旧的软件包云仓库，[替换成](/blog/2019/01/05/moving-to-packages.grafana.com/?pg=grafana-v6-2-released&plcmt=in-text)了我们自己的仓库。我们会在 7 月 1 日移除旧的已废弃仓库。请务必在那之前切换到新仓库。新仓库包含了我们所有旧版本，所以你不必为了切换包仓库而专门升级。
+五个月前，我们废弃了旧的软件包云仓库，[替换成](https://grafana.com/blog/2019/01/05/moving-to-packages.grafana.com/?pg=grafana-v6-2-released&plcmt=in-text)了我们自己的仓库。我们会在 7 月 1 日移除旧的已废弃仓库。请务必在那之前切换到新仓库。新仓库包含了我们所有旧版本，所以你不必为了切换包仓库而专门升级。
 
 ## Changelog
 
@@ -106,11 +106,11 @@ Grafana v6.2 带来一个令人兴奋的新 panel！这个名为 Bar Gauge 的�
 
 ## 下载
 
-前往[下载页面](/grafana/download?utm_source=blog&utm_campaign=v62&pg=grafana-v6-2-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页面](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v62&pg=grafana-v6-2-released&plcmt=in-text)获取下载链接与说明。
 
 ## 升级
 
-请阅读重要的[升级说明](/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
+请阅读重要的[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-2-released&plcmt=in-text#upgrading-to-v6-2)。
 
 ## 致谢
 

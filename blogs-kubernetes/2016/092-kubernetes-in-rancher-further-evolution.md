@@ -28,7 +28,7 @@ Kubernetes 是 [Rancher](http://rancher.com/kubernetes) 支持的第一个外部
 
 Kubernetes 1.2 引入了增强的 Ingress 对象，用来简化「让外部入站连接抵达集群内服务」这件事：这里有一篇讲 ingress 策略的[很好的博客](https://kubernetes.io/blog/2016/03/kubernetes-1-2-and-simplifying-advanced-networking-with-ingress/)。Ingress 资源让用户可以用很友好的方式为 Load Balancer 定义 host 路由规则和 TLS 配置。但它需要由一个 Ingress controller 来兜底——控制器负责把 Ingress 规则配置到对应云厂商的 Load Balancer 上。由于 Rancher 本身已经包含一个基于 HAproxy 的软件定义 Load Balancer，Ingress 资源要求的所有配置项我们本来就支持，Rancher 侧不需要任何改动就能采纳 Ingress。我们要做的，是写一个 Ingress controller：监听 Kubernetes 的 ingress 相关事件，据此配置 Rancher Load Balancer，并把 Load Balancer 的公网入口回写给 Kubernetes：
 
-{{< figure src="/images/posts/kubernetes/092-kubernetes-in-rancher-further-evolution/01-flow.svg" caption="Ingress 对象本身只是声明；真正把声明变成可用入口的是中间那个控制器，以及它驱动的两层负载均衡器。" >}}
+![Ingress 对象本身只是声明；真正把声明变成可用入口的是中间那个控制器，以及它驱动的两层负载均衡器。](/images/posts/kubernetes/092-kubernetes-in-rancher-further-evolution/01-flow.svg)
 
 现在，这个 ingress controller 作为 Rancher Kubernetes system stack 的一部分部署，由 Rancher 管理。Rancher 会监控 Ingress controller 的健康状态，出现故障就重建它。除了标准 ingress 功能，Rancher 还允许你通过在 Ingress annotation 里指定 scale 来横向扩展支撑 ingress 服务的 Load Balancer。例如：
 
@@ -140,7 +140,7 @@ dig mdb-3.mongodb.namespace.svc.cluster.local +short A
 - Rancher 作为 CredentialProvider（用于支持 Rancher 私有镜像仓库）。
 - Rancher Ingress controller 为 Kubernetes ingress 资源兜底。
 
-所以我们决定消除对 Rancher Kubernetes 发行版的需求，尽量把我们所有的改动都推到上游 Kubernetes 仓库。为此我们会重做网络集成，把 Rancher 网络作为 [Kubernetes 的 CNI 插件](/docs/admin/network-plugins/#cni)来支持。设计定稿后我们会尽快分享更多细节，预计在接下来两三个月内。我们也会继续投入 Rancher 与 Kubernetes 集成的核心能力，包括但不限于：
+所以我们决定消除对 Rancher Kubernetes 发行版的需求，尽量把我们所有的改动都推到上游 Kubernetes 仓库。为此我们会重做网络集成，把 Rancher 网络作为 [Kubernetes 的 CNI 插件](https://kubernetes.io/docs/admin/network-plugins/#cni)来支持。设计定稿后我们会尽快分享更多细节，预计在接下来两三个月内。我们也会继续投入 Rancher 与 Kubernetes 集成的核心能力，包括但不限于：
 
 - 通过代表 Kubernetes 集群的 Rancher environment 做访问权限管理
 - 凭证管理，以及基于 Web 的便捷 kubectl cli 访问

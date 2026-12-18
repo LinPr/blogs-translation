@@ -24,7 +24,7 @@
 
 我非常喜欢合作伙伴开发的插件，原因有几个，其中最看重的是领域专业性。还有谁比把产品摸透的团队更适合开发它的插件呢？搞清楚到底该关注哪些数据是要花时间的——或者，你可以让专家来带你。
 
-所以我很高兴地宣布，由腾讯云团队开发的 [Tencent Cloud Monitor App 插件](/grafana/plugins/tencentcloud-monitor-app/?pg=easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin&plcmt=in-text)进入了 Grafana 插件目录。
+所以我很高兴地宣布，由腾讯云团队开发的 [Tencent Cloud Monitor App 插件](https://grafana.com/grafana/plugins/tencentcloud-monitor-app/?pg=easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin&plcmt=in-text)进入了 Grafana 插件目录。
 
 腾讯云是一家公有云服务商，把腾讯的基础设施建设能力与它庞大用户平台和生态的优势结合起来。各行各业的组织都在用腾讯云承载自己的基础设施需求。
 
@@ -36,9 +36,9 @@
 
 ## 如何开始
 
-如果你是腾讯云用户，可以很容易地用 Grafana 开始监控你的环境。你只需要把 [Grafana 软件下载并安装](/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1)到任选的操作系统上（我们支持大多数平台），然后在 Grafana 跑起来之后装上 Tencent Cloud Monitor App 插件。接下来，配置只是输入凭证、并指明你想拉取哪些服务。
+如果你是腾讯云用户，可以很容易地用 Grafana 开始监控你的环境。你只需要把 [Grafana 软件下载并安装](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1)到任选的操作系统上（我们支持大多数平台），然后在 Grafana 跑起来之后装上 Tencent Cloud Monitor App 插件。接下来，配置只是输入凭证、并指明你想拉取哪些服务。
 
-详细的安装步骤见[安装文档](/grafana/plugins/tencentcloud-monitor-app/?tab=installation)。该插件同时兼容开源版 Grafana 和 [Grafana Enterprise](/products/enterprise/grafana/?pg=easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin&plcmt=in-text)——后者是 Grafana 的增强版本，包含企业级功能、技术支持，以及针对 Splunk、New Relic、MongoDB、ServiceNow、Oracle、Snowflake 等其他商业工具的数据源插件。
+详细的安装步骤见[安装文档](https://grafana.com/grafana/plugins/tencentcloud-monitor-app/?tab=installation)。该插件同时兼容开源版 Grafana 和 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin&plcmt=in-text)——后者是 Grafana 的增强版本，包含企业级功能、技术支持，以及针对 Splunk、New Relic、MongoDB、ServiceNow、Oracle、Snowflake 等其他商业工具的数据源插件。
 
 如果你有兴趣试试腾讯云，可以[在这里了解更多](https://intl.cloud.tencent.com/product)。
 

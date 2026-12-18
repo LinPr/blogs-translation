@@ -23,7 +23,7 @@ Prometheus 告警模型是每个可观测性工具箱中一件灵活的工具。
 
 工程师们常常想看到告警随时间的模式，以便观察趋势、做出预测，甚至调试那些触发过于频繁的告警。了解告警规则的行为，对维持系统健康、减少误报、以及对可观测性系统建立信心都至关重要。
 
-正因如此，我们把 [Grafana Alerting](/products/cloud/alerting/?pg=blog&plcmt=body-txt) 中的告警状态历史系统从底层彻底重做了。现在你可以利用 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 强大的查询能力，配合重新设计并增强的用户界面，在 Grafana OSS、Grafana Cloud 和 Grafana Enterprise 中分析、追踪告警行为，并围绕它构建仪表盘。
+正因如此，我们把 [Grafana Alerting](https://grafana.com/products/cloud/alerting/?pg=blog&plcmt=body-txt) 中的告警状态历史系统从底层彻底重做了。现在你可以利用 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 强大的查询能力，配合重新设计并增强的用户界面，在 Grafana OSS、Grafana Cloud 和 Grafana Enterprise 中分析、追踪告警行为，并围绕它构建仪表盘。
 
 > 💡 **译注**：这里的「告警状态历史（alert state history）」容易和「告警历史」混淆，值得区分一下：
 >
@@ -36,11 +36,11 @@ Prometheus 告警模型是每个可观测性工具箱中一件灵活的工具。
 
 追踪告警规则历史的首要目的，是之后分析这些规则随时间的行为。可以把它理解为给告警活动记一本日志。例如，如果一条告警在 OK 与 Alerting 之间反复切换，这或许说明该告警的阈值离正常范围太近，需要调整。
 
-在 Grafana 9.0 中，作为推出[新版 Grafana Alerting 系统](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)的一部分，我们引入了一个简单的引擎，用来存储告警规则状态变化的记录。UI 则向用户提供一个列表，反映每条告警规则最近的状态变化。然而这个界面非常简陋；它只适合简单场景——规则不会产生很多告警实例、涉及的标签也只有几个。
+在 Grafana 9.0 中，作为推出[新版 Grafana Alerting 系统](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)的一部分，我们引入了一个简单的引擎，用来存储告警规则状态变化的记录。UI 则向用户提供一个列表，反映每条告警规则最近的状态变化。然而这个界面非常简陋；它只适合简单场景——规则不会产生很多告警实例、涉及的标签也只有几个。
 
 但有了 Grafana 9.0 中 Grafana Alerting 增强后的灵活性，很快就显现出这个 UI 力不从心。复杂告警规则会产生大量告警实例，它们的状态变化很难监控。此外，展示给用户的状态变化列表也无法有效说明这些变化随时间是如何发生的。
 
-最初的告警状态历史系统是用 [Annotations API](/docs/grafana/latest/developers/http_api/annotations/?pg=blog&plcmt=body-txt) 构建的——那是 Grafana 里一项允许存储系统内事件少量元数据的功能。这个做法的优点是简单：存储基础设施已经就绪，API 也开箱可用。
+最初的告警状态历史系统是用 [Annotations API](https://grafana.com/docs/grafana/latest/developers/http_api/annotations/?pg=blog&plcmt=body-txt) 构建的——那是 Grafana 里一项允许存储系统内事件少量元数据的功能。这个做法的优点是简单：存储基础设施已经就绪，API 也开箱可用。
 
 然而这个做法在灵活性和性能上都有局限。我们受限于 API 规定的数据格式，这又限制了我们加入更多数据做深入分析的能力。而且随着 Grafana Alerting 使用量上升，性能问题开始浮现。具体来说，我们开始收到关于 annotations 写入操作性能欠佳的反馈。
 
@@ -50,7 +50,7 @@ Prometheus 告警模型是每个可观测性工具箱中一件灵活的工具。
 
 9.0 发布后不久，我们就着手提升 Grafana Alerting 使用其 SQL 数据库的效率。尽管在这方面我们取得了不小的改进，但有一处一直是问题来源：Annotations API 背后的 `annotations` 表。
 
-我们注意到，当使用基数和维度都很高的[多维规则](/docs/grafana/latest/alerting/fundamentals/alert-rules/alert-instances/?pg=blog&plcmt=body-txt#alert-instances)时，这些问题往往更明显。也就是说，如果一条规则产生大量告警实例、每个实例又有许多不同的标签集，那么每个实例的记录都得单独插入 `annotations` 表。即便用了批量写入，我们发现这张表的整体变更压力（churn）仍然高得不可接受。
+我们注意到，当使用基数和维度都很高的[多维规则](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/alert-instances/?pg=blog&plcmt=body-txt#alert-instances)时，这些问题往往更明显。也就是说，如果一条规则产生大量告警实例、每个实例又有许多不同的标签集，那么每个实例的记录都得单独插入 `annotations` 表。即便用了批量写入，我们发现这张表的整体变更压力（churn）仍然高得不可接受。
 
 除此之外，我们还发现很难按想要的粒度查询 annotations。Grafana Alerting 遵循 [Prometheus 告警模型](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/?pg=blog&plcmt=body-txt)，这意味着每条告警可能带有一组任意的键值对——也就是标签——而我们想按这些标签过滤。
 
@@ -91,7 +91,7 @@ Prometheus 告警模型是每个可观测性工具箱中一件灵活的工具。
 
 我们着手设计一种新方式来存储告警状态迁移的事件日志。幸运的是，Grafana Labs 维护着一个专为日志而生的数据库——你好，[Grafana Loki](https://github.com/grafana/loki)！
 
-Loki 干净地解决了我们在当前 SQL 实现中面对的许多问题。[LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt)——Loki 那门表达力强且功能强大的查询语言——天生就擅长过滤任意形状的数据。它可以用来以惊人细的粒度过滤状态历史日志，从而带来旧系统无法获得的新洞察。例如，你现在可以按单个标签、状态、值和错误来过滤告警。你还可以从日志中派生出指标，从而把随时间的变化画成图、做统计分析、比较趋势。（下面还有更多示例。）
+Loki 干净地解决了我们在当前 SQL 实现中面对的许多问题。[LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt)——Loki 那门表达力强且功能强大的查询语言——天生就擅长过滤任意形状的数据。它可以用来以惊人细的粒度过滤状态历史日志，从而带来旧系统无法获得的新洞察。例如，你现在可以按单个标签、状态、值和错误来过滤告警。你还可以从日志中派生出指标，从而把随时间的变化画成图、做统计分析、比较趋势。（下面还有更多示例。）
 
 Loki 在突发式大量日志摄入方面也有出色的性能特征，这即便对规模最大的 Grafana Alerting 用户来说也够用。它基于时间的保留策略也对我们有利：用 Loki 存储状态历史日志时，我们终于能保证一个固定的保留时间——在 Grafana Cloud 中长达 60 天。
 
@@ -99,7 +99,7 @@ Loki 在突发式大量日志摄入方面也有出色的性能特征，这即便
 
 Grafana 的灵活性与随处运行的能力是关键，我们也努力确保它一如既往地易于运行。并非每个人都能为他们的 Grafana 安装额外跑一个 Loki 实例作为依赖。尽管如此，我们仍希望把新的告警状态历史完全保留在 Grafana OSS 之内。
 
-为解决这个问题，我们引入了多种可插拔的告警状态历史存储后端，可以通过 Grafana 配置文件切换。默认情况下，OSS 用户继续使用现有的、基于 SQL 的告警状态存储后端。不过，如果你有一个想用来存告警状态历史的 Loki 实例，现在已经有把它接上 Grafana 的选项了！迁移可能很复杂，所以我们还[支持同时使用多个存储后端的模式](/docs/grafana/next/alerting/set-up/configure-alert-state-history/?pg=blog&plcmt=body-txt)。这允许同时写入 SQL 与 Loki，而只从其中一个读取，从而简化测试与向新系统的过渡。
+为解决这个问题，我们引入了多种可插拔的告警状态历史存储后端，可以通过 Grafana 配置文件切换。默认情况下，OSS 用户继续使用现有的、基于 SQL 的告警状态存储后端。不过，如果你有一个想用来存告警状态历史的 Loki 实例，现在已经有把它接上 Grafana 的选项了！迁移可能很复杂，所以我们还[支持同时使用多个存储后端的模式](https://grafana.com/docs/grafana/next/alerting/set-up/configure-alert-state-history/?pg=blog&plcmt=body-txt)。这允许同时写入 SQL 与 Loki，而只从其中一个读取，从而简化测试与向新系统的过渡。
 
 如果你是 Grafana Cloud 用户，则不必担心！现在所有 Grafana Cloud 实例都预置了一个 Loki 后端，它与 Grafana Cloud Logs 是分开的。此外，我们还为你提供了一个全新的告警状态历史 Loki 数据源，让你可以探索告警历史并围绕它构建仪表盘。
 
@@ -125,7 +125,7 @@ Grafana 的灵活性与随处运行的能力是关键，我们也努力确保它
 
 ### Grafana 告警状态历史的新 UI
 
-新的存储引擎与 API 就位之后，我们着手做 UI 增强，以利用新后端的能力。目标是提供告警规则状态变化随时间的全面概览，特别强调在时间轴上把这些变化可视化出来。所有这些都重点关注[多维告警规则](/docs/grafana/latest/alerting/fundamentals/alert-rules/alert-instances/?pg=blog&plcmt=body-txt)。
+新的存储引擎与 API 就位之后，我们着手做 UI 增强，以利用新后端的能力。目标是提供告警规则状态变化随时间的全面概览，特别强调在时间轴上把这些变化可视化出来。所有这些都重点关注[多维告警规则](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/alert-instances/?pg=blog&plcmt=body-txt)。
 
 我们意识到，仅用状态变化的时间轴表示，无法提供我们想要的那么多关于每次变化的细节。因此我们选择做一个两者兼备的视图——一个简洁的状态变化时间轴表示，联动到能提供更多细节的变化日志。
 
@@ -161,7 +161,7 @@ Grafana 的灵活性与随处运行的能力是关键，我们也努力确保它
 
 LogQL 的灵活性也让你能对状态历史做各种自定义分析。
 
-现在你可以基于告警上的标签，跨多条或全部规则查询历史。把它与[指标查询](/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt)结合起来，就能利用一个特别强大的模式——把告警随时间的趋势可视化出来。例如，如果你的告警带有一个 `cluster` 标签，表示它们运行在哪个区域，你可以用类似下面的查询，查看该集群中所有规则触发告警的聚合速率：
+现在你可以基于告警上的标签，跨多条或全部规则查询历史。把它与[指标查询](https://grafana.com/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt)结合起来，就能利用一个特别强大的模式——把告警随时间的趋势可视化出来。例如，如果你的告警带有一个 `cluster` 标签，表示它们运行在哪个区域，你可以用类似下面的查询，查看该集群中所有规则触发告警的聚合速率：
 
 ```
 sum(count_over_time({from="state-history"} | json | labels_cluster="prod-eu-west-3" | current="Alerting" [$__range]))
@@ -191,11 +191,11 @@ sum(count_over_time({from="state-history"} | json | labels_cluster="prod-eu-west
 
 ## 深入了解 Grafana Alerting
 
-自我们在 9.0 中发布[新版 Grafana Alerting 体验](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)以来，Grafana Alerting [比以往任何时候都更好用](/blog/2023/03/06/grafana-alerting-12-ways-we-made-creating-and-managing-alerts-easier-than-ever/?pg=blog&plcmt=body-txt)。想了解更多，请查看我们的 [Grafana Alerting 文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)，或者我们在 GrafanaCON 2022 上对 [Grafana Alerting 的深度剖析](/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)。
+自我们在 9.0 中发布[新版 Grafana Alerting 体验](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)以来，Grafana Alerting [比以往任何时候都更好用](https://grafana.com/blog/2023/03/06/grafana-alerting-12-ways-we-made-creating-and-managing-alerts-easier-than-ever/?pg=blog&plcmt=body-txt)。想了解更多，请查看我们的 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)，或者我们在 GrafanaCON 2022 上对 [Grafana Alerting 的深度剖析](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)。
 
 最后，如果你想对告警状态历史功能提供反馈，或者只是想为 Grafana Alerting 请求一个通用新特性，请告诉我们！你可以在 [Grafana GitHub 仓库](https://github.com/grafana/grafana)开一个 issue，或者在 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=how-we-improved-grafanas-alert-state-history-to-provide-better-insights-into-your-alerting-data&plcmt=in-text)的 [#alerting 频道](https://grafana.slack.com/archives/C043CEX9MBK)里提问。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度和适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度和适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

@@ -74,7 +74,7 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 **答：** "upstream"（上游）和"downstream"（下游）指系统中服务或组件之间如何相互连接。请参阅[这篇文章](https://reflectoring.io/upstream-downstream/)了解它在软件不同场景下的应用。
 
-"distro" 是 distribution（发行版）的缩写。提供 distro 的厂商列表见 [Vendors](/ecosystem/vendors/)。
+"distro" 是 distribution（发行版）的缩写。提供 distro 的厂商列表见 [Vendors](https://opentelemetry.io/ecosystem/vendors/)。
 
 ### 采样
 
@@ -87,7 +87,7 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 需要考虑的一点是，你可以基于属性做尾部采样，比如 span 上是否有错误，但这确实需要更多内存。建议进一步探索：
 
 - [OpenTelemetry 的列式数据存储](https://github.com/open-telemetry/oteps/pull/171)
-- [OpAMP](/blog/2022/opamp/)
+- [OpAMP](https://opentelemetry.io/blog/2022/opamp/)
 - 你的后端厂商的尾部采样策略
 - [Uber 的论文](https://uber.com/blog/crisp-critical-path-analysis-for-microservice-architectures/)
 - [尾部采样 processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/549e115b28292c164eb671618c0ec8b728b69d2a/processor/tailsamplingprocessor/README.md?from_branch=main)
@@ -124,7 +124,7 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 **答：** 这取决于用例：
 
-- [自动插桩](/docs/concepts/instrumentation/zero-code/)选项在 OTel 中正在成熟；例如 Java JAR agent 可以为应用使用的[大多数库](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/9b99a549b7e1f4b180625a2771706d7170a7e949/docs/supported-libraries.md?from_branch=main#libraries--frameworks)做插桩。[Python](/docs/zero-code/python/)、[.NET](/docs/zero-code/dotnet/) 和 [Node.js](/docs/zero-code/js/) 也有自动插桩。
+- [自动插桩](https://opentelemetry.io/docs/concepts/instrumentation/zero-code/)选项在 OTel 中正在成熟；例如 Java JAR agent 可以为应用使用的[大多数库](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/9b99a549b7e1f4b180625a2771706d7170a7e949/docs/supported-libraries.md?from_branch=main#libraries--frameworks)做插桩。[Python](https://opentelemetry.io/docs/zero-code/python/)、[.NET](https://opentelemetry.io/docs/zero-code/dotnet/) 和 [Node.js](https://opentelemetry.io/docs/zero-code/js/) 也有自动插桩。
 - 如果你使用 Kubernetes，可以用 [OTel operator](https://github.com/open-telemetry/opentelemetry-operator)，它负责为部署在 K8s 上的应用做插桩。OTel Operator 也支持在可用时注入并配置自动插桩库（见上面这点）。
 - 如果你用 AWS Lambda，可以看看 [OTel Lambda extension](https://github.com/open-telemetry/opentelemetry-lambda)。
 
@@ -132,7 +132,7 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 **问：** 是否有关于遥测指令（telecommand）标准的工作，以利用 OTel 的遥测？
 
-**答：** 遥测指令（telecommand）是发送给远程系统、且与发送地不直接相连的系统的控制命令（引自维基百科）。可参阅[这篇论文](https://www.gsse.biz/pdfs/papers/DASIA2018-abstract.pdf)和 [OpAMP](/blog/2022/opamp/)。
+**答：** 遥测指令（telecommand）是发送给远程系统、且与发送地不直接相连的系统的控制命令（引自维基百科）。可参阅[这篇论文](https://www.gsse.biz/pdfs/papers/DASIA2018-abstract.pdf)和 [OpAMP](https://opentelemetry.io/blog/2022/opamp/)。
 
 #### 5 - 消息代理
 
@@ -170,9 +170,9 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 如果你有关于在组织内使用 OpenTelemetry 的故事想分享，我们很乐意倾听！分享途径：
 
-- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 环节
+- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 环节
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 
 请务必在 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [Twitter](https://twitter.com/opentelemetry) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

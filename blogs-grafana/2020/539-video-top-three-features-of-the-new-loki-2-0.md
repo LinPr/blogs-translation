@@ -10,7 +10,7 @@
 
 - Loki 2.0 的三个重点特性：single store Loki 生产可用（不再需要外部索引）、高基数 Loki 指标补充 Prometheus、用 Prometheus 风格规则对日志做告警。
 - 视频里的 NGINX Web 分析 dashboard 只依赖原始 NGINX access 日志和 Loki 2.0 的能力，没有别的采集组件；在 Grafana 面板库的编号是 12559。
-- 试用路径有两条：自行[安装 Loki](/docs/loki/latest/installation/) 或注册 Grafana Cloud 的 30 天免费试用（含 50GB 日志）。
+- 试用路径有两条：自行[安装 Loki](https://grafana.com/docs/loki/latest/installation/) 或注册 Grafana Cloud 的 30 天免费试用（含 50GB 日志）。
 - Grafana Cloud 试用同时开放新的 Cloud Alerting 附加组件，可对日志做 Prometheus 风格告警。
 - 作者是解决方案工程团队的 Ward Bekker；他给 Loki 的定位仍是那句「像 Prometheus，但面向日志」，只是到 2.0 才真正兑现。
 
@@ -20,9 +20,9 @@
 
 ---
 
-大家好，我是解决方案工程团队的 [Ward Bekker](/author/ward/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。我刚发布了一个关于 Loki 2.0 新版本的视频，很想分享给大家。
+大家好，我是解决方案工程团队的 [Ward Bekker](https://grafana.com/author/ward/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。我刚发布了一个关于 Loki 2.0 新版本的视频，很想分享给大家。
 
-[Loki](/oss/loki/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text) 团队在上周的 [ObservabilityCON](/about/events/observabilitycon/2020/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text) 大会上[宣布](/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)了全新的 Grafana Loki 2.0。这是一个令人兴奋、功能密集的版本。Loki 的口号——「像 Prometheus，但面向日志」——比以往任何时候都更名副其实。
+[Loki](https://grafana.com/oss/loki/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text) 团队在上周的 [ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text) 大会上[宣布](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)了全新的 Grafana Loki 2.0。这是一个令人兴奋、功能密集的版本。Loki 的口号——「像 Prometheus，但面向日志」——比以往任何时候都更名副其实。
 
 在下面的视频里，我会快速带你过一遍这个版本中我最喜欢的三个特性：
 
@@ -36,13 +36,13 @@
 
 ## 自己动手试试这个 NGINX Web 分析 dashboard
 
-视频里的那个 NGINX dashboard 只用了原始 NGINX access 日志和 Loki 2.0 的能力。你可以[在这里下载它](/grafana/dashboards/12559?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)，拿你自己的 NGINX 日志试试。也告诉我你的使用感受！
+视频里的那个 NGINX dashboard 只用了原始 NGINX access 日志和 Loki 2.0 的能力。你可以[在这里下载它](https://grafana.com/grafana/dashboards/12559?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)，拿你自己的 NGINX 日志试试。也告诉我你的使用感受！
 
 ## 今天就开始用 Loki 2.0
 
-你可以[自行安装](/docs/loki/latest/installation/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)来试用 Loki v2.0，或者注册 [Grafana Cloud 的 30 天免费试用](/auth/sign-up/create-user?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。免费试用包含 50GB 日志，你还能用上新的 Grafana Cloud Alerting 附加组件，对日志做强大的 Prometheus 风格告警。
+你可以[自行安装](https://grafana.com/docs/loki/latest/installation/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)来试用 Loki v2.0，或者注册 [Grafana Cloud 的 30 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。免费试用包含 50GB 日志，你还能用上新的 Grafana Cloud Alerting 附加组件，对日志做强大的 Prometheus 风格告警。
 
-想了解更多 2.0 版本的内容，可以点播观看 ObservabilityCON 的场次：[用日志与 Grafana 做可观测性](/go/observabilitycon/2020/observability-with-logs-grafana/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。
+想了解更多 2.0 版本的内容，可以点播观看 ObservabilityCON 的场次：[用日志与 Grafana 做可观测性](https://grafana.com/go/observabilitycon/2020/observability-with-logs-grafana/?pg=video-top-three-features-of-the-new-loki-2-0&plcmt=in-text)。
 
 *感谢 Dave Schmid 热心制作了 Loki dashboard 的动画。*
 

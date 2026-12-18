@@ -375,7 +375,7 @@ async function soldByDuration_fdw(filters) {
 
 结果以相同的格式返回，所以我们的改动极小。`filter_config` 对象只是提供了过滤名称与列之间的映射。
 
-{{< figure src="/images/posts/clickhouse/blog-0048-adding-real-time-analytics-to-a-supabase-application/01-flow.svg" caption="HouseClick 的查询路径：浏览器拿着匿名 token 查 Supabase，Postgres 把聚合语句整段下推到 ClickHouse 执行，只把几十行的结果集回传——OLTP 库存状态与在售房源，OLAP 库存 3000 万行成交历史。" >}}
+![HouseClick 的查询路径：浏览器拿着匿名 token 查 Supabase，Postgres 把聚合语句整段下推到 ClickHouse 执行，只把几十行的结果集回传——OLTP 库存状态与在售房源，OLAP 库存 3000 万行成交历史。](/images/posts/clickhouse/blog-0048-adding-real-time-analytics-to-a-supabase-application/01-flow.svg)
 
 ## 把数据推送到 ClickHouse
 

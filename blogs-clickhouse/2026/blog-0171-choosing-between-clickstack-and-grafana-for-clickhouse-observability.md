@@ -76,7 +76,7 @@ _Grafana ClickHouse plugin 新的紧凑查询模式，目标是减少写 SQL 的
 
 当工程师的大部分时间花在调查可观测性数据上，而不是消费预制看板、或沿着告警到日志再到链路的既定路径走时，选 ClickStack。
 
-这一点体现在它的主工作流是搜索，并有 [Event Deltas](/docs/clickstack/features/event-deltas) 和 [Event patterns](/docs/clickstack/features/event-patterns) 这类数据分析工具作为补充。
+这一点体现在它的主工作流是搜索，并有 [Event Deltas](https://clickhouse.com/docs/clickstack/features/event-deltas) 和 [Event patterns](https://clickhouse.com/docs/clickstack/features/event-patterns) 这类数据分析工具作为补充。
 
 ![clickstack_search.png](https://clickhouse.com/uploads/clickstack_search_ab89556697.png)
 
@@ -86,13 +86,13 @@ _ClickStack 提供调查优先的体验，搜索是其中的核心工作流_
 
 当 ClickHouse 是主要或唯一的可观测性存储时，ClickStack 也是更强的选择。因为它是为单一引擎优化的，能把日志、指标、链路和会话合成一个可关联的体验，同时生成优化过的 ClickHouse 查询、自动施加过滤、命中优化过的 schema，并直接暴露数据库特有的能力，而不必把它们塞进通用的数据源抽象。
 
-ClickStack 为[开放的 agentic 未来](/blog/the-future-of-observability-not-one-proprietary-ai-agent-thousands-by-teams)而设计，奉行"bring-your-own-agent"哲学。团队可以把可观测性接进他们已经在用的编程助手、IDE、内部 agent、聊天工具和自动化框架，而不是被迫采用某个规定的专有 agent。
+ClickStack 为[开放的 agentic 未来](https://clickhouse.com/blog/the-future-of-observability-not-one-proprietary-ai-agent-thousands-by-teams)而设计，奉行"bring-your-own-agent"哲学。团队可以把可观测性接进他们已经在用的编程助手、IDE、内部 agent、聊天工具和自动化框架，而不是被迫采用某个规定的专有 agent。
 
-为此它提供 [MCP server](/docs/clickstack/mcp)，暴露更高层的可观测性工具：搜索日志、链路与指标，识别模式，调查回归，管理 ClickStack 资源。agent 可以走这些专用操作，而不必把每次调查都直接用 SQL 拼出来——这会带来更准确的评估、更高的工具效率和更好的一致性。
+为此它提供 [MCP server](https://clickhouse.com/docs/clickstack/mcp)，暴露更高层的可观测性工具：搜索日志、链路与指标，识别模式，调查回归，管理 ClickStack 资源。agent 可以走这些专用操作，而不必把每次调查都直接用 SQL 拼出来——这会带来更准确的评估、更高的工具效率和更好的一致性。
 
 ![clickstack_sre_stack.png](https://clickhouse.com/uploads/clickstack_sre_stack_e064da8317.png)
 
-这种开放模型带来一个协作难题：调查可能散落在不同的助手、IDE 和本地工具里，导致推理过程和证据难以保存与分享。[ClickStack AI notebooks](/blog/observability-mcp-server-ai-notebooks) 提供了一个共同界面，把查询序列、假设、证据和结论都记录下来。结果不只是一个答案，而是一次可复用的调查——工程师和后来的 agent 都能审阅并扩展。
+这种开放模型带来一个协作难题：调查可能散落在不同的助手、IDE 和本地工具里，导致推理过程和证据难以保存与分享。[ClickStack AI notebooks](https://clickhouse.com/blog/observability-mcp-server-ai-notebooks) 提供了一个共同界面，把查询序列、假设、证据和结论都记录下来。结果不只是一个答案，而是一次可复用的调查——工程师和后来的 agent 都能审阅并扩展。
 
 <video autoplay="1" muted="1" loop="1" controls="0">
   <source src="https://clickhouse.com/uploads/ai_notebook_68c9c66d8e.mp4" type="video/mp4" />
@@ -120,7 +120,7 @@ Grafana 的架构刻意是多引擎的。它的强项在于通过统一框架呈
 
 两种模型都不是普适的更优：Grafana 的多引擎设计优先考虑在广泛技术版图上的灵活性，而 ClickStack 的单引擎设计则带来更紧的集成、更简单的关联，以及围绕 ClickHouse 的更深优化。
 
-{{< figure src="/images/posts/clickhouse/blog-0171-choosing-between-clickstack-and-grafana-for-clickhouse-observability/01-flow.svg" caption="选型判据：主库是不是只有 ClickHouse 决定界面的上限，PromQL 与跨系统看板需求决定还要不要保留 Grafana。" >}}
+![选型判据：主库是不是只有 ClickHouse 决定界面的上限，PromQL 与跨系统看板需求决定还要不要保留 Grafana。](/images/posts/clickhouse/blog-0171-choosing-between-clickstack-and-grafana-for-clickhouse-observability/01-flow.svg)
 
 ## 很多团队两个都用
 

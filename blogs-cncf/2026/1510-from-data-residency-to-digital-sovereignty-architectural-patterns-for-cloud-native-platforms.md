@@ -59,8 +59,7 @@
 
 下图是单集群隔离与租户集群隔离的对照，差别不在网络 ACL，而在于**每个边界是否拥有自己的控制面**：
 
-{{< figure src="/images/posts/cncf/1510-from-data-residency-to-digital-sovereignty-architectural-patterns-for-cloud-native-platforms/01-tenant-cluster-vs-namespace.svg"
-    caption="单集群方案把隔离寄托在 namespace 和 RBAC 上，CRD、admission webhook 与控制面仍是共享的；租户集群把隔离下沉到控制面本身，代价是每个租户多了一套需要监控、升级和备份的真实控制面。" >}}
+![单集群方案把隔离寄托在 namespace 和 RBAC 上，CRD、admission webhook 与控制面仍是共享的；租户集群把隔离下沉到控制面本身，代价是每个租户多了一套需要监控、升级和备份的真实控制面。](/images/posts/cncf/1510-from-data-residency-to-digital-sovereignty-architectural-patterns-for-cloud-native-platforms/01-tenant-cluster-vs-namespace.svg)
 
 租户集群有几个性质与主权直接相关。
 
@@ -117,8 +116,7 @@ EU 租户集群里一个被攻陷的 admission webhook 无法伸进 UK 租户集
 
 下图把这条栈从上到下摊开，可以看出每一层如何向内继承上一层的辖区边界：
 
-{{< figure src="/images/posts/cncf/1510-from-data-residency-to-digital-sovereignty-architectural-patterns-for-cloud-native-platforms/02-jurisdiction-stack.svg"
-    caption="主权平台的纵向分层：业务侧只看到租户集群，而辖区约束要一直贯穿到存储、审计 sink、密钥管理与硬件供给，中间任何一层跨出去都会让上层的声明失效。" >}}
+![主权平台的纵向分层：业务侧只看到租户集群，而辖区约束要一直贯穿到存储、审计 sink、密钥管理与硬件供给，中间任何一层跨出去都会让上层的声明失效。](/images/posts/cncf/1510-from-data-residency-to-digital-sovereignty-architectural-patterns-for-cloud-native-platforms/02-jurisdiction-stack.svg)
 
 这一点对 AI 云浪潮尤其重要。GPU 密集负载一直是依赖超级云厂商最响亮理由，同时也是在 [EU AI Act](https://artificialintelligenceact.eu/) 第 12 条日志与治理要求下暴露最多的负载。一套「主权裸金属上的 GPU 底层集群 + 按客户或按辖区的租户集群（通过 [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/) 获得 GPU 访问）」的模式，让 AI 平台团队能同时回答两个问题：「训练跑在哪？」和「谁能传票调走权重？」
 

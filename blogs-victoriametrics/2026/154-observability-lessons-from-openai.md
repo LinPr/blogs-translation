@@ -42,7 +42,7 @@
 
 我们不知道 OpenAI 具体是怎么给 Codex agent 实现可观测性的——文章里没有涉及那部分。不过，我们可以用 Docker 把本地开发的这套环境复现出来。
 
-你需要的东西只有一个 Docker Compose 文件。可以拿 Alexander 在文章 [「AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack」](/blog/ai-agents-observability/index.html) 里用过的 `docker-compose.yml` 作为起点。
+你需要的东西只有一个 Docker Compose 文件。可以拿 Alexander 在文章 [「AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack」](https://victoriametrics.com/blog/ai-agents-observability/index.html) 里用过的 `docker-compose.yml` 作为起点。
 
 我这里只是把 volumes 删掉了，因为不需要持久化存储；容器一停，遥测数据就没了。
 
@@ -158,7 +158,7 @@ VictoriaMetrics 可观测性栈就位之后，开发循环就变成了：
 
 如果你对可观测性和 AI 都感兴趣，这几篇文章值得一看：
 
-- [AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack](/blog/ai-agents-observability/index.html)
+- [AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack](https://victoriametrics.com/blog/ai-agents-observability/index.html)
 - [Vibe coding tools observability with VictoriaMetrics Stack and OpenTelemetry](https://new.victoriametrics.com/blog/vibe-coding-observability/)
 - 看看 VictoriaMetrics 的 [AI Tools](https://docs.victoriametrics.com/ai-tools/)
 

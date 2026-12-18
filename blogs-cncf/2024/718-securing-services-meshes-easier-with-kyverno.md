@@ -59,7 +59,7 @@ initContainers:
 - 会与其他 CNI 插件产生潜在冲突，因为它们彼此并不知道对方存在，而如何把多个 CNI 串起来并没有标准做法。
 - 在集群水平扩容或节点重启期间会产生潜在的竞态：DaemonSet 的 Pod 可能还没启动，工作负载 Pod 就先起来了。
 
-{{< figure src="/images/posts/cncf/718-securing-services-meshes-easier-with-kyverno/02-init-vs-cni.svg" caption="两条路线：左侧是网格自带的 initContainer（权限随 Pod 扩散），右侧是 CNI 插件 DaemonSet（权限收敛到单个 Namespace 的单个工作负载）。" >}}
+![两条路线：左侧是网格自带的 initContainer（权限随 Pod 扩散），右侧是 CNI 插件 DaemonSet（权限收敛到单个 Namespace 的单个工作负载）。](/images/posts/cncf/718-securing-services-meshes-easier-with-kyverno/02-init-vs-cni.svg)
 
 ## 问题的关键
 
@@ -80,7 +80,7 @@ initContainers:
 
 很多人在这件事上受挫，原因之一是 Pod Security Admission（PSA）。使用 PSA 时，你能做到的最细粒度就是从上面数第三条：关掉包含该检查的 profile。由于 restricted profile 包含了 baseline profile，在 Namespace 上关掉 baseline 基本等同于完全不实施 Pod 安全。正是这一限制催生了 CNI 插件方案：如果服务网格能把这些提升权限的需求集中到单个控制器（一个 DaemonSet）里，而该控制器只运行在单个 Namespace 中，那我们基本上就可以只对那一个 Namespace 做例外。
 
-{{< figure src="/images/posts/cncf/718-securing-services-meshes-easier-with-kyverno/01-exclusion-funnel.svg" caption="排除范围的六档漏斗：PSA 只能做到第三档——关掉整个 profile；越往下越精准，但需要策略语言支持「镜像 + 字段位置」级别的条件。" >}}
+![排除范围的六档漏斗：PSA 只能做到第三档——关掉整个 profile；越往下越精准，但需要策略语言支持「镜像 + 字段位置」级别的条件。](/images/posts/cncf/718-securing-services-meshes-easier-with-kyverno/01-exclusion-funnel.svg)
 
 ## Kyverno 中的策略
 

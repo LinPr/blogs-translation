@@ -43,7 +43,7 @@
 
 ### New Contributor Workshop
 
-参加过[上一届 New Contributor Workshop](/blog/2018/12/05/new-contributor-workshop-shanghai/)（NCW）的学员认为它极有价值，这场活动也帮助不少希望参与 Kubernetes 社区的亚太开发者找到了方向。
+参加过[上一届 New Contributor Workshop](https://kubernetes.io/blog/2018/12/05/new-contributor-workshop-shanghai/)（NCW）的学员认为它极有价值，这场活动也帮助不少希望参与 Kubernetes 社区的亚太开发者找到了方向。
 
 > 「这是熟悉社区的一站式入口。」一位参与者说。
 

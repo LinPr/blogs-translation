@@ -99,8 +99,7 @@ Ollama 的职责是加载模型并高效生成响应。它不该同时决定一�
 
 下图示意这层策略的落点——它夹在用户与模型之间，把「请求转发」和「规则判定」放在同一个位置：
 
-{{< figure src="/images/posts/cncf/1457-llms-on-kubernetes-part-1-understanding-the-threat-model/01-policy-layer.svg"
-    caption="策略层位于 Open WebUI 与 Ollama 之间：请求先过 prompt 检测与模型白名单，响应再过输出过滤，两处都受策略约束。" >}}
+![策略层位于 Open WebUI 与 Ollama 之间：请求先过 prompt 检测与模型白名单，响应再过输出过滤，两处都受策略约束。](/images/posts/cncf/1457-llms-on-kubernetes-part-1-understanding-the-threat-model/01-policy-layer.svg)
 
 ## 如何选择策略层
 

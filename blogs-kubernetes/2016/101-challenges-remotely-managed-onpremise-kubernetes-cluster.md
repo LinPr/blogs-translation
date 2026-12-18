@@ -42,7 +42,7 @@
 
 **kubelet 也要容器化？**
 
-我们遇到的另一个坎，源自最初决定按 [Multi-node Docker Deployment Guide](/docs/getting-started-guides/docker-multinode/) 的建议把 kubelet 跑在容器里。我们发现这种做法的复杂度会引出许多难以排查的 bug，而且这些 bug 对 Kubernetes、Docker 与节点 OS 三者的版本组合很敏感。举个例子：为了支持 [Service Account](/docs/user-guide/service-accounts/) 机制，kubelet 需要把包含 secret 的目录挂进容器。事实证明[在容器内部做这件事很棘手](https://github.com/kubernetes/kubernetes/issues/6848)，需要一串[复杂的步骤](https://github.com/kubernetes/kubernetes/blob/release-1.0/pkg/util/mount/nsenter_mount.go#L37)，而这串步骤相当脆弱。在连续修掉一连串问题之后，我们最终决定把 kubelet 作为宿主机 OS 上的原生程序运行，稳定性随之显著改善。
+我们遇到的另一个坎，源自最初决定按 [Multi-node Docker Deployment Guide](https://kubernetes.io/docs/getting-started-guides/docker-multinode/) 的建议把 kubelet 跑在容器里。我们发现这种做法的复杂度会引出许多难以排查的 bug，而且这些 bug 对 Kubernetes、Docker 与节点 OS 三者的版本组合很敏感。举个例子：为了支持 [Service Account](https://kubernetes.io/docs/user-guide/service-accounts/) 机制，kubelet 需要把包含 secret 的目录挂进容器。事实证明[在容器内部做这件事很棘手](https://github.com/kubernetes/kubernetes/issues/6848)，需要一串[复杂的步骤](https://github.com/kubernetes/kubernetes/blob/release-1.0/pkg/util/mount/nsenter_mount.go#L37)，而这串步骤相当脆弱。在连续修掉一连串问题之后，我们最终决定把 kubelet 作为宿主机 OS 上的原生程序运行，稳定性随之显著改善。
 
 > 💡 **译注**：为什么「在容器里挂载宿主机目录」当年会这么难？因为 kubelet 本身跑在容器里时，它看到的挂载命名空间不是宿主机的；它要往业务容器里挂 secret，就必须先切进宿主机的 mount namespace 再执行 mount，这正是那串 `nsenter` 调用的由来。而 `nsenter` 依赖宿主机的 `nsenter` 二进制、依赖 PID 1 的可见性、还依赖容器以 `privileged` 或 `hostPID` 方式启动，环境稍有差异（发行版、Docker 版本、SELinux）就会失败。把 kubelet 放回宿主机后，它天然就在正确的命名空间里，这条脆弱链路直接消失——这也解释了后来 kubeadm 为什么坚持把 kubelet 作为 systemd 服务跑，而不是容器。
 
@@ -56,7 +56,7 @@ SaaS 托管的私有云，其价值之一就是 SaaS 团队的持续监控与问
 
 下图示意这套「SaaS 侧控制、客户侧执行」的通路——注意节点是先被授权进池、再被划给某个集群的：
 
-{{< figure src="/images/posts/kubernetes/101-challenges-remotely-managed-onpremise-kubernetes-cluster/01-flow.svg" caption="节点装上 RPM/DEB 后 agent 主动向 SaaS 注册，先进入 node pool 待命，真正 attach 到集群时才由 CM server 下发配置脚本完成初始化——这条链路替代了「登录机器手工装」的传统做法。" >}}
+![节点装上 RPM/DEB 后 agent 主动向 SaaS 注册，先进入 node pool 待命，真正 attach 到集群时才由 CM server 下发配置脚本完成初始化——这条链路替代了「登录机器手工装」的传统做法。](/images/posts/kubernetes/101-challenges-remotely-managed-onpremise-kubernetes-cluster/01-flow.svg)
 
 **后续话题**
 

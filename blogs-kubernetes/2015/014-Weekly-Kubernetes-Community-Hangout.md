@@ -57,10 +57,10 @@
 
 下图示意从 API 对象到容器挂载点的注入路径：
 
-{{< figure src="/images/posts/kubernetes/014-Weekly-Kubernetes-Community-Hangout/01-serviceaccount-token.svg" caption="ServiceAccount 提供身份、ServiceAccountToken 提供凭据，kubelet 负责把 token 以文件形式挂进容器，应用因此无需在镜像里内置任何密钥。" >}}
+![ServiceAccount 提供身份、ServiceAccountToken 提供凭据，kubelet 负责把 token 以文件形式挂进容器，应用因此无需在镜像里内置任何密钥。](/images/posts/kubernetes/014-Weekly-Kubernetes-Community-Hangout/01-serviceaccount-token.svg)
 
-- [←上一篇](/blog/2015/05/kubernetes-release-0160/)
-- [下一篇→](/blog/2015/05/resource-usage-monitoring-kubernetes/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/kubernetes-release-0160/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/resource-usage-monitoring-kubernetes/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

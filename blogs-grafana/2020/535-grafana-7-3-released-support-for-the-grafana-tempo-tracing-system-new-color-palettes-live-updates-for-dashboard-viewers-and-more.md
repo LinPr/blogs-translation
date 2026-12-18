@@ -23,17 +23,17 @@
 
 Grafana v7.3 已发布！
 
-[获取 7.3](/get/?utm_source=blog&utm_campaign=v73)
+[获取 7.3](https://grafana.com/get/?utm_source=blog&utm_campaign=v73)
 
-在 Grafana 7.0 中，我们让追踪成为 Grafana 里与 metrics、logs 并列的[一等公民](/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)，从而补齐了我们的可观测性故事。那次发布包含与 Jaeger、Zipkin 的集成；本月早些时候，我们宣布了[与 AWS X-Ray 的集成](/blog/2020/10/05/introducing-the-aws-x-ray-integration-with-grafana/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。周一在 ObservabilityCON 上，我们宣布了 [Grafana Tempo——我们新的开源分布式追踪系统](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。Tempo 可大规模扩展、成本可控、易于运维。
+在 Grafana 7.0 中，我们让追踪成为 Grafana 里与 metrics、logs 并列的[一等公民](https://grafana.com/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)，从而补齐了我们的可观测性故事。那次发布包含与 Jaeger、Zipkin 的集成；本月早些时候，我们宣布了[与 AWS X-Ray 的集成](https://grafana.com/blog/2020/10/05/introducing-the-aws-x-ray-integration-with-grafana/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。周一在 ObservabilityCON 上，我们宣布了 [Grafana Tempo——我们新的开源分布式追踪系统](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。Tempo 可大规模扩展、成本可控、易于运维。
 
-我们把 Grafana 打造成了开放、可组合的可观测性平台，让你可以挑选适合自己需求的数据源。但我们也有自己精挑细选、优先推荐的可观测性栈——[Grafana](/oss/grafana?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)、[Prometheus](/oss/prometheus/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)、[Loki](/oss/loki/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)，以及现在的 [Tempo](/oss/tempo/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)——它驱动着我们的 [Grafana Cloud](/products/cloud/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 和 [Grafana Enterprise](/products/enterprise/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 产品，同时也能与你在 metrics、logs、tracing 上的其他选择和平共处。
+我们把 Grafana 打造成了开放、可组合的可观测性平台，让你可以挑选适合自己需求的数据源。但我们也有自己精挑细选、优先推荐的可观测性栈——[Grafana](https://grafana.com/oss/grafana?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)、[Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)、[Loki](https://grafana.com/oss/loki/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)，以及现在的 [Tempo](https://grafana.com/oss/tempo/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)——它驱动着我们的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 和 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 产品，同时也能与你在 metrics、logs、tracing 上的其他选择和平共处。
 
 7.3 的大新闻就是围绕 Tempo 的支持。这条下钻路径大体是这样：
 
-{{< figure src="/images/posts/grafana/535-grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more/01-trace-path.svg" caption="从指标下钻到 trace 再跳到日志：exemplar 在采样点上携带 trace id，Tempo 靠这个 id 去对象存储取整条 trace，再用同一批 service/pod 标签把视图落到 Loki。" >}}
+![从指标下钻到 trace 再跳到日志：exemplar 在采样点上携带 trace id，Tempo 靠这个 id 去对象存储取整条 trace，再用同一批 service/pod 标签把视图落到 Loki。](/images/posts/grafana/535-grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more/01-trace-path.svg)
 
-想抢先了解 Tempo 如何使用 exemplars、以及从 traces 到 logs 的工作流，可以点播这场 ObservabilityCON 演讲[《用 Grafana 让追踪变简单》](/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)。想看 7.3 的演示，请点播[《Grafana：开放、可组合的可观测性平台》](/go/observabilitycon/2020/grafana-the-open-and-composable-observability-platform/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
+想抢先了解 Tempo 如何使用 exemplars、以及从 traces 到 logs 的工作流，可以点播这场 ObservabilityCON 演讲[《用 Grafana 让追踪变简单》](https://grafana.com/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)。想看 7.3 的演示，请点播[《Grafana：开放、可组合的可观测性平台》](https://grafana.com/go/observabilitycon/2020/grafana-the-open-and-composable-observability-platform/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
 
 > 💡 **译注**：为什么 7.3 单为一个后端发版？因为 trace viewer 在 7.0 里只能读 Jaeger、Zipkin 这类「自带索引」的后端，而 Tempo 故意不建全量索引——它只按 trace id 去对象存储取数据。所以必须有人告诉 Grafana「这条 trace 的 id 在哪」，exemplar 就是那个连接件：Prometheus 在采样点上挂一个 trace id，Grafana 从曲线的某个点直接跳到对应 trace，再由 trace 里的 service name 关联到 Loki 日志。7.3 支持 Tempo，等价于把「指标 → trace → 日志」这条跳转链路接完整。
 
@@ -55,11 +55,11 @@ Grafana v7.3 已发布！
 
 Grafana 7.3 提供了新的标准化颜色选项，让你对可视化的着色有更多控制。除了按调色板或按阈值着色之外，你现在还可以选择连续（渐变）配色方案。Grafana 根据 min/max 值来解释颜色，所以你可以把一个普通的 table 面板变成热力图。这些调色板还会感知主题：它们会根据查看者使用的浅色或深色主题自动适配。这是我们已经想做很久的功能。能让 dashboard 保持视觉一致，感觉很好。
 
-更多信息请参考 Grafana 文档中的[配色方案](/docs/grafana/latest/panels/field-options/standard-field-options/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#color-scheme)。
+更多信息请参考 Grafana 文档中的[配色方案](https://grafana.com/docs/grafana/latest/panels/field-options/standard-field-options/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#color-scheme)。
 
 ## 短链接
 
-这个社区贡献（[感谢 MisterSquishy](https://github.com/grafana/grafana/pull/27409)！）让你在分享 dashboard、面板或 Explore 查询时可以生成[短链接](/docs/grafana/latest/explore/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。它在 Explore 里尤其有用，因为那里的链接会变得非常长。
+这个社区贡献（[感谢 MisterSquishy](https://github.com/grafana/grafana/pull/27409)！）让你在分享 dashboard、面板或 Explore 查询时可以生成[短链接](https://grafana.com/docs/grafana/latest/explore/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。它在 Explore 里尤其有用，因为那里的链接会变得非常长。
 
 ## 表格改进与新的图片单元格模式
 
@@ -77,15 +77,15 @@ Grafana 7.3 提供了新的标准化颜色选项，让你对可视化的着色�
 
 ## Grafana Enterprise 中的数据源使用洞察
 
-这个功能面向持有 [Grafana Enterprise](/products/enterprise/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 许可的客户，让你跟踪数据源的查询耗时、查询次数和错误次数，从而更好地理解它在组织内是怎样被使用的。这样你就能做出必要的调整，让数据源对团队保持可靠、有用。更多信息见[文档](/docs/grafana/latest/enterprise/usage-insights/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#data-source-insights)。
+这个功能面向持有 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text) 许可的客户，让你跟踪数据源的查询耗时、查询次数和错误次数，从而更好地理解它在组织内是怎样被使用的。这样你就能做出必要的调整，让数据源对团队保持可靠、有用。更多信息见[文档](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#data-source-insights)。
 
 ## Grafana Enterprise 中的审计
 
-审计日志让你可以追踪 Grafana 实例里的用户操作——你的日志与指标里可能含有敏感信息。使用这个 Enterprise 功能，你可以更容易地发现和缓解可疑活动，并满足合规要求。更多信息请[阅读文档](/docs/grafana/latest/enterprise/auditing/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
+审计日志让你可以追踪 Grafana 实例里的用户操作——你的日志与指标里可能含有敏感信息。使用这个 Enterprise 功能，你可以更容易地发现和缓解可疑活动，并满足合规要求。更多信息请[阅读文档](https://grafana.com/docs/grafana/latest/enterprise/auditing/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
 
 ## 面向 AWS 用户的 Sigv4 认证
 
-如果你在用 AWS Elasticsearch，这条消息值得注意：这个版本[启用了 Sigv4 认证](https://github.com/grafana/grafana/pull/27552)，即 AWS 事实上的请求签名流程。在 Grafana 7.3 中，你可以把 Elasticsearch 数据源配置成直接访问你的 Amazon Elasticsearch Service 集群。更多细节请参考 [Elasticsearch 文档](/docs/grafana/latest/datasources/elasticsearch/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#aws-signature-version-4-authentication)。
+如果你在用 AWS Elasticsearch，这条消息值得注意：这个版本[启用了 Sigv4 认证](https://github.com/grafana/grafana/pull/27552)，即 AWS 事实上的请求签名流程。在 Grafana 7.3 中，你可以把 Elasticsearch 数据源配置成直接访问你的 Amazon Elasticsearch Service 集群。更多细节请参考 [Elasticsearch 文档](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#aws-signature-version-4-authentication)。
 
 ## Elasticsearch 中的多重 pipeline 聚合
 
@@ -97,11 +97,11 @@ Grafana 7.3 提供了新的标准化颜色选项，让你对可视化的着色�
 
 在 v7.0 中，我们引入了新的 table 面板和 inspect 模式，其中包含 Download CSV。但「导出 CSV 给 Excel 用」这个能力被去掉了。事实证明，Grafana 用户很爱他们的 Excel！在大量请求之后，这个来自 tomdaly 的[社区贡献](https://github.com/grafana/grafana/pull/27284)把它加了回来。
 
-更多信息请参考 Grafana 文档中的[把原始查询结果下载为 CSV](/docs/grafana/latest/panels/inspect-panel/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#download-raw-query-results-as-csv)。
+更多信息请参考 Grafana 文档中的[把原始查询结果下载为 CSV](https://grafana.com/docs/grafana/latest/panels/inspect-panel/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text#download-raw-query-results-as-csv)。
 
 ## 插件签名
 
-从 7.0 起，Grafana 就具备在加载后端插件前[验证其签名](/docs/grafana/latest/plugins/plugin-signature-verification/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)的能力，从而让用户确信自己没有在服务器上运行未经验证的代码。Grafana 插件作者请注意：[在不久的将来，我们会要求所有插件都必须签名](https://docs.google.com/document/d/16WahA8Np76-PjXm-utxucqyDWj6b50j1ebzpQEtW4GE/edit#)。
+从 7.0 起，Grafana 就具备在加载后端插件前[验证其签名](https://grafana.com/docs/grafana/latest/plugins/plugin-signature-verification/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)的能力，从而让用户确信自己没有在服务器上运行未经验证的代码。Grafana 插件作者请注意：[在不久的将来，我们会要求所有插件都必须签名](https://docs.google.com/document/d/16WahA8Np76-PjXm-utxucqyDWj6b50j1ebzpQEtW4GE/edit#)。
 
 ## 向 dashboard 广播实时更新
 
@@ -115,11 +115,11 @@ Grafana 7.3 提供了新的标准化颜色选项，让你对可视化的着色�
 
 ## 升级 Grafana
 
-[今天就下载 Grafana 7.3，或者在云端试用](/get/?utm_source=blog&utm_campaign=v73&pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
+[今天就下载 Grafana 7.3，或者在云端试用](https://grafana.com/get/?utm_source=blog&utm_campaign=v73&pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
 
-升级 Grafana 安装的更多信息请参考[升级文档](/docs/grafana/latest/installation/upgrading/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
+升级 Grafana 安装的更多信息请参考[升级文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-7-3-released-support-for-the-grafana-tempo-tracing-system-new-color-palettes-live-updates-for-dashboard-viewers-and-more&plcmt=in-text)。
 
-想开始用 Grafana？[看这个 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
+想开始用 Grafana？[看这个 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
 
 ## 致谢
 

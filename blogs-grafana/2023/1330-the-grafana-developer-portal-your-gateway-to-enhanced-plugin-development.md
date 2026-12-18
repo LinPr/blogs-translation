@@ -17,21 +17,21 @@
 
 ## 导读
 
-随着 Grafana 持续演进，我们始终致力于改善 Grafana 用户的体验，也包括在平台之上构建应用的开发者。今天，我们很高兴介绍这一演进中的下一步 —— 全新的 [Grafana 开发者门户](/developers?pg=blog&plcmt=body-txt)：一个为希望扩展 Grafana 能力的开发者精心打造的精选资源中心。
+随着 Grafana 持续演进，我们始终致力于改善 Grafana 用户的体验，也包括在平台之上构建应用的开发者。今天，我们很高兴介绍这一演进中的下一步 —— 全新的 [Grafana 开发者门户](https://grafana.com/developers?pg=blog&plcmt=body-txt)：一个为希望扩展 Grafana 能力的开发者精心打造的精选资源中心。
 
 ---
 
 # 为什么需要开发者门户？
 
-随着 [Grafana](/grafana?pg=blog&plcmt=body-txt) 生态不断扩张，我们看到对专门空间的需求日益增长 —— 开发者可以在那里轻松获取必备文档、教程与工具。新站点 [grafana.com/developers](/developers?pg=blog&plcmt=body-txt) 正是我们对这一需求的回应，它提供了一个统一资源，专为希望把更多能力带入 Grafana 平台的软件工程师打造。
+随着 [Grafana](https://grafana.com/grafana?pg=blog&plcmt=body-txt) 生态不断扩张，我们看到对专门空间的需求日益增长 —— 开发者可以在那里轻松获取必备文档、教程与工具。新站点 [grafana.com/developers](https://grafana.com/developers?pg=blog&plcmt=body-txt) 正是我们对这一需求的回应，它提供了一个统一资源，专为希望把更多能力带入 Grafana 平台的软件工程师打造。
 
-我们的新门户把近年来由 Grafana Labs 开发团队围绕插件、[Grafana Scenes](/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=blog&plcmt=body-txt) 与 Grafana 设计系统搭建的多个开发者向微站点整合在一起。该站点并不是 [Grafana 文档](/docs?pg=blog&plcmt=body-txt)的替代品，而是一个互补资源，让你比以往更容易学会如何通过自定义构建的应用增强 Grafana 的能力。
+我们的新门户把近年来由 Grafana Labs 开发团队围绕插件、[Grafana Scenes](https://grafana.com/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=blog&plcmt=body-txt) 与 Grafana 设计系统搭建的多个开发者向微站点整合在一起。该站点并不是 [Grafana 文档](https://grafana.com/docs?pg=blog&plcmt=body-txt)的替代品，而是一个互补资源，让你比以往更容易学会如何通过自定义构建的应用增强 Grafana 的能力。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 # Grafana 开发者门户包含什么
 
-Grafana 开发者门户汇聚了大量信息，包括专门针对应用开发的[文档](/developers/plugin-tools?pg=blog&plcmt=body-txt) —— 我们把这些内容整理成了更顺畅的用户体验。这里还有帮你上手的插件工具与指南，以及与其他 Grafana 开发者互动、为我们的[开源项目](/oss/?pg=blog&plcmt=body-txt)做贡献的机会。
+Grafana 开发者门户汇聚了大量信息，包括专门针对应用开发的[文档](https://grafana.com/developers/plugin-tools?pg=blog&plcmt=body-txt) —— 我们把这些内容整理成了更顺畅的用户体验。这里还有帮你上手的插件工具与指南，以及与其他 Grafana 开发者互动、为我们的[开源项目](https://grafana.com/oss/?pg=blog&plcmt=body-txt)做贡献的机会。
 
 进入门户后，你会看到这些内容被划分为以下几个区域。
 
@@ -57,7 +57,7 @@ Grafana Scenes 是一套简单直观的 API，让你能快速构建类似 Grafan
 
 下面是充分利用 Grafana 开发者门户的路线图：
 
-1. **访问 [grafana.com/developers](/developers?pg=blog&plcmt=body-txt)。** 直接导航到我们的新站点，或在 Grafana 首页点击 **Learn** > **Technical Learning** > **Plugin development**。
+1. **访问 [grafana.com/developers](https://grafana.com/developers?pg=blog&plcmt=body-txt)。** 直接导航到我们的新站点，或在 Grafana 首页点击 **Learn** > **Technical Learning** > **Plugin development**。
 2. **开始构建。** 探索可用的资源，把新知识用起来。如果你是 Grafana 开发新手，试试做出你的第一个插件或 Grafana Scenes 应用。
 3. **与社区连接。** 沉浸在活跃的 Grafana 开发者社区中，在我们的社区论坛上与 Grafana 同好交流。提问、分享经验、参与有成果的讨论；Grafanista 和我们的朋友们就在一键之外！
 4. **做贡献。** OSS 是我们的基因，我们也希望你参与开源技术的创新！开发者门户上大多数页面都带有链接，你可以立刻为改进我们的文档提出建议。你还能找到 Grafana 贡献者指南与贡献者许可协议（CLA）的链接，以便把你的代码分享给世界。

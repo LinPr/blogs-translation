@@ -27,7 +27,7 @@
 
 我们愿意相信，dogfooding 就是 Grafana Labs 的超能力。
 
-那么我讲这些是要铺垫什么？我想说的是，我们正在把 [Grafana Cloud](/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text) 的告警体验改造成一个相当棒的东西。需要说明的是，关于它的细节我们暂时还不能全部公开（等能说的时候，我们一定会告诉全世界——我也会回来写一篇教程）。所以这一次，我想聊的是**过程**，而不是产品本身。
+那么我讲这些是要铺垫什么？我想说的是，我们正在把 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text) 的告警体验改造成一个相当棒的东西。需要说明的是，关于它的细节我们暂时还不能全部公开（等能说的时候，我们一定会告诉全世界——我也会回来写一篇教程）。所以这一次，我想聊的是**过程**，而不是产品本身。
 
 空谈帮不了任何人，我们还是直接钻进细节里。
 
@@ -39,7 +39,7 @@
 
 当然，这样做也有代价：变更速度快，意味着认知负担更高。但好的一面是，这让我们的工程师和整个公司都更具适应力。事实上在 Grafana Labs，我们乐于接受「变化是唯一的常量」这个想法。
 
-今天，我们内部的告警与规则评估工作流，跟 Grafana Cloud 客户用的是同一套；我们根据日常使用中观察到的现象，持续对它做改进。（关于 30 天的 Grafana Cloud 试用，可以看[这里](/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text)。）
+今天，我们内部的告警与规则评估工作流，跟 Grafana Cloud 客户用的是同一套；我们根据日常使用中观察到的现象，持续对它做改进。（关于 30 天的 Grafana Cloud 试用，可以看[这里](https://grafana.com/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text)。）
 
 > 💡 **译注**：这句「同一套工作流」的实际含义是，Grafana 的告警规则并不跑在某个 Grafana 实例里，而是作为 Cortex 的 ruler 组件的一部分被集中评估——规则的 CRUD 走 `cortex-tools` 打出的 ruler API，规则文件落在对象存储里，再由一群 ruler 分片执行。正因如此，内部团队和外部客户差别只剩「租户 ID 与配额」这一层，dogfooding 才测得到真正的多租户隔离、限流和规则分发问题；如果内部改用一套本地磁盘上的规则文件，这些坑就全都测不出来。
 
@@ -55,7 +55,7 @@
 
 做产品并用产品，是 Grafana Labs 一切工作的核心。它让每个人都参与其中，也让产品开发的早期阶段和发布本身一样令人兴奋。沿途获得的反馈不仅把产品推向更好的方向，也让整个开发生命周期变得有意思、有乐趣。
 
-尽管我们很爱把新产品整合进内部工作，但真正重要的还是把它们交给公众。发布之后我会再回来，聊聊改进后的 [Grafana Cloud](/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text) 告警体验，并分享一些我们确信对你有用的配置和示例……因为这些我们都已经自己先试过了。
+尽管我们很爱把新产品整合进内部工作，但真正重要的还是把它们交给公众。发布之后我会再回来，聊聊改进后的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-were-using-dogfooding-to-serve-up-better-alerting-for-grafana-cloud&plcmt=in-text) 告警体验，并分享一些我们确信对你有用的配置和示例……因为这些我们都已经自己先试过了。
 
 ---
 

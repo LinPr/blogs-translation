@@ -160,13 +160,11 @@ spec:
 
 下图是请求从 Gateway 到具体 LLM 副本的完整路径，注意 ESE 是在 Envoy 已收窄到「哪个端点」这一步才接管决策的：
 
-{{< figure src="/images/posts/cncf/1188-deep-dive-into-the-gateway-api-inference-extension/01-request-path.svg"
-    caption="请求路径：HTTPRoute 把 modelName 交给 InferencePool，ESE 从请求体取出 modelName 与 Real-Time Metrics 后挑出具体副本，而不是让 Envoy 按 round robin 直接选。" >}}
+![请求路径：HTTPRoute 把 modelName 交给 InferencePool，ESE 从请求体取出 modelName 与 Real-Time Metrics 后挑出具体副本，而不是让 Envoy 按 round robin 直接选。](/images/posts/cncf/1188-deep-dive-into-the-gateway-api-inference-extension/01-request-path.svg)
 
 上面三个算例里反复出现同一套判据，把它们按顺序画出来就是一条会「短路」的过滤链：
 
-{{< figure src="/images/posts/cncf/1188-deep-dive-into-the-gateway-api-inference-extension/02-filter-chain.svg"
-    caption="ESE 过滤链：Critical 与 Sheddable 在第二级分叉，Sheddable 无容量时直接丢弃，Critical 无容量时退化为按队列区间取第一段再比 LoRA 亲和。" >}}
+![ESE 过滤链：Critical 与 Sheddable 在第二级分叉，Sheddable 无容量时直接丢弃，Critical 无容量时退化为按队列区间取第一段再比 LoRA 亲和。](/images/posts/cncf/1188-deep-dive-into-the-gateway-api-inference-extension/02-filter-chain.svg)
 
 > 💡 **译注**：为什么「确认 criticality」要放在第一步，而不是先挑最快的副本？因为这两类请求的失败代价完全不同。Critical 请求对应线上实时服务，宁可多等一会儿也要给出结果；Sheddable 请求对应离线或尽力而为的批处理，让它排队只会把 GPU 从实时流量里抢走，所以宁可丢弃——这就是 load shedding 的含义。把它放在过滤链最前面，意味着后面所有判据的阈值都可以按请求类别各用一套：Critical 看队列 < 50 就够，Sheddable 却要求队列 < 5 且 KV cache < 80%，后者更严，因为它的存在本身不该挤占前排容量。
 

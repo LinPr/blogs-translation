@@ -356,7 +356,7 @@ Execution Time: 368.866 ms
 
 3. 如果你确实设置了 advice，几个月后复查一次，因为数据分布和查询模式的变化会让它变得适得其反。
 
-{{< figure src="/images/posts/clickhouse/blog-0737-pg-plan-advice-postgresql-19/01-flow.svg" caption="推荐的 pg_plan_advice 工作流：提示只在特定数据分布下有效，所以「固化」之后必须留一条定时复查的回路，否则它会从解药变成毒药。" >}}
+![推荐的 pg_plan_advice 工作流：提示只在特定数据分布下有效，所以「固化」之后必须留一条定时复查的回路，否则它会从解药变成毒药。](/images/posts/clickhouse/blog-0737-pg-plan-advice-postgresql-19/01-flow.svg)
 
 ---
 

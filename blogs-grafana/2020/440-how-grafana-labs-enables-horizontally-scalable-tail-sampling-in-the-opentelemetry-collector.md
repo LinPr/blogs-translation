@@ -23,7 +23,7 @@
 
 追踪（tracing）是给分布式应用做性能分析时被广泛采用的方案。它让开发者能查看服务调用图、在细粒度上跟踪服务延迟，也是值班工程师在故障期间下钻排查问题服务时的顺手工具。市面上的开源分布式追踪框架不少，包括 [Jaeger](https://github.com/jaegertracing/jaeger)、[Zipkin](https://zipkin.io/) 和 [OpenTelemetry](https://opentelemetry.io/)。这些项目既提供给客户端应用做埋点的库，也提供处理、存储和查询追踪数据的组件。
 
-在 Grafana Labs，我们[大量使用 Jaeger](/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector&plcmt=in-text) 和 OpenTelemetry 来跟踪生产环境里包括 Cortex、Metrictank 和 Loki 在内的多个项目的性能。
+在 Grafana Labs，我们[大量使用 Jaeger](https://grafana.com/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector&plcmt=in-text) 和 OpenTelemetry 来跟踪生产环境里包括 Cortex、Metrictank 和 Loki 在内的多个项目的性能。
 
 ## 采样：应对大数据量
 
@@ -54,11 +54,11 @@ aggregate processor 的工作方式是：通过 DNS 发现 Collector 的 peer �
 
 下图示意这条处理链路：
 
-{{< figure src="/images/posts/grafana/440-how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector/01-aggregate-route.svg" caption="aggregate processor 位于 tail sampling processor 之前：先按 traceID 把 span 路由到归属实例，凑齐整条 trace 后才做采样决策，只有命中的 trace 才落盘。" >}}
+![aggregate processor 位于 tail sampling processor 之前：先按 traceID 把 span 路由到归属实例，凑齐整条 trace 后才做采样决策，只有命中的 trace 才落盘。](/images/posts/grafana/440-how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector/01-aggregate-route.svg)
 
 这两种 hash 的分工值得展开一层，因为它们回答的是两个不同层面的不确定性问题：
 
-{{< figure src="/images/posts/grafana/440-how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector/02-modulo-vs-jumphash.svg" caption="取模哈希在扩容时会把几乎整个键空间重新划分，jumphash 只重新分配约 1/N 的 trace，把 collector churn 造成的孤儿 span 控制在可接受范围。" >}}
+![取模哈希在扩容时会把几乎整个键空间重新划分，jumphash 只重新分配约 1/N 的 trace，把 collector churn 造成的孤儿 span 控制在可接受范围。](/images/posts/grafana/440-how-grafana-labs-enables-horizontally-scalable-tail-sampling-in-the-opentelemetry-collector/02-modulo-vs-jumphash.svg)
 
 > 💡 **译注**：为什么要先 FNV 再 jumphash，而不是直接对 traceID 做 jumphash？因为 jumphash 假定输入在桶之间大致均匀分布，而很多 SDK 生成的 traceID 高位熵不足（比如只用时间戳或自增计数器填充），直接拿去做跳跃哈希会让某些实例分到远超平均的 span，聚合节点变成热点。FNV 那一步的作用是先把质量不佳的输入「打散」成均匀的 64 位值，再交给 jumphash 决定归属——hash 在这里不是为了抗碰撞，而是为了把分布拉平。另外，jumphash 的「只迁移 1/N」这一性质依赖所有实例对节点列表看到同一个视图；DNS 记录更新有传播延迟，扩容窗口里短暂的不一致会让少量 trace 被分到两个实例，这是这套设计固有的代价，而不是 bug。
 

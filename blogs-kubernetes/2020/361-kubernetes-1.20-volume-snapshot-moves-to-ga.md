@@ -85,8 +85,7 @@ Volume Snapshot 特性包含以下组件：
 
 强烈建议 Kubernetes 发行方把 volume snapshot controller、CRD 和 validation webhook 作为集群管理流程的一部分打包并部署（与任何 CSI Driver 无关）。
 
-{{< figure src="/images/posts/kubernetes/361-kubernetes-1.20-volume-snapshot-moves-to-ga/01-snapshot-flow.svg"
-    caption="动态创建卷快照的组件链路：用户只声明 VolumeSnapshot，snapshot controller 生成并绑定 VolumeSnapshotContent，每个 CSI driver 旁的 CSI Snapshotter sidecar 负责真正调用驱动创建快照。" >}}
+![动态创建卷快照的组件链路：用户只声明 VolumeSnapshot，snapshot controller 生成并绑定 VolumeSnapshotContent，每个 CSI driver 旁的 CSI Snapshotter sidecar 负责真正调用驱动创建快照。](/images/posts/kubernetes/361-kubernetes-1.20-volume-snapshot-moves-to-ga/01-snapshot-flow.svg)
 
 #### 警告：
 
@@ -96,7 +95,7 @@ snapshot validation webhook 是从 v1beta1 平滑过渡到 v1 API 的关键组�
 
 ## 怎么用卷快照？
 
-假设所有必需组件（包括 CSI driver）都已部署并运行在你的集群上，你就可以用 `VolumeSnapshot` API 对象创建卷快照，或者用一个已存在的 `VolumeSnapshot` 来恢复 PVC——在 PVC 上指定 VolumeSnapshot 数据源即可。更多细节见[卷快照文档](/docs/concepts/storage/volume-snapshots/)。
+假设所有必需组件（包括 CSI driver）都已部署并运行在你的集群上，你就可以用 `VolumeSnapshot` API 对象创建卷快照，或者用一个已存在的 `VolumeSnapshot` 来恢复 PVC——在 PVC 上指定 VolumeSnapshot 数据源即可。更多细节见[卷快照文档](https://kubernetes.io/docs/concepts/storage/volume-snapshots/)。
 
 #### 注意：
 

@@ -31,7 +31,7 @@ Grafana Labs 完全致力于开源 OpenTelemetry 项目，有多位 Grafanista�
 
 ### OpenTelemetry eBPF Instrumentation
 
-2025 年，Grafana Labs [捐赠了 Beyla](/blog/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text)——那个基于 eBPF 的开源零代码插桩工具——给 OpenTelemetry，新项目名为 [OpenTelemetry eBPF Instrumentation](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation)（通常简称 OBI）。这标志着开源社区中零代码 eBPF 插桩演进的一个重要里程碑；自捐赠以来，eBPF 插桩的开发[明显提速](https://opentelemetry.io/blog/2025/obi-announcing-first-release/)，新协议不断加入、质量持续改进等等。
+2025 年，Grafana Labs [捐赠了 Beyla](https://grafana.com/blog/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text)——那个基于 eBPF 的开源零代码插桩工具——给 OpenTelemetry，新项目名为 [OpenTelemetry eBPF Instrumentation](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation)（通常简称 OBI）。这标志着开源社区中零代码 eBPF 插桩演进的一个重要里程碑；自捐赠以来，eBPF 插桩的开发[明显提速](https://opentelemetry.io/blog/2025/obi-announcing-first-release/)，新协议不断加入、质量持续改进等等。
 
 ### Semantic Conventions 稳定化
 
@@ -50,7 +50,7 @@ OpenTelemetry 项目在 2025 年有超过 4000 名贡献者，一篇博客实在
 - [JavaScript SDK](https://github.com/open-telemetry/opentelemetry-js) 现在完全兼容稳定的 HTTP 和 Database Semantic Conventions。
 - [Rust SDK Tower 包](https://github.com/open-telemetry/opentelemetry-rust-contrib/tree/main/opentelemetry-instrumentation-tower) 已具备 HTTP Server Metrics Semantic Convention 的稳定实现。
 - 增加了对复杂属性规范（complex attributes）的支持，并持续推进文档本地化。
-- 你现在可以在 [Prometheus OTLP endpoint](/blog/2025/05/20/opentelemetry-with-prometheus-better-integration-through-resource-attribute-promotion?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 中，把一组预定义的 OpenTelemetry resource attributes 提升为 metric labels。
+- 你现在可以在 [Prometheus OTLP endpoint](https://grafana.com/blog/2025/05/20/opentelemetry-with-prometheus-better-integration-through-resource-attribute-promotion?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 中，把一组预定义的 OpenTelemetry resource attributes 提升为 metric labels。
 
 ## Grafana Labs 中的 OpenTelemetry
 
@@ -58,13 +58,13 @@ OpenTelemetry 项目在 2025 年有超过 4000 名贡献者，一篇博客实在
 
 ### 数据库增强
 
-[Loki](/oss/loki/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 已被重构为[使用 OpenTelemetry tracing 库](https://github.com/grafana/loki/pull/17859)，不再使用 OpenTracing 库。
+[Loki](https://grafana.com/oss/loki/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 已被重构为[使用 OpenTelemetry tracing 库](https://github.com/grafana/loki/pull/17859)，不再使用 OpenTracing 库。
 
-[Mimir](/oss/mimir/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 显著提升了 OTLP 摄入性能，包括[多可用区 OTLP 摄入](/docs/opentelemetry/ingest/multi-zone/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text)，并增加了对未翻译 metric 与 label 名称的支持。这个开源时间序列数据库现在还支持 OTLP 写入的部分成功响应（HTTP 200），确保数据流不会因为轻微的校验错误而中断。
+[Mimir](https://grafana.com/oss/mimir/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 显著提升了 OTLP 摄入性能，包括[多可用区 OTLP 摄入](https://grafana.com/docs/opentelemetry/ingest/multi-zone/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text)，并增加了对未翻译 metric 与 label 名称的支持。这个开源时间序列数据库现在还支持 OTLP 写入的部分成功响应（HTTP 200），确保数据流不会因为轻微的校验错误而中断。
 
 ### Fleet Management
 
-管理几个 collector 很容易，管理几千个则不然。[Grafana Fleet Management](/docs/grafana-cloud/send-data/fleet-management/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 是 Grafana Cloud 的一项功能，让你可以大规模管理 collector 部署，帮助解决这一可伸缩性挑战。
+管理几个 collector 很容易，管理几千个则不然。[Grafana Fleet Management](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/?pg=opentelemetry-and-grafana-labs-whats-new-and-whats-next-in-2026&plcmt=in-text) 是 Grafana Cloud 的一项功能，让你可以大规模管理 collector 部署，帮助解决这一可伸缩性挑战。
 
 最近，我们在 Fleet Management 中开放了 OpAMP（Open Agent Management Protocol）支持的私有预览，让你可以管理更多种 OpenTelemetry Collector 发行版。
 

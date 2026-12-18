@@ -45,8 +45,8 @@
 
 图中左右两侧的耗时对比，就是标题里“比拿铁还快”想表达的直观感受——从提交清单到服务可用，时间缩短到和做一杯咖啡相近的量级。
 
-- [←上一篇](/blog/2015/04/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/04/weekly-kubernetes-community-hangout_11/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/weekly-kubernetes-community-hangout_11/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

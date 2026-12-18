@@ -20,7 +20,7 @@
 
 ---
 
-我是 [Grafana Labs 的前端软件工程师](/blog/2021/03/12/meet-the-grafana-labs-team-uche-obasi-a-software-engineer-who-builds-frontend-grafana-features/?pg=join-us-at-kubernetes-community-days-africa-on-april-29&plcmt=in-text)，常驻尼日利亚。过去几年里，出于对建设技术社区、帮人职业成长这件事的兴趣，我参与组织了非洲的若干开发者 meetup——包括 Forloop Africa、Andela learning community 的活动，以及 Google 的开发者学生活动。我们正在看到这个地区对开源云原生技术的兴趣大幅上涨。
+我是 [Grafana Labs 的前端软件工程师](https://grafana.com/blog/2021/03/12/meet-the-grafana-labs-team-uche-obasi-a-software-engineer-who-builds-frontend-grafana-features/?pg=join-us-at-kubernetes-community-days-africa-on-april-29&plcmt=in-text)，常驻尼日利亚。过去几年里，出于对建设技术社区、帮人职业成长这件事的兴趣，我参与组织了非洲的若干开发者 meetup——包括 Forloop Africa、Andela learning community 的活动，以及 Google 的开发者学生活动。我们正在看到这个地区对开源云原生技术的兴趣大幅上涨。
 
 所以当 Cloud Native Computing Foundation（CNCF）决定今年重启 Kubernetes Community Days、并把活动放到印度和非洲时，我立刻报名参与组织 [Kubernetes Community Days Africa](https://community.cncf.io/events/details/cncf-kcd-africa-presents-kubernetes-community-days-africa-virtual/)——非洲大陆上第一个云原生会议，4 月 29 日线上举行。（注册免费！）
 

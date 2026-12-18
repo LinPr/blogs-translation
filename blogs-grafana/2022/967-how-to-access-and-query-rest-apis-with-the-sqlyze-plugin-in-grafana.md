@@ -20,13 +20,13 @@
 
 ---
 
-几个月前，我[写过一篇文章](/blog/2022/05/18/monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin/?pg=blog&plcmt=body-txt)，讲怎么在 Grafana 里用 [Sqlyze 数据源插件](/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)去查 [Databricks](https://databricks.com/) 上的 [COVID-19 污水监测数据](https://covid.cdc.gov/covid-data-tracker/#wastewater-surveillance)。
+几个月前，我[写过一篇文章](https://grafana.com/blog/2022/05/18/monitoring-covid-19-virus-levels-in-wastewater-using-grafana-databricks-and-the-sqlyze-plugin/?pg=blog&plcmt=body-txt)，讲怎么在 Grafana 里用 [Sqlyze 数据源插件](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=blog&plcmt=body-txt)去查 [Databricks](https://databricks.com/) 上的 [COVID-19 污水监测数据](https://covid.cdc.gov/covid-data-tracker/#wastewater-surveillance)。
 
 你知道用 Sqlyze Enterprise 插件，还可以访问 REST API（Web 服务）、把它们当成数据库表、并用 SQL 来查吗？你可以用任何喜欢的 ODBC 驱动，而且不局限于关系型数据库——NoSQL 和文档型数据库也能查。
 
 这篇文章里，我会走一遍如何用 [CData api driver](https://www.cdata.com/apidriver/) 去连接生产力/项目管理工具 [ClickUp](https://clickup.com/) 的一些 REST API。
 
-（在这个方案里，另一个可用的项目管理工具选项是 [Jira 的 Enterprise 插件](/solutions/jira/visualize/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text)——一个用于规划、跟踪和发布软件的流行工具，[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可以使用。更多信息与上手方式，见 [Jira 插件页面](/grafana/plugins/grafana-jira-datasource/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text) 或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Jira&pg=blog&plcmt=body-txt)。）
+（在这个方案里，另一个可用的项目管理工具选项是 [Jira 的 Enterprise 插件](https://grafana.com/solutions/jira/visualize/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text)——一个用于规划、跟踪和发布软件的流行工具，[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可以使用。更多信息与上手方式，见 [Jira 插件页面](https://grafana.com/grafana/plugins/grafana-jira-datasource/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text) 或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Jira&pg=blog&plcmt=body-txt)。）
 
 ## 开始配置！
 
@@ -48,7 +48,7 @@ CData 为一些数据源提供了预制的「profile」。对于没有预制 pro
 
 在 ClickUp 里，数据是层级式的。要做一个展示 ClickUp 任务的 dashboard，层级关系是 `Team > Space > Folder > List > Tasks`。
 
-你可以添加[模板变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，让你选择要查看哪个 Team、哪个 Space 下的任务。
+你可以添加[模板变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)，让你选择要查看哪个 Team、哪个 Space 下的任务。
 
 在下面这张图的底部，你能看到在哪里添加一个 Query 类型的模板变量来选择 Teams。然后，你就可以像查一张 SQL 表那样，从 Teams 的 REST API 里查询。（要为 Space、Folder 和 List 创建模板变量，照同样的做法即可。）
 
@@ -58,7 +58,7 @@ CData 为一些数据源提供了预制的「profile」。对于没有预制 pro
 
 ![逐层选择后下钻到 Tasks](https://a-us.storyblok.com/f/1022730/fed85db71a/sqlyze4.png/m/filters:format(webp):quality(90)/)
 
-现在我们加一个 [table panel](/docs/grafana/latest/visualizations/table/?pg=blog&plcmt=body-txt)，用 ClickUp 数据源查 Tasks。对于 Tasks 这个 REST API，ListID 是必填的，所以在查询里我们可以把自己的 `list` 变量注进去。
+现在我们加一个 [table panel](https://grafana.com/docs/grafana/latest/visualizations/table/?pg=blog&plcmt=body-txt)，用 ClickUp 数据源查 Tasks。对于 Tasks 这个 REST API，ListID 是必填的，所以在查询里我们可以把自己的 `list` 变量注进去。
 
 ```
 select Name, CreatorEmail, DateCreated, DueDate, Priority
@@ -69,14 +69,13 @@ from Tasks t where t.ListId = $list
 
 ![Table panel 中展示的 ClickUp 任务列表](https://a-us.storyblok.com/f/1022730/d9eb65f6b0/sqlyze1.png/m/filters:format(webp):quality(90)/)
 
-我们还可以加几个 [stat panel](/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)，分别展示全部任务数、已逾期任务数和高优先级任务数。
+我们还可以加几个 [stat panel](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)，分别展示全部任务数、已逾期任务数和高优先级任务数。
 
 ![用 stat panel 展示任务总数、逾期数与高优先级数](https://a-us.storyblok.com/f/1022730/9b57b99737/sqlyze6.png/m/filters:format(webp):quality(90)/)
 
 下图是这条链路上各层的分工——REST 的资源在驱动层被映射成表，Grafana 侧只认 SQL：
 
-{{< figure src="/images/posts/grafana/967-how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana/01-rest-as-table.svg"
-    caption="CData API Driver 负责把 ClickUp 的 REST 资源暴露成 ODBC 表，Sqlyze 数据源执行 SQL，Grafana 面板把结果当普通查询结果渲染。" >}}
+![CData API Driver 负责把 ClickUp 的 REST 资源暴露成 ODBC 表，Sqlyze 数据源执行 SQL，Grafana 面板把结果当普通查询结果渲染。](/images/posts/grafana/967-how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana/01-rest-as-table.svg)
 
 ## 就这么简单！
 
@@ -84,7 +83,7 @@ from Tasks t where t.ListId = $list
 
 记住，用 Sqlyze Enterprise 插件，你可以查 SQL、NoSQL、文档库、REST API，以及更多。这次就到这里，后面还会有更多例子！感谢阅读。
 
-*Sqlyze Enterprise 插件面向拥有 Grafana Enterprise 许可的用户。更多信息与上手方式，见* *[Sqlyze 插件页面](/grafana/plugins/grafana-odbc-datasource/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text)* *或* *[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=sqlyze&pg=blog&plcmt=body-txt)**。*
+*Sqlyze Enterprise 插件面向拥有 Grafana Enterprise 许可的用户。更多信息与上手方式，见* *[Sqlyze 插件页面](https://grafana.com/grafana/plugins/grafana-odbc-datasource/?pg=how-to-access-and-query-rest-apis-with-the-sqlyze-plugin-in-grafana&plcmt=in-text)* *或* *[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=sqlyze&pg=blog&plcmt=body-txt)**。*
 
 > 💡 **译注**：为什么这条路要用「驱动」而不是在 Grafana 里写个 HTTP 数据源？因为把 REST 变成表这件事的核心难点不在发请求，而在**谓词下推**——你在 SQL 里写的 `where t.ListId = $list` 必须被翻译成对应的 query 参数（ClickUp 的 Tasks 接口就要求 ListID），否则驱动只能把整棵资源树拉下来再本地过滤，数据量一大就不可用。预制的 profile 之所以关键，正是因为它预先描述了「哪个资源对应哪张表、哪些字段可以映射成 where 条件」，这层元数据决定了 SQL 能不能被高效翻译。
 

@@ -21,9 +21,9 @@
 
 ---
 
-最近，他们踏上了一段旅程：通过调节巴黎主数据中心的电力消耗来减少碳足迹。借助开放标准与 Grafana Labs 技术，他们开发了一套[带 Grafana 看板的监控系统](/grafana/dashboards/17229-hardware-sentry-site/?pg=blog&plcmt=body-txt)，更高效地监控用电量，进而安全地把消耗降低了 19%。
+最近，他们踏上了一段旅程：通过调节巴黎主数据中心的电力消耗来减少碳足迹。借助开放标准与 Grafana Labs 技术，他们开发了一套[带 Grafana 看板的监控系统](https://grafana.com/grafana/dashboards/17229-hardware-sentry-site/?pg=blog&plcmt=body-txt)，更高效地监控用电量，进而安全地把消耗降低了 19%。
 
-在[近期 GrafanaCON 2023 的演讲](/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)中，Sentry Software CEO Bertrand Martin 详细分享了公司怎么做到这一点，以及为什么对开源与开放标准的依赖成了关键差异。
+在[近期 GrafanaCON 2023 的演讲](https://grafana.com/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)中，Sentry Software CEO Bertrand Martin 详细分享了公司怎么做到这一点，以及为什么对开源与开放标准的依赖成了关键差异。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -35,7 +35,7 @@
 
 ## 基于开放标准构建能耗监控
 
-Sentry Software 的开发者们做的第一件事，是把自有的监控工具 [Hardware Sentry](https://www.sentrysoftware.com/products/hardware-sentry.html) 重写为一个 Prometheus exporter。随后他们设计了 [Grafana 看板](/grafana/dashboards/?pg=blog&plcmt=body-txt)来展示 Hardware Sentry 采集的所有指标。通过遵循 [OpenTelemetry 指南](https://opentelemetry.io/)，甚至为硬件指标贡献语义约定，系统管理员得以为任何遵循相同约定的人[构建自动可用的 Grafana 看板](/grafana/dashboards/17229-hardware-sentry-site/?pg=blog&plcmt=body-txt)。「这正是使用开放标准而非专有方案的美妙之处，」Martin 说。
+Sentry Software 的开发者们做的第一件事，是把自有的监控工具 [Hardware Sentry](https://www.sentrysoftware.com/products/hardware-sentry.html) 重写为一个 Prometheus exporter。随后他们设计了 [Grafana 看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)来展示 Hardware Sentry 采集的所有指标。通过遵循 [OpenTelemetry 指南](https://opentelemetry.io/)，甚至为硬件指标贡献语义约定，系统管理员得以为任何遵循相同约定的人[构建自动可用的 Grafana 看板](https://grafana.com/grafana/dashboards/17229-hardware-sentry-site/?pg=blog&plcmt=body-txt)。「这正是使用开放标准而非专有方案的美妙之处，」Martin 说。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -45,7 +45,7 @@ Sentry Software 还写了几个自定义脚本，其中一个从电力传感器�
 
 一旦系统管理员能更好地监控数据中心的碳足迹，团队就有能力做出高影响的减排变更。「典型数据中心维持在 18 摄氏度（64 华氏度），」Martin 说。团队想知道是否有足够余量，可以安全地把机房跑在更高温度 —— 从而降低能耗。
 
-借助 PromQL 以及 [Grafana 的查询与数据转换](/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt)能力，他们计算了每个系统的感知温度及其升温余量 —— 也就是该系统温度还能提高多少摄氏度。
+借助 PromQL 以及 [Grafana 的查询与数据转换](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt)能力，他们计算了每个系统的感知温度及其升温余量 —— 也就是该系统温度还能提高多少摄氏度。
 
 他们用收集到的数据优化系统布局，并逐步提高机房温度。他们还为每个系统的传感器创建了告警：当接近关键温度阈值时就会通知他们。「我们每天把温度提高一点，直到 Grafana 告诉我们停下 —— 停在 27 摄氏度！」Martin 说。
 
@@ -76,7 +76,7 @@ Sentry Software 还写了几个自定义脚本，其中一个从电力传感器�
 
 > 💡 **译注**：这里用到的「碳强度（carbon intensity）」是电力侧指标，单位 gCO₂/kWh，随电网中化石能源占比实时波动。它与数据中心自身的 PUE（电能利用效率）结合，才能算出真实的运营碳排放 —— 只看耗电量会忽略「用的电是否干净」。
 
-*想看到 Sentry Software 全部的能耗看板并了解更多他们对开放标准的采用，请[观看完整演讲](/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)。[GrafanaCON 2023 的所有会议现已可点播](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)。*
+*想看到 Sentry Software 全部的能耗看板并了解更多他们对开放标准的采用，请[观看完整演讲](https://grafana.com/about/events/grafanacon/2023/session/grafana-opentelemetry-to-reduce-electricity-usage-at-sentry-software/?pg=blog&plcmt=body-txt)。[GrafanaCON 2023 的所有会议现已可点播](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)。*
 
 ---
 

@@ -47,8 +47,7 @@
 - **Ambassador** —— 用于反向代理
 - 一套「接线」，让它能在任何地方的任何 Kubernetes 上跑起来
 
-{{< figure src="/images/posts/kubernetes/210-announcing-kubeflow-0.1/01-kubeflow-stack.svg"
-    caption="Kubeflow 0.1 的组件分工：Ambassador 作为入口，JupyterHub 开发、TFJob 训练、Argo/Pachyderm/Katib 管流水线与调参、TF Serving 与 Seldon 负责推理，全部由 ksonnet 渲染成 Kubernetes 资源。" >}}
+![Kubeflow 0.1 的组件分工：Ambassador 作为入口，JupyterHub 开发、TFJob 训练、Argo/Pachyderm/Katib 管流水线与调参、TF Serving 与 Seldon 负责推理，全部由 ksonnet 渲染成 Kubernetes 资源。](/images/posts/kubernetes/210-announcing-kubeflow-0.1/01-kubeflow-stack.svg)
 
 要上手，还是和以前一样简单：
 

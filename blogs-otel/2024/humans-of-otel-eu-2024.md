@@ -16,7 +16,7 @@
 
 ## 导读
 
-我们带着[Humans of OpenTelemetry](/blog/2023/humans-of-otel/)的第二期回来了，这次来自巴黎的 KubeCon EU。[Reese Lee](https://github.com/reese-lee) 和我再次采访了 OpenTelemetry 的贡献者和最终用户，了解他们如何与 OTel 结缘：（全文分 2 个小节展开。）
+我们带着[Humans of OpenTelemetry](https://opentelemetry.io/blog/2023/humans-of-otel/)的第二期回来了，这次来自巴黎的 KubeCon EU。[Reese Lee](https://github.com/reese-lee) 和我再次采访了 OpenTelemetry 的贡献者和最终用户，了解他们如何与 OTel 结缘：（全文分 2 个小节展开。）
 
 ---
 
@@ -174,8 +174,8 @@
 如果你有关于在组织中如何使用 OpenTelemetry 的故事想分享，我们很乐意聆听！分享方式：
 
 - 加入 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 的 [#otel-sig-end-user 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
-- 参与我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 线上分享
-- 在 [OpenTelemetry 博客](/docs/contributing/blog/)上分享你的故事
+- 参与我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 线上分享
+- 在 [OpenTelemetry 博客](https://opentelemetry.io/docs/contributing/blog/)上分享你的故事
 - 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上联系我们，告诉我们你还想看到什么类型的活动！
 
 请务必在 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [LinkedIn](https://www.linkedin.com/company/opentelemetry/) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

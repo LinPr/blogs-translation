@@ -51,8 +51,7 @@ Keycloak 文档里有完整的[分步指南](https://www.keycloak.org/high-avail
 
 下图是这一版里两类身份的认证路径：
 
-{{< figure src="/images/posts/cncf/1350-self-hosted-human-and-machine-identities-in-keycloak-26-4/01-identity-paths.svg"
-    caption="人身份走 Passkeys 或 OTP；机器身份不再需要一对需要分发轮换的客户端密钥，而是复用平台已经存在的凭据——K8s 自动注入的 service account token 或 SPIFFE 的 SVID。" >}}
+![人身份走 Passkeys 或 OTP；机器身份不再需要一对需要分发轮换的客户端密钥，而是复用平台已经存在的凭据——K8s 自动注入的 service account token 或 SPIFFE 的 SVID。](/images/posts/cncf/1350-self-hosted-human-and-machine-identities-in-keycloak-26-4/01-identity-paths.svg)
 
 ### 用 Kubernetes service account token 或 SPIFFE 认证应用
 

@@ -54,7 +54,7 @@ SQL expressions 可以同时 join 不同类型的数据源。这意味着你可�
 
 ## 使用自然语言
 
-由于并非每个人都精通 SQL，我们正[把 SQL expressions 与 Grafana LLM 插件集成](/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt#llm-integration)，在你的工作流中提供 AI 辅助。该插件目前处于 public preview，安装之后你可以用它获得关于查询的详细解释。你还能得到性能与可靠性改进建议、列命名最佳实践，以及面板优化方面的指导。建议会被保存下来（从新到旧），便于快速取用，也形成一份改进历史。如果你的查询存在解析错误，例如语法问题，LLM 可以自动识别错误并帮你正确地重写查询。
+由于并非每个人都精通 SQL，我们正[把 SQL expressions 与 Grafana LLM 插件集成](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt#llm-integration)，在你的工作流中提供 AI 辅助。该插件目前处于 public preview，安装之后你可以用它获得关于查询的详细解释。你还能得到性能与可靠性改进建议、列命名最佳实践，以及面板优化方面的指导。建议会被保存下来（从新到旧），便于快速取用，也形成一份改进历史。如果你的查询存在解析错误，例如语法问题，LLM 可以自动识别错误并帮你正确地重写查询。
 
 > 💡 **译注**：SQL expressions 是 Grafana 内建的一种"表达式"类型，它把各数据源返回的 DataFrame 暴露成虚拟表（schema 由返回的列自动推导），因此不需要真实数据库就能跑 `SELECT ... FROM` 与 `JOIN`。
 

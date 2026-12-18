@@ -17,11 +17,11 @@
 
 ## 导读
 
-我们把 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 打造成一个成本高效、易于运维的开源日志聚合系统，但说实话：有时候你根本没有时间或精力去折腾自管理与自托管。（全文分 4 个小节展开。）
+我们把 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 打造成一个成本高效、易于运维的开源日志聚合系统，但说实话：有时候你根本没有时间或精力去折腾自管理与自托管。（全文分 4 个小节展开。）
 
 ---
 
-好在还有用于日志管理的[全托管 Grafana Cloud 可观测性栈](/products/cloud/?pg=blog&plcmt=body-txt)。「Grafana Cloud 是一个不做虚的平台。我们自己托管的工程成本会高得多，」Paradigm 的软件架构师 Jameel Al-Aziz 说。「它很容易、能扩展，而且 Grafana Labs 团队在引导我们上手、确保我们顺利落地方面给了极大支持。」
+好在还有用于日志管理的[全托管 Grafana Cloud 可观测性栈](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。「Grafana Cloud 是一个不做虚的平台。我们自己托管的工程成本会高得多，」Paradigm 的软件架构师 Jameel Al-Aziz 说。「它很容易、能扩展，而且 Grafana Labs 团队在引导我们上手、确保我们顺利落地方面给了极大支持。」
 
 本文中，四位可观测性专家分享他们为什么在日志管理上从 OSS 转向 Grafana Cloud —— 以及迁移带来的正面结果。
 
@@ -29,12 +29,12 @@
 
 Blinkit（原名 Grofers）是印度一家即时杂货配送公司，服务数百万客户。但当他们把服务扩展到全国更广的区域时，「我们有一半时间花在确保 ELK Stack 一切正常运行、不断调优日志以免崩掉上，」Blinkit 工程经理 Vaibhav Krishna 说。
 
-当 Blinkit 遇到 Grafana Loki 后，情况变了 —— Loki 每月为 Blinkit 存储最多 60TB 日志数据。团队很快意识到，他们不想重复过去的错误，把资源花在维护一个产品上而不是创新。于是他们迅速迁移到[托管的 Grafana Cloud Logs 服务](/products/cloud/logs/?pg=blog&plcmt=body-txt)，这现在让 Blinkit 能把指标与日志无缝整合到一处，并以新的、有影响力的方式使用这些完整数据。
+当 Blinkit 遇到 Grafana Loki 后，情况变了 —— Loki 每月为 Blinkit 存储最多 60TB 日志数据。团队很快意识到，他们不想重复过去的错误，把资源花在维护一个产品上而不是创新。于是他们迅速迁移到[托管的 Grafana Cloud Logs 服务](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)，这现在让 Blinkit 能把指标与日志无缝整合到一处，并以新的、有影响力的方式使用这些完整数据。
 
 「在 Loki 与 Grafana 之间，你可以在一处拿到日志以及从日志中得到的指标，」Krishna 说。「在某些用例里，Loki 是关键监控工具，我们已经开始像依赖 Prometheus 那样，把 Loki 当作主要指标源之一来依赖。」
 
 > **Blinkit**
-> 看看 Grafana Cloud 如何达成 Blinkit 的可观测性目标。[→](/success/blinkit/)
+> 看看 Grafana Cloud 如何达成 Blinkit 的可观测性目标。[→](https://grafana.com/success/blinkit/)
 
 ## 2. 团队太小，无法维护日志
 
@@ -47,7 +47,7 @@ Paradigm 是加密货币领域最大的流动性网络，在软件架构师 Jame
 「用我们以前的平台，每个人都害怕登录进去找信息，」Al-Aziz 说。「现在我们有三四个人在看日志，用不同方式切片分析，并且感到有能力找到信息和根因。这完全是另一个级别的游戏。」
 
 > **Paradigm**
-> 进一步了解 Paradigm 如何用 Grafana Cloud 承载全球近 40% 的加密货币期权流量。[→](/blog/2023/05/22/why-paradigm-switched-to-grafana-cloud-inside-their-observability-stack/)
+> 进一步了解 Paradigm 如何用 Grafana Cloud 承载全球近 40% 的加密货币期权流量。[→](https://grafana.com/blog/2023/05/22/why-paradigm-switched-to-grafana-cloud-inside-their-observability-stack/)
 
 ## 3. 把日志与其他遥测关联起来
 
@@ -58,20 +58,20 @@ Paradigm 是加密货币领域最大的流动性网络，在软件架构师 Jame
 Kruvi 补充道：「借助 Prometheus、Tempo 与 Loki 数据的关联，我们能准确指出系统中的真实问题，端到端追踪它们、修复它们，并立即看到恢复与改进。」
 
 > **Span to metric**
-> 进一步了解 Houzz 用 Grafana Cloud 完成的可观测性改造。[→](/success/houzz/)
+> 进一步了解 Houzz 用 Grafana Cloud 完成的可观测性改造。[→](https://grafana.com/success/houzz/)
 
 ## 4. 把可观测性集中到一个云原生工具
 
 Exabeam 有多个网络安全产品，需要从数百家不同厂商与产品采集 PB 级日志与事件，涉及 DNS、防火墙、云基础设施与应用。为了管理所有这些数据，Exabeam 希望转向云优先策略。他们的目标是把可观测性工作整合到一个云原生工具中，而这个工具要有足够的能力与灵活性，来应对不断增长的客户、指标与日志。
 
-他们选定的解决方案是：Grafana Cloud —— 它提供了一整套服务来满足需求并延展其可观测性战略。他们全托管的 Grafana Cloud 栈现在使用 Grafana Cloud Metrics 与 Grafana Cloud Logs，以及八个不同的数据源与四个 Grafana Cloud 解决方案，包括 [Kubernetes Monitoring](/solutions/kubernetes/)与 [AWS CloudWatch](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/)。
+他们选定的解决方案是：Grafana Cloud —— 它提供了一整套服务来满足需求并延展其可观测性战略。他们全托管的 Grafana Cloud 栈现在使用 Grafana Cloud Metrics 与 Grafana Cloud Logs，以及八个不同的数据源与四个 Grafana Cloud 解决方案，包括 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/)与 [AWS CloudWatch](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-cloudwatch/)。
 
 这套丰富的 Grafana Cloud 特性让 Exabeam 团队面对问题时更自信、更主动。「我们要确保有实时告警、调试与调查能力，以应对服务宕机或性能未达预期 SLO 的情况，」Exabeam 技术架构师 Dinesh Maheshwari 说。「我们需要在这些方面得到告警，并且需要把这一切都度量起来。」
 
 Exabeam 也把这份信心带到了与 Grafana Labs 的合作中。Maheshwari 说：「Grafana 能支撑我们需要构建的东西，并将继续支撑下去。」
 
 > **Exabeam**
-> 查看 Exabeam 与 Grafana Cloud 的完整可观测性历程。[→](/success/exabeam/)
+> 查看 Exabeam 与 Grafana Cloud 的完整可观测性历程。[→](https://grafana.com/success/exabeam/)
 
 下图对比这四家公司的起点与迁移后的收益：
 

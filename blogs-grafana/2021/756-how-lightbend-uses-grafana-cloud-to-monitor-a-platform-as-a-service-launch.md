@@ -29,11 +29,11 @@ Akka 背后的公司是 [Lightbend](https://www.lightbend.com/)，云原生应�
 
 > 💡 **译注**：这段话是整篇案例的题眼。传统 PaaS 上，平台方多少知道应用在跑什么；而 Akka Serverless 这类「函数 + 托管状态」的平台，平台方只负责调度与投递数据，业务逻辑完全属于用户。于是「从外部理解」——也就是只依赖指标、日志、探针这些外部信号做诊断——不再是锦上添花，而是唯一可行的观测手段。这也解释了为什么下面两张主力仪表盘都是「横向汇总」而非「深入单实例」的视角：平台方只能看到聚合后的行为特征。
 
-多亏了 [Grafana Cloud](/products/cloud/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)，Lightbend 无需每时每刻逐个盯住客户的所有函数，也能掌握它们的整体状况；能够以更快的响应速度满足 SLA 与 SLO；甚至在客户察觉之前就发现问题。
+多亏了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)，Lightbend 无需每时每刻逐个盯住客户的所有函数，也能掌握它们的整体状况；能够以更快的响应速度满足 SLA 与 SLO；甚至在客户察觉之前就发现问题。
 
 ## 关键仪表盘
 
-在某些情况下，只要出现一次问题，一张 Grafana 仪表盘就能为 Lightbend 支持团队的成员节省至少 20 到 30 分钟。他们常用的仪表盘包括一个运营盘（展示所有生产部署、所有容器以及所有正在运行的组件），以及一个[合成监控](/grafana/plugins/grafana-synthetic-monitoring-app/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)盘（合成监控是 [Grafana Cloud](/products/cloud/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text) 的一项关键能力）。
+在某些情况下，只要出现一次问题，一张 Grafana 仪表盘就能为 Lightbend 支持团队的成员节省至少 20 到 30 分钟。他们常用的仪表盘包括一个运营盘（展示所有生产部署、所有容器以及所有正在运行的组件），以及一个[合成监控](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)盘（合成监控是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text) 的一项关键能力）。
 
 下面是该公司另外两张关键仪表盘：
 
@@ -47,13 +47,13 @@ Costa 最喜欢的仪表盘之一用于监控高层级指标。盘上的 panel �
 
 ## 展望未来
 
-Costa 希望未来 Lightbend 能开始使用 Loki（以及 [Grafana Cloud Logs](/products/cloud/features/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text#cloud-logs)），这样他就能把指标与日志无缝关联起来。
+Costa 希望未来 Lightbend 能开始使用 Loki（以及 [Grafana Cloud Logs](https://grafana.com/products/cloud/features/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text#cloud-logs)），这样他就能把指标与日志无缝关联起来。
 
 在回顾自己在 Lightbend 依赖 Grafana 的方式时，他感叹技术演进在这些年里如何改变了监控与可观测性。「看到借助可观测性与自动化，我们能够管理成千上万台服务器和成千上万个应用，这真的很惊人。」
 
-想进一步了解 Lightbend 基于 Grafana 的监控实践、并看到更多该公司的仪表盘，可以在[这里](/success/lightbend/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)查看完整案例。
+想进一步了解 Lightbend 基于 Grafana 的监控实践、并看到更多该公司的仪表盘，可以在[这里](https://grafana.com/success/lightbend/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)查看完整案例。
 
-*上手 Grafana、* *[Prometheus](/oss/prometheus?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)**、* *[用于日志的 Loki](/oss/loki/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)** 和* *[用于追踪的 Tempo](/oss/tempo/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)* *最简单的方式就是 Grafana Cloud，我们* *[最近还新增了免费方案并升级了付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)**。如果你还没有在用 Grafana Cloud，* *[现在就免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)* *，看看哪个方案适合你的使用场景。*
+*上手 Grafana、* *[Prometheus](https://grafana.com/oss/prometheus?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)**、* *[用于日志的 Loki](https://grafana.com/oss/loki/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)** 和* *[用于追踪的 Tempo](https://grafana.com/oss/tempo/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)* *最简单的方式就是 Grafana Cloud，我们* *[最近还新增了免费方案并升级了付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-lightbend-uses-grafana-cloud-to-monitor-a-platform-as-a-service-launch&plcmt=in-text)**。如果你还没有在用 Grafana Cloud，* *[现在就免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)* *，看看哪个方案适合你的使用场景。*
 
 ---
 

@@ -36,7 +36,7 @@ MST、MDT 或 Mountain Time。
 
 **你参与哪些开源项目？**
 
-我一直在忙 [OPC UA 插件](https://github.com/srclosson/grafana-opcua-datasource)和 [Grafana DIV panel](https://github.com/srclosson/grafana-div-panel)（后者是最近才开始的），同时也一直在给 [Strava 插件](/grafana/plugins/grafana-strava-datasource?pg=meet-the-grafana-labs-team-stephanie-closson-who-writes-plugins-for-grafana&plcmt=in-text)贡献代码。我对「用更有信息量的方式可视化地理空间数据」非常感兴趣，同时也特别想把 Grafana 带给那些依赖 OPC 技术传输数据的工业领域——他们现在完全错过了这些。目前我在做我们的 InfluxDB Flux 插件。
+我一直在忙 [OPC UA 插件](https://github.com/srclosson/grafana-opcua-datasource)和 [Grafana DIV panel](https://github.com/srclosson/grafana-div-panel)（后者是最近才开始的），同时也一直在给 [Strava 插件](https://grafana.com/grafana/plugins/grafana-strava-datasource?pg=meet-the-grafana-labs-team-stephanie-closson-who-writes-plugins-for-grafana&plcmt=in-text)贡献代码。我对「用更有信息量的方式可视化地理空间数据」非常感兴趣，同时也特别想把 Grafana 带给那些依赖 OPC 技术传输数据的工业领域——他们现在完全错过了这些。目前我在做我们的 InfluxDB Flux 插件。
 
 > 💡 **译注**：这里提到的两类插件正好对应 Grafana 插件体系的两个扩展点。**数据源插件**（datasource）负责把外部系统的数据翻译成 Grafana 的统一数据帧，OPC UA 和 InfluxDB Flux 都属于这一类；**panel 插件**负责把数据帧画成图形，Grafana DIV panel 就是自己渲染 HTML/CSS 的自定义面板。之所以要专门提 OPC UA，是因为工业场景的数据通常锁在 PLC 和 SCADA 里，用 OPC 协议对外暴露，把它们接进 Grafana 意味着运维团队不用再为一套 OT 数据单独买可视化工具——这也是 Grafana 从「云原生监控」往「工业可观测」延伸的一条真实路径。
 

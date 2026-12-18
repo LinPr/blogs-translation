@@ -177,7 +177,7 @@ PeerDB 的架构涉及 **peers**（指向数据存储）和 **mirrors**（peer �
 
 ![1.png](https://clickhouse.com/uploads/1_25ee8d61b6.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0780-practical-postgres-migrations-at-scale-peerdb/01-flow.svg" caption="PeerDB 的两阶段：先用固定快照按 CTID 逻辑切分、多 worker 并行 COPY，再由单条复制连接持续追平增量直到切换。" >}}
+![PeerDB 的两阶段：先用固定快照按 CTID 逻辑切分、多 worker 并行 COPY，再由单条复制连接持续追平增量直到切换。](/images/posts/clickhouse/blog-0780-practical-postgres-migrations-at-scale-peerdb/01-flow.svg)
 
 #### 测试矩阵
 

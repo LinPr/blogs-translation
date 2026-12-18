@@ -209,7 +209,7 @@ BuildRuntimeFilter (Build runtime join filter on __table2.c_custkey (_runtime_fi
 
 这个运行时过滤器随后 ② 作为 [**PREWHERE**](https://clickhouse.com/docs/optimize/prewhere) **过滤条件**应用在**左侧**（`orders`）表上，让无关的行在 join 执行**之前**就被跳过。
 
-{{< figure src="/images/posts/clickhouse/blog-0341-clickhouse-release-25-10/01-flow.svg" caption="运行时过滤器的数据流：先用 build 侧的 join key 建布隆过滤器，再把它作为 PREWHERE 下推到 probe 侧扫描，多读的行在 join 之前就被剪掉。" >}}
+![运行时过滤器的数据流：先用 build 侧的 join key 建布隆过滤器，再把它作为 PREWHERE 下推到 probe 侧扫描，多读的行在 join 之前就被剪掉。](/images/posts/clickhouse/blog-0341-clickhouse-release-25-10/01-flow.svg)
 
 > 💡 **译注**：为什么一个布隆过滤器能同时省时间又省内存？因为 join 的 probe 侧本来要扫描整张左表，而左侧绝大多数行在右侧根本没有匹配——这些行被读进来、解压、算 hash 之后才发现没戏。布隆过滤器是「可能不存在」的紧凑摘要，能在扫描阶段就否掉大部分 granule（`__filterContains` 作为 PREWHERE 生效）。省掉的不只是 CPU，还有这些行在哈希表里产生的中间状态，所以峰值内存从 1.24 GiB 掉到 185 MiB。
 

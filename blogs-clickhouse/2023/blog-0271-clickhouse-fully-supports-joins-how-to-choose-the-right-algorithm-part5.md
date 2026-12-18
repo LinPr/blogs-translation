@@ -71,7 +71,7 @@ join 算法的选择主要取决于三个因素：
 
 下面三节就这三个因素给出指引。
 
-{{< figure src="/images/posts/clickhouse/blog-0271-clickhouse-fully-supports-joins-how-to-choose-the-right-algorithm-part5/01-decision.svg" caption="选算法的判断顺序：先问右表能否变成字典（direct）、再问物理行序是否已按 join key 排好（full_sorting_merge）、再问右表装不装得进内存（hash / parallel_hash），都不满足才落到三种落盘算法。" >}}
+![选算法的判断顺序：先问右表能否变成字典（direct）、再问物理行序是否已按 join key 排好（full_sorting_merge）、再问右表装不装得进内存（hash / parallel_hash），都不满足才落到三种落盘算法。](/images/posts/clickhouse/blog-0271-clickhouse-fully-supports-joins-how-to-choose-the-right-algorithm-part5/01-decision.svg)
 
 
 ### 性能

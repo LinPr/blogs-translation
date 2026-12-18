@@ -40,8 +40,7 @@
 
 下图是这个成熟度阶梯，以及每一级新增的「代码库能力」：
 
-{{< figure src="/images/posts/cncf/1483-when-ai-agents-become-contributors-how-kubestellar-reached-81-pr-acceptance/01-maturity-ladder.svg"
-    caption="AI 代码库成熟度模型的五级台阶：每一级都把一部分人类判断固化进代码库，agent 的可自主范围随之扩大；顺序不可打乱，因为后一级依赖前一级产出的可信信号。" >}}
+![AI 代码库成熟度模型的五级台阶：每一级都把一部分人类判断固化进代码库，agent 的可自主范围随之扩大；顺序不可打乱，因为后一级依赖前一级产出的可信信号。](/images/posts/cncf/1483-when-ai-agents-become-contributors-how-kubestellar-reached-81-pr-acceptance/01-maturity-ladder.svg)
 
 ## 1. 把你反复纠正的东西写下来（instructed）
 

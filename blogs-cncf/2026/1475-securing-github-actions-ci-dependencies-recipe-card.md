@@ -102,8 +102,7 @@
 
 下图是从选依赖到保依赖的三个动作及其对应工具：
 
-{{< figure src="/images/posts/cncf/1475-securing-github-actions-ci-dependencies-recipe-card/01-recipe.svg"
-    caption="挑依赖时用 zizmor / Scorecard 做评估，选定后用 frizbee、pinact 等把 tag 换成 digest，再交给 Dependabot 或 Renovate 定期升级 SHA。" >}}
+![挑依赖时用 zizmor / Scorecard 做评估，选定后用 frizbee、pinact 等把 tag 换成 digest，再交给 Dependabot 或 Renovate 定期升级 SHA。](/images/posts/cncf/1475-securing-github-actions-ci-dependencies-recipe-card/01-recipe.svg)
 
 ### 自动更新依赖（保持新鲜）
 
@@ -151,8 +150,7 @@ GitHub Actions 在你的组织和仓库内执行，所以搞清楚它们能访�
 
 GitHub 允许你跑在托管的临时 runner 上（类似商用厨房空间），也可以用你自己的 runner 基础设施（自家厨房）。如果你使用自托管 runner，你同样要负责[更新 runner 使用的基础软件镜像](https://docs.github.com/en/actions/reference/runners/self-hosted-runners#runner-software-updates-on-self-hosted-runners)，以及工作流里运行的 action。你还得确保自托管 runner 环境本身的安全。更深入的对比可以读[这篇](https://github.blog/enterprise-software/ci-cd/when-to-choose-github-hosted-runners-or-self-hosted-runners-with-github-actions/)。
 
-{{< figure src="/images/posts/cncf/1475-securing-github-actions-ci-dependencies-recipe-card/02-runners.svg"
-    caption="托管 runner 把基础镜像的补丁责任留给 GitHub，每次任务用临时机器；自托管把隔离边界和镜像维护责任一起转移到你身上。" >}}
+![托管 runner 把基础镜像的补丁责任留给 GitHub，每次任务用临时机器；自托管把隔离边界和镜像维护责任一起转移到你身上。](/images/posts/cncf/1475-securing-github-actions-ci-dependencies-recipe-card/02-runners.svg)
 
 > 💡 **译注**：为什么「钉 SHA」比「钉 tag」重要？GitHub Actions 的 `uses: org/repo@v1` 里的 `v1` 只是一个指向某个 commit 的可移动指针，仓库所有者（或拿到其账号的攻击者）随时能把它移到另一个 commit 上——你的工作流立刻就在跑新代码，而你这边没有任何 diff。写成 40 位 commit SHA 后，引用变成内容寻址：要改变实际执行的内容，就必须换一个 SHA，而那一定会出现在 PR 里。这也是为什么「钉死」和「自动更新」必须成对出现：只钉不更会积累已知漏洞，只更不钉则等于放弃了可审计性。Dependabot 的 PR 恰好把「SHA 变更」显式化成一次可评审的 diff，既能升级又能留下审计痕迹。
 

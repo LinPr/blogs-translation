@@ -22,7 +22,7 @@
 
 ---
 
-容器正在彻底改变人们构建、打包和部署软件的方式。但常被忽略的是，它们也在彻底改变人们构建「用来构建、打包和部署软件的那些软件」的方式。（这句话读两遍也没关系……）今天，以及在明天 [Container World](https://tmt.knect365.com/container-world/) 的一场演讲中，我要看一看 Kubernetes 这样的容器编排器如何构成下一代平台即服务（PaaS）的基础。我特别感兴趣的是，[Azure Container Service](https://azure.microsoft.com/en-us/services/container-service/)、[Google Container Engine](https://cloud.google.com/container-engine/) 以及其他[托管方案](/docs/getting-started-guides/#hosted-solutions)这样的云上容器即服务（CaaS）平台，如何正在成为 PaaS 所依赖的新基础设施层。
+容器正在彻底改变人们构建、打包和部署软件的方式。但常被忽略的是，它们也在彻底改变人们构建「用来构建、打包和部署软件的那些软件」的方式。（这句话读两遍也没关系……）今天，以及在明天 [Container World](https://tmt.knect365.com/container-world/) 的一场演讲中，我要看一看 Kubernetes 这样的容器编排器如何构成下一代平台即服务（PaaS）的基础。我特别感兴趣的是，[Azure Container Service](https://azure.microsoft.com/en-us/services/container-service/)、[Google Container Engine](https://cloud.google.com/container-engine/) 以及其他[托管方案](https://kubernetes.io/docs/getting-started-guides/#hosted-solutions)这样的云上容器即服务（CaaS）平台，如何正在成为 PaaS 所依赖的新基础设施层。
 
 要看清这一点，重要的是先想想传统上由 PaaS 平台提供的那组服务：
 
@@ -30,7 +30,7 @@
 - 可靠、零停机的软件版本发布
 - 自愈、自动扩缩容、负载均衡
 
-看这份清单就会发现，这些传统「PaaS」角色中的大部分现在已经被容器接手了。容器镜像和镜像构建工具成了打包应用的方式。[容器 registry](/docs/user-guide/images/#using-a-private-registry) 成了把应用分发到世界各地的方式。可靠的软件发布通过编排器概念实现，比如 Kubernetes 里的 [Deployment](/docs/user-guide/deployments/#what-is-a-deployment)；而服务自愈、自动扩缩容和负载均衡，都是应用在 Kubernetes 中通过 [ReplicaSet](/docs/user-guide/replicasets/#what-is-a-replicaset) 和 [Service](/docs/user-guide/services/) 部署后天然具备的性质。
+看这份清单就会发现，这些传统「PaaS」角色中的大部分现在已经被容器接手了。容器镜像和镜像构建工具成了打包应用的方式。[容器 registry](https://kubernetes.io/docs/user-guide/images/#using-a-private-registry) 成了把应用分发到世界各地的方式。可靠的软件发布通过编排器概念实现，比如 Kubernetes 里的 [Deployment](https://kubernetes.io/docs/user-guide/deployments/#what-is-a-deployment)；而服务自愈、自动扩缩容和负载均衡，都是应用在 Kubernetes 中通过 [ReplicaSet](https://kubernetes.io/docs/user-guide/replicasets/#what-is-a-replicaset) 和 [Service](https://kubernetes.io/docs/user-guide/services/) 部署后天然具备的性质。
 
 那么 PaaS 还剩下什么？PaaS 会被容器即服务取代吗？我认为答案是「不会」。留给 PaaS 的那一块，恰恰从一开始就是 PaaS 最重要的部分，也就是**有主张的开发者体验**。
 
@@ -46,7 +46,7 @@
 
 下图是这套分层关系——CaaS 吃掉的是通用基础设施职责，PaaS 留下的是垂直化的开发者体验：
 
-{{< figure src="/images/posts/kubernetes/141-caas-the-foundation-for-next-gen-paas/01-paas-on-caas.svg" caption="PaaS 与 CaaS 不是替代关系：打包分发、可靠滚更、自愈扩缩容与负载均衡下沉到 CaaS 成为共通能力，PaaS 专注于某个垂直场景的开发者体验，多个 PaaS 可共享同一套 CaaS。" >}}
+![PaaS 与 CaaS 不是替代关系：打包分发、可靠滚更、自愈扩缩容与负载均衡下沉到 CaaS 成为共通能力，PaaS 专注于某个垂直场景的开发者体验，多个 PaaS 可共享同一套 CaaS。](/images/posts/kubernetes/141-caas-the-foundation-for-next-gen-paas/01-paas-on-caas.svg)
 
 Kubernetes 是下一代应用、PaaS 以及更多东西的基础设施。正因如此，我对我们今天的[公告](https://azure.microsoft.com/en-us/blog/kubernetes-now-generally-available-on-azure-container-service/)感到非常兴奋：Azure Container Service 上的 Kubernetes 已经正式可用。当你把下一代应用部署到 Azure 时，无论是在 PaaS 上还是直接部署在 Kubernetes 上（或者两者都有），你都可以把它部署到一个受管、受支持的 Kubernetes 集群上。
 

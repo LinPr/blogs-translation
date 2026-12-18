@@ -50,8 +50,7 @@ KEP 通过 [k/enhancements 仓库](https://github.com/kubernetes/enhancements)�
 
 这个阶段通常是增强特性子团队最忙的时候：要梳理的 KEP 数量很大，而且每份 KEP 可能要反复查看多次，才能确认是否满足要求。
 
-{{< figure src="/images/posts/kubernetes/444-enhancing-kubernetes-one-kep-at-a-time/01-release-gates.svg"
-    caption="一个增强特性从 opt-in 到进入正式版本要过的关卡：enhancements freeze 卡 KEP 完整性，code freeze 卡 PR 是否全部合并，任一关卡没过就被移出该次发布。" >}}
+![一个增强特性从 opt-in 到进入正式版本要过的关卡：enhancements freeze 卡 KEP 完整性，code freeze 卡 PR 是否全部合并，任一关卡没过就被移出该次发布。](/images/posts/kubernetes/444-enhancing-kubernetes-one-kep-at-a-time/01-release-gates.svg)
 
 ### Code Freeze（代码冻结）
 

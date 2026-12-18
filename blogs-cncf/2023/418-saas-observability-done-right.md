@@ -69,8 +69,7 @@
 
 下图把同一条用户旅程映射到四类可观测性切面：
 
-{{< figure src="/images/posts/cncf/418-saas-observability-done-right/01-four-planes.svg"
-    caption="SaaS 可观测性的四个切面：同一条用户旅程在 UI、API、事件汇聚与后端遥测上留下不同形态的数据，需要分别采集再汇合分析。" >}}
+![SaaS 可观测性的四个切面：同一条用户旅程在 UI、API、事件汇聚与后端遥测上留下不同形态的数据，需要分别采集再汇合分析。](/images/posts/cncf/418-saas-observability-done-right/01-four-planes.svg)
 
 ### 前端可观测性
 

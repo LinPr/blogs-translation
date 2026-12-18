@@ -1040,14 +1040,14 @@ PostgreSQL 19 是一个大版本，而且异常地把「你能**看见**的东�
 
 默认值的变化也比往常多。JIT 关闭、TOAST 用 `lz4` 压缩、`log_lock_waits` 开启、`max_locks_per_transaction` 翻倍、RADIUS 移除：请在升级**之前**读[迁移说明](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION)，而不是之后。
 
-P.S. 好奇我们怎么在大规模下处理时序数据？[VictoriaMetrics](https://github.com/VictoriaMetrics) 是为指标、日志与追踪专门构建的数据库。去逛[我们博客的其余部分](/blog)，看关于存储引擎、查询性能与大规模可观测性的深挖文章。
+P.S. 好奇我们怎么在大规模下处理时序数据？[VictoriaMetrics](https://github.com/VictoriaMetrics) 是为指标、日志与追踪专门构建的数据库。去逛[我们博客的其余部分](https://victoriametrics.com/blog)，看关于存储引擎、查询性能与大规模可观测性的深挖文章。
 
 > 💡 **译注**：文中反复出现的 **planner（查询规划器）**负责把 SQL 变成执行计划，它的选择是「基于代价（cost-based）」的——而 `pg_plan_advice` 的巧妙之处在于，它不是提供 hint 去**新增**一个计划，而是**剪枝**：只从 planner 本来会考虑的候选里删掉不匹配的那些。这就是为什么「不可能的建议」只会得到一个标记 `Disabled: true` 的正确计划，而不会报错——你永远无法让 planner 执行它认为非法的东西。另外，`REPACK (CONCURRENTLY)` 里的「重放变更」依赖逻辑解码，所以它把 `wal_level` 从 `replica` 提升这件事变成了硬前提，并且会占用 replication slot，这也是新参数 `max_repack_replication_slots` 存在的原因。
 
-- [postgresql](/blog/tags/postgresql/)
-- [postgres](/blog/tags/postgres/)
-- [sql](/blog/tags/sql/)
-- [databases](/blog/tags/databases/)
+- [postgresql](https://victoriametrics.com/blog/tags/postgresql/)
+- [postgres](https://victoriametrics.com/blog/tags/postgres/)
+- [sql](https://victoriametrics.com/blog/tags/sql/)
+- [databases](https://victoriametrics.com/blog/tags/databases/)
 
 ---
 

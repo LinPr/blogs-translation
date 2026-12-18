@@ -17,7 +17,7 @@
 
 ## 导读
 
-随着 [Grafana 9.5 的到来](/blog/2023/04/26/grafana-9.5-release/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)，我们很高兴推出 Grafana support bundle——一个帮助你更快、更轻松地排查 Grafana 实例问题的工具。Support bundle 提供了一种简单方式来收集并分享关于 Grafana 实例的信息，该功能在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的所有档位，以及 [Grafana OSS](/oss/grafana?pg=blog&plcmt=body-txt) 与 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 中均可使用。（全文分 4 个小节展开。）
+随着 [Grafana 9.5 的到来](https://grafana.com/blog/2023/04/26/grafana-9.5-release/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)，我们很高兴推出 Grafana support bundle——一个帮助你更快、更轻松地排查 Grafana 实例问题的工具。Support bundle 提供了一种简单方式来收集并分享关于 Grafana 实例的信息，该功能在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的所有档位，以及 [Grafana OSS](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 与 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 中均可使用。（全文分 4 个小节展开。）
 
 ---
 
@@ -33,7 +33,7 @@ Support bundle 可以包含关于 Grafana 实例的各种信息，目前覆盖�
 - **OAuth2**：每个受支持的 OAuth2 提供方的元数据与连接健康检查
 - **插件**：为该 Grafana 实例安装的插件信息
 - **SAML**：SAML 认证提供方元数据与连接健康检查
-- **设置**：[Grafana 实例配置](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text#configure-grafana)
+- **设置**：[Grafana 实例配置](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text#configure-grafana)
 - **使用统计**：各项 Grafana 功能的使用情况报告
 - **用户**：用户列表与用户元数据
 
@@ -43,7 +43,7 @@ Grafana 实例的基础信息总会被加入 support bundle，除此之外，由
 
 Support bundle 还可以加密。如果你想允许用户创建 support bundle，但不想让他们看到与该实例相关的其他 support bundle 的内容，这个功能就很有用。由于 support bundle 可能包含 Grafana 实例的敏感信息，我们建议你加密 support bundle，只把解密方式分享给少数可信方。所有 Grafana Cloud 实例的 support bundle 默认加密，可由 Grafana 团队解密。
 
-更多关于 support bundle 及如何加密的内容，见我们的 [support bundle 文档](/docs/grafana/latest/troubleshooting/support-bundles?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)。
+更多关于 support bundle 及如何加密的内容，见我们的 [support bundle 文档](https://grafana.com/docs/grafana/latest/troubleshooting/support-bundles?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)。
 
 ## 什么时候该用 support bundle
 
@@ -53,7 +53,7 @@ Support bundle 简化并加速了信息收集，让你可以专注于解决手�
 
 ## 如何在 Grafana 中使用 support bundle
 
-你可以在 [Grafana 配置文件](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text#configure-grafana)中配置 support bundle。它允许你禁用 support bundle、设置用于加密的公钥，以及指定哪个角色有权使用 support bundle。
+你可以在 [Grafana 配置文件](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text#configure-grafana)中配置 support bundle。它允许你禁用 support bundle、设置用于加密的公钥，以及指定哪个角色有权使用 support bundle。
 
 ```ini
 [support_bundles]
@@ -90,9 +90,9 @@ public_keys = ""
 
 ## Grafana 中 support bundle 的下一步
 
-我们计划持续扩展 support bundle，把其他信息也纳入进来，比如 [Grafana 服务端日志](/docs/grafana/latest/troubleshooting/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)。我们也很想知道你希望通过 support bundle 收集哪些类型的信息。欢迎在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text) 提出建议或反馈，或直接通过 Grafana 的 GitHub [仓库](https://github.com/grafana/grafana)联系我们。
+我们计划持续扩展 support bundle，把其他信息也纳入进来，比如 [Grafana 服务端日志](https://grafana.com/docs/grafana/latest/troubleshooting/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text)。我们也很想知道你希望通过 support bundle 收集哪些类型的信息。欢迎在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=new-in-grafana-9-5-debug-grafana-instances-faster-with-support-bundles&plcmt=in-text) 提出建议或反馈，或直接通过 Grafana 的 GitHub [仓库](https://github.com/grafana/grafana)联系我们。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

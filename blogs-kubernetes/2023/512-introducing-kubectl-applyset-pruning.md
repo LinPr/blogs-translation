@@ -41,14 +41,13 @@ KUBECTL_APPLYSET=true kubectl apply -f <directory/> --prune --applyset=<name>
 
 ApplySet 的实现基于一份新的底层规范，这份规范通过改善互操作性来支撑上层的生态工具。规范本身很轻量，其他工具可以继续沿用已有的对象分组体系，同时选择遵循 ApplySet 的元数据约定，从而避免被其他工具（例如 `kubectl`）意外改动。
 
-{{< figure src="/images/posts/kubernetes/512-introducing-kubectl-applyset-pruning/01-prune-compare.svg"
-    caption="两种裁剪实现的差别：旧 --prune 靠动态发现反推「上次管过哪些对象」，ApplySet 则在父对象上把成员集合显式记录下来。" >}}
+![两种裁剪实现的差别：旧 --prune 靠动态发现反推「上次管过哪些对象」，ApplySet 则在父对象上把成员集合显式记录下来。](/images/posts/kubernetes/512-introducing-kubectl-applyset-pruning/01-prune-compare.svg)
 
 基于 ApplySet 的裁剪为旧 `--prune` 实现的短板提供了一个有希望的方向，也能帮助你把 Kubernetes 资源管理理得更顺。请试用这个新特性并把体验反馈给社区——ApplySet 仍在积极开发中，你的反馈非常宝贵！
 
 ### 更多资源
 
-- 想了解如何使用基于 ApplySet 的裁剪，请阅读 Kubernetes 文档中的[使用配置文件声明式管理 Kubernetes 对象](/docs/tasks/manage-kubernetes-objects/declarative-config/)。
+- 想了解如何使用基于 ApplySet 的裁剪，请阅读 Kubernetes 文档中的[使用配置文件声明式管理 Kubernetes 对象](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)。
 - 想深入了解该特性的技术设计，或想在自己的工具里实现 ApplySet 规范，请参阅 [KEP 3659](https://git.k8s.io/enhancements/keps/sig-cli/3659-kubectl-apply-prune/README.md)：*ApplySet: `kubectl apply --prune` redesign and graduation strategy*。
 
 ### 如何参与

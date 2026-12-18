@@ -21,9 +21,9 @@ OpenTelemetry 非常庞大。仅 Java agent 就包含 240 多种自动插桩。C
 
 ---
 
-在 [2025 开发者体验调查](/blog/2025/devex-survey/#key-takeaways) 中，用户说"文档难以导航，需要在 OpenTelemetry 网站与 GitHub 仓库之间来回切换"，还常常要"从各种来源拼凑信息"。只有约一半用户把 [opentelemetry.io](https://opentelemetry.io) 作为主要资源；其余转向 GitHub、厂商文档或任何能找到答案的地方。
+在 [2025 开发者体验调查](https://opentelemetry.io/blog/2025/devex-survey/#key-takeaways) 中，用户说"文档难以导航，需要在 OpenTelemetry 网站与 GitHub 仓库之间来回切换"，还常常要"从各种来源拼凑信息"。只有约一半用户把 [opentelemetry.io](https://opentelemetry.io) 作为主要资源；其余转向 GitHub、厂商文档或任何能找到答案的地方。
 
-而即便找到文档，它也未必回答那个基本问题：我实际会收到哪些遥测信号？[OpenTelemetry Getting Started Survey](/blog/2024/otel-get-started-survey/) 发现有 65% 的受访者想要展示插桩实际产出什么的参考实现。正如 [OpenTelemetry 2025 年度回顾](/blog/2026/2025-year-in-review/#ecosystem-explorer-unlocking-the-power-of-our-metadata) 所指出，既有的 [OpenTelemetry Registry](/ecosystem/registry/) 帮助用户发现组件，但"并不总是提供所需的深度信息"来回答：哪些库被插桩了？它们发出哪些 span、metrics 或属性？跨版本如何变化？
+而即便找到文档，它也未必回答那个基本问题：我实际会收到哪些遥测信号？[OpenTelemetry Getting Started Survey](https://opentelemetry.io/blog/2024/otel-get-started-survey/) 发现有 65% 的受访者想要展示插桩实际产出什么的参考实现。正如 [OpenTelemetry 2025 年度回顾](https://opentelemetry.io/blog/2026/2025-year-in-review/#ecosystem-explorer-unlocking-the-power-of-our-metadata) 所指出，既有的 [OpenTelemetry Registry](https://opentelemetry.io/ecosystem/registry/) 帮助用户发现组件，但"并不总是提供所需的深度信息"来回答：哪些库被插桩了？它们发出哪些 span、metrics 或属性？跨版本如何变化？
 
 OpenTelemetry 采纳的核心有个 catch-22。要理解一个组件产出什么遥测（哪些 span、metrics 或属性），你往往得先部署它。这对一个还在评估 OpenTelemetry 是否合用的人要求过高。
 
@@ -35,11 +35,11 @@ OpenTelemetry 采纳的核心有个 catch-22。要理解一个组件产出什么
 
 Java agent 是我们第一个完整映射的生态。240 多种插桩已被[索引并可搜索](https://explorer.opentelemetry.io/java-agent/instrumentation/latest)。你可按名字浏览、按插桩类型过滤，深入详情页查看每种插桩发出哪些 span、metrics 和属性。配置选项被文档化并映射到它们影响的遥测。
 
-![遥测概览示例](vertx-telemetry.png)
+![遥测概览示例](<https://opentelemetry.io/blog/2026/introducing-the-ecosystem-explorer/vertx-telemetry.png)
 
 内置版本支持。Explorer 跟踪多个 Java agent 版本，因此你可查看某个特定版本产出什么遥测，或版本间发生了什么变化。这对规划升级或调试为何发布后遥测看起来不同尤其有用。
 
-![版本比较示例](vertx-comparison.png)
+![版本比较示例](<https://opentelemetry.io/blog/2026/introducing-the-ecosystem-explorer/vertx-comparison.png)
 
 有每夜运行的自动化。当新的 Java agent 版本发布时，流水线会拾取它、提取元数据并更新 registry，无需人工干预。
 
@@ -57,7 +57,7 @@ Java agent 只是 OpenTelemetry 生态的一角。还有大量其他组件等待
 
 这里先睹为快：
 
-![Configuration builder](configuration-builder.png)
+![Configuration builder](<https://opentelemetry.io/blog/2026/introducing-the-ecosystem-explorer/configuration-builder.png)
 
 ### Collector 组件
 

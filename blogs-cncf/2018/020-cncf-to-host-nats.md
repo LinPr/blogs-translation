@@ -29,7 +29,7 @@
 
 下图示意 NATS 的通信路径与集群形态：
 
-{{< figure src="/images/posts/cncf/020-cncf-to-host-nats/01-flow.svg" caption="客户端只面对一个逻辑上的 server 集群：发布者按 subject 发消息，集群把消息投递给匹配的订阅者。这里刻意不画持久化链路——core NATS 本身不做存储，需要回放时是订阅者改走 NATS Streaming 的 channel 来补历史。" >}}
+![客户端只面对一个逻辑上的 server 集群：发布者按 subject 发消息，集群把消息投递给匹配的订阅者。这里刻意不画持久化链路——core NATS 本身不做存储，需要回放时是订阅者改走 NATS Streaming 的 channel 来补历史。](/images/posts/cncf/020-cncf-to-host-nats/01-flow.svg)
 
 「大多数消息系统都提供持久化消息、保证投递的机制，而 NATS 是用基于日志的流式（streaming）方式做到的——我们发现这是一种更简单的存储与重放消息的方式，」Synadia Communications CEO、NATS 创造者 Derek Collison 说。「NATS 是一套简单却强大的消息系统，为支撑现代云原生架构而写。因为复杂度不可扩展，NATS 在设计上追求易用，同时充当构建分布式应用的中枢神经系统。」
 

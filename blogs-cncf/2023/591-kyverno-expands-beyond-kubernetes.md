@@ -39,8 +39,7 @@ Kyverno 是一个最初为 Kubernetes 构建的开源策略引擎，现在我们
 
 下图示意同一套策略引擎如何被四种形态消费：
 
-{{< figure src="/images/posts/cncf/591-kyverno-expands-beyond-kubernetes/01-form-factors.svg"
-    caption="Kyverno JSON 把策略引擎与 Kubernetes 准入链路解耦：同一套声明式策略可经 CLI 在流水线中校验、经 REST API 远程决策、以 Go 库嵌入应用，或用于 Terraform / Lambda / ECS 等非 K8s 资源。" >}}
+![Kyverno JSON 把策略引擎与 Kubernetes 准入链路解耦：同一套声明式策略可经 CLI 在流水线中校验、经 REST API 远程决策、以 Go 库嵌入应用，或用于 Terraform / Lambda / ECS 等非 K8s 资源。](/images/posts/cncf/591-kyverno-expands-beyond-kubernetes/01-form-factors.svg)
 
 *「平台工程师喜欢 Kyverno，是因为它在安全、合规与自动化方面既简单又强大」*，[Jim Bugwadia](https://www.linkedin.com/in/jimbugwadia/) 说，他是 Nirmata 的 CEO、Kyverno 的联合创建者。*「一个反复出现的需求是：希望 Kyverno 策略能用在平台团队管理的所有系统上。有了最新版本，这已经可以轻松做到！」*
 

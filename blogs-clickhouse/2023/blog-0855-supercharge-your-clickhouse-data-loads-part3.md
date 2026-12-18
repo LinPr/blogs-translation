@@ -26,8 +26,8 @@
 
 本文是 `Supercharging your large ClickHouse data loads` 系列的一部分：
 
-- [性能与资源占用因素](/blog/supercharge-your-clickhouse-data-loads-part1)
-- [为大规模数据加载调优速度](/blog/supercharge-your-clickhouse-data-loads-part2)
+- [性能与资源占用因素](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1)
+- [为大规模数据加载调优速度](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2)
 
 ## 引言
 
@@ -61,7 +61,7 @@ ClickPipes 今年九月才[正式 GA](https://clickhouse.com/blog/clickpipes-is-
 
 ![large_data_loads-p3-02.png](https://clickhouse.com/uploads/large_data_loads_p3_02_50006d3e52.png)
 
-① 先把数据导出到一个[对象存储](https://en.wikipedia.org/wiki/Object_storage) bucket（例如 Amazon AWS [S3](https://aws.amazon.com/s3/)、Google GCP [Cloud Storage](https://cloud.google.com/storage) 或 Microsoft Azure [Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs/)），理想情况下导出为[大小适中](/blog/supercharge-your-clickhouse-data-loads-part3#clickload-works-best-with-moderate-file-sizes)的 [Parquet](https://blog.twitter.com/engineering/en_us/a/2013/announcing-parquet-10-columnar-storage-for-hadoop) 文件，每个 50 到 150MB，但其他[格式](https://clickhouse.com/docs/en/interfaces/formats)也可以。给出这条建议有几个原因：
+① 先把数据导出到一个[对象存储](https://en.wikipedia.org/wiki/Object_storage) bucket（例如 Amazon AWS [S3](https://aws.amazon.com/s3/)、Google GCP [Cloud Storage](https://cloud.google.com/storage) 或 Microsoft Azure [Blob Storage](https://azure.microsoft.com/en-us/products/storage/blobs/)），理想情况下导出为[大小适中](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#clickload-works-best-with-moderate-file-sizes)的 [Parquet](https://blog.twitter.com/engineering/en_us/a/2013/announcing-parquet-10-columnar-storage-for-hadoop) 文件，每个 50 到 150MB，但其他[格式](https://clickhouse.com/docs/en/interfaces/formats)也可以。给出这条建议有几个原因：
 
 1. 当前大多数数据库系统和外部数据源都支持把极大规模的数据高效、可靠地导出到（相对便宜的）对象存储。
 2. [Parquet](https://clickhouse.com/blog/apache-parquet-clickhouse-local-querying-writing) 几乎已成为通用的文件交换格式，它提供高效的[存储](https://clickhouse.com/blog/apache-parquet-clickhouse-local-querying-writing-internals-row-groups#compression)与[读取](https://clickhouse.com/blog/clickhouse-release-23-05#parquet-reading-even-faster-michael-kolupaev)。ClickHouse 对 Parquet 有极[快](https://clickhouse.com/blog/clickhouse-release-23-08#reading-files-faster-michael-kolupaevpavel-kruglov)的内建支持。
@@ -77,7 +77,7 @@ ClickLoad 的基本想法源自我们的[支持](https://clickhouse.com/support/
 
 以经典的[分治法](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)方式，ClickLoad 把待加载的整体文件数据切分成可重复、可重试的任务。这些任务用于把对象存储中的数据增量地加载进 ClickHouse 表，失败时自动重试。
 
-为了实现**易于扩展**，我们沿用了另一篇博客中[介绍](https://clickhouse.com/blog/building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine)的队列-工作者（queue-worker）模式。无状态的 ClickLoad [worker](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py) 通过从一张由 [KeeperMap 表引擎](https://clickhouse.com/docs/en/engines/table-engines/special/keeper-map)支撑的[任务表](https://github.com/ClickHouse/ClickLoad#table-schemas-for-job-task-table)里可靠地认领文件加载任务，来编排数据加载。每个任务可能包含多个待处理的文件，而 KeeperMap 表[保证](https://clickhouse.com/blog/building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine#using-the-keepermap-table-engine)每个任务（因而每个文件）只能被分配给一个 worker。这让我们可以靠[启动](https://github.com/ClickHouse/ClickLoad/blob/main/examples/pypi/README.md#step--spinning-up-100-workers)更多 worker 来并行化文件加载过程，[提高](/blog/supercharge-your-clickhouse-data-loads-part3#insert-throughput-can-be-easily-scaled)整体摄入吞吐。
+为了实现**易于扩展**，我们沿用了另一篇博客中[介绍](https://clickhouse.com/blog/building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine)的队列-工作者（queue-worker）模式。无状态的 ClickLoad [worker](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py) 通过从一张由 [KeeperMap 表引擎](https://clickhouse.com/docs/en/engines/table-engines/special/keeper-map)支撑的[任务表](https://github.com/ClickHouse/ClickLoad#table-schemas-for-job-task-table)里可靠地认领文件加载任务，来编排数据加载。每个任务可能包含多个待处理的文件，而 KeeperMap 表[保证](https://clickhouse.com/blog/building-real-time-applications-with-clickhouse-and-hex-notebook-keeper-engine#using-the-keepermap-table-engine)每个任务（因而每个文件）只能被分配给一个 worker。这让我们可以靠[启动](https://github.com/ClickHouse/ClickLoad/blob/main/examples/pypi/README.md#step--spinning-up-100-workers)更多 worker 来并行化文件加载过程，[提高](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#insert-throughput-can-be-easily-scaled)整体摄入吞吐。
 
 前提条件是，任务表里要预先填好供 ClickLoad worker 消费的文件加载任务：
 
@@ -95,11 +95,11 @@ ClickLoad 的基本想法源自我们的[支持](https://clickhouse.com/support/
 ![large_data_loads-p3-04.png](https://clickhouse.com/uploads/large_data_loads_p3_04_db22d9a507.png)
 
 
-为了在[出问题时](/blog/supercharge-your-clickhouse-data-loads-part3#resilient-data-loading)实现**易于重试的文件加载**，每个 ClickLoad worker 会先把所有文件数据加载进一张（每个 worker [各自](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L617)的）`staging table`：在 ① [认领](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L209)到自己的下一个任务后，worker 会[遍历](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L279)任务里的文件 URL 列表，并 ②（串行地）指示 ClickHouse 服务器通过 [INSERT INTO SELECT FROM 查询](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L297)把任务里的每个文件加载进 `staging table`（这里是由 ClickHouse 服务器自己从对象存储[拉取](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#configuration-when-data-is-pulled-by-clickhouse-servers-1)文件数据）。这会以[高度并行](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#configuration-when-data-is-pulled-by-clickhouse-servers-1)的方式插入文件数据，并在 staging 表里创建[数据 part](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)。
+为了在[出问题时](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#resilient-data-loading)实现**易于重试的文件加载**，每个 ClickLoad worker 会先把所有文件数据加载进一张（每个 worker [各自](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L617)的）`staging table`：在 ① [认领](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L209)到自己的下一个任务后，worker 会[遍历](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L279)任务里的文件 URL 列表，并 ②（串行地）指示 ClickHouse 服务器通过 [INSERT INTO SELECT FROM 查询](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L297)把任务里的每个文件加载进 `staging table`（这里是由 ClickHouse 服务器自己从对象存储[拉取](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#configuration-when-data-is-pulled-by-clickhouse-servers-1)文件数据）。这会以[高度并行](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#configuration-when-data-is-pulled-by-clickhouse-servers-1)的方式插入文件数据，并在 staging 表里创建[数据 part](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)。
 
 假设当前任务的某条 insert 查询中断失败，而 staging 表里已经以 part 形式存在了一部分数据。这种情况下 worker 会先 ③ 指示 ClickHouse 服务器 [truncate](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L263C17-L263C17) staging 表（丢弃所有 part），然后 ② 从头[重试](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L256)当前的文件加载任务。任务成功完成后，worker 会 ③ 使用特定的[查询](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L591)和[命令](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L606)，让 ClickHouse 服务器把 staging 表里（所有分区的）所有 part [移动](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L269)到目标表。随后 worker 再去 ① 认领并处理任务表里的下一个任务。
 
-在 [ClickHouse Cloud](/cloud) 里，所有数据都[独立](/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#clickhouse-cloud-enters-the-stage)于 ClickHouse 服务器，存放在[共享对象存储](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#shared-object-storage-for-data-availability)中。因此移动 part 是一个轻量操作：它只改动 part 的[元数据](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#sharedmergetree-for-cloud-native-data-processing)，并不会在物理上搬运 part。
+在 [ClickHouse Cloud](https://clickhouse.com/cloud) 里，所有数据都[独立](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#clickhouse-cloud-enters-the-stage)于 ClickHouse 服务器，存放在[共享对象存储](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#shared-object-storage-for-data-availability)中。因此移动 part 是一个轻量操作：它只改动 part 的[元数据](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#sharedmergetree-for-cloud-native-data-processing)，并不会在物理上搬运 part。
 
 注意每个 worker 在启动时会[创建](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L173)自己的一套 [staging 表](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L406)，之后进入一个[死循环](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L191)反复检查是否有未处理的任务，如果没找到新任务就[休眠片刻](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L203C16-L203C16)。我们使用一个为 `SIGINT`（`Ctrl+C`）和 `SIGTERM`（Unix 进程 `kill` 信号）[注册](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L143)的[信号处理器](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L124)，在 worker 被关闭时清理（删除）它的 staging 表。
 
@@ -107,7 +107,7 @@ ClickLoad 的基本想法源自我们的[支持](https://clickhouse.com/support/
 
 另外注意，一个 worker 处理的是原子的[文件块（chunks of files）](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L194)而不是单个文件，以减少在使用复制表时对 [Keeper 的争用](https://clickhouse.com/blog/clickhouse-keeper-a-zookeeper-alternative-written-in-cpp#linearizability-vs-multi-core-processing)。按单文件处理会产生（多得多的）[MOVE PARTITION](https://clickhouse.com/docs/en/sql-reference/statements/alter/partition#move-partition-to-table) 调用，而在复制集群里这些调用都要经 Keeper 协调。此外我们还[随机化](https://github.com/ClickHouse/ClickLoad/blob/main/src/queue_files.py#L127)了文件块的大小，以避免多个并行 worker 同时运行时对 Keeper 造成争用。
 
-{{< figure src="/images/posts/clickhouse/blog-0855-supercharge-your-clickhouse-data-loads-part3/01-flow.svg" caption="ClickLoad 的分治法与重试边界：staging 表就是事务边界，成功才 MOVE PARTITION 到目标表，失败只需 TRUNCATE 这一张表，从而让整条链路可以无副作用地重试。" >}}
+![ClickLoad 的分治法与重试边界：staging 表就是事务边界，成功才 MOVE PARTITION 到目标表，失败只需 TRUNCATE 这一张表，从而让整条链路可以无副作用地重试。](/images/posts/clickhouse/blog-0855-supercharge-your-clickhouse-data-loads-part3/01-flow.svg)
 
 ### staging 表保证已加载的数据只被存储一次
 
@@ -183,7 +183,7 @@ ClickLoad worker 的文件加载机制与目标表的任何[分区](https://clic
 
 关于失败的物化视图的详细错误信息，可以在 [query_views_log](https://clickhouse.com/docs/en/operations/system-tables/query_views_log) 系统表里查到。
 
-另外，如[上文](/blog/supercharge-your-clickhouse-data-loads-part3#any-partitioning-key-is-supported)所述，物化视图的目标表可以有任意（或没有）[自定义分区键](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/custom-partitioning-key)。我们的编排逻辑与此无关。
+另外，如[上文](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#any-partitioning-key-is-supported)所述，物化视图的目标表可以有任意（或没有）[自定义分区键](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/custom-partitioning-key)。我们的编排逻辑与此无关。
 
 我们的 ClickLoad worker 脚本目前只支持用 `TO target_table` [子句](https://clickhouse.com/docs/en/sql-reference/statements/create/view#materialized-view)创建的物化视图，不支持[链式](https://clickhouse.com/docs/en/guides/developer/cascading-materialized-views#yearly-aggregated-table-and-materialized-view)（`cascaded`）物化视图。
 
@@ -193,9 +193,9 @@ worker 的处理单元是一整个文件。加载某个文件时若出了问题�
 
 ### 欢迎提交 PR
 
-如上所述，我们 ClickLoad 脚本的起源是在支持交互中帮助一些 ClickHouse Cloud 客户迁移大批量数据。因此这个脚本目前依赖一些云上特有的能力，例如在 [SharedMergeTree](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates) 引擎下 `MOVE PARTITION` [是](/blog/supercharge-your-clickhouse-data-loads-part3#the-core-approach)一个轻量操作。该引擎还[便于](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#seamless-cluster-scaling)扩展 ClickHouse 服务器数量以[提高](/blog/supercharge-your-clickhouse-data-loads-part3#insert-throughput-can-be-easily-scaled)摄入吞吐。我们还没来得及在其他部署形态上测试这个脚本，但我们[欢迎贡献](https://github.com/ClickHouse/ClickLoad/blob/main)。原则上，只需极小的改动它就应该能在其他部署形态上工作：在分片集群里，[MOVE PARTITION 操作](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L592)必须在所有分片上执行，例如借助 [ON CLUSTER](https://clickhouse.com/docs/en/sql-reference/distributed-ddl) 子句。另外注意，在使用[零拷贝复制](https://clickhouse.com/docs/en/operations/storing-data#zero-copy)时，MOVE PARTITION 目前不能并发执行。希望这个脚本能作为一个有用的起点，我们也欢迎它在更多用例与场景中被使用，并欢迎一起改进它！
+如上所述，我们 ClickLoad 脚本的起源是在支持交互中帮助一些 ClickHouse Cloud 客户迁移大批量数据。因此这个脚本目前依赖一些云上特有的能力，例如在 [SharedMergeTree](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates) 引擎下 `MOVE PARTITION` [是](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#the-core-approach)一个轻量操作。该引擎还[便于](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#seamless-cluster-scaling)扩展 ClickHouse 服务器数量以[提高](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#insert-throughput-can-be-easily-scaled)摄入吞吐。我们还没来得及在其他部署形态上测试这个脚本，但我们[欢迎贡献](https://github.com/ClickHouse/ClickLoad/blob/main)。原则上，只需极小的改动它就应该能在其他部署形态上工作：在分片集群里，[MOVE PARTITION 操作](https://github.com/ClickHouse/ClickLoad/blob/main/src/worker.py#L592)必须在所有分片上执行，例如借助 [ON CLUSTER](https://clickhouse.com/docs/en/sql-reference/distributed-ddl) 子句。另外注意，在使用[零拷贝复制](https://clickhouse.com/docs/en/operations/storing-data#zero-copy)时，MOVE PARTITION 目前不能并发执行。希望这个脚本能作为一个有用的起点，我们也欢迎它在更多用例与场景中被使用，并欢迎一起改进它！
 
-未来，我们预期在构建 [ClickPipes](/blog/supercharge-your-clickhouse-data-loads-part3#clickpipes) 对对象存储文件摄入的支持时，会把这些脚本的机制纳入考量。敬请关注后续更新！
+未来，我们预期在构建 [ClickPipes](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3#clickpipes) 对对象存储文件摄入的支持时，会把这些脚本的机制纳入考量。敬请关注后续更新！
 
 ## 小结
 

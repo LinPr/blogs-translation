@@ -34,11 +34,11 @@ Kubernetes 项目使用一个社区自有的镜像仓库 `registry.k8s.io` 来�
 - Kubernetes v1.27 版本不会发布到旧仓库。
 - 从 4 月起，v1.24、v1.25 和 v1.26 的补丁版本将不再发布到旧仓库。
 
-关于这项变更以及受影响的用户该怎么做，我们有一篇[博客](/blog/2023/03/10/image-registry-redirect/)写清了全部信息。
+关于这项变更以及受影响的用户该怎么做，我们有一篇[博客](https://kubernetes.io/blog/2023/03/10/image-registry-redirect/)写清了全部信息。
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目为特性制定了有据可查的[弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才可被弃用，且各稳定性级别的 API 都有最短存活期。被弃用的 API 已被标记为将在未来某个 Kubernetes 版本中移除，在真正移除前它仍然可用（至少自弃用起一年），但使用时会显示警告。已移除的 API 在当版本中不再可用，此时你必须迁移到替代方案。
+Kubernetes 项目为特性制定了有据可查的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才可被弃用，且各稳定性级别的 API 都有最短存活期。被弃用的 API 已被标记为将在未来某个 Kubernetes 版本中移除，在真正移除前它仍然可用（至少自弃用起一年），但使用时会显示警告。已移除的 API 在当版本中不再可用，此时你必须迁移到替代方案。
 
 - 正式可用（GA）或稳定 API 版本可以被标记为弃用，但不得在 Kubernetes 的同一个大版本内移除。
 - Beta 或预发布 API 版本在弃用后必须继续支持 3 个版本。
@@ -50,12 +50,11 @@ Kubernetes 项目为特性制定了有据可查的[弃用策略](/docs/reference
 
 v1.27 的移除项可以按「形态」归成四类：API 版本、特性门控、命令行参数、注解。它们共同的背景是弃用策略对每一档稳定性级别给出的最短存活期：
 
-{{< figure src="/images/posts/kubernetes/497-upcoming-changes-in-kubernetes-v1-27/01-removal-lifecycle.svg"
-    caption="v1.27 的每一项移除都落在弃用策略的三档稳定性级别之内：唯一的 API 移除是已弃用三个版本的 CSIStorageCapacity/v1beta1，其余都是功能早已 GA 之后的技术债清理。" >}}
+![v1.27 的每一项移除都落在弃用策略的三档稳定性级别之内：唯一的 API 移除是已弃用三个版本的 CSIStorageCapacity/v1beta1，其余都是功能早已 GA 之后的技术债清理。](/images/posts/kubernetes/497-upcoming-changes-in-kubernetes-v1-27/01-removal-lifecycle.svg)
 
 ### 从 `CSIStorageCapacity` 移除 `storage.k8s.io/v1beta1`
 
-[CSIStorageCapacity](/docs/reference/kubernetes-api/config-and-storage-resources/csi-storage-capacity-v1/) API 通过 CSIStorageCapacity 对象对外暴露当前可用的存储容量，并改善使用延迟绑定（late binding）CSI 卷的 Pod 调度。CSIStorageCapacity 的 `storage.k8s.io/v1beta1` API 版本在 v1.24 被弃用，v1.27 起不再提供。
+[CSIStorageCapacity](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/csi-storage-capacity-v1/) API 通过 CSIStorageCapacity 对象对外暴露当前可用的存储容量，并改善使用延迟绑定（late binding）CSI 卷的 Pod 调度。CSIStorageCapacity 的 `storage.k8s.io/v1beta1` API 版本在 v1.24 被弃用，v1.27 起不再提供。
 
 请把清单和 API 客户端迁移到 `storage.k8s.io/v1` API 版本，它自 v1.24 起可用。所有已持久化的对象都可以通过新 API 访问。
 
@@ -96,7 +95,7 @@ kube-apiserver 接受一个已弃用的命令行参数 `--master-service-namespa
 
 ### 移除 `--enable-taint-manager` 命令行参数
 
-kube-controller-manager 的命令行参数 `--enable-taint-manager` 已被弃用，将在 Kubernetes v1.27 中移除。它支持的特性——[基于污点的驱逐](/docs/concepts/scheduling-eviction/taint-and-toleration/#taint-based-evictions)——已经默认启用，在该参数移除后仍会隐式保持启用。
+kube-controller-manager 的命令行参数 `--enable-taint-manager` 已被弃用，将在 Kubernetes v1.27 中移除。它支持的特性——[基于污点的驱逐](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#taint-based-evictions)——已经默认启用，在该参数移除后仍会隐式保持启用。
 
 ### 移除 `--pod-eviction-timeout` 命令行参数
 
@@ -112,7 +111,7 @@ kube-controller-manager 的命令行参数 `--enable-taint-manager` 已被弃用
 
 ### 移除 `EphemeralContainers` 特性门控
 
-[临时容器（Ephemeral Container）](/docs/concepts/workloads/pods/ephemeral-containers/)在 v1.25 晋升为 GA。这类容器生命周期短暂，运行在既有 Pod 的 namespace 内。临时容器通常由用户发起，用于观察其他 Pod 与容器的状态，以便排查与调试。对于 Kubernetes v1.27，临时容器的 API 支持被无条件启用，`EphemeralContainers` 特性门控将被移除。
+[临时容器（Ephemeral Container）](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/)在 v1.25 晋升为 GA。这类容器生命周期短暂，运行在既有 Pod 的 namespace 内。临时容器通常由用户发起，用于观察其他 Pod 与容器的状态，以便排查与调试。对于 Kubernetes v1.27，临时容器的 API 支持被无条件启用，`EphemeralContainers` 特性门控将被移除。
 
 ### 移除 `LocalStorageCapacityIsolation` 特性门控
 
@@ -126,7 +125,7 @@ Kubernetes v1.25 把 NetworkPolicy 中的 `endPort` 晋升为 GA。支持 `endPo
 
 ### 移除 `StatefulSetMinReadySeconds` 特性门控
 
-对于属于某个 StatefulSet 的 Pod，只有在该 Pod 至少在你通过 [`minReadySeconds`](/docs/concepts/workloads/controllers/statefulset/#minimum-ready-seconds) 指定的时长内都处于可用（并通过各类检查）状态，Kubernetes 才会把它标记为就绪。该特性在 Kubernetes v1.25 正式可用，`StatefulSetMinReadySeconds` 特性门控将被锁定为 true 并在 v1.27 发布中移除。
+对于属于某个 StatefulSet 的 Pod，只有在该 Pod 至少在你通过 [`minReadySeconds`](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#minimum-ready-seconds) 指定的时长内都处于可用（并通过各类检查）状态，Kubernetes 才会把它标记为就绪。该特性在 Kubernetes v1.25 正式可用，`StatefulSetMinReadySeconds` 特性门控将被锁定为 true 并在 v1.27 发布中移除。
 
 ### 移除 `IdentifyPodOS` 特性门控
 
@@ -142,7 +141,7 @@ kubelet 接受一个已弃用的命令行参数 `--container-runtime`，在 dock
 
 ## 展望后续
 
-计划在 Kubernetes v1.29 中进行的 [API 移除](/docs/reference/using-api/deprecation-guide/#v1-29)官方列表包括：
+计划在 Kubernetes v1.29 中进行的 [API 移除](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-29)官方列表包括：
 
 - FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta2` API 版本将在 v1.29 中不再提供。
 
@@ -157,7 +156,7 @@ kubelet 接受一个已弃用的命令行参数 `--container-runtime`，在 dock
 
 我们将随该版本的 CHANGELOG 正式公告 [Kubernetes v1.27](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.27.md#deprecation) 带来的弃用项。
 
-关于弃用与移除流程的信息，请查看 Kubernetes 官方的[弃用策略](/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
+关于弃用与移除流程的信息，请查看 Kubernetes 官方的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
 
 ---
 

@@ -23,18 +23,18 @@
 
 我们刚刚[发布了 Cortex 1.4.0](https://github.com/cortexproject/cortex/releases/tag/v1.4.0)，这是 2020 年最重要的版本之一。最大的头条是：新的 blocks 存储引擎已走出实验阶段，现在被标记为 Generally Available。
 
-[blocks 存储的目标是降低大规模运行 Cortex 集群的运维复杂度与成本](/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/)。具体来说，它消除了「必须用 NoSQL 数据库存序列索引」这个依赖，只依赖对象存储（例如 S3、GCS 或 Azure Blob Storage）来存放所有摄入的序列，同时不牺牲可靠性、可扩展性和性能。去掉这个依赖应当能显著降低运行 Cortex 的成本，因为相比对象存储，NoSQL 数据库的运维成本相当高——不管你是付钱让云厂商托管，还是在自建机房跑。
+[blocks 存储的目标是降低大规模运行 Cortex 集群的运维复杂度与成本](https://grafana.com/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/)。具体来说，它消除了「必须用 NoSQL 数据库存序列索引」这个依赖，只依赖对象存储（例如 S3、GCS 或 Azure Blob Storage）来存放所有摄入的序列，同时不牺牲可靠性、可扩展性和性能。去掉这个依赖应当能显著降低运行 Cortex 的成本，因为相比对象存储，NoSQL 数据库的运维成本相当高——不管你是付钱让云厂商托管，还是在自建机房跑。
 
 在 blocks 存储模式下，Cortex 的架构长这样：
 
-{{< figure src="/images/posts/grafana/517-now-ga-cortex-blocks-storage-for-running-prometheus-at-scale-with-reduced-operational-complexity/01-blocks-arch.svg" caption="blocks 存储模式下的 Cortex：写路径仍经 distributor → ingester，读路径由 store-gateway 代理对象存储中的 block，compactor 在后台合并 block；外部 NoSQL 索引库被整体移除。" >}}
+![blocks 存储模式下的 Cortex：写路径仍经 distributor → ingester，读路径由 store-gateway 代理对象存储中的 block，compactor 在后台合并 block；外部 NoSQL 索引库被整体移除。](/images/posts/grafana/517-now-ga-cortex-blocks-storage-for-running-prometheus-at-scale-with-reduced-operational-complexity/01-blocks-arch.svg)
 
 
 如果你熟悉 Cortex，会注意到整体架构没有变化，只是新增了两个服务：`store-gateway` 和 `compactor`。
 
 > 💡 **译注**：这两个新组件正好对应「不再用 NoSQL 索引」之后留下的两个空缺。`store-gateway` 补的是「查询时如何快速定位到该读哪个 block」——它把 block 的索引（symbol table、postings）缓存在本地磁盘，Series 查询先问它，避免每次都去对象存储里翻整块数据；`compactor` 补的是「对象存储没有后台合并」这件事——TSDB block 需要不断把小块合成大块、执行保留期删除与去重，以前这些由 ingester 顺带完成，现在必须有个独立进程按租户周期性扫描 bucket。换句话说，blocks 存储省掉的是外部数据库，代价是把两项原本隐含的工作显式化了。
 
-在把 blocks 存储成功跑在生产环境三个月之后，Grafana Labs 目前正在完成所有生产集群从 chunks 到 blocks 存储的迁移。关于[我们在 Grafana Labs 使用 blocks 存储的经验](/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/)，可以读这篇博客。
+在把 blocks 存储成功跑在生产环境三个月之后，Grafana Labs 目前正在完成所有生产集群从 chunks 到 blocks 存储的迁移。关于[我们在 Grafana Labs 使用 blocks 存储的经验](https://grafana.com/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/)，可以读这篇博客。
 
 Cortex 1.4.0 里其它值得注意的进展包括：
 
@@ -45,7 +45,7 @@ Cortex 1.4.0 里其它值得注意的进展包括：
 
 详情请阅读 [Cortex 1.4.0 发布说明](https://github.com/cortexproject/cortex/releases/tag/v1.4.0)。
 
-最后，我们[最近发布](/about/press/2020-09-17-grafana-metrics-enterprise/)的商业产品 [Grafana Metrics Enterprise](/products/metrics-enterprise/) 在 Cortex 之上加了一些很好的企业特性，它自带完整的上游 Cortex，因此自然会在未来的版本里包含这些新改动。
+最后，我们[最近发布](https://grafana.com/about/press/2020-09-17-grafana-metrics-enterprise/)的商业产品 [Grafana Metrics Enterprise](https://grafana.com/products/metrics-enterprise/) 在 Cortex 之上加了一些很好的企业特性，它自带完整的上游 Cortex，因此自然会在未来的版本里包含这些新改动。
 
 ---
 

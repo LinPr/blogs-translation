@@ -63,7 +63,7 @@ Meyer 说，首先团队得想清楚怎么处理本地的遗留基础设施。�
 
 这套「数据留本地、前端上云」的分层可以用下图表示：
 
-{{< figure src="/images/posts/grafana/194-how-verizon-achieved-automation-and-self-service-with-grafana/02-layers.svg" caption="前两层解决许可成本与数据合规，后两层解决交付速度与自助取数——四层合起来才是「混合」的实际含义。" >}}
+![前两层解决许可成本与数据合规，后两层解决交付速度与自助取数——四层合起来才是「混合」的实际含义。](/images/posts/grafana/194-how-verizon-achieved-automation-and-self-service-with-grafana/02-layers.svg)
 
 当他们把注意力转向旧的 SSRS 服务器时，工程师发现有超过 50 万行静态代码，用于变更管理、实例等存储过程。
 
@@ -85,7 +85,7 @@ Meyer 说，首先团队得想清楚怎么处理本地的遗留基础设施。�
 
 下图先把前后两套形态的差别摆在一起：
 
-{{< figure src="/images/posts/grafana/194-how-verizon-achieved-automation-and-self-service-with-grafana/01-compare.svg" caption="变化的本质不是换了个可视化工具，而是把「报表逻辑」从存储过程里搬到了展示层，于是代码量随组织维度增长的问题消失了。" >}}
+![变化的本质不是换了个可视化工具，而是把「报表逻辑」从存储过程里搬到了展示层，于是代码量随组织维度增长的问题消失了。](/images/posts/grafana/194-how-verizon-achieved-automation-and-self-service-with-grafana/01-compare.svg)
 
 ### 1. 时间用得更值
 

@@ -58,7 +58,7 @@ UwU ♥️
 
 **升级前必须采取行动。** `prevent-volume-mode-conversion` 特性标志在 external-provisioner `v4.0.0` 与 external-snapshotter `v7.0.0` 中默认启用。从 VolumeSnapshot 创建 PVC 时，volume mode 变更将被拒绝，除非你按 [external-provisioner 4.0.0](https://github.com/kubernetes-csi/external-provisioner/releases/tag/v4.0.0) 与 [external-snapshotter v7.0.0](https://github.com/kubernetes-csi/external-snapshotter/releases/tag/v7.0.0) 的「Urgent Upgrade Notes」章节执行相应步骤。
 
-关于该特性的更多信息，另见[转换快照的 volume mode](/docs/concepts/storage/volume-snapshots/#convert-volume-mode)。
+关于该特性的更多信息，另见[转换快照的 volume mode](https://kubernetes.io/docs/concepts/storage/volume-snapshots/#convert-volume-mode)。
 
 ### Pod 调度就绪度（[SIG Scheduling](https://github.com/kubernetes/community/tree/master/sig-scheduling)）
 
@@ -66,7 +66,7 @@ UwU ♥️
 
 这个如今已 Stable 的特性让 Kubernetes 避免去尝试调度一个已经定义好的 Pod，而集群尚未准备好实际把它绑定到节点所需的资源。这并不是唯一的使用场景；对「一个 Pod 是否允许被调度」的自定义控制还能实现配额机制、安全控制等等。
 
-关键在于，把这些 Pod 标记为免于调度，可以减少调度器本来要做的工作——不必反复折腾那些无法、或不愿意落到集群现有节点上的 Pod。如果你启用了[集群自动扩缩](/docs/concepts/cluster-administration/cluster-autoscaling/)，使用调度门控不仅降低调度器负载，还能省钱：没有调度门控时，autoscaler 可能启动一个根本不需要启动的节点。
+关键在于，把这些 Pod 标记为免于调度，可以减少调度器本来要做的工作——不必反复折腾那些无法、或不愿意落到集群现有节点上的 Pod。如果你启用了[集群自动扩缩](https://kubernetes.io/docs/concepts/cluster-administration/cluster-autoscaling/)，使用调度门控不仅降低调度器负载，还能省钱：没有调度门控时，autoscaler 可能启动一个根本不需要启动的节点。
 
 在 Kubernetes v1.30 中，通过指定（或移除）Pod 的 `.spec.schedulingGates`，你可以控制一个 Pod 何时才被认为可以被调度。这是一个 Stable 特性，如今已正式成为 Pod 的 Kubernetes API 定义的一部分。
 
@@ -94,11 +94,11 @@ Kubernetes 仓库现在使用 Go workspaces。这对最终用户应无任何影�
 
 v1.30 发布后，该特性进入 Beta（不过你仍然需要启用它才能使用）。
 
-在 Linux 上，前提假定是服务日志可通过 journald 获取。在 Windows 上，前提假定是服务日志可在 application log provider 中获取。日志也可以通过读取 `/var/log/`（Linux）或 `C:\var\log\`（Windows）下的文件获得。更多信息见[日志查询](/docs/concepts/cluster-administration/system-logs/#log-query)文档。
+在 Linux 上，前提假定是服务日志可通过 journald 获取。在 Windows 上，前提假定是服务日志可在 application log provider 中获取。日志也可以通过读取 `/var/log/`（Linux）或 `C:\var\log\`（Windows）下的文件获得。更多信息见[日志查询](https://kubernetes.io/docs/concepts/cluster-administration/system-logs/#log-query)文档。
 
 ### CRD 校验棘轮（[SIG API Machinery](https://github.com/kubernetes/community/tree/master/sig-api-machinery)）
 
-你需要启用 `CRDValidationRatcheting` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)才能使用该行为，启用后它作用于集群中所有 CustomResourceDefinition。
+你需要启用 `CRDValidationRatcheting` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)才能使用该行为，启用后它作用于集群中所有 CustomResourceDefinition。
 
 只要你启用了该特性门控，Kubernetes 就会为 CustomResourceDefinition 实现*校验棘轮*（validation ratcheting）。API server 愿意接受这样的资源更新：更新之后资源不合法，但前提是资源中每一个校验失败的部分都没有被本次更新改动。换句话说，资源中任何仍然不合法的部分必须是本来就已不合法。你不能用这个机制把合法资源更新成不合法的。
 
@@ -112,19 +112,19 @@ v1.30 发布后，该特性进入 Beta（不过你仍然需要启用它才能使
 
 ### 让 Kubernetes 了解 LoadBalancer 的行为（[SIG Network](https://github.com/kubernetes/community/tree/master/sig-network)）
 
-`LoadBalancerIPMode` 特性门控现在为 Beta，并已默认启用。该特性允许你为 `type` 设为 `LoadBalancer` 的 Service 设置 `.status.loadBalancer.ingress.ipMode`。`.status.loadBalancer.ingress.ipMode` 规定了负载均衡器 IP 的行为方式。它只能在与 `.status.loadBalancer.ingress.ip` 字段同时指定时设置。关于[指定负载均衡器状态的 IPMode](/docs/concepts/services-networking/service/#load-balancer-ip-mode) 的更多细节见文档。
+`LoadBalancerIPMode` 特性门控现在为 Beta，并已默认启用。该特性允许你为 `type` 设为 `LoadBalancer` 的 Service 设置 `.status.loadBalancer.ingress.ipMode`。`.status.loadBalancer.ingress.ipMode` 规定了负载均衡器 IP 的行为方式。它只能在与 `.status.loadBalancer.ingress.ip` 字段同时指定时设置。关于[指定负载均衡器状态的 IPMode](https://kubernetes.io/docs/concepts/services-networking/service/#load-balancer-ip-mode) 的更多细节见文档。
 
 ### 结构化认证配置（[SIG Auth](https://github.com/kubernetes/community/tree/master/sig-auth)）
 
 *结构化认证配置*（Structured Authentication Configuration）在本次发布中转为 Beta。
 
-Kubernetes 长期以来都需要一个更灵活、更可扩展的认证系统。现有系统虽然强大，但存在一些限制，使其在某些场景下难以使用。例如，无法使用多个同类型的认证器（比如多个 JWT 认证器），也无法在不重启 API server 的情况下修改配置。结构化认证配置特性是解决这些限制的第一步，它为 Kubernetes 的认证配置提供了一种更灵活、更可扩展的方式。更多细节见[结构化认证配置](/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)。
+Kubernetes 长期以来都需要一个更灵活、更可扩展的认证系统。现有系统虽然强大，但存在一些限制，使其在某些场景下难以使用。例如，无法使用多个同类型的认证器（比如多个 JWT 认证器），也无法在不重启 API server 的情况下修改配置。结构化认证配置特性是解决这些限制的第一步，它为 Kubernetes 的认证配置提供了一种更灵活、更可扩展的方式。更多细节见[结构化认证配置](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)。
 
 ### 结构化授权配置（[SIG Auth](https://github.com/kubernetes/community/tree/master/sig-auth)）
 
 *结构化授权配置*（Structured Authorization Configuration）在本次发布中转为 Beta。
 
-Kubernetes 持续演进，以满足系统管理员和开发者各自复杂的需求。API server 授权是 Kubernetes 保障集群安全与完整性的关键一环。直到最近，kube-apiserver 中授权链的配置还相当刻板：仅限一组命令行标志，且授权链中只允许一个 webhook。这种方式虽然可用，却限制了集群管理员定义复杂、细粒度授权策略所需的灵活性。最新的结构化授权配置特性旨在彻底改变这一点：它引入一种更具结构、更通用的方式来配置授权链，重点在于支持多个 webhook 并提供显式的控制机制。更多细节见[结构化授权配置](/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file)。
+Kubernetes 持续演进，以满足系统管理员和开发者各自复杂的需求。API server 授权是 Kubernetes 保障集群安全与完整性的关键一环。直到最近，kube-apiserver 中授权链的配置还相当刻板：仅限一组命令行标志，且授权链中只允许一个 webhook。这种方式虽然可用，却限制了集群管理员定义复杂、细粒度授权策略所需的灵活性。最新的结构化授权配置特性旨在彻底改变这一点：它引入一种更具结构、更通用的方式来配置授权链，重点在于支持多个 webhook 并提供显式的控制机制。更多细节见[结构化授权配置](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file)。
 
 ## 新的 Alpha 特性
 
@@ -162,13 +162,13 @@ Job 满足成功策略之后，Job 控制器会终止残留的 Pod。
 
 ### Service 的流量分布（[SIG Network](https://github.com/kubernetes/community/tree/master/sig-network)）
 
-Kubernetes v1.30 以 Alpha 形式在 Service 中引入 `spec.trafficDistribution` 字段。它让你表达「流量应如何路由到 Service 端点」的偏好。[流量策略](/docs/reference/networking/virtual-ips/#traffic-policies)关注的是严格的语义保证，而流量分布允许你表达*偏好*（例如优先路由到拓扑上更近的端点）。这有助于在性能、成本或可靠性上做优化。你可以在集群及其所有节点上启用 `ServiceTrafficDistribution` 特性门控来使用该字段。在 Kubernetes v1.30 中，支持以下字段值：
+Kubernetes v1.30 以 Alpha 形式在 Service 中引入 `spec.trafficDistribution` 字段。它让你表达「流量应如何路由到 Service 端点」的偏好。[流量策略](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)关注的是严格的语义保证，而流量分布允许你表达*偏好*（例如优先路由到拓扑上更近的端点）。这有助于在性能、成本或可靠性上做优化。你可以在集群及其所有节点上启用 `ServiceTrafficDistribution` 特性门控来使用该字段。在 Kubernetes v1.30 中，支持以下字段值：
 
 `PreferClose`：表示偏好将流量路由到与客户端拓扑上邻近的端点。「拓扑上邻近」的解释可能因实现而异，可以涵盖同一节点、同一机架、同一可用区、甚至同一区域内的端点。设置该值等于允许实现做出不同的权衡，例如优先考虑邻近性，而不是负载的均匀分布。如果这类权衡不可接受，你就不应设置该值。
 
 如果该字段未设置，实现（如 kube-proxy）将采用其默认路由策略。
 
-更多细节见[流量分布](/docs/reference/networking/virtual-ips/#traffic-distribution)。
+更多细节见[流量分布](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-distribution)。
 
 ### 存储版本迁移（[SIG API Machinery](https://github.com/kubernetes/community/tree/master/sig-api-machinery)）
 
@@ -176,7 +176,7 @@ Kubernetes v1.30 引入了一个新的内置 API：*StorageVersionMigration*。K
 
 StorageVersionMigration 是 Alpha API，此前以[树外（out of tree）](https://github.com/kubernetes-sigs/kube-storage-version-migrator)形式提供。
 
-更多细节见[存储版本迁移](/docs/tasks/manage-kubernetes-objects/storage-version-migration/)。
+更多细节见[存储版本迁移](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/storage-version-migration/)。
 
 ## Kubernetes v1.30 的转正、弃用与移除
 
@@ -217,7 +217,7 @@ StorageVersionMigration 是 Alpha API，此前以[树外（out of tree）](https
 
 ## 可用性
 
-Kubernetes v1.30 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.30.0) 下载。要开始使用 Kubernetes，可以浏览这些[交互式教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地运行 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 方便地安装 v1.30。
+Kubernetes v1.30 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.30.0) 下载。要开始使用 Kubernetes，可以浏览这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 在本地运行 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 方便地安装 v1.30。
 
 ## 发布团队
 

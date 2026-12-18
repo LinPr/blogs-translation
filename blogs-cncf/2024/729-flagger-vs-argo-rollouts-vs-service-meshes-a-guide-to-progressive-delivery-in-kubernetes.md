@@ -94,8 +94,7 @@ Argo Rollouts 走的是另一条路。它不与你已有的 Deployment 协作，
 
 下图把两条路线并排放在一起——左边是「不改你的工作负载、额外造一份影子」，右边是「替换你的工作负载、内部管两份」：
 
-{{< figure src="/images/posts/cncf/729-flagger-vs-argo-rollouts-vs-service-meshes-a-guide-to-progressive-delivery-in-kubernetes/01-arch-compare.svg"
-    caption="架构差异：Flagger 的 CRD 只引用已有 Deployment 并额外创建一个影子 Deployment，可随时装卸；Argo Rollouts 用 CRD 替换标准 Deployment，内部持有两个 ReplicaSet，需要一次性迁移。" >}}
+![架构差异：Flagger 的 CRD 只引用已有 Deployment 并额外创建一个影子 Deployment，可随时装卸；Argo Rollouts 用 CRD 替换标准 Deployment，内部持有两个 ReplicaSet，需要一次性迁移。](/images/posts/cncf/729-flagger-vs-argo-rollouts-vs-service-meshes-a-guide-to-progressive-delivery-in-kubernetes/01-arch-compare.svg)
 
 除了这个路线上的重大差异，Flagger 与 Argo Rollouts 的工作方式基本只有一些小差别。Flux 和 Argo Rollouts 事实上能完成同样的事——只是付出的力气不同，多花在搭建侧（Argo Rollouts）或多花在概念学习曲线上（Flagger）。
 

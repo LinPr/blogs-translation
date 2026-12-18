@@ -44,7 +44,7 @@ kube-aws 的设计围绕三个核心目标。
 
 下图是这三块的分工：模板与参数在本地渲染成一份 stack JSON，加密后的 TLS 资产跟着一起进去，最终由 CloudFormation 在 AWS 上落地资源。
 
-{{< figure src="/images/posts/kubernetes/075-kubernetes-on-aws_15/01-flow.svg" caption="kube-aws 本身不直接调 AWS API：它只负责把模板加参数渲染成一份自包含的 CloudFormation stack JSON（TLS 资产以 KMS 密文形式内嵌），创建与更新动作全部交给 CloudFormation 执行——这正是「可审计、可重放」的来源。" >}}
+![kube-aws 本身不直接调 AWS API：它只负责把模板加参数渲染成一份自包含的 CloudFormation stack JSON（TLS 资产以 KMS 密文形式内嵌），创建与更新动作全部交给 CloudFormation 执行——这正是「可审计、可重放」的来源。](/images/posts/kubernetes/075-kubernetes-on-aws_15/01-flow.svg)
 
 **如何开始使用 kube-aws**
 

@@ -37,8 +37,7 @@ CMP 提供**单一界面**（也就是控制面板），企业通过它来监控
 
 下图示意 CMP 在技术栈中的位置：它并不替代云厂商自身的控制台，而是在其上再加一层统一的控制面。
 
-{{< figure src="/images/posts/cncf/643-cloud-management-platform-what-is-it-and-which-one-to-choose/01-cmp-layer.svg"
-    caption="CMP 的位置：向下对接公有云、私有云与本地虚拟化，向上通过统一控制台与 API 提供资源管理、成本、监控、合规等能力。" >}}
+![CMP 的位置：向下对接公有云、私有云与本地虚拟化，向上通过统一控制台与 API 提供资源管理、成本、监控、合规等能力。](/images/posts/cncf/643-cloud-management-platform-what-is-it-and-which-one-to-choose/01-cmp-layer.svg)
 
 ## Cloud Management Platform 有哪些功能？
 

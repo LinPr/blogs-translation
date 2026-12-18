@@ -613,7 +613,7 @@ nobody
 
 下图是这一篇的核心结论：一个「容器」并不是新造的内核对象，而是四类老原语叠加出的组合体，缺任何一层都不成立。
 
-{{< figure src="/images/posts/cncf/044-demystifying-containers-part-i-kernel-space/01-layers.svg" caption="自下而上看：内核只有一套，cgroups 管「用多少」，namespaces 管「看到什么」，pivot_root 管「根在哪」，最上面才是镜像与进程。内核共享既是容器比虚拟机轻的原因，也是内核漏洞会成为跨租户风险的原因。" >}}
+![自下而上看：内核只有一套，cgroups 管「用多少」，namespaces 管「看到什么」，pivot_root 管「根在哪」，最上面才是镜像与进程。内核共享既是容器比虚拟机轻的原因，也是内核漏洞会成为跨租户风险的原因。](/images/posts/cncf/044-demystifying-containers-part-i-kernel-space/01-layers.svg)
 
 ## 总结
 

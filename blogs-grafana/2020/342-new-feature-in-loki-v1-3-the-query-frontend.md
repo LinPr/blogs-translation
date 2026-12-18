@@ -20,7 +20,7 @@
 
 ---
 
-最近 [Loki v1.3.0 发布了](/blog/2020/01/22/loki-1.3.0-released/?pg=new-feature-in-loki-v1-3-the-query-frontend&plcmt=in-text)。这次改动很多，但我想专门讲讲其中一个：*query frontend*。这个 Loki 架构里的新组件是一个 drop-in 式的新增——什么意思呢？Loki 有没有它都能跑。
+最近 [Loki v1.3.0 发布了](https://grafana.com/blog/2020/01/22/loki-1.3.0-released/?pg=new-feature-in-loki-v1-3-the-query-frontend&plcmt=in-text)。这次改动很多，但我想专门讲讲其中一个：*query frontend*。这个 Loki 架构里的新组件是一个 drop-in 式的新增——什么意思呢？Loki 有没有它都能跑。
 
 事实上，query frontend 既生产 Loki API 又消费 Loki API，也就是说对调用方而言没有任何区别。如果把这层关系写成代码，我们会说：frontend 接收一个 Loki API 作为参数，返回另一个实现了同一套 API 的东西。
 
@@ -44,7 +44,7 @@ Loki 主要处理几类查询，从过滤类查询（例如*把应用 X 的日�
 
 下图是 query frontend 在读写路径上的位置：
 
-{{< figure src="/images/posts/grafana/342-new-feature-in-loki-v1-3-the-query-frontend/01-query-frontend.svg" caption="Query frontend 夹在客户端与 querier 之间：入向查询按租户进队、按时间切片后并发下发，querier 拉取任务并返回部分结果，frontend 负责合并。" >}}
+![Query frontend 夹在客户端与 querier 之间：入向查询按租户进队、按时间切片后并发下发，querier 拉取任务并返回部分结果，frontend 负责合并。](/images/posts/grafana/342-new-feature-in-loki-v1-3-the-query-frontend/01-query-frontend.svg)
 
 ## 接下来
 
@@ -57,7 +57,7 @@ Loki 主要处理几类查询，从过滤类查询（例如*把应用 X 的日�
 
 ## 上手
 
-一定要看看我们整理的 [readme](/docs/loki/latest/configuration/query-frontend?pg=new-feature-in-loki-v1-3-the-query-frontend&plcmt=in-text)，里面有怎么上手，自己试一下 query frontend，然后告诉我们你的想法。
+一定要看看我们整理的 [readme](https://grafana.com/docs/loki/latest/configuration/query-frontend?pg=new-feature-in-loki-v1-3-the-query-frontend&plcmt=in-text)，里面有怎么上手，自己试一下 query frontend，然后告诉我们你的想法。
 
 ---
 

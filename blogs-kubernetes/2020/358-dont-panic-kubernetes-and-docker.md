@@ -22,7 +22,7 @@
 
 ---
 
-**更新：** *Kubernetes 通过 `dockershim` 对 Docker 的支持现已被移除。更多信息请阅读[移除 FAQ](/dockershim)。你也可以通过专门的 [GitHub issue](https://github.com/kubernetes/kubernetes/issues/106917) 讨论这次弃用。*
+**更新：** *Kubernetes 通过 `dockershim` 对 Docker 的支持现已被移除。更多信息请阅读[移除 FAQ](https://kubernetes.io/dockershim)。你也可以通过专门的 [GitHub issue](https://github.com/kubernetes/kubernetes/issues/106917) 讨论这次弃用。*
 
 ---
 
@@ -52,8 +52,7 @@ TL;DR：作为底层运行时的 Docker 正在被弃用，取而代之的是使�
 
 下图展示「Docker 是一个技术栈」这件事，以及 Kubernetes 真正需要的是其中哪一层：
 
-{{< figure src="/images/posts/kubernetes/358-dont-panic-kubernetes-and-docker/01-docker-stack.svg"
-    caption="Docker 从 CLI 到 runc 是一整条栈：Kubernetes 需要的只是 containerd 及其以下的运行时能力，CLI、构建、网络、卷这些 UX 层对它没有意义。" >}}
+![Docker 从 CLI 到 runc 是一整条栈：Kubernetes 需要的只是 containerd 及其以下的运行时能力，CLI、构建、网络、卷这些 UX 层对它没有意义。](/images/posts/kubernetes/358-dont-panic-kubernetes-and-docker/01-docker-stack.svg)
 
 有一点需要注意：如果你今天在集群内的工作流依赖底层的 docker socket（`/var/run/docker.sock`），那么换用其他运行时会让你无法再使用它。这种模式通常被称为 Docker in Docker。针对这个具体用例有很多可选方案，包括 [kaniko](https://github.com/GoogleContainerTools/kaniko)、[img](https://github.com/genuinetools/img) 和 [buildah](https://github.com/containers/buildah)。
 
@@ -63,7 +62,7 @@ TL;DR：作为底层运行时的 Docker 正在被弃用，取而代之的是使�
 
 所以，这个变化要来了。它会给一些人带来麻烦，但并不灾难性，总体上是件好事。取决于你与 Kubernetes 交互的方式，这可能对你毫无影响，也可能需要做一点工作。长远来看，它会让事情更简单。如果这仍然让你困惑，那没关系——这里面的东西很多，Kubernetes 有太多活动部件，没有人是其中 100% 的专家。无论经验水平高低、问题复杂与否，我们都欢迎任何提问！我们的目标是尽可能让每个人都了解即将到来的变化。希望这篇文章解答了你的大部分疑问，也安抚了一些焦虑！❤️
 
-想找更多答案？看看配套的 [Dockershim 移除 FAQ](/blog/2022/02/17/dockershim-faq/) *（2022 年 2 月更新）*。
+想找更多答案？看看配套的 [Dockershim 移除 FAQ](https://kubernetes.io/blog/2022/02/17/dockershim-faq/) *（2022 年 2 月更新）*。
 
 ---
 

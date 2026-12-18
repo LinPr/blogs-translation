@@ -33,8 +33,7 @@ Web 3.0 的时代正在到来，随之而来的可能是数字身份管理方式
 
 描述 SSI 时常常用下面这类图：三个重要角色分别是签发 VC 的「Issuer」、管理已签发 VC 并以自主主权方式将其作为 VP（Verifiable Presentation）出示的「Holder」，以及校验 VP 的「Verifier」。
 
-{{< figure src="/images/posts/cncf/760-issuing-a-verifiable-credential-with-keycloak/01-ssi-roles.svg"
-    caption="SSI 的三个角色：Issuer 签发 VC 交给 Holder，Holder 自主决定何时向 Verifier 出示 VP，Verifier 只负责校验签名与声明（角色划分出自 W3C Verifiable Credentials Data Model v2.0）。" >}}
+![SSI 的三个角色：Issuer 签发 VC 交给 Holder，Holder 自主决定何时向 Verifier 出示 VP，Verifier 只负责校验签名与声明（角色划分出自 W3C Verifiable Credentials Data Model v2.0）。](/images/posts/cncf/760-issuing-a-verifiable-credential-with-keycloak/01-ssi-roles.svg)
 
 这里我们把 Keycloak 当作 Issuer，聚焦在「怎么签发一份凭证」上。
 
@@ -42,8 +41,7 @@ OID4VCI 定义了两种凭证签发流程，这里采用 OAuth 2.0 / OIDC 部署
 
 与 [*RFC6749*](https://www.rfc-editor.org/info/rfc6749) 定义的授权码流程类似：先与授权端点、令牌端点交互，再用从令牌端点拿到的 access token 去凭证端点取 VC。
 
-{{< figure src="/images/posts/cncf/760-issuing-a-verifiable-credential-with-keycloak/02-oid4vci-flow.svg"
-    caption="OID4VCI 授权码流程：授权请求里用 scope 声明想要的凭证格式与类型，拿到 code 换 access_token，最后带 format 与 types 去凭证端点换 VC。" >}}
+![OID4VCI 授权码流程：授权请求里用 scope 声明想要的凭证格式与类型，拿到 code 换 access_token，最后带 format 与 types 去凭证端点换 VC。](/images/posts/cncf/760-issuing-a-verifiable-credential-with-keycloak/02-oid4vci-flow.svg)
 
 在下面的教程里，我们把 Keycloak 和 walt.id server 组合起来充当 Issuer，用的是以开源方式发布的 [*walt.id 的 SSI Kit*](https://github.com/walt-id/waltid-ssikit)。至于 Holder，我们按情况用 bash 或浏览器，只为确认 Issuer 确实能签发出一份 VC。
 

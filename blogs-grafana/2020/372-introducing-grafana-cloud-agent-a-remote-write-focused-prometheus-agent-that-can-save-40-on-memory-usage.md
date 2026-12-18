@@ -21,7 +21,7 @@
 
 ---
 
-今天，我们宣布 [Grafana Cloud Agent](https://github.com/grafana/agent)（编者注：现在叫 Grafana Agent），它是 [Prometheus](/oss/prometheus/?pg=introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage&plcmt=in-text) 的一个子集，为托管指标场景而生：内存占用小，并且复用了大量久经考验、让 Prometheus 如此出色的同一份代码。
+今天，我们宣布 [Grafana Cloud Agent](https://github.com/grafana/agent)（编者注：现在叫 Grafana Agent），它是 [Prometheus](https://grafana.com/oss/prometheus/?pg=introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage&plcmt=in-text) 的一个子集，为托管指标场景而生：内存占用小，并且复用了大量久经考验、让 Prometheus 如此出色的同一份代码。
 
 在 Grafana Labs，我们热爱 Prometheus。我们把它部署用于内部监控，和 Alertmanager 搭配使用，并配置它通过 `remote_write` 把数据送到 Cortex。不幸的是，当单实例 Prometheus 要处理超过 400 万活跃序列时，我们的部署越来越难管理。虽然大多数组织没有这么多序列，但我们越来越需要垂直扩容运行 Prometheus 的节点，以应对不断增长的内存占用。
 
@@ -35,11 +35,11 @@
 
 Agent 可以带或者不带我们称之为 *host filtering* 的能力部署。启用 host filtering 后，凡是发现于 Agent 所在机器之外的目标都会被忽略。在 Kubernetes 上以 DaemonSet 部署 Agent 时这一点尤其有用：每个 Agent 只抓取并发送与自身运行在同一节点上的 Pod 的指标。这样可以把内存占用分散到整个集群，而不是集中在单个节点上；不过这也意味着，如果节点本身开始出问题，反映这些问题的指标不会被送到 `remote_write` 与告警系统中。
 
-不论是否启用 host filtering，迁移到 Grafana Cloud Agent 都相对轻松，只需要少量迁移工作。我们写了一篇[简短指南](/docs/agent/latest/getting-started/create-config-file?pg=introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage&plcmt=in-text#prometheus-configmigrating-from-prometheus)，说明如何从现有 Prometheus 配置生成 Agent 配置。
+不论是否启用 host filtering，迁移到 Grafana Cloud Agent 都相对轻松，只需要少量迁移工作。我们写了一篇[简短指南](https://grafana.com/docs/agent/latest/getting-started/create-config-file?pg=introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage&plcmt=in-text#prometheus-configmigrating-from-prometheus)，说明如何从现有 Prometheus 配置生成 Agent 配置。
 
 下图对比两种部署形态下内存压力的落点：
 
-{{< figure src="/images/posts/grafana/372-introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage/01-host-filtering.svg" caption="单实例 Prometheus 把全部序列的抓取与 WAL 压在一个节点上；启用 host filtering 的 Agent 以 DaemonSet 分散到每个节点，各自只抓本机目标再 remote_write 到 Cortex。" >}}
+![单实例 Prometheus 把全部序列的抓取与 WAL 压在一个节点上；启用 host filtering 的 Agent 以 DaemonSet 分散到每个节点，各自只抓本机目标再 remote_write 到 Cortex。](/images/posts/grafana/372-introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage/01-host-filtering.svg)
 
 ## 不用 Grafana Cloud 也能用吗？
 

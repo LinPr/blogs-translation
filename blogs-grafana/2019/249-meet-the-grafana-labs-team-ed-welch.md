@@ -30,7 +30,7 @@
 
 **当前所在地/时区：** 纽约州罗切斯特，东部时间（EST）。
 
-**你在 Grafana Labs 做什么？** [Loki 项目](/oss/loki?pg=meet-the-grafana-labs-team-ed-welch&plcmt=in-text)的软件工程师！
+**你在 Grafana Labs 做什么？** [Loki 项目](https://grafana.com/oss/loki?pg=meet-the-grafana-labs-team-ed-welch&plcmt=in-text)的软件工程师！
 
 **你为哪些开源项目做贡献？** 把 Loki 算上吗？;) 这些天我大部分时间都花在 Loki 上，但只要有机会，我就会继续完善我的家庭气象站，代码在 [GitLab](https://gitlab.com/slim-bean) 上。
 
@@ -38,7 +38,7 @@
 
 **空闲时间你喜欢做什么？** 我打排球、去徒步、遛狗，还会试着把家里自动化起来。
 
-**你最喜欢的新玩意儿或科技玩具是什么？** 终于弄到了一块 [Raspberry Pi 4](/blog/2019/08/22/homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/?pg=meet-the-grafana-labs-team-ed-welch&plcmt=in-text)，很期待把它加进我家那支到处跑的 Pi 舰队。我最近还买了一辆纯电的日产 Leaf，并在 CAN 总线上接了一块 Raspberry Pi Zero，好采集车辆数据并控制充电。后续会有更多内容！
+**你最喜欢的新玩意儿或科技玩具是什么？** 终于弄到了一块 [Raspberry Pi 4](https://grafana.com/blog/2019/08/22/homelab-security-with-ossec-loki-prometheus-and-grafana-on-a-raspberry-pi/?pg=meet-the-grafana-labs-team-ed-welch&plcmt=in-text)，很期待把它加进我家那支到处跑的 Pi 舰队。我最近还买了一辆纯电的日产 Leaf，并在 CAN 总线上接了一块 Raspberry Pi Zero，好采集车辆数据并控制充电。后续会有更多内容！
 
 **空格还是制表符？** 空格，但只是因为多数编辑器里 tab 的默认展开宽度是 4 个空格，会让缩进太深，而我又懒得改。
 

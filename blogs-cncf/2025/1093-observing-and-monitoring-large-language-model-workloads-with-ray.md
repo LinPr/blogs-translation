@@ -46,8 +46,7 @@ Ray 是为分布式、可扩展应用设计的，因此非常适合托管和管�
 
 三类指标回答的是三个不同的问题，缺任何一层都会在故障排查时丢掉线索：
 
-{{< figure src="/images/posts/cncf/1093-observing-and-monitoring-large-language-model-workloads-with-ray/02-metric-layers.svg"
-    caption="LLM 负载的三层观测对象：性能看服务质量、资源看成本与稳定性、运行状态看系统是否还健康。" >}}
+![LLM 负载的三层观测对象：性能看服务质量、资源看成本与稳定性、运行状态看系统是否还健康。](/images/posts/cncf/1093-observing-and-monitoring-large-language-model-workloads-with-ray/02-metric-layers.svg)
 
 #### 性能指标
 
@@ -75,8 +74,7 @@ Ray 中的可观测性依赖指标来理解系统性能并诊断问题。把 Ray
 
 整条链路很直白：Ray 的每个节点自带 Prometheus 格式的 metrics 端点，Prometheus 按 PodMonitor / ServiceMonitor 定义的规则抓取，Grafana 再从 Prometheus 查询并渲染。
 
-{{< figure src="/images/posts/cncf/1093-observing-and-monitoring-large-language-model-workloads-with-ray/01-metrics-pipeline.svg"
-    caption="Ray 指标链路：边车式零改造成本接入，中间靠 recording rule 预计算把重查询变成快查询。" >}}
+![Ray 指标链路：边车式零改造成本接入，中间靠 recording rule 预计算把重查询变成快查询。](/images/posts/cncf/1093-observing-and-monitoring-large-language-model-workloads-with-ray/01-metrics-pipeline.svg)
 
 #### 第 1 步：配置 Prometheus 监控
 

@@ -23,7 +23,7 @@
 
 2017 年对 Kubernetes 来说是巨大的一年，GitHub 最新的 [Octoverse 报告](https://octoverse.github.com)展示了这个项目获得的关注度有多高。
 
-Kubernetes 是一个[用于运行应用容器的开源平台](/docs/concepts/overview/what-is-kubernetes/)，它提供一致的接口，让开发者和运维团队能够在几乎任何基础设施上自动化地部署、管理和扩缩各种应用。
+Kubernetes 是一个[用于运行应用容器的开源平台](https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/)，它提供一致的接口，让开发者和运维团队能够在几乎任何基础设施上自动化地部署、管理和扩缩各种应用。
 
 像 Kubernetes 这样，借助广泛的社区专业知识和产业经验来解决这些共同挑战，能帮助工程师专注于在技术栈上层构建自己的产品，而不是去重复那些如今已成为「云原生」工具箱标准组成部分的工作。
 

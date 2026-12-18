@@ -21,16 +21,15 @@ LogQL 常被当成「PromQL 的日志版」，但它 2020 年之后加的一批�
 
 ---
 
-这是我持续更新的 [Grafana Loki 实操系列](/author/cyril/?pg=blog&plcmt=body-txt)的其中一篇，我想在这里分享一些关于 LogQL（Loki 的查询语言）的实用——或许还有点出人意料——的事实。
+这是我持续更新的 [Grafana Loki 实操系列](https://grafana.com/author/cyril/?pg=blog&plcmt=body-txt)的其中一篇，我想在这里分享一些关于 LogQL（Loki 的查询语言）的实用——或许还有点出人意料——的事实。
 
-如果你还不了解 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)：它是一个 2018 年创建的日志聚合系统，此后 Loki 团队一直与社区一起[引入新特性](/products/cloud/?pg=blog&plcmt=body-txt)、[让部署更简单](/blog/2022/04/11/new-in-grafana-loki-2.5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text)。LogQL 深受 PromQL 启发，后者是流行 CNCF 项目 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 用来查询指标的语言。
+如果你还不了解 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)：它是一个 2018 年创建的日志聚合系统，此后 Loki 团队一直与社区一起[引入新特性](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)、[让部署更简单](https://grafana.com/blog/2022/04/11/new-in-grafana-loki-2.5-faster-queries-more-log-sources-so-long-s3-rate-limits-and-more/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text)。LogQL 深受 PromQL 启发，后者是流行 CNCF 项目 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 用来查询指标的语言。
 
 2020 年，LogQL 获得了大量新扩展，可以提取、转换和过滤日志。本文我们来看 10 个你可能还不知道的特性。
 
 下图是一条 LogQL 查询里各阶段的先后顺序，后文的技巧大多是在这条链上换某一环：
 
-{{< figure src="/images/posts/grafana/924-10-things-you-didnt-know-about-logql/01-logql-pipeline.svg"
-    caption="LogQL 的处理链：行过滤先缩小候选行，解析器把字段变成标签，标签过滤与 unwrap 负责取值，line_format 最后重塑输出。" >}}
+![LogQL 的处理链：行过滤先缩小候选行，解析器把字段变成标签，标签过滤与 unwrap 负责取值，line_format 最后重塑输出。](/images/posts/grafana/924-10-things-you-didnt-know-about-logql/01-logql-pipeline.svg)
 
 ## 1. 可以用 unwrapped rate 计算每秒的样本值
 
@@ -117,7 +116,7 @@ quantile_over_time(0.99,
 
 ## 6. 有 bytes 和 duration 类型的标签过滤器
 
-新标签一旦解析出来，就可以用[标签过滤器](/docs/loki/latest/logql/log_queries/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text#label-filter-expression)做进一步过滤。这些过滤器的妙处在于，它们能根据表达式里的字面量推断类型。
+新标签一旦解析出来，就可以用[标签过滤器](https://grafana.com/docs/loki/latest/logql/log_queries/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text#label-filter-expression)做进一步过滤。这些过滤器的妙处在于，它们能根据表达式里的字面量推断类型。
 
 例如，下面这样的查询会过滤出延迟高于五秒、且字节吞吐低于 4GB 的请求。
 
@@ -142,7 +141,7 @@ quantile_over_time(0.99,
 
 如果你在处理网络设备，或者只是需要记录 IP，这条是给你的。
 
-我们最近在 Loki 里加了 [IP 过滤](/docs/loki/latest/logql/ip/?pg=blog&plcmt=body-txt)。严格来说，你原本就可以用正则表达式做到，但 IP 过滤器支持更多场景，比如 IPv6、CIDR 匹配、区间等。
+我们最近在 Loki 里加了 [IP 过滤](https://grafana.com/docs/loki/latest/logql/ip/?pg=blog&plcmt=body-txt)。严格来说，你原本就可以用正则表达式做到，但 IP 过滤器支持更多场景，比如 IPv6、CIDR 匹配、区间等。
 
 下面这条查询会返回不匹配指定 IP 区间的日志。
 
@@ -166,7 +165,7 @@ Loki 和 Grafana 支持任意 UTF-8 字符，配合 `line_format` 可以帮你�
 
 ## 10. JSON 里可以访问数组值
 
-默认情况下，[JSON 解析器](/docs/loki/latest/logql/log_queries/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text#parser-expression)会自动提取 JSON 文档里所有可能的属性。不过它会**有意跳过数组**。如果你想访问这类数据，可以用带参数的另一种 JSON 解析器写法。
+默认情况下，[JSON 解析器](https://grafana.com/docs/loki/latest/logql/log_queries/?pg=10-things-you-didnt-know-about-logql&plcmt=in-text#parser-expression)会自动提取 JSON 文档里所有可能的属性。不过它会**有意跳过数组**。如果你想访问这类数据，可以用带参数的另一种 JSON 解析器写法。
 
 要从 JSON 数组里取出第一个 server，可以这样写：
 
@@ -178,11 +177,11 @@ Loki 和 Grafana 支持任意 UTF-8 字符，配合 `line_format` 可以帮你�
 
 最后但同样重要的一点：你可以分别用 `#` 和 `/**/` 在查询里注释掉一行或多行。排查查询问题时这非常有用。
 
-希望这些技巧对你有用！想了解更多 LogQL 的内容，请前往我们的 [LogQL 文档页](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)。
+希望这些技巧对你有用！想了解更多 LogQL 的内容，请前往我们的 [LogQL 文档页](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)。
 
-你也可以参加我们 5 月 19 日的网络研讨会「[Scaling and securing your logs with Grafana Loki](/go/webinar/scaling-logs-with-grafana-loki/?pg=blog&plcmt=body-txt)」。现在就可以[免费注册](/go/webinar/scaling-logs-with-grafana-loki/?pg=blog&plcmt=body-txt)！
+你也可以参加我们 5 月 19 日的网络研讨会「[Scaling and securing your logs with Grafana Loki](https://grafana.com/go/webinar/scaling-logs-with-grafana-loki/?pg=blog&plcmt=body-txt)」。现在就可以[免费注册](https://grafana.com/go/webinar/scaling-logs-with-grafana-loki/?pg=blog&plcmt=body-txt)！
 
-*上手 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*上手 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。我们提供慷慨的永久免费套餐，以及适配各种用例的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

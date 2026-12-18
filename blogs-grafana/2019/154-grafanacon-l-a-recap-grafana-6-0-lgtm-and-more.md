@@ -24,11 +24,11 @@
 
 以下是本次大会的一些亮点与要点：
 
-1. **Grafana v6.0 发布。** 这一版包含 [Explore](/docs/features/explore/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text)——一个面向查询、用于临时数据探索与排障的新工作流；与 [Grafana Loki](/loki?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text) 这个新的开源日志聚合系统集成；[React 插件支持](/docs/guides/whats-new-in-v6-0/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text#react-panels-query-editors)，让写插件更容易；以及对所有主流公有云监控栈的支持（Azure Monitor、Google Stackdriver、Amazon CloudWatch、Oracle Cloud monitoring）。「这个版本在用户中大受欢迎，他们喜欢新的 Explore 模式，也喜欢新的可视化切换能力，」Grafana Labs CGO 兼联合创始人 Torkel Ödegaard 说。「就个人而言，我对我们正在走的这条路非常兴奋——在把 Grafana 打造成现代平台这件事上已经取得了这么多进展，而接下来几个月我们会基于这些基础工作，以更快的节奏推出新功能与可视化。」
+1. **Grafana v6.0 发布。** 这一版包含 [Explore](https://grafana.com/docs/features/explore/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text)——一个面向查询、用于临时数据探索与排障的新工作流；与 [Grafana Loki](https://grafana.com/loki?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text) 这个新的开源日志聚合系统集成；[React 插件支持](https://grafana.com/docs/guides/whats-new-in-v6-0/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text#react-panels-query-editors)，让写插件更容易；以及对所有主流公有云监控栈的支持（Azure Monitor、Google Stackdriver、Amazon CloudWatch、Oracle Cloud monitoring）。「这个版本在用户中大受欢迎，他们喜欢新的 Explore 模式，也喜欢新的可视化切换能力，」Grafana Labs CGO 兼联合创始人 Torkel Ödegaard 说。「就个人而言，我对我们正在走的这条路非常兴奋——在把 Grafana 打造成现代平台这件事上已经取得了这么多进展，而接下来几个月我们会基于这些基础工作，以更快的节奏推出新功能与可视化。」
 
 2. **LGTM 在我们看来前景很好。** Grafana Labs 团队揭晓了他们对 LGTM 的构想——一套完整、可组合的可观测性栈：「它代表 Loki、Grafana、Tracing 和 Metrics，」Grafana Labs 产品 VP Tom Wilkie 说，「但它同时也是 logging、graphing、tracing 和 metrics 的任意组合，只要 G 是 Grafana。作为一家公司，我们希望支持这些组合的所有形态，帮助用户找到适合自己的技术。」
 
-3. **对 Kubernetes 与 [Prometheus](/oss/prometheus/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text) 的兴趣高得惊人。** 第二天的云原生可观测性 track 包含了[可视化混沌工程实验](https://www.youtube.com/watch?v=Gua-QcdoivU&feature=youtu.be)与[把 dashboard 当作代码](https://www.youtube.com/watch?v=eXmjhK9phM0&feature=youtu.be)两场，Wilkie 报告说：「上座率超级高，问题质量很好，兴趣非常真实，能量也很足。」
+3. **对 Kubernetes 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafanacon-l-a-recap-grafana-6-0-lgtm-and-more&plcmt=in-text) 的兴趣高得惊人。** 第二天的云原生可观测性 track 包含了[可视化混沌工程实验](https://www.youtube.com/watch?v=Gua-QcdoivU&feature=youtu.be)与[把 dashboard 当作代码](https://www.youtube.com/watch?v=eXmjhK9phM0&feature=youtu.be)两场，Wilkie 报告说：「上座率超级高，问题质量很好，兴趣非常真实，能量也很足。」
 
 4. **对 Graphite 与 MetricTank 的爱同样不少。** Wilkie 对与会者中 Graphite 和 MetricTank 内容的高需求印象深刻，并强调这个项目仍是 Grafana Labs 的重点。「我们仍在为那个团队投入、还在招新人加入那个团队，」他说，「而且我们有一些非常令人兴奋的东西即将推出！」
 

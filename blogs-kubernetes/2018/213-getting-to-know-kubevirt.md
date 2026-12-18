@@ -24,7 +24,7 @@
 
 这类负载往往很适合跑在虚拟机（VM）里，而 [KubeVirt](http://www.kubevirt.io/)——一个 Kubernetes 的虚拟机管理 add-on——目标就是让用户能在自己的 Kubernetes 或 OpenShift 集群中，把 VM 和容器放在一起跑。
 
-KubeVirt 通过 Kubernetes 的 [Custom Resource Definitions API](/docs/concepts/api-extension/custom-resources/#customresourcedefinitions)（CRD），为 VM 以及 VM 集合增加资源类型，从而扩展 Kubernetes。KubeVirt 的 VM 运行在普通的 Kubernetes Pod 中，在那里它们能使用标准的 Pod 网络与存储，并且可以用 `kubectl` 这类标准 Kubernetes 工具管理。
+KubeVirt 通过 Kubernetes 的 [Custom Resource Definitions API](https://kubernetes.io/docs/concepts/api-extension/custom-resources/#customresourcedefinitions)（CRD），为 VM 以及 VM 集合增加资源类型，从而扩展 Kubernetes。KubeVirt 的 VM 运行在普通的 Kubernetes Pod 中，在那里它们能使用标准的 Pod 网络与存储，并且可以用 `kubectl` 这类标准 Kubernetes 工具管理。
 
 与使用 oVirt 或 OpenStack 之类的方案相比，用 Kubernetes 跑 VM 需要一点适应，而理解 KubeVirt 的基本架构是个不错的起点。
 
@@ -34,7 +34,7 @@ KubeVirt 通过 Kubernetes 的 [Custom Resource Definitions API](/docs/concepts/
 
 ### Custom Resource Definitions
 
-Kubernetes 资源是 Kubernetes API 中的端点，用于存储相关的 API 对象集合。例如，内置的 pods 资源包含一组 Pod 对象。Kubernetes 的 [Custom Resource Definition](/docs/concepts/api-extension/custom-resources/#customresourcedefinitions) API 允许用户通过定义具有给定名称与 schema 的新对象来扩展 Kubernetes。一旦你把自定义资源应用到集群，Kubernetes API server 就会为你提供该自定义资源的服务并处理其存储。
+Kubernetes 资源是 Kubernetes API 中的端点，用于存储相关的 API 对象集合。例如，内置的 pods 资源包含一组 Pod 对象。Kubernetes 的 [Custom Resource Definition](https://kubernetes.io/docs/concepts/api-extension/custom-resources/#customresourcedefinitions) API 允许用户通过定义具有给定名称与 schema 的新对象来扩展 Kubernetes。一旦你把自定义资源应用到集群，Kubernetes API server 就会为你提供该自定义资源的服务并处理其存储。
 
 KubeVirt 最主要的 CRD 是 `VirtualMachine`（VM）资源，它在 Kubernetes API server 内包含一组 VM 对象。VM 资源定义了虚拟机本身的所有属性，例如机器与 CPU 类型、RAM 与 vCPU 的数量，以及 VM 中可用网卡的数量与类型。
 
@@ -67,8 +67,7 @@ virt-launcher-testvm-ephemeral-dph94   2/2       Running       0          2h
 
 下图示意这些组件各自落在哪一层：
 
-{{< figure src="/images/posts/kubernetes/213-getting-to-know-kubevirt/01-components.svg"
-    caption="KubeVirt 的组件分层：API server 里的 VirtualMachine CRD 定义规格，集群级的 virt-controller 建 Pod，节点级的 virt-handler 下发指令，Pod 内的 virt-launcher 与 libvirtd 最终拉起 qemu 进程。" >}}
+![KubeVirt 的组件分层：API server 里的 VirtualMachine CRD 定义规格，集群级的 virt-controller 建 Pod，节点级的 virt-handler 下发指令，Pod 内的 virt-launcher 与 libvirtd 最终拉起 qemu 进程。](/images/posts/kubernetes/213-getting-to-know-kubevirt/01-components.svg)
 
 ### libvirtd
 

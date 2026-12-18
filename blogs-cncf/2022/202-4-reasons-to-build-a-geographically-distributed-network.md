@@ -63,8 +63,7 @@
 
 下图是 GSLB 在这种网络里做路由决策的典型流程：
 
-{{< figure src="/images/posts/cncf/202-4-reasons-to-build-a-geographically-distributed-network/01-gslb-decision.svg"
-    caption="GSLB 先用客户端 IP 定位，再对候选服务器做健康检查，最后把连接指向最近且健康、延迟最低的节点。" >}}
+![GSLB 先用客户端 IP 定位，再对候选服务器做健康检查，最后把连接指向最近且健康、延迟最低的节点。](/images/posts/cncf/202-4-reasons-to-build-a-geographically-distributed-network/01-gslb-decision.svg)
 
 ## 地理分布式网络的挑战
 

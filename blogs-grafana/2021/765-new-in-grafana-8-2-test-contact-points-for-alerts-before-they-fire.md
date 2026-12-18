@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana 8.2 上周发布](/blog/2021/10/07/grafana-8.2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)，我们很高兴宣布其中的一个新特性：contact point 测试。现在，Grafana 8 alerting 的用户可以直接在 contact points 页面上测试自己的 contact point。这个特性让配置 Grafana 8 alerting 更容易，也让你在告警触发之前就能确信 contact point 会按预期工作。
+[Grafana 8.2 上周发布](https://grafana.com/blog/2021/10/07/grafana-8.2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)，我们很高兴宣布其中的一个新特性：contact point 测试。现在，Grafana 8 alerting 的用户可以直接在 contact points 页面上测试自己的 contact point。这个特性让配置 Grafana 8 alerting 更容易，也让你在告警触发之前就能确信 contact point 会按预期工作。
 
 以下是要点：
 
@@ -41,8 +41,7 @@ Contact point 包含零个或多个 contact point 类型（即 email、Slack、w
 
 下图是这条测试链路的四个阶段：
 
-{{< figure src="/images/posts/grafana/765-new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire/01-test-flow.svg"
-    caption="contact point 测试链路：点 Test 后 Grafana 伪造一条 TestAlert，沿真实通知路径并发发往各 receiver 类型，再把每个 receiver 的成功/失败回填到界面。" >}}
+![contact point 测试链路：点 Test 后 Grafana 伪造一条 TestAlert，沿真实通知路径并发发往各 receiver 类型，再把每个 receiver 的成功/失败回填到界面。](/images/posts/grafana/765-new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire/01-test-flow.svg)
 
 如果 contact point 类型配置有效、通知发送没有出错，界面会显示一个绿色的成功对话框，消息为 “Test alert sent.”
 
@@ -128,9 +127,9 @@ API 返回 HTTP 200 OK，响应体是被测试过的 receiver 列表（name 与 
 
 ## 试试看！
 
-contact point 测试在 Grafana 8.2 和 Grafana Cloud 中都可用。新建 Grafana Cloud 实例的用户可以使用最新版本的 Grafana 以及这个特性。关于 contact point 和 Grafana 8 alerting 的更多信息可以在[官方文档](/docs/grafana/latest/alerting/unified-alerting/contact-points/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)里找到。
+contact point 测试在 Grafana 8.2 和 Grafana Cloud 中都可用。新建 Grafana Cloud 实例的用户可以使用最新版本的 Grafana 以及这个特性。关于 contact point 和 Grafana 8 alerting 的更多信息可以在[官方文档](https://grafana.com/docs/grafana/latest/alerting/unified-alerting/contact-points/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)里找到。
 
-*几分钟内你就能用上 Grafana —— 从 **[Grafana Cloud](/products/cloud/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)** 开始。我们有免费和付费的 Grafana Cloud 方案，覆盖各种用例——**[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**。*
+*几分钟内你就能用上 Grafana —— 从 **[Grafana Cloud](https://grafana.com/products/cloud/?pg=new-in-grafana-8-2-test-contact-points-for-alerts-before-they-fire&plcmt=in-text)** 开始。我们有免费和付费的 Grafana Cloud 方案，覆盖各种用例——**[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**。*
 
 ---
 

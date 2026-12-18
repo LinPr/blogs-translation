@@ -33,17 +33,17 @@
 
 请关注 Grafana 7.0 的发布公告，以及围绕 Grafana、Prometheus、Loki 和开源监控生态中你所喜爱的一切——最新特性、功能与用例——的演讲和演示。
 
-可以期待的内容（议程见[这里](/about/events/grafanacon/2020/?pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text#schedule)）：
+可以期待的内容（议程见[这里](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text#schedule)）：
 
-- 5 月 13 日（周三），由创始人与管理层带来的主题演讲：Raj Dutt（CEO）、Torkel Ödegaard（Grafana 之父）和 Tom Wilkie（产品 VP、[Prometheus](/oss/prometheus/?pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text) maintainer）。
+- 5 月 13 日（周三），由创始人与管理层带来的主题演讲：Raj Dutt（CEO）、Torkel Ödegaard（Grafana 之父）和 Tom Wilkie（产品 VP、[Prometheus](https://grafana.com/oss/prometheus/?pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text) maintainer）。
 - 5 月最后两周的每个工作日，来自国际团队与受邀讲者的 15+ 场直播演讲（之后也可点播观看）。
 - 与 Grafana Labs 产品团队的在线 AMA（Ask Me Anything），以及在 `#grafanaconline` Slack 频道里与同行工程师、爱好者和刚接触可观测性的人交流。
 
 我们还会掺进一些惊喜——放心，不是自家孩子突然出镜那种惊喜！
 
-现在就[注册](/about/events/grafanacon/2020/?source=blog&pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text)，获取最新消息以及在线观看演讲的方式说明。
+现在就[注册](https://grafana.com/about/events/grafanacon/2020/?source=blog&pg=grafanaconline-is-coming-to-an-internet-connection-near-you-may-13-29&plcmt=in-text)，获取最新消息以及在线观看演讲的方式说明。
 
-[注册参加 GrafanaCONline](/about/events/grafanacon/2020/?isource=blog)
+[注册参加 GrafanaCONline](https://grafana.com/about/events/grafanacon/2020/?isource=blog)
 
 > 💡 **译注**：把大会拆成「两周 × 每个工作日」而不是一天连播，本质上是在解决线上活动最大的两个损耗：注意力与排期冲突。线下大会靠「人已经到场」锁定注意力，线上没有这个约束，7–10 小时连播的完播率会非常低；而拆成工作日短场次后，参会者可以只挑与自己相关的 2–3 场，演讲者也更容易准备。代价是活动的整体节奏被拉长，宣传和运营成本会分散到两周——这也是后来线上技术大会普遍采用的形态。
 

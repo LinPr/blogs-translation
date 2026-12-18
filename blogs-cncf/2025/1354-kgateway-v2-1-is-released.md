@@ -67,8 +67,7 @@ EOF
 
 下图是 kgateway 控制面与数据面的关系：
 
-{{< figure src="/images/posts/cncf/1354-kgateway-v2-1-is-released/01-plane.svg"
-    caption="控制面把 Gateway API 资源翻译成数据面配置；v2.1 起数据面多了一种选择——AI 流量走 agentgateway，传统 API 网关流量仍走 Envoy。" >}}
+![控制面把 Gateway API 资源翻译成数据面配置；v2.1 起数据面多了一种选择——AI 流量走 agentgateway，传统 API 网关流量仍走 Envoy。](/images/posts/cncf/1354-kgateway-v2-1-is-released/01-plane.svg)
 
 查看随附的示例，其中演示了 agentgateway 如何连接 MCP 服务器与 A2A agent（原文此处为内嵌视频）。
 
@@ -137,8 +136,7 @@ kgateway 现在提供了更多用于定制网关代理默认 Pod 模板的选项
 
 下图对比了 v2.1 之后两种数据面的分工：
 
-{{< figure src="/images/posts/cncf/1354-kgateway-v2-1-is-released/02-planes-compare.svg"
-    caption="Envoy 退回 API 网关本职（会话亲和、重试、outlier detection 等增强仍在这里），AI 相关能力整体迁往 agentgateway；迁移窗口是 v2.1 到 v2.2。" >}}
+![Envoy 退回 API 网关本职（会话亲和、重试、outlier detection 等增强仍在这里），AI 相关能力整体迁往 agentgateway；迁移窗口是 v2.1 到 v2.2。](/images/posts/cncf/1354-kgateway-v2-1-is-released/02-planes-compare.svg)
 
 ## 发布说明
 

@@ -58,7 +58,7 @@
 
 你可能会想——为什么要这么多组件？为什么不把所有东西打包成一个小应用、一次做完这三项 GitOps 职能？
 
-{{< figure src="/images/posts/cncf/178-unveil-the-secret-ingredients-of-continuous-delivery-at-enterprise-scale-with-argo-cd/01-architecture.svg" caption="Argo CD 三个组件的分工：repo server 负责生成 manifest，application controller 负责 reconcile，API server 负责展示 diff；拆开的理由是让一个实例服务多个团队与集群。" >}}
+![Argo CD 三个组件的分工：repo server 负责生成 manifest，application controller 负责 reconcile，API server 负责展示 diff；拆开的理由是让一个实例服务多个团队与集群。](/images/posts/cncf/178-unveil-the-secret-ingredients-of-continuous-delivery-at-enterprise-scale-with-argo-cd/01-architecture.svg)
 
 > 💡 **译注**：为什么这三件事必须拆开？因为它们的伸缩维度完全不同。repo server 是 CPU 敏感型（要 fork / exec Kustomize、Helm 二进制），application controller 是内存与连接敏感型（要为每个 application 维护一份状态缓存，还要连所有被管集群），API server 是无状态的（可以随便扩）。如果合成一个进程，扩某个维度就得把另外两个一起扩，代价浪费在不需要资源的地方。这也是后文调优建议能一个组件一个组件给的原因。
 
@@ -136,7 +136,7 @@ API server 是一个无状态 API，横向扩展性很好，也不需要太多�
 
 把前面三个组件的调优手段放在一起看，规模瓶颈与对应参数的关系如下：
 
-{{< figure src="/images/posts/cncf/178-unveil-the-secret-ingredients-of-continuous-delivery-at-enterprise-scale-with-argo-cd/02-tuning.svg" caption="每个调优参数都对应一类具体的资源压力：worker 数对应 reconcile 延迟，副本数与分片对应 controller 资源，并行度上限与 webhook 对应 manifest 生成的内存尖峰。" >}}
+![每个调优参数都对应一类具体的资源压力：worker 数对应 reconcile 延迟，副本数与分片对应 controller 资源，并行度上限与 webhook 对应 manifest 生成的内存尖峰。](/images/posts/cncf/178-unveil-the-secret-ingredients-of-continuous-delivery-at-enterprise-scale-with-argo-cd/02-tuning.svg)
 
 ## 监控与告警
 

@@ -21,7 +21,7 @@
 
 ---
 
-在本周的 KubeCon + CloudNativeCon EU 上，Grafana Labs 产品 VP Tom Wilkie 做了一场关于 Loki 的演讲。Loki 是一个受 Prometheus 启发的服务，[在 Grafana 里原生优化了日志的搜索、聚合与探索](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。如果你错过了，这里是回顾。
+在本周的 KubeCon + CloudNativeCon EU 上，Grafana Labs 产品 VP Tom Wilkie 做了一场关于 Loki 的演讲。Loki 是一个受 Prometheus 启发的服务，[在 Grafana 里原生优化了日志的搜索、聚合与探索](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。如果你错过了，这里是回顾。
 
 Wilkie 的演讲概述了 Grafana Labs 为什么以及如何构建 Loki，以及团队做进去的功能与架构。我们的原则是公开开发项目，所以[设计文档](https://docs.google.com/document/d/11tjK_lvp1-SVsFZjgOTr1vV3-q6vBAsZYIQ5ZeYBkyM/view#heading=h.5xmknwtxwpne)从开发伊始就公开可访问。Loki 于去年十二月在 KubeCon 北美站发布；项目现在在 [GitHub 上有 6000 多颗星](https://github.com/grafana/loki)。
 
@@ -39,9 +39,9 @@ Wilkie 的演讲概述了 Grafana Labs 为什么以及如何构建 Loki，以及
 
 于是团队采用了另一种数据模型。「我们为数据库里每条 stream 维护一系列 tag，就像一袋键值对，」Wilkie 说。「stream 本身不建索引。这意味着我们用来存 tag 的索引要小得多。在我们的开发环境里，每周摄入 >10TB，但索引大约只有 ~500MB。小了四个数量级以上。」
 
-数据被分组成块，压缩比最高可达 10 倍。这个模型让系统扩展与运维都容易得多。而且，「通过使用这些 tag、并且从与我们 [Prometheus](/oss/prometheus/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text) 指标相同的地方取这些 tag，指标与日志之间的切换变得非常容易，」Wilkie 说。
+数据被分组成块，压缩比最高可达 10 倍。这个模型让系统扩展与运维都容易得多。而且，「通过使用这些 tag、并且从与我们 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text) 指标相同的地方取这些 tag，指标与日志之间的切换变得非常容易，」Wilkie 说。
 
-{{< figure src="/images/posts/grafana/197-grafana-labs-at-kubecon-lokis-march-toward-ga/01-compare.svg" caption="两种索引模型的差别不在「能不能搜」，而在「索引跟不跟着数据量一起涨」：倒排索引随每一行日志膨胀，Loki 只索引 label，索引规模由 label 组合数决定，与日志行数无关。" >}}
+![两种索引模型的差别不在「能不能搜」，而在「索引跟不跟着数据量一起涨」：倒排索引随每一行日志膨胀，Loki 只索引 label，索引规模由 label 组合数决定，与日志行数无关。](/images/posts/grafana/197-grafana-labs-at-kubecon-lokis-march-toward-ga/01-compare.svg)
 
 ## 与现有可观测性栈集成
 
@@ -59,7 +59,7 @@ Prometheus 的数据模型相对简单。「如果你想做一次查询，通常
 
 Loki 里做的是同一件事。「Loki 的数据模型与 Prometheus 的数据模型完全相同，只是把原来的值从 float64 换成了字节，」Wilkie 说。「然后为了采集这些值，我们用 Prometheus 的代码基，把它嵌进一个我们叫做 Promtail 的 job 里。它会去和 Kubernetes API server 通信，收集一列 target，对它们做 relabel 让它们保持一致。这样你就能对某个服务非常轻松快速地在指标与日志之间切换。」
 
-想了解更多 Loki 如何关联指标与日志——以及如何帮你省钱——请看[这篇博客](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。
+想了解更多 Loki 如何关联指标与日志——以及如何帮你省钱——请看[这篇博客](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。
 
 > 💡 **译注**：这里说的「数据模型完全相同，只是把 float64 换成字节」值得停一下。Prometheus 里一条时间序列的身份由「指标名 + 一组 label」确定，值随时间变化；Loki 里一条 stream 的身份同样由一组 label 确定，值是「按时间排好序的日志块」。因此两边可以用同一套 label 选择器（`{namespace="prod", job="api"}`）表达「我要看哪个对象的数据」，这也是 Grafana 里能在同一屏从指标跳到日志、反过来也能跳的根本原因。代价是：label 组合的基数决定 stream 数量，把用户 ID、请求 ID 这类高基数字段塞进 label 会让 stream 爆炸——这是 Loki 最常见的使用误区，也是它后来引入结构化元数据与 cardinality 限制的直接原因。
 
@@ -73,7 +73,7 @@ Loki 里做的是同一件事。「Loki 的数据模型与 Prometheus 的数据�
 
 方案是：把它装到多台服务器上。在所有你想采集日志的客户端上装 Promtail，「它会收集这些日志并发到你的 Loki 集群。它用的是大家应该都熟悉的技术——分布式哈希、Dynamo 风格的复制——来实现这一点，然后可以使用本地磁盘。」
 
-Grafana Labs 也提供 Loki 的托管版本，那个用的是微服务架构。按设计，Loki [既能作为微服务运行，也能作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。
+Grafana Labs 也提供 Loki 的托管版本，那个用的是微服务架构。按设计，Loki [既能作为微服务运行，也能作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=grafana-labs-at-kubecon-lokis-march-toward-ga&plcmt=in-text)。
 
 「我们有微服务架构，几乎把每一个服务都拆成了独立功能，读写路径是分开的，」Wilkie 说。「我们在每一层都有缓存，而且我们跑 Grafana Cloud 时不喜欢用本地存储，我们喜欢用云存储。所以在 Grafana Cloud 里，我们用 Bigtable 和 GCS 存 chunk。Bigtable 存索引，chunk 进 GCS。当然，这些都是可插拔的，所以你可以在 Amazon、Azure、MinIO 上跑。这些都支持。」
 

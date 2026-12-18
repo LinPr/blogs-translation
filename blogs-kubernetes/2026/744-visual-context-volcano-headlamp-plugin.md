@@ -50,7 +50,7 @@ PodGroup
 
 插件把这三类资源都直接呈现在 Headlamp 中，在侧边栏的 Volcano 分区下为每一类提供专门的列表与详情视图。
 
-{{< figure src="/images/posts/kubernetes/744-visual-context-volcano-headlamp-plugin/01-resource-graph.svg" caption="Volcano 的资源关系：Job 通过 PodGroup 把一组 Pod 绑成调度单位，PodGroup 从 Queue 那里取得配额与优先级，只有整组成员都能落位时 gang scheduling 才放行。" >}}
+![Volcano 的资源关系：Job 通过 PodGroup 把一组 Pod 绑成调度单位，PodGroup 从 Queue 那里取得配额与优先级，只有整组成员都能落位时 gang scheduling 才放行。](/images/posts/kubernetes/744-visual-context-volcano-headlamp-plugin/01-resource-graph.svg)
 
 ## Job：负载状态、操作与日志
 

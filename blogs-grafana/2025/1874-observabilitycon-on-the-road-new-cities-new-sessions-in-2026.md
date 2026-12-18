@@ -33,7 +33,7 @@
 - 与 Grafana Labs 专家交流，哪怕是最棘手的问题也能得到解答。
 - 参与动手 demo，在 networking reception 上与同行交流，以及更多。
 
-更多细节请查看[你所在城市](/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-cities-new-sessions-in-2026&plcmt=in-text#cities)的完整 ObservabilityCON on the Road 议程。
+更多细节请查看[你所在城市](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-new-cities-new-sessions-in-2026&plcmt=in-text#cities)的完整 ObservabilityCON on the Road 议程。
 
 期待在那里见到你！
 

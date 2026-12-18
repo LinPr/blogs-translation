@@ -56,7 +56,7 @@ Grafana 是一个随时间显著演进的开源项目——就像我们许多其
 
 而既然 AI 需要数据来训练，Grafana 和我们的其他 OSS 项目相对闭源软件就有天然优势。**大多数模型至少部分是在我们的公开资源上训练的**，所以我们不用担心要喂给它们上下文和海量文档才能"知道"Grafana 是怎么运作的。
 
-结果是，我们用过的模型几乎立刻就表现出有希望的效果。不需要解释 PromQL 或 [LogQL](/docs/loki/latest/query/?pg=blog&plcmt=body-txt) 是什么——模型已经知道，甚至能写这些查询。
+结果是，我们用过的模型几乎立刻就表现出有希望的效果。不需要解释 PromQL 或 [LogQL](https://grafana.com/docs/loki/latest/query/?pg=blog&plcmt=body-txt) 是什么——模型已经知道，甚至能写这些查询。
 
 这又是我们重视开源的另一个理由：公开分享知识不仅有利于我们自己，也有利于整个在公开场合构建、记录与讨论可观测性的社区。
 
@@ -64,7 +64,7 @@ Grafana 是一个随时间显著演进的开源项目——就像我们许多其
 
 有了恰当的引导，AI 可以承担枯燥、耗时的任务。但 AI 有时难以把所有线索串起来，这就是为什么工程师最终应当有权力采取恰当的修复动作。正因如此，我们把"human-in-the-loop"（HITL）作为设计原则的核心部分。
 
-HITL 是这样一种理念：AI 系统的设计目标是受人监督与控制——换句话说，**AI 辅助你**。一个好例子是 [Grafana Assistant](/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)。它用聊天界面把 AI 与你连接起来，而底层的工具深度集成 Grafana API。这个组合让你能释放 AI 的力量，而不失去任何控制权。
+HITL 是这样一种理念：AI 系统的设计目标是受人监督与控制——换句话说，**AI 辅助你**。一个好例子是 [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)。它用聊天界面把 AI 与你连接起来，而底层的工具深度集成 Grafana API。这个组合让你能释放 AI 的力量，而不失去任何控制权。
 
 随着 AI 系统进步，我们在这方面的观点可能会变化。基础能力或许不太需要甚至完全不需要监督，而更复杂的任务仍会受益于人的参与。随着时间推移，我们期望把更多工作交给 LLM agent，让人解放出来专注于更重要的事情。
 
@@ -84,9 +84,9 @@ AI 会一直存在，无论是在可观测性还是在我们生活的其他领�
 
 未来，我们相信 AI 将成为一种**民主化工具**，让工程师无需先成为可观测性专家就能使用它。迈出的第一步就是 Grafana Assistant——我们的上下文感知 agent，它能构建 dashboard、写查询、讲解最佳实践，以及更多。
 
-我们很期待你试用我们的助手，看看它如何帮助改善你的可观测性实践。（你甚至可以用它来[帮新用户更快上手 Grafana](/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant/?pg=blog&plcmt=body-txt)！）要开始使用，点击 Grafana Cloud UI 右上角的 Grafana Assistant 图标，或在页面左侧主导航的菜单里找到它。
+我们很期待你试用我们的助手，看看它如何帮助改善你的可观测性实践。（你甚至可以用它来[帮新用户更快上手 Grafana](https://grafana.com/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant/?pg=blog&plcmt=body-txt)！）要开始使用，点击 Grafana Cloud UI 右上角的 Grafana Assistant 图标，或在页面左侧主导航的菜单里找到它。
 
-如果你想了解更多我们在实践中如何应用这些原则，请报名参加伦敦的 [ObservabilityCON 2025](/events/observabilitycon/?pg=blog&plcmt=body-txt)，或你附近的一场 [ObservabilityCON on the Road](/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt)，获取我们即将发布的所有 AI 驱动的可观测性内容。
+如果你想了解更多我们在实践中如何应用这些原则，请报名参加伦敦的 [ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=blog&plcmt=body-txt)，或你附近的一场 [ObservabilityCON on the Road](https://grafana.com/events/observabilitycon-on-the-road/?pg=blog&plcmt=body-txt)，获取我们即将发布的所有 AI 驱动的可观测性内容。
 
 想了解更多 Grafana Cloud AI 的信息（包括关于 Assistant 及其他 AI 能力的常见问题），请查看我们的 [AI observability](https://grafana.com/products/cloud/ai-observability?pg=the-year-in-ai-at-grafana-labs&plcmt=in-text) 页面。
 

@@ -27,7 +27,7 @@
 
 本文将探讨如何利用 OpenTelemetry、Amazon CloudWatch 和 Grafana Cloud 获得完整的端到端可见性。我们将展示如何构建所需的仪表盘，以追踪延迟、token 用量和工具执行可靠性等关键性能与财务指标，让你能自信地驾驭生产中的 AI agent。
 
-> **Note：** 这是关于在 Amazon Bedrock AgentCore 上观测 AI agent 的完整指南的第二部分。本文聚焦基础设施层，而[第一部分](/blog/2025/11/26/how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud?pg=how-to-monitor-amazon-bedrock-agentcore-ai-agent-infrastructure-in-grafana-cloud&plcmt=in-text)聚焦应用层。
+> **Note：** 这是关于在 Amazon Bedrock AgentCore 上观测 AI agent 的完整指南的第二部分。本文聚焦基础设施层，而[第一部分](https://grafana.com/blog/2025/11/26/how-to-monitor-ai-agent-applications-on-amazon-bedrock-agentcore-with-grafana-cloud?pg=how-to-monitor-amazon-bedrock-agentcore-ai-agent-infrastructure-in-grafana-cloud&plcmt=in-text)聚焦应用层。
 
 下图示意本文关注的基础设施层监控链路：
 
@@ -59,7 +59,7 @@ AWS Bedrock AgentCore 是 AWS 的一项服务，让开发者可以构建和部�
 
 ### 使用 Grafana Cloud 的 Cloud Provider Observability
 
-把监控数据集中到 Grafana Cloud 的另一个显著优势，是你能立即获得开箱即用的可见性。从数据开始流入的那一刻起，你就有预置的、有洞察力的视图可用。具体到监控 Amazon Bedrock AgentCore agent，你可以利用 Grafana Cloud 中 [Cloud Provider Observability](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=how-to-monitor-amazon-bedrock-agentcore-ai-agent-infrastructure-in-grafana-cloud&plcmt=in-text) 应用的强大能力。
+把监控数据集中到 Grafana Cloud 的另一个显著优势，是你能立即获得开箱即用的可见性。从数据开始流入的那一刻起，你就有预置的、有洞察力的视图可用。具体到监控 Amazon Bedrock AgentCore agent，你可以利用 Grafana Cloud 中 [Cloud Provider Observability](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=how-to-monitor-amazon-bedrock-agentcore-ai-agent-infrastructure-in-grafana-cloud&plcmt=in-text) 应用的强大能力。
 
 该应用提供了一个专用的预配置仪表盘，以及一组针对 AWS 资源（包括 Bedrock agent）所发指标定制的告警。你无需花宝贵时间从零构建仪表盘或手工配置告警规则，而是可以立刻拿到 agent 调用速率、执行延迟和错误等关键性能指标。
 

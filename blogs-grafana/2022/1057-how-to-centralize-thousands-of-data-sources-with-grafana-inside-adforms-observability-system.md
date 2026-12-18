@@ -26,7 +26,7 @@
 
 「我们甚至没办法让所有东西保持最新，」Adform 的 DevOps 技术负责人 Linas Daneliukas 说。「我们想在我们真正信任的产品之上，把监控做成一种服务。」
 
-他们最终决定在 [Grafana](/grafana/?pg=blog&plcmt=body-txt) 上构建新的集中式系统，[并与 Prometheus 搭档](/oss/prometheus/?pg=blog&plcmt=body-txt)。今天，Adform 运行着 1,400 多块 Grafana dashboard，它们连接了 1,300 多个数据源，覆盖 86 个 organization、近 200 名活跃用户。
+他们最终决定在 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=body-txt) 上构建新的集中式系统，[并与 Prometheus 搭档](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)。今天，Adform 运行着 1,400 多块 Grafana dashboard，它们连接了 1,300 多个数据源，覆盖 86 个 organization、近 200 名活跃用户。
 
 Adform 的开发者仍然可以选用自己偏好的工具，但 DevOps 团队如今拥有了所需的全局视角。「作为运维方，我们可以掌控实例本身，而团队可以掌控自己那小块空间，并按自己认为合适的方式发展，」Daneliukas 说。「所以这对我们和他们都是双赢。」
 
@@ -34,28 +34,27 @@ DevOps 团队还把 Grafana 的[在线社区](https://community.grafana.com/?pg=
 
 下图示意这套「数据源汇聚到单一实例、再用 organization 切分团队边界」的结构：
 
-{{< figure src="/images/posts/grafana/1057-how-to-centralize-thousands-of-data-sources-with-grafana-inside-adforms-observability-system/01-org-topology.svg"
-    caption="Adform 的集中式监控结构：1,300+ 个 Prometheus 数据源与 Alertmanager 汇入同一个 Grafana 实例，实例内部按 86 个 organization 做逻辑隔离，DevOps 保留实例级管理权，各团队只管理自己的空间。" >}}
+![Adform 的集中式监控结构：1,300+ 个 Prometheus 数据源与 Alertmanager 汇入同一个 Grafana 实例，实例内部按 86 个 organization 做逻辑隔离，DevOps 保留实例级管理权，各团队只管理自己的空间。](/images/posts/grafana/1057-how-to-centralize-thousands-of-data-sources-with-grafana-inside-adforms-observability-system/01-org-topology.svg)
 
 ## 用 Grafana 把混乱变成协同
 
-日志与监控数据汇聚到一处之后，DevOps 团队用 Grafana 的 [organizations](/docs/grafana/latest/administration/organization-management/?pg=blog&plcmt=body-txt) 功能，让每个内部团队在 Adform 的 Grafana 实例里拥有彼此隔离的监控体验。借助这种精简而低成本的方式，用户现在既能查看其他 organization 的数据，又对自己所属的组织保有管理员权限。
+日志与监控数据汇聚到一处之后，DevOps 团队用 Grafana 的 [organizations](https://grafana.com/docs/grafana/latest/administration/organization-management/?pg=blog&plcmt=body-txt) 功能，让每个内部团队在 Adform 的 Grafana 实例里拥有彼此隔离的监控体验。借助这种精简而低成本的方式，用户现在既能查看其他 organization 的数据，又对自己所属的组织保有管理员权限。
 
 「这是把团队分开、但仍然给他们可见性的好办法，这样他们能找到彼此的 dashboard 和可视化，」Daneliukas 说。
 
-借助 Grafana 对 [Prometheus Alertmanager](/docs/grafana/latest/datasources/alertmanager/?pg=blog&plcmt=body-txt) 的内置支持，Adform 的集中监控系统让公司里任何人都能看到并访问任意告警。这种透明度带来了更充分的沟通与更紧密的跨团队协作。
+借助 Grafana 对 [Prometheus Alertmanager](https://grafana.com/docs/grafana/latest/datasources/alertmanager/?pg=blog&plcmt=body-txt) 的内置支持，Adform 的集中监控系统让公司里任何人都能看到并访问任意告警。这种透明度带来了更充分的沟通与更紧密的跨团队协作。
 
 「排障的容易程度是成倍提升的，」Daneliukas 说，并补充道 Adform 把 CPU 核使用量降低了 50%。
 
 ## 为下一阶段的增长做准备
 
-Adform 最近在一次全公司规模的 hackathon 中成功完成了 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的 POC：DevOps 团队用 Loki 收集了 3,000 多台虚拟机上的全部日志。完整落地现已列入他们的路线图。接下来则是试验 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)，以进一步深化统一可观测性能力。
+Adform 最近在一次全公司规模的 hackathon 中成功完成了 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的 POC：DevOps 团队用 Loki 收集了 3,000 多台虚拟机上的全部日志。完整落地现已列入他们的路线图。接下来则是试验 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)，以进一步深化统一可观测性能力。
 
 「我们的开发者也想这么做，」Daneliukas 说。「我们从没决定过要把一切都建在 Grafana 之上。它就是自然而然地发生了。我们并不偏爱 Grafana，但不知怎么的，它一次又一次地出现在清单最前面。」
 
-想进一步了解 Adform 的 DevOps 团队如何构建这套集中式可观测性系统，可以查看[完整成功案例](/success/adform/?pg=blog&plcmt=body-txt)，也可以看看他们接下来要在 Grafana 上做什么。
+想进一步了解 Adform 的 DevOps 团队如何构建这套集中式可观测性系统，可以查看[完整成功案例](https://grafana.com/success/adform/?pg=blog&plcmt=body-txt)，也可以看看他们接下来要在 Grafana 上做什么。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供有诚意的永久免费套餐，也有适配各种场景的付费方案。* *[现在即可免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供有诚意的永久免费套餐，也有适配各种场景的付费方案。* *[现在即可免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

@@ -106,7 +106,7 @@ EOF
 
 下图是这条策略生效后的放行路径：
 
-{{< figure src="/images/posts/cncf/140-implementing-traffic-policies-in-kubernetes/01-traffic-permission.svg" caption="TrafficPermission 是一条白名单：external → publicAPI 由 Ingress 放行，publicAPI → backend1/backend2 由 mesh 内的策略放行，其余来源被 Envoy sidecar 拒绝。" >}}
+![TrafficPermission 是一条白名单：external → publicAPI 由 Ingress 放行，publicAPI → backend1/backend2 由 mesh 内的策略放行，其余来源被 Envoy sidecar 拒绝。](/images/posts/cncf/140-implementing-traffic-policies-in-kubernetes/01-traffic-permission.svg)
 
 Traffic Permission 只是 Kuma 提供的策略之一。除此之外，你还可以设置 Health Check 策略来跟踪每个数据面代理的健康状态。它同样使用熟悉的 source / destination 匹配：
 

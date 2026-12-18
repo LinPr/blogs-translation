@@ -21,11 +21,11 @@ Grafana 社区对「什么构成了一个出色的仪表盘」很有一套。但
 
 ---
 
-在精彩的[首届评选](/blog/2023/12/27/grafana-dashboards-in-2023-memorable-use-cases-of-the-year/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text)之后，Golden Grot 奖第二年回归，表彰专业类与个人类 Grafana 仪表盘中的最优秀作品。我们收到了大量出色投稿，专家评委把候选范围缩小到了 10 位入围者。公众投票现已开启，每个类别的特等奖得主将来到阿姆斯特丹，在 [GrafanaCON](/about/events/grafanacon/2024/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text) 的舞台上接受表彰。
+在精彩的[首届评选](https://grafana.com/blog/2023/12/27/grafana-dashboards-in-2023-memorable-use-cases-of-the-year/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text)之后，Golden Grot 奖第二年回归，表彰专业类与个人类 Grafana 仪表盘中的最优秀作品。我们收到了大量出色投稿，专家评委把候选范围缩小到了 10 位入围者。公众投票现已开启，每个类别的特等奖得主将来到阿姆斯特丹，在 [GrafanaCON](https://grafana.com/about/events/grafanacon/2024/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text) 的舞台上接受表彰。
 
-[现在就投票](/about/events/grafanacon/2024/golden-grot-awards/?pg=blog&plcmt=body-txt-btn)
+[现在就投票](https://grafana.com/about/events/grafanacon/2024/golden-grot-awards/?pg=blog&plcmt=body-txt-btn)
 
-投票将于 3 月 1 日星期五截止，所以留给你表决的时间不多了。前往 [Golden Grot 奖](/about/events/grafanacon/2024/golden-grot-awards/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text)网页投票，然后继续阅读，了解所有入围作品的精彩之处。
+投票将于 3 月 1 日星期五截止，所以留给你表决的时间不多了。前往 [Golden Grot 奖](https://grafana.com/about/events/grafanacon/2024/golden-grot-awards/?pg=the-golden-grot-awards-are-back-vote-for-your-favorite-dashboard&plcmt=in-text)网页投票，然后继续阅读，了解所有入围作品的精彩之处。
 
 ## 个人类仪表盘
 
@@ -157,7 +157,7 @@ Martin Olsson 的仪表盘实际上是 Zero 的驾驶界面 —— Zero 是 Cand
 
 > 💡 **译注**：Golden Grot 是 Grafana 社区的传统奖项，「Grot」源自 Grafana 的吉祥物土拨鼠（gopher + Grafana 的混合词，社区里常画成戴眼镜的土拨鼠）。这类评选值得注意的不是花哨的图形，而是评委会反复提到的几个维度：**数据源是否真的多样**、**是否把复杂信息组织成可下钻的层次**、**是否让非工程师也能读懂**。文档里提到的「四大黄金信号」（延迟、流量、错误、饱和度）是 Google SRE 提出的经典服务健康指标，至今仍是设计服务水平仪表盘的默认起点。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

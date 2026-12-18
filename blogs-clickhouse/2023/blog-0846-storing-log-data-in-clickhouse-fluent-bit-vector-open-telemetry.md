@@ -60,7 +60,7 @@
 
 ![aggregator_architecture.png](https://clickhouse.com/uploads/aggregator_architecture_8485f75130.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0846-storing-log-data-in-clickhouse-fluent-bit-vector-open-telemetry/01-flow.svg" caption="日志采集的两级架构：agent 贴近数据源只做转发，aggregator 承担富化、攒批与可靠投递，最终以 native 或 HTTP 写入 ClickHouse。" >}}
+![日志采集的两级架构：agent 贴近数据源只做转发，aggregator 承担富化、攒批与可靠投递，最终以 native 或 HTTP 写入 ClickHouse。](/images/posts/clickhouse/blog-0846-storing-log-data-in-clickhouse-fluent-bit-vector-open-telemetry/01-flow.svg)
 
 除了把负载从可能很关键的业务服务上移开，这套架构还允许数据被攒成更大的块插入 ClickHouse。这一点很重要，因为它契合 ClickHouse 的[插入最佳实践](https://clickhouse.com/docs/en/cloud/bestpractices/bulk-inserts/#:~:text=Generally%2C%20we%20recommend%20inserting%20data,between%2010%2C000%20to%20100%2C000%20rows.)。
 

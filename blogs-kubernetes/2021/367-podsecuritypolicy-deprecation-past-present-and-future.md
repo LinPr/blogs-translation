@@ -22,7 +22,7 @@ PSP 是 Kubernetes 里被误解最深的一块：很多人以为它会像 Pod �
 
 ---
 
-**更新：** *Kubernetes v1.25 发布后，PodSecurityPolicy 已被移除。关于 PSP 移除的更多信息，请参阅 [Kubernetes 1.25 发行说明](/blog/2022/08/23/kubernetes-v1-25-release/#pod-security-changes)。*
+**更新：** *Kubernetes v1.25 发布后，PodSecurityPolicy 已被移除。关于 PSP 移除的更多信息，请参阅 [Kubernetes 1.25 发行说明](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/#pod-security-changes)。*
 
 本周晚些时候发布的 Kubernetes 1.21 将弃用 PodSecurityPolicy（PSP）。这标志着走向移除的倒计时开始，但其他一切都没有改变。在彻底移除之前，PodSecurityPolicy 还会在若干个版本里保持完整功能。与此同时，我们正在开发 PSP 的替代品，它要能更轻松、更可持续地覆盖关键用例。
 
@@ -30,7 +30,7 @@ PSP 是 Kubernetes 里被误解最深的一块：很多人以为它会像 Pod �
 
 ## 在 Kubernetes 里，「弃用」意味着什么？
 
-每当 Kubernetes 的某个功能要退场，我们的[弃用政策](/docs/reference/using-api/deprecation-policy/)就是行动指南。功能先被标记为弃用，等过了足够长的时间，才能最终被移除。
+每当 Kubernetes 的某个功能要退场，我们的[弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)就是行动指南。功能先被标记为弃用，等过了足够长的时间，才能最终被移除。
 
 Kubernetes 1.21 启动了 PodSecurityPolicy 的弃用流程。与所有功能弃用一样，PodSecurityPolicy 在接下来的若干个版本里依然完整可用。目前的计划是在 1.25 版本中把 PSP 从 Kubernetes 移除。
 
@@ -38,18 +38,17 @@ Kubernetes 1.21 启动了 PodSecurityPolicy 的弃用流程。与所有功能弃
 
 下图是这个倒计时的几个关键节点：
 
-{{< figure src="/images/posts/kubernetes/367-podsecuritypolicy-deprecation-past-present-and-future/02-timeline.svg"
-    caption="从 1.3 引入到 1.21 标记弃用，再到计划中的 1.25 移除：弃用只改变「它还能待多久」，不改变「它现在能不能用」。" >}}
+![从 1.3 引入到 1.21 标记弃用，再到计划中的 1.25 移除：弃用只改变「它还能待多久」，不改变「它现在能不能用」。](/images/posts/kubernetes/367-podsecuritypolicy-deprecation-past-present-and-future/02-timeline.svg)
 
 > 💡 **译注**：为什么「弃用」和「移除」要隔这么久？因为 Kubernetes 的兼容性承诺是按版本算的：被弃用的 API 或功能必须在一段足够长的窗口内继续工作，让所有人有机会完成升级与迁移。这也解释了为什么 PSP 在 1.21 上一切照旧——真正会出问题的时间点是 1.25，而不是 1.21。
 
 ## 什么是 PodSecurityPolicy？
 
-[PodSecurityPolicy](/docs/concepts/security/pod-security-policy/)是一个内置的[准入控制器](/blog/2019/03/21/a-guide-to-kubernetes-admission-controllers/)，允许集群管理员控制 Pod 规范中与安全相关的方面。
+[PodSecurityPolicy](https://kubernetes.io/docs/concepts/security/pod-security-policy/)是一个内置的[准入控制器](https://kubernetes.io/blog/2019/03/21/a-guide-to-kubernetes-admission-controllers/)，允许集群管理员控制 Pod 规范中与安全相关的方面。
 
 首先在集群中创建一个或多个 PodSecurityPolicy 资源，用来定义 Pod 必须满足的要求。然后创建 RBAC 规则，控制某个 Pod 适用哪一个 PodSecurityPolicy。如果 Pod 满足其 PSP 的要求，就会像平常一样被准入到集群中。在某些情况下，PSP 还可以修改 Pod 字段，实际上为这些字段创造了新的默认值。如果 Pod 不满足 PSP 的要求，它就会被拒绝，无法运行。
 
-关于 PodSecurityPolicy 还有一件重要的事需要知道：它和 [PodSecurityContext](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context)不是一回事。
+关于 PodSecurityPolicy 还有一件重要的事需要知道：它和 [PodSecurityContext](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context)不是一回事。
 
 PodSecurityContext 是 Pod 规范的一部分（每个容器还有对应的 `SecurityContext`），它是为 Pod 指定大量安全相关设置的一组字段。security context 告诉 kubelet 和容器运行时这个 Pod 实际应该怎么跑。相比之下，PodSecurityPolicy 只约束 security context 上允许设置的值，或者为这些值提供默认值。
 
@@ -59,14 +58,13 @@ PSP 的弃用不会以任何方式影响 PodSecurityContext。
 
 在 Kubernetes 中，我们定义 Deployment、StatefulSet、Service 这类资源，它们代表着软件应用的构件。集群内部的各种控制器对这些资源做出反应，进一步创建 Kubernetes 资源，或配置某些软件、硬件来达成我们的目标。
 
-在大多数 Kubernetes 集群里，RBAC（基于角色的访问控制）[规则](/docs/reference/access-authn-authz/rbac/#role-and-clusterrole)控制着对这些资源的访问。`list`、`get`、`create`、`edit`、`delete` 是 RBAC 关心的那类 API 操作，但 *RBAC 并不考虑被放入这些受控资源里的设置是什么*。举例来说，一个 Pod 可以是几乎任何东西：从简单的 Web 服务器，到提供底层节点全部访问权限和全部数据的特权命令行。对 RBAC 来说这些都一样：Pod 就是 Pod，就是 Pod。
+在大多数 Kubernetes 集群里，RBAC（基于角色的访问控制）[规则](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#role-and-clusterrole)控制着对这些资源的访问。`list`、`get`、`create`、`edit`、`delete` 是 RBAC 关心的那类 API 操作，但 *RBAC 并不考虑被放入这些受控资源里的设置是什么*。举例来说，一个 Pod 可以是几乎任何东西：从简单的 Web 服务器，到提供底层节点全部访问权限和全部数据的特权命令行。对 RBAC 来说这些都一样：Pod 就是 Pod，就是 Pod。
 
 要控制集群里定义的资源中允许出现哪些设置，你需要在 RBAC 之外再加上准入控制（Admission Control）。自 Kubernetes 1.3 起，PodSecurityPolicy 一直是针对安全相关 Pod 字段做这件事的内置方式。使用 PodSecurityPolicy，你无需部署额外的外部准入控制器，就能避免「创建 Pod」被自动解释成「拿到每个集群节点的 root」。
 
 下图对比这两道闸门各自看什么：
 
-{{< figure src="/images/posts/kubernetes/367-podsecuritypolicy-deprecation-past-present-and-future/01-rbac-vs-admission.svg"
-    caption="RBAC 决定「谁能对哪类资源做什么动作」，准入控制决定「这个对象的字段允许填成什么」；PSP 补的正是后者。" >}}
+![RBAC 决定「谁能对哪类资源做什么动作」，准入控制决定「这个对象的字段允许填成什么」；PSP 补的正是后者。](/images/posts/kubernetes/367-podsecuritypolicy-deprecation-past-present-and-future/01-rbac-vs-admission.svg)
 
 ## 为什么 PodSecurityPolicy 要退场？
 
@@ -94,9 +92,9 @@ PSP Replacement Policy 被设计成在实际可行的范围内尽量简单，同
 
 如果你大量利用了 PSP 的灵活性，有众多 PSP 和复杂的绑定规则，你大概会觉得 PSP Replacement Policy 的简洁性过于受限。用接下来的一年评估生态里其他的准入控制器选项吧。有一些资源可以帮你减轻迁移负担，例如 [Gatekeeper Policy Library](https://github.com/open-policy-agent/gatekeeper-library)。
 
-如果你对 PSP 的使用相对简单，只有少数几条策略、直接绑定到各个命名空间里的 service account，你大概会发现 PSP Replacement Policy 与你的需求相当契合。把你的 PSP 与 Kubernetes 的 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)对照评估一下，感受一下哪些地方你能用上 Restricted、Baseline 和 Privileged 这几档策略。请关注或参与该 KEP 及其后续开发，并在 PSP Replacement Policy 的 Alpha 版本可用时试一试。
+如果你对 PSP 的使用相对简单，只有少数几条策略、直接绑定到各个命名空间里的 service account，你大概会发现 PSP Replacement Policy 与你的需求相当契合。把你的 PSP 与 Kubernetes 的 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)对照评估一下，感受一下哪些地方你能用上 Restricted、Baseline 和 Privileged 这几档策略。请关注或参与该 KEP 及其后续开发，并在 PSP Replacement Policy 的 Alpha 版本可用时试一试。
 
-如果你才刚刚踏上 PSP 之旅，保持简单能省下大量时间与精力。今天你就可以用 Pod Security Standards 里的 PSP 来近似实现 PSP Replacement Policy 的功能。如果把 Baseline 或 Restricted 策略绑定到 `system:serviceaccounts` 组来设定集群默认值，然后按需在某些命名空间里[通过 ServiceAccount 绑定](/docs/concepts/policy/pod-security-policy/#run-another-pod)提供更宽松的策略，你就能避开许多 PSP 的坑，并且能轻松迁移到 PSP Replacement Policy。如果你的需求远比这复杂，你的精力大概更适合投入到上面提到的那些功能更完整的外部准入控制器上。
+如果你才刚刚踏上 PSP 之旅，保持简单能省下大量时间与精力。今天你就可以用 Pod Security Standards 里的 PSP 来近似实现 PSP Replacement Policy 的功能。如果把 Baseline 或 Restricted 策略绑定到 `system:serviceaccounts` 组来设定集群默认值，然后按需在某些命名空间里[通过 ServiceAccount 绑定](https://kubernetes.io/docs/concepts/policy/pod-security-policy/#run-another-pod)提供更宽松的策略，你就能避开许多 PSP 的坑，并且能轻松迁移到 PSP Replacement Policy。如果你的需求远比这复杂，你的精力大概更适合投入到上面提到的那些功能更完整的外部准入控制器上。
 
 我们致力于把 Kubernetes 做成我们能做的最好的容器编排工具，而有时这意味着必须移除历史悠久的特性，为更好的东西腾出空间。当这种情况发生时，Kubernetes 的弃用政策保证你有充足的时间规划下一步。就 PodSecurityPolicy 而言，已经有多条路径可满足不同层次的需求与用例。现在就开始为 PSP 的最终移除做规划吧，也请考虑为它的替代方案贡献力量！祝安全愉快！
 

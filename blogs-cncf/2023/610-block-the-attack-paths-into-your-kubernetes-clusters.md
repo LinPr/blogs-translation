@@ -31,8 +31,7 @@
 
 把攻击路径画出来，本质上就是把一堆孤立的弱点连成一条带箭头的时间线：每一步依赖前一步成功，因此链上任一环断掉，后面几步就都够不着了：
 
-{{< figure src="/images/posts/cncf/610-block-the-attack-paths-into-your-kubernetes-clusters/01-attack-path-chain.svg"
-    caption="一条攻击路径：从外部可达面进入暴露的 workload，在 Execution 这一步利用 CVE-2022-37454 执行代码，再提权或横向移动到高价值资产。加固任意一步即封堵整条路径。" >}}
+![一条攻击路径：从外部可达面进入暴露的 workload，在 Execution 这一步利用 CVE-2022-37454 执行代码，再提权或横向移动到高价值资产。加固任意一步即封堵整条路径。](/images/posts/cncf/610-block-the-attack-paths-into-your-kubernetes-clusters/01-attack-path-chain.svg)
 
 随着新的攻击路径功能发布，ARMO 让 Kubernetes 用户能轻松得到答案。它让团队可以给工作排序，并按真实影响来修复安全问题。问题是放在上下文中处理的，而不是孤立地看，这样你的安全投入效率会高得多。
 

@@ -484,8 +484,7 @@ $ kubectl exec curl -- curl http://demo-app.demo-app.svc.cluster.local:8080/pets
 
 链路拉直后大概是这样：
 
-{{< figure src="/images/posts/cncf/928-enhancing-kubernetes-security-and-flexibility-with-the-cyberark-conjur-and-eso-integration/01-eso-conjur-flow.svg"
-    caption="Conjur 与 ESO 的取密钥链路：ESO 用 ServiceAccount token 通过 authn-jwt 认证后读取 Conjur 变量，再按 ExternalSecret 的映射写成 Kubernetes Secret，供 Pod 以 secretKeyRef 消费。" >}}
+![Conjur 与 ESO 的取密钥链路：ESO 用 ServiceAccount token 通过 authn-jwt 认证后读取 Conjur 变量，再按 ExternalSecret 的映射写成 Kubernetes Secret，供 Pod 以 secretKeyRef 消费。](/images/posts/cncf/928-enhancing-kubernetes-security-and-flexibility-with-the-cyberark-conjur-and-eso-integration/01-eso-conjur-flow.svg)
 
 就这些了！还有大量选项没用上——比如你可以调整 external-secret.yml 的 spec，用正则搜索或按 annotation 匹配，一次性拉取多个 Conjur 密钥；不过这需要去翻文档。希望本文能成为一个有用的起点，让你对 Conjur 与 ESO 的集成如何运作有一个深入的理解。
 

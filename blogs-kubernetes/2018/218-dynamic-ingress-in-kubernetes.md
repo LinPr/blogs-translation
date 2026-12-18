@@ -81,8 +81,7 @@ service: test.kubeflow:8000
 
 下图示意「一个 Ingress 指向 Ambassador，Ambassador 按各 Service 的注解分发」这一结构：
 
-{{< figure src="/images/posts/kubernetes/218-dynamic-ingress-in-kubernetes/01-annotation-routing.svg"
-    caption="Ingress 只把流量交给 Ambassador；路由表由各 Service 注解（getambassador.io/config）驱动生成，Envoy 负责实际的 L7 分发。" >}}
+![Ingress 只把流量交给 Ambassador；路由表由各 Service 注解（getambassador.io/config）驱动生成，Envoy 负责实际的 L7 分发。](/images/posts/kubernetes/218-dynamic-ingress-in-kubernetes/01-annotation-routing.svg)
 
 如果你有兴趣把 Ambassador 与 Kubeflow 一起使用，标准的 Kubeflow 安装会自动安装并配置 Ambassador。
 

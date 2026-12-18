@@ -21,16 +21,15 @@
 
 ---
 
-Trace、log 和 metric 提供的是本质上不同的系统视角，这正是它们之间需要相互关联的原因。借助 [exemplar 支持](/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt)、[trace to logs](/blog/2022/05/09/new-in-grafana-8.5-how-to-jump-from-traces-to-splunk-logs/?pg=blog&plcmt=body-txt) 和 [span reference](/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=blog&plcmt=body-txt) 这类特性，你可以在 Grafana 里于大多数遥测信号之间快速跳转。
+Trace、log 和 metric 提供的是本质上不同的系统视角，这正是它们之间需要相互关联的原因。借助 [exemplar 支持](https://grafana.com/blog/2022/02/23/introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/?pg=blog&plcmt=body-txt)、[trace to logs](https://grafana.com/blog/2022/05/09/new-in-grafana-8.5-how-to-jump-from-traces-to-splunk-logs/?pg=blog&plcmt=body-txt) 和 [span reference](https://grafana.com/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=blog&plcmt=body-txt) 这类特性，你可以在 Grafana 里于大多数遥测信号之间快速跳转。
 
-随着 [Grafana 9.1 的发布](/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)，我们新增了 trace 与 metric 之间的链接能力，进一步强化 Grafana 关联不同信号的能力。trace to metrics 特性目前处于 beta 阶段，它能让你快速查看与每个 span 相关的趋势或聚合数据。你可以在 Grafana 配置文件里打开 `traceToMetrics` feature toggle 来试用它，更多信息见 [trace to metrics 文档](/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt#trace-to-metrics)。
+随着 [Grafana 9.1 的发布](https://grafana.com/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)，我们新增了 trace 与 metric 之间的链接能力，进一步强化 Grafana 关联不同信号的能力。trace to metrics 特性目前处于 beta 阶段，它能让你快速查看与每个 span 相关的趋势或聚合数据。你可以在 Grafana 配置文件里打开 `traceToMetrics` feature toggle 来试用它，更多信息见 [trace to metrics 文档](https://grafana.com/docs/grafana/latest/datasources/tempo/?pg=blog&plcmt=body-txt#trace-to-metrics)。
 
 ## Grafana 里 trace to metrics 是怎么工作的
 
 下图概括了从点选 span 到真正执行指标查询的链路：
 
-{{< figure src="/images/posts/grafana/992-new-in-grafana-9-1-trace-to-metrics-allows-users-to-navigate-from-a-trace-span-to-a-selected-data-source/01-trace-to-metrics.svg"
-    caption="trace to metrics 的链路：span 属性先按配置映射成指标标签名，再由 `$__tags` 把属性值插入查询，最终在你选定的 Prometheus 数据源执行。" >}}
+![trace to metrics 的链路：span 属性先按配置映射成指标标签名，再由 `$__tags` 把属性值插入查询，最终在你选定的 Prometheus 数据源执行。](/images/posts/grafana/992-new-in-grafana-9-1-trace-to-metrics-allows-users-to-navigate-from-a-trace-span-to-a-selected-data-source/01-trace-to-metrics.svg)
 
 ### 配置 tracing 数据源
 
@@ -44,7 +43,7 @@ Trace、log 和 metric 提供的是本质上不同的系统视角，这正是它
 
 你可以用 `$__tags` 关键字把已配置的标签插值进去。例如，当你把查询配成 `requests_total{$__tags}`，并配置了 `k8s.pod=pod` 与 `cluster` 两个标签，它就会变成 `requests_total{pod="nginx-554b9", cluster="us-east-1"}`。标签值会根据 span 属性的值动态插入。
 
-你可以链到任何指标，不过按 service 或 span 过滤的 span 耗时、计数和错误类指标是很好的起点。Tempo 1.4 引入的 metrics generator 与 trace to metrics 配合得极好，因为它生成的指标与你的 trace 高度相关。详见 [metrics generator](/blog/2022/05/02/new-in-grafana-tempo-1.4-introducing-the-metrics-generator/?pg=blog&plcmt=body-txt)。
+你可以链到任何指标，不过按 service 或 span 过滤的 span 耗时、计数和错误类指标是很好的起点。Tempo 1.4 引入的 metrics generator 与 trace to metrics 配合得极好，因为它生成的指标与你的 trace 高度相关。详见 [metrics generator](https://grafana.com/blog/2022/05/02/new-in-grafana-tempo-1.4-introducing-the-metrics-generator/?pg=blog&plcmt=body-txt)。
 
 （原文此处为已添加的 linked queries 列表截图。）
 
@@ -52,7 +51,7 @@ Trace、log 和 metric 提供的是本质上不同的系统视角，这正是它
 
 ### 在 Explore 里查看链接
 
-进入 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 并查询一条 trace。现在每个 span 都会有指向你所配查询的链接。点击链接会在拆分面板里运行该查询。如果配置了标签，Grafana 会把 span 属性的值动态插入查询。查询的时间范围就是 Explore 中当前选择的范围。
+进入 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 并查询一条 trace。现在每个 span 都会有指向你所配查询的链接。点击链接会在拆分面板里运行该查询。如果配置了标签，Grafana 会把 span 属性的值动态插入查询。查询的时间范围就是 Explore 中当前选择的范围。
 
 （原文此处为 Explore 里 span 详情中出现指标链接的截图。）
 

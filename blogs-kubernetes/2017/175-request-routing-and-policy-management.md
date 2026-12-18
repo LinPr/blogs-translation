@@ -139,8 +139,7 @@ kubectl apply -f <(istioctl kube-inject -f bookinfo-reviews-v2.yaml)
 
 下图是这次演示里请求的完整路径，以及 `RouteRule` 在链路中起作用的位置：
 
-{{< figure src="/images/posts/kubernetes/175-request-routing-and-policy-management/01-request-path.svg"
-    caption="Bookinfo 的请求链路：外部请求经 Istio Ingress 的 Envoy 进入 productpage，productpage 调用 reviews 时由 sidecar 依据 RouteRule 决定转发给 v1 还是 v2 的 Pod。" >}}
+![Bookinfo 的请求链路：外部请求经 Istio Ingress 的 Envoy 进入 productpage，productpage 调用 reviews 时由 sidecar 依据 RouteRule 决定转发给 v1 还是 v2 的 Pod。](/images/posts/kubernetes/175-request-routing-and-policy-management/01-request-path.svg)
 
 到这一步，暴露 **reviews:v2** 的方式有很多种可选。比如只想做个简单的金丝雀测试，可以用下面这条规则把 10% 的流量发给 v2：
 
@@ -193,8 +192,7 @@ EOF
 
 v2 版本充分测试之后，我们可以用前面那条规则继续做金丝雀测试，也可以干脆把 v1 的流量全部迁到 v2——如果想渐进迁移，就用一串权重小于 100 的规则（例如 10、20、30……100）。这种流量控制与各版本上的 Pod 数量无关。举例来说，如果我们启用了自动伸缩、流量又很大，很可能会看到 v2 的 Pod 在扩容、v1 的 Pod 在缩容，两件事同时独立发生。关于版本路由与自动伸缩的更多内容，见[《Canary Deployments using Istio》](https://istio.io/blog/canary-deployments-using-istio.html)。
 
-{{< figure src="/images/posts/kubernetes/175-request-routing-and-policy-management/02-traffic-vs-scaling.svg"
-    caption="两种做法的区别：Kubernetes 原生路由只能按 selector 命中的 Pod 做轮询，流量比例被副本数绑定；Istio 的 RouteRule 在代理层按权重分流，与副本数解耦。" >}}
+![两种做法的区别：Kubernetes 原生路由只能按 selector 命中的 Pod 做轮询，流量比例被副本数绑定；Istio 的 RouteRule 在代理层按权重分流，与副本数解耦。](/images/posts/kubernetes/175-request-routing-and-policy-management/02-traffic-vs-scaling.svg)
 
 在我们的场景里，用一条命令把所有流量切到 v2：
 

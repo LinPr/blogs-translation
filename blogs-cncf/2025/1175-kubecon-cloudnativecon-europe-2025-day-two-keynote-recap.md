@@ -31,8 +31,7 @@
 
 下图示意 HSBC 描述的升级机制：
 
-{{< figure src="/images/posts/cncf/1175-kubecon-cloudnativecon-europe-2025-day-two-keynote-recap/01-blue-green-upgrade.svg"
-    caption="HSBC 的蓝绿集群升级：green 集群从 etcd 备份重建，验证稳定后才切换流量，升级失败时流量仍留在 blue，回滚不涉及数据恢复。" >}}
+![HSBC 的蓝绿集群升级：green 集群从 etcd 备份重建，验证稳定后才切换流量，升级失败时流量仍留在 blue，回滚不涉及数据恢复。](/images/posts/cncf/1175-kubecon-cloudnativecon-europe-2025-day-two-keynote-recap/01-blue-green-upgrade.svg)
 
 > 💡 **译注**：这套流程的关键不在「blue/green」这个熟悉的名字，而在「rehydrate from etcd backups」这一步。常规蓝绿部署假设新版本可以在原集群上滚动替换、状态由外部存储承担；但 Kubernetes 的控制面状态（Service、EndpointSlice、CRD 对象、各类 controller 的期望状态）本身就在 etcd 里。从备份重建一个新集群，等于把「控制面也一起升级」这件高风险操作变成了「先造一份副本、验证通过再切」的可回退操作。代价是需要足够的冗余容量同时容纳两套集群——这也是为什么 HSBC 的 7000 个服务只放在十几个集群里：集群数量越少，单次升级的影响面越大，才越值得为它准备一整套 blue/green 容量。
 

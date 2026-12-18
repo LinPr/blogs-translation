@@ -50,8 +50,7 @@ spec:
 
 下图示意出站流量在何处被观测、策略在何处生效：
 
-{{< figure src="/images/posts/cncf/1056-announcing-linkerd-2-17-egress-rate-limiting-and-federated-services/01-egress.svg"
-    caption="已被网格接管的 Pod 发出的连接经过 linkerd-proxy，sidecar 在此记录 L7 指标并按 EgressNetwork / egress 策略决定放行或拒绝。" >}}
+![已被网格接管的 Pod 发出的连接经过 linkerd-proxy，sidecar 在此记录 L7 指标并按 EgressNetwork / egress 策略决定放行或拒绝。](/images/posts/cncf/1056-announcing-linkerd-2-17-egress-rate-limiting-and-federated-services/01-egress.svg)
 
 ## 限流
 
@@ -92,8 +91,7 @@ Linkerd 的限流特性还提供*按客户端*的限流策略，允许你确保�
 
 在所有上述情形中，Linkerd 都会在所有集群的所有服务端点之间自动做负载均衡，使用其默认的延迟感知（latency EWMA）均衡策略，把单个请求发往最佳端点。
 
-{{< figure src="/images/posts/cncf/1056-announcing-linkerd-2-17-egress-rate-limiting-and-federated-services/02-federated.svg"
-    caption="联邦服务把各集群中同名服务的副本合并为一个逻辑端点集，客户端的一次调用由 Linkerd 按端点延迟挑选落地集群。" >}}
+![联邦服务把各集群中同名服务的副本合并为一个逻辑端点集，客户端的一次调用由 Linkerd 按端点延迟挑选落地集群。](/images/posts/cncf/1056-announcing-linkerd-2-17-egress-rate-limiting-and-federated-services/02-federated.svg)
 
 联邦服务是为了捕捉我们在多集群 Kubernetes 采用上观察到的一个新趋势而设计的：*计划性的大规模多集群* Kubernetes。Linkerd 最早的多集群功能发布于 Linkerd 2.8 那个美好年代，面向的是当时常见的、临时的点对点连通需求。然而现代 Kubernetes 平台在多集群使用上往往有意为之得多，规模有时会扩展到数百甚至数千个集群。联邦服务与[扁平网络 / Pod 到 Pod 多集群](https://linkerd.io/2/tasks/pod-to-pod-multicluster/)（Linkerd 2.14 引入）等特性一起，构成了面向这一类新型 Kubernetes 采用的工具箱。
 

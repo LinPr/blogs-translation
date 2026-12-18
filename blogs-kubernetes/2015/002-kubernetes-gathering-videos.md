@@ -46,8 +46,8 @@
 
 演讲录像按当晚的出场顺序编排进同一个播放列表，观众从任意一段进入都能顺着播完。
 
-- [←上一篇](/blog/2015/03/welcome-to-kubernetes-blog/)
-- [下一篇→](/blog/2015/03/Weekly-Kubernetes-Community-Hangout/)
+- [←上一篇](https://kubernetes.io/blog/2015/03/welcome-to-kubernetes-blog/)
+- [下一篇→](https://kubernetes.io/blog/2015/03/Weekly-Kubernetes-Community-Hangout/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -107,7 +107,7 @@ ClickHouse 还为 [Java 和 Golang 提供了健壮的客户端库](https://click
 </clickhouse>
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0135-building-an-observability-solution-with-clickhouse-at-dash0/01-storage-tiers.svg" caption="Dash0 的三级存储：写入落本地热卷，`TTL` 到 25 小时后迁往 S3 冷卷，S3 读回的数据再落到本地缓存盘，避免重复的远端读取。" >}}
+![Dash0 的三级存储：写入落本地热卷，`TTL` 到 25 小时后迁往 S3 冷卷，S3 读回的数据再落到本地缓存盘，避免重复的远端读取。](/images/posts/clickhouse/blog-0135-building-an-observability-solution-with-clickhouse-at-dash0/01-storage-tiers.svg)
 
 ![Blog_BuildingAnObservabilitySolutionDiagram_202504_V1.0_1 of 4.png](https://clickhouse.com/uploads/Blog_Building_An_Observability_Solution_Diagram_202504_V1_0_1_of_4_894f9553b6.png)
 
@@ -138,7 +138,7 @@ TTL toDateTime(Timestamp) + INTERVAL 25 HOUR TO VOLUME 'n_2_cold',
 
 虽然 ClickHouse 通过[projection](https://clickhouse.com/docs/sql-reference/statements/alter/projection)支持为同一张表定义多个主键，我们因为存储成本上升而放弃了这个方案。
 
-{{< figure src="/images/posts/clickhouse/blog-0135-building-an-observability-solution-with-clickhouse-at-dash0/02-orderby-tradeoff.svg" caption="排序键的两种排法各自的得失：Dash0 选择 `ResourceHash` 在前的顺序，再把时间过滤交给按天分区来兜住。" >}}
+![排序键的两种排法各自的得失：Dash0 选择 `ResourceHash` 在前的顺序，再把时间过滤交给按天分区来兜住。](/images/posts/clickhouse/blog-0135-building-an-observability-solution-with-clickhouse-at-dash0/02-orderby-tradeoff.svg)
 
 ### 副本与分片
 

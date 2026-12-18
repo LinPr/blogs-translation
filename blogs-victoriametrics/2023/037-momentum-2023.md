@@ -27,14 +27,14 @@ VictoriaMetrics 是我们的开源 time series 数据库与监控方案，今年
 
 ## 2023 年势头：数字一览
 
-- 我们的[企业版产品](/products/enterprise/)增长 **320%**
+- 我们的[企业版产品](https://victoriametrics.com/products/enterprise/)增长 **320%**
 - VictoriaMetrics 下载量 **2.68 亿次**（仍在增长）
 - 同比（YoY）增长超过 **1 亿次**
 - **23** 个公开仓库
 - **3,057** 位参与者
 - 获得 **12,902** 个 GitHub star
 
-一些全球最大的公司现在已是我们这个简单、可靠且成本高效的监控方案的客户与用户，包括 [Grammarly](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)、[Criteo](https://medium.com/criteo-engineering/victoriametrics-a-prometheus-remote-storage-solution-57081a3d8e61)、Adidas、[CERN](https://www.theregister.com/2023/09/18/lhc_infrastructure_monitoring/)、[Roblox](https://www.datanami.com/2023/05/30/why-roblox-picked-victoriametrics-for-observability-data-overhaul/) 与 Wix。因此，我们的[企业版产品](/products/enterprise/)实现了指数级增长，在过去 12 个月内增长了 **320%**。
+一些全球最大的公司现在已是我们这个简单、可靠且成本高效的监控方案的客户与用户，包括 [Grammarly](https://www.grammarly.com/blog/engineering/monitoring-with-victoriametrics/)、[Criteo](https://medium.com/criteo-engineering/victoriametrics-a-prometheus-remote-storage-solution-57081a3d8e61)、Adidas、[CERN](https://www.theregister.com/2023/09/18/lhc_infrastructure_monitoring/)、[Roblox](https://www.datanami.com/2023/05/30/why-roblox-picked-victoriametrics-for-observability-data-overhaul/) 与 Wix。因此，我们的[企业版产品](https://victoriametrics.com/products/enterprise/)实现了指数级增长，在过去 12 个月内增长了 **320%**。
 
 我们将在 12 月 14 日今年的最后一场 meetup 上谈论本年度的成就，并[庆祝我们的五周年](https://www.youtube.com/@victoriametrics/streams)——[欢迎加入](https://www.youtube.com/@victoriametrics/streams)与我们一同庆祝！
 
@@ -44,7 +44,7 @@ VictoriaMetrics 是我们的开源 time series 数据库与监控方案，今年
 
 ## 为 VictoriaLogs 让路
 
-今年团队的一个里程碑是推出了 [VictoriaLogs](/products/victorialogs/)，它建立在自 VictoriaMetrics 创立以来一直驱动我们的同一套原则之上：简单、可靠、成本高效。早期反馈显示，**VictoriaLogs 比其他开源日志方案便宜最多 30 倍**，相比同类生产负载**所需 RAM 少最多 30 倍、磁盘空间少最多 15 倍**。
+今年团队的一个里程碑是推出了 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/)，它建立在自 VictoriaMetrics 创立以来一直驱动我们的同一套原则之上：简单、可靠、成本高效。早期反馈显示，**VictoriaLogs 比其他开源日志方案便宜最多 30 倍**，相比同类生产负载**所需 RAM 少最多 30 倍、磁盘空间少最多 15 倍**。
 
 预计 VictoriaLogs 在发布六个月后、即今年年底前下载量将突破 **10,000 次**。
 

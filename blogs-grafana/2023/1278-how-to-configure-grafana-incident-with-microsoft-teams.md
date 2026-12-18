@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana Incident 是 [Grafana Cloud](/products/cloud/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text) 中 [Grafana IRM](/products/cloud/irm/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text) 套件里那个[强大的事故响应工具](/products/cloud/incident/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text)，它开箱就带一系列集成，包括 Zoom 与 Google Meet 会议室、GitHub 与 JIRA issue，甚至还有用于事后复盘文档的 Google Doc 模板。（全文分 3 个小节展开。）
+Grafana Incident 是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text) 中 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text) 套件里那个[强大的事故响应工具](https://grafana.com/products/cloud/incident/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text)，它开箱就带一系列集成，包括 Zoom 与 Google Meet 会议室、GitHub 与 JIRA issue，甚至还有用于事后复盘文档的 Google Doc 模板。（全文分 3 个小节展开。）
 
 ---
 
@@ -31,7 +31,7 @@ Grafana Incident 的关键特性之一是聊天机器人（chatbot）集成，�
 
 为了促成这种体验，我们更新了 [Grafana IRM 聊天机器人](https://appsource.microsoft.com/en-us/product/Office365/WA200004307)，加上了 Microsoft Teams 集成。该聊天机器人包含 Grafana Incident 与 Grafana OnCall 的全部基本操作，所以当事故发生时，工程师可以把 Microsoft Teams 里的事故讨论串变成通知与调查的中心，从而更快迭代、缩短平均解决时间（MTTR）。所有事故更新都会反映到最初的事故公告频道里，所以即使有人在用 web UI，他们的工作也会被同步到 Microsoft Teams 中。
 
-诸如在事故中评论、分配角色、更新事故严重级别、添加任务这些功能，都是工程师可以在 Microsoft Teams 中已宣告（declared）的事故讨论串里执行的操作，从而保持事故时间线一致。这也有助于在问题解决后简化事后复盘流程。（不想写那份报告？看看 [Grafana incident auto-summary](/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text#streamline-incident-response-with-grafana-incident-auto-summary) 能帮上什么忙。）
+诸如在事故中评论、分配角色、更新事故严重级别、添加任务这些功能，都是工程师可以在 Microsoft Teams 中已宣告（declared）的事故讨论串里执行的操作，从而保持事故时间线一致。这也有助于在问题解决后简化事后复盘流程。（不想写那份报告？看看 [Grafana incident auto-summary](https://grafana.com/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text#streamline-incident-response-with-grafana-incident-auto-summary) 能帮上什么忙。）
 
 ## 如何在 Grafana Incident 中安装 Microsoft Teams
 
@@ -141,7 +141,7 @@ Advanced:
 
 ## 进一步了解 Grafana Incident
 
-这只是对 Grafana IRM 聊天机器人之能力、以及它如何在事故响应中与工程师协作的一小瞥。想进一步了解如何把聊天机器人与 Microsoft Teams 配合使用，请查阅我们的 [Microsoft Teams 集成文档](/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-ms-teams/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text)。
+这只是对 Grafana IRM 聊天机器人之能力、以及它如何在事故响应中与工程师协作的一小瞥。想进一步了解如何把聊天机器人与 Microsoft Teams 配合使用，请查阅我们的 [Microsoft Teams 集成文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-ms-teams/?pg=how-to-configure-grafana-incident-with-microsoft-teams&plcmt=in-text)。
 
 ---
 

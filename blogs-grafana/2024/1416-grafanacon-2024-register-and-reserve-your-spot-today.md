@@ -17,11 +17,11 @@
 
 ## 导读
 
-*更新：GrafanaCON 2024 已正式售罄，但你仍然可以[加入候补名单](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)，并以线上方式参加我们的 [keynote 回顾网络研讨会](/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*（全文分 3 个小节展开。）
+*更新：GrafanaCON 2024 已正式售罄，但你仍然可以[加入候补名单](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)，并以线上方式参加我们的 [keynote 回顾网络研讨会](https://grafana.com/go/webinar/grafanacon-2024-keynote-recap/?pg=blog&plcmt=body-txt)。*（全文分 3 个小节展开。）
 
 ---
 
-[GrafanaCON 2024](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt/) 报名已正式开始，这意味着是时候锁定你在这场年度最大社区活动中的席位了！
+[GrafanaCON 2024](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt/) 报名已正式开始，这意味着是时候锁定你在这场年度最大社区活动中的席位了！
 
 4 月 9 日至 10 日在阿姆斯特丹，与我们线上线下相聚，探索 Grafana 及其延伸开源生态的最新更新、与 Grafana OSS 社区的其他成员交流，以及更多内容。
 
@@ -53,13 +53,13 @@
 
 ## 为 Golden Grot Awards 提交你的仪表盘
 
-社区成员为可视化数据所构建的精美仪表盘 —— 无论是与个人爱好相关还是关系业务关键指标 —— 总是让我们惊叹。我们想表彰这些出色的仪表盘以及构建它们的社区成员，为此设立了[第二届年度 Golden Grot Awards](/golden-grot-awards/?pg=blog&plcmt=body-txt)。
+社区成员为可视化数据所构建的精美仪表盘 —— 无论是与个人爱好相关还是关系业务关键指标 —— 总是让我们惊叹。我们想表彰这些出色的仪表盘以及构建它们的社区成员，为此设立了[第二届年度 Golden Grot Awards](https://grafana.com/golden-grot-awards/?pg=blog&plcmt=body-txt)。
 
 Golden Grot Awards 分两个类别表彰顶尖仪表盘：专业（professional）与个人（personal）。每个类别的前三名仪表盘将在 GrafanaCON 2024 期间展示，大奖得主将获得前往阿姆斯特丹的旅行，并在大会现场登台接受祝贺。
 
-社区成员可在 **2 月 9 日**之前[每个类别最多提交一个仪表盘](/golden-grot-awards/?pg=blog&plcmt=body-txt)。需要一点灵感？看看我们的 [2023 年 Golden Grot 获奖作品](/blog/2023/06/15/meet-our-golden-grot-awards-grand-prize-winners/?pg=grafanacon-2024-register-and-reserve-your-spot-today&plcmt=in-text)。
+社区成员可在 **2 月 9 日**之前[每个类别最多提交一个仪表盘](https://grafana.com/golden-grot-awards/?pg=blog&plcmt=body-txt)。需要一点灵感？看看我们的 [2023 年 Golden Grot 获奖作品](https://grafana.com/blog/2023/06/15/meet-our-golden-grot-awards-grand-prize-winners/?pg=grafanacon-2024-register-and-reserve-your-spot-today&plcmt=in-text)。
 
-[参加 Golden Grot Awards](/golden-grot-awards/?pg=blog&plcmt=body-txt-btn)
+[参加 Golden Grot Awards](https://grafana.com/golden-grot-awards/?pg=blog&plcmt=body-txt-btn)
 
 迫不及待想在今年四月于阿姆斯特丹见到大家（以及那些漂亮的仪表盘）！
 
@@ -86,7 +86,7 @@ Golden Grot Awards 分两个类别表彰顶尖仪表盘：专业（professional�
 
 > 💡 **译注**：*CFP*（Call for Papers）是技术会议的演讲征集流程 —— 提交摘要后由议程委员会评审。文中特别提到「首次演讲者欢迎」，这是社区型会议与商业会议的常见差异：后者倾向于邀请知名讲者以保证上座率，前者更看重真实经验分享。另外 *Unconference* 指没有预设议程的分会场：现场由参会者提议话题、投票、临时组场，通常比正式议程更贴近实际痛点。
 
-*[GrafanaCON 2024](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)* *的倒计时已经开始！如果你还没注册，* *[今天就报名参加](/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt/#register)**。*
+*[GrafanaCON 2024](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt)* *的倒计时已经开始！如果你还没注册，* *[今天就报名参加](https://grafana.com/about/events/grafanacon/2024/?pg=blog&plcmt=body-txt/#register)**。*
 
 ---
 

@@ -49,8 +49,7 @@ DevOps 的基本想法，是让「开发」与「运维」两个团队朝「以�
 
 一些大型组织还试验了 YBYRI——You Build It, You Run It！意思是开发团队除了写代码，还得了解很多其它事情。开发团队最终可能拥有从业务代码变更到可靠性、安全等等的一切。
 
-{{< figure src="/images/posts/cncf/575-devops-to-platform-engineering-how-we-got-here/01-timeline.svg"
-    caption="从持续集成工具到平台工程的时间线：每一阶段交付速度的提升，都伴随着责任范围的膨胀。" >}}
+![从持续集成工具到平台工程的时间线：每一阶段交付速度的提升，都伴随着责任范围的膨胀。](/images/posts/cncf/575-devops-to-platform-engineering-how-we-got-here/01-timeline.svg)
 
 ## Development+++ ：定义与混乱！
 

@@ -67,8 +67,7 @@ Linkerd 2.18 将是最后一个默认安装 Gateway API 类型的版本。本版
 
 下图示意 2.18 中三处改动各自作用的层级：
 
-{{< figure src="/images/posts/cncf/1209-announcing-linkerd-2-18-battlescars-lessons-learned-and-preliminary-windows-support/01-three-changes.svg"
-    caption="三处改动分别落在数据面协议判定、跨集群控制面资源、以及集群内 CRD 所有权三个层面，共同点是「把运行时的隐式行为换成显式声明」。" >}}
+![三处改动分别落在数据面协议判定、跨集群控制面资源、以及集群内 CRD 所有权三个层面，共同点是「把运行时的隐式行为换成显式声明」。](/images/posts/cncf/1209-announcing-linkerd-2-18-battlescars-lessons-learned-and-preliminary-windows-support/01-three-changes.svg)
 
 ## 实验性 Windows 构建
 

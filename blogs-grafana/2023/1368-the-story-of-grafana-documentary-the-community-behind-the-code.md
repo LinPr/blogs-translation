@@ -47,7 +47,7 @@ Grafana 把不同的数据源聚到一起，而开源项目把世界各地的开
 
 这部 Grafana 纪录片包含 20 多场访谈，包括 Grafana Labs 的联合创始人们；早期 Grafana 工程师 Carl Bergquist 与 Daniel Lee；以及来自全球开源社区中做出贡献、并持续塑造 Grafana 的其他声音。
 
-第一集[《Democratize Metrics》](/blog/2023/12/05/the-story-of-grafana-documentary-celebrating-oss-community-and-innovation/?pg=the-story-of-grafana-documentary-the-community-behind-the-code&plcmt=in-text)回顾了 Grafana 的早期岁月：从 Torkel 在 2013 年假期里最初连续 14 天提交代码，到 2015 年首届 GrafanaCON。在接下来两周里，我们将发布《The Story of Grafana》纪录片的更多集数，还将聚焦开源的商业逻辑，以及驱动未来十年及更远的创新。
+第一集[《Democratize Metrics》](https://grafana.com/blog/2023/12/05/the-story-of-grafana-documentary-celebrating-oss-community-and-innovation/?pg=the-story-of-grafana-documentary-the-community-behind-the-code&plcmt=in-text)回顾了 Grafana 的早期岁月：从 Torkel 在 2013 年假期里最初连续 14 天提交代码，到 2015 年首届 GrafanaCON。在接下来两周里，我们将发布《The Story of Grafana》纪录片的更多集数，还将聚焦开源的商业逻辑，以及驱动未来十年及更远的创新。
 
 你可以在[我们的 YouTube 频道](https://www.youtube.com/channel/UCYCwgQAMm9sTJv0rgwQLCxw)观看《The Story of Grafana》纪录片的全部集数。
 
@@ -76,7 +76,7 @@ Grafana 把不同的数据源聚到一起，而开源项目把世界各地的开
 
 > 💡 **译注**：「big tent」（大帐篷）是 Grafana 的核心理念之一，指不要求用户把所有数据都迁进某一个数据库，而是让 Grafana 作为统一查询与可视化层，接纳 Prometheus、Loki、Tempo、Mimir、Elasticsearch、PostgreSQL 等异构数据源共存。这也是它被社区称作「数据源越多越有用」的原因 —— 每接入一个新数据源，整张帐篷对所有人就更有价值。
 
-*社区是 Grafana 的核心。现在就来了解如何[加入我们热情且不断壮大的社区](/community/?pg=the-story-of-grafana-documentary-the-community-behind-the-code&plcmt=in-text)。*
+*社区是 Grafana 的核心。现在就来了解如何[加入我们热情且不断壮大的社区](https://grafana.com/community/?pg=the-story-of-grafana-documentary-the-community-behind-the-code&plcmt=in-text)。*
 
 ---
 

@@ -47,7 +47,7 @@ chDB 的初始版本以简洁为设计目标。以 Pandas DataFrame 为例，处
 
 下图对比了 v1 的「落盘往返」与 v2 的「进程内直读」两条数据通路——前者每一步都要完整走一遍编解码，后者的编解码次数是零。
 
-{{< figure src="/images/posts/clickhouse/blog-0169-chdb-pandas-dataframes-87x-faster/01-flow.svg" caption="chDB v1 与 v2 的数据通路对比：v1 把 DataFrame 序列化成 Parquet 落到临时文件再读回，v2 由 Python 表引擎在流水线构建期取好列指针，运行期直接按列拷贝。" >}}
+![chDB v1 与 v2 的数据通路对比：v1 把 DataFrame 序列化成 Parquet 落到临时文件再读回，v2 由 Python 表引擎在流水线构建期取好列指针，运行期直接按列拷贝。](/images/posts/clickhouse/blog-0169-chdb-pandas-dataframes-87x-faster/01-flow.svg)
 
 如下图所示，[ClickBench 基准测试](https://benchmark.clickhouse.com/)里几乎每条查询都要让 chDB 跑 30 秒以上。
 

@@ -46,8 +46,7 @@ Grafana Labs 内部发现了 Grafana Agent 中的一个安全漏洞。该漏洞�
 
 下图示意密钥是如何从配置文件经只读接口泄出的：
 
-{{< figure src="/images/posts/grafana/809-grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes/01-secret-exposure.svg"
-    caption="内联密钥写在 config YAML 里，v0.14.0 起经 /-/config 与 scraping service 的配置接口原样返回；修复后密钥被遮蔽、接口默认关闭。" >}}
+![内联密钥写在 config YAML 里，v0.14.0 起经 /-/config 与 scraping service 的配置接口原样返回；修复后密钥被遮蔽、接口默认关闭。](/images/posts/grafana/809-grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes/01-secret-exposure.svg)
 
 ### 解决方案与缓解措施
 
@@ -65,7 +64,7 @@ Grafana Labs 内部发现了 Grafana Agent 中的一个安全漏洞。该漏洞�
 
 #### Grafana Cloud
 
-1. 登录你的 [Grafana.com](/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text) 账号，进入 **[Grafana Cloud Portal](/auth/sign-in?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)** **（[grafana.com/orgs/"yourorgname"](/orgs/%E2%80%9Cyourorgname%E2%80%9D?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)）**。注意这与你的 .grafana.net URL 不是同一个入口。
+1. 登录你的 [Grafana.com](https://grafana.com/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text) 账号，进入 **[Grafana Cloud Portal](https://grafana.com/auth/sign-in?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)** **（[grafana.com/orgs/"yourorgname"](https://grafana.com/orgs/%E2%80%9Cyourorgname%E2%80%9D?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)）**。注意这与你的 .grafana.net URL 不是同一个入口。
 2. 在 Portal 左侧导航菜单中找到「Security」分区，点击「API Keys」。
 3. 在 API Keys 页面上，删除任何因该漏洞被不当暴露的密钥。如果你曾通过 onboarding 向导向 Grafana Cloud 发送指标，其中就包括自动生成的 <"org name">-easystart-prom-publisher 密钥。
 4. 重新创建你的 API Keys。
@@ -76,7 +75,7 @@ Grafana Labs 内部发现了 Grafana Agent 中的一个安全漏洞。该漏洞�
 
        1. 给密钥起个名字（例如 "grafana-agent-key"）
        2. 分配 "MetricsPublisher" 类型的 Role
-   - 如果你通过 onboarding 向导使用我们的某个 **[integrations](/docs/grafana-cloud/integrations/?pg=blog&plcmt=in-text)** 向 Grafana Cloud 发送指标
+   - 如果你通过 onboarding 向导使用我们的某个 **[integrations](https://grafana.com/docs/grafana-cloud/integrations/?pg=blog&plcmt=in-text)** 向 Grafana Cloud 发送指标
 
      - 安装一个新的 integration，或进入已有 integration，获取带有新自动生成密钥的 agent 配置。
 5. 更新你的 Grafana Agent 配置，改用新创建的密钥。
@@ -92,12 +91,12 @@ Grafana Labs 内部发现了 Grafana Agent 中的一个安全漏洞。该漏洞�
 
 请查看你正在使用的各个 integration 的文档，了解所需的最小权限列表：
 
-- [MySQL](/docs/agent/latest/configuration/integrations/mysqld-exporter-config/?pg=blog&plcmt=in-text)
-- [Github](/docs/agent/latest/configuration/integrations/github-exporter-config/?pg=blog&plcmt=in-text)
-- [Kafka](/docs/agent/latest/configuration/integrations/kafka-exporter-config/?pg=blog&plcmt=in-text)
-- [MongoDB](/docs/agent/latest/configuration/integrations/mongodb_exporter-config/?pg=blog&plcmt=in-text)
-- [PostgresQL](/docs/agent/latest/configuration/integrations/postgres-exporter-config/?pg=blog&plcmt=in-text)
-- [Redis](/docs/agent/latest/configuration/integrations/redis-exporter-config/?pg=blog&plcmt=in-text)
+- [MySQL](https://grafana.com/docs/agent/latest/configuration/integrations/mysqld-exporter-config/?pg=blog&plcmt=in-text)
+- [Github](https://grafana.com/docs/agent/latest/configuration/integrations/github-exporter-config/?pg=blog&plcmt=in-text)
+- [Kafka](https://grafana.com/docs/agent/latest/configuration/integrations/kafka-exporter-config/?pg=blog&plcmt=in-text)
+- [MongoDB](https://grafana.com/docs/agent/latest/configuration/integrations/mongodb_exporter-config/?pg=blog&plcmt=in-text)
+- [PostgresQL](https://grafana.com/docs/agent/latest/configuration/integrations/postgres-exporter-config/?pg=blog&plcmt=in-text)
+- [Redis](https://grafana.com/docs/agent/latest/configuration/integrations/redis-exporter-config/?pg=blog&plcmt=in-text)
 
 请查阅各个软件的文档，删除受影响的旧凭据。
 
@@ -107,13 +106,13 @@ Grafana Labs 内部发现了 Grafana Agent 中的一个安全漏洞。该漏洞�
 
 ## 上报安全问题
 
-如果你认为自己发现了一个安全漏洞，请访问我们的[上报安全问题页面](/legal/report-a-security-issue/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请访问我们的[上报安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)，任何包含安全修复的补丁，我们都会在此发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-agent-0-20-1-and-0-21-2-released-with-security-fixes&plcmt=in-text)。
 
 ## 总结
 

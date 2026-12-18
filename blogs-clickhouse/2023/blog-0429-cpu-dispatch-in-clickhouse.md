@@ -405,7 +405,7 @@ void plus(int64_t * __restrict a, int64_t * __restrict b, int64_t * __restrict c
 
 每次调用都分派是最灵活的方式，因为它能支持模板函数和类成员函数，也能根据运行时采集的某些统计信息来选择实现。唯一的缺点是分支判断，不过如果你的函数本身做很多工作，这点开销可以忽略。
 
-{{< figure src="/images/posts/clickhouse/blog-0429-cpu-dispatch-in-clickhouse/01-flow.svg" caption="运行时 CPU dispatch 的分支路径：入口函数按 CPUID 检测结果逐级降级，同一份循环体被编译成 AVX-512 / AVX2 / SSE4.2 与默认等多个版本，只有最匹配的一支会被执行。" >}}
+![运行时 CPU dispatch 的分支路径：入口函数按 CPUID 检测结果逐级降级，同一份循环体被编译成 AVX-512 / AVX2 / SSE4.2 与默认等多个版本，只有最匹配的一支会被执行。](/images/posts/clickhouse/blog-0429-cpu-dispatch-in-clickhouse/01-flow.svg)
 
 ## CPU Dispatch 的优化位置
 

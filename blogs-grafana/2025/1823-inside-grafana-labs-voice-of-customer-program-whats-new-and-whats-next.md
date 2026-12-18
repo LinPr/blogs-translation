@@ -27,7 +27,7 @@
 
 ## VoC 项目：它是什么，为什么重要
 
-我们的 VoC 项目最初只是一个简单的 spreadsheet，帮我们记录来自 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用户的请求。但随着反馈量增长，对结构化的需求也增长了。
+我们的 VoC 项目最初只是一个简单的 spreadsheet，帮我们记录来自 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用户的请求。但随着反馈量增长，对结构化的需求也增长了。
 
 我们引入了报表、分析、定期评审，以及与产品、工程团队更紧密的对齐。今天，VoC 作为一个结构化、可靠的信号，帮助各团队识别模式、验证用例，并在更有上下文的情况下做构建决策。
 
@@ -49,17 +49,17 @@ Voice of the Customer 在确保我们不只是为自己体验做优化这一点�
 
 **在各产品中扩展 RBAC**
 
-VoC 反馈里最持续被要求的能力之一就是细粒度访问控制——不只是在某一个领域，而是横跨我们的整个 stack。得益于这个信号，我们已在多个 Grafana Cloud 功能中交付了 RBAC 能力与改进，包括 [Frontend Observability](/docs/grafana-cloud/monitor-applications/frontend-observability/rbac/?pg=blog&plcmt=body-txt)、Alerting（[silences](/whats-new/2024-06-06-rule-specific-silences-with-rbac/?pg=blog&plcmt=body-txt)、[contact points](/whats-new/2025-01-22-rbac-for-alerting-notifications/?pg=blog&plcmt=body-txt)、[subfolders](/docs/grafana/latest/alerting/set-up/configure-rbac/access-folders/?pg=blog&plcmt=body-txt)、[Dynamic alerting](/docs/grafana-cloud/machine-learning/dynamic-alerting/rbac/?pg=blog&plcmt=body-txt) 与 [notification policies](/whats-new/2025-01-22-rbac-for-notification-policies/?pg=blog&plcmt=body-txt)）、[Synthetic Monitoring](/whats-new/2025-05-20-rbac-for-synthetic-monitoring-is-generally-available/?pg=blog&plcmt=body-txt) 以及 [IRM](/docs/grafana-cloud/alerting-and-irm/irm/manage/users-and-teams/?pg=blog&plcmt=body-txt/#role-based-access-control-rbac)。这依然是我们的一个重大主题，我们承诺会持续扩展与打磨 RBAC 支持。
+VoC 反馈里最持续被要求的能力之一就是细粒度访问控制——不只是在某一个领域，而是横跨我们的整个 stack。得益于这个信号，我们已在多个 Grafana Cloud 功能中交付了 RBAC 能力与改进，包括 [Frontend Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/rbac/?pg=blog&plcmt=body-txt)、Alerting（[silences](https://grafana.com/whats-new/2024-06-06-rule-specific-silences-with-rbac/?pg=blog&plcmt=body-txt)、[contact points](https://grafana.com/whats-new/2025-01-22-rbac-for-alerting-notifications/?pg=blog&plcmt=body-txt)、[subfolders](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-rbac/access-folders/?pg=blog&plcmt=body-txt)、[Dynamic alerting](https://grafana.com/docs/grafana-cloud/machine-learning/dynamic-alerting/rbac/?pg=blog&plcmt=body-txt) 与 [notification policies](https://grafana.com/whats-new/2025-01-22-rbac-for-notification-policies/?pg=blog&plcmt=body-txt)）、[Synthetic Monitoring](https://grafana.com/whats-new/2025-05-20-rbac-for-synthetic-monitoring-is-generally-available/?pg=blog&plcmt=body-txt) 以及 [IRM](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/manage/users-and-teams/?pg=blog&plcmt=body-txt/#role-based-access-control-rbac)。这依然是我们的一个重大主题，我们承诺会持续扩展与打磨 RBAC 支持。
 
 **改善成本可见性与控制**
 
-成本控制与成本归属是用户反馈中的一个重要主题，尤其是来自管理多个环境或多个利益相关方的团队。作为回应，我们上线了若干基础性改进，包括升级我们的计费 dashboard 与用量 API，帮团队弄清钱花在哪了。我们还引入了 [Adaptive Telemetry](/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text)，帮助在减少噪音、管理成本的同时保留关键的可观测性信号。
+成本控制与成本归属是用户反馈中的一个重要主题，尤其是来自管理多个环境或多个利益相关方的团队。作为回应，我们上线了若干基础性改进，包括升级我们的计费 dashboard 与用量 API，帮团队弄清钱花在哪了。我们还引入了 [Adaptive Telemetry](https://grafana.com/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text)，帮助在减少噪音、管理成本的同时保留关键的可观测性信号。
 
 > 「对我们的组织来说，拥有深入的遥测量与成本明细至关重要，用于每月的内部计费分摊（chargeback），并确保各成本中心不超出既定预算。令我们欣喜的是，Grafana 交付了所需的组件，」Delivery Hero 的首席工程师 Peter Vernigorov 说。「他们花时间与我们的可观测性工程师和 FinOps 工程师协作以理解我们的需求，我们非常欣赏他们快速迭代的方式。」
 
 **程序化工作流：Terraform、API 与 Git Sync**
 
-用户反馈里另一个反复出现的主题是对以程序化方式管理 Grafana 的需求。这在各产品中都有体现：对更多 Terraform 覆盖、更好的 API、以及基于 Git 的 dashboard 与配置工作流的请求。作为回应，我们持续[扩展 Terraform provider](/blog/2025/05/07/observability-as-code-grafana-12/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text#new-terraform-resource) 以覆盖更多资源，并在 [Grafana 12 版本](/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text)中[引入了 Git Sync](/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text#git-sync)——一个把 Git 工作流直接带进 Grafana UI 的 observability as code 工具。
+用户反馈里另一个反复出现的主题是对以程序化方式管理 Grafana 的需求。这在各产品中都有体现：对更多 Terraform 覆盖、更好的 API、以及基于 Git 的 dashboard 与配置工作流的请求。作为回应，我们持续[扩展 Terraform provider](https://grafana.com/blog/2025/05/07/observability-as-code-grafana-12/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text#new-terraform-resource) 以覆盖更多资源，并在 [Grafana 12 版本](https://grafana.com/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text)中[引入了 Git Sync](https://grafana.com/blog/2025/05/07/grafana-12-release-all-the-new-features/?pg=inside-grafana-labs-voice-of-customer-program-whats-new-and-whats-next&plcmt=in-text#git-sync)——一个把 Git 工作流直接带进 Grafana UI 的 observability as code 工具。
 
 **Grafana Cloud Synthetic Monitoring 的 secrets management**
 
@@ -128,7 +128,7 @@ Voice of Customer（VoC）项目是我们结构化地收集、分析并落实用
 
 你可以访问 VoC portal 里的 [Resources 标签页](https://grafana.ideas.aha.io/sections/7518058178676519123)，找到如何使用该 portal 的信息、常见问题解答，以及关于我们流程的更多细节。其他问题请联系 [voc-shared-inbox@grafana.com](mailto:voc-shared-inbox@grafana.com)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

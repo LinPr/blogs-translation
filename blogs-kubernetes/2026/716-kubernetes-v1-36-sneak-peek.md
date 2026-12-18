@@ -28,13 +28,13 @@ Kubernetes v1.36 将于 2026 年 4 月底到来。这个版本会包含移除和
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目对特性的[弃用策略](/docs/reference/using-api/deprecation-policy/)有完整成文的规定。该策略指出，稳定的 API 只有在同一 API 存在更新的稳定版本时才可被弃用，且各稳定性级别都有最短生命周期。被弃用的 API 已被标记为将在未来版本中移除，它会一直工作到真正移除为止（至少为弃用后一年），但使用时会显示告警。已移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
+Kubernetes 项目对特性的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)有完整成文的规定。该策略指出，稳定的 API 只有在同一 API 存在更新的稳定版本时才可被弃用，且各稳定性级别都有最短生命周期。被弃用的 API 已被标记为将在未来版本中移除，它会一直工作到真正移除为止（至少为弃用后一年），但使用时会显示告警。已移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
 
 - 正式发布（GA）或稳定 API 版本可以被标记为弃用，但不得在 Kubernetes 的同一个大版本周期内移除。
 - Beta 或预发布 API 版本在弃用后必须继续支持 3 个 release。
 - Alpha 或实验性 API 版本可以在任意 release 中直接移除，无需提前发布弃用通知；当同一特性已有不同实现就位时，这个过程可能表现为「撤回」。
 
-无论某个 API 被移除是因为特性从 beta 晋级到 stable，还是因为这个 API 本身没有成功，所有移除都遵循这套弃用策略。每当有 API 被移除，迁移方案都会在[弃用指南](/docs/reference/using-api/deprecation-guide/)中说明。
+无论某个 API 被移除是因为特性从 beta 晋级到 stable，还是因为这个 API 本身没有成功，所有移除都遵循这套弃用策略。每当有 API 被移除，迁移方案都会在[弃用指南](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)中说明。
 
 近期体现这一原则的例子是 SIG-Security 于 2026 年 3 月 24 日宣布的 ingress-nginx 项目退役。随着该项目的维护职责被移出，社区被鼓励评估符合当前安全与维护最佳实践的替代 Ingress 控制器。这次交接体现的正是支撑 Kubernetes 本身的同一套生命周期纪律：确保持续演进而不产生突然的中断。
 
@@ -42,11 +42,11 @@ Kubernetes 项目对特性的[弃用策略](/docs/reference/using-api/deprecatio
 
 为了优先保障生态的安全与稳定，Kubernetes SIG Network 与安全响应委员会已于 2026 年 3 月 24 日将 Ingress NGINX 退役。自此之后，该项目不再有新版本、不再修 bug，也不再发布针对已发现安全漏洞的更新。既有 Ingress NGINX 部署会继续工作，Helm chart 和容器镜像等安装产物也仍然可用。
 
-完整细节见[官方退役公告](/blog/2025/11/11/ingress-nginx-retirement/)。
+完整细节见[官方退役公告](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)。
 
 在 v1.36 前后，这些日期决定了你的迁移窗口还剩多少：
 
-{{< figure src="/images/posts/kubernetes/716-kubernetes-v1-36-sneak-peek/01-timeline.svg" caption="从 ingress-nginx 退役到 externalIPs 计划移除：弃用公告与真正移除之间通常隔了多个 minor 版本，但窗口并不会自动延长。" >}}
+![从 ingress-nginx 退役到 externalIPs 计划移除：弃用公告与真正移除之间通常隔了多个 minor 版本，但窗口并不会自动延长。](/images/posts/kubernetes/716-kubernetes-v1-36-sneak-peek/01-timeline.svg)
 
 ## Kubernetes v1.36 的弃用与移除
 
@@ -90,11 +90,11 @@ Kubernetes v1.36 把 SELinux 卷挂载优化转为正式可用。这一改动用
 
 ### DRA 驱动支持设备 taint 与 toleration
 
-Kubernetes v1.33 引入了对通过 [Dynamic Resource Allocation (DRA)](/docs/concepts/resource-management/dynamic-resource-allocation/) 管理的物理设备使用 taint 与 toleration 的支持。通常情况下，任何设备都可以被调度使用。而该增强允许 DRA 驱动把设备标记为有 taint，从而确保它们不会被用于调度。另一种方式是，集群管理员可以创建 `DeviceTaintRule`，把符合特定选择条件的设备（例如某个驱动的所有设备）标记为有 taint。这加强了调度控制，有助于确保专用硬件资源只被显式申请它们的工作负载使用。
+Kubernetes v1.33 引入了对通过 [Dynamic Resource Allocation (DRA)](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/) 管理的物理设备使用 taint 与 toleration 的支持。通常情况下，任何设备都可以被调度使用。而该增强允许 DRA 驱动把设备标记为有 taint，从而确保它们不会被用于调度。另一种方式是，集群管理员可以创建 `DeviceTaintRule`，把符合特定选择条件的设备（例如某个驱动的所有设备）标记为有 taint。这加强了调度控制，有助于确保专用硬件资源只被显式申请它们的工作负载使用。
 
 在 Kubernetes v1.36 中，该特性晋级为 beta，测试更全面，无需特性门控即默认可用，并开放接收用户反馈。
 
-想了解 taint 与 toleration，见 [taints and tolerations](/docs/concepts/scheduling-eviction/taint-and-toleration/)。
+想了解 taint 与 toleration，见 [taints and tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)。
 该增强的更多细节参见 [KEP-5055: DRA: device taints and tolerations](https://kep.k8s.io/5055)。
 
 ### DRA 支持可分区设备

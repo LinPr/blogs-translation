@@ -80,7 +80,7 @@ Thread 60 "ConfigReloader" received signal SIGSEGV, Segmentation fault.
 
 ## 你的手机够用吗？
 
-有一类已经写烂了的文章，用各种合成程度不一的数据集和查询来证明自己维护的那个 DBMS 比其他「不那么先进」的 DBMS 性能更强。我们已经不玩这个了，转而把热爱的 DBMS 当作硬件的基准测试工具。这个测试用的是 Yandex.Metrica 中一份 1 亿行的脱敏数据集，压缩后约 12 GB，外加一些能代表 Metrica 看板的查询。已经有一个[页面](/benchmark/hardware/)收集了各种云主机、传统服务器甚至一些笔记本的众包结果，那手机比得怎么样？来看看。按照[手册](/docs/en/operations/performance-test/)把需要的数据下载到手机上并运行基准测试，过程相当直接。一个问题是有些查询占用内存太多，服务器会被 Android 杀掉，所以我得写脚本绕过这一点。另外我不确定怎么在 Android 上清空文件系统缓存，所以「冷跑」的数据不准。结果看起来相当不错：
+有一类已经写烂了的文章，用各种合成程度不一的数据集和查询来证明自己维护的那个 DBMS 比其他「不那么先进」的 DBMS 性能更强。我们已经不玩这个了，转而把热爱的 DBMS 当作硬件的基准测试工具。这个测试用的是 Yandex.Metrica 中一份 1 亿行的脱敏数据集，压缩后约 12 GB，外加一些能代表 Metrica 看板的查询。已经有一个[页面](https://clickhouse.com/benchmark/hardware/)收集了各种云主机、传统服务器甚至一些笔记本的众包结果，那手机比得怎么样？来看看。按照[手册](https://clickhouse.com/docs/en/operations/performance-test/)把需要的数据下载到手机上并运行基准测试，过程相当直接。一个问题是有些查询占用内存太多，服务器会被 Android 杀掉，所以我得写脚本绕过这一点。另外我不确定怎么在 Android 上清空文件系统缓存，所以「冷跑」的数据不准。结果看起来相当不错：
 
 ![compare.jpg](https://clickhouse.com/uploads/compare_6250c74c7c.jpg)
 

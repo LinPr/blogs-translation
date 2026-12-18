@@ -431,8 +431,7 @@ Go 的 slice 只包含三个字段：`ptr`、`cap` 和 `len`。它的切片操�
 
 下图把两者的成本结构摆在一起：Go 的 slice 只改三个字段，`Bytes` 每切一次都要维护引用计数，还要分担动态派发与边界检查的代价。
 
-{{< figure src="/images/posts/cncf/811-fivefold-slower-compared-to-go-optimizing-rusts-protobuf-decoding-performance/01-slice-vs-bytes.svg"
-    caption="Go 的 slice 与 Rust 的 Bytes 在做同一件事上的成本差异：前者是三个字段的结构体，后者靠引用计数换取生命周期独立，因此每次切片都在记账。" >}}
+![Go 的 slice 与 Rust 的 Bytes 在做同一件事上的成本差异：前者是三个字段的结构体，后者靠引用计数换取生命周期独立，因此每次切片都在记账。](/images/posts/cncf/811-fivefold-slower-compared-to-go-optimizing-rusts-protobuf-decoding-performance/01-slice-vs-bytes.svg)
 
 ### 第 6 步：来一点点 unsafe
 
@@ -539,8 +538,7 @@ Performance has regressed.
 
 下图是这一路的耗时演进：注意第 3 步是唯一一次回退，也是全文最值得记住的一段。
 
-{{< figure src="/images/posts/cncf/811-fivefold-slower-compared-to-go-optimizing-rusts-protobuf-decoding-performance/02-optimization-steps.svg"
-    caption="六步优化中每一步的耗时变化：复用外层结构几乎无效，RepeatedField 一次性砍掉 64%，改用 Bytes 反而回退，最终靠 unsafe 切片拿到 1.62 ms。" >}}
+![六步优化中每一步的耗时变化：复用外层结构几乎无效，RepeatedField 一次性砍掉 64%，改用 Bytes 反而回退，最终靠 unsafe 切片拿到 1.62 ms。](/images/posts/cncf/811-fivefold-slower-compared-to-go-optimizing-rusts-protobuf-decoding-performance/02-optimization-steps.svg)
 
 ## 小结
 

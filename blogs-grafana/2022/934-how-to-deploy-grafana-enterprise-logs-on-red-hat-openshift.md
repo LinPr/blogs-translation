@@ -21,13 +21,13 @@
 
 ---
 
-在 Grafana Labs，我们一直在想办法让客户可以选择在哪些平台上运行 [Grafana Enterprise Logs（GEL）](/products/enterprise/logs/?pg=blog&plcmt=body-txt)。作为这项努力的一部分，我们很高兴地宣布 GEL 现已支持 Red Hat OpenShift 4.x。
+在 Grafana Labs，我们一直在想办法让客户可以选择在哪些平台上运行 [Grafana Enterprise Logs（GEL）](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=body-txt)。作为这项努力的一部分，我们很高兴地宣布 GEL 现已支持 Red Hat OpenShift 4.x。
 
-[你可能已经了解](/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/?pg=blog&plcmt=body-txt)，GEL 是一款领先的企业级日志方案。它在日志索引、存储和管理控制上有独特的设计，让企业能够安全地大规模运行，并显著降低运营成本。GEL 由云原生日志聚合开源项目 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 驱动，并由该项目的维护者构建。
+[你可能已经了解](https://grafana.com/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/?pg=blog&plcmt=body-txt)，GEL 是一款领先的企业级日志方案。它在日志索引、存储和管理控制上有独特的设计，让企业能够安全地大规模运行，并显著降低运营成本。GEL 由云原生日志聚合开源项目 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 驱动，并由该项目的维护者构建。
 
-Red Hat OpenShift 是领先的本地部署企业级 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案之一，也能运行在各种云环境中。现在，那些已经标准化到 OpenShift、或在云厂商或本地环境中使用 OpenShift 的客户都可以用上 GEL 了。
+Red Hat OpenShift 是领先的本地部署企业级 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案之一，也能运行在各种云环境中。现在，那些已经标准化到 OpenShift、或在云厂商或本地环境中使用 OpenShift 的客户都可以用上 GEL 了。
 
-通过把 Red Hat OpenShift 与 GEL 结合起来，Grafana Labs 为你的企业日志方案提供了同时利用两者的机会。它确保日志被采集起来，并可以用 [LogQL](/docs/enterprise-logs/latest/loki/logql/?pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift&plcmt=in-text#logql-log-query-language?pg=blog&plcmt=body-txt) 来获取信息——这是一种极其强大且灵活的日志查询语言。由此，你能够及时定位问题，也能分析那些仅用日志和 LogQL 就能构建出来的[指标](/docs/enterprise-logs/latest/loki/logql/metric_queries/?pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift&plcmt=in-text#metric-queries?pg=blog&plcmt=body-txt)。
+通过把 Red Hat OpenShift 与 GEL 结合起来，Grafana Labs 为你的企业日志方案提供了同时利用两者的机会。它确保日志被采集起来，并可以用 [LogQL](https://grafana.com/docs/enterprise-logs/latest/loki/logql/?pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift&plcmt=in-text#logql-log-query-language?pg=blog&plcmt=body-txt) 来获取信息——这是一种极其强大且灵活的日志查询语言。由此，你能够及时定位问题，也能分析那些仅用日志和 LogQL 就能构建出来的[指标](https://grafana.com/docs/enterprise-logs/latest/loki/logql/metric_queries/?pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift&plcmt=in-text#metric-queries?pg=blog&plcmt=body-txt)。
 
 这套东西搭建起来很简单，我们开始吧。
 
@@ -41,8 +41,7 @@ Red Hat OpenShift 是领先的本地部署企业级 [Kubernetes](/solutions/kube
 
 下图是从 project 到存储的四层结构：
 
-{{< figure src="/images/posts/grafana/934-how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift/01-deploy-layers.svg"
-    caption="GEL 在 OpenShift 上的部署结构：project 提供隔离边界，Helm Chart 渲染出各组件的 Deployment，安全模型通过 sccEnabled / pspEnabled 二选一，块存储与缓存则需要在生产环境替换掉默认的 Minio。" >}}
+![GEL 在 OpenShift 上的部署结构：project 提供隔离边界，Helm Chart 渲染出各组件的 Deployment，安全模型通过 sccEnabled / pspEnabled 二选一，块存储与缓存则需要在生产环境替换掉默认的 Minio。](/images/posts/grafana/934-how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift/01-deploy-layers.svg)
 
 **Step 1：** 创建一个用于部署 GEL 的项目：
 
@@ -100,7 +99,7 @@ memcachedIndexWrites:
 
 > 💡 **译注**：为什么这两个开关必须成对设置？因为它们是同一个问题的两种答案：Pod 要以什么身份、带哪些能力运行，由集群的安全策略决定。OpenShift 4.x 的安全模型是 SCC，它通过 `SecurityContextConstraints` 对象把权限授予 ServiceAccount；而 PSP 是上游 Kubernetes 早期的那套机制。chart 把二者做成互斥开关（`rbac.sccEnabled` / `rbac.pspEnabled`），就是为了让你在渲染模板时只生成其中一套 RBAC 资源——如果集群根本不认 PSP，生成的 RoleBinding 就指向一个不存在的资源，Pod 起不来；反过来只开 PSP 而集群只认 SCC，Pod 同样拿不到权限。所以部署前先用 `oc get scc` 确认集群的安全模型，再决定这两个值。另外 `--set-file 'license.contents=./license.jwt'` 是把整个 JWT 文件内容作为字符串注入，路径相对执行 `helm` 的当前目录，换机器部署时最容易错的就是这一步。
 
-*如果你有兴趣试用 Grafana Enterprise Logs，请[联系我们](/contact?about=grafana-enterprise-logs%3Fpg&plcmt=body-txt&pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift)！*
+*如果你有兴趣试用 Grafana Enterprise Logs，请[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs%3Fpg&plcmt=body-txt&pg=how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift)！*
 
 ## 总结
 

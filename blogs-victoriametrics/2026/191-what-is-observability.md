@@ -539,7 +539,7 @@ Metrics、logs 和 traces 应当含有足够的信息，帮助缩小调查范围
 
 而对 VictoriaMetrics 来说，这个故事始于一个扩展性问题。
 
-在创立 VictoriaMetrics 之前，[联合创始人 Aliaksandr Valialkin 和 Roman Khavronenko 一起在广告技术行业工作](/blog/the-rise-of-open-source-time-series-databases/)，运营着每秒服务数百万请求的系统。他们的团队是 Prometheus 的早期采用者，并大量用它来监控那些系统。
+在创立 VictoriaMetrics 之前，[联合创始人 Aliaksandr Valialkin 和 Roman Khavronenko 一起在广告技术行业工作](https://victoriametrics.com/blog/the-rise-of-open-source-time-series-databases/)，运营着每秒服务数百万请求的系统。他们的团队是 Prometheus 的早期采用者，并大量用它来监控那些系统。
 
 Prometheus 一直工作得很好，直到他们需要存储和分析的 metrics 数据体量超出了其部署所能高效处理的范围。
 
@@ -553,9 +553,9 @@ Prometheus 可能正是某个团队起步所需要的东西。当遥测体量、
 
 今天，VictoriaMetrics 为工程师在可观测性实践中使用的遥测提供了专门构建的解决方案：
 
-- **[VictoriaMetrics](/products/victoriametrics/)** 用于 metrics
-- **[VictoriaLogs](/products/victorialogs/)** 用于 logs
-- **[VictoriaTraces](/products/victoriatraces/)** 用于 traces
+- **[VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/)** 用于 metrics
+- **[VictoriaLogs](https://victoriametrics.com/products/victorialogs/)** 用于 logs
+- **[VictoriaTraces](https://victoriametrics.com/products/victoriatraces/)** 用于 traces
 
 每一个都围绕其对应遥测信号的特性来设计，而不是把每一种遥测都当成同一种负载。
 
@@ -647,16 +647,16 @@ OpenTelemetry 提供了生成和搬运其中大部分遥测的标准化方式。
 如果你想更深入，可以看看：
 
 - **[OpenTelemetry with VictoriaMetrics](https://docs.victoriametrics.com/opentelemetry/)**：了解 OpenTelemetry 如何在各类遥测信号上与 VictoriaMetrics 配合。
-- **[Full-Stack Observability with VictoriaMetrics in the OTel Demo](/blog/victoriametrics-full-stack-observability-otel-demo/)**：看 metrics、logs 和 traces 在一个分布式应用中如何协同工作。
-- **[The Life of a Metric](/blog/the-life-of-a-metric/)**：跟随一条 metric 走完创建、写入、存储、查询和 retention 的全过程。
+- **[Full-Stack Observability with VictoriaMetrics in the OTel Demo](https://victoriametrics.com/blog/victoriametrics-full-stack-observability-otel-demo/)**：看 metrics、logs 和 traces 在一个分布式应用中如何协同工作。
+- **[The Life of a Metric](https://victoriametrics.com/blog/the-life-of-a-metric/)**：跟随一条 metric 走完创建、写入、存储、查询和 retention 的全过程。
 - **[VictoriaLogs 技术内容](https://docs.victoriametrics.com/victorialogs/articles/)**：探索日志数据如何被存储、查询和管理。
-- [**VictoriaMetrics 可观测性博客**](/blog/categories/observability/)：覆盖可观测性、监控、OpenTelemetry、性能与真实架构的技术文章。
+- [**VictoriaMetrics 可观测性博客**](https://victoriametrics.com/blog/categories/observability/)：覆盖可观测性、监控、OpenTelemetry、性能与真实架构的技术文章。
 
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [VictoriaLogs](/blog/tags/victorialogs/)
-- [VictoriaTraces](/blog/tags/victoriatraces/)
-- [OpenTelemetry](/blog/tags/opentelemetry/)
-- [Monitoring](/blog/tags/monitoring/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [VictoriaLogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [VictoriaTraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [OpenTelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [Monitoring](https://victoriametrics.com/blog/tags/monitoring/)
 
 ---
 

@@ -29,8 +29,7 @@
 
 现在有了这个插件，用户可以在 Grafana 里可视化所有的 Athena 查询，充分利用 Grafana 丰富的可视化选项，并在同一个 Grafana 仪表盘里把 Athena 的数据与其他多个来源的数据组合起来。
 
-{{< figure src="/images/posts/grafana/813-query-and-analyze-amazon-s3-data-with-the-new-amazon-athena-plugin-for-grafana/01-query-path.svg"
-    caption="Athena 插件的查询链路：Grafana 发出带宏的 SQL，插件负责编辑体验，Athena 经 Glue Data Catalog 定位 S3 上的对象并扫描。" >}}
+![Athena 插件的查询链路：Grafana 发出带宏的 SQL，插件负责编辑体验，Athena 经 Glue Data Catalog 定位 S3 上的对象并扫描。](/images/posts/grafana/813-query-and-analyze-amazon-s3-data-with-the-new-amazon-athena-plugin-for-grafana/01-query-path.svg)
 
 > 💡 **译注**：理解这个插件的关键，是分清「谁在算什么」。Grafana 本身不执行 SQL，它只负责把查询文本、时间范围、变量取值拼好后发给 Athena；真正扫数据的是 Athena，按扫描的数据量计费。这意味着仪表盘上每多一个面板、每次刷新，都可能产生一次 S3 扫描开销——这也是后文强调 `$_timeFilter` 和注解（低频、按条件触发）的原因：在 Athena 上，查询成本与「扫了多少字节」直接挂钩，而不是与「返回了多少行」挂钩。
 

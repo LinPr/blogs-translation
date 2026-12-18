@@ -23,7 +23,7 @@
 
 ## 引言
 
-在 ClickHouse，我们把[可观测性视为又一个实时分析问题](/resources/engineering/observability-cost-optimization-playbook)。作为高性能实时分析数据库，ClickHouse 被用于许多场景，包括[时间序列](https://clickhouse.com/blog/working-with-time-series-data-and-functions-ClickHouse)数据的实时分析。场景的多样性推动了大量[分析函数](https://clickhouse.com/docs/en/sql-reference/functions/)的产生，它们能帮助查询绝大多数数据类型。这些查询能力加上极高的压缩率，正让越来越多的用户把 ClickHouse 用于存储可观测性数据。这类数据有三种常见形态：日志、指标、链路追踪。本文是[可观测性系列](https://clickhouse.com/blog/storing-log-data-in-clickhouse-fluent-bit-vector-open-telemetry)的第二篇，我们探索 trace 数据如何被采集、存储与查询。
+在 ClickHouse，我们把[可观测性视为又一个实时分析问题](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook)。作为高性能实时分析数据库，ClickHouse 被用于许多场景，包括[时间序列](https://clickhouse.com/blog/working-with-time-series-data-and-functions-ClickHouse)数据的实时分析。场景的多样性推动了大量[分析函数](https://clickhouse.com/docs/en/sql-reference/functions/)的产生，它们能帮助查询绝大多数数据类型。这些查询能力加上极高的压缩率，正让越来越多的用户把 ClickHouse 用于存储可观测性数据。这类数据有三种常见形态：日志、指标、链路追踪。本文是[可观测性系列](https://clickhouse.com/blog/storing-log-data-in-clickhouse-fluent-bit-vector-open-telemetry)的第二篇，我们探索 trace 数据如何被采集、存储与查询。
 
 本文聚焦用 [OpenTelemetry](https://clickhouse.com/engineering-resources/opentelemetry-otel) 采集 trace 数据并存入 ClickHouse。与 Grafana 结合、再加上 [ClickHouse 插件](https://github.com/grafana/clickhouse-datasource/pull/329)近期的进展，trace 可以很容易地被可视化，并与日志、指标结合，在发现和诊断问题时深入理解系统的行为与性能。
 
@@ -49,7 +49,7 @@ OpenTelemetry 项目是一个与厂商无关的开源框架，由 SDK、API 和�
 
 ## 为什么选 ClickHouse？
 
-trace 数据通常表示为一张表、每个 span 一行，因此完全可以看作又一个实时分析问题。除了为这类数据提供高压缩率，ClickHouse 还提供丰富的 SQL 接口以及[额外的分析函数](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference)，让查询 trace 变得轻而易举。配合 Grafana，用户就有了一种[极具成本效益的存储与可视化 trace 的方式](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。其他存储也可能提供相近的压缩水平，但 ClickHouse 的独特之处在于把它与世界最快的分析数据库的低延迟查询结合在一起。事实上，正是这些特性让 ClickHouse 成为许多商业可观测性方案的首选后端：[Signoz.io](https://signoz.io/)、[Highlight.io](https://www.highlight.io/)、[qryn](https://qryn.metrico.in)、[BetterStack](https://betterstack.com/press/series-a/)，以及像 [Uber](https://www.uber.com/en-ES/blog/logging/)、[Cloudflare](https://blog.cloudflare.com/http-analytics-for-6m-requests-per-second-using-clickhouse/)、[Gitlab](https://about.gitlab.com/handbook/engineering/development/ops/monitor/observability/#how-are-we-currently-using-clickhouse) 这样自建大规模可观测性平台的团队。
+trace 数据通常表示为一张表、每个 span 一行，因此完全可以看作又一个实时分析问题。除了为这类数据提供高压缩率，ClickHouse 还提供丰富的 SQL 接口以及[额外的分析函数](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/reference)，让查询 trace 变得轻而易举。配合 Grafana，用户就有了一种[极具成本效益的存储与可视化 trace 的方式](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)。其他存储也可能提供相近的压缩水平，但 ClickHouse 的独特之处在于把它与世界最快的分析数据库的低延迟查询结合在一起。事实上，正是这些特性让 ClickHouse 成为许多商业可观测性方案的首选后端：[Signoz.io](https://signoz.io/)、[Highlight.io](https://www.highlight.io/)、[qryn](https://qryn.metrico.in)、[BetterStack](https://betterstack.com/press/series-a/)，以及像 [Uber](https://www.uber.com/en-ES/blog/logging/)、[Cloudflare](https://blog.cloudflare.com/http-analytics-for-6m-requests-per-second-using-clickhouse/)、[Gitlab](https://about.gitlab.com/handbook/engineering/development/ops/monitor/observability/#how-are-we-currently-using-clickhouse) 这样自建大规模可观测性平台的团队。
 
 ## 埋点库
 
@@ -99,7 +99,7 @@ Collector 使用 pipeline 的概念。pipeline 可以是 logs、metrics 或 trac
 
 注意高负载环境可以采用更复杂的架构。我们推荐这个[讨论各种可能性的优秀视频](https://www.youtube.com/watch?v=WhRrwSHDBFs)。
 
-{{< figure src="/images/posts/clickhouse/blog-0847-storing-traces-and-spans-open-telemetry-in-clickhouse/01-flow.svg" caption="trace 落进 ClickHouse 的路径：SDK 以 OTLP 推给 Collector，Collector 以 native 协议攒批写入 otel_traces，物化视图另行维护每个 TraceId 的起止时间。" >}}
+![trace 落进 ClickHouse 的路径：SDK 以 OTLP 推给 Collector，Collector 以 native 协议攒批写入 otel_traces，物化视图另行维护每个 TraceId 的起止时间。](/images/posts/clickhouse/blog-0847-storing-traces-and-spans-open-telemetry-in-clickhouse/01-flow.svg)
 
 ### ClickHouse 支持
 

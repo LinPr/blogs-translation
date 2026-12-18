@@ -17,7 +17,7 @@
 
 ## 导读
 
-VictoriaMetrics 源码中用到的优化之一就是所谓的 string interning（字符串驻留）。我们的性能优化系列里有一篇文章专门深入讲过：[Performance optimization techniques in time series databases: strings interning](/blog/tsdb-performance-techniques-strings-interning/)。（全文分 5 个小节展开。）
+VictoriaMetrics 源码中用到的优化之一就是所谓的 string interning（字符串驻留）。我们的性能优化系列里有一篇文章专门深入讲过：[Performance optimization techniques in time series databases: strings interning](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/)。（全文分 5 个小节展开。）
 
 ---
 
@@ -59,7 +59,7 @@ func intern(s string) string {
 
 Go 里的字符串行为很像 slice：当你把字符串赋给新变量——比如从 `a` 到 `b`——Go 不会复制真正的值（比如字符串 "VictoriaMetrics"），而只是复制所谓的「string header」，类似 slice header。
 
-关于 slice 的更多内容：[Slices in Go: Grow Big or Go Home](/blog/go-slice/)
+关于 slice 的更多内容：[Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
 
 所以 `a` 与 `b` 最终指向同一个底层字节数组。
 
@@ -82,7 +82,7 @@ Go 强制字符串不可变（至少在正常情况下），所以即使它们�
 
 但上面那版 string interning 不是线程安全的。你不能直接把它丢进多 goroutine 的场景。Go 的 map 不擅长并发访问与修改，所以要走并发就得换个更安全的东西。
 
-关于 Go map 实际怎么工作的更多内容：[Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
+关于 Go map 实际怎么工作的更多内容：[Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
 
 于是我们试了另一种方案，用 `sync.Map` 解决并发问题：
 
@@ -104,7 +104,7 @@ func intern(s string) string {
 
 Go 的 unique 包采取了不同的策略，类似 sync.Pool，本文也会讨论。
 
-[Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)
+[Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)
 
 string interning 还有另一个好处，Michael Knyszek 指出过：更快的相等比较。
 
@@ -392,7 +392,7 @@ unique.Make() 流程
 
 嗯，unique 包由 Go 团队背书，并得到 Go runtime 垃圾回收器（GC）的支持。
 
-当你第一次调用 `Make()` 时，它会向 GC 注册一个清理过程。这基本上是在说：*「嘿，你什么时候开始标记阶段，跟我说一声！」* 如果你读过 [Go's sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)，会认出这里有个类似的模式。
+当你第一次调用 `Make()` 时，它会向 GC 注册一个清理过程。这基本上是在说：*「嘿，你什么时候开始标记阶段，跟我说一声！」* 如果你读过 [Go's sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)，会认出这里有个类似的模式。
 
 所以当 GC 启动标记阶段时，它会向这些全局 map 发出通知。
 
@@ -456,14 +456,14 @@ unique.Make() 流程
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [Go Sync Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [Go Sync Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -471,12 +471,12 @@ unique.Make() 流程
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [unique](/blog/tags/unique/)
-- [intern](/blog/tags/intern/)
-- [string](/blog/tags/string/)
-- [performance](/blog/tags/performance/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [unique](https://victoriametrics.com/blog/tags/unique/)
+- [intern](https://victoriametrics.com/blog/tags/intern/)
+- [string](https://victoriametrics.com/blog/tags/string/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
 
 ---
 

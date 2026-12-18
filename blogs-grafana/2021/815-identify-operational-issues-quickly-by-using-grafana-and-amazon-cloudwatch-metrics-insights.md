@@ -21,9 +21,9 @@
 
 ---
 
-Amazon CloudWatch 最近[发布](https://aws.amazon.com/about-aws/whats-new/2021/11/amazon-cloudwatch-metrics-insights-preview/)了 Metrics Insights（Preview）——一个快速、灵活、基于 SQL 的查询引擎，让你能实时在数百万条运维指标中发现趋势与模式。借助 Metrics Insights，你可以轻松查询并分析指标，从而更清楚地了解基础设施与大规模应用的运行状况和性能。这项能力现在也已能在[开源版 Grafana](/oss/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 中使用，并很快会登陆 [Amazon Managed Grafana](https://aws.amazon.com/grafana/)。
+Amazon CloudWatch 最近[发布](https://aws.amazon.com/about-aws/whats-new/2021/11/amazon-cloudwatch-metrics-insights-preview/)了 Metrics Insights（Preview）——一个快速、灵活、基于 SQL 的查询引擎，让你能实时在数百万条运维指标中发现趋势与模式。借助 Metrics Insights，你可以轻松查询并分析指标，从而更清楚地了解基础设施与大规模应用的运行状况和性能。这项能力现在也已能在[开源版 Grafana](https://grafana.com/oss/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 中使用，并很快会登陆 [Amazon Managed Grafana](https://aws.amazon.com/grafana/)。
 
-过去两年，Grafana 用户一直用 SEARCH 表达式分析 [CloudWatch](/docs/grafana/latest/datasources/aws-cloudwatch/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 指标。现在，随 [Grafana 8.3](/blog/2021/12/01/grafana-8.3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 一同发布的、由 AWS 与 [Grafana Labs](/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 合作完成的 Metrics Insights 集成，用灵活的查询与即席指标聚合扩展了 Grafana 的指标分析能力，让你能更及时地响应运维问题。Metrics Insights 同样可以与 [Grafana Alerting](/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text)（[Grafana 8.0](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 引入）配合使用，让用户可以创建由 CloudWatch Metrics Insights 驱动的告警，在问题发生时就快速锁定基础设施中的故障点。
+过去两年，Grafana 用户一直用 SEARCH 表达式分析 [CloudWatch](https://grafana.com/docs/grafana/latest/datasources/aws-cloudwatch/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 指标。现在，随 [Grafana 8.3](https://grafana.com/blog/2021/12/01/grafana-8.3-released-recorded-queries-panel-suggestions-new-panels-added-security-and-more/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 一同发布的、由 AWS 与 [Grafana Labs](https://grafana.com/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 合作完成的 Metrics Insights 集成，用灵活的查询与即席指标聚合扩展了 Grafana 的指标分析能力，让你能更及时地响应运维问题。Metrics Insights 同样可以与 [Grafana Alerting](https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text)（[Grafana 8.0](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text) 引入）配合使用，让用户可以创建由 CloudWatch Metrics Insights 驱动的告警，在问题发生时就快速锁定基础设施中的故障点。
 
 有了 Metrics Insights，你可以按维度对运维指标做任意切分，深挖到最细的粒度去定位问题。例如，你可以按 CPU 利用率分析数千个 Amazon EC2 实例，排查某个表现不佳的应用；也可以按 `InstanceId` 对指标分组，缩小分析范围、快速找出有问题的实例。一旦把实例隔离出来，重启它就能让应用恢复。更进一步，你可以用这些查询构建强力的可视化面板，它们会随资源的部署或关停自动跟进，帮你主动监控、快速发现问题。
 
@@ -31,7 +31,7 @@ Metrics Insights 提供标准 SQL 查询语言，让你能按自己的使用场�
 
 ## 用 Amazon CloudWatch 插件查询 CloudWatch Metrics Insights
 
-CloudWatch Metrics Insights 通过 [GetMetricData API](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html) 提供，这意味着如果你已经在 Grafana 里配好了 [CloudWatch 数据源插件](/grafana/plugins/cloudwatch/?pg=blog&plcmt=in-text)，就不需要再做任何额外配置。
+CloudWatch Metrics Insights 通过 [GetMetricData API](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_GetMetricData.html) 提供，这意味着如果你已经在 Grafana 里配好了 [CloudWatch 数据源插件](https://grafana.com/grafana/plugins/cloudwatch/?pg=blog&plcmt=in-text)，就不需要再做任何额外配置。
 
 要在 Grafana 的 Amazon CloudWatch 插件里使用 Metrics Insights，你必须选择 *Metric Query* 类型。Metric Query 类型有两种模式——*Builder* 模式与 *Code* 编辑器模式。
 
@@ -64,12 +64,11 @@ Grafana 的模板变量可以帮你做出更具交互性、更动态的 dashboar
 
 > 💡 **译注**：为什么这套引擎值得单独做一次集成，而不是继续用 SEARCH？区别在于聚合发生在哪一侧。SEARCH 表达式本质上是「按条件列出指标名/资源 id」，返回的是一批时序，分组、排序、取前 N 全部要由 Grafana 在客户端完成；当你面对成千上万个 EC2 实例时，网络传输和面板渲染的成本都落在浏览器这一端。Metrics Insights 把 `GROUP BY`、`ORDER BY ... DESC`、`LIMIT` 下推到 CloudWatch 服务端，返回的只是聚合后的少数几条时序，因此「TOP 5 最忙实例」这类问题第一次可以被写成一次查询。代价是语法与能力受这套 SQL 方言约束（预览期尤其如此），复杂的多指标联算仍然要在 Grafana 侧用 transformation 补。
 
-想进一步了解 CloudWatch Metrics Insights 或直接上手，请看 [CloudWatch Metrics Insights 文档](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/query_with_cloudwatch-metrics-insights.html)和 [Grafana 文档](/docs/grafana/latest/datasources/aws-cloudwatch/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text#using-the-metric-query-option?pg=blog)。
+想进一步了解 CloudWatch Metrics Insights 或直接上手，请看 [CloudWatch Metrics Insights 文档](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/query_with_cloudwatch-metrics-insights.html)和 [Grafana 文档](https://grafana.com/docs/grafana/latest/datasources/aws-cloudwatch/?pg=identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights&plcmt=in-text#using-the-metric-query-option?pg=blog)。
 
 下图示意一次 Metrics Insights 查询在 Grafana 中的流转路径：
 
-{{< figure src="/images/posts/grafana/815-identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights/01-query-path.svg"
-    caption="查询路径：面板把 Metric Query 交给 CloudWatch 插件，插件经 GetMetricData API 转到 Metrics Insights 引擎求值，聚合后只回传少量时序。" >}}
+![查询路径：面板把 Metric Query 交给 CloudWatch 插件，插件经 GetMetricData API 转到 Metrics Insights 引擎求值，聚合后只回传少量时序。](/images/posts/grafana/815-identify-operational-issues-quickly-by-using-grafana-and-amazon-cloudwatch-metrics-insights/01-query-path.svg)
 
 与 SEARCH 的关键差别在于：聚合发生在 Metrics Insights 引擎内部，Grafana 拿到的已经是收敛后的结果集，因此面板和告警都不必再处理上万条原始时序。
 

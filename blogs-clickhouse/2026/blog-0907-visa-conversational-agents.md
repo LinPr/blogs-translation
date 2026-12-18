@@ -76,7 +76,7 @@ Rafeeq 很快强调，这些结果没有一项是以牺牲安全为代价换来�
 
 ClickHouse 提供了部署上的灵活性，能在安全与合规要求上贴合 Visa 的现状。在新流水线里，数据从本地的 SQL 数据库出发，那些库保持原位。文件在传输过程中做 PGP 加密，交给 Amazon S3 作为受保护的原始数据存储。从那里，一条 VPC PrivateLink 连接把数据送入一条自定义 ETL 流水线，最终进入 ClickHouse Cloud——也就是说，数据面是通过私有连接访问的，而不是公网。
 
-{{< figure src="/images/posts/clickhouse/blog-0907-visa-conversational-agents/01-flow.svg" caption="Visa 的接入链路：本地 SQL 库导出 PGP 加密文件落到 S3，再经 VPC PrivateLink 由自定义 ETL 送入 ClickHouse Cloud，数据面全程不过公网。" >}}
+![Visa 的接入链路：本地 SQL 库导出 PGP 加密文件落到 S3，再经 VPC PrivateLink 由自定义 ETL 送入 ClickHouse Cloud，数据面全程不过公网。](/images/posts/clickhouse/blog-0907-visa-conversational-agents/01-flow.svg)
 
 ![Visa User Story Diagram (1).jpg](https://clickhouse.com/uploads/Visa_User_Story_Diagram_1_25b4bd037b.jpg)
 

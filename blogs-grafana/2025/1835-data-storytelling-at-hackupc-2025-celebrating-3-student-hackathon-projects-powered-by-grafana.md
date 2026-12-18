@@ -21,11 +21,11 @@
 
 ---
 
-作为 Grafana Labs 的 developer advocate——我们[一直是黑客松的坚定支持者](/blog/2024/03/01/grafana-labs-hackathon-projects-where-are-they-now/?pg=data-storytelling-at-hackupc-2025-celebrating-3-student-hackathon-projects-powered-by-grafana&plcmt=in-text)——能在 HackUPC 2025 中担任导师与评委是我的荣幸。我们的挑战主要聚焦于**可持续性**主题，请一组学生借助 Grafana 提升人们对[联合国可持续发展目标（SDGs）](https://sdgs.un.org/goals)的关注。
+作为 Grafana Labs 的 developer advocate——我们[一直是黑客松的坚定支持者](https://grafana.com/blog/2024/03/01/grafana-labs-hackathon-projects-where-are-they-now/?pg=data-storytelling-at-hackupc-2025-celebrating-3-student-hackathon-projects-powered-by-grafana&plcmt=in-text)——能在 HackUPC 2025 中担任导师与评委是我的荣幸。我们的挑战主要聚焦于**可持续性**主题，请一组学生借助 Grafana 提升人们对[联合国可持续发展目标（SDGs）](https://sdgs.un.org/goals)的关注。
 
 这里要点名感谢 Grafana Labs 资深软件工程师、[CNCF 环境可持续性技术咨询组（TAG ENV）](https://tag-env-sustainability.cncf.io/)贡献者 Niki Manoledaki，是他启发了这个与可持续性相关的挑战！
 
-我们这组学生可以用两种方式应对挑战：用开放数据创建有说服力的[数据可视化](/grafana/dashboards/?pg=blog&plcmt=body-txt)，揭示有意义的趋势；或者开发一个创新的 [Grafana app plugin](/grafana/plugins/plugin-catalog/?pg=blog&plcmt=body-txt)，为他们选定的 SDG 提供独特的洞察或功能。
+我们这组学生可以用两种方式应对挑战：用开放数据创建有说服力的[数据可视化](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)，揭示有意义的趋势；或者开发一个创新的 [Grafana app plugin](https://grafana.com/grafana/plugins/plugin-catalog/?pg=blog&plcmt=body-txt)，为他们选定的 SDG 提供独特的洞察或功能。
 
 看到这些黑客如何用创造力应对全球性问题、展示数据的力量，非常鼓舞人心。本文中我们回顾并庆祝这次活动中诞生的一些 Grafana 黑客松项目。
 
@@ -77,7 +77,7 @@ Graf-Anna 聚焦的是全球气候趋势，另一支团队则用数据应对另�
 
 ![Musigrafs 项目的 Grafana dashboard，世界地图展示音乐流派数据，柱状图展示调性使用，以及最常听歌曲与流派的列表。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x933%2F0647d5d26a%2Fmusigraf-dashboard.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=3840&q=75)
 
-团队一开始在按期望格式展示地图上遇到了困难，不得不去翻其它仓库找灵感。为了把全球信息做对，他们用了 GeoJSON，这帮助他们表现出各国的边界。把他们自己的 [GitHub 自定义 GeoJSON](https://github.com/AlexVal03/hackupc2025/blob/main/data/genres.geojson) 接到 Grafana 上又成了一道坎，但在导师与 [Grot AI](/grot/?pg=blog&plcmt=body-txt) 的帮助下，团队成功拿到了原始 GeoJSON 文件内容。最终，他们对自己的图表在视觉质量与清晰度上感到骄傲，并且成功集成了实时数据——而这正是项目的核心目标之一。
+团队一开始在按期望格式展示地图上遇到了困难，不得不去翻其它仓库找灵感。为了把全球信息做对，他们用了 GeoJSON，这帮助他们表现出各国的边界。把他们自己的 [GitHub 自定义 GeoJSON](https://github.com/AlexVal03/hackupc2025/blob/main/data/genres.geojson) 接到 Grafana 上又成了一道坎，但在导师与 [Grot AI](https://grafana.com/grot/?pg=blog&plcmt=body-txt) 的帮助下，团队成功拿到了原始 GeoJSON 文件内容。最终，他们对自己的图表在视觉质量与清晰度上感到骄傲，并且成功集成了实时数据——而这正是项目的核心目标之一。
 
 ## 结语
 

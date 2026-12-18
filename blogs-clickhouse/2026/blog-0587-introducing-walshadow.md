@@ -64,7 +64,7 @@ WalShadow 消费的正是 Postgres 为物理复制和崩溃恢复所生成的那
 
 关于架构的详细说明见[架构文档](https://github.com/ClickHouse/walshadow/tree/main/architecture)。想了解影响性能和功能的各项调优设置，见[配置指南](https://github.com/ClickHouse/walshadow/blob/main/docs/configuration.md)。
 
-{{< figure src="/images/posts/clickhouse/blog-0587-introducing-walshadow/01-flow.svg" caption="WalShadow 的四级流水线：catalog 记录走影子 schema 库维护表结构，堆记录走独立的 Rust 解码器池，再攒成 ClickHouse 原生 block 并发写入，两条路只在产出 block 时汇合。" >}}
+![WalShadow 的四级流水线：catalog 记录走影子 schema 库维护表结构，堆记录走独立的 Rust 解码器池，再攒成 ClickHouse 原生 block 并发写入，两条路只在产出 block 时汇合。](/images/posts/clickhouse/blog-0587-introducing-walshadow/01-flow.svg)
 
 > 💡 **译注**：为什么分成「schema 路」和「数据路」两条？因为解码 heap 记录必须知道当时的表结构（哪一列是什么类型、字段顺序、有没有被 ALTER 过），而 schema 变更信息只存在于 catalog 记录里。把 catalog 记录回放进一个空库拿到 schema 快照，就可以让解码器池完全无状态地并行跑——这正是吞吐能追平源库的前提；如果所有解码都要串行走一遍数据库，物理 WAL 的低开销优势就没了。
 

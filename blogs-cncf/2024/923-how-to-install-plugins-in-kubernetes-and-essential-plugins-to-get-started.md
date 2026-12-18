@@ -29,8 +29,7 @@ Kubernetes 插件，或者说「kubectl 插件」，是扩展 kubectl 命令行�
 
 下图是它真实的调用机制——没有任何注册表，纯靠文件名匹配：
 
-{{< figure src="/images/posts/cncf/923-how-to-install-plugins-in-kubernetes-and-essential-plugins-to-get-started/01-dispatch.svg"
-    caption="kubectl 的插件分发机制：子命令未被内建实现时，kubectl 在 PATH 中查找前缀为 kubectl- 的同名可执行文件，并把参数转交它执行。" >}}
+![kubectl 的插件分发机制：子命令未被内建实现时，kubectl 在 PATH 中查找前缀为 kubectl- 的同名可执行文件，并把参数转交它执行。](/images/posts/cncf/923-how-to-install-plugins-in-kubernetes-and-essential-plugins-to-get-started/01-dispatch.svg)
 
 ## 为什么要用 Kubernetes 插件？
 
@@ -85,8 +84,7 @@ kubectl krew
 
 下图是这条链路在做什么：
 
-{{< figure src="/images/posts/cncf/923-how-to-install-plugins-in-kubernetes-and-essential-plugins-to-get-started/02-krew-install.svg"
-    caption="krew 安装插件的链路：从索引里查到插件定义，按平台下载对应产物，解压后落到 ~/.krew/bin，由 PATH 让 kubectl 能找到。" >}}
+![krew 安装插件的链路：从索引里查到插件定义，按平台下载对应产物，解压后落到 ~/.krew/bin，由 PATH 让 kubectl 能找到。](/images/posts/cncf/923-how-to-install-plugins-in-kubernetes-and-essential-plugins-to-get-started/02-krew-install.svg)
 
 > 💡 **译注**：为什么必须手动改 `PATH`？因为 kubectl 是「按文件名找可执行文件」，而 krew 把插件装在 `~/.krew/bin` 这种非标准目录下。不改 `PATH`，`kubectl-krew` 连同后续装的所有插件都无法被 kubectl 发现——报错会是「unknown command」而不是「plugin not installed」，很容易误判。另外 `install krew` 这步在管理员权限下会装到 `$KREW_ROOT/bin`，多用户机器上要注意 `KREW_ROOT` 指向何处。
 

@@ -131,7 +131,7 @@ ClickHouse 现在完整支持两种主流开放表格式：**Apache Iceberg** �
 
 随着 **AWS Glue** 和 **Databricks Unity Catalog** 的集成随 ClickHouse Cloud 的 25.8 版本进入 beta，我们来看几个快速 demo。
 
-{{< figure src="/images/posts/clickhouse/blog-0791-query-your-catalog-clickhouse-cloud/01-flow.svg" caption="catalog 层与数据层的分工：DataLakeCatalog 从 catalog 读元数据、按表格式自动选定表引擎，表引擎再去 S3 读 Parquet。" >}}
+![catalog 层与数据层的分工：DataLakeCatalog 从 catalog 读元数据、按表格式自动选定表引擎，表引擎再去 S3 读 Parquet。](/images/posts/clickhouse/blog-0791-query-your-catalog-clickhouse-cloud/01-flow.svg)
 
 ## Demo 1：查询 AWS Glue Catalog
 

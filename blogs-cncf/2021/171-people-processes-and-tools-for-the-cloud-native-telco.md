@@ -29,7 +29,7 @@
 
 下图概括这三条腿如何衔接：
 
-{{< figure src="/images/posts/cncf/171-people-processes-and-tools-for-the-cloud-native-telco/01-people-process-tools.svg" caption="CNCF 电信云原生化的三条腿：TUG 收需求并产出文档，CNF WG 把用例沉淀为最佳实践，CNF Test Suite 把实践变成可执行、可重复的检查。" >}}
+![CNCF 电信云原生化的三条腿：TUG 收需求并产出文档，CNF WG 把用例沉淀为最佳实践，CNF Test Suite 把实践变成可执行、可重复的检查。](/images/posts/cncf/171-people-processes-and-tools-for-the-cloud-native-telco/01-people-process-tools.svg)
 
 **人（People）**
 

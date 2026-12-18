@@ -149,8 +149,7 @@ uid=1000 gid=3000 groups=3000,4000
 
 下图对比两种策略在补充组计算上的差异：
 
-{{< figure src="/images/posts/kubernetes/602-fine-grained-supplementalgroups-control/01-merge-vs-strict.svg"
-    caption="同一份 Pod manifest：Merge 会把镜像 /etc/group 中主用户的组成员关系合并进来，Strict 只保留 fsGroup / supplementalGroups / runAsGroup 里显式声明的 gid。" >}}
+![同一份 Pod manifest：Merge 会把镜像 /etc/group 中主用户的组成员关系合并进来，Strict 只保留 fsGroup / supplementalGroups / runAsGroup 里显式声明的 gid。](/images/posts/kubernetes/602-fine-grained-supplementalgroups-control/01-merge-vs-strict.svg)
 
 ## Pod status 中可见的进程身份
 
@@ -179,7 +178,7 @@ status:
 
 要启用 `supplementalGroupsPolicy` 字段，必须使用以下组件：
 
-- Kubernetes：v1.31 或更高版本，且启用 `SupplementalGroupsPolicy` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。截至 v1.31，该门控标记为 alpha。
+- Kubernetes：v1.31 或更高版本，且启用 `SupplementalGroupsPolicy` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。截至 v1.31，该门控标记为 alpha。
 - CRI 运行时：
   - containerd：v2.0 或更高版本
   - CRI-O：v1.31 或更高版本
@@ -203,7 +202,7 @@ Kubernetes SIG Node 希望——也预期——该特性会在未来的 Kubernet
 
 ## 如何进一步了解？
 
-- [为 Pod 或容器配置 Security Context](/docs/tasks/configure-pod-container/security-context/)：`supplementalGroupsPolicy` 的更多细节
+- [为 Pod 或容器配置 Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)：`supplementalGroupsPolicy` 的更多细节
 - [KEP-3619: Fine-grained SupplementalGroups control](https://github.com/kubernetes/enhancements/issues/3619)
 
 ## 如何参与？

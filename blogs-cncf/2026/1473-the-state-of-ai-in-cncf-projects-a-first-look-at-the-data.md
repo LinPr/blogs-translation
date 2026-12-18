@@ -54,8 +54,7 @@
 
 把「行为」和「规则」两个维度并排放在一起，缺口就很直观：
 
-{{< figure src="/images/posts/cncf/1473-the-state-of-ai-in-cncf-projects-a-first-look-at-the-data/01-gap.svg"
-    caption="同一批受访者：左边是已经落地的日常用法，右边是本该配套的治理机制——采纳跑在了规范前面，而强制标注是目前唯一获得多数支持的折中方案。" >}}
+![同一批受访者：左边是已经落地的日常用法，右边是本该配套的治理机制——采纳跑在了规范前面，而强制标注是目前唯一获得多数支持的折中方案。](/images/posts/cncf/1473-the-state-of-ai-in-cncf-projects-a-first-look-at-the-data/01-gap.svg)
 
 ### 社区情绪与代码评审
 

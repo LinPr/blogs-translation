@@ -70,8 +70,7 @@ ZeroDivisionError: division by zero
 
 举例来说，解析器用 state 与 regex 规则来识别一条多行消息的起点，然后继续捕获属于同一条消息的后续行。
 
-{{< figure src="/images/posts/cncf/1179-managing-multi-line-logs-with-fluent-bit-and-python/01-state-machine.svg"
-    caption="多行解析的状态机：每读一行先判断是否匹配 start_state，命中则开启新记录，未命中就作为续行拼到上一条记录后面。" >}}
+![多行解析的状态机：每读一行先判断是否匹配 start_state，命中则开启新记录，未命中就作为续行拼到上一条记录后面。](/images/posts/cncf/1179-managing-multi-line-logs-with-fluent-bit-and-python/01-state-machine.svg)
 
 有两种配置多行解析器的方式：
 
@@ -106,8 +105,7 @@ ZeroDivisionError: division by zero
 - 当日志来自文件或容器、性能至关重要、且日志结构在摄入时已确定时，使用 **input 阶段解析**（例如通过 tail）。
 - 当日志以独立记录的形式被摄入（例如通过网络输入）、需要之后再重组，或者你需要在初始处理之后灵活应用解析规则时，使用 **filter 阶段解析**。
 
-{{< figure src="/images/posts/cncf/1179-managing-multi-line-logs-with-fluent-bit-and-python/02-input-vs-filter.svg"
-    caption="两条路线的取舍：input 阶段边读边合并、开销最小；filter 阶段灵活但会引入缓冲等待、顺序约束与死循环风险。" >}}
+![两条路线的取舍：input 阶段边读边合并、开销最小；filter 阶段灵活但会引入缓冲等待、顺序约束与死循环风险。](/images/posts/cncf/1179-managing-multi-line-logs-with-fluent-bit-and-python/02-input-vs-filter.svg)
 
 > 💡 **译注**：为什么 filter 阶段的「必须是第一个 filter」这条约束这么重要？因为 multi-line filter 的工作方式是**把拼接好的记录重新投递到 pipeline 头部**，而不是就地修改。如果它前面还有别的 filter（比如一个 `modify` 改写字段的 filter），那条记录会先被改写一次、拼接后又被改写一次，于是重命名字段、追加标签这类操作会被执行两遍。更隐蔽的是**无限循环**：两个 tag 重叠的 multiline filter 会把对方的输出当成新输入，互相投递，日志量瞬间放大。所以官方给的方案是「一个 filter + 多个 parser」，用 parser 列表覆盖多种格式，而不是堆多个 filter。
 

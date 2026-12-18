@@ -31,7 +31,7 @@
 
 在 etcd v3.5 及更早版本中，尽管 v3store 也已存在，但 v2store 才是成员数据的真相来源。作为我们 [v2store 弃用计划](https://github.com/etcd-io/etcd/issues/12913)的一部分，在 v3.6 中 v3store 成为集群成员数据的真相来源。通过一份 [bug 报告](https://github.com/etcd-io/etcd/issues/20967)，我们发现：在某些较老的集群里，v2store 与 v3store 可能变得不一致。这种不一致在升级后的表现，就是旧的、已移除的「僵尸」集群成员重新出现在集群中。
 
-{{< figure src="/images/posts/kubernetes/690-preventing-etcd-zombies/01-store-source.svg" caption="成员数据真相来源的交接：v3.5 及更早以 v2store 为准，v3.6 改以 v3store 为准；v3.5.26 先做一次同步，把两者分叉的存量修复掉。" >}}
+![成员数据真相来源的交接：v3.5 及更早以 v2store 为准，v3.6 改以 v3store 为准；v3.5.26 先做一次同步，把两者分叉的存量修复掉。](/images/posts/kubernetes/690-preventing-etcd-zombies/01-store-source.svg)
 
 ## 修复与升级路径
 

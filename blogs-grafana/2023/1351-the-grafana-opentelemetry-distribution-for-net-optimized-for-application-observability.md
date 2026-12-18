@@ -21,15 +21,15 @@ OpenTelemetry 项目提供了许多不同组件与插桩，支持不同语言与
 
 ---
 
-在 Grafana Labs，我们[全力投入 OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt)。这就是为什么我们很高兴宣布 Grafana OpenTelemetry Distribution for Java 与 .NET 进入公开预览。虽然它们是我们的第一批 OTel 发行版，但不会是最后一批，因为我们计划扩大投入，确保其他语言也能拥有出色的插桩体验。
+在 Grafana Labs，我们[全力投入 OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt)。这就是为什么我们很高兴宣布 Grafana OpenTelemetry Distribution for Java 与 .NET 进入公开预览。虽然它们是我们的第一批 OTel 发行版，但不会是最后一批，因为我们计划扩大投入，确保其他语言也能拥有出色的插桩体验。
 
 本文聚焦 Grafana OpenTelemetry Distribution for .NET。我们会谈它的收益、我们对上游的承诺，并展示如何立刻上手。开始吧！
 
-*注：如果 Java 是你更偏好的语言，请查看姊妹篇 —— 针对 [Grafana OpenTelemetry Distribution for Java](/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-java-optimized-for-application-observability/?pg=the-grafana-opentelemetry-distribution-for-net-optimized-for-application-observability&plcmt=in-text) 的上手专属指引。*
+*注：如果 Java 是你更偏好的语言，请查看姊妹篇 —— 针对 [Grafana OpenTelemetry Distribution for Java](https://grafana.com/blog/2023/11/16/the-grafana-opentelemetry-distribution-for-java-optimized-for-application-observability/?pg=the-grafana-opentelemetry-distribution-for-net-optimized-for-application-observability&plcmt=in-text) 的上手专属指引。*
 
 ## 为什么要用 Grafana OpenTelemetry 发行版？
 
-我们的 Grafana OpenTelemetry 发行版可用于任何 OpenTelemetry 兼容的数据库，并且针对 [Grafana Cloud Application Observability](/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 做了优化 —— 后者是我们监控应用并把平均修复时间（MTTR）降到最低的方案。它们只需最少的设置与配置，让你非常轻松地从应用发出遥测数据。
+我们的 Grafana OpenTelemetry 发行版可用于任何 OpenTelemetry 兼容的数据库，并且针对 [Grafana Cloud Application Observability](https://grafana.com/products/cloud/application-observability/?pg=blog&plcmt=body-txt) 做了优化 —— 后者是我们监控应用并把平均修复时间（MTTR）降到最低的方案。它们只需最少的设置与配置，让你非常轻松地从应用发出遥测数据。
 
 我们的发行版：
 
@@ -39,7 +39,7 @@ OpenTelemetry 项目提供了许多不同组件与插桩，支持不同语言与
 
 这些能力带来无缝体验，同时也帮助降低成本。此外，我们的每次发布都针对 Grafana Cloud Application Observability 做过测试，以确保每个版本稳定且可预期。
 
-我们让你能快速上手：把遥测数据直接发往 Grafana Cloud，跳过 Grafana Agent 或 OpenTelemetry Collector 的设置。不过在生产使用中，[我们建议运行 Grafana Agent 或 OpenTelemetry Collector](/docs/grafana-cloud/monitor-applications/application-observability/setup/export/?pg=blog&plcmt=body-txt)以获得可靠性。
+我们让你能快速上手：把遥测数据直接发往 Grafana Cloud，跳过 Grafana Agent 或 OpenTelemetry Collector 的设置。不过在生产使用中，[我们建议运行 Grafana Agent 或 OpenTelemetry Collector](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/export/?pg=blog&plcmt=body-txt)以获得可靠性。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -79,7 +79,7 @@ public class Program
 
 给定 zone、instance ID 与 API token，遥测数据可以直接发往 Grafana Cloud，无需 agent 或 collector 参与。按下面的步骤操作并设置环境变量，即可把数据直发 Grafana Cloud。
 
-1. 在 [https://grafana.com/profile/org](/profile/org?pg=the-grafana-opentelemetry-distribution-for-net-optimized-for-application-observability&plcmt=in-text) 的 Grafana 区段中点击 **Details**。
+1. 在 [https://grafana.com/profile/org](https://grafana.com/profile/org?pg=the-grafana-opentelemetry-distribution-for-net-optimized-for-application-observability&plcmt=in-text) 的 Grafana 区段中点击 **Details**。
 2. 把 **Instance ID** 与 **Zone** 的最后一部分复制到下面的命令中（例如从 EU Belgium - gcp europe-west1 - eu - prod-eu-west-0 中取 prod-eu-west-0）。
 3. 在左侧菜单点击 **Security**，然后点击 **API Keys**。
 4. 点击 **Create API Key**（`MetricsPublisher` 角色），把 key 复制到下面的命令中。
@@ -157,7 +157,7 @@ OpenTelemetry 项目为 .NET 用户提供了出色的插桩生态，而我们有
 
 > 💡 **译注**：`UseGrafana()` 所做的「填 resource 属性」并非可有可无的装饰。Application Observability 依靠 `service.name`、`service.namespace`、`deployment.environment` 这些 resource 属性来构建服务清单与依赖图；缺了它们，数据虽能入库，却无法在服务视图中正确归类。这也是发行版相对于「裸用上游 SDK」的主要价值。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的付费方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

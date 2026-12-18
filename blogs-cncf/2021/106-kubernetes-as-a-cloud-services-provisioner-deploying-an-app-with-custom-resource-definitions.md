@@ -55,8 +55,7 @@
 
 下图示意这个例子里「一份 YAML 到真实云资源、再回到 Pod」的闭环：
 
-{{< figure src="/images/posts/cncf/106-kubernetes-as-a-cloud-services-provisioner-deploying-an-app-with-custom-resource-definitions/01-crd-provisioning.svg"
-    caption="kubectl apply 一份 SNSTopic CR，Crossplane 调和出真实 AWS topic，再把 ARN 以 annotation 回注到 Deployment 的环境变量里。" >}}
+![kubectl apply 一份 SNSTopic CR，Crossplane 调和出真实 AWS topic，再把 ARN 以 annotation 回注到 Deployment 的环境变量里。](/images/posts/cncf/106-kubernetes-as-a-cloud-services-provisioner-deploying-an-app-with-custom-resource-definitions/01-crd-provisioning.svg)
 
 > 💡 **译注**：为什么 ARN 非要用 annotation 往回走一趟，而不是让 Crossplane 直接改 Deployment？这是 Kubernetes 控制器的职责边界决定的——每个控制器只写自己拥有的对象。Crossplane 拥有那个 `SNSTopic` 资源，它就只往这个对象上写 `status`/annotation；Deployment 属于用户，由用户（或 Helm、或这里的 `07_deployment_subst.sh`）去读 ARN 再渲染。如果让 Crossplane 直接改你的 Deployment，任何一次 `kubectl apply` 都会和它互相覆盖，声明式就退化成「谁最后写谁赢」。这也是为什么这套脚本里必须有一个 `subst` 步骤——它是把「资源已就绪」这个事实转换成一个新 Deployment 规格的桥。
 
@@ -183,8 +182,7 @@ http://127.0.0.1:61933
 
 下图把这条路线与「Terraform 先行、再注入 ARN」的传统路线并排放：
 
-{{< figure src="/images/posts/cncf/106-kubernetes-as-a-cloud-services-provisioner-deploying-an-app-with-custom-resource-definitions/02-tradeoffs.svg"
-    caption="两条路线的取舍：CRD 纳管把控制面收进集群，代价是 IAM 权限放宽与共享服务减少。" >}}
+![两条路线的取舍：CRD 纳管把控制面收进集群，代价是 IAM 权限放宽与共享服务减少。](/images/posts/cncf/106-kubernetes-as-a-cloud-services-provisioner-deploying-an-app-with-custom-resource-definitions/02-tradeoffs.svg)
 
 还值得一提的是，AWS 正在推出他们自己的一套管理资源的 CRD，但截至本文写作时，它们仍处于 developer preview。
 

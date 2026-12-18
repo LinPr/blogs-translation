@@ -72,7 +72,7 @@
 
 > 💡 **译注**：这里的 Pet Set 在 1.3 正式发布前被改名成 StatefulSet，Ubernetes 则演化为后来的 Federation（联邦）机制；你现在按这两个旧词去搜官方 API 会找不到，原因是改名都发生在 1.2 之后。
 
-Kubernetes 1.2 可从 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](https://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试我们新的 [Hello World 应用](/docs/hellonode/)。
+Kubernetes 1.2 可从 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](https://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试我们新的 [Hello World 应用](https://kubernetes.io/docs/hellonode/)。
 
 ## 联系我们
 

@@ -21,7 +21,7 @@
 
 ---
 
-作为 [Grafana Labs](/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 的一名高级解决方案工程师，我通常很容易找到技术故障的出路。但最近我家的 Wi-Fi 出了些问题，需要做点排查。这次经历彻底改变了我对日志的看法，我想把故事分享出来，希望能让更多人眼前一亮。（我 1 月曾把这个故事的某个版本发在[个人博客](https://labs.lux4rd0.com/blog/)上。）
+作为 [Grafana Labs](https://grafana.com/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 的一名高级解决方案工程师，我通常很容易找到技术故障的出路。但最近我家的 Wi-Fi 出了些问题，需要做点排查。这次经历彻底改变了我对日志的看法，我想把故事分享出来，希望能让更多人眼前一亮。（我 1 月曾把这个故事的某个版本发在[个人博客](https://labs.lux4rd0.com/blog/)上。）
 
 先交代点背景：
 
@@ -35,20 +35,19 @@
 
 ## 于是故事变成了我如何爱上日志。还有 Loki。&lt;3
 
-我第一次接触 [Grafana Loki](/oss/loki/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 是在 Grafana Labs 的[最初几天](https://labs.lux4rd0.com/2020/11/journey-into-grafana/)。当你想在微服务场景下把日志和 [Prometheus](/oss/prometheus/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)、[Kubernetes](https://kubernetes.io/) 一起发现和消费时，Loki 是个绝佳的方案，它提供了很好的文件与应用端点日志聚合系统。
+我第一次接触 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 是在 Grafana Labs 的[最初几天](https://labs.lux4rd0.com/2020/11/journey-into-grafana/)。当你想在微服务场景下把日志和 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)、[Kubernetes](https://kubernetes.io/) 一起发现和消费时，Loki 是个绝佳的方案，它提供了很好的文件与应用端点日志聚合系统。
 
 在我学习 Loki 的一些核心用例时，我并没有立刻意识到它也能用来抓独立的网络日志。但一旦想明白，我立刻就用新部署的 Loki 上手了。
 
-尽管 Loki 的根在 Prometheus 和 Kubernetes，我的目标是搭一个快速起步的独立 syslog 摄取器。Loki 以单二进制方式部署竟然这么容易——无论用命令行还是在 [Docker](/docs/loki/latest/installation/docker/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 里——这意味着我能立刻开始我的项目。部署完 [Promtail](/docs/loki/latest/clients/promtail/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)（它负责把日志摄入 Loki）之后，我感觉只花几分钟就要解开我网络里的谜团了。
+尽管 Loki 的根在 Prometheus 和 Kubernetes，我的目标是搭一个快速起步的独立 syslog 摄取器。Loki 以单二进制方式部署竟然这么容易——无论用命令行还是在 [Docker](https://grafana.com/docs/loki/latest/installation/docker/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 里——这意味着我能立刻开始我的项目。部署完 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)（它负责把日志摄入 Loki）之后，我感觉只花几分钟就要解开我网络里的谜团了。
 
-翻了 [Loki 关于用 Syslog 配置 Promtail 的文档](/docs/loki/latest/clients/promtail/configuration/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text#syslog)后，我意识到 Promtail 本身**只支持 IETF Syslog（RFC5424）**——这也让我发现，我的设备只支持 RFC3164。幸运的是，我也找到了解决 syslog 困境的最佳办法：[syslog-ng](https://www.syslog-ng.com/)。
+翻了 [Loki 关于用 Syslog 配置 Promtail 的文档](https://grafana.com/docs/loki/latest/clients/promtail/configuration/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text#syslog)后，我意识到 Promtail 本身**只支持 IETF Syslog（RFC5424）**——这也让我发现，我的设备只支持 RFC3164。幸运的是，我也找到了解决 syslog 困境的最佳办法：[syslog-ng](https://www.syslog-ng.com/)。
 
 syslog-ng 在我这种情况下的用处在于：它可以被启动起来监听 RFC3164（UDP 端口 514），然后把 RFC5424 转发给 1514 端口上的 Promtail——因为我大多数设备只输出旧式 syslog。只需改几处默认配置，我就能把 syslog-ng 和 Promtail 拉到一起，让它们愉快地互相通信。
 
 下图示意这条接入链路：
 
-{{< figure src="/images/posts/grafana/623-how-i-fell-in-love-with-logs-thanks-to-grafana-loki/01-syslog-pipeline.svg"
-    caption="syslog 接入链路：设备只吐 RFC3164，syslog-ng 在 UDP 514 收下并转成 RFC5424，经 TCP 1514 交给 Promtail，再由它写入 Loki，最后由 Grafana 用 LogQL 查询。" >}}
+![syslog 接入链路：设备只吐 RFC3164，syslog-ng 在 UDP 514 收下并转成 RFC5424，经 TCP 1514 交给 Promtail，再由它写入 Loki，最后由 Grafana 用 LogQL 查询。](/images/posts/grafana/623-how-i-fell-in-love-with-logs-thanks-to-grafana-loki/01-syslog-pipeline.svg)
 
 > 💡 **译注**：为什么 Promtail 不直接兼容 RFC3164？因为这两种格式的差别不只是字段多少，而是**结构**：RFC3164 的报文头既没有严格的字段边界，PRI、时间戳、主机名之间允许随意空格，很多设备厂商还各自加了私有前缀，解析时必须靠启发式猜测；RFC5424 则规定了严格的 ABNF 语法与结构化数据（`[key value]`）段，解析结果可预期。Loki 团队选择只实现后者，是为了让 Syslog receiver 的行为确定、标签抽取可依赖——代价就是像作者这样「设备太老」的场景必须外挂一个转换器。这也解释了为什么 syslog-ng 这种看似多余的一层其实不可省略：它承担的是格式归一化，而不是转发。
 
@@ -106,7 +105,7 @@ scrape_configs:
       target_label: 'host'
 ```
 
-Promtail 里的这段 relabel 会把向 syslog-ng 发送消息的设备的 hostname 取出来，变成 Loki 用来建索引的 `host` 标签。几分钟之内，我所有主机就已经把 syslog 从网络里流进 Loki，并且能在 [Grafana](/oss/grafana/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 里探索了！
+Promtail 里的这段 relabel 会把向 syslog-ng 发送消息的设备的 hostname 取出来，变成 Loki 用来建索引的 `host` 标签。几分钟之内，我所有主机就已经把 syslog 从网络里流进 Loki，并且能在 [Grafana](https://grafana.com/oss/grafana/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 里探索了！
 
 *一张示例面板，展示 Loki 摄取的、由 syslog-ng 转发过来的 syslog。*
 
@@ -114,7 +113,7 @@ Promtail 里的这段 relabel 会把向 syslog-ng 发送消息的设备的 hostn
 
 ## 我梦想中的面板
 
-就在我这一轮网络排查前后，Grafana Labs 的一位首席解决方案工程师 [Ward Bekker](/author/ward/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 给我们团队做了一场关于 [Loki 2.0 发布](/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 的宣讲。他展示了一些新的面板示例，并且毫不迟疑地对我说：「Dave，你看把日志变成指标有多容易。」他成功吸引了我的注意！
+就在我这一轮网络排查前后，Grafana Labs 的一位首席解决方案工程师 [Ward Bekker](https://grafana.com/author/ward/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 给我们团队做了一场关于 [Loki 2.0 发布](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text) 的宣讲。他展示了一些新的面板示例，并且毫不迟疑地对我说：「Dave，你看把日志变成指标有多容易。」他成功吸引了我的注意！
 
 我回到面板搭建的工作上，把（现在已能轻松采集的）所有设备日志接上，用 Loki 刚发布的「logs to metrics」魔法加工了一遍。最终结果就是：按无线接入点分组的、随时间变化的汇总计数！
 
@@ -138,11 +137,11 @@ Promtail 里的这段 relabel 会把向 syslog-ng 发送消息的设备的 hostn
 
 对那些想看幕后细节的人，我为每个主要服务（Grafana、Loki、MinIO、Docker 和主机指标）都附上了预置的性能总览面板。你会在 Loki Syslog AIO – Overview 面板顶部看到通往各「Performance Overview」的下拉链接，也有链接能把你带回起始面板。如果你手边暂时没有 syslog 设备、又想试试这个面板，我还做了一个可选的 syslog 生成器容器。
 
-更多搭建细节与下载，请看我的 [Grafana Loki Syslog AIO GitHub](https://github.com/lux4rd0/grafana-loki-syslog-aio) 仓库。我的 Loki 面板示例也收录在 Grafana 的[社区面板库](/grafana/dashboards/13766?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)里。
+更多搭建细节与下载，请看我的 [Grafana Loki Syslog AIO GitHub](https://github.com/lux4rd0/grafana-loki-syslog-aio) 仓库。我的 Loki 面板示例也收录在 Grafana 的[社区面板库](https://grafana.com/grafana/dashboards/13766?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)里。
 
 如果你想知道 Loki 到底帮我查出我家实验室服务器掉连接的原因没有，答案是：查出来了！它们与 **DHCP 重试过高**以及**最小数据速率控制上过于激进的设置**有关。谢谢 Loki！
 
-*要想最省事地开始用 Grafana、Prometheus、Loki 和 Tempo 做链路追踪，就用 Grafana Cloud，我们[最近新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)。如果你还没在用 Grafana Cloud，[今天就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
+*要想最省事地开始用 Grafana、Prometheus、Loki 和 Tempo 做链路追踪，就用 Grafana Cloud，我们[最近新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-i-fell-in-love-with-logs-thanks-to-grafana-loki&plcmt=in-text)。如果你还没在用 Grafana Cloud，[今天就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
 
 ---
 

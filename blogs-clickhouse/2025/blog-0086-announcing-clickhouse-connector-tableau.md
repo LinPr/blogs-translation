@@ -37,7 +37,7 @@ ClickHouse 终于有了官方 Tableau 连接器，这意味着 BI 团队不必�
 ![0_tableau.png](https://clickhouse.com/uploads/0_tableau_8a9390e69e.png)
 _我们在 Tableau Desktop 里的示例工作表_
 
-{{< figure src="/images/posts/clickhouse/blog-0086-announcing-clickhouse-connector-tableau/01-flow.svg" caption="四段链路：Tableau Desktop 负责拖拽与渲染，Connector 只是 Tableau Exchange 上的适配层，真正把 SQL 打到 ClickHouse 的是 JDBC Driver——所以漏了 jar，连接就建不起来。" >}}
+![四段链路：Tableau Desktop 负责拖拽与渲染，Connector 只是 Tableau Exchange 上的适配层，真正把 SQL 打到 ClickHouse 的是 JDBC Driver——所以漏了 jar，连接就建不起来。](/images/posts/clickhouse/blog-0086-announcing-clickhouse-connector-tableau/01-flow.svg)
 
 ### 在 Tableau 官方测试中拿到 98% 兼容性得分
 
@@ -109,7 +109,7 @@ Tableau Connector 在内部使用我们的 JDBC Driver 来建立并维持 Tablea
 
 ### 在 Tableau Desktop 里添加连接器
 
-现在我们已经：在 ClickHouse Cloud 里建好服务、把房产数据集加载成一张表、[装好 Tableau Desktop](https://www.tableau.com/en-gb/products/desktop/download) 并把 [ClickHouse JDBC Driver](/blog/announcing-clickhouse-connector-tableau#prepare-your-environment) 放到了正确位置——可以开始装连接器了。
+现在我们已经：在 ClickHouse Cloud 里建好服务、把房产数据集加载成一张表、[装好 Tableau Desktop](https://www.tableau.com/en-gb/products/desktop/download) 并把 [ClickHouse JDBC Driver](https://clickhouse.com/blog/announcing-clickhouse-connector-tableau#prepare-your-environment) 放到了正确位置——可以开始装连接器了。
 
 在 Connect 页面，点击「To a Server」下面的「More」，搜索「ClickHouse」。
 

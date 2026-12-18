@@ -21,13 +21,13 @@
 
 ---
 
-当出现[基数爆炸（cardinality explosion）](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud&plcmt=in-text)时，它会带来一系列问题：来得突然、全是噪声，还可能推高成本或造成系统性能退化。
+当出现[基数爆炸（cardinality explosion）](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud&plcmt=in-text)时，它会带来一系列问题：来得突然、全是噪声，还可能推高成本或造成系统性能退化。
 
-过去一年里，我们改进了[时间序列存储系统](/blog/2021/02/10/how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7.4/?pg=how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud&plcmt=in-text)，因此在正常使用下，高基数已经不再是问题。但作为可观测性平台的运维者，你手上应该有一套工具来帮助保护这套基础设施。
+过去一年里，我们改进了[时间序列存储系统](https://grafana.com/blog/2021/02/10/how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7.4/?pg=how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud&plcmt=in-text)，因此在正常使用下，高基数已经不再是问题。但作为可观测性平台的运维者，你手上应该有一套工具来帮助保护这套基础设施。
 
-这就是 Grafana Labs 做出**基数管理 dashboard** 的原因：一组 3 块 dashboard，帮助 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用户（Pro 与 Advanced）跟踪其 metrics 基数。
+这就是 Grafana Labs 做出**基数管理 dashboard** 的原因：一组 3 块 dashboard，帮助 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用户（Pro 与 Advanced）跟踪其 metrics 基数。
 
-我们的[基数管理 dashboard](/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)让你能从一个宽泛的视角切入，再逐步收窄到更有针对性的视图。这套 dashboard 的思路是先看 overview，再下钻到具体指标或标签的详细信息。这个工具共有三块 dashboard：
+我们的[基数管理 dashboard](https://grafana.com/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)让你能从一个宽泛的视角切入，再逐步收窄到更有针对性的视图。这套 dashboard 的思路是先看 overview，再下钻到具体指标或标签的详细信息。这个工具共有三块 dashboard：
 
 - Overview dashboard（总览）
 - Metrics dashboard（指标）
@@ -47,7 +47,7 @@ Overview dashboard 展示所选单个数据源在 metrics 与 labels 两个维�
 
 从标签的角度看，减少每个标签的取值数量可能值得考虑。举个例子，假设你有一个返回各种 [HTTP 状态码](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)的 Web 服务，状态码大约有 50 个。虽然你多半永远遇不到全部，但你甚至可能不需要知道完整细节，可以针对具体用例只存状态码的类别，这样取值就降到 5 个。或者你只存自己关心的 6 个最常见具体状态码，其余统一归到一个取值为 `other` 的标签里。
 
-想进一步减少每个标签的取值、或者干脆去掉整个标签，还有一个更好的办法：把这类数据作为日志存进 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)。这样你就能彻底去掉该标签甚至整条指标来降低基数，同时仍能把信息与其他指标关联起来，并把信息聚合起来做出包含完整信息的指标 dashboard，成本却划算得多。
+想进一步减少每个标签的取值、或者干脆去掉整个标签，还有一个更好的办法：把这类数据作为日志存进 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)。这样你就能彻底去掉该标签甚至整条指标来降低基数，同时仍能把信息与其他指标关联起来，并把信息聚合起来做出包含完整信息的指标 dashboard，成本却划算得多。
 
 > 💡 **译注**：为什么「减少某个标签的取值」和「把细节搬进日志」是两种不同性质的降基数？因为 series 数量是按**标签组合的全集**计算的：一次 `10×10×10` 的取值收敛到 `5×10×10`，省的是这一条指标的乘法因子，其它指标不受影响；而迁到 Loki 是把这类高基数维度整个从指标模型里移出去，代价是它与指标之间不再共享同一套标签索引，跨信号的关联需要靠 trace ID 或时间窗口另做。所以顺序上应先收敛取值（成本最低、语义不丢），再考虑删除，最后才把细节搬去日志。
 
@@ -59,8 +59,7 @@ Overview dashboard 展示所选单个数据源在 metrics 与 labels 两个维�
 
 下图是这套决策的流程：
 
-{{< figure src="/images/posts/grafana/866-how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/01-cardinality-drilldown.svg"
-    caption="从 Overview 进入后，指标与标签两条下钻路径分别回答「这条指标占多少 series」和「这个标签的取值分布如何」，最终都收敛到保留、删除、减少取值三种处置。" >}}
+![从 Overview 进入后，指标与标签两条下钻路径分别回答「这条指标占多少 series」和「这个标签的取值分布如何」，最终都收敛到保留、删除、减少取值三种处置。](/images/posts/grafana/866-how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/01-cardinality-drilldown.svg)
 
 ## Metrics dashboard
 
@@ -94,7 +93,7 @@ Labels dashboard 尤其适合用来查看最常见或最重要的标签值。它
 
 希望 Grafana 新的基数 dashboard 对你有用。我们也期待听到你的反馈：你是怎么用它们的、觉得它们还能怎么改进，才更能帮你把基数控制住。
 
-*如果你还没用上 Grafana Cloud——开始做可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户席位、长期保留，以及高级团队协作功能。*
+*如果你还没用上 Grafana Cloud——开始做可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户席位、长期保留，以及高级团队协作功能。*
 
 ## 总结
 

@@ -51,7 +51,7 @@ WINGFUZZ 的数据库 fuzzing 引擎能生成**语义正确的 SQL 序列**，�
 
 序列导向 fuzzing 的更多技术细节可参见 ["Sequence-Oriented DBMS Fuzzing" 研究论文](http://wingtecher.com/themes/WingTecherResearch/assets/papers/LEGO_ICDE2023.pdf)。
 
-{{< figure src="/images/posts/clickhouse/blog-0493-fuzzing-wingfuzz/01-flow.svg" caption="WINGFUZZ 的两条循环互为供给：元数据图保证重排后的语句仍然语义合法，覆盖率反馈则把「有意义的类型对」沉淀下来，喂给下一轮的序列生成。" >}}
+![WINGFUZZ 的两条循环互为供给：元数据图保证重排后的语句仍然语义合法，覆盖率反馈则把「有意义的类型对」沉淀下来，喂给下一轮的序列生成。](/images/posts/clickhouse/blog-0493-fuzzing-wingfuzz/01-flow.svg)
 
 > 💡 **译注**：为什么「元数据图」这一步是必需的？随机重排 SQL 语句的顺序，绝大部分时候会立刻产生一堆语义错误——`INSERT` 跑到 `CREATE TABLE` 前面，`SELECT` 引用还没建出来的列。这类错误对 fuzzing 毫无价值：它们走的是数据库最外层、最成熟的报错路径，覆盖不到新代码。所以必须有一个廉价的结构告诉引擎「这条语句依赖了哪些表和列、创建了哪些新对象」，重排之后据此把引用重新指向仍然存在的对象。ClickHouse 自己的 AST fuzzer 之所以不需要这一步，是因为它不重排语句、只改单条语句内部的表达式——两者的取舍正好互补。
 

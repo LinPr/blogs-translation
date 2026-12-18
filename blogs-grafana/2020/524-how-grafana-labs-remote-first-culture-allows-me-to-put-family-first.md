@@ -20,7 +20,7 @@
 
 ---
 
-我平时写的都是开源技术、[Loki](/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text) 和 [Grafana](/blog/2020/07/21/loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)。但今天我想聊点不一样的。我想聊聊工作与生活，以及我认为工作应该如何补充你的生活，而不是与之争夺。
+我平时写的都是开源技术、[Loki](https://grafana.com/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text) 和 [Grafana](https://grafana.com/blog/2020/07/21/loki-tutorial-how-to-send-logs-from-eks-with-promtail-to-get-full-visibility-in-grafana/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)。但今天我想聊点不一样的。我想聊聊工作与生活，以及我认为工作应该如何补充你的生活，而不是与之争夺。
 
 我来自乡下——法国一个离马赛不远的小城。为了追逐做软件工程的梦想，我 19 岁刚过就离开了父母家，满心急切，还有一种自由的感觉。
 
@@ -30,11 +30,11 @@
 
 我永远记得出发那天，母亲心碎的样子。蒙特利尔很棒，但我当时没意识到，在离家那么远的地方养孩子有多难；而且我们还是在每周工作 40 小时、外加通勤的情况下做这件事。
 
-我热爱开源，也以为在家工作能让我有更多时间给家人。这些因素让我在 2019 年[加入了 Grafana Labs](/about/careers/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)，天哪，变化真大。说实话，在家工作不适合所有人。但对我来说，不只是效率更高了；得益于 Grafana Labs 的一条核心价值观——"We believe in work + life, not work vs. life"——我还能去参加儿子的足球课。
+我热爱开源，也以为在家工作能让我有更多时间给家人。这些因素让我在 2019 年[加入了 Grafana Labs](https://grafana.com/about/careers/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)，天哪，变化真大。说实话，在家工作不适合所有人。但对我来说，不只是效率更高了；得益于 Grafana Labs 的一条核心价值观——"We believe in work + life, not work vs. life"——我还能去参加儿子的足球课。
 
 日子变好了——然后 COVID-19 来了。我即将在一个陌生国家、一场大流行病之中迎来第二个孩子。大多数人的本能是待在家里和家人一起隔离，除非这个「家人」住在约 4000 英里之外。我们感到孤独，也第一次意识到大家庭有多珍贵。
 
-因为 Grafana Labs 是 [remote-first](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)（这和 [remote-friendly](/blog/2020/06/29/grafana-labs-secrets-to-building-and-supporting-a-happy-team/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text) 不是一回事），我一直知道「回家」这个选项就在那里，于是我们选了它。这场疫情大概改变了很多人对未来的看法。而我的看法已经牢牢扎根在法国的家人身边。
+因为 Grafana Labs 是 [remote-first](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text)（这和 [remote-friendly](https://grafana.com/blog/2020/06/29/grafana-labs-secrets-to-building-and-supporting-a-happy-team/?pg=how-grafana-labs-remote-first-culture-allows-me-to-put-family-first&plcmt=in-text) 不是一回事），我一直知道「回家」这个选项就在那里，于是我们选了它。这场疫情大概改变了很多人对未来的看法。而我的看法已经牢牢扎根在法国的家人身边。
 
 > 💡 **译注**：这里之所以强调 remote-first 与 remote-friendly 的区别，是因为它决定了「搬家」这件事的成本落在谁身上。remote-friendly 是允许远程，但流程仍围绕办公室设计——会议、决策、晋升机会都有一个隐含的地理半径，人一旦离开那个半径，参与度就会自己往下掉；remote-first 则把远程当作默认，异地是设计前提，于是文档、异步沟通、跨时区协作都成了流程的必需品。差别最终体现在一个很实际的问题上：你想搬回四千英里外，是提交一个申请等待批准，还是只需要改一下时区设置。作者能「随时回家」，靠的不是同情，而是前者本来就不需要批准。
 

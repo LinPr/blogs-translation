@@ -47,7 +47,7 @@
 
 ### 我们怎么知道出了事故？
 
-处理事故的第一步，是知道有东西坏了。问题可以直接人工上报（例如通过支持团队、团队成员，或客户本人），也可以通过[可观测性方案](/products/cloud/incident/?pg=blog&plcmt=body-txt)自动发现。无论你用哪种上报方式，首要任务都是建立一套系统，让它尽可能早地告诉你出了状况。
+处理事故的第一步，是知道有东西坏了。问题可以直接人工上报（例如通过支持团队、团队成员，或客户本人），也可以通过[可观测性方案](https://grafana.com/products/cloud/incident/?pg=blog&plcmt=body-txt)自动发现。无论你用哪种上报方式，首要任务都是建立一套系统，让它尽可能早地告诉你出了状况。
 
 告警系统可以配置成观察特定的指标、日志或其他指示器，并在某个指示器违反规则时派发告警。
 
@@ -61,7 +61,7 @@
 
 #### 人工上报
 
-遗憾的是，告警系统永远抓不住所有可能出错的事。这时知道如何手工创建事故就很有用。手工创建事故的另一个用例是需要保密处理的安全事故。许多[事故响应与管理（IRM）方案](/products/cloud/irm/?pg=blog&plcmt=body-txt)都提供与消息工具的集成，简化上报与创建事故的过程。
+遗憾的是，告警系统永远抓不住所有可能出错的事。这时知道如何手工创建事故就很有用。手工创建事故的另一个用例是需要保密处理的安全事故。许多[事故响应与管理（IRM）方案](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)都提供与消息工具的集成，简化上报与创建事故的过程。
 
 手工上报事故时，务必提供足够的信息，并让自己可以接受后续追问。
 
@@ -200,7 +200,7 @@
 
 ## 如何处理事故？
 
-现在你知道何时、如何宣告事故了，我们再来仔细看一套示例框架 —— 涵盖处理事故期间的不同角色与职责。下面这些规则基于我们内部的 IRM 手册，也是我们用来支撑 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的那一套。虽然它们适用于一般情况，但务必结合你的组织语境通盘思考，并按需修改。
+现在你知道何时、如何宣告事故了，我们再来仔细看一套示例框架 —— 涵盖处理事故期间的不同角色与职责。下面这些规则基于我们内部的 IRM 手册，也是我们用来支撑 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的那一套。虽然它们适用于一般情况，但务必结合你的组织语境通盘思考，并按需修改。
 
 ### 谁做什么？
 
@@ -254,15 +254,15 @@ PIR 的用途是内部教育，也可以作为未来事故的参考。如果你�
 
 ## 还有什么？
 
-虽然这篇文章应该能帮你在搭建 on-call 或 IRM 流程时提出正确的问题，但可能性是无穷的。也许你想[把 on-call 轮班当作代码来管理](/blog/2022/08/29/get-started-with-grafana-oncall-and-terraform/?pg=blog&plcmt=body-txt)，探索 [ChatOps](/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-slack/?pg=blog&plcmt=body-txt)，或者把创建出的事故接到状态页上。
+虽然这篇文章应该能帮你在搭建 on-call 或 IRM 流程时提出正确的问题，但可能性是无穷的。也许你想[把 on-call 轮班当作代码来管理](https://grafana.com/blog/2022/08/29/get-started-with-grafana-oncall-and-terraform/?pg=blog&plcmt=body-txt)，探索 [ChatOps](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-slack/?pg=blog&plcmt=body-txt)，或者把创建出的事故接到状态页上。
 
 无论你的旅程走向哪里：留意什么才是对你自己、你的团队以及你的组织最有利的，你就会走在找到适合你的工具与方法的正确道路上。
 
 ### 用 Grafana IRM 简化事故响应
 
-一套扎实的事故响应流程对团队来说是必不可少的指引，但你不必独自完成文档里列出的所有事情。[Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt)提供了一系列旨在简化与便利事故响应及 on-call 管理的功能，包括触发事故、自动化告警路由与升级链、简化 on-call 排班等。
+一套扎实的事故响应流程对团队来说是必不可少的指引，但你不必独自完成文档里列出的所有事情。[Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)提供了一系列旨在简化与便利事故响应及 on-call 管理的功能，包括触发事故、自动化告警路由与升级链、简化 on-call 排班等。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -30,8 +30,7 @@
 
 这十项在实际评估中的性质并不相同：一部分写进 PoC 的验收条件就能当场判定，另一部分只有在试用期甚至真实故障里才会暴露。下面的分组说的是「什么时候才能验证」，与原文的顺序无关：
 
-{{< figure src="/images/posts/cncf/750-a-checklist-to-choose-a-monitoring-system/01-checklist-split.svg"
-    caption="十项清单按可验证时机分成两类：左侧可在签约前用 PoC 与文档判定，右侧只能靠试用期和故障演练暴露，所以合同条款与退出机制要先谈好。" >}}
+![十项清单按可验证时机分成两类：左侧可在签约前用 PoC 与文档判定，右侧只能靠试用期和故障演练暴露，所以合同条款与退出机制要先谈好。](/images/posts/cncf/750-a-checklist-to-choose-a-monitoring-system/01-checklist-split.svg)
 
 ### 可扩展性 —— 高基数
 

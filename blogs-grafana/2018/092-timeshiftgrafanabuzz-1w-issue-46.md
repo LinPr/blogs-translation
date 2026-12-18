@@ -23,7 +23,7 @@
 
 这一天终于来了：GDPR 正式生效！这些新政策旨在让企业对用户数据的收集方式与用途更透明。就我个人而言，我只是高兴地看到「我们已更新隐私政策」这类邮件对收件箱的连番轰炸总算接近尾声。
 
-Grafana Labs 也不例外，我们建议你读一读我们的[隐私政策](/terms?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)。
+Grafana Labs 也不例外，我们建议你读一读我们的[隐私政策](https://grafana.com/terms?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)。
 
 #### 最新稳定版本：Grafana 5.1.3
 
@@ -33,7 +33,7 @@ Grafana Labs 也不例外，我们建议你读一读我们的[隐私政策](/ter
 
 #### 博客圈精选
 
-[**［视频］面向所有人的监控**](/blog/2018/05/23/monitoring-for-everyone/?utm_source=blog&utm_campaign=timeshift_46&pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)：Grafana 核心团队的 Carl Bergquist 最近在瑞典马尔默的大型开发者大会 Øredev 上做了分享。这场演讲覆盖监控与可观测性的基础，回答了三个问题：什么是监控？我能采集哪些类型的数据？为什么我要关心？
+[**［视频］面向所有人的监控**](https://grafana.com/blog/2018/05/23/monitoring-for-everyone/?utm_source=blog&utm_campaign=timeshift_46&pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)：Grafana 核心团队的 Carl Bergquist 最近在瑞典马尔默的大型开发者大会 Øredev 上做了分享。这场演讲覆盖监控与可观测性的基础，回答了三个问题：什么是监控？我能采集哪些类型的数据？为什么我要关心？
 
 [**用 Prometheus 与 Grafana 监控 MySQL 和 MongoDB —— PMM**](https://computingforgeeks.com/monitoring-mysql-and-mongodb-with-prometheus-and-grafana-pmm/)：Josphat 的监控指南系列最新一篇讲如何在 Linux 上安装 Percona Monitoring and Management（PMM），用它采集并可视化 MySQL 与 MongoDB 的数据。该系列的其他主题还包括[用 Grafana 与 Telegraf 监控 Linux 系统](https://computingforgeeks.com/monitor-linux-system-with-grafana-and-telegraf/)和[用 Prometheus 与 Grafana 监控 Ceph 集群](https://computingforgeeks.com/monitoring-ceph-cluster-with-prometheus-and-grafana/)。
 
@@ -41,7 +41,7 @@ Grafana Labs 也不例外，我们建议你读一读我们的[隐私政策](/ter
 
 [**用树莓派上的 Grafana 记录身体数据**](https://www.spech.de/2018/05/koerpermasse-mit-grafana-auf-dem-raspberry-pi/)：Sabastian 有一台 FitPi（健身树莓派），用来追踪他的训练、体重、BMI 等数据。他决定升级之前的 dashboard，把 FitPi 这套监控栈接进 Grafana。这篇文章记录了他的整个过程。
 
-[**用 Prometheus 与 Grafana 监控 ForgeRock Identity Platform 6.0**](https://xennial-bytes.blogspot.co.uk/2018/05/all-products-within-forgerock-identity.html)：客户身份管理公司 ForgeRock 发布了 ForgeRock Identity Platform 6.0，原生支持 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text) 与 Grafana。这篇文章详细讲解了新的 Overview dashboard。
+[**用 Prometheus 与 Grafana 监控 ForgeRock Identity Platform 6.0**](https://xennial-bytes.blogspot.co.uk/2018/05/all-products-within-forgerock-identity.html)：客户身份管理公司 ForgeRock 发布了 ForgeRock Identity Platform 6.0，原生支持 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text) 与 Grafana。这篇文章详细讲解了新的 Overview dashboard。
 
 [**Grafana —— 一款用于分析与监控的开源软件**](https://www.tecmint.com/install-grafana-analytics-in-centos-ubuntu-debian/)：Aaron 写了一篇 8 步教程，讲如何在 Linux 上安装 Grafana，从安装一路带到配置第一个数据源。
 
@@ -53,7 +53,7 @@ Grafana Labs 也不例外，我们建议你读一读我们的[隐私政策](/ter
 
 #### Grafana 插件
 
-每周我们都会介绍 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text) 上新增和更新的插件。保持插件更新很重要，因为作者在不断提交 bug 修复和新特性。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键更新即可。
+每周我们都会介绍 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text) 上新增和更新的插件。保持插件更新很重要，因为作者在不断提交 bug 修复和新特性。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键更新即可。
 
 **新插件**
 
@@ -133,7 +133,7 @@ Jacob Lisi：Kubernetes 长什么样？用 Grafana 做性能监控与可视化 �
 
 你希望在这里看到什么内容？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_46&pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_46&pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_46&pg=timeshiftgrafanabuzz-1w-issue-46&plcmt=in-text)。
 
 ## 总结
 

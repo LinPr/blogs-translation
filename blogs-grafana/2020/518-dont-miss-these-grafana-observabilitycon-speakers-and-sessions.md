@@ -22,11 +22,11 @@
 
 *（原文此处是一张 ObservabilityCON 的活动主视觉图。）*
 
-上个月我们宣布了 [Grafana ObservabilityCON](/about/events/observabilitycon/2020/)——一场线上活动，把 Grafana 社区聚到一起，用四天时间做发布和可观测性主题演讲。从那以后，Grafana Labs 团队一直在为许多令人兴奋的新产品和新功能做最后打磨，我们已经等不及要讲给你听。社区也很忙，踊跃响应了我们「来分享你自己的可观测性故事」的号召，作为客座讲者参与。
+上个月我们宣布了 [Grafana ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/)——一场线上活动，把 Grafana 社区聚到一起，用四天时间做发布和可观测性主题演讲。从那以后，Grafana Labs 团队一直在为许多令人兴奋的新产品和新功能做最后打磨，我们已经等不及要讲给你听。社区也很忙，踊跃响应了我们「来分享你自己的可观测性故事」的号召，作为客座讲者参与。
 
-今天，我们很自豪地[公布这份阵容强大的讲者名单](/about/events/observabilitycon/2020/)，他们来自世界各地，我们相信这些议题会给你启发。别错过向 Red Hat、Financial Times、LogMeIn、Redis Labs 等组织的可观测性专家取经的机会。无论你感兴趣的是超越简单的监控、continuous profiling 入门、采用分布式追踪、扩展 Prometheus、在 Grafana 里分析日志，甚至在 Minecraft 里做网络监控——我们都准备了适合各种技能水平的多场演讲。
+今天，我们很自豪地[公布这份阵容强大的讲者名单](https://grafana.com/about/events/observabilitycon/2020/)，他们来自世界各地，我们相信这些议题会给你启发。别错过向 Red Hat、Financial Times、LogMeIn、Redis Labs 等组织的可观测性专家取经的机会。无论你感兴趣的是超越简单的监控、continuous profiling 入门、采用分布式追踪、扩展 Prometheus、在 Grafana 里分析日志，甚至在 Minecraft 里做网络监控——我们都准备了适合各种技能水平的多场演讲。
 
-[查看 Grafana ObservabilityCON 的完整议程并在这里注册](/about/events/observabilitycon/2020/)，10 月 26–29 日一起来。我们现场见！
+[查看 Grafana ObservabilityCON 的完整议程并在这里注册](https://grafana.com/about/events/observabilitycon/2020/)，10 月 26–29 日一起来。我们现场见！
 
 > 💡 **译注**：为什么一场「纯议程公告」值得单独发一条？因为 2020 年 10 月正是 Grafana Labs 从「仪表盘工具」转向「全栈可观测性平台」的节点——Observe 大会的产品发布（Grafana Tempo、Grafana 7.3 等）需要先把人聚起来。公告里把「continuous profiling」「分布式追踪」「日志分析」「Minecraft 网络监控」并排列出，本身就是一次产品地图的暗示：这些方向对应的正是 Mimir/Tempo/Loki 三条产品线。读这类公告时，议题清单比嘉宾名单更有信息量。
 

@@ -22,7 +22,7 @@
 
 ---
 
-我们很高兴宣布 [ClickHouse Cloud 在 Azure 上正式 GA](/blog/clickhouse-cloud-is-now-generally-available-on-microsoft-azure)。
+我们很高兴宣布 [ClickHouse Cloud 在 Azure 上正式 GA](https://clickhouse.com/blog/clickhouse-cloud-is-now-generally-available-on-microsoft-azure)。
 
 本文会详细讨论我们如何构建这项新服务，包括遇到的挑战以及我们如何解决它们。
 
@@ -132,7 +132,7 @@ _截至 Kubernetes v1.30，适用以下限制：_
 
 如有必要，我们随时可以在一个区域内再部署一个新 cell，并在该 cell 中创建新的 ClickHouse Cloud 服务。这个过程对终端客户是不可见的。
 
-{{< figure src="/images/posts/clickhouse/blog-0239-clickhouse-cloud-launched-microsoft-launched/01-layers.svg" caption="租户落位的四层结构：tenant 管身份、订阅池把配额上限乘以 X、cell 把区域切成互不依赖的故障域、客户集群独占一个 Resource Group 完成隔离——每一层都是被上一层的硬约束逼出来的。" >}}
+![租户落位的四层结构：tenant 管身份、订阅池把配额上限乘以 X、cell 把区域切成互不依赖的故障域、客户集群独占一个 Resource Group 完成隔离——每一层都是被上一层的硬约束逼出来的。](/images/posts/clickhouse/blog-0239-clickhouse-cloud-launched-microsoft-launched/01-layers.svg)
 
 > 💡 **译注**：为什么绕了一圈最后落到「cell + DNS 路由」而不是别的方案？因为公有云的配额是硬上限，而配额几乎都挂在「账号/订阅/VNET/集群」这几个维度上，单靠软件层的调度无法突破。cell 的做法是把配额单位从「一个区域一个大集群」改成「一个区域 N 个独立小环境」，每加一个 cell 就线性地把可服务的集群数、IP 数、节点数抬高一档；同时把「客户连到哪个 cell」这件事下沉到 DNS 解析，应用侧不需要知道分片逻辑。这也解释了为什么文中反复强调「对终端客户不可见」——分片必须对客户透明，否则每加一个 cell 都要改一次客户配置。
 

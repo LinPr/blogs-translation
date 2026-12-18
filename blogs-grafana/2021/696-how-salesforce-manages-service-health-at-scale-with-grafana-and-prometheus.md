@@ -23,9 +23,9 @@
 
 云软件公司 Salesforce 是全球排名第一的客户关系管理平台（CRM）。它通过一个整合平台，帮助企业把市场、销售、商务、服务和 IT 团队连接起来。
 
-在 [GrafanaCONline 2021 的一场演讲](/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)中，来自 Salesforce 的团队介绍了他们如何用 Grafana 的 dashboard、Prometheus 和插件来可视化并管理整体服务健康与告警，同时在全公司范围内驱动产品可用性洞察。「我们借助 Grafana Labs 的云原生方案来管理低延迟告警，并支撑自动修复与自动扩缩容，」产品管理高级总监 Frances Zhao-Perez 说。
+在 [GrafanaCONline 2021 的一场演讲](https://grafana.com/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)中，来自 Salesforce 的团队介绍了他们如何用 Grafana 的 dashboard、Prometheus 和插件来可视化并管理整体服务健康与告警，同时在全公司范围内驱动产品可用性洞察。「我们借助 Grafana Labs 的云原生方案来管理低延迟告警，并支撑自动修复与自动扩缩容，」产品管理高级总监 Frances Zhao-Perez 说。
 
-这场分享从 Salesforce 的技术栈讲起，其中既有 Grafana OSS，也有 [Grafana Enterprise](/products/enterprise/grafana/?=blog&pg=how-salesforce-manages-service-health-at-scale-with-grafana-and-prometheus&plcmt=in-text)。首先，Salesforce 首席软件工程师 Pavan Rangavajhala 讲的是公司如何用 Grafana 得到实时的服务健康洞察。他重点介绍了他们依赖的自定义 Grafana 面板，以及用到的若干特性——比如 repeat rows、分页、自定义弹窗——如何用来构造动态且复杂的 dashboard。
+这场分享从 Salesforce 的技术栈讲起，其中既有 Grafana OSS，也有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?=blog&pg=how-salesforce-manages-service-health-at-scale-with-grafana-and-prometheus&plcmt=in-text)。首先，Salesforce 首席软件工程师 Pavan Rangavajhala 讲的是公司如何用 Grafana 得到实时的服务健康洞察。他重点介绍了他们依赖的自定义 Grafana 面板，以及用到的若干特性——比如 repeat rows、分页、自定义弹窗——如何用来构造动态且复杂的 dashboard。
 
 接着，首席软件工程师 Sanjana Chandrashekar 概述了 Salesforce 高度分布式的云原生架构，这套架构需要「一个能提供近实时反馈的可靠告警系统」，她说。为满足这一需求，他们采用了 hyperlocal observability（HLO）——一套把 Prometheus、Grafana 和 Alertmanager 打包在一起的开源云原生可观测性后端工具集。它与 Salesforce 自研的时序监控平台 Argus 配合工作，构成一套完整的低延迟、高可用告警方案。
 
@@ -47,11 +47,11 @@ Salesforce 能观测到的数据包括系统高利用率、每台服务器的 CP
 
 「这种快速的根因分析让我们能主动发现客户侧的问题，」他说。「细节足够充分时，客户就能快速处理，我们内部团队也能及时修复。」
 
-{{< figure src="/images/posts/grafana/696-how-salesforce-manages-service-health-at-scale-with-grafana-and-prometheus/01-alerting-flow.svg" caption="Salesforce 的服务健康链路：HLO 把 Prometheus、Grafana、Alertmanager 打包成近实时的告警底座，告警再流向自动修复/扩缩容与人工根因分析两条路径。" >}}
+![Salesforce 的服务健康链路：HLO 把 Prometheus、Grafana、Alertmanager 打包成近实时的告警底座，告警再流向自动修复/扩缩容与人工根因分析两条路径。](/images/posts/grafana/696-how-salesforce-manages-service-health-at-scale-with-grafana-and-prometheus/01-alerting-flow.svg)
 
 HLO 的定位很具体：它不是为了取代公司级的中心化监控，而是把 Prometheus、Grafana、Alertmanager 压到离业务足够近的地方，让告警延迟足够低；Argus 则承担时序数据的长期平台职责。两者叠加，才既有近实时的响应，又不至于让每个团队各自重复搭一套。
 
-*想了解更多 Salesforce 如何使用 Grafana——包括团队日常用来排查问题、保障 Commerce Cloud 客户体验的那几块面板的确切样子——可以* *[观看完整演讲视频](/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的全部场次现已可按需回看。*
+*想了解更多 Salesforce 如何使用 Grafana——包括团队日常用来排查问题、保障 Commerce Cloud 客户体验的那几块面板的确切样子——可以* *[观看完整演讲视频](https://grafana.com/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的全部场次现已可按需回看。*
 
 ---
 

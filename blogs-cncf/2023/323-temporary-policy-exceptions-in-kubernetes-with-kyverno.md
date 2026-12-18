@@ -41,8 +41,7 @@ Policy Exception 是一个新的 alpha 级特性，你需要在 Kyverno 1.9 运�
 
 下图示意这条链路上四个角色的先后关系：
 
-{{< figure src="/images/posts/cncf/323-temporary-policy-exceptions-in-kubernetes-with-kyverno/01-exception-lifecycle.svg"
-    caption="例外从创建到回收的全过程：generate 规则在 PolicyException 落地时生成一条只匹配它的 ClusterCleanupPolicy，cleanup 控制器按 cron 到期删除，策略随之恢复。" >}}
+![例外从创建到回收的全过程：generate 规则在 PolicyException 落地时生成一条只匹配它的 ClusterCleanupPolicy，cleanup 控制器按 cron 到期删除，策略随之恢复。](/images/posts/cncf/323-temporary-policy-exceptions-in-kubernetes-with-kyverno/01-exception-lifecycle.svg)
 
 首先我们需要给 Kyverno 追加一些权限，让它既能创建清理策略、又能删除 Policy Exception。由于 Kyverno 使用 ClusterRole 聚合（aggregation），这个过程简单高效，不需要修改任何现成的 ClusterRole。
 

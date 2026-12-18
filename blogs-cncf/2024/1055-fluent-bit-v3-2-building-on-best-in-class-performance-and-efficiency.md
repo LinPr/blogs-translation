@@ -85,8 +85,7 @@ Fluent Bit 3.2 包含两类新信号：**blob** 与 **eBPF**。Fluent Bit 传统
 
 下图示意 v3.2 的管道结构：
 
-{{< figure src="/images/posts/cncf/1055-fluent-bit-v3-2-building-on-best-in-class-performance-and-efficiency/01-v32-pipeline.svg"
-    caption="Fluent Bit v3.2 的 pipeline：输入端新增 eBPF 与 blob 两类来源，处理端新增 OTel Envelope 与 Content Modifier，输出端可发往 OTel 后端或 Azure Blob 这类对象存储。" >}}
+![Fluent Bit v3.2 的 pipeline：输入端新增 eBPF 与 blob 两类来源，处理端新增 OTel Envelope 与 Content Modifier，输出端可发往 OTel 后端或 Azure Blob 这类对象存储。](/images/posts/cncf/1055-fluent-bit-v3-2-building-on-best-in-class-performance-and-efficiency/01-v32-pipeline.svg)
 
 ### 4. 通过新的 OTel 与 YAML 能力构建可互操作的生态
 

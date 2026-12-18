@@ -17,11 +17,11 @@
 
 ## 导读
 
-这一季度我们投入了大量精力改进两件事：用户如何理解并控制他们为 [VictoriaMetrics Cloud](/products/cloud/) 付出的费用，以及在控制台里操作这些功能时的动线体验——我们在多个区块与功能上做了大幅 UX 改进。其中最重要的一块 工作是**透明的 credits 报告**，让预付费客户可以完整看到余额、消耗与到期情况。与此同时，我们交付了**导航改进**， 包括新的可折叠侧边栏、移动端体验的第一步，以及控制台若干部分的风格统一。我们还有一些更安静但同样重要的更新： SOC 2 工作已完成、正在等待评估，我们的秘密项目很快就要进入 beta（这不只是留个免费悬念，而是想让你知道我们 在幕后相当努力）。（全文分 4 个小节展开。）
+这一季度我们投入了大量精力改进两件事：用户如何理解并控制他们为 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 付出的费用，以及在控制台里操作这些功能时的动线体验——我们在多个区块与功能上做了大幅 UX 改进。其中最重要的一块 工作是**透明的 credits 报告**，让预付费客户可以完整看到余额、消耗与到期情况。与此同时，我们交付了**导航改进**， 包括新的可折叠侧边栏、移动端体验的第一步，以及控制台若干部分的风格统一。我们还有一些更安静但同样重要的更新： SOC 2 工作已完成、正在等待评估，我们的秘密项目很快就要进入 beta（这不只是留个免费悬念，而是想让你知道我们 在幕后相当努力）。（全文分 4 个小节展开。）
 
 ---
 
-这一季度我们投入了大量精力改进两件事：用户如何理解并控制他们为 [VictoriaMetrics Cloud](/products/cloud/)
+这一季度我们投入了大量精力改进两件事：用户如何理解并控制他们为 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)
 付出的费用，以及在控制台里操作这些功能时的动线体验——我们在多个区块与功能上做了大幅 UX 改进。其中最重要的一块
 工作是**透明的 credits 报告**，让预付费客户可以完整看到余额、消耗与到期情况。与此同时，我们交付了**导航改进**，
 包括新的可折叠侧边栏、移动端体验的第一步，以及控制台若干部分的风格统一。我们还有一些更安静但同样重要的更新：
@@ -39,7 +39,7 @@ Let's go!
 它带来采购流程繁重的团队早已习惯的预付费预算模型，但同时具备我们认为它应得的透明度。
 
 如前所述，credits 可以来自几个地方：协商的年度合同、试用，或 SLA 违约赔付。如果你想要带预付费 credits 的
-年度承诺，[联系我们](/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q2-2026-whats-new&utm_content=credits-contact-sales)，
+年度承诺，[联系我们](https://victoriametrics.com/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q2-2026-whats-new&utm_content=credits-contact-sales)，
 我们的销售团队会为你安排。
 
 一旦 credits 在你的组织上激活，扣费会优先从 credits 里扣。只有在 credits 用尽或不可用时，计费才会回落到你选择的
@@ -181,7 +181,7 @@ VictoriaMetrics 与 VictoriaLogs 的账户的歧义。对那些把所有部署�
 在部署的 `Overview` 页面展示 CPU、RAM 与 Storage。
 
 下一步改动是让 `Monitoring` 页面展示与我们团队观察开源部署时所用的那套非常接近的内容（参见这篇 old-but-gold
-[文章](/blog/victoriametrics-monitoring/)及相关资源）。
+[文章](https://victoriametrics.com/blog/victoriametrics-monitoring/)及相关资源）。
 
 我们知道有些人更喜欢纯 SaaS、只用多少付多少的模型，而我们基于「避免成本超支」的理念目前不提供这种模式。为了
 帮助用户选择，我们提供了[基准数据](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/victoriametrics-tiers/#victoriametrics-cloud-capacity-tiers)，
@@ -204,12 +204,12 @@ VictoriaMetrics 与 VictoriaLogs 的账户的歧义。对那些把所有部署�
 [注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp?utm_source=blog&utm_medium=blog_post&utm_campaign=q2-2026-whats-new&utm_content=closing-free-trial)，
 首月免费，无需信用卡！
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [billing](/blog/tags/billing/)
-- [roadmap](/blog/tags/roadmap/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [billing](https://victoriametrics.com/blog/tags/billing/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
 
 ---
 

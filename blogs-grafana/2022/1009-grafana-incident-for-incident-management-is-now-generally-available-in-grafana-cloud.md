@@ -20,15 +20,15 @@
 
 ---
 
-我们非常高兴地宣布，Grafana Incident 现已正式（generally available）向所有 Grafana Cloud 用户开放，包括我们相当大方的免费套餐。（你现在就可以[注册一个免费的 Grafana Cloud 账号](/get/?pg=blog&plcmt=body-txt)。）
+我们非常高兴地宣布，Grafana Incident 现已正式（generally available）向所有 Grafana Cloud 用户开放，包括我们相当大方的免费套餐。（你现在就可以[注册一个免费的 Grafana Cloud 账号](https://grafana.com/get/?pg=blog&plcmt=body-txt)。）
 
-[Grafana Incident](/products/incident/?pg=blog&plcmt=body-txt) 的目标是让事件管理更轻松，它通过自动化那些行政性的杂事来降低 MTTR（mean time to repair，平均修复时间），从而让团队可以专注于真正把眼前的问题修好。今年 2 月，我们最初以 [preview 形式推出了 Grafana Incident](/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=blog&plcmt=body-txt)。得益于 preview 用户给出的宝贵反馈，我们现在可以把 Grafana Incident 提供给 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的所有用户了——Grafana Cloud 是我们完全托管的可观测性平台。Incident 随 Grafana Cloud 一起提供，不额外收费，并且带来了一批已经在组织内部产生实际影响的新功能与增强功能。
+[Grafana Incident](https://grafana.com/products/incident/?pg=blog&plcmt=body-txt) 的目标是让事件管理更轻松，它通过自动化那些行政性的杂事来降低 MTTR（mean time to repair，平均修复时间），从而让团队可以专注于真正把眼前的问题修好。今年 2 月，我们最初以 [preview 形式推出了 Grafana Incident](https://grafana.com/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=blog&plcmt=body-txt)。得益于 preview 用户给出的宝贵反馈，我们现在可以把 Grafana Incident 提供给 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的所有用户了——Grafana Cloud 是我们完全托管的可观测性平台。Incident 随 Grafana Cloud 一起提供，不额外收费，并且带来了一批已经在组织内部产生实际影响的新功能与增强功能。
 
-「对我们来说最大的收益是那些小细节，比如 Slack 集成、自动生成 Google Docs 模板、StatusPage 集成等等。所有这些小东西叠加起来，就是一个极其好用且连贯的事件响应工具。」[Clearco](https://clear.co) 的软件工程师 Bruno Da Silva 这样说道，他的团队正在用 [Grafana OnCall](/products/oncall/?pg=blog&plcmt=body-txt) 和 Grafana Incident 替换 PagerDuty。「你们这波是真的打出了本垒打。我们对 Incident 的未来非常期待！」
+「对我们来说最大的收益是那些小细节，比如 Slack 集成、自动生成 Google Docs 模板、StatusPage 集成等等。所有这些小东西叠加起来，就是一个极其好用且连贯的事件响应工具。」[Clearco](https://clear.co) 的软件工程师 Bruno Da Silva 这样说道，他的团队正在用 [Grafana OnCall](https://grafana.com/products/oncall/?pg=blog&plcmt=body-txt) 和 Grafana Incident 替换 PagerDuty。「你们这波是真的打出了本垒打。我们对 Incident 的未来非常期待！」
 
 本文会先看看 Grafana Incident 到底在解决什么问题，然后深入介绍你从今天起就能用上的全部 Incident 功能，帮团队在出问题时少踩坑。
 
-上手之前，也建议先翻一下 [Grafana Incident 文档](/docs/grafana-cloud/incident/?pg=blog&plcmt=body-txt)。
+上手之前，也建议先翻一下 [Grafana Incident 文档](https://grafana.com/docs/grafana-cloud/incident/?pg=blog&plcmt=body-txt)。
 
 ## Grafana Incident 是什么？
 
@@ -66,7 +66,7 @@ Chatbot 提供了一个管理事件用的命令行界面。它同时还会留意
 
 ![贴进聊天的链接会自动成为事件的上下文](https://a-us.storyblok.com/f/1022730/ae3b676f7d/grafana-incident-attach-context.png)
 
-不管是 GitHub issue 和 pull request、JIRA 工单、Grafana 仪表盘还是外部链接，你都可以被动地（不用刻意录入）把「正在发生什么」的图景拼起来。更多关于 [Grafana Incident 可用集成](/docs/grafana-cloud/incident/integrations/?pg=blog&plcmt=body-txt)的信息，见我们的文档。
+不管是 GitHub issue 和 pull request、JIRA 工单、Grafana 仪表盘还是外部链接，你都可以被动地（不用刻意录入）把「正在发生什么」的图景拼起来。更多关于 [Grafana Incident 可用集成](https://grafana.com/docs/grafana-cloud/incident/integrations/?pg=blog&plcmt=body-txt)的信息，见我们的文档。
 
 ### Suggestbot
 
@@ -98,7 +98,7 @@ Grafana Labs 内部做事件复盘时，会用一个叫 **Present** 的工具，
 
 如果你已经是 Grafana Cloud 用户，直接去左侧竖向侧边栏里找 Grafana Incident 的图标就行。需要一位 Grafana Cloud Admin 来启用这个应用。如果你用 Slack，建议立刻把它配上，这样 chatbot 可以带你走一遍这个工具的交互式导览。
 
-还不是 Grafana Cloud 用户？你可以[注册一个免费账号](/auth/sign-up/create-user?plcmt=grafana-incident-blog&pg=grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud)，今天就能用上 Incident。除了永久免费套餐，Grafana Cloud 也提供[覆盖各种使用场景的付费方案](/pricing/?pg=blog&plcmt=body-txt)。
+还不是 Grafana Cloud 用户？你可以[注册一个免费账号](https://grafana.com/auth/sign-up/create-user?plcmt=grafana-incident-blog&pg=grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud)，今天就能用上 Incident。除了永久免费套餐，Grafana Cloud 也提供[覆盖各种使用场景的付费方案](https://grafana.com/pricing/?pg=blog&plcmt=body-txt)。
 
 我们非常希望听到你的反馈，所以请到 GitHub 上的 [Grafana Incident 社区仓库](https://github.com/grafana/incident-community)报告问题、参与讨论，或者加入 [Grafana Labs Community Slack](https://grafana.slack.com/archives/C03AB19M5FB) 的 #grafana-incident 频道。
 

@@ -20,7 +20,7 @@
 
 ---
 
-我们期待在 [Grafana ObservabilityCON](/about/events/observabilitycon/2020/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)（10 月 26–29 日）期间，把可观测性从业者聚到一起，安排一系列技术演讲，并发布令人兴奋的新产品。为了办好这场首次专门聚焦可观测性的活动，幕后工作量不小（也很有趣！）。但日程里还缺一样东西：你。
+我们期待在 [Grafana ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)（10 月 26–29 日）期间，把可观测性从业者聚到一起，安排一系列技术演讲，并发布令人兴奋的新产品。为了办好这场首次专门聚焦可观测性的活动，幕后工作量不小（也很有趣！）。但日程里还缺一样东西：你。
 
 没错，我们为社区成员预留了一些特别的演讲机会，用来分享你们的可观测性策略、项目，以及最爱的开源工具。我们的 [CFP 现已开放](https://grafana-labs.typeform.com/to/TstB3AOo#src=blog-post)，截止 9 月 22 日；我们的目标是凑出一组无论听众处在可观测性旅程哪个阶段都能受益的演讲。
 
@@ -44,7 +44,7 @@
 
 ### 分布式追踪
 
-自从我们的内部追踪专家 Joe Elliot 持续产出精彩的追踪[博客](/author/joe/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)和[网络研讨会](/go/webinar/introduction-to-distributed-tracing/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)以来，分布式追踪引起了大量关注，也收到了很多问题！但凭什么让 Joe 独占风头？如果你最近上线了 Zipkin 或 Jaeger，想分享一路上的经验，Grafana ObservabilityCON 是绝佳的舞台——特别是 [Grafana 7+ 现在已内置把这两个工具作为数据源的支持](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text#tracing)。
+自从我们的内部追踪专家 Joe Elliot 持续产出精彩的追踪[博客](https://grafana.com/author/joe/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)和[网络研讨会](https://grafana.com/go/webinar/introduction-to-distributed-tracing/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text)以来，分布式追踪引起了大量关注，也收到了很多问题！但凭什么让 Joe 独占风头？如果你最近上线了 Zipkin 或 Jaeger，想分享一路上的经验，Grafana ObservabilityCON 是绝佳的舞台——特别是 [Grafana 7+ 现在已内置把这两个工具作为数据源的支持](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=observabilitycon-is-coming-what-will-you-talk-about&plcmt=in-text#tracing)。
 
 ### 迁移故事
 
@@ -62,7 +62,7 @@
 
 ## 有演讲想法？
 
-务必在 9 月 22 日 23:59 PT 前[在此提交申请](https://grafana-labs.typeform.com/to/TstB3AOo#src=blog-post)。如果还没做，[现在就注册参会](/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)！
+务必在 9 月 22 日 23:59 PT 前[在此提交申请](https://grafana-labs.typeform.com/to/TstB3AOo#src=blog-post)。如果还没做，[现在就注册参会](https://grafana.com/about/events/observabilitycon/2020/?pg=blog&plcmt=body-txt)！
 
 *特别感谢我们的社区成员、来自 Redis Labs 的 Mikhail Volkov 启发了这篇文章！*
 

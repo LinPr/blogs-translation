@@ -66,7 +66,7 @@ Grafana Image Renderer 依赖 Chromium，也就是 Chrome、Brave 和 Edge 背�
 
 如果你在本地运行 Grafana Image Renderer，需要做几件事才能用上这些更新：
 
-- 如果你把 Grafana Image Renderer 当作插件使用，需要迁移到服务部署方式。[我们的安装指南](/docs/grafana/latest/setup-grafana/image-rendering/?pg=blog&plcmt=body-txt/#installation)有详细说明。
+- 如果你把 Grafana Image Renderer 当作插件使用，需要迁移到服务部署方式。[我们的安装指南](https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/?pg=blog&plcmt=body-txt/#installation)有详细说明。
 - 整个配置方案都变了，所以如果你用的是 `:latest` 标签，请换成固定标签。我们保留了 `AUTH_TOKEN` 环境变量，以便在配置切换到新选项之前，`:latest` 用户仍能正常工作。
 
 ## 收尾

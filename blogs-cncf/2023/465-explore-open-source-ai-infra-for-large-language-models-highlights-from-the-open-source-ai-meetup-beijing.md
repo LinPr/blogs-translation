@@ -67,8 +67,7 @@ FATE-LLM（FATE Federated Large Language Model）允许参与方用各自私有�
 - 多个客户端可以通过 FATE 内置的预训练模型支持做横向联邦学习，用私有数据完成大模型的规模化微调；
 - 一次协同训练可支持 30 个以上参与方。
 
-{{< figure src="/images/posts/cncf/465-explore-open-source-ai-infra-for-large-language-models-highlights-from-the-open-source-ai-meetup-beijing/01-federated.svg"
-    caption="集中式微调与联邦微调的差别：后者让原始数据留在参与方本地，只把模型参数或梯度送出去，因此能进入受监管行业。" >}}
+![集中式微调与联邦微调的差别：后者让原始数据留在参与方本地，只把模型参数或梯度送出去，因此能进入受监管行业。](/images/posts/cncf/465-explore-open-source-ai-infra-for-large-language-models-highlights-from-the-open-source-ai-meetup-beijing/01-federated.svg)
 
 ### Li Chen —— 向量数据库：大模型的长期记忆
 

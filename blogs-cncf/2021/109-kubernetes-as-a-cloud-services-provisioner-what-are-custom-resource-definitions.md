@@ -35,8 +35,7 @@
 
 从这个定义可以看出，CRD 是 Kubernetes 为可扩展性提供的一种机制。
 
-{{< figure src="/images/posts/cncf/109-kubernetes-as-a-cloud-services-provisioner-what-are-custom-resource-definitions/01-crd-flow.svg"
-    caption="CRD 本身只是类型定义：API Server 负责持久化自定义资源对象，真正调用云 API 创建资源的是 watch 该对象的控制器。" >}}
+![CRD 本身只是类型定义：API Server 负责持久化自定义资源对象，真正调用云 API 创建资源的是 watch 该对象的控制器。](/images/posts/cncf/109-kubernetes-as-a-cloud-services-provisioner-what-are-custom-resource-definitions/01-crd-flow.svg)
 
 ## **Custom Resource Definition 的实现者**
 

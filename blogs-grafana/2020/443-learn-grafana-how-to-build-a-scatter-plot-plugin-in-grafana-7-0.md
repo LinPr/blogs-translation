@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana 7.0](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 有很多很棒的东西，但我最喜欢的功能之一是基于 React 的新插件平台。它带来了一组新的 API 和一套设计系统，帮你构建自己的插件。整个流程比以往更简单、更快速。
+[Grafana 7.0](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 有很多很棒的东西，但我最喜欢的功能之一是基于 React 的新插件平台。它带来了一组新的 API 和一套设计系统，帮你构建自己的插件。整个流程比以往更简单、更快速。
 
 这篇文章里，我会演示如何创建一个用于可视化散点图的面板插件。
 
@@ -31,7 +31,7 @@
 
 学完这篇教程，你会做出一个散点图，大致是这个样子。
 
-**注意：** 本文假定你具备 [ReactJS](https://reactjs.org/docs/getting-started.html#learn-react) 与 [TypeScript](https://www.typescriptlang.org/)（或 JavaScript）的基础知识。我也建议你在动手做自己的插件之前，先完成 [Build a panel plugin](/tutorials/build-a-panel-plugin?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 教程。
+**注意：** 本文假定你具备 [ReactJS](https://reactjs.org/docs/getting-started.html#learn-react) 与 [TypeScript](https://www.typescriptlang.org/)（或 JavaScript）的基础知识。我也建议你在动手做自己的插件之前，先完成 [Build a panel plugin](https://grafana.com/tutorials/build-a-panel-plugin?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 教程。
 
 软件要求：
 
@@ -57,7 +57,7 @@ yarn install
 yarn dev
 ```
 
-接下来，你需要告诉 Grafana 去哪里找你的插件。如果你机器上已经装了 Grafana，可以在 Grafana 配置文件里设置[插件目录的路径](/docs/grafana/latest/installation/configuration/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text#plugins)。不过这个例子我们用 Docker。
+接下来，你需要告诉 Grafana 去哪里找你的插件。如果你机器上已经装了 Grafana，可以在 Grafana 配置文件里设置[插件目录的路径](https://grafana.com/docs/grafana/latest/installation/configuration/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text#plugins)。不过这个例子我们用 Docker。
 
 1. 用 Docker 启动 Grafana，把包含你插件的目录挂载到容器内的 `/var/lib/grafana/plugin`：
 
@@ -65,7 +65,7 @@ yarn dev
 docker run -d -p 3000:3000 -v YOUR_PLUGIN_DIRECTORY:/var/lib/grafana/plugins --name=grafana grafana/grafana:7.0.0
 ```
 
-2. 浏览 <http://localhost:3000>，登录，新建一个 dashboard。步骤与 [Getting started](/docs/grafana/latest/getting-started/getting-started/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 里的类似。
+2. 浏览 <http://localhost:3000>，登录，新建一个 dashboard。步骤与 [Getting started](https://grafana.com/docs/grafana/latest/getting-started/getting-started/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 里的类似。
 3. 添加一个新面板，在 **Visualizations** 列表里选择 scatterplot 插件。
 
 这个起步插件立刻就把插件开发的环境给你配好了，你可以直接开始画散点图。
@@ -242,7 +242,7 @@ const yScale = d3.scaleLinear().domain([0, 100]).range([chartHeight, 0]);
 
 下图把这几层的关系画清楚：
 
-{{< figure src="/images/posts/grafana/443-learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0/01-svg-coordinates.svg" caption="三层结构：外层 SVG 是整块画布，内层 g 用 translate 让出 margin 后成为绘图区，点和两条轴都挂在内层坐标系里；y 轴靠 range 反转方向。" >}}
+![三层结构：外层 SVG 是整块画布，内层 g 用 translate 让出 margin 后成为绘图区，点和两条轴都挂在内层坐标系里；y 轴靠 range 反转方向。](/images/posts/grafana/443-learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0/01-svg-coordinates.svg)
 
 就这样，你现在已经构建出一个使用 D3.js 和 SVG 为 Grafana 生成散点图可视化的面板插件。
 
@@ -256,7 +256,7 @@ const yScale = d3.scaleLinear().domain([0, 100]).range([chartHeight, 0]);
 
 在此期间，可以看看本文这个散点图插件的[源码](https://github.com/grafana/grafana-plugin-examples/blob/65cbd2e3f7b9223454911d52075c1ad5852a9317/scatterplot/src/ScatterPanel.tsx#L10-L58)。
 
-如果你已经掌握了 [构建面板插件](/tutorials/build-a-panel-plugin?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 的教程，可以去 [Build a plugin](/docs/grafana/latest/developers/plugins/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 页面看我们更进阶的插件开发指南。
+如果你已经掌握了 [构建面板插件](https://grafana.com/tutorials/build-a-panel-plugin?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 的教程，可以去 [Build a plugin](https://grafana.com/docs/grafana/latest/developers/plugins/?pg=learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7-0&plcmt=in-text) 页面看我们更进阶的插件开发指南。
 
 ---
 

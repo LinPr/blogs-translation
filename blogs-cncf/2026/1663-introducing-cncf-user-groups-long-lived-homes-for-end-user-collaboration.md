@@ -57,8 +57,7 @@ User Group 是这个计划的主要组织单元。它与某个行业垂直、某
 
 社区组是整个 CNCF 共享的上车点。一个 TCG 最终落在哪里，取决于它的焦点。由终端用户驱动的领域（例如某个行业垂直）走向 TAB，成为 User Group；以项目为中心的领域走向技术监督委员会（TOC），可以成为技术咨询组（TAG）。治理文档建议 TCG 的 organizer 尽早与 TOC 和 TAB 的 chair 沟通，好让组落在正确的位置。
 
-{{< figure src="/images/posts/cncf/1663-introducing-cncf-user-groups-long-lived-homes-for-end-user-collaboration/01-one-ramp-two-destinations.svg"
-    caption="一条入口、两个去向：Community Group 是共同上车点，终端用户驱动的领域走 TAB 变成 User Group，项目驱动的领域走 TOC 变成 TAG，两条路径的晋级门槛形状相同。" >}}
+![一条入口、两个去向：Community Group 是共同上车点，终端用户驱动的领域走 TAB 变成 User Group，项目驱动的领域走 TOC 变成 TAG，两条路径的晋级门槛形状相同。](/images/posts/cncf/1663-introducing-cncf-user-groups-long-lived-homes-for-end-user-collaboration/01-one-ramp-two-destinations.svg)
 
 TAG 路径与 User Group 路径形状相同。一个申请成为 TAG 的 TCG 必须已完成大量举措、覆盖当前已定义组之间的缺口、有与母组协作的书面记录，并获得 TOC 批准。随后该组起草 charter，由 TOC 投票，投票通过后 TAG 成立。来源：[Tech Group Governance](https://contribute.cncf.io/community/governance/tech-group-governance/#technical-community-groups)。
 

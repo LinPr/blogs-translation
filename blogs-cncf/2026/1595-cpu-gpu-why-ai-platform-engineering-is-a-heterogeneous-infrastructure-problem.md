@@ -67,8 +67,7 @@ CPU → 数据 → 加速器 → 应用
 
 把基础设施遥测与应用遥测关联起来，更容易定位时间花在了哪里、哪个资源在限制性能。目标并不是让每个资源的利用率都保持在 100%，而是理解这些资源是否足够高效地协同工作，以满足负载的性能要求。
 
-{{< figure src="/images/posts/cncf/1595-cpu-gpu-why-ai-platform-engineering-is-a-heterogeneous-infrastructure-problem/01-pipeline.svg"
-    caption="推理流水线的资源分布：GPU 只是链路中的一段，真正决定吞吐的常常是阶段之间的交接点，因此观测对象应是整条路径而不是单块加速器。" >}}
+![推理流水线的资源分布：GPU 只是链路中的一段，真正决定吞吐的常常是阶段之间的交接点，因此观测对象应是整条路径而不是单块加速器。](/images/posts/cncf/1595-cpu-gpu-why-ai-platform-engineering-is-a-heterogeneous-infrastructure-problem/01-pipeline.svg)
 
 ## 为整个系统而设计
 

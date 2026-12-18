@@ -21,7 +21,7 @@
 
 ---
 
-距离 [Loki 1.0 GA 发布](/blog/2019/11/20/loki-reaches-ga-with-v1.0.0-release/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)差不多一年了。这段时间里我们看到了采用率的明显上扬：Grofers、Paytm Insider 这样的企业，在 Grafana 的托管服务上和自建环境里都在用 Loki。这一年里，我们通过[并行化](/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)和[查询优化](/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)在性能上取得了很大进展。在[上一个版本 1.6.0](/blog/2020/08/13/loki-1.6.0-released-metric-query-performance-up-to-10x-faster-push-logs-from-any-client-to-promtail-query-language-and-logcli-enhancements-and-more/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text) 中，我们继续为提升性能重构代码，同时给查询语言加了几个小特性，比如二元运算。
+距离 [Loki 1.0 GA 发布](https://grafana.com/blog/2019/11/20/loki-reaches-ga-with-v1.0.0-release/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)差不多一年了。这段时间里我们看到了采用率的明显上扬：Grofers、Paytm Insider 这样的企业，在 Grafana 的托管服务上和自建环境里都在用 Loki。这一年里，我们通过[并行化](https://grafana.com/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)和[查询优化](https://grafana.com/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)在性能上取得了很大进展。在[上一个版本 1.6.0](https://grafana.com/blog/2020/08/13/loki-1.6.0-released-metric-query-performance-up-to-10x-faster-push-logs-from-any-client-to-promtail-query-language-and-logcli-enhancements-and-more/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text) 中，我们继续为提升性能重构代码，同时给查询语言加了几个小特性，比如二元运算。
 
 Loki 小索引带来的运维收益是巨大的。任何用过 Loki 的人都会很快意识到它带来的优势。但是，这个对 Loki 性能至关重要的小索引与小标签集，也限制了查询能做什么，而我们不喜欢限制。
 
@@ -103,11 +103,11 @@ Loki 2.0 带来了强大得多的过滤能力。在已有过滤表达式的基�
 
 最后一个例子里还出现了另一个东西：`duration(duration)`。这是在告诉 Loki 把 `duration` 标签的值按 Golang duration 解析（带时间单位，比如 *ms* 或 *s*）。对更多类型的支持（例如 kb 和 mb）很快就会到来。
 
-{{< figure src="/images/posts/grafana/533-loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/01-query-pipeline.svg" caption="LogQL 2.0 的处理阶段：索引里仍只有少量标签，parser 在查询时把正文解析成标签，filter/format 在标签上筛选与重写，最后 unwrap 把字段变成样本交给聚合函数。" >}}
+![LogQL 2.0 的处理阶段：索引里仍只有少量标签，parser 在查询时把正文解析成标签，filter/format 在标签上筛选与重写，最后 unwrap 把字段变成样本交给聚合函数。](/images/posts/grafana/533-loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/01-query-pipeline.svg)
 
 ## 从任意查询生成告警
 
-这些新查询特性非常令人兴奋，尤其是与 Loki 2.0 的另一个重大改进结合时：直接把 Loki 里的日志生成告警，并发送给 [Prometheus](/oss/prometheus/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text) Alertmanager。
+这些新查询特性非常令人兴奋，尤其是与 Loki 2.0 的另一个重大改进结合时：直接把 Loki 里的日志生成告警，并发送给 [Prometheus](https://grafana.com/oss/prometheus/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text) Alertmanager。
 
 以前，要用 Loki 做告警，你得把 Loki 配成一个 Prometheus 数据源，再让 Grafana 用它来生成 Grafana 告警。在 Loki 2.0 中，我们集成了一个分布式的规则评估引擎，你可以用熟悉的 Prometheus 规则语法写任意 Loki 2.0 查询来生成告警语句。告警随后发给开箱即用的 Prometheus Alertmanager，生成和发送告警变得非常容易。
 
@@ -117,25 +117,25 @@ Loki 2.0 带来了强大得多的过滤能力。在已有过滤表达式的基�
 
 Loki 2.0 最后一条真正令人兴奋的消息是：`boltdb-shipper` 索引类型摘掉了 *experimental* 标记。
 
-在 [Loki v1.5.0 中，我们引入了一个新的索引选项 boltdb-shipper](/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。这个新索引让你只用一个对象存储（S3、GCS、Filesystem 等）就能跑 Loki；你不再需要单独搭一套专用索引库（DynamoDB、Bigtable、Cassandra 等），也不再需要承担随之而来的额外成本！在 2.0 里，它已经是生产可用的了。在 Grafana Labs 内部，我们眼下就在把集群往这个方向迁移——或者说，正在敲着键盘迁。
+在 [Loki v1.5.0 中，我们引入了一个新的索引选项 boltdb-shipper](https://grafana.com/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。这个新索引让你只用一个对象存储（S3、GCS、Filesystem 等）就能跑 Loki；你不再需要单独搭一套专用索引库（DynamoDB、Bigtable、Cassandra 等），也不再需要承担随之而来的额外成本！在 2.0 里，它已经是生产可用的了。在 Grafana Labs 内部，我们眼下就在把集群往这个方向迁移——或者说，正在敲着键盘迁。
 
-{{< figure src="/images/posts/grafana/533-loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/02-single-store.svg" caption="存储拓扑的变化：1.x 的 chunk 与 index 分居两套系统，boltdb-shipper 把索引也写成对象存储里的 boltdb 文件，于是「一个桶」就是 Loki 的全部状态。" >}}
+![存储拓扑的变化：1.x 的 chunk 与 index 分居两套系统，boltdb-shipper 把索引也写成对象存储里的 boltdb 文件，于是「一个桶」就是 Loki 的全部状态。](/images/posts/grafana/533-loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/02-single-store.svg)
 
 ## 更多信息
 
-今天请收看我们的 ObservabilityCON 场次[用日志与 Grafana 做可观测性](/go/observabilitycon/2020/observability-with-logs-grafana/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。最后会有现场 Q&A！
+今天请收看我们的 ObservabilityCON 场次[用日志与 Grafana 做可观测性](https://grafana.com/go/observabilitycon/2020/observability-with-logs-grafana/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。最后会有现场 Q&A！
 
-不想自己运维 Loki，或者只是想试试这些新东西？[注册 Grafana Cloud 的 30 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=loki-2-0)。开箱你就会得到一个接好 Grafana 的 Loki 实例，以及一个带全新告警规则 UI 的 Alertmanager——几分钟内就能开始写入日志、生成告警。
+不想自己运维 Loki，或者只是想试试这些新东西？[注册 Grafana Cloud 的 30 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=loki-2-0)。开箱你就会得到一个接好 Grafana 的 Loki 实例，以及一个带全新告警规则 UI 的 Alertmanager——几分钟内就能开始写入日志、生成告警。
 
 前往[发布页面](https://github.com/grafana/loki/releases/tag/v2.0.0)开始使用。
 
-升级 Loki 集群需要注意什么，完整细节见[升级指南](/docs/loki/latest/upgrading/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text#200)。这里面有几处你应当留意的地方！
+升级 Loki 集群需要注意什么，完整细节见[升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text#200)。这里面有几处你应当留意的地方！
 
 可以看 Ward Bekker 这段很棒的视频，进一步探索和解释 2.0 的新特性。
 
-查看新的 [LogQL 文档](/docs/loki/latest/logql/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。
+查看新的 [LogQL 文档](https://grafana.com/docs/loki/latest/logql/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)。
 
-了解 [Single Store Loki（boltdb-shipper）](/docs/loki/latest/operations/storage/boltdb-shipper/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)的更多内容。
+了解 [Single Store Loki（boltdb-shipper）](https://grafana.com/docs/loki/latest/operations/storage/boltdb-shipper/?pg=loki-2-0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki&plcmt=in-text)的更多内容。
 
 ---
 

@@ -20,7 +20,7 @@
 
 ---
 
-随着开源监控系统 [Prometheus](/oss/prometheus/?pg=how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day&plcmt=in-text) 不断成长，以多租户、可水平扩展的方式扩展它的容量、并具备处理无限量长期存储的能力，也成了刚需。
+随着开源监控系统 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day&plcmt=in-text) 不断成长，以多租户、可水平扩展的方式扩展它的容量、并具备处理无限量长期存储的能力，也成了刚需。
 
 于是在 2016 年，Julius Volz 和 Tom Wilkie（现在在 Grafana Labs）发起了 Project Frankenstein，这个项目最终改名为 [Cortex](https://github.com/cortexproject/cortex)。
 
@@ -54,9 +54,9 @@ Project Frankenstein 启动时试图达成三件事：把 Prometheus 做成服�
 
 为了避免这点，每个样本被复制三份。每个样本被送到三个不同的 ingester——始终是同样的三个——然后刷出三个 chunk。“如果 chunk 里的数据相同，chunk ID 就会相同，所以最终你只存一份而不是三份。”
 
-> 💡 **译注**：chunk ID 是内容寻址的——它由 chunk 的标签集合与内容算出，而不是分配一个自增序号。所以三个副本刷出的是三个字节相同、ID 相同的 chunk，存储层可以用 ID 直接去重，复制的代价只体现在写入带宽和 ingester 的内存上，不体现在最终存储容量上。这个设计后来被 Loki 复用（见 [Loki 1.3.0 发布公告](/blog/loki-1-3-0-released/)里把写入量从 2.9 倍降到 1.5 倍的那处改动）。
+> 💡 **译注**：chunk ID 是内容寻址的——它由 chunk 的标签集合与内容算出，而不是分配一个自增序号。所以三个副本刷出的是三个字节相同、ID 相同的 chunk，存储层可以用 ID 直接去重，复制的代价只体现在写入带宽和 ingester 的内存上，不体现在最终存储容量上。这个设计后来被 Loki 复用（见 [Loki 1.3.0 发布公告](https://grafana.com/blog/loki-1-3-0-released/)里把写入量从 2.9 倍降到 1.5 倍的那处改动）。
 
-{{< figure src="/images/posts/grafana/329-how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/01-write-path.svg" caption="Cortex 写入路径：distributor 按 series 哈希选定 ingester，同一 series 的样本始终落到同一节点（因此复制因子固定为 3 台），攒满一个 chunk 后压缩刷盘；因为 chunk ID 由内容算出，三副本最终只占用一份存储空间。" >}}
+![Cortex 写入路径：distributor 按 series 哈希选定 ingester，同一 series 的样本始终落到同一节点（因此复制因子固定为 3 台），攒满一个 chunk 后压缩刷盘；因为 chunk ID 由内容算出，三副本最终只占用一份存储空间。](/images/posts/grafana/329-how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/01-write-path.svg)
 
 ## 梳理 schema
 
@@ -100,7 +100,7 @@ chunk ID 可能略有差异，但 labels 是一样的——它们被再写一遍
 
 对一个 30 天的查询并行跑 30 个子查询，终于把速度提了上来——也让客户满意了，无论他们的数据量多大。
 
-{{< figure src="/images/posts/grafana/329-how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/02-query-path.svg" caption="Cortex 查询路径：查询前端按天把一个 30 天的查询切成 30 个分片并行下发，各 querier 命中的是索引的不同区间，因此不会重复处理同一批 chunk。" >}}
+![Cortex 查询路径：查询前端按天把一个 30 天的查询切成 30 个分片并行下发，各 querier 命中的是索引的不同区间，因此不会重复处理同一批 chunk。](/images/posts/grafana/329-how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/02-query-path.svg)
 
 ## 还在做的事
 

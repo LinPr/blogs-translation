@@ -29,7 +29,7 @@
 
 ### Kubernetes 元数据快速入门
 
-Kubernetes 元数据以[*labels*](/docs/user-guide/labels/)（标签）和[*annotations*](/docs/user-guide/annotations/)（注解）的形式大量存在。labels 被设计为基础设施的**标识性**元数据，而 annotations 被设计为非标识性的。两者的形式都很简单，就是通用的 `key:value` 对，长这样：
+Kubernetes 元数据以[*labels*](https://kubernetes.io/docs/user-guide/labels/)（标签）和[*annotations*](https://kubernetes.io/docs/user-guide/annotations/)（注解）的形式大量存在。labels 被设计为基础设施的**标识性**元数据，而 annotations 被设计为非标识性的。两者的形式都很简单，就是通用的 `key:value` 对，长这样：
 
 ```
 "labels": {

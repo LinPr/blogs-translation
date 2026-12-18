@@ -47,7 +47,7 @@
 
 关键点：为了防住 flaky 测试，我们把测试做得尽可能 flaky。
 
-{{< figure src="/images/posts/clickhouse/blog-0438-decorating-a-christmas-tree-with-the-help-of-flaky-tests/01-flow.svg" caption="ClickHouse 对 flaky 测试的处置回路：失败不静音而是立刻排查，再把随机化与重复运行叠上去，主动扩大偶发失败的采样面。" >}}
+![ClickHouse 对 flaky 测试的处置回路：失败不静音而是立刻排查，再把随机化与重复运行叠上去，主动扩大偶发失败的采样面。](/images/posts/clickhouse/blog-0438-decorating-a-christmas-tree-with-the-help-of-flaky-tests/01-flow.svg)
 
 ## 可视化 Flaky 测试的一个漂亮办法
 

@@ -48,8 +48,7 @@
 
 考虑一条典型的云原生投递路径：
 
-{{< figure src="/images/posts/cncf/1568-shadow-ai-in-ci-cd-threat-modeling-the-path-from-developer-laptop-to-kubernetes/01-delivery-path.svg"
-    caption="六段投递路径：开发者笔记本 → 源码管理 → CI → 制品仓库 → CD → Kubernetes 运行时，每一段都存在 Shadow AI 注入点与对应的钳制手段。" >}}
+![六段投递路径：开发者笔记本 → 源码管理 → CI → 制品仓库 → CD → Kubernetes 运行时，每一段都存在 Shadow AI 注入点与对应的钳制手段。](/images/posts/cncf/1568-shadow-ai-in-ci-cd-threat-modeling-the-path-from-developer-laptop-to-kubernetes/01-delivery-path.svg)
 
 Shadow AI 可以出现在每一段，而且路径起点一个「图方便」的小决定，可能在终点变成生产环境暴露。
 
@@ -185,8 +184,7 @@ AI 生成的代码可能引入不安全的包、脆弱的配置，或者没人�
 
 如果提示词过滤只是其中一层，其他层就必须真正承重。一个成熟架构会把治理、身份与访问管理、源码控制保护、Secret 管理、安全 CI/CD、依赖与容器扫描、Kubernetes 准入与运行时策略、网络控制、集中日志组合在一起。检验方法很简单：**如果任何单个控件失效，Agent 仍必须无法造成实质性损害。**
 
-{{< figure src="/images/posts/cncf/1568-shadow-ai-in-ci-cd-threat-modeling-the-path-from-developer-laptop-to-kubernetes/02-blast-radius.svg"
-    caption="Agent 的爆炸半径由「它能到哪」决定：同一套 AI 能力，权限边界不同，风险等级从「读文档」一路升到「操作生产」。治理的抓手是缩小扇出面，而不是试图判断 Agent 在想什么。" >}}
+![Agent 的爆炸半径由「它能到哪」决定：同一套 AI 能力，权限边界不同，风险等级从「读文档」一路升到「操作生产」。治理的抓手是缩小扇出面，而不是试图判断 Agent 在想什么。](/images/posts/cncf/1568-shadow-ai-in-ci-cd-threat-modeling-the-path-from-developer-laptop-to-kubernetes/02-blast-radius.svg)
 
 ## 按领域划分的工具（CNCF 与开源）
 

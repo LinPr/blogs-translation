@@ -59,13 +59,13 @@ Graphite 项目的主要开发者之一 Jason Dixon（@obfuscurity）邀请我�
 
 我们组建了一支很强的团队，有大量工程和设计人才，他们要做的事情之一是加速 Grafana 的开发，并壮大开源监控社区。
 
-{{< figure src="/images/posts/grafana/009-grafana-2-0-the-future-and-raintank/01-timeline.svg" caption="从 2013-12 的第一个 commit 到 2015-01 创办 Raintank：全职化带来「钱从哪来」的问题，答案最终是公司而不是收费版，这条线索直接决定了 2.0 的走向。" >}}
+![从 2013-12 的第一个 commit 到 2015-01 创办 Raintank：全职化带来「钱从哪来」的问题，答案最终是公司而不是收费版，这条线索直接决定了 2.0 的走向。](/images/posts/grafana/009-grafana-2-0-the-future-and-raintank/01-timeline.svg)
 
 ### Grafana 2.0
 
 好消息是：Grafana 用户社区不会被拆成 Pro/Enterprise 用户和 OSS 用户两拨。只有一个开源 Grafana 代码库、一个变体。对于偏爱 Grafana 纯前端形态的用户，独立的 standalone 构建会继续存在。Grafana 的前端架构做了小幅重新设计，以便同时支持 standalone 和 backend 两种模式。在 backend 模式下，它会用 backend 来保存和搜索 dashboard，并启用一批视图（login、admin 等）。
 
-{{< figure src="/images/posts/grafana/009-grafana-2-0-the-future-and-raintank/02-two-modes.svg" caption="同一份前端代码的两种部署形态：standalone 里浏览器直接读写 dashboard、直连数据源；backend 模式下凭据、dashboard、数据源访问全部收归服务端。" >}}
+![同一份前端代码的两种部署形态：standalone 里浏览器直接读写 dashboard、直连数据源；backend 模式下凭据、dashboard、数据源访问全部收归服务端。](/images/posts/grafana/009-grafana-2-0-the-future-and-raintank/02-two-modes.svg)
 
 > 💡 **译注**：所谓「前端架构做了小幅重新设计」，改的重点不在界面，而在前端依赖的那层接口。1.x 的前端要自己拼发往 Elasticsearch / InfluxDB 的请求、自己把 dashboard JSON 写回存储；一旦要同时支持 standalone 和 backend 两种模式，读写 dashboard、访问数据源这些动作就不能再写死，必须收敛成「有 backend 就走 backend，没有就退回浏览器直连」的可切换实现。清单里那条「为所有数据源内置 HTTP 代理」正是同一个思路的落点：代理一旦成为查询的唯一出口，前端在两种模式下才能共用同一套查询代码，CORS 也顺带变成服务端的事。
 

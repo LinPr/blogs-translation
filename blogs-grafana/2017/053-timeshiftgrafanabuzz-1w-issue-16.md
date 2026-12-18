@@ -34,15 +34,15 @@
 
 #### 博客圈
 
-[**深入了解你的 Azure Cosmos DB：分区热力图、OMS 以及更多**](https://azure.microsoft.com/en-us/blog/get-new-insights-into-your-azure-cosmos-db-partition-heatmaps-azure-monitor-oms-and-audit-log/)：微软最近宣布可以通过 Azure Monitor API 访问 Azure Cosmos DB 的一部分指标。Grafana Labs 为 Grafana 4.5 做了 [Azure Monitor 插件](/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text)来可视化这些数据。
+[**深入了解你的 Azure Cosmos DB：分区热力图、OMS 以及更多**](https://azure.microsoft.com/en-us/blog/get-new-insights-into-your-azure-cosmos-db-partition-heatmaps-azure-monitor-oms-and-audit-log/)：微软最近宣布可以通过 Azure Monitor API 访问 Azure Cosmos DB 的一部分指标。Grafana Labs 为 Grafana 4.5 做了 [Azure Monitor 插件](https://grafana.com/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text)来可视化这些数据。
 
 这条消息的链路值得展开看一眼，因为它和「自己插桩、自己推指标」的路径形状完全不同：
 
-{{< figure src="/images/posts/grafana/053-timeshiftgrafanabuzz-1w-issue-16/01-azure-path.svg" caption="托管服务指标的取数链路：Cosmos DB 自身不暴露 Prometheus 端点，Grafana 只能作为 Azure Monitor API 的客户端，按订阅和资源 ID 去「拉」已经聚合好的指标。" >}}
+![托管服务指标的取数链路：Cosmos DB 自身不暴露 Prometheus 端点，Grafana 只能作为 Azure Monitor API 的客户端，按订阅和资源 ID 去「拉」已经聚合好的指标。](/images/posts/grafana/053-timeshiftgrafanabuzz-1w-issue-16/01-azure-path.svg)
 
 > 💡 **译注**：为什么这类「云厂商指标」必须走插件而不是直接抓端点？因为托管数据库不给你装 exporter 的位置，也不允许你自己跑 scrape。Azure Monitor 走的是另一套模型：你注册一个服务主体（service principal），Grafana 用它的凭据调 Azure Monitor API，按 subscription / resource group / resource 三级去查，拿回来的是云侧已经算好的指标，粒度和保留期都由云厂商决定。所以这条链路能看什么、能看多久，不取决于 Grafana，而取决于 Azure Monitor 那边开放了哪些 namespace 和 time grain——插件再更新也突破不了这个上限。
 
-[**如何监控 Docker for Mac/Windows**](https://www.brianchristner.io/how-to-monitor-docker-for-mac-windows/)：Brian 受够了靠猜来判断开发机和测试环境的性能。这篇文章讲如何用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text) 监控 Docker，从而更好地理解开发环境——毕竟他的目标是「监控一切」。
+[**如何监控 Docker for Mac/Windows**](https://www.brianchristner.io/how-to-monitor-docker-for-mac-windows/)：Brian 受够了靠猜来判断开发机和测试环境的性能。这篇文章讲如何用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text) 监控 Docker，从而更好地理解开发环境——毕竟他的目标是「监控一切」。
 
 [**用 Prometheus 和 Grafana 监控 10000 台服务器**](https://blog.nagisa-inc.jp/archives/1405)：这篇讲的是 enokido 选择监控平台的过程。他列出了三个候选方案，逐一说明优缺点，并解释了为什么最后选了 Prometheus。
 
@@ -125,7 +125,7 @@ Grafana Labs 在招人！
 
 本期就到这里！我们做得怎么样？欢迎在本文下方留言，或者去我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text)发帖。帮我们把这本周报越做越好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_16&pg=timeshiftgrafanabuzz-1w-issue-16&plcmt=in-text)。
 
 ## 总结
 

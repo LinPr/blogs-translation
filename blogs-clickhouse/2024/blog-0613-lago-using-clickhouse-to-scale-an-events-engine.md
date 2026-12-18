@@ -57,7 +57,7 @@ OLAP 数据库是为两个主要问题而设计的：`(i)` 以近似精度高效
 
 现在，从用户角度看，表的列和行仍然只是列和行。但在内存和磁盘上，数据实际是按列扫描的，而不是按行。这让聚合——比如把某个字段的所有值加起来——变得非常非常快，因为相关数据是被顺序读取的。
 
-{{< figure src="/images/posts/clickhouse/blog-0613-lago-using-clickhouse-to-scale-an-events-engine/01-flow.svg" caption="Lago 的混合栈分工：事务型数据（订阅、发票、优惠券）留在行式存储的 Postgres，只增不改的可计费事件经 Kafka 与物化视图落进列式存储的 ClickHouse，聚合查询只在后者上跑。" >}}
+![Lago 的混合栈分工：事务型数据（订阅、发票、优惠券）留在行式存储的 Postgres，只增不改的可计费事件经 Kafka 与物化视图落进列式存储的 ClickHouse，聚合查询只在后者上跑。](/images/posts/clickhouse/blog-0613-lago-using-clickhouse-to-scale-an-events-engine/01-flow.svg)
 
 ## 登场，我们选中的 OLAP 方案 ClickHouse
 

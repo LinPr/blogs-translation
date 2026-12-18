@@ -49,7 +49,7 @@ TON 的 monorepo 包含一个精巧的内存分配 profiler（`memprof`），它
 
 对我来说最大的心得是：像 Pyroscope 与 Alloy 这样的现代 profiling 工具正在让性能优化变得更容易上手、更数据驱动。无论你是在优化区块链验证器还是任何其它性能关键的应用，持续 profiling 都应该从第一天起就在你的优化工具箱里。
 
-*[Grafana Cloud](/products/cloud/?pg=ai-observability-mcp-servers&plcmt=footer-cta)** 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费套餐以及适配各种场景的付费方案。* *[立即免费注册！](/auth/sign-up/create-user/?pg=ai-observability-mcp-servers&plcmt=footer-cta)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=ai-observability-mcp-servers&plcmt=footer-cta)** 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费套餐以及适配各种场景的付费方案。* *[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=ai-observability-mcp-servers&plcmt=footer-cta)*
 
 下图对比竞赛中出现的三条 profiling 路径：
 

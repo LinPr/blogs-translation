@@ -118,7 +118,7 @@ GROUP BY date, project, version, system
 
 > 💡 **译注**：为什么明细表之外还要再铺一层物化视图？因为 `pypi` 是按「一次下载一行」存的，任何带聚合的查询都要扫过巨量行，而公开服务的预算里根本扫不起。物化视图把 `count()` 这类聚合挪到了插入那一刻——写入时多算一点，换查询时少扫几个数量级。代价是维度只能按预先定义好的组合固定下来，用户一旦换个分组维度，查询还是得回落到明细表。这也是为什么后面 `SHOW TABLES` 里会出现那么多张 `pypi_downloads_per_day_by_version_by_*` 表：维度组合是穷举出来的，不是运行时算出来的。
 
-{{< figure src="/images/posts/clickhouse/blog-0398-clickpy-one-trillion-rows/01-flow.svg" caption="ClickPy 的写入与预聚合链路：BigQuery 导出成 GCS 上的 Parquet，用 s3() 表函数灌进 pypi 明细表，物化视图在插入时就把聚合结果写进各下游表。" >}}
+![ClickPy 的写入与预聚合链路：BigQuery 导出成 GCS 上的 Parquet，用 s3() 表函数灌进 pypi 明细表，物化视图在插入时就把聚合结果写进各下游表。](/images/posts/clickhouse/blog-0398-clickpy-one-trillion-rows/01-flow.svg)
 
 ## ClickPy 的前端
 

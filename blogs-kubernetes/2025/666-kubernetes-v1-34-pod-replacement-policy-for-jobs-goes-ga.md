@@ -54,7 +54,7 @@ Job controller 的默认行为是「一看到 Pod 有 deletion timestamp 就补�
 
 把策略设为 `Failed`，可以确保新 Pod 只在前一个 Pod 彻底终止之后才被创建。
 
-对于配置了 Pod Failure Policy 的 Job，`podReplacementPolicy` 的默认值就是 `Failed`，且不允许其他取值。关于 Job 的 Pod Failure Policy，见 [Pod Failure Policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
+对于配置了 Pod Failure Policy 的 Job，`podReplacementPolicy` 的默认值就是 `Failed`，且不允许其他取值。关于 Job 的 Pod Failure Policy，见 [Pod Failure Policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
 
 你可以通过检查 Job 的 `.status.terminating` 字段，了解当前有多少 Pod 正在终止：
 
@@ -64,7 +64,7 @@ kubectl get job myjob -o=jsonpath='{.status.terminating}'
 
 下图对比两种策略在同一段时间窗口内的行为差别：
 
-{{< figure src="/images/posts/kubernetes/666-kubernetes-v1-34-pod-replacement-policy-for-jobs-goes-ga/01-replacement-timeline.svg" caption="t0 到 t1 是旧 Pod 「开始终止 → 完全终止」的窗口：默认策略在 t0 就补 Pod，并行数可短暂超过 parallelism、同一 index 出现两个 Pod；Failed 策略把补 Pod 推到 t1，用这段等待换成员唯一性。" >}}
+![t0 到 t1 是旧 Pod 「开始终止 → 完全终止」的窗口：默认策略在 t0 就补 Pod，并行数可短暂超过 parallelism、同一 index 出现两个 Pod；Failed 策略把补 Pod 推到 t1，用这段等待换成员唯一性。](/images/posts/kubernetes/666-kubernetes-v1-34-pod-replacement-policy-for-jobs-goes-ga/01-replacement-timeline.svg)
 
 ## 示例
 
@@ -136,7 +136,7 @@ example-job-stvb4   1/1     Running   0          25s
 
 ## 如何进一步了解？
 
-- 阅读面向用户的文档：[Pod Replacement Policy](/docs/concepts/workloads/controllers/job/#pod-replacement-policy)、[Backoff Limit per Index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 和 [Pod Failure Policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
+- 阅读面向用户的文档：[Pod Replacement Policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-replacement-policy)、[Backoff Limit per Index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 和 [Pod Failure Policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
 - 阅读相关 KEP：[Pod Replacement Policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3939-allow-replacement-when-fully-terminated)、[Backoff Limit per Index](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3850-backoff-limits-per-index-for-indexed-jobs) 和 [Pod Failure Policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures)。
 
 ## 致谢

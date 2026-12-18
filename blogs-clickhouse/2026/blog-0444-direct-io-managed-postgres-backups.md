@@ -105,7 +105,7 @@ end
 
 盘数来自服务器实时的存储设备列表：在 AWS 上就是服务器在摘掉 EBS 启动卷之后发现的每一块 instance-store NVMe。`/dev/md0` 里有四块盘就给 4 MiB 读，只有一块盘就给 1 MiB。一次直读至少要跟阵列一样宽，因为任何更小的读都会让每次请求都有部分 stripe 闲着。
 
-{{< figure src="/images/posts/clickhouse/blog-0444-direct-io-managed-postgres-backups/01-flow.svg" caption="Direct I/O 备份的完整读路径：直读绕开 page cache、按 4 MiB 跨住 RAID0 stripe 让四块盘同时服务每次请求，压缩在上传前完成，整条链路都在 CPUWeight=25 的 cgroup 里跑。" >}}
+![Direct I/O 备份的完整读路径：直读绕开 page cache、按 4 MiB 跨住 RAID0 stripe 让四块盘同时服务每次请求，压缩在上传前完成，整条链路都在 CPUWeight=25 的 cgroup 里跑。](/images/posts/clickhouse/blog-0444-direct-io-managed-postgres-backups/01-flow.svg)
 
 ![](https://clickhouse.com/uploads/direct_io_oct2026_image7_e217bc3f0d.gif)
 

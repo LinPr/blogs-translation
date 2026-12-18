@@ -20,7 +20,7 @@
 
 ---
 
-[Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt) 和 [xk6-browser](https://github.com/grafana/xk6-browser) 都是 Grafana Labs 开源生态里比较新的工具，但这两者的组合已经在前端监控与性能测试上展现出很大潜力。
+[Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt) 和 [xk6-browser](https://github.com/grafana/xk6-browser) 都是 Grafana Labs 开源生态里比较新的工具，但这两者的组合已经在前端监控与性能测试上展现出很大潜力。
 
 Faro 于去年 11 月发布，包含一个[高度可配置的 SDK](https://github.com/grafana/faro-web-sdk)，用它给 Web 应用插桩，采集可观测性信号，进而与后端及基础设施数据做关联。2021 年 11 月发布的 [xk6-browser](https://github.com/grafana/xk6-browser) 则通过浏览器级 API 为 Grafana k6 的测试采集前端性能指标。两者合起来，提供了一条窥探前端应用整体健康状况的路径。
 
@@ -51,12 +51,11 @@ Faro 于去年 11 月发布，包含一个[高度可配置的 SDK](https://githu
 
 下图示意 Faro 的信号链路：
 
-{{< figure src="/images/posts/grafana/1118-watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability/01-faro-path.svg"
-    caption="Grafana Faro 的信号链路：浏览器内 SDK 采集数据后提交给 collector，collector 把日志写进 Loki、链路写进 Tempo，最终在 Grafana 中与后端数据同屏。" >}}
+![Grafana Faro 的信号链路：浏览器内 SDK 采集数据后提交给 collector，collector 把日志写进 Loki、链路写进 Tempo，最终在 Grafana 中与后端数据同屏。](/images/posts/grafana/1118-watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability/01-faro-path.svg)
 
-Grafana Faro SDK 采集所需的浏览器数据，并提交给一个 collector。这个 collector 把日志存进 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)、把链路存进 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)，之后便可通过 Grafana dashboard 做可视化。
+Grafana Faro SDK 采集所需的浏览器数据，并提交给一个 collector。这个 collector 把日志存进 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、把链路存进 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)，之后便可通过 Grafana dashboard 做可视化。
 
-想了解更多 Faro 的内容，可以看这篇[介绍这个开源项目的博客](/blog/2022/11/02/introducing-grafana-faro-oss-application-observability/?pg=watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability&plcmt=in-text)。
+想了解更多 Faro 的内容，可以看这篇[介绍这个开源项目的博客](https://grafana.com/blog/2022/11/02/introducing-grafana-faro-oss-application-observability/?pg=watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability&plcmt=in-text)。
 
 ## Grafana Faro 会采集哪些指标？
 
@@ -99,7 +98,7 @@ Grafana Faro SDK 采集所需的浏览器数据，并提交给一个 collector�
 
 接着他演示了 xk6-browser 的用法。在他的测试脚本里，用 10 个 VU 通过协议层与后端交互来做压测，另用 1 个 VU 与浏览器交互，两者并发运行。这说明你并不需要开几百个浏览器才能抓到浏览器里的异常。把单个用户层面的性能问题清掉，大约就清掉了 80% 的问题，而完全不必进入高负载区间——这是混合式性能测试的一个绝佳例子。
 
-最后，Stefan 讲了链路（trace），这些链路由使用 k6 的协议级测试生成。一条链路是一次请求的整体视图。当一个请求到达后端，你能看到它耗时多久，并下钻查看它调用过的具体路径，包括数据库查询。想了解更多关于 k6 与 Grafana Tempo 做分布式追踪的内容，可以看我们那期[专门聊这个话题的 office hours](https://www.youtube.com/live/g9xU_pFr-Vc?feature=share)，读一读我们关于[把性能测试与分布式追踪关联起来](/blog/2022/11/03/how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/?pg=blog&plcmt=body-txt)的博客，或者看我们[最近一次 ObservabilityCON 的分享](/go/observabilitycon/2022/catch-issues-before-your-customers-do-shift-left-with-k6-and-grafana/?pg=watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability&plcmt=in-text)，讲 k6 on demand 的最新更新。
+最后，Stefan 讲了链路（trace），这些链路由使用 k6 的协议级测试生成。一条链路是一次请求的整体视图。当一个请求到达后端，你能看到它耗时多久，并下钻查看它调用过的具体路径，包括数据库查询。想了解更多关于 k6 与 Grafana Tempo 做分布式追踪的内容，可以看我们那期[专门聊这个话题的 office hours](https://www.youtube.com/live/g9xU_pFr-Vc?feature=share)，读一读我们关于[把性能测试与分布式追踪关联起来](https://grafana.com/blog/2022/11/03/how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/?pg=blog&plcmt=body-txt)的博客，或者看我们[最近一次 ObservabilityCON 的分享](https://grafana.com/go/observabilitycon/2022/catch-issues-before-your-customers-do-shift-left-with-k6-and-grafana/?pg=watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability&plcmt=in-text)，讲 k6 on demand 的最新更新。
 
 ## Grafana 与 k6 搭配更好用
 
@@ -109,7 +108,7 @@ Grafana Faro SDK 采集所需的浏览器数据，并提交给一个 collector�
 
 > 编者注：Marie 的这个判断如今更加成立了。Grafana k6 的负载与性能测试现在已原生可用在 Grafana Cloud 中！
 
-*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长等。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长等。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

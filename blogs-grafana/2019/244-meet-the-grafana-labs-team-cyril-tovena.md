@@ -28,7 +28,7 @@
 
 **当前所在地/时区：** EST，加拿大蒙特利尔。
 
-**你在 Grafana Labs 做什么？** 我是一名软件工程师，负责用 Go 编写的开源分布式系统，例如 [Loki](/oss/loki) 和 [Cortex](https://github.com/cortexproject/cortex)。
+**你在 Grafana Labs 做什么？** 我是一名软件工程师，负责用 Go 编写的开源分布式系统，例如 [Loki](https://grafana.com/oss/loki) 和 [Cortex](https://github.com/cortexproject/cortex)。
 
 **你参与哪些开源项目？** 我目前聚焦在 [Loki](https://github.com/grafana/loki)——我们受 [Prometheus](https://prometheus.io/) 启发的无索引日志聚合系统。在 Loki 上，我主要做性能优化、LogQL（一门类似 PromQL 的日志查询语言），以及 Docker、promtail 等其他集成。由于 Loki 与 Cortex 共享大量代码，我偶尔也会给 Cortex 贡献代码。剩下的空闲时间里，我会尽量继续为 [Agones](https://agones.dev/site/) 做贡献，那是一个在 Kubernetes 上伸缩专用游戏服务器的方案。
 

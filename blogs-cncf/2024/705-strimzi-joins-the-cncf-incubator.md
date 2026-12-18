@@ -42,8 +42,7 @@ Strimzi 提供三种不同的 operator：
 - **User Operator**，对集群用户及相关 ACL（定义 topic 上的权限）提供同样的能力，通过 `KafkaUser` 自定义资源使用。
 - 其他附加组件，为 Kafka 内的 OAuth 2.0 协议提供支持，提供基于 HTTP 的端点与 Kafka 集群交互，以及通过 ConfigMap 或环境变量进行配置。
 
-{{< figure src="/images/posts/cncf/705-strimzi-joins-the-cncf-incubator/01-operators.svg"
-    caption="三个 operator 的分工：三类自定义资源分别由一条独立的协调循环负责，互不耦合。" >}}
+![三个 operator 的分工：三类自定义资源分别由一条独立的协调循环负责，互不耦合。](/images/posts/cncf/705-strimzi-joins-the-cncf-incubator/01-operators.svg)
 
 **值得注意的里程碑：**
 

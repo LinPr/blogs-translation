@@ -21,11 +21,11 @@
 
 ---
 
-Grafana v4.4 现在[可以下载](/grafana/download?pg=grafana-4-4-release&plcmt=in-text)了。
+Grafana v4.4 现在[可以下载](https://grafana.com/grafana/download?pg=grafana-4-4-release&plcmt=in-text)了。
 
 ## 发布亮点
 
-这个版本最主要的亮点是新的 [Dashboard History 功能](/docs/reference/dashboard_history/?pg=grafana-4-4-release&plcmt=in-text)，它由 **Walmart Labs** 与我们联合开发。非常感谢他们这项巨大的贡献！
+这个版本最主要的亮点是新的 [Dashboard History 功能](https://grafana.com/docs/reference/dashboard_history/?pg=grafana-4-4-release&plcmt=in-text)，它由 **Walmart Labs** 与我们联合开发。非常感谢他们这项巨大的贡献！
 
 ## Dashboard History
 
@@ -55,7 +55,7 @@ Bug 修复：
 
 ## 下载
 
-下载链接与安装说明都在 [v4.4 下载页](/grafana/download?pg=grafana-4-4-release&plcmt=in-text)。
+下载链接与安装说明都在 [v4.4 下载页](https://grafana.com/grafana/download?pg=grafana-4-4-release&plcmt=in-text)。
 
 ## 致谢
 
@@ -63,7 +63,7 @@ Bug 修复：
 
 > 💡 **译注**：Dashboard History 的思路是把 git 的「保存即快照」搬到 dashboard 上，但粒度不同——它不是文件版本控制，而是每次在 Grafana UI 里点保存就落一版，版本号存在 Grafana 自己的数据库里，因此不会产生分支、合并这类概念，也不解决多人同时编辑同一面板的冲突。真正让它有用的是 diff 的两档视图：文本摘要让运维能快速看出「哪一行改了」，JSON diff 则对应 dashboard 的本质——它就是一个 JSON 文档，面板、查询、单位、阈值全是字段，文本摘要看不清的改动（比如某个阈值从 80 改成 90）在 JSON 层一目了然。所以这一版之后，把面板改坏的正确做法是恢复旧版本，而不是靠印象手工改回去。
 
-{{< figure src="/images/posts/grafana/038-grafana-4-4-release/01-dashboard-history.svg" caption="Dashboard History 的流转：每次保存把当前内容留成一个版本，任意两版可做文本/JSON diff，旧版本可恢复回去。" >}}
+![Dashboard History 的流转：每次保存把当前内容留成一个版本，任意两版可做文本/JSON diff，旧版本可恢复回去。](/images/posts/grafana/038-grafana-4-4-release/01-dashboard-history.svg)
 
 ---
 

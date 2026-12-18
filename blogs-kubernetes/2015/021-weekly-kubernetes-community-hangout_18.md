@@ -98,8 +98,8 @@
 
 > 💡 **译注**：为什么纪要里反复强调「现在改便宜、以后改贵」？因为 v1 一旦发布，API 就进入兼容性承诺，字段改名从「改一行代码」变成「破坏所有用户的 YAML」。所以这一周清单上的项目看着琐碎（`id`→`name`、`host` 改名、拼写错误），实质是在给 API 定型：哪些概念该用哪个词，必须在冻结前敲定。同样地，Service public IP 之所以能在最后时刻大改，恰恰因为它还没进 v1——这正是发布前最后一段窗口期的价值所在。
 
-- [←上一篇](/blog/2015/05/kubernetes-release-0170/)
-- [下一篇→](/blog/2015/05/docker-and-kubernetes-and-appc/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/kubernetes-release-0170/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/docker-and-kubernetes-and-appc/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

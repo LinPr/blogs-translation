@@ -38,8 +38,7 @@ Elevation 的核心是 [Kubernetes](https://kubernetes.io/)（以及 Kubernetes 
 
 下图展示了在 Elevation 上新建一个 namespace 时，控制器会连带完成的事情：
 
-{{< figure src="/images/posts/cncf/1043-how-fastly-used-kubernetes-to-scale-our-platform-engineering-practice/01-elevation-controller.svg"
-    caption="Elevation 的控制器常驻每个集群：检测到新 namespace 后，自动在 Vault 中建好密钥空间与策略，并把校验、监控、日志采集一并接上。" >}}
+![Elevation 的控制器常驻每个集群：检测到新 namespace 后，自动在 Vault 中建好密钥空间与策略，并把校验、监控、日志采集一并接上。](/images/posts/cncf/1043-how-fastly-used-kubernetes-to-scale-our-platform-engineering-practice/01-elevation-controller.svg)
 
 「所以我们做的就是构建一个控制器，它跑在每一个 Elevation 集群上。一旦检测到有新的 namespace 被创建，它就自动去和 [Vault](https://www.vaultproject.io/)——一个开源的密钥存储系统——通信，创建密钥 namespace、相关策略、角色，以及用户上手所需的一切机制。如果我们需要随时间调整策略，这也会由控制器自动下发。」Danny 说。
 
@@ -59,8 +58,7 @@ Elevation 的成功很大程度上归功于 Cloud & Container Services 团队周
 
 下图是 Break Glass 的完整时序：
 
-{{< figure src="/images/posts/cncf/1043-how-fastly-used-kubernetes-to-scale-our-platform-engineering-practice/02-break-glass.svg"
-    caption="Break Glass 的关键设计是「提权」与「审计」原子绑定：没有只提权不审计的路径，权限到期自动回收，延长也留痕。" >}}
+![Break Glass 的关键设计是「提权」与「审计」原子绑定：没有只提权不审计的路径，权限到期自动回收，延长也留痕。](/images/posts/cncf/1043-how-fastly-used-kubernetes-to-scale-our-platform-engineering-practice/02-break-glass.svg)
 
 了解 Fastly 如何帮你把内部开发平台成功扩展起来：注册[免费账号](https://www.fastly.com/signup/)，或加入我们的[论坛](https://community.fastly.com/)参与讨论。
 

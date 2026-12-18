@@ -23,7 +23,7 @@
 
 ## Synthetic Monitoring 中的 secrets 管理是什么？
 
-Grafana Cloud Synthetic Monitoring 让你从遍布全球的 public probe 与 [private probe](/blog/how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt) 主动监控应用与服务的性能。它允许你设置多种检查，包括 [ping 检查](/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt)、[browser 检查](/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt)、[HTTP 检查](/blog/how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[TCP 检查](/blog/2025/09/09/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text) 和 [DNS 检查](/blog/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
+Grafana Cloud Synthetic Monitoring 让你从遍布全球的 public probe 与 [private probe](https://grafana.com/blog/how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt) 主动监控应用与服务的性能。它允许你设置多种检查，包括 [ping 检查](https://grafana.com/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt)、[browser 检查](https://grafana.com/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=blog&plcmt=body-txt)、[HTTP 检查](https://grafana.com/blog/how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[TCP 检查](https://grafana.com/blog/2025/09/09/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text) 和 [DNS 检查](https://grafana.com/blog/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-create-and-manage-secrets-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
 
 有些检查需要敏感凭据，用来测试需要认证的 API、验证用户工作流，或访问外部服务。借助 secrets 管理，你可以集中、安全地存储检查中使用的 API key、密码、token 以及其它敏感数据。
 
@@ -41,7 +41,7 @@ secrets 管理的主要收益包括：
 
 我们来走一遍在 Grafana Cloud Synthetic Monitoring 中设置 secrets 并在检查中使用它们的过程。
 
-在创建 secrets 之前，有一点很重要：默认情况下，拥有 **Admin** 角色的 Grafana Cloud 用户可以创建、编辑和删除 secrets。而拥有 **Editor** 与 **Checks writer** 角色的用户可以在编辑测试时使用 secrets。动手之前请务必先看一下 [RBAC 文档](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=blog&plcmt=body-txt/#role-based-access-control)。
+在创建 secrets 之前，有一点很重要：默认情况下，拥有 **Admin** 角色的 Grafana Cloud 用户可以创建、编辑和删除 secrets。而拥有 **Editor** 与 **Checks writer** 角色的用户可以在编辑测试时使用 secrets。动手之前请务必先看一下 [RBAC 文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=blog&plcmt=body-txt/#role-based-access-control)。
 
 **1. 进入 secrets 配置**
 

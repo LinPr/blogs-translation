@@ -30,13 +30,13 @@
 
 ### CronJob 转为 stable！
 
-[CronJob](/docs/concepts/workloads/controllers/cron-jobs/)（以前叫 ScheduledJob）自 Kubernetes 1.8 起一直是 beta 特性！在 1.21 中，我们终于看到这个被广泛使用的 API 转为 stable。
+[CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)（以前叫 ScheduledJob）自 Kubernetes 1.8 起一直是 beta 特性！在 1.21 中，我们终于看到这个被广泛使用的 API 转为 stable。
 
 CronJob 用于执行周期性计划任务，例如备份、报表生成等等。这类任务都应该被配置为无限期重复（例如每天 / 每周 / 每月一次）；你可以定义在该周期内任务应该启动的时间点。
 
 ### 不可变的 Secret 与 ConfigMap
 
-[不可变 Secret](/docs/concepts/configuration/secret/#secret-immutable) 和[不可变 ConfigMap](/docs/concepts/configuration/configmap/#configmap-immutable) 为这两种资源类型增加了一个新字段：一旦设置，对这类对象的变更就会被拒绝。Secret 和 ConfigMap 默认是可变的，这对能够消费变更的 Pod 来说是有益的。但对于使用它们的 Pod 而言，如果被推入了错误的配置，变更 Secret 和 ConfigMap 也可能带来问题。
+[不可变 Secret](https://kubernetes.io/docs/concepts/configuration/secret/#secret-immutable) 和[不可变 ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/#configmap-immutable) 为这两种资源类型增加了一个新字段：一旦设置，对这类对象的变更就会被拒绝。Secret 和 ConfigMap 默认是可变的，这对能够消费变更的 Pod 来说是有益的。但对于使用它们的 Pod 而言，如果被推入了错误的配置，变更 Secret 和 ConfigMap 也可能带来问题。
 
 把 Secret 和 ConfigMap 标记为不可变，你就能确保应用配置不会改变。要修改配置，你需要创建一个名字唯一的新 Secret 或 ConfigMap，并部署新的 Pod 来消费该资源。不可变资源在扩展性上也有好处，因为控制器不再需要轮询 API server 来监听变化。
 
@@ -46,13 +46,13 @@ CronJob 用于执行周期性计划任务，例如备份、报表生成等等。
 
 IP 地址是一种会被消耗的资源，集群运维人员和管理员必须确保它不会耗尽。尤其是公网 IPv4 地址如今已经稀缺。双栈支持让 Pod 和 Service 获得原生的 IPv6 路由能力，同时在需要时仍可让集群使用 IPv4。双栈集群网络还改善了工作负载可能遇到的某种扩展性限制。
 
-Kubernetes 中的双栈支持意味着 Pod、Service 和节点可以同时获得 IPv4 地址和 IPv6 地址。在 Kubernetes 1.21 中，[双栈网络](/docs/concepts/services-networking/dual-stack/)已从 alpha 进入 beta，并且现在默认启用。
+Kubernetes 中的双栈支持意味着 Pod、Service 和节点可以同时获得 IPv4 地址和 IPv6 地址。在 Kubernetes 1.21 中，[双栈网络](https://kubernetes.io/docs/concepts/services-networking/dual-stack/)已从 alpha 进入 beta，并且现在默认启用。
 
 > 💡 **译注**：为什么双栈和「扩展性」有关？大规模集群里每个 Pod 都要占一个 IP，IPv4 地址池很容易成为容量天花板——单集群的 Pod 上限往往先被地址数量卡住，而不是被 CPU 或内存卡住。原生 IPv6 让地址空间不再是瓶颈，同时保留 IPv4 出口，属于「不改代码就能扩」的那类收益。
 
 ### 节点优雅关机
 
-[节点优雅关机（Graceful Node Shutdown）](/docs/concepts/architecture/nodes/#graceful-node-shutdown)也在本次发布中进入 beta（并且现在可供多得多的用户使用）！这是一个收益巨大的特性，它让 kubelet 能够感知到节点关机，并优雅地终止调度到该节点上的 Pod。
+[节点优雅关机（Graceful Node Shutdown）](https://kubernetes.io/docs/concepts/architecture/nodes/#graceful-node-shutdown)也在本次发布中进入 beta（并且现在可供多得多的用户使用）！这是一个收益巨大的特性，它让 kubelet 能够感知到节点关机，并优雅地终止调度到该节点上的 Pod。
 
 目前，节点关机时，Pod 不会遵循预期的终止生命周期，也不会被优雅关闭。这会给许多不同类型的工作负载带来问题。今后，kubelet 将能够通过 systemd 检测到即将发生的系统关机，然后通知正在运行的 Pod，让它们尽可能优雅地终止。
 
@@ -74,13 +74,13 @@ Kubernetes 1.21 增加了一个新的 alpha 特性，允许监控 PV 所代表�
 
 在 Kubernetes 1.21 中，PodSecurityPolicy 被弃用。与所有 Kubernetes 特性弃用一样，PodSecurityPolicy 在接下来的若干个版本中仍将可用且功能完整。PodSecurityPolicy 此前处于 beta 阶段，计划在 Kubernetes 1.25 中移除。
 
-接下来是什么？我们正在开发一种新的内置机制来限制 Pod 权限，工作名为「PSP Replacement Policy」。我们的计划是让这一新机制覆盖 PodSecurityPolicy 的关键用例，同时大幅改善人机工程与可维护性。更多信息请阅读 [PodSecurityPolicy 弃用：过去、现在与未来](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future)。
+接下来是什么？我们正在开发一种新的内置机制来限制 Pod 权限，工作名为「PSP Replacement Policy」。我们的计划是让这一新机制覆盖 PodSecurityPolicy 的关键用例，同时大幅改善人机工程与可维护性。更多信息请阅读 [PodSecurityPolicy 弃用：过去、现在与未来](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future)。
 
 ### TopologyKeys 弃用
 
 Service 的 `topologyKeys` 字段现已被弃用；所有使用该字段的组件特性此前均为 alpha，现在也一并被弃用。
 
-我们用一种实现拓扑感知路由的方式取代了 `topologyKeys`，即 topology-aware hints。拓扑感知提示在 Kubernetes 1.21 中是 alpha 特性。你可以在[拓扑感知提示](/docs/concepts/services-networking/topology-aware-hints/)中读到关于替代特性的更多细节；相关的 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/2433-topology-aware-hints/README.md) 解释了为什么我们要做这个切换。
+我们用一种实现拓扑感知路由的方式取代了 `topologyKeys`，即 topology-aware hints。拓扑感知提示在 Kubernetes 1.21 中是 alpha 特性。你可以在[拓扑感知提示](https://kubernetes.io/docs/concepts/services-networking/topology-aware-hints/)中读到关于替代特性的更多细节；相关的 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/2433-topology-aware-hints/README.md) 解释了为什么我们要做这个切换。
 
 ## 其他更新
 

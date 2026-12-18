@@ -44,8 +44,7 @@
 
 SSO 借助联邦身份（federated identity）的概念，让认证过程变得轻松。用户可以用身份提供方（IdP）中已有的凭据完成认证。基于 SSO 的认证可用于访问所有 Kubernetes 集群。SSO 免去了为访问 Kubernetes 集群而分发和管理多份 kubeconfig 文件的需要，同时降低了集群被未授权访问的风险。
 
-{{< figure src="/images/posts/cncf/897-sso-and-rbac-a-secure-access-strategy-for-your-kubernetes/01-sso-rbac.svg"
-    caption="认证与授权是两个串联环节：SSO 把用户身份统一到 IdP，RBAC 再把身份映射为具体资源上的动作许可；跳过任一环，要么谁都能进，要么谁都什么都不能做。" >}}
+![认证与授权是两个串联环节：SSO 把用户身份统一到 IdP，RBAC 再把身份映射为具体资源上的动作许可；跳过任一环，要么谁都能进，要么谁都什么都不能做。](/images/posts/cncf/897-sso-and-rbac-a-secure-access-strategy-for-your-kubernetes/01-sso-rbac.svg)
 
 我们 Devtron 是一个用于管理 Kubernetes 环境的平台，提供 SSO 方案，且专门针对 Kubernetes 工作流做了裁剪。配合 SSO，Devtron 让你一键访问所有已授权的集群：你用单一一组凭据（例如 Google、GitHub、GitLab 等）登录 Devtron，就能在 Devtron 面板上访问全部 Kubernetes 集群。于是不必再与复杂的 Kubeconfig 文件和静态 token 周旋。Devtron 还多走了一步——它明白每个组织的偏好与需求都可能是独特的，因此提供七种 SSO 集成，让组织与用户能挑选最贴合自身现有基础设施和安全实践的 SSO。Devtron 支持市面上大多数可用于认证的 SSO 提供方，下面是其中一部分：
 

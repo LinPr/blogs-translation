@@ -49,8 +49,7 @@
 
 *4 月 7 日至 4 月 20 日之间，活动团队围绕取消口罩令准备了对外口径：发给已注册参会者的邮件文案、发给赞助商的文案，以及网站上的公告。*
 
-{{< figure src="/images/posts/cncf/208-kubecon-cloudnativecon-europe-2022-mask-mandate-post-mortem/01-timeline.svg"
-    caption="决策时间线：外部政策的确定性（4 月 20 日）比内部决策（4 月 7 日）晚了近两周，两者的间距被压缩成只剩 2 天的对外通知窗口，这才是「提前 1 个月」承诺失效的结构性原因。" >}}
+![决策时间线：外部政策的确定性（4 月 20 日）比内部决策（4 月 7 日）晚了近两周，两者的间距被压缩成只剩 2 天的对外通知窗口，这才是「提前 1 个月」承诺失效的结构性原因。](/images/posts/cncf/208-kubecon-cloudnativecon-europe-2022-mask-mandate-post-mortem/01-timeline.svg)
 
 **4 月 20 日** —— 西班牙调整口罩令：除公共交通、医院与养老院之外，室内不再要求佩戴口罩。
 

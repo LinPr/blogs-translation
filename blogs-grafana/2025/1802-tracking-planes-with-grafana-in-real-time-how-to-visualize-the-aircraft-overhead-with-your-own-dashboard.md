@@ -25,7 +25,7 @@
 
 我住在英国 Swansea（很快会搬到 Bristol），幸运地处在往返美国乃至更远地区航班的航路下方。所以认识我的人——朋友、家人、我的伴侣——都不意外：只要看到头顶有飞机，我就会掏出航班追踪 app 看它飞去哪儿。
 
-作为 Grafana Labs [Professional Services](/professional-services/?pg=blog&plcmt=body-txt) 团队的高级解决方案架构师，我平时的工作就是帮人们可视化各种有意思的数据。所以某个晚上我决定用这些技能做个人项目：**构建一个能实时显示附近飞机的 Grafana dashboard**，数据来自我的 ADS-B 接收器，并摄入到 Grafana Cloud Logs。下面讲讲我是怎么做的。
+作为 Grafana Labs [Professional Services](https://grafana.com/professional-services/?pg=blog&plcmt=body-txt) 团队的高级解决方案架构师，我平时的工作就是帮人们可视化各种有意思的数据。所以某个晚上我决定用这些技能做个人项目：**构建一个能实时显示附近飞机的 Grafana dashboard**，数据来自我的 ADS-B 接收器，并摄入到 Grafana Cloud Logs。下面讲讲我是怎么做的。
 
 ## ADS-B 是什么、它做什么
 
@@ -42,17 +42,17 @@
 - **天线**。你需要一根能支持 1090MHz 频率的 SDR 天线来接收 ADS-B 数据。我用的是一根 Nooelec Indoor Aerial，类似[这个](https://thepihut.com/products/3dbi-ads-b-1090mhz-sma-antenna-w-magnetic-base?variant=20063046926398&country=GB&currency=GBP&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&gad_source=1&gad_campaignid=11673057096&gbraid=0AAAAADfQ4GEPITx5oNRp1DmazLwaN2PzZ&gclid=Cj0KCQjw-NfDBhDyARIsAD-ILeDsbtQ6KWhg3LhB0NDryYBAtEv_ld07qpgsGoqYEOU5p5szRKBAsEkaAlA5EALw_wcB)。
 - **[adsb.im](http://adsb.im) feeder 镜像**。这是你要在树莓派上运行的东西。
 - **[adsb2loki](https://github.com/burnettdev/adsb2loki)**。这是一个容器/Go 二进制，负责从 Pi 抓取数据并发给 Grafana。
-- **[Grafana Cloud 账号](/products/cloud/?pg=blog&plcmt=body-txt)**。我们的[免费套餐](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)就很好用！如果你跑开源版，也可以把数据直接发给 Grafana Loki。
+- **[Grafana Cloud 账号](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**。我们的[免费套餐](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)就很好用！如果你跑开源版，也可以把数据直接发给 Grafana Loki。
 
 > **注**：外面有很多社区专门研究 ADSB 航班追踪，还有其它可以用来进一步扩展覆盖范围的设备。那远超一篇入门指南的范围，但有很多论坛和 Discord 频道能帮你了解不同设备。这确实只是一篇给刚开始飞机追踪之旅的人看的指南。
 
-我树莓派上的 [adsb.im](http://adsb.im) 镜像提供了很多很酷的特性，比如能把数据"喂"给许多不同的航班追踪提供方。方便的是，它还暴露了一个 JSON 端点，返回所有附近的飞机——这就是整个项目的基础。这给了我一个完美的切入点，去写一个小的 Go 脚本（就叫 [adsb2loki](https://github.com/burnettdev/adsb2loki)），每五秒取一次这个数据并发给 [Grafana Cloud Logs](/docs/grafana-cloud/send-data/logs/?pg=blog&plcmt=body-txt#get-started-with-grafana-cloud-logs)。
+我树莓派上的 [adsb.im](http://adsb.im) 镜像提供了很多很酷的特性，比如能把数据"喂"给许多不同的航班追踪提供方。方便的是，它还暴露了一个 JSON 端点，返回所有附近的飞机——这就是整个项目的基础。这给了我一个完美的切入点，去写一个小的 Go 脚本（就叫 [adsb2loki](https://github.com/burnettdev/adsb2loki)），每五秒取一次这个数据并发给 [Grafana Cloud Logs](https://grafana.com/docs/grafana-cloud/send-data/logs/?pg=blog&plcmt=body-txt#get-started-with-grafana-cloud-logs)。
 
 结果呢？每五秒，新鲜的飞机定位数据就被流式推入 Grafana Cloud，随时可查询、可视化与探索。
 
 ## 可视化飞行数据
 
-数据已经在流动，真正好玩的部分开始了：在 Grafana 里可视化它。幸运的是，Grafana 内置了强大的 [geomap](/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt) 可视化 panel，正适合这类场景。它支持经纬度字段、动态图层与灵活的样式，是把飞机位置画到实时地图上的理想选择。
+数据已经在流动，真正好玩的部分开始了：在 Grafana 里可视化它。幸运的是，Grafana 内置了强大的 [geomap](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/geomap/?pg=blog&plcmt=body-txt) 可视化 panel，正适合这类场景。它支持经纬度字段、动态图层与灵活的样式，是把飞机位置画到实时地图上的理想选择。
 
 ### 创建 geomap panel
 
@@ -114,7 +114,7 @@
 
 那接下来做什么？我现在在探索追踪火车——另一个我很想投入的令人兴奋的项目。敬请期待！（P.S. 感谢我的同事 [Rob Knight](https://www.linkedin.com/in/rknightion/)，是他最初给了我这套硬件，也和我一起完成了这篇博客，而且他也是个航空爱好者！）
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。**[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。**[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

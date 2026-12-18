@@ -118,7 +118,7 @@ Debezium 是一组用于捕获数据库变更的服务。Debezium 把数据库�
 
 ![replacing merge tree.png](https://clickhouse.com/uploads/replacing_merge_tree_8e6e8e9f94.png)
 
-如前所述，这个去重过程发生在[合并时](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)，在后台异步进行，只提供最终一致性。或者，可以在查询时使用特殊的 FINAL 语法来保证结果准确——见[在 ClickHouse 中查询](/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#querying-in-clickhouse)。
+如前所述，这个去重过程发生在[合并时](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)，在后台异步进行，只提供最终一致性。或者，可以在查询时使用特殊的 FINAL 语法来保证结果准确——见[在 ClickHouse 中查询](https://clickhouse.com/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#querying-in-clickhouse)。
 
 除了用于去重，这个表引擎的特性也可以用来处理更新和删除负载。假设我们在 ClickHouse 里有下面这张简单的表和一行数据。注意 `ORDER BY` 子句定义了行的唯一性，这里设置为 `key` 列。我们还在引擎创建语句里定义了 `version` 和 `deleted` 列：
 
@@ -189,12 +189,12 @@ OPTIMIZE TABLE uk_price_paid FINAL CLEANUP
 因此，为了让我们的 Postgres 到 ClickHouse CDC 流水线支持更新和删除，发送到 ClickHouse 的任何行都需要满足以下条件：
 
 * ClickHouse `ORDER BY` 子句里各列的值必须能唯一标识 Postgres 中的一行。
-* 发送任何变更事件行时，无论是更新还是删除，它都必须对 ORDER BY 子句里的列持有相同的值，这些值唯一标识该行。**这些值不能改变，应视为不可变。**`ORDER BY` 子句通常会包含 Postgres 的主键列。用户还会希望包含与查询访问模式一致的列，以优化查询性能。更新不能改变这些列——见[选择主键](/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#choosing-a-primary-key)。
+* 发送任何变更事件行时，无论是更新还是删除，它都必须对 ORDER BY 子句里的列持有相同的值，这些值唯一标识该行。**这些值不能改变，应视为不可变。**`ORDER BY` 子句通常会包含 Postgres 的主键列。用户还会希望包含与查询访问模式一致的列，以优化查询性能。更新不能改变这些列——见[选择主键](https://clickhouse.com/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#choosing-a-primary-key)。
 * 发送更新行时，它必须包含表中所有列的值（取该行的最终状态），以及 `deleted` 列的 0 值，和一个高于此前各行的 `version` 值。
 * 发送删除行时，它必须包含 `ORDER BY 子句`里的所有列，deleted 列值为 1，以及比此前各行更高的 `version` 值。
 * 插入必须包含所有列的值、`deleted` 列的 0 值，以及一个保证低于后续更新的 `version` 号。
 
-Postgres 行的变更事件可以独立地发送到 ClickHouse。如果用户允许已删除的行累积，某个特定行的变更事件也可以**乱序**发送。如果要移除删除事件，那么任何特定 Postgres 行的变更事件必须**按序**发生[如上所述](/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#in-order-delivery-only)（但不同 Postgres 行之间不必如此）。在设计多线程/多进程从 Kafka 消费消息的方案时，必须考虑这些约束。
+Postgres 行的变更事件可以独立地发送到 ClickHouse。如果用户允许已删除的行累积，某个特定行的变更事件也可以**乱序**发送。如果要移除删除事件，那么任何特定 Postgres 行的变更事件必须**按序**发生[如上所述](https://clickhouse.com/blog/clickhouse-postgresql-change-data-capture-cdc-part-1#in-order-delivery-only)（但不同 Postgres 行之间不必如此）。在设计多线程/多进程从 Kafka 消费消息的方案时，必须考虑这些约束。
 
 以上所有要求都需要一个版本号，它要满足所需属性：单调递增，并反映特定行的事件在 Postgres 中的顺序。
 
@@ -483,7 +483,7 @@ WHERE (toYear(date) >= 1990) AND (toYear(date) <= 2000)
 
 ![Final CDC schema.png](https://clickhouse.com/uploads/Final_CDC_schema_021b49888b.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0301-clickhouse-postgresql-change-data-capture-cdc-part-1/01-flow.svg" caption="Postgres 的 WAL 经复制槽与 pgoutput 解码成有序变更流，Debezium 转成事件写入 Kafka，ClickHouse 用 ReplacingMergeTree 按 ORDER BY 去重。" >}}
+![Postgres 的 WAL 经复制槽与 pgoutput 解码成有序变更流，Debezium 转成事件写入 Kafka，ClickHouse 用 ReplacingMergeTree 按 ORDER BY 去重。](/images/posts/clickhouse/blog-0301-clickhouse-postgresql-change-data-capture-cdc-part-1/01-flow.svg)
 
 在系列的下一篇中，我们将为一个测试数据集构建可运行的流水线，重点讲保证各组件正确交互的重要配置项。敬请期待。
 

@@ -40,7 +40,7 @@ Grafana 4.6.1 增加了一些 bug 修复：
 （译注：原文这几行的编号疑似把 issue 号与评论数粘在了一起，例如 `#96816` 应读作 issue #9681，`#95092` 应读作 #9509。这里保留原文写法，方便你回原文核对。）
 这五条里，只有插件那条会被普通用户直接看见——症状是 dashboard 上某块面板全白，而其他面板都正常。它的请求路径值得单独看一下，因为出问题的环节不在 Grafana 里：
 
-{{< figure src="/images/posts/grafana/058-timeshiftgrafanabuzz-1w-issue-20/01-plugin-js-behind-proxy.svg" caption="插件的前端 JS 是一次独立静态资源请求，要穿过认证代理；代理若返回登录页 HTML，浏览器会把它当 JS 解析并失败，插件因此未注册，面板空白。" >}}
+![插件的前端 JS 是一次独立静态资源请求，要穿过认证代理；代理若返回登录页 HTML，浏览器会把它当 JS 解析并失败，插件因此未注册，面板空白。](/images/posts/grafana/058-timeshiftgrafanabuzz-1w-issue-20/01-plugin-js-behind-proxy.svg)
 
 > 💡 **译注**：为什么这条修复值得从「一堆 bug fix」里单拎出来？因为它的排查方向是反直觉的——Grafana 日志正常、dashboard 其他面板正常、浏览器网络面板里那条请求甚至可能显示 200，唯一异常是「内容是 HTML 不是 JS」。凡是在 Grafana 前面架了 nginx auth_request 或 oauth2-proxy 的部署，插件的 `module.js` 都是独立请求，跟主应用走不同的 URL 前缀，鉴权规则漏掉这个前缀时，请求被重定向到登录页，而重定向被当成 200 透传回来，浏览器就得把一段 HTML 当 JavaScript 执行——报的是语法错误，看起来却像是插件本身坏了。升级能修，但更根本的是把插件静态资源路径也纳入鉴权白名单。
 
@@ -111,7 +111,7 @@ Carl Bergquist | 在理想世界里，应用开发团队对跑在 Kubernetes 上
 
 免费报名
 
-{{< figure src="/images/posts/grafana/058-timeshiftgrafanabuzz-1w-issue-20/02-event-timeline.svg" caption="本期出现的五个时间点：11 月连排三场演讲 + 一个 CFP 截止，GrafanaCon EU 落在隔年 3 月。" >}}
+![本期出现的五个时间点：11 月连排三场演讲 + 一个 CFP 截止，GrafanaCon EU 落在隔年 3 月。](/images/posts/grafana/058-timeshiftgrafanabuzz-1w-issue-20/02-event-timeline.svg)
 
 顺带说一句 11 月这四场活动的分工：Øredev 和 InfluxDays 是线下大会，讲的是「监控怎么做」和「Grafana 配 InfluxDB 怎么画」；11 月 15 日那场是线上 webinar，主题是 Kubernetes 上的可观测性，和 Grafana 本体无关，讲的是使用场景；FOSDEM 那条是征稿截止，不是活动日期（活动在隔年 2 月）。周报把四件事排在一起，很容易看成一串活动。
 
@@ -135,7 +135,7 @@ Carl Bergquist | 在理想世界里，应用开发团队对跑在 Kubernetes 上
 
 又一个星期结束了！我们做得怎么样？在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_20&pg=timeshiftgrafanabuzz-1w-issue-20&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_20&pg=timeshiftgrafanabuzz-1w-issue-20&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_20&pg=timeshiftgrafanabuzz-1w-issue-20&plcmt=in-text)。
 
 ---
 

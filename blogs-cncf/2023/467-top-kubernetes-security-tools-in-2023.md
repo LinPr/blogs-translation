@@ -38,8 +38,7 @@ Kubernetes 安全可以分为四层，也就是常说的 4C：
 
 这是必须保障安全的四个层级。但每一层到底意味着什么，又该采取哪些安全措施？别担心，下面逐一解释。
 
-{{< figure src="/images/posts/cncf/467-top-kubernetes-security-tools-in-2023/01-four-cs.svg"
-    caption="4C 分层：Cloud 是地基，Cluster 与 Container 逐层收窄权限，Code 是大多数攻击真正发生的地方；任何一层失守，上层的控制都失去意义。" >}}
+![4C 分层：Cloud 是地基，Cluster 与 Container 逐层收窄权限，Code 是大多数攻击真正发生的地方；任何一层失守，上层的控制都失去意义。](/images/posts/cncf/467-top-kubernetes-security-tools-in-2023/01-four-cs.svg)
 
 ### Cloud
 

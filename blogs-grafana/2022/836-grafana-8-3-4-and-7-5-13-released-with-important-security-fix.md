@@ -24,11 +24,11 @@
 
 v8.3.4 同时包含安全修复与**其他补丁改动**。由于该问题的 CVSS 评级仅为 low，我们决定把修复作为常规补丁版本的一部分发布：
 
-- [下载 Grafana 8.3.4](/grafana/download/8.3.4?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 8.3.4](https://grafana.com/grafana/download/8.3.4?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)
 
 v7.5 系列的最新稳定版本：
 
-- [下载 Grafana 7.5.13](/grafana/download/7.5.13?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 7.5.13](https://grafana.com/grafana/download/7.5.13?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)
 
 ## 转发 OAuth 身份令牌（CVE-2022-21673）
 
@@ -40,8 +40,7 @@ Grafana 7.2 新增了一项特性：允许选择启用的数据源在请求数�
 
 下图对比这个请求本应如何被鉴权，以及实际发生了什么：
 
-{{< figure src="/images/posts/grafana/836-grafana-8-3-4-and-7-5-13-released-with-important-security-fix/01-oauth-forward.svg"
-    caption="预期路径按请求携带的 API token 鉴权；实际路径因为启用了 OAuth 转发、又没有用户会话可依附，回退到了「最近一次登录用户」的身份。" >}}
+![预期路径按请求携带的 API token 鉴权；实际路径因为启用了 OAuth 转发、又没有用户会话可依附，回退到了「最近一次登录用户」的身份。](/images/posts/grafana/836-grafana-8-3-4-and-7-5-13-released-with-important-security-fix/01-oauth-forward.svg)
 
 > 💡 **译注**：为什么 CVSS 只是 low，官方却仍单独写一篇公告？因为这类问题的危害不在「能不能被远程打穿」，而在**权限模型的静默降级**。OAuth 转发本来是为了「数据源按登录用户的身份取数」，让每个人只看到自己有权看的数据；一旦请求来自没有用户会话的 API key，代码里「当前用户」这个隐含前提就失效了，于是拿了一个残留的全局状态（最近登录者）去顶替。结果是机器人的请求以某个人类的身份出去了——审计日志里看起来完全合法，这才是最麻烦的地方。所以修复之外，还要回头看 API token 实际被谁、以多大权限在用。
 
@@ -55,13 +54,13 @@ Grafana 7.2 新增了一项特性：允许选择启用的数据源在请求数�
 
 ## 报告安全问题
 
-如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)，任何包含安全修复的补丁版本，我们都会在该分类下发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)，任何包含安全修复的补丁版本，我们都会在该分类下发布摘要、修复与缓解细节。
 
-你也可以订阅[安全类别的 RSS feed](/tags/security/index.xml?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)。
+你也可以订阅[安全类别的 RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-8-3-4-and-7-5-13-released-with-important-security-fix&plcmt=in-text)。
 
 ---
 

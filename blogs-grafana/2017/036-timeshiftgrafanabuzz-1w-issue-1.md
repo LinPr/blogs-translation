@@ -35,14 +35,14 @@ TimeShift 是我们新开的一个博客系列，每周整理一份围绕 Grafan
 
 我们看到的很多文章都在讲监控的 devops 那一面，但看大家把 Grafana 用到别的场景里同样有意思。
 
-- [**监控加密货币数据**](https://steemit.com/monitoring/@masterofnoneds/monitoring-cryptocurrency-data-with-grafana-dashboard)：Masterofnoneds 正在为 [Coinmarketcap.com](http://Coinmarketcap.com) 上按市值排名的前 25 种加密货币做一块仪表盘。我们希望不久能在[仪表盘仓库](/dashboards?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)里看到它。
+- [**监控加密货币数据**](https://steemit.com/monitoring/@masterofnoneds/monitoring-cryptocurrency-data-with-grafana-dashboard)：Masterofnoneds 正在为 [Coinmarketcap.com](http://Coinmarketcap.com) 上按市值排名的前 25 种加密货币做一块仪表盘。我们希望不久能在[仪表盘仓库](https://grafana.com/dashboards?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)里看到它。
 - [**用 InfluxDB 和 Grafana 监控天气（外加一堆 Arduino）**](https://dzone.com/articles/monitoring-the-weather-with-influxdb-and-grafana-a)：IoT 时代，为什么不自己做一个联网气象站，而非要花钱买现成的呢？
 
 > 💡 **译注**：这几篇推荐其实隐含了一条 2017 年的典型技术栈：采集端用 cAdvisor / Arduino / exporter，存储端用 InfluxDB（当时 Prometheus 还是新选项），展示端用 Grafana。第三篇里 cAdvisor 已经在做容器级指标，第四篇里 Prometheus 开始被拿来和 InfluxDB 对比——这两条路线后来分出了 Prometheus + Grafana 的主流组合与 InfluxDB 2.x 的自成一派。创刊号这一页，正好是一个转向点上的快照。
 
 ## 插件与仪表盘
 
-我们很高兴地看到，自从 Grafana v3 推出新的可插拔架构以来，插件安装量已经超过 100,000 次。你可以在自己的自建环境或 Hosted Grafana 实例里，从[官网](/plugins?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)发现并安装插件。下面是一些最近新增和更新的插件。
+我们很高兴地看到，自从 Grafana v3 推出新的可插拔架构以来，插件安装量已经超过 100,000 次。你可以在自己的自建环境或 Hosted Grafana 实例里，从[官网](https://grafana.com/plugins?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)发现并安装插件。下面是一些最近新增和更新的插件。
 
 - **Carpet plot**：heatmap 图表面板的一个变体，多了一组显示选项。
 - **DalmatinerDB**：一个不搞花活、专为指标场景打造的数据库。
@@ -50,7 +50,7 @@ TimeShift 是我们新开的一个博客系列，每周整理一份围绕 Grafan
 
 下图示意 v3 之后插件是怎么进入一个 Grafana 实例、又分别挂到哪些扩展点上的：
 
-{{< figure src="/images/posts/grafana/036-timeshiftgrafanabuzz-1w-issue-1/01-plugin-arch.svg" caption="Grafana 3 的插件路径：插件从 grafana.com 注册表装进实例，panel 插件挂到前端的可视化类型上并直接影响浏览器里的 dashboard 渲染，datasource 插件则在服务端把查询翻译成时序后端的原生协议。" >}}
+![Grafana 3 的插件路径：插件从 grafana.com 注册表装进实例，panel 插件挂到前端的可视化类型上并直接影响浏览器里的 dashboard 渲染，datasource 插件则在服务端把查询翻译成时序后端的原生协议。](/images/posts/grafana/036-timeshiftgrafanabuzz-1w-issue-1/01-plugin-arch.svg)
 
 > 💡 **译注**：Grafana 3.0 的插件机制把扩展点分成几类，最常见的是 panel 与 datasource。panel 插件是纯前端资源，注册一种新的可视化类型，装完刷新浏览器就能在图表类型里选到；datasource 插件则要处理后端查询——3.0 初期仍以 HTTP 转发为主，后续版本才把数据源插件拆出真正的后端插件（backend plugin）形态，以便在服务端做查询下推与流式返回。这也解释了为什么 Gnocchi 这种改名的插件必须「先卸载再安装」：插件 id 变了，旧版的 `plugin.json` 与面板里保存的引用不会自动迁移。
 
@@ -66,7 +66,7 @@ TimeShift 是我们新开的一个博客系列，每周整理一份围绕 Grafan
 
 这一系列文章里有什么你特别想看到的内容吗？太长？太短？无聊得要命？告诉我们。可以在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)发帖。有你的帮助，我们才能把它做成一份真正有用的资源。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift&pg=timeshiftgrafanabuzz-1w-issue-1&plcmt=in-text)。
 
 ---
 

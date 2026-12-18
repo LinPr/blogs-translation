@@ -21,13 +21,13 @@ Mimir 的目标不是「最好的 Prometheus 后端」，而是「最好的时�
 
 ---
 
-2022 年 3 月，Grafana Labs [发布了 Grafana Mimir](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，这是世界上最可扩展、性能最好的开源时序数据库。Mimir 能撑起极大的规模——[10 亿活跃序列乃至更多](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)——同时具备[易部署](/docs/mimir/latest/operators-guide/getting-started/?pg=blog&plcmt=body-txt)、多租户、持久化存储、高可用，以及[极快的查询性能](/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=blog&plcmt=body-txt)。
+2022 年 3 月，Grafana Labs [发布了 Grafana Mimir](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)，这是世界上最可扩展、性能最好的开源时序数据库。Mimir 能撑起极大的规模——[10 亿活跃序列乃至更多](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)——同时具备[易部署](https://grafana.com/docs/mimir/latest/operators-guide/getting-started/?pg=blog&plcmt=body-txt)、多租户、持久化存储、高可用，以及[极快的查询性能](https://grafana.com/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=blog&plcmt=body-txt)。
 
-自发布起，[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 就能原生消费 Prometheus 指标。但 Mimir 的愿景并不止于做最好的、最可扩展的 Prometheus 后端，而是要做最好的、最可扩展的时序数据库——无论指标来自哪种格式。用户不该为了把指标送到 Mimir 而改自己的代码。
+自发布起，[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 就能原生消费 Prometheus 指标。但 Mimir 的愿景并不止于做最好的、最可扩展的 Prometheus 后端，而是要做最好的、最可扩展的时序数据库——无论指标来自哪种格式。用户不该为了把指标送到 Mimir 而改自己的代码。
 
 所以今天，我们把三个 Mimir write proxy 开源出来：它们可以原生接入 Graphite、Datadog 和 InfluxDB 的指标，并把这些指标存进 Mimir。这些代理在[开源项目](https://github.com/grafana/mimir)中被标记为 experimental，能让用户用现有监控设施快速、简单地接入指标——同时也为 Mimir 接入任何系统的指标打下了基础。
 
-对 Grafana Cloud 用户来说，Graphite proxy 已经正式可用（GA），InfluxDB 也会很快跟上。（还没有 Grafana Cloud 账号？今天就可以[注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+对 Grafana Cloud 用户来说，Graphite proxy 已经正式可用（GA），InfluxDB 也会很快跟上。（还没有 Grafana Cloud 账号？今天就可以[注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 ## 什么是 Grafana Mimir 的 write proxy？
 
@@ -35,7 +35,7 @@ Mimir 的目标不是「最好的 Prometheus 后端」，而是「最好的时�
 
 下图示意这三种原生协议进入 Mimir 的路径：翻译全部发生在 write proxy 这一层，Mimir 只看到标准的 remote write 请求。
 
-{{< figure src="/images/posts/grafana/976-new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/01-write-path.svg" caption="三种原生协议各自由一个 write proxy 翻译成 Prometheus time series，再以 remote write 写入同一个 Mimir 后端。" >}}
+![三种原生协议各自由一个 write proxy 翻译成 Prometheus time series，再以 remote write 写入同一个 Mimir 后端。](/images/posts/grafana/976-new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/01-write-path.svg)
 
 这是 Mimir 架构中的一个关键组件。为了实现这一点，write proxy 让用户能够原生接入来自 Graphite、Datadog 的指标，以及 Influx Line protocol 的指标。只要把 proxy 加为采集 agent（Datadog Agent、Carbon-Relay-NG 等）的一个额外 endpoint，任何指标都会被翻译成 Prometheus time series，并以 Prometheus remote write 格式发出去，最终存进 Mimir。
 
@@ -70,7 +70,7 @@ Graphite 指标：`some.test.metric;my_tag=my_value;another_tag=another_value`
 
 下图对比这两种映射：未打标签的指标只能把命名层级降级成带序号的标签，打标签的指标则能把语义完整的 name 保留在一个 label 里。这也是为什么接入前建议先把 Graphite 指标「加标签」，否则查起来全是 `__n000__`。
 
-{{< figure src="/images/posts/grafana/976-new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/02-graphite-mapping.svg" caption="Graphite 两种命名形态到 Prometheus 标签模型的映射：层级路径被打散成位置标签，命名标签则被收进单个 name 标签。" >}}
+![Graphite 两种命名形态到 Prometheus 标签模型的映射：层级路径被打散成位置标签，命名标签则被收进单个 name 标签。](/images/posts/grafana/976-new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/02-graphite-mapping.svg)
 
 > **依赖**：Graphite write proxy 以独立二进制运行，没有其他依赖。
 
@@ -78,7 +78,7 @@ Graphite 指标：`some.test.metric;my_tag=my_value;another_tag=another_value`
 
 Datadog write proxy 会翻译收到的 Datadog 指标，并把它们与 host tags（Datadog Agent 会单独发送）合并，生成可以转发给 Mimir 的 Prometheus 序列。为了便于合并 metric tag 与 host tag，Datadog write proxy 用 Prometheus 本身作为 host tags 的持久化存储，背后再由一个 memcached 实例提供性能保障。
 
-典型的部署方式是用 `DD_ADDITIONAL_ENDPOINTS` 环境变量，告诉 Datadog Agent 在把指标发给原有目标之外，也发给 Datadog write proxy。要把 Datadog 指标转发到 Grafana Cloud，[使用文档里给出的配置](/docs/grafana-cloud/metrics-datadog/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text)。
+典型的部署方式是用 `DD_ADDITIONAL_ENDPOINTS` 环境变量，告诉 Datadog Agent 在把指标发给原有目标之外，也发给 Datadog write proxy。要把 Datadog 指标转发到 Grafana Cloud，[使用文档里给出的配置](https://grafana.com/docs/grafana-cloud/metrics-datadog/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text)。
 
 支持以下 Datadog endpoint：
 
@@ -119,7 +119,7 @@ Influx Line Protocol 指标：
 
 ## 示例部署：把 Graphite 指标写入 Grafana Mimir
 
-下面我们走一遍如何配置并运行 Graphite write proxy，让它与一个已经在 localhost 的 9090 端口上运行的 Mimir 安装通信。如果没有可用的 Mimir 安装，或者想快速装一个测试环境，可以按 [Grafana Mimir 入门文档](/docs/mimir/latest/operators-guide/getting-started/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text) 操作。
+下面我们走一遍如何配置并运行 Graphite write proxy，让它与一个已经在 localhost 的 9090 端口上运行的 Mimir 安装通信。如果没有可用的 Mimir 安装，或者想快速装一个测试环境，可以按 [Grafana Mimir 入门文档](https://grafana.com/docs/mimir/latest/operators-guide/getting-started/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text) 操作。
 
 ### 收集所需信息
 
@@ -178,9 +178,9 @@ curl -H "Content-Type: application/json" "http://localhost:8008/graphite/metrics
 
 如果你对新增代理、格式或协议有任何建议或贡献，欢迎在 [Mimir proxies GitHub 仓库](https://github.com/grafana/mimir-proxies) 提 issue 或 PR。
 
-如果这些内容让你感兴趣，并且你想帮助打造一个真正无处不在的指标引擎，[我们正在招人！](/about/careers/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text)
+如果这些内容让你感兴趣，并且你想帮助打造一个真正无处不在的指标引擎，[我们正在招人！](https://grafana.com/about/careers/?pg=new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend&plcmt=in-text)
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

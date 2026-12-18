@@ -27,13 +27,13 @@ Cortex 用 Consul 的 KV 存储来共享「把数据分发到各组件」所需�
 
 ## Consul 与 Cortex
 
-Consul 是一个一致性 KV 存储，底层用 raft。这意味着你可以跑一个 Consul 集群，并确信集群里所有节点在被查询时返回相同的数据。在 Cortex 里，我们只用一个 key：[Cortex 的 ring 结构](/blog/2020/01/16/how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/)，里面是 ingester 列表（它们的名字、持有的 token 列表，以及最后一次更新的时间戳）。distributor 往 ingester 发数据时，就是靠这个 ring 知道该发给谁。说起来，我们其实并不需要高一致、高可用的存储来做这件事——Cortex 最初的设计文档里甚至提过直接用 gossip 协议来共享 ring。
+Consul 是一个一致性 KV 存储，底层用 raft。这意味着你可以跑一个 Consul 集群，并确信集群里所有节点在被查询时返回相同的数据。在 Cortex 里，我们只用一个 key：[Cortex 的 ring 结构](https://grafana.com/blog/2020/01/16/how-cortex-is-evolving-to-ingest-1-trillion-samples-a-day/)，里面是 ingester 列表（它们的名字、持有的 token 列表，以及最后一次更新的时间戳）。distributor 往 ingester 发数据时，就是靠这个 ring 知道该发给谁。说起来，我们其实并不需要高一致、高可用的存储来做这件事——Cortex 最初的设计文档里甚至提过直接用 gossip 协议来共享 ring。
 
 ingester 加入集群时会随机生成自己的 token，然后通过把 token 写进 ring 来创建条目。distributor 通过 API 收到数据时，会查 ring 看这个 token 区间归哪个 ingester，然后把数据发过去。
 
 写 Consul 时，ingester 用的是 Compare-and-Swap（CAS）操作：先把 ring 的最新版本拉下来，在内存里更新，再写回存储。但这只有在「更新过程中 ring 没被别人改过」时才成立。ingester 知道自己拿到的是哪个版本的 ring，所以写回 Consul 时可以带上原始版本号；Consul 会检查这个版本号是否仍是最新的，只有在是的情况下才真正更新 ring。
 
-[hash ring 用来分发数据](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)。querier 处理查询时，会依据 ring 里的数据去 ingester 拉最新的数据。
+[hash ring 用来分发数据](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)。querier 处理查询时，会依据 ring 里的数据去 ingester 拉最新的数据。
 
 基本上，distributor 和 querier 一直在盯着 ring 的变化，而 ingester 负责更新 ring。
 
@@ -43,7 +43,7 @@ ingester 每 5 秒就用自己的当前时间戳刷新一次它在 ring 里的�
 
 ring 的读写路径大致是这样：
 
-{{< figure src="/images/posts/grafana/346-how-were-abusing-hashicorps-consul-at-grafana-labs/01-ring-flow.svg" caption="Consul KV 里的单个 ring 是三方共用的中枢：ingester 每 5 秒用 CAS 写回 token 与时间戳，distributor 据它决定样本发给谁，querier 据它决定查询向谁要。" >}}
+![Consul KV 里的单个 ring 是三方共用的中枢：ingester 每 5 秒用 CAS 写回 token 与时间戳，distributor 据它决定样本发给谁，querier 据它决定查询向谁要。](/images/posts/grafana/346-how-were-abusing-hashicorps-consul-at-grafana-labs/01-ring-flow.svg)
 
 在 ingester 不超过 20 个、每个每 5 秒更新一次心跳时（也就是总共每秒 4 次更新），一切都很顺利。但扩到 50 个 ingester 时，CAS 开始崩。大量 ingester 同时做更新，很多 CAS 操作会失败，然后 ingester 需要重试，这反过来又加重了 Consul 的负载。而且在这个规模下，ring 的大小能到一到两兆（虽然此后我们优化过）。
 

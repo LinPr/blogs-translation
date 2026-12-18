@@ -322,7 +322,7 @@ Peak memory usage: 1.31 MiB.
 
 要在 Istio Proxy 里完整支持 MySQL，我们也遇到了一些挑战。连接建立后，必须由服务端先发出第一个数据包，然后把连接升级到 TLS。我们改造了 Istio Proxy，使其能够协调这样的 TLS 升级过程。另外，许多 MySQL 客户端在 TLS 握手中不发送 [SNI 信息](https://knowledge.digicert.com/quovadis/ssl-certificates/ssl-general-topics/what-is-sni-server-name-indication.html#:~:text=Server%20Name%20Indication%20(SNI)%20is,IP%20address%20and%20port%20number.)，而做路由决策恰恰需要它。为此我们创建了形如 `mysql4<subdomain>` 的专用数据库用户，用户名的后缀就是服务域名的前缀。这样代理就能在握手中拿到用户名时把它提取出来并继续传递，用于判断该路由到哪些 ClickHouse 实例。
 
-{{< figure src="/images/posts/clickhouse/blog-0674-mysql-support-in-clickhouse-the-journey/01-flow.svg" caption="BI 工具的连接在 Cloud 里要穿过四层：MySQL 协议兼容层负责语法，Istio Proxy 负责 TLS 升级与路由——因为原生端口不对外暴露，而客户端又常常不发送 SNI，只能把服务名塞进用户名。" >}}
+![BI 工具的连接在 Cloud 里要穿过四层：MySQL 协议兼容层负责语法，Istio Proxy 负责 TLS 升级与路由——因为原生端口不对外暴露，而客户端又常常不发送 SNI，只能把服务名塞进用户名。](/images/posts/clickhouse/blog-0674-mysql-support-in-clickhouse-the-journey/01-flow.svg)
 
 ## 更多选择与可能
 

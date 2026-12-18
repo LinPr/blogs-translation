@@ -244,7 +244,7 @@ VarInt 把每个字节拆成 7 位数据「载荷」位和一个延续位。结�
 
 在讲这些零件在查询执行时如何协同之前，先简要绕道 part merge——文本索引布局在那里同样扮演重要角色。
 
-{{< figure src="/images/posts/clickhouse/blog-0267-clickhouse-full-text-search-object-storage/01-layout.svg" caption="新文本索引的三文件布局与查找顺序：稀疏索引常驻内存定位块，顺扫块内 token 拿到偏移，再读 posting list 得到行号。" >}}
+![新文本索引的三文件布局与查找顺序：稀疏索引常驻内存定位块，顺扫块内 token 拿到偏移，再读 posting list 得到行号。](/images/posts/clickhouse/blog-0267-clickhouse-full-text-search-object-storage/01-layout.svg)
 
 ## 文本索引的高效合并
 
@@ -444,7 +444,7 @@ SELECT col1, col2 FROM table WHERE match(col3, 'connect.*timeout')
 
 下一节我们从实现细节转向配置与用法。
 
-{{< figure src="/images/posts/clickhouse/blog-0267-clickhouse-full-text-search-object-storage/02-exec.svg" caption="三种执行模式的分流：能精确确定行号的谓词走 direct read，只需收窄候选的走 hint，正则类只能退回 granule 级跳过。" >}}
+![三种执行模式的分流：能精确确定行号的谓词走 direct read，只需收窄候选的走 hint，正则类只能退回 granule 级跳过。](/images/posts/clickhouse/blog-0267-clickhouse-full-text-search-object-storage/02-exec.svg)
 
 ## 定义文本索引
 

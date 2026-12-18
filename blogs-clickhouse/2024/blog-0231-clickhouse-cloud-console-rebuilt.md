@@ -83,7 +83,7 @@
 
 token 导出成 JSON 之后，我们还需要把它转成 CSS 才能用在组件里。这里登场的是 [Amazon Style Dictionary](https://amzn.github.io/style-dictionary/#/)。只需一点[定制](https://github.com/ClickHouse/click-ui/blob/main/build-tokens.js)，这个极其灵活的构建系统就能把我们的 JSON 文件按主题拆成一堆充满变量的 CSS 文件，再用一个叫 [styled-components](https://github.com/styled-components/styled-components) 的 css-in-js 库导入到组件里。
 
-{{< figure src="/images/posts/clickhouse/blog-0231-clickhouse-cloud-console-rebuilt/01-flow.svg" caption="设计 token 的流转链路：Figma 里的 Tokens Studio 导出 token JSON，Style Dictionary 在构建期把它编译成按主题拆分的 CSS 变量，Click UI 组件经 styled-components 消费这些变量，最终渲染出 Console 界面。" >}}
+![设计 token 的流转链路：Figma 里的 Tokens Studio 导出 token JSON，Style Dictionary 在构建期把它编译成按主题拆分的 CSS 变量，Click UI 组件经 styled-components 消费这些变量，最终渲染出 Console 界面。](/images/posts/clickhouse/blog-0231-clickhouse-cloud-console-rebuilt/01-flow.svg)
 
 ## Click UI
 

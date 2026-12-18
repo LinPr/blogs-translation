@@ -24,7 +24,7 @@
 
 监控通常与服务器和应用联系在一起，但金融科技自动化平台 Ocrolus 最近需要为一类完全不同的对象建立监控：从近 1,000 台远程用户工作站中获取有意义的数据与洞察。
 
-在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的一场演讲中，Ocrolus 的技术运维经理 Travis Johnson 讲述了他的公司如何做到这一点，同时尽可能复用了业界已有的工具与知识——具体来说就是 Grafana Cloud 与 Prometheus。
+在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的一场演讲中，Ocrolus 的技术运维经理 Travis Johnson 讲述了他的公司如何做到这一点，同时尽可能复用了业界已有的工具与知识——具体来说就是 Grafana Cloud 与 Prometheus。
 
 ![ObservabilityCON 2021 演讲：Ocrolus 如何监控近千台远程工作站](https://a-us.storyblok.com/f/1022730/e098207329/obscon21_wednesday10_session9_ondemand.png)
 
@@ -36,8 +36,7 @@ Johnson 确定自己要的是推模型（push model），于是他选择 Ansible
 
 整条链路最终长这样：
 
-{{< figure src="/images/posts/grafana/817-monitoring-remote-user-workstations-with-prometheus-ansible-and-grafana-cloud/01-push-flow.svg"
-    caption="Ocrolus 的推模型链路：Ansible 把 Grafana Agent 下发到近千台工作站，Agent 主动 remote_write 到 Grafana Cloud，Dashboard 与告警在托管侧消费这些指标。" >}}
+![Ocrolus 的推模型链路：Ansible 把 Grafana Agent 下发到近千台工作站，Agent 主动 remote_write 到 Grafana Cloud，Dashboard 与告警在托管侧消费这些指标。](/images/posts/grafana/817-monitoring-remote-user-workstations-with-prometheus-ansible-and-grafana-cloud/01-push-flow.svg)
 
 之所以必须是推模型，而不像传统 Prometheus 部署那样由服务端拉取：这些机器在员工家中、身处不受控网络，服务端无法保证可达性，只能让采集端向外发起连接。
 
@@ -66,9 +65,9 @@ Johnson 说搭建监控系统本身很轻松，因为 Grafana Cloud 自动处理
 
 所有付出都得到了回报。他说，有了这些新指标，公司得以「围绕把所有机器换成固态硬盘做出数据驱动的决策，而不只是凭大家不喜欢它」。
 
-想进一步了解 Ocrolus 的工作站监控实践，可以观看完整的 [ObservabilityCON 演讲](/go/observabilitycon/2021/monitoring-workstations-prometheus-grafana-cloud/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的所有演讲现在都可以点播观看。
+想进一步了解 Ocrolus 的工作站监控实践，可以观看完整的 [ObservabilityCON 演讲](https://grafana.com/go/observabilitycon/2021/monitoring-workstations-prometheus-grafana-cloud/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的所有演讲现在都可以点播观看。
 
-想进一步了解 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)？[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看我们慷慨的永久免费额度以及适配各种使用场景的套餐。
+想进一步了解 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)？[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看我们慷慨的永久免费额度以及适配各种使用场景的套餐。
 
 ## 总结
 

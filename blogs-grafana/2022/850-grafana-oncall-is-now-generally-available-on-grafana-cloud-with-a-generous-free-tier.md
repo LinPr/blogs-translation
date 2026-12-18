@@ -20,7 +20,7 @@
 
 ---
 
-今天我们宣布 [Grafana OnCall](/products/oncall/?pg=blog&plcmt=body-txt) 在 Grafana Cloud 上正式可用（GA），覆盖所有付费与免费计划。（[获取 Grafana Cloud 并立即试用](/get/?pg=blog&plcmt=body-txt)。）
+今天我们宣布 [Grafana OnCall](https://grafana.com/products/oncall/?pg=blog&plcmt=body-txt) 在 Grafana Cloud 上正式可用（GA），覆盖所有付费与免费计划。（[获取 Grafana Cloud 并立即试用](https://grafana.com/get/?pg=blog&plcmt=body-txt)。）
 
 交付优秀软件的一个重要部分，是在不可避免的事故发生时，确保对的人拿到对的信息。我们希望通过 Grafana OnCall 帮你做到这一点——这是一个易用、开发者优先的值班管理工具，构建在你熟悉且喜爱的 Grafana 技术栈之上。
 
@@ -28,7 +28,7 @@
 
 ## Grafana OnCall GA
 
-[Grafana OnCall 于去年 11 月](/blog/2021/11/09/announcing-grafana-oncall/?pg=blog&plcmt=body-txt)在 ObservabilityCON 上以 beta 预览形式发布，今天我们很高兴它已进阶为正式可用状态。Grafana OnCall 的特性包括：
+[Grafana OnCall 于去年 11 月](https://grafana.com/blog/2021/11/09/announcing-grafana-oncall/?pg=blog&plcmt=body-txt)在 ObservabilityCON 上以 beta 预览形式发布，今天我们很高兴它已进阶为正式可用状态。Grafana OnCall 的特性包括：
 
 - Slack、Telegram、语音与 SMS 告警
 - 轻松创建与管理值班表
@@ -57,19 +57,19 @@
 
 Grafana OnCall 也包含在 Grafana Cloud 慷慨的永久免费额度中，覆盖 3 名 OnCall 用户的 Slack / 语音 / SMS 通知。
 
-你可以[在这里了解更多定价信息](/pricing/?pg=blog&plcmt=body-txt)。
+你可以[在这里了解更多定价信息](https://grafana.com/pricing/?pg=blog&plcmt=body-txt)。
 
 ## 这仅仅是开始
 
-Grafana OnCall 有一份令人兴奋的路线图。今天，我们还同时推出了 [Grafana Incident](https://go2.grafana.com/incident-beta-interest.html?pg=blog&plcmt=body-txt) 的 preview，它通过自动化常见任务、给团队一个专门的工作场所，让事故响应管理更轻松。关于 Grafana Incident 的更多内容，请阅读博客上的[这篇文章](/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=blog&plcmt=body-txt)。
+Grafana OnCall 有一份令人兴奋的路线图。今天，我们还同时推出了 [Grafana Incident](https://go2.grafana.com/incident-beta-interest.html?pg=blog&plcmt=body-txt) 的 preview，它通过自动化常见任务、给团队一个专门的工作场所，让事故响应管理更轻松。关于 Grafana Incident 的更多内容，请阅读博客上的[这篇文章](https://grafana.com/blog/2022/02/02/announcing-grafana-incident-smart-incident-management-for-your-teams/?pg=blog&plcmt=body-txt)。
 
 ## 立即试用 Grafana OnCall
 
 要在 Grafana Cloud 中开始使用 Grafana OnCall，只需点击 Grafana 实例左侧主导航里的 Grafana OnCall 图标。它在 Grafana Cloud 的所有套餐中都可用。
 
-如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[立即注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 与用户数、长期保留，以及高级团队协作特性。
+如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[立即注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 与用户数、长期保留，以及高级团队协作特性。
 
-想进一步了解 Grafana OnCall，可以阅读[文档](/docs/grafana-cloud/oncall/?pg=blog&plcmt=body-txt)，并报名 2 月 23 日的「[Grafana OnCall 入门](/go/webinar/getting-started-with-grafana-oncall/?pg=blog&plcmt=body-txt)」网络研讨会。
+想进一步了解 Grafana OnCall，可以阅读[文档](https://grafana.com/docs/grafana-cloud/oncall/?pg=blog&plcmt=body-txt)，并报名 2 月 23 日的「[Grafana OnCall 入门](https://grafana.com/go/webinar/getting-started-with-grafana-oncall/?pg=blog&plcmt=body-txt)」网络研讨会。
 
 ## 总结
 

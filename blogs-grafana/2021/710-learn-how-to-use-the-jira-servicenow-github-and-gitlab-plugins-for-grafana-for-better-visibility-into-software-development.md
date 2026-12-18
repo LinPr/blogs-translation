@@ -22,18 +22,18 @@
 
 > 本文已更新，以反映 Grafana Enterprise data source 插件在 Grafana Cloud 用户中可用性的变化。
 
-GitHub、GitLab、Jira 和 ServiceNow 是当下最流行的几款软件开发工具，而 Grafana 与它们每一个都有深度集成。可以看看我们的 [Grafana 插件网络研讨会](/go/webinar/grafana-plugins-demo-github-gitlab-jira-servicenow-and-more/?pg=blog&plcmt=body-txt)，其中专门讲了这几个 data source 插件，以及如何搭出一块统一视图（single pane of glass）来查看研发运营指标的最佳实践。
+GitHub、GitLab、Jira 和 ServiceNow 是当下最流行的几款软件开发工具，而 Grafana 与它们每一个都有深度集成。可以看看我们的 [Grafana 插件网络研讨会](https://grafana.com/go/webinar/grafana-plugins-demo-github-gitlab-jira-servicenow-and-more/?pg=blog&plcmt=body-txt)，其中专门讲了这几个 data source 插件，以及如何搭出一块统一视图（single pane of glass）来查看研发运营指标的最佳实践。
 
 Grafana Labs 高级工程经理 Justin Hunthrop 会演示如何用下面这些插件挖掘出研发团队的运转情况，而不必去微观管理日常操作：
 
-- [Jira](/solutions/jira/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
-- [GitHub](/grafana/plugins/grafana-github-datasource/?pg=blog&plcmt=body-txt)（所有 Grafana 用户可用）
-- [GitLab](/solutions/gitlab/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
-- [ServiceNow](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
+- [Jira](https://grafana.com/solutions/jira/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
+- [GitHub](https://grafana.com/grafana/plugins/grafana-github-datasource/?pg=blog&plcmt=body-txt)（所有 Grafana 用户可用）
+- [GitLab](https://grafana.com/solutions/gitlab/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
+- [ServiceNow](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)（Grafana Cloud 账号或 Grafana Enterprise 许可用户可用）
 
-在这场研讨会上，你还会了解到其他 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) data source 插件。更多信息可以看我们的[解决方案页面](/solutions/?pg=blog&plcmt=body-txt)，也可以[联系我们的团队](/contact?about=grafana-enterprise&%3Fpg=blog&plcmt=body-txt&pg=learn-how-to-use-the-jira-servicenow-github-and-gitlab-plugins-for-grafana-for-better-visibility-into-software-development)。
+在这场研讨会上，你还会了解到其他 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) data source 插件。更多信息可以看我们的[解决方案页面](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)，也可以[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&%3Fpg=blog&plcmt=body-txt&pg=learn-how-to-use-the-jira-servicenow-github-and-gitlab-plugins-for-grafana-for-better-visibility-into-software-development)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 14 天免费试用的 Grafana Cloud Pro](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，不限量的 metrics、logs、traces 和用户数，长期保留数据，还能用上一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 14 天免费试用的 Grafana Cloud Pro](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，不限量的 metrics、logs、traces 和用户数，长期保留数据，还能用上一个 Enterprise 插件。*
 
 > 💡 **译注**：这里真正需要留意的是授权边界，而不是插件清单。Grafana OSS 一个 dashboard 里可以混排任意多个数据源，但 Enterprise data source 插件是**在插件加载阶段**就被许可门控的：没有 Cloud 账号或 Enterprise 许可，插件根本装不上，而不是装上之后只报个水印。所以「我的 Grafana 能不能查 Jira」取决于部署形态——自建 OSS 要单独买 Enterprise 许可，Cloud 用户则按套餐是否含 Enterprise 插件来定。同一篇文章里 GitHub 插件对所有人免费、其余三个要授权，这个差异在上表里已经写清楚，读的时候不要把它当成行文疏忽。
 

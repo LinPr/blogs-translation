@@ -36,8 +36,7 @@ KubeDirector 让熟悉 Hadoop、Spark、Cassandra、TensorFlow、Caffe2 等数�
 
 下图是两个 CRD 的分工：`KubeDirectorApp` 描述「长什么样」，`KubeDirectorCluster` 描述「这次起多少」，KubeDirector 负责把两者合成实际的 Pod 与 Service：
 
-{{< figure src="/images/posts/kubernetes/241-kubedirector-the-easy-way-to-run-complex-stateful-applications-on-kubernetes/01-crd-model.svg"
-    caption="应用定义与集群实例解耦：同一份 KubeDirectorApp 可以被任意多个 KubeDirectorCluster 复用，roles 里的 replicas 才决定实际副本数。" >}}
+![应用定义与集群实例解耦：同一份 KubeDirectorApp 可以被任意多个 KubeDirectorCluster 复用，roles 里的 replicas 才决定实际副本数。](/images/posts/kubernetes/241-kubedirector-the-easy-way-to-run-complex-stateful-applications-on-kubernetes/01-crd-model.svg)
 
 要理解 KubeDirector 的组件，可以用类似下面的命令克隆 [GitHub](https://github.com/bluek8s/kubedirector/) 上的仓库：
 

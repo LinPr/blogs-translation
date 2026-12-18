@@ -25,8 +25,7 @@ EKS 上的镜像签名校验有一个现实难题：Kyverno 的 `verifyImages` �
 
 运行在 Pod 容器里的应用（例如 Kyverno）可以利用 AWS Identity and Access Management（IAM）权限，通过 AWS SDK 向 AWS 服务发起 API 请求。IRSA 让这类应用的凭证管理变得可控：你不必手工创建并分发 AWS 凭证给容器，而是把一个 IAM role 关联到某个 Kubernetes ServiceAccount，再让 Pod 使用这个 ServiceAccount。完整步骤见[官方文档](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)。本文会带你走完给 Kyverno ServiceAccount 启用 IAM role 的全过程，并用 Kyverno 的 `verifyImages` 规则验证它确实生效。
 
-{{< figure src="/images/posts/cncf/500-verifying-images-in-a-private-amazon-ecr-with-kyverno-and-iam-roles-for-service-accounts-irsa/01-irsa-chain.svg"
-    caption="校验链路：API Server 收到 Pod 创建请求后把 AdmissionReview 发给 Kyverno，Kyverno 用 ServiceAccount token 向 STS 换取临时凭证，再去 ECR 拉取签名与 manifest 完成校验。" >}}
+![校验链路：API Server 收到 Pod 创建请求后把 AdmissionReview 发给 Kyverno，Kyverno 用 ServiceAccount token 向 STS 换取临时凭证，再去 ECR 拉取签名与 manifest 完成校验。](/images/posts/cncf/500-verifying-images-in-a-private-amazon-ecr-with-kyverno-and-iam-roles-for-service-accounts-irsa/01-irsa-chain.svg)
 
 ## 搭建 EKS 集群
 
@@ -65,8 +64,7 @@ helm upgrade --install kyverno kyverno/kyverno --namespace kyverno --create-name
 
 ## 为 ServiceAccount 启用 IAM role
 
-{{< figure src="/images/posts/cncf/500-verifying-images-in-a-private-amazon-ecr-with-kyverno-and-iam-roles-for-service-accounts-irsa/02-irsa-layers.svg"
-    caption="IRSA 凭证的注入层次：ServiceAccount 注解触发 Pod identity webhook 注入 webhook token 与环境变量，Kyverno 再用它们向 STS 换取临时凭证。" >}}
+![IRSA 凭证的注入层次：ServiceAccount 注解触发 Pod identity webhook 注入 webhook token 与环境变量，Kyverno 再用它们向 STS 换取临时凭证。](/images/posts/cncf/500-verifying-images-in-a-private-amazon-ecr-with-kyverno-and-iam-roles-for-service-accounts-irsa/02-irsa-layers.svg)
 
 ### 为集群创建 IAM OIDC Provider
 

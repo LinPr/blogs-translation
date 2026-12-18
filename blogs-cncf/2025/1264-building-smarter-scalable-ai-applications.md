@@ -96,7 +96,7 @@ WASM 与 GenAI 已经在以某种方式汇合，指向一个更高效、更去�
 
 下图对比了两种部署形态的差别：
 
-{{< figure src="/images/posts/cncf/1264-building-smarter-scalable-ai-applications/01-wasm-vs-cloud.svg" caption="云端推理把所有请求集中到数据中心，数据必须离开设备；WASM 本地优先把执行点推到离数据最近的设备上，用沙箱隔离换取多租户安全，代价是缺少直接的 GPU 通道。" >}}
+![云端推理把所有请求集中到数据中心，数据必须离开设备；WASM 本地优先把执行点推到离数据最近的设备上，用沙箱隔离换取多租户安全，代价是缺少直接的 GPU 通道。](/images/posts/cncf/1264-building-smarter-scalable-ai-applications/01-wasm-vs-cloud.svg)
 
 ### 企业何时该为 GenAI 投资 WASM
 

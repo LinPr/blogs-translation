@@ -28,7 +28,7 @@
 
 ## 稳定性与持久性
 
-几个月前，我们把托管版 Loki 加进了 [Grafana Cloud](/products/cloud/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text) 的产品线。从 v0.2.0 起，Loki 在我们内部 ops 集群里就已经稳定，每月存储约 40TB、5,000 亿行日志。
+几个月前，我们把托管版 Loki 加进了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text) 的产品线。从 v0.2.0 起，Loki 在我们内部 ops 集群里就已经稳定，每月存储约 40TB、5,000 亿行日志。
 
 我们认为这个数据量和这个持续时长已经足够让我们确信：Loki 能够以稳定可靠的方式运行和扩展。这也是我们把托管服务开放给客户生产数据的原因。我们觉得开源用户在生产环境里运行 Loki 时，也应该有同样的信心。
 
@@ -48,14 +48,14 @@
 
 我们对于在生产环境用 Loki 承载自己的日志——以及你的日志——是有信心的，我们也希望你同样有信心。把 Loki 发布为 1.0.0，就是把这件事正式确定下来。
 
-想看更多 [Loki 相关内容](/categories/loki/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)，可以浏览博客，其中包括一篇案例研究，讲印度流行的活动门票购买平台 Paytm Insider 如何在生产中使用 Loki，[把日志与监控成本降低了 75%](/blog/2019/11/19/how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)。
+想看更多 [Loki 相关内容](https://grafana.com/categories/loki/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)，可以浏览博客，其中包括一篇案例研究，讲印度流行的活动门票购买平台 Paytm Insider 如何在生产中使用 Loki，[把日志与监控成本降低了 75%](https://grafana.com/blog/2019/11/19/how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)。
 
 你也可以读读 Loki 的几个关键特性：
 
-- [loki-canary：及早发现日志缺失](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
-- [Docker 日志驱动插件与对 systemd 的支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
-- 用 [pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text) 给非结构化日志加上结构
-- 查询优化，[第一篇](/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)、[第二篇](/blog/2019/08/19/lokis-path-to-ga-query-optimization-part-two/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)、[第三篇](/blog/2019/08/20/lokis-path-to-ga-query-optimization-part-three/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
+- [loki-canary：及早发现日志缺失](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
+- [Docker 日志驱动插件与对 systemd 的支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
+- 用 [pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text) 给非结构化日志加上结构
+- 查询优化，[第一篇](https://grafana.com/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)、[第二篇](https://grafana.com/blog/2019/08/19/lokis-path-to-ga-query-optimization-part-two/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)、[第三篇](https://grafana.com/blog/2019/08/20/lokis-path-to-ga-query-optimization-part-three/?pg=loki-reaches-ga-with-v1-0-0-release&plcmt=in-text)
 
 ## 总结
 

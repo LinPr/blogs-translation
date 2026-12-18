@@ -20,7 +20,7 @@ Jaeger V2：OpenTelemetry 作为现代分布式追踪的核心<br；⚡ 闪电�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

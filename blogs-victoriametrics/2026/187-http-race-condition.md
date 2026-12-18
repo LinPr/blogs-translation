@@ -375,13 +375,13 @@ vmauth 遇到了同样的行为（[#11508](https://github.com/VictoriaMetrics/Vi
 
 另外盯着 [golang/go#81445](https://github.com/golang/go/issues/81445)：如果 Go 有了官方方式等待 transport 用完一个请求，这其中的大部分问题都会消失。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [net/http](/blog/tags/net/http/)
-- [data race](/blog/tags/data-race/)
-- [vmagent](/blog/tags/vmagent/)
-- [vmauth](/blog/tags/vmauth/)
-- [open source](/blog/tags/open-source/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [net/http](https://victoriametrics.com/blog/tags/net/http/)
+- [data race](https://victoriametrics.com/blog/tags/data-race/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [vmauth](https://victoriametrics.com/blog/tags/vmauth/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
 
 ---
 

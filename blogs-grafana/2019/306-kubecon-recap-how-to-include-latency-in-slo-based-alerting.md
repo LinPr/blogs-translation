@@ -75,7 +75,7 @@ Rabenstein 从那里接着讲。他给出的那张表把窗口长度和允许的
 
 下图是长窗与短窗的判定关系：
 
-{{< figure src="/images/posts/grafana/306-kubecon-recap-how-to-include-latency-in-slo-based-alerting/01-compare.svg" caption="长窗单独判定会在故障修复后继续烧一小时，长窗与短窗同时满足才能既在尖峰出现时迅速呼人、又在修复后立刻复位；这就是「多窗口、多燃烧率」告警的核心机制。" >}}
+![长窗单独判定会在故障修复后继续烧一小时，长窗与短窗同时满足才能既在尖峰出现时迅速呼人、又在修复后立刻复位；这就是「多窗口、多燃烧率」告警的核心机制。](/images/posts/grafana/306-kubecon-recap-how-to-include-latency-in-slo-based-alerting/01-compare.svg)
 
 ### 如何配置告警
 
@@ -113,7 +113,7 @@ Grafana Labs 已经把这些想法应用到它托管的 Prometheus/Cortex 服务
 
 Rabenstein 承认，Prometheus 实践者中的传统智慧不鼓励对 histogram 做分区，因为 histogram 在 Prometheus 里非常昂贵。但「我越来越多地遇到需要对 histogram 分区的用例，」他说，「而且我们有足够大的 Prometheus 服务器来做这件事。顺便做个广告，[我最近在 PromCon 做了一场演讲](https://promcon.io/2019-munich/talks/prometheus-histograms-past-present-and-future/)，讲了我在研究如何让 histogram 变得更便宜，希望不用太久就能实现。」
 
-对 Grafana Labs 来说，SLO 是写入在 1 秒内成功率 99.9%，读取在 2.5 秒内成功率 99.5%。「这是 SLO，不是 SLA，」Rabenstein 指出。「我们还没有向客户承诺如果更慢就补偿，但将来我们希望做到。我认为设定一个 SLO 来为你的设计提供依据是条好路。然后如果你能把它转化成 SLA，会让用户非常满意，也会让你比那些在延迟 SLO 上不那么有雄心的竞争对手更有优势。」[此前报道过的加速 PromQL 查询的努力](/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=kubecon-recap-how-to-include-latency-in-slo-based-alerting&plcmt=in-text)就是受延迟 SLO 驱动改进的一个好例子。
+对 Grafana Labs 来说，SLO 是写入在 1 秒内成功率 99.9%，读取在 2.5 秒内成功率 99.5%。「这是 SLO，不是 SLA，」Rabenstein 指出。「我们还没有向客户承诺如果更慢就补偿，但将来我们希望做到。我认为设定一个 SLO 来为你的设计提供依据是条好路。然后如果你能把它转化成 SLA，会让用户非常满意，也会让你比那些在延迟 SLO 上不那么有雄心的竞争对手更有优势。」[此前报道过的加速 PromQL 查询的努力](https://grafana.com/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=kubecon-recap-how-to-include-latency-in-slo-based-alerting&plcmt=in-text)就是受延迟 SLO 驱动改进的一个好例子。
 
 ### 具体怎么做
 

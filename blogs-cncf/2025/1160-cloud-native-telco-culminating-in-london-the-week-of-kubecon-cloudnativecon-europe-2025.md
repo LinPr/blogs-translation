@@ -23,8 +23,7 @@
 
 下图是那一周的时间线，四场活动前后咬合，电信侧议题从会前一直延续到闭幕 keynote：
 
-{{< figure src="/images/posts/cncf/1160-cloud-native-telco-culminating-in-london-the-week-of-kubecon-cloudnativecon-europe-2025/01-week-timeline.svg"
-    caption="3 月 31 日 Sylva Dev Day 与 Open Networking & Edge Summit 开场，4 月 1 日 Cloud Native Telco Day 与主会同期，4 月 4 日由运营商同台的闭幕 keynote 收尾。" >}}
+![3 月 31 日 Sylva Dev Day 与 Open Networking & Edge Summit 开场，4 月 1 日 Cloud Native Telco Day 与主会同期，4 月 4 日由运营商同台的闭幕 keynote 收尾。](/images/posts/cncf/1160-cloud-native-telco-culminating-in-london-the-week-of-kubecon-cloudnativecon-europe-2025/01-week-timeline.svg)
 
 四月的第一周，也就是 3 月 31 日到 4 月 4 日，对伦敦的云原生与电信而言是极其重要的一周，也是展示电信与开源生态联系之紧密的绝佳机会。
 

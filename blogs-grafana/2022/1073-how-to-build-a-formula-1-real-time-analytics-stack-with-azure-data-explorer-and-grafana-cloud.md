@@ -25,7 +25,7 @@
 
 「F1 是最迷人的数据驱动运动之一，」微软高级产品经理 Anshul Sharma 说。「它竞争太激烈了，哪怕十分之一秒的优势都能改变比赛结果。」
 
-Sharma 所在的团队负责 [Azure Data Explorer](https://azure.microsoft.com/en-us/products/data-explorer/)（ADX），一个大数据遥测分析服务。他最近在 GrafanaCONline 上讲了分析在 F1 中的角色。在那场题为「[用 Microsoft Azure Data Explorer (ADX) 和 Grafana 做 F1 遥测分析](/go/grafanaconline/2022/formula-1-telemetry-with-adx-use-case/?pg=blog&plcmt=body-txt)」的分享中，Sharma 展示了车队如何把 ADX 强大的分析引擎与 Grafana 先进的 observability dashboard 结合起来，让遥测数据变得可理解。
+Sharma 所在的团队负责 [Azure Data Explorer](https://azure.microsoft.com/en-us/products/data-explorer/)（ADX），一个大数据遥测分析服务。他最近在 GrafanaCONline 上讲了分析在 F1 中的角色。在那场题为「[用 Microsoft Azure Data Explorer (ADX) 和 Grafana 做 F1 遥测分析](https://grafana.com/go/grafanaconline/2022/formula-1-telemetry-with-adx-use-case/?pg=blog&plcmt=body-txt)」的分享中，Sharma 展示了车队如何把 ADX 强大的分析引擎与 Grafana 先进的 observability dashboard 结合起来，让遥测数据变得可理解。
 
 ## 用数据驱动的决策去追那面格子旗
 
@@ -37,7 +37,7 @@ Sharma 所在的团队负责 [Azure Data Explorer](https://azure.microsoft.com/e
 
 ## 如何用 ADX 和 Grafana Cloud 解决 F1 遥测分析
 
-在那场分享里，Sharma 通过一场 F1 电子游戏里的模拟比赛，让听众站到了 F1 车队经理的位置上。在这段简短的 demo 中，这位自称「电子游戏瘾君子」的人放了一段自己跑数字赛道的录像，以及用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 可视化的遥测分析。
+在那场分享里，Sharma 通过一场 F1 电子游戏里的模拟比赛，让听众站到了 F1 车队经理的位置上。在这段简短的 demo 中，这位自称「电子游戏瘾君子」的人放了一段自己跑数字赛道的录像，以及用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 可视化的遥测分析。
 
 他在数字赛道上跑圈时，dashboard 实时提供了轮胎磨损、总体损伤、引擎温度、RPM 和速度等数据。他演示的这套分析架构可用于可视化反馈、比较表现，并做可靠性检查以确保一切运行平稳。
 
@@ -45,18 +45,18 @@ Sharma 所在的团队负责 [Azure Data Explorer](https://azure.microsoft.com/e
 
 下图是该链路的完整四段：
 
-{{< figure src="/images/posts/grafana/1073-how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud/01-telemetry-pipeline.svg" caption="F1 遥测从赛车经边缘节点进入 Azure Data Explorer，再由 Grafana Cloud 通过官方 ADX 插件查询并实时渲染。" >}}
+![F1 遥测从赛车经边缘节点进入 Azure Data Explorer，再由 Grafana Cloud 通过官方 ADX 插件查询并实时渲染。](/images/posts/grafana/1073-how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud/01-telemetry-pipeline.svg)
 
 数据随后被上传到 ADX，由它充当分析平台。最后数据送到 Grafana，由 Grafana 展示赛车的实时数据和比赛统计。
 
 ADX 支持高体量、高速度和高多样性——结构化、半结构化和自由文本数据都能处理。它针对 PB 级规模下的交互式即席查询做了优化，因此非常适合这个用例。他们把 ADX 和 Grafana 搭配使用有几个原因：
 
-- **一等公民级的 ADX 插件。** 你可以用 [ADX 插件](/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text) 无缝连接并可视化数据，不需要写代码或搭桥接层；只要用连接器按凭据完成配置即可。
+- **一等公民级的 ADX 插件。** 你可以用 [ADX 插件](https://grafana.com/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text) 无缝连接并可视化数据，不需要写代码或搭桥接层；只要用连接器按凭据完成配置即可。
 - **内置的 dashboard 组件。** 速度表（speed gauge）、条状表（bar gauge）等等，与车辆工程师看统计数据的习惯高度吻合，所以他们能很快上手。
 - **毫秒级刷新。** 这支撑了这些车队离不开的近实时体验分析。此外，Grafana Cloud 与 ADX 部署在同一个 Azure region，以降低延迟风险。
 - **高可用。** 因为 Grafana Cloud 通过 Azure marketplace 以托管 Grafana 服务的形式提供，团队可以相信系统会一直可用，而不必操心扩缩容和其他运维工作。
 
-为了把数据从 ADX 里取出来，Sharma 用了 Grafana 查询编辑器的 [query builder 模式](/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text)——它帮助用户以图形化方式定义查询。他指出查询编辑器提供了很多可组合的选项，比如参数、条件、过滤器等等。
+为了把数据从 ADX 里取出来，Sharma 用了 Grafana 查询编辑器的 [query builder 模式](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text)——它帮助用户以图形化方式定义查询。他指出查询编辑器提供了很多可组合的选项，比如参数、条件、过滤器等等。
 
 「它基本上就是个引导式向导，让你在不懂底层 [KQL](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/)（Kusto Query Language）的情况下也能构造查询，」他说。「如果你刚接触 ADX，这非常重要也非常有用。」
 
@@ -66,7 +66,7 @@ Sharma 表示，同一套架构还能支撑其他用例，包括零售、金融�
 
 > 💡 **译注**：这里最值得抄走的不是具体产品，而是选型逻辑的**分层**：ADX 负责「查得动」——它面向的是 PB 级即席查询，靠的是列式存储加索引；Grafana 负责「看得清」——它不碰数据存储，只做查询下发与渲染。两者用官方插件对接，中间没有自研 ETL，所以整套栈能在演示里由一个人几分钟搭出来。反过来说，如果你的数据量根本没到 PB 级、查询也不需要即席，那么引入 ADX 这一层只会增加成本。
 
-*现在就点播* *[Sharma 的完整 GrafanaCONline 分享](/go/grafanaconline/2022/formula-1-telemetry-with-adx-use-case/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text)**。你会了解这套栈能怎样帮到你的业务，也能看到他做的那些可以帮助 F1 车队提升比赛表现的 Grafana dashboard。*
+*现在就点播* *[Sharma 的完整 GrafanaCONline 分享](https://grafana.com/go/grafanaconline/2022/formula-1-telemetry-with-adx-use-case/?pg=how-to-build-a-formula-1-real-time-analytics-stack-with-azure-data-explorer-and-grafana-cloud&plcmt=in-text)**。你会了解这套栈能怎样帮到你的业务，也能看到他做的那些可以帮助 F1 车队提升比赛表现的 Grafana dashboard。*
 
 ---
 

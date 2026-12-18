@@ -38,7 +38,7 @@ Controller 可以跟踪许多对象，包括：
 
 Controller 不执行一次性动作，而是反复把实际状态拉回期望状态：
 
-{{< figure src="/images/posts/cncf/095-kubernetes-controllers-basics/01-reconcile-loop.svg" caption="调谐循环的关键在于「幂等 + 可重复」：每次触发都重新读一遍实际状态再决定动作，因此同一事件被处理多次也不会把集群改坏。" >}}
+![调谐循环的关键在于「幂等 + 可重复」：每次触发都重新读一遍实际状态再决定动作，因此同一事件被处理多次也不会把集群改坏。](/images/posts/cncf/095-kubernetes-controllers-basics/01-reconcile-loop.svg)
 
 ## Controller 的类型
 

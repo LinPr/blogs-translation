@@ -48,8 +48,7 @@ receipts 流程不仅比手工流程更简单，还降低了因沟通不畅导�
 
 下图是这套流程改造前后的关键差别：
 
-{{< figure src="/images/posts/cncf/118-enhancing-the-kubernetes-enhancements-process/01-receipts-flow.svg"
-    caption="跟踪载体从「电子表格 + issue 评论」换成 Git 里的 receipt 文件，报名、校验与跟踪都变成可审计的提交。" >}}
+![跟踪载体从「电子表格 + issue 评论」换成 Git 里的 receipt 文件，报名、校验与跟踪都变成可审计的提交。](/images/posts/cncf/118-enhancing-the-kubernetes-enhancements-process/01-receipts-flow.svg)
 
 > 💡 **译注**：为什么「用 Git 文件替代电子表格」值得单独写一篇博客？因为 KEP 跟踪的核心风险不是效率，而是**状态不可信**：电子表格里的「已报名」和 issue 里的「正在开发」都可能过期，且没有人能证明某个时间点上真实状态是什么。改成 Git commit 之后，每一次状态变化都有 commit hash、作者和时间戳，`git log` 就是审计日志——这正是「不可审计机制」这个词的分量。
 

@@ -43,7 +43,7 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 现在，Grafana 会识别 OTel 日志行，并直接在日志视图中呈现相关元数据。总体而言，这一改动让 OpenTelemetry 日志更易浏览、更快理解，默认就更有用，在高基数或高度结构化的日志环境中尤其明显。
 
-更多信息参见我们的[新特性页面](/whats-new/2026-01-05-enhanced-display-for-opentelemetry-log-lines/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)。
+更多信息参见我们的[新特性页面](https://grafana.com/whats-new/2026-01-05-enhanced-display-for-opentelemetry-log-lines/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)。
 
 ### Logs Drilldown 更新
 
@@ -51,10 +51,10 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 使用 Grafana Logs Drilldown，你无需编写 LogQL 查询即可可视化与探索日志。作为我们 Grafana Drilldown 系列应用（免查询、点选式数据探索）的一部分，Logs Drilldown 现在允许你：
 
-- **配置默认列**：你现在可以直接在插件配置页为 Logs Drilldown [配置默认列](/whats-new/2026-02-13-default-columns-configuration-for-logs-drilldown/?pg=blog&plcmt=body-txt)。这让管理员能基于所选标签集合定义默认显示哪些字段（或列），确保用户立刻看到与其场景最相关的信息。
-- **保存并恢复日志探索**：你现在可以在 Logs Drilldown 中[保存一次日志探索](/whats-new/2026-02-13-save-and-resume-log-explorations-in-logs-drilldown/?pg=blog&plcmt=body-txt)，之后回来继续。保存的探索包含你当时生效的筛选条件，因此不必每次调查问题时重建同一个视图。
+- **配置默认列**：你现在可以直接在插件配置页为 Logs Drilldown [配置默认列](https://grafana.com/whats-new/2026-02-13-default-columns-configuration-for-logs-drilldown/?pg=blog&plcmt=body-txt)。这让管理员能基于所选标签集合定义默认显示哪些字段（或列），确保用户立刻看到与其场景最相关的信息。
+- **保存并恢复日志探索**：你现在可以在 Logs Drilldown 中[保存一次日志探索](https://grafana.com/whats-new/2026-02-13-save-and-resume-log-explorations-in-logs-drilldown/?pg=blog&plcmt=body-txt)，之后回来继续。保存的探索包含你当时生效的筛选条件，因此不必每次调查问题时重建同一个视图。
 
-请查阅我们的[技术文档](/docs/grafana/latest/visualizations/simplified-exploration/logs/?pg=blog&plcmt=body-txt)以了解更多 Logs Drilldown 内容。
+请查阅我们的[技术文档](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/logs/?pg=blog&plcmt=body-txt)以了解更多 Logs Drilldown 内容。
 
 ## 身份与访问管理增强
 
@@ -66,7 +66,7 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 你现在可以直接从身份提供方（IdP）自动化整个用户生命周期与团队结构。
 
-我们去年以公开预览形式[引入了 SCIM](/blog/introducing-scim-provisioning-in-grafana-enterprise-grade-user-management-made-simple/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)，随着 Grafana 12.4 中转为正式可用，我们消除了"首次登录"这个瓶颈。这让集中式运维者能在用户打开应用之前就完成账号的创建、配置与安全设定。
+我们去年以公开预览形式[引入了 SCIM](https://grafana.com/blog/introducing-scim-provisioning-in-grafana-enterprise-grade-user-management-made-simple/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)，随着 Grafana 12.4 中转为正式可用，我们消除了"首次登录"这个瓶颈。这让集中式运维者能在用户打开应用之前就完成账号的创建、配置与安全设定。
 
 不必再管理复杂的同步管道、也不必等用户登录后才分配权限，你现在可以在几分钟内构建、测试并扩展整个工程组织结构。关键收益包括：
 
@@ -74,13 +74,13 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 - **自动化撤销（Automate deprovisioning）**：用户在 IdP 中被停用的那一秒就自动回收席位、立即移除访问，让人安心。
 - **更快扩展（Scale faster）**：相比仅使用 SAML 的客户，SCIM 的早期采用者在 90 天内看到更多活跃用户，因为消除了手工摩擦，加速了平台采用。
 
-了解更多，请查阅我们的[文档](/docs/grafana/next/setup-grafana/configure-access/configure-scim-provisioning/?pg=blog&plcmt=body-txt)和[这篇博客](/blog/the-grafana-cloud-identity-blueprint-balancing-security-and-scale/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)。
+了解更多，请查阅我们的[文档](https://grafana.com/docs/grafana/next/setup-grafana/configure-access/configure-scim-provisioning/?pg=blog&plcmt=body-txt)和[这篇博客](https://grafana.com/blog/the-grafana-cloud-identity-blueprint-balancing-security-and-scale/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)。
 
 ### Saved queries 的 RBAC
 
 *在 Grafana Cloud 与 Grafana Enterprise 中为公开预览*
 
-[Saved queries](/blog/faster-more-collaborative-data-exploration-introducing-saved-queries-in-grafana-cloud/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)——Grafana 中让查询易于保存、分享和复用的功能——现在[支持基于角色的访问控制（RBAC）](/whats-new/2026-02-17-role-based-access-control-for-saved-queries/?pg=blog&plcmt=body-txt)，为团队提供了更清晰、更安全的查询分享与管理方式。
+[Saved queries](https://grafana.com/blog/faster-more-collaborative-data-exploration-introducing-saved-queries-in-grafana-cloud/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)——Grafana 中让查询易于保存、分享和复用的功能——现在[支持基于角色的访问控制（RBAC）](https://grafana.com/whats-new/2026-02-17-role-based-access-control-for-saved-queries/?pg=blog&plcmt=body-txt)，为团队提供了更清晰、更安全的查询分享与管理方式。
 
 提供两个自定义角色：
 
@@ -89,7 +89,7 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 这取代了此前按查询设置分享勾选框的做法，改为一致的、基于角色的权限，让协作编辑 saved queries 更容易，同时不会带来意外改动的风险。
 
-了解更多，请查阅 saved queries [文档](/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt/#saved-queries)。
+了解更多，请查阅 saved queries [文档](https://grafana.com/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/?pg=blog&plcmt=body-txt/#saved-queries)。
 
 ## 扩展 Grafana：数据源更新
 
@@ -101,7 +101,7 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 *在所有 Grafana 版本中正式可用*
 
-[Zabbix data source for Grafana](/grafana/plugins/alexanderzobnin-zabbix-app/?pg=blog&plcmt=body-txt) 6.1 版来了，提供了更广的分享能力与更好的稳定性，带来更顺畅的监控体验。
+[Zabbix data source for Grafana](https://grafana.com/grafana/plugins/alexanderzobnin-zabbix-app/?pg=blog&plcmt=body-txt) 6.1 版来了，提供了更广的分享能力与更好的稳定性，带来更顺畅的监控体验。
 
 关键更新包括：
 
@@ -111,21 +111,21 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 - **用 host tags 做细粒度筛选**：你现在可以在 Grafana 的 Zabbix 查询中直接使用 Zabbix host tags，从而实现更细粒度、更灵活的数据筛选与可视化。
 
-关于 Zabbix 数据源的更多内容见我们的[文档](/docs/plugins/alexanderzobnin-zabbix-app/latest/?pg=blog&plcmt=body-txt)。
+关于 Zabbix 数据源的更多内容见我们的[文档](https://grafana.com/docs/plugins/alexanderzobnin-zabbix-app/latest/?pg=blog&plcmt=body-txt)。
 
 ### Google Sheets 数据源的默认表格
 
 *在所有 Grafana 版本中正式可用*
 
-你现在可以在创建 Google Sheets 数据源时[设置一个默认表格](/whats-new/2026-02-06-default-spreadsheets-in-the-google-sheets-data-source/?pg=blog&plcmt=body-txt)，从而在该数据源被使用时自动可用。这意味着不必反复选择同一个文件，你可以定义一次，然后在仪表盘、面板和查询中复用。
+你现在可以在创建 Google Sheets 数据源时[设置一个默认表格](https://grafana.com/whats-new/2026-02-06-default-spreadsheets-in-the-google-sheets-data-source/?pg=blog&plcmt=body-txt)，从而在该数据源被使用时自动可用。这意味着不必反复选择同一个文件，你可以定义一次，然后在仪表盘、面板和查询中复用。
 
 结果是常见场景的工作流更顺畅，比如在共享表格中跟踪 KPI、可视化运营检查清单，或基于协作维护的数据构建内部仪表盘。
 
-想更多了解面向 Grafana 的 Google Sheets 数据源，请访问我们的[文档](/docs/plugins/grafana-googlesheets-datasource/latest/?pg=blog&plcmt=body-txt)。
+想更多了解面向 Grafana 的 Google Sheets 数据源，请访问我们的[文档](https://grafana.com/docs/plugins/grafana-googlesheets-datasource/latest/?pg=blog&plcmt=body-txt)。
 
 ## 进一步了解 Grafana
 
-关于 Grafana 所有新特性的详尽清单，请查阅我们的 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、Grafana [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或我们的[新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v12-4/?pg=blog&plcmt=body-txt)。
+关于 Grafana 所有新特性的详尽清单，请查阅我们的 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、Grafana [changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或我们的[新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v12-4/?pg=blog&plcmt=body-txt)。
 
 ## 加入 Grafana Labs 社区
 
@@ -133,17 +133,17 @@ OpenTelemetry 日志生产者发送时，log body 里的信息更少，更多数
 
 ## 升级到 Grafana 12.4
 
-今天就来下载 [Grafana 12.4](/grafana/download/12.4.0?pg=blog&plcmt=body-txt)，或者注册 Grafana Cloud 体验所有最新特性——它提供真正有用的永久免费层以及适用于各种场景的套餐。今天就注册一个[免费的 Grafana Cloud](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
+今天就来下载 [Grafana 12.4](https://grafana.com/grafana/download/12.4.0?pg=blog&plcmt=body-txt)，或者注册 Grafana Cloud 体验所有最新特性——它提供真正有用的永久免费层以及适用于各种场景的套餐。今天就注册一个[免费的 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
 
-我们的 [Grafana 升级指南](/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)也为想从更早版本升级的用户提供了分步说明，确保平稳过渡。
+我们的 [Grafana 升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)也为想从更早版本升级的用户提供了分步说明，确保平稳过渡。
 
 ## 特别感谢我们的社区
 
-我们向 [Grafana 社区](/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)致以衷心感谢！
+我们向 [Grafana 社区](https://grafana.com/blog/2023/12/12/the-story-of-grafana-documentary-the-community-behind-the-code/?pg=grafana-12-4-release-all-the-latest-features&plcmt=in-text)致以衷心感谢！
 
 你们的贡献——从 pull request 到宝贵的反馈——对持续增强 Grafana 至关重要。你们的热情与投入激励着 Grafana Labs 不断创新并提升 Grafana 平台。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces、仪表盘等能力最简单的方式。我们提供慷慨的永久免费层以及适用于各种场景的套餐。* *[现在就免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)** 是上手 metrics、logs、traces、仪表盘等能力最简单的方式。我们提供慷慨的永久免费层以及适用于各种场景的套餐。* *[现在就免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 下图汇总 12.4 各部分改动的分布：
 

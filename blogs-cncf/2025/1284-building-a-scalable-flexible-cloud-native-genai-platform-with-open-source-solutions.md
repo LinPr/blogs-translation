@@ -61,8 +61,7 @@ AI 工作负载很复杂，而缺乏管理的复杂性会扼杀交付速度。�
 
 下图是两个层级各自承担的责任边界：
 
-{{< figure src="/images/posts/cncf/1284-building-a-scalable-flexible-cloud-native-genai-platform-with-open-source-solutions/01-two-tier-gateway.svg"
-    caption="Tier 1 网关是所有应用的唯一入口，按供应商类型分流：外部 LLM 由它直接注入凭证转发，自托管模型则转交给 Tier 2 网关，再由 Tier 2 对接 KServe。" >}}
+![Tier 1 网关是所有应用的唯一入口，按供应商类型分流：外部 LLM 由它直接注入凭证转发，自托管模型则转交给 Tier 2 网关，再由 Tier 2 对接 KServe。](/images/posts/cncf/1284-building-a-scalable-flexible-cloud-native-genai-platform-with-open-source-solutions/01-two-tier-gateway.svg)
 
 ### 路由与流量管理
 

@@ -178,8 +178,7 @@ pull secret 是一个令牌，Kubernetes 集群用它来访问私有 Docker regi
 
 部署自动化就完成了！此后只要发生变更，镜像就会被构建、测试并部署。
 
-{{< figure src="/images/posts/kubernetes/181-kubernetes-easy-way/01-cicd-pipeline.svg"
-    caption="自动化之后的链路：代码提交触发构建，单元测试作为闸门，镜像推送到 registry 后再由 Deploy Script 滚动更新集群。" >}}
+![自动化之后的链路：代码提交触发构建，单元测试作为闸门，镜像推送到 registry 后再由 Deploy Script 滚动更新集群。](/images/posts/kubernetes/181-kubernetes-easy-way/01-cicd-pipeline.svg)
 
 ## 结论
 

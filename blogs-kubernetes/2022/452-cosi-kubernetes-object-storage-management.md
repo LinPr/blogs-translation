@@ -54,8 +54,7 @@ COSI Driver 是厂商特定的组件，它从 sidecar 接收请求，调用相�
 
 下图是这三个组件串起来之后的调用链：
 
-{{< figure src="/images/posts/kubernetes/452-cosi-kubernetes-object-storage-management/01-cosi-architecture.svg"
-    caption="COSI 的三层结构：Controller Manager 是唯一的 API 入口，Sidecar 把请求翻译成标准 gRPC，Driver 才真正调用厂商 API；管理员与 DevOps 的权限边界由 BucketClass 一类的集群级对象划定。" >}}
+![COSI 的三层结构：Controller Manager 是唯一的 API 入口，Sidecar 把请求翻译成标准 gRPC，Driver 才真正调用厂商 API；管理员与 DevOps 的权限边界由 BucketClass 一类的集群级对象划定。](/images/posts/kubernetes/452-cosi-kubernetes-object-storage-management/01-cosi-architecture.svg)
 
 ## API
 

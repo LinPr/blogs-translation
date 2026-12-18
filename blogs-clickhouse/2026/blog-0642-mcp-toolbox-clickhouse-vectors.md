@@ -214,7 +214,7 @@ func FormatVectorForClickHouse(vectorFloats []float32) any {
 
 这意味着你的 SQL 可以直接在参数占位符上套用 ClickHouse 的向量函数。整个代码库里只有两个这样的格式化器——一个给 pgvector，一个给 ClickHouse。
 
-{{< figure src="/images/posts/clickhouse/blog-0642-mcp-toolbox-clickhouse-vectors/01-flow.svg" caption="一次工具调用里，Toolbox 把参数里的自然语言拦下来送去嵌入，再把 768 维向量当作驱动层原生类型绑定进 SQL，agent 与向量之间始终隔着一层。" >}}
+![一次工具调用里，Toolbox 把参数里的自然语言拦下来送去嵌入，再把 768 维向量当作驱动层原生类型绑定进 SQL，agent 与向量之间始终隔着一层。](/images/posts/clickhouse/blog-0642-mcp-toolbox-clickhouse-vectors/01-flow.svg)
 
 别被 `?` 迷惑，它跟「prepared statement」不是一回事。我从 `system.query_log` 里把实际执行的语句捞了出来，向量是**以字面量形式内联**的：
 

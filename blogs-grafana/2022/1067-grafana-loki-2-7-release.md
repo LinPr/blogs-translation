@@ -22,11 +22,11 @@ Loki 自 2018 年诞生起就背着「索引要单独一套 KV 存储」的包�
 
 [Grafana Loki 2.7](https://github.com/grafana/loki/releases) 已经发布！
 
-伴随它的是一个让我们相当兴奋的实验性特性：一套重新设计的索引，直接基于 Prometheus TSDB 索引构建。虽然还处在早期阶段，但这个 [Grafana Loki](https://github.com/grafana/loki) 的增强——我们在 [ObservabilityCON 2022 上做过预览](/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)——带来了更小的存储占用、更好的查询性能，以及更多下面会展开讲的东西。
+伴随它的是一个让我们相当兴奋的实验性特性：一套重新设计的索引，直接基于 Prometheus TSDB 索引构建。虽然还处在早期阶段，但这个 [Grafana Loki](https://github.com/grafana/loki) 的增强——我们在 [ObservabilityCON 2022 上做过预览](https://grafana.com/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)——带来了更小的存储占用、更好的查询性能，以及更多下面会展开讲的东西。
 
 ## 我们要解决什么问题？
 
-先简单回顾一下来路。大约四年前 [Grafana Loki 首次亮相](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-loki-2-7-release&plcmt=in-text) 时，需要好几套存储系统：日志「chunk」用对象存储，而 chunk 的索引用的是键值存储，比如 Cassandra。[后来 boltdb shipper 登场](/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?pg=grafana-loki-2-7-release&plcmt=in-text)，去掉了对独立索引存储的依赖，让 Loki 只靠一套对象存储就能跑。
+先简单回顾一下来路。大约四年前 [Grafana Loki 首次亮相](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=grafana-loki-2-7-release&plcmt=in-text) 时，需要好几套存储系统：日志「chunk」用对象存储，而 chunk 的索引用的是键值存储，比如 Cassandra。[后来 boltdb shipper 登场](https://grafana.com/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?pg=grafana-loki-2-7-release&plcmt=in-text)，去掉了对独立索引存储的依赖，让 Loki 只靠一套对象存储就能跑。
 
 这个方案撑了一段时间。但我们一直想让 Loki 更好用、运维更省钱、也更能承载更大的日志规模。当我们在 Grafana Labs 以规模化方式运行 Loki 时（本文写作时，典型的一天大约是 15TB 日志、50 万条唯一 stream），我们发现有可以改进的空间。具体是三个主题：
 
@@ -48,8 +48,7 @@ TSDB 索引还让我们在查询时能更好地规划资源。这不仅对发起
 
 下图对比了两套索引实现的差别：
 
-{{< figure src="/images/posts/grafana/1067-grafana-loki-2-7-release/01-index-compare.svg"
-    caption="boltdb-shipper 与 TSDB index 的取舍：前者把每天每租户的索引整体上传，后者借用 Prometheus TSDB 的索引格式，换来 75% 的体积下降与约 4 倍的扫描速度。" >}}
+![boltdb-shipper 与 TSDB index 的取舍：前者把每天每租户的索引整体上传，后者借用 Prometheus TSDB 的索引格式，换来 75% 的体积下降与约 4 倍的扫描速度。](/images/posts/grafana/1067-grafana-loki-2-7-release/01-index-compare.svg)
 
 **对终端用户：查询性能更好。** 在峰值表现下，我们看到 Loki 现在扫描日志行的速度最高可达 **400GB/s，大约是此前的 4 倍**。改进后的查询规划，加上其他一些增强，让查询响应快得多，用户能更快拿到对自己至关重要的日志数据。
 
@@ -86,8 +85,7 @@ schema_config:
 
 在这个例子里，我们告诉 Loki：从 2022 年 11 月 30 日起使用 TSDB 索引，在此之前继续用 boltdb shipper。Loki 足够聪明，会在后台自己把这件事处理好。以查询为例，用户的操作完全不变，体验却好了很多。
 
-{{< figure src="/images/posts/grafana/1067-grafana-loki-2-7-release/02-schema-timeline.svg"
-    caption="schema_config 是按时间段生效的：from 日期划分分界，新写入的索引走 v12/tsdb，历史索引仍可按原格式读取，一次查询可以横跨两种格式。" >}}
+![schema_config 是按时间段生效的：from 日期划分分界，新写入的索引走 v12/tsdb，历史索引仍可按原格式读取，一次查询可以横跨两种格式。](/images/posts/grafana/1067-grafana-loki-2-7-release/02-schema-timeline.svg)
 
 > 💡 **译注**：`schema_config.configs` 不是一个开关，而是一串带时间戳的规则。Loki 在写入时按「当前时间落在哪一段」决定索引落到哪个前缀、用哪种格式；读取时则按查询的时间范围把请求拆到对应的索引上。所以这次切换**不需要回填或迁移历史索引**——`from: 2022-11-30` 只是划了一条线，线前的数据继续躺在 boltdb 索引里。`period: 24h` 决定索引表的时间粒度（每天一张表），`query_ready_num_days` 则控制索引上传后还要在本地保留多久才彻底转成「只能从对象存储查」，它影响的是查询延迟而不是正确性。也正因为它按日期衔接，两段 `configs` 必须写在同一个文件里、且 `from` 时间递增，中间不能留空档。
 
@@ -101,15 +99,15 @@ Loki 2.7 版本还包含若干其他增强，例如：
 - `label_format` 新增 `__timestamp__` 和 `__line__` 字段
 - 对 Azure blob storage 的支持更完善
 
-想了解 Loki 最新版本的更多信息，请看我们的 [Loki 2.7 release notes](/docs/loki/latest/release-notes/v2-7/?pg=blog&plcmt=body-txt)。也请查阅我们的 [Grafana Loki 升级指南](/docs/loki/latest/upgrading/?pg=blog&plcmt=body-txt#270)，以获得尽可能顺畅的升级体验。
+想了解 Loki 最新版本的更多信息，请看我们的 [Loki 2.7 release notes](https://grafana.com/docs/loki/latest/release-notes/v2-7/?pg=blog&plcmt=body-txt)。也请查阅我们的 [Grafana Loki 升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=blog&plcmt=body-txt#270)，以获得尽可能顺畅的升级体验。
 
-如果你是 Grafana Enterprise Logs（GEL）用户，也请看看 [GEL 1.6 release notes](/docs/enterprise-logs/latest/release-notes/v1-6/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise Logs 文档](/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)——GEL 1.6 正是基于 Loki 2.7 的。
+如果你是 Grafana Enterprise Logs（GEL）用户，也请看看 [GEL 1.6 release notes](https://grafana.com/docs/enterprise-logs/latest/release-notes/v1-6/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise Logs 文档](https://grafana.com/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)——GEL 1.6 正是基于 Loki 2.7 的。
 
-如果你还想深入了解完整的 Grafana LGTM 技术栈（Loki 管日志、Grafana 管可视化、Tempo 管 trace、Mimir 管 metrics），可以点播我们在 ObservabilityCON 2022 的分享「[LGTM: Scale observability with Mimir, Loki, and Tempo](/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)」。
+如果你还想深入了解完整的 Grafana LGTM 技术栈（Loki 管日志、Grafana 管可视化、Tempo 管 trace、Mimir 管 metrics），可以点播我们在 ObservabilityCON 2022 的分享「[LGTM: Scale observability with Mimir, Loki, and Tempo](https://grafana.com/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)」。
 
 感谢所有帮助 Loki 项目成长的使用者和贡献者！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

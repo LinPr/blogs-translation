@@ -38,8 +38,7 @@
 
 **实用判据：** Pod UID 变了吗？变了——那是重建，不是容器重启，restart 计数会归零。没变——还是同一个 Pod 对象，只是里面的容器进程重启了。
 
-{{< figure src="/images/posts/cncf/1433-when-kubernetes-restarts-your-pod-and-when-it-doesnt/01-restart-taxonomy.svg"
-    caption="两种「重启」的判据：Pod UID 变化即为重建（restartCount 归零），UID 不变才是同一 Pod 内的容器重启（restartCount +1）。" >}}
+![两种「重启」的判据：Pod UID 变化即为重建（restartCount 归零），UID 不变才是同一 Pod 内的容器重启（restartCount +1）。](/images/posts/cncf/1433-when-kubernetes-restarts-your-pod-and-when-it-doesnt/01-restart-taxonomy.svg)
 
 ### 核心洞见：kubelet 到底在 watch 什么
 
@@ -110,8 +109,7 @@ for event := range watcher.Events {
 }
 ```
 
-{{< figure src="/images/posts/cncf/1433-when-kubernetes-restarts-your-pod-and-when-it-doesnt/02-configmap-two-paths.svg"
-    caption="同一份 ConfigMap 的两条落地路径：env var 在进程启动时被复制进内存、无法外部修改；volume 挂载靠 kubelet 原子替换 ..data 符号链接，事件是 IN_CREATE 而非 IN_MODIFY。" >}}
+![同一份 ConfigMap 的两条落地路径：env var 在进程启动时被复制进内存、无法外部修改；volume 挂载靠 kubelet 原子替换 ..data 符号链接，事件是 IN_CREATE 而非 IN_MODIFY。](/images/posts/cncf/1433-when-kubernetes-restarts-your-pod-and-when-it-doesnt/02-configmap-two-paths.svg)
 
 ## 场景 2：镜像更新——重建、容器重启与 CrashLoop 的区别
 

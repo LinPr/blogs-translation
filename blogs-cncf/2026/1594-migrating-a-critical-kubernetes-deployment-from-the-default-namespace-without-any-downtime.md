@@ -56,8 +56,7 @@ spec:
 
 所有仍然调用 `auth-svc.default.svc.cluster.local` 的消费方，都会被静默重定向到新命名空间里的真身。没有人在自己那边改一行代码。这和邮局的转寄服务是同一招：你不会挨个拜访每个可能给你寄信的人去更新他们的通讯录，你只要告诉邮局你现在住哪，所有信件都会被转过去，直到人们按自己的节奏、在你完全不需要协调的情况下陆续改掉地址。
 
-{{< figure src="/images/posts/cncf/1594-migrating-a-critical-kubernetes-deployment-from-the-default-namespace-without-any-downtime/01-externalname.svg"
-    caption="集群内路径的转发原理：旧 Service 变成 ExternalName 别名后，kube-dns 对旧名字返回 CNAME，客户端重新解析后连到新命名空间的真实 Service。" >}}
+![集群内路径的转发原理：旧 Service 变成 ExternalName 别名后，kube-dns 对旧名字返回 CNAME，客户端重新解析后连到新命名空间的真实 Service。](/images/posts/cncf/1594-migrating-a-critical-kubernetes-deployment-from-the-default-namespace-without-any-downtime/01-externalname.svg)
 
 只有在你真正确认转发确实生效之后，这个技巧才配得上它的价值。代理上线之后，下一步不是去缩容任何东西，而是盯着跨越切换点的指标：确认打到旧地址的流量真的落在了新部署上，而不是静默失败或在某处打转。只有在这看起来干净之后，旧 Pod 才会被缩容到零，而不是直接删除。缩容到零不花任何成本，还能换来一次即时回滚——以后下游若有什么不对，直接扩回去就行。而直接删除意味着一旦出事就得从零重建，所以没有任何理由过早放弃这张安全网。我们可以把清理工作推迟到之后的某个时间点。
 
@@ -86,8 +85,7 @@ metadata:
 
 生产切换本身反而是无聊的那部分。所有真正的难度都被前置到「把设计做对」上了。一旦方案扎实，执行它更接近于走个形式，而不是一场大事件。
 
-{{< figure src="/images/posts/cncf/1594-migrating-a-critical-kubernetes-deployment-from-the-default-namespace-without-any-downtime/02-cutover.svg"
-    caption="整个迁移的四个阶段：DNS 别名负责集群内流量，临时策略豁免换来的 Ingress 重叠窗口负责集群外流量，最后用缩容到零保留回滚路径。" >}}
+![整个迁移的四个阶段：DNS 别名负责集群内流量，临时策略豁免换来的 Ingress 重叠窗口负责集群外流量，最后用缩容到零保留回滚路径。](/images/posts/cncf/1594-migrating-a-critical-kubernetes-deployment-from-the-default-namespace-without-any-downtime/02-cutover.svg)
 
 ## 为什么这件事的意义不止于一个服务
 

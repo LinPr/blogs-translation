@@ -32,12 +32,11 @@
 
 ## Kubernetes annotations
 
-Kubernetes annotation 正是为解决这个问题而设计的。它常被忽视，但它的用途就是给 Kubernetes 对象附加元数据。Kubernetes 文档说 annotation 可以「把任意的非标识性元数据附加到对象上」。也就是说，annotation 应当用来承载 Kubernetes 之外的元数据，即 Kubernetes 不会用来标识对象的那些元数据。正因如此，annotation 可以装任何类型的数据。这跟 label 形成对照：label 是给 Kubernetes 内部使用的，所以它的结构和取值都[受到约束](/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set)，以便 Kubernetes 能高效利用。
+Kubernetes annotation 正是为解决这个问题而设计的。它常被忽视，但它的用途就是给 Kubernetes 对象附加元数据。Kubernetes 文档说 annotation 可以「把任意的非标识性元数据附加到对象上」。也就是说，annotation 应当用来承载 Kubernetes 之外的元数据，即 Kubernetes 不会用来标识对象的那些元数据。正因如此，annotation 可以装任何类型的数据。这跟 label 形成对照：label 是给 Kubernetes 内部使用的，所以它的结构和取值都[受到约束](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set)，以便 Kubernetes 能高效利用。
 
 下图是两者的分工：
 
-{{< figure src="/images/posts/kubernetes/376-annotating-k8s-for-humans/01-label-vs-annotation.svg"
-    caption="label 进入选择器、参与对象筛选，因此取值必须受限；annotation 不参与选择，只被外部工具和人读取，于是能装 URL、负责人、自由文本。" >}}
+![label 进入选择器、参与对象筛选，因此取值必须受限；annotation 不参与选择，只被外部工具和人读取，于是能装 URL、负责人、自由文本。](/images/posts/kubernetes/376-annotating-k8s-for-humans/01-label-vs-annotation.svg)
 
 > 💡 **译注**：为什么这个区分重要？因为 selector 要对 label 做等值匹配和集合运算，值必须是可索引的短字符串，Kubernetes 才能高效筛选；而 annotation 完全不进入任何索引路径，只随对象一起存取。把 owner、Slack 链接塞进 label 会撑爆长度限制、污染选择器语义，而塞进 annotation 则零成本——这就是「该放哪儿」的判断依据。
 

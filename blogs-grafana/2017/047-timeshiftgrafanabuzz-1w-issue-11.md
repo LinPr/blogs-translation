@@ -24,7 +24,7 @@
 
 本周的动静可以按四个板块看，其中只有「插件」是能马上用上的东西：
 
-{{< figure src="/images/posts/grafana/047-timeshiftgrafanabuzz-1w-issue-11/01-issue-map.svg" caption="第 11 期的内容结构：4.5 仍在准备中，本周可落地的只有两个插件动作；其余是征稿、社区文章与贡献者致谢。" >}}
+![第 11 期的内容结构：4.5 仍在准备中，本周可落地的只有两个插件动作；其余是征稿、社区文章与贡献者致谢。](/images/posts/grafana/047-timeshiftgrafanabuzz-1w-issue-11/01-issue-map.svg)
 
 ## GrafanaCon EU CFP 已开放
 
@@ -93,7 +93,7 @@ pdoan017 接过 robinsonjj 的贡献，又提了一个新 PR，用来保留键�
 
 感谢你们两位花时间排查并修复这个问题，非常感激！
 
-{{< figure src="/images/posts/grafana/047-timeshiftgrafanabuzz-1w-issue-11/02-legend-fix.svg" caption="据原文描述，这个图例 bug 分两步才修完：先修「排序结果不对」，再由第二个 PR 修「顺序不稳定」——即保留键被加入的先后次序。" >}}
+![据原文描述，这个图例 bug 分两步才修完：先修「排序结果不对」，再由第二个 PR 修「顺序不稳定」——即保留键被加入的先后次序。](/images/posts/grafana/047-timeshiftgrafanabuzz-1w-issue-11/02-legend-fix.svg)
 
 > 💡 **译注**：为什么这叫「不显眼的 bug」？因为它只在图例里显形：图是对的，数值也是对的，只是图例条目的先后顺序会变。而人读多序列图时是靠图例顺序做对照的——今天「蓝线=orders、橙线=refunds」，明天刷新一次顺序换过来，读图的人就会得出错误结论，而且很难怀疑到排序上。第二步修复之所以关键，是因为仅做「排序」只是把顺序确定成某个规则，而「保留键被加入的顺序」才是让图例顺序与查询返回的列序一致；Go 里 map 的遍历顺序本身不保证稳定，凡是拿无序结构承载「列序」的地方，都会踩到这一类漂移。
 
@@ -111,7 +111,7 @@ pdoan017 接过 robinsonjj 的贡献，又提了一个新 PR，用来保留键�
 
 告诉我们我们做得如何。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_11&pg=timeshiftgrafanabuzz-1w-issue-11&plcmt=in-text)发帖。帮我们把这份周报做得越来越好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_11&pg=timeshiftgrafanabuzz-1w-issue-11&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_11&pg=timeshiftgrafanabuzz-1w-issue-11&plcmt=in-text)。
 
 ---
 

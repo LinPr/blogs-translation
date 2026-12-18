@@ -42,8 +42,7 @@ Kubernetes 的集群管理不允许共享 GPU，这意味着在整个 ML 负载�
 
 视具体的机器学习类型而定，GPU 的使用方式差异很大。我们可以在实时基础上动态分配时间片段，以此优化 GPU 使用、提高利用率。
 
-{{< figure src="/images/posts/cncf/270-application-customizing-the-scheduler-to-optimize-the-use-of-accelerators-for-machine-learning/02-why-customize.svg"
-    caption="左侧是默认调度器的视野：CPU、内存、网络三项指标；右侧是改造后要补上的能力——把 GPU 纳入过滤与打分、允许一张卡切成多个 sharePOD、并按实时用量决定补位顺序。" >}}
+![左侧是默认调度器的视野：CPU、内存、网络三项指标；右侧是改造后要补上的能力——把 GPU 纳入过滤与打分、允许一张卡切成多个 sharePOD、并按实时用量决定补位顺序。](/images/posts/cncf/270-application-customizing-the-scheduler-to-optimize-the-use-of-accelerators-for-machine-learning/02-why-customize.svg)
 
 ## GPU 分片
 
@@ -55,8 +54,7 @@ Gemini 通过在多个 POD（称为 sharePOD）之间对一张物理 GPU 做**�
 
 下面这张图对应原文的 Figure 4，描绘的是 Gemini GPU 分片的实现：当用户请求一个只占部分 GPU 的 POD 时，Gemini 调度器会分配一个 sharePOD，并请求 device manager 把这个 sharePOD 映射到最适合该请求的工作节点。我们定制的调度器包含一个 front-end，用于采集 sharePOD 的实际 GPU 用量，并回传给 device manager 实时更新总消耗量。这样 Gemini 调度器后端就能决定该工作节点上下一个要调度的 sharePOD 是谁。
 
-{{< figure src="/images/posts/cncf/270-application-customizing-the-scheduler-to-optimize-the-use-of-accelerators-for-machine-learning/01-scheduling-loop.svg"
-    caption="调度闭环：创建 sharePOD → 后端按剩余容量选节点 → device manager 建立 vGPU 映射 → 节点 front-end 采集真实用量并回传，回传值决定下一个补位者。" >}}
+![调度闭环：创建 sharePOD → 后端按剩余容量选节点 → device manager 建立 vGPU 映射 → 节点 front-end 采集真实用量并回传，回传值决定下一个补位者。](/images/posts/cncf/270-application-customizing-the-scheduler-to-optimize-the-use-of-accelerators-for-machine-learning/01-scheduling-loop.svg)
 
 > 💡 **译注**：为什么必须有一个「节点侧采集 → 后端记账」的回路？因为时间片分片本质上是在赌「每个 sharePOD 会主动收敛到它声明的百分比」。GPU 是独占式硬件，一旦某个进程拿到卡就可能一直占着，内核调度器管不到显存里的计算。只有持续拿到真实用量，后端才知道谁超发、谁在挨饿，从而在 GPU 释放的那一刻把机会让给最需要的那个 sharePOD——这也是它跟「静态切分 MIG 分区」最根本的区别：MIG 靠硬件隔离，这里靠用量观测加调度纠偏。
 

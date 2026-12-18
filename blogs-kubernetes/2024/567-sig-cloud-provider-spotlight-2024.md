@@ -44,8 +44,7 @@ SIG Cloud Provider 致力于在 Kubernetes 与各家云厂商之间建立无缝�
 
 两者的差别可以用一张表说清：
 
-{{< figure src="/images/posts/kubernetes/567-sig-cloud-provider-spotlight-2024/01-in-tree-vs-out.svg"
-    caption="in-tree 时代云控制器逻辑跑在 kube-controller-manager 里，与 Kubernetes 同生共死；out-of-tree 之后它成为独立的 cloud-controller-manager，由厂商基于 cloud provider framework 自行构建与发布。" >}}
+![in-tree 时代云控制器逻辑跑在 kube-controller-manager 里，与 Kubernetes 同生共死；out-of-tree 之后它成为独立的 cloud-controller-manager，由厂商基于 cloud provider framework 自行构建与发布。](/images/posts/kubernetes/567-sig-cloud-provider-spotlight-2024/01-in-tree-vs-out.svg)
 
 **Arujjwal**：在读过项目的
 [README](https://github.com/kubernetes/community/blob/master/sig-cloud-provider/README.md) 之后，我了解到 SIG Cloud Provider 负责 Kubernetes 与云厂商的集成。这套流程具体是怎么走的？

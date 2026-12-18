@@ -25,7 +25,7 @@
 
 [Amazon Redshift](https://aws.amazon.com/redshift/) 是最快、使用最广的云数据仓库。它使用 SQL，借助 AWS 设计的硬件与机器学习能力，跨数据仓库、运维数据库和数据湖分析结构化与半结构化数据。
 
-现在，有了这个新插件，用户可以在 [Grafana](/oss/?pg=blog&plcmt=in-text) 中可视化 Redshift 查询结果，充分利用 Grafana 提供的丰富可视化选项，并把它们与其他[来自多个数据源的数据](/docs/grafana/latest/datasources/?pg=blog&plcmt=in-text)组合进同一张 Grafana dashboard。
+现在，有了这个新插件，用户可以在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 中可视化 Redshift 查询结果，充分利用 Grafana 提供的丰富可视化选项，并把它们与其他[来自多个数据源的数据](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=in-text)组合进同一张 Grafana dashboard。
 
 ## Redshift 插件功能
 
@@ -43,7 +43,7 @@
 
 ### 带 macro 的查询编辑器
 
-当我们从性能 dashboard 编辑某个面板时，会看到插件的查询编辑器带有 SQL 语法高亮与自动补全。Schema、Table 和 Column 下拉菜单让你可以浏览数据，并通过 macro 自动把它们注入查询。你可以在文档中查看所有[可用的 macro](/grafana/plugins/grafana-redshift-datasource/?pg=blog&plcmt=in-text)。
+当我们从性能 dashboard 编辑某个面板时，会看到插件的查询编辑器带有 SQL 语法高亮与自动补全。Schema、Table 和 Column 下拉菜单让你可以浏览数据，并通过 macro 自动把它们注入查询。你可以在文档中查看所有[可用的 macro](https://grafana.com/grafana/plugins/grafana-redshift-datasource/?pg=blog&plcmt=in-text)。
 
 > 💡 **译注**：这里的 macro 不是「宏替换」那种文本技巧，而是 Grafana 后端在拼 SQL 时做的标识符转义与作用域限定。为什么必须走它而不是手写表名？因为 Redshift 的表名、列名区分大小写且常含特殊字符，直接字符串拼接既容易出错，也会让同一份面板在不同 schema 下失效。用 macro 后，dashboard 换环境只需改变量，查询文本不用动——这也是后面「模板变量」能成立的前提。
 
@@ -53,7 +53,7 @@
 
 ### 模板变量
 
-想让 dashboard 动态起来，[模板变量](/docs/grafana/latest/variables/?pg=blog&plcmt=in-text)非常有用。模板变量有多种类型（比如文本值、数据源列表），但你也可以用 Redshift 写查询，把查询结果当作变量取值。
+想让 dashboard 动态起来，[模板变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=in-text)非常有用。模板变量有多种类型（比如文本值、数据源列表），但你也可以用 Redshift 写查询，把查询结果当作变量取值。
 
 ![用 Redshift 查询结果填充模板变量的下拉选项](https://a-us.storyblok.com/f/1022730/582064e770/aws-redshift-template-variables.png)
 
@@ -65,7 +65,7 @@
 
 ### 进一步了解 Redshift 插件
 
-你可以从项目的[插件页面](/grafana/plugins/grafana-redshift-datasource/?pg=blog&plcmt=in-text)进一步了解 Grafana 的 Redshift 插件。想进一步了解如何使用 Redshift，可以访问 [Amazon 的概览文档](https://aws.amazon.com/redshift)。
+你可以从项目的[插件页面](https://grafana.com/grafana/plugins/grafana-redshift-datasource/?pg=blog&plcmt=in-text)进一步了解 Grafana 的 Redshift 插件。想进一步了解如何使用 Redshift，可以访问 [Amazon 的概览文档](https://aws.amazon.com/redshift)。
 
 ## 总结
 

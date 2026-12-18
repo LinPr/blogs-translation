@@ -26,7 +26,7 @@
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目对特性有一套[文档齐备的弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才可以被弃用；每个稳定性级别的 API 都有最短存活期。被弃用的 API 是指已标记将在未来某个 Kubernetes 版本中移除的 API；它会在移除前继续工作（弃用后至少一年），但使用时会显示警告。被移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
+Kubernetes 项目对特性有一套[文档齐备的弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一 API 的更新稳定版本可用时才可以被弃用；每个稳定性级别的 API 都有最短存活期。被弃用的 API 是指已标记将在未来某个 Kubernetes 版本中移除的 API；它会在移除前继续工作（弃用后至少一年），但使用时会显示警告。被移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
 
 - 正式发布（GA）或稳定 API 版本可以被标记为弃用，但在 Kubernetes 的同一个大版本内不得移除。
 - Beta 或预发布 API 版本在弃用后必须继续支持 3 个版本。
@@ -36,20 +36,19 @@ Kubernetes 项目对特性有一套[文档齐备的弃用策略](/docs/reference
 
 ## 关于移除 CRI `v1alpha2` API 与 containerd 1.5 支持的说明
 
-在采用[容器运行时接口](/docs/concepts/architecture/cri/)（CRI）以及 v1.24 中移除 dockershim 之后，CRI 成为 Kubernetes 与不同容器运行时交互的受支持且有文档的方式。每个 kubelet 与该节点上的容器运行时协商使用哪个版本的 CRI。
+在采用[容器运行时接口](https://kubernetes.io/docs/concepts/architecture/cri/)（CRI）以及 v1.24 中移除 dockershim 之后，CRI 成为 Kubernetes 与不同容器运行时交互的受支持且有文档的方式。每个 kubelet 与该节点上的容器运行时协商使用哪个版本的 CRI。
 
 Kubernetes 项目建议使用 CRI 版本 `v1`；在 Kubernetes v1.25 中，kubelet 也还能协商使用 CRI `v1alpha2`（它是在加入稳定版 `v1` 接口支持的同时被弃用的）。
 
 Kubernetes v1.26 将不再支持 CRI `v1alpha2`。这次[移除](https://github.com/kubernetes/kubernetes/pull/110618)的后果是：如果容器运行时不支持 CRI `v1`，kubelet 就不会注册该节点。这意味着 containerd 1.5 及更早的次版本不受 Kubernetes 1.26 支持；如果你使用 containerd，必须**先**把 containerd 升级到 1.6.0 或更高版本，再把该节点升级到 Kubernetes v1.26。其他只支持 `v1alpha2` 的容器运行时同样受影响：如果这影响到你，应联系容器运行时厂商寻求建议，或查看其网站获取后续操作说明。
 
-如果你既想用上 v1.26 的特性、又必须使用较旧的容器运行时，可以运行较旧的 kubelet。kubelet 的[支持的版本偏差](/releases/version-skew-policy/#kubelet)允许你运行 v1.25 的 kubelet——它仍然兼容 `v1alpha2` CRI 支持，即使你把控制面升级到 1.26 次版本。
+如果你既想用上 v1.26 的特性、又必须使用较旧的容器运行时，可以运行较旧的 kubelet。kubelet 的[支持的版本偏差](https://kubernetes.io/releases/version-skew-policy/#kubelet)允许你运行 v1.25 的 kubelet——它仍然兼容 `v1alpha2` CRI 支持，即使你把控制面升级到 1.26 次版本。
 
 除了容器运行时本身，像 [stargz-snapshotter](https://github.com/containerd/stargz-snapshotter) 这类在 kubelet 与容器运行时之间充当代理的工具也可能受影响。
 
 下图把这几种组合的兼容关系摊开：
 
-{{< figure src="/images/posts/kubernetes/468-upcoming-changes-in-kubernetes-1-26/01-cri-version-compat.svg"
-    caption="CRI 版本协商的三种组合：kubelet v1.26 只认 CRI v1，遇到只会 v1alpha2 的旧运行时时直接不注册节点；把 kubelet 留在 v1.25 才能继续用旧运行时。" >}}
+![CRI 版本协商的三种组合：kubelet v1.26 只认 CRI v1，遇到只会 v1alpha2 的旧运行时时直接不注册节点；把 kubelet 留在 v1.25 才能继续用旧运行时。](/images/posts/kubernetes/468-upcoming-changes-in-kubernetes-1-26/01-cri-version-compat.svg)
 
 > 💡 **译注**：为什么这里没有「降级兼容」的余地？CRI 是 kubelet 与运行时之间的 gRPC 契约，版本协商发生在节点注册之前：kubelet 打开连接、发版本握手，双方找不到共同版本就干脆不建立运行时服务。于是现象不是「容器跑得慢一点」，而是节点一直进不了 `Ready`，`kubectl get nodes` 里根本看不到它注册上来。这也是为什么升级顺序必须是「先运行时、后 kubelet」——反过来做，节点会在两步之间掉线。
 
@@ -59,15 +58,15 @@ Kubernetes v1.26 将不再支持 CRI `v1alpha2`。这次[移除](https://github.
 
 ### 移除 `v1beta1` 流量控制 API 组
 
-FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta1` API 版本[将在 v1.26 中不再提供](/docs/reference/using-api/deprecation-guide/#flowcontrol-resources-v126)。用户应把 manifest 与 API 客户端迁移到 `flowcontrol.apiserver.k8s.io/v1beta2`，该版本自 v1.23 起可用。
+FlowSchema 与 PriorityLevelConfiguration 的 `flowcontrol.apiserver.k8s.io/v1beta1` API 版本[将在 v1.26 中不再提供](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flowcontrol-resources-v126)。用户应把 manifest 与 API 客户端迁移到 `flowcontrol.apiserver.k8s.io/v1beta2`，该版本自 v1.23 起可用。
 
 ### 移除 `v2beta2` HorizontalPodAutoscaler API
 
-HorizontalPodAutoscaler 的 `autoscaling/v2beta2` API 版本[将在 v1.26 中不再提供](/docs/reference/using-api/deprecation-guide/#horizontalpodautoscaler-v126)。用户应把 manifest 与 API 客户端迁移到 `autoscaling/v2`，该版本自 v1.23 起可用。
+HorizontalPodAutoscaler 的 `autoscaling/v2beta2` API 版本[将在 v1.26 中不再提供](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#horizontalpodautoscaler-v126)。用户应把 manifest 与 API 客户端迁移到 `autoscaling/v2`，该版本自 v1.23 起可用。
 
 ### 移除树内凭证管理代码
 
-在这个即将到来的版本中，属于 Kubernetes 的一部分、针对特定厂商的遗留认证代码将从 `client-go` 和 `kubectl` 中[移除](https://github.com/kubernetes/kubernetes/pull/112341)。现有机制支持两个特定云厂商的认证：Azure 和 Google Cloud。作为替代，Kubernetes 已经提供了厂商中立的[认证插件机制](/docs/reference/access-authn-authz/authentication/#client-go-credential-plugins)——你完全可以在 v1.26 发布之前就切换过去。如果你受影响，可以参考针对 [Azure](https://github.com/Azure/kubelogin#readme) 与 [Google Cloud](https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke) 的后续操作指引。
+在这个即将到来的版本中，属于 Kubernetes 的一部分、针对特定厂商的遗留认证代码将从 `client-go` 和 `kubectl` 中[移除](https://github.com/kubernetes/kubernetes/pull/112341)。现有机制支持两个特定云厂商的认证：Azure 和 Google Cloud。作为替代，Kubernetes 已经提供了厂商中立的[认证插件机制](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#client-go-credential-plugins)——你完全可以在 v1.26 发布之前就切换过去。如果你受影响，可以参考针对 [Azure](https://github.com/Azure/kubelogin#readme) 与 [Google Cloud](https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke) 的后续操作指引。
 
 ### 移除 `kube-proxy` 的 userspace 模式
 
@@ -79,7 +78,7 @@ Kubernetes 正在从树内存储集成转向以容器存储接口（CSI）为准
 
 ### 移除 GlusterFS 树内驱动
 
-树内 GlusterFS driver 在 [v1.25 中已被弃用](/blog/2022/08/23/kubernetes-v1-25-release/#deprecations-and-removals)，并将在 Kubernetes v1.26 中移除。
+树内 GlusterFS driver 在 [v1.25 中已被弃用](https://kubernetes.io/blog/2022/08/23/kubernetes-v1-25-release/#deprecations-and-removals)，并将在 Kubernetes v1.26 中移除。
 
 ### 弃用不具包容性的 `kubectl` 标志
 
@@ -114,7 +113,7 @@ Kubernetes v1.26 将[移除](https://github.com/kubernetes/kubernetes/pull/11212
 
 ## 展望未来
 
-计划在 Kubernetes 1.27 中[移除的 API](/docs/reference/using-api/deprecation-guide/#v1-27) 官方清单包括：
+计划在 Kubernetes 1.27 中[移除的 API](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-27) 官方清单包括：
 
 - CSIStorageCapacity API 的所有 beta 版本；具体为 `storage.k8s.io/v1beta1`
 

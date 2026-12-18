@@ -51,8 +51,7 @@
 
 下图是这四步的关系：每一环都建立在前一环的数据之上，缺了存储层，可视化与告警都只能停留在单次 run 的粒度。
 
-{{< figure src="/images/posts/cncf/396-how-to-gain-observability-into-your-ci-cd-pipeline/01-four-steps.svg"
-    caption="CI/CD 可观测性的四步链路：先采集每次 run 的结构化数据，落进可快速检索的存储，再在其上做仪表盘与告警；聚合视图是这四步共同产出的结果。" >}}
+![CI/CD 可观测性的四步链路：先采集每次 run 的结构化数据，落进可快速检索的存储，再在其上做仪表盘与告警；聚合视图是这四步共同产出的结果。](/images/posts/cncf/396-how-to-gain-observability-into-your-ci-cd-pipeline/01-four-steps.svg)
 
 在良好的 CI/CD 可观测性上投入，回报是 [Lead Time for Changes](https://logz.io/blog/dora-metrics-improving-devops-performance/) 的显著改善，也就是有效缩短一个 commit 跑到生产环境所需的周期时间。
 

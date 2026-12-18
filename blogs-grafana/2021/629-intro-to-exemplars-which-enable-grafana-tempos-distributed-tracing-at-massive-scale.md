@@ -22,13 +22,13 @@
 
 exemplar 最近在可观测性领域是个热门话题，而且理由很充分。
 
-[Prometheus](/oss/prometheus/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 从 2012 年开始、并从 2015 年起真正地颠覆了大规模存储 metrics 的成本结构，[Grafana Loki](/oss/loki/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 在 2018 年颠覆了大规模存储 logs 的成本结构，exemplar 现在正在对 traces 做同样的事。要理解为什么，我们得同时看看云原生生态里可观测性的历史，以及 exemplar 到底带来了什么样的优化。
+[Prometheus](https://grafana.com/oss/prometheus/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 从 2012 年开始、并从 2015 年起真正地颠覆了大规模存储 metrics 的成本结构，[Grafana Loki](https://grafana.com/oss/loki/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 在 2018 年颠覆了大规模存储 logs 的成本结构，exemplar 现在正在对 traces 做同样的事。要理解为什么，我们得同时看看云原生生态里可观测性的历史，以及 exemplar 到底带来了什么样的优化。
 
-本质上，exemplar 是一种通过 ID 从有意义的 metrics 和 logs 跳到 traces 的方法。[Grafana Tempo](/oss/tempo/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 是 Grafana Labs 的[开源、高规模分布式追踪后端](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)，就围绕着这个理念构建——因为 exemplar 让分布式追踪的成本和性能特征变得**好太多**了。理想情况下，你永远不需要对 trace 采样，而 Tempo 让这件事变得现实可行。
+本质上，exemplar 是一种通过 ID 从有意义的 metrics 和 logs 跳到 traces 的方法。[Grafana Tempo](https://grafana.com/oss/tempo/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text) 是 Grafana Labs 的[开源、高规模分布式追踪后端](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)，就围绕着这个理念构建——因为 exemplar 让分布式追踪的成本和性能特征变得**好太多**了。理想情况下，你永远不需要对 trace 采样，而 Tempo 让这件事变得现实可行。
 
 下图是 exemplar 的跳转链路：
 
-{{< figure src="/images/posts/grafana/629-intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/01-exemplar-jump.svg" caption="exemplar 的跳转链路：指标或日志上的一个 ID，直接把 Grafana 指向 Tempo 里那唯一一条 trace，中间不需要任何检索。" >}}
+![exemplar 的跳转链路：指标或日志上的一个 ID，直接把 Grafana 指向 Tempo 里那唯一一条 trace，中间不需要任何检索。](/images/posts/grafana/629-intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/01-exemplar-jump.svg)
 
 ## 历史
 
@@ -115,7 +115,7 @@ foo_created  1520430000.123
 
 把 trace 挂到特定时间点上的特定时间序列或日志行上，你就能做到这一点。至于 trace 本身，你只需要按 ID 建索引，就这么简单。
 
-{{< figure src="/images/posts/grafana/629-intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/02-id-only-index.svg" caption="两种定位 trace 的方式：左侧是常见的「把上下文全放进索引再去搜」，右侧是 exemplar 的路径——上下文从 metrics/logs 借，trace 本体只按 ID 寻址。" >}}
+![两种定位 trace 的方式：左侧是常见的「把上下文全放进索引再去搜」，右侧是 exemplar 的路径——上下文从 metrics/logs 借，trace 本体只按 ID 寻址。](/images/posts/grafana/629-intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/02-id-only-index.svg)
 
 ### 只看有意思的 traces
 
@@ -137,9 +137,9 @@ Prometheus 把整个行业推向了另一套新的取舍，奠定了云原生可
 
 Tempo 的工作是存储海量 trace、把它们放到对象存储里、并按 ID 取回。由于这一切遵循一致的设计，在 metrics、logs 和 traces 之间无缝切换，在真正的云原生规模上成为了可能。
 
-Grafana 自 [7.4 起](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)支持 exemplar。你可以通过 [Grafana Cloud 免费获得 Tempo 的 open beta 访问权](https://go2.grafana.com/tempo-on-grafana-cloud.html?pg=blog&plcmt=in-text)。
+Grafana 自 [7.4 起](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)支持 exemplar。你可以通过 [Grafana Cloud 免费获得 Tempo 的 open beta 访问权](https://go2.grafana.com/tempo-on-grafana-cloud.html?pg=blog&plcmt=in-text)。
 
-最后，一如既往地打个广告：如你所见，今天很多新东西都是多年愿景和准备的结果。我很幸运处在可以选择在哪里工作的位置，而我选择了 Grafana Labs，因为它和我的愿景一致。如果你觉得自己的愿景也相似，或者你只是想看看、支持我们共同的愿景如何从内部被推进，我们正在[尽可能快地招人](/about/careers/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)。
+最后，一如既往地打个广告：如你所见，今天很多新东西都是多年愿景和准备的结果。我很幸运处在可以选择在哪里工作的位置，而我选择了 Grafana Labs，因为它和我的愿景一致。如果你觉得自己的愿景也相似，或者你只是想看看、支持我们共同的愿景如何从内部被推进，我们正在[尽可能快地招人](https://grafana.com/about/careers/?pg=intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale&plcmt=in-text)。
 
 ## 总结
 

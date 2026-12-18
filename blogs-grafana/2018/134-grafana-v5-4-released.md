@@ -34,9 +34,9 @@ Grafana v5.4 带来了新功能、大量增强与 bug 修复。本文会详述�
 
 Grafana v5.4 带来一个新的告警规则设置，名为 `For`，它非常有助于消除误报。如果一条告警规则配置了 `For`，而查询违反了配置的阈值，它会首先从 `OK` 变为 `Pending`。从 `OK` 变为 `Pending` 时，Grafana 不会发送任何通知。一旦这条告警规则的触发状态持续超过 `For` 时长，它才会变为 `Alerting` 并发送告警通知。通常来说，使用这个设置总是个好主意——收到误报往往比等几分钟再收到告警通知更糟。
 
-在截图中你可以看到一条使用 `For` 设置的告警示例时间线。大约 16:04 时告警状态变为 `Pending`，4 分钟后变为 `Alerting`，此时才发送告警通知。一旦序列回落到正常水平，告警规则就回到 `OK`。[了解更多](/docs/alerting/rules/?pg=grafana-v5-4-released&plcmt=in-text#for)。
+在截图中你可以看到一条使用 `For` 设置的告警示例时间线。大约 16:04 时告警状态变为 `Pending`，4 分钟后变为 `Alerting`，此时才发送告警通知。一旦序列回落到正常水平，告警规则就回到 `OK`。[了解更多](https://grafana.com/docs/alerting/rules/?pg=grafana-v5-4-released&plcmt=in-text#for)。
 
-此外，现在还支持关闭 `OK` 告警通知的发送。[了解更多](/docs/alerting/notifications/?pg=grafana-v5-4-released&plcmt=in-text#disable-resolve-message)。
+此外，现在还支持关闭 `OK` 告警通知的发送。[了解更多](https://grafana.com/docs/alerting/notifications/?pg=grafana-v5-4-released&plcmt=in-text#disable-resolve-message)。
 
 下图是 `For` 引入的三态流转，注意 `Pending` 阶段是静默的：
 
@@ -68,13 +68,13 @@ Stackdriver 模板查询编辑器让你从一组 Query Type 中选择。选择�
 
 Stackdriver 是第一个支持自定义模板查询编辑器的数据源。但从 Grafana v5.4 起，所有数据源——包括插件数据源——都可以创建自己专属的模板查询编辑器。
 
-此外，如果 Grafana 运行在 Google Compute Engine（GCE）虚拟机上，现在它可以自动从 metadata server 获取默认凭据。这样做的好处是不必为服务账号生成私钥文件，也不必把该文件上传到 Grafana。[了解更多](/docs/features/datasources/stackdriver/?pg=grafana-v5-4-released&plcmt=in-text#using-gce-default-service-account)。
+此外，如果 Grafana 运行在 Google Compute Engine（GCE）虚拟机上，现在它可以自动从 metadata server 获取默认凭据。这样做的好处是不必为服务账号生成私钥文件，也不必把该文件上传到 Grafana。[了解更多](https://grafana.com/docs/features/datasources/stackdriver/?pg=grafana-v5-4-released&plcmt=in-text#using-gce-default-service-account)。
 
-关于如何开始使用，请阅读[在 Grafana 中使用 Google Stackdriver](/docs/features/datasources/stackdriver/?pg=grafana-v5-4-released&plcmt=in-text) 获取更详细的信息。
+关于如何开始使用，请阅读[在 Grafana 中使用 Google Stackdriver](https://grafana.com/docs/features/datasources/stackdriver/?pg=grafana-v5-4-released&plcmt=in-text) 获取更详细的信息。
 
 ## MySQL 查询构建器
 
-Grafana v5.4 为 MySQL 带来了新的图形化查询构建器。这让 MySQL 的集成更贴近其他一些数据源，也让高级用户和初学者都能更容易地在 MySQL 里处理时间序列。更多内容见[文档](/docs/features/datasources/mysql/?pg=grafana-v5-4-released&plcmt=in-text#query-editor)。
+Grafana v5.4 为 MySQL 带来了新的图形化查询构建器。这让 MySQL 的集成更贴近其他一些数据源，也让高级用户和初学者都能更容易地在 MySQL 里处理时间序列。更多内容见[文档](https://grafana.com/docs/features/datasources/mysql/?pg=grafana-v5-4-released&plcmt=in-text#query-editor)。
 
 ## Graph 面板增强
 

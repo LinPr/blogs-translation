@@ -14,7 +14,7 @@
 
 ## 导读
 
-暴露 [OpenTelemetry Collector](/docs/collector/) 目前需要若干配置步骤。本文的目标是演示`如何在不同 Kubernetes 集群的两个 collector 之间建立安全通信`。（全文分 6 个小节展开。）
+暴露 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 目前需要若干配置步骤。本文的目标是演示`如何在不同 Kubernetes 集群的两个 collector 之间建立安全通信`。（全文分 6 个小节展开。）
 
 ---
 
@@ -71,7 +71,7 @@ user-1:1234
 
 下图展示了目标拓扑。目标是将[测试应用](https://github.com/frzifus/jaeger-otel-test/pkgs/container/jaeger-otel-test) 产生的 trace，经由一个专用 collector 传输到一个可公开访问的集群。接收方 collector 使用传过来的 ['Basic' HTTP 认证](https://datatracker.ietf.org/doc/html/rfc7617) 凭据来校验发送方是否有权存储数据。最终，传输的 trace 会存储到 [Jaeger in-memory](https://www.jaegertracing.io/docs/1.37/deployment/#memory) 中。
 
-![overview diagram](overview-diagram.png)
+![overview diagram](<https://opentelemetry.io/blog/2022/k8s-otel-expose/overview-diagram.png)
 
 下图示意端到端的数据流：
 
@@ -100,7 +100,7 @@ user-1:1234
 
 - 一个 Kubernetes `v1.23.3` 集群，带公网地址，并安装了 [ingress-nginx-controller](https://docs.nginx.com/nginx-ingress-controller/) `v1.2.1`。
 - 一个 Kubernetes `v1.23.3` 边缘集群用于创建测试集群。推荐使用 [Kind](https://kind.sigs.k8s.io/)。
-- 两端都安装了 [OpenTelemetry Operator](/docs/platforms/kubernetes/operator/) `v0.58.0`。
+- 两端都安装了 [OpenTelemetry Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/) `v0.58.0`。
 - 公开集群上安装了 [Jaeger Operator](https://www.jaegertracing.io/docs/1.37/operator/) `v1.37.0`。
 - 公开集群上安装了 [cert-manager](https://cert-manager.io/) `v1.9.1`。
 
@@ -226,7 +226,7 @@ spec:
 
 ### 边缘集群配置
 
-为了能够确定传输 trace 的来源，我们借助 [k8sattributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.58.0/processor/k8sattributesprocessor) 用识别性元数据扩展 span-tags。它在 OpenTelemetry Collector contrib 版本中可用。下一步我们创建一个带必要权限的 service account。若想了解更多关于 K8s 元数据的内容，可阅读此文"[Improved troubleshooting using K8s metadata](/blog/2022/k8s-metadata)"。
+为了能够确定传输 trace 的来源，我们借助 [k8sattributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/v0.58.0/processor/k8sattributesprocessor) 用识别性元数据扩展 span-tags。它在 OpenTelemetry Collector contrib 版本中可用。下一步我们创建一个带必要权限的 service account。若想了解更多关于 K8s 元数据的内容，可阅读此文"[Improved troubleshooting using K8s metadata](https://opentelemetry.io/blog/2022/k8s-metadata)"。
 
 > 💡 **译注**：**k8sattributes processor** 会调用 Kubernetes API 获取 pod/namespace 等元数据，并将其作为 Resource 属性附加到由该 pod 产生的 span 上，便于在后端按节点、pod、deployment 等维度过滤与排查问题。
 
@@ -364,7 +364,7 @@ $ kubectl port-forward deployments/my-in-memory 16686
 Forwarding from 127.0.0.1:16686 -> 16686
 ```
 
-![jaeger-ui on remote cluster](jaeger-ui-remote-cluster.png)
+![jaeger-ui on remote cluster](<https://opentelemetry.io/blog/2022/k8s-otel-expose/jaeger-ui-remote-cluster.png)
 
 ## 结论
 
@@ -374,7 +374,7 @@ Forwarding from 127.0.0.1:16686 -> 16686
 
 - [Securing your OpenTelemetry Collector](https://medium.com/opentelemetry/securing-your-opentelemetry-collector-1a4f9fa5bd6f)
 - [Jaeger Tracing](https://www.jaegertracing.io/docs/)
-- [OpenTelemetry-Collector](/docs/collector/)
+- [OpenTelemetry-Collector](https://opentelemetry.io/docs/collector/)
   - Distributions:
     [contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib#opentelemetry-collector-contrib),
     [core](https://github.com/open-telemetry/opentelemetry-collector)

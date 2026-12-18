@@ -21,7 +21,7 @@
 
 ---
 
-Kubernetes 社区通过减少对长期凭据的依赖，持续推进安全最佳实践。继 Kubernetes v1.33 中成功的 [alpha 发布](/blog/2025/05/07/kubernetes-v1-33-wi-for-image-pulls/)之后，*Service Account Token Integration for Kubelet Credential Providers* 已在 Kubernetes v1.34 晋升为 **beta**，让我们离「从集群中彻底消除长期有效的 image pull secret」这个目标更近了一步。
+Kubernetes 社区通过减少对长期凭据的依赖，持续推进安全最佳实践。继 Kubernetes v1.33 中成功的 [alpha 发布](https://kubernetes.io/blog/2025/05/07/kubernetes-v1-33-wi-for-image-pulls/)之后，*Service Account Token Integration for Kubelet Credential Providers* 已在 Kubernetes v1.34 晋升为 **beta**，让我们离「从集群中彻底消除长期有效的 image pull secret」这个目标更近了一步。
 
 这项增强允许 credential provider 使用工作负载专属的 service account token 去获取 registry 凭据，为传统的 image pull secret 提供了一种安全、短时效的替代方案。
 
@@ -52,11 +52,11 @@ tokenAttributes:
 
 beta 版本在使用 service account token 拉取镜像时，为容器镜像提供了更强的安全隔离。它确保 Pod 只能访问那些「用它们有权使用的 ServiceAccount」拉取过的镜像。这既阻止了对敏感容器镜像的未授权访问，也实现了更细粒度的访问控制：不同工作负载可以根据各自的 ServiceAccount 拥有不同的 registry 权限。
 
-当 credential provider 使用 service account token 时，系统会为每个被拉取的镜像记录 ServiceAccount 身份（namespace、name 与 [UID](/docs/concepts/overview/working-with-objects/names/#uids)）。当某个 Pod 尝试使用一个已缓存的镜像时，系统会校验该 Pod 的 ServiceAccount 是否与最初拉取该镜像时使用的 ServiceAccount 完全一致。
+当 credential provider 使用 service account token 时，系统会为每个被拉取的镜像记录 ServiceAccount 身份（namespace、name 与 [UID](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids)）。当某个 Pod 尝试使用一个已缓存的镜像时，系统会校验该 Pod 的 ServiceAccount 是否与最初拉取该镜像时使用的 ServiceAccount 完全一致。
 
 管理员可以通过删除并重建 ServiceAccount 来吊销对已拉取镜像的访问权——重建会改变 UID，从而使缓存的镜像访问权限失效。
 
-关于这项能力的更多细节，见[镜像拉取凭据校验](/docs/concepts/containers/images/#ensureimagepullcredentialverification)文档。
+关于这项能力的更多细节，见[镜像拉取凭据校验](https://kubernetes.io/docs/concepts/containers/images/#ensureimagepullcredentialverification)文档。
 
 ## 工作原理
 
@@ -108,7 +108,7 @@ providers:
   - 授权基于记录的 ServiceAccount 坐标强制执行，确保 Pod 只能使用「它有权使用的 ServiceAccount」拉取过的镜像
   - 管理员可以通过删除并重建 ServiceAccount 来吊销访问权；UID 改变后，此前记录的授权不再匹配
 
-{{< figure src="/images/posts/kubernetes/664-kubernetes-v1-34-sa-tokens-image-pulls-beta/01-pull-flow.svg" caption="v1.34 的镜像拉取链路：kubelet 只为 Pod 的 ServiceAccount 申请 token，token 交给节点上的 credential provider 换取 registry 凭据，凭据本身不进镜像、也不落盘；拉取成功后会记下 SA 坐标，供本地镜像复用时做授权校验。" >}}
+![v1.34 的镜像拉取链路：kubelet 只为 Pod 的 ServiceAccount 申请 token，token 交给节点上的 credential provider 换取 registry 凭据，凭据本身不进镜像、也不落盘；拉取成功后会记下 SA 坐标，供本地镜像复用时做授权校验。](/images/posts/kubernetes/664-kubernetes-v1-34-sa-tokens-image-pulls-beta/01-pull-flow.svg)
 
 ### Audience 限制
 
@@ -205,7 +205,7 @@ spec:
 
 对 Kubernetes v1.35，我们（Kubernetes SIG Auth）预期该特性会继续停留在 beta，并会持续收集反馈。
 
-你可以在 Kubernetes 文档的[镜像拉取的 service account token](/docs/tasks/administer-cluster/kubelet-credential-provider/#service-account-token-for-image-pulls)页面了解更多。
+你可以在 Kubernetes 文档的[镜像拉取的 service account token](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-credential-provider/#service-account-token-for-image-pulls)页面了解更多。
 
 也可以关注 [KEP-4412](https://kep.k8s.io/4412)，跟踪该特性在未来几个 Kubernetes 版本中的进展。
 

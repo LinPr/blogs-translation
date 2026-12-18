@@ -17,11 +17,11 @@
 
 ## 导读
 
-无论你的数据[在月球上](https://www.linkedin.com/posts/grafana-labs_moonlanding-telemetry-observability-activity-7168727161246351363-AO10)，还是在[你家的地下室](/blog/2023/05/19/monitoring-a-furnace-with-home-assistant-prometheus-and-grafana/?pg=blog&plcmt=body-txt)，Grafana 都能应付。作为监控与可观测性的首选平台，Grafana 多年来一直是你数据可视化的可靠伙伴 —— 部分原因就在于我们始终在寻找新的方式支持用户，无论他们把数据放在哪里。（全文分 3 个小节展开。）
+无论你的数据[在月球上](https://www.linkedin.com/posts/grafana-labs_moonlanding-telemetry-observability-activity-7168727161246351363-AO10)，还是在[你家的地下室](https://grafana.com/blog/2023/05/19/monitoring-a-furnace-with-home-assistant-prometheus-and-grafana/?pg=blog&plcmt=body-txt)，Grafana 都能应付。作为监控与可观测性的首选平台，Grafana 多年来一直是你数据可视化的可靠伙伴 —— 部分原因就在于我们始终在寻找新的方式支持用户，无论他们把数据放在哪里。（全文分 3 个小节展开。）
 
 ---
 
-这就是为什么我们很兴奋地告诉你最新支持的数据源 —— [SurrealDB](https://surrealdb.com/)。我们构建了一个实验版本的 [SurrealDB 数据源](/grafana/plugins/grafana-surrealdb-datasource/?pg=blog&plcmt=body-txt)，帮你把 SurrealDB 的新一代多模态数据库能力与 Grafana 易用的可视化能力结合起来。
+这就是为什么我们很兴奋地告诉你最新支持的数据源 —— [SurrealDB](https://surrealdb.com/)。我们构建了一个实验版本的 [SurrealDB 数据源](https://grafana.com/grafana/plugins/grafana-surrealdb-datasource/?pg=blog&plcmt=body-txt)，帮你把 SurrealDB 的新一代多模态数据库能力与 Grafana 易用的可视化能力结合起来。
 
 我们快速看一下 SurrealDB，并演示直接在 Grafana 中可视化 SurrealDB 数据有多容易。
 
@@ -95,7 +95,7 @@ SurrealDB 插件目前发布时只包含最基础的能力。你可以用内置�
 
 > 💡 **译注**：Grafana 对插件的成熟度分级值得记住 —— **experimental** 表示 API 与配置可能随时变动、不建议用于生产；**public preview** 表示功能基本完整、仍可能有破坏性变更；**GA** 才给出稳定性承诺。文中明确说这个插件处于 experimental，并直白地写了「主要目标是收集反馈、判断是否值得继续开发」，这在开源项目里是相对诚实的表态。另外，SurrealDB 的「多模态」指的是同一个数据库同时支持文档、图、关系、时序等模型，而不是通过多个独立引擎拼装。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -21,15 +21,15 @@
 
 ---
 
-1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
+1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
 3. **vmstorage** 如何处理数据：retention、merge、deduplication……（就是本篇）
-4. [当 metric 遇上 **vminsert**：一段数据投递的故事](/blog/vminsert-how-it-works/)
-5. [**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+4. [当 metric 遇上 **vminsert**：一段数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
-我们已经在[上一篇文章](/blog/vmstorage-how-it-handles-data-ingestion/)里了解了 vmstorage 如何处理来自 vminsert 的数据写入，把数据变成内存中所谓的「raw-row shards」。然而，它们还不能被搜索。
+我们已经在[上一篇文章](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)里了解了 vmstorage 如何处理来自 vminsert 的数据写入，把数据变成内存中所谓的「raw-row shards」。然而，它们还不能被搜索。
 
 如果你忘了细节，不必重读那篇文章——这里是摘要：
 
@@ -245,7 +245,7 @@ merge 过程中被 deduplicate 的 sample 数量：`vm_deduplicated_samples_tota
 
 ### Retention 过滤器与 downsampling（企业版）
 
-如果你用的是[企业版](/products/enterprise/)，retention 过滤器能带来更多灵活性。它们让你根据 label 等条件，为特定类型的数据定义保留期。
+如果你用的是[企业版](https://victoriametrics.com/products/enterprise/)，retention 过滤器能带来更多灵活性。它们让你根据 label 等条件，为特定类型的数据定义保留期。
 
 ```
 -retentionFilter='{team="juniors"}:3d' -retentionFilter='{env=~"dev|staging"}:30d' -retentionPeriod=1y
@@ -373,7 +373,7 @@ total 641M
 
 大小差异相当大，但有明显的规律。每个文件服务于特定目的，并使用不同的压缩策略来优化存储。`values.bin` 总是最大的，因为它保存原始 metric 值。其次通常是 `timestamps.bin`，然后是 `index.bin`。最后，我们加载进内存的文件是 `metaindex.bin`，它要小得多。
 
-下一篇：[当 metric 遇上 **vminsert**：一段数据投递的故事](/blog/vminsert-how-it-works/)
+下一篇：[当 metric 遇上 **vminsert**：一段数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
 
 ## 保持联系
 
@@ -385,12 +385,12 @@ total 641M
 
 如果你想监控服务、跟踪指标、了解各项表现，不妨看看 [VictoriaMetrics](https://docs.victoriametrics.com/)。它是一种快速、**开源**、省成本的方式来守护你的基础设施。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

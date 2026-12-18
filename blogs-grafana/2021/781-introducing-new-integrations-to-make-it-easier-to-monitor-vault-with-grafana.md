@@ -25,8 +25,7 @@ HashiCorp Vault 是一款越来越流行的多云安全工具，它让用户能�
 
 下图是这次新增的两条主路径：
 
-{{< figure src="/images/posts/grafana/781-introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/01-vault-cloud-stream.svg"
-    caption="Vault Cloud 把 metrics 与审计日志直接推到 Grafana Cloud：metrics 走 Prometheus remote write 端点，审计日志走 Loki 端点，一处配置两个凭证即可。" >}}
+![Vault Cloud 把 metrics 与审计日志直接推到 Grafana Cloud：metrics 走 Prometheus remote write 端点，审计日志走 Loki 端点，一处配置两个凭证即可。](/images/posts/grafana/781-introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/01-vault-cloud-stream.svg)
 
 ## 从 Vault Cloud 把指标与日志流式送到 Grafana Cloud
 
@@ -42,7 +41,7 @@ HashiCorp Vault 是一款越来越流行的多云安全工具，它让用户能�
 
 #### 在 Grafana Cloud 一侧
 
-1. 如果还没有账号，先[注册 Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+1. 如果还没有账号，先[注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 2. 点击主站右上角菜单里的 **My Account** 或 **Login**，进入 Cloud Portal。
 3. 在 Cloud Portal 中，于左侧菜单 **Grafana Cloud** 分区下选择你的 stack 名称。
 
@@ -68,7 +67,7 @@ HashiCorp Vault 是一款越来越流行的多云安全工具，它让用户能�
 3. 在 **Grafana Cloud Configuration** 下填入你的 **Endpoint** URL、**Grafana Cloud username** 和 **password**。
 
 1. 点击 **Save**。
-2. HashiCorp 做了一份[示例 HCP Vault Grafana 仪表盘模板](/grafana/dashboards/15124?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)用于指标可视化。如果你更想直接用这份示例模板，按 Grafana Labs 的[添加仪表盘模板的说明](/docs/grafana-cloud/fundamentals/find-and-use-dashboards/?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)把它导入你的 Grafana Cloud 环境。
+2. HashiCorp 做了一份[示例 HCP Vault Grafana 仪表盘模板](https://grafana.com/grafana/dashboards/15124?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)用于指标可视化。如果你更想直接用这份示例模板，按 Grafana Labs 的[添加仪表盘模板的说明](https://grafana.com/docs/grafana-cloud/fundamentals/find-and-use-dashboards/?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)把它导入你的 Grafana Cloud 环境。
 
 #### 在 Vault Cloud 一侧配置日志
 
@@ -91,14 +90,13 @@ HashiCorp Vault 是一款越来越流行的多云安全工具，它让用户能�
 
 下图对比了三种部署形态各自该走哪条路径：
 
-{{< figure src="/images/posts/grafana/781-introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/02-three-paths.svg"
-    caption="Vault 的三种监控入口：托管 Vault Cloud 走原生流式集成，自建 Vault 走打包 Agent 的集成，已有 Prometheus 的用户直接抓 telemetry 端点。" >}}
+![Vault 的三种监控入口：托管 Vault Cloud 走原生流式集成，自建 Vault 走打包 Agent 的集成，已有 Prometheus 的用户直接抓 telemetry 端点。](/images/posts/grafana/781-introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana/02-three-paths.svg)
 
-Grafana Cloud 是开始做可观测性最简单的途径，而且有一个真有用的免费档：包含 10k Prometheus 指标、50GB Loki 日志、50GB Tempo traces 和 3 个用户。[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+Grafana Cloud 是开始做可观测性最简单的途径，而且有一个真有用的免费档：包含 10k Prometheus 指标、50GB Loki 日志、50GB Tempo traces 和 3 个用户。[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ## 用 Prometheus 与 Grafana 监控自管理 Vault 的遥测
 
-对于运维自管理 Vault 的人来说，一个 Vault 集群的运维与使用洞察极为宝贵：它既能帮助理解性能、业务负载和使用场景，也有助于主动的事件响应。这些信息能让运维团队提前看到生产环境中潜在的性能影响或紧急安全问题。Vault 提供了丰富的运维[遥测指标](https://www.vaultproject.io/docs/internals/telemetry)，而 Vault 教育团队新做了一份[设置 Vault 遥测的教程](https://learn.hashicorp.com/tutorials/vault/monitor-telemetry-grafana-prometheus)，用于 Grafana 可视化与 [Prometheus 监控](/oss/prometheus/?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)。
+对于运维自管理 Vault 的人来说，一个 Vault 集群的运维与使用洞察极为宝贵：它既能帮助理解性能、业务负载和使用场景，也有助于主动的事件响应。这些信息能让运维团队提前看到生产环境中潜在的性能影响或紧急安全问题。Vault 提供了丰富的运维[遥测指标](https://www.vaultproject.io/docs/internals/telemetry)，而 Vault 教育团队新做了一份[设置 Vault 遥测的教程](https://learn.hashicorp.com/tutorials/vault/monitor-telemetry-grafana-prometheus)，用于 Grafana 可视化与 [Prometheus 监控](https://grafana.com/oss/prometheus/?pg=introducing-new-integrations-to-make-it-easier-to-monitor-vault-with-grafana&plcmt=in-text)。
 
 ---
 

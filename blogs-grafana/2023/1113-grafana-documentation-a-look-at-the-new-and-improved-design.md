@@ -43,7 +43,7 @@
 
 ### 更好的资源获取
 
-我们现在会在每页底部生成两组不同的资源：「相关文档」（由 [Hugo](https://gohugo.io/) 的 taxonomy 驱动）以及来自 Grafana Labs 的「相关资源」，其中包括[博客文章](/blog/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[网络研讨会](/videos/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)等，供用户继续探索。
+我们现在会在每页底部生成两组不同的资源：「相关文档」（由 [Hugo](https://gohugo.io/) 的 taxonomy 驱动）以及来自 Grafana Labs 的「相关资源」，其中包括[博客文章](https://grafana.com/blog/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[网络研讨会](https://grafana.com/videos/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)等，供用户继续探索。
 
 > 💡 **译注**：为什么要特意提 Hugo 的 taxonomy？因为「相关文档」不是手工维护的列表，而是构建时由内容的前置元数据（分类、标签）反查出来的关联。这意味着作者只要写对 taxonomy 字段，关联关系就会自动出现——这是文档规模变大后仍能维持「相关阅读」质量的关键，否则每新增一篇都要人工回填链接。
 
@@ -51,7 +51,7 @@
 
 这次改版有一个令人兴奋的结果：我们能更直接地听到社区的声音。我们一直在向用户征求反馈，但通过增强反馈功能、增加更直接的提示，我们经历了贡献者告知我们希望改进哪些具体主题的数量显著增长。写作团队很高兴能与用户建立直接联系，也期待收到更多反馈。
 
-我们也欢迎你的贡献！可以先从我们的 [Writers' Toolkit](/docs/writers-toolkit/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 里了解我们的写作流程。
+我们也欢迎你的贡献！可以先从我们的 [Writers' Toolkit](https://grafana.com/docs/writers-toolkit/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 里了解我们的写作流程。
 
 ### Grafana Labs 文档的下一步
 
@@ -61,7 +61,7 @@
 
 总的来说，我们致力于产出并维护尽可能好的技术文档。在一年多一点点的时间里，我们的文档团队规模增长了三倍以上，我们都很期待与你协作。
 
-*开始为 [Grafana Loki](/docs/loki/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[Grafana](/docs/grafana/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[Grafana Tempo](/docs/tempo/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 或 [Grafana Mimir](/docs/mimir/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 做贡献吧！[Writers' Toolkit](https://github.com/grafana/writers-toolkit) 面向任何想为 Grafana Labs 文档做贡献、想了解我们如何构建文档、或者想用技术文档解决一个有趣问题的人。*
+*开始为 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[Grafana](https://grafana.com/docs/grafana/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text)、[Grafana Tempo](https://grafana.com/docs/tempo/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 或 [Grafana Mimir](https://grafana.com/docs/mimir/latest/?pg=grafana-documentation-a-look-at-the-new-and-improved-design&plcmt=in-text) 做贡献吧！[Writers' Toolkit](https://github.com/grafana/writers-toolkit) 面向任何想为 Grafana Labs 文档做贡献、想了解我们如何构建文档、或者想用技术文档解决一个有趣问题的人。*
 
 ---
 

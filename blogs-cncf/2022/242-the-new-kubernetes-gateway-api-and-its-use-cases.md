@@ -48,8 +48,7 @@ SIG-Network 社区为 Gateway API 提出了以下设计目标，以改进 Ingres
 
 四条目标里，角色导向是最能解释「为什么需要新 API」的一条：它把一份 Ingress spec 里搅在一起的三类决策拆开了。
 
-{{< figure src="/images/posts/cncf/242-the-new-kubernetes-gateway-api-and-its-use-cases/01-roles.svg"
-    caption="角色导向的分层：基础设施提供方给出 GatewayClass，集群运维持有 Gateway，应用团队只在自己的 namespace 内写 Route，最底层的 Service 仍由应用自己负责。" >}}
+![角色导向的分层：基础设施提供方给出 GatewayClass，集群运维持有 Gateway，应用团队只在自己的 namespace 内写 Route，最底层的 Service 仍由应用自己负责。](/images/posts/cncf/242-the-new-kubernetes-gateway-api-and-its-use-cases/01-roles.svg)
 
 Kubernetes API Gateway 其他值得注意的能力包括：
 

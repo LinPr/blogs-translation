@@ -28,7 +28,7 @@
 
 这段动画由 ClickHouse 自己渲染。没有绘图库，也没有图像处理脚本。一条 SQL 查询返回每像素一行的结果，内置的 `PNG` 输出格式把这些行变成动画 PNG。地图、标题、时钟和底部的时间轴，都是同一个结果集里的行。连字母都是 SQL：一个存在 `map` 字面量里的 3×5 位图字体。
 
-同一段动画也提供了[动画 PNG](https://raw.githubusercontent.com/ClickHouse/adsb.exposed/faa-outage-2026-11-13/faa-outage-2026-11-13/faa-outage-2026-11-13.png)、[GIF](https://raw.githubusercontent.com/ClickHouse/adsb.exposed/faa-outage-2026-11-13/faa-outage-2026-11-13/faa-outage-2026-11-13.gif) 和 [MP4](/uploads/faa_outage_2026_11_13_57ddad198a.mp4) 三种形式。
+同一段动画也提供了[动画 PNG](https://raw.githubusercontent.com/ClickHouse/adsb.exposed/faa-outage-2026-11-13/faa-outage-2026-11-13/faa-outage-2026-11-13.png)、[GIF](https://raw.githubusercontent.com/ClickHouse/adsb.exposed/faa-outage-2026-11-13/faa-outage-2026-11-13/faa-outage-2026-11-13.gif) 和 [MP4](https://clickhouse.com/uploads/faa_outage_2026_11_13_57ddad198a.mp4) 三种形式。
 
 ## 数据展示了什么 {#what_the_data_shows}
 
@@ -121,7 +121,7 @@ clickhouse local --query "
 
 结果是一个 160 MB 的预聚合像素文件，之后每一步都在本地执行。
 
-{{< figure src="/images/posts/clickhouse/blog-0473-faa-outage-clickhouse-format-png/01-flow.svg" caption="渲染链路：3800 亿行的位置表在服务端按「帧 × 像素」聚合成 900 万行，按小时分 24 次拉回本地落成 160 MB 的 Native 文件，再由一条渲染查询叠成四层、交给 FORMAT PNG 写成 288 帧动画。" >}}
+![渲染链路：3800 亿行的位置表在服务端按「帧 × 像素」聚合成 900 万行，按小时分 24 次拉回本地落成 160 MB 的 Native 文件，再由一条渲染查询叠成四层、交给 FORMAT PNG 写成 288 帧动画。](/images/posts/clickhouse/blog-0473-faa-outage-clickhouse-format-png/01-flow.svg)
 
 ## 第 2 步：用 `FORMAT PNG` 渲染 {#step_2_render_with_format_png}
 

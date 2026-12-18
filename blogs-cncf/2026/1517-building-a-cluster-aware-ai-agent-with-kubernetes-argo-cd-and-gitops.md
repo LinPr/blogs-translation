@@ -81,8 +81,7 @@
 
 下图是交付链路——注意箭头最后落在 Git 上，而不是直接落在集群上：
 
-{{< figure src="/images/posts/cncf/1517-building-a-cluster-aware-ai-agent-with-kubernetes-argo-cd-and-gitops/01-delivery-chain.svg"
-    caption="交付链路：GitHub Actions 产出以 commit SHA 为 tag 的镜像，Image Updater 轮询到新 tag 后提交回 kustomization.yaml，Argo CD 再按 Git 收敛集群——集群状态永远可回溯到某次 commit。" >}}
+![交付链路：GitHub Actions 产出以 commit SHA 为 tag 的镜像，Image Updater 轮询到新 tag 后提交回 kustomization.yaml，Argo CD 再按 Git 收敛集群——集群状态永远可回溯到某次 commit。](/images/posts/cncf/1517-building-a-cluster-aware-ai-agent-with-kubernetes-argo-cd-and-gitops/01-delivery-chain.svg)
 
 ---
 
@@ -160,8 +159,7 @@ RAG 是当代 AI 助手能用的原因。代码助手读你本地工作区的仓
 
 下图是运行时侧：两条路径共用同一个 Pod，但只有 `/diagnose` 会出网到 API Server 读状态，而这条链路是只读的：
 
-{{< figure src="/images/posts/cncf/1517-building-a-cluster-aware-ai-agent-with-kubernetes-argo-cd-and-gitops/02-runtime-modes.svg"
-    caption="运行时结构：FastAPI 是唯一的 HTTP 入口，/ask 只带 prompt 直连 Ollama，/diagnose 额外走只读 ServiceAccount 读集群状态；模型权重由 PVC 持久化，避免每次启动重拉。" >}}
+![运行时结构：FastAPI 是唯一的 HTTP 入口，/ask 只带 prompt 直连 Ollama，/diagnose 额外走只读 ServiceAccount 读集群状态；模型权重由 PVC 持久化，避免每次启动重拉。](/images/posts/cncf/1517-building-a-cluster-aware-ai-agent-with-kubernetes-argo-cd-and-gitops/02-runtime-modes.svg)
 
 ---
 

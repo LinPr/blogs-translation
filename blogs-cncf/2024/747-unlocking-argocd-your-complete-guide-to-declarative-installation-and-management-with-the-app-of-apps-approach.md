@@ -164,8 +164,7 @@ kubectl kustomize --enable-helm | kubectl apply -f -
 
 下图对比了「一次性引导」与「引导之后的持续收敛」这两个阶段：
 
-{{< figure src="/images/posts/cncf/747-unlocking-argocd-your-complete-guide-to-declarative-installation-and-management-with-the-app-of-apps-approach/01-bootstrap.svg"
-    caption="引导阶段：Kustomize 渲染 Helm chart 与配套清单，一次 apply 落地，之后集群状态由 Git 中的声明持续收敛。" >}}
+![引导阶段：Kustomize 渲染 Helm chart 与配套清单，一次 apply 落地，之后集群状态由 Git 中的声明持续收敛。](/images/posts/cncf/747-unlocking-argocd-your-complete-guide-to-declarative-installation-and-management-with-the-app-of-apps-approach/01-bootstrap.svg)
 
 ## ArgoCD CLI
 
@@ -377,8 +376,7 @@ resources:
 - base/application-argocd.yaml           # Managing Argo with Argo (App of Apps concept) using ArgoCD Application definition
 ```
 
-{{< figure src="/images/posts/cncf/747-unlocking-argocd-your-complete-guide-to-declarative-installation-and-management-with-the-app-of-apps-approach/02-app-of-apps.svg"
-    caption="App of Apps 的收敛关系：root 应用指向 Git 里的一个目录，由它派生出的子应用反过来管理 ArgoCD 自身的 Helm chart、仓库凭据与业务应用。" >}}
+![App of Apps 的收敛关系：root 应用指向 Git 里的一个目录，由它派生出的子应用反过来管理 ArgoCD 自身的 Helm chart、仓库凭据与业务应用。](/images/posts/cncf/747-unlocking-argocd-your-complete-guide-to-declarative-installation-and-management-with-the-app-of-apps-approach/02-app-of-apps.svg)
 
 > 💡 **译注**：为什么要费这个劲让 ArgoCD 管自己？因为「安装 ArgoCD」这一步如果只能手工 `kubectl apply`，那 ArgoCD 的版本、values、ingress 配置就成了集群里唯一不受 Git 管辖的部分——而这个部分恰恰是最不该漂移的。App of Apps 的做法是把 ArgoCD 自己的 Helm chart 也变成 Git 里的一个路径，让 root Application 去同步它。代价是引导阶段存在一个「鸡生蛋」的窗口：root Application 本身必须先用 `kubectl apply` 落地一次，之后所有变更才走 Git。这一点在原文的流程里体现得很清楚，也是所有自托管 GitOps 工具的共性。
 

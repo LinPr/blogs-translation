@@ -22,7 +22,7 @@
 
 ---
 
-[kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 是一个让 Kubernetes 管理员能快速、轻松引导出最小可用集群的工具，而且这些集群完全符合 [Certified Kubernetes](https://github.com/cncf/k8s-conformance/blob/master/terms-conditions/Certified_Kubernetes_Terms.md) 的规范要求。它自 2016 年起由 [SIG Cluster Lifecycle](https://github.com/kubernetes/community/tree/master/sig-cluster-lifecycle) 持续开发，现在我们很高兴地宣布：它已经从 beta 毕业到 stable，正式可用（GA）了！
+[kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 是一个让 Kubernetes 管理员能快速、轻松引导出最小可用集群的工具，而且这些集群完全符合 [Certified Kubernetes](https://github.com/cncf/k8s-conformance/blob/master/terms-conditions/Certified_Kubernetes_Terms.md) 的规范要求。它自 2016 年起由 [SIG Cluster Lifecycle](https://github.com/kubernetes/community/tree/master/sig-cluster-lifecycle) 持续开发，现在我们很高兴地宣布：它已经从 beta 毕业到 stable，正式可用（GA）了！
 
 kubeadm 的这个 GA 版本是 Kubernetes 生态演进中的一个重要事件，它为「稳定性至关重要」的这个领域带来了稳定性。
 
@@ -30,7 +30,7 @@ kubeadm 的目标是为 Kubernetes 集群的搭建与管理提供一个基础性
 
 ## kubeadm 的范围
 
-kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一组必要的维护任务。kubeadm 接口的核心非常简单：运行 [`kubeadm init`](/docs/reference/setup-tools/kubeadm/kubeadm-init/) 创建新的控制平面节点，运行 [`kubeadm join`](/docs/reference/setup-tools/kubeadm/kubeadm-join/) 把工作节点加入控制平面。此外还包含管理已引导集群的工具，例如控制平面升级、token 与证书续期。
+kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一组必要的维护任务。kubeadm 接口的核心非常简单：运行 [`kubeadm init`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/) 创建新的控制平面节点，运行 [`kubeadm join`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/) 把工作节点加入控制平面。此外还包含管理已引导集群的工具，例如控制平面升级、token 与证书续期。
 
 为了让 kubeadm 保持精简、专注且与厂商/基础设施无关，以下任务不在它的范围之内：
 
@@ -39,10 +39,9 @@ kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一
 - 非关键 add-on，例如监控、日志与可视化
 - 特定云厂商的集成
 
-举例来说，基础设施供给留给 SIG Cluster Lifecycle 的其他项目，比如 [Cluster API](https://github.com/kubernetes-sigs/cluster-api)。kubeadm 只覆盖每个 Kubernetes 集群的公约数：[控制平面](/docs/concepts/overview/components/#control-plane-components)。用户可以在集群创建*之后*，自行安装偏好的网络方案与其他 add-on。
+举例来说，基础设施供给留给 SIG Cluster Lifecycle 的其他项目，比如 [Cluster API](https://github.com/kubernetes-sigs/cluster-api)。kubeadm 只覆盖每个 Kubernetes 集群的公约数：[控制平面](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components)。用户可以在集群创建*之后*，自行安装偏好的网络方案与其他 add-on。
 
-{{< figure src="/images/posts/kubernetes/254-production-ready-kubernetes-cluster-creation-with-kubeadm/01-kubeadm-scope.svg"
-    caption="kubeadm 的职责边界：左侧是它保证的公共骨架（控制平面引导、节点加入、升级与配置 API），右侧是它刻意留给生态的部分，两者之间靠「用户自行安装」衔接。" >}}
+![kubeadm 的职责边界：左侧是它保证的公共骨架（控制平面引导、节点加入、升级与配置 API），右侧是它刻意留给生态的部分，两者之间靠「用户自行安装」衔接。](/images/posts/kubernetes/254-production-ready-kubernetes-cluster-creation-with-kubeadm/01-kubeadm-scope.svg)
 
 > 💡 **译注**：为什么 kubeadm 要刻意「少做事」？因为它想成为一个**可被复用的构建块**，而不是又一个会跟其他工具抢地盘的安装器。基础设施供给在不同环境里差异极大（裸机 PXE、云厂商 API、Cluster API 的 Machine 对象），第三方网络也有多种实现，一旦 kubeadm 内建其中任何一种，就等于替用户做了技术选型，还会把这些组件的发版节奏绑到 Kubernetes 的发版节奏上——这正是 in-tree 存储曾经踩过的坑。把范围收窄到「每个集群都必须有的控制平面」，才换来了「几乎任何环境都能用 kubeadm 起一个合规集群」这个性质。
 
@@ -52,11 +51,11 @@ kubeadm 专注于在既有基础设施上引导 Kubernetes 集群，并执行一
 
 我们认为 kubeadm 在以下几个重要维度上都达到了 GA 级成熟度：
 
-- **稳定的命令行体验** —— kubeadm CLI 遵循 [Kubernetes 弃用策略的第 #5a 条 GA 规则](/docs/reference/using-api/deprecation-policy/#deprecating-a-flag-or-cli)：一个在 GA 版本中存在的命令或参数，在被弃用后至少还要保留 12 个月。
-- **稳定的底层实现** —— kubeadm 现在创建新 Kubernetes 集群所用的方法，短期内不应该再变化。例如，控制平面以一组 Static Pod 的形式运行，[`kubeadm join`](/docs/reference/setup-tools/kubeadm/kubeadm-join/) 流程使用 bootstrap token，而 [kubelet](/docs/reference/command-line-tools-reference/kubelet/) 的配置走 [ComponentConfig](https://github.com/kubernetes/enhancements/blob/master/keps/sig-cluster-lifecycle/wgs/115-componentconfig)。
+- **稳定的命令行体验** —— kubeadm CLI 遵循 [Kubernetes 弃用策略的第 #5a 条 GA 规则](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-a-flag-or-cli)：一个在 GA 版本中存在的命令或参数，在被弃用后至少还要保留 12 个月。
+- **稳定的底层实现** —— kubeadm 现在创建新 Kubernetes 集群所用的方法，短期内不应该再变化。例如，控制平面以一组 Static Pod 的形式运行，[`kubeadm join`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-join/) 流程使用 bootstrap token，而 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 的配置走 [ComponentConfig](https://github.com/kubernetes/enhancements/blob/master/keps/sig-cluster-lifecycle/wgs/115-componentconfig)。
 - **配置文件 schema** —— 借助新的 **v1beta1** API 版本，你现在可以用声明式的方式调整集群几乎每一个部分，从而围绕 kubeadm 构建的集群搭出「GitOps」流程。在未来的版本里，我们计划以最小的改动（也许无需任何改动）把该 API 毕业到 **v1**。
-- **kubeadm 的「工具箱」接口** —— 也叫 **phases**。如果你不想执行 [`kubeadm init`](/docs/reference/setup-tools/kubeadm/kubeadm-init/) 的全部任务，可以改用 `kubeadm init phase` 命令执行更细粒度的动作（例如生成证书，或生成控制平面 [Static Pod](/docs/tasks/administer-cluster/static-pod/) 的清单）。
-- **minor 版本之间的升级** —— [`kubeadm upgrade`](/docs/reference/setup-tools/kubeadm/kubeadm-upgrade/) 命令现在完全 GA。它会替你处理控制平面升级，其中包括 [etcd](https://etcd.io)、[API Server](/docs/reference/using-api/api-overview/)、[Controller Manager](/docs/reference/command-line-tools-reference/kube-controller-manager/) 与 [Scheduler](/docs/reference/command-line-tools-reference/kube-scheduler/) 的升级。你可以在 minor 或 patch 版本之间无缝升级集群（例如 v1.12.2 -> v1.13.1，或 v1.13.1 -> v1.13.3）。
+- **kubeadm 的「工具箱」接口** —— 也叫 **phases**。如果你不想执行 [`kubeadm init`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init/) 的全部任务，可以改用 `kubeadm init phase` 命令执行更细粒度的动作（例如生成证书，或生成控制平面 [Static Pod](https://kubernetes.io/docs/tasks/administer-cluster/static-pod/) 的清单）。
+- **minor 版本之间的升级** —— [`kubeadm upgrade`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-upgrade/) 命令现在完全 GA。它会替你处理控制平面升级，其中包括 [etcd](https://etcd.io)、[API Server](https://kubernetes.io/docs/reference/using-api/api-overview/)、[Controller Manager](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/) 与 [Scheduler](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/) 的升级。你可以在 minor 或 patch 版本之间无缝升级集群（例如 v1.12.2 -> v1.13.1，或 v1.13.1 -> v1.13.3）。
 - **etcd 的搭建** —— [etcd](https://etcd.io) 现在的搭建方式默认就是安全的，各处通信都有 TLS，并且可以在需要时扩展为高可用集群。
 
 ## 谁会从稳定版 kubeadm 中受益
@@ -65,7 +64,7 @@ SIG Cluster Lifecycle 梳理出了几类可能的 kubeadm 用户画像，不过�
 
 清单如下：
 
-- 你是想试试 Kubernetes 的**新用户**。kubeadm 是在 [Linux 机器](/docs/setup/independent/create-cluster-kubeadm/)上把集群跑起来最快的方式。如果你在 Mac 或 Windows 工作站上用 [Minikube](https://github.com/kubernetes/minikube)，那你其实已经在 Minikube 虚拟机里跑着 kubeadm 了！
+- 你是想试试 Kubernetes 的**新用户**。kubeadm 是在 [Linux 机器](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/)上把集群跑起来最快的方式。如果你在 Mac 或 Windows 工作站上用 [Minikube](https://github.com/kubernetes/minikube)，那你其实已经在 Minikube 虚拟机里跑着 kubeadm 了！
 - 你是负责在裸机上搭建 Kubernetes 的**系统管理员**，希望快速创建既安全、又符合最佳实践、同时高度可配置的 Kubernetes 集群。
 - 你是**云厂商**，想在自家云服务组合里加上 Kubernetes 产品。kubeadm 是在低层次上创建集群的首选工具。
 - 你是**需要高度定制 Kubernetes 集群的组织**。[Amazon EKS](https://aws.amazon.com/eks/) 和 [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/) 这类现成的公有云产品满足不了你；你需要针对自己的硬件、安全、策略和其他需求定制的 Kubernetes 集群。

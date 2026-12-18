@@ -38,8 +38,7 @@ Xline 是一个开源的分布式 KV 存储引擎，其核心目标是实现跨�
   - **业务服务模块**：负责实现 Xline 上层业务逻辑，例如处理 KV 相关请求的 `KvServer`、处理认证请求的 `AuthServer` 等。代码对应 `xline` crate，相应的 RPC 服务定义在 `xlineapi` crate 中。
 - **存储层（Storage layer）**：负责 Xline 内部数据与元数据的持久化，向上层提供抽象接口，代码对应 `engine` crate。
 
-{{< figure src="/images/posts/cncf/534-the-introduction-to-the-curp-protocol/01-xline-arch.svg"
-    caption="Xline 自上而下三层：接入层用 gRPC 收请求，中间层由 CURP 共识模块与业务服务模块组成，存储层通过 engine crate 提供持久化抽象。" >}}
+![Xline 自上而下三层：接入层用 gRPC 收请求，中间层由 CURP 共识模块与业务服务模块组成，存储层通过 engine crate 提供持久化抽象。](/images/posts/cncf/534-the-introduction-to-the-curp-protocol/01-xline-arch.svg)
 
 ## 3. CURP 协议介绍
 
@@ -71,8 +70,7 @@ Xline 使用的共识协议不是 Paxos，也不是 Raft，而是一个叫 CURP 
 
 无论是 Multi-Paxos 还是 Raft，达成共识都不可避免地需要 2 RTT。两者都基于一个核心假设：命令被批准或日志被提交之后，必须满足「已持久化」与「有序」这两个准则，因此状态机可以直接执行被批准的命令、或应用已提交的日志。由于网络固有的异步性，保证有序性是件困难的事。因此需要一个 leader 来强制不同命令的执行顺序，并通过广播从多数派获得复制来实现持久化。这个过程无法在单个 RTT 内完成。
 
-{{< figure src="/images/posts/cncf/534-the-introduction-to-the-curp-protocol/02-raft-vs-curp.svg"
-    caption="Raft / Multi-Paxos 把「持久化」与「有序」绑在一起，任何共识都要 2 RTT；CURP 把两者拆开，无冲突时只买「持久化」这一项，1 RTT 返回。" >}}
+![Raft / Multi-Paxos 把「持久化」与「有序」绑在一起，任何共识都要 2 RTT；CURP 把两者拆开，无冲突时只买「持久化」这一项，1 RTT 返回。](/images/posts/cncf/534-the-introduction-to-the-curp-protocol/02-raft-vs-curp.svg)
 
 这就是 Xline 不选择 Raft 或 Multi-Paxos 作为底层共识算法的原因。Xline 首要的设计目标是跨数据中心管理元数据。众所周知，单个数据中心内网延迟通常很低，只有几毫秒甚至不到 1ms；而跨数据中心的广域网，网络延迟可达数十毫秒甚至数百毫秒。传统共识算法如 Raft 或 Multi-Paxos，无论共识处于什么状态都需要 2 RTT 才能达成共识，在高延迟网络环境中往往导致严重的性能瓶颈。这让我们不禁思考：达成共识在任何情况下都必须要两个或更多 RTT 吗？
 
@@ -97,8 +95,7 @@ CURP 是如何实现快路与慢路的？下面是 CURP 算法中集群拓扑的
    - **Witness**：可以近似理解为一个基于内存的 HashMap。一方面，它负责在快路过程中记录集群中当前的请求；另一方面，CURP 也会用 Witness 判断当前请求是否存在冲突。Witness 中保存的所有记录都是无序的。
    - **Backup**：保存已持久化到磁盘的状态机日志。
 
-{{< figure src="/images/posts/cncf/534-the-introduction-to-the-curp-protocol/03-witness-backup.svg"
-    caption="CURP 的节点分工：leader 的状态机日志分「已落盘（绿）」与「仅在内存（蓝）」两段；follower 用内存中的 Witness 做冲突检测，用 Backup 存已落盘的日志。" >}}
+![CURP 的节点分工：leader 的状态机日志分「已落盘（绿）」与「仅在内存（蓝）」两段；follower 用内存中的 Witness 做冲突检测，用 Backup 存已落盘的日志。](/images/posts/cncf/534-the-introduction-to-the-curp-protocol/03-witness-backup.svg)
 
 接下来，以图中的 `PUT z=7` 为例，看看快路的执行流程：
 

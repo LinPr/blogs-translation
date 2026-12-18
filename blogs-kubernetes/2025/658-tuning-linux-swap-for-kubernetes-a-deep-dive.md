@@ -22,7 +22,7 @@ Kubernetes 长期建议关闭 swap 以换取性能可预测性，NodeSwap 打破
 
 ---
 
-Kubernetes 的 [NodeSwap 特性](/docs/concepts/cluster-administration/swap-memory-management/)很可能在即将到来的 Kubernetes v1.34 发布中晋级为 *stable*，它允许使用 swap——这与「为了让性能可预测而禁用 swap」的传统做法相比是一次重大转变。本文专门讨论在支持该特性的 Linux 节点上调优 swap。通过允许 Linux 节点在物理 RAM 耗尽时使用次级存储作为额外的虚拟内存，节点 swap 支持旨在提升资源利用率并减少内存不足（OOM）导致的 kill。
+Kubernetes 的 [NodeSwap 特性](https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/)很可能在即将到来的 Kubernetes v1.34 发布中晋级为 *stable*，它允许使用 swap——这与「为了让性能可预测而禁用 swap」的传统做法相比是一次重大转变。本文专门讨论在支持该特性的 Linux 节点上调优 swap。通过允许 Linux 节点在物理 RAM 耗尽时使用次级存储作为额外的虚拟内存，节点 swap 支持旨在提升资源利用率并减少内存不足（OOM）导致的 kill。
 
 不过，启用 swap 并不是一个「一开就灵」的方案。在内存压力下，节点的性能与稳定性严重依赖一组 Linux 内核参数。配置不当会导致性能退化，并干扰 kubelet 的驱逐逻辑。
 
@@ -48,8 +48,7 @@ Kubernetes 的 [NodeSwap 特性](/docs/concepts/cluster-administration/swap-memo
 
 下图对比了两类页在回收路径上的差别：
 
-{{< figure src="/images/posts/kubernetes/658-tuning-linux-swap-for-kubernetes-a-deep-dive/01-page-reclaim.svg"
-    caption="文件支撑页有「丢弃」这条捷径（脏页需先回写），匿名页在没有 swap 时无路可走；启用 swap 相当于给匿名页补上了第二条回收路径，这正是减少 OOM kill 的机制来源。" >}}
+![文件支撑页有「丢弃」这条捷径（脏页需先回写），匿名页在没有 swap 时无路可走；启用 swap 相当于给匿名页补上了第二条回收路径，这正是减少 OOM kill 的机制来源。](/images/posts/kubernetes/658-tuning-linux-swap-for-kubernetes-a-deep-dive/01-page-reclaim.svg)
 
 ### swap 调优的关键内核参数
 
@@ -74,8 +73,7 @@ Kubernetes 的 [NodeSwap 特性](/docs/concepts/cluster-administration/swap-memo
 
 下图是这三个 watermark 在节点内存空间上的位置，以及它们与 kubelet 驱逐阈值的叠放关系：
 
-{{< figure src="/images/posts/kubernetes/658-tuning-linux-swap-for-kubernetes-a-deep-dive/02-watermark-zones.svg"
-    caption="从空闲内存多到少：high 以上不再回收，high→low 之间是回收准备区，low→min 之间是 kswapd 的换出窗口，min 以下进入直接回收与 kubelet 驱逐、直至 OOM kill。调优的目标就是让换出窗口足够宽。" >}}
+![从空闲内存多到少：high 以上不再回收，high→low 之间是回收准备区，low→min 之间是 kswapd 的换出窗口，min 以下进入直接回收与 kubelet 驱逐、直至 OOM kill。调优的目标就是让换出窗口足够宽。](/images/posts/kubernetes/658-tuning-linux-swap-for-kubernetes-a-deep-dive/02-watermark-zones.svg)
 
 > 💡 **译注**：为什么「换出窗口」比 swap 分区大小更重要？swap 分区决定「最多能挪走多少」，watermark 决定「多快能开始挪」。内存分配速度可达每秒数百 MB，而 `kswapd` 回收并写盘是毫秒到秒级的过程；窗口太窄意味着 `kswapd` 还没腾出空间，分配者就已经撞到 `min` 水位、进入同步直接回收（direct reclaim），此时所有申请内存的进程一起卡住，表现为整节点延迟飙升甚至活锁。所以扩容 swap 只提高上限，调宽窗口才改变「有没有时间反应」。
 

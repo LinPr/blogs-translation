@@ -64,7 +64,7 @@ Istio 的扩展性此前由 [Mixer](https://istio.io/v1.4/faq/mixer/) 提供—�
 
 下图对比这两种模型在组件与路径上的差异：
 
-{{< figure src="/images/posts/cncf/067-istio-service-mesh-in-2020/01-compare.svg" caption="左侧的 Mixer 位于请求路径上，每个 Envoy 都要远程调用它；右侧把策略与遥测下移到 Envoy 扩展，同时把控制面四个组件合并成 istiod，于是请求路径上的额外跳数消失、部署时的活动部件也减少。" >}}
+![左侧的 Mixer 位于请求路径上，每个 Envoy 都要远程调用它；右侧把策略与遥测下移到 Envoy 扩展，同时把控制面四个组件合并成 istiod，于是请求路径上的额外跳数消失、部署时的活动部件也减少。](/images/posts/cncf/067-istio-service-mesh-in-2020/01-compare.svg)
 
 ## 控制平面被简化
 

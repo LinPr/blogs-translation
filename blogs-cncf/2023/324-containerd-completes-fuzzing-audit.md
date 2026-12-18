@@ -50,8 +50,7 @@ containerd 实现了一个长期驻留的守护进程，监听启动、停止容
 
 下图就是这三个角色的关系——真正决定覆盖面的是 harness 如何把引擎吐出的字节流翻译成有意义的请求：
 
-{{< figure src="/images/posts/cncf/324-containerd-completes-fuzzing-audit/01-fuzz-pipeline.svg"
-    caption="模糊测试链路：引擎只负责变异字节流，harness 把字节流填进 protobuf 请求，被测 API 才是真正触发缺陷的地方。" >}}
+![模糊测试链路：引擎只负责变异字节流，harness 把字节流填进 protobuf 请求，被测 API 才是真正触发缺陷的地方。](/images/posts/cncf/324-containerd-completes-fuzzing-audit/01-fuzz-pipeline.svg)
 
 模糊测试是发现软件缺陷的宝贵手段。在 Go 里，它能覆盖的缺陷包括 nil 解引用、越界 panic、下标越界 panic、内存不足 panic，以及逻辑错误。
 

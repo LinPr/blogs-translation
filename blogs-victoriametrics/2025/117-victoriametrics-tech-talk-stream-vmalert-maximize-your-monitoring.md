@@ -27,7 +27,7 @@
 
 ## 为什么要费心做告警？
 
-说实话，我们快被数据淹了！Metrics、logs、traces 不断涌入，蕴含**潜在**的宝藏信息。但手工筛选这些数据、或者死盯仪表盘，根本无法扩展。正如我们的解决方案工程师 Mathias 在分享中所说：仪表盘非常适合可视化，而告警让你能够「稍微从工作中抽离出来，只在出问题的时候收到通知」。VictoriaMetrics Cloud 产品负责人 [Jose Gomez-Selles](/authors/jose-gomez-selles/) 也有同感，他强调告警几乎是可观测性本身的支柱，因为说白了「你不会想一直盯着当前状况看」。
+说实话，我们快被数据淹了！Metrics、logs、traces 不断涌入，蕴含**潜在**的宝藏信息。但手工筛选这些数据、或者死盯仪表盘，根本无法扩展。正如我们的解决方案工程师 Mathias 在分享中所说：仪表盘非常适合可视化，而告警让你能够「稍微从工作中抽离出来，只在出问题的时候收到通知」。VictoriaMetrics Cloud 产品负责人 [Jose Gomez-Selles](https://victoriametrics.com/authors/jose-gomez-selles/) 也有同感，他强调告警几乎是可观测性本身的支柱，因为说白了「你不会想一直盯着当前状况看」。
 
 ## vmalert 入门：Recording Rule 与 Alerting Rule
 
@@ -53,7 +53,7 @@ alerting rule 不只是存查询结果，而是对查询求值，检查系统与
 
 ## 配置 vmalert（自管理方式）
 
-正如 Tech Talk 中演示的，如果你自己运维 VictoriaMetrics，你会通过规则文件（通常是 YAML）来配置 vmalert。更多信息请见我们的[文档](https://docs.victoriametrics.com/victoriametrics/vmalert/#quickstart)以及[社区](/community/)。
+正如 Tech Talk 中演示的，如果你自己运维 VictoriaMetrics，你会通过规则文件（通常是 YAML）来配置 vmalert。更多信息请见我们的[文档](https://docs.victoriametrics.com/victoriametrics/vmalert/#quickstart)以及[社区](https://victoriametrics.com/community/)。
 
 ### 配置要点：
 
@@ -255,10 +255,10 @@ Sources
 
 > 💡 **译注**：文中 `-replay.timeFrom` / `-replay.timeEnd` 的回填（backfill）是 vmalert 的一个特色能力：它以「历史时间点」为虚拟的 `now` 逐批求值 recording rule，把结果以原始时间戳通过 remote write 写入。因为 VictoriaMetrics 支持任意乱序时间戳的摄入与去重，所以历史数据能被无痛合入。注意它只写入新 series，不会「修改」旧数据——旧数据的修正依赖去重（相同时间戳、更晚写入者胜出）。
 
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [Video](/blog/tags/video/)
-- [Events](/blog/tags/events/)
-- [Tech Talk](/blog/tags/tech-talk/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [Video](https://victoriametrics.com/blog/tags/video/)
+- [Events](https://victoriametrics.com/blog/tags/events/)
+- [Tech Talk](https://victoriametrics.com/blog/tags/tech-talk/)
 
 ---
 

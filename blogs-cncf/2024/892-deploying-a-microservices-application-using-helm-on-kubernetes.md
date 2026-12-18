@@ -26,8 +26,7 @@ Helm 常被称作「Kubernetes 的包管理器」，它简化了应用在 Kubern
 
 下图是从源码到服务可被访问的三个阶段，注意 Docker 与 Helm 各管一段、互不重叠：
 
-{{< figure src="/images/posts/cncf/892-deploying-a-microservices-application-using-helm-on-kubernetes/01-flow.svg"
-    caption="docker build 产出镜像，helm create 生成模板骨架，helm install 把模板渲染成 YAML 提交给 API Server；三步之间没有隐式耦合，Helm 不构建镜像。" >}}
+![docker build 产出镜像，helm create 生成模板骨架，helm install 把模板渲染成 YAML 提交给 API Server；三步之间没有隐式耦合，Helm 不构建镜像。](/images/posts/cncf/892-deploying-a-microservices-application-using-helm-on-kubernetes/01-flow.svg)
 
 ## 前置条件
 
@@ -298,8 +297,7 @@ echo "$(minikube ip) frontend.local" | sudo tee -a /etc/hosts
 
 下图是一次请求在集群内的实际走向：Ingress 按 host 把请求交给前端 Pod，前端页面里的 `fetch('/api/message')` 再由 Service 名解析到后端 Pod——注意浏览器只认识 `frontend.local` 这一个地址，后面的两跳都是集群内部完成的：
 
-{{< figure src="/images/posts/cncf/892-deploying-a-microservices-application-using-helm-on-kubernetes/02-request-path.svg"
-    caption="请求路径：浏览器 → Ingress（按 host 匹配）→ frontend Pod（nginx:80）→ fetch /api/message → backend Service → backend Pod（express:3000）。" >}}
+![请求路径：浏览器 → Ingress（按 host 匹配）→ frontend Pod（nginx:80）→ fetch /api/message → backend Service → backend Pod（express:3000）。](/images/posts/cncf/892-deploying-a-microservices-application-using-helm-on-kubernetes/02-request-path.svg)
 
 ## 结语
 

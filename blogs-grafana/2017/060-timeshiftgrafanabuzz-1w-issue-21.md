@@ -39,7 +39,7 @@ Grafana 4.6.1 包含若干 bug 修复：
 
 ## 来自博客圈
 
-[**Grafana 推出 Microsoft Azure 数据源**](/blog/2017/11/10/grafana-and-microsoft-azure/)：在这篇文章里，Grafana Labs 联合创始人兼 CEO Raj Dutt 谈了这个新的 Azure 数据源、两个团队之间的协作，以及他有多欣赏 Microsoft 对开源软件的拥抱。
+[**Grafana 推出 Microsoft Azure 数据源**](https://grafana.com/blog/2017/11/10/grafana-and-microsoft-azure/)：在这篇文章里，Grafana Labs 联合创始人兼 CEO Raj Dutt 谈了这个新的 Azure 数据源、两个团队之间的协作，以及他有多欣赏 Microsoft 对开源软件的拥抱。
 
 [**用 Grafana 监控 Azure 服务与应用**](https://azure.microsoft.com/en-us/blog/monitor-azure-services-and-applications-using-grafana/)：延续 Azure 这个话题，Azure 团队也发了一篇文章讲这次协作以及由此产生的插件。Ashwin 讲了这个项目因何而起，并给出了一些可以深入阅读、快速上手的链接。
 
@@ -109,11 +109,11 @@ Carl Bergquist：在理想世界里，应用开发团队对自己跑在 Kubernet
 
 又一周过去了！我们做得如何？在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user)。
 
 ---
 
-{{< figure src="/images/posts/grafana/060-timeshiftgrafanabuzz-1w-issue-21/01-auth-proxy-plugin-loading.svg" caption="4.6.1 修的那条插件加载路径：浏览器经鉴权反向代理访问 Grafana，插件的 js 资源是独立静态请求，代理一旦拦掉就只剩白屏面板。" >}}
+![4.6.1 修的那条插件加载路径：浏览器经鉴权反向代理访问 Grafana，插件的 js 资源是独立静态请求，代理一旦拦掉就只剩白屏面板。](/images/posts/grafana/060-timeshiftgrafanabuzz-1w-issue-21/01-auth-proxy-plugin-loading.svg)
 
 ## 总结
 

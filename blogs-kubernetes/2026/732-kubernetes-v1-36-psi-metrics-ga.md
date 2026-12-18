@@ -75,7 +75,7 @@
 
 - **为 GA 做的更聪明的指标发射**：我们改进了 kubelet 处理底层操作系统是否支持 PSI 的方式。此前，如果在 Kubernetes 中启用了该特性，但底层 Linux 内核不支持 PSI（`psi=0`），kubelet 会发出一条误导性的 0 值指标。这些 0 值被当作真实指标读取时（而不是视为缺失值），可能触发误告警。在 v1.36 中，kubelet 会先通过 cgroup 配置探测操作系统层是否支持 PSI，然后才上报。这确保压力指标只在节点真正支持时才被采集和发射，为监控与告警系统提供更干净的数据。
 
-{{< figure src="/images/posts/kubernetes/732-kubernetes-v1-36-psi-metrics-ga/01-detect-flow.svg" caption="v1.36 的发射前判定：kubelet 先探测 cgroup 是否暴露 PSI 文件，支持才采集并转换为指标；不支持则整组指标缺席，而不是填 0。告警规则要按「指标缺失」而非「值为 0」来处理这种情况。" >}}
+![v1.36 的发射前判定：kubelet 先探测 cgroup 是否暴露 PSI 文件，支持才采集并转换为指标；不支持则整组指标缺席，而不是填 0。告警规则要按「指标缺失」而非「值为 0」来处理这种情况。](/images/posts/kubernetes/732-kubernetes-v1-36-psi-metrics-ga/01-detect-flow.svg)
 
 ## 快速上手
 
@@ -102,7 +102,7 @@ kubectl get --raw "/api/v1/nodes/$(kubectl get nodes -o jsonpath='{.items[0].met
 如果你想深入了解这些指标是如何计算和暴露的，可以查看以下资源：
 
 1. [内核官方文档](https://docs.kernel.org/accounting/psi.html)
-2. Kubernetes 文档中的 [Understanding PSI](/docs/reference/instrumentation/understand-psi-metrics/)
+2. Kubernetes 文档中的 [Understanding PSI](https://kubernetes.io/docs/reference/instrumentation/understand-psi-metrics/)
 3. [cAdvisor 指标实现](https://github.com/google/cadvisor/blob/master/metrics/prometheus.go)
 
 ## 致谢

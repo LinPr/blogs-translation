@@ -75,8 +75,7 @@ ClickStack MCP server 走的是另一条路。对事件模式，它可以跑少�
 
 ![event_patterns_mcp.png](https://clickhouse.com/uploads/event_patterns_mcp_dfc443cb77.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0093-announcing-managed-clickstack-mcp-server/01-flow.svg"
-    caption="事件模式工具的调用路径：库内只跑随机采样和总量计数两条轻量查询，Drain3 聚类在 MCP 层完成，计数按采样比例外推后返回。" >}}
+![事件模式工具的调用路径：库内只跑随机采样和总量计数两条轻量查询，Drain3 聚类在 MCP 层完成，计数按采样比例外推后返回。](/images/posts/clickhouse/blog-0093-announcing-managed-clickstack-mcp-server/01-flow.svg)
 
 这给模型提供了一个好得多的原语。查询开销是固定的，而不是随完整数据集线性增长；原始输出的基数低得多；即便底层事件体高度多变，工具依然能良好工作。
 

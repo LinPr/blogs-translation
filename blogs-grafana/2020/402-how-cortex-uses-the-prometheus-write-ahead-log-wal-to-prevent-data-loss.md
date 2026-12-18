@@ -32,7 +32,7 @@
 
 下图是写入与崩溃恢复的完整路径：
 
-{{< figure src="/images/posts/grafana/402-how-cortex-uses-the-prometheus-write-ahead-log-wal-to-prevent-data-loss/01-wal-recovery.svg" caption="ingester 写入时同时更新内存与 WAL；定期把内存压成 chunk 作为 checkpoint。崩溃重启后先按 chunk 重放 checkpoint，再逐样本重放剩余的 WAL，拼回崩溃前的内存状态。" >}}
+![ingester 写入时同时更新内存与 WAL；定期把内存压成 chunk 作为 checkpoint。崩溃重启后先按 chunk 重放 checkpoint，再逐样本重放剩余的 WAL，拼回崩溃前的内存状态。](/images/posts/grafana/402-how-cortex-uses-the-prometheus-write-ahead-log-wal-to-prevent-data-loss/01-wal-recovery.svg)
 
 这个特性刚加入时被标记为 experimental，因为还没有经过实战检验。经过一轮严格测试，以及若干增强——比如[把 checkpoint 写入打散](https://github.com/cortexproject/cortex/pull/2321)以实现更均匀的磁盘写入、[切换到 Prometheus TSDB WAL record 格式](https://github.com/cortexproject/cortex/pull/2436)——它已经准备好摘掉 experimental 标签。该标签会在几周后正式移除。
 
@@ -40,7 +40,7 @@
 
 ## 想更深入了解 Cortex？
 
-可以看看 Grafana Labs 近期那场 [Taking Prometheus to Scale with Cortex 网络研讨会](/go/webinar-taking-prometheus-to-scale-with-cortex?pg=how-cortex-uses-the-prometheus-write-ahead-log-wal-to-prevent-data-loss&plcmt=in-text)的点播录像，演讲者是 Cortex 联合创造者 Tom Wilkie 和维护者 Goutham Veeramachaneni。
+可以看看 Grafana Labs 近期那场 [Taking Prometheus to Scale with Cortex 网络研讨会](https://grafana.com/go/webinar-taking-prometheus-to-scale-with-cortex?pg=how-cortex-uses-the-prometheus-write-ahead-log-wal-to-prevent-data-loss&plcmt=in-text)的点播录像，演讲者是 Cortex 联合创造者 Tom Wilkie 和维护者 Goutham Veeramachaneni。
 
 ---
 

@@ -21,7 +21,7 @@
 
 ---
 
-卷组快照在 Kubernetes v1.27 中作为 Alpha 特性[引入](/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)，v1.32 进入 [Beta](/blog/2024/12/18/kubernetes-1-32-volume-group-snapshot-beta/)，v1.34 进入[第二个 Beta](/blog/2025/09/16/kubernetes-v1-34-volume-group-snapshot-beta-2/)。我们很高兴地宣布，在 Kubernetes v1.36 版本中，卷组快照支持已达到 **General Availability（GA）**。
+卷组快照在 Kubernetes v1.27 中作为 Alpha 特性[引入](https://kubernetes.io/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)，v1.32 进入 [Beta](https://kubernetes.io/blog/2024/12/18/kubernetes-1-32-volume-group-snapshot-beta/)，v1.34 进入[第二个 Beta](https://kubernetes.io/blog/2025/09/16/kubernetes-v1-34-volume-group-snapshot-beta-2/)。我们很高兴地宣布，在 Kubernetes v1.36 版本中，卷组快照支持已达到 **General Availability（GA）**。
 
 卷组快照依赖一组[组快照扩展 API](https://kubernetes-csi.github.io/docs/group-snapshot-restore-feature.html#volume-group-snapshot-apis)。这些 API 允许用户为一组卷拍摄崩溃一致性（crash-consistent）的快照。在背后，Kubernetes 通过 label selector 把多个 `PersistentVolumeClaim` 对象归组后统一拍摄。一个关键目标是：允许你把这组快照恢复到新的卷上，并基于这个崩溃一致性恢复点恢复工作负载。
 
@@ -35,11 +35,11 @@
 
 Kubernetes 的卷插件体系已经提供了强大的抽象，能自动化块存储与文件存储的 provisioning、attach、mount、resize 和 snapshot。支撑这些特性的，是 Kubernetes 对工作负载可移植性的追求。
 
-此前已有 [VolumeSnapshot](/docs/concepts/storage/volume-snapshots/) API，可以为一个持久卷拍快照，以防止数据丢失或损坏。但一些存储系统支持一致性组快照，允许在同一个时间点对多个卷拍照，从而实现写顺序上的一致性。这对包含多个卷的应用极为有用。例如，一个应用可能把数据放在一个卷里、把日志放在另一个卷里。如果这两个卷的快照是在不同时间点拍的，应用就会处于不一致状态，用这些快照恢复后无法正常工作。
+此前已有 [VolumeSnapshot](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) API，可以为一个持久卷拍快照，以防止数据丢失或损坏。但一些存储系统支持一致性组快照，允许在同一个时间点对多个卷拍照，从而实现写顺序上的一致性。这对包含多个卷的应用极为有用。例如，一个应用可能把数据放在一个卷里、把日志放在另一个卷里。如果这两个卷的快照是在不同时间点拍的，应用就会处于不一致状态，用这些快照恢复后无法正常工作。
 
 你当然可以先让应用静默（quiesce），再逐个顺序拍快照，但这个过程可能很耗时，有时甚至做不到。一致性组支持在**不需要应用静默**的前提下，为一组卷提供崩溃一致性。
 
-{{< figure src="/images/posts/kubernetes/731-kubernetes-v1-36-volume-group-snapshot-ga/01-create-flow.svg" caption="动态创建卷组快照的链路：VolumeGroupSnapshot 用 label selector 声明成员，snapshot controller 解析出 PVC 集合，CSI group controller 在同一时间点对整组卷拍照，结果由 VolumeGroupSnapshotContent 承载并为每个卷各生成一个 VolumeSnapshot。" >}}
+![动态创建卷组快照的链路：VolumeGroupSnapshot 用 label selector 声明成员，snapshot controller 解析出 PVC 集合，CSI group controller 在同一时间点对整组卷拍照，结果由 VolumeGroupSnapshotContent 承载并为每个卷各生成一个 VolumeSnapshot。](/images/posts/kubernetes/731-kubernetes-v1-36-volume-group-snapshot-ga/01-create-flow.svg)
 
 ### 卷组快照的 Kubernetes API
 
@@ -108,7 +108,7 @@ deletionPolicy: Delete
 
 恢复时，为组快照中的每一个 `VolumeSnapshot` 对象分别请求创建新的 `PersistentVolumeClaim`。对组内所有卷重复这一过程。
 
-{{< figure src="/images/posts/kubernetes/731-kubernetes-v1-36-volume-group-snapshot-ga/02-restore-flow.svg" caption="恢复方向：VolumeGroupSnapshotContent 绑定的一组 VolumeSnapshot 逐个回填到新 PVC 的 dataSource。Kubernetes 不提供「整组一起恢复」的原子语义，部分失败的回滚要由上层备份／恢复工具负责。" >}}
+![恢复方向：VolumeGroupSnapshotContent 绑定的一组 VolumeSnapshot 逐个回填到新 PVC 的 dataSource。Kubernetes 不提供「整组一起恢复」的原子语义，部分失败的回滚要由上层备份／恢复工具负责。](/images/posts/kubernetes/731-kubernetes-v1-36-volume-group-snapshot-ga/02-restore-flow.svg)
 
 ```
 apiVersion: v1

@@ -85,15 +85,13 @@ Label 选择还带来了另一个规模化挑战：我们无法给它们建索�
 
 下图是 kgateway 控制面的分层结构，可以看到「内部 Proxy 不对外」与「三条翻译分离」分别落在哪一层：
 
-{{< figure src="/images/posts/cncf/1161-five-learnings-from-seven-years-of-building-gloo-and-kgateway/01-control-plane.svg"
-    caption="用户 API 层只暴露 Gateway API 与自家 CRD；krt 负责依赖图与索引；Proxy、Service/Backend、Pod 三条翻译彼此独立；Proxy 只作为内部中间表示，最终由 xDS 编程 Envoy。" >}}
+![用户 API 层只暴露 Gateway API 与自家 CRD；krt 负责依赖图与索引；Proxy、Service/Backend、Pod 三条翻译彼此独立；Proxy 只作为内部中间表示，最终由 xDS 编程 Envoy。](/images/posts/cncf/1161-five-learnings-from-seven-years-of-building-gloo-and-kgateway/01-control-plane.svg)
 
 此前，Gloo 的快照式模型在一个翻译周期里处理路由、upstream 与其他资源，意味着任何微小改动都会触发全量重算。krt 通过分离 Proxy、Service/Backend 与 Pod 的翻译来改善可伸缩性，确保变化发生时只重新处理相关组件。举例来说，当一个 Pod 端点变化时，它不再触发 Proxy 的翻译。认识到这些收益后，我们把 kgateway 构建为完全基于 krt，利用其高效的依赖追踪与 reconcile 能力。
 
 下图对比两种扩展模型的代价：
 
-{{< figure src="/images/posts/cncf/1161-five-learnings-from-seven-years-of-building-gloo-and-kgateway/02-extensibility.svg"
-    caption="左边是把 EnvoyFilter 直接暴露给用户：灵活，但升级失配、对象超限、反复序列化都要自己扛；右边是进程内插件：前期投入大，换来运行期不会因配置失配而失败。" >}}
+![左边是把 EnvoyFilter 直接暴露给用户：灵活，但升级失配、对象超限、反复序列化都要自己扛；右边是进程内插件：前期投入大，换来运行期不会因配置失配而失败。](/images/posts/cncf/1161-five-learnings-from-seven-years-of-building-gloo-and-kgateway/02-extensibility.svg)
 
 ### 加入 kgateway 社区
 

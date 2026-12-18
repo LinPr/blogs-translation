@@ -82,7 +82,7 @@ alertingListViewV2 = true
 
 ## 我们如何解决性能难题
 
-构建一个更直觉的 UI 并不总是一个直觉的过程。接下来我们简要看看幕后做了什么，才能让它为你顺滑运转（如果你想直接了解我们为 Grafana Alerting 规划的其它 UI 改进，可[跳到下一节](/blog/2025/07/17/new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana/?pg=new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana&plcmt=in-text#whats-next-for-grafana-alerting-from-management-to-troubleshooting)）。
+构建一个更直觉的 UI 并不总是一个直觉的过程。接下来我们简要看看幕后做了什么，才能让它为你顺滑运转（如果你想直接了解我们为 Grafana Alerting 规划的其它 UI 改进，可[跳到下一节](https://grafana.com/blog/2025/07/17/new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana/?pg=new-in-grafana-alerting-a-faster-more-scalable-way-to-manage-your-alerts-in-grafana&plcmt=in-text#whats-next-for-grafana-alerting-from-management-to-troubleshooting)）。
 
 ### 挑战：在速度与一致性之间走钢丝
 
@@ -128,7 +128,7 @@ State API 最近新增的分页能力，让我们能构建一个新的混合方�
 
 团队非常兴奋能把这一新体验交付给我们的社区。我们希望它帮你少花时间找规则，多花时间构建出色的 dashboard 与可观测性工作流。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

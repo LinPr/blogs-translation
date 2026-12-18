@@ -20,15 +20,15 @@
 
 ---
 
-任何尝试为多台机器搭监控的人都知道，在多台主机上管理多个 Grafana Agent 有多麻烦。为了让这件事轻松一些，我们最近在 [Grafana Ansible collection](/docs/grafana-cloud/infrastructure-as-code/ansible/?pg=blog&plcmt=body-txt) 里加了一个 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) role，帮用户在多个 Linux 主机上管理 Agent。
+任何尝试为多台机器搭监控的人都知道，在多台主机上管理多个 Grafana Agent 有多麻烦。为了让这件事轻松一些，我们最近在 [Grafana Ansible collection](https://grafana.com/docs/grafana-cloud/infrastructure-as-code/ansible/?pg=blog&plcmt=body-txt) 里加了一个 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) role，帮用户在多个 Linux 主机上管理 Agent。
 
-（想知道如何上手 Grafana Cloud 的 Grafana Ansible collection？可以看我[上一篇博客](/blog/2022/09/01/how-to-get-started-with-the-new-grafana-ansible-collection-for-grafana-cloud/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text)。）
+（想知道如何上手 Grafana Cloud 的 Grafana Ansible collection？可以看我[上一篇博客](https://grafana.com/blog/2022/09/01/how-to-get-started-with-the-new-grafana-ansible-collection-for-grafana-cloud/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text)。）
 
 在这篇教程里，我会带你用 `grafana_agent` 这个 Ansible role，同时在八台 Linux 主机上部署并管理 Grafana Agent，最终用 Grafana Cloud 把它们监控起来。
 
 ## 前置条件
 
-- 一个 Grafana Cloud 账号（如果还没有，可以[免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)）
+- 一个 Grafana Cloud 账号（如果还没有，可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)）
 - Linux 主机
 - 到这些 Linux 主机的 SSH 访问权限
 - 足够在 Linux 主机上安装并使用 Grafana Agent 的账号权限
@@ -73,7 +73,7 @@ remote_user=root
 
 ## 安装 Grafana Cloud 的 Linux Node integration
 
-我打算用 [Linux Node integration](/blog/2022/05/17/how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text)，并顺带用上它自带的预构建 Grafana dashboard。用不用 integration 完全是可选的。拿到这些 dashboard 的步骤如下：
+我打算用 [Linux Node integration](https://grafana.com/blog/2022/05/17/how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text)，并顺带用上它自带的预构建 Grafana dashboard。用不用 integration 完全是可选的。拿到这些 dashboard 的步骤如下：
 
 1. 在你的 Grafana Cloud 实例里点击 **Integrations and Connections**（闪电图标），然后搜索或导航到 **Linux Server** 磁贴。
 2. 点击 Linux Server 磁贴，再点 **Install Integration**。
@@ -130,11 +130,11 @@ integrations:
           url: https://<Prometheus URL>/api/prom/push
 ```
 
-可以看到 `instance` 标签被设成了 `${HOSTNAME:-default}`，它会在 Linux 主机上被 `HOSTNAME` 环境变量的值替换。想了解变量替换的细节，请参考 [Grafana Agent 文档](/docs/agent/latest/configuration/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text#variable-substitution)。
+可以看到 `instance` 标签被设成了 `${HOSTNAME:-default}`，它会在 Linux 主机上被 `HOSTNAME` 环境变量的值替换。想了解变量替换的细节，请参考 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/configuration/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text#variable-substitution)。
 
 请确保日志和指标的 `instance` 标签一致。这样才能在事故发生时，从指标图快速跳到对应的日志，看清究竟发生了什么。
 
-在这个例子里，我们按 [Linux integration 文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text#scrape-systemd-and-os-logs-recommended)的描述，直接抓取 systemd journal 和日志文件。
+在这个例子里，我们按 [Linux integration 文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts&plcmt=in-text#scrape-systemd-and-os-logs-recommended)的描述，直接抓取 systemd journal 和日志文件。
 
 > 💡 **译注**：为什么 `instance` 标签对齐这么重要？Grafana 的「从指标跳到日志」不是靠魔法，而是靠数据源之间共享的标签做查询拼接——你在某个 panel 上点一条异常的 CPU 曲线，Grafana 会把你点击时携带的 `instance` 值填进 Loki 查询的 label 过滤条件。如果 metrics 侧的 `instance` 是 `${HOSTNAME}`、logs 侧却硬编码了 `localhost`，这条跳转就会去查一个根本不存在的实例，返回空结果。用 `${HOSTNAME:-default}` 这种写法还有个额外好处：`:-` 是「取不到就用默认值」，容器里没设 HOSTNAME 也不会让整份配置渲染失败。同理，`-config.expand-env` 这个启动参数是必须的——Grafana Agent 默认不做环境变量展开，不加它 `${HOSTNAME}` 会被当成字面量原样写进标签。
 
@@ -178,7 +178,7 @@ ansible-playbook deploy-agent.yml
 
 下图是这个 playbook 的执行结构：
 
-{{< figure src="/images/posts/grafana/1091-how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts/01-playbook-fanout.svg" caption="一条 playbook 通过 include_role 把 agent-config.yml 与 systemd unit 下发到 8 台主机，各主机的 Agent 再用各自的 HOSTNAME 作为 instance 标签推送日志与指标。" >}}
+![一条 playbook 通过 include_role 把 agent-config.yml 与 systemd unit 下发到 8 台主机，各主机的 Agent 再用各自的 HOSTNAME 作为 instance 标签推送日志与指标。](/images/posts/grafana/1091-how-to-use-the-grafana-ansible-collection-to-manage-grafana-agent-across-multiple-linux-hosts/01-playbook-fanout.svg)
 
 ## 确认日志与指标已进入 Grafana Cloud
 
@@ -188,11 +188,11 @@ ansible-playbook deploy-agent.yml
 
 如果没有任何日志行出现，说明日志没被采集。如果看到了日志行（如下例），就确认日志已经收到了。
 
-查指标时，用页面顶部的下拉菜单选中 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 数据源，执行同样的查询。
+查指标时，用页面顶部的下拉菜单选中 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 数据源，执行同样的查询。
 
 如果没有任何指标出现，说明指标没被采集。如果你看到了指标图和表格（如下例），就确认指标已经收到了。
 
-现在日志和指标都在 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 里了，你可以用 dashboard 方便地查看它们。下面是使用 Linux integration 后拿到的其中一个预构建 dashboard 的例子：
+现在日志和指标都在 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 里了，你可以用 dashboard 方便地查看它们。下面是使用 Linux integration 后拿到的其中一个预构建 dashboard 的例子：
 
 用上面 dashboard 里的 **Instance** 下拉菜单，你可以从部署了 Grafana Agent 的那些主机名（例如 `ubuntu-01`、`fedora-02` 等）里选择，然后开始监控它们。
 
@@ -200,9 +200,9 @@ ansible-playbook deploy-agent.yml
 
 `grafana_agent` role 让用户可以非常轻松地在多台机器上同时部署 Grafana Agent，最终也让这些部署更容易管理。我在示例里用了八台，但完全可以更多。扩展也很简单：你只需要更新 inventory 文件并重跑 Ansible playbook（这一步也可以自动化）。
 
-想进一步了解 Grafana Ansible collection，可以看它的 [GitHub 仓库](https://github.com/grafana/grafana-ansible-collection)或[文档](https://grafana.github.io/grafana-ansible-collection/)。你还能在 [Grafana Cloud 文档](/docs/grafana-cloud/infrastructure-as-code/ansible/ansible-grafana-agent-linux/?pg=blog&plcmt=body-txt)里找到更多使用 Grafana Ansible collection 的教程。
+想进一步了解 Grafana Ansible collection，可以看它的 [GitHub 仓库](https://github.com/grafana/grafana-ansible-collection)或[文档](https://grafana.github.io/grafana-ansible-collection/)。你还能在 [Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/infrastructure-as-code/ansible/ansible-grafana-agent-linux/?pg=blog&plcmt=body-txt)里找到更多使用 Grafana Ansible collection 的教程。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

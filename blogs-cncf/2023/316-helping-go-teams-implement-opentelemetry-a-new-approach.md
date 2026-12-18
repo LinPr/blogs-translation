@@ -134,8 +134,7 @@ func main() {
 
 下图对比了两类插桩思路——这也是 Go 与动态语言、JVM 语言最容易混淆的地方：
 
-{{< figure src="/images/posts/cncf/316-helping-go-teams-implement-opentelemetry-a-new-approach/01-runtime-vs-compiletime.svg"
-    caption="运行时插桩依赖解释器或类加载器提供的可替换点；Go 没有这类载体，只能在编译期把代码换成插桩版本。" >}}
+![运行时插桩依赖解释器或类加载器提供的可替换点；Go 没有这类载体，只能在编译期把代码换成插桩版本。](/images/posts/cncf/316-helping-go-teams-implement-opentelemetry-a-new-approach/01-runtime-vs-compiletime.svg)
 
 ## Helios 的做法
 
@@ -159,8 +158,7 @@ func Handle(pattern string, handler Handler) {
 
 下图是这条编译期链路：
 
-{{< figure src="/images/posts/cncf/316-helping-go-teams-implement-opentelemetry-a-new-approach/02-compile-time-pipeline.svg"
-    caption="instrumentor 在 go build 之前改写源码里的 import 与 go.mod，让编译产物自动带上 OTel 插桩，业务代码本身几乎不动。" >}}
+![instrumentor 在 go build 之前改写源码里的 import 与 go.mod，让编译产物自动带上 OTel 插桩，业务代码本身几乎不动。](/images/posts/cncf/316-helping-go-teams-implement-opentelemetry-a-new-approach/02-compile-time-pipeline.svg)
 
 ### 这条路径的优势
 

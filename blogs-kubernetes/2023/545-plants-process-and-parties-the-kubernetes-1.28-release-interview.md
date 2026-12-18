@@ -24,7 +24,7 @@
 
 自 2018 年以来，我在 Kubernetes 社区最喜欢的贡献之一，就是[讲述每个版本背后的故事](https://www.google.com/search?q=%22release+interview%22+site%3Akubernetes.io%2Fblog)。这些故事中有很多是代表前雇主讲述的；应大家的要求，我把它们恢复了，现在以自己的名义发布。如果你是老听众，[欢迎订阅](https://craigbox.substack.com/about)。
 
-今年 8 月，[我们迎来了 Kubernetes 1.28 的发布](/blog/2023/08/15/kubernetes-v1-28-release/)。那次发布由 [Grace Nguyen](https://twitter.com/gracenng) 领导，她是 Waterloo 大学的一名计算机专业学生。Grace 参加了例行的发布访谈，你可以在下面读到她的故事，[如果条件允许，我强烈建议你去听音频版](https://craigbox.substack.com/p/the-kubernetes-128-release-interview)。
+今年 8 月，[我们迎来了 Kubernetes 1.28 的发布](https://kubernetes.io/blog/2023/08/15/kubernetes-v1-28-release/)。那次发布由 [Grace Nguyen](https://twitter.com/gracenng) 领导，她是 Waterloo 大学的一名计算机专业学生。Grace 参加了例行的发布访谈，你可以在下面读到她的故事，[如果条件允许，我强烈建议你去听音频版](https://craigbox.substack.com/p/the-kubernetes-128-release-interview)。
 
 *本文字记录经过轻度编辑与精简，以保证清晰。*
 
@@ -148,17 +148,17 @@
 
 这是个好问题。branch management 是一个更长期的角色。他们不一定会每个版本都被换掉。你以 associate 的身份去 shadow，做的事包括切发布、分发、更新各个发行版之类的。这是一个非常重要的角色，里面的人也更偏技术。所以如果你在发布团队待了很久，想找一个更长期的定位，我推荐考虑这个方向。
 
-**再次恭喜[今天 1.28 发布](/blog/2023/08/15/kubernetes-v1-28-release/)。**
+**再次恭喜[今天 1.28 发布](https://kubernetes.io/blog/2023/08/15/kubernetes-v1-28-release/)。**
 谢谢。
 
-**Kubernetes 1.28 里最好的新特性是什么，为什么是 [sidecar 容器支持](/blog/2023/08/25/native-sidecar-containers/)？**
+**Kubernetes 1.28 里最好的新特性是什么，为什么是 [sidecar 容器支持](https://kubernetes.io/blog/2023/08/25/native-sidecar-containers/)？**
 
 好问题。我跟你一样兴奋。在 1.28 里，我们有一个处于 alpha 的新特性，就是 sidecar 容器支持。我们为 init 容器引入了一个新字段 `restartPolicy`，让容器可以存活整个 Pod 的生命周期，同时不阻塞 Pod 终止。Craig，你对这个了解很多，但它有太多用例了。这是一个非常常见的模式。你用它做日志、监控、指标；也做配置和密钥。
 
 **还有服务网格！**
 还有服务网格。
 
-**非常流行。我要说的是，Sidecar 模式很早之前就被点名过，在 [Brendan Burns 写的一篇博客](/blog/2015/06/the-distributed-system-toolkit-patterns/)里，讲的就是如何实现你刚提到的那些事情。Kubernetes 对它的支持——可以说，已经等了很久了。我从 2018 年开始做这些访谈，2019 年 9 月是我[第一次和一位发布经理对话](/blog/2019/12/06/when-youre-in-the-release-team-youre-family-the-kubernetes-1.16-release-interview/)，他觉得自己不得不为那个版本没有交付 Sidecar 容器而道歉。**
+**非常流行。我要说的是，Sidecar 模式很早之前就被点名过，在 [Brendan Burns 写的一篇博客](https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/)里，讲的就是如何实现你刚提到的那些事情。Kubernetes 对它的支持——可以说，已经等了很久了。我从 2018 年开始做这些访谈，2019 年 9 月是我[第一次和一位发布经理对话](https://kubernetes.io/blog/2019/12/06/when-youre-in-the-release-team-youre-family-the-kubernetes-1.16-release-interview/)，他觉得自己不得不为那个版本没有交付 Sidecar 容器而道歉。**
 嗯，现在有了！
 
 **谢谢你没有让大家失望。**
@@ -211,7 +211,7 @@
 
 没错。6 到 12 小时，我想这是我们的常态。
 
-**这个版本的主题是「[Planternetes](/blog/2023/08/15/kubernetes-v1-28-release/#release-theme-and-logo)」。我觉得这需要一些解释。**
+**这个版本的主题是「[Planternetes](https://kubernetes.io/blog/2023/08/15/kubernetes-v1-28-release/#release-theme-and-logo)」。我觉得这需要一些解释。**
 好。这件事我拥有完全的创作控制权。北半球是夏天，而我是个大室内植物狂热爱好者。当我为了 co-op 搬到别的城市、不能带走我的植物时，总是有点难过。
 
 **这是边境管制的原因吗？他们不让你带植物过境？**

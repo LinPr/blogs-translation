@@ -54,7 +54,7 @@ Jacob 清楚 Datavations 需要一个更快、更精简、也更能承接公司�
 
 从这里开始，管线分到两个专用的 ClickHouse 实例上。处理实例（自托管在 EC2 上）用 `dbt` 承担所有变换，由 AWS Batch 编排。处理结果中的一部分数据被复制到分析实例，后者针对快速查询做了优化。这样的拆分让变换负载与终端用户负载彼此隔离，内部团队（比如数据科学家、分析工程师）可以随意探索数据，而不干扰生产任务或面向客户的性能。
 
-{{< figure src="/images/posts/clickhouse/blog-0004-18x-faster-15x-cheaper-datavations-clickhouse-story/01-flow.svg" caption="新管线的分层：Firehose + Glue 负责落盘与建 schema，S3 table engine 直接读取，处理实例只跑 dbt 变换，再把结果子集复制到分析实例——读写两侧用不同实例，才谈得上互不干扰。" >}}
+![新管线的分层：Firehose + Glue 负责落盘与建 schema，S3 table engine 直接读取，处理实例只跑 dbt 变换，再把结果子集复制到分析实例——读写两侧用不同实例，才谈得上互不干扰。](/images/posts/clickhouse/blog-0004-18x-faster-15x-cheaper-datavations-clickhouse-story/01-flow.svg)
 
 > 💡 **译注**：为什么要把处理和分析拆成两个实例，而不是在一个集群里用资源组限流？因为 dbt 的变换任务是"重写型"负载——大批量扫描+重新写出整张表，它会长时间占满 IO 和 merge 线程；而客户仪表盘的查询是"点查型"负载，要求稳定的低延迟。资源组的 CPU 配额挡不住 merge 压力外溢，物理隔离才彻底。代价是多一次数据复制和一份额外的存储，换来的是客户永远感受不到内部跑批。
 

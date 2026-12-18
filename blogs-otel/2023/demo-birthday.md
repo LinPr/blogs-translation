@@ -21,7 +21,7 @@
 
 ---
 
-在准备 1.4.0 发布之际，我们难以置信 [OpenTelemetry demo](/docs/demo/) 已经一岁了，距离我们 [1.0.0 发布](/blog/2022/announcing-opentelemetry-demo-release/)宣布 GA 也已半年。
+在准备 1.4.0 发布之际，我们难以置信 [OpenTelemetry demo](https://opentelemetry.io/docs/demo/) 已经一岁了，距离我们 [1.0.0 发布](https://opentelemetry.io/blog/2022/announcing-opentelemetry-demo-release/)宣布 GA 也已半年。
 
 ## 项目里程碑
 
@@ -35,14 +35,14 @@ demo 在第一年取得了令人瞩目的里程碑：超过 **70 名贡献者、
 - _新增对 arm64 架构（M1 和 M2 Mac）的支持_
 - **使用 Kafka 的新异步支持，以及新的 Fraud Detection（Kotlin）/ Accounting（Go）服务**
 - _新增 Kubernetes manifest，无需 Helm 即可部署到 Kubernetes_
-- **更多开箱即用的仪表板，例如我们的 [Collector 数据流仪表板](/docs/demo/collector-data-flow-dashboard/)**
+- **更多开箱即用的仪表板，例如我们的 [Collector 数据流仪表板](https://opentelemetry.io/docs/demo/collector-data-flow-dashboard/)**
 - **大量前端 bug 修复**
 - _Collector 中的首个 [Connector](https://github.com/open-telemetry/opentelemetry-collector/blob/9fd84668bb02d15e0b055516b7eaefc988e0b33a/connector/README.md?from_branch=main)，用于演示遥测管道如何被串联_
 - **新的 OTel SDK，例如 Java logging SDK 和 JavaScript/Go Metric SDK**
 - _Ad、Currency、Product Catalog 服务中新增的手动 metric instrument_
 - **PHP 无需改动的自动插桩（auto-instrumentation）**
 - _browser 和 compute resource detector，用基础设施信息丰富我们的数据_
-- **更多[特性开关场景](/docs/demo/feature-flags/)，例如每展示 10 次 Ad 就生成一次失败**
+- **更多[特性开关场景](https://opentelemetry.io/docs/demo/feature-flags/)，例如每展示 10 次 Ad 就生成一次失败**
 - _通用稳定性改进，修复服务重启_
 
 > 💡 **译注**：Connector 是 OpenTelemetry Collector 中一种特殊组件，既可以作为 exporter 接收数据，也可以作为 receiver 把数据重新发给另一条 pipeline，从而把多条遥测管道串联起来。

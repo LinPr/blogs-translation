@@ -79,8 +79,7 @@ helm install --set-string target_namespace="namespace1,namespace2" \
 
 从结构上看，这个工具本身也是跑在集群里的一个工作负载：它通过 Kubernetes API 去操作目标命名空间里的 Pod。下图是它的一次「射击」涉及的几方：
 
-{{< figure src="/images/posts/kubernetes/316-kubeinvaders-gamified-chaos-engineering-tool-for-kubernetes/01-architecture.svg"
-    caption="KubeInvaders 自身的 web 界面与 auto-pilot 逻辑通过 Kubernetes API Server 向 target_namespace 指定的命名空间发出删除 Pod 的请求，Pod 被删除后由控制器拉起重启，重启耗时就是它想测量的信号。" >}}
+![KubeInvaders 自身的 web 界面与 auto-pilot 逻辑通过 Kubernetes API Server 向 target_namespace 指定的命名空间发出删除 Pod 的请求，Pod 被删除后由控制器拉起重启，重启耗时就是它想测量的信号。](/images/posts/kubernetes/316-kubeinvaders-gamified-chaos-engineering-tool-for-kubernetes/01-architecture.svg)
 
 ## 使用 KubeInvaders
 

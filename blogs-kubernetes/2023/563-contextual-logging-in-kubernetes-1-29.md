@@ -40,14 +40,13 @@ Kubernetes 的日志长期是「全局 logger + 自由文本」，同一个调�
 
 下图对比两种取用方式：
 
-{{< figure src="/images/posts/kubernetes/563-contextual-logging-in-kubernetes-1-29/01-global-vs-contextual.svg"
-    caption="差别不在输出格式，而在「谁决定日志里有哪些字段」：旧方式由打日志的包决定，新方式由调用方逐层叠加后传给下游。" >}}
+![差别不在输出格式，而在「谁决定日志里有哪些字段」：旧方式由打日志的包决定，新方式由调用方逐层叠加后传给下游。](/images/posts/kubernetes/563-contextual-logging-in-kubernetes-1-29/01-global-vs-contextual.svg)
 
 上下文日志的其中一项设计决策，是允许把 logger 作为值附加到 `context.Context`。由于 logger 封装了这次调用在日志方面的全部意图，它属于 context 的*一部分*，而不仅仅是*使用* context。一个实际的好处是，许多 API 本来就有 `ctx` 参数，或者可以加一个。这还带来了额外优点，比如可以消除函数内部的 `context.TODO()` 调用。
 
 ## 如何使用
 
-上下文日志特性从 Kubernetes v1.24 起处于 alpha 阶段，因此需要启用 `ContextualLogging` [特性门控（feature gate）](/docs/reference/command-line-tools-reference/feature-gates/)。如果你想在该特性处于 alpha 时试用，需要在 `kube-controller-manager` 和 `kube-scheduler` 上启用这个门控。
+上下文日志特性从 Kubernetes v1.24 起处于 alpha 阶段，因此需要启用 `ContextualLogging` [特性门控（feature gate）](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。如果你想在该特性处于 alpha 时试用，需要在 `kube-controller-manager` 和 `kube-scheduler` 上启用这个门控。
 
 对 `kube-scheduler` 来说，除了启用 `ContextualLogging` 特性门控之外还有一点要注意：插桩还取决于日志详细度。为了避免 1.29 新增的上下文日志插桩拖慢调度器，选择在什么时候附加额外信息就很重要：
 
@@ -62,8 +61,7 @@ Kubernetes 的日志长期是「全局 logger + 自由文本」，同一个调�
 
 下图示意 logger 是如何一层层叠上去的：
 
-{{< figure src="/images/posts/kubernetes/563-contextual-logging-in-kubernetes-1-29/02-logger-chain.svg"
-    caption="调用方把 logger 放进 context 传给下游，每一层只追加自己知道的信息；最终落在 klog 的输出行里，观感取决于二进制启动时选择的实现。" >}}
+![调用方把 logger 放进 context 传给下游，每一层只追加自己知道的信息；最终落在 klog 的输出行里，观感取决于二进制启动时选择的实现。](/images/posts/kubernetes/563-contextual-logging-in-kubernetes-1-29/02-logger-chain.svg)
 
 在 `kube-controller-manager` 中，`WithName` 用来把用户可见的控制器名加到日志输出里，例如：
 

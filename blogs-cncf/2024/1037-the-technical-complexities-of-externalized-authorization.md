@@ -46,8 +46,7 @@
 
 下图对比两种放置方式：
 
-{{< figure src="/images/posts/cncf/1037-the-technical-complexities-of-externalized-authorization/01-compare.svg"
-    caption="内嵌授权的判定过程在进程内、外部不可见；外部化之后判定变成一次网络调用，可观测性与可复用性上升，但引入了失败模式。" >}}
+![内嵌授权的判定过程在进程内、外部不可见；外部化之后判定变成一次网络调用，可观测性与可复用性上升，但引入了失败模式。](/images/posts/cncf/1037-the-technical-complexities-of-externalized-authorization/01-compare.svg)
 
 ## 实现外部化授权时的复杂性
 
@@ -61,8 +60,7 @@
 
 下图示意这条调用链上的失败处理：
 
-{{< figure src="/images/posts/cncf/1037-the-technical-complexities-of-externalized-authorization/02-request-path.svg"
-    caption="外部化授权把一次本地函数调用变成一次网络往返，因此失败与超时都必须显式映射到 deny。" >}}
+![外部化授权把一次本地函数调用变成一次网络往返，因此失败与超时都必须显式映射到 deny。](/images/posts/cncf/1037-the-technical-complexities-of-externalized-authorization/02-request-path.svg)
 
 你开发的每个应用，都要先集成授权层才能使用它。这些集成应当有测试背书，验证应用能正确处理不同的授权结果，比如放行、拒绝与失败。
 

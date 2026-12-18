@@ -34,9 +34,9 @@ Grafana 4.5.2 现已可用！
 
 ## 来自博客圈
 
-[**如何用 Prometheus 和 Grafana 监控 Kubernetes 集群**](https://linoxide.com/linux-how-to/monitor-kubernetes-cluster-prometheus-grafana/)：Kubernetes 是由 Google 设计、并捐赠给 Cloud Native Computing Foundation 的流行容器编排平台。建好 Kubernetes 集群之后，你自然会想监控它的表现。Mihajlo 带我们走了一遍[创建集群](https://linoxide.com/containers/creating-kubernetes-cluster-kops/)、升级集群，以及安装 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text) 和 Grafana。
+[**如何用 Prometheus 和 Grafana 监控 Kubernetes 集群**](https://linoxide.com/linux-how-to/monitor-kubernetes-cluster-prometheus-grafana/)：Kubernetes 是由 Google 设计、并捐赠给 Cloud Native Computing Foundation 的流行容器编排平台。建好 Kubernetes 集群之后，你自然会想监控它的表现。Mihajlo 带我们走了一遍[创建集群](https://linoxide.com/containers/creating-kubernetes-cluster-kops/)、升级集群，以及安装 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text) 和 Grafana。
 
-{{< figure src="/images/posts/grafana/052-timeshiftgrafanabuzz-1w-issue-15/01-k8s-monitoring.svg" caption="教程里的经典分工：kubelet/cAdvisor 与 kube-state-metrics 暴露指标，Prometheus 主动拉取并短期存储，Grafana 只负责查询、渲染与告警判定。" >}}
+![教程里的经典分工：kubelet/cAdvisor 与 kube-state-metrics 暴露指标，Prometheus 主动拉取并短期存储，Grafana 只负责查询、渲染与告警判定。](/images/posts/grafana/052-timeshiftgrafanabuzz-1w-issue-15/01-k8s-monitoring.svg)
 
 [**用 Grafana 可视化你的数据 - Percona Live Europe 2017**](https://docs.google.com/presentation/d/1M8phmvC402p67MUr9uiTsMOTDMPmn9UiCVr4F4Z1_kE/edit#slide=id.p)：本周早些时候，Grafana Labs 的软件开发者 Daniel Lee 在都柏林的 Percona Live Europe 2017 上做了演讲。他的幻灯片现在已经可以看了，内容涵盖什么是监控、Grafana 与各种可视化选项入门、用 Grafana 监控 MySQL，以及 Grafana 5 即将带来的功能预览。
 
@@ -46,7 +46,7 @@ Grafana 4.5.2 现已可用！
 
 ## Grafana 插件
 
-本周新增了一个来自 ntop 朋友的插件，这让 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text) 上列出的插件数量达到了 88 个！我们已经把插件的安装与更新做得很简单：自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 上一键即可安装和更新。
+本周新增了一个来自 ntop 朋友的插件，这让 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text) 上列出的插件数量达到了 88 个！我们已经把插件的安装与更新做得很简单：自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 上一键即可安装和更新。
 
 ### 新插件
 
@@ -96,7 +96,7 @@ Grafana 4.5.2 现已可用！
 
 在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_15&pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_15&pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_15&pg=timeshiftgrafanabuzz-1w-issue-15&plcmt=in-text)。
 
 ---
 

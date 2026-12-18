@@ -48,11 +48,11 @@
 
 [**用 Grafana、Docker、Trident 和 Graphite 可视化 NetApp HCI 性能**](https://www.netapp.com/us/media/tr-4694.pdf)：NetApp 写了一份技术报告，讲如何搭建一个完全可定制的 Grafana 实例，来可视化 SolidFire、VMWare 和 NetApp HCI 系统的数据。
 
-[**用 Grafana Dashboard 安装 Prometheus 监控服务器**](https://www.scaleway.com/docs/configure-prometheus-monitoring-with-grafana/)：一份详细的实操指南，讲如何在 Scaleway 上安装 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text) 与 Grafana、配置各组件，并导入第一个 dashboard。
+[**用 Grafana Dashboard 安装 Prometheus 监控服务器**](https://www.scaleway.com/docs/configure-prometheus-monitoring-with-grafana/)：一份详细的实操指南，讲如何在 Scaleway 上安装 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text) 与 Grafana、配置各组件，并导入第一个 dashboard。
 
 #### Grafana 插件
 
-本周有一个 Pie Chart Panel 的更新。我们常开玩笑说[朋友不会让朋友滥用饼图](/blog/2015/12/04/friends-dont-let-friends-abuse-pie-charts/?pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text)，但有时候它确实是最合适的工具。更新 Grafana 插件很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 一键更新。
+本周有一个 Pie Chart Panel 的更新。我们常开玩笑说[朋友不会让朋友滥用饼图](https://grafana.com/blog/2015/12/04/friends-dont-let-friends-abuse-pie-charts/?pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text)，但有时候它确实是最合适的工具。更新 Grafana 插件很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 一键更新。
 
 **更新插件**
 
@@ -94,7 +94,7 @@ PromCon 是一个连接全球 Prometheus 用户与开发者的活动，用于交
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_49&pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_49&pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_49&pg=timeshiftgrafanabuzz-1w-issue-49&plcmt=in-text)。
 
 ## 总结
 

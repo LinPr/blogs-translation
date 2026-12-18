@@ -87,8 +87,7 @@ helm upgrade --install volcano volcano-sh/volcano \
 
 这把「资源池授权」与「日常的租户队列管理」分开了。不同 namespace 可以使用相同的队列名字，而不会共享队列身份。
 
-{{< figure src="/images/posts/cncf/1645-volcano-v1-16-released-namespacequeue-fairshare-and-a-broader-hypernode-ecosystem/01-namespacequeue.svg"
-    caption="NamespaceQueue：管理员在集群级 Queue 上用 allowedNamespaces 授权资源池，租户在 team-a 内自建 training / inference 等子队列，Job 以 queue: namespace/training 引用。" >}}
+![NamespaceQueue：管理员在集群级 Queue 上用 allowedNamespaces 授权资源池，租户在 team-a 内自建 training / inference 等子队列，Job 以 queue: namespace/training 引用。](/images/posts/cncf/1645-volcano-v1-16-released-namespacequeue-fairshare-and-a-broader-hypernode-ecosystem/01-namespacequeue.svg)
 
 该特性默认关闭。Helm 开关会启用参与的 controller、scheduler 和 admission 组件，并在使用 chart 默认调度器配置时选择 hierarchical capacity：
 
@@ -160,8 +159,7 @@ Volcano 传统上围绕集群级 Queue 组织资源共享与配额治理，这�
 
 受 Slurm 的 fair-share 调度启发，新的 `fairshare` 插件以 namespace 识别租户，并跟踪每个 namespace 在一个队列内的累计 `resource-seconds`。消耗按指数衰减，半衰期可配置，默认四小时。历史消耗较低的 namespace 会获得更早的考虑机会，而较早的用量会逐渐失去影响力。
 
-{{< figure src="/images/posts/cncf/1645-volcano-v1-16-released-namespacequeue-fairshare-and-a-broader-hypernode-ecosystem/02-fairshare.svg"
-    caption="fairshare 与 DRF 互补：DRF 比较当下的资源占用，fairshare 把衰减后的历史用量叠加进来，只影响 pending Job 的排序，不抢占已运行 Job。" >}}
+![fairshare 与 DRF 互补：DRF 比较当下的资源占用，fairshare 把衰减后的历史用量叠加进来，只影响 pending Job 的排序，不抢占已运行 Job。](/images/posts/cncf/1645-volcano-v1-16-released-namespacequeue-fairshare-and-a-broader-hypernode-ecosystem/02-fairshare.svg)
 
 fairshare 与 DRF 的「当前资源公平」互补。它影响 pending Job 的排序，也可以选择性地把住入队准入。它不会抢占已经在运行中的 Job。运维人员可以选择目标队列和资源类型，也可以选择把用量状态持久化到 ConfigMap 以跨调度器重启保留。
 

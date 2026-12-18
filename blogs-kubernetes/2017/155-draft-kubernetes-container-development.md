@@ -109,7 +109,7 @@ Watching local files for changes...
 
 下图是这条内循环的链路——左侧是笔记本，右侧是集群：
 
-{{< figure src="/images/posts/kubernetes/155-draft-kubernetes-container-development/01-inner-loop.svg" caption="Draft 的内循环：本地 draft 守护进程监听文件变更并把代码打包上传，集群内的 draftd 负责 docker build、push 与 helm install/upgrade；用户唯一要做的动作是改文件。" >}}
+![Draft 的内循环：本地 draft 守护进程监听文件变更并把代码打包上传，集群内的 draftd 负责 docker build、push 与 helm install/upgrade；用户唯一要做的动作是改文件。](/images/posts/kubernetes/155-draft-kubernetes-container-development/01-inner-loop.svg)
 
 > 💡 **译注**：这里之所以选择 Helm Chart 而不是直接下发裸 YAML，是因为 Draft 的核心动作是「反复重新部署同一个应用」。Helm 用 release 名把一组资源作为一个整体管理，第二次推送时 `helm install` 会因 release 已存在而失败，必须切换到 `helm upgrade`——Draft 正是替用户做了这个判断。如果换成裸 `kubectl apply`，就没有 release 这一层，也就没有「升级」语义，回滚和复用都更难。
 

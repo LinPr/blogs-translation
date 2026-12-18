@@ -24,16 +24,15 @@
 
 ## 背景
 
-StatefulSet 的序号为 Pod 副本提供顺序化的身份。使用 [`OrderedReady` Pod 管理方式](/docs/tutorials/stateful-application/basic-stateful-set/#orderedready-pod-management)时，Pod 从序号 `0` 依次创建到 `N-1`。
+StatefulSet 的序号为 Pod 副本提供顺序化的身份。使用 [`OrderedReady` Pod 管理方式](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#orderedready-pod-management)时，Pod 从序号 `0` 依次创建到 `N-1`。
 
-以目前的 Kubernetes，跨集群编排一次 StatefulSet 迁移颇具挑战。备份与恢复方案是存在的，但这类方案要求应用在迁移前先缩到 0 副本。在如今这个全连接的世界里，即便是计划内的停机，也可能让你达不成业务目标。你当然可以用 [Cascading Delete](/docs/tutorials/stateful-application/basic-stateful-set/#cascading-delete) 或 [On Delete](/docs/tutorials/stateful-application/basic-stateful-set/#on-delete) 逐个迁移 Pod，但这种方式容易出错、管理起来也很繁琐；而且当 Pod 失败或被驱逐时，你就失去了 StatefulSet 控制器的自愈能力。
+以目前的 Kubernetes，跨集群编排一次 StatefulSet 迁移颇具挑战。备份与恢复方案是存在的，但这类方案要求应用在迁移前先缩到 0 副本。在如今这个全连接的世界里，即便是计划内的停机，也可能让你达不成业务目标。你当然可以用 [Cascading Delete](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#cascading-delete) 或 [On Delete](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#on-delete) 逐个迁移 Pod，但这种方式容易出错、管理起来也很繁琐；而且当 Pod 失败或被驱逐时，你就失去了 StatefulSet 控制器的自愈能力。
 
-Kubernetes v1.26 让一个 StatefulSet 可以负责 `{0..N-1}` 这个序号范围（即 0、1、…… 一直到 N-1）。有了它，你就可以把源集群的 `{0..k-1}` 这一段缩掉，把互补的 `{k..N-1}` 这一段在目标集群扩起来，同时保持应用可用。这样一来，在跨集群编排迁移时，你依然能享有 *至多一个*（at most one）语义——即某个 StatefulSet 中给定身份至多只有一个 Pod 在运行——以及 [Rolling Update](/docs/tutorials/stateful-application/basic-stateful-set/#rolling-update) 行为。
+Kubernetes v1.26 让一个 StatefulSet 可以负责 `{0..N-1}` 这个序号范围（即 0、1、…… 一直到 N-1）。有了它，你就可以把源集群的 `{0..k-1}` 这一段缩掉，把互补的 `{k..N-1}` 这一段在目标集群扩起来，同时保持应用可用。这样一来，在跨集群编排迁移时，你依然能享有 *至多一个*（at most one）语义——即某个 StatefulSet 中给定身份至多只有一个 Pod 在运行——以及 [Rolling Update](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#rolling-update) 行为。
 
 下图是序号空间在两集群之间被切开的示意：
 
-{{< figure src="/images/posts/kubernetes/507-statefulset-start-ordinal/01-ordinal-split.svg"
-    caption="迁移的实质是把序号区间「交接」出去：源集群缩掉 k..N-1，目标集群用 ordinals.start=k 从同一个序号接手，两边的并集始终覆盖完整区间。" >}}
+![迁移的实质是把序号区间「交接」出去：源集群缩掉 k..N-1，目标集群用 ordinals.start=k 从同一个序号接手，两边的并集始终覆盖完整区间。](/images/posts/kubernetes/507-statefulset-start-ordinal/01-ordinal-split.svg)
 
 > 💡 **译注**：为什么「起始序号」这件事值得单独做一个特性？因为 StatefulSet 的序号不只是命名，它是**身份的载体**——`redis-cluster-5` 的 PVC 名、DNS 记录、集群成员表里的节点名全都由它派生。如果目标集群只能从 0 开始编号，那你搬到新集群的第一个 Pod 就会变成 `-0`、`-1`……与源集群尚未迁移的副本撞上同一个身份；Kubernetes 无法判断这是「新副本」还是「同一副本」，于是唯一安全的做法就是把源端缩到 0。允许序号从 k 开始，等于允许两个集群「分片保管」同一套身份空间，迁移才能切成可回滚的小步。
 
@@ -118,7 +117,7 @@ Kubernetes v1.26 让一个 StatefulSet 可以负责 `{0..N-1}` 这个序号范�
 
    **源集群上的步骤**
 
-   注意：如果所用 `StorageClass` 配置了 `reclaimPolicy: Delete`，你应当在删除前先把 `source` 中的 PV patch 成 `reclaimPolicy: Retain`，以便在 `destination` 中继续使用这份底层存储。详见 [更改 PersistentVolume 的回收策略](/docs/tasks/administer-cluster/change-pv-reclaim-policy/)。
+   注意：如果所用 `StorageClass` 配置了 `reclaimPolicy: Delete`，你应当在删除前先把 `source` 中的 PV patch 成 `reclaimPolicy: Retain`，以便在 `destination` 中继续使用这份底层存储。详见 [更改 PersistentVolume 的回收策略](https://kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/)。
 
    ```
    kubectl get pvc redis-data-redis-redis-cluster-5 -o yaml | yq 'del(.metadata.uid, .metadata.resourceVersion, .metadata.annotations, .metadata.finalizers, .status)' > /tmp/pvc-redis-data-redis-redis-cluster-5.yaml
@@ -163,7 +162,7 @@ Kubernetes v1.26 让一个 StatefulSet 可以负责 `{0..N-1}` 这个序号范�
 
 ## 下一步
 
-这个特性为「把 StatefulSet 拆到多个集群」提供了一块积木，但并不规定 StatefulSet 应该怎么迁移。迁移需要协调 StatefulSet 的副本，同时编排存储层与网络层，具体做法取决于该 StatefulSet 所安装应用在存储与连通性上的要求。此外，许多 StatefulSet 是由 [operator](/docs/concepts/extend-kubernetes/operator/) 管理的，这又给迁移增加了一层复杂度。
+这个特性为「把 StatefulSet 拆到多个集群」提供了一块积木，但并不规定 StatefulSet 应该怎么迁移。迁移需要协调 StatefulSet 的副本，同时编排存储层与网络层，具体做法取决于该 StatefulSet 所安装应用在存储与连通性上的要求。此外，许多 StatefulSet 是由 [operator](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) 管理的，这又给迁移增加了一层复杂度。
 
 如果你有兴趣做出改进、让这些流程更简单，欢迎加入 [SIG Multicluster](https://github.com/kubernetes/community/blob/master/sig-multicluster) 一起贡献！
 

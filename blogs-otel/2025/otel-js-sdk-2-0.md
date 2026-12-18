@@ -14,7 +14,7 @@
 
 ## 导读
 
-好消息：[OpenTelemetry JavaScript](/docs/languages/js/) 已发布 [SDK 2.0][v2.0.0]！（全文分 4 个小节展开。）
+好消息：[OpenTelemetry JavaScript](https://opentelemetry.io/docs/languages/js/) 已发布 [SDK 2.0][v2.0.0]！（全文分 4 个小节展开。）
 
 ---
 

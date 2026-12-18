@@ -20,7 +20,7 @@
 
 Go 的 metrics SDK 终于通过 OpenTelemetry Go 的 [v1.19.0 版本](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.19.0)达到了稳定状态。项目的稳定性保证现在适用于 [`go.opentelemetry.io/otel/sdk/metric`](https://pkg.go.dev/go.opentelemetry.io/otel/sdk/metric) 模块。
 
-要了解更多，请查阅[快速上手](/docs/languages/go/getting-started)与[手动埋点指标](/docs/languages/go/instrumentation#metrics)文档。
+要了解更多，请查阅[快速上手](https://opentelemetry.io/docs/languages/go/getting-started)与[手动埋点指标](https://opentelemetry.io/docs/languages/go/instrumentation#metrics)文档。
 
 > 💡 **译注**：「稳定性保证适用于某个模块」这句是 OTel 版本管理的核心机制：Go 的多模块（multi-module）布局让 trace、metric、log 各自的 SDK 可以有独立的版本号与兼容性承诺。所以你会在 go.mod 里看到不同模块不同版本——这不是版本混乱，而是刻意的，为的是让某一个信号的破坏性变更不牵连其他已稳定的信号。
 

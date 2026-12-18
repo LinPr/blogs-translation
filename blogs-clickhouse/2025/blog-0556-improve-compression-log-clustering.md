@@ -242,7 +242,7 @@ coverage: 0.01
 
 ![接入管线高层概览](https://clickhouse.com/uploads/blog_cluster_3_c1aef7b179.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0556-improve-compression-log-clustering/01-flow.svg" caption="日志聚类接入管线：原始日志先经 Drain3 UDF 挖出模板，再由物化视图按模板抽取字段写入结构化表，Body 列用 ALIAS 在查询时还原。" >}}
+![日志聚类接入管线：原始日志先经 Drain3 UDF 挖出模板，再由物化视图按模板抽取字段写入结构化表，Body 列用 ALIAS 在查询时还原。](/images/posts/clickhouse/blog-0556-improve-compression-log-clustering/01-flow.svg)
 
 ### 应用日志模板
 

@@ -20,13 +20,13 @@
 
 ---
 
-> 更新：Grafana Incident 现已正式可用（GA），对 Grafana Cloud 的所有用户不额外收费。想了解这个事故管理工具的新增与增强特性，请访问 [Grafana Incident 产品页](/products/incident/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)、阅读 [Incident 文档](/docs/grafana-cloud/incident/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)，以及我们[最新的一篇博客](/blog/2022/09/13/grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)。
+> 更新：Grafana Incident 现已正式可用（GA），对 Grafana Cloud 的所有用户不额外收费。想了解这个事故管理工具的新增与增强特性，请访问 [Grafana Incident 产品页](https://grafana.com/products/incident/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)、阅读 [Incident 文档](https://grafana.com/docs/grafana-cloud/incident/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)，以及我们[最新的一篇博客](https://grafana.com/blog/2022/09/13/grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud/?pg=announcing-grafana-incident-smart-incident-management-for-your-teams&plcmt=in-text)。
 
 处理事故时一个巨大的挑战，是把问题修好所需要的协调与沟通。到目前为止发生了什么？谁试过哪个查询？我们有没有记得让干系人知情？事故的严重程度是多少？这会影响客户吗？
 
 随着新成员加入事故处理，搞清楚这些需要大量来回沟通。即使事故已经解决，围绕「记录关键事件时间轴、行动项、撰写 postmortem」仍有一堆额外的机械劳动。
 
-这就是我们兴奋地宣布 [Grafana Incident](https://go2.grafana.com/incident-beta-interest.html?pg=blog&plcmt=body-txt) 的原因——这是 Grafana Labs 推出的新工具，现已在[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中以 preview 形式提供。Grafana Cloud 是我们全托管的可观测性产品。
+这就是我们兴奋地宣布 [Grafana Incident](https://go2.grafana.com/incident-beta-interest.html?pg=blog&plcmt=body-txt) 的原因——这是 Grafana Labs 推出的新工具，现已在[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中以 preview 形式提供。Grafana Cloud 是我们全托管的可观测性产品。
 
 借助 Grafana Incident，你可以：
 
@@ -67,7 +67,7 @@ Grafana Incident 甚至会根据它被动收集的上下文，推荐相关的 da
 
 ### 关于那个 chatbot
 
-在[去年 Grafana Labs 的首届 Hackathon](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=blog&plcmt=body-txt) 上，高级软件工程师 Russ DuBrock 做出了一个帮助管理事故的 chatbot 原型。我们拿 Russ 的机器人（他称之为 Cheesebot，因为他说「我喜欢奶酪」），加上 Grafana OnCall 团队的知识，把它做进了 Grafana Incident。
+在[去年 Grafana Labs 的首届 Hackathon](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=blog&plcmt=body-txt) 上，高级软件工程师 Russ DuBrock 做出了一个帮助管理事故的 chatbot 原型。我们拿 Russ 的机器人（他称之为 Cheesebot，因为他说「我喜欢奶酪」），加上 Grafana OnCall 团队的知识，把它做进了 Grafana Incident。
 
 借助这个 chatbot，工程师甚至不用打开浏览器就能与 Grafana Incident 交互。熟悉的命令行界面让你可以创建事故、分配角色、管理任务、添加笔记等等。
 
@@ -93,7 +93,7 @@ Grafana Incident 以 preview 形式向 Grafana Cloud 的免费与付费计划用
 
 如果你对任何一个问题的回答是「是」，请考虑注册。你可以[在这里申请 Grafana Incident preview 的访问权限](https://go2.grafana.com/incident-beta-interest.html?pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[立即注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享受不限量的 metrics、logs、traces 与用户数、长期保留，以及高级团队协作特性。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[立即注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，享受不限量的 metrics、logs、traces 与用户数、长期保留，以及高级团队协作特性。*
 
 ## 总结
 

@@ -25,7 +25,7 @@ Helm chart 很棒。它们把大量应用的高质量、开箱即用的运行时
 
 在 Kubernetes 上装一套生产可用的 Grafana 或 Loki，真的没有比 `helm install` 更快的办法了。
 
-不幸的是，Helm chart 也可能[极其不灵活](/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/#templates-to-the-rescue--wait-what)。
+不幸的是，Helm chart 也可能[极其不灵活](https://grafana.com/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/#templates-to-the-rescue--wait-what)。
 
 ## 定制意味着改动
 
@@ -37,7 +37,7 @@ Helm chart 很棒。它们把大量应用的高质量、开箱即用的运行时
 
 ## 关键在语言
 
-2020 年初，我们[发布了 Grafana Tanka](/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/)，想给 Kubernetes 配置管理吹进一点新风。我们与众不同的地方在于采用了一门截然不同的语言——[Jsonnet](https://jsonnet.org)。
+2020 年初，我们[发布了 Grafana Tanka](https://grafana.com/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/)，想给 Kubernetes 配置管理吹进一点新风。我们与众不同的地方在于采用了一门截然不同的语言——[Jsonnet](https://jsonnet.org)。
 
 Helm 的核心是一个模板引擎，它做的事情字面上就是在文本文件里替换字符。代价是，这个引擎并不完整理解它所修改的数据的语义。
 
@@ -122,11 +122,11 @@ local helm = (import "github.com/grafana/jsonnet-libs/helm-util/helm.libsonnet")
 
 就这么简单，而且对任何字段都有效！
 
-{{< figure src="/images/posts/grafana/519-new-in-grafana-tanka-customize-helm-charts-without-modifying-them/01-helm-jsonnet.svg" caption="Tanka 的 Helm 支持：chart 先 vendor 到本地，由 helm.template() 渲染成 JSON 对象，再由 Jsonnet 的 +: 深合并把自定义字段叠加上去，全程不修改上游 chart。" >}}
+![Tanka 的 Helm 支持：chart 先 vendor 到本地，由 helm.template() 渲染成 JSON 对象，再由 Jsonnet 的 +: 深合并把自定义字段叠加上去，全程不修改上游 chart。](/images/posts/grafana/519-new-in-grafana-tanka-customize-helm-charts-without-modifying-them/01-helm-jsonnet.svg)
 
 ## 收尾
 
-[Grafana Tanka](/oss/tanka) 在 [GitHub](https://github.com/grafana/tanka) 上开源。今天就跟着[教程](https://tanka.dev/tutorial/overview)上手，把你的 Kubernetes 配置提升一个档次！
+[Grafana Tanka](https://grafana.com/oss/tanka) 在 [GitHub](https://github.com/grafana/tanka) 上开源。今天就跟着[教程](https://tanka.dev/tutorial/overview)上手，把你的 Kubernetes 配置提升一个档次！
 
 ---
 

@@ -35,8 +35,7 @@ OpenYurt 是一个 Kubernetes 原生的平台，专为**云边协同编排**（c
 
 下图示意四个核心组件在云、边、设备三层的分工：
 
-{{< figure src="/images/posts/cncf/1236-openyurt-becomes-a-cncf-incubating-project/01-cloud-edge.svg"
-    caption="OpenYurt 的云边组件分工：Yurt-Manager 在云侧以 controller 与 webhook 提供多地域管理与工作负载更新，YurtHub 以 sidecar 形式守在边缘节点维持自治，Yurt-IoT-Dock 对接 EdgeX Foundry 做声明式设备管理；Raven 负责跨地域组网。" >}}
+![OpenYurt 的云边组件分工：Yurt-Manager 在云侧以 controller 与 webhook 提供多地域管理与工作负载更新，YurtHub 以 sidecar 形式守在边缘节点维持自治，Yurt-IoT-Dock 对接 EdgeX Foundry 做声明式设备管理；Raven 负责跨地域组网。](/images/posts/cncf/1236-openyurt-becomes-a-cncf-incubating-project/01-cloud-edge.svg)
 
 ### **关键里程碑与生态增长**
 

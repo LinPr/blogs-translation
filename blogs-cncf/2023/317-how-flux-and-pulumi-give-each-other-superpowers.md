@@ -88,8 +88,7 @@ spec:
 
 下图是这条「Git → Flux → Pulumi → 云资源」的链路：
 
-{{< figure src="/images/posts/cncf/317-how-flux-and-pulumi-give-each-other-superpowers/01-flux-pulumi-chain.svg"
-    caption="Flux 只负责把 git 里的 KRM 对象同步到集群，Program/Stack 是普通 CR；真正创建 EC2 与安全组的是 Pulumi operator。" >}}
+![Flux 只负责把 git 里的 KRM 对象同步到集群，Program/Stack 是普通 CR；真正创建 EC2 与安全组的是 Pulumi operator。](/images/posts/cncf/317-how-flux-and-pulumi-give-each-other-superpowers/01-flux-pulumi-chain.svg)
 
 ## 用 Flux 简化 Pulumi 的 Kubernetes 体验
 

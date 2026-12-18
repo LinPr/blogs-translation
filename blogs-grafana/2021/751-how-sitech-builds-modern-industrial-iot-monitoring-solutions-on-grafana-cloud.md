@@ -26,7 +26,7 @@
 
 在公司内部，Sitech Asset Health Center 负责为客户制定沟通策略并开发应用。「我们把所有信息汇聚到一起，确保我们通过分析这些数据得出的结论能够被理解、被使用、被认可。」Sitech Asset Health Center 的数据与业务分析师 Rowen Forman 说。
 
-而他的团队用来为客户统一所有信息的工具只有一个：[Grafana](/oss/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。
+而他的团队用来为客户统一所有信息的工具只有一个：[Grafana](https://grafana.com/oss/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。
 
 ## 老设备，新方案
 
@@ -42,11 +42,11 @@ Sitech 会对每座工厂做评估，识别哪些设备是关键设备，然后�
 
 Forman 的答案从 Grafana 的 OSS 版本开始。「我们必须测试并验证 Grafana 是否易用，还要确保它满足一长串前置条件，比如能带上上下文、能自定义数据、能支持用户访问控制。Grafana 一路下来始终满足所有要求。」
 
-很快，Sitech Asset Health Center 升级到了 [Grafana Cloud](/products/cloud/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。「我们是一支小而精的团队。我们需要专注在自己擅长的事情上，也需要其他专家在他们能帮上忙的地方帮我们，」Forman 说。「这就是 Grafana Cloud 为我们做的事——我们不必操心托管或支持。」
+很快，Sitech Asset Health Center 升级到了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。「我们是一支小而精的团队。我们需要专注在自己擅长的事情上，也需要其他专家在他们能帮上忙的地方帮我们，」Forman 说。「这就是 Grafana Cloud 为我们做的事——我们不必操心托管或支持。」
 
-随后，Sitech 又采用了 [Grafana Enterprise](/products/enterprise/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)，看中的是单点登录（single sign-on）与 team sync 功能。团队还会生成 annotation 形式的信息，用来追踪设备的行为与健康状况。
+随后，Sitech 又采用了 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)，看中的是单点登录（single sign-on）与 team sync 功能。团队还会生成 annotation 形式的信息，用来追踪设备的行为与健康状况。
 
-Sitech 团队也积极采用了 [Grafana 8.0](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 的新特性，比如 [state timeline](/docs/grafana/next/visualizations/state-timeline/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)——它和社区插件 flowcharting 一起，帮助团队监控节点中的安全屏障（safety barrier），这些节点会向上汇聚到顶层节点。
+Sitech 团队也积极采用了 [Grafana 8.0](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 的新特性，比如 [state timeline](https://grafana.com/docs/grafana/next/visualizations/state-timeline/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)——它和社区插件 flowcharting 一起，帮助团队监控节点中的安全屏障（safety barrier），这些节点会向上汇聚到顶层节点。
 
 > 💡 **译注**：这里的关键词是「向上汇聚到顶层节点」。工业安全体系通常是分层的：底层是一个个安全屏障（比如温度联锁、压力泄放阀），多层屏障逐级汇总才能得出「整条工艺线是否安全」的结论。用 state timeline 而不是折线图，是因为屏障的状态是离散的（正常 / 触发 / 旁路），折线图会把「离散状态」画成误导性的连续曲线，而 state timeline 每个时间片一个颜色块，一眼就能看出哪段时间屏障失效，以及失效是从哪一层冒上来的。
 
@@ -58,9 +58,9 @@ Grafana 带来的收益是立竿见影的。
 
 「借助 Grafana，我们现在拥有的机会是能够开始关注用户体验、可扩展性这类非常关键的因素，以及它们如何整合在一起，」Forman 说。「我们希望进一步改进，构建一套新的集成方案。」
 
-想了解更多 Sitech 基于 Grafana Cloud 的方案，可以看他们的完整成功案例：[here](/success/sitech-services/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。
+想了解更多 Sitech 基于 Grafana Cloud 的方案，可以看他们的完整成功案例：[here](https://grafana.com/success/sitech-services/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。
 
-*上手 Grafana、[Prometheus](/oss/prometheus?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)、[用于日志的 Loki](/oss/loki/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 和 [用于追踪的 Tempo](/oss/tempo/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 最简单的方式是 Grafana Cloud，我们[最近新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
+*上手 Grafana、[Prometheus](https://grafana.com/oss/prometheus?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)、[用于日志的 Loki](https://grafana.com/oss/loki/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 和 [用于追踪的 Tempo](https://grafana.com/oss/tempo/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text) 最简单的方式是 Grafana Cloud，我们[最近新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-sitech-builds-modern-industrial-iot-monitoring-solutions-on-grafana-cloud&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
 
 ---
 

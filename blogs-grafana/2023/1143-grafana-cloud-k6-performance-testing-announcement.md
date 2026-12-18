@@ -24,11 +24,11 @@
 
 然而，传统的负载测试与性能测试工具并没有跟上节奏，反而让开发、运维和 QA 团队彼此割裂。结果就是：发布速度变慢、生产质量下降、客户满意度走低。
 
-基于这一点，我们很高兴推出 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)——一个完全托管、可弹性伸缩的跨职能负载与性能测试方案。作为 Grafana Cloud 里的新成员，它让开发、运维和 QA 团队能够预防系统故障，稳定交付快速且可靠的应用。
+基于这一点，我们很高兴推出 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)——一个完全托管、可弹性伸缩的跨职能负载与性能测试方案。作为 Grafana Cloud 里的新成员，它让开发、运维和 QA 团队能够预防系统故障，稳定交付快速且可靠的应用。
 
-> Grafana Cloud k6 从今天起对所有**不是** k6 Cloud 存量客户的 Grafana Cloud 用户正式可用。存量 k6 Cloud 客户**不会**受到影响——他们会在稍后迁移到新体验。想了解更多产品信息，可以查看[文档](/docs/grafana-cloud/k6?pg=blog&plcmt=body-txt)和[网站](/products/cloud/k6/?pg=blog&plcmt=body-txt)。
+> Grafana Cloud k6 从今天起对所有**不是** k6 Cloud 存量客户的 Grafana Cloud 用户正式可用。存量 k6 Cloud 客户**不会**受到影响——他们会在稍后迁移到新体验。想了解更多产品信息，可以查看[文档](https://grafana.com/docs/grafana-cloud/k6?pg=blog&plcmt=body-txt)和[网站](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)。
 
-Grafana Cloud k6 建立在 [Grafana Labs 于 2021 年 6 月收购 k6](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=blog&plcmt=body-txt)的基础之上，通过统一的用户体验，把世界级的负载与性能测试能力原生集成进 Grafana Cloud。
+Grafana Cloud k6 建立在 [Grafana Labs 于 2021 年 6 月收购 k6](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=blog&plcmt=body-txt)的基础之上，通过统一的用户体验，把世界级的负载与性能测试能力原生集成进 Grafana Cloud。
 
 在这篇文章里，我们会探讨 Grafana Cloud k6 如何帮助你：
 
@@ -58,7 +58,7 @@ Grafana Cloud k6 提供了以开发者为中心、便于协作的测试体验，
 
 因为 Grafana Cloud k6 提供的是完全托管、可弹性伸缩的方案，组织可以跳过自建与维护压测基础设施的麻烦，专注于改进产品。用 k6，用户可以运行全球分布式测试，最高 100 万并发用户或每秒 500 万请求，覆盖 20 多个地理区域。这能保证无论终端客户在哪里，体验都不打折。用户也可以选择从自己的基础设施、专属 IP 或私有负载区（private load zone）发起测试，以获得更好的隐私性或应用安全性。
 
-尽管我们认为 Grafana Cloud k6 是 k6 和 Grafana Cloud 中性能测试能力的一大步，k6 早已用现有用户证明了自身的价值。正如 fuboTV 工程总监 Anton Khabaiev [曾说过的](/success/k6-fubotv/?pg=blog&plcmt=body-txt)：「Grafana k6 的可靠性和可用性，让我们能把时间花在构建支撑 fuboTV 产品的优秀功能上，而不是整天担心潜在的性能回归问题。」有了这次更深度的集成，我们很期待看到用户在这个领域还能做出什么。
+尽管我们认为 Grafana Cloud k6 是 k6 和 Grafana Cloud 中性能测试能力的一大步，k6 早已用现有用户证明了自身的价值。正如 fuboTV 工程总监 Anton Khabaiev [曾说过的](https://grafana.com/success/k6-fubotv/?pg=blog&plcmt=body-txt)：「Grafana k6 的可靠性和可用性，让我们能把时间花在构建支撑 fuboTV 产品的优秀功能上，而不是整天担心潜在的性能回归问题。」有了这次更深度的集成，我们很期待看到用户在这个领域还能做出什么。
 
 ## 用全栈可见性缩短平均修复时间
 
@@ -66,7 +66,7 @@ Grafana Cloud k6 提供了以开发者为中心、便于协作的测试体验，
 
 于是团队只能在多个监控工具和测试工具之间来回切换，MTTR 因此被拉长。所以并不奇怪：根据[最近的一项调研](https://www.mabl.com/reports/testing-in-devops-2022)，27% 的团队表示，最大化测试价值时最大的挑战是「缺少定位根因所需的信息」，另有 22% 表示拖后腿的是缺陷处理流程太慢。
 
-Grafana Cloud k6 在测试运行过程中就提供开箱即用的实时可视化，其智能的 [Performance Insights](/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=blog&plcmt=body-txt) 算法会自动把测试与应用性能相关的问题浮出水面。更重要的是，因为 Grafana Cloud k6 完整集成在 Grafana Cloud 中，用户可以在 Grafana 仪表盘里直接可视化并查询 k6 测试，把 k6 测试结果与服务端 metrics、traces、logs 关联起来，快速定位根因——全程不用切换平台。
+Grafana Cloud k6 在测试运行过程中就提供开箱即用的实时可视化，其智能的 [Performance Insights](https://grafana.com/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=blog&plcmt=body-txt) 算法会自动把测试与应用性能相关的问题浮出水面。更重要的是，因为 Grafana Cloud k6 完整集成在 Grafana Cloud 中，用户可以在 Grafana 仪表盘里直接可视化并查询 k6 测试，把 k6 测试结果与服务端 metrics、traces、logs 关联起来，快速定位根因——全程不用切换平台。
 
 ## 从被动响应转向主动预防，就是现在
 
@@ -74,7 +74,7 @@ Grafana Cloud k6 在测试运行过程中就提供开箱即用的实时可视化
 
 对于现有的 Grafana Cloud Advanced 客户：所有 Flexible Spend Commit 默认都包含 k6。定制价格请联系你的客户成功经理。
 
-*还不是 Grafana Cloud 用户？你可以* *[注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=grafana-cloud-k6-announcement)* *，其中包含每月 500 免费虚拟用户小时（VUh），或者* *[在这里联系我们](/contact?about=k6&pg=blog&plcmt=grafana-cloud-k6-announcement)**。*
+*还不是 Grafana Cloud 用户？你可以* *[注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=grafana-cloud-k6-announcement)* *，其中包含每月 500 免费虚拟用户小时（VUh），或者* *[在这里联系我们](https://grafana.com/contact?about=k6&pg=blog&plcmt=grafana-cloud-k6-announcement)**。*
 
 ---
 

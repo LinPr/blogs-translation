@@ -21,15 +21,15 @@
 
 ---
 
-Grant Chase 是一名运营技术专员，也是 [2025 Golden Grot Awards](/golden-grot-awards/?pg=blog&plcmt=body-txt) 专业组别的获奖者。他不只是做了一个 dashboard——他为一整套污水处理运营建了一个数据驱动的指挥中心。而且没错，它甚至包含显微镜下生物的视频画面。
+Grant Chase 是一名运营技术专员，也是 [2025 Golden Grot Awards](https://grafana.com/golden-grot-awards/?pg=blog&plcmt=body-txt) 专业组别的获奖者。他不只是做了一个 dashboard——他为一整套污水处理运营建了一个数据驱动的指挥中心。而且没错，它甚至包含显微镜下生物的视频画面。
 
-"工程团队被震撼到了，居然有一个平台能让数据如此易得、如此好用，"Grant 上个月在 [GrafanaCON 2025](/events/grafanacon/?pg=blog&plcmt=body-txt) 上接受采访时说。"当事故发生时，团队说'走，去看 Grafana，搞清楚发生了什么'——那种感觉太让人满足了。他们把它当成真正的资源和真正能帮忙解决问题的工具。"
+"工程团队被震撼到了，居然有一个平台能让数据如此易得、如此好用，"Grant 上个月在 [GrafanaCON 2025](https://grafana.com/events/grafanacon/?pg=blog&plcmt=body-txt) 上接受采访时说。"当事故发生时，团队说'走，去看 Grafana，搞清楚发生了什么'——那种感觉太让人满足了。他们把它当成真正的资源和真正能帮忙解决问题的工具。"
 
 继续读下去，了解更多关于 Grant 这个史诗级 dashboard 的故事，也欢迎观看下方我们对他的采访视频。
 
 ## 起步时与如今的流转
 
-在 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 之前，Morro Bay 的污水处理系统跑在几十年历史的旧技术上。2019 年 Grant 刚加入团队时，一位主操作员给他看了一个浏览器窗口，用来追踪两个关键指标：一个与处理过程控制有关，另一个与效率有关。Grant 立刻注意到这个方案是静态的、低分辨率的、而且过时。
+在 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 之前，Morro Bay 的污水处理系统跑在几十年历史的旧技术上。2019 年 Grant 刚加入团队时，一位主操作员给他看了一个浏览器窗口，用来追踪两个关键指标：一个与处理过程控制有关，另一个与效率有关。Grant 立刻注意到这个方案是静态的、低分辨率的、而且过时。
 
 "结果那只是某张很糟糕的图的一个快照，"他回忆道。
 

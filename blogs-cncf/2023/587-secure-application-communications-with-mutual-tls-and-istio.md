@@ -70,8 +70,7 @@
 
 下图把这条链路上的要求摊开画出来：
 
-{{< figure src="/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/01-requirements.svg"
-    caption="frontend 调 checkout 时的四项要求：双方各有 CA 签发的身份证书、通道用会话密钥加密（机密性）、数据不可被篡改（完整性），以及在两端身份之上执行访问策略。" >}}
+![frontend 调 checkout 时的四项要求：双方各有 CA 签发的身份证书、通道用会话密钥加密（机密性）、数据不可被篡改（完整性），以及在两端身份之上执行访问策略。](/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/01-requirements.svg)
 
 ## mTLS 如何满足上述要求？
 
@@ -107,8 +106,7 @@ TLS 1.3（本文写作时最新的 TLS 版本）[规范](https://datatracker.iet
 
 把 TLS 1.3 规范里的这两个协议串起来，用 `frontend` 与 `checkout` 两个应用来示意流程如下：
 
-{{< figure src="/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/02-mtls-sequence.svg"
-    caption="mTLS 时序：阶段 1 明文协商参数与密钥，阶段 2 / 3 的握手消息全部加密，阶段 3 完成双向身份认证；随后记录协议用同一套会话密钥分块加密应用数据。" >}}
+![mTLS 时序：阶段 1 明文协商参数与密钥，阶段 2 / 3 的握手消息全部加密，阶段 3 完成双向身份认证；随后记录协议用同一套会话密钥分块加密应用数据。](/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/02-mtls-sequence.svg)
 
 谁给 `frontend` 和 `checkout` 签发身份证书？通常由一个[证书颁发机构（CA）](https://en.wikipedia.org/wiki/Certificate_authority)签发，它要么持有自己的[根证书](https://en.wikipedia.org/wiki/Root_certificate)，要么使用其根 CA 的中间证书。根证书本质上是一份标识某个根 CA 的公钥证书，你的组织里很可能已经有了。根证书会连同该身份自身的根签名身份证书一起分发给 `frontend`（或 `checkout`）。这就是日常的基础公钥基础设施（PKI）的工作方式——CA 负责验证一个实体的身份文件，然后以证书的形式授予它一份不可伪造的身份文件。
 
@@ -157,8 +155,7 @@ CA 也可能被攻击者[攻破](https://en.wikipedia.org/wiki/Certificate_autho
 
 下图对比两种身份来源在天翻地覆的 Pod 变更下的行为差异：
 
-{{< figure src="/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/03-identity-compare.svg"
-    caption="IP 身份缓存是最终一致的：Pod 变更后需要同步器把新映射推到各处，期间可能出现 IP 复用导致身份错配；密码学身份随连接走，证书由 CA 签发，不存在「缓存未同步」这个状态。" >}}
+![IP 身份缓存是最终一致的：Pod 变更后需要同步器把新映射推到各处，期间可能出现 IP 复用导致身份错配；密码学身份随连接走，证书由 CA 签发，不存在「缓存未同步」这个状态。](/images/posts/cncf/587-secure-application-communications-with-mutual-tls-and-istio/03-identity-compare.svg)
 
 ## Istio 中的 mTLS
 

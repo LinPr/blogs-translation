@@ -28,8 +28,7 @@ kube-state-metrics 是 Kubernetes 集群里最容易被误解的一个组件：�
 
 下图示意它的数据路径：
 
-{{< figure src="/images/posts/kubernetes/371-kube-state-metrics-v-2-0/01-metrics-path.svg"
-    caption="kube-state-metrics 通过 List/Watch 从 kube-apiserver 读取对象状态，翻译成 Prometheus 指标后由 Prometheus 抓取，供告警规则与仪表盘消费。" >}}
+![kube-state-metrics 通过 List/Watch 从 kube-apiserver 读取对象状态，翻译成 Prometheus 指标后由 Prometheus 抓取，供告警规则与仪表盘消费。](/images/posts/kubernetes/371-kube-state-metrics-v-2-0/01-metrics-path.svg)
 
 > 💡 **译注**：为什么集群里已经有 metrics-server 或 cAdvisor 了，还需要它？因为那两者回答的是「用了多少」（CPU、内存、网络字节数），kube-state-metrics 回答的是「对象长什么样」——某个 Deployment 期望几个副本、实际几个可用，某个 Pod 重启了几次，某个 PVC 处于什么阶段。前者是从采集端推上来的用量，后者是把 API server 里的对象状态翻译成时序数据，两者互补而不是替代。
 

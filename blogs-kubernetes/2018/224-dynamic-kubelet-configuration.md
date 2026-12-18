@@ -35,7 +35,7 @@ Kubernetes 提供的是一套以 API 为中心的工具链，它显著改善了�
 
 ## 什么是动态 Kubelet 配置？
 
-Kubernetes v1.10 已经可以通过 beta 阶段的[配置文件](/docs/tasks/administer-cluster/kubelet-config-file/) API 来配置 Kubelet。而 Kubernetes 早就有 ConfigMap 这层抽象，用来在 API server 中存放任意文件数据。
+Kubernetes v1.10 已经可以通过 beta 阶段的[配置文件](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/) API 来配置 Kubelet。而 Kubernetes 早就有 ConfigMap 这层抽象，用来在 API server 中存放任意文件数据。
 
 动态 Kubelet 配置扩展了 Node 对象：Node 可以引用一个 ConfigMap，而这个 ConfigMap 里装的就是同一类型的配置文件。当某个 Node 被更新为引用新的 ConfigMap 时，与之关联的 Kubelet 会尝试使用新的配置。
 
@@ -60,13 +60,11 @@ Kubernetes v1.10 已经可以通过 beta 阶段的[配置文件](/docs/tasks/adm
 
 下图是单个 Node 上一次配置更新的高层概览：
 
-{{< figure src="/images/posts/kubernetes/224-dynamic-kubelet-configuration/01-config-update-flow.svg"
-    caption="管理员只改 Node 对象里的引用，Kubelet 自己 watch 到变更、把 ConfigMap 内容 checkpoint 到本地磁盘，再重启生效。" >}}
+![管理员只改 Node 对象里的引用，Kubelet 自己 watch 到变更、把 ConfigMap 内容 checkpoint 到本地磁盘，再重启生效。](/images/posts/kubernetes/224-dynamic-kubelet-configuration/01-config-update-flow.svg)
 
 校验失败时的路径则是一条回流：
 
-{{< figure src="/images/posts/kubernetes/224-dynamic-kubelet-configuration/02-fallback.svg"
-    caption="新配置未通过内部校验时不会强行应用，而是回到 last-known-good，并把失败原因写进 Node.Status.Config。" >}}
+![新配置未通过内部校验时不会强行应用，而是回到 last-known-good，并把失败原因写进 Node.Status.Config。](/images/posts/kubernetes/224-dynamic-kubelet-configuration/02-fallback.svg)
 
 ## 我可以在哪里了解更多？
 

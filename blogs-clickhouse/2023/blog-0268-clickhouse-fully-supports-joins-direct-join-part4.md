@@ -271,7 +271,7 @@ SETTINGS join_algorithm='direct';
 
 可以看到 ClickHouse 使用了一个特殊的 [FilledJoin](https://github.com/ClickHouse/ClickHouse/blob/23.4/src/Processors/QueryPlan/JoinStep.h#L44) 步骤，表示右表不需要做任何准备或加载——它的内容已经以极快的 key-value 查找数据结构形式存在于内存中。已就绪、正合适执行 join。
 
-{{< figure src="/images/posts/clickhouse/blog-0268-clickhouse-fully-supports-joins-direct-join-part4/01-flow.svg" caption="direct join 的执行路径：左表数据被并行流式读入，两个 join 阶段直接对右表底层的字典做 key-value 查找，没有 build 阶段。" >}}
+![direct join 的执行路径：左表数据被并行流式读入，两个 join 阶段直接对右表底层的字典做 key-value 查找，没有 build 阶段。](/images/posts/clickhouse/blog-0268-clickhouse-fully-supports-joins-direct-join-part4/01-flow.svg)
 
 作为对比，我们可以审视同一个 join 查询改用哈希算法时的查询计划：
 

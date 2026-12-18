@@ -35,8 +35,7 @@ BPF 是驻留在 Linux 内核里的一个小型虚拟机，用来运行 BPF 程�
 
 下图示意一次加载与执行：
 
-{{< figure src="/images/posts/kubernetes/187-using-ebpf-in-kubernetes/01-bpf-lifecycle.svg"
-    caption="eBPF 程序的生命周期：用户态编译出字节码，经 bpf() 进入内核，verifier 在加载阶段做静态校验，挂载后由事件驱动执行。" >}}
+![eBPF 程序的生命周期：用户态编译出字节码，经 bpf() 进入内核，verifier 在加载阶段做静态校验，挂载后由事件驱动执行。](/images/posts/kubernetes/187-using-ebpf-in-kubernetes/01-bpf-lifecycle.svg)
 
 ## BPF 的超能力
 
@@ -69,8 +68,7 @@ Cilium Agent 运行在每台主机上。它不去管理 IP tables，而是把网
 
 下图展示了 Cilium 项目的工作方式：
 
-{{< figure src="/images/posts/kubernetes/187-using-ebpf-in-kubernetes/02-cilium-datapath.svg"
-    caption="Cilium 的数据路径：NetworkPolicy 被 Agent 翻译成 BPF 程序后挂在容器 veth 上，每个数据包收发时逐包匹配，而不是生成 iptables 规则链。" >}}
+![Cilium 的数据路径：NetworkPolicy 被 Agent 翻译成 BPF 程序后挂在容器 veth 上，每个数据包收发时逐包匹配，而不是生成 iptables 规则链。](/images/posts/kubernetes/187-using-ebpf-in-kubernetes/02-cilium-datapath.svg)
 
 取决于所应用的网络规则，BPF 程序可能通过 [tc](http://man7.org/linux/man-pages/man8/tc.8.html) 或 [XDP](https://www.iovisor.org/technology/xdp) 挂载。通过 XDP，Cilium 可以把 BPF 程序挂到尽可能低的位置，而这也是整个网络软件栈中性能最高的位置。
 
@@ -96,7 +94,7 @@ seccomp 的原始实现限制得非常死。一旦启用，如果应用试图做
 
 [seccomp-bpf](https://blog.yadutaf.fr/2014/05/29/introduction-to-seccomp-bpf-linux-syscall-filter/) 支持更复杂的过滤器和更丰富的动作范围。seccomp-bpf 又称 seccomp mode 2，允许以 BPF 程序的形式施加自定义过滤器。BPF 程序加载后，过滤器作用于每一次系统调用，并采取相应的动作（Allow、Kill、Trap 等）。
 
-seccomp-bpf 在 Kubernetes 工具中被广泛使用，也直接暴露在 Kubernetes 中。例如，Docker 用它施加自定义的 [seccomp 安全 profile](https://docs.docker.com/engine/security/seccomp/)，rkt 用它施加 [seccomp isolators](https://github.com/rkt/rkt/blob/5fadf0f1f444cdfde40d57e1d199b6dd6371594c/Documentation/seccomp-guide.md)，Kubernetes 自己则在 [Security Context](/docs/tasks/configure-pod-container/security-context/) 中用到了它。
+seccomp-bpf 在 Kubernetes 工具中被广泛使用，也直接暴露在 Kubernetes 中。例如，Docker 用它施加自定义的 [seccomp 安全 profile](https://docs.docker.com/engine/security/seccomp/)，rkt 用它施加 [seccomp isolators](https://github.com/rkt/rkt/blob/5fadf0f1f444cdfde40d57e1d199b6dd6371594c/Documentation/seccomp-guide.md)，Kubernetes 自己则在 [Security Context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/) 中用到了它。
 
 但在所有这些场景中，BPF 的使用都被隐藏在 [libseccomp](https://github.com/seccomp/libseccomp) 之后。在幕后，libseccomp 根据提供给它的规则生成 BPF 代码；程序生成后即被加载，规则随之生效。
 
@@ -136,8 +134,7 @@ fd = open("myfile.txt", O_RDWR);
 
 而在 Landlock 中，BPF 程序拿到的不是系统调用的参数，而是内核对象的引用。在上面的例子里，它拿到的是文件的引用，因此不需要解引用指针，不需要考虑相对路径，也不需要做 chroot。
 
-{{< figure src="/images/posts/kubernetes/187-using-ebpf-in-kubernetes/03-seccomp-vs-landlock.svg"
-    caption="seccomp-bpf 与 Landlock 的差别：前者只能看到系统调用号与裸参数，后者直接拿到内核对象引用，因此能做出「这个文件能不能开」这类判断。" >}}
+![seccomp-bpf 与 Landlock 的差别：前者只能看到系统调用号与裸参数，后者直接拿到内核对象引用，因此能做出「这个文件能不能开」这类判断。](/images/posts/kubernetes/187-using-ebpf-in-kubernetes/03-seccomp-vs-landlock.svg)
 
 ## 用例：Kubernetes 无服务器框架中的 Landlock
 
@@ -149,7 +146,7 @@ fd = open("myfile.txt", O_RDWR);
 
 ## 用 eBPF 审计 kubectl-exec
 
-Kubernetes 1.7 中，[审计提案](/docs/tasks/debug/debug-cluster/audit/)开始进入主线。当时它还处于稳定之前的状态，计划在 1.10 发布时转为 stable。顾名思义，它让管理员可以记录并审计集群中发生的事件。
+Kubernetes 1.7 中，[审计提案](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)开始进入主线。当时它还处于稳定之前的状态，计划在 1.10 发布时转为 stable。顾名思义，它让管理员可以记录并审计集群中发生的事件。
 
 这些事件记录的是 Kubernetes 事件，但当时还提供不了某些人需要的那一层可见性。例如，我们能看到有人用 `kubectl exec` 进入了某个容器，却看不到那次会话里执行了哪些命令。用 eBPF，可以挂一个 BPF 程序来记录 `kubectl exec` 会话中执行的所有命令，再把这些命令交给用户态程序写进日志。之后我们就能回放那次会话，知道确切的事件顺序。
 

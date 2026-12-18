@@ -21,9 +21,9 @@
 
 ---
 
-这正是 [Grafana Cloud Frontend Observability](/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt) 发挥作用的地方。
+这正是 [Grafana Cloud Frontend Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt) 发挥作用的地方。
 
-Frontend Observability 是一个托管式的真实用户监控（RUM）服务，为 Web 应用的最终用户体验提供即时、清晰、可行动的洞察。Grafana Cloud Frontend Observability 与 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt) Web SDK 帮你采集并可视化 RUM 数据，如性能指标、日志、异常、事件和 Trace。
+Frontend Observability 是一个托管式的真实用户监控（RUM）服务，为 Web 应用的最终用户体验提供即时、清晰、可行动的洞察。Grafana Cloud Frontend Observability 与 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt) Web SDK 帮你采集并可视化 RUM 数据，如性能指标、日志、异常、事件和 Trace。
 
 只需极少配置，开发者就能立即获得对真实前端性能的洞察，包括页面加载行为、Core Web Vitals、日志、会话数据和错误追踪。本文聚焦这些 dashboard 中用于评估 Web 应用用户体验最关键的部分之一：Core Web Vitals 区块。
 
@@ -35,7 +35,7 @@ Core Web Vitals 由 [Google 创建](https://developers.google.com/search/docs/ap
 
 Core Web Vitals 是 Grafana Cloud Frontend Observability dashboard 中最早可用的指标之一。它们帮你衡量站点加载多快、加载过程中多稳定，以及对用户交互的响应多灵敏。
 
-Grafana Faro 使用 Google 的 [web-vitals JavaScript 库](https://github.com/GoogleChrome/web-vitals)采集这些指标。这些指标通过从 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的查询，在开箱即用的 Frontend Observability dashboard 中自动可视化。
+Grafana Faro 使用 Google 的 [web-vitals JavaScript 库](https://github.com/GoogleChrome/web-vitals)采集这些指标。这些指标通过从 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的查询，在开箱即用的 Frontend Observability dashboard 中自动可视化。
 
 为便于解读，dashboard 使用了清晰的颜色编码：绿色表示性能良好，黄色表示需要改进，红色表示性能差。它还提供标记和条状指示，以可视化方式展示阈值以及当前值在量程上的位置。
 
@@ -79,7 +79,7 @@ Google 鼓励把 Core Web Vitals 当作持续性能改进循环的一部分。�
 
 Grafana Cloud Frontend Observability 支持上述每个阶段：
 
-- 评估通过用 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt) 采集性能数据来完成
+- 评估通过用 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt) 采集性能数据来完成
 - 调试通过使用 Frontend Observability 的 dashboard、日志、错误和 Trace 调查问题来完成
 - 持续监控通过设置自动化检查并把 Grafana Faro 集成进 CI/CD 流水线来完成
 
@@ -89,7 +89,7 @@ Frontend Observability 让开发者能实时洞察用户体验其应用的方式
 
 无论你是在调试布局偏移、改善交互性，还是在各次发布之间验证改进效果，Grafana Cloud 都提供了帮你闭环的工具。
 
-想进一步了解 Grafana Cloud Frontend Observability 与 Grafana Faro，请查看我们的[文档](/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt)。你也可以在 [Grafana Play 上探索这个 dashboard](https://play.grafana.org/a/grafana-kowalski-app)。
+想进一步了解 Grafana Cloud Frontend Observability 与 Grafana Faro，请查看我们的[文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt)。你也可以在 [Grafana Play 上探索这个 dashboard](https://play.grafana.org/a/grafana-kowalski-app)。
 
 Frontend Observability 让你看到真实用户如何体验你的应用，但如何在问题触达用户之前主动发现它们？[Grafana Cloud Synthetic Monitoring](https://grafana.com/products/cloud/synthetic-monitoring/?pg=how-to-analyze-core-web-vitals-in-grafana-cloud-frontend-observability&plcmt=in-text) 从 20 多个全球位置持续测试你的 API、应用和关键用户旅程，让你能更快发现并修复问题。想了解更多，请参考[技术文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/?pg=how-to-analyze-core-web-vitals-in-grafana-cloud-frontend-observability&plcmt=in-text)。
 

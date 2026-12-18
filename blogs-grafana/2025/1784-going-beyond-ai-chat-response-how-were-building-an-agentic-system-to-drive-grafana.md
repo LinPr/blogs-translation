@@ -29,7 +29,7 @@
 
 第一代 LLM 给开发者提供了一种访问互联网语境的方式——尽管它只是互联网的静态快照，通过单次 API 调用以自然语言访问。这很有用，因为我们可以给 LLM 喂一些预定义的上下文与指令，拿回一个自然的回答。
 
-这已经在 Grafana 生态中催生了一些新体验，例如 [Flame graph AI](/docs/grafana-cloud/monitor-applications/profiles/flamegraph-ai/?pg=blog&plcmt=body-txt)：你给 LLM 一张火焰图，它给你一段人类可读的性能瓶颈解释。这是"单一动作 → 单一结果"。它的优势是在非常特定的环境里表现出色，但出了那个环境就不太行。
+这已经在 Grafana 生态中催生了一些新体验，例如 [Flame graph AI](https://grafana.com/docs/grafana-cloud/monitor-applications/profiles/flamegraph-ai/?pg=blog&plcmt=body-txt)：你给 LLM 一张火焰图，它给你一段人类可读的性能瓶颈解释。这是"单一动作 → 单一结果"。它的优势是在非常特定的环境里表现出色，但出了那个环境就不太行。
 
 它还有另一个限制：那个 LLM 了解互联网，但它不了解你的世界。它看不到你的 dashboard、查不了你的数据源，当然也说不清你哪个服务此刻正在出事。
 
@@ -67,7 +67,7 @@
 
 除了开发者体验之外，下一个合乎逻辑的步骤是把这种 agentic 体验带进 Grafana 本身。人们用 Grafana 监控服务，是为了让它可靠运行并快速排查问题。但理解并运营复杂系统需要大量时间、精力与知识。想想有多少人从未用过 Grafana、从未配置过告警、从未接触过插桩。或者想想刚加入你团队的新人——他们没有你的知识、你对系统的专长。
 
-**Grafana Assistant** 就在这里登场，让你直接跟 Grafana 对话就把事情做完。Grafana Assistant 在 [GrafanaCON 2025](/blog/2025/05/07/llm-grafana-assistant/?pg=going-beyond-ai-chat-response-how-were-building-an-agentic-system-to-drive-grafana&plcmt=in-text) 上发布，它与 Grafana 生态深度集成，在一个易用的侧边栏中把你的相关可观测性语境一并带上。
+**Grafana Assistant** 就在这里登场，让你直接跟 Grafana 对话就把事情做完。Grafana Assistant 在 [GrafanaCON 2025](https://grafana.com/blog/2025/05/07/llm-grafana-assistant/?pg=going-beyond-ai-chat-response-how-were-building-an-agentic-system-to-drive-grafana&plcmt=in-text) 上发布，它与 Grafana 生态深度集成，在一个易用的侧边栏中把你的相关可观测性语境一并带上。
 
 我们不只是让数据民主化，我们是在让可观测性体验本身民主化——让你能用自然语言去访问、去找东西、去创建 dashboard，或对你的数据提问。这正是 Grafana Assistant 的亮点：让日常用户更高效地使用 Grafana。
 

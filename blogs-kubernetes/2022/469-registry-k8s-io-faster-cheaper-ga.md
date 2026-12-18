@@ -44,8 +44,7 @@ registry.k8s.io 是一个[安全的 blob 重定向器](https://github.com/kubern
 
 下图说明为什么「固定一份 IP/域名白名单」这个需求无法被满足：
 
-{{< figure src="/images/posts/kubernetes/469-registry-k8s-io-faster-cheaper-ga/01-blob-redirector.svg"
-    caption="registry.k8s.io 把请求重定向到就近的后端，客户端真正连的是后端自己的域名（如 us-west1-docker.pkg.dev）；后端集合随合作方持续变化，所以白名单与中间人代理会在重定向之后的第二跳失效。" >}}
+![registry.k8s.io 把请求重定向到就近的后端，客户端真正连的是后端自己的域名（如 us-west1-docker.pkg.dev）；后端集合随合作方持续变化，所以白名单与中间人代理会在重定向之后的第二跳失效。](/images/posts/kubernetes/469-registry-k8s-io-faster-cheaper-ga/01-blob-redirector.svg)
 
 > 💡 **译注**：为什么「给个固定 IP 清单」这么合理的请求会被拒绝？因为清单一旦公布就会被写进防火墙，而后端是会随合作厂商增减、区域扩容而变的。任何发布出去的清单，在下一次扩容时立刻变成故障源，而且是那种「昨天还好、今天全挂」的故障。把不稳定性收在 DNS 与重定向这一跳里，用 mirror 把稳定性交回给需要它的环境，是唯一能同时满足两边的分工。
 
@@ -77,7 +76,7 @@ kubeadm 拉取镜像所使用的仓库可以通过两种方式控制：
 kubeadm init --image-repository=k8s.gcr.io
 ```
 
-或者在 [kubeadm config](/docs/reference/config-api/kubeadm-config.v1beta3/) 的 `ClusterConfiguration` 中设置：
+或者在 [kubeadm config](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta3/) 的 `ClusterConfiguration` 中设置：
 
 ```
 apiVersion: kubeadm.k8s.io/v1beta3
@@ -89,7 +88,7 @@ imageRepository: "k8s.gcr.io"
 
 kubelet 用于 Pod 沙箱（`pause`）的镜像，可以根据你使用的 Kubernetes 版本，通过配置容器运行时或设置 `--pod-infra-container-image` 标志来覆盖。
 
-其他运行时：[containerd](/docs/setup/production-environment/container-runtimes/#override-pause-image-containerd)、[CRI-O](/docs/setup/production-environment/container-runtimes/#override-pause-image-cri-o)、[cri-dockerd](/docs/setup/production-environment/container-runtimes/#override-pause-image-cri-dockerd-mcr)。
+其他运行时：[containerd](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#override-pause-image-containerd)、[CRI-O](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#override-pause-image-cri-o)、[cri-dockerd](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#override-pause-image-cri-dockerd-mcr)。
 
 在 v1.23 之前使用 dockershim 时：
 
@@ -99,7 +98,7 @@ kubelet --pod-infra-container-image=k8s.gcr.io/pause:3.5
 
 ## 旧容器仓库冻结
 
-[k8s.gcr.io 镜像仓库将于 2023 年 4 月 3 日起冻结](/blog/2023/02/06/k8s-gcr-io-freeze-announcement/) 一文宣布了旧 k8s.gcr.io 镜像仓库的冻结。更多细节请阅读那篇文章。
+[k8s.gcr.io 镜像仓库将于 2023 年 4 月 3 日起冻结](https://kubernetes.io/blog/2023/02/06/k8s-gcr-io-freeze-announcement/) 一文宣布了旧 k8s.gcr.io 镜像仓库的冻结。更多细节请阅读那篇文章。
 
 ## 致谢
 

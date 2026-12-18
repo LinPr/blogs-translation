@@ -248,11 +248,11 @@ OpenTelemetry 能为遗留与工业环境带来强大可观测性，但它改变
 
 ## 延伸阅读与资源
 
-- [OpenTelemetry 安全文档](/docs/security/)
-- [OpenTelemetry CVE 列表](/docs/security/cve/)
-- [Collector 配置最佳实践](/docs/security/config-best-practices/)
-- [处理敏感数据](/docs/security/handling-sensitive-data/)
-- [社区事件响应指南](/docs/security/security-response/)
+- [OpenTelemetry 安全文档](https://opentelemetry.io/docs/security/)
+- [OpenTelemetry CVE 列表](https://opentelemetry.io/docs/security/cve/)
+- [Collector 配置最佳实践](https://opentelemetry.io/docs/security/config-best-practices/)
+- [处理敏感数据](https://opentelemetry.io/docs/security/handling-sensitive-data/)
+- [社区事件响应指南](https://opentelemetry.io/docs/security/security-response/)
 
 ---
 

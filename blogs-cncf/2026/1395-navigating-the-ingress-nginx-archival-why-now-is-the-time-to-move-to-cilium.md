@@ -43,8 +43,7 @@ Cilium 两条路都提供。你可以先用 Cilium Ingress 做直接替换，之
 
 下图示意两条路径的关系：
 
-{{< figure src="/images/posts/cncf/1395-navigating-the-ingress-nginx-archival-why-now-is-the-time-to-move-to-cilium/01-migration-path.svg"
-    caption="从 ingress-nginx 迁出的两条路径：先换 ingressClassName 到 cilium 可立即止血，再把 Ingress 规则改写成 HTTPRoute 以获得 Gateway API 的能力，数据面始终是同一套 eBPF。" >}}
+![从 ingress-nginx 迁出的两条路径：先换 ingressClassName 到 cilium 可立即止血，再把 Ingress 规则改写成 HTTPRoute 以获得 Gateway API 的能力，数据面始终是同一套 eBPF。](/images/posts/cncf/1395-navigating-the-ingress-nginx-archival-why-now-is-the-time-to-move-to-cilium/01-migration-path.svg)
 
 ## 方案一 —— 最快：迁移到 Cilium Ingress
 
@@ -130,8 +129,7 @@ Ingress 一直很好地服务着我们，但它的设计天然限制了高级流
 
 下图示意 Cilium 上一条入口请求的转发路径：
 
-{{< figure src="/images/posts/cncf/1395-navigating-the-ingress-nginx-archival-why-now-is-the-time-to-move-to-cilium/02-traffic-path.svg"
-    caption="南北向流量在 Cilium 上的路径：eBPF 在 L4/L7 完成转发与路由匹配后交给 Service，再由网络策略校验后送达后端 Pod，全程不经过 kube-proxy 的 iptables 链。" >}}
+![南北向流量在 Cilium 上的路径：eBPF 在 L4/L7 完成转发与路由匹配后交给 Service，再由网络策略校验后送达后端 Pod，全程不经过 kube-proxy 的 iptables 链。](/images/posts/cncf/1395-navigating-the-ingress-nginx-archival-why-now-is-the-time-to-move-to-cilium/02-traffic-path.svg)
 
 ### 迁移到 Cilium 的 Gateway API 实现：
 

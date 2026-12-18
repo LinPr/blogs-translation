@@ -48,7 +48,7 @@ spec:
 
 在 cgroup v1 中，以及在这个特性之前，容器运行时从不考虑、实际上是忽略了 `spec.containers[].resources.requests["memory"]`。这一点与 CPU 不同——对 CPU，容器运行时同时考虑 requests 与 limits。更进一步说，在 cgroup v1 中内存实际上无法被压缩：既然没有办法对内存使用做限流，容器一旦越过内存限制，就会被内核以 OOM（Out of Memory）kill 终止。
 
-幸运的是，cgroup v2 带来了新的设计与实现，可以对内存实现完整保护。这个新特性依赖 cgroups v2，而当前大多数 Linux 操作系统发行版都已经提供它。有了这个实验性特性，[Pod 与容器的服务质量](/docs/tasks/configure-pod-container/quality-service-pod/) 的覆盖范围就从 CPU 时间扩展到了内存。
+幸运的是，cgroup v2 带来了新的设计与实现，可以对内存实现完整保护。这个新特性依赖 cgroups v2，而当前大多数 Linux 操作系统发行版都已经提供它。有了这个实验性特性，[Pod 与容器的服务质量](https://kubernetes.io/docs/tasks/configure-pod-container/quality-service-pod/) 的覆盖范围就从 CPU 时间扩展到了内存。
 
 ## 它是怎么工作的？
 
@@ -56,8 +56,7 @@ Memory QoS 使用 cgroup v2 的内存控制器来为 Kubernetes 保证内存资�
 
 下图示意三个 cgroup v2 接口分别由哪个 Kubernetes 字段决定：
 
-{{< figure src="/images/posts/kubernetes/408-qos-memory-resources/01-mapping.svg"
-    caption="Memory QoS 的映射关系：requests.memory 落到 memory.min，limits.memory 落到 memory.max，并由 limits × 节流系数算出 memory.high。" >}}
+![Memory QoS 的映射关系：requests.memory 落到 memory.min，limits.memory 落到 memory.max，并由 limits × 节流系数算出 memory.high。](/images/posts/kubernetes/408-qos-memory-resources/01-mapping.svg)
 
 > 💡 **译注**：这里的关键差别是「保护」与「限制」来自两个不同方向。`memory.min` 是**下限保护**：它告诉内核「这块内存不许动」，因此当节点内存紧张时，内核会先去回收没有保护的页，而不是把正在跑的容器打掉——这就把 `requests` 从「调度用的小字备注」变成了运行时真正兑现的承诺。`memory.high` 则是**上限缓冲**：它不杀进程，只是让分配变慢、促使应用自己回收，从而避免直接撞上 `memory.max` 触发 OOM Kill。两者一起，才让内存有了类似 CPU shares + throttling 的分层语义。
 
@@ -98,8 +97,7 @@ kubelet 会直接使用 runc 的 libcontainer 库来管理 Pod 级与 node 级 c
 
 下图示意这三层 cgroup 的关系：
 
-{{< figure src="/images/posts/kubernetes/408-qos-memory-resources/02-cgroup-hierarchy.svg"
-    caption="memory.min 的三层设置：node 级是所有 Pod 所有容器 requests 之和，pod 级是 Pod 内容器之和，容器级是自己的 requests。" >}}
+![memory.min 的三层设置：node 级是所有 Pod 所有容器 requests 之和，pod 级是 Pod 内容器之和，容器级是自己的 requests。](/images/posts/kubernetes/408-qos-memory-resources/02-cgroup-hierarchy.svg)
 
 对于内存 limits，除了原有的限制内存使用的方式之外，Memory QoS 还增加了对内存分配进行节流的额外能力。这里引入一个节流系数作为乘数（默认是 0.8）。如果内存 limits 乘以该系数的结果大于内存 requests，kubelet 就会把 `memory.high` 设为该值，并通过 CRI 的 `Unified` 传递。而如果容器没有指定内存 limits，kubelet 就改用节点可分配内存。容器级 cgroup 的 `memory.high` 被设置为：
 
@@ -122,7 +120,7 @@ memory.high = (limits.memory 或 node allocatable memory) × 0.8
 
 像 runc 与 crun 这样的 OCI 运行时已经支持 cgroups v2 的 [`Unified`](https://github.com/opencontainers/runtime-spec/blob/master/config-linux.md#unified)，Kubernetes CRI 也做了相应改动来支持传递 [`Unified`](https://github.com/kubernetes/kubernetes/pull/102578)。不过，CRI 运行时本身也需要支持。Alpha 阶段的 Memory QoS 设计为支持 containerd 与 cri-o。相关 PR [Feature: containerd-cri support LinuxContainerResources.Unified #5627](https://github.com/containerd/containerd/pull/5627) 已经合并，将在 containerd 1.6 中发布。CRI-O 的 [implement kube alpha features for 1.22 #5207](https://github.com/cri-o/cri-o/pull/5207) 仍在进行中（WIP）。
 
-满足这些前提条件后，你就可以启用 memory QoS feature gate（参见[通过配置文件设置 kubelet 参数](/docs/tasks/administer-cluster/kubelet-config-file/)）。
+满足这些前提条件后，你就可以启用 memory QoS feature gate（参见[通过配置文件设置 kubelet 参数](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/)）。
 
 > 💡 **译注**：这条链路上有四个环节必须同时到位，缺一环特性就是"启用但不生效"：内核要有 cgroup v2 的 memory controller，runc 要能把 `Unified` 里的键值写进 cgroupfs，CRI 运行时（containerd/CRI-O）要肯转交这份 `Unified` 映射，kubelet 要打开 feature gate。文章特意点出 CRI-O 的 PR 还是 WIP，就是在提醒：当时选 CRI-O 的集群即使开了 gate 也大概率看不到 `memory.min` —— 排查时应该先 `cat /sys/fs/cgroup/.../memory.min`，而不是去查 Pod 的 YAML。
 

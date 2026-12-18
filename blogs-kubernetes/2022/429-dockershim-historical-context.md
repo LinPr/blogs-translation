@@ -28,18 +28,17 @@ Dockershim 已随 Kubernetes v1.24 被移除，这对项目而言是一项积极
 
 在 Kubernetes 的早期，我们只支持一种容器运行时，那就是 Docker Engine。那时候外面其实没有太多其他选择，而 Docker 是与容器打交道的主流工具，所以这并不是一个有什么争议的选择。后来，我们开始加入更多容器运行时，比如 rkt 和 hypernetes，情况变得很清楚：Kubernetes 用户希望能自己挑选最适合的运行时。于是 Kubernetes 需要一种方式，让集群运维者能灵活使用他们选定的任意运行时。
 
-[容器运行时接口](/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)（CRI）的发布就是为了提供这种灵活性。CRI 的引入对项目和用户来说都是好事，但它确实带来了一个问题：Docker Engine 作为容器运行时的使用早于 CRI，而 Docker Engine 并不兼容 CRI。为解决这个问题，我们引入了一个小小的软件 shim（dockershim），作为 kubelet 组件的一部分，专门用来填补 Docker Engine 与 CRI 之间的缝隙，让集群运维者基本可以不受打扰地继续把 Docker Engine 当作容器运行时使用。
+[容器运行时接口](https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/)（CRI）的发布就是为了提供这种灵活性。CRI 的引入对项目和用户来说都是好事，但它确实带来了一个问题：Docker Engine 作为容器运行时的使用早于 CRI，而 Docker Engine 并不兼容 CRI。为解决这个问题，我们引入了一个小小的软件 shim（dockershim），作为 kubelet 组件的一部分，专门用来填补 Docker Engine 与 CRI 之间的缝隙，让集群运维者基本可以不受打扰地继续把 Docker Engine 当作容器运行时使用。
 
 > 💡 **译注**：为什么"早于 CRI"会造成这么大的麻烦？CRI 定义的是一套 gRPC 接口（`RuntimeService` 与 `ImageService`），kubelet 只认这套契约。Docker Engine 的 API 是自己的 HTTP API，语义、对象模型、镜像命名规则都与 CRI 不同——比如 CRI 里的 Pod 是一个 sandbox 概念，而 Docker 里没有对应物。所以 shim 并不是简单地转发请求，它要做概念映射：把 sandbox 翻译成"pause 容器"，把 CRI 的镜像引用翻译成 Docker 的引用格式，还得处理 cgroup 驱动、日志格式、exec/attach 的流式语义。每加一个新特性（比如新的日志驱动、新的 cgroup v2 行为），都要在 shim 里再做一遍翻译。这就是"权宜之计变成长期负债"的典型形态。
 
-{{< figure src="/images/posts/kubernetes/429-dockershim-historical-context/01-runtime-path.svg"
-    caption="两条路径对比：移除前 kubelet 内置 dockershim 负责把 CRI 调用翻译成 Docker Engine 的 API；移除后 kubelet 只认 CRI，containerd 与 CRI-O 原生实现，需要继续用 Docker Engine 时才额外引入 cri-dockerd。" >}}
+![两条路径对比：移除前 kubelet 内置 dockershim 负责把 CRI 调用翻译成 Docker Engine 的 API；移除后 kubelet 只认 CRI，containerd 与 CRI-O 原生实现，需要继续用 Docker Engine 时才额外引入 cri-dockerd。](/images/posts/kubernetes/429-dockershim-historical-context/01-runtime-path.svg)
 
 然而，这个小软件 shim 从来就不是为了成为永久方案而存在的。在数年时间里，它的存在给 kubelet 本身引入了大量不必要的复杂度。由于这个 shim，一些集成在 Docker 上的实现并不一致，导致维护者的负担增加，而维护厂商专属代码也不符合我们的开源理念。为了减少这种维护负担，并转向一个更协作、支持开放标准的社区，[KEP-2221 被提出](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/2221-remove-dockershim)，建议移除 dockershim。随着 Kubernetes v1.20 的发布，弃用正式生效。
 
-我们在这件事的沟通上做得并不好，不幸的是，弃用公告在社区里引发了一些恐慌。围绕"这对 Docker 这家公司意味着什么"、"Docker 构建的容器镜像还能不能跑"、"Docker Engine 到底是什么"的困惑，在社交媒体上引发了一场大火。这是我们的错；当时我们应该更清楚地说明发生了什么以及为什么。为了应对这一点，我们发布了一篇[博客](/blog/2020/12/02/dont-panic-kubernetes-and-docker/)和配套的 [FAQ](/blog/2020/12/02/dockershim-faq/)，以缓解社区的恐惧，并纠正一些关于 Docker 是什么、容器在 Kubernetes 里如何工作的误解。出于社区的关切，Docker 与 Mirantis 共同同意以 [cri-dockerd](https://www.mirantis.com/blog/the-future-of-dockershim-is-cri-dockerd/) 的形式继续支持 dockershim 代码，让你在需要时仍可把 Docker Engine 用作容器运行时。而对于想尝试 containerd 或 cri-o 等其他运行时的用户，我们也[编写了迁移文档](/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd/)。
+我们在这件事的沟通上做得并不好，不幸的是，弃用公告在社区里引发了一些恐慌。围绕"这对 Docker 这家公司意味着什么"、"Docker 构建的容器镜像还能不能跑"、"Docker Engine 到底是什么"的困惑，在社交媒体上引发了一场大火。这是我们的错；当时我们应该更清楚地说明发生了什么以及为什么。为了应对这一点，我们发布了一篇[博客](https://kubernetes.io/blog/2020/12/02/dont-panic-kubernetes-and-docker/)和配套的 [FAQ](https://kubernetes.io/blog/2020/12/02/dockershim-faq/)，以缓解社区的恐惧，并纠正一些关于 Docker 是什么、容器在 Kubernetes 里如何工作的误解。出于社区的关切，Docker 与 Mirantis 共同同意以 [cri-dockerd](https://www.mirantis.com/blog/the-future-of-dockershim-is-cri-dockerd/) 的形式继续支持 dockershim 代码，让你在需要时仍可把 Docker Engine 用作容器运行时。而对于想尝试 containerd 或 cri-o 等其他运行时的用户，我们也[编写了迁移文档](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd/)。
 
-后来我们[对社区做了调研](https://kubernetes.io/blog/2021/11/12/are-you-ready-for-dockershim-removal/)，[发现仍有许多用户存有疑问和顾虑](/blog/2022/01/07/kubernetes-is-moving-on-from-dockershim)。作为回应，Kubernetes 维护者与 CNCF 承诺通过扩充文档和其他项目来解决这些问题。事实上，这篇博客本身就是这个项目的一部分。如今已有这么多终端用户成功迁移到了其他运行时，加上文档的改进，我们相信现在每个人都有一条铺好的迁移之路。
+后来我们[对社区做了调研](https://kubernetes.io/blog/2021/11/12/are-you-ready-for-dockershim-removal/)，[发现仍有许多用户存有疑问和顾虑](https://kubernetes.io/blog/2022/01/07/kubernetes-is-moving-on-from-dockershim)。作为回应，Kubernetes 维护者与 CNCF 承诺通过扩充文档和其他项目来解决这些问题。事实上，这篇博客本身就是这个项目的一部分。如今已有这么多终端用户成功迁移到了其他运行时，加上文档的改进，我们相信现在每个人都有一条铺好的迁移之路。
 
 Docker 不会消失，无论是作为工具还是作为公司。它是云原生社区和 Kubernetes 项目历史中重要的一部分。没有他们，我们不会走到今天。话虽如此，从 kubelet 中移除 dockershim 最终对社区、生态、项目乃至整个开源世界都是好事。这是让我们所有人聚在一起支持开放标准的一个机会，我们很高兴能在 Docker 和社区的帮助下这样做。
 

@@ -29,27 +29,27 @@ ObservabilityCON 标志着 Grafana Labs 一个更大可观测性叙事的开端�
 
 ## Grafana Phlare：持续性能剖析
 
-在主题演讲最后，Grafana Labs 团队把 [Grafana Phlare](https://github.com/grafana/phlare) 的仓库公开了：一个用于持续性能剖析数据的新开源后端。我们很高兴分享这个水平可扩展、高可用的数据库——以及一个用于在 [Grafana](/oss/grafana) 中可视化剖析数据的新火焰图面板——帮助开源社区用持续性能剖析理解应用性能、优化基础设施开销。[Grafana Phlare](/oss/phlare/) 与 Grafana 原生集成，让你可以把剖析数据和指标、日志、trace 放在一起看，得到整个栈的完整视图。
+在主题演讲最后，Grafana Labs 团队把 [Grafana Phlare](https://github.com/grafana/phlare) 的仓库公开了：一个用于持续性能剖析数据的新开源后端。我们很高兴分享这个水平可扩展、高可用的数据库——以及一个用于在 [Grafana](https://grafana.com/oss/grafana) 中可视化剖析数据的新火焰图面板——帮助开源社区用持续性能剖析理解应用性能、优化基础设施开销。[Grafana Phlare](https://grafana.com/oss/phlare/) 与 Grafana 原生集成，让你可以把剖析数据和指标、日志、trace 放在一起看，得到整个栈的完整视图。
 
-想了解更多，请阅读我们的 [Grafana Phlare 发布博客](/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database)。
+想了解更多，请阅读我们的 [Grafana Phlare 发布博客](https://grafana.com/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database)。
 
 ## Grafana Faro：前端应用可观测性
 
-假设你运营一个电商站点，希望顾客在黑色星期五这类大型活动期间能正常访问——那时流量可能暴涨 100 倍。你已经在用 Grafana 监控基础设施，用 [OpenTelemetry](/oss/opentelemetry) 监控 API。但前端呢？也就是顾客真正在用的那部分系统？
+假设你运营一个电商站点，希望顾客在黑色星期五这类大型活动期间能正常访问——那时流量可能暴涨 100 倍。你已经在用 Grafana 监控基础设施，用 [OpenTelemetry](https://grafana.com/oss/opentelemetry) 监控 API。但前端呢？也就是顾客真正在用的那部分系统？
 
-这就是 [Grafana Faro](/oss/faro/) 的用武之地。你可以用我们[新的开源 Web SDK](https://github.com/grafana/faro-web-sdk) 给前端 JavaScript 应用插桩，收集真实用户监控（RUM）数据：性能指标、日志、异常、事件与 trace。Faro 可以配置为把数据转发给 [Grafana Agent](/docs/agent/latest/)（需启用 app agent receiver 集成），随后前端遥测数据就能与后端、基础设施数据关联，在 Grafana 中构成无缝的全栈可观测性。
+这就是 [Grafana Faro](https://grafana.com/oss/faro/) 的用武之地。你可以用我们[新的开源 Web SDK](https://github.com/grafana/faro-web-sdk) 给前端 JavaScript 应用插桩，收集真实用户监控（RUM）数据：性能指标、日志、异常、事件与 trace。Faro 可以配置为把数据转发给 [Grafana Agent](https://grafana.com/docs/agent/latest/)（需启用 app agent receiver 集成），随后前端遥测数据就能与后端、基础设施数据关联，在 Grafana 中构成无缝的全栈可观测性。
 
 上手 Grafana Faro 最简单的方式，是使用 Grafana Cloud 中新的全托管 Frontend Application Observability 服务。我们目前以 [private beta 计划](https://forms.gle/L22wZCpHnyQoFMgj8)的形式提供访问，之后会在未来几个月内向所有 Grafana Cloud 用户开放。
 
-想了解更多，请阅读我们的 [Grafana Faro 发布文章](/blog/2022/11/02/introducing-grafana-faro-oss-application-observability)。
+想了解更多，请阅读我们的 [Grafana Faro 发布文章](https://grafana.com/blog/2022/11/02/introducing-grafana-faro-oss-application-observability)。
 
 ## Grafana Cloud 中的 Cilium 集成
 
-紧接在[底特律的 KubeCon + CloudNativeCon 北美站](/blog/2022/10/21/kubecon-na-2022-preview/)之后——Grafana Labs 在那次大会上宣布了[与 Isovalent 的战略合作](/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/)——[Cilium](https://cilium.io/) 的创造者与 Grafana Labs 团队自豪地宣布推出 Grafana Cloud 的 Cilium Enterprise 集成，内置开箱即用的指标与 dashboard，让你轻松监控 Cilium 部署的健康状况。
+紧接在[底特律的 KubeCon + CloudNativeCon 北美站](https://grafana.com/blog/2022/10/21/kubecon-na-2022-preview/)之后——Grafana Labs 在那次大会上宣布了[与 Isovalent 的战略合作](https://grafana.com/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/)——[Cilium](https://cilium.io/) 的创造者与 Grafana Labs 团队自豪地宣布推出 Grafana Cloud 的 Cilium Enterprise 集成，内置开箱即用的指标与 dashboard，让你轻松监控 Cilium 部署的健康状况。
 
 这次合作的目标，是让平台团队与应用团队能借助 Grafana 可观测性栈，深入理解运行在 Kubernetes 上的应用的连通性、安全与性能。Grafana Labs 与 Isovalent 的这次协作才进行了几个月，虽然这个新集成对双方团队都是重大一步，但我们才刚触到可能性的一点表层。
 
-想了解更多，请阅读我们的 [Cilium + Grafana 合作博客](/blog/2022/10/24/grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/)。
+想了解更多，请阅读我们的 [Cilium + Grafana 合作博客](https://grafana.com/blog/2022/10/24/grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/)。
 
 ## Grafana LGTM 栈：全部最新更新
 
@@ -73,7 +73,7 @@ k6 x Tempo 最初以 [private beta](https://forms.gle/SRizDyPinq3bTvn9A) 形式�
 
 ### Grafana Mimir 指标侧的新东西
 
-**一个后端容纳所有指标：**[Grafana Mimir](/oss/mimir/) 在 [2022 年 3 月发布](/blog/2022/03/30/announcing-grafana-mimir/)时就原生支持 Prometheus 指标，现在还能[接收 Influx、Datadog、Graphite](/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/)与 [OpenTelemetry 指标](/docs/mimir/latest/operators-guide/configure/configure-otel-collector/)。有了这项进展，Grafana Labs 践行「大帐篷」理念：提供一个与 agent 无关的后端，让组织能从尽可能多的来源摄取数据，同时只用一个查询语言 PromQL。
+**一个后端容纳所有指标：**[Grafana Mimir](https://grafana.com/oss/mimir/) 在 [2022 年 3 月发布](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/)时就原生支持 Prometheus 指标，现在还能[接收 Influx、Datadog、Graphite](https://grafana.com/blog/2022/07/25/new-in-grafana-mimir-ingest-graphite-datadog-influx-and-prometheus-metrics-into-a-single-storage-backend/)与 [OpenTelemetry 指标](https://grafana.com/docs/mimir/latest/operators-guide/configure/configure-otel-collector/)。有了这项进展，Grafana Labs 践行「大帐篷」理念：提供一个与 agent 无关的后端，让组织能从尽可能多的来源摄取数据，同时只用一个查询语言 PromQL。
 
 **指标基数管理：** 随着业务扩张、向云原生架构迁移、采用 Prometheus 与 Kubernetes，SRE 与集中式可观测性团队看到指标时间序列以惊人的速度增长。Grafana Cloud 用一项新的指标服务应对这个问题，当时处于 private beta：它可以帮助管理指标与基数的增长。这种数据驱动的自适应方法会在摄取时把低价值指标聚合成基数更低的版本，只留下在你的环境中真正有价值的指标。
 
@@ -83,9 +83,9 @@ k6 x Tempo 最初以 [private beta](https://forms.gle/SRizDyPinq3bTvn9A) 形式�
 
 ### Grafana Incident Response and Management（IRM）的新东西
 
-你现在可以用 [Grafana Cloud Incident Response and Management（IRM）套件](/irm/)来做事件的检测、响应与复盘，其中包含 [Grafana Alerting](/products/alerting/)、[Grafana OnCall](/products/oncall/) 与 [Grafana Incident](/products/incident/)。
+你现在可以用 [Grafana Cloud Incident Response and Management（IRM）套件](https://grafana.com/irm/)来做事件的检测、响应与复盘，其中包含 [Grafana Alerting](https://grafana.com/products/alerting/)、[Grafana OnCall](https://grafana.com/products/oncall/) 与 [Grafana Incident](https://grafana.com/products/incident/)。
 
-[Grafana Incident 已在 9 月 GA](/blog/2022/09/13/grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud/)，我们也很高兴揭示一个新的搜索功能，让你可以搜索历史事件。与 Incident 紧密配合的是 Grafana OnCall，一个易用的值班管理工具，现在支持邮件通知与新的基于 Web 的排班 UI。在 Grafana Alerting 中——它让你在单一合并视图里创建、管理告警并对其采取动作——现在有了更易用的开箱模板，我们还推出了通过 Terraform 创建告警的能力。
+[Grafana Incident 已在 9 月 GA](https://grafana.com/blog/2022/09/13/grafana-incident-for-incident-management-is-now-generally-available-in-grafana-cloud/)，我们也很高兴揭示一个新的搜索功能，让你可以搜索历史事件。与 Incident 紧密配合的是 Grafana OnCall，一个易用的值班管理工具，现在支持邮件通知与新的基于 Web 的排班 UI。在 Grafana Alerting 中——它让你在单一合并视图里创建、管理告警并对其采取动作——现在有了更易用的开箱模板，我们还推出了通过 Terraform 创建告警的能力。
 
 总而言之，Grafana Cloud IRM 中的这些工具致力于简化事件工作流，让你专注于管理事件，而*不是*管理工具。
 

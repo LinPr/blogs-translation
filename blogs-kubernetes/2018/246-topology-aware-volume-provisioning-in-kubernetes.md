@@ -41,8 +41,7 @@ Kubernetes 1.12 中，随着拓扑感知动态供给（topology-aware dynamic pr
 
 下图对比了两种顺序：
 
-{{< figure src="/images/posts/kubernetes/246-topology-aware-volume-provisioning-in-kubernetes/01-before-after.svg"
-    caption="旧路径里 PVC 一创建就供给卷，不知道 Pod 的约束；新路径把供给推迟到调度之后，由调度器选出可用区再落盘。" >}}
+![旧路径里 PVC 一创建就供给卷，不知道 Pod 的约束；新路径把供给推迟到调度之后，由调度器选出可用区再落盘。](/images/posts/kubernetes/246-topology-aware-volume-provisioning-in-kubernetes/01-before-after.svg)
 
 ## 支持的卷类型
 
@@ -163,7 +162,7 @@ logs-web-1      us-central1-a
 
 ## 我该如何进一步了解？
 
-关于拓扑感知动态供给特性的官方文档见[这里](/docs/concepts/storage/storage-classes/#volume-binding-mode)
+关于拓扑感知动态供给特性的官方文档见[这里](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode)
 
 CSI 驱动的文档见 <https://kubernetes-csi.github.io/docs/>
 

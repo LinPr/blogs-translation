@@ -39,8 +39,7 @@ AI 工程（AI Engineering）是一门以 AI 模型为组件、构建可靠的�
 
 下图把这套栈按调用方向串起来，可以看到每一层对应的是哪一类工程问题：
 
-{{< figure src="/images/posts/cncf/1455-the-platform-under-the-model-how-cloud-native-powers-ai-engineering-in-production/01-ai-stack.svg"
-    caption="从请求到模型：网关按模型名与端点健康度选路，DRA 决定 Pod 落在哪张 GPU 上，工作负载层由 Kubeflow 与 Kueue 编排，观测与策略横切所有层。" >}}
+![从请求到模型：网关按模型名与端点健康度选路，DRA 决定 Pod 落在哪张 GPU 上，工作负载层由 Kubeflow 与 Kueue 编排，观测与策略横切所有层。](/images/posts/cncf/1455-the-platform-under-the-model-how-cloud-native-powers-ai-engineering-in-production/01-ai-stack.svg)
 
 **可观测性**：OpenTelemetry 与 Prometheus 依然是核心。AI 工作负载引入了新指标：每秒 token 数、首 token 延迟（time to first token）、队列深度、缓存命中率。它们都需要与传统基础设施遥测共存。[inference-perf](https://github.com/kubernetes-sigs/inference-perf) 基准测试工具是某项指标标准化工作的一部分，它报告关键的 LLM 性能指标，并与 Prometheus 集成，从而在各个模型服务器之间提供一致的测量框架。
 

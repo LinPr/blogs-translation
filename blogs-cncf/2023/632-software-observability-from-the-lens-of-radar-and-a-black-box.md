@@ -28,8 +28,7 @@
 1. 雷达（Radar）
 2. 黑匣子（Black Box）
 
-{{< figure src="/images/posts/cncf/632-software-observability-from-the-lens-of-radar-and-a-black-box/01-radar-vs-blackbox.svg"
-    caption="雷达与黑匣子的分工：前者用 metrics/events 做实时监测，后者用 logs/traces 做事故后取证，两者的存储成本与数据延迟相差一个量级。" >}}
+![雷达与黑匣子的分工：前者用 metrics/events 做实时监测，后者用 logs/traces 做事故后取证，两者的存储成本与数据延迟相差一个量级。](/images/posts/cncf/632-software-observability-from-the-lens-of-radar-and-a-black-box/01-radar-vs-blackbox.svg)
 
 ## 雷达
 

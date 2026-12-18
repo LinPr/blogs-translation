@@ -50,8 +50,7 @@ WebAssembly 常被描述为一台微型虚拟机，设计目标是在任何位�
 
 下图为 wasmCloud 生态中平台工程的形态：
 
-{{< figure src="/images/posts/cncf/903-wasmcloud-on-the-factory-floor-efficient-and-secure-processing-of-high-velocity-machine-data/01-topology.svg"
-    caption="PoC 的数据通路：机床数据进入边缘 wasmCloud host 做降采样，NATS 承载机器、配置与控制数据，云端 Kubernetes 通过 wasmcloud-operator 与 ArgoCD 下发和协调组件。" >}}
+![PoC 的数据通路：机床数据进入边缘 wasmCloud host 做降采样，NATS 承载机器、配置与控制数据，云端 Kubernetes 通过 wasmcloud-operator 与 ArgoCD 下发和协调组件。](/images/posts/cncf/903-wasmcloud-on-the-factory-floor-efficient-and-secure-processing-of-high-velocity-machine-data/01-topology.svg)
 
 ## 概念验证：对高频数据做降采样
 
@@ -65,8 +64,7 @@ Jochen Rau：*「Wadm 简化了组件的创建与链接。在这个统一的模�
 
 下图是算法从论文到组件的落地路径：
 
-{{< figure src="/images/posts/cncf/903-wasmcloud-on-the-factory-floor-efficient-and-secure-processing-of-high-velocity-machine-data/02-downsample.svg"
-    caption="LTTB 原本假定有完整数据集，改造成无界流后可以在边缘逐桶决策；最终以 WASI 0.2 component 形式由 Wadm 部署，5000 点与 50 点的曲线形状保持一致。" >}}
+![LTTB 原本假定有完整数据集，改造成无界流后可以在边缘逐桶决策；最终以 WASI 0.2 component 形式由 Wadm 部署，5000 点与 50 点的曲线形状保持一致。](/images/posts/cncf/903-wasmcloud-on-the-factory-floor-efficient-and-secure-processing-of-high-velocity-machine-data/02-downsample.svg)
 
 *（原文此处另有三张配图：图 2 展示降采样算法在低采样率下仍保持图的保真度，图 3 展示 PoC 架构——边缘设备上运行 wasmCloud host，NATS 作为机器、配置与控制数据的骨干，图 4 展示 wasmCloud 作为独立服务与 Kubernetes 集成。）*
 

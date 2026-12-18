@@ -108,12 +108,12 @@ mysql         name=mysql                name=mysql      10.43.245.77      3306/T
 
 下图对比同一个服务名在两个 namespace 里如何解析到不同 IP，以及跨 namespace 访问必须走全名：
 
-{{< figure src="/images/posts/kubernetes/034-using-kubernetes-namespaces-to-manage/01-compare.svg" caption="短名 `mysql` 的作用域就是当前 namespace，所以 staging 与 production 里同名服务各自解析到本环境的 IP；跨环境访问时必须写全名 `mysql.prod` 或 `mysql.canary`。" >}}
+![短名 `mysql` 的作用域就是当前 namespace，所以 staging 与 production 里同名服务各自解析到本环境的 IP；跨环境访问时必须写全名 `mysql.prod` 或 `mysql.canary`。](/images/posts/kubernetes/034-using-kubernetes-namespaces-to-manage/01-compare.svg)
 
 > 💡 **译注**：为什么「同名服务解析到不同 IP」这件事能在同一个集群里成立？因为每个 namespace 都拥有自己的一张 DNS 记录集合。Kubernetes 为每个 namespace 生成形如 `<service>.<namespace>.svc.cluster.local` 的记录，而容器的 `resolv.conf` 里会带上当前 namespace 的 search 域（形如 `<namespace>.svc.cluster.local svc.cluster.local cluster.local`），所以应用里写 `mysql` 时，解析器会按 search 列表依次补全，最先命中的就是本 namespace 的那条记录。这也解释了两个常见坑：其一，本 namespace 里没有这个服务时，`mysql.<ns>.svc.cluster.local` 与 `mysql.svc.cluster.local` 都不会命中，解析会继续往 search 列表后面的域走，于是可能悄悄落到集群外的同名主机，而不是干脆报错；其二，跨 namespace 的全名必须写成 `<服务名>.<namespace>`，顺序写反不会被纠正，只会解析失败。
 
-- [←上一篇](/blog/2015/08/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/09/kubernetes-performance-measurements-and/)
+- [←上一篇](https://kubernetes.io/blog/2015/08/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/09/kubernetes-performance-measurements-and/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

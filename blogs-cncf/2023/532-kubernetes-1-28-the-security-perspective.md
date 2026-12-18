@@ -69,8 +69,7 @@ ServiceAccount token 是 Kubernetes 认证机制的基础构件。这些 token �
 
 这项改进的基础是在 CRI（container runtime interface，容器运行时接口）运行时中校验容器镜像签名。过去，镜像签名由准入控制器校验。当拉取镜像的节点与执行准入的节点是同一个节点时，这没问题；但若这两个节点不同，准入控制器就可能被绕过。
 
-{{< figure src="/images/posts/cncf/532-kubernetes-1-28-the-security-perspective/01-signature-verify.svg"
-    caption="同一个策略，校验点放在准入控制器还是 CRI 运行时，决定了它能否被绕过：前者只看 Pod spec，后者跟着真正拉镜像的节点走。" >}}
+![同一个策略，校验点放在准入控制器还是 CRI 运行时，决定了它能否被绕过：前者只看 Pod spec，后者跟着真正拉镜像的节点走。](/images/posts/cncf/532-kubernetes-1-28-the-security-perspective/01-signature-verify.svg)
 
 Kubernetes 的这项新增强使用 CRI-O 运行时来校验镜像签名。CRI-O 是一个轻量级容器运行时，常用于 Kubernetes 集群。拉取镜像时，CRI-O 会检查签名并确认其有效性。若镜像被改动或缺少必需的签名，CRI-O 会阻止拉取并[告知用户](https://github.com/kubernetes/kubernetes/pull/117717)。这样可确保集群中只使用经过验证的安全镜像。
 

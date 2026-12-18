@@ -81,7 +81,7 @@ Kubernetes 为什么需要 bind mount 选项和 `emptyDir` 权限？
 
 **注意：** 两个特性在 Kubernetes v1.37 中都处于 Alpha 特性门控之后。要使用它们，请在 API server 和 kubelet 上启用 `VolumeBindMountOptions` 与 `EmptyDirVolumeMode`。
 
-{{< figure src="/images/posts/kubernetes/769-kubernetes-v1-37-hardening-container-storage/01-two-layers.svg" caption="两层不要混：PersistentVolume 的 mountOptions 是 CSI 驱动在节点文件系统上施加的 flag，落在存储层；新的 bindMountOptions 是容器运行时给容器内 bind mount 施加的 flag，落在容器层。后者才是决定「容器里能不能执行这个卷上的文件」的那一层。" >}}
+![两层不要混：PersistentVolume 的 mountOptions 是 CSI 驱动在节点文件系统上施加的 flag，落在存储层；新的 bindMountOptions 是容器运行时给容器内 bind mount 施加的 flag，落在容器层。后者才是决定「容器里能不能执行这个卷上的文件」的那一层。](/images/posts/kubernetes/769-kubernetes-v1-37-hardening-container-storage/01-two-layers.svg)
 
 ## 示例 1：强制 bind mount 选项
 
@@ -139,7 +139,7 @@ spec:
         mode: 01777
 ```
 
-{{< figure src="/images/posts/kubernetes/769-kubernetes-v1-37-hardening-container-storage/02-sticky-bit.svg" caption="同样是共享 emptyDir：0777 下任何容器都能删掉别人创建的文件；01777 下 sticky bit 把删除与改名权限收紧到文件属主与 root，于是 guest 建的文件 nobody 删不掉——这正是 /tmp 的语义。" >}}
+![同样是共享 emptyDir：0777 下任何容器都能删掉别人创建的文件；01777 下 sticky bit 把删除与改名权限收紧到文件属主与 root，于是 guest 建的文件 nobody 删不掉——这正是 /tmp 的语义。](/images/posts/kubernetes/769-kubernetes-v1-37-hardening-container-storage/02-sticky-bit.svg)
 
 ## 在 Linux 中验证这些特性
 
@@ -200,7 +200,7 @@ rm: can't remove '/tmp/guest_file': Operation not permitted
 
 ## 需要知道的细节
 
-开始使用这些特性时，请记住以下关键点。完整细节见官方文档：[bind mount 选项](/docs/tasks/configure-pod-container/configure-bind-mount-options/)、[`emptyDir` 卷模式](/docs/tasks/configure-pod-container/configure-emptydir-volume-mode/) 和 [`emptyDir` 卷](/docs/concepts/storage/volumes/#emptydir)。
+开始使用这些特性时，请记住以下关键点。完整细节见官方文档：[bind mount 选项](https://kubernetes.io/docs/tasks/configure-pod-container/configure-bind-mount-options/)、[`emptyDir` 卷模式](https://kubernetes.io/docs/tasks/configure-pod-container/configure-emptydir-volume-mode/) 和 [`emptyDir` 卷](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)。
 
 - **默认值不变：** 如果不写 `bindMountOptions`，或没有设置 `emptyDir` 的 `mode`，得到的就是标准默认行为（例如 `0777` 权限），与之前完全一致。
 - **卷类型支持广泛：** `bindMountOptions` 适用于 `emptyDir`、PersistentVolume、CSI 卷、projected 卷、ConfigMap、Secret 等。唯一的例外是镜像卷（image volumes），明确不支持。`mode` 字段适用于所有 `emptyDir` medium 类型：默认（磁盘支持）、`Memory`（tmpfs）和 `HugePages`。

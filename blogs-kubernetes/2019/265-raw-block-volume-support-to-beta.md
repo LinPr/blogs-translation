@@ -65,8 +65,7 @@ raw block 卷与普通卷有大量共同点。两者都通过创建绑定到 `Pe
 
 应用在容器内打开、读写这个设备节点，和在非容器化或虚拟化环境里与系统中任何块设备交互的方式一样。
 
-{{< figure src="/images/posts/kubernetes/265-raw-block-volume-support-to-beta/01-filesystem-vs-block.svg"
-    caption="两条路径的分叉点只有两处：PVC/PV 上的 volumeMode，以及 Pod 里用 volumeDevices 还是 volumeMounts；卷模式不匹配会导致绑定失败。" >}}
+![两条路径的分叉点只有两处：PVC/PV 上的 volumeMode，以及 Pod 里用 volumeDevices 还是 volumeMounts；卷模式不匹配会导致绑定失败。](/images/posts/kubernetes/265-raw-block-volume-support-to-beta/01-filesystem-vs-block.svg)
 
 ## 创建新的 raw block PVC
 
@@ -121,7 +120,7 @@ CSI 插件的 raw block 支持仍然是 alpha，但今天就可以加。 [CSI �
 
 因为块设备确实是设备，所以有可能在容器内部对它们做那些文件系统卷上做不到的底层操作。例如，实际上就是 SCSI 磁盘的块设备，支持用 Linux ioctl 向设备发送 SCSI 命令。
 
-不过默认情况下，Linux 不允许容器从内部向磁盘发送 SCSI 命令。要做到这一点，你必须给容器的安全上下文授予 `SYS_RAWIO` capability。参见[这份文档](/docs/tasks/configure-pod-container/security-context/#set-capabilities-for-a-container)。
+不过默认情况下，Linux 不允许容器从内部向磁盘发送 SCSI 命令。要做到这一点，你必须给容器的安全上下文授予 `SYS_RAWIO` capability。参见[这份文档](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-capabilities-for-a-container)。
 
 另外，虽然 Kubernetes 保证把某个块设备交付给容器，但并不保证它实际上就是 SCSI 磁盘，或者任何别的特定类型磁盘。用户必须自己确保期望的磁盘类型与 pod 匹配，或者只部署能处理多种块设备类型的应用。
 
@@ -129,7 +128,7 @@ CSI 插件的 raw block 支持仍然是 alpha，但今天就可以加。 [CSI �
 
 ## 我能从哪里了解更多？
 
-查看关于该特性的更多文档：[Raw Block Volume Support](/docs/concepts/storage/persistent-volumes/#raw-block-volume-support)
+查看关于该特性的更多文档：[Raw Block Volume Support](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#raw-block-volume-support)
 
 我怎么参与？
 

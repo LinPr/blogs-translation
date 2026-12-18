@@ -20,9 +20,9 @@
 
 ---
 
-大家好，我是解决方案工程团队的 [Ward Bekker](/author/ward/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)。我最近又录了一支 Loki 视频，很想和大家分享。
+大家好，我是解决方案工程团队的 [Ward Bekker](https://grafana.com/author/ward/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)。我最近又录了一支 Loki 视频，很想和大家分享。
 
-[Loki](/oss/loki/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text) 不对日志建索引，这一点和 Elasticsearch、Solr 这类流行的全文检索引擎的做法很不一样。
+[Loki](https://grafana.com/oss/loki/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text) 不对日志建索引，这一点和 Elasticsearch、Solr 这类流行的全文检索引擎的做法很不一样。
 
 听起来像个巨大的限制：不索引日志行，怎么做强大的搜索？在这支 3 分钟的短视频里，我会演示如何在没有索引的情况下写出有效的 Loki 排障查询。
 
@@ -30,17 +30,17 @@
 
 > 💡 **译注**：这里的「不索引」指的是不给日志**正文**建倒排索引——Loki 只为每条流的 label 组合（如 `{job="mysql", level="error"}`）建索引，正文压缩后按 chunk 存放。所以查询的第一步永远是 label matcher 挑流，第二步才是对命中的 chunk 逐行过滤。这个取舍换来了极低的写入成本和存储成本：日志直接按原样压进对象存储，不需要分词、建表、维护倒排。代价是查询必须真的去「翻」数据，因此过滤器写得对不对、顺序排得好不好，直接决定一条查询是几秒还是几分钟。
 
-{{< figure src="/images/posts/grafana/572-video-tutorial-effective-troubleshooting-queries-with-grafana-loki/01-index-model.svg" caption="全文检索引擎 vs Loki：前者为正文建倒排索引、查询命中索引即返回；后者只索引 label，查询时按 label 选流、再对压缩 chunk 并行扫描过滤。" >}}
+![全文检索引擎 vs Loki：前者为正文建倒排索引、查询命中索引即返回；后者只索引 label，查询时按 label 选流、再对压缩 chunk 并行扫描过滤。](/images/posts/grafana/572-video-tutorial-effective-troubleshooting-queries-with-grafana-loki/01-index-model.svg)
 
 想进一步压榨 Loki 的用法，可以看这几篇博客：
 
-- [如何用 Loki 的 LogQL 转义特殊字符](/blog/2021/01/05/how-to-escape-special-characters-with-lokis-logql/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
-- [在查询日志的同时转换它们，并在 Loki 内部设置告警](/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
-- [Loki 入门：一个受 Prometheus 启发的开源日志系统（略有技术含量版）](/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
-- [如何用 Loki 的 LogQL 写出秒级过滤 TB 级日志的快速查询](/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
-- [Loki 的全部非技术优势：降成本、简化运维、打造更好的团队](/blog/2020/09/09/all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
+- [如何用 Loki 的 LogQL 转义特殊字符](https://grafana.com/blog/2021/01/05/how-to-escape-special-characters-with-lokis-logql/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
+- [在查询日志的同时转换它们，并在 Loki 内部设置告警](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
+- [Loki 入门：一个受 Prometheus 启发的开源日志系统（略有技术含量版）](https://grafana.com/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
+- [如何用 Loki 的 LogQL 写出秒级过滤 TB 级日志的快速查询](https://grafana.com/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
+- [Loki 的全部非技术优势：降成本、简化运维、打造更好的团队](https://grafana.com/blog/2020/09/09/all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)
 
-如果你想试试 Loki，可以[自己安装](/docs/loki/latest/installation/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)，也可以在 [Grafana Cloud](/products/cloud/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text) 上几分钟内跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+如果你想试试 Loki，可以[自己安装](https://grafana.com/docs/loki/latest/installation/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text)，也可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=video-tutorial-effective-troubleshooting-queries-with-grafana-loki&plcmt=in-text) 上几分钟内跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

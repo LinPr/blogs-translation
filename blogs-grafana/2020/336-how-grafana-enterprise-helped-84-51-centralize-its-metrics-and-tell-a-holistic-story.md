@@ -38,7 +38,7 @@ Stratum 团队使用 Grafana 的经历——加上基础设施侧已有的使用
 
 这个提案很简单：O’Brien 说，她问她的 VP，为了那次月度会议拿到需要的那几块数据，通常要花多久。答案是「一天又一天」。
 
-「这样的事情早就该有了，」O’Brien 说。「对我来说，要拿到采用 [Grafana Enterprise](/products/enterprise/?pg=how-grafana-enterprise-helped-84-51-centralize-its-metrics-and-tell-a-holistic-story&plcmt=in-text) 的成本论证非常容易。这将使我们能够把从各个来源采集的数据直接拉进定制的 Grafana dashboard，在一个地方给出完整的故事。」
+「这样的事情早就该有了，」O’Brien 说。「对我来说，要拿到采用 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=how-grafana-enterprise-helped-84-51-centralize-its-metrics-and-tell-a-holistic-story&plcmt=in-text) 的成本论证非常容易。这将使我们能够把从各个来源采集的数据直接拉进定制的 Grafana dashboard，在一个地方给出完整的故事。」
 
 给 VP 做完一次演示之后，O’Brien 拿到了绿灯。「她很喜欢，」O’Brien 回忆道。「她把它带到了我们的业务领导团队，说『看看这有多棒』。我是说，她真的非常高兴。」
 

@@ -106,7 +106,7 @@ AI Conformance 倡议反映了这种演进。它表明社区现在认为 AI 基�
 
 > 💡 **译注**：SHOULD/MUST 的分级不是为了留后门，而是为了绕开一个结构性矛盾：Kubernetes 的 API 一旦 GA 就几乎不能改（兼容性承诺），而 AI 领域的硬件形态和能力边界还在快速变化。如果新概念一上来就写进 MUST，等于用一份还没验证的要求去倒逼 API 定型，最后要么规范跟着 API 一起返工，要么生态被卡在一个过早固化的抽象上。先 SHOULD 后 MUST，等价于把「规范」当成 API 的灰度通道：用真实平台的采用度来投票，而不是用评审会的判断来押注。
 
-第二，我们有意把焦点保持在基础设施层。我们测试的是通过 [Dynamic Resource Allocation](/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)（DRA）支持加速器这类核心能力，而不是陷进具体的 AI 框架或模型服务器里。这让基础平台保持稳定，同时让 AI 工具链能以它需要的速度演进。
+第二，我们有意把焦点保持在基础设施层。我们测试的是通过 [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)（DRA）支持加速器这类核心能力，而不是陷进具体的 AI 框架或模型服务器里。这让基础平台保持稳定，同时让 AI 工具链能以它需要的速度演进。
 
 **FK：DRA 因为 WG Device Management 的工作而演进成 Kubernetes 的重要部分（对 AI 工作负载尤其如此），SIG Architecture 在它如何被集成进 Kubernetes 上扮演重要角色：你觉得这里有可类比之处吗？具体来说，你认为作为 SIG Architecture 的一部分，未来会更侧重于与演进中的 Kubernetes 架构的集成吗？**
 

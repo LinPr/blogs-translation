@@ -32,11 +32,11 @@ Kubernetes 集群是架构的脊柱，节点就是脊椎骨——脊柱出问题
 1. 靠一个昂贵的 autoscaler，不断买进更多云资源、铺开更多节点。资源看起来无穷无尽，但很难精确定位真正的问题在哪。
 2. 采用数据驱动的方式，通过一个「有主见」的可观测性工具，做好容量利用、资源管理、pod 放置和故障定位。
 
-既然只靠 autoscaler 无法令人满意地解决基础设施问题，我很高兴分享我们新的 Kubernetes 节点可观测性能力——它现在已是 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 的一部分，而这套完整的 Kubernetes 解决方案对所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括使用慷慨免费额度的用户。（如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+既然只靠 autoscaler 无法令人满意地解决基础设施问题，我很高兴分享我们新的 Kubernetes 节点可观测性能力——它现在已是 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 的一部分，而这套完整的 Kubernetes 解决方案对所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括使用慷慨免费额度的用户。（如果你还没有 Grafana Cloud 账号，可以[立即注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 ## Grafana Cloud 中的 Kubernetes 节点可观测性如何工作
 
-搭建和扩展 [Kubernetes 监控](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 时，复杂度和难度都很高。借助 Grafana Cloud 中 Kubernetes Monitoring 解决方案的节点可观测性，我们提供的功能针对节点管理中的三大痛点。
+搭建和扩展 [Kubernetes 监控](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 时，复杂度和难度都很高。借助 Grafana Cloud 中 Kubernetes Monitoring 解决方案的节点可观测性，我们提供的功能针对节点管理中的三大痛点。
 
 ### 1. 展示集群中所有节点及其状态与当前可用资源使用情况
 
@@ -90,14 +90,13 @@ Kubernetes 集群是架构的脊柱，节点就是脊椎骨——脊柱出问题
 
 下图示意从集群总览逐层下钻到单个 pod 日志的路径，这也是上面三组功能在 UI 中的组织方式：
 
-{{< figure src="/images/posts/grafana/1039-how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/01-drilldown.svg"
-    caption="节点可观测性的下钻路径：集群总览按集群筛选出节点列表，节点详情给出容量/利用率指示，再往下是该节点的 pod 列表，异常 pod 可一键跳到日志。" >}}
+![节点可观测性的下钻路径：集群总览按集群筛选出节点列表，节点详情给出容量/利用率指示，再往下是该节点的 pod 列表，异常 pod 可一键跳到日志。](/images/posts/grafana/1039-how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/01-drilldown.svg)
 
 维护基础设施的性能与健康固然关键，资源利用率同样重要。事故造成的宕机可能带来巨额成本，资源消耗上的低效同样如此。
 
-但有了节点可观测性、[集群导航](/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt#cluster-navigation)，以及 Grafana Cloud Kubernetes Monitoring 解决方案的全部功能，你可以挺直腰杆——因为你知道，对于组织内各个层次的 Kubernetes 使用场景，你都有一套完整的方案。
+但有了节点可观测性、[集群导航](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt#cluster-navigation)，以及 Grafana Cloud Kubernetes Monitoring 解决方案的全部功能，你可以挺直腰杆——因为你知道，对于组织内各个层次的 Kubernetes 使用场景，你都有一套完整的方案。
 
-如果你想了解 Grafana Cloud 的 Kubernetes Monitoring 如何帮助你的组织，请访问我们的 [Kubernetes Monitoring 解决方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，阅读相关 [Kubernetes Monitoring 文档](/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)，或点播观看我们的网络研讨会「[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。你也可以参考 [Kubernetes 文档](https://kubernetes.io/docs/concepts/architecture/nodes/) 或我们的 [Kubernetes 监控入门](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 指南，了解更多 Kubernetes 监控的最佳实践。
+如果你想了解 Grafana Cloud 的 Kubernetes Monitoring 如何帮助你的组织，请访问我们的 [Kubernetes Monitoring 解决方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，阅读相关 [Kubernetes Monitoring 文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)，或点播观看我们的网络研讨会「[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。你也可以参考 [Kubernetes 文档](https://kubernetes.io/docs/concepts/architecture/nodes/) 或我们的 [Kubernetes 监控入门](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 指南，了解更多 Kubernetes 监控的最佳实践。
 
 ## 总结
 

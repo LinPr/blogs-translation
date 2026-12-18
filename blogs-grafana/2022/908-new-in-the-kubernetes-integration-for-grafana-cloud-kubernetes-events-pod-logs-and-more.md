@@ -21,32 +21,31 @@
 
 ---
 
-Grafana Cloud 的 Kubernetes 集成帮助用户借助 [Grafana Agent](https://github.com/grafana/agent?pg=blog&plcmt=body-txt)轻松[监控核心 Kubernetes 指标并配置告警](/solutions/kubernetes/?pg=blog&plcmt=body-txt)——Grafana Agent 是我们轻量的可观测性数据采集器，专为把 metric、log、trace 数据发送到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 而优化。它把一组易于部署的 Agent manifest 与预构建的 dashboard、告警打包在一起。
+Grafana Cloud 的 Kubernetes 集成帮助用户借助 [Grafana Agent](https://github.com/grafana/agent?pg=blog&plcmt=body-txt)轻松[监控核心 Kubernetes 指标并配置告警](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)——Grafana Agent 是我们轻量的可观测性数据采集器，专为把 metric、log、trace 数据发送到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 而优化。它把一组易于部署的 Agent manifest 与预构建的 dashboard、告警打包在一起。
 
-自从我们[上次更新](/blog/2021/12/02/new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/?pg=blog&plcmt=body-txt) Grafana Cloud 的 [Kubernetes 集成](/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)、为它加上新 dashboard、Kubernetes 首页、告警等内容以来，我们又增加了若干新特性。
+自从我们[上次更新](https://grafana.com/blog/2021/12/02/new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/?pg=blog&plcmt=body-txt) Grafana Cloud 的 [Kubernetes 集成](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/?pg=blog&plcmt=body-txt)、为它加上新 dashboard、Kubernetes 首页、告警等内容以来，我们又增加了若干新特性。
 
 本次更新包含以下增强：
 
-- 支持 [Kubernetes events](/docs/grafana-cloud/kubernetes/integration-kubernetes/events/?pg=blog&plcmt=body-txt)
+- 支持 [Kubernetes events](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/events/?pg=blog&plcmt=body-txt)
 - 支持采集容器日志并发送到 Grafana Cloud
-- 降低[指标基数](/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)
+- 降低[指标基数](https://grafana.com/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)
 - 支持以 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 方式部署 Agent，保留其 write-ahead log（WAL）与事件历史
 - [Kubernetes-mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin) 更新
 
-想了解如何升级到最新版本，请参阅[更新 Kubernetes 集成](/docs/grafana-cloud/kubernetes/integration-kubernetes/update/?pg=blog&plcmt=body-txt)的文档。
+想了解如何升级到最新版本，请参阅[更新 Kubernetes 集成](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/update/?pg=blog&plcmt=body-txt)的文档。
 
 下图示意 events 与容器日志从集群到 Grafana 的完整链路：
 
-{{< figure src="/images/posts/grafana/908-new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more/01-events-logs-pipeline.svg"
-    caption="Grafana Agent 以 DaemonSet 形式跑在每个节点上：eventhandler 集成 watch API Server 里的事件，log collector tail 容器日志，两者都通过 remote_write 写入 Grafana Cloud Logs（Loki），最后在 Grafana 里用 LogQL 查询、派生指标并配置告警。" >}}
+![Grafana Agent 以 DaemonSet 形式跑在每个节点上：eventhandler 集成 watch API Server 里的事件，log collector tail 容器日志，两者都通过 remote_write 写入 Grafana Cloud Logs（Loki），最后在 Grafana 里用 LogQL 查询、派生指标并配置告警。](/images/posts/grafana/908-new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more/01-events-logs-pipeline.svg)
 
 ## 支持 Kubernetes events（beta）
 
-Kubernetes events 让你深入洞察集群的行为。它们由大多数 controller 发出，并被持久化到 control plane 的 etcd 存储中——但只保留一个小时。借助 Grafana Agent 内嵌的 [eventhandler 集成](/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more&plcmt=in-text)，你可以在事件发生时实时 watch 它们，并把它们发送到 Loki 这类 sink（例如 Grafana Cloud）做长期存储、查询与分析。
+Kubernetes events 让你深入洞察集群的行为。它们由大多数 controller 发出，并被持久化到 control plane 的 etcd 存储中——但只保留一个小时。借助 Grafana Agent 内嵌的 [eventhandler 集成](https://grafana.com/docs/agent/latest/configuration/integrations/integrations-next/eventhandler-config/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more&plcmt=in-text)，你可以在事件发生时实时 watch 它们，并把它们发送到 Loki 这类 sink（例如 Grafana Cloud）做长期存储、查询与分析。
 
 > 💡 **译注**：为什么不能直接查 etcd 里的 events？因为 Kubernetes 把它们当作短期诊断数据，默认只保留 1 小时（`--event-ttl`），而且事件是会被反复更新计数的对象（同一个事件重复发生时只累加 `count`），不是按时间追加的日志流。想在事后回答「昨天下午三点那个 Pod 为什么被 OOMKilled」，就必须在事件发生时就把它落成不可变的日志行——这正是 eventhandler 这个集成存在的理由。
 
-你也许熟悉用 `kubectl get event` 或 `kubectl describe pod …` 输出的 Kubernetes events。现在你可以直接在 Grafana 里浏览、解析这份丰富的日志数据源，用 LogQL 强大的 [metric queries](/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt) 功能从事件中生成指标，然后创建告警，在 Pod 被 OOM 杀掉或无法调度时收到通知。
+你也许熟悉用 `kubectl get event` 或 `kubectl describe pod …` 输出的 Kubernetes events。现在你可以直接在 Grafana 里浏览、解析这份丰富的日志数据源，用 LogQL 强大的 [metric queries](https://grafana.com/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt) 功能从事件中生成指标，然后创建告警，在 Pod 被 OOM 杀掉或无法调度时收到通知。
 
 ![在 Grafana Explore 中查询 Kubernetes events，事件以日志行形式呈现](https://a-us.storyblok.com/f/1022730/14363f9edd/kubernetes-integration-grafana-cloud-log-data.png)
 
@@ -54,13 +53,13 @@ Kubernetes events 让你深入洞察集群的行为。它们由大多数 control
 
 ![K8s 集成首页 dashboard 里新增的 Events 面板，汇总了集群中最近发生的事件](https://a-us.storyblok.com/f/1022730/939b9e7a4a/kubernetes-integration-grafana-cloud-events-panel.png)
 
-我们还在 K8s 集成的各个 dashboard 面板上加了 [annotations](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)，这样你可以把资源使用量的变化与集群中的事件关联起来：
+我们还在 K8s 集成的各个 dashboard 面板上加了 [annotations](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)，这样你可以把资源使用量的变化与集群中的事件关联起来：
 
 ![dashboard 面板上的注解，把资源用量变化与集群事件对齐在同一时间轴上](https://a-us.storyblok.com/f/1022730/d1834830ee/kubernetes-integration-grafana-cloud-annotations.png)
 
 这些注解可以用 Grafana 的 annotations 配置修改，也可以用 dashboard 顶部的开关整体关闭。
 
-你可以用 [Grafana 的 Explore 视图](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)开始浏览 Kubernetes events。默认情况下，事件带有 `job="integrations/kubernetes/eventhandler"` 标签。你可以在 Agent 配置里改掉它：
+你可以用 [Grafana 的 Explore 视图](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)开始浏览 Kubernetes events。默认情况下，事件带有 `job="integrations/kubernetes/eventhandler"` 标签。你可以在 Agent 配置里改掉它：
 
 ![Grafana Agent 配置中 eventhandler 集成与 job 标签的定义](https://a-us.storyblok.com/f/1022730/61a340c8bd/kubernetes-integration-grafana-cloud-agent-configuration.png)
 
@@ -68,7 +67,7 @@ Kubernetes events 让你深入洞察集群的行为。它们由大多数 control
 
 ## 采集并发送容器日志
 
-现在你可以借助 Grafana Agent 内嵌的 [log collector](/docs/agent/latest/configuration/logs-config/?pg=blog&plcmt=body-txt)，无缝采集全部容器日志并发送到 [Grafana Cloud Logs](/products/cloud/features/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more&plcmt=in-text#cloud-logs)。
+现在你可以借助 Grafana Agent 内嵌的 [log collector](https://grafana.com/docs/agent/latest/configuration/logs-config/?pg=blog&plcmt=body-txt)，无缝采集全部容器日志并发送到 [Grafana Cloud Logs](https://grafana.com/products/cloud/features/?pg=new-in-the-kubernetes-integration-for-grafana-cloud-kubernetes-events-pod-logs-and-more&plcmt=in-text#cloud-logs)。
 
 要开始发送日志，请进入 Kubernetes 集成的 setup 页面，按快速上手说明把预配置好的 Agent manifest 部署到集群里。这会滚动出一个由 Grafana Agent 组成的 DaemonSet，它们 tail 容器日志、打上一组便于查询的标签，并通过 `remote_write` 把日志条目写到 Cloud Logs，用于存储、分析和查询。
 
@@ -82,7 +81,7 @@ Kubernetes events 让你深入洞察集群的行为。它们由大多数 control
 
 ![Explore 分屏：左侧是 Prometheus 指标，右侧是对应的 Loki 日志](https://a-us.storyblok.com/f/1022730/eb86fe4fad/kubernetes-integration-grafana-cloud-loki-split-pane.png)
 
-想进一步了解如何用 Grafana Cloud 关联 metrics、logs 和 traces，可以点播观看我们的[关联（Correlation）网络研讨会](/go/webinar/correlate-your-metrics-logs-and-traces-with-the-grafana-stack/?pg=blog&plcmt=body-txt)。
+想进一步了解如何用 Grafana Cloud 关联 metrics、logs 和 traces，可以点播观看我们的[关联（Correlation）网络研讨会](https://grafana.com/go/webinar/correlate-your-metrics-logs-and-traces-with-the-grafana-stack/?pg=blog&plcmt=body-txt)。
 
 ## 更多 Kubernetes 集成更新
 
@@ -108,7 +107,7 @@ Grafana Cloud 的 Kubernetes 集成在很大程度上依赖上游的 [Kubernetes
 
 ## Kubernetes 集成的下一步
 
-我们的工程团队正在努力让[现有的 Grafana Cloud 集成](/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt)（例如 node-exporter、MySQL 集成等）也能以 Kubernetes 作为平台运行。
+我们的工程团队正在努力让[现有的 Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt)（例如 node-exporter、MySQL 集成等）也能以 Kubernetes 作为平台运行。
 
 Agent Operator 最近增加了用 Custom Resource Definitions（CRD）管理[集成](https://github.com/grafana/agent/pull/1598)的能力，我们很快会把这些改动带进更易用的上手体验里。
 
@@ -120,13 +119,13 @@ Agent Operator 最近增加了用 Custom Resource Definitions（CRD）管理[集
 
 ## 开始使用 Grafana Cloud 的 Kubernetes 集成
 
-新版 Kubernetes 集成已在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中正式可用（generally available）。现在就可以从你的托管 Grafana 实例里用 **Walkthrough** 安装它。
+新版 Kubernetes 集成已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中正式可用（generally available）。现在就可以从你的托管 Grafana 实例里用 **Walkthrough** 安装它。
 
-如果你已经在运行这个集成并希望升级，请参阅我们的[更新 Kubernetes 集成](/docs/grafana-cloud/kubernetes/integration-kubernetes/update/?pg=blog&plcmt=body-txt)文档。
+如果你已经在运行这个集成并希望升级，请参阅我们的[更新 Kubernetes 集成](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes/update/?pg=blog&plcmt=body-txt)文档。
 
-想了解所有包含的功能以及更多配置说明，请参阅 [Kubernetes 集成文档](/docs/grafana-cloud/kubernetes/integration-kubernetes?pg=blog&plcmt=body-txt)。
+想了解所有包含的功能以及更多配置说明，请参阅 [Kubernetes 集成文档](https://grafana.com/docs/grafana-cloud/kubernetes/integration-kubernetes?pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*立即注册，免费试用 Grafana Cloud Pro 14 天*](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)*，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——*[*立即注册，免费试用 Grafana Cloud Pro 14 天*](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)*，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

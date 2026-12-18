@@ -20,7 +20,7 @@
 
 ---
 
-今年 3 月，我们宣布 [Grafana Labs 与 Elastic 合作](/blog/2021/03/04/why-were-partnering-with-elastic-to-build-the-elasticsearch-plugin-for-grafana/?pg=how-were-working-with-the-elastic-team-to-make-the-elasticsearch-data-source-for-grafana-even-more-powerful&plcmt=in-text)，为 Grafana 构建官方的 Elasticsearch 插件。正如我们的 CEO Raj Dutt 当时所写，我们的「大帐篷」（big tent）理念「意味着我们想支持用户真正热爱的数据源。Elasticsearch 是能在 Grafana 里可视化最流行的数据平台之一。」
+今年 3 月，我们宣布 [Grafana Labs 与 Elastic 合作](https://grafana.com/blog/2021/03/04/why-were-partnering-with-elastic-to-build-the-elasticsearch-plugin-for-grafana/?pg=how-were-working-with-the-elastic-team-to-make-the-elasticsearch-data-source-for-grafana-even-more-powerful&plcmt=in-text)，为 Grafana 构建官方的 Elasticsearch 插件。正如我们的 CEO Raj Dutt 当时所写，我们的「大帐篷」（big tent）理念「意味着我们想支持用户真正热爱的数据源。Elasticsearch 是能在 Grafana 里可视化最流行的数据平台之一。」
 
 事实上，Grafana Labs 与 Elastic 的合作在那一则公告之前就开始了。年初发布的 Grafana 7.4.0 里，我们用 React 完全重写了 Elasticsearch 查询编辑器，其中大量宝贵反馈来自 Elastic 的同事。与此同时，Elastic 的工程师也开始向 Grafana 提交 bug 修复和功能实现。也正是那时，我们开始在公开的 Slack 上联系，并讨论一份共同的 roadmap。
 

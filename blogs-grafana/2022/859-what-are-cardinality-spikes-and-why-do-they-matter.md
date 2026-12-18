@@ -28,7 +28,7 @@
 
 基数的[基本定义](https://www.merriam-webster.com/dictionary/cardinality)是「一个给定集合中元素的数量」。
 
-在 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 和可观测性领域，[label cardinality](https://www.robustperception.io/cardinality-is-key) 极其重要，因为它直接影响监控系统的性能和资源占用。
+在 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 和可观测性领域，[label cardinality](https://www.robustperception.io/cardinality-is-key) 极其重要，因为它直接影响监控系统的性能和资源占用。
 
 简单来说：基数是某一个 label 上所有取值的总数。原文配图用的例子是：label `status_code` 的基数是 5，`environment` 的基数是 2，而 metric `server_responses` 的整体基数是 10。
 
@@ -44,8 +44,7 @@
 
 客户经常提到的一点是基数的突然尖刺——也就是一个中等或更低基数的 metric，突然变成了高基数的 metric。这个变化会对你可观测性系统的性能产生很大影响，也会影响你的成本。
 
-{{< figure src="/images/posts/grafana/859-what-are-cardinality-spikes-and-why-do-they-matter/01-healthy-vs-spike.svg"
-    caption="可控基数与基数尖刺的对比：同一个 metric，只要某个维度引入海量取值，序列数就会从「可预测」变成「失控」。" >}}
+![可控基数与基数尖刺的对比：同一个 metric，只要某个维度引入海量取值，序列数就会从「可预测」变成「失控」。](/images/posts/grafana/859-what-are-cardinality-spikes-and-why-do-they-matter/01-healthy-vs-spike.svg)
 
 上图对比了两种状态的差别。原文此处是一张活跃序列数随时间变化的折线图，其中曲线左侧有一段小幅下滑——可能是有人改了 relabeling 规则，丢掉了一个不相关的 label。但紧接着你会看到活跃序列数（active series）剧烈飙升。这里发生的情况可能是：有人引入了一个取值数量极多的 label，导致序列数（也就是你的基数）快速攀升。这意味着团队产生的监控数据比之前多得多——或者更可能的是，不小心产生得太多了。
 
@@ -54,10 +53,9 @@
 - user id 会成为该 metric 的一个 label。
 - 由于 Prometheus 会为每一种 label 组合创建一条序列，只要用户量大，你就会被单个 metric 拖出大量序列。
 
-你大概会想知道：到底多少条序列算「太多」？答案是要对序列总数量保持敏感性，而我们构建的[基数管理工具](/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)可以帮助你做这些判断。
+你大概会想知道：到底多少条序列算「太多」？答案是要对序列总数量保持敏感性，而我们构建的[基数管理工具](https://grafana.com/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)可以帮助你做这些判断。
 
-{{< figure src="/images/posts/grafana/859-what-are-cardinality-spikes-and-why-do-they-matter/02-spike-chain.svg"
-    caption="一次基数尖刺的完整链路：埋点多带一个高基数 label → 序列数按组合膨胀 → 资源与账单同步上升 → 用限额或重标签把基数拉回可控区间。" >}}
+![一次基数尖刺的完整链路：埋点多带一个高基数 label → 序列数按组合膨胀 → 资源与账单同步上升 → 用限额或重标签把基数拉回可控区间。](/images/posts/grafana/859-what-are-cardinality-spikes-and-why-do-they-matter/02-spike-chain.svg)
 
 上图的链路值得按顺序读一遍：起点几乎总在埋点侧，中间环节是 Prometheus 按 label 组合生成序列，终点才是你肉眼能感知到的现象（面板变慢、查询超时、账单变贵）。这也解释了为什么「治理」要放在链路的末端而不是前端——你通常是在症状出现之后，才回头去查是哪个 label 把基数撑爆的。
 
@@ -67,7 +65,7 @@
 
 基数尖刺不只对可观测性系统有负面影响，它还会推高你的开销。
 
-在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中，Grafana Cloud Metrics 按 [Active Series（以及 DPM）](/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=blog&plcmt=body-txt)计费。一条序列在最近 15 到 30 分钟内仍有数据点写入，才算作 active。如果你遭遇了一次基数尖刺，使得发送的指标数量指数级增长，你的账单也会随之增长。所以把基数控制在合理范围内，也能带来实实在在的成本收益。
+在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中，Grafana Cloud Metrics 按 [Active Series（以及 DPM）](https://grafana.com/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=blog&plcmt=body-txt)计费。一条序列在最近 15 到 30 分钟内仍有数据点写入，才算作 active。如果你遭遇了一次基数尖刺，使得发送的指标数量指数级增长，你的账单也会随之增长。所以把基数控制在合理范围内，也能带来实实在在的成本收益。
 
 > 💡 **译注**：为什么是 15–30 分钟而不是「瞬时」？因为计费需要容忍抓取抖动和短暂的空窗，用一段滑动窗口来判定「这条序列还活着」。副作用是：一次持续十几分钟的尖刺就足以让这些序列计入账单，短暂并不等于免费。
 
@@ -75,13 +73,13 @@
 
 希望本文让你对基数的重要性有了整体认识。我们还有更多资源，帮助你更好地理解和管理自己技术栈中的基数。
 
-关于 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 中基数分析配置与仪表盘的文档：[Grafana Enterprise Metrics: Cardinality overview](/docs/metrics-enterprise/next/tenant-management/cardinality-analysis/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
+关于 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 中基数分析配置与仪表盘的文档：[Grafana Enterprise Metrics: Cardinality overview](https://grafana.com/docs/metrics-enterprise/next/tenant-management/cardinality-analysis/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
 
-关于如何在 Grafana Cloud 中使用基数管理仪表盘：[Analyzing metrics usage with cardinality management dashboards](/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
+关于如何在 Grafana Cloud 中使用基数管理仪表盘：[Analyzing metrics usage with cardinality management dashboards](https://grafana.com/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/cardinality-management/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
 
-关于如何结合日志与指标来解决基数相关问题：[How to alert on high cardinality data with Grafana Loki](/blog/2021/05/28/how-to-alert-on-high-cardinality-data-with-grafana-loki/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
+关于如何结合日志与指标来解决基数相关问题：[How to alert on high cardinality data with Grafana Loki](https://grafana.com/blog/2021/05/28/how-to-alert-on-high-cardinality-data-with-grafana-loki/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
 
-关于如何使用 cortex-tools 找出未被使用的高基数指标：[How to quickly find unused metrics and get more value from Grafana Cloud](/blog/2021/07/02/how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
+关于如何使用 cortex-tools 找出未被使用的高基数指标：[How to quickly find unused metrics and get more value from Grafana Cloud](https://grafana.com/blog/2021/07/02/how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/?pg=what-are-cardinality-spikes-and-why-do-they-matter&plcmt=in-text)
 
 ---
 

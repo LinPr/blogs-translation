@@ -47,8 +47,7 @@ Notary 项目于 2017 年 10 月被 CNCF 接纳，以孵化项目（incubating p
 
 下图是这套链路的三个角色，以及 fuzzer 源码为什么要放在独立仓库里：
 
-{{< figure src="/images/posts/cncf/345-the-notary-project-completes-fuzzing-security-audit/01-fuzz-pipeline.svg"
-    caption="fuzzing 审计链路：fuzzer 代码放在 cncf/cncf-fuzzing 仓库，OSS-Fuzz 从那里拉取并持续运行，命中的输入再回到三个子项目定位与修复。" >}}
+![fuzzing 审计链路：fuzzer 代码放在 cncf/cncf-fuzzing 仓库，OSS-Fuzz 从那里拉取并持续运行，命中的输入再回到三个子项目定位与修复。](/images/posts/cncf/345-the-notary-project-completes-fuzzing-security-audit/01-fuzz-pipeline.svg)
 
 审计方把三个 Notation 项目接入 OSS-Fuzz 之后，为三个项目分别编写了 fuzzer，并把它们加入 CNCF 的 fuzzing 仓库 <https://github.com/cncf/cncf-fuzzing>。随后他们让 OSS-Fuzz 从该仓库拉取这些 fuzzer，从而保证 fuzzer 在审计期间以及审计结束之后都能持续运行。
 

@@ -14,7 +14,7 @@
 
 ## 导读
 
-在 [Elastic](https://www.elastic.co/observability-labs/blog/elastic-donation-proposal-to-contribute-profiling-agent-to-opentelemetry) 与 [OpenTelemetry 性能分析社区](/blog/2024/profiling/)之间经过深入合作（包括完整的审查流程）之后，我们很高兴地宣布 OpenTelemetry 项目已接受 [Elastic 捐赠其持续性能分析 Agent](https://github.com/open-telemetry/community/issues/1918)。（全文分 4 个小节展开。）
+在 [Elastic](https://www.elastic.co/observability-labs/blog/elastic-donation-proposal-to-contribute-profiling-agent-to-opentelemetry) 与 [OpenTelemetry 性能分析社区](https://opentelemetry.io/blog/2024/profiling/)之间经过深入合作（包括完整的审查流程）之后，我们很高兴地宣布 OpenTelemetry 项目已接受 [Elastic 捐赠其持续性能分析 Agent](https://github.com/open-telemetry/community/issues/1918)。（全文分 4 个小节展开。）
 
 ---
 

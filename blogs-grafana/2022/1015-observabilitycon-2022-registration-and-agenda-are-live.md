@@ -20,9 +20,9 @@
 
 ---
 
-我们很高兴地宣布，ObservabilityCON 2022 的[报名现已开放](/about/events/observabilitycon/2022/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text#register)。来纽约与我们线下相聚，了解开源可观测性的最新进展，带着灵感回去尝试新工具和新策略，改善你的基础设施与应用的可观测性。
+我们很高兴地宣布，ObservabilityCON 2022 的[报名现已开放](https://grafana.com/about/events/observabilitycon/2022/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text#register)。来纽约与我们线下相聚，了解开源可观测性的最新进展，带着灵感回去尝试新工具和新策略，改善你的基础设施与应用的可观测性。
 
-大会将在 11 月 2 日（周三）举行，参会名额仅限 200 席。想享受 95 美元的早鸟价（省 80 美元），请在 10 月 21 日之前购票。[立即报名](/about/events/observabilitycon/2022/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text#register)！
+大会将在 11 月 2 日（周三）举行，参会名额仅限 200 席。想享受 95 美元的早鸟价（省 80 美元），请在 10 月 21 日之前购票。[立即报名](https://grafana.com/about/events/observabilitycon/2022/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text#register)！
 
 ## ObservabilityCON 议程亮点
 
@@ -36,7 +36,7 @@ keynote 之后是若干场分享，介绍 Grafana 栈近期的发展，帮你扩
 
 场次之间展台会开放，你有更多机会向技术专家提问，也能看到开源可观测性最新创新的 demo。
 
-查看[完整的 ObservabilityCON 议程](/about/events/observabilitycon/2022/agenda/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text)。
+查看[完整的 ObservabilityCON 议程](https://grafana.com/about/events/observabilitycon/2022/agenda/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text)。
 
 ## 报名会前 workshop
 
@@ -47,7 +47,7 @@ keynote 之后是若干场分享，介绍 Grafana 栈近期的发展，帮你扩
 - dashboard 大改造
 - Grafana Loki 入门
 
-了解详情并报名[会前 workshop](/about/events/observabilitycon/2022/workshops-training/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text)。
+了解详情并报名[会前 workshop](https://grafana.com/about/events/observabilitycon/2022/workshops-training/?aff=blog&pg=observabilitycon-2022-registration-and-agenda-are-live&plcmt=in-text)。
 
 ## 在可观测性调研中分享你的看法
 

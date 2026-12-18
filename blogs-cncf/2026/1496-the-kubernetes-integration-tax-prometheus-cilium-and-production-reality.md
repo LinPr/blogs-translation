@@ -54,8 +54,7 @@ CAPI 改变了游戏规则。你的集群现在是一组 Kubernetes 原生资源
 
 下图是这套引导流程，四朵云共用同一条路径：
 
-{{< figure src="/images/posts/cncf/1496-the-kubernetes-integration-tax-prometheus-cilium-and-production-reality/02-capi-bootstrap.svg"
-    caption="Cluster API 引导顺序：K3D 管理集群只承担引导职责，最后一步 clusterctl move 把 Cluster/Machine 资源迁到工作负载集群自身，此后升级、扩缩与节点自愈都不再依赖最初那台引导机。" >}}
+![Cluster API 引导顺序：K3D 管理集群只承担引导职责，最后一步 clusterctl move 把 Cluster/Machine 资源迁到工作负载集群自身，此后升级、扩缩与节点自愈都不再依赖最初那台引导机。](/images/posts/cncf/1496-the-kubernetes-integration-tax-prometheus-cilium-and-production-reality/02-capi-bootstrap.svg)
 
 ## 终于止住出血的架构
 
@@ -69,8 +68,7 @@ ArgoCD 同时 watch 两个仓库。当我们在平台仓库里修好 Prometheus 
 
 下图是双仓库与多集群之间的关系：
 
-{{< figure src="/images/posts/cncf/1496-the-kubernetes-integration-tax-prometheus-cilium-and-production-reality/01-two-repo-gitops.svg"
-    caption="双仓库 GitOps：平台仓库承载「怎么接」，配置仓库只承载环境差异，Argo CD 把两者合成后下发到四朵云上的工作负载集群；没有 Argo CD 在手改集群，是因为集成规则必须在所有集群上保持同一份。" >}}
+![双仓库 GitOps：平台仓库承载「怎么接」，配置仓库只承载环境差异，Argo CD 把两者合成后下发到四朵云上的工作负载集群；没有 Argo CD 在手改集群，是因为集成规则必须在所有集群上保持同一份。](/images/posts/cncf/1496-the-kubernetes-integration-tax-prometheus-cilium-and-production-reality/01-two-repo-gitops.svg)
 
 ## 生产环境换来的硬教训
 

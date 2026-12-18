@@ -21,7 +21,7 @@
 
 ---
 
-新版本来了！v1.9.0-rc1 现在可以[下载](/get?pg=grafana-1-9-0-rc1-released&plcmt=in-text)。
+新版本来了！v1.9.0-rc1 现在可以[下载](https://grafana.com/get?pg=grafana-1-9-0-rc1-released&plcmt=in-text)。
 
 [play.grafana.org](https://play.grafana.org) 已经更新到 1.9.0-rc1，上面还有一张 [New features in v1.9](https://play.grafana.org/#/dashboard/db/new-features-in-v19) dashboard，专门演示了这次的一部分新功能。
 
@@ -45,7 +45,7 @@
 - 控制字号
 - 加上面板链接后，整块面板就变成跳向另一个 dashboard 的链接
 
-{{< figure src="/images/posts/grafana/008-grafana-1-9-0-rc1-released/02-singlestat.svg" caption="Singlestat 的结构：一条序列先按 stat 聚合成一个数字，再由 sparkline、前后缀、阈值与面板链接这几层装饰决定它在屏幕上呈现成什么样。" >}}
+![Singlestat 的结构：一条序列先按 stat 聚合成一个数字，再由 sparkline、前后缀、阈值与面板链接这几层装饰决定它在屏幕上呈现成什么样。](/images/posts/grafana/008-grafana-1-9-0-rc1-released/02-singlestat.svg)
 
 > 💡 **译注**：Singlestat 之所以出现，是因为「看一眼数字就知道正不正常」是一个比折线图更常见的需求——值班时你不关心曲线长什么样，只关心它有没有越过阈值。它把时间序列按 `stat`（avg / min / max / total 等）压成一个标量，再交给阈值上色，于是「绿色正常、红色告警」一眼可辨。代价是丢掉了趋势：数字好看与否取决于聚合函数选得对不对，`avg` 会掩盖短时尖刺，这时要么换 `max`，要么保留一条 sparkline 当兜底。
 
@@ -53,7 +53,7 @@
 
 点击面板标题区域（任意位置都行，不必正好点在标题文字上）可以打开新的面板菜单。点 `share` 按钮会打开新的分享对话框。在这个对话框里，你会拿到指向该面板的一条 URL，其中当前时间范围以及所有模板变量都已嵌进 URL。
 
-{{< figure src="/images/posts/grafana/008-grafana-1-9-0-rc1-released/01-share-url.svg" caption="面板 share 的链路：把浏览器里的时间范围与模板变量取值序列化进 URL，打开链接的人因此能重建出同一张图，而不是落到 dashboard 的默认视图。" >}}
+![面板 share 的链路：把浏览器里的时间范围与模板变量取值序列化进 URL，打开链接的人因此能重建出同一张图，而不是落到 dashboard 的默认视图。](/images/posts/grafana/008-grafana-1-9-0-rc1-released/01-share-url.svg)
 
 #### 3) Fill below to
 

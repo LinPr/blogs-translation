@@ -41,8 +41,7 @@ Infrastructure from Code 出现的时间并不长，因此新的实现方式一�
 
 [InfoQ](https://www.infoq.com/news/2023/02/infrastructure-code-cloud-manage/) 上有一篇对前三种方式的简明综述，值得一看。基本思路是：目前你要么按「考虑 IfC」的方式构建应用（SDK 与编程语言），要么用现有代码推导出 IfC（代码注解与代码扫描）。
 
-{{< figure src="/images/posts/cncf/791-what-is-infrastructure-from-code/01-ifc-approaches.svg"
-    caption="四条路径按「是否要改动应用代码」分成两类：SDK 与专用语言让 IfC 从项目一开始就介入，注解与静态扫描则从存量代码里反推出基础设施。" >}}
+![四条路径按「是否要改动应用代码」分成两类：SDK 与专用语言让 IfC 从项目一开始就介入，注解与静态扫描则从存量代码里反推出基础设施。](/images/posts/cncf/791-what-is-infrastructure-from-code/01-ifc-approaches.svg)
 
 哪种方式最适合你，取决于团队的时间约束、经验、兴趣，以及公司和应用的需求。每种方式各有优劣：SDK 与编程语言路线确保 IfC 从应用构建的一开始就被集成进来；代码注解与代码扫描路线则从代码中为应用量身构建基础设施，而不需要切换语言或工具。当然，也可能 IaC 对你整个组织都运转良好，你并不觉得需要 IfC。
 

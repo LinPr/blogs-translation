@@ -48,8 +48,7 @@
 
 下图示意这条链路的工作方式——关键点在于「改写发生在编译之前」：
 
-{{< figure src="/images/posts/cncf/1131-alibaba-datadog-and-quesma-join-forces-on-go-compile-time-instrumentation/01-compile-time-flow.svg"
-    caption="Go 编译期插桩的执行链路：go build 通过 -toolexec 钩子先改写源码（含依赖与标准库），再交给未改动的官方编译器，最终产出启动即可按 OTLP 导出的二进制。" >}}
+![Go 编译期插桩的执行链路：go build 通过 -toolexec 钩子先改写源码（含依赖与标准库），再交给未改动的官方编译器，最终产出启动即可按 OTLP 导出的二进制。](/images/posts/cncf/1131-alibaba-datadog-and-quesma-join-forces-on-go-compile-time-instrumentation/01-compile-time-flow.svg)
 
 这次公告最令人兴奋的部分在于：**胜出的不会是阿里巴巴的方案，也不会是 Datadog 的方案**。本着开源协作的真正精神，这两家组织决定联手，投入必要资源来启动一个新的 [Go Compile-Time Instrumentation SIG](https://github.com/open-telemetry/community/blob/main/projects/go-compile-instrumentation.md)，目标是提供一个统一的、厂商中立的方法——吸取两个方案各自最好的部分，让整个社区受益。Quesma 将提供进一步的支持与贡献，带来它在 [instrgen](https://github.com/open-telemetry/opentelemetry-go-contrib/blob/dafdad14b7858c7f491c8cb72e4bc7deaf9378e3/instrgen/README.md) 上的经验——那是 OpenTelemetry 早期基于 `-toolexec` 提供 Go 编译期插桩的实验性方案，将在这个 SIG 的初期工作中被取代。
 

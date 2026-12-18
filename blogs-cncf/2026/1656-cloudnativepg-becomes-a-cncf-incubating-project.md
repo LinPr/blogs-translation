@@ -70,8 +70,7 @@ CloudNativePG 的[主要组件](https://cloudnative-pg.io/documentation/current/
 - **备份与恢复：** 目前的 Barman Cloud 插件，以及即将推出的 Klio——基于 CNPG-I 构建的多层云原生备份与恢复方案。
 - **工具链：** `kubectl cnpg` 插件、Helm chart、仪表盘，以及基于 PgBouncer 的连接池。
 
-{{< figure src="/images/posts/cncf/1656-cloudnativepg-becomes-a-cncf-incubating-project/01-components.svg"
-    caption="CloudNativePG 的三层结构：Operator 直接创建并管理 Pod（不经 StatefulSet），每个 PostgreSQL 容器里的 Instance Manager 以 PID 1 负责生命周期与提升，CNPG-I 插件则在旁路接入备份恢复等能力。" >}}
+![CloudNativePG 的三层结构：Operator 直接创建并管理 Pod（不经 StatefulSet），每个 PostgreSQL 容器里的 Instance Manager 以 PID 1 负责生命周期与提升，CNPG-I 插件则在旁路接入备份恢复等能力。](/images/posts/cncf/1656-cloudnativepg-becomes-a-cncf-incubating-project/01-components.svg)
 
 ## 关键数据
 

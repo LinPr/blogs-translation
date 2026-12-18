@@ -70,7 +70,7 @@ Kubernetes 支持三种类型的卷插件：in-tree、Flex 与 CSI。详情参�
 - `VolumeSnapshotClass`
   - 由集群管理员创建，用于描述快照应如何创建，包括驱动信息、访问快照所需的 secret 等。
 
-需要特别注意的是，与 Kubernetes 核心的持久卷对象不同，这些快照对象是以 [CustomResourceDefinition（CRD）](/docs/concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions)形式定义的。Kubernetes 项目正在摆脱「在 API server 内预定义资源类型」的做法，转向一种 API server 与 API 对象相互独立的模型。这样 API server 就可以被 Kubernetes 之外的项目复用，而消费者（例如 Kubernetes）只需按需以 CRD 的形式安装自己需要的资源类型。
+需要特别注意的是，与 Kubernetes 核心的持久卷对象不同，这些快照对象是以 [CustomResourceDefinition（CRD）](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions)形式定义的。Kubernetes 项目正在摆脱「在 API server 内预定义资源类型」的做法，转向一种 API server 与 API 对象相互独立的模型。这样 API server 就可以被 Kubernetes 之外的项目复用，而消费者（例如 Kubernetes）只需按需以 CRD 的形式安装自己需要的资源类型。
 
 支持快照的 [CSI 驱动](https://kubernetes-csi.github.io/docs/drivers.html)会自动安装所需的 CRD。Kubernetes 终端用户只需要确认自己的集群上部署了支持快照的 CSI 驱动即可。
 
@@ -167,8 +167,7 @@ spec:
 
 创建链路与三个对象的关系如下：
 
-{{< figure src="/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/01-snapshot-flow.svg"
-    caption="用户只写 VolumeSnapshot；external-snapshotter 把它翻译成 CSI 的 CreateSnapshot，驱动拍完快照后再创建 VolumeSnapshotContent 并与之绑定。" >}}
+![用户只写 VolumeSnapshot；external-snapshotter 把它翻译成 CSI 的 CreateSnapshot，驱动拍完快照后再创建 VolumeSnapshotContent 并与之绑定。](/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/01-snapshot-flow.svg)
 
 ## 用 Kubernetes 导入已有快照
 
@@ -249,8 +248,7 @@ spec:
 
 当 `PersistentVolumeClaim` 对象被创建时，它会触发供给一个新卷，并用指定快照中的数据预填充该卷。
 
-{{< figure src="/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/02-restore-flow.svg"
-    caption="恢复走的是常规供给路径，只是 PVC 多了一个 dataSource 字段：external-provisioner 据此调用 CSI 的 CreateVolume 并带上快照 ID。" >}}
+![恢复走的是常规供给路径，只是 PVC 多了一个 dataSource 字段：external-provisioner 据此调用 CSI 的 CreateVolume 并带上快照 ID。](/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/02-restore-flow.svg)
 
 ## 作为存储厂商，我该如何为我的 CSI 驱动添加快照支持？
 
@@ -264,8 +262,7 @@ external-snapshotter 监视 Kubernetes API server 上的 `VolumeSnapshot` 与 `V
 
 为了支持快照特性，建议存储厂商在部署 CSI 驱动时，除 external provisioner、external attacher 之外，再部署 external-snapshotter sidecar 容器，把它们放在同一个 StatefulSet 里，如下图所示。
 
-{{< figure src="/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/03-sidecar-pod.svg"
-    caption="推荐的部署形态：CSI 驱动作为 gRPC 服务端，三个 sidecar 各自 watch API server 上的一类对象，再通过 unix socket 调用驱动。" >}}
+![推荐的部署形态：CSI 驱动作为 gRPC 服务端，三个 sidecar 各自 watch API server 上的一类对象，再通过 unix socket 调用驱动。](/images/posts/kubernetes/244-introducing-volume-snapshot-alpha-for-kubernetes/03-sidecar-pod.svg)
 
 在这份[示例部署 yaml](https://github.com/kubernetes-csi/external-snapshotter/blob/e011fe31df548813d2eb6dacb278c0ca58533b34/deploy/kubernetes/setup-csi-snapshotter.yaml) 中，两个 sidecar 容器（external provisioner 与 external snapshotter）和 CSI 驱动一起，与 hostpath CSI 插件部署在同一个 StatefulSet Pod 里。Hostpath CSI 插件是一个示例插件，不用于生产。
 

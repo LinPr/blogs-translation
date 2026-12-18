@@ -21,13 +21,13 @@
 
 ---
 
-当然，全世界有成千上万的技术人员在用 [Prometheus](/oss/prometheus/?pg=pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage&plcmt=in-text) 和 Grafana 监控他们的业务系统。但把这些技术用在家里呢？
+当然，全世界有成千上万的技术人员在用 [Prometheus](https://grafana.com/oss/prometheus/?pg=pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage&plcmt=in-text) 和 Grafana 监控他们的业务系统。但把这些技术用在家里呢？
 
 Erwin de Keijzer 是荷兰咨询公司 [Snow](https://snow.nl/) 的 Linux 工程师，他在 [GrafanaCon EU 上讲了一场](https://www.youtube.com/watch?v=wtna51BLYMc)，内容是：他如何用 Prometheus 和 Grafana 监控……自家洗衣机的用电量。他打趣说：「比起 GrafanaCon 上前面那些演讲，这个的规模小了点。」
 
 下图是他搭出来的采集链路：
 
-{{< figure src="/images/posts/grafana/127-pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage/01-flow.svg" caption="智能电表经 P1 口把读数交给 Raspberry Pi 上的 exporter，Prometheus 抓取这些指标，Grafana 负责查询作图；Caddy 只是给这套私有面板套一层带 TLS 的入口。" >}}
+![智能电表经 P1 口把读数交给 Raspberry Pi 上的 exporter，Prometheus 抓取这些指标，Grafana 负责查询作图；Caddy 只是给这套私有面板套一层带 TLS 的入口。](/images/posts/grafana/127-pro-tips-using-prometheus-and-grafana-for-monitoring-power-usage/01-flow.svg)
 
 #### 甩干环节
 

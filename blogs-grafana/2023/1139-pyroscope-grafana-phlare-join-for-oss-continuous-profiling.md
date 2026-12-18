@@ -20,7 +20,7 @@
 
 ---
 
-我们很高兴地宣布，[Pyroscope](https://pyroscope.io/)——同名开源持续剖析项目背后的公司——现已加入 Grafana Labs。通过此次收购，我们将把 Pyroscope 项目与 Grafana Phlare 合并，也就是[我们去年发布的那套方案](/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database/)，统一启用新名字 **Grafana Pyroscope**。
+我们很高兴地宣布，[Pyroscope](https://pyroscope.io/)——同名开源持续剖析项目背后的公司——现已加入 Grafana Labs。通过此次收购，我们将把 Pyroscope 项目与 Grafana Phlare 合并，也就是[我们去年发布的那套方案](https://grafana.com/blog/2022/11/02/announcing-grafana-phlare-oss-continuous-profiling-database/)，统一启用新名字 **Grafana Pyroscope**。
 
 我们第一次见到 Pyroscope 团队，是在他们从 Y Combinator 毕业的时候。这个团队由联合创始人 Ryan Perry 和 Dmitry Filimonov 带领。和 Grafana Labs 一样，开源是他们的 DNA。Ryan 最早是在一家移动应用分析公司做软件工程师时接触到 Grafana dashboard 的，而 Dmitry 从 2014 年就开始用 Grafana，那还是这个开源项目的早期。
 
@@ -32,7 +32,7 @@
 
 「在构建 Pyroscope 的过程中，我们一直很清楚：我们的 Grafana 插件以及和 Grafana 生态的集成，会在加速开源采用、服务 Pyroscope Cloud 用户方面起到关键作用。」Pyroscope 的 CEO Ryan 说，「随着我们与 Grafana 团队、Phlare 团队合作得越来越紧密，我们开始看到两个项目正在日益趋同，而把它们合并，才是服务用户的最好方式。」
 
-我们很高兴能把 Pyroscope 和 Phlare 两个团队合到一起，并加速我们在 [Grafana Cloud](/products/cloud/) 中推出 profiling 的计划——这将让 profile 与 metrics、logs、traces 的关联变得非常简单。做到这一点，我们就能帮助工程团队更深入地理解自己的系统，快速定位并解决问题，最终更快地交付更好的软件。
+我们很高兴能把 Pyroscope 和 Phlare 两个团队合到一起，并加速我们在 [Grafana Cloud](https://grafana.com/products/cloud/) 中推出 profiling 的计划——这将让 profile 与 metrics、logs、traces 的关联变得非常简单。做到这一点，我们就能帮助工程团队更深入地理解自己的系统，快速定位并解决问题，最终更快地交付更好的软件。
 
 ---
 

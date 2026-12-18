@@ -67,7 +67,7 @@
 
 ### 事件 / SemConv
 
-在移动领域，用户生成的事件无处不在。RUM（真实用户监控）通常将用户行为呈现为会话内的一系列事件。OpenTelemetry Android 刚起步时，[OpenTelemetry 事件信号](/docs/specs/semconv/general/events/)还处于起步阶段，所有事件都笨拙地建模为零持续时间 Span。此外，该领域的语义约定很少，span 名称和属性未遵循 OpenTelemetry 通用约定，如点和命名空间。
+在移动领域，用户生成的事件无处不在。RUM（真实用户监控）通常将用户行为呈现为会话内的一系列事件。OpenTelemetry Android 刚起步时，[OpenTelemetry 事件信号](https://opentelemetry.io/docs/specs/semconv/general/events/)还处于起步阶段，所有事件都笨拙地建模为零持续时间 Span。此外，该领域的语义约定很少，span 名称和属性未遵循 OpenTelemetry 通用约定，如点和命名空间。
 
 一些 OpenTelemetry 贡献者参与了 Android、移动和通用客户端用例的语义约定定义。这些已被 Android 项目采纳，零持续时间 Span 现在被正确建模为事件。
 
@@ -75,18 +75,18 @@
 
 Kotlin 是当代 Android 开发者使用的主要语言。虽然 Kotlin 与 Java API/库有合理的互操作性，但用户期望 Kotlin 优先。OpenTelemetry Android 起步时，绝大多数代码是 Java，只有少部分是 Kotlin。例如，在 2024 年 4 月（[Wayback Machine](https://web.archive.org/web/20250000000000*/https://github.com/open-telemetry/opentelemetry-android) 采集的第一个样本）：
 
-![kotlin usage before](kotlin1.png)
+![kotlin usage before](https://opentelemetry.io/blog/2025/android-road-to-stable/kotlin1.png)
 
 虽然这仍是进行中的工作，我们已取得相当大的进展。快进到今天，2025 年 9 月：
 
-![kotlin usage now](kotlin2.png)
+![kotlin usage now](https://opentelemetry.io/blog/2025/android-road-to-stable/kotlin2.png)
 
 ### 示例应用
 
 为演示如何将 OpenTelemetry Android 与你的移动应用集成，我们创建了一个新的示例应用。这个示例应用紧密参照 [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo) Astronomy Shop 构建，并[包含在 Android GitHub 仓库中](https://github.com/open-telemetry/opentelemetry-android/tree/c090b3c2aa34477879e3481a8e1e06b089406c36/demo-app?from_branch=main)。除了演示如何设置 agent 和安装插桩外，示例应用还有生成现成日志和追踪遥测的功能。
 
-![demo app screen1](demo-app1.png) ![demo app screen2](demo-app2.png)
-![demo app screen3](demo-app3.png)
+![demo app screen1](https://opentelemetry.io/blog/2025/android-road-to-stable/demo-app1.png) ![demo app screen2](https://opentelemetry.io/blog/2025/android-road-to-stable/demo-app2.png)
+![demo app screen3](https://opentelemetry.io/blog/2025/android-road-to-stable/demo-app3.png)
 
 为演示一些更真实的移动关注点，还有一些故意制造问题的功能，如缓慢渲染和应用崩溃。
 

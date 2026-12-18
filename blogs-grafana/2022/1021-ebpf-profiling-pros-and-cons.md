@@ -95,8 +95,7 @@ Pyroscope 被设计成语言无关的，支持接收来自上述任一种方式�
 
 两条路径的取舍关系可以一眼看清：
 
-{{< figure src="/images/posts/grafana/1021-ebpf-profiling-pros-and-cons/01-native-vs-ebpf.svg"
-    caption="语言级 profiler 与内核级 eBPF profiler 的能力对照：前者的强项（业务标签、profile 类型）正是后者的弱项，反之亦然。" >}}
+![语言级 profiler 与内核级 eBPF profiler 的能力对照：前者的强项（业务标签、profile 类型）正是后者的弱项，反之亦然。](/images/posts/grafana/1021-ebpf-profiling-pros-and-cons/01-native-vs-ebpf.svg)
 
 ### 剖析编译型语言（Golang、Java、C++ 等）
 
@@ -123,14 +122,13 @@ helm install pyroscope-ebpf pyroscope-io/pyroscope-ebpf
 在内部，我们用多种集成并行：既要有集群整体的高层概览，也要针对每个所用运行时的细节视图：
 
 - 对 Kubernetes 集群，使用 eBPF 集成
-- 对 k8s 服务和 GitHub Action 测试套件，使用带标签的 [RubyGems](/docs/pyroscope/latest/configure-client/language-sdks/ruby/)、[pip package](/docs/pyroscope/latest/configure-client/language-sdks/python/)、[Go client](/docs/pyroscope/latest/configure-client/language-sdks/go_push/) 和 [Java client](/docs/pyroscope/latest/configure-client/language-sdks/java/)
+- 对 k8s 服务和 GitHub Action 测试套件，使用带标签的 [RubyGems](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/ruby/)、[pip package](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/python/)、[Go client](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/go_push/) 和 [Java client](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/java/)
 - 使用 otel-profiling 集成（Go、Java），在链路追踪内部拿到与 span 绑定的 Profile
 - 使用 [Lambda extension](https://github.com/grafana/pyroscope-lambda-extension) 剖析 Lambda 函数里的代码
 
 这套混合策略的分工关系如下：
 
-{{< figure src="/images/posts/grafana/1021-ebpf-profiling-pros-and-cons/02-hybrid-collection.svg"
-    caption="Pyroscope 的混合采集：eBPF 负责集群级宏观视图，语言 SDK / otel-profiling / Lambda extension 负责按业务维度的微观视图，最终在同一套标签模型下汇总。" >}}
+![Pyroscope 的混合采集：eBPF 负责集群级宏观视图，语言 SDK / otel-profiling / Lambda extension 负责按业务维度的微观视图，最终在同一套标签模型下汇总。](/images/posts/grafana/1021-ebpf-profiling-pros-and-cons/02-hybrid-collection.svg)
 
 ## 下一步演进：合并内核级与用户态 profiling
 
@@ -139,7 +137,7 @@ helm install pyroscope-ebpf pyroscope-io/pyroscope-ebpf
 - 用非 eBPF 的语言专属集成获得更细粒度的控制与分析能力（即动态标签与 label）
 - 用 eBPF 集成获得整个集群的全局视图
 
-后续进展敬请期待。在此期间，可以先看文档上手 [eBPF](/docs/pyroscope/latest/configure-client/grafana-agent/ebpf/#running-ebpf-profiler-on-kubernetes)，或者其他集成。
+后续进展敬请期待。在此期间，可以先看文档上手 [eBPF](https://grafana.com/docs/pyroscope/latest/configure-client/grafana-agent/ebpf/#running-ebpf-profiler-on-kubernetes)，或者其他集成。
 
 ## 总结
 

@@ -108,7 +108,7 @@ kubectl get events --namespace <namespace-name> --sort-by='{.lastTimestamp}'
 
 下图是这条排查路径的信息获取顺序——越往右的命令拿到的信息越贴近应用本身，所以不要一上手就直接 exec 进容器：
 
-{{< figure src="/images/posts/cncf/056-how-to-guide-debugging-a-kubernetes-application/01-flow.svg" caption="Pod 不 Ready 或服务 5xx 时，先看 events 与 describe 拿到「谁拒绝了它、为什么重启」，再看日志与容器内实测；跳过前两步直接 exec，往往只能确认现象而找不到原因。" >}}
+![Pod 不 Ready 或服务 5xx 时，先看 events 与 describe 拿到「谁拒绝了它、为什么重启」，再看日志与容器内实测；跳过前两步直接 exec，往往只能确认现象而找不到原因。](/images/posts/cncf/056-how-to-guide-debugging-a-kubernetes-application/01-flow.svg)
 
 ## 调试 Pod 与容器
 

@@ -36,8 +36,7 @@
 2. **API level**：与其他组件和服务通信期间，无论是同步的 REST 调用还是异步的事件调用
 3. **Event broker level**：在 event mesh 内部的每一次跳转，以及事件代理**内部**
 
-{{< figure src="/images/posts/cncf/744-implementing-opentelemetry-natively-in-an-event-broker/01-trace-levels.svg"
-    caption="trace 的三个采集层级：越往下越接近 broker 黑盒，越依赖厂商提供的 receiver 把内部动作翻译成 span。" >}}
+![trace 的三个采集层级：越往下越接近 broker 黑盒，越依赖厂商提供的 receiver 把内部动作翻译成 span。](/images/posts/cncf/744-implementing-opentelemetry-natively-in-an-event-broker/01-trace-levels.svg)
 
 随着业务在规模和路由复杂度两方面演进，看清底层消息代理拓扑究竟如何处理消息变得越来越关键。缺乏 broker／路由层的可观测性时，企业回答不了下面这些问题：
 
@@ -62,8 +61,7 @@
 
 下图是单台事件代理的分布式追踪基本组件：
 
-{{< figure src="/images/posts/cncf/744-implementing-opentelemetry-natively-in-an-event-broker/02-pipeline.svg"
-    caption="单台事件代理的追踪链路：应用侧 span 走 OTLP，broker 内部 span 由 Solace receiver 采集并转成 OTLP，最后由 exporter 送往可观测性后端。" >}}
+![单台事件代理的追踪链路：应用侧 span 走 OTLP，broker 内部 span 由 Solace receiver 采集并转成 OTLP，最后由 exporter 送往可观测性后端。](/images/posts/cncf/744-implementing-opentelemetry-natively-in-an-event-broker/02-pipeline.svg)
 
 1. **Application client program**
 

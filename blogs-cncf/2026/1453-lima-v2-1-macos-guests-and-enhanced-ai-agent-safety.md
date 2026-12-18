@@ -98,8 +98,7 @@ Lima v2.1 引入了 [`limactl shell --sync`](https://lima-vm.io/docs/examples/ai
 
 下图示意 `--sync` 与直接挂载在数据流上的根本差别：
 
-{{< figure src="/images/posts/cncf/1453-lima-v2-1-macos-guests-and-enhanced-ai-agent-safety/01-sync-vs-mount.svg"
-    caption="live mount 让 Agent 的写操作直达宿主机文件；--sync 则由 Lima 在退出时把改动以 diff 形式交回宿主机，人工确认后才落盘。" >}}
+![live mount 让 Agent 的写操作直达宿主机文件；--sync 则由 Lima 在退出时把改动以 diff 形式交回宿主机，人工确认后才落盘。](/images/posts/cncf/1453-lima-v2-1-macos-guests-and-enhanced-ai-agent-safety/01-sync-vs-mount.svg)
 
 > 💡 **译注**：为什么「同步」比「直接挂载」安全？关键在于**写入时机与写者身份**。live mount（如 virtiofs、9p、SSHFS）让客户机内的进程以宿主机身份直接读写宿主机 inode，`rm -rf` 到达的就是真实文件，中间没有任何拦截点。`--sync` 则把宿主机目录变成一份副本，Agent 全部操作发生在虚拟机的隔离文件系统里；进程退出后 Lima 才把差异取回、呈现给你，你按下 Yes 之前宿主机没有任何变化。这本质上是用「多一步确认」换取「不可撤销操作的撤销能力」——对不确定的自动化执行者来说，这笔交易通常是划算的。
 

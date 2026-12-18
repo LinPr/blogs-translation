@@ -67,9 +67,9 @@ Cortex 的设计从根本上就是面向服务的：它的关键功能被拆成�
 
 这些组件每一个都能被独立管理，这是 Cortex 可扩展性与运维故事的关键。下图是 Cortex 及其交互系统的一个基本示意：
 
-{{< figure src="/images/posts/cncf/037-cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/01-flow.svg" caption="写入路径上没有中心数据库：Distributor 先按 tenant 打标、再按 series 哈希分片并把副本并行推给多个 Ingester，Ingester 攒够 chunk 后 flush 到四种支持的长期存储之一。" >}}
+![写入路径上没有中心数据库：Distributor 先按 tenant 打标、再按 series 哈希分片并把副本并行推给多个 Ingester，Ingester 攒够 chunk 后 flush 到四种支持的长期存储之一。](/images/posts/cncf/037-cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/01-flow.svg)
 
-{{< figure src="/images/posts/cncf/037-cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/02-fanout.svg" caption="Querier 是唯一对客户端暴露 PromQL 的组件，它必须同时读 Ingester 里还没落盘的热样本和长期存储里的历史 chunks，再把两段结果拼成一次完整求值——这就是「全局视图」在实现层面的含义。" >}}
+![Querier 是唯一对客户端暴露 PromQL 的组件，它必须同时读 Ingester 里还没落盘的热样本和长期存储里的历史 chunks，再把两段结果拼成一次完整求值——这就是「全局视图」在实现层面的含义。](/images/posts/cncf/037-cortex-a-multi-tenant-horizontally-scalable-prometheus-as-a-service/02-fanout.svg)
 
 正如这张图所示，Cortex「补完」了 Prometheus 监控系统。要把它适配到已有的 Prometheus 部署，你只需要把 Prometheus 实例重新配置成 remote write 到你的 Cortex 集群，剩下的由 Cortex 处理。
 

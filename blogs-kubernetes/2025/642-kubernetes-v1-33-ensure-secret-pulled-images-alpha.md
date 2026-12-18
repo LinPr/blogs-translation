@@ -45,7 +45,7 @@ Kubernetes 里有些事是反直觉的，`imagePullPolicy` 的行为可能就是
 
 在修订该特性时，性能与服务稳定性一直被纳入考量。使用同一凭据的 Pod 不需要重新认证。当多个 Pod 的凭据来自同一个 Kubernetes Secret 对象时同样如此，即便凭据发生了轮换。
 
-{{< figure src="/images/posts/kubernetes/642-kubernetes-v1-33-ensure-secret-pulled-images-alpha/01-ifnotpresent.svg" caption="同一台节点、同一个私有镜像，两种情况的分野只在于「是否校验凭据」：左边是 v1.32 及之前，右边是 v1.33 的 alpha 行为。" >}}
+![同一台节点、同一个私有镜像，两种情况的分野只在于「是否校验凭据」：左边是 v1.32 及之前，右边是 v1.33 的 alpha 行为。](/images/posts/kubernetes/642-kubernetes-v1-33-ensure-secret-pulled-images-alpha/01-ifnotpresent.svg)
 
 ## Never 拉取，但授权后可以使用
 
@@ -83,13 +83,13 @@ Kubernetes 里有些事是反直觉的，`imagePullPolicy` 的行为可能就是
 2. 如果这些凭据的 hash，或凭据的来源 Secret，与该镜像此前成功拉取记录中的 hash 或来源 Secret 匹配，则允许该 Pod 使用此前拉取的镜像。
 3. 如果这些凭据或其来源 Secret 在该镜像的成功拉取记录中找不到，Kubelet 将尝试用这些新凭据向远程仓库发起拉取请求，从而触发授权流程。
 
-{{< figure src="/images/posts/kubernetes/642-kubernetes-v1-33-ensure-secret-pulled-images-alpha/02-verify-loop.svg" caption="节点上的凭据校验闭环：意图记录先落盘，成功拉取后换成带凭据 hash 与来源 Secret 的记录；后续 Pod 命中即复用，未命中则回源认证一次。" >}}
+![节点上的凭据校验闭环：意图记录先落盘，成功拉取后换成带凭据 hash 与来源 Secret 的记录；后续 Pod 命中即复用，未命中则回源认证一次。](/images/posts/kubernetes/642-kubernetes-v1-33-ensure-secret-pulled-images-alpha/02-verify-loop.svg)
 
 ## 试用
 
 我们在 Kubernetes v1.33 中交付了该特性的 alpha 版本。想试一试，请为你的 1.33 Kubelet 启用 `KubeletEnsureSecretPulledImages` feature gate。
 
-你可以在 Kubernetes 官方文档的[镜像概念页](/docs/concepts/containers/images/#ensureimagepullcredentialverification)了解该特性及额外可选配置。
+你可以在 Kubernetes 官方文档的[镜像概念页](https://kubernetes.io/docs/concepts/containers/images/#ensureimagepullcredentialverification)了解该特性及额外可选配置。
 
 ## 下一步
 

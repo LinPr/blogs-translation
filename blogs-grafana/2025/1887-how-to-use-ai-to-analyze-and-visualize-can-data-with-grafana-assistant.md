@@ -25,9 +25,9 @@
 
 在 CSS Electronics，我们制造专业规格、简单易用的 [CAN bus 数据记录仪](https://www.csselectronics.com/pages/can-bus-hardware-products)，可选配 WiFi/LTE/GPS。简而言之，[CAN bus](https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial) 是一种用于在车辆与机械内部传输传感器数据的协议，涵盖[卡车](https://www.csselectronics.com/pages/j1939-data-logger-wifi-telematics-fleet-management)、[汽车](https://www.csselectronics.com/pages/obd2-data-logger-sd-memory-convert)、[船舶](https://www.csselectronics.com/pages/marine-telematics-boat-data)和[机器人](https://www.csselectronics.com/pages/canopen-data-logger)。
 
-我们的终端用户包括汽车与工业制造商（OEM）的工程师，他们需要对现场资产进行监控，用于研发、诊断或[预测性维护](https://www.csselectronics.com/pages/predictive-maintenance-can-bus-iot)。我们的用户中有很大一部分还通过 Grafana 仪表盘（使用 Amazon Athena 或 Google BigQuery 数据源）来可视化数据（详见我们[之前的博客文章](/blog/2024/09/13/how-to-visualize-vehicle-can-bus-data-with-the-amazon-athena-data-source-for-grafana/?pg=how-to-use-ai-to-analyze-and-visualize-can-data-with-grafana-assistant&plcmt=in-text)）。
+我们的终端用户包括汽车与工业制造商（OEM）的工程师，他们需要对现场资产进行监控，用于研发、诊断或[预测性维护](https://www.csselectronics.com/pages/predictive-maintenance-can-bus-iot)。我们的用户中有很大一部分还通过 Grafana 仪表盘（使用 Amazon Athena 或 Google BigQuery 数据源）来可视化数据（详见我们[之前的博客文章](https://grafana.com/blog/2024/09/13/how-to-visualize-vehicle-can-bus-data-with-the-amazon-athena-data-source-for-grafana/?pg=how-to-use-ai-to-analyze-and-visualize-can-data-with-grafana-assistant&plcmt=in-text)）。
 
-本文展示如何用 [Grafana Assistant](/docs/grafana-cloud/machine-learning/assistant?pg=blog&plcmt=body-txt) 轻松释放 AI 在数据分析与仪表盘可视化上的能力——而且就在 Grafana 里完成！
+本文展示如何用 [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant?pg=blog&plcmt=body-txt) 轻松释放 AI 在数据分析与仪表盘可视化上的能力——而且就在 Grafana 里完成！
 
 下图示意 CAN 数据从采集到 AI 分析的链路：
 

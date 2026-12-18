@@ -21,11 +21,11 @@
 
 ---
 
-为了应对这些峰值负载，像 Just Eat Takeaway.com 这样的公司——一家总部位于阿姆斯特丹的领先在线外卖公司，运营着 Just Eat、Takeaway.com、Lieferando 和 SkipTheDishes 等知名品牌——会使用 [Grafana Cloud k6](/products/cloud/k6/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text)，这是由 Grafana k6 OSS 驱动的全托管性能测试平台。
+为了应对这些峰值负载，像 Just Eat Takeaway.com 这样的公司——一家总部位于阿姆斯特丹的领先在线外卖公司，运营着 Just Eat、Takeaway.com、Lieferando 和 SkipTheDishes 等知名品牌——会使用 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text)，这是由 Grafana k6 OSS 驱动的全托管性能测试平台。
 
-> *还没在 Grafana Cloud 里试过性能测试？* *[立即注册](/auth/sign-up/create-user?src=k6io&redirectPath=k6&pg=blog&plcmt=body-txt)* *，今天就能获得免费账号。*
+> *还没在 Grafana Cloud 里试过性能测试？* *[立即注册](https://grafana.com/auth/sign-up/create-user?src=k6io&redirectPath=k6&pg=blog&plcmt=body-txt)* *，今天就能获得免费账号。*
 
-"仅 2024 年一年，我们就处理了超过 5 亿笔订单，"Just Eat Takeaway.com 的高级站点可靠性工程师 Christopher Orchard 在 [ObservabilityCON 2025](/events/observabilitycon/agenda/2025/just-eat-takeaway-load-testing-grafana-cloud-k6/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text) 上说。"我们覆盖 17 个国家，而在每个国家内部，我们又横跨另外 15 个不同时区。所以一整天里我们都在处理成千上万笔订单。可用性对我们至关重要，确保全天都能扛住峰值负载是头等大事。"
+"仅 2024 年一年，我们就处理了超过 5 亿笔订单，"Just Eat Takeaway.com 的高级站点可靠性工程师 Christopher Orchard 在 [ObservabilityCON 2025](https://grafana.com/events/observabilitycon/agenda/2025/just-eat-takeaway-load-testing-grafana-cloud-k6/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text) 上说。"我们覆盖 17 个国家，而在每个国家内部，我们又横跨另外 15 个不同时区。所以一整天里我们都在处理成千上万笔订单。可用性对我们至关重要，确保全天都能扛住峰值负载是头等大事。"
 
 在这篇博客中，我会分享用 Grafana Cloud 做性能测试的五个最佳实践，帮你验证系统在负载下的可靠性并建立信心。*剧透：核心就是尽早测、经常测。*
 
@@ -65,9 +65,9 @@
 
 如果你刚开始做性能测试，有几类测试的前期投入并不大。即便最简单的测试——例如对首页发 GET 请求——也能帮助发现意料之外的问题。即使这些测试没有完全模拟真实用户产生的流量，你仍然可以把它们产出的指标当作基准数据点，用来和后续更复杂的测试做对比。
 
-确定要测的流程之后，下一步就是[编写 k6 脚本](/docs/k6/latest/get-started/write-your-first-test/?pg=blog&plcmt=body-txt)。对有些团队来说，这是性能测试过程中比较难的一环，因为你实际上是在逆向还原可能极其复杂的 HTTP 交互。在我多年写脚本、跑负载测试的经历中，我注意到脚本编写难度与服务端性能之间常常存在相关性：如果脚本本身很复杂，服务端在处理同样复杂度时吃力的风险也更高。
+确定要测的流程之后，下一步就是[编写 k6 脚本](https://grafana.com/docs/k6/latest/get-started/write-your-first-test/?pg=blog&plcmt=body-txt)。对有些团队来说，这是性能测试过程中比较难的一环，因为你实际上是在逆向还原可能极其复杂的 HTTP 交互。在我多年写脚本、跑负载测试的经历中，我注意到脚本编写难度与服务端性能之间常常存在相关性：如果脚本本身很复杂，服务端在处理同样复杂度时吃力的风险也更高。
 
-为了降低脚本编写的难度，我们推出了 **[k6 Studio](/blog/2025/03/20/an-open-source-app-for-easily-building-performance-tests-grafana-k6-studio-is-generally-available/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text)**，这是一个开源桌面应用，可以通过可视化界面快速、轻松地创建 k6 测试脚本。
+为了降低脚本编写的难度，我们推出了 **[k6 Studio](https://grafana.com/blog/2025/03/20/an-open-source-app-for-easily-building-performance-tests-grafana-k6-studio-is-generally-available/?pg=performance-testing-best-practices-how-to-prepare-for-peak-demand-with-grafana-cloud-k6&plcmt=in-text)**，这是一个开源桌面应用，可以通过可视化界面快速、轻松地创建 k6 测试脚本。
 
 > 💡 **译注**：k6 Studio 通过录制浏览器操作来生成 k6 脚本（基于 HAR/浏览器事件），把原本需要手工搓 HTTP 请求与关联逻辑的工作转成"点一点"，但它生成的脚本通常仍需人工校正（动态参数、鉴权 token、断言等）。
 

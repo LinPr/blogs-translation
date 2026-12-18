@@ -31,7 +31,7 @@
 
 下图概括了两种模型在关键设计取向上的差异：
 
-{{< figure src="/images/posts/kubernetes/048-why-kubernetes-doesnt-use-libnetwork/01-cni-vs-cnm.svg" caption="CNM 把跨机协调交给 libkv 并引入 local/global driver 之分，driver 只能看到 Docker 内部 network ID；CNI 则是一次调用的插件，输入是 Pod 的网络命名空间与配置，网络语义仍由控制面掌握。" >}}
+![CNM 把跨机协调交给 libkv 并引入 local/global driver 之分，driver 只能看到 Docker 内部 network ID；CNI 则是一次调用的插件，输入是 Pod 的网络命名空间与配置，网络语义仍由控制面掌握。](/images/posts/kubernetes/048-why-kubernetes-doesnt-use-libnetwork/01-cni-vs-cnm.svg)
 
 Docker 有 "local" 与 "global" 两类 driver 的概念。Local driver（例如 "bridge"）以机器为中心，不做任何跨节点协调。Global driver（例如 "overlay"）依赖 [libkv](https://github.com/docker/libkv)（一个 key-value 存储抽象）来做跨机器的协调。这个 key-value 存储又是一个插件接口，而且层次非常低（只有 key 和 value，没有语义）。要在 Kubernetes 集群里跑 Docker 的 overlay driver，我们要么需要让集群管理员另外跑一整套 [consul](https://github.com/hashicorp/consul)、[etcd](https://github.com/coreos/etcd) 或 [zookeeper](https://zookeeper.apache.org/)（见 [multi-host networking](https://docs.docker.com/engine/userguide/networking/get-started-overlay/)），要么就得自己提供一个由 Kubernetes 支撑的 libkv 实现。
 

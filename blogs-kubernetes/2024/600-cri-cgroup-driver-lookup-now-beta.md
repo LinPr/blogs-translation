@@ -21,7 +21,7 @@
 
 ---
 
-从历史上看，配置正确的 cgroup 驱动一直是运行新 Kubernetes 集群的用户的心头之痛。在 Linux 系统上有两种不同的 cgroup 驱动：`cgroupfs` 和 `systemd`。过去，[kubelet](/docs/reference/command-line-tools-reference/kubelet/) 与 CRI 实现（如 CRI-O 或 containerd）必须被配置成使用同一个 cgroup 驱动，否则 kubelet 会直接退出并报错。这给不少集群管理员带来过麻烦。不过，隧道尽头已经有光了！
+从历史上看，配置正确的 cgroup 驱动一直是运行新 Kubernetes 集群的用户的心头之痛。在 Linux 系统上有两种不同的 cgroup 驱动：`cgroupfs` 和 `systemd`。过去，[kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 与 CRI 实现（如 CRI-O 或 containerd）必须被配置成使用同一个 cgroup 驱动，否则 kubelet 会直接退出并报错。这给不少集群管理员带来过麻烦。不过，隧道尽头已经有光了！
 
 ## 自动探测 cgroup 驱动
 
@@ -36,8 +36,7 @@
 
 下图对比这两种配置方式：
 
-{{< figure src="/images/posts/kubernetes/600-cri-cgroup-driver-lookup-now-beta/01-manual-vs-lookup.svg"
-    caption="从左到右的变化：过去 kubelet 与 CRI 两侧必须手工配成同一个 cgroup 驱动，不一致则 kubelet 退出；v1.31 起 kubelet 通过 CRI 查询驱动，以运行时的答复为准。" >}}
+![从左到右的变化：过去 kubelet 与 CRI 两侧必须手工配成同一个 cgroup 驱动，不一致则 kubelet 退出；v1.31 起 kubelet 通过 CRI 查询驱动，以运行时的答复为准。](/images/posts/kubernetes/600-cri-cgroup-driver-lookup-now-beta/01-manual-vs-lookup.svg)
 
 > 💡 **译注**：为什么「谁问谁」比「两边都配对」更可靠？因为 cgroup 驱动其实是**运行时的事实属性**——容器最终由 CRI 实现创建，`cgroupfs` 还是 `systemd` 决定了 cgroup 路径长什么样、谁来接管资源限制。kubelet 自己并不知道运行时实际选了哪个，只能靠约定。把答案改由运行时提供，就等于把「两份可能不一致的配置」收敛成「一个事实来源」，从根上消除了配置漂移。
 

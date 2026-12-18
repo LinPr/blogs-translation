@@ -26,7 +26,7 @@
 
 只把这些数据存起来却什么都不做，简直是巨大的浪费，所以几个月前我们用这些数据实现了一个 Lambda，按需快速膨胀和收缩我们的 worker。它提升了作业启动的响应速度，能跟上计划测试数量的增长，同时在负载较低时帮我们省下算力。下面就说说我们是怎么做到的。
 
-{{< figure src="/images/posts/clickhouse/blog-0140-building-github-workflow-job-scheduler-using-clickhouse/01-flow.svg" caption="扩缩容链路：GitHub Webhook 把作业状态事件写入 ClickHouse 的 workflow_jobs 表，Lambda 聚合出队列缺口，再据此调整 ASG 的 runner 数量。" >}}
+![扩缩容链路：GitHub Webhook 把作业状态事件写入 ClickHouse 的 workflow_jobs 表，Lambda 聚合出队列缺口，再据此调整 ASG 的 runner 数量。](/images/posts/clickhouse/blog-0140-building-github-workflow-job-scheduler-using-clickhouse/01-flow.svg)
 
 ## 思路
 

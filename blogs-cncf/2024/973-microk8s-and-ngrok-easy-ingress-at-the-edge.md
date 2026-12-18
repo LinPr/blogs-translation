@@ -43,8 +43,7 @@ MicroK8s 与 ngrok 是托管和访问边缘工作负载的强大组合，但究�
 
 下图是这套组合的入口链路——关键在于**方向是反的**：不是让外部连进设备，而是设备主动向全球网络建立隧道。
 
-{{< figure src="/images/posts/cncf/973-microk8s-and-ngrok-easy-ingress-at-the-edge/01-edge-ingress.svg"
-    caption="客户端只和 ngrok 全球网络握手；集群内的 ngrok agent 主动向全球网络建立出站隧道，再由 operator 把 Ingress / Gateway API 资源翻译成路由规则。" >}}
+![客户端只和 ngrok 全球网络握手；集群内的 ngrok agent 主动向全球网络建立出站隧道，再由 operator 把 Ingress / Gateway API 资源翻译成路由规则。](/images/posts/cncf/973-microk8s-and-ngrok-easy-ingress-at-the-edge/01-edge-ingress.svg)
 
 ## MicroK8s 与 ngrok 如何帮助边缘计算？
 

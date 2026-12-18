@@ -21,17 +21,17 @@
 
 ---
 
-在 [ObservabilityCON 2023](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 上，我们在 Grafana Cloud 中推出了新的成本管理中心，其中汇集了一整套新的与改进过的成本管理工具，帮助管理、控制并优化你的支出。
+在 [ObservabilityCON 2023](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 上，我们在 Grafana Cloud 中推出了新的成本管理中心，其中汇集了一整套新的与改进过的成本管理工具，帮助管理、控制并优化你的支出。
 
-拥有[管理员角色](/docs/grafana/latest/administration/roles-and-permissions/?pg=blog&plcmt=body-txt#grafana-server-administrators)的 Grafana Cloud 用户现在可以使用：
+拥有[管理员角色](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/?pg=blog&plcmt=body-txt#grafana-server-administrators)的 Grafana Cloud 用户现在可以使用：
 
-- [Log Volume Explorer](/docs/grafana-cloud/cost-management-and-billing/analyze-costs/logs-costs/analyze-log-ingestion-log-volume-explorer/?pg=blog&plcmt=body-txt)（公开预览），用于调查高日志量的来源。
-- [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)（正式可用），用于把未使用或部分使用的指标聚合为更低基数的版本。
-- [Usage Attribution Report](/docs/grafana-cloud/cost-management-and-billing/generate-usage-attribution-report/?pg=blog&plcmt=body-txt)（公开预览），用于按团队分析月度指标用量。
+- [Log Volume Explorer](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/analyze-costs/logs-costs/analyze-log-ingestion-log-volume-explorer/?pg=blog&plcmt=body-txt)（公开预览），用于调查高日志量的来源。
+- [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)（正式可用），用于把未使用或部分使用的指标聚合为更低基数的版本。
+- [Usage Attribution Report](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/generate-usage-attribution-report/?pg=blog&plcmt=body-txt)（公开预览），用于按团队分析月度指标用量。
 
-Grafana Cloud 中新的成本管理中心还包含 [Usage group](/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=grafana-cloud-cost-management-tools-for-metrics-logs-and-more&plcmt=in-text)（把指标用量归因到团队）等等。
+Grafana Cloud 中新的成本管理中心还包含 [Usage group](https://grafana.com/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=grafana-cloud-cost-management-tools-for-metrics-logs-and-more&plcmt=in-text)（把指标用量归因到团队）等等。
 
-下面我们将走过 Grafana Cloud 中一些最新的成本管理特性。想看这些特性与成本管理中心完整演示，请点播观看 ObservabilityCON 议程「[用 Grafana Cloud 管理不断上升的指标与日志成本](/about/events/observabilitycon/2023/manage-metrics-logging-costs-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
+下面我们将走过 Grafana Cloud 中一些最新的成本管理特性。想看这些特性与成本管理中心完整演示，请点播观看 ObservabilityCON 议程「[用 Grafana Cloud 管理不断上升的指标与日志成本](https://grafana.com/about/events/observabilitycon/2023/manage-metrics-logging-costs-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
 
 ## 找出高日志量的来源
 
@@ -54,17 +54,17 @@ Log Volume Explorer 允许你按特定标签值过滤搜索，也允许混搭标
 
 如果你连从哪开始分析日志都不确定，Overview 标签页会列出环境中日志量最高的标签。
 
-配合 Grafana Cloud 中的其他工具，比如[账单告警](/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/?pg=blog&plcmt=body-txt)、[账单 dashboard](https://deploy-preview-16503-zb444pucvq-uc.a.run.app/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/?pg=blog&plcmt=body-txt#reconcile-invoices)，以及用于更精确归因的 [recording rule](/docs/grafana/latest/alerting/fundamentals/alert-rules/recording-rules/?pg=blog&plcmt=body-txt)，Log Volume Explorer 是一个强大的工具，帮你看住日志成本。
+配合 Grafana Cloud 中的其他工具，比如[账单告警](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/?pg=blog&plcmt=body-txt)、[账单 dashboard](https://deploy-preview-16503-zb444pucvq-uc.a.run.app/docs/grafana-cloud/cost-management-and-billing/understand-your-invoice/?pg=blog&plcmt=body-txt#reconcile-invoices)，以及用于更精确归因的 [recording rule](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/recording-rules/?pg=blog&plcmt=body-txt)，Log Volume Explorer 是一个强大的工具，帮你看住日志成本。
 
-自今天起，这个公开预览特性面向所有 Cloud 客户可用，包括永久免费套餐的用户。如果你在用 Grafana Cloud Advanced，请联系你的客户成功经理。如果你在用 Grafana Cloud Free 或 Pro，可以联系[客户支持](/contact/?pg=blog&plcmt=body-txt)。
+自今天起，这个公开预览特性面向所有 Cloud 客户可用，包括永久免费套餐的用户。如果你在用 Grafana Cloud Advanced，请联系你的客户成功经理。如果你在用 Grafana Cloud Free 或 Pro，可以联系[客户支持](https://grafana.com/contact/?pg=blog&plcmt=body-txt)。
 
-更多内容见我们的 [Log Volume Explorer 文档](/docs/grafana-cloud/cost-management-and-billing/analyze-costs/logs-costs/analyze-log-ingestion-log-volume-explorer/?pg=blog&plcmt=body-txt)。
+更多内容见我们的 [Log Volume Explorer 文档](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/analyze-costs/logs-costs/analyze-log-ingestion-log-volume-explorer/?pg=blog&plcmt=body-txt)。
 
 ## 一键管理指标基数
 
 在最近对我们用户环境的一次分析中，我们看到大约 20% 到 50% 生成的指标从未被使用，但用户仍在为它们付费。
 
-我们对这个问题的答案是 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) —— Grafana Cloud 中的指标管理与基数优化特性，通过聚合消除[未使用与部分使用的指标](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)。
+我们对这个问题的答案是 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) —— Grafana Cloud 中的指标管理与基数优化特性，通过聚合消除[未使用与部分使用的指标](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)。
 
 Adaptive Metrics 给出「推荐规则」，把指标聚合掉、变成自身更低基数的版本。这些推荐每天更新，随你的指标用量而适配。
 
@@ -72,7 +72,7 @@ Adaptive Metrics 给出「推荐规则」，把指标聚合掉、变成自身更
 
 上手 Adaptive Metrics 很容易，它在 Grafana Cloud 所有层级中都已正式可用。只需进入 **Administration** > **Cost Management** > **Metrics cost management** > **Adaptive Metrics**，就能更有效地管理指标基数。
 
-更多内容见我们的 [Adaptive Metrics 文档](/docs/grafana-cloud/cost-management-and-billing/reduce-costs/metrics-costs/control-metrics-usage-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
+更多内容见我们的 [Adaptive Metrics 文档](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/reduce-costs/metrics-costs/control-metrics-usage-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
 
 ## 识别各团队的可计费指标用量
 
@@ -96,13 +96,13 @@ Grafana Cloud 中的 Billing/Usage dashboard 是了解你指标消费与相关�
 >
 > 另一方面，Usage groups 特性基于你定义的特定标签值给出**活跃序列的实时视图**。你可以看到哪些系统在向 Grafana Cloud 发送特定指标，最多支持 100 个不同的组。
 
-Usage Attribution Report 特性目前向 Grafana Cloud Pro 与 Advanced Cloud 用户提供公开预览。请联系你的 CSM 或[客户支持](/contact/?pg=blog&plcmt=body-txt)以开始使用并配置 Usage Attribution Reports。我们欢迎你反馈它如何支撑你的成本管理需求，以及在我们推进 GA 过程中如何改进它。
+Usage Attribution Report 特性目前向 Grafana Cloud Pro 与 Advanced Cloud 用户提供公开预览。请联系你的 CSM 或[客户支持](https://grafana.com/contact/?pg=blog&plcmt=body-txt)以开始使用并配置 Usage Attribution Reports。我们欢迎你反馈它如何支撑你的成本管理需求，以及在我们推进 GA 过程中如何改进它。
 
-想进一步了解 Usage Attribution Report，请查看我们的[文档](/docs/grafana-cloud/cost-management-and-billing/generate-usage-attribution-report/?pg=blog&plcmt=body-txt)。
+想进一步了解 Usage Attribution Report，请查看我们的[文档](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/generate-usage-attribution-report/?pg=blog&plcmt=body-txt)。
 
 ## 进一步了解 Grafana Cloud 中的成本管理
 
-观看 [ObservabilityCON 2023 开幕主题演讲](/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)，进一步了解 Grafana Cloud 中的成本管理。你也可以点播观看 ObservabilityCON 议程「[用 Grafana Cloud 管理不断上升的指标与日志成本](/about/events/observabilitycon/2023/manage-metrics-logging-costs-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
+观看 [ObservabilityCON 2023 开幕主题演讲](https://grafana.com/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)，进一步了解 Grafana Cloud 中的成本管理。你也可以点播观看 ObservabilityCON 议程「[用 Grafana Cloud 管理不断上升的指标与日志成本](https://grafana.com/about/events/observabilitycon/2023/manage-metrics-logging-costs-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
 
 下图示意成本管理中心里三个工具各自的定位：
 
@@ -132,7 +132,7 @@ Usage Attribution Report 特性目前向 Grafana Cloud Pro 与 Advanced Cloud �
 
 > 💡 **译注**：基数（cardinality）指标签组合的唯一取值数量。一个 `http_request_duration` 若带 `path`、`user_id`、`pod` 三个标签，取值数相乘后可能达到百万级序列，存储与查询成本都随序列数线性增长。Adaptive Metrics 的「聚合」本质是聚合掉某些标签（如把 `pod` 去掉、只按 `path` 保留），从而用更少的序列表达同样的趋势。
 
-*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
+*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
 
 ---
 

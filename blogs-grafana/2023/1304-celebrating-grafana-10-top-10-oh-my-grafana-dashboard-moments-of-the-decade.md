@@ -17,11 +17,11 @@
 
 ## 导读
 
-在 Grafana 中引入新的可视化（[Canvas 面板](/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)！[火焰图](/blog/2023/08/24/grafana-10.1-release-all-the-latest-features/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text#find-resource-heavy-functions-with-flame-graph-improvements)！）与新功能（你试过 [Scenes](/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text) 了吗？）当然令人兴奋，但当我们**在野外**发现一个 Grafana 看板时，总是格外自豪。（全文分 10 个小节展开。）
+在 Grafana 中引入新的可视化（[Canvas 面板](https://grafana.com/blog/2023/05/11/use-canvas-panels-to-customize-visualizations-in-grafana/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)！[火焰图](https://grafana.com/blog/2023/08/24/grafana-10.1-release-all-the-latest-features/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text#find-resource-heavy-functions-with-flame-graph-improvements)！）与新功能（你试过 [Scenes](https://grafana.com/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text) 了吗？）当然令人兴奋，但当我们**在野外**发现一个 Grafana 看板时，总是格外自豪。（全文分 10 个小节展开。）
 
 ---
 
-「我们不断被社区所做的事启发、惊讶，有时困惑，有时觉得好笑，而常常是被震撼，」Grafana Labs CEO 兼联合创始人 Raj Dutt 在 [GrafanaCON 2023 主题演讲](/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt)中说。「这就是开源的神奇之处 —— 你能看到百花齐放，而我们从中获得大量灵感。」
+「我们不断被社区所做的事启发、惊讶，有时困惑，有时觉得好笑，而常常是被震撼，」Grafana Labs CEO 兼联合创始人 Raj Dutt 在 [GrafanaCON 2023 主题演讲](https://grafana.com/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt)中说。「这就是开源的神奇之处 —— 你能看到百花齐放，而我们从中获得大量灵感。」
 
 现在轮到我们把花献给 Grafana 社区 —— 它在全球已增长到超过 2,000 万用户。距离 12 月 5 日我们[纪念 Grafana 创造者 Torkel Odegaard 完成首次提交十周年](https://youtu.be/-gdz8re9qLs?feature=shared)只剩 10 周，我们很兴奋地分享过去十年中发现的最棒的 10 个 Grafana 看板。
 
@@ -33,7 +33,7 @@
 
 ## 1. Space X 控制中心（2015）
 
-在被列为 [Torkel 的 Top 10 Grafana 时刻](/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)之一的事件中，人们在一段 [Space X 宣传视频](https://youtu.be/ANv5UfZsvZQ?feature=shared)里发现了 Grafana 看板，那是关于 [Falcon 9 火箭](/blog/2016/01/19/grafana-its-rocket-science/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)的 —— 这是这个可视化工具惊人轨迹的一个早期信号。
+在被列为 [Torkel 的 Top 10 Grafana 时刻](https://grafana.com/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)之一的事件中，人们在一段 [Space X 宣传视频](https://youtu.be/ANv5UfZsvZQ?feature=shared)里发现了 Grafana 看板，那是关于 [Falcon 9 火箭](https://grafana.com/blog/2016/01/19/grafana-its-rocket-science/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)的 —— 这是这个可视化工具惊人轨迹的一个早期信号。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -69,7 +69,7 @@ Game、set、monitor。一位[可观测性专家报告](https://twitter.com/lizr
 
 ## 9. UCLA 火箭项目（2023）
 
-要向 Rocket Project UCLA 背后的团队致敬 —— 一群软件工程学生（也是下一代的 Grafana 爱好者！），他们打破了液体火箭最高飞行高度的校际世界纪录。项目背后的学生工程师之一 Philip Do [写了一篇博客](/blog/2023/04/21/how-grafana-helped-a-rocket-engineering-team-break-a-world-record/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)，详述团队如何用 Grafana 开发、测试并发射这枚破纪录的火箭。「好消息是发射成功，而且他们事后把火箭回收了，」Raj 说。
+要向 Rocket Project UCLA 背后的团队致敬 —— 一群软件工程学生（也是下一代的 Grafana 爱好者！），他们打破了液体火箭最高飞行高度的校际世界纪录。项目背后的学生工程师之一 Philip Do [写了一篇博客](https://grafana.com/blog/2023/04/21/how-grafana-helped-a-rocket-engineering-team-break-a-world-record/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)，详述团队如何用 Grafana 开发、测试并发射这枚破纪录的火箭。「好消息是发射成功，而且他们事后把火箭回收了，」Raj 说。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -91,7 +91,7 @@ The Ocean Race 是一项参赛者环绕地球航行的全球帆船赛事，这�
 
 从控制中心到游戏画面，共同点是「有人需要一个能实时看懂系统状态的界面」，而这正是 Grafana 的定位。
 
-想听更多 Grafana 社区的成功故事，请于 11 月 14–15 日来伦敦现场参加 ObservabilityCON 2023。[报名参加](/about/events/observabilitycon/2023/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text#register)，抢先看[今年议程](/blog/2023/09/20/observabilitycon-2023-a-sneak-peek-at-this-years-agenda/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)，或者[登记获取主题演讲直播权限](/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)。更多信息见 [ObservabilityCON 2023 官方页面](/about/events/observabilitycon/2023/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)。
+想听更多 Grafana 社区的成功故事，请于 11 月 14–15 日来伦敦现场参加 ObservabilityCON 2023。[报名参加](https://grafana.com/about/events/observabilitycon/2023/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text#register)，抢先看[今年议程](https://grafana.com/blog/2023/09/20/observabilitycon-2023-a-sneak-peek-at-this-years-agenda/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)，或者[登记获取主题演讲直播权限](https://grafana.com/about/events/observabilitycon/2023/keynote/?pg=blog&plcmt=body-txt)。更多信息见 [ObservabilityCON 2023 官方页面](https://grafana.com/about/events/observabilitycon/2023/?pg=celebrating-grafana-10-top-10-oh-my-grafana-dashboard-moments-of-the-decade&plcmt=in-text)。
 
 > 💡 **译注**：Grafana 的十周年起点是 2013 年 12 月 Torkel Odegaard 的首次代码提交。Grafana 10（2023 年 6 月发布）是这一系列的重要里程碑版本，带来了 Scenes、Canvas 面板、公共看板等能力；文中提到的「Grafana 10 十周年」与「GrafanaCON 2023」是同一轮庆祝活动。
 

@@ -50,8 +50,7 @@ CVSS：7.3
 
 下图示意三条 CVE 共用的攻击路径：
 
-{{< figure src="/images/posts/cncf/1360-runc-container-breakout-vulnerabilities-a-technical-overview/01-attack-path.svg"
-    caption="攻击者先拿到自定义挂载配置，再在容器内把遮蔽目标替换为符号链接，runc 在宿主侧解析该链接并 bind-mount，最终把写权限落到 procfs 上。" >}}
+![攻击者先拿到自定义挂载配置，再在容器内把遮蔽目标替换为符号链接，runc 在宿主侧解析该链接并 bind-mount，最终把写权限落到 procfs 上。](/images/posts/cncf/1360-runc-container-breakout-vulnerabilities-a-technical-overview/01-attack-path.svg)
 
 ### 利用场景与威胁模型
 
@@ -65,8 +64,7 @@ CVSS：7.3
 
 下图示意影响面是如何逐级放大的：
 
-{{< figure src="/images/posts/cncf/1360-runc-container-breakout-vulnerabilities-a-technical-overview/02-blast-radius.svg"
-    caption="同一个逃逸能力在裸机上只丢一台主机，在 Kubernetes 里则经由节点 kubelet 扩成集群级风险。" >}}
+![同一个逃逸能力在裸机上只丢一台主机，在 Kubernetes 里则经由节点 kubelet 扩成集群级风险。](/images/posts/cncf/1360-runc-container-breakout-vulnerabilities-a-technical-overview/02-blast-radius.svg)
 
 ### 受影响版本与补丁
 

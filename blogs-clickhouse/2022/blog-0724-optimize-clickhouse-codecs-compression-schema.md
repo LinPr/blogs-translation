@@ -657,7 +657,7 @@ WHERE table = 'noaa_codec_optimal'
 
 从最初未优化的 schema 出发，我们通过类型优化把未压缩体积从 135GB 降到约 36GB，又通过 codec 把压缩体积从 4GB 降到 1.4GB。
 
-{{< figure src="/images/posts/clickhouse/blog-0724-optimize-clickhouse-codecs-compression-schema/01-flow.svg" caption="四版 schema 的演进：先按取值范围收紧整数类型，再改编码表示（Enum8 / LowCardinality / Point 拆成两个 Float32），最后叠加列级 codec，未压缩体积降到约三分之一、压缩体积降到约三分之一。" >}}
+![四版 schema 的演进：先按取值范围收紧整数类型，再改编码表示（Enum8 / LowCardinality / Point 拆成两个 Float32），最后叠加列级 codec，未压缩体积降到约三分之一、压缩体积降到约三分之一。](/images/posts/clickhouse/blog-0724-optimize-clickhouse-codecs-compression-schema/01-flow.svg)
 
 在托管 play.clickhouse.com 的大规格实例上，我们不指望查询性能有多大变化——即便是原来 4GB 的压缩体积也能放进本地文件系统缓存。反过来说，这个存储优化后的 schema 对我们的测试查询性能也没有负面影响（实际上还需要测更多查询）：
 

@@ -9,7 +9,7 @@
 ## 核心要点
 
 - Grafana 的 annotation 能把「某个时间点发生了什么事」叠在指标或日志曲线上，是排查「指标为什么变了」最快的手段。
-- Grafana 提供[创建/管理 annotation 的 HTTP API](/docs/grafana/latest/http_api/annotations/)，任何会改变系统状态的动作（部署、配置变更、营销活动）都应该调它打点。
+- Grafana 提供[创建/管理 annotation 的 HTTP API](https://grafana.com/docs/grafana/latest/http_api/annotations/)，任何会改变系统状态的动作（部署、配置变更、营销活动）都应该调它打点。
 - 自动化覆盖不到的手工操作，用 [`memo`](https://github.com/grafana/memo) 补齐：在 Slack 消息前加一个 `memo` 前缀，Slackbot 就会把它变成一条 annotation。
 - memo 支持 shell 与 Slack 两个入口，并自动打标签：shell 下带用户名与主机名，Slack 下带作者与频道名，因此可以按服务/频道过滤。
 - 标签可以自定义，配合「一个服务一个 Slack 频道」的组织方式，就能在面板里只看自己关心的那部分事件。
@@ -24,13 +24,13 @@
 
 这些年里，我熟悉了它的一些怪癖，也熟悉了它的很多功能，其中有些相当冷门。
 
-我最喜欢、但很少人知道的功能之一就是 [annotation](/docs/grafana/latest/reference/annotations/)。把时间点上的文本事件和时间区间拉进来、叠在指标或日志数据之上，是关联不同信息片段的绝佳方式：把营销活动叠在页面浏览量上，把配置部署叠在服务延迟曲线上，诸如此类。
+我最喜欢、但很少人知道的功能之一就是 [annotation](https://grafana.com/docs/grafana/latest/reference/annotations/)。把时间点上的文本事件和时间区间拉进来、叠在指标或日志数据之上，是关联不同信息片段的绝佳方式：把营销活动叠在页面浏览量上，把配置部署叠在服务延迟曲线上，诸如此类。
 
 由此获得新洞察、把模式变化归因到具体事件，可能性相当明显。
 
-Grafana 有一套很好用的 [API 来创建和管理 annotation](/docs/grafana/latest/http_api/annotations/)。因此我建议所有做部署系统、配置管理系统、营销自动化的人——以及*任何可能让某些图表变得诡异的东西*——都用这套 API 创建 annotation 来点缀你的图表。它在跨领域场景尤其好用，因为你可以给 annotation 打标签来分类，然后按具体用途只显示相关的那部分。
+Grafana 有一套很好用的 [API 来创建和管理 annotation](https://grafana.com/docs/grafana/latest/http_api/annotations/)。因此我建议所有做部署系统、配置管理系统、营销自动化的人——以及*任何可能让某些图表变得诡异的东西*——都用这套 API 创建 annotation 来点缀你的图表。它在跨领域场景尤其好用，因为你可以给 annotation 打标签来分类，然后按具体用途只显示相关的那部分。
 
-我的同事 Joe 已经分享过[我们如何用 Loki 和 kubernetes-diff-logger 把事件（特别是 Kubernetes deployment）展示成 annotation](/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/)。但世界并不完美，我们并没有 100% 的自动化。有时候我们做了一个改动、触发了某个事件，却没有对应的自动化，而我们又想手工补一条 annotation。
+我的同事 Joe 已经分享过[我们如何用 Loki 和 kubernetes-diff-logger 把事件（特别是 Kubernetes deployment）展示成 annotation](https://grafana.com/blog/2019/12/09/how-to-do-automatic-annotations-with-grafana-and-loki/)。但世界并不完美，我们并没有 100% 的自动化。有时候我们做了一个改动、触发了某个事件，却没有对应的自动化，而我们又想手工补一条 annotation。
 
 这种场景下，我们需要**一种尽可能无摩擦的方式，把带分类的 annotation 加进 Grafana**。
 
@@ -52,7 +52,7 @@ memo 只做一件事，并且把它做好：就在你所在的地方，把你的
 
 如果发生了什么事、而你想告诉同事，只要在句子前面加个 “memo”。Slackbot 会捡起这条消息，把它变成一条 Grafana annotation。
 
-{{< figure src="/images/posts/grafana/347-pro-tip-instantly-turn-slack-messages-into-grafana-annotations-with-the-memo-tool/01-memo-flow.svg" caption="memo 的链路：聊天窗口里的一句「memo ……」经 Slackbot 出手，调用 Grafana annotations API 落成一条带标签的事件，在面板上表现为一条可悬停的竖线。" >}}
+![memo 的链路：聊天窗口里的一句「memo ……」经 Slackbot 出手，调用 Grafana annotations API 落成一条带标签的事件，在面板上表现为一条可悬停的竖线。](/images/posts/grafana/347-pro-tip-instantly-turn-slack-messages-into-grafana-annotations-with-the-memo-tool/01-memo-flow.svg)
 
 就这样。很想听听你的想法！
 

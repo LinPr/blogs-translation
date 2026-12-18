@@ -21,7 +21,7 @@
 
 ---
 
-出色的 UX 对应用成败至关重要，这意味着准确高效的[负载测试](/load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)比以往更重要。你需要一个强大的方案，不仅能处理负载测试的基本事项，还能应对复杂用户场景与持续性能测试。
+出色的 UX 对应用成败至关重要，这意味着准确高效的[负载测试](https://grafana.com/load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)比以往更重要。你需要一个强大的方案，不仅能处理负载测试的基本事项，还能应对复杂用户场景与持续性能测试。
 
 如果你想开始做负载测试，你会先评估所有落地方案：
 
@@ -30,7 +30,7 @@
 - 软件即服务（SaaS）
 - OSS 与 SaaS 混合
 
-许多[负载测试工具](/load-testing/load-testing-tools/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)（例如 [Grafana k6](https://github.com/grafana/k6)）都是开源的，并提供把测试结果存到多种后端的选择 —— 这也是许多软件团队开始自建负载测试方案的原因。
+许多[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)（例如 [Grafana k6](https://github.com/grafana/k6)）都是开源的，并提供把测试结果存到多种后端的选择 —— 这也是许多软件团队开始自建负载测试方案的原因。
 
 搭一个基础的负载测试方案很容易，但要开发一套可扩展、可持续做性能测试的方案就难得多。
 
@@ -86,7 +86,7 @@
 
 ### 横向扩展你的负载测试
 
-你可以用单台机器跑大型负载测试，方式是细调其配置或增加机器资源：CPU、内存或网络 —— 也就是纵向扩展（vertical scaling）。然而，取决于[负载测试的类型](/load-testing/types-of-load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)，单台机器可能达不到测试的吞吐量目标；或者它自己过载了，导致测试结果失真、看起来不准确。
+你可以用单台机器跑大型负载测试，方式是细调其配置或增加机器资源：CPU、内存或网络 —— 也就是纵向扩展（vertical scaling）。然而，取决于[负载测试的类型](https://grafana.com/load-testing/types-of-load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)，单台机器可能达不到测试的吞吐量目标；或者它自己过载了，导致测试结果失真、看起来不准确。
 
 解决方案是横向扩展负载测试，把测试执行分布到多台机器 —— 即多个负载生成器。这与从多个地理位置同时运行测试是同一策略。来自不同或相同位置的多台机器会被同步以放大负载测试。
 
@@ -122,7 +122,7 @@
 
 ### 让你的负载测试方案可靠
 
-可靠性与合规也是负载测试方案需要考虑的方面。取决于你需要做的[负载测试类型](/load-testing/types-of-load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)或公司要求，你可能需要企业级方案来提供：
+可靠性与合规也是负载测试方案需要考虑的方面。取决于你需要做的[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text)或公司要求，你可能需要企业级方案来提供：
 
 - 99.9% 可用性
 - 毫秒级的快速响应时间
@@ -178,7 +178,7 @@
 
 ## 用 Grafana Cloud k6 超越基础负载测试
 
-在 Grafana Labs，我们为开发者提供[开源负载测试工具](https://github.com/grafana/k6)，也以 [Grafana Cloud k6](/products/cloud/k6/?src=k6io&pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text) 的形式提供企业级性能测试方案。
+在 Grafana Labs，我们为开发者提供[开源负载测试工具](https://github.com/grafana/k6)，也以 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?src=k6io&pg=load-testing-tools-open-source-considerations-for-homegrown-solutions&plcmt=in-text) 的形式提供企业级性能测试方案。
 
 Grafana Cloud k6 融合了业界最佳实践，让你轻松上手负载与性能测试 —— 同时使用你已经熟悉并喜爱的 Grafana dashboard 与工作流。我们这套易用的托管方案可以加进你现有的 Grafana Cloud stack，加速并自动化测试流程，让你少花时间管理测试基础设施，多花时间构建可靠应用。
 
@@ -192,7 +192,7 @@ Grafana Cloud k6 提供：
 
 > 💡 **译注**：TCO（总拥有成本）在这里容易被简化成「服务器多少钱」，但文中列的清单点出了真正的成本大头 —— 业务中断与生产力损失、专业知识与支持。开源工具本身免费，可一旦要满足 99.9% 可用性、审计、加密策略、N+1 冗余，这些「非功能需求」往往比功能开发更耗人力。判断自建还是 SaaS，本质上是在算「这些非功能需求我要不要自己养一支团队」。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

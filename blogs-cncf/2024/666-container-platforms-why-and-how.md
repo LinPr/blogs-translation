@@ -47,8 +47,7 @@ VM 是一种共享底层硬件（图中标注为「infrastructure」）的方式
 
 下图把两种模型的分层差异放在一起对照——容器省掉的正是每个应用各带一份的那个 OS：
 
-{{< figure src="/images/posts/cncf/666-container-platforms-why-and-how/01-vm-vs-container.svg"
-    caption="VM 模型里 OS 数量等于应用数量，每个 guest OS 都要单独加固与升级；容器模型把这些收归到一个共享的 host OS。" >}}
+![VM 模型里 OS 数量等于应用数量，每个 guest OS 都要单独加固与升级；容器模型把这些收归到一个共享的 host OS。](/images/posts/cncf/666-container-platforms-why-and-how/01-vm-vs-container.svg)
 
 ## 用容器做软件部署
 

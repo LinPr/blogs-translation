@@ -20,26 +20,25 @@
 
 ---
 
-> **更新**：k6 Cloud 数据源插件已弃用。请改用 [Grafana Cloud k6](/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)，这是我们完全托管的性能测试方案，现已面向所有 Grafana Cloud 客户正式可用。更多产品信息可以查阅[文档](/docs/grafana-cloud/k6?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)与[网站](/products/cloud/k6/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)。
+> **更新**：k6 Cloud 数据源插件已弃用。请改用 [Grafana Cloud k6](https://grafana.com/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)，这是我们完全托管的性能测试方案，现已面向所有 Grafana Cloud 客户正式可用。更多产品信息可以查阅[文档](https://grafana.com/docs/grafana-cloud/k6?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)与[网站](https://grafana.com/products/cloud/k6/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)。
 
 做性能测试时，一个常见难题是：很难把应用的指标与测试结果对应起来。把 QA 指标、基础设施指标和应用指标放在一起，工程团队才能更好地理解系统在测试期间的行为，从而发现并预防应用里的潜在问题。
 
-于是在去年，[k6 压测工具](https://k6.io/)背后的团队开始着手做一件事：在 [Grafana](/oss/?pg=blog&plcmt=in-text) 里查看云上测试结果。我们在 7 月发布了面向 Grafana 的 [k6 Cloud 数据源插件](/grafana/plugins/grafana-k6cloud-datasource/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)。
+于是在去年，[k6 压测工具](https://k6.io/)背后的团队开始着手做一件事：在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 里查看云上测试结果。我们在 7 月发布了面向 Grafana 的 [k6 Cloud 数据源插件](https://grafana.com/grafana/plugins/grafana-k6cloud-datasource/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)。
 
-差不多同一时间，[Grafana Labs 收购了 k6](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)（你好，Grafana k6！）。过去几个月里，k6 与 Grafana 两个团队一起，在既有能力上做增强，并为产品之间更深入的集成打地基。
+差不多同一时间，[Grafana Labs 收购了 k6](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)（你好，Grafana k6！）。过去几个月里，k6 与 Grafana 两个团队一起，在既有能力上做增强，并为产品之间更深入的集成打地基。
 
-新的 [k6 Cloud 应用插件](/grafana/plugins/grafana-k6-app/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)（目前为 beta）现在可以让你：
+新的 [k6 Cloud 应用插件](https://grafana.com/grafana/plugins/grafana-k6-app/?pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)（目前为 beta）现在可以让你：
 
 - 管理并可视化云上测试，让测试在 Grafana 里触手可及
 - 把 k6 的可视化加进你已有的 Grafana 看板
 - 把测试指标与其他系统指标关联起来，定位根因
 
-{{< figure src="/images/posts/grafana/829-how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana/01-correlation-flow.svg"
-    caption="关联的机制：k6 Cloud 应用插件用 API token 从 k6 Cloud 拉取测试结果面板，再把这些面板原样粘进 Grafana 看板，与同时间窗口内的 CPU、内存、错误率指标落在同一根时间轴上。" >}}
+![关联的机制：k6 Cloud 应用插件用 API token 从 k6 Cloud 拉取测试结果面板，再把这些面板原样粘进 Grafana 看板，与同时间窗口内的 CPU、内存、错误率指标落在同一根时间轴上。](/images/posts/grafana/829-how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana/01-correlation-flow.svg)
 
 ## 安装 k6 Cloud 应用
 
-在 Grafana Cloud 上安装，只需在 [k6 Cloud 应用的安装页面](/grafana/plugins/grafana-k6-app/?tab=installation&pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)点击「Install plugin」按钮，插件就会自动加到你的 Grafana 实例里。本地部署的 Grafana 实例，按 [grafana-cli 的说明](/grafana/plugins/grafana-k6-app/?tab=installation&pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)操作即可。
+在 Grafana Cloud 上安装，只需在 [k6 Cloud 应用的安装页面](https://grafana.com/grafana/plugins/grafana-k6-app/?tab=installation&pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)点击「Install plugin」按钮，插件就会自动加到你的 Grafana 实例里。本地部署的 Grafana 实例，按 [grafana-cli 的说明](https://grafana.com/grafana/plugins/grafana-k6-app/?tab=installation&pg=how-the-new-k6-cloud-app-plugin-makes-it-easy-to-correlate-qa-data-and-system-metrics-in-grafana&plcmt=in-text)操作即可。
 
 安装完成后，登录 Grafana 实例，确认侧边栏菜单里出现了 k6 图标。
 
@@ -81,7 +80,7 @@ k6 Cloud 应用让「把测试结果里的相关指标加进 Grafana 看板」�
 
 如果你是 k6 Cloud 用户，我们建议你开始使用并熟悉 Grafana 里的 k6 Cloud 应用，因为我们会持续对它做增强。不管你怎么给应用做插桩、把指标存在哪里，Grafana 都能帮你把所有数据可视化出来。
 
-*如果你既没用 Grafana Cloud 也没用 k6 Cloud，两个服务都有免费套餐！现在就注册，了解更多关于* *[k6 Cloud](https://app.k6.io/account/register)* *或* *[Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *的信息。*
+*如果你既没用 Grafana Cloud 也没用 k6 Cloud，两个服务都有免费套餐！现在就注册，了解更多关于* *[k6 Cloud](https://app.k6.io/account/register)* *或* *[Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *的信息。*
 
 ---
 

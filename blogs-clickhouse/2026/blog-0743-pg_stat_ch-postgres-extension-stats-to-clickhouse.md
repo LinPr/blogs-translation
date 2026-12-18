@@ -36,7 +36,7 @@
 
 ClickHouse 这个我们最广为人知的分析型数据库，自带一系列内部系统表，收集服务器内发生的一切。它本身就是为分析而建，所以你可以直接在 ClickHouse 里分析自己的 ClickHouse 使用情况。ClickHouse Cloud 的托管服务依赖这套机制，我们的客户也一样。
 
-Postgres 开箱没有这种程度的自省能力，也不是为分析而建的。所以我们想要一种方式，既能拿到关于 Postgres 内部发生了什么、同等细节的数据，又能有同等水平的分析能力去处理它。[下面有例子，展示用 pg_stat_ch 能拿到什么样的洞察](/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#what-you-can-actually-do-with-raw-events)。
+Postgres 开箱没有这种程度的自省能力，也不是为分析而建的。所以我们想要一种方式，既能拿到关于 Postgres 内部发生了什么、同等细节的数据，又能有同等水平的分析能力去处理它。[下面有例子，展示用 pg_stat_ch 能拿到什么样的洞察](https://clickhouse.com/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#what-you-can-actually-do-with-raw-events)。
 
 我们经常使用 [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html)、[pg_stat_monitor](https://github.com/percona/pg_stat_monitor) 和 [pg_tracing](https://github.com/DataDog/pg_tracing) 这类扩展，它们覆盖了问题的一部分，但我们有三个它们没有覆盖的核心目标：
 
@@ -73,8 +73,7 @@ PostgreSQL 每执行一条语句——无论是 SELECT、INSERT、DDL，还是�
 
 这里最关键的一点是：**所有聚合都发生在 ClickHouse，不在 PostgreSQL。** Postgres 采集事件并推出去，ClickHouse 负责压缩、存储并回答分析查询。
 
-{{< figure src="/images/posts/clickhouse/blog-0743-pg_stat_ch-postgres-extension-stats-to-clickhouse/01-flow.svg"
-    caption="pg_stat_ch 的数据通路：Postgres 侧只做定长事件采集与环形缓冲区 memcpy，后台 worker 每秒批量出队、以列式块 + LZ4 送入 ClickHouse，再由四个物化视图增量预聚合。" >}}
+![pg_stat_ch 的数据通路：Postgres 侧只做定长事件采集与环形缓冲区 memcpy，后台 worker 每秒批量出队、以列式块 + LZ4 送入 ClickHouse，再由四个物化视图增量预聚合。](/images/posts/clickhouse/blog-0743-pg_stat_ch-postgres-extension-stats-to-clickhouse/01-flow.svg)
 
 ## 工程决策
 
@@ -82,7 +81,7 @@ PostgreSQL 每执行一条语句——无论是 SELECT、INSERT、DDL，还是�
 
 事件数据我们有两个选项：变长（按查询文本大小逐事件分配，就像 pg_stat_monitor 用 [PostgreSQL 的 DSA 分配器](https://tselai.com/pg-dsm-registry-allocations)那样），或者定长。
 
-我们选了定长。memcpy 本身很快，真正的成本在于 LWLock 获取、名字解析（`get_database_name`、`GetUserNameFromId`、`GetClientAddress`），以及取 CPU 计时用的 `getrusage()`。[测得的开销见下文。](/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#overhead-on-postgresql)
+我们选了定长。memcpy 本身很快，真正的成本在于 LWLock 获取、名字解析（`get_database_name`、`GetUserNameFromId`、`GetClientAddress`），以及取 CPU 计时用的 `getrusage()`。[测得的开销见下文。](https://clickhouse.com/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#overhead-on-postgresql)
 
 定长更大的优势是内存占用可预测，启动时就能算清楚：
 
@@ -135,8 +134,7 @@ total memory   = 65,536 × 4.6 KB = 294.4 MB
 
 各区块之间用 `PG_CACHE_LINE_SIZE` 填充，这是最关键的细节。如果没有这段填充，后台 worker 每次更新 `tail` 都会让每个生产者 CPU 核上包含 `head` 的那条缓存行失效。这就是**伪共享（false sharing）**——在多路系统上，一次访问可能付出 50–100ns。分隔之后，生产者核与消费者核各自操作独立的缓存行，互不干扰。
 
-{{< figure src="/images/posts/clickhouse/blog-0743-pg_stat_ch-postgres-extension-stats-to-clickhouse/02-layers.svg"
-    caption="环形缓冲区按访问模式切段：很少变化的头部、生产者热点区、消费者热点区、统计区，段间填充到缓存行边界，避免生产者的每次写入都让消费者的缓存行失效。" >}}
+![环形缓冲区按访问模式切段：很少变化的头部、生产者热点区、消费者热点区、统计区，段间填充到缓存行边界，避免生产者的每次写入都让消费者的缓存行失效。](/images/posts/clickhouse/blog-0743-pg_stat_ch-postgres-extension-stats-to-clickhouse/02-layers.svg)
 
 容量永远是 2 的幂（1,024 到 65,536），所以槽位寻址用位掩码（`index & (capacity - 1)`）而不是取模。热路径上少一条除法指令。
 
@@ -238,7 +236,7 @@ TOTAL pg_stat_ch CPU overhead          ~2.0%
 
 所以 pg_stat_ch 实测的 CPU 开销约为 2%。基准里看到的约 11% TPS/延迟开销，来自入队锁上的竞争放大。这个 pgbench TPC-B 场景是亚毫秒级的超短事务、高并发，因此哪怕一小段串行化也可能折算成明显的 TPS 下降。
 
-在[非阻塞尝试 + 本地批处理](/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#decision-4-minimize-lock-contention)这次改动之前，pg_stat_ch 对每条查询都要获取入队 LWLock。在这个负载下那把锁成了热点，TPS 下降约 24%。非阻塞尝试 + 本地批处理把它降到约 11%：backend 现在先尝试非阻塞入队，如果锁有竞争就把事件缓冲在本地、每个事务刷一次。TPC-B 每个事务约 5 条查询，这把锁获取次数从约 15 万次/秒降到约 3 万次/秒（5 倍），显著减少了竞争。
+在[非阻塞尝试 + 本地批处理](https://clickhouse.com/blog/pg_stat_ch-postgres-extension-stats-to-clickhouse#decision-4-minimize-lock-contention)这次改动之前，pg_stat_ch 对每条查询都要获取入队 LWLock。在这个负载下那把锁成了热点，TPS 下降约 24%。非阻塞尝试 + 本地批处理把它降到约 11%：backend 现在先尝试非阻塞入队，如果锁有竞争就把事件缓冲在本地、每个事务刷一次。TPC-B 每个事务约 5 条查询，这把锁获取次数从约 15 万次/秒降到约 3 万次/秒（5 倍），显著减少了竞争。
 
 这也解释了约 2% 的 CPU 开销与约 11% 的 TPS 开销之间看似矛盾的现象。2% 是花在 pg_stat_ch 代码本身的时间（构造事件、入队快路径、批量刷写），不含锁竞争的连带效应。剩下的差额是围绕共享入队路径的锁竞争与调度效应损失的时间，它表现为吞吐下降，而不是扩展里花掉的 CPU 时间。
 

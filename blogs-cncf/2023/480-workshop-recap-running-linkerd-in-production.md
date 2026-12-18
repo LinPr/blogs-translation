@@ -50,8 +50,7 @@ Demo 环境通常跑在本地集群里，很少长期存活。它们往往并不
 
 下图是这几项在生产环境里各自对应的边界：
 
-{{< figure src="/images/posts/cncf/480-workshop-recap-running-linkerd-in-production/01-production-topology.svg"
-    caption="Linkerd 生产部署的关键边界：证书的私钥不进集群、控制面副本跨 3 个节点、指标必须送出集群；数据面 proxy 由 init container 注入。" >}}
+![Linkerd 生产部署的关键边界：证书的私钥不进集群、控制面副本跨 3 个节点、指标必须送出集群；数据面 proxy 由 init container 注入。](/images/posts/cncf/480-workshop-recap-running-linkerd-in-production/01-production-topology.svg)
 
 ### 1. 认真考虑证书与 CNI
 
@@ -116,8 +115,7 @@ Linkerd 的升级通常很直接，但**永远要读 release notes**，并且永
 
 这里的顺序很重要：先动控制面总是受支持的，因为数据面被设计成能容忍临时的版本偏斜——但升级时**不要跳过大版本**。从 2.10.2 到 2.11.1 再到 2.12.3 没问题；直接从 2.10.2 到 2.12.3 则不受支持。
 
-{{< figure src="/images/posts/cncf/480-workshop-recap-running-linkerd-in-production/02-upgrade-order.svg"
-    caption="升级顺序：先 helm upgrade 控制面，再滚动重启工作负载让数据面换上新 proxy；跨度只允许逐个大版本来。" >}}
+![升级顺序：先 helm upgrade 控制面，再滚动重启工作负载让数据面换上新 proxy；跨度只允许逐个大版本来。](/images/posts/cncf/480-workshop-recap-running-linkerd-in-production/02-upgrade-order.svg)
 
 还值得一提的是一对 Helm 参数：`reuse-values` 和 `reset-values`。基本上，`reuse-values` 让 Helm 沿用上一次安装时的 values，而 `reset-values` 让 Helm 使用新 chart 里的 values。（命令行上的覆盖在任何情况下都生效。）
 

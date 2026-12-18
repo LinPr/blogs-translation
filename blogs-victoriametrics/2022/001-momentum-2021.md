@@ -33,7 +33,7 @@
 - 80 万+ GitHub Downloads
 - VictoriaMetrics 时间序列数据库获 5K+ GitHub Stars
 - [VictoriaMetrics 整体](https://coderstats.net/github/#victoriametrics)获 7K+ GitHub Stars
-- 新增[客户与用户案例](/case-studies/)，包括 Grammarly、DFKI、GrooveX、WiX、CERN 等
+- 新增[客户与用户案例](https://victoriametrics.com/case-studies/)，包括 Grammarly、DFKI、GrooveX、WiX、CERN 等
 - 上线新版 [victoriametrics.com](/)
 
 2021 年对 VictoriaMetrics 来说是丰收的一年：3600 万+ 下载量、20+ 次发布、数千名新用户与新客户。在社区的支持下，我们计划在 2022 年进一步加速这一势头。
@@ -44,7 +44,7 @@ VictoriaMetrics 是高性能的开源时间序列数据库与监控方案，快�
 
 我们很高兴看到产品被广泛采用，也看到围绕它自发组织起来的活跃用户社区。
 
-我们是一家自筹资金的初创公司，通过为 VictoriaMetrics 及其[企业版](/products/enterprise/)提供[服务](/support/)实现盈利。团队专注于解决客户与社区用户的需求，同时持续打磨和增强软件。
+我们是一家自筹资金的初创公司，通过为 VictoriaMetrics 及其[企业版](https://victoriametrics.com/products/enterprise/)提供[服务](https://victoriametrics.com/support/)实现盈利。团队专注于解决客户与社区用户的需求，同时持续打磨和增强软件。
 
 我们的发布周期很短且高产，可在 GitHub 页面关注：<https://github.com/VictoriaMetrics>
 
@@ -82,7 +82,7 @@ VictoriaMetrics 是高性能的开源时间序列数据库与监控方案，快�
 
   - 支持从 Kafka 读取（consumer）与写入（producer），让用户能够构建跨多个区域的高可靠数据管道。
 
-完整细节请阅读 Aliaksandr Valialkin 的 [2021 VictoriaMetrics 特性汇总](/blog/features-roundup-2021/)！
+完整细节请阅读 Aliaksandr Valialkin 的 [2021 VictoriaMetrics 特性汇总](https://victoriametrics.com/blog/features-roundup-2021/)！
 
 下图示意 2021 年新增能力在 VictoriaMetrics 体系中的位置：
 
@@ -137,7 +137,7 @@ VictoriaMetrics 是高性能的开源时间序列数据库与监控方案，快�
 
 VictoriaMetrics 全体成员祝你新年快乐！让我们继续改进与创新！
 
-PS：如果你有兴趣进一步了解企业版特性或获得更个性化的支持，[请点此](/products/)。
+PS：如果你有兴趣进一步了解企业版特性或获得更个性化的支持，[请点此](https://victoriametrics.com/products/)。
 
 ---
 

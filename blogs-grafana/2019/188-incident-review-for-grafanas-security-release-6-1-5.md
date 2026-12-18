@@ -19,7 +19,7 @@
 
 ---
 
-上个月，[我们发布了 Grafana 6.1.5](/blog/2019/04/29/grafana-5.4.4-and-6.1.6-released-with-important-security-fix/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text)，其中包含一个重要的安全修复。我们想和你分享这背后的来龙去脉。
+上个月，[我们发布了 Grafana 6.1.5](https://grafana.com/blog/2019/04/29/grafana-5.4.4-and-6.1.6-released-with-important-security-fix/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text)，其中包含一个重要的安全修复。我们想和你分享这背后的来龙去脉。
 
 人人都会犯错，而这一次的错误出在我身上。
 
@@ -33,11 +33,11 @@
 
 ### 报告安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text)，了解如何提交安全报告。
 
 ### 安全公告
 
-我们在社区站点维护了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 的分类，任何包含安全修复的补丁都会在此发布摘要、修复方式和缓解细节。如果你有 [grafana.com](/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 跟踪更新。
+我们在社区站点维护了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 的分类，任何包含安全修复的补丁都会在此发布摘要、修复方式和缓解细节。如果你有 [grafana.com](https://grafana.com/?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 账号并登录社区站点，也可以订阅该分类的邮件更新，或通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=incident-review-for-grafanas-security-release-6-1-5&plcmt=in-text) 跟踪更新。
 
 ## 总结
 

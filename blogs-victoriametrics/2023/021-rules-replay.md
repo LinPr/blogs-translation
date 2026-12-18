@@ -85,7 +85,7 @@ groups:
 
 作为数据源与结果持久化的目标，我使用本地安装的[单机版 VictoriaMetrics](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/)。`replay` 模式的过程如下：
 
-[](/blog/rules-replay/replay-progress.gif)vmalert 的 replay 模式运行中。
+[](https://victoriametrics.com/blog/rules-replay/replay-progress.gif)vmalert 的 replay 模式运行中。
 
 在 replay 模式下，规则组以及组内的规则会一个接一个地串行执行。这对 `rules chaining`（规则链式依赖）尤其重要——即某条规则依赖前一条规则结果的做法，就像我们上面生成的 SLI 规则那样。
 
@@ -93,11 +93,11 @@ groups:
 
 replay 完成后，我们应该能看到 recording rules 已回填、并且在整个时间范围内都可查询：
 
-[](/blog/rules-replay/rules-backfilled.webp)来自 [slok/sloth](https://sloth.dev/introduction/dashboards/) 的 SLO/SLI 指标 Grafana 仪表盘截图。
+[](https://victoriametrics.com/blog/rules-replay/rules-backfilled.webp)来自 [slok/sloth](https://sloth.dev/introduction/dashboards/) 的 SLO/SLI 指标 Grafana 仪表盘截图。
 
 如果我们放大对比所生成的 recording rule 与用于生成它的实际查询，会看到它们如何吻合：
 
-[](/blog/rules-replay/rules_match.gif)在 vmui 中对比 recording rule 结果与实际查询。
+[](https://victoriametrics.com/blog/rules-replay/rules_match.gif)在 vmui 中对比 recording rule 结果与实际查询。
 
 下图示意 replay 模式的时间轴与规则链式求值：
 
@@ -140,7 +140,7 @@ replay 完成后，我们应该能看到 recording rules 已回填、并且在�
 
 `replay` 模式另一个很棒的地方是它支持对 alerting rules 做追溯式求值。实际上，这个模式最初就是[为了支持对过去时段求值告警](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/836)而为卫星运营方引入的。所以在「重放」SLO 规则后，我们应该能看到过去是否触发过任何告警：
 
-[](/blog/rules-replay/replay_alerts.webp)`replay` 之后触发过的 alerting rule 的 vmui 截图。
+[](https://victoriametrics.com/blog/rules-replay/replay_alerts.webp)`replay` 之后触发过的 alerting rule 的 vmui 截图。
 
 从截图可以清楚看到告警确实触发过，且其状态与错误率尖峰相关。
 

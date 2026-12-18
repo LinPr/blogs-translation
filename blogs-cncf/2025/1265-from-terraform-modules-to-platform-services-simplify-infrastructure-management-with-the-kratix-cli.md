@@ -59,7 +59,7 @@ Kratix 提供了 Promise 这一概念。Promise 就是「你想在平台上提�
 
 下图示意这条链路上的分工：
 
-{{< figure src="/images/posts/cncf/1265-from-terraform-modules-to-platform-services-simplify-infrastructure-management-with-the-kratix-cli/01-promise-flow.svg" caption="开发者只面对 Kubernetes API 或 Backstage 表单；Promise 承担 API 契约，Workflow 负责把请求翻译成 Terraform 代码并协调落地，原来的 Terraform 模块本身不需要改写。" >}}
+![开发者只面对 Kubernetes API 或 Backstage 表单；Promise 承担 API 契约，Workflow 负责把请求翻译成 Terraform 代码并协调落地，原来的 Terraform 模块本身不需要改写。](/images/posts/cncf/1265-from-terraform-modules-to-platform-services-simplify-infrastructure-management-with-the-kratix-cli/01-promise-flow.svg)
 
 ### 给开发者一个无缝的自助体验
 

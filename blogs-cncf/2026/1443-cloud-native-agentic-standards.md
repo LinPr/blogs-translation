@@ -320,8 +320,7 @@ AI Agent 的身份管理必须超越简单延用用户的身份。在零信任�
 
 当 Agent 执行超出用户权限的动作时（例如访问跨部门数据或敏感信息），应使用 Agent 专属身份。如果 Agent 能做自主决策（发起工作流、调用 API、下单等），或能与其他 Agent 交互并触发下游流程，也同样需要。
 
-{{< figure src="/images/posts/cncf/1443-cloud-native-agentic-standards/01-agent-identity.svg"
-    caption="两种身份模型的判据：绑定用户会话的短任务可以沿用用户身份；越过权限边界、自主决策或跨会话存活的 Agent 必须拥有独立的工作负载身份。" >}}
+![两种身份模型的判据：绑定用户会话的短任务可以沿用用户身份；越过权限边界、自主决策或跨会话存活的 Agent 必须拥有独立的工作负载身份。](/images/posts/cncf/1443-cloud-native-agentic-standards/01-agent-identity.svg)
 
 通过清晰区分用户身份与 Agent 身份，并强制执行认证、授权与信任边界，系统可以降低 Agent 权限过大的风险，防止横向移动，并更好地支撑审计与策略执行。
 

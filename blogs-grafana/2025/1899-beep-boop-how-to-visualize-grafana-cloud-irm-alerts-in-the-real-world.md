@@ -55,7 +55,7 @@
 
 ### 获取 API key
 
-在你的 Grafana 仪表盘中，进入 **Administration** -> **Users and Access** -> **Service Accounts**，为你的监控进程[创建一个 API key](/docs/grafana/latest/developer-resources/api-reference/http-api/serviceaccount/?pg=beep-boop-how-to-visualize-grafana-cloud-irm-alerts-in-the-real-world&plcmt=in-text#create-service-account)。你要授予该账号 "Alerting: Full read-only access" 权限。
+在你的 Grafana 仪表盘中，进入 **Administration** -> **Users and Access** -> **Service Accounts**，为你的监控进程[创建一个 API key](https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/serviceaccount/?pg=beep-boop-how-to-visualize-grafana-cloud-irm-alerts-in-the-real-world&plcmt=in-text#create-service-account)。你要授予该账号 "Alerting: Full read-only access" 权限。
 
 > 💡 **译注**：这里用 service account token 而不是个人 API key，是正确的做法——service account 权限可精确限定在 "Alerting: Full read-only access"，即使 token 泄露，也只能读取告警，无法修改规则或访问其他数据。轮询告警状态这类只读用途应始终使用最小权限的 service account。
 

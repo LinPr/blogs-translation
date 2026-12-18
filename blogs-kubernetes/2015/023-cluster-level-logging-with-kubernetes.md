@@ -239,7 +239,7 @@ spec:
 
 下图示意日志从容器输出到集群外存储的路径：
 
-{{< figure src="/images/posts/kubernetes/023-cluster-level-logging-with-kubernetes/01-flow.svg" caption="每个节点一个 fluentd Pod 通过 hostPath 读取本机所有容器的 Docker 日志文件，再转发到集群外后端；这也是后来 DaemonSet 日志采集的标准形态。" >}}
+![每个节点一个 fluentd Pod 通过 hostPath 读取本机所有容器的 Docker 日志文件，再转发到集群外后端；这也是后来 DaemonSet 日志采集的标准形态。](/images/posts/kubernetes/023-cluster-level-logging-with-kubernetes/01-flow.svg)
 
 > 💡 **译注**：为什么非得把 `/var/lib/docker/containers` 挂进容器？因为 Docker 默认把每个容器的 stdout/stderr 以 JSON 行格式写到宿主机上的这个目录，容器内部看不到宿主机的这个路径；而日志里含有容器 ID、时间戳等元数据，只有直接读原始文件才能拿到完整信息。后来 Kubernetes 把这套约定固化成 `/var/log/containers/*.log` 符号链接加 `/var/log/pods/` 目录，agent 只需要挂载 `/var/log` 一个目录——但「节点级 agent + hostPath」这个骨架从未改变。
 
@@ -293,8 +293,8 @@ $ cat 21\:00\:00\_21\:59\:59\_S0.json | jq '.structPayload.log'
 
 本文简要触及了在 Kubernetes 部署上支撑集群级日志收集的底层机制。这里的方案只适用于收集 Pod 容器中运行进程的标准输出和标准错误输出。要收集存放在文件里的其他日志，可以用 sidecar 容器把需要的文件收集起来，具体做法见这篇文档：[用 Fluentd 收集容器内的日志文件并发送到 Google Cloud Logging 服务](https://github.com/GoogleCloudPlatform/kubernetes/tree/master/contrib/logging/fluentd-sidecar-gcp)。
 
-- [←上一篇](/blog/2015/06/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/06/slides-cluster-management-with/)
+- [←上一篇](https://kubernetes.io/blog/2015/06/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/06/slides-cluster-management-with/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -93,8 +93,7 @@ KubeColor 能重排大多数 `kubectl` 命令的输出，加上颜色和层次�
 
 下图是 `kubecolor` 的处理链路：它并不改变 `kubectl` 的输出内容，只是在文本之上叠加一层「字段 → 颜色」的映射，因此换主题只是换映射表，与命令本身无关。
 
-{{< figure src="/images/posts/cncf/808-adding-color-blind-themes-to-kubecolor-to-make-kubernetes-more-inclusive/01-color-pipeline.svg"
-    caption="kubecolor 的着色链路：kubectl 的纯文本输出被识别成字段，主题把字段映射成 ANSI 转义序列，最终由终端渲染。色盲主题改的只是中间这张映射表。" >}}
+![kubecolor 的着色链路：kubectl 的纯文本输出被识别成字段，主题把字段映射成 ANSI 转义序列，最终由终端渲染。色盲主题改的只是中间这张映射表。](/images/posts/cncf/808-adding-color-blind-themes-to-kubecolor-to-make-kubernetes-more-inclusive/01-color-pipeline.svg)
 
 ## 如何构建主题
 

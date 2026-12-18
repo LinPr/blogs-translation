@@ -43,8 +43,7 @@ LLMOps，即大语言模型运维，是一套用于在整个生产生命周期�
 
 CNCF TAG App Delivery 的[平台白皮书](https://tag-app-delivery.cncf.io/whitepapers/platforms/)描述了类似的三层划分：产品在最上层，平台在中间（最薄的合理集成层），能力提供者在最下层。模型微调任务、向量数据库、prompt registry 和推理端点，在功能上只是又一种平台能力，需要和其他任何能力一样的 API、版本管理和清晰的所有权。
 
-{{< figure src="/images/posts/cncf/1574-llmops-and-platform-engineering-who-should-own-the-ai-pipeline/01-layer-cake.svg"
-    caption="把 LLM 流水线放进产品 / 平台 / 能力提供者三层之后，它与微服务、数据库拿到的是同一套自助接口；跳过平台层自己搭，就等于在分层之外再长出一套无人治理的结构。" >}}
+![把 LLM 流水线放进产品 / 平台 / 能力提供者三层之后，它与微服务、数据库拿到的是同一套自助接口；跳过平台层自己搭，就等于在分层之外再长出一套无人治理的结构。](/images/posts/cncf/1574-llmops-and-platform-engineering-who-should-own-the-ai-pipeline/01-layer-cake.svg)
 
 工具在 CNCF 生态里已经就位：[Backstage](https://backstage.io/) 在产品层暴露黄金路径，[Crossplane](https://www.crossplane.io/) 在最底层组合基础设施，而 [Kratix](https://kratix.io/)、[KusionStack](https://www.kusionstack.io/)、[KubeVela](https://kubevela.io/) 这类编排框架位于中间，让团队能把 LLM 流水线通过与其他一切相同的自助界面暴露出去。跳过这一步，DevOps 与 MLOps 的地盘之争就会在更高一层重演。
 

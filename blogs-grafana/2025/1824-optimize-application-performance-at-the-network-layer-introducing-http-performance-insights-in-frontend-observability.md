@@ -23,7 +23,7 @@
 
 你可以用 real user monitoring（RUM）判断*发生了什么*——看页面加载时间、错误数、用户会话等等。但当性能问题来袭时，你还需要知道*为什么*发生、以及*该把优化精力放哪里*。
 
-这正是 [HTTP Performance Insights](/whats-new/2025-07-21-http-performance-insights/?pg=blog&plcmt=body-txt) 的用武之地，它是 [Grafana Cloud Frontend Observability](/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 中的一个新功能。用 HTTP Performance Insights，你能超越基础指标，获得暴露可执行信号的聚合视图，从而在网络层快速定位并解决应用性能问题。
+这正是 [HTTP Performance Insights](https://grafana.com/whats-new/2025-07-21-http-performance-insights/?pg=blog&plcmt=body-txt) 的用武之地，它是 [Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt) 中的一个新功能。用 HTTP Performance Insights，你能超越基础指标，获得暴露可执行信号的聚合视图，从而在网络层快速定位并解决应用性能问题。
 
 下面我们会介绍 HTTP Performance Insights 的关键特性，并让你先看一眼我们正在 Frontend Observability 中构建的、更广泛的性能智能平台。
 
@@ -71,9 +71,9 @@ HTTP Performance Insights 是我们在 Grafana Cloud Frontend Observability 中�
 
 我们是带着用户需求来构建的——所以欢迎你的反馈！
 
-想了解更多关于 HTTP Performance Insights 的信息，请访问我们的[文档](/docs/grafana-cloud/monitor-applications/frontend-observability/http-insights/?pg=blog&plcmt=body-txt)。
+想了解更多关于 HTTP Performance Insights 的信息，请访问我们的[文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/http-insights/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

@@ -25,8 +25,8 @@
 
 v8.2.4 这个版本只包含一项安全修复：
 
-- 下载 [Grafana 8.2.4](/grafana/download/8.2.4?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)
-- 查看[发布说明](/docs/grafana/latest/release-notes/release-notes-8-2-4/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)
+- 下载 [Grafana 8.2.4](https://grafana.com/grafana/download/8.2.4?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)
+- 查看[发布说明](https://grafana.com/docs/grafana/latest/release-notes/release-notes-8-2-4/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)
 
 ## 越权访问（[CVE-2021-41244](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-41244)）
 
@@ -40,21 +40,21 @@ Grafana 8.0 至 8.2.3
 
 ### 解决方案与缓解措施
 
-所有介于 v8.0 到 v8.2.3 之间、启用了 fine-grained access control beta 且拥有多个组织的安装，都应尽快升级。如果无法升级，应[通过 feature flag](/docs/grafana/latest/enterprise/access-control/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text#enable-fine-grained-access-control/?pg=blog)关闭 fine-grained access control。
+所有介于 v8.0 到 v8.2.3 之间、启用了 fine-grained access control beta 且拥有多个组织的安装，都应尽快升级。如果无法升级，应[通过 feature flag](https://grafana.com/docs/grafana/latest/enterprise/access-control/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text#enable-fine-grained-access-control/?pg=blog)关闭 fine-grained access control。
 
-[Grafana Cloud](/cloud?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text) 实例不受该漏洞影响。
+[Grafana Cloud](https://grafana.com/cloud?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text) 实例不受该漏洞影响。
 
 > 💡 **译注**：这里的「organization」是 Grafana 的多租户隔离单位，而不是公司概念——一个 Grafana 实例里可以并存多个 organization，各自有独立的用户、仪表盘和数据源；同一个用户可以在多个 organization 里拥有不同角色。漏洞之所以严重，是因为 Organization Admin 本应只是单个 organization 内的最高权限，却被允许跨 organization 改角色，等于打穿了租户边界。也正因为依赖「多组织 + 细粒度权限」这两个前提，单组织或用老式角色模型的实例才不受影响。
 
 ## 报告安全问题
 
-如果你认为自己发现了安全漏洞，请访问我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请访问我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)，任何包含安全修复的补丁都会在那里发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)，任何包含安全修复的补丁都会在那里发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-8-2-4-released-with-security-fixes&plcmt=in-text)。
 
 ---
 

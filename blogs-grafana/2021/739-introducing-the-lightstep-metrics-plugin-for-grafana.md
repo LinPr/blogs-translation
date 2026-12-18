@@ -22,11 +22,11 @@
 
 *Chris Sackes 是 Lightstep 的软件工程师。他生为纽约人，热爱公共交通、建筑摄影和城市探险；过去五年一直在为各类应用打造令人愉悦的用户体验。*
 
-Lightstep 强大的指标上报与分析能力现在对 Grafana 用户开放了。借助新的 [Lightstep Metrics 插件](/grafana/plugins/lightstep-metrics-datasource/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)，你可以直接在 Grafana 实例里查看上报给 Lightstep 的指标数据。当你发现系统出现变化时，只需在图表上点击，就能跳转到 Lightstep 的 Change Intelligence 去查清是什么导致了这次变化。今天我们就来看看这个新工具是怎么做出来的。
+Lightstep 强大的指标上报与分析能力现在对 Grafana 用户开放了。借助新的 [Lightstep Metrics 插件](https://grafana.com/grafana/plugins/lightstep-metrics-datasource/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)，你可以直接在 Grafana 实例里查看上报给 Lightstep 的指标数据。当你发现系统出现变化时，只需在图表上点击，就能跳转到 Lightstep 的 Change Intelligence 去查清是什么导致了这次变化。今天我们就来看看这个新工具是怎么做出来的。
 
 ## 编写插件
 
-为了在 Grafana 里展示上报给 Lightstep 的指标数据，我们写了一个数据源插件。Grafana 数据源插件的工作方式是：先从外部数据源取回数据，再把数据转换成 Grafana 能理解的格式。Grafana 为开发这类插件提供了现成的资源，包括一份[教程](/tutorials/build-a-data-source-plugin/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)和一套 [CLI 工具](https://github.com/grafana/grafana/tree/main/packages/grafana-toolkit)。成品插件的源码可以在 GitHub 的 [lightstep/lightstep-metrics-datasource](https://github.com/lightstep/lightstep-metrics-datasource) 查看。
+为了在 Grafana 里展示上报给 Lightstep 的指标数据，我们写了一个数据源插件。Grafana 数据源插件的工作方式是：先从外部数据源取回数据，再把数据转换成 Grafana 能理解的格式。Grafana 为开发这类插件提供了现成的资源，包括一份[教程](https://grafana.com/tutorials/build-a-data-source-plugin/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)和一套 [CLI 工具](https://github.com/grafana/grafana/tree/main/packages/grafana-toolkit)。成品插件的源码可以在 GitHub 的 [lightstep/lightstep-metrics-datasource](https://github.com/lightstep/lightstep-metrics-datasource) 查看。
 
 我们用 `grafana-toolkit`，先从模板生成插件骨架，执行的是 `plugin:create` 命令，它会把起步所需的文件全部生成好：
 
@@ -40,7 +40,7 @@ Lightstep 强大的指标上报与分析能力现在对 Grafana 用户开放了�
 
 要向 Lightstep 的公共 API 请求指标数据，得先让用户把组织、项目、API key 这些信息配置到数据源里。Grafana 的 Configuration Editor 借助 `@grafana/ui` 包里的表单字段组件，提供了一整套标准化的 UI 输入元素。
 
-出于安全考虑，API key 被当作敏感数据管理，用的是 Grafana 的 `secureJsonData` 机制。把 API key 的值保存为 secureJsonData 之后，Grafana 会先在服务端加密再存储。加密之后，API key 的值就不可能再从浏览器里读到了。Grafana 发出的查询请求会经过 [data source proxy](/docs/grafana/latest/developers/plugins/add-authentication-for-data-source-plugins/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text#authenticate-using-the-data-source-proxy)，由它在请求里带上 API key，用于向 Lightstep 公共 API 做认证。
+出于安全考虑，API key 被当作敏感数据管理，用的是 Grafana 的 `secureJsonData` 机制。把 API key 的值保存为 secureJsonData 之后，Grafana 会先在服务端加密再存储。加密之后，API key 的值就不可能再从浏览器里读到了。Grafana 发出的查询请求会经过 [data source proxy](https://grafana.com/docs/grafana/latest/developers/plugins/add-authentication-for-data-source-plugins/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text#authenticate-using-the-data-source-proxy)，由它在请求里带上 API key，用于向 Lightstep 公共 API 做认证。
 
 Grafana 插件提供了好用的类型定义，用来声明配置编辑器里的值：
 
@@ -86,8 +86,7 @@ export interface LightstepSecureJsonData {
 }
 ```
 
-{{< figure src="/images/posts/grafana/739-introducing-the-lightstep-metrics-plugin-for-grafana/01-query-path.svg"
-    caption="Lightstep Metrics 插件的查询链路：面板只负责生成查询，凭据由服务端代理拼进请求头，前端始终接触不到明文 API key。" >}}
+![Lightstep Metrics 插件的查询链路：面板只负责生成查询，凭据由服务端代理拼进请求头，前端始终接触不到明文 API key。](/images/posts/grafana/739-introducing-the-lightstep-metrics-plugin-for-grafana/01-query-path.svg)
 
 ## 转成 WideDataFrame 以获得更好的性能
 
@@ -115,12 +114,11 @@ data:
 ]
 ```
 
-{{< figure src="/images/posts/grafana/739-introducing-the-lightstep-metrics-plugin-for-grafana/02-wide-dataframe.svg"
-    caption="长表为每条序列复制一份时间轴，宽表让所有序列共用一个 time 字段，序列数越多差距越明显。" >}}
+![长表为每条序列复制一份时间轴，宽表让所有序列共用一个 time 字段，序列数越多差距越明显。](/images/posts/grafana/739-introducing-the-lightstep-metrics-plugin-for-grafana/02-wide-dataframe.svg)
 
 ## 点睛之笔：链接到 Change Intelligence
 
-最后一个、可能也是最激动人心的改动，是让 Grafana 图表能够链接到 Lightstep 的 Change Intelligence 功能。为此，我们给数据源里的每条序列自动生成 [Data Links](/docs/grafana/latest/linking/data-links/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)，做法是加上 `links` 配置：
+最后一个、可能也是最激动人心的改动，是让 Grafana 图表能够链接到 Lightstep 的 Change Intelligence 功能。为此，我们给数据源里的每条序列自动生成 [Data Links](https://grafana.com/docs/grafana/latest/linking/data-links/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)，做法是加上 `links` 配置：
 
 ```javascript
 [
@@ -145,7 +143,7 @@ data:
 
 ## 下一步
 
-想上手 Lightstep Metrics 插件，请查看[插件页面与文档](/grafana/plugins/lightstep-metrics-datasource/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)。想进一步了解 Change Intelligence，可以读我们的[博客](https://lightstep.com/blog/announcing-lightsteps-change-intelligence)或看[演示](https://youtu.be/GGRAvY8_7Ps)。
+想上手 Lightstep Metrics 插件，请查看[插件页面与文档](https://grafana.com/grafana/plugins/lightstep-metrics-datasource/?pg=introducing-the-lightstep-metrics-plugin-for-grafana&plcmt=in-text)。想进一步了解 Change Intelligence，可以读我们的[博客](https://lightstep.com/blog/announcing-lightsteps-change-intelligence)或看[演示](https://youtu.be/GGRAvY8_7Ps)。
 
 ---
 

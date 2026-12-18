@@ -90,7 +90,7 @@ ClickHouse 支持大量集成，让报表生成更简单。除了[支持 MySQL �
 
 ![arch_bigquery_to_clickhouse.png](https://clickhouse.com/uploads/arch_bigquery_to_clickhouse_35fa7faa16.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0454-enhancing-google-analytics-data-with-clickhouse/01-flow.svg" caption="从 GA4 到 ClickHouse 的完整链路：Google 侧保留采集能力，BigQuery 负责按天落成事件表，Parquet 导出到 GCS 后由 gcs() 或 S3Queue 灌进 MergeTree，Superset 直接查表出看板。" >}}
+![从 GA4 到 ClickHouse 的完整链路：Google 侧保留采集能力，BigQuery 负责按天落成事件表，Parquet 导出到 GCS 后由 gcs() 或 S3Queue 灌进 MergeTree，Superset 直接查表出看板。](/images/posts/clickhouse/blog-0454-enhancing-google-analytics-data-with-clickhouse/01-flow.svg)
 
 我们下面给出这个架构的更多细节。
 

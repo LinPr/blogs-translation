@@ -30,7 +30,7 @@
 
 调研的结论可以压缩成四层：应用版图在迁移、部署形态选混合云、负载类型转向关键业务、能力短板集中在存储与安全。
 
-{{< figure src="/images/posts/cncf/1256-what-500-experts-revealed-about-kubernetes-adoption-and-workloads/01-survey-layers.svg" caption="调研的四层结论：41% 已以云原生为主、87% 混合云部署、58% 在容器里跑关键业务，而短板落在安全 72%、可观测性 51%、韧性 35%、持久化存储 31%。" >}}
+![调研的四层结论：41% 已以云原生为主、87% 混合云部署、58% 在容器里跑关键业务，而短板落在安全 72%、可观测性 51%、韧性 35%、持久化存储 31%。](/images/posts/cncf/1256-what-500-experts-revealed-about-kubernetes-adoption-and-workloads/01-survey-layers.svg)
 
 **整个行业正在云原生之上构建新应用**
 

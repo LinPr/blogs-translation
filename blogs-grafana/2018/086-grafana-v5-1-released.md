@@ -26,7 +26,7 @@
 
 ## 发布亮点
 
-本次包含两个新特性：对 [Prometheus](/oss/prometheus/?pg=grafana-v5-1-released&plcmt=in-text) 的 Heatmap 支持，以及一个面向 Microsoft SQL Server 的新核心数据源。
+本次包含两个新特性：对 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-v5-1-released&plcmt=in-text) 的 Heatmap 支持，以及一个面向 Microsoft SQL Server 的新核心数据源。
 
 另一个亮点是 Grafana docker 容器的改版，让它更容易运行和管控；但要注意这里有一个关于文件权限的破坏性变更，会影响已经带数据卷的现有容器。
 
@@ -49,25 +49,25 @@ Grafana v5.1 带来了改进后的官方 docker 镜像，它应当能让 Grafana
 
 我们更换了在 docker 容器内运行 Grafana 的 grafana 用户的 id。不幸的是，这意味着 5.1 之前创建的文件在后续版本里不再拥有正确权限，从而引入了一个破坏性变更。我们做这个改动，是为了让你更容易控制 Grafana 以哪个用户身份运行。
 
-请阅读[更新后的文档](/docs/installation/docker/?pg=grafana-v5-1-released&plcmt=in-text#migration-from-a-previous-version-of-the-docker-container-to-5-1-or-later)，其中包含迁移说明与更多信息。
+请阅读[更新后的文档](https://grafana.com/docs/installation/docker/?pg=grafana-v5-1-released&plcmt=in-text#migration-from-a-previous-version-of-the-docker-container-to-5-1-or-later)，其中包含迁移说明与更多信息。
 
 > 💡 **译注**：这条权限变更的坑在于它「不像破坏性变更」——容器照样能起来，只是 Grafana 写不进自己的 sqlite（`grafana.db`），表现为启动日志里反复出现权限错误、或者你已经建好的 dashboard 忽然全不见了。根因是宿主机上的数据卷目录属主仍是旧 UID，新容器里的 grafana 进程以新 UID 运行、对目录无写权限。修复要在**宿主机**上对数据卷里的文件重新 `chown`，而不是进容器里改；另外如果你用 Kubernetes 的 `securityContext.fsGroup` 或在 Deploy 里钉死了 `runAsUser`，也需要跟着新 UID 一起改，否则下次滚动更新又会翻车。
 
 ## Prometheus 的 Heatmap 支持
 
-Prometheus 数据源现在支持把 Prometheus 直方图转换到 Heatmap 面板。Prometheus 直方图是一个强大的特性，我们非常高兴终于能让用户把它们渲染成热力图。[Heatmap 面板文档](/docs/features/panels/heatmap/?pg=grafana-v5-1-released&plcmt=in-text#pre-bucketed-data)里有更多关于如何使用它的信息。
+Prometheus 数据源现在支持把 Prometheus 直方图转换到 Heatmap 面板。Prometheus 直方图是一个强大的特性，我们非常高兴终于能让用户把它们渲染成热力图。[Heatmap 面板文档](https://grafana.com/docs/features/panels/heatmap/?pg=grafana-v5-1-released&plcmt=in-text#pre-bucketed-data)里有更多关于如何使用它的信息。
 
 下图示意直方图的累积桶如何变成热力图的一格：
 
-{{< figure src="/images/posts/grafana/086-grafana-v5-1-released/01-histogram-heatmap.svg" caption="Prometheus 的直方图是累积桶（_bucket{le=...}），Grafana 先取差值得到每桶增量，再把「桶边界 × 时间片」铺成网格——颜色深浅就是该时间片落入该桶的请求数，这比 P99 单线更能看出分布的双峰与长尾。" >}}
+![Prometheus 的直方图是累积桶（_bucket{le=...}），Grafana 先取差值得到每桶增量，再把「桶边界 × 时间片」铺成网格——颜色深浅就是该时间片落入该桶的请求数，这比 P99 单线更能看出分布的双峰与长尾。](/images/posts/grafana/086-grafana-v5-1-released/01-histogram-heatmap.svg)
 
-另一个改进是 Prometheus 查询编辑器现在支持模板变量的自动补全。更多信息见 [Prometheus 数据源文档](/docs/features/datasources/prometheus/?pg=grafana-v5-1-released&plcmt=in-text)。
+另一个改进是 Prometheus 查询编辑器现在支持模板变量的自动补全。更多信息见 [Prometheus 数据源文档](https://grafana.com/docs/features/datasources/prometheus/?pg=grafana-v5-1-released&plcmt=in-text)。
 
 ## Microsoft SQL Server
 
 Grafana v5.1 现在内置了一个 Microsoft SQL Server（MSSQL）数据源插件，可以查询并可视化任何 Microsoft SQL Server 2005 或更新版本中的数据，包括 Microsoft Azure SQL Database。你的 MSSQL 里有指标或日志数据吗？现在你就能把这些数据可视化，并像使用 Grafana 其他核心数据源那样在上面定义告警规则。
 
-[在 Grafana 中使用 Microsoft SQL Server 的文档](/docs/features/datasources/mssql/?pg=grafana-v5-1-released&plcmt=in-text)有更详细的上手信息。
+[在 Grafana 中使用 Microsoft SQL Server 的文档](https://grafana.com/docs/features/datasources/mssql/?pg=grafana-v5-1-released&plcmt=in-text)有更详细的上手信息。
 
 ### 向 Dashboard 添加新面板
 
@@ -77,13 +77,13 @@ Grafana v5.1 现在内置了一个 Microsoft SQL Server（MSSQL）数据源插�
 
 ### Graph 面板左右 Y 轴零点对齐
 
-让 Graph 面板左右 Y 轴的零点对齐的这个[功能请求](https://github.com/grafana/grafana/issues/1271)已经挂了三年多。现在它终于实现了——更多信息见 [Graph 面板文档](/docs/features/panels/graph/?pg=grafana-v5-1-released&plcmt=in-text)。
+让 Graph 面板左右 Y 轴的零点对齐的这个[功能请求](https://github.com/grafana/grafana/issues/1271)已经挂了三年多。现在它终于实现了——更多信息见 [Graph 面板文档](https://grafana.com/docs/features/panels/graph/?pg=grafana-v5-1-released&plcmt=in-text)。
 
 ## 其他亮点
 
-- **Table 面板**：新增的增强包括支持把数值/数值范围映射为文本，以及额外的单位。更多信息见 [Table 面板文档](/docs/features/panels/table_panel/?pg=grafana-v5-1-released&plcmt=in-text#string)。
-- **新的变量插值语法**：我们现在支持一个新的变量渲染选项，让用户完全控制值该如何渲染。更多细节见[变量文档](/docs/reference/templating/?pg=grafana-v5-1-released&plcmt=in-text#advanced-formatting-options)。
-- **改进的 provisioned dashboard 工作流**。更多细节见[这里](/docs/v5.1/guides/whats-new-in-v5-1/?pg=grafana-v5-1-released&plcmt=in-text#improved-workflow-for-provisioned-dashboards)。
+- **Table 面板**：新增的增强包括支持把数值/数值范围映射为文本，以及额外的单位。更多信息见 [Table 面板文档](https://grafana.com/docs/features/panels/table_panel/?pg=grafana-v5-1-released&plcmt=in-text#string)。
+- **新的变量插值语法**：我们现在支持一个新的变量渲染选项，让用户完全控制值该如何渲染。更多细节见[变量文档](https://grafana.com/docs/reference/templating/?pg=grafana-v5-1-released&plcmt=in-text#advanced-formatting-options)。
+- **改进的 provisioned dashboard 工作流**。更多细节见[这里](https://grafana.com/docs/v5.1/guides/whats-new-in-v5-1/?pg=grafana-v5-1-released&plcmt=in-text#improved-workflow-for-provisioned-dashboards)。
 
 ## Changelog
 

@@ -86,8 +86,7 @@ main-cluster-rs0-1   5m
 
 **Main Site**（Cluster A）运行 Primary 节点，并由 Operator 完全托管。**Replica Site**（Cluster B）以 `unmanaged` 模式持有 Secondary 节点。`ServiceExport` 与 `ServiceImport` 资源通过共享的 `svc.clusterset.local` DNS 域把两个集群桥接起来，使跨集群的副本集成员关系成为可能。
 
-{{< figure src="/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/01-topology.svg"
-    caption="Main / Replica 双站点拓扑：两端各跑一个 Operator，但只有 Main Site 托管副本集；ServiceExport 与 ServiceImport 经 MCS 实现把节点名发布到共享 DNS 域 svc.clusterset.local，第五个投票成员位于第三地。" >}}
+![Main / Replica 双站点拓扑：两端各跑一个 Operator，但只有 Main Site 托管副本集；ServiceExport 与 ServiceImport 经 MCS 实现把节点名发布到共享 DNS 域 svc.clusterset.local，第五个投票成员位于第三地。](/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/01-topology.svg)
 
 ## 如何为高可用设计
 
@@ -121,8 +120,7 @@ externalNodes:
     priority: 1
 ```
 
-{{< figure src="/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/02-quorum.svg"
-    caption="2+2+1 的算术：四个成员均分两地时，网络一断双方都只有 2 票，谁都到不了 3 票多数，于是双双停止写入；把第 5 个投票成员放到第三地，断连后仍有一侧能凑够 3 票选出新 Primary。" >}}
+![2+2+1 的算术：四个成员均分两地时，网络一断双方都只有 2 票，谁都到不了 3 票多数，于是双双停止写入；把第 5 个投票成员放到第三地，断连后仍有一侧能凑够 3 票选出新 Primary。](/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/02-quorum.svg)
 
 ## 部署流程
 
@@ -193,8 +191,7 @@ MongoDB 的副本集协议内建了故障检测与自动选主。如果 Primary 
 
 在默认配置下，集群选出新 Primary 的耗时中位数通常不超过 12 秒；这包含了故障检测与完成选举的时间。在多区域部署中，跨集群网络延迟可能拉长这个窗口，因此你的应用连接逻辑应当包含**可重试写入**（retryable writes），以应对没有 Primary 的那一小段时间。如果你的延迟要求需要更快的检测，可以调整 `electionTimeoutMillis`。
 
-{{< figure src="/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/03-failover.svg"
-    caption="区域故障后的降级状态：Cluster B 的两个节点加第三地节点共 3 票，选出新 Primary 继续接受写入；但多数席位刚好用完，安全余量为零。" >}}
+![区域故障后的降级状态：Cluster B 的两个节点加第三地节点共 3 票，选出新 Primary 继续接受写入；但多数席位刚好用完，安全余量为零。](/images/posts/cncf/1547-multi-cluster-databases-on-kubernetes-architecture-and-deployment/03-failover.svg)
 
 ### 故障切换后的架构
 

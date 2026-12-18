@@ -17,11 +17,11 @@
 
 ## 导读
 
-当你把 [Grafana 托管的告警规则](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/)与 ServiceNow 集成时，你可以自动在 ServiceNow 的 events 表中捕获并处理告警——这是事故工作流、升级与工单创建的常见入口。（全文分 2 个小节展开。）
+当你把 [Grafana 托管的告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/)与 ServiceNow 集成时，你可以自动在 ServiceNow 的 events 表中捕获并处理告警——这是事故工作流、升级与工单创建的常见入口。（全文分 2 个小节展开。）
 
 ---
 
-而如果你用 ServiceNow 的 scripted REST API 来接收 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的 payload，你就可以解析 Grafana 的 JSON 告警 payload 并插入到 ServiceNow 表中。这种做法有助于弥合 Grafana 灵活告警 payload 与 ServiceNow 结构化数据表之间的差距。它确保所有告警细节都被保留，并让你能在 ServiceNow 强大的事故管理生态中触发下游自动化。
+而如果你用 ServiceNow 的 scripted REST API 来接收 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的 payload，你就可以解析 Grafana 的 JSON 告警 payload 并插入到 ServiceNow 表中。这种做法有助于弥合 Grafana 灵活告警 payload 与 ServiceNow 结构化数据表之间的差距。它确保所有告警细节都被保留，并让你能在 ServiceNow 强大的事故管理生态中触发下游自动化。
 
 所以如果你是平台工程师、SRE 或解决方案工程师，需要把 Grafana 托管的告警 payload 直接摄入 ServiceNow，这份实用的分步指南能帮助你的团队解析复杂的告警 JSON、把字段映射到 ServiceNow 表，并用 scripted REST API 自动化事故工作流。
 
@@ -68,7 +68,7 @@ Grafana Alerting 的 payload 通常包含嵌套数组，且单次请求里可能
 4. **记录创建：** 脚本向目标 ServiceNow 表（通常是 `em_event`，或像 `u_testgrafanasheet` 这样的自定义表）为每个告警 instance 插入一条记录。
 5. **自动化**：可自动触发 ServiceNow 工作流、工单创建或升级。
 
-**注：** 下面列出的步骤对 Grafana OSS 或 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 都适用。
+**注：** 下面列出的步骤对 Grafana OSS 或 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 都适用。
 
 ## **步骤 1：准备 ServiceNow 表**
 

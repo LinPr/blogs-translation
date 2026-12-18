@@ -45,8 +45,7 @@ Kubernetes 的策略控制器同样是一种控制循环，只不过期望状态
 
 下图把两个循环并排放在一起——它们的差别不在「是不是循环」，而在期望状态存放在哪里、在哪个时刻介入：
 
-{{< figure src="/images/posts/cncf/674-gitops-and-mutating-policies-the-tale-of-two-loops/01-two-loops.svg"
-    caption="两个控制循环：GitOps 循环以 Git 中的 YAML 为期望状态、作用于整个集群；策略循环以 ClusterPolicy 为期望状态、以准入 webhook 的形式在请求落盘前介入。" >}}
+![两个控制循环：GitOps 循环以 Git 中的 YAML 为期望状态、作用于整个集群；策略循环以 ClusterPolicy 为期望状态、以准入 webhook 的形式在请求落盘前介入。](/images/posts/cncf/674-gitops-and-mutating-policies-the-tale-of-two-loops/01-two-loops.svg)
 
 > 💡 **译注**：为什么「循环越紧越好」值得单独强调？GitOps 循环的边界跨了 Git 托管平台、网络、API server 三层，任何一层抖动都会让循环停在中间状态；而策略循环完全发生在 API server 内部，一次请求内就完成判定与改写，不依赖外部系统。这意味着把「镜像 tag 转 digest」「加安全注解」这类确定性变换交给策略，比让 CI 去改 YAML 再推回 Git 更可靠——后者要等一轮 GitOps 调谐才能生效，前者在对象创建的那一刻就已经生效了。
 
@@ -78,8 +77,7 @@ FluxCD 与 ArgoCD 都能借助 SSA 与策略引擎及其它变更型准入控制
 
 下图展示改写发生在链路中的哪一步——注意 SSA 的字段所有权是让两个循环不互相「打回」的关键：
 
-{{< figure src="/images/posts/cncf/674-gitops-and-mutating-policies-the-tale-of-two-loops/02-admission-path.svg"
-    caption="GitOps 控制器把 Git 中的内容 apply 到 API server，Kyverno 作为准入 webhook 在落盘前改写；SSA 记录字段所有权，让 webhook 改过的字段不会被控制器判为漂移。" >}}
+![GitOps 控制器把 Git 中的内容 apply 到 API server，Kyverno 作为准入 webhook 在落盘前改写；SSA 记录字段所有权，让 webhook 改过的字段不会被控制器判为漂移。](/images/posts/cncf/674-gitops-and-mutating-policies-the-tale-of-two-loops/02-admission-path.svg)
 
 ## Kyverno 与 Flux
 

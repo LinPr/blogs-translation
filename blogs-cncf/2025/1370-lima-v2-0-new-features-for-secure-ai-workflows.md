@@ -84,8 +84,7 @@ Lima 最初是为向 Mac 用户推广 containerd 而做的，但人们发现它�
 
 下图对比这两种形态的信任边界：
 
-{{< figure src="/images/posts/cncf/1370-lima-v2-0-new-features-for-secure-ai-workflows/01-two-scenarios.svg"
-    caption="AI inside Lima：agent 与工具链都跑在 VM 里，只能看到显式挂载的宿主目录；AI outside Lima：agent 是宿主进程，所有文件与命令操作经 MCP 工具转发进 VM 沙箱执行。" >}}
+![AI inside Lima：agent 与工具链都跑在 VM 里，只能看到显式挂载的宿主目录；AI outside Lima：agent 是宿主进程，所有文件与命令操作经 MCP 工具转发进 VM 沙箱执行。](/images/posts/cncf/1370-lima-v2-0-new-features-for-secure-ai-workflows/01-two-scenarios.svg)
 
 ### AI 在 Lima 内
 

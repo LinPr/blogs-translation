@@ -78,8 +78,7 @@ falcosecurity   k8saudit-rules  rulesfile       ghcr.io         falcosecurity/pl
 
 整条链路可以概括成下图：
 
-{{< figure src="/images/posts/cncf/1147-falcoctl-artifact-management-for-falco/01-artifact-flow.svg"
-    caption="falcoctl 把规则文件与插件作为 OCI artifact 推送到仓库，安装时按 index 解析依赖再拉取落地到 /etc/falco，Falco 从本地目录加载规则。" >}}
+![falcoctl 把规则文件与插件作为 OCI artifact 推送到仓库，安装时按 index 解析依赖再拉取落地到 /etc/falco，Falco 从本地目录加载规则。](/images/posts/cncf/1147-falcoctl-artifact-management-for-falco/01-artifact-flow.svg)
 
 ## 搭建一个 Falcoctl Artifact
 

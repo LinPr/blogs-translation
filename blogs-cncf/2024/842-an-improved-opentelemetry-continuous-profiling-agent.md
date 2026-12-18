@@ -36,8 +36,7 @@ OpenTelemetry 一直有 traces、metrics、logs 三种信号，profiling 长期�
 
 传统剖析往往只在特定开发阶段或受控测试条件下进行；持续剖析不同，它在后台以极低开销运行，无需在独立环境中复现问题，就能提供实时、可行动的洞察。SRE、DevOps 和开发者可以看到代码如何影响性能与成本，从而更容易地改进代码和基础设施。
 
-{{< figure src="/images/posts/cncf/842-an-improved-opentelemetry-continuous-profiling-agent/01-traditional-vs-continuous.svg"
-    caption="传统剖析与持续剖析的分野：插桩式方案要改代码、重启服务，且看不见第三方库；eBPF 全系统方案绕开插桩，在生产环境常开运行。" >}}
+![传统剖析与持续剖析的分野：插桩式方案要改代码、重启服务，且看不见第三方库；eBPF 全系统方案绕开插桩，在生产环境常开运行。](/images/posts/cncf/842-an-improved-opentelemetry-continuous-profiling-agent/01-traditional-vs-continuous.svg)
 
 ## 生产级特性的贡献
 

@@ -73,8 +73,7 @@ GitOps 是一套成熟的框架，用于编排 CI/CD 工作流。其基本思路
 
 下图是这份分类学的全景：
 
-{{< figure src="/images/posts/cncf/119-simplifying-multi-clusters-in-kubernetes/01-taxonomy.svg"
-    caption="多集群方案分两条正交的轴：控制面怎么同步（专用 API Server / GitOps / 虚拟节点），网络怎么互通（CNI 扩展 / 专用互联工具 / 服务网格）。" >}}
+![多集群方案分两条正交的轴：控制面怎么同步（专用 API Server / GitOps / 虚拟节点），网络怎么互通（CNI 扩展 / 专用互联工具 / 服务网格）。](/images/posts/cncf/119-simplifying-multi-clusters-in-kubernetes/01-taxonomy.svg)
 
 **由 CNI 提供的互联**
 
@@ -106,8 +105,7 @@ Liqo 背后的想法是：让多集群拓扑成为集群管理员的一步操作
 
 一方面，动态性意味着可以在运行中增减「peering」到拓扑中的集群。另一方面，Liqo 通过专用的 virtual-kubelet provider 实现 Pod offloading 与多集群服务，从而对应用保持透明。
 
-{{< figure src="/images/posts/cncf/119-simplifying-multi-clusters-in-kubernetes/02-liqo.svg"
-    caption="Liqo 把两条轴合并成一条链：用户在集群 A 提交 Deployment，Liqo 以虚拟节点参与调度，gateway 用 Wireguard 把流量送到集群 B 的实际 Pod。" >}}
+![Liqo 把两条轴合并成一条链：用户在集群 A 提交 Deployment，Liqo 以虚拟节点参与调度，gateway 用 Wireguard 把流量送到集群 B 的实际 Pod。](/images/posts/cncf/119-simplifying-multi-clusters-in-kubernetes/02-liqo.svg)
 
 Liqo 与其它项目的主要差异见表 1 与表 2。
 

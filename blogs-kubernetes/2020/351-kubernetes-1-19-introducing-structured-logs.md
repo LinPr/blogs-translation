@@ -60,8 +60,7 @@ I1025 00:15:15.525108       1 controller_utils.go:116] "Pod status updated" pod=
 
 这意味着下游日志工具可以很容易地摄取结构化日志数据，而不必再用正则表达式去解析非结构化字符串。这也让日志处理更简单、查询更稳健、分析快得多。
 
-{{< figure src="/images/posts/kubernetes/351-kubernetes-1-19-introducing-structured-logs/01-structured-log-path.svg"
-    caption="结构化日志的产出与消费路径：调用方传入 (key, value) 对，klog 负责序列化，输出格式由 --logging-format 决定，下游据此按字段过滤而不是按正则解析。" >}}
+![结构化日志的产出与消费路径：调用方传入 (key, value) 对，klog 负责序列化，输出格式由 --logging-format 决定，下游据此按字段过滤而不是按正则解析。](/images/posts/kubernetes/351-kubernetes-1-19-introducing-structured-logs/01-structured-log-path.svg)
 
 有了结构化日志，所有对 Kubernetes 对象的引用都以同一种方式结构化，因此你可以过滤输出，只保留引用某个特定 pod 的日志条目。你也能找到说明调度器当时如何调度该 pod、pod 如何被创建、pod 的健康探针，以及 pod 生命周期中其他所有变化的日志。
 

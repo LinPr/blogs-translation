@@ -148,7 +148,7 @@ WHERE _is_deleted = 1;
 
 由于 ClickHouse 本身就是为大规模分析查询设计的，你还可以用这些数据搭建看板、调查工作流失败，并在海量工作流上分析执行模式。
 
-{{< figure src="/images/posts/clickhouse/blog-0437-dbos-clickhouse-managed-postgres-durable-workflows/01-flow.svg" caption="职责分离：DBOS 把每个 step 的 checkpoint 写进 Managed Postgres 作为执行状态的真相来源，WalShadow 读取 WAL 增量复制到 ClickHouse，墓碑行以 ReplacingMergeTree 的版本形式保留，于是删除后的历史仍可审计。" >}}
+![职责分离：DBOS 把每个 step 的 checkpoint 写进 Managed Postgres 作为执行状态的真相来源，WalShadow 读取 WAL 增量复制到 ClickHouse，墓碑行以 ReplacingMergeTree 的版本形式保留，于是删除后的历史仍可审计。](/images/posts/clickhouse/blog-0437-dbos-clickhouse-managed-postgres-durable-workflows/01-flow.svg)
 
 ## 构建可靠工作流而不丢失历史 {#build_reliable_workflows_without_losing_history}
 

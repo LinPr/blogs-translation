@@ -15,7 +15,7 @@
 
 ## 导读
 
-对 OpenTelemetry 来说，这是怎样的一年啊！[OTel Demo 一岁了](/blog/2023/demo-birthday/)、[OpenTelemetry 项目宣布 OpenTelemetry 规范正式 GA](https://youtu.be/OEGgmTNfYsU?si=ZdjNwLbGTrWIVs1D&t=288)、[基于 Trace 的测试被加入 OTel Demo](/blog/2023/testing-otel-demo/)、我们看到了一些[令人兴奋的](/blog/2023/tyk-api-gateway/)[OTel](/blog/2023/cloud-foundry/)[集成](/blog/2023/otterize-otel/)，别忘了 2023 年我们不仅有不止一场，而是**两场** Observability Days——一场在[阿姆斯特丹的 KubeCon Europe](https://shorturl.at/osHRX)，另一场在[芝加哥的 KubeCon North America](https://shorturl.at/kAEQX)。这些只是其中的部分亮点！更多内容见过往的 [OpenTelemetry in Focus](/blog/2023/otel-in-focus-break/)。（全文分 2 个小节展开。）
+对 OpenTelemetry 来说，这是怎样的一年啊！[OTel Demo 一岁了](https://opentelemetry.io/blog/2023/demo-birthday/)、[OpenTelemetry 项目宣布 OpenTelemetry 规范正式 GA](https://youtu.be/OEGgmTNfYsU?si=ZdjNwLbGTrWIVs1D&t=288)、[基于 Trace 的测试被加入 OTel Demo](https://opentelemetry.io/blog/2023/testing-otel-demo/)、我们看到了一些[令人兴奋的](https://opentelemetry.io/blog/2023/tyk-api-gateway/)[OTel](https://opentelemetry.io/blog/2023/cloud-foundry/)[集成](https://opentelemetry.io/blog/2023/otterize-otel/)，别忘了 2023 年我们不仅有不止一场，而是**两场** Observability Days——一场在[阿姆斯特丹的 KubeCon Europe](https://shorturl.at/osHRX)，另一场在[芝加哥的 KubeCon North America](https://shorturl.at/kAEQX)。这些只是其中的部分亮点！更多内容见过往的 [OpenTelemetry in Focus](https://opentelemetry.io/blog/2023/otel-in-focus-break/)。（全文分 2 个小节展开。）
 
 ---
 
@@ -67,7 +67,7 @@
 
 **TED YOUNG**：你好！
 
-**CARTER SOCHA**：我是 Carter Socha，负责好几个事情。我是为数不多的产品经理之一，我协助启动了 [OpenTelemetry Demo](/docs/demo/)，也是它的维护者。我还在 [SIG security](https://github.com/open-telemetry/sig-security) 工作，帮助项目改进安全响应流程。
+**CARTER SOCHA**：我是 Carter Socha，负责好几个事情。我是为数不多的产品经理之一，我协助启动了 [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/)，也是它的维护者。我还在 [SIG security](https://github.com/open-telemetry/sig-security) 工作，帮助项目改进安全响应流程。
 
 **BOGDAN DRUTU**：我叫 Bogdan。我刚休完陪产假回来，所以正在重新上手。之前在做什么？我做过很多事，包括 [TC](https://github.com/open-telemetry/community/blob/a1cf837e5516294ce1b5023095467b24a7ff6f44/tech-committee-charter.md?from_branch=main) 成员、[GC](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main) 成员、[Collector](https://github.com/open-telemetry/opentelemetry-collector) 维护者。我曾是 [Java](https://github.com/open-telemetry/opentelemetry-java) 的维护者，做了很多。
 
@@ -185,7 +185,7 @@
 
 **JACOB ARONOFF**：另一个好处是，作为维护者——我们很多维护者和 approver 都在这里——我们可以协作，一起搞清楚未来几个月真正需要什么。我把它形容成夏令营。有些人你几个月没见了，嗨最近怎么样，就是这样叙旧。
 
-**ALEX BOTEN**：嗯，OTel 太棒了。项目本身非常出色。它是第一个把一堆标准压缩成更少标准的项目之一。我们拿了 OpenCensus、OpenTracing，把 [Prometheus](https://prometheus.io/) 带上桌，[Elastic Cache 格式](/blog/2023/ecs-otel-semconv-convergence/)也在那里。OpenTelemetry 就是一个很棒的社区，仅此而已。通过跨越厂商边界来改善可观测性领域，这是我以前从未做过的事。我从没在一个有这么多厂商参与、这么多终端用户社区参与的开源项目里工作过，这非常棒。
+**ALEX BOTEN**：嗯，OTel 太棒了。项目本身非常出色。它是第一个把一堆标准压缩成更少标准的项目之一。我们拿了 OpenCensus、OpenTracing，把 [Prometheus](https://prometheus.io/) 带上桌，[Elastic Cache 格式](https://opentelemetry.io/blog/2023/ecs-otel-semconv-convergence/)也在那里。OpenTelemetry 就是一个很棒的社区，仅此而已。通过跨越厂商边界来改善可观测性领域，这是我以前从未做过的事。我从没在一个有这么多厂商参与、这么多终端用户社区参与的开源项目里工作过，这非常棒。
 
 **ADRIANA VILLELA**：对，这也是我个人喜欢 OpenTelemetry 的地方，每个人都很好相处，我觉得这是一种很明确的“不，我们不会偏袒某个厂商”。如果某个厂商想出风头，基本会被叫停，我觉得这很好。
 
@@ -219,9 +219,9 @@
 
 如果你有关于在组织中使用 OpenTelemetry 的故事想分享，我们很想听到！分享方式：
 
-- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 会议
+- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 会议
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 - 在 [CNCF Community Slack](https://communityinvitter.com/apps/cloud-native/cncf) 上联系我们，告诉我们你想看到的其他类型的会议！
 

@@ -58,7 +58,7 @@ Flux 会生成一个 ecdsa-sha2-nistp384 的 SSH 密钥，并更新 GitHub 上�
 
 下图示意这条校验链路：
 
-{{< figure src="/images/posts/cncf/169-december-2021-update/01-artifact-checksum.svg" caption="Flux 0.23 的制品校验：source-controller 拉取 artifact 后发布 SHA256，kustomize / helm controller 下载时自算一遍并比对 Status 中的值，一致才 apply。" >}}
+![Flux 0.23 的制品校验：source-controller 拉取 artifact 后发布 SHA256，kustomize / helm controller 下载时自算一遍并比对 Status 中的值，一致才 apply。](/images/posts/cncf/169-december-2021-update/01-artifact-checksum.svg)
 
 最后 **0.24** 带来了针对 Alpine CVE 的安全更新。我们也很高兴为你带来：
 

@@ -98,8 +98,7 @@ CarbonEmission = ITEquipmentEnergyConsumption * EmissionFactor
 
 希望下图能帮你更好地理解这个模型：
 
-{{< figure src="/images/posts/cncf/351-model-view-and-reduce-your-workload-carbon-emission-by-crane-in-a-declarative-way/01-emission-pipeline.svg"
-    caption="Crane 的碳排放推算链路：从 Prometheus 的用量指标出发，经单机功耗与 PUE 折算得到机房总能耗，最后乘以区域排放因子。" >}}
+![Crane 的碳排放推算链路：从 Prometheus 的用量指标出发，经单机功耗与 PUE 折算得到机房总能耗，最后乘以区域排放因子。](/images/posts/cncf/351-model-view-and-reduce-your-workload-carbon-emission-by-crane-in-a-declarative-way/01-emission-pipeline.svg)
 
 ## Crane
 
@@ -158,8 +157,7 @@ spec:
 
 下图展示这套模型如何把四类差异系数组织进同一个资源：
 
-{{< figure src="/images/posts/cncf/351-model-view-and-reduce-your-workload-carbon-emission-by-crane-in-a-declarative-way/02-footprint-model.svg"
-    caption="CloudCarbonFootprint 的结构：机房级系数只有一份，机型、存储、网络则各用数组按选择器 / 类别展开。" >}}
+![CloudCarbonFootprint 的结构：机房级系数只有一份，机型、存储、网络则各用数组按选择器 / 类别展开。](/images/posts/cncf/351-model-view-and-reduce-your-workload-carbon-emission-by-crane-in-a-declarative-way/02-footprint-model.svg)
 
 ## 可视化
 

@@ -20,7 +20,7 @@
 
 ---
 
-自从[去年 8 月在 CNCF 毕业](https://www.cncf.io/announcement/2018/08/09/prometheus-graduates/)以来，[Prometheus](/oss/prometheus/?pg=prometheus-v2-11-released&plcmt=in-text) 采用了每六周一次的新发布节奏。[最新版本 v2.11](https://github.com/prometheus/prometheus/releases/tag/v2.11.0) 于 7 月 9 日发布。Prometheus 2.11 包含用 Snappy 压缩 WAL 记录的新选项、查询性能改进、使用 Alertmanager API v2 的选项，以及更多内容。
+自从[去年 8 月在 CNCF 毕业](https://www.cncf.io/announcement/2018/08/09/prometheus-graduates/)以来，[Prometheus](https://grafana.com/oss/prometheus/?pg=prometheus-v2-11-released&plcmt=in-text) 采用了每六周一次的新发布节奏。[最新版本 v2.11](https://github.com/prometheus/prometheus/releases/tag/v2.11.0) 于 7 月 9 日发布。Prometheus 2.11 包含用 Snappy 压缩 WAL 记录的新选项、查询性能改进、使用 Alertmanager API v2 的选项，以及更多内容。
 
 ## Prometheus v2.11 的新内容
 

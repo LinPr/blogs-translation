@@ -113,8 +113,7 @@ Kim McMahon 是一位营销负责人、也是 CNCF 营销委员会成员，她�
 
 下图是这四天的时间骨架，先记住哪天该出现在哪个场地：
 
-{{< figure src="/images/posts/cncf/1348-your-complete-guide-to-kubecon-cloudnativecon-north-america-2025/01-conference-days.svg"
-    caption="四天节奏：11 月 10 日留给 co-located 深潜与领胸牌，11–13 日主会期间 Project Pavilion 与 Solutions Showcase 在周二至周四时段开放，KubeCrawl 负责开场破冰。" >}}
+![四天节奏：11 月 10 日留给 co-located 深潜与领胸牌，11–13 日主会期间 Project Pavilion 与 Solutions Showcase 在周二至周四时段开放，KubeCrawl 负责开场破冰。](/images/posts/cncf/1348-your-complete-guide-to-kubecon-cloudnativecon-north-america-2025/01-conference-days.svg)
 
 ## 把时间用在刀刃上
 

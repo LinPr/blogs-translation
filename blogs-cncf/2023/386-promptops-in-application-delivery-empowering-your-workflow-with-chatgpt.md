@@ -286,8 +286,7 @@ spec:
 
 下图示意这三种场景在同一个 Workflow 中的分流方式：
 
-{{< figure src="/images/posts/cncf/386-promptops-in-application-delivery-empowering-your-workflow-with-chatgpt/01-workflow-branch.svg"
-    caption="apply-deployment 的成功/失败状态决定后续走向：失败进入 diagnose 分支，成功进入 audit 分支，二者可并存于同一 WorkflowRun；质量门禁则用评分作为进入 prod 集群的前置条件。" >}}
+![apply-deployment 的成功/失败状态决定后续走向：失败进入 diagnose 分支，成功进入 audit 分支，二者可并存于同一 WorkflowRun；质量门禁则用评分作为进入 prod 集群的前置条件。](/images/posts/cncf/386-promptops-in-application-delivery-empowering-your-workflow-with-chatgpt/01-workflow-branch.svg)
 
 ### 场景三：把 ChatGPT 用作质量门禁
 

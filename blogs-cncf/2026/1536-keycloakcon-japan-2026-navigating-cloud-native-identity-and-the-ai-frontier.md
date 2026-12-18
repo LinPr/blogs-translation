@@ -35,8 +35,7 @@ KeycloakCon Japan 2026 最突出的主题，是向自主 AI Agent 与 Model Cont
 
 下图把这条委派链拆开看：每一跳的 token 都必须携带可验证的原始身份断言，下游才能判断这次代调是否仍在授权意图之内。
 
-{{< figure src="/images/posts/cncf/1536-keycloakcon-japan-2026-navigating-cloud-native-identity-and-the-ai-frontier/01-delegation-chain.svg"
-    caption="AI Agent 的委派链：用户授权被一次次交换着传递到 MCP server 与下游 API，ID-JAG 与 DPoP 分别在「断言原始意图」和「阻断 token 重放」两个位置发挥作用。" >}}
+![AI Agent 的委派链：用户授权被一次次交换着传递到 MCP server 与下游 API，ID-JAG 与 DPoP 分别在「断言原始意图」和「阻断 token 重放」两个位置发挥作用。](/images/posts/cncf/1536-keycloakcon-japan-2026-navigating-cloud-native-identity-and-the-ai-frontier/01-delegation-chain.svg)
 
 > 💡 **译注**：所谓 confused deputy（混淆代理人）指一个拥有更高权限的组件，被权限较低的一方诱导着去执行越权操作。放到 AI Agent 场景里：Keycloak 签发的 token 是给「用户 A」的，但代理用户 A 的 agent 可能被提示注入操纵，转而用这个 token 去读用户 B 的数据；authorization server 只看到「合法的 token、合法的 client」，无法判断这次调用是否真的还在原授权意图之内。解法不是给 agent 更细的权限，而是让每一次 token 交换都携带可验证的原始身份断言（这就是 ID-JAG 要解决的问题），使下游能自己判定「这次委派链是否成立」。
 

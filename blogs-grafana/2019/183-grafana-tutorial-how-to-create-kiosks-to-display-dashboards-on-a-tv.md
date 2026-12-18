@@ -30,7 +30,7 @@ Grafana 有个很好用的能力：把 dashboard 和 playlist 投到一块大电
 - 登录
   - 到一台 Grafana 服务器（本地账号）
   - 到一台启用了匿名模式（anonymous-mode）的 Grafana 服务器（<https://play.grafana.org> 用的就是这种方式）
-  - 到一台 Hosted Grafana 实例（可以在 [https://grafana.com](/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text) 免费注册一台）
+  - 到一台 Hosted Grafana 实例（可以在 [https://grafana.com](https://grafana.com/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text) 免费注册一台）
 - 切到 kiosk 或 kiosk-tv 模式
 - 展示该用户的默认 dashboard
 - 展示指定的 dashboard
@@ -60,7 +60,7 @@ Grafana 有个很好用的能力：把 dashboard 和 playlist 投到一块大电
 
 下图是这个工具在整条链路上所处的位置——它不参与取数，只负责在开机后把浏览器带到正确的页面和会话状态：
 
-{{< figure src="/images/posts/grafana/183-grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/01-flow.svg" caption="grafana-kiosk 只做两件事：按指定方式登录拿到会话，然后拉起一个 kiosk 模式的浏览器指向目标 URL；渲染和取数仍然由 Grafana 前端完成。" >}}
+![grafana-kiosk 只做两件事：按指定方式登录拿到会话，然后拉起一个 kiosk 模式的浏览器指向目标 URL；渲染和取数仍然由 Grafana 前端完成。](/images/posts/grafana/183-grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv/01-flow.svg)
 
 ### Raspberry Pi 2 & 3
 
@@ -156,8 +156,8 @@ sudo cp bin/grafana-kiosk.linux.armv7 /usr/bin/grafana-kiosk
 
 ## 参考
 
-- [https://grafana.com/docs/guides/whats-new-in-v5-3/#tv-and-kiosk-mode](/docs/guides/whats-new-in-v5-3/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text#tv-and-kiosk-mode)
-- [https://grafana.com/docs/reference/playlist/](/docs/reference/playlist/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text)
+- [https://grafana.com/docs/guides/whats-new-in-v5-3/#tv-and-kiosk-mode](https://grafana.com/docs/guides/whats-new-in-v5-3/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text#tv-and-kiosk-mode)
+- [https://grafana.com/docs/reference/playlist/](https://grafana.com/docs/reference/playlist/?pg=grafana-tutorial-how-to-create-kiosks-to-display-dashboards-on-a-tv&plcmt=in-text)
 
 ## 总结
 

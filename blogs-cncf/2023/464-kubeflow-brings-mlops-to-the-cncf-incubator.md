@@ -44,8 +44,7 @@ Kubeflow 于 2017 年由 Google 创建。今天，基于 Kubeflow 的商业发�
 
 项目既可以作为独立组件部署，也可以组成完整的端到端系统。
 
-{{< figure src="/images/posts/cncf/464-kubeflow-brings-mlops-to-the-cncf-incubator/01-components.svg"
-    caption="Kubeflow 的组件构成：五个工作组各自维护一个组件，KServe 作为独立项目被纳入安装与测试流程；组件可单装，也可拼成端到端流水线。" >}}
+![Kubeflow 的组件构成：五个工作组各自维护一个组件，KServe 作为独立项目被纳入安装与测试流程；组件可单装，也可拼成端到端流水线。](/images/posts/cncf/464-kubeflow-brings-mlops-to-the-cncf-incubator/01-components.svg)
 
 ## 重要里程碑
 

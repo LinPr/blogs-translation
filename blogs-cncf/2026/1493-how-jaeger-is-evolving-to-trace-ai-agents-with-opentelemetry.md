@@ -47,8 +47,7 @@ Jaeger v2 用 OpenTelemetry Collector 框架替换了原有的采集机制。这
 
 原文用一段 mermaid 图描述这三者的连接关系：Jaeger UI 经 AG-UI 连到 Jaeger v2 内部的 Agent Gateway，Gateway 再经 ACP 连到外部 AI Agent，同时经 MCP 与 Jaeger MCP 双向通信。
 
-{{< figure src="/images/posts/cncf/1493-how-jaeger-is-evolving-to-trace-ai-agents-with-opentelemetry/01-protocol-layer.svg"
-    caption="三个协议的分工：AG-UI 负责 UI 拿到流式事件，ACP 负责 Jaeger 与外部 AI agent 对话，MCP 负责让 agent 安全地取用 trace 查询能力。AI 被摆在后端之外，只参与自然语言到查询的翻译。" >}}
+![三个协议的分工：AG-UI 负责 UI 拿到流式事件，ACP 负责 Jaeger 与外部 AI agent 对话，MCP 负责让 agent 安全地取用 trace 查询能力。AI 被摆在后端之外，只参与自然语言到查询的翻译。](/images/posts/cncf/1493-how-jaeger-is-evolving-to-trace-ai-agents-with-opentelemetry/01-protocol-layer.svg)
 
 关键在于这个翻译层不持有会话状态：它只做协议与查询的转换，因此可以水平扩展，故障时也不需要做状态恢复。
 
@@ -82,8 +81,7 @@ Jaeger 用户界面也在更新以支持这套后端逻辑。相关工作记录�
 
 下图对比两侧的差异：
 
-{{< figure src="/images/posts/cncf/1493-how-jaeger-is-evolving-to-trace-ai-agents-with-opentelemetry/02-same-binary-two-modes.svg"
-    caption="同一个 Jaeger v2 二进制，在本地与生产只差模型规模和部署方式：本地配 SLM 做私有沙箱，生产用 OpenTelemetry Operator 部署并接云端 LLM。trace 配置与数据模型因此保持一致，不需要维护两套采集链路。" >}}
+![同一个 Jaeger v2 二进制，在本地与生产只差模型规模和部署方式：本地配 SLM 做私有沙箱，生产用 OpenTelemetry Operator 部署并接云端 LLM。trace 配置与数据模型因此保持一致，不需要维护两套采集链路。](/images/posts/cncf/1493-how-jaeger-is-evolving-to-trace-ai-agents-with-opentelemetry/02-same-binary-two-modes.svg)
 
 ## 下一步
 

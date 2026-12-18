@@ -23,7 +23,7 @@
 
 *本文是我在 [PromCon 2019 演讲](https://promcon.io/2019-munich/talks/tsdb-1-year-in/)的文字整理。*
 
-TSDB 是 [Prometheus](/oss/prometheus/?pg=promcon-recap-a-look-at-tsdb-one-year-in&plcmt=in-text) 2.x 的存储引擎。它基于 [Gorilla 压缩](http://www.vldb.org/pvldb/vol8/p1816-teller.pdf)，最初放在一个独立的 [repo](https://github.com/prometheus/tsdb) 里，后来吸引了 60 多位贡献者和 771 个 star。Prometheus 2.0 发布之后，那里有 500 多个 commit。该 repo 于 2019 年 8 月归档，现在它是 Prometheus repo 的一部分，位于 [tsdb 目录](https://github.com/prometheus/prometheus/tree/master/tsdb)下。
+TSDB 是 [Prometheus](https://grafana.com/oss/prometheus/?pg=promcon-recap-a-look-at-tsdb-one-year-in&plcmt=in-text) 2.x 的存储引擎。它基于 [Gorilla 压缩](http://www.vldb.org/pvldb/vol8/p1816-teller.pdf)，最初放在一个独立的 [repo](https://github.com/prometheus/tsdb) 里，后来吸引了 60 多位贡献者和 771 个 star。Prometheus 2.0 发布之后，那里有 500 多个 commit。该 repo 于 2019 年 8 月归档，现在它是 Prometheus repo 的一部分，位于 [tsdb 目录](https://github.com/prometheus/prometheus/tree/master/tsdb)下。
 
 想用它，只要 import [github.com/prometheus/prometheus/tsdb](https://github.com/prometheus/prometheus/tree/master/tsdb)，就能把它当包来用。
 
@@ -74,7 +74,7 @@ WAL 压缩由 [Chris Marchbanks 加入](https://github.com/prometheus/tsdb/pull/
 
 这是只读模式 TSDB 的一个接口/实现。把这个接口用在正在运行的 tsdb 上是安全的。TSDB CLI 已经在用它了。
 
-{{< figure src="/images/posts/grafana/311-promcon-recap-a-look-at-tsdb-one-year-in/01-write-path.svg" caption="TSDB 的写入路径：样本先进内存 Head 并同时追加 WAL，每 2 小时切出一个持久化 block，compaction 再把小块合并、消解重叠。" >}}
+![TSDB 的写入路径：样本先进内存 Head 并同时追加 WAL，每 2 小时切出一个持久化 block，compaction 再把小块合并、消解重叠。](/images/posts/grafana/311-promcon-recap-a-look-at-tsdb-one-year-in/01-write-path.svg)
 
 ## 接下来做什么
 
@@ -88,13 +88,13 @@ TSDB 具备 ACID 中的 A、C、D，但没有 I。Brian Brazil 和 Goutham Veera
 
 TSDB 把近期数据放在内存里，把旧数据以 block 形式放在持久化存储上。每个 block 有自己的索引，把 series 映射到真正包含数据样本的 chunk。目前索引大小被限制在 64GB，原因是可寻址空间的限制。我们对 postings（索引中 series 的字节序列）使用 32 位，而 posting 按 16 字节对齐（因此是 16\*2^32=64GiB）。撞上 64GB 限制并不常见，但也不难撞上。我们见过 8M series、block 跨度 9 天的索引占到 20GB。
 
-在 2019 年的 [Google Summer of Code](https://summerofcode.withgoogle.com/) 期间，我指导 [Alec Wang](https://github.com/naivewong) 完成了[这项工作](/blog/2019/10/31/lifting-the-index-size-limit-of-prometheus-with-postings-compression/?pg=promcon-recap-a-look-at-tsdb-one-year-in&plcmt=in-text)，以解除索引的大小限制。我在演讲中提到的该方案的所有细节，都写在链接的那篇博客里。
+在 2019 年的 [Google Summer of Code](https://summerofcode.withgoogle.com/) 期间，我指导 [Alec Wang](https://github.com/naivewong) 完成了[这项工作](https://grafana.com/blog/2019/10/31/lifting-the-index-size-limit-of-prometheus-with-postings-compression/?pg=promcon-recap-a-look-at-tsdb-one-year-in&plcmt=in-text)，以解除索引的大小限制。我在演讲中提到的该方案的所有细节，都写在链接的那篇博客里。
 
 **3. 改进 WAL 的 Checkpointing**
 
 目前 WAL 会按固定间隔做 checkpoint，把所有记录打包在一起。但重放 checkpoint 时，仍然是逐条重放 WAL 记录。在[这个 PR](https://github.com/prometheus/prometheus/pull/6059) 里，我尝试参照 [Cortex](https://github.com/cortexproject/cortex/) 正在进行的 WAL 工作，直接对 Head block（内存块）中实际存在的 chunk 做 checkpoint。这样重放 checkpoint 就只需要加载 chunk 并放进 Head，而不需要逐条摄取每个样本。
 
-{{< figure src="/images/posts/grafana/311-promcon-recap-a-look-at-tsdb-one-year-in/02-checkpoint.svg" caption="当前 checkpoint 仍是「打包记录」而非「打包 chunk」，所以重启时要逐条 ingest 样本；提案把 checkpoint 换成 Head 中的 chunk 目录。" >}}
+![当前 checkpoint 仍是「打包记录」而非「打包 chunk」，所以重启时要逐条 ingest 样本；提案把 checkpoint 换成 Head 中的 chunk 目录。](/images/posts/grafana/311-promcon-recap-a-look-at-tsdb-one-year-in/02-checkpoint.svg)
 
 额外收获：我们把这个思路扩展了一步，不仅让 checkpoint 和重启更快，还通过对将要写入磁盘的 chunk 做 m-map、不把它们放在内存里，来降低 Head block 的内存占用。你可以订阅[这个 GitHub issue](https://github.com/prometheus/prometheus/issues/6377) 跟进进展，设计文档很快就会发出。
 

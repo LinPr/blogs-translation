@@ -36,8 +36,7 @@ Ingress 是一组规则，把入站连接代理到后端定义的 endpoint。然
 
 下图示意流量在两层代理之间的走向，以及两个注解分别作用在哪一跳：
 
-{{< figure src="/images/posts/kubernetes/321-kong-ingress-controller-and-istio-service-mesh/01-traffic-path.svg"
-    caption="外部请求经 NodePort 进入 Kong Gateway，再由同 Pod 的 Envoy sidecar 按 Host 头转发到 Bookinfo 各服务的 Cluster IP；注解决定 Kong 的上游取 Service 还是 Pod。" >}}
+![外部请求经 NodePort 进入 Kong Gateway，再由同 Pod 的 Envoy sidecar 按 Host 头转发到 Bookinfo 各服务的 Cluster IP；注解决定 Kong 的上游取 Service 还是 Pod。](/images/posts/kubernetes/321-kong-ingress-controller-and-istio-service-mesh/01-traffic-path.svg)
 
 ### 第 0 步：在 Kubernetes 上搭好 Istio
 

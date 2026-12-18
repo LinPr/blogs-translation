@@ -70,7 +70,7 @@ Elliott 说，他遇到最大困难的地方是安装那些希望针对特定内
 
 下图对比开启与未开启 `shareProcessNamespace` 两种情况下，sidecar 到底能看到什么：
 
-{{< figure src="/images/posts/grafana/305-kubecon-recap-how-to-debug-live-applications-in-kubernetes/01-compare.svg" caption="容器本身仍是隔离的运行单元，共享的是 PID namespace：开启后 sidecar 里的 ps/perf/BCC 才能按 PID 指到主应用的进程，这是三种调试手段共同的前置条件。" >}}
+![容器本身仍是隔离的运行单元，共享的是 PID namespace：开启后 sidecar 里的 ps/perf/BCC 才能按 PID 指到主应用的进程，这是三种调试手段共同的前置条件。](/images/posts/grafana/305-kubecon-recap-how-to-debug-live-applications-in-kubernetes/01-compare.svg)
 
 ## 演示
 

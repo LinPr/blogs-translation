@@ -33,8 +33,7 @@
 
 下图是这个两段式升级路径的示意：
 
-{{< figure src="/images/posts/cncf/476-upgrading-to-docsy-0-7-bootstrap-5/01-upgrade-path.svg"
-    caption="先把项目补齐到 Docsy 0.6 作为稳定基线，把与 Bootstrap 5 无关的历史问题清完；大部分需要人工判断的改动才集中在 0.7.x 这一步。" >}}
+![先把项目补齐到 Docsy 0.6 作为稳定基线，把与 Bootstrap 5 无关的历史问题清完；大部分需要人工判断的改动才集中在 0.7.x 这一步。](/images/posts/cncf/476-upgrading-to-docsy-0-7-bootstrap-5/01-upgrade-path.svg)
 
 ### 升级 Docsy
 

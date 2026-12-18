@@ -349,8 +349,7 @@ spec:
 2. 接着，它会读取你给它的起始目录里所有 YAML 文件，用这些文件完成 Flux 自身必要的配置，并且关键地——构建出整个依赖图。
 3. 之后，它会开始遍历依赖图，尽可能高效地安装东西。Flux 很乐意在能并行的地方并行，只在必要处阻塞。
 
-{{< figure src="/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/01-bootstrap.svg"
-    caption="flux bootstrap 的本质是「读目录、建依赖图、按图并行安装」：Git 是唯一输入，人是最后才发现结果的那一个。" >}}
+![flux bootstrap 的本质是「读目录、建依赖图、按图并行安装」：Git 是唯一输入，人是最后才发现结果的那一个。](/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/01-bootstrap.svg)
 
 一个非常重要的 Flux CLI 命令是 `flux get kustomizations`——它会显示 Flux 知道的所有 Kustomization，并且关键地，显示它们的状态。你也可以用 Weave GitOps UI 看图形化视图。这个过程在 bootstrap 期间太有用，以至于 `flux get kustomizations --watch` 可以提供持续刷新的视图。
 
@@ -448,8 +447,7 @@ spec:
 - `analysis.threshold` 描述测试在什么时候算失败。在这个例子里，如果我们看到成功率低于 70% 的情况出现三次，就中止这次发布。
 - `analysis.webhooks` 使用了 Flagger 内置的负载生成器，给金丝雀持续施加负载，以确保指标有意义。更多内容见 <https://docs.flagger.app/usage/webhooks#load-testing>。
 
-{{< figure src="/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/02-canary-ramp.svg"
-    caption="这个 Canary 的流量曲线：0% 起步，每 10 秒加 5%，到 50% 就直接跳到 100%。所以「略少于两分钟」不是估算值，而是这三个参数算出来的确定结果。" >}}
+![这个 Canary 的流量曲线：0% 起步，每 10 秒加 5%，到 50% 就直接跳到 100%。所以「略少于两分钟」不是估算值，而是这三个参数算出来的确定结果。](/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/02-canary-ramp.svg)
 
 ### Flagger A/B 测试
 
@@ -572,8 +570,7 @@ spec:
 
 这意味着 `face` 的全部流量都会流向生产工作负载。
 
-{{< figure src="/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/03-flagger-topology.svg"
-    caption="Flagger 造出的对象拓扑：三个 Service、两个 Deployment 同时存在。看清 selector 指向哪一边，就明白为什么「Pod 数量翻倍」并不代表发布失败。" >}}
+![Flagger 造出的对象拓扑：三个 Service、两个 Deployment 同时存在。看清 selector 指向哪一边，就明白为什么「Pod 数量翻倍」并不代表发布失败。](/images/posts/cncf/410-real-world-gitops-with-flux-flagger-and-linkerd/03-flagger-topology.svg)
 
 当一个 Canary 进入激活状态，Flagger 会修改 `face` Deployment，让它带上金丝雀工作负载，然后借助当前生效的流量切换机制，逐步把流量引向金丝雀服务。
 

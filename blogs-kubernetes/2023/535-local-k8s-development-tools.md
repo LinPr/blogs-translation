@@ -29,8 +29,7 @@ Kubernetes 的开发循环是一片不断演进的地带，围绕它有一堆工
 
 下图把前两者的实现位置和 mirrord 的实现位置并排放置——差别不在「连不连集群」，而在**在哪一层截住调用**：
 
-{{< figure src="/images/posts/kubernetes/535-local-k8s-development-tools/01-approach-compare.svg"
-    caption="Telepresence 与 Gefyra 在机器/容器这一层用 tun 设备接管网络；mirrord 在进程这一层 hook libc。前者天然只能覆盖网络（其余能力靠额外机制补齐），后者把各类 I/O 都归到同一条转发通道上——这正是权限要求与 OS 支持差异的根源。" >}}
+![Telepresence 与 Gefyra 在机器/容器这一层用 tun 设备接管网络；mirrord 在进程这一层 hook libc。前者天然只能覆盖网络（其余能力靠额外机制补齐），后者把各类 I/O 都归到同一条转发通道上——这正是权限要求与 OS 支持差异的根源。](/images/posts/kubernetes/535-local-k8s-development-tools/01-approach-compare.svg)
 
 ## Telepresence
 
@@ -40,8 +39,7 @@ Telepresence 需要在用户机器上安装一个本地 daemon（这需要 root 
 
 入站拦截是这一类工具最核心的能力，它的实际路径是这样：
 
-{{< figure src="/images/posts/kubernetes/535-local-k8s-development-tools/02-inbound-interception.svg"
-    caption="拦截的关键是「只换终点，不换入口」：调用方仍然打到同一个 Service，由 Pod 侧的 agent 把命中的请求改道到本地端口。因此本地进程看到的是 Pod 内视角——Service 名、环境变量、挂载的文件都成立，这正是它比「在本地连一下测试环境」更接近真实的原因。" >}}
+![拦截的关键是「只换终点，不换入口」：调用方仍然打到同一个 Service，由 Pod 侧的 agent 把命中的请求改道到本地端口。因此本地进程看到的是 Pod 内视角——Service 名、环境变量、挂载的文件都成立，这正是它比「在本地连一下测试环境」更接近真实的原因。](/images/posts/kubernetes/535-local-k8s-development-tools/02-inbound-interception.svg)
 
 ## Gefyra
 

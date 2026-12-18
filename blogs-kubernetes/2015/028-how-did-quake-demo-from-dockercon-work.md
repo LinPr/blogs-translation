@@ -50,7 +50,7 @@ CRIU
 
 下图示意容器 C/R 的两段链路——先把运行中的进程树冻结、转成镜像落盘，再从镜像把进程树重建到目标机器上：
 
-{{< figure src="/images/posts/kubernetes/028-how-did-quake-demo-from-dockercon-work/01-checkpoint-restore.svg" caption="C/R 的本质是把「运行中的进程」序列化成磁盘上的镜像再反序列化：源端 freeze 后 dump 出 image 文件，目标端 restore 并 resume，中间跨机器传输镜像即完成迁移。" >}}
+![C/R 的本质是把「运行中的进程」序列化成磁盘上的镜像再反序列化：源端 freeze 后 dump 出 image 文件，目标端 restore 并 resume，中间跨机器传输镜像即完成迁移。](/images/posts/kubernetes/028-how-did-quake-demo-from-dockercon-work/01-checkpoint-restore.svg)
 
 #### 阶段 1 - 外部 C/R
 
@@ -193,8 +193,8 @@ LPC 上的演示用的是不需要网络连接的简单容器。恢复网络连�
 
 > 💡 **译注**：为什么「恢复后管道断了」是个根本性问题，而不是小 bug？因为容器的 stdout/stderr 不属于容器本身，而是 daemon 在 `docker run` 时创建的 pipe 对端；容器被冻结、dump 之后原来的 pipe 就消失了，恢复时内核里重现的是「写 fd」的事实，但没有另一端的读者。`--inherit-fd` 的做法是把 daemon 新申请的 fd 注入到 CRIU 恢复出来的进程里，等于在父子进程之间重新接线，这也是后来 CRI 类实现（如 Podman 的 checkpoint）必须处理的核心机制。
 
-- [←上一篇](/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
-- [下一篇→](/blog/2015/07/announcing-first-kubernetes-enterprise/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/announcing-first-kubernetes-enterprise/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

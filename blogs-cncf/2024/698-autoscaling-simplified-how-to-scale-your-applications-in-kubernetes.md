@@ -68,9 +68,7 @@
 
 **4- Kubernetes 自定义 Controller**：进阶用户可以开发自己的 Kubernetes Controller，用它在 Kubernetes 标准机制之外实现工作负载的自动扩缩。
 
-{{< figure src="/images/posts/cncf/698-autoscaling-simplified-how-to-scale-your-applications-in-kubernetes/01-layers.svg"
-    caption="三种原生扩缩容机制作用在不同层：HPA 改 Pod 副本数，VPA 改单个 Pod 的 request/limit，Cluster Autoscaler 改节点池大小。三者可以同时存在，但需要避免互相打架——例如 VPA 抬升 request 之后，原本「刚好装得下」的节点会变得装不下，进而触发 Cluster Autoscaler 加节点。"
->}}
+![三种原生扩缩容机制作用在不同层：HPA 改 Pod 副本数，VPA 改单个 Pod 的 request/limit，Cluster Autoscaler 改节点池大小。三者可以同时存在，但需要避免互相打架——例如 VPA 抬升 request 之后，原本「刚好装得下」的节点会变得装不下，进而触发 Cluster Autoscaler 加节点。](/images/posts/cncf/698-autoscaling-simplified-how-to-scale-your-applications-in-kubernetes/01-layers.svg)
 
 ## 用 Devtron 简化自动扩缩容
 

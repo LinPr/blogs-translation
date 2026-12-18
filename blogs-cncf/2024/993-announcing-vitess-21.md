@@ -63,8 +63,7 @@ Vitess 21 引入了对递归 CTE 的实验性支持，可以表达更复杂的�
 
 Vitess 提供 **Reference Tables** 机制，用于把常用的查找表从非分片 keyspace 复制到分片 keyspace 的所有分片。这类表可能存放国家、州、邮编等列表，它们常与分片 keyspace 中的其他表做 join。使用参考表可以让 Vitess 在每个分片上并行执行 join，从而避免跨分片 join。此前我们建议为参考表创建 Materialize 工作流，但没有提供简便的方式。在 v21 中，我们为 **Materialize** 命令增加了显式支持，用于把一组参考表复制进分片 keyspace。
 
-{{< figure src="/images/posts/cncf/993-announcing-vitess-21/01-reference-table.svg"
-    caption="参考表物化的数据流向：查找表留在非分片 keyspace，由 Materialize 工作流复制到 sharded keyspace 的每个分片，之后 join 在各分片内并行完成。" >}}
+![参考表物化的数据流向：查找表留在非分片 keyspace，由 Materialize 工作流复制到 sharded keyspace 的每个分片，之后 join 在各分片内并行完成。](/images/posts/cncf/993-announcing-vitess-21/01-reference-table.svg)
 
 #### 动态工作流配置
 
@@ -78,8 +77,7 @@ v21 引入了若干新指标，并计划在后续版本中扩展可用指标列�
 
 v21 的多指标 throttler 与 v20 的 throttler 向后兼容。可以让一个 v20 的 primary tablet 从 v21 的 replica tablet 收集 throttler 数据，反过来也成立。这项向后兼容将在 v22 中移除，届时所有 tablet throttler 都将以多指标方式通信。
 
-{{< figure src="/images/posts/cncf/993-announcing-vitess-21/02-throttler-multi-metric.svg"
-    caption="多指标 throttler 的判定流程：多个指标各自求值，取最严格的结果作为最终决定；v20 与 v21 tablet 之间仍可互换通信，v22 起只保留多指标协议。" >}}
+![多指标 throttler 的判定流程：多个指标各自求值，取最严格的结果作为最终决定；v20 与 v21 tablet 之间仍可互换通信，v22 起只保留多指标协议。](/images/posts/cncf/993-announcing-vitess-21/02-throttler-multi-metric.svg)
 
 其他重要的 throttler 变更：
 

@@ -21,10 +21,10 @@
 
 ---
 
-- Jean-Jerome Schmidt-Soisson [论证了开源本身就是一种好的营销策略](/blog/open-source-is-good-marketing/)。
-- Phuong Lee 延续 Go 并发系列，[写了 sync.Map 与它的 hash trie 设计](/blog/go-sync-map-hash-trie/)。
-- Diana Todea 观察了 vmanomaly 搭配 MCP 与自然语言 AI skills 之后，如何[让工程师用大白话描述监控目标，并拿回一份经过校验的异常检测配置](/blog/observabilitys-sixth-sense-grounding-anomaly-detection-in-reality/)。
-- Jesus Espino 发布了 [Go v1.27 的交互式漫游](/blog/go-1-27/)，讲这门语言最新版本的主要特性与变化。
+- Jean-Jerome Schmidt-Soisson [论证了开源本身就是一种好的营销策略](https://victoriametrics.com/blog/open-source-is-good-marketing/)。
+- Phuong Lee 延续 Go 并发系列，[写了 sync.Map 与它的 hash trie 设计](https://victoriametrics.com/blog/go-sync-map-hash-trie/)。
+- Diana Todea 观察了 vmanomaly 搭配 MCP 与自然语言 AI skills 之后，如何[让工程师用大白话描述监控目标，并拿回一份经过校验的异常检测配置](https://victoriametrics.com/blog/observabilitys-sixth-sense-grounding-anomaly-detection-in-reality/)。
+- Jesus Espino 发布了 [Go v1.27 的交互式漫游](https://victoriametrics.com/blog/go-1-27/)，讲这门语言最新版本的主要特性与变化。
 
 ## VictoriaMetrics 1.151.0 发布：修复关键的 HTTP Basic Auth 绕过漏洞
 
@@ -76,7 +76,7 @@
 
 ## vmanomaly v1.30.3-v1.30.4 发布：分片更稳定、模型状态恢复更可靠
 
-这次 vmanomaly 发布建立在[2026 年第二季度交付的新特性](/blog/victoriametrics-anomaly-detection-updates-2026-q2/)之上。
+这次 vmanomaly 发布建立在[2026 年第二季度交付的新特性](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q2/)之上。
 
 我们建议直接升级到 [v1.30.4](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1304)，因为 v1.30.3 对 v1.130.0 到 v1.30.2 创建的 Temporal Envelope checkpoint 可能出现推理失败。vmanomaly v1.30.4 修复了所有多变量 Temporal Envelope checkpoint 的兼容性问题。在有状态滚动升级之前，请先运行 `--dryRun`，或使用 [MCP/skills 兼容性检查](https://docs.victoriametrics.com/ai-tools/)提前发现问题。细节见[迁移指南](https://docs.victoriametrics.com/anomaly-detection/migration/)。
 
@@ -120,10 +120,10 @@ JetBrains 为 Go v1.27 举办了发布派对，Jesus Espino 受邀讲了 Go Sele
 
 八月的更新就到这里，下个月继续。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [observability](/blog/tags/observability/)
-- [new features](/blog/tags/new-features/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [new features](https://victoriametrics.com/blog/tags/new-features/)
 
 ---
 

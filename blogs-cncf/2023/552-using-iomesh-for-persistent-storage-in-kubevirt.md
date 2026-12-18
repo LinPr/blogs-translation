@@ -33,8 +33,7 @@
 - **容器为中心（Container-centric）**：在这类方案中，用户在部署于裸金属之上的 Kubernetes 集群里创建、运行和管理 VM。借助 Kubernetes API，用户可以在同一个集群中对 VM 和容器实现集中管理。示例方案：KubeVirt。
 - **共存（Coexist）**：在这类方案中，用户在虚拟化环境里创建、运行和管理 VM 与容器。用户部署 hypervisor（或 HCI），用若干台 VM 承载 Kubernetes 集群，这些集群与 VM 一起通过虚拟网络统一管理。示例方案：VMware Tanzu 与 [SmartX SKS](https://www.smartx.com/global/smtx-kubernetes-service/)。想进一步了解共存方案，可参阅：[Kubernetes on VMs vs. Bare Metal: Comparison of Architecture and Capabilities](https://www.smartx.com/blog/2023/08/k8s-deployment-environment-comparison-en/)。
 
-{{< figure src="/images/posts/cncf/552-using-iomesh-for-persistent-storage-in-kubevirt/01-two-routes.svg"
-    caption="两条融合路线：共存方案里 Kubernetes 跑在 hypervisor 之上的 VM 中；容器为中心方案里 Kubernetes 直接跑在裸金属上，VM 由 KubeVirt 以 Pod 形式承载，与容器共用同一套 API。" >}}
+![两条融合路线：共存方案里 Kubernetes 跑在 hypervisor 之上的 VM 中；容器为中心方案里 Kubernetes 直接跑在裸金属上，VM 由 KubeVirt 以 Pod 形式承载，与容器共用同一套 API。](/images/posts/cncf/552-using-iomesh-for-persistent-storage-in-kubevirt/01-two-routes.svg)
 
 作为容器为中心的方案，KubeVirt 让用户通过 Kubernetes API 集中管理容器与 VM。由于管理员只需熟悉 Kubernetes 的操作，这降低了运维（O&M）的复杂度。此外，传统虚拟化依赖厂商的私有 API，而 KubeVirt 通过 Kubernetes API 与 Kubernetes 无缝集成；这种紧密集成让用户可以轻松接入 Kubernetes 丰富的生态，使用其中的监控、日志、网络、存储等各类工具。
 

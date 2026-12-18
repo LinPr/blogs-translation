@@ -17,11 +17,11 @@
 
 ## 导读
 
-2021 年推出 Pyroscope 时，我们有一个清晰的目标：给开发者一个强大的开源持续性能分析（continuous profiling）工具，用于采集、存储与分析 profiling 数据。Grafana Labs 也怀着类似的目标发布了 Grafana Phlare——一个水平可扩展、高可用的开源 profiling 方案，灵感来自 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)、[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 与 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 这些数据库。（全文分 4 个小节展开。）
+2021 年推出 Pyroscope 时，我们有一个清晰的目标：给开发者一个强大的开源持续性能分析（continuous profiling）工具，用于采集、存储与分析 profiling 数据。Grafana Labs 也怀着类似的目标发布了 Grafana Phlare——一个水平可扩展、高可用的开源 profiling 方案，灵感来自 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 与 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 这些数据库。（全文分 4 个小节展开。）
 
 ---
 
-我们意识到这两个开源项目的优势正好互补，于是在 3 月，[Pyroscope 加入了 Grafana Labs](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)。此后我们一直在努力把这两个持续性能分析项目的精华汇入同一个工具——现在叫 [Grafana Pyroscope](/oss/pyroscope/?pg=blog&plcmt=body-txt)——让开发者能更深入地看到自己代码的资源使用情况。
+我们意识到这两个开源项目的优势正好互补，于是在 3 月，[Pyroscope 加入了 Grafana Labs](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)。此后我们一直在努力把这两个持续性能分析项目的精华汇入同一个工具——现在叫 [Grafana Pyroscope](https://grafana.com/oss/pyroscope/?pg=blog&plcmt=body-txt)——让开发者能更深入地看到自己代码的资源使用情况。
 
 今天我们很自豪地分享合并后项目的首个版本：Grafana Pyroscope 1.0 是最高效、最可扩展的[开源性能分析数据库](https://github.com/grafana/pyroscope)，既提供低开销的客户端插桩，也提供可靠的服务器端能力。
 
@@ -79,23 +79,23 @@ Grafana Pyroscope 1.0 是为摄入、存储与查询**任何**规模、**任何*
 
 升级到 Grafana Pyroscope 1.0 只需几步，无论你是从 Phlare 迁移还是从旧版 Pyroscope 升级。对许多人来说，升级就像这样简单：
 
-1. 把配置从旧格式迁移到新格式。（旧配置通常在 `/etc/pyroscope/server.yml`，新配置在 `/etc/pyroscope/config.yaml`。）所有配置参数的详细说明在[这里](/docs/pyroscope/next/configure-server/reference-configuration-parameters/?pg=blog&plcmt=body-txt)。
+1. 把配置从旧格式迁移到新格式。（旧配置通常在 `/etc/pyroscope/server.yml`，新配置在 `/etc/pyroscope/config.yaml`。）所有配置参数的详细说明在[这里](https://grafana.com/docs/pyroscope/next/configure-server/reference-configuration-parameters/?pg=blog&plcmt=body-txt)。
 2. 把 Docker 镜像从 `pyroscope/pyroscope` 升级到 `grafana/pyroscope`。新镜像的链接在[这里](https://hub.docker.com/r/grafana/pyroscope)。
 3. 删除旧数据（通常在 `/var/lib/pyroscope`）。
 
-话虽如此，由于每个人的配置都有点不同，无论你从 Phlare 还是旧版 Pyroscope 迁移，我们建议查阅我们的[升级指南](/docs/pyroscope/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
+话虽如此，由于每个人的配置都有点不同，无论你从 Phlare 还是旧版 Pyroscope 迁移，我们建议查阅我们的[升级指南](https://grafana.com/docs/pyroscope/latest/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 ## Grafana Pyroscope 的路线图
 
 我们把 Grafana Pyroscope 1.0 这个版本视为一个里程碑，因为它为项目建立了坚实的基础——为可扩展性、以及与其他遥测信号的互操作性而构建。过去几年我们学到的是：持续性能分析只有在能轻松与日志、指标、追踪及其他可观测性数据关联时，才提供最大的价值。
 
-为此，对我们 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中全托管可观测性栈的用户，我们还加入了 [Grafana Cloud Profiles](/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt)——由 Pyroscope 驱动的托管持续性能分析方案。Grafana Cloud Profiles 在所有套餐都可加购，包括我们慷慨的永久免费计划（含 50GB profiles）。
+为此，对我们 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中全托管可观测性栈的用户，我们还加入了 [Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt)——由 Pyroscope 驱动的托管持续性能分析方案。Grafana Cloud Profiles 在所有套餐都可加购，包括我们慷慨的永久免费计划（含 50GB profiles）。
 
 既然 Pyroscope 1.0 已发布，我们要回头处理一些社区请求——这些请求在合并期间被搁置，以便更好地达成上述目标。（感谢你们的耐心！）以下是一些最常见的请求与即将到来的事项：
 
 ### 改进的性能分析工作流
 
-我们的目标是在 Pyroscope 新基础之上，加入把 profiling 原生嵌入你日常工作流的功能。这意味着要加入这类特性：GitHub PR 中的火焰图 diff、金丝雀部署、profile 引导优化（PGO）、把 profiling 与 [Grafana k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 这类负载测试工具集成，以及与 VS Code 这类可视化编辑器集成。
+我们的目标是在 Pyroscope 新基础之上，加入把 profiling 原生嵌入你日常工作流的功能。这意味着要加入这类特性：GitHub PR 中的火焰图 diff、金丝雀部署、profile 引导优化（PGO）、把 profiling 与 [Grafana k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 这类负载测试工具集成，以及与 VS Code 这类可视化编辑器集成。
 
 ### OpenTelemetry 原生 profiling
 
@@ -111,7 +111,7 @@ Grafana Pyroscope 1.0 是为摄入、存储与查询**任何**规模、**任何*
 
 ### 用 eBPF 实现高效 profiling
 
-我们大幅改进了 [eBPF 集成](/docs/pyroscope/next/configure-client/grafana-agent/ebpf/?pg=blog&plcmt=body-txt)，经过大量内部测试与社区反馈，我们对 eBPF 可能如何改变 profiling 的方式感到兴奋。我们的 eBPF 集成对某些语言（比如 Golang）已经强得惊人，我们正在努力让它对另一些语言（比如 Python、Java 与 .NET）更稳健。
+我们大幅改进了 [eBPF 集成](https://grafana.com/docs/pyroscope/next/configure-client/grafana-agent/ebpf/?pg=blog&plcmt=body-txt)，经过大量内部测试与社区反馈，我们对 eBPF 可能如何改变 profiling 的方式感到兴奋。我们的 eBPF 集成对某些语言（比如 Golang）已经强得惊人，我们正在努力让它对另一些语言（比如 Python、Java 与 .NET）更稳健。
 
 ### 持续性能分析的培训与学习模块
 
@@ -123,7 +123,7 @@ Grafana Pyroscope 的设计目标是直接嵌入你现有的工作流，为你�
 
 和我们一起继续演进与改进 Grafana Pyroscope 1.0 的持续性能分析！我们很想听听你的想法与反馈。你可以在 [GitHub](https://github.com/grafana/pyroscope) 上联系 Pyroscope 团队，或在 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=grafana-pyroscope-1-0-release-continuous-profiling&plcmt=in-text) 的 #pyroscope 频道找我们。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是上手持续性能分析、指标、日志、追踪与仪表盘最简单的方式。我们有慷慨的永久免费额度，包含 50GB profiles，以及每月 3 个活跃用户可用的 10k 指标、50GB 日志与 50GB 追踪。* *[今天就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是上手持续性能分析、指标、日志、追踪与仪表盘最简单的方式。我们有慷慨的永久免费额度，包含 50GB profiles，以及每月 3 个活跃用户可用的 10k 指标、50GB 日志与 50GB 追踪。* *[今天就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

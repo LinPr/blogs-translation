@@ -17,60 +17,60 @@
 
 ## 导读
 
-我们持续在 Grafana Cloud 中推出有用的更新与有趣的功能——它是我们由开源 Grafana LGTM Stack 驱动的全托管可观测性平台：[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责任务追踪（traces）、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标。（全文分 4 个小节展开。）
+我们持续在 Grafana Cloud 中推出有用的更新与有趣的功能——它是我们由开源 Grafana LGTM Stack 驱动的全托管可观测性平台：[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责任务追踪（traces）、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标。（全文分 4 个小节展开。）
 
 ---
 
-万一你错过了，这里是本月 Grafana Cloud 最新、最棒更新的月度汇总。你也可以查看我们的 [Grafana Cloud 新特性文档](/whats-new/?pg=blog&plcmt=body-txt) 来探索*所有*最新功能。
+万一你错过了，这里是本月 Grafana Cloud 最新、最棒更新的月度汇总。你也可以查看我们的 [Grafana Cloud 新特性文档](https://grafana.com/whats-new/?pg=blog&plcmt=body-txt) 来探索*所有*最新功能。
 
-还不是 Grafana Cloud 用户？[今天注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号吧！用我们慷慨的 Cloud Free 套餐，你可以免费试用这些功能（以及更多）。
+还不是 Grafana Cloud 用户？[今天注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号吧！用我们慷慨的 Cloud Free 套餐，你可以免费试用这些功能（以及更多）。
 
 ## Kubernetes Monitoring 中对 EC2 实例与 GPU 的更深入洞察
 
-本月，[Grafana Cloud Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 有两个新特性，可以帮你更快排查问题，并更深入地了解你的 Kubernetes 环境。
+本月，[Grafana Cloud Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 有两个新特性，可以帮你更快排查问题，并更深入地了解你的 Kubernetes 环境。
 
-首先，当某个 Amazon EC2 实例正在影响性能或稳定性时，你现在可以轻松从 Kubernetes Monitoring 跳转到 [Cloud Provider Observability](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=blog&plcmt=body-txt) 中的该实例。无论是节点故障、资源耗尽，还是实例不可达，这种无缝的跨层可见性都免去了手工猜测，也免去了上下文切换。
+首先，当某个 Amazon EC2 实例正在影响性能或稳定性时，你现在可以轻松从 Kubernetes Monitoring 跳转到 [Cloud Provider Observability](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/?pg=blog&plcmt=body-txt) 中的该实例。无论是节点故障、资源耗尽，还是实例不可达，这种无缝的跨层可见性都免去了手工猜测，也免去了上下文切换。
 
-此外，你现在可以在 Kubernetes Monitoring 的 **Cluster** 和 **Node detail** 页面的 [**GPU** 标签页](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt/#gpu-tabs)上查看 GPU 使用率 panel。这能帮你发现集群内的 Nvidia GPU 是否被恰当利用，以及工作负载是否拿到了并正在使用已分配的 GPU 资源。
+此外，你现在可以在 Kubernetes Monitoring 的 **Cluster** 和 **Node detail** 页面的 [**GPU** 标签页](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt/#gpu-tabs)上查看 GPU 使用率 panel。这能帮你发现集群内的 Nvidia GPU 是否被恰当利用，以及工作负载是否拿到了并正在使用已分配的 GPU 资源。
 
-想进一步了解，请查看我们的[技术文档](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt/#access-nodes-in-cloud-provider-accounts)。
+想进一步了解，请查看我们的[技术文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt/#access-nodes-in-cloud-provider-accounts)。
 
 ## Fleet Management 中更安全、更易清理
 
-本月我们分享两个与 [Grafana Fleet Management](/docs/grafana-cloud/send-data/fleet-management/?pg=blog&plcmt=body-txt) 有关的令人兴奋的更新：支持 AWS PrivateLink，以及一个自动清理 collector 清单的新流程。
+本月我们分享两个与 [Grafana Fleet Management](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/?pg=blog&plcmt=body-txt) 有关的令人兴奋的更新：支持 AWS PrivateLink，以及一个自动清理 collector 清单的新流程。
 
 ### 支持 AWS PrivateLink
 
-Fleet Management 现在[支持 Amazon Web Service（AWS）PrivateLink](/whats-new/2025-06-30-grafana-fleet-management-support-for-aws-privatelink/?pg=blog&plcmt=body-txt)，让你可以在不使用公网的情况下，把虚拟私有云（VPC）安全地连到 Fleet Management API。
+Fleet Management 现在[支持 Amazon Web Service（AWS）PrivateLink](https://grafana.com/whats-new/2025-06-30-grafana-fleet-management-support-for-aws-privatelink/?pg=blog&plcmt=body-txt)，让你可以在不使用公网的情况下，把虚拟私有云（VPC）安全地连到 Fleet Management API。
 
 借助 AWS PrivateLink，你可以：
 
 - 降低 AWS 出网（egress）成本
 - 把数据保留在 Amazon 网络内，从而提升安全性
 
-你现在就可以[查看我们的文档](/docs/grafana-cloud/send-data/fleet-management/set-up/connectivity-options/aws-privatelink/?pg=blog&plcmt=body-txt)来配置安全连接。
+你现在就可以[查看我们的文档](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/set-up/connectivity-options/aws-privatelink/?pg=blog&plcmt=body-txt)来配置安全连接。
 
 ### Collector 清单清理
 
-从清单中手动删除[不活跃 collector](/docs/grafana-cloud/send-data/fleet-management/manage-fleet/collectors/collector-status/?pg=blog&plcmt=body-txt/#inactive-collectors) 的日子结束了。
+从清单中手动删除[不活跃 collector](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/manage-fleet/collectors/collector-status/?pg=blog&plcmt=body-txt/#inactive-collectors) 的日子结束了。
 
-Fleet Management 现在会[自动把 collector 标记为不活跃](/whats-new/2025-06-25-collector-inventory-cleanup-in-fleet-management/?pg=blog&plcmt=body-txt)——如果它们在过去三小时内没有拉取过远程配置。不活跃满 30 天的 collector 会从你的清单中被删除。
+Fleet Management 现在会[自动把 collector 标记为不活跃](https://grafana.com/whats-new/2025-06-25-collector-inventory-cleanup-in-fleet-management/?pg=blog&plcmt=body-txt)——如果它们在过去三小时内没有拉取过远程配置。不活跃满 30 天的 collector 会从你的清单中被删除。
 
 默认情况下，不活跃的 collector 在 Fleet Management 应用中被隐藏。你可以把过滤器切到 **Inactive** 来查看它们。
 
-想进一步了解，请访问我们的 [Fleet Management 文档](/docs/grafana-cloud/send-data/fleet-management/manage-fleet/collectors/collector-status/?pg=blog&plcmt=body-txt#inactive-collectors)。
+想进一步了解，请访问我们的 [Fleet Management 文档](https://grafana.com/docs/grafana-cloud/send-data/fleet-management/manage-fleet/collectors/collector-status/?pg=blog&plcmt=body-txt#inactive-collectors)。
 
 ## 更快地享受 Adaptive Metrics 的好处
 
-[Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 是一个指标管理与基数（cardinality）优化工具，通过聚合消除未被使用或只被部分使用的指标。现在，借助[新的自动应用（auto-apply）特性](/whats-new/2025-07-03-auto-apply-for-adaptive-metrics/?pg=blog&plcmt=body-txt)，你能更快地获得 Adaptive Metrics 的所有好处——它是 Grafana Cloud 中 [Adaptive Telemetry](/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text) 解决方案套件的一部分。
+[Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 是一个指标管理与基数（cardinality）优化工具，通过聚合消除未被使用或只被部分使用的指标。现在，借助[新的自动应用（auto-apply）特性](https://grafana.com/whats-new/2025-07-03-auto-apply-for-adaptive-metrics/?pg=blog&plcmt=body-txt)，你能更快地获得 Adaptive Metrics 的所有好处——它是 Grafana Cloud 中 [Adaptive Telemetry](https://grafana.com/blog/2025/01/14/what-is-adaptive-telemetry-and-how-can-it-reduce-mttr-noise-and-cost/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text) 解决方案套件的一部分。
 
 使用 auto-apply，建议会被自动应用，无需人工介入。它通过让你少花时间审阅建议，帮你最大化成本节省与可观测性成果。
 
 你可以通过 Adaptive Metrics 的 GUI、API 或 Terraform provider 启用 auto-apply。auto-apply 还可以选择性地与分段（segmentation）配合；把你的建议再细分，以便按团队管理，并选择在分段级别自动应用。
 
-该特性目前处于公开预览阶段。我们建议你在开启 auto-apply 之前先使用[豁免（Exemptions）特性](/blog/2024/08/22/how-to-aggregate-metrics-but-retain-critical-data-introducing-exemptions-in-adaptive-metrics/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text)，以确保任何关键指标不会被无意中聚合掉。
+该特性目前处于公开预览阶段。我们建议你在开启 auto-apply 之前先使用[豁免（Exemptions）特性](https://grafana.com/blog/2024/08/22/how-to-aggregate-metrics-but-retain-critical-data-introducing-exemptions-in-adaptive-metrics/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text)，以确保任何关键指标不会被无意中聚合掉。
 
-你可以在我们的 [Adaptive Metrics 文档](/docs/grafana-cloud/cost-management-and-billing/adaptive-telemetry/adaptive-metrics/auto-apply/?pg=blog&plcmt=body-txt)中了解更多关于配置 auto-apply 的内容。
+你可以在我们的 [Adaptive Metrics 文档](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/adaptive-telemetry/adaptive-metrics/auto-apply/?pg=blog&plcmt=body-txt)中了解更多关于配置 auto-apply 的内容。
 
 ## Dashboard 与可视化更新
 
@@ -78,25 +78,25 @@ Fleet Management 现在会[自动把 collector 标记为不活跃](/whats-new/20
 
 ### 回归分析 transformation
 
-在 Grafana 中，[transformation](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text) 是在系统应用可视化之前对查询返回数据进行操作的强大方式。本月我们分享：[**回归分析（regression analysis）**](/whats-new/2025-07-21-transformations--regression-analysis/?pg=blog&plcmt=body-txt) transformation 现已正式可用（generally available）。
+在 Grafana 中，[transformation](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text) 是在系统应用可视化之前对查询返回数据进行操作的强大方式。本月我们分享：[**回归分析（regression analysis）**](https://grafana.com/whats-new/2025-07-21-transformations--regression-analysis/?pg=blog&plcmt=body-txt) transformation 现已正式可用（generally available）。
 
 这个新 transformation 会把一个数学函数——线性回归（如下图）或多项式回归——拟合到任意数据集上，以预测在某个时间点上、原始数据集中可能没有体现的取值。
 
 换句话说，你在创建一个新的 data frame，其中包含由统计模型预测出的值，这在试图从混乱数据中找出趋势时特别有用。
 
-你可以在 Grafana Play 上[看一个示例](https://play.grafana.org/goto/9o1-SMyNg?orgId=1)，并在我们的[文档](/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/transform-data/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text#regression-analysis)中了解更多。
+你可以在 Grafana Play 上[看一个示例](https://play.grafana.org/goto/9o1-SMyNg?orgId=1)，并在我们的[文档](https://grafana.com/docs/grafana-cloud/visualizations/panels-visualizations/query-transform-data/transform-data/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text#regression-analysis)中了解更多。
 
 ### 可视化动作中支持自定义变量
 
-在可视化动作中[定义自定义变量](/whats-new/2025-07-14-custom-variable-support-in-visualization-actions/?pg=blog&plcmt=body-txt)的能力现在也已正式可用。
+在可视化动作中[定义自定义变量](https://grafana.com/whats-new/2025-07-14-custom-variable-support-in-visualization-actions/?pg=blog&plcmt=body-txt)的能力现在也已正式可用。
 
-当你触发一个[动作](/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text#actions)（例如一次 API 请求）时，系统会提示你为这些变量提供输入。这让动作更具动态性和交互性，让你能实时定制请求，而无需修改 dashboard 配置。
+当你触发一个[动作](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text#actions)（例如一次 API 请求）时，系统会提示你为这些变量提供输入。这让动作更具动态性和交互性，让你能实时定制请求，而无需修改 dashboard 配置。
 
 这个特性在你触发告警、过滤 API 调用或向外部系统发送用户自定义参数时特别有用。
 
 ### 增强的自定义货币格式
 
-现在可以[显示精确的财务数值](/whats-new/2025-06-12-enhanced-custom-currency-format--display-exact-financial-values/?pg=blog&plcmt=body-txt)（或对其做缩写），让你对 dashboard 中显示什么有更多控制。
+现在可以[显示精确的财务数值](https://grafana.com/whats-new/2025-06-12-enhanced-custom-currency-format--display-exact-financial-values/?pg=blog&plcmt=body-txt)（或对其做缩写），让你对 dashboard 中显示什么有更多控制。
 
 此前，Grafana 会自动缩写较大的货币值——例如 `$1,235,667` 会被缩写为 `$1.24M`，`$555,558` 会变成 `$555.6K`。虽然这对大多数可视化都挺好，但财务数据往往要求数值精确到分。
 
@@ -110,9 +110,9 @@ Fleet Management 现在会[自动把 collector 标记为不活跃](/whats-new/20
 
 ### 查询变量的静态选项
 
-现在可以为查询变量[定义额外的静态选项](/whats-new/2025-07-14-static-options-for-query-variables/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text)，使其与通过查询数据源取回的选项一起出现。这给你更多灵活性，允许你创建诸如"值未设置"或"亚洲所有集群"这样的选项。
+现在可以为查询变量[定义额外的静态选项](https://grafana.com/whats-new/2025-07-14-static-options-for-query-variables/?pg=grafana-cloud-updates-deeper-insights-in-kubernetes-monitoring-adaptive-metrics-updates-and-more&plcmt=in-text)，使其与通过查询数据源取回的选项一起出现。这给你更多灵活性，允许你创建诸如"值未设置"或"亚洲所有集群"这样的选项。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手事件响应与管理最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&redirectPath=irm&plcmt=in-text)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手事件响应与管理最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&redirectPath=irm&plcmt=in-text)**！*
 
 ---
 

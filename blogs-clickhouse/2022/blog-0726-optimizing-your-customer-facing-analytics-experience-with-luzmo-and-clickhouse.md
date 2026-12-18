@@ -39,7 +39,7 @@
 
 下面你会看到，如何用 [Luzmo](https://www.luzmo.com) 做可视化、用 ClickHouse 做数据基础设施，搭建一套嵌入式分析方案。
 
-{{< figure src="/images/posts/clickhouse/blog-0726-optimizing-your-customer-facing-analytics-experience-with-luzmo-and-clickhouse/01-flow.svg" caption="嵌入式分析的四段链路：业务应用在服务端签发 SSO token，浏览器里的 Luzmo 嵌入组件带着 token 调 Luzmo API，Luzmo 再用这份用户上下文去查 ClickHouse 里的分析表——认证始终留在你自己的后端。" >}}
+![嵌入式分析的四段链路：业务应用在服务端签发 SSO token，浏览器里的 Luzmo 嵌入组件带着 token 调 Luzmo API，Luzmo 再用这份用户上下文去查 ClickHouse 里的分析表——认证始终留在你自己的后端。](/images/posts/clickhouse/blog-0726-optimizing-your-customer-facing-analytics-experience-with-luzmo-and-clickhouse/01-flow.svg)
 
 ## 用 Luzmo 构建嵌入式分析
 

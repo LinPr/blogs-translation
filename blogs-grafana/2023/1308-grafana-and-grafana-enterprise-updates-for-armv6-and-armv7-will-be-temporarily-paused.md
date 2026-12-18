@@ -25,7 +25,7 @@
 
 值得为 Go 团队说句公道话：这个 bug 的性质很难复现。在 Go 团队持续努力解决该问题的同时，我们决定暂停面向 32 位 ARM 版本的 Grafana 与 Grafana Enterprise 发布，以免中断我们的自动化测试与发布流程。
 
-在此期间，你仍然可以使用[我们的 Grafana 下载页面](/grafana/download?platform=arm&pg=grafana-and-grafana-enterprise-updates-for-armv6-and-armv7-will-be-temporarily-paused&plcmt=in-text)上提供的最新 ARMv6 与 ARMv7 构建。这些版本的 Grafana 与 Grafana Enterprise 是稳定的，并将继续正常工作。
+在此期间，你仍然可以使用[我们的 Grafana 下载页面](https://grafana.com/grafana/download?platform=arm&pg=grafana-and-grafana-enterprise-updates-for-armv6-and-armv7-will-be-temporarily-paused&plcmt=in-text)上提供的最新 ARMv6 与 ARMv7 构建。这些版本的 Grafana 与 Grafana Enterprise 是稳定的，并将继续正常工作。
 
 下图示意这次暂停的范围：
 

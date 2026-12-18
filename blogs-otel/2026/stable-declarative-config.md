@@ -20,15 +20,15 @@
 
 ## 发生了什么？
 
-[声明式配置规范](/docs/specs/otel/configuration/#declarative-configuration)的关键部分已标记为稳定，包括：
+[声明式配置规范](https://opentelemetry.io/docs/specs/otel/configuration/#declarative-configuration)的关键部分已标记为稳定，包括：
 
 - 数据模型的 JSON schema，定义于 [opentelemetry-configuration](https://github.com/open-telemetry/opentelemetry-configuration)，该仓库已发布稳定的 `1.0.0` 版本
-- 文件中数据模型的 YAML 表示（[规范链接](/docs/specs/otel/configuration/data-model/#yaml-file-format)）
-- 数据模型的内存表示（[规范链接](/docs/specs/otel/configuration/sdk/#in-memory-configuration-model)）
-- YAML 映射节点的通用表示 `ConfigProperties`（[规范链接](/docs/specs/otel/configuration/api/#configprovider)）
-- 在数据模型中引用自定义插件组件的机制 `PluginComponentProvider`（[规范链接](/docs/specs/otel/configuration/sdk/#plugincomponentprovider)）
-- 用于解析 YAML 文件并实例化 SDK 组件的 SDK 操作 `Parse` 和 `Create`（[规范链接](/docs/specs/otel/configuration/sdk/#sdk-operations)）
-- 用于指示应使用声明式配置并指向配置文件路径的标准环境变量 `OTEL_CONFIG_FILE`（[规范链接](/docs/specs/otel/configuration/sdk-environment-variables/#declarative-configuration)）
+- 文件中数据模型的 YAML 表示（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/data-model/#yaml-file-format)）
+- 数据模型的内存表示（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/sdk/#in-memory-configuration-model)）
+- YAML 映射节点的通用表示 `ConfigProperties`（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/api/#configprovider)）
+- 在数据模型中引用自定义插件组件的机制 `PluginComponentProvider`（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/sdk/#plugincomponentprovider)）
+- 用于解析 YAML 文件并实例化 SDK 组件的 SDK 操作 `Parse` 和 `Create`（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/sdk/#sdk-operations)）
+- 用于指示应使用声明式配置并指向配置文件路径的标准环境变量 `OTEL_CONFIG_FILE`（[规范链接](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/#declarative-configuration)）
 
 > 💡 **译注**：声明式配置（Declarative Configuration）是 OpenTelemetry 提供的一种通过 YAML/JSON 文件统一配置 SDK 的方式，旨在替代分散的环境变量配置。数据模型（data model）定义了配置的结构，JSON Schema 用于校验配置文件的正确性。
 

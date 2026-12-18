@@ -43,8 +43,7 @@ Linkerd 靠 mTLS 自动加密通信的能力，一直是它的招牌特性之一
 
 下图是这套方案的整体拓扑。
 
-{{< figure src="/images/posts/cncf/742-workshop-recap-linkerd-certificate-management-with-vault/01-topology.svg"
-    caption="Linkerd + Vault 的外部 CA 拓扑：Vault 在集群外持有根私钥并签发中间 CA，cert-manager 在集群内发起 CSR 取回 identity issuer，trust-manager 只把公钥部分同步给 Linkerd。" >}}
+![Linkerd + Vault 的外部 CA 拓扑：Vault 在集群外持有根私钥并签发中间 CA，cert-manager 在集群内发起 CSR 取回 identity issuer，trust-manager 只把公钥部分同步给 Linkerd。](/images/posts/cncf/742-workshop-recap-linkerd-certificate-management-with-vault/01-topology.svg)
 
 ## 环境搭建
 
@@ -464,8 +463,7 @@ linkerd-identity-trust-roots            True     Synced   4s
 
 下图把这两个证书在信任链中的位置画了出来。
 
-{{< figure src="/images/posts/cncf/742-workshop-recap-linkerd-certificate-management-with-vault/02-trust-chain.svg"
-    caption="Linkerd 的两级证书体系：trust anchor 是链的根、私钥留在 Vault；identity issuer 是可频繁轮换的中间 CA，签发各 proxy 的短期证书。" >}}
+![Linkerd 的两级证书体系：trust anchor 是链的根、私钥留在 Vault；identity issuer 是可频繁轮换的中间 CA，签发各 proxy 的短期证书。](/images/posts/cncf/742-workshop-recap-linkerd-certificate-management-with-vault/02-trust-chain.svg)
 
 ## 安装 Linkerd
 

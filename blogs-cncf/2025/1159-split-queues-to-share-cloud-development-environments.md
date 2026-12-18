@@ -35,8 +35,7 @@
 
 下图示意这套拆分关系：
 
-{{< figure src="/images/posts/cncf/1159-split-queues-to-share-cloud-development-environments/01-queue-splitting.svg"
-    caption="队列拆分：operator 顶替部署版应用消费原始 SQS 队列，按消息属性过滤后分别转发到 Amy、Bruno 与部署版的临时队列，三方互不抢消息。" >}}
+![队列拆分：operator 顶替部署版应用消费原始 SQS 队列，按消息属性过滤后分别转发到 Amy、Bruno 与部署版的临时队列，三方互不抢消息。](/images/posts/cncf/1159-split-queues-to-share-cloud-development-environments/01-queue-splitting.svg)
 
 **两个用户的故事**
 
@@ -65,8 +64,7 @@
 
 现在假设 Amy 的队友 Bruno 想修 consumer 服务里的某个 bug。他也希望自己本地跑的应用能从队列读消息。Bruno 只需要在自己的 mirrord 配置文件里设置他自己的过滤器（例如 `"x-pg-tenant": "^Bruno$"`），确保他为了调试而生成的消息匹配这个过滤器，就能在同一时间和 Amy 处理同一个服务、从同一条队列消费消息。在背后，Amy 与 Bruno 同时拆分这条队列时，配置长这样：
 
-{{< figure src="/images/posts/cncf/1159-split-queues-to-share-cloud-development-environments/02-two-users.svg"
-    caption="两人同时拆分同一条队列：消息属性决定归属，operator 是唯一的消费方，本地与集群的应用各自只看到自己的临时队列。" >}}
+![两人同时拆分同一条队列：消息属性决定归属，operator 是唯一的消费方，本地与集群的应用各自只看到自己的临时队列。](/images/posts/cncf/1159-split-queues-to-share-cloud-development-environments/02-two-users.svg)
 
 **试一试，保持联系**
 

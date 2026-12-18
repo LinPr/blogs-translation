@@ -59,8 +59,7 @@ Devtron 引入了一项新功能，让你可以在确保所有必要检查都已
 
 传统 CI 与 CD 机制对遗留系统是有效的，但在现代云原生系统面前，它们确实在若干方面力有不逮。两者的差别可以这样对照：
 
-{{< figure src="/images/posts/cncf/1111-application-promotion-in-devtron/02-traditional-vs-promotion.svg"
-    caption="传统线性 CI/CD 与 GitOps + 应用晋升的对照：前者把多环境逻辑写进 CI 脚本，后者把顺序、审批、回滚与配置作为平台能力承载。" >}}
+![传统线性 CI/CD 与 GitOps + 应用晋升的对照：前者把多环境逻辑写进 CI 脚本，后者把顺序、审批、回滚与配置作为平台能力承载。](/images/posts/cncf/1111-application-promotion-in-devtron/02-traditional-vs-promotion.svg)
 
 你可能会遇到的一些关键挑战包括：
 
@@ -93,8 +92,7 @@ Devtron 是一个开源 Kubernetes 管理平台，帮助把整个 CI/CD 过程�
 
 下图示意一条典型的晋升链路：
 
-{{< figure src="/images/posts/cncf/1111-application-promotion-in-devtron/01-promotion-pipeline.svg"
-    caption="Devtron 的跨环境晋升：CI 产出后先并行进入 utils 与 devtron-demo，通过检查后依次晋升到 staging 与 production，每一跳都可挂审批策略。" >}}
+![Devtron 的跨环境晋升：CI 产出后先并行进入 utils 与 devtron-demo，通过检查后依次晋升到 staging 与 production，每一跳都可挂审批策略。](/images/posts/cncf/1111-application-promotion-in-devtron/01-promotion-pipeline.svg)
 
 在上图中你可以看到，该 Web 应用被构建出来后，先被部署到 `utils` 环境，同时也被部署到 `devtron-demo` 环境。如果 `utils` 环境中的所有检查都通过，应用就会被晋升到 `staging` 环境，随后再晋升到 `production` 环境。Devtron 还允许你为不同的部署应用审批策略。如果发生任何失败，Devtron 支持便捷的一键回滚。
 

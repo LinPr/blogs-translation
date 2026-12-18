@@ -38,8 +38,7 @@
 
 延迟不是在某一个点上产生的，而是在从采集到查询的整条链路上逐段累积起来的：
 
-{{< figure src="/images/posts/cncf/778-why-you-may-be-dropping-key-mobile-data-from-your-observability-solution/02-delay-path.svg"
-    caption="移动数据的延迟链路：崩溃现场只能先写本地文件，上报要等下次启动或联网恢复，到达服务端时已经是乱序的，最终的成本压力落在入库与查询的时间窗口上。" >}}
+![移动数据的延迟链路：崩溃现场只能先写本地文件，上报要等下次启动或联网恢复，到达服务端时已经是乱序的，最终的成本压力落在入库与查询的时间窗口上。](/images/posts/cncf/778-why-you-may-be-dropping-key-mobile-data-from-your-observability-solution/02-delay-path.svg)
 
 移动 App 在数据延迟特征上差异的一个关键来源，是它们的使用模式。想想那些在偏远地区用来导航步道的健康与健身类 App，或者仓库、农业区域、石油钻井平台上使用的内部生产力 App。凡是连通性紧张的地方，你往往会看到更大的数据延迟。
 
@@ -75,8 +74,7 @@
 
 那为什么不按正确的方式做，把数据映射到事件真正发生的时刻呢？这样做的话，你必须在写入侧或查询侧付出代价，有时两边都要付。大多数在成本可控价位上支持规模化的常用数据库，都有一些取舍，使得「写入延迟数据」并不是件轻松的事。不过，如果你选择更简单的写入方式，代价就会落到查询侧：根据你决定支持多少延迟，你可能要查询比正常情况下（非延迟数据）多出**一个数量级**的数据。
 
-{{< figure src="/images/posts/cncf/778-why-you-may-be-dropping-key-mobile-data-from-your-observability-solution/01-event-time-vs-ingest-time.svg"
-    caption="同一个崩溃事件在两种打点方式下的差别：按接收时间打点写入简单，但会把旧版本的历史崩溃混进当前窗口；按事件时间打点归因正确，代价是写入侧要能接纳迟到数据、查询侧要扫更长的时间范围。" >}}
+![同一个崩溃事件在两种打点方式下的差别：按接收时间打点写入简单，但会把旧版本的历史崩溃混进当前窗口；按事件时间打点归因正确，代价是写入侧要能接纳迟到数据、查询侧要扫更长的时间范围。](/images/posts/cncf/778-why-you-may-be-dropping-key-mobile-data-from-your-observability-solution/01-event-time-vs-ingest-time.svg)
 
 ## 结语
 

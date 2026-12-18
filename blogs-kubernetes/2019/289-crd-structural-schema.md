@@ -176,8 +176,7 @@ required: ["spec"]
 
 现在我们知道了 structural schema 是什么、不是什么，接下来看看上面那次「禁止 `privileged` 字段」的尝试。虽然我们已经看到这在 structural schema 中不可能做到，但好消息是，我们根本不必提前显式地禁止不想要的字段。
 
-{{< figure src="/images/posts/kubernetes/289-crd-structural-schema/01-two-layers.svg"
-    caption="structural schema 的两层构成：core 用受限的 OpenAPI 构造把每个字段的类型钉死，value validation 只能在 core 之上叠加约束，不能反过来引入新的类型或字段。" >}}
+![structural schema 的两层构成：core 用受限的 OpenAPI 构造把每个字段的类型钉死，value validation 只能在 core 之上叠加约束，不能反过来引入新的类型或字段。](/images/posts/kubernetes/289-crd-structural-schema/01-two-layers.svg)
 
 ## Pruning——不要保留未知字段
 

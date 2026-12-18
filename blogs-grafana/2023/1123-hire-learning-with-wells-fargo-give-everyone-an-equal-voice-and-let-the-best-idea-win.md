@@ -28,7 +28,7 @@ Nikhilesh Tekwani 心里早有安排。这位 Wells Fargo 的 Senior Software En
 
 虽然他也承认有时候工作量会「打破这种平衡」，但 Tekwani 说，「这不应该变成常态，因为那不符合我们打造高绩效团队的长期战略。」
 
-这正是 Tekwani 过去一年在 Wells Fargo 一手搭建和培养的团队。他主导了从遗留监控系统向更现代的可观测性战略的迁移，新体系建立在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 之上。这家有 170 年历史的银行里，从平台与应用程序开发团队到产品组织都是他们的服务对象，「我们端到端全覆盖，」Tekwani 在最近的 ObservabilityCON 演讲[《Wells Fargo 的可观测性转型，由 Grafana Enterprise 和 Grafana Cloud 驱动》](/go/observabilitycon/2022/wells-fargo-observability-transformation-powered-by-grafana-enterprise-and-grafana-cloud/?pg=hire-learning-with-wells-fargo-give-everyone-an-equal-voice-and-let-the-best-idea-win&plcmt=in-text)中解释道。「我们提供数据，帮助所有这些团队完成他们的工作并取得成功。」
+这正是 Tekwani 过去一年在 Wells Fargo 一手搭建和培养的团队。他主导了从遗留监控系统向更现代的可观测性战略的迁移，新体系建立在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 之上。这家有 170 年历史的银行里，从平台与应用程序开发团队到产品组织都是他们的服务对象，「我们端到端全覆盖，」Tekwani 在最近的 ObservabilityCON 演讲[《Wells Fargo 的可观测性转型，由 Grafana Enterprise 和 Grafana Cloud 驱动》](https://grafana.com/go/observabilitycon/2022/wells-fargo-observability-transformation-powered-by-grafana-enterprise-and-grafana-cloud/?pg=hire-learning-with-wells-fargo-give-everyone-an-equal-voice-and-let-the-best-idea-win&plcmt=in-text)中解释道。「我们提供数据，帮助所有这些团队完成他们的工作并取得成功。」
 
 作为管理者，Tekwani 努力为自己的整个可观测性组织做同样的事——这个组织由 4 个团队组成，分布在美国和印度。他把每月一次的一对一会议列为优先事项，因为「这让我能和每一位团队成员保持联系，」他说。「这不仅仅是了解团队的优先事项，也是了解个人层面的优先事项。他们遇到了什么挑战？面临什么阻碍？作为领导者，我怎样才能帮助推动这些问题的解决，让他们能施展拳脚？」
 

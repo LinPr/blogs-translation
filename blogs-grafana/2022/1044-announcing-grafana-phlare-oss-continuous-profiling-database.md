@@ -29,8 +29,7 @@ Grafana Labs 为什么要再造一个数据库？答案藏在文章的两段自�
 
 下图是持续 profiling 的数据链路，Phlare 补的是中间「压缩为时序 + 长期存储」这两步：
 
-{{< figure src="/images/posts/grafana/1044-announcing-grafana-phlare-oss-continuous-profiling-database/01-pipeline.svg"
-    caption="持续 profiling 链路：定期采集 → 压缩为时序 → 长期存储 → 按时间段查询 → 火焰图下钻；Phlare 负责把 profile 变成可长期查询的时序数据。" >}}
+![持续 profiling 链路：定期采集 → 压缩为时序 → 长期存储 → 按时间段查询 → 火焰图下钻；Phlare 负责把 profile 变成可长期查询的时序数据。](/images/posts/grafana/1044-announcing-grafana-phlare-oss-continuous-profiling-database/01-pipeline.svg)
 
 就其带来的价值而言，持续 profiling 被称为[可观测性的第四支柱](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/)（在 metrics、logs、traces 之后）。
 
@@ -54,8 +53,7 @@ Phlare 与 Grafana 原生集成，你可以把 profiling 数据与 metrics、log
 
 下图对比了「按需抓一次」与「持续采集」两种模式，差别不在工具，而在能不能回答「那段时间发生了什么」：
 
-{{< figure src="/images/posts/grafana/1044-announcing-grafana-phlare-oss-continuous-profiling-database/02-compare.svg"
-    caption="按需 profiling 只能看到「此刻」，持续 profiling 把样本压成时序后可以回溯任意时间段，并与指标异常的时间点对齐。" >}}
+![按需 profiling 只能看到「此刻」，持续 profiling 把样本压成时序后可以回溯任意时间段，并与指标异常的时间点对齐。](/images/posts/grafana/1044-announcing-grafana-phlare-oss-continuous-profiling-database/02-compare.svg)
 
 这本质上就是我们的「大帐篷」哲学：我们希望你能把需要的所有数据汇聚到一起，不管它在哪里。所以我们很高兴地宣布，除了发布 [Phlare 的 Grafana 数据源插件](https://grafana.com/docs/grafana/next/datasources/phlare/)，我们还发布了[另一个开源 profiling 数据库 Parca 的 Grafana 数据源插件](https://grafana.com/docs/grafana/next/datasources/parca/)。两者都能在 Grafana 的 Explore 与 dashboard 体验中使用 [Grafana 新的火焰图 panel](https://grafana.com/docs/grafana/next/panels-visualizations/visualizations/flame-graph/)。有了这两个数据源，再加上 Grafana 里已有的 [Pyroscope 插件](https://grafana.com/grafana/plugins/pyroscope-panel/)，持续 profiling 社区现在可以在 Grafana 中可视化来自三种不同 profiling 数据库的数据。随着持续 profiling 的采用持续增长，我们打算在火焰图之外增加新的 panel 与可视化类型，帮用户更轻松地切分和组合 profiling 数据。
 

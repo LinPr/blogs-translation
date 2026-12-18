@@ -21,9 +21,9 @@
 
 ---
 
-当发现市面上没有任何现成的简单方案可以监控壁挂炉使用时，我意识到这是一个用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做项目的好机会。
+当发现市面上没有任何现成的简单方案可以监控壁挂炉使用时，我意识到这是一个用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做项目的好机会。
 
-（想看更多项目创意，请报名 [GrafanaCON 2023](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 的场次[「用树莓派与 Grafana Cloud 入门家庭自动化」](/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)。）
+（想看更多项目创意，请报名 [GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt) 的场次[「用树莓派与 Grafana Cloud 入门家庭自动化」](https://grafana.com/about/events/grafanacon/2023/session/raspberry-pi-grafana-cloud-to-visualize-monitor-home-smart-devices/?pg=blog&plcmt=body-txt)。）
 
 我的目标是能轻松可视化壁挂炉在一段时间内运行了多久。下面我带你看我是怎么做的。
 
@@ -34,8 +34,8 @@
 这是我项目里用到的全部东西：
 
 - 运行在 Virtualbox 里的 Home Assistant OS
-- 跑在 Docker 容器里的 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)
-- 跑在 Docker 容器里的 [Grafana OSS](/docs/grafana/latest/?pg=blog&plcmt=body-txt?pg=blog&plcmt=body-txt)
+- 跑在 Docker 容器里的 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)
+- 跑在 Docker 容器里的 [Grafana OSS](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt?pg=blog&plcmt=body-txt)
 - Aqara Zigbee 温度传感器
 - 连接在家用服务器上的 SONOFF Zigbee dongle
 
@@ -49,7 +49,7 @@
 
 ## 创建我的 Grafana 仪表盘
 
-一切都连好之后，就该构建我的[仪表盘](/grafana/dashboards/?pg=blog&plcmt=body-txt)了。我唯一需要采集的指标就是温度。
+一切都连好之后，就该构建我的[仪表盘](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)了。我唯一需要采集的指标就是温度。
 
 第一步是创建一个展示原始温度数据的面板。除非你把 Prometheus 的抓取间隔设得非常大，否则接入温度传感器后这些数据几乎立刻就会出现。一开始，我用记事本记录下听到壁挂炉启停的时间，发现它与温度开始上升、随后迅速下降的时刻几乎完全吻合。
 
@@ -81,7 +81,7 @@ deriv(hass_sensor_temperature_celsius{friendly_name="vent_temp Temperature"}[1m]
 
 由于查询分辨率为 1 分钟，当我回溯到大约一周以前时，就触到了 Prometheus 单条序列的点数上限（11,000），因此我最终又加了一个叫 Historical Furnace Usage 的面板。
 
-如果你能用[记录查询（recorded queries）](/docs/grafana/latest/administration/recorded-queries/?pg=monitoring-a-furnace-with-home-assistant-prometheus-and-grafana&plcmt=in-text)特性，这会是它的绝佳用例。我因为在家用服务器上跑的是 Grafana OSS，用不了它，只好另外拼了一个自己版本的「记录查询」。
+如果你能用[记录查询（recorded queries）](https://grafana.com/docs/grafana/latest/administration/recorded-queries/?pg=monitoring-a-furnace-with-home-assistant-prometheus-and-grafana&plcmt=in-text)特性，这会是它的绝佳用例。我因为在家用服务器上跑的是 Grafana OSS，用不了它，只好另外拼了一个自己版本的「记录查询」。
 
 下图示意从传感器到最终数字的完整链路：
 

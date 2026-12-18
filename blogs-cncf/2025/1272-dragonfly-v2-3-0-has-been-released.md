@@ -29,8 +29,7 @@ Dragonfly 是 CNCF 的 P2P 文件分发与镜像加速项目，v2.3.0 这个版�
 
 下图示意 `dfcache` 一次导入导出所经过的链路：
 
-{{< figure src="/images/posts/cncf/1272-dragonfly-v2-3-0-has-been-released/01-dfcache-p2p-flow.svg"
-    caption="dfcache 把文件注册成持久化缓存任务，由 Scheduler 调度 peer 之间互相取片，导出时用硬链接把缓存文件直接挂到目标路径。" >}}
+![dfcache 把文件注册成持久化缓存任务，由 Scheduler 调度 peer 之间互相取片，导出时用硬链接把缓存文件直接挂到目标路径。](/images/posts/cncf/1272-dragonfly-v2-3-0-has-been-released/01-dfcache-p2p-flow.svg)
 
 关于 `dfcache` 命令行工具的用法，请参考：[dfcache](https://d7y.io/docs/next/reference/commands/client/dfcache/)。
 

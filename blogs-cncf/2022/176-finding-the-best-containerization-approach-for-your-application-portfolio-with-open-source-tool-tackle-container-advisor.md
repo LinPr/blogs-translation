@@ -94,7 +94,7 @@ Operators：
 
 下图是这两步的关系：
 
-{{< figure src="/images/posts/cncf/176-finding-the-best-containerization-approach-for-your-application-portfolio-with-open-source-tool-tackle-container-advisor/01-flow.svg" caption="TCA 的两步流程：评估阶段把脏描述规范成带版本的实体，规划阶段再去镜像目录里找候选并打置信度分数。" >}}
+![TCA 的两步流程：评估阶段把脏描述规范成带版本的实体，规划阶段再去镜像目录里找候选并打置信度分数。](/images/posts/cncf/176-finding-the-best-containerization-approach-for-your-application-portfolio-with-open-source-tool-tackle-container-advisor/01-flow.svg)
 
 > 💡 **译注**：为什么非要用「知识图谱」而不是一堆正则表达式？因为这里要回答的是三类存在多对多关系的问题——软件有哪些版本、这些版本依赖什么、它们各自能跑在哪些 OS 上并且对应哪个镜像。用表结构存，一条依赖变更就要改一堆行；用图谱存，节点和边各自演进，「DB2 v9 跑在 RHEL 上、镜像在 DockerHub」这样的三元组可以独立增删，匹配时按路径查即可。这也解释了后文说的「知识库需要定期更新」——图谱是资产，维护成本主要在数据而不是代码。
 

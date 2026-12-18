@@ -352,7 +352,7 @@ dist:  7.736428
 
 后置过滤的意思是先求值向量相似度索引，再应用 `WHERE` 子句指定的过滤条件。前置过滤则是把过滤条件的求值顺序反过来。
 
-{{< figure src="/images/posts/clickhouse/blog-0336-clickhouse-release-25-05/01-flow.svg" caption="两种过滤秩序：后置过滤先取 Top-K 再筛，前置过滤先算行集再搜；顺序颠倒会同时改变延迟与召回。" >}}
+![两种过滤秩序：后置过滤先取 Top-K 再筛，前置过滤先算行集再搜；顺序颠倒会同时改变延迟与召回。](/images/posts/clickhouse/blog-0336-clickhouse-release-25-05/01-flow.svg)
 
 你可以用 [`vector_search_filter_strategy`](https://clickhouse.com/docs/operations/settings/settings#vector_search_filter_strategy) 设置控制过滤策略。它默认为 `auto`，也就是由查询引擎用启发式规则决定何时应用过滤条件。也可以把它设成 `postfilter` 或 `prefilter` 来显式指定策略。
 

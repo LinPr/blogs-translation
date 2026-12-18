@@ -20,7 +20,7 @@
 
 ---
 
-在 Grafana Labs，我们的[托管 metrics Graphite 服务](/go/hosted-graphite-monitoring/?pg=how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons&plcmt=in-text)跑在分布在不同位置的多个 Kubernetes 集群里，每个集群跑一个或多个 Metrictank 集群，每秒处理数百万个数据点。其中一部分用 Google 的 BigTable 做后端存储，但大多数由 Cassandra 集群承载，而 Cassandra 我们也跑在 Kubernetes 上。这让 Cassandra 成为我们 Grafana Cloud Graphite 服务里一件任务关键型（mission-critical）的基础设施。
+在 Grafana Labs，我们的[托管 metrics Graphite 服务](https://grafana.com/go/hosted-graphite-monitoring/?pg=how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons&plcmt=in-text)跑在分布在不同位置的多个 Kubernetes 集群里，每个集群跑一个或多个 Metrictank 集群，每秒处理数百万个数据点。其中一部分用 Google 的 BigTable 做后端存储，但大多数由 Cassandra 集群承载，而 Cassandra 我们也跑在 Kubernetes 上。这让 Cassandra 成为我们 Grafana Cloud Graphite 服务里一件任务关键型（mission-critical）的基础设施。
 
 12 月 7–8 日，持续 6 到 23 小时，我们 US-East 集群里的 Grafana Cloud Graphite 客户无法执行那些需要从 Cassandra 加载数据的查询——因为这些数据不在内存缓存里。（按设计，最近几小时的数据总在内存中可用，这是被读取最频繁的部分。）高峰时，20% 的查询在失败。
 
@@ -40,7 +40,7 @@
 
 下图是这次故障的放大路径：
 
-{{< figure src="/images/posts/grafana/333-how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/01-cascade.svg" caption="失效链条：GCP SSD 降级只是引信，节点自动重启、持久盘挂载失败、Cassandra 写入超时、StatefulSet 串行启动逐级把可用性压到零。" >}}
+![失效链条：GCP SSD 降级只是引信，节点自动重启、持久盘挂载失败、Cassandra 写入超时、StatefulSet 串行启动逐级把可用性压到零。](/images/posts/grafana/333-how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/01-cascade.svg)
 
 ## 处理
 
@@ -60,7 +60,7 @@
 
 下图是这个死锁的循环结构：
 
-{{< figure src="/images/posts/grafana/333-how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/02-deadlock.svg" caption="死锁闭环：ingester 持锁阻塞、落盘回调要同一把锁，队列与锁互相等待；修法是把被保护的状态结构换成 atomic 更新，去掉对锁的依赖。" >}}
+![死锁闭环：ingester 持锁阻塞、落盘回调要同一把锁，队列与锁互相等待；修法是把被保护的状态结构换成 atomic 更新，去掉对锁的依赖。](/images/posts/grafana/333-how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/02-deadlock.svg)
 
 ## 经验教训与正面收获
 

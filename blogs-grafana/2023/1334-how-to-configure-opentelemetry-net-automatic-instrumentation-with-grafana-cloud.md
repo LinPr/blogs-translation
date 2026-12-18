@@ -25,7 +25,7 @@
 
 本文带你为运行在 Linux 上的 .NET 6.0 应用配置 OpenTelemetry 自动插桩。我们还会演示如何通过 Flow 模式的 Grafana Agent 把 OpenTelemetry 数据发送到 Grafana Cloud。
 
-*注意：其他场景建议使用 Grafana Cloud 的 .NET 集成，它会带你走完针对不同操作系统与不同 .NET 版本的必要步骤。要访问 .NET 集成，请[按这些步骤在 Grafana Cloud 中安装集成](/docs/grafana-cloud/monitor-infrastructure/integrations/install-and-manage-integrations/?pg=how-to-configure-opentelemetry-net-automatic-instrumentation-with-grafana-cloud&plcmt=in-text#install-an-integration)并选择 ***.NET*** 集成。选好操作系统与 .NET 版本后，你会得到精确的配置说明。*
+*注意：其他场景建议使用 Grafana Cloud 的 .NET 集成，它会带你走完针对不同操作系统与不同 .NET 版本的必要步骤。要访问 .NET 集成，请[按这些步骤在 Grafana Cloud 中安装集成](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/install-and-manage-integrations/?pg=how-to-configure-opentelemetry-net-automatic-instrumentation-with-grafana-cloud&plcmt=in-text#install-an-integration)并选择 ***.NET*** 集成。选好操作系统与 .NET 版本后，你会得到精确的配置说明。*
 
 ## 为 .NET 应用配置 OpenTelemetry 自动插桩
 
@@ -33,13 +33,13 @@
 
 OpenTelemetry .NET 自动插桩通过 OTLP（OpenTelemetry Protocol）发出全部遥测数据；因此我们会以 Flow 模式配置 Grafana Agent，用来接收指标、日志与 trace 的 OTLP 入站数据。
 
-*如果你已经配置了本地端点来监听标准 OTLP 端口并把数据转发到 Grafana Cloud（无论通过 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 还是 [OpenTelemetry Collector](/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector/?pg=blog&plcmt=body-txt)），那么可以跳过这一步。*
+*如果你已经配置了本地端点来监听标准 OTLP 端口并把数据转发到 Grafana Cloud（无论通过 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 还是 [OpenTelemetry Collector](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector/?pg=blog&plcmt=body-txt)），那么可以跳过这一步。*
 
-按[这些说明](/docs/agent/latest/flow/setup/install/linux/?pg=blog&plcmt=body-txt)以 Flow 模式安装 Grafana Agent 之后，.NET 集成支持生成相应的 Grafana Agent 配置。输入 API token 名称后，会生成一个新的 API token，以及一份使用该 API token 的 Grafana Agent 配置，从而把 OTLP 数据发送给 Agent。
+按[这些说明](https://grafana.com/docs/agent/latest/flow/setup/install/linux/?pg=blog&plcmt=body-txt)以 Flow 模式安装 Grafana Agent 之后，.NET 集成支持生成相应的 Grafana Agent 配置。输入 API token 名称后，会生成一个新的 API token，以及一份使用该 API token 的 Grafana Agent 配置，从而把 OTLP 数据发送给 Agent。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-把 Grafana Agent 配置保存为 `/etc/grafana-agent-flow.river`，然后[触发配置重载](/docs/agent/latest/flow/setup/configure/configure-linux/?pg=blog&plcmt=body-txt)：
+把 Grafana Agent 配置保存为 `/etc/grafana-agent-flow.river`，然后[触发配置重载](https://grafana.com/docs/agent/latest/flow/setup/configure/configure-linux/?pg=blog&plcmt=body-txt)：
 
 
 ```bash

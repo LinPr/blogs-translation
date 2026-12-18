@@ -23,13 +23,13 @@ Loki 2.6 的两个功能回答的是两个运维中很真实的痛点：一是�
 
 [Grafana Loki 2.6](https://github.com/grafana/loki) 来了！
 
-除了[查询性能方面的改进](/docs/loki/latest/release-notes/v2-6/?pg=grafana-loki-2-6-release&plcmt=in-text)，我们很高兴在 [Grafana Loki](/oss/loki/?pg=grafana-loki-2-6-release&plcmt=in-text) 中引入两个关键特性：跨租户查询联邦和定点删除。
+除了[查询性能方面的改进](https://grafana.com/docs/loki/latest/release-notes/v2-6/?pg=grafana-loki-2-6-release&plcmt=in-text)，我们很高兴在 [Grafana Loki](https://grafana.com/oss/loki/?pg=grafana-loki-2-6-release&plcmt=in-text) 中引入两个关键特性：跨租户查询联邦和定点删除。
 
 ## Grafana Loki 中的多租户查询是什么？
 
-自从我们在开源 TSDB [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 中引入同时查询多个租户的能力之后，Grafana Loki 社区就一直在问同一个问题：我们什么时候也能这么干？
+自从我们在开源 TSDB [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 中引入同时查询多个租户的能力之后，Grafana Loki 社区就一直在问同一个问题：我们什么时候也能这么干？
 
-随着 Grafana Loki 2.6 的发布，答案是：现在。[跨租户查询联邦](/docs/loki/latest/operations/multi-tenancy/?pg=grafana-loki-2-6-release&plcmt=in-text)已在 Loki 中可用，用户可以一次查询访问多个租户的数据，返回单一、合并后的结果。
+随着 Grafana Loki 2.6 的发布，答案是：现在。[跨租户查询联邦](https://grafana.com/docs/loki/latest/operations/multi-tenancy/?pg=grafana-loki-2-6-release&plcmt=in-text)已在 Loki 中可用，用户可以一次查询访问多个租户的数据，返回单一、合并后的结果。
 
 Grafana Loki 天生支持多租户，也就是说一个数据库可以同时服务组织内许多不同的团队或业务线。每个租户拥有数据库的一部分，彼此不受影响，共享同一套 Loki 基础设施。所以如果要支持五个不同的团队，管理员不必运行五个数据库，而是可以把这些团队的日志汇总到一个 Loki 数据库里，每个团队各占一个租户，从而保证各组数据在集群内部是隔离的。这不仅降低了开销成本；维护单一数据库也简化了组织内运维人员的工作流。
 
@@ -64,7 +64,7 @@ curl -H 'X-Scope-OrgID:Tenant1|Tenant2|Tenant3' \
 
 下图对比单租户与跨租户两种查询路径：差别只在入口处租户过滤条件的构造，下游的索引扫描、chunk 解码和结果合并完全复用。
 
-{{< figure src="/images/posts/grafana/978-grafana-loki-2-6-release/01-query-federation.svg" caption="单租户查询与跨租户联邦：前者注入等值过滤，后者注入集合过滤，结果在查询前端合并成单一响应。" >}}
+![单租户查询与跨租户联邦：前者注入等值过滤，后者注入集合过滤，结果在查询前端合并成单一响应。](/images/posts/grafana/978-grafana-loki-2-6-release/01-query-federation.svg)
 
 Grafana Loki 的多租户查询对运维人员或管理员尤其有用——他们可能需要在一个数据库的所有租户中找出包含重要或敏感数据的日志行。以前要在每个租户里分别跑一次查询去搜某个字符串，现在只需一条查询就能搜遍集群内所有租户。另外，对于那些需要从日志构建指标的场景，你现在可以用一条查询轻松算出需要跨多个租户数据的指标，比如所有服务的全局错误率。
 
@@ -72,11 +72,11 @@ Grafana Loki 的多租户查询对运维人员或管理员尤其有用——他�
 
 > ### Grafana Enterprise Logs 中的跨租户查询联邦
 >
-> 一次查询多个租户的能力在 [Grafana Enterprise Logs 1.5](/products/enterprise/logs/?pg=grafana-loki-2-6-release&plcmt=in-text) 中同样可用。对企业用户而言最大的区别在于，该功能与 GEL 的访问控制模型集成，因此用户没有相应权限就无法执行跨租户查询。在 GEL 中执行这类查询时，用户必须提供用户名（由要查询的租户组成）和密码（API token 形式）。GEL 会校验给定的 token 是否赋予用户对查询中所有相应租户的读权限。如果有，GEL 就返回查询结果；如果没有，数据库会拒绝该查询。
+> 一次查询多个租户的能力在 [Grafana Enterprise Logs 1.5](https://grafana.com/products/enterprise/logs/?pg=grafana-loki-2-6-release&plcmt=in-text) 中同样可用。对企业用户而言最大的区别在于，该功能与 GEL 的访问控制模型集成，因此用户没有相应权限就无法执行跨租户查询。在 GEL 中执行这类查询时，用户必须提供用户名（由要查询的租户组成）和密码（API token 形式）。GEL 会校验给定的 token 是否赋予用户对查询中所有相应租户的读权限。如果有，GEL 就返回查询结果；如果没有，数据库会拒绝该查询。
 
 ## 在 Grafana Loki 中删除指定日志行
 
-许多组织都有相应的防护措施，确保敏感或不需要的信息不会漏进日志行。我们有一场很棒的按需网络研讨会，讲[如何用 Grafana Loki 管理日志数据中的隐私](/go/webinar/apac-managing-log-privacy-with-loki/?pg=grafana-loki-2-6-release&plcmt=in-text)，其中介绍了一些你可以用 Promtail（我们为 Grafana Loki 首选的日志采集器）落地的最佳实践。
+许多组织都有相应的防护措施，确保敏感或不需要的信息不会漏进日志行。我们有一场很棒的按需网络研讨会，讲[如何用 Grafana Loki 管理日志数据中的隐私](https://grafana.com/go/webinar/apac-managing-log-privacy-with-loki/?pg=grafana-loki-2-6-release&plcmt=in-text)，其中介绍了一些你可以用 Promtail（我们为 Grafana Loki 首选的日志采集器）落地的最佳实践。
 
 但再周密的计划也可能失手：不需要的日志行——比如包含个人身份信息（PII）或受保护健康信息（PHI）的日志——还是可能进入你的日志数据库。另一些时候，重点不在数据泄露，而在于要有办法响应客户或最终用户提出的「把我的数据从你们系统中删掉」的请求。例如 GDPR 就要求企业在特定情形下按请求删除个人数据。
 
@@ -88,7 +88,7 @@ Grafana Loki 的多租户查询对运维人员或管理员尤其有用——他�
 
 ### 如何在 Grafana Loki 中删除特定日志行
 
-在 Grafana Loki 2.6 中，我们引入了执行更[定点删除](/docs/loki/latest/operations/storage/logs-deletion/?pg=grafana-loki-2-6-release&plcmt=in-text)的能力。用户现在可以自己写 LogQL 查询（也可以利用 [Grafana 9.0](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=grafana-loki-2-6-release&plcmt=in-text) 中引入的新 [Grafana Loki query builder](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=grafana-loki-2-6-release&plcmt=in-text)！）来找出要删除的具体日志行。
+在 Grafana Loki 2.6 中，我们引入了执行更[定点删除](https://grafana.com/docs/loki/latest/operations/storage/logs-deletion/?pg=grafana-loki-2-6-release&plcmt=in-text)的能力。用户现在可以自己写 LogQL 查询（也可以利用 [Grafana 9.0](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=grafana-loki-2-6-release&plcmt=in-text) 中引入的新 [Grafana Loki query builder](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=grafana-loki-2-6-release&plcmt=in-text)！）来找出要删除的具体日志行。
 
 一旦用户写好了一条能匹配所有想删日志行的查询，就可以发起删除这些行的请求。下面的例子会删除 Tenant1 中带 label `{foo=bar}`、且时间戳落在 `1591616227` 与 `1591619692` 之间、内容包含字符串 "other" 的所有日志行：
 
@@ -102,7 +102,7 @@ curl -g -X POST \
 
 下图展示这条「立即不可见、异步真删除」的时序：读路径上的过滤是同步的，物理擦除则交给后台任务分批推进。
 
-{{< figure src="/images/posts/grafana/978-grafana-loki-2-6-release/02-delete-timeline.svg" caption="定点删除的两条时间线：查询侧在请求返回后立即过滤，存储侧在最长 48 小时内完成物理擦除。" >}}
+![定点删除的两条时间线：查询侧在请求返回后立即过滤，存储侧在最长 48 小时内完成物理擦除。](/images/posts/grafana/978-grafana-loki-2-6-release/02-delete-timeline.svg)
 
 > ### Grafana Enterprise Logs 中的定点删除
 >
@@ -112,11 +112,11 @@ curl -g -X POST \
 
 感谢所有持续帮助项目成长的 Grafana Loki 用户和贡献者。我们的团队正在快速扩张以跟上需求，我们对 Loki 的未来无比兴奋。
 
-如果你在运行 Grafana Loki，务必查看[发布说明](/docs/loki/latest/release-notes/v2-6/?pg=grafana-loki-2-6-release&plcmt=in-text)和[升级指南](/docs/loki/latest/upgrading/?pg=grafana-loki-2-6-release&plcmt=in-text#260)，了解今天上手 Grafana Loki 2.6 的更多细节！
+如果你在运行 Grafana Loki，务必查看[发布说明](https://grafana.com/docs/loki/latest/release-notes/v2-6/?pg=grafana-loki-2-6-release&plcmt=in-text)和[升级指南](https://grafana.com/docs/loki/latest/upgrading/?pg=grafana-loki-2-6-release&plcmt=in-text#260)，了解今天上手 Grafana Loki 2.6 的更多细节！
 
-如果你在运行 Grafana Enterprise Logs，务必查看 [GEL 1.5 的发布说明](/docs/enterprise-logs/latest/release-notes/v1-5/?pg=grafana-loki-2-6-release&plcmt=in-text)和[文档](/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)——GEL 1.5 基于 Loki 2.6，因此你可以享受上游开源项目的所有出色改动！如果你有兴趣进一步了解 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=grafana-loki-2-6-release&plcmt=in-text)，请[联系我们的团队](/contact?about=grafana-enterprise-logs&pg=blog&plcmt=body-txt)。
+如果你在运行 Grafana Enterprise Logs，务必查看 [GEL 1.5 的发布说明](https://grafana.com/docs/enterprise-logs/latest/release-notes/v1-5/?pg=grafana-loki-2-6-release&plcmt=in-text)和[文档](https://grafana.com/docs/enterprise-logs/latest/?pg=blog&plcmt=body-txt)——GEL 1.5 基于 Loki 2.6，因此你可以享受上游开源项目的所有出色改动！如果你有兴趣进一步了解 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=grafana-loki-2-6-release&plcmt=in-text)，请[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise-logs&pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

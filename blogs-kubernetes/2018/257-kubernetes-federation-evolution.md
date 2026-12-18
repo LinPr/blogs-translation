@@ -45,8 +45,7 @@ Federation 的主要目标之一，是能够定义出 API 与 API 组，把「�
 
 *「轻松联邦任意 Kubernetes 资源」*的能力，加上一个解耦的 API——分为构建块 API、高层 API 以及可能的用户自定义类型——以不同用户能各自消费其中一部分并编写 controller 组合出特定解决方案的方式呈现出来，这些共同构成了 Federation v2 的有力论据。
 
-{{< figure src="/images/posts/kubernetes/257-kubernetes-federation-evolution/01-architecture.svg"
-    caption="Federation v2 的分发模型：控制平面持有 Template / Placement / Override 三者，按 TypeConfig 决定是否同步，把「普通」的 Kubernetes 资源写进各个 member cluster。" >}}
+![Federation v2 的分发模型：控制平面持有 Template / Placement / Override 三者，按 TypeConfig 决定是否同步，把「普通」的 Kubernetes 资源写进各个 member cluster。](/images/posts/kubernetes/257-kubernetes-federation-evolution/01-architecture.svg)
 
 ## 联邦资源的细节
 
@@ -94,8 +93,7 @@ Kubernetes Service 在构建微服务架构时非常有用。人们显然希望�
 
 除了依赖自动 DNS 补全，也可以通过显式指定相应的 DNS 名称，把解析目标定在 Pod 所在可用区与地域之外的服务分片上。例如，`nginx.mynamespace.myfederation.svc.europe-west1.example.com` 会解析到欧洲当前所有健康的服务分片，即使发起查询的 Pod 位于美国，也无论美国是否有该服务的健康分片。这对远程监控以及其他类似应用很有用。
 
-{{< figure src="/images/posts/kubernetes/257-kubernetes-federation-evolution/02-dns-resolution.svg"
-    caption="联邦服务的解析路径：只有应用显式查询 myfederation 后缀时才会触发跨集群发现，本地有健康分片则退化为普通的集群本地解析。" >}}
+![联邦服务的解析路径：只有应用显式查询 myfederation 后缀时才会触发跨集群发现，本地有健康分片则退化为普通的集群本地解析。](/images/posts/kubernetes/257-kubernetes-federation-evolution/02-dns-resolution.svg)
 
 #### 从联邦集群外部的其他客户端发现联邦服务
 

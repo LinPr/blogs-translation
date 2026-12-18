@@ -58,8 +58,7 @@ curl --proto '=https' --tlsv1.2 -sSfL https://run.linkerd.io/install-edge | sh
 
 ## 版本细节
 
-{{< figure src="/images/posts/cncf/554-workshop-recap-a-closer-look-at-flat-network-multicluster-and-httproute-timeouts-with-linkerd-2-14/01-edge-timeline.svg"
-    caption="五个 edge 版本按时间排列，标注各自的主导项：Gateway API 能力在 23.7.x 逐步叠加，两个关键修复分别落在 23.7.3 与 23.8.1。" >}}
+![五个 edge 版本按时间排列，标注各自的主导项：Gateway API 能力在 23.7.x 逐步叠加，两个关键修复分别落在 23.7.3 与 23.8.1。](/images/posts/cncf/554-workshop-recap-a-closer-look-at-flat-network-multicluster-and-httproute-timeouts-with-linkerd-2-14/01-edge-timeline.svg)
 
 - edge-23.6.3，6 月 30 日，主要是几项社区贡献：
   - [@hiteshwani29](https://github.com/hiteshwani29) 给 `linkerd viz tap` 增加了 JSONpath 输出。

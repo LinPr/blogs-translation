@@ -22,11 +22,11 @@
 
 ---
 
-Kubernetes v1.33 引入了一个名为 `StorageCapacityScoring` 的新 Alpha 特性。该特性为配合[拓扑感知卷供应](/blog/2018/10/11/topology-aware-volume-provisioning-in-kubernetes/)的 Pod 调度新增了一种打分方法。这个特性让调度 Pod 到「可用存储容量最多」或「可用存储容量最少」的节点变得更简单。
+Kubernetes v1.33 引入了一个名为 `StorageCapacityScoring` 的新 Alpha 特性。该特性为配合[拓扑感知卷供应](https://kubernetes.io/blog/2018/10/11/topology-aware-volume-provisioning-in-kubernetes/)的 Pod 调度新增了一种打分方法。这个特性让调度 Pod 到「可用存储容量最多」或「可用存储容量最少」的节点变得更简单。
 
 ## 关于这个特性
 
-这个特性扩展了 kube-scheduler 的 VolumeBinding 插件，利用从 [Storage Capacity](/docs/concepts/storage/storage-capacity/) 获得的节点存储容量信息来执行打分。目前你只能把存储容量不足的节点过滤掉。因此，若想实现基于存储容量的 Pod 调度，你必须使用 scheduler extender。
+这个特性扩展了 kube-scheduler 的 VolumeBinding 插件，利用从 [Storage Capacity](https://kubernetes.io/docs/concepts/storage/storage-capacity/) 获得的节点存储容量信息来执行打分。目前你只能把存储容量不足的节点过滤掉。因此，若想实现基于存储容量的 Pod 调度，你必须使用 scheduler extender。
 
 > 💡 **译注**：为什么「只在 Filter 阶段判断容量」不够？因为 Filter 是二值判定：节点要么能放下请求的卷，要么不能。当十个节点的剩余容量都够放下一个 100Gi 的 PV 时，调度器对它们一视同仁，最终结果由其他打分项（如资源均衡度）甚至随机性决定。这意味着 PV 可能被分配到只剩 120Gi 的节点上，很快触顶；也可能被分配到最空的节点上，导致节点被零散填满、云上无法缩容。Score 阶段才能表达「在都可行的前提下我更想要谁」，而这恰恰决定了长期的容量水位与成本。
 
@@ -36,7 +36,7 @@ Kubernetes v1.33 引入了一个名为 `StorageCapacityScoring` 的新 Alpha 特
 
 下图说明打分发生在过滤之后、且只影响「都通过过滤的节点」：
 
-{{< figure src="/images/posts/kubernetes/634-kubernetes-v1-33-storage-capacity-scoring-feature/01-scoring-position.svg" caption="VolumeBinding 插件在拓扑感知供应中先按存储容量做 Filter（容量不足直接出局），再对通过过滤的节点按剩余容量打分；StorageCapacityScoring 补的正是后半段。" >}}
+![VolumeBinding 插件在拓扑感知供应中先按存储容量做 Filter（容量不足直接出局），再对通过过滤的节点按剩余容量打分；StorageCapacityScoring 补的正是后半段。](/images/posts/kubernetes/634-kubernetes-v1-33-storage-capacity-scoring-feature/01-scoring-position.svg)
 
 ## 如何使用
 
@@ -64,11 +64,11 @@ profiles:
         score: 10
 ```
 
-更多细节请参考[文档](/docs/reference/config-api/kube-scheduler-config.v1/#kubescheduler-config-k8s-io-v1-VolumeBindingArgs)。
+更多细节请参考[文档](https://kubernetes.io/docs/reference/config-api/kube-scheduler-config.v1/#kubescheduler-config-k8s-io-v1-VolumeBindingArgs)。
 
 `shape` 的读法值得单独说明：它给出的是一组 `(utilization, score)` 断点，调度器在这些点之间做线性插值，得到「该节点存储利用率对应的分数」。
 
-{{< figure src="/images/posts/kubernetes/634-kubernetes-v1-33-storage-capacity-scoring-feature/02-shape-curve.svg" caption="shape 是两个断点组成的直线：默认（utilization 0 → score 10，utilization 100 → score 0）偏好最空的节点；反转两个 score 值后偏好最满的节点。" >}}
+![shape 是两个断点组成的直线：默认（utilization 0 → score 10，utilization 100 → score 0）偏好最空的节点；反转两个 score 值后偏好最满的节点。](/images/posts/kubernetes/634-kubernetes-v1-33-storage-capacity-scoring-feature/02-shape-curve.svg)
 
 ## 延伸阅读
 

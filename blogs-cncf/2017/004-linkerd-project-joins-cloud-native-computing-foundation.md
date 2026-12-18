@@ -49,7 +49,7 @@ Linkerd 为跨服务提供一致、统一的可见性与控制层，并带来规
 
 下图是 Linkerd 在 2017 年的典型位置：应用不再直接连对端，而是连本机的 Linkerd，由它做服务发现、负载均衡与重试，再把调用发到对端主机上的 Linkerd。
 
-{{< figure src="/images/posts/cncf/004-linkerd-project-joins-cloud-native-computing-foundation/01-service-mesh.svg" caption="Linkerd 的数据路径：应用只与本机代理通信，跨主机的可靠性策略集中在 mesh 层；服务发现、指标与追踪都从代理侧采，业务代码零改造。" >}}
+![Linkerd 的数据路径：应用只与本机代理通信，跨主机的可靠性策略集中在 mesh 层；服务发现、指标与追踪都从代理侧采，业务代码零改造。](/images/posts/cncf/004-linkerd-project-joins-cloud-native-computing-foundation/01-service-mesh.svg)
 
 Buoyant CEO、Linkerd 共同创作者 William Morgan 表示：「service mesh 正在成为构建可扩展、可靠云原生应用的关键部分。我们在 Twitter 的经验表明，面对不可预测的流量、不可靠的硬件和快速的生产迭代节奏，大型微服务应用的上线时间与站点可靠性，取决于组成该应用的服务之间如何通信。Linkerd 让运维人员能在规模上管理这种通信，提升应用可靠性，而无需把它绑定到某一套特定的库或实现上。」
 

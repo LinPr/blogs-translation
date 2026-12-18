@@ -256,12 +256,12 @@ Questions
 
 > 💡 **译注**：LSM-Tree（Log-Structured Merge Tree）与 B+Tree 的关键差别在于写入路径：LSM-Tree 先把写入追加到内存表并顺序落成不可变文件（类似 VictoriaMetrics 的 part），后台再合并，因此写入吞吐高、随机写少，代价是读放大与空间放大需要靠 compaction 与布隆过滤器抑制。列式存储则把同一字段的值连续存放，同类型、同分布的数据压缩率远高于行式。二者的组合（LSM-Tree 列存）正是 ClickHouse MergeTree、VictoriaLogs、VictoriaMetrics 的共同基础。
 
-- [performance](/blog/tags/performance/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [benchmark](/blog/tags/benchmark/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [distributed tracing](/blog/tags/distributed-tracing/)
-- [otlp](/blog/tags/otlp/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [benchmark](https://victoriametrics.com/blog/tags/benchmark/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [distributed tracing](https://victoriametrics.com/blog/tags/distributed-tracing/)
+- [otlp](https://victoriametrics.com/blog/tags/otlp/)
 
 ---
 

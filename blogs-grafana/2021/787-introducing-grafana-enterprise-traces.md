@@ -21,11 +21,11 @@
 
 ---
 
-今天，我们发布又一个新产品：Grafana Enterprise Traces。它由我们的开源分布式追踪后端 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 驱动，由该项目的维护者亲手打造，是为企业量身定做的自管理可观测性栈中令人兴奋的新成员。
+今天，我们发布又一个新产品：Grafana Enterprise Traces。它由我们的开源分布式追踪后端 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 驱动，由该项目的维护者亲手打造，是为企业量身定做的自管理可观测性栈中令人兴奋的新成员。
 
-[联系我们了解更多](/contact?about=grafana-enterprise-traces&pg=blog&plcmt=body-txt)
+[联系我们了解更多](https://grafana.com/contact?about=grafana-enterprise-traces&pg=blog&plcmt=body-txt)
 
-[Grafana Enterprise Stack](/products/enterprise/?pg=blog&plcmt=in-text) 现在包括：
+[Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=blog&plcmt=in-text) 现在包括：
 
 - **Grafana Enterprise Traces**，刚刚宣布加入 Grafana Enterprise Stack 的最新成员，GET 是一个可扩展、安全、自管理的追踪服务。
 - **Grafana Enterprise**，Grafana 的增强版，包含企业功能、支持，以及用于 Splunk、New Relic、MongoDB、ServiceNow、Oracle、Snowflake 等其他商业工具的数据源插件。
@@ -34,19 +34,19 @@
 
 *Grafana Enterprise Traces 的发布对我们意义特殊，因为它完成了公司自 2018 年发布 Grafana Enterprise 时开启的一段旅程。*
 
-注意：我们也提供完全托管、代管运维的可观测性栈 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，其[免费额度包含 10K series 的 Prometheus 指标、50GB 日志和 50GB trace](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=introducing-grafana-enterprise-traces&plcmt=in-text)。
+注意：我们也提供完全托管、代管运维的可观测性栈 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，其[免费额度包含 10K series 的 Prometheus 指标、50GB 日志和 50GB trace](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=introducing-grafana-enterprise-traces&plcmt=in-text)。
 
 ## 让我们聊聊分布式追踪
 
-尽管今天[分布式追踪的采用率](/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=blog&plcmt=in-text)相对日志和指标仍然有限，但它的热度在快速上升。
+尽管今天[分布式追踪的采用率](https://grafana.com/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=blog&plcmt=in-text)相对日志和指标仍然有限，但它的热度在快速上升。
 
 分布式追踪的兴起与云原生、微服务架构的兴起紧紧绑在一起。在这类系统里，一次请求可能横跨数十个微服务，而这些服务跑在不同的容器、环境和／或云厂商上。分布式追踪让用户可以走完整个请求链路，从而让开发者定位到链路上究竟哪一步是 bug 或性能瓶颈的源头。
 
 在 Grafana Labs，我们依赖分布式追踪来兑现为托管可观测性服务 Grafana Cloud 设定的严格 SLO。但随着 trace 量不断增长，我们发现自己撞上了既有追踪后端在扩展性和成本上的天花板。
 
-我们构建 Tempo 来[解决这些挑战](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=introducing-grafana-enterprise-traces&plcmt=in-text)——把它设计成一个能追踪读路径上 100% 请求、同时不击穿预算的系统。
+我们构建 Tempo 来[解决这些挑战](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=introducing-grafana-enterprise-traces&plcmt=in-text)——把它设计成一个能追踪读路径上 100% 请求、同时不击穿预算的系统。
 
-Tempo 不索引 trace，这让它用同样的成本就能存下数量级更多的数据。它不建索引，而是利用 Grafana、Prometheus、Loki 内部的深度集成来做 trace 发现，让你可以在指标、日志、追踪之间无缝切换。长期 trace 存储完全走对象存储，让 Tempo 的运营[极具成本效益](/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=blog&plcmt=in-text)。
+Tempo 不索引 trace，这让它用同样的成本就能存下数量级更多的数据。它不建索引，而是利用 Grafana、Prometheus、Loki 内部的深度集成来做 trace 发现，让你可以在指标、日志、追踪之间无缝切换。长期 trace 存储完全走对象存储，让 Tempo 的运营[极具成本效益](https://grafana.com/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=blog&plcmt=in-text)。
 
 Tempo 还兼容任何开源追踪协议，包括 Jaeger、Zipkin 和 OpenTelemetry，在这些技术之间切换也很容易。
 
@@ -84,20 +84,19 @@ Grafana Enterprise Traces 包含企业在为大型分布式团队扩展追踪时
 
 在这些部署里，用户有时需要同时在所有 GET 集群中查找一条 trace。为满足这一需求，GET 提供了查询联邦（query federation）能力——把一个查询扇出到多个集群，在返回给用户之前把结果合并起来。这为大型组织提供了横跨其全部追踪后端的全局视图。
 
-{{< figure src="/images/posts/grafana/787-introducing-grafana-enterprise-traces/01-query-federation.svg"
-    caption="GET 的查询联邦：一条 trace 查询在 Grafana 侧发一次，扇出到各区域 / 环境 / 冗余集群，结果合并后才返回，因此用户看到的是全局视图而不是某一个集群的视图。" >}}
+![GET 的查询联邦：一条 trace 查询在 Grafana 侧发一次，扇出到各区域 / 环境 / 冗余集群，结果合并后才返回，因此用户看到的是全局视图而不是某一个集群的视图。](/images/posts/grafana/787-introducing-grafana-enterprise-traces/01-query-federation.svg)
 
 > 💡 **译注**：为什么联邦查询要「扇出再合并」，而不是把所有集群的数据汇到一个中心集群？汇聚合集会引入跨地域的数据搬运、双写一致性和一个新的巨型单点，成本和故障域都会变大；而联邦把复杂性放在查询侧，各集群保持自治、互不依赖，某个集群不可用时其他集群照常查询（只是结果不完整）。代价是延迟由最慢的分片决定，且跨集群的全局过滤 / 排序只能在合并阶段做——这也是为什么联邦查询通常要配合较粗的时间范围与过滤条件使用。
 
 ### 指标、日志与 trace 之间的关联
 
-理解你的全部遥测数据——以及它们之间的关系——很重要。Grafana Enterprise Traces 允许你通过 [exemplar](/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-grafana-enterprise-traces&plcmt=in-text) 从 Prometheus 指标无缝跳进相关的 trace。它同样支持日志与 trace 之间的无缝切换。从 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=in-text) 或开源 [Loki](/oss/loki/?pg=blog&plcmt=in-text) 出发，用户可以逐层过滤到真正关心的日志行，再用 Grafana 的 derived fields 支持，一键打开与之相关的 trace 视图。
+理解你的全部遥测数据——以及它们之间的关系——很重要。Grafana Enterprise Traces 允许你通过 [exemplar](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-grafana-enterprise-traces&plcmt=in-text) 从 Prometheus 指标无缝跳进相关的 trace。它同样支持日志与 trace 之间的无缝切换。从 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=in-text) 或开源 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 出发，用户可以逐层过滤到真正关心的日志行，再用 Grafana 的 derived fields 支持，一键打开与之相关的 trace 视图。
 
 由于这一切都遵循整体化的设计，在真正的云原生规模上于指标、日志、追踪之间无缝切换才成为可能。
 
 ### 支持
 
-借助 Grafana Enterprise Traces，团队可以获得由 Grafana Labs 团队提供的支持、培训与咨询，这个团队里就包括 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 的创建者与维护者。组织在落地 Tempo 与 Grafana Enterprise Traces 时需要的任何事情，我们都可以帮忙。
+借助 Grafana Enterprise Traces，团队可以获得由 Grafana Labs 团队提供的支持、培训与咨询，这个团队里就包括 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 的创建者与维护者。组织在落地 Tempo 与 Grafana Enterprise Traces 时需要的任何事情，我们都可以帮忙。
 
 ### 对开源的承诺
 
@@ -105,7 +104,7 @@ Grafana Enterprise Traces 与开源 Tempo 已有的功能集 100% 兼容。它�
 
 ## 进一步了解 Grafana Enterprise Traces
 
-想了解更多？如果你希望试用 Grafana Enterprise Traces，[联系我们](/contact?about=grafana-enterprise-traces&pg=blog&plcmt=body-txt)；也欢迎参加我们在 [ObservabilityCON](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 2021 上的[《分布式追踪入门》](/go/observabilitycon/2021/tracing/?pg=blog&plcmt=in-text)专场。
+想了解更多？如果你希望试用 Grafana Enterprise Traces，[联系我们](https://grafana.com/contact?about=grafana-enterprise-traces&pg=blog&plcmt=body-txt)；也欢迎参加我们在 [ObservabilityCON](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 2021 上的[《分布式追踪入门》](https://grafana.com/go/observabilitycon/2021/tracing/?pg=blog&plcmt=in-text)专场。
 
 ---
 

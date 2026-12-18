@@ -20,7 +20,7 @@ GEM 1.3 是一个纯运维体验向的版本，没有动存储引擎，动的是
 
 ---
 
-我们打造 [Grafana Enterprise Metrics（GEM）](/products/enterprise/metrics) 的目标，是让集中式的可观测性团队能够为终端用户提供多租户、可水平扩展的 Prometheus-as-a-Service 体验。
+我们打造 [Grafana Enterprise Metrics（GEM）](https://grafana.com/products/enterprise/metrics) 的目标，是让集中式的可观测性团队能够为终端用户提供多租户、可水平扩展的 Prometheus-as-a-Service 体验。
 
 GEM 的 Grafana 插件是实现这一愿景的关键一环。它为运营 GEM 的团队提供了一种点选式（point-and-click）的方式来了解集群状态，并管理集群内每个 tenant 的设置。在 GEM 1.3 中，我们增强了这个插件，让 GEM 运维人员可以直接在插件里完成更多管理工作——除了配置文件或命令行参数之外，用户又多了一种选择。
 
@@ -32,7 +32,7 @@ ring 正常工作是整个指标集群正常工作的前提。此前，要弄清
 
 下图展示了这五个微服务与 hash ring 的关系：
 
-{{< figure src="/images/posts/grafana/650-whats-new-in-grafana-enterprise-metrics-1-3-our-scalable-self-hosted-prometheus-service/01-hash-rings.svg" caption="GEM 的五个微服务各自依赖 hash ring 划分工作；当某个服务的 ring 被禁用（例如集群里只跑一个 alertmanager），插件里对应的 ring 会显示为灰色。" >}}
+![GEM 的五个微服务各自依赖 hash ring 划分工作；当某个服务的 ring 被禁用（例如集群里只跑一个 alertmanager），插件里对应的 ring 会显示为灰色。](/images/posts/grafana/650-whats-new-in-grafana-enterprise-metrics-1-3-our-scalable-self-hosted-prometheus-service/01-hash-rings.svg)
 
 *原文配图（ring health 页）：ingester、compactor、store-gateway 和 ruler 都在用 hash ring 分配工作，alertmanager 显示为灰色，因为它的 hash ring 被禁用了——这个集群只运行一个 alertmanager。*
 
@@ -60,19 +60,19 @@ GEM 多租户能力的一大好处，是它可以为每个 tenant 设置自定�
 
 下图对比了这两种改法：
 
-{{< figure src="/images/posts/grafana/650-whats-new-in-grafana-enterprise-metrics-1-3-our-scalable-self-hosted-prometheus-service/02-tenant-limits.svg" caption="tenant 限额的两种改法：一边是改配置文件再全节点部署（要过 CI/CD），一边是在插件里改、底层走 Admin-API。" >}}
+![tenant 限额的两种改法：一边是改配置文件再全节点部署（要过 CI/CD），一边是在插件里改、底层走 Admin-API。](/images/posts/grafana/650-whats-new-in-grafana-enterprise-metrics-1-3-our-scalable-self-hosted-prometheus-service/02-tenant-limits.svg)
 
 *原文配图（创建 instance）：创建时即可设置自定义 instance 限额。（Grafana Enterprise Metrics 用 “instance” 一词来指代 “tenant”。）*
 
 *原文配图（编辑限额）：已存在 instance 的限额编辑侧边栏。*
 
-底层上，GEM 插件依赖 GEM 的 [Admin-API](/docs/metrics-enterprise/latest/admin-api/) 来实现这些限额编辑。这意味着不想用插件的团队，随时可以自己直接调 Admin-API 做同样的变更。例如，这对那些想通过自建内部门户来自动化初始配置的可观测性团队会很有用。
+底层上，GEM 插件依赖 GEM 的 [Admin-API](https://grafana.com/docs/metrics-enterprise/latest/admin-api/) 来实现这些限额编辑。这意味着不想用插件的团队，随时可以自己直接调 Admin-API 做同样的变更。例如，这对那些想通过自建内部门户来自动化初始配置的可观测性团队会很有用。
 
 ## 小结
 
 我们对 GEM 插件还有更多大计划，包括帮助用户更好地理解每个 tenant 随时间变化的使用情况的可视化，以及 ring 状态之外的其他集群健康指标。新功能的最新进展我们还会继续在这个博客上发布。
 
-如果你想进一步了解 Grafana Enterprise Metrics，可以点播观看[「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](/go/webinar/adopting-prometheus-enterprise/)网络研讨会。也可以[在文档里了解更多 GEM 的内容](/docs/metrics-enterprise/latest/)，如果你想试用，[联系我们](/contact?about=grafana-enterprise-metrics)。
+如果你想进一步了解 Grafana Enterprise Metrics，可以点播观看[「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](https://grafana.com/go/webinar/adopting-prometheus-enterprise/)网络研讨会。也可以[在文档里了解更多 GEM 的内容](https://grafana.com/docs/metrics-enterprise/latest/)，如果你想试用，[联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics)。
 
 ---
 

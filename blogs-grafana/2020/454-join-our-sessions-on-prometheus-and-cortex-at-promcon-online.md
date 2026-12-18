@@ -19,7 +19,7 @@
 
 ---
 
-PromCon Online——专注于 [Prometheus](/oss/prometheus/?pg=join-our-sessions-on-prometheus-and-cortex-at-promcon-online&plcmt=in-text) 监控系统的会议——今天 15:45 UTC 开始。你可以[在这里注册（免费）并观看演讲](https://promcon.io/2020-online/register/)。
+PromCon Online——专注于 [Prometheus](https://grafana.com/oss/prometheus/?pg=join-our-sessions-on-prometheus-and-cortex-at-promcon-online&plcmt=in-text) 监控系统的会议——今天 15:45 UTC 开始。你可以[在这里注册（免费）并观看演讲](https://promcon.io/2020-online/register/)。
 
 Grafana Labs 有三位团队成员将发表演讲。欢迎收看！
 
@@ -35,7 +35,7 @@ Grafana Labs 的 Marco Pracucci（Cortex 维护者）与 Red Hat 的 Bartłomiej
 
 **7 月 16 日（周四）16:30 UTC**
 
-Prometheus 维护者 Ganesh Vernekar 将概述过去一年里对 TSDB（Prometheus 的存储引擎）所做的改进与优化，包括：隔离（isolation）、[head block 全 chunk 的内存映射](/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=join-our-sessions-on-prometheus-and-cortex-at-promcon-online&plcmt=in-text)（内存占用最多降低 40%），以及加载 block 与 compaction 的内存优化。
+Prometheus 维护者 Ganesh Vernekar 将概述过去一年里对 TSDB（Prometheus 的存储引擎）所做的改进与优化，包括：隔离（isolation）、[head block 全 chunk 的内存映射](https://grafana.com/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=join-our-sessions-on-prometheus-and-cortex-at-promcon-online&plcmt=in-text)（内存占用最多降低 40%），以及加载 block 与 compaction 的内存优化。
 
 ### [The Future of Prometheus and Its Ecosystem](https://promcon.io/2020-online/talks/the-future-of-prometheus-and-its-ecosystem/)
 

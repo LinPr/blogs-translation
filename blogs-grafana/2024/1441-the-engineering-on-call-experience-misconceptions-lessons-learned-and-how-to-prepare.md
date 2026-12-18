@@ -23,7 +23,7 @@
 
 Grafana Labs 的两位资深软件工程师 Michael Mandrus 与 Owen Smallwood 想把这个印象纠正过来。
 
-Michael 与 Owen 所在团队主要做 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt)，开发新功能并支撑底层基础设施。他们都在 2022 年加入公司，2023 年开始第一次 on-call 班次。尽管经过了数月的培训并跟着有经验的 on-call 工程师见习，他们还是有些顾虑。
+Michael 与 Owen 所在团队主要做 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt)，开发新功能并支撑底层基础设施。他们都在 2022 年加入公司，2023 年开始第一次 on-call 班次。尽管经过了数月的培训并跟着有经验的 on-call 工程师见习，他们还是有些顾虑。
 
 「作为一个旁观者看值班的人，他们好像什么都知道，」Michael 说。「他们知道所有能看的日志和指标，他们知道告警来时可能是哪些集成点出了问题 —— 我当时就想，『我根本做不到这个。』」
 
@@ -59,7 +59,7 @@ Michael 与 Owen 所在团队主要做 [Grafana Cloud](/docs/grafana-cloud/?pg=b
 
 **Owen：** 你必须换一种工作方式。值班时，如果没有收到任何 page，我会努力从电脑前走开，比如带狗去街区转一圈。我随身带着手机以防被 page，但短暂休息一下真的很重要。
 
-还有很多小办法能让生活更轻松。例如，最初我手机收到 page 时，它发的是普通短信的提示音。后来发展到我从家人或朋友那里收到短信，都会立刻以为是工作上的事。[Grafana OnCall](/docs/oncall/latest/?pg=blog&plcmt=body-txt) —— 我们内部也在用的 on-call 管理工具 —— [有移动端 app](/blog/2023/06/12/on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)，告警有独特的铃声；它甚至能在手机静音时把告警推送出来。听起来是小事，但对我的生活质量影响很大。
+还有很多小办法能让生活更轻松。例如，最初我手机收到 page 时，它发的是普通短信的提示音。后来发展到我从家人或朋友那里收到短信，都会立刻以为是工作上的事。[Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=blog&plcmt=body-txt) —— 我们内部也在用的 on-call 管理工具 —— [有移动端 app](https://grafana.com/blog/2023/06/12/on-call-management-on-the-go-introducing-the-grafana-oncall-mobile-app/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)，告警有独特的铃声；它甚至能在手机静音时把告警推送出来。听起来是小事，但对我的生活质量影响很大。
 
 对我来说 on-call 体验的另一大重点是，在压力下处理事情。有时（尤其刚开始时），出了事故我会发现自己有点慌乱。你必须把自己切换到另一种心态。是的，快速反应很重要，但没有人会因此受伤。同样重要的是，要能坦然摊手说：「我完全不知道这是什么。」去求助，而不是自己死磕、非要一个人搞明白。
 
@@ -67,13 +67,13 @@ Michael 与 Owen 所在团队主要做 [Grafana Cloud](/docs/grafana-cloud/?pg=b
 
 **再多讲讲你们用来管理和简化 on-call 体验的工具吧。**
 
-**Michael：** 就像 Owen 说的，我们用 Grafana OnCall，而且内部吃自己的狗粮吃得很凶。我们用 OnCall 管理排班、override、[换班](/blog/2023/09/28/introducing-grafana-oncall-shift-swaps-a-simpler-way-to-exchange-on-call-shifts-with-teammates?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)以及 paging。你可以专门为你的团队配置它。我们所有的事故响应都用 [Grafana Incident](/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt)，它把开销降到最低，让我们专注于找到解决方案。
+**Michael：** 就像 Owen 说的，我们用 Grafana OnCall，而且内部吃自己的狗粮吃得很凶。我们用 OnCall 管理排班、override、[换班](https://grafana.com/blog/2023/09/28/introducing-grafana-oncall-shift-swaps-a-simpler-way-to-exchange-on-call-shifts-with-teammates?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)以及 paging。你可以专门为你的团队配置它。我们所有的事故响应都用 [Grafana Incident](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt)，它把开销降到最低，让我们专注于找到解决方案。
 
 OnCall 与 Incident 两个 app 与 Slack 紧密集成，所以你可以从 OnCall 或 Slack 声明任何事故，二者会互相同步。因此我们有了一些让沟通与交接更好的工具。
 
 Runbook 也非常有帮助。我们收到的每个告警都会把我们引向一份分步指南，说明如何调试与解决该告警。如果你的 runbook 清晰且最新，你就能轻松照着做。
 
-**Owen：** 我们还做了一个内部 [Hackathon](/blog/2024/03/01/grafana-labs-hackathon-projects-where-are-they-now/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text) 项目，专注于把值班时常用的命令记录下来 —— 因为解决问题时会用到的命令种类实在太多。我们想要一个统一的仓库来放这些命令，附带描述与各种参数。我们用得很多。
+**Owen：** 我们还做了一个内部 [Hackathon](https://grafana.com/blog/2024/03/01/grafana-labs-hackathon-projects-where-are-they-now/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text) 项目，专注于把值班时常用的命令记录下来 —— 因为解决问题时会用到的命令种类实在太多。我们想要一个统一的仓库来放这些命令，附带描述与各种参数。我们用得很多。
 
 **Grafana Labs 的 on-call 文化或体验中，有没有什么是你们觉得特别有价值的？**
 
@@ -118,7 +118,7 @@ Runbook 也非常有帮助。我们收到的每个告警都会把我们引向一
 
 > 💡 **译注**：几个术语与要点。**primary / secondary** 是轮值里的「主值班 / 备值班」，secondary 全程跟随但不承担主责，这是让新人低风险上手的关键设计。**shadowing**（见习）和 **dog fooding**（吃自己的狗粮，即内部先用自家产品）是这篇文章里反复出现的两种工程文化实践。**runbook** 不是「运维手册」这种笼统概念，而是与具体告警一一对应、可照着执行的分步处置文档 —— 它的时效性比完备性更重要。另外注意 Owen 说的「团队拥有自己构建的东西」（you build it, you run it）会直接导致 on-call 轮值扩散到几乎所有工程团队，这是组织层面的因果，而不是个人偏好。
 
-*想了解更多 Grafana Labs 的工程与工作文化，可以看这些[近期博客文章](/categories/culture/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)。关于上文提到的一些 on-call 工具，你可以阅读 [Grafana OnCall](/docs/oncall/latest/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt) 的技术文档 —— 它们都属于 [Grafana Incident Response & Management (IRM) 方案](/products/cloud/irm/?pg=blog&plcmt=body-txt)。*
+*想了解更多 Grafana Labs 的工程与工作文化，可以看这些[近期博客文章](https://grafana.com/categories/culture/?pg=the-engineering-on-call-experience-misconceptions-lessons-learned-and-how-to-prepare&plcmt=in-text)。关于上文提到的一些 on-call 工具，你可以阅读 [Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt) 的技术文档 —— 它们都属于 [Grafana Incident Response & Management (IRM) 方案](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)。*
 
 ---
 

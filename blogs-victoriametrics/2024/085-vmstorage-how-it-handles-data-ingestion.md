@@ -21,13 +21,13 @@
 
 ---
 
-1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
+1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
 2. **vmstorage** 如何处理数据写入（就是本篇）
-3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当 metric 遇上 **vminsert**：一段数据投递的故事](/blog/vminsert-how-it-works/)
-5. [**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当 metric 遇上 **vminsert**：一段数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 **vmstorage** 是 VictoriaMetrics 中负责监控数据长期存储的组件。它从 vminsert 接收数据，把数据组织成高效的存储结构，并管理数据的保留时长。
 
@@ -93,7 +93,7 @@ vmstorage 收到数据时并不会立即读取，而是先向并发读取限流�
 
 每个 block 开头都有一个简单的 header（8 字节），标明 vmstorage 需要读取的 block 大小。
 
-这个大小不应该超过 100 MB。有意思的是，如果你还记得[《VictoriaMetrics 的 agent（vmagent）如何工作》](/blog/vmagent-how-it-works/)，agent 层面还有另一个限制：每个 block 32 MB。成功接收（但还没处理）block 之后，vmstorage 向 vminsert 回一个 `ACK`（acknowledgement）。
+这个大小不应该超过 100 MB。有意思的是，如果你还记得[《VictoriaMetrics 的 agent（vmagent）如何工作》](https://victoriametrics.com/blog/vmagent-how-it-works/)，agent 层面还有另一个限制：每个 block 32 MB。成功接收（但还没处理）block 之后，vmstorage 向 vminsert 回一个 `ACK`（acknowledgement）。
 
 提示：有用的 metric
 
@@ -390,7 +390,7 @@ IndexDB 阶段之后，这些 TSID 会被排序。VictoriaMetrics 取出真正�
    └──────────────────┘
 ```
 
-到这里，关于数据如何写入 vmstorage 并出现在 UI 中、或可通过 API 查询的讨论就完整了。想了解 vmstorage 在后台如何持久化数据，请参阅[《vmstorage 如何处理数据：retention、merge、deduplication……》](/blog/vmstorage-retention-merging-deduplication/)。
+到这里，关于数据如何写入 vmstorage 并出现在 UI 中、或可通过 API 查询的讨论就完整了。想了解 vmstorage 在后台如何持久化数据，请参阅[《vmstorage 如何处理数据：retention、merge、deduplication……》](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)。
 
 ## 我们是谁
 
@@ -398,12 +398,12 @@ IndexDB 阶段之后，这些 TSID 会被排序。VictoriaMetrics 取出真正�
 
 如果你发现任何过时的内容，或有疑问，欢迎在 [X (@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [timeseries](/blog/tags/timeseries/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
 
 ---
 

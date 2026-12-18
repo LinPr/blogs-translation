@@ -21,7 +21,7 @@
 
 ---
 
-> Chase Richards 从 2011 年 Marketly 创业起就负责工程工作，直到该公司 2020 年被收购。他现在是品牌保护公司 Corsearch 的工程副总裁。他[在最近的一次 meetup 上分享了 ClickHouse 使用经验](/videos/how-corsearch-uses-clickhouse-today)。
+> Chase Richards 从 2011 年 Marketly 创业起就负责工程工作，直到该公司 2020 年被收购。他现在是品牌保护公司 Corsearch 的工程副总裁。他[在最近的一次 meetup 上分享了 ClickHouse 使用经验](https://clickhouse.com/videos/how-corsearch-uses-clickhouse-today)。
 
 [Corsearch](https://corsearch.com) 于 2018 年从 Wolters Kluwer 分拆出来，作为一个专业化的独立公司起步。这家新公司通过多次收购快速扩张，整合其专业能力，成为品牌保护解决方案的领导者。Chase Richards 是工程副总裁，在领导这些工程工作中扮演关键角色——这些工作强化了 Corsearch 面向全球组织的品牌保护解决方案。其业务聚焦于国际商标追踪、冲突与侵权检测、防伪措施，以及针对盗版和域名抢注的内容保护——这意味着要从海量无害或已授权的数据中筛出侵权内容和不良行为者。早在 2017 年（当时还在 Marketly），Chase 就面临着一些挑战：
 
@@ -54,7 +54,7 @@ Chase 和他的团队对 ClickHouse 与专用向量数据库做了对比分析�
 
 ## 用 ClickHouse 做可观测性
 
-在另一个重要的用例中，Corsearch 采用 ClickHouse 来监控其搜索引擎抓取系统。这个搜索引擎服务负责解析来自 Google、Yahoo、YouTube 等主要搜索引擎的结果，必须无缝运行。Chase 和团队没有使用现成的可观测性工具，而是自研了埋点来追踪搜索引擎的运行，把遥测数据发到 ClickHouse，再用 Grafana 做可视化和问题告警。近来，这种可观测性做法被称为 [SQL-Based Observability](/blog/the-state-of-sql-based-observability)，并被 Uber、eBay 等技术领先公司采用。
+在另一个重要的用例中，Corsearch 采用 ClickHouse 来监控其搜索引擎抓取系统。这个搜索引擎服务负责解析来自 Google、Yahoo、YouTube 等主要搜索引擎的结果，必须无缝运行。Chase 和团队没有使用现成的可观测性工具，而是自研了埋点来追踪搜索引擎的运行，把遥测数据发到 ClickHouse，再用 Grafana 做可视化和问题告警。近来，这种可观测性做法被称为 [SQL-Based Observability](https://clickhouse.com/blog/the-state-of-sql-based-observability)，并被 Uber、eBay 等技术领先公司采用。
 
 从 schema 角度看，这是一个很直白的表设计，只有两张表。一张表承载通用的 metrics 体系，可以追踪队列深度等各种指标。另一张表封装了 Chase 所说的_「原子工作单元」_——即一次对网页的抓取尝试。这套基础设施让画图和构建时间序列指标变得毫不费力。每一列实际上就成了各自的一条时间序列，从而保证数据在任何时候都能还原成它的原始形态。
 

@@ -54,7 +54,7 @@
 
 *（图：新建 query 类型的变量，填写数据源与查询）*
 
-关键的部分在查询里。凡是赋值给 `__text` 的数据库列，都会在变量被展示时使用；而赋值给 `__value` 的，则是 Grafana 真正发起查询时使用的值。MySQL 数据源的[文档](/docs/features/datasources/mysql/#query-variable)里对这些用法有更多说明。
+关键的部分在查询里。凡是赋值给 `__text` 的数据库列，都会在变量被展示时使用；而赋值给 `__value` 的，则是 Grafana 真正发起查询时使用的值。MySQL 数据源的[文档](https://grafana.com/docs/features/datasources/mysql/#query-variable)里对这些用法有更多说明。
 
 我们在一张简单的 dashboard 上试试。
 
@@ -62,7 +62,7 @@
 
 这里你可以看到，虽然下拉框显示的是我们想要的名字，但查询变量 `$service_id` 实际使用的是数据库中存的值来执行查询。
 
-{{< figure src="/images/posts/grafana/226-ask-us-anything-how-to-alias-dashboard-variables-in-grafana-in-sql/01-flow.svg" caption="一行映射数据被拆成两条路：__text 进下拉框给人看，__value 进查询给数据源用，所以显示名换了，查询语义不变。" >}}
+![一行映射数据被拆成两条路：__text 进下拉框给人看，__value 进查询给数据源用，所以显示名换了，查询语义不变。](/images/posts/grafana/226-ask-us-anything-how-to-alias-dashboard-variables-in-grafana-in-sql/01-flow.svg)
 
 这招对 graph 标题也同样有效。
 

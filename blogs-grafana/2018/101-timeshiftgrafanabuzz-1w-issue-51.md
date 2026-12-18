@@ -46,9 +46,9 @@
 
 #### 博客圈精选
 
-[**Bloomberg 遥测体系的演进**](/blog/2018/06/28/evolution-of-telemetry-at-bloomberg?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)：这份 GrafanaCon EU 回顾带我们走完一家 Bloomberg 量级的公司为了拿到今天这套健壮监控系统所经历的曲折。你也可以[观看完整演讲](https://youtu.be/v6AoyEovSa4)并[下载幻灯片](/files/grafanacon_eu_2018/Bloomberg_GrafanaCon_EU_2018.pdf?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。
+[**Bloomberg 遥测体系的演进**](https://grafana.com/blog/2018/06/28/evolution-of-telemetry-at-bloomberg?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)：这份 GrafanaCon EU 回顾带我们走完一家 Bloomberg 量级的公司为了拿到今天这套健壮监控系统所经历的曲折。你也可以[观看完整演讲](https://youtu.be/v6AoyEovSa4)并[下载幻灯片](https://grafana.com/files/grafanacon_eu_2018/Bloomberg_GrafanaCon_EU_2018.pdf?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。
 
-[**成为 Grafana/Graphite 高级用户**](https://www.hidefsoftware.co.uk/2018/06/28/be-a-grafana-power-user/)：知道一个工具的基础用法，并不能让你免于[时不时踩到那些令人抓狂的坑](/blog/2016/03/03/25-graphite-grafana-and-statsd-gotchas/?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。Robert 整理了一份建议清单，能帮你顺利走上 Graphite 与 Grafana 高级用户之路。
+[**成为 Grafana/Graphite 高级用户**](https://www.hidefsoftware.co.uk/2018/06/28/be-a-grafana-power-user/)：知道一个工具的基础用法，并不能让你免于[时不时踩到那些令人抓狂的坑](https://grafana.com/blog/2016/03/03/25-graphite-grafana-and-statsd-gotchas/?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。Robert 整理了一份建议清单，能帮你顺利走上 Graphite 与 Grafana 高级用户之路。
 
 [**大规模生产环境监控**](https://eng.leanplum.com/production-monitoring-at-scale-b9bed6ac9725)：Leanplum 的监控栈在一两个方面已经不够用了。这篇文章概述了他们当前的环境，以及下一代监控系统的必备清单。在概念验证成功之后，他们正在拥抱一套开源监控栈。
 
@@ -64,7 +64,7 @@
 
 #### Grafana 插件
 
-本周有两个新的可视化面板，以及 Worldmap Panel 和 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text) Alert Manager Data Source 的更新。要在自建 Grafana 上安装更新，用 `grafana-cli` 工具；Hosted Grafana 上则一键完成。
+本周有两个新的可视化面板，以及 Worldmap Panel 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text) Alert Manager Data Source 的更新。要在自建 Grafana 上安装更新，用 `grafana-cli` 工具；Hosted Grafana 上则一键完成。
 
 **新插件**
 
@@ -112,7 +112,7 @@ Tom 还会分享一些榨干 Prometheus 监控价值的小技巧，包括常见�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有别的类型的内容希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_51&pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_51&pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_51&pg=timeshiftgrafanabuzz-1w-issue-51&plcmt=in-text)。
 
 ## 总结
 

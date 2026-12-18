@@ -25,24 +25,24 @@
 
 v9.0.3 是最新补丁，同时包含安全修复：
 
-- [下载 Grafana 9.0.3](/grafana/download/9.0.3?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/next/release-notes/release-notes-9-0-3/?pg=blog&plcmt=body-txt)
+- [下载 Grafana 9.0.3](https://grafana.com/grafana/download/9.0.3?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-9-0-3/?pg=blog&plcmt=body-txt)
 
 v8.5.9 只包含安全修复：
 
-- [下载 Grafana 8.5.9](/grafana/download/8.5.9?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/next/release-notes/release-notes-8-5-9/?pg=blog&plcmt=body-txt)
+- [下载 Grafana 8.5.9](https://grafana.com/grafana/download/8.5.9?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-8-5-9/?pg=blog&plcmt=body-txt)
 
 v8.4.10 只包含安全修复：
 
-- [下载 Grafana 8.4.10](/grafana/download/8.4.10?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/next/release-notes/release-notes-8-4-10/?pg=blog&plcmt=body-txt)
+- [下载 Grafana 8.4.10](https://grafana.com/grafana/download/8.4.10?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-8-4-10/?pg=blog&plcmt=body-txt)
 
 v8.3.10 只包含安全修复：
 
-- [下载 Grafana 8.3.10](/grafana/download/8.3.10?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
+- [下载 Grafana 8.3.10](https://grafana.com/grafana/download/8.3.10?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)
 
-相应的补丁已应用在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 上。一如既往，我们与所有获许可提供 Grafana Pro 的云厂商密切协作。他们在禁运期内提前收到通知，并确认在本公告发布时其产品是安全的。Amazon Managed Grafana 同样适用。
+相应的补丁已应用在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 上。一如既往，我们与所有获许可提供 Grafana Pro 的云厂商密切协作。他们在禁运期内提前收到通知，并确认在本公告发布时其产品是安全的。Amazon Managed Grafana 同样适用。
 
 ## 致谢
 
@@ -110,13 +110,13 @@ Grafana 5.3 - Grafana 9.0.1
 
 ## 上报安全问题
 
-如果你认为自己发现了安全漏洞，请前往我们的[上报安全问题页面](/legal/report-a-security-issue/?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了安全漏洞，请前往我们的[上报安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，都会在这里发布摘要、修复方式与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁，都会在这里发布摘要、修复方式与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-v9-0-3-8-5-9-8-4-10-and-8-3-10-released-with-high-severity-security-fix&plcmt=in-text)。
 
 ---
 

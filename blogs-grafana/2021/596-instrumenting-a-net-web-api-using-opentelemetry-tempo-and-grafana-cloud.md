@@ -22,7 +22,7 @@
 
 [OpenTelemetry](https://opentelemetry.io) 是一个 CNCF 项目，为多种语言和工具提供统一的可观测性（日志、指标和 trace）标准。
 
-今天我们会看如何用 [OpenTelemetry .NET 库](https://github.com/open-telemetry/opentelemetry-dotnet)给一个 .NET 5.0 Web API 做埋点，把 trace 交给 [Tempo](/oss/tempo/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)、把日志交给 [Grafana Cloud](/products/cloud/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text) 里的 [Loki](/oss/loki/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。Grafana Cloud [现在有免费套餐了](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。注册一个账号，跟着做就行！
+今天我们会看如何用 [OpenTelemetry .NET 库](https://github.com/open-telemetry/opentelemetry-dotnet)给一个 .NET 5.0 Web API 做埋点，把 trace 交给 [Tempo](https://grafana.com/oss/tempo/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)、把日志交给 [Grafana Cloud](https://grafana.com/products/cloud/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text) 里的 [Loki](https://grafana.com/oss/loki/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。Grafana Cloud [现在有免费套餐了](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。注册一个账号，跟着做就行！
 
 ## 准备工作
 
@@ -104,7 +104,7 @@ Resource associated with Activity:
 
 把 trace 打到 stdout 是不错的练习，但现在该把它们上传到 Grafana Cloud，在 Tempo 里看了。
 
-做法是在本地运行 [Grafana Agent](/docs/grafana-cloud/agent/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)，并把应用改成把 trace 发给它。为了让整个流程对所有人都可复现，这篇演练用 docker-compose 跑起所有东西，包括上面创建的 .NET 项目。
+做法是在本地运行 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)，并把应用改成把 trace 发给它。为了让整个流程对所有人都可复现，这篇演练用 docker-compose 跑起所有东西，包括上面创建的 .NET 项目。
 
 在 /app 的父目录下创建 `docker-compose.yaml`，内容如下。它会从 /app 目录构建并运行 .NET 项目，仍然托管在 <http://localhost:5000>。
 
@@ -147,8 +147,7 @@ tempo:
 
 你的 Grafana Cloud Tempo 凭证可以在 My Account 页面找到：选择对应的 stack，然后点 Send Traces 查看 username。API Keys 在 Security -> API Keys 里管理。把这些值填进 `agent-config.yaml`。
 
-{{< figure src="/images/posts/grafana/596-instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud/01-trace-path.svg"
-    caption="trace 链路：.NET 5 应用把 span 以 OTLP gRPC 推到本地 Grafana Agent 的 :55680，Agent 再带 basic_auth 转发到 Grafana Cloud 的 Tempo。" >}}
+![trace 链路：.NET 5 应用把 span 以 OTLP gRPC 推到本地 Grafana Agent 的 :55680，Agent 再带 basic_auth 转发到 Grafana Cloud 的 Tempo。](/images/posts/grafana/596-instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud/01-trace-path.svg)
 
 最后，更新应用，用 OTLP 把 trace 导出到 Grafana Agent。
 
@@ -190,9 +189,9 @@ app_1            | Activity.Duration:    00:00:00.1302539
 
 ## 把日志发送到 Grafana Cloud
 
-接下来用 [Loki log driver](/docs/loki/latest/clients/docker-driver/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)把应用日志发到 Grafana Cloud，并调整应用的日志输出，好让我们能快速从日志跳到 trace。
+接下来用 [Loki log driver](https://grafana.com/docs/loki/latest/clients/docker-driver/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)把应用日志发到 Grafana Cloud，并调整应用的日志输出，好让我们能快速从日志跳到 trace。
 
-**注意：** Loki driver 对本地 Docker 工作负载和某些架构非常有用。但如果是在 Kubernetes 里跑生产负载，建议改用 [Promtail](/docs/loki/latest/clients/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text#promtail)。
+**注意：** Loki driver 对本地 Docker 工作负载和某些架构非常有用。但如果是在 Kubernetes 里跑生产负载，建议改用 [Promtail](https://grafana.com/docs/loki/latest/clients/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text#promtail)。
 
 用下面的命令安装 log driver：
 
@@ -225,7 +224,7 @@ app:
 
 ## 关联日志与 trace
 
-好，现在 trace 与日志都在发往 Grafana Cloud 了，用 Loki 的[派生字段](/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)功能把它们连起来。
+好，现在 trace 与日志都在发往 Grafana Cloud 了，用 Loki 的[派生字段](https://grafana.com/blog/2020/05/22/new-in-grafana-7.0-trace-viewer-and-integrations-with-jaeger-and-zipkin/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)功能把它们连起来。
 
 首先，把应用的日志输出改成以 "traceID=…" 的格式打印 trace ID。
 
@@ -259,8 +258,7 @@ app:
    3. Query: `${__value.raw}`
    4. Internal Link: Yes，并指向你的 Tempo 数据源，也就是上面查看 trace 用的那个数据源。
 
-{{< figure src="/images/posts/grafana/596-instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud/02-log-trace-link.svg"
-    caption="日志跳 trace：Loki 查询结果里的 traceID 被派生字段用正则提取出来，渲染成指向 Tempo 数据源的可点击链接。" >}}
+![日志跳 trace：Loki 查询结果里的 traceID 被派生字段用正则提取出来，渲染成指向 Tempo 数据源的可点击链接。](/images/posts/grafana/596-instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud/02-log-trace-link.svg)
 
 最后再看一次日志。展开一条日志行，现在它带了一个可点击链接，能快速从日志跳到 trace 并排查看！
 
@@ -268,9 +266,9 @@ app:
 
 这里我们快速走了一遍：如何用新的 OpenTelemetry .NET 库和 Grafana Agent，把一个 .NET Web API 的日志与 trace 发送到 Grafana Cloud。全部示例代码和文件都在[这个仓库里](https://github.com/mdisibio/tempo-otel-dotnet-example)。本次演练用的是 .NET 5.0，但很容易适配到 .NET 3.1。
 
-想进一步了解 Tempo，可以点播观看[「Getting started with tracing and Grafana Tempo」网络研讨会](/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。
+想进一步了解 Tempo，可以点播观看[「Getting started with tracing and Grafana Tempo」网络研讨会](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)* *是开始观察指标、日志、trace 与 dashboard 最省事的方式，我们* *[刚刚发布了新的 Grafana Cloud 免费与付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)* *，适配所有使用场景——* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)* *是开始观察指标、日志、trace 与 dashboard 最省事的方式，我们* *[刚刚发布了新的 Grafana Cloud 免费与付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=instrumenting-a-net-web-api-using-opentelemetry-tempo-and-grafana-cloud&plcmt=in-text)* *，适配所有使用场景——* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
 
 ---
 

@@ -21,7 +21,7 @@
 
 ---
 
-对 [VictoriaMetrics Cloud](/products/cloud/) 来说，2026 年 Q1 是我们迄今最忙碌的季度之一。我们交付了一件筹备已久的东西，跨过了几个基础设施里程碑，并开始为这套性能最强的可观测性栈接下来的演进清路。
+对 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 来说，2026 年 Q1 是我们迄今最忙碌的季度之一。我们交付了一件筹备已久的东西，跨过了几个基础设施里程碑，并开始为这套性能最强的可观测性栈接下来的演进清路。
 
 最重磅的是：**VictoriaLogs 现在在 VictoriaMetrics Cloud 中正式可用（Generally Available）**——快速、高性价比、全托管的日志管理，与 VictoriaMetrics 秉持同一套设计哲学。除此之外，我们还通过**托管版 MCP Server** 让「用自然语言跟指标对话」变得容易得多；用**新的规则编辑器与长得多得预设目录**扩充了告警能力；支持**通过通用 webhook 发送通知**；并上线了一个带**成本计算器**的新产品页——计算器给出的结果连我们自己都吃了一惊。我们还有一些给在场工程师的基础设施说明，以及一个暂时还不方便命名的秘密项目。
 
@@ -33,12 +33,12 @@
 
 本季度的大新闻，是我们筹备已久的那件事：**VictoriaLogs 现在在 VictoriaMetrics Cloud 中正式可用**。
 
-如果你还没看过完整的发布公告，可以[在这里](/blog/announcing-victorialogs-in-cloud/)阅读。
+如果你还没看过完整的发布公告，可以[在这里](https://victoriametrics.com/blog/announcing-victorialogs-in-cloud/)阅读。
 简单概括：VictoriaLogs 把让 VictoriaMetrics 广受欢迎的那套理念，这一次用到了日志管理上——性能、成本效率与易用性。在 VictoriaMetrics Cloud 中，这意味着你可以在几秒内就部署一个全托管的 VictoriaLogs 实例，自动备份、自动升级，所有运维细节都已由我们打理。
 
 部署跑起来之后，**Explore** 区域提供你挖掘日志所需的一切：把日志随时间的分布可视化、按 [stream](https://docs.victoriametrics.com/victorialogs/keyconcepts/#stream-fields) 分组，并用 [LogsQL](https://docs.victoriametrics.com/victorialogs/logsql/) 直观地过滤、变换与聚合。UI 会用自动补全和查询美化来帮你，查询历史也会自动保存。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/logs_overview.webp)VictoriaMetrics Cloud 中的 VictoriaLogs Explore 视图
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/logs_overview.webp)VictoriaMetrics Cloud 中的 VictoriaLogs Explore 视图
 
 你可以[注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=vlogs-free-trial)，用一个月免费试用亲自体验，无需信用卡。
 
@@ -53,7 +53,7 @@
 
 ### VictoriaLogs 的 Integrations
 
-就像我们在[集成那篇文章](/blog/integrations-made-easy-with-victoriametrics-cloud/)里描述的，Integrations 给用户提供了一条快速、简单了解如何把不同技术接起来的路径。
+就像我们在[集成那篇文章](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/)里描述的，Integrations 给用户提供了一条快速、简单了解如何把不同技术接起来的路径。
 
 **什么是 integrations？**
 
@@ -61,7 +61,7 @@
 
 现在这也覆盖了 VictoriaLogs。无论你是想通过 [OpenTelemetry](https://docs.victoriametrics.com/victoriametrics-cloud/integrations/opentelemetry/) 发送日志，还是在 [Grafana](https://docs.victoriametrics.com/victoriametrics-cloud/integrations/grafana/) 或 [Perses](https://docs.victoriametrics.com/victoriametrics-cloud/integrations/perses/) 里可视化，集成向导都会用几次点击带你走完。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/vlogs-integrations.webp)VictoriaMetrics Cloud 中的 VictoriaLogs 集成
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/vlogs-integrations.webp)VictoriaMetrics Cloud 中的 VictoriaLogs 集成
 
 除了上面提到的 OpenTelemetry、Grafana 与 Perses 集成，VictoriaMetrics Cloud 现在还包含易跟的指南，教你通过以下方式发送数据：
 
@@ -71,7 +71,7 @@
 - [Logstash](https://docs.victoriametrics.com/victorialogs/data-ingestion/logstash/)
 - [Promtail](https://docs.victoriametrics.com/victorialogs/data-ingestion/promtail/)
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/vlagent.webp)VictoriaMetrics Cloud 中的 vlagent 集成
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/vlagent.webp)VictoriaMetrics Cloud 中的 vlagent 集成
 
 VictoriaLogs 部署支持多种发送数据的方式。
 
@@ -85,7 +85,7 @@ VictoriaLogs 部署支持多种发送数据的方式。
 
 说到把好方案搬到 VictoriaMetrics Cloud 上、让用户不必自己跑……那就来聊聊大家最近都在谈论的东西：`MCP`！
 
-早在 2025 年 Q2，我们就[引入了 MCP Server 集成](/blog/q2-2025-whats-new-victoriametrics-cloud/#talk-to-the-cloud-mcp-server-integration)，让你可以通过任何支持 MCP 插件的 AI 助手（比如 Claude Desktop、Cursor 或 Visual Studio Code）用自然语言与指标交互。反馈很好，但当时的配置仍然需要你自己运行 MCP server。
+早在 2025 年 Q2，我们就[引入了 MCP Server 集成](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/#talk-to-the-cloud-mcp-server-integration)，让你可以通过任何支持 MCP 插件的 AI 助手（比如 Claude Desktop、Cursor 或 Visual Studio Code）用自然语言与指标交互。反馈很好，但当时的配置仍然需要你自己运行 MCP server。
 
 现在这变了：我们部署了 **VictoriaMetrics Cloud 的托管版 MCP Server**，意味着你不再需要在本地或自己的基础设施里启动任何东西。只要拿到 Access Token，按控制台里 [AI Assistants](https://console.victoriametrics.cloud/integrations/ai-assistants?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=mcp-ai-assistants) 下的指南操作，几分钟内你就能跟自己的指标对话。
 
@@ -106,7 +106,7 @@ VictoriaLogs 部署支持多种发送数据的方式。
 
 你就不用再跟 dashboard 搏斗才能搞懂服务在怎么表现。就我而言，我是用 [Claude](https://claude.ai/download) 做的：
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/mcp.webp)VictoriaMetrics Cloud 中 MCP Server 的交互示例
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/mcp.webp)VictoriaMetrics Cloud 中 MCP Server 的交互示例
 
 这个 server 现在已开放，可以与你的 ~~token 吞噬者~~ AI 助手通信，负责查询指标、探索 label 与 time series、检查告警规则、分析 cardinality 等等。你在 VMUI 里能做的一切，现在都能通过自然语言完成。完整的能力清单可以在 [mcp-victoriametrics 仓库](https://github.com/VictoriaMetrics/mcp-victoriametrics)里查看。
 
@@ -118,18 +118,18 @@ VictoriaLogs 部署支持多种发送数据的方式。
 
 于是我们加了一个新的**成本计算器**。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/calculator.webp)VictoriaMetrics Cloud 成本计算器
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/calculator.webp)VictoriaMetrics Cloud 成本计算器
 
 ### 我们是怎么做的（以及为什么它比看上去更难）
 
-计算器建立在我们上个季度随[新的容量档位（Capacity Tiers）](/blog/new-tiers-in-victoriametrics-cloud-2025/)一起发布的基准测试之上，完整数字可以在[档位文档](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/victoriametrics-tiers/)里找到。这些基准给了我们一个扎实、可复现的对比基础。
+计算器建立在我们上个季度随[新的容量档位（Capacity Tiers）](https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/)一起发布的基准测试之上，完整数字可以在[档位文档](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/victoriametrics-tiers/)里找到。这些基准给了我们一个扎实、可复现的对比基础。
 
 从其它厂商那里拿到可比的数字就是另一回事了。定价页非常难写，难免会有不完整之处。
 除此之外，读取成本会随查询模式剧烈变化，而有些厂商干脆没有公布足够的细节，无法做公平比较。
 
 这就是为什么计算器是用我们做过的基准测试，对其它方案套用同样的参数来比较。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/compare.webp)VictoriaMetrics Cloud 成本对比
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/compare.webp)VictoriaMetrics Cloud 成本对比
 
 有一点需要事先说明：**对比中涉及的每个可观测性平台，其功能集、SLA 与权衡取舍都各不相同**。这个计算器并不打算成为「哪个工具适合你」的最终结论。它的目的是帮你理解成本上的数量级差异，让你在做评估时拥有更好的背景信息。
 
@@ -139,7 +139,7 @@ VictoriaLogs 部署支持多种发送数据的方式。
 
 说实话，结果连我们自己都吃惊。**对于 VictoriaMetrics Single-Node 部署，节省从最小档位的每月最高 6,000 美元起步**，规模越大增长越明显。这也正是我们一贯推荐把 Single-Node 作为多数用户的起点的原因：它更易运维，而且事实证明它极其省钱。
 
-VictoriaMetrics Cluster [则是另一回事](/blog/new-tiers-in-victoriametrics-cloud-2025/#what-about-the-victoriametrics-cluster-version)。在规模化场景下它可能是正确选择，但它也更贵，而我们目前还没有对它有同等深度的基准测试。我们不想放入自己无法背书的数字，所以 Cluster 的对比暂未纳入计算器。将来也许会。
+VictoriaMetrics Cluster [则是另一回事](https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/#what-about-the-victoriametrics-cluster-version)。在规模化场景下它可能是正确选择，但它也更贵，而我们目前还没有对它有同等深度的基准测试。我们不想放入自己无法背书的数字，所以 Cluster 的对比暂未纳入计算器。将来也许会。
 
 与此同时，如果你想看你这类工作负载的具体数字，计算器已经在产品页上线了。如果你想更深入，[注册免费试用](https://console.victoriametrics.cloud/signUp?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=calculator-free-trial)自己看看，无需信用卡。
 
@@ -156,9 +156,9 @@ VictoriaMetrics Cluster [则是另一回事](/blog/new-tiers-in-victoriametrics-
 
 本季度，我们在 `Access Tokens` 区域顶部加了一个**状态总览**，于是你现在一眼就能看到自己有多少 token、多少在用、套餐限额里还剩几个名额。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/tokens.webp)Access Token 限额与用量总览
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/tokens.webp)Access Token 限额与用量总览
 
-如果你快撞到 token 上限、需要更多，那个视图里就有直达[联系我们](/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=contact-us)的链接，下一步永远不会没人管。
+如果你快撞到 token 上限、需要更多，那个视图里就有直达[联系我们](https://victoriametrics.com/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=contact-us)的链接，下一步永远不会没人管。
 
 我们相信这个小补充能消除一个出人意料地常见的困惑源——尤其是在跨团队、跨部署管理 token 的时候。
 
@@ -170,7 +170,7 @@ VictoriaMetrics Cluster [则是另一回事](/blog/new-tiers-in-victoriametrics-
 
 之前，告警与 recording rule 预设是通过 Integrations 区域提供的，这意味着为某个具体部署做配置时要来回跳转。现在它们**直接从每个部署内的 Alerting Rules 菜单访问**，你可以在需要的地方就地浏览、挑选并应用预设，不必丢失上下文。
 
-[](/blog/q1-2026-whats-new-victoriametrics-cloud/presets-in-deployment.webp)部署区域内的告警规则预设
+[](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/presets-in-deployment.webp)部署区域内的告警规则预设
 
 ### 通过 UI 创建、编辑与删除规则
 
@@ -200,7 +200,7 @@ Prometheus、Thanos、Cilium、HAProxy、Traefik、Mimir、Envoy、Loki、Tempo�
 
 AWS PrivateLink 现在在我们的**法兰克福地域**可用，从而完成了在所有 VictoriaMetrics Cloud 地域的铺开。如果你还不熟悉，[PrivateLink](https://aws.amazon.com/privatelink/) 让你通过私有的 AWS 网络连接访问 VictoriaMetrics Cloud，流量永远不会经过公网。这是安全意识强的团队与受监管环境的常见要求。
 
-提醒一下：如果你需要我们尚未覆盖的地域，请[告诉我们](/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=contact-us)。
+提醒一下：如果你需要我们尚未覆盖的地域，请[告诉我们](https://victoriametrics.com/contact-us/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=contact-us)。
 我们还计划在下个季度改进配置流程，让通过 VPC endpoint 的配置更加自动化。
 
 > 💡 **译注**：PrivateLink 与「公网访问 + 白名单」的关键区别在于**控制面与数据面都不离开云厂商骨干网**：连接通过 VPC endpoint 建立，源 IP 落在你的私有网段内，因此既不需要开公网入口，也不依赖 TLS 之外的额外加固。对受监管场景（金融、医疗）来说，「数据不经过公网」本身就是一条可审计的合规证据，而不只是性能优化。
@@ -245,7 +245,7 @@ AWS PrivateLink 现在在我们的**法兰克福地域**可用，从而完成了
 - **告警邮件现在把状态放在最前面。** 是 firing 还是 resolved，你不用打开邮件就能知道。再也不会因为一封把重要信息埋在后面的标题而心跳骤停。
 - **更严格的密码要求。** 作为持续进行的安全加固工作的一部分，我们收紧了密码策略。你那边不需要做什么大动作，但值得了解。
 - **PoC 效果非常好。** 衷心感谢本季度每一位与我们走过引导式 Cluster PoC 的用户。反馈非常棒，事实证明这是让团队正确上手、并确保方案真正贴合你工作负载的最佳方式之一。
-  如果你还没申请，可以在 [victoriametrics.com/products/cloud/](/products/cloud/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=poc-request) 申请。
+  如果你还没申请，可以在 [victoriametrics.com/products/cloud/](https://victoriametrics.com/products/cloud/?utm_source=blog&utm_medium=blog_post&utm_campaign=q1-2026-whats-new&utm_content=poc-request) 申请。
 - **文档改进。** 我们扩充了计费文档，并为实例的升级与降级补上了更清晰的说明——这两块我们已知是大家常有疑问的地方。
 - 控制台各处的**各种 bug 修复**。
 

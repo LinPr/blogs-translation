@@ -40,8 +40,7 @@
 - 一台独立的 EC2 实例运行 Prometheus 作为指标后端。
 - 所有实例都以 Prometheus 格式把指标导出到 Prometheus。
 
-{{< figure src="/images/posts/cncf/1569-learning-cloud-native-engineering-beyond-tutorials-through-lfx/01-deployment.svg"
-    caption="项目实际搭建的四层结构：应用、挂在应用旁边的 Collector、独立 EC2 上的 Prometheus。没有 Kubernetes 兜底，任何一层的手工配置错误都会以「静默失效」的形式出现。" >}}
+![项目实际搭建的四层结构：应用、挂在应用旁边的 Collector、独立 EC2 上的 Prometheus。没有 Kubernetes 兜底，任何一层的手工配置错误都会以「静默失效」的形式出现。](/images/posts/cncf/1569-learning-cloud-native-engineering-beyond-tutorials-through-lfx/01-deployment.svg)
 
 每一个组件都带来了新的失败机会。而大多数失败是**静默的**：指标缺失、pipeline 中断、或者服务不可达却依然显示「健康」。
 

@@ -68,8 +68,7 @@
 
 下图是这五步流程串起来的样子，也是后文逐节展开的顺序：
 
-{{< figure src="/images/posts/cncf/219-how-to-test-application-security/01-workflow.svg"
-    caption="从「把测试放进开发流程」到「把策略写成文档」的五步闭环：前四步决定怎么测，最后一步决定别人能不能复核、能不能复用。" >}}
+![从「把测试放进开发流程」到「把策略写成文档」的五步闭环：前四步决定怎么测，最后一步决定别人能不能复核、能不能复用。](/images/posts/cncf/219-how-to-test-application-security/01-workflow.svg)
 
 ## 选定你的安全测试工具
 

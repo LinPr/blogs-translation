@@ -157,11 +157,9 @@
 - ECS 上的 Nydusd 通过 `<clusterid>.p2p.volces.com` 域名访问 dfdaemon。
 - VCI 上的镜像服务客户端与 Nydusd 通过 `<clusterid>.p2p.volces.com` 域名访问 dfdaemon。
 
-{{< figure src="/images/posts/cncf/371-volcano-engine-distributed-image-acceleration-practice-based-on-dragonfly/02-deployment.svg"
-    caption="同一套 P2P 控制面在两种产品形态下的落地差异：VKE 有真实节点，dfdaemon 以 DaemonSet 常驻、containerd 直接走 localhost；VCI 上层是 Pod，只能退化成少量 Deployment 副本，靠 PrivateZone 域名把请求引到选定的 dfdaemon。" >}}
+![同一套 P2P 控制面在两种产品形态下的落地差异：VKE 有真实节点，dfdaemon 以 DaemonSet 常驻、containerd 直接走 localhost；VCI 上层是 Pod，只能退化成少量 Deployment 副本，靠 PrivateZone 域名把请求引到选定的 dfdaemon。](/images/posts/cncf/371-volcano-engine-distributed-image-acceleration-practice-based-on-dragonfly/02-deployment.svg)
 
-{{< figure src="/images/posts/cncf/371-volcano-engine-distributed-image-acceleration-practice-based-on-dragonfly/01-pull-path.svg"
-    caption="dfdaemon 发起拉取时的三条路径：先向 Scheduler 询问最优 parent peer，从同集群 peer 分片下载而不回源；只有在调度失败或缓存未命中时才经 seed peer 回源到 CR / TOS。" >}}
+![dfdaemon 发起拉取时的三条路径：先向 Scheduler 询问最优 parent peer，从同集群 peer 分片下载而不回源；只有在调度失败或缓存未命中时才经 seed peer 回源到 CR / TOS。](/images/posts/cncf/371-volcano-engine-distributed-image-acceleration-practice-based-on-dragonfly/01-pull-path.svg)
 
 > 💡 **译注**：为什么 P2P 能把「并发拉取」从乘法变成常数？在没有 P2P 时，N 个节点同时拉一个 3 GB 镜像，回源流量理论上限就是 N × 3 GB，N 增大必然压垮源站。引入 P2P 后，回源只需要满足「集群里至少有一份副本」，其余 N-1 份从 peer 之间分片传输，回源流量与 N 基本脱钩——这正是文中「回源峰值与回源流量随并发上升不再显著增长」的原因。代价是把压力从源站转移到了调度器和节点上行带宽上，所以 dfdaemon 的数量（也就是 peer 数量）本身要受控，否则 Scheduler 会先成为瓶颈。
 

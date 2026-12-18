@@ -86,7 +86,7 @@ Exemplar 确实需要一些尚未发布的功能。注意 Prometheus 和 Grafana
 
 不知怎么的，尽管 Tempo 并不支持原生搜索，trace 发现却比以往更强大、更容易了！用日志为你关心的字段和值打造一个完美贴合的、指向 trace 的索引；在排查现场用 exemplar 即席点击，一步跳到与当前问题直接相关的 trace。
 
-{{< figure src="/images/posts/grafana/541-trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2-0-queries-and-more/01-discovery-paths.svg" caption="Tempo 的两条 trace 发现路径：Loki 日志与 Prometheus exemplar 各自把 traceID 送到用户眼前，Tempo 只负责按 ID 从对象存储取回整条链路。" >}}
+![Tempo 的两条 trace 发现路径：Loki 日志与 Prometheus exemplar 各自把 traceID 送到用户眼前，Tempo 只负责按 ID 从对象存储取回整条链路。](/images/posts/grafana/541-trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2-0-queries-and-more/01-discovery-paths.svg)
 
 如果这些想法让你兴奋，来 [Grafana 公共 Slack](http://grafana.slack.com/) 的 #tempo 频道找我们，或者到[仓库](https://github.com/grafana/tempo)上告诉我们你的想法！想更深入，可以点播我们在 [ObservabilityCon 上的 session「Tracing made simple with Grafana」](https://grafana.com/go/observabilitycon/2020/tracing-made-simple-with-grafana/)。
 

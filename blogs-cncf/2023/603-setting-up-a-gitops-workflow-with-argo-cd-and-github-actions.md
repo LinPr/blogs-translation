@@ -44,7 +44,7 @@ GitOps 近来越来越流行，而且理由充分。GitOps 的原则主张把 Gi
 
 下图帮助你可视化我们将用 Argo CD 搭起来的流程：
 
-{{< figure src="/images/posts/cncf/603-setting-up-a-gitops-workflow-with-argo-cd-and-github-actions/01-gitops-pipeline.svg" caption="完整交付链路：git push 触发 GitHub Actions 构建并推送镜像、回写 values.yaml 中的 tag，随后 Argo CD 检测到 manifest 变化并把集群同步到期望状态。" >}}
+![完整交付链路：git push 触发 GitHub Actions 构建并推送镜像、回写 values.yaml 中的 tag，随后 Argo CD 检测到 manifest 变化并把集群同步到期望状态。](/images/posts/cncf/603-setting-up-a-gitops-workflow-with-argo-cd-and-github-actions/01-gitops-pipeline.svg)
 
 ## 搭建持续交付流水线
 

@@ -35,7 +35,7 @@ VictoriaMetrics observability stack，并给出把这些遥测变成决策的 Me
 如果你喜欢边做边学，可以看 [VictoriaMetrics/gpu-observability](https://github.com/VictoriaMetrics/gpu-observability)
 演示项目，其中包含用于监控 GPU 的 docker-compose manifest、告警规则与 Grafana dashboard。
 
-本文是 [LLM 应用与 Agent 可观测性](/blog/victoriametrics-openlit-agents-observability/) 的姊妹篇，后者讲的是
+本文是 [LLM 应用与 Agent 可观测性](https://victoriametrics.com/blog/victoriametrics-openlit-agents-observability/) 的姊妹篇，后者讲的是
 用 VictoriaMetrics observability stack 与 OpenLIT 监控 LLM 与 agent。
 
 ## 问题：DCGM 告诉你 GPU 很热，但没告诉你它在干什么
@@ -374,7 +374,7 @@ histogram_quantile(0.99, sum(gpu_kernel_grid_size_bucket:1m_without_cuda_kernel_
 原始 metric `gpu_kernel_grid_size_bucket` 与 `gpu_kernel_block_size_bucket` 会被丢弃，从而降低整套部署的
 总 cardinality。
 
-这正是 vmagent 在[这套栈](/blog/victoriametrics-openlit-gpu-observability/#the-stack)中的用途。来自
+这正是 vmagent 在[这套栈](https://victoriametrics.com/blog/victoriametrics-openlit-gpu-observability/#the-stack)中的用途。来自
 OpenTelemetry collector 的所有 metric 都经过 vmagent，做预聚合后被推送给 VictoriaMetrics。不过这一步是可选的，
 如果你不需要预聚合 metric，直接从 OpenTelemetry 推给 VictoriaMetrics 即可。
 
@@ -433,7 +433,7 @@ Gaudi 3 的机群，它是不是正确的形状？我们认为是。你希望对
   [eBPF 小节](https://docs.openlit.io/latest/gpu-collector/configuration)
 - 浏览这些 metric 名称所遵循的
   [OTel hardware 语义约定](https://opentelemetry.io/docs/specs/semconv/hardware/gpu/)
-- 阅读姊妹篇 [LLM 应用与 Agent 可观测性](/blog/victoriametrics-openlit-agents-observability/)
+- 阅读姊妹篇 [LLM 应用与 Agent 可观测性](https://victoriametrics.com/blog/victoriametrics-openlit-agents-observability/)
 
 ## 常见问题
 
@@ -460,15 +460,15 @@ OTLP 摄入，以及用于 label 管理的 stream aggregation——这些对机�
 可以。在无 GPU 的主机上，它仍会通过 gopsutil 导出 CPU、内存、磁盘、文件系统与网络指标。GPU 发现每 30 秒重试
 一次，所以之后插卡不需要重启。
 
-- [gpu](/blog/tags/gpu/)
-- [observability](/blog/tags/observability/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [monitoring](/blog/tags/monitoring/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [ebpf](/blog/tags/ebpf/)
-- [nvidia](/blog/tags/nvidia/)
-- [ai](/blog/tags/ai/)
-- [genai](/blog/tags/genai/)
+- [gpu](https://victoriametrics.com/blog/tags/gpu/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [ebpf](https://victoriametrics.com/blog/tags/ebpf/)
+- [nvidia](https://victoriametrics.com/blog/tags/nvidia/)
+- [ai](https://victoriametrics.com/blog/tags/ai/)
+- [genai](https://victoriametrics.com/blog/tags/genai/)
 
 ---
 

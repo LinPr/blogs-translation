@@ -41,8 +41,7 @@ VAPT 是 **Vulnerability Assessment and Penetration Testing**（漏洞评估与�
 - **漏洞评估（Vulnerability Assessment）** 阶段对目标系统做扫描与评估，找出潜在漏洞。这可以包括网络扫描、系统画像与漏洞扫描。其目标是找出任何可能被攻击者利用的弱点。
 - **渗透测试（Penetration Testing）** 阶段在漏洞被识别之后开始。这一步主动尝试利用已识别的漏洞，以获得未授权访问或执行恶意操作。
 
-{{< figure src="/images/posts/cncf/636-codebreaking-clouds-hacking-cloud-native-environments-through-vapt-mastery/02-vapt-phases.svg"
-    caption="VAPT 的两个宏观阶段：VA 只产出「可能是弱点」的清单，PT 才在获得授权的范围内实际利用并取证。" >}}
+![VAPT 的两个宏观阶段：VA 只产出「可能是弱点」的清单，PT 才在获得授权的范围内实际利用并取证。](/images/posts/cncf/636-codebreaking-clouds-hacking-cloud-native-environments-through-vapt-mastery/02-vapt-phases.svg)
 
 ## VAPT 的类型
 
@@ -108,8 +107,7 @@ Cloud Security Posture Management 简称 **CSPM**，是一组安全工具与实�
 
 尽管如此，道德黑客使用的工具与技术，与恶意黑客所用的相似（只是破坏性更小）：要成为一名出色的渗透测试者，必须对对手思维与当前最先进的技术有全面理解。
 
-{{< figure src="/images/posts/cncf/636-codebreaking-clouds-hacking-cloud-native-environments-through-vapt-mastery/01-attack-surface.svg"
-    caption="云原生 VAPT 的五个攻击面：同一套目标导向的方法，落在 CI/CD、IaC、对象存储、Kubernetes 与 FaaS 这五个权限各异的入口上。" >}}
+![云原生 VAPT 的五个攻击面：同一套目标导向的方法，落在 CI/CD、IaC、对象存储、Kubernetes 与 FaaS 这五个权限各异的入口上。](/images/posts/cncf/636-codebreaking-clouds-hacking-cloud-native-environments-through-vapt-mastery/01-attack-surface.svg)
 
 ### SDLC 与供应链
 

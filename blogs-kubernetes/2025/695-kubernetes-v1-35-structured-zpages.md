@@ -44,7 +44,7 @@ Kubernetes 1.35 为 `/statusz` 和 `/flagz` 都引入了结构化、带版本的
 
 下图示意同一个端点如何靠 `Accept` 头在两种格式之间切换：
 
-{{< figure src="/images/posts/kubernetes/695-kubernetes-v1-35-structured-zpages/01-content-negotiation.svg" caption="z-pages 的内容协商：不带 Accept 头返回原有纯文本，带上带版本的 Accept 头返回结构化 JSON，两者共享同一个 URL。" >}}
+![z-pages 的内容协商：不带 Accept 头返回原有纯文本，带上带版本的 Accept 头返回结构化 JSON，两者共享同一个 URL。](/images/posts/kubernetes/695-kubernetes-v1-35-structured-zpages/01-content-negotiation.svg)
 
 ### 向后兼容的设计
 
@@ -223,7 +223,7 @@ z-pages 会暴露组件的内部信息，因此需要恰当的访问控制。以
 
 ## 了解更多
 
-- [z-pages 文档](/docs/reference/instrumentation/zpages/)
+- [z-pages 文档](https://kubernetes.io/docs/reference/instrumentation/zpages/)
 - [KEP-4827: Component Statusz](https://github.com/kubernetes/enhancements/blob/master/keps/sig-instrumentation/4827-component-statusz/README.md)
 - [KEP-4828: Component Flagz](https://github.com/kubernetes/enhancements/blob/master/keps/sig-instrumentation/4828-component-flagz/README.md)
 - 在 Kubernetes Slack 的 [#sig-instrumentation](https://kubernetes.slack.com/archives/C20HH14P7) 频道加入讨论

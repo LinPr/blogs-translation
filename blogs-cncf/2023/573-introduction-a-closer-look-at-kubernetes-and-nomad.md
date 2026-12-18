@@ -27,8 +27,7 @@
 
 **容器编排**对优化容器的生命周期管理至关重要。当业务开始扩张、手工管理变得不可维系时，它就成了必备能力。在这里，**Kubernetes** 与 **Nomad** 变得关键：它们跨主机集群自动化应用容器的部署、扩缩与运维，是容器管理的一条生命线。
 
-{{< figure src="/images/posts/cncf/573-introduction-a-closer-look-at-kubernetes-and-nomad/01-compare.svg"
-    caption="文章给出的两条路线：Kubernetes 用配置面与生态换覆盖面，Nomad 用单一二进制换简单度。" >}}
+![文章给出的两条路线：Kubernetes 用配置面与生态换覆盖面，Nomad 用单一二进制换简单度。](/images/posts/cncf/573-introduction-a-closer-look-at-kubernetes-and-nomad/01-compare.svg)
 
 ### 后台通行证：先看基础
 
@@ -48,8 +47,7 @@
 
 ### 设计与可用性：对照着看
 
-{{< figure src="/images/posts/cncf/573-introduction-a-closer-look-at-kubernetes-and-nomad/02-layers.svg"
-    caption="把两套系统按抽象层次拆开看：Kubernetes 在每一层都留了替换与扩展的口子，Nomad 则在每一层尽量内建、减少可选项。" >}}
+![把两套系统按抽象层次拆开看：Kubernetes 在每一层都留了替换与扩展的口子，Nomad 则在每一层尽量内建、减少可选项。](/images/posts/cncf/573-introduction-a-closer-look-at-kubernetes-and-nomad/02-layers.svg)
 
 - **Kubernetes：** 特征是高度可配置、可适应，能管理复杂的编排工作流，但学习曲线更陡，需要扎实理解才能有效发挥其全部能力。
 - **Nomad：** 强调简单与易用，安装与管理相对轻松。这一设计哲学使它成为偏好直接了当的编排方式的团队的可选答案。

@@ -287,12 +287,12 @@ func (t Time) Add(d Duration) Time {
 
 相关文章：
 
-- [VictoriaMetrics 上的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及与 for-range 的那些坑](/blog/go-array/)
-- [Go 中的切片：要么长大，要么回家](/blog/go-slice/)
-- [Go map 详解：键值对到底是怎么存的](/blog/go-map/)
-- [Golang defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring，即 go mod vendor：那是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 上的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及与 for-range 的那些坑](https://victoriametrics.com/blog/go-array/)
+- [Go 中的切片：要么长大，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go map 详解：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)
+- [Golang defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring，即 go mod vendor：那是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ---
 

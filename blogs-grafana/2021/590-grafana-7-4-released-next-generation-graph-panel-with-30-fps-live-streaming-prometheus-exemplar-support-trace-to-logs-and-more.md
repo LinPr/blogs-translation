@@ -22,7 +22,7 @@
 
 Grafana v7.4 已发布！
 
-[获取 7.4](/get/?utm_source=blog&utm_campaign=v74)
+[获取 7.4](https://grafana.com/get/?utm_source=blog&utm_campaign=v74)
 
 Grafana 7.4 的大新闻是代号 time series 的新一代 graph panel，目前处于 beta。它是一种基于 [uPlot 库](https://github.com/leeoniya/uPlot)的高性能可视化，使用 Grafana 7.0 引入的新面板架构，并与 field options、overrides 和 transformations 集成。新 time series panel 已经包含当前 graph panel 可用的大部分功能，我们的计划是在今年晚些时候发布 Grafana 8.0 时做到接近完整的功能覆盖。[在下面了解更多关于新 panel 的信息](#新一代-graph-panel)。
 
@@ -56,7 +56,7 @@ Grafana 7.4 的大新闻是代号 time series 的新一代 graph panel，目前�
 
 ## Prometheus exemplar 支持
 
-[Grafana Tempo](/oss/tempo/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 是我们[去年发布](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)的分布式追踪后端，它依赖与其他数据源的集成来发现 trace。和日志一样，[Prometheus](/oss/prometheus/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 的 exemplar 让你能比以前更快、更强地从图表直接跳到 trace。我们很高兴地宣布，从 v7.4 起 Grafana 图表支持 [Prometheus exemplar](/blog/2020/11/09/trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2.0-queries-and-more/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。它们在图里显示为菱形（原文此处为截图，抓取时丢失）。
+[Grafana Tempo](https://grafana.com/oss/tempo/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 是我们[去年发布](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)的分布式追踪后端，它依赖与其他数据源的集成来发现 trace。和日志一样，[Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 的 exemplar 让你能比以前更快、更强地从图表直接跳到 trace。我们很高兴地宣布，从 v7.4 起 Grafana 图表支持 [Prometheus exemplar](https://grafana.com/blog/2020/11/09/trace-discovery-in-grafana-tempo-using-prometheus-exemplars-loki-2.0-queries-and-more/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。它们在图里显示为菱形（原文此处为截图，抓取时丢失）。
 
 Prometheus 对 exemplar 的支持将在 2.26+ 版本中提供。
 
@@ -70,9 +70,9 @@ Prometheus 对 exemplar 的支持将在 2.26+ 版本中提供。
 
 v7.4 中可用（beta），这种新 panel 类型能在仪表盘和 Explore 里可视化有向图或网络。节点用有向力布局（directed force layout）定位，因此你可以更有效地展示复杂的基础设施图、层级结构或执行图。
 
-[AWS X-Ray 数据源](/grafana/plugins/grafana-x-ray-datasource?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)就在用这个 panel 展示 service map 数据。
+[AWS X-Ray 数据源](https://grafana.com/grafana/plugins/grafana-x-ray-datasource?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)就在用这个 panel 展示 service map 数据。
 
-如果你有兴趣在自己的 Grafana 仪表盘或自己开发的插件里用 node graph，可以看[node graph 文档](/docs/grafana/latest/panels/visualizations/node-graph/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
+如果你有兴趣在自己的 Grafana 仪表盘或自己开发的插件里用 node graph，可以看[node graph 文档](https://grafana.com/docs/grafana/latest/panels/visualizations/node-graph/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
 
 ## 新的 transformations
 
@@ -82,11 +82,11 @@ v7.4 中可用（beta），这种新 panel 类型能在仪表盘和 Explore 里�
 
 ## Trace to logs
 
-如上所述，你可以用 [Loki](/oss/loki/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 2.0 查询配合 Tempo 做 trace 发现，直接从日志跳到 trace。这个功能把反方向也补齐了：它让你能从 trace 视图里的某个 span 直接导航到与该 span 相关的日志。目前该功能适用于 Tempo、Jaeger 和 Zipkin 数据源。
+如上所述，你可以用 [Loki](https://grafana.com/oss/loki/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 2.0 查询配合 Tempo 做 trace 发现，直接从日志跳到 trace。这个功能把反方向也补齐了：它让你能从 trace 视图里的某个 span 直接导航到与该 span 相关的日志。目前该功能适用于 Tempo、Jaeger 和 Zipkin 数据源。
 
 ## Server-side expressions
 
-这个实验性功能让你用数学和其他运算来处理后端数据源查询返回的数据。主要的预期用例是配合即将到来的下一代告警，处理[多维](/docs/grafana/latest/getting-started/timeseries-dimensions/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text#time-series-dimensions)数据源，但它也可以用于后端数据源和可视化。
+这个实验性功能让你用数学和其他运算来处理后端数据源查询返回的数据。主要的预期用例是配合即将到来的下一代告警，处理[多维](https://grafana.com/docs/grafana/latest/getting-started/timeseries-dimensions/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text#time-series-dimensions)数据源，但它也可以用于后端数据源和可视化。
 
 ## 告警通知中的变量支持
 
@@ -98,7 +98,7 @@ v7.4 中可用（beta），这种新 panel 类型能在仪表盘和 Explore 里�
 
 ## 将 Enterprise usage insights 导出到 Loki
 
-[Usage insights](/blog/2020/07/07/new-enterprise-features-in-grafana-7.0-usage-insights-and-user-presence-indicator/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 在 Grafana 7.0 中引入，用于帮你管理仪表盘泛滥、识别容易出错的数据源，并理解用户在 Grafana 里把时间花在哪里。自发布以来，客户一直希望获得更多使用细节和定制选项。如果你是 Grafana Enterprise 客户，现在可以把 usage insights 事件作为日志导出到 Loki，并利用这些数据做出细致的仪表盘，展示用户是如何在 Grafana 中工作的。日志包含每次仪表盘访问和数据源查询的细节，因此你可以更快地排障并帮助单个用户，也能按需组织和展示数据。详见[文档](/docs/grafana/latest/enterprise/usage-insights/export-logs/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
+[Usage insights](https://grafana.com/blog/2020/07/07/new-enterprise-features-in-grafana-7.0-usage-insights-and-user-presence-indicator/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 在 Grafana 7.0 中引入，用于帮你管理仪表盘泛滥、识别容易出错的数据源，并理解用户在 Grafana 里把时间花在哪里。自发布以来，客户一直希望获得更多使用细节和定制选项。如果你是 Grafana Enterprise 客户，现在可以把 usage insights 事件作为日志导出到 Loki，并利用这些数据做出细致的仪表盘，展示用户是如何在 Grafana 中工作的。日志包含每次仪表盘访问和数据源查询的细节，因此你可以更快地排障并帮助单个用户，也能按需组织和展示数据。详见[文档](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/export-logs/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
 
 ## Changelog
 
@@ -106,13 +106,13 @@ v7.4 中可用（beta），这种新 panel 类型能在仪表盘和 Explore 里�
 
 ## 升级 Grafana
 
-[立刻下载或在云端试用 Grafana 7.4](/get/?utm_source=blog&utm_campaign=v74&pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
+[立刻下载或在云端试用 Grafana 7.4](https://grafana.com/get/?utm_source=blog&utm_campaign=v74&pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
 
-上手 Grafana、[Prometheus](/oss/prometheus?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)、[用于日志的 Loki](/oss/loki/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 和[用于追踪的 Tempo](/oss/tempo/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 最省事的方式是 Grafana Cloud，而且[我们最近新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就免费注册](/auth/sign-up/create-usercloud/connect-account?pg=blog&plcmt=in-text)，看看哪个套餐适合你的用例。
+上手 Grafana、[Prometheus](https://grafana.com/oss/prometheus?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)、[用于日志的 Loki](https://grafana.com/oss/loki/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 和[用于追踪的 Tempo](https://grafana.com/oss/tempo/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text) 最省事的方式是 Grafana Cloud，而且[我们最近新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就免费注册](https://grafana.com/auth/sign-up/create-usercloud/connect-account?pg=blog&plcmt=in-text)，看看哪个套餐适合你的用例。
 
-升级 Grafana 安装的更多信息请参考[升级文档](/docs/grafana/latest/installation/upgrading/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
+升级 Grafana 安装的更多信息请参考[升级文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-7-4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more&plcmt=in-text)。
 
-想开始用 Grafana？[看这个网络研讨会](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面和配置的演示。
+想开始用 Grafana？[看这个网络研讨会](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面和配置的演示。
 
 ## 致谢
 

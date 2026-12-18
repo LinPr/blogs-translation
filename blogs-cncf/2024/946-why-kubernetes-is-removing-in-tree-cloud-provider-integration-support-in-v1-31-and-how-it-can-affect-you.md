@@ -47,8 +47,7 @@ Kubernetes 中的 cloud provider controller 负责通过 HTTP/S 请求在集群�
 
 下图对比两种形态的职责边界：
 
-{{< figure src="/images/posts/cncf/946-why-kubernetes-is-removing-in-tree-cloud-provider-integration-support-in-v1-31-and-how-it-can-affect-you/01-in-tree-vs-out-of-tree.svg"
-    caption="in-tree 与 out-of-tree 两种云厂商集成形态：前者的代码在 Kubernetes 仓库内、随 Kubernetes 发版；后者把 CCM 拆成独立仓库与独立镜像，cloud-provider 取值只剩 external。" >}}
+![in-tree 与 out-of-tree 两种云厂商集成形态：前者的代码在 Kubernetes 仓库内、随 Kubernetes 发版；后者把 CCM 拆成独立仓库与独立镜像，cloud-provider 取值只剩 external。](/images/posts/cncf/946-why-kubernetes-is-removing-in-tree-cloud-provider-integration-support-in-v1-31-and-how-it-can-affect-you/01-in-tree-vs-out-of-tree.svg)
 
 好，如果你准备好了，接下来我们继续搭建一个使用 out-of-tree GCP 云厂商支持的集群。
 
@@ -351,8 +350,7 @@ EOF
 
 整条链路的走向如下：
 
-{{< figure src="/images/posts/cncf/946-why-kubernetes-is-removing-in-tree-cloud-provider-integration-support-in-v1-31-and-how-it-can-affect-you/02-loadbalancer-path.svg"
-    caption="LoadBalancer Service 的准备过程：CCM watch 到 Service 后向 GCP API 发起 HTTP/S 请求，再把分配到的地址写回 Service 的 status。" >}}
+![LoadBalancer Service 的准备过程：CCM watch 到 Service 后向 GCP API 发起 HTTP/S 请求，再把分配到的地址写回 Service 的 status。](/images/posts/cncf/946-why-kubernetes-is-removing-in-tree-cloud-provider-integration-support-in-v1-31-and-how-it-can-affect-you/02-loadbalancer-path.svg)
 
 ## 排障
 

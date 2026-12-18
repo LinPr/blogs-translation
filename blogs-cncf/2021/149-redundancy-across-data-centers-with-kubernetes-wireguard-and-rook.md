@@ -48,7 +48,7 @@ Kubernetes 这类云原生项目，足以让你搭出一个满足韧性要求的
 
 三个 region 的职责划分如下：
 
-{{< figure src="/images/posts/cncf/149-redundancy-across-data-centers-with-kubernetes-wireguard-and-rook/02-region-layers.svg" caption="三层 region 的分工：入口、网络、编排、存储在 1/2 两个 region 上拉平，第三个 region 只承担 Ceph Mon 仲裁。" >}}
+![三层 region 的分工：入口、网络、编排、存储在 1/2 两个 region 上拉平，第三个 region 只承担 Ceph Mon 仲裁。](/images/posts/cncf/149-redundancy-across-data-centers-with-kubernetes-wireguard-and-rook/02-region-layers.svg)
 
 ## 创建基础设施
 
@@ -82,7 +82,7 @@ DNS 服务你可以自由选择美资或欧盟实体。DNS 服务只能看到解
 
 整条链路串起来是这样：
 
-{{< figure src="/images/posts/cncf/149-redundancy-across-data-centers-with-kubernetes-wireguard-and-rook/01-traffic-storage-path.svg" caption="入口侧靠健康检查 DNS 只解析健康 region 的 Ingress IP；存储侧靠 Rook 读取 topology 标签配置 CRUSH map，让副本跨 region 落盘。" >}}
+![入口侧靠健康检查 DNS 只解析健康 region 的 Ingress IP；存储侧靠 Rook 读取 topology 标签配置 CRUSH map，让副本跨 region 落盘。](/images/posts/cncf/149-redundancy-across-data-centers-with-kubernetes-wireguard-and-rook/01-traffic-storage-path.svg)
 
 ## 听起来很简单！这就完事了？
 

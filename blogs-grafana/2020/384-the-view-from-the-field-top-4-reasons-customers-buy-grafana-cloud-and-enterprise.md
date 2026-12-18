@@ -54,7 +54,7 @@ Grafana 让他们把数据留在原处，只是漂亮地放在一起展示——
 
 他们决定转向 Kubernetes 和 Prometheus。这一部分是为了降成本，但同时也是为了现代化基础设施，让开发团队在减少维护时间的同时提高产出。
 
-通过与 Grafana Labs 在 Grafana Enterprise 和 Grafana Cloud 上的合作，他们不仅做出了一个把 Splunk、New Relic、Prometheus、Graphite 等来源的数据汇到一起的单一视图，还把我们托管的 [Prometheus](/oss/prometheus/?pg=the-view-from-the-field-top-4-reasons-customers-buy-grafana-cloud-and-enterprise&plcmt=in-text) 指标完全托管了出去。结果是：他们拿到了长期保留、比自己维护时更好的查询性能，并在每个 sprint 里拿回相当于 2 个 FTE 的生产力，进一步支撑了他们提升开发者产出的目标。
+通过与 Grafana Labs 在 Grafana Enterprise 和 Grafana Cloud 上的合作，他们不仅做出了一个把 Splunk、New Relic、Prometheus、Graphite 等来源的数据汇到一起的单一视图，还把我们托管的 [Prometheus](https://grafana.com/oss/prometheus/?pg=the-view-from-the-field-top-4-reasons-customers-buy-grafana-cloud-and-enterprise&plcmt=in-text) 指标完全托管了出去。结果是：他们拿到了长期保留、比自己维护时更好的查询性能，并在每个 sprint 里拿回相当于 2 个 FTE 的生产力，进一步支撑了他们提升开发者产出的目标。
 
 ## 客户四：用 Grafana Cloud 托管的 Prometheus/Cortex 照亮黑暗
 

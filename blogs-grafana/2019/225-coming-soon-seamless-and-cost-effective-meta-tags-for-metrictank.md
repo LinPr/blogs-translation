@@ -23,9 +23,9 @@
 
 我们正在为 [Metrictank](https://github.com/grafana/metrictank/)——我们的大规模 Graphite 方案——推进的重点项目之一，就是 meta tags 特性。它去年启动，目标是在几个月后发布。
 
-很多人没有意识到，[Graphite 支持标签](/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/)已经一年多了。Metrictank 的使命是提供一个更可扩展的 Graphite 版本，所以引入 meta tags 是合乎逻辑的下一步。
+很多人没有意识到，[Graphite 支持标签](https://grafana.com/blog/2018/01/11/graphite-1.1-teaching-an-old-dog-new-tricks/)已经一年多了。Metrictank 的使命是提供一个更可扩展的 Graphite 版本，所以引入 meta tags 是合乎逻辑的下一步。
 
-meta tags 特性由 Bloomberg 赞助，它是 [Metrictank 规模最大的用户之一](/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，有数万台主机被监控，每个 Metrictank 实例的索引里有 400 万条 series。
+meta tags 特性由 Bloomberg 赞助，它是 [Metrictank 规模最大的用户之一](https://grafana.com/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，有数万台主机被监控，每个 Metrictank 实例的索引里有 400 万条 series。
 
 ## 问题
 
@@ -41,7 +41,7 @@ Bloomberg 团队希望能给自己的指标加上大量标签——比如数据�
 
 这些标签的冗余度太高了，如果必须为每一条指标单独存储它们，索引体积就会膨胀。我们会用掉过多的 RAM 与磁盘空间，最终还会拖慢整体速度。
 
-{{< figure src="/images/posts/grafana/225-coming-soon-seamless-and-cost-effective-meta-tags-for-metrictank/01-compare.svg" caption="meta tags 的核心是把「存一百万份同样的值」换成「存一份值加一条关联规则」，索引体积的增长于是从跟 series 数成正比，变成跟规则数成正比。" >}}
+![meta tags 的核心是把「存一百万份同样的值」换成「存一份值加一条关联规则」，索引体积的增长于是从跟 series 数成正比，变成跟规则数成正比。](/images/posts/grafana/225-coming-soon-seamless-and-cost-effective-meta-tags-for-metrictank/01-compare.svg)
 
 ## 解法
 
@@ -57,7 +57,7 @@ Metrictank 的常规标签是 intrinsic，而 meta tags 是 extrinsic——因�
 
 > 💡 **译注**：这个区分决定了存储位置。intrinsic 标签参与「这个指标是谁」的定义，所以必须进 series 的指纹（fingerprint），变更就意味着写入一条新 series；extrinsic 标签只参与「怎么筛选、怎么分组」，可以放在别处、按规则解析，因此一份值可以服务上百万条 series。换句话说，判定标准不是标签重要不重要，而是**删掉它之后这条 series 还是不是同一条 series**。
 
-## 与 [Prometheus](/oss/prometheus/) series joining 的对比
+## 与 [Prometheus](https://grafana.com/oss/prometheus/) series joining 的对比
 
 meta tags 的功能，与 Prometheus 里通过 series joining 能达到的效果有可比性。要在 Prometheus 里加标签，你必须另外有一个 series 来声明这些额外标签。举例来说，你会有一条带 host 值的 series，然后另有一条 series 专门给这台主机打上某个数据中心和操作系统的标签。
 
@@ -81,7 +81,7 @@ meta tags 的功能，与 Prometheus 里通过 series joining 能达到的效果
 
 更多细节可以看 [GitHub 上的讨论](https://github.com/grafana/metrictank/issues/660)或[设计文档](https://docs.google.com/document/d/1Kk3QYd3X1yIEUcRFigEjdx23dgZMEH2lM4pmka9oAcc/edit#heading=h.4h32hax3yfmx)。
 
-{{< figure src="/images/posts/grafana/225-coming-soon-seamless-and-cost-effective-meta-tags-for-metrictank/02-flow.svg" caption="命中 meta tag 的查询并不走一条新的执行路径：它先在 meta tags 的 postings list 上解析出规则，再回到常规 postings list 解析指标元数据，最后在返回前把 meta 标签补成普通标签，对用户透明。" >}}
+![命中 meta tag 的查询并不走一条新的执行路径：它先在 meta tags 的 postings list 上解析出规则，再回到常规 postings list 解析指标元数据，最后在返回前把 meta 标签补成普通标签，对用户透明。](/images/posts/grafana/225-coming-soon-seamless-and-cost-effective-meta-tags-for-metrictank/02-flow.svg)
 
 ## 结论
 

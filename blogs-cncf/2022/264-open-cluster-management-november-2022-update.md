@@ -39,8 +39,7 @@ GitHub：<https://github.com/open-cluster-management-io/OCM>
 
 下图示意 OCM 的基本形态：
 
-{{< figure src="/images/posts/cncf/264-open-cluster-management-november-2022-update/01-hub-managed.svg"
-    caption="OCM 的 Hub–Managed 结构：hub 侧由 placement API 与 work 分发决定「部署到哪、部署什么」，每个被管集群运行一个 Klusterlet（registration-agent + work-agent），两者之间走 OCM 建立的安全通道。" >}}
+![OCM 的 Hub–Managed 结构：hub 侧由 placement API 与 work 分发决定「部署到哪、部署什么」，每个被管集群运行一个 Klusterlet（registration-agent + work-agent），两者之间走 OCM 建立的安全通道。](/images/posts/cncf/264-open-cluster-management-november-2022-update/01-hub-managed.svg)
 
 ### 0.9.0 版本亮点
 
@@ -79,8 +78,7 @@ OCM 后续的更新方向是：更好地融入当前 Kubernetes 社区标准，�
 
 在 OCM 此前的版本中，hub 集群上的 ArgoCD Controller 负责直接与 managed cluster 通信，把源码仓库中 manifest 描述的期望应用状态落地。这绕过了 hub 与 managed cluster 之间已建立的 OCM 安全通信通道，并把「检查并更新 managed cluster 状态」的工作负载压在 hub 集群上。我们计划引入 MulticlusterApplicationSet——一个自定义资源定义，用来收集 ArgoCD 应用模板，并通过 OCM 安全通信通道把它们分发到 managed cluster 上。此后，这些 managed cluster 上的 ArgoCD controller 就能对模板求值并部署应用。
 
-{{< figure src="/images/posts/cncf/264-open-cluster-management-november-2022-update/02-argocd-pull.svg"
-    caption="ArgoCD 集成的 Push → Pull 转变：旧模型里 hub 上的 controller 直连每个被管集群；新模型只分发模板，求值与部署下沉到被管集群侧的 controller。" >}}
+![ArgoCD 集成的 Push → Pull 转变：旧模型里 hub 上的 controller 直连每个被管集群；新模型只分发模板，求值与部署下沉到被管集群侧的 controller。](/images/posts/cncf/264-open-cluster-management-november-2022-update/02-argocd-pull.svg)
 
 ### Spread 放置策略 + 拓扑感知调度 [[issue](https://github.com/open-cluster-management-io/community/issues/49)|[issue](https://github.com/open-cluster-management-io/community/issues/153)]
 

@@ -54,8 +54,7 @@ SIG-network 致力于增强与维护 KubeVirt 中虚拟机网络连接与管理�
 
 在 v1.1 中，我们重新设计了网卡热插拔/热拔除的 API，同时为 SR-IOV 接口增加了热插拔支持。除此之外，我们还新增了一个 network binding 选项，让社区可以通过注入自定义 CNI 插件来扩展 Pod 内 KubeVirt 的网络配置，从而配置网络栈，并用一个 sidecar 来配置 libvirt domain。此前已有的 `slirp` binding 被从代码中抽离出来，社区可以把它当作扩展 KubeVirt binding 的示例。
 
-{{< figure src="/images/posts/cncf/592-announcing-kubevirt-v1-1/01-network-binding.svg"
-    caption="network binding 扩展点：VMI 指定的 binding 在 launcher Pod 内被拆成两路动作——自定义 CNI 插件配置 Pod 网络栈，sidecar 配置 libvirt domain，两者最终共同决定 VM 网卡看到的样子。" >}}
+![network binding 扩展点：VMI 指定的 binding 在 launcher Pod 内被拆成两路动作——自定义 CNI 插件配置 Pod 网络栈，sidecar 配置 libvirt domain，两者最终共同决定 VM 网卡看到的样子。](/images/posts/cncf/592-announcing-kubevirt-v1-1/01-network-binding.svg)
 
 ## SIG-scale
 

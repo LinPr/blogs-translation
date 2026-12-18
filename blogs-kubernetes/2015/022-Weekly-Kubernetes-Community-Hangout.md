@@ -72,8 +72,8 @@ Hangout 上请大家关注 v1 的几件事
 
 > 💡 **译注**：为什么「升级 master 上的 Docker daemon 会杀掉 master 上的 pod」这件小事值得写进 v1 特性讨论？因为在当时的部署模型里，master 组件本身也是以容器形式跑在同一台机器上的，而它们同样由 kubelet 管理。于是「升级容器运行时」和「升级被它管理的组件」变成了同一件事，必须停机。这个循环依赖后来靠两个方向解开：一是把 master 组件移出 kubelet 的管理范围（static pod / 独立进程），二是把容器运行时本身做成可以热替换的独立服务（即后来的 CRI 与重启 dockerd 不再影响容器）。换句话说，容器运行时的可升级性，是集群可升级性的前置条件。
 
-- [←上一篇](/blog/2015/05/kubernetes-on-openstack/)
-- [下一篇→](/blog/2015/06/cluster-level-logging-with-kubernetes/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/kubernetes-on-openstack/)
+- [下一篇→](https://kubernetes.io/blog/2015/06/cluster-level-logging-with-kubernetes/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

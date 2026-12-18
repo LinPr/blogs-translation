@@ -40,7 +40,12 @@ RE_DATE = re.compile(r"^> 发布日期：\S", re.M)
 RE_JUNK = re.compile(r"^(复制|Copy|Copied)$", re.M)
 RE_ASCII = re.compile(r"[┌┐└┘├┤┬┴┼─│▶◀▼▲]")
 RE_EMPTY = re.compile(r"(本文介绍|作者讨论|这篇文章讲)")
-RE_FIGURE = re.compile(r"\{\{[<%]\s*figure\s+src\s*=\s*\"([^\"]+)\"", re.S)
+# 图片引用：标准 Markdown `![alt](src)`，也兼容旧的 Hugo 短代码（存量文件）
+# 图片引用：Markdown `![alt](src)`（src 可被 <> 包裹），或旧 Hugo 短代码
+RE_FIGURE = re.compile(
+    r"!\[((?:\\.|[^\]\\])*)\]\(<?([^)\s>]+)>?\)"   # ![alt](src)，alt 允许 \] 转义
+    r"|\{\{[<%]\s*figure\s+src\s*=\s*\"([^\"]+)\"",   # 旧 Hugo 短代码
+    re.S)
 
 
 def site_of(path):
@@ -147,25 +152,31 @@ def check(path):
     has_ascii = any(RE_ASCII.search(m.group(1))
                     for m in re.finditer(r"^```[^\n]*\n(.*?)^```$",
                                          text, re.M | re.S))
-    figs = RE_FIGURE.findall(text)
+    figs = []
+    for m in RE_FIGURE.finditer(text):
+        figs.append(m.group(2) or m.group(3))
     if not has_ascii and not figs:
         soft.append("无图")
+    local_figs = []
     for src in figs:
+        src = src.strip()
+        if re.match(r"^[a-z]+://", src, re.I):
+            continue                      # 外链图片（原文自带的），不检查
         rel = src.lstrip("/")
-        if not os.path.exists(os.path.join(ROOT, "site", "static", rel)):
-            hard.append(f"figure 缺图:{src}")
+        local_figs.append(src)
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            hard.append(f"图缺文件:{src}")
 
     # 生成了 SVG 却没在正文里引用 = 图白画了（pilot 踩过的坑）
     m = re.match(r"^(\d{2,4}-.+?)(?:\.md)?$", os.path.basename(path))
     if m:
         section = site_of(path)
         slug = m.group(1)
-        imgdir = os.path.join(ROOT, "site", "static", "images", "posts",
-                              section, slug)
+        imgdir = os.path.join(ROOT, "images", "posts", section, slug)
         if os.path.isdir(imgdir):
             on_disk = sorted(f for f in os.listdir(imgdir)
                              if f.endswith(".svg"))
-            used = {os.path.basename(s) for s in figs}
+            used = {os.path.basename(s) for s in local_figs}
             orphan = [f for f in on_disk if f not in used]
             if orphan:
                 hard.append(f"图未引用:{','.join(orphan)}")

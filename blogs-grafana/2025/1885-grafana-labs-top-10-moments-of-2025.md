@@ -17,15 +17,15 @@
 
 ## 导读
 
-这项调研帮助我们更好地理解可观测性的现状，同时也把它视为社区和整个行业的一份资产。[报告](/observability-survey/2025/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)是免费的（无需留邮箱！），过去这一年我们还加了一个[交互式 Grafana 仪表盘](https://play.grafana.org/d/feg4yc4qw3wn4b/third-annual-observability-survey?orgId=1&from=2025-03-13T02:49:20.476Z&to=2025-03-14T02:49:20.476Z&timezone=utc)，你可以在里面细细挖掘这些数字。（全文分 1 个小节展开。）
+这项调研帮助我们更好地理解可观测性的现状，同时也把它视为社区和整个行业的一份资产。[报告](https://grafana.com/observability-survey/2025/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)是免费的（无需留邮箱！），过去这一年我们还加了一个[交互式 Grafana 仪表盘](https://play.grafana.org/d/feg4yc4qw3wn4b/third-annual-observability-survey?orgId=1&from=2025-03-13T02:49:20.476Z&to=2025-03-14T02:49:20.476Z&timezone=utc)，你可以在里面细细挖掘这些数字。（全文分 1 个小节展开。）
 
 ---
 
-去年没来得及参与调研？没关系——我们仍在收集[下一届调研的回复](/blog/2025/10/01/take-grafana-labs-4th-annual-observability-survey/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)。只需几分钟，所有回复都会匿名处理，而且你可能赢得一些周边礼品。
+去年没来得及参与调研？没关系——我们仍在收集[下一届调研的回复](https://grafana.com/blog/2025/10/01/take-grafana-labs-4th-annual-observability-survey/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)。只需几分钟，所有回复都会匿名处理，而且你可能赢得一些周边礼品。
 
 ## 10. 把增长的标杆再抬高
 
-九月，Grafana Labs [完成了一笔二级交易](/about/press/2025/09/30/grafana-labs-surpasses-400m-arr-and-7000-customers-gains-new-investors-to-accelerate-global-expansion/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)，由 Ontario Teachers' Pension Plan 领投，Sapphire Ventures 与 Tiger Global 参与。现有投资方 Lightspeed Venture Partners、GIC、Coatue、Sequoia Capital、CapitalG 和 Lead Edge Capital 也参与其中。
+九月，Grafana Labs [完成了一笔二级交易](https://grafana.com/about/press/2025/09/30/grafana-labs-surpasses-400m-arr-and-7000-customers-gains-new-investors-to-accelerate-global-expansion/?pg=grafana-labs-top-10-moments-of-2025&plcmt=in-text)，由 Ontario Teachers' Pension Plan 领投，Sapphire Ventures 与 Tiger Global 参与。现有投资方 Lightspeed Venture Partners、GIC、Coatue、Sequoia Capital、CapitalG 和 Lead Edge Capital 也参与其中。
 
 这只是众多彰显我们在可观测性市场势头渐强的时刻之一。我们还跨过了 4 亿美元年度经常性收入（ARR），全球客户数增长到超过 10,000 家。如今，世界上一些最知名的公司——从 Anthropic、NVIDIA 到 Salesforce 和 Microsoft——都依赖 Grafana Labs 支撑其可观测性战略。
 

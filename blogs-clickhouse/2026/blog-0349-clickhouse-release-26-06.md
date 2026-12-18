@@ -293,7 +293,7 @@ ORDER BY avg_rank DESC
 LIMIT 1;
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0349-clickhouse-release-26-06/01-flow.svg" caption="级联刷新的依赖链：只有最上游视图持有定时器，刷新完成后沿依赖边逐级触发下游，下游不再与上游各自计时因而不会漂移。" >}}
+![级联刷新的依赖链：只有最上游视图持有定时器，刷新完成后沿依赖边逐级触发下游，下游不再与上游各自计时因而不会漂移。](/images/posts/clickhouse/blog-0349-clickhouse-release-26-06/01-flow.svg)
 
 ## ALTER TABLE … ADD ENUM VALUES {#alter_table_add_enum_values}
 

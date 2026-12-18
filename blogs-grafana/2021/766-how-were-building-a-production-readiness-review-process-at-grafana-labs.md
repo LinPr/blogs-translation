@@ -54,8 +54,7 @@
 
 下图是这套流程的闭环形态：
 
-{{< figure src="/images/posts/grafana/766-how-were-building-a-production-readiness-review-process-at-grafana-labs/01-prr-loop.svg"
-    caption="PRR 的四个阶段构成闭环：填清单 → 1:1 逐项评审 → issue 立案修复 → 通过；评审中发现的缺口反哺清单本身，使其持续更新。" >}}
+![PRR 的四个阶段构成闭环：填清单 → 1:1 逐项评审 → issue 立案修复 → 通过；评审中发现的缺口反哺清单本身，使其持续更新。](/images/posts/grafana/766-how-were-building-a-production-readiness-review-process-at-grafana-labs/01-prr-loop.svg)
 
 ## 往后看
 
@@ -69,7 +68,7 @@ PRR 并不一定到此结束。我们已经识别出一些未来要关注的方�
 
 Grafana Labs 的 PRR canary 是成功的——我们成功识别出了一些重要问题（比如缺失的索引文件可能导致服务整体不可用，以及可以轻松修复该问题的工具），并且相信这个方向上还会有更多改进。
 
-你的组织有生产就绪评审流程吗？我们在继续打磨自己的流程，很想听听社区的做法。如果你觉得这项工作有意思、并且愿意帮忙塑造我们的 PRR，[我们正在招人](/about/careers/open-positions/?pg=how-were-building-a-production-readiness-review-process-at-grafana-labs&plcmt=in-text)。 :-)
+你的组织有生产就绪评审流程吗？我们在继续打磨自己的流程，很想听听社区的做法。如果你觉得这项工作有意思、并且愿意帮忙塑造我们的 PRR，[我们正在招人](https://grafana.com/about/careers/open-positions/?pg=how-were-building-a-production-readiness-review-process-at-grafana-labs&plcmt=in-text)。 :-)
 
 ---
 

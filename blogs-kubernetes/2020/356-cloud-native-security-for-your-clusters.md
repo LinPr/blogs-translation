@@ -29,18 +29,17 @@
 
 下图是白皮书采用的四阶段模型，以及各阶段的主要控制手段：
 
-{{< figure src="/images/posts/kubernetes/356-cloud-native-security-for-your-clusters/01-lifecycle.svg"
-    caption="白皮书把安全拆到 Develop/Distribute/Deploy/Runtime 四个阶段：Kubernetes 直接参与 Deploy、部分参与 Runtime，前两个阶段需要靠签名、扫描与可观测性补齐。" >}}
+![白皮书把安全拆到 Develop/Distribute/Deploy/Runtime 四个阶段：Kubernetes 直接参与 Deploy、部分参与 Runtime，前两个阶段需要靠签名、扫描与可观测性补齐。](/images/posts/kubernetes/356-cloud-native-security-for-your-clusters/01-lifecycle.svg)
 
 ## Kubernetes 原生安全控制
 
 当把 Kubernetes 用作工作负载编排器时，这一版白皮书推荐的部分安全控制如下：
 
-- [Pod Security Policies](/docs/concepts/security/pod-security-policy/)：在整个集群范围内，为「最小权限」工作负载提供单一事实来源
-- [Resource requests 与 limits](/docs/concepts/configuration/manage-resources-containers/#requests-and-limits)：为内存、CPU 这类共享资源设置 requests（软约束）与 limits（硬约束）
-- [审计日志分析](/docs/tasks/debug/debug-cluster/audit/)：启用 Kubernetes API 审计，并对与安全相关的事件做过滤
-- [控制面认证与证书信任根](/docs/concepts/architecture/control-plane-node-communication/)：为集群内通信启用基于受信 CA 的双向 TLS 认证
-- [Secrets 管理](/docs/concepts/configuration/secret/)：对接内置或外部的 secrets 存储
+- [Pod Security Policies](https://kubernetes.io/docs/concepts/security/pod-security-policy/)：在整个集群范围内，为「最小权限」工作负载提供单一事实来源
+- [Resource requests 与 limits](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits)：为内存、CPU 这类共享资源设置 requests（软约束）与 limits（硬约束）
+- [审计日志分析](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)：启用 Kubernetes API 审计，并对与安全相关的事件做过滤
+- [控制面认证与证书信任根](https://kubernetes.io/docs/concepts/architecture/control-plane-node-communication/)：为集群内通信启用基于受信 CA 的双向 TLS 认证
+- [Secrets 管理](https://kubernetes.io/docs/concepts/configuration/secret/)：对接内置或外部的 secrets 存储
 
 ## 云原生互补安全控制
 
@@ -54,7 +53,7 @@ Kubernetes 直接参与了 *Deploy* 阶段，在 *Runtime* 阶段参与程度较
   - 开启可观测性与日志
 - Deploy（部署）：
   - 使用 service mesh 做工作负载的认证与授权
-  - 通过[网络插件](/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)对工作负载间通信强制执行「默认拒绝」的网络策略
+  - 通过[网络插件](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)对工作负载间通信强制执行「默认拒绝」的网络策略
 - Runtime（运行时）：
   - 为工作负载部署安全监控 agent
   - 使用 SELinux、AppArmor 等对同一节点上运行的应用做隔离

@@ -22,7 +22,7 @@
 
 ---
 
-***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
+***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](https://kubernetes.io/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
 
 延续「给用户选择」这一主题，[Kubernetes 1.5 发布](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/)包含了对 Windows Server 的支持。鉴于超过 [80%](http://www.gartner.com/document/3446217) 的企业应用运行在 Linux 上的 Java 或 Windows 上的 .NET 上，Kubernetes 正在预览一些能把触达范围扩展到绝大多数企业工作负载的能力。
 
@@ -64,7 +64,7 @@
 
 **开始使用**
 
-要在 Windows Server 2016 上开始使用 Kubernetes，请参阅 [GitHub 指南](/docs/getting-started-guides/windows/) 了解详情。
+要在 Windows Server 2016 上开始使用 Kubernetes，请参阅 [GitHub 指南](https://kubernetes.io/docs/getting-started-guides/windows/) 了解详情。
 如果你想帮助推进 Windows Server 支持，请联系 [Windows Server SIG](https://github.com/kubernetes/community/blob/master/sig-windows/README.md)，或者直接在 [GitHub](https://github.com/michmike) 上联系 SIG 负责人 Michael Michael。
 
 > 💡 **译注**：为什么「同一 Pod 内不能走 localhost」是 alpha 阶段最要命的一条限制？Linux 上的常见模式是主容器加 sidecar，二者通过 `127.0.0.1` 交换数据，例如日志转发或 envoy 代理。这个模式依赖「同 Pod 共享 network namespace」，而 Windows 的容器网络栈当时还做不到这一点，于是所有依赖 localhost 的 sidecar 模式在 Windows 节点上都得改写。这也解释了为什么 SIG 把 Networking 列在路线图第一位：不是锦上添花，而是把 Linux 侧已有的一大批部署形态解锁出来。

@@ -30,8 +30,7 @@ OpenCost 提供了一份厂商中立的[规范](https://github.com/opencost/open
 
 下图是这条成本归属链路的形状：
 
-{{< figure src="/images/posts/cncf/282-opencost-a-new-cncf-sandbox-project-for-real-time-kubernetes-cost-monitoring/01-attribution.svg"
-    caption="OpenCost 的成本归属链路：把云资产账单按节点、persistent volume、load balancer 拆解，再结合 Kubernetes 侧的实际用量分摊到工作负载，同一套成本模型通过 API、CLI 与 Web 界面三种方式对外提供。" >}}
+![OpenCost 的成本归属链路：把云资产账单按节点、persistent volume、load balancer 拆解，再结合 Kubernetes 侧的实际用量分摊到工作负载，同一套成本模型通过 API、CLI 与 Web 界面三种方式对外提供。](/images/posts/cncf/282-opencost-a-new-cncf-sandbox-project-for-real-time-kubernetes-cost-monitoring/01-attribution.svg)
 
 > 💡 **译注**：为什么「厂商中立的规范」这件事比工具本身更值得关注？Kubernetes 的成本归属本质上是一次分摊计算：云账单是资源粒度的（VM、磁盘、LB），而使用者关心的是工作负载、namespace、团队粒度的数字，两者之间那层映射从来没人标准化过。没有标准时，每家用不同的算法得出不同结论，同一笔账在财务、平台团队和业务方那里对不上，讨论就只能停在「谁的数字对」。把规范公开，等于先把「怎么算」这件事定下来——工具可以换，算法口径不能各说各话。这也是它必须先由多家公司共同定义、再交给基金会托管的现实原因。
 

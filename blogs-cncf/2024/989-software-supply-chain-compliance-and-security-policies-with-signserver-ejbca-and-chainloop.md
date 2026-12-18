@@ -99,11 +99,9 @@ EJBCA 是一个灵活、可扩展的开源 PKI（公钥基础设施）系统，�
 
 下图把这两条签名路径的信任边界摆在一起：左边是「私钥不出 HSM」，右边是「客户端不碰 PKI」，两者的取舍点完全不同。
 
-{{< figure src="/images/posts/cncf/989-software-supply-chain-compliance-and-security-policies-with-signserver-ejbca-and-chainloop/01-evidence-flow.svg"
-    caption="证据链：元数据由 CLI 采集并推送，签名发生在入库之前，最终以 DSSE envelope 形式存进 OCI 证据库。" >}}
+![证据链：元数据由 CLI 采集并推送，签名发生在入库之前，最终以 DSSE envelope 形式存进 OCI 证据库。](/images/posts/cncf/989-software-supply-chain-compliance-and-security-policies-with-signserver-ejbca-and-chainloop/01-evidence-flow.svg)
 
-{{< figure src="/images/posts/cncf/989-software-supply-chain-compliance-and-security-policies-with-signserver-ejbca-and-chainloop/02-signing-modes.svg"
-    caption="远程签名与本地签名：前者把私钥留在 SignServer/HSM 内由服务端签，后者由 Chainloop 换取 EJBCA 短期证书、在客户端本地签。" >}}
+![远程签名与本地签名：前者把私钥留在 SignServer/HSM 内由服务端签，后者由 Chainloop 换取 EJBCA 短期证书、在客户端本地签。](/images/posts/cncf/989-software-supply-chain-compliance-and-security-policies-with-signserver-ejbca-and-chainloop/02-signing-modes.svg)
 
 ## 小结与下一步
 

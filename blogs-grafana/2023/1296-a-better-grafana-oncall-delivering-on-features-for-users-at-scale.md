@@ -23,11 +23,11 @@
 
 企业需要能够满足这些不同诉求的工具与功能，在事故响应管理（IRM）领域尤其如此。想想这其中的后勤复杂度：你正在值班，收到一条关于某起事故的告警 —— 但它属于哪个团队？谁有权限去那些系统里做变更？如果没有合适的工具和流程，这类分析会变成彻头彻尾的噩梦。
 
-我们一直在与大型客户紧密合作，交付一系列关键功能，帮助他们在大规模场景下采用 [Grafana OnCall](/products/cloud/oncall?pg=blog&plcmt=body-txt)。本文是关于[近期改进](/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)系列文章的延续，将聚焦我们为支撑规模化用户所做的on-call 管理能力建设。
+我们一直在与大型客户紧密合作，交付一系列关键功能，帮助他们在大规模场景下采用 [Grafana OnCall](https://grafana.com/products/cloud/oncall?pg=blog&plcmt=body-txt)。本文是关于[近期改进](https://grafana.com/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)系列文章的延续，将聚焦我们为支撑规模化用户所做的on-call 管理能力建设。
 
 ## RBAC
 
-借助 Grafana OnCall 的[基于角色的访问控制](/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#grafana-oncall-roles-beta)（RBAC），你可以控制诸如「谁能编辑某个排班、某个集成、某条升级链」这样的权限。这带来的是安心：你既能降低误配置的风险，又能通过更细粒度的访问控制让团队成员完成核心工作。
+借助 Grafana OnCall 的[基于角色的访问控制](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/rbac-fixed-basic-role-definitions/?pg=blog&plcmt=body-txt#grafana-oncall-roles-beta)（RBAC），你可以控制诸如「谁能编辑某个排班、某个集成、某条升级链」这样的权限。这带来的是安心：你既能降低误配置的风险，又能通过更细粒度的访问控制让团队成员完成核心工作。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -49,7 +49,7 @@ Grafana OnCall 把「团队」（teams）当作关键的组织单元。例如，
 
 ## Grafana OnCall Insights 日志与指标
 
-日志和指标是可靠可观测性策略的组成部分，而 Grafana OnCall Insights Logs 与 Grafana OnCall Insights Metrics 为你提供为 IRM 量身定制的[预定义参数](/docs/oncall/latest/insights-and-metrics/?pg=blog&plcmt=body-txt)，用来跟踪 telemetry 数据。
+日志和指标是可靠可观测性策略的组成部分，而 Grafana OnCall Insights Logs 与 Grafana OnCall Insights Metrics 为你提供为 IRM 量身定制的[预定义参数](https://grafana.com/docs/oncall/latest/insights-and-metrics/?pg=blog&plcmt=body-txt)，用来跟踪 telemetry 数据。
 
 ### 指标
 
@@ -77,7 +77,7 @@ Grafana Cloud 用户无需任何配置即可自动使用。你可以用这份看
 
 我们还为 outgoing webhook 的 payload 增加了更多字段与元数据。这简化了与 ServiceNow 这类常见工单与工作流平台的集成，而 ServiceNow 是大多数企业的关键软件。
 
-现在，Grafana OnCall 可以通过 outgoing webhook 直接在 ServiceNow 中自动创建、分派和解决事故。查看[这份指南](/docs/oncall/latest/outgoing-webhooks/?pg=blog&plcmt=body-txt)，其中给出了常见场景的 webhook 配置示例，以及在 ServiceNow 中为 Grafana OnCall 配置专用用户的方法。
+现在，Grafana OnCall 可以通过 outgoing webhook 直接在 ServiceNow 中自动创建、分派和解决事故。查看[这份指南](https://grafana.com/docs/oncall/latest/outgoing-webhooks/?pg=blog&plcmt=body-txt)，其中给出了常见场景的 webhook 配置示例，以及在 ServiceNow 中为 Grafana OnCall 配置专用用户的方法。
 
 下图示意告警在跨团队与外部系统间的流转：
 
@@ -99,13 +99,13 @@ Grafana Cloud 用户无需任何配置即可自动使用。你可以用这份看
 
 ## 进一步了解 Grafana OnCall
 
-以上只是 Grafana OnCall 近期发布的一部分。也看看我们[另一篇近期文章](/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)，介绍了基于 Web 的排班、移动 App 与邮件支持。
+以上只是 Grafana OnCall 近期发布的一部分。也看看我们[另一篇近期文章](https://grafana.com/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)，介绍了基于 Web 的排班、移动 App 与邮件支持。
 
-Grafana OnCall 现在是我们更完整的 [Grafana IRM](/products/cloud/irm/?pg=a-better-grafana-oncall-delivering-on-features-for-users-at-scale&plcmt=in-text) 产品的一部分，后者还包含 Grafana Incident。更多信息请查阅我们的文档，也可以观看这场[网络研讨会](/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)，了解 OnCall 与更完整的 Grafana IRM 产品。
+Grafana OnCall 现在是我们更完整的 [Grafana IRM](https://grafana.com/products/cloud/irm/?pg=a-better-grafana-oncall-delivering-on-features-for-users-at-scale&plcmt=in-text) 产品的一部分，后者还包含 Grafana Incident。更多信息请查阅我们的文档，也可以观看这场[网络研讨会](https://grafana.com/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)，了解 OnCall 与更完整的 Grafana IRM 产品。
 
 > 💡 **译注**：Grafana OnCall 本身是开源项目，可自托管；但文中标注「仅在 Grafana Cloud 提供」的功能（如 Insights Logs）依赖 Cloud 侧的托管存储与检索能力，自托管版没有等价实现。做选型时要区分「OSS 能跑」与「功能齐全」这两件事。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费版增加了新功能，包括三个用户可使用全部 Enterprise 插件，并且有针对各种场景的套餐。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们最近为慷慨的永久免费版增加了新功能，包括三个用户可使用全部 Enterprise 插件，并且有针对各种场景的套餐。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

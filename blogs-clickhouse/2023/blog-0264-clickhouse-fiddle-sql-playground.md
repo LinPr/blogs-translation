@@ -98,7 +98,7 @@ _现在我们知道了，`0.1 + 0.2 != 0.3`。浮点数……_
 
 临时容器通过 cgroups 机制把不同的运行相互隔离。与常驻数据库实例相比，这种方案有拉镜像和创建容器的延迟，但运行整个平台所需的资源显著更少（不高频使用时一台 runner 就够了）。
 
-{{< figure src="/images/posts/clickhouse/blog-0264-clickhouse-fiddle-sql-playground/01-flow.svg" caption="Fiddle 的单次执行链路：coordinator 挑 runner、必要时拉镜像、起容器跑完整套查询后立即销毁，结果另存一份以支持链接分享；隔离靠 cgroups，而不是靠常驻实例。" >}}
+![Fiddle 的单次执行链路：coordinator 挑 runner、必要时拉镜像、起容器跑完整套查询后立即销毁，结果另存一份以支持链接分享；隔离靠 cgroups，而不是靠常驻实例。](/images/posts/clickhouse/blog-0264-clickhouse-fiddle-sql-playground/01-flow.svg)
 
 但编排系统有很多：Kubernetes、各种云服务等等。为什么还要再写一个容器管理器？现成的编排服务提供了海量与容器相关的能力，而代价是它们的复杂度和（就演练场的目的而言的）缓慢。这里写出来的 coordinator 因为简单，比编排系统更快，而且需要的计算资源更少。
 

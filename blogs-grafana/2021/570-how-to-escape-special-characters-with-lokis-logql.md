@@ -21,11 +21,11 @@
 
 ---
 
-在我持续更新的 [Loki](/oss/loki/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text) how-to 系列里，我已经分享过写[快速过滤查询](/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)的全部最佳技巧，那种查询能在几秒内过滤 TB 级数据。
+在我持续更新的 [Loki](https://grafana.com/oss/loki/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text) how-to 系列里，我已经分享过写[快速过滤查询](https://grafana.com/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)的全部最佳技巧，那种查询能在几秒内过滤 TB 级数据。
 
 这一篇里，我要讲讲如何在 Loki 的 LogQL 中正确转义字符串里的特殊字符。
 
-写 LogQL 查询时你可能已经发现，很多地方都要用双引号包裹字符串。label matchers、line filters、[正则](/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)和 [label filter](/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)——我们用双引号字符串的地方实在太多了。
+写 LogQL 查询时你可能已经发现，很多地方都要用双引号包裹字符串。label matchers、line filters、[正则](https://grafana.com/blog/2020/06/08/how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)和 [label filter](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)——我们用双引号字符串的地方实在太多了。
 
 但当你突然想过滤一行含有双引号的内容时，问题就来了。比如下面这条过滤查询：
 
@@ -76,11 +76,11 @@ raw string 唯一的坑是：如果你确实需要转义反引号本身（因为
 
 下图是这段处理流程：
 
-{{< figure src="/images/posts/grafana/570-how-to-escape-special-characters-with-lokis-logql/01-escape.svg" caption="双引号字符串要先经过一次反转义才能交给过滤器与正则引擎，反引号 raw string 则跳过这一步直接透传，因此正则里的反斜杠不用再翻倍。" >}}
+![双引号字符串要先经过一次反转义才能交给过滤器与正则引擎，反引号 raw string 则跳过这一步直接透传，因此正则里的反斜杠不用再翻倍。](/images/posts/grafana/570-how-to-escape-special-characters-with-lokis-logql/01-escape.svg)
 
-希望这能消除你对 LogQL 中转义字符的困惑。raw string 用起来非常简单，写正则时应该优先考虑。想看更多细节，请务必读完整的 [LogQL 文档](/docs/loki/latest/logql?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)。
+希望这能消除你对 LogQL 中转义字符的困惑。raw string 用起来非常简单，写正则时应该优先考虑。想看更多细节，请务必读完整的 [LogQL 文档](https://grafana.com/docs/loki/latest/logql?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)。
 
-如果你有兴趣，可以[自己安装 Loki](/docs/loki/latest/installation/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)，也可以用 [Grafana Cloud](/products/cloud/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text) 几分钟内上手 Loki。我们刚刚发布了新的免费与付费 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+如果你有兴趣，可以[自己安装 Loki](https://grafana.com/docs/loki/latest/installation/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text)，也可以用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-escape-special-characters-with-lokis-logql&plcmt=in-text) 几分钟内上手 Loki。我们刚刚发布了新的免费与付费 Grafana Cloud 套餐，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

@@ -67,11 +67,11 @@ VictoriaMetrics 附带一套 [Grafana 仪表盘](https://grafana.com/orgs/victor
 
 例如，我们来看看最受欢迎的仪表盘——[VictoriaMetrics cluster](https://grafana.com/grafana/dashboards/11176-victoriametrics-cluster/)。该仪表盘由多行组成。第一行 `Stats` 用于给出集群部署、分配资源、组件运行时间的简要信息：
 
-[](/blog/victoriametrics-monitoring/stats.webp)Stats 行包含集群部署与资源的相关信息
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/stats.webp)Stats 行包含集群部署与资源的相关信息
 
 `Stats` 行包含许多有用信息，但默认是折叠的。用户打开仪表盘时，想知道的是集群是否健康、是否在继续履行它的职责。这些信息显示在 `Overview` 行：
 
-[](/blog/victoriametrics-monitoring/overview.webp)Overview 行包含最重要的指标信息：写查询与读查询
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/overview.webp)Overview 行包含最重要的指标信息：写查询与读查询
 
 在 `Overview` 面板中，用户可以为以下问题找到答案：
 
@@ -84,15 +84,15 @@ VictoriaMetrics 附带一套 [Grafana 仪表盘](https://grafana.com/orgs/victor
 
 如果 `Overview` 面板显示一切正常、没有异常，那就无需看其他行。但如果有什么不对劲，试试看 `Troubleshooting` 行：
 
-[](/blog/victoriametrics-monitoring/troubleshooting.webp)Troubleshooting 行包含有助于识别集群问题的指标
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/troubleshooting.webp)Troubleshooting 行包含有助于识别集群问题的指标
 
 如果你不熟悉面板上显示的指标，试着把光标悬停在面板左上角的 `i` 图标上获取提示：
 
-[](/blog/victoriametrics-monitoring/panel-info.webp)面板上为用户提供的附加信息
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/panel-info.webp)面板上为用户提供的附加信息
 
 仪表盘上的大多数面板都包含这样的提示，其中有解释、附加信息与外部链接。但有些指标本身已足够说明含义，例如 CPU 与内存使用：
 
-[](/blog/victoriametrics-monitoring/resources.webp)Resource Usage 行包含展示各集群组件资源占用的指标
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/resources.webp)Resource Usage 行包含展示各集群组件资源占用的指标
 
 `Resource usage` 行能帮助识别 VictoriaMetrics 组件的资源瓶颈，无论是 CPU、内存、磁盘速度，还是甚至[文件描述符耗尽](https://medium.com/@muhammadtriwibowo/set-permanently-ulimit-n-open-files-in-ubuntu-4d61064429a)。
 
@@ -112,11 +112,11 @@ VictoriaMetrics 组件的告警规则见[这里](https://github.com/VictoriaMetr
 
 加载的规则列表会被周期性求值，检查你为 VictoriaMetrics 组件采集的指标是否一切正常：
 
-[](/blog/victoriametrics-monitoring/vmalert-groups.webp)通过 vmalert 的 UI 展示的告警规则
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/vmalert-groups.webp)通过 vmalert 的 UI 展示的告警规则
 
 出问题时，`vmalert` 中对应的告警规则会变为 `firing`。每个 `firing` 告警都包含附加信息：发生了什么、受影响的组件、以及缓解建议：
 
-[](/blog/victoriametrics-monitoring/vmalert-firing.webp)通过 vmalert 的 UI 展示处于 firing 状态的告警规则
+[](https://victoriametrics.com/blog/victoriametrics-monitoring/vmalert-firing.webp)通过 vmalert 的 UI 展示处于 firing 状态的告警规则
 
 随后，firing 的告警会被发送到 [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)——这是来自 Prometheus 生态的工具，负责把通知发送到各种接收端，例如 email、slack、telegram、pagerduty、opsgenie 等。
 
@@ -163,7 +163,7 @@ VictoriaMetrics 生态的每个组件都以一致的格式产生日志。日志�
 
 作为 runbook，可使用官方文档中的 [Troubleshooting](https://docs.victoriametrics.com/troubleshooting/) 一节。
 
-希望本文的建议能为你维护一个健康、高性能的 VictoriaMetrics 部署提供足够的信息与工具。如有疑问，请[寻求帮助](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#community-and-contributions)，我们很乐意提供帮助。对于企业版用户，我们提供 [Monitoring of Monitoring](/products/mom/) 服务——由 VictoriaMetrics 团队照看你的部署、通知潜在问题，并帮助构建高性能、高可靠的部署。
+希望本文的建议能为你维护一个健康、高性能的 VictoriaMetrics 部署提供足够的信息与工具。如有疑问，请[寻求帮助](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#community-and-contributions)，我们很乐意提供帮助。对于企业版用户，我们提供 [Monitoring of Monitoring](https://victoriametrics.com/products/mom/) 服务——由 VictoriaMetrics 团队照看你的部署、通知潜在问题，并帮助构建高性能、高可靠的部署。
 
 ---
 

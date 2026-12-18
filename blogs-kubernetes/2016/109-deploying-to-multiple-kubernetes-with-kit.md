@@ -52,7 +52,7 @@
 
 下图示意 kit 三个组件的接力关系：
 
-{{< figure src="/images/posts/kubernetes/109-deploying-to-multiple-kubernetes-with-kit/01-loop.svg" caption="开发者提交代码触发构建，kit-image-deployer 把新镜像与 tag 回写到清单仓库，kit-deploymentizer 依据各集群的差异化配置渲染出原始清单，最终由 kit-deployer 按 kubeconfig 目录把清单异步下发到每个集群，形成一个由 git 提交驱动的闭环。" >}}
+![开发者提交代码触发构建，kit-image-deployer 把新镜像与 tag 回写到清单仓库，kit-deploymentizer 依据各集群的差异化配置渲染出原始清单，最终由 kit-deployer 按 kubeconfig 目录把清单异步下发到每个集群，形成一个由 git 提交驱动的闭环。](/images/posts/kubernetes/109-deploying-to-multiple-kubernetes-with-kit/01-loop.svg)
 
 关键点在于「回写」这一步：镜像更新是**写进 git** 的，而不是就地执行 `kubectl set image`，因此「集群现在跑的是什么」始终可以从仓库历史里重建出来。
 

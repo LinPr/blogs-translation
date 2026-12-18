@@ -17,7 +17,7 @@
 
 ## 导读
 
-自从去年 Grafana Cloud 中的 [Kubernetes Monitoring 发布](/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)以来，我们陆续引入了高度可定制的仪表盘以及强大的[分析特性](/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。我们也一直着力让你在集群舰队（fleet）中监控与[管理资源利用率](/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)变得更简单、更高效。（全文分 9 个小节展开。）
+自从去年 Grafana Cloud 中的 [Kubernetes Monitoring 发布](https://grafana.com/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)以来，我们陆续引入了高度可定制的仪表盘以及强大的[分析特性](https://grafana.com/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。我们也一直着力让你在集群舰队（fleet）中监控与[管理资源利用率](https://grafana.com/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)变得更简单、更高效。（全文分 9 个小节展开。）
 
 ---
 
@@ -57,13 +57,13 @@ Grafana Cloud 中的 Kubernetes Monitoring 通过以下几点简化对 Kubernete
 
 - Argo CD 已在你的 Kubernetes 集群中安装并运行
 - 有一个 Git 仓库用于存放配置文件
-- 有一个 Grafana Cloud 账号（你现在就可以[免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+- 有一个 Grafana Cloud 账号（你现在就可以[免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 ## 指标与事件：部署 Grafana Agent 的 ConfigMap 与 StatefulSet
 
 ### 创建 Grafana Agent ConfigMap
 
-*注意：默认抓取间隔设为 60s。抓取间隔低于 60s 可能导致成本上升（DPM > 1）。了解更多请参见我们的* *[active series 与 DPM 文档](/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=blog&plcmt=body-txt)**。*
+*注意：默认抓取间隔设为 60s。抓取间隔低于 60s 可能导致成本上升（DPM > 1）。了解更多请参见我们的* *[active series 与 DPM 文档](https://grafana.com/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=blog&plcmt=body-txt)**。*
 
 把 `${NAMESPACE}` 替换为你的命名空间，`${METRICS_USERNAME}` 替换为 Prometheus Instance ID，`${PROMETHEUS_URL}` 替换为该 Prometheus 实例的 push endpoint URL，`${LOGS_USERNAME}` 替换为 Loki Username，`${LOKI_URL}` 替换为该 Loki 实例的 push endpoint URL，`${GRAFANA_CLOUD_API_KEY}` 替换为你的 Grafana Cloud API Key。
 
@@ -195,7 +195,7 @@ data:
          sync_period: 10s
 ```
 
-这个 ConfigMap 让 Grafana Agent StatefulSet 抓取你集群中的 cadvisor、kubelet 与 kube-state-metrics 端点。它还配置 Grafana Agent 从集群控制平面采集 Kubernetes 事件，并把它们送到你的 Grafana Cloud Loki 实例。了解更多关于配置 Grafana Agent 的内容，请参见 [Grafana Agent 配置参考文档](/docs/agent/latest/configuration/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。
+这个 ConfigMap 让 Grafana Agent StatefulSet 抓取你集群中的 cadvisor、kubelet 与 kube-state-metrics 端点。它还配置 Grafana Agent 从集群控制平面采集 Kubernetes 事件，并把它们送到你的 Grafana Cloud Loki 实例。了解更多关于配置 Grafana Agent 的内容，请参见 [Grafana Agent 配置参考文档](https://grafana.com/docs/agent/latest/configuration/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。
 
 ### 创建 Grafana Agent StatefulSet
 
@@ -639,9 +639,9 @@ application 创建完成后，Git 仓库中定义的 Kubernetes 清单就会被�
 
 熟悉了新的 Argo CD 配置之后，你可以继续用 Grafana Cloud 中的 Kubernetes Monitoring 扩展你的可观测性策略。
 
-你可以利用 Kubernetes Monitoring 方案中可用的最新集成，例如 Cert Manager、CockroachDB 等。要配置抓取应用 pod 的指标，可参考[我们的详细文档](/docs/grafana-cloud/kubernetes-monitoring/other-methods/scrape-app-pod-metrics/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。虽然 Kubernetes Monitoring 目前覆盖指标与日志，但要想获得关于数据事务、请求耗时与瓶颈的完整时间线，使用 trace 同样重要。你可以配置应用[发送 trace](/docs/grafana-cloud/data-configuration/traces/set-up-and-use-tempo/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text) 给 Grafana Agent，再配置它把这些追踪数据送到 Grafana Cloud 的托管 tracing 实例。
+你可以利用 Kubernetes Monitoring 方案中可用的最新集成，例如 Cert Manager、CockroachDB 等。要配置抓取应用 pod 的指标，可参考[我们的详细文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/other-methods/scrape-app-pod-metrics/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text)。虽然 Kubernetes Monitoring 目前覆盖指标与日志，但要想获得关于数据事务、请求耗时与瓶颈的完整时间线，使用 trace 同样重要。你可以配置应用[发送 trace](https://grafana.com/docs/grafana-cloud/data-configuration/traces/set-up-and-use-tempo/?pg=how-to-use-argo-cd-to-configure-kubernetes-monitoring-in-grafana-cloud&plcmt=in-text) 给 Grafana Agent，再配置它把这些追踪数据送到 Grafana Cloud 的托管 tracing 实例。
 
-*上手 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 最简单的方式就是使用 Grafana Cloud。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *今天就[免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*上手 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 最简单的方式就是使用 Grafana Cloud。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *今天就[免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 下图示意本方案的整体结构与数据流向：
 

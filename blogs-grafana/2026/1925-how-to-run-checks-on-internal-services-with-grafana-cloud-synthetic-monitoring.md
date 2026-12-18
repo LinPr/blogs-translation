@@ -23,9 +23,9 @@ public probe（公有探针）：完全由 Grafana Labs 托管，分布在全球
 
 ## private probe 到底是什么？
 
-Grafana Cloud Synthetic Monitoring 让你运行多种合成监控检查，例如 [browser](/blog/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[ping](/blog/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[DNS](/blog/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、HTTP 和 [TCP](/blog/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text) 检查，可从以下两类探针发起：
+Grafana Cloud Synthetic Monitoring 让你运行多种合成监控检查，例如 [browser](https://grafana.com/blog/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[ping](https://grafana.com/blog/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[DNS](https://grafana.com/blog/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text)、HTTP 和 [TCP](https://grafana.com/blog/measuring-service-response-time-and-latency-how-to-perform-a-tcp-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-run-checks-on-internal-services-with-grafana-cloud-synthetic-monitoring&plcmt=in-text) 检查，可从以下两类探针发起：
 
-- **public probe（公有探针）**：完全由 Grafana Labs 托管，分布[在全球 20 多个位置](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt/#the-americas-amer)
+- **public probe（公有探针）**：完全由 Grafana Labs 托管，分布[在全球 20 多个位置](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt/#the-americas-amer)
 - **private probe（私有探针）**：你自己部署在自己基础设施内的自托管 agent
 
 private probe 在你的网络内部运行，执行你配置的检查，并把结果发回 Grafana Cloud。这让你对私有服务也能获得与公网服务相同的可观测性与告警能力。private probe 对监控不可公开访问的服务尤其有用，包括：
@@ -45,7 +45,7 @@ private probe 在你的网络内部运行，执行你配置的检查，并把结
 - **步骤 1：** 部署 private probe agent
 - **步骤 2：** 配置合成检查使用该 private probe
 
-private probe 可部署在多种环境中，包括 Kubernetes、Docker 以及 Ubuntu 或 Debian 系统。本次演练使用 Kubernetes。更多部署方式与代码示例见[文档](/docs/grafana-cloud/testing/?pg=blog&plcmt=body-txt)。
+private probe 可部署在多种环境中，包括 Kubernetes、Docker 以及 Ubuntu 或 Debian 系统。本次演练使用 Kubernetes。更多部署方式与代码示例见[文档](https://grafana.com/docs/grafana-cloud/testing/?pg=blog&plcmt=body-txt)。
 
 ### **步骤 1：部署 private probe**
 

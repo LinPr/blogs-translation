@@ -149,7 +149,7 @@ ClickHouse 依赖 OS page cache，它对读写都透明。这带来了**读穿�
 
 这就是为什么在许多真实分析型查询中，延迟成为主导瓶颈。你没法靠扇出足够的 I/O 把这份延迟藏起来。
 
-{{< figure src="/images/posts/clickhouse/blog-0128-building-a-distributed-cache-for-s3/01-layers.svg" caption="四层存储的延迟与吞吐：S3 慢在尾延迟（约 500 ms），SSD 便宜量大但仍是毫秒级，内网互联接近微秒级，内存才是纳秒级——分布式缓存就插在 SSD 与内存之间。" >}}
+![四层存储的延迟与吞吐：S3 慢在尾延迟（约 500 ms），SSD 便宜量大但仍是毫秒级，内网互联接近微秒级，内存才是纳秒级——分布式缓存就插在 SSD 与内存之间。](/images/posts/clickhouse/blog-0128-building-a-distributed-cache-for-s3/01-layers.svg)
 
 * **短查询**通常只触及少数几个压缩 block。
 * **分散访问模式**涉及许多小的、不相邻的读。
@@ -288,7 +288,7 @@ ClickHouse Cloud 把本地 filesystem cache 变成了共享网络服务——之
 **④ 并行取数：**<br/>
 计算节点并行地从多个缓存节点拉取所需 block。如前所述，缓存预热后的数据访问延迟介于 SSD 与内存之间，聚合吞吐可以超过本地 SSD，达到 50–100 GB/s 甚至更高。
 
-{{< figure src="/images/posts/clickhouse/blog-0128-building-a-distributed-cache-for-s3/02-flow.svg" caption="分布式缓存的读路径：计算节点先查内存中的 userspace page cache，未命中则按一致性哈希并行向多个缓存节点取 block，缓存节点负责回源对象存储并把数据留在本地 SSD 与内存里。" >}}
+![分布式缓存的读路径：计算节点先查内存中的 userspace page cache，未命中则按一致性哈希并行向多个缓存节点取 block，缓存节点负责回源对象存储并把数据留在本地 SSD 与内存里。](/images/posts/clickhouse/blog-0128-building-a-distributed-cache-for-s3/02-flow.svg)
 
 ### 其他节点可即时复用缓存
 

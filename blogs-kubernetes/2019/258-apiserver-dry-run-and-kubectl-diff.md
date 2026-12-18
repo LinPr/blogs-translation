@@ -37,7 +37,7 @@
 
 ## APIServer dry-run
 
-实现 [APIServer dry-run](/docs/reference/using-api/api-concepts/#dry-run) 正是为了解决这两个问题：
+实现 [APIServer dry-run](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run) 正是为了解决这两个问题：
 
 - 它允许把发往 apiserver 的单个请求标记为「dry-run」；
 - apiserver 保证 dry-run 请求不会被持久化到存储；
@@ -45,8 +45,7 @@
 
 虽然动态 admission controller 本不应对每个请求产生副作用，但只有所有 admission controller 都显式声明自己没有 dry-run 副作用时，dry-run 请求才会被处理。
 
-{{< figure src="/images/posts/kubernetes/258-apiserver-dry-run-and-kubectl-diff/01-dry-run-path.svg"
-    caption="服务端 dry-run 的请求路径：defaulting、mutating webhook 与 validating admission 全部照常执行，只在最后一步丢弃持久化。" >}}
+![服务端 dry-run 的请求路径：defaulting、mutating webhook 与 validating admission 全部照常执行，只在最后一步丢弃持久化。](/images/posts/kubernetes/258-apiserver-dry-run-and-kubectl-diff/01-dry-run-path.svg)
 
 ### 如何启用
 
@@ -65,8 +64,7 @@
 
 APIServer dry-run 很方便，因为它让你看到对象会如何被处理；但如果对象很大，很难准确识别究竟改了什么。`kubectl diff` 做的正是你想要的事：展示当前「live」对象与新的「dry-run」对象之间的差异。它让你能非常方便地只关注对象上做出的改动、服务端如何合并这些改动，以及 mutating webhook 如何影响输出。
 
-{{< figure src="/images/posts/kubernetes/258-apiserver-dry-run-and-kubectl-diff/02-dry-run-compare.svg"
-    caption="两种 dry-run 的边界：客户端 dry-run 只做本地解析，服务端 dry-run 才走完整的 defaulting 与 admission 链。" >}}
+![两种 dry-run 的边界：客户端 dry-run 只做本地解析，服务端 dry-run 才走完整的 defaulting 与 admission 链。](/images/posts/kubernetes/258-apiserver-dry-run-and-kubectl-diff/02-dry-run-compare.svg)
 
 ### 如何使用
 

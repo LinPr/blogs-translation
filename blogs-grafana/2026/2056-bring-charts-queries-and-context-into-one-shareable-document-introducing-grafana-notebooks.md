@@ -34,8 +34,7 @@ Grafana Notebooks 做的就是这件事：把来自 Assistant 的图表、查询
 
 Assistant 也能为你的工作文档做贡献。在 Assistant 会话里生成的可视化，可以直接加进 notebook——不管你用的是 side pane 还是 Workspace。进入 notebook 之后，打开 Assistant side pane，就能要求修改某个可视化，或者让它帮忙打磨这份文档。随着分析推进，你也可以直接编辑内容。
 
-{{< figure src="/images/posts/grafana/2056-bring-charts-queries-and-context-into-one-shareable-document-introducing-grafana-notebooks/01-notebook-vs-screenshots.svg"
-    caption="Notebook 与传统「截图 + 链接」的差别：证据和推理落在同一份可重排的文档里，读者能顺着结论回看到原始查询。" >}}
+![Notebook 与传统「截图 + 链接」的差别：证据和推理落在同一份可重排的文档里，读者能顺着结论回看到原始查询。](/images/posts/grafana/2056-bring-charts-queries-and-context-into-one-shareable-document-introducing-grafana-notebooks/01-notebook-vs-screenshots.svg)
 
 ## 把一个问题推演清楚，并分享你的结论
 

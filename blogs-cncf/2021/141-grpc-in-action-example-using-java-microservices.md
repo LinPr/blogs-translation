@@ -505,7 +505,7 @@ public class MovieControllerServiceImpl extends
 
 四个服务之间的调用关系可以概括为一张扇出图：
 
-{{< figure src="/images/posts/cncf/141-grpc-in-action-example-using-java-microservices/01-call-graph.svg" caption="MovieController 以一个 unary 入口接收请求，随后分别用 server streaming、双向流、client streaming 调下游三个服务，四种 gRPC API 类型在这个链路上各出现一次。" >}}
+![MovieController 以一个 unary 入口接收请求，随后分别用 server streaming、双向流、client streaming 调下游三个服务，四种 gRPC API 类型在这个链路上各出现一次。](/images/posts/cncf/141-grpc-in-action-example-using-java-microservices/01-call-graph.svg)
 
 **微服务就绪——该复查了**
 

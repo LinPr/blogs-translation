@@ -149,7 +149,7 @@ PrimaryKey
 
 同样的分配关系画成图：
 
-{{< figure src="/images/posts/clickhouse/blog-0558-index-sharding-clickhouse-cloud-petabyte-scale-indexing/01-flow.svg" caption="索引分片的分析路径：发起节点按 part 把分析任务哈希分派给各副本，每个副本只加载 1/N 的索引并返回匹配的 granule 区间，发起节点合并后交给并行副本去读数据。" >}}
+![索引分片的分析路径：发起节点按 part 把分析任务哈希分派给各副本，每个副本只加载 1/N 的索引并返回匹配的 granule 区间，发起节点合并后交给并行副本去读数据。](/images/posts/clickhouse/blog-0558-index-sharding-clickhouse-cloud-petabyte-scale-indexing/01-flow.svg)
 
 > 这种分配覆盖了所有索引类型。
 

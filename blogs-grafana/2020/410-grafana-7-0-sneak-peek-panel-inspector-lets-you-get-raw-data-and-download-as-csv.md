@@ -29,13 +29,13 @@ panel inspector 是一个**每个** panel 都会支持的功能，既包括内�
 
 看看我们其他 7.0 预览文章：
 
-- [自动网格布局](/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
-- [新的 table panel](/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
-- [Explore 中的 query history](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
+- [自动网格布局](https://grafana.com/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
+- [新的 table panel](https://grafana.com/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
+- [Explore 中的 query history](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)
 
-7.0 beta 现已可用！[点此下载](/grafana/download/7.0.0-beta1?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)。
+7.0 beta 现已可用！[点此下载](https://grafana.com/grafana/download/7.0.0-beta1?pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)。
 
-随着 7.0 在 GrafanaCONline 期间正式发布，我们会公布更多消息。想收到更新以及如何收看 GrafanaCONline 直播演讲的信息，请[在此报名](/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)。
+随着 7.0 在 GrafanaCONline 期间正式发布，我们会公布更多消息。想收到更新以及如何收看 GrafanaCONline 直播演讲的信息，请[在此报名](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv&plcmt=in-text)。
 
 ---
 

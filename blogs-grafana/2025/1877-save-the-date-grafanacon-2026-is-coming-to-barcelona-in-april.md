@@ -29,7 +29,7 @@
 
 除了覆盖即将发布的 Grafana 13 大版本中的所有最新最强特性之外，GrafanaCON 2026 还将包含 20 多场与 Prometheus、OpenTelemetry、Loki、Mimir、Tempo 及其他开源项目相关的演讲与动手环节。这是与同行交流、听他们讲述使用 Grafana 及其扩展 OSS 生态的各种有趣又鼓舞人心方式的好机会。
 
-GrafanaCON 2026 的注册将于 2 月开放，但你现在就可以[登记](/events/grafanacon/?pg=blog&plcmt=body-txt)，以获取早鸟票与特殊价格的优先通道。
+GrafanaCON 2026 的注册将于 2 月开放，但你现在就可以[登记](https://grafana.com/events/grafanacon/?pg=blog&plcmt=body-txt)，以获取早鸟票与特殊价格的优先通道。
 
 下图示意 GrafanaCON 2026 的时间安排：
 

@@ -27,21 +27,21 @@
 
 [Snowflake](https://www.snowflake.com/) 提供基于云的数据存储与分析服务，通常被称为「data warehouse-as-a-service」（数据仓库即服务）。它最大的好处是：你只为*实际用到*的计算和存储付费，所以它不是「又一个数据库」。
 
-过去几年 Snowflake 变得非常流行，最终以一次[超大 IPO](https://www.barrons.com/articles/snowflake-ipo-shows-investors-hunger-for-a-rarity-true-growth-51600443193) 收尾——它让企业用户能用云上的硬件和软件，以可负担的成本存储和分析数据。很多公司用 Snowflake 存放应用数据和业务数据，比如交易笔数、活跃用户会话，甚至时间序列或指标数据。既然如此，你自然会想在 [Grafana](/oss/?pg=blog&plcmt=body-txt) 里把 Snowflake 的数据和其他数据源一起可视化，让日志与指标信息能放在同一个上下文里看……现在你可以了。
+过去几年 Snowflake 变得非常流行，最终以一次[超大 IPO](https://www.barrons.com/articles/snowflake-ipo-shows-investors-hunger-for-a-rarity-true-growth-51600443193) 收尾——它让企业用户能用云上的硬件和软件，以可负担的成本存储和分析数据。很多公司用 Snowflake 存放应用数据和业务数据，比如交易笔数、活跃用户会话，甚至时间序列或指标数据。既然如此，你自然会想在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 里把 Snowflake 的数据和其他数据源一起可视化，让日志与指标信息能放在同一个上下文里看……现在你可以了。
 
-Grafana 的 [Snowflake Enterprise 数据源插件](/grafana/plugins/grafana-snowflake-datasource/?pg=blog&plcmt=body-txt)配备了一个由 Monaco 驱动的、带类型提示的查询编辑器，并支持注解与告警——你可以把 Snowflake 里的事件叠加到其他图表上，也可以在 Snowflake 数据超出某个阈值时收到告警。和 [SQL Server 数据源插件](/docs/grafana/latest/datasources/mssql/?pg=blog&plcmt=body-txt)一样，查询结果可以格式化成 table 或 time series。下面是这个插件部分功能的快速一览。
+Grafana 的 [Snowflake Enterprise 数据源插件](https://grafana.com/grafana/plugins/grafana-snowflake-datasource/?pg=blog&plcmt=body-txt)配备了一个由 Monaco 驱动的、带类型提示的查询编辑器，并支持注解与告警——你可以把 Snowflake 里的事件叠加到其他图表上，也可以在 Snowflake 数据超出某个阈值时收到告警。和 [SQL Server 数据源插件](https://grafana.com/docs/grafana/latest/datasources/mssql/?pg=blog&plcmt=body-txt)一样，查询结果可以格式化成 table 或 time series。下面是这个插件部分功能的快速一览。
 
-{{< figure src="/images/posts/grafana/529-introducing-the-snowflake-enterprise-plugin-for-grafana/01-query-path.svg" caption="Snowflake 数据源的查询路径：面板把变量取值与时间范围拼进 SQL，插件在 Grafana 后端执行查询，再把结果行格式化回 table / time series 供面板与告警使用。" >}}
+![Snowflake 数据源的查询路径：面板把变量取值与时间范围拼进 SQL，插件在 Grafana 后端执行查询，再把结果行格式化回 table / time series 供面板与告警使用。](/images/posts/grafana/529-introducing-the-snowflake-enterprise-plugin-for-grafana/01-query-path.svg)
 
 ## 开始使用
 
 ![在 Grafana 中新增 Snowflake 数据源：Account / Username / Password / Role 属于 Connection，Warehouse / Database / Schema 属于 Environment](https://a-us.storyblok.com/f/1022730/1cb003ff4e/snowflake2.png)
 
-装好 [Snowflake 插件](/grafana/plugins/grafana-snowflake-datasource/installation?pg=introducing-the-snowflake-enterprise-plugin-for-grafana&plcmt=in-text)之后，去 **Configuration > Data Sources > Add data source**，选择 Snowflake，把 Snowflake 配成一个数据源。
+装好 [Snowflake 插件](https://grafana.com/grafana/plugins/grafana-snowflake-datasource/installation?pg=introducing-the-snowflake-enterprise-plugin-for-grafana&plcmt=in-text)之后，去 **Configuration > Data Sources > Add data source**，选择 Snowflake，把 Snowflake 配成一个数据源。
 
 填好认证信息，数据源就可以查询了！
 
-> 小提示：点 **Permissions** 标签页可以启用[数据源权限](/docs/grafana/latest/enterprise/datasource_permissions/?pg=blog&plcmt=body-txt)，这是 Enterprise 功能，用来控制谁能查询这个数据源。
+> 小提示：点 **Permissions** 标签页可以启用[数据源权限](https://grafana.com/docs/grafana/latest/enterprise/datasource_permissions/?pg=blog&plcmt=body-txt)，这是 Enterprise 功能，用来控制谁能查询这个数据源。
 
 ## 开始查询！
 
@@ -79,7 +79,7 @@ WHERE $__timeFilter(start_time) AND query_type regexp '${queryType:regex}'
 
 现在你已经有了一些查询，那要不要再加点告警？
 
-最后我想聊聊[注解](/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)。注解提供了一种用富事件在图上标记时间点的方式。
+最后我想聊聊[注解](https://grafana.com/docs/grafana/latest/dashboards/annotations/?pg=blog&plcmt=body-txt)。注解提供了一种用富事件在图上标记时间点的方式。
 
 ![注解查询的效果：登录事件以 LOGIN 标记叠加在 Credits Used 曲线的时间轴上](https://a-us.storyblok.com/f/1022730/fc5565fdb2/snowflake7.png)
 
@@ -107,9 +107,9 @@ ORDER BY time ASC;
 
 ## 了解更多
 
-Snowflake 插件对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号的用户、以及持有 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。想了解更多或开始使用，请看 [Snowflake 解决方案页](/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Snowflake&pg=blog&plcmt=body-txt)。
+Snowflake 插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号的用户、以及持有 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户开放。想了解更多或开始使用，请看 [Snowflake 解决方案页](https://grafana.com/solutions/snowflake/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Snowflake&pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Snowflake)**，不限指标、日志、trace 与用户数，支持长期保留，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Snowflake)**，不限指标、日志、trace 与用户数，支持长期保留，并可访问一个 Enterprise 插件。*
 
 ---
 

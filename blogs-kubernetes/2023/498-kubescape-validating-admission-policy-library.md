@@ -22,7 +22,7 @@
 
 ---
 
-准入控制是 Kubernetes 控制平面的重要组成部分，许多内部能力都依赖「在 API 对象提交给服务器时批准或修改它」。对管理员来说，能够定义「哪些对象可以进入集群」这类业务逻辑或策略，同样很有用。为了更好地支撑这个用例，[Kubernetes 在 v1.7 引入了外部准入控制](/blog/2017/06/kubernetes-1-7-security-hardening-stateful-application-extensibility-updates/)。
+准入控制是 Kubernetes 控制平面的重要组成部分，许多内部能力都依赖「在 API 对象提交给服务器时批准或修改它」。对管理员来说，能够定义「哪些对象可以进入集群」这类业务逻辑或策略，同样很有用。为了更好地支撑这个用例，[Kubernetes 在 v1.7 引入了外部准入控制](https://kubernetes.io/blog/2017/06/kubernetes-1-7-security-hardening-stateful-application-extensibility-updates/)。
 
 除了数不清的自研内部实现之外，许多开源项目和商业方案都用用户自定义的策略来实现准入控制器，包括 [Kyverno](https://github.com/kyverno/kyverno) 和 Open Policy Agent 的 [Gatekeeper](https://github.com/open-policy-agent/gatekeeper)。
 
@@ -30,14 +30,13 @@
 
 ## Validating Admission Policy 与 Common Expression Language
 
-Kubernetes 1.26 版本以 alpha 形式引入了一个折中方案。[Validating Admission Policy](/docs/reference/access-authn-authz/validating-admission-policy/) 是一种声明式的、进程内的准入 webhook 替代方案。它们使用 [Common Expression Language](https://github.com/google/cel-spec)（CEL）来声明校验规则。
+Kubernetes 1.26 版本以 alpha 形式引入了一个折中方案。[Validating Admission Policy](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/) 是一种声明式的、进程内的准入 webhook 替代方案。它们使用 [Common Expression Language](https://github.com/google/cel-spec)（CEL）来声明校验规则。
 
-CEL 由 Google 为安全与策略类用例开发，其设计基于 Firebase 实时数据库的经验。它的设计使其可以被安全地嵌入应用之中，并在微秒级完成求值，对计算与内存的影响都很有限。[CRD 的校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)在 v1.23 把 CEL 引入了 Kubernetes 生态，当时就有人指出，这门语言很适合用来做更通用的、基于准入控制的校验实现。
+CEL 由 Google 为安全与策略类用例开发，其设计基于 Firebase 实时数据库的经验。它的设计使其可以被安全地嵌入应用之中，并在微秒级完成求值，对计算与内存的影响都很有限。[CRD 的校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)在 v1.23 把 CEL 引入了 Kubernetes 生态，当时就有人指出，这门语言很适合用来做更通用的、基于准入控制的校验实现。
 
 下图对比了两条路径的结构差异：
 
-{{< figure src="/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/01-webhook-vs-cel.svg"
-    caption="准入策略的两条实现路径：webhook 是独立服务，需要一次网络往返并承担自身可用性；ValidatingAdmissionPolicy 在 API server 进程内用 CEL 求值，把「策略是否生效」与「策略服务是否健康」这两件事合并成一件。" >}}
+![准入策略的两条实现路径：webhook 是独立服务，需要一次网络往返并承担自身可用性；ValidatingAdmissionPolicy 在 API server 进程内用 CEL 求值，把「策略是否生效」与「策略服务是否健康」这两件事合并成一件。](/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/01-webhook-vs-cel.svg)
 
 ## 让 CEL 跑起来 —— 一个实战例子
 
@@ -51,7 +50,7 @@ Rego 以复杂著称，主要原因在于它是一种声明式查询语言（像
 
 把大量控制项转换过来并没有花我们太久，很快就建起了一个[Validating Admission Policy 库](https://github.com/kubescape/cel-admission-library)。我们拿其中一条作为例子。
 
-Kubescape 的[控制项 C-0017](https://hub.armosec.io/docs/c-0017) 覆盖的是「容器必须使用不可变（只读）根文件系统」这一要求。按照 [NSA Kubernetes 加固指南](/blog/2021/10/05/nsa-cisa-kubernetes-hardening-guidance/#immutable-container-filesystems)，这是最佳实践，但目前并不是任何 [Pod 安全标准](/docs/concepts/security/pod-security-standards/)的强制要求。
+Kubescape 的[控制项 C-0017](https://hub.armosec.io/docs/c-0017) 覆盖的是「容器必须使用不可变（只读）根文件系统」这一要求。按照 [NSA Kubernetes 加固指南](https://kubernetes.io/blog/2021/10/05/nsa-cisa-kubernetes-hardening-guidance/#immutable-container-filesystems)，这是最佳实践，但目前并不是任何 [Pod 安全标准](https://kubernetes.io/docs/concepts/security/pod-security-standards/)的强制要求。
 
 下面是我们用 CEL 实现它的方式：
 
@@ -101,12 +100,11 @@ spec:
 
 ### 在集群里使用这个 CEL 库
 
-策略以 Kubernetes 对象的形式提供，然后通过[选择器（selector）](/docs/concepts/overview/working-with-objects/labels/#label-selectors)绑定到特定资源上。一次请求进入准入链之后的求值顺序是这样的：
+策略以 Kubernetes 对象的形式提供，然后通过[选择器（selector）](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors)绑定到特定资源上。一次请求进入准入链之后的求值顺序是这样的：
 
-{{< figure src="/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/02-vap-request-path.svg"
-    caption="一条 ValidatingAdmissionPolicy 的生效路径：请求先由 binding 判定是否落在它的作用范围，再按策略的 matchConstraints 转换到匹配版本，最后逐条执行 CEL 表达式；任何一条为 false 即拒绝。" >}}
+![一条 ValidatingAdmissionPolicy 的生效路径：请求先由 binding 判定是否落在它的作用范围，再按策略的 matchConstraints 转换到匹配版本，最后逐条执行 CEL 表达式；任何一条为 false 即拒绝。](/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/02-vap-request-path.svg)
 
-[Minikube](https://minikube.sigs.k8s.io/docs/) 是安装并配置测试用 Kubernetes 集群的快捷方式。要安装启用了 `ValidatingAdmissionPolicy` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)的 Kubernetes v1.26：
+[Minikube](https://minikube.sigs.k8s.io/docs/) 是安装并配置测试用 Kubernetes 集群的快捷方式。要安装启用了 `ValidatingAdmissionPolicy` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)的 Kubernetes v1.26：
 
 ```
 minikube start --kubernetes-version=1.26.1 --extra-config=apiserver.runtime-config=admissionregistration.k8s.io/v1alpha1  --feature-gates='ValidatingAdmissionPolicy=true'
@@ -160,8 +158,7 @@ The pods "nginx" is invalid: : ValidatingAdmissionPolicy 'kubescape-c-0017-deny-
 
 下图展示这三类对象之间的连接关系：
 
-{{< figure src="/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/03-policy-binding-params.svg"
-    caption="绑定是策略与参数的连接点：binding 通过 policyName 启用某条策略、通过 paramRef 注入参数，并用 matchResources.namespaceSelector 限定它作用于哪些命名空间。" >}}
+![绑定是策略与参数的连接点：binding 通过 policyName 启用某条策略、通过 paramRef 注入参数，并用 matchResources.namespaceSelector 限定它作用于哪些命名空间。](/images/posts/kubernetes/498-kubescape-validating-admission-policy-library/03-policy-binding-params.svg)
 
 ### 配置
 

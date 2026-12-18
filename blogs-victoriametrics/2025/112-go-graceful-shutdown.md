@@ -439,18 +439,18 @@ SIGTERM   ┌─ isShuttingDown = true
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 中的切片：要么长，要么回家](/blog/go-slice/)
-- [Go Map 详解：键值对究竟是如何存储的](/blog/go-map/)
-- [Golang Defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring 或 go mod vendor：它是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 中的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go Map 详解：键值对究竟是如何存储的](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring 或 go mod vendor：它是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [http](/blog/tags/http/)
-- [graceful shutdown](/blog/tags/graceful-shutdown/)
-- [kubernetes](/blog/tags/kubernetes/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [http](https://victoriametrics.com/blog/tags/http/)
+- [graceful shutdown](https://victoriametrics.com/blog/tags/graceful-shutdown/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
 
 ---
 

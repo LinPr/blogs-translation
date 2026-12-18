@@ -39,8 +39,7 @@ Kubernetes 如今已经是[最流行的容器编排平台](https://www.datadoghq
 
 这些建议可以按「攻击者从外到内要突破的层」排成五层，后面逐条展开时可以对号入座：
 
-{{< figure src="/images/posts/cncf/220-how-to-security-harden-kubernetes-in-2022/02-defense-layers.svg"
-    caption="纵深防御的五层：镜像与依赖、工作负载权限、网络、控制面、云资源与灾备。攻破任何一层，下一层必须仍然拦得住，否则「纵深」只是说法。" >}}
+![纵深防御的五层：镜像与依赖、工作负载权限、网络、控制面、云资源与灾备。攻破任何一层，下一层必须仍然拦得住，否则「纵深」只是说法。](/images/posts/cncf/220-how-to-security-harden-kubernetes-in-2022/02-defense-layers.svg)
 
 ### 扫描容器与 Pod，检查漏洞与配置错误
 
@@ -94,8 +93,7 @@ Kubernetes 的默认网络设置允许 Pod 之间自由互连，不管它们部�
 
 下图是这个思路的效果对比——同一批 Pod，有无 NetworkPolicy 时攻击者可横向移动的范围完全不同：
 
-{{< figure src="/images/posts/cncf/220-how-to-security-harden-kubernetes-in-2022/01-network-isolation.svg"
-    caption="默认的扁平网络里，攻破任意一个 Pod 就等于拿到全部 Pod 的连通性；加上 NetworkPolicy 后，连通性被收窄成显式声明的几条边，横向移动必须先逐个突破这些边。" >}}
+![默认的扁平网络里，攻破任意一个 Pod 就等于拿到全部 Pod 的连通性；加上 NetworkPolicy 后，连通性被收窄成显式声明的几条边，横向移动必须先逐个突破这些边。](/images/posts/cncf/220-how-to-security-harden-kubernetes-in-2022/01-network-isolation.svg)
 
 ### 用防火墙限制不必要的网络连通性，用加密保护机密性
 

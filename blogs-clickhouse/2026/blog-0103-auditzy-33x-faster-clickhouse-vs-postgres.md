@@ -70,7 +70,7 @@ ClickHouse 在成本上同样划算——「不只是算力，存储侧也一样
 
 今天，Auditzy 的架构表面上看起来和过去几乎一样。数据依然从客户端设备进入 Golang 后端，经过 AWS Kinesis，最终落到数据库里。但从 Postgres 换到 ClickHouse，用 Mayank 的话说，「带来了巨大的影响」。
 
-{{< figure src="/images/posts/clickhouse/blog-0103-auditzy-33x-faster-clickhouse-vs-postgres/01-flow.svg" caption="迁移前后唯一改变的环节是最后的落库：采集脚本、Golang 后端、Kinesis 削峰这段链路原样保留，这让迁移的工程量集中在查询与表设计，而不是重写整条管道。" >}}
+![迁移前后唯一改变的环节是最后的落库：采集脚本、Golang 后端、Kinesis 削峰这段链路原样保留，这让迁移的工程量集中在查询与表设计，而不是重写整条管道。](/images/posts/clickhouse/blog-0103-auditzy-33x-faster-clickhouse-vs-postgres/01-flow.svg)
 
 Auditzy 新的、基于 ClickHouse 的架构：快、可扩展、可靠：
 

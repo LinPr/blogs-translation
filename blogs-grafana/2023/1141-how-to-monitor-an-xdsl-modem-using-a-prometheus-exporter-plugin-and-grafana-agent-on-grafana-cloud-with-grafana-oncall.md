@@ -24,9 +24,9 @@
 
 从劣质线缆设计到恶劣天气，任何因素都可能抬高噪声比——尤其当你的数字数据像我的 xDSL 一样，跑在老旧的铜质电话线上时。
 
-在我工作的公司 Trendyol（一家电商平台），我们几乎每天每小时都在用自建的 [Grafana](/oss/grafana)。有天早上洗澡时我冒出个念头：为什么不把调制解调器上的 xDSL 指标抓出来，这样就能真正确定它到底怎么了？
+在我工作的公司 Trendyol（一家电商平台），我们几乎每天每小时都在用自建的 [Grafana](https://grafana.com/oss/grafana)。有天早上洗澡时我冒出个念头：为什么不把调制解调器上的 xDSL 指标抓出来，这样就能真正确定它到底怎么了？
 
-我之前从没用过 [Grafana Cloud](/products/cloud/)，但我觉得这是个绝佳的试用机会（而且它是[免费](/auth/sign-up/create-user)的！）。通过观察数据，我能更细致地盯住调制解调器状态，也能快速发现异常。灵感之一来自 Matthew Helmke 那篇很棒的博客[《我如何用 Grafana Cloud 和 Prometheus 监控我的 OpenWrt 路由器》](/blog/2021/02/09/how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus/)。
+我之前从没用过 [Grafana Cloud](https://grafana.com/products/cloud/)，但我觉得这是个绝佳的试用机会（而且它是[免费](https://grafana.com/auth/sign-up/create-user)的！）。通过观察数据，我能更细致地盯住调制解调器状态，也能快速发现异常。灵感之一来自 Matthew Helmke 那篇很棒的博客[《我如何用 Grafana Cloud 和 Prometheus 监控我的 OpenWrt 路由器》](https://grafana.com/blog/2021/02/09/how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus/)。
 
 在这篇文章里，我会讲述这 24 小时里发生了什么，以及我最后是怎么做出这个的：
 
@@ -189,7 +189,7 @@ $ cat ~/.ssh/id_rsa_modem.pub
 
 #### 准备你的 Grafana Cloud 账号
 
-如果你还没有 [Grafana Cloud](/docs/grafana-cloud/quickstart/) 账号，需要先[注册一个](/auth/sign-up/create-user)，再按指引完成配置。
+如果你还没有 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/quickstart/) 账号，需要先[注册一个](https://grafana.com/auth/sign-up/create-user)，再按指引完成配置。
 
 另一个重要步骤是在 Grafana Cloud 上创建一个 Prometheus 实例。在左侧栏找到 **Integrations and Connections** 标签，进入 **Hosted Prometheus metrics** 服务。确认转发方式选择的是 **Via Grafana Agent**。
 
@@ -251,7 +251,7 @@ $ ./agent-darwin-amd64 --config.file config.yml
 
 #### 在 Grafana Cloud 上创建 xDSL Exporter 仪表盘
 
-要创建新仪表盘，前往 <https://USERNAME.grafana.net/dashboards>。点击 **New** 并选择 **Import**。从[这里](/grafana/dashboards/16838-dsl/)下载 JSON 文件并导入。
+要创建新仪表盘，前往 <https://USERNAME.grafana.net/dashboards>。点击 **New** 并选择 **Import**。从[这里](https://grafana.com/grafana/dashboards/16838-dsl/)下载 JSON 文件并导入。
 
 起飞时刻！打开你的 xDSL 仪表盘，应该能看到类似这样的东西：
 
@@ -259,14 +259,13 @@ $ ./agent-darwin-amd64 --config.file config.yml
 
 下图是整条链路的形态：
 
-{{< figure src="/images/posts/grafana/1141-how-to-monitor-an-xdsl-modem-using-a-prometheus-exporter-plugin-and-grafana-agent-on-grafana-cloud-with-grafana-oncall/01-flow.svg"
-    caption="xDSL 监控数据链路：exporter 通过 SSH 读取 TC3162 芯片暴露的 /proc 数据，转成 Prometheus 指标，由 Grafana Agent 每 15s 抓取并 remote_write 到 Grafana Cloud。" >}}
+![xDSL 监控数据链路：exporter 通过 SSH 读取 TC3162 芯片暴露的 /proc 数据，转成 Prometheus 指标，由 Grafana Agent 每 15s 抓取并 remote_write 到 Grafana Cloud。](/images/posts/grafana/1141-how-to-monitor-an-xdsl-modem-using-a-prometheus-exporter-plugin-and-grafana-agent-on-grafana-cloud-with-grafana-oncall/01-flow.svg)
 
 ## 附加内容：Grafana OnCall 与告警
 
-第一次探索 Grafana Cloud 时，我注意到 [Grafana 有自己的告警管理系统](/products/alerting/)。这意味着我不再需要自己维护 AlertManager 了。
+第一次探索 Grafana Cloud 时，我注意到 [Grafana 有自己的告警管理系统](https://grafana.com/products/alerting/)。这意味着我不再需要自己维护 AlertManager 了。
 
-我也很喜欢新的 [Grafana OnCall](/products/oncall/) 管理工具。它配置简单，并能与 Slack、SMS、Telegram、Microsoft Teams 等通知渠道无缝集成。而且它免费！在这个演示里，我们用 Telegram，因为它是我日常用的应用。五分钟就能配好。
+我也很喜欢新的 [Grafana OnCall](https://grafana.com/products/oncall/) 管理工具。它配置简单，并能与 Slack、SMS、Telegram、Microsoft Teams 等通知渠道无缝集成。而且它免费！在这个演示里，我们用 Telegram，因为它是我日常用的应用。五分钟就能配好。
 
 #### 初始设置
 

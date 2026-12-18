@@ -21,17 +21,17 @@
 
 ---
 
-在 [FOSDEM 2020](https://fosdem.org/2020/) 上，Grafana Labs 的软件工程师 [Tom Braack](/author/tombraack/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 和 [Malcolm Holmes](/author/malcolm/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 讲解了团队为什么以及如何开发 [Tanka](https://github.com/grafana/tanka)——一个基于 Jsonnet、可扩展的 Kubernetes 基础设施部署与管理工具。
+在 [FOSDEM 2020](https://fosdem.org/2020/) 上，Grafana Labs 的软件工程师 [Tom Braack](https://grafana.com/author/tombraack/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 和 [Malcolm Holmes](https://grafana.com/author/malcolm/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 讲解了团队为什么以及如何开发 [Tanka](https://github.com/grafana/tanka)——一个基于 Jsonnet、可扩展的 Kubernetes 基础设施部署与管理工具。
 
 他们还分享了 Grafana Labs 如何借助这个项目管理和监控自家基础设施，并演示了 Tanka 如何让部署 Grafana 实例变得更快、更高效。
 
 ## 为什么 YAML 从来就不是答案
 
-YAML 不是每位开发者都喜欢的语言。（用 Braack 的话说：「[YAML 很烂](/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text#yet-another-misplaced-language)。」）
+YAML 不是每位开发者都喜欢的语言。（用 Braack 的话说：「[YAML 很烂](https://grafana.com/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text#yet-another-misplaced-language)。」）
 
 YAML 本质上是按数据的样子铺开的，因此「它比一张纸聪明不了多少。那些花哨编程语言能玩的把戏，你一个都用不上，」Braack 说。「它并不完全符合我们的需求。」
 
-为了说明问题，Braack 在 FOSDEM 现场把一份 Grafana 的 Kubernetes deployment 逐行拆解给听众看——同场 Grafana Labs 的工程师还分享了[把 Grafana 当作代码来配置](/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text)以及 [Prometheus](/oss/prometheus/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) histogram 的隐秘历史。
+为了说明问题，Braack 在 FOSDEM 现场把一份 Grafana 的 Kubernetes deployment 逐行拆解给听众看——同场 Grafana Labs 的工程师还分享了[把 Grafana 当作代码来配置](https://grafana.com/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text)以及 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) histogram 的隐秘历史。
 
 Braack 从一份等价于 `docker run` 命令的清单讲起。「这些行里大部分根本没有表达力，」Braack 说。「屏幕上出现了四次 Grafana 这个词。凭什么？！」
 
@@ -85,13 +85,13 @@ Grafana Labs 正是这么做的。「我们的 Jsonnet 库里有 memcached，也
 
 ## Tanka 是怎么工作的
 
-随后 [Malcolm Holmes](/blog/2020/02/07/meet-the-grafana-labs-team-malcolm-holmes/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 现场演示了如何用 [Tanka](/categories/tanka/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 部署一个 Grafana 实例。
+随后 [Malcolm Holmes](https://grafana.com/blog/2020/02/07/meet-the-grafana-labs-team-malcolm-holmes/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 现场演示了如何用 [Tanka](https://grafana.com/categories/tanka/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 部署一个 Grafana 实例。
 
 演示从一个空的 `k3d` 集群开始，作为一套最简的 Kubernetes 基础设施，加上一个没有任何 pod 的默认 namespace。在这些条件下，Holmes 演示了如何用 Tanka 轻松部署一个带示例 dashboard 的 Grafana。
 
-「一个有 dashboard 的 Grafana 实例，用 30 行 Jsonnet 就能部署，而不是一堆 YAML 文件——整件事大约 7 分钟搞定，」Holmes 说。他还介绍过如何把 [ksonnet-prometheus](/blog/2020/02/24/connecting-prometheus-ksonnet-to-grafana-cloud/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 库连接到 [Grafana Cloud](/products/cloud/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text)，以管理多个集群和长期存储需求。
+「一个有 dashboard 的 Grafana 实例，用 30 行 Jsonnet 就能部署，而不是一堆 YAML 文件——整件事大约 7 分钟搞定，」Holmes 说。他还介绍过如何把 [ksonnet-prometheus](https://grafana.com/blog/2020/02/24/connecting-prometheus-ksonnet-to-grafana-cloud/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text) 库连接到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-the-jsonnet-based-project-tanka-improves-kubernetes-usage&plcmt=in-text)，以管理多个集群和长期存储需求。
 
-{{< figure src="/images/posts/grafana/367-how-the-jsonnet-based-project-tanka-improves-kubernetes-usage/01-deploy-flow.svg" caption="Tanka 的部署链路：Jsonnet 库提供默认值，环境文件只写差异补丁，Tanka 求值成完整清单后 apply 到集群——同一份 lib 同时服务 dev 与 prod。" >}}
+![Tanka 的部署链路：Jsonnet 库提供默认值，环境文件只写差异补丁，Tanka 求值成完整清单后 apply 到集群——同一份 lib 同时服务 dev 与 prod。](/images/posts/grafana/367-how-the-jsonnet-based-project-tanka-improves-kubernetes-usage/01-deploy-flow.svg)
 
 ## 如何上手
 

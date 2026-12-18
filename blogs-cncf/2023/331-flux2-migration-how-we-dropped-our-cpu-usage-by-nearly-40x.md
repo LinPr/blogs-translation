@@ -132,8 +132,7 @@ GitRepository Custom Resource 与 Kustomization Custom Resource 通过 Flux GitO
 
 下图对比了迁移前后 agent 的铺法——差别不在 Flux 本身的能力，而在于「谁负责描述仓库」：
 
-{{< figure src="/images/posts/cncf/331-flux2-migration-how-we-dropped-our-cpu-usage-by-nearly-40x/01-flux1-vs-flux2.svg"
-    caption="Flux1 与 Flux2 的 agent 拓扑：Flux1 按仓库铺 40 个 agent 各占 1 core，Flux2 每集群 1 个 agent，用 GitRepository / Kustomization CR 描述 40+ 仓库与 240 个应用。" >}}
+![Flux1 与 Flux2 的 agent 拓扑：Flux1 按仓库铺 40 个 agent 各占 1 core，Flux2 每集群 1 个 agent，用 GitRepository / Kustomization CR 描述 40+ 仓库与 240 个应用。](/images/posts/cncf/331-flux2-migration-how-we-dropped-our-cpu-usage-by-nearly-40x/01-flux1-vs-flux2.svg)
 
 > 💡 **译注**：为什么「40 倍」不是夸张的营销数字？Flux1 的 agent 是按仓库实例化的，每个实例都持有一份 informer 缓存、watch 一组资源、跑自己的 reconcile 循环——即使某个团队一天只发布一次，这些常驻开销也照付。Flux2 把「拉哪个仓库」降级成一份 CR 数据，由同一个 controller 共享缓存与工作队列，于是成本从「按仓库数线性增长」变成「按集群数近乎常数」。这也解释了为什么迁移的关键动作是集中式仓库，而不是某个开关。
 

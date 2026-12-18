@@ -84,8 +84,7 @@ mTLS 指 *mutual TLS*（双向 TLS）。它在刚才描述的 TLS 之上，额�
 
 下图并排对比两种握手的差异：
 
-{{< figure src="/images/posts/cncf/309-mtls-and-linkerd/01-tls-vs-mtls.svg"
-    caption="TLS 与 mTLS 的握手差异：mTLS 只多了第 3 步「客户端也把证书链发给服务端并由服务端校验」，但正是这一步让 mesh 的授权策略有了可信的凭据。" >}}
+![TLS 与 mTLS 的握手差异：mTLS 只多了第 3 步「客户端也把证书链发给服务端并由服务端校验」，但正是这一步让 mesh 的授权策略有了可信的凭据。](/images/posts/cncf/309-mtls-and-linkerd/01-tls-vs-mtls.svg)
 
 > 💡 **译注**：为什么「单向认证」在集群里不够用？因为在 Web 场景下，服务端不需要知道你是谁就能提供公开内容；而在微服务场景下，每一个请求都对应一次对内部数据或能力的访问，服务端必须先确认「你是哪个工作负载」才能判断「你是否有权调用我」。更麻烦的是，集群内的 IP 是可以被冒用的——Pod 重建就会换 IP，攻击者拿到一个 Pod 就能借用它的网络身份。把身份绑到密码学凭据（证书）而不是网络地址上，才能避免「身份跟着 IP 走」这个根本性缺陷。
 
@@ -120,8 +119,7 @@ Linkerd 采用两层结构，是为了在需要轮换证书时降低运维复杂
 
 下图示意这条两层信任链：
 
-{{< figure src="/images/posts/cncf/309-mtls-and-linkerd/02-trust-chain.svg"
-    caption="Linkerd 的两层信任链：workload 证书 ← identity issuer ← trust anchor。上层变化慢、需要人工决策，下层变化快、由控制面自动完成。" >}}
+![Linkerd 的两层信任链：workload 证书 ← identity issuer ← trust anchor。上层变化慢、需要人工决策，下层变化快、由控制面自动完成。](/images/posts/cncf/309-mtls-and-linkerd/02-trust-chain.svg)
 
 此外，这套机制让「密钥丢失或被攻破」的恢复（基本）直接：你可以用与轮换新证书完全相同的流程来恢复，而且几乎不需要承担停机。（我说「几乎」，是因为 trust anchor 丢失或被攻破仍然会非常麻烦。请照看好你的 trust anchor！）
 

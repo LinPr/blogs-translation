@@ -27,11 +27,11 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范（Specification）](/docs/specs/otel/)
+##### [规范（Specification）](https://opentelemetry.io/docs/specs/otel/)
 
 [v1.18 版本](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.18.0)已发布，包含一批语义约定更新，以及关于 Prometheus 与 OpenTelemetry Metrics 之间映射与转换的澄清。
 
-##### [Collector](/docs/collector/) 与 contrib
+##### [Collector](https://opentelemetry.io/docs/collector/) 与 contrib
 
 [v0.72 版本](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases)已发布，有几个需要留意的主要变化：
 
@@ -44,25 +44,25 @@
 
 > 💡 **译注**：Connector 是 Collector 中的一类特殊组件，可同时作为 exporter 接收一条 pipeline 的数据、又作为 receiver 把数据重新注入另一条 pipeline，从而把多条遥测管道串联起来，常用于 spanmetrics 等场景。
 
-##### [Go](/docs/languages/go/)
+##### [Go](https://opentelemetry.io/docs/languages/go/)
 
 [v1.14 版本](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.14.0)已发布。这是最后一个支持 Go 1.18 的版本；未来将要求 Go 1.19。语义约定已更新，导致常量和函数名称有所变化。此外还有若干 bug 修复和其他小改动。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [v1.23 版本](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.23.0)已发布，带来稳定的 base2 指数直方图（exponential histogram）聚合，以及 metrics 的重大重构。本版本还包括语义约定更新、SDK 关闭流程改进，以及若干 SDK 扩展增强。
 
 [Java Instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.23.0) 也已更新，最值得注意的是 HTTP span 名称已调整以反映更新后的语义约定。
 
-##### [PHP](/docs/languages/php/)
+##### [PHP](https://opentelemetry.io/docs/languages/php/)
 
-[v1 beta](https://github.com/open-telemetry/opentelemetry-php/releases/tag/1.0.0beta1) 已于 1 月底[发布公告](/blog/2023/php-beta-release/)。PHP SIG 期待你的反馈。此外，Communications SIG 计划近期发布新的 PHP 文档。
+[v1 beta](https://github.com/open-telemetry/opentelemetry-php/releases/tag/1.0.0beta1) 已于 1 月底[发布公告](https://opentelemetry.io/blog/2023/php-beta-release/)。PHP SIG 期待你的反馈。此外，Communications SIG 计划近期发布新的 PHP 文档。
 
-##### [Python](/docs/languages/python/)
+##### [Python](https://opentelemetry.io/docs/languages/python/)
 
 [v1.16 版本](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.16.0)已发布，包含对 Jaeger exporter 的弃用、若干性能改进和 bug 修复，以及 Prometheus 导出的变更。
 
-##### [.NET](/docs/languages/dotnet/)
+##### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [v1.4 版本](https://github.com/open-telemetry/opentelemetry-dotnet/releases/core-1.4.0)移除了若干已弃用的扩展方法。
 
@@ -70,11 +70,11 @@
 
 ## 项目更新
 
-[Outreachy](/blog/2023/outreachy-may-cohort/) 项目正在招募参与者。该项目是一个年度计划，把新的开源贡献者与他们可以独立完成的小型项目连接起来。同时也有机会志愿担任这些贡献者的导师。欢迎阅读该博客了解更多信息！
+[Outreachy](https://opentelemetry.io/blog/2023/outreachy-may-cohort/) 项目正在招募参与者。该项目是一个年度计划，把新的开源贡献者与他们可以独立完成的小型项目连接起来。同时也有机会志愿担任这些贡献者的导师。欢迎阅读该博客了解更多信息！
 
-[Collector SIG 将启动新的 APAC 友好会议](/blog/2023/new-apac-meetings/)，以支持全球的贡献者和维护者。
+[Collector SIG 将启动新的 APAC 友好会议](https://opentelemetry.io/blog/2023/new-apac-meetings/)，以支持全球的贡献者和维护者。
 
-终端用户工作组撰写了一篇[关于在 GraphQL 中使用 OpenTelemetry 的问答](/blog/2023/end-user-q-and-a-01/)。
+终端用户工作组撰写了一篇[关于在 GraphQL 中使用 OpenTelemetry 的问答](https://opentelemetry.io/blog/2023/end-user-q-and-a-01/)。
 
 ## 新闻与即将到来的活动
 

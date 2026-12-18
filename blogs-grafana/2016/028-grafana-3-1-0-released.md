@@ -45,7 +45,7 @@ Grafana 3.1.0 稳定版现在可以下载了！
 
 > 💡 **译注**：在 3.1 之前，一份 dashboard 的 JSON 里到处是写死的东西——每条 query 的 target 里都带着数据源名字和指标前缀（比如 `collectd.<host>.cpu` 里的 `collectd`）。换一套环境导入，要么全文替换，要么一条条 query 手工改。3.1 的做法是把这两类字符串从「查询内容」提升为「导入参数」：导出时记下它们，导入时问一次，由 Grafana 回填到所有 query。Constant 变量是配套的一环——把前缀写成一个常量变量（如 `$prefix`），全篇 query 引用它，导入时只需要改这一处。代价也随之转移到 readme 上：导入的人如果不知道原环境的前缀是什么，流程再顺也填不对，这正是原文反复强调 readme 要「非常详细」的原因。
 
-{{< figure src="/images/posts/grafana/028-grafana-3-1-0-released/01-portable-dashboard.svg" caption="可移植导出的三段：导出时把数据源名与指标前缀参数化，中间经 Grafana.net 仓库分发，导入时再指定取值并重写 query。" >}}
+![可移植导出的三段：导出时把数据源名与指标前缀参数化，中间经 Grafana.net 仓库分发，导入时再指定取值并重写 query。](/images/posts/grafana/028-grafana-3-1-0-released/01-portable-dashboard.svg)
 
 ### Dashboard 的 URL
 
@@ -53,7 +53,7 @@ Grafana 3.1.0 稳定版现在可以下载了！
 
 > 💡 **译注**：上一节解决的是「跨实例搬运」，这一节解决的是「在同一实例里复现现场」。时间范围和变量值一旦进了 URL，dashboard 就从「一个需要手动调到某个状态的页面」变成「一个状态可寻址的资源」：贴链接、存书签、浏览器前进后退都成立，排障时把出事那一刻的地址发到群里，对方看到的就和你看到的是同一张图。原文特意点出「不必再用 Share 弹窗」，是因为弹窗生成的是另一套链接，只有点过它才存在；而 URL 同步是默认行为，不需要任何额外动作。
 
-{{< figure src="/images/posts/grafana/028-grafana-3-1-0-released/02-url-state.svg" caption="时间范围与各 template variable 的取值都成为查询参数，因此凡是「重新加载地址」的动作都能还原同一现场。" >}}
+![时间范围与各 template variable 的取值都成为查询参数，因此凡是「重新加载地址」的动作都能还原同一现场。](/images/posts/grafana/028-grafana-3-1-0-released/02-url-state.svg)
 
 ### 内部指标
 
@@ -66,7 +66,7 @@ Grafana 3.1.0 稳定版现在可以下载了！
 
 > 💡 **译注**：Grafana 本身不存指标，它只是查询前端，所以「让 Grafana 汇报自己」必须借一个外部 TSDB——这一版选的是 Graphite，配置里给出 interval 和 server 即可。这条回路的价值在于把 Grafana 自己也变成被监控对象：数据代理的分位耗时能区分「后端数据源慢」还是「前端慢」，dashboard 搜索与加载耗时能看出元数据规模是不是已经拖累体验，登录次数则是最粗的活跃度信号。但要注意方向是「推出去、再读回来」，所以一旦 Graphite 不可用，你既看不到业务图，也看不到 Grafana 自己的健康度——监控系统自己失明，是这套设计绕不开的边界。
 
-{{< figure src="/images/posts/grafana/028-grafana-3-1-0-released/03-self-metrics.svg" caption="Grafana 按配置的 interval 把自身指标推给 Graphite，再由 Internal Grafana Stats 这份 dashboard 读回来，形成「监控者监控自己」的闭环。" >}}
+![Grafana 按配置的 interval 把自身指标推给 Graphite，再由 Internal Grafana Stats 这份 dashboard 读回来，形成「监控者监控自己」的闭环。](/images/posts/grafana/028-grafana-3-1-0-released/03-self-metrics.svg)
 
 ### 破坏性变更
 

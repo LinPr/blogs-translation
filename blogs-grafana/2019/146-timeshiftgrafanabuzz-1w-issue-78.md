@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-Grafana v6.0 Beta1 本周发布，塞满了新功能！这是 Grafana 最大的一次更新之一，它引入了一种探索数据的新方式、对日志数据的支持，还包含大量其他改进。我们希望你去试试 v6.0 Beta1，并告诉我们你的想法。下面你能看到一部分亮点，完整更新请看 [Grafana v6 新特性文档](/docs/guides/whats-new-in-v6-0/?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)。
+Grafana v6.0 Beta1 本周发布，塞满了新功能！这是 Grafana 最大的一次更新之一，它引入了一种探索数据的新方式、对日志数据的支持，还包含大量其他改进。我们希望你去试试 v6.0 Beta1，并告诉我们你的想法。下面你能看到一部分亮点，完整更新请看 [Grafana v6 新特性文档](https://grafana.com/docs/guides/whats-new-in-v6-0/?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)。
 
 另外，距离 GrafanaCon LA 只剩 3 周！记得去 [GrafanaCon LA](https://grafanacon.org) 官网看看最新加入的演讲。现在注册还来得及，拿下门票来加入我们！我们安排了一些非常有意思的演讲和动手 workshop，还有很多好玩的在等着。
 
@@ -37,7 +37,7 @@ Grafana v6.0 Beta1 本周发布，塞满了新功能！这是 Grafana 最大的�
 - **Influxdb**：新增对时区（`tz`）子句的支持 #10322，感谢 @cykl
 - **Snapshot**：支持删除 public snapshot #14109
 - **Provisioning**：告警通知渠道（alert notifiers）支持 provisioning #10487，感谢 @pbakulev
-- **Explore**：一种全新的临时指标查询与探索方式。可以把视图从中间对半切开，同时对比指标与日志，还有更多。详见[这里](/docs/features/explore/?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)
+- **Explore**：一种全新的临时指标查询与探索方式。可以把视图从中间对半切开，同时对比指标与日志，还有更多。详见[这里](https://grafana.com/docs/features/explore/?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)
 
 完整变更列表请阅读 release notes，功能细节请看文档。
 
@@ -91,7 +91,7 @@ Grafana v6.0 Beta1 本周发布，塞满了新功能！这是 Grafana 最大的�
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_78&pg=timeshiftgrafanabuzz-1w-issue-78&plcmt=in-text)。
 
 ## 总结
 

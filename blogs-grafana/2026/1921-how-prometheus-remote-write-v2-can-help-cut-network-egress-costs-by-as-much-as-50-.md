@@ -17,7 +17,7 @@
 
 ## 导读
 
-早在 2021 年，Grafana Labs CTO Tom Wilkie（时任产品副总裁）就[在 PromCON 上演讲](/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=how-prometheus-remote-write-v2-can-help-cut-network-egress-costs-by-as-much-as-50&plcmt=in-text)，谈到 Prometheus 的 remote write 能力亟需改进。（全文分 1 个小节展开。）
+早在 2021 年，Grafana Labs CTO Tom Wilkie（时任产品副总裁）就[在 PromCON 上演讲](https://grafana.com/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=how-prometheus-remote-write-v2-can-help-cut-network-egress-costs-by-as-much-as-50&plcmt=in-text)，谈到 Prometheus 的 remote write 能力亟需改进。（全文分 1 个小节展开。）
 
 ---
 

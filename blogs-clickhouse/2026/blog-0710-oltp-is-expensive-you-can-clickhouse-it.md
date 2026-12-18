@@ -126,13 +126,13 @@ ClickHouse 没有针对高频 ACID 事务做优化，而这彻底改变了经济
 
 用两个数据库构建应用、保持数据同步、同时把系统复杂度控制住，是件有挑战的事。ClickHouse Cloud 就是为了让这件事变简单而构建的。
 
-{{< figure src="/images/posts/clickhouse/blog-0710-oltp-is-expensive-you-can-clickhouse-it/01-flow.svg" caption="冷热分层后的读写路径：活跃行仍在 Postgres 里承受 WAL 与 MVCC 的成本，沉淀下来的数据经 CDC 进入列存，按列压缩并按批建索引。" >}}
+![冷热分层后的读写路径：活跃行仍在 Postgres 里承受 WAL 与 MVCC 的成本，沉淀下来的数据经 CDC 进入列存，按列压缩并按批建索引。](/images/posts/clickhouse/blog-0710-oltp-is-expensive-you-can-clickhouse-it/01-flow.svg)
 
 ## ClickHouse Cloud 上的 Postgres + ClickHouse {#postgres_clickhouse_on_clickhouse_cloud}
 
 我们在 ClickHouse 的使命，是为分析负载和事务负载都提供一流的性价比。
 
-{{< figure src="/images/posts/clickhouse/blog-0710-oltp-is-expensive-you-can-clickhouse-it/02-layers.svg" caption="统一 OLTP+OLAP 栈的四层：Postgres 协议作为接入面不变，NVMe 的 Managed Postgres 承担事务，WalShadow 把 WAL 变更毫秒级送进列存，ClickHouse 承接分析。" >}}
+![统一 OLTP+OLAP 栈的四层：Postgres 协议作为接入面不变，NVMe 的 Managed Postgres 承担事务，WalShadow 把 WAL 变更毫秒级送进列存，ClickHouse 承接分析。](/images/posts/clickhouse/blog-0710-oltp-is-expensive-you-can-clickhouse-it/02-layers.svg)
 
 ClickHouse Cloud 上的统一 OLTP+OLAP 栈经过优化，以最大化 Postgres 与 ClickHouse 各自的强项，并提供无缝的集成体验：
 

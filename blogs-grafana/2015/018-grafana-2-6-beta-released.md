@@ -30,7 +30,7 @@
 
 ### Table Panel
 
-{{< figure src="/images/posts/grafana/018-grafana-2-6-beta-released/01-table-transform.svg" caption="Table Panel 的数据流：查询层只负责取数，To Table Transform 决定 series 落到行还是列、是否先聚合，最后 Table Panel 按定下的行列渲染；Column Styles 只影响格式，不改语义。" >}}
+![Table Panel 的数据流：查询层只负责取数，To Table Transform 决定 series 落到行还是列、是否先聚合，最后 Table Panel 按定下的行列渲染；Column Styles 只影响格式，不改语义。](/images/posts/grafana/018-grafana-2-6-beta-released/01-table-transform.svg)
 
 新 table panel 非常灵活，既支持 time series 的多种模式，也支持 table、annotation 与 raw JSON 数据。它还提供日期格式化、数值格式化以及着色选项。
 

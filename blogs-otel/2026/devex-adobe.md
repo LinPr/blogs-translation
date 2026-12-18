@@ -33,13 +33,13 @@ Adobe 的中央可观测性团队负责为公司整体提供可观测性基础�
 
 > Bogdan 说：“它正好满足我们想要的一切。”
 
-[OpenTelemetry Operator](/docs/platforms/kubernetes/operator/)、Collector 的组件模型，以及社区维护的 Helm Chart，共同构成了平台级可观测性方案的基石，使其能够规模化扩展，而无需每个服务团队都具备深入的 OpenTelemetry 专业知识。
+[OpenTelemetry Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/)、Collector 的组件模型，以及社区维护的 Helm Chart，共同构成了平台级可观测性方案的基石，使其能够规模化扩展，而无需每个服务团队都具备深入的 OpenTelemetry 专业知识。
 
 ## 架构：三层 Collector 管道
 
 Adobe 的 Collector 架构采用三层设计：一个面向用户的 Helm Chart（其中包含两个 Collector）、一个由中央托管、按信号类型分别部署 Collector 的命名空间，以及可观测性后端。
 
-![Adobe 架构图](adobe-architecture.png)
+![Adobe 架构图](https://opentelemetry.io/blog/2026/devex-adobe/adobe-architecture.png)
 
 > 💡 **译注**：这里提到的“信号（Signal）”是 OpenTelemetry 中的核心概念，指 traces（追踪）、metrics（指标）、logs（日志）、profiles（性能剖析）等遥测数据类型。按信号类型隔离部署 Collector 是一种常见做法，可避免一种信号的问题影响其他信号。
 

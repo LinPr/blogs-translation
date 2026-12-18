@@ -21,15 +21,15 @@
 
 ---
 
-> [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt) 已随 Grafana 9 的发布做了更新。想了解全新改进的告警体验，请看 [Grafana Alerting 文档](/docs/grafana/latest/alerting/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 以及这篇梳理最新告警更新的[博客文章](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)。
+> [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt) 已随 Grafana 9 的发布做了更新。想了解全新改进的告警体验，请看 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 以及这篇梳理最新告警更新的[博客文章](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)。
 
 告警是 Grafana 开源项目里收到功能与改进请求最多的部分。很长一段时间里，这部分的变化都很小，但我们一直在听社区的声音。到了 Grafana 8，我们在告警上的投入终于落地了。
 
-想进一步了解新的统一告警系统，可以在线观看我们的[《Grafana 统一告警入门》](/go/webinar/intro-to-unified-alerting-in-grafana/?pg=blog&plcmt=in-text)回放。
+想进一步了解新的统一告警系统，可以在线观看我们的[《Grafana 统一告警入门》](https://grafana.com/go/webinar/intro-to-unified-alerting-in-grafana/?pg=blog&plcmt=in-text)回放。
 
 ## 统一优先
 
-Grafana 8 的一大重心（[上周在 GrafanaCONline 上发布](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)），是打造一个真正统一的告警体验。我们想要的是在整个产品线里保持一致的东西，把 Grafana 面板告警和 Prometheus 风格的告警合到一起，不管你用的是哪个版本的 Grafana。**也就是说，无论你用的是 Grafana OSS、Grafana Cloud 还是 Grafana Enterprise，你看到的都是同一套告警系统，行为从一个产品到另一个产品完全一致。**
+Grafana 8 的一大重心（[上周在 GrafanaCONline 上发布](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)），是打造一个真正统一的告警体验。我们想要的是在整个产品线里保持一致的东西，把 Grafana 面板告警和 Prometheus 风格的告警合到一起，不管你用的是哪个版本的 Grafana。**也就是说，无论你用的是 Grafana OSS、Grafana Cloud 还是 Grafana Enterprise，你看到的都是同一套告警系统，行为从一个产品到另一个产品完全一致。**
 
 这话听起来可能理所当然、不值一提，但底下的告警引擎实际上经历了一次大改造。现在有一个公共 API 支撑着新的告警引擎，两种告警共享并复用同一个 API。这个改动之所以令人兴奋，是因为它为后续发展打好了地基，让我们能构建一大批以前不容易实现的新功能。所以可以期待未来还会有大量改进持续涌入告警这块！:)
 
@@ -41,11 +41,11 @@ Grafana 里为管理告警而存在多个页面的日子结束了。现在你只
 
 对 Grafana 告警的老用户来说，你会遇到一个功能强得多的界面。你现在可以在查看告警的同一个地方创建、编辑、管理告警规则——不用再在告警页面和 dashboard 页面之间来回跳。这也意味着告警不再只能挂在 Graph 面板上。
 
-对 [Grafana Enterprise](/products/enterprise/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 和 [Grafana Cloud](/products/cloud/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 的用户来说，新系统不仅带来了更多告警细节，还把它们包进了一个丰富得多的管理界面。这个更友好的界面，与大家在 Grafana 其余部分已经习惯的易用体验更为一致。以前很多交互严重偏向 YAML 式的文本框编辑器；现在统一告警体验会更好地引导你完成新建告警的流程，同时一路给出合理的默认值。
+对 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text) 的用户来说，新系统不仅带来了更多告警细节，还把它们包进了一个丰富得多的管理界面。这个更友好的界面，与大家在 Grafana 其余部分已经习惯的易用体验更为一致。以前很多交互严重偏向 YAML 式的文本框编辑器；现在统一告警体验会更好地引导你完成新建告警的流程，同时一路给出合理的默认值。
 
 ## 两全其美
 
-两套告警系统之间的区别，现在完全由「告警类型」这一个维度来表达：新建告警时选类型，查看告警规则时可以按类型筛选。在新系统下，[一旦启用该功能](/docs/grafana/latest/alerting/set-up/migrating-alerts/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)，两种类型的所有历史告警都会被迁移，并可以在统一界面里查看。
+两套告警系统之间的区别，现在完全由「告警类型」这一个维度来表达：新建告警时选类型，查看告警规则时可以按类型筛选。在新系统下，[一旦启用该功能](https://grafana.com/docs/grafana/latest/alerting/set-up/migrating-alerts/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)，两种类型的所有历史告警都会被迁移，并可以在统一界面里查看。
 
 在这之上，你可以期待以下增强：
 
@@ -59,7 +59,7 @@ Grafana 里为管理告警而存在多个页面的日子结束了。现在你只
 
 下图是统一告警从规则到通知的求值链路：
 
-{{< figure src="/images/posts/grafana/679-the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/01-alerting-flow.svg" caption="统一告警的求值链路：规则在创建时选定类型，经查询/表达式求值后展开成多个 alert instance，再按 label 匹配 notification policy 路由到 contact point 发出。" >}}
+![统一告警的求值链路：规则在创建时选定类型，经查询/表达式求值后展开成多个 alert instance，再按 label 匹配 notification policy 路由到 contact point 发出。](/images/posts/grafana/679-the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/01-alerting-flow.svg)
 
 > 💡 **译注**：把 notification channel 拆成 Contact Point + Notification Policy 是这次改动里最容易被低估的一处。旧的 channel 是「一个对象同时描述发到哪、以及在什么条件下发」，结果是每加一条告警就要复制一遍收件人配置，想调整收件人就得逐个改。拆开之后，Contact Point 是可复用的收件人定义，Notification Policy 是一棵树，按 label 匹配决定走哪个分支——这与 Prometheus Alertmanager 的 route 树是同一个模型。之所以要拆，是因为「一条规则产出多个实例」之后，不同的实例本来就应该发给不同的人（按 service、按 severity 的 label 分流），在一个扁平 channel 里表达不出来。代价是迁移时你必须先想清楚 label 约定，否则所有通知都会落到默认路由上。
 
@@ -67,7 +67,7 @@ Grafana 里为管理告警而存在多个页面的日子结束了。现在你只
 
 Grafana 8 的新告警目前处于 Feature Preview 模式。它上线即可试，但默认不启用。
 
-**对 Grafana OSS 用户**，[需要手动 opt-in](/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)、启用新告警系统才能使用。启用后会在 Grafana 启动前跑一次迁移，启动后就能看到新的告警界面。
+**对 Grafana OSS 用户**，[需要手动 opt-in](https://grafana.com/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=the-new-unified-alerting-system-for-grafana-everything-you-need-to-know&plcmt=in-text)、启用新告警系统才能使用。启用后会在 Grafana 启动前跑一次迁移，启动后就能看到新的告警界面。
 
 预计新告警系统会在接下来的某个小版本里成为默认体验。到那个版本，所有告警都会在启动时自动迁移到新引擎，这是默认行为。
 

@@ -197,7 +197,7 @@ EXPLAIN 输出的第 10 行显示，**by_time** projection（具体说是它的�
 
 接着从第 14 行开始，**by_town** projection 的主索引被应用。它把 by_time 先前选出的 7 个 granule 中的 2 个过滤掉。最终结果：引擎只需扫描 **5 个 granule**，位于基表 **5 个 part** 中的 **5 段数据范围**，因为这些 granule 才可能包含同时满足查询时间与城镇谓词的行。
 
-{{< figure src="/images/posts/clickhouse/blog-0783-projections-secondary-indices/01-flow.svg" caption="两级裁剪：by_time 主索引先把范围缩到 7 个 granule，by_town 主索引再排除其中 2 个，最终只回基表读 5 个 granule 的数据，而不是做 3,000 万行全表扫描。" >}}
+![两级裁剪：by_time 主索引先把范围缩到 7 个 granule，by_town 主索引再排除其中 2 个，最终只回基表读 5 个 granule 的数据，而不是做 3,000 万行全表扫描。](/images/posts/clickhouse/blog-0783-projections-secondary-indices/01-flow.svg)
 
 此外引入两个新 setting 来控制这个优化：
 

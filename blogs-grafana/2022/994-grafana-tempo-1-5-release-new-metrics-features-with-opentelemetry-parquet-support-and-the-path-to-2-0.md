@@ -21,12 +21,11 @@
 
 Tempo 1.5 的写入与查询两侧在 Parquet 上汇合：
 
-{{< figure src="/images/posts/grafana/994-grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0/01-parquet.svg"
-    caption="Tempo 1.5 的分层：trace 经 distributor 写入 ingester 与 WAL，由 compactor 压成 vParquet 列式块落到对象存储；查询侧由 query-frontend 切分作业、querier 并发扫描。" >}}
+![Tempo 1.5 的分层：trace 经 distributor 写入 ingester 与 WAL，由 compactor 压成 vParquet 列式块落到对象存储；查询侧由 query-frontend 切分作业、querier 并发扫描。](/images/posts/grafana/994-grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0/01-parquet.svg)
 
 [Grafana Tempo 1.5](https://github.com/grafana/tempo/releases/tag/v1.5.0) 已经发布，带来了一批新特性。其中我们尤其兴奋的是：这是第一个实验性支持全新 Parquet 列式存储的版本。
 
-继续往下读，可以快速了解 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 的所有新变化！如果你是个喜欢自虐的人，也可以去啃 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md#v150--2022-08-17) 里那些琐碎的细节。
+继续往下读，可以快速了解 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 的所有新变化！如果你是个喜欢自虐的人，也可以去啃 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md#v150--2022-08-17) 里那些琐碎的细节。
 
 ## Grafana Tempo 1.5 的新特性
 
@@ -85,7 +84,7 @@ usage_report:
 
 Grafana Tempo 1.5 中我要提醒大家注意的最后一个重要特性，是服务图指标里新增了队列和数据库。Tempo 使用 OpenTelemetry [语义约定](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/semantic_conventions/database.md)（[messaging 部分](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/semantic_conventions/messaging.md)）中定义的标准标签，来生成反映队列和数据库在你的服务图中扮演何种角色的指标。
 
-另外，既然聊到服务图，也请看看 Grafana 团队利用 Tempo 服务端指标做出的[最新成果](/docs/tempo/latest/metrics-generator/app-performance-mgmt/?pg=blog&plcmt=body-txt)。
+另外，既然聊到服务图，也请看看 Grafana 团队利用 Tempo 服务端指标做出的[最新成果](https://grafana.com/docs/tempo/latest/metrics-generator/app-performance-mgmt/?pg=blog&plcmt=body-txt)。
 
 ## 缺陷修复
 
@@ -102,7 +101,7 @@ Grafana Tempo 1.5 中我要提醒大家注意的最后一个重要特性，是�
 
 Grafana Tempo 1.5 包含若干破坏性变更。
 
-- [PR 1478](https://github.com/grafana/tempo/pull/1478) 为了把高级可视化功能做进 Grafana，我们决定修改 span 指标名以匹配 OTel 约定。这样无论你用的是 Grafana Tempo、Grafana Agent 还是 OTel Collector 来生成指标，加到 Grafana 里的功能都能正常工作。细节见 [span metrics 文档](/docs/tempo/latest/metrics-generator/span_metrics/?pg=grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0&plcmt=in-text)。
+- [PR 1478](https://github.com/grafana/tempo/pull/1478) 为了把高级可视化功能做进 Grafana，我们决定修改 span 指标名以匹配 OTel 约定。这样无论你用的是 Grafana Tempo、Grafana Agent 还是 OTel Collector 来生成指标，加到 Grafana 里的功能都能正常工作。细节见 [span metrics 文档](https://grafana.com/docs/tempo/latest/metrics-generator/span_metrics/?pg=grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0&plcmt=in-text)。
 
   `traces_spanmetrics_duration_seconds_{sum,count,bucket}`
 
@@ -124,9 +123,9 @@ Happy tracing!
 
 如果你对更多 Grafana Tempo 动态或搜索进展感兴趣，欢迎来 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0&plcmt=in-text) 的 #tempo 频道找我们，在[社区论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-1-5-release-new-metrics-features-with-opentelemetry-parquet-support-and-the-path-to-2-0&plcmt=in-text)提问，在 [Twitter](https://twitter.com/actually_chores) 上找我们，或者参加我们的[月度社区电话会](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时见！
 
-如果你想离「魔法发生的地方」更近一些，为什么不看看我们 Grafana Labs 的[开放职位](/about/careers/?pg=blog&plcmt=body-txt)？
+如果你想离「魔法发生的地方」更近一些，为什么不看看我们 Grafana Labs 的[开放职位](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)？
 
-*上手 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，我们的永久免费套餐现在包含 50GB traces、50GB logs 和 10K series 的 metrics。你可以[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=body-txt)。*
+*上手 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，我们的永久免费套餐现在包含 50GB traces、50GB logs 和 10K series 的 metrics。你可以[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=body-txt)。*
 
 ---
 

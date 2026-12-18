@@ -48,7 +48,7 @@ LinuxFest Northwest 擅长营造真正的社区感。一个难忘的例子是组
 准备好探索 VictoriaMetrics 如何增强你的监控体系了吗？
 
 - 看看 [VictoriaMetrics GitHub 仓库](https://github.com/VictoriaMetrics/VictoriaMetrics)。
-- 了解我们的托管服务 [VictoriaMetrics Cloud](/products/cloud/)。
+- 了解我们的托管服务 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)。
 - 加入我们的[社区 Slack 频道](https://inviter.co/victoriametrics)参与讨论。
 - 深入阅读[文档](https://docs.victoriametrics.com/)
 
@@ -82,8 +82,8 @@ LinuxFest Northwest 擅长营造真正的社区感。一个难忘的例子是组
 
 > 💡 **译注**：文中的 high cardinality（高基数）指标签组合数量极多，例如把 `user_id`、`request_id`、`pod_name` 这类高变基标签做成标签，导致 time series 数量爆炸。这是 Prometheus 生态里最常见的内存与性能瓶颈来源之一，也是 VictoriaMetrics 常被选作替代方案的关键原因——它针对高基数场景做了专门的存储与索引优化。文中「cost-effective alternatives to existing tools or managed services」指的正是这类替换需求。
 
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [Events](/blog/tags/events/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [Events](https://victoriametrics.com/blog/tags/events/)
 
 ---
 

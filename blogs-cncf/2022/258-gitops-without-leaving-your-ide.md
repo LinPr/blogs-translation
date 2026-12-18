@@ -45,8 +45,7 @@
 
 下图是这个扩展替你省掉的那几个来回：
 
-{{< figure src="/images/posts/cncf/258-gitops-without-leaving-your-ide/01-ide-loop.svg"
-    caption="VS Code 扩展把编辑、提交、apply 与观察收进同一屏：当前实现是通过 shell out 调用 flux CLI 与 kubectl，再把集群侧的状态与日志回读到编辑器里。" >}}
+![VS Code 扩展把编辑、提交、apply 与观察收进同一屏：当前实现是通过 shell out 调用 flux CLI 与 kubectl，再把集群侧的状态与日志回读到编辑器里。](/images/posts/cncf/258-gitops-without-leaving-your-ide/01-ide-loop.svg)
 
 扩展的设计目标是让你随时能拿到当下的任务与事件。想把 manifest 变成 `Kustomization` 或 `Source`？在 YAML 文件上右键即可。查看仓库、集群、Source、Kustomization 等——一眼就能看到。打开 GitOps Output 面板可以看 CLI 命令轨迹用于诊断，还有集群与组件版本、Flux 控制器日志，以及你排障可能需要的一切。点一下就能启用/禁用集群上的 GitOps 操作。可以按需 reconcile Source 与工作负载，还有更多功能——并且附带了最常用文档的链接。
 

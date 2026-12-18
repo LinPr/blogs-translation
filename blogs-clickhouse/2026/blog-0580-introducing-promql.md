@@ -141,7 +141,7 @@ exporters:
 
 查询 Prometheus server 有很多方式，各有优劣。这里是你能用的全部方式：
 
-{{< figure src="/images/posts/clickhouse/blog-0580-introducing-promql/01-flow.svg" caption="四条查询入口收敛到同一个实现：Grafana / Prometheus 兼容 HTTP API、remote-read、clickhouse-client 的 promql 方言、以及 SQL 表函数，最终都由服务器内的同一个 PromQL 求值器处理，所以入口不同不改变查询含义。" >}}
+![四条查询入口收敛到同一个实现：Grafana / Prometheus 兼容 HTTP API、remote-read、clickhouse-client 的 promql 方言、以及 SQL 表函数，最终都由服务器内的同一个 PromQL 求值器处理，所以入口不同不改变查询含义。](/images/posts/clickhouse/blog-0580-introducing-promql/01-flow.svg)
 
 ### 通过 Grafana
 

@@ -37,7 +37,7 @@ OpenTelemetry Weaver 是一个开源 CLI 和自动化平台，用于管理、验
 
 > 💡 **译注**：语义约定（SemConv）是 OpenTelemetry 维护的一套统一命名规范，用于让不同语言、不同工具产生的遥测数据具有一致的字段名、单位和语义，从而实现跨工具互操作。
 
-[OpenTelemetry Semantic Convention](/docs/specs/semconv/) 是一个庞大的开放目录，包含 900+ 个属性和信号，覆盖 70 多个领域，由 9 个特别兴趣小组（SIG）维护。这个开放目录确保了：
+[OpenTelemetry Semantic Convention](https://opentelemetry.io/docs/specs/semconv/) 是一个庞大的开放目录，包含 900+ 个属性和信号，覆盖 70 多个领域，由 9 个特别兴趣小组（SIG）维护。这个开放目录确保了：
 
 - **一致性**：一个名字，一处含义。
 - **互操作性**：工具、团队和厂商之间能够相互理解。
@@ -134,7 +134,7 @@ weaver registry live-check --registry registry-path
 
 此命令会针对注册表生成一份应用所发出信号的合规报告。
 
-![实时检查报告](live-check.png)
+![实时检查报告](<https://opentelemetry.io/blog/2025/otel-weaver/live-check.png)
 
 Weaver `live-check` 不仅可用于校验应用对语义约定的合规性，还能直接在你的 CI/CD 工作流中应用到所链接的所有库上！除了基础模型合规性之外，自定义 Rego 策略还能实现组织特定的不变量与最佳实践检查。每个属性和信号在收到时都会经过策略引擎。例如，你可以为某个指标的取值范围定义策略，或要求某个属性的字符串值匹配某个正则。策略独立于语义约定注册表，因此可以按需为应用或库定义检查。
 
@@ -233,7 +233,7 @@ groups:
 
 - **试用 Weaver**：
   [OpenTelemetry Weaver GitHub](https://github.com/open-telemetry/weaver)
-- **了解更多**：[OTel Semantic Conventions](/docs/specs/semconv/)
+- **了解更多**：[OTel Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/)
 - **加入交流**：CNCF Slack：
   - [#otel-semantic-conventions](https://cloud-native.slack.com/archives/C041APFBYQP)
   - [#otel-weaver](https://cloud-native.slack.com/archives/C0697EXNTL3)

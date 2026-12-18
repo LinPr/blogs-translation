@@ -21,7 +21,7 @@
 
 ---
 
-在 Grafana Labs，我们是 [Prometheus 的坚定支持者](/oss/prometheus/?pg=blog&plcmt=body-txt)。作为 Prometheus Java client library 的维护者，我非常感谢这份支持，因为它帮助我们在 Prometheus 社区推动创新。特别是在这个版本中，我们用 Java 实现了速度极快的 Prometheus native histogram，并保持该库与 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 等新兴开放标准的互操作性。
+在 Grafana Labs，我们是 [Prometheus 的坚定支持者](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)。作为 Prometheus Java client library 的维护者，我非常感谢这份支持，因为它帮助我们在 Prometheus 社区推动创新。特别是在这个版本中，我们用 Java 实现了速度极快的 Prometheus native histogram，并保持该库与 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 等新兴开放标准的互操作性。
 
 本文概述 Prometheus Java client 1.0.0 版本及其最重要的特性。如果你想了解更多关于该 client 的现状、迁移路径与未来计划，欢迎参加我 9 月 29 日（周五）当地时间 10:15（UTC 8:15）的 PromCon 演讲。如果无法到场，也可以在 [promcon.io](https://promcon.io) 观看直播。
 
@@ -91,7 +91,7 @@ Prometheus Java client 1.0.0 允许标签名中出现点号，因此你可以用
 Prometheus Java client 在内部实现了若干特性，使与 OpenTelemetry tracing 的集成变得无缝：
 
 - **一致的 [service.name](http://service.name) 与 [service.instance.id](http://service.instance.id)。**OpenTelemetry 使用 `service.name` 与 `service.instance.id` 这两个属性来唯一标识遥测数据来自哪个服务。Prometheus Java client 会自动检测是否挂载了 OpenTelemetry Java agent，并使用与 OpenTelemetry agent 相同的 `service.name` 与 `service.instance.id`。这样，Prometheus Java client 产生的指标与 OpenTelemetry agent 产生的 trace 将共享同一批标识符，你的监控后端就能看出这些信号来自同一个服务。
-- **自动的 exemplar 支持。**Exemplar 是 Prometheus 数据模型的一项特性，允许你把示例 trace 的链接附加到指标数据上。[在 Grafana 中](/docs/grafana/latest/fundamentals/exemplars/?pg=introducing-the-prometheus-java-client-1-0-0&plcmt=in-text)，exemplar 常被可视化为绿色小点。点击 exemplar 即可跳转到相应 trace。Prometheus Java client 会自动检测是否存在 OpenTelemetry tracing，并在有 trace context 时自动创建 exemplar。
+- **自动的 exemplar 支持。**Exemplar 是 Prometheus 数据模型的一项特性，允许你把示例 trace 的链接附加到指标数据上。[在 Grafana 中](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=introducing-the-prometheus-java-client-1-0-0&plcmt=in-text)，exemplar 常被可视化为绿色小点。点击 exemplar 即可跳转到相应 trace。Prometheus Java client 会自动检测是否存在 OpenTelemetry tracing，并在有 trace context 时自动创建 exemplar。
 - **支持 trace 采样。**此前的 Prometheus Java client 版本已支持 exemplar。但有个问题：许多用户并不保留所有 trace 数据，而是施加采样策略以减少 trace 量。结果 exemplar 常常指向已不存在的 trace。新的 Prometheus Java client 1.0.0 修复了这一点：它为用作 exemplar 的 span 标注属性 `exemplar="true"`。OpenTelemetry collector 中的采样策略可以配置为对所有带该属性的 trace 采样。这样就不会再出现指向已失效 trace 的坏链。端到端示例见 [example-exemplars-tail-sampling](https://github.com/prometheus/client_java/tree/1.0.x/examples/example-exemplars-tail-sampling)。
 
 # 为高性能应用优化
@@ -134,7 +134,7 @@ Java client 项目的 [benchmarks/](https://github.com/prometheus/client_java/tr
 
 ## Prometheus + Grafana
 
-在 Grafana Labs，我们持续支持 Prometheus，提供基于语义约定构建的、不断扩充的看板集合，例如 [JVM overview 社区看板](/grafana/dashboards/18812-jvm-overview-opentelemetry/?pg=blog&plcmt=body-txt)。如果指标符合 OpenTelemetry 语义约定，这些看板开箱即用，显著减少用 Grafana 搭建监控的工作量。此外，Grafana Cloud 推出了目前处于公开预览的 [Application Observability](/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt) 方案，为 JVM 运行时指标等语义约定提供集成支持。
+在 Grafana Labs，我们持续支持 Prometheus，提供基于语义约定构建的、不断扩充的看板集合，例如 [JVM overview 社区看板](https://grafana.com/grafana/dashboards/18812-jvm-overview-opentelemetry/?pg=blog&plcmt=body-txt)。如果指标符合 OpenTelemetry 语义约定，这些看板开箱即用，显著减少用 Grafana 搭建监控的工作量。此外，Grafana Cloud 推出了目前处于公开预览的 [Application Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt) 方案，为 JVM 运行时指标等语义约定提供集成支持。
 
 下图示意 1.0.0 的三种指标出口：
 
@@ -158,7 +158,7 @@ Java client 项目的 [benchmarks/](https://github.com/prometheus/client_java/tr
 
 > 💡 **译注**：native histogram（原生直方图）与 classic histogram 的核心差别在于分桶方式：classic 用有限个 `le` 桶加 `+Inf`，桶边界写死；native 用**指数级自动分桶**，在抓取时按数据分布动态调整，桶数量随精度可伸缩。这带来两点变化：一是无需事先猜 bucket 该设多少，二是 PromQL 里原有的 `histogram_quantile()` 不再适用，需改用 `histogram_quantile()` 的 native 版本或 `histogram_count()`／`histogram_sum()` 等函数。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐以及针对各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐以及针对各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

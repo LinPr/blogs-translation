@@ -22,11 +22,11 @@ remote write 是 Prometheus 生态里最成功也最被低估的接口：它让�
 
 在上个月的 PromCon 上，Grafana Labs 产品副总裁 Tom Wilkie 讲述了 Prometheus remote write 的起源与用途，并预告了路线图上令人兴奋的进展。「我们讲了我们为标准化 remote write 所做的努力：把它的工作方式以及为什么这么设计写成文档，然后去测试各种实现，」Wilkie 说。「在接下来的一两个 Prometheus 版本里，我们会改进通过 remote write 发送 metadata 的方式，并开始发送 exemplars。」他在演讲中提到的其它未来增强还包括：让 remote write 具备原子性、改进对 429 的处理、以及降低带宽占用。下面是 Wilkie 演讲的编辑版本，你也可以在这里观看完整视频：
 
-{{< figure src="/images/posts/grafana/666-the-future-of-prometheus-remote-write/01-remote-write-path.svg" caption="remote write 的三段链路，以及五项改进各自落在哪一段：metadata 与对应指标同批写入 WAL、批次保持原子并用符号表省带宽、端点上要能接收 exemplar 并暴露与 Prometheus 一致的 API。" >}}
+![remote write 的三段链路，以及五项改进各自落在哪一段：metadata 与对应指标同批写入 WAL、批次保持原子并用符号表省带宽、端点上要能接收 exemplar 并暴露与 Prometheus 一致的 API。](/images/posts/grafana/666-the-future-of-prometheus-remote-write/01-remote-write-path.svg)
 
 ## 什么是 remote write，它是怎么开始的？
 
-remote write 的故事和 Wilkie 与 [Prometheus](/oss/prometheus/?pg=the-future-of-prometheus-remote-write&plcmt=in-text) 的渊源是同一段故事。五年前他给 Prometheus 提的第一个 PR，就是把 remote write 系统从 gRPC 换成 Protobuf + HTTP。当时要让 gRPC 穿过 Elastic Load Balancer 很困难，而 Wilkie 想用 Prometheus remote write 把数据送到 [Cortex](/oss/cortex?pg=the-future-of-prometheus-remote-write&plcmt=in-text)——那个他为扩展 Prometheus 而参与创立的开源项目。一句话概括，这就是 Prometheus remote write 的用途：把数据送到别的系统。
+remote write 的故事和 Wilkie 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=the-future-of-prometheus-remote-write&plcmt=in-text) 的渊源是同一段故事。五年前他给 Prometheus 提的第一个 PR，就是把 remote write 系统从 gRPC 换成 Protobuf + HTTP。当时要让 gRPC 穿过 Elastic Load Balancer 很困难，而 Wilkie 想用 Prometheus remote write 把数据送到 [Cortex](https://grafana.com/oss/cortex?pg=the-future-of-prometheus-remote-write&plcmt=in-text)——那个他为扩展 Prometheus 而参与创立的开源项目。一句话概括，这就是 Prometheus remote write 的用途：把数据送到别的系统。
 
 > 💡 **译注**：把 gRPC 换成 Protobuf over HTTP 不是审美选择，而是部署现实的选择。gRPC 走 HTTP/2 长连接，早期 ELB 这类四层负载均衡不理解它，连接会被当成异常流量掐掉；而 HTTP/1.1 的 POST 在任何代理、任何防火墙后面都能过。remote write 之所以能成为事实标准，很大程度上要归功于这个「无聊」的决定——它让任何一个能发 HTTP 请求的程序都能当发送端。
 
@@ -56,7 +56,7 @@ Federation 允许一个 Prometheus 从其它 Prometheus 服务器抓取指标。
 
 ## 标准化与互操作性
 
-现在有大量项目在抓取 Prometheus 指标并用 remote write 发往别处，其中包括 Prometheus 自己、[Grafana Agent](/docs/grafana-cloud/agent/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)（用同一份代码裁出来的精简版 Prometheus）、vmagent、Influx 的 Telegraf 以及 OpenTelemetry Collector。多家厂商的采用导致实现上出现了一些差异。「我们要确保这个生态是可互操作的，」Wilkie 说，「这样所有组件的所有用户都能获得尽可能好的体验。」
+现在有大量项目在抓取 Prometheus 指标并用 remote write 发往别处，其中包括 Prometheus 自己、[Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)（用同一份代码裁出来的精简版 Prometheus）、vmagent、Influx 的 Telegraf 以及 OpenTelemetry Collector。多家厂商的采用导致实现上出现了一些差异。「我们要确保这个生态是可互操作的，」Wilkie 说，「这样所有组件的所有用户都能获得尽可能好的体验。」
 
 第一步是写一份[定义 Prometheus remote write 是什么、以及「兼容」意味着什么的文档](https://docs.google.com/document/d/1LPhVRSFkGNSuU1fBd81ulhsCPR4hkSZyyBj1SZ8fWOM/edit#heading=h.n0d0vphea3fe)。「我们还想解释我们为什么这么做，」Wilkie 说。「并且思考如何让这个协议面向未来，以便在我们引入 v2 时能够向后兼容。」
 
@@ -109,7 +109,7 @@ remote write 系统在设计上追求简单与无状态。协议里消息之间�
 
 > 💡 **译注**：符号表的思路是把「每批次都重发 label 字符串」换成「首次发送时建表、后续只发索引」，本质上是把无状态协议往有状态方向挪一小步。这也解释了为什么它必须排在原子性和批处理之后：只有先让批次边界稳定、可预期，接收端才有把握维护一张与发送端对齐的符号表。
 
-*想进一步了解 Prometheus 与 Cortex 的最新进展？不要错过 6 月 9 日的 GrafanaCONline 专场「**[The pace of Prometheus and Cortex innovation](/go/grafanaconline/2021/prometheus-cortex/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)**」。[在这里注册](/about/events/grafanacon/2021/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)，免费参加全部场次！*
+*想进一步了解 Prometheus 与 Cortex 的最新进展？不要错过 6 月 9 日的 GrafanaCONline 专场「**[The pace of Prometheus and Cortex innovation](https://grafana.com/go/grafanaconline/2021/prometheus-cortex/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)**」。[在这里注册](https://grafana.com/about/events/grafanacon/2021/?pg=the-future-of-prometheus-remote-write&plcmt=in-text)，免费参加全部场次！*
 
 ---
 

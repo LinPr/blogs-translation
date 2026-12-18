@@ -38,11 +38,9 @@ kubelet 会根据 Pod 中是否存在 init 容器，来设置 Pod status 字段�
 
 相对于上面两种情况，`PodHasNetwork` 状况能提供更准确的数据：它标出 Pod 运行时 sandbox 已被初始化且网络已配置完成，因而 kubelet 可以继续在 Pod 中启动用户配置的容器（包括 init 容器）的那个时间点。
 
-{{< figure src="/images/posts/kubernetes/456-pod-has-network-condition/01-pod-startup.svg"
-    caption="Pod 启动链路上 PodHasNetwork 的位置：它标记的是 sandbox 与网络就绪的分界点，此前 kubelet 不会发起镜像拉取。" >}}
+![Pod 启动链路上 PodHasNetwork 的位置：它标记的是 sandbox 与网络就绪的分界点，此前 kubelet 不会发起镜像拉取。](/images/posts/kubernetes/456-pod-has-network-condition/01-pod-startup.svg)
 
-{{< figure src="/images/posts/kubernetes/456-pod-has-network-condition/02-initialized-vs-podhasnetwork.svg"
-    caption="两个状况的语义差异：Initialized 受用户配置的 init 容器影响，PodHasNetwork 只反映基础设施层面的 sandbox 与网络状态。" >}}
+![两个状况的语义差异：Initialized 受用户配置的 init 容器影响，PodHasNetwork 只反映基础设施层面的 sandbox 与网络状态。](/images/posts/kubernetes/456-pod-has-network-condition/02-initialized-vs-podhasnetwork.svg)
 
 ### 特殊情况
 
@@ -92,7 +90,7 @@ Kubernetes 团队计划根据反馈与采纳情况，把 `PodHasNetwork` 状况�
 
 ### 我该如何进一步了解？
 
-请查阅 `PodHasNetwork` 状况的[文档](/docs/concepts/workloads/pods/pod-lifecycle/)，了解它的更多信息以及它与其他 Pod 状况之间的关系。
+请查阅 `PodHasNetwork` 状况的[文档](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)，了解它的更多信息以及它与其他 Pod 状况之间的关系。
 
 ### 如何参与？
 

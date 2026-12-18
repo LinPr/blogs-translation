@@ -251,7 +251,7 @@ ClickHouse 同时从多个[data part](https://clickhouse.com/docs/parts)区间�
 
 **③ 合并局部状态**
 
-所有流的局部状态合并成最终结果。这个合并步骤一般**在多个合并线程上并行执行**。不过也有一些特化的 GROUP BY 变体并非总是如此；[我们在持续扩展这些实现，让合并也能完全并行](/blog/clickhouse-release-25-11#parallel-merge-for-small-group-by)。
+所有流的局部状态合并成最终结果。这个合并步骤一般**在多个合并线程上并行执行**。不过也有一些特化的 GROUP BY 变体并非总是如此；[我们在持续扩展这些实现，让合并也能完全并行](https://clickhouse.com/blog/clickhouse-release-25-11#parallel-merge-for-small-group-by)。
 
 *（另外，如果查询计算**多个聚合**，比如 COUNT、SUM、MAX，每个聚合各自维护自己的局部状态，它们的**合并彼此并行**。）*
 
@@ -656,7 +656,7 @@ rows_to_read / parallel_replicas_min_number_of_rows_per_replica
 
 底层细节到这里够了。该拉高视角，看看 GROUP BY 在我们的云这个大背景下是如何演进的。
 
-{{< figure src="/images/posts/clickhouse/blog-0299-clickhouse-parallel-replicas/01-flow.svg" caption="parallel replicas 下的 GROUP BY：coordinator 按 granule 把扫描范围切给各副本，每条流水线流只产出可合并的局部聚合状态，最终由 coordinator 合并、排序并应用 LIMIT。" >}}
+![parallel replicas 下的 GROUP BY：coordinator 按 granule 把扫描范围切给各副本，每条流水线流只产出可合并的局部聚合状态，最终由 coordinator 合并、排序并应用 LIMIT。](/images/posts/clickhouse/blog-0299-clickhouse-parallel-replicas/01-flow.svg)
 
 ## 云规模的 GROUP BY
 

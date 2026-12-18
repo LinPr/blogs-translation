@@ -21,9 +21,9 @@
 
 ---
 
-这次的头条功能毫无疑问是结构运算符（structural operators）。自从写下 [TraceQL](/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)——Tempo 用于分布式追踪的查询语言——的最初几个版本以来，我对这个功能的期待超过其他任何功能。结构运算符让用户可以非常清晰、简洁地搜索 trace 中的复杂结构条件。这是一项强大的能力，也是开源分布式追踪世界里独一份的提供。合并这些运算符之后的**三天内**，我们就已经用它调试生产问题了；一周之后，我已经无法想象没有它的分布式追踪是什么样子。详情见下文！
+这次的头条功能毫无疑问是结构运算符（structural operators）。自从写下 [TraceQL](https://grafana.com/blog/2023/02/07/get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)——Tempo 用于分布式追踪的查询语言——的最初几个版本以来，我对这个功能的期待超过其他任何功能。结构运算符让用户可以非常清晰、简洁地搜索 trace 中的复杂结构条件。这是一项强大的能力，也是开源分布式追踪世界里独一份的提供。合并这些运算符之后的**三天内**，我们就已经用它调试生产问题了；一周之后，我已经无法想象没有它的分布式追踪是什么样子。详情见下文！
 
-同时，继续往下读，你可以快速了解 Tempo 的最新更新。如果你想要更深入的内容，别犹豫，直接跳进 [changelog](https://github.com/grafana/tempo/releases) 或我们的 [Grafana Tempo 2.2 发布说明](/docs/tempo/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt)。
+同时，继续往下读，你可以快速了解 Tempo 的最新更新。如果你想要更深入的内容，别犹豫，直接跳进 [changelog](https://github.com/grafana/tempo/releases) 或我们的 [Grafana Tempo 2.2 发布说明](https://grafana.com/docs/tempo/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt)。
 
 ## 新的 TraceQL 特性与更新
 
@@ -140,25 +140,25 @@ by 运算符允许你把一个 spanset 「按」某个字段切分，供下游 p
 
 为节省篇幅，我就简要[提一下](https://github.com/grafana/tempo/pull/2677)[本次发布中的](https://github.com/grafana/tempo/pull/2484)[全部](https://github.com/grafana/tempo/pull/2676)[性能](https://github.com/grafana/tempo/pull/2165)[改进](https://github.com/grafana/tempo/pull/2530)。好了，就这样。
 
-那这个[实验性 metrics endpoint](/docs/grafana-cloud/data-configuration/traces/metrics-summary-api/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)如何——它让你从追踪数据里动态生成指标？
+那这个[实验性 metrics endpoint](https://grafana.com/docs/grafana-cloud/data-configuration/traces/metrics-summary-api/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)如何——它让你从追踪数据里动态生成指标？
 
 或者 TraceQL 的结果流式返回（results streaming）？
 
-还有，我们新增了 [ipv6 支持](https://github.com/grafana/tempo/pull/1555)、一个用于[配置 limits](https://github.com/grafana/tempo/pull/2543) 的新 API、[metrics generator 中的 span 过滤](https://github.com/grafana/tempo/pull/2274)，以及更多！去翻 [发布说明](/docs/tempo/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt)看全部细节吧。
+还有，我们新增了 [ipv6 支持](https://github.com/grafana/tempo/pull/1555)、一个用于[配置 limits](https://github.com/grafana/tempo/pull/2543) 的新 API、[metrics generator 中的 span 过滤](https://github.com/grafana/tempo/pull/2274)，以及更多！去翻 [发布说明](https://grafana.com/docs/tempo/latest/release-notes/v2-2/?pg=blog&plcmt=body-txt)看全部细节吧。
 
 ## Grafana Tempo 接下来做什么？
 
 Tempo 目前是全速运转。未来是光明的，而且必然包含更多 TraceQL 特性。最重要的是，我们想支持一些目前还无法查询的字段，比如 events、links、kvmaps 与 lists。
 
-接下来，我们得想清楚指标这块该怎么做。如上所述，Tempo 2.2 有一个[实验性的动态指标 API](/docs/grafana-cloud/data-configuration/traces/metrics-summary-api/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)。我们想先从 trace 里感受一下动态指标的味道，而暂不承诺一个固定 API。在接下来几个月里，我们打算退一步，真正把「我们到底想从 trace 的动态指标里得到什么」想透。如果你有兴趣参与讨论，欢迎加入 [Tempo 社区会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)！
+接下来，我们得想清楚指标这块该怎么做。如上所述，Tempo 2.2 有一个[实验性的动态指标 API](https://grafana.com/docs/grafana-cloud/data-configuration/traces/metrics-summary-api/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)。我们想先从 trace 里感受一下动态指标的味道，而暂不承诺一个固定 API。在接下来几个月里，我们打算退一步，真正把「我们到底想从 trace 的动态指标里得到什么」想透。如果你有兴趣参与讨论，欢迎加入 [Tempo 社区会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)！
 
 最后，性能永远是第一优先。我们即将对 Parquet schema 做一次改版，让运维者对列有更多控制权，从而让查询拉取的数据量显著减少。请期待 Tempo 2.3 的好消息！
 
 如果你有兴趣了解更多 Grafana Tempo 新闻或搜索进展，请在 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text) 的 #tempo 频道找我们，在[我们的社区论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)提问，在 [Twitter](https://twitter.com/actually_chores) 上找我们，或者参加我们[每月的 Tempo 社区会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时候见！
 
-如果你想更靠近「魔法发生的地方」，何不看看 Grafana Labs 的[开放职位](/about/careers/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)？
+如果你想更靠近「魔法发生的地方」，何不看看 Grafana Labs 的[开放职位](https://grafana.com/about/careers/?pg=grafana-tempo-2-2-release-traceql-structural-operators-are-here&plcmt=in-text)？
 
-*上手* *[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text)* *最简单的方式是用* *[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)**, 我们的永久免费层级现在包含 50GB 追踪、50GB 日志与 10K 序列指标。你可以* *[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)**！*
+*上手* *[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)* *最简单的方式是用* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)**, 我们的永久免费层级现在包含 50GB 追踪、50GB 日志与 10K 序列指标。你可以* *[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)**！*
 
 ---
 

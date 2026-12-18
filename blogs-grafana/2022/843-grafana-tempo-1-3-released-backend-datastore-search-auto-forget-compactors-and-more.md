@@ -21,23 +21,23 @@ Grafana Tempo 1.3 是一次偏「补短板」的发布：终于能在后端对�
 
 ---
 
-[Grafana Tempo 1.3](/docs/tempo/latest/release-notes/v1-3/?pg=blog&plcmt=body-txt) 已经发布！我们很自豪地加上了搜索后端数据存储的能力。这个特性很快也会出现在 [Grafana Cloud Traces](/products/cloud/features/?pg=blog&plcmt=body-txt) 中。
+[Grafana Tempo 1.3](https://grafana.com/docs/tempo/latest/release-notes/v1-3/?pg=blog&plcmt=body-txt) 已经发布！我们很自豪地加上了搜索后端数据存储的能力。这个特性很快也会出现在 [Grafana Cloud Traces](https://grafana.com/products/cloud/features/?pg=blog&plcmt=body-txt) 中。
 
 如果你想深挖细节，可以随时查看 [v1.3 changelog](https://github.com/grafana/tempo/releases/tag/v1.3.0)。如果那太厚重，本文会覆盖其中的重头戏。
 
-你也可以在最近的网络研讨会「[Distributed tracing in Grafana: From Tempo OSS to Enterprise](/go/webinar/distributed-tracing-with-grafana/?pg=blog&plcmt=body-txt)」里看到 Tempo 1.3 的实机演示，现已可点播观看。
+你也可以在最近的网络研讨会「[Distributed tracing in Grafana: From Tempo OSS to Enterprise](https://grafana.com/go/webinar/distributed-tracing-with-grafana/?pg=blog&plcmt=body-txt)」里看到 Tempo 1.3 的实机演示，现已可点播观看。
 
 ## Grafana Tempo 1.3 的新特性
 
 ### 后端数据存储搜索
 
-后端数据存储搜索在 Tempo 1.3 中已经可用！配置方式参见与 Grafana 集成的[文档](/docs/tempo/latest/getting-started/tempo-in-grafana/?pg=grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more&plcmt=in-text#tempo-search/)。Grafana UI 与搜索近期 trace 时完全一致。
+后端数据存储搜索在 Tempo 1.3 中已经可用！配置方式参见与 Grafana 集成的[文档](https://grafana.com/docs/tempo/latest/getting-started/tempo-in-grafana/?pg=grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more&plcmt=in-text#tempo-search/)。Grafana UI 与搜索近期 trace 时完全一致。
 
 ![Tempo 1.3 的搜索界面：在 Grafana 里直接对后端存储中的 trace 做标签搜索](https://a-us.storyblok.com/f/1022730/6b058af9a7/grafana-tempo-explore.png)
 
-在我们内部的 Tempo 集群里，目前摄入量约为 180MB/s。不幸的是，我们的搜索体验更像是批处理作业：只查几个参数，有时就要花 10–20 秒，这并不理想。我们决心把这个耗时降低一个数量级，让搜索像你在 [Loki](/oss/loki/?pg=blog&plcmt=body-txt) 这类项目里习惯的那样干脆利落。我们的约束来自后端格式。（期待后续 Tempo 版本带来改进！）
+在我们内部的 Tempo 集群里，目前摄入量约为 180MB/s。不幸的是，我们的搜索体验更像是批处理作业：只查几个参数，有时就要花 10–20 秒，这并不理想。我们决心把这个耗时降低一个数量级，让搜索像你在 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 这类项目里习惯的那样干脆利落。我们的约束来自后端格式。（期待后续 Tempo 版本带来改进！）
 
-在内部，我们使用 serverless 技术，每次查询都会拉起成千上万个作业，由它们打开你的 block，逐条翻检下面的 trace 数据。如何在你的安装中为 Tempo 配置 [serverless 环境](/docs/tempo/latest/operations/backend_search/?pg=blog&plcmt=body-txt)，请参见文档。在内部，我们确实会同时用到上千个 serverless 实例：
+在内部，我们使用 serverless 技术，每次查询都会拉起成千上万个作业，由它们打开你的 block，逐条翻检下面的 trace 数据。如何在你的安装中为 Tempo 配置 [serverless 环境](https://grafana.com/docs/tempo/latest/operations/backend_search/?pg=blog&plcmt=body-txt)，请参见文档。在内部，我们确实会同时用到上千个 serverless 实例：
 
 ![搜索期间 serverless 实例数量的曲线](https://a-us.storyblok.com/f/1022730/c44862ec3e/grafana-tempo-serverless-instances.png)
 
@@ -45,8 +45,7 @@ Grafana Tempo 1.3 是一次偏「补短板」的发布：终于能在后端对�
 
 下图示意一次搜索的扇出结构：
 
-{{< figure src="/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/01-backend-search.svg"
-    caption="query-frontend 把查询切成分片，每个 serverless 作业只负责打开并扫描属于自己的 block，结果再回到前端归并，因此作业数量随 block 数增长。" >}}
+![query-frontend 把查询切成分片，每个 serverless 作业只负责打开并扫描属于自己的 block，结果再回到前端归并，因此作业数量随 block 数增长。](/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/01-backend-search.svg)
 
 注意 serverless 并不是后端数据存储搜索的必需品；如果你的负载较小，查询本身可能就足以高效地完成任务。
 
@@ -66,8 +65,7 @@ compactor:
 
 这项改动应该能减轻那些受此问题困扰的用户的运维负担。
 
-{{< figure src="/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/02-ring-forget.svg"
-    caption="compactor 靠心跳维持自己在环中的成员资格；连续两次超时即被摘除，等价于默认两分钟没有心跳就判死。" >}}
+![compactor 靠心跳维持自己在环中的成员资格；连续两次超时即被摘除，等价于默认两分钟没有心跳就判死。](/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/02-ring-forget.svg)
 
 > 💡 **译注**：为什么用「心跳超时」而不是「优雅退出时主动离开」？因为后者依赖进程在退出前把 leave 消息送达环，而 OOM、被 kill、网络分区、消息丢失都会让这一步落空，环里于是留下一个永远不会再干活的成员。用两次心跳超时判死是把决定权交给仍然活着的成员，属于典型的故障检测兜底——代价是摘除会慢一个超时周期（默认两分钟），这期间分给死成员的任务仍需靠重试兜住。
 
@@ -82,12 +80,11 @@ overrides:
   max_bytes_per_trace: 50000
 ```
 
-在 [Tempo 1.2](/blog/2021/11/10/grafana-tempo-1.2-released-new-features-make-monitoring-traces-2x-more-efficient/?pg=blog&plcmt=body-txt) 及更早版本中，一旦 trace 从内存中掉落，我们就不再拦截它。这种情况通常出现在该 trace 有几秒钟没有收到新 span 之后。
+在 [Tempo 1.2](https://grafana.com/blog/2021/11/10/grafana-tempo-1.2-released-new-features-make-monitoring-traces-2x-more-efficient/?pg=blog&plcmt=body-txt) 及更早版本中，一旦 trace 从内存中掉落，我们就不再拦截它。这种情况通常出现在该 trace 有几秒钟没有收到新 span 之后。
 
 在 Tempo 1.3 中，我们修改了代码，[持续拒绝这个超大 trace](https://github.com/grafana/tempo/pull/1199)，直到 head block 被切块——这可能是 15–30 分钟之后。由于即便这样，团队仍可通过在数小时或数天内持续推送巨大 trace 来绕过限制，我们还有更多想法正在推进（例如围绕 [max trace size](https://github.com/grafana/tempo/issues/1225) 的讨论，以及[改进 compactor](https://github.com/grafana/tempo/issues/976)）。
 
-{{< figure src="/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/03-large-trace-guard.svg"
-    caption="防护窗口的差别：1.2 只在 trace 驻留内存期间拦截，1.3 把拦截延伸到 head block 被切块，窗口从几秒拉长到 15–30 分钟。" >}}
+![防护窗口的差别：1.2 只在 trace 驻留内存期间拦截，1.3 把拦截延伸到 head block 被切块，窗口从几秒拉长到 15–30 分钟。](/images/posts/grafana/843-grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/03-large-trace-guard.svg)
 
 ## 破坏性变更
 
@@ -120,7 +117,7 @@ query_frontend:
 
 如果你对更多 Tempo 动态或搜索进展感兴趣，欢迎加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 的 #tempo 频道，在[论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more&plcmt=in-text)提问，在 [Twitter](https://twitter.com/actually_chores) 上找我们，或者参加我们[每月的社区会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时候见！
 
-*上手 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费额度现在包含 50GB trace、50GB 日志以及 10K 条 metric series。你可以[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费额度现在包含 50GB trace、50GB 日志以及 10K 条 metric series。你可以[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ## 总结
 

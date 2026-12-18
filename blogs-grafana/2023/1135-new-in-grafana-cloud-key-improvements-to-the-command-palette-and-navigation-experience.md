@@ -26,13 +26,13 @@ Grafana Cloud 本月将上线新的导航体验，这些改进的目标是让 Gr
 
 下面仔细看看这个增强版命令面板——Grafana Cloud 用户可以在任意页面的顶栏直接打开它。
 
-> *说明：新版命令面板与导航体验将在即将发布的 Grafana 9.5 中成为 Grafana OSS 和 Grafana Enterprise 的默认行为。在那之前，你可以在 Grafana OSS 和 Grafana Enterprise 中通过 `topnav` 和 `topNavCommandPalette` 两个 [feature toggle](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text#feature_toggles) 启用这个功能。*
+> *说明：新版命令面板与导航体验将在即将发布的 Grafana 9.5 中成为 Grafana OSS 和 Grafana Enterprise 的默认行为。在那之前，你可以在 Grafana OSS 和 Grafana Enterprise 中通过 `topnav` 和 `topNavCommandPalette` 两个 [feature toggle](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text#feature_toggles) 启用这个功能。*
 
 ## 什么是命令面板？
 
 命令面板让你只用几次按键就能完成各种操作。借助它，你可以快速跳到不同页面、在 Grafana 里执行任务，全程用键盘驱动。这个功能对希望更高效工作的 Grafana 重度用户尤其有用。
 
-命令面板最早于去年在 [Grafana 9](/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 中引入，按 macOS 上的 `cmd + k` 或 Windows/Linux 上的 `ctrl + k` 即可激活。随后开始输入你想找的页面或想执行的任务，面板会自动列出最相关的结果，按 `enter` 选中即可。
+命令面板最早于去年在 [Grafana 9](https://grafana.com/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 中引入，按 macOS 上的 `cmd + k` 或 Windows/Linux 上的 `ctrl + k` 即可激活。随后开始输入你想找的页面或想执行的任务，面板会自动列出最相关的结果，按 `enter` 选中即可。
 
 > 💡 **译注**：命令面板之所以值得单独做，是因为 Grafana 的功能入口随版本增长得很快——alerting、service accounts、explore、dashboards 分散在不同的菜单层级里。键盘驱动的「模糊搜索 + 执行」把「找到入口」这一步从导航树的深度里解耦出来，本质上是在给一个越来越庞大的配置界面加一层命令层（类似编辑器里的 command palette）。
 
@@ -42,13 +42,13 @@ Grafana Cloud 本月将上线新的导航体验，这些改进的目标是让 Gr
 
 命令面板的另一个新特性是显示你最近查看的 5 个 dashboard，这样回到最常用的页面会更快。
 
-总的来说，用命令面板在 Grafana 里导航是件省时的事。按 `cmd + k`、输入页面名称、按 `enter`，你就能快速跳到 [service accounts](/blog/2022/08/24/new-in-grafana-9.1-service-accounts-are-now-ga/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text)、告警以及其他高频页面。
+总的来说，用命令面板在 Grafana 里导航是件省时的事。按 `cmd + k`、输入页面名称、按 `enter`，你就能快速跳到 [service accounts](https://grafana.com/blog/2022/08/24/new-in-grafana-9.1-service-accounts-are-now-ga/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text)、告警以及其他高频页面。
 
 ## 进一步了解 Grafana 的最新特性
 
-准备好用 Grafana 把数据的价值榨干了！想了解[最新版本 Grafana](/blog/2023/02/28/grafana-9.4-release/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 的更多新特性，可以看这些内容：改进后的 [Grafana Loki 查询](/blog/2023/03/07/write-loki-queries-easier-with-grafana-9.4-query-validation-improved-autocomplete-and-more/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 体验，以及 [Grafana Alerting](/blog/2023/03/06/grafana-alerting-12-ways-we-made-creating-and-managing-alerts-easier-than-ever/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 的一系列更新——让创建和管理告警比以往更简单。
+准备好用 Grafana 把数据的价值榨干了！想了解[最新版本 Grafana](https://grafana.com/blog/2023/02/28/grafana-9.4-release/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 的更多新特性，可以看这些内容：改进后的 [Grafana Loki 查询](https://grafana.com/blog/2023/03/07/write-loki-queries-easier-with-grafana-9.4-query-validation-improved-autocomplete-and-more/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 体验，以及 [Grafana Alerting](https://grafana.com/blog/2023/03/06/grafana-alerting-12-ways-we-made-creating-and-managing-alerts-easier-than-ever/?pg=new-in-grafana-cloud-key-improvements-to-the-command-palette-and-navigation-experience&plcmt=in-text) 的一系列更新——让创建和管理告警比以往更简单。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户数、长期保留，以及一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户数、长期保留，以及一个 Enterprise 插件。*
 
 ---
 

@@ -24,7 +24,7 @@
 
 本文就来审视这些设计选择，并通过在 [ClickBench](https://benchmark.clickhouse.com/) 上对 pg_clickhouse 做基准测试，展示它们的性能影响。
 
-{{< figure src="/images/posts/clickhouse/blog-0739-pg_clickhouse-fastest-analytics-for-postgres/01-flow.svg" caption="pg_clickhouse 的下推路径：分析查询在 Postgres 里被改写后整体发往 ClickHouse 执行，Postgres 只承担路由与结果转换，因此分析负载不消耗 Postgres 自身的 CPU 与内存。" >}}
+![pg_clickhouse 的下推路径：分析查询在 Postgres 里被改写后整体发往 ClickHouse 执行，Postgres 只承担路由与结果转换，因此分析负载不消耗 Postgres 自身的 CPU 与内存。](/images/posts/clickhouse/blog-0739-pg_clickhouse-fastest-analytics-for-postgres/01-flow.svg)
 
 ## 查询下推 vs. 把分析硬塞进 Postgres
 

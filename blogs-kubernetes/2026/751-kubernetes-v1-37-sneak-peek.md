@@ -63,7 +63,7 @@ kubectl -n kube-system get configmap kube-proxy -o jsonpath='{.data.config\.conf
 
 ### 未来将移除对 cgroup v1 的支持
 
-随着现代 Linux 发行版与容器运行时默认使用 [cgroup v2](/docs/concepts/architecture/cgroups/)，对遗留的 cgroup v1 的支持正被正式淘汰。自 v1.35 起，`failCgroupV1` 设置的默认值就是 true。因此，除非显式覆盖配置，`kubelet` 在任何仍依赖 cgroup v1 的节点上都会初始化失败。
+随着现代 Linux 发行版与容器运行时默认使用 [cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/)，对遗留的 cgroup v1 的支持正被正式淘汰。自 v1.35 起，`failCgroupV1` 设置的默认值就是 true。因此，除非显式覆盖配置，`kubelet` 在任何仍依赖 cgroup v1 的节点上都会初始化失败。
 
 ```
 apiVersion: kubelet.config.k8s.io/v1beta1
@@ -83,7 +83,7 @@ failCgroupV1: false # temporary override
 
 由于一次挂载只能携带一个 SELinux 上下文，同一节点上 SELinux 标签不同、共享同一卷的 Pod（过去在递归重打标签下可以共存）现在可能启动失败。若要为某个特定工作负载保留旧的递归行为，可在 Pod spec 中设置 `seLinuxChangePolicy: Recursive`。
 
-未启用 SELinux 的集群完全不受影响。想了解更多，请参阅 [SELinux Volume Label Changes goes GA (and likely implications in v1.37)](/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
+未启用 SELinux 的集群完全不受影响。想了解更多，请参阅 [SELinux Volume Label Changes goes GA (and likely implications in v1.37)](https://kubernetes.io/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
 
 ## Kubernetes v1.37 的重点增强
 
@@ -115,8 +115,7 @@ failCgroupV1: false # temporary override
 
 下图示意这四个 RPC 各自的写入落点：
 
-{{< figure src="/images/posts/kubernetes/751-kubernetes-v1-37-sneak-peek/01-volume-health.svg"
-    caption="Volume health monitor：controller 侧轮询 CSI controller 写 PVC 状态，节点侧由 kubelet 调用 Node* RPC 写 Pod 与 CSINode 状态，两条链路互相独立。" >}}
+![Volume health monitor：controller 侧轮询 CSI controller 写 PVC 状态，节点侧由 kubelet 调用 Node* RPC 写 Pod 与 CSINode 状态，两条链路互相独立。](/images/posts/kubernetes/751-kubernetes-v1-37-sneak-peek/01-volume-health.svg)
 
 想进一步了解这项增强，请参考 [KEP-1432: Volume Health Monitor](https://kubernetes.dev/resources/keps/1432)。
 

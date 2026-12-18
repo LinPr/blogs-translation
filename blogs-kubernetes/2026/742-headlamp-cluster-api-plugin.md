@@ -52,8 +52,7 @@ Headlamp 的 Cluster API 插件把核心 Cluster API 资源带进 Headlamp 里�
 
 下图示意插件围绕 Cluster 展开的主要资源关系：
 
-{{< figure src="/images/posts/kubernetes/742-headlamp-cluster-api-plugin/01-cluster-resources.svg"
-    caption="Cluster 通过 controlPlaneRef 指向控制面，MachineDeployment 与 MachinePool 则通过 clusterName 归属到同一个集群——插件沿这些引用把层级展开成详情页与 Map 视图。" >}}
+![Cluster 通过 controlPlaneRef 指向控制面，MachineDeployment 与 MachinePool 则通过 clusterName 归属到同一个集群——插件沿这些引用把层级展开成详情页与 Map 视图。](/images/posts/kubernetes/742-headlamp-cluster-api-plugin/01-cluster-resources.svg)
 
 ### Cluster API 仪表盘
 

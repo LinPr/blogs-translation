@@ -23,11 +23,11 @@
 
 > **注：**AI 正在改变我们周围的世界。今天，任何人、任何人都可以成为开发者，用 LLM 创建由 LLM 驱动的应用，而用户又可以借助更多 LLM 与之交互。
 >
-> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](/blog/ai-observability-llms-in-production?pg=ai-observability-zero-code&plcmt=in-text)、[AI agent](/blog/ai-observability-ai-agents?pg=ai-observability-zero-code&plcmt=in-text)、[MCP server](/blog/ai-observability-MCP-servers?pg=ai-observability-zero-code&plcmt=in-text) 以及零代码 LLM（本文）。
+> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括[生产中的工作负载](https://grafana.com/blog/ai-observability-llms-in-production?pg=ai-observability-zero-code&plcmt=in-text)、[AI agent](https://grafana.com/blog/ai-observability-ai-agents?pg=ai-observability-zero-code&plcmt=in-text)、[MCP server](https://grafana.com/blog/ai-observability-MCP-servers?pg=ai-observability-zero-code&plcmt=in-text) 以及零代码 LLM（本文）。
 
 用大语言模型与 agent 框架构建 AI 服务，往往意味着在 Kubernetes 上运行复杂的微服务。可观测性至关重要，但在分布式系统里为每个 pod 插桩，很快就会变成维护噩梦。
 
-**OpenLIT Operator** 解决了这个问题：它自动把 OpenTelemetry 插桩注入到你的 AI 工作负载中——无需改代码，也无需重新构建镜像。结合 Grafana Cloud 中的 [AI Observability](/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-zero-code&plcmt=in-text)，你可以在几分钟内监控整个集群的成本、延迟、token 使用量与 agent 工作流。
+**OpenLIT Operator** 解决了这个问题：它自动把 OpenTelemetry 插桩注入到你的 AI 工作负载中——无需改代码，也无需重新构建镜像。结合 Grafana Cloud 中的 [AI Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/?pg=ai-observability-zero-code&plcmt=in-text)，你可以在几分钟内监控整个集群的成本、延迟、token 使用量与 agent 工作流。
 
 在本 AI Observability 系列的最后一篇中，我们将展示如何通过组合 OpenLIT Operator 与 Grafana Cloud，轻松为你的 AI 工作负载启用零代码可观测性。
 

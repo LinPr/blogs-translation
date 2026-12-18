@@ -24,7 +24,7 @@
 
 Kubernetes 项目运营着一个社区自有的镜像仓库 `registry.k8s.io`，用来托管项目的容器镜像。2023 年 4 月 3 日，旧仓库 `k8s.gcr.io` 将被冻结，Kubernetes 及相关子项目不再向旧仓库推送新镜像。
 
-`registry.k8s.io` 取代了旧仓库，并已在过去几个月里正式可用（GA）。我们曾发布一篇[博客](/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)说明它对社区和 Kubernetes 项目的好处，那篇文章也预告了未来版本的 Kubernetes 将不再出现在旧仓库中。现在，那个时间点到了。
+`registry.k8s.io` 取代了旧仓库，并已在过去几个月里正式可用（GA）。我们曾发布一篇[博客](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)说明它对社区和 Kubernetes 项目的好处，那篇文章也预告了未来版本的 Kubernetes 将不再出现在旧仓库中。现在，那个时间点到了。
 
 这次变更对贡献者意味着什么：
 

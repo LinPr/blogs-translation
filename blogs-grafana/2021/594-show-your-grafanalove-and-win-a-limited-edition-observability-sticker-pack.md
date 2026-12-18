@@ -19,7 +19,7 @@
 
 ---
 
-**你：** 沐浴在屏幕上那片 Grafana 面板的暖光里——那是你一点一点精心搭起来的。你欣赏着 [Grafana 7.4](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=show-your-grafanalove-and-win-a-limited-edition-observability-sticker-pack&plcmt=in-text) 里新的 Time series 面板，无忧无虑地写着 PromQL 查询，满心兴奋地准备把这批漂亮的新面板展示给团队。
+**你：** 沐浴在屏幕上那片 Grafana 面板的暖光里——那是你一点一点精心搭起来的。你欣赏着 [Grafana 7.4](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=show-your-grafanalove-and-win-a-limited-edition-observability-sticker-pack&plcmt=in-text) 里新的 Time series 面板，无忧无虑地写着 PromQL 查询，满心兴奋地准备把这批漂亮的新面板展示给团队。
 
 你把目光移开，开始合上笔记本，准备休息一下。但总觉得哪里不对。你想了一会儿：「这台笔记本的表面好像太空了。要是有些贴纸可以贴上去就好了。」
 

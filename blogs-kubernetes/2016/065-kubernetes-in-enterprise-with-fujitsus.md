@@ -59,7 +59,7 @@ Cloud Load Control 在多个平台上提供这些能力：最初的几个版本�
 
 下图示意 CLC 在企业基础设施栈中的位置——它不替换 OpenStack，而是把 Kubernetes 集群作为 OpenStack 的一类资源来供给和管理：
 
-{{< figure src="/images/posts/kubernetes/065-kubernetes-in-enterprise-with-fujitsus/01-layers.svg" caption="CLC 不改动租户看到的应用形态，而是把「供应一个生产级 Kubernetes 集群」下沉成 OpenStack 的一类资源；最下面一层是长期优化目标——去掉虚拟化层直接跑裸金属。" >}}
+![CLC 不改动租户看到的应用形态，而是把「供应一个生产级 Kubernetes 集群」下沉成 OpenStack 的一类资源；最下面一层是长期优化目标——去掉虚拟化层直接跑裸金属。](/images/posts/kubernetes/065-kubernetes-in-enterprise-with-fujitsus/01-layers.svg)
 
 目前我们正在向上游贡献一个通用 provider，用于在 OpenStack 上安装 Kubernetes。作为推进多平台支持的下一步，Kubernetes 的 Docker 化部署看起来至关重要。我们计划参与这个特性的开发，确保它在 Kubernetes 1.3 中进入 Beta。
 

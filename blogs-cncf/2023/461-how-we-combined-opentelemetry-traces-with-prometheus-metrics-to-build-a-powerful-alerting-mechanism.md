@@ -64,8 +64,7 @@ Prometheus 的模型和我们要达成的目标是对得上的。对每个事件
 
 下图是这条告警链路的全貌：
 
-{{< figure src="/images/posts/cncf/461-how-we-combined-opentelemetry-traces-with-prometheus-metrics-to-build-a-powerful-alerting-mechanism/01-alert-loop.svg"
-    caption="Helios 的 trace 告警链路：span 在 Collector 内被过滤后转成 metric 写入 Prometheus，由 Alert Manager 评估；告警触发后再用 metric 标签里的 trace ID 回查完整链路。" >}}
+![Helios 的 trace 告警链路：span 在 Collector 内被过滤后转成 metric 写入 Prometheus，由 Alert Manager 评估；告警触发后再用 metric 标签里的 trace ID 回查完整链路。](/images/posts/cncf/461-how-we-combined-opentelemetry-traces-with-prometheus-metrics-to-build-a-powerful-alerting-mechanism/01-alert-loop.svg)
 
 ### 基于 trace 的告警
 
@@ -98,8 +97,7 @@ Prometheus 基本上是开箱即用地完成了它的魔法，只有一些细节
 
 整个机制如上一张图所示。至于 Helios Alerts Collector 的内部结构——也就是 traces pipeline 怎么接上 metrics pipeline——则是这样：
 
-{{< figure src="/images/posts/cncf/461-how-we-combined-opentelemetry-traces-with-prometheus-metrics-to-build-a-powerful-alerting-mechanism/02-collector-internals.svg"
-    caption="Helios Alerts Collector 内部：同一个 Collector 实例里，traces pipeline 收 Kafka 里的 span、按客户过滤器筛出命中的 span，再由 spans-to-metrics connector 切成 metrics pipeline，用 remote write 写进 AWS Managed Prometheus。" >}}
+![Helios Alerts Collector 内部：同一个 Collector 实例里，traces pipeline 收 Kafka 里的 span、按客户过滤器筛出命中的 span，再由 spans-to-metrics connector 切成 metrics pipeline，用 remote write 写进 AWS Managed Prometheus。](/images/posts/cncf/461-how-we-combined-opentelemetry-traces-with-prometheus-metrics-to-build-a-powerful-alerting-mechanism/02-collector-internals.svg)
 
 ## 用 Prometheus 告警的利与弊
 

@@ -70,7 +70,7 @@ Agentic coding 是 AI 辅助编码的一种情形，它有三个层级：
 
 > 💡 **译注**：这个三层划分的关键不在「工具强弱」，而在**人的角色**。Level 1 里人是执行者，模型是资料库；Level 2 里人是审阅者兼方向盘，agent 是打字的手；Level 3 里人的工作前移到了写 spec 和搭反馈回路，代码本身不再经手。作者把 ClickHouse 定位在 Level 2 而非 Level 3，恰恰是因为 Level 3 最缺的不是模型能力，而是**自动验证**——没有测试和 CI 兜底，长时间自主循环只会高效地放大错误。
 
-{{< figure src="/images/posts/clickhouse/blog-0059-agentic-coding/01-flow.svg" caption="三个层级的分界不是模型能力，而是人退到了哪一环：从亲手写代码，到审 diff，再到只写 spec 与反馈回路。" >}}
+![三个层级的分界不是模型能力，而是人退到了哪一环：从亲手写代码，到审 diff，再到只写 spec 与反馈回路。](/images/posts/clickhouse/blog-0059-agentic-coding/01-flow.svg)
 
 ## 可用的工具
 

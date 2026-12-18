@@ -26,8 +26,7 @@ kube-proxy 的 `ipvs` 后端当初是一项实验：提供一个性能优于 `ip
 
 在 Kubernetes 1.29 中，项目为 kube-proxy 引入了 `nftables` 后端，它在 1.33 晋升 GA。加入 `nftables` 后端背后的部分计划，就是它最终会同时取代 `iptables` 与 `ipvs` 两个后端。由于 `ipvs` 后端尤其复杂、并非 100% 功能完整，并且在架构上与其他两个后端差异很大（因而维护成本更高），Kubernetes SIG Network 决定[自 Kubernetes 1.35 起正式弃用它](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/#deprecation-of-ipvs-mode-in-kube-proxy)。尽管它目前在 kube-proxy 中仍然可用（会带上一条关于弃用的告警），我们（Kubernetes SIG Network）现在计划在 Kubernetes 1.40 中移除它。因此所有 `ipvs` 用户都应当开始计划迁移到 `nftables` 或 `iptables` 后端。
 
-{{< figure src="/images/posts/kubernetes/777-ipvs-removal/01-timeline.svg"
-    caption="kube-proxy 后端的时间线：ipvs 在 1.35 弃用、计划在 1.40 移除，nftables 从 1.29 引入到 1.33 GA，1.36 起才收齐规模相关的性能修复。" >}}
+![kube-proxy 后端的时间线：ipvs 在 1.35 弃用、计划在 1.40 移除，nftables 从 1.29 引入到 1.33 GA，1.36 起才收齐规模相关的性能修复。](/images/posts/kubernetes/777-ipvs-removal/01-timeline.svg)
 
 ## 为什么要写 `ipvs` 后端？
 
@@ -38,8 +37,7 @@ kube-proxy 的 `ipvs` 后端当初是一项实验：提供一个性能优于 `ip
 
 `ipvs` 后端解决了这两个扩展性问题。数据面问题基本是自动解决的，因为内核 IPVS 子系统使用哈希表而不是线性查找。控制面问题的解法是**不**在每次更新时重写整个规则集。（内核 IPVS API 本来也没有批量更新的能力，所以这某种程度上是被迫的。）
 
-{{< figure src="/images/posts/kubernetes/777-ipvs-removal/02-iptables-vs-ipvs.svg"
-    caption="ipvs 当年要修的两个问题：iptables 的线性匹配与全量重写，ipvs 用哈希表和增量更新化解——但也付出了「表达能力不足、得回退 iptables」的代价。" >}}
+![ipvs 当年要修的两个问题：iptables 的线性匹配与全量重写，ipvs 用哈希表和增量更新化解——但也付出了「表达能力不足、得回退 iptables」的代价。](/images/posts/kubernetes/777-ipvs-removal/02-iptables-vs-ipvs.svg)
 
 ## 为什么现在要弃用 `ipvs` 后端？
 
@@ -55,8 +53,7 @@ kube-proxy 的 `ipvs` 后端当初是一项实验：提供一个性能优于 `ip
 
 不幸的是，kube-proxy 使用 IPVS 的方式，使它无法以*有用的*方式使用大多数 IPVS scheduler。问题在于 kube-proxy 是一个运行在集群所有节点上的分布式服务，但不同节点上的 kube-proxy 进程并不共享它们的 IPVS scheduler 状态，因此每个节点在挑选 endpoint 时，都不知道其它节点上的客户端在发生什么。即便是那些设计为以分布式方式工作的 scheduler，在 kube-proxy 的语境里通常也不会比随机选择更好。例如 `mh` scheduler 使用 Maglev Hashing 来选择 endpoint，理论上允许极其高效的分布式负载均衡。但那种效率只在[某种特定的两层负载均衡器设计](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/44824.pdf)语境下成立，而 kube-proxy 没有合适的架构去扮演那种设计里的*任何*一层。
 
-{{< figure src="/images/posts/kubernetes/777-ipvs-removal/03-scheduler-blind.svg"
-    caption="IPVS scheduler 为什么用不起来：kube-proxy 在每个节点各有一份独立状态，谁也不知道别的节点上客户端的分布，任何需要全局视野的调度算法都失去了输入。" >}}
+![IPVS scheduler 为什么用不起来：kube-proxy 在每个节点各有一份独立状态，谁也不知道别的节点上客户端的分布，任何需要全局视野的调度算法都失去了输入。](/images/posts/kubernetes/777-ipvs-removal/03-scheduler-blind.svg)
 
 > 💡 **译注**：这一点值得单独强调，因为「IPVS 支持多种调度算法」是 `ipvs` 模式最常见的推荐理由。调度算法的价值取决于它能看到的信息——`mh`（Maglev）之所以高效，是因为 Google 的 Maglev 里存在一个掌握全局的前端层，由它做一致性哈希。而 kube-proxy 是**每个节点本地**做 DNAT 决策的，节点之间没有共享状态也没有一致性哈希环，等于把全局调度问题拆成了 N 个互不知情的局部决策。这也解释了为什么另外两个后端干脆只用随机选择：在缺少全局信息时，随机是简单且接近最优的选择。
 
@@ -70,7 +67,7 @@ kube-proxy 的 `ipvs` 后端当初是一项实验：提供一个性能优于 `ip
 
 （更高的柱代表更长的延迟。「p50」这一组是平均连接建立延迟。注意这张图里即使最大的数字也相当小；重点不是声称 `nftables` 比 `ipvs`（明显地）更快，只是说明它不像 `iptables` 那样*更慢*。）
 
-切换的简单程度不亚于修改 kube-proxy 配置并重启 kube-proxy。例如在通过 kubeadm 部署的集群里，把 `kube-proxy` ConfigMap 中的 `mode: ipvs` 改成 `mode: nftables`，然后重启 kube-proxy Pod，具体做法见[重新配置 kubeadm 集群](/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/#applying-kube-proxy-configuration-changes)的文档。（如果你还覆盖了其它 `ipvs` 专属的 kube-proxy 配置，也需要把它们改成[对应的 `nftables` 选项](/docs/reference/config-api/kube-proxy-config.v1alpha1/#kubeproxy-config-k8s-io-v1alpha1-KubeProxyNFTablesConfiguration)。）
+切换的简单程度不亚于修改 kube-proxy 配置并重启 kube-proxy。例如在通过 kubeadm 部署的集群里，把 `kube-proxy` ConfigMap 中的 `mode: ipvs` 改成 `mode: nftables`，然后重启 kube-proxy Pod，具体做法见[重新配置 kubeadm 集群](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/#applying-kube-proxy-configuration-changes)的文档。（如果你还覆盖了其它 `ipvs` 专属的 kube-proxy 配置，也需要把它们改成[对应的 `nftables` 选项](https://kubernetes.io/docs/reference/config-api/kube-proxy-config.v1alpha1/#kubeproxy-config-k8s-io-v1alpha1-KubeProxyNFTablesConfiguration)。）
 
 ### 切换到 `iptables`：「它没有你想的那么慢！」
 
@@ -88,7 +85,7 @@ kube-proxy 的 `ipvs` 后端当初是一项实验：提供一个性能优于 `ip
 ## 延伸阅读
 
 - [KEP-5495](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/5495-deprecate-ipvs-mode-in-kube-proxy/README.md) 给出了 kube-proxy IPVS 弃用的完整时间线与计划。
-- 博文 [「NFTables mode for kube-proxy」](/blog/2025/02/28/nftables-kube-proxy/) 提供了更多关于 `nftables` 模式、以及它相对 `ipvs` 与 `iptables` 的性能信息。
+- 博文 [「NFTables mode for kube-proxy」](https://kubernetes.io/blog/2025/02/28/nftables-kube-proxy/) 提供了更多关于 `nftables` 模式、以及它相对 `ipvs` 与 `iptables` 的性能信息。
 
 ---
 

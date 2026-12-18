@@ -32,8 +32,7 @@ IDP 承诺一条「黄金路径」，把构建、测试、部署、观察都串�
 
 OpenChoreo 把平台拆成若干个面（plane），每个面都跑在 Kubernetes 上。控制面管理平台状态。一个或多个数据面运行工作负载。可选的工作流面运行构建和测试工作流，可观测性面收集并提供可观测性数据。在这些之上，体验层为人和 AI agent 提供入口：一个基于 Backstage 的门户、一个 CLI、IDE 集成，以及 MCP server。
 
-{{< figure src="/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/01-planes.svg"
-    caption="OpenChoreo 的面（plane）划分：体验层是入口，控制面管理平台状态，数据面运行工作负载并把运行期遥测送到可观测性面，后者再通过门户查询回到体验层。" >}}
+![OpenChoreo 的面（plane）划分：体验层是入口，控制面管理平台状态，数据面运行工作负载并把运行期遥测送到可观测性面，后者再通过门户查询回到体验层。](/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/01-planes.svg)
 
 ## 可观测性是一根核心支柱
 
@@ -60,8 +59,7 @@ OpenChoreo 在两个能力上依赖 OpenTelemetry Collector：分布式追踪背
 
 Trace 出现在 OpenChoreo 门户的 Traces 标签页里，可以按组件、环境和时间范围过滤，所以开发者不用离开门户就能排障。可观测性 MCP server 通过工具暴露同样的追踪数据，因此 AI agent 也能用分布式 trace 来调试应用。
 
-{{< figure src="/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/02-tracing-pipeline.svg"
-    caption="追踪管线：每个数据面本地的 Collector 先用 k8sattributes 把 span 关联到 Pod 并映射成 OpenChoreo 的 project / component / environment，再交给 tail_sampling 基于整条 trace 做决策，最后导出到中央 Collector 或云后端。" >}}
+![追踪管线：每个数据面本地的 Collector 先用 k8sattributes 把 span 关联到 Pod 并映射成 OpenChoreo 的 project / component / environment，再交给 tail_sampling 基于整条 trace 做决策，最后导出到中央 Collector 或云后端。](/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/02-tracing-pipeline.svg)
 
 ### 持久化的 Kubernetes 事件
 
@@ -73,8 +71,7 @@ Trace 出现在 OpenChoreo 门户的 Traces 标签页里，可以按组件、环
 - **增强。** 一个自研 processor `k8seventenrich` 会查出每个事件所指的对象，并把它的 label、annotation 以及控制它的 owner 引用复制到事件上，作为资源属性：`k8s.object.label.<key>`、`k8s.object.annotation.<key>` 和 `k8s.object.owner.{kind,name,uid}`。这些查找由集群范围的 informer 内存缓存提供，所以增强在事件路径上不会增加任何 API server 调用。
 - **导出。** 经过 batch processor 之后，事件进入一个持久化的日志后端。该发行版内置 OpenSearch、OTLP（gRPC 与 HTTP）、AWS CloudWatch Logs 以及 debug 这几种 exporter，覆盖了 OpenSearch、OpenObserve 这类后端。
 
-{{< figure src="/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/03-events-pipeline.svg"
-    caption="事件管线：k8s_events receiver 监听全集群事件，k8seventenrich 从 in-memory informer 缓存补齐对象元数据，再经 batch 写入持久化日志后端——因此 events 不会随 API server 的一小时保留期一起消失。" >}}
+![事件管线：k8s_events receiver 监听全集群事件，k8seventenrich 从 in-memory informer 缓存补齐对象元数据，再经 batch 写入持久化日志后端——因此 events 不会随 API server 的一小时保留期一起消失。](/images/posts/cncf/1643-opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/03-events-pipeline.svg)
 
 由于增强后的 label 携带 OpenChoreo 自己的标识符，门户可以在每个组件的 Events 标签页里展示它的事件，带上项目、组件和环境信息，即便 API server 早就把它们丢弃了。这让事件成为可观测性里一种长期存在的层，而不是转瞬即逝的一层。
 

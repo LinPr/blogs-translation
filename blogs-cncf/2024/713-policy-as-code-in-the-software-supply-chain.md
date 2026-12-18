@@ -55,8 +55,7 @@ attestation 能为策略判定提供更丰富的依据：它带来来自供应�
 
 下图把这五个域摊开——它们各自回答「在哪一层做判定」，叠加起来才构成整条链路的覆盖：
 
-{{< figure src="/images/posts/cncf/713-policy-as-code-in-the-software-supply-chain/01-policy-domains.svg"
-    caption="Policy-as-Code 的五个策略域：同一套策略框架分别落在基础设施、平台、源码、构建与执行上，域之间非层级、不互斥，需要叠加才能端到端评估。" >}}
+![Policy-as-Code 的五个策略域：同一套策略框架分别落在基础设施、平台、源码、构建与执行上，域之间非层级、不互斥，需要叠加才能端到端评估。](/images/posts/cncf/713-policy-as-code-in-the-software-supply-chain/01-policy-domains.svg)
 
 ### 关于域的交叠
 
@@ -100,8 +99,7 @@ attestation 能为策略判定提供更丰富的依据：它带来来自供应�
 
 下图是这条链路的四个环节——它的关键不在「有没有签名」，而在「谁来背书新版本」与「验证器怎么保证不落到旧版本上」：
 
-{{< figure src="/images/posts/cncf/713-policy-as-code-in-the-software-supply-chain/02-distribution.svg"
-    caption="策略从编写到生效：作者提交策略，独立的策略根信任审核并签名，版本化分发（TUF 防回滚），验证器比对 attestation 后给出通过或拒绝。" >}}
+![策略从编写到生效：作者提交策略，独立的策略根信任审核并签名，版本化分发（TUF 防回滚），验证器比对 attestation 后给出通过或拒绝。](/images/posts/cncf/713-policy-as-code-in-the-software-supply-chain/02-distribution.svg)
 
 安全策略分发与其他安全分发难题（例如软件交付与更新所面临的）之间存在相似性。用于软件安全分发的工具可以被改造用来加固策略分发，把一条策略直接关联到单个软件资产上。策略分发完成后，应用可以把它与任何 attestation 对照验证，以确认符合性。
 

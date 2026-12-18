@@ -188,7 +188,7 @@ source 只考虑最近窗口内的信号，所以它对「现在正在发生什�
 
 这种递归相当巧妙：这个产品在实时分析上是同类最优；而让这个产品具备弹性的机制，本身就是实时分析。当我们需要一份快速、持续更新的「哪些服务有麻烦」的视图时，我们给出的答案和我们给客户的答案一样：把事件放进 ClickHouse，然后查询它们。
 
-{{< figure src="/images/posts/clickhouse/blog-0637-making-clickhouse-cloud-autoscaling-more-reactive/01-flow.svg" caption="信号链路：全舰队指标先进大表，物化视图在写入时就把越界行筛进按 scrape_ts 排序的小表，反应式 source 每几秒查一次 5 分钟窗口，队列负责去重与退避，最后由 reconciler 算出目标规格。" >}}
+![信号链路：全舰队指标先进大表，物化视图在写入时就把越界行筛进按 scrape_ts 排序的小表，反应式 source 每几秒查一次 5 分钟窗口，队列负责去重与退避，最后由 reconciler 算出目标规格。](/images/posts/clickhouse/blog-0637-making-clickhouse-cloud-autoscaling-more-reactive/01-flow.svg)
 
 > 💡 **译注**：这个设计里最值得学的是「把过滤成本从读侧搬到写侧」。全舰队指标是高频写入、低频（相对地）查询，而每条写入只需要做一次 `metric_name IN (...)` 判断；反过来如果在读侧过滤，那么每次 tick 都要对大表做全分区扫描，频率一高就撑不住。代价是物化视图会随信号类型增加而变多、且旧数据一旦写入就不再重算——但因为这张表只保留 1 小时，代价可以忽略。
 

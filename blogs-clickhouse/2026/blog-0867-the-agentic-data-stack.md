@@ -85,7 +85,7 @@ LibreChat 是前门。它提供一个熟悉的、ChatGPT 风格的 UI，同时�
 4. **ClickHouse 执行这条查询**，在数十亿行上以亚秒级速度返回
 5. **结果通过 MCP 回到 LLM**，LLM 把它整理成人类可读的答案——如果这次对话启用了 Artifacts，还会附上一张渲染好的图表或表格
 
-{{< figure src="/images/posts/clickhouse/blog-0867-the-agentic-data-stack/01-flow.svg" caption="一次取数的完整链路：自然语言从 LibreChat 进入，LLM 只负责「决定调用哪个工具 + 组织答案」，真正的 SQL 由 MCP server 生成、由 ClickHouse 执行，因此数据不出域，LLM 也不需要直连数据库。" >}}
+![一次取数的完整链路：自然语言从 LibreChat 进入，LLM 只负责「决定调用哪个工具 + 组织答案」，真正的 SQL 由 MCP server 生成、由 ClickHouse 执行，因此数据不出域，LLM 也不需要直连数据库。](/images/posts/clickhouse/blog-0867-the-agentic-data-stack/01-flow.svg)
 
 MCP server 以轻量 HTTP 服务形式运行，用 bearer token 认证，并通过原生 HTTP 接口连接 ClickHouse。在 Docker Compose 配置里，它被接到 Langfuse 默认使用的同一个 ClickHouse 实例上，但你可以把它指向任何 ClickHouse 部署，包括 ClickHouse Cloud——通过 `librechat.yaml` 配置文件或 MCP Settings UI 都行。
 

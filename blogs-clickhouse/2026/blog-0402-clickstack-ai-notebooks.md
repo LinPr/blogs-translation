@@ -65,7 +65,7 @@ AI 能加速分析，但它永远不会完美。任何生产工作流都必须�
 
 另一条调查路径会被独立推进，而不会丢掉已有的工作——每条推理线索都作为一棵可导航的树的一部分被保留下来，其中每个叶子节点代表一次走完的调查，而不是一段转瞬即逝的聊天历史。
 
-{{< figure src="/images/posts/clickhouse/blog-0402-clickstack-ai-notebooks/02-cells.svg" caption="Notebook 的层级：单元格是最小可见单位，任意单元格可分支出新假设，叶子节点是一条走完的调查路径而非聊天记录。" >}}
+![Notebook 的层级：单元格是最小可见单位，任意单元格可分支出新假设，叶子节点是一条走完的调查路径而非聊天记录。](/images/posts/clickhouse/blog-0402-clickstack-ai-notebooks/02-cells.svg)
 
 ## 与 ClickStack 工具的原生集成 {#a_native_integration_with_clickstack_tools}
 
@@ -77,13 +77,13 @@ Notebooks 不只是搭在 SQL 之上的一层聊天界面，也不只是通过�
 
 当你问出「按 service 展示错误率」或「找出最近三小时最慢的查询」这类问题时，模型并不是简单吐出一个 SQL 字符串，而是选择并编排合适的工具。在背后，这些工具可能执行多条经过优化的查询、套用预定义的聚合模式，或通过物化视图转发请求，从而高效拼出最终结果。
 
-这种做法有几个好处。模型能享受到与 ClickStack 内建一致的[性能优化](/blog/clickstack-faster-observability)，例如查询分块以避免大表扫描、增量式结果流，以及自动使用预计算视图。它不是生成不受约束的 SQL，而是产出一份结构化的查询规格，同时承载分析意图与可视化细节，并通过为一致性而设计的专用端点路由。
+这种做法有几个好处。模型能享受到与 ClickStack 内建一致的[性能优化](https://clickhouse.com/blog/clickstack-faster-observability)，例如查询分块以避免大表扫描、增量式结果流，以及自动使用预计算视图。它不是生成不受约束的 SQL，而是产出一份结构化的查询规格，同时承载分析意图与可视化细节，并通过为一致性而设计的专用端点路由。
 
 不过，一切仍然在 ClickHouse 上执行。生成的 SQL 是可见的，工程师可以修改 `WHERE` 和 `GROUP BY` 子句，或使用任何受支持的聚合函数。系统是有优化、有主张的，但并不黑箱。
 
 今天这些工具还是 ClickStack 内部的。随着时间推移，我们预计会开放更多这部分能力，让其他系统也能受益于同一套经过优化的调查原语。
 
-{{< figure src="/images/posts/clickhouse/blog-0402-clickstack-ai-notebooks/01-flow.svg" caption="一次问答的调用链：SRE 用自然语言提问，Claude 选择 ClickStack 内部工具，工具拼出经过优化的查询并在 ClickHouse 上执行，结果流式回填到单元格。" >}}
+![一次问答的调用链：SRE 用自然语言提问，Claude 选择 ClickStack 内部工具，工具拼出经过优化的查询并在 ClickHouse 上执行，结果流式回填到单元格。](/images/posts/clickhouse/blog-0402-clickstack-ai-notebooks/01-flow.svg)
 
 > 💡 **译注**：为什么「不把答案一次性返回」是关键设计？可观测性排障的质量取决于对数据真实分布的判断——同一个「错误率」可能因为字段基数、时间粒度、采样方式而得出完全不同的数。如果模型只看 prompt 就拼查询，它只能猜字段名，产出语法正确但语义可疑的结果，而人无法判断该不该信。把每个决策阶段摊成单元格，等于强制模型展示「我为什么用这个工具、筛了哪些条件」，让人在结论之前就有介入的抓手；代价是界面更重、交互更长，收益是错误能在发生时被看见，而不是在事后被告警数字打脸。
 

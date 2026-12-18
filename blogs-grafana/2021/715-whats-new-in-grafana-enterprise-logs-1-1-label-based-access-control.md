@@ -21,19 +21,19 @@
 
 ---
 
-今年 2 月，我们把 [Grafana Enterprise Logs（GEL）](/products/enterprise/logs?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)引入到 [Grafana Enterprise Stack](/products/enterprise/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)（[介绍文章见此](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)）。GEL 为大型组织提供了一种新方式，用来摄取并查询其全量日志，同时避开其他方案带来的成本和运维复杂度。（演示视频见[这里](/blog/2021/02/23/video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。）
+今年 2 月，我们把 [Grafana Enterprise Logs（GEL）](https://grafana.com/products/enterprise/logs?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)引入到 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)（[介绍文章见此](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)）。GEL 为大型组织提供了一种新方式，用来摄取并查询其全量日志，同时避开其他方案带来的成本和运维复杂度。（演示视频见[这里](https://grafana.com/blog/2021/02/23/video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。）
 
-我们刚刚发布了 GEL 1.1，其中一个关键特性就是[label-based access control](/docs/enterprise-logs/latest/instance/lbac/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)（LBAC，基于标签的访问控制）。它属于 Grafana Labs 的一项更大努力——在我们所有产品中提供细粒度访问控制，让运维人员有多种手段来实现权限约束。
+我们刚刚发布了 GEL 1.1，其中一个关键特性就是[label-based access control](https://grafana.com/docs/enterprise-logs/latest/instance/lbac/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)（LBAC，基于标签的访问控制）。它属于 Grafana Labs 的一项更大努力——在我们所有产品中提供细粒度访问控制，让运维人员有多种手段来实现权限约束。
 
 设想你有两个团队在用 GEL，你想把「谁能访问什么」区分开。有了 LBAC，就可以通过特定的标签要求，限制特定的人能查询哪些日志。当你有些日志文件不希望公司里所有人都能访问时（比如里面含个人身份信息 PII），这一点非常有用。
 
 ## 熟悉的配置方式
 
-LBAC 是[我们在 Grafana Enterprise Metrics（GEM）里已经提供的特性](/blog/2021/03/15/whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)，GEL 里的配置方式与之类似。配置一条基于标签的访问策略，只是在「给用户授予某个租户读权限」的 access policy 之上做扩展。
+LBAC 是[我们在 Grafana Enterprise Metrics（GEM）里已经提供的特性](https://grafana.com/blog/2021/03/15/whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)，GEL 里的配置方式与之类似。配置一条基于标签的访问策略，只是在「给用户授予某个租户读权限」的 access policy 之上做扩展。
 
-[GEL 插件](/grafana/plugins/grafana-enterprise-logs-app/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)让配置变得简单，但对偏好 API 的客户，我们也提供了 API。
+[GEL 插件](https://grafana.com/grafana/plugins/grafana-enterprise-logs-app/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)让配置变得简单，但对偏好 API 的客户，我们也提供了 API。
 
-关于 LBAC 的使用方法，请看[文档页面](/docs/enterprise-logs/latest/instance/lbac/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。
+关于 LBAC 的使用方法，请看[文档页面](https://grafana.com/docs/enterprise-logs/latest/instance/lbac/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。
 
 ## 底层是怎么实现的
 
@@ -43,10 +43,9 @@ LBAC 是[我们在 Grafana Enterprise Metrics（GEM）里已经提供的特性](
 
 下图是策略在这条链路上的传播位置：
 
-{{< figure src="/images/posts/grafana/715-whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control/01-lbac-query-path.svg"
-    caption="LBAC 查询路径：label policy 从 token 解析出来，穿透 query frontend / querier 抵达 storage engine，在那里按 chunk 粒度跳过不匹配的数据。" >}}
+![LBAC 查询路径：label policy 从 token 解析出来，穿透 query frontend / querier 抵达 storage engine，在那里按 chunk 粒度跳过不匹配的数据。](/images/posts/grafana/715-whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control/01-lbac-query-path.svg)
 
-LBAC 的一大好处是：因为加上了这层过滤，你要处理的数据比之前更少。用户不必遍历每一个 chunk，只遍历自己有权限访问的那些，剩下的额外过滤再放到 [Loki](/oss/loki/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text) 查询内部去做。
+LBAC 的一大好处是：因为加上了这层过滤，你要处理的数据比之前更少。用户不必遍历每一个 chunk，只遍历自己有权限访问的那些，剩下的额外过滤再放到 [Loki](https://grafana.com/oss/loki/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text) 查询内部去做。
 
 处理的数据更少，也意味着查询结果更快、执行查询所需的硬件更少。
 
@@ -68,7 +67,7 @@ LBAC 的概念也许很好理解——它只是返回「某个标签匹配某个
 
 Grafana Labs 已经在自己的 billing 集群里使用这类精细过滤。可以想见，账单信息是敏感的，所以我们用多个日志选择器来确保取到正确的数据集合——给 Customer 1 展示账单信息时，不会让他们看到属于 Customer 2 的信息。
 
-这次就到这里——请期待下一次 GEL 更新的消息。在此期间，你可以[在文档里进一步了解 Grafana Enterprise Logs](/docs/enterprise-logs/latest/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)，如果想试用，欢迎[联系我们](/contact?about=grafana-enterprise-logs&pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。
+这次就到这里——请期待下一次 GEL 更新的消息。在此期间，你可以[在文档里进一步了解 Grafana Enterprise Logs](https://grafana.com/docs/enterprise-logs/latest/?pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)，如果想试用，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs&pg=whats-new-in-grafana-enterprise-logs-1-1-label-based-access-control&plcmt=in-text)。
 
 ---
 

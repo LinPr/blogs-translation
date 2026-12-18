@@ -64,7 +64,7 @@ Langfuse 基于 ClickHouse 的新架构为性能与规模而建。
 
 「我们走了很长的路，」Clemens 在回顾新架构时说。有了围绕 ClickHouse 建立的坚实基础，他们拥有了可扩展、可长期增长所需的架构。
 
-{{< figure src="/images/posts/clickhouse/blog-0616-langfuse-and-clickhouse-a-new-data-stack-for-modern-llm-applications/01-ingest-path.svg" caption="Langfuse v3 的写入路径：SDK 事件先落 Redis 队列，大 payload 进 S3，异步 worker 处理后写入 ClickHouse，读取侧再由它同时服务 trace 视图、实时图表与 metrics API。" >}}
+![Langfuse v3 的写入路径：SDK 事件先落 Redis 队列，大 payload 进 S3，异步 worker 处理后写入 ClickHouse，读取侧再由它同时服务 trace 视图、实时图表与 metrics API。](/images/posts/clickhouse/blog-0616-langfuse-and-clickhouse-a-new-data-stack-for-modern-llm-applications/01-ingest-path.svg)
 
 ## 支持自托管社区
 

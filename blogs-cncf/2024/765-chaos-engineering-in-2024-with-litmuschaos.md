@@ -69,8 +69,7 @@ LitmusChaos 维护者 Uma Mukkara 撰写的《[混沌工程成熟度模型](http
 
 从 3.0.0 到 3.4.0，每个版本基本对应一个具体痛点：
 
-{{< figure src="/images/posts/cncf/765-chaos-engineering-in-2024-with-litmuschaos/01-release-timeline.svg"
-    caption="LitmusChaos 3.0.0 → 3.4.0 的能力演进：主版本对齐命令行，随后依次补上实验可中止、测试覆盖与模糊测试。" >}}
+![LitmusChaos 3.0.0 → 3.4.0 的能力演进：主版本对齐命令行，随后依次补上实验可中止、测试覆盖与模糊测试。](/images/posts/cncf/765-chaos-engineering-in-2024-with-litmuschaos/01-release-timeline.svg)
 
 ### 修复缺陷
 

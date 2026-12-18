@@ -96,8 +96,7 @@ DORA 指标最擅长帮你验证这类问题的答案：「减少 CI 时间真�
 
 上面讨论的某些方法比其他方法更有效，取决于你所在公司的规模。随着组织变大，签字买单的人对他们所购买的工具实际被如何使用，可见度越来越低；他们做决策所需的信号类型也会变化。下面看看在不同阶段哪些方法最有效，以及针对每种团队规模的一些通用建议。
 
-{{< figure src="/images/posts/cncf/1466-how-to-measure-the-roi-of-developer-tools/01-by-team-size.svg"
-    caption="团队规模决定 ROI 度量组合：规模越大，决策越不可逆、决策者可见度越低，需要的定量信号越多。" >}}
+![团队规模决定 ROI 度量组合：规模越大，决策越不可逆、决策者可见度越低，需要的定量信号越多。](/images/posts/cncf/1466-how-to-measure-the-roi-of-developer-tools/01-by-team-size.svg)
 
 ### 小团队（约 50 人）
 

@@ -52,11 +52,11 @@ call 本身的现场嘉宾最多也就十几位，但任何一场 call 在 YouTu
 
 如果你想参加，我们有[公开日历](https://calendar.google.com/calendar/ical/grafana.com_n57lluqpn4h4edroeje6199o00%40group.calendar.google.com/public/basic.ics)，也有[网页视图](https://calendar.google.com/calendar/embed?src=grafana.com_n57lluqpn4h4edroeje6199o00%40group.calendar.google.com)，你可以订阅或查看即将开始的活动。另外还有[播放列表](https://www.youtube.com/c/Grafana/playlists)。
 
-如果你是在这篇博文发布的当天读到这里的：我们将在 16:30 UTC 举行第二场 [Tempo](/oss/tempo/?pg=how-weve-grown-community-calls-for-grafana-loki-tempo-and-tanka-this-year&plcmt=in-text)[Community Call](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit)。来打个招呼吧？
+如果你是在这篇博文发布的当天读到这里的：我们将在 16:30 UTC 举行第二场 [Tempo](https://grafana.com/oss/tempo/?pg=how-weve-grown-community-calls-for-grafana-loki-tempo-and-tanka-this-year&plcmt=in-text)[Community Call](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit)。来打个招呼吧？
 
 ## 加入暗色主题，我们有饼干
 
-和往常一样，我用招聘来收尾。我们正在疯狂扩张，用业内领先的技术解决一些真正有意思的问题。如果你想从内部看清这一切，我们[一直在招人](/about/careers/?pg=how-weve-grown-community-calls-for-grafana-loki-tempo-and-tanka-this-year&plcmt=in-text)，能多快就多快。
+和往常一样，我用招聘来收尾。我们正在疯狂扩张，用业内领先的技术解决一些真正有意思的问题。如果你想从内部看清这一切，我们[一直在招人](https://grafana.com/about/careers/?pg=how-weve-grown-community-calls-for-grafana-loki-tempo-and-tanka-this-year&plcmt=in-text)，能多快就多快。
 
 ## 总结
 

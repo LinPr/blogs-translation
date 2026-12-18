@@ -17,7 +17,7 @@
 
 ## 导读
 
-我们俩都是 Grafana Labs 前端部门的工程师，负责 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 项目中的一些功能，例如 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 和数据[可视化](/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)。在共事过程中，我们发现彼此都对公司的工程经理（EM）路线感兴趣。我们把这条件职业路径看作不仅是扩展自己教练与领导能力与经验的机会，也是参与应对一家超高增长创业公司组织挑战的途径。（全文分 5 个小节展开。）
+我们俩都是 Grafana Labs 前端部门的工程师，负责 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 项目中的一些功能，例如 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 和数据[可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)。在共事过程中，我们发现彼此都对公司的工程经理（EM）路线感兴趣。我们把这条件职业路径看作不仅是扩展自己教练与领导能力与经验的机会，也是参与应对一家超高增长创业公司组织挑战的途径。（全文分 5 个小节展开。）
 
 ---
 
@@ -41,7 +41,7 @@
 
 IC/EM 双轨职业发展在科技公司中越来越普遍，但不是所有公司都正式支持。幸运的是，Grafana Labs 支持。
 
-在 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 团队工作的 Principal Engineer [Ed Welch](/author/ed/?pg=working-at-grafana-labs-making-the-shift-from-individual-contributor-to-engineering-manager&plcmt=in-text) 两个方向都转过：最初为了填补组织需要成为经理，后来在意识到自己的心之所向后，最近又切回了 IC 路线。
+在 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 团队工作的 Principal Engineer [Ed Welch](https://grafana.com/author/ed/?pg=working-at-grafana-labs-making-the-shift-from-individual-contributor-to-engineering-manager&plcmt=in-text) 两个方向都转过：最初为了填补组织需要成为经理，后来在意识到自己的心之所向后，最近又切回了 IC 路线。
 
 尽管他最初转轨并非出于个人意愿，但我们聊过的大多数前 IC 确实是从自己想做 EM 的愿望开始的。他们把自己的目标告诉了经理和领导团队，这样当机会出现时，他们会被考虑。
 
@@ -83,7 +83,7 @@ IC/EM 双轨职业发展在科技公司中越来越普遍，但不是所有公�
 
 恭喜，你拿下了第一个 EM 角色！然后呢？
 
-很可能你不是第一个从 IC 转 EM 的人，所以把走过这条路的人当作资源 —— 或者找另一个新手，互相帮助。Kate Brenner 和同为 Grafana Labs 工程经理的 [Yaëlle Chaudy](/author/yaelle-chaudy/?pg=working-at-grafana-labs-making-the-shift-from-individual-contributor-to-engineering-manager&plcmt=in-text) 大约同时转入 EM 角色，能够彼此分享早期的挣扎。她们告诉我们，在处理这个角色的新方面时，彼此是很好的倾诉对象。
+很可能你不是第一个从 IC 转 EM 的人，所以把走过这条路的人当作资源 —— 或者找另一个新手，互相帮助。Kate Brenner 和同为 Grafana Labs 工程经理的 [Yaëlle Chaudy](https://grafana.com/author/yaelle-chaudy/?pg=working-at-grafana-labs-making-the-shift-from-individual-contributor-to-engineering-manager&plcmt=in-text) 大约同时转入 EM 角色，能够彼此分享早期的挣扎。她们告诉我们，在处理这个角色的新方面时，彼此是很好的倾诉对象。
 
 开始新岗位时，对自己有耐心。让你作为 IC 出色的技能，并不等同于成为一名有效经理所需的技能。你很可能会犯错，这没关系。
 
@@ -99,7 +99,7 @@ IC/EM 双轨职业发展在科技公司中越来越普遍，但不是所有公�
 
 #### 技术能力加上授权
 
-毫无疑问，EM 理解自己所负责项目的技术本质与挑战至关重要。不过，允许团队做决定同样必要。把技术知识与对团队专业能力的信任结合起来，经理就能在不微观管理的前提下引导团队，确保团队在自己的角色中感到被赋权、被尊重。这种做法与我们 [Grafana 的核心价值观](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)之一一致：「Respectfully empowered」。这个价值观浓缩了个人自主的精髓、我们彼此给予的信任，以及一个总体期待 —— 我们的工作，无论微小还是重大，都在为公司的集体成功做贡献。
+毫无疑问，EM 理解自己所负责项目的技术本质与挑战至关重要。不过，允许团队做决定同样必要。把技术知识与对团队专业能力的信任结合起来，经理就能在不微观管理的前提下引导团队，确保团队在自己的角色中感到被赋权、被尊重。这种做法与我们 [Grafana 的核心价值观](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)之一一致：「Respectfully empowered」。这个价值观浓缩了个人自主的精髓、我们彼此给予的信任，以及一个总体期待 —— 我们的工作，无论微小还是重大，都在为公司的集体成功做贡献。
 
 #### 专注带教与为团队挡干扰
 
@@ -142,7 +142,7 @@ Grafana Labs 支持性的环境帮我们建立了信心，也激励我们踏上�
 
 > 💡 **译注**：文中多次出现的 IC（individual contributor）是欧美科技公司的通用说法，指不承担人员管理职责、直接贡献技术产出的岗位。与之相对的 EM（engineering manager）通常走的是「管理轨」，两条轨在 Grafana Labs 是平级的（dual-track），因此从 IC 转 EM 并不算「升职」，转回 IC 也不等于「降级」—— 这一点与国内常见的「不做管理就没有成长空间」的认知有明显差异。文中提到的 skip-level manager 指你经理的上级，通常在职业发展中拥有更大话语权，所以作者建议同时让他们知道你的意图。
 
-*想进一步了解* *[Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)* *和我们的* *[remote-first 文化](/categories/culture/?pg=blog&plcmt=body-txt)**，以及如何成为正式的 Grafanista，请访问我们的* *[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**。*
+*想进一步了解* *[Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)* *和我们的* *[remote-first 文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)**，以及如何成为正式的 Grafanista，请访问我们的* *[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

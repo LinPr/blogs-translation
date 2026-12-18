@@ -23,7 +23,7 @@
 
 我们大多数人都是吃了亏才明白：在东西坏掉、需要昂贵的紧急维修之前把它修好，通常更便宜。正因如此，我喜欢记录家里正在发生什么，好尽早知道哪里不对。
 
-为此，我在阁楼里放了一个温度传感器，接在 Raspberry Pi 上，[Prometheus](/oss/prometheus/?pg=quick-tip-how-prometheus-can-make-visualizing-noisy-data-easier&plcmt=in-text) 每 15 秒抓取一次，这样我就能在 Grafana 里看数据。这样我既能知道一段时间里的趋势，也能在房子过热或过冷时收到告警。
+为此，我在阁楼里放了一个温度传感器，接在 Raspberry Pi 上，[Prometheus](https://grafana.com/oss/prometheus/?pg=quick-tip-how-prometheus-can-make-visualizing-noisy-data-easier&plcmt=in-text) 每 15 秒抓取一次，这样我就能在 Grafana 里看数据。这样我既能知道一段时间里的趋势，也能在房子过热或过冷时收到告警。
 
 不幸的是，我这个温度传感器有点不稳定。大多数时候正常，但偶尔会给出完全不靠谱的读数。下面是一个看几小时数据的例子：
 
@@ -63,7 +63,7 @@ Prometheus 有一个函数来做这件事，叫 `quantile_over_time`，顾名思
 
 对我的数据，我选的是 5 分钟窗口。我按 15 秒分辨率采集，也就是每分钟 4 个点，那么 5 分钟 × 每分钟 4 点 = 20 个数据点可以看。这足够看出线性模式、发现离群点，又不至于在短时间段内丢掉太多相关性。
 
-{{< figure src="/images/posts/grafana/526-quick-tip-how-prometheus-can-make-visualizing-noisy-data-easier/01-rolling-quantile.svg" caption="过滤发生在查询侧：每个时间点回溯 5 分钟取约 20 个样本，用 0.5 分位（中位数）代表这个窗口，尖峰因此不会出现在输出序列里。" >}}
+![过滤发生在查询侧：每个时间点回溯 5 分钟取约 20 个样本，用 0.5 分位（中位数）代表这个窗口，尖峰因此不会出现在输出序列里。](/images/posts/grafana/526-quick-tip-how-prometheus-can-make-visualizing-noisy-data-easier/01-rolling-quantile.svg)
 
 加上这个函数之后，我的图看起来合理多了。同一时间段显示室温是 20°C 而不是 -10°C：
 

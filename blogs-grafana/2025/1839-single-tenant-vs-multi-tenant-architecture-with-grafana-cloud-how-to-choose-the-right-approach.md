@@ -27,9 +27,9 @@ Grafana Cloud 提供了强大的租户管理能力，让组织能够有效应对
 
 ## 用 Grafana Cloud 维护单 stack 架构的优缺点
 
-基于角色的访问控制，也就是 [RBAC](/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=blog&plcmt=body-txt)，加上单 stack 的方式，提供了一套标准化方法来授予、变更和撤销对 Grafana Cloud 资源（如 dashboard、report 和各类管理设置）的查看与修改权限。RBAC 还支持创建超出"Admin / Editor / Viewer"三档之外的自定义角色，从而在更细的粒度上控制谁能访问哪些资源。
+基于角色的访问控制，也就是 [RBAC](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=blog&plcmt=body-txt)，加上单 stack 的方式，提供了一套标准化方法来授予、变更和撤销对 Grafana Cloud 资源（如 dashboard、report 和各类管理设置）的查看与修改权限。RBAC 还支持创建超出"Admin / Editor / Viewer"三档之外的自定义角色，从而在更细的粒度上控制谁能访问哪些资源。
 
-再往前一步，你还可以用基于 label 的访问控制，也就是 [LBAC](/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/label-access-policies/?pg=blog&plcmt=body-txt)，来创建访问策略，让用户只能查询满足特定 label 要求的 metrics 或 logs 数据。如果你想**在一个 stack 内部把对遥测后端的访问分开**，LBAC 就很有用——你不是把 stack 里所有 metrics 或 logs 都给某人，而是只给他 stack 中某个特定 label 集合的 metrics 或 logs。
+再往前一步，你还可以用基于 label 的访问控制，也就是 [LBAC](https://grafana.com/docs/grafana-cloud/account-management/authentication-and-permissions/access-policies/label-access-policies/?pg=blog&plcmt=body-txt)，来创建访问策略，让用户只能查询满足特定 label 要求的 metrics 或 logs 数据。如果你想**在一个 stack 内部把对遥测后端的访问分开**，LBAC 就很有用——你不是把 stack 里所有 metrics 或 logs 都给某人，而是只给他 stack 中某个特定 label 集合的 metrics 或 logs。
 
 LBAC 这个功能允许你把多组 Prometheus label selector 关联到一条策略上。因此查询只会返回「至少匹配其中一个 selector」的数据。
 
@@ -47,7 +47,7 @@ LBAC 这个功能允许你把多组 Prometheus label selector 关联到一条策
 
 ## 用 Grafana Cloud 做多租户架构的优缺点
 
-采用[多租户架构方式](/docs/grafana-cloud/security-and-account-management/cloud-stacks/stack-architecture-guidance/?pg=blog&plcmt=body-txt)时，你会为每个需要独立界面的团队创建一个拥有独立 UI 前端的 stack。每个团队登录同一个 Grafana Cloud 实例，但访问的是各自独立的 stack 后端（作为 data source）。
+采用[多租户架构方式](https://grafana.com/docs/grafana-cloud/security-and-account-management/cloud-stacks/stack-architecture-guidance/?pg=blog&plcmt=body-txt)时，你会为每个需要独立界面的团队创建一个拥有独立 UI 前端的 stack。每个团队登录同一个 Grafana Cloud 实例，但访问的是各自独立的 stack 后端（作为 data source）。
 
 当你需要**部门或团队之间完全隔离**、且预期**不需要把不同 stack 的数据或资源组合起来**时，就推荐使用多个生产 stack。这种模式通常被经销商（reseller）与托管服务提供商（MSP）采用，因为他们有多个客户，而客户之间不应能访问彼此的数据。
 
@@ -55,11 +55,11 @@ LBAC 这个功能允许你把多组 Prometheus label selector 关联到一条策
 
 - **性能**：这种方式能带来更好的查询性能，并限制团队、部门或客户之间相互影响。
 - **成本归因**：当你使用多个 stack、且每个 stack 归属某个团队时，很容易把成本归因到每个团队、客户或部门。
-- **集中计费**：每个 stack 的每个 Grafana Cloud 实例都自带一个 `grafanacloud-usage` data source，用于驱动内置的[计费 dashboard](/docs/grafana-cloud/cost-management-and-billing/?pg=blog&plcmt=body-txt)。在集中计费 dashboard 上，可以很容易看到每个 stack 上各类遥测 signal 的用量。
+- **集中计费**：每个 stack 的每个 Grafana Cloud 实例都自带一个 `grafanacloud-usage` data source，用于驱动内置的[计费 dashboard](https://grafana.com/docs/grafana-cloud/cost-management-and-billing/?pg=blog&plcmt=body-txt)。在集中计费 dashboard 上，可以很容易看到每个 stack 上各类遥测 signal 的用量。
 - **数据隔离**：每个团队、部门或客户可以有自己独立的 stack，从而确保敏感数据不会被其他团队的未授权用户访问。
 - **合规**：隔离数据有助于满足监管要求。在不同环境内控制数据访问、确保合规会更容易。
 - **可定制性**：团队可以各自定制自己的 stack 设置、plugin 与 dashboard，而不影响其他人，从而得到量身定制的方案。
-- **更容易共享 dashboard**：共享 dashboard 有好几种选择。如果所有 stack 都在同一 region，你可以利用[多 stack 查询](/docs/grafana-cloud/connect-externally-hosted/multi-stack-data-sources/?pg=blog&plcmt=body-txt)，从而在不复制数据的前提下集中获取跨环境的可见性。
+- **更容易共享 dashboard**：共享 dashboard 有好几种选择。如果所有 stack 都在同一 region，你可以利用[多 stack 查询](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/multi-stack-data-sources/?pg=blog&plcmt=body-txt)，从而在不复制数据的前提下集中获取跨环境的可见性。
 
 ### 缺点
 

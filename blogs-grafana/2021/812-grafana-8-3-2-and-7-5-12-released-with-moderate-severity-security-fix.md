@@ -26,11 +26,11 @@
 - 任意 `.md` 文件：CVE-2021-43813，影响 Grafana 5.0.0 至 8.3.1；
 - 任意 `.csv` 文件：CVE-2021-43815，影响 Grafana 8.0.0-beta3 至 8.3.1。
 
-这两个漏洞的影响范围有限，**只允许已认证用户访问扩展名为** **`.md`** **或** **`.csv`** **的文件**。其中 `.csv` 漏洞需要启用并配置一个名为 [TestData DB](/docs/grafana/latest/datasources/testdata/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 的开发者测试用数据源，而该功能默认不开启。
+这两个漏洞的影响范围有限，**只允许已认证用户访问扩展名为** **`.md`** **或** **`.csv`** **的文件**。其中 `.csv` 漏洞需要启用并配置一个名为 [TestData DB](https://grafana.com/docs/grafana/latest/datasources/testdata/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 的开发者测试用数据源，而该功能默认不开启。
 
-得益于我们的纵深防御策略，[Grafana Cloud](/cloud?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 在任何时刻都不曾受影响。
+得益于我们的纵深防御策略，[Grafana Cloud](https://grafana.com/cloud?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 在任何时刻都不曾受影响。
 
-这是继我们最近处理 [CVE-2021-43798](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-43798) 之后的后续补丁。如果你还没读过那次高危安全修复的说明，建议先看[最初的博客文章](/blog/2021/12/07/grafana-8-3.1-8.2.7-8.1.8-and-8.0.7-released-with-high-severity-security-fix/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，以及我们对[该 0day 的更新说明](/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)。
+这是继我们最近处理 [CVE-2021-43798](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-43798) 之后的后续补丁。如果你还没读过那次高危安全修复的说明，建议先看[最初的博客文章](https://grafana.com/blog/2021/12/07/grafana-8-3.1-8.2.7-8.1.8-and-8.0.7-released-with-high-severity-security-fix/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，以及我们对[该 0day 的更新说明](https://grafana.com/blog/2021/12/08/an-update-on-0day-cve-2021-43798-grafana-directory-traversal/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)。
 
 考虑到 CVE-2021-43798 引发的关注，确实存在额外研究者发现 CVE-2021-43813 的风险。出于充分谨慎，加之 CVE-2021-43813 与 CVE-2021-43815 影响面受限、CVSS 评分都只有 4.3（中危，`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N`），我们决定立即向公众发布，即便当天是周五。
 
@@ -38,13 +38,13 @@
 
 8.3.2 版本仅包含安全修复：
 
-- [下载 Grafana 8.3.2](/grafana/download/8.3.2?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/next/release-notes/release-notes-8-3-2/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [下载 Grafana 8.3.2](https://grafana.com/grafana/download/8.3.2?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-8-3-2/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
 
 7.5.12 版本仅包含安全修复：
 
-- [下载 Grafana 7.5.12](/grafana/download/7.5.12?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
-- [发布说明](/docs/grafana/next/release-notes/release-notes-7-5-12/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [下载 Grafana 7.5.12](https://grafana.com/grafana/download/7.5.12?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
+- [发布说明](https://grafana.com/docs/grafana/next/release-notes/release-notes-7-5-12/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)
 
 ## 目录穿越（[CVE-2021-43813](https://github.com/grafana/grafana/security/advisories/GHSA-c3q8-26ph-9g2q)）
 
@@ -52,7 +52,7 @@
 
 CVSS 评分：4.3 中危，`CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N`，影响 Grafana 5.0.0 至 8.3.1。
 
-2021-12-09，GitHub Security Lab 向我们通报了一个漏洞：已认证用户可以通过目录穿越读取全小写或全大写的 `.md` 文件。在我们自己的后续调查中，又发现了一个相关漏洞：已认证用户可以通过目录穿越读取任意 `.csv` 文件。得益于我们的纵深防御策略，[Grafana Cloud](/cloud/?pg=blog&plcmt=in-text) 在任何时刻都不曾受影响。
+2021-12-09，GitHub Security Lab 向我们通报了一个漏洞：已认证用户可以通过目录穿越读取全小写或全大写的 `.md` 文件。在我们自己的后续调查中，又发现了一个相关漏洞：已认证用户可以通过目录穿越读取任意 `.csv` 文件。得益于我们的纵深防御策略，[Grafana Cloud](https://grafana.com/cloud/?pg=blog&plcmt=in-text) 在任何时刻都不曾受影响。
 
 **有漏洞的 URL 路径是：**`.md` 文件对应 `/api/plugins/.*/markdown/.*`
 
@@ -66,7 +66,7 @@ CVE-2021-43813：Grafana 5.0.0 至 8.3.1；CVE-2021-43815：Grafana 8.0.0-beta3 
 
 如果无法升级，可在 Grafana 前面运行一个会规范化请求 PATH 的反向代理，即可缓解该漏洞。该代理还必须能够处理 URL 编码的路径。另一种做法是：针对全小写或全大写的 `.md` 文件，直接封禁 `/api/plugins/.*/markdown/.*`，除插件内联帮助文本之外不会损失任何功能。
 
-要缓解 csv 路径穿越漏洞，应删除所有已配置的 [TestData DB](/docs/grafana/latest/datasources/testdata/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 数据源（这是一个 UI 测试用数据源，默认关闭）。
+要缓解 csv 路径穿越漏洞，应删除所有已配置的 [TestData DB](https://grafana.com/docs/grafana/latest/datasources/testdata/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text) 数据源（这是一个 UI 测试用数据源，默认关闭）。
 
 ### 检测是否被利用
 
@@ -91,8 +91,7 @@ CVE-2021-43813：Grafana 5.0.0 至 8.3.1；CVE-2021-43815：Grafana 8.0.0-beta3 
 - 2021-12-10 10:11 - 决定把 `.csv` 漏洞拆分为独立的 CVE
 - 2021-12-10 - 公开发布
 
-{{< figure src="/images/posts/grafana/812-grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix/01-timeline.svg"
-    caption="从 GitHub Security Lab 通报到 8.3.2 / 7.5.12 公开发布，全程约 24 小时；关键转折是通报后 1.5 小时发现 .csv 旁支、次日决定拆分 CVE。" >}}
+![从 GitHub Security Lab 通报到 8.3.2 / 7.5.12 公开发布，全程约 24 小时；关键转折是通报后 1.5 小时发现 .csv 旁支、次日决定拆分 CVE。](/images/posts/grafana/812-grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix/01-timeline.svg)
 
 > 💡 **译注**：这里值得注意的不是时间线本身，而是「为什么要在周五发版」。常规发布流程会避开周五，因为出问题没人兜底；但安全修复的发布决策变量不是「运维风险」而是「披露风险」——CVE-2021-43798 已经公开，攻击者和研究者都在盯着同一个代码区域，越早发布补丁，未修补窗口越短。另一个细节是两个漏洞被拆成独立 CVE：`.md` 与 `.csv` 的触发条件不同（后者需要启用 TestData DB），合并成一个编号会让受影响的用户群无法区分自己到底有没有暴露面。
 
@@ -102,13 +101,13 @@ CVE-2021-43813：Grafana 5.0.0 至 8.3.1；CVE-2021-43815：Grafana 8.0.0-beta3 
 
 ## 报告安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](/legal/report-a-security-issue/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报告安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，了解如何提交安全报告。
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁都会在那里发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)，任何包含安全修复的补丁都会在那里发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-8-3-2-and-7-5-12-released-with-moderate-severity-security-fix&plcmt=in-text)。
 
 ---
 

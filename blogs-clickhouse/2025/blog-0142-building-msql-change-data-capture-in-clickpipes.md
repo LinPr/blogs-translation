@@ -101,7 +101,7 @@ ClickPipes 的 MySQL CDC 管道由若干关键组件构成：
 6. **转换层（Transformation Layer）**：把 MySQL 类型转换成 ClickHouse 类型
 7. **Sink 层**：高效地把数据写入 ClickHouse
 
-{{< figure src="/images/posts/clickhouse/blog-0142-building-msql-change-data-capture-in-clickpipes/01-flow.svg" caption="CDC 读取链路：binlog 事件被同步器拉取、由事件处理器转成变更记录、经类型映射后批量写入 ClickHouse，checkpoint 让每一环都能重放。" >}}
+![CDC 读取链路：binlog 事件被同步器拉取、由事件处理器转成变更记录、经类型映射后批量写入 ClickHouse，checkpoint 让每一环都能重放。](/images/posts/clickhouse/blog-0142-building-msql-change-data-capture-in-clickpipes/01-flow.svg)
 
 ### 连接与初始化
 

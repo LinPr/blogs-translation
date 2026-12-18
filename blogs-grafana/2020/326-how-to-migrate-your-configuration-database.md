@@ -20,7 +20,7 @@
 
 ---
 
-Grafana 默认使用 sqlite3 作为本地数据库来保存配置信息（例如用户、dashboard、alert 等）。但你知道[也可以为此使用其他数据库](/docs/grafana/latest/installation/configuration/?pg=how-to-migrate-your-configuration-database&plcmt=in-text#database)吗？
+Grafana 默认使用 sqlite3 作为本地数据库来保存配置信息（例如用户、dashboard、alert 等）。但你知道[也可以为此使用其他数据库](https://grafana.com/docs/grafana/latest/installation/configuration/?pg=how-to-migrate-your-configuration-database&plcmt=in-text#database)吗？
 
 许多大型客户更倾向于使用 PostgreSQL 或 MySQL/MariaDB，我们最近就收到一家公司的请求，希望我们协助把他们的配置数据从 PostgreSQL 迁移到 MySQL。这不是常见需求，所以我们并没有现成的工具来做这件事。
 
@@ -150,7 +150,7 @@ grafana=# \q
 
 下图是整条迁移链路的四个环节，以及每个环节的作用：
 
-{{< figure src="/images/posts/grafana/326-how-to-migrate-your-configuration-database/01-migration-flow.svg" caption="迁移链路：先停 Grafana、建空库、改 grafana.ini 让它自建表结构，再用 pg_dump --inserts 导出并靠 sed 改写成 MySQL 方言，最后导入并重启验证。" >}}
+![迁移链路：先停 Grafana、建空库、改 grafana.ini 让它自建表结构，再用 pg_dump --inserts 导出并靠 sed 改写成 MySQL 方言，最后导入并重启验证。](/images/posts/grafana/326-how-to-migrate-your-configuration-database/01-migration-flow.svg)
 
 ## 一次性导出全部表的脚本
 

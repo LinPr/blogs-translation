@@ -43,7 +43,7 @@ Lakehouse Runtime Catalog 跟踪 Iceberg 表的元数据，并通过 Iceberg RES
 
 认证方面，ClickHouse 集成了 Google 的 [Application Default Credentials（ADC）](https://docs.cloud.google.com/docs/authentication/provide-credentials-adc) 机制。
 
-{{< figure src="/images/posts/clickhouse/blog-0504-google-lakehouse-runtime/01-flow.svg" caption="两条路径分开走：元数据由 Lakehouse Runtime Catalog 通过 Iceberg REST API 提供，真正的 Parquet 数据文件仍留在 Cloud Storage 里由 ClickHouse 按文件清单直读——所以「不搬数据」才成立。" >}}
+![两条路径分开走：元数据由 Lakehouse Runtime Catalog 通过 Iceberg REST API 提供，真正的 Parquet 数据文件仍留在 Cloud Storage 里由 ClickHouse 按文件清单直读——所以「不搬数据」才成立。](/images/posts/clickhouse/blog-0504-google-lakehouse-runtime/01-flow.svg)
 
 ## 开始使用 {#getting_started}
 

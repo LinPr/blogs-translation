@@ -17,11 +17,11 @@
 
 ## 导读
 
-自 VictoriaMetrics Cloud 发布以来，这段旅程令人兴奋：我们让许多人用上了一套托管式、简单、可靠、高效的监控方案，[把监控成本降低最多 5 倍](/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)。 VictoriaMetrics Cloud 的设计目标是消除运行基础设施的负担，事实证明它带来了颠覆性变化： 它提供了广受欢迎的 VictoriaMetrics 开源 time-series 数据库的可扩展性与能力，并附加 Enterprise 特性，但这一次是完全托管的。 这意味着用户可以专注于自己的业务运营与代码，而由我们来负责监控基础设施的管理，包括自动备份与弹性扩展，并采用按量付费（pay-as-you-go）的计费方式。（全文分 6 个小节展开。）
+自 VictoriaMetrics Cloud 发布以来，这段旅程令人兴奋：我们让许多人用上了一套托管式、简单、可靠、高效的监控方案，[把监控成本降低最多 5 倍](https://victoriametrics.com/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)。 VictoriaMetrics Cloud 的设计目标是消除运行基础设施的负担，事实证明它带来了颠覆性变化： 它提供了广受欢迎的 VictoriaMetrics 开源 time-series 数据库的可扩展性与能力，并附加 Enterprise 特性，但这一次是完全托管的。 这意味着用户可以专注于自己的业务运营与代码，而由我们来负责监控基础设施的管理，包括自动备份与弹性扩展，并采用按量付费（pay-as-you-go）的计费方式。（全文分 6 个小节展开。）
 
 ---
 
-自 VictoriaMetrics Cloud 发布以来，这段旅程令人兴奋：我们让许多人用上了一套托管式、简单、可靠、高效的监控方案，[把监控成本降低最多 5 倍](/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)。
+自 VictoriaMetrics Cloud 发布以来，这段旅程令人兴奋：我们让许多人用上了一套托管式、简单、可靠、高效的监控方案，[把监控成本降低最多 5 倍](https://victoriametrics.com/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)。
 VictoriaMetrics Cloud 的设计目标是消除运行基础设施的负担，事实证明它带来了颠覆性变化：
 它提供了广受欢迎的 VictoriaMetrics 开源 time-series 数据库的可扩展性与能力，并附加 Enterprise 特性，但这一次是完全托管的。
 这意味着用户可以专注于自己的业务运营与代码，而由我们来负责监控基础设施的管理，包括自动备份与弹性扩展，并采用按量付费（pay-as-you-go）的计费方式。
@@ -29,7 +29,7 @@ VictoriaMetrics Cloud 的设计目标是消除运行基础设施的负担，事�
 在我们的 [Q3 更新](https://www.youtube.com/live/KcWJXAhNUTA?feature=shared&t=2017)中，我们分享了新的集成、新的 cluster 拓扑以及大量易用性改进，如何把企业从基础设施维护中解放出来，同时提供深入、可行动的洞察。
 
 今天，在新年伊始，如果你错过了我们最新的[线上聚会](https://www.youtube.com/watch?v=F1SBAUy563M)，
-我们想更详细地介绍 [VictoriaMetrics Cloud](/products/cloud/) 最新、最棒的增强。
+我们想更详细地介绍 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 最新、最棒的增强。
 这些更新包括两个新集成、改进的计费功能、更丰富的文档、更友好的界面以及更强的易用性——每一项都旨在让你的监控体验更顺畅、更高效。
 
 但这还不是全部——继续往下读，看看 VictoriaMetrics Cloud 接下来会有什么！
@@ -43,9 +43,9 @@ VictoriaMetrics Cloud 已经提供了许多方式，方便从各种不同来源�
 [设置告警](https://docs.victoriametrics.com/victoriametrics-cloud/alertmanager-setup-for-deployment/)，
 到通过 VMAgent 和 Vector 采集工作负载数据，再到在 Perses 或 Grafana 中做仪表盘。这项工作还在持续演进，这一次我们又要加入两个新集成。
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/integrations.webp)VictoriaMetrics Cloud 中可用的集成
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/integrations.webp)VictoriaMetrics Cloud 中可用的集成
 
-在深入之前，请记住：接入 VictoriaMetrics Cloud 非常简单。这是因为 VictoriaMetrics 几乎兼容市面上所有协议（如果我们漏了什么，[告诉我们！](/contact-us/)）。基于这种灵活性，**一切归结为只需调整一些 read 或 write token**。就这么简单！无论如何，我们知道这个领域很庞杂，逐个翻阅每个工具的文档会让人精疲力尽。这就是为什么我们在 VictoriaMetrics Cloud 用户界面里内嵌了直接、易用的分步指南，来简化云用户的这类体验。
+在深入之前，请记住：接入 VictoriaMetrics Cloud 非常简单。这是因为 VictoriaMetrics 几乎兼容市面上所有协议（如果我们漏了什么，[告诉我们！](https://victoriametrics.com/contact-us/)）。基于这种灵活性，**一切归结为只需调整一些 read 或 write token**。就这么简单！无论如何，我们知道这个领域很庞杂，逐个翻阅每个工具的文档会让人精疲力尽。这就是为什么我们在 VictoriaMetrics Cloud 用户界面里内嵌了直接、易用的分步指南，来简化云用户的这类体验。
 
 无论如何，如果你想知道具体怎么做，下面我们总结两个全新集成所需的步骤——它们都能在最新版本的 VictoriaMetrics Cloud 中找到：通过 Data Firehose 和 curl 实现基于 CloudWatch 的无 agent AWS 监控服务。
 
@@ -84,7 +84,7 @@ VictoriaMetrics Cloud 已经提供了许多方式，方便从各种不同来源�
 顺便说一句，如果你想更深入了解这个集成，可以阅读 [ITNEXT](https://itnext.io/) 上由 [Arseny Zinchenko](https://setevoy.medium.com/) 撰写的
 [这篇文章](https://itnext.io/victoriametrics-cloud-integration-with-aws-data-firehose-for-cloudwatch-metrics-2420c53dc854)。
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/cloudwatch.webp)VictoriaMetrics Cloud 中的 CloudWatch 集成
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/cloudwatch.webp)VictoriaMetrics Cloud 中的 CloudWatch 集成
 
 总而言之，你只需要按以下步骤操作：
 
@@ -99,7 +99,7 @@ VictoriaMetrics Cloud 已经提供了许多方式，方便从各种不同来源�
 
 由于我们是通过 OpenTelemetry 把这些 metric 导出到 VictoriaMetrics Cloud 的，需要注意查询时两种格式存在差异。但别担心！要自动把 metric 转换成 Prometheus 兼容格式，我们只需在 Settings 标签页（“Advanced settings” 区域）中启用 `opentelemetry.usePrometheusNaming` flag：
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/otelflag.webp)启用 OpenTelemetry 到 Prometheus 的命名转换 flag
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/otelflag.webp)启用 OpenTelemetry 到 Prometheus 的命名转换 flag
 
 没那么难，对吧？记住你可以在用户界面里找到完成这个集成的分步指南。
 
@@ -109,7 +109,7 @@ VictoriaMetrics Cloud 已经提供了许多方式，方便从各种不同来源�
 
 这就是为什么我们加入了这个简单却强大的集成来引导你完成。和之前的集成一样，你会在用户界面里看到这些信息，并有向导带你一步步操作！
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/curl.webp)用 curl 读取、查询与导出数据
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/curl.webp)用 curl 读取、查询与导出数据
 
 当然，没有比这更简单的了！记住，我们只需要从 VictoriaMetrics Cloud 部署中取得 Read 或 Write 的 **Access token**，再把它们加到 Authorization header 里：
 
@@ -150,7 +150,7 @@ curl \
 
 你可以在 Invoices 中找到这些新信息，它与 Usage 和 Payment methods 标签页并列。
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/billing-2.webp)计费页面中新增的 Invoices 标签页
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/billing-2.webp)计费页面中新增的 Invoices 标签页
 
 ## 文档改进
 
@@ -160,7 +160,7 @@ curl \
 [VictoriaMetrics Cloud API](https://docs.victoriametrics.com/victoriametrics-cloud/api/)
 文档页面，并告诉我们你的想法！
 
-![](/blog/q4-2024-whats-new-victoriametrics-cloud/docs.webp)包含产品信息与指南的 Documentation 区域
+![](https://victoriametrics.com/blog/q4-2024-whats-new-victoriametrics-cloud/docs.webp)包含产品信息与指南的 Documentation 区域
 
 ## UI 与易用性
 
@@ -174,29 +174,29 @@ VictoriaMetrics Cloud 团队很兴奋能基于反馈继续提升用户体验，�
 
 此外，我们已经在开发新的 Alert Manager 部署选项、更多集成、在云 UI 内直接支持 Organizations 管理，以及一种监控和管理云部署的新方式。敬请期待，因为新的更新很重磅！
 
-最后但同样重要……你听说过 [VictoriaLogs](/products/victorialogs/) 吗？
-你想要它的托管版本吗？如果是，请在 [victoriametrics.com/contact-us/](/contact-us/) 告诉我们你的用例。
+最后但同样重要……你听说过 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 吗？
+你想要它的托管版本吗？如果是，请在 [victoriametrics.com/contact-us/](https://victoriametrics.com/contact-us/) 告诉我们你的用例。
 
 感谢阅读并提供宝贵反馈。无论是 Open Source、Enterprise 还是 Cloud，你的反馈与贡献都是我们每天变得更好的原因。下次更新见！
 
-还有……记住你可以[免费试用 VictoriaMetrics Cloud](/products/cloud/)！
+还有……记住你可以[免费试用 VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)！
 [今天就注册](https://console.victoriametrics.cloud/signUp)！
 
 ## 延伸阅读
 
-- [VictoriaMetrics Cloud 将监控成本降低 5 倍](/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)
+- [VictoriaMetrics Cloud 将监控成本降低 5 倍](https://victoriametrics.com/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)
 - [VictoriaMetrics Cloud：与 AWS Data Firehose 集成以获取 CloudWatch 指标 | 作者 Arseny Zinchenko (setevoy) | ITNEXT](https://itnext.io/victoriametrics-cloud-integration-with-aws-data-firehose-for-cloudwatch-metrics-2420c53dc854)
-- [VictoriaMetrics 借助 VictoriaLogs 高效简化日志复杂性](/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)
-- [https://victoriametrics.com/products/cloud/](/products/cloud/)
-- [https://victoriametrics.com/products/victorialogs/](/products/victorialogs/)
+- [VictoriaMetrics 借助 VictoriaLogs 高效简化日志复杂性](https://victoriametrics.com/blog/victoriametrics-efficiently-simplifies-log-complexity-with-victorialogs/)
+- [https://victoriametrics.com/products/cloud/](https://victoriametrics.com/products/cloud/)
+- [https://victoriametrics.com/products/victorialogs/](https://victoriametrics.com/products/victorialogs/)
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [roadmap](/blog/tags/roadmap/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [aws](/blog/tags/aws/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [aws](https://victoriametrics.com/blog/tags/aws/)
 
 ---
 

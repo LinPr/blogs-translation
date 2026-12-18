@@ -22,7 +22,7 @@
 
 2019 年，[KCB Bank Uganda](https://ug.kcbgroup.com/) 复盘自家系统时，得出了一个让人吃惊的结论：由于监控流程陈旧，它的服务可能宕机数小时，而内部没有任何人收到告警。这种停机带来了沮丧的客户、上涨的客服投诉，以及收入的下滑。
 
-在 GrafanaCONline 2022 的一场题为「[With Grafana, KCB Bank Uganda improved service uptime and has the tools to scale](/go/grafanaconline/2022/kcb-bank-monitoring-automation-use-case/?pg=blog&plcmt=body-txt)」的演讲中，系统与软件工程师 Fauzi Lutaaya 分享了这家公司如何从用 Excel 表格跟踪手机银行、ATM 服务等应用交易，走到构建一套集中式监控工具，并借此大幅提升服务可用性。
+在 GrafanaCONline 2022 的一场题为「[With Grafana, KCB Bank Uganda improved service uptime and has the tools to scale](https://grafana.com/go/grafanaconline/2022/kcb-bank-monitoring-automation-use-case/?pg=blog&plcmt=body-txt)」的演讲中，系统与软件工程师 Fauzi Lutaaya 分享了这家公司如何从用 Excel 表格跟踪手机银行、ATM 服务等应用交易，走到构建一套集中式监控工具，并借此大幅提升服务可用性。
 
 ## 用早期预警告警提升服务可用性
 
@@ -30,9 +30,9 @@ KCB Bank 在东非七个国家运营。直到 2019 年，其乌干达的交易�
 
 这个计划的初版实现了「有统一 dashboard」的目标，但它只捕获了 **55%** 的系统活动，而且维护成本很高——每加一项新内容往往都要改代码重新构建。
 
-于是 Grafana 登场。KCB Bank Uganda 部署了 [Grafana OSS](https://github.com/grafana/)，用于监控关键应用服务的基础设施、提供实时消息告警，并为交易处理生成可视化（例如饼图和直方图）。在所有运维与基础设施系统上安装 [Prometheus](/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt) 之后，Lutaaya 的团队用 Grafana 接入了全部数据源，包括 Microsoft SQL Server，以及用于查询企业数据的 JSON 数据源。
+于是 Grafana 登场。KCB Bank Uganda 部署了 [Grafana OSS](https://github.com/grafana/)，用于监控关键应用服务的基础设施、提供实时消息告警，并为交易处理生成可视化（例如饼图和直方图）。在所有运维与基础设施系统上安装 [Prometheus](https://grafana.com/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt) 之后，Lutaaya 的团队用 Grafana 接入了全部数据源，包括 Microsoft SQL Server，以及用于查询企业数据的 JSON 数据源。
 
-受天气类预警的启发，KCB Bank Uganda「为每一类交易分别设计了多个 dashboard 来存放早期预警指标，并给每个指标都挂上告警」，Lutaaya 说。借助 [Grafana Alerting](/products/alerting/?plcmt=body-txt&pg=how-kcb-bank-uganda-greatly-improved-transaction-service-monitoring-with-grafana)，该银行对时间敏感的问题拥有完整可见性，管理员则用 [Grafana playlists](/docs/grafana/latest/dashboards/create-manage-playlists/?pg=blog&plcmt=body-txt) 轮流展示整个生态的视图。
+受天气类预警的启发，KCB Bank Uganda「为每一类交易分别设计了多个 dashboard 来存放早期预警指标，并给每个指标都挂上告警」，Lutaaya 说。借助 [Grafana Alerting](https://grafana.com/products/alerting/?plcmt=body-txt&pg=how-kcb-bank-uganda-greatly-improved-transaction-service-monitoring-with-grafana)，该银行对时间敏感的问题拥有完整可见性，管理员则用 [Grafana playlists](https://grafana.com/docs/grafana/latest/dashboards/create-manage-playlists/?pg=blog&plcmt=body-txt) 轮流展示整个生态的视图。
 
 这种能下钻到关键细粒度项（例如某台服务器上的系统负载或磁盘空间）的能力，促成了交易服务监控 **96%** 的提升。「稳定的服务可用性带来了稳定的收入归集，」Lutaaya 补充道，「我们的账目开始变得更好看了。」
 
@@ -46,7 +46,7 @@ KCB Bank Uganda 取得的这些成果「让我们看到了新的机会」，Luta
 
 清单上的下一项，是一个研究项目：用 Grafana 触发服务重启、服务停止这类重要操作。这些工作都在改善客户体验，而效率提升还带来另一个额外好处。「我希望 IT 同事能去参加那场美好的社交聚会，而不是整天被关在办公室里，但这不意味着业务就该暴露在风险中。所以用 Grafana，我们可以写聪明的脚本、搭聪明的界面，并围绕特定告警建立一套处理流程，」Lutaaya 说。「不知不觉间，你的支持工作做得更好、更省事，业务也在赚钱。」
 
-*[观看完整演讲](/go/grafanaconline/2022/kcb-bank-monitoring-automation-use-case/?pg=blog&plcmt=body-txt)，了解更多 KCB Bank Uganda 的系统架构，以及它如何在各项业务中持续落地 Grafana。[GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播观看。*
+*[观看完整演讲](https://grafana.com/go/grafanaconline/2022/kcb-bank-monitoring-automation-use-case/?pg=blog&plcmt=body-txt)，了解更多 KCB Bank Uganda 的系统架构，以及它如何在各项业务中持续落地 Grafana。[GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可以点播观看。*
 
 ---
 

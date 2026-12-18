@@ -57,7 +57,7 @@ Agent 模式对 Prometheus server 做了调优，使其更高效地专注于采�
 
 下图描述基准测试的环境搭建：
 
-[](/blog/comparing-agents-for-scraping/benchmark-setup.webp)基准测试架构图。
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/benchmark-setup.webp)基准测试架构图。
 
 我们要对比的测量项：
 
@@ -108,33 +108,33 @@ Agent 模式对 Prometheus server 做了调优，使其更高效地专注于采�
 
 第一种情况下的资源使用图如下：
 
-[](/blog/comparing-agents-for-scraping/p1-combined-resource-usage.webp)CPU、内存、网络与 IO 资源使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p1-combined-resource-usage.webp)CPU、内存、网络与 IO 资源使用图
 
 仪表盘快照见[此处](https://snapshots.raintank.io/dashboard/snapshot/CM31NyeKAgYByVA31h2ak2nd3sijK9XM?orgId=0)。
 
 我们逐项看每种资源的使用。
 
-[](/blog/comparing-agents-for-scraping/p1-cpu-usage.webp)CPU 使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p1-cpu-usage.webp)CPU 使用图
 
 正常运行时，各 agent 的 CPU 使用相当。
 vmagent 的平均 CPU 使用约为 **2.69 cores**，Grafana Agent 为 **4.16 cores**，Prometheus 为 **3.69 cores**。
 
-[](/blog/comparing-agents-for-scraping/p1-memory-usage.webp)内存使用（RSS）图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p1-memory-usage.webp)内存使用（RSS）图
 
 vmagent 的内存使用（RSS）显著低于 Grafana Agent 和 Prometheus Agent（见图中底部的紫线）。
 vmagent 的最大内存使用约为 **2.2GB**，而 Grafana Agent 为 **25.3GB**，Prometheus Agent 为 **19GB**。vmagent 的内存需求显著更低，很可能得益于对 [stream parsing mode](https://docs.victoriametrics.com/vmagent/#stream-parsing-mode) 的支持。
 
-[](/blog/comparing-agents-for-scraping/p1-network.webp)网络带宽使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p1-network.webp)网络带宽使用图
 
 Prometheus Agent 的网络使用略高于 Grafana Agent，分别为 **15.2MB/s** 和 **17.3MB/s**。
 vmagent 的网络使用比 Grafana Agent 与 Prometheus Agent 低数倍（平均 **4.78MB/s**）。
 
-vmagent 使用 Prometheus remote write 协议的增强版——[VictoriaMetrics remote write 协议](/blog/victoriametrics-remote-write/)。
+vmagent 使用 Prometheus remote write 协议的增强版——[VictoriaMetrics remote write 协议](https://victoriametrics.com/blog/victoriametrics-remote-write/)。
 该协议使用不同的压缩算法，可显著降低网络使用——约为 Prometheus Agent 与 Grafana Agent 的四分之一。目前只有 VictoriaMetrics 支持它。vmagent 会检测远端接收端是否为 VictoriaMetrics，仅在这种情况下启用压缩。这在多可用区（multi-AZ）部署中尤其有用，因为 AZ 之间的流量成本可能是运营成本的重要部分。
 
 若其他 TSDB 与 agent 也支持该协议，整个监控栈 remote write 的网络使用都能降低。Prometheus [已在评估](https://github.com/prometheus/prometheus/issues/13105)把不同的压缩算法作为 remote write 协议增强的一部分，目标是在下一个大版本中引入。
 
-[](/blog/comparing-agents-for-scraping/p1-io-bandwidth.webp)IO 带宽使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p1-io-bandwidth.webp)IO 带宽使用图
 
 在磁盘带宽使用方面，vmagent 完全没有用磁盘。这是因为 vmagent 的队列实现允许在目标数据库能跟上数据流入时把数据缓存在内存中。若目标数据库宕机或跟不上摄取速率，vmagent 会把数据缓冲到磁盘。
 
@@ -157,21 +157,21 @@ Grafana Agent 平均使用 **4.38MB/s**。显然，Grafana Agent 采用了与 vm
 
 第一种情况下的资源使用图如下：
 
-[](/blog/comparing-agents-for-scraping/p2-combined-resource-usage.webp)CPU、内存、网络与 IO 资源使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p2-combined-resource-usage.webp)CPU、内存、网络与 IO 资源使用图
 
 仪表盘快照见[此处](https://snapshots.raintank.io/dashboard/snapshot/HRFfJeQchtWYy5spUxdC2RGdwgSwJWGB?orgId=0)。
 
 我们逐项看每种资源的使用。
 
-[](/blog/comparing-agents-for-scraping/p2-cpu-usage.webp)CPU 使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p2-cpu-usage.webp)CPU 使用图
 
 三个 agent 的 CPU 使用相近。事实上，在远端接收端不可用的测试中，Prometheus 与 Grafana Agent 的 CPU 使用比上一个接收端正常运行的测试还低。
 
-[](/blog/comparing-agents-for-scraping/p2-memory-usage.webp)内存使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p2-memory-usage.webp)内存使用图
 
 Grafana Agent 的平均内存使用（RSS）比 Prometheus Agent 高 30%。vmagent 的内存占用显著更低，且与上一个测试相比没有变化。值得注意的是，Grafana Agent 与 Prometheus Agent 的内存使用每 10 分钟波动一次，而 vmagent 的内存使用是稳定的。这些波动与基准设置中的 churn rate 频率吻合。
 
-[](/blog/comparing-agents-for-scraping/p2-io-usage.webp)IO 使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p2-io-usage.webp)IO 使用图
 
 各 agent 的平均磁盘带宽使用为：
 
@@ -188,7 +188,7 @@ Prometheus Agent 不允许配置 WAL 截断频率，默认每 2 小时截断一�
 
 vmagent 的 `persistentqueue` 包把数据存储为 512MB 大小的压缩块，当块的总大小超过配置上限时删除最旧的块。这让资源使用更接近线性。
 
-[](/blog/comparing-agents-for-scraping/p2-disk-space-usage.webp)磁盘空间使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p2-disk-space-usage.webp)磁盘空间使用图
 
 队列实现的差异在磁盘空间使用图上也很明显。Grafana Agent 与 Prometheus Agent 的磁盘使用在 WAL 截断时发生波动，而 vmagent 的磁盘使用稳定且线性。
 
@@ -205,13 +205,13 @@ vmagent 的 `persistentqueue` 包把数据存储为 512MB 大小的压缩块，�
 对比完 agent 的性能与资源占用后，我们还想对比使用 Prometheus 与 VictoriaMetrics 各自 TSDB + agent 整套栈时的性能与资源占用。
 这一轮我们仍使用 5000 台主机产生指标的基准设置，但数据写入 Prometheus 与 VictoriaMetrics 的 TSDB。远端接收端只处理写入负载，不执行读查询。
 
-[](/blog/comparing-agents-for-scraping/p3-agents-combined-resource-usage.webp)各 agent 的 CPU、内存、网络与 IO 资源使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p3-agents-combined-resource-usage.webp)各 agent 的 CPU、内存、网络与 IO 资源使用图
 
 各 agent 的资源使用与前面测试的结果相近。相比 Prometheus agent，vmagent 使用更少的 CPU 与内存。
 
 以下是 TSDB 的资源使用：
 
-[](/blog/comparing-agents-for-scraping/p3-tsdb-combined-resource-usage.webp)VictoriaMetrics 与 Prometheus 接收端的 CPU、内存、网络与 IO 资源使用图
+[](https://victoriametrics.com/blog/comparing-agents-for-scraping/p3-tsdb-combined-resource-usage.webp)VictoriaMetrics 与 Prometheus 接收端的 CPU、内存、网络与 IO 资源使用图
 
 VictoriaMetrics 的平均 CPU 使用比 Prometheus **低 7 倍**（分别为 **2.87** 和 **20.2** cores）。
 VictoriaMetrics 的内存使用（RSS）比 Prometheus **低 4 倍**（分别为 **16.8GB** 和 **69.0GB**）。
@@ -248,11 +248,11 @@ VictoriaMetrics 的内存使用（RSS）比 Prometheus **低 4 倍**（分别为
 
 > 💡 **译注**：**stream parsing mode** 是 vmagent 低内存的关键。默认模式下，vmagent 会先把整个响应体读入内存再解析；开启 `-promscrape.streamParse` 后，它边读边解析，内存峰值只与单个 series 相关，而非整个响应体大小。这与文中的 2.2GB vs 19GB 内存差异直接相关。同时要注意，agent 之间的网络差异主要来自压缩算法，而非抓取效率——对比时需区分这两类成本。
 
-- [open source](/blog/tags/open-source/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [performance](/blog/tags/performance/)
-- [monitoring](/blog/tags/monitoring/)
-- [vmagent](/blog/tags/vmagent/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
 
 ---
 

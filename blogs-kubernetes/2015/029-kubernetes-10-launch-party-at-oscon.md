@@ -36,8 +36,8 @@ Kubernetes 的真实用户也会到场。我们已经宣布 zulily 首席工程�
 
 > 💡 **译注**：为什么 1.0 的发布要借 OSCON 的场子，而不是自己办大会？因为 2015 年年中 Kubernetes 的对手不是别的编排器，而是「大家还没决定要不要用编排器」。OSCON 是开源圈最大的聚会，受众是开发者与运维，正好是容器化第一波要说服的人；等到 2016 年 KubeCon 起来、社区规模足够大之后，Kubernetes 才有了自己的专属大会。这份站台名单也值得对照着看——其中 Mesosphere、CoreOS 后来走向了不同的结局，说明「1.0 时的生态」并不等于「后来的生态」。
 
-- [←上一篇](/blog/2015/06/the-distributed-system-toolkit-patterns/)
-- [下一篇→](/blog/2015/07/how-did-quake-demo-from-dockercon-work/)
+- [←上一篇](https://kubernetes.io/blog/2015/06/the-distributed-system-toolkit-patterns/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/how-did-quake-demo-from-dockercon-work/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

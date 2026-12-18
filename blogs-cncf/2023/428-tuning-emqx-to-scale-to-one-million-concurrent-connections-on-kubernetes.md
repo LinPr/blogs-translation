@@ -74,8 +74,7 @@ EMQX broker 集群维护两张表和一棵树：
 2. **路由表（Routing table）**：记录主题到「订阅者所连节点」的映射，每个 broker 节点都持有一份完整的副本。
 3. **主题树（Topic tree）**：每个 broker 节点维护一棵主题树，表示主题、订阅者与 broker 节点之间的关系。
 
-{{< figure src="/images/posts/cncf/428-tuning-emqx-to-scale-to-one-million-concurrent-connections-on-kubernetes/01-emqx-cluster.svg"
-    caption="EMQX 集群的连接与消息路径：客户端连接落在任意 Pod，订阅表只在本节点，消息靠全局复制的路由表找到订阅者所在节点再转发。" >}}
+![EMQX 集群的连接与消息路径：客户端连接落在任意 Pod，订阅表只在本节点，消息靠全局复制的路由表找到订阅者所在节点再转发。](/images/posts/cncf/428-tuning-emqx-to-scale-to-one-million-concurrent-connections-on-kubernetes/01-emqx-cluster.svg)
 
 > 💡 **译注**：之所以要区分「订阅表只在本节点、路由表全局复制」，是因为连接的物理归属无法事先决定——客户端的 TCP 连接落在哪个 Pod，取决于负载均衡。把订阅关系留在本节点可以省掉全局同步的开销，而路由表必须全局可见，否则 A 节点上的发布者根本不知道该把消息交给 B 节点。代价是节点越多、主题越多，路由表的同步与内存开销越大，这也是后文把「主题数量」列为容量估算因素之一的原因。
 
@@ -322,8 +321,7 @@ EMQX_LISTENER__TCP__EXTERNAL__MAX_CONNECTIONS: 1024000
 
 这些同样需要在 [emqxConfig](https://github.com/emqx/emqx/blob/fb3c0c1fe9c599e661370f787bde1054a91e6e6a/deploy/charts/emqx/values.yaml#L116) 下指定。
 
-{{< figure src="/images/posts/cncf/428-tuning-emqx-to-scale-to-one-million-concurrent-connections-on-kubernetes/02-tuning-layers.svg"
-    caption="一百万连接要依次穿过三层上限：EMQX 监听器（max_connections）、Erlang VM（process_limit / max_ports）、内核（file-max 与 net.* sysctl）；任一层仍停在默认值，前面的调优都白做。" >}}
+![一百万连接要依次穿过三层上限：EMQX 监听器（max_connections）、Erlang VM（process_limit / max_ports）、内核（file-max 与 net.* sysctl）；任一层仍停在默认值，前面的调优都白做。](/images/posts/cncf/428-tuning-emqx-to-scale-to-one-million-concurrent-connections-on-kubernetes/02-tuning-layers.svg)
 
 > 💡 **译注**：三层上限是层层递进的「木桶」关系。内核对每个 TCP 连接消耗一个文件描述符，所以 `fs.file-max` / `fs.nr_open` 先决定「能不能建连」；`net.core.somaxconn` 与 `tcp_max_syn_backlog` 决定「建连请求能不能排队」；到了 Erlang VM，每个连接对应若干个 Erlang process 和 port，`process_limit` / `max_ports` 决定「进程能不能起来」；最后 EMQX 监听器的 `MAX_CONNECTIONS` 才是应用层的准入上限。默认值通常只有 1024 或 65536 的量级，任何一层不放开，压测就会在某个固定数字上停住。
 

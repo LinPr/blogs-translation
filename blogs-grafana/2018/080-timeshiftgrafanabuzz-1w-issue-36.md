@@ -22,11 +22,11 @@
 
 ### 欢迎回到 TimeShift
 
-休息了几周忙碌的日子之后回来真好，我们有很多更新和文章要分享。在阿姆斯特丹举办的 GrafanaCon EU 2018 期间，我们正式发布了 [Grafana 5.0 stable](/grafana/download?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)！尽管「东方野兽」（Beast from the East）风暴横扫欧洲、让两位演讲者滞留途中，大会依然售罄，我们为这场活动深感自豪。我们正在为下一届 GrafanaCon 征集选址建议（想想看：某个**温暖**的地方）。
+休息了几周忙碌的日子之后回来真好，我们有很多更新和文章要分享。在阿姆斯特丹举办的 GrafanaCon EU 2018 期间，我们正式发布了 [Grafana 5.0 stable](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)！尽管「东方野兽」（Beast from the East）风暴横扫欧洲、让两位演讲者滞留途中，大会依然售罄，我们为这场活动深感自豪。我们正在为下一届 GrafanaCon 征集选址建议（想想看：某个**温暖**的地方）。
 
-感谢所有演讲者、赞助商和参会者，让 GrafanaCon 如此成功。我们被收到的正面反馈淹没，也很自豪能成为这样一个活跃而热忱的开源社区的一部分。很快你就可以在 [grafana.com](/grafanacon?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 上查看每场演讲的视频、下载演示幻灯片；在它们准备好之前，[直播回放](http://youtube.com/grafana) 仍然可以看。
+感谢所有演讲者、赞助商和参会者，让 GrafanaCon 如此成功。我们被收到的正面反馈淹没，也很自豪能成为这样一个活跃而热忱的开源社区的一部分。很快你就可以在 [grafana.com](https://grafana.com/grafanacon?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 上查看每场演讲的视频、下载演示幻灯片；在它们准备好之前，[直播回放](http://youtube.com/grafana) 仍然可以看。
 
-从下面这张照片你能看出来，Grafana Labs 团队正在疯狂扩张（而且我们正在[招人](/about/hiring?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)）。我们很高兴欢迎来自 [Kausal](http://kausal.co) 的 Tom 和 David，以及 [Goutham](https://twitter.com/putadent) 成为团队最新成员。下次我们得换个更大的舞台了！
+从下面这张照片你能看出来，Grafana Labs 团队正在疯狂扩张（而且我们正在[招人](https://grafana.com/about/hiring?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)）。我们很高兴欢迎来自 [Kausal](http://kausal.co) 的 Tom 和 David，以及 [Goutham](https://twitter.com/putadent) 成为团队最新成员。下次我们得换个更大的舞台了！
 
 #### 最新稳定版本
 
@@ -38,13 +38,13 @@ Grafana **5.0.3** 现已可用。查看完整的 release notes 了解 Grafana v5
 
 [**Kausal 加入 Grafana Labs，把 Prometheus 带给大众**](https://kausal.co/blog/grafana-labs-to-acquire-kausal/)：如前所述，Grafana Labs 已收购 Kausal，双方同样对开源软件充满热情。这篇文章提供了关于这次收购以及我们未来计划的更多细节。
 
-[**Instana 发布 Grafana 插件，实现无缝集成、可定制 dashboard 与多数据源**](https://www.instana.com/press-releases/instana-releases-grafana-plugin-to-enable-seamless-integrations-customizable-dashboards-and-multiple-data-sources/)：我们很高兴把 [Instana 数据源](/plugins/instana-datasource?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 加入不断增长的插件列表。这个新插件让你可以可视化来自 Instana「面向动态应用的 AI 驱动 APM」的应用、服务与网站性能指标。
+[**Instana 发布 Grafana 插件，实现无缝集成、可定制 dashboard 与多数据源**](https://www.instana.com/press-releases/instana-releases-grafana-plugin-to-enable-seamless-integrations-customizable-dashboards-and-multiple-data-sources/)：我们很高兴把 [Instana 数据源](https://grafana.com/plugins/instana-datasource?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 加入不断增长的插件列表。这个新插件让你可以可视化来自 Instana「面向动态应用的 AI 驱动 APM」的应用、服务与网站性能指标。
 
-[**用 worldPing 监控你的网站状态**](https://www.elarraydejota.com/monitoriza-el-estado-de-tu-web-con-worldping-grafana/)：WorldPing 是我们自家的网络性能监控产品。[WorldPing](/cloud/worldping?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 让你从全球不同位置监控 Web 应用的性能，每月最多 100 万次检查免费。Jota 写了一篇上手指南，展示安装并开始监控应用性能有多简单。
+[**用 worldPing 监控你的网站状态**](https://www.elarraydejota.com/monitoriza-el-estado-de-tu-web-con-worldping-grafana/)：WorldPing 是我们自家的网络性能监控产品。[WorldPing](https://grafana.com/cloud/worldping?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 让你从全球不同位置监控 Web 应用的性能，每月最多 100 万次检查免费。Jota 写了一篇上手指南，展示安装并开始监控应用性能有多简单。
 
 [**自动又神奇地 provisioning Grafana 数据源与 Dashboard**](https://medium.com/56kcloud/provisioning-grafana-data-sources-and-dashboards-auto-magically-e27155d20652)：Grafana 5 的新特性之一是通过配置文件 provisioning dashboard 与数据源。这篇文章带你过一遍这个新功能。
 
-[**用 Prometheus 做监控**](https://kjanshair.github.io/2018/02/20/prometheus-monitoring/)：Grafana 是 Prometheus 的推荐可视化工具，而这个项目的采纳率高得惊人。这篇文章讲了 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 的基础、这套技术栈的组件，以及如何用 Grafana 可视化你的数据。
+[**用 Prometheus 做监控**](https://kjanshair.github.io/2018/02/20/prometheus-monitoring/)：Grafana 是 Prometheus 的推荐可视化工具，而这个项目的采纳率高得惊人。这篇文章讲了 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text) 的基础、这套技术栈的组件，以及如何用 Grafana 可视化你的数据。
 
 [**用 Zabbix 和 Grafana 监控伦敦地铁线路**](http://www.communig8.com/articles/67-technical/156-using-zabbix-to-monitor-tfl-underground-rail-lines)：一篇关于监控伦敦地铁状态的短文。我只能想象看到纽约 MTA 数据的 dashboard 会是什么样——满眼都是红色。
 
@@ -93,7 +93,7 @@ Grafana **5.0.3** 现已可用。查看完整的 release notes 了解 Grafana v5
 
 好了，这一期又结束了。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_36&pg=timeshiftgrafanabuzz-1w-issue-36&plcmt=in-text)。
 
 ## 总结
 

@@ -59,13 +59,13 @@
 ## 进一步学习的资源
 
 - [VictoriaLogs 文档](https://docs.victoriametrics.com/victorialogs/)
-- [VictoriaMetrics 博客](/blog/)
+- [VictoriaMetrics 博客](https://victoriametrics.com/blog/)
 - [社区 Slack](https://slack.victoriametrics.com/)
 - [GitHub 仓库](https://github.com/VictoriaMetrics/)
-- [联系我们](/contact-us/)
+- [联系我们](https://victoriametrics.com/contact-us/)
 
 今天就上手 VictoriaLogs，亲自体验它的好处！
-[https://victoriametrics.com/products/victorialogs/](/products/victorialogs/)
+[https://victoriametrics.com/products/victorialogs/](https://victoriametrics.com/products/victorialogs/)
 
 下图示意这一系列四期 Tech Talk 的推进逻辑：
 
@@ -88,11 +88,11 @@
 
 > 💡 **译注**：文中「Tech Talk」是 VictoriaMetrics 定期举办的线上技术分享直播，围绕某一产品线（如 VictoriaLogs、vmalert、vmagent）连续多期深入讲解，每期结束后会把回放放到 YouTube 并整理成博客。标题里的 Gaps / Gains / Growth 是三个押头的词：Gaps 指前面几期没覆盖到的知识空白，Gains 指从实践中获得的收获与结论，Growth 指产品与用法的后续成长方向。
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [log management](/blog/tags/log-management/)
-- [logs](/blog/tags/logs/)
-- [open source](/blog/tags/open-source/)
-- [log pipelines](/blog/tags/log-pipelines/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [log management](https://victoriametrics.com/blog/tags/log-management/)
+- [logs](https://victoriametrics.com/blog/tags/logs/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [log pipelines](https://victoriametrics.com/blog/tags/log-pipelines/)
 
 ---
 

@@ -38,8 +38,8 @@
 
 我主要贡献 Loki 项目，是它的 maintainer。最近我：
 
-- 参与了[新的 query frontend 组件](/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/?pg=meet-the-grafana-labs-team-cortex-and-loki-contributor-owen-diehl&plcmt=in-text)
-- [扩展了 LogQL](/docs/loki/latest/logql?pg=meet-the-grafana-labs-team-cortex-and-loki-contributor-owen-diehl&plcmt=in-text) 查询语言
+- 参与了[新的 query frontend 组件](https://grafana.com/blog/2020/02/05/new-feature-in-loki-v1.3-the-query-frontend/?pg=meet-the-grafana-labs-team-cortex-and-loki-contributor-owen-diehl&plcmt=in-text)
+- [扩展了 LogQL](https://grafana.com/docs/loki/latest/logql?pg=meet-the-grafana-labs-team-cortex-and-loki-contributor-owen-diehl&plcmt=in-text) 查询语言
 - 参与了「query sharding」，一种把进来的查询重写得更可并行的办法。这项工作从 Cortex 起步，后来扩展到了 Loki。
 
 > 💡 **译注**：`average` → `sum/count` 不只是数学上的等价变形，而是分布式聚合的硬约束。平均值不可结合（combine）：两个分片的平均值再求平均，权重就错了；而 sum 和 count 都是可结合的，各分片算出局部 sum/count 后，在归约层再做一次除法就能得到全局平均值。所以「查询能否并行」很多时候取决于它能不能被拆成一棵可结合的聚合树——这也是 query sharding 这类工作必须改写查询、而不只是增加并行度的原因。

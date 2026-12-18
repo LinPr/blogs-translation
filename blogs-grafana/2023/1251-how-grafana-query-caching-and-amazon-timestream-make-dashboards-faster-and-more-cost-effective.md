@@ -23,13 +23,13 @@
 
 对许多组织而言，高性能且高性价比的应用监控与分析是任务关键型应用的必需项。随之而来的是运维仪表盘与可视化的用量不断增长，尤其在 [DevOps](https://aws.amazon.com/blogs/database/collecting-storing-and-analyzing-your-devops-workloads-with-open-source-telegraf-amazon-timestream-and-grafana/)、[安全](https://aws.amazon.com/blogs/database/security-is-time-series-how-vmware-carbon-black-improves-and-scales-security-observability-with-amazon-timestream/)与 [IoT](https://aws.amazon.com/blogs/database/near-real-time-processing-with-amazon-kinesis-amazon-timestream-and-grafana/) 等应用中常见的活动高峰期间更是如此。这些仪表盘往往被众多分析师同时查看，并在短时间内反复刷新。这种高强度的使用可能带来不必要的成本尖峰与查询延迟，拖慢团队。在更强调时效的场景里，浪费时间等仪表盘加载是不可接受的。
 
-本文中，我们讨论如何把 [Amazon Timestream](https://aws.amazon.com/timestream/)——一个快速、无服务器、安全的时间序列数据库与分析服务，可扩展到每天处理数万亿个时间序列事件——与 Grafana 中的[查询缓存](/docs/grafana/latest/administration/data-source-management/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text#query-and-resource-caching)结合使用，以缩短仪表盘加载时间、降低查询成本，并减少查询请求被限流（throttled）的可能性。
+本文中，我们讨论如何把 [Amazon Timestream](https://aws.amazon.com/timestream/)——一个快速、无服务器、安全的时间序列数据库与分析服务，可扩展到每天处理数万亿个时间序列事件——与 Grafana 中的[查询缓存](https://grafana.com/docs/grafana/latest/administration/data-source-management/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text#query-and-resource-caching)结合使用，以缩短仪表盘加载时间、降低查询成本，并减少查询请求被限流（throttled）的可能性。
 
 ## 为什么选择 Grafana 与 Amazon Timestream？
 
-Grafana 提供数据库查询缓存功能（在 Grafana Cloud 中可用，包括我们慷慨的永久免费额度，以及 Grafana Enterprise），它通过接管频繁访问的读数据，替你的数据库卸掉不必要的压力。缓存键由[数据源实例](/docs/grafana/latest/administration/data-source-management/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)、查询与时间范围生成。当面板加载时，Grafana 先查本地缓存中是否有请求的数据，若有则立即返回；若没有，Grafana 向数据源执行查询，然后把结果存入本地缓存。这意味着仪表盘的首次加载会花典型的时间，但随后相同时间范围的加载几乎瞬时完成。这是通过把时间范围**就近取整到最接近的区间**、从而提高缓存命中概率来实现的。你可以按数据源实例配置查询缓存及其 TTL（time-to-live）。
+Grafana 提供数据库查询缓存功能（在 Grafana Cloud 中可用，包括我们慷慨的永久免费额度，以及 Grafana Enterprise），它通过接管频繁访问的读数据，替你的数据库卸掉不必要的压力。缓存键由[数据源实例](https://grafana.com/docs/grafana/latest/administration/data-source-management/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)、查询与时间范围生成。当面板加载时，Grafana 先查本地缓存中是否有请求的数据，若有则立即返回；若没有，Grafana 向数据源执行查询，然后把结果存入本地缓存。这意味着仪表盘的首次加载会花典型的时间，但随后相同时间范围的加载几乎瞬时完成。这是通过把时间范围**就近取整到最接近的区间**、从而提高缓存命中概率来实现的。你可以按数据源实例配置查询缓存及其 TTL（time-to-live）。
 
-[Amazon Timestream](https://aws.amazon.com/timestream/) 是 AWS 的时间序列数据库，内置分析能力，帮助识别时间序列数据中的趋势与模式，并与 [IAM](https://aws.amazon.com/iam/)、[Kinesis](https://aws.amazon.com/kinesis/)、[SageMaker](https://aws.amazon.com/sagemaker/) 等其他常用 AWS 服务集成。Grafana 通过 [Amazon Timestream 插件](/grafana/plugins/grafana-timestream-datasource/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)方便地与 Timestream 集成，该插件在 Grafana OSS、Grafana Cloud 与 Grafana Enterprise 中都可用。来自各行业垂直领域的客户已经采用 Timestream + Grafana，从仪表盘获得实时洞察、对关键业务应用监控告警，并分析网站与应用上的数百万实时事件。把 Grafana 与 Timestream 搭配使用，让你能构建运维仪表盘，并从缓存而非源 Timestream 表加载结果。
+[Amazon Timestream](https://aws.amazon.com/timestream/) 是 AWS 的时间序列数据库，内置分析能力，帮助识别时间序列数据中的趋势与模式，并与 [IAM](https://aws.amazon.com/iam/)、[Kinesis](https://aws.amazon.com/kinesis/)、[SageMaker](https://aws.amazon.com/sagemaker/) 等其他常用 AWS 服务集成。Grafana 通过 [Amazon Timestream 插件](https://grafana.com/grafana/plugins/grafana-timestream-datasource/?pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)方便地与 Timestream 集成，该插件在 Grafana OSS、Grafana Cloud 与 Grafana Enterprise 中都可用。来自各行业垂直领域的客户已经采用 Timestream + Grafana，从仪表盘获得实时洞察、对关键业务应用监控告警，并分析网站与应用上的数百万实时事件。把 Grafana 与 Timestream 搭配使用，让你能构建运维仪表盘，并从缓存而非源 Timestream 表加载结果。
 
 ## 开始使用 Amazon Timestream 与 Grafana
 
@@ -41,7 +41,7 @@ Grafana 提供数据库查询缓存功能（在 Grafana Cloud 中可用，包括
 
 下面我们带你走一遍如何配置并使用带数据库缓存的 Amazon Timestream 插件。关于搭建 Timestream 数据库并从 Grafana 查询它的更详细说明，请参见这份 [Timestream 开发者指南](https://docs.aws.amazon.com/timestream/latest/developerguide/Grafana.html)。
 
-1. 按[这里的说明](/grafana/plugins/grafana-timestream-datasource/?tab=installation&pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)安装 Amazon Timestream 插件。
+1. 按[这里的说明](https://grafana.com/grafana/plugins/grafana-timestream-datasource/?tab=installation&pg=how-grafana-query-caching-and-amazon-timestream-make-dashboards-faster-and-more-cost-effective&plcmt=in-text)安装 Amazon Timestream 插件。
 
 2. 添加一个新的数据源。
 
@@ -118,7 +118,7 @@ Grafana 团队正在积极探索针对这些限制的潜在增强，并考虑把
 
 本文中，我们介绍了如何把 Grafana 查询缓存与 Amazon Timestream 搭配使用。查询缓存是提升运维仪表盘性能、降低查询成本的关键功能。关于 Grafana 与 Amazon Timestream 搭配使用的更多文档，以及创建一个示例应用与仪表盘，请查看 [Amazon Timestream 的 Grafana 开发者指南](https://docs.aws.amazon.com/timestream/latest/developerguide/Grafana.html)。
 
-*Grafana Cloud 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们最近为慷慨的永久免费额度添加了新特性，包括三个用户可访问所有 Enterprise 插件。此外还有适配各种场景的付费计划。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们最近为慷慨的永久免费额度添加了新特性，包括三个用户可访问所有 Enterprise 插件。此外还有适配各种场景的付费计划。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 *想了解更多关于 AWS Timestream 的信息并开始使用，请访问 [AWS 网站](https://aws.amazon.com/timestream/)。*
 

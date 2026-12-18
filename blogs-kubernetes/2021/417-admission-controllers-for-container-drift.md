@@ -28,12 +28,11 @@
 
 下图是整条链路的时序：
 
-{{< figure src="/images/posts/kubernetes/417-admission-controllers-for-container-drift/01-exec-sequence.svg"
-    caption="exec/attach 请求先被 ValidatingWebhook 拦下；控制器放行后异步给 Pod 打标签并记录 Event，TTL 到期再用 Eviction 走 PDB 检查，而不是直接删除。" >}}
+![exec/attach 请求先被 ValidatingWebhook 拦下；控制器放行后异步给 Pod 打标签并记录 Event，TTL 到期再用 Eviction 走 PDB 检查，而不是直接删除。](/images/posts/kubernetes/417-admission-controllers-for-container-drift/01-exec-sequence.svg)
 
 ## 为交互式 kubectl 命令做准入控制
 
-一旦请求发送到 K8s，它需要先通过 API server 的认证与鉴权才能继续。此外，K8s 还有一层独立的防护机制，称为[准入控制器](/docs/reference/access-authn-authz/admission-controllers/)，它可以在对象被持久化到 *etcd* 之前拦截请求。API server 二进制里编译进了多种预定义的准入控制（例如 ResourceQuota，用于强制每个 namespace 的硬性资源用量上限）。除此之外，还有两种动态准入控制，分别是 [MutatingAdmissionWebhook](/docs/reference/access-authn-authz/admission-controllers/#mutatingadmissionwebhook) 和 [ValidatingAdmissionWebhook](/docs/reference/access-authn-authz/admission-controllers/#validatingadmissionwebhook)，它们分别用于变更和校验 K8s 请求。我们采用的是后者，用来在运行时检测由交互式 kubectl 命令引起的容器漂移。整个过程可以分为三步，下面详细说明。
+一旦请求发送到 K8s，它需要先通过 API server 的认证与鉴权才能继续。此外，K8s 还有一层独立的防护机制，称为[准入控制器](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)，它可以在对象被持久化到 *etcd* 之前拦截请求。API server 二进制里编译进了多种预定义的准入控制（例如 ResourceQuota，用于强制每个 namespace 的硬性资源用量上限）。除此之外，还有两种动态准入控制，分别是 [MutatingAdmissionWebhook](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#mutatingadmissionwebhook) 和 [ValidatingAdmissionWebhook](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#validatingadmissionwebhook)，它们分别用于变更和校验 K8s 请求。我们采用的是后者，用来在运行时检测由交互式 kubectl 命令引起的容器漂移。整个过程可以分为三步，下面详细说明。
 
 ### 1. 受理交互式 kubectl 命令请求
 
@@ -93,13 +92,13 @@ Warning    PodInteraction    5s     admission-controller-service    Pod will be 
 
 从上面的 Event 消息可以看到，受影响的 Pod 并不是立刻被驱逐的。有时开发者确实必须进入运行中的容器去调试线上问题。因此，我们根据集群所处的环境，为受影响的 Pod 定义了一个存活时间（TTL）。具体来说，在 dev 集群里我们允许更长的时间，因为那里的 `kubectl exec` 或其他交互式命令是日常开发的一部分。
 
-对于生产集群，我们设定了更短的时间上限，以避免受影响的 Pod 一直提供服务。*kube-exec-controller* 内部会为每个 Pod 设置并跟踪一个与其 TTL 对应的定时器。定时器到期后，控制器通过 K8s API 驱逐该 Pod。采用驱逐（而不是删除）是为了保证服务可用性，因为集群会遵守任何已配置的 [PodDisruptionBudget](/docs/concepts/workloads/pods/disruptions/)（PDB）。假设用户在 PDB 中把 *x* 个 Pod 定义为关键，那么当目标工作负载的运行 Pod 数少于 *x* 个时，驱逐（由 *kube-exec-controller* 请求）就不会继续。
+对于生产集群，我们设定了更短的时间上限，以避免受影响的 Pod 一直提供服务。*kube-exec-controller* 内部会为每个 Pod 设置并跟踪一个与其 TTL 对应的定时器。定时器到期后，控制器通过 K8s API 驱逐该 Pod。采用驱逐（而不是删除）是为了保证服务可用性，因为集群会遵守任何已配置的 [PodDisruptionBudget](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)（PDB）。假设用户在 PDB 中把 *x* 个 Pod 定义为关键，那么当目标工作负载的运行 Pod 数少于 *x* 个时，驱逐（由 *kube-exec-controller* 请求）就不会继续。
 
 上面这三步就是我们整个工作流的骨架：准入层只负责「看到」，控制器负责「记账」，定时器负责「收尾」。
 
 ## 一个体验更好的 kubectl 插件
 
-我们的准入控制器组件很好地解决了平台上存在的容器漂移问题。它还能把所有相关 Event 提交到受影响的 Pod 上。然而，K8s 集群对 Event 的保留时间并不长（默认保留期限是一小时）。我们需要提供其他方式，让开发者获取自己的 Pod 交互活动。[kubectl 插件](/docs/tasks/extend-kubectl/kubectl-plugins/)对我们来说是暴露这些信息的绝佳选择。我们把插件命名为 `kubectl pi`（`pod-interaction` 的缩写），提供两个子命令：`get` 和 `extend`。
+我们的准入控制器组件很好地解决了平台上存在的容器漂移问题。它还能把所有相关 Event 提交到受影响的 Pod 上。然而，K8s 集群对 Event 的保留时间并不长（默认保留期限是一小时）。我们需要提供其他方式，让开发者获取自己的 Pod 交互活动。[kubectl 插件](https://kubernetes.io/docs/tasks/extend-kubectl/kubectl-plugins/)对我们来说是暴露这些信息的绝佳选择。我们把插件命名为 `kubectl pi`（`pod-interaction` 的缩写），提供两个子命令：`get` 和 `extend`。
 
 调用 `get` 子命令时，插件会检查准入控制器附加的元数据，并将其转换为人类可读的信息。下面是运行 `kubectl pi get` 的一个示例输出：
 

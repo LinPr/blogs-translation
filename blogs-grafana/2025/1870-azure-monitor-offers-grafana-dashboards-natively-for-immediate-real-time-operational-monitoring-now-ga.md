@@ -47,15 +47,15 @@ Azure Monitor dashboards with Grafana 服务——今年 5 月首次以 public p
 
 借助 Grafana 仪表盘，Azure 用户不仅能用到领先的开源仪表盘与可视化工具，还能参与到 Grafana 乃至更广泛的开源社区中。
 
-Azure Monitor dashboards with Grafana 服务与 Grafana OSS 兼容，因此用户可以导入开源社区创建的[数以千计的 Grafana 仪表盘](/grafana/dashboards/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text)，这些仪表盘面向 Prometheus、Azure Monitor 和 Azure Data Explorer 数据源。
+Azure Monitor dashboards with Grafana 服务与 Grafana OSS 兼容，因此用户可以导入开源社区创建的[数以千计的 Grafana 仪表盘](https://grafana.com/grafana/dashboards/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text)，这些仪表盘面向 Prometheus、Azure Monitor 和 Azure Data Explorer 数据源。
 
-在 Azure Portal 中创建的 Grafana 仪表盘还可以迁移到任何 Grafana 实例，无论它托管在哪里。团队可以在 Azure Monitor dashboards with Grafana、Azure Managed Grafana、自托管 Grafana、[Grafana Cloud](/products/cloud/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text) 等环境之间共享与复用仪表盘。
+在 Azure Portal 中创建的 Grafana 仪表盘还可以迁移到任何 Grafana 实例，无论它托管在哪里。团队可以在 Azure Monitor dashboards with Grafana、Azure Managed Grafana、自托管 Grafana、[Grafana Cloud](https://grafana.com/products/cloud/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text) 等环境之间共享与复用仪表盘。
 
 ## 新特性：支持 Grafana Explore、新增预置仪表盘等
 
 作为正式 GA 的一部分，有几项新功能可以帮助用户更轻松地探索数据，并对其 Azure 环境获得更深入的洞察。
 
-- **支持 [Grafana Explore](/docs/grafana/latest/explore/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text)**：向新建或已有的仪表盘添加查询与可视化，无需编辑仪表盘即可探索或修改面板查询。
+- **支持 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=azure-monitor-offers-grafana-dashboards-natively-for-immediate-real-time-operational-monitoring-now-ga&plcmt=in-text)**：向新建或已有的仪表盘添加查询与可视化，无需编辑仪表盘即可探索或修改面板查询。
 - **支持 [Azure Data Explorer](https://azure.microsoft.com/en-us/products/data-explorer)**：可视化来自这个快速、全托管数据分析服务的数据，它面向海量数据流提供实时与时序分析。
 - **增强的 Azure Kubernetes Service 支持**：可监控 AKS Automatic 与 AKS Arc 连接的集群。
 - **更多预置仪表盘**：借助新增的 Azure Container App 监控仪表盘、带 OpenTelemetry 指标的 Azure Monitor Application Insights 仪表盘，以及包含 GPU 监控的 High Performance Computing 仪表盘，快速可视化数据。

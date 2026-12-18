@@ -67,14 +67,13 @@ Response Headers:
 
 下图示意一次 `kubectl exec` 从客户端一路走到容器运行时的升级链路：
 
-{{< figure src="/images/posts/kubernetes/599-websockets-transition/01-upgrade-flow.svg"
-    caption="kubectl 先向 kube-apiserver 发起带 Upgrade 头的 HTTP 请求，apiserver 鉴权后把请求转发到目标节点，由 kubelet 调用 CRI 的 Exec/Attach/PortForward；握手成功后同一条 TCP 连接承载双向字节流。" >}}
+![kubectl 先向 kube-apiserver 发起带 Upgrade 头的 HTTP 请求，apiserver 鉴权后把请求转发到目标节点，由 kubelet 调用 CRI 的 Exec/Attach/PortForward；握手成功后同一条 TCP 连接承载双向字节流。](/images/posts/kubernetes/599-websockets-transition/01-upgrade-flow.svg)
 
 ## 如何使用新的 WebSocket 流式协议
 
 如果你的集群和 `kubectl` 都是 1.29 或更高版本，那么有两个控制面特性门控和两个 `kubectl` 环境变量决定是否用 WebSockets 取代 SPDY。在 Kubernetes 1.31 中，下列所有特性门控都处于 beta 阶段并默认启用：
 
-- [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)
+- [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)
   - `TranslateStreamCloseWebsocketRequests`
     - `.../exec`
     - `.../attach`

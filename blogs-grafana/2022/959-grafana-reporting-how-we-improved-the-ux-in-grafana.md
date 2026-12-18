@@ -22,13 +22,13 @@
 
 Grafana 里的每一个功能，无论大小，背后都是一大堆辛苦工作、投入和对细节的关注。在 Grafana Labs，我们用跨职能团队的方式来构思方案，让产品更易用、更有韧性、更贴合用户需求。为此，我们在 UX、产品和工程这几个专业领域之间协作推进。
 
-最近我们把这种方式用在更新 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](/products/cloud/?pg=grafana-reporting-how-we-improved-the-ux-in-grafana&plcmt=in-text) Pro、Advanced 用户的报表功能 UX 上。在这篇博客里，我要梳理我们在 [Grafana 9.0 发布](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)中引入的 UX 改进，以及我们达成这些改进的方法。
+最近我们把这种方式用在更新 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-reporting-how-we-improved-the-ux-in-grafana&plcmt=in-text) Pro、Advanced 用户的报表功能 UX 上。在这篇博客里，我要梳理我们在 [Grafana 9.0 发布](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)中引入的 UX 改进，以及我们达成这些改进的方法。
 
 ## Grafana 报表的第一条规则：没人喜欢长表单
 
-[报表（Reporting）](/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)是 Grafana Enterprise、Grafana Cloud Pro 和 Grafana Cloud Advanced 最重要的付费功能之一。它让用户能用自己任意 dashboard 里的数据生成 PDF，并分享到 Grafana 之外，比如把报表发给组织内关键决策者，或者在关键值守期分享。报表让数据民主化——即使不是 Grafana 用户，也能拿到洞察。
+[报表（Reporting）](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)是 Grafana Enterprise、Grafana Cloud Pro 和 Grafana Cloud Advanced 最重要的付费功能之一。它让用户能用自己任意 dashboard 里的数据生成 PDF，并分享到 Grafana 之外，比如把报表发给组织内关键决策者，或者在关键值守期分享。报表让数据民主化——即使不是 Grafana 用户，也能拿到洞察。
 
-然而，随着每次新版本发布 Grafana 越来越强大，报表功能开始落后了。PDF 报表没能清晰传达分析 dashboard 数据所需的全部信息（例如它们不包含[模板变量](/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)），所以非 Grafana 用户仍然得用 Grafana 才能充分探索他们的数据。
+然而，随着每次新版本发布 Grafana 越来越强大，报表功能开始落后了。PDF 报表没能清晰传达分析 dashboard 数据所需的全部信息（例如它们不包含[模板变量](https://grafana.com/docs/grafana/latest/variables/?pg=blog&plcmt=body-txt)），所以非 Grafana 用户仍然得用 Grafana 才能充分探索他们的数据。
 
 研究和客户洞察清楚地表明，我们需要通过纳入 dashboard 里更多数据、提供更灵活的调度选项、增加新的数据导出格式，以及引入其他增强，让报表更强大。但当我们开始构思要加哪些新功能、怎么加时，我们意识到报表正迅速变成一张特别长的表单（见下）。
 
@@ -57,8 +57,7 @@ Grafana 里的每一个功能，无论大小，背后都是一大堆辛苦工作
 
 这是我们最终交付的样子——左侧是继续往表单里堆功能的结果，右侧是拆成向导之后的流程：
 
-{{< figure src="/images/posts/grafana/959-grafana-reporting-how-we-improved-the-ux-in-grafana/01-form-vs-wizard.svg"
-    caption="报表创建流程的前后对比：左侧是把所有新功能继续堆进一张长表单，右侧是拆成多步向导，且步骤顺序按「先选 dashboard、再定收件人」重排。" >}}
+![报表创建流程的前后对比：左侧是把所有新功能继续堆进一张长表单，右侧是拆成多步向导，且步骤顺序按「先选 dashboard、再定收件人」重排。](/images/posts/grafana/959-grafana-reporting-how-we-improved-the-ux-in-grafana/01-form-vs-wizard.svg)
 
 ## 我们是怎么走到这一步的：UX 设计方法
 
@@ -95,13 +94,13 @@ Grafana 里的每一个功能，无论大小，背后都是一大堆辛苦工作
 
 我们希望 Grafana 报表更新后的 UX 能好好为你服务。本着持续迭代的精神，我们会继续让它更好，比如增加「保存报表草稿但不调度、不发送」这类功能。
 
-想了解更多，看看我们的 [Reporting 文档](/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)。
+想了解更多，看看我们的 [Reporting 文档](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)。
 
 你对报表有强烈看法？来 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 找我们聊。
 
 > 💡 **译注**：这里「向导 vs 长表单」的取舍值得说明白——向导的本质是**用分页换取更低的单屏信息密度**，代价是用户失去了「一眼看全所有字段」的能力。所以 Grafana 才要额外做两件事：一是重排步骤顺序以匹配真实心智模型，二是允许自由跳转。少了这两条，向导会从「降低认知负荷」变成「强制用户走一条他不需要的路径」，对 power user 而言反而更慢。这也是为什么文章强调「设计糟糕的向导也会变成灾难」。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，即可获得 14 天免费的 Grafana Cloud Pro 试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件的访问权限。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册，即可获得 14 天免费的 Grafana Cloud Pro 试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的指标、日志、trace 和用户，长期保留，以及一个 Enterprise 插件的访问权限。*
 
 ---
 

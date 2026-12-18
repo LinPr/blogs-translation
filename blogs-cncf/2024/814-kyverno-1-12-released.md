@@ -45,8 +45,7 @@ Reports Server 的代码在 GitHub 上，欢迎了解并参与贡献：<https://
 
 下图是报告流向的变化：
 
-{{< figure src="/images/posts/cncf/814-kyverno-1-12-released/01-reports-server.svg"
-    caption="Reports Server：Kyverno 控制器产生的报告不再全部写进 etcd，而是经由以聚合 API 形式注册的 Reports Server 落到 PostgreSQL，kubectl 侧仍按原生资源读取。" >}}
+![Reports Server：Kyverno 控制器产生的报告不再全部写进 etcd，而是经由以聚合 API 形式注册的 Reports Server 落到 PostgreSQL，kubectl 侧仍按原生资源读取。](/images/posts/cncf/814-kyverno-1-12-released/01-reports-server.svg)
 
 > 💡 **译注**：为什么非要动 etcd？因为 PolicyReport 是按「每个资源 × 每条规则」生成的，一个上万 Pod 的集群很容易攒出几十万个报告对象，而 etcd 的设计目标是存「少量、小体积、强一致」的元数据，不是存海量结果数据。把报告搬进 PostgreSQL 后，etcd 只留策略定义和少量状态，报告则可以随便长——代价是多了一个需要运维的有状态服务，以及报告与资源之间不再是同一个事务边界。
 
@@ -113,8 +112,7 @@ context:
 
 下图示意这种「一次抓取、多处引用」的关系：
 
-{{< figure src="/images/posts/cncf/814-kyverno-1-12-released/02-global-context.svg"
-    caption="Global Context Entry 把数据源和刷新策略集中声明一次，多条策略通过 globalReference 引用同一个名字，避免各自重复调用 API。" >}}
+![Global Context Entry 把数据源和刷新策略集中声明一次，多条策略通过 globalReference 引用同一个名字，避免各自重复调用 API。](/images/posts/cncf/814-kyverno-1-12-released/02-global-context.svg)
 
 *注意*：根据数据来源是 Kubernetes 资源还是 API 调用，用来处理数据的 JMESPath 表达式可能不同。对 Kubernetes 资源，用 `length(@)` 取数组长度；对返回列表的 API 调用，用 `items | length(@)`。
 

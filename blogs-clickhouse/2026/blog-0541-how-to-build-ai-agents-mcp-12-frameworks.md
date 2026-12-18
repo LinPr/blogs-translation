@@ -42,7 +42,7 @@ MCP server 最初以本地子进程的形式运行，通过 stdio 或 SSE（Serv
 
 在远程 MCP 模式下，用户不必自己运行 server，MCP 客户端直接连上一个已在运行的服务端点，地址通常是 `https://api.example.com/mcp` 这样的 URL。这个转变意味着 MCP server 现在必须处理以前由客户端环境负责的关切：认证、限流、多租户和授权。本质上，远程 MCP server 在运维要求上正在向 REST API 收敛，同时又保留了 MCP 那套面向 LLM 工具调用的标准化协议。
 
-{{< figure src="/images/posts/clickhouse/blog-0541-how-to-build-ai-agents-mcp-12-frameworks/01-flow.svg" caption="一次 MCP 工具调用的分层：Agent SDK 只负责决策与拼 prompt，MCP client 用 JSON-RPC 走 stdio，MCP server 负责列工具、校验参数并真正连上 ClickHouse 执行 SQL。" >}}
+![一次 MCP 工具调用的分层：Agent SDK 只负责决策与拼 prompt，MCP client 用 JSON-RPC 走 stdio，MCP server 负责列工具、校验参数并真正连上 ClickHouse 执行 SQL。](/images/posts/clickhouse/blog-0541-how-to-build-ai-agents-mcp-12-frameworks/01-flow.svg)
 
 > 💡 **译注**：为什么「远程 MCP server」会被说成一次形态收敛？因为本地 stdio 模式下，身份、限流、租户隔离都由**启动它的那个客户端进程**天然兜住——一个进程只服务一个用户。一旦 server 被搬到公网、多个客户端连同一个端点，这些原本不存在的运维问题就全部冒出来了，跟 REST API 上线时遇到的问题一模一样。所以选框架时一个实用的判断是：如果你的 server 最终会以远程形态部署，优先挑那些已经把鉴权与并发处理留在 server 侧的选型，而不要把安全边界寄托在客户端的白名单配置上。
 

@@ -61,7 +61,7 @@ ClickHouse Security 通过 120 多个一方集成来采集日志。每个[数据
 
 你也可以查询尚未接入的数据。[Federated search](https://docs.runreveal.com/logs) 会直接从外部 S3 兼容的 bucket 读取，不需要先把数据加载进来。
 
-{{< figure src="/images/posts/clickhouse/blog-0357-clickhouse-security-agentic-siem-overview/01-flow.svg" caption="一条日志的完整路径：三种接入方式进同一个内置管道，归一化数据与原始日志一起落入 ClickHouse，检测命中后写成 signals 或 alerts，再由调查把它们收进时间线。" >}}
+![一条日志的完整路径：三种接入方式进同一个内置管道，归一化数据与原始日志一起落入 ClickHouse，检测命中后写成 signals 或 alerts，再由调查把它们收进时间线。](/images/posts/clickhouse/blog-0357-clickhouse-security-agentic-siem-overview/01-flow.svg)
 
 ## ClickHouse Security 里的检测如何工作？ {#how_do_detections_work_in_clickhouse_security}
 

@@ -35,8 +35,7 @@ Falco 的核心是两个基础库：[**libsinsp**](https://github.com/falcosecur
 
 下图是这条链路的层次关系：
 
-{{< figure src="/images/posts/cncf/1098-from-pcap-to-scap-how-falcos-libraries-registries-and-plugins-enable-cloud-native-insights/01-libscap-libsinsp.svg"
-    caption="libscap 负责「抓得到」：与驱动通信并把事件落成 .scap；libsinsp 负责「看得懂」：补上下文、映射成高层实体并提供规则引擎。Falco、Stratoshark、Sysdig CLI 共处最上层，共享同一文件格式。" >}}
+![libscap 负责「抓得到」：与驱动通信并把事件落成 .scap；libsinsp 负责「看得懂」：补上下文、映射成高层实体并提供规则引擎。Falco、Stratoshark、Sysdig CLI 共处最上层，共享同一文件格式。](/images/posts/cncf/1098-from-pcap-to-scap-how-falcos-libraries-registries-and-plugins-enable-cloud-native-insights/01-libscap-libsinsp.svg)
 
 > 💡 **译注**：为什么要把「抓」（libscap）和「解析」（libsinsp）切成两个库，而不是一个？关键在**文件格式即接口**。libscap 把内核事件写进 `.scap`，这等于给运行时数据定义了一种类似 PCAP 的落盘格式；libsinsp 只从事件流读取，不关心事件来自活体内核还是磁盘上的旧文件。这个切分带来三个直接收益：抓取端的权限要求（需要 CAP_SYS_ADMIN / eBPF）与消费端可以分离部署；同一份 SCAP 可以被 Falco 做在线告警、又被 Stratoshark 做离线逐条回放；libsinsp 的规则引擎不需要为「读文件」和「读内核」写两套逻辑。代价是格式兼容性成了硬约束——新事件类型必须同时进 libscap 的编码层与 libsinsp 的解析层。
 
@@ -58,8 +57,7 @@ Falco 的插件框架让这些库可以适配 syscall 之外的多种数据源�
 
 - [**Tetragon**](https://github.com/cilium/tetragon) 主打 Kubernetes 感知的可观测性与安全策略执行。它把策略直接下推到 eBPF 中执行，声称能在提供实时运行时策略执行的同时降低开销。
 
-{{< figure src="/images/posts/cncf/1098-from-pcap-to-scap-how-falcos-libraries-registries-and-plugins-enable-cloud-native-insights/02-compare.svg"
-    caption="两条路线的侧重差别：Falco / Stratoshark 把重心放在数据可留存、可回放的取证链路上，Tracee / Tetragon 更强调实时检测与策略下推。" >}}
+![两条路线的侧重差别：Falco / Stratoshark 把重心放在数据可留存、可回放的取证链路上，Tracee / Tetragon 更强调实时检测与策略下推。](/images/posts/cncf/1098-from-pcap-to-scap-how-falcos-libraries-registries-and-plugins-enable-cloud-native-insights/02-compare.svg)
 
 **Falco** 与 **Stratoshark** 的区别点在于可接近性与灵活性。Falco 的插件架构，加上 Stratoshark 读取 SCAP 做事后取证的能力，把类 Wireshark 的体验带到了 Linux 内核与云原生世界。这两者的组合还弥合了系统调用数据与上层云、Kubernetes 日志抽象之间的鸿沟，无论目的是安全还是性能调优。
 

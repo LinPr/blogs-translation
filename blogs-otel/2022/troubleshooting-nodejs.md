@@ -294,7 +294,7 @@ OpenTelemetry 不保证与其他通过 monkey patching 实现魔法的 APM 库�
 
 - [Opentelemetry-js GitHub 仓库](https://github.com/open-telemetry/opentelemetry-js)
 - [OpenTelemetry Bootcamp](https://www.aspecto.io/opentelemetry-bootcamp/)
-- [OpenTelemetry 文档](/docs/)
+- [OpenTelemetry 文档](https://opentelemetry.io/docs/)
 
 ### 我该使用厂商方案吗？
 
@@ -305,7 +305,7 @@ OpenTelemetry 不保证与其他通过 monkey patching 实现魔法的 APM 库�
 - 跟进最新 OpenTelemetry 版本
 - 实现最佳实践，避免上述坑
 
-OpenTelemetry 厂商列表见 [Vendors](/ecosystem/vendors/)。
+OpenTelemetry 厂商列表见 [Vendors](https://opentelemetry.io/ecosystem/vendors/)。
 
 _本文的一个版本[最初发布](originally posted)在 Aspecto 博客上。_
 

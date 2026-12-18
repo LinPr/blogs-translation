@@ -15,7 +15,7 @@
 
 ## 导读
 
-[OpenTelemetry 终端用户 SIG](/community/end-user/) 近期对社区做了调研，想了解 [OpenTelemetry 文档](/docs/) 的用户友好程度。在更早的一次调查中，三分之二的受访者把“完善的文档”列为他们在上手 OpenTelemetry 时最希望拥有的顶级资源。于是我们决定再深入挖一挖。（全文分 4 个小节展开。）
+[OpenTelemetry 终端用户 SIG](https://opentelemetry.io/community/end-user/) 近期对社区做了调研，想了解 [OpenTelemetry 文档](https://opentelemetry.io/docs/) 的用户友好程度。在更早的一次调查中，三分之二的受访者把“完善的文档”列为他们在上手 OpenTelemetry 时最希望拥有的顶级资源。于是我们决定再深入挖一挖。（全文分 4 个小节展开。）
 
 ---
 
@@ -28,9 +28,9 @@
 - 受访者希望能有**更多视觉辅助**，比如图示和截图。
 - 在我们询问的三类文档（组件概念、安装说明、故障排查）中，**故障排障文档**被认为最需要改进。
 - 当被问及最希望在 OTel 文档中新增什么信息时，最多的回答是**更多示例**和**更广覆盖**——深度和广度都要。
-- [Collector](/docs/collector/) 文档是查阅最频繁的资源，这一发现与 SIG Communications [年终回顾](../year-in-review/#which-pages-were-the-most-popular) 中的页面浏览分析一致。
-- 经过归一化与加权后，[Java](/docs/languages/java/) 文档获得**最高综合评分**，反映出近期对其[组织结构](../year-in-review/#ia-improvements)改进的积极影响。与之相反，[Swift](/docs/languages/swift/) 文档综合评分最低。
-- 在最受欢迎的六套文档中，[JavaScript](/docs/languages/js/) 文档评分**最低**。
+- [Collector](https://opentelemetry.io/docs/collector/) 文档是查阅最频繁的资源，这一发现与 SIG Communications [年终回顾](../year-in-review/#which-pages-were-the-most-popular) 中的页面浏览分析一致。
+- 经过归一化与加权后，[Java](https://opentelemetry.io/docs/languages/java/) 文档获得**最高综合评分**，反映出近期对其[组织结构](../year-in-review/#ia-improvements)改进的积极影响。与之相反，[Swift](https://opentelemetry.io/docs/languages/swift/) 文档综合评分最低。
+- 在最受欢迎的六套文档中，[JavaScript](https://opentelemetry.io/docs/languages/js/) 文档评分**最低**。
 
 ## 详细洞察
 
@@ -42,11 +42,11 @@
 
 #### 问：你在查找 OpenTelemetry 信息时，主要依赖哪个来源？
 
-- 总体上，多数受访者（52%）依赖 [opentelemetry.io](/docs/) 文档。
+- 总体上，多数受访者（52%）依赖 [opentelemetry.io](https://opentelemetry.io/docs/) 文档。
 - 处于可观测性实践早期的受访者（初学者和中级）更倾向于使用 opentelemetry.io 文档。
 - 专家级可观测性从业者更偏好代码仓库的文档。
 
-> **以 [opentelemetry.io](/docs/) 为主信息源的受访者**<br>_按可观测性知识水平_
+> **以 [opentelemetry.io](https://opentelemetry.io/docs/) 为主信息源的受访者**<br>_按可观测性知识水平_
 >
 > | 初学者 | 中级 | 专家 |
 > | :---: | :---: | :---: |
@@ -56,7 +56,7 @@
 
 #### 问：你希望在 opentelemetry.io 上新增哪些当前没有的功能或信息？
 
-我们请受访者用自己的话描述，希望 [opentelemetry.io](/docs/) 文档新增什么。我们大致把回答归为六类，有些答案跨多类。完整回答见 [Docs Usability Survey Responses](https://docs.google.com/spreadsheets/d/1kpJQYiEGtpZorICbl-QfYL3mKfeoRLiUywvKcV8fcNA)。
+我们请受访者用自己的话描述，希望 [opentelemetry.io](https://opentelemetry.io/docs/) 文档新增什么。我们大致把回答归为六类，有些答案跨多类。完整回答见 [Docs Usability Survey Responses](https://docs.google.com/spreadsheets/d/1kpJQYiEGtpZorICbl-QfYL3mKfeoRLiUywvKcV8fcNA)。
 
 - 更多示例：17（35%）
 - 更深或更广覆盖：13（27%）
@@ -65,7 +65,7 @@
 - 其他：2（4%）
 - 未作答：7（15%）
 
-![按类别统计功能请求数量的横向条形图](feature-request.png)
+![按类别统计功能请求数量的横向条形图](<https://opentelemetry.io/blog/2024/otel-docs-survey/feature-request.png)
 
 #### 问：解释 OpenTelemetry 概念时，更多视觉辅助（例如图示和截图）是否有帮助？
 
@@ -77,19 +77,19 @@
 
 多数受访者认为组件概念文档处于平均水平，最高评分为 3。
 
-![展示用户对组件概念文档评分（1 低 到 5 高）百分比的堆叠行图](component-explanations.png)
+![展示用户对组件概念文档评分（1 低 到 5 高）百分比的堆叠行图](<https://opentelemetry.io/blog/2024/otel-docs-survey/component-explanations.png)
 
 #### 问：OpenTelemetry 的安装说明有多直接、多易用？
 
 多数受访者认为 OTel 说明优于平均，最高评分为 4。中级可观测性知识的受访者评分高于专家：55% 的中级者给安装说明打 4 或 5 分，而专家中只有 17%。
 
-![展示用户对安装说明评分（1 低 到 5 高）百分比的堆叠行图](installation-instructions.png)
+![展示用户对安装说明评分（1 低 到 5 高）百分比的堆叠行图](<https://opentelemetry.io/blog/2024/otel-docs-survey/installation-instructions.png)
 
 #### 问：故障排障部分有多全面？
 
 多数受访者认为这部分文档需要改进。只有 15% 给故障排障文档打 4 或 5 分，且他们都是中级受访者。没有专家级受访者给故障排障文档打高于 3 的分。
 
-![展示用户对故障排障文档评分（1 低 到 5 高）百分比的堆叠行图](troubleshooting.png)
+![展示用户对故障排障文档评分（1 低 到 5 高）百分比的堆叠行图](<https://opentelemetry.io/blog/2024/otel-docs-survey/troubleshooting.png)
 
 #### 问：你对下列语言和组件的 OTel 文档使用体验打几分？
 
@@ -98,7 +98,7 @@
 - Collector 文档使用最多：77% 的受访者为它打分。
 - 接下来五套文档受欢迎程度接近，50%–67% 的受访者打分。
 
-![展示各 OTel 组件评分数的横向条形图](top-six-bar.png)
+![展示各 OTel 组件评分数的横向条形图](<https://opentelemetry.io/blog/2024/otel-docs-survey/top-six-bar.png)
 
 以下是所有语言和组件的评分表。结果经归一化和加权后，可看到额外洞察：
 
@@ -150,7 +150,7 @@
 
 - [#otel-sig-end-user Slack 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
 - [#otel-comms Slack 频道](https://cloud-native.slack.com/archives/C02UN96HZH6)
-- [终端用户资源页面](/community/end-user/)
+- [终端用户资源页面](https://opentelemetry.io/community/end-user/)
 
 ---
 

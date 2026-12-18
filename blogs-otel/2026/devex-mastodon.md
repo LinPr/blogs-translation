@@ -17,7 +17,7 @@
 
 ## 导读
 
-2025 年初，OpenTelemetry Developer Experience SIG [发布了首次社区调研的结果](/blog/2025/devex-survey/)。其中一个最鲜明的主题很清楚：团队希望看到更多关于 OpenTelemetry SDK 和 OpenTelemetry Collector 在生产环境中实际使用的真实案例。（全文分 7 个小节展开。）
+2025 年初，OpenTelemetry Developer Experience SIG [发布了首次社区调研的结果](https://opentelemetry.io/blog/2025/devex-survey/)。其中一个最鲜明的主题很清楚：团队希望看到更多关于 OpenTelemetry SDK 和 OpenTelemetry Collector 在生产环境中实际使用的真实案例。（全文分 7 个小节展开。）
 
 ---
 
@@ -61,7 +61,7 @@ OpenTelemetry 成为默认选择，因为它允许每个 Mastodon 服务器运�
 - 通过 OpenTelemetry Collector 路由遥测数据
 - 完全禁用遥测
 
-Mastodon 核心组织并不追踪外部实例如何处理可观测性。重要的是发出的遥测数据严格遵守 **[OpenTelemetry 语义约定](/docs/specs/semconv/)**，使其在任何地方都能使用。
+Mastodon 核心组织并不追踪外部实例如何处理可观测性。重要的是发出的遥测数据严格遵守 **[OpenTelemetry 语义约定](https://opentelemetry.io/docs/specs/semconv/)**，使其在任何地方都能使用。
 
 > 💡 **译注**：SemConv（语义约定）是 OpenTelemetry 对属性命名与取值的标准化规范。Mastodon 坚持 SemConv，意味着其发出的数据可以被任何遵循标准的服务消费，从而避免厂商特定的数据模型，保持与更广泛 OTel 生态的兼容性。
 
@@ -73,7 +73,7 @@ Mastodon 的 Collector 架构刻意保持最小化。
 
 每个 Kubernetes 命名空间部署一个 OpenTelemetry Collector，处理所有遥测信号：traces、metrics 和 logs。没有分开的 gateway 与 agent 层、没有复杂的路由层、也没有自定义部署工具。
 
-![Mastodon Nodes 架构图](mastodon-nodes.png)
+![Mastodon Nodes 架构图](https://opentelemetry.io/blog/2026/devex-mastodon/mastodon-nodes.png)
 
 考虑到其规模与流量，这种架构已绰绰有余。
 
@@ -85,7 +85,7 @@ Mastodon 的 Collector 架构刻意保持最小化。
 
 为将运维开销降到最低，Mastodon 依赖：
 
-- 面向 Kubernetes 的 [OpenTelemetry Operator](/docs/platforms/kubernetes/operator/)
+- 面向 Kubernetes 的 [OpenTelemetry Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/)
 - Argo CD，用于基于 Git 的部署与晋升
 
 每个 Collector 定义为一个 `OpenTelemetryCollector` 自定义资源。然后，Kubernetes 自动处理调谐、重启和生命周期管理。

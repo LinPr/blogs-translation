@@ -27,7 +27,7 @@
 
 多亏这份热爱，我最近又有了一个大想法：为什么不把日志分析和跑步结合起来？我的最终目标并不是提高配速之类的，纯粹是觉得好玩——而且在这个越来越互联的世界里，攒一点真实的 IoT 经验是好事。
 
-[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 提供的能力正好适合这个项目。如果你还不了解 Loki：它是受 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 启发的开源、可水平扩展、高可用、多租户日志聚合系统，也是 Grafana Labs 的日志分析产品 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud Logs](/products/cloud/?pg=blog&plcmt=body-txt) 的底座。
+[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 提供的能力正好适合这个项目。如果你还不了解 Loki：它是受 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 启发的开源、可水平扩展、高可用、多租户日志聚合系统，也是 Grafana Labs 的日志分析产品 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud Logs](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的底座。
 
 这个 Loki 与跑步的混搭想法，来自我和好友兼跑友 Stefan 的一次讨论。Stefan，你自己介绍一下吧：
 
@@ -43,16 +43,15 @@
 
 由于我们希望对设备采集的数据做分析，我们决定把数据统一汇聚到云端。我们还需要一个可扩展的——也就是无状态的——基础设施，来监听来自边缘设备可能极为海量的数据。然后，还需要一个可扩展的层把数据持久化，并允许我们查询。
 
-我们做的第一件事，是用 Garmin 的 CONNECT IQ 软件开发套件构建一个跑在智能手机上的设备应用。它从设备的传感器读取信息，发给我们部署的 [Grafana Agent](/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt)，由 Agent 把数据持久化到 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 中。
+我们做的第一件事，是用 Garmin 的 CONNECT IQ 软件开发套件构建一个跑在智能手机上的设备应用。它从设备的传感器读取信息，发给我们部署的 [Grafana Agent](https://grafana.com/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt)，由 Agent 把数据持久化到 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 中。
 
-通常，Grafana Agent 的职责是抓取指标、监听 trace、读取日志文件；但它格外好用的地方在于，我们可以把它配置成同时[监听传入的 JSON 载荷](/docs/agent/latest/configuration/integrations/integrations-next/app-agent-receiver-config/?pg=how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics&plcmt=in-text)。这样一来，我们就有了一个无状态的监听器。
+通常，Grafana Agent 的职责是抓取指标、监听 trace、读取日志文件；但它格外好用的地方在于，我们可以把它配置成同时[监听传入的 JSON 载荷](https://grafana.com/docs/agent/latest/configuration/integrations/integrations-next/app-agent-receiver-config/?pg=how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics&plcmt=in-text)。这样一来，我们就有了一个无状态的监听器。
 
 把 Agent 塞进容器、扔到 Google Cloud Run 上，我们就得到了一个无状态且可扩展的层。最后，我们把 Grafana Agent 配置成把数据发送到 Grafana Cloud Logs。
 
-{{< figure src="/images/posts/grafana/1018-how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics/01-iot-path.svg"
-    caption="三段式 IoT 接入链路：手表通过 BLE 把 JSON 交给手机上的 Connect IQ 应用，手机以 HTTPS POST 打到 Cloud Run 上的 Grafana Agent，Agent 再写入 Grafana Cloud Logs，最后由 Grafana 仪表盘用 LogQL 查询。" >}}
+![三段式 IoT 接入链路：手表通过 BLE 把 JSON 交给手机上的 Connect IQ 应用，手机以 HTTPS POST 打到 Cloud Run 上的 Grafana Agent，Agent 再写入 Grafana Cloud Logs，最后由 Grafana 仪表盘用 LogQL 查询。](/images/posts/grafana/1018-how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics/01-iot-path.svg)
 
-（如果你还没有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，[现在可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+（如果你还没有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，[现在可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 ## 把一切串起来
 
@@ -194,16 +193,16 @@ avg_over_time({app="lokiruns"}
 1. 选对日志流：`{app="lokiruns"}`
 2. 去掉非 JSON 的部分（例如 `timestamp="2022-07-30 10:36:39 +0000 UTC" kind=log message="`），用 `| logfmt | line_format` 配合行模板 ``{{.message}}``
 3. 用 `| json` 解析带传感器数据的 JSON 消息
-4. unwrap 出数值，以便用于[聚合函数](/blog/2021/01/11/how-to-use-logql-range-aggregations-in-loki/?pg=how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics&plcmt=in-text)：`| unwrap heartrate`
+4. unwrap 出数值，以便用于[聚合函数](https://grafana.com/blog/2021/01/11/how-to-use-logql-range-aggregations-in-loki/?pg=how-runners-and-cyclists-can-sync-garmin-devices-to-grafana-cloud-to-analyze-fitness-metrics&plcmt=in-text)：`| unwrap heartrate`
 5. 按用户对时间区间求平均：`avg_over_time (... [2s]) by (user)`
 
 你会得到类似下面这样的仪表盘。这里我们监控最后位置、心率随时间变化、配速随时间变化、速度随时间变化，以及最后的心率值。
 
-查看这些指标，对分析你的跑步表现和当前体能状态很有帮助。在 Grafana 9.1 里，你甚至可以[把仪表盘设为公开](/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=blog&plcmt=body-txt)，如果你想把自己的最近一次跑程分享给教练、朋友或家人。
+查看这些指标，对分析你的跑步表现和当前体能状态很有帮助。在 Grafana 9.1 里，你甚至可以[把仪表盘设为公开](https://grafana.com/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=blog&plcmt=body-txt)，如果你想把自己的最近一次跑程分享给教练、朋友或家人。
 
 感谢阅读——祝你跑得快、骑得猛、练得久！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace 和仪表盘最省事的方式。我们有慷慨的永久免费额度，以及适配各种用例的付费方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、trace 和仪表盘最省事的方式。我们有慷慨的永久免费额度，以及适配各种用例的付费方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -53,8 +53,7 @@
 
 下图是这套治理思路的三个阶段，以及每个阶段的产出物流向下一阶段的方式：
 
-{{< figure src="/images/posts/cncf/412-building-a-kubernetes-platform-how-and-why-to-apply-governance-and-policy/01-governance-phases.svg"
-    caption="治理三阶段：先在被动模式下识别违规并产出 Action Items，逐条修复后再把稳定的策略推到 CI/CD 与准入控制器上阻断。" >}}
+![治理三阶段：先在被动模式下识别违规并产出 Action Items，逐条修复后再把稳定的策略推到 CI/CD 与准入控制器上阻断。](/images/posts/cncf/412-building-a-kubernetes-platform-how-and-why-to-apply-governance-and-policy/01-governance-phases.svg)
 
 ### 识别（Identify）
 

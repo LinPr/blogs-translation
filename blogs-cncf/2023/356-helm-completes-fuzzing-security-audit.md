@@ -35,8 +35,7 @@
 
 下图是这套链路的四个环节，也是「持续」二字的具体含义：
 
-{{< figure src="/images/posts/cncf/356-helm-completes-fuzzing-security-audit/01-fuzz-loop.svg"
-    caption="Helm 的持续模糊测试链路：fuzzer 跟随 OSS-Fuzz 每日对最新 commit 构建运行，命中崩溃后开 issue 复现，修复完成而 fuzzer 永久保留，形成回归防线。" >}}
+![Helm 的持续模糊测试链路：fuzzer 跟随 OSS-Fuzz 每日对最新 commit 构建运行，命中崩溃后开 issue 复现，修复完成而 fuzzer 永久保留，形成回归防线。](/images/posts/cncf/356-helm-completes-fuzzing-security-audit/01-fuzz-loop.svg)
 
 Helm 用 Go 语言编写，因此不受内存破坏类问题影响。对 Go 代码做 fuzzing 能发现的是 panic，例如切片或索引越界、nil 指针解引用、非法的类型断言、超时，以及内存耗尽。本次合作结束时共发现 9 个问题，除 1 个之外全部修复。各问题的详细拆解请参阅报告。
 

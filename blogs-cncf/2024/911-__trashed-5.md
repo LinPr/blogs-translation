@@ -120,8 +120,7 @@ Dynamic 策略与 Default 策略不同，它允许你通过更新控制策略的
 
 下面用一张图展示这三类 CRD 的关系：一条 `AuthorizationPolicy` 把「保护哪个目标」和「谁被允许访问」绑定在一起。
 
-{{< figure src="/images/posts/cncf/911-__trashed-5/02-linkerd-authz-crds.svg"
-    caption="Linkerd 的授权模型：Server 描述受保护的流量目标，MeshTLSAuthentication 描述客户端身份，AuthorizationPolicy 通过 targetRef 与 requiredAuthenticationRefs 将两者连接。" >}}
+![Linkerd 的授权模型：Server 描述受保护的流量目标，MeshTLSAuthentication 描述客户端身份，AuthorizationPolicy 通过 targetRef 与 requiredAuthenticationRefs 将两者连接。](/images/posts/cncf/911-__trashed-5/02-linkerd-authz-crds.svg)
 
 一组 CRD 让你指定要针对的流量目标（要么是一个 ***Server***，要么是它流量中的一个子集 ***HTTPRoute***）。另一组 CRD 表示认证规则（要么是基于 mesh 身份的 ***MeshTLSAuthentication***，要么是要求客户端必须属于某些 IP 子网的 ***NetworkAuthentication***），这些规则必须作为策略的一部分被满足。最后还有一个表示 ***AuthorizationPolicy*** 本身的 CRD，它把第一组 CRD 中的某个自定义资源（要保护的流量目标）映射到第二组 CRD 中的某一个（在允许访问该目标之前所需的认证）。
 
@@ -207,8 +206,7 @@ spec:
 
 下图对比了这两类策略在授权依据、粒度与可观测性上的差异：
 
-{{< figure src="/images/posts/cncf/911-__trashed-5/01-l4-vs-l7.svg"
-    caption="L4 策略依赖 Pod 标签与端口，L7 策略依赖 mTLS 服务身份；前者开箱可用但无法记录安全事件，后者粒度更细但需要运行 service mesh。" >}}
+![L4 策略依赖 Pod 标签与端口，L7 策略依赖 mTLS 服务身份；前者开箱可用但无法记录安全事件，后者粒度更细但需要运行 service mesh。](/images/posts/cncf/911-__trashed-5/01-l4-vs-l7.svg)
 
 ## 结论
 

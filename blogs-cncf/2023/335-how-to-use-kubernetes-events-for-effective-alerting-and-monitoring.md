@@ -184,8 +184,7 @@ Events:
 
 下图是这条链路：
 
-{{< figure src="/images/posts/cncf/335-how-to-use-kubernetes-events-for-effective-alerting-and-monitoring/01-event-flow.svg"
-    caption="事件从 kube-apiserver 到 Grafana 告警的链路：Agent 通过 eventhandler_config 从 API 侧 watch 事件并转发到 Loki，Grafana 再用 LogQL 查询并触发告警。" >}}
+![事件从 kube-apiserver 到 Grafana 告警的链路：Agent 通过 eventhandler_config 从 API 侧 watch 事件并转发到 Loki，Grafana 再用 LogQL 查询并触发告警。](/images/posts/cncf/335-how-to-use-kubernetes-events-for-effective-alerting-and-monitoring/01-event-flow.svg)
 
 ### Metrics eventhandler
 

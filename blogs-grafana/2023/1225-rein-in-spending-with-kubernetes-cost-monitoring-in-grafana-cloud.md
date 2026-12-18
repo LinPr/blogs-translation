@@ -21,9 +21,9 @@
 
 ---
 
-正因如此，我们很高兴在 Grafana Cloud 中推出 [Kubernetes 成本监控](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/manage-costs/?pg=blog&plcmt=body-txt)这一新特性。Kubernetes 成本监控受我们内部成本管理经验的启发，实时度量并分摊基础设施与容器成本。它也与近期发布的[资源利用效率特性](/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=blog&plcmt=body-txt)相辅相成，两者都包含在 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案中，而该方案在 Grafana Cloud 的所有档位中可用。
+正因如此，我们很高兴在 Grafana Cloud 中推出 [Kubernetes 成本监控](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/manage-costs/?pg=blog&plcmt=body-txt)这一新特性。Kubernetes 成本监控受我们内部成本管理经验的启发，实时度量并分摊基础设施与容器成本。它也与近期发布的[资源利用效率特性](https://grafana.com/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=blog&plcmt=body-txt)相辅相成，两者都包含在 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案中，而该方案在 Grafana Cloud 的所有档位中可用。
 
-Kubernetes 成本监控特性基于 [OpenCost](https://www.opencost.io/)，这是一个[开源成本监控工具](https://github.com/opencost/opencost)，提供对 Kubernetes 当前与历史开销及资源分配的可见性。OpenCost 已成为 Grafana Labs 理解自身 Kubernetes 云开销、提升效率的重要资源，我们近期也[加入了 OpenCost 社区](/blog/2023/02/02/how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes/?pg=blog&plcmt=body-txt)，成为贡献伙伴。
+Kubernetes 成本监控特性基于 [OpenCost](https://www.opencost.io/)，这是一个[开源成本监控工具](https://github.com/opencost/opencost)，提供对 Kubernetes 当前与历史开销及资源分配的可见性。OpenCost 已成为 Grafana Labs 理解自身 Kubernetes 云开销、提升效率的重要资源，我们近期也[加入了 OpenCost 社区](https://grafana.com/blog/2023/02/02/how-grafana-labs-uses-and-contributes-to-opencost-the-open-source-project-for-real-time-cost-monitoring-in-kubernetes/?pg=blog&plcmt=body-txt)，成为贡献伙伴。
 
 在这篇博客中，我们将深入 Grafana Cloud 中 Kubernetes 成本监控的技术细节。我们也会探讨它对站点可靠性工程师（SRE）、Kubernetes 管理员与工程负责人的诸多好处——他们每个人都能以不同方式使用这套方案，对自己的 Kubernetes 成本获得细粒度控制。
 
@@ -34,7 +34,7 @@ Kubernetes 成本监控是 Grafana Cloud 中 Kubernetes Monitoring 方案的一�
 - **细粒度成本可见性。** 获得跨集群舰队（fleet）的成本明细，从而找出资源密集的组件并合理分配资源，例如 pods、deployments 与持久卷（PV）。
 - **实时成本监控。** 借助 Grafana 端到端的 Kubernetes 监控方案，主动发现与成本相关的异常或资源消耗尖峰。
 - **扩缩容评估。** 通过 Kubernetes 的自动扩缩工具（如水平与垂直 autoscaler）基于需求动态调整资源，从而准确预测扩缩容带来的成本影响。
-- **更快解决问题。** 把成本监控与我们的[资源利用效率特性](/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt#resource-utilization-efficiency)结合，找出资源瓶颈并改善整体性能。
+- **更快解决问题。** 把成本监控与我们的[资源利用效率特性](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/navigate-k8s-monitoring/?pg=blog&plcmt=body-txt#resource-utilization-efficiency)结合，找出资源瓶颈并改善整体性能。
 
 > 💡 **译注**：**OpenCost** 的核心思路是「**用请求量而不是用量来分摊成本**」。Kubernetes 里每个容器都会声明 `requests`（调度时预留的量），节点本身有价格（来自云厂商价目表）。OpenCost 按时间加权算出「每个 Pod 占据了节点多少比例的 requests」，再乘以节点单价，就得到该 Pod 的分摊成本。这带来一个非常重要的推论：**成本由 `requests` 决定，而不是由实际使用量决定**。所以你常见的现象——「集群 CPU 实际利用率只有 15%，但账单按 100% 收」——在 OpenCost 里会如实呈现为「这些 Pod 在为它们申请了却没用到的资源付钱」。这也解释了为什么本文反复强调「right-sizing resource requests」：调小 requests 在这套模型里是**直接、立即**的省钱手段，而调小实际负载不一定。
 
@@ -70,7 +70,7 @@ Kubernetes 成本监控是 Grafana Cloud 中 Kubernetes Monitoring 方案的一�
 ### Grafana Cloud 中的 Kubernetes 成本监控如何帮助 SRE？
 
 - SRE 可以监控并分析 Kubernetes 中单个 Pod 的成本。通过理解 Pod 层级的成本构成，他们能找出成本密集的 deployment 或 service，并调整资源利用，例如修改副本数或对资源 requests 做合理设置（right-sizing）。
-- SRE 可以把成本监控作为[事件管理](/products/cloud/incident/?pg=blog&plcmt=body-txt)的一个因素。例如，如果成本突然上升并伴随性能下降，他们可以优先排查并解决问题，防止成本进一步升级。
+- SRE 可以把成本监控作为[事件管理](https://grafana.com/products/cloud/incident/?pg=blog&plcmt=body-txt)的一个因素。例如，如果成本突然上升并伴随性能下降，他们可以优先排查并解决问题，防止成本进一步升级。
 
 ### Grafana Cloud 中的 Kubernetes 成本监控如何帮助 Kubernetes 管理员？
 
@@ -87,13 +87,13 @@ Kubernetes 成本监控是 Grafana Cloud 中 Kubernetes Monitoring 方案的一�
 
 ## 了解更多 Grafana Cloud 中的 Kubernetes Monitoring
 
-通过持续监控与优化，你可以消除不必要的开支、提升成本效率、最大化投资回报。借助 Kubernetes 成本监控，你可以掌控预算，并落实[主动告警机制](/blog/2023/03/17/how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt#migrating-existing-kubernetes-alerts-to-grafana-cloud)，在资源分配、扩缩策略与技术投资上做出数据驱动的决策。
+通过持续监控与优化，你可以消除不必要的开支、提升成本效率、最大化投资回报。借助 Kubernetes 成本监控，你可以掌控预算，并落实[主动告警机制](https://grafana.com/blog/2023/03/17/how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/?pg=blog&plcmt=body-txt#migrating-existing-kubernetes-alerts-to-grafana-cloud)，在资源分配、扩缩策略与技术投资上做出数据驱动的决策。
 
 而通过把现有仪表盘统一到 Grafana Cloud 之中，你最终会构建一个按需定制、并且因为我们的 Kubernetes Monitoring 方案提供开箱即用特性而更强大的 Kubernetes 生态。
 
-想了解更多 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的解决方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)，或按需观看我们的[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)网络研讨会。
+想了解更多 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的解决方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)，或按需观看我们的[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)网络研讨会。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——请[立即注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户，长期保留，以及访问全部企业级插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——请[立即注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户，长期保留，以及访问全部企业级插件。*
 
 ---
 

@@ -60,7 +60,7 @@
 
 Langfuse 和 ClickStack 都跑在 ClickHouse 上。再加上用于分析的 ClickHouse Cloud、由 ClickHouse 托管的 PostgreSQL 负责事务、ClickPipes 负责数据搬运，整套技术栈跑在一个平台上。
 
-{{< figure src="/images/posts/clickhouse/blog-0060-agentic-coding-app/01-layers.svg" caption="ClickShop 的分层：三层业务（前端、分析侧的 ClickHouse、事务侧的 PostgreSQL，由 ClickPipes 打通）叠上两套边界清晰的可观测——ClickStack 看基础设施，Langfuse 看 LLM 调用。" >}}
+![ClickShop 的分层：三层业务（前端、分析侧的 ClickHouse、事务侧的 PostgreSQL，由 ClickPipes 打通）叠上两套边界清晰的可观测——ClickStack 看基础设施，Langfuse 看 LLM 调用。](/images/posts/clickhouse/blog-0060-agentic-coding-app/01-layers.svg)
 
 ## 为什么选 agentic coding，为什么是现在
 

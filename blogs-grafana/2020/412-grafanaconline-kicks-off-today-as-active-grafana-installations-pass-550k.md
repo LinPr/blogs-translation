@@ -30,13 +30,13 @@ GrafanaCONline 今天开幕！
 - Grafana Cloud Prometheus 每月 60 万亿个样本
 - Grafana Cloud Loki 每月 500 TB
 
-Torkel 还会就[即将发布的 Grafana 7.0](/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text) 透露一些令人期待的线索。
+Torkel 还会就[即将发布的 Grafana 7.0](https://grafana.com/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text) 透露一些令人期待的线索。
 
-主题演讲的直播可以在[这里](/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text)观看。用邮箱登录一次之后，你就能访问 GrafanaCONline 的全部演讲。
+主题演讲的直播可以在[这里](https://grafana.com/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text)观看。用邮箱登录一次之后，你就能访问 GrafanaCONline 的全部演讲。
 
 别忘了，活动期间你可以在 Slack 上和 Grafana 社区交流、获取 Grafana Labs 团队的最新消息。在[这里](https://slack.grafana.com/?pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text)注册并加入 `#grafanaconline` 频道。
 
-希望你能赶上我们接下来几周安排的精彩场次！如果无法看完全部直播，点播录像会通过[日程页](/about/events/grafanacon/2020/?pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text#schedule)上的链接提供。
+希望你能赶上我们接下来几周安排的精彩场次！如果无法看完全部直播，点播录像会通过[日程页](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-kicks-off-today-as-active-grafana-installations-pass-550k&plcmt=in-text#schedule)上的链接提供。
 
 > 💡 **译注**：这三个数字之所以要分开念，是因为它们的统计口径完全不同。「55 万活跃安装」是自托管侧的装机量，靠的是匿名 usage stats 上报（Grafana 实例默认会向 Grafana Labs 发送版本、插件、数据源类型等聚合信息），不包含 Cloud 托管实例，也不代表人头数——一个安装可能服务上百人。「每月 60 万亿样本」是写入量而非存储量，按 30 天折算约合每秒 2300 万个样本，这个量级决定了 Grafana Cloud 的指标后端必须是水平分片的 Cortex/Mimir 架构，单机 Prometheus 无法承载。「每月 500 TB」是日志的原始写入体积，Loki 只索引标签、不索引日志正文，所以这个数字能压到可接受的成本区间，换成全文索引的方案存储开销会高一个数量级。三个数字合起来看，才是 Grafana 当时「自托管广度 + 托管写入强度」的完整画像。
 

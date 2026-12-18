@@ -47,11 +47,11 @@ Grafana 的 dashboard UI 一切都是为了搭建可视化 dashboard。**Explore
 
 对基础设施监控与事故响应来说，你不再需要切到别的工具去查到底哪里出了问题。**Explore** 让你能深入指标与日志寻找原因。Grafana 新的日志数据源 [Loki](https://github.com/grafana/loki) 与 Explore 紧密集成，让你可以并排查看指标与日志，从而把两者关联起来。
 
-**Explore** 是 Grafana 的一次范式变化。它创造了一种新的交互式调试工作流，把可观测性的两大支柱——指标与日志——整合在一起。Explore 支持所有数据源，但针对 [Prometheus](/oss/prometheus/?pg=grafana-v6-0-released&plcmt=in-text) 我们定制了查询编辑器与交互体验，以提供尽可能好的探索体验。
+**Explore** 是 Grafana 的一次范式变化。它创造了一种新的交互式调试工作流，把可观测性的两大支柱——指标与日志——整合在一起。Explore 支持所有数据源，但针对 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-v6-0-released&plcmt=in-text) 我们定制了查询编辑器与交互体验，以提供尽可能好的探索体验。
 
 ### Explore 与 Prometheus
 
-Explore 提供了新的 [Prometheus 查询编辑器](/docs/features/explore/?pg=grafana-v6-0-released&plcmt=in-text#prometheus-specific-features)。这个新编辑器有更好的自动补全、指标树选择器、与 Explore 表格视图的联动（便于按 label 过滤），以及能自动给查询套上函数的提示。Prometheus 与 Grafana Loki 之间也有集成（详见下文 Loki 部分），可以在指标查询与日志查询之间跳转，并保留 label 过滤器。
+Explore 提供了新的 [Prometheus 查询编辑器](https://grafana.com/docs/features/explore/?pg=grafana-v6-0-released&plcmt=in-text#prometheus-specific-features)。这个新编辑器有更好的自动补全、指标树选择器、与 Explore 表格视图的联动（便于按 label 过滤），以及能自动给查询套上函数的提示。Prometheus 与 Grafana Loki 之间也有集成（详见下文 Loki 部分），可以在指标查询与日志查询之间跳转，并保留 label 过滤器。
 
 ### Explore 分屏
 
@@ -65,13 +65,13 @@ Explore 里的日志探索与可视化能力对所有数据源开放，但目前
 
 Loki 是一个水平可扩展、高可用、多租户的日志聚合系统，灵感来自 Prometheus。它的设计非常注重成本效益：它不索引日志正文，而是为每个日志流索引一组 label。查询 Loki 里的日志，方式类似于在 Prometheus 里用 label 选择器查询。它用 label 对日志流分组，而这些 label 可以做到与你的 Prometheus label 对齐。
 
-了解更多关于 Grafana Loki 的内容，请看[这里](https://github.com/grafana/loki)或 [Grafana Labs 托管的 Loki](/loki?pg=grafana-v6-0-released&plcmt=in-text)。
+了解更多关于 Grafana Loki 的内容，请看[这里](https://github.com/grafana/loki)或 [Grafana Labs 托管的 Loki](https://grafana.com/loki?pg=grafana-v6-0-released&plcmt=in-text)。
 
 Explore 让你可以查询日志，并提供了新的日志面板。近期我们还会给 Explore 增加对其他日志源的支持，下一个计划中的集成是 Elasticsearch。
 
 下图示意这一屏里信号是怎么被组织起来的：
 
-{{< figure src="/images/posts/grafana/150-grafana-v6-0-released/01-fanout.svg" caption="Explore 把「临时查询」做成一个入口，向下扇出到不同数据源；指标与日志共用的 label 过滤器是它能把两边对齐的关键，也是 Loki 与 Prometheus 用同一套 label 模型带来的直接收益。" >}}
+![Explore 把「临时查询」做成一个入口，向下扇出到不同数据源；指标与日志共用的 label 过滤器是它能把两边对齐的关键，也是 Loki 与 Prometheus 用同一套 label 模型带来的直接收益。](/images/posts/grafana/150-grafana-v6-0-released/01-fanout.svg)
 
 ## 全新的 Panel Editor
 
@@ -89,11 +89,11 @@ Grafana v6.0 的全部工作中很大一部分花在了迁移到 React 上。这
 
 对 [Google Stackdriver](https://cloud.google.com/stackdriver/) 的内置支持在 Grafana 6.0 中正式发布。beta 支持是在 Grafana 5.3 中加入的，此后我们做了大量改进。
 
-入门请读这份指南：[在 Grafana 中使用 Google Stackdriver](/docs/features/datasources/stackdriver/?pg=grafana-v6-0-released&plcmt=in-text)。
+入门请读这份指南：[在 Grafana 中使用 Google Stackdriver](https://grafana.com/docs/features/datasources/stackdriver/?pg=grafana-v6-0-released&plcmt=in-text)。
 
 ## Azure Monitor 数据源
 
-v6.0 发布的目标之一，是支持三大主流云。Amazon Cloudwatch 多年来一直是核心数据源，Google Stackdriver 现在也被支持了。去年我们为 Azure Monitor 开发了一个外部插件，而在这个版本里，该[插件](/plugins/grafana-azure-monitor-datasource?pg=grafana-v6-0-released&plcmt=in-text)被移入 Grafana，成为内置数据源之一。对于使用外部插件的用户，Grafana 会自动开始使用内置版本。作为核心数据源，Azure Monitor 数据源能够获得告警支持——在 6.0 里 Azure Monitor 服务已支持告警，其余部分随后跟上。
+v6.0 发布的目标之一，是支持三大主流云。Amazon Cloudwatch 多年来一直是核心数据源，Google Stackdriver 现在也被支持了。去年我们为 Azure Monitor 开发了一个外部插件，而在这个版本里，该[插件](https://grafana.com/plugins/grafana-azure-monitor-datasource?pg=grafana-v6-0-released&plcmt=in-text)被移入 Grafana，成为内置数据源之一。对于使用外部插件的用户，Grafana 会自动开始使用内置版本。作为核心数据源，Azure Monitor 数据源能够获得告警支持——在 6.0 里 Azure Monitor 服务已支持告警，其余部分随后跟上。
 
 Azure Monitor 数据源在 Grafana 中集成了四项 Azure 服务：Azure Monitor、Azure Log Analytics、Azure Application Insights 和 Azure Application Insights Analytics。
 
@@ -105,18 +105,18 @@ Grafana 现在支持从配置文件 provision 告警通知渠道（alert notifie
 
 ## 更易部署、更安全
 
-Grafana 6.0 不再需要为 [user session](/docs/tutorials/ha_setup/?pg=grafana-v6-0-released&plcmt=in-text#user-sessions) 配置和搭建额外存储。这让 Grafana 在高可用部署下、或者在使用 Redis、Memcache、Postgres、MySQL 这类无状态 session 存储时，都更容易部署与运维。
+Grafana 6.0 不再需要为 [user session](https://grafana.com/docs/tutorials/ha_setup/?pg=grafana-v6-0-released&plcmt=in-text#user-sessions) 配置和搭建额外存储。这让 Grafana 在高可用部署下、或者在使用 Redis、Memcache、Postgres、MySQL 这类无状态 session 存储时，都更容易部署与运维。
 
-替代 user session 的是一套基于**短期 token、频繁轮换**的方案。它也取代了老的「remember me cookie」方案——后者允许用户在浏览器会话之间保持登录，多年来一直是多个安全漏洞的来源。关于短期 token 方案及其配置，请看[这里](/docs/auth/overview/?pg=grafana-v6-0-released&plcmt=in-text#login-and-short-lived-tokens)。
+替代 user session 的是一套基于**短期 token、频繁轮换**的方案。它也取代了老的「remember me cookie」方案——后者允许用户在浏览器会话之间保持登录，多年来一直是多个安全漏洞的来源。关于短期 token 方案及其配置，请看[这里](https://grafana.com/docs/auth/overview/?pg=grafana-v6-0-released&plcmt=in-text#login-and-short-lived-tokens)。
 
 > 请注意，由于这些变更，升级后所有用户下次访问时都需要重新登录。
 
 除上述改动外，我们还针对跨站请求伪造（CSRF）与跨站脚本（XSS）漏洞做了安全加固：
 
-- Cookie 默认使用 [SameSite](/docs/installation/configuration/?pg=grafana-v6-0-released&plcmt=in-text#cookie-samesite) 属性，以防 CSRF 攻击
-- text panel 里的 `<script>` 标签默认[禁用](/docs/installation/configuration/?pg=grafana-v6-0-released&plcmt=in-text#disable-sanitize-html)，以防 XSS 攻击
+- Cookie 默认使用 [SameSite](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-0-released&plcmt=in-text#cookie-samesite) 属性，以防 CSRF 攻击
+- text panel 里的 `<script>` 标签默认[禁用](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-0-released&plcmt=in-text#disable-sanitize-html)，以防 XSS 攻击
 
-> 如果你在使用 [Auth Proxy 认证](/auth/auth-proxy/?pg=grafana-v6-0-released&plcmt=in-text)，仍然需要配置 user session，但我们的目标是在不久的将来移除这一要求。
+> 如果你在使用 [Auth Proxy 认证](https://grafana.com/auth/auth-proxy/?pg=grafana-v6-0-released&plcmt=in-text)，仍然需要配置 user session，但我们的目标是在不久的将来移除这一要求。
 
 ## 命名颜色
 
@@ -132,7 +132,7 @@ Grafana 6.0 不再需要为 [user session](/docs/tutorials/ha_setup/?pg=grafana-
 
 ## 升级
 
-见[升级说明](/docs/installation/upgrading/?pg=grafana-v6-0-released&plcmt=in-text#upgrading-to-v6-0)。
+见[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-0-released&plcmt=in-text#upgrading-to-v6-0)。
 
 ## 变更日志
 
@@ -140,7 +140,7 @@ Grafana 6.0 不再需要为 [user session](/docs/tutorials/ha_setup/?pg=grafana-
 
 ## 下载
 
-前往[下载页](/grafana/download?pg=grafana-v6-0-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页](https://grafana.com/grafana/download?pg=grafana-v6-0-released&plcmt=in-text)获取下载链接与说明。
 
 ## 致谢
 

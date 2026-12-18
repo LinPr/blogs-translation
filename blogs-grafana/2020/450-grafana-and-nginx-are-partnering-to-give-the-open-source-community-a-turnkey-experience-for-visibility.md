@@ -24,7 +24,7 @@
 
 原因也很充分。去年收购 [NGINX](https://www.nginx.com/) 的 [F5](https://www.f5.com/) 正优先在整个产品线上构建可观测能力，让客户能快速拿到他们需要的洞察。与此同时，Grafana 已经成长为开源市场上最主要的可视化与分析工具。
 
-「社区里的人常常在拼装自己的可观测性平台，一遍遍重建 dashboard，从零搭建 [Prometheus](/oss/prometheus/) exporter。」Grafana Labs CEO Raj Dutt 说。
+「社区里的人常常在拼装自己的可观测性平台，一遍遍重建 dashboard，从零搭建 [Prometheus](https://grafana.com/oss/prometheus/) exporter。」Grafana Labs CEO Raj Dutt 说。
 
 「我们认识到社区是以自发的方式做到这一步的，」F5 应用业务副总裁兼 CTO Michael Wiley 补充道，「我们想做的是让社区能做得更多。」
 
@@ -40,7 +40,7 @@ Grafana Labs 在 Prometheus 和 Loki 上投入很大，而 NGINX 开发的 Prome
 
 > 💡 **译注**：这里「日志走 syslog 而不落盘」的说法容易被读成一个小优化，实际上它改的是架构。NGINX 传统的日志链路是：写 access.log → 磁盘缓冲 → 由 fluentd / promtail / filebeat 之类的 agent 采集 → 转发到后端。这条链路上磁盘既是一次额外写入，也是一个故障点（磁盘满、inode 耗尽、轮转丢行），而且采集有天然延迟。改成 `syslog` 直发 Loki 端点后，Loki 的 push API 本身就是 HTTP，NGINX 的 `access_log syslog:server=...` 能直接打过去，磁盘这一跳被整段删掉。注意这不等于「没有缓冲」——Loki 侧的 distributor 与 ingester 才是背压发生的地方，NGINX 端在 syslog 目标不可达时并不会替你排队（UDP syslog 尤其会静默丢包），所以生产上要么用 TCP syslog 并在 Loki 前面放一个 collector，要么接受可见性上的这段风险。
 
-一个值得期待的新进展：Loki 很快会允许用户直接从 NGINX 日志实时生成 ad hoc 指标，并在 Grafana 里可视化。下面是 Grafana Labs 解决方案工程师 [Ward Bekker](/author/ward/) 做的预览。
+一个值得期待的新进展：Loki 很快会允许用户直接从 NGINX 日志实时生成 ad hoc 指标，并在 Grafana 里可视化。下面是 Grafana Labs 解决方案工程师 [Ward Bekker](https://grafana.com/author/ward/) 做的预览。
 
 ## 一场关于可观测性的对话
 

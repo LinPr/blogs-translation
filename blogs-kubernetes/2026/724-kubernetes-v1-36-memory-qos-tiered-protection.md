@@ -33,7 +33,7 @@ Memory QoS 从 v1.22 就在，但此前只要打开特性门控，所有带内�
 v1.36 把节流与预留拆开。打开特性门控会开启 `memory.high` 节流（kubelet 依据 `memoryThrottlingFactor` 设置 `memory.high`，默认 0.9），但内存预留现在由另一个独立的 kubelet 配置字段控制：
 
 - **`None`**（默认）：不写 `memory.min` 或 `memory.low`。通过 `memory.high` 的节流仍然有效。
-- **`TieredReservation`**：kubelet 按 Pod 的 [QoS 类别](/docs/concepts/workloads/pods/pod-qos/)写入分层内存保护：
+- **`TieredReservation`**：kubelet 按 Pod 的 [QoS 类别](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/)写入分层内存保护：
 
 **Guaranteed** Pod 通过 `memory.min` 获得硬保护。例如一个请求 512 MiB 内存的 Guaranteed Pod 会得到：
 
@@ -67,7 +67,7 @@ $ cat /sys/fs/cgroup/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-
 
 下图对比两种策略在同一条节点上的效果：
 
-{{< figure src="/images/posts/kubernetes/724-kubernetes-v1-36-memory-qos-tiered-protection/01-min-vs-low.svg" caption="v1.27 把所有带 request 的容器都钉成 memory.min，8 GiB 节点上 7 GiB 变成不可回收；v1.36 的 TieredReservation 只让 Guaranteed 走 memory.min，Burstable 退为 memory.low，极端压力下内核仍有腾挪空间。" >}}
+![v1.27 把所有带 request 的容器都钉成 memory.min，8 GiB 节点上 7 GiB 变成不可回收；v1.36 的 TieredReservation 只让 Guaranteed 走 memory.min，Burstable 退为 memory.low，极端压力下内核仍有腾挪空间。](/images/posts/kubernetes/724-kubernetes-v1-36-memory-qos-tiered-protection/01-min-vs-low.svg)
 
 ### 可观测性指标
 
@@ -117,7 +117,7 @@ kubelet 使用 runc 的 libcontainer 库直接管理 Pod 级和 QoS 类级 cgrou
 
 下图是这棵 cgroup 树的形状：
 
-{{< figure src="/images/posts/kubernetes/724-kubernetes-v1-36-memory-qos-tiered-protection/02-cgroup-tree.svg" caption="父级保护值必须不小于子级之和，所以 kubepods 根节点的 memory.min 是全部 Pod request 的总和，Burstable 分组再把自己的 memory.low 设为该类别 request 之和。" >}}
+![父级保护值必须不小于子级之和，所以 kubepods 根节点的 memory.min 是全部 Pod request 的总和，Burstable 分组再把自己的 memory.low 设为该类别 request 之和。](/images/posts/kubernetes/724-kubernetes-v1-36-memory-qos-tiered-protection/02-cgroup-tree.svg)
 
 > 💡 **译注**：这条「父不小于子」的约束常被忽略。假设 Burstable 分组下有两个 Pod 各要 4 GiB，而分组自己的 `memory.low` 只写了 4 GiB，内核会认为分组整体只能保护 4 GiB，两个子 cgroup 的保护就无法同时成立——保护值会被按比例摊薄。所以 kubelet 必须把汇总值写到父级，这不是冗余，而是让分层保护真正生效的前提。
 
@@ -155,9 +155,9 @@ memoryReservationPolicy: None  # This is the default
 ## 在哪里了解更多？
 
 - [KEP-2570: Memory QoS](https://kep.k8s.io/2570)
-- [Pod 的 QoS 类别](/docs/concepts/workloads/pods/pod-qos/)
-- [管理容器的资源](/docs/concepts/configuration/manage-resources-containers/)
-- [Kubernetes 对 cgroups v2 的支持](/docs/concepts/architecture/cgroups/)
+- [Pod 的 QoS 类别](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/)
+- [管理容器的资源](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Kubernetes 对 cgroups v2 的支持](https://kubernetes.io/docs/concepts/architecture/cgroups/)
 - [Linux 内核 cgroups v2 文档](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
 ## 参与进来

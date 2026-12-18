@@ -25,7 +25,7 @@
 
 ### 全新的 header 面板，聚合社区链接
 
-新的 **header** 面板让用户更容易与 Grafana 生态中的其他人建立联系。从论坛与文档，到学习路径与即将举行的社区活动，header 现在提供了通往 Grafana 用户交流想法、寻求帮助的关键区域的直链，也让访问并[注册 Grafana Cloud](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 更加方便。
+新的 **header** 面板让用户更容易与 Grafana 生态中的其他人建立联系。从论坛与文档，到学习路径与即将举行的社区活动，header 现在提供了通往 Grafana 用户交流想法、寻求帮助的关键区域的直链，也让访问并[注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 更加方便。
 
 下图示意新版首页的面板布局：
 

@@ -32,7 +32,7 @@ Kubernetes v1.34 将于 2025 年 8 月底到来。这个版本不包含任何移
 
 ### DRA 核心瞄准 stable
 
-[Dynamic Resource Allocation](/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）提供了一种灵活的方式，用于在 Kubernetes 集群中对 GPU 或自定义硬件这类设备进行分类、申请和使用。
+[Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）提供了一种灵活的方式，用于在 Kubernetes 集群中对 GPU 或自定义硬件这类设备进行分类、申请和使用。
 
 自 v1.30 发布以来，DRA 一直基于**结构化参数**（structured parameters）来申请设备，而这些参数对 Kubernetes 核心是不透明的。相关增强提案 [KEP-4381](https://kep.k8s.io/4381) 的灵感来自存储卷的动态供给。带结构化参数的 DRA 依赖一组支撑性的 API 类型：`resource.k8s.io` 下的 ResourceClaim、DeviceClass、ResourceClaimTemplate 与 ResourceSlice，同时为 Pod 的 `.spec` 扩展了一个新字段 `resourceClaims`。DRA 核心正瞄准在 Kubernetes v1.34 中晋级为 stable。
 
@@ -44,7 +44,7 @@ Kubernetes v1.34 将于 2025 年 8 月底到来。这个版本不包含任何移
 
 ### 用 ServiceAccount token 做镜像拉取认证
 
-`kubelet` 凭据提供者对 [ServiceAccount](/docs/concepts/security/service-accounts/) token 的集成，很可能在 Kubernetes v1.34 中进入 beta 并默认启用。这让 `kubelet` 在从需要认证的镜像仓库拉取容器镜像时，可以使用这些 token。
+`kubelet` 凭据提供者对 [ServiceAccount](https://kubernetes.io/docs/concepts/security/service-accounts/) token 的集成，很可能在 Kubernetes v1.34 中进入 beta 并默认启用。这让 `kubelet` 在从需要认证的镜像仓库拉取容器镜像时，可以使用这些 token。
 
 该支持已以 alpha 形式存在，跟踪于 [KEP-4412](https://kep.k8s.io/4412)。
 
@@ -54,7 +54,7 @@ Kubernetes v1.34 将于 2025 年 8 月底到来。这个版本不包含任何移
 
 ### Deployment 的 Pod 替换策略
 
-对 [Deployment](/docs/concepts/workloads/controllers/deployment/) 做一次改动之后，正在终止的 Pod 可能还会存活相当长一段时间，并可能额外消耗资源。作为 [KEP-3973](https://kep.k8s.io/3973) 的一部分，Deployment 将引入 `.spec.podReplacementPolicy` 字段（alpha）。
+对 [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) 做一次改动之后，正在终止的 Pod 可能还会存活相当长一段时间，并可能额外消耗资源。作为 [KEP-3973](https://kep.k8s.io/3973) 的一部分，Deployment 将引入 `.spec.podReplacementPolicy` 字段（alpha）。
 
 如果你的集群启用了该特性，你将能在两种策略中选择一种：
 
@@ -78,7 +78,7 @@ Kubernetes v1.34 将于 2025 年 8 月底到来。这个版本不包含任何移
 
 ### Service 的 `PreferSameZone` 与 `PreferSameNode` 流量分布
 
-Kubernetes [Service](/docs/concepts/services-networking/service/) 中的 `spec.trafficDistribution` 字段，让用户可以表达流量应如何路由到 Service 端点的偏好。
+Kubernetes [Service](https://kubernetes.io/docs/concepts/services-networking/service/) 中的 `spec.trafficDistribution` 字段，让用户可以表达流量应如何路由到 Service 端点的偏好。
 
 [KEP-3015](https://kep.k8s.io/3015) 弃用了 `PreferClose`，并引入两个新值：`PreferSameZone` 与 `PreferSameNode`。`PreferSameZone` 等价于当前的 `PreferClose`。`PreferSameNode` 则优先把流量发给与客户端在同一节点上的端点。
 

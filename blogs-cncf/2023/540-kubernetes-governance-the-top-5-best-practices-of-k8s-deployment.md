@@ -85,8 +85,7 @@ Kubernetes 治理举措帮助确保 Kubernetes 满足组织的策略要求、遵
 
 下图把「一条策略在流水线里可以拦在哪几层」串了起来：
 
-{{< figure src="/images/posts/cncf/540-kubernetes-governance-the-top-5-best-practices-of-k8s-deployment/01-enforcement-points.svg"
-    caption="同一条策略的四个拦截点：IaC 模板审查、CI 阶段的镜像扫描、准入控制（OPA 等策略即代码），以及运行期的持续偏离检测。" >}}
+![同一条策略的四个拦截点：IaC 模板审查、CI 阶段的镜像扫描、准入控制（OPA 等策略即代码），以及运行期的持续偏离检测。](/images/posts/cncf/540-kubernetes-governance-the-top-5-best-practices-of-k8s-deployment/01-enforcement-points.svg)
 
 越早拦截越省成本：IaC 阶段的违规只需改一行模板，运行期才发现则要走一次回滚与事故复盘。
 
@@ -134,8 +133,7 @@ Kubernetes 治理与云原生计算战略是一致的：它让平台团队以自
 
 下图把治理的三个层次摆在一起看，可以更清楚地看到「集群级」与「命名空间级」的分工：
 
-{{< figure src="/images/posts/cncf/540-kubernetes-governance-the-top-5-best-practices-of-k8s-deployment/02-policy-layers.svg"
-    caption="治理策略的三层结构：集群级覆盖所有 workload，命名空间级面向租户加严，应用级跟随单个服务的生命周期。" >}}
+![治理策略的三层结构：集群级覆盖所有 workload，命名空间级面向租户加严，应用级跟随单个服务的生命周期。](/images/posts/cncf/540-kubernetes-governance-the-top-5-best-practices-of-k8s-deployment/02-policy-layers.svg)
 
 越往下层，策略越贴近具体服务，收益更精确，但维护成本也随团队与服务数量线性上升——这也是为什么作者主张优先把能在集群级或命名空间级解决的事情固化在平台侧。
 

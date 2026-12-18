@@ -37,7 +37,7 @@
 
 下图示意这套 Chart 落地后的连接路径与复制关系：
 
-{{< figure src="/images/posts/kubernetes/108-creating-postgresql-cluster-using-helm/01-flow.svg" caption="Chart 建立两个 Service 作为入口：crunchy-master 指向可读写的 master Pod，crunchy-replica 指向只读副本；副本的复制不是由 Kubernetes 完成的，而是 PostgreSQL 自身的流复制，Kubernetes 只负责把它们调度起来并按期望副本数维持运行。" >}}
+![Chart 建立两个 Service 作为入口：crunchy-master 指向可读写的 master Pod，crunchy-replica 指向只读副本；副本的复制不是由 Kubernetes 完成的，而是 PostgreSQL 自身的流复制，Kubernetes 只负责把它们调度起来并按期望副本数维持运行。](/images/posts/kubernetes/108-creating-postgresql-cluster-using-helm/01-flow.svg)
 
 **内容**
 

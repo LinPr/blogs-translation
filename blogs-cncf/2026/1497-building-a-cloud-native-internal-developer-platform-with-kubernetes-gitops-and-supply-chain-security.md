@@ -43,8 +43,7 @@
 
 下图是这三层的堆叠关系与引导顺序：
 
-{{< figure src="/images/posts/cncf/1497-building-a-cloud-native-internal-developer-platform-with-kubernetes-gitops-and-supply-chain-security/01-three-layers.svg"
-    caption="三层架构：基础设施层用 Terraform 供应云资源并引导 Argo CD，此后由 Argo CD 持续 reconcile 平台层与应用层；层与层之间只通过声明式接口交互，这是分层能长期维护的前提。" >}}
+![三层架构：基础设施层用 Terraform 供应云资源并引导 Argo CD，此后由 Argo CD 持续 reconcile 平台层与应用层；层与层之间只通过声明式接口交互，这是分层能长期维护的前提。](/images/posts/cncf/1497-building-a-cloud-native-internal-developer-platform-with-kubernetes-gitops-and-supply-chain-security/01-three-layers.svg)
 
 ### 1. 基础设施层
 
@@ -102,8 +101,7 @@
 
 下图是这条流水线的形态——每一步都在缩小「哪些东西可以被部署」的范围：
 
-{{< figure src="/images/posts/cncf/1497-building-a-cloud-native-internal-developer-platform-with-kubernetes-gitops-and-supply-chain-security/02-app-pipeline.svg"
-    caption="应用流水线：编译、测试、SAST、Trivy、Cosign 签名依次执行，签名发生在推送之前，所以镜像仓库里不存在未签名的可部署镜像。" >}}
+![应用流水线：编译、测试、SAST、Trivy、Cosign 签名依次执行，签名发生在推送之前，所以镜像仓库里不存在未签名的可部署镜像。](/images/posts/cncf/1497-building-a-cloud-native-internal-developer-platform-with-kubernetes-gitops-and-supply-chain-security/02-app-pipeline.svg)
 
 **Cosign 镜像签名与验证**
 

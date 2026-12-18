@@ -20,9 +20,9 @@
 
 ---
 
-Grafana 的 [Explore](/docs/grafana/latest/explore/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 让关联指标和日志变得很容易。[Prometheus](/oss/prometheus/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 查询会被自动转换成 [Loki 查询](/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text)。而在 Grafana 8.0 里，我们会把这个能力扩展出去，让日志关联不仅支持 Prometheus，也支持 [Graphite](/oss/graphite/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 指标。
+Grafana 的 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 让关联指标和日志变得很容易。[Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 查询会被自动转换成 [Loki 查询](https://grafana.com/blog/2020/03/31/how-to-successfully-correlate-metrics-logs-and-traces-in-grafana/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text)。而在 Grafana 8.0 里，我们会把这个能力扩展出去，让日志关联不仅支持 Prometheus，也支持 [Graphite](https://grafana.com/oss/graphite/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 指标。
 
-Prometheus 和 [Loki](/oss/loki/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 的查询语法几乎一样，所以两者之间的转换非常自然。但 Graphite 的查询语法不同，要把它映射到 Loki，就得多做一点配置。听起来很简单：你只需要决定 Graphite 指标名里的哪一部分应该变成 Loki 的 label 值。
+Prometheus 和 [Loki](https://grafana.com/oss/loki/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text) 的查询语法几乎一样，所以两者之间的转换非常自然。但 Graphite 的查询语法不同，要把它映射到 Loki，就得多做一点配置。听起来很简单：你只需要决定 Graphite 指标名里的哪一部分应该变成 Loki 的 label 值。
 
 有点困惑？来看个例子。
 
@@ -65,8 +65,7 @@ Graphite 的指标名按层级结构组织。名字被拆成若干部分，也�
 
 下图示意这次转换：
 
-{{< figure src="/images/posts/grafana/658-how-to-correlate-graphite-metrics-and-loki-logs/01-label-mapping.svg"
-    caption="label mapping 的作用：Graphite 指标名按 node 位置切分，映射模板把第 2、3 个 node 声明为 environment 与 application，点「日志」时用这两个值拼出 Loki 的 label selector。" >}}
+![label mapping 的作用：Graphite 指标名按 node 位置切分，映射模板把第 2、3 个 node 声明为 environment 与 application，点「日志」时用这两个值拼出 Loki 的 label selector。](/images/posts/grafana/658-how-to-correlate-graphite-metrics-and-loki-logs/01-label-mapping.svg)
 
 > 💡 **译注**：为什么必须要有 mapping，而不能像 Prometheus 那样直接转？因为 Prometheus 的 series 本身就带 label 字典（`{__name__="x", job="api"}`），转 Loki 只是把字典换个消费方，语义没变；而 Graphite 的指标名是一段扁平字符串 `apps.prod.application1.requests.count`，里面没有任何「哪个位置是 environment」的声明——`prod` 既可以理解为环境，也可以理解为集群代号。mapping 的存在就是把这份隐含约定显式化：它在数据源层写一次，所有查询复用。副作用是映射按位置生效，指标命名里多插一级或调换顺序都会让映射静默失配，这是层级命名本身的可维护性代价，也正是 tags 那一节给出的替代方案。
 
@@ -79,9 +78,9 @@ Graphite 查询里可能包含函数，但函数不写进 mapping 配置。指�
 - Graphite 查询：`seriesByTag("environment=prod", "application=application1")`
 - Loki 查询：`{environment="prod", application="application1"}`
 
-敬请期待更多「让指标更民主化」的功能！如果你想开始用 Grafana、Graphite 和 Loki，可以看看 [Grafana Cloud](/products/cloud/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text)。我们有免费和付费的 Grafana Cloud 方案，适配各种场景——[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+敬请期待更多「让指标更民主化」的功能！如果你想开始用 Grafana、Graphite 和 Loki，可以看看 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-correlate-graphite-metrics-and-loki-logs&plcmt=in-text)。我们有免费和付费的 Grafana Cloud 方案，适配各种场景——[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
-另外，想了解更多即将发布的 Grafana 8.0 新功能——更别说还有来自世界各地 70 位讲者的 30 多场分享——请报名 [GrafanaCONline](/about/events/grafanacon/2021/?pg=blog&plcmt=body-txt)，活动将在 6 月 7 日至 17 日举行。
+另外，想了解更多即将发布的 Grafana 8.0 新功能——更别说还有来自世界各地 70 位讲者的 30 多场分享——请报名 [GrafanaCONline](https://grafana.com/about/events/grafanacon/2021/?pg=blog&plcmt=body-txt)，活动将在 6 月 7 日至 17 日举行。
 
 ---
 

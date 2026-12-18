@@ -21,7 +21,7 @@
 
 ---
 
-Kubernetes v1.23 为 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 引入了一项新的 Alpha 级策略，用于控制由 StatefulSet spec 模板生成的 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/)（PVC）的生命周期——适用于这些 PVC 应当在 StatefulSet 被删除、或 StatefulSet 中的 Pod 被缩容时自动删除的场景。
+Kubernetes v1.23 为 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 引入了一项新的 Alpha 级策略，用于控制由 StatefulSet spec 模板生成的 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)（PVC）的生命周期——适用于这些 PVC 应当在 StatefulSet 被删除、或 StatefulSet 中的 Pod 被缩容时自动删除的场景。
 
 ## 这个特性解决了什么问题？
 
@@ -33,7 +33,7 @@ StatefulSet 的 spec 可以包含 Pod 模板和 PVC 模板。当某个副本首�
 
 如果启用了这个 Alpha 特性，StatefulSet 的 spec 中会包含一个 PersistentVolumeClaim 保留策略。它用于控制由 StatefulSet 的 `volumeClaimTemplate` 创建出来的 PVC 是否被删除、以及何时被删除。保留策略的第一个迭代版本包含两种可能删除 PVC 的情形。
 
-第一种情形是 StatefulSet 资源被删除（这同时意味着所有副本都被删除），由 `whenDeleted` 策略控制。第二种情形由 `whenScaled` 控制，即 StatefulSet 被缩容、移除了 StatefulSet 中的部分（而非全部）副本时。两种情形下，策略取值都可以是 `Retain`，表示对应的 PVC 不受影响；或者是 `Delete`，表示 PVC 会被删除。删除是通过标准的[对象删除](/docs/concepts/architecture/garbage-collection/)完成的，因此，举例来说，底层 PV 自身的所有保留策略都会被遵守。
+第一种情形是 StatefulSet 资源被删除（这同时意味着所有副本都被删除），由 `whenDeleted` 策略控制。第二种情形由 `whenScaled` 控制，即 StatefulSet 被缩容、移除了 StatefulSet 中的部分（而非全部）副本时。两种情形下，策略取值都可以是 `Retain`，表示对应的 PVC 不受影响；或者是 `Delete`，表示 PVC 会被删除。删除是通过标准的[对象删除](https://kubernetes.io/docs/concepts/architecture/garbage-collection/)完成的，因此，举例来说，底层 PV 自身的所有保留策略都会被遵守。
 
 这个策略组合成一个包含四种情况的矩阵。下面我逐一走一遍，并为每种情况给出示例。
 
@@ -42,12 +42,11 @@ StatefulSet 的 spec 可以包含 Pod 模板和 PVC 模板。当某个副本首�
 - **`whenDeleted` 与 `whenScaled` 都是 `Delete`。** 当某个副本不再被需要时，PVC 会被立即删除。注意，这不包括「Pod 被删除、然后以新版本重新调度」的情况，例如节点被 drain、Pod 需要迁移到别处。只有当副本确实不再被需要——也就是发生了缩容或 StatefulSet 被删除——PVC 才会被删除。适用场景是数据不需要活过其副本的生命：也许是数据很容易重建，删除未使用 PVC 省下的成本比快速扩容更重要；也许是创建新副本时，上一个副本的数据本来就不可用，反正都要重建。
 - **`whenDeleted` 是 `Retain`，`whenScaled` 是 `Delete`。** 这与上一种情况类似：保留 PVC 以便扩容时快速复用的收益很小。一个可能的例子是 Elasticsearch 集群：通常你会根据需求对它做扩缩容，同时保证一个最小副本数（例如 3 个）。缩容时，数据会从被移除的副本上迁走，保留这些 PVC 没有收益。但是，把整个 Elasticsearch 集群临时下线做维护是有用的：如果需要让 Elasticsearch 系统离线，可以临时删除 StatefulSet，之后再重建 StatefulSet 把集群拉起来。承载 Elasticsearch 数据的 PVC 依然存在，新副本会自动使用它们。
 
-{{< figure src="/images/posts/kubernetes/415-kubernetes-1-23-statefulset-pvc-auto-deletion/01-retention-matrix.svg"
-    caption="两个字段各取 Retain / Delete，组合成四种策略。默认的 Retain + Retain 完全等价于 v1.23 之前的行为，所以默认升级是安全的。" >}}
+![两个字段各取 Retain / Delete，组合成四种策略。默认的 Retain + Retain 完全等价于 v1.23 之前的行为，所以默认升级是安全的。](/images/posts/kubernetes/415-kubernetes-1-23-statefulset-pvc-auto-deletion/01-retention-matrix.svg)
 
 > 💡 **译注**：之所以「缩容后保留、扩容时还能接上」，是因为 StatefulSet 给 PVC 的命名是确定性的——`<volumeClaimTemplate 名>-<StatefulSet 名>-<序号>`。序号决定身份，所以缩容删掉 `web-2` 再扩容回来，控制器申请的仍然是同名的那个 PVC，只要它还在，数据就自动回来了。这也是为什么 `whenScaled: Delete` 是一个不可逆的决定：PVC 一删，同名重建的是空卷，数据回不来。
 
-访问[文档](/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-policies)查看全部细节。
+访问[文档](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-policies)查看全部细节。
 
 ## 接下来做什么？
 

@@ -21,11 +21,11 @@
 
 ---
 
-嗨，我是 Owen，Loki 的维护者之一。我现在提笔（比喻意义上的笔）是想说服你 Loki 为什么重要。这不是因为它[能扩](https://grafana.com/docs/loki/latest/operations/scalability/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)（它确实能），也不是因为我[在 Grafana Labs 工作](/about/careers/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)（我确实在）。而是因为那些常被忽视、也常被低估的组织层面的好处。
+嗨，我是 Owen，Loki 的维护者之一。我现在提笔（比喻意义上的笔）是想说服你 Loki 为什么重要。这不是因为它[能扩](https://grafana.com/docs/loki/latest/operations/scalability/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)（它确实能），也不是因为我[在 Grafana Labs 工作](https://grafana.com/about/careers/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)（我确实在）。而是因为那些常被忽视、也常被低估的组织层面的好处。
 
 *组织层面的好处*？！这什么邪教发言？你为什么要回避技术细节？
 
-欸欸欸，先别急。技术上的理由依然成立，只是别处已经讲得很好了（比如[这里](/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)、[这里](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)和[这里](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)），我觉得它们获得的曝光已经够多了。
+欸欸欸，先别急。技术上的理由依然成立，只是别处已经讲得很好了（比如[这里](https://grafana.com/blog/2020/05/12/an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)、[这里](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)和[这里](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)），我觉得它们获得的曝光已经够多了。
 
 我想聊的是 Loki 做了什么——或者说，更好的是，它让你**不必**做什么。那些我踩过坑才学会的事。那些在你要扩展的是人、团队或项目、而不是数据集时才显出其意义的事。
 
@@ -44,7 +44,7 @@ Loki 接收你的日志并让它们可被检索。你知道的，就是那些装
 
 下图是这两条选择合起来的样子：
 
-{{< figure src="/images/posts/grafana/495-all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/01-flow.svg" caption="Loki 的写入与查询路径：只有 label 进索引，日志正文压缩成 chunk 进对象存储，查询时靠索引定位再并行扫描 chunk。" >}}
+![Loki 的写入与查询路径：只有 label 进索引，日志正文压缩成 chunk 进对象存储，查询时靠索引定位再并行扫描 chunk。](/images/posts/grafana/495-all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams/01-flow.svg)
 
 ### 为什么 Loki 只索引元数据
 
@@ -96,7 +96,7 @@ Loki 会自动创建、轮转并过期它自己那张极小的索引，保证它
 
 Loki 也能无缝处理内部存储版本的升级。想用上某些新改进？没问题。Loki 记录了各版本之间的边界，透明地在它们之间切分查询，再把结果拼回去。不用为了兼容性去卸载、重载旧的 schema 版本。
 
-（如果还想进一步降低运维负担，可以看看 [Grafana Cloud](/products/cloud/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)——Grafana Labs 面向 metrics、logs 和 dashboard 规模化的全托管可观测性平台。[这里注册免费试用](/products/cloud/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)。）
+（如果还想进一步降低运维负担，可以看看 [Grafana Cloud](https://grafana.com/products/cloud/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)——Grafana Labs 面向 metrics、logs 和 dashboard 规模化的全托管可观测性平台。[这里注册免费试用](https://grafana.com/products/cloud/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text)。）
 
 ## Loki 如何改善你的团队
 
@@ -114,7 +114,7 @@ Loki 没有用户自定义 schema、且不建索引的特性，减轻了开发�
 
 Loki 可以像 Prometheus 那样，以单机全合一（single binary）模式跑在一台机器上；随着用量增长，出于规模、冗余或可用性的考虑再水平扩展。我们的用户分布极广，从树莓派到大规模水平扩展的集群都有。
 
-Loki 不是什么都做，但我们认为它为自身的使用场景做了极好的取舍：一个快速、划算、高度可扩展的日志聚合器，与 [Prometheus](/oss/prometheus/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text) label 模型深度集成，让指标与日志之间的切换毫不费力。
+Loki 不是什么都做，但我们认为它为自身的使用场景做了极好的取舍：一个快速、划算、高度可扩展的日志聚合器，与 [Prometheus](https://grafana.com/oss/prometheus/?pg=all-the-non-technical-advantages-of-loki-reduce-costs-streamline-operations-build-better-teams&plcmt=in-text) label 模型深度集成，让指标与日志之间的切换毫不费力。
 
 ## 总结
 

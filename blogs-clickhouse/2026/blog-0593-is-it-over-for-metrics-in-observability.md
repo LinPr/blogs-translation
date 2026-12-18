@@ -143,7 +143,7 @@ pod ID、request ID 或 trace ID 这些标签被有意排除，因为加上它�
 
 这就重新定义了指标的角色。它不再是事实的来源（source of truth），而变成了性能优化。用户开始考虑的是：什么值得加速，什么值得采集。原始事件描述实际发生了什么；指标只是众多有用摘要中的一种。
 
-{{< figure src="/images/posts/clickhouse/blog-0593-is-it-over-for-metrics-in-observability/01-flow.svg" caption="同一份高基数原始事件同时供两条路径使用：查询时现场聚合拿全保真答案，预先物化的低基数汇总拿低延迟，指标因此退化为加速层。" >}}
+![同一份高基数原始事件同时供两条路径使用：查询时现场聚合拿全保真答案，预先物化的低基数汇总拿低延迟，指标因此退化为加速层。](/images/posts/clickhouse/blog-0593-is-it-over-for-metrics-in-observability/01-flow.svg)
 
 ## 对角色分工的影响
 

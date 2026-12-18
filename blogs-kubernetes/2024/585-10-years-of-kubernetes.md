@@ -13,7 +13,7 @@
 - 十年后项目累计 **88,474 名贡献者、15,121 名代码提交者、4,228,347 次贡献、158,530 个 issue、311,787 个 PR**，来自 **8,000 多家公司、44 个国家**。
 - 首版 commit 之前已有铺垫：2013 年 3 月 PyCon 上 Docker 的 5 分钟演讲，把 Linux 容器的可用性推到了大众面前，确立了容器编排的「必然性」。
 - `Docker → CRI`、`in-tree 存储 → CSI`、`内置网络 → CNI` 三次接口化，加上 CRD，构成了 Kubernetes 可扩展性的主干。
-- 1.31 将完成[历史上最大的一次迁移](/blog/2024/05/20/completing-cloud-provider-migration/)：移除 in-tree 云厂商代码约 **150 万行**，核心组件二进制体积减少约 **40%**。
+- 1.31 将完成[历史上最大的一次迁移](https://kubernetes.io/blog/2024/05/20/completing-cloud-provider-migration/)：移除 in-tree 云厂商代码约 **150 万行**，核心组件二进制体积减少约 **40%**。
 - 2024 年 AI 让分布式调度重新成为核心议题，新成立的 **Serving Working Group** 专门处理这类负载。
 
 ## 导读
@@ -28,7 +28,7 @@
 
 ## Kubernetes 的开端——技术的汇聚
 
-Kubernetes 背后的想法远早于首次 commit，甚至早于第一个原型（[原型出现在 2013 年](/blog/2018/07/20/the-history-of-kubernetes-the-community-behind-it/)）。2000 年代早期，摩尔定律势头正盛，计算硬件的性能以惊人的速度提升，相应地，应用也变得越来越复杂。硬件商品化与应用复杂度的叠加，指向一种需要：把软件进一步从硬件中抽象出来，于是各种方案开始涌现。
+Kubernetes 背后的想法远早于首次 commit，甚至早于第一个原型（[原型出现在 2013 年](https://kubernetes.io/blog/2018/07/20/the-history-of-kubernetes-the-community-behind-it/)）。2000 年代早期，摩尔定律势头正盛，计算硬件的性能以惊人的速度提升，相应地，应用也变得越来越复杂。硬件商品化与应用复杂度的叠加，指向一种需要：把软件进一步从硬件中抽象出来，于是各种方案开始涌现。
 
 和当时的许多公司一样，Google 在快速扩张，其工程师对在 Linux 内核里实现某种隔离形式很感兴趣。Google 工程师 Rohit Seth 在 [2006 年的一封邮件](https://lwn.net/Articles/199643/)中描述了这个概念：
 
@@ -36,7 +36,7 @@ Kubernetes 背后的想法远早于首次 commit，甚至早于第一个原型�
 
 2013 年 3 月，Solomon Hykes 在 PyCon 上做了一个五分钟的闪电演讲，题为[「Linux 容器的未来」](https://youtu.be/wW9CAH9nSLs?si=VtK_VFQHymOT7BIB)，介绍了一个即将开源的、用于创建和使用 Linux 容器的工具「Docker」。Docker 把 Linux 容器的可用性提升到了前所未有的程度，让更多用户能够用上它，Docker 乃至 Linux 容器的热度随之暴涨。Docker 让 Linux 容器的抽象为所有人所用，以更具可移植性和可重复性的方式运行应用突然成为可能，但规模化的问题仍然悬而未决。
 
-Google 用于大规模管理应用编排的 Borg 系统在 2000 年代中期就采纳了 Linux 容器。此后，公司又开始研发这个系统的新版本，名为「Omega」。熟悉 Borg 和 Omega 的 Google 工程师看到了 Docker 推动的容器化热潮，他们不仅认识到开源容器编排系统的必要性，还认识到它的「必然性」——Brendan Burns 在[这篇博客](/blog/2018/07/20/the-history-of-kubernetes-the-community-behind-it/)中这样描述。2013 年秋天的这一认识，促使一个小团队开始研发一个后来成为 **Kubernetes** 的项目。这个团队包括 Joe Beda、Brendan Burns、Craig McLuckie、Ville Aikas、Tim Hockin、Dawn Chen、Brian Grant 和 Daniel Smith。
+Google 用于大规模管理应用编排的 Borg 系统在 2000 年代中期就采纳了 Linux 容器。此后，公司又开始研发这个系统的新版本，名为「Omega」。熟悉 Borg 和 Omega 的 Google 工程师看到了 Docker 推动的容器化热潮，他们不仅认识到开源容器编排系统的必要性，还认识到它的「必然性」——Brendan Burns 在[这篇博客](https://kubernetes.io/blog/2018/07/20/the-history-of-kubernetes-the-community-behind-it/)中这样描述。2013 年秋天的这一认识，促使一个小团队开始研发一个后来成为 **Kubernetes** 的项目。这个团队包括 Joe Beda、Brendan Burns、Craig McLuckie、Ville Aikas、Tim Hockin、Dawn Chen、Brian Grant 和 Daniel Smith。
 
 ## Kubernetes 的十年
 
@@ -46,23 +46,23 @@ Kubernetes 的历史始于 2014 年 6 月 6 日那次历史性的提交，以及
 
 尽管达到了 1.0，Kubernetes 项目用起来、理解起来仍然非常困难。Kubernetes 贡献者 Kelsey Hightower 特别注意到项目在易用性上的短板，并在 2016 年 7 月 7 日提交了他那篇著名的「Kubernetes the Hard Way」指南的[第一个 commit](https://github.com/kelseyhightower/kubernetes-the-hard-way/commit/9d7ace8b186f6ebd2e93e08265f3530ec2fba81c)。
 
-自 1.0 发布以来，项目发生了巨大变化，经历了若干重大胜利，比如 [CRD 在 1.16 进入 GA](/blog/2019/09/18/kubernetes-1-16-release-announcement/)、[完整的双栈支持在 1.23 落地](/blog/2021/12/08/dual-stack-networking-ga/)，以及社区从 [1.22 移除被广泛使用的 beta API](/blog/2021/07/14/upcoming-changes-in-kubernetes-1-22/) 或废弃 [Dockershim](/blog/2020/12/02/dockershim-faq/) 中得到的「经验教训」。
+自 1.0 发布以来，项目发生了巨大变化，经历了若干重大胜利，比如 [CRD 在 1.16 进入 GA](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/)、[完整的双栈支持在 1.23 落地](https://kubernetes.io/blog/2021/12/08/dual-stack-networking-ga/)，以及社区从 [1.22 移除被广泛使用的 beta API](https://kubernetes.io/blog/2021/07/14/upcoming-changes-in-kubernetes-1-22/) 或废弃 [Dockershim](https://kubernetes.io/blog/2020/12/02/dockershim-faq/) 中得到的「经验教训」。
 
 1.0 以来一些值得注意的更新、里程碑和事件包括：
 
-- 2016 年 12 月——[Kubernetes 1.5](/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 引入运行时插件化能力，带来最初的 CRI 支持与 alpha 阶段的 Windows 节点支持。OpenAPI 也首次出现，为客户端发现扩展 API 铺平了道路。
+- 2016 年 12 月——[Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 引入运行时插件化能力，带来最初的 CRI 支持与 alpha 阶段的 Windows 节点支持。OpenAPI 也首次出现，为客户端发现扩展 API 铺平了道路。
   - 这个版本还以 Beta 形式引入了 StatefulSet 和 PodDisruptionBudget。
-- 2017 年 4 月——[引入基于角色的访问控制（RBAC）](/blog/2017/04/rbac-support-in-kubernetes/)。
-- 2017 年 6 月——在 [Kubernetes 1.7](/blog/2017/06/kubernetes-1-7-security-hardening-stateful-application-extensibility-updates/) 中，ThirdPartyResources（「TPR」）被 CustomResourceDefinitions（CRD）取代。
-- 2017 年 12 月——[Kubernetes 1.9](/blog/2017/12/kubernetes-19-workloads-expanded-ecosystem/) 中 Workloads API 进入 GA。发布博客写道：*「Deployment 和 ReplicaSet 是 Kubernetes 中最常用的两个对象，在经过一年多的真实使用与反馈之后，它们现在稳定了。」*
+- 2017 年 4 月——[引入基于角色的访问控制（RBAC）](https://kubernetes.io/blog/2017/04/rbac-support-in-kubernetes/)。
+- 2017 年 6 月——在 [Kubernetes 1.7](https://kubernetes.io/blog/2017/06/kubernetes-1-7-security-hardening-stateful-application-extensibility-updates/) 中，ThirdPartyResources（「TPR」）被 CustomResourceDefinitions（CRD）取代。
+- 2017 年 12 月——[Kubernetes 1.9](https://kubernetes.io/blog/2017/12/kubernetes-19-workloads-expanded-ecosystem/) 中 Workloads API 进入 GA。发布博客写道：*「Deployment 和 ReplicaSet 是 Kubernetes 中最常用的两个对象，在经过一年多的真实使用与反馈之后，它们现在稳定了。」*
 - 2018 年 12 月——在 1.13 中，Container Storage Interface（CSI）进入 GA，用于引导最小可用集群的 kubeadm 工具进入 GA，CoreDNS 成为默认 DNS 服务器。
-- 2019 年 9 月——[Custom Resource Definitions 在 Kubernetes 1.16 进入 GA](/blog/2019/09/18/kubernetes-1-16-release-announcement/)。
-- 2020 年 8 月——[Kubernetes 1.19](/blog/2020/08/31/kubernetes-1-19-feature-one-year-support/) 把版本的支持窗口延长到 1 年。
-- 2020 年 12 月——[Dockershim 在 1.20 被废弃](/blog/2020/12/18/kubernetes-1-20-pod-impersonation-short-lived-volumes-in-csi/)。
-- 2021 年 4 月——[Kubernetes 发布节奏改变](/blog/2021/07/20/new-kubernetes-release-cadence/#:~:text=On%20April%2023%2C%202021%2C%20the,Kubernetes%20community's%20contributors%20and%20maintainers.)，从每年 4 个版本改为每年 3 个版本。
-- 2021 年 7 月——Kubernetes 1.22 中[移除](/blog/2021/07/14/upcoming-changes-in-kubernetes-1-22/)了被广泛使用的 beta API。
-- 2022 年 5 月——Kubernetes 1.24 让[beta API 默认被禁用](/blog/2022/05/03/kubernetes-1-24-release-announcement/)以减少升级冲突，同时移除了 [Dockershim](/dockershim)，这导致了[大量用户困惑](https://www.youtube.com/watch?v=a03Hh1kd6KE)（此后我们[改进了沟通方式](https://github.com/kubernetes/community/tree/master/communication/contributor-comms)）。
-- 2022 年 12 月——在 1.26 中，有一批幅度可观的 [Job API 重构](/blog/2022/12/29/scalable-job-tracking-ga/)，为更好地支持 AI/ML 与批处理工作负载铺平了道路。
+- 2019 年 9 月——[Custom Resource Definitions 在 Kubernetes 1.16 进入 GA](https://kubernetes.io/blog/2019/09/18/kubernetes-1-16-release-announcement/)。
+- 2020 年 8 月——[Kubernetes 1.19](https://kubernetes.io/blog/2020/08/31/kubernetes-1-19-feature-one-year-support/) 把版本的支持窗口延长到 1 年。
+- 2020 年 12 月——[Dockershim 在 1.20 被废弃](https://kubernetes.io/blog/2020/12/18/kubernetes-1-20-pod-impersonation-short-lived-volumes-in-csi/)。
+- 2021 年 4 月——[Kubernetes 发布节奏改变](https://kubernetes.io/blog/2021/07/20/new-kubernetes-release-cadence/#:~:text=On%20April%2023%2C%202021%2C%20the,Kubernetes%20community's%20contributors%20and%20maintainers.)，从每年 4 个版本改为每年 3 个版本。
+- 2021 年 7 月——Kubernetes 1.22 中[移除](https://kubernetes.io/blog/2021/07/14/upcoming-changes-in-kubernetes-1-22/)了被广泛使用的 beta API。
+- 2022 年 5 月——Kubernetes 1.24 让[beta API 默认被禁用](https://kubernetes.io/blog/2022/05/03/kubernetes-1-24-release-announcement/)以减少升级冲突，同时移除了 [Dockershim](https://kubernetes.io/dockershim)，这导致了[大量用户困惑](https://www.youtube.com/watch?v=a03Hh1kd6KE)（此后我们[改进了沟通方式](https://github.com/kubernetes/community/tree/master/communication/contributor-comms)）。
+- 2022 年 12 月——在 1.26 中，有一批幅度可观的 [Job API 重构](https://kubernetes.io/blog/2022/12/29/scalable-job-tracking-ga/)，为更好地支持 AI/ML 与批处理工作负载铺平了道路。
 
 **附注：** 想亲眼看看这个项目走了多远？可以看看社区成员 Carlos Santana、Amim Moises Salum Knabben 和 James Spurin 制作的[启动一个 Kubernetes 1.0 集群的教程](https://github.com/spurin/kubernetes-v1.0-lab)。
 
@@ -70,12 +70,11 @@ Kubernetes 的历史始于 2014 年 6 月 6 日那次历史性的提交，以及
 
 下图按时间顺序串起十年里的几个关键节点：
 
-{{< figure src="/images/posts/kubernetes/585-10-years-of-kubernetes/01-timeline.svg"
-    caption="从 2014 年的首次 commit、2015 年 v1.0 与捐赠 CNCF，到 CRI、Workloads API、CRD 分批进入 GA，再到 2024 年 v1.31 移除 in-tree 云厂商代码。" >}}
+![从 2014 年的首次 commit、2015 年 v1.0 与捐赠 CNCF，到 CRI、Workloads API、CRD 分批进入 GA，再到 2024 年 v1.31 移除 in-tree 云厂商代码。](/images/posts/kubernetes/585-10-years-of-kubernetes/01-timeline.svg)
 
 Kubernetes 提供的扩展点多到数不清。最初它只为 Docker 设计、且只支持 Docker，现在你可以接入任何遵循 CRI 标准的容器运行时。还有类似的接口：用于存储的 CSI、用于网络的 CNI。而这远不是全部。过去十年里，全新的模式不断涌现，比如用
 
-[Custom Resource Definitions](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
+[Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
 （CRD）来支撑第三方控制器——如今这已是 Kubernetes 生态中极大的一块。
 
 构建这个项目的社区在过去十年里也大幅扩张。借助 [DevStats](https://k8s.devstats.cncf.io/d/24/overall-project-statistics?orgId=1)，我们可以看到过去十年惊人的贡献量，正是它让 Kubernetes 成为[世界第二大开源项目](https://www.cncf.io/reports/kubernetes-project-journey-report/)：
@@ -90,9 +89,9 @@ Kubernetes 提供的扩展点多到数不清。最初它只为 Docker 设计、�
 
 从早期开始，这个项目在技术能力、使用规模和贡献量上都经历了巨大增长。项目仍在积极改进，以更好地服务用户。
 
-在即将到来的 1.31 版本中，项目将庆祝一个重要的长期项目的成果：移除 in-tree 云厂商代码。在这次[Kubernetes 历史上最大的迁移](/blog/2024/05/20/completing-cloud-provider-migration/)中，约 150 万行代码被移除，核心组件的二进制体积减少了约 40%。在项目的早期，人们就清楚可扩展性是成功的关键；但如何实现这种可扩展性，并不总是清晰的。这次迁移把各种厂商特有的能力从 Kubernetes 核心代码库中移除了。厂商特有的能力现在可以更好地由其他可插拔的扩展特性或模式来提供，比如 [Custom Resource Definitions（CRD）](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 或 [Gateway API](https://gateway-api.sigs.k8s.io/) 这样的 API 标准。
+在即将到来的 1.31 版本中，项目将庆祝一个重要的长期项目的成果：移除 in-tree 云厂商代码。在这次[Kubernetes 历史上最大的迁移](https://kubernetes.io/blog/2024/05/20/completing-cloud-provider-migration/)中，约 150 万行代码被移除，核心组件的二进制体积减少了约 40%。在项目的早期，人们就清楚可扩展性是成功的关键；但如何实现这种可扩展性，并不总是清晰的。这次迁移把各种厂商特有的能力从 Kubernetes 核心代码库中移除了。厂商特有的能力现在可以更好地由其他可插拔的扩展特性或模式来提供，比如 [Custom Resource Definitions（CRD）](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 或 [Gateway API](https://gateway-api.sigs.k8s.io/) 这样的 API 标准。
 
-Kubernetes 在服务其庞大用户群方面也面临新的挑战，社区正在相应地调整。一个例子是把镜像托管迁移到社区所有的新仓库 registry.k8s.io。为用户提供预编译二进制镜像的出口带宽与成本已经变得极大。这次仓库变更让社区能够以更具成本与性能效率的方式继续提供这些便利的镜像。请务必看看[那篇博客](/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)，并把你所有的自动化配置更新为使用 registry.k8s.io！
+Kubernetes 在服务其庞大用户群方面也面临新的挑战，社区正在相应地调整。一个例子是把镜像托管迁移到社区所有的新仓库 registry.k8s.io。为用户提供预编译二进制镜像的出口带宽与成本已经变得极大。这次仓库变更让社区能够以更具成本与性能效率的方式继续提供这些便利的镜像。请务必看看[那篇博客](https://kubernetes.io/blog/2022/11/28/registry-k8s-io-faster-cheaper-ga/)，并把你所有的自动化配置更新为使用 registry.k8s.io！
 
 > 💡 **译注**：为什么镜像仓库要自己建？因为 `k8s.gcr.io` 是 Google 拥有的域名，镜像的出口流量全由 Google 单方承担，随着用户量增长，这笔带宽账单已经大到不可持续，而且一个新成立的、厂商中立的基金会不该把自己的核心分发渠道挂在单一厂商名下。`registry.k8s.io` 由社区运营、用 CDN 分流，本质上是把「分发」也纳入了和 in-tree 代码同一场「去厂商化」的运动。
 

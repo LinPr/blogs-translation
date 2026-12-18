@@ -109,7 +109,7 @@ ClickHouse 实际上内置了一道[防线](https://clickhouse.com/docs/en/opera
 
 而在异步插入中，数据先写入一个 buffer，之后（也就是异步地）再写入数据库存储。下图展示了这一过程：
 
-{{< figure src="/images/posts/clickhouse/blog-0102-asynchronous-data-inserts-in-clickhouse/01-flow.svg" caption="异步插入把攒批从客户端搬到服务端：多条 insert 的数据先进内存 buffer，等到下一次 flush 才排序压缩成一个 part 落盘——part 的生成频率由时间/体积/条数阈值决定，与客户端数量无关。" >}}
+![异步插入把攒批从客户端搬到服务端：多条 insert 的数据先进内存 buffer，等到下一次 flush 才排序压缩成一个 part 落盘——part 的生成频率由时间/体积/条数阈值决定，与客户端数量无关。](/images/posts/clickhouse/blog-0102-asynchronous-data-inserts-in-clickhouse/01-flow.svg)
 
 ![异步插入：先写 buffer，flush 时落盘](https://clickhouse.com/uploads/async_inserts_07_e3cc129767.png)
 
@@ -159,9 +159,9 @@ buffer 被 flush 时可能发生插入错误：即便用异步插入，`Too many
 
 * 目标表 DDL 变更时，buffer 表需要跟着做 DDL 变更；异步插入则不需要。
 
-* 节点崩溃时 buffer 表中的数据会丢失，这点与 [fire and forget](/blog/asynchronous-data-inserts-in-clickhouse#fire-and-forget-return-behavior) 模式的异步插入类似；但[默认](/blog/asynchronous-data-inserts-in-clickhouse#default-return-behavior)模式的异步插入不会。
+* 节点崩溃时 buffer 表中的数据会丢失，这点与 [fire and forget](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#fire-and-forget-return-behavior) 模式的异步插入类似；但[默认](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#default-return-behavior)模式的异步插入不会。
 
-* 如[前文](/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-buffers)所述，即使所有 insert 查询都指向同一张表，异步插入也会按查询 `shape` 与 settings 分别提供 buffer，从而支持为同一张表内的不同数据设置细粒度的 flush 策略。buffer 表没有这种机制。
+* 如[前文](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-buffers)所述，即使所有 insert 查询都指向同一张表，异步插入也会按查询 `shape` 与 settings 分别提供 buffer，从而支持为同一张表内的不同数据设置细粒度的 flush 策略。buffer 表没有这种机制。
 
 总的来说，与 buffer 表相比，从客户端视角看，异步插入的缓冲机制完全透明，且完全由 ClickHouse 管理。可以把异步插入视为 buffer 表的继任者。
 
@@ -187,7 +187,7 @@ buffer 被 flush 时可能发生插入错误：即便用异步插入，`Too many
 
 ![默认返回行为：flush 落盘后才确认](https://clickhouse.com/uploads/async_inserts_09_b1f8388956.png)
 
-ClickHouse ① 收到 insert 查询后，查询的数据会 ② 先立即写入内存 buffer。等到 ③ 下一次 buffer flush 发生时，buffer 中的数据被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)并作为一个[或多个](/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-parts) data part 写入数据库存储。在 buffer 被 flush 之前，其他 insert 查询的数据也可能被收集进同一 buffer。④ 只有等下一次常规 buffer flush 发生之后，来自 ① 的 insert 查询才带着插入确认返回给发送方。换句话说，发送 insert 查询的客户端调用会被[阻塞](https://en.wikipedia.org/wiki/Blocking_(computing))，直到下一次 buffer flush 发生。因此上图勾勒的 3 次插入不可能来自同一个单线程插入循环，而是来自不同的多线程并行插入循环，或不同的并行客户端 / 程序。
+ClickHouse ① 收到 insert 查询后，查询的数据会 ② 先立即写入内存 buffer。等到 ③ 下一次 buffer flush 发生时，buffer 中的数据被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)并作为一个[或多个](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-parts) data part 写入数据库存储。在 buffer 被 flush 之前，其他 insert 查询的数据也可能被收集进同一 buffer。④ 只有等下一次常规 buffer flush 发生之后，来自 ① 的 insert 查询才带着插入确认返回给发送方。换句话说，发送 insert 查询的客户端调用会被[阻塞](https://en.wikipedia.org/wiki/Blocking_(computing))，直到下一次 buffer flush 发生。因此上图勾勒的 3 次插入不可能来自同一个单线程插入循环，而是来自不同的多线程并行插入循环，或不同的并行客户端 / 程序。
 
 #### 优点
 
@@ -195,7 +195,7 @@ ClickHouse ① 收到 insert 查询后，查询的数据会 ② 先立即写入�
 
 1. **持久性保证**：当客户端收到插入确认时，数据保证已写入数据库存储（并且可被查询检索）。
 
-2. **插入错误会返回**：buffer flush 期间[发生](/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)插入错误时，查询发送方会收到详细的错误信息而不是确认。因为 ClickHouse 会等到 buffer flush 完成才返回插入确认。
+2. **插入错误会返回**：buffer flush 期间[发生](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)插入错误时，查询发送方会收到详细的错误信息而不是确认。因为 ClickHouse 会等到 buffer flush 完成才返回插入确认。
 
 3. **容易识别失败数据集**：如上所述，插入错误会及时返回，所以很容易判断哪些数据集没能插入成功。
 
@@ -249,7 +249,7 @@ ClickHouse ① 收到 insert 查询后，查询的数据会 ② 先立即写入�
 
 可以看到，无论跑多少个云函数实例，活跃 part 数量都稳定在 8 以下；全部 part 数量（活跃与非活跃）也都稳定在 1300 以下。
 
-这正是 UpClick 云函数使用异步插入的好处。无论你跑 200、500 还是 1000 个以上云函数实例，ClickHouse 都会把收到的数据攒起来，每秒只创建一个新 part——因为 `async_insert_busy_timeout_ms` 设成了 `1000`。相当于我们挂上足够高的挡位，让 F1 赛车 🏎️ 跑极速，从而把数据摄入所消耗的 I/O 与 CPU 周期降到最低。如你所见，两轮测试的 CPU 使用率都远低于本文[前面](/blog/asynchronous-data-inserts-in-clickhouse#synchronous-inserts-benchmark)传统同步插入那一轮。500 个并发客户端那轮的 CPU 使用率高于 200 个那轮：客户端为 500 时，每秒 flush 一次意味着 buffer 里数据更多，ClickHouse 在 flush 创建新 part、以及更大 part 后续合并时，要花更多 CPU 周期去排序和压缩。
+这正是 UpClick 云函数使用异步插入的好处。无论你跑 200、500 还是 1000 个以上云函数实例，ClickHouse 都会把收到的数据攒起来，每秒只创建一个新 part——因为 `async_insert_busy_timeout_ms` 设成了 `1000`。相当于我们挂上足够高的挡位，让 F1 赛车 🏎️ 跑极速，从而把数据摄入所消耗的 I/O 与 CPU 周期降到最低。如你所见，两轮测试的 CPU 使用率都远低于本文[前面](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#synchronous-inserts-benchmark)传统同步插入那一轮。500 个并发客户端那轮的 CPU 使用率高于 200 个那轮：客户端为 500 时，每秒 flush 一次意味着 buffer 里数据更多，ClickHouse 在 flush 创建新 part、以及更大 part 后续合并时，要花更多 CPU 周期去排序和压缩。
 
 注意 `async_insert_max_data_size` 或 `async_insert_max_query_number` 可能在 1 秒过去之前就触发 flush——客户端越多越容易发生。你可以把这两个设置调到极高值，确保只有时间设置触发 flush，代价是可能有更高的主内存占用，因为更多数据需要临时缓存。
 
@@ -261,7 +261,7 @@ ClickHouse ① 收到 insert 查询后，查询的数据会 ② 先立即写入�
 
 ![fire-and-forget：写入 buffer 即返回](https://clickhouse.com/uploads/async_inserts_13_25908c0890.png)
 
-ClickHouse ① 收到 insert 查询后，查询的数据 ② 先立即写入内存 buffer。随后 ③ insert 查询带着插入确认返回给发送方。④ 等到下一次常规 buffer flush 发生时，buffer 中的数据被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)并作为一个[或多个](/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-parts) data part 写入数据库存储。在 buffer 被 flush 之前，其他 insert 查询的数据也可能被收集进同一 buffer。
+ClickHouse ① 收到 insert 查询后，查询的数据 ② 先立即写入内存 buffer。随后 ③ insert 查询带着插入确认返回给发送方。④ 等到下一次常规 buffer flush 发生时，buffer 中的数据被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)并作为一个[或多个](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-parts) data part 写入数据库存储。在 buffer 被 flush 之前，其他 insert 查询的数据也可能被收集进同一 buffer。
 
 #### 优点
 
@@ -276,9 +276,9 @@ ClickHouse ① 收到 insert 查询后，查询的数据 ② 先立即写入内�
 
 不过这个模式也有缺点：
 
-1. **没有持久性保证**：即使客户端收到了 insert 查询的确认，也不代表这条查询的数据已经写入、或一定会写入数据库存储。buffer flush 期间[可能](/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)发生插入错误。而在下一次常规 flush 发生之前，如果 ClickHouse 节点崩溃或关机，就可能发生数据丢失。更糟的是，这可能是静默丢数据——因为原始写入 buffer 的插入都成功确认过了，客户端很难察觉这类事件。对于 ClickHouse 节点的优雅关闭，有一个 SYSTEM [命令](https://github.com/ClickHouse/ClickHouse/pull/49160)可以 flush 所有异步插入 buffer；另外还有一个服务端[设置](https://github.com/ClickHouse/ClickHouse/pull/49160)决定优雅关闭时是否自动 flush 异步插入 buffer。
+1. **没有持久性保证**：即使客户端收到了 insert 查询的确认，也不代表这条查询的数据已经写入、或一定会写入数据库存储。buffer flush 期间[可能](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)发生插入错误。而在下一次常规 flush 发生之前，如果 ClickHouse 节点崩溃或关机，就可能发生数据丢失。更糟的是，这可能是静默丢数据——因为原始写入 buffer 的插入都成功确认过了，客户端很难察觉这类事件。对于 ClickHouse 节点的优雅关闭，有一个 SYSTEM [命令](https://github.com/ClickHouse/ClickHouse/pull/49160)可以 flush 所有异步插入 buffer；另外还有一个服务端[设置](https://github.com/ClickHouse/ClickHouse/pull/49160)决定优雅关闭时是否自动 flush 异步插入 buffer。
 
-2. **插入错误不会返回**：buffer flush 期间[发生](/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)插入错误时，最初写入 buffer 的插入对客户端仍然是成功确认的。客户端只能在事后通过检查日志文件和 [system 表](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables)来发现这些错误。本系列第二篇文章会给出相应指引。
+2. **插入错误不会返回**：buffer flush 期间[发生](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#insert-errors-can-occur-during-buffer-flush)插入错误时，最初写入 buffer 的插入对客户端仍然是成功确认的。客户端只能在事后通过检查日志文件和 [system 表](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables)来发现这些错误。本系列第二篇文章会给出相应指引。
 
 3. **识别失败数据集很复杂**：对于上述静默插入错误，要定位失败的数据集是棘手且复杂的。ClickHouse 目前不会把这些失败数据集记录到任何地方。为 `fire and forget` 模式补一个死信队列（DLQ）[可以](https://github.com/ClickHouse/ClickHouse/issues/46791)帮助事后识别那些没能插入的数据集。
 
@@ -319,7 +319,7 @@ ClickHouse ① 收到 insert 查询后，查询的数据 ② 先立即写入内�
 
 ![fire-and-forget：CPU 使用率](https://cms.clickhouse-dev.com:1337/uploads/Screenshot_2025_07_30_at_16_56_07_e1d4606a96.png)
 
-两轮测试的活跃 part 数量都稳定在 7 以下。当 flush 频率降低到 1/6 时，全部 part（活跃与非活跃）数量也降到约 1/6。每 5 秒或 30 秒才 flush 一次时，CPU 使用率低于本文[前面](/blog/asynchronous-data-inserts-in-clickhouse#benchmark)默认返回行为测试中每秒 flush 一次的情况。不过这两轮之间的 CPU 使用率非常接近：当 buffer 每 30 秒才 flush 一次时，ClickHouse 创建的是更少但更大的 part，排序与压缩数据的 CPU 需求随之上升。
+两轮测试的活跃 part 数量都稳定在 7 以下。当 flush 频率降低到 1/6 时，全部 part（活跃与非活跃）数量也降到约 1/6。每 5 秒或 30 秒才 flush 一次时，CPU 使用率低于本文[前面](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#benchmark)默认返回行为测试中每秒 flush 一次的情况。不过这两轮之间的 CPU 使用率非常接近：当 buffer 每 30 秒才 flush 一次时，ClickHouse 创建的是更少但更大的 part，排序与压缩数据的 CPU 需求随之上升。
 
 > 💡 **译注**：为什么「更少更大的 part」并没有让 CPU 线性下降？part 数量决定的是**固定开销**——文件创建、Keeper 条目、压缩块头部、按主键排序的初始化成本，这些按 part 数计费。而排序与压缩的**浮点开销**大致按数据量计费，与 part 数关系不大。所以把 flush 间隔从 5 秒拉到 30 秒，省下的是那部分固定开销；30 秒攒下 6 倍数据进入同一次排序，压缩率更好但单次工作量也更大，两者相互抵消。这条曲线的形状说明：调 flush 间隔的收益有上限，真正决定资源消耗的是「每秒写入多少字节」，而 part 频率只影响那层固定成本。
 

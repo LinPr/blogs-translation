@@ -59,7 +59,7 @@
 
 - 面向最终用户的产品图表和可视化应当有最高的可用性，因此应使用三个可用区。不过这类查询可能相当简单，不需要太多 CPU 和 RAM。
 - ETL/ELT 查询重要且资源密集，但失败后可以自动重试。因此为这类负载只分配跨两个可用区的两个节点是可以接受的。
-- 最后，可能还有重型 ad-hoc 查询，例如[复杂的星型 schema join](/resources/engineering/real-time-analytics-star-schema-joins)，它们要求大内存，由分析师手工执行。由于这个人只在工作时段（5x8）工作，他们的计算资源在闲置时可以被 idle 掉。此外，如果一个节点短暂宕机，他们也能接受偶发的查询失败。这种情况下，单个可用区里的单个节点就足够了。
+- 最后，可能还有重型 ad-hoc 查询，例如[复杂的星型 schema join](https://clickhouse.com/resources/engineering/real-time-analytics-star-schema-joins)，它们要求大内存，由分析师手工执行。由于这个人只在工作时段（5x8）工作，他们的计算资源在闲置时可以被 idle 掉。此外，如果一个节点短暂宕机，他们也能接受偶发的查询失败。这种情况下，单个可用区里的单个节点就足够了。
 
 在这种场景下，算力与算力分离确保每个负载都获得隔离的计算资源，并达到它期望的高可用等级。此外，它还能让使用同一数据库的不同团队实现成本分离。
 
@@ -106,7 +106,7 @@
 
 ![compute_compute_04.png](https://clickhouse.com/uploads/compute_compute_04_93c203d689.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0588-introducing-warehouses-compute-compute-separation-in-clickhouse-cloud/01-flow.svg" caption="一个 warehouse 里的服务共享同一份 S3 数据、同一套 keeper 和同一份备份，但各自拥有 endpoint、计算节点、网络策略和读写角色，因此写、关键读、ad-hoc 分析可以互不干扰。" >}}
+![一个 warehouse 里的服务共享同一份 S3 数据、同一套 keeper 和同一份备份，但各自拥有 endpoint、计算节点、网络策略和读写角色，因此写、关键读、ad-hoc 分析可以互不干扰。](/images/posts/clickhouse/blog-0588-introducing-warehouses-compute-compute-separation-in-clickhouse-cloud/01-flow.svg)
 
 ### 底层实现
 

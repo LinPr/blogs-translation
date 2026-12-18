@@ -21,7 +21,7 @@
 
 ---
 
-在 Kubernetes v1.19 中，[Pod 拓扑分布约束](/docs/concepts/scheduling-eviction/topology-spread-constraints/) 进入了正式可用（GA）阶段。
+在 Kubernetes v1.19 中，[Pod 拓扑分布约束](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) 进入了正式可用（GA）阶段。
 
 随着时间推移，我们——SIG Scheduling——收到了来自用户的反馈，因此正在通过三个 KEP 积极改进 Topology Spread 特性。这些特性都已在 Kubernetes v1.27 进入 Beta 并默认启用。
 
@@ -90,8 +90,7 @@ spec:
 
 下图用一个四节点的例子说明这两个策略的作用：它们不改变 `maxSkew`，只改变参与计算的分母。
 
-{{< figure src="/images/posts/kubernetes/501-fine-grained-pod-topology-spread-features-beta/01-node-inclusion.svg"
-    caption="节点纳入策略先过滤候选 domain，再统计每个 domain 里的匹配 Pod 数量。node-4 不匹配 Pod 的 nodeAffinity，因此 nodeAffinityPolicy: Honor 下它不参与 skew 计算——即使它上面有 Pod。" >}}
+![节点纳入策略先过滤候选 domain，再统计每个 domain 里的匹配 Pod 数量。node-4 不匹配 Pod 的 nodeAffinity，因此 nodeAffinityPolicy: Honor 下它不参与 skew 计算——即使它上面有 Pod。](/images/posts/kubernetes/501-fine-grained-pod-topology-spread-features-beta/01-node-inclusion.svg)
 
 ## KEP-3243：滚动升级后仍然遵守 Pod 拓扑分布
 
@@ -99,7 +98,7 @@ Pod 拓扑分布使用 `labelSelector` 字段来识别参与分布计算的 Pod 
 
 为了用更简单的 API 解决这个问题，Kubernetes v1.25 为 `topologySpreadConstraints` 引入了一个名为 `matchLabelKeys` 的新字段。`matchLabelKeys` 是一组 Pod 标签键，用于选取参与分布计算的 Pod。这些键被用来从正在调度的 Pod 的标签中查找值；这些键值对标签会与 `labelSelector` 做 AND 运算，从而选出为待调度 Pod 计算分布时所使用的现有 Pod 集合。
 
-有了 `matchLabelKeys`，你就不必在不同修订版本之间更新 `pod.spec`。负责滚动发布的控制器或 operator 只需为不同修订版本给同一个标签键设置不同的值，调度器会根据 `matchLabelKeys` 自动获取这些值。例如，如果你在配置 Deployment，可以使用以 [pod-template-hash](/docs/concepts/workloads/controllers/deployment/#pod-template-hash-label) 为键的标签——它由 Deployment 控制器自动添加——来区分同一个 Deployment 中的不同修订版本。
+有了 `matchLabelKeys`，你就不必在不同修订版本之间更新 `pod.spec`。负责滚动发布的控制器或 operator 只需为不同修订版本给同一个标签键设置不同的值，调度器会根据 `matchLabelKeys` 自动获取这些值。例如，如果你在配置 Deployment，可以使用以 [pod-template-hash](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#pod-template-hash-label) 为键的标签——它由 Deployment 控制器自动添加——来区分同一个 Deployment 中的不同修订版本。
 
 ```
 topologySpreadConstraints:
@@ -115,8 +114,7 @@ topologySpreadConstraints:
 
 下图对比了滚动升级期间加与不加 `matchLabelKeys` 的差别：上半部分（无该字段）把新旧 ReplicaSet 的 Pod 一起统计，旧 Pod 被删掉之后才会暴露失衡；下半部分（有该字段）从一开始就只统计同一 `pod-template-hash` 的 Pod。
 
-{{< figure src="/images/posts/kubernetes/501-fine-grained-pod-topology-spread-features-beta/02-match-label-keys.svg"
-    caption="matchLabelKeys 的作用是收窄候选集合。虚线框是旧修订版本残留的 Pod：它们仍在使用同一个 labelSelector，但不再参与新修订版本的 skew 计算，因此旧 Pod 消失时不会让新的分布突然失衡。" >}}
+![matchLabelKeys 的作用是收窄候选集合。虚线框是旧修订版本残留的 Pod：它们仍在使用同一个 labelSelector，但不再参与新修订版本的 skew 计算，因此旧 Pod 消失时不会让新的分布突然失衡。](/images/posts/kubernetes/501-fine-grained-pod-topology-spread-features-beta/02-match-label-keys.svg)
 
 ## 参与进来
 
@@ -126,7 +124,7 @@ topologySpreadConstraints:
 
 ## 如何了解更多
 
-- Kubernetes 文档中的 [Pod 拓扑分布约束](/docs/concepts/scheduling-eviction/topology-spread-constraints/)
+- Kubernetes 文档中的 [Pod 拓扑分布约束](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)
 - [KEP-3022：Pod 拓扑分布中的最少域数量](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/3022-min-domains-in-pod-topology-spread)
 - [KEP-3094：计算 PodTopologySpread 的 skew 时考虑污点/容忍](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/3094-pod-topology-spread-considering-taints)
 - [KEP-3243：滚动升级后仍然遵守 PodTopologySpread](https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/3243-respect-pod-topology-spread-after-rolling-upgrades)

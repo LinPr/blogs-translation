@@ -63,8 +63,7 @@
 
 下图示意一次 PR 事件触发的完整链路：
 
-{{< figure src="/images/posts/cncf/421-a-chatgpt-powered-code-reviewer-bot-for-open-source-projects/01-pr-flow.svg"
-    caption="PR 事件触发 flows.network 上的 WasmEdge flow function，函数拉取 patch 交给 ChatGPT/GPT-4 审查，再把结果写回 PR 评论；后续 commit 会覆盖同一条评论。" >}}
+![PR 事件触发 flows.network 上的 WasmEdge flow function，函数拉取 patch 交给 ChatGPT/GPT-4 审查，再把结果写回 PR 评论；后续 commit 会覆盖同一条评论。](/images/posts/cncf/421-a-chatgpt-powered-code-reviewer-bot-for-open-source-projects/01-pr-flow.svg)
 
 > 💡 **译注**：为什么这个 bot 要跑在 WasmEdge 里、而不是随便找台服务器？因为它的负载完全由 PR 事件驱动、且长尾——多数时候闲置，PR 密集时又要快速拉起。serverless 的按调用计费正好匹配这种形态，而 Wasm 的冷启动在毫秒级，比容器函数更快，这正是 flow function 选 Wasm 而不是容器的原因。
 

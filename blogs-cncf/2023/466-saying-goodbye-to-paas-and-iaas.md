@@ -118,8 +118,7 @@ Kubernetes 不只是一件编排容器化应用负载的旗舰工具。
 
 控制平面就是你登录云厂商账号时看到的那个东西。它让我们能把 Kubernetes 用作前面讨论的平台：一个所有东西都能被控制的地方，包括应用和基础设施、配置、策略与权限。它让开发者实现自助服务；最酷的是，一次 Crossplane 安装就能从不同云厂商 provision 基础设施资源，带来真正的多云体验。
 
-{{< figure src="/images/posts/cncf/466-saying-goodbye-to-paas-and-iaas/01-control-plane.svg"
-    caption="Crossplane 的分层：开发者只声明 Claim，Crossplane 把声明翻译成各云厂商 Provider 的调用，再靠 reconcile 循环把真实资源拉回期望状态。" >}}
+![Crossplane 的分层：开发者只声明 Claim，Crossplane 把声明翻译成各云厂商 Provider 的调用，再靠 reconcile 循环把真实资源拉回期望状态。](/images/posts/cncf/466-saying-goodbye-to-paas-and-iaas/01-control-plane.svg)
 
 > 💡 **译注**：这里的关键不是「又一层抽象」，而是**收敛**。Kubernetes 的 controller 模式是持续对账（reconcile）：它不断比较「期望状态」与「实际状态」，发现漂移就修正。把云资源也纳入这个循环，意味着有人手动改了一台机器的规格、或者某个资源被外部删掉，控制平面都会把它改回来——这是 Terraform 这类一次性 apply 的工具做不到的，也是作者说「基础设施组件也能自愈」的原因。
 

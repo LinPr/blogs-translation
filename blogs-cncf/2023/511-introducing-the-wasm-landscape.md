@@ -78,8 +78,7 @@ Moonbit 和 [Grain](http://grain-lang.org/) 是这一类里的两个领先示例
 
 下图把「语言 → 字节码 → 运行时」这条链路串起来，四类语言的差异本质上都体现在第一段：
 
-{{< figure src="/images/posts/cncf/511-introducing-the-wasm-landscape/01-dev-pipeline.svg"
-    caption="四类语言走的是同一条落地路径：源码先降到 .wasm 字节码，再由运行时在沙箱中执行；差异只在于第一段用编译器、用托管运行时，还是用编译成 Wasm 的解释器。" >}}
+![四类语言走的是同一条落地路径：源码先降到 .wasm 字节码，再由运行时在沙箱中执行；差异只在于第一段用编译器、用托管运行时，还是用编译成 Wasm 的解释器。](/images/posts/cncf/511-introducing-the-wasm-landscape/01-dev-pipeline.svg)
 
 ### 运行时
 
@@ -189,8 +188,7 @@ Wasm 容器可以由 Docker、containerd、Kubernetes 等现有容器工具无�
 
 路径二是使用 containerd-shim，例如 [runwasi](https://github.com/containerd/runwasi)，在 containerd 里运行 Wasm 应用。containerd 收到镜像时会检查镜像的目标平台：如果镜像是 wasi/wasm，就路由给 runwasi 执行；如果镜像是 x86 或 arm，就路由给 runc。
 
-{{< figure src="/images/posts/cncf/511-introducing-the-wasm-landscape/02-k8s-two-paths.svg"
-    caption="两条集成路径的差别在于替换的层次：路径一在栈底替换 OCI runtime（crun 按镜像平台分流到 WasmEdge），路径二在 containerd 之下挂 shim（按 target platform 分流到 runwasi 或 runc）。" >}}
+![两条集成路径的差别在于替换的层次：路径一在栈底替换 OCI runtime（crun 按镜像平台分流到 WasmEdge），路径二在 containerd 之下挂 shim（按 target platform 分流到 runwasi 或 runc）。](/images/posts/cncf/511-introducing-the-wasm-landscape/02-k8s-two-paths.svg)
 
 在 Kubernetes 之上，我们还收录了几个帮助管理生产 Wasm 工作负载的新兴工具。
 

@@ -133,7 +133,7 @@ vm_slow_row_inserts_total
 
 一个无需输入任何东西就能检查指标是否存在的好工具是[探查模式（explore mode）](https://play.victoriametrics.com/select/0/vmui/#/metrics?g0.range_input=30m&g0.end_input=2024-07-31T07%3A00%3A53&g0.step_input=4s&g0.relative_time=last_30_minutes&size=small)，它适用于类 Prometheus 指标。
 
-同时，通过深入了解 [VictoriaMetrics Monitoring](/blog/victoriametrics-monitoring/)，确保你全面掌握 VictoriaMetrics 的健康状态。
+同时，通过深入了解 [VictoriaMetrics Monitoring](https://victoriametrics.com/blog/victoriametrics-monitoring/)，确保你全面掌握 VictoriaMetrics 的健康状态。
 
 ## 结论
 
@@ -164,9 +164,9 @@ vm_slow_row_inserts_total
 
 > 💡 **译注**：文中建议「先把查询简化成裸指标名」是有意为之：`rate(vm_slow_row_inserts_total{job=~"$job_storage"}[$__rate_interval])` 里混了 Grafana 变量（`$job_storage`、`$__rate_interval`）与函数，任何一环出错都表现为「图是空的」。先确认裸指标存在，就能把「数据没进来」和「查询写错了」这两类问题彻底分开。
 
-- [monitoring](/blog/tags/monitoring/)
-- [time series database](/blog/tags/time-series-database/)
-- [observability](/blog/tags/observability/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [time series database](https://victoriametrics.com/blog/tags/time-series-database/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
 
 ---
 

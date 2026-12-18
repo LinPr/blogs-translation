@@ -93,8 +93,7 @@ KubeBlocks 利用多层次的 CRD 结构——**Component**、**Cluster**——�
 
 一个 Redis Cluster 中包含三个 Component：`redis-server`、`redis-sentinel` 和 `redis-proxy`。在每个 Component 内部，Pod 使用 **InstanceSet** 而非 **StatefulSet** 来管理。
 
-{{< figure src="/images/posts/cncf/1065-managing-large-scale-redis-clusters-on-kubernetes-with-an-operator-kuaishous-approach/01-crd-layers.svg"
-    caption="KubeBlocks 的分层结构：Cluster 整合三类 Component，Shard 是 server 侧的分片单位，每个 Component 内部再由 InstanceSet 管理 Pod 并跟踪 Role。" >}}
+![KubeBlocks 的分层结构：Cluster 整合三类 Component，Shard 是 server 侧的分片单位，每个 Component 内部再由 InstanceSet 管理 Pod 并跟踪 Role。](/images/posts/cncf/1065-managing-large-scale-redis-clusters-on-kubernetes-with-an-operator-kuaishous-approach/01-crd-layers.svg)
 
 这种分层正是它能匹配快手架构的原因：快手需要「分片数」和「每分片副本数」两个互相独立的伸缩维度，而 StatefulSet 只提供一层平面。把两层拆成 Cluster / Component 与 InstanceSet 两级对象后，扩容一个 Shard 就等价于新增一个 Component，不需要触碰其他分片的任何 Pod。
 
@@ -111,8 +110,7 @@ KubeBlocks 利用多层次的 CRD 结构——**Component**、**Cluster**——�
 
 于是问题变成：基于 KubeBlocks 的 Redis 集群管理方案，如何集成进快手内部的联邦集群架构？下面是整体架构：
 
-{{< figure src="/images/posts/cncf/1065-managing-large-scale-redis-clusters-on-kubernetes-with-an-operator-kuaishous-approach/02-federation.svg"
-    caption="控制面拆分：Cluster / Component Controller 留在联邦集群做全局编排与状态聚合，InstanceSet Controller 下沉到成员集群只负责本地 Pod。" >}}
+![控制面拆分：Cluster / Component Controller 留在联邦集群做全局编排与状态聚合，InstanceSet Controller 下沉到成员集群只负责本地 Pod。](/images/posts/cncf/1065-managing-large-scale-redis-clusters-on-kubernetes-with-an-operator-kuaishous-approach/02-federation.svg)
 
 联邦 Kubernetes 集群是管理多个成员集群的中央控制面。它负责跨集群编排、资源分发以及 Redis 集群的生命周期管理，职责包括：
 

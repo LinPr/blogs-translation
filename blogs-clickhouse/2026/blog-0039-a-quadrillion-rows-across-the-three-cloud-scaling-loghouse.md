@@ -50,7 +50,7 @@ LogHouse 是 ClickHouse Cloud 内部的日志平台，现在存着 **431 PiB** �
 | OTel   | 95 PiB            | 109 万亿 |
 | 合计  | 431 PiB           | 1.59 千万亿 |
 
-[SysEx](/blog/scaling-observability-beyond-100pb-wide-events-replacing-otel)（负责导出 ClickHouse system table）占了总量的 78%、行数的 93%，这清楚验证了我们上一篇文章里押的那个架构赌注。OpenTelemetry 继续承担 stdout/stderr 中 info 级别及以上的采集，作为 crash-looping 服务的兜底——那种场景下 SysEx 抓不到 system table。
+[SysEx](https://clickhouse.com/blog/scaling-observability-beyond-100pb-wide-events-replacing-otel)（负责导出 ClickHouse system table）占了总量的 78%、行数的 93%，这清楚验证了我们上一篇文章里押的那个架构赌注。OpenTelemetry 继续承担 stdout/stderr 中 info 级别及以上的采集，作为 crash-looping 服务的兜底——那种场景下 SysEx 抓不到 system table。
 
 431 PiB 落盘后压到 **27 PiB**，压缩比约 16 倍，与 LogHouse 早期以来观察到的水平一致。多数表的保留期是 **180 天**，不少 SysEx 表保留到 **365 天**，给了用户足够长的排查与历史分析窗口。
 
@@ -124,7 +124,7 @@ Async Inserts 正面解决这个问题。它不再让每次小插入立刻在磁
 
 ### 选对分区键
 
-正如[分区最佳实践](/docs/best-practices/choosing-a-partitioning-key)指南所说，ClickHouse 里的分区首先是一种数据管理手段。它决定数据在磁盘上如何组织、TTL 策略如何丢弃旧数据、part 如何合并——因为 ClickHouse 只合并同一分区内的 part，绝不跨分区合并。关键约束是基数：指南建议不同分区值控制在 100–1,000 个以内，以保证 part 数量可控。
+正如[分区最佳实践](https://clickhouse.com/docs/best-practices/choosing-a-partitioning-key)指南所说，ClickHouse 里的分区首先是一种数据管理手段。它决定数据在磁盘上如何组织、TTL 策略如何丢弃旧数据、part 如何合并——因为 ClickHouse 只合并同一分区内的 part，绝不跨分区合并。关键约束是基数：指南建议不同分区值控制在 100–1,000 个以内，以保证 part 数量可控。
 
 ![partitioning_loghouse.png](https://clickhouse.com/uploads/partitioning_loghouse_19bcfa6c4a.png)
 
@@ -148,7 +148,7 @@ OpenTelemetry 在 insert 失败时的默认行为是把批次缓存在内存里�
 
 于是 LogHouse 故障从数据丢失变成了摄入延迟。**内存缓冲区吸收短时中断，S3 兜住长尾**，ClickHouse 恢复后按自己的节奏消化积压。我们用一点点写入延迟换来了安静得多的失败模式：管道不健康时，collector 不崩、不丢数据、也不需要人工介入恢复。
 
-{{< figure src="/images/posts/clickhouse/blog-0039-a-quadrillion-rows-across-the-three-cloud-scaling-loghouse/01-loop.svg" caption="OTel 写入的三级缓冲：内存吸收短时抖动，S3 承接长尾，cell 恢复后由后台进程重放并清理——故障被降级为延迟，而不是丢数据。" >}}
+![OTel 写入的三级缓冲：内存吸收短时抖动，S3 承接长尾，cell 恢复后由后台进程重放并清理——故障被降级为延迟，而不是丢数据。](/images/posts/clickhouse/blog-0039-a-quadrillion-rows-across-the-three-cloud-scaling-loghouse/01-loop.svg)
 
 Async Inserts、日分区、S3 兜底都不是什么英雄式的大修——它们是我们一直在调的曲线上的一些点。写路径我们是持续微调的：这里挪一个 Async Insert 阈值，那里改一个分区键，某个索引不再划算就撤掉。
 
@@ -166,7 +166,7 @@ Async Inserts、日分区、S3 兜底都不是什么英雄式的大修——它�
 
 我们用三级表结构解决了这个问题，三层使用完全相同的 schema，在每个 cell 上以一致方式部署。
 
-{{< figure src="/images/posts/clickhouse/blog-0039-a-quadrillion-rows-across-the-three-cloud-scaling-loghouse/02-flow.svg" caption="三级表结构：全局 Distributed 表按 region 名做 sharding key 裁剪，区域 Distributed 表用 Kubernetes Service 寻址本 region 的 cell，最底层才是 SharedMergeTree 里的真实数据——用户只见最上一层。" >}}
+![三级表结构：全局 Distributed 表按 region 名做 sharding key 裁剪，区域 Distributed 表用 Kubernetes Service 寻址本 region 的 cell，最底层才是 SharedMergeTree 里的真实数据——用户只见最上一层。](/images/posts/clickhouse/blog-0039-a-quadrillion-rows-across-the-three-cloud-scaling-loghouse/02-flow.svg)
 
 ![three_level_table_hierarchy.png](https://clickhouse.com/uploads/three_level_table_hierarchy_d0f8970595.png)
 

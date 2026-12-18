@@ -57,8 +57,7 @@ Linkerd 在启动时要做的大量工作，是把网络配置好，让 Linkerd 
 
 两种做法在启动期的差别可以这样对照：
 
-{{< figure src="/images/posts/cncf/456-linkerd-edge-roundup-21-june-2023/01-cni-chained-mode.svg"
-    caption="Linkerd CNI 插件从「找不到配置就自己创建」改为「始终等待链上其他组件先创建」：前者在启动期与其他 CNI 插件争抢同一份配置，后者放弃创建权、只做追加，从而消除竞态。" >}}
+![Linkerd CNI 插件从「找不到配置就自己创建」改为「始终等待链上其他组件先创建」：前者在启动期与其他 CNI 插件争抢同一份配置，后者放弃创建权、只做追加，从而消除竞态。](/images/posts/cncf/456-linkerd-edge-roundup-21-june-2023/01-cni-chained-mode.svg)
 
 ## 如何反馈
 

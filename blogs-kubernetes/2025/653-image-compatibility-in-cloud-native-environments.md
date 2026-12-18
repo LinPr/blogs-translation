@@ -117,8 +117,7 @@ compatibilities:
 
 下图是 artifact 的附着与校验链路：
 
-{{< figure src="/images/posts/kubernetes/653-image-compatibility-in-cloud-native-environments/01-artifact-flow.svg"
-    caption="镜像本身不被修改，兼容性要求作为独立的 OCI artifact 通过 referrers API 挂在镜像旁；校验时 nfd client 先发现 artifact 拿到 rules，再与节点上 NFD 上报的 features 逐条比对，因此同一份 artifact 在集群内外都可用。" >}}
+![镜像本身不被修改，兼容性要求作为独立的 OCI artifact 通过 referrers API 挂在镜像旁；校验时 nfd client 先发现 artifact 拿到 rules，再与节点上 NFD 上报的 features 逐条比对，因此同一份 artifact 在集群内外都可用。](/images/posts/kubernetes/653-image-compatibility-in-cloud-native-environments/01-artifact-flow.svg)
 
 未来，镜像兼容性可能在基于镜像兼容性要求创建特定工作负载 profile 方面扮演关键角色，帮助实现更高效的调度。此外，它还可能在一定程度上支持节点的自动配置，进一步优化资源分配，并确保专用工作负载的无缝部署。
 
@@ -126,7 +125,7 @@ compatibilities:
 
 1. **定义镜像兼容性元数据**
 
-   一个[容器镜像](/docs/concepts/containers/images/)可以带上元数据，描述它基于节点上发现的特征（例如内核模块或 CPU 型号）所提出的要求。本文前面给出的兼容性规范示例就演示了这一用例。
+   一个[容器镜像](https://kubernetes.io/docs/concepts/containers/images/)可以带上元数据，描述它基于节点上发现的特征（例如内核模块或 CPU 型号）所提出的要求。本文前面给出的兼容性规范示例就演示了这一用例。
 2. **把 artifact 附着到镜像上**
 
    镜像兼容性规范以 OCI artifact 的形式存储。你可以用 [oras](https://oras.land/) 工具把这份元数据附着到容器镜像上。registry 只需支持 OCI artifact，不需要支持任意类型。注意容器镜像与 artifact 必须存放在同一个 registry 中。使用以下命令把 artifact 附着到镜像：

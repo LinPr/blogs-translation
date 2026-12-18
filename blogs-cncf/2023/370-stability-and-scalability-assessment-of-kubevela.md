@@ -72,8 +72,7 @@ KubeVela Application 通常是 KubeVela 生态中使用频率最高的对象。�
 6. 控制器计算应用的当前 revision，并在集群中创建/更新它。
 7. 控制器执行 workflow、运行状态保持（state-keep）与垃圾回收（GC），这些都以 workflow 状态为条件。最后更新应用状态。
 
-{{< figure src="/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/01-app-flow.svg"
-    caption="Application 请求的处理路径：webhook 校验与填充之后落盘 etcd，再由 vela-core 的 informer 入队、controller 开始 reconcile。这四段中任何一段变慢，都会被应用侧观察为「创建/更新慢」。" >}}
+![Application 请求的处理路径：webhook 校验与填充之后落盘 etcd，再由 vela-core 的 informer 入队、controller 开始 reconcile。这四段中任何一段变慢，都会被应用侧观察为「创建/更新慢」。](/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/01-app-flow.svg)
 
 应用 workflow 执行的主体通常就是派发资源。要分析性能瓶颈并找出应对办法，有必要对整条处理链路有一个整体认识。
 
@@ -96,8 +95,7 @@ KubeVela Application 通常是 KubeVela 生态中使用频率最高的对象。�
 
 *KubeVela 控制器 sharding 的架构。*
 
-{{< figure src="/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/03-sharding.svg"
-    caption="controller sharding：对象在 hub apiserver 里只有一份，但每个 shard 只 ListWatch 带自己 shard-id 标签的 Application，因此缓存和队列被一起切分；shard-manager 负责复制 master 配置并把新应用摊到各 shard。" >}}
+![controller sharding：对象在 hub apiserver 里只有一份，但每个 shard 只 ListWatch 带自己 shard-id 标签的 Application，因此缓存和队列被一起切分；shard-manager 负责复制 master 配置并把新应用摊到各 shard。](/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/03-sharding.svg)
 
 ### 如何做压测
 
@@ -160,8 +158,7 @@ KubeVela Application 通常是 KubeVela 生态中使用频率最高的对象。�
 
 *KubeVela 多集群连接的架构。*
 
-{{< figure src="/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/02-multicluster-path.svg"
-    caption="多集群请求路径的前后对比：默认要经 hub apiserver 的聚合 API 中转四跳，v1.8 让 controller 直连 cluster-gateway，既少一跳也把 hub apiserver 从关键路径上摘掉。" >}}
+![多集群请求路径的前后对比：默认要经 hub apiserver 的聚合 API 中转四跳，v1.8 让 controller 直连 cluster-gateway，既少一跳也把 hub apiserver 从关键路径上摘掉。](/images/posts/cncf/370-stability-and-scalability-assessment-of-kubevela/02-multicluster-path.svg)
 
 这不仅减轻了 Kubernetes apiserver 的负担，也减少了多集群请求的网络跳数。用这个方法我们获得了 40% 的延迟下降。
 

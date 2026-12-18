@@ -56,7 +56,7 @@
 
 下面来看它实际运行。
 
-{{< figure src="/images/posts/clickhouse/blog-0396-clickpipes-s3-unordered-mode/01-flow.svg" caption="无序模式的数据流：S3 的 ObjectCreated 事件经 SQS 唤醒 ClickPipe，ClickPipe 按路径取文件、用元数据存储记录处理状态，最后以 exactly-once 写入目标表——顺序不再是链路的前提。" >}}
+![无序模式的数据流：S3 的 ObjectCreated 事件经 SQS 唤醒 ClickPipe，ClickPipe 按路径取文件、用元数据存储记录处理状态，最后以 exactly-once 写入目标表——顺序不再是链路的前提。](/images/posts/clickhouse/blog-0396-clickpipes-s3-unordered-mode/01-flow.svg)
 
 ### 创建一个 Amazon SQS 队列
 

@@ -19,9 +19,9 @@
 
 ---
 
-[OBI](/docs/zero-code/obi/) 为运行中的 Linux 应用带来 OpenTelemetry 可观测性，而无需修改其源代码。它使用 eBPF，配合针对具体运行时的插桩，跨服务、跨语言、跨框架地采集应用 metrics 和 traces。你可以从请求速率、错误、延迟和服务依赖开始，再随着需求增长构建更深的可见性。
+[OBI](https://opentelemetry.io/docs/zero-code/obi/) 为运行中的 Linux 应用带来 OpenTelemetry 可观测性，而无需修改其源代码。它使用 eBPF，配合针对具体运行时的插桩，跨服务、跨语言、跨框架地采集应用 metrics 和 traces。你可以从请求速率、错误、延迟和服务依赖开始，再随着需求增长构建更深的可见性。
 
-这个版本兑现了我们[为 2026 年设定的旗舰目标](/blog/2026/obi-goals/)：为 OBI 建立稳定的基础。它代表了一整年在扩大插桩覆盖面、提升正确性、强化发布工具链，以及建立用户在长期运维 OBI 时所需的兼容性与遥测迁移实践方面的努力。
+这个版本兑现了我们[为 2026 年设定的旗舰目标](https://opentelemetry.io/blog/2026/obi-goals/)：为 OBI 建立稳定的基础。它代表了一整年在扩大插桩覆盖面、提升正确性、强化发布工具链，以及建立用户在长期运维 OBI 时所需的兼容性与遥测迁移实践方面的努力。
 
 对用户而言，最重要的变化是可预期性：清楚升级会带来什么，以及在发生变化时如何继续前进。
 
@@ -29,7 +29,7 @@ OBI 1.0 为配置与部署建立了[有文档记录的兼容性承诺][versionin
 
 在遥测方面，承诺的是一条可靠路径：随着 OBI 与 OpenTelemetry 演进，用户能平稳迁移。OBI 输出的遥测中，一部分遵循稳定的语义约定，一部分的约定仍在发展中。后者会随着约定成熟而变化。对于遵循稳定约定的遥测，如果其实际行为与约定不符，我们也会修复这些 bug。
 
-为了让这种演进可控，OBI 在一个[兼容 Weaver 的 schema registry][registry] 中描述自己的遥测。[OpenTelemetry Weaver](https://github.com/open-telemetry/weaver) 帮助我们对这些遥测进行定义、校验与评审，使其符合应遵循的约定。已发布的[遥测 schema](/docs/specs/otel/schemas/) 描述了版本之间可表示的转换，而对于需要额外操作的变化，则由发布说明和迁移指南说明。
+为了让这种演进可控，OBI 在一个[兼容 Weaver 的 schema registry][registry] 中描述自己的遥测。[OpenTelemetry Weaver](https://github.com/open-telemetry/weaver) 帮助我们对这些遥测进行定义、校验与评审，使其符合应遵循的约定。已发布的[遥测 schema](https://opentelemetry.io/docs/specs/otel/schemas/) 描述了版本之间可表示的转换，而对于需要额外操作的变化，则由发布说明和迁移指南说明。
 
 对于维护仪表盘、告警和处理管道的团队，这提供了一种规划升级、主动适配的方式。承诺的是一条在遥测演进过程中受支持的向前路径，并配套理解与管理这些变化所需的定义、工具与指南。
 
@@ -43,7 +43,7 @@ OBI 1.0 为配置与部署建立了[有文档记录的兼容性承诺][versionin
 
 - **从自动插桩通往应用级洞察的路径。** OBI 可以通过[受支持的 OpenTelemetry Go Trace API 与 Auto SDK 配置][v0-11] 捕获应用自己创建的 span。Node.js 也为没有注册 SDK 的应用增加了[可选的自动手动 span 捕获][v0-12-1]。这些能力让开发者能够补充业务操作细节，同时用 OBI 完成周边自动插桩，前提是满足文档中记录的运行时要求。
 
-- **调查故障时更多的上下文。** [Trace-log 关联](/docs/zero-code/obi/trace-log-correlation/)可以为受支持的应用日志补充 trace context，帮助团队从某条请求的路径跳转到与之关联的日志。Mattia Meleleo 的[零代码 trace-log 关联演示](/blog/2026/obi-trace-log-correlation/)展示了它跨两个服务工作的效果，并说明了如何启用。OBI 还增加了 [Go、Java、.NET、Node.js 和 Python 的运行时 metrics][runtime]，以及 TCP 重传、连接失败等网络测量。运行时 metrics 仍属实验性，可用性取决于运行时和已启用的特性。
+- **调查故障时更多的上下文。** [Trace-log 关联](https://opentelemetry.io/docs/zero-code/obi/trace-log-correlation/)可以为受支持的应用日志补充 trace context，帮助团队从某条请求的路径跳转到与之关联的日志。Mattia Meleleo 的[零代码 trace-log 关联演示](https://opentelemetry.io/blog/2026/obi-trace-log-correlation/)展示了它跨两个服务工作的效果，并说明了如何启用。OBI 还增加了 [Go、Java、.NET、Node.js 和 Python 的运行时 metrics][runtime]，以及 TCP 重传、连接失败等网络测量。运行时 metrics 仍属实验性，可用性取决于运行时和已启用的特性。
 
 - **面向 AI 应用的插桩。** OBI 的覆盖面扩展到了模型提供商、embeddings、reranking、向量检索和 MCP 交互。相关工作包括[工具调用与检索的插桩][v0-10]，以及[兼容 OpenAI 的网关和原生 Ollama 支持][v0-11]。这些能力帮助团队把 AI 依赖与应用的其余部分放在一起调查。详细内容提取需要显式开启 payload 捕获与特性配置；它不会对每个部署自动启用。
 
@@ -51,7 +51,7 @@ OBI 1.0 为配置与部署建立了[有文档记录的兼容性承诺][versionin
 
 对于现有用户，Config v2 是 1.0 的配置契约。它自 v0.11.0 起可用，包含生成的 schema 以及 `obi config validate` 和 `obi config migrate` 命令。Config v1 出于向后兼容仍然受支持，但已冻结，不再接受修复或新特性。请遵循[配置迁移指南][migration]，检查通过环境变量传入的配置，并在小范围滚动发布前先在 canary 部署中对比遥测。将 OBI 嵌入 Collector 的用户在选择版本时，还应查看[该 receiver 独立的 v0 发布线][receiver-versioning]。
 
-如果你是 OBI 新手，请从受支持的 Linux 主机或 Kubernetes 集群上[一个有代表性的服务开始](/docs/zero-code/obi/setup/)。导出到你的 OpenTelemetry Collector 或兼容后端，检查产出的 metrics 和 traces，再逐步扩展。当你需要 OBI 无法自动观察到的应用特定上下文时，语言 agent 和手动插桩依然有价值。
+如果你是 OBI 新手，请从受支持的 Linux 主机或 Kubernetes 集群上[一个有代表性的服务开始](https://opentelemetry.io/docs/zero-code/obi/setup/)。导出到你的 OpenTelemetry Collector 或兼容后端，检查产出的 metrics 和 traces，再逐步扩展。当你需要 OBI 无法自动观察到的应用特定上下文时，语言 agent 和手动插桩依然有价值。
 
 下图示意 OBI 1.0 面对不同用户群体的两种工作模式：
 
@@ -77,7 +77,7 @@ OBI 1.0 为配置与部署建立了[有文档记录的兼容性承诺][versionin
   └──────────────────┘                    └────────────────────────┘
 ```
 
-OBI 始于 Grafana Beyla 的捐赠，并[通过跨组织协作与更广泛的 OpenTelemetry 社区，达成了第一个 alpha 版本](/blog/2025/obi-announcing-first-release/)。正是这种协作把项目带到了 1.0。
+OBI 始于 Grafana Beyla 的捐赠，并[通过跨组织协作与更广泛的 OpenTelemetry 社区，达成了第一个 alpha 版本](https://opentelemetry.io/blog/2025/obi-announcing-first-release/)。正是这种协作把项目带到了 1.0。
 
 我们要特别感谢那些以持续投入促成这一里程碑的贡献者：
 
@@ -96,7 +96,7 @@ OBI 始于 Grafana Beyla 的捐赠，并[通过跨组织协作与更广泛的 Op
 
 如果你一直在关注某个 issue、希望支持某种协议或运行时，或有某个特性能让 OBI 在你的环境中更有用，请告诉我们。把你的用例补充到[已有 issue](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues)，[提交一个特性请求](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/issues/new/choose)，或者把想法带到 [SIG eBPF Instrumentation 会议](https://github.com/open-telemetry/community#sig-ebpf-instrumentation)。告诉我们你想达成什么、如今卡在哪里，以及一个成功的方案会带来什么。
 
-[试用 OBI 1.0](/docs/zero-code/obi/setup/)，分享你的经验，帮助我们决定接下来做什么。
+[试用 OBI 1.0](https://opentelemetry.io/docs/zero-code/obi/setup/)，分享你的经验，帮助我们决定接下来做什么。
 
 [versioning]: https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/blob/v1.0.0-rc.2/VERSIONING.md
 [registry]: https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/tree/v1.0.0-rc.2/schemas/obi

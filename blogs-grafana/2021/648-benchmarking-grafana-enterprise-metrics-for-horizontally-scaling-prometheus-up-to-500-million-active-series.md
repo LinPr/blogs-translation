@@ -21,9 +21,9 @@ Grafana Labs 想用一个可复现的压测回答两个问题：GEM（Grafana En
 
 ---
 
-自去年[推出 Grafana Enterprise Metrics（GEM）](/blog/2020/09/17/introducing-grafana-metrics-enterprise-a-prometheus-as-a-service-solution-for-enterprise-scale/)——我们的自托管 [Prometheus](/oss/prometheus/) 服务——以来，我们已经看到客户在很大的规模上运行它。我们有指标数超过 1 亿的集群，而 [GEM 新的可扩展 compactor 估计能处理 6.5 亿活跃序列](/blog/2021/03/15/whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond)。
+自去年[推出 Grafana Enterprise Metrics（GEM）](https://grafana.com/blog/2020/09/17/introducing-grafana-metrics-enterprise-a-prometheus-as-a-service-solution-for-enterprise-scale/)——我们的自托管 [Prometheus](https://grafana.com/oss/prometheus/) 服务——以来，我们已经看到客户在很大的规模上运行它。我们有指标数超过 1 亿的集群，而 [GEM 新的可扩展 compactor 估计能处理 6.5 亿活跃序列](https://grafana.com/blog/2021/03/15/whats-new-in-grafana-enterprise-metrics-for-scaling-prometheus-enhanced-access-control-and-a-compactor-that-supports-650-million-active-series-and-beyond)。
 
-不过我们还是想跑一些性能测试，更有说服力地展示 GEM 的水平扩展能力，同时也让我们能做出更准确的 TCO 估算。我们还希望了解 [memberlist——我们用来替代 Consul 的 KV store](/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/)——在高指标量下表现如何。
+不过我们还是想跑一些性能测试，更有说服力地展示 GEM 的水平扩展能力，同时也让我们能做出更准确的 TCO 估算。我们还希望了解 [memberlist——我们用来替代 Consul 的 KV store](https://grafana.com/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/)——在高指标量下表现如何。
 
 为了跑这次测试，我们开发了一个叫 [benchtool](https://github.com/grafana/cortex-tools/blob/main/docs/benchtool.md) 的工具，由它生成指标与查询流量打向 GEM。
 
@@ -39,7 +39,7 @@ Grafana Labs 想用一个可复现的压测回答两个问题：GEM（Grafana En
 
 下图是压测在写入侧构造的链路：
 
-{{< figure src="/images/posts/grafana/648-benchmarking-grafana-enterprise-metrics-for-horizontally-scaling-prometheus-up-to-500-million-active-series/01-write-path.svg" caption="压测写入链路：benchtool 生成数据点打进 distributor，distributor 分片并复制给 ingester，ingester 在接受样本后回状态码，最终由 ingester 把内存时序刷成 block 落到对象存储。" >}}
+![压测写入链路：benchtool 生成数据点打进 distributor，distributor 分片并复制给 ingester，ingester 在接受样本后回状态码，最终由 ingester 把内存时序刷成 block 落到对象存储。](/images/posts/grafana/648-benchmarking-grafana-enterprise-metrics-for-horizontally-scaling-prometheus-up-to-500-million-active-series/01-write-path.svg)
 
 如果在扩容过程中的任何时刻，写或查询请求有超过 1% 失败、且持续超过 1 分钟，测试就会退出，我们也就知道 GEM 的线性扩展到了尽头。
 
@@ -59,7 +59,7 @@ Grafana Labs 想用一个可复现的压测回答两个问题：GEM（Grafana En
 
 ## 3. Memberlist 能扛住 500 个以上的 ring 成员
 
-正如我的同事 [Peter Štibraný 在博客里写过的](/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/)，我们在驱动 GEM 的 [Cortex](/oss/cortex/) 里用 gossip 提升可用性。我们想证明，作为 Consul 的替代方案，gossip 能支撑起大负载——直到 5 亿活跃序列。
+正如我的同事 [Peter Štibraný 在博客里写过的](https://grafana.com/blog/2020/03/25/how-were-using-gossip-to-improve-cortex-and-loki-availability/)，我们在驱动 GEM 的 [Cortex](https://grafana.com/oss/cortex/) 里用 gossip 提升可用性。我们想证明，作为 Consul 的替代方案，gossip 能支撑起大负载——直到 5 亿活跃序列。
 
 在全部测试过程中，我们都用 memberlist 作为 KV store。这让我们得以证明 memberlist 能够处理 500 个以上的 ring 成员。这是个好消息，因为它意味着你可以在拿不到 Consul 的环境里照样运行 GEM。
 
@@ -89,11 +89,11 @@ Grafana Cloud 上有大量用户，可以拿来给负载建模，所以我们按
 
 下图是查询路径按数据新鲜度分流的方式：
 
-{{< figure src="/images/posts/grafana/648-benchmarking-grafana-enterprise-metrics-for-horizontally-scaling-prometheus-up-to-500-million-active-series/02-query-path.svg" caption="querier 以 12 小时为界选路：短窗口查询直接问 ingester 的内存数据，超过 12 小时的查询转给 store-gateway，从对象存储的 block 里读。" >}}
+![querier 以 12 小时为界选路：短窗口查询直接问 ingester 的内存数据，超过 12 小时的查询转给 store-gateway，从对象存储的 block 里读。](/images/posts/grafana/648-benchmarking-grafana-enterprise-metrics-for-horizontally-scaling-prometheus-up-to-500-million-active-series/02-query-path.svg)
 
 下一轮 GEM 性能测试完成后，我们会再来汇报！
 
-如果你想进一步了解 Grafana Enterprise Metrics，可以点播观看[「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](/go/webinar/adopting-prometheus-enterprise/)网络研讨会。也可以[在文档里了解更多 GEM 的内容](/docs/metrics-enterprise/latest/)，如果你想试用，[联系我们](/contact?about=grafana-enterprise-metrics)。
+如果你想进一步了解 Grafana Enterprise Metrics，可以点播观看[「Running Prometheus-as-a-service with Grafana Enterprise Metrics」](https://grafana.com/go/webinar/adopting-prometheus-enterprise/)网络研讨会。也可以[在文档里了解更多 GEM 的内容](https://grafana.com/docs/metrics-enterprise/latest/)，如果你想试用，[联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics)。
 
 ---
 

@@ -60,7 +60,7 @@ ClickHouse 25.9 通过把数据读取与索引检查交错执行来消除这些�
 
 **这种并发执行消除了启动延迟，也避免了白做功。** 例如对那些因 LIMIT 提前结束的查询，ClickHouse 一旦结果凑齐就同时停止索引检查和 granule 读取。
 
-{{< figure src="/images/posts/clickhouse/blog-0849-streaming-secondary-indices/01-flow.svg" caption="两种索引求值顺序：左侧是 25.9 之前「先扫完整个索引再开始执行」，右侧是 25.9 起「读一个 granule 先查一个索引项，凑够 LIMIT 就双停」。">}}
+![两种索引求值顺序：左侧是 25.9 之前「先扫完整个索引再开始执行」，右侧是 25.9 起「读一个 granule 先查一个索引项，凑够 LIMIT 就双停」。](/images/posts/clickhouse/blog-0849-streaming-secondary-indices/01-flow.svg)
 
 ## 演示：流式二级索引带来的更快结果
 

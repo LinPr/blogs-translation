@@ -71,7 +71,7 @@ Transformations 位于 panel editor 底部面板的 **Transform** tab，就在 Q
 
 整条链路的形状如下：
 
-{{< figure src="/images/posts/grafana/436-new-in-grafana-7-0-data-transformations-for-all-visualizations-that-support-queries/01-pipeline.svg" caption="Grafana 7.0 的数据管线：查询结果以 data frames 进入转换链，逐级变换后叠加字段配置，最后交给可视化渲染。" >}}
+![Grafana 7.0 的数据管线：查询结果以 data frames 进入转换链，逐级变换后叠加字段配置，最后交给可视化渲染。](/images/posts/grafana/436-new-in-grafana-7-0-data-transformations-for-all-visualizations-that-support-queries/01-pipeline.svg)
 
 我们希望你会喜欢 transformations！我们期待听到你的反馈，以及这个强大特性的各种创意用法。
 

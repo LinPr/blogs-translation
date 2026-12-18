@@ -26,19 +26,19 @@
 
 简而言之，过去几个月我们一直在忙着改进 ClickHouse Cloud 服务。要体验这些改进，请登录你的[云账号](https://clickhouse.cloud/signIn?loc=blog-may-nl)。如果你还没有使用 ClickHouse Cloud，可以[从这里开始免费试用](https://clickhouse.cloud/signUp?loc=blog-may-nl)。
 
-关于各项关键改进的说明，请继续阅读。另外别忘了，我们下周将举办一场[发布说明会](/company/events/v23-5-release-webinar)，介绍 ClickHouse 23.5 的全部新功能。
+关于各项关键改进的说明，请继续阅读。另外别忘了，我们下周将举办一场[发布说明会](https://clickhouse.com/company/events/v23-5-release-webinar)，介绍 ClickHouse 23.5 的全部新功能。
 
 ## ClickHouse Cloud 更新
 
 ### GCP 已进入公测
 
-ClickHouse Cloud 现已在 GCP 上提供公测，让你可以自由选择首选的云服务商来运行分析负载。关于本次发布包含哪些内容，可以在[这里](/blog/clickhouse-cloud-on-gcp-available-in-public-beta)阅读更多。我们正在推进 GA，届时还会带来 Private Service Connect 与 GCP Marketplace 支持等能力。
+ClickHouse Cloud 现已在 GCP 上提供公测，让你可以自由选择首选的云服务商来运行分析负载。关于本次发布包含哪些内容，可以在[这里](https://clickhouse.com/blog/clickhouse-cloud-on-gcp-available-in-public-beta)阅读更多。我们正在推进 GA，届时还会带来 Private Service Connect 与 GCP Marketplace 支持等能力。
 
 ![01-add-gcp-service.gif](https://clickhouse.com/uploads/01_add_gcp_service_7651ee4f24.gif)
 
 ### ClickHouse Cloud 的 API 支持
 
-我们最近发布了 ClickHouse Cloud 的 [API 支持](/blog/using-the-new-clickhouse-cloud-api-to-automate-deployments)，让你可以用程序化方式管理服务。借助新的 Cloud API，你可以把服务管理无缝集成进现有的 CI/CD 流水线。配置步骤请参阅[文档页](https://clickhouse.com/docs/en/cloud/manage/openapi)。Terraform provider 也将很快推出！
+我们最近发布了 ClickHouse Cloud 的 [API 支持](https://clickhouse.com/blog/using-the-new-clickhouse-cloud-api-to-automate-deployments)，让你可以用程序化方式管理服务。借助新的 Cloud API，你可以把服务管理无缝集成进现有的 CI/CD 流水线。配置步骤请参阅[文档页](https://clickhouse.com/docs/en/cloud/manage/openapi)。Terraform provider 也将很快推出！
 
 ![02-api.png](https://clickhouse.com/uploads/02_api_459ea22b43.png)
 
@@ -60,7 +60,7 @@ SQL console 新增了对物化视图的支持，以及新的 Heatmap 图表类�
 
 ### ClickHouse Grafana 数据源支持 Tracing
 
-ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHouse 与 Grafana 搭建 trace 监控，请阅读[这篇博客](/blog/storing-traces-and-spans-open-telemetry-in-clickhouse)。
+ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHouse 与 Grafana 搭建 trace 监控，请阅读[这篇博客](https://clickhouse.com/blog/storing-traces-and-spans-open-telemetry-in-clickhouse)。
 
 ![05-tracing.jpg](https://clickhouse.com/uploads/05_tracing_2071c2bb9a.jpg)
 
@@ -68,8 +68,8 @@ ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHou
 
 新的[集成文档页](https://clickhouse.com/docs/en/integrations)现在列出了 ClickHouse 的 75 个以上集成。
 
-* [dbt 集成](https://clickhouse.com/docs/en/integrations/dbt)有大幅改进。详情请阅读这篇[博客](/blog/clickhouse-dbt-project-introduction-and-webinar)。
-* [Metabase 集成](https://clickhouse.com/docs/en/integrations/metabase)现已正式可用。详情请阅读这篇[博客](/blog/metabase-clickhouse-plugin-ga-release)。
+* [dbt 集成](https://clickhouse.com/docs/en/integrations/dbt)有大幅改进。详情请阅读这篇[博客](https://clickhouse.com/blog/clickhouse-dbt-project-introduction-and-webinar)。
+* [Metabase 集成](https://clickhouse.com/docs/en/integrations/metabase)现已正式可用。详情请阅读这篇[博客](https://clickhouse.com/blog/metabase-clickhouse-plugin-ga-release)。
 * [Kafka Connect](https://clickhouse.com/docs/en/integrations/kafka) sink 已通过测试，确认可与 Amazon MSK 配合工作。
 
 ### 高级扩缩容
@@ -93,7 +93,7 @@ ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHou
 
 ### 专用服务（即将推出）
 
-我们正在为那些需要更高隔离性、安全性与性能一致性的最关键应用引入单租户专用服务。如果你感兴趣，请查看[定价页](/pricing)上的详情，并[联系我们](/company/contact)以提前获得访问权限！
+我们正在为那些需要更高隔离性、安全性与性能一致性的最关键应用引入单租户专用服务。如果你感兴趣，请查看[定价页](https://clickhouse.com/pricing)上的详情，并[联系我们](https://clickhouse.com/company/contact)以提前获得访问权限！
 
 ![06-pricing.png](https://clickhouse.com/uploads/06_pricing_d64641ce5f.png)
 关于全部改进的详细清单，请参阅你的[变更日志](https://clickhouse.com/docs/en/whats-new/changelog/cloud)。
@@ -104,7 +104,7 @@ ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHou
 
 **ClickHouse v23.5 发布网络研讨会** \
 6 月 8 日 @ 太平洋夏令时上午 9 点 / 中欧夏令时下午 6 点 \
-在[这里](/company/events/v23-5-release-webinar?loc=blog-may-nl)报名。
+在[这里](https://clickhouse.com/company/events/v23-5-release-webinar?loc=blog-may-nl)报名。
 
 **班加罗尔 ClickHouse Meetup** \
 6 月 7 日星期三 @ 印度标准时间下午 6:30 \
@@ -116,22 +116,22 @@ ClickHouse Grafana 数据源现已支持 trace 的可视化。如何用 ClickHou
 
 **ClickHouse 基础课** \
 6 月 14 日与 15 日 @ 美国东部夏令时上午 8 点 / 中欧夏令时下午 2 点 \
-在[这里](/company/events/clickhouse-workshop?loc=blog-may-nl)报名。
+在[这里](https://clickhouse.com/company/events/clickhouse-workshop?loc=blog-may-nl)报名。
 
 **ClickHouse Cloud 上手** \
 6 月 22 日 @ 太平洋夏令时上午 6 点 / 美国东部夏令时上午 9 点 / 中欧夏令时下午 3 点 \
-在[这里](/company/events/clickhouse-workshop?loc=blog-may-nl)报名。
+在[这里](https://clickhouse.com/company/events/clickhouse-workshop?loc=blog-may-nl)报名。
 
 
 ## 阅读列表
 
 一些你可能错过的、我们最喜欢的读物：
 
-1. **Vector Search with ClickHouse** - [第 1 部分](/blog/vector-search-clickhouse-p1)与[第 2 部分](/blog/vector-search-clickhouse-p2) - 过去一年里，大语言模型（LLM）以及 ChatGPT 这类产品激发了全世界的想象力，并推动了一波建立在其之上的新功能浪潮。向量与向量检索的概念，是推荐、问答、图像/视频搜索等众多能力的核心。
-2. [ClickHouse: A Blazingly Fast DBMS with Full SQL Join Support - Under the Hood - Part 3](/blog/clickhouse-fully-supports-joins-part3) - 本文将继续探索 ClickHouse 的 join 算法，并介绍上图表格中两种基于外部排序的算法：Full sorting merge join 与 Partial merge join。这两种算法都不受内存限制，其 join 策略要求先把参与 join 的数据按 join key 排序，然后才能识别 join 匹配。
-3. [ClickHouse: A Blazingly Fast DBMS with Full SQL Join Support - Under the Hood - Part 3](/blog/clickhouse-fully-supports-joins-part3) - 本文将继续探索 ClickHouse 的 join 算法，并介绍上图表格中两种基于外部排序的算法：Full sorting merge join 与 Partial merge join。这两种算法都不受内存限制，其 join 策略要求先把参与 join 的数据按 join key 排序，然后才能识别 join 匹配。
-4. [OONI Powers its Measurement of Internet Censorship with ClickHouse](/blog/ooni-analyzes-internet-censorship-data-with-clickhouse) - 网络干扰开放观察站（OONI）是一个非营利的自由软件项目，致力于以去中心化的方式记录全球互联网审查情况。OONI 为用户提供自由软件工具，用来测试网络连接质量、检测审查行为、度量网络干扰。这些测试可以揭示被封锁或受限的网站、应用或服务，并帮助识别技术性审查手段。OONI 使用 ClickHouse 作为其数据存储与分析引擎，以处理海量数据。
-5. [Adding Real Time Analytics to a Supabase Application With ClickHouse](/blog/adding-real-time-analytics-to-a-supabase-application) - 在 ClickHouse，我们经常被问到 ClickHouse 与 Postgres 相比如何、该用在什么负载上。借着我们的朋友 Supabase 为其 Postgres 产品引入外部数据包装器（FDW）的机会，我们上周初用一场网络研讨会重新讨论了这一话题。除了解释 Postgres 这类 OLTP 数据库与 ClickHouse 这类 OLAP 数据库的差别，我们还探讨了在应用里什么时候该用哪一个。而要传达这些想法，还有什么比用一个同时用上两种能力的 demo 更好的方式呢？
+1. **Vector Search with ClickHouse** - [第 1 部分](https://clickhouse.com/blog/vector-search-clickhouse-p1)与[第 2 部分](https://clickhouse.com/blog/vector-search-clickhouse-p2) - 过去一年里，大语言模型（LLM）以及 ChatGPT 这类产品激发了全世界的想象力，并推动了一波建立在其之上的新功能浪潮。向量与向量检索的概念，是推荐、问答、图像/视频搜索等众多能力的核心。
+2. [ClickHouse: A Blazingly Fast DBMS with Full SQL Join Support - Under the Hood - Part 3](https://clickhouse.com/blog/clickhouse-fully-supports-joins-part3) - 本文将继续探索 ClickHouse 的 join 算法，并介绍上图表格中两种基于外部排序的算法：Full sorting merge join 与 Partial merge join。这两种算法都不受内存限制，其 join 策略要求先把参与 join 的数据按 join key 排序，然后才能识别 join 匹配。
+3. [ClickHouse: A Blazingly Fast DBMS with Full SQL Join Support - Under the Hood - Part 3](https://clickhouse.com/blog/clickhouse-fully-supports-joins-part3) - 本文将继续探索 ClickHouse 的 join 算法，并介绍上图表格中两种基于外部排序的算法：Full sorting merge join 与 Partial merge join。这两种算法都不受内存限制，其 join 策略要求先把参与 join 的数据按 join key 排序，然后才能识别 join 匹配。
+4. [OONI Powers its Measurement of Internet Censorship with ClickHouse](https://clickhouse.com/blog/ooni-analyzes-internet-censorship-data-with-clickhouse) - 网络干扰开放观察站（OONI）是一个非营利的自由软件项目，致力于以去中心化的方式记录全球互联网审查情况。OONI 为用户提供自由软件工具，用来测试网络连接质量、检测审查行为、度量网络干扰。这些测试可以揭示被封锁或受限的网站、应用或服务，并帮助识别技术性审查手段。OONI 使用 ClickHouse 作为其数据存储与分析引擎，以处理海量数据。
+5. [Adding Real Time Analytics to a Supabase Application With ClickHouse](https://clickhouse.com/blog/adding-real-time-analytics-to-a-supabase-application) - 在 ClickHouse，我们经常被问到 ClickHouse 与 Postgres 相比如何、该用在什么负载上。借着我们的朋友 Supabase 为其 Postgres 产品引入外部数据包装器（FDW）的机会，我们上周初用一场网络研讨会重新讨论了这一话题。除了解释 Postgres 这类 OLTP 数据库与 ClickHouse 这类 OLAP 数据库的差别，我们还探讨了在应用里什么时候该用哪一个。而要传达这些想法，还有什么比用一个同时用上两种能力的 demo 更好的方式呢？
 6. [Optimizing usage-based pricing for infrastructure SaaS](https://medium.com/@tbragin/optimizing-usage-based-pricing-for-infrastructure-saas-83b6cec92d49) - 你正在打造一个 SaaS 产品，且正处于确定定价的阶段？或者你对我们在 ClickHouse Cloud 上构建自家定价模型的方法感兴趣？ClickHouse 产品副总裁 Tanya Bragin 在这篇文章里分享了她的经验与技巧。
 
 感谢阅读！

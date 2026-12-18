@@ -57,7 +57,7 @@ SETTINGS index_granularity = 8192
 > 💡 **译注**：为什么「更新」必须写成「追加」？因为 ClickHouse 的列是独立文件、按 granule 组织并压缩存储，就地改一行意味着把它所在的整段列数据解压、改一个值、再重压重写——代价远高于直接追加。于是把更新表达成「同键的新版本」，把合并问题推迟到后台，才能换来高吞吐写入。这也是为什么 `_peerdb_version` 这类版本列不是可选装饰：没有它，ReplacingMergeTree 无法判断哪一行是最新的。
 
 
-{{< figure src="/images/posts/clickhouse/blog-0769-postgres-to-clickhouse-data-modeling-tips/01-flow.svg" caption="变更落成可查询最新状态的链路：PeerDB 把每次增删改都写成带版本号的新行，ReplacingMergeTree 异步合并，查询期再用 FINAL、argMax 或窗口函数取每键的最新版本。" >}}
+![变更落成可查询最新状态的链路：PeerDB 把每次增删改都写成带版本号的新行，ReplacingMergeTree 异步合并，查询期再用 FINAL、argMax 或窗口函数取每键的最新版本。](/images/posts/clickhouse/blog-0769-postgres-to-clickhouse-data-modeling-tips/01-flow.svg)
 
 ## 你可能仍会看到重复行——怎么办？
 
@@ -253,7 +253,7 @@ FOR SELECT USING _peerdb_is_deleted = 0;
 
 ## 结语
 
-希望你喜欢这篇博客。我的目标是覆盖你从 PostgreSQL 迁到 ClickHouse 时最常遇到的数据建模难点。下一篇博客里，我打算深入更高级的主题，比如 join、如何写出高效的 SQL 查询等等。另外，如果你希望彻底免去维护两套事务与分析栈的麻烦，可以了解我们的 [Managed Postgres 如何弥合 AI 与实时应用之间的差距](/resources/engineering/managed-postgres-for-ai-and-real-time-apps)。如果你想让 PeerDB 和 ClickHouse 跑起来，开始把数据从 Postgres 复制到 ClickHouse，看看下面的链接，或者直接联系我们！
+希望你喜欢这篇博客。我的目标是覆盖你从 PostgreSQL 迁到 ClickHouse 时最常遇到的数据建模难点。下一篇博客里，我打算深入更高级的主题，比如 join、如何写出高效的 SQL 查询等等。另外，如果你希望彻底免去维护两套事务与分析栈的麻烦，可以了解我们的 [Managed Postgres 如何弥合 AI 与实时应用之间的差距](https://clickhouse.com/resources/engineering/managed-postgres-for-ai-and-real-time-apps)。如果你想让 PeerDB 和 ClickHouse 跑起来，开始把数据从 Postgres 复制到 ClickHouse，看看下面的链接，或者直接联系我们！
 
 1. [免费试用 ClickHouse Cloud](https://clickhouse.com/docs/en/cloud-quick-start)
 

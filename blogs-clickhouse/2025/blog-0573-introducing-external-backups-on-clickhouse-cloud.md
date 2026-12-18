@@ -111,7 +111,7 @@ ii. 按下述内容创建 trust policy，把其中的 role ARN 替换为你自�
 
 到这里，ClickHouse Cloud service 已经可以 assume 这个新 role，并拥有全部必要权限。接下来只需要在 ClickHouse Cloud 里配置并启用外部备份。
 
-{{< figure src="/images/posts/clickhouse/blog-0573-introducing-external-backups-on-clickhouse-cloud/01-flow.svg" caption="外部备份的写入路径：service 用 sts:AssumeRole 借用用户的 IAM role，再以 s3:PutObject 写入用户自己的 bucket——数据一旦落地，就脱离了 ClickHouse Cloud 的生命周期管理。" >}}
+![外部备份的写入路径：service 用 sts:AssumeRole 借用用户的 IAM role，再以 s3:PutObject 写入用户自己的 bucket——数据一旦落地，就脱离了 ClickHouse Cloud 的生命周期管理。](/images/posts/clickhouse/blog-0573-introducing-external-backups-on-clickhouse-cloud/01-flow.svg)
 
 #### ClickHouse Cloud 配置
 
@@ -142,7 +142,7 @@ ClickHouse Cloud 不再管理备份生命周期，意味着这份责任完全落
 
 第二处主要差异是**增量备份被禁用**，也就是说所有外部备份都是**全量备份**。这确实需要更多计算与存储，但更安全。增量备份依赖备份链中**所有先前的备份**。只要其中一个被删除或损坏，其后所有备份都将无法恢复。备份是抵御数据丢失与损坏的最后一道防线，所以我们决定稳妥行事，采用全量备份。不过代价是：全量备份完成时间更长，在大型 service 上常常要跑好几个小时。正因如此，允许的最高外部备份频率是**每天一次**。允许更频繁的全量备份可能导致备份进程并发，从而给系统造成压力。写入默认 bucket 的备份仍然使用增量备份，并按标准时间表继续。
 
-{{< figure src="/images/posts/clickhouse/blog-0573-introducing-external-backups-on-clickhouse-cloud/02-compare.svg" caption="两种备份的取舍：默认备份由平台管生命周期、用增量链换频率；外部备份用「全量 + 每天一次」换恢复确定性与数据主权，运维责任一并转移给用户。" >}}
+![两种备份的取舍：默认备份由平台管生命周期、用增量链换频率；外部备份用「全量 + 每天一次」换恢复确定性与数据主权，运维责任一并转移给用户。](/images/posts/clickhouse/blog-0573-introducing-external-backups-on-clickhouse-cloud/02-compare.svg)
 
 > 💡 **译注**：为什么「全量备份 + 平台不再管理生命周期」这两条必须绑在一起看？增量链的本质是「一份基准 + 一串差分」，它的正确性依赖链上每一环都还在、且完好；而外部存储的所有权交给用户后，用户完全可能为了省钱把中间某个备份搬去冷存储或删掉——ClickHouse 既不知道也拦不住。一旦链断了，后续所有增量都变成废数据，而这通常要到真正需要恢复的那一刻才会暴露。用全量换掉增量，等于把「恢复是否成功」从「取决于过去几个月没人动过那些文件」变成「只取决于这一个文件还在不在」。代价是 nightly 窗口变长、频率上限被压到每天一次，这是用运维成本换恢复确定性。
 

@@ -35,7 +35,7 @@ Kubescape 从 API server 获取 Kubernetes 对象，然后运行一组由 [ARMO]
 
 下图示意这条扫描链路，注意它是只读的：
 
-{{< figure src="/images/posts/cncf/146-kubescape-the-first-open-source-tool-for-running-nsa-and-cisa-kubernetes-hardening-tests/01-flow.svg" caption="Kubescape 的评估路径：从 API server 读取对象 → 用 OPA 执行 ARMO 的 Rego 控制项 → 输出到终端或 JSON，全程不回写集群。" >}}
+![Kubescape 的评估路径：从 API server 读取对象 → 用 OPA 执行 ARMO 的 Rego 控制项 → 输出到终端或 JSON，全程不回写集群。](/images/posts/cncf/146-kubescape-the-first-open-source-tool-for-running-nsa-and-cisa-kubernetes-hardening-tests/01-flow.svg)
 
 默认情况下，输出结果以「对控制台友好」的方式打印，但也可以取回 JSON 格式以便进一步处理。
 

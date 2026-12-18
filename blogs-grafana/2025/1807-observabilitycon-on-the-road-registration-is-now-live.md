@@ -17,22 +17,22 @@
 
 ## 导读
 
-我们在 2025 年早些时候宣布了 [ObservabilityCON on the Road](/blog/2025/07/25/observabilitycon-2025-registration-and-agenda-are-officially-live/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)——把 ObservabilityCON 带到你身边的一系列免费单日活动。而现在我们激动地宣布：**报名正式开启！**（全文分 1 个小节展开。）
+我们在 2025 年早些时候宣布了 [ObservabilityCON on the Road](https://grafana.com/blog/2025/07/25/observabilitycon-2025-registration-and-agenda-are-officially-live/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)——把 ObservabilityCON 带到你身边的一系列免费单日活动。而现在我们激动地宣布：**报名正式开启！**（全文分 1 个小节展开。）
 
 ---
 
-你可以通过访问[活动页面](/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)，为以下城市中的任意一个（或多个）注册：
+你可以通过访问[活动页面](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)，为以下城市中的任意一个（或多个）注册：
 
-- [圣保罗，11 月 4 日](/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=blog&plcmt=body-txt)（葡萄牙语）
-- [华盛顿特区，11 月 5 日](/events/observabilitycon-on-the-road/2025/washington-dc/?pg=blog&plcmt=body-txt)
-- [达拉斯，11 月 18 日](/events/observabilitycon-on-the-road/2025/dallas/?pg=blog&plcmt=body-txt)
-- [马德里，11 月 18 日](/events/observabilitycon-on-the-road/2025/madrid/?pg=blog&plcmt=body-txt)（西班牙语）
+- [圣保罗，11 月 4 日](https://grafana.com/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=blog&plcmt=body-txt)（葡萄牙语）
+- [华盛顿特区，11 月 5 日](https://grafana.com/events/observabilitycon-on-the-road/2025/washington-dc/?pg=blog&plcmt=body-txt)
+- [达拉斯，11 月 18 日](https://grafana.com/events/observabilitycon-on-the-road/2025/dallas/?pg=blog&plcmt=body-txt)
+- [马德里，11 月 18 日](https://grafana.com/events/observabilitycon-on-the-road/2025/madrid/?pg=blog&plcmt=body-txt)（西班牙语）
 
-名额有限，所以如果有兴趣，我们鼓励你今天就注册。对参加我们旗舰活动 [ObservabilityCON 2025](/events/observabilitycon/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)（10 月 7–9 日在伦敦举行）的人来说，这些本地活动也是完美的补充。
+名额有限，所以如果有兴趣，我们鼓励你今天就注册。对参加我们旗舰活动 [ObservabilityCON 2025](https://grafana.com/events/observabilitycon/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)（10 月 7–9 日在伦敦举行）的人来说，这些本地活动也是完美的补充。
 
 ## ObservabilityCON on the Road 会有哪些内容
 
-[社区最喜欢 ObservabilityCON 的一切](/blog/2023/02/09/inside-observabilitycon-i-picked-up-so-much-practical-information/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)——技术深度剖析！现场演示！Ask the Experts 展台！——都会被纳入这些特别的单日活动。
+[社区最喜欢 ObservabilityCON 的一切](https://grafana.com/blog/2023/02/09/inside-observabilitycon-i-picked-up-so-much-practical-information/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text)——技术深度剖析！现场演示！Ask the Experts 展台！——都会被纳入这些特别的单日活动。
 
 更具体地说，ObservabilityCON on the Road 是一个绝佳机会，可以：
 
@@ -42,7 +42,7 @@
 - 与 Grafana Labs 专家交流，即使是最棘手的问题也能得到答案。
 - 参与动手演示、在社交招待会上结识同行，等等。
 
-关于更多细节，请查看[你所在城市](/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text#cities)的完整 ObservabilityCON on the Road 议程。
+关于更多细节，请查看[你所在城市](https://grafana.com/events/observabilitycon-on-the-road/?pg=observabilitycon-on-the-road-registration-is-now-live&plcmt=in-text#cities)的完整 ObservabilityCON on the Road 议程。
 
 我们期待在那里见到你！
 

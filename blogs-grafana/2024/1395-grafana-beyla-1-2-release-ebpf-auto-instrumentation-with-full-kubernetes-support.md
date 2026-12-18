@@ -21,13 +21,13 @@
 
 ---
 
-有了这次更新，[Grafana Beyla](/docs/beyla/latest/?pg=blog&plcmt=body-txt) 的配置现在能「理解」Kubernetes 语义，从而更细粒度地选择要插桩的服务。Beyla 用户可以用运行自动插桩服务的 Kubernetes 实体元数据（例如 [pods](https://kubernetes.io/docs/concepts/workloads/pods/) 与 [deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)）来装饰指标与 traces。在 Beyla 1.2 之前，想用 Kubernetes 元数据丰富 metrics 与 traces 的用户必须搭一个中间 OpenTelemetry collector。总的来说，这次更新让你在可视化与查询 metrics 和 traces 时获得更丰富的体验。
+有了这次更新，[Grafana Beyla](https://grafana.com/docs/beyla/latest/?pg=blog&plcmt=body-txt) 的配置现在能「理解」Kubernetes 语义，从而更细粒度地选择要插桩的服务。Beyla 用户可以用运行自动插桩服务的 Kubernetes 实体元数据（例如 [pods](https://kubernetes.io/docs/concepts/workloads/pods/) 与 [deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)）来装饰指标与 traces。在 Beyla 1.2 之前，想用 Kubernetes 元数据丰富 metrics 与 traces 的用户必须搭一个中间 OpenTelemetry collector。总的来说，这次更新让你在可视化与查询 metrics 和 traces 时获得更丰富的体验。
 
-与此同时，DaemonSet [已成为 Beyla 首选的部署模式](/docs/beyla/latest/setup/kubernetes/?pg=blog&plcmt=body-txt/#deploying-as-a-daemonset)。得益于新服务选择器的多面性，用户可以精确界定哪些服务需要插桩、哪些不需要。单个 Beyla 实例就能对单个 Kubernetes 节点内所选的一组服务做插桩。
+与此同时，DaemonSet [已成为 Beyla 首选的部署模式](https://grafana.com/docs/beyla/latest/setup/kubernetes/?pg=blog&plcmt=body-txt/#deploying-as-a-daemonset)。得益于新服务选择器的多面性，用户可以精确界定哪些服务需要插桩、哪些不需要。单个 Beyla 实例就能对单个 Kubernetes 节点内所选的一组服务做插桩。
 
 本文我们会细看这些新特性，以及如何用它们基于 Kubernetes 属性来选择要自动插桩的服务。我们还会走一遍 traces 如何被 Kubernetes 实体元数据装饰的过程。
 
-*注：想进一步了解 Grafana Beyla 1.2，可以看我们的 [Beyla 技术文档](/docs/beyla/latest/?pg=blog&plcmt=body-txt)与 [release notes](https://github.com/grafana/beyla/releases)。*
+*注：想进一步了解 Grafana Beyla 1.2，可以看我们的 [Beyla 技术文档](https://grafana.com/docs/beyla/latest/?pg=blog&plcmt=body-txt)与 [release notes](https://github.com/grafana/beyla/releases)。*
 
 ## Beyla 服务选择器
 
@@ -161,9 +161,9 @@ kubectl create namespace beyla
 
 ### 3. 获取 Grafana Cloud 凭据
 
-Beyla 可以把 metrics 与 traces 导出到任何 OpenTelemetry 端点，也可以把 metrics 暴露成 Prometheus 端点。关于[如何选择不同的暴露协议](/docs/beyla/latest/configure/options/?pg=blog&plcmt=body-txt)，请看我们的文档。
+Beyla 可以把 metrics 与 traces 导出到任何 OpenTelemetry 端点，也可以把 metrics 暴露成 Prometheus 端点。关于[如何选择不同的暴露协议](https://grafana.com/docs/beyla/latest/configure/options/?pg=blog&plcmt=body-txt)，请看我们的文档。
 
-本文我们会用 Grafana Cloud 中的 OpenTelemetry 端点，以便尽快上手。（如果你还没有 Grafana Cloud，可以[今天注册](/auth/sign-up/create-user?pg=pricing&plcmt=free&cta=create-free-account)一个免费账号。）
+本文我们会用 Grafana Cloud 中的 OpenTelemetry 端点，以便尽快上手。（如果你还没有 Grafana Cloud，可以[今天注册](https://grafana.com/auth/sign-up/create-user?pg=pricing&plcmt=free&cta=create-free-account)一个免费账号。）
 
 在 Grafana Cloud 门户中，找到 OpenTelemetry 框并点击 **Configure**。
 
@@ -342,7 +342,7 @@ curl http://localhost:8081/foo
 
 ## Grafana Beyla 1.2：结语
 
-虽然 [Beyla 1.0](/blog/2023/11/14/grafana-beyla-1.0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf/?pg=grafana-beyla-1-2-release-ebpf-auto-instrumentation-with-full-kubernetes-support&plcmt=in-text) 在 Kubernetes 上已能工作，但早期采用者希望有更好的集成机制来让运维更顺滑 —— 这正是我们在 Beyla 1.2 中想要交付的。
+虽然 [Beyla 1.0](https://grafana.com/blog/2023/11/14/grafana-beyla-1.0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf/?pg=grafana-beyla-1-2-release-ebpf-auto-instrumentation-with-full-kubernetes-support&plcmt=in-text) 在 Kubernetes 上已能工作，但早期采用者希望有更好的集成机制来让运维更顺滑 —— 这正是我们在 Beyla 1.2 中想要交付的。
 
 有了集成的 Kubernetes 属性选择器，Beyla 用户现在能精确选择要插桩哪些 pods，而不必指定进程名或端口范围这类底层细节。
 
@@ -379,7 +379,7 @@ curl http://localhost:8081/foo
 
 > 💡 **译注**：eBPF 插桩只能看到内核层面发生的事（系统调用、网络收发），因此 Beyla 无法知道「这个进程属于哪个 deployment」，必须额外通过 Kubernetes API 读取 pod / replicaset 元数据再做关联。这就是那段 `ClusterRole` 里需要 `list`/`watch` pods 与 replicasets 的原因，也是 `hostPID: true` 与 `privileged: true` 不能去掉的原因 —— eBPF 程序要挂到宿主机内核上，容器必须共享宿主机的 PID 命名空间。
 
-*想进一步了解 Grafana Beyla 1.2 的 Kubernetes 支持，可以看我们关于 [Beyla 配置选项](/docs/beyla/latest/configure/options/?pg=blog&plcmt=body-txt)与[以 Kubernetes DaemonSet 运行 Beyla](/docs/beyla/latest/setup/kubernetes/?pg=blog&plcmt=body-txt/#deploy-beyla-as-a-daemonset)的文档。*
+*想进一步了解 Grafana Beyla 1.2 的 Kubernetes 支持，可以看我们关于 [Beyla 配置选项](https://grafana.com/docs/beyla/latest/configure/options/?pg=blog&plcmt=body-txt)与[以 Kubernetes DaemonSet 运行 Beyla](https://grafana.com/docs/beyla/latest/setup/kubernetes/?pg=blog&plcmt=body-txt/#deploy-beyla-as-a-daemonset)的文档。*
 
 ---
 

@@ -27,7 +27,7 @@
 
 ## 到 Grafana Labs 的 FOSDEM 展台见面
 
-这是 Grafana Labs 在 FOSDEM 设展台的第六年。它是我们最喜欢的环节之一，因为你可以很容易找到我们，聊一切与开源 [Grafana LGTM 栈](/oss/?pg=blog&plcmt=body-txt)相关的事。
+这是 Grafana Labs 在 FOSDEM 设展台的第六年。它是我们最喜欢的环节之一，因为你可以很容易找到我们，聊一切与开源 [Grafana LGTM 栈](https://grafana.com/oss/?pg=blog&plcmt=body-txt)相关的事。
 
 在 K 楼入口附近的主楼层找我们。只要找那块摆着大屏幕、正在展示 Grafana 仪表盘的桌子就行 —— 屏幕上展示的是 FOSDEM 组织者如何用 Grafana 监控会议相关数据。当然，我们还会备上大量 Grafana 贴纸。
 
@@ -108,7 +108,7 @@ Grafana Labs 自家的 Fabian Stäber、Richard "RichiH" Hartmann 与 Carl Bergq
 
 > 💡 **译注**：FOSDEM 里的 *devroom* 指按主题划分的开发者房间，由某个社区或团队自行组织一整天的议程（这里 Monitoring and Observability devroom 由 Grafana Labs 的人连续八年主办）；而 *hallway track* 是会议圈的行话，指不在正式议程里、发生在走廊和展台前的非正式交流 —— 在很多开源会议上，后者的价值往往被参与者认为超过正式演讲。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等一切最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等一切最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

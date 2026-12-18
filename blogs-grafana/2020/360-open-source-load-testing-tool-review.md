@@ -47,7 +47,7 @@
 1. **工具性能**。这款工具生成流量的效率如何，它的测量有多准？
 2. **开发者使用体验**。对于一个像我这样的开发者，这款工具用起来有多简单、多顺手？
 
-对于做[压测](/load-testing/?pg=open-source-load-testing-tool-review&plcmt=in-text)的开发者来说，把压测自动化正越来越成为关注点；虽然没时间把每个工具都正经集成进 CI 测试套件，但我们尝试通过下载、安装、从命令行运行以及脚本化执行，来判断一款工具是否适合自动化测试。
+对于做[压测](https://grafana.com/load-testing/?pg=open-source-load-testing-tool-review&plcmt=in-text)的开发者来说，把压测自动化正越来越成为关注点；虽然没时间把每个工具都正经集成进 CI 测试套件，但我们尝试通过下载、安装、从命令行运行以及脚本化执行，来判断一款工具是否适合自动化测试。
 
 本评测既有工具性能的硬数字，也包含大量关于工具各方面表现的主观意见。
 
@@ -102,7 +102,7 @@ Drill 是这一批里最新的新面孔。它 2018 年出现，是唯一用 [Rus
 
 ### **Gatling**
 
-Gatling 于 2012 年由法国巴黎的一群前咨询顾问首次发布，他们想打造一款[更适合测试自动化的压测工具](/load-testing/load-testing-tools/?pg=open-source-load-testing-tool-review&plcmt=in-text)。2015 年 Gatling Corp. 成立，第二年发布了付费 SaaS 产品 Gatling Frontline。他们在官网上说迄今下载量超过 300 万次——我猜这是 OSS 版本的下载量。
+Gatling 于 2012 年由法国巴黎的一群前咨询顾问首次发布，他们想打造一款[更适合测试自动化的压测工具](https://grafana.com/load-testing/load-testing-tools/?pg=open-source-load-testing-tool-review&plcmt=in-text)。2015 年 Gatling Corp. 成立，第二年发布了付费 SaaS 产品 Gatling Frontline。他们在官网上说迄今下载量超过 300 万次——我猜这是 OSS 版本的下载量。
 
 Gatling 用 [Scala](https://www.scala-lang.org) 写，这当然有点怪，但看起来运行得还不错。
 
@@ -176,7 +176,7 @@ Wrk 用 C 写，作者是 Will Glozer。它从 2012 年就存在了，所以并�
 
 另一方面，不可脚本工具往往更容易上手，因为它们不要求你学习任何特定的脚本 API。它们通常也比可脚本工具消耗更少资源，因为不需要脚本语言运行时，也不需要为脚本线程维护执行上下文。所以它们（通常）更快、占内存更少。负面则是能力更受限。
 
-{{< figure src="/images/posts/grafana/360-open-source-load-testing-tool-review/02-scriptable-vs-non.svg" caption="可脚本与不可脚本的取舍：表达能力来自脚本运行时，效率损失也来自同一个运行时，两者是同一笔交易的两面。" >}}
+![可脚本与不可脚本的取舍：表达能力来自脚本运行时，效率损失也来自同一个运行时，两者是同一笔交易的两面。](/images/posts/grafana/360-open-source-load-testing-tool-review/02-scriptable-vs-non.svg)
 
 好了，让我们进入主观的工具评测！
 
@@ -306,7 +306,7 @@ export default function () {
 }
 ```
 
-上面的脚本会让每个 VU 产生一次 HTTP 事务，然后检查响应码是否为 200。这种 check 的状态会打印到 stdout，你可以设置 threshold，在失败的 check 比例足够高时让测试失败。在我看来，k6 的脚本 API 让编写[自动化性能测试](/docs/k6/latest/testing-guides/automated-performance-testing/?pg=open-source-load-testing-tool-review&plcmt=in-text)成为非常愉快的体验。
+上面的脚本会让每个 VU 产生一次 HTTP 事务，然后检查响应码是否为 200。这种 check 的状态会打印到 stdout，你可以设置 threshold，在失败的 check 比例足够高时让测试失败。在我看来，k6 的脚本 API 让编写[自动化性能测试](https://grafana.com/docs/k6/latest/testing-guides/automated-performance-testing/?pg=open-source-load-testing-tool-review&plcmt=in-text)成为非常愉快的体验。
 
 k6 的命令行界面简单、直观且一致——感觉很现代。k6 是本次评测中较快的工具之一；它支持所有基础协议（HTTP 1/2/Websocket）；它还有多种输出选项（text、JSON、InfluxDB、StatsD、Datadog、Kafka）。从浏览器录制流量相当容易，因为 k6 能把 HAR 文件转换成 k6 脚本，而主流浏览器都能录制会话并保存为 HAR 文件。另外还有把 Postman collection 转换成 k6 脚本代码的选项。哦对，还有一点：文档整体上非常出色（虽然我刚和一位做文档的同事聊过，他对文档现在的状态不太满意，而我觉得这很好。当一个产品的开发者满足了，产品就停滞了）。
 
@@ -523,7 +523,7 @@ Tsung 仍在开发，但非常缓慢。总而言之，我认为如果你需要�
 
 经过一些试验，你就会确切知道该怎么做才能从压测工具榨出最高 RPS，也会知道它在当前硬件上的最大流量生成能力。知道这些之后，你就可以开始测试你*真正*想测的系统，并有信心：每当你看到某个 API 端点每秒处理不了超过 X 个请求时，你立刻就知道这是目标侧的原因，而不是加压侧。
 
-{{< figure src="/images/posts/grafana/360-open-source-load-testing-tool-review/01-measure-path.svg" caption="压测的测量链路：工具报出的响应时间里混着生成侧的调度与排队开销，只有确认这一段不是瓶颈，读数才代表被测系统。" >}}
+![压测的测量链路：工具报出的响应时间里混着生成侧的调度与排队开销，只有确认这一段不是瓶颈，读数才代表被测系统。](/images/posts/grafana/360-open-source-load-testing-tool-review/01-measure-path.svg)
 
 这也解释了为什么这篇评测要把「生成能力」和「测量精度」分开看：同一份响应时间读数，在加压机 CPU 打满之后就只代表加压机自己了。
 
@@ -726,7 +726,7 @@ k6 无敌！
 
 ---
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 和性能测试最简单的方式。我们有慷慨的永久免费额度，以及适合各种用例的方案。[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 和性能测试最简单的方式。我们有慷慨的永久免费额度，以及适合各种用例的方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

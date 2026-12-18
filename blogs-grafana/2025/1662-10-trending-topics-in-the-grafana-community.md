@@ -17,7 +17,7 @@
 
 ## 导读
 
-当社区成员把自己的 Grafana 故事与最佳实践分享给他人时——无论是在 meetup 上演讲、写博客，还是录制视频教程——这确实是双赢。它通过知识分享让更广大的社区受益，同时也为你提供了一个展示*你自己*专业能力的平台，还可能为你铺平[成为 Grafana Champion](/community/champions/?pg=blog&plcmt=body-txt) 的道路。（全文分 2 个小节展开。）
+当社区成员把自己的 Grafana 故事与最佳实践分享给他人时——无论是在 meetup 上演讲、写博客，还是录制视频教程——这确实是双赢。它通过知识分享让更广大的社区受益，同时也为你提供了一个展示*你自己*专业能力的平台，还可能为你铺平[成为 Grafana Champion](https://grafana.com/community/champions/?pg=blog&plcmt=body-txt) 的道路。（全文分 2 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@
 
 但我们知道，要挑出一个具体的主题来演讲或写作并不容易。因此，本文希望借由分享过去一年 Grafana 社区内最受欢迎的一些话题，为你带来一点灵感。
 
-为了整理下面的清单，我们考察了 Grafana 社区成员中最常讨论的一些话题。这涉及分析来自 [Grafana.com](/?pg=10-trending-topics-in-the-grafana-community&plcmt=in-text)、[Grafana Community Slack Workspace](https://slack.grafana.com/?pg=10-trending-topics-in-the-grafana-community&plcmt=in-text)、我们 70 多个 [meetup 小组](https://www.meetup.com/pro/grafana/)、LinkedIn、Stack Overflow、Reddit、Medium、X 以及 YouTube 的社区数据。
+为了整理下面的清单，我们考察了 Grafana 社区成员中最常讨论的一些话题。这涉及分析来自 [Grafana.com](https://grafana.com/?pg=10-trending-topics-in-the-grafana-community&plcmt=in-text)、[Grafana Community Slack Workspace](https://slack.grafana.com/?pg=10-trending-topics-in-the-grafana-community&plcmt=in-text)、我们 70 多个 [meetup 小组](https://www.meetup.com/pro/grafana/)、LinkedIn、Stack Overflow、Reddit、Medium、X 以及 YouTube 的社区数据。
 
 清单上的话题相当宽泛，也经久不衰。如果你想进一步深挖，可以在我们的[社区论坛](https://community.grafana.com/top?ascending=false&order=views&period=all&pg=10-trending-topics-in-the-grafana-community&plcmt=in-text)上搜索每个话题以获取更多细节。针对每个话题，我们还提供了相关内容示例，包括博客文章、YouTube 视频、会议演讲等。
 

@@ -477,7 +477,7 @@ PREWHERE 过滤之后，ClickHouse **不会立刻**加载剩余的列。
 
 ![04-LM.gif](https://clickhouse.com/uploads/04_LM_41cb16c5e0.gif)
 
-{{< figure src="/images/posts/clickhouse/blog-0273-clickhouse-gets-lazier-and-faster-introducing-lazy-materialization/01-flow.svg" caption="惰性物化的执行顺序：索引与 PREWHERE 先把 granule 收窄，排序阶段只读较小的 helpful_votes 列，应用 LIMIT 之后才按 row id 回读那几条结果所需的大列。" >}}
+![惰性物化的执行顺序：索引与 PREWHERE 先把 granule 收窄，排序阶段只读较小的 helpful_votes 列，应用 LIMIT 之后才按 row id 回读那几条结果所需的大列。](/images/posts/clickhouse/blog-0273-clickhouse-gets-lazier-and-faster-introducing-lazy-materialization/01-flow.svg)
 
 就这样，最后一层卡到位，把执行时间从 220 秒压到 181 毫秒。同一条查询、同一张表、同一台机器、同样慢的磁盘……只是**快了 1,215 倍**。我们改的只是**数据读的方式和时机**。
 

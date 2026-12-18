@@ -47,9 +47,9 @@
 
 ## 来自博客圈
 
-[**Grafana 的 Explore UI：用 Prometheus 查询更深入地挖数据**](/blog/2018/09/21/grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries/?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)：这是最近慕尼黑 PromCon 的回顾，David Kaltschmidt 演示了 alpha 版的 Explore UI。这个新界面让你能快速迭代 Prometheus 查询，同时保持已有的 dashboard 原封不动。你也可以改一行配置自己试试。
+[**Grafana 的 Explore UI：用 Prometheus 查询更深入地挖数据**](https://grafana.com/blog/2018/09/21/grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries/?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)：这是最近慕尼黑 PromCon 的回顾，David Kaltschmidt 演示了 alpha 版的 Explore UI。这个新界面让你能快速迭代 Prometheus 查询，同时保持已有的 dashboard 原封不动。你也可以改一行配置自己试试。
 
-[**Grafana、Graphite 与 Max Data Points**](http://steffersaur.us/grafana-graphite-max-data-points/)：Steph 想搞清楚为什么一个 Grafana singlestat 面板返回的数值那么诡异。她的调查把她带到了 Graphite 默认的 runtime consolidation。我们自己的 [Dieter Plaetinck](https://twitter.com/Dieter_be) 写过一篇文章，也谈到了这一点，以及他在 Graphite、Grafana 和 Statsd 上遇到的另外 24 个[*坑*](/blog/2016/03/03/25-graphite-grafana-and-statsd-gotchas//?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)。
+[**Grafana、Graphite 与 Max Data Points**](http://steffersaur.us/grafana-graphite-max-data-points/)：Steph 想搞清楚为什么一个 Grafana singlestat 面板返回的数值那么诡异。她的调查把她带到了 Graphite 默认的 runtime consolidation。我们自己的 [Dieter Plaetinck](https://twitter.com/Dieter_be) 写过一篇文章，也谈到了这一点，以及他在 Graphite、Grafana 和 Statsd 上遇到的另外 24 个[*坑*](https://grafana.com/blog/2016/03/03/25-graphite-grafana-and-statsd-gotchas//?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)。
 
 > 💡 **译注**：Graphite 的「runtime consolidation」和很多人以为的降采样不是一回事：降采样（downsampling）是**写**策略，落在 whisper 文件的保留规则里，一旦写下去就固定了；而 runtime consolidation 是**读**时行为——当你请求的时间范围与 `maxDataPoints` 不匹配时，Graphite 返回给 Grafana 的每个点其实是若干个原始点的聚合，而聚合函数（默认 average，可被 `consolidateBy` 覆盖）可能并不适合当前指标。于是出现典型的「诡异数值」：计数器类指标用 average 合并后数值偏小，或者 singlestat 只取最后一个点时恰好取到了被聚合过的值。这也是为什么排查这类问题要先确认「面板请求了多少个点」，而不是直接怀疑查询语句——Grafana 会根据图表像素宽度自动算 `maxDataPoints`，你把浏览器窗口拉大，发出去的 `maxDataPoints` 就变了，看到的数值也可能跟着变。
 
@@ -61,7 +61,7 @@
 
 ## Grafana 插件更新
 
-本周只有一个插件更新，包含几个 bug 修复。要在自建 Grafana 里更新，用 `grafana-cli` 工具；Hosted Grafana 则在 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text) 上一键更新。
+本周只有一个插件更新，包含几个 bug 修复。要在自建 Grafana 里更新，用 `grafana-cli` 工具；Hosted Grafana 则在 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text) 上一键更新。
 
 **Singlestat Math Panel**——这一版修复了 Firefox 下 1px 的偏移误差，并让面板在选项页自动对阈值排序。
 
@@ -79,7 +79,7 @@ Torkel Ödegaard：Grafana 上正在发生什么——在这场分享里，Torke
 
 Tom Wilkie：用 Prometheus 监控 Kubernetes——在这场演讲里，Tom 会剖析一套能跑起来的 Prometheus-on-Kubernetes 监控系统的所有活动部件，包括 kube-state-metrics、node-exporter、cAdvisor 和 Grafana。你会了解通往可用配置的几种路径：手工方式、使用 CoreOS 的 Prometheus Operator，或使用 Prometheus Ksonnet Mixin。
 
-Tom 还会分享一些榨干 [Prometheus](/oss/prometheus/) 监控价值的小技巧，包括常见坑以及你该对什么告警。
+Tom 还会分享一些榨干 [Prometheus](https://grafana.com/oss/prometheus/) 监控价值的小技巧，包括常见坑以及你该对什么告警。
 
 **All Things Open 2018 | 北卡罗来纳州罗利 - 2018 年 10 月 21–23 日**
 
@@ -107,7 +107,7 @@ David Kaltschmidt：日志即将进入 Grafana——Grafana 是一个开源 dash
 
 希望你喜欢这一期 TimeShift。你怎么看？还有别的类型的内容你想在这里看到吗？在下面给这一期留言，或者去我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_61&pg=timeshiftgrafanabuzz-1w-issue-61&plcmt=in-text)。
 
 ## 总结
 

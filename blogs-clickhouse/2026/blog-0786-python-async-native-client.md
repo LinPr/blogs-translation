@@ -100,7 +100,7 @@ Python 的 GIL 让「线程池包装同步客户端」这条异步捷径在高�
 
 同样的模式反过来也适用于写入。现有的序列化逻辑在 executor 线程里同步构建插入块并推进队列，事件循环从另一侧取出，通过 `aiohttp` 推送上网。同一个队列原语，同样的背压效果，只是角色对调。
 
-{{< figure src="/images/posts/clickhouse/blog-0786-python-async-native-client/01-flow.svg" caption="half-sync/half-async 读路径：事件循环从 aiohttp 流中读块推入上限 10 块的有界队列，executor 线程取出并反序列化 Native 格式，两侧并发因而读取与解析重叠。" >}}
+![half-sync/half-async 读路径：事件循环从 aiohttp 流中读块推入上限 10 块的有界队列，executor 线程取出并反序列化 Native 格式，两侧并发因而读取与解析重叠。](/images/posts/clickhouse/blog-0786-python-async-native-client/01-flow.svg)
 
 ## 基准测试
 

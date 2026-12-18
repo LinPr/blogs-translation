@@ -67,8 +67,7 @@ spec:
 
 下图对比了同一份 `HTTPRoute` 在两种 `parentRef` 下的生效范围：
 
-{{< figure src="/images/posts/kubernetes/533-gateway-api-v0-8/01-parentref-scope.svg"
-    caption="parentRef 决定路由规则的挂载点：指向 Gateway 时规则只作用于进入集群的南北向流量；指向 Service 时规则被下发到网格，调用图上的任意一跳东西向流量都会命中。" >}}
+![parentRef 决定路由规则的挂载点：指向 Gateway 时规则只作用于进入集群的南北向流量；指向 Service 时规则被下发到网格，调用图上的任意一跳东西向流量都会命中。](/images/posts/kubernetes/533-gateway-api-v0-8/01-parentref-scope.svg)
 
 ### 我怎么知道它真的可移植？
 
@@ -82,7 +81,7 @@ Gateway API 在其支持的所有特性上投入了大量一致性测试，网�
 
 ### CEL 校验
 
-第一项主要变化是，Gateway API v0.8.0 开始了从 webhook 校验向使用 CRD 内置信息的 [CEL 校验](/docs/reference/using-api/cel/)的迁移。这对你意味着什么，取决于你使用的 Kubernetes 版本：
+第一项主要变化是，Gateway API v0.8.0 开始了从 webhook 校验向使用 CRD 内置信息的 [CEL 校验](https://kubernetes.io/docs/reference/using-api/cel/)的迁移。这对你意味着什么，取决于你使用的 Kubernetes 版本：
 
 #### Kubernetes 1.25+
 

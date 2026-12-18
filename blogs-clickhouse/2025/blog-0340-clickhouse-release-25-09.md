@@ -101,7 +101,7 @@ ClickHouse 现在可以重排横跨几十张表、覆盖最常见 join [类型](
 
 截至目前，列统计信息必须手工创建（见下面的例子）。我们计划在后续版本中为新表自动创建列统计信息。
 
-{{< figure src="/images/posts/clickhouse/blog-0340-clickhouse-release-25-09/01-flow.svg" caption="全局 join 重排序的决策路径：从候选 join 图出发，用行数估计与列统计估基数，再用贪心算法收敛出 build 与 probe 的分配。" >}}
+![全局 join 重排序的决策路径：从候选 join 图出发，用行数估计与列统计估基数，再用贪心算法收敛出 build 与 probe 的分配。](/images/posts/clickhouse/blog-0340-clickhouse-release-25-09/01-flow.svg)
 
 > 💡 **译注**：为什么「有统计」和「没统计」能差 1,450 倍？因为 join 顺序优化的输入是基数估计，而没统计时 ClickHouse 只能用存储引擎的行数这类粗粒度信息，六表 join 里三四个数量级的误判会叠加——一旦把小表放到 probe、大表塞进 build 侧，就会真的把 99 GiB 内存的哈希表建出来。这也是为什么这版把 `auto_statistics_types`（25.10 引入）视为这套优化真正可用的前提，而不是可选装饰。
 

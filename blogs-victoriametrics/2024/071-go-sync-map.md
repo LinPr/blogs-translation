@@ -21,20 +21,20 @@ entry 结构体里指针的行为定义了该 entry 在 map 中的状态，共�
 
 ---
 
-> ⚠️ **更新提示**：`sync.Map` 已不再使用本文讲解的 readonly + dirty map 设计。Go 1.24 把默认实现换成了 hash trie，Go 1.26 将该实现正式化。如果你想了解今天 `sync.Map` 的工作方式，请看 [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)。
+> ⚠️ **更新提示**：`sync.Map` 已不再使用本文讲解的 readonly + dirty map 设计。Go 1.24 把默认实现换成了 hash trie，Go 1.26 将该实现正式化。如果你想了解今天 `sync.Map` 的工作方式，请看 [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)。
 
 > 原文在此处直接写有上述更新说明（`sync.Map` no longer uses the read-only and dirty-map design explained in this article…），译文予以保留。
 
 本文是 Go 并发处理系列的一部分：
 
-- [Go sync.Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go sync.WaitGroup and The Alignment Problem](/blog/go-sync-waitgroup/)
-- [Go sync.Pool and the Mechanics Behind It](/blog/go-sync-pool/)
-- [Go sync.Cond, the Most Overlooked Sync Mechanism](/blog/go-sync-cond/)
+- [Go sync.Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go sync.WaitGroup and The Alignment Problem](https://victoriametrics.com/blog/go-sync-waitgroup/)
+- [Go sync.Pool and the Mechanics Behind It](https://victoriametrics.com/blog/go-sync-pool/)
+- [Go sync.Cond, the Most Overlooked Sync Mechanism](https://victoriametrics.com/blog/go-sync-cond/)
 - Go sync.Map: The Right Tool for the Right Job（就是本文）
-- [Understanding Go's sync.Map from API to Hash Trie](/blog/go-sync-map-hash-trie/)
-- [Go Sync.Once is Simple… Does It Really?](/blog/go-sync-once/)
-- [Go Singleflight Melts in Your Code, Not in Your DB](/blog/go-singleflight/)
+- [Understanding Go's sync.Map from API to Hash Trie](https://victoriametrics.com/blog/go-sync-map-hash-trie/)
+- [Go Sync.Once is Simple… Does It Really?](https://victoriametrics.com/blog/go-sync-once/)
+- [Go Singleflight Melts in Your Code, Not in Your DB](https://victoriametrics.com/blog/go-singleflight/)
 
 普通的 Go map 在同时读写时不是并发安全的。
 
@@ -44,7 +44,7 @@ entry 结构体里指针的行为定义了该 entry 在 map 中的状态，共�
 
 要记住的是，`sync.Map` 并不是所有并发 map 场景的神奇替代品。大多数时候，你可能还是该用原生 Go map，配合锁或其他协调策略。
 
-[Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
+[Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
 
 如果你的服务写多于读，或者需要做 `sync.Map` 处理不好的复杂操作，你实际上可能会看到性能下降——内存与 CPU 都是如此。
 
@@ -467,13 +467,13 @@ Happy mapping！
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics/)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics/)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -481,10 +481,10 @@ Happy mapping！
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [sync](/blog/tags/sync/)
-- [map](/blog/tags/map/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [sync](https://victoriametrics.com/blog/tags/sync/)
+- [map](https://victoriametrics.com/blog/tags/map/)
 
 ---
 

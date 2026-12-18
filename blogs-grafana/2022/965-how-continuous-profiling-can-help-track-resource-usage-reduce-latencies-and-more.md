@@ -39,7 +39,7 @@ Google 在那篇论文里说，靠这个做法他们每个季度都能稳定削�
 
 我想要这个工具！而当时市面上根本没有做这件事的东西。我那时在做 Prometheus 和 Kubernetes 这类性能极高、极敏感的软件，我只是觉得，这东西我用得上。
 
-**Tom：** 我记得 2019 年你和我一起在 KubeCon 上做过一次[主题演讲](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more&plcmt=in-text)，当时你预言了持续剖析的兴起。你这是在专门实现自己的预言吗？
+**Tom：** 我记得 2019 年你和我一起在 KubeCon 上做过一次[主题演讲](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more&plcmt=in-text)，当时你预言了持续剖析的兴起。你这是在专门实现自己的预言吗？
 
 **Frederic：** 没错。就像人们说的——想预测未来，你最好自己去把它造出来，对吧？
 

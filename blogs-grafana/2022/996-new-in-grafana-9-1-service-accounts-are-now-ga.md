@@ -21,10 +21,9 @@
 
 从实体关系上看，鉴权链路的形状是这样的：
 
-{{< figure src="/images/posts/grafana/996-new-in-grafana-9-1-service-accounts-are-now-ga/01-auth-flow.svg"
-    caption="服务账号的鉴权链路：组织持有服务账号，账号签发可多枚的 glsa_ token，请求带 Bearer 头进来后由 RBAC 判定权限。" >}}
+![服务账号的鉴权链路：组织持有服务账号，账号签发可多枚的 glsa_ token，请求带 Bearer 头进来后由 RBAC 判定权限。](/images/posts/grafana/996-new-in-grafana-9-1-service-accounts-are-now-ga/01-auth-flow.svg)
 
-随着 [Grafana 8.5 的发布](/blog/2022/04/21/new-in-grafana-8.5-updated-panels-new-rbac-features-simplified-reporting-and-more/?pg=blog&plcmt=body-txt)，我们引入了服务账号这个概念。现在，随着 [Grafana 9.1 的发布](/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)，我们把服务账号转为正式可用（generally available）。这个项目源于技术上的必要性，但它也给了我们一个机会，去重新思考 Grafana Labs 各处的 API token 与机器对机器交互。
+随着 [Grafana 8.5 的发布](https://grafana.com/blog/2022/04/21/new-in-grafana-8.5-updated-panels-new-rbac-features-simplified-reporting-and-more/?pg=blog&plcmt=body-txt)，我们引入了服务账号这个概念。现在，随着 [Grafana 9.1 的发布](https://grafana.com/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)，我们把服务账号转为正式可用（generally available）。这个项目源于技术上的必要性，但它也给了我们一个机会，去重新思考 Grafana Labs 各处的 API token 与机器对机器交互。
 
 ## 什么是服务账号？
 
@@ -39,7 +38,7 @@ curl --request GET \
 glpl_EX7x97tgxct383QhbrPIZgqPi9Q56w4H_7552804e'
 ```
 
-配合 [RBAC 在 Grafana 9.0 转为 GA](/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)、以及 [Grafana 9.1 中 RBAC 能力的扩展](/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt#grafana-authentication-and-security)，我们希望在保持易用的同时，让机器对机器交互的管理更安全。我们相信下面这些特性有助于推进这个目标。
+配合 [RBAC 在 Grafana 9.0 转为 GA](https://grafana.com/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt)、以及 [Grafana 9.1 中 RBAC 能力的扩展](https://grafana.com/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt#grafana-authentication-and-security)，我们希望在保持易用的同时，让机器对机器交互的管理更安全。我们相信下面这些特性有助于推进这个目标。
 
 ## 服务账号的特性
 
@@ -53,7 +52,7 @@ glpl_EX7x97tgxct383QhbrPIZgqPi9Q56w4H_7552804e'
 
 ### 减少权限蔓延
 
-服务账号拥有自己的角色与权限，让你可以把服务账号及其 token 的访问权限裁剪到所需的最小权限集。配合 [RBAC](/docs/grafana/latest/administration/roles-and-permissions/access-control/configure-rbac/?pg=blog&plcmt=body-txt)，你可以只授予外部服务所需的那部分权限，从而降低「token 泄漏或外部服务被越权访问时整个实例被攻陷」的风险。
+服务账号拥有自己的角色与权限，让你可以把服务账号及其 token 的访问权限裁剪到所需的最小权限集。配合 [RBAC](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/configure-rbac/?pg=blog&plcmt=body-txt)，你可以只授予外部服务所需的那部分权限，从而降低「token 泄漏或外部服务被越权访问时整个实例被攻陷」的风险。
 
 ### 把既有 API key 迁移到服务账号
 
@@ -79,16 +78,15 @@ Grafana 目前的 API key 体系使用 base64 编码的 token，这类字符串�
 
 尽管长度更短，这种密钥格式的熵与之前的格式相同，确保我们没有降低暴力破解出一个有效 token 的难度。
 
-{{< figure src="/images/posts/grafana/996-new-in-grafana-9-1-service-accounts-are-now-ga/02-compare.svg"
-    caption="旧 API key 与新服务账号的对照：所有权、RBAC 支持、可识别性与轮换方式四项都发生了变化。" >}}
+![旧 API key 与新服务账号的对照：所有权、RBAC 支持、可识别性与轮换方式四项都发生了变化。](/images/posts/grafana/996-new-in-grafana-9-1-service-accounts-are-now-ga/02-compare.svg)
 
 ## Grafana 中的服务账号接下来会怎样？
 
 Grafana AuthNZ 团队致力于持续交付新特性，让 Grafana 中的认证与授权更完整、更安全。
 
-如果你想了解更多关于服务账号的信息，或者想今天就上手使用，可以查看新的[服务账号文档](/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt)。
+如果你想了解更多关于服务账号的信息，或者想今天就上手使用，可以查看新的[服务账号文档](https://grafana.com/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户，长期留存，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户，长期留存，以及一个 Enterprise 插件的使用权。*
 
 ---
 

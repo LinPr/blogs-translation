@@ -54,14 +54,14 @@ Adapter 容器对输出做标准化与规范化。考虑监控 N 个不同应用
 
 下图示意这三种模式各自依赖 Pod 提供的哪一份共享资源：
 
-{{< figure src="/images/posts/kubernetes/025-the-distributed-system-toolkit-patterns/01-patterns.svg" caption="三种模式都寄居在同一个 Pod 内：Sidecar 与 Adapter 依赖共享卷搬运数据，Ambassador 依赖共享网络命名空间把外部依赖伪装成 localhost。" >}}
+![三种模式都寄居在同一个 Pod 内：Sidecar 与 Adapter 依赖共享卷搬运数据，Ambassador 依赖共享网络命名空间把外部依赖伪装成 localhost。](/images/posts/kubernetes/025-the-distributed-system-toolkit-patterns/01-patterns.svg)
 
 在所有这些场景里，我们都把容器边界当作封装/抽象的边界，用它来构建模块化、可复用的组件，再组合成应用。这种复用让我们能更有效地在不同开发者之间共享容器、在多个应用之间复用代码，并且总体上更快地构建更可靠、更健壮的分布式系统。我希望你已经看到，Pod 和组合容器模式能如何帮助你更快地构建健壮的分布式系统，并实现容器代码的复用。要自己在应用中尝试这些模式，我建议你去看看开源的 Kubernetes 或者 Google Container Engine。
 
 > 💡 **译注**：为什么这三个模式能成立？根本原因在于 Pod 内所有容器共享同一个网络 namespace（因此共享 IP 和端口空间）和同一组可挂载的卷，但彼此的文件系统、进程空间仍然是隔离的——这恰好是「逻辑上同机、物理上分包」的理想形态。反过来说，这也解释了 Pod 的边界在哪里：如果两个组件需要各自独立的 IP、需要独立扩缩容、或者生命周期不该绑定，它们就不该塞进同一个 Pod。这个判据到今天依然是设计 sidecar 注入与 service mesh 数据面时最先要回答的问题。
 
-- [←上一篇](/blog/2015/06/slides-cluster-management-with/)
-- [下一篇→](/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
+- [←上一篇](https://kubernetes.io/blog/2015/06/slides-cluster-management-with/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/kubernetes-10-launch-party-at-oscon/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -166,7 +166,7 @@ Slow SQL – By Duration 仪表盘用 TraceQL 直接查 traces：
 
 这个仪表盘告诉你什么是慢的，但没告诉你什么是影响大的。要做到后者，我们需要考虑流量规模。
 
-{{< figure src="/images/posts/cncf/1581-how-to-turn-slow-queries-into-actionable-reliability-metrics-with-opentelemetry/01-two-orderings.svg" caption="同一批查询的两种排序：按平均耗时，罕见的 2.3s 报表排第一；按「平均耗时 × 次数」，高频的 150ms 搜索以 150 万总量反超。" >}}
+![同一批查询的两种排序：按平均耗时，罕见的 2.3s 报表排第一；按「平均耗时 × 次数」，高频的 150ms 搜索以 150 万总量反超。](/images/posts/cncf/1581-how-to-turn-slow-queries-into-actionable-reliability-metrics-with-opentelemetry/01-two-orderings.svg)
 
 ## 流量加权的影响分析
 
@@ -302,7 +302,7 @@ Slow SQL – Anomaly Detection 仪表盘显示：
 
 我们从成千上万个 trace span，收敛到少数几个异常信号，而这些信号精确告诉你该往哪看。
 
-{{< figure src="/images/posts/cncf/1581-how-to-turn-slow-queries-into-actionable-reliability-metrics-with-opentelemetry/02-distillation.svg" caption="三级蒸馏：原始 span 在 Collector 里被 spanmetrics 折叠成带 db 维度的直方图，再由 PromQL recording rule 算出基线带，最终只把越界的查询作为症状送出。" >}}
+![三级蒸馏：原始 span 在 Collector 里被 spanmetrics 折叠成带 db 维度的直方图，再由 PromQL recording rule 算出基线带，最终只把越界的查询作为症状送出。](/images/posts/cncf/1581-how-to-turn-slow-queries-into-actionable-reliability-metrics-with-opentelemetry/02-distillation.svg)
 
 ## 搬到生产环境
 

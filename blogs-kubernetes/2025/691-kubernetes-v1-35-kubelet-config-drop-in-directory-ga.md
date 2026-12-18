@@ -28,8 +28,7 @@
 
 下图示意合并顺序：
 
-{{< figure src="/images/posts/kubernetes/691-kubernetes-v1-35-kubelet-config-drop-in-directory-ga/01-merge-order.svg"
-    caption="主配置作为第 0 层，drop-in 目录内文件按文件名升序依次叠加，最终得到 /configz 里看到的那份生效配置。" >}}
+![主配置作为第 0 层，drop-in 目录内文件按文件名升序依次叠加，最终得到 /configz 里看到的那份生效配置。](/images/posts/kubernetes/691-kubernetes-v1-35-kubelet-config-drop-in-directory-ga/01-merge-order.svg)
 
 > 💡 **译注**：为什么不干脆用 ConfigMap 加 DaemonSet 把配置文件渲染下去？因为那套做法要求你重新发明「哪一层覆盖哪一层」的语义，而 kubelet 自己实现并文档化了合并规则（标量逐字段覆盖、列表整体替换）。把差异表达成少量小文件，比生成一份完整配置更容易 review 和回滚——这是这次 GA 的真正价值：语义由上游保证，而不是由你的模板引擎保证。
 
@@ -115,8 +114,8 @@ curl -X GET http://127.0.0.1:8001/api/v1/nodes/<node-name>/proxy/configz | jq .
 
 关于详细的安装步骤、配置示例和合并行为，参见官方文档：
 
-- [通过配置文件设置 kubelet 参数](/docs/tasks/administer-cluster/kubelet-config-file/#kubelet-conf-d)
-- [kubelet 配置目录合并（Kubelet Configuration Directory Merging）](/docs/reference/node/kubelet-config-directory-merging/)
+- [通过配置文件设置 kubelet 参数](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/#kubelet-conf-d)
+- [kubelet 配置目录合并（Kubelet Configuration Directory Merging）](https://kubernetes.io/docs/reference/node/kubelet-config-directory-merging/)
 
 > 💡 **译注**：`/configz` 是排查「我明明改了配置为什么没生效」最直接的入口。drop-in 的价值同时也是它的风险——生效的那份配置你看不全，除非把合并结果打出来核对。迁移期建议把它当作验收步骤：改完 drop-in，先看 `/configz`，再看节点行为。
 

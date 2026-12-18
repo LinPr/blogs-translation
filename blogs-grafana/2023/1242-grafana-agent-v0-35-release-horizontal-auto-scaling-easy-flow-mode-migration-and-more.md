@@ -25,7 +25,7 @@
 
 ## 轻松迁移到 Grafana Agent Flow 模式
 
-我们希望让开始使用 [Flow 模式](/docs/agent/latest/flow/?pg=blog&plcmt=body-txt)下的 Grafana Agent 尽可能简单——Flow 模式是 Grafana Agent 的一个基于组件的版本，灵活且易用。本着这一理念，我们引入了一种方式，可以把 [Prometheus 或 Prometheus Agent](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) 配置[转换](/docs/agent/latest/flow/reference/cli/convert/?pg=blog&plcmt=body-txt)成 Flow 配置。我们看一个例子：从一个 `prometheus.yaml` 配置出发，生成等价的 `flow.river` 配置：
+我们希望让开始使用 [Flow 模式](https://grafana.com/docs/agent/latest/flow/?pg=blog&plcmt=body-txt)下的 Grafana Agent 尽可能简单——Flow 模式是 Grafana Agent 的一个基于组件的版本，灵活且易用。本着这一理念，我们引入了一种方式，可以把 [Prometheus 或 Prometheus Agent](https://prometheus.io/docs/prometheus/latest/configuration/configuration/) 配置[转换](https://grafana.com/docs/agent/latest/flow/reference/cli/convert/?pg=blog&plcmt=body-txt)成 Flow 配置。我们看一个例子：从一个 `prometheus.yaml` 配置出发，生成等价的 `flow.river` 配置：
 
 ```
 grafana-agent convert --format=prometheus --output=OUTPUT_CONFIG_PATH INPUT_CONFIG_PATH
@@ -85,7 +85,7 @@ prometheus.remote_write "default" {
 }
 ```
 
-如果你还没准备切换到 Flow 配置，也可以在不把它存成 Flow 配置的情况下[运行](/docs/agent/latest/flow/reference/cli/run/?pg=blog&plcmt=body-txt#configuration-conversion-beta)这份 Prometheus 配置。这样你就能在不改动现有 Prometheus 配置基础设施的情况下试用 Flow 模式。下面的例子里，我们用上面那份同样的 Prometheus 配置启动 Agent，并查看、操作 Flow 模式的 UI：
+如果你还没准备切换到 Flow 配置，也可以在不把它存成 Flow 配置的情况下[运行](https://grafana.com/docs/agent/latest/flow/reference/cli/run/?pg=blog&plcmt=body-txt#configuration-conversion-beta)这份 Prometheus 配置。这样你就能在不改动现有 Prometheus 配置基础设施的情况下试用 Flow 模式。下面的例子里，我们用上面那份同样的 Prometheus 配置启动 Agent，并查看、操作 Flow 模式的 UI：
 
 ```
 grafana-agent run --config.format=prometheus /path/to/prometheus.yaml
@@ -93,9 +93,9 @@ grafana-agent run --config.format=prometheus /path/to/prometheus.yaml
 
 在后续版本中，你将能够把更多格式转换成 Flow 配置，包括：
 
-- [Grafana Agent 的 static 模式](/docs/agent/latest/static/configuration/?pg=blog&plcmt=body-txt)
+- [Grafana Agent 的 static 模式](https://grafana.com/docs/agent/latest/static/configuration/?pg=blog&plcmt=body-txt)
 - [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/configuration/)
-- [Promtail](/docs/loki/latest/clients/promtail/configuration/?pg=blog&plcmt=body-txt)
+- [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/configuration/?pg=blog&plcmt=body-txt)
 
 > 💡 **译注**：要理解 `convert` 为什么可行，得先明白 Flow 模式与 static 模式的根本差别：
 >
@@ -109,16 +109,16 @@ grafana-agent run --config.format=prometheus /path/to/prometheus.yaml
 
 ## 自动扩缩容你的 Grafana Agent 部署
 
-[聚类（clustering）](/docs/agent/latest/flow/concepts/clustering/?pg=blog&plcmt=body-txt)目前处于 beta 阶段，它让 Flow 模式能够轻松协调一组协同工作的 agent，用于负载分发与高可用。
+[聚类（clustering）](https://grafana.com/docs/agent/latest/flow/concepts/clustering/?pg=blog&plcmt=body-txt)目前处于 beta 阶段，它让 Flow 模式能够轻松协调一组协同工作的 agent，用于负载分发与高可用。
 
 有了聚类，你就可以在 Kubernetes 上使用 [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)，根据内存或 CPU 负载动态增减 agent 数量。
 
 在 v0.35 版本中，参与聚类的 agent 可以自动分配 Prometheus 与 Pyroscope 抓取目标。通过添加新的 `clustering` 块，可以在以下组件中启用该能力：
 
-- [prometheus.scrape](/docs/agent/latest/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt#clustering-beta)
-- [pyroscope.scrape](/docs/agent/latest/flow/reference/components/pyroscope.scrape?pg=blog&plcmt=body-txt/#clustering-experimental)
-- [prometheus.operator.podmonitors](/docs/agent/latest/flow/reference/components/prometheus.operator.podmonitors/?pg=blog&plcmt=body-txt#clustering-experimental)
-- [prometheus.operator.servicemonitors](/docs/agent/latest/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt#clustering-experimental)
+- [prometheus.scrape](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt#clustering-beta)
+- [pyroscope.scrape](https://grafana.com/docs/agent/latest/flow/reference/components/pyroscope.scrape?pg=blog&plcmt=body-txt/#clustering-experimental)
+- [prometheus.operator.podmonitors](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.operator.podmonitors/?pg=blog&plcmt=body-txt#clustering-experimental)
+- [prometheus.operator.servicemonitors](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.operator.servicemonitors/?pg=blog&plcmt=body-txt#clustering-experimental)
 
 我们会持续扩展聚类能力，敬请期待后续消息！
 
@@ -147,17 +147,17 @@ grafana-agent run --config.format=prometheus /path/to/prometheus.yaml
 
 我们为 Flow 模式新增了若干 Prometheus exporter 组件，让你监控生产环境前所未有的简单：
 
-- [prometheus.exporter.cloudwatch](/docs/agent/latest/flow/reference/components/prometheus.exporter.cloudwatch/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.kafka](/docs/agent/latest/flow/reference/components/prometheus.exporter.kafka/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.elasticsearch](/docs/agent/latest/flow/reference/components/prometheus.exporter.elasticsearch?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.squid](/docs/agent/latest/flow/reference/components/prometheus.exporter.squid/?pg=blog&plcmt=body-txt)
-- [prometheus.exporter.mongodb](/docs/agent/latest/flow/reference/components/prometheus.exporter.mongodb/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.cloudwatch](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.cloudwatch/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.kafka](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.kafka/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.elasticsearch](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.elasticsearch?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.squid](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.squid/?pg=blog&plcmt=body-txt)
+- [prometheus.exporter.mongodb](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.mongodb/?pg=blog&plcmt=body-txt)
 
-我们要感谢 [Percona](https://www.percona.com/) 的伙伴们，他们迅速解决了某个问题，使我们得以构建 [prometheus.exporter.mongodb](/docs/agent/latest/flow/reference/components/prometheus.exporter.mongodb/?pg=blog&plcmt=body-txt)。
+我们要感谢 [Percona](https://www.percona.com/) 的伙伴们，他们迅速解决了某个问题，使我们得以构建 [prometheus.exporter.mongodb](https://grafana.com/docs/agent/latest/flow/reference/components/prometheus.exporter.mongodb/?pg=blog&plcmt=body-txt)。
 
 ## 进一步了解 Grafana Agent
 
-关于最新版本的更多信息，请参考我们的 [Grafana Agent 文档](/docs/agent/latest/?pg=blog&plcmt=body-txt)，或者查看我们的 [Grafana Agent 升级指南](/docs/agent/latest/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
+关于最新版本的更多信息，请参考我们的 [Grafana Agent 文档](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt)，或者查看我们的 [Grafana Agent 升级指南](https://grafana.com/docs/agent/latest/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 一如既往，我们很想听到你的声音，欢迎来我们的 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=grafana-agent-v0-35-release-horizontal-auto-scaling-easy-flow-mode-migration-and-more&plcmt=in-text) 工作区，或者直接看 [Grafana Agent 仓库](https://github.com/grafana/agent)。期待你的评论与反馈！
 

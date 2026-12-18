@@ -66,8 +66,7 @@
 
 > 💡 **译注**：为什么 Windows 节点只能做工作节点、控制平面必须留在 Linux？因为 kube-apiserver、etcd 等组件当时只构建 Linux 二进制，而 Windows 节点通过 kubelet 与 apiserver 通信，这一层是无状态的、可跨平台。把差异限制在节点侧，才能在不 fork 控制平面的前提下同时支持两种 OS——这也是「运维一致性」而非「操作系统统一」的含义。本次发布的目标不是让 Windows 与 Linux 可以互换，也不是回答「Windows 还是 Linux」这个问题。我们提供的是管理上的一致性。没有自动化的工作负载管理既繁琐又昂贵，而重写或重新架构工作负载更加昂贵。无论应用跑在 Linux 还是 Windows 上，容器都提供了一条清晰的前进路径，而 Kubernetes 为 IT 组织带来了运维一致性。
 
-{{< figure src="/images/posts/kubernetes/274-kubernetes-v1.14-delivers-production-level-support-for-windows-nodes-and-windows-containers/01-hybrid.svg"
-    caption="混合集群的关键约束：控制平面留在 Linux，Windows 只作为工作节点加入，两类节点共用同一个 apiserver。" >}}
+![混合集群的关键约束：控制平面留在 Linux，Windows 只作为工作节点加入，两类节点共用同一个 apiserver。](/images/posts/kubernetes/274-kubernetes-v1.14-delivers-production-level-support-for-windows-nodes-and-windows-containers/01-hybrid.svg)
 
 作为社区，我们的工作还没有结束。如前所述，我们仍有相当一部分[限制](https://kubernetes.io/docs/setup/windows/intro-windows-in-kubernetes/#limitations)和一份内容充实的[路线图](https://kubernetes.io/docs/setup/windows/intro-windows-in-kubernetes/#what-s-next)。我们会继续推进并增强 Kubernetes 中的 Windows 容器支持，其中一些值得注意的即将到来的特性包括：
 

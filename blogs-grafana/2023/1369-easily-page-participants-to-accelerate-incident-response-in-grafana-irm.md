@@ -21,7 +21,7 @@
 
 ---
 
-这正是 Grafana Incident Response & Management（[Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt)）中一项新能力的灵感来源 —— 它把 [Grafana OnCall](/products/cloud/oncall/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](/products/cloud/incident/?pg=blog&plcmt=body-txt) 更紧密地连在了一起。借助这项新功能，你现在可以用两个服务中的任意一个直接通知其他用户或团队，从而更容易把他们拉进你的事件响应中。
+这正是 Grafana Incident Response & Management（[Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)）中一项新能力的灵感来源 —— 它把 [Grafana OnCall](https://grafana.com/products/cloud/oncall/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](https://grafana.com/products/cloud/incident/?pg=blog&plcmt=body-txt) 更紧密地连在了一起。借助这项新功能，你现在可以用两个服务中的任意一个直接通知其他用户或团队，从而更容易把他们拉进你的事件响应中。
 
 我们来细看这项新能力、它如何惠及你的事件响应团队，以及今天如何开始使用它。
 
@@ -39,7 +39,7 @@
 
 用这个新特性添加参与者很容易。只需按以下步骤操作：
 
-- 登录你的 Grafana Cloud 实例。如果你还没有 Grafana Cloud 账户，可以[注册一个永久免费账户](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
+- 登录你的 Grafana Cloud 实例。如果你还没有 Grafana Cloud 账户，可以[注册一个永久免费账户](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
 
 从这里开始，你可以通过 Grafana OnCall 或 Grafana Incident 添加参与者。下面我们展示两种方式，先从 Grafana OnCall 开始。
 
@@ -50,7 +50,7 @@
 %3Aquality(90)%2F&w=3840&q=75)
 
 - 在「What is going on?」输入框中简短描述你为什么呼叫该团队/用户。这有助于给被呼叫的用户提供一些基本上下文。
-- 接下来，选择你想呼叫的团队/用户。在「Participants」区域点击 **+ Invite**。你*至少*要选择一个团队*或*一个用户。你只能选择一个团队，因为该团队的 [Direct Paging 集成](/docs/oncall/latest/integrations/manual/?pg=blog&plcmt=body-txt#set-up-direct-paging-for-a-team)正是用来创建关联 Alert Group 的。（界面还会显示当前可用的 on-call 用户数量。）如果你不选团队，就会用一个通用的「No team」Direct Paging 集成来生成关联的 Alert Group。
+- 接下来，选择你想呼叫的团队/用户。在「Participants」区域点击 **+ Invite**。你*至少*要选择一个团队*或*一个用户。你只能选择一个团队，因为该团队的 [Direct Paging 集成](https://grafana.com/docs/oncall/latest/integrations/manual/?pg=blog&plcmt=body-txt#set-up-direct-paging-for-a-team)正是用来创建关联 Alert Group 的。（界面还会显示当前可用的 on-call 用户数量。）如果你不选团队，就会用一个通用的「No team」Direct Paging 集成来生成关联的 Alert Group。
 
   - 在「Teams」标签下你可以按团队名搜索
   - 在「Users」标签下你可以按用户名、邮箱，或用户所属团队名搜索。
@@ -73,7 +73,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-更多信息请参考 [Grafana OnCall 文档](/docs/oncall/latest/integrations/manual/?pg=blog&plcmt=body-txt)。
+更多信息请参考 [Grafana OnCall 文档](https://grafana.com/docs/oncall/latest/integrations/manual/?pg=blog&plcmt=body-txt)。
 
 ### 从 Grafana Incident
 
@@ -93,7 +93,7 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-更多信息请阅读 Grafana Incident [文档](/docs/grafana-cloud/alerting-and-irm/incident/manage/add-participants/?pg=blog&plcmt=body-txt)。
+更多信息请阅读 Grafana Incident [文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/manage/add-participants/?pg=blog&plcmt=body-txt)。
 
 ## 今天就来添加参与者，让事件响应更顺畅
 
@@ -135,7 +135,7 @@
 
 > 💡 **译注**：**Direct Paging** 是 Grafana OnCall 的一个特殊集成类型 —— 它不需要经过告警源，而是让人直接把某个或某些人「呼叫」进来，本质是把一次人工呼叫建模成一个 Alert Group，从而复用已有的通知、升级链与确认（acknowledge）机制。这也解释了为什么每条呼叫都要绑定一个团队：Alert Group 必须归属于某个租户上下文，而团队就是那个上下文的载体。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace、dashboard 等等最省事的方式。我们提供慷慨的永久免费套餐与适配各种场景的方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

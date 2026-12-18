@@ -165,7 +165,7 @@ static bool clockValid() { return time(nullptr) > 1600000000L; }
 
 整体链路可以这样看：
 
-{{< figure src="/images/posts/clickhouse/blog-0459-espresso-machine-observability-with-otel/01-flow.svg" caption="双核分工：core 0 上的控制环每 50ms 采样，只在加锁复制快照的瞬间触碰共享状态；span 经固定大小队列跨核交给 core 1 的导出任务，凑够一批再以 OTLP 写入 ClickHouse，由 ClickStack 查询呈现。" >}}
+![双核分工：core 0 上的控制环每 50ms 采样，只在加锁复制快照的瞬间触碰共享状态；span 经固定大小队列跨核交给 core 1 的导出任务，凑够一批再以 OTLP 写入 ClickHouse，由 ClickStack 查询呈现。](/images/posts/clickhouse/blog-0459-espresso-machine-observability-with-otel/01-flow.svg)
 
 ## 在设备上算出有意思的数字 {#computing_the_interesting_numbers_on_device}
 

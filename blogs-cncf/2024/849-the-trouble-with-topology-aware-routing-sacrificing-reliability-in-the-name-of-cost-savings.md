@@ -74,8 +74,7 @@ Topology Aware Routing（TAR）登场救场。TAR 原名 Topology Aware Hints，
 
 下图对比了这两种状态：
 
-{{< figure src="/images/posts/cncf/849-the-trouble-with-topology-aware-routing-sacrificing-reliability-in-the-name-of-cost-savings/01-tar-tradeoff.svg"
-    caption="TAR 的取舍：关闭时跨 zone 链路既是账单来源，也是故障转移通道；开启后账单归零，但 multi-AZ 退化成三个单 AZ 系统。" >}}
+![TAR 的取舍：关闭时跨 zone 链路既是账单来源，也是故障转移通道；开启后账单归零，但 multi-AZ 退化成三个单 AZ 系统。](/images/posts/cncf/849-the-trouble-with-topology-aware-routing-sacrificing-reliability-in-the-name-of-cost-savings/01-tar-tradeoff.svg)
 
 而且即使你用的是带 TAR 的服务网格，情况依旧。以 Linkerd 为例，它用高度精细的动态 L7 请求均衡器替代了 Kubernetes 朴素的 TCP 连接均衡——它能基于单个 pod 的延迟来分发单个 HTTP 与 gRPC 请求，透明地把 HTTP/1.1 升级为 HTTP/2 连接，施加重试、超时和熔断，等等。即便如此，当 TAR 启用时，Linkerd 仍然遵守它的规则：只会与和客户端同 zone 的 endpoint 建立连接。
 
@@ -89,8 +88,7 @@ Topology Aware Routing（TAR）登场救场。TAR 原名 Topology Aware Hints，
 
 但如果我们只在一个 zone 里停掉 **warehouse** 的 pod（大约 11:32 的位置），灾难就出现了：该 zone 的成功率掉到 **0%**，因为它的 **orders** pod 无法触达任何其他 pod——**尽管集群其他地方还有健康的 pod！**（原文此处配有一张 Grafana 面板截图：某 zone 的 warehouse pod 被停掉后，该 zone 成功率跌到 0% 的曲线。）
 
-{{< figure src="/images/posts/cncf/849-the-trouble-with-topology-aware-routing-sacrificing-reliability-in-the-name-of-cost-savings/02-failure.svg"
-    caption="故障放大机制：zone-b 的 warehouse 全部失效后，该 zone 的 orders 只剩可见的同 zone endpoint，即便集群另外两个 zone 里还有 6 个健康 pod，成功率也直接归零。" >}}
+![故障放大机制：zone-b 的 warehouse 全部失效后，该 zone 的 orders 只剩可见的同 zone endpoint，即便集群另外两个 zone 里还有 6 个健康 pod，成功率也直接归零。](/images/posts/cncf/849-the-trouble-with-topology-aware-routing-sacrificing-reliability-in-the-name-of-cost-savings/02-failure.svg)
 
 如果 Topology Aware Routing 未生效，那些 pod 本可以在集群里其余 pod 之间均衡请求。换句话说，通过给系统加上 Topology Aware Routing，我们引入了一种全新的失败方式！
 

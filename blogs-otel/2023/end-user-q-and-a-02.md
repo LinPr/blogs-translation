@@ -20,7 +20,7 @@
 
 ---
 
-2023 年 3 月 2 日（周四），OpenTelemetry（OTel）终端用户工作组举办了 2023 年第二次[终端用户问答活动](/community/end-user/interviews-feedback/)。该系列每月与一个在生产环境中使用 OpenTelemetry 的团队进行一次轻松的讨论，目标是深入了解他们的环境、成功经验和面临的挑战，并与社区分享，从而共同让 OpenTelemetry 变得更出色！
+2023 年 3 月 2 日（周四），OpenTelemetry（OTel）终端用户工作组举办了 2023 年第二次[终端用户问答活动](https://opentelemetry.io/community/end-user/interviews-feedback/)。该系列每月与一个在生产环境中使用 OpenTelemetry 的团队进行一次轻松的讨论，目标是深入了解他们的环境、成功经验和面临的挑战，并与社区分享，从而共同让 OpenTelemetry 变得更出色！
 
 本月，我与 [Doug Ramirez](https://www.linkedin.com/in/dougramirez/) 进行了交流，他是 [Uplight](https://uplight.com) 的首席架构师。
 
@@ -56,9 +56,9 @@ Uplight 使用"一切"技术，包括大量 Ruby、Java、Python，还有一些 
 
 > 💡 **译注**：OpenTelemetry 把 traces、metrics、logs 统称为「信号（signal）」，它们共用同一套 SDK、Resource 与上下文传播机制，所以接入任何一个信号都得先把 SDK 引入进程。Uplight 从结构化日志切入，是因为日志是开发者现成的心智模型——用最低的认知成本把 SDK 和采集管道先铺到位，之后补 metrics/traces 只是加插桩，不用再动一次架构。
 
-最终目标是让大家理解 OpenTelemetry 以及围绕可观测性的长期愿景。大多数开发者对日志已经很熟悉和习惯——他们只想写一条日志看看发生了什么。因此，Doug 先让开发者把 [OpenTelemetry（结构化）日志](/docs/specs/otel/logs/) 加到各个平台的所有服务中。为了使用 OTel 日志，开发者必须把 [OpenTelemetry 语言专属 SDK](/docs/languages/sdk-configuration/) 引入代码。一旦跨过这道坎、把 SDK 引入代码，开发者就更容易在代码中添加[其他信号](/docs/concepts/signals/)（如 [metrics](/docs/concepts/signals/metrics/) 和 [traces](/docs/concepts/signals/traces/)），因为 OTel 的脚手架已经搭好了！
+最终目标是让大家理解 OpenTelemetry 以及围绕可观测性的长期愿景。大多数开发者对日志已经很熟悉和习惯——他们只想写一条日志看看发生了什么。因此，Doug 先让开发者把 [OpenTelemetry（结构化）日志](https://opentelemetry.io/docs/specs/otel/logs/) 加到各个平台的所有服务中。为了使用 OTel 日志，开发者必须把 [OpenTelemetry 语言专属 SDK](https://opentelemetry.io/docs/languages/sdk-configuration/) 引入代码。一旦跨过这道坎、把 SDK 引入代码，开发者就更容易在代码中添加[其他信号](https://opentelemetry.io/docs/concepts/signals/)（如 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 和 [traces](https://opentelemetry.io/docs/concepts/signals/traces/)），因为 OTel 的脚手架已经搭好了！
 
-Doug 和他的团队意识到，结构化日志的问题其实早已被 OpenTelemetry 解决。贡献者和维护者对日志和结构化标准进行了深入思考，重新发明轮子毫无意义。日志规范已经存在，因此 Uplight 选择借助 OTel 的力量，让开发者更快更轻松地走上可观测性之路。同样地，采用 OpenTelemetry 日志之后，采用 [traces](/docs/concepts/signals/traces/) 和 [metrics](/docs/concepts/signals/metrics/) 就成了顺理成章的下一步。
+Doug 和他的团队意识到，结构化日志的问题其实早已被 OpenTelemetry 解决。贡献者和维护者对日志和结构化标准进行了深入思考，重新发明轮子毫无意义。日志规范已经存在，因此 Uplight 选择借助 OTel 的力量，让开发者更快更轻松地走上可观测性之路。同样地，采用 OpenTelemetry 日志之后，采用 [traces](https://opentelemetry.io/docs/concepts/signals/traces/) 和 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 就成了顺理成章的下一步。
 
 ### 你的构建和部署流程是怎样的？
 
@@ -66,7 +66,7 @@ Doug 和他的团队意识到，结构化日志的问题其实早已被 OpenTele
 
 ### OTel 日志还比较新，为什么要用这么新的东西？
 
-作为 [较新的 OpenTelemetry 信号](/docs/specs/otel/logs/)，围绕日志成熟度有很多担忧。也有人担心 OTel 本身是否会消失，或日志是否会被从规范中移除。但当 Uplight 的人开始探索和使用日志关联（log correlation）——即把日志链接到 traces——之后，所有这些顾虑都烟消云散了。
+作为 [较新的 OpenTelemetry 信号](https://opentelemetry.io/docs/specs/otel/logs/)，围绕日志成熟度有很多担忧。也有人担心 OTel 本身是否会消失，或日志是否会被从规范中移除。但当 Uplight 的人开始探索和使用日志关联（log correlation）——即把日志链接到 traces——之后，所有这些顾虑都烟消云散了。
 
 ### OTel 之路上有哪些挑战？
 
@@ -77,7 +77,7 @@ Uplight 内部面临的最大挑战之一是防范厂商锁定，同时仍然能
 当开发者亲身体验到 OpenTelemetry 的效果后，他们的想法开始转变：
 
 - 看到结构化日志、能够关联 traces 和日志、并发出 metrics。
-- 体验到[上下文传播](/docs/languages/js/propagation/)的好处——即 spans 和 traces 在不同操作之间交互，从而提供一次服务调用的端到端视图。
+- 体验到[上下文传播](https://opentelemetry.io/docs/languages/js/propagation/)的好处——即 spans 和 traces 在不同操作之间交互，从而提供一次服务调用的端到端视图。
 
 ### 你如何在组织内推广 OpenTelemetry？
 
@@ -104,10 +104,10 @@ SDK 已提供你所需的一切。在此之上你决定优化多少取决于你�
 Uplight 目前有几种不同的 Collector 配置：
 
 - 作为 [sidecar](https://github.com/open-telemetry/opentelemetry-operator#deployment-modes) 独立运行的 Collector
-- 对于较大的 Kubernetes 集群，每个[集群中运行的 Collector](/docs/collector/installation/#kubernetes)
-- 开发者用 [Docker 在本地](/docs/collector/installation/#docker)运行的 Collector
+- 对于较大的 Kubernetes 集群，每个[集群中运行的 Collector](https://opentelemetry.io/docs/collector/installation/#kubernetes)
+- 开发者用 [Docker 在本地](https://opentelemetry.io/docs/collector/installation/#docker)运行的 Collector
 
-Doug 的最终目标是让任何环境中的任何部署都能轻松地把遥测数据发送到 [OTel Collector 网关](/docs/collector/deploy/gateway/)。
+Doug 的最终目标是让任何环境中的任何部署都能轻松地把遥测数据发送到 [OTel Collector 网关](https://opentelemetry.io/docs/collector/deploy/gateway/)。
 
 Uplight 的 Collector 通常由基础设施团队运行和维护，除非个别团队决定接管自己的 Collector。那些接管自己 Collector 的团队到目前为止体验是正面的。Uplight 以后可能会重新考虑是否应该让开发团队拥有自己的 Collector，但目前，给开发者一条快速搭建 Collector 的路径对进一步推广 OpenTelemetry 更重要。
 
@@ -147,10 +147,10 @@ OpenTelemetry 的核心在于社区，没有贡献者、维护者和用户，我
 
 如果你有关于在组织内使用 OpenTelemetry 的故事想分享，我们很乐意倾听！分享途径：
 
-- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice 环节](/community/end-user/otel-in-practice/)
-- 报名参加我们每月的[访谈/反馈活动](/community/end-user/interviews-feedback/)
+- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice 环节](https://opentelemetry.io/community/end-user/otel-in-practice/)
+- 报名参加我们每月的[访谈/反馈活动](https://opentelemetry.io/community/end-user/interviews-feedback/)
 - 加入 [LinkedIn 上的 OpenTelemetry 群组](https://www.linkedin.com/groups/14081251)
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 

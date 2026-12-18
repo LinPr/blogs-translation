@@ -57,8 +57,7 @@ AI factory 是一个组装问题。大部分层是 Kubernetes 原生或 CNCF 项
 | 可靠性与修复 | 发现并从节点故障中恢复 | DCGM 健康检查、Node Problem Detector、drain / cordon |
 | 自助与计费 | 给租户开通并计费 | API / OpenTofu / GitOps、OpenCost、DCGM GPU 秒数 |
 
-{{< figure src="/images/posts/cncf/1586-building-an-ai-factory-on-kubernetes/01-stack.svg"
-    caption="AI factory 的分层栈：越往下越贴近硬件，越往上越贴近租户；每一层都面临同一个「自建还是组装」的选择。" >}}
+![AI factory 的分层栈：越往下越贴近硬件，越往上越贴近租户；每一层都面临同一个「自建还是组装」的选择。](/images/posts/cncf/1586-building-an-ai-factory-on-kubernetes/01-stack.svg)
 
 ### 从裸金属到可用容量
 
@@ -114,8 +113,7 @@ DCGM 上的主动与被动检查监视性能退化，Node Problem Detector 把�
 
 共享节点上的运行时边界，选项从专用节点到 vNode 这类沙箱运行时。真正的云的门槛是硬件强制的隔离，而不是 namespace 加良好意愿。
 
-{{< figure src="/images/posts/cncf/1586-building-an-ai-factory-on-kubernetes/02-isolation.svg"
-    caption="租户隔离的两半：控制面靠租户集群给出独立的 API server 与 RBAC，数据面靠 fabric 分区、DPU 与运行时沙箱——只做控制面隔离，等于把「看不见」当成「进不去」。" >}}
+![租户隔离的两半：控制面靠租户集群给出独立的 API server 与 RBAC，数据面靠 fabric 分区、DPU 与运行时沙箱——只做控制面隔离，等于把「看不见」当成「进不去」。](/images/posts/cncf/1586-building-an-ai-factory-on-kubernetes/02-isolation.svg)
 
 ## 是什么让它成为云，而不只是基础设施
 

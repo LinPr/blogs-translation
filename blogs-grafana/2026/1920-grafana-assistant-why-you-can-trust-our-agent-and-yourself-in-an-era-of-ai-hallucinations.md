@@ -52,7 +52,7 @@ Grafana Assistant 完美吗？不。但通过展示它的工作过程、在不�
 
 这不是魔法。它是通过给团队一个可按需调用、可追溯、可验证、并最终可以依赖其保持生产稳定的专家，来解锁工程速度。
 
-[把它放到实践中检验](/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)，今天就在你的 Grafana Cloud 环境里试一下。不要只向它要答案——让它给你指出路径。
+[把它放到实践中检验](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)，今天就在你的 Grafana Cloud 环境里试一下。不要只向它要答案——让它给你指出路径。
 
 下图示意"可验证 AI 工作流"的闭环：
 

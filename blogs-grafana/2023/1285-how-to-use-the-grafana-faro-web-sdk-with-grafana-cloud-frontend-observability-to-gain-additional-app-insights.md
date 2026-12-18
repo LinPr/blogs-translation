@@ -23,18 +23,18 @@
 
 此外，拥有这种可见性、能够把前端的页面耗时与错误关联起来，在排查后端问题时也能省下大量时间。不过，如果你部署的应用用的是托管服务，这种关联往往无从做起。
 
-举例来说，假设你是一家线上零售商，店铺应用的前端用的是第三方电商平台，那你就无法访问后端基础设施与应用，也就抓不到指标。所幸，你可以安装开源前端 JavaScript agent [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt)，采集页面加载耗时、错误以及其他丰富的类型数据，确保站点性能处于最佳状态。
+举例来说，假设你是一家线上零售商，店铺应用的前端用的是第三方电商平台，那你就无法访问后端基础设施与应用，也就抓不到指标。所幸，你可以安装开源前端 JavaScript agent [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt)，采集页面加载耗时、错误以及其他丰富的类型数据，确保站点性能处于最佳状态。
 
 ## 为什么要用 Grafana Faro 与 Grafana Cloud Frontend Observability 采集自定义指标？
 
-使用 Faro 与我们的托管真实用户监控服务 [Grafana Cloud Frontend Observability](/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt) 最大的好处之一，不只是上手快，还在于采集自定义指标、事件与日志时的灵活性。借助 Faro 把[自定义事件](/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/custom-signals/send-custom-events/?pg=blog&plcmt=body-txt)与指标接入 Frontend Observability，你可以：
+使用 Faro 与我们的托管真实用户监控服务 [Grafana Cloud Frontend Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt) 最大的好处之一，不只是上手快，还在于采集自定义指标、事件与日志时的灵活性。借助 Faro 把[自定义事件](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/custom-signals/send-custom-events/?pg=blog&plcmt=body-txt)与指标接入 Frontend Observability，你可以：
 
 - 像对待其他任何指标一样，以任意方式查询这些数据
 - 直接从「源头」采集业务数据，无需等 BI 工具跑批
 - 在使用托管服务的前提下也能采集额外指标
 - 把用户浏览器会话数据与业务指标关联起来
 
-下面我们来看看这些能力如何应用到一个电商应用上，在 [Grafana Faro Web SDK](/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt) 自动采集的指标之外，获得更多关于用户活动的洞察。
+下面我们来看看这些能力如何应用到一个电商应用上，在 [Grafana Faro Web SDK](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt) 自动采集的指标之外，获得更多关于用户活动的洞察。
 
 在本教程中，你将：
 
@@ -43,7 +43,7 @@
 - 在 Grafana Cloud Frontend Observability 中观察自动采集的指标
 - 用 Grafana Cloud Logs 查看自定义实现的会话数据与事件
 
-本次练习需要一个 [Grafana Cloud 账号](/docs/grafana-cloud/quickstart/?pg=how-to-use-the-grafana-faro-web-sdk-with-grafana-cloud-frontend-observability-to-gain-additional-app-insights&plcmt=in-text)。此外还要对以下内容有基本了解：
+本次练习需要一个 [Grafana Cloud 账号](https://grafana.com/docs/grafana-cloud/quickstart/?pg=how-to-use-the-grafana-faro-web-sdk-with-grafana-cloud-frontend-observability-to-gain-additional-app-insights&plcmt=in-text)。此外还要对以下内容有基本了解：
 
 - Web 开发（特别是 HTML 与 JavaScript）
 - Git
@@ -51,7 +51,7 @@
 - Docker
 - [Grafana k6](https://k6.io/)（可选）
 
-*（注：想更深入了解 Grafana Cloud Frontend Observability，请[阅读这篇博客](/blog/2023/07/19/real-user-monitoring-in-grafana-cloud-get-frontend-error-tracking-faster-root-cause-analysis-and-more/?pg=how-to-use-the-grafana-faro-web-sdk-with-grafana-cloud-frontend-observability-to-gain-additional-app-insights&plcmt=in-text)。）*
+*（注：想更深入了解 Grafana Cloud Frontend Observability，请[阅读这篇博客](https://grafana.com/blog/2023/07/19/real-user-monitoring-in-grafana-cloud-get-frontend-error-tracking-faster-root-cause-analysis-and-more/?pg=how-to-use-the-grafana-faro-web-sdk-with-grafana-cloud-frontend-observability-to-gain-additional-app-insights&plcmt=in-text)。）*
 
 ## 第 1 步：在 Grafana Cloud 中创建前端应用
 
@@ -91,7 +91,7 @@
 
 ## 第 4 步：查询并查看自定义指标与事件
 
-像第 3 步那样把 [Faro Web SDK 加入](/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/custom-signals/?pg=blog&plcmt=body-txt)示例应用后，我们现在可以查看一些自定义度量与事件了。
+像第 3 步那样把 [Faro Web SDK 加入](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/custom-signals/?pg=blog&plcmt=body-txt)示例应用后，我们现在可以查看一些自定义度量与事件了。
 
 用 [GitHub 仓库](https://github.com/mcove11/FaroCustomMetrics)中包含的 dashboard.json 文件，把预置看板导入 Grafana Cloud。在看板之前，先看看底层发生了什么。
 
@@ -111,7 +111,7 @@
 
 与 `SignIn` 类似，这里用的是 `pushEvent()`，但这次带上了一个购物车金额。
 
-Faro Web SDK 会把所有事件发到我们的 Grafana Cloud Logs 实例，然后我们就可以用 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 与 [Metric query](/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt)，把业务层数据加到看板上：
+Faro Web SDK 会把所有事件发到我们的 Grafana Cloud Logs 实例，然后我们就可以用 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 与 [Metric query](https://grafana.com/docs/loki/latest/logql/metric_queries/?pg=blog&plcmt=body-txt)，把业务层数据加到看板上：
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -141,11 +141,11 @@ Faro Web SDK 会把所有事件发到我们的 Grafana Cloud Logs 实例，然�
 
 除了像这里展示的那样可视化和跟踪业务指标，它还能帮助发现问题。举例来说，在我们的示例应用中，如果某个 bug 只让高级会员的「Add to Cart」功能失效，我们的指标会立刻反映出来，因为我们用自定义事件跟踪了这件事。甚至可以做到：当高级会员的平均购物车金额掉到零时触发告警，然后快速回滚。
 
-想了解更多，可以在 GitHub 上找到 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt)，或阅读 [Grafana Cloud Frontend Observability 文档](/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt)。
+想了解更多，可以在 GitHub 上找到 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt)，或阅读 [Grafana Cloud Frontend Observability 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：Grafana Faro 是开源的前端（浏览器）可观测性 SDK，采集 Web Vitals、JS 异常、console 日志与自定义事件，通过 Collector 或直连方式送往 Grafana Cloud。Frontend Observability 则是 Grafana Cloud 上的托管服务，提供开箱即用的 RUM 看板；自建场景需自己搭 collector 与存储。
 
-*上手 Grafana Cloud Frontend Observability 最省事的方式是用 Grafana Cloud 的永久免费套餐，包含 10k metrics、50GB logs、50GB traces、50GB profiles 等额度。* *[立即注册免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*上手 Grafana Cloud Frontend Observability 最省事的方式是用 Grafana Cloud 的永久免费套餐，包含 10k metrics、50GB logs、50GB traces、50GB profiles 等额度。* *[立即注册免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

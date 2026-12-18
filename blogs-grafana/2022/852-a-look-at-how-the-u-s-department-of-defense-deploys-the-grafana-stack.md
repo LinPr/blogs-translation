@@ -20,11 +20,11 @@
 
 ---
 
-2021 年 9 月，美国国防部（DoD）的 Iron Bank 正式授权 [Grafana](/oss/?pg=blog&plcmt=body-txt)、[Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，让 **10 万名**从事涉密与非涉密 DoD 软件工作的员工与承包商可以轻松选用并立即[部署 Grafana Labs 软件](/blog/2021/09/29/the-u.s.-department-of-defense-formally-authorizes-grafana-grafana-enterprise-and-loki-for-its-100000-developers/?pg=a-look-at-how-the-u-s-department-of-defense-deploys-the-grafana-stack&plcmt=in-text)，不必再走额外的审批与安全认证流程。
+2021 年 9 月，美国国防部（DoD）的 Iron Bank 正式授权 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，让 **10 万名**从事涉密与非涉密 DoD 软件工作的员工与承包商可以轻松选用并立即[部署 Grafana Labs 软件](https://grafana.com/blog/2021/09/29/the-u.s.-department-of-defense-formally-authorizes-grafana-grafana-enterprise-and-loki-for-its-100000-developers/?pg=a-look-at-how-the-u-s-department-of-defense-deploys-the-grafana-stack&plcmt=in-text)，不必再走额外的审批与安全认证流程。
 
 > 💡 **译注**：Iron Bank 是美国国防部 Platform One 项目下的容器镜像仓库，它的意义不在「存镜像」，而在「预先合规」——镜像一旦通过它的安全加固与审批，DoD 内部各项目再取用时就无需重复做认证。这正是文中所说「无需额外审批」的来源，也是为什么一次授权能同时影响 10 万人：它把合规成本从「每个项目各做一遍」变成了「集中做一次」。对企业读者来说，这相当于内部的金牌基础镜像仓库。
 
-在 [ObservabilityCon 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt) 上，我们举办了[有史以来第一场政府专场](/go/observabilitycon/2021/bringing-cloud-native-observability-us-federal-government/?pg=blog&plcmt=body-txt)，美国空军前首席软件官 [Nicolas Chaillan](https://www.linkedin.com/in/nicolaschaillan/) 与 Grafana Labs 全球解决方案工程副总裁 Steve Mayzak 一起讨论了 DoD 借助 Grafana 走过的可观测性之路。在这场覆盖面很广的对话中，他们还谈到了从边缘计算到 AI 与机器学习未来的种种话题。
+在 [ObservabilityCon 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt) 上，我们举办了[有史以来第一场政府专场](https://grafana.com/go/observabilitycon/2021/bringing-cloud-native-observability-us-federal-government/?pg=blog&plcmt=body-txt)，美国空军前首席软件官 [Nicolas Chaillan](https://www.linkedin.com/in/nicolaschaillan/) 与 Grafana Labs 全球解决方案工程副总裁 Steve Mayzak 一起讨论了 DoD 借助 Grafana 走过的可观测性之路。在这场覆盖面很广的对话中，他们还谈到了从边缘计算到 AI 与机器学习未来的种种话题。
 
 ![ObservabilityCon 2021 政府专场对话](https://a-us.storyblok.com/f/1022730/748d3e2671/obscon21-government-session.png/m/filters:format(webp):quality(90)/)
 
@@ -34,7 +34,7 @@
 
 「我们并不只是把这套技术栈用在业务系统和云上。」Chaillan 说。DoD 的用户还把 Grafana 技术栈跑在喷气式飞机上和物理隔离（air-gapped）环境中，并在细粒度与全局两个层面收集他们需要的全部遥测数据。
 
-「Grafana 给了你聚合与联邦的能力。」他说，「借助 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，你可以决定哪些数据放在边缘、哪些聚合到中心。然后你可以在两侧都加上恰当层级的仪表盘，一路做到按角色（persona）定制仪表盘。」
+「Grafana 给了你聚合与联邦的能力。」他说，「借助 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，你可以决定哪些数据放在边缘、哪些聚合到中心。然后你可以在两侧都加上恰当层级的仪表盘，一路做到按角色（persona）定制仪表盘。」
 
 ## 关于混合边缘计算
 
@@ -48,7 +48,7 @@
 
 在对话收尾时，Mayzak 和 Chaillan 分享了他们在可观测性演进中最期待看到的东西。尽管各组织在让可观测性战略走向成熟方面还有大量工作要做——这需要在培训、人员配置和团队管理上换一套思路——Chaillan 认为前景仍然值得期待。「令人兴奋的是，」Chaillan 说，「我们才刚刚踏上这段旅程的起点。」
 
-*观看[完整场次](/go/observabilitycon/2021/bringing-cloud-native-observability-us-federal-government/?pg=blog&plcmt=body-txt)，了解更多上述话题，以及他们关于开源的伦理影响、单体与微服务架构之间如何权衡的讨论。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
+*观看[完整场次](https://grafana.com/go/observabilitycon/2021/bringing-cloud-native-observability-us-federal-government/?pg=blog&plcmt=body-txt)，了解更多上述话题，以及他们关于开源的伦理影响、单体与微服务架构之间如何权衡的讨论。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
 
 ## 总结
 

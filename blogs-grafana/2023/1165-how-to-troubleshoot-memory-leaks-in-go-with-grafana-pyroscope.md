@@ -25,7 +25,7 @@ Go 是带 GC 的语言，所以「内存泄漏」常被误以为不可能发生�
 
 为了保护自己，Linux 操作系统实现了 Out-of-Memory（OOM）killer：它会识别并终止那些占用过多内存、导致系统无响应的进程。
 
-这篇文章会探讨 Go 中内存泄漏最常见的成因，并演示如何用开源持续 profiling 方案 [Grafana Pyroscope](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt) 找到并修复这些泄漏。
+这篇文章会探讨 Go 中内存泄漏最常见的成因，并演示如何用开源持续 profiling 方案 [Grafana Pyroscope](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt) 找到并修复这些泄漏。
 
 ## 传统可观测性信号
 
@@ -83,8 +83,7 @@ func longRunningTask(responses chan []byte) {
 
 上面这段简单代码演示了一个连数据库的 HTTP server 如何并行地泄漏 goroutine 与内存。由于 HTTP 请求并没有等待 response channel，`longRunningTask` 会永久阻塞，本质上泄漏了这个 goroutine 以及它创建的那块资源。
 
-{{< figure src="/images/posts/grafana/1165-how-to-troubleshoot-memory-leaks-in-go-with-grafana-pyroscope/01-goroutine-leak.svg"
-    caption="泄漏的因果链：handler 用 make(chan []byte) 创建无缓冲 channel 后直接返回，longRunningTask 卡在 responses <- res 上永远等不到接收方，其栈上引用的 100000 字节切片因此无法被 GC 回收。" >}}
+![泄漏的因果链：handler 用 make(chan \[\]byte) 创建无缓冲 channel 后直接返回，longRunningTask 卡在 responses <- res 上永远等不到接收方，其栈上引用的 100000 字节切片因此无法被 GC 回收。](/images/posts/grafana/1165-how-to-troubleshoot-memory-leaks-in-go-with-grafana-pyroscope/01-goroutine-leak.svg)
 
 要避免这种情况，必须确保所有 goroutine 在不再需要时都被正确终止。可以用几种技巧做到：用 channel 通知某个 goroutine 应该退出、用 context 取消把取消信号传播给 goroutine、用 `sync.WaitGroup` 确保所有 goroutine 都已完成再退出程序。
 
@@ -225,11 +224,11 @@ func TestA(t *testing.T) {
 
 ## 认识 Pyroscope
 
-最后，在完成所有这些调查与工作之后，你可以在 [Grafana](/grafana/?pg=blog&plcmt=body-txt) 里截一张内存占用下降的图，向同事们分享这次胜利。
+最后，在完成所有这些调查与工作之后，你可以在 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=body-txt) 里截一张内存占用下降的图，向同事们分享这次胜利。
 
-如果你还没试过 [Pyroscope](http://pyroscope.io)，现在正是上手的好时机。Pyroscope 团队已加入 Grafana Labs，我们正在把该项目与 Grafana Phlare 合并。可以看看我们发布这个消息的[博文](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)，并在 [GitHub 上关注进展](https://github.com/grafana/pyroscope)。
+如果你还没试过 [Pyroscope](http://pyroscope.io)，现在正是上手的好时机。Pyroscope 团队已加入 Grafana Labs，我们正在把该项目与 Grafana Phlare 合并。可以看看我们发布这个消息的[博文](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt)，并在 [GitHub 上关注进展](https://github.com/grafana/pyroscope)。
 
-*想了解更多？* *[现在免费注册](/about/events/grafanacon/2023/?pg=blog&plcmt=button)* *GrafanaCon 2023，直接听 Grafana Pyroscope 项目负责人讲他们的专场* *[Continuous profiling with Grafana Pyroscope: developer experience, flame graphs, and more](/about/events/grafanacon/2023/session/continuous-profiling-with-grafana-pyroscope/?pg=blog&plcmt=body-txt)**。*
+*想了解更多？* *[现在免费注册](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=button)* *GrafanaCon 2023，直接听 Grafana Pyroscope 项目负责人讲他们的专场* *[Continuous profiling with Grafana Pyroscope: developer experience, flame graphs, and more](https://grafana.com/about/events/grafanacon/2023/session/continuous-profiling-with-grafana-pyroscope/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

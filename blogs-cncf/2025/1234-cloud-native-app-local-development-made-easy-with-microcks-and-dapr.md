@@ -90,8 +90,7 @@ Microcks 依据契约创建 Kitchen 与 Delivery 服务的 mock，并配上对�
 
 我们看看从 `Store` 服务团队视角，这些组件是怎么接起来的。
 
-{{< figure src="/images/posts/cncf/1234-cloud-native-app-local-development-made-easy-with-microcks-and-dapr/01-topology.svg"
-    caption="只启动 Store 一侧时的接线：Kitchen 与 Delivery 用合同生成的 mock 顶替，事件生产者由 Microcks 模拟写入 Kafka，所有跨进程通信仍走各自的 Dapr sidecar，因此重试、mTLS、可观测性这些行为在本地与集群里一致。" >}}
+![只启动 Store 一侧时的接线：Kitchen 与 Delivery 用合同生成的 mock 顶替，事件生产者由 Microcks 模拟写入 Kafka，所有跨进程通信仍走各自的 Dapr sidecar，因此重试、mTLS、可观测性这些行为在本地与集群里一致。](/images/posts/cncf/1234-cloud-native-app-local-development-made-easy-with-microcks-and-dapr/01-topology.svg)
 
 如图所示，我们没有启动 `Kitchen` 和 `Delivery` 服务，而是依赖 Microcks 依据它们的 OpenAPI 契约运行这些服务的模拟。注意所有服务间通信都会经由 Dapr sidecar 完成，从而利用弹性、安全和可观测性这些能力——但这要求我们也为 mock 搭好 Dapr sidecar。
 
@@ -122,8 +121,7 @@ Microcks 可以模拟消息生产者，按这些服务的 Async API 契约投递
 
 我们相信，这套把 Dapr 与 Microcks 组合起来的技术和思路可以被 CNCF 里的多个项目复用，因为这个例子展示了开发者如何继续使用自己熟悉的工具，而不是花时间去搞懂别的工具怎么用。
 
-{{< figure src="/images/posts/cncf/1234-cloud-native-app-local-development-made-easy-with-microcks-and-dapr/02-compare.svg"
-    caption="两种本地开发方式的分界：左边是「什么都跑真的」，右边是「只跑自己的一侧、其余用合同生成的模拟」。后者换来的不只是速度，还有「验证范围被契约明确界定」这件事。" >}}
+![两种本地开发方式的分界：左边是「什么都跑真的」，右边是「只跑自己的一侧、其余用合同生成的模拟」。后者换来的不只是速度，还有「验证范围被契约明确界定」这件事。](/images/posts/cncf/1234-cloud-native-app-local-development-made-easy-with-microcks-and-dapr/02-compare.svg)
 
 ## 收尾
 

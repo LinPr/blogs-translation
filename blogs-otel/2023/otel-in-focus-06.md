@@ -28,13 +28,13 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范](/docs/specs/otel/)
+##### [规范](https://opentelemetry.io/docs/specs/otel/)
 
 [版本 1.22](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.22.0) 包含一项关于为 metrics 保留 aggregator 规范的建议、将 OTLP 规范迁移到 opentelemetry-proto 仓库，以及解释为什么不建议将自定义属性放在 OTel 命名空间中。
 
 其他领域无变更。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 [版本 0.80.0](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.80.0) 已发布，同时还有 0.79。
 
@@ -52,7 +52,7 @@ Operator 的 0.79.0 包含增强，如为 Node.js 自动插桩提供 Prometheus 
 
 0.78.0 包含增强，如更新各种包、支持基于 Pod 自定义指标的扩缩容，以及改进的配置验证。Bug 修复包括解决 prometheus relabel 配置相关问题和正确设置默认 go 自动插桩版本。更新的组件包括 OpenTelemetry Collector、OpenTelemetry Contrib、Java 自动插桩、.NET 自动插桩、Node.js、Python、Go 和 Apache HTTP Server。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [版本 1.27](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.27.0) 已将 Log Bridge API 和 SDK 标记为稳定。重要变更包括将日志相关内容合并到相应的 artifact 中、将 log SDK artifact 标记为稳定，以及更改 opentelemetry-sdk-extension-autoconfigure 中 otel.logs.exporter 的默认值。该版本还包含 API、SDK、metrics、exporter、测试、SDK 扩展和语义约定方面的各种 bug 修复和改进。
 
@@ -67,11 +67,11 @@ Operator 的 0.79.0 包含增强，如为 Node.js 自动插桩提供 Prometheus 
 - 增强包括 Micrometer bridge、Ktor 插桩、AWS SDK 支持、OkHttp 3、Jetty 11、Spring Boot、AWS Lambda tracing 和类型匹配方面的改进。
 - Bug 修复涉及 Logback MDC 插桩、Kafka metrics reporter、Jetty context leak、scalar Mono/Flux 实例过滤等。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [版本 1.14](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.14.0) 为 `SpanExporter` 接口新增了可选的 `forceFlush` 方法。
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [版本 1.5.1](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.5.1) 已发布，同时还有 1.5.0。1.5.1 修复了 1.5.0 中引入的问题，1.5.0 包含以下主要变更：
 
@@ -94,9 +94,9 @@ OTLP 1.0 已发布（或即将发布）！我们稍后会在博客上发布更�
 
 以下是最新的博客文章。想贡献？联系我们！
 
-- [End-User Q&A: OTel at Farfetch](/blog/2023/end-user-q-and-a-03/) 是 End-User Q&A 系列的最新一篇，嘉宾是 Farfetch 的 Iris Dyrmishi。
+- [End-User Q&A: OTel at Farfetch](https://opentelemetry.io/blog/2023/end-user-q-and-a-03/) 是 End-User Q&A 系列的最新一篇，嘉宾是 Farfetch 的 Iris Dyrmishi。
 
-- [Creating a Kubernetes Cluster with Runtime Observability](/blog/2023/k8s-runtime-observability/) 讨论了如何使用 Kubernetes 组件中最近的 tracing 功能来更好地了解你的 K8s 集群。
+- [Creating a Kubernetes Cluster with Runtime Observability](https://opentelemetry.io/blog/2023/k8s-runtime-observability/) 讨论了如何使用 Kubernetes 组件中最近的 tracing 功能来更好地了解你的 K8s 集群。
 
 ## 新闻与即将到来的活动
 

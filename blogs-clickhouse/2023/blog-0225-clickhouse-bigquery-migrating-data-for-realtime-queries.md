@@ -250,7 +250,7 @@ FROM s3Cluster('default', 'https://storage.googleapis.com/bigquery_ethereum_expo
 | [contracts](https://github.com/ClickHouse/examples/blob/main/ethereum/schemas/contracts.md) | 57,225,837 | 350 | 45.35GB | 16 秒 | 1 小时 51 分 | 39.4 秒 |
 | **Total** | 8.26 billion | 23,577 | 3.982TB | 8 分 3 秒 | > 6 天 5 小时 | 53 分 45 秒 |
 
-{{< figure src="/images/posts/clickhouse/blog-0225-clickhouse-bigquery-migrating-data-for-realtime-queries/01-sync-flow.svg" caption="同步链路：BigQuery 用 EXPORT DATA 把数据按 1GB 分片写成 GCS 上的 Parquet，ClickHouse 再用 s3Cluster 并行读取写入 MergeTree，查询侧靠主键与投影拿到亚秒级延迟。" >}}
+![同步链路：BigQuery 用 EXPORT DATA 把数据按 1GB 分片写成 GCS 上的 Parquet，ClickHouse 再用 s3Cluster 并行读取写入 MergeTree，查询侧靠主键与投影拿到亚秒级延迟。](/images/posts/clickhouse/blog-0225-clickhouse-bigquery-migrating-data-for-realtime-queries/01-sync-flow.svg)
 
 ### ClickHouse 与 BigQuery 的存储效率对比
 

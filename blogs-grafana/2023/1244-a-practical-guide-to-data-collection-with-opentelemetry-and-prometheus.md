@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana Labs 一直积极参与 [OpenTelemetry](https://opentelemetry.io/) 社区，甚至在其前身项目 OpenTracing 与 OpenCensus 时代就已涉入。自[我们的分布式追踪项目 Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 诞生之日起，我们就一直把 OTLP 作为其主要输入协议；我们的 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 也内嵌了部分 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)。我们的同事 [Juraci Paixão Kröhling](/author/jpkroehling/?pg=blog&plcmt=body-txt) 自 2021 年起就是 OpenTelemetry 治理委员会（Governance Committee）成员，我们中还有几位也是 OpenTelemetry 的有投票权成员。（全文分 8 个小节展开。）
+Grafana Labs 一直积极参与 [OpenTelemetry](https://opentelemetry.io/) 社区，甚至在其前身项目 OpenTracing 与 OpenCensus 时代就已涉入。自[我们的分布式追踪项目 Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 诞生之日起，我们就一直把 OTLP 作为其主要输入协议；我们的 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 也内嵌了部分 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)。我们的同事 [Juraci Paixão Kröhling](https://grafana.com/author/jpkroehling/?pg=blog&plcmt=body-txt) 自 2021 年起就是 OpenTelemetry 治理委员会（Governance Committee）成员，我们中还有几位也是 OpenTelemetry 的有投票权成员。（全文分 8 个小节展开。）
 
 ---
 
@@ -29,13 +29,13 @@ Grafana Labs 一直积极参与 [OpenTelemetry](https://opentelemetry.io/) 社�
 2. 出现在用户需要我们在的地方——在他们意识到之前。
 3. 诚实地成为这个领域的专家——在用户需要我们之前。
 
-两个主要的关注点是与 [Prometheus](https://prometheus.io/)（Grafana Labs [重度投入](/blog/2021/11/03/how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/?pg=blog&plcmt=body-txt)的另一个开源项目）的互操作性，以及插桩 SDK。既然 [OpenTelemetry Metrics 已经稳定](https://opentelemetry.io/blog/2022/metrics-announcement/)，我们看到它在用户中日渐流行，也有更多人把 OTel 与 Prometheus 后端搭配使用。
+两个主要的关注点是与 [Prometheus](https://prometheus.io/)（Grafana Labs [重度投入](https://grafana.com/blog/2021/11/03/how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/?pg=blog&plcmt=body-txt)的另一个开源项目）的互操作性，以及插桩 SDK。既然 [OpenTelemetry Metrics 已经稳定](https://opentelemetry.io/blog/2022/metrics-announcement/)，我们看到它在用户中日渐流行，也有更多人把 OTel 与 Prometheus 后端搭配使用。
 
 过去一年里，在 Prometheus 工作组（由 OpenTelemetry 成员及对 Prometheus 感兴趣的用户、以及帮助 OTel 成为并保持 Prometheus 兼容的 Prometheus 成员与用户组成）的带领下，Prometheus 与 OpenTelemetry 搭配使用的易用性有了巨大进步。是的，其中也混杂着一些 Grafanista。事实上，Grafana Labs 是唯一一家同时是两个项目主要贡献者的公司（Prometheus 的第一大企业贡献者，OTel 的前十贡献者）。就我而言，我既是 Prometheus maintainer，也积极参与 Prometheus WG，过去一年半一直在连接这两个项目。
 
 尽管两个开源项目都有如此多颇具影响的进展，我们多年来从对这两个项目的深入经验中，还是积累了一些技巧、窍门与调优方法。
 
-本文中，我将介绍一些最佳实践，涉及用 OpenTelemetry 发出指标、用 Prometheus 或 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存储指标，以及如何把 OpenTelemetry 与 Prometheus 搭配使用发挥最大价值。
+本文中，我将介绍一些最佳实践，涉及用 OpenTelemetry 发出指标、用 Prometheus 或 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存储指标，以及如何把 OpenTelemetry 与 Prometheus 搭配使用发挥最大价值。
 
 ## 1. 使用[完整的指标名归一化（full normalization）](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/pkg/translator/prometheus#full-normalization)
 
@@ -111,7 +111,7 @@ OpenTelemetry 在其规范中定义了大量[语义约定（semantic conventions
 
 始终先找现成的语义约定。任何与 HTTP 相关的都应该使用上面那套约定。假设你需要数据库指标，就把已有的约定套用到你要做的事情上。随着越来越多产品集成 OpenTelemetry，它们会开始期待这些属性的存在；遵循显式与隐式约定，能确保你获得所有开箱即用的自动化与集成能力。
 
-对 resource 属性同样如此，你可以看看我们[关于如何给数据添加与语义约定兼容的属性的文档](/docs/grafana-cloud/monitor-applications/application-observability/setup/resource-attributes/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)。
+对 resource 属性同样如此，你可以看看我们[关于如何给数据添加与语义约定兼容的属性的文档](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/resource-attributes/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)。
 
 ## 5. 用秒作为时间单位
 
@@ -198,7 +198,7 @@ tsdb:
   out_of_order_time_window: 10m
 ```
 
-如果你用的是 Mimir，可以在 limits 中[设置 OOO 配置](/docs/mimir/latest/configure/configure-out-of-order-samples-ingestion/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)：
+如果你用的是 Mimir，可以在 limits 中[设置 OOO 配置](https://grafana.com/docs/mimir/latest/configure/configure-out-of-order-samples-ingestion/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)：
 
 ```yaml
 limits:
@@ -216,7 +216,7 @@ limits:
 
 上面这些选项能在今天改善你使用 OpenTelemetry 与 Prometheus 的体验。但我们正在努力让其中许多项默认开启，同时做更多工作进一步改善两个项目之间的集成，例如 [Prometheus 原生 OTLP 摄入](https://github.com/prometheus/prometheus/pull/12571)。
 
-随着我们持续识别对社区有价值的开发方向，我们会继续领跑。例如，Grafana Labs 正在牵头把第四个可观测性信号——[持续剖析（continuous profiling）](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)——加入 OpenTelemetry。我们期待与 OpenTelemetry 社区合作，在项目持续成长的过程中继续创新、实现并迭代新的 OTel 功能。
+随着我们持续识别对社区有价值的开发方向，我们会继续领跑。例如，Grafana Labs 正在牵头把第四个可观测性信号——[持续剖析（continuous profiling）](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus&plcmt=in-text)——加入 OpenTelemetry。我们期待与 OpenTelemetry 社区合作，在项目持续成长的过程中继续创新、实现并迭代新的 OTel 功能。
 
 ---
 

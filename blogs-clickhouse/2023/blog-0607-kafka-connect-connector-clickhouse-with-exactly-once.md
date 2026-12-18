@@ -81,7 +81,7 @@ Kafka Connect 是 Apache Kafka 的一个免费开源组件，作为集中式的�
 
 ![kafka-connect-clickhouse-architecture.png](https://clickhouse.com/uploads/kafka_connect_clickhouse_architecture_7aaa9a2ec7.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0607-kafka-connect-connector-clickhouse-with-exactly-once/01-flow.svg" caption="exactly-once 的状态机：失败后从上一个已提交 offset 重放，只要重放构造出的数据块完全一致，ClickHouse 的插入去重就能把重复吸收掉，从而把 at-least-once 加固成 exactly-once。" >}}
+![exactly-once 的状态机：失败后从上一个已提交 offset 重放，只要重放构造出的数据块完全一致，ClickHouse 的插入去重就能把重复吸收掉，从而把 at-least-once 加固成 exactly-once。](/images/posts/clickhouse/blog-0607-kafka-connect-connector-clickhouse-with-exactly-once/01-flow.svg)
 
 > 💡 **译注**：这里有个反直觉的取舍——想「不产生重复」需要在 Kafka 侧做事务、两阶段提交，成本和吞吐代价都高；而想「产生了重复也能去掉」只需要两件事：写入端可重放出一模一样的块，存储端有块级去重。ClickHouse 的插入去重按数据块的哈希判重，所以「一致性」是这里的第一性要求：块内容只要差一个字节，去重就失效。
 

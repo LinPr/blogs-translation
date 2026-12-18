@@ -139,7 +139,7 @@ FROM pypi_clickpipes.pypi_raw
 
 在重做摄取管道的同时，我们也借机为数据集扩展了一些新字段，以回应社区近期的特性请求（[1](https://github.com/ClickHouse/clickpy/issues/136)、[2](https://github.com/ClickHouse/clickpy/issues/140)）。
 
-{{< figure src="/images/posts/clickhouse/blog-0397-clickpy-2-trillion-rows/01-flow.svg" caption="重构后的摄取链路：ClickPipes 从新的 GCS 桶持续摄取，落地到 Null 引擎的 pypi_raw 即丢弃，物化视图承担全部字段归一与类型转换，直接写入 2.21 万亿行的 pypi 主表。" >}}
+![重构后的摄取链路：ClickPipes 从新的 GCS 桶持续摄取，落地到 Null 引擎的 pypi_raw 即丢弃，物化视图承担全部字段归一与类型转换，直接写入 2.21 万亿行的 pypi 主表。](/images/posts/clickhouse/blog-0397-clickpy-2-trillion-rows/01-flow.svg)
 
 暂存表与物化视图就位之后，配置 ClickPipes 就很直接了。ClickPipes 支持[持续摄取](https://clickhouse.com/docs/integrations/clickpipes/object-storage/gcs/overview#continuous-ingestion-lexicographical-order)并记录哪些文件已经被处理，但它不支持从任意时间点开始摄取。为了避免重新摄取全部历史数据，我们改造了 BigQuery 导出任务，让它把新数据写到一个全新的 GCS 桶。随后 ClickPipes 被配置为从这个新位置读取，让新管道从迁移点开始。
 

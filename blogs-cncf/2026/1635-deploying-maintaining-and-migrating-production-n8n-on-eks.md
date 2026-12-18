@@ -42,8 +42,7 @@ n8n 很容易试用，但在生产流量下运行要难得多。一个带 SQLite
 
 由于 main pod 的多副本授权是 Enterprise 能力，我们需要一种安全、一致的方式，在多个 pod 之间处理共享的应用配置和加密密钥。我们把这类密钥存放在 [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)，并用 [External Secrets Operator](https://external-secrets.io/latest/)（ESO）同步进 Kubernetes。它把应用凭据、API key 和环境变量同步为 Kubernetes Secret。
 
-{{< figure src="/images/posts/cncf/1635-deploying-maintaining-and-migrating-production-n8n-on-eks/01-queue-mode.svg"
-    caption="queue mode 的组件与状态归属：公开与内部 webhook 走不同入口，webhook processor 与 worker 通过 Redis 队列解耦，main 不持有磁盘，workflow 数据、队列、文件、密钥分别落在 PostgreSQL、Redis、S3 和 Secrets Manager。" >}}
+![queue mode 的组件与状态归属：公开与内部 webhook 走不同入口，webhook processor 与 worker 通过 Redis 队列解耦，main 不持有磁盘，workflow 数据、队列、文件、密钥分别落在 PostgreSQL、Redis、S3 和 Secrets Manager。](/images/posts/cncf/1635-deploying-maintaining-and-migrating-production-n8n-on-eks/01-queue-mode.svg)
 
 > 💡 **译注**：这段是全文最容易被忽略但最关键的约束——n8n 的许可证把「多副本 main」划进了 Enterprise。如果你在社区版上把 main 扩到 2 个副本，pod 会各自生成或持有不同的加密密钥，导致一个 pod 加密的凭据另一个 pod 解不开，表现形式是随机的解密失败。所以作者才必须用外部密钥源 + ESO 保证所有副本拿到同一把密钥，而不是只为了解决「配置怎么注入」的便利性问题。
 
@@ -53,8 +52,7 @@ n8n 很容易试用，但在生产流量下运行要难得多。一个带 SQLite
 
 在我们的配置里，[官方 chart](https://github.com/n8n-io/n8n-hosting/tree/main/charts/n8n) 使用了不同的工作负载模型：main 作为 Deployment 运行，持久化依赖单个共享 PVC。我们的 gp3 卷无法跨节点挂载到多个 main pod，所以原地 Helm 升级不适合这次部署。我们改为把迁移当作一次完整的切换。
 
-{{< figure src="/images/posts/cncf/1635-deploying-maintaining-and-migrating-production-n8n-on-eks/02-workload-model.svg"
-    caption="两个 chart 对 main 的建模不同，直接改变了迁移方式：StatefulSet 每副本一个卷可以原地升级；Deployment 加单个共享 PVC 在 gp3 RWO 上无法跨节点多挂载，只能整机切换，并把 main 的持久化关掉。" >}}
+![两个 chart 对 main 的建模不同，直接改变了迁移方式：StatefulSet 每副本一个卷可以原地升级；Deployment 加单个共享 PVC 在 gp3 RWO 上无法跨节点多挂载，只能整机切换，并把 main 的持久化关掉。](/images/posts/cncf/1635-deploying-maintaining-and-migrating-production-n8n-on-eks/02-workload-model.svg)
 
 共享持久化这项要求是我们的主要设计决策。在把数据带过去之前，我们核对了磁盘上到底存了什么：
 

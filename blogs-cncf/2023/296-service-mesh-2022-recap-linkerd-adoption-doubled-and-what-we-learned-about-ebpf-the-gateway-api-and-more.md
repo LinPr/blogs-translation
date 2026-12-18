@@ -31,8 +31,7 @@
 
 下图对比了两种数据面模型，也是这篇文章三个「没想到」的共同背景：
 
-{{< figure src="/images/posts/cncf/296-service-mesh-2022-recap-linkerd-adoption-doubled-and-what-we-learned-about-ebpf-the-gateway-api-and-more/01-sidecar-vs-ambient.svg"
-    caption="sidecar 模型把 L7 解析、mTLS、授权都放在每 Pod 的用户态进程里；sidecar-free 模型把转发下沉到每节点代理或内核，代价是新增控制面组件与生命周期管理复杂度。" >}}
+![sidecar 模型把 L7 解析、mTLS、授权都放在每 Pod 的用户态进程里；sidecar-free 模型把转发下沉到每节点代理或内核，代价是新增控制面组件与生命周期管理复杂度。](/images/posts/cncf/296-service-mesh-2022-recap-linkerd-adoption-doubled-and-what-we-learned-about-ebpf-the-gateway-api-and-more/01-sidecar-vs-ambient.svg)
 
 ## 意外之一：Kubernetes 的 Gateway API 与服务网格意外契合
 

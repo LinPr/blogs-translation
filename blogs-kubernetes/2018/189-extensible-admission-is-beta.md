@@ -27,10 +27,9 @@ API server 处理流程中的准入阶段，是通过限制「哪些对象可以
 
 ## 什么是准入（Admission）？
 
-[准入](/docs/reference/access-authn-authz/admission-controllers/#what-are-they)是[处理 API server 请求](https://blog.openshift.com/kubernetes-deep-dive-api-server-part-1/)的一个阶段，发生在资源被持久化之前、鉴权之后。准入能拿到与鉴权相同的信息（用户、URL 等），以及一次 API 请求的完整 body（对大多数请求而言）。
+[准入](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#what-are-they)是[处理 API server 请求](https://blog.openshift.com/kubernetes-deep-dive-api-server-part-1/)的一个阶段，发生在资源被持久化之前、鉴权之后。准入能拿到与鉴权相同的信息（用户、URL 等），以及一次 API 请求的完整 body（对大多数请求而言）。
 
-{{< figure src="/images/posts/kubernetes/189-extensible-admission-is-beta/01-admission-chain.svg"
-    caption="一次写请求穿过 admission 链：鉴权之后先跑完所有 mutation 插件，再跑 validation 插件，最后才写入 etcd。" >}}
+![一次写请求穿过 admission 链：鉴权之后先跑完所有 mutation 插件，再跑 validation 插件，最后才写入 etcd。](/images/posts/kubernetes/189-extensible-admission-is-beta/01-admission-chain.svg)
 
 准入阶段由一个个插件组成，每个插件职责都很窄，并且对自己检查的对象有语义层面的理解。例子包括：PodNodeSelector（影响调度决策）、PodSecurityPolicy（阻止容器提权）和 ResourceQuota（按命名空间限制资源分配）。
 
@@ -135,8 +134,7 @@ webhooks:
 - 你的 extension API server 与 kube-apiserver 会自动（无需任何配置）使用它们的集群内凭据与 webhook 通信。
 - Extension API server 不会把自己的 service account token 泄漏给你的 webhook，因为它们都经过 kube-apiserver，而后者是一个安全的前置代理。
 
-{{< figure src="/images/posts/kubernetes/189-extensible-admission-is-beta/02-zero-config-topology.svg"
-    caption="零配置拓扑：webhook server 同时是 extension API server，请求经 kube-apiserver 聚合层转发，身份与鉴权全部复用现成机制。" >}}
+![零配置拓扑：webhook server 同时是 extension API server，请求经 kube-apiserver 聚合层转发，身份与鉴权全部复用现成机制。](/images/posts/kubernetes/189-extensible-admission-is-beta/02-zero-config-topology.svg)
 
 简而言之：一个安全的拓扑会利用 API server 聚合的所有安全机制，并且额外不需要任何配置。
 

@@ -34,8 +34,7 @@
 
 下图把这几个项目按"观测 → 决策 → 供给 → 休眠"串成一条链路，可以看出它们并不互相替代，而是各管一环：
 
-{{< figure src="/images/posts/cncf/950-cncf-and-sustainability-how-cloud-native-projects-are-shaping-the-green-tech-movement/01-energy-chain.svg"
-    caption="资源效率的四段链路：Prometheus 提供用量事实，HPA/VPA/KEDA 据此决策，Karpenter 决定开多少节点，KubeGreen 在低峰时段把非关键负载关掉。" >}}
+![资源效率的四段链路：Prometheus 提供用量事实，HPA/VPA/KEDA 据此决策，Karpenter 决定开多少节点，KubeGreen 在低峰时段把非关键负载关掉。](/images/posts/cncf/950-cncf-and-sustainability-how-cloud-native-projects-are-shaping-the-green-tech-movement/01-energy-chain.svg)
 
 ## 1. Kubernetes：规模化的资源优化
 

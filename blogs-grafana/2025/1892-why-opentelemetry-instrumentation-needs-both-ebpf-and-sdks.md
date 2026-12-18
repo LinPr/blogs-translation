@@ -86,7 +86,7 @@ SDK 最适合用于深层的事务性洞察。它们提供高保真的 trace，�
 
 ### 与 Grafana Cloud 的集成
 
-我们最近推出了 [Instrumentation Hub](/blog/instrumentation-hub-a-guided-scalable-way-to-roll-out-your-observability-coverage-without-losing-control/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text)，一个用于远程发现与选择性自动插桩的控制面，现已向所有 Grafana Cloud 用户开放公开预览。
+我们最近推出了 [Instrumentation Hub](https://grafana.com/blog/instrumentation-hub-a-guided-scalable-way-to-roll-out-your-observability-coverage-without-losing-control/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text)，一个用于远程发现与选择性自动插桩的控制面，现已向所有 Grafana Cloud 用户开放公开预览。
 
 第一步，我们自动化了基于 eBPF 的插桩，用于全面的基线服务 metrics 与基础设施监控。下一步是扩展它，纳入库级 SDK 自动插桩。
 
@@ -100,7 +100,7 @@ eBPF 插桩不需要 root 权限，也不需要特权容器。给插桩工具一
 
 eBPF 程序运行在沙箱环境中，执行前必须通过严格的验证流程，这最大程度降低了安全或稳定性问题的风险。在 eBPF 程序被加载进内核之前，会有一个 verifier 分析它以确保安全。verifier 会检查程序不会进入死循环、不执行不安全的内存操作，并保持在复杂度与代码大小的既定限制之内。
 
-进一步了解 [Beyla 的安全性、权限与 capabilities](/docs/beyla/latest/security/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text#beyla-security-permissions-and-capabilities)。
+进一步了解 [Beyla 的安全性、权限与 capabilities](https://grafana.com/docs/beyla/latest/security/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text#beyla-security-permissions-and-capabilities)。
 
 ## 局限与下一步
 
@@ -117,9 +117,9 @@ eBPF 程序运行在沙箱环境中，执行前必须通过严格的验证流程
 
 ## 开始使用
 
-如果你是 Grafana Cloud 用户，最简单的上手方式是按照 [Grafana Cloud Instrumentation Hub](/blog/instrumentation-hub-a-guided-scalable-way-to-roll-out-your-observability-coverage-without-losing-control/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text) 中的引导步骤操作。按[这些说明](/docs/grafana-cloud/get-started/inst-hub-setup/?pg=blog&plcmt=body-txt#set-up-with-instrumentation-hub)操作，在 Grafana Cloud 中进入 **Connections → Collector**，安装 Alloy，然后远程管理你的插桩。
+如果你是 Grafana Cloud 用户，最简单的上手方式是按照 [Grafana Cloud Instrumentation Hub](https://grafana.com/blog/instrumentation-hub-a-guided-scalable-way-to-roll-out-your-observability-coverage-without-losing-control/?pg=why-opentelemetry-instrumentation-needs-both-ebpf-and-sdks&plcmt=in-text) 中的引导步骤操作。按[这些说明](https://grafana.com/docs/grafana-cloud/get-started/inst-hub-setup/?pg=blog&plcmt=body-txt#set-up-with-instrumentation-hub)操作，在 Grafana Cloud 中进入 **Connections → Collector**，安装 Alloy，然后远程管理你的插桩。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、仪表盘等最简便的方式。我们提供慷慨的永久免费额度和适配各种场景的套餐。* *[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、仪表盘等最简便的方式。我们提供慷慨的永久免费额度和适配各种场景的套餐。* *[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：`span.metrics.skip=true` 的用途是"防止重复计数"。当 eBPF 已经在网络层为每个请求生成 span metrics 时，若 Collector 再从 SDK 送来的 span 生成一遍，同一个请求就会被算两次，导致 QPS/错误率翻倍。它与"是否丢弃 trace"无关，只影响 metrics 生成环节。
 

@@ -22,7 +22,7 @@ seccomp 能让内核在 syscall 层面裁剪容器的攻击面，但 Kubernetes 
 
 本文介绍 Kubernetes v1.22 中引入的一项新特性，它在现有 seccomp 支持之上再加了一层安全防护。seccomp 是 Linux 进程的一种安全机制，可以按一组已定义的规则过滤系统调用（syscall）。为容器化工作负载应用 seccomp profile，是加固应用部署安全性的关键任务之一。开发者、站点可靠性工程师与基础设施管理员必须通力协作，在应用生命周期内创建、分发并维护这些 profile。
 
-你可以使用 Pod 及其容器的 `securityContext` 字段来调整工作负载的安全相关配置。在 v1.19.0 中 [seccomp 提升为通用可用（GA）](https://kubernetes.io/blog/2020/08/26/kubernetes-release-1.19-accentuate-the-paw-sitive/#graduated-to-stable)时，Kubernetes 在这个 `SecurityContext` 里引入了[专门的 seccomp 相关 API 字段](/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1)。这项增强让指定「整个 Pod 或某个容器应以哪种方式运行」变得更简单：
+你可以使用 Pod 及其容器的 `securityContext` 字段来调整工作负载的安全相关配置。在 v1.19.0 中 [seccomp 提升为通用可用（GA）](https://kubernetes.io/blog/2020/08/26/kubernetes-release-1.19-accentuate-the-paw-sitive/#graduated-to-stable)时，Kubernetes 在这个 `SecurityContext` 里引入了[专门的 seccomp 相关 API 字段](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#security-context-1)。这项增强让指定「整个 Pod 或某个容器应以哪种方式运行」变得更简单：
 
 - `Unconfined`：不启用 seccomp
 - `RuntimeDefault`：使用容器运行时的默认 profile
@@ -32,21 +32,20 @@ seccomp 能让内核在 syscall 层面裁剪容器的攻击面，但 Kubernetes 
 
 ## 用 `SeccompDefault` 来救场
 
-Kubernetes v1.22.0 引入了一个新的 kubelet [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) `SeccompDefault`，和其它新特性一样以 `alpha` 状态加入。这意味着它默认关闭，可以在每个 Kubernetes 节点上手动启用。
+Kubernetes v1.22.0 引入了一个新的 kubelet [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `SeccompDefault`，和其它新特性一样以 `alpha` 状态加入。这意味着它默认关闭，可以在每个 Kubernetes 节点上手动启用。
 
 这个特性做什么？它只是把默认的 seccomp profile 从 `Unconfined` 改为 `RuntimeDefault`。如果 Pod manifest 里没有另行指定，该特性就会通过使用容器运行时的默认 profile，施加一套更高的安全约束。这些 profile 在不同运行时之间会有差异，比如 [CRI-O](https://github.com/cri-o/cri-o/blob/fe30d62/vendor/github.com/containers/common/pkg/seccomp/default_linux.go#L45) 与 [containerd](https://github.com/containerd/containerd/blob/e1445df/contrib/seccomp/seccomp_default.go#L51)。它们也会因所用的硬件架构不同而不同。但总体而言，这些默认 profile 会放行一批常用的 syscall，同时拦截那些更危险、在容器化应用中不太可能使用或使用起来不安全的 syscall。
 
 下图对比了默认值在开启前后的差别：
 
-{{< figure src="/images/posts/kubernetes/395-seccomp-default/01-default-shift.svg"
-    caption="SeccompDefault 只改 kubelet 的默认取值：未显式声明 profile 的 Pod 从 Unconfined 变为 RuntimeDefault，显式声明仍然优先。" >}}
+![SeccompDefault 只改 kubelet 的默认取值：未显式声明 profile 的 Pod 从 Unconfined 变为 RuntimeDefault，显式声明仍然优先。](/images/posts/kubernetes/395-seccomp-default/01-default-shift.svg)
 
 ### 启用该特性
 
 要启用这个特性，需要做两处 kubelet 配置改动：
 
-1. **使能 feature gate**：通过命令行（`--feature-gates`）或 [kubelet 配置文件](/docs/tasks/administer-cluster/kubelet-config-file/)设置 `SeccompDefault=true`。
-2. **打开特性本身**：通过添加 `--seccomp-default` 命令行参数，或经由 [kubelet 配置](/docs/tasks/administer-cluster/kubelet-config-file/)文件（`seccompDefault: true`）启用。
+1. **使能 feature gate**：通过命令行（`--feature-gates`）或 [kubelet 配置文件](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/)设置 `SeccompDefault=true`。
+2. **打开特性本身**：通过添加 `--seccomp-default` 命令行参数，或经由 [kubelet 配置](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/)文件（`seccompDefault: true`）启用。
 
 如果只做了上面两步中的一步，kubelet 会在启动时报错。
 

@@ -134,8 +134,8 @@ Bugfixes
 4 月期间，VictoriaMetrics 参与了多场社区活动：
 
 - KubeCon + CloudNativeCon Europe Amsterdam：这些活动汇聚了 13,500 名参会者，是有史以来规模最大的一届。我们很高兴在展台与用户交流、做演讲并参与 panel 讨论。
-  - 我们还举办了有史以来第一场 after party：「After Deploy」。演讲与照片见[我们的博客](/blog/victoriametrics-at-kubecon-amsterdam/)。
-  - Roman 与 Jiekun 在 KubeCon 上关于[如何在 OpenTelemetry 中削减 90% 分布式追踪带宽](https://www.youtube.com/watch?v=ehKzt_kGEeM)的演讲已整理成博文。在这里阅读：[Optimizing Tail Sampling in OpenTelemetry with Retroactive Sampling](/blog/kubecon-eu-2026-sampling/)。
+  - 我们还举办了有史以来第一场 after party：「After Deploy」。演讲与照片见[我们的博客](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/)。
+  - Roman 与 Jiekun 在 KubeCon 上关于[如何在 OpenTelemetry 中削减 90% 分布式追踪带宽](https://www.youtube.com/watch?v=ehKzt_kGEeM)的演讲已整理成博文。在这里阅读：[Optimizing Tail Sampling in OpenTelemetry with Retroactive Sampling](https://victoriametrics.com/blog/kubecon-eu-2026-sampling/)。
 - VictoriaMetrics Virtual Meetup：今年的 Virtual Meetup 于 4 月举行。我们介绍了 Q1 的 roadmap 更新、Anomaly Detection 的进展、VictoriaMetrics Cloud 与 VictoriaLogs 的更新，甚至还留出了 AMA 时间。[在 YouTube 上观看录像](https://www.youtube.com/watch?v=v5VT0hthH7I)。
 - LinuxFest Northwest（4 月 24–26 日，Bellingham）：作为 Gold sponsor，我们做了多场演讲，涵盖在 SIEM 系统中使用 VictoriaMetrics 做可观测性、homelab 监控搭建、智能路由优化，以及成本优化的 Kubernetes 可观测性。
 - StackConf（4 月 28–29 日，慕尼黑）：VictoriaMetrics 是 Bronze sponsor，带来了关于「在传输过程中聚合 metrics 以降低 cardinality」以及「用 VictoriaMetrics 结合 OpenTelemetry Collector 构建全 OSS 可观测性栈」的分享。

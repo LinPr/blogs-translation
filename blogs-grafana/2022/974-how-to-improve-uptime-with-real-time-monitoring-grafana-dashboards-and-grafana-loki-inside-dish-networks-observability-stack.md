@@ -23,27 +23,26 @@
 
 这条链路上，四段职责是分开的：
 
-{{< figure src="/images/posts/grafana/974-how-to-improve-uptime-with-real-time-monitoring-grafana-dashboards-and-grafana-loki-inside-dish-networks-observability-stack/01-observability-flow.svg"
-    caption="设备侧的状态先由日志与 SNMP 服务器汇总，进入 Grafana Loki 统一存储查询，再由 Grafana 面板与告警规则把「原始事件」变成「可判定的信号」。" >}}
+![设备侧的状态先由日志与 SNMP 服务器汇总，进入 Grafana Loki 统一存储查询，再由 Grafana 面板与告警规则把「原始事件」变成「可判定的信号」。](/images/posts/grafana/974-how-to-improve-uptime-with-real-time-monitoring-grafana-dashboards-and-grafana-loki-inside-dish-networks-observability-stack/01-observability-flow.svg)
 
 Dish Network 的使命是改变世界的沟通方式，从而连接人与物。其产品线覆盖 Dish、Sling TV，直到零售无线服务和 5G 网络，因此监控他们的卫星通信设备对维持可用性至关重要——Dish 在美国拥有 2000 万客户，极致的可用性是刚性要求。
 
-在 GrafanaCONline 2022 上的一场题为「[Grafana 与 Grafana Loki 在太空：为 Dish Network 监控地球站运营](/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)」的演讲中（现已可[在线观看](/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)），系统管理工程师 Ted Raymond 分享了他们团队如何用 Grafana，通过实时面板和对上行链路设备性能、天气状况等各类信息的洞察，把本已出色的可用性再往上推。
+在 GrafanaCONline 2022 上的一场题为「[Grafana 与 Grafana Loki 在太空：为 Dish Network 监控地球站运营](https://grafana.com/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)」的演讲中（现已可[在线观看](https://grafana.com/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)），系统管理工程师 Ted Raymond 分享了他们团队如何用 Grafana，通过实时面板和对上行链路设备性能、天气状况等各类信息的洞察，把本已出色的可用性再往上推。
 ## 用自动化监控与告警提升可用性
 
 Raymond 所在的地球站运维团队负责 Dish Network 卫星通信的地面段：天线、天线控制器、发射机，以及上变频器与下变频器。他们还与全国各地的团队成员紧密协作，确保地区性和全国性的电视内容不中断播出。
 
 尽管团队的努力已经带来 99% 的可用性，Raymond 仍想补上那 1% 的差距，并拿到设备健康状况与性能更好的实时视图。
 
-在引入 [Grafana 面板](/grafana/dashboards/?pg=blog&plcmt=body-txt)之前，数据采集和事后分析既低效又依赖人工。「把数据采上来、再以组织内普通用户看得懂的方式呈现，要花很长时间。」Raymond 说。此外，只有专业岗位的人才能访问和分享这些数据，所以团队之间的协作常常要以天甚至周计。
+在引入 [Grafana 面板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)之前，数据采集和事后分析既低效又依赖人工。「把数据采上来、再以组织内普通用户看得懂的方式呈现，要花很长时间。」Raymond 说。此外，只有专业岗位的人才能访问和分享这些数据，所以团队之间的协作常常要以天甚至周计。
 
 > 💡 **译注**：这段话点出了一个常被忽略的成本项——「数据可达性」而不是「数据采集」。很多运维团队真正卡住的不是没有指标，而是指标躺在只有两三个人会查的库里，别人要一份数据得排期。把查询界面从「懂 SQL 的人」下放到「懂业务的人」，往往比再加一层采集代理带来的收益更直接。
 
-Raymond 的团队很快搭起了 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)，并配置 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt)，在设备性能出现问题时触发告警——比如某根天线或某个信号电平没有达到要求。有了这些告警，团队能在问题演变成严重的中断之前就把它修掉。「我们把 [Grafana] 装进一间控制室，让它连上一个数据库。当天我们就在查询数据库、搭建面板、图表了。」Raymond 说。
+Raymond 的团队很快搭起了 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)，并配置 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)，在设备性能出现问题时触发告警——比如某根天线或某个信号电平没有达到要求。有了这些告警，团队能在问题演变成严重的中断之前就把它修掉。「我们把 [Grafana] 装进一间控制室，让它连上一个数据库。当天我们就在查询数据库、搭建面板、图表了。」Raymond 说。
 
 如今 Grafana 为他们提供从卫星性能到天线运动、发射机状态的实时数据。借助每个面板里的阈值和 Grafana 告警，团队能更高效地捕获硬盘占用问题和天线运行异常。
 
-他们还扩展了可观测性栈，加入 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)，用来读取软件调试文件、反映服务器健康状况的 var log 消息等日志文件。团队还用 Loki 读取收集 SNMP trap 的服务器日志，再用 Grafana 提取这些数据，围绕日志文件构建图表与告警。
+他们还扩展了可观测性栈，加入 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)，用来读取软件调试文件、反映服务器健康状况的 var log 消息等日志文件。团队还用 Loki 读取收集 SNMP trap 的服务器日志，再用 Grafana 提取这些数据，围绕日志文件构建图表与告警。
 
 > 💡 **译注**：把 SNMP trap 也写进 Loki，是个值得注意的取舍。SNMP trap 本质上是离散事件（某接口 down、某电源故障），并不是时序指标；按传统做法它们应该先进事件系统或转成 metrics。这里选择落成日志，是因为 Loki 的标签索引足够便宜、又能保留原始文本，事后可以按设备、时间、trap 类型做全文检索——而「事后查具体发生了什么」恰恰是排障时最常做的事。代价是告警需要从日志里提取字段再来判断，比直接对指标设阈值多一层。
 
@@ -59,7 +58,7 @@ Raymond 的团队很快搭起了 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)�
 
 「过去我们一次只能对一个数据库做趋势分析，还得在电子表格里跑报表。用 Grafana，我们可以同时查询全部 60 个监控与控制系统，把数据实时呈现在一屏面板上。」Raymond 还指出，Grafana 统一的不只是 Dish Network 的数据，「围绕这个让团队更现代化、更高效的目标所做的努力，也让我们彼此更亲近了。」
 
-*[观看完整演讲](/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)* *，进一步了解 Dish Network 的系统架构，看看他们如何在整个公司内扩展 Grafana 的使用。* *[GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有场次现在都可以按需观看。*
+*[观看完整演讲](https://grafana.com/go/grafanaconline/2022/dish-network-earth-station-operations-monitoring-use-case/?pg=blog&plcmt=body-txt)* *，进一步了解 Dish Network 的系统架构，看看他们如何在整个公司内扩展 Grafana 的使用。* *[GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有场次现在都可以按需观看。*
 
 ---
 

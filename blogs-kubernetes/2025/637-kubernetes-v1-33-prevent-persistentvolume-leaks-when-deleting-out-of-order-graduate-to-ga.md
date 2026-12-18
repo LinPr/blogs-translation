@@ -22,17 +22,17 @@
 
 ---
 
-我很高兴地宣布，防止[PersistentVolume](/docs/concepts/storage/persistent-volumes/)（简称 PV）在乱序删除时发生泄漏的特性，已在 Kubernetes v1.33 中晋级正式可用（General Availability，GA）。这项改进最初在 Kubernetes v1.31 中以 beta 特性引入，它确保你的存储资源被正确回收，避免出现不必要的泄漏。
+我很高兴地宣布，防止[PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)（简称 PV）在乱序删除时发生泄漏的特性，已在 Kubernetes v1.33 中晋级正式可用（General Availability，GA）。这项改进最初在 Kubernetes v1.31 中以 beta 特性引入，它确保你的存储资源被正确回收，避免出现不必要的泄漏。
 
 ## 在早先的 Kubernetes 版本中，回收是如何工作的？
 
-[PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新创建的 PV 或匹配的 PV 被找到，这个 PV 与 PVC 就被认为处于 [Bound](/docs/concepts/storage/persistent-volumes/#Binding) 状态。PV 本身由存储后端分配的卷来支撑。
+[PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新创建的 PV 或匹配的 PV 被找到，这个 PV 与 PVC 就被认为处于 [Bound](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Binding) 状态。PV 本身由存储后端分配的卷来支撑。
 
 通常，如果要删除卷，预期做法是为已绑定的 PV-PVC 对删除 PVC。然而，先删 PV 再删 PVC 并没有任何限制。
 
 对一对 `Bound` 的 PV-PVC，PV 与 PVC 的删除顺序决定了 PV 的回收策略是否被遵守。如果先删 PVC，回收策略会被遵守；但如果 PV 先于 PVC 被删除，回收策略就不会被执行。这一行为的后果是，外部基础设施中关联的存储资产不会被移除。
 
-{{< figure src="/images/posts/kubernetes/637-kubernetes-v1-33-prevent-persistentvolume-leaks-when-deleting-out-of-order-graduate-to-ga/01-delete-order.svg" caption="删除顺序决定回收策略是否被执行：先删 PVC 时 Delete 会传递给后端；先删 PV 时控制器已经失去触发回收的入口，后端卷就此残留。" >}}
+![删除顺序决定回收策略是否被执行：先删 PVC 时 Delete 会传递给后端；先删 PV 时控制器已经失去触发回收的入口，后端卷就此残留。](/images/posts/kubernetes/637-kubernetes-v1-33-prevent-persistentvolume-leaks-when-deleting-out-of-order-graduate-to-ga/01-delete-order.svg)
 
 > 💡 **译注**：为什么顺序会决定结果，而不是由 PV 上的 `persistentVolumeReclaimPolicy` 说了算？因为回收动作的触发者是对 PVC 的删除事件——控制器在处理 PVC 被删时，才会去查绑定的 PV 并调用后端的删除接口。PV 对象一旦先被移除，这段逻辑就缺少了入口，回收策略只是留在 YAML 里的一个字段，没有人去读它。
 
@@ -42,7 +42,7 @@
 
 ### 它是怎么工作的？
 
-对 CSI 卷，新行为通过在新的和已有的 PV 上添加一个 [finalizer](/docs/concepts/overview/working-with-objects/finalizers/) `external-provisioner.volume.kubernetes.io/finalizer` 来实现。只有后端存储被删除之后，该 finalizer 才会被移除。finalizer 的添加或移除由 `external-provisioner` 负责。
+对 CSI 卷，新行为通过在新的和已有的 PV 上添加一个 [finalizer](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/) `external-provisioner.volume.kubernetes.io/finalizer` 来实现。只有后端存储被删除之后，该 finalizer 才会被移除。finalizer 的添加或移除由 `external-provisioner` 负责。
 
 下面是一个带该 finalizer 的 PV 示例，注意 finalizers 列表里的新条目：
 
@@ -89,9 +89,9 @@ status:
   phase: Bound
 ```
 
-该 [finalizer](/docs/concepts/overview/working-with-objects/finalizers/) 会阻止这个 PersistentVolume 从集群中被移除。如前所述，只有当 PV 对象已经从存储后端成功删除之后，finalizer 才会从 PV 对象上被移除。想进一步了解 finalizer，请参阅[用 Finalizer 控制删除](/blog/2021/05/14/using-finalizers-to-control-deletion/)。
+该 [finalizer](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/) 会阻止这个 PersistentVolume 从集群中被移除。如前所述，只有当 PV 对象已经从存储后端成功删除之后，finalizer 才会从 PV 对象上被移除。想进一步了解 finalizer，请参阅[用 Finalizer 控制删除](https://kubernetes.io/blog/2021/05/14/using-finalizers-to-control-deletion/)。
 
-{{< figure src="/images/posts/kubernetes/637-kubernetes-v1-33-prevent-persistentvolume-leaks-when-deleting-out-of-order-graduate-to-ga/02-finalizer-flow.svg" caption="finalizer 把「删除 PV」拆成两阶段：API server 只打上 deletionTimestamp，真正移除对象要等 external-provisioner 删完后端卷并摘掉 finalizer。" >}}
+![finalizer 把「删除 PV」拆成两阶段：API server 只打上 deletionTimestamp，真正移除对象要等 external-provisioner 删完后端卷并摘掉 finalizer。](/images/posts/kubernetes/637-kubernetes-v1-33-prevent-persistentvolume-leaks-when-deleting-out-of-order-graduate-to-ga/02-finalizer-flow.svg)
 
 类似地，对于动态供应的 in-tree 插件卷，会添加 finalizer `kubernetes.io/pv-controller`。
 
@@ -107,7 +107,7 @@ status:
 
 - [KEP-2644](https://github.com/kubernetes/enhancements/tree/master/keps/sig-storage/2644-honor-pv-reclaim-policy)
 - [卷泄漏问题](https://github.com/kubernetes-csi/external-provisioner/issues/546)
-- [Beta 版本博客](/blog/2024/08/16/kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/)
+- [Beta 版本博客](https://kubernetes.io/blog/2024/08/16/kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/)
 
 ## 我该如何参与？
 

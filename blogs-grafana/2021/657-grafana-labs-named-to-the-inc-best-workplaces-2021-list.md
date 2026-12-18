@@ -22,13 +22,13 @@
 
 一年时间可以改变很多事，而刚过去的这一年尤其值得记住。在 Grafana Labs，我们过去 12 个月的增长速度堪称惊人：我们迎来了 250 多位新同事——而这一切都发生在全球疫情期间，疫情至今仍在给我们在世界各地的团队成员带来困扰和伤痛。受旅行限制影响，我们有超过 60% 的团队成员还没在线下见过面。
 
-即便对一家从第一天起就分布式办公的公司来说，这也是相当不容易的。远程优先是 Grafana Labs 的核心原则，但在无法面对面相处的情况下，如何让新加入的 Grafanista 们对公司的优先级和文化有和初创团队一样强的感受，确实是个有意思的挑战。在所有这些外部动荡与内部增长之中，对我们来说非常重要的一点是：努力[既保留、也演进我们的文化](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=grafana-labs-named-to-the-inc-best-workplaces-2021-list&plcmt=in-text)。
+即便对一家从第一天起就分布式办公的公司来说，这也是相当不容易的。远程优先是 Grafana Labs 的核心原则，但在无法面对面相处的情况下，如何让新加入的 Grafanista 们对公司的优先级和文化有和初创团队一样强的感受，确实是个有意思的挑战。在所有这些外部动荡与内部增长之中，对我们来说非常重要的一点是：努力[既保留、也演进我们的文化](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=grafana-labs-named-to-the-inc-best-workplaces-2021-list&plcmt=in-text)。
 
 > 💡 **译注**：这段话里的「保留但演进文化」不是客套。远程优先的公司一旦规模翻倍，隐性知识（谁在什么情况下该找谁、什么样的争论算「已经达成共识」）最容易丢失，因为这类知识原本靠同处一室传递。Grafana Labs 把文化当成需要显式维护的工程资产——写下来、定期复盘、在招聘流程里筛——而不是指望新人自己从氛围里吸收，这也是它敢在疫情期间继续大批招人的前提。
 
 考虑到这些，我们非常高兴地看到，公司最近被 Forbes 评为 [2021 年度最佳创业雇主](https://www.forbes.com/americas-best-startup-employers/#10825d2f6527)，而今天，Inc. [连续第二年把 Grafana Labs 评为最佳职场之一](https://www.inc.com/best-workplaces/2021)。以这样的速度增长令人兴奋，但达成人员规模目标并不是真正的目的。打造一家我们所有人都为在其中工作而自豪的公司，才是驱动我们的东西。
 
-如果这听起来像是一个你愿意加入的地方，我们很乐意和你聊聊 Grafana Labs 的机会。记得去看看我们[全新改版的招聘页面](/about/careers/?pg=grafana-labs-named-to-the-inc-best-workplaces-2021-list&plcmt=in-text)。
+如果这听起来像是一个你愿意加入的地方，我们很乐意和你聊聊 Grafana Labs 的机会。记得去看看我们[全新改版的招聘页面](https://grafana.com/about/careers/?pg=grafana-labs-named-to-the-inc-best-workplaces-2021-list&plcmt=in-text)。
 
 ---
 

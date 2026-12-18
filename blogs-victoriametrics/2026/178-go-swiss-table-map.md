@@ -17,7 +17,7 @@
 
 ## 导读
 
-我们之前已经写过 Go map 以及它旧的运行时实现：[Go Map 详解：键值对到底是怎么存的](/blog/go-map/)。Go 1.24 用基于 Swiss Table 的设计替换了那套实现，所以是时候更新一下了。（全文分 5 个小节展开。）
+我们之前已经写过 Go map 以及它旧的运行时实现：[Go Map 详解：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)。Go 1.24 用基于 Swiss Table 的设计替换了那套实现，所以是时候更新一下了。（全文分 5 个小节展开。）
 
 ---
 
@@ -637,16 +637,16 @@ Go 在 [CL 711560](https://go-review.googlesource.com/c/go/+/711560) 中把这�
 - [Go 1.23.12 的 map 实现](https://go.googlesource.com/go/+/refs/tags/go1.23.12/src/runtime/map.go)
 - [Abseil Swiss Tables 设计说明](https://abseil.io/about/design/swisstables)
 - 拆分 group 布局：[CL 711560](https://go-review.googlesource.com/c/go/+/711560) 与 [CL 820500](https://go-review.googlesource.com/c/go/+/820500)
-- [Go Map 详解：键值对到底是怎么存的](/blog/go-map/)
+- [Go Map 详解：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)
 
 ## 我们是谁
 
 我们是 VictoriaMetrics，一个提供开源、高可扩展且高性价比的监控、日志与追踪方案的团队，全球用户信赖我们以降低他们的可观测性成本。想了解更多，请查看 [VictoriaMetrics](https://docs.victoriametrics.com/)、[VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) 与 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [map](/blog/tags/map/)
-- [runtime](/blog/tags/runtime/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [map](https://victoriametrics.com/blog/tags/map/)
+- [runtime](https://victoriametrics.com/blog/tags/runtime/)
 
 ---
 

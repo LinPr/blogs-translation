@@ -25,15 +25,15 @@
 
 Grafana 2.0 自带了一个后端服务（用 Go 编写）。所以升级要比之前的小版本多做一些事情。Dashboard 是 100% 向后兼容的。
 
-我们提供 `deb`、`rpm` 以及普通的二进制 tar 包下载。如果你的平台不在此列，请参考[从源码构建](/docs/v2.0/project/building_from_source/?pg=grafana-2-0-beta1-released&plcmt=in-text)指南。
+我们提供 `deb`、`rpm` 以及普通的二进制 tar 包下载。如果你的平台不在此列，请参考[从源码构建](https://grafana.com/docs/v2.0/project/building_from_source/?pg=grafana-2-0-beta1-released&plcmt=in-text)指南。
 
 - [下载](https://grafana.com/get?pg=grafana-2-0-beta1-released&plcmt=in-text)
-- [安装指南](/docs/v2.0/installation/?pg=grafana-2-0-beta1-released&plcmt=in-text)
-- [从 1.x 迁移到 2.x](/docs/v2.0/installation/migrating_to2/?pg=grafana-2-0-beta1-released&plcmt=in-text)
+- [安装指南](https://grafana.com/docs/v2.0/installation/?pg=grafana-2-0-beta1-released&plcmt=in-text)
+- [从 1.x 迁移到 2.x](https://grafana.com/docs/v2.0/installation/migrating_to2/?pg=grafana-2-0-beta1-released&plcmt=in-text)
 
 > 💡 **译注**：这里的「自带后端」是 2.0 最根本的变化，也是升级变复杂的原因。1.x 的 Grafana 是一堆静态文件，丢给 nginx 就能跑，dashboard 存在 Elasticsearch / InfluxDB 或者本地文件里，登录要靠前置的反向代理自己加。2.0 起多了一个 Go 进程，它默认用内嵌的 sqlite3 存 dashboard、用户和 Organization，前端只跟这个进程讲话。所以「升级」不再是替换一个目录，而是要起服务、写 `grafana.ini`、考虑数据往哪落——这也是为什么这篇公告把安装指南和迁移指南单独列出来。
 
-{{< figure src="/images/posts/grafana/011-grafana-2-0-beta1-released/01-backend-hub.svg" caption="2.0 的拓扑：浏览器只跟 Go 后端交互，由后端代理数据源查询、写入 sqlite3、把快照发到本地或 snapshot.raintank.io；1.x 的浏览器直连数据源路径退化成可选项。" >}}
+![2.0 的拓扑：浏览器只跟 Go 后端交互，由后端代理数据源查询、写入 sqlite3、把快照发到本地或 snapshot.raintank.io；1.x 的浏览器直连数据源路径退化成可选项。](/images/posts/grafana/011-grafana-2-0-beta1-released/01-backend-hub.svg)
 
 ## Grafana v2.0 的新特性
 
@@ -51,7 +51,7 @@ Dashboard snapshot 是一种即时公开分享可交互 dashboard 的方式。�
 
 当你想把整个 dashboard 或仅仅一个 panel 分享给无法访问你 Grafana 实例的外部客户时，dashboard snapshot 就非常有用了。你不必去截图，而是把当前可见的数据做成快照，分享一个可交互的 dashboard。它还可以和下面提到的 panel iframe 嵌入结合使用。
 
-{{< figure src="/images/posts/grafana/011-grafana-2-0-beta1-released/02-snapshot-flow.svg" caption="快照的生命周期：创建时剥离查询与 panel links，只留可见数据；访问者拿到的是自包含 dashboard，渲染过程不再回查数据源。" >}}
+![快照的生命周期：创建时剥离查询与 panel links，只留可见数据；访问者拿到的是自包含 dashboard，渲染过程不再回查数据源。](/images/posts/grafana/011-grafana-2-0-beta1-released/02-snapshot-flow.svg)
 
 ### 面板时间覆盖与 timeshift
 
@@ -63,7 +63,7 @@ Dashboard snapshot 是一种即时公开分享可交互 dashboard 的方式。�
 
 `Hide time override info` 选项可以隐藏那行覆盖信息文字——默认情况下，当面板使用了覆盖的时间范围时，这行提示会显示在面板右上角。
 
-{{< figure src="/images/posts/grafana/011-grafana-2-0-beta1-released/03-time-override.svg" caption="两种面板级时间控制的生效条件：相对时间覆盖依赖 dashboard 也处于相对时间，timeshift 只是对区间做位移，因此在绝对时间下仍然有效。" >}}
+![两种面板级时间控制的生效条件：相对时间覆盖依赖 dashboard 也处于相对时间，timeshift 只是对区间做位移，因此在绝对时间下仍然有效。](/images/posts/grafana/011-grafana-2-0-beta1-released/03-time-override.svg)
 
 ## Panel IFrame 嵌入
 

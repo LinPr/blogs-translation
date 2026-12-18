@@ -261,16 +261,16 @@ Explorer 可以分析任意 label 组合的 cardinality，但这些查询更昂�
 它们在 pipeline 的不同位置测量 cardinality。vmestimator 在源头、摄入之前估算，而 Cardinality Explorer 反映的
 是已经存入数据库的数据的 cardinality。源头侧的 cardinality 可以聚合，而跨集群存储节点的 cardinality 无法聚合。
 
-- [performance](/blog/tags/performance/)
-- [prometheus](/blog/tags/prometheus/)
-- [Grafana](/blog/tags/grafana/)
-- [VictoriaMetrics](/blog/tags/victoriametrics/)
-- [alerting](/blog/tags/alerting/)
-- [cardinality](/blog/tags/cardinality/)
-- [monitoring tools](/blog/tags/monitoring-tools/)
-- [scalability](/blog/tags/scalability/)
-- [vmagent](/blog/tags/vmagent/)
-- [vmalert](/blog/tags/vmalert/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [Grafana](https://victoriametrics.com/blog/tags/grafana/)
+- [VictoriaMetrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [alerting](https://victoriametrics.com/blog/tags/alerting/)
+- [cardinality](https://victoriametrics.com/blog/tags/cardinality/)
+- [monitoring tools](https://victoriametrics.com/blog/tags/monitoring-tools/)
+- [scalability](https://victoriametrics.com/blog/tags/scalability/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [vmalert](https://victoriametrics.com/blog/tags/vmalert/)
 
 ---
 

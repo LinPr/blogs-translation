@@ -58,7 +58,7 @@ _**Unordered 模式：** 文件以**任意顺序**落入 GCS（A），并触发 
 
 ***「那失败怎么办？」*** 因为上述步骤横跨多个系统、并不在一个事务里完成，失败可能发生在任何一步——从 GCS 读取、标记文件已处理、向 ClickHouse 插入数据，等等。一旦发生失败，ClickPipes 会自动重新处理该批次。***「那重复怎么办？」*** 即使文件被多次重新处理，GCS ClickPipe 仍保证 exactly-once 语义，不会有重复数据进入你的目标表。
 
-{{< figure src="/images/posts/clickhouse/blog-0392-clickpipes-gcs-unordered-mode/01-flow.svg" caption="unordered 模式链路：文件以任意顺序落入 GCS 即触发 Pub/Sub 通知，ClickPipe 按通知逐文件处理，用 metadata store 记录状态，重试时靠它去重以实现 exactly-once。" >}}
+![unordered 模式链路：文件以任意顺序落入 GCS 即触发 Pub/Sub 通知，ClickPipe 按通知逐文件处理，用 metadata store 记录状态，重试时靠它去重以实现 exactly-once。](/images/posts/clickhouse/blog-0392-clickpipes-gcs-unordered-mode/01-flow.svg)
 
 > 💡 **译注**：旧模式的根本问题是「用文件名充当游标」——游标只能单调前进，所以任何字典序更小的文件天然不可见。换成事件驱动后，游标不再是文件名，而是 metadata store 里每个文件各自的处理状态，乱序和重试因此都不再有害。代价是链路里多了一个 Pub/Sub 依赖：通知丢失或订阅积压会直接表现为数据延迟，所以官方建议配 Dead-Letter topic——它不是可选的美化项，而是出问题时唯一能看到失败通知的地方。
 

@@ -77,8 +77,7 @@
 
 下图对比这两种路线的长期成本：
 
-{{< figure src="/images/posts/cncf/1391-platform-engineering-maintenance-pitfalls-and-smart-strategies-to-stay-ahead/02-stateful-choice.svg"
-    caption="有状态依赖的两条路线：Helm 依赖自带的数据库省下部署时间但欠下运维债，operator 托管则把升级与复制语义显式化。" >}}
+![有状态依赖的两条路线：Helm 依赖自带的数据库省下部署时间但欠下运维债，operator 托管则把升级与复制语义显式化。](/images/posts/cncf/1391-platform-engineering-maintenance-pitfalls-and-smart-strategies-to-stay-ahead/02-stateful-choice.svg)
 
 ## 运行时验证的必要性
 
@@ -90,8 +89,7 @@
 
 把前面六个环节串起来看，一次组件升级要依次通过这些关卡，越往后拦截成本越高：
 
-{{< figure src="/images/posts/cncf/1391-platform-engineering-maintenance-pitfalls-and-smart-strategies-to-stay-ahead/01-upgrade-pipeline.svg"
-    caption="升级管线：从上游变更到运行时验证，越靠后的关卡拦截成本越高，因此静态校验与前两关必须自动化。" >}}
+![升级管线：从上游变更到运行时验证，越靠后的关卡拦截成本越高，因此静态校验与前两关必须自动化。](/images/posts/cncf/1391-platform-engineering-maintenance-pitfalls-and-smart-strategies-to-stay-ahead/01-upgrade-pipeline.svg)
 
 ## 最后的想法
 

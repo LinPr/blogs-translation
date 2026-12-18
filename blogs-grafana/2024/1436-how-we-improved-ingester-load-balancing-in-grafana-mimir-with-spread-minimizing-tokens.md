@@ -17,17 +17,17 @@
 
 ## 导读
 
-[Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 是我们开源、可水平扩展、多租户的时序数据库，它让我们能够摄取超过 10 亿活跃 series。Mimir 的 ingester 使用一致性哈希（consistent hashing）—— 一种用于数据复制的分布式哈希技术。这项技术保证了当系统中增加或移除某些 ingester 时，时序数据在可用 ingester 之间的迁移数量是最小的。（全文分 4 个小节展开。）
+[Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 是我们开源、可水平扩展、多租户的时序数据库，它让我们能够摄取超过 10 亿活跃 series。Mimir 的 ingester 使用一致性哈希（consistent hashing）—— 一种用于数据复制的分布式哈希技术。这项技术保证了当系统中增加或移除某些 ingester 时，时序数据在可用 ingester 之间的迁移数量是最小的。（全文分 4 个小节展开。）
 
 ---
 
 不幸的是，我们注意到 Mimir ingester 此前使用的一致性哈希算法会导致时序数据在 ingester 之间分布不均，负载分布差异最高达到 25%。结果是某些 ingester 被压垮，而另一些则利用不足。为解决这个问题，我们想出了一个新算法，称为 *spread-minimizing token generation strategy*（最小化离散度的 token 生成策略），它让我们一边享受一致性哈希的好处，一边获得几乎完美的负载分布。
 
-均匀的负载均衡能优化网络性能并降低延迟，因为请求被平均分配到各个 ingester。这带来更好的计算资源利用率，进而带来更一致的性能。本文介绍我们的新算法，并展示它如何把 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=blog&plcmt=body-txt)（由 Mimir 驱动）某些生产集群中的 ingester 负载均衡改进到如今几乎完美的程度。
+均匀的负载均衡能优化网络性能并降低延迟，因为请求被平均分配到各个 ingester。这带来更好的计算资源利用率，进而带来更一致的性能。本文介绍我们的新算法，并展示它如何把 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt)（由 Mimir 驱动）某些生产集群中的 ingester 负载均衡改进到如今几乎完美的程度。
 
 ## 背景：问题与解法
 
-Mimir 的 ingester 注册在一个[哈希环（hash ring）](/docs/mimir/latest/references/architecture/hash-ring/?pg=blog&plcmt=body-txt)中，这是一个用于分片与复制的分布式[一致性哈希方案](https://en.wikipedia.org/wiki/Consistent_hashing)。每个 ingester 被分配一定数量的环 token，这些 token 决定该 ingester 拥有环上的哪一部分。Mimir 用哈希环来决定一条时序数据被写到哪个 ingester，或者一条内存中的时序数据从哪个 ingester 读取。理想情况下，内存中的时序数据应当均匀分布在 ingester 之间。
+Mimir 的 ingester 注册在一个[哈希环（hash ring）](https://grafana.com/docs/mimir/latest/references/architecture/hash-ring/?pg=blog&plcmt=body-txt)中，这是一个用于分片与复制的分布式[一致性哈希方案](https://en.wikipedia.org/wiki/Consistent_hashing)。每个 ingester 被分配一定数量的环 token，这些 token 决定该 ingester 拥有环上的哪一部分。Mimir 用哈希环来决定一条时序数据被写到哪个 ingester，或者一条内存中的时序数据从哪个 ingester 读取。理想情况下，内存中的时序数据应当均匀分布在 ingester 之间。
 
 均匀负载有多个好处：
 
@@ -36,7 +36,7 @@ Mimir 的 ingester 注册在一个[哈希环（hash ring）](/docs/mimir/latest/
 - 它带来更多可预测性，因为有机会收紧告警的容忍度。
 - 它带来一些成本节省，因为 CPU 与内存资源按平均值申请，而不是按最差 pod 的资源利用率申请。
 
-不幸的是，Grafana Cloud Metrics 生产集群中的 ingester 过去一直受内存时序数据分布不均之苦。这个问题在**有**和**没有**[shuffle sharding](/docs/mimir/latest/configure/configure-shuffle-sharding/?pg=blog&plcmt=body-txt)的集群中同时存在。由于前者配置更复杂、导致负载分布不均的可能原因也更多，我们先从前一类入手。
+不幸的是，Grafana Cloud Metrics 生产集群中的 ingester 过去一直受内存时序数据分布不均之苦。这个问题在**有**和**没有**[shuffle sharding](https://grafana.com/docs/mimir/latest/configure/configure-shuffle-sharding/?pg=blog&plcmt=body-txt)的集群中同时存在。由于前者配置更复杂、导致负载分布不均的可能原因也更多，我们先从前一类入手。
 
 经过更深入的分析，我们注意到「ingester 拥有的哈希环份额」与「该 ingester 中存储的内存时序数量」之间有很强的相关性。因此，我们通过选择环 token 的方式 —— 让所有 ingester 拥有大致相等的哈希环份额 —— 成功修复了没有 shuffle sharding 的集群中的 ingester 负载均衡。如前所述，我们的技术称为 *spread-minimizing token generation strategy*，它带来几乎完美的负载均衡。我们已把这一方案应用到所有没有 shuffle sharding 的 Grafana Cloud Metrics 生产集群。
 
@@ -121,14 +121,14 @@ $$1 - \frac{\min(354, 330, 340)}{\max(354, 330, 340)} = 1 - \frac{330}{354} \app
 
 上一节解释了 Mimir spread-minimizing token 生成策略的主要思路，但省略了一些更复杂的实现细节。下面强调完整实现中的几个重要特征。
 
-- 该策略*要求*启用 zone-awareness：虽然我们演示的是策略的简化版本，但必须说明它要求启用 [zone-awareness](/docs/mimir/latest/configure/configure-zone-aware-replication/?pg=blog&plcmt=body-txt)，而所有已应用该策略的生产集群实际都满足这一要求。
+- 该策略*要求*启用 zone-awareness：虽然我们演示的是策略的简化版本，但必须说明它要求启用 [zone-awareness](https://grafana.com/docs/mimir/latest/configure/configure-zone-aware-replication/?pg=blog&plcmt=body-txt)，而所有已应用该策略的生产集群实际都满足这一要求。
 - tokensPerIngester 固定为 512，与 Mimir 随机 token 生成策略使用的每 ingester token 数一致。
 - 分配给第一个 ingester 的新 token 为：$n \times \frac{2^{32}}{\text{tokensPerIngester}} + \text{zoneID}$，其中 n 的范围是从 0（含）到 tokensPerIngester（不含），zoneID 是复制区的数字 ID。
 - [实现](https://github.com/grafana/dskit/blob/01409e6c9d6a722cec927f28f5b7d2f025516280/ring/spread_minimizing_token_generator.go)位于 [dskit](https://github.com/grafana/dskit) 中 —— 这是我们用于构建分布式系统的开源 Golang 库，以 Apache 2.0 许可发布。
 
 ### 如何为自建集群启用 spread-minimizing token
 
-如前所述，如果你使用 Grafana Cloud Metrics，无需做任何改动。但如果你使用自建版本的 Mimir，你的 Mimir ingester 也可以配置为使用 spread-minimizing token 生成策略。请按[这份指南](/docs/mimir/next/configure/configure-spread-minimizing-tokens/?pg=blog&plcmt=body-txt)了解更多。
+如前所述，如果你使用 Grafana Cloud Metrics，无需做任何改动。但如果你使用自建版本的 Mimir，你的 Mimir ingester 也可以配置为使用 spread-minimizing token 生成策略。请按[这份指南](https://grafana.com/docs/mimir/next/configure/configure-spread-minimizing-tokens/?pg=blog&plcmt=body-txt)了解更多。
 
 ## 负载均衡的大幅改善，以及下一步
 
@@ -181,7 +181,7 @@ spread-minimizing token 生成策略已应用到所有没有 shuffle sharding �
 
 > 💡 **译注**：几个容易混淆的点。第一，**token** 在这里不是认证用的 token，而是哈希环上的位置标记（32 位无符号整数），一个 ingester 拥有多个 token 就等于拥有了环上若干段区间。第二，**coverage** 是「一段环区间的长度」，**token ownership** 是这个 ingester 所有区间长度之和 —— 前者是单点，后者是总量。第三，文中反复强调的**一致性性质**（增删一个 ingester 只影响 1/N 的数据）是consistent hashing 的核心价值，新策略在设计时必须不破坏它，这也是为什么它要求「后进先出」的缩容顺序 —— 否则「割肉」割出去的那块可能无法还回来。第四，spread 公式是 $1 - \min/\max$，所以 4.6% 表示最穷的 ingester 拥有最富的 95.4%，数值越小越均匀。最后注意：这里的收益是**副本数**层面的（少 5%-10% 的 ingester 副本），不是单纯的「监控更好看」。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

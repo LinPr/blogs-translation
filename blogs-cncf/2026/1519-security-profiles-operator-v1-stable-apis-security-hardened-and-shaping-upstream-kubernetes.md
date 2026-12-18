@@ -28,8 +28,7 @@ Linux 提供了强大的内核级安全机制——[seccomp](https://man7.org/li
 
 先把它的职责链路摆出来，后面几节讲的所有加固都发生在其中某一段上：
 
-{{< figure src="/images/posts/cncf/1519-security-profiles-operator-v1-stable-apis-security-hardened-and-shaping-upstream-kubernetes/01-profile-to-lsm.svg"
-    caption="SPO 的核心职责：把租户声明的 profile 经准入校验后落成节点上的文件，再由 kubelet 交给内核 LSM 强制。v1 的多数安全硬化都发生在这条从 CR 跨到内核的路径上。" >}}
+![SPO 的核心职责：把租户声明的 profile 经准入校验后落成节点上的文件，再由 kubelet 交给内核 LSM 强制。v1 的多数安全硬化都发生在这条从 CR 跨到内核的路径上。](/images/posts/cncf/1519-security-profiles-operator-v1-stable-apis-security-hardened-and-shaping-upstream-kubernetes/01-profile-to-lsm.svg)
 
 ## 六年的 API 演进
 
@@ -80,8 +79,7 @@ SPO 于 2020 年 4 月起步，当时只是一个仅支持 seccomp 的 operator�
 
 下图是这条迁移路径——注意 etcd 里只有 v1，旧版本只存在于 API 边界：
 
-{{< figure src="/images/posts/cncf/1519-security-profiles-operator-v1-stable-apis-security-hardened-and-shaping-upstream-kubernetes/02-conversion-webhook.svg"
-    caption="零停机迁移：所有旧 apiVersion 的请求在 conversion webhook 处被翻译成 v1 后写入 etcd，读取时再按请求的版本翻回旧枚举，因此升级不需要改动任何既有 manifest。" >}}
+![零停机迁移：所有旧 apiVersion 的请求在 conversion webhook 处被翻译成 v1 后写入 etcd，读取时再按请求的版本翻回旧枚举，因此升级不需要改动任何既有 manifest。](/images/posts/cncf/1519-security-profiles-operator-v1-stable-apis-security-hardened-and-shaping-upstream-kubernetes/02-conversion-webhook.svg)
 
 一个 `ProfileRecording` 在升级前后的样子：
 

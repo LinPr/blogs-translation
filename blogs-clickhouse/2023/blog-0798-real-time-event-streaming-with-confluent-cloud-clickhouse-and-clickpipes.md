@@ -67,7 +67,7 @@
 
 有了 ClickPipes，我们可以把这套架构再简化一步。不必部署 Kafka Connector 把数据发到 ClickHouse Cloud，我们只要从 Kafka topic 里拉数据即可。如下图所示：
 
-{{< figure src="/images/posts/clickhouse/blog-0798-real-time-event-streaming-with-confluent-cloud-clickhouse-and-clickpipes/01-compare.svg" caption="两种把 Kafka 数据送进 ClickHouse 的方式：上一版要在 ClickHouse 侧部署 sink 连接器，ClickPipes 则由 ClickHouse Cloud 自己从 topic 拉取。" >}}
+![两种把 Kafka 数据送进 ClickHouse 的方式：上一版要在 ClickHouse 侧部署 sink 连接器，ClickPipes 则由 ClickHouse Cloud 自己从 topic 拉取。](/images/posts/clickhouse/blog-0798-real-time-event-streaming-with-confluent-cloud-clickhouse-and-clickpipes/01-compare.svg)
 
 ## 认识 ClickPipes
 

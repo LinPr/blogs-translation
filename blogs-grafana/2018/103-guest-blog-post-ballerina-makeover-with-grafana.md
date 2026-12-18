@@ -26,7 +26,7 @@
 
 Ballerina **在设计上就是可观测的**——这一特性被烤进了语言运行时本身。其目的是让用户能随时理解自己部署的状态，从而预测系统行为，并在必要时准备纠正措施。监控系统指标是其中最重要的一个方面，而如果只有数据、却没有合适的可视化方式，那这些数据几乎毫无用处。这就是 Ballerina 选择 Grafana 来承担这项工作的原因——它是分析可视化领域的开源行业领导者。
 
-Grafana 是一个功能丰富的时间序列数据可视化与 dashboard 工具，可以可视化来自 40 多个不同数据源的数据，并且通过它的插件架构还能扩展到更多数据源。Ballerina 用 [Prometheus](http://prometheus.io) 收集指标，我们可以对它发起查询来做更多时间序列运算与数据变换。而 Grafana 默认就把 [Prometheus](/oss/prometheus/?pg=guest-blog-post-ballerina-makeover-with-grafana&plcmt=in-text) 作为数据源支持。下面我会一步步演示如何监控并可视化一个 Ballerina 服务。
+Grafana 是一个功能丰富的时间序列数据可视化与 dashboard 工具，可以可视化来自 40 多个不同数据源的数据，并且通过它的插件架构还能扩展到更多数据源。Ballerina 用 [Prometheus](http://prometheus.io) 收集指标，我们可以对它发起查询来做更多时间序列运算与数据变换。而 Grafana 默认就把 [Prometheus](https://grafana.com/oss/prometheus/?pg=guest-blog-post-ballerina-makeover-with-grafana&plcmt=in-text) 作为数据源支持。下面我会一步步演示如何监控并可视化一个 Ballerina 服务。
 
 #### 实现 Ballerina 服务
 
@@ -108,11 +108,11 @@ $ docker run -d --name=grafana -p 3000:3000 grafana/grafana
 
 Prometheus 数据源的设置
 
-数据源保存后，已经准备好的 Ballerina dashboard 可以在 [https://grafana.com/dashboards/5841](/dashboards/5841?pg=guest-blog-post-ballerina-makeover-with-grafana&plcmt=in-text) 找到。要把它加到 Grafana 里，点击 [+] -> Import -> 输入 5841 -> Load。dashboard 添加完成后，你立刻就能看到由它可视化出来的指标。
+数据源保存后，已经准备好的 Ballerina dashboard 可以在 [https://grafana.com/dashboards/5841](https://grafana.com/dashboards/5841?pg=guest-blog-post-ballerina-makeover-with-grafana&plcmt=in-text) 找到。要把它加到 Grafana 里，点击 [+] -> Import -> 输入 5841 -> Load。dashboard 添加完成后，你立刻就能看到由它可视化出来的指标。
 
 下图示意这条链路上「谁向谁要数据」：
 
-{{< figure src="/images/posts/grafana/103-guest-blog-post-ballerina-makeover-with-grafana/01-flow.svg" caption="三段式拉取模型：Ballerina 只负责暴露 metrics 端点，Prometheus 按 15s 间隔主动拉，Grafana 从不直接接触 Ballerina——所以 Prometheus 挂掉不会影响业务，只会让图变空。" >}}
+![三段式拉取模型：Ballerina 只负责暴露 metrics 端点，Prometheus 按 15s 间隔主动拉，Grafana 从不直接接触 Ballerina——所以 Prometheus 挂掉不会影响业务，只会让图变空。](/images/posts/grafana/103-guest-blog-post-ballerina-makeover-with-grafana/01-flow.svg)
 
 #### 默认 dashboard 里的可视化
 

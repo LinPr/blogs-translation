@@ -42,7 +42,7 @@
 
 每当数据被编辑，我们还会记录前一次的哈希，这样就能（在某种程度上）沿编辑历史来回跳转。
 
-{{< figure src="/images/posts/clickhouse/blog-0132-building-a-paste-service-with-clickhouse/01-flow.svg" caption="一次按键的完整写入链路：前端算完两个哈希就把 hex 字符串直接 INSERT 进 ClickHouse，EPHEMERAL 列在服务端把 hex 还原成 UInt128，最终按 (fingerprint, hash) 排序落盘——整条链路上没有应用层后端。" >}}
+![一次按键的完整写入链路：前端算完两个哈希就把 hex 字符串直接 INSERT 进 ClickHouse，EPHEMERAL 列在服务端把 hex 还原成 UInt128，最终按 (fingerprint, hash) 排序落盘——整条链路上没有应用层后端。](/images/posts/clickhouse/blog-0132-building-a-paste-service-with-clickhouse/01-flow.svg)
 
 ## 服务器搭建
 

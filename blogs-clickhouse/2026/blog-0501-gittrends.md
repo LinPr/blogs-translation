@@ -72,7 +72,7 @@ GitHub 事件数据集——接近 100 亿行 issue、pull request 和评论—�
 
 > 💡 **译注**：为什么「全文检索 + 聚合在同一引擎」比「检索很快」更重要？因为趋势分析的本质是**先筛后聚合**：在百亿行里筛出提到某个词的几十万行，然后按天 `GROUP BY`。如果索引在 Elasticsearch、聚合在 ClickHouse，那么每一步筛选都要把命中的行 ID 或整行搬到另一个系统——几十万行的搬运延迟足以把「瞬时」变成「几秒」，而且两次查询之间数据还可能变。放在同一个引擎里，索引直接产出「读哪些 granule」的决策，聚合在同一趟流水线里完成，中间结果永远不出内存。这才是 GitTrends 敢把三条查询并排对比的前提。
 
-{{< figure src="/images/posts/clickhouse/blog-0501-gittrends/01-flow.svg" caption="GitTrends 的查询链路：事件原样写入 MergeTree，倒排索引直接建在 body 文本列上，搜索与聚合同引擎单趟完成——所以没有跨系统 join 和预计算这道中间层。" >}}
+![GitTrends 的查询链路：事件原样写入 MergeTree，倒排索引直接建在 body 文本列上，搜索与聚合同引擎单趟完成——所以没有跨系统 join 和预计算这道中间层。](/images/posts/clickhouse/blog-0501-gittrends/01-flow.svg)
 
 ## 看看内部实现
 

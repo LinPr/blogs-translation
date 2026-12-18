@@ -30,15 +30,15 @@ Kubernetes 的血统直接来自 Borg。Google 内部许多做 Kubernetes 的开
 
 为让你有个直观感受，以下是四个源自 Borg 经验的 Kubernetes 特性：
 
-1. [Pod](/docs/concepts/workloads/pods/)。Pod 是 Kubernetes 中的调度单位。它是一个资源信封，一个或多个容器在其中运行。属于同一个 Pod 的容器保证会被一起调度到同一台机器上，并可以通过本地卷共享状态。
+1. [Pod](https://kubernetes.io/docs/concepts/workloads/pods/)。Pod 是 Kubernetes 中的调度单位。它是一个资源信封，一个或多个容器在其中运行。属于同一个 Pod 的容器保证会被一起调度到同一台机器上，并可以通过本地卷共享状态。
 
 Borg 有一个类似的抽象，称为 alloc（"resource allocation" 的缩写）。Borg 中 alloc 的常见用法包括：把产生日志的 Web 服务器与一个轻量日志收集进程放在一起，后者把日志发往集群文件系统（类似 fluentd 或 logstash）；把一个 Web 服务器与一个进程放在一起，该进程从集群文件系统读取数据、准备并暂存到磁盘目录，供 Web 服务器提供内容（类似内容管理系统）；以及把用户定义的处理函数与一个存储分片放在一起。Pod 不仅支持这些用例，还提供了类似在单台 VM 中运行多个进程的环境——Kubernetes 用户可以在一个 Pod 内部署多个同机协作的进程，同时不必放弃“一个容器一个应用”这种简单部署模型。
 
-2. [Service](/docs/concepts/services-networking/service/)。虽然 Borg 的主要角色是管理任务与机器的生命周期，但运行在 Borg 之上的应用还受益于许多其他集群服务，包括命名与负载均衡。Kubernetes 通过 service 抽象支持命名与负载均衡：一个 service 有名字，并映射到由标签选择器（见下一节）定义的动态 Pod 集合。集群中任何容器都可以用 service 名字连接该 service。底层上，Kubernetes 在匹配标签选择器的 Pod 之间自动对连接做负载均衡，并在 Pod 因故障被重新调度时持续跟踪它们实际运行的位置。
+2. [Service](https://kubernetes.io/docs/concepts/services-networking/service/)。虽然 Borg 的主要角色是管理任务与机器的生命周期，但运行在 Borg 之上的应用还受益于许多其他集群服务，包括命名与负载均衡。Kubernetes 通过 service 抽象支持命名与负载均衡：一个 service 有名字，并映射到由标签选择器（见下一节）定义的动态 Pod 集合。集群中任何容器都可以用 service 名字连接该 service。底层上，Kubernetes 在匹配标签选择器的 Pod 之间自动对连接做负载均衡，并在 Pod 因故障被重新调度时持续跟踪它们实际运行的位置。
 
-3. [Labels](/docs/concepts/overview/working-with-objects/labels/)。Borg 中的一个容器通常是一个集合里的一个副本，该集合由相同或近乎相同的容器组成，对应某个互联网服务的一个层级（例如 Google Maps 的前端），或者某个批处理作业的 worker（例如一个 MapReduce）。这个集合称为 Job，每个副本称为 Task。Job 是非常有用的抽象，但也有局限。比如，用户常常希望把整个服务（由多个 Job 组成）当作单一实体管理，或者统一管理服务的多个相关实例，例如分离的金丝雀（canary）与稳定发布轨道。在另一极端，用户又经常希望针对并控制 Job 内的任务子集——最常见的例子是滚动更新期间，不同子集需要不同配置。
+3. [Labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)。Borg 中的一个容器通常是一个集合里的一个副本，该集合由相同或近乎相同的容器组成，对应某个互联网服务的一个层级（例如 Google Maps 的前端），或者某个批处理作业的 worker（例如一个 MapReduce）。这个集合称为 Job，每个副本称为 Task。Job 是非常有用的抽象，但也有局限。比如，用户常常希望把整个服务（由多个 Job 组成）当作单一实体管理，或者统一管理服务的多个相关实例，例如分离的金丝雀（canary）与稳定发布轨道。在另一极端，用户又经常希望针对并控制 Job 内的任务子集——最常见的例子是滚动更新期间，不同子集需要不同配置。
 
-Kubernetes 通过用标签组织 Pod 来支持比 Borg 更灵活的集合，标签是任意键值对，用户可以把它们附加到 Pod（实际上可以附加到系统中任何对象）上。用户可以在 Pod 上使用 `job:<jobname>` 标签，创建等价于 Borg Job 的分组；但也可以额外用标签标记服务名、服务实例（production、staging、test），乃至任意 Pod 子集。标签查询（称为"标签选择器"）用于选定某个操作应作用于哪一组 Pod。标签与 [replication controller](/docs/concepts/workloads/controllers/replicationcontroller/) 结合起来，就能支持非常灵活的更新语义，以及跨越 Borg Job 等价范围的操作。
+Kubernetes 通过用标签组织 Pod 来支持比 Borg 更灵活的集合，标签是任意键值对，用户可以把它们附加到 Pod（实际上可以附加到系统中任何对象）上。用户可以在 Pod 上使用 `job:<jobname>` 标签，创建等价于 Borg Job 的分组；但也可以额外用标签标记服务名、服务实例（production、staging、test），乃至任意 Pod 子集。标签查询（称为"标签选择器"）用于选定某个操作应作用于哪一组 Pod。标签与 [replication controller](https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller/) 结合起来，就能支持非常灵活的更新语义，以及跨越 Borg Job 等价范围的操作。
 
 4. IP-per-Pod。在 Borg 中，一台机器上的所有任务都使用该宿主机的 IP 地址，因而共享宿主机的端口空间。这意味着 Borg 可以使用普通网络，但也给基础设施开发者和应用开发者带来不少负担：Borg 必须把端口当作资源来调度；任务必须预先声明需要多少端口，并把实际使用的端口作为启动参数接收；Borglet（节点代理）必须强制端口隔离；命名与 RPC 系统也必须同时处理端口和 IP 地址。
 
@@ -70,8 +70,8 @@ Kubernetes 通过用标签组织 Pod 来支持比 Borg 更灵活的集合，标�
 
 左侧是 Borg 的共享端口空间模型，右侧是 Kubernetes 的每 Pod 一 IP 模型。把端口从“需要调度的稀缺资源”变成“容器内部自由选择”的细节，是 Kubernetes 能直接跑现成开源软件的关键。
 
-- [←上一篇](/blog/2015/04/kubernetes-and-mesosphere-dcos/)
-- [下一篇→](/blog/2015/04/weekly-kubernetes-community-hangout_29/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/kubernetes-and-mesosphere-dcos/)
+- [下一篇→](https://kubernetes.io/blog/2015/04/weekly-kubernetes-community-hangout_29/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

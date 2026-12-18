@@ -30,8 +30,7 @@
 
 下图是请求流的两个方向：
 
-{{< figure src="/images/posts/cncf/1531-network-boundary-for-ai-agents-using-nginx-and-opentelemetry/01-boundary.svg"
-    caption="同一台 NGINX 两侧夹住 agent：入向作为反向代理终结 TLS 并转发请求，出向作为正向代理承载每一个外部调用；iptables 丢弃其余所有 egress，使「没有第二条路」成为架构属性。每个请求在此产生 OTEL span，由 Collector 落到审计日志或送进 Jaeger / Grafana / SIEM。" >}}
+![同一台 NGINX 两侧夹住 agent：入向作为反向代理终结 TLS 并转发请求，出向作为正向代理承载每一个外部调用；iptables 丢弃其余所有 egress，使「没有第二条路」成为架构属性。每个请求在此产生 OTEL span，由 Collector 落到审计日志或送进 Jaeger / Grafana / SIEM。](/images/posts/cncf/1531-network-boundary-for-ai-agents-using-nginx-and-opentelemetry/01-boundary.svg)
 
 因为 NGINX 处在流量的两侧：对入向流量它扮演反向代理角色，终结 TLS，并把请求转发给 agent；对出向流量，同一个实例充当正向代理，agent 的每个请求都必须经过它。我们可以用 `iptables` 规则控制流向，丢弃其余所有出向流量，这样就不存在第二条路径。这让边界成为架构的属性，而不是一个我们指望应用自觉遵守的策略。
 

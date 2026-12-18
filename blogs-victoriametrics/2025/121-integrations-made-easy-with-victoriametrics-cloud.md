@@ -17,13 +17,13 @@
 
 ## 导读
 
-VictoriaMetrics Cloud 持续演进，致力于成为可观测性领域中最高效、最可扩展也最开放的平台。在上一篇 [Q1 更新博文](/blog/q1-2025-whats-new-victoriametrics-cloud/)中，我们分享了无缝的 OpenTelemetry 集成、新的 Organizations 支持，以及 Explore UI 与 API 的改进。（全文分 5 个小节展开。）
+VictoriaMetrics Cloud 持续演进，致力于成为可观测性领域中最高效、最可扩展也最开放的平台。在上一篇 [Q1 更新博文](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/)中，我们分享了无缝的 OpenTelemetry 集成、新的 Organizations 支持，以及 Explore UI 与 API 的改进。（全文分 5 个小节展开。）
 
 ---
 
 这一次，我们想花点时间展示我们是如何认真对待 **interoperability**（互操作性）这条路的。
 
-![](/blog/integrations-made-easy-with-victoriametrics-cloud/integrations.webp)VictoriaMetrics Cloud 中的集成
+![](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/integrations.webp)VictoriaMetrics Cloud 中的集成
 
 还没试过 VictoriaMetrics Cloud？
 
@@ -97,7 +97,7 @@ VictoriaMetrics Cloud 支持覆盖**整个可观测性生命周期**的集成：
 - 预置的 **dashboard 与告警规则**，帮助你快速进入可观测性状态。
 - 只需 `<DEPLOYMENT_ENDPOINT_URL>` 和 `<YOUR_ACCESS_TOKEN>` 即可轻松完成设置。
 
-![](/blog/integrations-made-easy-with-victoriametrics-cloud/Kubernetes.svg)用 VictoriaMetrics Cloud 集成 Kubernetes
+![](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/Kubernetes.svg)用 VictoriaMetrics Cloud 集成 Kubernetes
 
 ### 观测只需三步：
 
@@ -134,11 +134,11 @@ helm upgrade --install vm-stack victoria-metrics/victoria-metrics-k8s-stack \
 
 ## 多种方式适配你的需求
 
-但这并不是写入 Kubernetes metrics 的唯一方式！正如我们在 [Q1 博文](/blog/q1-2025-whats-new-victoriametrics-cloud/)中强调的，VictoriaMetrics 完全把 **OpenTelemetry** 当作我们可观测性栈中的一等公民。
+但这并不是写入 Kubernetes metrics 的唯一方式！正如我们在 [Q1 博文](https://victoriametrics.com/blog/q1-2025-whats-new-victoriametrics-cloud/)中强调的，VictoriaMetrics 完全把 **OpenTelemetry** 当作我们可观测性栈中的一等公民。
 
 你也可以用 OpenTelemetry 来监控 Kubernetes 集群，通过 Helm chart 或 OpenTelemetry Operator 均可。探索我们的 [OpenTelemetry 集成文档](https://docs.victoriametrics.com/victoriametrics-cloud/integrations/opentelemetry/)，或直接在 [Cloud Console 中试用引导式设置](https://console.victoriametrics.cloud/integrations/opentelemetry)。
 
-![](/blog/integrations-made-easy-with-victoriametrics-cloud/OpenTelemetryHelm.svg)使用 OpenTelemetry 经 VictoriaMetrics Cloud 集成 Kubernetes
+![](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/OpenTelemetryHelm.svg)使用 OpenTelemetry 经 VictoriaMetrics Cloud 集成 Kubernetes
 
 最后再提醒一次（说好的！）：与 VictoriaMetrics Cloud 的每一次集成，你都只需要一个 URL 和一个 [Access Token](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/access-tokens/)来连接你的数据源或可视化工具——无需猜测！
 

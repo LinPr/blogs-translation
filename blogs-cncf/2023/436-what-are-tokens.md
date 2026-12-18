@@ -66,8 +66,7 @@ token limit 指的是「prompt 部分 + completion 部分」合计能使用的�
 
 下面这张图是上述两条路线合在一起的决策与数据流：
 
-{{< figure src="/images/posts/cncf/436-what-are-tokens/01-token-limit-strategies.svg"
-    caption="超长文本的两条出路：左侧「切块→逐块摘要→汇总」，右侧「切块→embedding→向量库→检索 top N→拼进 prompt」，后者保留了原文并可反复查询。" >}}
+![超长文本的两条出路：左侧「切块→逐块摘要→汇总」，右侧「切块→embedding→向量库→检索 top N→拼进 prompt」，后者保留了原文并可反复查询。](/images/posts/cncf/436-what-are-tokens/01-token-limit-strategies.svg)
 
 我们是在构建 PromptOps 的过程中学到这些技巧的。PromptOps 是一个 Slackbot，能帮你处理各种 DevOps 需求。DevOps 里一个长期存在的问题是：怎么保证 on-call 工程师手里有解决问题所需的全部上下文——这正是知识库的典型用武之地。
 

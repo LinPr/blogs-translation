@@ -45,8 +45,7 @@ Linkerd 2.13 的动态请求路由用 HTTPRoute CRD 把这两个世界合到一�
 
 下图对比了 2.13 前后路由能力的变化：
 
-{{< figure src="/images/posts/cncf/446-dynamic-request-routing-and-circuit-breaking/02-routing-evolution.svg"
-    caption="2.12 能按 header 匹配但不能再叠加权重；2.13 在同一个 HTTPRoute 里同时支持属性匹配与加权，熔断也是从这一版开始才有的。" >}}
+![2.12 能按 header 匹配但不能再叠加权重；2.13 在同一个 HTTPRoute 里同时支持属性匹配与加权，熔断也是从这一版开始才有的。](/images/posts/cncf/446-dynamic-request-routing-and-circuit-breaking/02-routing-evolution.svg)
 
 ### 侧栏：动态请求路由与 Gateway API
 
@@ -133,8 +132,7 @@ spec:
 
 下图是这四个步骤对应的状态流转：
 
-{{< figure src="/images/posts/cncf/446-dynamic-request-routing-and-circuit-breaking/01-breaker-states.svg"
-    caption="熔断器在 closed / open 之间切换：连续失败到阈值就打开并暂停转发，之后按退避间隔发探测请求，成功则重新闭合。" >}}
+![熔断器在 closed / open 之间切换：连续失败到阈值就打开并暂停转发，之后按退避间隔发探测请求，成功则重新闭合。](/images/posts/cncf/446-dynamic-request-routing-and-circuit-breaking/01-breaker-states.svg)
 
 在 Linkerd 2.13 中，熔断能力还有点受限：
 

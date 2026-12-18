@@ -38,7 +38,7 @@
 
 下图示意两种内存布局的差别：
 
-{{< figure src="/images/posts/cncf/080-communitybridge-series-my-communitybridge-mentorship-with-tikv-project/01-compare.svg" caption="左侧是 TiKV 原本的 Rust Vec 行式存储，右侧是 chunk 格式的列式紧凑存储；差异集中在 null 的表示方式与同类型数据的相邻性上，这正是 cache 命中率的分水岭。" >}}
+![左侧是 TiKV 原本的 Rust Vec 行式存储，右侧是 chunk 格式的列式紧凑存储；差异集中在 null 的表示方式与同类型数据的相邻性上，这正是 cache 命中率的分水岭。](/images/posts/cncf/080-communitybridge-series-my-communitybridge-mentorship-with-tikv-project/01-compare.svg)
 
 一眼看上去，用一个新的数据结构替换 Rust vector 似乎是琐事，但实现起来绝不容易。与导师讨论一周后，我们拿出了一个三步迁移方案。
 

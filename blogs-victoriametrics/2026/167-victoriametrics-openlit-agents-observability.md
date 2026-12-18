@@ -35,7 +35,7 @@
 如果你喜欢边做边学，可以看 [VictoriaMetrics/ai-observability](https://github.com/VictoriaMetrics/ai-observability)
 演示项目，其中包含用于监控 LLM 应用的 docker-compose manifest、告警规则与 Grafana dashboard。
 
-本文是 [GPU 可观测性](/blog/victoriametrics-openlit-gpu-observability/) 的姊妹篇，后者讲的是
+本文是 [GPU 可观测性](https://victoriametrics.com/blog/victoriametrics-openlit-gpu-observability/) 的姊妹篇，后者讲的是
 用 VictoriaMetrics observability stack 与 OpenLIT exporter 监控 GPU。
 
 > 💡 **译注**：`OTel GenAI semantic conventions`（`gen_ai.*`）是 OpenTelemetry 为生成式 AI 场景定义的属性命名规范。它的作用不是「收集数据」，而是**统一 schema**——让 OpenAI、Anthropic、vLLM、LangGraph 这些完全不同的调用栈，产出的 span 具有相同的属性名（`gen_ai.operation.name`、`gen_ai.usage.input_tokens` 等）。没有它，你无法写出跨 provider 的通用查询；有了它，`sum by (gen_ai_request_model)` 这类聚合才有意义。
@@ -52,7 +52,7 @@
   一个 trip-planner demo，单个 agent，没有告警。
 
 与我们将要构建的方案最接近的，是 VictoriaMetrics 团队自己的文章——
-[用 OpenTelemetry 与 VictoriaMetrics Stack 做 AI Agents 可观测性](/blog/ai-agents-observability/)。
+[用 OpenTelemetry 与 VictoriaMetrics Stack 做 AI Agents 可观测性](https://victoriametrics.com/blog/ai-agents-observability/)。
 它展示了如何用 OpenLIT、OpenLLMetry 与 OpenInference 为应用插桩，并涵盖一个基于 OpenAI 的示例应用。
 
 而多数文章都没有涉及：

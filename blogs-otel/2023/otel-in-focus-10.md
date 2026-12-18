@@ -28,7 +28,7 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范与语义约定](/docs/specs/otel/)
+##### [规范与语义约定](https://opentelemetry.io/docs/specs/otel/)
 
 OpenTelemetry Specification 发布了 1.26.0 版本。本次发布包含若干小改动，并新增了一个章节，解释 OpenTelemetry 如何处理组件的升级与版本管理。完整详情请查看 [v1.25.0 与 v1.26.0 之间的变更](https://github.com/open-telemetry/opentelemetry-specification/compare/v1.25.0...v1.26.0)。
 
@@ -51,7 +51,7 @@ HTTP 指标的重要变更包括：将 `http.server.request.size` 指标重命�
 
 完整发布说明请见 [此链接](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.22.0)。在升级 OpenTelemetry SDK 时，请注意这些变化。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 和往常一样，10 月 Collector 有两个版本发布。发布说明可在 [此处](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.88.0) 查看。
 
@@ -75,17 +75,17 @@ Operator 也多次更新，亮点包括：
 
 更多详情请见 [发布说明](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.88.0)。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [版本 1.31.0](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.31.0) 包含多项小改动。值得注意的是，语义约定包有一个破坏性变更：已发布一个与语义约定版本对齐的新模块。
 
 [JavaInstrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.31.0) 新增了对 Apache Pekko 的插桩，以及大量增强与 bug 修复。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [版本 1.17.1](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.17.1) 修复了 tracing 和 metrics 中的若干 bug。实验版本包含若干 bug 修复与对 logging exporter 的增强、直接 Jaeger 导出的弃用等。
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [版本 1.7.0-alpha](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.7.0-alpha.1) 包含多项 bug 修复与更新，其中包括一些破坏性变更。
 

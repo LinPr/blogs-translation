@@ -42,8 +42,7 @@ Terraform state 是 Terraform 架构中的关键组件。它是一个 JSON 文�
 
 下图对比了两种组织方式的差异：
 
-{{< figure src="/images/posts/cncf/642-why-you-should-break-down-your-terraform-into-stacks/01-large-state-vs-stacks.svg"
-    caption="大 state 与 stack 化拆分：前者一次 plan/apply 覆盖全部资源、权限只能给到很宽；后者按边界切成多个小 state，每次变更只触及其中一个。" >}}
+![大 state 与 stack 化拆分：前者一次 plan/apply 覆盖全部资源、权限只能给到很宽；后者按边界切成多个小 state，每次变更只触及其中一个。](/images/posts/cncf/642-why-you-should-break-down-your-terraform-into-stacks/01-large-state-vs-stacks.svg)
 
 ## 大 state 项目的缺点
 

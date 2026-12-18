@@ -47,7 +47,7 @@ ClickHouse 以查询快、压缩率高、规模化实时性能著称。
 
 > 端到端算下来，ClickHouse 现在在 TPC-H SF100 上比 22.4 时快 **26 倍**。
 
-这篇文章讲我们是怎么走到的。[配套文章](/blog/tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift)讲了它解锁了什么：**ClickHouse Cloud 现在跑 TPC-H 不到一分钱**，并在 SF100 上与 Snowflake、Databricks、BigQuery 和 Redshift 正面竞争。
+这篇文章讲我们是怎么走到的。[配套文章](https://clickhouse.com/blog/tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift)讲了它解锁了什么：**ClickHouse Cloud 现在跑 TPC-H 不到一分钱**，并在 SF100 上与 Snowflake、Databricks、BigQuery 和 Redshift 正面竞争。
 
 ## 第一年：打地基
 
@@ -70,7 +70,7 @@ ClickHouse 以查询快、压缩率高、规模化实时性能著称。
 
 ## 第二年：让 JOIN 在默认设置下就有竞争力
 
-今年在 Open House，Robert [又回来了](/uploads/image_cc8a4cd7f3.png)，带来 JOIN 性能故事的第二篇章。
+今年在 Open House，Robert [又回来了](https://clickhouse.com/uploads/image_cc8a4cd7f3.png)，带来 JOIN 性能故事的第二篇章。
 
 第一年打地基，第二年让 JOIN 在默认设置下具备竞争力。
 
@@ -258,7 +258,7 @@ Peak memory usage: 5.22 GiB.
 
 并行哈希 join 的结构保持不变，但许多探测侧的行在昂贵的查找之前就被移除了。
 
-{{< figure src="/images/posts/clickhouse/blog-0262-clickhouse-fast-joins/01-flow.svg" caption="运行时过滤器的两阶段结构：构建侧用过滤后的 customer 行同时产出哈希表与一个更小的过滤器，探测侧先用这个过滤器裁剪 orders 行，再进入哈希表查找——省下的是那些注定匹配不上的行所消耗的 CPU 与内存带宽。" >}}
+![运行时过滤器的两阶段结构：构建侧用过滤后的 customer 行同时产出哈希表与一个更小的过滤器，探测侧先用这个过滤器裁剪 orders 行，再进入哈希表查找——省下的是那些注定匹配不上的行所消耗的 CPU 与内存带宽。](/images/posts/clickhouse/blog-0262-clickhouse-fast-joins/01-flow.svg)
 
 这让并行哈希 join 的结构不变，却移除了那些永远无法匹配的探测侧行。在选择性强的 join 上，这能显著降低 CPU 开销与内存带宽。
 
@@ -505,7 +505,7 @@ Peak memory usage: 3.94 GiB.
 
 合起来，这些改动把 JOIN 从「ClickHouse 能做的事」变成了 ClickHouse 能**有竞争力地、自动地、在默认设置下**做的事。
 
-这正是[配套基准](/blog/tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift)得以成立的原因：ClickHouse Cloud 现在能又快又省钱地跑完整的 JOIN 密集 TPC-H 负载，与 Snowflake、Databricks、BigQuery 和 Redshift 正面竞争，**花费不到一分钱**。
+这正是[配套基准](https://clickhouse.com/blog/tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift)得以成立的原因：ClickHouse Cloud 现在能又快又省钱地跑完整的 JOIN 密集 TPC-H 负载，与 Snowflake、Databricks、BigQuery 和 Redshift 正面竞争，**花费不到一分钱**。
 
 ![Blog-JOINS-results.005.png](https://clickhouse.com/uploads/Blog_JOINS_results_005_f2a4c0e257.png)
 
@@ -517,7 +517,7 @@ ClickHouse 在 JOIN 上已经走了很远。
 
 这就是本文讲的故事：把 JOIN 做成 ClickHouse 一等强项的头两年。
 
-但我们才刚开始。第三年已经启动，[分布式 JOIN](/blog/multi-stage-distributed-query-execution-clickhouse-cloud)是迈向 TPC-H SF1000 及更大负载的下一步之一。
+但我们才刚开始。第三年已经启动，[分布式 JOIN](https://clickhouse.com/blog/multi-stage-distributed-query-execution-clickhouse-cloud)是迈向 TPC-H SF1000 及更大负载的下一步之一。
 
 一年后我们再汇报。
 

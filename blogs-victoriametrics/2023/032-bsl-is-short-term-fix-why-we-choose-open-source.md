@@ -88,7 +88,7 @@ BSL 确实会在一段时间后转回开源许可，这能有效防止软件变�
 
 我们在代码上使用宽松开源许可的策略，让我们能够最大化客户基础与市场份额。没有任何公司、个人或项目被排除在使用我们代码的范围之外，从而最大化了我们潜在的客户基础。
 
-为了产生足以维持自身的收入，VictoriaMetrics 提供产品的[企业版](/products/enterprise/)与[云方案](/products/cloud/)。我们的工程师是所构建软件的世界级专家，这意味着我们能以其他公司根本无法做到的方式为客户提供价值。
+为了产生足以维持自身的收入，VictoriaMetrics 提供产品的[企业版](https://victoriametrics.com/products/enterprise/)与[云方案](https://victoriametrics.com/products/cloud/)。我们的工程师是所构建软件的世界级专家，这意味着我们能以其他公司根本无法做到的方式为客户提供价值。
 
 其他开源公司选择提供其产品的托管版本，例如 [Gatsby](https://www.gatsbyjs.com/) 与 [Grafana](https://grafana.com/)。还有的对源码做双许可，例如 [Qt](https://www.qt.io/) 采用 GPL 加商业付费许可的方式。在保持产品完全开源的同时建立可持续业务，有[许多很好的方式](https://en.wikipedia.org/wiki/Business_models_for_open-source_software)。
 
@@ -146,7 +146,7 @@ VictoriaMetrics 认为开源许可是让你的产品与业务长期存续的最�
 
 VictoriaMetrics 创立时是、运营时是、并将永远是开源公司。我们完全相信，在开源之上建立可持续业务不仅可能，而且是你为软件能做的最好的事。
 
-你需要高效可靠的开源可观测性工具吗？看看我们的[产品](/products/)。
+你需要高效可靠的开源可观测性工具吗？看看我们的[产品](https://victoriametrics.com/products/)。
 
 你是一名对监控与可观测性感兴趣的软件工程师吗？如果之前还不明显——我们热爱开源并欢迎贡献。看看我们的 GitHub 组织[在这里](https://github.com/victoriametrics)。
 

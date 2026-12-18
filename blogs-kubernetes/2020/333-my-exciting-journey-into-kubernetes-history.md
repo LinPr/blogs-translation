@@ -194,8 +194,7 @@ Kubernetes 中的 issue 和 pull request 在其生命周期里会被打上不同
 
 创建模型时还需要考虑[许多其他](https://github.com/kubernetes-analysis/kubernetes-analysis/blob/f419ff4a3462bafc0cb067aa6973dc7280409699/src/nlp.py#L95-L100)超参数。这里我不会详细讨论它们，但它们也需要结合我们想要的类别数（本例中只有两个）一起优化。
 
-{{< figure src="/images/posts/kubernetes/333-my-exciting-journey-into-kubernetes-history/02-mlp.svg"
-    caption="模型结构：51,772 维的 tf-idf 词袋输入，两层各 64 个 unit 的隐藏层，最后用一个 sigmoid 单元输出「是 kind/bug」的概率。" >}}
+![模型结构：51,772 维的 tf-idf 词袋输入，两层各 64 个 unit 的隐藏层，最后用一个 sigmoid 单元输出「是 kind/bug」的概率。](/images/posts/kubernetes/333-my-exciting-journey-into-kubernetes-history/02-mlp.svg)
 
 ### 训练模型
 
@@ -310,8 +309,7 @@ ERROR | Result is lower than selected threshold 0.6
 
 首先，一个[24 小时周期任务](https://github.com/kubernetes-analysis/kubernetes-analysis/blob/f419ff4a3462bafc0cb067aa6973dc7280409699/ci/config.yaml#L45-L61)确保仓库里的数据至少每天更新一次。然后，如果我们创建了一个 pull request，Prow 会运行整条 Kubeflow pipeline，但不提交也不发布任何变更。如果我们通过 Prow 合并了该 pull request，另一个任务会在 master 上运行，更新数据以及部署。是不是很利落？
 
-{{< figure src="/images/posts/kubernetes/333-my-exciting-journey-into-kubernetes-history/01-pipeline.svg"
-    caption="Kubeflow pipeline 的六个步骤：PR 上只跑前五步做回归验证，只有 master 分支才补跑 commit-changes 与 rollout。" >}}
+![Kubeflow pipeline 的六个步骤：PR 上只跑前五步做回归验证，只有 master 分支才补跑 commit-changes 与 rollout。](/images/posts/kubernetes/333-my-exciting-journey-into-kubernetes-history/01-pipeline.svg)
 
 ## 自动为新 PR 打标签
 

@@ -22,13 +22,13 @@
 
 12 月 8 日，我们把 Grafana EMEA 社区聚在一起，办了又一场充满活力的 meetup。
 
-来自 Grafana Labs 和 k6 团队的专家，以及来自不同组织的可观测性从业者，覆盖了从「左移」可观测性实践，到用 [Grafana](/oss/?pg=blog&plcmt=in-text) 监控你家里的绿植园艺等话题。
+来自 Grafana Labs 和 k6 团队的专家，以及来自不同组织的可观测性从业者，覆盖了从「左移」可观测性实践，到用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 监控你家里的绿植园艺等话题。
 
 如果你错过了这次线上聚会，下面是每场分享的回顾以及场次视频。
 
 ## 播下可观测性的种子
 
-第一位是 Grafana Labs 软件工程师 Giordano Ricci。Gio 说服了我们：监控家里的盆栽并不需要一堆线缆，也不必花很多钱。他反而向社区展示了如何用[免费的 Grafana Cloud](/auth/sign-up/?pg=blog&plcmt=in-text) 套餐，为你的家庭温室搭一套监控系统。
+第一位是 Grafana Labs 软件工程师 Giordano Ricci。Gio 说服了我们：监控家里的盆栽并不需要一堆线缆，也不必花很多钱。他反而向社区展示了如何用[免费的 Grafana Cloud](https://grafana.com/auth/sign-up/?pg=blog&plcmt=in-text) 套餐，为你的家庭温室搭一套监控系统。
 
 虽然 Gio 还有很多可以继续实验的地方——比如针对不同季节微调传感器——但你可以按他给出的分步说明完成 [broadcaster](https://github.com/Elfo404/greenskeeper-broadcaster) 与 [observer](https://github.com/Elfo404/greenskeeper-observer) 的基础搭建。
 
@@ -54,7 +54,7 @@ Grafana Labs 社区总监、Prometheus 团队成员、OpenMetrics 创始人、CN
 
 ## 来参加下一场 EMEA meetup！
 
-我们的下一场 EMEA meetup 计划在 1 月 26 日举行。前往 Grafana Labs 的[活动页面](/about/events/?pg=blog&plcmt=in-text)，了解更多关于我们即将举办的 meetup、网络研讨会、社区会议等信息。
+我们的下一场 EMEA meetup 计划在 1 月 26 日举行。前往 Grafana Labs 的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=in-text)，了解更多关于我们即将举办的 meetup、网络研讨会、社区会议等信息。
 
 有兴趣在我们未来的某场 meetup 上演讲吗？客座演讲者有 8 到 15 分钟的时间做展示，另有 5 分钟用于观众问答。如果你想参加未来的 Grafana meetup，请填写我们的[演讲者申请表](https://grafana-labs.typeform.com/to/VG7Zhmqp)。
 

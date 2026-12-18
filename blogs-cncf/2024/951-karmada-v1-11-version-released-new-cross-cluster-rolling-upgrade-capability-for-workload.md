@@ -92,8 +92,7 @@ spec:
 
 下图把这三个动作按顺序串起来：
 
-{{< figure src="/images/posts/cncf/951-karmada-v1-11-version-released-new-cross-cluster-rolling-upgrade-capability-for-workload/01-rolling-upgrade.svg"
-    caption="跨集群滚动升级的三个动作：先只放行 ClusterC，再放行 ClusterB，最后移除 suspension 让 ClusterA 跟上——每一步都可以停下来观察。" >}}
+![跨集群滚动升级的三个动作：先只放行 ClusterC，再放行 ClusterB，最后移除 suspension 让 ClusterA 跟上——每一步都可以停下来观察。](/images/posts/cncf/951-karmada-v1-11-version-released-new-cross-cluster-rolling-upgrade-capability-for-workload/01-rolling-upgrade.svg)
 
 > 💡 **译注**：为什么这个能力要用「暂停分发」而不是「分批更新」来实现？因为 Karmada 的模型里，成员集群里的工作负载是控制面持续同步的结果，不是一个一次性下发的任务。只要 PropagationPolicy 还允许向某个集群分发，控制面就会在每一轮调谐中把最新版本推过去；反过来，把该集群列入 `dispatchingOnClusters` 的 suspend 列表，就等于切断了这条同步路径，该集群会停在当前版本上继续运行。这种实现的好处是幂等、无需额外的发布状态机；代价是它控制的是「分发」而不是「集群内滚动」，集群内部仍由 Deployment 自己的 rollingUpdate 策略负责。
 

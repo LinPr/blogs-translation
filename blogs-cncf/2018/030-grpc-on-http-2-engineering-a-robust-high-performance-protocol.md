@@ -30,7 +30,7 @@
 
 下图示意这套语义是怎么一层层叠到 HTTP/2 上的：
 
-{{< figure src="/images/posts/cncf/030-grpc-on-http-2-engineering-a-robust-high-performance-protocol/01-layers.svg" caption="越靠上层越贴近用户代码，越靠下层越贴近传输。Channel 是用户眼中的连接，HTTP/2 连接才是真实的 TCP 连接，而 RPC 与消息最终都还原成一条 stream 上的 DATA 帧。" >}}
+![越靠上层越贴近用户代码，越靠下层越贴近传输。Channel 是用户眼中的连接，HTTP/2 连接才是真实的 TCP 连接，而 RPC 与消息最终都还原成一条 stream 上的 DATA 帧。](/images/posts/cncf/030-grpc-on-http-2-engineering-a-robust-high-performance-protocol/01-layers.svg)
 
 来看看 gRPC 语义与 HTTP/2 是如何对应的：
 
@@ -48,7 +48,7 @@ Channel 表示到某个 endpoint 的虚拟连接，而这个 endpoint 在现实�
 
 下图示意这两类组件如何协作撑起一个连接池：
 
-{{< figure src="/images/posts/cncf/030-grpc-on-http-2-engineering-a-robust-high-performance-protocol/02-flow.svg" caption="解析器只负责「名字 → 地址列表」，均衡器只负责「地址 → 连接」，两者之间的接口很窄，所以任何一环都能被替换；连接一旦建立，RPC 就被映射成该连接上的一条 stream。" >}}
+![解析器只负责「名字 → 地址列表」，均衡器只负责「地址 → 连接」，两者之间的接口很窄，所以任何一环都能被替换；连接一旦建立，RPC 就被映射成该连接上的一条 stream。](/images/posts/cncf/030-grpc-on-http-2-engineering-a-robust-high-performance-protocol/02-flow.svg)
 
 **连接管理**
 

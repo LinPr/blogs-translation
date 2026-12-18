@@ -33,7 +33,7 @@
 
 ## 如何用 Grafana OpenTelemetry Starter 对 Spring Boot 3 应用做插桩
 
-体验 OpenTelemetry 与 Grafana 搭配的最简单方式，是注册一个免费的 Grafana Cloud 账号。（如果你还没在用 Grafana Cloud，可以[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+体验 OpenTelemetry 与 Grafana 搭配的最简单方式，是注册一个免费的 Grafana Cloud 账号。（如果你还没在用 Grafana Cloud，可以[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 我们先在 Spring Boot 应用里加入 Grafana OpenTelemetry Starter：
 
@@ -81,8 +81,8 @@ grafana.otlp.cloud.api-key=eyJr...Nn0=
 
 最后，登录你的 Grafana Cloud 账号，把上面文件里的所有示例值替换成真实值。
 
-1. 打开 [grafana.com](/auth/sign-up/create-user?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text) 并登录。
-2. 进入 [Overview](/profile/org?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text) 页面。
+1. 打开 [grafana.com](https://grafana.com/auth/sign-up/create-user?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text) 并登录。
+2. 进入 [Overview](https://grafana.com/profile/org?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text) 页面。
 3. 在 **Grafana** 区域点击 **Details** 按钮。
 4. 把 **Instance ID** 和 **Zone** 复制到文件里对应的字段。
 5. 在左侧点击 **Security**，再点击 **API Keys**。
@@ -152,12 +152,12 @@ metric 数据每分钟才发往 Grafana Cloud 一次，所以看板需要一点�
 
 下一步，你可以阅读……
 
-- **Application Observability**，一个由 OpenTelemetry 驱动的完整可观测性方案，用于对应用与服务做插桩和监控。详见 [Application Observability 文档](/docs/grafana-cloud/monitor-applications/application-observability/?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text)。
-- **高级部署选项**，推荐用于生产场景。详见 [Grafana Agent 的 OpenTelemetry 配置](/docs/agent/latest/flow/tasks/collect-opentelemetry-data/?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text)。
+- **Application Observability**，一个由 OpenTelemetry 驱动的完整可观测性方案，用于对应用与服务做插桩和监控。详见 [Application Observability 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text)。
+- **高级部署选项**，推荐用于生产场景。详见 [Grafana Agent 的 OpenTelemetry 配置](https://grafana.com/docs/agent/latest/flow/tasks/collect-opentelemetry-data/?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text)。
 
 如果遇到问题，或有关于 Grafana OpenTelemetry Starter 的疑问，可以在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=simplify-observability-with-the-grafana-opentelemetry-starter-and-spring-boot-3&plcmt=in-text) 的 #opentelemetry 频道找到我们团队。
 
-*如果你还没用上 Grafana Cloud —— 开始做可观测性最省事的方式 —— 现在就可以[注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及全部 Enterprise 插件。*
+*如果你还没用上 Grafana Cloud —— 开始做可观测性最省事的方式 —— 现在就可以[注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及全部 Enterprise 插件。*
 
 ---
 

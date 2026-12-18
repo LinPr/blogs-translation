@@ -21,9 +21,9 @@ Grafana 的 transformations 到底是什么、能解决什么问题？这篇文�
 
 ---
 
-Transformations（转换）是在 [Grafana v7.0](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 引入的，这里我想提醒一句：你可以用它对数据做不少相当巧妙的处理，而且全在浏览器里完成。转换会在查询结果集被送去可视化**之前**处理它，因此你能把彼此独立的时间序列连接起来、跨查询做数学运算，以及更多。
+Transformations（转换）是在 [Grafana v7.0](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 引入的，这里我想提醒一句：你可以用它对数据做不少相当巧妙的处理，而且全在浏览器里完成。转换会在查询结果集被送去可视化**之前**处理它，因此你能把彼此独立的时间序列连接起来、跨查询做数学运算，以及更多。
 
-{{< figure src="/images/posts/grafana/604-you-should-know-about-transformations-in-grafana/01-transform-pipeline.svg" caption="Transformations 的位置：查询层各自返回结果集，转换层按添加顺序逐级求值，最后交给可视化层渲染——数据不进后端。" >}}
+![Transformations 的位置：查询层各自返回结果集，转换层按添加顺序逐级求值，最后交给可视化层渲染——数据不进后端。](/images/posts/grafana/604-you-should-know-about-transformations-in-grafana/01-transform-pipeline.svg)
 
 我最常用的场景，通常是跨多个数据源做数学运算。
 
@@ -83,11 +83,11 @@ join 之后的数据，列式格式：
 
 ## 最后
 
-收个尾：我想宣布一下，[7.4 里又出了一批新转换](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)，[值得一看](/docs/grafana/latest/whatsnew/whats-new-in-v7-4/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text#new-transformations)。也请务必读一遍 [transformations 的完整文档](/docs/grafana/latest/panels/transformations/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)。希望你能在漂亮的面板里用上几个。
+收个尾：我想宣布一下，[7.4 里又出了一批新转换](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)，[值得一看](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v7-4/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text#new-transformations)。也请务必读一遍 [transformations 的完整文档](https://grafana.com/docs/grafana/latest/panels/transformations/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)。希望你能在漂亮的面板里用上几个。
 
 Ba dum tss.
 
-*上手 Grafana、[Prometheus](/oss/prometheus?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)、[Loki 日志](/oss/loki/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 和 [Tempo 链路追踪](/oss/tempo/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 最省事的方式是 Grafana Cloud，[我们最近还新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
+*上手 Grafana、[Prometheus](https://grafana.com/oss/prometheus?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)、[Loki 日志](https://grafana.com/oss/loki/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 和 [Tempo 链路追踪](https://grafana.com/oss/tempo/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text) 最省事的方式是 Grafana Cloud，[我们最近还新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=you-should-know-about-transformations-in-grafana&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看哪个套餐适合你的场景。*
 
 ---
 

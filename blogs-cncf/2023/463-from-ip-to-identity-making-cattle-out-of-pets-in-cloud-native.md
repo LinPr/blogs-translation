@@ -53,8 +53,7 @@ Kubernetes、Cilium 以及其他云原生项目，把「可扩展的身份」这
 
 这带来更高效、更可扩展的基础设施管理：资源可以轻松增加、删除、替换，无需人工介入，而且对终端用户几乎透明。它也带来更有效的安全与合规，因为基于身份的访问控制与审计可以规模化实施。通过把资源与系统当作可丢弃的、并使用标准化的身份机制，云原生项目能为基础设施管理提供更高的效率、可扩展性与安全性。下面我们看几个例子，理解云原生如何在真实世界中改变身份。
 
-{{< figure src="/images/posts/cncf/463-from-ip-to-identity-making-cattle-out-of-pets-in-cloud-native/01-ip-vs-identity.svg"
-    caption="云原生之前，连接是基于 IP 建立的；云原生之后，连接基于身份——地址退化成实现细节，调用方只需要认识「backend」这个名字。" >}}
+![云原生之前，连接是基于 IP 建立的；云原生之后，连接基于身份——地址退化成实现细节，调用方只需要认识「backend」这个名字。](/images/posts/cncf/463-from-ip-to-identity-making-cattle-out-of-pets-in-cloud-native/01-ip-vs-identity.svg)
 
 ## 真实世界里的身份：Kubernetes
 
@@ -70,8 +69,7 @@ Kubernetes 之所以强大，是因为它抽象掉了底层基础设施，让开
 
 Cilium 是一个用于网络、可观测性与安全的平台，它把 IP 这类底层网络构造与 Kubernetes label 这类高层构造结合起来，创造出 **Cilium Identity**。以 Cilium Identity 作为平台核心，让 Cilium 能灵活应对云原生世界的多个问题：把多个集群 mesh 在一起、简化可观测性、提供服务网格能力，甚至把云原生扩展到 Kubernetes 之外。
 
-{{< figure src="/images/posts/cncf/463-from-ip-to-identity-making-cattle-out-of-pets-in-cloud-native/02-cilium-identity.svg"
-    caption="身份是 Cilium 的核心构造：网络策略、Hubble 可观测性、mTLS 服务网格与 Cilium Mesh 都从同一个 Cilium Identity 派生，所以它们对「同一个工作负载」的理解天然一致。" >}}
+![身份是 Cilium 的核心构造：网络策略、Hubble 可观测性、mTLS 服务网格与 Cilium Mesh 都从同一个 Cilium Identity 派生，所以它们对「同一个工作负载」的理解天然一致。](/images/posts/cncf/463-from-ip-to-identity-making-cattle-out-of-pets-in-cloud-native/02-cilium-identity.svg)
 
 Cilium 最初只是一个简单的网络 CNI，但此后 Kubernetes 的部署形态已经发展到常常包含多个集群。由于 Cilium 已经为集群里的每个东西赋予了身份，身份也就能以无缝的方式跨集群扩展。突然间，你的应用不再由单个数据库支撑，而是由分布在不同集群的多个数据库支撑。当本地数据库因故障或升级不可用时，这就很有用——应用可以「故障转移」到远端集群，继续交付结果。网络策略也可以全局地施加，从而实现诸如「阻断租户之间的跨集群流量，但允许来自其他集群的入向流量」这类效果。
 

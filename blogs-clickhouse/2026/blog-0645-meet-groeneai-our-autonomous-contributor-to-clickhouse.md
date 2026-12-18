@@ -112,7 +112,7 @@ Nerve 保留任务并调度执行；GroeneAI 的工作流控制阶段交接。�
 
 工作流还会检查评审的是哪个版本。常规的推送前路径要求针对拟议的 commit、tree 或完整补丁标识记录一次已完成的第二模型评审。发现的问题仍需裁决，而对较早版本的评审不得悄悄授权后续的代码改动。
 
-{{< figure src="/images/posts/clickhouse/blog-0645-meet-groeneai-our-autonomous-contributor-to-clickhouse/01-flow.svg" caption="一次贡献的五个阶段：规划与实现由不同 worker 承担，评审由第二个模型在读到实现者叙述之前完成；合并不代表结束，CI 上的复查会把任务送回去。" >}}
+![一次贡献的五个阶段：规划与实现由不同 worker 承担，评审由第二个模型在读到实现者叙述之前完成；合并不代表结束，CI 上的复查会把任务送回去。](/images/posts/clickhouse/blog-0645-meet-groeneai-our-autonomous-contributor-to-clickhouse/01-flow.svg)
 
 ## 八月：流程投入运转
 

@@ -56,8 +56,7 @@ Orange 是一家全球性电信运营商，服务个人用户与企业客户。�
 
 下图示意这套「引导 → 自我管理」的部署链路：
 
-{{< figure src="/images/posts/cncf/423-5g-deployment-as-simple-as-gitops-thanks-to-fluxcd/01-bootstrap.svg"
-    caption="Terraform/Ansible 只负责一次性铺设基础设施并触发 bootstrap，之后 FluxCD 从 Git 持续 reconcile，逐层拉起 CNF 与切片配置。" >}}
+![Terraform/Ansible 只负责一次性铺设基础设施并触发 bootstrap，之后 FluxCD 从 Git 持续 reconcile，逐层拉起 CNF 与切片配置。](/images/posts/cncf/423-5g-deployment-as-simple-as-gitops-thanks-to-fluxcd/01-bootstrap.svg)
 
 我们部署各个应用与配置的方式采用了「俄罗斯套娃」模型：一个主 Git 仓库承载对各集群应用 / CNF 定义的描述，同时也承载对专用 git 配置仓库的描述：
 
@@ -151,8 +150,7 @@ data:
 
 下图示意从代码提交到生产 reconcile 的完整版本流：
 
-{{< figure src="/images/posts/cncf/423-5g-deployment-as-simple-as-gitops-thanks-to-fluxcd/02-version-flow.svg"
-    caption="commit 经 semantic-release 打 tag，renovate 发现组件新版本并提 MR，合并后 FluxCD 按 tag 拉取并 reconcile；回滚即把 tag 指回上一个版本。" >}}
+![commit 经 semantic-release 打 tag，renovate 发现组件新版本并提 MR，合并后 FluxCD 按 tag 拉取并 reconcile；回滚即把 tag 指回上一个版本。](/images/posts/cncf/423-5g-deployment-as-simple-as-gitops-thanks-to-fluxcd/02-version-flow.svg)
 
 ### 用 Git 的方式做事
 

@@ -23,7 +23,7 @@
 
 ## 欢迎阅读 TimeShift
 
-希望你喜欢我们[最近那篇文章](/blog/2017/11/16/staying-busy-between-code-pushes/?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)，里面收录了我们近期参与活动的视频和幻灯片。感恩节就在眼前，我们终于能从出差里喘口气，但也只是短短一阵。接下来几周还有一些活动，当然，我们也在忙着敲定 [GrafanaCon EU](https://grafanacon.org) 的各项细节。
+希望你喜欢我们[最近那篇文章](https://grafana.com/blog/2017/11/16/staying-busy-between-code-pushes/?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)，里面收录了我们近期参与活动的视频和幻灯片。感恩节就在眼前，我们终于能从出差里喘口气，但也只是短短一阵。接下来几周还有一些活动，当然，我们也在忙着敲定 [GrafanaCon EU](https://grafanacon.org) 的各项细节。
 
 本周我们有很多文章、视频和演讲要分享，另外还有几个重要的插件更新。请享用！
 
@@ -31,7 +31,7 @@
 
 Grafana 4.6.2 现已可用，包含一批 bug 修复：
 
-- **Prometheus**：修复了 Grafana 中新增的 [Prometheus](/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。详情见 issue #9777
+- **Prometheus**：修复了 Grafana 中新增的 [Prometheus](https://grafana.com/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。详情见 issue #9777
 - **Color picker**：修复了用文本框输入来修改/粘贴颜色字符串之后的 bug #9769
 - **Cloudwatch**：改用 golang 1.9.2 构建 #9667，感谢 @mtanda
 - **Heatmap**：修复了「time series buckets」模式下的 tooltip #9332
@@ -43,7 +43,7 @@ Grafana 4.6.2 现已可用，包含一批 bug 修复：
 
 ## 来自博客圈
 
-[**Cloud Tech 10 - 2017 年 11 月 13 日 - Grafana、Linux FUSE Adapter、Azure Stack 等**](https://www.youtube.com/watch?time_continue=90&v=6kyf5-k0Pc8)：Mark Whitby 是 Microsoft UK 的 Cloud Solution Architect，每周他都会做一期视频，回顾 Microsoft Azure 的新进展。本周 Mark 讲了我们最近发布的 [Azure Monitoring 插件](/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)，还演示了如何通过 [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/grafana-labs.grafana_oss) 快速把 Grafana 跑起来。
+[**Cloud Tech 10 - 2017 年 11 月 13 日 - Grafana、Linux FUSE Adapter、Azure Stack 等**](https://www.youtube.com/watch?time_continue=90&v=6kyf5-k0Pc8)：Mark Whitby 是 Microsoft UK 的 Cloud Solution Architect，每周他都会做一期视频，回顾 Microsoft Azure 的新进展。本周 Mark 讲了我们最近发布的 [Azure Monitoring 插件](https://grafana.com/plugins/grafana-azure-monitor-datasource?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)，还演示了如何通过 [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps/grafana-labs.grafana_oss) 快速把 Grafana 跑起来。
 
 [**用 Prometheus 和 Grafana 监控 Kubernetes 上的 WebLogic Server**](https://blogs.oracle.com/weblogicserver/use-prometheus-and-grafana-to-monitor-weblogic-server-on-kubernetes)：Oracle 发表了一篇关于在 Kubernetes 上监控 WebLogic Server 的文章。做法是用 WebLogic Monitoring Exporter 抓取服务器指标喂给 Prometheus，再在 Grafana 里可视化。Marina 写得很细，还提供了示例文件与配置帮你上手。
 
@@ -81,7 +81,7 @@ GrafanaCon EU 的门票卖得很快，但我们还为你留了一个座位。201
 
 > 💡 **译注**：这次改动之所以是破坏性的，原因在 URL 的语义变了。旧配置里你填的是「指标」这个资源的地址，插件的所有请求都拼在它后面；现在插件要同时访问两个兄弟资源（metrics 与 alerts），配置项必须上移到它们的共同父路径，由插件自己往下拼。所以这不是「顺便改一下」，而是插件内部请求路径的假设换了——升级后不改 URL，所有查询都会 404，而报错信息通常只说「找不到资源」，很难一眼看出是配置少了一层。批量部署时建议把这条当成配置变更来管，而不是当成一次普通升级。
 
-{{< figure src="/images/posts/grafana/062-timeshiftgrafanabuzz-1w-issue-22/01-hawkular-url.svg" caption="Hawkular 插件升级前后的取数结构：配置项从 metrics 子路径上移到服务根路径，插件才能同时访问 metrics 与 alerts 两个兄弟资源。" >}}
+![Hawkular 插件升级前后的取数结构：配置项从 metrics 子路径上移到服务根路径，插件才能同时访问 metrics 与 alerts 两个兄弟资源。](/images/posts/grafana/062-timeshiftgrafanabuzz-1w-issue-22/01-hawkular-url.svg)
 
 **Diagram Panel** —— 这是这个很受欢迎的 Diagram Panel 插件隔了一段时间后的第一个版本。
 
@@ -144,7 +144,7 @@ GrafanaCon EU 的门票卖得很快，但我们还为你留了一个座位。201
 
 我很享受写这些周报，但也很好奇该怎么改进。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_22&pg=timeshiftgrafanabuzz-1w-issue-22&plcmt=in-text)。
 
 ---
 

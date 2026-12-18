@@ -33,8 +33,7 @@ Kyverno 团队很自豪地宣布 Kyverno 1.10 预发布——这是 Kyverno 历�
 
 Kyverno 是为 Kubernetes 设计的功能最丰富的策略引擎。校验（validation）、变更（mutation）、生成（generation）以及更多特性让 Kyverno 成为一个极其多面的工具。到目前为止，这些功能大部分都被塞进同一个二进制、跑在同一个 Deployment 里。这让扩缩容和细粒度权限都变得困难，而且我们不断从用户那里听到：他们可能只想用 Kyverno 的某一个方面。现在在 Kyverno 1.10 中，我们把 Kyverno 按主要功能块拆成了独立的控制器，你可以自行选择部署哪些部分，并独立扩缩容。
 
-{{< figure src="/images/posts/cncf/376-announcing-the-kyverno-1-10-pre-release/01-controller-split.svg"
-    caption="Kyverno 从单一二进制改为按功能拆分的多个控制器：部署粒度、扩缩容粒度、RBAC 粒度三者同时变细。" >}}
+![Kyverno 从单一二进制改为按功能拆分的多个控制器：部署粒度、扩缩容粒度、RBAC 粒度三者同时变细。](/images/posts/cncf/376-announcing-the-kyverno-1-10-pre-release/01-controller-split.svg)
 
 > 💡 **译注**：为什么「拆控制器」会被放在新功能之前讲？因为单一 Deployment 带来的是三个绑在一起的问题：一是资源，报表这种周期性全量扫描的负载和校验这种在准入链路上的负载混在同一份副本里，扩谁都会连带扩另一个；二是权限，Kyverno 需要读取大量资源类型，全部塞进一个 ServiceAccount 就只能一次授全套权限；三是可用性，准入 webhook 是集群的关键路径，而报表控制器出问题不该影响它。拆开之后这三件事各自独立，代价是部署清单变多、运维复杂度上升——这也是为什么作者把它当成「架构层面的大版本」而不是功能叠加。
 

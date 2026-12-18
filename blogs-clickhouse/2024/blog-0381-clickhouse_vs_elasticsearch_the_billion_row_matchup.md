@@ -237,7 +237,7 @@ ClickHouse 以原生二进制部署。我们安装 ClickHouse 24.4 版本并使�
 
 我们会在 ClickHouse Cloud 服务上分别用单节点与多节点并行来跑部分 benchmark 查询。
 
-{{< figure src="/images/posts/clickhouse/blog-0381-clickhouse_vs_elasticsearch_the_billion_row_matchup/02-layers.svg" caption="ClickHouse Cloud 的存算分离：查询经负载均衡器落到某个 compute 节点，节点本身无状态，所有节点都是对象存储中同一份数据的副本；因此扩缩计算节点不涉及搬数据，parallel replicas 只是让多个节点共同处理同一条查询。" >}}
+![ClickHouse Cloud 的存算分离：查询经负载均衡器落到某个 compute 节点，节点本身无状态，所有节点都是对象存储中同一份数据的副本；因此扩缩计算节点不涉及搬数据，parallel replicas 只是让多个节点共同处理同一条查询。](/images/posts/clickhouse/blog-0381-clickhouse_vs_elasticsearch_the_billion_row_matchup/02-layers.svg)
 
 ## benchmark 查询
 
@@ -639,7 +639,7 @@ ClickHouse 跑这条查询需要 [2.9 秒](https://github.com/ClickHouse/example
 
 ClickHouse 跑这条查询需要 [46 ms](https://github.com/ClickHouse/examples/tree/main/blog-examples/clickhouse-vs-elasticsearch#clickhouse---sql-11)。
 
-{{< figure src="/images/posts/clickhouse/blog-0381-clickhouse_vs_elasticsearch_the_billion_row_matchup/01-compare.svg" caption="装载环节的两条路径对比：Elasticsearch 不认识 Parquet，必须先用 clickhouse-local 读出来整形、再由 Logstash 灌入，1000 亿行最终没能装进去；ClickHouse 用一条 INSERT ... SELECT 直连对象存储，1000 亿行不到一天装完。" >}}
+![装载环节的两条路径对比：Elasticsearch 不认识 Parquet，必须先用 clickhouse-local 读出来整形、再由 Logstash 灌入，1000 亿行最终没能装进去；ClickHouse 用一条 INSERT ... SELECT 直连对象存储，1000 亿行不到一天装完。](/images/posts/clickhouse/blog-0381-clickhouse_vs_elasticsearch_the_billion_row_matchup/01-compare.svg)
 
 > 💡 **译注**：为什么「1000 亿行装不进 Elasticsearch」这件事比延迟倍数更值得警惕？因为这不是调参能解决的问题。Elasticsearch 的写入放大来自倒排索引与 `_source` 双份存储、段合并与 refresh 的持续开销，数据量增大时写入吞吐不会随节点数线性提升，反而被 merge 压力拖住。作者的实测是 4 天只进了约 300 亿行。ClickHouse 侧则因为列式 + 稀疏主索引，写入只是「排序后写列文件」，1000 亿行能在一天内完成。选型时如果只比查询延迟，会漏掉这个更硬的上限。
 

@@ -33,8 +33,7 @@ Cozystack 是一个开源平台，让你能在裸金属上创建一朵云，用�
 
 下图示意 Cozystack 的分层结构：
 
-{{< figure src="/images/posts/cncf/1196-open-source-paas-cozystack-becomes-a-cncf-sandbox-project/01-stack.svg"
-    caption="Cozystack 自下而上分四层：裸金属、Talos Linux 之上的平台层、开箱即用的可观测性栈，最上面才是托管 Kubernetes / DBaaS / AppaaS / 虚拟机等对外服务。" >}}
+![Cozystack 自下而上分四层：裸金属、Talos Linux 之上的平台层、开箱即用的可观测性栈，最上面才是托管 Kubernetes / DBaaS / AppaaS / 虚拟机等对外服务。](/images/posts/cncf/1196-open-source-paas-cozystack-becomes-a-cncf-sandbox-project/01-stack.svg)
 
 > 💡 **译注**：Cozystack 之所以强调「跑在裸金属上」，是因为它把 Talos Linux（一个不可变、API 驱动的 Kubernetes 专用操作系统）直接装在物理机上，而不是先铺一层 VMware/KVM 再叠 Kubernetes。少了一层虚拟化，数据库这类对 I/O 延迟敏感的工作负载能拿到接近物理机的性能；代价是集群的伸缩粒度变成「整台机器」，不适合弹性要求极高的场景。至于「Bare Metal Cloud」这个词，指的正是这种「用云的交付方式管理自有硬件」的形态。
 

@@ -46,7 +46,7 @@ Rust 有自带的包管理器 Cargo，用来下载依赖、编译 Rust、分发�
 
 由于它的入参和返回类型都等同于 C 类型，我们写了一个声明该函数的 `.h` 头文件，这样终于可以在 ClickHouse 代码里使用它了。
 
-{{< figure src="/images/posts/clickhouse/blog-0666-more-than-2x-faster-hashing-in-clickhouse-using-rust/01-flow.svg" caption="Rust 库的接入方式：C++ 侧只看到一个 C 函数声明，真正的类型转换全部压在 shim 里，BLAKE3 本体完全不知道 ClickHouse 的存在。" >}}
+![Rust 库的接入方式：C++ 侧只看到一个 C 函数声明，真正的类型转换全部压在 shim 里，BLAKE3 本体完全不知道 ClickHouse 的存在。](/images/posts/clickhouse/blog-0666-more-than-2x-faster-hashing-in-clickhouse-using-rust/01-flow.svg)
 
 ## 性能如何？
 

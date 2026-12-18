@@ -40,8 +40,7 @@ Dragonfly 提供了 [dragonfly-injector](https://github.com/dragonflyoss/dragonf
 
 更多细节请参考 [配合 webhook 注入使用 Dragonfly](https://d7y.io/docs/next/getting-started/installation/helm-charts/#using-dragonfly-with-webhook-injection)。
 
-{{< figure src="/images/posts/cncf/1522-dragonfly-v2-5-0-is-released/01-injector.svg"
-    caption="webhook 注入的路径：MutatingAdmissionWebhook 在 Pod 创建时按注解决定是否注入，注入后 Pod 内的 dfdaemon 与 CLI 通过挂载的 socket 走 Dragonfly P2P，而镜像本身不需要包含任何 Dragonfly 组件。" >}}
+![webhook 注入的路径：MutatingAdmissionWebhook 在 Pod 创建时按注解决定是否注入，注入后 Pod 内的 dfdaemon 与 CLI 通过挂载的 socket 走 Dragonfly P2P，而镜像本身不需要包含任何 Dragonfly 组件。](/images/posts/cncf/1522-dragonfly-v2-5-0-is-released/01-injector.svg)
 
 > 💡 **译注**：为什么「注入」这件事在 P2P 分发场景里格外重要？因为 P2P 下载链路要求每个节点上都有一个常驻的 dfdaemon 作为本地代理，而绝大多数业务镜像既不自带这个二进制，也不愿意为了下载方式而改动构建流程。webhook 注入把「安装 P2P 客户端」从构建期挪到了调度期：Pod 起来时由 apiserver 侧补上二进制、配置与 socket 挂载，业务容器完全无感，镜像保持原样。代价是这条注入链路的可用性变成了下载链路的前置依赖——webhook 不可用时要么拒绝创建 Pod，要么按失败策略放行。
 

@@ -20,7 +20,7 @@
 
 ---
 
-![展示 Slack 消息量随时间变化的封面图片](cover.png)
+![展示 Slack 消息量随时间变化的封面图片](https://opentelemetry.io/blog/2026/slack-community-insights/cover.png)
 
 OpenTelemetry 社区在过去几年中增长迅猛，社区对话中隐藏着有价值的洞察。我们分析了 [CNCF Slack](https://slack.cncf.io/) 上 [`#otel-collector`](https://cloud-native.slack.com/archives/C01N6P7KR6W) 和 [`#opentelemetry`](https://cloud-native.slack.com/archives/CJFCJHG4Q) 频道中从 2019 年 5 月到 2025 年 12 月的近一万条消息，以了解用户最常面临的挑战、哪些组件引发最多讨论，以及社区可能需要哪些额外的文档或工具改进。
 

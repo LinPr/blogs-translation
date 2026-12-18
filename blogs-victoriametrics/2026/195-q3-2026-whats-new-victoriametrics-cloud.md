@@ -17,7 +17,7 @@
 
 ## 导读
 
-2026 年 Q3 是 VictoriaMetrics Cloud 最好的季度之一，这要感谢整个团队，当然也包括开源团队。一个重大里程碑是：**VictoriaTraces 现在成为 [VictoriaMetrics Cloud](/products/cloud/) 的一部分**，这意味着完整的 `VictoriaStack` 住在一个托管的地方，一张账单、一套用户已经熟悉的体验。（全文分 8 个小节展开。）
+2026 年 Q3 是 VictoriaMetrics Cloud 最好的季度之一，这要感谢整个团队，当然也包括开源团队。一个重大里程碑是：**VictoriaTraces 现在成为 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 的一部分**，这意味着完整的 `VictoriaStack` 住在一个托管的地方，一张账单、一套用户已经熟悉的体验。（全文分 8 个小节展开。）
 
 ---
 
@@ -110,7 +110,7 @@ VictoriaMetrics Cloud 里的 VictoriaTraces 基于开源项目，它的单节点
 
 ## 更好的 Monitoring：像专家那样做
 
-另一个我们非常自豪的功能是新的 `Monitoring` 页面，我们在 [Q2 更新](/blog/q2-2026-whats-new-victoriametrics-cloud/)里已经预告过。它原生展示的正是我们在调查问题、或者想知道某个实例表现如何时自己会看的信息。那些遵循过我们[监控指南](/blog/victoriametrics-monitoring/)的人会认出这些可视化，它们来自公开的 [Grafana 仪表盘](https://grafana.com/orgs/victoriametrics/dashboards)。现在它们被包含进 VictoriaMetrics Cloud 了……**原生地**！
+另一个我们非常自豪的功能是新的 `Monitoring` 页面，我们在 [Q2 更新](https://victoriametrics.com/blog/q2-2026-whats-new-victoriametrics-cloud/)里已经预告过。它原生展示的正是我们在调查问题、或者想知道某个实例表现如何时自己会看的信息。那些遵循过我们[监控指南](https://victoriametrics.com/blog/victoriametrics-monitoring/)的人会认出这些可视化，它们来自公开的 [Grafana 仪表盘](https://grafana.com/orgs/victoriametrics/dashboards)。现在它们被包含进 VictoriaMetrics Cloud 了……**原生地**！
 
 Monitoring 概览，展示一个部署的关键 metrics
 
@@ -265,13 +265,13 @@ Visum：服务依赖、RED metrics，以及下钻到每一个信号，beta 访�
 
 准备好试用我们这个季度发布的一切了？[注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp?utm_source=blog&utm_medium=blog_post&utm_campaign=q3-2026-whats-new&utm_content=closing-free-trial)，首月免费，不需要信用卡！
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victoriatraces](/blog/tags/victoriatraces/)
-- [cloud](/blog/tags/cloud/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [tracing](/blog/tags/tracing/)
-- [roadmap](/blog/tags/roadmap/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victoriatraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [tracing](https://victoriametrics.com/blog/tags/tracing/)
+- [roadmap](https://victoriametrics.com/blog/tags/roadmap/)
 
 ---
 

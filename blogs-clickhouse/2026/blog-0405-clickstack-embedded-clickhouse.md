@@ -79,7 +79,7 @@ ClickStack UI 现在直接内嵌在 ClickHouse 二进制里。乍一看，把一
 
 ClickHouse 已经有一些现成的 HTML 页面，比如用于在 WebUI 里执行查询的 `play.html`，以及提供若干查看 ClickHouse 实例健康状况的实用看板的 `dashboards.html`。`dashboards.html` 甚至还加载了一些 JavaScript！
 
-不过，这两者与「提供一个现代全功能网站（比如 ClickStack）的 webpack 产物」的复杂度相去甚远。我会在[打包进 ClickHouse](/blog/clickstack-embedded-clickhouse#bundling-into-clickhouse) 一节讲到那份复杂度，但现存的这些网页意味着我们只需少量自定义功能就能再挂一个 handler。
+不过，这两者与「提供一个现代全功能网站（比如 ClickStack）的 webpack 产物」的复杂度相去甚远。我会在[打包进 ClickHouse](https://clickhouse.com/blog/clickstack-embedded-clickhouse#bundling-into-clickhouse) 一节讲到那份复杂度，但现存的这些网页意味着我们只需少量自定义功能就能再挂一个 handler。
 
 ### ClickStack 现有的变体与连接 ClickHouse 的方式 {#clickstack-existing-variations-and-connecting-to-clickhouse}
 
@@ -112,7 +112,7 @@ C++ 确实有 `#embed` 宏，可以把已知文件以原始字节的形式嵌入
 
 最终的结果是一处非常精简的增补：约 4.2 MB，直接嵌进二进制本体。
 
-{{< figure src="/images/posts/clickhouse/blog-0405-clickstack-embedded-clickhouse/01-flow.svg" caption="静态资源的嵌入链路：Next.js 产物在发布时构建成静态文件，由 git submodule 携带，cmake 生成含文件名/字节/MIME 的 C++ 数组，编译期 #include 进二进制，请求 /clickstack 时二分查找返回。" >}}
+![静态资源的嵌入链路：Next.js 产物在发布时构建成静态文件，由 git submodule 携带，cmake 生成含文件名/字节/MIME 的 C++ 数组，编译期 #include 进二进制，请求 /clickstack 时二分查找返回。](/images/posts/clickhouse/blog-0405-clickstack-embedded-clickhouse/01-flow.svg)
 
 > 💡 **译注**：为什么「发布时构建 + 编译期嵌入」比「运行期起一个前端服务」更好？从产品看，后者只多一个进程；但从 ClickHouse 的分发现实看，代价完全不同——ClickHouse 要在几十种平台、上百种安装方式（deb/rpm/tgz/Docker/Homebrew）上以单二进制交付，任何运行期依赖都会让「装完就能用」这个承诺失效，也让构建链路多出一个 Node.js 工具链的维护面。把静态产物在发布时构建好、以 gzip 数组编进二进制，等于把复杂度锁死在发版流程里：用户侧零依赖，运行时只有一次二分查找的开销，升级 ClickStack 也只是换一个 submodule commit 再重新编译。代价是每次 ClickStack 更新都要重编 ClickHouse，以及体积确实涨了 4 MB 左右——这就是为什么它只能用于本地探索，而生产仍然推荐独立部署。
 

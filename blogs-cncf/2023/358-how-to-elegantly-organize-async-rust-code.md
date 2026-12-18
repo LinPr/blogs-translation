@@ -169,8 +169,7 @@ broadcast(new_entry).await;
 
 下图是这个二分法的数据流，注意最终的执行仍然回到 async 层：
 
-{{< figure src="/images/posts/cncf/358-how-to-elegantly-organize-async-rust-code/01-split-async.svg"
-    caption="Curp 重构后的分层：async 的 CurpNode 调用同步状态机 Rawcurp，Rawcurp 只返回「该做什么」的意图，真正的 I/O 与持锁仍在 CurpNode 的 async 上下文中完成。" >}}
+![Curp 重构后的分层：async 的 CurpNode 调用同步状态机 Rawcurp，Rawcurp 只返回「该做什么」的意图，真正的 I/O 与持锁仍在 CurpNode 的 async 上下文中完成。](/images/posts/cncf/358-how-to-elegantly-organize-async-rust-code/01-split-async.svg)
 
 以我们的 `tick` 函数为例。重构之前，受限于 `LockGuard` 不能跨越 await 点、以及存在多条逻辑分支这两点，我们不得不这样组织代码：
 

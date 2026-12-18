@@ -29,13 +29,13 @@ FourthDown 是一个 API，让数据成瘾的 NFL 球迷能拿到各种信息，
 
 大多数 endpoint 共用同一组基础查询参数：GameId、Season、Team 和 Week。这个 API 用 OpenAPI 格式描述，并由若干 vendor extension 支持。
 
-在[今年早些时候宣布新的免费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text)之后，我很兴奋地用 [Grafana Cloud](/products/cloud/?pg=hp&plcmt=hero-btn1) 来监控 FourthDown。
+在[今年早些时候宣布新的免费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text)之后，我很兴奋地用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=hp&plcmt=hero-btn1) 来监控 FourthDown。
 
 > 太兴奋了，终于能监控我的 NFL 逐球 API 了！🏈 <https://t.co/Y1jDBHs5WZ>
 >
 > — Pratik Thanki (@pratik_thanki) 2021 年 1 月 16 日
 
-这个 API 在设计时就考虑了可观测性，并利用了 [Prometheus](/oss/prometheus/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text) 和 [Jaeger](https://www.jaegertracing.io/) 的强大能力。我以前用过这些工具，这让我能更快地把它们集成进来收集监控数据。
+这个 API 在设计时就考虑了可观测性，并利用了 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text) 和 [Jaeger](https://www.jaegertracing.io/) 的强大能力。我以前用过这些工具，这让我能更快地把它们集成进来收集监控数据。
 
 从技术角度看，这个 API 基于 [ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/introduction-to-aspnet-core?view=aspnetcore-5.0) 设计与构建，并采用 Repository Pattern。API 的整体架构如下所述。
 
@@ -51,7 +51,7 @@ FourthDown 是一个 API，让数据成瘾的 NFL 球迷能拿到各种信息，
 
 > 💡 **译注**：三者成本结构不同，这决定了该先上哪个。logs 与 traces 的成本与请求量成正比——流量翻倍，存储和索引开销也翻倍；metrics 则是「按时间序列算子」的固定成本，一小时一个序列就是一个数据点，与请求量无关。所以常见做法是 metrics 常开、告警挂在 metrics 上，而 traces 用采样控制成本、只在排查时按需深入。本文的取舍正好反过来用：先用 traces 找到「哪个请求慢」，再把结论固化成 metrics + 告警。
 
-{{< figure src="/images/posts/grafana/591-how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud/01-observability.svg" caption="FourthDown 的可观测性数据流：API 同时暴露 metrics 供 Prometheus 抓取、上报 span 给 Jaeger，两者最终都在 Grafana Cloud 里被查询和展示。" >}}
+![FourthDown 的可观测性数据流：API 同时暴露 metrics 供 Prometheus 抓取、上报 span 给 Jaeger，两者最终都在 Grafana Cloud 里被查询和展示。](/images/posts/grafana/591-how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud/01-observability.svg)
 
 ## 发现
 
@@ -63,13 +63,13 @@ FourthDown 是一个 API，让数据成瘾的 NFL 球迷能拿到各种信息，
 
 这是监控 API 状态的仪表盘。（原文此处为截图，抓取时丢失。）
 
-{{< figure src="/images/posts/grafana/591-how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud/02-before-after.svg" caption="瓶颈修复前后的对比：串行等待多个下游调用时，端到端时延是各请求耗时之和；改为并发后时延趋近最慢的那个请求，整体响应时间改善约 5 倍。" >}}
+![瓶颈修复前后的对比：串行等待多个下游调用时，端到端时延是各请求耗时之和；改为并发后时延趋近最慢的那个请求，整体响应时间改善约 5 倍。](/images/posts/grafana/591-how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud/02-before-after.svg)
 
 ## 结论
 
 上手 Grafana Cloud 启发我去进一步研究监控的其他方面，现在我很欣赏这个开源可观测性生态——Prometheus、Jaeger 和 Grafana，更不用说那些我在此项目里没用到的框架和库。
 
-接下来，我想扩展 Grafana Cloud 的使用，用基于 Prometheus 的告警走向主动监控，并接入 [Loki](/oss/loki/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text) 来做应用日志。
+接下来，我想扩展 Grafana Cloud 的使用，用基于 Prometheus 的告警走向主动监控，并接入 [Loki](https://grafana.com/oss/loki/?pg=how-the-fourthdown-nfl-play-by-play-api-measures-its-performance-with-prometheus-jaeger-and-grafana-cloud&plcmt=in-text) 来做应用日志。
 
 如果你有兴趣使用 FourthDown API，用任何语言上手都极其简单。可以看这篇带代码片段的文章 [FourthDown API Samples](https://pratikthanki.github.io/fourth-down-api-samples)，或者 [FourthDown API 文档](https://fourthdown.azurewebsites.net/)。
 

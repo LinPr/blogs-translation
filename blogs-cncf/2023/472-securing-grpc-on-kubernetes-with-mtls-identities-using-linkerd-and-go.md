@@ -50,8 +50,7 @@ mTLS 是一种在服务之间提供端到端加密与双向认证的安全机制
 
 *Pod 之间的所有通信都是加密的*
 
-{{< figure src="/images/posts/cncf/472-securing-grpc-on-kubernetes-with-mtls-identities-using-linkerd-and-go/01-mtls-path.svg"
-    caption="链路：应用仍往 localhost 发普通 gRPC，iptables 把流量重定向进 sidecar；两侧 proxy 之间是一次 mTLS 加密与双向认证，再在目的 Pod 内重定向回应用进程。" >}}
+![链路：应用仍往 localhost 发普通 gRPC，iptables 把流量重定向进 sidecar；两侧 proxy 之间是一次 mTLS 加密与双向认证，再在目的 Pod 内重定向回应用进程。](/images/posts/cncf/472-securing-grpc-on-kubernetes-with-mtls-identities-using-linkerd-and-go/01-mtls-path.svg)
 
 > 💡 **译注**：把加密和身份放进 sidecar，而不是放进每个服务进程，是这套方案最关键的取舍。证书轮换、信任根分发、mTLS 握手这些既容易写错、又需要频繁变更的逻辑，从 N 个业务进程收敛成一份由 Linkerd 控制面统一下发的实现；代价是每跳多一次进程内转发（应用 → localhost → proxy → 网络）。正因为业务代码完全不感知证书生命周期，这种做法才能在 Go、Java、Python 混编的栈里同时落地。
 
@@ -108,8 +107,7 @@ func GetLinkerdIdentities(ctx context.Context) ([]string, error) {
 
 围绕这条身份你能做的事情很多，但有一个重要前提：**只有当你打开了 High Availability 模式，并把 proxy injector 设置为在出错时「Fail」Pod 的准入，你才能信任这个身份**。否则，这个 header 是有可能被伪造的。
 
-{{< figure src="/images/posts/cncf/472-securing-grpc-on-kubernetes-with-mtls-identities-using-linkerd-and-go/02-identity-uses.svg"
-    caption="同一张证书身份有两个消费方：控制面用它决定 L4 层谁能连谁，应用层用它决定这次调用能碰哪些租户与队列——后者靠 metadata 里的 l5d-client-id 传递。" >}}
+![同一张证书身份有两个消费方：控制面用它决定 L4 层谁能连谁，应用层用它决定这次调用能碰哪些租户与队列——后者靠 metadata 里的 l5d-client-id 传递。](/images/posts/cncf/472-securing-grpc-on-kubernetes-with-mtls-identities-using-linkerd-and-go/02-identity-uses.svg)
 
 这已经成为我们的一个强大工具，让我们能拥有高度安全的基线权限——甚至在单个应用内部，一次具体 gRPC 调用中生效的权限，也可以随调用者的身份而不同。随着我们扩展多租户架构，我们会越来越频繁地用到它。
 

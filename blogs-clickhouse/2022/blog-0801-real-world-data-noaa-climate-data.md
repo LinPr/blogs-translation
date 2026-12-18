@@ -216,7 +216,7 @@ CREATE TABLE noaa
 ) ENGINE = MergeTree() ORDER BY (station_id, date);
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0801-real-world-data-noaa-climate-data/01-flow.svg" caption="整条链路：下载的 123 个 gz 先在 clickhouse-local 里筛选并透视成「一行一站点一天」，再 join 站点经纬度，最后才一次性 INSERT 进单张 MergeTree 表——中间产物从不进数据库。" >}}
+![整条链路：下载的 123 个 gz 先在 clickhouse-local 里筛选并透视成「一行一站点一天」，再 join 站点经纬度，最后才一次性 INSERT 进单张 MergeTree 表——中间产物从不进数据库。](/images/posts/clickhouse/blog-0801-real-world-data-noaa-climate-data/01-flow.svg)
 
 ## 加载数据
 
@@ -467,7 +467,7 @@ LIMIT 5
 5 rows in set. Elapsed: 3.000 sec. Processed 1.06 billion rows, 22.71 GB (354.76 million rows/s., 7.57 GB/s.)
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0801-real-world-data-noaa-climate-data/02-compare.svg" caption="同一个「点属于哪个国家」的问题，两种做法的差距有 230 倍：逐个多边形试的代价随多边形数量线性增长，而 Polygon 字典把边界预先建成索引，查一次就出结果，与形状复杂度无关。" >}}
+![同一个「点属于哪个国家」的问题，两种做法的差距有 230 倍：逐个多边形试的代价随多边形数量线性增长，而 Polygon 字典把边界预先建成索引，查一次就出结果，与形状复杂度无关。](/images/posts/clickhouse/blog-0801-real-world-data-noaa-climate-data/02-compare.svg)
 
 > 💡 **译注**：这里 3388 秒变 14.5 秒的根源不是 ClickHouse 变快了，而是算法的复杂度变了。`arrayExists(pointInPolygon, ...)` 对每一行都要把 17（或 410）个多边形挨个试一遍，代价是 行数 × 多边形数；Polygon 字典则在加载时把边界一次性建成可做包含判定的索引，单次查询基本是 O(1)。这也是为什么加拿大的耗时和葡萄牙一样——字典的索引结构抹平了形状差异。反过来说，字典的代价落在内存与加载时间上，边界特别碎的地图要留意内存占用。
 

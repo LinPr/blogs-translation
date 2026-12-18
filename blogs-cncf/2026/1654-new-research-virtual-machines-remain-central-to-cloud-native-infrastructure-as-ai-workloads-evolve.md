@@ -83,8 +83,7 @@ AI agent 可能生成并执行代码、与外部工具交互、代表用户访�
 
 下图把「当前已用」与「一年内计划」并排放在一起：
 
-{{< figure src="/images/posts/cncf/1654-new-research-virtual-machines-remain-central-to-cloud-native-infrastructure-as-ai-workloads-evolve/01-isolation-gap.svg"
-    caption="AI 工作负载隔离手段的现状与计划：VM 内跑容器基数最大（40%→41%），MicroVM（20%→30%）与机密计算（12%→26%）的计划增幅更陡，全部为自我报告值。" >}}
+![AI 工作负载隔离手段的现状与计划：VM 内跑容器基数最大（40%→41%），MicroVM（20%→30%）与机密计算（12%→26%）的计划增幅更陡，全部为自我报告值。](/images/posts/cncf/1654-new-research-virtual-machines-remain-central-to-cloud-native-infrastructure-as-ai-workloads-evolve/01-isolation-gap.svg)
 
 这些是受访者报告的计划，而非已确认的未来部署，但它们指出了组织在评估 AI 工作负载安全需求时兴趣上升的领域。
 

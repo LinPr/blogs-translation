@@ -44,8 +44,7 @@ Loki 只索引 label、不索引日志内容的经典设计把存储成本压得
 
 Loki 也依然保持 schemaless。你保留自己的 label 和摄取管道——不管用的是 [Alloy](https://grafana.com/docs/alloy/latest/?pg=find-the-log-line-that-matters-faster-with-full-text-search-in-grafana-cloud-logs&plcmt=in-text)、[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)，还是其他受支持的客户端——也继续写 [LogQL](https://grafana.com/docs/loki/latest/query/?pg=find-the-log-line-that-matters-faster-with-full-text-search-in-grafana-cloud-logs&plcmt=in-text)。对于[受支持的查询](https://grafana.com/docs/grafana-cloud/send-data/logs/niah/?pg=find-the-log-line-that-matters-faster-with-full-text-search-in-grafana-cloud-logs&plcmt=in-text#supported-queries)，过去会超时的搜索现在能在数秒甚至更短时间内返回。
 
-{{< figure src="/images/posts/grafana/2054-find-the-log-line-that-matters-faster-with-full-text-search-in-grafana-cloud-logs/01-index-pruning.svg"
-    caption="同一个 |= 查询的两条执行路径：传统 Loki 读完整个时间窗的 chunk 再逐行过滤；有二级索引后先裁掉「不可能包含该字面量」的 chunk，只对候选数据做逐行过滤。" >}}
+![同一个 |= 查询的两条执行路径：传统 Loki 读完整个时间窗的 chunk 再逐行过滤；有二级索引后先裁掉「不可能包含该字面量」的 chunk，只对候选数据做逐行过滤。](/images/posts/grafana/2054-find-the-log-line-that-matters-faster-with-full-text-search-in-grafana-cloud-logs/01-index-pruning.svg)
 
 > 💡 **译注**：这里是全文搜索成本能压得住的关键。**倒排索引（inverted index）是把「词 → 出现位置」全量物化**，代价随日志总量线性增长，而且日志这种文本天然高熵（trace ID、时间戳、随机串），索引体积很快超过数据本身，这也是「把日志再灌一套 ES」方案贵得离谱的根本原因。而文中这层索引只回答一个是/否问题：**这块数据里有没有这个字面量**。它不需要保存每个 token 的去向，只需要给每块数据一份可裁剪的摘要，因此体积是个位数的百分比，查询时也只需据此跳过整块数据、再对剩下的块做原来的逐行过滤。换句话说，它买到的不是「不扫描」，而是「少扫描」——但足够把 TB 级全扫变成 GB 级局部扫。也正因如此，支持范围只覆盖字面量与字面量正则，复杂正则构造仍然要退回全扫。
 

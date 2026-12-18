@@ -37,8 +37,7 @@ Gerhard 最初的监控方案只会产生告警，没有任何指标来揭示根
 
 下图是迁移后的监控链路：
 
-{{< figure src="/images/posts/grafana/777-how-changelog-monitors-and-optimizes-website-performance-with-grafana-cloud/01-monitoring-path.svg"
-    caption="Changelog 的站内监控链路：Grafana Agent 一处采集 NGINX 日志与主机指标，remote_write 到 Grafana Cloud 的 Loki / Prometheus，告警规则在云端求值后经 Alertmanager 分发到 Telegram 等渠道。合成探针走的是另一条外部路径，不经过这个 Agent。" >}}
+![Changelog 的站内监控链路：Grafana Agent 一处采集 NGINX 日志与主机指标，remote_write 到 Grafana Cloud 的 Loki / Prometheus，告警规则在云端求值后经 Alertmanager 分发到 Telegram 等渠道。合成探针走的是另一条外部路径，不经过这个 Agent。](/images/posts/grafana/777-how-changelog-monitors-and-optimizes-website-performance-with-grafana-cloud/01-monitoring-path.svg)
 
 > 💡 **译注**：为什么「自己也能跑」却仍然选择托管？关键差别不在运维难度，而在于监控系统是「用来发现别人坏了」的那套系统——它自己坏了往往没人告诉你。自建时，Loki 或 Prometheus 的磁盘满了、升级失败、凌晨挂了，你的第一手信息源同时也失效了；托管把这些失效模式转移给了服务方，并额外提供外部探针视角。对于只有一位 SRE 的团队，这是把「监控的可靠性与被监控系统的可靠性解耦」的最省力办法。
 

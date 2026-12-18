@@ -20,7 +20,7 @@
 
 ---
 
-今天在 AWS re:Invent 上，[Amazon.com](http://Amazon.com) 副总裁兼 CTO Werner Vogels 博士宣布了 AWS 与 Grafana Labs 的合作，成果就是 [Amazon Managed Service for Grafana](/go/amazon-managed-service-grafana/?pg=blog&plcmt=body-txt)——一项可扩展的托管服务，为 AWS 客户提供一种原生方式，让他们能在 AWS 内部、与其他所有 AWS 服务并列地直接运行 Grafana。
+今天在 AWS re:Invent 上，[Amazon.com](http://Amazon.com) 副总裁兼 CTO Werner Vogels 博士宣布了 AWS 与 Grafana Labs 的合作，成果就是 [Amazon Managed Service for Grafana](https://grafana.com/go/amazon-managed-service-grafana/?pg=blog&plcmt=body-txt)——一项可扩展的托管服务，为 AWS 客户提供一种原生方式，让他们能在 AWS 内部、与其他所有 AWS 服务并列地直接运行 Grafana。
 
 我们要向整个 Grafana 社区致以大大的感谢。他们不仅用如此多出色的用例启发了我们，还每天都在帮助我们做出更好的软件。目前（我们能看到的）有超过 60 万次 Grafana 活跃安装，它已经成为运维仪表盘技术，以及可观测性的默认前端。
 
@@ -28,13 +28,13 @@ AWS 显然认可我们社区的力量，这项新服务正好回应了其客户�
 
 > 💡 **译注**：这里的「选择与互操作」不是公关话术，而是 Grafana 商业模式的支点。Grafana 本身不生产数据，它靠数据源插件把 Prometheus、Loki、Elasticsearch、CloudWatch 等异构后端拉到同一个查询与面板层，因此它越「中立」，能接的后端越多，价值越大。这解释了为什么 Grafana Labs 乐意让 AWS 托管 Grafana：托管版扩大的是 Grafana 这个「统一查询层」的覆盖面，而不是把用户锁进 Grafana Cloud；真正的收入来自 Enterprise 插件、支持与 Cloud 托管，而不是软件许可证。
 
-我们还在 AWS 新的 Amazon Managed Service for Prometheus 上与 AWS 合作，该服务基于 [Cortex](/oss/cortex/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text) 项目构建，用于大规模运行 [Prometheus](/oss/prometheus/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)。这项服务可以与 Amazon Managed Service for Grafana 互补。在 Grafana Labs 工作的 Cortex 维护者（包括其共同创建者）把他们的专业能力带入这项合作，而我们 staff 中的众多 Prometheus 维护者也在持续塑造这两个项目的方向。这次发布同样证明了社区与开源的力量。
+我们还在 AWS 新的 Amazon Managed Service for Prometheus 上与 AWS 合作，该服务基于 [Cortex](https://grafana.com/oss/cortex/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text) 项目构建，用于大规模运行 [Prometheus](https://grafana.com/oss/prometheus/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)。这项服务可以与 Amazon Managed Service for Grafana 互补。在 Grafana Labs 工作的 Cortex 维护者（包括其共同创建者）把他们的专业能力带入这项合作，而我们 staff 中的众多 Prometheus 维护者也在持续塑造这两个项目的方向。这次发布同样证明了社区与开源的力量。
 
 在 Grafana Labs，我们专注于帮助客户在可观测性战略上取得成功。他们看重选择与互操作，这也是 Grafana 可组合的可观测性栈如此受欢迎的原因：它让客户把全部数据汇集起来并理解它们，无论数据存放在哪里。
 
-我们很高兴，使用 Amazon Managed Service for Grafana 的客户可以无缝[升级到完整的 Grafana Enterprise 体验](/products/aws-enterprise/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)，从而通过 ServiceNow、Splunk、Snowflake、Datadog、MongoDB、Oracle、New Relic、Dynatrace、Wavefront 和 AppDynamics 等数据源插件把数据汇集到一起，放大既有的 IT 投资。Grafana Enterprise 客户可以直接从 Grafana Labs 获得 7×24×365 的专家支持，以及定制化培训与专业服务。
+我们很高兴，使用 Amazon Managed Service for Grafana 的客户可以无缝[升级到完整的 Grafana Enterprise 体验](https://grafana.com/products/aws-enterprise/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)，从而通过 ServiceNow、Splunk、Snowflake、Datadog、MongoDB、Oracle、New Relic、Dynatrace、Wavefront 和 AppDynamics 等数据源插件把数据汇集到一起，放大既有的 IT 投资。Grafana Enterprise 客户可以直接从 Grafana Labs 获得 7×24×365 的专家支持，以及定制化培训与专业服务。
 
-Grafana Labs 也在 [Grafana Cloud](/products/cloud/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text) 上提供完整栈（其中包含用于日志的 [Grafana Loki](/oss/loki/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)、用于指标的 Prometheus 与 Graphite，以及用于追踪的 [Grafana Tempo](/oss/tempo/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)）。这套完整且高度集成的方案对大客户和小客户都理想。此外，我们最近还推出了 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)，它是 Cortex 的增强版本，专为在私有环境中以 Prometheus-as-a-service 的方式运行而设计。
+Grafana Labs 也在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text) 上提供完整栈（其中包含用于日志的 [Grafana Loki](https://grafana.com/oss/loki/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)、用于指标的 Prometheus 与 Graphite，以及用于追踪的 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)）。这套完整且高度集成的方案对大客户和小客户都理想。此外，我们最近还推出了 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=announcing-amazon-managed-service-for-grafana&plcmt=in-text)，它是 Cortex 的增强版本，专为在私有环境中以 Prometheus-as-a-service 的方式运行而设计。
 
 我们铺开这一整套产品，是为了在用户所在的地方与他们相遇。我们期待看到社区接下来把我们带向何方。
 

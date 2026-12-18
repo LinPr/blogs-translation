@@ -38,8 +38,7 @@ k0rdent 充当一个「超级控制平面」（super control plane），对跨�
 
 下图示意 k0rdent 的组件与本次新增的几条通路：
 
-{{< figure src="/images/posts/cncf/1213-introducing-k0rdent-v0-3-0-smarter-observability-smoother-operations/01-architecture.svg"
-    caption="k0rdent v0.3.0 的结构：mothership 集群里的 kcm 管理服务模板与子集群生命周期，kof-operator 消费两类组件发出的 Kubernetes event 并渲染仪表盘；服务模板可从 Flux source 拉取 Helm chart，指标与告警则汇入区域 kof 存储集群。" >}}
+![k0rdent v0.3.0 的结构：mothership 集群里的 kcm 管理服务模板与子集群生命周期，kof-operator 消费两类组件发出的 Kubernetes event 并渲染仪表盘；服务模板可从 Flux source 拉取 Helm chart，指标与告警则汇入区域 kof 存储集群。](/images/posts/cncf/1213-introducing-k0rdent-v0-3-0-smarter-observability-smoother-operations/01-architecture.svg)
 
 ## 用原生 Kubernetes event 做可观测性
 

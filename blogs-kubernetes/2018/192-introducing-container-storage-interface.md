@@ -21,7 +21,7 @@ Kubernetes 的卷插件系统一直是它相对其他编排系统的差异点，
 
 ---
 
-Kubernetes 的关键差异点之一，一直是它强大的[卷插件系统](/docs/concepts/storage/volumes/)，它让许多不同类型的存储系统可以：
+Kubernetes 的关键差异点之一，一直是它强大的[卷插件系统](https://kubernetes.io/docs/concepts/storage/volumes/)，它让许多不同类型的存储系统可以：
 
 1. 在需要时自动创建存储。
 2. 让存储在其被调度到的位置对容器可用。
@@ -152,8 +152,7 @@ spec:
 
 下图示意 CSI 各组件在一次卷供给与挂载中的分工：
 
-{{< figure src="/images/posts/kubernetes/192-introducing-container-storage-interface/01-csi-arch.svg"
-    caption="CSI 架构：controller 侧 sidecar（external-provisioner / external-attacher）负责卷的供给与挂接，node 侧由 kubelet 调 CSI 驱动的 NodeStage/NodePublish 完成挂载，驱动本身不需要感知 Kubernetes。" >}}
+![CSI 架构：controller 侧 sidecar（external-provisioner / external-attacher）负责卷的供给与挂接，node 侧由 kubelet 调 CSI 驱动的 NodeStage/NodePublish 完成挂载，驱动本身不需要感知 Kubernetes。](/images/posts/kubernetes/192-introducing-container-storage-interface/01-csi-arch.svg)
 
 更多细节请参阅 CSI 实现的[设计文档](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/storage/container-storage-interface.md)和[文档](https://github.com/kubernetes-csi/docs/wiki/Setup)。
 

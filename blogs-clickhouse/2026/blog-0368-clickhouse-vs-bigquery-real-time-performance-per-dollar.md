@@ -192,7 +192,7 @@ ClickHouse：**($28.68705 + $0.05055) × 58.286 = 1,674.99975**。BigQuery Capac
 
 > 结果：原始数据与预聚合从同一个被刷新的插入数据块出发、[同步前进](https://clickhouse.com/docs/resources/support-center/knowledge-base/materialized-views/are-materialized-views-inserted-asynchronously)，不需要独立的刷新周期。
 
-{{< figure src="/images/posts/clickhouse/blog-0368-clickhouse-vs-bigquery-real-time-performance-per-dollar/01-flow.svg" caption="两侧要做的准备是同样三步——列存、按 (sym, t) 排序、按 (sym, day) 预聚合；差别在于 ClickHouse 把它们放进写入路径同步完成，BigQuery 拆给流式写入、异步聚类与每分钟一次的 MV 刷新，落后部分留给查询时补算。" >}}
+![两侧要做的准备是同样三步——列存、按 (sym, t) 排序、按 (sym, day) 预聚合；差别在于 ClickHouse 把它们放进写入路径同步完成，BigQuery 拆给流式写入、异步聚类与每分钟一次的 MV 刷新，落后部分留给查询时补算。](/images/posts/clickhouse/blog-0368-clickhouse-vs-bigquery-real-time-performance-per-dollar/01-flow.svg)
 
 #### 这个四核摄入服务承担了多少工作？
 

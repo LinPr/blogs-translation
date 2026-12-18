@@ -307,8 +307,7 @@ gvenzl@gvenzl-rbp-0:~ $
 
 整套拓扑可以这样理解——控制面把状态写到外部 MariaDB，agent 节点注册到控制面，本地机器则通过一份 kubeconfig 接入：
 
-{{< figure src="/images/posts/cncf/1073-running-a-production-ready-raspbery-pi-kubernetes-cluster-at-home/01-cluster-topology.svg"
-    caption="六台树莓派组成的 K3s 集群：rbp-0 是控制面并接外部 MariaDB，rbp-1 到 rbp-5 以 agent 身份通过 6443 注册，MacBook 用拷贝出来的 kubeconfig 远程管理。" >}}
+![六台树莓派组成的 K3s 集群：rbp-0 是控制面并接外部 MariaDB，rbp-1 到 rbp-5 以 agent 身份通过 6443 注册，MacBook 用拷贝出来的 kubeconfig 远程管理。](/images/posts/cncf/1073-running-a-production-ready-raspbery-pi-kubernetes-cluster-at-home/01-cluster-topology.svg)
 
 ## 附加：从外部用 `kubectl` 访问集群
 

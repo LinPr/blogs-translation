@@ -46,8 +46,7 @@ spec:
 
 下图对比了两种创建路径下作者信息的不同归宿。
 
-{{< figure src="/images/posts/cncf/340-preserving-authorship-in-a-gitops-world-with-kyverno/01-why-author-lost.svg"
-    caption="两条路径的差别：资源由人直接创建时，AdmissionReview 里有真实用户名；由 GitOps 工具创建时只剩 ServiceAccount，作者信息在这一步丢失。" >}}
+![两条路径的差别：资源由人直接创建时，AdmissionReview 里有真实用户名；由 GitOps 工具创建时只剩 ServiceAccount，作者信息在这一步丢失。](/images/posts/cncf/340-preserving-authorship-in-a-gitops-world-with-kyverno/01-why-author-lost.svg)
 
 即便本例中名为 `argocd-application-controller` 的 ServiceAccount 是负责创建该资源的主体（principal），它并不是作者。这里真正需要的，是一种自动化手段，在流水线内部把作者信息加到由人操作创建的资源上。
 
@@ -91,8 +90,7 @@ spec:
 5. 你选定的 GitOps 工具被配置为监视 `/outgoing` 目录，并部署其中的内容。
 6. 新清单提交后，该工具把变更部署到集群。
 
-{{< figure src="/images/posts/cncf/340-preserving-authorship-in-a-gitops-world-with-kyverno/02-authorship-pipeline.svg"
-    caption="作者注入发生在清单进入 Git 之前：Kyverno CLI 用 --set 传入 PR 提交者，改性后的清单进入 outgoing/ 再由 GitOps 工具部署。" >}}
+![作者注入发生在清单进入 Git 之前：Kyverno CLI 用 --set 传入 PR 提交者，改性后的清单进入 outgoing/ 再由 GitOps 工具部署。](/images/posts/cncf/340-preserving-authorship-in-a-gitops-world-with-kyverno/02-authorship-pipeline.svg)
 
 ```
 name: Merge workflow

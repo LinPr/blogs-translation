@@ -21,7 +21,7 @@
 
 ---
 
-作为 Grafana Labs 的软件工程师，我一天里会反复看自己的 home dashboard。我在上面可视化很多东西 —— 我的训练、我待审的 pull request、[Grafana 博客更新](/blog/?pg=blog&plcmt=body-txt)、每日问候，以及最新的 xkcd 漫画 —— 但说实话，还有一件重要的事情我幻想能加进去：新 YouTube 视频的更新。
+作为 Grafana Labs 的软件工程师，我一天里会反复看自己的 home dashboard。我在上面可视化很多东西 —— 我的训练、我待审的 pull request、[Grafana 博客更新](https://grafana.com/blog/?pg=blog&plcmt=body-txt)、每日问候，以及最新的 xkcd 漫画 —— 但说实话，还有一件重要的事情我幻想能加进去：新 YouTube 视频的更新。
 
 事实证明这是可以做到的，而且你根本不需要 YouTube 账号！事实上，你甚至不需要对 YouTube 做任何需要认证的 API 调用，因为频道本身就是以 RSS feed 形式暴露的。
 
@@ -76,7 +76,7 @@ feed URL 的格式是这样的：
 
 ## 把 feed 接进 Grafana
 
-在 Grafana 里，你可以用 [Volkov Labs 的 RSS/Atom feed 数据源插件](/grafana/plugins/volkovlabs-rss-datasource/?pg=how-to-monitor-your-favorite-youtube-channels-in-grafana&plcmt=in-text)来添加 RSS feed。安装好插件后，进入 **Data sources** 添加一个新数据源。类型选择 RSS/Atom，起一个合适的名字，把上一步找到的 feed URL 粘贴进去。
+在 Grafana 里，你可以用 [Volkov Labs 的 RSS/Atom feed 数据源插件](https://grafana.com/grafana/plugins/volkovlabs-rss-datasource/?pg=how-to-monitor-your-favorite-youtube-channels-in-grafana&plcmt=in-text)来添加 RSS feed。安装好插件后，进入 **Data sources** 添加一个新数据源。类型选择 RSS/Atom，起一个合适的名字，把上一步找到的 feed URL 粘贴进去。
 
 %3Aquality(90)%2F&w=3840&q=75)
 

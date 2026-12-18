@@ -21,13 +21,13 @@ Tempo 2.0 带来了一个明显缺失的拼图：光有 trace 存储还不够，
 
 ---
 
-在 Grafana Labs，我们热爱 tracing，所以我们一直在埋头打磨 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)——一个开源、可高度扩展的分布式追踪后端。
+在 Grafana Labs，我们热爱 tracing，所以我们一直在埋头打磨 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)——一个开源、可高度扩展的分布式追踪后端。
 
 Tempo 刚刚发布了 [2.0 版本](https://github.com/grafana/tempo/releases/tag/v2.0.0)。配合这次发布，我们很高兴展示 TraceQL——一门为分布式追踪设计的强大新查询语言。本文会讲清楚我们为什么创造 TraceQL、它如何工作、你今天就能怎么用，以及后续迭代的计划。
 
 ## 为什么要加 TraceQL？
 
-分布式 trace 里蕴藏着海量信息，而自动插桩之类的工具让采集数据变得很容易。但从 trace 中提取价值要难得多。比如，Tempo 的 [metrics-generator](/docs/tempo/latest/metrics-generator/?pg=blog&plcmt=body-txt) 能把 trace 聚合成 service graph 和 span metrics，[exemplar](/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt) 则让你从 API 延迟的尖峰跳转到造成这次尖峰的那条 trace。但 trace 能做的远不止这些。
+分布式 trace 里蕴藏着海量信息，而自动插桩之类的工具让采集数据变得很容易。但从 trace 中提取价值要难得多。比如，Tempo 的 [metrics-generator](https://grafana.com/docs/tempo/latest/metrics-generator/?pg=blog&plcmt=body-txt) 能把 trace 聚合成 service graph 和 span metrics，[exemplar](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=blog&plcmt=body-txt) 则让你从 API 延迟的尖峰跳转到造成这次尖峰的那条 trace。但 trace 能做的远不止这些。
 
 trace 是事件在你的组件之间流动的轨迹。它具有树结构——有根、有分支、有叶子——任意位置都可以挂任意键值数据，当然还有时间戳。于是我们想探索：借助这种结构，能提出哪些新的问题？除了找出孤立的事件，我们能不能找出**事件的序列**？
 
@@ -37,8 +37,7 @@ trace 是事件在你的组件之间流动的轨迹。它具有树结构——�
 
 先回顾一下 trace 的结构。如下图所示，这是一条来自标准三层应用的 trace，包含负载均衡器（lb）、app 和数据库。左侧的树是从根上的负载均衡器开始、到调用数据库结束的事件序列。我展开了 app 中主 API 调用的详情，并标注了几个数据点。
 
-{{< figure src="/images/posts/grafana/1115-get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/01-trace-tree.svg"
-    caption="三层应用的 trace 树：根 span 在 lb，中间是 app 的 API 调用，叶子是若干次数据库访问；每个 span 都带 span name、service name、duration 与一组属性。" >}}
+![三层应用的 trace 树：根 span 在 lb，中间是 app 的 API 调用，叶子是若干次数据库访问；每个 span 都带 span name、service name、duration 与一组属性。](/images/posts/grafana/1115-get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/01-trace-tree.svg)
 
 1. **Span name**：这个事件的唯一文本，如 `HTTP GET - root`。
 2. **Service name**：创建这个 span 的组件名，如 `app`。在左侧树里可以看到好几个 span 都来自 `app`。
@@ -65,10 +64,9 @@ TraceQL 的核心是**找到 span**。让我们拿几个查询在这条 trace �
 
 `{ .service.name = "app" && (duration > 10s || .http.status_code >= 500 ) }`
 
-你可以在 [Grafana](/grafana/?pg=blog&plcmt=body-txt) 中 Tempo 数据源的全新使用体验里使用 TraceQL。TraceQL 查询编辑器带自动补全，结果以表格形式返回。每条命中的 trace 都会返回，并附带一个可展开的预览，展示这条 trace 中命中你查询的 span。
+你可以在 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=body-txt) 中 Tempo 数据源的全新使用体验里使用 TraceQL。TraceQL 查询编辑器带自动补全，结果以表格形式返回。每条命中的 trace 都会返回，并附带一个可展开的预览，展示这条 trace 中命中你查询的 span。
 
-{{< figure src="/images/posts/grafana/1115-get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/02-query-pipeline.svg"
-    caption="TraceQL 的执行路径：花括号条件先决定读哪些 Parquet 列，再逐 span 求值过滤，之后可串联管道阶段做聚合，最后返回命中的 trace。" >}}
+![TraceQL 的执行路径：花括号条件先决定读哪些 Parquet 列，再逐 span 求值过滤，之后可串联管道阶段做聚合，最后返回命中的 trace。](/images/posts/grafana/1115-get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing/02-query-pipeline.svg)
 
 在结果表格里，span ID 是新的深链，点开会打开对应 trace 并滚动到该 span。表格右侧那些会随查询变化的数据列，取决于查询里用到的过滤条件。这里我们按 service name、HTTP method 和 URL 搜索，所以这几列会带着命中的值出现。
 
@@ -133,7 +131,7 @@ TraceQL 有即时执行的管道，可以在返回结果前做额外的聚合与
 
 ### 列式读取
 
-TraceQL 由 Tempo 新的 [Parquet 列式格式](/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing&plcmt=in-text)驱动。它让 Tempo 只访问满足查询所需的数据。例如，如果你搜索 `{ .http.status_code >= 500 }`，Tempo 可以只加载 HTTP status code 相关的列，快速找出值匹配的 trace。这对性能有很有意思的含义：通过调整查询、在可能时收窄属性作用域，你能精确控制会访问哪些列，从而提升搜索速度、降低 Tempo 的资源消耗。如果你遵循 OpenTelemetry 的语义约定，下面两个查询等价，但第一个跑起来会高效得多：
+TraceQL 由 Tempo 新的 [Parquet 列式格式](https://grafana.com/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=get-to-know-traceql-a-powerful-new-query-language-for-distributed-tracing&plcmt=in-text)驱动。它让 Tempo 只访问满足查询所需的数据。例如，如果你搜索 `{ .http.status_code >= 500 }`，Tempo 可以只加载 HTTP status code 相关的列，快速找出值匹配的 trace。这对性能有很有意思的含义：通过调整查询、在可能时收窄属性作用域，你能精确控制会访问哪些列，从而提升搜索速度、降低 Tempo 的资源消耗。如果你遵循 OpenTelemetry 的语义约定，下面两个查询等价，但第一个跑起来会高效得多：
 
 `{ resource.service.name = "api" && span.http.url = "/method" }`
 
@@ -165,9 +163,9 @@ TraceQL 才刚刚开始。我们已经讲了如何用一门表达力极强的语
 
 ### 什么时候可用？
 
-TraceQL 的第一阶段现在已经可以在 [Tempo 2.0](/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=blog&plcmt=body-txt) 中使用。新的查询体验可以在 [Grafana 9.3+ 中预览](/docs/tempo/latest/traceql/query-editor/?pg=blog&plcmt=body-txt)。
+TraceQL 的第一阶段现在已经可以在 [Tempo 2.0](https://grafana.com/blog/2023/02/01/new-in-grafana-tempo-2.0-apache-parquet-as-the-default-storage-format-support-for-traceql/?pg=blog&plcmt=body-txt) 中使用。新的查询体验可以在 [Grafana 9.3+ 中预览](https://grafana.com/docs/tempo/latest/traceql/query-editor/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

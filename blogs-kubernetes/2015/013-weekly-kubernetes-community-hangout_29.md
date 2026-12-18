@@ -65,10 +65,10 @@
 
 下图示意这场演示里的组件位置与数据迁移路径：
 
-{{< figure src="/images/posts/kubernetes/013-weekly-kubernetes-community-hangout_29/01-flocker-integration.svg" caption="Flocker 的 control service 与 kube-master 同机部署，每个节点一个 agent 管理本地 ZFS 数据集；卷迁移时数据集整体搬到另一节点，容器重新挂载。" >}}
+![Flocker 的 control service 与 kube-master 同机部署，每个节点一个 agent 管理本地 ZFS 数据集；卷迁移时数据集整体搬到另一节点，容器重新挂载。](/images/posts/kubernetes/013-weekly-kubernetes-community-hangout_29/01-flocker-integration.svg)
 
-- [←上一篇](/blog/2015/04/borg-predecessor-to-kubernetes/)
-- [下一篇→](/blog/2015/05/appc-support-for-kubernetes-through-rkt/)
+- [←上一篇](https://kubernetes.io/blog/2015/04/borg-predecessor-to-kubernetes/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/appc-support-for-kubernetes-through-rkt/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

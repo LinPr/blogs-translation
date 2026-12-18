@@ -384,7 +384,7 @@ Chainlit 代码优先的路子为构建自定义 AI 应用的开发者提供了�
 
 ➡️ [了解如何在 Chainlit 中使用 ClickHouse MCP Server](https://clickhouse.com/docs/use-cases/AI/MCP/open-webui)
 
-{{< figure src="/images/posts/clickhouse/blog-0625-llm-chat-mcp-support/01-compare.svg" caption="两条接入 MCP 的路径：LibreChat、AnythingLLM、Chainlit 直接挂载 MCP Server，Open WebUI 则必须经 mcpo 把 MCP 转成 OpenAPI 端点。" >}}
+![两条接入 MCP 的路径：LibreChat、AnythingLLM、Chainlit 直接挂载 MCP Server，Open WebUI 则必须经 mcpo 把 MCP 转成 OpenAPI 端点。](/images/posts/clickhouse/blog-0625-llm-chat-mcp-support/01-compare.svg)
 
 ## ClickHouse MCP Server
 

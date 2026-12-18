@@ -30,13 +30,13 @@
 
 *Eldin：我记得是 2000 年代初。我在装 Slackware，还为了做一个 DIY 路由器插了几张网卡，那时候日志是决定性的。*
 
-又见面了！我们是 Solutions Engineering 的 Eldin 和 Christine——Grafana Labs 里一个热衷于把人和产品连起来的团队——现在回来继续履职。由于我们那篇关于 [ServiceNow 数据源插件](/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=blog&plcmt=body-txt) 的博客反响和互动超出预期，我们决定再次联手，介绍另一个我们最喜欢的 Enterprise 插件：[Splunk](/grafana/plugins/grafana-splunk-datasource?pg=blog&plcmt=body-txt)！
+又见面了！我们是 Solutions Engineering 的 Eldin 和 Christine——Grafana Labs 里一个热衷于把人和产品连起来的团队——现在回来继续履职。由于我们那篇关于 [ServiceNow 数据源插件](https://grafana.com/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=blog&plcmt=body-txt) 的博客反响和互动超出预期，我们决定再次联手，介绍另一个我们最喜欢的 Enterprise 插件：[Splunk](https://grafana.com/grafana/plugins/grafana-splunk-datasource?pg=blog&plcmt=body-txt)！
 
 ## Splunk 为什么特别
 
 无论你处在技术栈的哪一层，日志都无处不在，并且为排障和更广泛的业务分析提供了极有价值的洞察。Splunk 是领先的日志管理方案，在各式各样的组织里都被广泛采用，而我们也清楚地听到大家为什么选它：它把这件事做得*真的*很好。（我们也这么认为。）
 
-有了我们的 Splunk 插件，你可以继续享用 Splunk 里你喜欢的一切（日志的采集、存储和索引，一个都不少！），同时不必在「把全部数据源集中可视化在哪里」这件事上妥协（我们希望是 [Grafana](/oss/?pg=blog&plcmt=body-txt)）。结果是什么？一个灵活的[单一视图](/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=everything-you-need-to-know-about-the-splunk-plugin-for-grafana&plcmt=in-text)，把衡量系统健康度的底层指标放在一起，让你能快速做关联和调试，从而缩短 [MTTR](/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=body-txt)。
+有了我们的 Splunk 插件，你可以继续享用 Splunk 里你喜欢的一切（日志的采集、存储和索引，一个都不少！），同时不必在「把全部数据源集中可视化在哪里」这件事上妥协（我们希望是 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)）。结果是什么？一个灵活的[单一视图](https://grafana.com/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=everything-you-need-to-know-about-the-splunk-plugin-for-grafana&plcmt=in-text)，把衡量系统健康度的底层指标放在一起，让你能快速做关联和调试，从而缩短 [MTTR](https://grafana.com/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=body-txt)。
 
 举个例子：
 
@@ -49,22 +49,22 @@
 ## 几条小技巧
 
 - 配置数据源时，打开 **Advanced options** 区域，用上 Splunk 专有的功能，比如搜索性能优化档位（Fast、Verbose 和 Smart）以及 streaming。
-- 点开 **Permissions** 标签页可以启用[数据源权限](/docs/grafana/latest/permissions/datasource_permissions/?pg=blog&plcmt=body-txt)，这是一个 Enterprise 功能，用来控制谁能查询这个数据源。
-- 想用 metric 和 table 之外的形式看 Splunk 数据？用 [Logs panel](/docs/grafana/latest/visualizations/logs-panel/?pg=blog&plcmt=body-txt)，把日志行和一张相关进程的图表面板放在一起看。
-- 别忘了在 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 面板里用 Splunk！配合分屏选项，你可以试查询、查日志，还能并排比较两个数据源。
+- 点开 **Permissions** 标签页可以启用[数据源权限](https://grafana.com/docs/grafana/latest/permissions/datasource_permissions/?pg=blog&plcmt=body-txt)，这是一个 Enterprise 功能，用来控制谁能查询这个数据源。
+- 想用 metric 和 table 之外的形式看 Splunk 数据？用 [Logs panel](https://grafana.com/docs/grafana/latest/visualizations/logs-panel/?pg=blog&plcmt=body-txt)，把日志行和一张相关进程的图表面板放在一起看。
+- 别忘了在 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 面板里用 Splunk！配合分屏选项，你可以试查询、查日志，还能并排比较两个数据源。
 - 如果你在写 SPL 查询时需要帮助，可以用自动补全。
 
-想了解更多关于 Splunk 插件的信息——它对拥有 Grafana Cloud 账号或 Grafana Enterprise 授权的客户可用——可以看 [Splunk 解决方案页](/solutions/splunk/visualize/?pg=blog&plcmt=body-txt) 或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Splunk&pg=blog&plcmt=body-txt)。
+想了解更多关于 Splunk 插件的信息——它对拥有 Grafana Cloud 账号或 Grafana Enterprise 授权的客户可用——可以看 [Splunk 解决方案页](https://grafana.com/solutions/splunk/visualize/?pg=blog&plcmt=body-txt) 或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Splunk&pg=blog&plcmt=body-txt)。
 
 ## 结语
 
-记住，日志只是[可观测性方程](/blog/2019/10/21/whats-next-for-observability/?pg=blog&plcmt=body-txt)里的一项。你越能把日志和指标关联起来，越能在 dashboard 里加上数据和[面板链接](/docs/grafana/latest/linking/panel-links/?pg=everything-you-need-to-know-about-the-splunk-plugin-for-grafana&plcmt=in-text)，团队响应故障、找到根因、复盘改进再往前走的速度就越快。
+记住，日志只是[可观测性方程](https://grafana.com/blog/2019/10/21/whats-next-for-observability/?pg=blog&plcmt=body-txt)里的一项。你越能把日志和指标关联起来，越能在 dashboard 里加上数据和[面板链接](https://grafana.com/docs/grafana/latest/linking/panel-links/?pg=everything-you-need-to-know-about-the-splunk-plugin-for-grafana&plcmt=in-text)，团队响应故障、找到根因、复盘改进再往前走的速度就越快。
 
-如果你没用 Splunk，或者想要一个替代的日志方案、同时还能像高手一样调试，可以试试 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)——它是 Grafana 的开源答案，一个高性价比、可水平扩展的日志聚合器，装上就能跑。
+如果你没用 Splunk，或者想要一个替代的日志方案、同时还能像高手一样调试，可以试试 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)——它是 Grafana 的开源答案，一个高性价比、可水平扩展的日志聚合器，装上就能跑。
 
 好了，今天的时间就到这里，欢迎在 [Twitter](https://twitter.com/grafana/) 上找到我们，分享你对 Splunk 插件的反馈和你的成功案例。下次见！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Splunk)**，不限指标、日志、链路和用户数量，长期保留，并且可以使用一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Splunk)**，不限指标、日志、链路和用户数量，长期保留，并且可以使用一个 Enterprise 插件。*
 
 ---
 

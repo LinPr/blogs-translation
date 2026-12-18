@@ -45,8 +45,7 @@ Grafana 很适合 Meterbolic 项目，因为项目的一部分工作是把特定
 
 Smith 说，基金会之所以被 Grafana 吸引，是因为它从一开始就易于使用。「Grafana 提供的是一套开箱即用的方案，」他说。「它支持登录与用户安全，而且我们喜欢这一点：开发者与普通用户都能轻松创建 panel 和复杂 dashboard、视图、注释（annotation）以及告警（alert）。」
 
-{{< figure src="/images/posts/grafana/558-how-grafana-is-helping-the-difference-foundation-visualize-medical-data-in-their-fight-against-a-global-pandemic/01-data-flow.svg"
-    caption="Meterbolic 的数据链路：血检设备与可穿戴设备产生离散低频测量，App 负责采集与用户隔离，Julia 后端算出代谢响应，Grafana 把曲线与正常范围叠加成受试者能读懂的图。" >}}
+![Meterbolic 的数据链路：血检设备与可穿戴设备产生离散低频测量，App 负责采集与用户隔离，Julia 后端算出代谢响应，Grafana 把曲线与正常范围叠加成受试者能读懂的图。](/images/posts/grafana/558-how-grafana-is-helping-the-difference-foundation-visualize-medical-data-in-their-fight-against-a-global-pandemic/01-data-flow.svg)
 
 数据是离散且低频的：一次测量只有十几个点，因此链路的重心不在吞吐，而在「算得对、画得清、讲得明白」——Julia 负责算，Grafana 负责把结果和正常范围放在同一张图里。
 
@@ -66,7 +65,7 @@ Meterbolic 的数据是离散的、低数据量的。它直接来自自家 App�
 
 最受欢迎的图是多分子的餐后响应曲线，以及 D3 Gauge——后者也出现在基金会的 App 里。
 
-Smith 还指出，使用 Grafana 的「一大优势」是团队可以在[关闭 sanitize 设置](/docs/grafana/latest/administration/configuration/?pg=how-grafana-is-helping-the-difference-foundation-visualize-medical-data-in-their-fight-against-a-global-pandemic&plcmt=in-text#disable_sanitize_html)的情况下运行任意代码，这让他们「能在面板里做任何在 iframe 或浏览器里能做的事。我是从 Grafana 创始人 Torkel Ödegaard 的一篇帖子里学到的。」*[注：因为这不安全，只有在有防火墙的前提下才建议这么做。]*
+Smith 还指出，使用 Grafana 的「一大优势」是团队可以在[关闭 sanitize 设置](https://grafana.com/docs/grafana/latest/administration/configuration/?pg=how-grafana-is-helping-the-difference-foundation-visualize-medical-data-in-their-fight-against-a-global-pandemic&plcmt=in-text#disable_sanitize_html)的情况下运行任意代码，这让他们「能在面板里做任何在 iframe 或浏览器里能做的事。我是从 Grafana 创始人 Torkel Ödegaard 的一篇帖子里学到的。」*[注：因为这不安全，只有在有防火墙的前提下才建议这么做。]*
 
 他说，最近团队一直在写插件，「这样我们就能优雅地支持 d3js 之类的原生图表」。
 

@@ -76,8 +76,7 @@
 
 两项改动分别落在链路的哪一段，可以对照下图：
 
-{{< figure src="/images/posts/kubernetes/151-scalability-updates-in-kubernetes-1-6/01-storage-path.svg"
-    caption="两项结构性改动的位置：通信格式在 1.3 已换成 protobuf，落盘格式到 1.6 才换，前提是存储后端先迁到 etcd v3。" >}}
+![两项结构性改动的位置：通信格式在 1.3 已换成 protobuf，落盘格式到 1.6 才换，前提是存储后端先迁到 etcd v3。](/images/posts/kubernetes/151-scalability-updates-in-kubernetes-1-6/01-storage-path.svg)
 
 > 💡 **译注**：为什么 watch 会成为 etcd v2 的硬瓶颈？Kubernetes 的控制器模式是「watch + 本地缓存」——每个控制器对关心的一类资源开一条长连接，靠增量事件维护内存里的 informer 缓存，而不是反复 list。集群越大，单个 watcher 需要接收的事件流越密（5,000 节点时要求每秒 500+ 条），etcd v2 的 watch 实现无法在这个量级上稳定推送，控制器就会落后于真实状态，表现为调度和调谐变慢。这也是为什么换存储后端是「能不能上 5,000 节点」的前提，而不是单纯存得下存不下的问题。
 
@@ -93,7 +92,7 @@
 
 **下一步是什么？**
 
-人们常问我们打算把 Kubernetes 的可伸缩性推进到多远。目前，我们**没有**计划在接下来几个版本里把（SLO 范围内的）可伸缩性提高到 5,000 节点以上。如果你需要超过 5,000 节点的集群，我们建议用 [Federation](/docs/concepts/cluster-administration/federation/) 把多个 Kubernetes 集群聚合起来。
+人们常问我们打算把 Kubernetes 的可伸缩性推进到多远。目前，我们**没有**计划在接下来几个版本里把（SLO 范围内的）可伸缩性提高到 5,000 节点以上。如果你需要超过 5,000 节点的集群，我们建议用 [Federation](https://kubernetes.io/docs/concepts/cluster-administration/federation/) 把多个 Kubernetes 集群聚合起来。
 
 但这不代表我们会停下可伸缩性和性能方面的工作。正如本文开头所说，我们的首要任务是细化现有的两条 SLO，并引入覆盖系统更多部分（例如网络）的新 SLO。这项工作已经在 Scalability SIG 内启动，对于如何定义性能 SLO 我们已经取得显著进展，应该会在接下来一个月内完成。
 

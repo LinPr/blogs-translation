@@ -27,8 +27,7 @@
 
 下图把这个 Hub 承载的几类活动放在一起，方便一眼看清时间该花在哪：
 
-{{< figure src="/images/posts/cncf/1007-get-to-know-our-new-dei-community-hub-at-kubecon-cloudnativecon-north-america-2024/01-hub.svg"
-    caption="DEI Community Hub 的活动构成：同一个物理空间在不同时段承载社群聚会、工作坊、炉边谈话、手语课与小组导师。" >}}
+![DEI Community Hub 的活动构成：同一个物理空间在不同时段承载社群聚会、工作坊、炉边谈话、手语课与小组导师。](/images/posts/cncf/1007-get-to-know-our-new-dei-community-hub-at-kubecon-cloudnativecon-north-america-2024/01-hub.svg)
 
 ### **别错过社群聚会！**
 

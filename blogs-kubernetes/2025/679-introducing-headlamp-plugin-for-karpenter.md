@@ -30,7 +30,7 @@ Headlamp 的 Karpenter 插件希望让 Kubernetes 用户和运维人员更容易
 
 下图是插件的数据来源：它自己不落任何状态，所有信息都通过 API server 观察得到。
 
-{{< figure src="/images/posts/kubernetes/679-introducing-headlamp-plugin-for-karpenter/01-plugin-data-path.svg" caption="Headlamp UI 里的 Karpenter 插件通过 API server watch Karpenter 的 CRD（NodePool、NodeClaim、NodeClass）与 Pod、Node 等原生对象，写入操作也回到 API server 由 Karpenter 控制器执行。" >}}
+![Headlamp UI 里的 Karpenter 插件通过 API server watch Karpenter 的 CRD（NodePool、NodeClaim、NodeClass）与 Pod、Node 等原生对象，写入操作也回到 API server 由 Karpenter 控制器执行。](/images/posts/kubernetes/679-introducing-headlamp-plugin-for-karpenter/01-plugin-data-path.svg)
 
 ## Karpenter 资源与 Kubernetes 资源的关系图
 

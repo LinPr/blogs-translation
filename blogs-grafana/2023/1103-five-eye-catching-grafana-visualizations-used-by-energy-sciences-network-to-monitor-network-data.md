@@ -26,11 +26,11 @@ ESnet（Energy Sciences Network）是一条为支撑科学研究而建设的高�
 
 为了实现这一使命，我们需要确保网络尽可能顺畅地运行。其中一个关键环节，是采集关于网络的广泛遥测数据。由于科学是一个端到端的过程、会跨越许多网络，我们也参与了多个外部协作，例如 [NetSage](https://netsage.global) 与 [perfSONAR](https://www.perfsonar.net)，以确保其他网络也具备完成这类采集所需的工具。
 
-[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 在可视化与理解我们采集的数据方面扮演着重要角色——无论是在内部工作中，还是作为协作的一部分。具体来说，我们把 Grafana 用作 Stardust 环境中的可视化组件。Stardust 测量网络活动与使用情况，让我们得以窥见网络流量、科学数据传输活动等。这使我们能够预测容量需求，并轻松查看基础设施上的流量高峰。Grafana 自带大量[预构建的 panel 插件](/grafana/plugins/?pg=blog&plcmt=body-txt)，非常适合做可视化；但它同时也是一个可扩展的架构，允许我们为自己的网络分析场景创建定制可视化。
+[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 在可视化与理解我们采集的数据方面扮演着重要角色——无论是在内部工作中，还是作为协作的一部分。具体来说，我们把 Grafana 用作 Stardust 环境中的可视化组件。Stardust 测量网络活动与使用情况，让我们得以窥见网络流量、科学数据传输活动等。这使我们能够预测容量需求，并轻松查看基础设施上的流量高峰。Grafana 自带大量[预构建的 panel 插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)，非常适合做可视化；但它同时也是一个可扩展的架构，允许我们为自己的网络分析场景创建定制可视化。
 
 ## ESnet 的网络数据采集
 
-先简要看一下我们的技术栈。我们从网络中的各类设备采集多种类型的原始数据，然后使用一组运行在 Google Cloud Platform（GCP）上的服务来摄取这些数据：Kafka 消息总线负责传输，Logstash 负责处理，Elasticsearch 负责存储。我们通过 [Grafana 的 Elasticsearch 数据源插件](/grafana/plugins/elasticsearch/?pg=blog&plcmt=body-txt)查询这些数据，并在专门为网络工程师设计的一系列 dashboard 上展示。
+先简要看一下我们的技术栈。我们从网络中的各类设备采集多种类型的原始数据，然后使用一组运行在 Google Cloud Platform（GCP）上的服务来摄取这些数据：Kafka 消息总线负责传输，Logstash 负责处理，Elasticsearch 负责存储。我们通过 [Grafana 的 Elasticsearch 数据源插件](https://grafana.com/grafana/plugins/elasticsearch/?pg=blog&plcmt=body-txt)查询这些数据，并在专门为网络工程师设计的一系列 dashboard 上展示。
 
 下图是这条从设备到 dashboard 的数据链路：
 
@@ -49,7 +49,7 @@ ESnet（Energy Sciences Network）是一条为支撑科学研究而建设的高�
 
 ### 通过插件扩展 Grafana
 
-在 NetSage 项目的外部协作与内部 Stardust 工作的双重驱动下，我们陆续向 [Grafana 社区插件页](/grafana/plugins/?pg=blog&plcmt=body-txt)发布了多个插件，供其他用户使用。这些插件包括：[Sankey Panel](/grafana/plugins/netsage-sankey-panel/?pg=blog&plcmt=body-txt)、[Slope Graph](/grafana/plugins/netsage-slopegraph-panel/?pg=blog&plcmt=body-txt)、[Bump Chart](/grafana/plugins/netsage-bumpchart-panel/?pg=blog&plcmt=body-txt)、[Chord Diagram](/grafana/plugins/esnet-chord-panel/?pg=blog&plcmt=body-txt)，以及最近的 [Matrix Panel](/grafana/plugins/esnet-matrix-panel/?pg=blog&plcmt=body-txt)。
+在 NetSage 项目的外部协作与内部 Stardust 工作的双重驱动下，我们陆续向 [Grafana 社区插件页](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)发布了多个插件，供其他用户使用。这些插件包括：[Sankey Panel](https://grafana.com/grafana/plugins/netsage-sankey-panel/?pg=blog&plcmt=body-txt)、[Slope Graph](https://grafana.com/grafana/plugins/netsage-slopegraph-panel/?pg=blog&plcmt=body-txt)、[Bump Chart](https://grafana.com/grafana/plugins/netsage-bumpchart-panel/?pg=blog&plcmt=body-txt)、[Chord Diagram](https://grafana.com/grafana/plugins/esnet-chord-panel/?pg=blog&plcmt=body-txt)，以及最近的 [Matrix Panel](https://grafana.com/grafana/plugins/esnet-matrix-panel/?pg=blog&plcmt=body-txt)。
 
 ### Sankey Panel
 
@@ -69,7 +69,7 @@ chord diagram 为我们提供了一种有趣的方式来可视化站点之类的
 
 ### Matrix Panel
 
-这个插件是为了复刻 perfSONAR 项目中一个流行的可视化——展示两点之间的一组网络测量结果。现在 Stardust 也摄取了 perfSONAR 的数据，我们希望能把这些关键可视化放到 Grafana dashboard 上。Matrix Panel 插件相当直接——它可视化任意两个类别之间的关系。Grafana 有许多不同的[热力图插件](/grafana/plugins/?search=heatmap%2F%3Fpg&plcmt=body-txt&pg=five-eye-catching-grafana-visualizations-used-by-energy-sciences-network-to-monitor-network-data)，但它们都要求其中一个轴是时间序列数据，而 Matrix 插件有两个分类轴。
+这个插件是为了复刻 perfSONAR 项目中一个流行的可视化——展示两点之间的一组网络测量结果。现在 Stardust 也摄取了 perfSONAR 的数据，我们希望能把这些关键可视化放到 Grafana dashboard 上。Matrix Panel 插件相当直接——它可视化任意两个类别之间的关系。Grafana 有许多不同的[热力图插件](https://grafana.com/grafana/plugins/?search=heatmap%2F%3Fpg&plcmt=body-txt&pg=five-eye-catching-grafana-visualizations-used-by-energy-sciences-network-to-monitor-network-data)，但它们都要求其中一个轴是时间序列数据，而 Matrix 插件有两个分类轴。
 
 ## 下一步
 

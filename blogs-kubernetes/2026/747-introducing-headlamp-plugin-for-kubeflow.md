@@ -44,7 +44,7 @@ Headlamp Kubeflow 插件直接从 Kubernetes API server 读取数据来回答这
 
 下图对比了两条读路径：
 
-{{< figure src="/images/posts/kubernetes/747-introducing-headlamp-plugin-for-kubeflow/01-read-path.svg" caption="传统 ML 仪表盘只认自己的 API 与数据库，Pod 层在它的视野之外；Headlamp 插件直接读 API server 里的 Kubeflow CRD，因此 CRD 状态与底下 Pod、PVC、Event 出现在同一个界面。" >}}
+![传统 ML 仪表盘只认自己的 API 与数据库，Pod 层在它的视野之外；Headlamp 插件直接读 API server 里的 Kubeflow CRD，因此 CRD 状态与底下 Pod、PVC、Event 出现在同一个界面。](/images/posts/kubernetes/747-introducing-headlamp-plugin-for-kubeflow/01-read-path.svg)
 
 ## 插件覆盖的范围
 

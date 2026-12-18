@@ -45,8 +45,7 @@ Ingress 控制器协调流入（ingress）以及可能流出（egress）Kubernet
 
 > 💡 **译注**：南北向（north-south）指集群与外部世界之间的流量，客户端在集群外；东西向（east-west）指集群内部服务之间的流量。之所以要区分，是因为两者的关注点完全不同——前者关心 TLS 终止、路由规则、限流，后者关心 mTLS、重试、超时、服务发现。Ingress 控制器和服务网格在功能上有重叠（都能做负载均衡），但解决的是不同方向的流量问题，所以才会有「是不是两个都要」的争论。
 
-{{< figure src="/images/posts/cncf/252-10-critical-kubernetes-tools-and-how-to-debug-them/01-traffic.svg"
-    caption="南北向流量由 Ingress 控制器在集群边界收口，东西向流量由服务网格的 sidecar 在 Pod 之间接管；两者功能有重叠，但作用域不同。" >}}
+![南北向流量由 Ingress 控制器在集群边界收口，东西向流量由服务网格的 sidecar 在 Pod 之间接管；两者功能有重叠，但作用域不同。](/images/posts/cncf/252-10-critical-kubernetes-tools-and-how-to-debug-them/01-traffic.svg)
 
 ## 1. 调试 Istio
 
@@ -262,8 +261,7 @@ spec:
 
 用 Pulumi，你可以用完整的编程语言来编写——或者说定义——你的基础设施：Go、Python、C#、原生 JS 和 TypeScript。Terraform 用 HCL 定义基础设施，再用一个 JSON 状态文件来跟踪它。而 Ansible 用 YAML 定义基础设施，本质上是无状态的。选项从这里继续展开。
 
-{{< figure src="/images/posts/cncf/252-10-critical-kubernetes-tools-and-how-to-debug-them/02-tool-map.svg"
-    caption="十款工具按调试入口分成两层：管流量的控制面（Ingress 控制器、服务网格）和管基础设施的声明式工具（包管理、配置管理、IaC），每类各有自己的日志开关。" >}}
+![十款工具按调试入口分成两层：管流量的控制面（Ingress 控制器、服务网格）和管基础设施的声明式工具（包管理、配置管理、IaC），每类各有自己的日志开关。](/images/posts/cncf/252-10-critical-kubernetes-tools-and-how-to-debug-them/02-tool-map.svg)
 
 ## 6. 调试 [Helm](https://helm.sh/docs/chart_template_guide/debugging/#helm)
 

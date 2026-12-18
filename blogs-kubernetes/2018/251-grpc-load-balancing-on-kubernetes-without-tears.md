@@ -42,8 +42,7 @@ gRPC 正在成为应用开发者越来越常见的选择。与 JSON-over-HTTP �
 
 下图对比两种均衡粒度在这个场景下的差别：
 
-{{< figure src="/images/posts/kubernetes/251-grpc-load-balancing-on-kubernetes-without-tears/01-connection-vs-request.svg"
-    caption="连接级均衡在 TCP 握手时就把流量钉死到单个 Pod；请求级均衡必须解析 HTTP/2 帧头，逐请求重新选目标，因此决策点要抬到 L5/L7。" >}}
+![连接级均衡在 TCP 握手时就把流量钉死到单个 Pod；请求级均衡必须解析 HTTP/2 帧头，逐请求重新选目标，因此决策点要抬到 L5/L7。](/images/posts/kubernetes/251-grpc-load-balancing-on-kubernetes-without-tears/01-connection-vs-request.svg)
 
 ## 为什么 HTTP/1.1 不受影响？
 
@@ -63,7 +62,7 @@ HTTP/1.1 同样有长连接的概念，却没有出现这个问题，原因是 H
 
 **第一，应用自己维护目标池。** 应用代码可以手动维护一个用于负载均衡的目标池，再让 gRPC 客户端[使用这个池](https://godoc.org/google.golang.org/grpc/balancer)。这种做法控制力最强，但在 Kubernetes 这样的环境里会非常复杂：Pod 会被重新调度，目标池一直在变，应用得自己去 watch Kubernetes API，保持 Pod 列表最新。
 
-**第二，用 headless service 加 DNS。** 在 Kubernetes 里，我们可以把应用部署成 [headless service](/docs/concepts/services-networking/service/#headless-services)。这种情况下，Kubernetes 会在该服务的 DNS 记录里[创建多条 A 记录](/docs/concepts/services-networking/service/#headless-services)。如果 gRPC 客户端足够先进，它能自动根据这些 DNS 记录维护负载均衡池。但这个方案把我们限制在特定的 gRPC 客户端上，而且很难做到整个集群只用 headless service。
+**第二，用 headless service 加 DNS。** 在 Kubernetes 里，我们可以把应用部署成 [headless service](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services)。这种情况下，Kubernetes 会在该服务的 DNS 记录里[创建多条 A 记录](https://kubernetes.io/docs/concepts/services-networking/service/#headless-services)。如果 gRPC 客户端足够先进，它能自动根据这些 DNS 记录维护负载均衡池。但这个方案把我们限制在特定的 gRPC 客户端上，而且很难做到整个集群只用 headless service。
 
 **第三，用轻量代理。** 这是第三条路，下文重点讲。
 
@@ -73,8 +72,7 @@ HTTP/1.1 同样有长连接的概念，却没有出现这个问题，原因是 H
 
 这意味着，当我们把 Linkerd 加到某个服务上时，它会为每个 Pod 附加一个极小、极快的代理，这些代理会 watch Kubernetes API 并自动完成 gRPC 负载均衡。我们的部署形态就变成了下图这样。
 
-{{< figure src="/images/posts/kubernetes/251-grpc-load-balancing-on-kubernetes-without-tears/02-linkerd-sidecar.svg"
-    caption="每个 Pod 里多一个 linkerd-proxy：出站请求交给本机代理，代理按实时延迟挑选目标，再用独立的 HTTP/2 连接把请求发过去，接收端的代理转发给本机应用。" >}}
+![每个 Pod 里多一个 linkerd-proxy：出站请求交给本机代理，代理按实时延迟挑选目标，再用独立的 HTTP/2 连接把请求发过去，接收端的代理转发给本机应用。](/images/posts/kubernetes/251-grpc-load-balancing-on-kubernetes-without-tears/02-linkerd-sidecar.svg)
 
 用 Linkerd 有几个好处。
 

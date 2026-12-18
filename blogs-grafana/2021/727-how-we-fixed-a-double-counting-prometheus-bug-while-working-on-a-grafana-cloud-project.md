@@ -23,7 +23,7 @@
 
 我在 Grafana Labs 做软件工程师，最近参与了一个生成 PromQL 查询的项目。我们验证生成查询正确性的手段之一，是一套集成测试：把生成的 PromQL 拿到本地启动的 Prometheus 查询引擎上、喂上测试数据执行，再断言结果符合预期。
 
-这套集成测试极其有用，帮我们发现了查询生成器里的不少问题，其中一次，还发现了 [Prometheus](/oss/prometheus/?pg=how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project&plcmt=in-text) 自身的一个 bug。这篇博客就讲讲我们是怎么发现它、它由什么引起、以及怎么修的。
+这套集成测试极其有用，帮我们发现了查询生成器里的不少问题，其中一次，还发现了 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project&plcmt=in-text) 自身的一个 bug。这篇博客就讲讲我们是怎么发现它、它由什么引起、以及怎么修的。
 
 ## 看到重影
 
@@ -66,7 +66,7 @@
 
 为了把解释讲清楚，我们来（简化地）走一遍这个迭代器 bug 如何导致集成测试失败。
 
-{{< figure src="/images/posts/grafana/727-how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project/01-iterator-bug.svg" caption="bug 的触发过程：Seek() 只推进了内层 xorIterator，memSafeIterator 仍停在 0s；随后 Next() 让它「追上」到 30s 时按缓冲区逻辑再读一次同一个样本，于是 30s 的值被计入两遍。" >}}
+![bug 的触发过程：Seek() 只推进了内层 xorIterator，memSafeIterator 仍停在 0s；随后 Next() 让它「追上」到 30s 时按缓冲区逻辑再读一次同一个样本，于是 30s 的值被计入两遍。](/images/posts/grafana/727-how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project/01-iterator-bug.svg)
 
 一开始，内部的 `xorIterator` 和 `memSafeIterator` 都指向 0s 处的首个样本。要求值 0s 处的 `sum_over_time()`，就读取 0s 处的样本值。由于该样本不在缓冲区里，用的是内部迭代器的结果（也就是 5）。
 
@@ -100,7 +100,7 @@
 
 ## 结语
 
-加入 Grafana Labs 九个月以来，我做过指标摄取和查询翻译，了解了若干监控系统，也开始给开源项目做贡献。这个 Prometheus 重复计数的 bug，只是我遇到的有趣问题之一。如果这类工作让你感兴趣，[我们在招人](/about/careers/open-positions/?pg=how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project&plcmt=in-text)！
+加入 Grafana Labs 九个月以来，我做过指标摄取和查询翻译，了解了若干监控系统，也开始给开源项目做贡献。这个 Prometheus 重复计数的 bug，只是我遇到的有趣问题之一。如果这类工作让你感兴趣，[我们在招人](https://grafana.com/about/careers/open-positions/?pg=how-we-fixed-a-double-counting-prometheus-bug-while-working-on-a-grafana-cloud-project&plcmt=in-text)！
 
 ---
 

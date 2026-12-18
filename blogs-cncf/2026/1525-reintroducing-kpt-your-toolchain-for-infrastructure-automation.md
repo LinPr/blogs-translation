@@ -52,8 +52,7 @@ kpt 支持一个 Kubernetes 资源描述符包的完整生命周期。CLI 支持
 
 下图是这条生命周期里「特化」这一步的位置——注意最终产物是磁盘上的纯 YAML，而不是渲染过程中的中间态：
 
-{{< figure src="/images/posts/cncf/1525-reintroducing-kpt-your-toolchain-for-infrastructure-automation/01-package-lifecycle.svg"
-    caption="kpt 把「基础包 → 函数串联特化 → 站点专属包 → 应用」串成一条链：pipeline 里的 validators / mutators 把上游 KRM 模板原地改写成目标站的纯 YAML，因此进入集群的正是文件系统里那一份。" >}}
+![kpt 把「基础包 → 函数串联特化 → 站点专属包 → 应用」串成一条链：pipeline 里的 validators / mutators 把上游 KRM 模板原地改写成目标站的纯 YAML，因此进入集群的正是文件系统里那一份。](/images/posts/cncf/1525-reintroducing-kpt-your-toolchain-for-infrastructure-automation/01-package-lifecycle.svg)
 
 不过 kpt 是模块化的，可以集成进任何已有的以 Kubernetes 为中心的工具链，只提供其中一部分或全部自动化能力。
 

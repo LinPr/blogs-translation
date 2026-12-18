@@ -21,13 +21,13 @@
 
 ---
 
-在 Grafana Labs，我们一直在想办法为客户提供更多运行 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt)（GEM）的平台选择。作为这项使命的一部分，我们很高兴地宣布 GEM 已新增对 Red Hat OpenShift 4.x 的支持。
+在 Grafana Labs，我们一直在想办法为客户提供更多运行 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt)（GEM）的平台选择。作为这项使命的一部分，我们很高兴地宣布 GEM 已新增对 Red Hat OpenShift 4.x 的支持。
 
-你可能已经知道，GEM 是一款领先的企业级指标解决方案。它在指标采集、存储和管理控制上有独特的做法，让公司能够安全地大规模运行，并显著降低运维成本。GEM 由 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 开源项目驱动，用于云原生指标聚合，并由该项目的 maintainer 构建。
+你可能已经知道，GEM 是一款领先的企业级指标解决方案。它在指标采集、存储和管理控制上有独特的做法，让公司能够安全地大规模运行，并显著降低运维成本。GEM 由 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 开源项目驱动，用于云原生指标聚合，并由该项目的 maintainer 构建。
 
-Red Hat OpenShift 是领先的本地部署（on-premises）企业级 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案之一，同时也能运行在各种云环境中。我们最近刚为 [Grafana Enterprise Logs 增加了 Red Hat OpenShift 4.x 支持](/blog/2022/05/26/how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift/?pg=blog&plcmt=body-txt)。现在，那些已经把 OpenShift 作为标准、或在云厂商环境或本地使用 OpenShift 的客户，都可以用上 Grafana Enterprise Metrics 了。
+Red Hat OpenShift 是领先的本地部署（on-premises）企业级 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案之一，同时也能运行在各种云环境中。我们最近刚为 [Grafana Enterprise Logs 增加了 Red Hat OpenShift 4.x 支持](https://grafana.com/blog/2022/05/26/how-to-deploy-grafana-enterprise-logs-on-red-hat-openshift/?pg=blog&plcmt=body-txt)。现在，那些已经把 OpenShift 作为标准、或在云厂商环境或本地使用 OpenShift 的客户，都可以用上 Grafana Enterprise Metrics 了。
 
-通过把 Red Hat OpenShift 和 GEM 结合起来，Grafana Labs 为你提供了一个将两者都用于企业级指标方案的机会。它保证指标被采集起来，并且可以用 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 这个极其强大灵活的查询语言来获取信息。这样一来，你就能及时定位问题，并仅凭采集到的指标与 PromQL 就完成指标分析。
+通过把 Red Hat OpenShift 和 GEM 结合起来，Grafana Labs 为你提供了一个将两者都用于企业级指标方案的机会。它保证指标被采集起来，并且可以用 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 这个极其强大灵活的查询语言来获取信息。这样一来，你就能及时定位问题，并仅凭采集到的指标与 PromQL 就完成指标分析。
 
 把它配起来很容易，我们开始吧。
 
@@ -41,8 +41,7 @@ Red Hat OpenShift 是领先的本地部署（on-premises）企业级 [Kubernetes
 
 下图是这套部署里各部分的对应关系——从 OpenShift 的安全模型到最终跑起来的 Mimir 组件：
 
-{{< figure src="/images/posts/grafana/983-how-to-deploy-grafana-enterprise-metrics-on-red-hat-openshift/01-deploy-steps.svg"
-    caption="部署路径：先在 OpenShift 里建 project（等价于 namespace），再用 Helm 安装 mimir-distributed chart 并打开 enterprise 与 SCC 两个开关，chart 渲染出 GEM 全套组件，最后由 tokengen job 产出管理员 token。" >}}
+![部署路径：先在 OpenShift 里建 project（等价于 namespace），再用 Helm 安装 mimir-distributed chart 并打开 enterprise 与 SCC 两个开关，chart 渲染出 GEM 全套组件，最后由 tokengen job 产出管理员 token。](/images/posts/grafana/983-how-to-deploy-grafana-enterprise-metrics-on-red-hat-openshift/01-deploy-steps.svg)
 
 第 1 步：创建一个用于部署 GEM 的 project `oc new-project ${PROJECT_NAME}`
 
@@ -111,7 +110,7 @@ results-cache:
 
 现在你就准备好了！其他你平时配置 GEM 要做的事（比如定义 bucket）都可以照常处理。之后无论 OpenShift 跑在哪里——本地、AWS、GCP、Azure 等等——你都可以部署 GEM。
 
-如果你有兴趣试用 Grafana Enterprise Metrics，请[联系我们](/contact?pg=blog&plcmt=body-txt)！
+如果你有兴趣试用 Grafana Enterprise Metrics，请[联系我们](https://grafana.com/contact?pg=blog&plcmt=body-txt)！
 
 > 💡 **译注**：为什么这里要专门提 SCC 和 PSP？因为 GEM/Mimir 的 Pod 需要以特定用户运行、需要读挂载的配置与 license，这些在 Pod 安全模型里都要被显式放行。PSP 在 Kubernetes 1.21 之后已被废弃、1.25 移除，而 OpenShift 上的准入控制走的是它自己的 SCC 机制，两套 API 不通用。Chart 让你用 `rbac.type` 选模型，本质是让同一份 chart 能在两种集群上生成各自合法的安全上下文对象，而不是让 GEM 去适配某个固定的默认值——这也是「支持 OpenShift」这件事里最容易被忽略的一处工作。
 

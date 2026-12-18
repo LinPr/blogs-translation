@@ -146,7 +146,7 @@ spec:
 
 如果你先为入站隔离了 Pod，然后通过逐条显式放行 Pod 间通信把应用跑通，那么你很可能发现：应用 `default-deny-all-egress` 的那一刻，所有这些通信都被拦住了。这是预期行为：凡是你之前在入站方向加入白名单的连接，现在都需要在出站方向也加一遍。无论你采用的是我们建议的哪种方式（例如[放行同一 namespace 内的全部通信](https://www.stackrox.com/post/2019/04/setting-up-kubernetes-network-policies-a-detailed-guide/#if-you-don-t-know-which-pods-need-to-talk-to-each-other)、[source-sink 方式](https://www.stackrox.com/post/2019/04/setting-up-kubernetes-network-policies-a-detailed-guide/#if-you-know-the-sources-and-sinks-for-communication)，还是[在单个 Pod 之间加白名单](https://www.stackrox.com/post/2019/04/setting-up-kubernetes-network-policies-a-detailed-guide/#if-you-know-exactly-which-connections-should-be-allowed)），或者完全自定义，只要对每条已构造的入站策略套用下面的算法，就能构造出对应的出站策略。
 
-{{< figure src="/images/posts/cncf/055-guide-to-kubernetes-egress-network-policies/01-compare.svg" caption="同一对 Pod 之间的通信需要两个方向的策略各自成立：A→B 由 A 的 egress 与 B 的 ingress 共同决定，B→A 则要另一组完全独立的规则。隔离状态也分别评估，所以只写一侧时连接会被静默丢弃。" >}}
+![同一对 Pod 之间的通信需要两个方向的策略各自成立：A→B 由 A 的 egress 与 B 的 ingress 共同决定，B→A 则要另一组完全独立的规则。隔离状态也分别评估，所以只写一侧时连接会被静默丢弃。](/images/posts/cncf/055-guide-to-kubernetes-egress-network-policies/01-compare.svg)
 
 #### 构造互补的出站策略
 

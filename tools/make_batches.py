@@ -10,7 +10,7 @@
     [{"site": "grafana", "section": "grafana", "idx": 0,
       "items": [{"src","dst","url","title","date","year","slug"}, ...]}, ...]
 
-`section` 是 site/static/images/posts/ 下的目录名，与 site/build.py 的 SECTIONS 一致。
+`section` 是 images/posts/ 下的目录名，与 site/build.py 的 SECTIONS 一致。
 """
 import argparse
 import json

@@ -97,8 +97,7 @@ Gartner 预测，到 2027 年，超过 [70% 的企业会使用行业云平台（
 
 下图是这套方法的形状：它是一个闭环，而不是一条流水线。
 
-{{< figure src="/images/posts/cncf/655-kubernetes-rightsizing-save-money-and-improve-performance/01-rightsize-loop.svg"
-    caption="rightsizing 的迭代闭环：采集用量 → 识别超配/欠配 → 调整 request 与 limit → 监控验证，然后回到第一步，因为负载与集群一直在变。" >}}
+![rightsizing 的迭代闭环：采集用量 → 识别超配/欠配 → 调整 request 与 limit → 监控验证，然后回到第一步，因为负载与集群一直在变。](/images/posts/cncf/655-kubernetes-rightsizing-save-money-and-improve-performance/01-rightsize-loop.svg)
 
 ## 自动化策略管理与 Kubernetes rightsizing
 

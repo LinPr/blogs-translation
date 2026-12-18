@@ -160,7 +160,7 @@ spark.conf.set("spark.clickhouse.read.format", "arrow")
 
 从 Glue 作业参数解析值并设置 Spark 配置
 
-{{< figure src="/images/posts/clickhouse/blog-0251-clickhouse-connector-aws-glue/01-flow.svg" caption="Glue 作业通过 catalog 把 Spark 的执行计划交给 ClickHouse Spark Connector，再由它以 HTTP(S) 写进 ClickHouse Cloud 的 MergeTree 表。" >}}
+![Glue 作业通过 catalog 把 Spark 的执行计划交给 ClickHouse Spark Connector，再由它以 HTTP(S) 写进 ClickHouse Cloud 的 MergeTree 表。](/images/posts/clickhouse/blog-0251-clickhouse-connector-aws-glue/01-flow.svg)
 
 连接器配置好之后，我们就可以看看如何向 ClickHouse 写入和读取数据了。首先要做的，是在数据库里创建一张表。为了测试连接器，我们创建一张只包含员工及其标识的窄表。
 

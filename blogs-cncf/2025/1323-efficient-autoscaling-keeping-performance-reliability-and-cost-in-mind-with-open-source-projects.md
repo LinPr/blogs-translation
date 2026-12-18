@@ -30,8 +30,7 @@
 
 我喜欢把这三个支柱想成一个**三角形**，如下图。
 
-{{< figure src="/images/posts/cncf/1323-efficient-autoscaling-keeping-performance-reliability-and-cost-in-mind-with-open-source-projects/02-tradeoff-triangle.svg"
-    caption="性能、可靠性、成本构成的三角：加资源换性能会推高成本，削资源省成本会压到可靠性，而跨区摊开 Pod 又会同时影响另外两个角。" >}}
+![性能、可靠性、成本构成的三角：加资源换性能会推高成本，削资源省成本会压到可靠性，而跨区摊开 Pod 又会同时影响另外两个角。](/images/posts/cncf/1323-efficient-autoscaling-keeping-performance-reliability-and-cost-in-mind-with-open-source-projects/02-tradeoff-triangle.svg)
 
 这三个支柱天生互相拉扯。在应用性能开始下降之前，你需要加资源——这会推高成本。为了省钱，你缩资源——这又可能伤到可靠性。那怎么找到正确的平衡？我们逐个支柱看看工具与建议。
 
@@ -67,8 +66,7 @@
 
 Karpenter 保证只启动**必需的容量**——不多不少。
 
-{{< figure src="/images/posts/cncf/1323-efficient-autoscaling-keeping-performance-reliability-and-cost-in-mind-with-open-source-projects/01-keda-karpenter.svg"
-    caption="KEDA 与 Karpenter 的分工：扩容时后者补容量，缩容时后者合并节点；Pod 数与节点数这两个决策点，就是三角张力的落点。" >}}
+![KEDA 与 Karpenter 的分工：扩容时后者补容量，缩容时后者合并节点；Pod 数与节点数这两个决策点，就是三角张力的落点。](/images/posts/cncf/1323-efficient-autoscaling-keeping-performance-reliability-and-cost-in-mind-with-open-source-projects/01-keda-karpenter.svg)
 
 需求下降时，**KEDA 缩掉 Pod**，**Karpenter** 则可以合并或移除利用率不足的节点。它会模拟节点驱逐，判断工作负载能否被塞进更少、更便宜的节点上，从而释放容量。
 

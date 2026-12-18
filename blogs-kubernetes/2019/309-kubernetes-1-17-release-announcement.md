@@ -45,9 +45,9 @@ Kubernetes 组件会用这些标准标签支撑某些特性。例如，调度器
 
 这些标签在本版本中达到 GA。Kubernetes 组件已更新为同时填充 GA 与 beta 标签，并对两者都作出反应。不过，如果你在 pod spec 中为了节点亲和性等特性使用了 beta 标签，或者在自定义控制器里用了它们，我们建议你开始迁移到新的 GA 标签。新标签的文档见：
 
-- [node.kubernetes.io/instance-type](/docs/reference/labels-annotations-taints/#nodekubernetesioinstance-type)
-- [topology.kubernetes.io/region](/docs/reference/labels-annotations-taints/#topologykubernetesioregion)
-- [topology.kubernetes.io/zone](/docs/reference/labels-annotations-taints/#topologykubernetesiozone)
+- [node.kubernetes.io/instance-type](https://kubernetes.io/docs/reference/labels-annotations-taints/#nodekubernetesioinstance-type)
+- [topology.kubernetes.io/region](https://kubernetes.io/docs/reference/labels-annotations-taints/#topologykubernetesioregion)
+- [topology.kubernetes.io/zone](https://kubernetes.io/docs/reference/labels-annotations-taints/#topologykubernetesiozone)
 
 > 💡 **译注**：为什么标签 GA 值得单列成一个主题？因为标签是**跨组件的隐式契约**：调度器、PV 的拓扑感知供给、cluster-autoscaler、以及大量第三方控制器都在读同一组 key。beta 到 GA 不是改个名字，而是承诺这些 key 的语义与取值格式从此受 API 稳定性保护。反过来，GA 也意味着旧 beta key 的生命周期进入倒计时——还在写 `failure-domain.beta.kubernetes.io/zone` 的清单，后续版本里会静默地不再匹配。
 

@@ -32,8 +32,7 @@ OpenID Connect（OIDC）是一个用于保护应用安全的标准协议，提�
 
 在 OIDC 中，用户使用身份提供方（IDP）的凭据（例如用户名和密码）登录应用。IDP 随后向应用发送一个 ID token，其中包含用户身份信息，例如姓名和邮箱地址。这个 token 接着被用于认证用户，并授予对受保护资源的访问权限，如下图所示。
 
-{{< figure src="/images/posts/cncf/403-securing-cloud-native-microservices-with-role-based-access-control-using-keycloak/01-oidc-flow.svg"
-    caption="OIDC 授权码流程：浏览器只与应用和 Keycloak 对话，应用拿到 code 后到后端换 token，密码始终不经过应用。" >}}
+![OIDC 授权码流程：浏览器只与应用和 Keycloak 对话，应用拿到 code 后到后端换 token，密码始终不经过应用。](/images/posts/cncf/403-securing-cloud-native-microservices-with-role-based-access-control-using-keycloak/01-oidc-flow.svg)
 
 OIDC 还能通过单点登录（SSO）简化用户体验：用户认证一次之后，就能访问多个应用而无需反复登录。
 
@@ -220,8 +219,7 @@ public class GreetingResource {
 
 Quarkus 带来的第二个好处：在 Java 应用上启用 RBAC 安全。`@RolesAllowed` 注解把 Keycloak 所管理的角色设置以编程方式简化到了 Java 方法上。
 
-{{< figure src="/images/posts/cncf/403-securing-cloud-native-microservices-with-role-based-access-control-using-keycloak/02-role-matrix.svg"
-    caption="两个端点、两个角色的实测矩阵：区别只在 alice 多一个 admin 角色，而 401 与 403 的差别在于「有没有带上有效 token」。" >}}
+![两个端点、两个角色的实测矩阵：区别只在 alice 多一个 admin 角色，而 401 与 403 的差别在于「有没有带上有效 token」。](/images/posts/cncf/403-securing-cloud-native-microservices-with-role-based-access-control-using-keycloak/02-role-matrix.svg)
 
 > 💡 **译注**：这里 401 与 403 的区分常被混淆。401 Unauthorized 的真实含义是「未认证」——请求压根没带有效凭据，所以响应里会有 `www-authenticate: Bearer`；403 Forbidden 是「已认证但没权限」——bob 的 token 是合法的，只是他的角色不满足 `@RolesAllowed("admin")`。把这两者混用会让客户端无法判断该去重新登录还是该去找管理员要权限。
 

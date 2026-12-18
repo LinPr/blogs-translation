@@ -16,7 +16,7 @@
 
 ## 导读
 
-欢迎来到 OpenTelemetry 命名最佳实践系列的第二篇。在[上一篇文章](/blog/2025/how-to-name-your-spans/)中，我们探讨了如何使用 `{verb} {object}` 模式命名 span。今天，我们将深入 span 属性——那些丰富的上下文数据，能将你的追踪从简单的操作日志转变为强大的调试和分析工具。（全文分 8 个小节展开。）
+欢迎来到 OpenTelemetry 命名最佳实践系列的第二篇。在[上一篇文章](https://opentelemetry.io/blog/2025/how-to-name-your-spans/)中，我们探讨了如何使用 `{verb} {object}` 模式命名 span。今天，我们将深入 span 属性——那些丰富的上下文数据，能将你的追踪从简单的操作日志转变为强大的调试和分析工具。（全文分 8 个小节展开。）
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 从语义约定开始
 
-这是最重要的规则，能帮你节省时间并提升互操作性：**如果 OpenTelemetry [语义约定中存在相应定义](/docs/specs/semconv/registry/attributes/)且语义与你的用例匹配，就使用它**。
+这是最重要的规则，能帮你节省时间并提升互操作性：**如果 OpenTelemetry [语义约定中存在相应定义](https://opentelemetry.io/docs/specs/semconv/registry/attributes/)且语义与你的用例匹配，就使用它**。
 
 这不仅仅是为了方便——更是为了构建能与更广泛的 OpenTelemetry 生态系统无缝集成的遥测数据。使用标准化属性名时，你的数据将自动兼容现有仪表板、告警规则和分析工具。
 

@@ -81,8 +81,7 @@ AI 基础设施成本建模里一个常见错误，是用 usage-based 成本来�
 
 正确的比较是 **allocation-based 成本 vs 外部 API 价格**：
 
-{{< figure src="/images/posts/cncf/1565-opencost-1-121-0-first-of-a-kind-kubernetes-inference-cost-tracking/02-two-costs.svg"
-    caption="同一份推理工作负载的两种成本口径：只有 allocation-based 能与账单对账，也只有它能用来和外部 API 价格比较。" >}}
+![同一份推理工作负载的两种成本口径：只有 allocation-based 能与账单对账，也只有它能用来和外部 API 价格比较。](/images/posts/cncf/1565-opencost-1-121-0-first-of-a-kind-kubernetes-inference-cost-tracking/02-two-costs.svg)
 
 ```
 Self-hosted model at 25% utilization:
@@ -102,8 +101,7 @@ Self-hosting becomes competitive above ~50% utilization.
 
 下图是这些指标从采集到归因，再到对外暴露的路径：
 
-{{< figure src="/images/posts/cncf/1565-opencost-1-121-0-first-of-a-kind-kubernetes-inference-cost-tracking/01-cost-pipeline.svg"
-    caption="vLLM 的 token 计数与 OpenCost 的 GPU 成本在推理成本计算层汇合，结果同时以 Prometheus 指标和 OpenCost REST API 两种形式暴露。" >}}
+![vLLM 的 token 计数与 OpenCost 的 GPU 成本在推理成本计算层汇合，结果同时以 Prometheus 指标和 OpenCost REST API 两种形式暴露。](/images/posts/cncf/1565-opencost-1-121-0-first-of-a-kind-kubernetes-inference-cost-tracking/01-cost-pipeline.svg)
 
 结果是一组新的推理成本指标，发布到 Prometheus，也可通过 OpenCost 的 REST API 获取：
 

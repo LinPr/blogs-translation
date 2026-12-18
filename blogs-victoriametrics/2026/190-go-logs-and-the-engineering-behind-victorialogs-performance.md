@@ -455,11 +455,11 @@ Mr. Alpaca 和 Wol forward APL 这个月证明了这一点：这些对话里最�
 
 话筒放下。
 
-- [VictoriaLogs](/blog/tags/victorialogs/)
-- [Go](/blog/tags/go/)
-- [Performance](/blog/tags/performance/)
-- [Tech Talk](/blog/tags/tech-talk/)
-- [Video](/blog/tags/video/)
+- [VictoriaLogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [Go](https://victoriametrics.com/blog/tags/go/)
+- [Performance](https://victoriametrics.com/blog/tags/performance/)
+- [Tech Talk](https://victoriametrics.com/blog/tags/tech-talk/)
+- [Video](https://victoriametrics.com/blog/tags/video/)
 
 ---
 

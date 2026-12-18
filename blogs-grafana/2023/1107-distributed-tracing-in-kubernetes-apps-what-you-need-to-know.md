@@ -56,7 +56,7 @@ DevOps 团队和 SRE 经常用分布式追踪来获得所需的洞察，了解�
 - **端到端可见性。** 开发者和运维人员用分布式追踪工具追踪用户请求与其他微服务之间的交互。借助 GPS 导航与坐标的类比，DevOps 团队可以通过对地图上每个点的回溯，轻松跟踪性能、吞吐、功能表现与基础设施瓶颈。
 - **服务依赖关系。** 你应该用分布式追踪来发现不同服务之间的依赖与交互。
 - **异常检测。** 以健康的 trace 为参照，就能容易地[检测出影响应用性能的异常](https://jorge-cardoso.github.io/publications/Papers/CP-2019-089-CCGrid-Anomaly_Detection_and_Classification_using_DT_and_DL.pdf)。
-- **更强的应用调试能力。** 把分布式追踪工具与集群日志、指标结合使用，进行[应用调试与排障](/blog/2020/03/03/the-benefits-of-observability/?pg=distributed-tracing-in-kubernetes-apps-what-you-need-to-know&plcmt=in-text)。
+- **更强的应用调试能力。** 把分布式追踪工具与集群日志、指标结合使用，进行[应用调试与排障](https://grafana.com/blog/2020/03/03/the-benefits-of-observability/?pg=distributed-tracing-in-kubernetes-apps-what-you-need-to-know&plcmt=in-text)。
 
 ## 分布式追踪是如何工作的
 
@@ -71,7 +71,7 @@ DevOps 团队和 SRE 经常用分布式追踪来获得所需的洞察，了解�
 
 下图是一个分布式系统的简化表示：每个微服务有自己的 API，每个微服务各自在一个 Pod 里，另有一个外部数据库。每条连线代表一次交互。
 
-{{< figure src="/images/posts/grafana/1107-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/01-span-tree.svg" caption="一次请求的 span 树：根 span 是原始用户请求，每个下一层 span 是分布式系统内的一次具体操作；父 span 的耗时包含子 span，这就是「时间都花在哪」能被回答的原因。" >}}
+![一次请求的 span 树：根 span 是原始用户请求，每个下一层 span 是分布式系统内的一次具体操作；父 span 的耗时包含子 span，这就是「时间都花在哪」能被回答的原因。](/images/posts/grafana/1107-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/01-span-tree.svg)
 
 这里用到的其他概念是 span 和 trace context，例如：一条 trace 到底包含什么？下面是关于 span 与 trace context 的一些背景信息：
 
@@ -84,16 +84,16 @@ DevOps 团队和 SRE 经常用分布式追踪来获得所需的洞察，了解�
 
 ### 分布式追踪工具包的主要组件
 
-分布式追踪工具的工作方式类似，通常使用相同的组件。但它们在实现方式、架构、乃至所用的追踪协议上可能不同。为了便于讲解，这里以 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 为例。
+分布式追踪工具的工作方式类似，通常使用相同的组件。但它们在实现方式、架构、乃至所用的追踪协议上可能不同。为了便于讲解，这里以 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 为例。
 
 下图把 Tempo 这套体系拆成四段：
 
-{{< figure src="/images/posts/grafana/1107-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/02-tempo-pipeline.svg" caption="Tempo 的四层结构：instrumentation 产生 span，pipeline 负责缓冲、批处理与路由，存储后端用对象存储承载 trace，最后由 Grafana 做可视化与关联查询。" >}}
+![Tempo 的四层结构：instrumentation 产生 span，pipeline 负责缓冲、批处理与路由，存储后端用对象存储承载 trace，最后由 Grafana 做可视化与关联查询。](/images/posts/grafana/1107-distributed-tracing-in-kubernetes-apps-what-you-need-to-know/02-tempo-pipeline.svg)
 
 与大多数分布式追踪生态一样，Grafana Tempo 依赖四个组件来发挥作用：
 
-1. **Instrumentation（插桩）。** 简单说，这个组件提供后续将被采集的遥测数据——在这里是 trace——但它也可以产生供其他工具使用的指标与日志。为应用和服务采集遥测数据有不同的标准，我们稍后会讲到。Grafana Tempo 支持通过 OpenTelemetry（经 OTLP）、Zipkin 和 Jaeger 协议采集遥测数据。有一些库和框架允许开发者从应用代码中生成 trace，而[从 v1.22 起](https://kubernetes.io/docs/concepts/cluster-administration/system-traces/#:~:text=FEATURE%20STATE%3A%20Kubernetes%20v1.22,backends%20using%20an%20OpenTelemetry%20Collector.)，Kubernetes 系统组件本身也能通过 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 协议发送 trace。
-2. **Pipeline（管道）。** 分布式追踪工具通常同时从多个来源接收遥测数据，因此随着应用规模扩大，你需要优化工具所用资源。为此，追踪管道承担数据缓冲、trace 批处理以及随后向存储后端的路由等职责。为完成这项重要工作，Grafana Tempo 可以使用 [Grafana Agent](/docs/tempo/latest/configuration/grafana-agent/?pg=distributed-tracing-in-kubernetes-apps-what-you-need-to-know&plcmt=in-text)——它与 Grafana 生态中用于抓取指标和日志的是同一个遥测采集器。
+1. **Instrumentation（插桩）。** 简单说，这个组件提供后续将被采集的遥测数据——在这里是 trace——但它也可以产生供其他工具使用的指标与日志。为应用和服务采集遥测数据有不同的标准，我们稍后会讲到。Grafana Tempo 支持通过 OpenTelemetry（经 OTLP）、Zipkin 和 Jaeger 协议采集遥测数据。有一些库和框架允许开发者从应用代码中生成 trace，而[从 v1.22 起](https://kubernetes.io/docs/concepts/cluster-administration/system-traces/#:~:text=FEATURE%20STATE%3A%20Kubernetes%20v1.22,backends%20using%20an%20OpenTelemetry%20Collector.)，Kubernetes 系统组件本身也能通过 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 协议发送 trace。
+2. **Pipeline（管道）。** 分布式追踪工具通常同时从多个来源接收遥测数据，因此随着应用规模扩大，你需要优化工具所用资源。为此，追踪管道承担数据缓冲、trace 批处理以及随后向存储后端的路由等职责。为完成这项重要工作，Grafana Tempo 可以使用 [Grafana Agent](https://grafana.com/docs/tempo/latest/configuration/grafana-agent/?pg=distributed-tracing-in-kubernetes-apps-what-you-need-to-know&plcmt=in-text)——它与 Grafana 生态中用于抓取指标和日志的是同一个遥测采集器。
 3. **Storage backend（存储后端）。** trace 被收集之后，必须存起来以供后续的可视化与分析。你需要一个能随应用扩容、同时过程中不消耗过多资源的存储后端。Grafana Tempo 采取了一种创新的做法：它不依赖吃资源的内存数据库，而是用 Amazon S3、Google Cloud Storage、Microsoft Azure Blob Storage 这类常见的对象存储作为 trace 存储后端。如果有需要，还可以用 Memcached 或 Redis 来优化查询性能。
 4. **Visualization layer（可视化层）。** Tempo 可以与 Grafana 搭配，用于可视化，并创建把 Kubernetes 中的指标、日志与 trace 关联起来的动态 dashboard。
 
@@ -113,9 +113,9 @@ DevOps 团队和 SRE 经常用分布式追踪来获得所需的洞察，了解�
 
 - [Zipkin](https://zipkin.io) 是开发分布式追踪方案的先驱之一。它最初由 Twitter 开发，用 Java 编写，特性包括支持 Cassandra 与 Elasticsearch 作为存储后端，以及对 OpenTracing 标准的支持。
 - [Jaeger](https://www.jaegertracing.io) 是比 Zipkin 稍年轻的项目。它最初由 Uber Technologies 创建，后来成为[云原生计算基金会](https://www.cncf.io/)（CNCF）的孵化项目。它用 Golang 编写，与 Zipkin 一样支持 Cassandra 与 Elasticsearch 作为存储后端。一个明显的区别是它完全兼容 OpenTracing 标准。
-- [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 是这份清单里最新的项目。Tempo 由 Grafana Labs 开发，从零开始就以高可扩展、高性价比和灵活为目标构建。它同样支持用对象存储来存放 trace，并且兼容 Zipkin、Jaeger 与 OpenTelemetry 协议。
+- [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 是这份清单里最新的项目。Tempo 由 Grafana Labs 开发，从零开始就以高可扩展、高性价比和灵活为目标构建。它同样支持用对象存储来存放 trace，并且兼容 Zipkin、Jaeger 与 OpenTelemetry 协议。
 
-*如果你对托管监控方案感兴趣，可以看看* *[Kubernetes Monitoring in Grafana Cloud](/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，它面向所有 Grafana Cloud 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天就注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*如果你对托管监控方案感兴趣，可以看看* *[Kubernetes Monitoring in Grafana Cloud](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，它面向所有 Grafana Cloud 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以* *[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

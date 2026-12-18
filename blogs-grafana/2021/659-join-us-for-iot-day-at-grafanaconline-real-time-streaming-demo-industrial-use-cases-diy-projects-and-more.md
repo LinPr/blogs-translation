@@ -20,7 +20,7 @@
 
 ---
 
-记好日历！6 月 15 日（周二）是 [GrafanaCONline](/about/events/grafanacon/2021/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text) 的 IoT Day。我们很兴奋能把当天的五场分享都献给[一个我心里特别在意的话题](/blog/2018/06/20/running-a-power-plant-with-grafana/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text)。
+记好日历！6 月 15 日（周二）是 [GrafanaCONline](https://grafana.com/about/events/grafanacon/2021/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text) 的 IoT Day。我们很兴奋能把当天的五场分享都献给[一个我心里特别在意的话题](https://grafana.com/blog/2018/06/20/running-a-power-plant-with-grafana/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text)。
 
 Atif Ali 和我会用一场演示开场，讲 Grafana 团队为支持工业/IoT 场景所做的改动，包括实时流、新的实时可视化，以及能把控制指令发回系统的运维看板。另外，我们还会让大家提前看一眼 Grafana 8.1+ 里将要到来的一些功能。
 
@@ -34,7 +34,7 @@ Atif Ali 和我会用一场演示开场，讲 Grafana 团队为支持工业/IoT 
 
 最后，我们会用非营利环保组织 Safecast 的 Mat Schaffer 的分享为 IoT Day 收尾。Safecast 的成立源于 2011 年日本福岛第一核电站事故后可信辐射数据的匮乏。今天，Safecast 用 Grafana 看板呈现来自全球各地一支自定义辐射与空气质量传感器网络的实时数据。
 
-我们希望你来参加这一系列关于 Grafana 与 IoT 的精彩分享。现在就可以[免费注册 GrafanaCONline](/about/events/grafanacon/2021/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text)，也可以[在这里查看完整议程](/about/events/grafanacon/2021/sessions/?pg=blog&plcmt=in-text)。
+我们希望你来参加这一系列关于 Grafana 与 IoT 的精彩分享。现在就可以[免费注册 GrafanaCONline](https://grafana.com/about/events/grafanacon/2021/?pg=join-us-for-iot-day-at-grafanaconline-real-time-streaming-demo-industrial-use-cases-diy-projects-and-more&plcmt=in-text)，也可以[在这里查看完整议程](https://grafana.com/about/events/grafanacon/2021/sessions/?pg=blog&plcmt=in-text)。
 
 ---
 

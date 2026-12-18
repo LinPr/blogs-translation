@@ -21,11 +21,11 @@
 
 ---
 
-正如[上一篇博文](/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/#模板来救场等等什么)里提到的，在 Grafana Labs，我们大量使用 [Tanka](https://tanka.dev/) 和 Jsonnet 语言来管理 Kubernetes 基础设施。
+正如[上一篇博文](https://grafana.com/blog/2020/01/09/introducing-tanka-our-way-of-deploying-to-kubernetes/#模板来救场等等什么)里提到的，在 Grafana Labs，我们大量使用 [Tanka](https://tanka.dev/) 和 Jsonnet 语言来管理 Kubernetes 基础设施。
 
 用 Jsonnet 的好处之一是它让跨公司的协作可以很深：你写好的库别人能直接 `import` 复用，而不用对着文档重抄一遍 YAML。
 
-举个例子，开源库 [`prometheus-ksonnet`](https://github.com/grafana/jsonnet-libs/tree/master/prometheus-ksonnet) 可以同时装上 [Prometheus](/oss/prometheus/) 和 Grafana。装的过程中它还会顺带装上 [kubernetes-mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin)，后者带来一整套监控 Kubernetes 资源的最佳实践看板与告警。同时，要追加应用自己专属的 Prometheus 配置和 Grafana 看板也很容易。
+举个例子，开源库 [`prometheus-ksonnet`](https://github.com/grafana/jsonnet-libs/tree/master/prometheus-ksonnet) 可以同时装上 [Prometheus](https://grafana.com/oss/prometheus/) 和 Grafana。装的过程中它还会顺带装上 [kubernetes-mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin)，后者带来一整套监控 Kubernetes 资源的最佳实践看板与告警。同时，要追加应用自己专属的 Prometheus 配置和 Grafana 看板也很容易。
 
 想看如何用它以编程方式生成看板，可以参考[这个例子](https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/master/dashboards/apiserver.libsonnet)。
 
@@ -83,7 +83,7 @@ tk apply environments/default
 
 之后就能看着 Grafana / Prometheus / NodeExporter / 看板陆续出现在集群里（例如用 `kubectl get pods` 观察）。
 
-{{< figure src="/images/posts/grafana/345-monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/01-library-fanout.svg" caption="prometheus-ksonnet 的求值扇出：`main.jsonnet` 里借 `_config+::` 覆盖两个字段，一次 apply 就产出 Prometheus、Grafana、node-exporter 与 kubernetes-mixin 的看板告警。" >}}
+![prometheus-ksonnet 的求值扇出：`main.jsonnet` 里借 `_config+::` 覆盖两个字段，一次 apply 就产出 Prometheus、Grafana、node-exporter 与 kubernetes-mixin 的看板告警。](/images/posts/grafana/345-monitoring-setup-made-simple-with-tanka-and-the-prometheus-ksonnet-library/01-library-fanout.svg)
 
 等 pod 都跑起来，用这条命令把服务暴露出来：
 

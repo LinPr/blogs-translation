@@ -20,9 +20,9 @@
 
 ---
 
-我们经常收到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 用户的提问，希望得到一些指导：如何针对 [synthetic monitoring](/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud&plcmt=in-text) 的指标写出更好的告警，并在 synthetic monitoring 检测到问题时收到通知。
+我们经常收到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 用户的提问，希望得到一些指导：如何针对 [synthetic monitoring](https://grafana.com/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud&plcmt=in-text) 的指标写出更好的告警，并在 synthetic monitoring 检测到问题时收到通知。
 
-Grafana Cloud synthetic monitoring 已经自带一条预置告警。这条预置告警针对 *probe_all_success_sum* 指标，并利用告警灵敏度（alert sensitivity）配置生成多条 Grafana Cloud 告警规则。细节请参阅 [synthetic monitoring 告警文档](/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud&plcmt=in-text)。
+Grafana Cloud synthetic monitoring 已经自带一条预置告警。这条预置告警针对 *probe_all_success_sum* 指标，并利用告警灵敏度（alert sensitivity）配置生成多条 Grafana Cloud 告警规则。细节请参阅 [synthetic monitoring 告警文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud&plcmt=in-text)。
 
 这条预置告警会针对 *probe_all_success_sum* 使用一条 recording rule，并与 *sm_check_info* 做关联，从而取出 *alert_sensitivity* 标签。接着我们用这条 [recording rule](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/) 配合用户自定义的阈值，生成告警规则。
 
@@ -42,7 +42,7 @@ Grafana Cloud synthetic monitoring 已经自带一条预置告警。这条预置
 4. **错误率** —— 错误占比总共是多少？
 5. **按探针拆分的错误率** —— 观测该目标的每个探针，各自的错误百分比是多少？
 
-下面我们为这些最常被问到的 synthetic monitoring 指标，编写 Grafana Cloud 告警（[Alertmanager](/docs/grafana/latest/alerting/unified-alerting/fundamentals/alertmanager/?pg=blog&plcmt=in-text)）表达式。
+下面我们为这些最常被问到的 synthetic monitoring 指标，编写 Grafana Cloud 告警（[Alertmanager](https://grafana.com/docs/grafana/latest/alerting/unified-alerting/fundamentals/alertmanager/?pg=blog&plcmt=in-text)）表达式。
 
 示例中我们统一使用十分钟 `[10m]` 的时间窗口，你可以换成任意时长。
 
@@ -301,21 +301,21 @@ annotations:
 
 `expr: 100 * (1 - (sum by (instance, job) (rate(probe_all_success_sum{}[10m]))/sum by (instance, job) (rate(probe_all_success_count{}[10m])))) > 10` 是带条件/阈值（此处是 *> 10*）的 PromQL 表达式。一条告警规则必须是带条件的表达式。
 
-你可以把这个表达式拿到 [Grafana Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=in-text) 里查询。如果加上条件后能返回数据，就说明该告警会触发。你可以借此测试告警表达式并调整阈值。
+你可以把这个表达式拿到 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=in-text) 里查询。如果加上条件后能返回数据，就说明该告警会触发。你可以借此测试告警表达式并调整阈值。
 
 `for: 5m` 定义表达式求值为真（即返回数据）之后需要等待的时长。在此例中，表达式必须持续为真至少 5 分钟，告警才会触发。告警会先在 pending 状态等待 5 分钟，之后才转为 firing 状态。
 
 下图是这条规则在时间上的状态流转：
 
-{{< figure src="/images/posts/grafana/832-top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud/01-alert-states.svg" caption="告警规则求值状态流转：表达式加上阈值条件后首次为真进入 pending，`for: 5m` 内持续为真才转为 firing；期间条件不再成立则退回 inactive，避免抖动直接触发通知。" >}}
+![告警规则求值状态流转：表达式加上阈值条件后首次为真进入 pending，`for: 5m` 内持续为真才转为 firing；期间条件不再成立则退回 inactive，避免抖动直接触发通知。](/images/posts/grafana/832-top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud/01-alert-states.svg)
 
 `annotations:` 这一段可用来定义附加信息，例如告警描述、runbook 链接或仪表盘链接。你可以在这里使用模板来展示告警标签或其他细节。
 
 **提示：** 可以查看 Prometheus 的 `ALERTS{}` 时间序列，了解哪些告警处于 active 状态（pending 或 firing）。
 
-如果想了解更多，可以看看我们在 GrafanaCONline 2021 上关于 [Grafana Cloud 中 synthetic monitoring](/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=blog&plcmt=in-text) 的场次。
+如果想了解更多，可以看看我们在 GrafanaCONline 2021 上关于 [Grafana Cloud 中 synthetic monitoring](https://grafana.com/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=blog&plcmt=in-text) 的场次。
 
-*还没有 Grafana Cloud 账号？[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，体验我们慷慨的永久免费额度和适配各种用例的方案。*
+*还没有 Grafana Cloud 账号？[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，体验我们慷慨的永久免费额度和适配各种用例的方案。*
 
 ---
 

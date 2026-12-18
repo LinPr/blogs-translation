@@ -42,7 +42,7 @@
 你可以通过以下两种方式之一提交博客文章以供考虑：
 
 - 通过[博客投稿表单](https://docs.google.com/forms/d/e/1FAIpQLSch_phFYMTYlrTDuYziURP6nLMijoXx_f7sLABEU5gWBtxJHQ/viewform)提交一个 Google Doc
-- 按照[这里的说明](/docs/home/contribute/create-pull-request/)，向[网站仓库](https://github.com/kubernetes/website/tree/master/content/en/blog/_posts)提交一个 pull request
+- 按照[这里的说明](https://kubernetes.io/docs/home/contribute/create-pull-request/)，向[网站仓库](https://github.com/kubernetes/website/tree/master/content/en/blog/_posts)提交一个 pull request
 
 如果你有一篇文章希望一直保密到发布日，请通过 Google 表单提交。否则，你可以根据自己的舒适程度和偏好的工作流来选择投稿方式。
 

@@ -29,7 +29,7 @@
 
 为了处理这些数据，我们需要把它带进 Grafana。为此我们试了几种方案：
 
-- 使用 [Google Sheets 数据源](/grafana/plugins/grafana-googlesheets-datasource/?pg=blog&plcmt=body-txt)
+- 使用 [Google Sheets 数据源](https://grafana.com/grafana/plugins/grafana-googlesheets-datasource/?pg=blog&plcmt=body-txt)
 - 以 CSV 形式直接导入仪表盘
 - 使用 BigQuery
 
@@ -42,7 +42,7 @@
 
 这虽然消除了我们对一部分初始 transformations 的需求，但我们仍然需要转换数据。然而，做多层级的数据转换很笨重。
 
-为了简化这个做法，我们把 Google Sheet 导入 BigQuery，这样就能用 SQL 做转换。事实证明 LLM 对 SQL 有很好的知识，即便你没多少经验也能轻松写出来。此外，由于数据是静态的，我们可以利用 [BigQuery 数据源的重度缓存](/docs/grafana/latest/administration/data-source-management/?pg=blog&plcmt=body-txt#query-and-resource-caching)。
+为了简化这个做法，我们把 Google Sheet 导入 BigQuery，这样就能用 SQL 做转换。事实证明 LLM 对 SQL 有很好的知识，即便你没多少经验也能轻松写出来。此外，由于数据是静态的，我们可以利用 [BigQuery 数据源的重度缓存](https://grafana.com/docs/grafana/latest/administration/data-source-management/?pg=blog&plcmt=body-txt#query-and-resource-caching)。
 
 - **经验教训：** Transformations 作为最后一步很棒，但不适合承担多组转换
 
@@ -60,9 +60,9 @@
 
 ### SQL expressions
 
-就在我们完成这个项目时，Grafana 12 引入了 SQL expressions。虽然当时这个功能对我们不可用，但它可能是你数据可视化项目的一个选项。[SQL expressions](/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt) 让你能操作并组合来自不同数据源的数据——Prometheus、MySQL、BigQuery、Grafana Loki、Google Sheets 等等——就像它们是同一个 MySQL 数据库中的表。
+就在我们完成这个项目时，Grafana 12 引入了 SQL expressions。虽然当时这个功能对我们不可用，但它可能是你数据可视化项目的一个选项。[SQL expressions](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt) 让你能操作并组合来自不同数据源的数据——Prometheus、MySQL、BigQuery、Grafana Loki、Google Sheets 等等——就像它们是同一个 MySQL 数据库中的表。
 
-正如[最近一篇介绍这个新功能的博客](/blog/2025/10/30/sql-expressions-in-grafana-combine-and-manipulate-data-from-multiple-sources/?pg=how-to-share-and-analyze-survey-data-or-other-business-metrics-in-grafana&plcmt=in-text)所说，SQL expressions 最简单的用法是从单一数据源取数据——在这里是表格数据——并把它当作一张表来对待。你可以用这个功能做各种有趣的事，但就本用例而言，它主要能帮助你对数据做聚合与过滤。你可以在[我们的文档](/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt#create-sql-expressions)中进一步了解如何创建 SQL expressions。
+正如[最近一篇介绍这个新功能的博客](https://grafana.com/blog/2025/10/30/sql-expressions-in-grafana-combine-and-manipulate-data-from-multiple-sources/?pg=how-to-share-and-analyze-survey-data-or-other-business-metrics-in-grafana&plcmt=in-text)所说，SQL expressions 最简单的用法是从单一数据源取数据——在这里是表格数据——并把它当作一张表来对待。你可以用这个功能做各种有趣的事，但就本用例而言，它主要能帮助你对数据做聚合与过滤。你可以在[我们的文档](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt#create-sql-expressions)中进一步了解如何创建 SQL expressions。
 
 > 💡 **译注**：Grafana 的 transformations 是面板层的前端数据加工，链路是"查询结果 → 逐级变换 → 可视化"，适合少量、单步清洗；一旦步骤堆叠到多级（尤其涉及展开多值单元格、分组透视），维护成本会快速上升。把这类逻辑下沉到 SQL（在 BigQuery 里做）或使用 SQL expressions（在 Grafana 里用 go-mysql-server 做），能把复杂变换从"面板配置"转成"可读、可测试的查询语句"。
 

@@ -76,7 +76,7 @@ traces）逐步收敛到同一套运维模型上**。
 VictoriaMetrics 获得了多项改进，包括更好的代理支持、VMUI 增强、更安全的后端路由、改进的 CORS 行为、
 对 Prometheus 原生 histogram 摄入的支持，以及针对摄入卡顿与启动 panic 的修复。
 
-VictoriaLogs 持续演进，带来了 [Splunk HEC 支持](/blog/victoriametrics-april-2026-ecosystem-updates/)、
+VictoriaLogs 持续演进，带来了 [Splunk HEC 支持](https://victoriametrics.com/blog/victoriametrics-april-2026-ecosystem-updates/)、
 CSV 导出、更懂 Kubernetes 的采集改进、新的 LogsQL 操作符，以及更强大的探索用 Web UI。
 
 VictoriaTraces 在 2026 年开发非常活跃，发布了 10 个新版本（还在继续）。主要主题是 API 兼容性、
@@ -85,7 +85,7 @@ VictoriaTraces 在 2026 年开发非常活跃，发布了 10 个新版本（还�
 VictoriaMetrics Cloud 的工作也刚刚启动。
 
 在运维侧，VictoriaMetrics Kubernetes Operator
-[引入了长期支持（LTS）线（v0.68.x）](/blog/operator-lts/)，具备明确的支持窗口，并新增了 dry-run 模式。
+[引入了长期支持（LTS）线（v0.68.x）](https://victoriametrics.com/blog/operator-lts/)，具备明确的支持窗口，并新增了 dry-run 模式。
 
 ### 企业版与 Cloud
 
@@ -93,13 +93,13 @@ VictoriaMetrics Cloud 的工作也刚刚启动。
 （[v1.136.x](https://docs.victoriametrics.com/victoriametrics/changelog/#v113612)），在摄入与查询两侧带来多项
 性能与稳定性改进，并修复了 OpenTelemetry 摄入与查询求值优先级方面的重要 bug。
 
-[VictoriaLogs 在 VictoriaMetrics Cloud 中正式 GA](/blog/q1-2026-whats-new-victoriametrics-cloud/)，
+[VictoriaLogs 在 VictoriaMetrics Cloud 中正式 GA](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/)，
 为 Cloud 用户带来完全托管的日志方案。VictoriaMetrics Cloud 还新增了
-[托管 MCP Server](/blog/q1-2026-whats-new-victoriametrics-cloud/)、带更丰富预设目录的新规则编辑器、
+[托管 MCP Server](https://victoriametrics.com/blog/q1-2026-whats-new-victoriametrics-cloud/)、带更丰富预设目录的新规则编辑器、
 更透明的 token 限额、所有区域的 PrivateLink，以及增量备份。
 
 VictoriaMetrics Anomaly Detection（vmanomaly）在 2025 年的基础上继续建设，带来了新的 UI 交互设计、
-[内置于 UI 的 AI copilot](/blog/victoriametrics-anomaly-detection-updates-2026-q1/)、更多 playground，
+[内置于 UI 的 AI copilot](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q1/)、更多 playground，
 以及减少误报的模型无关控制项。
 
 ## 发布 VictoriaMetrics v1.146.0
@@ -125,16 +125,16 @@ VictoriaMetrics Anomaly Detection（vmanomaly）在 2025 年的基础上继续�
 
 社区使用量持续增长，其中有两个值得关注的高层级用例涉及 VictoriaMetrics OSS。
 
-四月，[Airbnb 介绍了其高吞吐 metrics pipeline 的迁移](/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/)：
+四月，[Airbnb 介绍了其高吞吐 metrics pipeline 的迁移](https://victoriametrics.com/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/)：
 从 StatsD 与 Veneur 迁移到 OpenTelemetry 与 vmagent。他们的部署在单个生产集群中每秒处理 1 亿个样本。
 
-二月，[OpenAI Harness 实验使用了 VictoriaMetrics 栈](/blog/observability-lessons-from-openai/)
+二月，[OpenAI Harness 实验使用了 VictoriaMetrics 栈](https://victoriametrics.com/blog/observability-lessons-from-openai/)
 （VictoriaMetrics、VictoriaLogs 与 VictoriaTraces）作为编码循环的可观测性层，为 Codex 提供 metrics、logs
 与 traces，把统一可观测性带到了 AI 驱动的工作流中。对于类似部署，Alexander 那份关于
-[如何观测 AI agent](/blog/ai-agents-observability/index.html) 的指南（使用 OpenTelemetry 与
+[如何观测 AI agent](https://victoriametrics.com/blog/ai-agents-observability/index.html) 的指南（使用 OpenTelemetry 与
 VictoriaMetrics）提供了实用参考。
 
-在活动方面，团队参加了 [KubeCon Amsterdam 与 CloudNativeCon Europe](/blog/victoriametrics-at-kubecon-amsterdam/)，
+在活动方面，团队参加了 [KubeCon Amsterdam 与 CloudNativeCon Europe](https://victoriametrics.com/blog/victoriametrics-at-kubecon-amsterdam/)，
 以及区域会议，包括 LinuxFest Northwest、StackConf、Observability Summit North America 与 Linux NorthWest Fest。
 演讲主题集中在降低可观测性成本、设计多层级架构，以及大规模地用 VictoriaMetrics 运维 OpenTelemetry。
 我们也通过 meetup 与 AMA 收集用户反馈，用来规划路线图。
@@ -145,14 +145,14 @@ VictoriaMetrics）提供了实用参考。
 把性能和可运维性放在首位。在云侧，这意味着把 VictoriaTraces 带到 VictoriaMetrics Cloud、完成 SOC 2 认证、
 简化私有连接，并让 cluster 定价向基于算力的模型演进，同时对消费量提供更清晰的可见性。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [victorialogs](/blog/tags/victorialogs/)
-- [victoriatraces](/blog/tags/victoriatraces/)
-- [observability](/blog/tags/observability/)
-- [open source](/blog/tags/open-source/)
-- [new features](/blog/tags/new-features/)
-- [community](/blog/tags/community/)
-- [talks](/blog/tags/talks/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [victoriatraces](https://victoriametrics.com/blog/tags/victoriatraces/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [new features](https://victoriametrics.com/blog/tags/new-features/)
+- [community](https://victoriametrics.com/blog/tags/community/)
+- [talks](https://victoriametrics.com/blog/tags/talks/)
 
 ---
 

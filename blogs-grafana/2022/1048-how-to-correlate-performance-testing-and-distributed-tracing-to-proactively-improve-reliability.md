@@ -44,15 +44,13 @@ k6 x Tempo 原生构建在 Grafana Cloud 这个开放、可组合的可观测性
 
 k6 x Tempo 的工作方式是：让 k6 在性能测试期间发起 trace，并向下传播到用户的后端服务。追踪数据随后与 k6 测试运行数据（例如测试 ID、测试场景、测试分组与 HTTP 请求）关联，于是用户可以理解自己的服务与操作在整个测试运行期间表现如何。例如，用户可以轻松定位到：某个内部操作（比如一次数据库调用）是否在 Y 流量下、测试的 X 阶段耗时过长或开始失败。
 
-{{< figure src="/images/posts/grafana/1048-how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/01-trace-propagation.svg"
-    caption="k6 在压测时创建 trace 并注入 context，被测服务的 span 因此继承测试运行身份，一路传播到 Tempo，使压测侧的「第几组请求、多少并发」与服务端的「哪次调用慢」落在同一条 trace 上。" >}}
+![k6 在压测时创建 trace 并注入 context，被测服务的 span 因此继承测试运行身份，一路传播到 Tempo，使压测侧的「第几组请求、多少并发」与服务端的「哪次调用慢」落在同一条 trace 上。](/images/posts/grafana/1048-how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/01-trace-propagation.svg)
 
 ### 从追踪数据生成有用的指标，加速异常发现
 
 收集到的追踪数据会被聚合，生成实时指标，例如调用频率、错误率与延迟分位，帮助用户缩小搜索空间、快速发现异常行为。进一步地，用户可以用 PromQL 查询这些基于 trace 的指标，或利用附带的 exemplar 从指标跳到相关的 trace 做根因分析，从而快速解决性能问题。
 
-{{< figure src="/images/posts/grafana/1048-how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/02-trace-to-metrics.svg"
-    caption="指标负责发现异常、exemplar 负责回跳：trace 先聚合成频率 / 错误率 / 延迟分位，再用 PromQL 缩小范围，最后从异常点上的 exemplar 下钻回具体那条 trace。" >}}
+![指标负责发现异常、exemplar 负责回跳：trace 先聚合成频率 / 错误率 / 延迟分位，再用 PromQL 缩小范围，最后从异常点上的 exemplar 下钻回具体那条 trace。](/images/posts/grafana/1048-how-to-correlate-performance-testing-and-distributed-tracing-to-proactively-improve-reliability/02-trace-to-metrics.svg)
 
 > 💡 **译注**：为什么这里必须靠 exemplar，而不能只靠「时间戳对齐」去猜 trace？因为一次压测会产生几十万条 trace，单看某个时间点的 P99 飙升，你不知道是哪一类请求贡献的。exemplar 是写指标时**顺带记下的一个真实 trace ID**，它把「这个桶里的异常样本」变成了确定的指针——所以从图上某根柱子点进去，落到的是当时喂给那个直方图桶的那条 trace，而不是随机抽一条。这也是为什么 k6 x Tempo 把「trace 转指标」当成第一步而不是把 trace 全量存起来慢慢查：指标的存储与查询成本比 trace 低一到两个数量级，先用它做筛，再用 exemplar 精确定位，是成本与效率的折中。
 

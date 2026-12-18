@@ -76,7 +76,7 @@ LIMIT 500;
 
 这个做法与 ClickHouse 的 `optimize_read_in_order` 能力天然契合。当 `ORDER BY` 子句与表的主键对齐时，ClickHouse 能按主键顺序读取数据，无需额外的全局排序。在 ClickStack 中，OpenTelemetry 系列表可以按基于时间的键排序，例如 `toStartOfMinute(timestamp)`，于是按时间倒序的查询就与物理布局对齐了。再叠加有界时间窗口，ClickHouse 就能以最少的额外排序或扫描快速返回最新的行。
 
-{{< figure src="/images/posts/clickhouse/blog-0406-clickstack-faster-observability/01-flow.svg" caption="ClickStack 的查询优化链路：UI 生成查询后先做形态改写与裁剪对齐，再用成本模型在基表与物化视图之间选源，最后配上合适的 setting 交给 ClickHouse 执行。" >}}
+![ClickStack 的查询优化链路：UI 生成查询后先做形态改写与裁剪对齐，再用成本模型在基表与物化视图之间选源，最后配上合适的 setting 交给 ClickHouse 执行。](/images/posts/clickhouse/blog-0406-clickstack-faster-observability/01-flow.svg)
 
 ## 分块查询 {#chunked-queries}
 

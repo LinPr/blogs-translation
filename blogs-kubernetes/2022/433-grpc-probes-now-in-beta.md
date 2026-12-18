@@ -30,7 +30,7 @@
 
 让管理系统检查应用是否健康、是否已正常启动、以及应用自己是否认为自己可以接收流量，是很有用的。在加入 gRPC 支持之前，Kubernetes 已经允许你通过三种方式做健康检查：在容器镜像内运行一个可执行文件、发起 HTTP 请求、或者检查 TCP 连接是否成功。
 
-对大多数应用来说，这些检查已经够用。如果你的应用提供了用于健康（或就绪）检查的 gRPC 端点，把 `exec` 探针改造成 gRPC 健康检查是很简单的事。在[《Health checking gRPC servers on Kubernetes》](/blog/2018/10/01/health-checking-grpc-servers-on-kubernetes/)这篇文章里，Ahmet Alp Balkan 描述了具体做法——这套机制至今仍然有效。
+对大多数应用来说，这些检查已经够用。如果你的应用提供了用于健康（或就绪）检查的 gRPC 端点，把 `exec` 探针改造成 gRPC 健康检查是很简单的事。在[《Health checking gRPC servers on Kubernetes》](https://kubernetes.io/blog/2018/10/01/health-checking-grpc-servers-on-kubernetes/)这篇文章里，Ahmet Alp Balkan 描述了具体做法——这套机制至今仍然有效。
 
 有一个常用的工具可以帮助实现这件事，它于 2018 年 8 月 21 日被[创建](https://github.com/grpc-ecosystem/grpc-health-probe/commit/2df4478982e95c9a57d5fe3f555667f4365c025d)，首个版本发布于 [2018 年 9 月 19 日](https://github.com/grpc-ecosystem/grpc-health-probe/releases/tag/v0.1.0-alpha.1)。
 
@@ -40,7 +40,7 @@ Kubernetes v1.23 引入了一个 alpha 质量的实现，用 gRPC 原生查询�
 
 ## 使用该特性
 
-我们构建 gRPC 健康检查的方式与其他探针类似，相信如果你熟悉 Kubernetes 里的其他探针类型，会觉得它[很容易使用](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)。相比依赖 `grpc_health_probe` 可执行文件的变通方案，原生支持的健康探针有许多好处。
+我们构建 gRPC 健康检查的方式与其他探针类似，相信如果你熟悉 Kubernetes 里的其他探针类型，会觉得它[很容易使用](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)。相比依赖 `grpc_health_probe` 可执行文件的变通方案，原生支持的健康探针有许多好处。
 
 使用原生 gRPC 支持，你不需要下载并把 `10MB` 的额外可执行文件塞进镜像。exec 探针通常比一次 gRPC 调用更慢，因为它们需要实例化一个新进程来运行可执行文件。这也让这类检查在边界场景下更不可靠——比如 Pod 正跑在资源上限上、起新进程已经困难的时候。
 
@@ -54,7 +54,7 @@ Kubernetes v1.23 引入了一个 alpha 质量的实现，用 gRPC 原生查询�
 
 ### 集群层面准备
 
-你今天就可以试这个特性。要试用原生 gRPC 探针，你可以自己起一个启用了 `GRPCContainerProbe` 特性门控的 Kubernetes 集群，[可用的工具](/docs/tasks/tools/)很多。
+你今天就可以试这个特性。要试用原生 gRPC 探针，你可以自己起一个启用了 `GRPCContainerProbe` 特性门控的 Kubernetes 集群，[可用的工具](https://kubernetes.io/docs/tasks/tools/)很多。
 
 由于 `GRPCContainerProbe` 特性门控在 1.24 中默认开启，很多厂商会开箱即用支持该功能。所以你也许只需要在你选的平台上创建一个 1.24 集群。有些厂商允许在 1.23 集群上启用 alpha 特性。
 
@@ -172,13 +172,11 @@ Conditions:
   PodScheduled      True
 ```
 
-{{< figure src="/images/posts/kubernetes/433-grpc-probes-now-in-beta/01-probe-path.svg"
-    caption="原生 gRPC 探针的一次探测：kubelet 直接对容器端口发起 gRPC 健康查询，按返回的 SERVING / NOT_SERVING 改写 Pod 的 Ready 条件。" >}}
+![原生 gRPC 探针的一次探测：kubelet 直接对容器端口发起 gRPC 健康查询，按返回的 SERVING / NOT_SERVING 改写 Pod 的 Ready 条件。](/images/posts/kubernetes/433-grpc-probes-now-in-beta/01-probe-path.svg)
 
-Kubernetes 上这一新的内置 gRPC 健康探测，让通过 gRPC 实现健康检查比依赖独立 `exec` 探针的旧方案容易得多。请阅读官方[文档](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)了解更多，并在该特性晋升 GA 之前提供反馈。
+Kubernetes 上这一新的内置 gRPC 健康探测，让通过 gRPC 实现健康检查比依赖独立 `exec` 探针的旧方案容易得多。请阅读官方[文档](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)了解更多，并在该特性晋升 GA 之前提供反馈。
 
-{{< figure src="/images/posts/kubernetes/433-grpc-probes-now-in-beta/02-exec-vs-native.svg"
-    caption="两种实现方式的取舍：原生探针去掉了镜像里的额外二进制和每次探测的进程开销，代价是不支持客户端认证、证书校验与错误类型区分。" >}}
+![两种实现方式的取舍：原生探针去掉了镜像里的额外二进制和每次探测的进程开销，代价是不支持客户端认证、证书校验与错误类型区分。](/images/posts/kubernetes/433-grpc-probes-now-in-beta/02-exec-vs-native.svg)
 
 > 💡 **译注**：exec 探针的代价不止是镜像大 10MB。每次探测 kubelet 都要在容器里 fork/exec 一个进程，在 CPU 已经被限流打满的 Pod 里，这个进程可能迟迟起不来甚至超时——于是探针判失败、容器被杀，形成"越忙越被杀"的雪崩。原生 gRPC 探针把这次交互变成 kubelet 到容器端口的一次网络调用，不占用容器内进程名额，也不受容器 PID 1 状态的直接影响，这才是它在生产环境真正的价值。
 

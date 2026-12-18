@@ -17,7 +17,7 @@
 
 ## 导读
 
-作为一名 Grafanista，你总会找到值得可视化的东西——数据库、微服务、[经典电子游戏](/blog/2022/03/31/can-grafana-run-doom/?pg=blog&plcmt=body-txt)等等。这属于我们[「大帐篷」理念](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=blog&plcmt=body-txt)的一部分。所以当 12 月的黑客松到来时，我们内部 homelab Slack 频道里的一些人决定看看能否从自己的 [Plex Media Server](https://www.plex.tv/your-media/) 中提取指标。（全文分 3 个小节展开。）
+作为一名 Grafanista，你总会找到值得可视化的东西——数据库、微服务、[经典电子游戏](https://grafana.com/blog/2022/03/31/can-grafana-run-doom/?pg=blog&plcmt=body-txt)等等。这属于我们[「大帐篷」理念](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=blog&plcmt=body-txt)的一部分。所以当 12 月的黑客松到来时，我们内部 homelab Slack 频道里的一些人决定看看能否从自己的 [Plex Media Server](https://www.plex.tv/your-media/) 中提取指标。（全文分 3 个小节展开。）
 
 ---
 
@@ -86,7 +86,7 @@ Plex 的魔力之一，是让你只存一份媒体文件，就能在多种设备
 
 ### 基数
 
-导出指标时，[基数](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)是一个重要考量。一个拥有大量内容与用户的媒体服务器包含许多高基数值，比如用户名、电影名、剧集编号。如果把这些值当作指标标签，除非妥善管理，否则活动序列数会变得非常高。
+导出指标时，[基数](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)是一个重要考量。一个拥有大量内容与用户的媒体服务器包含许多高基数值，比如用户名、电影名、剧集编号。如果把这些值当作指标标签，除非妥善管理，否则活动序列数会变得非常高。
 
 > 💡 **译注**：Cardinality（基数）指标签组合的数量。每个唯一标签组合都会在 TSDB 中生成一条独立时间线（active series），基数越高，内存与索引开销越大。这就是为什么用户名、片名这类几乎唯一的取值不适合直接做标签。
 

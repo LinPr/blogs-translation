@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes v1.36 以 Alpha 形式引入 [Pod 级资源管理器](/docs/concepts/resource-management/resource-managers/#pod-level-resource-managers)，为性能敏感的工作负载带来更灵活、更强大的资源管理模型。该增强扩展了 kubelet 的 Topology、CPU 和 Memory Manager，使其支持 Pod 级资源声明（`.spec.resources`），把它们从严格按容器分配的模型演进为以 Pod 为中心的模型。
+Kubernetes v1.36 以 Alpha 形式引入 [Pod 级资源管理器](https://kubernetes.io/docs/concepts/resource-management/resource-managers/#pod-level-resource-managers)，为性能敏感的工作负载带来更灵活、更强大的资源管理模型。该增强扩展了 kubelet 的 Topology、CPU 和 Memory Manager，使其支持 Pod 级资源声明（`.spec.resources`），把它们从严格按容器分配的模型演进为以 Pod 为中心的模型。
 
 > 💡 **译注**：kubelet 侧的三个管理器分工不同但相互牵制。Topology Manager 是「仲裁者」，收集 CPU 与 Memory Manager 的候选分配方案，判断能否落在同一个 NUMA 节点上；CPU Manager 用 `static` 策略把整数 CPU 从共享池挪进独占池；Memory Manager 同理按 NUMA 节点划分内存。过去这三者都以「容器」为决策单元，因此只要有一个 sidecar 不申请独占资源，整个 Pod 的 Guaranteed 资格就可能失守。Pod 级支持改的是决策单元的粒度。
 
@@ -85,7 +85,7 @@ spec:
         memory: "12Gi"
 ```
 
-{{< figure src="/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/01-pod-scope.svg" caption="pod scope 下，8 CPU 的 Pod 预算先在单个 NUMA 节点上整体对齐：6 CPU / 12 GiB 划给 database 作独占切片，剩下的 2 CPU / 4 GiB 成为 pod shared pool，由两个 sidecar 共用。" >}}
+![pod scope 下，8 CPU 的 Pod 预算先在单个 NUMA 节点上整体对齐：6 CPU / 12 GiB 划给 database 作独占切片，剩下的 2 CPU / 4 GiB 成为 pod shared pool，由两个 sidecar 共用。](/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/01-pod-scope.svg)
 
 #### 2. 带基础设施 sidecar 的 ML 工作负载（Topology Manager 的 container scope）
 
@@ -125,7 +125,7 @@ spec:
         memory: "6Gi"
 ```
 
-{{< figure src="/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/02-container-scope.svg" caption="container scope 下没有 pod shared pool：ml-training 拿 3 CPU / 6 GiB 的独占 NUMA 切片，service-mesh sidecar 直接从节点共享池取资源，整 Pod 仍受 4 CPU / 8 GiB 的聚合上限约束。" >}}
+![container scope 下没有 pod shared pool：ml-training 拿 3 CPU / 6 GiB 的独占 NUMA 切片，service-mesh sidecar 直接从节点共享池取资源，整 Pod 仍受 4 CPU / 8 GiB 的聚合上限约束。](/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/02-container-scope.svg)
 
 ### CPU 配额（CFS）与隔离
 
@@ -134,7 +134,7 @@ spec:
 - **独占容器**：获得独占 CPU 切片的容器，其 CPU CFS quota 在容器级被**关闭**，从而可以在不被 Linux 调度器节流的情况下运行。
 - **pod shared pool 中的容器**：落入 pod shared pool 的容器，其 CPU CFS quota 在 **Pod 级**执行，确保它们不会消耗超过 Pod 剩余预算的资源。
 
-{{< figure src="/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/03-cfs.svg" caption="独占容器的 cgroup 不设 cpu.max 配额，靠 cpuset 独占；pod shared pool 的容器则在 Pod 级 cpu.max 下共同受限，超额时一起被节流。" >}}
+![独占容器的 cgroup 不设 cpu.max 配额，靠 cpuset 独占；pod shared pool 的容器则在 Pod 级 cpu.max 下共同受限，超额时一起被节流。](/images/posts/kubernetes/726-kubernetes-v1-36-feature-pod-level-resource-managers-alpha/03-cfs.svg)
 
 > 💡 **译注**：这里用的两个内核机制经常被混淆。**cpuset** 决定「能用哪些核」——独占容器拿到的是具体的一组物理核，别的进程根本不会跑上去，因此不存在被抢的问题；**CFS quota**（`cpu.max`）决定「一段时间内最多用多少 CPU 时间」——是时间维度的限速，超额就被 throttle 到下一个周期。独占容器之所以要关掉 CFS quota，是因为它的 cpuset 已经保证了容量，再加一层配额只会让它在自己的核上被无谓地节流。
 
@@ -142,11 +142,11 @@ spec:
 
 使用该特性需要 Kubernetes v1.36 或更新版本。要启用它，你必须用合适的特性门控和策略配置 kubelet：
 
-1. 启用 `PodLevelResources` 与 `PodLevelResourceManagers` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
-2. 把 [Topology Manager](/docs/tasks/administer-cluster/topology-manager/#topology-manager-policies) 配置为非 `none` 的策略（即 `best-effort`、`restricted` 或 `single-numa-node`）。
-3. 通过 [`KubeletConfiguration`](/docs/reference/config-api/kubelet-config.v1beta1/) 中的 `topologyManagerScope` 字段，把 [Topology Manager scope](/docs/tasks/administer-cluster/topology-manager/#topology-manager-scopes) 设为 `pod` 或 `container`。
-4. 把 [CPU Manager](/docs/tasks/administer-cluster/cpu-management-policies/) 配置为 `static` 策略。
-5. 把 [Memory Manager](/docs/tasks/administer-cluster/memory-manager/) 配置为 `Static` 策略。
+1. 启用 `PodLevelResources` 与 `PodLevelResourceManagers` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
+2. 把 [Topology Manager](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-policies) 配置为非 `none` 的策略（即 `best-effort`、`restricted` 或 `single-numa-node`）。
+3. 通过 [`KubeletConfiguration`](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/) 中的 `topologyManagerScope` 字段，把 [Topology Manager scope](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-scopes) 设为 `pod` 或 `container`。
+4. 把 [CPU Manager](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) 配置为 `static` 策略。
+5. 把 [Memory Manager](https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/) 配置为 `Static` 策略。
 
 ## 可观测性
 
@@ -158,17 +158,17 @@ spec:
 
 ## 当前限制与注意事项
 
-虽然这项特性打开了新的可能性，但在 Alpha 阶段有几点需要留意。关于兼容性、要求和降级步骤的完整细节，请务必阅读官方文档中的[限制与注意事项](/docs/concepts/resource-management/pod-level-resource-managers/#limitations-and-caveats)。
+虽然这项特性打开了新的可能性，但在 Alpha 阶段有几点需要留意。关于兼容性、要求和降级步骤的完整细节，请务必阅读官方文档中的[限制与注意事项](https://kubernetes.io/docs/concepts/resource-management/pod-level-resource-managers/#limitations-and-caveats)。
 
 ## 上手与反馈
 
 想深入了解该特性的技术细节与配置，请查阅官方概念文档：
 
-- [Pod 级资源管理器](/docs/concepts/resource-management/pod-level-resource-managers/)
+- [Pod 级资源管理器](https://kubernetes.io/docs/concepts/resource-management/pod-level-resource-managers/)
 
 想了解 Pod 级资源特性的整体情况以及如何为 Pod 分配资源，参见：
 
-- [为 Pod 分配 CPU 和内存资源](/docs/tasks/configure-pod-container/assign-pod-level-resources/)
+- [为 Pod 分配 CPU 和内存资源](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pod-level-resources/)
 
 在该特性处于 Alpha 阶段时，你的反馈非常宝贵。请通过 Kubernetes 的标准沟通渠道报告问题或分享经验：
 

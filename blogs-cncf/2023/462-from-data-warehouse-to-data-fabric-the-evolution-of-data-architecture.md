@@ -35,8 +35,7 @@
 
 下图把这条演进线按时间摆开，每一代的出现都对应上一代被暴露出来的缺陷：
 
-{{< figure src="/images/posts/cncf/462-from-data-warehouse-to-data-fabric-the-evolution-of-data-architecture/01-evolution.svg"
-    caption="数据架构的四次演进：从集中式仓库出发，先靠数据湖放宽格式限制，再靠数据网格下放所有权，最后由数据编织用元数据层把分散的数据源重新统一成逻辑视图。" >}}
+![数据架构的四次演进：从集中式仓库出发，先靠数据湖放宽格式限制，再靠数据网格下放所有权，最后由数据编织用元数据层把分散的数据源重新统一成逻辑视图。](/images/posts/cncf/462-from-data-warehouse-to-data-fabric-the-evolution-of-data-architecture/01-evolution.svg)
 
 ### 逻辑仓库
 
@@ -86,8 +85,7 @@
 
 想弄清数据网格与数据编织这两种架构方法在达成数据质量上的差异、以及该选哪种数据范式，可以看 Mia-Platform 的这篇文章：[数据网格 vs 数据编织：两个新数据范式的故事](https://blog.mia-platform.eu/en/data-mesh-vs-data-fabric-a-tale-of-two-new-data-paradigms)。
 
-{{< figure src="/images/posts/cncf/462-from-data-warehouse-to-data-fabric-the-evolution-of-data-architecture/02-mesh-vs-fabric.svg"
-    caption="网格与编织经常被混为一谈：前者动的是组织与所有权（按域拆分），后者动的是访问路径（用元数据层屏蔽集成复杂度），两者并不互斥。" >}}
+![网格与编织经常被混为一谈：前者动的是组织与所有权（按域拆分），后者动的是访问路径（用元数据层屏蔽集成复杂度），两者并不互斥。](/images/posts/cncf/462-from-data-warehouse-to-data-fabric-the-evolution-of-data-architecture/02-mesh-vs-fabric.svg)
 
 ## 现代数据架构的原则
 

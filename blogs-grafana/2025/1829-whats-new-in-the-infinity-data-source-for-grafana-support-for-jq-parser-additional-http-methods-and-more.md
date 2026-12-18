@@ -17,7 +17,7 @@
 
 ## 导读
 
-*注意：2025 年 8 月，在旧版本的 Infinity data source 中发现了一个服务端请求伪造（SSRF，Server-Side Request Forgery）漏洞（**[CVE-2025-8341](/security/security-advisories/cve-2025-8341/?pg=blog&plcmt=body-txt)**）。该漏洞已在 3.4.1 版本中修复。对 Grafana Cloud 用户，我们已自动把旧版本 data source 更新到修复版本。对所有自建部署用户，我们强烈建议升级到 data source 的[最新版本](https://github.com/grafana/grafana-infinity-datasource/releases/)。*（全文分 5 个小节展开。）
+*注意：2025 年 8 月，在旧版本的 Infinity data source 中发现了一个服务端请求伪造（SSRF，Server-Side Request Forgery）漏洞（**[CVE-2025-8341](https://grafana.com/security/security-advisories/cve-2025-8341/?pg=blog&plcmt=body-txt)**）。该漏洞已在 3.4.1 版本中修复。对 Grafana Cloud 用户，我们已自动把旧版本 data source 更新到修复版本。对所有自建部署用户，我们强烈建议升级到 data source 的[最新版本](https://github.com/grafana/grafana-infinity-datasource/releases/)。*（全文分 5 个小节展开。）
 
 ---
 
@@ -35,7 +35,7 @@
 
 ![%3Aquality(90)%2F&w=3840&q=75](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F2400x1350%2F3c9e1b7d54%2Finfinity-jq-parser.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-JQ 后端 parser 也支持计算字段（computed fields）、过滤与汇总。示例与语法帮助请见 [JQ parser 文档](/docs/plugins/yesoreyeram-infinity-datasource/latest/query/jq-backend/?pg=blog&plcmt=body-txt)。想试着用一下，可以看 [Grafana Play](https://play.grafana.org/explore?schemaVersion=1&panes=%7B%226qu%22%3A%7B%22datasource%22%3A%22infinity%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22yesoreyeram-infinity-datasource%22%2C%22uid%22%3A%22infinity%22%7D%2C%22type%22%3A%22json%22%2C%22source%22%3A%22url%22%2C%22format%22%3A%22table%22%2C%22url%22%3A%22https%3A%2F%2Frestcountries.com%2Fv3.1%2Fall%3Ffields%3Dname%2Cpopulation%2Cregion%2Csubregion%2Clanguages%2Carea%2Cstatus%2Ccar%2Clatlng%2Cborders%22%2C%22url_options%22%3A%7B%22method%22%3A%22GET%22%2C%22data%22%3A%22%22%7D%2C%22root_selector%22%3A%22.%5B%5D+%7C++%7B+name+%3A+.name+.common+%7D%22%2C%22columns%22%3A%5B%5D%2C%22filters%22%3A%5B%5D%2C%22global_query_id%22%3A%22%22%2C%22parser%22%3A%22jq-backend%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D&orgId=1)。
+JQ 后端 parser 也支持计算字段（computed fields）、过滤与汇总。示例与语法帮助请见 [JQ parser 文档](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/query/jq-backend/?pg=blog&plcmt=body-txt)。想试着用一下，可以看 [Grafana Play](https://play.grafana.org/explore?schemaVersion=1&panes=%7B%226qu%22%3A%7B%22datasource%22%3A%22infinity%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22yesoreyeram-infinity-datasource%22%2C%22uid%22%3A%22infinity%22%7D%2C%22type%22%3A%22json%22%2C%22source%22%3A%22url%22%2C%22format%22%3A%22table%22%2C%22url%22%3A%22https%3A%2F%2Frestcountries.com%2Fv3.1%2Fall%3Ffields%3Dname%2Cpopulation%2Cregion%2Csubregion%2Clanguages%2Carea%2Cstatus%2Ccar%2Clatlng%2Cborders%22%2C%22url_options%22%3A%7B%22method%22%3A%22GET%22%2C%22data%22%3A%22%22%7D%2C%22root_selector%22%3A%22.%5B%5D+%7C++%7B+name+%3A+.name+.common+%7D%22%2C%22columns%22%3A%5B%5D%2C%22filters%22%3A%5B%5D%2C%22global_query_id%22%3A%22%22%2C%22parser%22%3A%22jq-backend%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%7D%7D&orgId=1)。
 
 *注意：随着 JQ parser 的加入，原有的后端 parser 被重命名为 JSONata，以更准确地反映其底层语法与能力。*
 
@@ -53,7 +53,7 @@ Infinity 现在支持对 [OAuth2.0](https://oauth.net/2/) client credentials / [
 - 自定义 token 值的格式（例如用 `Token ${__oauth2.access_token}` 替代 `Bearer ${__oauth2.access_token}`）
 - 使用多个 token 属性，例如 access token、refresh token 与 token type
 
-这些设置在 data source 配置中的 `authHeader` 与 `tokenTemplate` 下。它们让你对 token 如何随请求传递有更多控制，并允许你集成那些不遵循标准 OAuth2 约定的 API。详细的配置说明与示例请见 [OAuth2 自定义 token 文档](/docs/plugins/yesoreyeram-infinity-datasource/latest/setup/oauth2-token-customization/?pg=blog&plcmt=body-txt)。
+这些设置在 data source 配置中的 `authHeader` 与 `tokenTemplate` 下。它们让你对 token 如何随请求传递有更多控制，并允许你集成那些不遵循标准 OAuth2 约定的 API。详细的配置说明与示例请见 [OAuth2 自定义 token 文档](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/setup/oauth2-token-customization/?pg=blog&plcmt=body-txt)。
 
 ### 通过 header 或 query parameter 把元数据传给 API
 
@@ -63,11 +63,11 @@ Infinity data source plugin 现在允许把 Grafana 的元数据（例如 user I
 
 ![%3Aquality(90)%2F&w=3840&q=75](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F2400x1350%2F7a1e4c3d92%2Finfinity-metadata.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-更多信息与示例请见我们的[文档](/docs/plugins/yesoreyeram-infinity-datasource/latest/references/url/?pg=blog&plcmt=body-txt/#forwarding-grafana-meta-data-as-headers--query-params)。
+更多信息与示例请见我们的[文档](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/references/url/?pg=blog&plcmt=body-txt/#forwarding-grafana-meta-data-as-headers--query-params)。
 
 ### 为单个 data source 实例配置代理用户名与密码
 
-Infinity data source 的 API 请求始终是从 Grafana server 发往下游 server 的。在某些情况下，这些请求需要通过代理服务器路由。为支持这一点并满足认证需求，我们新增了一个选项，可以直接在 data source 配置中设置代理。当你为单个 data source 实例使用自定义代理时，现在还可以提供用于代理认证的用户名与密码。你会在 data source 设置的 [Network](/docs/plugins/yesoreyeram-infinity-datasource/latest/setup/configuration/network/?pg=blog&plcmt=body-txt) 区块找到这个选项。
+Infinity data source 的 API 请求始终是从 Grafana server 发往下游 server 的。在某些情况下，这些请求需要通过代理服务器路由。为支持这一点并满足认证需求，我们新增了一个选项，可以直接在 data source 配置中设置代理。当你为单个 data source 实例使用自定义代理时，现在还可以提供用于代理认证的用户名与密码。你会在 data source 设置的 [Network](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/setup/configuration/network/?pg=blog&plcmt=body-txt) 区块找到这个选项。
 
 ### 支持 PATCH、PUT 与 DELETE HTTP 方法
 
@@ -89,7 +89,7 @@ Infinity data source 现在自动支持对出站请求使用 [gzip](https://en.w
 
 ## 与 Grafana 后端特性的兼容性改进
 
-Infinity 现在在 dashboard 或 Explore 中创建新查询时，默认使用后端 parser。以前默认是前端 parser，这限制了对后端特性的访问，比如[告警](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)、[SQL expressions](/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt) 与[共享 dashboard](/docs/grafana/latest/dashboards/share-dashboards-panels/shared-dashboards/?pg=blog&plcmt=body-txt)。
+Infinity 现在在 dashboard 或 Explore 中创建新查询时，默认使用后端 parser。以前默认是前端 parser，这限制了对后端特性的访问，比如[告警](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)、[SQL expressions](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/sql-expressions/?pg=blog&plcmt=body-txt) 与[共享 dashboard](https://grafana.com/docs/grafana/latest/dashboards/share-dashboards-panels/shared-dashboards/?pg=blog&plcmt=body-txt)。
 
 通过这次更新，新查询会自动设置为使用后端 parser，从而从一开始就改善与 Grafana 后端特性的兼容性。使用前端 parser 的既有查询会继续照常工作，用户也可以按需手动切换 parser。
 
@@ -97,7 +97,7 @@ Infinity 现在在 dashboard 或 Explore 中创建新查询时，默认使用后
 
 Infinity data source 的这些新更新，显著增强了它的灵活性、性能以及与 Grafana 后端特性的兼容性。
 
-要开始使用这些新特性，请确保[更新 Infinity data source](/docs/grafana/latest/administration/plugin-management/?pg=blog&plcmt=body-txt/#update-a-plugin)。你也可以在我们的[技术文档](/docs/plugins/yesoreyeram-infinity-datasource/latest/?pg=blog&plcmt=body-txt)、[plugin 目录](/grafana/plugins/yesoreyeram-infinity-datasource/?pg=blog&plcmt=body-txt)与[发布说明](https://github.com/grafana/grafana-infinity-datasource/releases/?pg=blog&plcmt=body-txt)中了解更多。
+要开始使用这些新特性，请确保[更新 Infinity data source](https://grafana.com/docs/grafana/latest/administration/plugin-management/?pg=blog&plcmt=body-txt/#update-a-plugin)。你也可以在我们的[技术文档](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/?pg=blog&plcmt=body-txt)、[plugin 目录](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/?pg=blog&plcmt=body-txt)与[发布说明](https://github.com/grafana/grafana-infinity-datasource/releases/?pg=blog&plcmt=body-txt)中了解更多。
 
 ---
 

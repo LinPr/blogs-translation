@@ -67,7 +67,7 @@ Strimzi 是一个开源 [CNCF sandbox](https://www.cncf.io/sandbox-projects/) �
 
 ## 遥测监控仪表盘
 
-到这里，用 Grafana 展示摄入的遥测数据就非常简单了。用 InfluxDB 作为时序数据库相当合适，它只是 Grafana 可以使用的[众多数据源](/grafana/plugins?type=datasource&pg=real-time-monitoring-of-formula-1-telemetry-data-on-kubernetes-with-grafana-apache-kafka-and-strimzi&plcmt=in-text)之一。
+到这里，用 Grafana 展示摄入的遥测数据就非常简单了。用 InfluxDB 作为时序数据库相当合适，它只是 Grafana 可以使用的[众多数据源](https://grafana.com/grafana/plugins?type=datasource&pg=real-time-monitoring-of-formula-1-telemetry-data-on-kubernetes-with-grafana-apache-kafka-and-strimzi&plcmt=in-text)之一。
 
 一块仪表盘有多个 panel，把数据按所有车手绘出来，以便实时对比。telemetry 区展示速度和引擎转速，以及与油门、刹车的相关性。
 
@@ -87,7 +87,7 @@ motion panel 提供 G 力信息，包括纵向和横向。纵向 G 力可以与�
 
 用一个游标在三块 panel 上高亮并移动，就能很容易地从上述所有角度看出赛车的行为。这块仪表盘为遥测工程师提供了重要洞察，让他理解赛车哪里还能改进，以及车手在哪一段赛道上损失了时间。
 
-{{< figure src="/images/posts/grafana/588-real-time-monitoring-of-formula-1-telemetry-data-on-kubernetes-with-grafana-apache-kafka-and-strimzi/01-pipeline.svg" caption="F1 遥测数据的端到端链路：游戏经 UDP 发出原始包，本机 Camel 应用解码并按用途分主题，Kubernetes 内的 Kafka 做缓冲，第二个 Camel 应用消费并写入 InfluxDB，最后由 Grafana 查询展示。" >}}
+![F1 遥测数据的端到端链路：游戏经 UDP 发出原始包，本机 Camel 应用解码并按用途分主题，Kubernetes 内的 Kafka 做缓冲，第二个 Camel 应用消费并写入 InfluxDB，最后由 Grafana 查询展示。](/images/posts/grafana/588-real-time-monitoring-of-formula-1-telemetry-data-on-kubernetes-with-grafana-apache-kafka-and-strimzi/01-pipeline.svg)
 
 ## 结论
 

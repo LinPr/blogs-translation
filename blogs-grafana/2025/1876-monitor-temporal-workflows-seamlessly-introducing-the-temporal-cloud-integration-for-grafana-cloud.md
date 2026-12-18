@@ -25,7 +25,7 @@
 
 [Temporal Cloud](https://temporal.io/cloud) 是 Temporal 的托管版本，在提供同样可靠性与可扩展性的同时，免去了管理 Temporal 核心服务与基础设施的运维负担。
 
-今天，我们很高兴分享与 Grafana Labs 的新合作：把对 Temporal Cloud 指标的原生支持引入 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。这项集成让团队可以在已有的 Grafana Cloud 仪表盘中，用简单的方式可视化、监控并告警 Temporal Workflow 的健康状况。
+今天，我们很高兴分享与 Grafana Labs 的新合作：把对 Temporal Cloud 指标的原生支持引入 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。这项集成让团队可以在已有的 Grafana Cloud 仪表盘中，用简单的方式可视化、监控并告警 Temporal Workflow 的健康状况。
 
 下图示意指标从 Temporal Cloud 流入 Grafana Cloud 的路径：
 
@@ -46,7 +46,7 @@
 
 ## Grafana Cloud 的 Temporal Cloud 集成主要特性
 
-大规模运行 Temporal [Workflow](https://docs.temporal.io/workflows) 需要对执行、[Task Queue](https://docs.temporal.io/task-queue) 和容量消耗有清晰洞察。借助新的 [Temporal Cloud integration for Grafana Cloud](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-temporal/?pg=blog&plcmt=body-txt)，你可以在几分钟内获得这份可见性——不需要额外基础设施。轻松可视化 Workflow 健康度、监控 Task Queue 积压、跟踪服务延迟，并在 Grafana Cloud 内发现隐藏的瓶颈。
+大规模运行 Temporal [Workflow](https://docs.temporal.io/workflows) 需要对执行、[Task Queue](https://docs.temporal.io/task-queue) 和容量消耗有清晰洞察。借助新的 [Temporal Cloud integration for Grafana Cloud](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-temporal/?pg=blog&plcmt=body-txt)，你可以在几分钟内获得这份可见性——不需要额外基础设施。轻松可视化 Workflow 健康度、监控 Task Queue 积压、跟踪服务延迟，并在 Grafana Cloud 内发现隐藏的瓶颈。
 
 ### 更新的指标
 

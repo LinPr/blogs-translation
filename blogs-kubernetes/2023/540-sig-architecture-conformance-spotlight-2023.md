@@ -68,8 +68,7 @@ SIG Architecture 负责守护这项要求，而 [APISnoop](https://apisnoop.cncf
 
 下图示意一个 API 端点从「合格性判定」到「被覆盖」再到「防回退」的闭环：
 
-{{< figure src="/images/posts/kubernetes/540-sig-architecture-conformance-spotlight-2023/01-conformance-loop.svg"
-    caption="一致性闭环：端点先按「GA 且非可选」判定资格，合格者必须补齐测试，不合格者登记进 ineligible_endpoints.yaml；APISnoop 每周末自动开 PR 对比实际覆盖与预期，把「没写测试就 GA」这件事在一个周末内暴露出来。" >}}
+![一致性闭环：端点先按「GA 且非可选」判定资格，合格者必须补齐测试，不合格者登记进 ineligible_endpoints.yaml；APISnoop 每周末自动开 PR 对比实际覆盖与预期，把「没写测试就 GA」这件事在一个周末内暴露出来。](/images/posts/kubernetes/540-sig-architecture-conformance-spotlight-2023/01-conformance-loop.svg)
 
 **FSM**：明白了，工具与自动化在这里扮演了重要角色。在你看来，一致性方面还有哪些领域需要继续投入？换句话说，当前被标记为需要改进的优先领域是哪些？
 

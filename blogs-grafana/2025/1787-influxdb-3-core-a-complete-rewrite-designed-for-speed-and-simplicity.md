@@ -21,7 +21,7 @@ InfluxDB 作为流行的时序数据库已有近十年，最新版本代表了�
 
 ---
 
-InfluxData 联合创始人兼 CTO Paul Dix 在 [GrafanaCON 2025](/events/grafanacon/2025/influxdb-3-core-open-source-release/?pg=blog&plcmt=body-txt) 上谈到了 InfluxDB 3 Core 的近期发布——InfluxDB 的开源版本，他将其描述为"四年半重建 InfluxDB 之旅的集大成之作"。
+InfluxData 联合创始人兼 CTO Paul Dix 在 [GrafanaCON 2025](https://grafana.com/events/grafanacon/2025/influxdb-3-core-open-source-release/?pg=blog&plcmt=body-txt) 上谈到了 InfluxDB 3 Core 的近期发布——InfluxDB 的开源版本，他将其描述为"四年半重建 InfluxDB 之旅的集大成之作"。
 
 Dix 说，[InfluxDB 3 Core](https://www.influxdata.com/products/influxdb-core/) 为简洁与速度而设计，带来了无限制基数、SQL 支持，以及计算与存储分离等新特性。
 
@@ -29,7 +29,7 @@ Dix 说，[InfluxDB 3 Core](https://www.influxdata.com/products/influxdb-core/) 
 
 ## 什么是 InfluxDB？
 
-对不熟悉的人来说，InfluxDB 是一个用于指标与事件的时序数据库，可在 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 等 dashboard 中可视化。它主要用在不到 24 小时的新鲜数据上，并为高吞吐摄入与查询做了高度优化。用例面向服务器网络监控、应用性能，以及各类传感器数据——来自工厂、电厂、采矿、水务与污水、火箭、农业、卫星、车辆等等。
+对不熟悉的人来说，InfluxDB 是一个用于指标与事件的时序数据库，可在 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 等 dashboard 中可视化。它主要用在不到 24 小时的新鲜数据上，并为高吞吐摄入与查询做了高度优化。用例面向服务器网络监控、应用性能，以及各类传感器数据——来自工厂、电厂、采矿、水务与污水、火箭、农业、卫星、车辆等等。
 
 InfluxDB 与其它纯指标数据库的不同之处，在于它支持的列类型数量，以及它做 schema-on-write 的能力，Dix 补充说。
 
@@ -67,7 +67,7 @@ InfluxDB 3 最初的发布在 2023 年，是一个托管版本；开源版本（
 
 Dix 说，归根结底 InfluxDB 3 Core 是为简洁与速度构建的：一条命令安装、针对近期数据查询优化、内置 Python 处理引擎——后者对工程师而言是个大机会，可以把高级处理下推到数据库内部完成。
 
-想了解一系列新特性如何支撑这些能力、以及一些关于限制的重要信息，请查看 [GrafanaCON 2025 的视频](/events/grafanacon/2025/influxdb-3-core-open-source-release/?pg=blog&plcmt=body-txt)。
+想了解一系列新特性如何支撑这些能力、以及一些关于限制的重要信息，请查看 [GrafanaCON 2025 的视频](https://grafana.com/events/grafanacon/2025/influxdb-3-core-open-source-release/?pg=blog&plcmt=body-txt)。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、Trace、dashboard 等能力最简单的方式。我们提供慷慨的永久免费额度以及适合各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 

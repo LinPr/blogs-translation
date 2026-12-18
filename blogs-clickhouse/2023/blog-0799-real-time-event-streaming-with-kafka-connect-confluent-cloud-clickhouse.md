@@ -73,7 +73,7 @@ Confluent Custom Connector 的完整文档以及目前支持的 AWS 区域可以
 
 ![Pub/Sub 导出方案](https://clickhouse.com/uploads/Pub_Sub_Export_1_579ea9c537.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0799-real-time-event-streaming-with-kafka-connect-confluent-cloud-clickhouse/01-flow.svg" caption="零代码实时流水线：Pub/Sub 订阅被 Source 连接器拉取后写入 Kafka topic，再由 ClickHouse Sink 连接器写入 Null 接收表并触发物化视图。" >}}
+![零代码实时流水线：Pub/Sub 订阅被 Source 连接器拉取后写入 Kafka topic，再由 ClickHouse Sink 连接器写入 Null 接收表并触发物化视图。](/images/posts/clickhouse/blog-0799-real-time-event-streaming-with-kafka-connect-confluent-cloud-clickhouse/01-flow.svg)
 
 ## 几个简单步骤
 

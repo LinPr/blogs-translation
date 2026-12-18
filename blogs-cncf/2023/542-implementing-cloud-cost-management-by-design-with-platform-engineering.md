@@ -44,8 +44,7 @@
 
 为了避免无休止地靠审计去发现云环境中的缺口与虚高成本，文章主张采用主动的方式——在整条 DevOps 流水线中落实成本基线。
 
-{{< figure src="/images/posts/cncf/542-implementing-cloud-cost-management-by-design-with-platform-engineering/02-traditional-vs-by-design.svg"
-    caption="两种运作方式的差别：传统 DevOps 把成本留在流程之外，只能靠事后审计；平台工程把成本基线与预算放进流水线，让成本成为变更时的决策输入。" >}}
+![两种运作方式的差别：传统 DevOps 把成本留在流程之外，只能靠事后审计；平台工程把成本基线与预算放进流水线，让成本成为变更时的决策输入。](/images/posts/cncf/542-implementing-cloud-cost-management-by-design-with-platform-engineering/02-traditional-vs-by-design.svg)
 
 ## 用平台工程实现「云成本 by design」
 
@@ -53,8 +52,7 @@
 
 下图是这个流程的闭环形状：
 
-{{< figure src="/images/posts/cncf/542-implementing-cloud-cost-management-by-design-with-platform-engineering/01-cost-by-design-loop.svg"
-    caption="成本 by design 的三步闭环：平台团队建立成本基线、分配预算，开发者把成本与工作负载特征关联后做权衡，取舍结果又反过来影响基线。" >}}
+![成本 by design 的三步闭环：平台团队建立成本基线、分配预算，开发者把成本与工作负载特征关联后做权衡，取舍结果又反过来影响基线。](/images/posts/cncf/542-implementing-cloud-cost-management-by-design-with-platform-engineering/01-cost-by-design-loop.svg)
 
 ## 成本 by design —— 流程
 

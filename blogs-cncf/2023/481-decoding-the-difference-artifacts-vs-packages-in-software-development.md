@@ -55,8 +55,7 @@ Package 不仅包含代码（代码本身也是一种 artifact），还包含描
 
 换句话说，package 是 artifact 的一种更专门化的形态：它是一个被「打包」（packaged，名字由此而来）过的 artifact，附带了分发与部署所需的全部信息。
 
-{{< figure src="/images/posts/cncf/481-decoding-the-difference-artifacts-vs-packages-in-software-development/01-artifact-vs-package.svg"
-    caption="Artifact 是全集，package 是其子集：判据不是「是不是构建产物」，而是「是否自带依赖与安装元数据、能否作为单位分发」。" >}}
+![Artifact 是全集，package 是其子集：判据不是「是不是构建产物」，而是「是否自带依赖与安装元数据、能否作为单位分发」。](/images/posts/cncf/481-decoding-the-difference-artifacts-vs-packages-in-software-development/01-artifact-vs-package.svg)
 
 ## 为什么理解这个区别很重要
 

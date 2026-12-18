@@ -21,7 +21,7 @@
 
 ---
 
-在 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上，Theia Scientific 的总裁、管理成员兼首席开发者 Chris Field，以及 Grafana 专家、Volkov Labs 创始人兼 CEO Mikhail Volkov，共同做了一场[演讲](/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)，主题是用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 和机器学习[做实时显微图像分析](/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)。
+在 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上，Theia Scientific 的总裁、管理成员兼首席开发者 Chris Field，以及 Grafana 专家、Volkov Labs 创始人兼 CEO Mikhail Volkov，共同做了一场[演讲](https://grafana.com/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)，主题是用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 和机器学习[做实时显微图像分析](https://grafana.com/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)。
 
 实时显微图像分析，指的是用 PC、iPad 或相机等数字设备在显微镜上采集图像，然后由研究人员在图上统计某些特征的数量或测量它们的尺寸。这项技术既用于制造和质量控制，也用于学术研究等场景。
 
@@ -39,8 +39,7 @@ Field 说，目前显微图像分析是一个「手工、费力、耗时又枯�
 
 这个成果就是 Theiascope 概念。
 
-{{< figure src="/images/posts/grafana/988-using-grafana-and-machine-learning-to-analyze-microscopy-images-inside-theia-scientifics-work/01-theiascope-flow.svg"
-    caption="Theiascope 的分工：显微镜图像先落到同一现场的边缘设备上做推理，模型结果再作为数据源被 Grafana 查询和使用，整个过程不需要外网。" >}}
+![Theiascope 的分工：显微镜图像先落到同一现场的边缘设备上做推理，模型结果再作为数据源被 Grafana 查询和使用，整个过程不需要外网。](/images/posts/grafana/988-using-grafana-and-machine-learning-to-analyze-microscopy-images-inside-theia-scientifics-work/01-theiascope-flow.svg)
 
 用 Grafana 作为平台，让这个构想变成了现实。在解释为什么 Grafana 是这个项目的首选时，Field 说：「可视化、可定制、异构数据源。对我来说，这就意味着 Grafana。」
 
@@ -62,7 +61,7 @@ Theia Scientific 已经把这套平台部署到多个地方，其中包括 Argon
 
 影响是显著的：「这就像有 11 个研究生坐在那里，拼命地围着那些黑点画小方框，」Field 说。
 
-想了解更多关于 Theia 应用的内容，可以看 Field 和 Volkov 最近的那篇[博客文章](/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=using-grafana-and-machine-learning-to-analyze-microscopy-images-inside-theia-scientifics-work&plcmt=in-text)。
+想了解更多关于 Theia 应用的内容，可以看 Field 和 Volkov 最近的那篇[博客文章](https://grafana.com/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=using-grafana-and-machine-learning-to-analyze-microscopy-images-inside-theia-scientifics-work&plcmt=in-text)。
 
 > 💡 **译注**：为什么这套方案非得「边缘 + Web UI」而不是「上传到云再分析」？因为电子显微镜这类设备通常位于受控实验室，出于保密或物理隔离根本不接外网，而图像产生的速率又不允许先落盘、再人工搬运。于是模型必须跟着显微镜走，跑在本地边缘设备上；但科学家对「浏览器里点几下就能看图表、导出文件」这套交互已经很熟，界面层反而应该沿用云时代的习惯。Grafana 在这里扮演的正是这个「本地部署、云式体验」的界面层——它把边缘设备上的模型输出当成普通数据源来查询，所以不必为封闭环境重新发明一套可视化。
 

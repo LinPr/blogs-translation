@@ -41,7 +41,7 @@
 
 这两条 provisioning 特性实际上是同一条链路，只是对象不同：
 
-{{< figure src="/images/posts/grafana/077-timeshiftgrafanabuzz-1w-issue-34/01-provisioning-flow.svg" caption="数据源与 dashboard 的声明写在文件里，Grafana 启动时扫描目录并加载成运行时对象，同时把这些对象标记为 provisioned、在 UI 里变为只读；下次启动会按文件重新覆盖。" >}}
+![数据源与 dashboard 的声明写在文件里，Grafana 启动时扫描目录并加载成运行时对象，同时把这些对象标记为 provisioned、在 UI 里变为只读；下次启动会按文件重新覆盖。](/images/posts/grafana/077-timeshiftgrafanabuzz-1w-issue-34/01-provisioning-flow.svg)
 
 查看完整 release notes 了解功能与修复，下方还有一段 v5 实操视频。
 
@@ -126,7 +126,7 @@ The Modern, Open Source Metrics Stack, told in 4 Acts —— 指标领域一直�
 
 又一个本期结束。你怎么看？希望在这里看到其他类型的内容吗？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_34&pg=timeshiftgrafanabuzz-1w-issue-34&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_34&pg=timeshiftgrafanabuzz-1w-issue-34&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_34&pg=timeshiftgrafanabuzz-1w-issue-34&plcmt=in-text)。
 
 > 💡 **译注**：provisioning 值得单独解释，因为它是「dashboard 能不能进 Git」这个问题的前置条件。5.0 之前，dashboard 和数据源都是**运行时的、存在 Grafana 数据库里的对象**：你在 UI 里建、在 UI 里改，删掉就没了，换台机器重建得靠手工或用 API 写脚本。provisioning 引入的是一条单向同步链路：Grafana 启动时扫描 `provisioning/` 目录下的 YAML 和 JSON，把里面的数据源与 dashboard 加载进来并标记为 provisioned——**这些对象在 UI 里变成只读**，因为它们的真身是文件，改了下次重启就被覆盖。这既是优点也是限制：优点是多环境部署、版本回滚、code review 全部成立；限制是「临时在 UI 上调一下」这条路径被关掉了。今天基于 Terraform / Grafana Operator / file-provisioning 的整套做法，源头就是这一版。
 

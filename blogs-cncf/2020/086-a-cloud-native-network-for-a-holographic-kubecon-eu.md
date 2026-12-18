@@ -54,7 +54,7 @@ Figure 1: Amazon 微服务依赖图
 
 下图是这条「云原生 WAN」的走向：
 
-{{< figure src="/images/posts/cncf/086-a-cloud-native-network-for-a-holographic-kubecon-eu/01-flow.svg" caption="NSM 的关键动作是把「消费网络」从配置 IP 与路由，改写成用 CRD 声明一个服务端点；这张声明随后可以跨集群、跨 SD-WAN fabric 一路延伸到终端用户，而应用侧不需要知道底下是 BGP 还是 VLAN。" >}}
+![NSM 的关键动作是把「消费网络」从配置 IP 与路由，改写成用 CRD 声明一个服务端点；这张声明随后可以跨集群、跨 SD-WAN fabric 一路延伸到终端用户，而应用侧不需要知道底下是 BGP 还是 VLAN。](/images/posts/cncf/086-a-cloud-native-network-for-a-holographic-kubecon-eu/01-flow.svg)
 
 Figure 2: Cloud Native WAN 直接与 K8s 应用开发集成
 

@@ -36,7 +36,7 @@
 
 下图是这条数据路径的形状：
 
-{{< figure src="/images/posts/grafana/173-how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana/01-flow.svg" caption="采集统一到 agent 层之后，保留策略与查询都在中心侧控制，用户只需要声明自己想看什么。" >}}
+![采集统一到 agent 层之后，保留策略与查询都在中心侧控制，用户只需要声明自己想看什么。](/images/posts/grafana/173-how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana/01-flow.svg)
 
 ## 1. 集中数据
 
@@ -98,7 +98,7 @@ dashboard 被一遍遍复制，名字之间几乎无法区分，以至于很难�
 
 目标是让彭博遥测团队基于流行度、用一套自定义权重系统给 dashboard「打分」。他们希望开发出把 dashboard 标记为「official」还是「experimental」之类的功能，让用户知道哪些比其他的更可靠。
 
-另一个大项目是 [Meta tags](/blog/2019/04/09/metrictank-meta-tags/?pg=how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana&plcmt=in-text)——一种无缝且高性价比的元数据添加方式——也在推进中。
+另一个大项目是 [Meta tags](https://grafana.com/blog/2019/04/09/metrictank-meta-tags/?pg=how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana&plcmt=in-text)——一种无缝且高性价比的元数据添加方式——也在推进中。
 
 在构建可持续的监控基础设施这件事上，「从一些好的开源技术起步，能让你一下子站高很多，」Hanson 说。「但由于它不是你自己造的，可能不会一上来就适配你。所以我们不能害怕跳进去，为自己、也为更广的社区改进产品。」
 
@@ -106,7 +106,7 @@ dashboard 被一遍遍复制，名字之间几乎无法区分，以至于很难�
 
 > 💡 **译注**：为什么「推测式查询」在这里能救日报？日报这类查询会对大量 time series 做长时间范围的聚合，Metrictank 会把查询分发到持有不同分片的多个副本上再合并结果；只要有一个 peer 慢，整个查询就被它拖住（木桶效应）。推测式查询的思路是：客户端不等最慢的那个，而是把同一份子查询再发给另一个持有相同数据的副本，谁先回就用谁。代价是重复计算、给集群增加额外负载，收益是 P99 延迟被削平——所以它是「用一点冗余算力换掉长尾等待」，在日报这种对时限敏感、对重复计算不敏感的批处理场景里特别划算。而把 Graphite Web 的代理层换成 Metrictank 原生函数，则是把「多一跳 HTTP + 一次解析」直接消掉，这类固定开销在高并发小查询上往往比算法优化更值钱。
 
-想看更多 [GrafanaCon 2019](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana&plcmt=in-text) 的内容，可以去 YouTube 看全部演讲。
+想看更多 [GrafanaCon 2019](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=how-bloomberg-tracks-hundreds-of-billions-of-data-points-daily-with-metrictank-and-grafana&plcmt=in-text) 的内容，可以去 YouTube 看全部演讲。
 
 ## 总结
 

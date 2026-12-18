@@ -50,8 +50,7 @@ Platform Orchestration 指的是：Platform Orchestrator 读取由应用开发�
 
 如果你按 workload 逐个配置数据库，而 AWS 提供了 700 万种不同的配置方式，那复杂度就是惊人的。今天我看任何一家企业团队，都能找到上百种略微不同的方式来配置同一个资源。
 
-{{< figure src="/images/posts/cncf/686-platform-orchestration-an-industry-game-changer/01-config-surface.svg"
-    caption="配置面收敛：同一资源在 IaaS 层有海量选项，按 workload 逐个配置导致同源资源出现上百种变体；引入 Recipe / Resource Definition 层后收敛为 4–5 种，再由编排器按上下文展开。" >}}
+![配置面收敛：同一资源在 IaaS 层有海量选项，按 workload 逐个配置导致同源资源出现上百种变体；引入 Recipe / Resource Definition 层后收敛为 4–5 种，再由编排器按上下文展开。](/images/posts/cncf/686-platform-orchestration-an-industry-game-changer/01-config-surface.svg)
 
 而巨大的复杂度带来巨大的成本。按影响从小到大排序：
 
@@ -82,8 +81,7 @@ Platform Orchestration 指的是：Platform Orchestrator 读取由应用开发�
 
 「我的 workload 需要一个 Postgres 类型的数据库、文件存储和一个 DNS」——这就够了。最终我们得到这样一幅图景：
 
-{{< figure src="/images/posts/cncf/686-platform-orchestration-an-industry-game-changer/02-orchestrator-flow.svg"
-    caption="一次部署的编排流程：开发者提交 workload specification，编排器结合环境上下文匹配 recipe，生成应用与基础设施配置并下发；recipe 变更时所有受影响资源随之更新。" >}}
+![一次部署的编排流程：开发者提交 workload specification，编排器结合环境上下文匹配 recipe，生成应用与基础设施配置并下发；recipe 变更时所有受影响资源随之更新。](/images/posts/cncf/686-platform-orchestration-an-industry-game-changer/02-orchestrator-flow.svg)
 
 ## 影响
 

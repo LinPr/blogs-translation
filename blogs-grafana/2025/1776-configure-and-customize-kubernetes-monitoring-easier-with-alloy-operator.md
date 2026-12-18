@@ -17,7 +17,7 @@
 
 ## 导读
 
-如果你能直接告诉 [Kubernetes Monitoring](/solutions/kubernetes/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 你想要什么，系统就按你的选择去配置 collector，会怎么样？我们也这么想过——想得够多，于是为 [Kubernetes Monitoring Helm chart](https://github.com/grafana/k8s-monitoring-helm/tree/main/charts/k8s-monitoring) 的 3.0 版本创建了 [Alloy Operator](https://github.com/grafana/alloy-operator) 及其 [Helm chart](https://github.com/grafana/alloy-operator/tree/main/charts/alloy-operator)。（全文分 6 个小节展开。）
+如果你能直接告诉 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 你想要什么，系统就按你的选择去配置 collector，会怎么样？我们也这么想过——想得够多，于是为 [Kubernetes Monitoring Helm chart](https://github.com/grafana/k8s-monitoring-helm/tree/main/charts/k8s-monitoring) 的 3.0 版本创建了 [Alloy Operator](https://github.com/grafana/alloy-operator) 及其 [Helm chart](https://github.com/grafana/alloy-operator/tree/main/charts/alloy-operator)。（全文分 6 个小节展开。）
 
 ---
 
@@ -27,7 +27,7 @@
 
 先谈谈我们最初为什么要创建 Alloy Operator：
 
-- Helm chart 的主 `values.yaml` 文件太庞大了。在 1.6 版本里有将近 3,000 行代码，想找到你关心的那几行简直令人望而生畏。即便在 2.0 版本，71% 的 values 文件都是 [Grafana Alloy](/docs/alloy/latest/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 的字段。
+- Helm chart 的主 `values.yaml` 文件太庞大了。在 1.6 版本里有将近 3,000 行代码，想找到你关心的那几行简直令人望而生畏。即便在 2.0 版本，71% 的 values 文件都是 [Grafana Alloy](https://grafana.com/docs/alloy/latest/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 的字段。
 - 每个 Alloy 实例都需要一个 Helm 子 chart。Helm 对子 chart 的处理有限制：你想传给子 chart values 的任何修改，都必须在父级 `values.yaml` 中定义。而 `values.yaml` 文件本身不会"自行模板化"。结果不仅代码量大，而且其中相当一部分取决于你的配置、某些用户永远用不到。
 - 我们有新特性要引入，那意味着又一个 Helm chart。除此之外，未来还会有新的 Alloy 实例。
 
@@ -35,7 +35,7 @@
 
 Alloy Operator 还能依据 Kubernetes Monitoring Helm chart 的指令，动态配置传统的 Alloy 对象。当你选择要启用的特性时，Alloy Operator 会配置相应的 Alloy collector 及其依赖。依赖可能是特定权限、端口、环境变量等等。
 
-例如，如果你启用 [Grafana Cloud Application Observability](/products/cloud/application-observability/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 特性，`alloy-receiver` 实例就会自动打开对应 receiver 所需的端口。
+例如，如果你启用 [Grafana Cloud Application Observability](https://grafana.com/products/cloud/application-observability/?pg=configure-and-customize-kubernetes-monitoring-easier-with-alloy-operator&plcmt=in-text) 特性，`alloy-receiver` 实例就会自动打开对应 receiver 所需的端口。
 
 ```yaml
 # Set by you:

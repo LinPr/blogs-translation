@@ -21,7 +21,7 @@
 
 ---
 
-ServiceNow 因其为企业提供的健壮而复杂的工作流支持而广受认可。不过在 incident（事故）处理上，它并不总是提供最直观、最友好的体验。正因如此，我们更新了 [Grafana Cloud IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt)，给你一个统一管理 incident 的地方，同时确保你的 ServiceNow 实例保持同步。
+ServiceNow 因其为企业提供的健壮而复杂的工作流支持而广受认可。不过在 incident（事故）处理上，它并不总是提供最直观、最友好的体验。正因如此，我们更新了 [Grafana Cloud IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)，给你一个统一管理 incident 的地方，同时确保你的 ServiceNow 实例保持同步。
 
 我们最近发布了一种基于 IRM incident 事件配置 webhook 的新方式，现在你可以对 URL、header 与数据做模板化，还可以把前一次响应中的数据组合进来，从而串联不同事件。
 
@@ -43,7 +43,7 @@ IRM 的 outgoing webhook 现在支持 incident 事件，为自动化 alert group
 
 ## 从 IRM 到 ServiceNow
 
-第一步，先确保 ServiceNow 里配置了一个 `grafana-irm` 用户，做法与我们文档中为 alert group 配置 IRM ServiceNow 集成的[说明](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/servicenow/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text#servicenow-integration-for-irm-incidents)一致。
+第一步，先确保 ServiceNow 里配置了一个 `grafana-irm` 用户，做法与我们文档中为 alert group 配置 IRM ServiceNow 集成的[说明](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/servicenow/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text#servicenow-integration-for-irm-incidents)一致。
 
 为了在 IRM incident 被声明时创建一个 ServiceNow incident、并在 incident 解决时把它设为关闭，我们要定义两个 IRM incident webhook。
 
@@ -116,19 +116,19 @@ https://devXXXXXX.service-now.com/api/now/table/incident/{{ label.label }}
 - **在 IRM 里**：确认 `ServiceNow` 这个 label 在 **IRM settings** > **Incident** 中可用（label key 必须与上一节 URL 模板里引用的 label 一致；这一步可以用任意随机值先把 label 加上）。
 - **在 ServiceNow 里**：在 incident 表中创建一个名为 `u_irm_incident_id` 的自定义字段，用于存储由 IRM webhook 发来的 IRM incident ID。
 
-然后我们就可以创建 ServiceNow business rule 了。做法上，你可以按 IRM-ServiceNow 集成[文档](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/servicenow/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text#generate-business-rule-script)里的说明操作，但改用[这里找到的脚本](https://gist.github.com/matiasb/d3b2ebe39a0fdb3ec5354bda222d649d)（你需要把其中的 `AUTH_TOKEN` 换成你的 service account token，把 `API_BASE_URL` 换成你的 Grafana stack URL）。
+然后我们就可以创建 ServiceNow business rule 了。做法上，你可以按 IRM-ServiceNow 集成[文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/servicenow/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text#generate-business-rule-script)里的说明操作，但改用[这里找到的脚本](https://gist.github.com/matiasb/d3b2ebe39a0fdb3ec5354bda222d649d)（你需要把其中的 `AUTH_TOKEN` 换成你的 service account token，把 `API_BASE_URL` 换成你的 Grafana stack URL）。
 
-这个脚本会向 [IRM Incident API](/docs/grafana-cloud/alerting-and-irm/irm/reference/incident-api/reference/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text) 发送更新，在每次 ServiceNow incident 变化时创建、打 label 并更新 IRM incident，同时处理状态更新并在两个 incident 之间建立关联。
+这个脚本会向 [IRM Incident API](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/reference/incident-api/reference/?pg=how-to-connect-servicenow-to-grafana-cloud-irm-incidents&plcmt=in-text) 发送更新，在每次 ServiceNow incident 变化时创建、打 label 并更新 IRM incident，同时处理状态更新并在两个 incident 之间建立关联。
 
 你可以在下面的 demo 中看到最终效果。
 
 ## 更进一步
 
-这种灵活的、面向 incident 相关事件的 webhook 配置，为集成打开了大量可能性——比如在另一个 [ChatOps 服务](/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/?pg=blog&plcmt=body-txt)（例如 Mattermost、Discord 等）里播报 incident，在某个特定 label 被打上时触发外部工作流，或者在 incident 状态变化时让第三方服务保持同步。
+这种灵活的、面向 incident 相关事件的 webhook 配置，为集成打开了大量可能性——比如在另一个 [ChatOps 服务](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/configure/integrations/integration-reference/oncall/?pg=blog&plcmt=body-txt)（例如 Mattermost、Discord 等）里播报 incident，在某个特定 label 被打上时触发外部工作流，或者在 incident 状态变化时让第三方服务保持同步。
 
-想了解更多，请看 [Grafana Cloud IRM 文档](/docs/grafana-cloud/alerting-and-irm/irm/?pg=blog&plcmt=body-txt)，开始探索把 IRM 与你自己的服务集成、扩展 incident 响应工作流的所有方式。
+想了解更多，请看 [Grafana Cloud IRM 文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/irm/?pg=blog&plcmt=body-txt)，开始探索把 IRM 与你自己的服务集成、扩展 incident 响应工作流的所有方式。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

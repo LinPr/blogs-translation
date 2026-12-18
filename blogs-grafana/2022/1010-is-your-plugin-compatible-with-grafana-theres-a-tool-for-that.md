@@ -20,7 +20,7 @@ Grafana 每升级一次，插件作者就得重新回答一个问题：我这套
 
 ---
 
-在 Grafana Labs，我们一直在努力减少维护[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)时需要投入的工作量——尤其是在跨越[不同 Grafana 版本](/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)的时候。这就是为什么我们很高兴提供一个工具，让你可以[检查插件](/grafana/plugins/?pg=blog&plcmt=body-txt)与最新 Grafana plugins API 的兼容性。
+在 Grafana Labs，我们一直在努力减少维护[插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)时需要投入的工作量——尤其是在跨越[不同 Grafana 版本](https://grafana.com/blog/2022/08/16/grafana-9.1-release/?pg=blog&plcmt=body-txt)的时候。这就是为什么我们很高兴提供一个工具，让你可以[检查插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)与最新 Grafana plugins API 的兼容性。
 
 我们知道，开发者发现别人用不了自己的插件是件很挫败的事。过去几个月里，我们一直在做「一旦出现破坏性变更就立刻检测出来」这件事。为此我们开发了一个叫 [Levitate](https://github.com/grafana/levitate) 的工具，把它接进了我们的 CI 流水线，现在 Grafana 仓库里每一个相关 pull request 都会产出一份破坏性变更报告。它具体怎么工作，可以看[这里](https://github.com/grafana/grafana/blob/main/contribute/breaking-changes-guide.md)。
 
@@ -28,8 +28,7 @@ Grafana 每升级一次，插件作者就得重新回答一个问题：我这套
 
 下图是这条检查链路的样子：
 
-{{< figure src="/images/posts/grafana/1010-is-your-plugin-compatible-with-grafana-theres-a-tool-for-that/01-levitate-flow.svg"
-    caption="Levitate 解析插件源码的 AST，取出它对 @grafana/* 包的实际用法，再与 --target 指定的那版 API 逐项比对，最后输出缺失的 API 或签名不匹配。" >}}
+![Levitate 解析插件源码的 AST，取出它对 @grafana/* 包的实际用法，再与 --target 指定的那版 API 逐项比对，最后输出缺失的 API 或签名不匹配。](/images/posts/grafana/1010-is-your-plugin-compatible-with-grafana-theres-a-tool-for-that/01-levitate-flow.svg)
 
 ### 用起来就这么简单：
 
@@ -53,7 +52,7 @@ Grafana 每升级一次，插件作者就得重新回答一个问题：我这套
 
 欢迎告诉我们你对这个工具的想法！可以在[这里](https://github.com/grafana/grafana/discussions/53898)留下反馈。
 
-想了解如何利用 Grafana 的插件生态接入 80+ 数据源，包括 Datadog、Splunk、MongoDB 等插件？看看[这场 webinar](/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
+想了解如何利用 Grafana 的插件生态接入 80+ 数据源，包括 Datadog、Splunk、MongoDB 等插件？看看[这场 webinar](https://grafana.com/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb-emea/?pg=blog&plcmt=body-txt)。
 
 ---
 

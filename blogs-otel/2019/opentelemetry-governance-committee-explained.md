@@ -19,7 +19,7 @@
 
 ---
 
-![Watering can](watering-can.jpeg)
+![Watering can](<https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/watering-can.jpeg)
 
 OpenTelemetry 项目的主要目标，是让健壮、可移植的遥测成为云原生软件的内置能力。达成这一目标最有效的方式，是汇聚一群充满热情、来自现有生态、拥有多元专长与经验的人。这个社区将构建一个对用户有吸引力的项目——用户会用它来插桩（instrument）自己的软件；也会吸引遥测厂商，让他们基于开放标准构建解决方案。
 

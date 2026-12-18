@@ -20,19 +20,19 @@
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
 许多应用将指标直接导出到 [Prometheus](https://prometheus.io/)。如果你对 Prometheus 不熟悉，简而言之它是一个用于存储指标（如计数器和直方图）的时序数据库。把指标存储在 Prometheus 中的应用通常使用一个流行的 Prometheus 客户端作为集成的一部分。
 
-如今 OpenTelemetry 已是 [CNCF 毕业项目](/blog/2026/otel-graduates/)，越来越多的公司开始转向 OpenTelemetry，以在其可观测性架构中加入指标以外的更多信号。日志和 traces 是获取应用行为更深入洞察的常见补充。Profiles 也开始成为流行的第四种遥测信号，用于更深入的理解。
+如今 OpenTelemetry 已是 [CNCF 毕业项目](https://opentelemetry.io/blog/2026/otel-graduates/)，越来越多的公司开始转向 OpenTelemetry，以在其可观测性架构中加入指标以外的更多信号。日志和 traces 是获取应用行为更深入洞察的常见补充。Profiles 也开始成为流行的第四种遥测信号，用于更深入的理解。
 
 这会造成迁移障碍——如何在不发生一次性切换的情况下，将应用从一套指标系统迁移到另一套？为降低迁移风险，更倾向于增量方式：在一段时间内同时向两套系统导出指标，以便比较和检查"之前"与"之后"的状态，确保任一系统在观察指标或驱动告警方面都不会丧失生产可见性。
 
 ## 使用 OpenTelemetry .NET Prometheus exporter
 
-OpenTelemetry .NET Prometheus exporter 的[最新发布](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/coreunstable-1.18.0-beta.1)允许你对生产指标采取这种做法。你可以在应用和框架代码中使用 [.NET Meter 类](https://learn.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation)采集指标，并将它们同时导出到 Prometheus 和另一个 exporter，例如由 [`OpenTelemetry.Exporter.OpenTelemetryProtocol`](https://www.nuget.org/packages/OpenTelemetry.Exporter.OpenTelemetryProtocol) NuGet 包提供的 [OTLP exporter](/docs/specs/otel/protocol/exporter/)。
+OpenTelemetry .NET Prometheus exporter 的[最新发布](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/coreunstable-1.18.0-beta.1)允许你对生产指标采取这种做法。你可以在应用和框架代码中使用 [.NET Meter 类](https://learn.microsoft.com/dotnet/core/diagnostics/metrics-instrumentation)采集指标，并将它们同时导出到 Prometheus 和另一个 exporter，例如由 [`OpenTelemetry.Exporter.OpenTelemetryProtocol`](https://www.nuget.org/packages/OpenTelemetry.Exporter.OpenTelemetryProtocol) NuGet 包提供的 [OTLP exporter](https://opentelemetry.io/docs/specs/otel/protocol/exporter/)。
 
 Prometheus exporter 实际上是一个构建在 OpenTelemetry SDK 之上的 [Prometheus 客户端库](https://prometheus.io/docs/instrumenting/clientlibs/)，在你的应用中暴露一个 HTTP scrape 端点，允许 Prometheus 服务器定期从你的应用采集指标。该 exporter 实现了 OpenTelemetry [Prometheus 规范](https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/specification/metrics/sdk_exporters/prometheus.md)（[矩阵](https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/spec-compliance-matrix.md)），并实现了所有[已文档化的文本暴露格式](https://prometheus.io/docs/instrumenting/exposition_formats/)（除仍处于实验阶段的 [OpenMetrics 2.0](https://prometheus.io/docs/specs/om/open_metrics_spec_2_0/) 外），以实现[与 OpenMetrics 的兼容](https://github.com/open-telemetry/opentelemetry-specification/blob/27b10516ad3a27c12a0ab5c63456ddc95766bc68/specification/compatibility/prometheus_and_openmetrics.md)。
 

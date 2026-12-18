@@ -27,7 +27,7 @@
 
 > 💡 **译注**：信号（Signal）指 traces/metrics/logs/profiles 等；本文用 .NET 和 Rust 举例，但反模式适用所有 OTel 语言 SDK。
 
-先说清楚：这篇文章讲的是封装 [OTel API](/docs/specs/otel/overview/)——也就是你的应用或库代码为了创建 logs、metrics、traces 而调用的插桩接口。组织提供共享 helper 来配置 [SDK](/docs/specs/otel/glossary/#telemetry-sdk)（设置 exporter、采样策略、resource 属性等）是合理的。那是基础设施配置，不是 API 封装，也不会干扰开发者如何给代码插桩。
+先说清楚：这篇文章讲的是封装 [OTel API](https://opentelemetry.io/docs/specs/otel/overview/)——也就是你的应用或库代码为了创建 logs、metrics、traces 而调用的插桩接口。组织提供共享 helper 来配置 [SDK](https://opentelemetry.io/docs/specs/otel/glossary/#telemetry-sdk)（设置 exporter、采样策略、resource 属性等）是合理的。那是基础设施配置，不是 API 封装，也不会干扰开发者如何给代码插桩。
 
 ## 封装长什么样
 
@@ -151,7 +151,7 @@ OTel 已经解决了这个。每个语言 SDK 都自带一个 `InMemoryExporter`
 
 ## 该怎么做
 
-把团队引向[官方 OpenTelemetry 文档](/docs/)。各语言文档都很详尽，并涵盖最佳实践。如果哪里不清楚或缺失，向上游贡献远比本地封装更有价值——它能帮到所有人。
+把团队引向[官方 OpenTelemetry 文档](https://opentelemetry.io/docs/)。各语言文档都很详尽，并涵盖最佳实践。如果哪里不清楚或缺失，向上游贡献远比本地封装更有价值——它能帮到所有人。
 
 ## 真正需要封装的场景
 

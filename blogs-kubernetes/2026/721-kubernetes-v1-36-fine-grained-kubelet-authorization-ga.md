@@ -76,7 +76,7 @@ uid=0(root) gid=0(root) groups=0(root)
 
 下图是这条判定链路：
 
-{{< figure src="/images/posts/kubernetes/721-kubernetes-v1-36-fine-grained-kubelet-authorization-ga/01-authz-flow.svg" caption="kubelet 先按路径对应的细粒度子资源做 SubjectAccessReview，失败才回退到 nodes/proxy；上表「all others」一行是这条回退路径的兜底。" >}}
+![kubelet 先按路径对应的细粒度子资源做 SubjectAccessReview，失败才回退到 nodes/proxy；上表「all others」一行是这条回退路径的兜底。](/images/posts/kubernetes/721-kubernetes-v1-36-fine-grained-kubelet-authorization-ga/01-authz-flow.svg)
 
 这种双重检查的做法保证了平滑的迁移路径：已有 `nodes/proxy` 权限的工作负载继续可用，而新的部署可以从第一天就采用最小权限。
 

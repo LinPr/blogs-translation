@@ -23,7 +23,7 @@
 
 Monitorama 大会本周在俄勒冈州波特兰开幕，Grafana Labs 的 Tom Wilkie 将于明天带来他的演讲《Grafana Loki: Like Prometheus, But for Logs》。
 
-如果你不在 Monitorama 现场，可以看我们之前那篇[回顾博客](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=monitorama-preview-observability-talks&plcmt=in-text)，里面记录了 Tom 在 KubeCon 上关于 Loki 的演讲，也可以在这里看视频。
+如果你不在 Monitorama 现场，可以看我们之前那篇[回顾博客](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=monitorama-preview-observability-talks&plcmt=in-text)，里面记录了 Tom 在 KubeCon 上关于 Loki 的演讲，也可以在这里看视频。
 
 昨天在 Monitorama，DNAnexus 的站点可靠性架构师 Dave Cadwallader 重讲了他今年早些时候在 GrafanaCon 上讲过的那场颇受欢迎的可观测性演讲，并加了一个新环节：[Prometheus 初学者指南](https://phippygoestothemountains.github.io/)。
 

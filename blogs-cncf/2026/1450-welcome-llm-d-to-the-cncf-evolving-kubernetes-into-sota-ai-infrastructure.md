@@ -44,8 +44,7 @@ CNCF 是解决复杂工作负载编排挑战的自然归宿。AI 服务高度有
 
 下图是这四项能力在推理链路中的分工：
 
-{{< figure src="/images/posts/cncf/1450-welcome-llm-d-to-the-cncf-evolving-kubernetes-into-sota-ai-infrastructure/01-capabilities.svg"
-    caption="llm-d 的四项能力：EPP 负责选中「缓存最可能命中」的端点，LWS 负责把多节点副本当成一个单元编排，Prefill/Decode 解耦让两个阶段独立扩缩，KV cache 分层卸载则扩大缓存容量。" >}}
+![llm-d 的四项能力：EPP 负责选中「缓存最可能命中」的端点，LWS 负责把多节点副本当成一个单元编排，Prefill/Decode 解耦让两个阶段独立扩缩，KV cache 分层卸载则扩大缓存容量。](/images/posts/cncf/1450-welcome-llm-d-to-the-cncf-evolving-kubernetes-into-sota-ai-infrastructure/01-capabilities.svg)
 
 > 💡 **译注**：为什么「前缀缓存感知路由」能省下大量算力？因为多轮对话、few-shot 提示、共享系统提示词的请求，前面那一大段 token 是完全相同的。如果这些请求被随机分散到不同副本上，每个副本都要重新 prefill 一遍相同前缀——这部分 GPU 时间纯属浪费。EPP 的作用就是把共享前缀的请求尽量打到同一副本，让它在 KV cache 里命中已有结果。这也是「路由必须知道推理状态」最直观的一个理由。
 

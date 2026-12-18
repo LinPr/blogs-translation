@@ -64,8 +64,7 @@ agent-substrate 目前是一个独立项目，不属于任何 Kubernetes SIG 或
 
 下图是两种模型的生命周期差异：
 
-{{< figure src="/images/posts/cncf/1530-why-sandboxing-your-agent-is-not-enough/01-lifecycle.svg"
-    caption="左：agent-sandbox 让每个 agent 独占一个常驻 pod，隔离强但空闲时资源仍被预留。右：agent-substrate 把 agent actor 与 worker pod 解耦——调用时短时爆发、空闲即挂起、下次在任意 worker 上恢复，多个 actor 模板共享一个小 worker 池，隔离仍由 gVisor / Kata 保证。" >}}
+![左：agent-sandbox 让每个 agent 独占一个常驻 pod，隔离强但空闲时资源仍被预留。右：agent-substrate 把 agent actor 与 worker pod 解耦——调用时短时爆发、空闲即挂起、下次在任意 worker 上恢复，多个 actor 模板共享一个小 worker 池，隔离仍由 gVisor / Kata 保证。](/images/posts/cncf/1530-why-sandboxing-your-agent-is-not-enough/01-lifecycle.svg)
 
 ## 已经有了 agent-sandbox，还需要 agent-substrate 吗？
 

@@ -110,7 +110,7 @@ proxy 应用在请求出站时充当代理，在请求入站时充当反向代�
 
 下图对比两种模式的部署模型——集中式与去中心化，这是决定「能不能铺开」的关键差异：
 
-{{< figure src="/images/posts/cncf/058-the-difference-between-api-gateways-and-service-mesh/01-compare.svg" caption="API 网关是所有请求必经的集中式一跳，配置与升级只需改一处；Service Mesh 把 proxy 铺到每个服务副本旁边，能力覆盖全部 L4/L7 流量，但必须先说服每个团队改 CI/CD，且同一 mesh 内要共用 CA。" >}}
+![API 网关是所有请求必经的集中式一跳，配置与升级只需改一处；Service Mesh 把 proxy 铺到每个服务副本旁边，能力覆盖全部 L4/L7 流量，但必须先说服每个团队改 CI/CD，且同一 mesh 内要共用 CA。](/images/posts/cncf/058-the-difference-between-api-gateways-and-service-mesh/01-compare.svg)
 
 ## API 网关 vs. Service Mesh
 

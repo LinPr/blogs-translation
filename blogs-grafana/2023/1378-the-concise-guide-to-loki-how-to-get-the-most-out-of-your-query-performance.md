@@ -17,28 +17,28 @@
 
 ## 导读
 
-感谢你参加「Grafana Loki 简明指南」的第三部分。这个系列会深入探讨使用这套日志聚合系统时[各方面](/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)的[最佳实践](/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。今天这篇是我送给所有运行 Loki、并希望从集群中榨出最多查询性能的同学的节日礼物。（全文分 5 个小节展开。）
+感谢你参加「Grafana Loki 简明指南」的第三部分。这个系列会深入探讨使用这套日志聚合系统时[各方面](https://grafana.com/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)的[最佳实践](https://grafana.com/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。今天这篇是我送给所有运行 Loki、并希望从集群中榨出最多查询性能的同学的节日礼物。（全文分 5 个小节展开。）
 
 ---
 
-在 [Loki 项目](/oss/loki/?pg=blog&plcmt=body-txt) 上，我最喜欢的部分不是构建它 —— 而是运行它。我似乎天生就有发现问题的本事，也可能是问题喜欢找上我；不管怎样，我很享受调查和排查问题的过程。今天这篇文章，是我试图把运行 Loki 过程中在查询性能这个主题上学到的一切尽量提炼出来。结果会相当密集，但希望无论你的安装规模多大，都能在里面找到对你有用的东西。
+在 [Loki 项目](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 上，我最喜欢的部分不是构建它 —— 而是运行它。我似乎天生就有发现问题的本事，也可能是问题喜欢找上我；不管怎样，我很享受调查和排查问题的过程。今天这篇文章，是我试图把运行 Loki 过程中在查询性能这个主题上学到的一切尽量提炼出来。结果会相当密集，但希望无论你的安装规模多大，都能在里面找到对你有用的东西。
 
 ## 基线最佳实践
 
 在进入细节之前，有几条通用的最佳实践你应该遵循，它们能带来巨大差异。既然这是 Loki 的*简明*指南（嗯，相对简明），我就在这里各简单提一句：
 
-- 你绝对应该读一读本系列的[第二部分](/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)，它专门讲 labels。如果你在 labels 上做了不该做的事，现在就改掉。
-- 升级！我们一直在让 Loki 更快，所以务必用最新版本！升级时永远先看[升级指南](/docs/loki/latest/setup/upgrade/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。
-- 本系列第二部分也讲了自动 stream sharding。务必启用它，因为目前它默认没有开启。你可以[在这里看到怎么做](/docs/loki/latest/operations/storage/tsdb/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。Loki 在查询时的分片是在 stream 级别做的，和写入时类似。真正巨大的单个 stream 无法被拆分，这会限制查询性能。
-- 在本文开头我用到了「集群」这个词。要想达到更高的查询性能，你确实需要以简单可扩展部署模式 [（SSD）](/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#simple-scalable)或[微服务模式](/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#microservices-mode)运行 Loki。如果你用的是 SSD 模式，[改成三目标模式](/docs/loki/latest/setup/migrate/migrate-to-three-scalable-targets/?pg=blog&plcmt=body-txt)，这样添加 `read` 资源会容易得多，因为它们可以无状态。
+- 你绝对应该读一读本系列的[第二部分](https://grafana.com/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)，它专门讲 labels。如果你在 labels 上做了不该做的事，现在就改掉。
+- 升级！我们一直在让 Loki 更快，所以务必用最新版本！升级时永远先看[升级指南](https://grafana.com/docs/loki/latest/setup/upgrade/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。
+- 本系列第二部分也讲了自动 stream sharding。务必启用它，因为目前它默认没有开启。你可以[在这里看到怎么做](https://grafana.com/docs/loki/latest/operations/storage/tsdb/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。Loki 在查询时的分片是在 stream 级别做的，和写入时类似。真正巨大的单个 stream 无法被拆分，这会限制查询性能。
+- 在本文开头我用到了「集群」这个词。要想达到更高的查询性能，你确实需要以简单可扩展部署模式 [（SSD）](https://grafana.com/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#simple-scalable)或[微服务模式](https://grafana.com/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#microservices-mode)运行 Loki。如果你用的是 SSD 模式，[改成三目标模式](https://grafana.com/docs/loki/latest/setup/migrate/migrate-to-three-scalable-targets/?pg=blog&plcmt=body-txt)，这样添加 `read` 资源会容易得多，因为它们可以无状态。
 
-> **\*注：**如果你以单一二进制形式运行 Loki（[单体模式](/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#monolithic-mode)），你可以在一定程度上做并行化。不过，如果你是为了性能而增加实例，Loki 在 SSD 或微服务模式下表现会更好。\*
+> **\*注：**如果你以单一二进制形式运行 Loki（[单体模式](https://grafana.com/docs/loki/latest/get-started/deployment-modes/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#monolithic-mode)），你可以在一定程度上做并行化。不过，如果你是为了性能而增加实例，Loki 在 SSD 或微服务模式下表现会更好。\*
 
-- 你应该确保自己用的是 TSDB index 类型。如果你没用，或者不确定，[看看这些切换到 TSDB index 的文档](/docs/loki/latest/operations/storage/tsdb/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。虽然本文讨论的许多概念和配置在其他 index 类型下也能生效并提升性能，但 TSDB index 类型有一些显著的额外分片能力，这使它在处理大查询和小查询时都更快。
+- 你应该确保自己用的是 TSDB index 类型。如果你没用，或者不确定，[看看这些切换到 TSDB index 的文档](https://grafana.com/docs/loki/latest/operations/storage/tsdb/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)。虽然本文讨论的许多概念和配置在其他 index 类型下也能生效并提升性能，但 TSDB index 类型有一些显著的额外分片能力，这使它在处理大查询和小查询时都更快。
 
 > **\*注：**用新条目修改 schema 时，那个条目必须始终在未来。注意你当前时间与 UTC 的差异，因为切换永远发生在 UTC 00:00。\*
 
-- 为获得最佳性能，[把](/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [`chunk_encoding`](/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [设为](/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [`snappy`](/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester)。与 GZIP（默认值）相比，Snappy 压缩得没那么小，但速度快得多。我们所有集群都用 Snappy 做压缩。Loki 还支持其他一些压缩算法，例如 Lz4 和 Zstd，它们产出比 Snappy 更小的输出文件、性能相近。不过我们只在基准测试中比较过它们，没有在大规模场景下验证。
+- 为获得最佳性能，[把](https://grafana.com/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [`chunk_encoding`](https://grafana.com/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [设为](https://grafana.com/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester) [`snappy`](https://grafana.com/docs/loki/latest/configure/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#ingester)。与 GZIP（默认值）相比，Snappy 压缩得没那么小，但速度快得多。我们所有集群都用 Snappy 做压缩。Loki 还支持其他一些压缩算法，例如 Lz4 和 Zstd，它们产出比 Snappy 更小的输出文件、性能相近。不过我们只在基准测试中比较过它们，没有在大规模场景下验证。
 
 > **\*注：**修改 `chunk_encoding` 任何时候都可以做，但它只向前生效；由先前设置创建的 chunk 会保持原有格式。\*
 
@@ -47,7 +47,7 @@
 
 ## Loki 中的查询如何工作
 
-既然我自称「动画专家」了（见[第二部分](/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)），我想一段漂亮的动画在这里会有帮助。
+既然我自称「动画专家」了（见[第二部分](https://grafana.com/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)），我想一段漂亮的动画在这里会有帮助。
 
 Loki 执行查询的第一步，是把查询切分成更小的时间段：
 
@@ -76,7 +76,7 @@ Loki 执行查询的第一步，是把查询切分成更小的时间段：
 
 ## 对查询性能的预期
 
-不同类型的查询有不同的性能特征。不出意料，查询越复杂，执行越慢。Loki 执行最快的查询是[过滤查询](/docs/loki/latest/query/log_queries/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#line-filter-expression)，例如：
+不同类型的查询有不同的性能特征。不出意料，查询越复杂，执行越慢。Loki 执行最快的查询是[过滤查询](https://grafana.com/docs/loki/latest/query/log_queries/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#line-filter-expression)，例如：
 
 
 ```
@@ -91,7 +91,7 @@ sum(count_over_time({namespace=”loki-ops”,container=”querier”} |= “met
 sum(rate({namespace=”loki-ops”,container=”querier”} |= “metrics.go” |= “org_id=233432”[$__auto]))
 ```
 
-> **\*注：**正则表达式确实会大幅推高查询的 CPU 消耗。几乎没有别的东西能像复杂正则那样吃 CPU —— 无论是在 `|~` 正则过滤匹配器里，还是在 parser 之后的 `=~` 正则匹配器里。有很多场景正则确实是必要的，但只要能避免就应该避免，并且永远优先使用 [pattern](/docs/loki/latest/query/log_queries/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#pattern) parser 而不是 `regexp` parser。\*
+> **\*注：**正则表达式确实会大幅推高查询的 CPU 消耗。几乎没有别的东西能像复杂正则那样吃 CPU —— 无论是在 `|~` 正则过滤匹配器里，还是在 parser 之后的 `=~` 正则匹配器里。有很多场景正则确实是必要的，但只要能避免就应该避免，并且永远优先使用 [pattern](https://grafana.com/docs/loki/latest/query/log_queries/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text#pattern) parser 而不是 `regexp` parser。\*
 
 这类查询在每个子查询上的吞吐应该在 100 MB/s - 400 MB/s 范围内。我提到高端情况下我们用 `tsdb_max_query_parallelism` 值 2,048，那我们做个简单的口算：
 
@@ -114,7 +114,7 @@ sum(rate({namespace=”loki-ops”,container=”querier”} |= “metrics.go” 
 
 即使有了上面讨论的所有最佳实践，你还是没得到想要的性能？我们排查 Loki 查询性能时用得最多的工具是……另一个 Loki。
 
-在任何一个规模还算合理的部署中，你都应该确保 Loki 的日志被采集到另一个 Loki 实例里（你甚至可以用一个[免费的 Grafana Cloud 账号](/products/cloud/?pg=blog&plcmt=body-txt)来做这件事）。当然，你也可以让 Loki 摄入自己的日志，但除非你用的是很小的实例，我不推荐这么做，因为那样你就无法排查 Loki 自身的故障了。
+在任何一个规模还算合理的部署中，你都应该确保 Loki 的日志被采集到另一个 Loki 实例里（你甚至可以用一个[免费的 Grafana Cloud 账号](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)来做这件事）。当然，你也可以让 Loki 摄入自己的日志，但除非你用的是很小的实例，我不推荐这么做，因为那样你就无法排查 Loki 自身的故障了。
 
 Loki 执行的每个查询和子查询都会输出一行我们称为「metrics.go」的日志。这一行包含来自该次查询的大量统计数据。每个子查询都会在 querier 中输出这一行（SSD 模式下是在 `component=”querier”` 的 read pod 中），而每个查询都会由 query-frontend（SSD 模式下是 component=”frontend” 的 read pod）输出一行汇总的「metrics.go」。
 
@@ -208,7 +208,7 @@ querier 输出的「metrics.go」行包含与 frontend 相同的信息，但在�
 
 如果你的时间花在 **index** 上，你很可能需要更多 index-gateway（或 SSD 模式下的 backend pod）。或者确保它们有足够的 CPU，因为对于匹配大量 stream 的查询，它们可能消耗相当多的 CPU。
 
-如果你的时间花在**存储**上，那么即使是云对象存储，也可能成为查询的长杆（long tent pole）。你可以用 `total_bytes` 除以 `cache_chunk_req` 来检查平均 chunk 大小。这代表每个 chunk 的平均未压缩字节数。既然是平均值，它就不是发现 chunk 大小问题的完备方法，但如果平均值只有几百字节或几千字节，而不是几兆字节（那才是最好的），这就能提示你存在明显问题。如果你的 chunk 太小，回头看看你的 labels，检查是否把数据过度切分了，本系列的[第二部分](/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)有大量关于 labels 的信息。
+如果你的时间花在**存储**上，那么即使是云对象存储，也可能成为查询的长杆（long tent pole）。你可以用 `total_bytes` 除以 `cache_chunk_req` 来检查平均 chunk 大小。这代表每个 chunk 的平均未压缩字节数。既然是平均值，它就不是发现 chunk 大小问题的完备方法，但如果平均值只有几百字节或几千字节，而不是几兆字节（那才是最好的），这就能提示你存在明显问题。如果你的 chunk 太小，回头看看你的 labels，检查是否把数据过度切分了，本系列的[第二部分](https://grafana.com/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=the-concise-guide-to-loki-how-to-get-the-most-out-of-your-query-performance&plcmt=in-text)有大量关于 labels 的信息。
 
 ## 总结
 
@@ -255,4 +255,4 @@ querier 输出的「metrics.go」行包含与 frontend 相同的信息，但在�
 
 > 💡 **译注**：文中提到的 log stream 是 Loki 的基本索引单元 —— 一组共享完全相同 label 集合的日志，写入时被切分成 chunk 存进对象存储。正因为索引只建立在 label 上，Loki 的查询性能几乎完全取决于「label 选得准不准」与「chunk 够不够大能不能批量读」，而不是像 Elasticsearch 那样依赖倒排索引扫描。这也解释了文中为什么反复强调 labels 和 chunk 大小 —— 它们是 Loki 性能的两根支柱。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*

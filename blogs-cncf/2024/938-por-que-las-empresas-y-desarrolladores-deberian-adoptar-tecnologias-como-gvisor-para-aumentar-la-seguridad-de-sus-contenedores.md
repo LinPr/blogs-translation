@@ -37,8 +37,7 @@
 
 下图对比了两种隔离路径的差别——关键就在于 syscall 是否直达宿主内核：
 
-{{< figure src="/images/posts/cncf/938-por-que-las-empresas-y-desarrolladores-deberian-adoptar-tecnologias-como-gvisor-para-aumentar-la-seguridad-de-sus-contenedores/01-compare.svg"
-    caption="传统容器（runc）的 syscall 直达宿主内核，内核漏洞即逃逸风险；gVisor（runsc）由用户态 Sentry 接管 syscall，把宿主内核的暴露面压到极小。" >}}
+![传统容器（runc）的 syscall 直达宿主内核，内核漏洞即逃逸风险；gVisor（runsc）由用户态 Sentry 接管 syscall，把宿主内核的暴露面压到极小。](/images/posts/cncf/938-por-que-las-empresas-y-desarrolladores-deberian-adoptar-tecnologias-como-gvisor-para-aumentar-la-seguridad-de-sus-contenedores/01-compare.svg)
 
 ### 用 gVisor 这类技术缓解威胁
 
@@ -56,8 +55,7 @@ gVisor 是 Google 开发的容器运行时，目标是在容器与宿主内核�
 
 下图展示了 gVisor 的拦截层落在哪里：
 
-{{< figure src="/images/posts/cncf/938-por-que-las-empresas-y-desarrolladores-deberian-adoptar-tecnologias-como-gvisor-para-aumentar-la-seguridad-de-sus-contenedores/02-intercept.svg"
-    caption="gVisor 的层级：应用 syscall 先进入用户态 Sentry，文件访问经 Gofer 代理，宿主内核只看到极少量受控调用。" >}}
+![gVisor 的层级：应用 syscall 先进入用户态 Sentry，文件访问经 Gofer 代理，宿主内核只看到极少量受控调用。](/images/posts/cncf/938-por-que-las-empresas-y-desarrolladores-deberian-adoptar-tecnologias-como-gvisor-para-aumentar-la-seguridad-de-sus-contenedores/02-intercept.svg)
 
 ### 容器安全领域的其他技术
 

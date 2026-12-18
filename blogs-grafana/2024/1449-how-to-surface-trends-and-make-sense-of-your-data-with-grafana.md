@@ -30,15 +30,15 @@
 
 ## Table panel 与单元格里的 sparkline
 
-[Table panel](/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt)非常适合展示大量数据、深入细节，以及在成千上万行原始信息中排序与过滤。它同样很适合呈现概览、把你的注意力引向重要的事。例如，你可以为你监控的服务展示 RED（rate、error、duration）指标的摘要。对这个用例来说，table 的几个能力极其宝贵。
+[Table panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt)非常适合展示大量数据、深入细节，以及在成千上万行原始信息中排序与过滤。它同样很适合呈现概览、把你的注意力引向重要的事。例如，你可以为你监控的服务展示 RED（rate、error、duration）指标的摘要。对这个用例来说，table 的几个能力极其宝贵。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-首先，你可以用 [time series-to-table](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt#time-series-to-table-transform) 转换把 time series 字段显示为 [sparkline](/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=how-to-surface-trends-and-make-sense-of-your-data-with-grafana&plcmt=in-text#sparkline) —— 一种微小的 time series 可视化，你也可以把它配置成折线、柱状或点。这是在不进入某个具体仪表盘的情况下，揭示指标突发尖峰或持续趋势的好办法。再配合下钻（drill down），你就能在一张表里追踪基础设施各组件的整体健康状况。
+首先，你可以用 [time series-to-table](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt#time-series-to-table-transform) 转换把 time series 字段显示为 [sparkline](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=how-to-surface-trends-and-make-sense-of-your-data-with-grafana&plcmt=in-text#sparkline) —— 一种微小的 time series 可视化，你也可以把它配置成折线、柱状或点。这是在不进入某个具体仪表盘的情况下，揭示指标突发尖峰或持续趋势的好办法。再配合下钻（drill down），你就能在一张表里追踪基础设施各组件的整体健康状况。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-此外，你还可以用其他[单元格类型（cell type）](/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt#cell-type)，例如用 gauge 单元格类型来做各种信息的视觉对比。你还可以把单元格类型 [override](/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=blog&plcmt=body-txt) 与 [value mapping](/docs/grafana/latest/panels-visualizations/configure-value-mappings/?pg=blog&plcmt=body-txt) 结合起来，把连续数据转成分类指示（例如上/下，或用文字与图标描述某个指标值的量级）。
+此外，你还可以用其他[单元格类型（cell type）](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt#cell-type)，例如用 gauge 单元格类型来做各种信息的视觉对比。你还可以把单元格类型 [override](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-overrides/?pg=blog&plcmt=body-txt) 与 [value mapping](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-value-mappings/?pg=blog&plcmt=body-txt) 结合起来，把连续数据转成分类指示（例如上/下，或用文字与图标描述某个指标值的量级）。
 
 ## Regression analysis 转换
 
@@ -46,25 +46,25 @@
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-如果你想通过长期趋势、季节性与周期性的视角来理解你的 time series 数据随时间的变化，或者想通过「把极端值抹平」来比较多个序列的趋势，[regression analysis 转换](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)就是能帮上忙的转换。
+如果你想通过长期趋势、季节性与周期性的视角来理解你的 time series 数据随时间的变化，或者想通过「把极端值抹平」来比较多个序列的趋势，[regression analysis 转换](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)就是能帮上忙的转换。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-你可以在线性回归与多项式模型之间选择，后者提供二次、三次、四次与五次（quadratic、cubic、quartic、quintic）阶数选项。此外，你还可以尝试 [fill below to](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt#fill-below-to) 图表样式选项，用来标出指标远超趋势的时间段。
+你可以在线性回归与多项式模型之间选择，后者提供二次、三次、四次与五次（quadratic、cubic、quartic、quintic）阶数选项。此外，你还可以尝试 [fill below to](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt#fill-below-to) 图表样式选项，用来标出指标远超趋势的时间段。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 ## Stat panel 与百分比变化指示器
 
-当你需要呈现关键指标或 KPI 时，[Stat panel](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)会很方便。但只知道那个大数字并不总是够 —— 理解最近的变化可能同样重要，甚至更重要。在这种情况下，stat panel 里的[百分比变化指示器（percentage change indicator）](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)选项就派上用场了。只要一个开关，你就能加上关于指标如何变化、趋势是升是降的信息。
+当你需要呈现关键指标或 KPI 时，[Stat panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)会很方便。但只知道那个大数字并不总是够 —— 理解最近的变化可能同样重要，甚至更重要。在这种情况下，stat panel 里的[百分比变化指示器（percentage change indicator）](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)选项就派上用场了。只要一个开关，你就能加上关于指标如何变化、趋势是升是降的信息。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-百分比变化指示器选项，配合[已有的 sparkline 功能](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)以及独立显示/隐藏数值与标签的能力，为你最重要的指标扩展了显示选项。
+百分比变化指示器选项，配合[已有的 sparkline 功能](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)以及独立显示/隐藏数值与标签的能力，为你最重要的指标扩展了显示选项。
 
 ## Trend panel
 
-[Trend panel](/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=blog&plcmt=body-txt)与 time series 可视化非常相似，但它的 x 轴可以是任意连续取值范围，例如时间、温度或收入。回想一下你最近一次被拉进故障排查。收到告警时你的心率一定上升了。要理解自收到告警以来心率如何变化，我们可以用 trend 可视化，把每分钟心跳数画在 x 轴为「收到告警后的分钟数」的图上。（在这个例子里，幸运的是虚惊一场，所以升高的心率很快平复了。）
+[Trend panel](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/trend/?pg=blog&plcmt=body-txt)与 time series 可视化非常相似，但它的 x 轴可以是任意连续取值范围，例如时间、温度或收入。回想一下你最近一次被拉进故障排查。收到告警时你的心率一定上升了。要理解自收到告警以来心率如何变化，我们可以用 trend 可视化，把每分钟心跳数画在 x 轴为「收到告警后的分钟数」的图上。（在这个例子里，幸运的是虚惊一场，所以升高的心率很快平复了。）
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -102,9 +102,9 @@
 
 本文讨论的功能都是在 Grafana 10.0 或更高版本中发布的。我们已经看到有团队在用这些能力，也很期待随着更多组织采用最新版本的 Grafana，社区其余部分会拿它们做出什么。
 
-虽然这些功能很擅长基于已有数据揭示趋势，但在 Grafana Cloud 里你还能走得更远。借助我们这套 [Grafana Incident & Response Management](/products/cloud/irm/?pg=blog&plcmt=body-txt) 方案，你可以[创建指标预测](/docs/grafana-cloud/alerting-and-irm/machine-learning/set-up/tutorial/?pg=blog&plcmt=body-txt)，帮你也评估未来的趋势。所以无论你是在回望还是前瞻，Grafana Cloud 都能覆盖！
+虽然这些功能很擅长基于已有数据揭示趋势，但在 Grafana Cloud 里你还能走得更远。借助我们这套 [Grafana Incident & Response Management](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 方案，你可以[创建指标预测](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/set-up/tutorial/?pg=blog&plcmt=body-txt)，帮你也评估未来的趋势。所以无论你是在回望还是前瞻，Grafana Cloud 都能覆盖！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

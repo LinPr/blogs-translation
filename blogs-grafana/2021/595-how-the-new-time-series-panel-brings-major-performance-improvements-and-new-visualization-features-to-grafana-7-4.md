@@ -21,18 +21,17 @@ Grafana 里用得最多的面板一直是 Graph，而它背后的 Flot 越来越
 
 ---
 
-在 Grafana 7.0 中，我们引入了[新的面板架构](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)，用来增强使用体验和可视化选项，并在整个 Grafana 中提供更一致的体验。
+在 Grafana 7.0 中，我们引入了[新的面板架构](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)，用来增强使用体验和可视化选项，并在整个 Grafana 中提供更一致的体验。
 
-在 [Grafana 7.4](/get/?utm_source=blog&utm_campaign=v74&pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text) 中，我们在这个基础上做了扩展，推出了下一代图形面板，名为 [Time series panel](/docs/grafana/latest/panels/visualizations/time-series/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)，目前处于 beta 阶段。Time series 面板使用 Grafana 7.0 的面板架构，并与 field options、overrides 和 transformations 集成。
+在 [Grafana 7.4](https://grafana.com/get/?utm_source=blog&utm_campaign=v74&pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text) 中，我们在这个基础上做了扩展，推出了下一代图形面板，名为 [Time series panel](https://grafana.com/docs/grafana/latest/panels/visualizations/time-series/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)，目前处于 beta 阶段。Time series 面板使用 Grafana 7.0 的面板架构，并与 field options、overrides 和 transformations 集成。
 
 在底层，我们在 Grafana 7.4 中把渲染从 jQuery Flot 库换成了 [uPlot 库](https://github.com/leeoniya/uPlot)，以实现高性能可视化。
 
 我们同时把现有 Graph 面板可视化中的大部分功能无缝迁移到了 Time series 面板。举个例子：如果你在现有 Graph 面板里创建了一个序列覆盖（series override），把某个序列显示为虚线，那么有一个迁移逻辑会确保你切换到 Time series 面板之后，图上的线依然是虚线。我们的计划是引入更多这类「under-the-hood」的迁移，好让今年晚些时候发布的 Grafana 8.0 具备接近完整的功能。
 
-在 Time series beta 面板里，我们还把原本出现在 Panel options 下的配置移到了 [field options and overrides](/docs/grafana/latest/panels/field-options/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)。这些改动不仅提供了更流畅的使用体验，还让这些功能可以被覆盖和按需定制。
+在 Time series beta 面板里，我们还把原本出现在 Panel options 下的配置移到了 [field options and overrides](https://grafana.com/docs/grafana/latest/panels/field-options/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)。这些改动不仅提供了更流畅的使用体验，还让这些功能可以被覆盖和按需定制。
 
-{{< figure src="/images/posts/grafana/595-how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4/01-panel-migration.svg"
-    caption="两代图形面板的差别：渲染引擎从 jQuery Flot 换成 uPlot，配置入口从 Panel options 移到按字段生效的 field options 与 overrides，旧面板的序列覆盖由迁移逻辑自动翻译。" >}}
+![两代图形面板的差别：渲染引擎从 jQuery Flot 换成 uPlot，配置入口从 Panel options 移到按字段生效的 field options 与 overrides，旧面板的序列覆盖由迁移逻辑自动翻译。](/images/posts/grafana/595-how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4/01-panel-migration.svg)
 
 除了显著的性能提升，我们还引入了新的可视化特性，回应[社区](https://github.com/grafana/grafana/issues/27848)里呼声很高的需求，包括新的 smooth/line 插值模式、按数据密度自动显示数据点、新的渐变填充模式（包括柱状）、柱状描边、不限数量的 y 轴、soft min 与 max 控制，以及 bands。下面逐个介绍。
 
@@ -76,11 +75,11 @@ Hue 渐变让填充色在色相上过渡，视觉上更抢眼；Opacity 渐变�
 
 新选项 **Fill below to** 以 field option override 的形式提供，让 bands 的配置变得简单。
 
-想看到这些特性的实际效果，可以看这个[展示新 Time series 面板的 demo 仪表盘](https://play.grafana.org/d/nP8rcffGk/1-new-features-in-v7-4?orgId=1)。关于 Time series 面板配置的更多信息，请参考[文档](/docs/grafana/latest/panels/visualizations/time-series/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)。
+想看到这些特性的实际效果，可以看这个[展示新 Time series 面板的 demo 仪表盘](https://play.grafana.org/d/nP8rcffGk/1-new-features-in-v7-4?orgId=1)。关于 Time series 面板配置的更多信息，请参考[文档](https://grafana.com/docs/grafana/latest/panels/visualizations/time-series/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)。
 
 Time series 面板建立在新图形面板架构之上，这套架构将使我们能把柱状图、散点图以及更多类型的高性能可视化带到 Grafana 中。敬请期待！
 
-*开始使用 Grafana 最简单的方式是 Grafana Cloud，它把* *[Prometheus](/oss/prometheus?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**、* *[用于日志的 Loki](/oss/loki/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**、以及* *[用于追踪的 Tempo](/oss/tempo/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)* *放在一起，而且我们* *[最近新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *，看看哪个套餐适合你的场景。*
+*开始使用 Grafana 最简单的方式是 Grafana Cloud，它把* *[Prometheus](https://grafana.com/oss/prometheus?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**、* *[用于日志的 Loki](https://grafana.com/oss/loki/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**、以及* *[用于追踪的 Tempo](https://grafana.com/oss/tempo/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)* *放在一起，而且我们* *[最近新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-the-new-time-series-panel-brings-major-performance-improvements-and-new-visualization-features-to-grafana-7-4&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *，看看哪个套餐适合你的场景。*
 
 ---
 

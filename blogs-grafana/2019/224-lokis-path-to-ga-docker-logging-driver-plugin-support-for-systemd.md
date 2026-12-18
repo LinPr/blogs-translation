@@ -21,16 +21,16 @@
 
 ---
 
-Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
+Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
 
-不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性。接下来几周，我们会陆续介绍其中一些。本文聚焦于：
+不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性。接下来几周，我们会陆续介绍其中一些。本文聚焦于：
 
 - [Docker 日志驱动插件](#docker-logging-driver-plugin)
 - [对 systemd 的支持](#support-for-systemd)
 
 两者的作用都是扩展用户把日志拉进 Loki 的来源。
 
-{{< figure src="/images/posts/grafana/224-lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/01-compare.svg" caption="两条路径的方向相反：Docker driver 由容器侧主动推给 Loki，systemd 支持则由 promtail 从主机的 journal 里拉出来，共同点是都把「日志怎么进来」这件事从用户的待办清单上划掉。" >}}
+![两条路径的方向相反：Docker driver 由容器侧主动推给 Loki，systemd 支持则由 promtail 从主机的 journal 里拉出来，共同点是都把「日志怎么进来」这件事从用户的待办清单上划掉。](/images/posts/grafana/224-lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/01-compare.svg)
 
 ## Docker 日志驱动插件
 
@@ -52,7 +52,7 @@ Loki 的 Docker driver 是一个插件，你可以把它装到服务器上的 Do
 
 ### 配置该驱动
 
-你可以注册一个[免费的 Loki 试用](/loki#get)来试试新的 Docker driver。
+你可以注册一个[免费的 Loki 试用](https://grafana.com/loki#get)来试试新的 Docker driver。
 
 首先需要在宿主机上安装 Docker driver：
 
@@ -70,7 +70,7 @@ docker run --log-driver=loki \
     grafana/grafana
 ```
 
-这条命令会让 Grafana 容器以 Loki driver 启动，日志发往 `logs-us-west1.grafana.net`（这是我们 [Grafana Cloud](/cloud) Hosted Logs 的演示端点），批量大小为 400 条，失败时最多重试 5 次。
+这条命令会让 Grafana 容器以 Loki driver 启动，日志发往 `logs-us-west1.grafana.net`（这是我们 [Grafana Cloud](https://grafana.com/cloud) Hosted Logs 的演示端点），批量大小为 400 条，失败时最多重试 5 次。
 
 你可以在 Grafana Cloud 账号的 Hosted Logs Demo 区域找到自己的 `user_id` 和 `password`。
 
@@ -108,9 +108,9 @@ scrape_configs:
         target_label: 'unit'
 ```
 
-你可以在这份[文档](/docs/loki/latest/clients/promtail/configuration#example-journal-config)里读到关于该特性的更多内容。
+你可以在这份[文档](https://grafana.com/docs/loki/latest/clients/promtail/configuration#example-journal-config)里读到关于该特性的更多内容。
 
-在后续博客中，我们还会介绍 Loki 的其他特性，包括 [loki-canary](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 以及查询优化。记得回来看更多[关于 Loki 的内容](/categories/loki/)。
+在后续博客中，我们还会介绍 Loki 的其他特性，包括 [loki-canary](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 以及查询优化。记得回来看更多[关于 Loki 的内容](https://grafana.com/categories/loki/)。
 
 ## 总结
 

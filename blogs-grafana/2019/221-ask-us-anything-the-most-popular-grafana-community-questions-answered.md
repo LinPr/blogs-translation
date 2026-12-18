@@ -19,9 +19,9 @@
 
 ---
 
-[Grafana Labs 社区](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)有 600 多位来自世界各地的开发者，为我们的开源项目做贡献。他们时不时也会提出非常[好的问题](/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)：怎么上手 [Grafana](/grafana?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)、怎么解决某个问题，或者各种功能的最佳实践该怎么落地。
+[Grafana Labs 社区](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)有 600 多位来自世界各地的开发者，为我们的开源项目做贡献。他们时不时也会提出非常[好的问题](https://grafana.com/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)：怎么上手 [Grafana](https://grafana.com/grafana?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)、怎么解决某个问题，或者各种功能的最佳实践该怎么落地。
 
-下面是当下 Grafana [社区论坛](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)上最热门的三个问题——以及来自 [Grafana 团队成员](/about/team/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)和其他开发者的回答。
+下面是当下 Grafana [社区论坛](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)上最热门的三个问题——以及来自 [Grafana 团队成员](https://grafana.com/about/team/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)和其他开发者的回答。
 
 ## [问题 #1](https://community.grafana.com/t/backup-restore-grafana-server/121/3?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)
 
@@ -29,7 +29,7 @@
 
 有什么好办法吗？——@daveselan
 
-## 来自 Grafana Labs CGO 兼联合创始人 [Torkel Ödegaard](/blog/2019/05/22/grafana-v6.2-released/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 的回答
+## 来自 Grafana Labs CGO 兼联合创始人 [Torkel Ödegaard](https://grafana.com/blog/2019/05/22/grafana-v6.2-released/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 的回答
 
 如果你把 `grafana.db` 复制到新实例并重启 `grafana-server`，它就应该能工作。你还需要确认 `grafana.ini` 的配置是一致的。
 
@@ -47,13 +47,13 @@ chown grafana:grafana grafana.db
 
 邀请（invite people）是设置新用户的唯一方式吗？——@tem
 
-## 来自 Grafana Labs 前端开发者 [Patrick O'Carroll](/blog/2019/04/26/meet-the-grafana-labs-team-developer-patrick-ocarroll/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 的回答
+## 来自 Grafana Labs 前端开发者 [Patrick O'Carroll](https://grafana.com/blog/2019/04/26/meet-the-grafana-labs-team-developer-patrick-ocarroll/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 的回答
 
 通过 Configuration 菜单进入 Server Admin。在 Users 标签页下，你可以创建新用户（下面两张原文截图省略）。
 
 ## [问题 #3](https://community.grafana.com/t/extract-labels-values-from-prometheus-metrics/2087?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)
 
-各位好，我在这个问题上已经花了很多时间，但还是没找到解决办法。我们的 [Prometheus](/oss/prometheus/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 实例存了一些有意思的指标，但相关信息是存在 label 里而不是指标值里：
+各位好，我在这个问题上已经花了很多时间，但还是没找到解决办法。我们的 [Prometheus](https://grafana.com/oss/prometheus/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text) 实例存了一些有意思的指标，但相关信息是存在 label 里而不是指标值里：
 
 ```
 cadvisor_version_info{beta_kubernetes_io_arch="amd64",beta_kubernetes_io_os="linux",dockerVersion="17.06.0-ce",instance="minion-005056b311e7",job="kubernetes-nodes",kernelVersion="3.10.0-514.26.2.el7.x86_64",kubernetes_io_hostname="minion-005056b311e7",osVersion="Debian GNU/Linux 8 (jessie)",vendor="vmware",virtualization_role="guest"}
@@ -76,7 +76,7 @@ kubernetes_build_info{beta_kubernetes_io_arch="amd64",beta_kubernetes_io_os="lin
 
 > 💡 **译注**：为什么这类指标的值恒为 1？这是 Prometheus 生态里 `_info` 家族（也称 info metric）的固定约定：真正会变化的元信息（版本号、编译时间、内核版本）本身不适合做 value（它们不是可累加或可求和的数值），于是被编码成 label，而 value 恒为 1，只用来表明「这条序列存在」。这样你仍然可以用 `nodejs_version_info{version="v9.4.0"}` 做筛选、用 `count by (version)` 做统计。第 3 步的 Value Stat 换成 `name` 是关键：它让 Singlestat 不渲染数值，而是渲染 Legend 里格式化出来的字符串；而在较新版本的 Grafana 里 Singlestat 已被 Stat panel 取代，对应做法是把 Value 设成 `Name` 并把 Legend 设为 `{{version}}`。
 
-Grafana Labs 的核心信条之一，是产品[一起构建才更好](/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)。我们邀请你今天就来 Grafana [社区论坛](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)参与讨论，或者直接提个问题！
+Grafana Labs 的核心信条之一，是产品[一起构建才更好](https://grafana.com/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)。我们邀请你今天就来 Grafana [社区论坛](https://community.grafana.com/?pg=ask-us-anything-the-most-popular-grafana-community-questions-answered&plcmt=in-text)参与讨论，或者直接提个问题！
 
 ## 总结
 

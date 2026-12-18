@@ -38,18 +38,17 @@ swap 在 Kubernetes 里长期是禁忌——kubelet 见到 swap 就拒绝启动�
 - 它会指示 Container Runtime Interface 默认给 Kubernetes 工作负载分配零 swap 内存。
 - 你可以配置 kubelet，为整个节点指定 swap 的使用额度。
 
-节点上的 swap 配置通过 KubeletConfiguration 里的 [`memorySwap`](/docs/reference/config-api/kubelet-config.v1beta1/) 暴露给集群管理员。作为集群管理员，你可以设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
+节点上的 swap 配置通过 KubeletConfiguration 里的 [`memorySwap`](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/) 暴露给集群管理员。作为集群管理员，你可以设置 `memorySwap.swapBehavior` 来指定节点在存在 swap 内存时的行为。
 
 这一切之所以可行，是因为给容器运行时接口（CRI）新增了一个 `memory_swap_limit_in_bytes` 字段。kubelet 的配置会决定 kubelet 通过 CRI 指示容器运行时为每个容器分配多少 swap 内存。随后容器运行时会把这些 swap 设置写入容器级的 cgroup。
 
 下图示意了配置项如何一路落到容器的 cgroup：
 
-{{< figure src="/images/posts/kubernetes/392-run-nodes-with-swap-alpha/01-swap-config-path.svg"
-    caption="kubelet 从 KubeletConfiguration 读取 swapBehavior，换算成每个容器的额度，经 CRI 的 memory_swap_limit_in_bytes 交给容器运行时，最终写入容器 cgroup。" >}}
+![kubelet 从 KubeletConfiguration 读取 swapBehavior，换算成每个容器的额度，经 CRI 的 memory_swap_limit_in_bytes 交给容器运行时，最终写入容器 cgroup。](/images/posts/kubernetes/392-run-nodes-with-swap-alpha/01-swap-config-path.svg)
 
 ## 我该怎么用？
 
-在已经准备好 swap 的节点上，可以通过在 kubelet 上启用 `NodeSwap` 特性门控，并禁用 `failSwapOn` [配置项](/docs/reference/config-api/kubelet-config.v1beta1/#kubelet-config-k8s-io-v1beta1-KubeletConfiguration) 或 `--fail-swap-on` 命令行参数，来开启 Kubernetes 对该节点 swap 的使用。
+在已经准备好 swap 的节点上，可以通过在 kubelet 上启用 `NodeSwap` 特性门控，并禁用 `failSwapOn` [配置项](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/#kubelet-config-k8s-io-v1beta1-KubeletConfiguration) 或 `--fail-swap-on` 命令行参数，来开启 Kubernetes 对该节点 swap 的使用。
 
 你还可以选择性地配置 `memorySwap.swapBehavior`，以指定节点将如何使用 swap 内存。例如：
 

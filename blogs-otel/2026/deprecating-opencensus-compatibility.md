@@ -21,7 +21,7 @@
 
 ---
 
-这次变更让规范与生态现状对齐：[OpenCensus 自 2023 年 7 月 31 日起已归档](/blog/2023/sunsetting-opencensus/)，OpenTelemetry 的 OpenCensus shim 已提供稳定的迁移桥梁超过三年。
+这次变更让规范与生态现状对齐：[OpenCensus 自 2023 年 7 月 31 日起已归档](https://opentelemetry.io/blog/2023/sunsetting-opencensus/)，OpenTelemetry 的 OpenCensus shim 已提供稳定的迁移桥梁超过三年。
 
 这是对规范要求的弃用，并非立即移除兼容性内容，也不要求立即移除既有的 shim 产物。
 
@@ -36,13 +36,13 @@
 
 ## 为什么是现在？
 
-OpenCensus 于 2023 年 7 月归档，生态采用已收敛到原生 OpenTelemetry API 与基于 OTLP 的工作流。项目此前已有多轮分阶段弃用的先例，包括 [2023 年 OpenCensus 仓库的 sunset](/blog/2023/sunsetting-opencensus/)、[Zipkin exporter 弃用](/blog/2025/deprecating-zipkin-exporters/)（[spec PR #4715](https://github.com/open-telemetry/opentelemetry-specification/pull/4715)）以及 [OpenTracing 兼容性弃用](/blog/2026/deprecating-opentracing-compatibility/)（[spec PR #4938](https://github.com/open-telemetry/opentelemetry-specification/pull/4938)）。
+OpenCensus 于 2023 年 7 月归档，生态采用已收敛到原生 OpenTelemetry API 与基于 OTLP 的工作流。项目此前已有多轮分阶段弃用的先例，包括 [2023 年 OpenCensus 仓库的 sunset](https://opentelemetry.io/blog/2023/sunsetting-opencensus/)、[Zipkin exporter 弃用](https://opentelemetry.io/blog/2025/deprecating-zipkin-exporters/)（[spec PR #4715](https://github.com/open-telemetry/opentelemetry-specification/pull/4715)）以及 [OpenTracing 兼容性弃用](https://opentelemetry.io/blog/2026/deprecating-opentracing-compatibility/)（[spec PR #4938](https://github.com/open-telemetry/opentelemetry-specification/pull/4938)）。
 
 ## 时间线与策略
 
 - **规范弃用**：自 **2026 年 6 月** 起生效。
 - **规范最早移除**：不早于 **2027 年 6 月**，按合并后的规范文本执行。
-- **Shim 支持**：既有的 OpenCensus shim 将遵循 [OpenTelemetry SDK 稳定性保证](/docs/specs/otel/versioning-and-stability/#sdk-support)，继续维护至少一年。
+- **Shim 支持**：既有的 OpenCensus shim 将遵循 [OpenTelemetry SDK 稳定性保证](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/#sdk-support)，继续维护至少一年。
 
 ## 用户应做什么？
 
@@ -50,8 +50,8 @@ OpenCensus 于 2023 年 7 月归档，生态采用已收敛到原生 OpenTelemet
 
 可先查阅：
 
-- 2023 年 sunset 公告中的[如何迁移到 OpenTelemetry](/blog/2023/sunsetting-opencensus/#how-to-migrate-to-opentelemetry)。
-- [OpenCensus 兼容性规范——迁移路径](/docs/specs/otel/compatibility/opencensus/#migration-path)。
+- 2023 年 sunset 公告中的[如何迁移到 OpenTelemetry](https://opentelemetry.io/blog/2023/sunsetting-opencensus/#how-to-migrate-to-opentelemetry)。
+- [OpenCensus 兼容性规范——迁移路径](https://opentelemetry.io/docs/specs/otel/compatibility/opencensus/#migration-path)。
 - 各语言的 shim：[Go](https://github.com/open-telemetry/opentelemetry-go/tree/928d4f3726bf08e5be046752ebae169ad9f9376a/bridge/opencensus)、[Java](https://github.com/open-telemetry/opentelemetry-java/tree/a5cd87f127cd8d4e5845bc1e29360f815a6f01c8/opencensus-shim)、[JavaScript](https://github.com/open-telemetry/opentelemetry-js/tree/13a035bc695996cf4aec885fef7b9866f48bc555/experimental/packages/shim-opencensus) 和 [Python](https://github.com/open-telemetry/opentelemetry-python/tree/51c1d1888c4045b8296e088fa307738685321bf3/shim/opentelemetry-opencensus-shim)。
 
 ## 结语

@@ -51,8 +51,7 @@ k0s 这类 Kubernetes 发行版是为效率与可移植性设计的，但底下�
 
 下图是从上到下的完整栈：Kubernetes 控制面、不可变 OS、Trusted Boot 各自负责一段边界，越往下越不可改。
 
-{{< figure src="/images/posts/cncf/1167-building-secure-kubernetes-edge-images-with-kairos-and-k0s/01-stack.svg"
-    caption="k0s + Kairos 的四层结构：工作负载与控制面跑在 k0s 单二进制上，其下是只读的不可变 OS 镜像，再往下由 Secure Boot、UKI 与 TPM 度量保证启动链，最底层是资源受限的边缘硬件。" >}}
+![k0s + Kairos 的四层结构：工作负载与控制面跑在 k0s 单二进制上，其下是只读的不可变 OS 镜像，再往下由 Secure Boot、UKI 与 TPM 度量保证启动链，最底层是资源受限的边缘硬件。](/images/posts/cncf/1167-building-secure-kubernetes-edge-images-with-kairos-and-k0s/01-stack.svg)
 
 ## k0s + Kairos 的组合威力
 
@@ -68,8 +67,7 @@ k0s 这类 Kubernetes 发行版是为效率与可移植性设计的，但底下�
 
 下图把构建到启动的路径串起来：发行版在构建期就被固化成镜像并签名，节点启动时只做校验，入集群靠声明式配置。
 
-{{< figure src="/images/posts/cncf/1167-building-secure-kubernetes-edge-images-with-kairos-and-k0s/02-build-boot.svg"
-    caption="边缘节点的生命周期：现有 Linux 发行版经 Kairos 固化为含 k0s 的不可变镜像，构建时签名为 UKI，节点启动由 Secure Boot 与 TPM 校验，最后通过类 cloud-init 的声明配置加入集群。" >}}
+![边缘节点的生命周期：现有 Linux 发行版经 Kairos 固化为含 k0s 的不可变镜像，构建时签名为 UKI，节点启动由 Secure Boot 与 TPM 校验，最后通过类 cloud-init 的声明配置加入集群。](/images/posts/cncf/1167-building-secure-kubernetes-edge-images-with-kairos-and-k0s/02-build-boot.svg)
 
 > 💡 **译注**：「不可变」在容器里大家都熟——镜像 tag 一换就是新文件系统。但把它搬到 OS 层，改变的是**修复模型**：过去节点出问题靠 ssh 上去打补丁，现在靠换镜像 + 重启（或 A/B 分区切换）。这为什么在边缘尤其重要？因为边缘节点往往没有常驻运维、网络时断时续、出了问题也搬不回来；「手工改过的机器」一旦离线就再也对不上账。不可变把一个分布式系统的经典难题（配置收敛）换成了一个更简单的问题（版本切换），代价是你必须把「怎么改」全部前移到镜像构建与声明式配置里。
 

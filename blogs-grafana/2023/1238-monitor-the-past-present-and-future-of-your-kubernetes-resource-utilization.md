@@ -17,7 +17,7 @@
 
 ## 导读
 
-Kubernetes 的时间领主们，你们好！通过近期对 Grafana Cloud 中多用途 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案的一系列更新，评估资源利用率变得前所未有的简单——无论你看的是昨天、今天还是明天。
+Kubernetes 的时间领主们，你们好！通过近期对 Grafana Cloud 中多用途 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 方案的一系列更新，评估资源利用率变得前所未有的简单——无论你看的是昨天、今天还是明天。
 
 ---
 
@@ -39,7 +39,7 @@ Kubernetes 的时间领主们，你们好！通过近期对 Grafana Cloud 中多
 
 ### 现在的资源利用率
 
-没有比当下更好的时机，所以让我们从今天开始。用 Grafana Cloud 中的 Kubernetes Monitoring，你可以采取对系统性能与成本立刻产生影响的行动。通过[持续关注资源利用率](/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=blog&plcmt=body-txt)，你的团队能更好地识别闲置资源、瓶颈，甚至潜在的宕机风险，从而在问题出现时快速响应。
+没有比当下更好的时机，所以让我们从今天开始。用 Grafana Cloud 中的 Kubernetes Monitoring，你可以采取对系统性能与成本立刻产生影响的行动。通过[持续关注资源利用率](https://grafana.com/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/?pg=blog&plcmt=body-txt)，你的团队能更好地识别闲置资源、瓶颈，甚至潜在的宕机风险，从而在问题出现时快速响应。
 
 此外，团队还能通过对利用率不足的资源快速采取行动来节省 Kubernetes 成本。更高效地使用现有资源，团队可以减少浪费，并尽量不必购买额外资源。这有助于团队守住预算、降低项目成本。
 
@@ -87,13 +87,13 @@ Kubernetes 的时间领主们，你们好！通过近期对 Grafana Cloud 中多
 
 ### 加分项：用 k6 预先对资源做压力测试
 
-我们前面讨论的资源预测能力对规划未来成本极为有用，但现实中冒出来的「未知的未知」——比如流量尖峰——仍然难以预测。幸运的是，Grafana 的负载测试应用 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 能提供有用的洞见，让你看到当负载压上来时基础设施会如何反应。此外，k6 还有助于为你的 Kubernetes pod 找出最佳调度策略，帮你确保资源被高效利用，并降低资源争抢的风险。
+我们前面讨论的资源预测能力对规划未来成本极为有用，但现实中冒出来的「未知的未知」——比如流量尖峰——仍然难以预测。幸运的是，Grafana 的负载测试应用 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 能提供有用的洞见，让你看到当负载压上来时基础设施会如何反应。此外，k6 还有助于为你的 Kubernetes pod 找出最佳调度策略，帮你确保资源被高效利用，并降低资源争抢的风险。
 
 用 k6 对 Kubernetes 应用做负载测试，找出性能瓶颈，以及哪些地方资源利用不足或过度。给几个 node 加上压力之后，把这些测试以 exemplar 的形式在 Kubernetes Monitoring 中可视化出来，从而对集群效率状况获得更完整的图景。
 
 ### 从今天开始充分利用你的 Kubernetes 资源
 
-在 Grafana Cloud 上监控 Kubernetes 资源利用率，可以帮助用户优化资源管理实践，进而带来更可靠的基础设施、更好的应用性能与更低的成本。除了多项效率能力之外，Kubernetes Monitoring 还被从两人到两千人不等的团队用于开箱即用的 Kubernetes 可观测性与增强的集群排障工作流。[注册一个永久免费账户](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，立刻亲自体验这些好处，或者[进一步了解该方案](/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
+在 Grafana Cloud 上监控 Kubernetes 资源利用率，可以帮助用户优化资源管理实践，进而带来更可靠的基础设施、更好的应用性能与更低的成本。除了多项效率能力之外，Kubernetes Monitoring 还被从两人到两千人不等的团队用于开箱即用的 Kubernetes 可观测性与增强的集群排障工作流。[注册一个永久免费账户](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，立刻亲自体验这些好处，或者[进一步了解该方案](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
 
 ---
 

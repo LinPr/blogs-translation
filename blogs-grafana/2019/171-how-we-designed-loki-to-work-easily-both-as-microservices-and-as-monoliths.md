@@ -23,7 +23,7 @@
 
 近年来，随着微服务的流行，单体架构逐渐失宠。主流观点认为微服务乃至整个分布式系统都很难运维：依赖和可调参数太多、活动部件太多、运维复杂度太高。
 
-所以当 Grafana Labs 构建 [Loki](/loki?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) —— [一个在 Grafana 内原生优化日志搜索、聚合与探索的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) —— 时，团队就下定决心要兼取两者之长：无论你是想在裸金属上跑一个单进程，还是想在上百台机器上跑微服务，都要用得足够简单。
+所以当 Grafana Labs 构建 [Loki](https://grafana.com/loki?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) —— [一个在 Grafana 内原生优化日志搜索、聚合与探索的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) —— 时，团队就下定决心要兼取两者之长：无论你是想在裸金属上跑一个单进程，还是想在上百台机器上跑微服务，都要用得足够简单。
 
 「Loki 是单个二进制、没有依赖，可以在你自己的笔记本上离线跑起来，」Grafana Labs 产品副总裁 Tom Wilkie 说。「所以它容易开发、容易部署、容易试。」
 
@@ -33,7 +33,7 @@
 
 下图是这两种形态的对照：
 
-{{< figure src="/images/posts/grafana/171-how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/01-compare.svg" caption="同一个二进制通过运行时 target 参数决定承担哪些角色，因此单体与微服务不是两套代码，而是同一套代码的两种编排方式。" >}}
+![同一个二进制通过运行时 target 参数决定承担哪些角色，因此单体与微服务不是两套代码，而是同一套代码的两种编排方式。](/images/posts/grafana/171-how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/01-compare.svg)
 
 ## 1. 易于部署
 
@@ -55,7 +55,7 @@
 
 而在光谱的另一端，像 Cassandra 这样的单二进制系统没有任何依赖，系统内每个进程都一模一样。
 
-Loki 的很多灵感其实来自 [Thanos](https://github.com/improbable-eng/thanos) —— 一个用于大规模运行 [Prometheus](/oss/prometheus/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) 的开源项目。Thanos 采用微服务方式，用户必须部署所有服务系统才能工作；但它让每个服务都围绕一个明确的价值主张：想做全局聚合查询，就部署 Thanos querier；想长期存储，就部署 store 和 sidecar；想开始降采样，就部署 Compactor。
+Loki 的很多灵感其实来自 [Thanos](https://github.com/improbable-eng/thanos) —— 一个用于大规模运行 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text) 的开源项目。Thanos 采用微服务方式，用户必须部署所有服务系统才能工作；但它让每个服务都围绕一个明确的价值主张：想做全局聚合查询，就部署 Thanos querier；想长期存储，就部署 store 和 sidecar；想开始降采样，就部署 Compactor。
 
 「你每加一个服务，能力就增加一点，而 Thanos 不会引入太多依赖，所以你依然能在本地跑它，」Wilkie 说。「同时它又不像 Cassandra 那样把所有活都塞进一个同质的单进程里。」
 
@@ -87,7 +87,7 @@ Loki 的很多灵感其实来自 [Thanos](https://github.com/improbable-eng/than
 
 > 💡 **译注**：这里的关键机制是「同一份二进制 + 运行时角色」。Loki（以及后来的 Grafana Alloy/Loki 的继任者）把 distributor、ingester、querier、query-frontend、compactor 等角色都编译在同一个可执行文件里，启动时用 `-target=all`（单体）或 `-target=distributor` 之类的参数选择要启用哪些角色。这样做的价值不只是省一个部署包：单体模式下本地不需要对象存储和 KV store，`filesystem` + `inmemory` 就能跑，你可以先在笔记本上把整条查询链路跑通；等到要拆微服务时，改的是部署编排而不是代码，行为也保持一致。代价是「单体能跑」不代表「单体适合生产」——单进程模式无法对某个环节单独扩容，一旦写入或查询成为瓶颈，最后还是要拆。
 
-关于 Grafana 中 Loki 的用户界面，可以看这篇[博客](/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text)。
+关于 Grafana 中 Loki 的用户界面，可以看这篇[博客](https://grafana.com/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki/?pg=how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths&plcmt=in-text)。
 
 ## 总结
 

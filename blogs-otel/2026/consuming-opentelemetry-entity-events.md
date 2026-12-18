@@ -18,13 +18,13 @@ OpenTelemetry 的 Entity Events（实体事件）填补了这个盲点；"本文
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
 Metrics、logs 和 traces 告诉你系统如何_运转_。但它们对于什么真正_存在_却沉默得多：现在有哪些主机、接口、交换机、服务和卷，关键的是，在过去一小时、一天或一个季度里这幅图景如何变化。这份"活的资产清单"一直是开放可观测性栈中的盲区。
 
-OpenTelemetry 的 **entity events** 来自 Entities SIG，描述于 [Entity Data Model](/docs/specs/otel/entities/data-model/)，正是开始填补这块空白的部分。Entity events 是一个_流_。有趣的问题是**"它们到达后我能做什么？"** 本文通过一个开源 consumer 的工作示例给出一个答案。
+OpenTelemetry 的 **entity events** 来自 Entities SIG，描述于 [Entity Data Model](https://opentelemetry.io/docs/specs/otel/entities/data-model/)，正是开始填补这块空白的部分。Entity events 是一个_流_。有趣的问题是**"它们到达后我能做什么？"** 本文通过一个开源 consumer 的工作示例给出一个答案。
 
 > **注意：** Entity 数据模型及其约定仍在**开发中**（尚未稳定）并持续演进——下文的具体属性名称应视为示意性，请对照当前规范核对。这里的一切都是关于消费 entity events 的一般形态；这些经验适用于任何 consumer。
 
@@ -45,7 +45,7 @@ LogRecord
 
 生产者发出这些 event——主机代理、网络代理、任何能说 OTLP 的东西。consumer 的工作是把这样一连串观测转化为你可以_向其提问_的东西。其形态是一个管道：
 
-![管道：OpenTelemetry 生产者通过 OTLP 把 entity events 发送到一个持久的、事件溯源的日志；一个投影把日志重放为一个活的、双时序的实体图，通过 GraphQL API 暴露给人和工具，通过 MCP server 暴露给 AI 助手。](pipeline.svg)
+![管道：OpenTelemetry 生产者通过 OTLP 把 entity events 发送到一个持久的、事件溯源的日志；一个投影把日志重放为一个活的、双时序的实体图，通过 GraphQL API 暴露给人和工具，通过 MCP server 暴露给 AI 助手。](<https://opentelemetry.io/blog/2026/consuming-opentelemetry-entity-events/pipeline.svg)
 
 本文的其余部分就是该管道的四个步骤。
 
@@ -92,7 +92,7 @@ OpenTelemetry 把实体的 **ID 视为不可变**，这恰恰是想成为真相�
 
 陷阱是把一个会_变化_的值放入身份。如果一台主机的身份包含其当前租约 IP，DHCP 续约会把它分裂成一个全新实体。选择在实体生命周期内保持稳定的属性，让一切合理变化的东西——当前地址、资源使用、最后见到状态——成为_描述性_属性。这样，重新寻址是_同一_实体的属性更新，而真正的身份变更正确地是一个_新_实体，而非两种不同东西的静默合并。
 
-当单个值随时间被复用时，修正不是丢弃它，而是配一个判别符。OpenTelemetry 的 [`process` 实体](/docs/specs/semconv/registry/entities/process/#process)是一个好模型：PID 可被回收，因此一个进程由 `process.pid` **和** `process.creation.time` 共同标识——在该进程生命周期内稳定——而其变化的事实保持描述性。
+当单个值随时间被复用时，修正不是丢弃它，而是配一个判别符。OpenTelemetry 的 [`process` 实体](https://opentelemetry.io/docs/specs/semconv/registry/entities/process/#process)是一个好模型：PID 可被回收，因此一个进程由 `process.pid` **和** `process.creation.time` 共同标识——在该进程生命周期内稳定——而其变化的事实保持描述性。
 
 这件事值得尽早做对：一个"宽容"的匹配把仅差一个标识值的观测视为同一实体，会静默合并不同实体——一台主机上仅端口不同的两个数据库会塌缩成一个。对于真相来源，静默碰撞比丢失启发式更糟糕。
 
@@ -120,7 +120,7 @@ $ ask "上周二 db-07 依赖了哪些交换机？之后又发生了什么变化
 
 ## 关系现已进入规范
 
-资产清单是一半故事；**拓扑**是另一半——"这个服务_依赖_那个数据库"、"这个进程_运行在_那台主机"。本文初稿撰写时，关系还是未来工作；此后 entity-events 规范已在 **v1.58.0 规范版本**（2026-06-22）中**发布**并直接建模——参见 [Entity events](/docs/specs/otel/entities/entity-events/)（[opentelemetry-specification#4836](https://github.com/open-telemetry/opentelemetry-specification/pull/4836)）。
+资产清单是一半故事；**拓扑**是另一半——"这个服务_依赖_那个数据库"、"这个进程_运行在_那台主机"。本文初稿撰写时，关系还是未来工作；此后 entity-events 规范已在 **v1.58.0 规范版本**（2026-06-22）中**发布**并直接建模——参见 [Entity events](https://opentelemetry.io/docs/specs/otel/entities/entity-events/)（[opentelemetry-specification#4836](https://github.com/open-telemetry/opentelemetry-specification/pull/4836)）。
 
 关系**嵌入在实体的状态事件中**，作为一个 `entity.relationships` 数组。每个描述符命名一个关系 `type` 和目标实体（其 `entity.type` 和 `entity.id`）；方向是 `source --[type]--> target`，类型是开放枚举（`depends_on`、`contains`、…）：
 
@@ -141,7 +141,7 @@ LogRecord
 
 ## 为什么要用图：它与你其他信号做关联
 
-这一切的重点不是独立的资产清单——而是撬动你已有的遥测。OpenTelemetry 在 [**Resource**](/docs/specs/otel/resource/data-model/) 上携带实体，因此你正在追踪的同一实体已附加到你的 metrics、logs 和 traces。资产清单和拓扑图成为跨它们的**关联键**：
+这一切的重点不是独立的资产清单——而是撬动你已有的遥测。OpenTelemetry 在 [**Resource**](https://opentelemetry.io/docs/specs/otel/resource/data-model/) 上携带实体，因此你正在追踪的同一实体已附加到你的 metrics、logs 和 traces。资产清单和拓扑图成为跨它们的**关联键**：
 
 - **按范围查询，而非盲采。** 用图决定_哪些_信号要拉取——你真正关心的实体和拓扑切片——而非盲目查询。
 - **按实体关联。** 把一个指标尖峰、一行日志和一条 trace 绑到同一主机、进程或服务，因为它们共享实体身份，而非因为你手工匹配标签。
@@ -172,7 +172,7 @@ consumer 应从**任何** OpenTelemetry 生产者摄入并使用标准，而非�
 
 ## 参与其中
 
-- 阅读 [Entity Data Model](/docs/specs/otel/entities/data-model/) 和 [OTEP 0256](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.58.0/oteps/entities/0256-entities-data-model.md)，然后加入 OpenTelemetry **Entities SIG** 和 **Semantic Conventions** 的讨论——entity-events 和关系工作已在 v1.58.0 发布，但仍在推进（身份 scope 等更多内容正在进行中）。
+- 阅读 [Entity Data Model](https://opentelemetry.io/docs/specs/otel/entities/data-model/) 和 [OTEP 0256](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.58.0/oteps/entities/0256-entities-data-model.md)，然后加入 OpenTelemetry **Entities SIG** 和 **Semantic Conventions** 的讨论——entity-events 和关系工作已在 v1.58.0 发布，但仍在推进（身份 scope 等更多内容正在进行中）。
 
 _感谢 Entities SIG 提供本文所基于的规范工作。_
 

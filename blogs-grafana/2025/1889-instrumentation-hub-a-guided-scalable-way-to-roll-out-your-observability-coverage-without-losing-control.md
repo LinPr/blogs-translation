@@ -31,7 +31,7 @@
 
 ## Instrumentation Hub：更有章法的可观测性路径
 
-[Instrumentation Hub](/docs/grafana-cloud/get-started/inst-hub-setup/?pg=blog&plcmt=body-txt) 的设计目标是让可观测性能够规模化，而不强迫团队做手工配置或无差别采集。它提供了一种有观点、受引导的方式来铺开和管理可观测性覆盖。它把面向关键场景的远程自动插桩与有意为之的用户控制结合起来，让团队能快速推进，而不至于盲目插桩。
+[Instrumentation Hub](https://grafana.com/docs/grafana-cloud/get-started/inst-hub-setup/?pg=blog&plcmt=body-txt) 的设计目标是让可观测性能够规模化，而不强迫团队做手工配置或无差别采集。它提供了一种有观点、受引导的方式来铺开和管理可观测性覆盖。它把面向关键场景的远程自动插桩与有意为之的用户控制结合起来，让团队能快速推进，而不至于盲目插桩。
 
 Instrumentation Hub 让团队可以远程发现环境中正在运行的东西，并在需要覆盖的地方选择性地施加插桩，而不是逐个手工给服务插桩。经过验证的开箱即用流水线会被自动部署，而"插桩*什么*、插到*多深*"的决定始终明确且可回滚。
 

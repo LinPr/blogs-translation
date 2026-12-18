@@ -106,7 +106,7 @@ b'St. Catharines'          b'Ontario'     1268
 b'Trois-Rivieres'           b'Quebec'      165
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0793-querying-pandas-dataframes/01-flow.svg" caption="chDB 的数据通路：DataFrame 以具名参数进入 SQL，返回的 Table 还能再查，最后用 to_pandas() 交回 Python。" >}}
+![chDB 的数据通路：DataFrame 以具名参数进入 SQL，返回的 Table 还能再查，最后用 to_pandas() 交回 Python。](/images/posts/clickhouse/blog-0793-querying-pandas-dataframes/01-flow.svg)
 
 > 💡 **译注**：为什么参数名要写成 `__house_prices__` 这种双下划线形式？因为这段 SQL 并不是由 Pandas 解析，而是要交给 ClickHouse 的解析器。chDB 的做法是把每个传入的 DataFrame 注册成引擎里的一张临时表，表名就是你传的参数名，再把它包上一层双下划线做命名空间隔离——这样即便你的 DataFrame 叫 `select` 或 `system`，也不会和 SQL 关键字、系统表撞名。理解了这一点，后面 `__table__` 的写法就不奇怪了：那只是把「当前结果表」也当成一张名为 `table` 的临时表。
 

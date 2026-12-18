@@ -64,8 +64,7 @@
 
 下图是这套架构的骨架：
 
-{{< figure src="/images/posts/cncf/865-slurm-an-hpc-workload-manager/01-architecture.svg"
-    caption="Slurm 的部署拓扑：用户通过 sbatch/squeue 提交与查询，slurmctld 分配资源并下发任务，slurmd 在计算节点上接收、启动、监控作业；作业记账经 slurmdbd 落进 MySQL。" >}}
+![Slurm 的部署拓扑：用户通过 sbatch/squeue 提交与查询，slurmctld 分配资源并下发任务，slurmd 在计算节点上接收、启动、监控作业；作业记账经 slurmdbd 落进 MySQL。](/images/posts/cncf/865-slurm-an-hpc-workload-manager/01-architecture.svg)
 
 ### 控制器
 
@@ -287,8 +286,7 @@ Kubernetes 的一大优势是它的伸缩能力。Slurm 没有任何集群伸缩
 
 下图把两条路径的取舍并排放在一起：
 
-{{< figure src="/images/posts/cncf/865-slurm-an-hpc-workload-manager/02-slurm-vs-k8s.svg"
-    caption="同一个 MPI 作业的两种落地方式：左侧 Slurm 走 sbatch → slurmctld → slurmd → mpirun；右侧 Kubernetes 需先装 Kubeflow 与 mpi-operator，容器内还要有 sshd 供 mpirun 连接各 worker Pod。" >}}
+![同一个 MPI 作业的两种落地方式：左侧 Slurm 走 sbatch → slurmctld → slurmd → mpirun；右侧 Kubernetes 需先装 Kubeflow 与 mpi-operator，容器内还要有 sshd 供 mpirun 连接各 worker Pod。](/images/posts/cncf/865-slurm-an-hpc-workload-manager/02-slurm-vs-k8s.svg)
 
 ### 人工智能与机器学习
 

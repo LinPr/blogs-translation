@@ -39,14 +39,13 @@ CSI 卷健康监控允许 CSI 驱动从底层存储系统中检测异常的卷�
 - Kubelet：除了收集已有的卷统计信息，它还会 watch 该节点上各个 PVC 的卷健康状态。如果某个 PVC 处于异常健康状态，事件会被上报到使用该 PVC 的 Pod 对象上。如果有多个 Pod 使用同一个 PVC，事件会被上报到所有使用该 PVC 的 Pod 上。
 - 一个[外部卷健康监控控制器（External Volume Health Monitor Controller）](https://github.com/kubernetes-csi/external-health-monitor)，它 watch 各 PVC 的卷健康状态，并把事件上报到 PVC 上。
 
-注意，这个特性在 Kubernetes 1.19 中首次引入时，节点侧的卷健康监控逻辑是一个外部 agent。在 Kubernetes 1.21 中，节点侧的卷健康监控逻辑从外部 agent 移进了 Kubelet，以避免重复调用 CSI 接口。随着 1.21 中的这一改动，针对 Kubelet 中的卷健康监控逻辑新增了一个 alpha [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) `CSIVolumeHealth`。
+注意，这个特性在 Kubernetes 1.19 中首次引入时，节点侧的卷健康监控逻辑是一个外部 agent。在 Kubernetes 1.21 中，节点侧的卷健康监控逻辑从外部 agent 移进了 Kubelet，以避免重复调用 CSI 接口。随着 1.21 中的这一改动，针对 Kubelet 中的卷健康监控逻辑新增了一个 alpha [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) `CSIVolumeHealth`。
 
 目前卷健康监控特性只提供信息，它仅在 PVC 或 Pod 上上报异常的卷健康事件。用户需要查看这些事件并手动修复问题。该特性是通向未来由 Kubernetes 自动（programmatic）检测并解决卷健康问题的一块垫脚石。
 
 下图示意两条上报路径：
 
-{{< figure src="/images/posts/kubernetes/374-volume-health-monitoring-alpha-update/01-health-paths.svg"
-    caption="同一个 VolumeCondition，控制面侧由外部控制器调用 ListVolumes / ControllerGetVolume 报成 PVC 事件，节点侧由 kubelet 调用 NodeGetVolumeStats 报成 Pod 事件。" >}}
+![同一个 VolumeCondition，控制面侧由外部控制器调用 ListVolumes / ControllerGetVolume 报成 PVC 事件，节点侧由 kubelet 调用 NodeGetVolumeStats 报成 Pod 事件。](/images/posts/kubernetes/374-volume-health-monitoring-alpha-update/01-health-paths.svg)
 
 > 💡 **译注**：为什么 1.21 非要把节点侧逻辑从外部 agent 挪进 kubelet？因为外部 agent 和 kubelet 盯的是同一批卷，两者都要调用 CSI 驱动，同一节点上的同一次健康检查就被做了两遍，驱动厂商要额外维护一条调用路径，出问题时也很难判断到底是谁在查。把逻辑收进 kubelet 之后，节点侧只有一条调用链，`CSIVolumeHealth` 这个 feature gate 也给了集群管理员一个统一开关。
 

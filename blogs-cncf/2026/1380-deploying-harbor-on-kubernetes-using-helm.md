@@ -57,8 +57,7 @@ Harbor 的核心组件：
 
 下图是这些组件的相对位置——Core 是唯一的路由中心，其余组件各自只负责一类数据或一类异步任务：
 
-{{< figure src="/images/posts/cncf/1380-deploying-harbor-on-kubernetes-using-helm/01-components.svg"
-    caption="Harbor 的微服务组成：Core 对外提供 REST API 并协调其余组件，Portal 是纯前端，Registry 存 blob 与 manifest，Job Service 跑异步任务，PostgreSQL 存元数据，Redis 做缓存与消息，Trivy 负责扫描。" >}}
+![Harbor 的微服务组成：Core 对外提供 REST API 并协调其余组件，Portal 是纯前端，Registry 存 blob 与 manifest，Job Service 跑异步任务，PostgreSQL 存元数据，Redis 做缓存与消息，Trivy 负责扫描。](/images/posts/cncf/1380-deploying-harbor-on-kubernetes-using-helm/01-components.svg)
 
 想深入理解 Harbor 的架构，可以看 Harbor 官方 GitHub 仓库上的 [Architecture Overview of Harbor](https://github.com/goharbor/harbor/wiki/Architecture-Overview-of-Harbor) Wiki 页面。
 
@@ -68,8 +67,7 @@ Harbor 的核心组件：
 
 下图是一次 push 的完整路径，注意「扫描」是旁路而非阻塞链路：
 
-{{< figure src="/images/posts/cncf/1380-deploying-harbor-on-kubernetes-using-helm/02-push-path.svg"
-    caption="镜像推送路径：Core 先鉴权，Registry 落 blob 与 manifest，PostgreSQL 落元数据，扫描由 Job Service 异步触发，因此 push 的耗时不被扫描拖慢。" >}}
+![镜像推送路径：Core 先鉴权，Registry 落 blob 与 manifest，PostgreSQL 落元数据，扫描由 Job Service 异步触发，因此 push 的耗时不被扫描拖慢。](/images/posts/cncf/1380-deploying-harbor-on-kubernetes-using-helm/02-push-path.svg)
 
 这种分布式架构带来了可扩展性、韧性和关注点分离，使 Harbor 适合企业级部署。
 

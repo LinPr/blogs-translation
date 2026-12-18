@@ -21,9 +21,9 @@
 
 ---
 
-Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)为用户省钱。
+Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)为用户省钱。
 
-不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在为实现这一目标而开发关键特性。接下来几周，我们会陆续介绍其中一些。在[本系列关于查询优化的第一篇](/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/)里，我们聚焦于 benchmark、对象池与内存泄漏的排查。本篇讲 iterator。
+不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在为实现这一目标而开发关键特性。接下来几周，我们会陆续介绍其中一些。在[本系列关于查询优化的第一篇](https://grafana.com/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/)里，我们聚焦于 benchmark、对象池与内存泄漏的排查。本篇讲 iterator。
 
 ## Iterator
 
@@ -37,11 +37,11 @@ Loki 的 chunk 处理是用 [Iterator 模式](https://en.wikipedia.org/wiki/Iter
 
 需要强调的是，Loki 的 index 并不存储 label 的名字和值，只存一个 series ID——也就是标签集合的唯一哈希。这意味着我们不得不拉取一些可能根本用不上的 chunk，因为无法用标签做预过滤。
 
-我的 Grafana Labs 同事 [Goutham Veeramachaneni](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/) [改造了 Cortex，使其返回 chunk 引用](https://github.com/cortexproject/cortex/pull/1345)——index 被解析好、随时可以从云存储拉取——而不是返回完整的 chunk。借助新的 chunk 引用，我们实现了一个 [lazy iterator](https://github.com/grafana/loki/pull/435)：它先取出所有 index，然后对每个 series ID 只取一个 chunk，这样我们就能过滤掉所有不匹配查询 selector 的 series（以及对应的 chunk）。最后，我们把剩余的所有引用转成 lazy iterator，这些 iterator 会随着处理进度逐个加载 chunk。
+我的 Grafana Labs 同事 [Goutham Veeramachaneni](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/) [改造了 Cortex，使其返回 chunk 引用](https://github.com/cortexproject/cortex/pull/1345)——index 被解析好、随时可以从云存储拉取——而不是返回完整的 chunk。借助新的 chunk 引用，我们实现了一个 [lazy iterator](https://github.com/grafana/loki/pull/435)：它先取出所有 index，然后对每个 series ID 只取一个 chunk，这样我们就能过滤掉所有不匹配查询 selector 的 series（以及对应的 chunk）。最后，我们把剩余的所有引用转成 lazy iterator，这些 iterator 会随着处理进度逐个加载 chunk。
 
 下图是这条链路的两级过滤结构：
 
-{{< figure src="/images/posts/grafana/245-lokis-path-to-ga-query-optimization-part-two/01-flow.svg" caption="index 只存 series ID，所以第一层过滤只能靠 chunk 引用里的时间边界做剪枝，第二层才是按批真正解压并逐行过滤。" >}}
+![index 只存 series ID，所以第一层过滤只能靠 chunk 引用里的时间边界做剪枝，第二层才是按批真正解压并逐行过滤。](/images/posts/grafana/245-lokis-path-to-ga-query-optimization-part-two/01-flow.svg)
 
 这次改动显著改善了内存占用，但高基数查询——例如 `{cluster=”eu-west1”}` 或 `{level=”error”}` 覆盖六小时以上的时间范围——仍然会让 querier 内存耗尽。因为这类查询很容易触及约 1.2 万条 stream（series），所以我们还是得拉 1.2 万个 chunk。如果像我们这样每天多次部署，情况会更糟：频繁部署会推高 [instance 标签](https://prometheus.io/docs/concepts/jobs_instances/)的基数。最终，即便回答查询请求的行数（默认 1000 行）可能只需要几个 chunk，我们仍会加载几 GB 的 chunk。
 
@@ -55,7 +55,7 @@ Loki 的 chunk 处理是用 [Iterator 模式](https://en.wikipedia.org/wiki/Iter
 
 把这两种取法放在一起对比，差异很明显：
 
-{{< figure src="/images/posts/grafana/245-lokis-path-to-ga-query-optimization-part-two/02-compare.svg" caption="同一套「把 chunk 读进来」的逻辑，在 chunk 体积放大两个数量级后必须改成按批拉取，否则内存由 chunk 总数而不是结果行数决定。" >}}
+![同一套「把 chunk 读进来」的逻辑，在 chunk 体积放大两个数量级后必须改成按批拉取，否则内存由 chunk 总数而不是结果行数决定。](/images/posts/grafana/245-lokis-path-to-ga-query-optimization-part-two/02-compare.svg)
 
 ### 移除递归
 
@@ -75,7 +75,7 @@ Loki 的 chunk 处理是用 [Iterator 模式](https://en.wikipedia.org/wiki/Iter
 
 ## 更多关于 Loki
 
-在其他博文里，我们介绍了 Loki 的几个关键特性，包括[loki-canary 对日志缺失的早期发现](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及用 [pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志加上结构。欢迎回来查看更多[关于 Loki 的内容](/categories/loki/)。
+在其他博文里，我们介绍了 Loki 的几个关键特性，包括[loki-canary 对日志缺失的早期发现](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与对 systemd 的支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，以及用 [pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志加上结构。欢迎回来查看更多[关于 Loki 的内容](https://grafana.com/categories/loki/)。
 
 ## 总结
 

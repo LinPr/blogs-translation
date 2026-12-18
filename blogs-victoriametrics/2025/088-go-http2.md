@@ -23,13 +23,13 @@
 
 本文是 gRPC 通信协议系列的一部分：
 
-1. [从 net/rpc 到 Go 应用中的 gRPC](/blog/go-net-rpc/)
+1. [从 net/rpc 到 Go 应用中的 gRPC](https://victoriametrics.com/blog/go-net-rpc/)
 2. HTTP/2 如何工作，以及如何在 Go 中启用它（就是本篇）
-3. [Practical Protobuf——从基础到最佳实践](/blog/go-protobuf-basic/)
-4. [Protobuf 如何工作——数据编码的艺术](/blog/go-protobuf/)
-5. [Go 中的 gRPC：Streaming RPC、Interceptor 与 Metadata](/blog/go-grpc-basic-streaming-interceptor/)
+3. [Practical Protobuf——从基础到最佳实践](https://victoriametrics.com/blog/go-protobuf-basic/)
+4. [Protobuf 如何工作——数据编码的艺术](https://victoriametrics.com/blog/go-protobuf/)
+5. [Go 中的 gRPC：Streaming RPC、Interceptor 与 Metadata](https://victoriametrics.com/blog/go-grpc-basic-streaming-interceptor/)
 
-如果你已经熟悉了上一篇文章（[从 net/rpc 到 Go 应用中的 gRPC](/blog/go-net-rpc/)）里的 net/rpc，那么探索 HTTP/2 大概是个不错的下一步——它是 gRPC 协议的基石。
+如果你已经熟悉了上一篇文章（[从 net/rpc 到 Go 应用中的 gRPC](https://victoriametrics.com/blog/go-net-rpc/)）里的 net/rpc，那么探索 HTTP/2 大概是个不错的下一步——它是 gRPC 协议的基石。
 
 本篇偏理论一些，提前提醒：文字量较大。我们会专注于理解 HTTP/2，然后简要涉及如何在 Go 中启用它。所以，端杯咖啡，坐稳，我们开始拆解。
 
@@ -442,17 +442,17 @@ client := &http.Client{
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 的切片：要么长，要么回家](/blog/go-slice/)
-- [Go map 揭秘：键值对到底是怎么存的](/blog/go-map/)
-- [Go 的 defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring，或者说 go mod vendor：那是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go map 揭秘：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)
+- [Go 的 defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring，或者说 go mod vendor：那是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [http2](/blog/tags/http2/)
-- [grpc](/blog/tags/grpc/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [http2](https://victoriametrics.com/blog/tags/http2/)
+- [grpc](https://victoriametrics.com/blog/tags/grpc/)
 
 ---
 

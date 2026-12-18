@@ -131,7 +131,7 @@ kompose 自动把 Docker Compose 文件转换成了 Kubernetes 对象。默认�
 
 就这样！没别的事要做，转换自动完成了。
 
-{{< figure src="/images/posts/kubernetes/122-kompose-tool-go-from-docker-compose-to-kubernetes/01-flow-convert.svg" caption="kompose 的转换是逐条映射：Compose 里的每个 service 对应一套 Deployment 与 Service，生成的产物既可以落盘成文件，也可以直接创建到当前探测到的集群上。" >}}
+![kompose 的转换是逐条映射：Compose 里的每个 service 对应一套 Deployment 与 Service，生成的产物既可以落盘成文件，也可以直接创建到当前探测到的集群上。](/images/posts/kubernetes/122-kompose-tool-go-from-docker-compose-to-kubernetes/01-flow-convert.svg)
 
 现在，如果你对 Kubernetes 已经有一点了解，应该熟悉 `kubectl` 这个客户端，可以检查集群上创建了什么。
 

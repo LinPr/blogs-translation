@@ -28,7 +28,7 @@
 
 O'Brien 说，把旧告警系统里定义的告警迁移到新系统时，「其中 90% 搬起来会简单到离谱。难的是剩下的 10%。」他的建议是：花时间弄清楚哪些告警在新系统里依然有用，以及你究竟打算怎么迁移它们。「经常遇到的情况是，尤其是从 Nagios 迁过来的，我们会有一个 Python 脚本，在单个脚本里干很多不同的事，用来判断到底有没有出问题，」他说。「这些就是难啃的，也是整个项目拖得最长的尾巴。」
 
-**2. [Prometheus](/oss/prometheus/?pg=the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus&plcmt=in-text) 的文档风格很「临床」。**
+**2. [Prometheus](https://grafana.com/oss/prometheus/?pg=the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus&plcmt=in-text) 的文档风格很「临床」。**
 
 「我现在特别高兴听到我们可以帮忙把文档写得更好，」O'Brien 说。「你开始大规模铺开 Prometheus 时会收到一大堆 PromQL 问题，最好的办法是尽量让自己成为这方面的专家。」
 
@@ -50,7 +50,7 @@ O'Brien 特别感谢了 TTD 的一位工程师 Nathan，他「认识的开发者
 
 > 💡 **译注**：第 3 条值得展开，因为它今天依然是最高频的踩坑点。Prometheus 的每个「指标名 + label 组合」都是一条独立的时间序列，指标基数 ≈ 指标名数量 × 各 label 取值组合的乘积。当时社区流行「指标名保持通用、维度全交给 label」的指导，这在主机数量成千上万时会失控：一个通用名 `cpu_usage` 配 `host`、`core`、`mode` 几个 label，组合数就是三者基数相乘。TTD 把 200 万条序列压进一个 namespace，等于让 Prometheus 用一份内存索引去扛全部数据，写入侧直接过载。反向做法——把 `host` 这类高基数信息的一部分编进指标名——虽然违反「规范化」直觉，却能显著缩小单个指标名的组合爆炸面，是那个规模下的务实取舍。
 
-想了解 [GrafanaCon 2019](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6-0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus&plcmt=in-text) 的更多内容，可以在 [YouTube](https://www.youtube.com/watch?v=EsU8558QQIw&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr) 上观看全部演讲。
+想了解 [GrafanaCon 2019](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6-0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus&plcmt=in-text) 的更多内容，可以在 [YouTube](https://www.youtube.com/watch?v=EsU8558QQIw&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr) 上观看全部演讲。
 
 ## 总结
 

@@ -95,8 +95,7 @@ Flagger 检测到 deployment revision 发生变化，就会启动一轮新的发
 
 下图是一次金丝雀发布期间，流量在 primary 与 canary 两套工作负载之间的分配关系：
 
-{{< figure src="/images/posts/cncf/494-canary-deployment-with-flagger-and-istio-on-devtron/01-canary-split.svg"
-    caption="Flagger 改写 Istio VirtualService 的权重，Envoy 按权重把流量分给 primary（稳定版）与 canary（新版本）；分析失败时权重直接归零，流量全部退回 primary。" >}}
+![Flagger 改写 Istio VirtualService 的权重，Envoy 按权重把流量分给 primary（稳定版）与 canary（新版本）；分析失败时权重直接归零，流量全部退回 primary。](/images/posts/cncf/494-canary-deployment-with-flagger-and-istio-on-devtron/01-canary-split.svg)
 
 ## 自动化的金丝雀分析
 
@@ -108,8 +107,7 @@ canary 对象创建好之后，你就可以发起金丝雀发布流程，享受�
 
 下图是这个控制循环的判断路径——每一轮都要先过指标检查，才决定是继续加权重还是回滚：
 
-{{< figure src="/images/posts/cncf/494-canary-deployment-with-flagger-and-istio-on-devtron/02-flagger-loop.svg"
-    caption="Flagger 的自动分析循环：加权重后查询 Prometheus，指标达标则进入下一轮，连续失败则把权重归零并回滚。" >}}
+![Flagger 的自动分析循环：加权重后查询 Prometheus，指标达标则进入下一轮，连续失败则把权重归零并回滚。](/images/posts/cncf/494-canary-deployment-with-flagger-and-istio-on-devtron/02-flagger-loop.svg)
 
 ### 金丝雀发布流程
 

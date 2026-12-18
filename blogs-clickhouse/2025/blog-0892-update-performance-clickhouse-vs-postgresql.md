@@ -231,11 +231,11 @@ CREATE TABLE lineitem
 
 ## 单行（点）更新
 
-我们从 [10 条标准 SQL UPDATE 语句](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/scripts/updates-point.sql)开始，每条都通过[主键](/blog/update-performance-clickhouse-vs-postgresql#primary-key-and-indexing)定位单行。这些更新在 ClickHouse 和 PostgreSQL 中都按顺序依次执行。
+我们从 [10 条标准 SQL UPDATE 语句](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/scripts/updates-point.sql)开始，每条都通过[主键](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#primary-key-and-indexing)定位单行。这些更新在 ClickHouse 和 PostgreSQL 中都按顺序依次执行。
 
 ### 更新延迟
 
-对每条更新，图表展示从发出 UPDATE 到变更对查询可见的[冷跑](/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)时间。`Cols upd` 列表示该语句更新了 16 个表列中的多少列。
+对每条更新，图表展示从发出 UPDATE 到变更对查询可见的[冷跑](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)时间。`Cols upd` 列表示该语句更新了 16 个表列中的多少列。
 
 ![Blog-updates Part 4.001.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_updates_Part_4_001_1ee0bc6501.png)
 
@@ -253,7 +253,7 @@ CREATE TABLE lineitem
 
 另一个有意思的点是，两个系统定位单行的方式不同：PostgreSQL 用每行一个条目的 B-tree 索引直接定位目标行。ClickHouse 的稀疏主索引先找出可能包含目标的[行块](https://clickhouse.com/docs/guides/best-practices/sparse-primary-indexes#data-is-organized-into-granules-for-parallel-data-processing)（默认 **8,192** 行），然后[并行搜索块内所有行](https://clickhouse.com/docs/optimize/query-parallelism)。
 
-{{< figure src="/images/posts/clickhouse/blog-0892-update-performance-clickhouse-vs-postgresql/01-compare.svg" caption="PostgreSQL 的 B-tree 每行一个条目可直接定位目标行，ClickHouse 的稀疏主索引只能先定位 8192 行的 granule 再并行扫描——这就是点更新与批量更新胜负手互换的根本原因。" >}}
+![PostgreSQL 的 B-tree 每行一个条目可直接定位目标行，ClickHouse 的稀疏主索引只能先定位 8192 行的 granule 再并行扫描——这就是点更新与批量更新胜负手互换的根本原因。](/images/posts/clickhouse/blog-0892-update-performance-clickhouse-vs-postgresql/01-compare.svg)
 
 对大多数负载来说，更新本身不是终点，真正的关键在于接下来发生什么。在真实的仪表盘和报表里，更新后的值必须立刻反映到下游查询中。所以接下来我们看两个数据库在这些更新之后立即执行的分析查询上表现如何。
 
@@ -273,7 +273,7 @@ CREATE TABLE lineitem
 
 这些查询与那 10 条更新一一配对：每次更新之后，运行它配对的查询。每个查询至少会触碰被更新的行与列，但为了贴近真实分析，很多查询会扫描更大范围的数据。
 
-下图展示在每次单行 UPDATE 之后，全部 10 个查询的[冷跑](/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)查询耗时：
+下图展示在每次单行 UPDATE 之后，全部 10 个查询的[冷跑](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)查询耗时：
 
 ![Blog-updates Part 4.002.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_updates_Part_4_002_d6353471d4.png)
 
@@ -283,7 +283,7 @@ CREATE TABLE lineitem
 
 ClickHouse 在这里始终快得多，这并不太意外：这些是*大数据集上的分析查询*，正是 ClickHouse 的主场。关键结论是更新阶段对它的拖累极小：无论更新是刚应用还是已完全合并，查询性能都保持高且可预测。
 
-{{< figure src="/images/posts/clickhouse/blog-0892-update-performance-clickhouse-vs-postgresql/02-flow.svg" caption="ClickHouse UPDATE 的执行路径：新值写成 patch part 后立即通过 patch-on-read 对查询可见，与源 data part 的物理合并由后台 merge 异步完成。" >}}
+![ClickHouse UPDATE 的执行路径：新值写成 patch part 后立即通过 patch-on-read 对查询可见，与源 data part 的物理合并由后台 merge 异步完成。](/images/posts/clickhouse/blog-0892-update-performance-clickhouse-vs-postgresql/02-flow.svg)
 
 单行更新是 OLTP 的基准线，它衡量每个引擎定位并修改单条记录的速度。但很多运营变更触及的数据片要大得多，所以接下来我们看批量更新。
 
@@ -305,13 +305,13 @@ ClickHouse 在这里始终快得多，这并不太意外：这些是*大数据�
 
 ### 更新延迟
 
-对 10 条批量 UPDATE 中的每一条（我们在 ClickHouse 和 PostgreSQL 中都按顺序执行），图表测量从发出 UPDATE 到其变更对查询可见的[冷跑](/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)时间。`Rows upd` 和 `Cols upd` 列表示每条语句更新了多少行、以及 16 个表列中的多少列。
+对 10 条批量 UPDATE 中的每一条（我们在 ClickHouse 和 PostgreSQL 中都按顺序执行），图表测量从发出 UPDATE 到其变更对查询可见的[冷跑](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)时间。`Rows upd` 和 `Cols upd` 列表示每条语句更新了多少行、以及 16 个表列中的多少列。
 
 ![Blog-updates Part 4.003.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_updates_Part_4_003_7338308ff0.png)
 
 *（上图背后的原始基准结果见 [PostgreSQL](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/results/cold_bulk.json) 与 [ClickHouse](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/clickhouse/results/update_timings_sequential_lightweight_p20_COLD_BULK.json)。）*
 
-一开始这些结果看起来有点怪……但它们其实说得通。除了 update ⑤，[这些批量更新](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/scripts/updates-bulk.sql)没有一条能用上[主键索引](/blog/update-performance-clickhouse-vs-postgresql#primary-key-and-indexing)，因为它们的 WHERE 子句过滤的是主键之外的列。（两个系统都可以加额外索引，但 16 个列的情况下要覆盖所有组合并不现实，尤其是即席的批量更新——建索引可能比更新本身还慢。）
+一开始这些结果看起来有点怪……但它们其实说得通。除了 update ⑤，[这些批量更新](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/scripts/updates-bulk.sql)没有一条能用上[主键索引](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#primary-key-and-indexing)，因为它们的 WHERE 子句过滤的是主键之外的列。（两个系统都可以加额外索引，但 16 个列的情况下要覆盖所有组合并不现实，尤其是即席的批量更新——建索引可能比更新本身还慢。）
 
 在这些情况下，真正的成本不是写变更，而是找行。也就是说要端到端扫表。
 
@@ -327,7 +327,7 @@ ClickHouse 在这里始终快得多，这并不太意外：这些是*大数据�
 
 我们使用与之前相同的 **[10 条典型分析查询](https://github.com/ClickHouse/examples/blob/ec031e87ec602da81fb844d81757ee9f1e912b57/blog-examples/UPDATEBench/postgresql/scripts/analytical_queries.sql)**，同样与 10 条更新一一配对：每次更新之后，运行它配对的查询。每个查询至少会触碰被更新的行与列，但为了贴近真实分析，很多查询会扫描更大范围的数据。
 
-下一张图展示在每次批量行 UPDATE 之后，全部 10 个查询的[冷跑](/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)查询耗时：
+下一张图展示在每次批量行 UPDATE 之后，全部 10 个查询的[冷跑](https://clickhouse.com/blog/update-performance-clickhouse-vs-postgresql#benchmark-methodology)查询耗时：
 
 ![Blog-updates Part 4.004.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_updates_Part_4_004_da3420b9b0.png)
 

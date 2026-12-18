@@ -27,7 +27,7 @@ Pernod Ricard 是葡萄酒与烈酒行业里的敬酒对象，旗下拥有 James
 
 COVID-19 疫情只是加速了这些预测。2020 年 3 月到 4 月中旬之间，仅美国市场的销售额就跳涨超过 234%。面对涌向线上寻找鸡尾酒和自家吧台补给的消费者数量的指数级增长，Pernod Ricard 数字商务 IT 经理 Tony Khosravi 说：「我们必须在那里，而且必须快速到位。」
 
-他们是如何快速、高效地扩展电商平台的？Pernod Ricard 团队在 GrafanaCONline 2021 的场次「[用 Grafana 和 Loki 监控全球 Magento 电商站点](/go/grafanaconline/2021/ecommerce-grafana-loki/?pg=blog&plcmt=in-text)」里把这些细节开了瓶。
+他们是如何快速、高效地扩展电商平台的？Pernod Ricard 团队在 GrafanaCONline 2021 的场次「[用 Grafana 和 Loki 监控全球 Magento 电商站点](https://grafana.com/go/grafanaconline/2021/ecommerce-grafana-loki/?pg=blog&plcmt=in-text)」里把这些细节开了瓶。
 
 为了跟上全球需求，Pernod Ricard 专注于构建一个以消费者为中心的稳固平台，这个平台不仅要促进盈利，还要提供 7×24 的优质客户服务，因为 Khosravi 说「这是我们业务的核心」。
 
@@ -35,7 +35,7 @@ D2C 基础设施还需要可复制、可扩展，以便全球 80 多个分支机
 
 然而，开发人员需要自主权，用先进的工具来处理问题。Khosravi 说：「我们需要让他们能够随时部署，不管我们的 DevOps 团队在不在。他们也需要能够随时调试。」
 
-解决方案是一套以 Magento 为核心、加上用于与外部服务交互的自研内部模块的电商框架，开发人员可以把这些模块自由组合，拼出符合自己需求的网站「配方」（blend）。基础设施部署在 [AWS](/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=blog&plcmt=in-text) 上，横跨四个不同的 region，容器化后用 ECS 编排，并使用 [Grafana](/oss/?pg=blog&plcmt=in-text) 和 [Loki](/oss/loki/?pg=blog&plcmt=in-text) 做监控与日志。（想开始你自己的 Grafana 和 Loki 之旅？[免费注册 Grafana Cloud](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。）
+解决方案是一套以 Magento 为核心、加上用于与外部服务交互的自研内部模块的电商框架，开发人员可以把这些模块自由组合，拼出符合自己需求的网站「配方」（blend）。基础设施部署在 [AWS](https://grafana.com/blog/2020/12/15/announcing-amazon-managed-service-for-grafana/?pg=blog&plcmt=in-text) 上，横跨四个不同的 region，容器化后用 ECS 编排，并使用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 和 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 做监控与日志。（想开始你自己的 Grafana 和 Loki 之旅？[免费注册 Grafana Cloud](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。）
 
 这套技术栈被称为 E-commerce Factory，以服务的形式提供给 Pernod Ricard 的所有分支机构，缩短了上市时间。Pernod Ricard IT 解决方案架构师 Hakim Rouatbi 说：「我们部署的每个网站都是『电池已装好』的。它包含了我们调用所有 API 所需的全部集成，也包含了一切让你能清楚了解站点运行状况的东西。」他补充说：「它让我们按一下按钮就能部署新网站。」
 
@@ -51,11 +51,11 @@ Rouatbi 演示了这套有效的监控栈如何产出 Grafana dashboard：既能
 
 随后，Pernod Ricard IT 架构与创新负责人 Laurent Bel 讲解了团队如何通过开发一个自定义组件、把数据直接从 Kinesis 传输到 Loki，解决了把 CloudFront 日志实时送到 Loki 的需求。他还展示了 Grafana dashboard 如何提供日志数据的细粒度视图，从而定位 CloudFront 错误持续增长的原因。
 
-Loki 也被用于监控 ECS 容器日志。（想了解从 Amazon ECS 向 Loki 发送日志的详细教程，可以看 Grafanista Cyril Tovena 写的[这份实用指南](/blog/2020/08/06/loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki/?pg=how-pernod-ricard-uses-grafana-and-loki-to-scale-and-monitor-its-global-e-commerce-business&plcmt=in-text)。）
+Loki 也被用于监控 ECS 容器日志。（想了解从 Amazon ECS 向 Loki 发送日志的详细教程，可以看 Grafanista Cyril Tovena 写的[这份实用指南](https://grafana.com/blog/2020/08/06/loki-tutorial-how-to-send-logs-from-amazons-ecs-to-loki/?pg=how-pernod-ricard-uses-grafana-and-loki-to-scale-and-monitor-its-global-e-commerce-business&plcmt=in-text)。）
 
 下图是这套监控栈的数据流向：
 
-{{< figure src="/images/posts/grafana/705-how-pernod-ricard-uses-grafana-and-loki-to-scale-and-monitor-its-global-e-commerce-business/01-monitoring-stack.svg" caption="CloudFront 的访问日志经 Kinesis 由自研组件实时写入 Loki，与 ECS 容器日志合流；CloudWatch 与 Container Insights 的指标同 Loki 的日志最终都汇到 Grafana 的同一批面板里。" >}}
+![CloudFront 的访问日志经 Kinesis 由自研组件实时写入 Loki，与 ECS 容器日志合流；CloudWatch 与 Container Insights 的指标同 Loki 的日志最终都汇到 Grafana 的同一批面板里。](/images/posts/grafana/705-how-pernod-ricard-uses-grafana-and-loki-to-scale-and-monitor-its-global-e-commerce-business/01-monitoring-stack.svg)
 
 Bel 说：「结果是，我们的开发人员可以轻松地从 Grafana 访问应用日志。如果 dev、staging 或生产环境出了任何问题，我们可以把日志访问权给到开发人员，让他们自己定位问题。这完全是自助式的。」
 
@@ -63,7 +63,7 @@ Bel 说：「结果是，我们的开发人员可以轻松地从 Grafana 访问�
 
 最重要的是，Pernod Ricard 团队看重 Grafana Labs 的主要特质之一是「我们喜欢这家公司的心态，」Bel 说，「我们被开源精神所启发。」
 
-*想进一步了解 Pernod Ricard 如何部署 Grafana 和 Loki 来扩展其电商业务，请[在这里观看完整场次](/go/grafanaconline/2021/ecommerce-grafana-loki/?pg=blog&plcmt=in-text)。GrafanaCONline 2021 的所有场次现在都可以点播。*
+*想进一步了解 Pernod Ricard 如何部署 Grafana 和 Loki 来扩展其电商业务，请[在这里观看完整场次](https://grafana.com/go/grafanaconline/2021/ecommerce-grafana-loki/?pg=blog&plcmt=in-text)。GrafanaCONline 2021 的所有场次现在都可以点播。*
 
 > 💡 **译注**：这里自研「Kinesis → Loki」组件的动机值得说清楚。Loki 的写入接口是 push API，天然适合各类 agent（Promtail、Fluent Bit）拉日志再推上去；但 CloudFront 的日志不在你的主机上——它由 AWS 以 Kinesis Data Streams 的形式交付，消费方得自己从流里读记录、拼成 Loki 认的格式和标签。现成的 agent 通常只会读文件或 journald，不会消费 Kinesis 流，所以这里必须写一个中间件。真正要设计的不是「怎么发」，而是**标签**：Loki 靠标签索引，如果把 CloudFront 的请求路径或完整 query string 塞进标签，标签基数会爆掉，查询反而变慢；正确做法是把这类高基数字段留在日志正文里，只给 `distribution`、`status` 这类低基数维度打标签，再用 LogQL 在正文里过滤。
 

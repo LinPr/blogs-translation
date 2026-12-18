@@ -135,8 +135,7 @@ spec:
 
 下图是同一份 patch 如何通过两次字符串替换，展开成三种容器类型各自的补丁：
 
-{{< figure src="/images/posts/cncf/884-applying-the-dry-principle-to-kyverno-policies/02-patch-expand.svg"
-    caption="patch 变量在 context 中声明一次，foreach 遍历时为每个容器列表用 replace_all 替换索引与容器类型名，最终生成对应的 RFC 6902 JSON Patch。" >}}
+![patch 变量在 context 中声明一次，foreach 遍历时为每个容器列表用 replace_all 替换索引与容器类型名，最终生成对应的 RFC 6902 JSON Patch。](/images/posts/cncf/884-applying-the-dry-principle-to-kyverno-policies/02-patch-expand.svg)
 
 ## 用 YAML 锚点与别名实现 DRY
 
@@ -186,8 +185,7 @@ spec:
 
 两次重构前后的对照如下：
 
-{{< figure src="/images/posts/cncf/884-applying-the-dry-principle-to-kyverno-policies/01-dry-compare.svg"
-    caption="去重前后对比：patch 与前置条件各自从三份收敛为一份，后续调整默认内存值或新增容器类型时只需改一处。" >}}
+![去重前后对比：patch 与前置条件各自从三份收敛为一份，后续调整默认内存值或新增容器类型时只需改一处。](/images/posts/cncf/884-applying-the-dry-principle-to-kyverno-policies/01-dry-compare.svg)
 
 继续阅读
 

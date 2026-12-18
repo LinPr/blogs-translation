@@ -173,8 +173,7 @@ CNCF Platforms 工作组（WG）最近发布了首版[**平台工程成熟度模
 - **Humanitec Orchestrator**：它接收抽象请求与相关上下文，匹配到基线资源定义，创建或更新相关基础设施；随后生成配置文件、把一切串接起来，最终部署到目标 Kubernetes 集群。
 - **Humanitec Portal**：这个 UI 提供单一视图，呈现用量、指标、健康评分与可执行操作，是一个用于自助操作的直观界面。
 
-{{< figure src="/images/posts/cncf/659-platform-engineering-maturity-at-kubecon-cloudnativecon-na-2023/01-orchestrator.svg"
-    caption="平台编排链路：开发者用 Score 描述工作负载，Orchestrator 把它匹配到基线资源定义并生成配置，最终由目标集群侧（如 ArgoCD）完成部署。" >}}
+![平台编排链路：开发者用 Score 描述工作负载，Orchestrator 把它匹配到基线资源定义并生成配置，最终由目标集群侧（如 ArgoCD）完成部署。](/images/posts/cncf/659-platform-engineering-maturity-at-kubecon-cloudnativecon-na-2023/01-orchestrator.svg)
 
 > 有了 Humanitec，我们的开发者除非自己想，否则不需要碰 Kubernetes。这给团队卸下了很多压力，让他们能专注于最擅长的事——为客户创造出色的解决方案。*——*[Igor Kantor，Convera 软件工程总监](https://humanitec.com/customers/convera)
 

@@ -20,7 +20,7 @@ GPU、TPU、FPGA 这类专用硬件跑一跑就坏，坏的时候 Pod 往往表�
 
 ---
 
-AI/ML 以及其他高性能工作负载的兴起，让 GPU、TPU、FPGA 这类专用硬件成为许多 Kubernetes 集群的关键组成部分。然而，正如[此前一篇关于处理带设备 Pod 故障的博客文章](/blog/2025/07/03/navigating-failures-in-pods-with-devices/)所讨论的，当这些硬件出故障时，诊断会非常困难，进而造成可观的停机时间。随着 Kubernetes v1.34 的发布，我们很高兴地宣布一项新的 alpha 特性，它为这些设备的健康状态带来了急需的可见性。
+AI/ML 以及其他高性能工作负载的兴起，让 GPU、TPU、FPGA 这类专用硬件成为许多 Kubernetes 集群的关键组成部分。然而，正如[此前一篇关于处理带设备 Pod 故障的博客文章](https://kubernetes.io/blog/2025/07/03/navigating-failures-in-pods-with-devices/)所讨论的，当这些硬件出故障时，诊断会非常困难，进而造成可观的停机时间。随着 Kubernetes v1.34 的发布，我们很高兴地宣布一项新的 alpha 特性，它为这些设备的健康状态带来了急需的可见性。
 
 这项工作扩展了 [KEP-4680](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4680-add-resource-health-to-pod-status) 的功能，该 KEP 最初引入了上报 Device Plugin 所管理设备健康的机制。如今，这项能力被扩展到了 *Dynamic Resource Allocation（DRA）*。该增强由 `ResourceHealthStatus` 特性门控控制，允许 DRA 驱动把设备健康直接上报到 Pod 的 `.status` 字段中，为运维人员和开发者提供关键的信息。
 
@@ -46,7 +46,7 @@ kubelet 的 `DRAPluginManager` 会发现哪些驱动实现了健康服务。对�
 
 下图是这条健康上报链路的全貌：
 
-{{< figure src="/images/posts/kubernetes/674-kubernetes-v1-34-pods-report-dra-resource-health/01-health-flow.svg" caption="DRA 驱动实现 DRAResourceHealth 服务并向 kubelet 推送健康流，DRA Manager 缓存后在设备状态变化时更新 Pod 的 allocatedResourcesStatus。" >}}
+![DRA 驱动实现 DRAResourceHealth 服务并向 kubelet 推送健康流，DRA Manager 缓存后在设备状态变化时更新 Pod 的 allocatedResourcesStatus。](/images/posts/kubernetes/674-kubernetes-v1-34-pods-report-dra-resource-health/01-health-flow.svg)
 
 ## 一个实际例子
 

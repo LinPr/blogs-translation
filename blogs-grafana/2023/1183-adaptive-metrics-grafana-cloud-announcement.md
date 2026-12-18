@@ -21,15 +21,15 @@
 
 ---
 
-> 更新：在 2023 年 11 月 14 日的 ObservabilityCON 2023 开幕主题演讲中，我们宣布 Adaptive Metrics 已在 Grafana Cloud 的所有档位正式可用，包括我们慷慨的永久免费档。想进一步了解 Adaptive Metrics 以及 Grafana Cloud 中其他成本管理工具，请阅读我们[近期的博客文章](/blog/2023/11/14/grafana-cloud-cost-management-tools-for-metrics-logs-and-more/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)。
+> 更新：在 2023 年 11 月 14 日的 ObservabilityCON 2023 开幕主题演讲中，我们宣布 Adaptive Metrics 已在 Grafana Cloud 的所有档位正式可用，包括我们慷慨的永久免费档。想进一步了解 Adaptive Metrics 以及 Grafana Cloud 中其他成本管理工具，请阅读我们[近期的博客文章](https://grafana.com/blog/2023/11/14/grafana-cloud-cost-management-tools-for-metrics-logs-and-more/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)。
 >
-> 你已经说服组织相信云原生是前进方向。你力挺 [Kubernetes](/solutions/kubernetes/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)，信奉 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)。你把多个团队引入到集中式可观测性平台。然后你打开最新账单，看到发票上*一大片*逗号，心里一沉。听起来耳熟吗？
+> 你已经说服组织相信云原生是前进方向。你力挺 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)，信奉 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)。你把多个团队引入到集中式可观测性平台。然后你打开最新账单，看到发票上*一大片*逗号，心里一沉。听起来耳熟吗？
 
-我们深知这带来的痛苦。随着云原生环境中[指标基数不断增长](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)，存储与检索数据的成本也随之上升。这种增长可能非常迅速，导致成本失控，对规划与预算造成负面影响，甚至让人对可观测性指标的价值产生怀疑。
+我们深知这带来的痛苦。随着云原生环境中[指标基数不断增长](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)，存储与检索数据的成本也随之上升。这种增长可能非常迅速，导致成本失控，对规划与预算造成负面影响，甚至让人对可观测性指标的价值产生怀疑。
 
-我们一直在寻找让可观测性更具成本效益的方法，因此很高兴宣布 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)——这是 Grafana Cloud 的一项新特性，让团队可以把未被使用与部分被使用的指标聚合为基数更低的版本，从而降低成本。这一发布紧随我们对 [Cardinality Management 仪表盘](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)的更新（现已在所有 Grafana Cloud 方案中可用，包括我们的永久免费方案），后者可用于识别环境中未被使用的指标。
+我们一直在寻找让可观测性更具成本效益的方法，因此很高兴宣布 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=adaptive-metrics-grafana-cloud-announcement&plcmt=in-text)——这是 Grafana Cloud 的一项新特性，让团队可以把未被使用与部分被使用的指标聚合为基数更低的版本，从而降低成本。这一发布紧随我们对 [Cardinality Management 仪表盘](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)的更新（现已在所有 Grafana Cloud 方案中可用，包括我们的永久免费方案），后者可用于识别环境中未被使用的指标。
 
-*Adaptive Metrics 目前处于公开访问计划中，面向 Grafana Cloud 所有档位的用户，包括我们慷慨的[永久免费档](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。如果你有兴趣在自己的 Grafana Cloud 环境中试用 Adaptive Metrics，请在 Grafana Cloud 汉堡菜单的* ***Apps*** *下找到 Adaptive Metrics 插件。*
+*Adaptive Metrics 目前处于公开访问计划中，面向 Grafana Cloud 所有档位的用户，包括我们慷慨的[永久免费档](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。如果你有兴趣在自己的 Grafana Cloud 环境中试用 Adaptive Metrics，请在 Grafana Cloud 汉堡菜单的* ***Apps*** *下找到 Adaptive Metrics 插件。*
 
 本文中，我们将探讨 Adaptive Metrics 如何工作，以及它为那些苦于 Prometheus 环境成本与基数快速上升的组织带来的价值。我们还会分享在 Grafana Labs 内部运维环境中的真实成效，以及部分客户的实际体验。
 
@@ -91,7 +91,7 @@ Adaptive Metrics 通过消除时序为用户实现节省，同时不牺牲可观
 
 ### 实现基数下降（与成本节省）
 
-是否应用 Adaptive Metrics 推荐的聚合由用户自行决定。你可以直接采纳建议并通过 [CLI 或 API](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=in-text#cli-workflow) 应用它们，因为你知道该指标既有的用法（仪表盘、规则与临时查询）会继续可用。
+是否应用 Adaptive Metrics 推荐的聚合由用户自行决定。你可以直接采纳建议并通过 [CLI 或 API](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=in-text#cli-workflow) 应用它们，因为你知道该指标既有的用法（仪表盘、规则与临时查询）会继续可用。
 
 你也可以修改建议，或完全跳过其中一部分。这样你可以保留那些希望留着的指标或标签，无论它们最近是否被使用。你还可以应用 Adaptive Metrics 未曾建议的聚合规则。比如，即使某个高基数标签正被某个仪表盘使用，你也可以决定把它聚合掉——因为你觉得维持那个仪表盘可用并不值得付出存储该指标的成本。总体而言，这种灵活性体现了我们的信念：你才是自己可观测性系统的专家，可以选择适合自己的权衡。
 
@@ -141,9 +141,9 @@ Adaptive Metrics 通过消除时序为用户实现节省，同时不牺牲可观
 
 在对有限数量客户成功完成私密预览之后，我们很高兴把 Adaptive Metrics 的访问扩展到所有希望控制指标量、优化基数、降低成本的 Grafana Cloud 用户。
 
-想了解更多关于 Adaptive Metrics 的内容，请查看我们的 [Adaptive Metrics 网页](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)与[文档](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
+想了解更多关于 Adaptive Metrics 的内容，请查看我们的 [Adaptive Metrics 网页](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)与[文档](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

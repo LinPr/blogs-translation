@@ -40,8 +40,7 @@ OpenCost 项目在 2025 年[发布了 11 个版本](https://github.com/opencost/
 
 下面这张图把 2025 年的改动放在一起看：引擎本体没变，变的是它两侧——数据从哪来（Promless）、结果往哪去（MCP server 与 Export）：
 
-{{< figure src="/images/posts/cncf/1384-opencost-reflecting-on-2025-and-looking-ahead-to-2026/01-datasource-decoupling.svg"
-    caption="OpenCost 的数据源与消费端解耦：Promless 把 Prometheus 从「架构前提」降为可选实现，MCP server 与 Export 框架则新增了两条成本数据的消费路径。" >}}
+![OpenCost 的数据源与消费端解耦：Promless 把 Prometheus 从「架构前提」降为可选实现，MCP server 与 Export 框架则新增了两条成本数据的消费路径。](/images/posts/cncf/1384-opencost-reflecting-on-2025-and-looking-ahead-to-2026/01-datasource-decoupling.svg)
 
 > 💡 **译注**：为什么「Promless」是一件值得单独拎出来的事？OpenCost 的成本计算本质上是对 Prometheus 里已有的资源用量指标做二次归集，所以长期以来它必须挨着一个 Prometheus 跑。对已经建了完整监控栈的团队这无所谓，但对「只想看成本、不想为此再养一套 TSDB」的用户，这份依赖就是实打实的门槛——多一套存储、多一份内存、多一条需要维护的抓取链路。把数据源抽象成可替换的 Collector Datasource，等于把「成本可观测」从「监控栈的附属功能」变成可以独立部署的能力，这也是为什么它被放在亮点第一条。
 

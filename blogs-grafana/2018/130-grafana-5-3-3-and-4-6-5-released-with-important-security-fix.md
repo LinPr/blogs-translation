@@ -26,17 +26,17 @@
 
 5.3.3 只包含安全修复：
 
-- [下载 Grafana 5.3.3](/grafana/download/5.3.3?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 5.3.3](https://grafana.com/grafana/download/5.3.3?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 - [Release notes](https://community.grafana.com/t/release-notes-v5-3-x/10244?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 
 4.x 的最新稳定版：
 
-- [下载 Grafana 4.6.5](/grafana/download/4.6.5?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 4.6.5](https://grafana.com/grafana/download/4.6.5?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 - [Release notes](https://community.grafana.com/t/release-notes-v4-6-x/3179?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 
 5.x 的最新稳定版：
 
-- [下载 Grafana 5.3.4](/grafana/download/5.3.4?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
+- [下载 Grafana 5.3.4](https://grafana.com/grafana/download/5.3.4?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 - [Release notes](https://community.grafana.com/t/release-notes-v5-3-x/10244?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)
 
 ### 文件窃取漏洞（CVE-2018-19039）
@@ -45,7 +45,7 @@
 
 下图示意这条越权读取路径的走向：
 
-{{< figure src="/images/posts/grafana/130-grafana-5-3-3-and-4-6-5-released-with-important-security-fix/01-flow.svg" caption="问题不在于 Grafana 能读文件，而在于 Editor 权限的用户能通过 text 面板把「Grafana 进程能读什么」变成「我能读到什么」——应用权限与主机文件系统权限在这里重合了。" >}}
+![问题不在于 Grafana 能读文件，而在于 Editor 权限的用户能通过 text 面板把「Grafana 进程能读什么」变成「我能读到什么」——应用权限与主机文件系统权限在这里重合了。](/images/posts/grafana/130-grafana-5-3-3-and-4-6-5-released-with-important-security-fix/01-flow.svg)
 
 #### 受影响版本
 
@@ -55,7 +55,7 @@ Grafana 4.1.0 到 5.3.2 的版本都受此漏洞影响。
 
 所有处于 4.1.0 到 5.3.2 之间、且存在「不应访问 Grafana 所在文件系统」的用户的安装，都必须尽快升级。如果你无法升级，应把所有用户设为 viewer，并删除所有包含 text 面板的 dashboard。
 
-所有 [Grafana Cloud](/cloud?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 实例都已更新到 5.3.3。Grafana Enterprise 客户已在此次披露之前拿到了修复后的二进制。
+所有 [Grafana Cloud](https://grafana.com/cloud?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 实例都已更新到 5.3.3。Grafana Enterprise 客户已在此次披露之前拿到了修复后的二进制。
 
 **CVE 编号**：CVE-2018-19039
 
@@ -69,15 +69,15 @@ Grafana 4.1.0 到 5.3.2 的版本都受此漏洞影响。
 
 ### 报送安全问题
 
-如果你认为自己发现了一个安全漏洞，请前往我们的[报送安全问题页面](/legal/report-a-security-issue/?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)，了解如何发送安全报告。
+如果你认为自己发现了一个安全漏洞，请前往我们的[报送安全问题页面](https://grafana.com/legal/report-a-security-issue/?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)，了解如何发送安全报告。
 
 ### 安全公告
 
-我们在社区站点上维护了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 的分类，之后任何包含安全修复的补丁都会在此发布摘要、修复方案与缓解细节。如果你有 [grafana.com](/?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 账号，可以在社区站点登录并订阅该分类的邮件更新，也可以通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
+我们在社区站点上维护了一个名为 [Security Announcements](https://community.grafana.com/c/security-announcements?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 的分类，之后任何包含安全修复的补丁都会在此发布摘要、修复方案与缓解细节。如果你有 [grafana.com](https://grafana.com/?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 账号，可以在社区站点登录并订阅该分类的邮件更新，也可以通过 [RSS feed](https://community.grafana.com/c/security-announcements.rss?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 跟踪更新。
 
 ### 结论
 
-如果你运行的 Grafana 版本在 4.1.0 到 5.3.2 之间，且存在不应访问 Grafana 所在文件系统的用户，请尽快升级到 Grafana [5.3.3](/grafana/download/5.3.3?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 或 [4.6.5](/grafana/download/4.6.5?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)。
+如果你运行的 Grafana 版本在 4.1.0 到 5.3.2 之间，且存在不应访问 Grafana 所在文件系统的用户，请尽快升级到 Grafana [5.3.3](https://grafana.com/grafana/download/5.3.3?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text) 或 [4.6.5](https://grafana.com/grafana/download/4.6.5?pg=grafana-5-3-3-and-4-6-5-released-with-important-security-fix&plcmt=in-text)。
 
 我们要感谢 NCC Group 的 Daniele Costa 报送此问题。
 

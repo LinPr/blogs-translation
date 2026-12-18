@@ -94,7 +94,7 @@ Day 2 上午的 track 会排满这些主题：
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_79&pg=timeshiftgrafanabuzz-1w-issue-79&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_79&pg=timeshiftgrafanabuzz-1w-issue-79&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_79&pg=timeshiftgrafanabuzz-1w-issue-79&plcmt=in-text)。
 
 ## 总结
 

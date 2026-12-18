@@ -77,7 +77,7 @@ spec:
     semver: ">=7.0.0"
 ```
 
-{{< figure src="/images/posts/cncf/820-announcing-flux-2-3-ga/01-chartref.svg" caption="HelmRelease v2 通过 chartRef 指向 OCIRepository，由它从 OCI 仓库拉取单个 chart artifact，helm-controller 再渲染并交付到集群；版本可以由 tag、semver 或 digest 锁定。" >}}
+![HelmRelease v2 通过 chartRef 指向 OCIRepository，由它从 OCI 仓库拉取单个 chart artifact，helm-controller 再渲染并交付到集群；版本可以由 tag、semver 或 digest 锁定。](/images/posts/cncf/820-announcing-flux-2-3-ga/01-chartref.svg)
 
 ### 改进 Helm release 的可观测性
 

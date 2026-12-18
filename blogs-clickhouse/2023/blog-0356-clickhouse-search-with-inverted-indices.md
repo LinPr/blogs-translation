@@ -178,7 +178,7 @@ Roaring bitmaps 存储的是排好序的 32 位整数列表，即最大值约为
 
 这正是字典文件的用途。它以最小化 FST 的形式保存每个段的字典（以及字典大小）。索引查找时，ClickHouse 会用字典和元数据文件里的倒排表偏移量跳到正确的 FST 和该段倒排表的起点，然后用字典文件里的 FST 算出从该段倒排表起点到实际那张倒排表的偏移量，最后把它解压。由于这种架构，倒排索引从不会被完整读入内存；每次只读取元数据文件、字典文件和倒排表文件的一小部分。
 
-{{< figure src="/images/posts/clickhouse/blog-0356-clickhouse-search-with-inverted-indices/01-flow.svg" caption="一次倒排索引查找的四步：SQL 里的词元先经最简化 FST 换成偏移量，再用偏移量定位到 roaring bitmap 压缩的倒排表解出行号，最后折成 granule 掩码，只读少数 granule。" >}}
+![一次倒排索引查找的四步：SQL 里的词元先经最简化 FST 换成偏移量，再用偏移量定位到 roaring bitmap 压缩的倒排表解出行号，最后折成 granule 掩码，只读少数 granule。](/images/posts/clickhouse/blog-0356-clickhouse-search-with-inverted-indices/01-flow.svg)
 
 ## 一个真实世界的例子
 

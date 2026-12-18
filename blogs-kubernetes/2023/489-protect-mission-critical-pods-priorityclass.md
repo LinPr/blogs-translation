@@ -26,15 +26,15 @@ Pod 优先级与抢占通过决定调度和驱逐的顺序，确保在资源紧�
 
 Kubernetes 已被广泛采用，许多组织把它当作事实上的编排引擎，用来运行那些需要频繁创建和删除的工作负载。
 
-因此，合理地调度 Pod 是确保应用 Pod 在 Kubernetes 集群中正常启动并运行的关键。本文深入探讨围绕资源管理的若干用例，借助 [PriorityClass](/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) 对象保护关键业务或高优先级 Pod 不被驱逐，确保应用 Pod 处于运行状态并能对外提供服务。
+因此，合理地调度 Pod 是确保应用 Pod 在 Kubernetes 集群中正常启动并运行的关键。本文深入探讨围绕资源管理的若干用例，借助 [PriorityClass](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) 对象保护关键业务或高优先级 Pod 不被驱逐，确保应用 Pod 处于运行状态并能对外提供服务。
 
 ## Kubernetes 中的资源管理
 
-控制平面由多个组件构成，其中调度器（通常是内置的 [kube-scheduler](/docs/concepts/scheduling-eviction/kube-scheduler/)）负责为 Pod 分配节点。
+控制平面由多个组件构成，其中调度器（通常是内置的 [kube-scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)）负责为 Pod 分配节点。
 
 每当创建一个 Pod，它都会进入 "pending" 状态，之后调度器判断哪个节点最适合放置这个新 Pod。
 
-在后台，调度器运行在一个无限循环中，寻找没有设置 `nodeName` 且[已具备调度条件](/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)的 Pod。对每一个需要调度的 Pod，调度器都会尝试决定它应该运行在哪个节点上。
+在后台，调度器运行在一个无限循环中，寻找没有设置 `nodeName` 且[已具备调度条件](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/)的 Pod。对每一个需要调度的 Pod，调度器都会尝试决定它应该运行在哪个节点上。
 
 如果调度器找不到任何合适的节点，Pod 就会一直停留在 pending 状态，这显然不理想。
 
@@ -44,8 +44,7 @@ Kubernetes 已被广泛采用，许多组织把它当作事实上的编排引擎
 
 下面的图（第 1 步到第 4 步）展示了这个请求流程：
 
-{{< figure src="/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/01-scheduling-flow.svg"
-    caption="Pod 创建后进入 Pending，调度器先在队列中取出待调度 Pod，再过滤出可用节点、打分排序，最后绑定到得分最高的节点。" >}}
+![Pod 创建后进入 Pending，调度器先在队列中取出待调度 Pod，再过滤出可用节点、打分排序，最后绑定到得分最高的节点。](/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/01-scheduling-flow.svg)
 
 ## 典型用例
 
@@ -80,14 +79,13 @@ system-node-critical      2000001000   false            82m
 
 下图借助一个例子展示了它到底如何工作，具体细节会在后面的章节展开。
 
-{{< figure src="/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/02-preemption.svg"
-    caption="prod Pod 找不到可容纳它的节点时，调度器不是干等，而是选中某个低优先级 Pod 作为牺牲者，驱逐后把位置让给高优先级 Pod。" >}}
+![prod Pod 找不到可容纳它的节点时，调度器不是干等，而是选中某个低优先级 Pod 作为牺牲者，驱逐后把位置让给高优先级 Pod。](/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/02-preemption.svg)
 
 > 💡 **译注**：为什么 `system-node-critical` 要比 `system-cluster-critical` 高一级？因为集群级组件（CoreDNS、kube-proxy）本身也是以 Pod 形式跑在节点上的，一旦节点级的关键需求（网络、存储、kubelet 自身）拿不到资源，这些集群级 Pod 即使被调度成功也运行不起来。所以优先级链必须从「节点能正常工作」开始往上叠，否则保护就是悬空的——这也是文档里那句话的意思：节点级需求没满足，集群关键 Pod 也无从工作。
 
 ### Pod 优先级与抢占
 
-[Pod 抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/#preemption) 是 Kubernetes 的一项特性，允许集群基于优先级抢占 Pod（为了新的 Pod 而移除已有的 Pod）。[Pod 优先级](/docs/concepts/scheduling-eviction/pod-priority-preemption/#pod-priority)表示一个 Pod 在调度时相对其他 Pod 的重要程度。如果资源不足以运行当前所有 Pod，调度器会尝试驱逐低优先级的 Pod，而不是高优先级的 Pod。
+[Pod 抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#preemption) 是 Kubernetes 的一项特性，允许集群基于优先级抢占 Pod（为了新的 Pod 而移除已有的 Pod）。[Pod 优先级](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#pod-priority)表示一个 Pod 在调度时相对其他 Pod 的重要程度。如果资源不足以运行当前所有 Pod，调度器会尝试驱逐低优先级的 Pod，而不是高优先级的 Pod。
 
 此外，当一个健康的集群发生节点故障时，通常会抢占低优先级 Pod，为高优先级 Pod 在可用节点上腾出空间。即使集群能自动拉起新节点，这个过程也会发生——因为 Pod 的创建通常远快于新节点的启动。
 
@@ -302,14 +300,13 @@ Normal    Started            pod/prod-nginx    Started container prod-nginx
 
 三个环境的优先级差异最终落在一条数值阶梯上：
 
-{{< figure src="/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/03-priority-ladder.svg"
-    caption="系统级 PriorityClass 占据 20 亿量级，留给业务的空间在百万到亿级之间；示例里 prod 4000000 > preprod 2000000 > dev 1000000，未设置则为 0。" >}}
+![系统级 PriorityClass 占据 20 亿量级，留给业务的空间在百万到亿级之间；示例里 prod 4000000 > preprod 2000000 > dev 1000000，未设置则为 0。](/images/posts/kubernetes/489-protect-mission-critical-pods-priorityclass/03-priority-ladder.svg)
 
 ## 强制执行
 
 当你配置好 PriorityClass，它们就按你定义的样子存在。然而，对你的集群做改动的人（以及工具）可以自由设置任何 PriorityClass，或者干脆不设。不过，你可以借助 Kubernetes 的其他特性来确保你期望的优先级真的被应用。
 
-作为一个 Alpha 特性，你可以定义 [ValidatingAdmissionPolicy](/blog/2022/12/20/validating-admission-policies-alpha/) 和 ValidatingAdmissionPolicyBinding，例如让进入 `prod` 命名空间的 Pod 必须使用 `prod-pc` 这个 PriorityClass。再用另一个 ValidatingAdmissionPolicyBinding 确保 `preprod` 命名空间使用 `preprod-pc`，以此类推。在*任何*集群里，你都可以通过 validating admission webhook，使用 [Kyverno](https://kyverno.io/) 或 [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/) 之类的外部项目来实施类似的控制。
+作为一个 Alpha 特性，你可以定义 [ValidatingAdmissionPolicy](https://kubernetes.io/blog/2022/12/20/validating-admission-policies-alpha/) 和 ValidatingAdmissionPolicyBinding，例如让进入 `prod` 命名空间的 Pod 必须使用 `prod-pc` 这个 PriorityClass。再用另一个 ValidatingAdmissionPolicyBinding 确保 `preprod` 命名空间使用 `preprod-pc`，以此类推。在*任何*集群里，你都可以通过 validating admission webhook，使用 [Kyverno](https://kyverno.io/) 或 [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/) 之类的外部项目来实施类似的控制。
 
 无论用哪种方式，Kubernetes 都给了你选项，确保 PriorityClass 按你的意图被使用；或者退一步，在用户选了不合适的选项时给出[警告](https://open-policy-agent.github.io/gatekeeper/website/docs/violations/#warn-enforcement-action)。
 
@@ -317,7 +314,7 @@ Normal    Started            pod/prod-nginx    Started container prod-nginx
 
 上面的示例及其事件展示了 Kubernetes 这项特性带来了什么，以及若干可以使用它的场景。再强调一次，它有助于确保关键业务 Pod 处于运行状态、能够对外提供服务，并在资源紧张时决定集群的行为。
 
-它赋予你一定的能力，去决定 Pod 的调度顺序与[抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/#preemption)顺序。因此，你需要合理地定义 PriorityClass。例如，如果你用集群自动伸缩器按需添加节点，请确保它以 `system-cluster-critical` 这个 PriorityClass 运行。你不会想陷入这样的境地：自动伸缩器已经被抢占，再也没有新节点上线。
+它赋予你一定的能力，去决定 Pod 的调度顺序与[抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#preemption)顺序。因此，你需要合理地定义 PriorityClass。例如，如果你用集群自动伸缩器按需添加节点，请确保它以 `system-cluster-critical` 这个 PriorityClass 运行。你不会想陷入这样的境地：自动伸缩器已经被抢占，再也没有新节点上线。
 
 如果你有任何疑问或反馈，欢迎通过 [LinkedIn](http://www.linkedin.com/in/sunnybhambhani) 联系我。
 

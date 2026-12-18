@@ -22,13 +22,13 @@ PersistentVolume 的回收策略本该在 PV 生命周期结束时兑现，但�
 
 ---
 
-[PersistentVolume](/docs/concepts/storage/persistent-volumes/)（简称 PV）与[回收策略（Reclaim Policy）](/docs/concepts/storage/persistent-volumes/#reclaim-policy)相关联。回收策略用来决定：当绑定到某个 PV 的 PVC 被删除时，存储后端需要执行哪些动作。当回收策略为 `Delete` 时，预期是存储后端释放为该 PV 分配的存储资源。本质上，回收策略必须在 PV 删除时被兑现。
+[PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)（简称 PV）与[回收策略（Reclaim Policy）](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaim-policy)相关联。回收策略用来决定：当绑定到某个 PV 的 PVC 被删除时，存储后端需要执行哪些动作。当回收策略为 `Delete` 时，预期是存储后端释放为该 PV 分配的存储资源。本质上，回收策略必须在 PV 删除时被兑现。
 
 在最近发布的 Kubernetes v1.31 中，一个 beta 特性让你可以配置集群按这种方式行为，真正兑现所配置的回收策略。
 
 ## 在之前的 Kubernetes 版本中回收是如何工作的？
 
-[PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新建的 PV 或某个匹配的 PV 被找到，这个 PV 与 PVC 就被视为已[绑定](/docs/concepts/storage/persistent-volumes/#Binding)。PV 本身由存储后端分配的卷来支撑。
+[PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Introduction)（简称 PVC）是用户对存储的请求。如果新建的 PV 或某个匹配的 PV 被找到，这个 PV 与 PVC 就被视为已[绑定](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#Binding)。PV 本身由存储后端分配的卷来支撑。
 
 通常，如果要删除卷，预期做法是删除已绑定的 PV-PVC 对中的 PVC。然而，先删 PV 再删 PVC 并没有任何限制。
 
@@ -103,8 +103,7 @@ PV 虽然被删了，底层存储资源却没有被删除，需要人工清理�
 
 下图对比两种删除顺序的差别：
 
-{{< figure src="/images/posts/kubernetes/596-kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/01-delete-order.svg"
-    caption="同一对 Bound 的 PV/PVC：先删 PVC 时回收流程能正常走完，后端存储被真正删除；先删 PV 时 PV 对象最终消失，但 DeleteVolume 从未被调用，存储卷残留。" >}}
+![同一对 Bound 的 PV/PVC：先删 PVC 时回收流程能正常走完，后端存储被真正删除；先删 PV 时 PV 对象最终消失，但 DeleteVolume 从未被调用，存储卷残留。](/images/posts/kubernetes/596-kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/01-delete-order.svg)
 
 ## Kubernetes v1.31 中的 PV 回收策略
 
@@ -116,7 +115,7 @@ PV 虽然被删了，底层存储资源却没有被删除，需要人工清理�
 
 #### 它是怎么工作的？
 
-对于 CSI 卷，新行为通过在新建和既有 PV 上添加一个 [finalizer](/docs/concepts/overview/working-with-objects/finalizers/) `external-provisioner.volume.kubernetes.io/finalizer` 来实现。只有后端存储被删除之后，这个 finalizer 才会被移除。
+对于 CSI 卷，新行为通过在新建和既有 PV 上添加一个 [finalizer](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/) `external-provisioner.volume.kubernetes.io/finalizer` 来实现。只有后端存储被删除之后，这个 finalizer 才会被移除。
 
 下面是一个带该 finalizer 的 PV 示例，注意 finalizers 列表里新增的那一项：
 
@@ -163,14 +162,13 @@ status:
   phase: Bound
 ```
 
-这个 [finalizer](/docs/concepts/overview/working-with-objects/finalizers/) 阻止该 PersistentVolume 从集群中被移除。如前所述，只有成功从存储后端删除之后，finalizer 才会从 PV 对象上被移除。想进一步了解 finalizer，请参考 [Using Finalizers to Control Deletion](/blog/2021/05/14/using-finalizers-to-control-deletion/)。
+这个 [finalizer](https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/) 阻止该 PersistentVolume 从集群中被移除。如前所述，只有成功从存储后端删除之后，finalizer 才会从 PV 对象上被移除。想进一步了解 finalizer，请参考 [Using Finalizers to Control Deletion](https://kubernetes.io/blog/2021/05/14/using-finalizers-to-control-deletion/)。
 
 > 💡 **译注**：finalizer 的价值在于把「删除」从一次性动作变成可暂停的状态机。PV 一旦带上这个 finalizer，`kubectl delete pv` 只会给它打上 `deletionTimestamp`，真正的移除被推迟到控制器确认后端已清理——这正好绕开了「对象先消失、回收逻辑再也没机会跑」的时序漏洞，也让删除操作变得可重试、可观察。
 
 下图是 1.31 之后 PV 删除的推进顺序，两个 finalizer 各守一道关：
 
-{{< figure src="/images/posts/kubernetes/596-kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/02-finalizer-sequence.svg"
-    caption="删除不再一步到位：pv-protection 挡住仍有 PVC 绑定的 PV，external-provisioner 的 finalizer 则在 DeleteVolume 成功后才会被摘除，PV 对象因此一定晚于后端存储消失。" >}}
+![删除不再一步到位：pv-protection 挡住仍有 PVC 绑定的 PV，external-provisioner 的 finalizer 则在 DeleteVolume 成功后才会被摘除，PV 对象因此一定晚于后端存储消失。](/images/posts/kubernetes/596-kubernetes-1-31-prevent-persistentvolume-leaks-when-deleting-out-of-order/02-finalizer-sequence.svg)
 
 同样地，对于动态供应的 in-tree 插件卷，会添加 finalizer `kubernetes.io/pv-controller`。
 

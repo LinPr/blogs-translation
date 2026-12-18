@@ -76,7 +76,7 @@ shared_buffers = <measured fit>kB
 
 这个额外开销是量出来的而不是假设出来的，因为它会随版本和设置变化；而且在较大的尺寸上测量，误差落在预留量的下方几页处，是偏安全的方向。预留池和其余内存随后分开记账：huge pages 不计入内核的 commit limit，所以内存 overcommit 是针对剩下的 75% RAM 来调的。
 
-{{< figure src="/images/posts/clickhouse/blog-0552-huge-pages-clickhouse-managed-postgres/01-flow.svg" caption="让 huge pages 在托管环境稳定生效的三个动作：启动前预留并对账、用 'on' 把降级变成启动失败、再用二进制自报的段大小把 shared_buffers 对齐到页池。" >}}
+![让 huge pages 在托管环境稳定生效的三个动作：启动前预留并对账、用 'on' 把降级变成启动失败、再用二进制自报的段大小把 shared_buffers 对齐到页池。](/images/posts/clickhouse/blog-0552-huge-pages-clickhouse-managed-postgres/01-flow.svg)
 
 ## 在真实硬件上看效果 {#seeing_it_on_real_hardware}
 

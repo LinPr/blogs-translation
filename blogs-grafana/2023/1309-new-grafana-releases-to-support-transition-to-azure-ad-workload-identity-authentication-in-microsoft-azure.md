@@ -23,13 +23,13 @@
 
 为帮助完成这一迁移，Grafana Labs 与 Microsoft 合作开发并发布了支持 WI 认证（替代 Pod Identity 认证）的 Grafana 更新。希望使用 WI 认证的用户应升级到 Grafana 10.1、10.0 或 9.5 的最新版本。
 
-- [下载 Grafana 10.1.4](/grafana/download/10.1.4?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
-- [下载 Grafana 10.0.8](/grafana/download/10.0.8?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
-- [下载 Grafana 9.5.12](/grafana/download/9.5.12?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
+- [下载 Grafana 10.1.4](https://grafana.com/grafana/download/10.1.4?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
+- [下载 Grafana 10.0.8](https://grafana.com/grafana/download/10.0.8?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
+- [下载 Grafana 9.5.12](https://grafana.com/grafana/download/9.5.12?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text)
 
 使用 AAD Pod Identity 对 Azure 资源做认证的 Grafana 用户，应迁移到 WI 认证，以免在使用以 AAD 认证配置的数据源（Azure Monitor 与 Prometheus）时遇到潜在故障或问题。
 
-WI 认证配置说明见 [Grafana 文档](/docs/grafana/next/datasources/azure-monitor/?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text#configure-workload-identity)。
+WI 认证配置说明见 [Grafana 文档](https://grafana.com/docs/grafana/next/datasources/azure-monitor/?pg=new-grafana-releases-to-support-transition-to-azure-ad-workload-identity-authentication-in-microsoft-azure&plcmt=in-text#configure-workload-identity)。
 
 下图示意两种认证方式凭据来源的差异：
 

@@ -23,7 +23,7 @@
 
 VictoriaMetrics 能处理每秒 1 亿个 sample 的摄入速率、支撑 10 亿条 active time series，这本身就是新闻；但用于生成这种负载的基准测试工具通常被忽视。本文解释在扩展 [prometheus-benchmark 工具](https://github.com/VictoriaMetrics/prometheus-benchmark)以生成如此负载时遇到的挑战。
 
-[prometheus-benchmark 工具](https://github.com/VictoriaMetrics/prometheus-benchmark)已经在 [Benchmarking Prometheus-compatible time series databases](/blog/remote-write-benchmark/) 与 [Grafana Mimir and VictoriaMetrics: performance tests](/blog/mimir-benchmark/) 两篇博客中提到过。
+[prometheus-benchmark 工具](https://github.com/VictoriaMetrics/prometheus-benchmark)已经在 [Benchmarking Prometheus-compatible time series databases](https://victoriametrics.com/blog/remote-write-benchmark/) 与 [Grafana Mimir and VictoriaMetrics: performance tests](https://victoriametrics.com/blog/mimir-benchmark/) 两篇博客中提到过。
 
 ---
 
@@ -37,7 +37,7 @@ VictoriaMetrics 能处理每秒 1 亿个 sample 的摄入速率、支撑 10 亿�
 
 电表不会显示随机值：每种表计都有自己固有的取值分布特性（也就是「数据形状」）。例如温度读数通常彼此相关、在一天内呈正弦形状，而电压读数则更「混乱」：
 
-[](/blog/benchmark-100m/voltage.webp)[](/blog/benchmark-100m/temperature.webp)
+[](https://victoriametrics.com/blog/benchmark-100m/voltage.webp)[](https://victoriametrics.com/blog/benchmark-100m/temperature.webp)
 
 [电压](https://webhome.phy.duke.edu/~qelectron/proj/BooleanChaos/results.php)与[温度](https://stats.stackexchange.com/questions/490753/time-series-analysis-of-daily-temperature-data-in-r)时间序列的图片取自公开资源作为示例。
 
@@ -96,15 +96,15 @@ TSBS 的工作方式假设用户依次完成以下动作：
 
 这些组件合起来构成一个工具，可以按需长时间摄入类生产数据。它可以通过配置唯一 time series 的数量（即 cardinality）从每秒几千个 sample 轻松扩展到每秒 1 亿个 sample。指标来源 node-exporter 可以轻易替换为任何其他 exporter 或应用，以提供不同的指标集合。读负载同理，只需改动告警规则列表与其执行间隔。
 
-[](/blog/remote-write-benchmark/benchmark-architecture.webp)Prometheus remote write 基准测试架构图。
+[](https://victoriametrics.com/blog/remote-write-benchmark/benchmark-architecture.webp)Prometheus remote write 基准测试架构图。
 
-更多细节见[这里](/blog/remote-write-benchmark/)。
+更多细节见[这里](https://victoriametrics.com/blog/remote-write-benchmark/)。
 
 ## 1 亿样本的基准测试
 
 那么 1 亿样本的基准测试是怎么跑的？为了给 10 亿条 active time series 生成 1 亿 samples/s，我们的基准测试套件[使用了 16 个副本](https://github.com/VictoriaMetrics/prometheus-benchmark/blob/bm-100/bench-overrides.yaml)，每个副本 8 vCPU、25GB 内存。
 
-[](/blog/benchmark-100m/dash-overview.webp)基准测试期间 VictoriaMetrics vmagent 官方 Grafana 仪表盘的截图。
+[](https://victoriametrics.com/blog/benchmark-100m/dash-overview.webp)基准测试期间 VictoriaMetrics vmagent 官方 Grafana 仪表盘的截图。
 
 对 vmagent 来说，最耗 CPU 的工作是解析抓取到的数据。每次 scrape 还会给 Nginx 与 node-exporter 进程带来额外压力。因此为了节省一些资源，我们决定利用 [VictoriaMetrics API 增强](https://docs.victoriametrics.com/victoriametrics/#prometheus-querying-api-enhancements)。在 remote write URL 中加上 `extra_label` 参数，会指示 VictoriaMetrics 给通过该 URL 接收到的所有数据加上一个额外 label。这使得引入基准测试配置项 `writeURLReplicas: N` 成为可能——它让 vmagent 把抓取到的数据扇出 `N` 份，每份 URL 中带一个唯一的 `url_replica` label。这就是为什么 vmagent 只从 node-exporter 实例抓取 3.13M samples/s，却向 remote storage 写入 `3.13 * 32 replicas = 101M samples/s` 的原因。
 
@@ -112,7 +112,7 @@ TSBS 的工作方式假设用户依次完成以下动作：
 
 总的来说，基准测试能够维持一条稳定的 **2 GB/s** 数据流到配置的 remote storage：
 
-[](/blog/benchmark-100m/dash-network.webp)基准测试期间 VictoriaMetrics vmagent 官方 Grafana 仪表盘的截图。网络。
+[](https://victoriametrics.com/blog/benchmark-100m/dash-network.webp)基准测试期间 VictoriaMetrics vmagent 官方 Grafana 仪表盘的截图。网络。
 
 你可以在[这里](https://snapshots.raintank.io/dashboard/snapshot/oi1DG6s358j62LB6iVRx3RJSqVhGhoJc)找到某一轮测试期间 vmagent 仪表盘的快照。
 
@@ -157,9 +157,9 @@ TSBS 的工作方式假设用户依次完成以下动作：
 
 查看其他相关博客文章：
 
-- [Benchmarking Prometheus-compatible time series databases](/blog/remote-write-benchmark/)
-- [Grafana Mimir and VictoriaMetrics: performance tests](/blog/mimir-benchmark/)
-- [VictoriaMetrics Monitoring](/blog/victoriametrics-monitoring/)
+- [Benchmarking Prometheus-compatible time series databases](https://victoriametrics.com/blog/remote-write-benchmark/)
+- [Grafana Mimir and VictoriaMetrics: performance tests](https://victoriametrics.com/blog/mimir-benchmark/)
+- [VictoriaMetrics Monitoring](https://victoriametrics.com/blog/victoriametrics-monitoring/)
 
 ---
 

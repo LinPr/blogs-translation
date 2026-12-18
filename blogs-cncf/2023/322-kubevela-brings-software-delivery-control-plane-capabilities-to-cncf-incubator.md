@@ -49,8 +49,7 @@ KubeVela 目前已在多家企业投入生产使用，覆盖所有主流公有�
 
 这些组件在一条调用链上各占一层：入口只是两种操作方式，真正的交付逻辑由控制平面与 workflow 引擎承担，多云与云资源的能力则通过网关和 Terraform Controller 接入。
 
-{{< figure src="/images/posts/cncf/322-kubevela-brings-software-delivery-control-plane-capabilities-to-cncf-incubator/01-architecture.svg"
-    caption="KubeVela 的分层结构：VelaUX 与 CLI 是同一套 application API 的两个入口，Vela Core 负责 OAM 应用的渲染与编排，Vela Workflow 执行 CUE 步骤，Cluster Gateway 与 Terraform Controller 把多集群和云资源纳入同一条交付链路。" >}}
+![KubeVela 的分层结构：VelaUX 与 CLI 是同一套 application API 的两个入口，Vela Core 负责 OAM 应用的渲染与编排，Vela Workflow 执行 CUE 步骤，Cluster Gateway 与 Terraform Controller 把多集群和云资源纳入同一条交付链路。](/images/posts/cncf/322-kubevela-brings-software-delivery-control-plane-capabilities-to-cncf-incubator/01-architecture.svg)
 
 **显著里程碑：**
 

@@ -52,8 +52,7 @@
 - 如果流量被投递到节点、再由 DNAT 转到 Pod，目的地址会被设为节点的 IP 与 node port；
 - 如果流量被直接投递到 Pod，目的地址会被设为 Pod 的 IP 与端口。
 
-{{< figure src="/images/posts/kubernetes/559-kubernetes-1-29-feature-loadbalancer-ip-mode-alpha/01-vip-vs-proxy.svg"
-    caption="两种 ipMode 的区别：VIP 模式下负载均衡器地址只是节点上的一个可被绕过的入口，kube-proxy 负责截获并直送后端；Proxy 模式下 kube-proxy 完全放手，流量经过真正的负载均衡器再落到节点或 Pod。" >}}
+![两种 ipMode 的区别：VIP 模式下负载均衡器地址只是节点上的一个可被绕过的入口，kube-proxy 负责截获并直送后端；Proxy 模式下 kube-proxy 完全放手，流量经过真正的负载均衡器再落到节点或 Pod。](/images/posts/kubernetes/559-kubernetes-1-29-feature-loadbalancer-ip-mode-alpha/01-vip-vs-proxy.svg)
 
 ## 用法
 
@@ -67,7 +66,7 @@
 
 ## 更多信息
 
-- 阅读[指定负载均衡器状态的 IPMode](/docs/concepts/services-networking/service/#load-balancer-ip-mode)。
+- 阅读[指定负载均衡器状态的 IPMode](https://kubernetes.io/docs/concepts/services-networking/service/#load-balancer-ip-mode)。
 - 阅读 [KEP-1860](https://kep.k8s.io/1860) —— [Make Kubernetes aware of the LoadBalancer behaviour](https://github.com/kubernetes/enhancements/tree/b103a6b0992439f996be4314caf3bf7b75652366/keps/sig-network/1860-kube-proxy-IP-node-binding#kep-1860-make-kubernetes-aware-of-the-loadbalancer-behaviour)（原文如此）。
 
 ## 参与贡献

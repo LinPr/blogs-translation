@@ -32,7 +32,7 @@ ClickHouse, Inc. 联合创始人兼 CEO Aaron Katz 表示：「各种规模的�
 
 微软 Azure 核心产品与设计部门副总裁 Erin Chapple 表示：「随着 ClickHouse Cloud 在 Microsoft Azure 上正式 GA，企业与数字原生公司都能在最开放、最灵活的云平台之一上享用其广泛的用例。共同的客户与合作伙伴现在可以借助实时分析和商业智能方案，以新的方式从数据中获得有价值的洞察。」
 
-ClickHouse Cloud on Azure 的 public beta 于 2024 年 5 月在 [Microsoft Build](https://build.microsoft.com/en-US/sessions/ce3158d0-654b-4848-90d1-ac2ac7dc0e0d?source=sessions) 上[宣布](/blog/clickhouse-cloud-is-now-on-azure-in-public-beta)，目前在希望基于 Azure 构建实时分析应用的组织中获得了强劲的采用。
+ClickHouse Cloud on Azure 的 public beta 于 2024 年 5 月在 [Microsoft Build](https://build.microsoft.com/en-US/sessions/ce3158d0-654b-4848-90d1-ac2ac7dc0e0d?source=sessions) 上[宣布](https://clickhouse.com/blog/clickhouse-cloud-is-now-on-azure-in-public-beta)，目前在希望基于 Azure 构建实时分析应用的组织中获得了强劲的采用。
 
 Astronomer 首席技术官 Julian LaNeve 表示：「我们为 ClickHouse Cloud 登陆 Microsoft Azure 感到兴奋。我们的数据平台要处理海量实时事件，ClickHouse 在提供闪电般的分析能力上起到了关键作用。有了 Azure 上的 ClickHouse Cloud，我们可以无压力地部署和扩展在 Azure 可靠、安全、可伸缩的基础设施之上。」
 

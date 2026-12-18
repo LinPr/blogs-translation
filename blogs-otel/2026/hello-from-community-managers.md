@@ -20,7 +20,7 @@
 
 ---
 
-![展示 OTel 社区管理员的封面图片](cover.webp)
+![展示 OTel 社区管理员的封面图片](https://opentelemetry.io/blog/2026/hello-from-community-managers/cover.webp)
 
 大家好！我们是你们[新上任的社区管理员](../new-community-managers/)。我们已在幕后开始了过渡工作，期待在不久的将来与更多人见面（KubeCon EU，有人来吗？）。能力越大，责任越大，我们希望在拓展项目和社区的过程中听到你的声音。
 
@@ -28,15 +28,15 @@
 
 ## Reese Lee，社区管理员
 
-![Reese 参与巴西柔术腿部纠缠的照片](reese-lee.webp)
+![Reese 参与巴西柔术腿部纠缠的照片](https://opentelemetry.io/blog/2026/hello-from-community-managers/reese-lee.webp)
 
-我还记得 2022 年底 Austin Parker 被宣布为[首位 OTel 社区管理员](/blog/2022/announcing-community-manager/)时，我心想"太酷了！"；那时我已参与项目近一年，于 2021 年 11 月加入 New Relic 的 OpenTelemetry 工程团队。我并不完全了解这个新角色需要做什么，但它的某些方面立刻引起了我的共鸣。
+我还记得 2022 年底 Austin Parker 被宣布为[首位 OTel 社区管理员](https://opentelemetry.io/blog/2022/announcing-community-manager/)时，我心想"太酷了！"；那时我已参与项目近一年，于 2021 年 11 月加入 New Relic 的 OpenTelemetry 工程团队。我并不完全了解这个新角色需要做什么，但它的某些方面立刻引起了我的共鸣。
 
 接下来的几年里，我帮助当时尚处起步阶段的 End-User Working Group 发展为今天的 End-User SIG。我不知怎么克服了害羞（信不信由你，我曾经 _非常_ 害羞！）和对公开演讲的恐惧，在 KubeCon EU 2022（西班牙瓦伦西亚）做了我有生以来第一场关于 Collector 尾部采样的演讲。
 
 > 💡 **译注**：Working Group 与 SIG 在 OTel 治理里不是同一层级：WG 是围绕某个**短期目标或特定人群**的协作组，通常没有自己的代码仓库，成果以文档和反馈的形式回流给 SIG；SIG 才是长期存在、对某个子项目（Collector、各语言 SDK、规范）拥有决策权的常设机构。End-User WG 后来升格为 SIG，意味着终端用户的声音从「被咨询」变成了「有投票权」。
 
-此后，我在各种会议上做了更多关于 OTel 的演讲（其中很多是和 Adriana 一起！），参与了 KubeCon NA 2022（密歇根州底特律）期间首届 OTel Unplugged 和 KubeCon 的 OTel Observatory，撰写博客文章，作为多个活动的程序委员会成员评审 CFP，贡献文档（至今最让我骄傲的仍是[这个维恩图](/docs/concepts/sampling/)，我创作了它并被修改用于采样文档），采访贡献者和终端用户，等等。
+此后，我在各种会议上做了更多关于 OTel 的演讲（其中很多是和 Adriana 一起！），参与了 KubeCon NA 2022（密歇根州底特律）期间首届 OTel Unplugged 和 KubeCon 的 OTel Observatory，撰写博客文章，作为多个活动的程序委员会成员评审 CFP，贡献文档（至今最让我骄傲的仍是[这个维恩图](https://opentelemetry.io/docs/concepts/sampling/)，我创作了它并被修改用于采样文档），采访贡献者和终端用户，等等。
 
 我对被任命为这一角色怀着极大的敬畏和荣幸（以及一丝令人谦卑的不敢置信），我的目标是为这个美好的社区和项目争光。哦，在职业生活之外，我喜欢阅读科幻小说、看恐怖电影和训练巴西柔术。
 
@@ -44,7 +44,7 @@
 
 ## Adriana Villela，社区管理员
 
-![Adriana 与水豚自拍的照片](adriana-villela.webp)
+![Adriana 与水豚自拍的照片](https://opentelemetry.io/blog/2026/hello-from-community-managers/adriana-villela.webp)
 
 如果我要告诉十几岁的自己我现在以什么为生，她一定会大吃一惊。我很早就接触了计算机。BASIC 是我的第一门语言，DOS 是我的第一个操作系统。这一切都要感谢我爸爸，他是一位退休的软件架构师，曾用打孔卡编程（我记得是 FORTRAN），以及 C++、SmallTalk、Java、Go、Kotlin，退休后还学了 Rust。而我作为一个狂热的星际迷航粉丝，梦想设计宇宙飞船，计划成为一名航空航天工程师。然而讽刺的是，在加拿大航天局做了一份写代码的暑期工作后，我决定我的未来在软件。剧透：我拿到的是工业工程学位，与软件无关，但仍提供了不少软件相关课程。
 
@@ -58,7 +58,7 @@
 
 ## Julia Furst Morgado，副社区管理员
 
-![Julia 在沙漠地区 tandem 跳伞的照片](julia-furst-morgado.webp)
+![Julia 在沙漠地区 tandem 跳伞的照片](https://opentelemetry.io/blog/2026/hello-from-community-managers/julia-furst-morgado.webp)
 
 2022 年，我转入科技行业，并立即深度参与开源，为 Kubernetes 文档、OpenTelemetry 文档和 CNCF 词汇表做贡献。我一直热爱尝试新事物、走出舒适区，有时是字面意义上的，比如从飞机上跳下来。随着时间推移，这些工作让我得以在 [KubeCon + CloudNativeCon Chicago](https://www.youtube.com/watch?v=rqtENN7iveQ) 演讲关于成为 CNCF Ambassador 的经历。
 

@@ -146,8 +146,7 @@ Rust 的另一个问题。是 panic。panic 是什么？它是一种终止程序
 
 仓库地址：[github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse)
 
-{{< figure src="/images/posts/clickhouse/blog-0073-alexey-p99-2025-rust-in-clickhouse/01-timeline.svg"
-    caption="ClickHouse 引入 Rust 的迭代路径：从构建系统集成、小型库试水，到引入真正需要的 delta-kernel-rs，最后把 Rust 变成可接受的贡献路径。" >}}
+![ClickHouse 引入 Rust 的迭代路径：从构建系统集成、小型库试水，到引入真正需要的 delta-kernel-rs，最后把 Rust 变成可接受的贡献路径。](/images/posts/clickhouse/blog-0073-alexey-p99-2025-rust-in-clickhouse/01-timeline.svg)
 
 > 💡 **译注**：为什么最终选了 delta-kernel-rs，而不是自己用 C++ 写一个？关键不在于语言偏好，而在于「谁维护这份协议实现」。Delta Lake 的 catalog 与日志协议由 Databricks 主导演进，格式细节和版本兼容性变化频繁；自己用 C++ 重写等于长期跟随一份外部规范做兼容，而复用官方 Rust 库则把这份维护成本交回给了规范的所有者。代价是引入了一个跨语言边界和几百个传递依赖——这笔账只有在「库确实不可替代」时才划算，这也是 Alexey 强调先从小库试水的原因。
 

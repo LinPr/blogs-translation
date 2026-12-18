@@ -22,12 +22,12 @@
 ---
 
 1. VictoriaMetrics Agent（**vmagent**）如何工作（我们在这里）
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：保留、合并、去重……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当指标遇到 **vminsert**：一个数据投递故事](/blog/vminsert-how-it-works/)
-5. [**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：保留、合并、去重……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当指标遇到 **vminsert**：一个数据投递故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 ## 什么是 vmagent？
 
@@ -109,7 +109,7 @@ snappy 与 zstd 解压仅用于 Prometheus remote write 协议中 Protobuf 编�
 
 VictoriaMetrics 的 remote write 协议与 Prometheus 的很相似，但它使用 zstd 压缩，可减少 2 到 4 倍网络流量，代价是 CPU 占用增加约 10%。
 
-这个权衡的更多细节见 [用 VictoriaMetrics remote write 协议节省网络成本 - Aliaksandr Valialkin](/blog/victoriametrics-remote-write/)。
+这个权衡的更多细节见 [用 VictoriaMetrics remote write 协议节省网络成本 - Aliaksandr Valialkin](https://victoriametrics.com/blog/victoriametrics-remote-write/)。
 
 如果 vmagent 是把数据推送到 VictoriaMetrics 存储，默认会用 zstd 压缩。但如果 vmagent 与存储之间存在[不匹配或通信问题](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/5301#issuecomment-1815871992)，它会回退到 snappy。
 
@@ -607,7 +607,7 @@ vmagent 用限速器确保数据不超过每秒一定字节数（`-remoteWrite.r
 
 > 💡 **译注**：这里的两个「队列」概念容易混淆：**fast queue** 是内存队列 + 磁盘队列的合称，是 vmagent 内部的写入缓冲；而 **persistent queue（持久化队列）** 通常指其中的磁盘部分（`-remoteWrite.tmpDataPath`，被 `-remoteWrite.disableOnDiskQueue` 关闭）。另外注意 `-maxIngestionRate`（进 vmagent 的全局速率）与 `-remoteWrite.rateLimit`（出 vmagent 到单个远程存储的速率）是两个不同位置的闸门，压测时不要只调一个。
 
-延伸阅读：[**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
+延伸阅读：[**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
 
 ## 关于我们
 
@@ -615,12 +615,12 @@ vmagent 用限速器确保数据不超过每秒一定字节数（`-remoteWrite.r
 
 如果你发现内容过时或有疑问，欢迎在 [X (@func25)](https://twitter.com/func25) 上私信我。
 
-- [vmagent](/blog/tags/vmagent/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [prometheus](/blog/tags/prometheus/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
 
 ---
 

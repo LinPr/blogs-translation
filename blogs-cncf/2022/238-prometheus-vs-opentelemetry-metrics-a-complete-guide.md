@@ -35,8 +35,7 @@
 
 两套系统也都支持通过 SDK 做代码插桩，但 OpenTelemetry 还额外关注自动插桩（automatic instrumentation），在条件允许时不向应用添加任何代码。
 
-{{< figure src="/images/posts/cncf/238-prometheus-vs-opentelemetry-metrics-a-complete-guide/01-scope-compare.svg"
-    caption="职责边界决定了转换的偏序关系：一边是端到端的观测系统（采集+存储+查询），一边是只做生产与搬运的信号管线，因此 OTel → Prometheus 一定会丢东西，Prometheus → OTel 则不会。" >}}
+![职责边界决定了转换的偏序关系：一边是端到端的观测系统（采集+存储+查询），一边是只做生产与搬运的信号管线，因此 OTel → Prometheus 一定会丢东西，Prometheus → OTel 则不会。](/images/posts/cncf/238-prometheus-vs-opentelemetry-metrics-a-complete-guide/01-scope-compare.svg)
 
 那么，你能创建出来的指标之间重叠在哪里？本质上，OpenTelemetry 可以表示全部 Prometheus 指标类型（counter、gauge、summary 和 histogram）。但 Prometheus 无法表示 OpenTelemetry 的某些配置，包括 delta 表示法（delta representations）和指数直方图（exponential histograms，不过这两项很快就会加入 Prometheus），以及整数值。
 
@@ -370,8 +369,7 @@ up{instance="127.0.0.1:9100",job="node-exporter"} 1
 
 转换成 Prometheus 时请记住，我们目前只有两个选项：一是用 Prometheus Exporter，这意味着你所有数据会作为单次抓取暴露出来，序列量大时扩展性不好。第二个选项是用 Prometheus Remote Write Exporter，我们预期它扩展性更好，但只限于 counter 和 gauge，并且不做 `DELTA` 到 `CUMULATIVE` 的转换（它会丢弃这些指标）。
 
-{{< figure src="/images/posts/cncf/238-prometheus-vs-opentelemetry-metrics-a-complete-guide/02-exporters.svg"
-    caption="同一个 collector 指标流的两条回写通道：拉取路径能保留 summary 和 histogram，推送路径只认 counter 与 gauge，选错 exporter 会静默丢指标。" >}}
+![同一个 collector 指标流的两条回写通道：拉取路径能保留 summary 和 histogram，推送路径只认 counter 与 gauge，选错 exporter 会静默丢指标。](/images/posts/cncf/238-prometheus-vs-opentelemetry-metrics-a-complete-guide/02-exporters.svg)
 
 ## 做决定的时候
 

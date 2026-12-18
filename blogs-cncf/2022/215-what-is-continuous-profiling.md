@@ -61,7 +61,7 @@ Pyroscope 是开源的，这意味着它比云厂商的 profiler 更容易上手
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/cncf/215-what-is-continuous-profiling/01-pipeline.svg" caption="持续剖析的数据链路：任意语言的 profiler 把采样结果推给服务端，由语言无关的存储引擎压缩落盘，查询侧再按时间与标签回溯热点。" >}}
+![持续剖析的数据链路：任意语言的 profiler 把采样结果推给服务端，由语言无关的存储引擎压缩落盘，查询侧再按时间与标签回溯热点。](/images/posts/cncf/215-what-is-continuous-profiling/01-pipeline.svg)
 
 Pyroscope 在设计上也力求让所有人都容易使用。特别是 Pyroscope 的 UI，目标就是让任何人都能直观地上手、分析和理解 profile。
 

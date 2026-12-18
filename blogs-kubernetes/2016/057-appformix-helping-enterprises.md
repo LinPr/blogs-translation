@@ -45,7 +45,7 @@ AppFormix 围绕主机与实例（容器或虚拟机）以及这类元素的逻�
 
 下图示意 AppFormix 的子系统与数据流向：
 
-{{< figure src="/images/posts/kubernetes/057-appformix-helping-enterprises/01-architecture.svg" caption="Agent 在每台主机上采集多层指标并关联到应用/VM/容器/主机，Data Manager 负责存储转发，Analytics 做跨元素关联，Policy Controller 既管政策也把动作回写到被管理的系统。" >}}
+![Agent 在每台主机上采集多层指标并关联到应用/VM/容器/主机，Data Manager 负责存储转发，Analytics 做跨元素关联，Policy Controller 既管政策也把动作回写到被管理的系统。](/images/posts/kubernetes/057-appformix-helping-enterprises/01-architecture.svg)
 
 **把 AppFormix 与 Kubernetes 集成**
 

@@ -26,7 +26,7 @@ Kubernetes 组件使用一种叫做*特性门控*（feature gate）的开关来�
 
 kube-controller-manager、kube-scheduler 这类 Kubernetes 组件，都使用 client-go 库来与 API 交互。同一个库也被整个 Kubernetes 生态用来构建控制器、工具、webhook 等等。现在 client-go 包含了自己的特性门控机制，让开发者和集群管理员对自己如何采纳客户端特性拥有更多控制权。
 
-想进一步了解 Kubernetes 中的特性门控，请访问[特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+想进一步了解 Kubernetes 中的特性门控，请访问[特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 ## 动机
 
@@ -53,8 +53,7 @@ kube-controller-manager、kube-scheduler 这类 Kubernetes 组件，都使用 cl
 
 下图示意默认的覆盖链路：
 
-{{< figure src="/images/posts/kubernetes/589-feature-gates-in-client-go/01-gate-override-flow.svg"
-    caption="client-go 特性门控的默认链路：环境变量在启动时被默认 provider 读入，程序内部通过 features.Enabled() 查询，从而在不同进程里表现出不同的行为。" >}}
+![client-go 特性门控的默认链路：环境变量在启动时被默认 provider 读入，程序内部通过 features.Enabled() 查询，从而在不同进程里表现出不同的行为。](/images/posts/kubernetes/589-feature-gates-in-client-go/01-gate-override-flow.svg)
 
 ## 覆盖 client-go 特性门控
 

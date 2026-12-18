@@ -23,7 +23,7 @@
 
 Grafana Labs 的精灵们一直在悄悄打磨 Grafana Agent，带来 50 多项更新供全体 SRE 与开发者使用 —— 无论你在这份名单上是好孩子还是坏孩子。其中包括新特性、改进、bug 修复，以及若干显著的易用性变化。
 
-你可以查看 [CHANGELOG](https://github.com/grafana/agent/blob/v0.38.0/CHANGELOG.md) 获取完整变更列表，以及我们的[升级指南](/docs/agent/v0.38/flow/release-notes/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text)了解破坏性变更，不过这里先说几个亮点。
+你可以查看 [CHANGELOG](https://github.com/grafana/agent/blob/v0.38.0/CHANGELOG.md) 获取完整变更列表，以及我们的[升级指南](https://grafana.com/docs/agent/v0.38/flow/release-notes/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text)了解破坏性变更，不过这里先说几个亮点。
 
 ## 新的 OpenTelemetry 组件等等
 
@@ -37,7 +37,7 @@ Grafana Labs 的精灵们一直在悄悄打磨 Grafana Agent，带来 50 多项�
 
 Grafana Agent v0.38 还包含两项对 Grafana Agent Flow 配置的改进。
 
-River —— Grafana Agent Flow 模式使用的[配置语言](/docs/agent/latest/flow/config-language/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text) —— 现在支持用反引号（`）书写的 Go 风格[原始字符串](/docs/agent/latest/flow/config-language/expressions/types_and_values/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text#raw-strings)。再也不用猜那个恶心正则过滤器需要多少个反斜杠来[转义](/docs/agent/latest/flow/config-language/expressions/types_and_values/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text#strings)了！
+River —— Grafana Agent Flow 模式使用的[配置语言](https://grafana.com/docs/agent/latest/flow/config-language/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text) —— 现在支持用反引号（`）书写的 Go 风格[原始字符串](https://grafana.com/docs/agent/latest/flow/config-language/expressions/types_and_values/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text#raw-strings)。再也不用猜那个恶心正则过滤器需要多少个反斜杠来[转义](https://grafana.com/docs/agent/latest/flow/config-language/expressions/types_and_values/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text#strings)了！
 
 
 ```
@@ -95,7 +95,7 @@ v0.38 为 Flow 模式下的日志收集带来改进。
 
 本次发布就到这里！来自 Grafana Labs 的 Grafana Agent 团队祝假日季愉快，敬请期待更多消息！
 
-想进一步了解最新版本中的其他特性，请参考我们的 [Grafana Agent 文档](/docs/agent/v0.37/?pg=blog&plcmt=body-txt)或查看 [Grafana Agent 升级指南](/docs/agent/v0.37/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
+想进一步了解最新版本中的其他特性，请参考我们的 [Grafana Agent 文档](https://grafana.com/docs/agent/v0.37/?pg=blog&plcmt=body-txt)或查看 [Grafana Agent 升级指南](https://grafana.com/docs/agent/v0.37/static/upgrade-guide/?pg=blog&plcmt=body-txt)。
 
 一如既往，我们很想听到你的声音，欢迎来我们的 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafana-agent-v0-38-release-new-opentelemetry-components-configuration-improvements-and-more&plcmt=in-text) 逛逛，或直接看 [Grafana Agent 仓库](https://github.com/grafana/agent)。期待你的评论与反馈！
 
@@ -129,7 +129,7 @@ v0.38 为 Flow 模式下的日志收集带来改进。
 
 > 💡 **译注**：River 中的「原始字符串」（raw string，用反引号包裹）与 Go 语言的同名概念一致：反斜杠不再具有转义含义，因此正则里的 `\w`、`\s` 可以原样书写。这对 LogQL 的 `|~` 正则过滤尤其重要，因为过去每层引号都要翻倍转义，写法既易错又难读。注意反引号内不能包含反引号字符本身。
 
-*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
+*如果你还没用 Grafana Cloud —— 上手可观测性最省事的方式 —— [现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户、长期保留，以及全部 Enterprise 插件。*
 
 ---
 

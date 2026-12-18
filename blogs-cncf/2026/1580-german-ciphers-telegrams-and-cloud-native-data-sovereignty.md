@@ -96,7 +96,7 @@
 
 这四个问题各自对应一个可以被替换掉的控制点：
 
-{{< figure src="/images/posts/cncf/1580-german-ciphers-telegrams-and-cloud-native-data-sovereignty/01-four-controls.svg" caption="关键系统的四个控制点：运行底座、可观测性、策略、API 治理各有开源答案，任一层都能换成你自托管或主权云上的实现。" >}}
+![关键系统的四个控制点：运行底座、可观测性、策略、API 治理各有开源答案，任一层都能换成你自托管或主权云上的实现。](/images/posts/cncf/1580-german-ciphers-telegrams-and-cloud-native-data-sovereignty/01-four-controls.svg)
 
 这份清单本身没有它展示的东西重要。知道你的数据在哪里、谁能访问它、以及关系破裂时会发生什么——这种无聊的自由现在已经可用，建立在成熟的、你能在任何地方运行的开源软件之上。
 

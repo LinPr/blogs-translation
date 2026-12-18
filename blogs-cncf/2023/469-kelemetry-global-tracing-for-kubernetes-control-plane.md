@@ -37,8 +37,7 @@ Kelemetry 的目标就是解决可观测性数据孤岛的问题：它提供一�
 
 下图概括了 Kelemetry 的信号汇聚路径：
 
-{{< figure src="/images/posts/cncf/469-kelemetry-global-tracing-for-kubernetes-control-plane/01-dataflow.svg"
-    caption="Kelemetry 把 apiserver 审计日志与对象事件两路信号按对象归并，用分布式 KV 保存「对象 → trace/span ID」映射，最终拼成一条 trace。" >}}
+![Kelemetry 把 apiserver 审计日志与对象事件两路信号按对象归并，用分布式 KV 保存「对象 → trace/span ID」映射，最终拼成一条 trace。](/images/posts/cncf/469-kelemetry-global-tracing-for-kubernetes-control-plane/01-dataflow.svg)
 
 ## 设计
 
@@ -98,8 +97,7 @@ Kelemetry 目前支持 4 种转换流水线：
 - **Tracing**：把非对象 span 扁平化为相关对象 span 的日志
 - **Grouped**：在 Tracing 流水线输出之上，为每个数据源（`audit` / `event`）创建新的伪 span。当多个组件把各自的 span 发送给 Kelemetry 时，某个组件的负责人可以专注看自己组件的日志，并方便地与其他组件的日志交叉核对
 
-{{< figure src="/images/posts/cncf/469-kelemetry-global-tracing-for-kubernetes-control-plane/02-transform.svg"
-    caption="四种视图共用同一份存储结果，只是渲染语义不同；用户在 trace 搜索时设置「Service name」即可选择流水线。" >}}
+![四种视图共用同一份存储结果，只是渲染语义不同；用户在 trace 搜索时设置「Service name」即可选择流水线。](/images/posts/cncf/469-kelemetry-global-tracing-for-kubernetes-control-plane/02-transform.svg)
 
 用户可以在 trace 搜索时设置「Service name」来选择转换流水线。中间存储插件会为每个 trace 搜索结果生成一个新的「cache ID」，并把 cache ID 与实际 trace ID 及所用转换流水线一起存入缓存 KV。当用户查看某条 trace 时，传入的是 cache ID，中间存储插件把它转换成实际 trace ID，并执行与该 cache ID 关联的转换流水线。
 

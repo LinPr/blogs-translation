@@ -44,8 +44,7 @@ Operator 的常见用例包括：
 
 下图是 Operator 的典型工作回路：
 
-{{< figure src="/images/posts/cncf/1062-reconsidering-kubernetes-deployments-when-operators-are-overkill/01-operator-loop.svg"
-    caption="Operator 把「人怎么运维这套东西」写成控制循环：自定义资源描述期望状态，控制器 watch 变化并把它调和成实际状态。" >}}
+![Operator 把「人怎么运维这套东西」写成控制循环：自定义资源描述期望状态，控制器 watch 变化并把它调和成实际状态。](/images/posts/cncf/1062-reconsidering-kubernetes-deployments-when-operators-are-overkill/01-operator-loop.svg)
 
 > 💡 **译注**：Operator 与普通 Controller 的区别不在机制，而在知识密度。内置的 Deployment Controller 只懂「副本数对不对」，它不知道一个 PostgreSQL 集群从 3 节点扩到 5 节点时该先加从库还是先重分片。Operator 的价值就是把这层「只有懂这个系统的人才知道的顺序」编码进去——所以它的成本也在这里：这套顺序一旦写错，控制器会主动把集群改坏，而且没有人守在旁边。
 
@@ -63,8 +62,7 @@ Operator 的常见用例包括：
 
 下图把两侧的判断依据并排放在一起：
 
-{{< figure src="/images/posts/cncf/1062-reconsidering-kubernetes-deployments-when-operators-are-overkill/02-when-operator.svg"
-    caption="决策的分水岭不是「能不能写 Operator」，而是「写完之后谁来维护它」：没有长期维护者的控制器迟早会变成技术债。" >}}
+![决策的分水岭不是「能不能写 Operator」，而是「写完之后谁来维护它」：没有长期维护者的控制器迟早会变成技术债。](/images/posts/cncf/1062-reconsidering-kubernetes-deployments-when-operators-are-overkill/02-when-operator.svg)
 
 ## 不用 Operator 也能简化部署
 

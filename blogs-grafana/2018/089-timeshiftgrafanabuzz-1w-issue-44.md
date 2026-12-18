@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-[Grafana v5.1.2](/grafana/download?utm_source=blog&utm_campaign=timeshift_44&pg=timeshiftgrafanabuzz-1w-issue-44&plcmt=in-text) 已可用，包含一个针对 MySQL 的重要 bug 修复，以及一项 GDPR 合规更新。详见下文与完整 release notes。
+[Grafana v5.1.2](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=timeshift_44&pg=timeshiftgrafanabuzz-1w-issue-44&plcmt=in-text) 已可用，包含一个针对 MySQL 的重要 bug 修复，以及一项 GDPR 合规更新。详见下文与完整 release notes。
 
 另外，KubeCon + CloudNativeCon Europe 2018 的视频已经上线，其中包括 Grafana Labs 团队成员的演讲！见下面的链接。
 
@@ -99,7 +99,7 @@ Jacob Lisi：*Kubernetes 长什么样？用 Grafana 做性能监控与可视化*
 
 你希望在这里看到什么？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_44&pg=timeshiftgrafanabuzz-1w-issue-44&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_44&pg=timeshiftgrafanabuzz-1w-issue-44&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_44&pg=timeshiftgrafanabuzz-1w-issue-44&plcmt=in-text)。
 
 ## 总结
 

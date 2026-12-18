@@ -20,7 +20,7 @@
 
 ---
 
-作为提升 Grafana 安全性努力的一部分，我们在最新的 [Grafana 9.3 版本](/blog/2022/11/29/grafana-9.3-release/?pg=blog&plcmt=body-txt)里推出了一个期待已久的功能，增强了 Grafana 对 OAuth 2.0 的兼容性。新的 Grafana OAuth token 改进在 Grafana OSS、Grafana Cloud 和 Grafana Enterprise 中都可用，它确保用户不仅登录进了 Grafana，而且确实被 OAuth 身份提供商授权。
+作为提升 Grafana 安全性努力的一部分，我们在最新的 [Grafana 9.3 版本](https://grafana.com/blog/2022/11/29/grafana-9.3-release/?pg=blog&plcmt=body-txt)里推出了一个期待已久的功能，增强了 Grafana 对 OAuth 2.0 的兼容性。新的 Grafana OAuth token 改进在 Grafana OSS、Grafana Cloud 和 Grafana Enterprise 中都可用，它确保用户不仅登录进了 Grafana，而且确实被 OAuth 身份提供商授权。
 
 有了这个新能力，Grafana 会在每个请求上校验当前用户的 access token 没有过期。这意味着用户确实有权限访问这个 Grafana 实例。如果 access token 已经过期，Grafana 会用拿到的 refresh token（如果存在）向身份提供商换一个新的 access token。这样用户就能不被打断地继续在 Grafana 里工作，而不需要重新登录。
 
@@ -30,11 +30,11 @@
 
 Grafana 支持多种 OAuth 提供商（比如 Azure AD、Okta、Google 等等），你可以用它们让用户从身份提供商登录 Grafana。登录成功后，Grafana 会创建一个 session token，用来给后续请求做授权。session token 的过期时间根据 Grafana 配置（`[auth]login_maximum_lifetime_duration`）设定，而它通常比拿到的 access token 的过期时间更长。这就导致用户其实已经不被身份提供商授权了，但仍然能访问 Grafana。
 
-多数 OAuth 身份提供商（Grafana 支持的所有身份提供商的具体配置可以在[认证配置文档](/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text#configure-authentication/?pg=blog&plcmt=body-txt)里找到）在授权响应里会同时给出一个短命的 access token 和一个长命的 refresh token。因为 refresh token 寿命长，Grafana 就能在当前 access token 过期时拿到新的 access token。与此同时，Grafana 会确认用户仍然被授权访问 Grafana、在身份提供商这一侧仍然能通过认证。如果用户已经不再被授权访问 Grafana，那么取新 access token 的请求就会失败，用户会被登出 Grafana。
+多数 OAuth 身份提供商（Grafana 支持的所有身份提供商的具体配置可以在[认证配置文档](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text#configure-authentication/?pg=blog&plcmt=body-txt)里找到）在授权响应里会同时给出一个短命的 access token 和一个长命的 refresh token。因为 refresh token 寿命长，Grafana 就能在当前 access token 过期时拿到新的 access token。与此同时，Grafana 会确认用户仍然被授权访问 Grafana、在身份提供商这一侧仍然能通过认证。如果用户已经不再被授权访问 Grafana，那么取新 access token 的请求就会失败，用户会被登出 Grafana。
 
 下图是一次请求进入 Grafana 后经过的校验步骤，其中后两步是 9.3 新增的：
 
-{{< figure src="/images/posts/grafana/1072-grafana-9-3-feature-grafana-oauth-token-improvements/01-token-check.svg" caption="开启 accessTokenExpirationCheck 后，Grafana 除了校验 session token，还要确认 access token 未过期，并在过期时用 refresh token 向 IdP 换新；换新失败即视为授权已撤销，直接登出。" >}}
+![开启 accessTokenExpirationCheck 后，Grafana 除了校验 session token，还要确认 access token 未过期，并在过期时用 refresh token 向 IdP 换新；换新失败即视为授权已撤销，直接登出。](/images/posts/grafana/1072-grafana-9-3-feature-grafana-oauth-token-improvements/01-token-check.svg)
 
 > ## OAuth token 速览
 >
@@ -56,21 +56,21 @@ Grafana 支持多种 OAuth 提供商（比如 Azure AD、Okta、Google 等等）
 
 目前，对于已经存在的 Grafana 部署，这个功能默认是关闭的，以避免在外部身份提供商没有配置 refresh token 时意外把用户登出。
 
-在 Grafana OSS 和 Grafana Enterprise 里，可以通过 `accessTokenExpirationCheck` feature toggle 启用该功能。对于自建的 Grafana 实例，你应当在 Grafana 配置文件的 `[feature_toggles]` 段里加上 `accessTokenExpirationCheck = true`（参见[配置 Grafana](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)）。
+在 Grafana OSS 和 Grafana Enterprise 里，可以通过 `accessTokenExpirationCheck` feature toggle 启用该功能。对于自建的 Grafana 实例，你应当在 Grafana 配置文件的 `[feature_toggles]` 段里加上 `accessTokenExpirationCheck = true`（参见[配置 Grafana](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)）。
 
-Grafana Cloud 用户应当[联系客户支持](/docs/grafana-cloud/account-management/support/?pg=blog&plcmt=body-txt)来配置并启用这个功能。
+Grafana Cloud 用户应当[联系客户支持](https://grafana.com/docs/grafana-cloud/account-management/support/?pg=blog&plcmt=body-txt)来配置并启用这个功能。
 
-如何配置以获取 refresh token 的完整文档在[认证配置页面](/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text#configure-authentication/?pg=blog&plcmt=body-txt)上，里面有面向不同 OAuth 身份提供商的说明。
+如何配置以获取 refresh token 的完整文档在[认证配置页面](https://grafana.com/docs/grafana/latest/setup-grafana/configure-security/configure-authentication/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text#configure-authentication/?pg=blog&plcmt=body-txt)上，里面有面向不同 OAuth 身份提供商的说明。
 
 *请注意：如果在没有为特定 OAuth 身份提供商配置 refresh token 的情况下启用该功能，用户的 access token 过期后就会被登出，并且需要重新登录。*
 
 ## 进一步了解 Grafana 9.3
 
-Grafana 9.3 的完整新特性列表（其中包括[新的导航更新](/blog/2022/12/07/grafana-9-3-feature-new-navigation-updates/?pg=blog&plcmt=body-txt)和本地化）请看 [changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md) 以及我们的 [Grafana 9.3 新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v9-3/?pg=blog&plcmt=body-txt)。你也可以来我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text)，讨论任何新特性、工作流，或者怎样把这些改动融入你的 dashboard、查询和可视化。
+Grafana 9.3 的完整新特性列表（其中包括[新的导航更新](https://grafana.com/blog/2022/12/07/grafana-9-3-feature-new-navigation-updates/?pg=blog&plcmt=body-txt)和本地化）请看 [changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md) 以及我们的 [Grafana 9.3 新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v9-3/?pg=blog&plcmt=body-txt)。你也可以来我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text)，讨论任何新特性、工作流，或者怎样把这些改动融入你的 dashboard、查询和可视化。
 
-今天就[下载 Grafana 9.3](/grafana/download?utm_source=blog&utm_campaign=v93&pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text)，或者参考[升级 Grafana 文档](/docs/grafana/latest/setup-grafana/upgrade-grafana/?pg=blog&plcmt=body-txt)把你的 Grafana 安装升级到最新版本。
+今天就[下载 Grafana 9.3](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v93&pg=grafana-9-3-feature-grafana-oauth-token-improvements&plcmt=in-text)，或者参考[升级 Grafana 文档](https://grafana.com/docs/grafana/latest/setup-grafana/upgrade-grafana/?pg=blog&plcmt=body-txt)把你的 Grafana 安装升级到最新版本。
 
-刚接触 Grafana？在 [Grafana Cloud](/get/?pg=blog&plcmt=body-txt) 上试试 Grafana 9.3——它提供慷慨的永久免费额度和适配各种场景的方案。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！你也可以点播我们的「[Grafana 入门](/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)」网络研讨会了解更多。
+刚接触 Grafana？在 [Grafana Cloud](https://grafana.com/get/?pg=blog&plcmt=body-txt) 上试试 Grafana 9.3——它提供慷慨的永久免费额度和适配各种场景的方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！你也可以点播我们的「[Grafana 入门](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)」网络研讨会了解更多。
 
 ---
 

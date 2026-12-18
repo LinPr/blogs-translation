@@ -23,7 +23,7 @@
 
 在上个月这场 KubeCon + CloudNativeCon 的演讲里，Grafana Labs 软件工程师 Goutham Veeramachaneni 深入讲了如何确保你的 Cortex 能随用量一起扩展。用他自己的话说，就是「我们是怎么把自家 Cortex DDoS 掉的每一种方式」。
 
-Veeramachaneni 同时是 [Prometheus](/oss/prometheus/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text) 和 Cortex 的 maintainer，也是 Loki 的合著者。他指出，既然「Loki 也构建在 Cortex 之上，那么我讲的关于 Cortex 的一切同样适用于 Loki」。
+Veeramachaneni 同时是 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text) 和 Cortex 的 maintainer，也是 Loki 的合著者。他指出，既然「Loki 也构建在 Cortex 之上，那么我讲的关于 Cortex 的一切同样适用于 Loki」。
 
 他说，过去一年半，指着一张 Cortex 架构图，「我一直在这个庞然大物的 on-call 轮值上」。而他也补充说，自己学到的是它「其实很容易驯服」。
 
@@ -39,13 +39,13 @@ Veeramachaneni 把演讲剩下的时间都花在拆解「怎么为规模配置 C
 
 下图是这条链路的组件顺序：
 
-{{< figure src="/images/posts/grafana/308-kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/01-write-path.svg" caption="Cortex 写路径：gateway 负责鉴权与注入 tenant header，distributor 按序列分片，ingester 把 sample 攒成 chunk 后落进 BigTable / GCS 与缓存。" >}}
+![Cortex 写路径：gateway 负责鉴权与注入 tenant header，distributor 按序列分片，ingester 把 sample 攒成 chunk 后落进 BigTable / GCS 与缓存。](/images/posts/grafana/308-kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/01-write-path.svg)
 
 ### Writes dashboard
 
 想象你在运维 Cortex，然后因为写入失败被呼了，或者 Prometheus 的 remote write 因为写不够快而开始落后。你怎么办？「这就是我给 Cortex 做 on-call 的 playbook，」他说。「因为写入被呼，我就打开那个叫 Cortex writes dashboard 的东西。」
 
-这块 dashboard 已经开源，按 [RED 方法（如何为分布式应用做埋点）](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text)组织，尤其适合 RPC 系统。你需要跟踪 Requests、Errors 和 Duration。「如果你有分布式系统，就可以做出这种高度一致的模板化 RED dashboard，它一眼就能告诉你系统哪里有问题、哪里没问题，」Veeramachaneni 说。
+这块 dashboard 已经开源，按 [RED 方法（如何为分布式应用做埋点）](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text)组织，尤其适合 RPC 系统。你需要跟踪 Requests、Errors 和 Duration。「如果你有分布式系统，就可以做出这种高度一致的模板化 RED dashboard，它一眼就能告诉你系统哪里有问题、哪里没问题，」Veeramachaneni 说。
 
 他解释说，Cortex「就像一个分层应用：A 调 B，B 调 C，C 调 D，而（dashboard 上）左边是 QPS，右边是延迟。妙处在于，如果某一格变红了——比如你看到 gateway 是红的，说明在抛 500 错误，distributor 也是红的，但 ingester 是绿的——你立刻就能明白是 distributor 在抛这些错误，该去看 distributor 的日志，而不是 ingester 的日志。」
 
@@ -91,7 +91,7 @@ Grafana Labs 最近遇到一次 etcd 故障，两个小时无法接受写入。�
 
 reads dashboard 和 writes dashboard 的工作方式一样。
 
-调试查询、尤其是对延迟敏感的查询时，Grafana Labs 团队[用 Jaeger 做分布式追踪](/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text)。要把 Jaeger 配置进 Cortex，可以用上面那份 Jsonnet，或者干脆加上这几个环境变量（原文此处是一张幻灯片截图，列出要补的变量）：
+调试查询、尤其是对延迟敏感的查询时，Grafana Labs 团队[用 Jaeger 做分布式追踪](https://grafana.com/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=kubecon-recap-configuring-cortex-for-maximum-performance-at-scale&plcmt=in-text)。要把 Jaeger 配置进 Cortex，可以用上面那份 Jsonnet，或者干脆加上这几个环境变量（原文此处是一张幻灯片截图，列出要补的变量）：
 
 ### Demo
 
@@ -121,7 +121,7 @@ Cortex 是多租户系统，Grafana Labs 为美国客户跑一个大集群、为
 
 下图是这条读路径上的分流与合并：
 
-{{< figure src="/images/posts/grafana/308-kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/02-read-path.svg" caption="Cortex 读路径的分流：query frontend 把长区间拆成短区间下发，querier 只对最近 12 小时打 ingester、更早的部分读 store，再把两侧结果在 querier 里合并。" >}}
+![Cortex 读路径的分流：query frontend 把长区间拆成短区间下发，querier 只对最近 12 小时打 ingester、更早的部分读 store，再把两侧结果在 querier 里合并。](/images/posts/grafana/308-kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/02-read-path.svg)
 
 > 💡 **译注**：第 4 条与第 6 条其实是同一个思路的两种用法——把「一次大查询」变成「多次小查询」，并把「不该查的地方」排除在路径之外。query frontend 拆区间是为了并行，12 小时边界是为了别去打只有最近数据的 ingester；两者都以「上游知道下游有什么」为前提，配置错了不会报错，只会慢或者 OOM。第 7 条则暴露了缓存 TTL 的经典困境：TTL 太短，旧索引反复穿透回源；TTL 太长，索引一更新就读到过期数据。Grafana Labs 的解法是引入「索引是否还可能变化」这个判据——超过 36 小时的索引视为不再变化，于是可以永久缓存，既避开穿透也不担心读到脏数据。
 

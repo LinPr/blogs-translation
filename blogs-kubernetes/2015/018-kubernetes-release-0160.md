@@ -90,8 +90,8 @@
 
 > 💡 **译注**：为什么「让 delete 默认真的停掉资源」（#7210）值得单独拎出来？在这之前，`kubectl delete` 对某些资源只是把它从存储里抹掉，底下的 Pod 可能还在节点上跑，于是「删了却还在跑」成了当时最常被抱怨的行为。这一版把语义扭转成「删除先停、再清」，代价是删除变慢、需要处理级联与 finalizer 的中间态——今天 `metadata.finalizers` 与 `deletionTimestamp` 那一整套机制，正是从这种「删除是一个过程而不是一次写入」的认知里长出来的。同一版的 `PersistentVolumeClaimBinder`（#6105）也是同类思路：绑定不再由用户手动填写 PV 名字，而由控制循环根据容量与访问模式去撮合。
 
-- [←上一篇](/blog/2015/05/appc-support-for-kubernetes-through-rkt/)
-- [下一篇→](/blog/2015/05/Weekly-Kubernetes-Community-Hangout/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/appc-support-for-kubernetes-through-rkt/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/Weekly-Kubernetes-Community-Hangout/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

@@ -93,8 +93,7 @@ KubeAdmiral 为各类主流业务场景提供了更强的多集群编排与调�
 
 KubeAdmiral 不仅支持原生 Kubernetes 资源与第三方自定义资源，还提供了丰富且可扩展的调度框架。此外，凭借多年生产实践经验，它在调度与分发的诸多细节上做了打磨。
 
-{{< figure src="/images/posts/cncf/615-kubeadmiral-next-generation-multi-cluster-orchestration-engine-based-on-kubernetes/01-architecture.svg"
-    caption="KubeAdmiral 的控制面闭环：federate-controller 把原生资源转成内部对象，调度器算出放置与副本数，分发到 member 集群执行，status-aggregator 再把分散的状态聚合回原生资源的 status。" >}}
+![KubeAdmiral 的控制面闭环：federate-controller 把原生资源转成内部对象，调度器算出放置与副本数，分发到 member 集群执行，status-aggregator 再把分散的状态聚合回原生资源的 status。](/images/posts/cncf/615-kubeadmiral-next-generation-multi-cluster-orchestration-engine-based-on-kubernetes/01-architecture.svg)
 
 ### 1. 丰富的多集群调度能力
 
@@ -200,8 +199,7 @@ spec:
 
 借鉴 kube-scheduler 的设计，KubeAdmiral 提供了灵活的调度框架。它把调度过程拆成四个清晰的阶段：Filter、Score、Select、Replica，从而简化整个流程。每个阶段由独立插件处理，形成逻辑上的分离，促进模块化。例如，在上面那个 `PropagationPolicy` 示例里，大部分行为都是通过内置调度插件实现的。这种做法的妙处在于：插件可以随时增删，而不影响其余插件。这大大简化了调度器逻辑，降低了整体复杂度。虽然 KubeAdmiral 的内置插件已经覆盖了常见场景，用户仍可针对特殊的细分场景编写自定义调度插件来增强功能。这让用户可以无缝对接内部或已有的系统。KubeAdmiral 调度器通过 HTTP 协议与外部插件交互，用户因此能以极小的代价扩展调度逻辑，而无需修改 KubeAdmiral 控制面。插件只需要输出期望的位置，绑定与生效由 KubeAdmiral 负责。
 
-{{< figure src="/images/posts/cncf/615-kubeadmiral-next-generation-multi-cluster-orchestration-engine-based-on-kubernetes/02-scheduler-stages.svg"
-    caption="调度四阶段：Filter 先排除不满足污点/亲和性的集群，Score 为剩下的集群打分，Select 定下放置位置，Replica 把副本数按权重拆给各集群。每个阶段都是可插拔插件。" >}}
+![调度四阶段：Filter 先排除不满足污点/亲和性的集群，Score 为剩下的集群打分，Select 定下放置位置，Replica 把副本数按权重拆给各集群。每个阶段都是可插拔插件。](/images/posts/cncf/615-kubeadmiral-next-generation-multi-cluster-orchestration-engine-based-on-kubernetes/02-scheduler-stages.svg)
 
 ### 3. 不可调度工作负载的自动迁移
 

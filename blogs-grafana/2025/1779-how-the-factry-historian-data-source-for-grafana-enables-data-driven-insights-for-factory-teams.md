@@ -23,7 +23,7 @@
 
 今天的工厂往往**过程数据丰富，但洞察贫乏**。尽管成千上万台机器持续产生海量时间序列数据，其中大部分仍被锁住，只有技术专家能访问。操作员、工程师和决策者在需要时都难以取出想要的信息。
 
-本文会探讨 [Grafana 的 Factry Historian 数据源插件](/grafana/plugins/factry-historian-datasource/?pg=blog&plcmt=body-txt)如何应对这一挑战。通过为 Grafana 扩展工业数据能力，工厂可以把原始传感器数据变成清晰的可视化洞察。
+本文会探讨 [Grafana 的 Factry Historian 数据源插件](https://grafana.com/grafana/plugins/factry-historian-datasource/?pg=blog&plcmt=body-txt)如何应对这一挑战。通过为 Grafana 扩展工业数据能力，工厂可以把原始传感器数据变成清晰的可视化洞察。
 
 "由 Factry Historian 的 Grafana 数据源插件驱动的模板化 dashboard，让我们能精简运营，"Agristo 的数据工程师 Baptist Berlamont 说。Agristo 是一家专营冷冻马铃薯产品生产与分销的公司。"我们现在能即时追踪各设备上的批次表现，节省时间并推动更聪明的数据驱动决策。"
 
@@ -76,7 +76,7 @@
 
 ### 2. 用 Grafana 变量让 dashboard 可复用
 
-[Dashboard 变量](/docs/grafana/latest/dashboards/variables/?pg=how-the-factry-historian-data-source-for-grafana-enables-data-driven-insights-for-factory-teams&plcmt=in-text)是 Grafana 一个强大的特性，在工业场景中尤其如此。生产公司常有多个相似的生产线或反应釜，希望以一致方式跟进它们。借助 Grafana 变量，你可以只建一次 dashboard，然后复用于不同设备。
+[Dashboard 变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=how-the-factry-historian-data-source-for-grafana-enables-data-driven-insights-for-factory-teams&plcmt=in-text)是 Grafana 一个强大的特性，在工业场景中尤其如此。生产公司常有多个相似的生产线或反应釜，希望以一致方式跟进它们。借助 Grafana 变量，你可以只建一次 dashboard，然后复用于不同设备。
 
 Grafana 的 Factry Historian 数据源支持对应不同 Factry Historian 元素的变量：
 
@@ -124,7 +124,7 @@ Agristo 高度重视可持续性、创新与运营卓越，其对 Factry Histori
 - 可复用的 dashboard，减少搭建时间并统一性能监控。
 - 事件叠加，为更好的决策提供实时语境。
 
-想进一步了解 Grafana 的 Factry Historian 数据源插件，请查看这个[概览页面](/grafana/plugins/factry-historian-datasource/?pg=how-the-factry-historian-data-source-for-grafana-enables-data-driven-insights-for-factory-teams&plcmt=in-text)。你也可以查看这个 [GitHub 仓库](https://github.com/factrylabs/historian)来了解并上手 Factry Historian——其中包含可直接使用的 Docker Compose 配置和有用的上手文档。
+想进一步了解 Grafana 的 Factry Historian 数据源插件，请查看这个[概览页面](https://grafana.com/grafana/plugins/factry-historian-datasource/?pg=how-the-factry-historian-data-source-for-grafana-enables-data-driven-insights-for-factory-teams&plcmt=in-text)。你也可以查看这个 [GitHub 仓库](https://github.com/factrylabs/historian)来了解并上手 Factry Historian——其中包含可直接使用的 Docker Compose 配置和有用的上手文档。
 
 ---
 

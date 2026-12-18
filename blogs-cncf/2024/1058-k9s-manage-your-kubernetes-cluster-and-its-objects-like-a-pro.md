@@ -44,8 +44,7 @@ k9s 是一个基于终端的 GUI，用来管理任意 Kubernetes（k8s）集群�
 
 下图示意 k9s 与集群的关系：
 
-{{< figure src="/images/posts/cncf/1058-k9s-manage-your-kubernetes-cluster-and-its-objects-like-a-pro/01-k9s-path.svg"
-    caption="k9s 是 apiserver 的一个交互式客户端：选定 context 后通过 watch 保持视图实时，你能看到什么、能做什么最终都由 RBAC 决定。" >}}
+![k9s 是 apiserver 的一个交互式客户端：选定 context 后通过 watch 保持视图实时，你能看到什么、能做什么最终都由 RBAC 决定。](/images/posts/cncf/1058-k9s-manage-your-kubernetes-cluster-and-its-objects-like-a-pro/01-k9s-path.svg)
 
 **安装**  
 

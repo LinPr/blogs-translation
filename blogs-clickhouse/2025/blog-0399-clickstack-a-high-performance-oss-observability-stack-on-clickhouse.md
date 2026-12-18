@@ -94,7 +94,7 @@ OpenTelemetry 对整个生态是一大解锁。它提供了标准化、厂商中
 
 但很快我们就明白，光有一个好数据库、好 schema 和健壮的采集写入手段是不够的。工程师需要开箱即用的写入、可视化、告警，以及一个贴合自己工作流的 UI。在此之前，这意味着采集靠 OpenTelemetry、看板靠 Grafana。
 
-这样其实也够用——连我们[自己的可观测性团队都把 Datadog 换掉](https://clickhouse.com/blog/building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog)了，改成基于 ClickHouse 的栈，省下数百万美元，实现了超过 [200 倍的成本下降](/resources/engineering/observability-cost-optimization-playbook)。今天，我们的内部日志系统存放了超过 43 PB 的 OpenTelemetry 数据，schema 和主键都是专门针对这个量级调过的。它证明了这套方案在性能与成本上的优势——但我们知道体验可以更简单。
+这样其实也够用——连我们[自己的可观测性团队都把 Datadog 换掉](https://clickhouse.com/blog/building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog)了，改成基于 ClickHouse 的栈，省下数百万美元，实现了超过 [200 倍的成本下降](https://clickhouse.com/resources/engineering/observability-cost-optimization-playbook)。今天，我们的内部日志系统存放了超过 43 PB 的 OpenTelemetry 数据，schema 和主键都是专门针对这个量级调过的。它证明了这套方案在性能与成本上的优势——但我们知道体验可以更简单。
 
 我们想要一个更有主见的东西，一条让用户更容易上手的路径。而最重要的是：一个为 ClickHouse 而生的 UI。不只是一般的 UI，而是懂得如何构造高效查询、能把宽事件里的模式呈现出来、并交付出色用户体验、同时又不掩藏数据库本身能力的 UI。
 
@@ -117,7 +117,7 @@ HyperDX 带来了我们想要的一切：
 
 ClickStack 的简洁性意味着每一层都能独立扩展。需要更高的写入吞吐？加更多 OpenTelemetry collector 网关。需要更多查询或存储容量？直接扩 ClickHouse。这种模块化设计让栈能随数据和团队一起成长——不必推倒重来。
 
-{{< figure src="/images/posts/clickhouse/blog-0399-clickstack-a-high-performance-oss-observability-stack-on-clickhouse/01-flow.svg" caption="ClickStack 的三层结构：数据只经 OpenTelemetry collector 进入 ClickHouse，HyperDX UI 通过 SQL 查询；三层各自独立扩展。" >}}
+![ClickStack 的三层结构：数据只经 OpenTelemetry collector 进入 ClickHouse，HyperDX UI 通过 SQL 查询；三层各自独立扩展。](/images/posts/clickhouse/blog-0399-clickstack-a-high-performance-oss-observability-stack-on-clickhouse/01-flow.svg)
 
 收购 HyperDX 之后，我们专注于简化产品并增强灵活性。你可以用默认 schema 获得开箱即用的体验，也可以带自己的 schema 按需定制。就像 ClickHouse 本身一样，我们清楚从来没有「一刀切」，灵活性才是扩展的关键。
 

@@ -21,7 +21,7 @@
 
 ---
 
-如果你一直在排查缓慢的 API 调用或响应迟钝的服务，那么根因很可能就藏在数据库层。这就是为什么我们很高兴向你介绍 [Grafana Cloud Database Observability](/docs/grafana-cloud/monitor-applications/database-observability/?pg=blog&plcmt=body-txt) 的 public preview。
+如果你一直在排查缓慢的 API 调用或响应迟钝的服务，那么根因很可能就藏在数据库层。这就是为什么我们很高兴向你介绍 [Grafana Cloud Database Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/database-observability/?pg=blog&plcmt=body-txt) 的 public preview。
 
 Database Observability 让应用开发者、SRE 和 DBA 都能在 Grafana Cloud 内理解、诊断并优化他们的 SQL 查询。你可以把整条技术栈——从应用到基础设施——的数据关联起来，从而快速拼出全局图景，理解你的 SQL 查询如何影响整个系统的性能。
 

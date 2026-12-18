@@ -44,7 +44,7 @@ MultiKueue 的架构区分一个管理集群（Management Cluster）和一组 Wo
 1. **托管控制面**：在很多云环境中，Kubernetes 控制面是锁死的，用户无法修改 controller manager 的参数。
 2. **混合集群角色**：用户常常需要一种「混合」模式——管理集群把一些重负载分发到远端集群，但仍在本地执行较小或与控制面相关的 Job。`.spec.managedBy` 让这种粒度可以按单个 Job 来设定。
 
-{{< figure src="/images/posts/kubernetes/688-kubernetes-v1-35-job-managedby-for-jobs-goes-ga/01-delegation.svg" caption="MultiKueue 的委托回路：管理集群里的 Job 被 MultiKueue 接管，Pod 实际在 Worker 集群创建，镜像 Job 的状态再回写到管理集群。" >}}
+![MultiKueue 的委托回路：管理集群里的 Job 被 MultiKueue 接管，Pod 实际在 Worker 集群创建，镜像 Job 的状态再回写到管理集群。](/images/posts/kubernetes/688-kubernetes-v1-35-job-managedby-for-jobs-goes-ga/01-delegation.svg)
 
 ## `.spec.managedBy` 如何工作
 
@@ -55,9 +55,9 @@ MultiKueue 的架构区分一个管理集群（Management Cluster）和一组 Wo
 
 为防止产生孤儿 Pod 或资源泄漏，该字段是不可变的。你无法把一个运行中的 Job 从一个控制器转交给另一个。
 
-如果你打算实现一个外部控制器，请注意你的控制器需要符合 [Job API](/docs/reference/kubernetes-api/workload-resources/job-v1/) 的定义。为强制保证这种一致性，工作中相当大的一部分是引入详尽的 Job 状态校验规则。更多细节见文末的[如何进一步了解？](#如何进一步了解)一节。
+如果你打算实现一个外部控制器，请注意你的控制器需要符合 [Job API](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/job-v1/) 的定义。为强制保证这种一致性，工作中相当大的一部分是引入详尽的 Job 状态校验规则。更多细节见文末的[如何进一步了解？](#如何进一步了解)一节。
 
-{{< figure src="/images/posts/kubernetes/688-kubernetes-v1-35-job-managedby-for-jobs-goes-ga/02-modes.svg" caption="两种取值的判定边界：保留值走内置控制器，其他任何值都意味着内置控制器退出、由外部控制器负责 status。" >}}
+![两种取值的判定边界：保留值走内置控制器，其他任何值都意味着内置控制器退出、由外部控制器负责 status。](/images/posts/kubernetes/688-kubernetes-v1-35-job-managedby-for-jobs-goes-ga/02-modes.svg)
 
 > 💡 **译注**：为什么这个字段必须是不可变的？因为一旦允许换主，两个控制器对同一个 Job 的 `status` 就都有了写入权，而 Job 的状态机（`active` / `succeeded` / `failed` / `conditions`）不是幂等的——旧控制器可能在新控制器已判定完成之后再写一次 `active`，或者给已完成的 Job 补上缺失的终止记录，进而引出「Pod 已经删了但 Job 认为它还在跑」这类孤儿状态。Kubernetes 的通用做法是把这种跨控制器的状态竞争直接禁掉，让你改用「删掉重建 + 新的 `managedBy`」来表达迁移。
 
@@ -81,8 +81,8 @@ MultiKueue 的架构区分一个管理集群（Management Cluster）和一组 Wo
 
 阅读面向用户的文档：
 
-- [Jobs](/docs/concepts/workloads/controllers/job/)，
-- [把 Job 对象的管理委托给外部控制器](/docs/concepts/workloads/controllers/job/#delegation-of-managing-a-job-object-to-external-controller)，以及
+- [Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)，
+- [把 Job 对象的管理委托给外部控制器](https://kubernetes.io/docs/concepts/workloads/controllers/job/#delegation-of-managing-a-job-object-to-external-controller)，以及
 - [MultiKueue](https://kueue.sigs.k8s.io/docs/concepts/multikueue/)。
 
 深入设计历史：

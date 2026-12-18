@@ -25,7 +25,7 @@
 
 除了简单的不可变性，还有其他常见的设计模式，比如只追加（append-only）的列表，或者值可变但键不可变的 map。
 
-直到最近，为 CustomResourceDefinition 限制字段可变性的最佳做法一直是创建一个校验用的 [admission webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)：这意味着为了"让一个字段不可变"这个常见需求，要付出相当多的复杂度。
+直到最近，为 CustomResourceDefinition 限制字段可变性的最佳做法一直是创建一个校验用的 [admission webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks)：这意味着为了"让一个字段不可变"这个常见需求，要付出相当多的复杂度。
 
 自 Kubernetes 1.25 起进入 Beta 的 CEL 校验规则，让 CRD 作者可以用一门表达力丰富的语言 [CEL](https://github.com/google/cel-spec) 在其字段上表达校验约束。本文探讨如何用校验规则，把几种常见的不可变模式直接实现在 CRD 的 manifest 里。
 
@@ -47,12 +47,11 @@ message: 'Maximum size must be greater than minimum size.'
 
 本文后半部分的"不可变"模式都依赖一个对应关键字 `oldSelf`——它指代同一个对象在本次写入之前的已存状态。下图示意这类规则在准入流程中的求值位置：
 
-{{< figure src="/images/posts/kubernetes/462-enforce-immutability-using-cel/01-transition-rule.svg"
-    caption="转换规则在 oldSelf 与 self 同时存在时才求值：写前状态与提交对象一起进入 CEL 求值，不满足时把规则里定义的 message 返回给客户端。" >}}
+![转换规则在 oldSelf 与 self 同时存在时才求值：写前状态与提交对象一起进入 CEL 求值，不满足时把规则里定义的 message 返回给客户端。](/images/posts/kubernetes/462-enforce-immutability-using-cel/01-transition-rule.svg)
 
 > 💡 **译注**：为什么"新旧对象同时存在"这个前提值得单独拎出来？因为 CRD 的创建请求里没有 `oldSelf`——此时任何引用 `oldSelf` 的规则都不会求值。这带来一个反直觉的后果：把字段设为"创建后不可变"必须用必填 + `self == oldSelf` 的组合（创建时靠 `required` 拦），而不是只写一条引用 `oldSelf` 的规则，否则第一次创建就能绕过校验。同理，可选字段的"首次写入后不可变"要靠两条规则叠起来：类型级规则防删除，字段级规则防改值。
 
-关于使用 CEL 的校验规则的能力与限制，更多细节请参阅[校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。[CEL 规范](https://github.com/google/cel-spec)也是了解该语言本身的好参考。
+关于使用 CEL 的校验规则的能力与限制，更多细节请参阅[校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。[CEL 规范](https://github.com/google/cel-spec)也是了解该语言本身的好参考。
 
 ## 用 CEL 校验规则实现不可变模式
 
@@ -659,7 +658,7 @@ openAPIV3Schema:
 
 对原生类型来说，用 kube-openapi 的 [`+validations`](https://github.com/kubernetes/kube-openapi/blob/923526ac052c59656d41710b45bbcb03748aa9d6/pkg/generators/extension.go#L69) marker 可以达到同样的行为。
 
-CEL 在 Kubernetes 校验规则中的用法远比本文展示的更为强大。更多信息请参阅 Kubernetes 文档中的[校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)，以及 [CRD Validation Rules Beta](https://kubernetes.io/blog/2022/09/23/crd-validation-rules-beta/) 这篇博客。
+CEL 在 Kubernetes 校验规则中的用法远比本文展示的更为强大。更多信息请参阅 Kubernetes 文档中的[校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)，以及 [CRD Validation Rules Beta](https://kubernetes.io/blog/2022/09/23/crd-validation-rules-beta/) 这篇博客。
 
 ---
 

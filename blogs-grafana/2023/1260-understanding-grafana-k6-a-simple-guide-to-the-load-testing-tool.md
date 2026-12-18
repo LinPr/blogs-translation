@@ -83,7 +83,7 @@ export function performTransaction() {
 
 ### 数据采集
 
-当 k6 执行用户定义的工作负载时，它会采集测量值，并把它们分类、聚合成指标。整个过程中，这些测量值会被发送到外部输出，随后用来生成一份[提供性能洞察](/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=blog&plcmt=body-txt)的报告给用户。
+当 k6 执行用户定义的工作负载时，它会采集测量值，并把它们分类、聚合成指标。整个过程中，这些测量值会被发送到外部输出，随后用来生成一份[提供性能洞察](https://grafana.com/docs/grafana-cloud/k6/analyze-results/get-performance-insights/?pg=blog&plcmt=body-txt)的报告给用户。
 
 在下面的示例中，我们让 k6 执行一个函数，向 k6 的测试 API 发送 HTTP GET 请求 3 次。每次 HTTP 请求，k6 都会累积涵盖一系列执行特征的测量值。例如，每次执行都会记录请求时长，并计入 *http\_req\_duration* 指标。
 
@@ -165,7 +165,7 @@ max=168.23ms p(90)=167.01ms p(95)=167.62ms
 
 带着对 k6 特性与底层设计的高层概览，你现在就可以开始对你的应用做负载测试——以及远不止于此的事情。
 
-如果你准备好把所学付诸实践，请[注册 Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)并跟随[我们的教程](/docs/grafana-cloud/k6/?pg=k6-cloud&plcmt=how-to)。最简单的上手方式是用我们的 Grafana Cloud 免费层级：它提供 500 虚拟用户小时/月、10k 指标、50GB 日志、50GB 追踪以及更多。
+如果你准备好把所学付诸实践，请[注册 Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)并跟随[我们的教程](https://grafana.com/docs/grafana-cloud/k6/?pg=k6-cloud&plcmt=how-to)。最简单的上手方式是用我们的 Grafana Cloud 免费层级：它提供 500 虚拟用户小时/月、10k 指标、50GB 日志、50GB 追踪以及更多。
 
 如果你有任何问题，或想进一步了解 k6 的某个具体方面，别犹豫，[告诉我们](https://k6.io/community/)。
 

@@ -36,7 +36,7 @@
 
 元数据在整条链路上的位置大致如下：
 
-{{< figure src="/images/posts/grafana/437-how-we-made-working-with-prometheus-easier-with-metric-metadata-in-grafanas-explore-view/01-metadata-path.svg" caption="元数据的来源与消费路径：client library 埋点即声明 HELP/TYPE/UNIT，Prometheus v2.15+ 随抓取收下，Grafana v6.6+ 在 Explore 补全中按指标名展示。" >}}
+![元数据的来源与消费路径：client library 埋点即声明 HELP/TYPE/UNIT，Prometheus v2.15+ 随抓取收下，Grafana v6.6+ 在 Explore 补全中按指标名展示。](/images/posts/grafana/437-how-we-made-working-with-prometheus-easier-with-metric-metadata-in-grafanas-explore-view/01-metadata-path.svg)
 
 值得说明的是，从 Prometheus 获取元数据的能力一直都有，走的是 [Scrape Targets Metadata API endpoint](https://prometheus.io/docs/prometheus/latest/querying/api/#querying-target-metadata)；但它通常返回比你需要的多得多的内容——因为它是按抓取目标组织的，信息反而更难找。事实是，多数情况下用户并不关心是哪个抓取目标暴露了元数据，他们关心的是元数据本身是什么。抓取目标的信息本来也会以 label 的形式暴露出来。
 
@@ -48,7 +48,7 @@ Prometheus 的 client libraries 支持写入元数据（`HELP`、`TYPE` 和 `UNI
 
 ## 想进一步了解 Prometheus？
 
-可以看看最近 GrafanaCONline 场次的点播回放：[Prometheus: What the Future Holds](/go/grafanaconline/prometheus-what-the-future-holds/?isource=blog)，主讲人是 Prometheus maintainer Goutham Veeramachaneni。
+可以看看最近 GrafanaCONline 场次的点播回放：[Prometheus: What the Future Holds](https://grafana.com/go/grafanaconline/prometheus-what-the-future-holds/?isource=blog)，主讲人是 Prometheus maintainer Goutham Veeramachaneni。
 
 ---
 

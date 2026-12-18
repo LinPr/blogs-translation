@@ -30,8 +30,7 @@
 
 本版本共包含 45 项增强。其中 11 项已转为 Stable，22 项进入 Beta，12 项进入 Alpha。
 
-{{< figure src="/images/posts/kubernetes/590-kubernetes-v1-31-release/01-release-mix.svg"
-    caption="v1.31 的 45 项增强在三个成熟度上的分布：Stable 意味着行为从此固定，Beta 允许回退，Alpha 则需要显式开启且随时可能调整。" >}}
+![v1.31 的 45 项增强在三个成熟度上的分布：Stable 意味着行为从此固定，Beta 允许回退，Alpha 则需要显式开启且随时可能调整。](/images/posts/kubernetes/590-kubernetes-v1-31-release/01-release-mix.svg)
 
 ## 发布主题与 Logo
 
@@ -39,7 +38,7 @@ Kubernetes v1.31 的发布主题是「Elli」。
 
 Kubernetes v1.31 的 Elli 是一只可爱、开朗的狗，有颗金子般的心，还戴着一顶漂亮的水手帽——这是对庞大而多元的 Kubernetes 贡献者家庭的一次俏皮致意。
 
-Kubernetes v1.31 是项目成功庆祝[第一个十年](/blog/2024/06/06/10-years-of-kubernetes/)之后的第一个版本。自诞生以来，Kubernetes 已经走了很远，而且每个版本仍在朝着令人兴奋的新方向前进。十年之后，回望无数贡献者为此付出的努力、奉献、技艺、智慧与辛劳，令人敬畏。
+Kubernetes v1.31 是项目成功庆祝[第一个十年](https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/)之后的第一个版本。自诞生以来，Kubernetes 已经走了很远，而且每个版本仍在朝着令人兴奋的新方向前进。十年之后，回望无数贡献者为此付出的努力、奉献、技艺、智慧与辛劳，令人敬畏。
 
 然而，尽管运行这个项目需要极其艰巨的付出，愿意一次又一次出现、带着热情、微笑以及为社区做贡献的骄傲感的人，却从来不缺。我们在新老贡献者身上看到的这种「精神」，是一个充满活力的社区——如果我们可以这么说的话，一个「快乐」的社区——的标志。
 
@@ -53,7 +52,7 @@ Kubernetes v1.31 的 Elli 正是为了庆祝这种美好的精神！敬 Kubernet
 
 Kubernetes 对 AppArmor 的支持现在已是 GA。通过在容器 `securityContext` 中设置 `appArmorProfile.type` 字段，即可用 AppArmor 保护你的容器。请注意，在 Kubernetes v1.30 之前，AppArmor 是通过注解控制的；从 v1.30 起改为使用字段控制。建议你从注解迁移出来，开始使用 `appArmorProfile.type` 字段。
 
-想了解更多，请阅读 [AppArmor 教程](/docs/tutorials/security/apparmor/)。这项工作由 [SIG Node](https://github.com/kubernetes/community/tree/master/sig-node) 作为 [KEP #24](https://github.com/kubernetes/enhancements/issues/24) 的一部分完成。
+想了解更多，请阅读 [AppArmor 教程](https://kubernetes.io/docs/tutorials/security/apparmor/)。这项工作由 [SIG Node](https://github.com/kubernetes/community/tree/master/sig-node) 作为 [KEP #24](https://github.com/kubernetes/enhancements/issues/24) 的一部分完成。
 
 ### 提升 kube-proxy 的入站连接可靠性
 
@@ -61,7 +60,7 @@ kube-proxy 提升入站连接可靠性的特性在 v1.31 中已稳定。Kubernet
 
 要使用该特性，kube-proxy 需要作为集群上默认的 service proxy 运行，并且负载均衡器需要支持连接排空。使用该特性无需任何特定改动，它自 v1.30 起在 kube-proxy 中默认启用，并在 v1.31 晋升为稳定。
 
-关于该特性的更多细节，请访问[虚拟 IP 与 Service 代理文档页](/docs/reference/networking/virtual-ips/#external-traffic-policy)。
+关于该特性的更多细节，请访问[虚拟 IP 与 Service 代理文档页](https://kubernetes.io/docs/reference/networking/virtual-ips/#external-traffic-policy)。
 
 这项工作由 [SIG Network](https://github.com/kubernetes/community/tree/master/sig-network) 作为 [KEP #3836](https://github.com/kubernetes/enhancements/issues/3836) 的一部分完成。
 
@@ -69,7 +68,7 @@ kube-proxy 提升入站连接可靠性的特性在 v1.31 中已稳定。Kubernet
 
 PersistentVolume 最后阶段转换时间特性在 v1.31 中转为 GA。该特性新增了一个 `PersistentVolumeStatus` 字段，用于保存 PersistentVolume 最近一次转换到不同阶段的时间戳。启用该特性后，每个 PersistentVolume 对象都会有新字段 `.status.lastTransitionTime`，保存该卷最近一次阶段转换的时间戳。这一变化不是即时生效的：在升级到 Kubernetes v1.31 之后，新字段会在 PersistentVolume 被更新、且首次发生阶段变更（`Pending`、`Bound` 或 `Released`）时被填充。这让你可以测量 PersistentVolume 从 `Pending` 变为 `Bound` 所花的时间，也可用于提供指标与 SLO。
 
-关于该特性的更多细节，请访问 [PersistentVolume 文档页](/docs/concepts/storage/persistent-volumes/)。
+关于该特性的更多细节，请访问 [PersistentVolume 文档页](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)。
 
 这项工作由 [SIG Storage](https://github.com/kubernetes/community/tree/master/sig-storage) 作为 [KEP #3762](https://github.com/kubernetes/enhancements/issues/3762) 的一部分完成。
 
@@ -83,7 +82,7 @@ nftables 后端在 v1.31 中进入 Beta，位于 `NFTablesProxyMode` 特性门�
 
 nftables API 是 iptables API 的后继者，设计目标是比 iptables 提供更好的性能与可扩展性。`nftables` 代理模式能够比 `iptables` 模式更快、更高效地处理 Service 端点变化，也能更高效地在内核中处理数据包（不过这只有在拥有数万个 Service 的集群中才明显）。
 
-截至 Kubernetes v1.31，`nftables` 模式仍相对较新，可能无法与所有网络插件兼容；请查阅你所使用网络插件的文档。该代理模式只在 Linux 节点上可用，且要求内核 5.13 或更高版本。迁移之前请注意，某些特性（尤其是 NodePort Service 相关特性）在 nftables 模式下的实现与 iptables 模式并不完全一致。请查看[迁移指南](/docs/reference/networking/virtual-ips/#migrating-from-iptables-mode-to-nftables)以确认是否需要覆盖默认配置。
+截至 Kubernetes v1.31，`nftables` 模式仍相对较新，可能无法与所有网络插件兼容；请查阅你所使用网络插件的文档。该代理模式只在 Linux 节点上可用，且要求内核 5.13 或更高版本。迁移之前请注意，某些特性（尤其是 NodePort Service 相关特性）在 nftables 模式下的实现与 iptables 模式并不完全一致。请查看[迁移指南](https://kubernetes.io/docs/reference/networking/virtual-ips/#migrating-from-iptables-mode-to-nftables)以确认是否需要覆盖默认配置。
 
 这项工作由 [SIG Network](https://github.com/kubernetes/community/tree/master/sig-network) 作为 [KEP #3866](https://github.com/kubernetes/enhancements/issues/3866) 的一部分完成。
 
@@ -101,7 +100,7 @@ nftables API 是 iptables API 的后继者，设计目标是比 iptables 提供�
 
 ### 绑定 ServiceAccount Token 的改进
 
-`ServiceAccountTokenNodeBinding` 特性在 v1.31 中晋升为 Beta。该特性允许请求一个仅绑定到节点、而不绑定到 Pod 的 token，它会在 token 的 claims 中包含节点信息，并在 token 被使用时校验该节点是否存在。更多信息请阅读[绑定 ServiceAccount Token 文档](/docs/reference/access-authn-authz/service-accounts-admin/#bound-service-account-tokens)。
+`ServiceAccountTokenNodeBinding` 特性在 v1.31 中晋升为 Beta。该特性允许请求一个仅绑定到节点、而不绑定到 Pod 的 token，它会在 token 的 claims 中包含节点信息，并在 token 被使用时校验该节点是否存在。更多信息请阅读[绑定 ServiceAccount Token 文档](https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/#bound-service-account-tokens)。
 
 这项工作由 [SIG Auth](https://github.com/kubernetes/community/tree/master/sig-auth) 作为 [KEP #4193](https://github.com/kubernetes/enhancements/issues/4193) 的一部分完成。
 
@@ -111,7 +110,7 @@ nftables API 是 iptables API 的后继者，设计目标是比 iptables 提供�
 
 Kubernetes 集群中有多个组件会消耗 IP 地址：Node、Pod 与 Service。Node 与 Pod 的 IP 段可以动态改变，因为它们分别依赖基础设施与网络插件。然而 Service 的 IP 段是在集群创建时确定的，以硬编码参数的形式写在 kube-apiserver 里。对于长期运行或规模较大的集群，IP 耗尽一直是个问题——管理员需要扩展、缩小甚至完全替换已分配的 Service CIDR 段。这些操作从来不被原生支持，只能通过复杂而精细的维护操作完成，往往导致集群停机。这个新特性让用户和集群管理员能够以零停机的方式动态修改 Service CIDR 段。
 
-关于该特性的更多细节，请访问[虚拟 IP 与 Service 代理](/docs/reference/networking/virtual-ips/#ip-address-objects)文档页。
+关于该特性的更多细节，请访问[虚拟 IP 与 Service 代理](https://kubernetes.io/docs/reference/networking/virtual-ips/#ip-address-objects)文档页。
 
 这项工作由 [SIG Network](https://github.com/kubernetes/community/tree/master/sig-network) 作为 [KEP #1880](https://github.com/kubernetes/enhancements/issues/1880) 的一部分完成。
 
@@ -121,13 +120,13 @@ Service 的流量分布在 v1.31 中进入 Beta 并默认启用。
 
 在为 Service 网络寻找最佳用户体验与流量工程能力方面经过多轮迭代后，SIG Network 在 Service 规范中实现了 `trafficDistribution` 字段，它作为底层实现做路由决策时的指导原则。
 
-关于该特性的更多细节，请阅读 [1.30 发布博客](/blog/2024/04/17/kubernetes-v1-30-release/#traffic-distribution-for-services-sig-network-https-github-com-kubernetes-community-tree-master-sig-network)，或访问 [Service](/docs/concepts/services-networking/service/#traffic-distribution) 文档页。
+关于该特性的更多细节，请阅读 [1.30 发布博客](https://kubernetes.io/blog/2024/04/17/kubernetes-v1-30-release/#traffic-distribution-for-services-sig-network-https-github-com-kubernetes-community-tree-master-sig-network)，或访问 [Service](https://kubernetes.io/docs/concepts/services-networking/service/#traffic-distribution) 文档页。
 
 这项工作由 [SIG Network](https://github.com/kubernetes/community/tree/master/sig-network) 作为 [KEP #4444](https://github.com/kubernetes/enhancements/issues/4444) 的一部分完成。
 
 ### Kubernetes VolumeAttributesClass ModifyVolume
 
-[VolumeAttributesClass](/docs/concepts/storage/volume-attributes-classes/) API 在 v1.31 中进入 Beta。VolumeAttributesClass 提供了一个通用的、Kubernetes 原生的 API，用于修改预配 IO 之类的动态卷参数。如果厂商支持，它允许工作负载在线纵向扩展卷，以平衡成本与性能。该特性自 Kubernetes 1.29 起处于 Alpha。
+[VolumeAttributesClass](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) API 在 v1.31 中进入 Beta。VolumeAttributesClass 提供了一个通用的、Kubernetes 原生的 API，用于修改预配 IO 之类的动态卷参数。如果厂商支持，它允许工作负载在线纵向扩展卷，以平衡成本与性能。该特性自 Kubernetes 1.29 起处于 Alpha。
 
 这项工作由 [SIG Storage](https://github.com/kubernetes/community/tree/master/sig-storage) 主导，作为 [KEP #3751](https://github.com/kubernetes/enhancements/issues/3751) 的一部分完成。
 
@@ -147,8 +146,7 @@ kubelet 中的 DRA 支持也被更新，使得 kubelet 与控制面之间可以�
 
 下图对比了结构化参数下的分配路径：
 
-{{< figure src="/images/posts/kubernetes/590-kubernetes-v1-31-release/02-dra-alloc.svg"
-    caption="结构化参数把分配动作从控制器搬回调度阶段：调度器在调度 Pod 时即完成 ResourceClaim 分配，kubelet 只负责在节点上准备设备，因此允许控制面与 kubelet 之间存在版本偏差。" >}}
+![结构化参数把分配动作从控制器搬回调度阶段：调度器在调度 Pod 时即完成 ResourceClaim 分配，kubelet 只负责在节点上准备设备，因此允许控制面与 kubelet 之间存在版本偏差。](/images/posts/kubernetes/590-kubernetes-v1-31-release/02-dra-alloc.svg)
 
 > 💡 **译注**：这次重构的关键不是「多了一个 API」，而是**分配决策的时机与位置变了**。controller 模式下，Pod 先在某个节点上跑起来，由一个运行在集群里的驱动控制器事后决定给它哪块设备，于是「调度器以为节点有余量，实际没有」这类问题只能靠重试兜底。结构化参数把设备容量当作可被调度器直接读取的节点资源，让「是否放得下」在调度前就能算清——这也是集群自动扩缩能正确工作的前提。
 
@@ -166,7 +164,7 @@ Kubernetes 社区正在朝着在未来满足更多人工智能（AI）与机器�
 
 通过 Pod 状态暴露设备健康信息，作为新的 Alpha 特性在 v1.31 中加入，默认关闭。
 
-在 Kubernetes v1.31 之前，要判断某个 Pod 是否关联到出故障的设备，需要使用 [PodResources API](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources)。
+在 Kubernetes v1.31 之前，要判断某个 Pod 是否关联到出故障的设备，需要使用 [PodResources API](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources)。
 
 启用该特性后，每个 Pod 的 `.status` 中会为每个容器状态新增 `allocatedResourcesStatus` 字段。`allocatedResourcesStatus` 字段会报告分配给该容器的每个设备的健康信息。
 
@@ -206,11 +204,11 @@ Kubernetes 社区正在朝着在未来满足更多人工智能（AI）与机器�
 
 ### 弃用与移除
 
-随着 Kubernetes 不断发展成熟，为了项目整体的健康度，一些特性会被弃用、移除，或被更好的实现替代。关于这一流程的更多细节，请参阅 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。
+随着 Kubernetes 不断发展成熟，为了项目整体的健康度，一些特性会被弃用、移除，或被更好的实现替代。关于这一流程的更多细节，请参阅 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。
 
 #### cgroup v1 进入维护模式
 
-随着 Kubernetes 持续演化并适应容器编排不断变化的格局，社区决定在 v1.31 中把 cgroup v1 支持移入维护模式。这一转变与整个行业向 [cgroup v2](/docs/concepts/architecture/cgroups/) 迁移的方向一致，后者提供更好的功能、可扩展性以及更一致的接口。Kubernetes 的维护模式意味着不会再有新特性被加入 cgroup v1 支持。关键的安全修复仍会提供，但 bug 修复现在属于尽力而为——重大问题若可行会被修复，但有些问题可能一直悬而未决。
+随着 Kubernetes 持续演化并适应容器编排不断变化的格局，社区决定在 v1.31 中把 cgroup v1 支持移入维护模式。这一转变与整个行业向 [cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/) 迁移的方向一致，后者提供更好的功能、可扩展性以及更一致的接口。Kubernetes 的维护模式意味着不会再有新特性被加入 cgroup v1 支持。关键的安全修复仍会提供，但 bug 修复现在属于尽力而为——重大问题若可行会被修复，但有些问题可能一直悬而未决。
 
 建议你尽早开始切换到 cgroup v2。这一迁移取决于你的架构，包括确认底层操作系统与容器运行时支持 cgroup v2，以及测试工作负载以验证工作负载和应用在 cgroup v2 下运行正常。
 
@@ -230,15 +228,15 @@ Kubernetes 社区正在朝着在未来满足更多人工智能（AI）与机器�
 
 Node 的 `.status.nodeInfo.kubeProxyVersion` 字段在 Kubernetes v1.31 中已被弃用，并将在后续版本中移除。弃用的原因是这个字段的值过去（现在也一样）并不准确：该字段由 kubelet 设置，而 kubelet 并没有关于 kube-proxy 版本、甚至 kube-proxy 是否在运行的可靠信息。
 
-`DisableNodeKubeProxyVersion` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)在 v1.31 中默认置为 `true`，kubelet 将不再尝试为其对应的 Node 设置 `.status.kubeProxyVersion` 字段。
+`DisableNodeKubeProxyVersion` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)在 v1.31 中默认置为 `true`，kubelet 将不再尝试为其对应的 Node 设置 `.status.kubeProxyVersion` 字段。
 
 #### 移除所有云厂商的 in-tree 集成
 
-正如[此前一篇文章](/blog/2024/05/20/completing-cloud-provider-migration/)所强调的，v1.31 发布已移除最后残留的云厂商 in-tree 集成支持。这并不意味着你无法再与云厂商集成，而是你现在**必须**采用推荐的外部集成方式。有些集成属于 Kubernetes 项目本身，有些则是第三方软件。
+正如[此前一篇文章](https://kubernetes.io/blog/2024/05/20/completing-cloud-provider-migration/)所强调的，v1.31 发布已移除最后残留的云厂商 in-tree 集成支持。这并不意味着你无法再与云厂商集成，而是你现在**必须**采用推荐的外部集成方式。有些集成属于 Kubernetes 项目本身，有些则是第三方软件。
 
 这个里程碑标志着所有云厂商集成从 Kubernetes 核心外部化的过程（[KEP-2395](https://github.com/kubernetes/enhancements/blob/master/keps/sig-cloud-provider/2395-removing-in-tree-cloud-providers/README.md)）已经完成——该过程始于 Kubernetes v1.26。这一变更让 Kubernetes 更接近一个真正厂商中立的平台。
 
-关于云厂商集成的更多细节，请阅读我们的 [v1.29 云厂商集成特性博客](/blog/2023/12/14/cloud-provider-integration-changes/)。关于 in-tree 代码移除的更多背景，建议查看 [v1.29 弃用博客](/blog/2023/11/16/kubernetes-1-29-upcoming-changes/#removal-of-in-tree-integrations-with-cloud-providers-kep-2395-https-kep-k8s-io-2395)。
+关于云厂商集成的更多细节，请阅读我们的 [v1.29 云厂商集成特性博客](https://kubernetes.io/blog/2023/12/14/cloud-provider-integration-changes/)。关于 in-tree 代码移除的更多背景，建议查看 [v1.29 弃用博客](https://kubernetes.io/blog/2023/11/16/kubernetes-1-29-upcoming-changes/#removal-of-in-tree-integrations-with-cloud-providers-kep-2395-https-kep-k8s-io-2395)。
 
 后一篇博客还包含了对需要迁移到 v1.29 及更高版本的用户有用的信息。
 
@@ -254,7 +252,7 @@ kubelet 的 `--keep-terminated-pod-volumes` 参数早在 2017 年就被弃用，
 
 #### 移除 CephFS 卷插件
 
-[CephFS 卷插件](/docs/concepts/storage/volumes/#cephfs)在本版本中被移除，`cephfs` 卷类型不再可用。
+[CephFS 卷插件](https://kubernetes.io/docs/concepts/storage/volumes/#cephfs)在本版本中被移除，`cephfs` 卷类型不再可用。
 
 建议改用 [CephFS CSI 驱动](https://github.com/ceph/ceph-csi/)作为第三方存储驱动。如果你在把集群升级到 v1.31 之前使用了 CephFS 卷插件，必须重新部署应用以使用新驱动。
 
@@ -262,7 +260,7 @@ CephFS 卷插件在 v1.28 中已被正式标记为弃用。
 
 #### 移除 Ceph RBD 卷插件
 
-v1.31 发布移除了 [Ceph RBD 卷插件](/docs/concepts/storage/volumes/#rbd)及其 CSI 迁移支持，`rbd` 卷类型不再可用。
+v1.31 发布移除了 [Ceph RBD 卷插件](https://kubernetes.io/docs/concepts/storage/volumes/#rbd)及其 CSI 迁移支持，`rbd` 卷类型不再可用。
 
 建议在集群中改用 [RBD CSI 驱动](https://github.com/ceph/ceph-csi/)。如果你在把集群升级到 v1.31 之前使用了 Ceph RBD 卷插件，必须重新部署应用以使用新驱动。
 
@@ -270,14 +268,14 @@ Ceph RBD 卷插件在 v1.28 中已被正式标记为弃用。
 
 #### 弃用 kube-scheduler 中的非 CSI 卷限制插件
 
-v1.31 发布将弃用所有非 CSI 的卷限制调度插件，并从[默认插件](/docs/reference/scheduling/config/)中移除若干早已弃用的插件，包括：
+v1.31 发布将弃用所有非 CSI 的卷限制调度插件，并从[默认插件](https://kubernetes.io/docs/reference/scheduling/config/)中移除若干早已弃用的插件，包括：
 
 - `AzureDiskLimits`
 - `CinderLimits`
 - `EBSLimits`
 - `GCEPDLimits`
 
-建议改用 `NodeVolumeLimits` 插件，因为上述卷类型都已完成 CSI 迁移，`NodeVolumeLimits` 能够承担与被移除插件相同的功能。如果你在[调度器配置](/docs/reference/scheduling/config/)中显式使用了这些插件，请替换为 `NodeVolumeLimits`。`AzureDiskLimits`、`CinderLimits`、`EBSLimits`、`GCEPDLimits` 将在未来版本中被移除。
+建议改用 `NodeVolumeLimits` 插件，因为上述卷类型都已完成 CSI 迁移，`NodeVolumeLimits` 能够承担与被移除插件相同的功能。如果你在[调度器配置](https://kubernetes.io/docs/reference/scheduling/config/)中显式使用了这些插件，请替换为 `NodeVolumeLimits`。`AzureDiskLimits`、`CinderLimits`、`EBSLimits`、`GCEPDLimits` 将在未来版本中被移除。
 
 这些插件自 Kubernetes v1.14 起就已弃用，因此将从默认调度器插件列表中移除。
 
@@ -293,8 +291,7 @@ v1.31 发布将弃用所有非 CSI 的卷限制调度插件，并从[默认插�
 
 下图对比两种行为：
 
-{{< figure src="/images/posts/kubernetes/590-kubernetes-v1-31-release/03-queueing-hint.svg"
-    caption="开启 SchedulerQueueingHints 后，不可调度 Pod 的更新不再无条件入队，而是先经过 QueueingHint 判断——判断依据从「有更新」变成「更新可能有用」。" >}}
+![开启 SchedulerQueueingHints 后，不可调度 Pod 的更新不再无条件入队，而是先经过 QueueingHint 判断——判断依据从「有更新」变成「更新可能有用」。](/images/posts/kubernetes/590-kubernetes-v1-31-release/03-queueing-hint.svg)
 
 **自定义调度器插件开发者需要采取的行动**：
 如果插件对 Pod 的拒绝可以通过更新未调度的 Pod 本身来解除，那么插件必须为 Pod/Update 事件实现 QueueingHint。举例：假设你开发了一个自定义插件，它拒绝带有 `schedulable=false` 标签的 Pod。由于带有 `schedulable=false` 标签的 Pod 在该标签被移除后就变得可调度，这个插件就应为 Pod/Update 事件实现 QueueingHint，在未调度 Pod 上发生此类标签变更时返回 Queue。更多细节见 PR [#122234](https://github.com/kubernetes/kubernetes/pull/122234)。
@@ -307,9 +304,9 @@ kubelet 的 `--keep-terminated-pod-volumes` 参数早在 2017 年就被弃用，
 
 ## 可用性
 
-Kubernetes v1.31 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.31.0) 或 [Kubernetes 下载页](/releases/download/)下载。
+Kubernetes v1.31 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.31.0) 或 [Kubernetes 下载页](https://kubernetes.io/releases/download/)下载。
 
-想开始使用 Kubernetes，请查看这些[交互式教程](/docs/tutorials/)，或使用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.31。
+想开始使用 Kubernetes，请查看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或使用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 v1.31。
 
 ## 发布团队
 

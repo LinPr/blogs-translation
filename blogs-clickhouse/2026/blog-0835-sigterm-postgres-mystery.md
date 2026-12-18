@@ -185,7 +185,7 @@ Postgres 通过 `LockAcquire` 对传入的事务 ID 加锁，这一步会挂起�
 2. 如果 `LockAcquire` 需要等待，它同时也处理中断。由于这个函数是围绕「在 `LockAcquire` 里等待」设计的，睡眠分支只是为瞬时情况准备的，所以循环内部没有处理中断的代码。**这就是让 backend 进程变得「杀不死」的原因。**
 3. 我们不会上报自己正在等待某个外部操作，因为这本该由 `LockAcquire` 来处理。普通用户唯一能察觉到 slot 创建卡在这里的办法是看日志，而日志里仍然会提到需要等更早的事务结束。在主库上，同样的等待会出现在系统表里。
 
-{{< figure src="/images/posts/clickhouse/blog-0835-sigterm-postgres-mystery/01-loop.svg" caption="XactLockTableWait 在热备上的失效路径：LockAcquire 立即返回使「阻塞等待」退化为 1ms 忙等，而循环体内没有 CHECK_FOR_INTERRUPTS，于是既退不出去也收不到 SIGTERM。" >}}
+![XactLockTableWait 在热备上的失效路径：LockAcquire 立即返回使「阻塞等待」退化为 1ms 忙等，而循环体内没有 CHECK_FOR_INTERRUPTS，于是既退不出去也收不到 SIGTERM。](/images/posts/clickhouse/blog-0835-sigterm-postgres-mystery/01-loop.svg)
 
 这个问题很好地说明了：写得再好的代码，也可能因为被无意中卷入了它并非为之设计的事情而出问题。在任何有相当复杂度的代码库里，这种事都会发生。
 

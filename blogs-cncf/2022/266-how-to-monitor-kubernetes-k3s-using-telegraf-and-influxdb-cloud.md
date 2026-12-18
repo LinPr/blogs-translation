@@ -33,15 +33,13 @@
 
 [InfluxDB Cloud](https://www.influxdata.com/products/influxdb-cloud/?utm_source=vendor&utm_medium=referral&utm_campaign=2022-10_k8-demo_global&utm_content=tns)：从外部做监控是理想选择，因为如果在集群内部做监控，节点挂了监控方案也跟着挂，那就毫无意义了。你可以[在这里](https://cloud2.influxdata.com/signup/)免费获得 InfluxDB 账号。
 
-{{< figure src="/images/posts/cncf/266-how-to-monitor-kubernetes-k3s-using-telegraf-and-influxdb-cloud/02-out-of-cluster.svg"
-    caption="把时序库放在集群内与放在集群外的对比：观测系统的可用性必须高于被观测对象，否则故障时刻拿不到最需要的数据。" >}}
+![把时序库放在集群内与放在集群外的对比：观测系统的可用性必须高于被观测对象，否则故障时刻拿不到最需要的数据。](/images/posts/cncf/266-how-to-monitor-kubernetes-k3s-using-telegraf-and-influxdb-cloud/02-out-of-cluster.svg)
 
 接下来，我们需要安装 [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/?utm_source=vendor&utm_medium=referral&utm_campaign=2022-10_k8-demo_global&utm_content=tns) 的 Helm chart，具体是[这一个](https://artifacthub.io/packages/helm/telegraf-ds-k3s/telegraf-ds-k3s)，因为它不带 Docker engine 支持——如果你跑的是 K3s，本来也不需要它。
 
 下图示意采集侧的结构：
 
-{{< figure src="/images/posts/cncf/266-how-to-monitor-kubernetes-k3s-using-telegraf-and-influxdb-cloud/01-collect.svg"
-    caption="Telegraf 的采集面：DaemonSet 在每个 K3s 节点各跑一个 Pod，用 inputs.* 采集主机、Kubernetes 与进程指标，再通过 influxdb_v2 输出插件写到集群外的 InfluxDB Cloud。" >}}
+![Telegraf 的采集面：DaemonSet 在每个 K3s 节点各跑一个 Pod，用 inputs.* 采集主机、Kubernetes 与进程指标，再通过 influxdb_v2 输出插件写到集群外的 InfluxDB Cloud。](/images/posts/cncf/266-how-to-monitor-kubernetes-k3s-using-telegraf-and-influxdb-cloud/01-collect.svg)
 
 ## 配置 InfluxDB Cloud
 

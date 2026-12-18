@@ -44,8 +44,7 @@ LitmusChaos 2.13.0 已于 10 月 15 日发布，核心组件、混沌中心（Ch
 
 一次 Litmus 实验从声明到出结果的链路如下，本期发布说明里的多数改动都落在这条链路的某一段上：
 
-{{< figure src="/images/posts/cncf/271-chaos-engineering-with-litmuschaos-october-2022-update/01-experiment-flow.svg"
-    caption="ChaosEngine 声明目标，chaos-operator 建 chaos-runner，runner 拉起 experiment Pod 注入故障，probe 按定义判定是否通过，结果写进 chaos-result——本次发布分别收敛了其中 probe 判定与结果 schema 两段。" >}}
+![ChaosEngine 声明目标，chaos-operator 建 chaos-runner，runner 拉起 experiment Pod 注入故障，probe 按定义判定是否通过，结果写进 chaos-result——本次发布分别收敛了其中 probe 判定与结果 schema 两段。](/images/posts/cncf/271-chaos-engineering-with-litmuschaos-october-2022-update/01-experiment-flow.svg)
 
 ### 发布说明（2.14.0）
 

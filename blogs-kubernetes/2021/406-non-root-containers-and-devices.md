@@ -22,7 +22,7 @@
 
 ---
 
-Pod `securityContext` 中与用户/组 ID 相关的安全设置，在用户想在 Linux 上部署使用加速器设备（通过 [Kubernetes Device Plugins](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)）的容器时会引发问题。本文讨论这个问题，并介绍到目前为止为它做的工作。这不是一篇讲[这个 k/k issue](https://github.com/kubernetes/kubernetes/issues/92211) 如何被修好的长篇故事。
+Pod `securityContext` 中与用户/组 ID 相关的安全设置，在用户想在 Linux 上部署使用加速器设备（通过 [Kubernetes Device Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)）的容器时会引发问题。本文讨论这个问题，并介绍到目前为止为它做的工作。这不是一篇讲[这个 k/k issue](https://github.com/kubernetes/kubernetes/issues/92211) 如何被修好的长篇故事。
 
 相反，本文旨在提升大家对这个问题以及重要设备用例的关注。之所以需要这样做，是因为 Kubernetes 正在推进相关新特性，例如对 user namespace 的支持。
 
@@ -30,7 +30,7 @@ Pod `securityContext` 中与用户/组 ID 相关的安全设置，在用户想�
 
 在 Kubernetes 中运行容器的关键安全原则之一是**最小权限原则**。Pod/容器的 `securityContext` 指定了为实现这一点要设置的配置项，例如 Linux capabilities、MAC 策略，以及用户/组 ID 取值。
 
-此外，集群管理员还能借助 [PodSecurityPolicy](/docs/concepts/security/pod-security-policy/)（已废弃）或 [Pod Security Admission](/docs/concepts/security/pod-security-admission/)（alpha）这类工具，对部署到集群中的 Pod 强制实施期望的安全设置。这些设置可能要求容器必须 `runAsNonRoot`，或者禁止以 root 的组 ID 出现在 `runAsGroup` 或 `supplementalGroups` 中。
+此外，集群管理员还能借助 [PodSecurityPolicy](https://kubernetes.io/docs/concepts/security/pod-security-policy/)（已废弃）或 [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/)（alpha）这类工具，对部署到集群中的 Pod 强制实施期望的安全设置。这些设置可能要求容器必须 `runAsNonRoot`，或者禁止以 root 的组 ID 出现在 `runAsGroup` 或 `supplementalGroups` 中。
 
 在 Kubernetes 中，kubelet 构建要提供给容器的 [`Device`](https://pkg.go.dev/k8s.io/cri-api@v0.22.1/pkg/apis/runtime/v1#Device) 资源列表（依据来自 Device Plugins 的输入），并把该列表包含在发给 CRI 容器运行时的 CreateContainer CRI 消息里。每个 `Device` 携带的信息很少：宿主/容器设备路径，以及期望的 devices cgroup 权限。
 
@@ -65,8 +65,7 @@ CRI 容器运行时（containerd、CRI-O）负责从宿主为每个 `Device` 获
 
 下图是设备权限落地的完整链路，问题就出在「补齐设备 uid/gid」这一步：
 
-{{< figure src="/images/posts/kubernetes/406-non-root-containers-and-devices/01-device-ownership.svg"
-    caption="CRI 只传设备路径与 cgroup 权限，设备节点的 uid/gid 由容器运行时补齐后再写进 OCI config.json，由 runc 落到容器 namespace。" >}}
+![CRI 只传设备路径与 cgroup 权限，设备节点的 uid/gid 由容器运行时补齐后再写进 OCI config.json，由 runc 落到容器 namespace。](/images/posts/kubernetes/406-non-root-containers-and-devices/01-device-ownership.svg)
 
 ## 问题是怎么解决的？
 
@@ -120,7 +119,7 @@ render:x:133:
 
 #### 注意：
 
-[Rootless 模式](/docs/tasks/administer-cluster/kubelet-in-userns/)与设备不被支持。
+[Rootless 模式](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-in-userns/)与设备不被支持。
 
 在容器 namespace 内更新属主是合理的，因为只有该用户进程会访问这个设备。只有 `runAsUser`/`runAsGroup` 会被考虑，例如容器镜像里的 `USER` 设置目前是被忽略的。
 
@@ -132,8 +131,7 @@ render:x:133:
 
 下图对比开关打开前后的设备属主：
 
-{{< figure src="/images/posts/kubernetes/406-non-root-containers-and-devices/02-before-after.svg"
-    caption="同一个 securityContext 下，默认行为让设备 uid/gid 保持宿主值从而拒绝非 root 进程，开启开关后设备属主被改成 runAsUser/runAsGroup。" >}}
+![同一个 securityContext 下，默认行为让设备 uid/gid 保持宿主值从而拒绝非 root 进程，开启开关后设备属主被改成 runAsUser/runAsGroup。](/images/posts/kubernetes/406-non-root-containers-and-devices/02-before-after.svg)
 
 > 💡 **译注**：为什么选「改设备属主」而不是「把用户加进宿主组」？后者要动容器的 `supplementalGroups`，而组的数字 ID 是节点发行版相关的、无法在 Pod 清单里静态写死，还会把 Pod 与特定节点的 /etc/group 绑死。前者把改动限制在容器 namespace 内：宿主的 `/dev/foo` 一个字节都没变，容器里看到的才是被 chown 过的那一份。代价是这条路径依赖 `mknod`/`chmod` 能在 user namespace 内成功，所以 rootless 模式被明确排除。
 

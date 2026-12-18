@@ -43,7 +43,7 @@
 
 > 💡 **译注**：repeat 之所以必须先有 Multi-Value，是因为它的语义是「把一段定义按取值集合展开成 N 份」——单值变量永远只有一个取值，展开出来的份数恒为 1，这个功能就没有意义。实现在前端渲染阶段：磁盘上那份 dashboard JSON 只有一个 row 定义，浏览器按当前选中的取值在内存里复制出多份并逐份代入变量。这解释了两个常见困惑：为什么改了变量取值后 row 会突然变多或消失（不是保存了，是重渲染了），以及为什么 panel 里必须写 `$host` 而不是写死主机名（否则复制出来的每份查询都一样）。
 
-{{< figure src="/images/posts/grafana/014-grafana-2-1-released/01-repeat-expansion.svg" caption="repeat 的展开过程：多值变量 $host 的取值集合，让一份 row 定义在浏览器里被复制成三份并逐份代入变量；存储里的 dashboard JSON 始终只有一份。" >}}
+![repeat 的展开过程：多值变量 $host 的取值集合，让一份 row 定义在浏览器里被复制成三份并逐份代入变量；存储里的 dashboard JSON 始终只有一份。](/images/posts/grafana/014-grafana-2-1-released/01-repeat-expansion.svg)
 
 ### Dashboard 链接与导航
 
@@ -87,7 +87,7 @@ Grafana 现在可以索引从某个目录本地保存为 JSON 的 dashboard。�
 
 这个版本的 Grafana 增加了一个新的用户角色：「Read-only Editor」。这个角色的行为和 Grafana 2.0 里的 Viewer 角色完全一样：你可以编辑图表和查询，但不能保存 dashboard。在 Grafana 2.1 中 Viewer 角色做了修改，被赋予该角色的用户不能再编辑 panel。
 
-{{< figure src="/images/posts/grafana/014-grafana-2-1-released/02-auth-paths.svg" caption="三条新认证入口（LDAP / Basic Auth / Auth Proxy）最终都收敛到同一套组织角色；2.1 把旧 Viewer 的编辑能力搬到了 Read-only Editor，Viewer 只剩只读。" >}}
+![三条新认证入口（LDAP / Basic Auth / Auth Proxy）最终都收敛到同一套组织角色；2.1 把旧 Viewer 的编辑能力搬到了 Read-only Editor，Viewer 只剩只读。](/images/posts/grafana/014-grafana-2-1-released/02-auth-paths.svg)
 
 ---
 

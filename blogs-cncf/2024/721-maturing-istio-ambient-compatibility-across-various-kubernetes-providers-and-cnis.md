@@ -61,8 +61,7 @@ Istio 是一个 service mesh，按严格定义，所有 service mesh 都**不是
 
 下图把两种模型的差别压缩成一句话——「规则写在哪个 network namespace」：
 
-{{< figure src="/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/01-compare-models.svg"
-    caption="旧模型在 host netns 写规则，与主 CNI 争夺同一块地盘；新模型在 Pod netns 内写规则，主 CNI 完全不感知。" >}}
+![旧模型在 host netns 写规则，与主 CNI 争夺同一块地盘；新模型在 Pod netns 内写规则，主 CNI 完全不感知。](/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/01-compare-models.svg)
 
 ### 应对挑战
 
@@ -131,8 +130,7 @@ Linux namespace 在概念上与 Kubernetes namespace 很像——都是逻辑标
 
 下图是应用 Pod 加入 ambient mesh 的流程：
 
-{{< figure src="/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/02-inpod-flow.svg"
-    caption="新模型的四步：istio-cni 发现的 Pod → CNI 插件在 Pod netns 内写重定向规则 → 通过 Unix domain socket 把 netns 文件描述符交给 ztunnel → ztunnel 在 Pod netns 内监听 15008/15006/15001。" >}}
+![新模型的四步：istio-cni 发现的 Pod → CNI 插件在 Pod netns 内写重定向规则 → 通过 Unix domain socket 把 netns 文件描述符交给 ztunnel → ztunnel 在 Pod netns 内监听 15008/15006/15001。](/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/02-inpod-flow.svg)
 
 一旦 Pod 被成功加入 ambient mesh，进出 mesh 中 Pod 的流量将一如既往地由 Istio 默认用 mTLS 全面加密。
 
@@ -140,8 +138,7 @@ Linux namespace 在概念上与 Kubernetes namespace 很像——都是逻辑标
 
 下面这张图说明在新模型下加密流量如何在 ambient mesh 的 Pod 之间流动：
 
-{{< figure src="/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/03-encrypted-path.svg"
-    caption="Pod A 的 netns 内被重定向进 ztunnel，mTLS 加密后出网，对端节点的 ztunnel 解密并送入 Pod B 的 netns；两个节点之间走的是普通加密报文。" >}}
+![Pod A 的 netns 内被重定向进 ztunnel，mTLS 加密后出网，对端节点的 ztunnel 解密并送入 Pod B 的 netns；两个节点之间走的是普通加密报文。](/images/posts/cncf/721-maturing-istio-ambient-compatibility-across-various-kubernetes-providers-and-cnis/03-encrypted-path.svg)
 
 而且和以前一样，来自 mesh 外部的未加密明文流量仍然可以被处理和施加策略，以覆盖需要这种做法的场景。
 

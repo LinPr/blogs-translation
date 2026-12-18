@@ -166,7 +166,7 @@ FROM <table with AggregatingMergeTree engine>
 GROUP BY town;
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0380-clickhouse_vs_elasticsearch_mechanics_of_count_aggregations/02-flow.svg" caption="增量聚合的三步：写入时用 -State 把部分聚合状态存进 AggregatingMergeTree，后台 merge 持续把这些状态两两合并（每条原始值只参与一次聚合），查询时用 -Merge 把状态折叠成最终值。" >}}
+![增量聚合的三步：写入时用 -State 把部分聚合状态存进 AggregatingMergeTree，后台 merge 持续把这些状态两两合并（每条原始值只参与一次聚合），查询时用 -Merge 把状态折叠成最终值。](/images/posts/clickhouse/blog-0380-clickhouse_vs_elasticsearch_mechanics_of_count_aggregations/02-flow.svg)
 
 #### Elasticsearch
 
@@ -193,7 +193,7 @@ Elasticsearch 算出的 ③ 结果里，`Town 2` 的计数值和排名都是错�
 
 > Elasticsearch 也会利用 SIMD 硬件单元，它[基于](https://cr.openjdk.org/~vlivanov/talks/2019_CodeOne_MTE_Vectors.pdf) JVM 的自动向量化和 Java [Panama Vector API](https://github.com/apache/lucene/pull/12311)。此外，[从](https://www.elastic.co/blog/whats-new-elasticsearch-platform-8-12-0) Elasticsearch 8.12 起，查询处理线程可以并行搜索[段（segment）](https://github.com/ClickHouse/examples/blob/main/blog-examples/clickhouse-vs-elasticsearch/on-disk-format-and-insert-processing/README.md#elasticsearch)，但 `terms aggregation` 是[例外](https://www.elastic.co/blog/whats-new-elasticsearch-platform-8-12-0)。因为把上述技术作用在 segment 而不是 shard 上，会带来同样的精度问题。由于一个 shard 由多个 segment 组成，这还会让每个处理线程的工作量随 `shard size` 参数一起成倍增加。
 
-{{< figure src="/images/posts/clickhouse/blog-0380-clickhouse_vs_elasticsearch_mechanics_of_count_aggregations/01-compare.svg" caption="两种 count 聚合模型的对照：ClickHouse 在列值、part、分片三级并行并精确合并部分聚合状态；Elasticsearch 每个 shard 固定一个线程算本地 top n，跨分片时计数默认近似，精度只能靠调大 shard_size 换取。" >}}
+![两种 count 聚合模型的对照：ClickHouse 在列值、part、分片三级并行并精确合并部分聚合状态；Elasticsearch 每个 shard 固定一个线程算本地 top n，跨分片时计数默认近似，精度只能靠调大 shard_size 换取。](/images/posts/clickhouse/blog-0380-clickhouse_vs_elasticsearch_mechanics_of_count_aggregations/01-compare.svg)
 
 ### 精度
 

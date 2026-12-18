@@ -21,7 +21,7 @@
 
 ---
 
-作为一名 SRE 工程经理和 Grafana Champion，我相信有韧性且可持续的云体验始于强大的可观测性。这项工作要从确保内部服务满足最高运营标准开始——这就是为什么我的工程团队高度依赖 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt)、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)、[Pyroscope](/oss/pyroscope/?pg=blog&plcmt=body-txt)、[OpenSearch](https://opensearch.org/) 和 [Jaeger](https://www.jaegertracing.io/) 来驱动我们的可观测性策略。
+作为一名 SRE 工程经理和 Grafana Champion，我相信有韧性且可持续的云体验始于强大的可观测性。这项工作要从确保内部服务满足最高运营标准开始——这就是为什么我的工程团队高度依赖 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt)、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)、[Pyroscope](https://grafana.com/oss/pyroscope/?pg=blog&plcmt=body-txt)、[OpenSearch](https://opensearch.org/) 和 [Jaeger](https://www.jaegertracing.io/) 来驱动我们的可观测性策略。
 
 这项实践的基础组件之一是分布式追踪。Jaeger 之类的工具让我们能在一个请求穿越复杂微服务架构的过程中描绘其生命周期，瞬间定位延迟瓶颈。随着微服务数量不断增长，团队迅速采用了追踪，让插桩成为标准实践。然而这种成功带来了新挑战：追踪后端本身承受了巨大压力。
 
@@ -33,11 +33,11 @@
 
 这正是合成监控登场的地方。它把剧本翻了过来——不再被动地从可能已受损的实时流量中收集指标，合成监控让你模拟用户旅程，以收集关于服务质量的明确事实。它通过以高频间隔（例如每五分钟）运行的检查、用一个虚拟用户，帮助你从外部世界持续监控生产环境。
 
-为此，我们转向了 **[Grafana k6](/docs/k6/latest/?pg=blog&plcmt=body-txt)**——这个帮助你验证系统在极端负载下性能的开源性能测试工具。k6 也很适合把合成监控作为一种独立的、持续的实践来实施。
+为此，我们转向了 **[Grafana k6](https://grafana.com/docs/k6/latest/?pg=blog&plcmt=body-txt)**——这个帮助你验证系统在极端负载下性能的开源性能测试工具。k6 也很适合把合成监控作为一种独立的、持续的实践来实施。
 
 这种方式让我们能在真实的单用户问题发生的瞬间收到告警。通过部署轻量 k6 探针，我们可以持续查询 Jaeger 读路径，建立关于其真实延迟的独立、一致的信号，这对设定可靠的 SLO 和排定工程改进优先级至关重要。
 
-***注**：虽然本文探讨如何用 Grafana k6 支撑合成监控用例，Grafana Labs 也提供 [Grafana Cloud Synthetic Monitoring](/products/cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，这是一个完全托管的云服务方案，用于主动监控关键用户旅程。Grafana Cloud Synthetic Monitoring 由 Grafana k6 OSS 驱动。*
+***注**：虽然本文探讨如何用 Grafana k6 支撑合成监控用例，Grafana Labs 也提供 [Grafana Cloud Synthetic Monitoring](https://grafana.com/products/cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，这是一个完全托管的云服务方案，用于主动监控关键用户旅程。Grafana Cloud Synthetic Monitoring 由 Grafana k6 OSS 驱动。*
 
 ### 对 SRE 团队的关键收益
 

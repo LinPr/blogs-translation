@@ -78,19 +78,19 @@ Managed VictoriaMetrics 的成本很容易提前规划，因为它不取决于�
 
 我们来看看一个 2vCPU、4GB RAM 的 Managed VictoriaMetrics 实例能承载怎样的负载。为这次测试，我们用 [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) 以 5 秒间隔 scrape 1000 台 [node-exporter](https://github.com/prometheus/node_exporter) 主机（benchmark 可在[此仓库](https://github.com/VictoriaMetrics/rw-benchmark)获取，你可以在自己的 Managed VictoriaMetrics 实例上验证下面的数字）：
 
-[](/blog/dbaas-announcement/vm-stats.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。性能统计。
+[](https://victoriametrics.com/blog/dbaas-announcement/vm-stats.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。性能统计。
 
 从截图看，Managed VictoriaMetrics 从 vmagent 接收每秒 211K samples。[Active time series](https://docs.victoriametrics.com/FAQ.html#what-is-an-active-time-series) 数量约为 100 万。在已收集 1080 亿 sample 的情况下，压缩率约为每 sample 0.6 字节。这意味着 1TB 磁盘足以在 **211K samples/sec 的摄入速率下保留 10 周以上的数据**。
 
 该 benchmark 还通过运行 node-exporter 的真实[告警规则](https://github.com/VictoriaMetrics/prometheus-benchmark/blob/main/chart/files/alerts.yaml)（求值间隔 30s）产生查询负载：
 
-[](/blog/dbaas-announcement/read-load.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。读负载。
+[](https://victoriametrics.com/blog/dbaas-announcement/read-load.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。读负载。
 
 上图中的 **Query Duration** 面板显示，该工作负载的查询耗时中位数为 14ms。
 
 我们来看 Managed VictoriaMetrics 在承载这类工作负载时的内存与 CPU 资源占用：
 
-[](/blog/dbaas-announcement/resources.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。资源占用。
+[](https://victoriametrics.com/blog/dbaas-announcement/resources.webp)benchmark 期间 VictoriaMetrics 官方 Grafana 仪表盘的截图。资源占用。
 
 2vCPU、4GB RAM 的 Managed VictoriaMetrics 实例在 benchmark 期间使用了约 **50% 的可用**资源。这意味着它还能承载 2 倍的工作负载。
 

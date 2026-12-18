@@ -248,7 +248,7 @@ Marts（消费）：
 
 ---
 
-{{< figure src="/images/posts/clickhouse/blog-0544-how-to-set-up-clickhouse-for-agentic-analytics/01-flow.svg" caption="一个 warehouse 内的四类 service 共享同一份对象存储，按负载各自分配算力；只有 LLM service 是只读的，且只被授予 marts 库的查询权限。" >}}
+![一个 warehouse 内的四类 service 共享同一份对象存储，按负载各自分配算力；只有 LLM service 是只读的，且只被授予 marts 库的查询权限。](/images/posts/clickhouse/blog-0544-how-to-set-up-clickhouse-for-agentic-analytics/01-flow.svg)
 
 ## 最后：把 AI 请进来
 

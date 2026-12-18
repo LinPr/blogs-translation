@@ -42,8 +42,7 @@ Server-side Apply 的工作方式是：追踪系统中的哪个操作者改动�
 
 当有人执行 apply 时，我们就可以利用 `managedFields` 里存的信息来报告相关冲突，并帮助合并算法做出正确的处理。
 
-{{< figure src="/images/posts/kubernetes/326-kubernetes-1.18-feature-server-side-apply-beta-2/01-managed-fields-flow.svg"
-    caption="一次 server-side apply 的路径：apiserver 把请求体与现状 diff，合并后把「字段 → 管理者」写进对象 metadata 的 managedFields；与其他操作者撞车时返回冲突，可用 --force-conflicts 重新 apply 夺取所有权。" >}}
+![一次 server-side apply 的路径：apiserver 把请求体与现状 diff，合并后把「字段 → 管理者」写进对象 metadata 的 managedFields；与其他操作者撞车时返回冲突，可用 --force-conflicts 重新 apply 夺取所有权。](/images/posts/kubernetes/326-kubernetes-1.18-feature-server-side-apply-beta-2/01-managed-fields-flow.svg)
 
 ## 1.18 之前它不就已经是 Beta 了吗？
 

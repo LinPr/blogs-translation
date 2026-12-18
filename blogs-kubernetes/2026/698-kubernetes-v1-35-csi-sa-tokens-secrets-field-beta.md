@@ -40,7 +40,7 @@ CSI 规范里的 `NodePublishVolumeRequest` 本来就有 `secrets` 字段，正�
 
 下图对比了 token 的两条投递路径：
 
-{{< figure src="/images/posts/kubernetes/698-kubernetes-v1-35-csi-sa-tokens-secrets-field-beta/01-two-paths.svg" caption="同一个 Service Account Token，放进 volume_context 会被 gRPC 日志带出来，放进 secrets 字段则由 protosanitizer 自动脱敏；开关默认关闭，驱动 opt-in 后才切换。" >}}
+![同一个 Service Account Token，放进 volume_context 会被 gRPC 日志带出来，放进 secrets 字段则由 protosanitizer 自动脱敏；开关默认关闭，驱动 opt-in 后才切换。](/images/posts/kubernetes/698-kubernetes-v1-35-csi-sa-tokens-secrets-field-beta/01-two-paths.svg)
 
 ## opt-in 机制如何工作
 
@@ -125,7 +125,7 @@ CSI 驱动作者在采用该特性时必须遵循特定的顺序，以避免破�
 
 下图把这个顺序串成时间线：
 
-{{< figure src="/images/posts/kubernetes/698-kubernetes-v1-35-csi-sa-tokens-secrets-field-beta/02-rollout-order.svg" caption="切换开关的安全顺序：驱动先具备 fallback 能力，控制面与节点依次升级，DaemonSet 全量滚动完成后，才把 CSIDriver 上的开关翻到 true。" >}}
+![切换开关的安全顺序：驱动先具备 fallback 能力，控制面与节点依次升级，DaemonSet 全量滚动完成后，才把 CSIDriver 上的开关翻到 true。](/images/posts/kubernetes/698-kubernetes-v1-35-csi-sa-tokens-secrets-field-beta/02-rollout-order.svg)
 
 ### 重要约束
 

@@ -91,7 +91,7 @@ cpu.weight = ⌈10^(L²/612 + 125L/612 - 7/34)⌉，其中 L = log₂(cpu.shares
 
 原文在这里配了两张函数曲线图：一张是完整的映射曲线，另一张放大到关键段，说明这条「近似线性」的曲线在三个锚点上被刻意弯折。下面这张图把等效的数值结果直接摆出来对照：
 
-{{< figure src="/images/posts/kubernetes/707-new-cgroup-v1-to-v2-cpu-conversion-formula/01-weight-compare.svg" caption="同一个 CPU request 在两套公式下的结果：线性公式把 1 CPU 算成 39、100m 算成 4，双双跌破 cgroup v2 的默认权重 100 与可用粒度；二次公式让 1 CPU 落到 102、100m 落到 17，分别贴近默认值与可分配的粒度。" >}}
+![同一个 CPU request 在两套公式下的结果：线性公式把 1 CPU 算成 39、100m 算成 4，双双跌破 cgroup v2 的默认权重 100 与可用粒度；二次公式让 1 CPU 落到 102、100m 落到 17，分别贴近默认值与可分配的粒度。](/images/posts/kubernetes/707-new-cgroup-v1-to-v2-cpu-conversion-formula/01-weight-compare.svg)
 
 > 💡 **译注**：为什么一个换算公式值得单独发博客？因为 `cpu.weight` 不是「CPU 配额」，而是 CFS 的**比例份额权重**——只有在 CPU 被争抢时它才生效，生效方式是「按权重比例切分 CPU 时间」。所以它的绝对值本身没有意义，**相对值**才有意义。cgroup v1 时代 Kubernetes 让 1 CPU 的容器拿到 1024，正好等于系统默认值，语义是「这个容器和宿主机上的普通进程同等重要」；线性公式换成 weight 39 之后，同一个容器在争抢时就只能拿到约 39/(39+100) 的时间片，优先级被悄悄改掉了。这就是为什么新公式宁可复杂，也要让 1024 精确落在 100 上：保持语义，而不是保持数值比例。
 

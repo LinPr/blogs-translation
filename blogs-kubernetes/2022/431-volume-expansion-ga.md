@@ -55,7 +55,7 @@ kubectl describe pvc <pvc>
 
 但并非每种卷类型默认可扩容。有些卷类型，比如 in-tree 的 hostpath 卷，根本不可扩容。对 CSI 卷来说，CSI 驱动必须在 controller service 或 node service 中（或按需在两处）具备 `EXPAND_VOLUME` 能力。请查阅你所使用 CSI 驱动的文档，确认它是否支持卷扩容。
 
-支持卷扩容的 in-tree 卷类型，请参考卷扩容文档：[Expanding Persistent Volumes](/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims)。
+支持卷扩容的 in-tree 卷类型，请参考卷扩容文档：[Expanding Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims)。
 
 总的来说，为了对"哪些卷能被扩容"保留一定控制权，只有那些动态供给、且其 StorageClass 的 `allowVolumeExpansion` 参数被设为 `true` 的 PVC 才可扩容。
 
@@ -75,8 +75,7 @@ allowVolumeExpansion: true
 
 下图示意一次扩容请求要经过哪些环节才会真正落到存储上：
 
-{{< figure src="/images/posts/kubernetes/431-volume-expansion-ga/01-expand-path.svg"
-    caption="PVC 扩容请求的处理链路：用户改 PVC → StorageClass 的 allowVolumeExpansion 放行 → CSI 驱动以 EXPAND_VOLUME 能力执行卷与文件系统扩容。" >}}
+![PVC 扩容请求的处理链路：用户改 PVC → StorageClass 的 allowVolumeExpansion 放行 → CSI 驱动以 EXPAND_VOLUME 能力执行卷与文件系统扩容。](/images/posts/kubernetes/431-volume-expansion-ga/01-expand-path.svg)
 
 ### 在线扩容与离线扩容的对比
 
@@ -88,14 +87,13 @@ allowVolumeExpansion: true
 
 卷扩容刚作为 alpha 特性引入时，Kubernetes 只支持节点上的离线文件系统扩容，因此要求用户重启 Pod 才能完成文件系统 resize。这一行为已经改变：无论底层 PersistentVolume 是在线还是离线，Kubernetes 都会尽力满足 resize 请求。如果你的存储提供方支持在线扩容，那么扩容完成不需要重启任何 Pod。
 
-{{< figure src="/images/posts/kubernetes/431-volume-expansion-ga/02-online-vs-offline.svg"
-    caption="在线与离线两条扩容路径的差别：前者在 Pod 运行中完成卷与文件系统扩容，后者在驱动只支持离线时才需要重建 Pod。" >}}
+![在线与离线两条扩容路径的差别：前者在 Pod 运行中完成卷与文件系统扩容，后者在驱动只支持离线时才需要重建 Pod。](/images/posts/kubernetes/431-volume-expansion-ga/02-online-vs-offline.svg)
 
 > 💡 **译注**：卷扩容被拆成"卷侧扩容"和"文件系统侧扩容"两步，是因为绝大多数存储后端只能在块设备层面把卷做大，而 ext4/xfs 这类文件系统不会自动感知块设备变大了。所以控制器先调用 CSI 的 `ControllerExpandVolume`，再由 kubelet 在节点上调用 `NodeExpandVolume` 把文件系统撑开——后者必须在卷被挂载到节点时执行，这才是"在线/离线"差异的真正来源。
 
 ## 下一步
 
-尽管卷扩容已随最近的 v1.24 版本稳定下来，SIG Storage 仍在努力让 Kubernetes 用户扩容持久存储这件事变得更简单。Kubernetes 1.23 引入了从失败的卷扩容中恢复的特性，让用户可以在 resize 失败之后尝试自助修复。详见 [Recovering from volume expansion failure](/docs/concepts/storage/persistent-volumes/#recovering-from-failure-when-expanding-volumes)。
+尽管卷扩容已随最近的 v1.24 版本稳定下来，SIG Storage 仍在努力让 Kubernetes 用户扩容持久存储这件事变得更简单。Kubernetes 1.23 引入了从失败的卷扩容中恢复的特性，让用户可以在 resize 失败之后尝试自助修复。详见 [Recovering from volume expansion failure](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#recovering-from-failure-when-expanding-volumes)。
 
 Kubernetes 贡献者社区也在讨论用 StatefulSet 驱动存储扩容的可能性。这个提案特性将允许你直接编辑 StatefulSet 对象，从而触发为某个 StatefulSet 提供存储的所有底层 PV 的扩容。详见增强提案 [Support Volume Expansion Through StatefulSets](https://github.com/kubernetes/enhancements/issues/661)。
 

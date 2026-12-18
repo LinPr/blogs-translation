@@ -20,9 +20,9 @@
 
 ---
 
-Grafana Labs 和 New Relic [合作历史悠久](/blog/2020/08/10/a-conversation-about-grafana-labs-new-partnership-with-new-relic/?pg=blog&plcmt=body-txt)，双方一直在推动跨产品的能力打通，让同时使用 [Grafana](/oss/?pg=blog&plcmt=body-txt) 与 [New Relic](https://newrelic.com/) 的共同客户受益。
+Grafana Labs 和 New Relic [合作历史悠久](https://grafana.com/blog/2020/08/10/a-conversation-about-grafana-labs-new-partnership-with-new-relic/?pg=blog&plcmt=body-txt)，双方一直在推动跨产品的能力打通，让同时使用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 与 [New Relic](https://newrelic.com/) 的共同客户受益。
 
-面向 Grafana 的 [New Relic 数据源插件](/grafana/plugins/grafana-newrelic-datasource/?pg=video-top-3-features-of-the-new-relic-data-source-plugin-for-grafana-enterprise&plcmt=in-text)也不例外——拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户即可使用。在这段简短的教程视频里，我们不仅演示了在 Grafana 中配置 New Relic 数据源插件有多简单，还展示了该插件三个最受欢迎的能力。
+面向 Grafana 的 [New Relic 数据源插件](https://grafana.com/grafana/plugins/grafana-newrelic-datasource/?pg=video-top-3-features-of-the-new-relic-data-source-plugin-for-grafana-enterprise&plcmt=in-text)也不例外——拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户即可使用。在这段简短的教程视频里，我们不仅演示了在 Grafana 中配置 New Relic 数据源插件有多简单，还展示了该插件三个最受欢迎的能力。
 
 > 💡 **译注**：数据源插件在这里承担的角色是「查询翻译层」，而不是「数据搬运层」。Grafana 的查询编辑器把面板请求翻译成 NRQL 发回 New Relic 的 API，数据仍然留在 New Relic 侧，Grafana 只负责渲染。所以它带来的收益是「统一视图」而非「数据归集」——想长期留存或跨源关联原始数据，仍要靠 Grafana Cloud 之类的专用存储。
 
@@ -36,13 +36,13 @@ New Relic 数据源插件的第二个亮点是对模板变量的支持。一次�
 
 ## 3. 统一你的数据
 
-New Relic 数据源插件让你可以把 New Relic 数据与组织内的其他数据源并排可视化，例如 Prometheus、[ServiceNow](/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=body-txt)、[Jira](/grafana/plugins/grafana-jira-datasource/?pg=blog&plcmt=body-txt)、GitHub、[Splunk](/grafana/plugins/grafana-splunk-datasource/?pg=blog&plcmt=body-txt) 和 [Datadog](/grafana/plugins/grafana-datadog-datasource/?pg=blog&plcmt=body-txt)。把多个数据源放进同一个统一视图，你就能借助组织里已有的工具，更完整地理解某个服务或应用的实际表现。此外，这些数据源中任何一个触发告警，你都可以把告警链接回同一块仪表盘获得整体视图，再下钻到上面提到的任一数据集查看细节。
+New Relic 数据源插件让你可以把 New Relic 数据与组织内的其他数据源并排可视化，例如 Prometheus、[ServiceNow](https://grafana.com/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=body-txt)、[Jira](https://grafana.com/grafana/plugins/grafana-jira-datasource/?pg=blog&plcmt=body-txt)、GitHub、[Splunk](https://grafana.com/grafana/plugins/grafana-splunk-datasource/?pg=blog&plcmt=body-txt) 和 [Datadog](https://grafana.com/grafana/plugins/grafana-datadog-datasource/?pg=blog&plcmt=body-txt)。把多个数据源放进同一个统一视图，你就能借助组织里已有的工具，更完整地理解某个服务或应用的实际表现。此外，这些数据源中任何一个触发告警，你都可以把告警链接回同一块仪表盘获得整体视图，再下钻到上面提到的任一数据集查看细节。
 
 ## 进一步了解 New Relic 插件
 
-New Relic 数据源插件面向拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户提供。更多信息与上手方式，请看 [New Relic 解决方案页面](/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=NewRelic&pg=blog&plcmt=body-txt)。
+New Relic 数据源插件面向拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户提供。更多信息与上手方式，请看 [New Relic 解决方案页面](https://grafana.com/solutions/new-relic/visualize/?pg=blog&plcmt=body-txt)，或者[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=NewRelic&pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Newrelic)**，包含不限量的 metrics、logs、traces 与用户数、长期留存，以及一个 Enterprise 插件的使用权。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Newrelic)**，包含不限量的 metrics、logs、traces 与用户数、长期留存，以及一个 Enterprise 插件的使用权。*
 
 ---
 

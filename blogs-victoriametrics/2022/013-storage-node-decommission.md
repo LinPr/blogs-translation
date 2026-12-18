@@ -31,7 +31,7 @@
 
 我们有一个 VictoriaMetrics 集群：2 个 vminsert、2 个 vmselect、3 个 vmstorage 节点。我们想优雅地从集群中移除 `vmstorage A`。
 
-[](/blog/storage-node-decommission/decommission-node-1.webp)
+[](https://victoriametrics.com/blog/storage-node-decommission/decommission-node-1.webp)
 
 下图示意当前集群拓扑与数据分布：
 
@@ -61,7 +61,7 @@
 
 ### **方案一**
 
-[](/blog/storage-node-decommission/decommission-node-2.webp)
+[](https://victoriametrics.com/blog/storage-node-decommission/decommission-node-2.webp)
 
 1. 从 vminsert 的节点列表中移除 `vmstorage A`
 2. 等待一个 retention 周期
@@ -91,7 +91,7 @@
 
 ### **方案二**
 
-[](/blog/storage-node-decommission/decommission-node-3.webp)
+[](https://victoriametrics.com/blog/storage-node-decommission/decommission-node-3.webp)
 
 1. 从 vminsert 的节点列表中移除 `vmstorage A`（与方案一相同）。
 2. 搭一个专用的 vmselect 节点，让它只知道我们想移除的那个 vmstorage 节点（vmstorage A）。我们需要这个 vmselect 节点来把数据从 vmstorage A 迁移到集群中的其他 vmstorage 节点。

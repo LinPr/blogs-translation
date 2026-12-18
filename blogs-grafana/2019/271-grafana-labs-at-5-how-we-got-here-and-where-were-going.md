@@ -50,21 +50,21 @@ Grafana 的 dashboard 辨识度高到什么程度呢？2016 年 Falcon 9 火箭�
 
 ## 提出「Open SaaS」
 
-随着大型企业的使用越来越多，Grafana Labs 推出了两个付费产品：2016 年的 [Grafana Enterprise](/products/enterprise?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)，它[提供企业级组织所需的功能](/blog/2019/09/04/how-we-differentiate-grafana-enterprise-from-open-source-grafana/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)；以及 2017 年的 [Grafana Cloud](/cloud?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)，一个支持 Graphite 的全托管指标平台。
+随着大型企业的使用越来越多，Grafana Labs 推出了两个付费产品：2016 年的 [Grafana Enterprise](https://grafana.com/products/enterprise?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)，它[提供企业级组织所需的功能](https://grafana.com/blog/2019/09/04/how-we-differentiate-grafana-enterprise-from-open-source-grafana/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)；以及 2017 年的 [Grafana Cloud](https://grafana.com/cloud?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)，一个支持 Graphite 的全托管指标平台。
 
 「看监控这个市场，开源阵营有一堆玩家，商业侧则有一堆新的 SaaS 玩家，」Dutt 说。「我们认为还有第三种选择：它既有 SaaS 的便利——你注册、付账单，发多少数据它就替你扛多少——又有开源的灵活性。我们所有软件都是开源的，所以没有锁定。数据是你自己的。你还可以把其他数据源和这个平台组合起来。这是开源和 SaaS 各自最好的一面。我们把它叫做 Open SaaS。」
 
 具体来说，Grafana Cloud 解决的是很多用户存储全部指标时遇到的难题：数据量。「五年前，人们每 5 分钟采一次；现在人们想要每 10 秒一次，」Woods 说。「以前每台服务器可能只测少数几个指标；现在每台服务器采集上百个不同指标。再加上云计算带来大量动态基础设施——虚拟机随时来随时走。我们提供一个托管指标平台，人们把指标发给我们，剩下的我们处理。它直接与 Grafana 集成，而 Grafana 是大家熟悉、体验很好的东西。所以我们解决的是把基础设施横向扩起来的复杂度。」
 
-在开源侧，新功能以很快的节奏推出，并且[大量工作投在了用户体验上](/blog/2019/09/03/the-mostly-complete-history-of-grafana-ux/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)。
+在开源侧，新功能以很快的节奏推出，并且[大量工作投在了用户体验上](https://grafana.com/blog/2019/09/03/the-mostly-complete-history-of-grafana-ux/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)。
 
-插件系统是在 2016 年的 v3 中加入的。「我们在 [Grafana.com](/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text) 上有一个不断扩张的集成与 dashboard 目录，不管你在做什么——监控 MySQL、MongoDB、一台 Linux 服务器，还是家里的温度计——都有简单的方式上手，把数据接进我们的平台，」Dutt 说。「光是在『接入生态』这件事上往宽里做，机会就已经巨大。」
+插件系统是在 2016 年的 v3 中加入的。「我们在 [Grafana.com](https://grafana.com/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text) 上有一个不断扩张的集成与 dashboard 目录，不管你在做什么——监控 MySQL、MongoDB、一台 Linux 服务器，还是家里的温度计——都有简单的方式上手，把数据接进我们的平台，」Dutt 说。「光是在『接入生态』这件事上往宽里做，机会就已经巨大。」
 
 ## 团队的成长
 
 几年下来，Grafana Labs 从三位联合创始人扩张到 19 个国家 88 名不受地理位置限制的员工，大多数人远程工作。Dutt、Woods 和 Ödegaard 三人本身就分处三个大洲。
 
-2018 年，Grafana Labs [收购了 Kausal](https://kausal.co/blog/grafana-labs-to-acquire-kausal/)，带来两位 VP，也强化了 Grafana Cloud 产品，增加了对 [Prometheus](/oss/prometheus/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text) 的支持，并催生了 Grafana Labs 的新开源项目 [Loki](/oss/loki?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)。
+2018 年，Grafana Labs [收购了 Kausal](https://kausal.co/blog/grafana-labs-to-acquire-kausal/)，带来两位 VP，也强化了 Grafana Cloud 产品，增加了对 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text) 的支持，并催生了 Grafana Labs 的新开源项目 [Loki](https://grafana.com/oss/loki?pg=grafana-labs-at-5-how-we-got-here-and-where-were-going&plcmt=in-text)。
 
 ## Grafana Labs 五周年
 

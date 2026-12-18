@@ -39,7 +39,7 @@ Grafana v5.1 稳定版现已可用，完整变更见 changelog。
 
 #### 博客圈精选
 
-[**Prometheus Monitoring Mixins：用 jsonnet 把 dashboard、告警与 exporter 打包在一起**](https://docs.google.com/document/d/1A9xvzwqnFVSOZ5fD3blKODXfsat5fg6ZhnKu9LK3lB4/edit#heading=h.gt9r2h2gklj3)：Tom Wilkie 发布了一份设计文档，针对「预先配好的监控配置很难做」这个痛点。他和 Frederic 提出的方案实现了「Monitoring Mixins」这个概念：一个配置包，里面装着 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-43&plcmt=in-text) 告警、Prometheus recording rules 和 Grafana dashboard。这个讨论正在进行且非常活跃，如果你对这个话题有看法，记得去留言。
+[**Prometheus Monitoring Mixins：用 jsonnet 把 dashboard、告警与 exporter 打包在一起**](https://docs.google.com/document/d/1A9xvzwqnFVSOZ5fD3blKODXfsat5fg6ZhnKu9LK3lB4/edit#heading=h.gt9r2h2gklj3)：Tom Wilkie 发布了一份设计文档，针对「预先配好的监控配置很难做」这个痛点。他和 Frederic 提出的方案实现了「Monitoring Mixins」这个概念：一个配置包，里面装着 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-43&plcmt=in-text) 告警、Prometheus recording rules 和 Grafana dashboard。这个讨论正在进行且非常活跃，如果你对这个话题有看法，记得去留言。
 
 [**TTN Gateway + 用 Resin.io 做监控 - 第 2 篇**](https://www.bjoerns-techblog.de/2018/05/ttn-gateway-monitoring-mit-resin-io-part-2/)：这篇文章建立在[上一篇](https://www.bjoerns-techblog.de/2018/04/ttn-gateway-monitoring-mit-resin-io/)的基础上，讲如何监控你的 TTN（The Things Network）网关。第 2 篇展示了如何采集更多指标，从而更完整地看清 TTN 网关的性能。
 
@@ -100,7 +100,7 @@ Jacob Lisi：*Kubernetes 长什么样？用 Grafana 做性能监控与可视化*
 
 感谢你读完又一期 timeShift。你希望在这里看到什么？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_43&pg=timeshiftgrafanabuzz-1w-issue-43&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_43&pg=timeshiftgrafanabuzz-1w-issue-43&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_43&pg=timeshiftgrafanabuzz-1w-issue-43&plcmt=in-text)。
 
 ## 总结
 

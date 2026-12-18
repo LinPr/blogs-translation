@@ -17,13 +17,13 @@
 
 ## 导读
 
-正如在最近的 [VictoriaMetrics Cloud 2025 Q3 产品更新](/blog/q3-2025-whats-new-victoriametrics-cloud/)中公布的，我们一直在努力大幅改进公开的 tier 体系，我们想花些时间解释这些变化，并展示用户可以期待什么。（全文分 7 个小节展开。）
+正如在最近的 [VictoriaMetrics Cloud 2025 Q3 产品更新](https://victoriametrics.com/blog/q3-2025-whats-new-victoriametrics-cloud/)中公布的，我们一直在努力大幅改进公开的 tier 体系，我们想花些时间解释这些变化，并展示用户可以期待什么。（全文分 7 个小节展开。）
 
 ---
 
 ## VictoriaMetrics Cloud 速成课
 
-对于还没体验过 VictoriaMetrics Cloud 的人，先简要回顾一下：VictoriaMetrics Cloud 是 VictoriaMetrics 可观测性 stack 的**托管可观测性服务**。它允许你部署并运行自己的 VictoriaMetrics stack 实例，而由我们负责管理。它提供**一个月试用期**，[注册](https://console.victoriametrics.cloud/signup)时无需提供信用卡。如果你需要帮助，我们也可以一起做一次**有引导的 Proof Of Concept**。（更多内容与申请方式见[这里](/products/cloud/#cloud-poc)。）
+对于还没体验过 VictoriaMetrics Cloud 的人，先简要回顾一下：VictoriaMetrics Cloud 是 VictoriaMetrics 可观测性 stack 的**托管可观测性服务**。它允许你部署并运行自己的 VictoriaMetrics stack 实例，而由我们负责管理。它提供**一个月试用期**，[注册](https://console.victoriametrics.cloud/signup)时无需提供信用卡。如果你需要帮助，我们也可以一起做一次**有引导的 Proof Of Concept**。（更多内容与申请方式见[这里](https://victoriametrics.com/products/cloud/#cloud-poc)。）
 
 VictoriaMetrics Cloud 的[快速开始](https://docs.victoriametrics.com/victoriametrics-cloud/get-started/quickstart/)流程如下：
 
@@ -51,7 +51,7 @@ VictoriaMetrics Cloud 的[快速开始](https://docs.victoriametrics.com/victori
 
 > 💡 **译注**：Capacity Tier 不是「套餐名字」，而是一组预置的 CPU/RAM 上限 + 活跃时间序列限额的组合。VictoriaMetrics Cloud 用它把「这个部署最多能承载多少 series」变成可预算的常量，而不是事后按量计费的惊喜。
 
-简单说，Capacity Tier 只是预定义的 VictoriaMetrics 配置，搭配不同的 CPU 与 RAM 组合。我们的团队针对不同负载对它们做[基准测试](/blog/benchmark-100m/)，并设置[限额](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/limits/)以保证部署稳定性与 SLA。
+简单说，Capacity Tier 只是预定义的 VictoriaMetrics 配置，搭配不同的 CPU 与 RAM 组合。我们的团队针对不同负载对它们做[基准测试](https://victoriametrics.com/blog/benchmark-100m/)，并设置[限额](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/limits/)以保证部署稳定性与 SLA。
 
 这种方式提供了一种*Database-as-a-Service*（DBaaS）模型：用户按有意识的选择付费，避免账单在一夜之间意外上涨。如果需要更多计算资源或更长保留期，只需选择更高的 Capacity Tier 或更大的磁盘，部署会自动升级以应对更多负载。
 
@@ -74,7 +74,7 @@ VictoriaMetrics Cloud 的部署模型与[计费](https://docs.victoriametrics.co
 
 ## 有哪些变化？
 
-自从 VictoriaMetrics Cloud [发布](/blog/managed-victoriametrics-announcement/)以来，我们从客户身上学到了很多。基于反馈、需求与适配，这段时间里我们的 tier 内部配置发生了变化。副作用是整体图景可能不再符合我们的预期，用户有时难以在 tier 之间顺利升级。我们发现，是时候结合这些年积累的知识，从零重新思考所有 tier 了。
+自从 VictoriaMetrics Cloud [发布](https://victoriametrics.com/blog/managed-victoriametrics-announcement/)以来，我们从客户身上学到了很多。基于反馈、需求与适配，这段时间里我们的 tier 内部配置发生了变化。副作用是整体图景可能不再符合我们的预期，用户有时难以在 tier 之间顺利升级。我们发现，是时候结合这些年积累的知识，从零重新思考所有 tier 了。
 通过这些变化，我们的主要目标是提供一套一致的 Capacity Tier，既带来用户对 VictoriaMetrics 应有的性能，又保持**一致**的定价策略，帮助用户做决策。
 
 下面详细解释这些变化。以下仅适用于 **VictoriaMetrics 单机版** Capacity Tier，VictoriaMetrics 集群版的改动在下面说明。
@@ -110,7 +110,7 @@ VictoriaMetrics Cloud 的部署模型与[计费](https://docs.victoriametrics.co
 无论如何，我们强烈建议用户：
 
 - **从小处起步**，按需扩展：需要时可以随时增加存储，而只有到达保留期时才会用满整个磁盘。
-- 使用 `Downsampling` 与 `Retention Filters` 来显著降低成本。如果你需要上手帮助，请查看我们的[最新公告](/blog/q3-2025-whats-new-victoriametrics-cloud/#debugging-tool-for-downsampling-and-retention-filters)，我们为这两个特性都加了调试工具。
+- 使用 `Downsampling` 与 `Retention Filters` 来显著降低成本。如果你需要上手帮助，请查看我们的[最新公告](https://victoriametrics.com/blog/q3-2025-whats-new-victoriametrics-cloud/#debugging-tool-for-downsampling-and-retention-filters)，我们为这两个特性都加了调试工具。
 
 ### 这贵吗？
 
@@ -118,7 +118,7 @@ VictoriaMetrics Cloud 的部署模型与[计费](https://docs.victoriametrics.co
 
 我们确实建议每位用户自己做对比，尤其因为**每个平台与产品都有不同的特性与价值**，而且各家都会对公开定价应用批量折扣。因此，我们会展示几个定性的、匿名化的对比，把 VictoriaMetrics 单机部署的成本与其他厂商比较，以便理解数量级的差异。
 
-第一个对比是面向 Prometheus 的*托管*服务（为避免复杂，不考虑查询部分，就像[这个示例](/blog/managed-prometheus-pricing/)那样，但请记住在 VictoriaMetrics Cloud 中查询是包含在内的）。最低用量下价差为 1.5 倍，最高用量下为 5 倍：
+第一个对比是面向 Prometheus 的*托管*服务（为避免复杂，不考虑查询部分，就像[这个示例](https://victoriametrics.com/blog/managed-prometheus-pricing/)那样，但请记住在 VictoriaMetrics Cloud 中查询是包含在内的）。最低用量下价差为 1.5 倍，最高用量下为 5 倍：
 
 而如果与另一个*云*可观测性厂商对比，差异会更大（此处 VictoriaMetrics Cloud 选了 12 个月保留期，因为在最高容量 tier 上，VictoriaMetrics Cloud 单机实例受 AWS 限制为 16TB），差异约为 20 倍：
 
@@ -136,7 +136,7 @@ VictoriaMetrics Cloud 的部署模型与[计费](https://docs.victoriametrics.co
 
 我们也认识到，在大规模场景下，每个使用场景都很特殊：有些用户读很多、写很少，有些用户产生大量告警但 churn 率很低，还有些用户只是把所有数据发过来，并希望它在偶发排查时随时可用。
 
-当我们谈 VictoriaMetrics 集群版时，通常意味着大规模。但它**始终**意味着需要量身定制的方案。因此我们决定把 Cluster 创建选项替换为 `Create request` 表单，用户可以申请定制化部署。如前所述，我们发现一起做一次 [PoC](/products/cloud/#cloud-poc) 有助于通过创建 ad-hoc 的 VictoriaMetrics Cluster 部署来优化成本，只为真正需要的 Compute Unit 付费。
+当我们谈 VictoriaMetrics 集群版时，通常意味着大规模。但它**始终**意味着需要量身定制的方案。因此我们决定把 Cluster 创建选项替换为 `Create request` 表单，用户可以申请定制化部署。如前所述，我们发现一起做一次 [PoC](https://victoriametrics.com/products/cloud/#cloud-poc) 有助于通过创建 ad-hoc 的 VictoriaMetrics Cluster 部署来优化成本，只为真正需要的 Compute Unit 付费。
 
 ## 结论
 
@@ -153,11 +153,11 @@ VictoriaMetrics Cloud 的部署模型与[计费](https://docs.victoriametrics.co
 ## 延伸阅读
 
 - [VictoriaMetrics Cloud Tiers and Deployment Types](https://docs.victoriametrics.com/victoriametrics-cloud/deployments/tiers-and-types/)
-- [What’s New in VictoriaMetrics Cloud Q3 2025?](/blog/q3-2025-whats-new-victoriametrics-cloud/)
-- [Pricing comparison for Managed Prometheus](/blog/managed-prometheus-pricing/)
-- [VictoriaMetrics Cloud reduces monitoring costs by 5x](/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)
-- [https://victoriametrics.com/products/cloud/](/products/cloud/)
-- [https://victoriametrics.com/products/victorialogs/](/products/victorialogs/)
+- [What’s New in VictoriaMetrics Cloud Q3 2025?](https://victoriametrics.com/blog/q3-2025-whats-new-victoriametrics-cloud/)
+- [Pricing comparison for Managed Prometheus](https://victoriametrics.com/blog/managed-prometheus-pricing/)
+- [VictoriaMetrics Cloud reduces monitoring costs by 5x](https://victoriametrics.com/blog/victoriametrics-cloud-reduces-monitoring-costs-by-5x/)
+- [https://victoriametrics.com/products/cloud/](https://victoriametrics.com/products/cloud/)
+- [https://victoriametrics.com/products/victorialogs/](https://victoriametrics.com/products/victorialogs/)
 
 ---
 

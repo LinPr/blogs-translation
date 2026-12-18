@@ -38,7 +38,7 @@ Ibis 是所谓[「可组合数据生态」（the composable data ecosystem）](h
 
 > 💡 **译注**：这一选择是 Ibis 能在 20 多个后端之间切换的根本原因。多数 DataFrame 库（比如 pandas）把算子写成 Python 函数调用，每换一个后端就要重写一套执行器；Ibis 则统一先把表达式降成一棵抽象语法树，再序列化成各后端方言的 SQL。代价是表达能力被 SQL 的边界约束，好处是「一次编写、多引擎执行」以及可以直接复用数据库自身的优化器。
 
-{{< figure src="/images/posts/clickhouse/blog-0590-introduction-to-ibis/01-flow.svg" caption="Ibis 的执行链路：Python 表达式先构建成与后端无关的抽象语法树，再编译成目标方言的 SQL 下发，最终由 ClickHouse 完成压缩与向量化执行。" >}}
+![Ibis 的执行链路：Python 表达式先构建成与后端无关的抽象语法树，再编译成目标方言的 SQL 下发，最终由 ClickHouse 完成压缩与向量化执行。](/images/posts/clickhouse/blog-0590-introduction-to-ibis/01-flow.svg)
 
 ## 安装 Ibis 与 ClickHouse
 

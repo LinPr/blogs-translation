@@ -43,8 +43,7 @@ OPA **使用一种声明式、非图灵完备的策略语言**，名为 **[Rego]
 通过把 OPA 的策略引擎与 Kubernetes 的准入控制机制结合起来，Gatekeeper **在 Kubernetes 资源的创建和更新操作中执行策略**。
 这为组织提供了**一种强大的方式，自动校验并强制实施期望的配置、安全最佳实践与合规要求**。
 
-{{< figure src="/images/posts/cncf/557-secure-your-kubernetes-environment-with-opa-and-gatekeeper/01-admission-flow.svg"
-    caption="一次 apply 的必经之路：请求先进入 kube-apiserver 的准入链，再由 Gatekeeper 的 webhook 把对象交给 Rego 评估；只有 allow 的结果才会落进 etcd，deny 则在 API 层直接返回拒绝原因。" >}}
+![一次 apply 的必经之路：请求先进入 kube-apiserver 的准入链，再由 Gatekeeper 的 webhook 把对象交给 Rego 评估；只有 allow 的结果才会落进 etcd，deny 则在 API 层直接返回拒绝原因。](/images/posts/cncf/557-secure-your-kubernetes-environment-with-opa-and-gatekeeper/01-admission-flow.svg)
 
 值得注意的是，**[SIGHUP](https://sighup.io/) 还开发了一个开源工具 [Gatekeeper Policy Manager](https://github.com/sighupio/gatekeeper-policy-manager)**。这个工具**提供一个简单的只读 Web UI**，**用于**帮助集群管理员**查看 Kubernetes 集群中 OPA Gatekeeper 策略的状态**。
 

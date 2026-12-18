@@ -221,7 +221,7 @@ WHERE origin = 'SQLUserDefined';
 └──────────────────────────┘
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0077-analyzing-wimbledon-2025-chdb/01-flow.svg" caption="一份 wimbledon.chdb 目录贯穿全程：clickhouse-local 把 8 个计分 UDF 写进去，chDB 在 pytest 里用同一个目录读回这些函数做校验，Streamlit 再把算出的逐分数列画成曲线。" >}}
+![一份 wimbledon.chdb 目录贯穿全程：clickhouse-local 把 8 个计分 UDF 写进去，chDB 在 pytest 里用同一个目录读回这些函数做校验，Streamlit 再把算出的逐分数列画成曲线。](/images/posts/clickhouse/blog-0077-analyzing-wimbledon-2025-chdb/01-flow.svg)
 
 ## 把网球数据存进 ClickHouse
 

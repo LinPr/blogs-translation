@@ -29,7 +29,7 @@
 
 事故第二天，负责质量管理的同事问我：我们能不能扛住类似的灾难？这促使我开始研究，如何把单一的观测栈演进成跨多个数据中心的高可用形态。
 
-所幸我们用的工具——做追踪的 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 和做日志的 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)——本身就能在微服务架构里做复制。但我们能不能在多个数据中心里跑多份实例？我们现在的状态，算不算「可以比较从容地」丢掉一个组件、甚至一整个园区？（也就是说，我们还有能力看到应用里正在发生什么吗？）
+所幸我们用的工具——做追踪的 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 和做日志的 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)——本身就能在微服务架构里做复制。但我们能不能在多个数据中心里跑多份实例？我们现在的状态，算不算「可以比较从容地」丢掉一个组件、甚至一整个园区？（也就是说，我们还有能力看到应用里正在发生什么吗？）
 
 在最近一场 Grafana Labs EMEA meetup 上，我把我们部署的这套云原生多数据中心观测栈完整讲了一遍，所以上面所有问题的答案都是「能」。
 
@@ -85,12 +85,11 @@ EOF
 
 下图是这条 DNS 查询的走向：
 
-{{< figure src="/images/posts/grafana/856-bootstrapping-a-cloud-native-multi-data-center-observability-stack/01-failover.svg"
-    caption="prepared query 让同一个服务域名在本地 DC 健康时直连本地实例，本地失联时才把查询转发到另一个 DC，因此故障转移对调用方是透明的。" >}}
+![prepared query 让同一个服务域名在本地 DC 健康时直连本地实例，本地失联时才把查询转发到另一个 DC，因此故障转移对调用方是透明的。](/images/posts/grafana/856-bootstrapping-a-cloud-native-multi-data-center-observability-stack/01-failover.svg)
 
 ## 连接 Grafana 实例
 
-接着我需要某种办法让两个 [Grafana](/oss/?pg=blog&plcmt=body-txt) 实例互相通信。Grafana 有三种数据库后端：SQLite、PostgreSQL 和 MySQL。SQLite 用的是磁盘上的本地文件，显然不具备扩展性。PostgreSQL 没有开源的主主复制方案，所以总会存在一个主数据中心和一个从数据中心，写入数据存在延迟。于是我选的数据库是 [MySQL](/docs/grafana/latest/datasources/mysql/?pg=blog&plcmt=body-txt)，它支持主主复制。这样 Grafana 始终写本地 MySQL，本地数据再被复制到另一个实例，反之亦然。
+接着我需要某种办法让两个 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 实例互相通信。Grafana 有三种数据库后端：SQLite、PostgreSQL 和 MySQL。SQLite 用的是磁盘上的本地文件，显然不具备扩展性。PostgreSQL 没有开源的主主复制方案，所以总会存在一个主数据中心和一个从数据中心，写入数据存在延迟。于是我选的数据库是 [MySQL](https://grafana.com/docs/grafana/latest/datasources/mysql/?pg=blog&plcmt=body-txt)，它支持主主复制。这样 Grafana 始终写本地 MySQL，本地数据再被复制到另一个实例，反之亦然。
 
 > 💡 **译注**：为什么这里非「主主复制」不可？因为 Grafana 的状态不是只读的——看板、数据源、用户、告警规则都写在数据库里。如果只有一个主，那么从数据中心的那台 Grafana 在故障切换前是只读或者完全不可用的，等于「高可用」只保住了数据、没保住写入能力。主主复制让两边都能写，代价是冲突处理：MySQL 的 auto-increment 需要配置 `auto_increment_increment` 与 `auto_increment_offset` 让两侧 ID 段错开，否则并发写入会撞主键。原文没有展开这层，但它正是「主主」在生产里最容易踩的坑。
 
@@ -98,7 +97,7 @@ EOF
 
 ## 连接 Prometheus
 
-[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 的高可用该怎么做？做联邦？读两次？写两次？
+[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 的高可用该怎么做？做联邦？读两次？写两次？
 
 针对这个方案，我的提议是：Prometheus 恰好内置了 Consul 服务发现选项。所以与其维护一长串要抓取的目标，我改掉了 DC1 的配置，让它用本地 Consul 集群去发现 DC1 里所有声明了 "metrics" tag 的服务，然后抓取它们。于是 Consul 里带正确 tag 的一切都会自动被抓进 Prometheus，你从那里开始搭看板。对 DC2，我们复制这份配置，把 DC1 换成 DC2。
 
@@ -116,7 +115,7 @@ EOF
 
 ## 连接 Grafana Loki
 
-对 Grafana Loki 来说，方案很简单：你可以配置本地 [Promtail](/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)，让它把日志推到两个端点。（注意：这里我用 IP 地址而不是查询出来的域名，因为我想确保它确实被写了两次。）
+对 Grafana Loki 来说，方案很简单：你可以配置本地 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=blog&plcmt=body-txt)，让它把日志推到两个端点。（注意：这里我用 IP 地址而不是查询出来的域名，因为我想确保它确实被写了两次。）
 
 ```
 clients:
@@ -130,7 +129,7 @@ Grafana Tempo 是整套栈里最难配的。我们反复问着和前面一样的
 
 然后问题变成：我们是不是该引入一个代理？
 
-[Grafana Agent](/docs/agent?pg=blog&plcmt=body-txt) 的配置就在这里登场：
+[Grafana Agent](https://grafana.com/docs/agent?pg=blog&plcmt=body-txt) 的配置就在这里登场：
 
 ```
 tempo:
@@ -143,11 +142,11 @@ tempo:
       - endpoint: 192.168.43.40:55680
 ```
 
-在 [Grafana Agent](/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=in-text) v0.14 里，他们为 Tempo 发布了 `remote_write`，这让它成为一个出色的代理，也正是我们需要的。
+在 [Grafana Agent](https://grafana.com/docs/tempo/latest/configuration/grafana-agent/?pg=blog&plcmt=in-text) v0.14 里，他们为 Tempo 发布了 `remote_write`，这让它成为一个出色的代理，也正是我们需要的。
 
-在我们的用法里，所有追踪 agent 都不再直接推给 Tempo，而是把 Grafana Agent 当作端点，再由它 remote write 到我的两个 Tempo 实例。这需要配置上做点改动：Grafana Agent 现在有一个 receiver，在这个例子里是 [Zipkin](/docs/grafana/latest/datasources/zipkin/?pg=blog&plcmt=body-txt)，我往里写，它往两个不同的端点写。一个是本地数据中心，另一个是第二个（故障转移）数据中心。
+在我们的用法里，所有追踪 agent 都不再直接推给 Tempo，而是把 Grafana Agent 当作端点，再由它 remote write 到我的两个 Tempo 实例。这需要配置上做点改动：Grafana Agent 现在有一个 receiver，在这个例子里是 [Zipkin](https://grafana.com/docs/grafana/latest/datasources/zipkin/?pg=blog&plcmt=body-txt)，我往里写，它往两个不同的端点写。一个是本地数据中心，另一个是第二个（故障转移）数据中心。
 
-接下来我们还要为 [OpenTelemetry](/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=bootstrapping-a-cloud-native-multi-data-center-observability-stack&plcmt=in-text) 数据用一个 receiver，监听不同的端点与端口，所以务必把防火墙相应放开。（相信我，那是我人生中再也拿不回来的两小时！）
+接下来我们还要为 [OpenTelemetry](https://grafana.com/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=bootstrapping-a-cloud-native-multi-data-center-observability-stack&plcmt=in-text) 数据用一个 receiver，监听不同的端点与端口，所以务必把防火墙相应放开。（相信我，那是我人生中再也拿不回来的两小时！）
 
 ```
 distributor:
@@ -189,8 +188,7 @@ alerting:
 
 整套复制关系汇总如下：
 
-{{< figure src="/images/posts/grafana/856-bootstrapping-a-cloud-native-multi-data-center-observability-stack/02-replication.svg"
-    caption="五种组件、五种复制策略：Grafana 靠 MySQL 主主复制，Prometheus 各自抓本地不做复制，Loki 与 Tempo 靠写入端双写，Alertmanager 靠集群 peer 去重。" >}}
+![五种组件、五种复制策略：Grafana 靠 MySQL 主主复制，Prometheus 各自抓本地不做复制，Loki 与 Tempo 靠写入端双写，Alertmanager 靠集群 peer 去重。](/images/posts/grafana/856-bootstrapping-a-cloud-native-multi-data-center-observability-stack/02-replication.svg)
 
 *关注 GitHub 上的 [Grafana Agent 开源项目](https://github.com/grafana/agent)，并加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=bootstrapping-a-cloud-native-multi-data-center-observability-stack&plcmt=in-text) 的 [#agent](https://grafana.slack.com/archives/C01050C3D8F) 频道参与讨论。*
 

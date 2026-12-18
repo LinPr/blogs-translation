@@ -29,9 +29,9 @@
 
 你可能想单独测试的组件之一就是数据库。数据库对应用性能起着关键作用，在用户量很高时它们可能成为瓶颈。
 
-直接对数据库做[负载测试](/load-testing/?pg=load-testing-sql-databases&plcmt=in-text)，能让你提前对数据库性能获得更好的洞察。因此，你可以充分规划数据库架构，并确定如何正确地扩展它。
+直接对数据库做[负载测试](https://grafana.com/load-testing/?pg=load-testing-sql-databases&plcmt=in-text)，能让你提前对数据库性能获得更好的洞察。因此，你可以充分规划数据库架构，并确定如何正确地扩展它。
 
-在这个[负载测试示例](/load-testing/load-testing-examples/?pg=load-testing-sql-databases&plcmt=in-text)中，我们来看看如何用 [xk6-sql 扩展](https://github.com/grafana/xk6-sql)对数据库做负载测试。为简单起见，测试将使用 SQLite3 执行，但该扩展支持以下关系型数据库：
+在这个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=load-testing-sql-databases&plcmt=in-text)中，我们来看看如何用 [xk6-sql 扩展](https://github.com/grafana/xk6-sql)对数据库做负载测试。为简单起见，测试将使用 SQLite3 执行，但该扩展支持以下关系型数据库：
 
 - PostgreSQL
 - MySQL
@@ -154,7 +154,7 @@ const db = sql.open('sqlite3', './test.db');
 
 ### setup 与 teardown 函数
 
-在执行 SQL 命令之前，我们先多了解一点 [k6 测试生命周期](/docs/k6/latest/using-k6/test-lifecycle/?pg=load-testing-sql-databases&plcmt=in-text)。它通常遵循这样的结构：
+在执行 SQL 命令之前，我们先多了解一点 [k6 测试生命周期](https://grafana.com/docs/k6/latest/using-k6/test-lifecycle/?pg=load-testing-sql-databases&plcmt=in-text)。它通常遵循这样的结构：
 
 ```
 // 1. init code (call once per VU)
@@ -385,10 +385,9 @@ default ✓ [======================================] 100 VUs  5s
 
 下图把这三轮压测的吞吐与迭代耗时放在一起对照：
 
-{{< figure src="/images/posts/grafana/701-load-testing-sql-databases/01-vu-scaling.svg"
-    caption="同一脚本只改 --vus：吞吐随并发上涨，但迭代均值的涨幅快得多——这才是判断容量拐点的信号。" >}}
+![同一脚本只改 --vus：吞吐随并发上涨，但迭代均值的涨幅快得多——这才是判断容量拐点的信号。](/images/posts/grafana/701-load-testing-sql-databases/01-vu-scaling.svg)
 
-> 如果你刚开始用 k6，可以看看如何在脚本里配置[负载选项](/docs/k6/latest/get-started/running-k6/?pg=load-testing-sql-databases&plcmt=in-text#set-options)，或用 k6 跑一次[压力测试](/blog/2024/01/30/stress-testing/?pg=load-testing-sql-databases&plcmt=in-text)。
+> 如果你刚开始用 k6，可以看看如何在脚本里配置[负载选项](https://grafana.com/docs/k6/latest/get-started/running-k6/?pg=load-testing-sql-databases&plcmt=in-text#set-options)，或用 k6 跑一次[压力测试](https://grafana.com/blog/2024/01/30/stress-testing/?pg=load-testing-sql-databases&plcmt=in-text)。
 
 ## 关于 k6 扩展
 
@@ -400,7 +399,7 @@ xk6 build v0.32.0 --with github.com/dgzlopes/xk6-redis --with github.com/grafana
 
 通过这篇教程，我想展示的是：用 k6 单独压测你的数据库或其它依赖有多么容易。如果有任何问题，或者你有兴趣构建扩展，欢迎加入 k6 社区的 [Slack](https://k6.io/slack)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供长期免费额度和覆盖各种场景的付费方案。* *[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供长期免费额度和覆盖各种场景的付费方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

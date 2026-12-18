@@ -23,13 +23,13 @@
 
 能力越大，随之而来的就越是…… 复杂度？
 
-几年前我们推出 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 时，它包含了一个强大的路由功能，团队可以用它把告警发送到不同的 contact point。遗憾的是，这个功能也带来了相当多的复杂度和一套陌生的 UX。这让许多用户没能用起来，但我们依然坚信它能帮到用户。所以我们很高兴地告诉你一个新功能 —— **简化路由（simplified routing）**，它保留了全部能力，同时把相应的复杂度抽象掉了。
+几年前我们推出 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 时，它包含了一个强大的路由功能，团队可以用它把告警发送到不同的 contact point。遗憾的是，这个功能也带来了相当多的复杂度和一套陌生的 UX。这让许多用户没能用起来，但我们依然坚信它能帮到用户。所以我们很高兴地告诉你一个新功能 —— **简化路由（simplified routing）**，它保留了全部能力，同时把相应的复杂度抽象掉了。
 
 本文会讲我们是怎么一路走到这儿的，并演示今天上手简化路由有多么容易。
 
 ## Notification policy：强大之处与问题所在
 
-在进入新的简化路由之前，我们先看看底层有什么（以及多年来一直有什么）。正如前面所暗示的，Grafana Alerting 引入了一套基于 [notification policy](/docs/grafana-cloud/alerting-and-irm/alerting/fundamentals/notifications/notification-policies/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 与 label 的树状路由方式。你可以用这些 policy 把告警路由到不同的 receiver（email、Slack、Grafana OnCall 等），而当你在 notification policy 上加一个 label 时，你就能改变这条告警被投递到哪里。
+在进入新的简化路由之前，我们先看看底层有什么（以及多年来一直有什么）。正如前面所暗示的，Grafana Alerting 引入了一套基于 [notification policy](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/fundamentals/notifications/notification-policies/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 与 label 的树状路由方式。你可以用这些 policy 把告警路由到不同的 receiver（email、Slack、Grafana OnCall 等），而当你在 notification policy 上加一个 label 时，你就能改变这条告警被投递到哪里。
 
 相比其他 IRM 方案，这提供了很多优势。例如，假设你想改通知发送的位置。用其他工具，你得为每一个依赖该告警规则的服务器修改告警规则，这可能意味着成千上万次改动。但有了 notification policy，你只要加一个 label，剩下的交给 Grafana Alerting。
 
@@ -47,7 +47,7 @@
 
 ## 如何使用简化路由
 
-简化路由今天已对所有 Grafana Cloud 用户可用，并且在 [Grafana 10.4](/docs/grafana/latest/whatsnew/whats-new-in-v10-4/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 里默认启用（不过 feature toggle 依然存在，以防你想关掉它）。
+简化路由今天已对所有 Grafana Cloud 用户可用，并且在 [Grafana 10.4](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-4/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text) 里默认启用（不过 feature toggle 依然存在，以防你想关掉它）。
 
 开始使用：在新版告警表单里进入 **Configure labels and notifications**，然后点击 **Select contact point**。
 
@@ -79,7 +79,7 @@
 
 需要特别注意的是，所有这些自动生成的 policy 都是只读的。如果 admin 想改什么，必须回到告警表单里去更新那里的路由字段。
 
-想进一步了解 Grafana Alerting，可以查看我们的[技术文档](/docs/grafana/latest/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text)以及其他[近期博客文章](/tags/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text)。
+想进一步了解 Grafana Alerting，可以查看我们的[技术文档](https://grafana.com/docs/grafana/latest/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text)以及其他[近期博客文章](https://grafana.com/tags/alerting/?pg=simplified-routing-in-grafana-alerting-easy-secure-and-powerful&plcmt=in-text)。
 
 下图对比了传统 notification policy 与简化路由的差别：
 

@@ -28,7 +28,7 @@
 
 为使问题具体化，让我们跟随一家虚构的制造公司，它有一条繁忙的生产线。在这里，一支配备传感器的机械臂队伍通过 MQTT 向中央代理报告运行数据。一个遗留应用将生产事件和错误记录到磁盘，同时一组 SQL Server 和 Windows 机器支持生产、分析和库存。听起来熟悉？这正是许多试图桥接新旧世界的组织的现实。
 
-![虚构组织可观测性架构图](fictional-organization-architecture.png)
+![虚构组织可观测性架构图](https://opentelemetry.io/blog/2026/demystifying-opentelemetry/fictional-organization-architecture.png)
 
 与插桩内建的云原生环境不同，遗留和工业系统依赖不一致的日志、有限的 metrics 和碎片化的工具。这导致缺乏可见性，使故障排查、调优和维护缓慢而痛苦。当组织寻求提升可靠性并加速转型时，可观测性不再是"锦上添花"——而是战略必需品。但通往可观测性和标准化于 OpenTelemetry 的道路常常被持久的迷雾笼罩。让我们打破几个迷思！
 
@@ -118,7 +118,7 @@ service:
 
 Prometheus 中的仪表盘示例：
 
-![显示系统故障的 Prometheus 仪表盘](prometheus-faults-dashboard.png)
+![显示系统故障的 Prometheus 仪表盘](https://opentelemetry.io/blog/2026/demystifying-opentelemetry/prometheus-faults-dashboard.png)
 
 > 💡 **译注**：filelog receiver 是 Collector 中用于读取日志文件的接收器组件。count connector 是一种连接器组件，可将日志数据转换为 metric（指标）数据。regex_parser 是 filelog receiver 中的操作器（operator），用于通过正则表达式解析日志行。
 
@@ -151,7 +151,7 @@ MQTT 是无数工业和 IoT 环境的消息传递骨干，可靠地将传感器�
 
 ### 在 MQTT 桥接应用中创建 traces 和 spans
 
-要获得真正的端到端可见性（不仅仅是 metrics），你可以创建一个 OpenTelemetry span 来表示每个设备作业的持续时间和上下文。这让你能将特定设备作业与下游处理、延迟或错误关联起来，更容易分析设备行为和性能随时间的变化。在高级场景中，如进程间不通过 HTTP 通信时，OpenTelemetry 允许你使用环境变量传播 trace context，使下游进程能将其遥测链接到原始作业。更多信息请参见 [OpenTelemetry 环境变量上下文传播文档](/docs/specs/otel/context/env-carriers/)。
+要获得真正的端到端可见性（不仅仅是 metrics），你可以创建一个 OpenTelemetry span 来表示每个设备作业的持续时间和上下文。这让你能将特定设备作业与下游处理、延迟或错误关联起来，更容易分析设备行为和性能随时间的变化。在高级场景中，如进程间不通过 HTTP 通信时，OpenTelemetry 允许你使用环境变量传播 trace context，使下游进程能将其遥测链接到原始作业。更多信息请参见 [OpenTelemetry 环境变量上下文传播文档](https://opentelemetry.io/docs/specs/otel/context/env-carriers/)。
 
 以下代码片段展示了一个示例 MQTT 桥接 Python 应用，它监听传感器消息，提取作业计时，并创建反映作业持续时间的 span：
 
@@ -198,7 +198,7 @@ client.loop_forever()
 
 Jaeger 中的 span 示例：
 
-![显示示例 span 的 Jaeger trace](sample-span-jaeger.png)
+![显示示例 span 的 Jaeger trace](https://opentelemetry.io/blog/2026/demystifying-opentelemetry/sample-span-jaeger.png)
 
 #### 这里的技巧是什么？
 
@@ -213,7 +213,7 @@ Jaeger 中的 span 示例：
 
 ### 总结
 
-如果你的 MQTT broker 支持 OpenTelemetry，使用原生 OTLP 导出实现无缝集成。如果不支持，一个简单的桥接应用就可以将你的传感器和事件流转化为完整的可观测性数据。现代可观测性后端通过允许从 span 属性派生 metrics，使这一过程更加容易，因此你可以以极少的摩擦从 IoT 信号获得有意义的洞察。如果你需要更深入的集成或自定义处理，可以直接在 Collector 中构建自定义 MQTT receiver——参见 [OpenTelemetry 自定义 receiver 指南](/docs/collector/extend/custom-component/receiver/)。迷思破解！
+如果你的 MQTT broker 支持 OpenTelemetry，使用原生 OTLP 导出实现无缝集成。如果不支持，一个简单的桥接应用就可以将你的传感器和事件流转化为完整的可观测性数据。现代可观测性后端通过允许从 span 属性派生 metrics，使这一过程更加容易，因此你可以以极少的摩擦从 IoT 信号获得有意义的洞察。如果你需要更深入的集成或自定义处理，可以直接在 Collector 中构建自定义 MQTT receiver——参见 [OpenTelemetry 自定义 receiver 指南](https://opentelemetry.io/docs/collector/extend/custom-component/receiver/)。迷思破解！
 
 ## 迷思三：Windows 和 SQL Server 环境与可观测性不兼容。
 
@@ -254,7 +254,7 @@ service:
 
 Collector 定期抓取关键 SQL Server metrics（连接数、缓冲池、锁、批处理速率等），并将其暴露给可观测性后端。
 
-![显示 SQL Server metrics 的 Prometheus 仪表盘](prometheus-sqlserver.png)
+![显示 SQL Server metrics 的 Prometheus 仪表盘](https://opentelemetry.io/blog/2026/demystifying-opentelemetry/prometheus-sqlserver.png)
 
 ### 用 Windows 性能计数器 receiver 观测 Windows 机器
 
@@ -299,7 +299,7 @@ service:
 
 你可以采集 CPU、内存、磁盘和任何自定义 Windows 计数器，将即使是数十年历史的系统变为一等的可观测性公民。该 receiver 很健壮：如果某个计数器不存在，它会记录警告但继续抓取所有可用的 metrics。
 
-![显示 Windows metrics 的 Prometheus 仪表盘](prometheus-windows.png)
+![显示 Windows metrics 的 Prometheus 仪表盘](https://opentelemetry.io/blog/2026/demystifying-opentelemetry/prometheus-windows.png)
 
 ## 结论
 

@@ -22,7 +22,7 @@
 
 根据 2020 年 [CNCF 调查](https://www.cncf.io/wp-content/uploads/2020/11/CNCF_Survey_Report_2020.pdf)，过去几年生产环境中的容器使用量一直在快速增长。
 
-[Nutanix](https://www.nutanix.com/) 是全球云软件领域的领导者、超融合基础设施方案的先驱，也身处这股趋势之中。在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上，Nutanix 软件工程师 Rohith Subramanyam 做了一场[演讲](/go/observabilitycon/2021/nutanix/?pg=blog&plcmt=in-text)，介绍随着容器的引入，公司的服务架构发生了怎样的变化；其监控系统如何融合 Prometheus 与 Nutanix 自有遗留系统各自的优势；以及公司如何把 [Grafana](/oss/grafana/?pg=unifying-vm-and-microservice-monitoring-with-kubernetes-prometheus-and-grafana&plcmt=in-text) 用作可观测性工具。
+[Nutanix](https://www.nutanix.com/) 是全球云软件领域的领导者、超融合基础设施方案的先驱，也身处这股趋势之中。在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上，Nutanix 软件工程师 Rohith Subramanyam 做了一场[演讲](https://grafana.com/go/observabilitycon/2021/nutanix/?pg=blog&plcmt=in-text)，介绍随着容器的引入，公司的服务架构发生了怎样的变化；其监控系统如何融合 Prometheus 与 Nutanix 自有遗留系统各自的优势；以及公司如何把 [Grafana](https://grafana.com/oss/grafana/?pg=unifying-vm-and-microservice-monitoring-with-kubernetes-prometheus-and-grafana&plcmt=in-text) 用作可观测性工具。
 
 ## 容器监控与传统监控的差异
 
@@ -46,8 +46,7 @@ Nutanix 的目标不是给 Alertmanager 造一个 UI，而是把 Prometheus 与 
 
 下图示意这条告警转换链路：
 
-{{< figure src="/images/posts/grafana/810-unifying-vm-and-microservice-monitoring-with-kubernetes-prometheus-and-grafana/01-alert-bridge.svg"
-    caption="Prometheus rule 的 annotations 携带 Prism 所需元数据，alerts-broker 把触发中的告警转换成 Prism 告警对象，从而复用 Prism 的分组、实体链接与自动化动作。" >}}
+![Prometheus rule 的 annotations 携带 Prism 所需元数据，alerts-broker 把触发中的告警转换成 Prism 告警对象，从而复用 Prism 的分组、实体链接与自动化动作。](/images/posts/grafana/810-unifying-vm-and-microservice-monitoring-with-kubernetes-prometheus-and-grafana/01-alert-bridge.svg)
 
 alerts-broker 的主要职责，就是把来自 Prometheus 的所有告警转换成 Prism 的告警。
 
@@ -65,7 +64,7 @@ Nutanix 依赖多个 Grafana 面板来做可观测性，其中 pod resource dash
 
 「Grafana 是我们重度依赖的东西，」Subramanyam 总结道。
 
-*想进一步了解 Nutanix 的监控实践，请查看完整的 [ObservabilityCON 演讲](/go/observabilitycon/2021/nutanix/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
+*想进一步了解 Nutanix 的监控实践，请查看完整的 [ObservabilityCON 演讲](https://grafana.com/go/observabilitycon/2021/nutanix/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 上的所有场次现在都可以点播观看。*
 
 ## 总结
 

@@ -23,17 +23,17 @@
 
 本文是 gRPC 通信协议系列的一部分：
 
-- [从 net/rpc 到 Go 应用中的 gRPC](/blog/go-net-rpc/)
-- [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)
-- [实用的 Protobuf：从基础到最佳实践](/blog/go-protobuf-basic/)
-- [Protobuf 如何工作：数据编码的艺术](/blog/go-protobuf/)
+- [从 net/rpc 到 Go 应用中的 gRPC](https://victoriametrics.com/blog/go-net-rpc/)
+- [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)
+- [实用的 Protobuf：从基础到最佳实践](https://victoriametrics.com/blog/go-protobuf-basic/)
+- [Protobuf 如何工作：数据编码的艺术](https://victoriametrics.com/blog/go-protobuf/)
 - Go 中的 gRPC：流式 RPC、Interceptor 与 Metadata（我们在这里）
 
 gRPC 是一个高性能 RPC 框架，用 protobuf 做序列化、用 HTTP/2 做传输。相比常见的基于 JSON 的 API，这套组合带来更好的延迟与带宽表现。
 
 更多细节：
 
-基准测试结果见 [Protobuf 如何工作](/blog/go-protobuf/)
+基准测试结果见 [Protobuf 如何工作](https://victoriametrics.com/blog/go-protobuf/)
 
 话虽如此，如果网络开销并非真正的痛点，这些性能收益可能并不会带来可感知的差别。在这种情况下，gRPC/protobuf 的真正优势可能来自它基于契约的设计、可维护性与丰富的生态，而非原始速度。
 
@@ -43,7 +43,7 @@ gRPC 是一个高性能 RPC 框架，用 protobuf 做序列化、用 HTTP/2 做�
 
 `protoc` 工具本身只是个 protobuf 编译器——它不会自己生成 Go 代码。相反，它依赖插件来处理特定语言的代码生成。每个插件负责该过程中的不同部分。
 
-在[前面的文章](/blog/go-protobuf-basic/)中，我们介绍了第一个插件 `protoc-gen-go`。现在轮到第二个：`protoc-gen-go-grpc`。
+在[前面的文章](https://victoriametrics.com/blog/go-protobuf-basic/)中，我们介绍了第一个插件 `protoc-gen-go`。现在轮到第二个：`protoc-gen-go-grpc`。
 
 ## 理解 gRPC 命令
 
@@ -269,7 +269,7 @@ Metadata 适用于安全 token（JWT）、限流 header、请求追踪与日志�
 
 ### Headers
 
-Header 是在请求或响应开始时发送的 metadata。要理解它如何工作，回顾一下 HTTP/2 如何流式传输数据会有帮助：[HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)
+Header 是在请求或响应开始时发送的 metadata。要理解它如何工作，回顾一下 HTTP/2 如何流式传输数据会有帮助：[HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)
 
 以下是该流程的简化版本：
 
@@ -478,7 +478,7 @@ func (s *EchoService) EchoServerStreaming(req *EchoRequest, stream Echo_EchoServ
 
 一旦服务端成功完成流，gRPC 会发送带 `END_STREAM` 标志的 HTTP/2 帧，就像客户端那样。`END_STREAM` 是 HTTP/2 表示该流不再发送数据的方式。在客户端，(客户端的)传输层会把它转换为 `io.EOF` 错误。
 
-*不熟悉 HTTP/2？请参阅 [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)*
+*不熟悉 HTTP/2？请参阅 [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)*
 
 在 gRPC 中处理错误时，有五种常见情况要记住：
 
@@ -643,7 +643,7 @@ func (s *EchoService) EchoBidirectionalStreaming(stream Echo_EchoBidirectionalSt
 
 好消息——这不会发生。服务端收到的消息顺序与发送顺序完全一致：'H'、'e'、'l'、'l'、'o'，以此类推。
 
-这由 HTTP/2 协议保证，而 gRPC 用它作为传输层。更多细节见 [HTTP/2 如何工作，以及如何在 Go 中启用它](/blog/go-http2/)。
+这由 HTTP/2 协议保证，而 gRPC 用它作为传输层。更多细节见 [HTTP/2 如何工作，以及如何在 Go 中启用它](https://victoriametrics.com/blog/go-http2/)。
 
 不过，这个例子并没有完全释放双向流式的威力。
 
@@ -964,17 +964,17 @@ streamInterceptor4 -> streamInterceptor1 -> streamInterceptor2 -> streamIntercep
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 中的切片：要么长，要么回家](/blog/go-slice/)
-- [Go Map 详解：键值对究竟是如何存储的](/blog/go-map/)
-- [Golang Defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring 或 go mod vendor：它是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 中的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go Map 详解：键值对究竟是如何存储的](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring 或 go mod vendor：它是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [http2](/blog/tags/http2/)
-- [grpc](/blog/tags/grpc/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [http2](https://victoriametrics.com/blog/tags/http2/)
+- [grpc](https://victoriametrics.com/blog/tags/grpc/)
 
 ---
 

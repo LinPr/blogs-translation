@@ -41,8 +41,7 @@
 
 下图是三种配置的对照关系：
 
-{{< figure src="/images/posts/cncf/1479-benchmarking-ai-agent-retrieval-strategies-on-kubernetes-bug-fixes/01-three-configs.svg"
-    caption="同一份 issue 描述分别喂给三种 agent，模型、超时、输出格式全部固定，唯一变量是 agent 能看到代码的方式：只查索引、索引加本地克隆、或纯本地遍历。" >}}
+![同一份 issue 描述分别喂给三种 agent，模型、超时、输出格式全部固定，唯一变量是 agent 能看到代码的方式：只查索引、索引加本地克隆、或纯本地遍历。](/images/posts/cncf/1479-benchmarking-ai-agent-retrieval-strategies-on-kubernetes-bug-fixes/01-three-configs.svg)
 
 ### 测试用例（基准集）
 

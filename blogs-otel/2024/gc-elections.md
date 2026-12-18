@@ -35,7 +35,7 @@ OpenTelemetry 项目很高兴地宣布 2024 年 OpenTelemetry 治理委员会（
 
 ## 想加入治理委员会？
 
-如果你一直在参与 OpenTelemetry 并见证它的成长，或是一位希望帮助我们让 OpenTelemetry 变得更好的最终用户，现在是考虑参选治理委员会席位的好时机。你可以在[这篇博客](/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的职责，或参阅[章程文件](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可以在 2024 年 10 月 11 日 23:59 UTC 之前，通过向[候选人名单](https://github.com/open-telemetry/community/blob/fe12ecb89802550b4d3daa9a30646157c540b391/elections/2024/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举 [nominations](https://github.com/open-telemetry/community/blob/0ec5d72c67357a8739bcd29852016e59e4189f8a/elections/2024/governance-committee-election.md?from_branch=main#nominations) 部分的详细要求。
+如果你一直在参与 OpenTelemetry 并见证它的成长，或是一位希望帮助我们让 OpenTelemetry 变得更好的最终用户，现在是考虑参选治理委员会席位的好时机。你可以在[这篇博客](https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的职责，或参阅[章程文件](https://github.com/open-telemetry/community/blob/614ece1538e6697842bc25d436d8d70ab6175808/governance-charter.md?from_branch=main)。你可以在 2024 年 10 月 11 日 23:59 UTC 之前，通过向[候选人名单](https://github.com/open-telemetry/community/blob/fe12ecb89802550b4d3daa9a30646157c540b391/elections/2024/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人！）——详见治理委员会选举 [nominations](https://github.com/open-telemetry/community/blob/0ec5d72c67357a8739bcd29852016e59e4189f8a/elections/2024/governance-committee-election.md?from_branch=main#nominations) 部分的详细要求。
 
 我们要感谢帮助 OpenTelemetry 成长的现任 GC 成员，并邀请他们按意愿参选连任：Alolita Sharma、Daniel Dyla、Morgan McLean、Trask Stalnaker。
 

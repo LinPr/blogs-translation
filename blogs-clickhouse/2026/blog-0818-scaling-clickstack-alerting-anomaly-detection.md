@@ -94,7 +94,7 @@ ClickStack 支持静态阈值告警已经有一段时间了。当你有明确的
 
 通知引入了另一个延迟来源。此前求值要等 webhook 投递完成，于是一个响应慢的通知端点就能把调度器卡住。为此我们把投递移到了后台队列。同一条告警的通知保持顺序，而求值可以继续，不必等 Slack 或别的目标响应。
 
-{{< figure src="/images/posts/clickhouse/blog-0818-scaling-clickstack-alerting-anomaly-detection/01-flow.svg" caption="分片后的求值链路：调度器只加载到期告警的配置，按 ID 哈希确定唯一 owner，结果批量落库，通知投递移出关键路径、异步进行。" >}}
+![分片后的求值链路：调度器只加载到期告警的配置，按 ID 哈希确定唯一 owner，结果批量落库，通知投递移出关键路径、异步进行。](/images/posts/clickhouse/blog-0818-scaling-clickstack-alerting-anomaly-detection/01-flow.svg)
 
 这些改动提升了单个告警 worker 能承担的工作量。为了支撑这一点，我们需要把工作分散到多个 worker 上。这就是告警求值分片的由来。
 

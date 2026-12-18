@@ -25,7 +25,7 @@ Kubernetes 调度器是控制面上至关重要的组件，它决定一个 Pod �
 
 [kube-scheduler-simulator](https://github.com/kubernetes-sigs/kube-scheduler-simulator) 是 Kubernetes 调度器的*模拟器*，最初是我（Kensei Nakada）在 [Google Summer of Code 2021](https://summerofcode.withgoogle.com/) 期间发起的项目，之后收到了大量贡献。这个工具让用户可以近距离审视调度器的行为与决策。
 
-它既适合那些会用到调度约束（例如 [Pod 间亲和性](/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity/#affinity-and-anti-affinity)）的普通用户，也适合用自定义插件扩展调度器的专家。
+它既适合那些会用到调度约束（例如 [Pod 间亲和性](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity/#affinity-and-anti-affinity)）的普通用户，也适合用自定义插件扩展调度器的专家。
 
 ## 动机
 
@@ -41,13 +41,13 @@ kube-scheduler-simulator 旨在解决这些问题。它让用户可以测试自�
 
 ## kube-scheduler-simulator 的特性
 
-kube-scheduler-simulator 的核心能力，是把调度器的内部决策暴露出来。调度器基于[调度框架](/docs/concepts/scheduling-eviction/scheduling-framework/)工作，在不同扩展点上调用各种插件，过滤节点（Filter 阶段）、给节点打分（Score 阶段），最终为 Pod 确定最合适的节点。
+kube-scheduler-simulator 的核心能力，是把调度器的内部决策暴露出来。调度器基于[调度框架](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)工作，在不同扩展点上调用各种插件，过滤节点（Filter 阶段）、给节点打分（Score 阶段），最终为 Pod 确定最合适的节点。
 
 simulator 允许用户创建 Kubernetes 资源，并观察每个插件如何影响 Pod 的调度决策。这种可见性帮助用户理解调度器的工作方式，并据此定义恰当的调度约束。
 
 下图是调度框架主要扩展点的执行顺序：
 
-{{< figure src="/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/01-extension-points.svg" caption="一个 Pod 出队后依次经过 PreFilter、Filter、PostFilter、Score、Reserve/Permit、PreBind/Bind，simulator 在每个扩展点上都把插件结果落成注解。" >}}
+![一个 Pod 出队后依次经过 PreFilter、Filter、PostFilter、Score、Reserve/Permit、PreBind/Bind，simulator 在每个扩展点上都把插件结果落成注解。](/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/01-extension-points.svg)
 
 #### simulator 的 Web 前端
 
@@ -164,7 +164,7 @@ metadata:
     kube-scheduler-simulator.sigs.k8s.io/selected-node: node-mtb5x
 ```
 
-用户可以把自己的[自定义插件](/docs/concepts/scheduling-eviction/scheduling-framework/)或 [extender](https://github.com/kubernetes/design-proposals-archive/blob/main/scheduling/scheduler_extender.md) 接进这个可调试的调度器，并可视化它们的输出结果。
+用户可以把自己的[自定义插件](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)或 [extender](https://github.com/kubernetes/design-proposals-archive/blob/main/scheduling/scheduler_extender.md) 接进这个可调试的调度器，并可视化它们的输出结果。
 
 这个可调试的调度器也可以独立运行，例如跑在任意 Kubernetes 集群上，或用于集成测试。对于想测试自己插件、或想在真实集群里以更好的可调试性审视自定义调度器的插件开发者来说，这很有用。
 
@@ -172,7 +172,7 @@ metadata:
 
 整条链路上没有任何一步是「额外埋点」——调度器写完注解，前端读注解渲染，调试数据是调度过程的副产物：
 
-{{< figure src="/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/02-annotation-flow.svg" caption="可调试调度器把每个插件的判断写成 Pod 注解，Web 前端读取这些注解后渲染成逐插件、逐节点的可视化结果。" >}}
+![可调试调度器把每个插件的判断写成 Pod 注解，Web 前端读取这些注解后渲染成逐插件、逐节点的可视化结果。](/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/02-annotation-flow.svg)
 
 ## simulator 作为更好的开发集群
 
@@ -182,7 +182,7 @@ metadata:
 
 通过在生产集群与 simulator 之间持续同步，用户可以安全地用生产集群所承载的同一批资源来测试新版本调度器。一旦对它的表现有信心，就可以推进生产部署，从而降低出现意外问题的风险。
 
-{{< figure src="/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/03-import-sync.svg" caption="导入功能的单向链路：simulator 只读拉取生产集群的资源状态，在同构资源上试跑新版本调度器，验证通过后才回到生产环境。" >}}
+![导入功能的单向链路：simulator 只读拉取生产集群的资源状态，在同构资源上试跑新版本调度器，验证通过后才回到生产环境。](/images/posts/kubernetes/627-introducing-kube-scheduler-simulator/03-import-sync.svg)
 
 这条链路的关键是「单向」：simulator 只读取生产集群的状态来复现资源布局，不会把请求打回生产集群，所以试跑新版本调度器对线上是零影响。
 

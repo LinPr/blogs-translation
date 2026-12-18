@@ -32,11 +32,11 @@
 
 这消息很棒，但有个问题：我对 Grafana Labs 几乎一无所知。我之前做前端开发的经验，仅限于西班牙加利西亚一家专注数字营销的本地小公司。
 
-不过，我有朋友在日常工作中使用 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt)，他们给了我关于这个工具非常有价值、开放且诚实的看法。他们认为 Grafana Labs 是可观测性领域的领先公司，对初级开发者来说是个学习和成长的好地方。
+不过，我有朋友在日常工作中使用 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt)，他们给了我关于这个工具非常有价值、开放且诚实的看法。他们认为 Grafana Labs 是可观测性领域的领先公司，对初级开发者来说是个学习和成长的好地方。
 
 尽管反馈积极，当加入团队的机会真的出现时，我仍然有疑虑。在上一家公司，我很快就升到了带新人和带团队的位置。而现在，我面临着又一次从零开始的可能。不到两年的开发经验，够不够加入这个团队？我能融入一家国际化的开源公司吗？
 
-即便心存疑虑，我也清楚这些顾虑和公司本身无关：它的[文化价值观](/about/careers/?pg=blog&plcmt=body-txt)和我收集到的信息都让我印象深刻。我的担心其实来自「我当前的水平」与「我将面对的新挑战」之间的落差。这一切值得吗？
+即便心存疑虑，我也清楚这些顾虑和公司本身无关：它的[文化价值观](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)和我收集到的信息都让我印象深刻。我的担心其实来自「我当前的水平」与「我将面对的新挑战」之间的落差。这一切值得吗？
 
 但你已经知道这个故事的结局了：我决定拥抱这段旅程，把注意力放在前方的新机会与学习经历上。我知道这样的机会不会再来一次，我想把它用足。
 
@@ -88,7 +88,7 @@ Grafana Labs 通过提供大量获取知识的机会来鼓励员工的专业发�
 
 在没有屏幕阻隔的情况下与同事面对面，是一种奇妙的体验。我能碰到他们！他们是真实的，不是 AI！他们和远程互动时一样友好、善良、有趣。这证明我成为 Grafanista 的决定是对的。
 
-*了解更多关于 [Grafana Labs 团队](/about/team/?pg=blog&plcmt=body-txt)和我们的[远程优先文化](/categories/culture/?pg=blog&plcmt=body-txt)，想知道如何成为正式的 Grafanista，可以访问我们的[招聘页面](/about/careers/?pg=blog&plcmt=body-txt)**。*
+*了解更多关于 [Grafana Labs 团队](https://grafana.com/about/team/?pg=blog&plcmt=body-txt)和我们的[远程优先文化](https://grafana.com/categories/culture/?pg=blog&plcmt=body-txt)，想知道如何成为正式的 Grafanista，可以访问我们的[招聘页面](https://grafana.com/about/careers/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

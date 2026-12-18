@@ -20,7 +20,7 @@
 
 ---
 
-去年，我们发布了[第一份年度报告摘要](/blog/2021/06/28/announcing-kubernetes-community-group-annual-reports/)，对应 2020 年度；现在第二版也已经出炉了。
+去年，我们发布了[第一份年度报告摘要](https://kubernetes.io/blog/2021/06/28/announcing-kubernetes-community-group-annual-reports/)，对应 2020 年度；现在第二版也已经出炉了。
 
 [2021 年度报告摘要](https://www.cncf.io/reports/kubernetes-annual-report-2021/)
 

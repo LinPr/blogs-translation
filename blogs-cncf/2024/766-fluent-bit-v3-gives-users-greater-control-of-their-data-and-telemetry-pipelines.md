@@ -43,8 +43,7 @@ Fluent Bit 以其在流中处理与过滤日志的强大能力著称，包括富
 
 采集和处理 Windows 与 MacOS 指标是开发者的主要痛点，尤其是在规模化处理这些指标时。Fluent Bit v3 通过减少工具数量和降低复杂度来缓解这一痛点。借助 Fluent Bit 对 Windows 操作系统指标、MacOS 系统指标以及进程指标的支持，从业者现在可以在所有客户端、服务器和边缘部署上使用同一套配置模式、同一个 agent。
 
-{{< figure src="/images/posts/cncf/766-fluent-bit-v3-gives-users-greater-control-of-their-data-and-telemetry-pipelines/01-pipeline.svg"
-    caption="Fluent Bit 的管道结构：v3 把过滤能力从日志扩展到 metrics，并在同一处提供 SQL 解析与 HTTP/2 传输。" >}}
+![Fluent Bit 的管道结构：v3 把过滤能力从日志扩展到 metrics，并在同一处提供 SQL 解析与 HTTP/2 传输。](/images/posts/cncf/766-fluent-bit-v3-gives-users-greater-control-of-their-data-and-telemetry-pipelines/01-pipeline.svg)
 
 ## SQL 支持为处理数据提供更多选择
 

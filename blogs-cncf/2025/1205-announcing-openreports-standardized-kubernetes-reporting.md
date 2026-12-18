@@ -79,8 +79,7 @@ OpenReports 虽然是个新项目，但这套 API 已由 Kubernetes Policy Worki
 - [Nirmata Control Hub](https://nirmata.com/nirmata-control-hub/)
 - [Open Cluster Management](https://open-cluster-management.io/)
 
-{{< figure src="/images/posts/cncf/1205-announcing-openreports-standardized-kubernetes-reporting/01-report-pipeline.svg"
-    caption="报告链路：各类策略引擎、扫描器、运行时安全工具作为生产者写入统一的 Report 对象，Web Console、Reports Routing Service 与下游分析工具作为消费者只读这一种格式。" >}}
+![报告链路：各类策略引擎、扫描器、运行时安全工具作为生产者写入统一的 Report 对象，Web Console、Reports Routing Service 与下游分析工具作为消费者只读这一种格式。](/images/posts/cncf/1205-announcing-openreports-standardized-kubernetes-reporting/01-report-pipeline.svg)
 
 **为什么 OpenReports 说得通**
 

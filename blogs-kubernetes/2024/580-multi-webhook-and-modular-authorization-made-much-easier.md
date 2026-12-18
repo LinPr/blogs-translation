@@ -34,7 +34,7 @@ Kubernetes 持续演进，以满足系统管理员和开发者各自错综复杂
 
 集群管理员长期以来一直希望能在 API Server 的 handler 链中指定多个鉴权 webhook，并对每个 webhook 的超时、失败策略这类细节行为有控制权。这个需求源于构建分层安全策略的愿望：请求可以按特定顺序针对多组条件或规则做校验。之前的限制也让动态配置 authorizer 链变得困难，没有留下高效管理复杂鉴权场景的空间。
 
-[结构化鉴权配置特性](/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file)通过引入一种配置文件格式来配置 Kubernetes API Server 鉴权链，解决了这些限制。这种格式允许在鉴权链中指定多个 webhook（其他所有鉴权类型最多只能指定一次）。每个 webhook authorizer 都有定义明确的参数，包括超时设置、失败策略，以及用 [CEL](/docs/reference/using-api/cel/) 规则写的调用条件——在请求被派发给 webhook 之前先做预筛，帮你避免不必要的调用。该配置还支持自动重载，确保改动能动态生效而无需重启 kube-apiserver。这个特性解决了当前的限制，也为更有效地保障和管理 Kubernetes 集群开辟了新的可能。
+[结构化鉴权配置特性](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file)通过引入一种配置文件格式来配置 Kubernetes API Server 鉴权链，解决了这些限制。这种格式允许在鉴权链中指定多个 webhook（其他所有鉴权类型最多只能指定一次）。每个 webhook authorizer 都有定义明确的参数，包括超时设置、失败策略，以及用 [CEL](https://kubernetes.io/docs/reference/using-api/cel/) 规则写的调用条件——在请求被派发给 webhook 之前先做预筛，帮你避免不必要的调用。该配置还支持自动重载，确保改动能动态生效而无需重启 kube-apiserver。这个特性解决了当前的限制，也为更有效地保障和管理 Kubernetes 集群开辟了新的可能。
 
 ## 示例配置
 
@@ -227,8 +227,7 @@ authorizers:
 
 上面两个例子都是同一个模式：链路按 `authorizers` 数组的先后顺序逐个询问，谁先给出 Allow 就放行，谁给出 Deny 就拒绝，都给不出意见才落到下一个。
 
-{{< figure src="/images/posts/kubernetes/580-multi-webhook-and-modular-authorization-made-much-easier/01-authz-chain.svg"
-    caption="结构化鉴权配置的执行顺序：每个 webhook 先用 CEL 的 matchConditions 预筛，命中后才发出 SubjectAccessReview；多个 webhook 与内置的 Node、RBAC 按数组顺序串成一条链。" >}}
+![结构化鉴权配置的执行顺序：每个 webhook 先用 CEL 的 matchConditions 预筛，命中后才发出 SubjectAccessReview；多个 webhook 与内置的 Node、RBAC 按数组顺序串成一条链。](/images/posts/kubernetes/580-multi-webhook-and-modular-authorization-made-much-easier/01-authz-chain.svg)
 
 > 💡 **译注**：`matchConditions` 是这套设计里最有实际价值的字段。webhook 鉴权失败最常见的生产事故不是策略写错，而是 webhook 服务变慢或被限流——API server 的每个请求都要同步等它返回 SubjectAccessReview。把「只拦 CRD 的写操作」「只拦 default 命名空间」这类条件写成 CEL，等于把绝大部分流量在本地就滤掉，webhook 的 QPS 和 p99 延迟都能降一到两个数量级，而且不匹配时不会产生任何网络调用。
 
@@ -236,7 +235,7 @@ authorizers:
 
 从 Kubernetes 1.30 起，该特性处于 Beta 并默认启用。对于 Kubernetes v1.31，我们预期该特性仍停留在 Beta，以便从用户那里收集更多反馈。一旦可以 GA，特性门控将被移除，配置文件版本会升到 v1。
 
-在 [structured authorization configuration](/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file) 的 Kubernetes 文档页面可以了解更多。也可以跟踪 [KEP-3221](https://kep.k8s.io/3221) 来了解后续 Kubernetes 版本中的进展。
+在 [structured authorization configuration](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#configuring-the-api-server-using-an-authorization-config-file) 的 Kubernetes 文档页面可以了解更多。也可以跟踪 [KEP-3221](https://kep.k8s.io/3221) 来了解后续 Kubernetes 版本中的进展。
 
 ## 行动号召
 

@@ -72,8 +72,7 @@ RuntimeError: CUDA out of memory. Tried to allocate X MiB (GPU X; X GiB total ca
 - `failRequestsGreaterThanOne`：这个字段的用途是让人意识到「申请超过一份 GPU 副本并不会带来更多 GPU 访问权」。举例来说，一个在 time-slicing 下申请 2 张 GPU 的 Pod，并不会得到一个申请 1 张 GPU 的 Pod 的两倍算力。对 MPS 来说，要注意这个字段**永远是 true**，可以在[这个 commit](https://github.com/NVIDIA/k8s-device-plugin/commit/95be08329d6ea5aca582748080deaa2dad964c19)中看到。其逻辑是：在 MPS 下把多份 GPU 分区真正分配给单个工作负载的语义是模糊的，尤其是在节点上有多个 GPU 的时候。未来或许会支持，但目前我建议在任何情况下都把这个字段设为 true——因为对 MPS 你没得选，而对 time-slicing 来说这样会让集群最终用户申请 GPU 时的行为更符合直觉。
 - `resources`：虽然我们已经讲过使用 resources 的基础示例，但要特别注意这个选项接收的是一个列表，允许你为多份资源指定配置。就 MPS 而言，目前唯一支持的资源是 `nvidia.com/gpu`，并且只支持完整 GPU（不支持 MIG）。对 time-slicing，你可以引用用 `mixed` MIG 策略配置节点后产生的任意资源类型。举例来说，可以指定 `nvidia.com/mig-1g.5gb`，为该 GPU 的这个特定 MIG 分区配置 time-slicing。
 
-{{< figure src="/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/03-sharing-switches.svg"
-    caption="time-slicing 与 MPS 在同一个 values.yaml 结构下暴露的开关并不对称：MPS 强制 failRequestsGreaterThanOne，且 resources 只能指向完整 GPU。" >}}
+![time-slicing 与 MPS 在同一个 values.yaml 结构下暴露的开关并不对称：MPS 强制 failRequestsGreaterThanOne，且 resources 只能指向完整 GPU。](/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/03-sharing-switches.svg)
 
 ### 按节点配置
 
@@ -104,8 +103,7 @@ kubectl label nodes <node-name> --overwrite nvidia.com/device-plugin.config=mig-
 
 这个标签可以在插件启动之前或之后施加，都能让节点应用上期望的配置，它不需要在启动时就存在。标签每次变化，插件都会更新，以开始提供对应的配置。如果标签被设成非法值，插件会跳过重新配置，沿用最近一份能工作的配置。如果标签被删除，则会回落到默认配置值。
 
-{{< figure src="/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/01-per-node-config.svg"
-    caption="一份 values.yaml 里并列存放多套 flags，节点靠 nvidia.com/device-plugin.config 标签选中其中一套；未打标签或标签被删除的节点回落到 default。" >}}
+![一份 values.yaml 里并列存放多套 flags，节点靠 nvidia.com/device-plugin.config 标签选中其中一套；未打标签或标签被删除的节点回落到 default。](/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/01-per-node-config.svg)
 
 ### 启用 `gpu-feature-discovery` 自动生成节点标签
 
@@ -123,8 +121,7 @@ DCGM_FI_DEV_XID_ERRORS > 0
 
 `DCGM_FI_DEV_XID_ERRORS` 这个 gauge 指标的值表示给定 GPU 设备上最近一次的错误码，发生错误时该值非零。可用指标的完整列表可以参阅 [DCGM 文档的这一页](https://docs.nvidia.com/datacenter/dcgm/1.7/dcgm-api/group__dcgmFieldIdentifiers.html#group__dcgmFieldIdentifiers_1g225b100287df82d88405b7dc5a8af0d9)。
 
-{{< figure src="/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/02-monitoring-chain.svg"
-    caption="device plugin 与 kubelet 的通道只表达「这块卡能不能分配」，运行期故障必须靠 dcgm-exporter 抓指标、由 Prometheus 规则触发处置动作。" >}}
+![device plugin 与 kubelet 的通道只表达「这块卡能不能分配」，运行期故障必须靠 dcgm-exporter 抓指标、由 Prometheus 规则触发处置动作。](/images/posts/cncf/818-advanced-usage-of-the-nvidia-device-plugin/02-monitoring-chain.svg)
 
 ### GPU 的静态分区
 

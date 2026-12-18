@@ -21,11 +21,11 @@
 
 ---
 
-今天我们发布 Cortex 1.1，这是自 [3 月 Cortex 转为 GA](/blog/2020/04/02/cortex-v1.0-released-the-highly-scalable-fast-prometheus-implementation-is-generally-available-for-production-use/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 以来的第一个（小版本）发布，相隔 6 周多。这个版本由来自 9 家公司的 30 多位不同作者贡献了 140 多个 commit。本文介绍这次发布的一些亮点。更多细节请看 [changelog](https://github.com/cortexproject/cortex/blob/master/CHANGELOG.md)。
+今天我们发布 Cortex 1.1，这是自 [3 月 Cortex 转为 GA](https://grafana.com/blog/2020/04/02/cortex-v1.0-released-the-highly-scalable-fast-prometheus-implementation-is-generally-available-for-production-use/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 以来的第一个（小版本）发布，相隔 6 周多。这个版本由来自 9 家公司的 30 多位不同作者贡献了 140 多个 commit。本文介绍这次发布的一些亮点。更多细节请看 [changelog](https://github.com/cortexproject/cortex/blob/master/CHANGELOG.md)。
 
 ## 更多特性和更好的可靠性
 
-在这个版本里，Cortex 支持了 [Prometheus](/oss/prometheus/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 的 `/api/v1/metadata` API。[Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 会把 metric metadata 发送给 Cortex，让你可以在 Grafana 的 Explore 视图里访问指标的元数据（`HELP`、`TYPE` 和 `UNIT`）。
+在这个版本里，Cortex 支持了 [Prometheus](https://grafana.com/oss/prometheus/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 的 `/api/v1/metadata` API。[Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 会把 metric metadata 发送给 Cortex，让你可以在 Grafana 的 Explore 视图里访问指标的元数据（`HELP`、`TYPE` 和 `UNIT`）。
 
 在 v1.0 里，我们为尚未提交到 chunk store 的样本加了一个实验性的 Write-Ahead-Log（WAL）。这保证了一旦机器故障，这些样本不会丢失。经过大量测试和生产环境运行 WAL 的经验积累，我们在 1.1 中把这个特性标记为生产可用。
 
@@ -59,13 +59,13 @@ BenchmarkSetRegexLookup/regex_(non-set)_matcher-8     274129027     276701117   
 
 store-gateway 服务位于 querier 与长期存储之间，让块存储的读路径可以水平扩展。启用 store-gateway 后，块被分片并复制到所有 store-gateway 实例上；查询时，querier 只向持有所需块的最少一组 store-gateway 实例获取相关 series。在这次变更之前，所有块都被加载到每一个 querier 上，从而形成了垂直扩展的瓶颈；引入 store-gateway 之后，块不再被加载进 querier，我们现在可以水平扩展块索引的查询能力了。
 
-{{< figure src="/images/posts/grafana/419-cortex-v1-1-released-with-improved-reliability-and-performance/01-store-gateway.svg" caption="引入 store-gateway 前后的读路径：块索引从「每个 querier 各加载全量」改为按块分片到 store-gateway，querier 只向持有目标块的最少实例取 series。" >}}
+![引入 store-gateway 前后的读路径：块索引从「每个 querier 各加载全量」改为按块分片到 store-gateway，querier 只向持有目标块的最少实例取 series。](/images/posts/grafana/419-cortex-v1-1-released-with-improved-reliability-and-performance/01-store-gateway.svg)
 
 ## Cortex v1.1 与未来
 
-自 v1.0 发布以来，我们看到对 Cortex 的关注度上升，社区的开发速度也随之提高。我想鼓励你[试试这个版本](https://github.com/cortexproject/cortex/releases)，并[上手玩一玩 Cortex](https://cortexmetrics.io/docs/getting-started/getting-started-chunks-storage/)——如果这一切对你来说有点吓人，可以[看看 Grafana Cloud](/products/cloud?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text)，Cortex 在幕后支撑着我们的 Prometheus 服务。
+自 v1.0 发布以来，我们看到对 Cortex 的关注度上升，社区的开发速度也随之提高。我想鼓励你[试试这个版本](https://github.com/cortexproject/cortex/releases)，并[上手玩一玩 Cortex](https://cortexmetrics.io/docs/getting-started/getting-started-chunks-storage/)——如果这一切对你来说有点吓人，可以[看看 Grafana Cloud](https://grafana.com/products/cloud?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text)，Cortex 在幕后支撑着我们的 Prometheus 服务。
 
-关于 Cortex 的更多内容，你也可以看我与 [Goutham Veeramachaneni](/author/goutham/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 一起做的近期网络研讨会 [Taking Prometheus to Scale with Cortex](/go/webinar-taking-prometheus-to-scale-with-cortex/?isource=blog&pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 的点播录像。
+关于 Cortex 的更多内容，你也可以看我与 [Goutham Veeramachaneni](https://grafana.com/author/goutham/?pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 一起做的近期网络研讨会 [Taking Prometheus to Scale with Cortex](https://grafana.com/go/webinar-taking-prometheus-to-scale-with-cortex/?isource=blog&pg=cortex-v1-1-released-with-improved-reliability-and-performance&plcmt=in-text) 的点播录像。
 
 ---
 

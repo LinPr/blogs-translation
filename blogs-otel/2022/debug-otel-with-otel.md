@@ -181,7 +181,7 @@ backend:
 
 在 Jaeger 中我们仍然看到 trace 是断开的。然而，当我们查看其中一条 trace 时，能看到从 NGINX 到后端收集到的请求头：
 
-![Jaeger UI 截图，显示 http.request.header.traceparent 有多个条目。](jaeger-with-request-headers.png)
+![Jaeger UI 截图，显示 http.request.header.traceparent 有多个条目。](<https://opentelemetry.io/blog/2022/debug-otel-with-otel/jaeger-with-request-headers.png)
 
 找到了！trace 头（`baggage`、`traceparent`、`tracestate`）被作为多个头字段发送：NGINX 模块一次又一次地重复添加了每个头的值，由于多值头由 [RFC7230][] 覆盖，所以并没有立刻导致问题。
 

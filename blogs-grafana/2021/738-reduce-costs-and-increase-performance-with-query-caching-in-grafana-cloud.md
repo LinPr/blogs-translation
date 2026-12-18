@@ -21,7 +21,7 @@
 
 ---
 
-我们很高兴地宣布，[查询缓存](/docs/grafana/latest/enterprise/query-caching/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#query-caching)已在 [Grafana Cloud](/products/cloud/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text) 上线。它能显著缩短你最热门的那几块 Grafana 看板的加载时间，同时降低成本。
+我们很高兴地宣布，[查询缓存](https://grafana.com/docs/grafana/latest/enterprise/query-caching/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#query-caching)已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text) 上线。它能显著缩短你最热门的那几块 Grafana 看板的加载时间，同时降低成本。
 
 现在，当同一条查询被反复提交时，结果会从缓存返回，而不是回到数据源本身去取。这不仅降低了热门看板的加载时间，也会减少你在数据源上的 API 开销，并降低这些 API 触发限流或节流（rate-limit / throttle）的可能性。
 
@@ -31,12 +31,11 @@
 - 第一个人加载完看板之后，**后续所有人的加载时间都降到 1 秒**。
 - 当天的运营成本也会下降，因为 **API 调用次数减少了 99%**。
 
-{{< figure src="/images/posts/grafana/738-reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/01-cache-compare.svg"
-    caption="查询缓存开启前后：首次请求回源，其余请求由缓存应答，于是加载时间与数据源 API 调用量同时下降。" >}}
+![查询缓存开启前后：首次请求回源，其余请求由缓存应答，于是加载时间与数据源 API 调用量同时下降。](/images/posts/grafana/738-reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/01-cache-compare.svg)
 
 ## 如何开启查询缓存
 
-要使用查询缓存，必须在数据源本身开启它。所有 [Grafana Enterprise 数据源](/grafana/plugins/?type=datasource&enterprise=1&pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text)，以及下面这些[内置数据源](/docs/grafana/latest/datasources/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text)支持查询缓存：
+要使用查询缓存，必须在数据源本身开启它。所有 [Grafana Enterprise 数据源](https://grafana.com/grafana/plugins/?type=datasource&enterprise=1&pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text)，以及下面这些[内置数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text)支持查询缓存：
 
 - CloudWatch
 - Google Cloud Monitoring
@@ -48,7 +47,7 @@
 
 要在受支持的数据源上开启查询缓存，进入该数据源页面，点击 **Cache** 标签页。（如果没有显示 cache 标签页，说明这个数据源不支持缓存。）在 cache 标签页里点击 **Enable**。
 
-功能开启之后，你可以通过修改 **Time to Live****（TTL）**来决定数据多久刷新一次，也可以保留默认的 5 分钟 TTL。如果你希望某个数据源用较长的 TTL，但某一块面板要刷新得更勤，这也能做到：只要把该面板[查询选项](/docs/grafana/latest/panels/queries/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#query-options)里的 **Max Data Points** 调高即可。
+功能开启之后，你可以通过修改 **Time to Live****（TTL）**来决定数据多久刷新一次，也可以保留默认的 5 分钟 TTL。如果你希望某个数据源用较长的 TTL，但某一块面板要刷新得更勤，这也能做到：只要把该面板[查询选项](https://grafana.com/docs/grafana/latest/panels/queries/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#query-options)里的 **Max Data Points** 调高即可。
 
 > 💡 **译注**：为什么调 **Max Data Points** 能影响缓存命中？因为 Grafana 发给数据源的查询里带了一个 `maxDataPoints` 参数（还带 `intervalMs`），它决定了后端按多粗的粒度下采样、返回多少个点。缓存 key 是按「查询是否完全相同」来算的，`maxDataPoints` 不同就是不同的查询——所以把某个面板的 Max Data Points 改大或改小，会把它从共享缓存里「拆」出去，用自己的粒度重新取数。换句话说，这不是「让缓存过期得更快」，而是「换一条缓存 key」。真想让数据新鲜度提高，正确做法是缩短 TTL；想单独调整某块面板的采样密度，才用 Max Data Points。
 
@@ -58,7 +57,7 @@
 
 ## 开始使用
 
-查询缓存现已面向所有 Grafana Cloud Pro 和 Advanced 用户开放。如果你还没有使用 Grafana Cloud Pro 或 Advanced，可以[立即注册 14 天 Pro 免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，或者在 [cloud portal](/docs/grafana-cloud/fundamentals/cloud-portal/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#your-grafana-cloud-stack) 的 **Billing/Manage Subscriptions** 里升级订阅。
+查询缓存现已面向所有 Grafana Cloud Pro 和 Advanced 用户开放。如果你还没有使用 Grafana Cloud Pro 或 Advanced，可以[立即注册 14 天 Pro 免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，或者在 [cloud portal](https://grafana.com/docs/grafana-cloud/fundamentals/cloud-portal/?pg=reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud&plcmt=in-text#your-grafana-cloud-stack) 的 **Billing/Manage Subscriptions** 里升级订阅。
 
 后续我们还会带来更多关于 Grafana Cloud Pro 与 Advanced 新功能的文章，敬请期待。也欢迎告诉我们你希望看到什么！你可以在 Grafana Cloud 的 [Community Slack](https://grafana.slack.com/archives/C0Y4MB3U1) 里和 Cloud 团队聊聊。
 

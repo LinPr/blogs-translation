@@ -44,8 +44,7 @@ CSI proxy 以进程形式直接运行在每个 Windows 节点的主机上——�
 
 从分层角度看，这条链路上真正有特权的是最下面的两层，容器只负责发起调用：
 
-{{< figure src="/images/posts/kubernetes/328-kubernetes-1-18-feature-windows-csi-support-alpha/01-csiproxy-layers.svg"
-    caption="Windows 节点上的 CSI 调用分层：kubelet 发起 CSI gRPC 调用，非特权的 node plugin 把特权操作经命名管道交给主机上的 CSI Proxy，最终由 Host API 层落到 Windows 操作系统。" >}}
+![Windows 节点上的 CSI 调用分层：kubelet 发起 CSI gRPC 调用，非特权的 node plugin 把特权操作经命名管道交给主机上的 CSI Proxy，最终由 Host API 层落到 Windows 操作系统。](/images/posts/kubernetes/328-kubernetes-1-18-feature-windows-csi-support-alpha/01-csiproxy-layers.svg)
 
 ## CSI proxy 的架构与实现
 
@@ -64,8 +63,7 @@ CSI proxy 通过一个 Windows 命名管道（named pipe）暴露每个 API 组�
 
 下面这张图以 CSI 调用 `NodeStageVolume` 为例，解释 kubelet、CSI plugin 与 CSI proxy 在为一个新卷做供给时的交互。node plugin 收到 CSI RPC 调用后，会相应地发起若干次 CSI Proxy 调用。作为 `NodeStageVolume` 调用的结果，首先通过以下 Disk API 调用之一确定所需的磁盘：`ListDiskLocations`（AzureDisk driver 中）或 `GetDiskNumberByName`（GCE PD driver 中）。如果磁盘尚未分区，则调用 `PartitionDisk`（Disk API 组）。随后调用 `ListVolumesOnDisk`、`FormatVolume`、`MountVolume` 等 Volume API 调用，完成其余所需操作。`NodeUnstageVolume`、`NodePublishVolume`、`NodeUnpublishedVolume` 等场景也执行类似的操作。
 
-{{< figure src="/images/posts/kubernetes/328-kubernetes-1-18-feature-windows-csi-support-alpha/02-nodestage-flow.svg"
-    caption="一次 NodeStageVolume 的控制流：node plugin 先经 Disk API 定位目标磁盘，未分区时调用 PartitionDisk，最后用 Volume API 依次格式化并挂载。" >}}
+![一次 NodeStageVolume 的控制流：node plugin 先经 Disk API 定位目标磁盘，未分区时调用 PartitionDisk，最后用 Volume API 依次格式化并挂载。](/images/posts/kubernetes/328-kubernetes-1-18-feature-windows-csi-support-alpha/02-nodestage-flow.svg)
 
 ## 当前支持情况
 

@@ -21,15 +21,15 @@
 
 ---
 
-[Grafana Incident](/products/cloud/incident/?pg=blog&plcmt=body-txt)通过提供一个跨团队沟通的中心枢纽来协助协作，并与你已经在用的工具无缝集成，例如 Slack 或 [Microsoft Teams](/blog/2023/08/30/how-to-configure-grafana-incident-with-microsoft-teams/?pg=blog&plcmt=body-txt)。但如何才能最好地利用 telemetry 数据来调试应用、让系统重新上线？
+[Grafana Incident](https://grafana.com/products/cloud/incident/?pg=blog&plcmt=body-txt)通过提供一个跨团队沟通的中心枢纽来协助协作，并与你已经在用的工具无缝集成，例如 Slack 或 [Microsoft Teams](https://grafana.com/blog/2023/08/30/how-to-configure-grafana-incident-with-microsoft-teams/?pg=blog&plcmt=body-txt)。但如何才能最好地利用 telemetry 数据来调试应用、让系统重新上线？
 
-在 Grafana Labs，我们理解 on-call 的挑战，因为我们也经历过那些肾上腺素飙升的时刻。我们也乐于寻找更聪明的方案让工程师的日子好过一点，尤其是在事故响应管理（incident response management）这件事上。这就是我们兴奋地推出 [Sift](/docs/grafana-cloud/alerting-and-irm/machine-learning/manage/sift/?pg=blog&plcmt=body-txt) 的原因 —— 这是一项目前在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中处于 public preview 的功能，它会执行一组自动化的系统检查，把 Kubernetes 环境中的潜在问题呈现出来。借助 Sift 提供的信息，你可以更快、更高效地抵达问题根因并解决它。
+在 Grafana Labs，我们理解 on-call 的挑战，因为我们也经历过那些肾上腺素飙升的时刻。我们也乐于寻找更聪明的方案让工程师的日子好过一点，尤其是在事故响应管理（incident response management）这件事上。这就是我们兴奋地推出 [Sift](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/manage/sift/?pg=blog&plcmt=body-txt) 的原因 —— 这是一项目前在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中处于 public preview 的功能，它会执行一组自动化的系统检查，把 Kubernetes 环境中的潜在问题呈现出来。借助 Sift 提供的信息，你可以更快、更高效地抵达问题根因并解决它。
 
 ## 认识 Sift：你值得信赖的 IRM 助手
 
-Sift 是 Grafana Cloud 中 [Grafana Incident & Response Management](/products/cloud/irm/?pg=blog&plcmt=body-txt)（IRM）套件里的一项诊断功能，由 [Grafana Machine Learning](/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=blog&plcmt=body-txt) 驱动。
+Sift 是 Grafana Cloud 中 [Grafana Incident & Response Management](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)（IRM）套件里的一项诊断功能，由 [Grafana Machine Learning](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/?pg=blog&plcmt=body-txt) 驱动。
 
-Sift 还与 Grafana LGTM 技术栈（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）深度集成。它知道去哪里找你的指标、日志和 trace，也知道在最常见的各类事故中该找什么模式。
+Sift 还与 Grafana LGTM 技术栈（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 负责 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 负责指标）深度集成。它知道去哪里找你的指标、日志和 trace，也知道在最常见的各类事故中该找什么模式。
 
 有了这些信息，Sift 把事故调查中一些例行的部分自动化了，例如发现错误日志数量上升，或者识别出可能与问题相关的近期服务部署。它还能显示服务器是否过载或缺内存。它就像多了一双眼睛，在你专注于解决问题时帮你补齐上下文。
 
@@ -44,7 +44,7 @@ Sift 通过以下几项定制检查开展调查，从而给出 Kubernetes 基础
 - **吵闹邻居（Noisy neighbors）。**Sift 用节点指标识别可能引发高延迟与性能问题的过载主机。它还会分析这些主机上的 pod，找出资源使用超出应有水平的那些。
 - **近期部署。**Kubernetes workload 的变更有时会触发事故。Sift 会主动跟踪近期更新的 workload，把被修改、更新或做过任何调整的服务标出来。
 - **资源争抢。**CPU throttling 会导致难以定位的应用性能下降。Sift 关注那些因 limit 而遭遇显著 CPU throttling 的容器。此外，如果你的网络有问题，Sift 也会盯住丢包。
-- **慢请求。**Sift 查询 [Grafana Cloud Traces](/products/cloud/traces/?pg=announcing-sift-automated-system-checks-for-faster-incident-response-times-in-grafana-cloud&plcmt=in-text)中的分布式 trace 数据，找出耗时超过设定阈值（默认：3 秒）的请求。这项检查帮你发现系统性能瓶颈，让你了解任何潜在的效率问题。
+- **慢请求。**Sift 查询 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=announcing-sift-automated-system-checks-for-faster-incident-response-times-in-grafana-cloud&plcmt=in-text)中的分布式 trace 数据，找出耗时超过设定阈值（默认：3 秒）的请求。这项检查帮你发现系统性能瓶颈，让你了解任何潜在的效率问题。
 
 我们在 Grafana Labs 的内部集群里运行 Sift 已有一年，它在事故期间呈现出了有价值的洞察。近期一次事故涉及我们生产系统中 [CertMagic](https://github.com/caddyserver/certmagic) 的一个 bug —— 由于自定义域名的证书续期失败，我们的网关崩溃了。Sift 发现了 SSL 错误日志的增加，并把这项自动检查作为建议呈现给调查该事故的团队。
 
@@ -81,11 +81,11 @@ Sift 通过以下几项定制检查开展调查，从而给出 Kubernetes 基础
 
 我们邀请你今天就来试试 Sift。把它接入你的事故响应工具箱，并和我们一起持续改进这项有价值的资源。我们很期待看到 Sift 如何为你解决问题提供助力。
 
-想了解更多，请查阅我们的 [Sift 文档](/docs/grafana-cloud/alerting-and-irm/machine-learning/manage/sift/?pg=blog&plcmt=body-txt)，也可以在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=announcing-sift-automated-system-checks-for-faster-incident-response-times-in-grafana-cloud&plcmt=in-text) 的 #grafana-incident 频道联系团队。
+想了解更多，请查阅我们的 [Sift 文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/manage/sift/?pg=blog&plcmt=body-txt)，也可以在 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=announcing-sift-automated-system-checks-for-faster-incident-response-times-in-grafana-cloud&plcmt=in-text) 的 #grafana-incident 频道联系团队。
 
 > 💡 **译注**：IRM（Incident & Response Management）是 Grafana Cloud 中面向事故管理的一组产品，包含 Grafana Incident（事故协作）、Grafana OnCall（值班轮转与告警升级）、Grafana SLO 等。Sift 属于其中的诊断能力，注意它只在 Grafana Cloud 提供，Grafana OSS 与 Grafana Enterprise 中都没有。
 
-*如果你还没用上 Grafana Cloud —— 开始做可观测性最省事的方式 —— 现在就可以[注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及全部 Enterprise 插件。*
+*如果你还没用上 Grafana Cloud —— 开始做可观测性最省事的方式 —— 现在就可以[注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，享受不限量的 metrics、logs、traces 和用户数、长期保留，以及全部 Enterprise 插件。*
 
 ---
 

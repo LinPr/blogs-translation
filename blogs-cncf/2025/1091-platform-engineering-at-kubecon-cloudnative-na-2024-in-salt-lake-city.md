@@ -227,8 +227,7 @@ Platform Engineering（PE）Day 的完整演讲列表见[这里](https://events.
 
 上文提到的那场演讲把平台拆成三层。下图就是这三层结构——它也解释了为什么「门户」和「平台」不是一回事：
 
-{{< figure src="/images/posts/cncf/1091-platform-engineering-at-kubecon-cloudnative-na-2024-in-salt-lake-city/01-three-tiers.svg"
-    caption="平台的三层结构：应用编排层面向开发者暴露抽象（门户/表单在其之上），平台编排层把抽象翻译成资源决策，基础设施组合层真正落地到云资源与 Kubernetes 对象。" >}}
+![平台的三层结构：应用编排层面向开发者暴露抽象（门户/表单在其之上），平台编排层把抽象翻译成资源决策，基础设施组合层真正落地到云资源与 Kubernetes 对象。](/images/posts/cncf/1091-platform-engineering-at-kubecon-cloudnative-na-2024-in-salt-lake-city/01-three-tiers.svg)
 
 ## Score & Humanitec
 

@@ -21,9 +21,9 @@ Grafana 的创造者 Torkel Ödegaard 永远不会忘记 2015 年第一届 Grafa
 
 ---
 
-快进到 6 月 12 日至 14 日全球直播的 [GrafanaCON 2023](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，值得庆祝的事更多了：目前全球有超过 120 万个活跃的 Grafana 实例，每天约有 2000 万用户在用 Grafana 可视化数据。
+快进到 6 月 12 日至 14 日全球直播的 [GrafanaCON 2023](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，值得庆祝的事更多了：目前全球有超过 120 万个活跃的 Grafana 实例，每天约有 2000 万用户在用 Grafana 可视化数据。
 
-随着 Grafana 10 在 [GrafanaCON 2023](/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)上发布，今年标志着这个开源项目的一个重要里程碑；它始于 2013 年 12 月 Torkel 的第一个 commit。随后他在 GitHub 上连续 14 天提交代码，从此再没回头。今天，Grafana Labs 内部约有 19 个团队专注于 Grafana 的改进与创新，更不用说项目已有近 2000 位贡献者。而 Torkel 一直与他们并肩活跃在一线。
+随着 Grafana 10 在 [GrafanaCON 2023](https://grafana.com/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)上发布，今年标志着这个开源项目的一个重要里程碑；它始于 2013 年 12 月 Torkel 的第一个 commit。随后他在 GitHub 上连续 14 天提交代码，从此再没回头。今天，Grafana Labs 内部约有 19 个团队专注于 Grafana 的改进与创新，更不用说项目已有近 2000 位贡献者。而 Torkel 一直与他们并肩活跃在一线。
 
 「我在 Grafana 上工作了很长时间，但这段经历不可思议。某种意义上，很多事没怎么变。我几乎每天醒来都在做 Grafana——修 bug、看 PR、审 issue，」他说。另一方面，「事情的规模发生了巨大变化，社区的成长也远超我曾经的想象。」
 
@@ -65,7 +65,7 @@ Grafana 的创造者 Torkel Ödegaard 永远不会忘记 2015 年第一届 Grafa
 
 ## 3. 看 SpaceX Falcon 9 着陆（2016）
 
-SpaceX 首次让 Falcon 9 火箭着陆时，发布了一段宣传视频（见下文），我们看到 Grafana 被用在那座大型控制中心里。那时 Grafana 与 Grafana Labs 的旅程还很早期，而这是一个非常激动人心的时刻，因为我一直密切关注那个过程——毕竟我是个太空迷。几周后，微软也发布了一段展示水下数据中心的视频，里面同样有 Grafana 仪表盘，很酷。看到[真实世界中的 Grafana](/blog/2022/12/30/grafana-dashboards-in-2022/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)总是很有趣，无论是在客户电话会议里他们演示自己搭的仪表盘，还是看 Grafana 用户通过添加各种 hack、或用 text 面板配合自定义面板与插件，把仪表盘系统推到多远。
+SpaceX 首次让 Falcon 9 火箭着陆时，发布了一段宣传视频（见下文），我们看到 Grafana 被用在那座大型控制中心里。那时 Grafana 与 Grafana Labs 的旅程还很早期，而这是一个非常激动人心的时刻，因为我一直密切关注那个过程——毕竟我是个太空迷。几周后，微软也发布了一段展示水下数据中心的视频，里面同样有 Grafana 仪表盘，很酷。看到[真实世界中的 Grafana](https://grafana.com/blog/2022/12/30/grafana-dashboards-in-2022/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)总是很有趣，无论是在客户电话会议里他们演示自己搭的仪表盘，还是看 Grafana 用户通过添加各种 hack、或用 text 面板配合自定义面板与插件，把仪表盘系统推到多远。
 
 ## 4. 在阿姆斯特丹举办 GrafanaCON（2018）
 
@@ -73,7 +73,7 @@ SpaceX 首次让 Falcon 9 火箭着陆时，发布了一段宣传视频（见下
 
 ## 5. 给可视化加上颜色渐变（Grafana 8.1，2021）
 
-在功能层面，我在 Grafana 里非常喜欢的一个能力是[渐变配色标尺](/blog/2021/09/10/new-in-grafana-8.1-gradient-mode-for-time-series-visualizations-and-dynamic-panel-configuration/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)。我对那种有强烈视觉钩子或亮点的可视化非常执着。你可以让折线或柱状图基于阈值呈现渐变。没有多少仪表盘工具或可观测性工具支持这种级别的配色标尺控制，所以我挺自豪你能在 Grafana 里做出这样的酷东西。你可以指定一套配色标尺，而同一套标尺特性在很多不同可视化里都通用，比如 table 面板与 stat 数值。
+在功能层面，我在 Grafana 里非常喜欢的一个能力是[渐变配色标尺](https://grafana.com/blog/2021/09/10/new-in-grafana-8.1-gradient-mode-for-time-series-visualizations-and-dynamic-panel-configuration/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text)。我对那种有强烈视觉钩子或亮点的可视化非常执着。你可以让折线或柱状图基于阈值呈现渐变。没有多少仪表盘工具或可观测性工具支持这种级别的配色标尺控制，所以我挺自豪你能在 Grafana 里做出这样的酷东西。你可以指定一套配色标尺，而同一套标尺特性在很多不同可视化里都通用，比如 table 面板与 stat 数值。
 
 ## 6. 重构 Grafana 导航（Grafana 10，2023）
 
@@ -81,11 +81,11 @@ SpaceX 首次让 Falcon 9 火箭着陆时，发布了一段宣传视频（见下
 
 ## 7. 打造 state timeline 面板（Grafana 8.0，2021）
 
-[state timeline 面板](/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)是我们在 Grafana v8 中加入的特性，我认为它非常有用。它也是人们设计仪表盘时可能不太会想到的东西。它既支持随时间变化的字符串值，也能应用于时间序列，并基于阈值把时间序列切成一个个独立的区块。于是，与其盯着一堆曲线，你可以非常清楚地看出某个特定数值范围或某条特定时间序列在何时是好的、何时是坏的。这类时间线是一种非常强大的可视化，我觉得很多人会忽略它。
+[state timeline 面板](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)是我们在 Grafana v8 中加入的特性，我认为它非常有用。它也是人们设计仪表盘时可能不太会想到的东西。它既支持随时间变化的字符串值，也能应用于时间序列，并基于阈值把时间序列切成一个个独立的区块。于是，与其盯着一堆曲线，你可以非常清楚地看出某个特定数值范围或某条特定时间序列在何时是好的、何时是坏的。这类时间线是一种非常强大的可视化，我觉得很多人会忽略它。
 
 ## 8. 推出查询构建器（Grafana 1.0，2014；Grafana 9.0，2022）
 
-[Graphite 查询编辑器](/docs/grafana/latest/datasources/graphite/query-editor/?pg=blog&plcmt=body-txt)在 Grafana 第一个版本里就有，而我认为它在强大与易用方面至今无人能及。从 1.0 版起它基本没变，只有些小改进。我仍然认为它是所有时间序列数据库中最强大、最易用的查询构建器。与此相承，我另外最喜欢的特性是[Prometheus](/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text) 与 [Grafana Loki](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text) 的新查询构建器，这两个我本人也参与了。它们更复杂，因为 Loki 与 Prometheus 的查询语言更复杂，但仍然非常强大，让你可以在完全不懂语法的前提下用 UI 创建查询。而且它们也很独特——没有别的 Prometheus 查询构建器像 Grafana 里这个一样。
+[Graphite 查询编辑器](https://grafana.com/docs/grafana/latest/datasources/graphite/query-editor/?pg=blog&plcmt=body-txt)在 Grafana 第一个版本里就有，而我认为它在强大与易用方面至今无人能及。从 1.0 版起它基本没变，只有些小改进。我仍然认为它是所有时间序列数据库中最强大、最易用的查询构建器。与此相承，我另外最喜欢的特性是[Prometheus](https://grafana.com/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text) 与 [Grafana Loki](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding&plcmt=in-text) 的新查询构建器，这两个我本人也参与了。它们更复杂，因为 Loki 与 Prometheus 的查询语言更复杂，但仍然非常强大，让你可以在完全不懂语法的前提下用 UI 创建查询。而且它们也很独特——没有别的 Prometheus 查询构建器像 Grafana 里这个一样。
 
 ## 9. 以数据之名选择简约设计（2015；Grafana 1.0）
 
@@ -97,11 +97,11 @@ SpaceX 首次让 Falcon 9 火箭着陆时，发布了一段宣传视频（见下
 
 ## Grafana：一切是如何开始的
 
-[GrafanaCON 2023 开幕主题演讲](/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt)（可按需观看）以一段记述 Grafana 项目及其开源社区历程的视频开场。一部更长的纪录片将于今年晚些时候发布。
+[GrafanaCON 2023 开幕主题演讲](https://grafana.com/about/events/grafanacon/2023/session/keynote-grafana-10/?pg=blog&plcmt=body-txt)（可按需观看）以一段记述 Grafana 项目及其开源社区历程的视频开场。一部更长的纪录片将于今年晚些时候发布。
 
-想了解更多关于最新大版本的内容，请看我们[近期的 Grafana 10 博客文章](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)，并按需观看 GrafanaCON 议程[「深入 Grafana 10」](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)。
+想了解更多关于最新大版本的内容，请看我们[近期的 Grafana 10 博客文章](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)，并按需观看 GrafanaCON 议程[「深入 Grafana 10」](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们有慷慨的永久免费额度，以及适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

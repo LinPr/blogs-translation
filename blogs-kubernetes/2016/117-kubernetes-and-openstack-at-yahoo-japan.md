@@ -56,7 +56,7 @@
 
 下图是三条并行的镜像构建流水线，它们共享同一个触发入口：
 
-{{< figure src="/images/posts/kubernetes/117-kubernetes-and-openstack-at-yahoo-japan/01-fanout.svg" caption="代码推送是唯一触发点：Jenkins 按目标平台选择不同的构建器（Packer + Glance、diskimage-builder、docker build），产物统一进 Artifactory，再由各平台拉取部署。" >}}
+![代码推送是唯一触发点：Jenkins 按目标平台选择不同的构建器（Packer + Glance、diskimage-builder、docker build），产物统一进 Artifactory，再由各平台拉取部署。](/images/posts/kubernetes/117-kubernetes-and-openstack-at-yahoo-japan/01-fanout.svg)
 
 **VM 镜像创建**：
 
@@ -124,7 +124,7 @@
 
 下图是控制面的写入路径，以及调度器与控制器如何基于同一份状态工作：
 
-{{< figure src="/images/posts/kubernetes/117-kubernetes-and-openstack-at-yahoo-japan/03-flow.svg" caption="所有状态变更都经由 kube-apiserver 落到 etcd：apiserver 用 Keystone 完成认证、按 ABAC policy 判断能否操作；kube-scheduler 与 kube-controller-manager 通过 watch 感知变化并回写调度结果，各节点上的 etcd-proxy 则把本地请求转发到 etcd 集群。" >}}
+![所有状态变更都经由 kube-apiserver 落到 etcd：apiserver 用 Keystone 完成认证、按 ABAC policy 判断能否操作；kube-scheduler 与 kube-controller-manager 通过 watch 感知变化并回写调度结果，各节点上的 etcd-proxy 则把本地请求转发到 etcd 集群。](/images/posts/kubernetes/117-kubernetes-and-openstack-at-yahoo-japan/03-flow.svg)
 
 | 产品 | 说明 |
 | --- | --- |

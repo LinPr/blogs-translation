@@ -22,7 +22,7 @@
 
 > *本文最初发布于 [pyroscope.io](http://pyroscope.io)。Grafana Labs 于 2023 年收购了 Pyroscope。*
 
-> 说明：关于 Pyroscope 的 Golang 集成文档，请访问我们的网站查看 [Golang push 模式](/docs/pyroscope/latest/?pg=continuous-profiling-for-golang-applications&plcmt=in-text) 或 [Golang pull 模式](/docs/pyroscope/latest/?pg=continuous-profiling-for-golang-applications&plcmt=in-text)。
+> 说明：关于 Pyroscope 的 Golang 集成文档，请访问我们的网站查看 [Golang push 模式](https://grafana.com/docs/pyroscope/latest/?pg=continuous-profiling-for-golang-applications&plcmt=in-text) 或 [Golang pull 模式](https://grafana.com/docs/pyroscope/latest/?pg=continuous-profiling-for-golang-applications&plcmt=in-text)。
 
 ## 背景
 
@@ -99,8 +99,7 @@ docker-compose up --build
 
 这个示例会运行上面提到的所有代码，同时向 3 台服务器及其各自的 3 个端点发送一些模拟负载。如果你在应用下拉框里选择 `ride-sharing-app.cpu`，应该会看到类似下面这样的火焰图。等 20–30 秒让火焰图更新，然后点击刷新按钮，我们就能看到火焰图底部的三个函数占用的 CPU 资源，与其各自的 `search_radius` 参数大小成正比。
 
-{{< figure src="/images/posts/grafana/840-continuous-profiling-for-golang-applications/01-push-tags.svg"
-    caption="示例的数据通路：三份带 region 静态标签的 Go 进程把 pprof 采样推给 Pyroscope server，server 转码落盘后由 FlameQL 按 region / vehicle 过滤出火焰图。" >}}
+![示例的数据通路：三份带 region 静态标签的 Go 进程把 pprof 采样推给 Pyroscope server，server 转码落盘后由 FlameQL 按 region / vehicle 过滤出火焰图。](/images/posts/grafana/840-continuous-profiling-for-golang-applications/01-push-tags.svg)
 
 ## 性能瓶颈在哪？
 

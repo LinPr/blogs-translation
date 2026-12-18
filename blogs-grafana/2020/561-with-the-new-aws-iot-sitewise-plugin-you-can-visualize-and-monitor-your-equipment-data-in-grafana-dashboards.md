@@ -20,7 +20,7 @@
 
 ---
 
-我们与 AWS 团队合作，刚刚上线了又一个 AWS 集成：[AWS IoT SiteWise plugin for Grafana](/grafana/plugins/grafana-iot-sitewise-datasource?pg=with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards&plcmt=in-text)。
+我们与 AWS 团队合作，刚刚上线了又一个 AWS 集成：[AWS IoT SiteWise plugin for Grafana](https://grafana.com/grafana/plugins/grafana-iot-sitewise-datasource?pg=with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards&plcmt=in-text)。
 
 [AWS IoT SiteWise](https://aws.amazon.com/iot-sitewise/) 是一项托管服务，帮助用户大规模地采集、存储、组织并监控跨设施的工业设备数据。制造业、食品饮料业以及能源与公用事业领域的组织使用 AWS IoT SiteWise 来计算常见的工业性能指标，并构建应用，以分析多个站点的工业设备数据。
 
@@ -44,7 +44,7 @@ AWS IoT SiteWise 插件的核心功能，是能在 Grafana 仪表盘中展示 as
 
 对每个 asset，你可以取 property 的值，例如它当前发了多少电。
 
-{{< figure src="/images/posts/grafana/561-with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards/01-query-path.svg" caption="查询路径：在资产树上按 model 或 hierarchy 选中 asset 与 property，插件把选择翻译成 SiteWise 查询，结果回到 Grafana 面板、告警与标注。" >}}
+![查询路径：在资产树上按 model 或 hierarchy 选中 asset 与 property，插件把选择翻译成 SiteWise 查询，结果回到 Grafana 面板、告警与标注。](/images/posts/grafana/561-with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards/01-query-path.svg)
 
 你还能查看 property 历史——即这些值随时间的变化——以及 property 聚合，例如某一段时间内的平均功率。
 
@@ -60,7 +60,7 @@ AWS IoT SiteWise 插件同样支持 annotations。例如你可以把所有「坏
 
 ## 更多信息
 
-你可以从[插件下载页](/grafana/plugins/grafana-iot-sitewise-datasource?pg=with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards&plcmt=in-text)以及 [AWS 博客](https://aws.amazon.com/about-aws/whats-new/2020/12/introducing-aws-iot-sitewise-plugin-for-grafana/)了解更多关于 AWS IoT SiteWise plugin for Grafana 的信息。关于 [models](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-asset-models.html)、[assets](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-assets.html)、[hierarchies](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html) 与 [properties](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html) 的更多信息，请参阅 [AWS IoT SiteWise 网站](https://aws.amazon.com/iot-sitewise/)或[开发者指南](https://docs.aws.amazon.com/iot-sitewise/)。
+你可以从[插件下载页](https://grafana.com/grafana/plugins/grafana-iot-sitewise-datasource?pg=with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards&plcmt=in-text)以及 [AWS 博客](https://aws.amazon.com/about-aws/whats-new/2020/12/introducing-aws-iot-sitewise-plugin-for-grafana/)了解更多关于 AWS IoT SiteWise plugin for Grafana 的信息。关于 [models](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-asset-models.html)、[assets](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/create-assets.html)、[hierarchies](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-hierarchies.html) 与 [properties](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/asset-properties.html) 的更多信息，请参阅 [AWS IoT SiteWise 网站](https://aws.amazon.com/iot-sitewise/)或[开发者指南](https://docs.aws.amazon.com/iot-sitewise/)。
 
 ---
 

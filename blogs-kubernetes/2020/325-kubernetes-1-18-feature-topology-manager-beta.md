@@ -32,8 +32,7 @@ NUMA 系统上的所有内存被划分为一组 "NUMA 节点"（NUMA node），�
 
 例如在图 1 中，CPU 0-3 属于 NUMA node 0，CPU 4-7 属于 NUMA node 1。同样，GPU 0 与 NIC 0 属于 NUMA node 0，因为它们挂在 Socket 0 上，而 Socket 0 的 CPU 全都属于 NUMA node 0。NUMA node 1 上的 GPU 1 与 NIC 1 同理。
 
-{{< figure src="/images/posts/kubernetes/325-kubernetes-1-18-feature-topology-manager-beta/01-numa-topology.svg"
-    caption="图 1：双路、各 4 核、2 个 GPU、2 个网卡的示例系统。Socket 0 上的 CPU、GPU 0、NIC 0 同属 NUMA node 0，Socket 1 上的 CPU、GPU 1、NIC 1 同属 NUMA node 1。" >}}
+![图 1：双路、各 4 核、2 个 GPU、2 个网卡的示例系统。Socket 0 上的 CPU、GPU 0、NIC 0 同属 NUMA node 0，Socket 1 上的 CPU、GPU 1、NIC 1 同属 NUMA node 1。](/images/posts/kubernetes/325-kubernetes-1-18-feature-topology-manager-beta/01-numa-topology.svg)
 
 尽管上面的例子展示了 NUMA 节点与 Socket 一一对应，但在一般情况下这并不必然成立。一个 NUMA 节点上可能有多个 socket，单个 socket 的不同 CPU 也可能连到不同的 NUMA 节点。此外，Sub-NUMA Clustering 这类新兴技术（[近期的 Intel CPU 已支持](https://software.intel.com/en-us/articles/intel-xeon-processor-scalable-family-technical-overview)）允许单个 CPU 关联到多个 NUMA 节点，只要它到这两个节点的内存访问时间相同（或差异可忽略）。
 
@@ -132,8 +131,7 @@ for container := range append(InitContainers, Containers...) {
 
 下图概括了这个循环经历的步骤：
 
-{{< figure src="/images/posts/kubernetes/325-kubernetes-1-18-feature-topology-manager-beta/02-admission-loop.svg"
-    caption="准入循环：先向所有 HintProvider 收集候选，再由策略合并出最窄的「最佳」hint，最后让各 provider 按该 hint 执行分配；任一步失败都要回滚。" >}}
+![准入循环：先向所有 HintProvider 收集候选，再由策略合并出最窄的「最佳」hint，最后让各 provider 按该 hint 执行分配；任一步失败都要回滚。](/images/posts/kubernetes/325-kubernetes-1-18-feature-topology-manager-beta/02-admission-loop.svg)
 
 具体步骤如下：
 

@@ -82,9 +82,9 @@ accepted = completed + rejected + still processing
 
 ## 用 traces 定位缺口
 
-[Traces](/docs/concepts/signals/traces/) 展示选定的请求如何在系统中流转。一条 trace 可以揭示工作到达了某个阶段却没有到达下一个阶段。与该 trace 关联的日志可以补充本地原因。
+[Traces](https://opentelemetry.io/docs/concepts/signals/traces/) 展示选定的请求如何在系统中流转。一条 trace 可以揭示工作到达了某个阶段却没有到达下一个阶段。与该 trace 关联的日志可以补充本地原因。
 
-但 traces 不应成为唯一的完整性检查。[采样](/docs/concepts/sampling/)意味着一条 trace 缺失可能是预期内的采集决策。用 metrics 发现计数或速率的缺口，再用可用的 traces 和日志去找缺口从何处开始。
+但 traces 不应成为唯一的完整性检查。[采样](https://opentelemetry.io/docs/concepts/sampling/)意味着一条 trace 缺失可能是预期内的采集决策。用 metrics 发现计数或速率的缺口，再用可用的 traces 和日志去找缺口从何处开始。
 
 对于异步工作，尽可能保留 trace context。如果一项工作触发了另一项工作而没有直接的父子关系，可以用 span links 记录这种关系。这让工作流更易追踪，而不必强行把它塞进单一同步 trace。
 
@@ -112,7 +112,7 @@ accepted = completed + rejected + still processing
 
 ## 监控遥测路径本身
 
-OpenTelemetry Collector 会产生关于自身工作的[内部遥测](/docs/collector/internal-telemetry/)。有用的信号包括：
+OpenTelemetry Collector 会产生关于自身工作的[内部遥测](https://opentelemetry.io/docs/collector/internal-telemetry/)。有用的信号包括：
 
 - receiver 接受或拒绝的记录数；
 - exporter 发送成功或失败的记录数；

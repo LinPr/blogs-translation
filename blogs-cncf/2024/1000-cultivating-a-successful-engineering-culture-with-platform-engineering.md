@@ -66,8 +66,7 @@ Policy as code 同时也是推动[细粒度授权](https://www.permit.io/blog/wh
 
 *Meta-Policy CI —— 跨组织应用 policy as code 的组织流程*
 
-{{< figure src="/images/posts/cncf/1000-cultivating-a-successful-engineering-culture-with-platform-engineering/01-policy-loop.svg"
-    caption="Meta-Policy CI 的闭环：组织定义基线策略并写成可版本化的代码，经 CI 校验与 Code Review 合入，由各服务在自己的边界内执行，审计日志再回流修正基线。" >}}
+![Meta-Policy CI 的闭环：组织定义基线策略并写成可版本化的代码，经 CI 校验与 Code Review 合入，由各服务在自己的边界内执行，审计日志再回流修正基线。](/images/posts/cncf/1000-cultivating-a-successful-engineering-culture-with-platform-engineering/01-policy-loop.svg)
 
 ## 结论
 

@@ -23,11 +23,11 @@
 
 *嘀，嘀，嘀嘀嘀嘀。* *读路径 SLO 页面又* ***响了***。*而我差一点就找到那个吵闹的邻居了！*
 
-那就是我。而且未来某个时刻大概还会是我。随着我们在 Grafana Labs 持续扩张构建和运行 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text) 的团队，我决定记录下自己是如何发现和诊断 Loki 中的问题的。这可以一举多得：它逼我把调查中看到的模式写下来，也让我能把这份知识分享给[我们不断壮大的团队](/about/careers/open-positions/?pg=blog&plcmt=in-text)和社区——那些在工作中、在家里、或者在任何地方运行 Loki 的人。
+那就是我。而且未来某个时刻大概还会是我。随着我们在 Grafana Labs 持续扩张构建和运行 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 的团队，我决定记录下自己是如何发现和诊断 Loki 中的问题的。这可以一举多得：它逼我把调查中看到的模式写下来，也让我能把这份知识分享给[我们不断壮大的团队](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=in-text)和社区——那些在工作中、在家里、或者在任何地方运行 Loki 的人。
 
-下面我要完整走一遍我为 [Grafana Cloud Logs](/products/cloud/features/?pg=a-debugs-life-diagnosing-and-fixing-performance-issues-in-grafana-lokis-read-path&plcmt=in-text#cloud-logs/?pg=blog) 做过的一次真实调查，用来说明我们如何常态化地用 metrics 指出方向，再用 logs 验证猜测。
+下面我要完整走一遍我为 [Grafana Cloud Logs](https://grafana.com/products/cloud/features/?pg=a-debugs-life-diagnosing-and-fixing-performance-issues-in-grafana-lokis-read-path&plcmt=in-text#cloud-logs/?pg=blog) 做过的一次真实调查，用来说明我们如何常态化地用 metrics 指出方向，再用 logs 验证猜测。
 
-下面描述的场景中，一个租户过度消耗资源，拖慢了所有人的速度。这个案例研究用到 Grafana 看板、[Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text) 和 Loki，后者跑在一个 Kubernetes 集群里。
+下面描述的场景中，一个租户过度消耗资源，拖慢了所有人的速度。这个案例研究用到 Grafana 看板、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text) 和 Loki，后者跑在一个 Kubernetes 集群里。
 
 ## 识别问题
 
@@ -43,8 +43,7 @@
 
 好吧，这算是把「坏」变成「更坏」的一种方式。
 
-{{< figure src="/images/posts/grafana/841-a-debugs-life-diagnosing-and-fixing-performance-issues-in-grafana-lokis-read-path/01-read-path.svg"
-    caption="Loki 读路径的四个环节：query-frontend 拆分并排队查询，query-scheduler 暴露积压，querier 是内存大户，最终向 ingester / 对象存储拉取 chunk。" >}}
+![Loki 读路径的四个环节：query-frontend 拆分并排队查询，query-scheduler 暴露积压，querier 是内存大户，最终向 ingester / 对象存储拉取 chunk。](/images/posts/grafana/841-a-debugs-life-diagnosing-and-fixing-performance-issues-in-grafana-lokis-read-path/01-read-path.svg)
 
 到这一步，我相当确信读路径被昂贵查询彻底打满了，这些查询让 querier 因内存耗尽而重启。这反过来又阻止了其他租户使用这些资源，直到 querier 重启完成。之后，我们看到更多查询在 query scheduler 里排队等待：
 
@@ -121,7 +120,7 @@ sum(count_over_time({cluster="prod-us-central-0",job="loki-prod/query-frontend"}
 
 这条查询告诉我们，超出 SLO 的 instant 查询中，各个租户分别占多少百分比。我最近用它取得了很好的效果：发现在一个小时里，有一个租户要为 98% 的超 SLO instant 查询负责！
 
-*上手 Grafana Loki 最简单的方式是用* *[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)**。我们有一个慷慨的永久免费层，包含 50GB 日志，并且有针对各种用例的套餐。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
+*上手 Grafana Loki 最简单的方式是用* *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)**。我们有一个慷慨的永久免费层，包含 50GB 日志，并且有针对各种用例的套餐。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
 
 ---
 

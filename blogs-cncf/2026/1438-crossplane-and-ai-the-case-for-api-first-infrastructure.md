@@ -66,8 +66,7 @@ Controller 持续在期望状态与实际状态之间调谐，而策略在执行
 
 下图是这条回路的形状——Agent 只占最左边一格，其余全部由控制平面负责：
 
-{{< figure src="/images/posts/cncf/1438-crossplane-and-ai-the-case-for-api-first-infrastructure/01-control-loop.svg"
-    caption="声明式控制回路：Agent 提交声明式意图，controller 持续调谐并把实际状态写回 status，Agent 通过读 status 而不是调工具来获知进展。" >}}
+![声明式控制回路：Agent 提交声明式意图，controller 持续调谐并把实际状态写回 status，Agent 通过读 status 而不是调工具来获知进展。](/images/posts/cncf/1438-crossplane-and-ai-the-case-for-api-first-infrastructure/01-control-loop.svg)
 
 ## 为什么这个模型适合 Agent
 
@@ -112,8 +111,7 @@ spec:
 
 下图对比了这个抽象的两面：
 
-{{< figure src="/images/posts/cncf/1438-crossplane-and-ai-the-case-for-api-first-infrastructure/02-composite-fanout.svg"
-    caption="一个 Microservice 复合 API 背后扇出到五类真实资源：Crossplane 把跨云、跨层的组合收敛成单一 schema，Agent 只需理解最上层的这一个。" >}}
+![一个 Microservice 复合 API 背后扇出到五类真实资源：Crossplane 把跨云、跨层的组合收敛成单一 schema，Agent 只需理解最上层的这一个。](/images/posts/cncf/1438-crossplane-and-ai-the-case-for-api-first-infrastructure/02-composite-fanout.svg)
 
 Day-two 运维遵循同样的模式。Crossplane 的 `Operation` 类型把声明式控制带到了定时升级、备份、维护和事件驱动自动化：
 

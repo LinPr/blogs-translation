@@ -39,7 +39,7 @@ Grafana Labs 的 [Adaptive Telemetry 套件](https://grafana.com/products/cloud/
 - **Volumetric sampling**（[正式可用](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/manage-recommendations/volumetric-policy/?pg=observabilitycon-2026-announcements&plcmt=in-text)）给你比概率采样更有价值的样本。它把你的采样预算公平地分摊到各服务与请求类型上，所以低流量服务不会被挤出去。它还会随你的流量变化而调整。早期测试中，它在同等量级下提供了比概率采样大约 **25% 更高的信息密度**。
 - **Diversity sampling**（[正式可用](https://grafana.com/docs/grafana-cloud/observe-and-act/adaptive-telemetry/adaptive-traces/manage-recommendations/diversity-policy/?pg=observabilitycon-2026-announcements&plcmt=in-text)）每 15 分钟存下一份服务、路由、状态码等属性的唯一组合。当你的环境变化时，你不必编写并更新自定义采样逻辑来捕捉一个新服务或一条新代码路径。
 
-*想进一步了解，请看我们的 [Adaptive Telemetry 博文](/blog/cut-costs-keep-what-you-need-adaptive-telemetry?pg=observabilitycon-2026-announcements&plcmt=in-text)。*
+*想进一步了解，请看我们的 [Adaptive Telemetry 博文](https://grafana.com/blog/cut-costs-keep-what-you-need-adaptive-telemetry?pg=observabilitycon-2026-announcements&plcmt=in-text)。*
 
 ### 更快找到重要的那一行日志：Grafana Cloud Logs 中的全文搜索
 

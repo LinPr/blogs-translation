@@ -25,11 +25,11 @@
 
 在演讲中，两人讨论了他们为 Cortex 构建的新存储引擎、它如何在不为可扩展性与性能妥协的前提下降低 Cortex 的运维成本，以及在规模化运行 Cortex 过程中得到的经验教训。
 
-（其他 Grafana Labs 团队成员的演讲可以在[这里](/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)找到。）
+（其他 Grafana Labs 团队成员的演讲可以在[这里](https://grafana.com/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)找到。）
 
 开场前，Pracucci 先简要介绍了 Cortex——一个构建在 Prometheus 之上的分布式时序数据库。"它可以水平扩展、高可用，并为你的时序数据提供持久化的长期存储，"他说。
 
-"Cortex 支持多租户，典型用例是在多个 [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text) 服务器之上提供一个全局视图。这些年来，"他补充道，"Cortex 也在读路径优化上投入了大量精力，今天 Cortex 能提供非常好的查询性能。"
+"Cortex 支持多租户，典型用例是在多个 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text) 服务器之上提供一个全局视图。这些年来，"他补充道，"Cortex 也在读路径优化上投入了大量精力，今天 Cortex 能提供非常好的查询性能。"
 
 ## 典型用法
 
@@ -112,7 +112,7 @@ Hansen 特别感谢了 Peter Stibrany 和 Ganesh Vernekar 对这一社区协作�
 
 "Cortex 的架构在原始的 chunk storage（我们仍会继续支持）和新的 blocks storage 之间变化不大，"Hansen 说。"写入仍然是被分发、复制到 ingester，然后上传到对象存储。读取仍然经过 querier，从 ingester 读取最近的指标。更大的变化来自从长期存储查询时的两处新增。我们加了 store-gateway 和 compactor。"
 
-{{< figure src="/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/01-write-path.svg" caption="blocks storage 的写入路径：distributor 按复制因子 3 分发到 ingester，ingester 每 2 小时落一个本地 block，shipper 上传对象存储。" >}}
+![blocks storage 的写入路径：distributor 按复制因子 3 分发到 ingester，ingester 每 2 小时落一个本地 block，shipper 上传对象存储。](/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/01-write-path.svg)
 
 **Store-gateway：** 它负责发现新上传的 block。"它会扫描新上传的 block，下载每个 block 索引的一个子集（称为 "index-header"）并缓存在本地，"他说。"借助这些常驻的 index-header，它充当长期存储之上的可查询接口，可以按需查询 block。"
 
@@ -126,7 +126,7 @@ Hansen 补充说，compactor 和 store-gateway 复用与 Cortex ingester 分发�
 
 "所以你可以看到，同一个 metric 被写进三个不同的 block 和三个不同的 ingester，"Hansen 说。"这些 block 每两个小时写入 ingester 的本地存储一次，一个长期运行的进程——称为 shipper——会发现新写出的 block 并把它们上传到长期存储。"
 
-{{< figure src="/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/02-replication.svg" caption="复制因子 3 的代价：同一份样本在三个 ingester 上各落一个 block 上传，对象存储里躺着三份重复数据，直到 compactor 做垂直压缩去重。" >}}
+![复制因子 3 的代价：同一份样本在三个 ingester 上各落一个 block 上传，对象存储里躺着三份重复数据，直到 compactor 做垂直压缩去重。](/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/02-replication.svg)
 
 ### 写入路径：可扩展性问题
 
@@ -227,7 +227,7 @@ index 缓存和 chunks 缓存只被 store-gateway 使用。
 
 这项工作在 Cortex 中是作为刚需完成的，但所有改进也都被 backport 到了 Thanos。
 
-{{< figure src="/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/03-query-path.svg" caption="blocks storage 的查询路径：query-frontend 按 UTC 天切分，querier 查 hash ring 选出最小 store-gateway 集合，store-gateway 只用常驻的 index-header 做本地查找，再以 byte-range GET 惰性拉取索引与 chunk。" >}}
+![blocks storage 的查询路径：query-frontend 按 UTC 天切分，querier 查 hash ring 选出最小 store-gateway 集合，store-gateway 只用常驻的 index-header 做本地查找，再以 byte-range GET 惰性拉取索引与 chunk。](/images/posts/grafana/481-kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus/03-query-path.svg)
 
 ### 性能
 
@@ -257,7 +257,7 @@ Grafana Labs 目前运行着若干集群，其中一个测试集群——一个 
 
 "我们 Cortex 社区对删除也非常感兴趣，"他总结道，"我们会与 Thanos 社区紧密合作把它做出来，并在 Cortex blocks storage 中也引入对删除的支持。"
 
-想了解更多，可以看 Pracucci 最近的两篇博客："[How blocks storage in Cortex reduces operational complexity for running Prometheus at massive scale](/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)" 和 "[Scaling Prometheus: How we're pushing Cortex blocks storage to its limit and beyond](/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)"。
+想了解更多，可以看 Pracucci 最近的两篇博客："[How blocks storage in Cortex reduces operational complexity for running Prometheus at massive scale](https://grafana.com/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)" 和 "[Scaling Prometheus: How we're pushing Cortex blocks storage to its limit and beyond](https://grafana.com/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/?pg=kubecon-cloudnativecon-eu-recap-getting-some-thanos-into-cortex-while-scaling-prometheus&plcmt=in-text)"。
 
 ---
 

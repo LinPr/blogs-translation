@@ -94,8 +94,7 @@ Connector 把每个阶段连接起来，并在必要时把数据从一种遥测�
 
 下图示意这些组件在同一条 pipeline 中的连接顺序：
 
-{{< figure src="/images/posts/cncf/957-opentelemetry-collector-everything-a-developer-needs-to-know/01-pipeline.svg"
-    caption="Collector 的 pipeline 结构：receiver 摄入并按需转换格式，processor 串联做批处理/富化/脱敏，exporter 转成后端格式发出；connector 既是上一段的 exporter 又是下一段的 receiver。" >}}
+![Collector 的 pipeline 结构：receiver 摄入并按需转换格式，processor 串联做批处理/富化/脱敏，exporter 转成后端格式发出；connector 既是上一段的 exporter 又是下一段的 receiver。](/images/posts/cncf/957-opentelemetry-collector-everything-a-developer-needs-to-know/01-pipeline.svg)
 
 ## 为什么要用 OpenTelemetry Collector？
 
@@ -289,8 +288,7 @@ provider.add_span_processor(span_processor)
 
 下图对比前两种部署形态：Collector 与应用的相对位置，决定了它能看见什么、能独占什么。
 
-{{< figure src="/images/posts/cncf/957-opentelemetry-collector-everything-a-developer-needs-to-know/02-deployment.svg"
-    caption="Standalone 集中收口、可独享资源，但看不到应用内部状态；Sidecar 逐 Pod 部署，可见性与隔离性最好，代价是实例数和资源开销。第三种 agent 形态则把 Collector 嵌进既有监控 Agent，最轻量但受宿主 agent 约束。" >}}
+![Standalone 集中收口、可独享资源，但看不到应用内部状态；Sidecar 逐 Pod 部署，可见性与隔离性最好，代价是实例数和资源开销。第三种 agent 形态则把 Collector 嵌进既有监控 Agent，最轻量但受宿主 agent 约束。](/images/posts/cncf/957-opentelemetry-collector-everything-a-developer-needs-to-know/02-deployment.svg)
 
 ## 把 OpenTelemetry Collector 接入 Middleware
 

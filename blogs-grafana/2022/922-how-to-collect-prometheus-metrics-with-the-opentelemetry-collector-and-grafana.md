@@ -28,8 +28,7 @@ Collector 是把「多个来源的数据收进来、做转换、再送到你想�
 
 下图概括了本文搭起来的完整链路：
 
-{{< figure src="/images/posts/grafana/922-how-to-collect-prometheus-metrics-with-the-opentelemetry-collector-and-grafana/01-scrape-remote-write.svg"
-    caption="Node Exporter 在本机暴露 /metrics，Collector 的 prometheus receiver 抓取后经 batch 批处理，由 prometheusremotewrite exporter 写入 Grafana Cloud。" >}}
+![Node Exporter 在本机暴露 /metrics，Collector 的 prometheus receiver 抓取后经 batch 批处理，由 prometheusremotewrite exporter 写入 Grafana Cloud。](/images/posts/grafana/922-how-to-collect-prometheus-metrics-with-the-opentelemetry-collector-and-grafana/01-scrape-remote-write.svg)
 
 > 💡 **译注**：Collector 在这里扮演的角色其实是「Prometheus 协议的翻译层」。它用兼容 Prometheus 配置的 `prometheus` receiver 去 scrape，得到的样本在内部会被转换成 OTel 的数据模型（Resource + Metric + datapoint），再由 exporter 转回 Prometheus remote write 格式发出去。理解这一点很重要：为什么有的 Prometheus 特性在 Collector 里不可用？因为它们依赖的是 Prometheus server 自身的实现，而 Collector 只借用了 scrape 配置的语法。
 
@@ -53,7 +52,7 @@ Collector 是把「多个来源的数据收进来、做转换、再送到你想�
 
 你还需要一个远端 endpoint 来发送和查看指标，而存储 Prometheus 指标最省事的方式之一就是 Grafana Cloud。如果你已经有远端 endpoint 和凭据，可以跳过这一步。
 
-如果你还没有账号，可以很容易地[注册一个免费的 Grafana Cloud 账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。创建完账号后，你会进入一个 Grafana 实例，它会引导你开始发送指标。
+如果你还没有账号，可以很容易地[注册一个免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。创建完账号后，你会进入一个 Grafana 实例，它会引导你开始发送指标。
 
 向下滚动并选择 Prometheus 选项。
 
@@ -291,13 +290,13 @@ $ systemctl restart otelcol.service
 $ systemctl status otelcol.service
 ```
 
-现在，在 Grafana Cloud 上的 Grafana 实例里，你应该能看到指标开始流入。我们导入这个很受欢迎的 [Node Exporter dashboard](/grafana/dashboards/13978/?pg=blog&plcmt=body-txt) 来可视化这些指标。
+现在，在 Grafana Cloud 上的 Grafana 实例里，你应该能看到指标开始流入。我们导入这个很受欢迎的 [Node Exporter dashboard](https://grafana.com/grafana/dashboards/13978/?pg=blog&plcmt=body-txt) 来可视化这些指标。
 
 这会加载 dashboard。等几分钟，你应该就能看到面板里填上了 Linux 节点的运行数据！
 
 未来我们会介绍如何用 operator 把 collector 部署到 Kubernetes，以及如何在 Kubernetes 中抓取指标。我们也会研究如何更好地使用 collector 内部的各个 Prometheus 组件！
 
-*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

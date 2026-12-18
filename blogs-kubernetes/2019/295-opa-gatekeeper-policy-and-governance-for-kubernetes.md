@@ -59,8 +59,7 @@ Kubernetes 允许通过 [admission controller webhook](https://kubernetes.io/doc
 
 在校验过程中，Gatekeeper 充当 API server 与 OPA 之间的桥梁。API server 会强制执行 OPA 执行的所有策略。
 
-{{< figure src="/images/posts/kubernetes/295-opa-gatekeeper-policy-and-governance-for-kubernetes/01-admission-path.svg"
-    caption="Gatekeeper v3 的准入校验路径：api-server 把请求包成 AdmissionReview 交给 webhook，webhook 按 Constraint 的 match 范围与参数组装 input，由 OPA 执行 Rego；任一 Constraint 不通过，请求整体被拒绝。" >}}
+![Gatekeeper v3 的准入校验路径：api-server 把请求包成 AdmissionReview 交给 webhook，webhook 按 Constraint 的 match 范围与参数组装 input，由 OPA 执行 Rego；任一 Constraint 不通过，请求整体被拒绝。](/images/posts/kubernetes/295-opa-gatekeeper-policy-and-governance-for-kubernetes/01-admission-path.svg)
 
 ### 策略与约束（Policies and Constraints）
 
@@ -138,8 +137,7 @@ spec:
 
 可以看到，借助 Constraint 框架，我们可以通过 Constraint template 可靠地共享 Rego，用 `match` 字段界定强制执行的范围，并给 Constraint 传入用户自定义参数，从而让每个 Constraint 具有定制化的行为。
 
-{{< figure src="/images/posts/kubernetes/295-opa-gatekeeper-policy-and-governance-for-kubernetes/02-template-constraint.svg"
-    caption="一份模板、多个实例：Rego 逻辑与参数 schema 写在 ConstraintTemplate 里，具体「管什么范围、传什么参数」由 Constraint 实例声明，逻辑因此只需维护一处。" >}}
+![一份模板、多个实例：Rego 逻辑与参数 schema 写在 ConstraintTemplate 里，具体「管什么范围、传什么参数」由 Constraint 实例声明，逻辑因此只需维护一处。](/images/posts/kubernetes/295-opa-gatekeeper-policy-and-governance-for-kubernetes/02-template-constraint.svg)
 
 > 💡 **译注**：这正是 v3.0 与 v1/v2 最本质的差别。基于 ConfigMap 的旧做法里，策略文本和策略参数混在一起、散落在各个 ConfigMap 里，改一条规则就要改动所有副本，也无法用 RBAC 精确授权。把模板（逻辑）与 Constraint（参数与作用域）拆开后，逻辑是「一群人共同维护的资产」，而每个团队只写自己那几行 YAML——这也是「策略可以像 CRD 一样被分享」的真正含义。
 

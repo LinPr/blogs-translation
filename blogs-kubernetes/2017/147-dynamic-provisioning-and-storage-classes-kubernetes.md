@@ -24,9 +24,9 @@
 
 *编者按：本文是探讨 Kubernetes 1.6 新特性的[深度文章系列](https://kubernetes.io/blog/2017/03/five-days-of-kubernetes-1-6)中的一篇。*
 
-**存储是运行有状态容器的关键一环**，Kubernetes 为此提供了强大的原语。动态卷供给（dynamic volume provisioning）是 Kubernetes 独有的能力，它让存储卷可以按需创建。在动态供给出现之前，集群管理员必须手工调用云厂商或存储厂商的接口去申请新卷，然后创建 PersistentVolume 对象在 Kubernetes 里表示它。有了动态供给，这两步被自动化，管理员不再需要预先供给存储。取而代之的是，存储资源可以按 StorageClass 对象指定的 provisioner 动态供给（参见[用户指南](/docs/user-guide/persistent-volumes/index#storageclasses)）。StorageClass 本质上是一份蓝图，它把底层存储厂商、以及磁盘类型（例如 SSD 与标准盘）之类的其他参数一并抽象掉。
+**存储是运行有状态容器的关键一环**，Kubernetes 为此提供了强大的原语。动态卷供给（dynamic volume provisioning）是 Kubernetes 独有的能力，它让存储卷可以按需创建。在动态供给出现之前，集群管理员必须手工调用云厂商或存储厂商的接口去申请新卷，然后创建 PersistentVolume 对象在 Kubernetes 里表示它。有了动态供给，这两步被自动化，管理员不再需要预先供给存储。取而代之的是，存储资源可以按 StorageClass 对象指定的 provisioner 动态供给（参见[用户指南](https://kubernetes.io/docs/user-guide/persistent-volumes/index#storageclasses)）。StorageClass 本质上是一份蓝图，它把底层存储厂商、以及磁盘类型（例如 SSD 与标准盘）之类的其他参数一并抽象掉。
 
-StorageClass 使用与存储平台或云厂商绑定的 provisioner，让 Kubernetes 能访问实际使用的物理介质。Kubernetes 已经内置了几个 in-tree 的存储 provisioner（参见[用户指南](/docs/user-guide/persistent-volumes/index#provisioner)），此外现在还支持 out-of-tree 的 provisioner（参见 [kubernetes-incubator](https://github.com/kubernetes-incubator/external-storage)）。
+StorageClass 使用与存储平台或云厂商绑定的 provisioner，让 Kubernetes 能访问实际使用的物理介质。Kubernetes 已经内置了几个 in-tree 的存储 provisioner（参见[用户指南](https://kubernetes.io/docs/user-guide/persistent-volumes/index#provisioner)），此外现在还支持 out-of-tree 的 provisioner（参见 [kubernetes-incubator](https://github.com/kubernetes-incubator/external-storage)）。
 
 在 [Kubernetes 1.6 版本](https://kubernetes.io/blog/2017/03/kubernetes-1-6-multi-user-multi-workloads-at-scale)中，**动态供给被提升为 stable**（它在 1.4 进入 beta）。这是补完 Kubernetes 存储自动化愿景的一大步：管理员可以控制资源如何被供给，用户则能把注意力更多放在应用本身。伴随这些好处而来的，是**几处面向用户的重要变化（下文详述），在用 Kubernetes 1.6 之前必须理解**。
 
@@ -82,23 +82,23 @@ spec:
 | OpenStack | standard | cinder |
 | VMware vSphere | thin | vsphere-volume |
 
-虽然这些预装默认 StorageClass 的选取对多数存储用户而言算「合理」，[这份指南](/docs/tasks/administer-cluster/change-default-storage-class/)说明了如何指定你自己的默认类。
+虽然这些预装默认 StorageClass 的选取对多数存储用户而言算「合理」，[这份指南](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/)说明了如何指定你自己的默认类。
 
 下图是这四层之间的分工关系——注意契约只在两个地方：PVC 只认 StorageClass 的名字，StorageClass 只认 provisioner 的名字。
 
-{{< figure src="/images/posts/kubernetes/147-dynamic-provisioning-and-storage-classes-kubernetes/01-layer-decoupling.svg" caption="四层解耦：PVC 表达需求，StorageClass 是不含具体卷的蓝图，provisioner 吸收各平台的差异，最终落到一个带回收策略的 PV。换云厂商只需要换 provisioner，用户的 PVC 不用动。" >}}
+![四层解耦：PVC 表达需求，StorageClass 是不含具体卷的蓝图，provisioner 吸收各平台的差异，最终落到一个带回收策略的 PV。换云厂商只需要换 provisioner，用户的 PVC 不用动。](/images/posts/kubernetes/147-dynamic-provisioning-and-storage-classes-kubernetes/01-layer-decoupling.svg)
 
 **动态供给的卷与回收策略**
 
-所有 PV 都带一个回收策略，它决定 PV 从某个 claim 释放之后会怎样（参见[用户指南](/docs/user-guide/persistent-volumes/#reclaiming)）。由于动态供给的目标是彻底自动化存储资源的生命周期，动态供给卷的默认回收策略是「delete」。这意味着当 PersistentVolumeClaim（PVC）被释放后，动态供给的卷会在存储厂商那边被取消供给（删除），数据很可能无法找回。如果这不是你想要的行为，用户必须在卷供给完成之后，修改对应 PersistentVolume（PV）对象上的回收策略。
+所有 PV 都带一个回收策略，它决定 PV 从某个 claim 释放之后会怎样（参见[用户指南](https://kubernetes.io/docs/user-guide/persistent-volumes/#reclaiming)）。由于动态供给的目标是彻底自动化存储资源的生命周期，动态供给卷的默认回收策略是「delete」。这意味着当 PersistentVolumeClaim（PVC）被释放后，动态供给的卷会在存储厂商那边被取消供给（删除），数据很可能无法找回。如果这不是你想要的行为，用户必须在卷供给完成之后，修改对应 PersistentVolume（PV）对象上的回收策略。
 
 **如何修改动态供给卷的回收策略？**
 
-你可以编辑 PV 对象，把 `persistentVolumeReclaimPolicy` 字段改成想要的值来修改回收策略。关于各种回收策略的更多信息见[用户指南](/docs/user-guide/persistent-volumes/#reclaim-policy)。
+你可以编辑 PV 对象，把 `persistentVolumeReclaimPolicy` 字段改成想要的值来修改回收策略。关于各种回收策略的更多信息见[用户指南](https://kubernetes.io/docs/user-guide/persistent-volumes/#reclaim-policy)。
 
 下图是提交 PVC 之后，控制器在中间完成的那两步：
 
-{{< figure src="/images/posts/kubernetes/147-dynamic-provisioning-and-storage-classes-kubernetes/02-provisioning-flow.svg" caption="动态供给链路：PVC 只写 storageClassName，StorageClass 提供 provisioner 与参数，控制器据此在后端建卷、登记 PV，并让 PVC 直接进入 Bound——不再经过 Pending 等待人工匹配。" >}}
+![动态供给链路：PVC 只写 storageClassName，StorageClass 提供 provisioner 与参数，控制器据此在后端建卷、登记 PV，并让 PVC 直接进入 Bound——不再经过 Pending 等待人工匹配。](/images/posts/kubernetes/147-dynamic-provisioning-and-storage-classes-kubernetes/02-provisioning-flow.svg)
 
 **常见问题**
 

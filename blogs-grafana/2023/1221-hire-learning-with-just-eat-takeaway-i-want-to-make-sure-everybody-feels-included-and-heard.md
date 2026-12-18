@@ -62,7 +62,7 @@ Soares 招的是对云服务有深刻理解的人。所以当他面试可能适�
 
 ## 在 Just Eat Takeaway 面试与工作
 
-你有兴趣在 Just Eat Takeaway 做可观测性工作吗？该公司用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)来实现[对平台的近实时可见性](/blog/2023/01/04/4-billion-logs-120-tb-of-data-how-just-eat-takeaway.com-uses-grafana-cloud-to-scale/?pg=blog&plcmt=body-txt)。去看看公司[技术与产品部门的招聘页面](https://careers.justeattakeaway.com/global/en/c/tech-product-jobs?from=10&s=1)，并按「infrastructure」筛选。如果你想知道 Just Eat Takeaway 的技术管理者在找什么样的人，或者只是想了解更多管理工程师团队的技巧，继续读下去，听 Soares 谈他如何面试、依靠他人的重要性，以及他如何开启每一次一对一沟通。
+你有兴趣在 Just Eat Takeaway 做可观测性工作吗？该公司用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)来实现[对平台的近实时可见性](https://grafana.com/blog/2023/01/04/4-billion-logs-120-tb-of-data-how-just-eat-takeaway.com-uses-grafana-cloud-to-scale/?pg=blog&plcmt=body-txt)。去看看公司[技术与产品部门的招聘页面](https://careers.justeattakeaway.com/global/en/c/tech-product-jobs?from=10&s=1)，并按「infrastructure」筛选。如果你想知道 Just Eat Takeaway 的技术管理者在找什么样的人，或者只是想了解更多管理工程师团队的技巧，继续读下去，听 Soares 谈他如何面试、依靠他人的重要性，以及他如何开启每一次一对一沟通。
 
 **他如何面试：** 「我一开始会尽量让他们放松。要找到能在不舒服的环境里展示出技能的工程师，始终是个挑战，」Soares 说。「不是每个人都能在一小时里概括自己多年的经验，所以我先从给他空间开始，说：『现在是你讲你自己，帮我看清你能做什么。』然后从那里展开。一旦他们能自在地分享，我就开始深挖那些我认为对平台可观测性团队有价值的技能组合。」
 

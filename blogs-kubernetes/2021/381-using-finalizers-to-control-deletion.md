@@ -64,8 +64,7 @@ Error from server (NotFound): configmaps "mymap" not found
 
 基础 `delete` 命令的状态图非常简单：
 
-{{< figure src="/images/posts/kubernetes/381-using-finalizers-to-control-deletion/01-delete-states.svg"
-    caption="没有 finalizer 时删除是一条直路：对象从 etcd 中移除，再 get 就是 404。" >}}
+![没有 finalizer 时删除是一条直路：对象从 etcd 中移除，再 get 就是 404。](/images/posts/kubernetes/381-using-finalizers-to-control-deletion/01-delete-states.svg)
 
 尽管这个操作很直白，但还有其他因素会干扰删除，包括 finalizer 和 owner reference。
 
@@ -140,8 +139,7 @@ Error from server (NotFound): configmaps "mymap" not found
 
 下面是 finalization 的状态图：
 
-{{< figure src="/images/posts/kubernetes/381-using-finalizers-to-control-deletion/02-finalize-states.svg"
-    caption="带 finalizer 的删除是两段式：先写 deletionTimestamp 把对象标成 Terminating，等 finalizer 列表被清空后才真正从 etcd 移除。" >}}
+![带 finalizer 的删除是两段式：先写 deletionTimestamp 把对象标成 Terminating，等 finalizer 列表被清空后才真正从 etcd 移除。](/images/posts/kubernetes/381-using-finalizers-to-control-deletion/02-finalize-states.svg)
 
 所以，如果你尝试删除一个带有 finalizer 的对象，它会一直停留在 finalization 阶段，直到 controller 移除了 finalizer key，或者你用 kubectl 把 finalizer 移除掉。一旦 finalizer 列表为空，对象才能真正被 Kubernetes 回收，并被放进队列、从 registry 中删除。
 
@@ -255,8 +253,7 @@ curl -X DELETE \
 
 下图对比了这三种顺序：
 
-{{< figure src="/images/posts/kubernetes/381-using-finalizers-to-control-deletion/03-propagation.svg"
-    caption="Foreground 让父对象等到所有子对象都被回收，所以在整个过程中父对象一直可见；Background 让父对象立刻消失，子对象的回收异步发生；Orphan 直接切断引用，子树留在原地。" >}}
+![Foreground 让父对象等到所有子对象都被回收，所以在整个过程中父对象一直可见；Background 让父对象立刻消失，子对象的回收异步发生；Orphan 直接切断引用，子树留在原地。](/images/posts/kubernetes/381-using-finalizers-to-control-deletion/03-propagation.svg)
 
 请记住，当你删除对象且指定了 owner reference 时，finalizer 会在过程中被尊重。这可能导致整棵对象树持续存在，最终你得到的是一个部分完成的删除。此时，你必须去看对象上现存的 owner reference 以及任何 finalizer，才能搞清楚到底发生了什么。
 

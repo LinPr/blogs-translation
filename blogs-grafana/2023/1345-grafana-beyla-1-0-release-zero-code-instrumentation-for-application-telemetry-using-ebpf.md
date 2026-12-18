@@ -17,7 +17,7 @@
 
 ## 导读
 
-在[推出 Grafana Beyla 公开预览版](/blog/2023/09/13/grafana-beyla-open-source-ebpf-auto-instrumentation/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text)仅仅两个月后，我们很兴奋在今天的 [ObservabilityCON 2023](/blog/2023/11/14/observabilitycon-2023-announcements/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text) 上宣布，随着 [Grafana Beyla 1.0](https://github.com/grafana/beyla) 的发布，这个开源项目正式 GA。（全文分 3 个小节展开。）
+在[推出 Grafana Beyla 公开预览版](https://grafana.com/blog/2023/09/13/grafana-beyla-open-source-ebpf-auto-instrumentation/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text)仅仅两个月后，我们很兴奋在今天的 [ObservabilityCON 2023](https://grafana.com/blog/2023/11/14/observabilitycon-2023-announcements/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text) 上宣布，随着 [Grafana Beyla 1.0](https://github.com/grafana/beyla) 的发布，这个开源项目正式 GA。（全文分 3 个小节展开。）
 
 ---
 
@@ -27,11 +27,11 @@
 
 ## Grafana Beyla 是什么？
 
-[Grafana Beyla](/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 是一个厂商无关的开源 eBPF 自动插桩工具，面向 OpenTelemetry 与 Prometheus 应用，让你轻松上手应用可观测性。我们用 eBPF 自动检查应用可执行文件与操作系统网络层，从而捕获 HTTP/S 与 gRPC 服务的关键应用可观测性事件。从这些捕获到的 eBPF 事件中，我们生成 OpenTelemetry span 与 Rate-Errors-Duration（RED）指标。
+[Grafana Beyla](https://grafana.com/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 是一个厂商无关的开源 eBPF 自动插桩工具，面向 OpenTelemetry 与 Prometheus 应用，让你轻松上手应用可观测性。我们用 eBPF 自动检查应用可执行文件与操作系统网络层，从而捕获 HTTP/S 与 gRPC 服务的关键应用可观测性事件。从这些捕获到的 eBPF 事件中，我们生成 OpenTelemetry span 与 Rate-Errors-Duration（RED）指标。
 
 与大多数 eBPF 工具一样，全部数据捕获与插桩都在不对应用做任何修改的情况下发生。这意味着你可以不改变一行代码就快速给应用插桩。也不需要添加应用技术栈的插桩 agent 或插桩 SDK。你要做的只是在环境里部署 Beyla，就能立刻得到应用的遥测数据。
 
-你仍然需要后端数据库来存储遥测数据，虽然我们希望你会选择我们的 Grafana 工具来存储 —— 比如用 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、用 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标 —— 但 Beyla 兼容 OpenTelemetry 与 Prometheus，因此你可以自由选择最适合自己栈的数据库后端。
+你仍然需要后端数据库来存储遥测数据，虽然我们希望你会选择我们的 Grafana 工具来存储 —— 比如用 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存 trace、用 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标 —— 但 Beyla 兼容 OpenTelemetry 与 Prometheus，因此你可以自由选择最适合自己栈的数据库后端。
 
 ## Grafana Beyla 1.0 有什么新东西？
 
@@ -104,7 +104,7 @@ routes:
 
 `export GRAFANA_CLOUD_ZONE=prod-us-east-0` `export GRAFANA_CLOUD_INSTANCE_ID=123456` `export GRAFANA_CLOUD_API_KEY=a-secret-token`
 
-关于如何获取这些值的细节，请参考[使用 OpenTelemetry Protocol 发送数据](/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)。
+关于如何获取这些值的细节，请参考[使用 OpenTelemetry Protocol 发送数据](https://grafana.com/docs/grafana-cloud/send-data/otlp/send-data-otlp/?pg=blog&plcmt=body-txt)。
 
 ## Grafana Beyla 1.0 之后：分布式 trace
 
@@ -112,7 +112,7 @@ routes:
 
 马上进入我们视野的一件事是分布式 trace。目前 Beyla 只能产生单 span 的 trace，与分布式 trace 相比用途有限。Beyla 产生的 span 可用于 Grafana Tempo 与 OpenTelemetry Collector 中的「span metrics processor」与「service graph processor」。
 
-Beyla 开箱即与 [Grafana Cloud 的 Application Observability 方案](/blog/2023/11/14/announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text)配合，后者基于 Grafana Tempo 的 span metrics。然而，Beyla 产生的这些 trace span 还不是完整的追踪方案。我们会从入站服务调用继承 trace ID，但还不会把 trace ID 传播到出站调用，所以你在所选追踪产品里只能看到部分 trace。
+Beyla 开箱即与 [Grafana Cloud 的 Application Observability 方案](https://grafana.com/blog/2023/11/14/announcing-application-observability-in-grafana-cloud-with-native-support-for-opentelemetry-and-prometheus/?pg=grafana-beyla-1-0-release-zero-code-instrumentation-for-application-telemetry-using-ebpf&plcmt=in-text)配合，后者基于 Grafana Tempo 的 span metrics。然而，Beyla 产生的这些 trace span 还不是完整的追踪方案。我们会从入站服务调用继承 trace ID，但还不会把 trace ID 传播到出站调用，所以你在所选追踪产品里只能看到部分 trace。
 
 我们已经有了针对 Go 应用的分布式 trace 原型，但想看看在其他编程语言上能做到什么程度。在某些语言技术中，自动把入站请求的 trace 上下文传播到出站调用可能很有挑战，在某些响应式编程框架里甚至完全不可能。不过我们愿意全都试一试，如果能解决其中一些挑战，那将是令人振奋的事。
 
@@ -153,7 +153,7 @@ onboarding 的复杂度从「每个工作负载一次」变成「每个节点一
 
 > 💡 **译注**：eBPF 之所以能做到零代码插桩，是因为它把观测点挂在内核的网络系统调用与 socket 层（如 `tcp_sendmsg` / `tcp_recvmsg`），而非注入到应用进程的内部逻辑里。代价也正源于此：内核层能看到协议与部分负载（如 HTTP 头、gRPC method），但看不到业务语义，也无法在出站调用时把 trace 上下文写进应用头部 —— 这正是 Beyla 目前只能产出单 span trace 的根本原因。
 
-*想了解更多，你可以在 [GitHub 上找到 Grafana Beyla](https://github.com/grafana/beyla)，并查看我们的 [Grafana Beyla 文档](/docs/beyla/latest/?pg=blog&plcmt=body-txt)，其中包含[在 Kubernetes 中部署 Beyla](/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt) 的指南等等。*
+*想了解更多，你可以在 [GitHub 上找到 Grafana Beyla](https://github.com/grafana/beyla)，并查看我们的 [Grafana Beyla 文档](https://grafana.com/docs/beyla/latest/?pg=blog&plcmt=body-txt)，其中包含[在 Kubernetes 中部署 Beyla](https://grafana.com/docs/beyla/v1.0.x/setup/kubernetes/?pg=blog&plcmt=body-txt) 的指南等等。*
 
 ---
 

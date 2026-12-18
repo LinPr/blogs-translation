@@ -95,8 +95,7 @@ AI 正越来越多地被应用到基础设施领域，从辅助工具走向能�
 
 每个阶段都由专门的智能体驱动，它们理解组织上下文、自动执行策略，并基于结果持续改进。这形成一个自我强化的循环，使基础设施随时间变得更智能、更贴合业务目标。
 
-{{< figure src="/images/posts/cncf/1326-why-autonomous-infrastructure-is-the-future-from-intent-to-self-operating-systems/01-agent-loop.svg"
-    caption="六个阶段各自有专门的 agent，末端的「持续学习」把结果回流到入口的开发者意图，形成闭环而不是单向流水线。" >}}
+![六个阶段各自有专门的 agent，末端的「持续学习」把结果回流到入口的开发者意图，形成闭环而不是单向流水线。](/images/posts/cncf/1326-why-autonomous-infrastructure-is-the-future-from-intent-to-self-operating-systems/01-agent-loop.svg)
 
 这种多智能体方法确保自治基础设施不只是反应式自动化——它是主动智能，能预防问题、持续优化，并随组织需求演进。
 
@@ -123,8 +122,7 @@ AI 正越来越多地被应用到基础设施领域，从辅助工具走向能�
 4. **L4 自驾（人类定目标）** – AI 在人类定义的目标内自主运行
 5. **L5 自驾（AI 定目标）** – AI 依据业务上下文自行设定优化目标
 
-{{< figure src="/images/posts/cncf/1326-why-autonomous-infrastructure-is-the-future-from-intent-to-self-operating-systems/02-autonomy-levels.svg"
-    caption="L1–L5 的分界线在于「谁做决定」：L3 由人批准，L4 由 AI 在给定目标内决定，L5 连目标都由 AI 设定。" >}}
+![L1–L5 的分界线在于「谁做决定」：L3 由人批准，L4 由 AI 在给定目标内决定，L5 连目标都由 AI 设定。](/images/posts/cncf/1326-why-autonomous-infrastructure-is-the-future-from-intent-to-self-operating-systems/02-autonomy-levels.svg)
 
 组织通常在四个支柱上同时处于不同的自治层级。下面看这种进展在实践中的样子：
 

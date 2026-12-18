@@ -21,19 +21,19 @@
 
 ---
 
-1. [vmagent：15 分钟内讲清关键特性](/blog/vmagent-key-features-explained/)
+1. [vmagent：15 分钟内讲清关键特性](https://victoriametrics.com/blog/vmagent-key-features-explained/)
 
 VictoriaMetrics 是顶级的监控方案，以速度快、资源占用低著称。它包含监控、告警、数据可视化、查询、增量备份等各类组件。
 
 想更深入了解 VictoriaMetrics 各组件如何工作，请看已完结的内部实现系列：
 
-1. [VictoriaMetrics Agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据摄取](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：保留、合并、去重……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当指标遇见 **vminsert**：一个数据投递的故事](/blog/vminsert-how-it-works/)
-5. [vmstorage 的 IndexDB 如何工作？](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+1. [VictoriaMetrics Agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据摄取](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：保留、合并、去重……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当指标遇见 **vminsert**：一个数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [vmstorage 的 IndexDB 如何工作？](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 ## VictoriaMetrics 集群
 
@@ -257,20 +257,20 @@ vmalert 执行 alerting 与 recording rules
 
 > 💡 **译注**：shared-nothing 架构是集群版的关键设计——`vmstorage` 节点之间不共享任何状态，彼此也不知道对方存在。这带来两点直接后果：一是扩展只需加节点，不需要重新分片已有数据（分片由 `vminsert` 的一致性哈希决定）；二是单个节点故障只影响它自己负责的那部分数据，配合复制与 `vminsert` 的改路由可以做到摄取不中断。代价是跨节点的查询需要在 `vmselect` 侧做合并与部分失败处理。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vminsert](/blog/tags/vminsert/)
-- [vmselect](/blog/tags/vmselect/)
-- [vmstorage](/blog/tags/vmstorage/)
-- [vmauth](/blog/tags/vmauth/)
-- [vmbackup](/blog/tags/vmbackup/)
-- [vmbackupmanager](/blog/tags/vmbackupmanager/)
-- [vmalert](/blog/tags/vmalert/)
-- [vmctl](/blog/tags/vmctl/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vminsert](https://victoriametrics.com/blog/tags/vminsert/)
+- [vmselect](https://victoriametrics.com/blog/tags/vmselect/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [vmauth](https://victoriametrics.com/blog/tags/vmauth/)
+- [vmbackup](https://victoriametrics.com/blog/tags/vmbackup/)
+- [vmbackupmanager](https://victoriametrics.com/blog/tags/vmbackupmanager/)
+- [vmalert](https://victoriametrics.com/blog/tags/vmalert/)
+- [vmctl](https://victoriametrics.com/blog/tags/vmctl/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

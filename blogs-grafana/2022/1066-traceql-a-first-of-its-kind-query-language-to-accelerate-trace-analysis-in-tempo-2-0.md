@@ -20,21 +20,21 @@ Tempo 存了很多 trace，但「找一条特定的 trace」一直是个窄口�
 
 ---
 
-Grafana Tempo 2.0 的发布备受期待——我们已经在 [ObservabilityCON 2022 上做过预览](/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)——它将是这个分布式追踪后端向前迈出的一大步。其中最受关注的亮点是 TraceQL，一门前所未有的查询语言，让你比以往任何时候都更容易找到真正想找的那条 trace。
+Grafana Tempo 2.0 的发布备受期待——我们已经在 [ObservabilityCON 2022 上做过预览](https://grafana.com/go/observabilitycon/2022/lgtm-scale-observability-with-mimir-loki-and-tempo/?pg=blog&plcmt=body-txt)——它将是这个分布式追踪后端向前迈出的一大步。其中最受关注的亮点是 TraceQL，一门前所未有的查询语言，让你比以往任何时候都更容易找到真正想找的那条 trace。
 
-[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 是一个[开源](https://github.com/grafana/tempo)、易用且高度可扩展的追踪数据存储与查询方案，能以极具成本效益的方式完成工作。它与 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt)、[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 和 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 深度集成，并支持任何开源追踪协议，包括 Jaeger、Zipkin、OpenCensus 和 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt)。
+[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 是一个[开源](https://github.com/grafana/tempo)、易用且高度可扩展的追踪数据存储与查询方案，能以极具成本效益的方式完成工作。它与 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt)、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 和 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 深度集成，并支持任何开源追踪协议，包括 Jaeger、Zipkin、OpenCensus 和 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt)。
 
-事实证明，Tempo 是现代架构下分布式追踪的一件高效工具，我们对它的走向感到兴奋。正如技术副总裁 Tom Wilkie 在大会上所说，这个版本让人联想到[当年 Grafana Loki 2.0 的发布](/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=blog&plcmt=body-txt)——那次发布带来了 LogQL 这门查询语言。[LogQL 让日志检索更聪明](/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=blog&plcmt=body-txt)，你可以更好地提炼指标，并通过看板操作和分析数据。正是那次补充，把 Loki 变成了今天的样子——我们仅次于 Grafana 的第二大热门开源项目。
+事实证明，Tempo 是现代架构下分布式追踪的一件高效工具，我们对它的走向感到兴奋。正如技术副总裁 Tom Wilkie 在大会上所说，这个版本让人联想到[当年 Grafana Loki 2.0 的发布](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=blog&plcmt=body-txt)——那次发布带来了 LogQL 这门查询语言。[LogQL 让日志检索更聪明](https://grafana.com/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=blog&plcmt=body-txt)，你可以更好地提炼指标，并通过看板操作和分析数据。正是那次补充，把 Loki 变成了今天的样子——我们仅次于 Grafana 的第二大热门开源项目。
 
 所以我们也很兴奋能在即将发布的 Tempo 2.0 中引入 TraceQL。借助这门新的 trace 查询语言，你可以交互式地提取和检索 trace，从而更快地诊断问题、响应根因。
 
 ## TraceQL：Grafana Labs 为什么要给 trace 造一门查询语言
 
-分布式 trace 中蕴含着海量信息，可以帮你定位 bug、找出根因、分析性能，等等。虽然自动插桩（auto-instrumentation）之类的工具让采集数据变得容易，但从这些数据里提炼出价值却难得多。目前 Tempo 的 [metrics-generator](/docs/tempo/latest/metrics-generator/?pg=blog&plcmt=body-txt) 可以把 trace 聚合成服务图（service graph）和 span metrics，你也可以借助 exemplar 从 API 延迟的一个尖峰跳转到造成该尖峰的那条 trace——但 trace 能做的远不止这些。
+分布式 trace 中蕴含着海量信息，可以帮你定位 bug、找出根因、分析性能，等等。虽然自动插桩（auto-instrumentation）之类的工具让采集数据变得容易，但从这些数据里提炼出价值却难得多。目前 Tempo 的 [metrics-generator](https://grafana.com/docs/tempo/latest/metrics-generator/?pg=blog&plcmt=body-txt) 可以把 trace 聚合成服务图（service graph）和 span metrics，你也可以借助 exemplar 从 API 延迟的一个尖峰跳转到造成该尖峰的那条 trace——但 trace 能做的远不止这些。
 
 trace 是事件在你的各个组件之间流动的轨迹。它是一棵树：有根、有分支、有叶子；任意位置都可以挂任意键值数据；当然还有时间戳。在包括 Tempo 1.0 在内的既有追踪方案里，如果你不知道确切的那条 trace，或者需要一条事件链路更宏观的上下文，找起来会非常困难。更进一步想：如果我们想利用这种树形结构，不只是定位单个事件，而是要找出完整的事件序列呢？
 
-遗憾的是，现有的查询语言都很难表达这类复杂问题，所以我们从头设计了一门能与 trace 良好配合的新查询语言。TraceQL 从 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 和 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt) 汲取灵感——它们的语法既直观又灵活——因此能完美嵌入 Grafana LGTM 技术栈。例如下面这条在 ObservabilityCON 上展示的查询：
+遗憾的是，现有的查询语言都很难表达这类复杂问题，所以我们从头设计了一门能与 trace 良好配合的新查询语言。TraceQL 从 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 和 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt) 汲取灵感——它们的语法既直观又灵活——因此能完美嵌入 Grafana LGTM 技术栈。例如下面这条在 ObservabilityCON 上展示的查询：
 
 ```
 { .db.statement =~ "INSERT.*"} | avg(duration) > 1s
@@ -52,7 +52,7 @@ trace 是事件在你的各个组件之间流动的轨迹。它是一棵树：�
 
 Grafana Tempo 2.0 将在未来几周内发布，不过你可以先在 Grafana 9.3.1 中预览新的搜索体验。我们很期待看到用户用 TraceQL 做出什么，以及它如何改善大家的追踪之旅。我们会持续迭代，包括支持按 trace 结构进行检索与分析、更高级的处理流水线，以及聚合能力。但眼下，请在未来几周里试一下 Grafana Tempo 2.0，并把你的想法告诉我们！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与看板最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

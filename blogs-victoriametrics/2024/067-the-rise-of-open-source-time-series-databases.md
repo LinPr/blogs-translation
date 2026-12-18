@@ -76,7 +76,7 @@ Prometheus 是个出色的产品，但在处理大量数据时，仍有可能触
 - 以块（block）为单位存储与处理数据，兼顾速度与效率
 - 利用所有可用 CPU 核来最大化性能
 
-VictoriaMetrics 的血统赋予了它出色的效率、简单性与性能。我们的[基准测试](/blog/reducing-costs-p1/)显示，VictoriaMetrics 使用的磁盘空间比 Prometheus 少 2.5 倍，查询速度快 16 倍。
+VictoriaMetrics 的血统赋予了它出色的效率、简单性与性能。我们的[基准测试](https://victoriametrics.com/blog/reducing-costs-p1/)显示，VictoriaMetrics 使用的磁盘空间比 Prometheus 少 2.5 倍，查询速度快 16 倍。
 
 ## 格局
 
@@ -100,7 +100,7 @@ requests_total{path="/", code="200", machine="vm01"}
 
 现在想象你的应用对外提供 1000 个路径，每个路径可能返回 20 种不同的 HTTP code，并且由 100 台机器提供服务。这意味着仅仅为了统计请求总数，你的监控基础设施就得处理 1000 x 20 x 100 = 2,000,000 条 time series。
 
-活跃 time series 的数量称为 cardinality。[高 cardinality](/categories/high-cardinality/)（即大量活跃 time series）会导致数据库变慢甚至失效。
+活跃 time series 的数量称为 cardinality。[高 cardinality](https://victoriametrics.com/categories/high-cardinality/)（即大量活跃 time series）会导致数据库变慢甚至失效。
 
 VictoriaMetrics 通过原始性能帮你应对高 cardinality——单机支持[超过 1000 万](https://valyala.medium.com/insert-benchmarks-with-inch-influxdb-vs-victoriametrics-e31a41ae2893)活跃 time series。话虽如此，改一个 label 就意外大幅提高 cardinality 仍然很容易，所以这还不是一个已解决的问题。
 
@@ -120,13 +120,13 @@ Kubernetes 中与物理机对应的概念是 pod。Pod 是容器的运行实例�
 
 Wide events 是可观测性领域令人兴奋的进展，因为它们能帮助替代难以查询的非结构化日志与 trace。我们并不认为 wide events 会取代 metrics，因为存储一个 wide event 所需空间比 metric 大几个数量级。得益于巧妙的压缩，一个 metric 在 VictoriaMetrics 中可以用**不到一个字节**存下。
 
-如果你有兴趣用 wide events 增强日志能力，值得看看 VictoriaLogs。VictoriaLogs 允许你为每条日志条目存储任意键值对，然后你可以在查询时对它们过滤与分组。[VictoriaLogs](/products/victorialogs/) 也支持非结构化日志，让你按自己的节奏迁移。
+如果你有兴趣用 wide events 增强日志能力，值得看看 VictoriaLogs。VictoriaLogs 允许你为每条日志条目存储任意键值对，然后你可以在查询时对它们过滤与分组。[VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 也支持非结构化日志，让你按自己的节奏迁移。
 
 ## 结论
 
 Time series 数据库是每位软件工程师工具箱里的必备工具。它们的发展由用户需求与无数开源贡献者塑造，形成了今天我们看到的健康生态。
 
-如果你对 time series 数据库感兴趣，何不试试 VictoriaMetrics？VictoriaMetrics 极其高效、部署简单，而且完全开源。看看我们的[快速上手指南](https://docs.victoriametrics.com/quick-start/)，或者与我们的团队[预约演示](/contact-us/)。
+如果你对 time series 数据库感兴趣，何不试试 VictoriaMetrics？VictoriaMetrics 极其高效、部署简单，而且完全开源。看看我们的[快速上手指南](https://docs.victoriametrics.com/quick-start/)，或者与我们的团队[预约演示](https://victoriametrics.com/contact-us/)。
 
 ```
      2013                2012-2015            2018+
@@ -152,13 +152,13 @@ Time series 数据库是每位软件工程师工具箱里的必备工具。它�
 
 > 💡 **译注**：`churn rate` 常被误解为「写入速率」。它衡量的是**旧 series 失效、新 series 顶替**的速度，与写入 QPS 无关。文中 Kubernetes pod 重启的例子很典型：写入量可能完全没变，但每次重启都让一批 series 永远不再更新，索引里的 series 条目却持续累积——这正是「数百亿」这个数字的来源，也是需要 stale marker 与 series 清理机制的原因。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [time series](/blog/tags/time-series/)
-- [timeseries](/blog/tags/timeseries/)
-- [database](/blog/tags/database/)
-- [open source](/blog/tags/open-source/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
+- [timeseries](https://victoriametrics.com/blog/tags/timeseries/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
 
 ---
 

@@ -41,8 +41,7 @@ OpenTelemetry Collector 是管理遥测数据的中心化服务。在 OpenTeleme
 
 下图是 agent 与 Collector 在同一条管道上的相对位置：
 
-{{< figure src="/images/posts/cncf/1398-opentelemetry-collector-vs-agent-how-to-choose-the-right-telemetry-approach/01-pipeline.svg"
-    caption="SDK 产生数据 → agent 就地采集 → Collector 聚合处理 → 后端存储；三段之间都可以用 OTLP 传输。" >}}
+![SDK 产生数据 → agent 就地采集 → Collector 聚合处理 → 后端存储；三段之间都可以用 OTLP 传输。](/images/posts/cncf/1398-opentelemetry-collector-vs-agent-how-to-choose-the-right-telemetry-approach/01-pipeline.svg)
 
 ### Collector 为什么这么有用？
 
@@ -89,8 +88,7 @@ OpenTelemetry Collector 与 OpenTelemetry agent 的关键差异在于范围：ag
 | 集成与兼容 | 兼容多种后端（Prometheus、Jaeger、Elastic 等），支持混合云或多云部署。 | 与 OpenTelemetry SDK 紧密集成，支持主流编程语言。 |
 | 最适用场景 | 需要数据聚合与变换的集中式、大规模环境。 | 应用级可观测性，以及容器化或分布式架构。 |
 
-{{< figure src="/images/posts/cncf/1398-opentelemetry-collector-vs-agent-how-to-choose-the-right-telemetry-approach/02-agent-vs-collector.svg"
-    caption="两侧的取舍方向相反：左边押低开销与本地可见性，右边押集中处理与统一治理。" >}}
+![两侧的取舍方向相反：左边押低开销与本地可见性，右边押集中处理与统一治理。](/images/posts/cncf/1398-opentelemetry-collector-vs-agent-how-to-choose-the-right-telemetry-approach/02-agent-vs-collector.svg)
 
 **关键结论：**需要集中控制与可伸缩性时用 **Collector**；想要贴近数据源、低开销地采集遥测时用 **agent**。
 

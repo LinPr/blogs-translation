@@ -38,8 +38,7 @@ Flatcar 最初由 Kinvolk 团队创建——这是一家总部位于柏林的云
 
 > 💡 **译注**：这四点其实是同一个设计决策的四个面——「节点是产物，不是宠物」。因为根文件系统只读、配置首启即定型，节点就没有「被 SSH 进去改一下」这条路径，配置漂移从根源上被消掉了；而更新只能整镜像替换，于是才能做到原子性与自动回滚。代价也很明确：任何临时改动都得走重建节点，所以 system extensions（下文）才会成为定制化的主路径——它让「加东西」仍然是镜像层的事，而不是运行时的补丁。
 
-{{< figure src="/images/posts/cncf/995-flatcar-brings-container-linux-to-the-cncf-incubator/01-immutable-update.svg"
-    caption="Flatcar 的节点构成与更新路径：节点由一块只读镜像整块构成，更新写入备用槽位后原子切换，启动失败则自动回退到原槽位。" >}}
+![Flatcar 的节点构成与更新路径：节点由一块只读镜像整块构成，更新写入备用槽位后原子切换，启动失败则自动回退到原槽位。](/images/posts/cncf/995-flatcar-brings-container-linux-to-the-cncf-incubator/01-immutable-update.svg)
 
 Flatcar 在最终用户采用方面取得了显著成功，包括 Adobe（SaaS 提供商，有超过 20,000 个节点运行 Flatcar）、Stackit（托管 Kubernetes 服务）以及 Wipro（托管 PostgreSQL 服务）。
 

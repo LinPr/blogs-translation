@@ -21,21 +21,21 @@
 
 ---
 
-过去几年，[Grafana 开源项目](https://github.com/grafana/grafana)以令人咋舌的速度增长，如今线上已有[超过 100 万个活跃 Grafana 实例](/blog/2022/11/23/grafana-crosses-1-million-mark-for-active-instances/?pg=blog&plcmt=body-txt)。
+过去几年，[Grafana 开源项目](https://github.com/grafana/grafana)以令人咋舌的速度增长，如今线上已有[超过 100 万个活跃 Grafana 实例](https://grafana.com/blog/2022/11/23/grafana-crosses-1-million-mark-for-active-instances/?pg=blog&plcmt=body-txt)。
 
 随着这种增长，我们的流程也不得不跟上。在「多久发布一次 Grafana 新版本」这件事上尤其如此。目前我们的发布节奏是：
 
-- 每年一次 major 版本（[Grafana 9.0](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 于 6 月发布）
-- 每六到八周一次 [minor 版本](/docs/grafana/latest/release-notes/?pg=blog&plcmt=body-txt)
-- 每月一次[安全更新](/tags/security/?pg=blog&plcmt=body-txt)
+- 每年一次 major 版本（[Grafana 9.0](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 于 6 月发布）
+- 每六到八周一次 [minor 版本](https://grafana.com/docs/grafana/latest/release-notes/?pg=blog&plcmt=body-txt)
+- 每月一次[安全更新](https://grafana.com/tags/security/?pg=blog&plcmt=body-txt)
 - 每周一次 patch 版本
 - 以及不定期的安全漏洞补丁
 
 **过去四年，我们推出 Grafana 版本的速度提高了 70%，今年（2022）累计 65 个版本——比每周一个还多！**
 
-我们一直在把 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做得更好，也希望改进和修复一准备好就送到你手上。然而，当前的发布节奏给内部和用户都带来了挑战。
+我们一直在把 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做得更好，也希望改进和修复一准备好就送到你手上。然而，当前的发布节奏给内部和用户都带来了挑战。
 
-对运行 Grafana OSS 或 Grafana Enterprise 的社区成员和客户来说，频繁升级是件费劲的事。每次升级都意味着要了解最新变更，然后部署并测试新版本，确认它与你的 dashboard、alert、集成和自定义插件兼容。对插件开发者来说，新版本 Grafana 有时会[以意想不到的方式影响他们的插件](/blog/2022/09/14/is-your-plugin-compatible-with-grafana-theres-a-tool-for-that/?pg=blog&plcmt=body-txt)，需要他们跟进修改和更新。对我们内部团队来说，发布 Grafana 占用的精力本可以用来改进 Grafana，而且留给每个版本测试的时间也很有限。
+对运行 Grafana OSS 或 Grafana Enterprise 的社区成员和客户来说，频繁升级是件费劲的事。每次升级都意味着要了解最新变更，然后部署并测试新版本，确认它与你的 dashboard、alert、集成和自定义插件兼容。对插件开发者来说，新版本 Grafana 有时会[以意想不到的方式影响他们的插件](https://grafana.com/blog/2022/09/14/is-your-plugin-compatible-with-grafana-theres-a-tool-for-that/?pg=blog&plcmt=body-txt)，需要他们跟进修改和更新。对我们内部团队来说，发布 Grafana 占用的精力本可以用来改进 Grafana，而且留给每个版本测试的时间也很有限。
 
 因此，我们很高兴宣布一个更可预期的 Grafana 发布节奏，相信它能给所有相关方带来更好、更有价值的体验。
 
@@ -45,7 +45,7 @@
 
 在偶数月（2 月、4 月等），我们会发布 minor 版本，包含新功能、缺陷修复和安全更新。在奇数月（3 月、5 月等），我们会发布 patch 版本，只包含缺陷修复和安全更新。
 
-我们会提前一周构建版本，以便有更多时间在内部完成验证和准备。这样做的结果是：在可预期的时间间隔上，交付更稳定、更可靠、质量更高的版本，同时改进 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[Grafana release notes](/docs/grafana/latest/release-notes/?pg=blog&plcmt=body-txt)、沟通与支持。
+我们会提前一周构建版本，以便有更多时间在内部完成验证和准备。这样做的结果是：在可预期的时间间隔上，交付更稳定、更可靠、质量更高的版本，同时改进 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[Grafana release notes](https://grafana.com/docs/grafana/latest/release-notes/?pg=blog&plcmt=body-txt)、沟通与支持。
 
 下面是未来一年 Grafana 发布计划的大致样子。*请注意：不可预见的事件与情况可能导致日期变化。若计划有变，我们会尽力提前告知社区。*
 

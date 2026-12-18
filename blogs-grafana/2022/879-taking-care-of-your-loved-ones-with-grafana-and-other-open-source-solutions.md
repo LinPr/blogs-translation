@@ -52,8 +52,7 @@ SeniorenSmarthome 系统会持续告诉我父亲家里的活动情况。借助�
 
 整套链路可以概括成四段：
 
-{{< figure src="/images/posts/grafana/879-taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/01-data-flow.svg"
-    caption="传感器只产生「动了 / 没动」的二值事件，Home Assistant 归一化成 sensor entity，InfluxDB 存原始状态变化，Grafana 负责按时间窗聚合成人能读懂的「活动量」。" >}}
+![传感器只产生「动了 / 没动」的二值事件，Home Assistant 归一化成 sensor entity，InfluxDB 存原始状态变化，Grafana 负责按时间窗聚合成人能读懂的「活动量」。](/images/posts/grafana/879-taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/01-data-flow.svg)
 
 你大概在想我用的是什么传感器硬件。其实没那么重要，因为 Home Assistant 能处理市面上任何动作传感器的信息，它会创建一个可用的 sensor entity。但有一件事必须确认：「距下一次检测的时间」（time to next detection）得是可调的，这样每一次移动——包括在很短时间里再次进入同一个房间——都能被捕获。
 

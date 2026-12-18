@@ -25,9 +25,9 @@
 
 在 Grafana Labs，我们看到越来越多的客户在抓取数亿条活跃时间序列，他们需要一个能可靠存储并查询如此海量数据的方案。
 
-于是在 3 月，我们[发布](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)了新的开源 TSDB——[Grafana Mimir](https://github.com/grafana/mimir/?pg=blog&plcmt=body-txt)，号称世界上可扩展性最强、性能最好的开源时间序列数据库。我们希望在向客户开放之前，先确认跑在 [Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 之上的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 能从容支撑超大规模指标，所以 2021 年我们对 Mimir 做了大量压测，一路压到[10 亿活跃序列](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)（没错，10 亿）。
+于是在 3 月，我们[发布](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt)了新的开源 TSDB——[Grafana Mimir](https://github.com/grafana/mimir/?pg=blog&plcmt=body-txt)，号称世界上可扩展性最强、性能最好的开源时间序列数据库。我们希望在向客户开放之前，先确认跑在 [Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 之上的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 能从容支撑超大规模指标，所以 2021 年我们对 Mimir 做了大量压测，一路压到[10 亿活跃序列](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)（没错，10 亿）。
 
-我们也有机会测试同样跑在 Mimir 上的 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 的极限。有一位可扩展性要求极高的客户找到 Grafana Labs，希望压测持续 5 亿活跃序列并保持稳定状态两周。此前没有任何厂商能满足这位客户的要求，这给了 Grafana Labs 一个机会，以大规模 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 专家的身份与他们合作。2022 年 2 月，我们与这位 GEM 客户开会，确定了本次测试的目标：
+我们也有机会测试同样跑在 Mimir 上的 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt) 的极限。有一位可扩展性要求极高的客户找到 Grafana Labs，希望压测持续 5 亿活跃序列并保持稳定状态两周。此前没有任何厂商能满足这位客户的要求，这给了 Grafana Labs 一个机会，以大规模 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 专家的身份与他们合作。2022 年 2 月，我们与这位 GEM 客户开会，确定了本次测试的目标：
 
 - 5 亿活跃序列，单个指标基数最高到 500 万
 - 每分钟 10,000 次查询
@@ -37,9 +37,9 @@
 
 ## 第一次压测：5000 万活跃序列，每分钟 100 次查询
 
-对这位客户来说，使用我们的云服务是被排除的选项。我们需要运行 Grafana Enterprise Metrics——基于 Grafana Mimir 的本地部署企业级指标方案。既然要用客户的云，我们决定在 AWS 上搭建一套镜像环境，用 EKS 集群复刻客户环境的配置，只是规模更小。我们从用 [Tanka](/oss/tanka/?pg=blog&plcmt=body-txt) 部署 GEM 开始，先在 5000 万活跃序列上跑了一次基础压测。
+对这位客户来说，使用我们的云服务是被排除的选项。我们需要运行 Grafana Enterprise Metrics——基于 Grafana Mimir 的本地部署企业级指标方案。既然要用客户的云，我们决定在 AWS 上搭建一套镜像环境，用 EKS 集群复刻客户环境的配置，只是规模更小。我们从用 [Tanka](https://grafana.com/oss/tanka/?pg=blog&plcmt=body-txt) 部署 GEM 开始，先在 5000 万活跃序列上跑了一次基础压测。
 
-为了达成第一个基准，我们决定用 [Grafana k6 Cloud](https://k6.io/cloud/) 逐步提高内部负载，同时根据 [Grafana k6](https://k6.io/) 给出的错误率与延迟结果不断微调，让集群稳定下来。*注意，我们现在提供 [Grafana Cloud k6](/products/cloud/k6/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)：这是我们托管在 Grafana Cloud 上的性能测试方案。*
+为了达成第一个基准，我们决定用 [Grafana k6 Cloud](https://k6.io/cloud/) 逐步提高内部负载，同时根据 [Grafana k6](https://k6.io/) 给出的错误率与延迟结果不断微调，让集群稳定下来。*注意，我们现在提供 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)：这是我们托管在 Grafana Cloud 上的性能测试方案。*
 
 最终我们把 ingester 承载的活跃序列提高到常规值的 10 倍——1500 万对 150 万——以减少所需副本数。减少副本数很重要，原因有两个：它减轻了用于存放 ingester ring 的 gossip 集群压力，也缩短了把配置更新滚动到每个 ingester 的耗时。我们知道自己会一路调整 ingester 配置直到 5 亿，因此相对快速的滚动发布对高效推进至关重要。（作为参考，做 10 亿活跃序列压测时，我们的配置是每个 ingester 500 万活跃序列。）
 
@@ -67,10 +67,9 @@
 
 在此之前的每个压测阶段，我们都只是把客户集群扩到刚好能承受该阶段写入量。但既然 5 亿已经近在眼前，我们决定跳过中间档，在跑 3 亿活跃序列测试之前就把集群按 5 亿规模铺好。最终规模是 ingester、distributor、querier 各 100+ 个，外加 30 个 compactor、50 个 store-gateway、20 个 query-frontend。由于这次快速扩容，我们撞上了运行 ingester 和 compactor 所需 EBS 卷的 AWS 配额限制。这导致扩容被卡了两天，直到 AWS 支持团队帮忙解决。
 
-我们还扩大了 compactor 磁盘空间，并启用了 Grafana Mimir [split-and-merge compactor](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text) 的 compaction 分片。这个组件负责把 ingester 上传的多个 TSDB block 合并成一个更大的 block。扩到这个规模以及更高，直接得益于 [split-and-merge 压缩算法](/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt)。由于新算法的性能极为出色，我们几乎忘了 compactor 的存在，每次测完只是抽查一下它是否还在正常工作。
+我们还扩大了 compactor 磁盘空间，并启用了 Grafana Mimir [split-and-merge compactor](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text) 的 compaction 分片。这个组件负责把 ingester 上传的多个 TSDB block 合并成一个更大的 block。扩到这个规模以及更高，直接得益于 [split-and-merge 压缩算法](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/compactor/?pg=blog&plcmt=body-txt)。由于新算法的性能极为出色，我们几乎忘了 compactor 的存在，每次测完只是抽查一下它是否还在正常工作。
 
-{{< figure src="/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/01-write-path.svg"
-    caption="5 亿活跃序列压测时的写入路径：k6 Cloud 压测端经 remote write 打到 distributor，由持有内存中近期样本的 ingester 承接，每 2 小时切出 TSDB block 交给 compactor 落到对象存储。" >}}
+![5 亿活跃序列压测时的写入路径：k6 Cloud 压测端经 remote write 打到 distributor，由持有内存中近期样本的 ingester 承接，每 2 小时切出 TSDB block 交给 compactor 落到对象存储。](/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/01-write-path.svg)
 
 ## 第三次压测：5 亿活跃序列，每分钟 10,000 次查询
 
@@ -90,19 +89,17 @@
 2. 所有查询都涉及最近一分钟内的数据
 3. 具体 PromQL 表达式略有随机性，但意在复刻真实使用场景
 
-带着这些信息，我们做了几处简单改动，就把错误率降到可忽略的水平。首先，我们仔细看了一下[查询分片的性能](/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。结果发现，由于写法原因，只有约 50% 的查询是可分片的。例如 `irate(test_metric[5m])` 就不可分片。对于高基数查询，这会真的返回 500 万条不同的结果序列。执行慢并不意外，因为在产出结果之前，必须把巨量数据装进单个 querier pod。
+带着这些信息，我们做了几处简单改动，就把错误率降到可忽略的水平。首先，我们仔细看了一下[查询分片的性能](https://grafana.com/docs/mimir/latest/operators-guide/architecture/query-sharding/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。结果发现，由于写法原因，只有约 50% 的查询是可分片的。例如 `irate(test_metric[5m])` 就不可分片。对于高基数查询，这会真的返回 500 万条不同的结果序列。执行慢并不意外，因为在产出结果之前，必须把巨量数据装进单个 querier pod。
 
 下面这张图把读取路径上各组件的位置画出来——查询分片就发生在 query-frontend：
 
-{{< figure src="/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/02-query-path.svg"
-    caption="读取路径：query-frontend 把一条查询按 label 取值集合拆成若干分片，交给 query-scheduler 排队，再由 querier 并行执行、必要时回 store-gateway 取长期数据块。" >}}
+![读取路径：query-frontend 把一条查询按 label 取值集合拆成若干分片，交给 query-scheduler 排队，再由 querier 并行执行、必要时回 store-gateway 取长期数据块。](/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/02-query-path.svg)
 
 修复很直接：实践中，即便是极高基数的查询，在可视化之前通常也会先按某个低基数标签聚合。我们把查询改写成 `sum by (label_with_50_values) (irate(test_metric[5m]))`。这样返回的不再是 500 万条不同结果，而只有 50 条，尽管仍然要处理 `test_metric` 下的全部数据。现在 GEM 可以把这条查询高效地分片到多个 querier pod 上并行执行，查询延迟因此大幅改善。
 
 下图对比了两种写法的差别：
 
-{{< figure src="/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/03-query-sharding.svg"
-    caption="左：不可分片的 irate 查询会把 500 万条序列压进单个 querier；右：加一层 sum by 聚合后结果只剩 50 条，可以扇出到多个 querier 并行执行。" >}}
+![左：不可分片的 irate 查询会把 500 万条序列压进单个 querier；右：加一层 sum by 聚合后结果只剩 50 条，可以扇出到多个 querier 并行执行。](/images/posts/grafana/932-scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/03-query-sharding.svg)
 
 第二，我们注意到有些查询被拆成了过多分片，对于只有 1000 条序列这类简单查询来说纯属额外开销。为此我们把 `-query-frontend.query-sharding-total-shards` 从 72 降到 12。这大幅减少了 ingester 需要处理的请求数，而查询延迟并没有明显变差。
 
@@ -110,7 +107,7 @@
 
 做完这些改动之后，仪表盘呈现的完全是另一幅景象。虽然在 TSDB head compaction 期间延迟依然会尖峰，但已经没有任何查询失败。查询只是在 query scheduler 里排队，然后尽快被处理。
 
-最后补充一点：GEM 里已经有一个[实验性特性](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text#ingester-disk-io-operations-distribution)可以彻底消除 head compaction 带来的延迟尖峰，通过 `-blocks-storage.tsdb.head-chunks-write-queue-size` 标志启用。本次测试我们没有开启它，因为我们仍在收集它在 Grafana Cloud 中真实表现的数据，而且我们通常不向本地部署客户推荐实验性特性。
+最后补充一点：GEM 里已经有一个[实验性特性](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text#ingester-disk-io-operations-distribution)可以彻底消除 head compaction 带来的延迟尖峰，通过 `-blocks-storage.tsdb.head-chunks-write-queue-size` 标志启用。本次测试我们没有开启它，因为我们仍在收集它在 Grafana Cloud 中真实表现的数据，而且我们通常不向本地部署客户推荐实验性特性。
 
 ## 最后一轮压测：采样写入速率骤增
 
@@ -141,12 +138,12 @@
 需要注意，这次测试是针对 GEM 架构的压测，这里的配置与推荐的生产环境配置之间存在几处明显差异：
 
 1. 这次测试完全跑在单个 GEM 租户里。我们建议把用量拆分到多个租户，理想情况下单个租户不超过约 1000 万活跃序列。
-2. 在多租户环境下，我们建议启用 [shuffle sharding](/docs/mimir/latest/operators-guide/configuring/configuring-shuffle-sharding/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。这可以避免某个租户因配置错误、恶意行为等原因给其他租户造成故障。
-3. 我们建议启用 [zone-aware replication](/docs/mimir/latest/operators-guide/configuring/configuring-zone-aware-replication/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。它能通过 [Grafana Rollout Operator](https://github.com/grafana/rollout-operator) 加快滚动发布，也能避免某个可用区故障导致 GEM 不可用。
+2. 在多租户环境下，我们建议启用 [shuffle sharding](https://grafana.com/docs/mimir/latest/operators-guide/configuring/configuring-shuffle-sharding/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。这可以避免某个租户因配置错误、恶意行为等原因给其他租户造成故障。
+3. 我们建议启用 [zone-aware replication](https://grafana.com/docs/mimir/latest/operators-guide/configuring/configuring-zone-aware-replication/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。它能通过 [Grafana Rollout Operator](https://github.com/grafana/rollout-operator) 加快滚动发布，也能避免某个可用区故障导致 GEM 不可用。
 
-最终我们证明，Grafana Enterprise Metrics 能帮助客户把指标扩展到 5 亿活跃序列甚至更高，同时提供本地部署方案，让你在既有基础设施里工作并自己掌握数据。想进一步了解 Grafana Enterprise Metrics，可以[向我们的团队索取演示或更多信息](/contact/?pg=blog&plcmt=body-txt)。
+最终我们证明，Grafana Enterprise Metrics 能帮助客户把指标扩展到 5 亿活跃序列甚至更高，同时提供本地部署方案，让你在既有基础设施里工作并自己掌握数据。想进一步了解 Grafana Enterprise Metrics，可以[向我们的团队索取演示或更多信息](https://grafana.com/contact/?pg=blog&plcmt=body-txt)。
 
-如果没有 Grafana k6——这款由斯德哥尔摩初创公司 k6 打造的现代开源压测工具（[Grafana Labs 于 2021 年收购了它](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)）——我们不可能摸清 Grafana Mimir 与 Grafana Enterprise Metrics 的能力边界。想了解如何在你的组织内部署 Grafana k6 做压测，请[联系我们的 Grafana k6 团队](https://go2.grafana.com/k6-contact.html?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。
+如果没有 Grafana k6——这款由斯德哥尔摩初创公司 k6 打造的现代开源压测工具（[Grafana Labs 于 2021 年收购了它](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)）——我们不可能摸清 Grafana Mimir 与 Grafana Enterprise Metrics 的能力边界。想了解如何在你的组织内部署 Grafana k6 做压测，请[联系我们的 Grafana k6 团队](https://go2.grafana.com/k6-contact.html?pg=scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics&plcmt=in-text)。
 
 ## 总结
 

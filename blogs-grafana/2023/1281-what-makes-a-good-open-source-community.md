@@ -29,7 +29,7 @@
 
 要建设开源社区，首先必须理解人们为什么出现、为什么参与：通常，起点是他们有活要干、有问题要解决。
 
-人们来到 OSS 社区，首先是想学习与探索。这是什么软件？它做什么？我怎么用？在加入社区之前，人们会先知道有哪些可用资源，比如文档、支持论坛与 Slack。通常，这些都能靠「到处搜一搜」并点链接完成。学完基础之后，人们开始构建一些有用的东西——哪怕只是一个用来[监控自家鱼缸](/blog/2023/03/20/from-fish-tanks-to-data-banks-finding-grafana-on-a-farm/?pg=blog&plcmt=body-txt)的 Grafana 仪表盘。
+人们来到 OSS 社区，首先是想学习与探索。这是什么软件？它做什么？我怎么用？在加入社区之前，人们会先知道有哪些可用资源，比如文档、支持论坛与 Slack。通常，这些都能靠「到处搜一搜」并点链接完成。学完基础之后，人们开始构建一些有用的东西——哪怕只是一个用来[监控自家鱼缸](https://grafana.com/blog/2023/03/20/from-fish-tanks-to-data-banks-finding-grafana-on-a-farm/?pg=blog&plcmt=body-txt)的 Grafana 仪表盘。
 
 社区参与始于一个问题、提问或兴趣，但（此时）通常还没有任何关系。
 
@@ -37,11 +37,11 @@
 >
 > 这篇博客是我们关于 OSS 社区以及如何让它们繁荣的系列文章中的一篇。查看这些其他文章了解更多：
 >
-> [公开学习（Learning in public）：如何加速自己的学习，同时让 OSS 社区受益](/blog/2023/09/22/learning-in-public-how-to-speed-up-your-learning-and-benefit-the-oss-community-too/?pg=blog&plcmt=body-txt)
+> [公开学习（Learning in public）：如何加速自己的学习，同时让 OSS 社区受益](https://grafana.com/blog/2023/09/22/learning-in-public-how-to-speed-up-your-learning-and-benefit-the-oss-community-too/?pg=blog&plcmt=body-txt)
 >
-> [为什么「好的回复能力（good reply game）」在开源社区里很重要](/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)
+> [为什么「好的回复能力（good reply game）」在开源社区里很重要](https://grafana.com/blog/2023/09/08/why-good-reply-game-matters-in-open-source-communities/?pg=blog&plcmt=body-txt)
 >
-> [深入观察 Grafana 开源社区及其下一步](/blog/2023/10/13/an-inside-look-at-the-grafana-open-source-community-and-whats-next/?pg=what-makes-a-good-open-source-community&plcmt=in-text)
+> [深入观察 Grafana 开源社区及其下一步](https://grafana.com/blog/2023/10/13/an-inside-look-at-the-grafana-open-source-community-and-whats-next/?pg=what-makes-a-good-open-source-community&plcmt=in-text)
 
 ## OSS 社区参与的阶段
 
@@ -49,7 +49,7 @@
 
 1. **被动参与者（Passive participants）：** 在第一阶段，成员只是消费现有材料或资源，或偶尔提问。如果他们感到被欢迎、并找到了需要的帮助，他们更可能进入下一阶段。待得足够久的被动参与者可能会认得论坛上的某些名字，或者对更广泛社区里「谁是谁」有个大致感觉。
 2. **间歇贡献者（Intermittent contributors）：** 在第二阶段，人们可能做出第一次回馈 OSS 社区的贡献。此时他们不只提问，还可能回答别人的问题。他们可能分享自己在做的一个开源仓库、发现 bug 并在 GitHub 上报、提交 PR，甚至在 meetup 或活动上演讲。他们可能已经接触过一个或多个人，关系也许开始形成。
-3. **重度贡献者（Heavy contributors）：** 在第三阶段，少数人养成了持续为社区做贡献的习惯。他们成为被动参与者在讨论串里认得的人。他们建立起关系与深厚专长，做出各种贡献。他们被[视为该技术及社区本身的 Champions](/blog/2023/08/17/introducing-the-grafana-champions-program-celebrating-our-open-source-community/?pg=blog&plcmt=body-txt)。
+3. **重度贡献者（Heavy contributors）：** 在第三阶段，少数人养成了持续为社区做贡献的习惯。他们成为被动参与者在讨论串里认得的人。他们建立起关系与深厚专长，做出各种贡献。他们被[视为该技术及社区本身的 Champions](https://grafana.com/blog/2023/08/17/introducing-the-grafana-champions-program-celebrating-our-open-source-community/?pg=blog&plcmt=body-txt)。
 
 ## 一条示例路径
 
@@ -85,7 +85,7 @@
 
 第二个实践是**让人们去编辑，而不是从零创建。** 我们通过承认「[一切皆混搭（everything is a remix）](https://www.everythingisaremix.info/)」来释放社区创造力，并在开源文化里践行这一点：fork 仓库、改文档、写自己的博客，或者编辑已有的东西。永远没有「空白页问题」！
 
-**奖励正向互动。** 这条很简单：好的社区[把时间与注意力集中在它想看到更多的东西上](https://twitter.com/visakanv/status/1324978566455468035?s=20)。如果某人做了特别好或正面的事，去认可并庆祝它。这会鼓励人们继续走这条路，并促进有益的贡献。这正是我们最近启动的 [Grafana Champions 计划](/community/champions/?pg=blog&plcmt=body-txt)背后的驱动力。
+**奖励正向互动。** 这条很简单：好的社区[把时间与注意力集中在它想看到更多的东西上](https://twitter.com/visakanv/status/1324978566455468035?s=20)。如果某人做了特别好或正面的事，去认可并庆祝它。这会鼓励人们继续走这条路，并促进有益的贡献。这正是我们最近启动的 [Grafana Champions 计划](https://grafana.com/community/champions/?pg=blog&plcmt=body-txt)背后的驱动力。
 
 **保持开放与透明。** 社区建立在信任之上，而没有透明就没有信任。在公开场合讨论、任何人都能看到与参与，有助于建立信任。据说[握手](https://en.wikipedia.org/wiki/Handshake)可能起源于史前，作为「和平意图的展示，因为它表明手中没有武器」。在 Zoom 或 GitHub 上握手很难，但人终究是人。这篇博文本身就是为了提供透明度：关于 Grafana 社区、我们如何看待它的运作，以及我们在努力做什么来让它更好。
 

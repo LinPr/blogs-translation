@@ -21,7 +21,7 @@
 
 ---
 
-***编者注：**这是[「深入解读 Kubernetes 1.2 新特性」系列](/blog/2016/03/five-days-of-kubernetes-12)的第七篇。*
+***编者注：**这是[「深入解读 Kubernetes 1.2 新特性」系列](https://kubernetes.io/blog/2016/03/five-days-of-kubernetes-12)的第七篇。*
 
 写应用时把**应用代码**和**配置**分开是一项[良好实践](http://12factor.net/config)。我们希望让应用作者在 Kubernetes 里也能轻松套用这个模式。虽然 Secrets API 已经能把凭证、密钥这类信息从应用中分离出来，但过去并不存在任何对象来承载普通的、非机密的配置。在 [Kubernetes 1.2](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md/#v120) 中，我们新增了一个 API 资源 `ConfigMap`，专门处理这类配置数据。
 
@@ -131,11 +131,11 @@ spec:
       restartPolicy: Never
 ```
 
-在上面的例子中，这个 Deployment 通过两种不同机制使用了 ConfigMap 的 key：ConfigMap 里 property-like 的 key 被当作环境变量注入 Deployment 模板中唯一那个容器，file-like 的 key 则填充了一个 Volume。更详细的说明见 [ConfigMap 文档](/docs/user-guide/configmap/)。
+在上面的例子中，这个 Deployment 通过两种不同机制使用了 ConfigMap 的 key：ConfigMap 里 property-like 的 key 被当作环境变量注入 Deployment 模板中唯一那个容器，file-like 的 key 则填充了一个 Volume。更详细的说明见 [ConfigMap 文档](https://kubernetes.io/docs/user-guide/configmap/)。
 
 下图是同一份 ConfigMap 被三条路径同时消费的关系，注意「property-like key 走 env、file-like key 走 volume」这条对应关系是本例的核心：
 
-{{< figure src="/images/posts/kubernetes/071-configuration-management-with-containers/01-consume.svg" caption="ConfigMap 本身只是一组 key-value，consumer 侧的三种注入方式决定了这些 key 最终以环境变量还是文件的形式出现在容器里；最右一列的命令行参数通常只是引用前面注入的变量。" >}}
+![ConfigMap 本身只是一组 key-value，consumer 侧的三种注入方式决定了这些 key 最终以环境变量还是文件的形式出现在容器里；最右一列的命令行参数通常只是引用前面注入的变量。](/images/posts/kubernetes/071-configuration-management-with-containers/01-consume.svg)
 
 我们希望这些基础原语用起来足够顺手，也期待看到大家用 ConfigMap 做出什么。感谢为这个特性提供反馈的社区成员，特别感谢 Tamer Tas 在 ConfigMap 提案与实现上做出的出色贡献。
 

@@ -49,8 +49,7 @@ REQUIREMENTS_ONLY=true ./demo/setup.sh
 - **负载隔离**：node selector、toleration 与 required 级别的跨区 pod 反亲和，把 PostgreSQL 约束在跨故障域的专用节点上，遵循 CNPG 的[调度指引](https://cloudnative-pg.io/docs/current/scheduling)。
 - **认证**：通过 `DatabaseRole` CRD 的 [clientCertificate](https://cloudnative-pg.io/docs/current/declarative_role_management) 块实现无密码 mTLS，schema owner 与应用角色都适用，并由显式 `pg_hba` 规则强制。
 
-{{< figure src="/images/posts/cncf/1607-running-openbao-on-kubernetes-with-a-cloudnativepg-postgresql-backend/01-connection-topology.svg"
-    caption="连接拓扑：OpenBao 副本通过 CNPG 的读写 Service 落到 Primary，唯一凭据是 role-openbao-rw 的客户端证书；两个 Standby 以 quorum 方式参与同步复制。" >}}
+![连接拓扑：OpenBao 副本通过 CNPG 的读写 Service 落到 Primary，唯一凭据是 role-openbao-rw 的客户端证书；两个 Standby 以 quorum 方式参与同步复制。](/images/posts/cncf/1607-running-openbao-on-kubernetes-with-a-cloudnativepg-postgresql-backend/01-connection-topology.svg)
 
 ## Step 1：部署 CNPG 集群、角色和数据库
 

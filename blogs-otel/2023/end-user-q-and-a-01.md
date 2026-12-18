@@ -70,7 +70,7 @@ GraphQL 中有两种构建网关的系统。一种是使用 [Apollo Federation](
 
 ### 你们如何生成 traces？
 
-为了对代码插桩，他们配置 [Node.js SDK](/docs/languages/js/getting-started/nodejs/) 并使用若干 [Node.js 自动插桩插件](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/17f4334056e1a97463e5dbf5f45f2e1195d47d7e/plugins/node?from_branch=main)。虽然团队目前仅使用[自动插桩](/docs/specs/otel/glossary/#automatic-instrumentation)来生成 traces 和 [span](/docs/concepts/observability-primer/#spans)，但他们偶尔也会向 span 添加更多数据（如 [attribute](/docs/concepts/signals/traces/#attributes)）。他们通过获取 [context](/docs/concepts/signals/traces/#context-propagation) 找到 span，并向其注入自定义 attribute。
+为了对代码插桩，他们配置 [Node.js SDK](https://opentelemetry.io/docs/languages/js/getting-started/nodejs/) 并使用若干 [Node.js 自动插桩插件](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/17f4334056e1a97463e5dbf5f45f2e1195d47d7e/plugins/node?from_branch=main)。虽然团队目前仅使用[自动插桩](https://opentelemetry.io/docs/specs/otel/glossary/#automatic-instrumentation)来生成 traces 和 [span](https://opentelemetry.io/docs/concepts/observability-primer/#spans)，但他们偶尔也会向 span 添加更多数据（如 [attribute](https://opentelemetry.io/docs/concepts/signals/traces/#attributes)）。他们通过获取 [context](https://opentelemetry.io/docs/concepts/signals/traces/#context-propagation) 找到 span，并向其注入自定义 attribute。
 
 目前团队没有创建自定义 span 的计划，事实上 J 正在劝阻团队创建自己的自定义 span。因为他们做了大量异步编程，开发者很难理解 context 在异步进程之间的行为。
 
@@ -78,15 +78,15 @@ traces 通过厂商 agent 发送到他们的可观测性后端，该 agent 安�
 
 ### 除了 traces，你们还用其他信号吗？
 
-团队实现了一个自定义的 Node.js 插件，用于获取关于 GraphQL 的某些 [metrics](/docs/concepts/signals/metrics/) 数据，例如已弃用字段的使用情况和整体查询使用情况，这些是他们无法从 traces 中获取的。这些 metrics 通过 [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector#-opentelemetry-collector) 的 [OTLP metrics receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/b3125cea266d6453df1bd48a17686f752f7d07d9/receiver/otlpreceiver/README.md?from_branch=main) 发送到可观测性后端。
+团队实现了一个自定义的 Node.js 插件，用于获取关于 GraphQL 的某些 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 数据，例如已弃用字段的使用情况和整体查询使用情况，这些是他们无法从 traces 中获取的。这些 metrics 通过 [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector#-opentelemetry-collector) 的 [OTLP metrics receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/b3125cea266d6453df1bd48a17686f752f7d07d9/receiver/otlpreceiver/README.md?from_branch=main) 发送到可观测性后端。
 
 长期目标是把这个插件贡献回 OpenTelemetry 社区。不过目前该插件与他们自己的系统耦合，需要针对更通用的用例做修改。此外，该插件需要经过组织内部开源软件组的审核才能对外共享。
 
 ### 你们做日志吗？
 
-团队使用 [Amazon Elasticache](https://en.wikipedia.org/wiki/Amazon_ElastiCache) 和 [ELK stack](https://www.techtarget.com/searchitoperations/definition/Elastic-Stack) 做日志。他们目前正在进行一项概念验证（POC），把 .NET 日志迁移到可观测性后端。最终目标是将 [metrics](/docs/concepts/signals/metrics/)、[logs](/docs/concepts/signals/logs/) 和 [traces](/docs/concepts/signals/traces/) 统一到一个平台。
+团队使用 [Amazon Elasticache](https://en.wikipedia.org/wiki/Amazon_ElastiCache) 和 [ELK stack](https://www.techtarget.com/searchitoperations/definition/Elastic-Stack) 做日志。他们目前正在进行一项概念验证（POC），把 .NET 日志迁移到可观测性后端。最终目标是将 [metrics](https://opentelemetry.io/docs/concepts/signals/metrics/)、[logs](https://opentelemetry.io/docs/concepts/signals/logs/) 和 [traces](https://opentelemetry.io/docs/concepts/signals/traces/) 统一到一个平台。
 
-他们目前已经能够使用 [Node.js Bunyan](https://nodejs.org/en/blog/module/service-logging-in-json-with-bunyan/) 在 ELK 中自动把 traces 链接到日志。他们希望借助 [OpenTelemetry 的 Exemplar](/docs/specs/otel/metrics/data-model/#exemplars) 把 traces 和 metrics 关联起来。
+他们目前已经能够使用 [Node.js Bunyan](https://nodejs.org/en/blog/module/service-logging-in-json-with-bunyan/) 在 ELK 中自动把 traces 链接到日志。他们希望借助 [OpenTelemetry 的 Exemplar](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#exemplars) 把 traces 和 metrics 关联起来。
 
 ### 组织如何把遥测数据发送到各种可观测性后端？
 
@@ -166,10 +166,10 @@ OpenTelemetry 的核心在于社区，没有贡献者、维护者和用户，我
 
 如果你有关于在组织内使用 OpenTelemetry 的故事想分享，我们很乐意倾听！分享途径：
 
-- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- [加入我们的 OTel in Practice 环节](/community/end-user/otel-in-practice/)
-- [报名参加我们每月的访谈/反馈活动](/community/end-user/interviews-feedback/)
+- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- [加入我们的 OTel in Practice 环节](https://opentelemetry.io/community/end-user/otel-in-practice/)
+- [报名参加我们每月的访谈/反馈活动](https://opentelemetry.io/community/end-user/interviews-feedback/)
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 
 请务必在 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [Twitter](https://twitter.com/opentelemetry) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

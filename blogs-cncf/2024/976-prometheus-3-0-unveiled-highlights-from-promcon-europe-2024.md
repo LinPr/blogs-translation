@@ -50,8 +50,7 @@ Prometheus 一直以稳健的指标采集著称，而在[支持原生 OpenTeleme
 
 下图给出 3.0 时代指标从应用到底层存储的路径：
 
-{{< figure src="/images/posts/cncf/976-prometheus-3-0-unveiled-highlights-from-promcon-europe-2024/01-remote-write.svg"
-    caption="Prometheus 3.0 的指标链路：应用侧既可被 scrape 也可通过 OTLP 推送，本地只做短期存储，长期存储由 Remote Write 2.0 推给 Thanos / Mimir 这类远端系统。" >}}
+![Prometheus 3.0 的指标链路：应用侧既可被 scrape 也可通过 OTLP 推送，本地只做短期存储，长期存储由 Remote Write 2.0 推给 Thanos / Mimir 这类远端系统。](/images/posts/cncf/976-prometheus-3-0-unveiled-highlights-from-promcon-europe-2024/01-remote-write.svg)
 
 ## Prometheus UI 换新颜
 

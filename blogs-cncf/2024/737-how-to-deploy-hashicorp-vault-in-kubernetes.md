@@ -69,8 +69,7 @@ External Secrets Operator 是一个 Kubernetes operator，用于集成 AWS Secre
 
 下图是这条通路上四个环节的依赖关系：
 
-{{< figure src="/images/posts/cncf/737-how-to-deploy-hashicorp-vault-in-kubernetes/01-secret-flow.svg"
-    caption="Vault → Kubernetes 的密钥通路：token Secret 支撑 SecretStore 完成认证，ExternalSecret 声明要取哪条密钥，最终注入 Pod 的环境变量或挂载文件。" >}}
+![Vault → Kubernetes 的密钥通路：token Secret 支撑 SecretStore 完成认证，ExternalSecret 声明要取哪条密钥，最终注入 Pod 的环境变量或挂载文件。](/images/posts/cncf/737-how-to-deploy-hashicorp-vault-in-kubernetes/01-secret-flow.svg)
 
 ### 安装 External Secret Operator
 

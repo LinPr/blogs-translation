@@ -37,8 +37,7 @@ Agentic AI 系统被设计为自主运行：感知环境、做出决策、执行
 
 下图说明了以下各层如何协同工作：
 
-{{< figure src="/images/posts/cncf/1275-combining-genai-agentic-ai-to-build-scalable-autonomous-systems/01-agentic-layers.svg"
-    caption="Agentic AI 的分层结构：感知层采集、认知层决策、执行层动作，学习机制再把结果反馈回各层。" >}}
+![Agentic AI 的分层结构：感知层采集、认知层决策、执行层动作，学习机制再把结果反馈回各层。](/images/posts/cncf/1275-combining-genai-agentic-ai-to-build-scalable-autonomous-systems/01-agentic-layers.svg)
 
 - **感知层（Perception layer）**：这一层负责从各类来源采集数据，例如传感器、摄像头、麦克风以及数字输入，用来理解环境的当前状态。对企业而言，这意味着实时监控运营、客户交互与市场趋势，从而支持前瞻性决策和对变化条件的快速响应。
 - **认知层（Cognition layer）**：数据采集完成后，认知层处理这些信息，解释上下文、识别模式，并确定最佳行动方案。这种分析把复杂的决策过程自动化，减少对人工介入的依赖，也就降低了人为失误的风险。

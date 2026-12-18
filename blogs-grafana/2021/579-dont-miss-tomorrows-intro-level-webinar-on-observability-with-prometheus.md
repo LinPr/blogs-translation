@@ -20,15 +20,15 @@
 
 ---
 
-对可观测性感兴趣，但被一堆流行词绕晕了？明天来参加一场入门级网络研讨会，主题是可观测性、Prometheus 以及更多，主讲人是 Grafana Labs 社区总监、[Prometheus](/oss/prometheus/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text) maintainer [Richard ‘RichiH’ Hartmann](/author/richih/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)。[报名参加直播](/go/webinar/intro-to-observability-with-prometheus/?pg=blog&plcmt=in-text)，时间是 1 月 21 日 12:30 ET / 17:30 UTC。
+对可观测性感兴趣，但被一堆流行词绕晕了？明天来参加一场入门级网络研讨会，主题是可观测性、Prometheus 以及更多，主讲人是 Grafana Labs 社区总监、[Prometheus](https://grafana.com/oss/prometheus/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text) maintainer [Richard ‘RichiH’ Hartmann](https://grafana.com/author/richih/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)。[报名参加直播](https://grafana.com/go/webinar/intro-to-observability-with-prometheus/?pg=blog&plcmt=in-text)，时间是 1 月 21 日 12:30 ET / 17:30 UTC。
 
 在这场研讨会上，Richi 会给出针对现代云负载的有效可观测性概览，其中包括对 Prometheus 的深入介绍——这个聚焦指标与告警的领先开源项目，已经改变了全世界做监控和可观测性的方式。研讨会还会讲到可观测性的三大支柱（metrics、logs、traces）、它们之间如何串联，以及那些「保证能一起好好工作」的工具组合。
 
 > 💡 **译注**：注意这里把「三大支柱」和「保证能一起工作的工具」并列宣讲。2021 年初正是这个说法被最广泛使用的时期，它的实际作用是给选型划边界：metrics 用 Prometheus、logs 用 Loki、traces 用 Tempo，三者靠统一的 label 与 exemplar 打通。后来业界对「三大支柱」这个隐喻有颇多批评（它暗示三种信号彼此独立），但在当时它确实解决了新手最常问的那句「我到底该先装哪一个」。
 
-如果赶不上直播，会有录像。现在就[注册](/go/webinar/intro-to-observability-with-prometheus/?pg=blog&plcmt=in-text)，以便收到按需观看的链接。
+如果赶不上直播，会有录像。现在就[注册](https://grafana.com/go/webinar/intro-to-observability-with-prometheus/?pg=blog&plcmt=in-text)，以便收到按需观看的链接。
 
-想[快速上手可观测性](/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)？我们[刚发布了新的 Grafana Cloud 免费与付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)，适配各种使用场景——[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+想[快速上手可观测性](https://grafana.com/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)？我们[刚发布了新的 Grafana Cloud 免费与付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=dont-miss-tomorrows-intro-level-webinar-on-observability-with-prometheus&plcmt=in-text)，适配各种使用场景——[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 > 💡 **译注**：这场分享和文末推荐的两篇博客其实是同一套动作——Integrations 解决「装上就有数据」，新的免费方案解决「装得起」，入门课解决「知道该装什么」。三者一起，才把可观测性从「先自建一套 Prometheus」变成一条新手走得通的产品化路径；这也解释了为什么 Grafana 在这个时间点上密集发布这三件事。
 

@@ -23,7 +23,7 @@ Grafana 很擅长在自家的后端（Grafana Loki、Grafana Mimir、Grafana Tem
 
 毕竟，我们对"big tent"理念不是嘴上说说——无论你有什么类型的数据、把它存在哪里，我们都想满足用户的多样需求。
 
-帮助我们做到这一点的方式之一就是[关联（correlations）](/docs/grafana/latest/administration/correlations/?pg=blog&plcmt=body-txt)：这是 Grafana 中的一个功能，让你一键从图表跳到日志或 trace。时间范围与 label 值会自动带过去——不用复制粘贴，也不用新增 agent。
+帮助我们做到这一点的方式之一就是[关联（correlations）](https://grafana.com/docs/grafana/latest/administration/correlations/?pg=blog&plcmt=body-txt)：这是 Grafana 中的一个功能，让你一键从图表跳到日志或 trace。时间范围与 label 值会自动带过去——不用复制粘贴，也不用新增 agent。
 
 在这篇博客里，我会演示在 Grafana 中把关联用于第三方数据有多简单。虽然示例里我用的是 VictoriaMetrics，但同样的原理也适用于你喜欢的任何数据源。
 
@@ -54,11 +54,11 @@ Grafana 很擅长在自家的后端（Grafana Loki、Grafana Mimir、Grafana Tem
 
 跟着做，你需要：
 
-- **一个 Grafana Cloud stack：** 它让你能用上 Grafana 和 Grafana Cloud Logs（由 Loki 驱动）。如果你还没有账号，[永久免费额度](/get/?pg=blog&plcmt=body-txt)是个不错的起点。
+- **一个 Grafana Cloud stack：** 它让你能用上 Grafana 和 Grafana Cloud Logs（由 Loki 驱动）。如果你还没有账号，[永久免费额度](https://grafana.com/get/?pg=blog&plcmt=body-txt)是个不错的起点。
 - **一个存放指标的地方**：如前所述，本文我用 VictoriaMetrics。我把它部署在 k3d 集群里。
 - **一个小 demo 应用**：我们需要一个暴露 Prometheus 指标、并写日志的应用。
 
-> **关于连通性的说明：** 由于我的 Grafana Cloud UI 在公网上，而 VictoriaMetrics 在我本地集群里，我需要安全地暴露 VictoriaMetrics。这个例子里我用了一个名为 Private Data Source Connect 的独立 agent，它为这个目的建立 SSH 隧道。更多信息请查阅[对应文档](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)。
+> **关于连通性的说明：** 由于我的 Grafana Cloud UI 在公网上，而 VictoriaMetrics 在我本地集群里，我需要安全地暴露 VictoriaMetrics。这个例子里我用了一个名为 Private Data Source Connect 的独立 agent，它为这个目的建立 SSH 隧道。更多信息请查阅[对应文档](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)。
 
 ## 我用到的工具
 

@@ -58,8 +58,7 @@ Kubernetes 1.18 对 Ingress API 有三项重要新增：
 
 下图示意了从 Ingress 资源到数据面配置的落地路径：
 
-{{< figure src="/images/posts/kubernetes/340-supporting-the-evolving-ingress-specification-in-kubernetes-1.18/01-ingress-flow.svg"
-    caption="Ingress 通过 ingressClassName 归属到某个 IngressClass，后者用 spec.controller 指定实现；Ambassador 据此 watch 这些资源并翻译成 Envoy 配置。" >}}
+![Ingress 通过 ingressClassName 归属到某个 IngressClass，后者用 spec.controller 指定实现；Ambassador 据此 watch 这些资源并翻译成 Envoy 配置。](/images/posts/kubernetes/340-supporting-the-evolving-ingress-specification-in-kubernetes-1.18/01-ingress-flow.svg)
 
 ### 采纳一份新规范
 

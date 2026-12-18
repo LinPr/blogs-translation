@@ -30,7 +30,7 @@ CPU 和内存是「同质可数」的资源，所以调度器自己能算得清�
 
 第三方 resource driver 负责解释这些参数，并在请求进来时跟踪与分配资源。
 
-动态资源分配是一个 *alpha 特性*，只有在启用 `DynamicResourceAllocation` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)与 `resource.k8s.io/v1alpha1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")之后才会生效。细节见 `--feature-gates` 与 `--runtime-config` 这两个 [kube-apiserver 参数](/docs/reference/command-line-tools-reference/kube-apiserver/)。kube-scheduler、kube-controller-manager 与 kubelet 组件同样需要开启该特性门控。
+动态资源分配是一个 *alpha 特性*，只有在启用 `DynamicResourceAllocation` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)与 `resource.k8s.io/v1alpha1` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")之后才会生效。细节见 `--feature-gates` 与 `--runtime-config` 这两个 [kube-apiserver 参数](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/)。kube-scheduler、kube-controller-manager 与 kubelet 组件同样需要开启该特性门控。
 
 kube-scheduler 的默认配置当且仅当特性门控打开时才启用 `DynamicResources` 插件。自定义配置则可能需要自行修改才能把它包含进去。
 
@@ -114,7 +114,7 @@ spec:
 
 ## 调度
 
-与原生资源（CPU、内存）以及[扩展资源](/docs/concepts/configuration/manage-resources-containers/#extended-resources)（由 device plugin 管理、由 kubelet 上报）不同，调度器并不了解集群中有哪些动态资源可用，也不知道它们能怎样切分以满足某个 ResourceClaim 的要求。这由 resource driver 负责。驱动为某个 Claim 预留好资源后，就把该 Claim 标记为 *allocated*，这同时也告诉调度器：被申请的资源实际在集群的哪个位置可用。
+与原生资源（CPU、内存）以及[扩展资源](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources)（由 device plugin 管理、由 kubelet 上报）不同，调度器并不了解集群中有哪些动态资源可用，也不知道它们能怎样切分以满足某个 ResourceClaim 的要求。这由 resource driver 负责。驱动为某个 Claim 预留好资源后，就把该 Claim 标记为 *allocated*，这同时也告诉调度器：被申请的资源实际在集群的哪个位置可用。
 
 ResourceClaim 可以在创建时立即获得资源分配（*立即分配*），而不考虑哪些 Pod 会使用该资源。默认行为（*wait for first consumer*）则把分配推迟到某个依赖该 ResourceClaim 的 Pod 进入可调度状态时。这种提供两种分配方式的设计，与 Kubernetes 用 PersistentVolume 和 PersistentVolumeClaim 处理存储供给的方式相似。
 
@@ -126,15 +126,13 @@ ResourceClaim 可以在创建时立即获得资源分配（*立即分配*），�
 
 下图展示 wait for first consumer 模式下调度器与驱动之间的协商过程：
 
-{{< figure src="/images/posts/kubernetes/476-dynamic-resource-allocation/01-scheduling-loop.svg"
-    caption="调度器只负责挑节点：它通过 PodScheduling 把候选节点交给驱动，驱动排除资源不足的节点并回写可调度集合；选定节点后驱动分配并预留资源，若期间该节点被抢占则回收资源、换节点重试。" >}}
+![调度器只负责挑节点：它通过 PodScheduling 把候选节点交给驱动，驱动排除资源不足的节点并回写可调度集合；选定节点后驱动分配并预留资源，若期间该节点被抢占则回收资源、换节点重试。](/images/posts/kubernetes/476-dynamic-resource-allocation/01-scheduling-loop.svg)
 
 一个关键特性是：除非 Pod 的全部资源都已分配并预留，否则 Pod 不会被调度到某个节点。这避免了「Pod 被调度到某个节点却无法在那里运行」的情形——这种情形的坏处在于，这样的 Pending Pod 还会一直占着为它预留的 RAM、CPU 等其他资源。
 
 四个 API 类型之间的关系如下图：
 
-{{< figure src="/images/posts/kubernetes/476-dynamic-resource-allocation/02-api-objects.svg"
-    caption="ResourceClass 由管理员安装驱动时创建，声明谁来管这类资源；ResourceClaim 描述要什么，可由用户手工创建，也可由 ResourceClaimTemplate 逐 Pod 生成；Pod 通过 spec.resourceClaims 引用，容器再用 resources.claims 声明自己能访问哪几条；PodScheduling 是调度期协商用的临时对象。" >}}
+![ResourceClass 由管理员安装驱动时创建，声明谁来管这类资源；ResourceClaim 描述要什么，可由用户手工创建，也可由 ResourceClaimTemplate 逐 Pod 生成；Pod 通过 spec.resourceClaims 引用，容器再用 resources.claims 声明自己能访问哪几条；PodScheduling 是调度期协商用的临时对象。](/images/posts/kubernetes/476-dynamic-resource-allocation/02-api-objects.svg)
 
 > 💡 **译注**：为什么调度器不能像处理 GPU 那样自己把动态资源算清楚？因为「扩展资源」只是一个整数（`nvidia.com/gpu: 2`），节点上还剩几张卡，kubelet 上报即可，调度器做减法就够了。但 DRA 面对的情况是：资源必须成组分配（同一块 GPU 上的两个 MIG 切片）、有拓扑约束（NVLink 互联、NUMA 邻近）、分配前需要初始化（刷 FPGA、挂载网络存储），甚至资源根本不在节点上（网络附接设备）。这些知识只存在于厂商代码里，所以 Kubernetes 把「分配决策」整个外包给 driver，自己只保留两件事：调度顺序的把控，以及「没分配完不许调度」的原子性保证。
 
@@ -232,7 +230,7 @@ user_a='b'
 ## 下一步
 
 - 阅读 [Dynamic Resource Allocation](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/3063-dynamic-resource-allocation/README.md) 这份 KEP，了解更多设计细节。
-- 阅读 Kubernetes 官方文档里的[动态资源分配](/docs/concepts/resource-management/dynamic-resource-allocation/)。
+- 阅读 Kubernetes 官方文档里的[动态资源分配](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)。
 - 你可以参与 [SIG Node](https://github.com/kubernetes/community/blob/master/sig-node/README.md) 和/或 [CNCF Container Orchestrated Device Working Group](https://github.com/cncf/tag-runtime/blob/master/wg/COD.md)。
 - 你可以在动态资源分配的项目看板 [project board](https://github.com/orgs/kubernetes/projects/95/views/1) 上查看或评论。
 - 为了让这个特性走向 beta，我们需要硬件厂商的反馈，因此这里发出一份行动号召：试用这个特性，思考它能如何帮助你用户遇到的问题，然后动手写 resource driver……

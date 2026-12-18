@@ -218,7 +218,7 @@ SELECT * FROM times;
 
 [chdb 扩展](https://pgxn.org/dist/chdb/)采用了它自己独特的架构：它把 [chDB 库](https://clickhouse.com/docs/chdb)嵌进一个独立的 helper 程序里。扩展本身和 [chdb_hook](https://pgxn.org/dist/chdb/doc/chdb_hook.html) 都不链接 chDB。相反，它们按需启动这个 helper 程序，并通过一条高效的内存内通道与它通信：文件描述符（`STDIN`、`STDOUT`、`STDERR`，外加一个用于传递配置信息）。
 
-{{< figure src="/images/posts/clickhouse/blog-0568-introducing-chdb-postgres/01-flow.svg" caption="chdb 扩展的进程边界：Postgres 后端只在执行命令时按需拉起 helper 程序，chDB 库和它的全部依赖都活在这个子进程里，结果以 ClickHouse Native 格式经 STDOUT 回传，命令结束即退出。" >}}
+![chdb 扩展的进程边界：Postgres 后端只在执行命令时按需拉起 helper 程序，chDB 库和它的全部依赖都活在这个子进程里，结果以 ClickHouse Native 格式经 STDOUT 回传，命令结束即退出。](/images/posts/clickhouse/blog-0568-introducing-chdb-postgres/01-flow.svg)
 
 这种设计让 [chDB 库](https://clickhouse.com/docs/chdb)占用的资源不超过执行单条命令所需的量。它同时把 PostgreSQL 集群本身与[内存耗尽](https://en.wikipedia.org/wiki/Out_of_memory)问题隔离开来——如果改用[后台 worker](https://www.postgresql.org/docs/current/bgworker.html) 共享内存，就会遭遇那类问题。
 

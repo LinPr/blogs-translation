@@ -51,7 +51,7 @@ Red Hat 的 [OpenShift](http://www.openshift.org/) 帮助组织加速应用交�
 
 这几家平台的落地方式其实是同一个分层：Kubernetes 只占中间那层编排与调度，镜像构建、路由、日志监控、多集群管理这些 PaaS 该有的能力仍然由平台自己往上叠。
 
-{{< figure src="/images/posts/kubernetes/039-kubernetes-as-foundation-for-cloud-native-paas/01-layers.svg" caption="Kubernetes 在 PaaS 中的位置：它是运行时与编排底座，不是产品本身；各家平台在其上补齐用户管理、Portal、多集群管理等差异化能力。" >}}
+![Kubernetes 在 PaaS 中的位置：它是运行时与编排底座，不是产品本身；各家平台在其上补齐用户管理、Portal、多集群管理等差异化能力。](/images/posts/kubernetes/039-kubernetes-as-foundation-for-cloud-native-paas/01-layers.svg)
 
 ## 总结
 

@@ -114,7 +114,7 @@ Kubernetes API server 专门针对挂起状态的 Job，放宽了 Pod 模板资�
 
 下图是一个 Job 在生命周期中哪些时刻允许改资源：
 
-{{< figure src="/images/posts/kubernetes/722-kubernetes-v1-36-mutable-pod-resources-for-suspended-jobs/01-suspend-window.svg" caption="只有 suspend 且 status.active 为 0 时才接受资源变更；改动只对新创建的 Pod 生效，运行中的 Pod 不会被就地改资源。" >}}
+![只有 suspend 且 status.active 为 0 时才接受资源变更；改动只对新创建的 Pod 生效，运行中的 Pod 不会被就地改资源。](/images/posts/kubernetes/722-kubernetes-v1-36-mutable-pod-resources-for-suspended-jobs/01-suspend-window.svg)
 
 关键点在于「挂起」这个窗口：此时没有任何活跃 Pod 引用该模板，改动不会让正在运行的 Pod 与其声明产生不一致。
 
@@ -126,7 +126,7 @@ Kubernetes API server 专门针对挂起状态的 Job，放宽了 Pod 模板资�
 
 ## 试一试
 
-如果你的集群运行 Kubernetes v1.36 或更高版本，该特性默认可用。对 v1.35 集群，需要在 `kube-apiserver` 上启用 `MutablePodResourcesForSuspendedJobs` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+如果你的集群运行 Kubernetes v1.36 或更高版本，该特性默认可用。对 v1.35 集群，需要在 `kube-apiserver` 上启用 `MutablePodResourcesForSuspendedJobs` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 你可以创建一个挂起的 Job、用 `kubectl edit` 或控制器更新其容器资源，然后恢复该 Job 来测试它：
 

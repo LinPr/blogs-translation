@@ -83,7 +83,7 @@
 
 > 💡 **译注**：为什么 Cloud 版不自己维护内存哈希表，而要绕一层 `MergeTree`？关键在于「可恢复」和「可合并」这两件事都需要持久层的语义。`Join` 表的内存结构一旦节点重启就得重建，重建的依据只能是磁盘上的文件；开源版的文件是每次 INSERT 追加一个、永不合并，重建时间随写入次数线性增长。而 `ReplacingMergeTree` 天生具备两件开源版缺的能力：后台 merge 会把同一 key 的多个版本压成一个，启动时只需回放合并后的少量 part；`FINAL` 则保证无论 merge 是否完成，查询语义都是「只看最新版本」。换句话说，Cloud 版把「内存哈希表 + 增量文件」换成了「内存哈希表 + 会自我收敛的 LSM 结构」，代价是插入路径多了写 part 的开销，收益是更新可以无限次发生而不会退化。
 
-{{< figure src="/images/posts/clickhouse/blog-0599-join-table-engine/01-flow.svg" caption="开源版 Join 表把每次插入堆成独立的 .bin 文件、没有后台合并；ClickHouse Cloud 把它改写成 SharedJoin + MergeTree/ReplacingMergeTree，更新与去重交给后台 merge。" >}}
+![开源版 Join 表把每次插入堆成独立的 .bin 文件、没有后台合并；ClickHouse Cloud 把它改写成 SharedJoin + MergeTree/ReplacingMergeTree，更新与去重交给后台 merge。](/images/posts/clickhouse/blog-0599-join-table-engine/01-flow.svg)
 
 ## 示例：数据富化 {#example-data-enrichment}
 

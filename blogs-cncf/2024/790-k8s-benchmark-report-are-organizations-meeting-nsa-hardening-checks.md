@@ -32,8 +32,7 @@
 7. 审计日志，让管理员能监控活动，并对潜在恶意活动收到告警。
 8. 制定安全策略，要求周期性复查所有 Kubernetes 设置，并使用漏洞扫描。
 
-{{< figure src="/images/posts/cncf/790-k8s-benchmark-report-are-organizations-meeting-nsa-hardening-checks/01-hardening-layers.svg"
-    caption="八条建议落在不同层次上：任何一层缺失，缩小的是爆炸半径而不是消除风险；这也解释了为什么「逐项打勾」式的合规并不能带来真正的纵深。" >}}
+![八条建议落在不同层次上：任何一层缺失，缩小的是爆炸半径而不是消除风险；这也解释了为什么「逐项打勾」式的合规并不能带来真正的纵深。](/images/posts/cncf/790-k8s-benchmark-report-are-organizations-meeting-nsa-hardening-checks/01-hardening-layers.svg)
 
 ## 组织真的在用 NSA 加固检查吗？
 

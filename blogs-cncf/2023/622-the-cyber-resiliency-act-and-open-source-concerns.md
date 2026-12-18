@@ -41,8 +41,7 @@
 
 把这条责任链画出来会更清楚：CRA 目前的问题正是它没有在上游协作与下游产品之间划出边界。
 
-{{< figure src="/images/posts/cncf/622-the-cyber-resiliency-act-and-open-source-concerns/01-duty-boundary.svg"
-    caption="责任边界的错位：上游社区只掌握代码本身，制造商才掌握产品用途、部署环境与市场投放；CRA 若不区分这两段，义务就会落到最没有上下文的一方。" >}}
+![责任边界的错位：上游社区只掌握代码本身，制造商才掌握产品用途、部署环境与市场投放；CRA 若不区分这两段，义务就会落到最没有上下文的一方。](/images/posts/cncf/622-the-cyber-resiliency-act-and-open-source-concerns/01-duty-boundary.svg)
 
 ## 开源的顾虑
 

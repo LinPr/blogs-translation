@@ -22,7 +22,7 @@
 
 我们将从创建一个使用 Mongo 和 Gin 框架的简单待办（to-do）应用开始。然后，我们将 tracing 数据发送到 Jaeger Tracing 进行可视化。你可以在[这个 GitHub 仓库](https://github.com/aspecto-io/opentelemetry-examples/tree/d522230db13780dfd0352ccb7ac63cf021d62108/go?from_branch=master)中找到所有相关文件。
 
-![OpenTelemetry Go - The Mandalorian](OpenTelemetry-Go-The-Mandalorian-2048x1406.png)
+![OpenTelemetry Go - The Mandalorian](<https://opentelemetry.io/blog/2022/go-web-app-instrumentation/OpenTelemetry-Go-The-Mandalorian-2048x1406.png)
 
 ## Hello world：OpenTelemetry Go 示例
 
@@ -390,11 +390,11 @@ cur, findErr := collection.Find(c.Request.Context(), bson.D{})
 
 你现在可以看到 Jaeger UI 了。选择 todo-service 并点击 Find traces。你应该在右侧看到你的 trace：
 
-![Jaeger UI displays opentelemetry traces in go for our todo-service](jaeger-otel-todo.png)
+![Jaeger UI displays opentelemetry traces in go for our todo-service](<https://opentelemetry.io/blog/2022/go-web-app-instrumentation/jaeger-otel-todo.png)
 
 Jaeger UI 显示了待办服务的 OpenTelemetry Go trace。点击 trace，你可以深入查看更多细节，以便进一步自行调查：
 
-![Jaeger UI. To-do service drill down](jaeger-otel-todo-drill-down.png)
+![Jaeger UI. To-do service drill down](<https://opentelemetry.io/blog/2022/go-web-app-instrumentation/jaeger-otel-todo-drill-down.png)
 
 ## 总结
 

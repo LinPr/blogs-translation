@@ -71,15 +71,13 @@
 
 按「宿主集群 → 租户 namespace → vCluster Pod → 被同步的工作负载」这四层拆开看，这层套娃关系是这样的：
 
-{{< figure src="/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/01-vcluster-arch.svg"
-    caption="vCluster 在宿主集群里的位置：虚拟控制面与 syncer 都跑在 tenant-a 这一个 Pod 内，Pod/Service/ConfigMap/Secret 被同步成宿主 namespace 里的普通对象，CRD 与 CR 只留在虚拟侧。" >}}
+![vCluster 在宿主集群里的位置：虚拟控制面与 syncer 都跑在 tenant-a 这一个 Pod 内，Pod/Service/ConfigMap/Secret 被同步成宿主 namespace 里的普通对象，CRD 与 CR 只留在虚拟侧。](/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/01-vcluster-arch.svg)
 
 那么，能用虚拟集群做什么，它又如何帮助多租户？团队可以通过自助式 IDP 申请一个虚拟集群。IDP 在专属于该团队的宿主 namespace 里拉起这个虚拟集群，并把所需的连接信息（例如 kubeconfig）返回给申请团队。团队随后就可以用这个虚拟集群部署自己需要的 CRD，以及他们的应用。他们也可以在这个虚拟集群里创建任意多个 namespace。从宿主视角看，虚拟集群的全部工作负载仍然被限制在分配给它的宿主 namespace 内。这样一来，vCluster 既为团队解除了 namespace 级别的多租户限制，又从 IDP 视角维持了隔离。下面我们基于免费的 vCluster 核心版本拉起一个虚拟集群，看看它实际怎么跑。
 
 下图对比了原生隔离能力与 vCluster 的隔离边界：
 
-{{< figure src="/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/02-native-vs-vcluster.svg"
-    caption="左边是原生能力：所有租户共用一个 API server 与 etcd，隔离只到 namespace；右边多了一层虚拟 API server，租户因此可以自行安装 cluster-scoped 的 CRD，代价是多一个 Pod 与一份运维面。" >}}
+![左边是原生能力：所有租户共用一个 API server 与 etcd，隔离只到 namespace；右边多了一层虚拟 API server，租户因此可以自行安装 cluster-scoped 的 CRD，代价是多一个 Pod 与一份运维面。](/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/02-native-vs-vcluster.svg)
 
 > 💡 **译注**：为什么 syncer 只同步「低层资源」而不是全部？因为虚拟集群里的一切最终都要落成宿主上真实可运行的东西，而宿主只认得 Pod、Service 这类最终态对象；Deployment、StatefulSet、CRD 这些属于「上层声明」，它们的控制器在虚拟控制面里运行，由它负责把副本数展开成 Pod。这也解释了下文 Kyverno 的一个关键限制：宿主策略看到的是展开后的 Pod，永远不会看到 Deployment 对象本身，所以针对 Deployment 的校验规则在 vCluster 场景下等于不存在。
 
@@ -267,8 +265,7 @@ Falco 会跟踪可疑行为，例如在容器里启动 shell 或打开敏感文�
 
 下图把「虚拟集群看到的」与「宿主侧实际发生的」并排画出来，同步方向与回写边界一目了然：
 
-{{< figure src="/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/03-sync-directions.svg"
-    caption="同步方向：Pod 从虚拟集群单向落到宿主，Kyverno 在宿主侧补的 resources 不回写，只有 events 与部分 label/annotation 会回传；Enforce 模式下 Pod 因此停在 Pending。" >}}
+![同步方向：Pod 从虚拟集群单向落到宿主，Kyverno 在宿主侧补的 resources 不回写，只有 events 与部分 label/annotation 会回传；Enforce 模式下 Pod 因此停在 Pending。](/images/posts/cncf/1301-solving-kubernetes-multi-tenancy-challenges-with-vcluster/03-sync-directions.svg)
 
 > 💡 **译注**：为什么「回写受限」是设计选择而不是 bug？因为虚拟集群与宿主集群上的对象并不是同一份数据：虚拟侧是用户提交的原始 manifest，宿主侧是被策略、准入控制、调度器改过的最终态。如果全量回写，用户看到的对象就不再是他提交的东西，`kubectl diff`、GitOps 的 drift 检测、HPA 写回的 replicas 都会互相打架。vCluster 只回写「用户需要知道、但不会被控制器再改写」的字段（事件、标签、注解），这是双主写入场景下最省事的分界线。
 

@@ -21,22 +21,21 @@ Windows 在桌面市场的份额超过 70%，这让它成为 Grafana Cloud 里�
 
 ---
 
-众所周知，Windows 是世界上最流行的操作系统之一。它在桌面电脑市场占据主导地位，超过 70% 的机器运行着这个操作系统。既然如此，[Windows 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-windows?pg=blog&plcmt=body-txt)同样是 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 中使用最多、最受欢迎的集成之一，也就顺理成章了。
+众所周知，Windows 是世界上最流行的操作系统之一。它在桌面电脑市场占据主导地位，超过 70% 的机器运行着这个操作系统。既然如此，[Windows 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-windows?pg=blog&plcmt=body-txt)同样是 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 中使用最多、最受欢迎的集成之一，也就顺理成章了。
 
-我们很高兴地宣布，我们对 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 的 Windows 集成做了一些更新，现在所有 Grafana Cloud 用户都可以使用，包括[永久免费套餐](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)的用户。除了监控 Windows 指标之外，该集成现在还支持通过 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 中内置 [promtail](/docs/agent/latest/configuration/logs-config/?pg=blog&plcmt=body-txt) 模块的事件日志抓取能力来监控 Windows 日志。
+我们很高兴地宣布，我们对 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 的 Windows 集成做了一些更新，现在所有 Grafana Cloud 用户都可以使用，包括[永久免费套餐](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)的用户。除了监控 Windows 指标之外，该集成现在还支持通过 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 中内置 [promtail](https://grafana.com/docs/agent/latest/configuration/logs-config/?pg=blog&plcmt=body-txt) 模块的事件日志抓取能力来监控 Windows 日志。
 
 下面我们快速走一遍如何创建一个 Grafana Cloud 账号，好让你开始监控自己的 Windows 机器！
 
 数据从 Windows 机器到 dashboard 走的是这样一条链路：
 
-{{< figure src="/images/posts/grafana/1050-how-to-monitor-windows-logs-with-the-updated-windows-integration-for-grafana-cloud/01-flow.svg"
-    caption="Windows 集成链路：Grafana Agent 同时抓取指标与 Event Log，指标走 remote_write、日志走 Loki push（promtail），最终落到两块预置 dashboard。" >}}
+![Windows 集成链路：Grafana Agent 同时抓取指标与 Event Log，指标走 remote_write、日志走 Loki push（promtail），最终落到两块预置 dashboard。](/images/posts/grafana/1050-how-to-monitor-windows-logs-with-the-updated-windows-integration-for-grafana-cloud/01-flow.svg)
 
 ## 在 Grafana Cloud 中开始使用 Windows 集成
 
 在 Grafana Cloud 中配置 Windows 集成只需三步：
 
-1. 打开你的 Grafana Cloud 账号。（使用该集成需要 Grafana Cloud，如果你还没有用过，[现在注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+1. 打开你的 Grafana Cloud 账号。（使用该集成需要 Grafana Cloud，如果你还没有用过，[现在注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 2. 在你的 Grafana 实例中，点击 **Integrations and Connections**（找那个闪电图标），然后点击 Windows 卡片来安装该集成。
 3. 按步骤在你的 Windows 机器上安装并配置 Grafana Agent，开始把指标和日志发送到你的 Grafana Cloud 实例。
 
@@ -87,9 +86,9 @@ Windows 日志的 Grafana dashboard 包含关于已采集日志事件的有用�
 
 ## 进一步了解 Grafana Cloud 的 Windows 集成
 
-更多信息请查阅 [Windows 集成文档](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-windows?pg=blog&plcmt=body-txt)。如果你试用了这个集成，欢迎告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道找到团队。
+更多信息请查阅 [Windows 集成文档](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-windows?pg=blog&plcmt=body-txt)。如果你试用了这个集成，欢迎告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道找到团队。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

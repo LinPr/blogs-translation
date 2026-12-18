@@ -23,7 +23,7 @@
 
 ## **什么是 HTTP 检查？**
 
-Synthetic Monitoring 让你能从遍布全球的[公有探针和私有探针](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)主动监控应用与服务的性能。它支持配置多种检查类型，包括 [ping 检查](/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[浏览器检查](/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、脚本化检查、[DNS 检查](/blog/2025/09/23/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)，以及 HTTP 检查。
+Synthetic Monitoring 让你能从遍布全球的[公有探针和私有探针](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/public-probes/?pg=blog&plcmt=body-txt)主动监控应用与服务的性能。它支持配置多种检查类型，包括 [ping 检查](https://grafana.com/blog/2025/02/27/how-to-perform-a-ping-check-with-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、[浏览器检查](https://grafana.com/blog/2025/06/03/optimizing-the-end-user-experience-how-to-perform-a-browser-check-in-grafana-cloud-synthetic-monitoring/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)、脚本化检查、[DNS 检查](https://grafana.com/blog/2025/09/23/how-to-perform-real-time-dns-monitoring-in-grafana-cloud/?pg=how-to-perform-http-checks-in-grafana-cloud-synthetic-monitoring&plcmt=in-text)，以及 HTTP 检查。
 
 HTTP 检查是验证 HTTP endpoint 是否可用、是否正常响应的最简单方式之一。它背后的原理是向任意 HTTP 或 HTTPS endpoint 发送请求，以测量可用性、追踪响应延迟并捕获错误。这些检查也能配置成更高级的测试，比如站点是否使用了特定版本的 SSL、SSL 证书是否过期，或者 HTTP 是否自动重定向到 HTTPS。
 
@@ -64,7 +64,7 @@ HTTP 检查是验证 HTTP endpoint 是否可用、是否正常响应的最简单
 
 ### **1. 创建 Grafana Cloud 账号**
 
-如果你还没有账号，注册一个[免费的 Grafana Cloud 账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
+如果你还没有账号，注册一个[免费的 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
 
 ### **2. 进入 Synthetic Monitoring**
 

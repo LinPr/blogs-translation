@@ -24,7 +24,7 @@
 
 “总的来说，它意味着没有浪费的物料、没有浪费的时间、没有浪费的能源，”American Metal Processing 总裁 Grant Pinkos 说。“非计划停机被压到最低，甚至不存在。而把销售、运营、质量和财务的目标对齐的那些流程，也全都串在了一起。”
 
-在 [GrafanaCONline 演讲](/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text)中，Pinkos 介绍了全托管的 [Grafana Cloud](/products/cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text) 平台如何帮助这家 75 年历史的热处理企业实现这个目标：简化数据采集、识别数据模式，并在故障真正发生之前预测到它。
+在 [GrafanaCONline 演讲](https://grafana.com/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text)中，Pinkos 介绍了全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text) 平台如何帮助这家 75 年历史的热处理企业实现这个目标：简化数据采集、识别数据模式，并在故障真正发生之前预测到它。
 
 在 AMP 的旋转式热处理车间——全美最大的一个——客户的零件被送进炉子，在里面旋转 30 分钟到 9 个小时不等，之后被送进淬火槽。整个过程的条件、温度和气体气氛都必须被密切监视、严格控制。
 
@@ -32,7 +32,7 @@
 
 下图就是这条链路：
 
-{{< figure src="/images/posts/grafana/690-how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing/01-signal-chain.svg" caption="AMP 的信号链路：传感器先把温度、气氛等工艺参数写入 Influx 与 Microsoft SQL，Grafana Cloud 负责查询与渲染，同一份 dashboard 既上车间大屏，也推到员工手机。" >}}
+![AMP 的信号链路：传感器先把温度、气氛等工艺参数写入 Influx 与 Microsoft SQL，Grafana Cloud 负责查询与渲染，同一份 dashboard 既上车间大屏，也推到员工手机。](/images/posts/grafana/690-how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing/01-signal-chain.svg)
 
 工厂 24 小时运转。如果在无人值守的那 16 个小时里出了问题，这种级别的可观测性让员工能够实时做出反应。“我们只有 18 个人，”Pinkos 解释说。“这（套方案）对我们来说真的再合适不过。”
 
@@ -42,9 +42,9 @@
 
 最终，他补充道：“当我们考虑用 Grafana 的时候，我们问自己：‘如果问题能在发生当时就被可视化，而不是一个月之后，会怎样？如果趋势能被检测、记录、聚合，那么当某个指标在飙升或者跳水时，我们能自动看见它，会怎样？而当这真的发生时，把它当作一次改进的机会？’”
 
-*想进一步了解 Grafana Cloud 如何改变了 AMP 的工厂管理，请看完整的 [GrafanaCONline 演讲](/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=in-text)。所有 GrafanaCONline 2021 的场次现在都可以点播回看。*
+*想进一步了解 Grafana Cloud 如何改变了 AMP 的工厂管理，请看完整的 [GrafanaCONline 演讲](https://grafana.com/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=in-text)。所有 GrafanaCONline 2021 的场次现在都可以点播回看。*
 
-*[Grafana Cloud](/products/cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text) 是上手 dashboard、metrics、logs 和 traces 最省事的方式。你可以[在这里注册免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=how-grafana-cloud-drives-manufacturing-plant-efficiency-at-american-metal-processing&plcmt=in-text) 是上手 dashboard、metrics、logs 和 traces 最省事的方式。你可以[在这里注册免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
 
 > 💡 **译注**：这篇的关键词是「16 个小时没人」。热处理是典型的连续工艺：炉子一旦升温就不能随便停，零件在炉内旋转 30 分钟到 9 小时，温度曲线或气氛偏一点，整炉零件就报废——而报废发生在夜里，人是不知道的。所以这里的 Grafana 并不承担「分析」职能，它承担的是**值班**职能：把异常在发生的当时推到手机上，等价于给一个 18 人的团队凭空加了一双不下班的眼睛。也是同一个原因，他们选了托管版 Grafana Cloud 而不是自建：小厂没有闲人维护 Prometheus/存储集群，托管把运维成本换成了订阅费。
 

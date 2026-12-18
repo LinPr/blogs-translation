@@ -33,8 +33,7 @@ ambient mesh 的设计目标是简化运维、扩大应用兼容性、降低基�
 - 新增 `istioctl x waypoint` 命令，帮你方便地部署 waypoint proxy；同时新增 `istioctl pc workload`，帮你查看工作负载信息。
 - 用户现在可以显式地把 Istio 策略（例如 AuthorizationPolicy）绑定到 waypoint proxy，而不是通过选择目标工作负载来绑定。
 
-{{< figure src="/images/posts/cncf/336-istio-ambient-service-mesh-merged-to-istios-main-branch/01-ambient-dataplane.svg"
-    caption="ambient 的数据面：L4 由每节点共享的 ztunnel 承担，需要 L7 处理时才引入 waypoint proxy，业务容器无需任何改动。" >}}
+![ambient 的数据面：L4 由每节点共享的 ztunnel 承担，需要 L7 处理时才引入 waypoint proxy，业务容器无需任何改动。](/images/posts/cncf/336-istio-ambient-service-mesh-merged-to-istios-main-branch/01-ambient-dataplane.svg)
 
 > 💡 **译注**：为什么「把策略显式绑定到 waypoint」值得单独列一条？因为 ambient 模式下 L7 策略的执行点从「每个 Pod 旁边的 sidecar」搬到了「一组工作负载共享的 waypoint」。若策略仍按传统方式挂在目标工作负载上，读者会以为策略由目的端 Pod 执行；显式绑定之后，配置里能直接看出这条 AuthorizationPolicy 是由哪个 waypoint 生效的，排障时不必再反推「这个命名空间到底有没有 waypoint」。
 

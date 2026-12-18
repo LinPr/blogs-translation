@@ -106,7 +106,7 @@ cluster 版本专门面向**必须跨多台机器水平扩展**的场景——�
 
 cluster 版本的到来是 VictoriaLogs 的一个重要里程碑，它直接源自我们出色用户群体的需求与反馈。我们非常期待看到你如何利用这一新能力来大规模管理日志。
 
-下载[最新版本](https://docs.victoriametrics.com/victorialogs/quickstart/)，查阅文档，并加入我们的[社区渠道](/community/)分享反馈！
+下载[最新版本](https://docs.victoriametrics.com/victorialogs/quickstart/)，查阅文档，并加入我们的[社区渠道](https://victoriametrics.com/community/)分享反馈！
 
 ---
 

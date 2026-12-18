@@ -21,7 +21,7 @@
 
 **在技术团队中的采用情况如何？**
 
-**Ravula：** 我们希望做一个非常精简的平台团队：让产品团队能自助服务，但不会事事手把手带他们。在引入 Grafana Cloud 之后某个时间点，文化上发生了变化，他们开始说：「我们可以自己做。」Alex 举的那个例子非常关键，因为有时候我们觉得 Customer Success 团队对 Grafana Cloud——尤其是 [Grafana Alerting](/docs/grafana-cloud/alerting/?pg=blog&plcmt=body-txt)——的投入度比工程师自己还高。这反过来给工程师带来了压力，他们会说：「嘿，这些人都能自己搞，我们为什么不能自己做，并把我们的平台做得更好？」
+**Ravula：** 我们希望做一个非常精简的平台团队：让产品团队能自助服务，但不会事事手把手带他们。在引入 Grafana Cloud 之后某个时间点，文化上发生了变化，他们开始说：「我们可以自己做。」Alex 举的那个例子非常关键，因为有时候我们觉得 Customer Success 团队对 Grafana Cloud——尤其是 [Grafana Alerting](https://grafana.com/docs/grafana-cloud/alerting/?pg=blog&plcmt=body-txt)——的投入度比工程师自己还高。这反过来给工程师带来了压力，他们会说：「嘿，这些人都能自己搞，我们为什么不能自己做，并把我们的平台做得更好？」
 
 > #### 用数字说话
 >
@@ -54,7 +54,7 @@
 
 **那么 Ultimate 与 Grafana Cloud 的下一步是什么？**
 
-*（注：Ultimate 目前使用 [Grafana Cloud Logs](/products/cloud/logs/?pg=blog&plcmt=body-txt)、[Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 以及 Grafana 的 [IRM 工具](/products/cloud/irm/?pg=blog&plcmt=body-txt)。接下来，他们打算采用 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt)，并通过把 trace 推送到 [Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt) 来节省其 Sentry APM 服务的成本。）*
+*（注：Ultimate 目前使用 [Grafana Cloud Logs](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)、[Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 以及 Grafana 的 [IRM 工具](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt)。接下来，他们打算采用 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt)，并通过把 trace 推送到 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt) 来节省其 Sentry APM 服务的成本。）*
 
 **Ravula：** 我们正在开始上线 Grafana Cloud Traces。这将成为最重要的增值项之一，因为它正是我们公司可观测性栈中长期缺失的那根支柱之一。等它到位之后，我们想看看在容量规划、性能瓶颈、故障排查与根因分析方面能在哪里做得更高效——这些甚至会影响到我们的 MTTR 以及其他 DevOps 指标。
 

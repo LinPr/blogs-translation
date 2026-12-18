@@ -35,8 +35,7 @@ Linkerd 2.14 针对部署在共享扁平网络上的集群，引入了改进的�
 
 下图对比跨集群通信的两条路径：
 
-{{< figure src="/images/posts/cncf/527-announcing-linkerd-2-14-improved-enterprise-multi-cluster-gateway-api-conformance-and-more/01-multicluster-paths.svg"
-    caption="网关中转模式下跨集群流量要先经过 multi-cluster gateway；2.14 的扁平网络模式让 Pod 直连，工作负载身份在 mTLS 中端到端保留。" >}}
+![网关中转模式下跨集群流量要先经过 multi-cluster gateway；2.14 的扁平网络模式让 Pod 直连，工作负载身份在 mTLS 中端到端保留。](/images/posts/cncf/527-announcing-linkerd-2-14-improved-enterprise-multi-cluster-gateway-api-conformance-and-more/01-multicluster-paths.svg)
 
 重要的是，这项新的多集群支持保留了 Linkerd 设计中的一个关键特性：以集群相互独立的方式来隔离安全域与故障域。每个集群运行自己的 Linkerd 控制面，单个集群的故障不会让其他集群上的服务网格瘫痪。（而且 Linkerd 提供了一组强大的技术手段，包括[跨集群故障转移](https://linkerd.io/2.14/tasks/automatic-failover/)，可用来把流量自动路由到其余集群。）
 

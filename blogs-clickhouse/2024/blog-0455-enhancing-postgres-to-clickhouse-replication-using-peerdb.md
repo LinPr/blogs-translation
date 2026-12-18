@@ -34,7 +34,7 @@ PeerDB 使用 Postgres 的逻辑复制槽（Logical Replication Slot）实现变
 
 为确保逻辑复制槽始终被消费，我们实现了一个[特性](https://github.com/PeerDB-io/peerdb/pull/1780)：始终读取复制槽，并把变更冲刷到一个内部暂存（S3）。随后有一个异步进程从 S3 消费这些变更并应用到 ClickHouse。把变更冲刷到内部暂存这一步同时保证了：即使目标端（ClickHouse）宕机，复制槽依然在被消费。
 
-{{< figure src="/images/posts/clickhouse/blog-0455-enhancing-postgres-to-clickhouse-replication-using-peerdb/01-flow.svg" caption="PeerDB 的复制路径：Postgres 逻辑复制槽始终被 PeerDB 消费，变更先落到 S3 内部暂存，再由异步进程批量写入 ClickHouse——写入端与读取端因此彻底解耦。" >}}
+![PeerDB 的复制路径：Postgres 逻辑复制槽始终被 PeerDB 消费，变更先落到 S3 内部暂存，再由异步进程批量写入 ClickHouse——写入端与读取端因此彻底解耦。](/images/posts/clickhouse/blog-0455-enhancing-postgres-to-clickhouse-replication-using-peerdb/01-flow.svg)
 
 ## 改进 ClickHouse 侧的内存处理
 

@@ -90,7 +90,7 @@ Sonnet 5.5 是五个里最有意思的：准确率只动了一点点，其他一
 
 **效率。**这是我们看到最大改进的地方。Sonnet 5 在 201 次运行里有 16 次撞到 60 轮上限，所以它的通过率比它在真正给出结论的那些运行上的通过率低 5 个百分点。Sonnet 5.5 一次都没撞上限，平均每题 3.5 轮（对 9.1 轮），每答中位 13.7 秒（对 26 秒），按标价跑完一整轮 10.39 美元（对 14.40 美元）：每题约 5 美分对 7 美分。
 
-{{< figure src="/images/posts/clickhouse/blog-0056-agentic-analytics-benchmark-round-two/01-compare.svg" caption="Sonnet 5 与 Sonnet 5.5 在同一 201 题、60 轮预算下的对比：准确率只差 6.5 个百分点，但撞上限次数从 16 降到 0，每题轮数从 9.1 降到 3.5，成本从约 7 美分降到约 5 美分——被头条分数掩盖的正是这一列。" >}}
+![Sonnet 5 与 Sonnet 5.5 在同一 201 题、60 轮预算下的对比：准确率只差 6.5 个百分点，但撞上限次数从 16 降到 0，每题轮数从 9.1 降到 3.5，成本从约 7 美分降到约 5 美分——被头条分数掩盖的正是这一列。](/images/posts/clickhouse/blog-0056-agentic-analytics-benchmark-round-two/01-compare.svg)
 
 ![](https://clickhouse.com/uploads/aab_followup_oct2026_image3_32cff4638e.png)
 

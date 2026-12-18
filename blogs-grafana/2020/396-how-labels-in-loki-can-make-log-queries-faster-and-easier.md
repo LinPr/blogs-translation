@@ -21,9 +21,9 @@
 
 ---
 
-在 Loki 项目的第一年里，我们收到的问题和反馈绝大多数来自熟悉 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 的人。毕竟 Loki 就是「[日志版的 Prometheus](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)」。
+在 Loki 项目的第一年里，我们收到的问题和反馈绝大多数来自熟悉 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 的人。毕竟 Loki 就是「[日志版的 Prometheus](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)」。
 
-不过最近我们看到越来越多没有 [Prometheus](/oss/prometheus/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 经验的人在[试用 Loki](https://github.com/grafana/loki)，他们中不少人来自处理日志策略完全不同的系统。这也带来了大量关于 Loki 一个重要概念的问题——这个概念即便是 Prometheus 老手也会想深入了解：标签（Labels）。
+不过最近我们看到越来越多没有 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 经验的人在[试用 Loki](https://github.com/grafana/loki)，他们中不少人来自处理日志策略完全不同的系统。这也带来了大量关于 Loki 一个重要概念的问题——这个概念即便是 Prometheus 老手也会想深入了解：标签（Labels）。
 
 这篇会覆盖不少内容，既面向刚接触 Loki 的读者，也适合想复习一遍的人。我们会依次聊：
 
@@ -38,7 +38,7 @@
 
 标签是键值对，内容可以任意定义。我们喜欢把它们称作「描述日志流的元数据」。如果你熟悉 Prometheus，`job` 和 `instance` 这类标签你应该见过，下面的例子也会沿用它们。
 
-我们随 Loki 提供的 scrape 配置里也定义了这些标签。如果你在用 Prometheus，让 Loki 与 Prometheus 的标签保持一致是 Loki 的杀手锏之一——它让[把应用指标和日志关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)变得异常容易。
+我们随 Loki 提供的 scrape 配置里也定义了这些标签。如果你在用 Prometheus，让 Loki 与 Prometheus 的标签保持一致是 Loki 的杀手锏之一——它让[把应用指标和日志关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)变得异常容易。
 
 ## Loki 如何使用标签
 
@@ -134,7 +134,7 @@ scrape_configs:
 
 标签是 Loki 日志数据的索引。它们用来定位压缩后的日志内容，而内容本身以 chunk 的形式单独存放。每一个由标签与取值组成的唯一组合定义一个 stream，一个 stream 的日志会被攒批、压缩，然后写成 chunk。
 
-{{< figure src="/images/posts/grafana/396-how-labels-in-loki-can-make-log-queries-faster-and-easier/01-stream-chunk.svg" caption="标签组合就是 stream 的主键：日志先进 stream，攒批压缩成 chunk 后落对象存储，索引里留下的只是「这组标签对应哪些 chunk」。" >}}
+![标签组合就是 stream 的主键：日志先进 stream，攒批压缩成 chunk 后落对象存储，索引里留下的只是「这组标签对应哪些 chunk」。](/images/posts/grafana/396-how-labels-in-loki-can-make-log-queries-faster-and-easier/01-stream-chunk.svg)
 
 为了让 Loki 高效又省钱，我们必须负责任地使用标签。下一节会更细地讨论这一点。
 
@@ -163,7 +163,7 @@ scrape_configs:
       __path__: /var/log/apache.log
 ```
 
-这条正则匹配日志行的每一个组成部分，并把每部分的值提取到一个捕获组里。在 pipeline 代码内部，这些数据被放进一个临时数据结构，可以在处理这一行日志的过程中用于多种目的（处理完就丢弃）。更多细节见[这里](/docs/loki/latest/clients/promtail/pipelines?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)。
+这条正则匹配日志行的每一个组成部分，并把每部分的值提取到一个捕获组里。在 pipeline 代码内部，这些数据被放进一个临时数据结构，可以在处理这一行日志的过程中用于多种目的（处理完就丢弃）。更多细节见[这里](https://grafana.com/docs/loki/latest/clients/promtail/pipelines?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)。
 
 我们会用这条正则里的两个捕获组，根据日志行本身的内容动态设置两个标签：
 
@@ -219,7 +219,7 @@ action（例如 `action="GET"`、`action="POST"`）与 status_code（例如 `sta
 
 Loki 因此能把固定成本压到尽可能低（索引大小、内存需求、日志的静态存储），而把查询性能变成一件可以在运行时通过水平扩展来控制的事。
 
-为看清这一点，回到前面那个「按 IP 查访问日志」的例子。我们不想用标签存 IP，而是用[过滤表达式](/docs/loki/latest/logql?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#filter-expression)来查：
+为看清这一点，回到前面那个「按 IP 查访问日志」的例子。我们不想用标签存 IP，而是用[过滤表达式](https://grafana.com/docs/loki/latest/logql?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#filter-expression)来查：
 
 ```logql
 {job="apache"} |= "11.11.11.11"
@@ -227,7 +227,7 @@ Loki 因此能把固定成本压到尽可能低（索引大小、内存需求、
 
 在后端，Loki 会把这条查询切成更小的分片（shard），对标签匹配到的每个 stream 打开对应 chunk，开始查找这个 IP。
 
-{{< figure src="/images/posts/grafana/396-how-labels-in-loki-can-make-log-queries-faster-and-easier/02-query-fanout.svg" caption="并行化查询：索引只把查询路由到 stream，切出的 shard 由多个 querier 并发扫 chunk，IP 过滤发生在扫描阶段而不是索引里。" >}}
+![并行化查询：索引只把查询路由到 stream，切出的 shard 由多个 querier 并发扫 chunk，IP 过滤发生在扫描阶段而不是索引里。](/images/posts/grafana/396-how-labels-in-loki-can-make-log-queries-faster-and-easier/02-query-fanout.svg)
 
 分片的大小和并行度都可以配置，取决于你给了多少资源。你可以把 shard interval 配到 5m、部署 20 个 querier，几秒钟处理 GB 级日志；也可以更激进一点，开 200 个 querier 去处理 TB 级日志。
 
@@ -257,7 +257,7 @@ host、application、environment 这类信息非常适合做标签。它们对�
 
 上面我们说过，除非你*需要*，否则不要加标签。那什么时候才*需要*？稍后有一节讲 `chunk_target_size`。如果你把它设成 1MB（这是一个合理的值），Loki 会尝试在压缩后大小达到 1MB 时切块，这大约对应 5MB 左右的未压缩日志（取决于压缩率，也可能多达 10MB）。如果你的日志量足够大，能在比 `max_chunk_age` 更短的时间里写出 5MB，或者在那个时间窗口内能写出**很多**个 chunk，那就可以考虑用动态标签把它拆成独立 stream。
 
-你要避免的，是把一个日志文件拆成多个 stream，结果 chunk 因为 stream 空闲、或者在填满之前撞上最大存活时间而被提前刷出。从 [Loki 1.4.0](/blog/2020/04/01/loki-v1.4.0-released-with-query-statistics-and-up-to-300x-regex-optimization/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 起，有一个指标能帮你弄清 chunk 为什么被刷出：
+你要避免的，是把一个日志文件拆成多个 stream，结果 chunk 因为 stream 空闲、或者在填满之前撞上最大存活时间而被提前刷出。从 [Loki 1.4.0](https://grafana.com/blog/2020/04/01/loki-v1.4.0-released-with-query-statistics-and-up-to-300x-regex-optimization/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 起，有一个指标能帮你弄清 chunk 为什么被刷出：
 
 ```promql
 sum by (reason) (rate(loki_ingester_chunks_flushed_total{cluster="dev"}[1m]))
@@ -273,9 +273,9 @@ chunk 被刷出时是否已填满并不是决定性的，但填满会改善运�
 
 ### 4. 注意客户端施加的动态标签
 
-Loki 有多个客户端可选：[Promtail](https://github.com/grafana/loki/tree/master/docs/clients/promtail)（它也支持摄入 systemd journal 和基于 TCP 的 syslog）、[FluentD](https://github.com/grafana/loki/tree/master/fluentd/fluent-plugin-grafana-loki)、[Fluent Bit](https://github.com/grafana/loki/tree/master/cmd/fluent-bit)、[Docker 插件](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)，还有更多！
+Loki 有多个客户端可选：[Promtail](https://github.com/grafana/loki/tree/master/docs/clients/promtail)（它也支持摄入 systemd journal 和基于 TCP 的 syslog）、[FluentD](https://github.com/grafana/loki/tree/master/fluentd/fluent-plugin-grafana-loki)、[Fluent Bit](https://github.com/grafana/loki/tree/master/cmd/fluent-bit)、[Docker 插件](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)，还有更多！
 
-这些客户端都提供了配置「哪些标签会被施加到日志流上」的方式。但你要留意那些可能被自动加上去的动态标签。可以用 Loki 的 series API 看看你的日志流长什么样，判断有没有办法减少 stream、降低基数。Series API 的细节见[这里](/docs/loki/latest/api?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#series)，也可以用 [logcli](/docs/loki/latest/getting-started/logcli?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 查询 series 信息。
+这些客户端都提供了配置「哪些标签会被施加到日志流上」的方式。但你要留意那些可能被自动加上去的动态标签。可以用 Loki 的 series API 看看你的日志流长什么样，判断有没有办法减少 stream、降低基数。Series API 的细节见[这里](https://grafana.com/docs/loki/latest/api?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#series)，也可以用 [logcli](https://grafana.com/docs/loki/latest/getting-started/logcli?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 查询 series 信息。
 
 ### 5. 配置缓存
 
@@ -312,7 +312,7 @@ Loki 能在多个层级缓存数据，这对性能的提升非常明显。这部
 {job="syslog", instance="host2"} 00:00:02 i'm a syslog!  <- 接受，对 stream 2 仍然有序
 ```
 
-但如果乱序是应用自己产生的呢？那恐怕就麻烦了。如果你正在用 [promtail pipeline stage](/docs/loki/latest/clients/promtail/stages/timestamp?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 之类的方式从日志行里提取时间戳，你可以改回**不**提取，让 Promtail 给日志行分配时间戳。或者，更理想的是从应用侧修掉。
+但如果乱序是应用自己产生的呢？那恐怕就麻烦了。如果你正在用 [promtail pipeline stage](https://grafana.com/docs/loki/latest/clients/promtail/stages/timestamp?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 之类的方式从日志行里提取时间戳，你可以改回**不**提取，让 Promtail 给日志行分配时间戳。或者，更理想的是从应用侧修掉。
 
 「可我就想让 Loki 帮我解决！你为什么不能把 stream 缓冲起来重排序？！」说实话，因为那会给 Loki 增加大量内存开销和复杂度，而这篇反复在讲的一条主线就是：我们要让 Loki 保持简单、保持低成本。理想情况下，我们更愿意改进客户端，让它们做基本的缓冲与排序，那看起来是解决这个问题更合适的位置。
 
@@ -322,7 +322,7 @@ Loki 能在多个层级缓存数据，这对性能的提升非常明显。这部
 
 ### 7. 使用 `chunk_target_size`
 
-这个配置是今年早些时候[发布 Loki v1.3.0](/blog/2020/01/22/loki-1.3.0-released/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 时加进来的，我们已经在上面试验了好几个月。现在我们的所有环境里都配了 `chunk_target_size: 1536000`。它指示 Loki 尽量把所有 chunk 填到*压缩后* 1.5MB 的目标大小。更大的 chunk 对 Loki 处理更高效。
+这个配置是今年早些时候[发布 Loki v1.3.0](https://grafana.com/blog/2020/01/22/loki-1.3.0-released/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text) 时加进来的，我们已经在上面试验了好几个月。现在我们的所有环境里都配了 `chunk_target_size: 1536000`。它指示 Loki 尽量把所有 chunk 填到*压缩后* 1.5MB 的目标大小。更大的 chunk 对 Loki 处理更高效。
 
 还有几个配置会影响 chunk 能填到多满。Loki 默认 `max_chunk_age` 为 1h、`chunk_idle_period` 为 30m，用来限制内存占用，也限制进程崩溃时可能丢失的日志量。
 
@@ -338,13 +338,13 @@ Loki 能在多个层级缓存数据，这对性能的提升非常明显。这部
 
 > 用并行化换性能，而不是用标签和索引。
 
-对标签要严格。静态标签一般没问题，但动态标签要少用（或者干脆不用！）。如果你的日志流写入速度达到每分钟 5–10MB，那么可以考虑用动态标签把它拆成两三个 stream，从而提升查询性能。如果日志量比这更小，就老老实实用[过滤表达式](/docs/loki/latest/logql?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#filter-expression)。
+对标签要严格。静态标签一般没问题，但动态标签要少用（或者干脆不用！）。如果你的日志流写入速度达到每分钟 5–10MB，那么可以考虑用动态标签把它拆成两三个 stream，从而提升查询性能。如果日志量比这更小，就老老实实用[过滤表达式](https://grafana.com/docs/loki/latest/logql?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text#filter-expression)。
 
 在 Loki 里，索引不一定通往性能！优先考虑并行化和 LogQL 查询过滤。
 
 请记住：与其他日志存储方案相比，Loki 需要一种不同的思考方式。我们为更少的 stream、更小的索引而优化，这有助于填出更大的 chunk，而大 chunk 更容易通过并行化来查询。
 
-我们在持续改进 Loki，也在研究各种优化手段。欢迎常回来看看[Loki 的故事如何展开](/categories/loki/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)，和大家一起想清楚怎样把这个确实高效的工具用到最好。
+我们在持续改进 Loki，也在研究各种优化手段。欢迎常回来看看[Loki 的故事如何展开](https://grafana.com/categories/loki/?pg=how-labels-in-loki-can-make-log-queries-faster-and-easier&plcmt=in-text)，和大家一起想清楚怎样把这个确实高效的工具用到最好。
 
 ## 想进一步了解 Loki？
 

@@ -40,7 +40,7 @@
 
 也许最关键的是，「我们所有的监控方案没有一个集中的地方」，Baderia 说。
 
-团队对不同服务用了不同的监控方案。Anand 说：「AWS 环境里跑的各种应用，日志走 CloudWatch。Kubernetes 这一层我们有一套 [Prometheus](/oss/prometheus/?pg=how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs&plcmt=in-text) 监控，用来跟踪 Pod 用量、CPU 利用率这类指标。然后应用这一层我们用 ELK 追踪应用日志，定位 bug 和各个服务的性能瓶颈。」
+团队对不同服务用了不同的监控方案。Anand 说：「AWS 环境里跑的各种应用，日志走 CloudWatch。Kubernetes 这一层我们有一套 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs&plcmt=in-text) 监控，用来跟踪 Pod 用量、CPU 利用率这类指标。然后应用这一层我们用 ELK 追踪应用日志，定位 bug 和各个服务的性能瓶颈。」
 
 结果是，「你要看问题得跑很多个不同的 dashboard」，Baderia 说。「做关联分析变得越来越难。而且我们的告警完全不集中——一个故障，我们会从三个不同的地方收到三条不同的告警，既制造噪音，也让我们更难排查。」
 
@@ -48,11 +48,11 @@
 
 团队意识到，他们需要一种方式「把所有日志串起来，让它们更有意义，也让我们能更快、更顺地定位生产环境里的问题」，Anand 说。
 
-他们本来就在用 Grafana 搭配 Prometheus，于是开始探索 Loki。「我们发现用 promtail 其实可以[追踪应用日志，并把它们的指标放进同一个 dashboard](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs&plcmt=in-text)」，Anand 说。「在 Kubernetes 上部署 Loki 再配 Grafana，对我们来说是说得通的。」
+他们本来就在用 Grafana 搭配 Prometheus，于是开始探索 Loki。「我们发现用 promtail 其实可以[追踪应用日志，并把它们的指标放进同一个 dashboard](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs&plcmt=in-text)」，Anand 说。「在 Kubernetes 上部署 Loki 再配 Grafana，对我们来说是说得通的。」
 
 这套方案大约在 2019 年 7 月落地。「Loki 用起来和集成进我们的栈都相当容易」，Baderia 说。「它在 AWS 上自带默认的 EBS 存储，默认 Helm chart 里对资源用量等我们可能需要的东西也有不错的预估。但翻过文档和几篇博客之后，我们发现还可以用 AWS DynamoDB 存索引、用 AWS S3 作为后端存日志，这样就能尽可能水平扩展，而不用担心日志栈会不会挂掉。」
 
-{{< figure src="/images/posts/grafana/300-how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/01-flow.svg" caption="Paytm Insider 的日志链路：Promtail 以 DaemonSet 采集每个节点的 Pod 日志并打上 label，推送到单个 Loki Pod；日志块落 S3、索引落 DynamoDB，查询与 Prometheus 指标一起在 Grafana 上按同一时间轴对齐。" >}}
+![Paytm Insider 的日志链路：Promtail 以 DaemonSet 采集每个节点的 Pod 日志并打上 label，推送到单个 Loki Pod；日志块落 S3、索引落 DynamoDB，查询与 Prometheus 指标一起在 Grafana 上按同一时间轴对齐。](/images/posts/grafana/300-how-loki-helped-paytm-insider-save-75-of-logging-and-monitoring-costs/01-flow.svg)
 
 > 💡 **译注**：把 EBS 换成 S3 + DynamoDB 是这个案例里最容易被忽略的一步。EBS 是挂在单个节点上的块存储，容量和节点绑定，写满就得迁数据、扩副本，扩容本质上是垂直的；而 S3 是按对象追加的、容量近乎无限，DynamoDB 是按吞吐计费的键值索引，查询路径走的是 key 查找而不是扫盘。存储与索引各自独立扩展，才有了后文「用户规模在涨、监控成本不跟着涨」的结果。反过来说，这个组合也把成本结构从「持续运行的磁盘」换成了「按写入量与存储量计费」，日志量暴增时账单仍会涨，只是涨得慢、且不会因为节点 OOM 丢日志。
 

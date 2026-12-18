@@ -31,8 +31,7 @@ Dapr（**D**istributed **Ap**plication **R**untime）把构建分布式应用的
 
 下图示意这套布局：
 
-{{< figure src="/images/posts/cncf/1149-dapr-in-two-minutes-simplifying-distributed-application-development/01-sidecar-blocks.svg"
-    caption="Dapr 的 sidecar 布局：业务容器只调用本地 sidecar 暴露的 building block API，真正的中间件选型与连接细节留在 sidecar 与平台配置里。" >}}
+![Dapr 的 sidecar 布局：业务容器只调用本地 sidecar 暴露的 building block API，真正的中间件选型与连接细节留在 sidecar 与平台配置里。](/images/posts/cncf/1149-dapr-in-two-minutes-simplifying-distributed-application-development/01-sidecar-blocks.svg)
 
 锦上添花的是，Dapr 还提供了 SDK，让集成更简单；但你也可以直接通过 HTTP 或 gRPC 调用它的 API。受支持的语言包括 Go、Java、JavaScript、.NET、PHP 和 Python。
 

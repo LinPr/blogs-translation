@@ -21,7 +21,7 @@
 
 ---
 
-> *更新说明：这篇博文的内容针对的是较老版本的 NGINX Instance Manager。更新的版本（[NGINX Instance Manager 2.0](https://www.nginx.com/products/nginx-management-suite/instance-manager/) 及之后）在连接 Grafana 上有了不同做法。想在 Grafana Cloud 中监控 NGINX 实例的健康状况，请看[我们的这篇博文](/blog/2021/06/16/using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。*
+> *更新说明：这篇博文的内容针对的是较老版本的 NGINX Instance Manager。更新的版本（[NGINX Instance Manager 2.0](https://www.nginx.com/products/nginx-management-suite/instance-manager/) 及之后）在连接 Grafana 上有了不同做法。想在 Grafana Cloud 中监控 NGINX 实例的健康状况，请看[我们的这篇博文](https://grafana.com/blog/2021/06/16/using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。*
 
 > 原文作者：Daniel Edgar（F5 NGINX 业务单元高级技术产品经理，专注应用安全产品交付，有 20 多年应用开发经验）
 
@@ -37,7 +37,7 @@ NGINX Instance Manager 是一个管理 NGINX 数据面实例的工具。它为 N
 
 下图是这条链路：
 
-{{< figure src="/images/posts/grafana/683-using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager/01-data-path.svg" caption="NGINX Instance Manager 采集实例指标、校验后落入 Prometheus 兼容存储，Grafana 通过一个名为 nginx-manager 的 Prometheus 数据源查询它。" >}}
+![NGINX Instance Manager 采集实例指标、校验后落入 Prometheus 兼容存储，Grafana 通过一个名为 nginx-manager 的 Prometheus 数据源查询它。](/images/posts/grafana/683-using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager/01-data-path.svg)
 
 ## 开始上手
 
@@ -53,7 +53,7 @@ NGINX Instance Manager 是一个管理 NGINX 数据面实例的工具。它为 N
 
 5. 在 Grafana 侧边菜单里点 **Create -> Import**。
 
-6. 在 **Import via [Grafana.com](/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)** 字段里填入 ID `14530`，然后点 **Load**。
+6. 在 **Import via [Grafana.com](https://grafana.com/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)** 字段里填入 ID `14530`，然后点 **Load**。
 
 7. 在 **Prometheus** 下拉菜单里选择 `nginx-manager`，然后点 **Import** 按钮。dashboard 会被导入并显示出来。
 
@@ -67,9 +67,9 @@ dashboard 加载完成后，你会看到一些仪表盘和图表，分别呈现�
 
 ## 下一步
 
-虽然这里没有涉及，但你可能会想基于 dashboard 里展示的指标阈值来设置告警。例如我可以在 Grafana 里配一条告警：当 CPU 使用率在给定时间段内超过 80% 时，给我的团队发一条 Slack 消息。关于如何设置告警，[看这里的文档](/docs/grafana/latest/alerting/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。
+虽然这里没有涉及，但你可能会想基于 dashboard 里展示的指标阈值来设置告警。例如我可以在 Grafana 里配一条告警：当 CPU 使用率在给定时间段内超过 80% 时，给我的团队发一条 Slack 消息。关于如何设置告警，[看这里的文档](https://grafana.com/docs/grafana/latest/alerting/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。
 
-虽然本文的重点是通过 Grafana 的图形界面来配置数据源和 dashboard，但你完全可以用 REST API 把它们的部署自动化到你的 Grafana 服务器上。[关于 Grafana HTTP API 的更多信息看这里](/docs/grafana/latest/http_api/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。
+虽然本文的重点是通过 Grafana 的图形界面来配置数据源和 dashboard，但你完全可以用 REST API 把它们的部署自动化到你的 Grafana 服务器上。[关于 Grafana HTTP API 的更多信息看这里](https://grafana.com/docs/grafana/latest/http_api/?pg=using-grafana-to-measure-the-health-of-your-nginx-instances-with-nginx-instance-manager&plcmt=in-text)。
 
 ## 结语
 

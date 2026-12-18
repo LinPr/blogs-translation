@@ -32,8 +32,7 @@ CSI 驱动必须做适配才能支持它：虽然用到的还是两个已有的 
 
 下图是这条路径上唯一发生的 CSI 交互：
 
-{{< figure src="/images/posts/kubernetes/314-csi-ephemeral-inline-volumes/01-publish-only.svg"
-    caption="临时内联卷的调用路径：Pod spec 里的 volumes[].csi 参数经 kubelet 直接带入 NodePublishVolume，驱动自己在目标节点上准备并挂载数据，没有 PV/PVC 参与。" >}}
+![临时内联卷的调用路径：Pod spec 里的 volumes\[\].csi 参数经 kubelet 直接带入 NodePublishVolume，驱动自己在目标节点上准备并挂载数据，没有 PV/PVC 参与。](/images/posts/kubernetes/314-csi-ephemeral-inline-volumes/01-publish-only.svg)
 
 > 💡 **译注**：为什么这里非要以 `volume_context` 作为传参通道？因为 CSI 规范里 `NodePublishVolumeRequest` 本来只有一个 `volume_id`，用来指向一个已经由 `CreateVolume` 建好的卷。临时卷没有 `CreateVolume` 这一步，自然也没有 `volume_id` 可指，于是规范里那个「附加键值对」的 `volume_context` 字段成了唯一能塞进自定义参数的槽位。代价是参数语义完全没有规范约束——同一个 `size: "2Gi"`，在不同驱动里可能表示容量、可能表示配额、也可能被忽略。
 
@@ -48,8 +47,7 @@ CSI 驱动必须做适配才能支持它：虽然用到的还是两个已有的 
 
 把两类卷的调用面与生命周期并排放在一起看：
 
-{{< figure src="/images/posts/kubernetes/314-csi-ephemeral-inline-volumes/02-persistent-vs-ephemeral.svg"
-    caption="持久卷（左）走完整的 CSI 生命周期，卷先被创建、暂存再挂载，与 Pod 解耦；临时内联卷（右）只借用 NodePublishVolume / NodeUnpublishVolume，生命周期绑定在单个 Pod 上，参数由 Pod spec 直接给出。" >}}
+![持久卷（左）走完整的 CSI 生命周期，卷先被创建、暂存再挂载，与 Pod 解耦；临时内联卷（右）只借用 NodePublishVolume / NodeUnpublishVolume，生命周期绑定在单个 Pod 上，参数由 Pod spec 直接给出。](/images/posts/kubernetes/314-csi-ephemeral-inline-volumes/02-persistent-vs-ephemeral.svg)
 
 这篇博客接下来给出基于真实驱动的用法示例，最后做一个小结。
 

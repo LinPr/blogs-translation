@@ -464,7 +464,7 @@ exits_change:   0
 1 rows in set. Elapsed: 0.005 sec.
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0289-clickhouse-mta-data-challenge-subway-transits-demo/01-flow.svg" caption="清洗链路：原始 TSV 经 S3 直读推断 schema 落入 raw 表，第一次 INSERT 做类型收紧与线路分词得到 v1，第二次 INSERT 用窗口函数求差分并用字典补站点名，产出 v2。" >}}
+![清洗链路：原始 TSV 经 S3 直读推断 schema 落入 raw 表，第一次 INSERT 做类型收紧与线路分词得到 v1，第二次 INSERT 用窗口函数求差分并用字典补站点名，产出 v2。](/images/posts/clickhouse/blog-0289-clickhouse-mta-data-challenge-subway-transits-demo/01-flow.svg)
 
 ## MTA 交通数据集的示例查询
 

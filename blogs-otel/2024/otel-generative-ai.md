@@ -22,9 +22,9 @@
 
 正在开发两大核心资产以使之成为可能：**Semantic Conventions（语义约定）** 与 **Instrumentation Libraries（插桩库）**。首个插桩库面向 [OpenAI Python API library](https://pypi.org/project/openai/)。
 
-[**Semantic Conventions**](/docs/concepts/semantic-conventions/) 为跨平台如何结构和采集遥测数据建立标准化指南，定义输入、输出及操作细节。对生成式 AI 而言，这些约定通过标准化模型参数、响应元数据、token 用量等属性，简化了 AI 模型的监控、排障与优化。这种一致性带来了跨工具、跨环境、跨 API 的更好可观测性，帮助组织轻松跟踪性能、成本与安全。
+[**Semantic Conventions**](https://opentelemetry.io/docs/concepts/semantic-conventions/) 为跨平台如何结构和采集遥测数据建立标准化指南，定义输入、输出及操作细节。对生成式 AI 而言，这些约定通过标准化模型参数、响应元数据、token 用量等属性，简化了 AI 模型的监控、排障与优化。这种一致性带来了跨工具、跨环境、跨 API 的更好可观测性，帮助组织轻松跟踪性能、成本与安全。
 
-[**Instrumentation Library**](/docs/specs/otel/overview/#instrumentation-libraries) 正在 [OpenTelemetry Python Contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) 下的 [instrumentation-genai](https://github.com/open-telemetry/opentelemetry-python-contrib/tree/5560324cff80148de07324715aef5efa1e6242c1/instrumentation-genai?from_branch=main) 项目中开发，用于自动采集生成式 AI 应用的遥测数据。首个版本是面向 OpenAI 客户端调用的 Python 插桩库。该库捕获 span 与事件，以结构化形式采集模型输入、响应元数据、token 用量等关键数据。
+[**Instrumentation Library**](https://opentelemetry.io/docs/specs/otel/overview/#instrumentation-libraries) 正在 [OpenTelemetry Python Contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) 下的 [instrumentation-genai](https://github.com/open-telemetry/opentelemetry-python-contrib/tree/5560324cff80148de07324715aef5efa1e6242c1/instrumentation-genai?from_branch=main) 项目中开发，用于自动采集生成式 AI 应用的遥测数据。首个版本是面向 OpenAI 客户端调用的 Python 插桩库。该库捕获 span 与事件，以结构化形式采集模型输入、响应元数据、token 用量等关键数据。
 
 > 💡 **译注**：
 > - **Generative AI（生成式 AI）/ LLM 可观测性**：生成式 AI 应用的可观测性有独特需求——需关注 token 用量、模型参数（如 temperature、top_p）、提示与响应内容、调用延迟与成本等。OTel 通过语义约定把这类属性标准化，使不同 LLM 提供商的数据可统一比较与关联。
@@ -33,7 +33,7 @@
 
 ## 生成式 AI 的关键信号
 
-[生成式 AI 的 Semantic Conventions](/docs/specs/semconv/gen-ai/) 聚焦于通过三类主要信号捕获 AI 模型行为的洞察：[Traces](/docs/concepts/signals/traces/)、[Metrics](/docs/concepts/signals/metrics/) 和 [Events](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.40.0/specification/logs/event-api.md)。
+[生成式 AI 的 Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) 聚焦于通过三类主要信号捕获 AI 模型行为的洞察：[Traces](https://opentelemetry.io/docs/concepts/signals/traces/)、[Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) 和 [Events](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.40.0/specification/logs/event-api.md)。
 
 这些信号共同构成了一套全面的监控框架，支持更好的成本管理、性能调优与请求追踪。
 
@@ -51,7 +51,7 @@ Events 记录模型执行过程中的具体时刻，例如用户提示（prompt�
 
 > [!NOTE]
 >
-> 注意，我们决定在生成式 AI 的 Semantic Conventions 中使用通过 [Logs API](/docs/specs/otel/logs/api/) 规范[发出的事件][events emitted]。Events 让我们可以为捕获的用户提示和模型响应定义专门的[语义约定](/docs/specs/semconv/general/events/)。这部分对 API 的扩展仍在开发中，被视为不稳定。
+> 注意，我们决定在生成式 AI 的 Semantic Conventions 中使用通过 [Logs API](https://opentelemetry.io/docs/specs/otel/logs/api/) 规范[发出的事件][events emitted]。Events 让我们可以为捕获的用户提示和模型响应定义专门的[语义约定](https://opentelemetry.io/docs/specs/semconv/general/events/)。这部分对 API 的扩展仍在开发中，被视为不稳定。
 
 [events emitted]:
   https://github.com/open-telemetry/opentelemetry-specification/blob/v1.40.0/specification/logs/api.md#emit-an-event
@@ -131,7 +131,7 @@ opentelemetry-instrument --traces_exporter console --metrics_exporter console py
 docker run --rm -it -d -p 18888:18888 -p 4317:18889 -p 4318:18890 --name aspire-dashboard mcr.microsoft.com/dotnet/aspire-dashboard:9.0
 ```
 
-![Aspire Dashboard 中的聊天 trace](aspire-dashboard-trace.png)
+![Aspire Dashboard 中的聊天 trace](<https://opentelemetry.io/blog/2024/otel-generative-ai/aspire-dashboard-trace.png)
 
 下面是 [Jaeger](https://www.jaegertracing.io/docs/getting-started/#all-in-one) 中捕获到的类似 trace。
 
@@ -141,7 +141,7 @@ docker run --rm -it -d -p 18888:18888 -p 4317:18889 -p 4318:18890 --name aspire-
 docker run --rm -it -d -p 16686:16686 -p 4317:4317 -p 4318:4318 --name jaeger jaegertracing/all-in-one:latest
 ```
 
-![Jaeger 中的聊天 trace](jaeger-trace.png)
+![Jaeger 中的聊天 trace](<https://opentelemetry.io/blog/2024/otel-generative-ai/jaeger-trace.png)
 
 也可以轻松捕获聊天的内容历史，用于调试和改进应用。只需如下设置环境变量 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`：
 
@@ -151,7 +151,7 @@ export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=True
 
 这会开启内容捕获，采集包含 payload 的 OpenTelemetry events：
 
-![Aspire Dashboard 中的内容捕获](aspire-dashboard-content-capture.png)
+![Aspire Dashboard 中的内容捕获](<https://opentelemetry.io/blog/2024/otel-generative-ai/aspire-dashboard-content-capture.png)
 
 下面示意生成式 AI 应用的遥测数据流：
 

@@ -23,7 +23,7 @@
 
 ## **铺垫：Mimir 的定位，以及它运行的规模**
 
-**Marco Pracucci：** Mimir 是一个开源的时间序列数据库。它可伸缩、多租户，原生支持 OpenTelemetry metrics 和 Prometheus metrics。Mimir 的设计目标是以可靠且高性价比的方式存储海量 metrics。今天，它正是 [Grafana Cloud 托管 metrics 方案](/products/cloud/metrics/?pg=blog&plcmt=body-txt)的底座，同时也有大量用户在使用我们的开源版本。
+**Marco Pracucci：** Mimir 是一个开源的时间序列数据库。它可伸缩、多租户，原生支持 OpenTelemetry metrics 和 Prometheus metrics。Mimir 的设计目标是以可靠且高性价比的方式存储海量 metrics。今天，它正是 [Grafana Cloud 托管 metrics 方案](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt)的底座，同时也有大量用户在使用我们的开源版本。
 
 **Tom Wilkie：** 为了让大家对 Mimir 现在的规模有点概念，光在 Grafana Cloud 上它就跑着——我记得是——数十亿条活跃序列吧。如果把所有开源使用也加进来，那全球范围内轻松是数百亿条活跃序列。
 

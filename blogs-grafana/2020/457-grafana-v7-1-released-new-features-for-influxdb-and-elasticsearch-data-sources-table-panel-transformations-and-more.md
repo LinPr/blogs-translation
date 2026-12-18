@@ -23,9 +23,9 @@
 
 7.1 稳定版建立在 Grafana 7.0 的重大进展之上。
 
-[获取 7.1](/get/?utm_source=blog&utm_campaign=v71)
+[获取 7.1](https://grafana.com/get/?utm_source=blog&utm_campaign=v71)
 
-想上手 Grafana？看[这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
+想上手 Grafana？看[这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
 
 ## 亮点
 
@@ -60,7 +60,7 @@ InfluxDB 数据源现在[同时支持 InfluxQL 与 Flux 查询语言](https://ww
 
 ## 查询历史搜索
 
-在 Grafana v7.1 中，我们为查询历史引入了搜索功能。你可以搜索查询语句和你的注释。配合时间过滤与数据源过滤尤其有用。关于查询历史的更多内容见[这里](/docs/grafana/latest/features/explore/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#query-history)。
+在 Grafana v7.1 中，我们为查询历史引入了搜索功能。你可以搜索查询语句和你的注释。配合时间过滤与数据源过滤尤其有用。关于查询历史的更多内容见[这里](https://grafana.com/docs/grafana/latest/features/explore/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#query-history)。
 
 ## Elasticsearch 的内部链接
 
@@ -70,7 +70,7 @@ Elasticsearch 新的内部链接功能允许你从日志链接到其它数据源
 
 ## App 插件的 provisioning
 
-Grafana v7.1 增加了对 app 插件 provisioning 的支持。这使 app 插件可以通过配置文件来配置、启用或禁用。更多内容见[这里](/docs/grafana/latest/administration/provisioning/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#plugins)。
+Grafana v7.1 增加了对 app 插件 provisioning 的支持。这使 app 插件可以通过配置文件来配置、启用或禁用。更多内容见[这里](https://grafana.com/docs/grafana/latest/administration/provisioning/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#plugins)。
 
 ## Azure Monitor 数据源
 
@@ -80,7 +80,7 @@ Azure Monitor 数据源中的所有服务都增加了对多维度的支持。这
 
 ## Google Cloud Monitoring 的深链
 
-Google Cloud Monitoring（原 Google Stackdriver）数据源新增了一项功能：[从 Grafana 面板深链到 Google Cloud Console 的 Metrics Explorer](/docs/grafana/latest/features/datasources/cloudmonitoring/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#deep-linking-from-grafana-panels-to-the-metrics-explorer-in-google-cloud-console)。在面板里点击一条时序，会出现右键菜单，其中有一项「View in Metrics explorer in Google Cloud Console」。点击该链接会打开 Google Cloud Console 中的 Metrics explorer，并在那里执行来自 Grafana 面板的查询。
+Google Cloud Monitoring（原 Google Stackdriver）数据源新增了一项功能：[从 Grafana 面板深链到 Google Cloud Console 的 Metrics Explorer](https://grafana.com/docs/grafana/latest/features/datasources/cloudmonitoring/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#deep-linking-from-grafana-panels-to-the-metrics-explorer-in-google-cloud-console)。在面板里点击一条时序，会出现右键菜单，其中有一项「View in Metrics explorer in Google Cloud Console」。点击该链接会打开 Google Cloud Console 中的 Metrics explorer，并在那里执行来自 Grafana 面板的查询。
 
 ## 时间范围选择器
 
@@ -88,7 +88,7 @@ Google Cloud Monitoring（原 Google Stackdriver）数据源新增了一项功�
 
 ## Stat 面板
 
-[Stat 面板](/docs/grafana/latest/panels/visualizations/stat-panel/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#text-mode)新增了文本模式选项，用来控制显示什么文本。
+[Stat 面板](https://grafana.com/docs/grafana/latest/panels/visualizations/stat-panel/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#text-mode)新增了文本模式选项，用来控制显示什么文本。
 
 默认情况下，Stat 面板显示：
 
@@ -116,21 +116,21 @@ user = $__vault{database:database/creds/grafana:username}
 password = $__vault{database:database/creds/grafana:password}
 ```
 
-更多关于 [Vault 功能的内容见文档](/docs/grafana/latest/enterprise/vault/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
+更多关于 [Vault 功能的内容见文档](https://grafana.com/docs/grafana/latest/enterprise/vault/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
 
 ### 报表支持按月调度
 
 在 Grafana Enterprise 中，报表功能得到扩展，你可以把报表调度到每月某一天发送。你选定一个月内的日期（1–31 或「最后一天」）和一天内的时刻，之后每月到达指定时间时，Grafana 会把仪表盘以 PDF 附件的形式通过邮件发出。
 
-更多关于报表按月调度的内容见[这里](/docs/grafana/latest/enterprise/reporting/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#monthly)。
+更多关于报表按月调度的内容见[这里](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text#monthly)。
 
 ## 升级 Grafana
 
-[今天就下载 Grafana 7.1 或直接在云端试用](/get/?utm_source=blog&utm_campaign=v71&pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
+[今天就下载 Grafana 7.1 或直接在云端试用](https://grafana.com/get/?utm_source=blog&utm_campaign=v71&pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
 
-关于升级你的 Grafana 安装，请参考[升级文档](/docs/grafana/latest/installation/upgrading/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
+关于升级你的 Grafana 安装，请参考[升级文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-v7-1-released-new-features-for-influxdb-and-elasticsearch-data-sources-table-panel-transformations-and-more&plcmt=in-text)。
 
-想上手 Grafana？看[这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
+想上手 Grafana？看[这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt)，里面有界面与配置的演示。
 
 ## 感谢
 

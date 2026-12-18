@@ -60,8 +60,7 @@
 
 下图是 Prow 的基本回路：GitHub 事件进来，Prow 解析成命令或插件动作，触发一次 CI job，产物最终落到 GCS。整条链路是事件驱动的，每个 PR 的每次改动都重新走一遍：
 
-{{< figure src="/images/posts/kubernetes/235-the-machines-can-do-the-work-a-story-of-kubernetes-testing-ci-and-automating-the-contributor-experience/01-prow-loop.svg"
-    caption="Prow 的事件驱动回路：webhook 触发命令/插件，插件按需拉起 CI job，job 的日志与结果写回 GCS 供后续分析。" >}}
+![Prow 的事件驱动回路：webhook 触发命令/插件，插件按需拉起 CI job，job 的日志与结果写回 GCS 供后续分析。](/images/posts/kubernetes/235-the-machines-can-do-the-work-a-story-of-kubernetes-testing-ci-and-automating-the-contributor-experience/01-prow-loop.svg)
 
 Prow 让我们可以做这些事：
 
@@ -96,8 +95,7 @@ Prow 就位后，我们又撞上其他扩展瓶颈，于是产出更多工具来
 
 下图说明这些工具的分工——同一份 GCS 数据，被五种不同视角消费，回答的是五个不同的问题：
 
-{{< figure src="/images/posts/kubernetes/235-the-machines-can-do-the-work-a-story-of-kubernetes-testing-ci-and-automating-the-contributor-experience/02-data-tools.svg"
-    caption="GCS 作为唯一事实来源，Gubernator 看单个 PR、Kettle 转成 BigQuery 数据集、Testgrid 看跨运行的稳定性、Triage 找共同失败、PR dashboard 回答「谁该跟进什么」。" >}}
+![GCS 作为唯一事实来源，Gubernator 看单个 PR、Kettle 转成 BigQuery 数据集、Testgrid 看跨运行的稳定性、Triage 找共同失败、PR dashboard 回答「谁该跟进什么」。](/images/posts/kubernetes/235-the-machines-can-do-the-work-a-story-of-kubernetes-testing-ci-and-automating-the-contributor-experience/02-data-tools.svg)
 
 我们找到云原生计算基金会（CNCF）开发 DevStats，从 GitHub 事件中挖掘洞察，例如：
 

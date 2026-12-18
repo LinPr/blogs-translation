@@ -38,8 +38,7 @@
 
 下图示意 LLM 请求穿过网关的路径，以及 MVP 三个功能分别落在哪个位置：
 
-{{< figure src="/images/posts/cncf/978-open-collaboration-to-bring-ai-gateway-features-to-the-envoy-community/01-ai-gateway-flow.svg"
-    caption="LLM 请求穿过 Envoy AI Gateway：统一 API 在入口侧收口多 Provider 差异，用量限制与上游鉴权在出口侧处理 token 计量和凭据。" >}}
+![LLM 请求穿过 Envoy AI Gateway：统一 API 在入口侧收口多 Provider 差异，用量限制与上游鉴权在出口侧处理 token 计量和凭据。](/images/posts/cncf/978-open-collaboration-to-bring-ai-gateway-features-to-the-envoy-community/01-ai-gateway-flow.svg)
 
 除了控制 LLM 用量，还有更多与易集成性和高可用架构相关的挑战。仅优化服务质量已经不够，采用者必须实时考虑使用成本。当生成式 AI 的采用者为自己的系统寻找能应对这些挑战的网关方案时，他们常常发现必要功能被锁在商业许可之后。
 
@@ -61,8 +60,7 @@
 
 下图对比两种计量模型：
 
-{{< figure src="/images/posts/cncf/978-open-collaboration-to-bring-ai-gateway-features-to-the-envoy-community/02-usage-limit-compare.svg"
-    caption="传统 API 网关按请求数限流，假设请求之间成本相近；AI Gateway 则必须按 token 计量，因为单次请求的成本可能相差两个数量级。" >}}
+![传统 API 网关按请求数限流，假设请求之间成本相近；AI Gateway 则必须按 token 计量，因为单次请求的成本可能相差两个数量级。](/images/posts/cncf/978-open-collaboration-to-bring-ai-gateway-features-to-the-envoy-community/02-usage-limit-compare.svg)
 
 ## 如何了解更多？
 

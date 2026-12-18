@@ -64,7 +64,7 @@ JWT::<subject>::<claims_hash>
 
 同一个人若持有两个角色不同的令牌，就会产生两个不同的用户，因此在 `system.users` 里你可以把这两个会话区分开，尽管它们属于同一个身份。在多副本服务中，令牌会随转发的查询一起传递，每个节点独立完成校验。
 
-{{< figure src="/images/posts/clickhouse/blog-0575-introducing-jwt-authentication-in-clickhouse-cloud/01-flow.svg" caption="JWT 登录链路：身份提供方签发带角色 claim 的短期令牌，客户端出示给 ClickHouse，服务校验 JWKS 签名后在内存建临时用户并执行查询，令牌过期后后台任务回收该用户。" >}}
+![JWT 登录链路：身份提供方签发带角色 claim 的短期令牌，客户端出示给 ClickHouse，服务校验 JWKS 签名后在内存建临时用户并执行查询，令牌过期后后台任务回收该用户。](/images/posts/clickhouse/blog-0575-introducing-jwt-authentication-in-clickhouse-cloud/01-flow.svg)
 
 ## 不再需要预置用户
 

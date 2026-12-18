@@ -24,11 +24,11 @@
 
 举一个例子：我的互联网路由器跑的是 [OpenWrt](https://openwrt.org/)，这是一个自由/开源的 Linux 操作系统，设计目标是替换路由器厂商预装的软件。你可以在[大量受支持的设备](https://openwrt.org/toh/start)上安装 OpenWrt。装上之后，你往往会得到更好的稳定性，以及原厂固件里没有的额外配置选项。
 
-本文要讲的是：如何用 [Grafana Cloud](/products/cloud/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 来监控我那台运行 OpenWrt 的 Linksys WRT1900AC 路由器的运行状况。
+本文要讲的是：如何用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 来监控我那台运行 OpenWrt 的 Linksys WRT1900AC 路由器的运行状况。
 
 ## 前置条件
 
-要把指标发到 Grafana Cloud，我先得注册一个 [Grafana Cloud](/docs/grafana-cloud/quickstart/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 账号并完成初始化。它提供[免费套餐](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，对这类个人项目来说正合适。我很早以前就注册过了，所以今天真正要做的只是准备一个 Prometheus 配置 YAML 文件，并在里面记下我的 Grafana Cloud 用户名，以及用它替代密码的 API key。
+要把指标发到 Grafana Cloud，我先得注册一个 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/quickstart/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 账号并完成初始化。它提供[免费套餐](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，对这类个人项目来说正合适。我很早以前就注册过了，所以今天真正要做的只是准备一个 Prometheus 配置 YAML 文件，并在里面记下我的 Grafana Cloud 用户名，以及用它替代密码的 API key。
 
 你还得有一台配置正确、正在运行 OpenWrt 的路由器，以及局域网内一台能跑 Prometheus 的系统，由它从路由器抓取指标并转发到 Grafana Cloud。
 
@@ -42,7 +42,7 @@
 
 ## 从 OpenWrt 路由器暴露指标
 
-首先要搞清楚的是：怎么从路由器上导出有用的指标。我希望它们是 [Prometheus](/oss/prometheus/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 格式的，这样在 Grafana Cloud 里做可视化最简单。幸运的是，OpenWrt 的包管理器里就有 Prometheus node exporter 相关的包。
+首先要搞清楚的是：怎么从路由器上导出有用的指标。我希望它们是 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 格式的，这样在 Grafana Cloud 里做可视化最简单。幸运的是，OpenWrt 的包管理器里就有 Prometheus node exporter 相关的包。
 
 我们走命令行。需要安装几个包，包括一个 Prometheus node exporter 和一组针对具体指标的 exporter，分别是：
 
@@ -68,7 +68,7 @@ prometheus-node-exporter-lua-wifi \
 prometheus-node-exporter-lua-wifi_stations
 ```
 
-还有其他可用的 Prometheus exporter 包，甚至还有 Prometheus 本体的包——前提是你的路由器有足够大的存储和内存来跑完整版（那样你就可以直接从路由器 remote_write 到 Grafana Cloud 了！）。我之所以选这一组，是因为我找到了[这个社区贡献的仪表盘](/grafana/dashboards/11147?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text)，它已经预配置好使用这组 exporter 输出的指标。
+还有其他可用的 Prometheus exporter 包，甚至还有 Prometheus 本体的包——前提是你的路由器有足够大的存储和内存来跑完整版（那样你就可以直接从路由器 remote_write 到 Grafana Cloud 了！）。我之所以选这一组，是因为我找到了[这个社区贡献的仪表盘](https://grafana.com/grafana/dashboards/11147?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text)，它已经预配置好使用这组 exporter 输出的指标。
 
 默认情况下，我们装的 node exporter 会把数据导出到 localhost 的 9100 端口的 `/metrics`。先测试它是否按预期导出数据。这条命令能跑之前，你可能需要先安装 curl 工具。如果一切正常，你会看到好几屏结构化指标滚动而过。
 
@@ -99,7 +99,7 @@ config prometheus-node-exporter-lua 'main'
 
 最终目标是把指标送到 Grafana Cloud。为此，首先要从局域网内部那个 URL 抓取指标。正如我在[个人博客](https://matthewhelmke.net/2020/12/monitoring-my-ups-with-grafana-cloud/)里提到的，我已经在局域网的一台 Linux 工作站上跑着 Prometheus，并用它把其他指标发到我的 Grafana Cloud 实例。
 
-Prometheus 可以通过一个叫 remote write 的特性，把指标推送到远端位置。要配置 remote write 把指标发到 Grafana Cloud，我得先注册一个 [Grafana Cloud](/docs/grafana-cloud/quickstart/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 账号并完成初始化。我很早以前就做过了，所以今天真正要做的只是编辑 Prometheus 的配置 YAML 文件，插入下面这段代码。当然，我把里面的用户名换成了自己的 Grafana Cloud 用户名，密码位置填的是 API key。
+Prometheus 可以通过一个叫 remote write 的特性，把指标推送到远端位置。要配置 remote write 把指标发到 Grafana Cloud，我得先注册一个 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/quickstart/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 账号并完成初始化。我很早以前就做过了，所以今天真正要做的只是编辑 Prometheus 的配置 YAML 文件，插入下面这段代码。当然，我把里面的用户名换成了自己的 Grafana Cloud 用户名，密码位置填的是 API key。
 
 下面就是要加到 `prometheus.yaml` 配置末尾、通过 `remote_write` 把指标推到我 Grafana Cloud 账号的代码：
 
@@ -119,12 +119,11 @@ Prometheus 可以通过一个叫 remote write 的特性，把指标推送到远�
       - targets: [192.168.1.1:9100']
 ```
 
-{{< figure src="/images/posts/grafana/593-how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus/01-metrics-path.svg"
-    caption="指标链路：路由器上的 Lua node exporter 暴露 9100，局域网内的 Prometheus 抓取后 remote_write 到 Grafana Cloud，面板在云端渲染。" >}}
+![指标链路：路由器上的 Lua node exporter 暴露 9100，局域网内的 Prometheus 抓取后 remote_write 到 Grafana Cloud，面板在云端渲染。](/images/posts/grafana/593-how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus/01-metrics-path.svg)
 
 ## 在 Grafana Cloud 中查看指标
 
-过一会儿，指标就会开始出现在 Grafana Cloud 里。我登录后进入 Dashboards → Manage，点 Import，填入前面提到的那个社区 OpenWrt 面板的 URL：[https://grafana.com/grafana/dashboards/11147](/grafana/dashboards/11147?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text)。
+过一会儿，指标就会开始出现在 Grafana Cloud 里。我登录后进入 Dashboards → Manage，点 Import，填入前面提到的那个社区 OpenWrt 面板的 URL：[https://grafana.com/grafana/dashboards/11147](https://grafana.com/grafana/dashboards/11147?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text)。
 
 导入之后，路由器侧的指标就出现在面板上，看到的正是该社区面板定义的那几行图。
 
@@ -134,7 +133,7 @@ Prometheus 可以通过一个叫 remote write 的特性，把指标推送到远�
 
 整个过程花了我大约几个小时。本来可以更快，但有些细节得我自己摸索，我把它们记录并分享在这篇博文里。
 
-写完这篇文章之后我才知道，Grafana Labs 自家的 [Tom Wilkie](/author/tom/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 为 OpenWrt 写了一个 [init.d 脚本](https://github.com/prometheus/node_exporter/pull/1680)，让你可以在路由器上方便地跑完整版 [Prometheus node_exporter](https://github.com/prometheus/node_exporter)，而不必用上面这些 Lua 版本。此外，他还为 [dnsmasq_exporter](https://github.com/google/dnsmasq_exporter) 写了[类似的脚本](https://github.com/google/dnsmasq_exporter/pull/8)，因为 OpenWrt 本来就安装并运行着 [Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html)。
+写完这篇文章之后我才知道，Grafana Labs 自家的 [Tom Wilkie](https://grafana.com/author/tom/?pg=how-i-monitor-my-openwrt-router-with-grafana-cloud-and-prometheus&plcmt=in-text) 为 OpenWrt 写了一个 [init.d 脚本](https://github.com/prometheus/node_exporter/pull/1680)，让你可以在路由器上方便地跑完整版 [Prometheus node_exporter](https://github.com/prometheus/node_exporter)，而不必用上面这些 Lua 版本。此外，他还为 [dnsmasq_exporter](https://github.com/google/dnsmasq_exporter) 写了[类似的脚本](https://github.com/google/dnsmasq_exporter/pull/8)，因为 OpenWrt 本来就安装并运行着 [Dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html)。
 
 Wilkie 这套方法唯一的障碍是：大多数普通/消费级设备，比如我那台用了六年的 [v1 Linksys WRT-1900ac](https://openwrt.org/toh/hwdata/linksys/linksys_wrt1900ac_v1)，没有足够的存储空间或内存来跑完整版的 Prometheus exporter。不过，对于那些在存储和内存更充裕的设备上运行 OpenWrt 的人来说，这显然更强大，值得一试。
 

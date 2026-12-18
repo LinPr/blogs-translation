@@ -21,7 +21,7 @@
 
 ---
 
-几个月前，我们写过一些 [Grafana 仪表盘](/blog/2019/05/16/worth-a-look-public-grafana-dashboards/)，它们被大型组织出于各种原因公开出来，里面是真实的在线数据。之后我们又跟进写了一篇，深入看了 [GitLab 的公开仪表盘](/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/)——一家自称「荒谬地透明」的公司。
+几个月前，我们写过一些 [Grafana 仪表盘](https://grafana.com/blog/2019/05/16/worth-a-look-public-grafana-dashboards/)，它们被大型组织出于各种原因公开出来，里面是真实的在线数据。之后我们又跟进写了一篇，深入看了 [GitLab 的公开仪表盘](https://grafana.com/blog/2019/06/24/a-look-inside-gitlabs-public-dashboards/)——一家自称「荒谬地透明」的公司。
 
 看 Grafana 用户如何搭建可视化总是很有意思，所以我们决定再做一期盘点。去看看这些仪表盘，找点灵感。
 

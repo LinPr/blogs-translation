@@ -30,8 +30,7 @@
 
 下图把 kubelet 这一段的启动链路拆成五段，右侧对应各段在 v1.27 里的可调整项：
 
-{{< figure src="/images/posts/kubernetes/515-speed-up-pod-startup/01-startup-chain.svg"
-    caption="kubelet 侧的 Pod 启动被拆成五段：同步状态与依赖对象、拉镜像、挂卷、启动期内存回收、感知生命周期事件。v1.27 的改动分散在这五段上，改的都是「等」和「轮询」，不是调度本身。" >}}
+![kubelet 侧的 Pod 启动被拆成五段：同步状态与依赖对象、拉镜像、挂卷、启动期内存回收、感知生命周期事件。v1.27 的改动分散在这五段上，改的都是「等」和「轮询」，不是调度本身。](/images/posts/kubernetes/515-speed-up-pod-startup/01-startup-chain.svg)
 
 ## 并行拉取容器镜像
 
@@ -41,8 +40,7 @@
 
 下图展示关闭串行开关之后，`maxParallelImagePulls` 如何充当并发闸门：
 
-{{< figure src="/images/posts/kubernetes/515-speed-up-pod-startup/02-parallel-pulls.svg"
-    caption="以 n=3 为例：前三个 pull 并发进行，第四个及之后的请求阻塞等待槽位，既不失败也不丢弃。限流只改变排队位置，因此前提是运行时的 image service 本身扛得住并发。" >}}
+![以 n=3 为例：前三个 pull 并发进行，第四个及之后的请求阻塞等待槽位，既不失败也不丢弃。限流只改变排队位置，因此前提是运行时的 image service 本身扛得住并发。](/images/posts/kubernetes/515-speed-up-pod-startup/02-parallel-pulls.svg)
 
 ### 限制并行拉取数量，避免节点被拉镜像压垮
 
@@ -74,7 +72,7 @@
 
 在 Kubernetes v1.27 中，*基于事件*的机制已晋级到 Beta，但仍默认关闭。如果你显式切换到事件驱动的生命周期变化检测，kubelet 启动 Pod 的速度会快于依赖轮询的默认方式。默认机制——轮询生命周期变化——会带来明显的额外开销；它影响 kubelet 并行处理不同任务的能力，并导致性能与可靠性问题。基于这些原因，我们建议把节点切换为使用事件驱动的 Pod 生命周期变化检测。
 
-更多细节见 KEP <https://kep.k8s.io/3386> 以及[从轮询切换到基于 CRI 事件更新容器状态](/docs/tasks/administer-cluster/switch-to-evented-pleg/)。
+更多细节见 KEP <https://kep.k8s.io/3386> 以及[从轮询切换到基于 CRI 事件更新容器状态](https://kubernetes.io/docs/tasks/administer-cluster/switch-to-evented-pleg/)。
 
 ## 必要时上调 Pod 的资源限制
 

@@ -63,8 +63,7 @@
 - 流水线并行（Pipeline Parallelism）
 - 专家并行（Expert Parallelism）
 
-{{< figure src="/images/posts/cncf/1066-what-is-inference-parallelism-and-how-it-works/01-four-parallelisms.svg"
-    caption="四种并行方式切分的维度不同：DP 复制模型分请求，TP 切单层张量，PP 按层号切 stage，EP 把专家子网分散到多卡。" >}}
+![四种并行方式切分的维度不同：DP 复制模型分请求，TP 切单层张量，PP 按层号切 stage，EP 把专家子网分散到多卡。](/images/posts/cncf/1066-what-is-inference-parallelism-and-how-it-works/01-four-parallelisms.svg)
 
 ### 数据并行
 
@@ -152,8 +151,7 @@
 | EP8TP4DP2 | 64 = 8（专家）× 4（张量）× 2（数据） | – 吞吐更高 – 利用率均衡 | – 需要仔细做负载均衡 – 需要大批量 |
 | EP8PP2TP4 | 64 = 8（专家）× 2（流水线）× 4（张量） | – 支持更深的专家 – 扩展灵活 | – 延迟增加 – 同步复杂 |
 
-{{< figure src="/images/posts/cncf/1066-what-is-inference-parallelism-and-how-it-works/02-pp8-tp8.svg"
-    caption="以 64 张卡的 PP8×TP8 为例：每一行是一个流水线 stage，行内 8 张卡按张量切分；总卡数等于两个维度的乘积。" >}}
+![以 64 张卡的 PP8×TP8 为例：每一行是一个流水线 stage，行内 8 张卡按张量切分；总卡数等于两个维度的乘积。](/images/posts/cncf/1066-what-is-inference-parallelism-and-how-it-works/02-pp8-tp8.svg)
 
 ## 如何选择？
 

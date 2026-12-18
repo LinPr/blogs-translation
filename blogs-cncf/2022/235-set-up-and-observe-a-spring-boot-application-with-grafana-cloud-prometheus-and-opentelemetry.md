@@ -71,8 +71,7 @@ docker build -t hello-observability .
 
 下图是这套栈的采集与写入关系：应用只负责产生数据，Grafana Agent 是唯一出口，三个后端各存一种信号，Grafana 再从三个数据源把画面拼起来。
 
-{{< figure src="/images/posts/cncf/235-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/01-pipeline.svg"
-    caption="三种信号共用 Grafana Agent：traces 走 OTLP 4317、logs 走 Loki push API、metrics 走 remote_write，随后由 Grafana 统一查询。" >}}
+![三种信号共用 Grafana Agent：traces 走 OTLP 4317、logs 走 Loki push API、metrics 走 remote_write，随后由 Grafana 统一查询。](/images/posts/cncf/235-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/01-pipeline.svg)
 
 ```
 cd hello-observability/local
@@ -345,8 +344,7 @@ sum by (status) (count_over_time({job="tomcat-access"} | pattern `<*> - - <*> "<
 
 这五条路径的本质是同一条链上的不同入口，如下图所示：任何一个信号都能带着 ID 走到其他两个信号。
 
-{{< figure src="/images/posts/cncf/235-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/02-correlate.svg"
-    caption="关联链路：指标样本上的 exemplar 带着 trace_id 指向 trace，trace 的 span 再指向同一 trace ID 的日志行，所以从任一入口都能横向跳转。" >}}
+![关联链路：指标样本上的 exemplar 带着 trace_id 指向 trace，trace 的 span 再指向同一 trace ID 的日志行，所以从任一入口都能横向跳转。](/images/posts/cncf/235-set-up-and-observe-a-spring-boot-application-with-grafana-cloud-prometheus-and-opentelemetry/02-correlate.svg)
 
 ## 结论
 

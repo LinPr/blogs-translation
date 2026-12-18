@@ -569,7 +569,7 @@ Completed in 178.61135005950928s and 20 iterations with error 1839404623.265372
 
 这产生的簇与之前较小规模子集的结果相似。在 64 核 `m5d.16xlarge` 上用 scikit-learn 跑同样的聚类需要 6132 秒，慢了 34 倍以上！复现这个基准的步骤可以在 notebook 末尾找到，scikit-learn 部分则参照[这些步骤](https://gist.github.com/gingerwizard/979e8e10fca6e0d186bf3eb848eb2628)。
 
-{{< figure src="/images/posts/clickhouse/blog-0609-kmeans-clustering-with-clickhouse/01-flow.svg" caption="K-Means 的一次迭代：从 points 表选出每个点的最近质心写入 Null 引擎的 temp 表，Materialized View 用 avgForEachState 把质心以聚合状态增量写入 AggregatingMergeTree，下一轮再 Merge 回来继续。" >}}
+![K-Means 的一次迭代：从 points 表选出每个点的最近质心写入 Null 引擎的 temp 表，Materialized View 用 avgForEachState 把质心以聚合状态增量写入 AggregatingMergeTree，下一轮再 Merge 回来继续。](/images/posts/clickhouse/blog-0609-kmeans-clustering-with-clickhouse/01-flow.svg)
 
 > 💡 **译注**：这里真正的杠杆不在「SQL 能不能训模型」，而在成本曲线的形状。scikit-learn 的 K-Means 要把全部点读进内存、反复在进程内迭代，于是内存和核数都是硬墙；ClickHouse 把每次迭代变成一次顺序扫描加一次聚合状态写入，内存只跟「块大小 × 并发度」有关，与总行数无关。所以 3M 行到 170M 行不是靠加内存撑过去的，而是靠扫描更快、块大小可调。代价是每轮都要全量扫一遍 points——这也是为什么它适合「一次性聚类 + 周期重训」，而不是在线逐点更新。
 

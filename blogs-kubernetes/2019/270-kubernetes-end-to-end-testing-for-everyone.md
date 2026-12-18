@@ -42,7 +42,7 @@ E2E 测试由几个阶段组成：
 
 下图示意这三个阶段与框架的可选组件之间的关系：
 
-{{< figure src="/images/posts/kubernetes/270-kubernetes-end-to-end-testing-for-everyone/01-e2e-phases.svg" caption="E2E 的三个阶段：自建测试套件按需引入框架的可选部分（providers / viperconfig / bindata），再针对已拉起的集群运行。" >}}
+![E2E 的三个阶段：自建测试套件按需引入框架的可选部分（providers / viperconfig / bindata），再针对已拉起的集群运行。](/images/posts/kubernetes/270-kubernetes-end-to-end-testing-for-everyone/01-e2e-phases.svg)
 
 ## Kubernetes 1.13 中的 E2E 框架改进
 

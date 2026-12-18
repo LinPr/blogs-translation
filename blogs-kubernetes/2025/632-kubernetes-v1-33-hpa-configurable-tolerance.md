@@ -26,7 +26,7 @@ HPA 的扩缩容公式很简单，真正决定「集群稳不稳」的往往是�
 
 ## 它是什么？
 
-[Horizontal Pod Autoscaling](/docs/tasks/run-application/horizontal-pod-autoscale/) 是一个广为人知的 Kubernetes 特性：它让你的工作负载根据资源利用率自动增加或删除副本来调整规模。
+[Horizontal Pod Autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) 是一个广为人知的 Kubernetes 特性：它让你的工作负载根据资源利用率自动增加或删除副本来调整规模。
 
 假设你在一个 Kubernetes 集群里跑着一个 Web 应用，有 50 个副本。你把 HorizontalPodAutoscaler（HPA）配置为基于 CPU 利用率扩缩容，目标利用率为 75%。现在设想所有副本当前的 CPU 利用率是 90%，高于期望的 75%。HPA 会用下面的公式计算所需副本数：
 
@@ -50,13 +50,13 @@ desiredReplicas = ceil(currentReplicas × currentMetricValue / desiredMetricValu
 
 下图说明容差在扩缩容判定中的作用位置：
 
-{{< figure src="/images/posts/kubernetes/632-kubernetes-v1-33-hpa-configurable-tolerance/01-tolerance-loop.svg" caption="HPA 每个同步周期取一次指标，算出期望副本数后先做容差判定：偏离在容差内就什么都不做，超出才真正调整副本数。v1.33 让这个容差可以按 HPA、按扩缩容方向分别设置。" >}}
+![HPA 每个同步周期取一次指标，算出期望副本数后先做容差判定：偏离在容差内就什么都不做，超出才真正调整副本数。v1.33 让这个容差可以按 HPA、按扩缩容方向分别设置。](/images/posts/kubernetes/632-kubernetes-v1-33-hpa-configurable-tolerance/01-tolerance-loop.svg)
 
 > 💡 **译注**：为什么容差要放在「算出期望副本数之后」而不是「取指标之前」？因为迟滞比较的是*比值*而不是绝对值。把 `current/desired` 与 `1 ± tolerance` 相比，意味着容差天然是「相对误差」，与工作负载规模无关——这是它能被安全默认成 10% 的原因。也正因为它是相对量，同样的 10% 在 50 副本上是 5 个 Pod，在 5000 副本上就是 500 个 Pod，绝对幅度随规模线性放大，这才是大集群必须把它调小的根本原因。
 
 ## 我怎么用？
 
-在你的 Kubernetes v1.33 集群上启用 `HPAConfigurableTolerance` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) 之后，就可以为 HorizontalPodAutoscaler 对象添加你想要的容差了。
+在你的 Kubernetes v1.33 集群上启用 `HPAConfigurableTolerance` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) 之后，就可以为 HorizontalPodAutoscaler 对象添加你想要的容差了。
 
 容差出现在 `spec.behavior.scaleDown` 和 `spec.behavior.scaleUp` 字段下，因此扩容与缩容的容差可以不同。一种典型用法是：扩容时指定一个较小的容差（以便快速响应尖峰），缩容时指定较大的容差（避免因指标小幅波动而过快地增删副本）。
 

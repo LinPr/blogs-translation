@@ -48,7 +48,7 @@ native histogram 不再为每一个桶边界导出一条独立时间序列，而
 
 两者在序列数量与精度来源上的根本差异如下：
 
-{{< figure src="/images/posts/kubernetes/765-kubernetes-v1-37-native-histograms-beta/01-classic-vs-native.svg" caption="classic histogram 用固定 le 边界换「可预测」，代价是每桶一条序列与插值误差；native histogram 把桶结构收进一条序列的 schema / span 里，桶边界随观测范围自适应。" >}}
+![classic histogram 用固定 le 边界换「可预测」，代价是每桶一条序列与插值误差；native histogram 把桶结构收进一条序列的 schema / span 里，桶边界随观测范围自适应。](/images/posts/kubernetes/765-kubernetes-v1-37-native-histograms-beta/01-classic-vs-native.svg)
 
 ## native histogram 在 Kubernetes 中如何工作
 
@@ -56,7 +56,7 @@ native histogram 不再为每一个桶边界导出一条独立时间序列，而
 
 下图展示了 native histogram 指标在 Kubernetes 各组件中被处理与暴露的过程。
 
-{{< figure src="/images/posts/kubernetes/765-kubernetes-v1-37-native-histograms-beta/02-dual-exposition.svg" caption="component-base/metrics 是所有组件共用的 histogram 实现：指标记录一次观测后，同一个载荷里既保留 classic bucket（供 text 抓取），也带上 native span（供 Protobuf 抓取）。" >}}
+![component-base/metrics 是所有组件共用的 histogram 实现：指标记录一次观测后，同一个载荷里既保留 classic bucket（供 text 抓取），也带上 native span（供 Protobuf 抓取）。](/images/posts/kubernetes/765-kubernetes-v1-37-native-histograms-beta/02-dual-exposition.svg)
 
 ### 1. 双路暴露，零破坏性变更
 
@@ -98,7 +98,7 @@ KEP-5808 的一项核心设计要求是**对现有可观测性栈零干扰**。�
       always_scrape_classic_histograms: true  # Recommended during transition
   ```
 
-  你必须阅读 Native Histograms 文档中[迁移仪表盘与告警](/docs/reference/instrumentation/native-histograms/#migrating-dashboards-and-alerts)一节的注意事项。概括来说：在过渡期内始终设置 `always_scrape_classic_histograms: true`。没有这个设置，Prometheus 将只接收 native 格式，并**停止接收**经典的 `_bucket`、`_count` 和 `_sum` 序列。设置 `always_scrape_classic_histograms: true` 可以确保现有仪表盘（`histogram_quantile(..._bucket...)`）和告警在你完成迁移之前继续工作。
+  你必须阅读 Native Histograms 文档中[迁移仪表盘与告警](https://kubernetes.io/docs/reference/instrumentation/native-histograms/#migrating-dashboards-and-alerts)一节的注意事项。概括来说：在过渡期内始终设置 `always_scrape_classic_histograms: true`。没有这个设置，Prometheus 将只接收 native 格式，并**停止接收**经典的 `_bucket`、`_count` 和 `_sum` 序列。设置 `always_scrape_classic_histograms: true` 可以确保现有仪表盘（`histogram_quantile(..._bucket...)`）和告警在你完成迁移之前继续工作。
 - **Prometheus 2.40 – 2.x**：通过启动参数全局启用 Native Histograms：
 
   ```

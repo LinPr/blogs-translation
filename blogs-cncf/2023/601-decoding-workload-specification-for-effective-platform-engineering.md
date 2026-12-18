@@ -64,7 +64,7 @@
 
 下图示意同一份 `score.yaml` 如何被不同实现翻译成目标平台的配置：
 
-{{< figure src="/images/posts/cncf/601-decoding-workload-specification-for-effective-platform-engineering/01-score-fanout.svg" caption="Score 的核心思路：开发者只写一份平台无关的 score.yaml，由不同实现翻译成 docker-compose.yaml、Helm values.yaml 或平台自定义配置。" >}}
+![Score 的核心思路：开发者只写一份平台无关的 score.yaml，由不同实现翻译成 docker-compose.yaml、Helm values.yaml 或平台自定义配置。](/images/posts/cncf/601-decoding-workload-specification-for-effective-platform-engineering/01-score-fanout.svg)
 
 #### Score 转 YAML 示例
 

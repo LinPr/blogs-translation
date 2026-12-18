@@ -40,7 +40,7 @@ CI/CD 系统并非没有自身挑战。破坏 CI/CD 流水线顺畅运行的三�
 
 ### 偶发失败（flakiness）
 
-[偶发失败的测试](/blog/2023/02/09/how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/?pg=blog&plcmt=body-txt)是 CI/CD 方程中的不可预测变量。当测试在代码没有任何改动的情况下产出不同结果（通过或失败），它就被认为「flaky」。偶发失败通常有几个原因：
+[偶发失败的测试](https://grafana.com/blog/2023/02/09/how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/?pg=blog&plcmt=body-txt)是 CI/CD 方程中的不可预测变量。当测试在代码没有任何改动的情况下产出不同结果（通过或失败），它就被认为「flaky」。偶发失败通常有几个原因：
 
 - **外部依赖与环境问题。** 依赖外部服务、数据库或特定环境配置的测试，在这些依赖不能稳定可用时会产出不可预测的结果。如果环境没有正确设置或被意外拆除，也会出现这种情况。本质上，前次测试的残留或外部服务的不可用都会扭曲结果，使其不可靠。
 - **竞态条件。** 当系统行为依赖于不可控事件的顺序或时机时，就会出现竞态。尤其在异步操作中，若事件顺序不可预测而未妥善管理，就会导致零散失败。
@@ -78,7 +78,7 @@ Grafana Labs 优化 CI/CD 可观测性的路径始自一个单一焦点。交付
 
 我们意识到，虽然我们有丰富的工具来观测运行中的软件，但交付过程同样可以从同等程度的洞察中受益。
 
-为填补这一空白，我们最初写了一个自定义 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) exporter，给我们带来了新的数据流入。我们设计了 dashboard，以视觉上直观的方式呈现信息，以便一眼把握 CI/CD 健康度，并为最关心的事项配上告警。
+为填补这一空白，我们最初写了一个自定义 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) exporter，给我们带来了新的数据流入。我们设计了 dashboard，以视觉上直观的方式呈现信息，以便一眼把握 CI/CD 健康度，并为最关心的事项配上告警。
 
 这里举两个我们为确保可观测性成为 CI/CD 过程一部分所做的改动：
 
@@ -105,7 +105,7 @@ Grafana Labs 优化 CI/CD 可观测性的路径始自一个单一焦点。交付
 
 GraCIe 是一个有主见的 Grafana 应用插件，我们正在构建它，为用户提供理解自己 CI/CD 系统的简便方式。它很适合评估构建性能、识别测试结果中的不一致，以及分析构建输出。该应用简化了这些流程，目标是毫不费力地交付关于流水线的洞察。
 
-借助 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 与 Prometheus 的能力，我们为一个全新领域 —— 即 CI/CD 可观测性 —— 构建了有主见的体验，因为它归根结底依赖与更成熟的可观测性用例相同的遥测信号。此外，依靠 OpenTelemetry，GraCIe 几乎能与任何 CI/CD 平台无缝协作，无需定制化设置或配置，就能给用户同样出色的洞察。
+借助 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 与 Prometheus 的能力，我们为一个全新领域 —— 即 CI/CD 可观测性 —— 构建了有主见的体验，因为它归根结底依赖与更成熟的可观测性用例相同的遥测信号。此外，依靠 OpenTelemetry，GraCIe 几乎能与任何 CI/CD 平台无缝协作，无需定制化设置或配置，就能给用户同样出色的洞察。
 
 %3Aquality(90)%2F&w=3840&q=75)%3Aquality(90)%2F&w=3840&q=75)
 

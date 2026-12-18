@@ -21,13 +21,13 @@ OpenTelemetry 是一个颇受欢迎的开源项目，用于对应用插桩、生
 
 ---
 
-在 Grafana Labs，我们[完全投入 OpenTelemetry 项目](/blog/2024/01/31/opentelemetry-and-grafana-labs-whats-new-and-whats-next/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)与社区。我们持续专注于把兼容性构建进开源项目与产品中，并帮助用户把 OpenTelemetry 与 Grafana 结合起来推进可观测性策略。
+在 Grafana Labs，我们[完全投入 OpenTelemetry 项目](https://grafana.com/blog/2024/01/31/opentelemetry-and-grafana-labs-whats-new-and-whats-next/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)与社区。我们持续专注于把兼容性构建进开源项目与产品中，并帮助用户把 OpenTelemetry 与 Grafana 结合起来推进可观测性策略。
 
 顺着这个方向，今天我们推出 `grafana/otel-lgtm` —— 一个让你能轻松用 OpenTelemetry 起步开源监控的 Docker 镜像。
 
 我们将看看 `grafana/otel-lgtm` 如何工作、如何运行这个镜像、如何用 OpenTelemetry 数据填充数据库，以及如何跑查询。最后，我们简要探讨如何用 `grafana/otel-lgtm` 对 OpenTelemetry 应用做自动化集成测试。
 
-**注意：**`grafana/otel-lgtm` Docker 镜像是一个开源的 OpenTelemetry 后端，面向开发、演示与测试环境。如果你在寻找生产可用、开箱即用的方案，以便用 OpenTelemetry 与 Prometheus 监控应用并最小化 MTTR，你应该试试 [Grafana Cloud Application Observability](/products/cloud/application-observability/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)。
+**注意：**`grafana/otel-lgtm` Docker 镜像是一个开源的 OpenTelemetry 后端，面向开发、演示与测试环境。如果你在寻找生产可用、开箱即用的方案，以便用 OpenTelemetry 与 Prometheus 监控应用并最小化 MTTR，你应该试试 [Grafana Cloud Application Observability](https://grafana.com/products/cloud/application-observability/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)。
 
 ## Docker 镜像快速概览
 
@@ -84,11 +84,11 @@ export OTEL_METRIC_EXPORT_INTERVAL=500
 
 ## 在 Grafana Explore 中执行查询
 
-除了浏览示例仪表盘，你还可以用 [Grafana Explore](/docs/grafana/latest/explore/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)手动执行查询。在 Explore 视图左上角的下拉列表中选择数据源。
+除了浏览示例仪表盘，你还可以用 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)手动执行查询。在 Explore 视图左上角的下拉列表中选择数据源。
 
-- *[Prometheus](/docs/grafana/latest/datasources/prometheus/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](/docs/grafana/latest/datasources/prometheus/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)让你对 metrics 数据库执行 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 查询。如果你不熟悉 PromQL，可以用查询构建器从下拉菜单中选择指标。
-- *[Tempo](/docs/grafana/latest/datasources/tempo/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](/docs/grafana/latest/datasources/tempo/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)让你对 trace 数据库执行 [TraceQL](/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。如果你不熟悉 TraceQL，可以用查询构建器通过下拉菜单搜索 trace。
-- *[Loki](/docs/grafana/latest/datasources/loki/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](/docs/grafana/latest/datasources/loki/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)用于用 [LogQL](/docs/loki/latest/query/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 探索日志。如果你不熟悉 LogQL，可以用 label 浏览器按 label 选择日志。
+- *[Prometheus](https://grafana.com/docs/grafana/latest/datasources/prometheus/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](https://grafana.com/docs/grafana/latest/datasources/prometheus/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)让你对 metrics 数据库执行 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 查询。如果你不熟悉 PromQL，可以用查询构建器从下拉菜单中选择指标。
+- *[Tempo](https://grafana.com/docs/grafana/latest/datasources/tempo/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](https://grafana.com/docs/grafana/latest/datasources/tempo/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)让你对 trace 数据库执行 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。如果你不熟悉 TraceQL，可以用查询构建器通过下拉菜单搜索 trace。
+- *[Loki](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)* [数据源](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)用于用 [LogQL](https://grafana.com/docs/loki/latest/query/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 探索日志。如果你不熟悉 LogQL，可以用 label 浏览器按 label 选择日志。
 
 ### 用 PromQL 查询 OpenTelemetry metrics
 
@@ -110,7 +110,7 @@ OpenTelemetry 把标准指标名与属性名定义为[语义约定](https://open
 
 ### 用 TraceQL 查询 OpenTelemetry metrics
 
-在 Grafana Explore 中切换到 Tempo 数据源，就能对 Tempo 数据库执行 [TraceQL](/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。下面是一个简单示例，查询所有包含名为 `rolldice` 的服务的 trace（`rolldice` 是 [Github.com/grafana/docker-otel-lgtm](http://github.com/grafana/docker-otel-lgtm) 上 `examples/` 目录里的示例服务之一）：
+在 Grafana Explore 中切换到 Tempo 数据源，就能对 Tempo 数据库执行 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。下面是一个简单示例，查询所有包含名为 `rolldice` 的服务的 trace（`rolldice` 是 [Github.com/grafana/docker-otel-lgtm](http://github.com/grafana/docker-otel-lgtm) 上 `examples/` 目录里的示例服务之一）：
 
 `{.service.name="rolldice"}`
 
@@ -118,11 +118,11 @@ OpenTelemetry 的[语义约定](https://opentelemetry.io/docs/specs/semconv/http
 
 `{.service.name="rolldice" && .http.response.status_code=500}`
 
-TraceQL 是一门强大的查询语言，它不仅能按属性过滤，还能按时间与时长过滤。此外，它还提供 `count()`、`avg()`、`min()`、`max()` 与 `sum()` 这类聚合。看[文档](/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)了解更多。
+TraceQL 是一门强大的查询语言，它不仅能按属性过滤，还能按时间与时长过滤。此外，它还提供 `count()`、`avg()`、`min()`、`max()` 与 `sum()` 这类聚合。看[文档](https://grafana.com/docs/tempo/latest/traceql/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)了解更多。
 
 ### 用 LogQL 查询 OpenTelemetry logs
 
-在 Grafana Explore 中切换到 Loki 数据源，就能对 Loki 数据库执行 [LogQL](/docs/loki/latest/query/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。***注意：**本节是「用 Loki 2.x 查询 OpenTelemetry 日志」的入门介绍。不过随着[即将到来的 Loki 3.x 发布](/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)，情况会有显著变化 —— Loki 3.x 将不再用 JSON 表示 OpenTelemetry 日志。*
+在 Grafana Explore 中切换到 Loki 数据源，就能对 Loki 数据库执行 [LogQL](https://grafana.com/docs/loki/latest/query/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text) 查询。***注意：**本节是「用 Loki 2.x 查询 OpenTelemetry 日志」的入门介绍。不过随着[即将到来的 Loki 3.x 发布](https://grafana.com/blog/2023/12/20/the-concise-guide-to-grafana-loki-everything-you-need-to-know-about-labels/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)，情况会有显著变化 —— Loki 3.x 将不再用 JSON 表示 OpenTelemetry 日志。*
 
 OpenTelemetry 日志除了实际的日志正文之外，还包含元数据。今天，`grafana/otel-lgtm` 使用 [Loki exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/lokiexporter/README.md)把 OpenTelemetry 日志转换成 Loki 格式。Loki exporter 会把 OpenTelemetry 日志格式化为 JSON blob。
 
@@ -154,7 +154,7 @@ OpenTelemetry 日志除了实际的日志正文之外，还包含元数据。今
 
 然后，运行你的测试场景，向 Docker 容器发送 OpenTelemetry 信号。
 
-最后，用 Grafana 的 [HTTP API](/docs/grafana/latest/developers/http_api/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)对这些数据源执行查询，验证预期的遥测信号存在。
+最后，用 Grafana 的 [HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/?pg=an-opentelemetry-backend-in-a-docker-image-introducing-grafana-otel-lgtm&plcmt=in-text)对这些数据源执行查询，验证预期的遥测信号存在。
 
 下面的示例用 `curl` 命令演示这些请求如何工作。在你的测试里，请用你喜欢的 HTTP 客户端代替 `curl`。
 
@@ -237,7 +237,7 @@ curl --user "admin:admin" \
 
 > 💡 **译注**：几个实操要点。第一，`OTEL_METRIC_EXPORT_INTERVAL` 单位是**毫秒**，所以示例里的 `500` 表示 0.5 秒，而不是 500 秒 —— 做本地实验时把它调小就是为了不用干等 60 秒。第二，`http.server.request.duration` 是 OTel 的**指标名**（点号分隔），落到 Prometheus 后会变成 `http_server_request_duration_seconds_*`（下划线 + 单位后缀），两套命名不能混着写 —— 这是 OTel 与 Prometheus 兼容层最容易踩的坑。第三，Loki 2.x 用 JSON blob 存 OTel 日志，所以需要 `| json | line_format "{{.body}}"` 才能读出正文；Loki 3.0 原生支持 OTel 日志后这一步就不需要了（该改动见 1464 那篇）。第四，这个镜像明确**不适用于生产** —— 它用的是本地文件系统存储、单实例、无鉴权（admin/admin），生产请用 Grafana Cloud Application Observability 或自己搭高可用 LGTM。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

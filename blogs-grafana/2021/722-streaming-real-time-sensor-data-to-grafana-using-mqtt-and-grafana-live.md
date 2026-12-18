@@ -8,7 +8,7 @@
 
 ## 核心要点
 
-- Grafana 8.0 随 [Grafana Live](/docs/grafana/latest/live/) 一起提供了 streaming API，后端数据源插件可以直接往这个通道里推数据，不再需要为每类实时数据自建前端。
+- Grafana 8.0 随 [Grafana Live](https://grafana.com/docs/grafana/latest/live/) 一起提供了 streaming API，后端数据源插件可以直接往这个通道里推数据，不再需要为每类实时数据自建前端。
 - 完整演示链路是：Bosch BMI160 IMU（6DOF）经 I²C 接树莓派，Python 脚本把加速度计与陀螺仪数据发布到本机 Mosquitto broker，再由 Grafana 的 MQTT Datasource 插件订阅后注入 Grafana Live。
 - 插件内部同时承担两件事：用内建的 MQTT client 订阅 topic，再调用 Grafana Live 的 streaming API 把消息发布到事件流。
 - dashboard 侧用 time series 面板分别展示三轴数值，用 timeline 面板检测三个轴上的「是否发生运动」。
@@ -22,7 +22,7 @@
 
 在机器人（robotics）和自动化（automation）领域，一个反复出现的需求是：采集并可视化来自传感器、执行器这类硬件组件的实时数据。这些数据能反映系统整体的运行状态，也有助于诊断随着时间推移可能出现的潜在问题。
 
-以往，要把这类数据实时流到主流分析与可视化工具（包括 Grafana）的 dashboard 上，往往需要相当多的定制开发工作和复杂的工具链。但自 [Grafana 8.0 发布](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/) 起，借助 [Grafana Live](/docs/grafana/latest/live/) 特性引入的新 streaming API，实时数据的流式传输与可视化变得容易得多。
+以往，要把这类数据实时流到主流分析与可视化工具（包括 Grafana）的 dashboard 上，往往需要相当多的定制开发工作和复杂的工具链。但自 [Grafana 8.0 发布](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/) 起，借助 [Grafana Live](https://grafana.com/docs/grafana/latest/live/) 特性引入的新 streaming API，实时数据的流式传输与可视化变得容易得多。
 
 *（说明：我们所说的「实时」是指「软实时」（soft real-time）。因为存在网络延迟、垃圾回收周期、协议限制等因素，消息投递的延迟可能达到几百毫秒。）*
 
@@ -32,7 +32,7 @@
 
 [MQTT](https://en.wikipedia.org/wiki/MQTT) 是一种轻量级的发布-订阅（publish-subscribe）网络协议，通常用于设备之间基于 TCP/IP 的消息传递。它最初由 IBM 开发，如今 [MQTT](https://mqtt.org/) 协议已在带宽受限、对数据传输紧凑性有严格要求的机器间通信场景中被广泛使用。
 
-[Grafana Live](/docs/grafana/latest/live/) 是内建于 Grafana 的实时消息引擎，随 [v8.0 版本](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/) 一起引入。它基于发布-订阅框架，通过 [WebSocket](https://en.wikipedia.org/wiki/WebSocket) 协议通信，允许任意类型的事件数据在其发生的瞬间推送到前端客户端。
+[Grafana Live](https://grafana.com/docs/grafana/latest/live/) 是内建于 Grafana 的实时消息引擎，随 [v8.0 版本](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/) 一起引入。它基于发布-订阅框架，通过 [WebSocket](https://en.wikipedia.org/wiki/WebSocket) 协议通信，允许任意类型的事件数据在其发生的瞬间推送到前端客户端。
 
 为了演示一个贴近真实的场景，我们使用了一块简单的、基于 [IMU](https://en.wikipedia.org/wiki/Inertial_measurement_unit) 的[姿态传感](https://en.wikipedia.org/wiki/Attitude_control#Sensors)板，把它接到 [Raspberry Pi](https://www.raspberrypi.org/) 上，通过 MQTT 同时推送加速度计和陀螺仪的数据。
 
@@ -42,11 +42,11 @@
 
 下图是这条链路的一个简化视图：
 
-{{< figure src="/images/posts/grafana/722-streaming-real-time-sensor-data-to-grafana-using-mqtt-and-grafana-live/01-mqtt-to-grafana.svg" caption="IMU 经 I²C 接 Pi，Python 脚本把数据 publish 到 Mosquitto；Grafana 侧的 MQTT 插件订阅 topic，再经 Live streaming API 广播给浏览器里的 dashboard。" >}}
+![IMU 经 I²C 接 Pi，Python 脚本把数据 publish 到 Mosquitto；Grafana 侧的 MQTT 插件订阅 topic，再经 Live streaming API 广播给浏览器里的 dashboard。](/images/posts/grafana/722-streaming-real-time-sensor-data-to-grafana-using-mqtt-and-grafana-live/01-mqtt-to-grafana.svg)
 
 > 💡 **译注**：这个设计里有一个容易被忽略的分工——**「协议适配」被放在 Grafana 之外**。MQTT broker 负责设备与后端的解耦（设备只要会 publish，不需要知道谁在消费），而 Grafana 只做最后一段「订阅后广播」。好处是接入新协议不需要改 Grafana 本身；代价是 Grafana 无法对上游数据做任何形式的历史回查——Live 通道里流过的东西，不落库。
 
-dashboard 方面，我们使用了 [time-series](/docs/grafana/latest/panels/visualizations/time-series/) 面板（在 [v7.4 版本](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/#next-generation-graph-panel) 中预览过），把加速度计和陀螺仪各轴的数据分别可视化。同时，我们用新发布的 [timeline](/docs/grafana/latest/panels/visualizations/state-timeline/) 面板来检测三个轴中任意一个轴上的运动。在异常和不平衡表现为围绕某个轴的过度运动或旋转的系统中，这类可视化非常有用。更进一步，对于配备了复杂[姿态控制](https://en.wikipedia.org/wiki/Attitude_control)机制、需要维持稳定性和功能性的动态系统来说，这类 dashboard 对于保持全局掌控可能至关重要。
+dashboard 方面，我们使用了 [time-series](https://grafana.com/docs/grafana/latest/panels/visualizations/time-series/) 面板（在 [v7.4 版本](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/#next-generation-graph-panel) 中预览过），把加速度计和陀螺仪各轴的数据分别可视化。同时，我们用新发布的 [timeline](https://grafana.com/docs/grafana/latest/panels/visualizations/state-timeline/) 面板来检测三个轴中任意一个轴上的运动。在异常和不平衡表现为围绕某个轴的过度运动或旋转的系统中，这类可视化非常有用。更进一步，对于配备了复杂[姿态控制](https://en.wikipedia.org/wiki/Attitude_control)机制、需要维持稳定性和功能性的动态系统来说，这类 dashboard 对于保持全局掌控可能至关重要。
 
 ## 演示
 
@@ -56,7 +56,7 @@ dashboard 方面，我们使用了 [time-series](/docs/grafana/latest/panels/vis
 
 这个简单的应用说明了 Grafana 中新的 streaming API 有多强大，尤其是当它与各种不同的可视化类型配合时——它们都原生支持这一特性。借助 Grafana 灵活的插件化架构，这为各种通信协议和硬件平台的数据流式接入打开了大门。
 
-如果你有兴趣为自己的应用实现流式能力，一定要看看我们关于开发自己的[流式后端数据源](/tutorials/build-a-streaming-data-source-plugin/)插件的指南。
+如果你有兴趣为自己的应用实现流式能力，一定要看看我们关于开发自己的[流式后端数据源](https://grafana.com/tutorials/build-a-streaming-data-source-plugin/)插件的指南。
 
 ---
 

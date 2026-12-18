@@ -20,15 +20,15 @@
 
 ---
 
-我们[最近发布了 Grafana Enterprise Logs](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)，它是 [Grafana Enterprise Stack](/products/enterprise/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text) 的最新成员，专为大型组织在自己的基础设施上组合并扩展可观测性而打造。
+我们[最近发布了 Grafana Enterprise Logs](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)，它是 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text) 的最新成员，专为大型组织在自己的基础设施上组合并扩展可观测性而打造。
 
-Grafana Enterprise Logs 由云原生日志聚合开源项目 [Grafana Loki](/oss/loki/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text) 驱动，并由该项目的 maintainers 构建，它在日志索引、存储和管理控制上提供了一套独特的做法，让公司能够安全地大规模运行它。
+Grafana Enterprise Logs 由云原生日志聚合开源项目 [Grafana Loki](https://grafana.com/oss/loki/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text) 驱动，并由该项目的 maintainers 构建，它在日志索引、存储和管理控制上提供了一套独特的做法，让公司能够安全地大规模运行它。
 
 我做了这段简短的 demo，展示用 Grafana Enterprise Logs 的管理界面为你的团队创建并使用新的实例和访问策略有多么简单。
 
 > 🎬 视频：[Grafana Enterprise Logs - First Look](https://www.youtube.com/watch?v=3_QnLAw4Q4Y)（Grafana 官方 YouTube 频道）
 
-希望你喜欢这次对 Grafana Enterprise Logs 的初体验。想更深入了解，请务必报名 3 月 18 日的 webinar：[「Grafana Enterprise Logs: Logging with security and scale」](/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)。你也可以[在文档里进一步了解 Grafana Enterprise Logs](/docs/enterprise-logs/latest/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)，如果想试用，请[联系我们](/contact?about=grafana-enterprise-logs&pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)！
+希望你喜欢这次对 Grafana Enterprise Logs 的初体验。想更深入了解，请务必报名 3 月 18 日的 webinar：[「Grafana Enterprise Logs: Logging with security and scale」](https://grafana.com/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)。你也可以[在文档里进一步了解 Grafana Enterprise Logs](https://grafana.com/docs/enterprise-logs/latest/?pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)，如果想试用，请[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs&pg=video-watch-this-first-look-demo-of-the-new-grafana-enterprise-logs&plcmt=in-text)！
 
 > 💡 **译注**：这里「instance 与 access policy」两个概念值得点明——它们是 Loki 多租户模型的两种企业级封装。Loki 里租户由 `X-Scope-OrgID` 头区分，落地到产品上就变成了「实例」这个资源单元；而 access policy 决定哪个 token 能写哪个实例、能查哪些 label，等于把原来靠网关和手配 header 完成的隔离，收进了带审计的管理界面。所以 demo 展示的不是「安装」，而是「把一套 Loki 集群切成多个团队的可用资源」——这正是自托管大型组织最费人力的部分。
 

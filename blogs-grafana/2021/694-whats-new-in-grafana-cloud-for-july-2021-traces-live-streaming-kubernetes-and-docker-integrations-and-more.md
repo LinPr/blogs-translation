@@ -21,7 +21,7 @@
 
 ---
 
-如果你还不熟悉，[Grafana Cloud](/products/cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text) 是上手可观测性最省事的方式——metrics（[Prometheus](/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text) 与 Graphite）、logs（[Grafana Loki](/oss/loki/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)）、traces（[Grafana Tempo](/oss/tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)）和 dashboard 一站搞定。我们提供[免费与付费的 Grafana Cloud 套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)适配各种场景——你现在就可以[免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+如果你还不熟悉，[Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text) 是上手可观测性最省事的方式——metrics（[Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text) 与 Graphite）、logs（[Grafana Loki](https://grafana.com/oss/loki/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)）、traces（[Grafana Tempo](https://grafana.com/oss/tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)）和 dashboard 一站搞定。我们提供[免费与付费的 Grafana Cloud 套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)适配各种场景——你现在就可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 以下是这个月你该知道的新能力。
 
@@ -37,9 +37,9 @@
 
 **了解更多、开始使用：**
 
-- [查看文档](/docs/grafana-cloud/how-do-i/set-up-and-use-tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [阅读博客](/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [观看演示](/go/grafanaconline/2021/grafana-tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/how-do-i/set-up-and-use-tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [阅读博客](https://grafana.com/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [观看演示](https://grafana.com/go/grafanaconline/2021/grafana-tempo/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## Grafana Cloud 提供 Grafana 8.0：新可视化、实时流等
 
@@ -47,27 +47,27 @@ Grafana 8.0 的目标是提供新的、更好的数据可视化方式，让你�
 
 **了解更多、开始使用：**
 
-- [查看文档](/docs/grafana-cloud/quickstart/faq_grafana8/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [阅读博客](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [观看演示](/go/grafanaconline/2021/grafana-8/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/quickstart/faq_grafana8/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [阅读博客](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [观看演示](https://grafana.com/go/grafanaconline/2021/grafana-8/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## 新的 Cloud integrations 带来开箱即用的服务仪表盘
 
 Grafana Cloud integrations 把 Grafana Agent、为此定制的 Grafana 仪表盘和一套合理的告警默认值打包在一起，让你能快速开始观测自己的服务。以下是新增的 integration：
 
-- [Kubernetes integration](/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [RabbitMQ integration](/blog/2021/06/01/monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [NGINX integration](/blog/2021/06/07/monitor-key-metrics-and-visitor-demographics-in-nginx-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [HAProxy integration](/docs/grafana-cloud/reference/integrations/integration-haproxy/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Docker integration](/docs/grafana-cloud/reference/integrations/integration-docker/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [JIRA integration](/docs/grafana-cloud/reference/integrations/integration-jira/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Kubernetes integration](https://grafana.com/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [RabbitMQ integration](https://grafana.com/blog/2021/06/01/monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [NGINX integration](https://grafana.com/blog/2021/06/07/monitor-key-metrics-and-visitor-demographics-in-nginx-with-the-new-grafana-cloud-integration/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [HAProxy integration](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-haproxy/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Docker integration](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-docker/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [JIRA integration](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-jira/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
-完整列表见[这里](/docs/grafana-cloud/reference/integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)。
+完整列表见[这里](https://grafana.com/docs/grafana-cloud/reference/integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)。
 
 **了解更多、开始使用：**
 
-- [查看文档](/docs/grafana-cloud/how-do-i/install-and-manage-integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [阅读博客](/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/how-do-i/install-and-manage-integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [阅读博客](https://grafana.com/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## 新数据源插件：数据存在哪都能可视化
 
@@ -75,17 +75,17 @@ Grafana Cloud integrations 把 Grafana Agent、为此定制的 Grafana 仪表盘
 
 以下是最近值得一看的插件：
 
-- [Humio](/blog/2021/06/03/visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Redis](/blog/2021/05/24/new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Telegraf](/blog/2021/04/05/using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Tencent Cloud](/blog/2021/04/14/easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Strava](/blog/2021/05/20/whats-new-in-the-updated-strava-plugin-for-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Humio](https://grafana.com/blog/2021/06/03/visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Redis](https://grafana.com/blog/2021/05/24/new-plugins-connect-almost-all-of-redis-for-monitoring-and-visualization-in-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Telegraf](https://grafana.com/blog/2021/04/05/using-telegraf-plugins-to-visualize-industrial-iot-data-with-the-grafana-cloud-hosted-prometheus-service/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Tencent Cloud](https://grafana.com/blog/2021/04/14/easily-monitor-your-tencent-cloud-services-with-the-new-grafana-plugin/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Strava](https://grafana.com/blog/2021/05/20/whats-new-in-the-updated-strava-plugin-for-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 **了解更多：**
 
-- [查看文档](/docs/grafana/latest/plugins/installation/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text#install-plugin-on-grafana-cloud)
-- [浏览可用插件](/grafana/plugins?pg=hp&plcmt=lt-box-plugins)
-- [观看演示](/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana/latest/plugins/installation/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text#install-plugin-on-grafana-cloud)
+- [浏览可用插件](https://grafana.com/grafana/plugins?pg=hp&plcmt=lt-box-plugins)
+- [观看演示](https://grafana.com/go/grafanaconline/2021/plugins/single-pane-of-glass-observability/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## 更新后的 synthetic monitoring 插件换了种方式展示检查
 
@@ -93,24 +93,24 @@ Grafana Cloud integrations 把 Grafana Agent、为此定制的 Grafana 仪表盘
 
 **了解更多、开始使用：**
 
-- [查看文档](/docs/grafana-cloud/how-do-i/synthetic-monitoring/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [查看 changelog](/grafana/plugins/grafana-synthetic-monitoring-app/?tab=changelog&pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [观看演示](/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/how-do-i/synthetic-monitoring/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看 changelog](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app/?tab=changelog&pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [观看演示](https://grafana.com/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## 你可能错过了：用 Grafana Cloud 做优化的新资料
 
 **有趣的使用场景：**
 
-- [用 Grafana Cloud 提升制造工厂效率](/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [精简高效的监控机器：任意规模下的 Grafana](/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=intro-to-prometheus-and-grafana&plcmt=in-text)
-- [如何把树莓派接入 Grafana Cloud 并监控它](/go/webinar/how-to-connect-and-monitor-your-raspberry-pi-with-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [用 Philips Hue 和 Grafana 把家庭办公室变成 NOC 作战室](/blog/2021/05/27/turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [用 Grafana Cloud 提升制造工厂效率](https://grafana.com/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [精简高效的监控机器：任意规模下的 Grafana](https://grafana.com/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=intro-to-prometheus-and-grafana&plcmt=in-text)
+- [如何把树莓派接入 Grafana Cloud 并监控它](https://grafana.com/go/webinar/how-to-connect-and-monitor-your-raspberry-pi-with-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [用 Philips Hue 和 Grafana 把家庭办公室变成 NOC 作战室](https://grafana.com/blog/2021/05/27/turn-your-home-office-into-a-noc-room-with-philips-hue-and-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 **技巧与窍门：**
 
-- [Prometheus 与 Grafana Cloud 入门](/go/webinar/intro-to-prometheus-and-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [Prometheus remote write 的未来](/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [如何用 Grafana Cloud 大规模搭建并可视化 synthetic monitoring](/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Prometheus 与 Grafana Cloud 入门](https://grafana.com/go/webinar/intro-to-prometheus-and-grafana/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [Prometheus remote write 的未来](https://grafana.com/blog/2021/05/26/the-future-of-prometheus-remote-write/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [如何用 Grafana Cloud 大规模搭建并可视化 synthetic monitoring](https://grafana.com/go/grafanaconline/2021/synthetic-monitoring-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ## 接下来会有什么
 
@@ -120,9 +120,9 @@ Grafana Cloud 告警很快会有一套丰富得多的界面，用来管理和查
 
 **了解更多：**
 
-- [查看文档](/docs/grafana-cloud/how-do-i/alerts/grafana-cloud-alerting/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [阅读博客](/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
-- [观看演示](/go/grafanaconline/2021/alerting/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/how-do-i/alerts/grafana-cloud-alerting/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [阅读博客](https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
+- [观看演示](https://grafana.com/go/grafanaconline/2021/alerting/?pg=whats-new-in-grafana-cloud-for-july-2021-traces-live-streaming-kubernetes-and-docker-integrations-and-more&plcmt=in-text)
 
 ---
 

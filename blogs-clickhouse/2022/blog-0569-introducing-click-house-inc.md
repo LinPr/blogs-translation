@@ -42,7 +42,7 @@ ClickHouse 最显著的优势是极高的查询处理速度和数据存储效率
 
 查询处理性能不只是快慢问题，它打开了新的可能。在上一代数据仓库里，不做预聚合就跑不了交互式查询；或者在服务交互式查询的同时没法实时插入新数据；或者你根本没法把全部数据都存下来。用 ClickHouse，你可以按需保留全部记录，并在数据上做交互式实时报表。在用 ClickHouse 之前，很难想象分析型数据处理能这么简单高效：不需要一打预聚合和分层服务（例如 Druid），不需要把海量数据放进内存（例如 Elastic），也不需要维护按天/小时/分钟的表（例如 Hadoop、Spark）。
 
-大多数其他数据库管理系统甚至不允许做基准测试（通过那个臭名昭著的「DeWitt 条款」）。但我们不怕基准测试；我们[收集它们](https://github.com/ClickHouse/ClickHouse/issues/22398)。ClickHouse 文档里有指向公开数据集的[链接](/docs/en/getting-started/example-datasets/)，最大可达数 TB，覆盖各个领域。我们鼓励你试试 ClickHouse，在你的负载上做些实验，发现 ClickHouse 比别人快。如果并非如此，我们鼓励你把基准测试公开出来，我们会把 ClickHouse 做得更好！
+大多数其他数据库管理系统甚至不允许做基准测试（通过那个臭名昭著的「DeWitt 条款」）。但我们不怕基准测试；我们[收集它们](https://github.com/ClickHouse/ClickHouse/issues/22398)。ClickHouse 文档里有指向公开数据集的[链接](https://clickhouse.com/docs/en/getting-started/example-datasets/)，最大可达数 TB，覆盖各个领域。我们鼓励你试试 ClickHouse，在你的负载上做些实验，发现 ClickHouse 比别人快。如果并非如此，我们鼓励你把基准测试公开出来，我们会把 ClickHouse 做得更好！
 
 最后，ClickHouse 从最初就是专门为了这些目标而设计的：
 

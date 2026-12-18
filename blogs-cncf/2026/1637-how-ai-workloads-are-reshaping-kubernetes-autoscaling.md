@@ -52,8 +52,7 @@
 
 下图示意两个控制循环在 DRA 之后共享了什么：
 
-{{< figure src="/images/posts/cncf/1637-how-ai-workloads-are-reshaping-kubernetes-autoscaling/01-two-loops.svg"
-    caption="scheduler 与 autoscaler 各跑一个循环；DRA 让两者读同一份结构化 claim（拓扑关系、可切分容量），分歧点从「节点形状」缩小到「是否需要整组一起放」。" >}}
+![scheduler 与 autoscaler 各跑一个循环；DRA 让两者读同一份结构化 claim（拓扑关系、可切分容量），分歧点从「节点形状」缩小到「是否需要整组一起放」。](/images/posts/cncf/1637-how-ai-workloads-are-reshaping-kubernetes-autoscaling/01-two-loops.svg)
 
 ## 为什么共享词汇还不够
 
@@ -69,8 +68,7 @@
 
 下图对比 gang scheduling 在两个循环之间的断点：
 
-{{< figure src="/images/posts/cncf/1637-how-ai-workloads-are-reshaping-kubernetes-autoscaling/02-gang-gap.svg"
-    caption="scheduler 已能按 PodGroup 全有或全无地裁决，autoscaler 仍按单个 Pod 扩容：它为 3 个 Pending 成员各加一个节点，剩下的 5 个成员依旧无处可放，容量空转、作业不启动。" >}}
+![scheduler 已能按 PodGroup 全有或全无地裁决，autoscaler 仍按单个 Pod 扩容：它为 3 个 Pending 成员各加一个节点，剩下的 5 个成员依旧无处可放，容量空转、作业不启动。](/images/posts/cncf/1637-how-ai-workloads-are-reshaping-kubernetes-autoscaling/02-gang-gap.svg)
 
 ## 社区接下来在建什么
 

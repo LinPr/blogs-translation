@@ -31,9 +31,9 @@
 
 作为一名软件工程师，我对数据库既着迷又真心害怕。它们通常是复杂、承载关键业务的系统，存着海量数据，而数据丢失的阴影永远悬在头顶。
 
-[Cortex](/oss/cortex/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 也不例外——它是用来横向扩展 [Prometheus](/oss/prometheus/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 的开源项目，也是 [Grafana Cloud Hosted Metrics](/products/cloud/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 的底座。各种规模的大量公司都把 Grafana Cloud Hosted Metrics 当作可观测性栈的核心，我们服务出一次事故，就会严重影响他们的运营。赌注很高。
+[Cortex](https://grafana.com/oss/cortex/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 也不例外——它是用来横向扩展 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 的开源项目，也是 [Grafana Cloud Hosted Metrics](https://grafana.com/products/cloud/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 的底座。各种规模的大量公司都把 Grafana Cloud Hosted Metrics 当作可观测性栈的核心，我们服务出一次事故，就会严重影响他们的运营。赌注很高。
 
-作为 Cortex 的维护者，我在 2020 年的大部分时间都花在[开发新的 blocks 存储引擎](/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)上，到年中时，[进展已经成形](/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)。在 Grafana Labs，我们开始规划生产环境的铺开。我们内部已经在用它了，这给了我们一些关于稳定性、正确性和性能的信心，但这还不够。在迁移生产集群之前，我们想要更高的信心。
+作为 Cortex 的维护者，我在 2020 年的大部分时间都花在[开发新的 blocks 存储引擎](https://grafana.com/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)上，到年中时，[进展已经成形](https://grafana.com/blog/2020/08/12/scaling-prometheus-how-were-pushing-cortex-blocks-storage-to-its-limit-and-beyond/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)。在 Grafana Labs，我们开始规划生产环境的铺开。我们内部已经在用它了，这给了我们一些关于稳定性、正确性和性能的信心，但这还不够。在迁移生产集群之前，我们想要更高的信心。
 
 我们需要一个计划。
 
@@ -47,11 +47,11 @@
 
 跑影子集群是一种昂贵的测试方式，但在我看来，它是提升信任度的终极解法。影子集群跑了数周之后，我们到了转折点，有了足够的信心开始生产迁移。
 
-{{< figure src="/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/01-shadow-cluster.svg" caption="影子集群：生产集群保持原样，写请求经 Envoy mirror、读请求经 query-tee 复制到并行的 blocks 集群，两边的查询结果与耗时被逐条比对。" >}}
+![影子集群：生产集群保持原样，写请求经 Envoy mirror、读请求经 query-tee 复制到并行的 blocks 集群，两边的查询结果与耗时被逐条比对。](/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/01-shadow-cluster.svg)
 
 ## 在线迁移
 
-Cortex 接收由 Prometheus 或 [Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 推送进来的时间序列，进入一个叫 distributor 的服务，由它把序列分片、复制到一组 ingester 上。
+Cortex 接收由 Prometheus 或 [Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text) 推送进来的时间序列，进入一个叫 distributor 的服务，由它把序列分片、复制到一组 ingester 上。
 
 ingester 把序列保存在内存里，并定期把这些序列刷到长期存储。查询时，querier 从 ingester 取最近的样本，从存储取更老的数据。
 
@@ -63,7 +63,7 @@ ingester 把序列保存在内存里，并定期把这些序列刷到长期存�
 
 这是一个漫长但受控的过程，每个集群都要花好几天。很累，但绝对值得！
 
-{{< figure src="/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/02-dual-read.svg" caption="迁移窗口期的查询路径：querier 开了 secondary storage engine 后同时读两套引擎，最近的样本来自 ingester、历史数据来自对象存储，最后在查询层合并并去重。" >}}
+![迁移窗口期的查询路径：querier 开了 secondary storage engine 后同时读两套引擎，最近的样本来自 ingester、历史数据来自对象存储，最后在查询层合并并去重。](/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/02-dual-read.svg)
 
 ## 大规模长期存储迁移
 
@@ -79,7 +79,7 @@ chunks 存储比 blocks 存储贵得多，而且我们有些特性（比如不�
 
 [blocksconvert 工具](https://cortexmetrics.io/docs/blocks-storage/convert-long-term-storage-from-chunks-to-blocks/)就是这么诞生的。它本质上是一个可水平扩展的系统：scanner 产出一份待办工作计划，然后 scheduler 把工作分发给一组 builder。
 
-{{< figure src="/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/03-blocksconvert.svg" caption="blocksconvert 的流水线：scanner 扫描 chunk 索引生成待转换清单，scheduler 按租户与时间片切分任务，builder 池并发把 chunk 转成 block 并写回同一个对象存储 bucket。" >}}
+![blocksconvert 的流水线：scanner 扫描 chunk 索引生成待转换清单，scheduler 按租户与时间片切分任务，builder 池并发把 chunk 转成 block 并写回同一个对象存储 bucket。](/images/posts/grafana/585-how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/03-blocksconvert.svg)
 
 这次转换我们跑了好几个月。从小规模开始，验证正确性，修 bug、解瓶颈，然后逐步扩容。就在上周，随着最后一个集群迁移完成，我们把整个长期存储都转成 blocks 了！
 
@@ -91,9 +91,9 @@ Cortex blocks 存储的开发始于 2019 年末，差不多是一年半以前。
 
 回头看，这次迁移到 blocks 的过程规划得一丝不苟，执行得也很有耐心。我为社区和 Grafana Labs 完成的工作感到非常自豪，也对我们正在头脑风暴的未来工作感到兴奋。
 
-敬请期待！blocks 存储只是一个闪亮未来的开始——大规模存储与查询 Prometheus 指标的未来！（如果这项工作让你觉得兴奋，[我们正在招人](/about/careers/?pg=blog&plcmt=in-text)。）
+敬请期待！blocks 存储只是一个闪亮未来的开始——大规模存储与查询 Prometheus 指标的未来！（如果这项工作让你觉得兴奋，[我们正在招人](https://grafana.com/about/careers/?pg=blog&plcmt=in-text)。）
 
-*我们刚刚[发布了新的 Grafana Cloud 免费与付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
+*我们刚刚[发布了新的 Grafana Cloud 免费与付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers&plcmt=in-text)，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
 
 ---
 

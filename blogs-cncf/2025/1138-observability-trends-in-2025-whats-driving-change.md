@@ -67,7 +67,7 @@
 
 上面这个仪表盘展示了来自应用的容器日志与指标如何处在同一个工作空间里。AI 分析这些数据，在问题影响系统之前发现趋势并预测问题。通过把不同来源的数据连接起来，AI 帮助团队更快地识别并修复问题，提升系统稳定性与性能。这种方法带来更好的决策与顺畅的运营。
 
-{{< figure src="/images/posts/cncf/1138-observability-trends-in-2025-whats-driving-change/01-ai-driven-loop.svg" caption="AI 驱动的可观测性闭环：日志、trace、指标从被分开分析，转为在同一上下文里关联；关联后的信号用于异常检测与故障预测，再触发告警或自动修复动作，动作结果又回流成新的数据。" >}}
+![AI 驱动的可观测性闭环：日志、trace、指标从被分开分析，转为在同一上下文里关联；关联后的信号用于异常检测与故障预测，再触发告警或自动修复动作，动作结果又回流成新的数据。](/images/posts/cncf/1138-observability-trends-in-2025-whats-driving-change/01-ai-driven-loop.svg)
 
 ## 5. 转向弹性定价模式
 

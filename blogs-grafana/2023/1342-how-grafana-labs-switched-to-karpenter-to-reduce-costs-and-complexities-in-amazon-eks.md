@@ -71,7 +71,7 @@ AWS 允许你为节点组定义多种实例类型。然而，如果你在组里�
 
 ### Karpenter：它真能像听起来那么好？
 
-我们听说过 Karpenter。虽然它主要由 AWS 出品，但它是开源的，这与我们的核心价值观之一相符（[OSS 在我们的 DNA 里](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=how-grafana-labs-switched-to-karpenter-to-reduce-costs-and-complexities-in-amazon-eks&plcmt=in-text#3-oss-is-in-our-dna)）。它还有强大的社区支持，[甚至已申请成为 CNCF 项目](https://github.com/kubernetes/org/issues/4258)。
+我们听说过 Karpenter。虽然它主要由 AWS 出品，但它是开源的，这与我们的核心价值观之一相符（[OSS 在我们的 DNA 里](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=how-grafana-labs-switched-to-karpenter-to-reduce-costs-and-complexities-in-amazon-eks&plcmt=in-text#3-oss-is-in-our-dna)）。它还有强大的社区支持，[甚至已申请成为 CNCF 项目](https://github.com/kubernetes/org/issues/4258)。
 
 Karpenter 是一次巨大的范式转变。它*恰好在需要时*（just in time）拉起节点，用的是所谓的 provisioner 与 node template。它抛弃了预定义节点组（我们曾用 Terraform 代码编写）的思路，改用 Kubernetes 的构造。其理念是：Karpenter 的 [provisioner](https://karpenter.sh/docs/concepts/provisioners/) 充当节点需满足的一组要求。不可调度的工作负载随后与这些 provisioner 匹配，由后者为它们挑选最优节点并拉起。
 

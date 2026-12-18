@@ -21,9 +21,9 @@
 
 ---
 
-有了 [Grafana Cloud Frontend Observability](/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt)——一个托管式的 real user monitoring（RUM）服务——你能立刻获得对 Web 应用最终用户体验的清晰、可执行的洞察。Frontend Observability 利用 [Grafana Faro Web SDK](/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt) 采集的性能数据，通过预置的 dashboard 与分析工具呈现出来，让你快速拿到所需的洞察。
+有了 [Grafana Cloud Frontend Observability](https://grafana.com/products/cloud/frontend-observability/?pg=blog&plcmt=body-txt)——一个托管式的 real user monitoring（RUM）服务——你能立刻获得对 Web 应用最终用户体验的清晰、可执行的洞察。Frontend Observability 利用 [Grafana Faro Web SDK](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/faro-web-sdk/?pg=blog&plcmt=body-txt) 采集的性能数据，通过预置的 dashboard 与分析工具呈现出来，让你快速拿到所需的洞察。
 
-在[之前的一篇博客](/blog/2025/06/02/understand-and-optimize-core-web-vitals-with-frontend-observability/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)里，我们讨论了如何在 Frontend Observability dashboard 中分析 Core Web Vitals。本文中，我们会走一遍预置 Frontend Observability dashboard 的其他关键区块，包括 page loads、page performance、sessions、errors 与 HTTP 请求。你也可以观看下方 YouTube 视频，边看边学。
+在[之前的一篇博客](https://grafana.com/blog/2025/06/02/understand-and-optimize-core-web-vitals-with-frontend-observability/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)里，我们讨论了如何在 Frontend Observability dashboard 中分析 Core Web Vitals。本文中，我们会走一遍预置 Frontend Observability dashboard 的其他关键区块，包括 page loads、page performance、sessions、errors 与 HTTP 请求。你也可以观看下方 YouTube 视频，边看边学。
 
 ## Grafana Cloud Frontend Observability dashboard 的关键组成
 
@@ -63,7 +63,7 @@ Frontend Observability dashboard 让开发者实时洞察用户如何体验他�
 
 ### HTTP Performance Insights
 
-**HTTP** 区块——也叫 [HTTP Performance Insights](/blog/2025/08/27/optimize-application-performance-at-the-network-layer-introducing-http-performance-insights-in-frontend-observability/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)——聚焦于应用 HTTP 请求的健康与性能。你会看到总请求数、错误率、错误百分比、平均首字节时间（TTFB），以及其他影响整体应用性能的请求相关指标。该功能目前处于公开预览阶段。
+**HTTP** 区块——也叫 [HTTP Performance Insights](https://grafana.com/blog/2025/08/27/optimize-application-performance-at-the-network-layer-introducing-http-performance-insights-in-frontend-observability/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)——聚焦于应用 HTTP 请求的健康与性能。你会看到总请求数、错误率、错误百分比、平均首字节时间（TTFB），以及其他影响整体应用性能的请求相关指标。该功能目前处于公开预览阶段。
 
 ### Filters：可定制的数据分析
 
@@ -75,13 +75,13 @@ Filters 在 Frontend Observability dashboard 的所有区块中都可以用，�
 
 ## 了解更多
 
-Frontend Observability 中这些指标与可视化，是为了帮你监控 Web 应用的健康状况、确保最佳最终用户体验而设计的。想了解更多，请参考我们的[文档](/docs/grafana-cloud/monitor-applications/frontend-observability/performance/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)。
+Frontend Observability 中这些指标与可视化，是为了帮你监控 Web 应用的健康状况、确保最佳最终用户体验而设计的。想了解更多，请参考我们的[文档](https://grafana.com/docs/grafana-cloud/monitor-applications/frontend-observability/performance/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)。
 
 想看到一个实时、可交互的 Grafana Cloud Frontend Observability 示例，请试用 [Grafana Play](https://play.grafana.org/a/grafana-kowalski-app)。
 
 最后，Frontend Observability 向你展示真实用户如何体验你的应用，但你要如何主动监控、在问题触及用户之前就发现它呢？[Grafana Cloud Synthetic Monitoring](https://grafana.com/products/cloud/synthetic-monitoring/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text) 从 20 多个全球位置持续测试你的 API、应用与关键用户旅程，让你更快发现并修复问题。想了解更多，请参考[技术文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/?pg=actionable-insights-into-the-end-user-experience-an-overview-of-grafana-cloud-frontend-observability-dashboards&plcmt=in-text)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

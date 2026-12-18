@@ -43,7 +43,7 @@
 
 [**实战演示：在 Grafana 里盯住你的 Ansible 部署！**](https://blog.octo.com/en/walkthrough-watch-your-ansible-deployments-in-grafana/)：图开始翘起来，平台行为变得不正常。是不是某次部署改了配置导致的？这篇文章讲 Grafana 新增的 annotation 功能，具体说是如何通过 Ansible playbook 创建部署 annotation。
 
-[**在 OpenShift 中用 Prometheus 和 Grafana 做应用监控**](https://labs.consol.de/development/2018/01/19/openshift_application_monitoring.html)：有很多文章讲如何在同一个集群里跑 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-30&plcmt=in-text) 来监控 OpenShift，但如果你对需要监控的那个集群没有管理员权限呢？
+[**在 OpenShift 中用 Prometheus 和 Grafana 做应用监控**](https://labs.consol.de/development/2018/01/19/openshift_application_monitoring.html)：有很多文章讲如何在同一个集群里跑 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-30&plcmt=in-text) 来监控 OpenShift，但如果你对需要监控的那个集群没有管理员权限呢？
 
 [**用 Prometheus 与 Grafana 监控 Spring Boot 指标**](https://aboullaite.me/spring-boot-monitoring-prometheus-grafana/)：顾名思义，这篇文章带你配置 Prometheus 和 Grafana，来监控 Spring Boot 应用的指标。
 
@@ -53,7 +53,7 @@
 
 在「部署事件」与「指标曲线」之间建立对应关系，本身就是一种数据流：部署工具产生事件，事件被写入 Grafana 的 annotation 存储，面板刷新时再把事件渲染成时间轴上的竖线与标记。
 
-{{< figure src="/images/posts/grafana/072-timeshiftgrafanabuzz-1w-issue-30/01-annotation-flow.svg" caption="一次部署如何变成一个面板上的竖线：Ansible 在 task 执行时 POST 打点，annotation 存下时间戳与 tag，面板刷新时按当前时间范围取回事件，与指标曲线画在同一根时间轴上。" >}}
+![一次部署如何变成一个面板上的竖线：Ansible 在 task 执行时 POST 打点，annotation 存下时间戳与 tag，面板刷新时按当前时间范围取回事件，与指标曲线画在同一根时间轴上。](/images/posts/grafana/072-timeshiftgrafanabuzz-1w-issue-30/01-annotation-flow.svg)
 
 > 💡 **译注**：annotation 之所以比「在聊天群里喊一声我发布了」有用，关键在于它存的是**时间戳**而不是文字。Grafana 在渲染面板时把 annotation 当作与指标并列的时间序列查询，按当前时间范围取回区间内的所有事件，再画成贯穿整个面板高度的竖线——因此它天然能跨多个 panel 对齐同一个时刻。反过来说，annotation 也有明确的边界：它不参与告警计算，也不能做聚合，本质上只是一个「带标签的时间点」。所以那篇 Ansible 文章真正有价值的部分不是 `POST` 这个动作，而是如何在 playbook 的哪个 task 上打点（部署开始还是结束）、以及如何让 annotation 带上足够区分环境的 tag（`tags` 字段），否则一次误发就会让时间轴糊成一片。
 
@@ -167,7 +167,7 @@ IT 监控能在硬件损坏或性能瓶颈造成实际业务损失或中断之�
 
 以上就是第 30 期 TimeShift。你怎么看？还有别的类型的内容希望在这里看到吗？可以在下方本文评论区留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_30&pg=timeshiftgrafanabuzz-1w-issue-30&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_30&pg=timeshiftgrafanabuzz-1w-issue-30&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_30&pg=timeshiftgrafanabuzz-1w-issue-30&plcmt=in-text)。
 
 ---
 

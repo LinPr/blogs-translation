@@ -17,7 +17,7 @@
 
 ## 导读
 
-去年在 ObservabilityCON 2024 上，当我们为 metrics、logs、traces 与 profiles [推出 Explore apps](/blog/2024/09/24/queryless-metrics-logs-traces-profiles/?pg=blog&plcmt=body-txt)套件时，目标很简单：提供无需查询、点击即可的操作体验，让你快速在可观测性数据中找到洞察——不需要写查询或掌握复杂语法。（全文分 6 个小节展开。）
+去年在 ObservabilityCON 2024 上，当我们为 metrics、logs、traces 与 profiles [推出 Explore apps](https://grafana.com/blog/2024/09/24/queryless-metrics-logs-traces-profiles/?pg=blog&plcmt=body-txt)套件时，目标很简单：提供无需查询、点击即可的操作体验，让你快速在可观测性数据中找到洞察——不需要写查询或掌握复杂语法。（全文分 6 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@
 
 ## 为什么叫 Grafana Drilldown？
 
-"Explore" 在 Grafana 中是一个早于 Explore apps 的既有术语。对许多用户来说，它代表他们每天依赖的[强大查询界面](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)，所以把我们这个直观、点击式的套件命名为 Explore apps，会让一些用户困惑，以为仍然需要写查询或与类代码语法搏斗。
+"Explore" 在 Grafana 中是一个早于 Explore apps 的既有术语。对许多用户来说，它代表他们每天依赖的[强大查询界面](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt)，所以把我们这个直观、点击式的套件命名为 Explore apps，会让一些用户困惑，以为仍然需要写查询或与类代码语法搏斗。
 
 此外，Explore 遵循我们的 big tent 理念，支持数百种不同数据源；而 Grafana Drilldown 则被设计为只与我们自己的 OSS 后端配合——Grafana Mimir、Grafana Loki、Grafana Tempo 与 Grafana Pyroscope。
 
@@ -58,7 +58,7 @@
 
 ## Grafana Metrics Drilldown 有什么新东西
 
-命名规范说清楚了，我们来看看对你最重要的变化：帮助你更快从数据中获得洞察的最新 Grafana Drilldown 特性。先从[这一切的起点](/blog/2024/05/14/how-to-explore-metrics-without-promql-queries-in-grafana/?pg=blog&plcmt=body-txt#how-explore-metrics-works/)——Grafana Metrics Drilldown 说起。
+命名规范说清楚了，我们来看看对你最重要的变化：帮助你更快从数据中获得洞察的最新 Grafana Drilldown 特性。先从[这一切的起点](https://grafana.com/blog/2024/05/14/how-to-explore-metrics-without-promql-queries-in-grafana/?pg=blog&plcmt=body-txt#how-explore-metrics-works/)——Grafana Metrics Drilldown 说起。
 
 ### OpenTelemetry 过滤支持
 
@@ -78,7 +78,7 @@ Prometheus 早已支持 OpenTelemetry 协议（OTLP），但查询未被提升�
 
 有没有注意到某个指标出现尖峰，并想知道哪些日志行能解释它？现在你可以从 Grafana Metrics Drilldown 无缝转到相关日志——不用再在分开的界面里对齐时间戳或 label。几次点击就能关联 metrics 与 logs，更快找到根因。
 
-该特性目前位于一个实验性特性开关之后。如果你是 Grafana Cloud 客户，今天就提交支持请求启用该功能。要在 OSS Grafana 中启用，请把 `exploreMetricsRelatedLogs` 加入 [Grafana 配置文件](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)中的已启用特性开关列表。
+该特性目前位于一个实验性特性开关之后。如果你是 Grafana Cloud 客户，今天就提交支持请求启用该功能。要在 OSS Grafana 中启用，请把 `exploreMetricsRelatedLogs` 加入 [Grafana 配置文件](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)中的已启用特性开关列表。
 
 ![](https://grafana.com/media/blog/2025/02/grafana-drilldown/grafana-drilldown-3.png?width=1024&height=537&encoding=webp%3Aquality(90)%2F&w=3840&q=75)
 
@@ -92,7 +92,7 @@ Grafana Metrics Drilldown 现在有一个专属新首页迎接你，帮你接着
 
 ### 可定制的顶层过滤
 
-当 Grafana Logs Drilldown [首次发布](/blog/2024/04/09/find-your-logs-data-with-explore-logs-no-logql-required/?pg=blog&plcmt=body-txt)时，用户通过按服务名过滤来浏览日志。但我们很快发现每个环境都不同——有时你需要按 namespace 或团队过滤。现在你可以按任意已建索引的 label 来拆分日志，从而精确看到与你用例最相关的内容。
+当 Grafana Logs Drilldown [首次发布](https://grafana.com/blog/2024/04/09/find-your-logs-data-with-explore-logs-no-logql-required/?pg=blog&plcmt=body-txt)时，用户通过按服务名过滤来浏览日志。但我们很快发现每个环境都不同——有时你需要按 namespace 或团队过滤。现在你可以按任意已建索引的 label 来拆分日志，从而精确看到与你用例最相关的内容。
 
 ![](https://grafana.com/media/blog/2025/02/grafana-drilldown/grafana-drilldown-5.png?width=1024&height=537&encoding=webp%3Aquality(90)%2F&w=3840&q=75)
 
@@ -104,7 +104,7 @@ Grafana Metrics Drilldown 现在有一个专属新首页迎接你，帮你接着
 
 借助查询流式返回，结果在处理过程中就逐步出现——不用再等整个查询完成。这种实时方式帮你更早发现趋势与异常。
 
-该特性目前位于一个实验性特性开关之后。如果你是 Grafana Cloud 客户，今天就提交支持请求启用该功能。要在 OSS Grafana 中启用，请把 `exploreLogsShardSplitting` 加入 [Grafana 配置文件](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)中的已启用特性开关列表。
+该特性目前位于一个实验性特性开关之后。如果你是 Grafana Cloud 客户，今天就提交支持请求启用该功能。要在 OSS Grafana 中启用，请把 `exploreLogsShardSplitting` 加入 [Grafana 配置文件](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=blog&plcmt=body-txt)中的已启用特性开关列表。
 
 #### 无限滚动
 
@@ -150,7 +150,7 @@ Metrics 适合给你系统的聚合概览——问题在*何时*、*何处*发�
 
 试试这些新特性，并告诉我们你的想法。探索愉快——现在，也下钻愉快！
 
-更多信息请参考我们的[技术文档](/docs/grafana/latest/explore/simplified-exploration/?pg=blog&plcmt=body-txt)，或先在 [Grafana Play](https://play.grafana.org/?pg=blog&plcmt=body-txt) 上体验一下演示。
+更多信息请参考我们的[技术文档](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/?pg=blog&plcmt=body-txt)，或先在 [Grafana Play](https://play.grafana.org/?pg=blog&plcmt=body-txt) 上体验一下演示。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces、Dashboard 等能力最简便的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana Cloud 为组织提供一个端到端的可观测性平台，无需自建自维护可观测性栈的额外开销。我们一直在[发布新的 Grafana Cloud 功能](/blog/2024/03/20/grafana-cloud-updates-cool-visualizations-log-monitoring-made-easier-simplified-alert-routing/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)，确保用户能从这套完全托管的平台中获得最大价值 —— 它由我们的开源 Grafana LGTM Stack 驱动（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。（全文分 1 个小节展开。）
+Grafana Cloud 为组织提供一个端到端的可观测性平台，无需自建自维护可观测性栈的额外开销。我们一直在[发布新的 Grafana Cloud 功能](https://grafana.com/blog/2024/03/20/grafana-cloud-updates-cool-visualizations-log-monitoring-made-easier-simplified-alert-routing/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)，确保用户能从这套完全托管的平台中获得最大价值 —— 它由我们的开源 Grafana LGTM Stack 驱动（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。（全文分 1 个小节展开。）
 
 ---
 
@@ -45,7 +45,7 @@ Grafana Cloud 为数据库后端 Mimir、Loki 与 Tempo 采用多租户（multi-
 
 > **事实：** 当你把私有数据源接入 Grafana Cloud 时，你的 IP 范围保持私有。你享受的是安全加密的连接，优先保障你数据的机密性。
 
-你可能会担心在 Grafana Cloud 里可视化来自本地或 VPC 的敏感数据源，尤其当这意味着要白名单放行一大片 IP 地址范围。Grafana Cloud 通过一项叫 [Private data source connect（PDC）](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)的能力来解决这个问题，它让你能[在私有网络与你的 Grafana Cloud stack 之间建立安全连接](https://youtu.be/9pnf2U3KhG4?feature=shared)。
+你可能会担心在 Grafana Cloud 里可视化来自本地或 VPC 的敏感数据源，尤其当这意味着要白名单放行一大片 IP 地址范围。Grafana Cloud 通过一项叫 [Private data source connect（PDC）](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)的能力来解决这个问题，它让你能[在私有网络与你的 Grafana Cloud stack 之间建立安全连接](https://youtu.be/9pnf2U3KhG4?feature=shared)。
 
 这让你能安全地可视化数据并对其告警，而无需暴露一大片 IP 地址。
 
@@ -61,9 +61,9 @@ SOC II Type 2 认证尤其意味着随时间推移的运维一致性与可靠性
 
 为追求全面合规，Grafana Cloud 还满足一系列其他标准行业框架，包括 CSA Star、GDPR、ISO 27001/27017 SoA、Microsoft SSPA 与 PCI DSS。我们的 ISO 27001 认证由经认可的机构执行，获得全球认可，证明了我们对信息安全与风险管理的坚定承诺。该认证最近已更新到新的 2022 标准 —— 新标准为云安全与威胁管理引入了更强的控制项。
 
-除了认证与渗透测试之外，Grafana Labs 维护着一份已处理安全公告的清晰记录，并运行着一个主动的[漏洞赏金计划](/blog/2023/05/04/introducing-the-grafana-labs-bug-bounty-program/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)。该计划由我们专门的内建团队管理，加强了与威胁研究社区的联系，为有价值的贡献提供奖励，并在名人堂中表彰个人。
+除了认证与渗透测试之外，Grafana Labs 维护着一份已处理安全公告的清晰记录，并运行着一个主动的[漏洞赏金计划](https://grafana.com/blog/2023/05/04/introducing-the-grafana-labs-bug-bounty-program/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)。该计划由我们专门的内建团队管理，加强了与威胁研究社区的联系，为有价值的贡献提供奖励，并在名人堂中表彰个人。
 
-我们的经验显示，一旦组织理解了我们的安全措施覆盖范围之广，他们往往会[继续完成向 Grafana Cloud 的迁移](/docs/grafana-cloud/account-management/e2c-guide/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)。这支撑了他们的云优先（cloud-first）举措，也让他们能用上我们提供的全部功能与服务。很多人还反馈运营风险降低，尤其因为他们不再需要自己管理补丁。
+我们的经验显示，一旦组织理解了我们的安全措施覆盖范围之广，他们往往会[继续完成向 Grafana Cloud 的迁移](https://grafana.com/docs/grafana-cloud/account-management/e2c-guide/?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text)。这支撑了他们的云优先（cloud-first）举措，也让他们能用上我们提供的全部功能与服务。很多人还反馈运营风险降低，尤其因为他们不再需要自己管理补丁。
 
 下图把三个迷思与对应的机制画在一起：
 
@@ -101,9 +101,9 @@ SOC II Type 2 认证尤其意味着随时间推移的运维一致性与可靠性
 
 > 💡 **译注**：几个要点。第一，**`X-Scope-OrgID` 是 Loki/Mimir/Tempo 多租户的核心机制**：这三个组件共享同一套租户模型，每个请求都带这个头，存储层按 tenant ID 分片；少了它，单租户模式下会拒绝请求，配错了则可能串数据 —— 所以 gateway 层的校验是关键防线。第二，**「cell」是 Grafana Cloud 的部署单元**：它不是一个巨型共享集群，而是多个独立单元，每个有自己的对象存储桶。这既限制了故障爆炸半径，也让租户隔离有物理边界可依。第三，**PDC 的方向很关键**：不是让你在防火墙上开洞让云进来，而是在你的私有网络里跑一个代理，由它**主动向外**建立隧道 —— 出站连接通常比入站放行更容易通过安全评审。第四，**SOC II Type 2 与 Type 1 的区别**：Type 1 只说明「某一时刻设计合理」，Type 2 说明「在一段观察期内实际运行有效」—— 文中强调 12 个月观察期，就是在说这个差别。第五，**ISO 27001 与 ISO 27017 的区别**：前者是通用信息安全管理体系，后者是云服务的专项控制，文中把两者合写为 "ISO 27001/27017 SoA"，指的是这两套标准的适用性声明（Statement of Applicability）。
 
-[注册](/auth/sign-up/create-user?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text) Grafana Cloud 的永久免费套餐，今天就开始安全地观测你的关键数据！
+[注册](https://grafana.com/auth/sign-up/create-user?pg=grafana-cloud-security-three-common-cloud-security-myths-debunked&plcmt=in-text) Grafana Cloud 的永久免费套餐，今天就开始安全地观测你的关键数据！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

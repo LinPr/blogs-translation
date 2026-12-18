@@ -32,13 +32,13 @@ Dashboard data source 让你在仪表盘里指定一个面板，把它包含的�
 
 再建一个面板，在查询编辑器里选择 **Dashboard** data source。在 **Use results from panel** 列表中，选中你创建的第一个面板。
 
-{{< figure src="/images/posts/grafana/522-learn-grafana-share-query-results-between-panels-to-reduce-load-time/01-share-query.svg" caption="Dashboard data source 的作用：源面板照常向真实数据源发一次查询，其余面板不再各自打数据源，而是直接复用源面板的结果集。" >}}
+![Dashboard data source 的作用：源面板照常向真实数据源发一次查询，其余面板不再各自打数据源，而是直接复用源面板的结果集。](/images/posts/grafana/522-learn-grafana-share-query-results-between-panels-to-reduce-load-time/01-share-query.svg)
 
 源面板里定义的所有查询现在都可以被新面板使用。源面板中发出的查询可以共享给多个面板。你可以点击其中任意一个查询，跳转到定义它的那个面板。
 
 你可以把查询结果共享给任意数量的面板，这意味着你有可能做出复杂的仪表盘，而每次刷新只真正发起一次查询。我鼓励你看看自己现有的仪表盘。如果查询完全相同，就切换到 Dashboard data source，白拿一次性能提升。
 
-关于如何在仪表盘内共享查询的更多信息，请看[文档](/docs/grafana/latest/panels/share-query-results?pg=learn-grafana-share-query-results-between-panels-to-reduce-load-time&plcmt=in-text)。
+关于如何在仪表盘内共享查询的更多信息，请看[文档](https://grafana.com/docs/grafana/latest/panels/share-query-results?pg=learn-grafana-share-query-results-between-panels-to-reduce-load-time&plcmt=in-text)。
 
 > 💡 **译注**：Dashboard data source 共享的是**执行结果**，而不是把查询下推成一次「合并查询」。因此它有两个隐含前提：一是被引用的面板必须已经加载完成（刷新时 Grafana 会按依赖顺序调度，跨数据源混用时尤其要注意），二是源面板的时间范围、变量和最大数据点数（max data points）决定了所有下游面板拿到的数据粒度。如果某个下游面板需要更高分辨率，共享反而会让它显示得比原来更粗——这种情况下把该面板拆出去单独查询更合适。
 

@@ -82,8 +82,7 @@ Daniel Kahneman 与 Amos Tversky 发表过一篇关于[前景理论与损失厌�
 
 下图对比了两种 MVP 心智模型的差异：
 
-{{< figure src="/images/posts/cncf/949-turning-legacy-to-leverage-building-developer-platforms-in-brownfield-environments/01-mvp-mindset.svg"
-    caption="教科书式 MVP 假设起点是空白画布、可以在理想条件下迭代；brownfield 平台的 MVP 则要求把一个 job 端到端做通，并与旧系统长期共存。" >}}
+![教科书式 MVP 假设起点是空白画布、可以在理想条件下迭代；brownfield 平台的 MVP 则要求把一个 job 端到端做通，并与旧系统长期共存。](/images/posts/cncf/949-turning-legacy-to-leverage-building-developer-platforms-in-brownfield-environments/01-mvp-mindset.svg)
 
 ## 教训五：建立平台的所有权感
 

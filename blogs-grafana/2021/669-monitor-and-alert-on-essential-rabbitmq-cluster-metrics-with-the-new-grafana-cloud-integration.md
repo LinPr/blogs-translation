@@ -20,15 +20,15 @@
 
 ---
 
-我们很高兴宣布 RabbitMQ 集成已对 [Grafana Cloud](/products/cloud/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text) 开放。Grafana Cloud 是我们可组合的可观测性平台，用 Grafana 把指标、日志和链路汇聚在一起。
+我们很高兴宣布 RabbitMQ 集成已对 [Grafana Cloud](https://grafana.com/products/cloud/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text) 开放。Grafana Cloud 是我们可组合的可观测性平台，用 Grafana 把指标、日志和链路汇聚在一起。
 
 RabbitMQ 是最流行的开源消息中间件之一，从小型创业公司到大型企业都在用。它在本地和云端都容易部署，并支持多种消息协议。考虑到它的普及程度，再结合我们社区的使用统计和客户提出的问题，我们决定交付这个集成。
 
-有了这个集成，Grafana Cloud 用户现在可以借助 [Grafana Agent](/docs/grafana-cloud/agent/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text) 轻松监控并对 RabbitMQ 集群的核心指标告警。Grafana Agent 是我们轻量的可观测性数据采集器，针对向 Grafana Cloud 发送指标、日志与链路数据做了优化。
+有了这个集成，Grafana Cloud 用户现在可以借助 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text) 轻松监控并对 RabbitMQ 集群的核心指标告警。Grafana Agent 是我们轻量的可观测性数据采集器，针对向 Grafana Cloud 发送指标、日志与链路数据做了优化。
 
 ## 建在社区 dashboard 之上
 
-RabbitMQ 社区本来就有[非常出色的 dashboard](/orgs/rabbitmq/dashboards?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text)，覆盖集群整体健康概览、内存消耗以及其他一些场景。
+RabbitMQ 社区本来就有[非常出色的 dashboard](https://grafana.com/orgs/rabbitmq/dashboards?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text)，覆盖集群整体健康概览、内存消耗以及其他一些场景。
 
 我们在前两块 dashboard 的基础上做了一些工作，把它们和额外的过滤选项一起打包，这样你可以下钻到节点级，也能查看汇总了所有节点指标的集群整体信息。我们还让 dashboard 与底层基础设施解耦，因为原版是专门为 Kubernetes 环境定制的。
 
@@ -36,7 +36,7 @@ RabbitMQ-Overview 提供 RabbitMQ Management Overview 页面上的全部信息�
 
 Erlang-Memory-Allocators 则把内存消耗信息拆解到所有 allocator 和 scheduler 维度上。
 
-{{< figure src="/images/posts/grafana/669-monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration/01-rabbitmq-integration-path.svg" caption="集成把「采集—面板—告警」三段预先接好：Grafana Agent 抓取 RabbitMQ 3.8+ 自带插件的 metrics 端点，指标进入 Grafana Cloud，再由两块预置面板和 5 条预置告警消费。" >}}
+![集成把「采集—面板—告警」三段预先接好：Grafana Agent 抓取 RabbitMQ 3.8+ 自带插件的 metrics 端点，指标进入 Grafana Cloud，再由两块预置面板和 5 条预置告警消费。](/images/posts/grafana/669-monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration/01-rabbitmq-integration-path.svg)
 
 > 💡 **译注**：为什么 RabbitMQ 3.8 是个硬门槛——这一版起官方提供了 `rabbitmq_prometheus` 插件，直接以 Prometheus 文本格式在 `/metrics` 暴露指标。在此之前，要给 Prometheus 抓 RabbitMQ，得在边上再跑一个 `rabbitmq_exporter` 进程去轮询 Management API。这一个差别决定了集成能不能「零额外组件」：同样是指标，一条是从 broker 自己嘴里说出来，另一条要经过一个中间人翻译，前者不需要你为它准备机器、配置账号、维护进程。
 
@@ -52,11 +52,11 @@ Erlang-Memory-Allocators 则把内存消耗信息拆解到所有 allocator 和 s
 
 ## 一键即可启用
 
-[RabbitMQ 的原生集成](/docs/grafana-cloud/reference/integrations/integration-rabbitmq/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text)现已对 Grafana Cloud 用户开放。
+[RabbitMQ 的原生集成](https://grafana.com/docs/grafana-cloud/reference/integrations/integration-rabbitmq/?pg=monitor-and-alert-on-essential-rabbitmq-cluster-metrics-with-the-new-grafana-cloud-integration&plcmt=in-text)现已对 Grafana Cloud 用户开放。
 
 它被设计为配合 RabbitMQ 3.8 及以上版本使用，该版本自带一个官方插件，开启容易，不需要专门的基础设施，也不需要单独的可执行文件来运行。
 
-如果你还没在用 Grafana Cloud，我们有免费与付费方案适配各种场景——[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。这是开始观测指标、日志、链路和 dashboard 最简单的路径。
+如果你还没在用 Grafana Cloud，我们有免费与付费方案适配各种场景——[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。这是开始观测指标、日志、链路和 dashboard 最简单的路径。
 
 想了解更多关于 Grafana Cloud 与 RabbitMQ 的监控告警信息，加入 Grafana Community Slack 的 #integrations 频道。
 

@@ -41,8 +41,7 @@ k0rdent 已针对 AWS EC2、AWS EKS、Azure Compute、Azure AKS、vSphere 和 Op
 
 下图展示了 k0rdent 的分层结构：上层是模板与自助服务，中层是管理集群里的 KCM / KSM / KOF，底层通过未经修改的上游 CAPI 与 provider 落到异构基础设施。
 
-{{< figure src="/images/posts/cncf/1127-introducing-k0rdent-design-deploy-and-manage-kubernetes-based-idps/01-architecture.svg"
-    caption="k0rdent 的四层结构：Helm 模板层定义「要什么」，管理集群（mothership）里的 KCM/KSM/KOF 负责编排，Cluster API 与基础设施 provider 负责实际的集群创建，最终落地为跨云与 on-prem 的 workload 集群。" >}}
+![k0rdent 的四层结构：Helm 模板层定义「要什么」，管理集群（mothership）里的 KCM/KSM/KOF 负责编排，Cluster API 与基础设施 provider 负责实际的集群创建，最终落地为跨云与 on-prem 的 workload 集群。](/images/posts/cncf/1127-introducing-k0rdent-design-deploy-and-manage-kubernetes-based-idps/01-architecture.svg)
 
 **k0rdent 由以下部分组成：**
 
@@ -96,8 +95,7 @@ k0rdent 的架构遵循基于 Kubernetes 原则的[声明式](https://docs.k0rde
 
 下图对比了两条路径在 YAML 体量、组件依赖、版本兼容、add-on 管理与升级范围上的差异。
 
-{{< figure src="/images/posts/cncf/1127-introducing-k0rdent-design-deploy-and-manage-kubernetes-based-idps/02-capi-vs-k0rdent.svg"
-    caption="同一个 CAPI 集群，裸写配置需要 200–400 行 YAML 并自行拼装 CAPI / CAPX / k0smotron 的版本组合；k0rdent 用 5–10 行模板定制，并把版本兼容性与 add-on 编排接管过来。" >}}
+![同一个 CAPI 集群，裸写配置需要 200–400 行 YAML 并自行拼装 CAPI / CAPX / k0smotron 的版本组合；k0rdent 用 5–10 行模板定制，并把版本兼容性与 add-on 编排接管过来。](/images/posts/cncf/1127-introducing-k0rdent-design-deploy-and-manage-kubernetes-based-idps/02-capi-vs-k0rdent.svg)
 
 #### **管理 CAPI 的多组件复杂度**
 

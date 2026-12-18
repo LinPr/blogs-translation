@@ -22,7 +22,7 @@
 
 一次列车旅程所产生的种种交互中，总有些特别的东西——那些有趣的视野与视角，能激发洞察、推动新的思考。
 
-Martin Klimmek 是 Siemens Mobility 数字开发与运营负责人，Haluk Tutuk 是 Periscube 的数据平台工程师。他们属于一支 20 人的团队，成员包括数据科学家、数据工程师和 DevOps 工程师，正在为英国乃至更广范围的车辆段行业构建下一代数据驱动的客户服务。仅在英国，Siemens 就有超过 3000 家供应商，因此公司优先考虑富有成效的合作关系、开放生态和可观测性。在 GrafanaCONline 2021 的演讲[《Creating value through IoT train sensor data with Grafana》](/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)中，Klimmek 和 Tutuk 讲述了 Grafana 在其中发挥的作用。
+Martin Klimmek 是 Siemens Mobility 数字开发与运营负责人，Haluk Tutuk 是 Periscube 的数据平台工程师。他们属于一支 20 人的团队，成员包括数据科学家、数据工程师和 DevOps 工程师，正在为英国乃至更广范围的车辆段行业构建下一代数据驱动的客户服务。仅在英国，Siemens 就有超过 3000 家供应商，因此公司优先考虑富有成效的合作关系、开放生态和可观测性。在 GrafanaCONline 2021 的演讲[《Creating value through IoT train sensor data with Grafana》](https://grafana.com/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)中，Klimmek 和 Tutuk 讲述了 Grafana 在其中发挥的作用。
 
 > 💡 **译注**：这里说的 rolling stock 指铁路运营中的全部车辆资产（机车、动车组、客货车厢），和「铁路基础设施」（轨道、信号）是两回事。之所以强调这一点，是因为它决定了监控对象：不是轨道旁的固定设备，而是**会移动、会跨地域、车队规模有限但单台价值极高**的资产。500 列车听起来不多，但每列车上千个传感器、每天数百万个数据点，且维修窗口以小时计——这正是后面所有用例（维护排程、容量、HVAC）共同的约束条件。
 
@@ -36,13 +36,13 @@ Klimmek 还给了几个其他用例，其中之一是温度监控与控制。「
 
 下图按演讲中描述的三个用例，把从列车到面板的链路摊开：
 
-{{< figure src="/images/posts/grafana/688-how-siemens-uses-iot-sensor-data-and-grafana-to-optimize-train-maintenance-capacity-and-more/01-train-data-flow.svg" caption="列车传感器数据经车载数据节点汇入数据平台，再由 Grafana 分别服务维护排程、HVAC 设定值管理和容量统计三个用例。" >}}
+![列车传感器数据经车载数据节点汇入数据平台，再由 Grafana 分别服务维护排程、HVAC 设定值管理和容量统计三个用例。](/images/posts/grafana/688-how-siemens-uses-iot-sensor-data-and-grafana-to-optimize-train-maintenance-capacity-and-more/01-train-data-flow.svg)
 
 三个用例共用同一条链路，差别只在最右侧查询的是什么、告警阈值怎么定：维护排程看的是部件状态随里程/时间的漂移，HVAC 看的是设定值与实测值的偏差，容量看的是车厢内人数的分布。
 
 在演讲的第二部分，Tutuk 讲解了他的团队如何着手集成「一个装在轮子上的数据中心」，并回顾了他们所做的 DevOps 设计取舍。「我们在英国有 500 列列车，」他说。「每天有数百万个数据点从所有这些列车上产生。」Grafana 帮助营造了一个支持可观测性的协作环境，推动以乘客为中心的运营，并让团队能更好地用数据去描述、解释和预测。
 
-*想进一步了解 Siemens 如何用 Grafana 做列车可观测性，* *[现在就点播观看完整演讲](/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)**。*
+*想进一步了解 Siemens 如何用 Grafana 做列车可观测性，* *[现在就点播观看完整演讲](https://grafana.com/go/grafanaconline/2021/train-sensor-data/?pg=blog&plcmt=in-text)**。*
 
 ---
 

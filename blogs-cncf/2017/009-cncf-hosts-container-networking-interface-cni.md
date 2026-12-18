@@ -48,7 +48,7 @@ CNI 有三个主要组成部分：
 
 下图示意这三部分在容器网络建立过程中各自的位置：
 
-{{< figure src="/images/posts/cncf/009-cncf-hosts-container-networking-interface-cni/01-flow.svg" caption="CNI 的调用链路：运行时把 ADD/DEL 交给 libcni，libcni 读 /etc/cni/net.d 组装 JSON 参数后 exec 插件二进制，真正的设备、路由与策略全部由插件和它背后的网络方案实现。" >}}
+![CNI 的调用链路：运行时把 ADD/DEL 交给 libcni，libcni 读 /etc/cni/net.d 组装 JSON 参数后 exec 插件二进制，真正的设备、路由与策略全部由插件和它背后的网络方案实现。](/images/posts/cncf/009-cncf-hosts-container-networking-interface-cni/01-flow.svg)
 
 运行时不关心插件内部用了什么技术，它只需要按规范把网络配置参数序列化成 JSON、调用插件二进制、读取返回结果；插件与库共同保证这套约定在所有运行时和所有网络方案之间一致。
 

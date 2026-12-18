@@ -57,8 +57,7 @@ OpenTelemetry 是一个用于采集、处理、导出应用性能数据的框架
 
 下图把两类工具各自负责的问题范围摆在一起：
 
-{{< figure src="/images/posts/cncf/1076-solving-android-app-issues-with-opentelemetry-beyond-local-profiling/01-local-vs-production.svg"
-    caption="本地 profiling 与生产可观测性的分工：左边是受控环境里可稳定复现的问题，右边是只在真实世界条件下才暴露的问题。" >}}
+![本地 profiling 与生产可观测性的分工：左边是受控环境里可稳定复现的问题，右边是只在真实世界条件下才暴露的问题。](/images/posts/cncf/1076-solving-android-app-issues-with-opentelemetry-beyond-local-profiling/01-local-vs-production.svg)
 
 像 OpenTelemetry 这样面向生产环境的可观测性工具，是发现并解决这些挑战的关键。
 
@@ -154,8 +153,7 @@ try {
 
 下图把这几层的职责串起来：
 
-{{< figure src="/images/posts/cncf/1076-solving-android-app-issues-with-opentelemetry-beyond-local-profiling/02-otel-data-path.svg"
-    caption="Android 上的 OpenTelemetry 数据通路：tracer 产生 span，span processor 决定排队策略，exporter 决定发往哪里。" >}}
+![Android 上的 OpenTelemetry 数据通路：tracer 产生 span，span processor 决定排队策略，exporter 决定发往哪里。](/images/posts/cncf/1076-solving-android-app-issues-with-opentelemetry-beyond-local-profiling/02-otel-data-path.svg)
 
 ## 用 OpenTelemetry 解决具体问题
 

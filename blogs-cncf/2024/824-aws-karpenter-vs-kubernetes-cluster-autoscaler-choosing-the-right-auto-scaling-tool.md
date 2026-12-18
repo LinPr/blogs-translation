@@ -77,7 +77,7 @@ TL;DR：了解 AWS Karpenter 与 Kubernetes Cluster Autoscaler 之间的关键�
 
 两者的实质差别在于自动伸缩决策发生在哪一层：
 
-{{< figure src="/images/posts/cncf/824-aws-karpenter-vs-kubernetes-cluster-autoscaler-choosing-the-right-auto-scaling-tool/01-compare.svg" caption="Karpenter 直连 EC2 API 建实例，跳过了 ASG 这一层；Cluster Autoscaler 通过调整 ASG 期望容量间接扩容。速度快与控制力强，本质上是这条路径长短的取舍。" >}}
+![Karpenter 直连 EC2 API 建实例，跳过了 ASG 这一层；Cluster Autoscaler 通过调整 ASG 期望容量间接扩容。速度快与控制力强，本质上是这条路径长短的取舍。](/images/posts/cncf/824-aws-karpenter-vs-kubernetes-cluster-autoscaler-choosing-the-right-auto-scaling-tool/01-compare.svg)
 
 ### 做出选择
 

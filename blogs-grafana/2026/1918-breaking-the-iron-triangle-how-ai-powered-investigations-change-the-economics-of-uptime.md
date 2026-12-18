@@ -159,9 +159,9 @@ Assistant Investigations 把痛苦移回它该在的地方：*计算时间便宜
 
 想看看你的数据如何更努力地工作？Grafana Assistant 和 Assistant Investigations 现已在 Grafana Cloud 中可用。从一个团队、一次事故开始，亲自看看。
 
-了解更多，请查阅我们的技术文档：[Assistant](/docs/grafana-cloud/machine-learning/assistant/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text) 和 [Assistant Investigations](/docs/grafana-cloud/machine-learning/assistant/introduction/investigations/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)，以及我们在 ObservabilityCON 2025 上的[发布博客](/blog/2025/10/08/grafana-assistant-ga-assistant-investigations-preview/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)。
+了解更多，请查阅我们的技术文档：[Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text) 和 [Assistant Investigations](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/introduction/investigations/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)，以及我们在 ObservabilityCON 2025 上的[发布博客](https://grafana.com/blog/2025/10/08/grafana-assistant-ga-assistant-investigations-preview/?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)。
 
-最新定价请看我们的[定价页面](/pricing?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)。
+最新定价请看我们的[定价页面](https://grafana.com/pricing?pg=breaking-the-iron-triangle-how-ai-powered-investigations-change-the-economics-of-uptime&plcmt=in-text)。
 
 下图示意铁三角中的痛苦如何从"人的时间"转移到"计算时间"：
 

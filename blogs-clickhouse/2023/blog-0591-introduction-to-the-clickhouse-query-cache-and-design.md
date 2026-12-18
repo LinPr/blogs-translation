@@ -237,7 +237,7 @@ result_size: 1328640
 
 与 MySQL 查询缓存的另一个区别是，ClickHouse 的查询缓存用 `SELECT` 查询的[抽象语法树（AST）](https://en.wikipedia.org/wiki/Abstract_syntax_tree)来引用查询结果，而不是查询文本。这意味着缓存与大小写变化无关，例如 `SELECT 1` 和 `select 1` 会被当作同一条查询。
 
-{{< figure src="/images/posts/clickhouse/blog-0591-introduction-to-the-clickhouse-query-cache-and-design/01-flow.svg" caption="查询缓存的读写路径：查询先被归一化成 AST 并剪掉缓存相关设置，再以该 key 查找条目；未命中则完整执行并把结果回填，TTL 到期的条目在下次写入时被清理。" >}}
+![查询缓存的读写路径：查询先被归一化成 AST 并剪掉缓存相关设置，再以该 key 查找条目；未命中则完整执行并把结果回填，TTL 到期的条目在下次写入时被清理。](/images/posts/clickhouse/blog-0591-introduction-to-the-clickhouse-query-cache-and-design/01-flow.svg)
 
 ## 未来的改进
 

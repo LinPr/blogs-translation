@@ -35,8 +35,7 @@
 
 在 Team Topologies 中，最核心的团队类型是 **Stream-aligned Team**（主流对齐团队），它长期对齐公司的某个特定业务领域，无论是某个产品、某项服务，还是业务中任何长期存在的部分。这与项目团队相反——项目团队只在项目进行期间存在，项目完成即解散。Stream-aligned Team 是最常见的团队类型，一切都围绕它运转：它们遵循「You Built It, You Run It」的做法，意味着工作的一切方面都由自己处理，不向其他团队交接。
 
-{{< figure src="/images/posts/cncf/855-exploring-team-dynamics-and-the-role-of-internal-developer-platforms/01-roles.svg"
-    caption="IDP 语境下的角色映射：Platform Team 负责开发与演进平台、提供标准化自助服务；Development Teams 则端到端交付特性，只专注实现。" >}}
+![IDP 语境下的角色映射：Platform Team 负责开发与演进平台、提供标准化自助服务；Development Teams 则端到端交付特性，只专注实现。](/images/posts/cncf/855-exploring-team-dynamics-and-the-role-of-internal-developer-platforms/01-roles.svg)
 
 其余三种团队类型都在为 Stream-aligned Team 的顺畅运转做贡献。
 
@@ -88,8 +87,7 @@ IDP 的另一个关键目标是[促进自助服务](https://mia-platform.eu/blog
 
 这种手把手的做法，能确保开发团队快速越过最初的坎，开始看到平台带来的好处。
 
-{{< figure src="/images/posts/cncf/855-exploring-team-dynamics-and-the-role-of-internal-developer-platforms/02-stages.svg"
-    caption="IDP 采用的三阶段：初期由平台团队驱动、以紧密协作为主；规模化后转向 X-as-a-Service；成熟期开发团队高度自治，并在需要新能力时反向驱动平台演进。" >}}
+![IDP 采用的三阶段：初期由平台团队驱动、以紧密协作为主；规模化后转向 X-as-a-Service；成熟期开发团队高度自治，并在需要新能力时反向驱动平台演进。](/images/posts/cncf/855-exploring-team-dynamics-and-the-role-of-internal-developer-platforms/02-stages.svg)
 
 ### 规模化阶段
 

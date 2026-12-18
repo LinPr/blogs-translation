@@ -35,8 +35,7 @@ helm-controller 的协调模型被重写，目的是更准确地判断一个 Hel
 
 实际效果是：控制器现在能从上次中断的地方继续，并且在 [Helm test](https://fluxcd.io/flux/components/helm/helmreleases/#test-configuration) 被启用后立即执行它，而不必先做一次 Helm upgrade 才能触发。
 
-{{< figure src="/images/posts/cncf/633-announcing-flux-2-2-ga/01-reconcile-loop.svg"
-    caption="新的协调模型：控制器在执行过程中就记录 release 状态，因此回滚能精确回到自己上次发布的版本；状态判断不确定时，一律重新执行 upgrade。" >}}
+![新的协调模型：控制器在执行过程中就记录 release 状态，因此回滚能精确回到自己上次发布的版本；状态判断不确定时，一律重新执行 upgrade。](/images/posts/cncf/633-announcing-flux-2-2-ga/01-reconcile-loop.svg)
 
 此外，它现在会在 release *正在进行的过程中*记录状态，而不是*事后*再观察。这样在需要回滚补救时，我们回退到的版本永远与控制器此前发布的版本完全一致。在无法确定状态的情况下，它总会选择（重新尝试）执行一次 Helm upgrade。
 

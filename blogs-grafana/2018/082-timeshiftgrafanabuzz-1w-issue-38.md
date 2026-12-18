@@ -43,7 +43,7 @@
 
 [**用 Grafana 监控 AWS CloudWatch**](http://www.blog.labouardy.com/aws-cloudwatch-monitoring-with-grafana/)：学习如何用 Grafana 原生的 CloudWatch 支持，为 CloudWatch 指标搭建可交互的动态 dashboard。这篇文章帮你设置数据源、创建 dashboard，并利用变量把 dashboard 扩展到展示不同的 AWS region 与实例。
 
-[**Instana APM 的 Grafana 插件**](https://www.instana.com/blog/grafana-plugin-for-instana-apm/)：几周前我们欢迎新的 [Instana 数据源插件](/plugins/instana-datasource/installation?pg=timeshiftgrafanabuzz-1w-issue-38&plcmt=in-text) 加入不断增长的集成列表。这周 Jim 展示了把 Instana 数据接进 Grafana 有多简单。
+[**Instana APM 的 Grafana 插件**](https://www.instana.com/blog/grafana-plugin-for-instana-apm/)：几周前我们欢迎新的 [Instana 数据源插件](https://grafana.com/plugins/instana-datasource/installation?pg=timeshiftgrafanabuzz-1w-issue-38&plcmt=in-text) 加入不断增长的集成列表。这周 Jim 展示了把 Instana 数据接进 Grafana 有多简单。
 
 [**Bit v. Byte：第 17 集**](https://www.bitvbyte.com/)：Bit v. Byte 是一档播客，不只聊监控相关的工具与技巧，也覆盖广泛的互联网话题。在最新一期里，Adam 提到了 Grafana，讲到了新的 v5 版本并讨论了其中一些新特性。谢谢 Adam！
 
@@ -67,7 +67,7 @@ Raj Dutt —— *metrictank：为 GrafanaCloud 构建新的时间序列引擎*
 
 **KubeCon + CloudNativeCon Europe 2018 | 丹麦哥本哈根 - 2018 年 5 月 2–4 日**
 
-Tom Wilkie —— [Prometheus](/oss/prometheus/) *Monitoring Mixins：用 Jsonnet 把 Dashboard、告警与 Exporter 打包在一起*
+Tom Wilkie —— [Prometheus](https://grafana.com/oss/prometheus/) *Monitoring Mixins：用 Jsonnet 把 Dashboard、告警与 Exporter 打包在一起*
 
 在这场演讲中，我们介绍一种用 Jsonnet（Google 的一种配置语言）打包与部署「Monitoring Mixins」的技巧——它是 dashboard、告警定义与 exporter 的可扩展、可定制的组合。这个技巧让开源项目的开发者可以把最佳实践的监控配置随代码一起发布，让用户可以消费、定制并保持更新。我们会给出 Kubernetes 以及 Consul、Cassandra 等其他服务的示例 Mixins。
 
@@ -99,7 +99,7 @@ Tom Wilkie —— [Prometheus](/oss/prometheus/) *Monitoring Mixins：用 Jsonne
 
 感谢你读完又一期 timeShift。请告诉我们你的想法！还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_38&pg=timeshiftgrafanabuzz-1w-issue-38&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_38&pg=timeshiftgrafanabuzz-1w-issue-38&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_38&pg=timeshiftgrafanabuzz-1w-issue-38&plcmt=in-text)。
 
 ## 总结
 

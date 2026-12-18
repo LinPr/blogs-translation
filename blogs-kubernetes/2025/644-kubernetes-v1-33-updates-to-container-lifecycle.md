@@ -46,7 +46,7 @@ Kubernetes v1.33 新加入的 `ContainerStopSignals` feature gate 把停止信�
 
 如果容器在其 lifecycle 中定义了自定义停止信号，那么容器运行时会用 lifecycle 中定义的信号来杀掉容器——前提是该容器运行时本身也支持自定义停止信号。如果容器 lifecycle 中没有定义自定义停止信号，运行时会回落到容器镜像中定义的停止信号。如果容器镜像中也没有定义停止信号，则使用运行时的默认停止信号。containerd 与 CRI-O 的默认信号都是 `SIGTERM`。
 
-{{< figure src="/images/posts/kubernetes/644-kubernetes-v1-33-updates-to-container-lifecycle/01-stop-signal-resolution.svg" caption="停止信号的解析优先级：Pod lifecycle 的声明优先级最高，其次是镜像里由 STOPSIGNAL 写入的配置，最后回落到运行时默认值；三级都不命中之外没有第四种可能，因此容器总能被终止。" >}}
+![停止信号的解析优先级：Pod lifecycle 的声明优先级最高，其次是镜像里由 STOPSIGNAL 写入的配置，最后回落到运行时默认值；三级都不命中之外没有第四种可能，因此容器总能被终止。](/images/posts/kubernetes/644-kubernetes-v1-33-updates-to-container-lifecycle/01-stop-signal-resolution.svg)
 
 ### 版本偏移（Version skew）
 

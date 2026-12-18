@@ -45,7 +45,7 @@ ClickHouse 这边我们推荐试试无服务器的 [ClickHouse Cloud](https://cl
 
 ![fluent-bit-kubernetes.png](https://clickhouse.com/uploads/fluent_bit_kubernetes_0427f8250b.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0611-kubernetes-logs-to-clickhouse-fluent-bit/01-flow.svg" caption="Fluent Bit 的采集链路：tail 读容器日志文件，kubernetes filter 查 API 补 namespace/pod 元数据，nest + lua 把关键字段提到顶层，最后由 http output 以 JSONEachRow 写入 ClickHouse。" >}}
+![Fluent Bit 的采集链路：tail 读容器日志文件，kubernetes filter 查 API 补 namespace/pod 元数据，nest + lua 把关键字段提到顶层，最后由 http output 以 JSONEachRow 写入 ClickHouse。](/images/posts/clickhouse/blog-0611-kubernetes-logs-to-clickhouse-fluent-bit/01-flow.svg)
 
 ## 修改 Helm Chart
 

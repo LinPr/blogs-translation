@@ -29,13 +29,13 @@ McKinley 分享了他在刚加入公司时，俄勒冈州一座电站的工业�
 
 在沿用公司现有的 RSLogix 系统的基础上，McKinley 想出了一个更好的方案。「你得打开 Visual Basic，把 Visual Basic 里的东西写出去到 Influx，送到 Influx，然后在 Grafana 里画出来，」他说。「然后所有人都会印象深刻。现在你有了好处理得多的图表。」
 
-McKinley 的第一个 Grafana 项目，是为这座电站做的一个[简单的 Ajax 面板](/plugins/ryantxu-ajax-panel?pg=running-a-power-plant-with-grafana&plcmt=in-text)。「这里展示的是我们有一堆安防摄像头，在显示电站的运行情况，」他说。「那就把这些画面和我们水力系统当时在做什么一起画出来。我们团队对此非常兴奋，因为之前我们有一套非常昂贵的平台，数据写进 SQL 数据库，人们得跑脚本、下载下来、做一些处理，才能看到发生了什么。我们用非常简单的东西替换掉了它。」
+McKinley 的第一个 Grafana 项目，是为这座电站做的一个[简单的 Ajax 面板](https://grafana.com/plugins/ryantxu-ajax-panel?pg=running-a-power-plant-with-grafana&plcmt=in-text)。「这里展示的是我们有一堆安防摄像头，在显示电站的运行情况，」他说。「那就把这些画面和我们水力系统当时在做什么一起画出来。我们团队对此非常兴奋，因为之前我们有一套非常昂贵的平台，数据写进 SQL 数据库，人们得跑脚本、下载下来、做一些处理，才能看到发生了什么。我们用非常简单的东西替换掉了它。」
 
 下图示意这套替换前后的数据链路：
 
-{{< figure src="/images/posts/grafana/097-running-a-power-plant-with-grafana/01-flow.svg" caption="Natel 的做法是把工业控制器里的值经一层轻量脚本写进 InfluxDB，再由 Grafana 直接查询作图；被替换掉的是「写 SQL 库 → 人跑脚本 → 下载处理」的离线链路。" >}}
+![Natel 的做法是把工业控制器里的值经一层轻量脚本写进 InfluxDB，再由 Grafana 直接查询作图；被替换掉的是「写 SQL 库 → 人跑脚本 → 下载处理」的离线链路。](/images/posts/grafana/097-running-a-power-plant-with-grafana/01-flow.svg)
 
-接下来，针对使用非时序数据做数据/性能分析的需求，McKinley 做了一个 [Plot.ly 面板](/plugins/natel-plotly-panel?pg=running-a-power-plant-with-grafana&plcmt=in-text)，Natel 已经把它作为 Grafana 插件公开。「对我们来说，我们非常关心机器在不同工况下的效率，所以是非时序的，」他说。
+接下来，针对使用非时序数据做数据/性能分析的需求，McKinley 做了一个 [Plot.ly 面板](https://grafana.com/plugins/natel-plotly-panel?pg=running-a-power-plant-with-grafana&plcmt=in-text)，Natel 已经把它作为 Grafana 插件公开。「对我们来说，我们非常关心机器在不同工况下的效率，所以是非时序的，」他说。
 
 对于缅因州 Freedom Falls 的一座新电站——一个网络连接很差的远程站点——McKinley 得到了把整套控制系统和平台都升级一遍的机会。「凭着早期用 Grafana 的经验，我大力推动真正把 Grafana 当作我们的 UI，」他说。「所以我们基本上把一切都换掉了。」
 
@@ -47,9 +47,9 @@ Natel 内部最受欢迎的 Grafana 图表之一，是追踪某个实体建模�
 
 现成方案里没有能同时满足新系统所有需求的东西，但 McKinley 通过 Grafana 强大的插件基础设施「把所有的框都打上了勾」。于是 Natel 也在回馈开源社区。「我们在全公司上下都用 Grafana，」McKinley 说。「我的目标一直是：Grafana 为我们造了一些很好的工具。我们的业务不是画图，那就把它交出去[给社区]。」
 
-查看 [Natel Energy 的全部 Grafana 插件](/orgs/natel?pg=running-a-power-plant-with-grafana&plcmt=in-text)。
+查看 [Natel Energy 的全部 Grafana 插件](https://grafana.com/orgs/natel?pg=running-a-power-plant-with-grafana&plcmt=in-text)。
 
-下载[演讲幻灯片](/files/grafanacon_eu_2018/Ryan_McKinley_GrafanaCon_EU_2018.pdf?pg=running-a-power-plant-with-grafana&plcmt=in-text)。
+下载[演讲幻灯片](https://grafana.com/files/grafanacon_eu_2018/Ryan_McKinley_GrafanaCon_EU_2018.pdf?pg=running-a-power-plant-with-grafana&plcmt=in-text)。
 
 ## 总结
 

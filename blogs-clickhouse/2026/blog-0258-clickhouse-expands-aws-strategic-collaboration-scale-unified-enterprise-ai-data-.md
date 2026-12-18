@@ -26,7 +26,7 @@ _一份五年期协议为 ClickHouse 在 AWS 上投入超过 15 亿美元的潜�
 
 **旧金山 — 2026 年 11 月 23 日** — 领先的 AI 数据平台 ClickHouse 今日宣布，与 Amazon Web Services（AWS）扩大为期五年的战略合作协议（Strategic Collaboration Agreement，SCA），帮助企业在 AWS 上构建、观测并保护其 AI 应用。该协议为 ClickHouse 在 AWS 上扩展其统一的企业 AI 数据栈建立了框架，投入规模超过 15 亿美元，用于支持客户迁移、为构建在 AWS 上的 agent 提供技术集成，以及推动企业采用的相关举措。
 
-ClickHouse Cloud 构建在 AWS 之上，于 2022 年推出，目前服务全球 5000 多家客户。自 2024 年 12 月与 AWS 签署首份 SCA 以来，ClickHouse 在 AWS 上的客户数量已翻了两番，目前持有[七项 AWS Competency](/partners/aws)。
+ClickHouse Cloud 构建在 AWS 之上，于 2022 年推出，目前服务全球 5000 多家客户。自 2024 年 12 月与 AWS 签署首份 SCA 以来，ClickHouse 在 AWS 上的客户数量已翻了两番，目前持有[七项 AWS Competency](https://clickhouse.com/partners/aws)。
 
 「从 ClickHouse Cloud 发布那天起，AWS 就是它的基础，2024 年 12 月的协议给了我们扩大合作的结构，」ClickHouse 首席执行官 Aaron Katz 表示。「自那以后，我们在 AWS 上的增长超出了自己的预估。客户正从实时分析扩展到事务、数据仓库、可观测性、安全和 AI 工程，他们希望这些工作负载跑在一个开放、可组合的底座上，让开发者和 AI agent 能在一处构建、观测并保护应用。这份扩展协议将帮助客户迁移工作负载，把实时分析和 AI 投入生产——从欺诈检测到改善流媒体体验——让他们在需求增长时依然能高效运行应用。」
 
@@ -38,7 +38,7 @@ ClickHouse Cloud 构建在 AWS 之上，于 2022 年推出，目前服务全球 
 
 ## 面向企业 AI 的扩展平台
 
-11 月 9 日，ClickHouse [宣布](/blog/announcing-clickhouse-platform-largest-expansion)了一次重大的平台扩展，把传统上彼此孤立的系统统一起来，以支撑 agentic-ready 的企业数据基础设施。ClickHouse Managed Postgres 把事务数据带入平台；ClickHouse Observability 把日志与链路追踪带进来；ClickHouse Security 则增加了安全遥测。ClickHouse 于今年 1 月收购的开源 AI 工程平台 Langfuse，新增了一个 AI Gateway，用于对模型使用情况做可见性与管控，并为 AI 应用和 agent 提供企业级就绪的追踪、评测与监控。所有这一切都与 ClickHouse 的分析引擎跑在同一个开放、可组合的底座上，因此开发者与他们部署的 agent 可以在同一处构建、观测并保护数据密集型应用。
+11 月 9 日，ClickHouse [宣布](https://clickhouse.com/blog/announcing-clickhouse-platform-largest-expansion)了一次重大的平台扩展，把传统上彼此孤立的系统统一起来，以支撑 agentic-ready 的企业数据基础设施。ClickHouse Managed Postgres 把事务数据带入平台；ClickHouse Observability 把日志与链路追踪带进来；ClickHouse Security 则增加了安全遥测。ClickHouse 于今年 1 月收购的开源 AI 工程平台 Langfuse，新增了一个 AI Gateway，用于对模型使用情况做可见性与管控，并为 AI 应用和 agent 提供企业级就绪的追踪、评测与监控。所有这一切都与 ClickHouse 的分析引擎跑在同一个开放、可组合的底座上，因此开发者与他们部署的 agent 可以在同一处构建、观测并保护数据密集型应用。
 
 ClickHouse Managed Postgres 已在 AWS 上的 ClickHouse Cloud 中正式可用（GA），ClickHouse Observability 处于公开 beta，ClickHouse Security 处于私有预览。11 月 9 日，ClickHouse 还宣布收购了分支原生（branch-native）的 Postgres 公司 Xata，这将为 Managed Postgres 带来即时数据库分支与 scale-to-zero 环境。
 
@@ -46,7 +46,7 @@ ClickHouse 的 remote MCP server 可连接 [Amazon Quick](https://aws.amazon.com
 
 客户已经在扩展他们使用 AWS 上 ClickHouse Cloud 的方式。「对 Sony LIV 来说，更快的可见性直接转化为更好的观众体验和更高的平台可靠性。ClickHouse 已成为我们实时分析与可观测性现代化之旅中的基础层，」Sony LIV 平台工程副总裁 Vaibhav Gupta 表示。「随着 ClickHouse 与 AWS 扩大合作，我们期待进一步创新，借助 AWS 服务与集成支持，服务我们下一代大规模 OTT 流媒体运营。」
 
-ClickHouse 将参加 11 月 30 日至 12 月 4 日在拉斯维加斯举行的 AWS re:Invent；[预约会谈](/campaigns/aws-reinvent-2026#user-content-request-a-meeting)或到 **706 号展位**找我们。
+ClickHouse 将参加 11 月 30 日至 12 月 4 日在拉斯维加斯举行的 AWS re:Invent；[预约会谈](https://clickhouse.com/campaigns/aws-reinvent-2026#user-content-request-a-meeting)或到 **706 号展位**找我们。
 
 > 💡 **译注**：新闻稿里最容易被忽略的一句是「go-to-market funding up to four times」。在云厂商的 SCA 体系里，这类资金通常不是给厂商的现金，而是用于抵扣联合营销、概念验证资源、迁移人力的额度——它决定了销售能不能免费替客户跑一个 POC。把它放大四倍，本质上是把「客户决策成本」这一环从销售流程里买掉一部分，这比单纯宣布投资额更能解释为什么迁移类客户会加速签约。
 

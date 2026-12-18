@@ -29,11 +29,11 @@
 
 但 Pipedrive 很快有了另一个领悟：如果你对自己的可观测性没有掌控，你就控制不了行动（也扩不了业务）。于是我们在五年多前落地了 Prometheus，它很快成为公司内部「服务应该如何暴露监控指标」的标准。
 
-在我们的技术栈里，部署一个新微服务时，开发者只需加上 `prometheus_exporter` 注解、引入正确的库，指标就会被自动抓取，并且在一个 Prometheus 抓取间隔内就能通过 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 查询到。
+在我们的技术栈里，部署一个新微服务时，开发者只需加上 `prometheus_exporter` 注解、引入正确的库，指标就会被自动抓取，并且在一个 Prometheus 抓取间隔内就能通过 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 查询到。
 
 ## 问题：扩展一套联邦式 Prometheus 部署
 
-我们的监控体系随着公司一起长大，从单一物理位置扩展到联邦式部署：三个物理数据中心，外加部署在五个产品区域和五个测试/开发区域的 AWS。Grafana 在全公司范围内使用，大约 500 名活跃用户用它做可视化和[告警](/products/alerting/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。
+我们的监控体系随着公司一起长大，从单一物理位置扩展到联邦式部署：三个物理数据中心，外加部署在五个产品区域和五个测试/开发区域的 AWS。Grafana 在全公司范围内使用，大约 500 名活跃用户用它做可视化和[告警](https://grafana.com/products/alerting/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。
 
 直到今年之前，我们用的都是联邦部署模型：每个数据中心有一个 Prometheus federator，从所有服务、VM、主机抓取指标；另有两个主 Prometheus（测试与生产），从这些 federator 抓取指标到一个集中的聚合位置。
 
@@ -41,11 +41,11 @@
 
 就那个聚合 Prometheus 实例而言，问题大约在它触及 **800 万活跃序列、约 2000 万个 chunk、约 20 万对 label** 时开始出现。
 
-大约同一时期，我们开始研究替换聚合 Prometheus 实例，Grafana Labs [推出了 Grafana Mimir](/blog/2022/03/30/announcing-grafana-mimir/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。考虑到 Mimir 引入的所有特性，比如[快速查询性能](/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)和[增强的 compactor](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)，我们决定直接动手，把 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 落进我们的技术栈。
+大约同一时期，我们开始研究替换聚合 Prometheus 实例，Grafana Labs [推出了 Grafana Mimir](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。考虑到 Mimir 引入的所有特性，比如[快速查询性能](https://grafana.com/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)和[增强的 compactor](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)，我们决定直接动手，把 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 落进我们的技术栈。
 
 下图对比迁移前后的拓扑：瓶颈就在那个「全世界汇到一个 Prometheus」的聚合点上，Mimir 把它拆成了可独立扩展的写入、读取和存储三段。
 
-{{< figure src="/images/posts/grafana/979-how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits/01-topology.svg" caption="迁移前后：联邦式 Prometheus 的聚合实例是全站单点，Mimir 把聚合职责拆给 distributor、ingester 与 store-gateway。" >}}
+![迁移前后：联邦式 Prometheus 的聚合实例是全站单点，Mimir 把聚合职责拆给 distributor、ingester 与 store-gateway。](/images/posts/grafana/979-how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits/01-topology.svg)
 
 ## 在 Pipedrive 配置 Grafana Mimir
 
@@ -77,7 +77,7 @@
 
 迁移到 Mimir 最大的收益，是解决了我们面临的 Prometheus 扩展性极限。此前，我们的主 Prometheus 实例在高负载下会内存耗尽，导致 on-call 工程师日夜被叫起，整个公司在 Prometheus 恢复之前持续丢失宝贵的可观测性数据，而恢复通常要花很长时间。迁移到 Mimir 后，随着 Pipedrive 的服务每天暴露越来越多的指标，我们有了大得多的扩展空间。
 
-此外，借助 Grafana Mimir 的[基数分析 API](/docs/mimir/latest/operators-guide/reference-http-api/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text#label-names-cardinality)和[活跃序列自定义 tracker](/docs/mimir/latest/operators-guide/configuring/configuring-custom-trackers/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)，我们能查出哪些服务暴露了基数最高的指标，从而持续对其进行精细调优。
+此外，借助 Grafana Mimir 的[基数分析 API](https://grafana.com/docs/mimir/latest/operators-guide/reference-http-api/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text#label-names-cardinality)和[活跃序列自定义 tracker](https://grafana.com/docs/mimir/latest/operators-guide/configuring/configuring-custom-trackers/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)，我们能查出哪些服务暴露了基数最高的指标，从而持续对其进行精细调优。
 
 另外，即使出现单条（无意的！）恶意查询，它也打不垮整个 Mimir 技术栈。我们在 Mimir 中观察到的最坏情况是少数 query-frontend 和/或 querier pod 被 OOM kill，但这不会对同时发生的其他请求造成明显影响。在 Prometheus 里，同样的场景会导致整个服务重启，在我们的情况下意味着整个指标技术栈约 10 分钟的停机，以及所有 on-call 工程师收到误报告警。
 
@@ -87,11 +87,11 @@ Mimir 的 per-tenant limits 也非常有用。它帮助限制单个租户接入�
 
 ## Pipedrive 的 Grafana LGTM 技术栈未来
 
-我们会继续优化技术栈中的 Grafana Mimir 配置，找出适合我们的配置和限制。我们也在使用预置的 [Grafana Mimir dashboard 和告警](/docs/mimir/latest/operators-guide/visualizing-metrics/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。
+我们会继续优化技术栈中的 Grafana Mimir 配置，找出适合我们的配置和限制。我们也在使用预置的 [Grafana Mimir dashboard 和告警](https://grafana.com/docs/mimir/latest/operators-guide/visualizing-metrics/?pg=how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits&plcmt=in-text)。
 
-Grafana 加上 Grafana Mimir 已经成为我们监控 Pipedrive 服务与流程的标准工具。而且我们从一入职就开始给工程师「洗脑」：每个加入 Pipedrive 的新工程师都会收到一场入门培训，讲解 Grafana 和 Mimir 的基础知识，帮助他们快速上手我们的技术栈——而这套栈只会从这里继续扩张。由于到目前为止我们在 Grafana 平台上的体验都很好，我们计划在接下来几个月里测试 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)，用来替换现有的日志和追踪平台。
+Grafana 加上 Grafana Mimir 已经成为我们监控 Pipedrive 服务与流程的标准工具。而且我们从一入职就开始给工程师「洗脑」：每个加入 Pipedrive 的新工程师都会收到一场入门培训，讲解 Grafana 和 Mimir 的基础知识，帮助他们快速上手我们的技术栈——而这套栈只会从这里继续扩张。由于到目前为止我们在 Grafana 平台上的体验都很好，我们计划在接下来几个月里测试 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)，用来替换现有的日志和追踪平台。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

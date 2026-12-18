@@ -21,13 +21,13 @@ Endpoints 是 Kubernetes 最早期的 API 之一，简单到「一个 Service �
 
 ---
 
-自 [EndpointSlices](/blog/2020/09/02/scaling-kubernetes-networking-with-endpointslices/)（[KEP-752](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/0752-endpointslices/README.md)）在 v1.15 作为 Alpha 引入、随后在 v1.21 转为 GA 以来，Kubernetes 中的 Endpoints API 就一直处于被冷落的状态。新的 Service 特性，例如[双栈网络](/docs/concepts/services-networking/dual-stack/)和[流量分布](/docs/reference/networking/virtual-ips/#traffic-distribution)，只通过 EndpointSlice API 提供，因此所有 service proxy、Gateway API 实现以及类似的控制器，都不得不从使用 Endpoints 改成使用 EndpointSlices。走到今天，Endpoints API 存在的意义，基本上只是为了不破坏那些仍在用它的终端用户工作负载与脚本。
+自 [EndpointSlices](https://kubernetes.io/blog/2020/09/02/scaling-kubernetes-networking-with-endpointslices/)（[KEP-752](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/0752-endpointslices/README.md)）在 v1.15 作为 Alpha 引入、随后在 v1.21 转为 GA 以来，Kubernetes 中的 Endpoints API 就一直处于被冷落的状态。新的 Service 特性，例如[双栈网络](https://kubernetes.io/docs/concepts/services-networking/dual-stack/)和[流量分布](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-distribution)，只通过 EndpointSlice API 提供，因此所有 service proxy、Gateway API 实现以及类似的控制器，都不得不从使用 Endpoints 改成使用 EndpointSlices。走到今天，Endpoints API 存在的意义，基本上只是为了不破坏那些仍在用它的终端用户工作负载与脚本。
 
 从 Kubernetes 1.33 起，Endpoints API 正式弃用，API Server 会对那些读写 Endpoints 资源、而非使用 EndpointSlices 的用户返回警告。
 
 最终的计划（记录在 [KEP-4974](https://github.com/kubernetes/enhancements/blob/master/keps/sig-network/4974-deprecate-endpoints/README.md)）是修改 [Kubernetes Conformance](https://www.cncf.io/training/certification/software-conformance/) 的认证标准，不再要求集群运行 *Endpoints controller*（也就是那个根据 Service 与 Pod 生成 Endpoints 对象的控制器），从而避免在当今大多数集群里做无用的功。
 
-因此，尽管 [Kubernetes 弃用策略](/docs/reference/using-api/deprecation-policy/)意味着 Endpoints 这个类型本身可能永远不会彻底消失，但那些工作负载或脚本仍在使用 Endpoints API 的用户，应该开始把它们迁移到 EndpointSlices 了。
+因此，尽管 [Kubernetes 弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)意味着 Endpoints 这个类型本身可能永远不会彻底消失，但那些工作负载或脚本仍在使用 Endpoints API 的用户，应该开始把它们迁移到 EndpointSlices 了。
 
 ## 从 Endpoints 迁移到 EndpointSlices 的注意事项
 
@@ -51,15 +51,15 @@ myservice-jcv8s   IPv6          443     2001:db8:0123::5   21s
 
 下图对比这两种 API 的基数差异：
 
-{{< figure src="/images/posts/kubernetes/630-endpoints-deprecation/01-endpoints-vs-slices.svg" caption="Endpoints 是「一个 Service 一个同名对象」的一对一模型；EndpointSlice 是一对多，且拆分维度由 IP 族、端口与数量决定。" >}}
+![Endpoints 是「一个 Service 一个同名对象」的一对一模型；EndpointSlice 是一对多，且拆分维度由 IP 族、端口与数量决定。](/images/posts/kubernetes/630-endpoints-deprecation/01-endpoints-vs-slices.svg)
 
 - 一个 EndpointSlice 只能表示单一 IP 族的 endpoint，所以双栈 Service 会有分别面向 IPv4 与 IPv6 的 EndpointSlice。
 - 一个 EndpointSlice 内的所有 endpoint 必须指向相同的端口。举例来说，如果你有一组监听 80 端口的 endpoint Pod，然后推出一项更新让它们改听 8080，那么在滚动更新进行期间，这个 Service 需要 2 个 EndpointSlice：1 个给监听 80 的 endpoint，1 个给监听 8080 的 endpoint。
 - 当一个 Service 的 endpoint 超过 100 个时，EndpointSlice 控制器会把 endpoint 切分到多个 EndpointSlice 中，而不是像 Endpoints 控制器那样把它们聚合成一个过大的对象。
 
-{{< figure src="/images/posts/kubernetes/630-endpoints-deprecation/02-multiple-slices.svg" caption="三类导致一对多的原因：IP 族、端口、以及 endpoint 数量超过 100 时由控制器主动切片。" >}}
+![三类导致一对多的原因：IP 族、端口、以及 endpoint 数量超过 100 时由控制器主动切片。](/images/posts/kubernetes/630-endpoints-deprecation/02-multiple-slices.svg)
 
-由于 Service 与 EndpointSlice 之间不存在可预测的一对一映射，你无法提前知道某个 Service 对应的 EndpointSlice 资源究竟叫什么名字；因此，你不该按名字去取 EndpointSlice，而是请求所有带有指向该 Service 的 `kubernetes.io/service-name` [标签](/docs/concepts/overview/working-with-objects/labels/)的 EndpointSlice：
+由于 Service 与 EndpointSlice 之间不存在可预测的一对一映射，你无法提前知道某个 Service 对应的 EndpointSlice 资源究竟叫什么名字；因此，你不该按名字去取 EndpointSlice，而是请求所有带有指向该 Service 的 `kubernetes.io/service-name` [标签](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)的 EndpointSlice：
 
 ```
 $ kubectl get endpointslice -l kubernetes.io/service-name=myservice
@@ -170,7 +170,7 @@ ports:
 4. `endpoints` 与 `addresses` 字段都是数组，但按约定，每个 `addresses` 数组只包含一个元素。如果你的 Service 有多个 endpoint，那么 `endpoints` 数组里就需要有多个元素，每个元素的 `addresses` 数组里只有一个元素。
 5. Endpoints API 把「就绪」与「未就绪」的 endpoint 分开列出，而 EndpointSlice API 允许每个 endpoint 关联自己的 conditions（例如 `"ready: false"`）。
 
-当然，一旦你迁移到了 EndpointSlice，就可以用上 EndpointSlice 特有的能力，比如拓扑提示（topology hints）和 terminating endpoint。更多信息请参阅 [EndpointSlice API 文档](/docs/reference/kubernetes-api/service-resources/endpoint-slice-v1)。
+当然，一旦你迁移到了 EndpointSlice，就可以用上 EndpointSlice 特有的能力，比如拓扑提示（topology hints）和 terminating endpoint。更多信息请参阅 [EndpointSlice API 文档](https://kubernetes.io/docs/reference/kubernetes-api/service-resources/endpoint-slice-v1)。
 
 ---
 

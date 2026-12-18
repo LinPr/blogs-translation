@@ -17,7 +17,7 @@
 
 ## 导读
 
-[](/blog/lts-status-h1-2023/roadmap1.webp)（全文分 4 个小节展开。）
+[](https://victoriametrics.com/blog/lts-status-h1-2023/roadmap1.webp)（全文分 4 个小节展开。）
 
 ---
 

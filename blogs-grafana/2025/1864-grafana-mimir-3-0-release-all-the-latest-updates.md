@@ -17,22 +17,22 @@
 
 ## 导读
 
-2022 年，我们推出了 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)——这是我们开源的、可水平扩展的多租户时序数据库（TSDB），专为 Prometheus 与 OpenTelemetry 指标的长期存储而设计。多年来，Mimir 已成为开源社区里默认的指标后端之一，拥有 30 位项目 maintainer 和超过 4.7k GitHub stars。（全文分 2 个小节展开。）
+2022 年，我们推出了 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)——这是我们开源的、可水平扩展的多租户时序数据库（TSDB），专为 Prometheus 与 OpenTelemetry 指标的长期存储而设计。多年来，Mimir 已成为开源社区里默认的指标后端之一，拥有 30 位项目 maintainer 和超过 4.7k GitHub stars。（全文分 2 个小节展开。）
 
 ---
 
-从一开始我们就明确了目标：把 Mimir 做成世界上最具扩展性、性能最好的开源 TSDB，让用户能扩到 10 亿活跃序列甚至更多。今天，我们很高兴分享这段旅程中的最新里程碑——**[Grafana Mimir 3.0](/docs/mimir/v3.0.x/release-notes/v3.0/?pg=blog&plcmt=body-txt)** 正式发布。
+从一开始我们就明确了目标：把 Mimir 做成世界上最具扩展性、性能最好的开源 TSDB，让用户能扩到 10 亿活跃序列甚至更多。今天，我们很高兴分享这段旅程中的最新里程碑——**[Grafana Mimir 3.0](https://grafana.com/docs/mimir/v3.0.x/release-notes/v3.0/?pg=blog&plcmt=body-txt)** 正式发布。
 
 历时三年打磨，Mimir 3.0 标志着这个指标后端进入新时代，在可靠性、性能和成本效率上都带来了显著改进。
 
-下面我们细看 Mimir 3.0 的最新增强与架构更新——这些能力现在同样已经在 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=blog&plcmt=in-text) 中可用，那是基于 Mimir 构建的全托管、高可扩展指标服务。
+下面我们细看 Mimir 3.0 的最新增强与架构更新——这些能力现在同样已经在 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=in-text) 中可用，那是基于 Mimir 构建的全托管、高可扩展指标服务。
 
 ## Mimir 3.0 的改进：更快的性能、更优的资源占用
 
-在 Grafana Labs，我们运营着世界上规模最大的一些 Mimir 集群。我们也与在生产中大规模运行 [Mimir 环境](/blog/2025/01/02/how-cern-uses-grafana-and-mimir-to-monitor-the-worlds-largest-computer-grid/?pg=grafana-mimir-3-0-release-all-the-latest-updates&plcmt=in-text)的客户紧密合作。在 Mimir 3.0 中，我们把这些经验都用上了，并聚焦于三个主要改进方向：
+在 Grafana Labs，我们运营着世界上规模最大的一些 Mimir 集群。我们也与在生产中大规模运行 [Mimir 环境](https://grafana.com/blog/2025/01/02/how-cern-uses-grafana-and-mimir-to-monitor-the-worlds-largest-computer-grid/?pg=grafana-mimir-3-0-release-all-the-latest-updates&plcmt=in-text)的客户紧密合作。在 Mimir 3.0 中，我们把这些经验都用上了，并聚焦于三个主要改进方向：
 
 - **可靠性：** 通过拆分读写操作，Mimir 3.0 消除了跨路径依赖，意味着即便在写入负载很高的情况下，查询也能保持快速与稳定。
-- **性能：** [Mimir Query Engine](/blog/2025/09/17/faster-more-memory-efficient-performance-in-grafana-mimir-a-closer-look-at-mimir-query-engine/?pg=grafana-mimir-3-0-release-all-the-latest-updates&plcmt=in-text) 是传统 Prometheus 查询引擎的新替代方案，它流式返回查询结果，而不是把整个数据集加载进内存，因此在规模化场景下执行更快、效率更高。
+- **性能：** [Mimir Query Engine](https://grafana.com/blog/2025/09/17/faster-more-memory-efficient-performance-in-grafana-mimir-a-closer-look-at-mimir-query-engine/?pg=grafana-mimir-3-0-release-all-the-latest-updates&plcmt=in-text) 是传统 Prometheus 查询引擎的新替代方案，它流式返回查询结果，而不是把整个数据集加载进内存，因此在规模化场景下执行更快、效率更高。
 - **成本优化：** 得益于这些性能优化，我们内部环境中的大型集群资源占用**降低了最多 15%**，同时还提升了性能、保持了更高的可靠性。
 
 下图示意 Mimir 3.0 中读写路径的解耦：

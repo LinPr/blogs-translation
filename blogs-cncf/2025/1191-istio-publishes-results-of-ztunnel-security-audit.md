@@ -41,8 +41,7 @@ Istio 曾在 [2020 年](https://istio.io/latest/blog/2021/ncc-security-assessmen
 
 下图是 ambient 模式的两层结构与本次审计的边界：
 
-{{< figure src="/images/posts/cncf/1191-istio-publishes-results-of-ztunnel-security-audit/01-ambient-layers.svg"
-    caption="ambient 的两层结构：ztunnel 负责 L4 授权与 mTLS，waypoint 才做 L7；审计只覆盖两侧 ztunnel 的 Rust 代码，Envoy 侧沿用已有评估。" >}}
+![ambient 的两层结构：ztunnel 负责 L4 授权与 mTLS，waypoint 才做 L7；审计只覆盖两侧 ztunnel 的 Rust 代码，Envoy 侧沿用已有评估。](/images/posts/cncf/1191-istio-publishes-results-of-ztunnel-security-audit/01-ambient-layers.svg)
 
 ## 处理方式与改进建议
 

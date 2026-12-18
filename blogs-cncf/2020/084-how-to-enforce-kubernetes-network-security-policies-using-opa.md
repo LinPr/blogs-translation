@@ -200,7 +200,7 @@ contains_label(arr,val){
 
 下图是这条策略在请求路径上的位置：
 
-{{< figure src="/images/posts/cncf/084-how-to-enforce-kubernetes-network-security-policies-using-opa/01-flow.svg" caption="OPA 注册为 validating webhook，API Server 在对象落盘之前把 AdmissionReview 发给它；Rego 里所有语句按逻辑 AND 求值，只要整条 deny 规则为真，请求就会被拒并带上 msg 里的理由。" >}}
+![OPA 注册为 validating webhook，API Server 在对象落盘之前把 AdmissionReview 发给它；Rego 里所有语句按逻辑 AND 求值，只要整条 deny 规则为真，请求就会被拒并带上 msg 里的理由。](/images/posts/cncf/084-how-to-enforce-kubernetes-network-security-policies-using-opa/01-flow.svg)
 
 - 和往常一样，我们用 `kubernetes.admission` 包开始这个[虚拟文档](https://www.openpolicyagent.org/docs/latest/policy-language/)。对于使用 kube-mgmt 方式的 OPA 集成，这个包名是强制要求的。
 - 我们的规则总是叫 `deny`，它有一个 `msg` 变量，用来填充违反策略的原因。

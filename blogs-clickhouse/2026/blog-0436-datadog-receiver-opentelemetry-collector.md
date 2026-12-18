@@ -174,7 +174,7 @@ sudo launchctl kickstart -k system/com.datadoghq.agen
 
 ![在 ClickStack 中浏览 Datadog agent 上报的指标](https://clickhouse.com/uploads/datadog_otel_jul2026_image4_aad8fadc5a.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0436-datadog-receiver-opentelemetry-collector/01-flow.svg" caption="迁移链路：Datadog agent 用原生协议把遥测发到 Collector 上的 Datadog receiver，receiver 翻译成 OpenTelemetry 数据模型后进入标准管道，最终导出到 ClickStack（ClickHouse）。应用埋点无需改动。" >}}
+![迁移链路：Datadog agent 用原生协议把遥测发到 Collector 上的 Datadog receiver，receiver 翻译成 OpenTelemetry 数据模型后进入标准管道，最终导出到 ClickStack（ClickHouse）。应用埋点无需改动。](/images/posts/clickhouse/blog-0436-datadog-receiver-opentelemetry-collector/01-flow.svg)
 
 ## 贡献改进 {#contributing_improvements}
 

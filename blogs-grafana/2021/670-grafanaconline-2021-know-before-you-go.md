@@ -26,27 +26,27 @@
 
 ## 报名 workshop
 
-6 月 7 日，我们会用一场 Grafana 入门 workshop 为 GrafanaCONline 开场。接下来那一周里，还会有面向初学者的 Grafana、Loki 和 Prometheus workshop。这些场次在 Zoom 上举办，需要预先报名才能参加。如果你打算参加 workshop，请务必[在这里报名](/about/events/grafanacon/2021/workshops/?pg=blog&plcmt=in-text)。入门 workshop 是免费的！
+6 月 7 日，我们会用一场 Grafana 入门 workshop 为 GrafanaCONline 开场。接下来那一周里，还会有面向初学者的 Grafana、Loki 和 Prometheus workshop。这些场次在 Zoom 上举办，需要预先报名才能参加。如果你打算参加 workshop，请务必[在这里报名](https://grafana.com/about/events/grafanacon/2021/workshops/?pg=blog&plcmt=in-text)。入门 workshop 是免费的！
 
 > 💡 **译注**：workshop 和大会主会场是两套报名体系，这一点最容易踩坑——主会场的注册不会自动让你进入 Zoom 房间。而 6 月 7 日的 Grafana 入门场恰好排在 6 月 8 日主会场之前一天，等于给不熟悉 Grafana 的人留了一个「先补课、再听 8.0」的缓冲；如果跳过它直接听 8.0 的演示，很多关于面板、数据源的铺垫会跟不上。
 
 ## 查看日程并标记到日历
 
-你可以在[日程页](/about/events/grafanacon/2021/sessions/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)看到完整的演讲清单，并从各场次的详情页把场次加入自己的日历。
+你可以在[日程页](https://grafana.com/about/events/grafanacon/2021/sessions/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)看到完整的演讲清单，并从各场次的详情页把场次加入自己的日历。
 
-官方会议日程从 6 月 8 日 9:00 PT / 12:00 ET / 16:00 UTC 的[开幕主题演讲](/go/grafanaconline/2021/keynote/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)开始，内容包括 Grafana 作者 Torkel Ödegaard 对 Grafana 8.0 一系列新特性的演示，以及 Grafana Labs CEO Raj Dutt 与 Salesforce 团队围绕可用性、文化和适配展开的问答。
+官方会议日程从 6 月 8 日 9:00 PT / 12:00 ET / 16:00 UTC 的[开幕主题演讲](https://grafana.com/go/grafanaconline/2021/keynote/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)开始，内容包括 Grafana 作者 Torkel Ödegaard 对 Grafana 8.0 一系列新特性的演示，以及 Grafana Labs CEO Raj Dutt 与 Salesforce 团队围绕可用性、文化和适配展开的问答。
 
 两周的场次都会在周二、周三、周四直播，每天从 9:00 PT / 12:00 ET / 16:00 UTC 开始，到 12:00 PT / 3:00 ET / 19:00 UTC 左右结束。
 
 ## 观看场次并参与问答
 
-[GrafanaCONline 活动页](/about/events/grafanacon/2021/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)会是你观看场次、参与实时问答的首选入口。你也能在那找到活动日程和场次详情页。对于结尾设有问答的场次，讲者会在直播中以视频方式回答问题。要提交问题，请留意活动页上的问答提交框。
+[GrafanaCONline 活动页](https://grafana.com/about/events/grafanacon/2021/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)会是你观看场次、参与实时问答的首选入口。你也能在那找到活动日程和场次详情页。对于结尾设有问答的场次，讲者会在直播中以视频方式回答问题。要提交问题，请留意活动页上的问答提交框。
 
 ## 与其他参会者和讲者交流
 
 想和其他 GrafanaCONline 参会者聊天，或者追问讲者问题？对活动本身有疑问？加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text) 工作区，进 `#grafanaconline` 频道。别忘了打个招呼、介绍一下自己；我们都是很友善的一群人！
 
-请注意，我们的 [Grafana Labs 活动行为准则](/about/events/events-code-of-conduct/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)适用于我们所有的活动。通过持续、迅速地执行它，我们帮助确保每个人都能获得出色的活动体验，也让社区保持健康。
+请注意，我们的 [Grafana Labs 活动行为准则](https://grafana.com/about/events/events-code-of-conduct/?pg=grafanaconline-2021-know-before-you-go&plcmt=in-text)适用于我们所有的活动。通过持续、迅速地执行它，我们帮助确保每个人都能获得出色的活动体验，也让社区保持健康。
 
 祝你在 GrafanaCONline 玩得开心！
 

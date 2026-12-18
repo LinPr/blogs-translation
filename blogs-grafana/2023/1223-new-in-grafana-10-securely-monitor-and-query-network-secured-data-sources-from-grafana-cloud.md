@@ -21,7 +21,7 @@
 
 ---
 
-> 2023-10-05 更新：Private Data Source Connect 现已正式可用（GA），对所有 Grafana Cloud 用户开放，包括永久免费档用户。想了解 PDC 的最新更新，请阅读我们[近期的博客文章](/blog/2023/10/05/unify-and-query-private-network-data-in-grafana-cloud-private-data-source-connect-is-now-ga/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
+> 2023-10-05 更新：Private Data Source Connect 现已正式可用（GA），对所有 Grafana Cloud 用户开放，包括永久免费档用户。想了解 PDC 的最新更新，请阅读我们[近期的博客文章](https://grafana.com/blog/2023/10/05/unify-and-query-private-network-data-in-grafana-cloud-private-data-source-connect-is-now-ga/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
 
 Grafana 生来就是为了把数据可视化进漂亮的仪表盘，无论这些信息存放在哪里。不过，如果你正考虑用托管的 Grafana Cloud 可观测性栈来可视化数据，可能会撞上一堵墙：网络安全。
 
@@ -31,9 +31,9 @@ Grafana 生来就是为了把数据可视化进漂亮的仪表盘，无论这些
 
 # 如何用 Grafana Cloud 监控私有网络数据
 
-我们对安全监控私有网络数据的答案是 **Private Data Source Connect（PDC）**，现已在 Grafana Cloud Pro 与 Advanced 中以公开预览形式提供。该特性是近期 [Grafana 10 发布](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)的一部分，该版本[在 GrafanaCON 2023 上公布](/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
+我们对安全监控私有网络数据的答案是 **Private Data Source Connect（PDC）**，现已在 Grafana Cloud Pro 与 Advanced 中以公开预览形式提供。该特性是近期 [Grafana 10 发布](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)的一部分，该版本[在 GrafanaCON 2023 上公布](https://grafana.com/blog/2023/06/13/grafanacon-2023-a-guide-to-all-the-big-announcements-from-grafana-labs/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
 
-[免费试用 Grafana Cloud](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
+[免费试用 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 
 PDC 使用 SOCKS over SSH，在你部署到自己网络中的一个轻量 PDC agent 与你的 Grafana Cloud stack 之间建立安全连接。PDC 让网络连接完全处于你的控制之下。
 
@@ -82,11 +82,11 @@ PDC 使用 SOCKS over SSH，在你部署到自己网络中的一个轻量 PDC ag
 Private Data Source Connect 处于*公开预览*阶段，这意味着我们仍在积极开发该特性。目前有两个已知限制：
 
 1. 目前每个 Grafana Cloud stack 只能连接一个私有网络，但你可以通过同一条连接访问该网络上的许多数据源。将来你可以从单个 Grafana Cloud stack 连接多个网络——例如同时连接 Azure 与 AWS 上的 VPC。
-2. PDC 目前只适用于一部分 Grafana 数据源，清单见我们的 [Grafana Cloud 文档](/docs/grafana-cloud/data-configuration/configure-private-datasource-connect/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text#known-limitations)。我们会逐步支持更多数据源。
+2. PDC 目前只适用于一部分 Grafana 数据源，清单见我们的 [Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/data-configuration/configure-private-datasource-connect/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text#known-limitations)。我们会逐步支持更多数据源。
 
-想了解更多关于 Private Data Source Connect 的内容，请前往我们的 [Grafana Cloud 文档](/docs/grafana-cloud/data-configuration/configure-private-datasource-connect/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
+想了解更多关于 Private Data Source Connect 的内容，请前往我们的 [Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/data-configuration/configure-private-datasource-connect/?pg=new-in-grafana-10-securely-monitor-and-query-network-secured-data-sources-from-grafana-cloud&plcmt=in-text)。
 
-*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——请[立即注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户，长期保留，以及访问全部企业级插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最简单的方式——请[立即注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)，享受不限量的指标、日志、trace 与用户，长期保留，以及访问全部企业级插件。*
 
 ---
 

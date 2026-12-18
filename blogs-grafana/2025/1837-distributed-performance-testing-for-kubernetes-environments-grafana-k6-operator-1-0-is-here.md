@@ -27,14 +27,14 @@
 
 ## k6 Operator 是什么，它如何工作？
 
-[Grafana k6](/products/k6/?pg=blog&plcmt=body-txt) 是一个开源的负载与性能测试平台。而 [k6 Operator](https://github.com/grafana/k6-operator) 具体来说是一个 [Kubernetes operator](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)，你可以用它在你自己的 Kubernetes 集群里运行分布式 k6 测试。
+[Grafana k6](https://grafana.com/products/k6/?pg=blog&plcmt=body-txt) 是一个开源的负载与性能测试平台。而 [k6 Operator](https://github.com/grafana/k6-operator) 具体来说是一个 [Kubernetes operator](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)，你可以用它在你自己的 Kubernetes 集群里运行分布式 k6 测试。
 
 当你的应用部署在 Kubernetes 上时，k6 Operator 让你可以**在同一个环境里**部署和管理 k6 测试。它的工作方式是：用一个 [Custom Resource Definition（CRD）](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) 描述一次测试运行，然后引导（bootstrap）出执行它所需的一组 pod。
 
 k6 Operator 定义了两个主要 CRD：
 
-- **`TestRun`**：以声明式方式[在 Kubernetes 中运行一个 k6 测试](/docs/k6/latest/set-up/set-up-distributed-k6/?pg=blog&plcmt=body-txt)。就目前而言，只要你有一个 Kubernetes 集群，`TestRun` CRD（如下图所示）就是用 OSS 工具运行分布式 k6 测试**最简单的方式**。
-- **`PrivateLoadZone`**：注册一个 [Private Load Zone（PLZ）](/docs/grafana-cloud/testing/k6/author-run/private-load-zone/?pg=blog&plcmt=body-txt)，使得 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)——由 k6 OSS 驱动的全托管性能测试平台——可以在你的 Kubernetes 集群内运行测试。这样你就可以用一条简单的 `k6 cloud run` 命令完成测试，而不必手工创建 `TestRun` 这类 Kubernetes 资源。
+- **`TestRun`**：以声明式方式[在 Kubernetes 中运行一个 k6 测试](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/?pg=blog&plcmt=body-txt)。就目前而言，只要你有一个 Kubernetes 集群，`TestRun` CRD（如下图所示）就是用 OSS 工具运行分布式 k6 测试**最简单的方式**。
+- **`PrivateLoadZone`**：注册一个 [Private Load Zone（PLZ）](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/private-load-zone/?pg=blog&plcmt=body-txt)，使得 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)——由 k6 OSS 驱动的全托管性能测试平台——可以在你的 Kubernetes 集群内运行测试。这样你就可以用一条简单的 `k6 cloud run` 命令完成测试，而不必手工创建 `TestRun` 这类 Kubernetes 资源。
 
 ![一张示意图，展示 TestRun CRD 的工作流程：Kubernetes 集群中含 k6 Operator、initializer pod、starter pod、runner pod，以及通过 HTTP 和日志连接的私有服务。](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1280x1098%2F6e7e8ccada%2Ftestrun-crd-diagram.jpg&w=3840&q=75)
 
@@ -73,9 +73,9 @@ k6 Operator 定义了两个主要 CRD：
 
 关键在于**所有 runner pod 都留在集群内**：测试脚本由 initializer 分发、由 starter 协调各 runner 同步起跑，因此流量走的是集群内部网络，**不需要为了压测而把私有服务暴露到公网**。
 
-总体来看，k6 Operator 最大的优势是它[简化了跨多台机器运行分布式 k6 测试](/docs/k6/latest/set-up/set-up-distributed-k6/?pg=blog&plcmt=body-txt)这件事。这些测试之间保持完全同步，从而在规模上依然得到准确可靠的结果。它同时也简化了**私有网络内**应用的测试，不必破坏安全或隐私策略。
+总体来看，k6 Operator 最大的优势是它[简化了跨多台机器运行分布式 k6 测试](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/?pg=blog&plcmt=body-txt)这件事。这些测试之间保持完全同步，从而在规模上依然得到准确可靠的结果。它同时也简化了**私有网络内**应用的测试，不必破坏安全或隐私策略。
 
-最后，如上所述，k6 Operator [可以与 Grafana Cloud k6 集成](/docs/k6/latest/set-up/set-up-distributed-k6/usage/k6-operator-to-gck6/?pg=blog&plcmt=body-txt)，让你把这些好处与 Grafana Cloud k6 额外的[功能集](/docs/grafana-cloud/testing/k6/?pg=blog&plcmt=body-txt)结合起来。
+最后，如上所述，k6 Operator [可以与 Grafana Cloud k6 集成](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/usage/k6-operator-to-gck6/?pg=blog&plcmt=body-txt)，让你把这些好处与 Grafana Cloud k6 额外的[功能集](https://grafana.com/docs/grafana-cloud/testing/k6/?pg=blog&plcmt=body-txt)结合起来。
 
 ## k6 Operator 的演进：一个社区驱动的项目
 
@@ -83,7 +83,7 @@ Kubernetes operator 是一门相对较新的技术，关于它们应该如何实
 
 在开发 k6 Operator 的过程中发生过几次重大变化。其中最大的难关出现在 2023 年，我们内部称之为「idempotency epic」（幂等性史诗）。**Kubernetes operator 本应是幂等的，但它所交互的那个 API 并不是**。完整的修复在社区贡献者的帮助下发布于 [v0.0.9](https://github.com/grafana/k6-operator/releases/tag/v0.0.9)，至今仍是这个项目所克服过的最复杂的挑战。
 
-其他重大变化都是为了提升可用性，比如支持现代的安装方式：一个简单的[打包文件](/docs/k6/latest/set-up/set-up-distributed-k6/install-k6-operator/?pg=blog&plcmt=body-txt/#deploy-with-bundle)（只需一条 CLI 命令，适合快速原型验证或复杂环境），以及用于管理 Kubernetes 应用的 [Helm chart](/docs/k6/latest/set-up/set-up-distributed-k6/install-k6-operator/?pg=blog&plcmt=body-txt/#deploy-with-helm)。
+其他重大变化都是为了提升可用性，比如支持现代的安装方式：一个简单的[打包文件](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/install-k6-operator/?pg=blog&plcmt=body-txt/#deploy-with-bundle)（只需一条 CLI 命令，适合快速原型验证或复杂环境），以及用于管理 Kubernetes 应用的 [Helm chart](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/install-k6-operator/?pg=blog&plcmt=body-txt/#deploy-with-helm)。
 
 开源社区在 k6 Operator 的演进中扮演了关键角色。截至本文撰写时，k6 Operator 代码库共有 **63 位外部贡献者**，328 个已合并的 PR 中有 **99 个**来自这些社区成员。他们为 CRD 扩展了新特性、修复了 bug、打磨了 Helm chart，而且常常**把自己提出的需求自己实现了**——从 [init container](https://github.com/grafana/k6-operator/pull/184) 到[增强的 affinity 规则](https://github.com/grafana/k6-operator/issues/168)。
 
@@ -136,7 +136,7 @@ k6 Operator 现在遵循[语义化版本 2.0](https://semver.org/#semantic-versi
 
 ## 下一步
 
-我们已经发布了一份关于如何升级 k6 Operator 的[指南](/docs/k6/latest/set-up/set-up-distributed-k6/upgrade-k6-operator/?pg=blog&plcmt=body-txt)——这是一项用户长期以来一直想要的内容。你也可以参考 [1.0 发布说明](https://github.com/grafana/k6-operator/releases/tag/v1.0.0)了解本次发布的更多细节。
+我们已经发布了一份关于如何升级 k6 Operator 的[指南](https://grafana.com/docs/k6/latest/set-up/set-up-distributed-k6/upgrade-k6-operator/?pg=blog&plcmt=body-txt)——这是一项用户长期以来一直想要的内容。你也可以参考 [1.0 发布说明](https://github.com/grafana/k6-operator/releases/tag/v1.0.0)了解本次发布的更多细节。
 
 最后，再次感谢所有社区成员这些年帮助塑造了 k6 Operator。我们很高兴与你分享这个里程碑，并期待继续协作。
 

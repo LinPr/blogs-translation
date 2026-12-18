@@ -14,7 +14,7 @@
 
 ## 导读
 
-OpenTelemetry Collector 近期接受了一次由 [CNCF](https://www.cncf.io/) 赞助、[OSTIF](https://ostif.org/) 协调、[7ASecurity](https://7asecurity.com/) 执行的安全审计。作为审计过程的一部分，我们发布了一份与 [DoS 漏洞](/blog/2024/cve-2024-36129/)相关的安全公告，该漏洞已在 [v0.102.1 中完全修复](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.102.1)。（全文分 4 个小节展开。）
+OpenTelemetry Collector 近期接受了一次由 [CNCF](https://www.cncf.io/) 赞助、[OSTIF](https://ostif.org/) 协调、[7ASecurity](https://7asecurity.com/) 执行的安全审计。作为审计过程的一部分，我们发布了一份与 [DoS 漏洞](https://opentelemetry.io/blog/2024/cve-2024-36129/)相关的安全公告，该漏洞已在 [v0.102.1 中完全修复](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.102.1)。（全文分 4 个小节展开。）
 
 ---
 
@@ -24,7 +24,7 @@ OpenTelemetry Collector 近期接受了一次由 [CNCF](https://www.cncf.io/) �
 
 > 💡 **译注**：Collector pipeline 中的 Receiver 负责接收外部传入的遥测数据，Extension 则提供辅助能力（如健康检查、代理等）。这些组件如果监听 `0.0.0.0`，意味着在所有网络接口上均可被访问，生产环境中存在被未授权访问或 DoS 攻击的风险；改为 `localhost` 后仅本机可访问，需要外部访问时再显式配置。
 
-走到这一步经历了漫长的过程。我们最早在 [v0.63.0（2022 年 9 月）](https://github.com/open-telemetry/opentelemetry-collector/issues/6151)因 [CVE-2022-27664](https://github.com/advisories/GHSA-69cg-p879-7622) 开始讨论，当时添加了警告并改进了文档。在 [v0.94.0（2023 年 9 月）](https://github.com/open-telemetry/opentelemetry-collector/issues/8510)，我们决定添加一个 feature gate `component.UseLocalHostAsDefaultHost` 让用户可以试用新行为。最终，受安全审计和 [CVE-2024-36129](/blog/2024/cve-2024-36129/) 推动，该 feature gate 在 [v0.104.0（2024 年 6 月）](https://github.com/open-telemetry/opentelemetry-collector/pull/10352)中默认启用。
+走到这一步经历了漫长的过程。我们最早在 [v0.63.0（2022 年 9 月）](https://github.com/open-telemetry/opentelemetry-collector/issues/6151)因 [CVE-2022-27664](https://github.com/advisories/GHSA-69cg-p879-7622) 开始讨论，当时添加了警告并改进了文档。在 [v0.94.0（2023 年 9 月）](https://github.com/open-telemetry/opentelemetry-collector/issues/8510)，我们决定添加一个 feature gate `component.UseLocalHostAsDefaultHost` 让用户可以试用新行为。最终，受安全审计和 [CVE-2024-36129](https://opentelemetry.io/blog/2024/cve-2024-36129/) 推动，该 feature gate 在 [v0.104.0（2024 年 6 月）](https://github.com/open-telemetry/opentelemetry-collector/pull/10352)中默认启用。
 
 ## 我们改了什么？
 

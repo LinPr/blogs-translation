@@ -16,7 +16,7 @@
 
 ## 导读
 
-我们带着第五期 [Humans of OpenTelemetry](/blog/2025/humans-of-otel-eu/) 回来了，而且第一次来到日本！在横滨举办的 KubeCon + CloudNativeCon Japan 2026 上，我采访了日本云原生社区的 OpenTelemetry 最终用户和实践者，听他们讲述自己是如何与 OTel 结缘的：（全文分 3 个小节展开。）
+我们带着第五期 [Humans of OpenTelemetry](https://opentelemetry.io/blog/2025/humans-of-otel-eu/) 回来了，而且第一次来到日本！在横滨举办的 KubeCon + CloudNativeCon Japan 2026 上，我采访了日本云原生社区的 OpenTelemetry 最终用户和实践者，听他们讲述自己是如何与 OTel 结缘的：（全文分 3 个小节展开。）
 
 ---
 
@@ -92,7 +92,7 @@
 
 **YOSHIKI FUJIKANE：** 我最喜欢的信号是 traces。就我个人而言，我非常享受了解系统如何运作，所以一个能告诉我系统内部发生了什么行为、又导致了什么结果的信号最契合我。这就是我选 traces 的原因。
 
-**TAKASHI OKAMOTO：** 与其说是一种信号本身——我最近在做 AI agent 的可观测性，所以我喜欢[生成式 AI 语义约定](/docs/specs/semconv/gen-ai/)。
+**TAKASHI OKAMOTO：** 与其说是一种信号本身——我最近在做 AI agent 的可观测性，所以我喜欢[生成式 AI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)。
 
 **KOHEI SUGIMOTO：** Metrics。在众多遥测数据中，metrics 能很好地吸收其他数据，并对成本优化、汇总这类工作有帮助。
 
@@ -125,9 +125,9 @@
 如果你有关于在组织中如何使用 OpenTelemetry 的故事想分享，我们非常期待听到！分享方式：
 
 - 加入 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上的 [#otel-sig-end-user 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
-- 参加我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 线上分享
-- 在 [OpenTelemetry 博客](/docs/contributing/blog/) 上分享你的故事
-- 基于你的经验提出[蓝图或参考实现](/docs/guidance/#how-to-contribute)
+- 参加我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 线上分享
+- 在 [OpenTelemetry 博客](https://opentelemetry.io/docs/contributing/blog/) 上分享你的故事
+- 基于你的经验提出[蓝图或参考实现](https://opentelemetry.io/docs/guidance/#how-to-contribute)
 - 通过 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 联系我们，告诉我们你还想看到哪些类型的活动！
 
 别忘了在 [Bluesky](https://bsky.app/profile/opentelemetry.io)、[Mastodon](https://fosstodon.org/@opentelemetry) 和 [LinkedIn](https://www.linkedin.com/company/opentelemetry/) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

@@ -36,7 +36,7 @@
 
 这在很多场景下都有用，但先看最流行的一种——让某些查询跑得更快。
 
-{{< figure src="/images/posts/clickhouse/blog-0899-using-materialized-views-in-clickhouse/01-flow.svg" caption="物化视图的写入链路：源表收到的新数据块经触发器跑一次 SELECT，结果写进目标表，历史数据需要另外用 INSERT ... SELECT 回填。" >}}
+![物化视图的写入链路：源表收到的新数据块经触发器跑一次 SELECT，结果写进目标表，历史数据需要另外用 INSERT ... SELECT 回填。](/images/posts/clickhouse/blog-0899-using-materialized-views-in-clickhouse/01-flow.svg)
 
 > 💡 **译注**：把物化视图理解成「对过去数据的物化」是最常见的误解，它实际只对「未来的每一个 INSERT 块」生效。这带来两个直接后果：一是建视图**不会**自动回填历史数据，必须自己跑一次 `INSERT INTO … SELECT`；二是在 `INSERT` 之后、后台 merge 之前，目标表里同一主键可能存在多行未合并的记录，所以 `SummingMergeTree` 场景下查询要写 `sum()` 或 `FINAL`。同理，源表执行 `ALTER DELETE`、`TRUNCATE` 都不会传播到物化视图，两边会静默不一致。
 

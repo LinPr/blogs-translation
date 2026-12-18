@@ -22,8 +22,7 @@
 
 下图把这篇文章里的几项标准按「上层依赖下层」摆在一起，方便看清它们各自管的是哪一层：
 
-{{< figure src="/images/posts/cncf/448-the-rise-of-open-standards-in-observability-highlights-from-kubecon/01-standards-layers.svg"
-    caption="可观测性标准的四层版图：查询语言、语义约定、信号模型、传输协议各自在收敛，其中 OTLP 1.0 是唯一横跨 traces/metrics/logs 三种信号的底座。" >}}
+![可观测性标准的四层版图：查询语言、语义约定、信号模型、传输协议各自在收敛，其中 OTLP 1.0 是唯一横跨 traces/metrics/logs 三种信号的底座。](/images/posts/cncf/448-the-rise-of-open-standards-in-observability-highlights-from-kubecon/01-standards-layers.svg)
 
 ---
 

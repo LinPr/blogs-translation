@@ -29,7 +29,7 @@ SOFIA 机载天文台是 NASA 与德国航空航天中心（German Aerospace Cen
 
 SOFIA 同时也是新型仪器、接收机和探测器更即时的试验平台。「它提供了卫星系统所没有的灵活性。」Higgins 说。
 
-在 [GrafanaCONline 2021](/about/events/grafanacon/2021/?pg=blog&plcmt=in-text) 上，Higgins 以[《机载天文台上的数据监控》为题的演讲](/go/grafanaconline/2021/airborne-astronomical-observatory/?pg=blog&plcmt=in-text)开场，介绍了 [Grafana](/grafana/?pg=blog&plcmt=in-text)——它作为 upGREAT 仪器软件栈的一部分部署——如何成为 SOFIA 机上不可或缺的资产。
+在 [GrafanaCONline 2021](https://grafana.com/about/events/grafanacon/2021/?pg=blog&plcmt=in-text) 上，Higgins 以[《机载天文台上的数据监控》为题的演讲](https://grafana.com/go/grafanaconline/2021/airborne-astronomical-observatory/?pg=blog&plcmt=in-text)开场，介绍了 [Grafana](https://grafana.com/grafana/?pg=blog&plcmt=in-text)——它作为 upGREAT 仪器软件栈的一部分部署——如何成为 SOFIA 机上不可或缺的资产。
 
 「我们最初遇到的问题之一是，有太多不同的子系统，每个都自带一套日志和绘图系统，要把这些数据汇到一起就变得很成问题。」Higgins 说。
 
@@ -51,7 +51,7 @@ SOFIA 同时也是新型仪器、接收机和探测器更即时的试验平台�
 
 而且有越来越多的天文学家加入 Grafana 宇宙。「天文学界有一个普遍趋势，就是转向基于 Grafana 的系统级监控，」Higgins 说，「这对我们来说绝对是很大的进步，让我们的日子轻松多了。」
 
-*想进一步了解 Grafana 在 SOFIA 机载天文台上如何工作，欢迎观看**[完整场次的视频](/go/grafanaconline/2021/airborne-astronomical-observatory/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的所有场次现已可点播。*
+*想进一步了解 Grafana 在 SOFIA 机载天文台上如何工作，欢迎观看**[完整场次的视频](https://grafana.com/go/grafanaconline/2021/airborne-astronomical-observatory/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的所有场次现已可点播。*
 
 ## 总结
 

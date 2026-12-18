@@ -185,7 +185,7 @@ ERRO[0041] thresholds on metrics 'http_req_failed' have been crossed
 
 有件事引起 Recommendations 团队注意：超过 50% 的请求失败了。考虑到他们指定的延迟是 900ms ±150ms，而服务超时是 1000ms，这很令人意外。应该只有少数请求（约 16%）会超过 1000ms。
 
-为更好理解发生了什么，团队进入 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)，查看一个返回 200 的请求与一个失败并返回 500 的请求所生成的 trace：
+为更好理解发生了什么，团队进入 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)，查看一个返回 200 的请求与一个失败并返回 500 的请求所生成的 trace：
 
 %3Aquality(90)%2F&w=3840&q=75)
 

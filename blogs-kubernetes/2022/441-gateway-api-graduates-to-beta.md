@@ -34,7 +34,7 @@ Gateway API 最初是作为知名 [Ingress](https://kubernetes.io/docs/reference
 
 ### 快速上手
 
-Gateway API 和 [Ingress](/docs/concepts/services-networking/ingress/) 一样，是 Kubernetes 官方 API。Gateway API 在功能上是 Ingress 的超集，因此能表达更高级的概念。与 Ingress 类似，Kubernetes 内置并不包含 Gateway API 的默认实现；相反，可供选择的[实现](https://gateway-api.sigs.k8s.io/implementations/)很多，这既在底层技术上给了你充分的选择空间，又提供了统一、可移植的使用体验。
+Gateway API 和 [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 一样，是 Kubernetes 官方 API。Gateway API 在功能上是 Ingress 的超集，因此能表达更高级的概念。与 Ingress 类似，Kubernetes 内置并不包含 Gateway API 的默认实现；相反，可供选择的[实现](https://gateway-api.sigs.k8s.io/implementations/)很多，这既在底层技术上给了你充分的选择空间，又提供了统一、可移植的使用体验。
 
 先看看 [API 概念文档](https://gateway-api.sigs.k8s.io/concepts/api-overview/)，再看一些[指南](https://gateway-api.sigs.k8s.io/guides/getting-started/)，开始熟悉这些 API 以及它们的工作方式。等你准备动手实践时，打开[实现列表](https://gateway-api.sigs.k8s.io/implementations/)页面，选择一个属于你已熟悉的技术栈、或者你的集群提供商默认使用的实现（如果适用）。Gateway API 是基于[自定义资源定义（CRD）](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/)的 API，所以你需要先把 [CRD 安装](https://gateway-api.sigs.k8s.io/guides/getting-started/#install-the-crds)到集群上才能使用。
 
@@ -59,8 +59,7 @@ Gateway API 和 [Ingress](/docs/concepts/services-networking/ingress/) 一样，
 
 这三个资源之所以一起毕业，是因为它们本来就是一套按角色拆分的模型：声明实现、定义侦听、匹配路由，由不同角色分别持有。
 
-{{< figure src="/images/posts/kubernetes/441-gateway-api-graduates-to-beta/01-role-model.svg"
-    caption="GatewayClass 由基础设施团队声明实现，Gateway 由集群运维持有，HTTPRoute 由应用团队自管——三层各自独立授权，这是它相对 Ingress 单资源的根本差别。" >}}
+![GatewayClass 由基础设施团队声明实现，Gateway 由集群运维持有，HTTPRoute 由应用团队自管——三层各自独立授权，这是它相对 Ingress 单资源的根本差别。](/images/posts/kubernetes/441-gateway-api-graduates-to-beta/01-role-model.svg)
 
 关于 Gateway API 的版本管理，请参阅[官方文档](https://gateway-api.sigs.k8s.io/concepts/versioning/)。想知道后续版本有哪些计划，请查看下文「后续步骤」一节。
 
@@ -87,8 +86,7 @@ Gateway API 和 [Ingress](/docs/concepts/services-networking/ingress/) 一样，
 
 两个通道的关系如下图所示：
 
-{{< figure src="/images/posts/kubernetes/441-gateway-api-graduates-to-beta/02-channels.svg"
-    caption="experimental 通道是 standard 通道的超集：同一套 API，先在小范围试新字段，成熟后再毕业进稳定面。" >}}
+![experimental 通道是 standard 通道的超集：同一套 API，先在小范围试新字段，成熟后再毕业进稳定面。](/images/posts/kubernetes/441-gateway-api-graduates-to-beta/02-channels.svg)
 
 > 💡 **译注**：为什么要把「发布通道」当成一次正式发布的核心特性？因为 Gateway API 是 CRD 而非编译进 kube-apiserver 的内置 API，它的「版本」完全取决于你安装了哪一套 CRD YAML。两个通道本质上就是两份不同的 CRD 清单：装 `standard` 意味着集群里根本不存在实验性字段，`kubectl apply` 会直接拒绝；装 `experimental` 则能试新功能，但升级时字段语义可能变。这比在单个 CRD 里堆 `alpha` 字段更干净——它把「我承诺什么」变成了一个安装期的显式选择，而不是文档里的脚注。
 

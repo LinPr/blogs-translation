@@ -22,7 +22,7 @@
 
 ## 背景
 
-很多人已经知道，Grafana 最初是用 AngularJS 写的，而我们已经向 React 迁移了大约两年。迁移拼图里缺失的一大块，是[模板系统](/docs/grafana/latest/variables/templates-and-variables/?pg=migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins&plcmt=in-text)。这篇文章从 2019 年末讲起——那时我第一次接手 Grafana 代码库里这块神秘又复杂的领域。
+很多人已经知道，Grafana 最初是用 AngularJS 写的，而我们已经向 React 迁移了大约两年。迁移拼图里缺失的一大块，是[模板系统](https://grafana.com/docs/grafana/latest/variables/templates-and-variables/?pg=migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins&plcmt=in-text)。这篇文章从 2019 年末讲起——那时我第一次接手 Grafana 代码库里这块神秘又复杂的领域。
 
 ### 旧系统的挑战
 
@@ -44,7 +44,7 @@
 
 ### 背景
 
-先看旧变量系统的结构，下面是高度简化的版本。所有变量的父级是 [dashboard model](/docs/grafana/latest/reference/dashboard/?pg=migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins&plcmt=in-text) 里的一个列表。当 Grafana 加载一个 dashboard 时，这个列表会被传给一个叫 VariableSrv 的服务。VariableSrv 负责变量初始化相关的所有重活，好让其他 Angular 服务或 controller 能使用初始化好的变量。
+先看旧变量系统的结构，下面是高度简化的版本。所有变量的父级是 [dashboard model](https://grafana.com/docs/grafana/latest/reference/dashboard/?pg=migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins&plcmt=in-text) 里的一个列表。当 Grafana 加载一个 dashboard 时，这个列表会被传给一个叫 VariableSrv 的服务。VariableSrv 负责变量初始化相关的所有重活，好让其他 Angular 服务或 controller 能使用初始化好的变量。
 
 每个变量实例各自持有自己的状态，这些状态通过 public 属性暴露出去。
 
@@ -173,7 +173,7 @@
 
 下图对比了三次尝试在架构上的分野：
 
-{{< figure src="/images/posts/grafana/441-migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins/01-three-attempts.svg" caption="前两次尝试让 Angular 与 React/Redux 混跑，状态必须双向同步、依赖还能成环；第三次改用 feature toggle 整体切换，才把问题收敛成「一次替换」。" >}}
+![前两次尝试让 Angular 与 React/Redux 混跑，状态必须双向同步、依赖还能成环；第三次改用 feature toggle 整体切换，才把问题收敛成「一次替换」。](/images/posts/grafana/441-migrating-grafanas-template-variables-from-angularjs-to-react-a-tale-of-failures-and-wins/01-three-attempts.svg)
 
 > 💡 **译注**：为什么「混跑」这条路的代价远高于预期？因为模板变量的状态不是一份孤立数据，而是被 dashboard 的查询、面板、URL 参数、插件同时读写的共享变量。只要新旧两套系统并存，每一次状态变更都要在两套模型之间做等价映射，而这种映射本身没有唯一正解：Angular 侧靠 watcher 与可变对象传播变更，Redux 侧要求不可变更新与单向数据流，两者的时序语义不同。于是 middleware 不只是转发消息，还得在语义层面做翻译，复杂度随依赖关系呈组合式增长——这正是第二集失败的根因。feature toggle 的价值就在于让这段翻译代码彻底不存在。
 

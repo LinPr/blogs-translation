@@ -72,7 +72,7 @@ Grafana 的技术写作者 Matt Dodson 用一周时间、8 个递进练习，从
 
 ### 基础脚本
 
-基础脚本我用的是 [Running k6](/docs/k6/next/get-started/running-k6/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text) 文档里的示例。它没什么好说的：
+基础脚本我用的是 [Running k6](https://grafana.com/docs/k6/next/get-started/running-k6/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text) 文档里的示例。它没什么好说的：
 
 1. 它导入运行脚本逻辑所需的模块——在这个例子里，需要发 HTTP 请求、以及模拟用户停顿。
 2. `default` 函数是脚本主体——在这个例子里，一个虚拟用户发一个 GET 请求，然后睡一秒。
@@ -99,8 +99,7 @@ export default function () {
 
 下图把四层来源排成一条线索——越往右，优先级越高：
 
-{{< figure src="/images/posts/grafana/990-learning-javascript-through-load-test-scripts/01-option-precedence.svg"
-    caption="k6 选项的覆盖链：脚本里的 options 覆盖内置默认值，环境变量覆盖脚本，命令行 flag 又覆盖环境变量。" >}}
+![k6 选项的覆盖链：脚本里的 options 覆盖内置默认值，环境变量覆盖脚本，命令行 flag 又覆盖环境变量。](/images/posts/grafana/990-learning-javascript-through-load-test-scripts/01-option-precedence.svg)
 
 #### 用基础脚本看看默认的 VU、duration 和 iterations
 
@@ -161,7 +160,7 @@ k6 run --vus 4 --duration "30s" --iterations "4" options/options.js
 
 **目标**：理解 stages 这个快捷方式。
 
-**文档**：[The stages option](/docs/k6/latest/using-k6/k6-options/reference/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text#stages)
+**文档**：[The stages option](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text#stages)
 
 *Stages* 是 k6 的一个选项，可以把 VU 吞吐量逐步拉高再拉低。
 
@@ -242,7 +241,7 @@ k6 cloud stages.js
 
 **目标**：搞懂时间序列数据与测试结束报告的区别。
 
-**文档**：[Results output](/docs/k6/next/results-output/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
+**文档**：[Results output](https://grafana.com/docs/k6/next/results-output/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
 
 这个基本也是热身。测试结果可以是汇总统计，也可以是所有已生成指标的完整时间序列。要拿到细粒度的时间序列，用 `--out` 选项。
 
@@ -288,7 +287,7 @@ k6 run --out json=metrics.json --vus 15 --iterations 15 script.js
 
 目标：更熟悉 HTTP API。
 
-文档：[HTTP requests](/docs/k6/latest/using-k6/http-requests/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[HTTP API](/docs/k6/latest/javascript-api/k6-http/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[Tags and groups](/docs/k6/latest/using-k6/tags-and-groups/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
+文档：[HTTP requests](https://grafana.com/docs/k6/latest/using-k6/http-requests/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[HTTP API](https://grafana.com/docs/k6/latest/javascript-api/k6-http/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[Tags and groups](https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
 
 从这个练习和后面大部分练习开始，我把目标 URL 换成了 `https://test-api.k6.io`——一个演示用的 REST API，可以查看、创建和删除 JSON 表示的鳄鱼。
 
@@ -426,7 +425,7 @@ k6 cloud api/grouped.js
 
 **目标**：更熟悉自定义指标。
 
-**文档**：[k6 metrics](/docs/k6/latest/using-k6/metrics/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
+**文档**：[k6 metrics](https://grafana.com/docs/k6/latest/using-k6/metrics/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
 
 这一次我得扎进文档里。我想不出什么是指标的好选择，也不知道该从哪里找数据来造指标。
 
@@ -565,7 +564,7 @@ export const options = {
 
 **目标**：熟悉 k6 里的统计与报告。
 
-**文档**：[End-of-test-summary](/docs/k6/next/results-output/end-of-test/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[Summary-trend stats option](/docs/k6/latest/using-k6/k6-options/reference/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text#summary-trend-stats)
+**文档**：[End-of-test-summary](https://grafana.com/docs/k6/next/results-output/end-of-test/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)、[Summary-trend stats option](https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text#summary-trend-stats)
 
 #### 用 `SummaryTimeUnit` 和 `SummaryTrendStats` 改变汇总输出
 
@@ -686,7 +685,7 @@ ${metricsTable}
 
 **目标**：把你的测试模块化。
 
-**文档**：[Modules](/docs/k6/latest/using-k6/modules/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
+**文档**：[Modules](https://grafana.com/docs/k6/latest/using-k6/modules/?pg=learning-javascript-through-load-test-scripts&plcmt=in-text)
 
 #### 把部分逻辑搬到测试脚本内的 JS 函数里
 

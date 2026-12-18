@@ -42,8 +42,7 @@ ArgoCD 最强大的模式之一叫做 **App of Apps**：**单个父 ArgoCD Appli
 
 下图示意这个父子关系：
 
-{{< figure src="/images/posts/cncf/1315-managing-kubernetes-workloads-using-the-app-of-apps-pattern-in-argocd-2/01-parent-child.svg"
-    caption="父应用只指向仓库里的 apps/ 目录，渲染结果就是一份份子 Application 清单；每个子应用再各自指向一个 chart，配置由各自的 values.yaml 提供。" >}}
+![父应用只指向仓库里的 apps/ 目录，渲染结果就是一份份子 Application 清单；每个子应用再各自指向一个 chart，配置由各自的 values.yaml 提供。](/images/posts/cncf/1315-managing-kubernetes-workloads-using-the-app-of-apps-pattern-in-argocd-2/01-parent-child.svg)
 
 **现实类比**
 
@@ -168,8 +167,7 @@ spec:
 
 一次完整的同步链路是这样的：
 
-{{< figure src="/images/posts/cncf/1315-managing-kubernetes-workloads-using-the-app-of-apps-pattern-in-argocd-2/02-sync-chain.svg"
-    caption="父应用只把 apps/*.yaml 渲染成 Application 对象，本身不产生业务资源；子应用被创建后各自同步自己的 chart，最终才落到 namespace 里的工作负载。" >}}
+![父应用只把 apps/*.yaml 渲染成 Application 对象，本身不产生业务资源；子应用被创建后各自同步自己的 chart，最终才落到 namespace 里的工作负载。](/images/posts/cncf/1315-managing-kubernetes-workloads-using-the-app-of-apps-pattern-in-argocd-2/02-sync-chain.svg)
 
 **第 4 步：验证部署**
 

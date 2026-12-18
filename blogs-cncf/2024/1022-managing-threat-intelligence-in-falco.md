@@ -51,8 +51,7 @@ Falco 已成为安全从业者保护容器化与云原生环境的重要工具�
 
 下图示意三个工具各自在链路中的位置：
 
-{{< figure src="/images/posts/cncf/1022-managing-threat-intelligence-in-falco/01-three-tools.svg"
-    caption="Falco 负责检测，Falcosidekick 把告警扇出到下游系统，Falco Talon 在检测命中后执行处置动作，falcoctl 则从 OCI registry 拉取规则与插件、管理它们的版本。" >}}
+![Falco 负责检测，Falcosidekick 把告警扇出到下游系统，Falco Talon 在检测命中后执行处置动作，falcoctl 则从 OCI registry 拉取规则与插件、管理它们的版本。](/images/posts/cncf/1022-managing-threat-intelligence-in-falco/01-three-tools.svg)
 
 ### Falcoctl：简化规则管理与威胁情报
 

@@ -26,7 +26,7 @@
 
 然而，如果你的大多数请求都是成功的 200 响应、且没有延迟或错误，你真的需要所有这些数据吗？关键在于——你并不总是需要海量数据才能找到正确的洞察。_你只需要正确的数据采样。_
 
-![示意图：并非所有数据都需要被追踪，数据采样就足够了。](traces-venn-diagram.png)
+![示意图：并非所有数据都需要被追踪，数据采样就足够了。](<https://opentelemetry.io/blog/2022/tail-sampling/traces-venn-diagram.png)
 
 采样的核心思想是控制发送到可观测性后端的 span 数量，从而降低接入（ingest）成本。不同组织有各自不同的理由，不仅是_为什么_要采样，还包括_采样什么_。你可能会想自定义采样策略来：
 
@@ -42,7 +42,7 @@
 > - **Head Sampling（头部采样）**：在请求入口（根 span 开始时）就做出采样决策，一旦决定不采样，后续所有 span 都不会被记录。优点是简单、低开销；缺点是无法基于请求结果（如是否出错、耗时多少）来决策。
 > - **Tail Sampling（尾部采样）**：等整条 trace 的所有 span 都产生后再做决策，可以基于整条 trace 的特征（错误状态、总延迟、特定属性等）来决定是否保留。代价是需要缓存 span、延迟导出，且对 Collector 的内存/计算要求更高。
 
-![示意图：span 从根 span 产生。span 完成后，tail sampling processor 做出采样决策。](tail-sampling-process.png)
+![示意图：span 从根 span 产生。span 完成后，tail sampling processor 做出采样决策。](<https://opentelemetry.io/blog/2022/tail-sampling/tail-sampling-process.png)
 
 尾部采样让你只看到感兴趣的 trace。由于只导出预先确定的一小部分 trace，你还能降低数据接入与存储成本。例如，作为应用开发者，我可能只关心带有错误或延迟的 trace，以便调试。
 
@@ -105,13 +105,13 @@ processors:
 
 下图是你实施此示例配置后，在后端可能看到的结果示意。
 
-![示意图：既对出错的 trace 采样，也对随机选取的 trace 采样。](backend-visual-errors-and-random.png)
+![示意图：既对出错的 trace 采样，也对随机选取的 trace 采样。](<https://opentelemetry.io/blog/2022/tail-sampling/backend-visual-errors-and-random.png)
 
 右侧的蓝点和矩形表示采样决策发生在一条 trace 的末尾，即给定请求的所有 span 完成之时。绿点代表被采样的 span，灰点代表未被采样的 span，红点代表检测到错误的 span。使用此配置，你将获得所有出错的 trace，以及按我们配置的比例对其他 trace 的随机采样。
 
 如果你只想基于某个特定过滤条件（如错误）进行采样，可以移除 probabilistic 策略。但保留对其他 trace 的随机采样有助于发现其他问题，并让你更全面地了解软件的性能与行为。以下是只定义 status_code 策略时看到的结果。
 
-![示意图：仅基于错误的尾部采样示例，不包含随机 trace。](backend-visual-errors-only.png)
+![示意图：仅基于错误的尾部采样示例，不包含随机 trace。](<https://opentelemetry.io/blog/2022/tail-sampling/backend-visual-errors-only.png)
 
 你还可以灵活地添加其他策略。以下是几个示例：
 
@@ -142,7 +142,7 @@ processors:
 
 > 💡 **译注**：在没有采样率元数据的情况下，后端看到的"QPS""P99"等只是采样后子集的统计，不能直接代表全局真实值；若要还原全局量级，需要后端知道采样比例并据此做权重放大（re-weight）。
 
-最后，由于 OpenTelemetry 仍是一个不断演进的项目，许多组件在积极开发中，包括 tail sampling processor 和 collector。对于 tail sampling processor，目前 [collector-contrib 仓库](https://github.com/open-telemetry/opentelemetry-collector-contrib)中有一个[开放 issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/1797) 讨论其未来方向，核心是将其替换为若干独立的 processor，以使事件链定义清晰、易于理解。社区正在努力弄清的主要问题之一是：使用独立 processor 进行尾部采样是否比单个 tail sampling processor 性能更好。需要强调的是，任何发布都会提供向后兼容方案。对于 collector，监控 collector 的选项有限，而这对于故障排查至关重要。更多信息见 [Collector 故障排查](/docs/collector/troubleshooting/)。
+最后，由于 OpenTelemetry 仍是一个不断演进的项目，许多组件在积极开发中，包括 tail sampling processor 和 collector。对于 tail sampling processor，目前 [collector-contrib 仓库](https://github.com/open-telemetry/opentelemetry-collector-contrib)中有一个[开放 issue](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/1797) 讨论其未来方向，核心是将其替换为若干独立的 processor，以使事件链定义清晰、易于理解。社区正在努力弄清的主要问题之一是：使用独立 processor 进行尾部采样是否比单个 tail sampling processor 性能更好。需要强调的是，任何发布都会提供向后兼容方案。对于 collector，监控 collector 的选项有限，而这对于故障排查至关重要。更多信息见 [Collector 故障排查](https://opentelemetry.io/docs/collector/troubleshooting/)。
 
 _本文的一个版本最初发布于 New Relic 博客（[原文链接](https://newrelic.com/blog/best-practices/open-telemetry-tail-sampling)）。_
 

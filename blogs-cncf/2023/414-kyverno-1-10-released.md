@@ -28,8 +28,7 @@ Kyverno 1.10 包含若干重要的新特性，包括把 Kyverno 拆成更小的�
 
 在之前的 Kyverno 版本里，除了 cleanup controller（1.9 引入）之外的所有东西都打包在同一个容器里。这在早期是合理的，但随着 Kyverno 的能力和复杂度增长，单 Deployment 模型已经不够用了。用户也希望只安装自己需要的部分，而不是把其余东西一起带上。从 Kyverno 1.10 开始，Kyverno 的主要能力被拆分成独立的 Deployment，让你可以按需开关。拆分后的样子如下：
 
-{{< figure src="/images/posts/cncf/414-kyverno-1-10-released/01-controllers.svg"
-    caption="Kyverno 1.10 的四个控制器：Admission Controller 处理 webhook 请求与策略校验，Reports Controller 负责 Policy Reports，Background Controller 处理 generate 与存量资源的 mutate，Cleanup Controller 执行清理策略。" >}}
+![Kyverno 1.10 的四个控制器：Admission Controller 处理 webhook 请求与策略校验，Reports Controller 负责 Policy Reports，Background Controller 处理 generate 与存量资源的 mutate，Cleanup Controller 执行清理策略。](/images/posts/cncf/414-kyverno-1-10-released/01-controllers.svg)
 
 Kyverno 的四个主要组件及其核心职责如下：
 

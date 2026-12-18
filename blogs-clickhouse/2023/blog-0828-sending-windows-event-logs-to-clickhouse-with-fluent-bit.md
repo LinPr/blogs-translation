@@ -311,7 +311,7 @@ SELECT
 FROM eventlogs.jsonlogs LIMIT 100
 ```
 
-![log-view-grafana-windows-events.png](/uploads/log_view_grafana_windows_events_a1886403a4.png)
+![log-view-grafana-windows-events.png](https://clickhouse.com/uploads/log_view_grafana_windows_events_a1886403a4.png)
 
 ## 测试稳定性与性能
 
@@ -335,7 +335,7 @@ While ($True -eq “True”) { ./SysmonSimulator -all}
 
 启动模拟器进程之后，Grafana 里的仪表盘就会被更多有意思的数据填满。
 
-![grafana_windows_events.png](/uploads/grafana_windows_events_1e0584a222.png)
+![grafana_windows_events.png](https://clickhouse.com/uploads/grafana_windows_events_1e0584a222.png)
 
 ### 扩展性
 
@@ -351,7 +351,7 @@ While ($True -eq “True”) { ./SysmonSimulator -all}
 
 执行后你会看到耗时和总处理事件数的汇总。在我们的测试实例上，大约跑到了 3000 eps——对一台小小的 Windows 2022 虚拟机来说已经不错了。这里最大的瓶颈是宿主机可用的 CPU 资源。对 ClickHouse 和 Fluent Bit 而言这个吞吐非常小，它们都能扩展到每秒数百万事件。
 
-{{< figure src="/images/posts/clickhouse/blog-0828-sending-windows-event-logs-to-clickhouse-with-fluent-bit/01-flow.svg" caption="完整链路：Sysmon 把内核事件写进 EVTX 通道，Fluent Bit 通过 winevtlog 采集、nest 过滤器把字段收拢到 log 对象，再以异步插入写进 ClickHouse，最后被 Grafana 和 ClickStack 消费。" >}}
+![完整链路：Sysmon 把内核事件写进 EVTX 通道，Fluent Bit 通过 winevtlog 采集、nest 过滤器把字段收拢到 log 对象，再以异步插入写进 ClickHouse，最后被 Grafana 和 ClickStack 消费。](/images/posts/clickhouse/blog-0828-sending-windows-event-logs-to-clickhouse-with-fluent-bit/01-flow.svg)
 
 ## 结论
 

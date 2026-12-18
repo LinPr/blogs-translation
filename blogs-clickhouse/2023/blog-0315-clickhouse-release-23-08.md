@@ -234,7 +234,7 @@ FROM pypi
 
 ![s3_queue_image.png](https://clickhouse.com/uploads/s3_queue_image_21adbde24e.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0315-clickhouse-release-23-08/01-flow.svg" caption="S3Queue 的增量加载链路：引擎周期轮询 bucket，把已见文件名记入 ClickHouse Keeper，新文件读取后经物化视图转换写入目标 MergeTree 表。" >}}
+![S3Queue 的增量加载链路：引擎周期轮询 bucket，把已见文件名记入 ClickHouse Keeper，新文件读取后经物化视图转换写入目标 MergeTree 表。](/images/posts/clickhouse/blog-0315-clickhouse-release-23-08/01-flow.svg)
 
 上面描述的是默认 `unordered` 行为的简化版，它可以被调优。例如，用户可以配置引擎在文件导入后删除文件。这样做的好处是可以把状态从 ClickHouse Keeper 中移除，有助于确保被跟踪的状态不会无界增长。为了防止状态无界存储，该引擎默认也只跟踪有限数量的文件，并施加 TTL。文件的 TTL 过期，或者文件数量超过当前上限之后，文件会被重新导入。用户可以调整这些限制，但更推荐的做法是使用删除特性，或者用 S3 自带的功能手动让 bucket 中的文件过期。
 

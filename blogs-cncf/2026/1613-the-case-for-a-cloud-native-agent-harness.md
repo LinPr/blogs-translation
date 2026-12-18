@@ -36,8 +36,7 @@
 
 下图示意这个切分：引擎独占 agent loop，其余四类组件各在显式接口之外。
 
-{{< figure src="/images/posts/cncf/1613-the-case-for-a-cloud-native-agent-harness/01-boundary.svg"
-    caption="Mecatl 的组件边界：核心引擎持有推理、工具派发、权限、hooks 与事件发射；客户端、执行环境、工具生态、支撑服务都以显式接口外置，可各自独立部署、扩缩与加固。" >}}
+![Mecatl 的组件边界：核心引擎持有推理、工具派发、权限、hooks 与事件发射；客户端、执行环境、工具生态、支撑服务都以显式接口外置，可各自独立部署、扩缩与加固。](/images/posts/cncf/1613-the-case-for-a-cloud-native-agent-harness/01-boundary.svg)
 
 **什么是 cloud-native harness**
 
@@ -62,8 +61,7 @@ cloud-native harness 是作为分布式系统来构建的 agent 运行时。在 
 
 下图对比了两种形态各自优化的是什么。
 
-{{< figure src="/images/posts/cncf/1613-the-case-for-a-cloud-native-agent-harness/02-compare.svg"
-    caption="桌面 harness 把 UI、loop、沙箱、凭据、会话库压进同一个长生命进程，换台机器会话就断；cloud-native harness 把会话沉到存储、把工具收进 catalog，同一套 loop 可同时服务多种客户端。" >}}
+![桌面 harness 把 UI、loop、沙箱、凭据、会话库压进同一个长生命进程，换台机器会话就断；cloud-native harness 把会话沉到存储、把工具收进 catalog，同一套 loop 可同时服务多种客户端。](/images/posts/cncf/1613-the-case-for-a-cloud-native-agent-harness/02-compare.svg)
 
 这一切并不意味着桌面会消失。我们就是从那里开始的，先做了一个传统的 TUI，这样能靠每天使用它来学习。它已经成了我的主力工具；由于 Mecatl 还很新，有毛糙的边角，但也有大量令人愉快的体验。
 

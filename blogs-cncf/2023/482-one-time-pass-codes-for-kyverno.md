@@ -29,8 +29,7 @@
 
 结合几条分别用到 validate 和「针对既有资源的 mutate」的 Kyverno 策略，这一切都能实现。我期望的完整事件序列如下图所示。
 
-{{< figure src="/images/posts/cncf/482-one-time-pass-codes-for-kyverno/01-otp-flow.svg"
-    caption="闭环的四步：坏资源被 host-namespaces-otp 拦下并在消息里放码 → Event 触发 add-otp 把码写进 ConfigMap → 用户带 otp 标签重试 → manage-otp 给该码补上时间戳与用户名使其失效。" >}}
+![闭环的四步：坏资源被 host-namespaces-otp 拦下并在消息里放码 → Event 触发 add-otp 把码写进 ConfigMap → 用户带 otp 标签重试 → manage-otp 给该码补上时间戳与用户名使其失效。](/images/posts/cncf/482-one-time-pass-codes-for-kyverno/01-otp-flow.svg)
 
 下面讲讲怎么把它搭起来。
 

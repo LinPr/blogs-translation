@@ -53,7 +53,7 @@
 - **Time to transform and prepare（转换与准备时间）。** 清洗、enrich、join、预聚合，或更新查询真正命中的服务结构（物化视图、rollup、索引）要多久？
 - **Time to query（查询时间）。** 数据可用之后，规划并执行读取要多久？
 
-{{< figure src="/images/posts/clickhouse/blog-0824-selecting-a-real-time-analytical-database/01-flow.svg" caption="Time-to-insight 的三段：数据先落盘、再被转换成查询真正命中的服务结构、最后才被读取——用户感知到的新鲜度由最慢的一段决定，所以只优化查询阶段的引擎在这里拿不到分。" >}}
+![Time-to-insight 的三段：数据先落盘、再被转换成查询真正命中的服务结构、最后才被读取——用户感知到的新鲜度由最慢的一段决定，所以只优化查询阶段的引擎在这里拿不到分。](/images/posts/clickhouse/blog-0824-selecting-a-real-time-analytical-database/01-flow.svg)
 
 ![data_delays.png](https://clickhouse.com/uploads/data_delays_7b8b4a6044.png)
 

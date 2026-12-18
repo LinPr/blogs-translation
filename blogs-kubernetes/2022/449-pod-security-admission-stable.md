@@ -23,14 +23,13 @@
 ---
 
 Kubernetes v1.25 的发布，标志着 Kubernetes 开箱即用的 Pod 安全控制迈过一个重要里程碑：Pod Security admission（PSA）转为 stable，而 Pod Security Policy（PSP）已被移除。
-[PSP 在 Kubernetes v1.21 被弃用](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，在 Kubernetes v1.25 及之后的版本中不再可用。
+[PSP 在 Kubernetes v1.21 被弃用](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，在 Kubernetes v1.25 及之后的版本中不再可用。
 
-Pod Security admission 控制器取代 PodSecurityPolicy，只要给命名空间加一个标签，就能更轻松地强制执行预定义的 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)。Pod Security Standards 由 K8s 社区维护，这意味着只要有新的、影响安全的 Kubernetes 特性引入，你就能自动获得更新后的安全策略。
+Pod Security admission 控制器取代 PodSecurityPolicy，只要给命名空间加一个标签，就能更轻松地强制执行预定义的 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)。Pod Security Standards 由 K8s 社区维护，这意味着只要有新的、影响安全的 Kubernetes 特性引入，你就能自动获得更新后的安全策略。
 
 下图是从创建请求到准入结果的判定链路：
 
-{{< figure src="/images/posts/kubernetes/449-pod-security-admission-stable/01-admission-path.svg"
-    caption="PSA 在准入阶段读取命名空间上的 pod-security 标签选定档位，再按 enforce / audit / warn 三种模式分别拒绝、记审计或返回 warning。" >}}
+![PSA 在准入阶段读取命名空间上的 pod-security 标签选定档位，再按 enforce / audit / warn 三种模式分别拒绝、记审计或返回 warning。](/images/posts/kubernetes/449-pod-security-admission-stable/01-admission-path.svg)
 
 ## 相比 Beta 有哪些新变化？
 
@@ -54,14 +53,14 @@ pods "admin-pod" is forbidden: violates PodSecurity "restricted:latest": unrestr
 
 ### 改进命名空间警告
 
-当你修改命名空间上的 `enforce` Pod Security 标签时，Pod Security admission 控制器会检查所有已存在的 Pod 是否有违规，并对不符合要求的 Pod 给出[警告](/blog/2020/09/03/warnings/)。这些[警告现在会按相同的违规聚合](https://github.com/kubernetes/kubernetes/pull/105889)，让副本数很多的大型命名空间变得好管理得多。例如：
+当你修改命名空间上的 `enforce` Pod Security 标签时，Pod Security admission 控制器会检查所有已存在的 Pod 是否有违规，并对不符合要求的 Pod 给出[警告](https://kubernetes.io/blog/2020/09/03/warnings/)。这些[警告现在会按相同的违规聚合](https://github.com/kubernetes/kubernetes/pull/105889)，让副本数很多的大型命名空间变得好管理得多。例如：
 
 ```
 Warning: frontend-h23gf2: allowPrivilegeEscalation != false
 Warning: myjob-g342hj (and 6 other pods): host namespaces, allowPrivilegeEscalation != false Warning: backend-j23h42 (and 1 other pod): non-default capabilities, unrestricted capabilities
 ```
 
-此外，当你给一个[被配置为豁免](/docs/concepts/security/pod-security-admission/#exemptions)的命名空间打上非 privileged 的标签时，现在会收到一条提醒：
+此外，当你给一个[被配置为豁免](https://kubernetes.io/docs/concepts/security/pod-security-admission/#exemptions)的命名空间打上非 privileged 的标签时，现在会收到一条提醒：
 
 ```
 Warning: namespace 'kube-system' is exempt from Pod Security, and the policy (enforce=baseline:latest) will be ignored
@@ -69,19 +68,19 @@ Warning: namespace 'kube-system' is exempt from Pod Security, and the policy (en
 
 ### Pod Security Standards 的变更
 
-Pod Security admission 所强制执行的 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)，已更新为支持新的 Pod OS 字段。在 v1.25 及之后，如果你使用 Restricted 策略，并且显式把 Pod 的 `.spec.os.name` 字段设为 `windows`，那么以下 Linux 专属限制将不再被要求：
+Pod Security admission 所强制执行的 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)，已更新为支持新的 Pod OS 字段。在 v1.25 及之后，如果你使用 Restricted 策略，并且显式把 Pod 的 `.spec.os.name` 字段设为 `windows`，那么以下 Linux 专属限制将不再被要求：
 
 - Seccomp——Pod 与容器安全上下文中的 `seccompProfile.type` 字段
 - 提权——容器安全上下文中的 `allowPrivilegeEscalation` 字段
 - Capabilities——容器 `capabilities` 字段中必须丢弃 `ALL` 的要求
 
-在 Kubernetes v1.23 及更早版本中，kubelet 不会强制执行 Pod OS 字段。如果你的集群里包含运行 v1.23 或更早版本 kubelet 的节点，你应当显式地把 [Restricted 策略钉在](/docs/concepts/security/pod-security-admission/#pod-security-admission-labels-for-namespaces) v1.25 之前的版本上。
+在 Kubernetes v1.23 及更早版本中，kubelet 不会强制执行 Pod OS 字段。如果你的集群里包含运行 v1.23 或更早版本 kubelet 的节点，你应当显式地把 [Restricted 策略钉在](https://kubernetes.io/docs/concepts/security/pod-security-admission/#pod-security-admission-labels-for-namespaces) v1.25 之前的版本上。
 
 > 💡 **译注**：这里是个容易踩的坑，成因是"检查方"和"执行方"版本不一致。准入控制器（在 API server 侧）已经理解 `.spec.os.name: windows`，会据此放宽三项 Linux 限制；但真正落实这些限制的是**节点上的 kubelet**。旧 kubelet 不认识这个字段，仍然按 Linux 的那套去校验 Windows Pod，结果就是 Pod 在准入阶段通过、却在节点上被拒绝调度或运行异常。所以钉版本号（例如 `restricted:v1.24`）实际上是在告诉准入控制器"按老规矩来，别替我放宽"，让两侧的判断保持一致。
 
 ## 从 PodSecurityPolicy 迁移到 Pod Security admission 控制器
 
-关于如何从 PodSecurityPolicy 迁移到 Pod Security admission 控制器，以及如何选择迁移策略，请参阅[迁移指南](/docs/tasks/configure-pod-container/migrate-from-psp/)。
+关于如何从 PodSecurityPolicy 迁移到 Pod Security admission 控制器，以及如何选择迁移策略，请参阅[迁移指南](https://kubernetes.io/docs/tasks/configure-pod-container/migrate-from-psp/)。
 我们还在开发一个名为 [pspmigrator](https://github.com/kubernetes-sigs/pspmigrator) 的工具，用来自动化迁移过程中的一部分工作。
 
 在即将举行的 KubeCon 2022 NA 上，我们会在演讲 [*Migrating from Pod Security Policy*](https://sched.co/182Jx) 中更详细地讨论 PSP 迁移。可以用 [KubeCon NA 日程](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/)了解更多。

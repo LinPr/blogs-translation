@@ -57,7 +57,7 @@
 
 ### 指标：sum over time
 
-在 [2.7 版本](/blog/2025/01/16/grafana-tempo-2.7-release-new-traceql-metrics-functions-operational-improvements-and-more/?pg=grafana-tempo-2-8-release-memory-improvements-new-traceql-features-and-more&plcmt=in-text)中，我们加了三个新的 [TraceQL 指标](/docs/tempo/latest/operations/traceql-metrics/?pg=blog&plcmt=body-txt)函数：`avg_over_time`、`min_over_time` 与 `max_over_time`。这一次我们[加上了](https://github.com/grafana/tempo/pull/4786) `sum_over_time`，让你可以在 TraceQL 内直接计算累计和，比如总传输字节数、总错误数，或者随时间变化的资源消耗。
+在 [2.7 版本](https://grafana.com/blog/2025/01/16/grafana-tempo-2.7-release-new-traceql-metrics-functions-operational-improvements-and-more/?pg=grafana-tempo-2-8-release-memory-improvements-new-traceql-features-and-more&plcmt=in-text)中，我们加了三个新的 [TraceQL 指标](https://grafana.com/docs/tempo/latest/operations/traceql-metrics/?pg=blog&plcmt=body-txt)函数：`avg_over_time`、`min_over_time` 与 `max_over_time`。这一次我们[加上了](https://github.com/grafana/tempo/pull/4786) `sum_over_time`，让你可以在 TraceQL 内直接计算累计和，比如总传输字节数、总错误数，或者随时间变化的资源消耗。
 
 示例：
 

@@ -42,7 +42,7 @@ ODBC 设计于九十年代初，以行搬运数据。所以每次刷新都要把
 
 *行与列：同一张表的两条搬运路径。示例数据。*
 
-{{< figure src="/images/posts/clickhouse/blog-0777-power-bi-arrow-flight-connector-public-preview/01-compare.svg" caption="两条取数路径的差别：ODBC 要在中间往返行列转换并依赖 Data gateway，Arrow Flight 让列式数据一路直达，于是 ClickHouse 侧从约 150 秒的持续查询降到约 5 秒。" >}}
+![两条取数路径的差别：ODBC 要在中间往返行列转换并依赖 Data gateway，Arrow Flight 让列式数据一路直达，于是 ClickHouse 侧从约 150 秒的持续查询降到约 5 秒。](/images/posts/clickhouse/blog-0777-power-bi-arrow-flight-connector-public-preview/01-compare.svg)
 
 ## Arrow Flight SQL 到底是什么？ {#what_is_arrow_flight_sql_anyway}
 

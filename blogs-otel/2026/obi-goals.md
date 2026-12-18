@@ -16,7 +16,7 @@
 
 ## 导读
 
-随着 2026 年的开始，[OpenTelemetry eBPF Instrumentation](/docs/zero-code/obi/) SIG 聚在一起制定了今年雄心勃勃的路线图。我们的重点是实现生产就绪和稳定的 1.0 发布，同时扩展协议和语言支持以覆盖更多用例。我们还在加强与 OpenTelemetry API 和 SDK 的集成，以支持混合插桩方式。对于 OBI 新手，请查看上面的文档链接，了解使用 eBPF 的零代码可观测性。（全文分 3 个小节展开。）
+随着 2026 年的开始，[OpenTelemetry eBPF Instrumentation](https://opentelemetry.io/docs/zero-code/obi/) SIG 聚在一起制定了今年雄心勃勃的路线图。我们的重点是实现生产就绪和稳定的 1.0 发布，同时扩展协议和语言支持以覆盖更多用例。我们还在加强与 OpenTelemetry API 和 SDK 的集成，以支持混合插桩方式。对于 OBI 新手，请查看上面的文档链接，了解使用 eBPF 的零代码可观测性。（全文分 3 个小节展开。）
 
 ---
 

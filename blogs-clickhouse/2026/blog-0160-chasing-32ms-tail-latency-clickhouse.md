@@ -229,7 +229,7 @@ query  5: first_row=  33.19ms  eos=  65.11ms  tail=  31.92ms  (rows=1)
 
 我们可以通过查看抓到的 TCP 包来验证批处理是否生效：同一查询下服务器产生的 TCP 包总数几乎减半。这消除了我们最初观察到的约 32 ms 额外尾延迟。
 
-{{< figure src="/images/posts/clickhouse/blog-0160-chasing-32ms-tail-latency-clickhouse/01-flow.svg" caption="修复前后的收尾包序列：开启 TCP_NODELAY 且 cwnd 被重置到 8 MSS 时，元数据包各自成段、超窗口后必须等 ACK，于是多出一趟 RTT；应用层合并成一次 write 后同样内容只占更少的报文段，EndOfStream 无需额外往返。" >}}
+![修复前后的收尾包序列：开启 TCP_NODELAY 且 cwnd 被重置到 8 MSS 时，元数据包各自成段、超窗口后必须等 ACK，于是多出一趟 RTT；应用层合并成一次 write 后同样内容只占更少的报文段，EndOfStream 无需额外往返。](/images/posts/clickhouse/blog-0160-chasing-32ms-tail-latency-clickhouse/01-flow.svg)
 
 ### 验证
 

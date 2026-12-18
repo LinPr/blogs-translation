@@ -119,7 +119,7 @@ SETTINGS join_use_nulls = 1
 
 需要注意的是，ClickHouse 近期发布了更新的 JOIN 算法来帮助处理内存密集的 join。例如新加入的 [Grace Hash join](https://clickhouse.com/blog/clickhouse-release-22-12) 有可能让最初那个查询在耗尽内存之前完成。不过优化后的查询仍然可能是更高效的方案。
 
-{{< figure src="/images/posts/clickhouse/blog-0513-hifis-migration-from-bigquery-to-clickhouse/01-flow.svg" caption="LEFT JOIN 的内存行为由右侧决定：默认 hash join 把右表整体流进内存，右侧若是 ClickHouse 大表就会内存超限；把右侧换成对 jobId 做 GROUP BY 后的去重字典，数据量从数千万行缩到与 job 数量同级。" >}}
+![LEFT JOIN 的内存行为由右侧决定：默认 hash join 把右表整体流进内存，右侧若是 ClickHouse 大表就会内存超限；把右侧换成对 jobId 做 GROUP BY 后的去重字典，数据量从数千万行缩到与 job 数量同级。](/images/posts/clickhouse/blog-0513-hifis-migration-from-bigquery-to-clickhouse/01-flow.svg)
 
 ## 库的问题
 

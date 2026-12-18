@@ -21,8 +21,7 @@ Serverless 的成本模型是「按你消耗的资源计费」，可你恰恰看
 
 关键在于「谁占用函数的计费时间」：
 
-{{< figure src="/images/posts/grafana/995-how-to-profile-aws-lambda-functions/01-extension-flow.svg"
-    caption="Pyroscope Lambda 扩展的执行路径：扩展随执行环境启动、按 INVOKE 事件采集 profile，上报走异步通道，不占用函数的 critical path。" >}}
+![Pyroscope Lambda 扩展的执行路径：扩展随执行环境启动、按 INVOKE 事件采集 profile，上报走异步通道，不占用函数的 critical path。](/images/posts/grafana/995-how-to-profile-aws-lambda-functions/01-extension-flow.svg)
 
 *本文最初发表在* *[pyroscope.io](http://pyroscope.io)**。Grafana Labs 于 2023 年收购了 Pyroscope。*
 
@@ -59,12 +58,11 @@ Lambda 替你管理无服务器基础设施，包括：
 
 这套方案利用扩展把与剖析相关的任务委派到异步路径上，这样关键路径可以继续运行，而剖析相关的活动在后台完成。之后你就可以用 Pyroscope UI 深入查看各种 profile，并做出必要的修改来优化你的 Lambda 函数。
 
-{{< figure src="/images/posts/grafana/995-how-to-profile-aws-lambda-functions/02-compare.svg"
-    caption="两种接入方式的对比：原生集成让采集与上报都落在函数进程内，扩展则把它们移到随环境启动的独立进程里。" >}}
+![两种接入方式的对比：原生集成让采集与上报都落在函数进程内，扩展则把它们移到随环境启动的独立进程里。](/images/posts/grafana/995-how-to-profile-aws-lambda-functions/02-compare.svg)
 
 ## 如何把 Pyroscope 的 Lambda 扩展加进你的 Lambda 函数
 
-Pyroscope 的 Lambda 扩展可与我们的各种 agent 配合使用，如何与这些 agent 集成的文档见我们[文档](/docs/pyroscope/latest/?pg=how-to-profile-aws-lambda-functions&plcmt=in-text)的集成章节。把 agent 加进代码之后，要用上这套剖析扩展只有两步。
+Pyroscope 的 Lambda 扩展可与我们的各种 agent 配合使用，如何与这些 agent 集成的文档见我们[文档](https://grafana.com/docs/pyroscope/latest/?pg=how-to-profile-aws-lambda-functions&plcmt=in-text)的集成章节。把 agent 加进代码之后，要用上这套剖析扩展只有两步。
 
 ### 第一步：在函数设置中新增一个 layer
 

@@ -51,14 +51,14 @@ spec:
 
 - `spec.containers[].resources.requests`
 
-  当你为 Pod 中的容器指定 resource request 时，[Kubernetes 调度器](/docs/concepts/scheduling-eviction/kube-scheduler/#kube-scheduler)会用这个信息决定把 Pod 放到哪个节点。调度器确保对每种资源类型而言，已调度容器的 request 之和小于节点上总的可分配资源。
+  当你为 Pod 中的容器指定 resource request 时，[Kubernetes 调度器](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/#kube-scheduler)会用这个信息决定把 Pod 放到哪个节点。调度器确保对每种资源类型而言，已调度容器的 request 之和小于节点上总的可分配资源。
 - `spec.containers[].resources.limits`
 
   当你为 Pod 中的容器指定 resource limit 时，kubelet 会强制执行这些限制，使运行中的容器不被允许使用超过你所设 limit 的资源。
 
 当 kubelet 作为 Pod 的一部分启动容器时，它会把容器的 CPU 与内存 request、limit 传给容器运行时。容器运行时会同时为容器分配 CPU request 与 CPU limit。只要系统还有空闲 CPU 时间，容器就能保证获得与 request 一样多的 CPU；容器不能使用超过所配置 limit 的 CPU，也就是说，若容器在给定时片内使用的 CPU 超过指定 limit，它会被限流。
 
-在 Memory QoS 特性出现之前，容器运行时只使用内存 limit，而丢弃了内存 `request`（request 过去是、现在也仍然用于影响[调度](/docs/concepts/scheduling-eviction/#scheduling)）。如果容器使用的内存超过所配置的 limit，Linux 的 Out Of Memory（OOM）killer 就会被触发。
+在 Memory QoS 特性出现之前，容器运行时只使用内存 limit，而丢弃了内存 `request`（request 过去是、现在也仍然用于影响[调度](https://kubernetes.io/docs/concepts/scheduling-eviction/#scheduling)）。如果容器使用的内存超过所配置的 limit，Linux 的 Out Of Memory（OOM）killer 就会被触发。
 
 我们来对比一下 Linux 上的容器运行时在 cgroups 中通常如何配置内存 request 与 limit——有 Memory QoS 与没有 Memory QoS 两种情况：
 
@@ -79,8 +79,7 @@ spec:
 
 下图是这三者与 spec 字段的映射关系：
 
-{{< figure src="/images/posts/kubernetes/510-qos-memory-resources/01-cgroup-mapping.svg"
-    caption="三个 cgroup 文件构成三道水位：memory.min 是不可回收的保留量，memory.high 是限流线，memory.max 是不可越过的硬上限。" >}}
+![三个 cgroup 文件构成三道水位：memory.min 是不可回收的保留量，memory.high 是限流线，memory.max 是不可越过的硬上限。](/images/posts/kubernetes/510-qos-memory-resources/01-cgroup-mapping.svg)
 
 ## 工作原理
 
@@ -181,8 +180,7 @@ kubelet 会直接使用 libcontainer 库（来自 runc 项目）管理 Pod 级�
 
 下图把「按 QoS 类别决定是否限流」的分支画了出来：
 
-{{< figure src="/images/posts/kubernetes/510-qos-memory-resources/02-qos-class-decision.svg"
-    caption="Guaranteed 是唯一被豁免的类别——既然 requests 等于 limits，限流线必然落在 limit 之下，设了只会带来无意义的提前限流。" >}}
+![Guaranteed 是唯一被豁免的类别——既然 requests 等于 limits，限流线必然落在 limit 之下，设了只会带来无意义的提前限流。](/images/posts/kubernetes/510-qos-memory-resources/02-qos-class-decision.svg)
 
 **小结**：只有 `Burstable` 与 `BestEffort` 这两类 QoS 的 Pod 会设置 `memory.high`。Guaranteed QoS 的 Pod 不设置 `memory.high`，因为它们的内存是有保证的。
 
@@ -190,7 +188,7 @@ kubelet 会直接使用 libcontainer 库（来自 runc 项目）管理 Pod 级�
 
 在你的 Linux 节点上启用 Memory QoS 特性，前置条件是：
 
-1. 确认与 [Kubernetes 对 cgroups v2 的支持](/docs/concepts/architecture/cgroups/)相关的[要求](/docs/concepts/architecture/cgroups/#requirements)已满足。
+1. 确认与 [Kubernetes 对 cgroups v2 的支持](https://kubernetes.io/docs/concepts/architecture/cgroups/)相关的[要求](https://kubernetes.io/docs/concepts/architecture/cgroups/#requirements)已满足。
 2. 确保 CRI 运行时支持 Memory QoS。截至本文写作时，只有 containerd 与 CRI-O 提供了与 Memory QoS（Alpha）兼容的支持。相关实现见以下 PR：
    - Containerd：[Feature: containerd-cri support LinuxContainerResources.Unified #5627](https://github.com/containerd/containerd/pull/5627)。
    - CRI-O：[implement kube alpha features for 1.22 #5207](https://github.com/cri-o/cri-o/pull/5207)。

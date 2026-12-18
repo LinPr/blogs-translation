@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-纽约的春天终于来了！希望你所在的地方天气也一样好。本周我们要分享几个关于 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 与 Grafana 的视频，还有几篇文章：把 Grafana 与新的压测工具集成、监控你的 AWS 资源，以及为 Prometheus 新增的一个 Hashicorp Vault exporter。另外我们还有一批即将参加演讲与赞助的活动，希望到时能见到你、跟你打个招呼。
+纽约的春天终于来了！希望你所在的地方天气也一样好。本周我们要分享几个关于 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 与 Grafana 的视频，还有几篇文章：把 Grafana 与新的压测工具集成、监控你的 AWS 资源，以及为 Prometheus 新增的一个 Hashicorp Vault exporter。另外我们还有一批即将参加演讲与赞助的活动，希望到时能见到你、跟你打个招呼。
 
 #### 最新稳定版本
 
@@ -58,7 +58,7 @@ Grafana 5.0.4 已可下载。最新版本中的 bug 修复包括：
 
 [**Vault Exporter**](https://github.com/grapeshot/vault_exporter#dashboards-and-alerts)：Tom Wilkie 本周发布了一个针对 Hashicorp Vault 的 Prometheus exporter。在这里他解释了会导出哪些指标，提供了示例 Grafana dashboard 与告警，还附了一份简短的安装指南。
 
-[**学习如何用 Grafana 监控 AWS CloudWatch**](https://blog.eduonix.com/software-development/learn-monitor-aws-cloudwatch-grafana/)：Grafana 原生支持 AWS CloudWatch，可用来监控你的 AWS 资源。这篇文章带你走一遍各组件的安装与配置，并快速在[自建 Grafana](/docs/administration/cli/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text#grafana-cli?utm_source=blog&utm_campaign=timeshift_40) 或免费的 [Hosted Grafana](/cloud/grafana?utm_source=blog&utm_campaign=timeshift_40&pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 实例上把数据可视化出来。
+[**学习如何用 Grafana 监控 AWS CloudWatch**](https://blog.eduonix.com/software-development/learn-monitor-aws-cloudwatch-grafana/)：Grafana 原生支持 AWS CloudWatch，可用来监控你的 AWS 资源。这篇文章带你走一遍各组件的安装与配置，并快速在[自建 Grafana](https://grafana.com/docs/administration/cli/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text#grafana-cli?utm_source=blog&utm_campaign=timeshift_40) 或免费的 [Hosted Grafana](https://grafana.com/cloud/grafana?utm_source=blog&utm_campaign=timeshift_40&pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 实例上把数据可视化出来。
 
 [**视频 + 演示文稿：Start Your Engines：为你的压测做白盒监控**](https://www.ahus1.de/post/prometheus-and-grafana-talks)：Alexander 最近在柏林 microXchg 2018 上讲了如何配置压测工具 JMeter 与 Gatling，把它们的指标推给 Prometheus。他还主张把指标暴露当成应用开发的核心部分，而不是上线前才补的小配件。
 
@@ -70,7 +70,7 @@ Grafana 5.0.4 已可下载。最新版本中的 bug 修复包括：
 
 #### Grafana 插件
 
-每周我们都会挑出 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 上新增与更新的插件。让插件保持最新很重要，因为作者们在持续提交 bug 修复和新功能。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键更新。
+每周我们都会挑出 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text) 上新增与更新的插件。让插件保持最新很重要，因为作者们在持续提交 bug 修复和新功能。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键更新。
 
 ```
             UPDATED PLUGIN  
@@ -150,7 +150,7 @@ TSDB 是支撑 Prometheus 2.0 的存储引擎，也是它在速度与资源利�
 
 感谢你读完又一期 timeShift。你希望在这里看到什么内容？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_40&pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_40&pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_40&pg=timeshiftgrafanabuzz-1w-issue-40&plcmt=in-text)。
 
 ## 总结
 

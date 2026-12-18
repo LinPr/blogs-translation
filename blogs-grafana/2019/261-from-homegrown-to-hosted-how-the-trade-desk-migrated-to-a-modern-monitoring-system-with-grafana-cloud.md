@@ -45,7 +45,7 @@ The Trade Desk 当时已经用 Grafana 做数据可视化，因为「我们监�
 
 「Grafana 让我们能做到的是，在管理这些可视化时保持敏捷——无论范围是某个人在做一个技术项目，还是一块全公司都习惯经常看的 Grafana dashboard」，Johnson 说。
 
-O'Brien 通过会议圈子对 Grafana Labs 已经熟悉，也知道它通过 [Grafana Cloud](/cloud?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text#features) 提供后端存储——一个完全托管的 SaaS 指标平台。
+O'Brien 通过会议圈子对 Grafana Labs 已经熟悉，也知道它通过 [Grafana Cloud](https://grafana.com/cloud?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text#features) 提供后端存储——一个完全托管的 SaaS 指标平台。
 
 「我有点担心他们能不能扛住我们发送和查询的指标量」，O'Brien 承认，他也向 Grafana Labs 坦白了自己的犹豫。
 
@@ -79,15 +79,15 @@ Grafana Cloud 带来的好处几乎是立刻显现的。「查询时间马上改
 
 差不多在 The Trade Desk 决定采用 Prometheus 的时候，O'Brien 在阿姆斯特丹的 [GrafanaCon](https://www.grafanacon.org/) 上与 Grafana Labs 团队见面，讨论了「关于我们未来的一个大问号：指标的长期存储怎么办？」
 
-Grafana Labs 的 CEO 与联合创始人 [Raj Dutt](/author/raj/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 告诉 O'Brien，Grafana Cloud 很快就能支持 [Prometheus](/oss/prometheus/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 指标的作为后端存储。
+Grafana Labs 的 CEO 与联合创始人 [Raj Dutt](https://grafana.com/author/raj/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 告诉 O'Brien，Grafana Cloud 很快就能支持 [Prometheus](https://grafana.com/oss/prometheus/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 指标的作为后端存储。
 
 巧的是，The Trade Desk 这个项目正好赶上 Grafana Cloud 在 2018 年发布原生 Prometheus 集成，于是两家公司又合作了一次——只不过这次合作关系「两边都有坎」，O'Brien 说。
 
-从 Grafana 这一侧看，「我们每秒发送的指标量是 [Cortex](https://github.com/cortexproject/cortex) 后端此前从未见过的」，O'Brien 说。「我们大概用一个『水龙头』的压力，让产品副总裁 [Tom Wilkie](/author/tom/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 少活了一年！」
+从 Grafana 这一侧看，「我们每秒发送的指标量是 [Cortex](https://github.com/cortexproject/cortex) 后端此前从未见过的」，O'Brien 说。「我们大概用一个『水龙头』的压力，让产品副总裁 [Tom Wilkie](https://grafana.com/author/tom/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 少活了一年！」
 
 从 The Trade Desk 的角度看，他们挣扎的是新公司常见的那个问题：如何围绕一套新栈建立流程。「学习曲线相当陡，关于指标该怎么组织、怎么写、怎么采集，我们有很多教训要学」，O'Brien 说。
 
-在 GrafanaCon 2019 上，O'Brien [做了一场演讲](https://www.youtube.com/watch?v=uAIZ6AsqWL8&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=18)，梳理了 The Trade Desk 把自研监控迁移到 Grafana Cloud 托管 Prometheus 过程中学到的六条关键教训。（更多内容见这篇[博客文章](/blog/2019/04/24/the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text)。）
+在 GrafanaCon 2019 上，O'Brien [做了一场演讲](https://www.youtube.com/watch?v=uAIZ6AsqWL8&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=18)，梳理了 The Trade Desk 把自研监控迁移到 Grafana Cloud 托管 Prometheus 过程中学到的六条关键教训。（更多内容见这篇[博客文章](https://grafana.com/blog/2019/04/24/the-trade-desk-lessons-we-learned-migrating-from-homegrown-monitoring-to-prometheus/?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text)。）
 
 总体而言，「The Trade Desk 和 Grafana Labs 都在并行地努力，帮助对方达到我们的预期」，O'Brien 说。「Grafana Labs 的人在长期后端存储之外给了我们各种帮助。他们在 Prometheus 本身也非常帮忙，经常回答我们的问题、一起讨论并帮我们修碰到的 bug，或者帮我们分级排查问题。」
 
@@ -97,7 +97,7 @@ Grafana Labs 的 CEO 与联合创始人 [Raj Dutt](/author/raj/?pg=from-homegrow
 
 ### 打造一个开心的团队
 
-在团队继续退役旧栈、迭代新栈的同时，这次 [Grafana Cloud](/cloud?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 迁移最大的收获，是工程团队的效能与热情的提升。
+在团队继续退役旧栈、迭代新栈的同时，这次 [Grafana Cloud](https://grafana.com/cloud?pg=from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud&plcmt=in-text) 迁移最大的收获，是工程团队的效能与热情的提升。
 
 「我们的工程师过去花太多时间扑灭那套遗留平台引发的火。把时间还给每个人，是巨大的胜利。」O'Brien 说。
 
@@ -109,7 +109,7 @@ Grafana Labs 的 CEO 与联合创始人 [Raj Dutt](/author/raj/?pg=from-homegrow
 
 迁移前后的链路差异可以这样看：
 
-{{< figure src="/images/posts/grafana/261-from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud/01-flow.svg" caption="主机侧改用 Prometheus 抓取并通过 remote_write 推到 Grafana Cloud 的 Cortex，长期存储不再由自己维护；Grafana 只负责查询与展示。" >}}
+![主机侧改用 Prometheus 抓取并通过 remote_write 推到 Grafana Cloud 的 Cortex，长期存储不再由自己维护；Grafana 只负责查询与展示。](/images/posts/grafana/261-from-homegrown-to-hosted-how-the-trade-desk-migrated-to-a-modern-monitoring-system-with-grafana-cloud/01-flow.svg)
 
 ## 总结
 

@@ -74,8 +74,7 @@ Jaeger 没有把排障能力绑定到单一模型或专有的 agent 框架上，
 
 Jaeger 可与任何兼容 ACP 的 agent 协同工作，并且那些会传播 trace 内容的 agent 会出现在 Jaeger 自己的 trace 中——工程师因此可以在 Jaeger 内部观测助手自身的行为。
 
-{{< figure src="/images/posts/cncf/1659-jaeger-previews-ai-assisted-troubleshooting-and-genai-observability-for-opentelemetry-traces-at-kubecon/01-ai-architecture.svg"
-    caption="Jaeger AI 能力的四层结构：交互层（Ask Jaeger / AG-UI）、agent 层（任意兼容 ACP 的 agent + 内置诊断技能）、工具层（9 个 MCP 工具）与数据层（OpenTelemetry trace）；助手自身的调用链也会回写成 trace，可在 Jaeger 中观测。" >}}
+![Jaeger AI 能力的四层结构：交互层（Ask Jaeger / AG-UI）、agent 层（任意兼容 ACP 的 agent + 内置诊断技能）、工具层（9 个 MCP 工具）与数据层（OpenTelemetry trace）；助手自身的调用链也会回写成 trace，可在 Jaeger 中观测。](/images/posts/cncf/1659-jaeger-previews-ai-assisted-troubleshooting-and-genai-observability-for-opentelemetry-traces-at-kubecon/01-ai-architecture.svg)
 
 这一架构支撑三个重要目标：
 

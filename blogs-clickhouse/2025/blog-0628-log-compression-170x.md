@@ -427,7 +427,7 @@ uncompressed_size: 9.70 GiB
 
 相对于磁盘上的原始日志文件，这带来了非常惊人的压缩率。20 GB 降到 109 MB——**178 倍压缩比**！
 
-{{< figure src="/images/posts/clickhouse/blog-0628-log-compression-170x/01-flow.svg" caption="四级台阶：拆列把 35x 提到 56x，换类型与编码器到 92x，再靠排序键把相似值聚簇，最终到 178x；三个杠杆都只改变组织方式，不删任何数据。" >}}
+![四级台阶：拆列把 35x 提到 56x，换类型与编码器到 92x，再靠排序键把相似值聚簇，最终到 178x；三个杠杆都只改变组织方式，不删任何数据。](/images/posts/clickhouse/blog-0628-log-compression-170x/01-flow.svg)
 
 ## 回到（残酷的）现实
 

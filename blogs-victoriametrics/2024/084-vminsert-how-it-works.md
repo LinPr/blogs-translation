@@ -21,13 +21,13 @@
 
 ---
 
-1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](/blog/vmstorage-retention-merging-deduplication/)
+1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
 4. 当 metric 遇上 **vminsert**：一段数据投递的故事（就是本篇）
-5. [**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+5. [**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 注：有几点需要记住
 
@@ -266,7 +266,7 @@ vminsert 会从内存中划出一块给这些 buffer，大约是 12.5%。如果�
 
 这是个合理的问题，事实上在更早的版本里，把负载分散到其他节点曾是默认行为。
 
-然而，这种策略会带来新的挑战，尤其是在处理全新的 time series 时。正如前面提到的，*「同一个 time series 总是会去同一个存储节点」*。但一旦 rerouting，每个节点最终都需要注册这些**新的 time series**。这个过程相当耗费资源，可能对系统造成显著压力（更多细节可以看 [vmstorage 相关讨论](/blog/vmstorage-how-it-handles-data-ingestion/)）。
+然而，这种策略会带来新的挑战，尤其是在处理全新的 time series 时。正如前面提到的，*「同一个 time series 总是会去同一个存储节点」*。但一旦 rerouting，每个节点最终都需要注册这些**新的 time series**。这个过程相当耗费资源，可能对系统造成显著压力（更多细节可以看 [vmstorage 相关讨论](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)）。
 
 这可能导致节点不健康，甚至 OOM（Out of Memory）崩溃。当一个节点崩溃，又会给其余节点带来额外压力，可能触发多米诺效应。
 
@@ -353,7 +353,7 @@ vmstorage 会立即发送 ACK 表示已成功收到数据，即使它后续处�
 
 现在，故事转到 vmstorage 这一侧——它收到数据之后会怎么处理。
 
-下一篇：[**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
+下一篇：[**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
 
 ## 我们是谁
 
@@ -361,12 +361,12 @@ vmstorage 会立即发送 ACK 表示已成功收到数据，即使它后续处�
 
 如果你发现任何过时的内容，或有疑问，欢迎在 [X (@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [vminsert](/blog/tags/vminsert/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [metrics](/blog/tags/metrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
+- [vminsert](https://victoriametrics.com/blog/tags/vminsert/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
 
 ---
 

@@ -17,13 +17,13 @@
 
 ## 导读
 
-Grafana Mimir 是一个[开源](https://github.com/grafana/mimir)分布式时序数据库。[2022 年 3 月公开发布](/blog/2022/03/30/announcing-grafana-mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)以来，[Mimir](/oss/mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 一直为「任意规模下存储与查询指标」而设计。它高可用、高性能、成本高效，是驱动 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 的底层系统，也被一个不断壮大的开源社区使用——其中包括个人用户、小型创业公司，以及像 [OVHcloud](/blog/2023/05/05/5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 这样的大企业。（全文分 4 个小节展开。）
+Grafana Mimir 是一个[开源](https://github.com/grafana/mimir)分布式时序数据库。[2022 年 3 月公开发布](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)以来，[Mimir](https://grafana.com/oss/mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 一直为「任意规模下存储与查询指标」而设计。它高可用、高性能、成本高效，是驱动 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 的底层系统，也被一个不断壮大的开源社区使用——其中包括个人用户、小型创业公司，以及像 [OVHcloud](https://grafana.com/blog/2023/05/05/5-reasons-why-ovhcloud-migrated-its-time-series-data-to-grafana-mimir/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text) 这样的大企业。（全文分 4 个小节展开。）
 
 ---
 
 历史上，Mimir 最大的挑战之一是查询时可能无上限的内存占用。当收到一个高基数或长时间范围的查询时，Mimir 会先把所有匹配该查询选择器与时间范围的指标数据全部加载进来，再交给 PromQL 引擎处理。
 
-为克服这一点，Mimir 引入了若干技术。一条查询可以按时间与按序列分片切成多个部分查询（partial query），然后每个部分查询可以在多台机器上并发执行，从而有效降低单个部分查询的 CPU 与内存占用，并加快其执行速度。部分查询的结果随后会被聚合到一起，再返回给客户端。（想深入了解查询分片如何工作，可以读这篇[《我们如何把 Grafana Mimir 查询性能提升最多 10 倍》](/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)。）
+为克服这一点，Mimir 引入了若干技术。一条查询可以按时间与按序列分片切成多个部分查询（partial query），然后每个部分查询可以在多台机器上并发执行，从而有效降低单个部分查询的 CPU 与内存占用，并加快其执行速度。部分查询的结果随后会被聚合到一起，再返回给客户端。（想深入了解查询分片如何工作，可以读这篇[《我们如何把 Grafana Mimir 查询性能提升最多 10 倍》](https://grafana.com/blog/2022/07/20/how-we-improved-grafana-mimir-query-performance-by-up-to-10x/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)。）
 
 然而对于处理数十甚至数百 GB 的极复杂查询，即便单个部分查询也可能占用大量内存，最终导致 OOM 错误。正因如此，几个月前我们启动了一个复杂的项目来攻克这个问题，改进 Mimir，使它能够以**有界的内存占用**运行任何查询。
 
@@ -40,7 +40,7 @@ Grafana Mimir 是一个[开源](https://github.com/grafana/mimir)分布式时序
 
 在展示我们在 Mimir 中做的改进之前，先退一步，理解一条指标查询是怎么执行的。
 
-Mimir 采用[基于微服务的架构](/docs/mimir/latest/operators-guide/architecture/about-grafana-mimir-architecture/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)。系统由多个水平可扩展的微服务（称为*组件*）构成，它们可以各自独立、并行运行。这些组件既可以用[微服务部署模式](/docs/mimir/latest/operators-guide/architecture/deployment-modes/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text#microservices-mode)逐个部署，也可以用[单体部署模式](/docs/mimir/latest/operators-guide/architecture/deployment-modes/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text#monolithic-mode)打包进同一个进程。以微服务模式部署时，每个独立组件都可以水平扩展，把负载分散到多台机器上。
+Mimir 采用[基于微服务的架构](https://grafana.com/docs/mimir/latest/operators-guide/architecture/about-grafana-mimir-architecture/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text)。系统由多个水平可扩展的微服务（称为*组件*）构成，它们可以各自独立、并行运行。这些组件既可以用[微服务部署模式](https://grafana.com/docs/mimir/latest/operators-guide/architecture/deployment-modes/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text#microservices-mode)逐个部署，也可以用[单体部署模式](https://grafana.com/docs/mimir/latest/operators-guide/architecture/deployment-modes/?pg=breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors&plcmt=in-text#monolithic-mode)打包进同一个进程。以微服务模式部署时，每个独立组件都可以水平扩展，把负载分散到多台机器上。
 
 进入 Grafana Mimir 的查询先到达 query-frontend。query-frontend 负责查询结果缓存查找，并把查询分片成多个更小的部分查询。这些部分查询被放进 query-frontend（或可选的 query-scheduler）里的内存队列。
 
@@ -241,7 +241,7 @@ store-gateway 取序列数据要经历三个主要步骤：
 
 1. **在途请求数很多**：有了流式 store-gateway，单条请求的内存占用是有界的。但大量在途请求可能累加成 store-gateway 的总内存占用，最终导致 OOM。因此，微调前面提到的并发上限仍然很重要，以把总内存占用控制在合理范围。
 2. **巨大的序列 ID 列表**：如上所述，流式 store-gateway 仍需预先算出匹配标签匹配器的完整序列 ID 列表。为做到这一点，store-gateway 需要找出匹配每个标签匹配器的序列 ID，然后求交集。尽管一个序列 ID 只是 8 字节整数，但如果查询的向量选择器包含若干匹配器、每个都匹配大量序列，内存占用仍可能显著飙升。例如 10 个标签匹配器、每个匹配 1 亿条序列，就需要在内存里保留 10 × 1 亿 × 8 字节 ≈ 8GB。这个问题正是我们引入另一项优化的主题——改进选择序列 ID 的方式，并把某些标签匹配器的求值推迟到更后阶段。我们会在后续博客中深入讲这个话题。
-3. **标签名与标签值 API**：store-gateway 不只负责取序列数据。Prometheus API 包含这样的端点：给定一些标签选择器，列出可能的标签名与标签值。这些端点常用来支撑 Grafana 仪表盘里的[模板变量](/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)等功能。在 Grafana Mimir 中，store-gateway 负责为对象存储中的 block 提供这些 API。计算标签名列表实质上等价于：为各匹配器取序列标签，然后在结果里翻找唯一的标签名。步骤与取序列数据相同，但不需要取 chunk 数据。在把流式 store-gateway 铺到即时查询与范围查询之后，我们把同样的概念应用到了获取标签名与标签值的 API 上。尽管概念上看起来一样，我们在为标签名与标签值 API 实现时确实发现了一些低效之处，这引出了进一步的优化，我们会在后续博客中讲。
+3. **标签名与标签值 API**：store-gateway 不只负责取序列数据。Prometheus API 包含这样的端点：给定一些标签选择器，列出可能的标签名与标签值。这些端点常用来支撑 Grafana 仪表盘里的[模板变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)等功能。在 Grafana Mimir 中，store-gateway 负责为对象存储中的 block 提供这些 API。计算标签名列表实质上等价于：为各匹配器取序列标签，然后在结果里翻找唯一的标签名。步骤与取序列数据相同，但不需要取 chunk 数据。在把流式 store-gateway 铺到即时查询与范围查询之后，我们把同样的概念应用到了获取标签名与标签值的 API 上。尽管概念上看起来一样，我们在为标签名与标签值 API 实现时确实发现了一些低效之处，这引出了进一步的优化，我们会在后续博客中讲。
 
 ## Grafana Mimir 的下一步
 
@@ -249,9 +249,9 @@ store-gateway 取序列数据要经历三个主要步骤：
 
 在未来的文章中，我们会覆盖其他改进，包括 querier 如何利用流式传输、我们为什么移除了 store-gateway 中所有内存映射（memory mapping）的用法，以及 store-gateway 中引入的一项优化技术——用于找出匹配标签匹配器的序列，从而降低查询 Prometheus TSDB 索引时的 CPU 与内存占用。
 
-想了解更多 Grafana Mimir，请查看我们的免费网络研讨会「[Grafana Mimir 入门：可扩展到 10 亿指标及以上的开源时序数据库](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」以及 [Grafana Mimir 文档](/docs/mimir/latest/?pg=blog&plcmt=body-txt)。
+想了解更多 Grafana Mimir，请查看我们的免费网络研讨会「[Grafana Mimir 入门：可扩展到 10 亿指标及以上的开源时序数据库](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」以及 [Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

@@ -21,7 +21,7 @@ VictoriaMetrics 已获得 Red Hat OpenShift 认证。该认证授予那些满足
 
 ---
 
-[](/blog/openshift-certification/openshift-operatorhub.webp)VictoriaMetrics 已上架 Red Hat OpenShift OperatorHub
+[](https://victoriametrics.com/blog/openshift-certification/openshift-operatorhub.webp)VictoriaMetrics 已上架 Red Hat OpenShift OperatorHub
 
 该项目将 VictoriaMetrics 认证为一种能够在混合云与多云环境中实现可移植性与运维效率的解决方案。
 

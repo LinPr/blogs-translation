@@ -21,7 +21,7 @@
 
 ---
 
-[`kubeadm`](/docs/reference/setup-tools/kubeadm/) 工具现在支持 etcd learner 模式，
+[`kubeadm`](https://kubernetes.io/docs/reference/setup-tools/kubeadm/) 工具现在支持 etcd learner 模式，
 借助 etcd 3.4 版本引入的 [learner 模式](https://etcd.io/docs/v3.4/learning/design-learner/#appendix-learner-implementation-in-v34)
 特性，你可以增强 Kubernetes 集群的韧性与稳定性。
 本指南将带你走通在 kubeadm 中使用 etcd learner 模式的过程。默认情况下，kubeadm 会在每个控制平面节点上运行一个本地 etcd 实例。
@@ -30,8 +30,7 @@
 
 下图是开启该特性门之后的加入过程：
 
-{{< figure src="/images/posts/kubernetes/537-kubeadm-use-etcd-learner-mode/01-join-two-phase.svg"
-    caption="join 命令没有变化，变的是 etcd 侧的成员状态：先以 learner 身份出现（多一条非 voting 的 member 记录），追平 leader 日志后才提升。中间任何一步失败，移除这条 learner 记录即可，不需要回滚已有集群。" >}}
+![join 命令没有变化，变的是 etcd 侧的成员状态：先以 learner 身份出现（多一条非 voting 的 member 记录），追平 leader 日志后才提升。中间任何一步失败，移除这条 learner 记录即可，不需要回滚已有集群。](/images/posts/kubernetes/537-kubeadm-use-etcd-learner-mode/01-join-two-phase.svg)
 
 ## 使用 etcd learner 模式有什么好处？
 
@@ -46,15 +45,14 @@ etcd learner 模式提供了若干有说服力的理由，值得在 Kubernetes �
 
 为什么会差这么多？根子在于 quorum 的算术：
 
-{{< figure src="/images/posts/kubernetes/537-kubeadm-use-etcd-learner-mode/02-quorum-compare.svg"
-    caption="3 成员集群的多数门槛是 2。直接把第 4 个成员算进投票，门槛立刻变成 3，而新成员此时正忙于同步快照、跟不上心跳——这几十秒里集群就可能失去多数派。learner 不计入这个分母，所以同步过程对现网是透明的。" >}}
+![3 成员集群的多数门槛是 2。直接把第 4 个成员算进投票，门槛立刻变成 3，而新成员此时正忙于同步快照、跟不上心跳——这几十秒里集群就可能失去多数派。learner 不计入这个分母，所以同步过程对现网是透明的。](/images/posts/kubernetes/537-kubeadm-use-etcd-learner-mode/02-quorum-compare.svg)
 
 ## 节点如何加入使用新模式的集群
 
 ### 创建一个由 learner 模式 etcd 支撑的 Kubernetes 集群
 
 关于用 kubeadm 创建高可用集群的通用说明，可以参考
-[Creating Highly Available Clusters with kubeadm](/docs/setup/production-environment/tools/kubeadm/high-availability/)。
+[Creating Highly Available Clusters with kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)。
 
 要用 kubeadm 创建一个由 learner 模式 etcd 支撑的 Kubernetes 集群，按以下步骤操作：
 
@@ -108,7 +106,7 @@ dc543c4d307fadb9, started, node1, https://10.6.177.40:2380, https://10.6.177.40:
 - 特性门 `EtcdLearnerMode` 在 v1.27 中是 Alpha，我们预期它会在 Kubernetes 的下一个次版本（v1.29）晋升为 Beta。
 - etcd 有一个未关闭的 issue，可能让这个过程更自动化：
   [支持自动把 learner 成员提升为投票成员](https://github.com/etcd-io/etcd/issues/15107)。
-- 进一步了解 kubeadm 的[配置格式](/docs/reference/config-api/kubeadm-config.v1beta3/)。
+- 进一步了解 kubeadm 的[配置格式](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta3/)。
 
 ## 反馈
 

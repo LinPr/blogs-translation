@@ -116,8 +116,7 @@ KubeEdge 的版本发布流程（*.github/workflows/release.yml*）集成了 *sl
 
 下图示意从构建到制品发布的链路：
 
-{{< figure src="/images/posts/cncf/321-kubeedge-cncfs-first-slsa-3-project/01-build-provenance.svg"
-    caption="KubeEdge 的发布链路：GitHub Actions 作为托管构建服务调用 slsa-github-generator，在产出二进制与镜像的同时生成签名过的 provenance，三者一起发布。" >}}
+![KubeEdge 的发布链路：GitHub Actions 作为托管构建服务调用 slsa-github-generator，在产出二进制与镜像的同时生成签名过的 provenance，三者一起发布。](/images/posts/cncf/321-kubeedge-cncfs-first-slsa-3-project/01-build-provenance.svg)
 
 ### 关于 Provenance
 
@@ -135,8 +134,7 @@ OpenID Connect（OIDC）用于向外部服务（Sigstore[4]）证明工作流的
 
 借助 OIDC，工作流向 Sigstore 的 Fulcio 根证书机构（一个外部认证服务）证明自己的身份。Fulcio 签发一张短期证书，用于证明（在 runner 中生成的）临时签名密钥，并把该密钥绑定到工作负载身份上。签名记录存储在 Sigstore 的透明日志 Rekor 中。用户可以拿这张已签名的证书作为可信锚点，验证 provenance 已被认证且无法伪造——它必然是在可信的构建器中创建的。过程如下：
 
-{{< figure src="/images/posts/cncf/321-kubeedge-cncfs-first-slsa-3-project/02-signing-flow.svg"
-    caption="免密钥签名的四步：工作流用 OIDC 令牌证明身份，Fulcio 把临时密钥绑定到该身份并签发短期证书，签名记录写入 Rekor，使用者以证书为信任锚验证 provenance。" >}}
+![免密钥签名的四步：工作流用 OIDC 令牌证明身份，Fulcio 把临时密钥绑定到该身份并签发短期证书，签名记录写入 Rekor，使用者以证书为信任锚验证 provenance。](/images/posts/cncf/321-kubeedge-cncfs-first-slsa-3-project/02-signing-flow.svg)
 
 2022 年，slsa-github-generator[5] 被 Sigstore 社区授予 Best User Adopter 称号。
 

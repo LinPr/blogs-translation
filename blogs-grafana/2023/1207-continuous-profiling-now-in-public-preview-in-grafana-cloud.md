@@ -17,11 +17,11 @@
 
 ## 导读
 
-今年三月我们宣布 [Pyroscope 加入 Grafana Labs](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=continuous-profiling-now-in-public-preview-in-grafana-cloud&plcmt=in-text) 时，曾表达过这样的兴奋：把 Pyroscope 与 Phlare 两个开源项目和团队合并，会加速我们把持续剖析（continuous profiling）加入 Grafana Cloud 的计划。（全文分 1 个小节展开。）
+今年三月我们宣布 [Pyroscope 加入 Grafana Labs](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=continuous-profiling-now-in-public-preview-in-grafana-cloud&plcmt=in-text) 时，曾表达过这样的兴奋：把 Pyroscope 与 Phlare 两个开源项目和团队合并，会加速我们把持续剖析（continuous profiling）加入 Grafana Cloud 的计划。（全文分 1 个小节展开。）
 
 ---
 
-仅仅两个半月后，这一天就到来了！我们自豪地宣布，Grafana Cloud Profiles 现已面向所有 [Grafana Cloud](/products/cloud/?pg=continuous-profiling-now-in-public-preview-in-grafana-cloud&plcmt=in-text) 用户（付费与免费）公开预览。在公开预览期间，免费与付费档位都包含 50GB 的 profiles、14 天保留期。如果你还没有我们这个全托管可观测性栈的账号，可以[免费注册](/auth/sign-up/create-user?pg=blog-cloud-profiles-announcement&plcmt=in-text)。
+仅仅两个半月后，这一天就到来了！我们自豪地宣布，Grafana Cloud Profiles 现已面向所有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=continuous-profiling-now-in-public-preview-in-grafana-cloud&plcmt=in-text) 用户（付费与免费）公开预览。在公开预览期间，免费与付费档位都包含 50GB 的 profiles、14 天保留期。如果你还没有我们这个全托管可观测性栈的账号，可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog-cloud-profiles-announcement&plcmt=in-text)。
 
 > 💡 **译注**：**Profiling（剖析）** 是继 metrics、logs、traces 之后的第四类可观测性信号。三者的区别可以这样记：metrics 告诉你「CPU 用了 80%」，traces 告诉你「慢在这个请求的这段调用上」，而 profiles 告诉你「这 80% 的 CPU 具体花在函数 A 的第 37 行，以及这个函数的调用栈是哪几条」。之所以叫「持续（continuous）」，是因为它不像传统 profiler 那样只在排查时手动采一段时间，而是以极低开销（通常 ~1% CPU）在生产环境常驻采集。Grafana Pyroscope 就是把 Pyroscope 与 Phlare 两个项目合并后的产物。
 
@@ -70,13 +70,13 @@ Grafana Cloud Profiles 标志着把 Pyroscope 与 Phlare 合并为 [Grafana Pyro
 
 ## 如何在 Grafana Cloud 中开始使用持续剖析
 
-第 1 步：登录你的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号。（如果你还没有，可以[免费注册](/auth/sign-up/create-user?pg=blog-cloud-profiles-announcement&plcmt=in-text)。）
+第 1 步：登录你的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号。（如果你还没有，可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog-cloud-profiles-announcement&plcmt=in-text)。）
 
 第 2 步：在你的 stack 中找到 **Pyroscope**
 
-第 3 步：按照客户端说明了解[如何从你的应用发送 profiles](/docs/phlare/latest/configure-client/?pg=blog&plcmt=body-txt)
+第 3 步：按照客户端说明了解[如何从你的应用发送 profiles](https://grafana.com/docs/phlare/latest/configure-client/?pg=blog&plcmt=body-txt)
 
-想了解更多，请查看我们的 [Grafana Cloud Profiles 文档](/docs/grafana-cloud/data-configuration/profiles/?pg=blog&plcmt=body-txt)，或按需观看 GrafanaCON 2023 的议程[「用 Grafana Pyroscope 做持续剖析」](/about/events/grafanacon/2023/session/continuous-profiling-with-grafana-pyroscope/?pg=blog&plcmt=body-txt)。
+想了解更多，请查看我们的 [Grafana Cloud Profiles 文档](https://grafana.com/docs/grafana-cloud/data-configuration/profiles/?pg=blog&plcmt=body-txt)，或按需观看 GrafanaCON 2023 的议程[「用 Grafana Pyroscope 做持续剖析」](https://grafana.com/about/events/grafanacon/2023/session/continuous-profiling-with-grafana-pyroscope/?pg=blog&plcmt=body-txt)。
 
 ---
 

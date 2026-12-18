@@ -22,7 +22,7 @@
 
 管理现代软件开发的一个关键环节，是把 on-call 轮值建立起来并持续运转。但这件事往往伴随着大量重复劳动，部分原因是现有的许多工具既笨重，对开发者又不友好。
 
-这就是我们兴奋地发布 [Grafana OnCall](/products/cloud/features/?pg=announcing-grafana-oncall&plcmt=in-text#grafana-oncall) 的原因——一个易用的 on-call 管理工具，通过更简单的工作流和为开发者量身定制的界面，帮助减少 on-call 管理中的重复劳动。它现在已经以 beta preview 形式提供给所有 Grafana Cloud 用户，免费版与付费版套餐均可使用。
+这就是我们兴奋地发布 [Grafana OnCall](https://grafana.com/products/cloud/features/?pg=announcing-grafana-oncall&plcmt=in-text#grafana-oncall) 的原因——一个易用的 on-call 管理工具，通过更简单的工作流和为开发者量身定制的界面，帮助减少 on-call 管理中的重复劳动。它现在已经以 beta preview 形式提供给所有 Grafana Cloud 用户，免费版与付费版套餐均可使用。
 
 Grafana OnCall 诞生于 Amixr Inc.，这家公司由 Ildar Iskhakov 和我在三年前创立，今年早些时候被 Grafana Labs 收购。Ildar 和我认识超过 21 年了。我们小时候是最好的朋友，后来失去了联系，直到成年后在硅谷重逢。
 
@@ -30,7 +30,7 @@ Grafana OnCall 诞生于 Amixr Inc.，这家公司由 Ildar Iskhakov 和我在�
 
 从一开始，Amixr 的使命就是打造一款简单易用的产品，让你能从小处起步，并随时间扩展 on-call 管理。当我们开始与 Grafana Labs 接触时，感觉很自然——两家公司都信奉打造易用、灵活、多用途的工具。加入 Grafana Labs 大家庭之后，我们一直在全力把产品中最好的部分集成进 Grafana Cloud，同时继续专注于让 on-call 管理变得超级简单。
 
-有了 Grafana OnCall，DevOps 和 SRE 团队能够更高效地协作、优化 on-call 工作流，并最终更快地发现和解决事故。同时这一切都受益于与 [Grafana Cloud——我们全托管的可观测性栈](/products/cloud/?pg=announcing-grafana-oncall&plcmt=in-text)——的深度集成。
+有了 Grafana OnCall，DevOps 和 SRE 团队能够更高效地协作、优化 on-call 工作流，并最终更快地发现和解决事故。同时这一切都受益于与 [Grafana Cloud——我们全托管的可观测性栈](https://grafana.com/products/cloud/?pg=announcing-grafana-oncall&plcmt=in-text)——的深度集成。
 
 ## 轻松创建与管理 on-call 排班
 
@@ -45,8 +45,7 @@ Grafana OnCall 提供了一个灵活的升级策略创建界面，确保故障�
 
 下图示意一条告警从进入到最终触达值班人的分派路径：
 
-{{< figure src="/images/posts/grafana/786-announcing-grafana-oncall/01-escalation-route.svg"
-    caption="Grafana OnCall 的分派逻辑：先按告警 payload 命中路由，再由路由指向具体 escalation chain，最后由 Slack 完成通知并在频道内自动分组。" >}}
+![Grafana OnCall 的分派逻辑：先按告警 payload 命中路由，再由路由指向具体 escalation chain，最后由 Slack 完成通知并在频道内自动分组。](/images/posts/grafana/786-announcing-grafana-oncall/01-escalation-route.svg)
 
 > 💡 **译注**：把「路由」和「升级链」分成两层，是这套设计里最实用的部分。路由负责回答「这条告警属于谁管」，升级链负责回答「找不到人时按什么顺序继续找、隔多久找下一次」。很多自建方案把两件事揉在一个脚本里，结果是每加一个团队就要改一次代码。而这里的路由条件基于 payload 中的 label 字段做正则匹配，和 Prometheus 的告警标签体系天然对齐，迁移时不必重写判定逻辑。
 
@@ -60,13 +59,13 @@ Grafana OnCall 提供所有事故的统一视图，就在 Grafana Cloud 和你�
 
 ## 丰富的集成，支持你现有的告警配置
 
-Grafana OnCall 支持广泛的监控系统，包括 Datadog、New Relic 和 AWS SNS。关于集成的更多信息，请[查看我们的文档](/docs/grafana-cloud/oncall/oncall-integrations/?pg=blog&plcmt=in-text)。
+Grafana OnCall 支持广泛的监控系统，包括 Datadog、New Relic 和 AWS SNS。关于集成的更多信息，请[查看我们的文档](https://grafana.com/docs/grafana-cloud/oncall/oncall-integrations/?pg=blog&plcmt=in-text)。
 
 ## 现在就试试
 
-Grafana OnCall 以 beta preview 形式提供给 Grafana Cloud 用户，免费版和付费版套餐都可以用。只需点击你 Grafana 实例左侧主导航里的 Grafana OnCall 图标即可。如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，享有不限量的 metrics、logs、traces 和用户数、长期留存，以及高级团队协作功能。
+Grafana OnCall 以 beta preview 形式提供给 Grafana Cloud 用户，免费版和付费版套餐都可以用。只需点击你 Grafana 实例左侧主导航里的 Grafana OnCall 图标即可。如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——[现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，享有不限量的 metrics、logs、traces 和用户数、长期留存，以及高级团队协作功能。
 
-你可以阅读[文档](/docs/grafana-cloud/oncall/?pg=announcing-grafana-oncall&plcmt=in-text)了解更多关于 Grafana OnCall 的信息，也可以观看 ObservabilityCON 的 session：[深入 Grafana、Prometheus 与 Alertmanager 的告警和 on-call 管理栈](/go/observabilitycon/2021/alerting/?pg=blog&plcmt=in-text)。
+你可以阅读[文档](https://grafana.com/docs/grafana-cloud/oncall/?pg=announcing-grafana-oncall&plcmt=in-text)了解更多关于 Grafana OnCall 的信息，也可以观看 ObservabilityCON 的 session：[深入 Grafana、Prometheus 与 Alertmanager 的告警和 on-call 管理栈](https://grafana.com/go/observabilitycon/2021/alerting/?pg=blog&plcmt=in-text)。
 
 ---
 

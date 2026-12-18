@@ -62,7 +62,7 @@
 
 下图是这套机制的层次结构：你只写上面几层 CR，operator 负责把它们翻译成最底下 Prometheus 真正读取的配置：
 
-{{< figure src="/images/posts/cncf/159-prometheus-definitive-guide-part-iii-prometheus-operator/01-operator-layers.svg" caption="ServiceMonitor / PodMonitor / PrometheusRule 是声明层，Prometheus Operator 是翻译层，prometheus.env.yaml 是 Prometheus 进程最终读取的那份配置。" >}}
+![ServiceMonitor / PodMonitor / PrometheusRule 是声明层，Prometheus Operator 是翻译层，prometheus.env.yaml 是 Prometheus 进程最终读取的那份配置。](/images/posts/cncf/159-prometheus-definitive-guide-part-iii-prometheus-operator/01-operator-layers.svg)
 
 ## 安装 Prometheus 技术栈的几种方式
 
@@ -235,7 +235,7 @@ PodMonitor 以声明式方式指定如何直接监控一组 Pod。
 
 下图把这条分界线画出来：
 
-{{< figure src="/images/posts/cncf/159-prometheus-definitive-guide-part-iii-prometheus-operator/02-servicemonitor-vs-podmonitor.svg" caption="ServiceMonitor 通过 Service 的 Endpoints 找到目标，PodMonitor 直接按 Pod 标签选择；两者的产物都是 operator 渲染进配置的一个 job。" >}}
+![ServiceMonitor 通过 Service 的 Endpoints 找到目标，PodMonitor 直接按 Pod 标签选择；两者的产物都是 operator 渲染进配置的一个 job。](/images/posts/cncf/159-prometheus-definitive-guide-part-iii-prometheus-operator/02-servicemonitor-vs-podmonitor.svg)
 
 ### 发现要抓取的目标
 

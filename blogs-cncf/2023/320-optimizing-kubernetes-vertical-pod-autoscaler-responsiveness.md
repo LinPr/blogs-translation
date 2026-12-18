@@ -48,8 +48,7 @@ VPA 由以下三个组件构成：
 
 下图示意四个角色之间的闭环关系：
 
-{{< figure src="/images/posts/cncf/320-optimizing-kubernetes-vertical-pod-autoscaler-responsiveness/01-control-loop.svg"
-    caption="VPA 的控制回路：recommender 周期性算推荐并写回 VPA 对象，updater 发现实际 requests 与推荐不符就删 Pod，重建时由 admission webhook 把新值注入。" >}}
+![VPA 的控制回路：recommender 周期性算推荐并写回 VPA 对象，updater 发现实际 requests 与推荐不符就删 Pod，重建时由 admission webhook 把新值注入。](/images/posts/cncf/320-optimizing-kubernetes-vertical-pod-autoscaler-responsiveness/01-control-loop.svg)
 
 > 💡 **译注**：为什么 VPA 只能靠「删 Pod」来改资源？因为在 `vertical-pod-autoscaler-0.11.0` 的时代，`spec.containers[].resources` 对运行中的容器是**不可变**的——Kubernetes 没有原地修改容器 cgroup 限额的能力（In-place Pod Vertical Scaling 当时还只是 KEP 草案）。所以 VPA 的「调整」必然表现为一次重建，而重建意味着中断。这也是它默认做得如此保守的原因：每一次调整都有业务代价。
 
@@ -152,8 +151,7 @@ UpperLimit = 0.6cpu * (1 + 1/0.002)          = 481 * 0.6cpu     = 289cpu
 
 下图把两种区间算法并排对比：
 
-{{< figure src="/images/posts/cncf/320-optimizing-kubernetes-vertical-pod-autoscaler-responsiveness/02-range-compare.svg"
-    caption="左边是默认行为：历史只有 3 分钟时，上限被放大到实测值的 481 倍，几乎不可能被触发；右边是作者改造后：区间固定为实测值的 ±30%，Pod 一超界就重建。" >}}
+![左边是默认行为：历史只有 3 分钟时，上限被放大到实测值的 481 倍，几乎不可能被触发；右边是作者改造后：区间固定为实测值的 ±30%，Pod 一超界就重建。](/images/posts/cncf/320-optimizing-kubernetes-vertical-pod-autoscaler-responsiveness/02-range-compare.svg)
 
 ## 修改推荐算法
 

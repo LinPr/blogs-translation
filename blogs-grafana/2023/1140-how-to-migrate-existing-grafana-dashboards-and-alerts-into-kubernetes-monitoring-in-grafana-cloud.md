@@ -20,15 +20,15 @@ Grafana Cloud 的 Kubernetes Monitoring 自带成套的预置仪表盘，但真�
 
 ---
 
-Grafana Cloud 里的 Kubernetes Monitoring 已经是一把可观测性瑞士军刀：你可以在同一个托管平台上监控 [Kubernetes 集群性能](/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/)、[节点](/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/)、[Pod 日志](/blog/2022/07/26/introducing-instant-kubernetes-logging-with-kubernetes-monitoring-in-grafana-cloud/)、[资源利用率](/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/)，以及整体基础设施健康状况，并且自带预置的 Grafana 仪表盘，把你需要的重要遥测数据都画出来。
+Grafana Cloud 里的 Kubernetes Monitoring 已经是一把可观测性瑞士军刀：你可以在同一个托管平台上监控 [Kubernetes 集群性能](https://grafana.com/blog/2022/07/13/introducing-kubernetes-monitoring-in-grafana-cloud/)、[节点](https://grafana.com/blog/2022/10/25/how-to-monitor-the-health-and-resource-usage-of-kubernetes-nodes-in-grafana-cloud/)、[Pod 日志](https://grafana.com/blog/2022/07/26/introducing-instant-kubernetes-logging-with-kubernetes-monitoring-in-grafana-cloud/)、[资源利用率](https://grafana.com/blog/2023/03/03/how-to-optimize-resource-utilization-with-kubernetes-monitoring-for-grafana-cloud/)，以及整体基础设施健康状况，并且自带预置的 Grafana 仪表盘，把你需要的重要遥测数据都画出来。
 
 听起来都很美好……**但**，如果你已经有了针对自己集群和业务方式定制的 Grafana 仪表盘和告警呢？
 
-这组三份指南会告诉你怎么把**新的**和**已有的** Grafana 仪表盘与告警统一到 [Grafana Cloud](/products/cloud/) 中的 [Kubernetes Monitoring](/solutions/kubernetes/) 解决方案里。这样你就有了一个专门的地方来监控整个 Kubernetes 集群，不用再来回切标签页、也不会再搞混——基础设施监控收敛到一个视图里。
+这组三份指南会告诉你怎么把**新的**和**已有的** Grafana 仪表盘与告警统一到 [Grafana Cloud](https://grafana.com/products/cloud/) 中的 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/) 解决方案里。这样你就有了一个专门的地方来监控整个 Kubernetes 集群，不用再来回切标签页、也不会再搞混——基础设施监控收敛到一个视图里。
 
 最终，无论你是刚上手 Kubernetes，还是想把多年的积累整合进我们的方案，你都能享受到我们持续为 Kubernetes Monitoring 推出的新能力，同时保留引入自有内容的灵活性。
 
-*注意：执行本文中的步骤需要 Admin 权限。更多信息请阅读我们[关于 Grafana 中基于角色的访问控制（RBAC）的博客](/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/)。*
+*注意：执行本文中的步骤需要 Admin 权限。更多信息请阅读我们[关于 Grafana 中基于角色的访问控制（RBAC）的博客](https://grafana.com/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/)。*
 
 ## 把已有的 Kubernetes 告警迁移到 Grafana Cloud
 
@@ -96,8 +96,7 @@ Group：`kubernetes-resources` / `kubernetes-apps` / `kubernetes-system`
 
 ……搞定！现在你有了一个专门的地方，用来监控整个 Kubernetes 集群，可以服务整个组织。
 
-{{< figure src="/images/posts/grafana/1140-how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/01-alert-migration.svg"
-    caption="两条迁移路径：告警改 namespace 与规范组，仪表盘加 kubernetes–integration 标签；规则与面板本身不动，只改变它们的“归属”。" >}}
+![两条迁移路径：告警改 namespace 与规范组，仪表盘加 kubernetes–integration 标签；规则与面板本身不动，只改变它们的“归属”。](/images/posts/grafana/1140-how-to-migrate-existing-grafana-dashboards-and-alerts-into-kubernetes-monitoring-in-grafana-cloud/01-alert-migration.svg)
 
 > 💡 **译注**：为什么告警是改 namespace、而仪表盘是加 tag？因为两者在 Grafana 里的「归属」机制不同：告警规则天然带 namespace/group 这一层组织维度，Kubernetes Monitoring 直接按命名空间过滤；而 dashboard 没有命名空间概念，只能靠文件夹与 tag 检索。理解这一点，就不会在迁移后疑惑「我的规则去哪了」。
 
@@ -107,9 +106,9 @@ Group：`kubernetes-resources` / `kubernetes-apps` / `kubernetes-system`
 
 通过在 Grafana Cloud 里统一已有仪表盘，你最终构建的是一个贴合自身需求的 Kubernetes 生态，并且因为 Kubernetes Monitoring 方案提供的开箱即用能力而更强大。
 
-想进一步了解 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的解决方案页面](/solutions/kubernetes/)，或按需观看网络研讨会 [Kubernetes Monitoring out-of-the-box with Grafana Cloud](/go/webinar/kubernetes-monitoring-with-grafana-cloud/)。
+想进一步了解 Grafana Cloud 中的 Kubernetes Monitoring，请访问[我们的解决方案页面](https://grafana.com/solutions/kubernetes/)，或按需观看网络研讨会 [Kubernetes Monitoring out-of-the-box with Grafana Cloud](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/)。
 
-*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user)，包含不限量的 metrics、logs、traces 和用户数，长期保留，以及一个 Enterprise 插件。*
+*如果你还没用上 Grafana Cloud——上手可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user)，包含不限量的 metrics、logs、traces 和用户数，长期保留，以及一个 Enterprise 插件。*
 
 ---
 

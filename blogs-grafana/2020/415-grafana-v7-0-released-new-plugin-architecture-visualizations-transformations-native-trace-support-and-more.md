@@ -21,13 +21,13 @@
 
 ---
 
-我们非常高兴地宣布 Grafana 7.0 正式发布（general availability）。Grafana 的创造者 Torkel Ödegaard 在 GrafanaCONline 期间主持了 [7.0 的完整演示](/go/grafanaconline/grafana-7.0-release/?pg=blog&plcmt=body-txt)，你可以点播观看。
+我们非常高兴地宣布 Grafana 7.0 正式发布（general availability）。Grafana 的创造者 Torkel Ödegaard 在 GrafanaCONline 期间主持了 [7.0 的完整演示](https://grafana.com/go/grafanaconline/grafana-7.0-release/?pg=blog&plcmt=body-txt)，你可以点播观看。
 
 Grafana v7.0 的目标是扩展 Grafana 平台：让老用户用起来更简单、更一致，让不熟悉 Grafana 的人觉得直观、易上手。这个版本包含了大量增强，用来简化自定义插件的开发，并大幅提升可视化的能力、速度和灵活性。
 
-[获取 7.0](/get/?utm_source=blog&utm_campaign=v70)
+[获取 7.0](https://grafana.com/get/?utm_source=blog&utm_campaign=v70)
 
-想开始用 Grafana 7.0？[观看这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt) 了解界面与配置的演示。你也可以用 [Grafana Cloud](/products/cloud/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text) 在几分钟内上手。我们推出了新的免费与付费 Grafana Cloud 方案，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+想开始用 Grafana 7.0？[观看这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt) 了解界面与配置的演示。你也可以用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text) 在几分钟内上手。我们推出了新的免费与付费 Grafana Cloud 方案，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ## 主要亮点
 
@@ -70,7 +70,7 @@ Grafana 7.0 引入了新的统一数据模型，可以用 unit、min、max、thr
 
 下图是这条关联链路：
 
-{{< figure src="/images/posts/grafana/415-grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/01-trace-correlation.svg" caption="7.0 的 Trace 关联路径：日志行里出现 traceID，Loki 识别后由 Grafana 直接向 Jaeger/Zipkin 数据源拉取该 trace 的时间线，在 Explore 里与日志上下文并排呈现。" >}}
+![7.0 的 Trace 关联路径：日志行里出现 traceID，Loki 识别后由 Grafana 直接向 Jaeger/Zipkin 数据源拉取该 trace 的时间线，在 Explore 里与日志上下文并排呈现。](/images/posts/grafana/415-grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/01-trace-correlation.svg)
 
 ### 插件平台
 
@@ -83,8 +83,8 @@ Grafana 7.0 引入了新的统一数据模型，可以用 unit、min、max、thr
 
 这个 Plugin Platform 的设计面向所有人——从用了多年 Grafana 的资深用户，到刚刚上手 Grafana 的新人。为了帮助大家入门，我们上线了全新的教程平台。我们会持续往里补充更多教程，现在可以先试试这几篇：
 
-- [构建 panel 插件](/tutorials/build-a-panel-plugin/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)
-- [构建数据源插件](/tutorials/build-a-data-source-plugin/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)
+- [构建 panel 插件](https://grafana.com/tutorials/build-a-panel-plugin/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)
+- [构建数据源插件](https://grafana.com/tutorials/build-a-data-source-plugin/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)
 
 ### Transformations
 
@@ -96,7 +96,7 @@ Transformations 对有大型 dashboard 的现有用户，或需要对非时序�
 
 下图是数据从多个 query 汇入一个 panel 的路径：
 
-{{< figure src="/images/posts/grafana/415-grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/02-transformations.svg" caption="Transformations 的位置：多个 query（时序、JSON/查找表）先各自返回数据，再经过一串变换（join / pivot / filter / rename / calculate）合并成统一结构，最后才交给 panel 与统一数据模型渲染。" >}}
+![Transformations 的位置：多个 query（时序、JSON/查找表）先各自返回数据，再经过一串变换（join / pivot / filter / rename / calculate）合并成统一结构，最后才交给 panel 与统一数据模型渲染。](/images/posts/grafana/415-grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/02-transformations.svg)
 
 ### Inspect 与导出
 
@@ -137,11 +137,11 @@ Transformations 对有大型 dashboard 的现有用户，或需要对非时序�
 
 ## 升级 Grafana
 
-[今天就在云端下载或试用 Grafana 7.0](/get/?utm_source=blog&utm_campaign=v70&pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)。
+[今天就在云端下载或试用 Grafana 7.0](https://grafana.com/get/?utm_source=blog&utm_campaign=v70&pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)。
 
-升级 Grafana 安装的更多信息请参考 [Upgrading](/docs/grafana/latest/installation/upgrading/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)。
+升级 Grafana 安装的更多信息请参考 [Upgrading](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafana-v7-0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more&plcmt=in-text)。
 
-想开始用 Grafana 7.0？[观看这场 webinar](/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt) 了解界面与配置的演示。
+想开始用 Grafana 7.0？[观看这场 webinar](https://grafana.com/go/getting-started-with-grafana/?pg=blog&plcmt=body-txt) 了解界面与配置的演示。
 
 ## 感谢社区
 

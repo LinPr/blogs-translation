@@ -42,7 +42,7 @@ Grafana 的 Stackdriver 插件支持单位自动探测。Grafana 会尝试把 St
 
 该数据源仍处于 `beta` 阶段，意思是它正在积极开发中，还缺一个重要特性——模板化查询（templating queries）。请试用，但要注意它可能还会变化、也可能有 bug。我们非常希望听到你的反馈。
 
-关于如何上手与使用，请阅读 [在 Grafana 中使用 Google Stackdriver](/docs/features/datasources/stackdriver/)。
+关于如何上手与使用，请阅读 [在 Grafana 中使用 Google Stackdriver](https://grafana.com/docs/features/datasources/stackdriver/)。
 
 > 💡 **译注**：用 service account key 文件而不是 OAuth 用户授权，是「服务端代理访问」这种数据源模式的必然选择。Grafana 后端代替浏览器去调云厂商 API，因此需要一份长期有效、不依赖任何真人登录的凭据；service account key 正好满足，代价是这把 key 一旦泄露就是永久凭据，必须靠轮换和最小 scope 来兜底。这也解释了为什么同期的云数据源（Stackdriver、CloudWatch）都走同一条路——前端 OAuth token 会在几小时后过期，无法支撑一条长期运行的告警规则。
 
@@ -54,25 +54,25 @@ Grafana 的 Stackdriver 插件支持单位自动探测。Grafana 会尝试把 St
 2. 第二种视图模式下，顶栏完全隐藏，只显示 dashboard 本身。
 3. 按 escape 键回到默认视图模式。
 
-切换视图模式时，URL 会更新以反映所选模式。这样就能以指定视图模式打开某个 dashboard。此外，这也让 [playlist](/docs/reference/playlist) 能以指定视图模式启动。
+切换视图模式时，URL 会更新以反映所选模式。这样就能以指定视图模式打开某个 dashboard。此外，这也让 [playlist](https://grafana.com/docs/reference/playlist) 能以指定视图模式启动。
 
 ## 通知提醒
 
-你在用 Grafana 告警，并且有些通知比其他的更重要？那么可以设置提醒，让系统持续告警直到问题被修复。提醒是在通知渠道上设置的，会影响使用该渠道的所有告警。关于提醒为什么对你有用的更多例子，见[多序列](/docs/alerting/rules/#multiple-series)。
+你在用 Grafana 告警，并且有些通知比其他的更重要？那么可以设置提醒，让系统持续告警直到问题被修复。提醒是在通知渠道上设置的，会影响使用该渠道的所有告警。关于提醒为什么对你有用的更多例子，见[多序列](https://grafana.com/docs/alerting/rules/#multiple-series)。
 
 在这里了解如何启用与配置提醒。
 
 ## Postgres 查询构建器
 
-Grafana 5.3 为 Postgres 带来了新的图形化查询构建器。这让 Postgres 的集成方式更贴近其他数据源，也让高级用户与初学者都能更容易地处理 Postgres 中的时间序列。更多内容见[文档](/docs/features/datasources/postgres/#query-editor)。
+Grafana 5.3 为 Postgres 带来了新的图形化查询构建器。这让 Postgres 的集成方式更贴近其他数据源，也让高级用户与初学者都能更容易地处理 Postgres 中的时间序列。更多内容见[文档](https://grafana.com/docs/features/datasources/postgres/#query-editor)。
 
 ## 改进的 GitLab OAuth 支持
 
-Grafana 5.3 为 GitLab 带来了新的 OAuth 集成，可以配置为只允许特定 GitLab 组的成员通过认证。这样就能在共享环境中使用 GitLab OAuth 搭配 Grafana，而不必给所有人开放 Grafana 访问权限。了解如何启用与配置见[文档](/docs/auth/gitlab/)。
+Grafana 5.3 为 GitLab 带来了新的 OAuth 集成，可以配置为只允许特定 GitLab 组的成员通过认证。这样就能在共享环境中使用 GitLab OAuth 搭配 Grafana，而不必给所有人开放 Grafana 访问权限。了解如何启用与配置见[文档](https://grafana.com/docs/auth/gitlab/)。
 
 ## 注解
 
-Grafana 5.3 改进了对[原生注解](/docs/reference/annotations/#native-annotations)的支持，使得按 tag 过滤时可以使用模板变量。更多内容见[文档](/docs/reference/annotations/#query-by-tag)。
+Grafana 5.3 改进了对[原生注解](https://grafana.com/docs/reference/annotations/#native-annotations)的支持，使得按 tag 过滤时可以使用模板变量。更多内容见[文档](https://grafana.com/docs/reference/annotations/#query-by-tag)。
 
 ## 变量
 

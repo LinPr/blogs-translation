@@ -34,7 +34,7 @@ Linux 提供了多种命名空间来隔离进程。例如，一个典型的 Kube
 
 ## 什么是 user namespace？
 
-注意：Linux 的 user namespace 与 [Kubernetes namespace](/docs/concepts/overview/working-with-objects/namespaces/) 是不同的概念。前者是 Linux 内核特性，后者是 Kubernetes 特性。
+注意：Linux 的 user namespace 与 [Kubernetes namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) 是不同的概念。前者是 Linux 内核特性，后者是 Kubernetes 特性。
 
 user namespace 是一项 Linux 特性，它把容器的 UID 与 GID 与宿主机上的隔离开。容器内的标识符可以映射到宿主机上的标识符，映射方式保证不同容器所使用的宿主机 UID/GID 永不重叠。更进一步，这些标识符可以映射到宿主机上非特权的、互不重叠的 UID 与 GID。这带来两个关键好处：
 
@@ -47,8 +47,7 @@ user namespace 是一项 Linux 特性，它把容器的 UID 与 GID 与宿主机
 
 下图对比两种情形下「容器内 root」在宿主机上实际拥有的权限：
 
-{{< figure src="/images/posts/kubernetes/576-userns-beta/01-userns-mapping.svg"
-    caption="不开 user namespace 时容器内 root 直接对应宿主机 root，逃逸即拿到节点权限，且 capability 在宿主机上依然有效；开启后容器 UID/GID 被映射到宿主机非特权且互不重叠的范围，逃逸只能拿到普通用户的权限。" >}}
+![不开 user namespace 时容器内 root 直接对应宿主机 root，逃逸即拿到节点权限，且 capability 在宿主机上依然有效；开启后容器 UID/GID 被映射到宿主机非特权且互不重叠的范围，逃逸只能拿到普通用户的权限。](/images/posts/kubernetes/576-userns-beta/01-userns-mapping.svg)
 
 ## 1.30 中的变化
 
@@ -58,7 +57,7 @@ user namespace 是一项 Linux 特性，它把容器的 UID 与 GID 与宿主机
 - 增加了让 Kubernetes 强制校验运行时是否支持 user namespace 所需全部特性的方式。如果运行时不支持，Kubernetes 在尝试创建带 user namespace 的 Pod 时会给出明确错误。在 1.30 之前，如果容器运行时不支持 user namespace，Pod 仍会在没有 user namespace 的情况下被创建出来。
 - 补充了更多测试，包括 [cri-tools](https://github.com/kubernetes-sigs/cri-tools/pull/1354) 仓库中的测试。
 
-关于如何为映射配置自定义范围，可以查看 user namespace 的[文档](/docs/concepts/workloads/pods/user-namespaces/#set-up-a-node-to-support-user-namespaces)。
+关于如何为映射配置自定义范围，可以查看 user namespace 的[文档](https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/#set-up-a-node-to-support-user-namespaces)。
 
 > 💡 **译注**：「静默降级」在这里是最危险的行为。1.30 之前，即使运行时不支持，Pod 照样会被创建——只是没带上 user namespace，而调用方从 Pod 状态里看不出区别，等于安全边界悄悄消失了。改成明确报错，意义在于让「我以为有隔离」和「实际有隔离」不再可能分叉。
 

@@ -143,7 +143,7 @@ ClickHouse 从根上解决三个问题：存储成本、高基数性能、查询
 
 经济性来自架构，而不是营销话术。
 
-**列存与压缩 = 更长的记忆。** 机器生成的日志和指标按列存储时压缩率极高。真实部署中，相同的原始遥测体量，相比倒排索引引擎常见能省下 [10 到 15 倍存储](https://clickhouse.com/use-cases/observability)。这个差额直接转化为更长的保留窗口、更多可供 copilot 使用的历史。关于原始事件存储与预聚合指标在可观测性中的对比，参见[指标的时代结束了吗？](/blog/is-it-over-for-metrics-in-observability)。
+**列存与压缩 = 更长的记忆。** 机器生成的日志和指标按列存储时压缩率极高。真实部署中，相同的原始遥测体量，相比倒排索引引擎常见能省下 [10 到 15 倍存储](https://clickhouse.com/use-cases/observability)。这个差额直接转化为更长的保留窗口、更多可供 copilot 使用的历史。关于原始事件存储与预聚合指标在可观测性中的对比，参见[指标的时代结束了吗？](https://clickhouse.com/blog/is-it-over-for-metrics-in-observability)。
 
 **面向分析查询的向量化执行 = copilot 的反馈回路保持交互性。** 事故查询依赖聚合、过滤和时间范围。ClickHouse 在[压缩数据上以紧凑的向量化循环](https://clickhouse.com/docs/academic_overview)执行这些操作。在现代硬件上，它能在几毫秒内扫描并聚合十亿行，即使模型连打几十条查询，AI 反馈回路依然保持交互式。
 
@@ -216,13 +216,13 @@ PARTITION BY toDate(Timestamp)
 ORDER BY (ServiceName, Timestamp);
 ```
 
-4. **ClickHouse MCP server。** [MCP server](/blog/the-agentic-data-stack)把 ClickHouse 暴露给 LLM。模型拿不到原始凭据，它拿到的是一份目录、一个受限的 SQL 面和通过代理通道发起查询的能力。
+4. **ClickHouse MCP server。** [MCP server](https://clickhouse.com/blog/the-agentic-data-stack)把 ClickHouse 暴露给 LLM。模型拿不到原始凭据，它拿到的是一份目录、一个受限的 SQL 面和通过代理通道发起查询的能力。
 
    在 ClickHouse 的实验中，模型每次事故调查发起 6 到 27 条 SQL 查询。这种模式之所以可行，只因为 ClickHouse 能在不超时的前提下扛住这个量级的、跨十亿行的交互式查询。
 
-5. **AI copilot 层。** copilot 把自然语言问题翻译成结构化工作流。最简单的情况下，它就是 LLM 加 SQL。更先进的方案会加上检索增强生成和 agent 路由，但核心不变：模型迭代查询 ClickHouse，审视结果，修正假设。同一个 ClickHouse 集群还能支撑 [LLM 可观测性](/resources/engineering/llm-observability)——监控 AI agent 自身的延迟、token 用量和幻觉率。
+5. **AI copilot 层。** copilot 把自然语言问题翻译成结构化工作流。最简单的情况下，它就是 LLM 加 SQL。更先进的方案会加上检索增强生成和 agent 路由，但核心不变：模型迭代查询 ClickHouse，审视结果，修正假设。同一个 ClickHouse 集群还能支撑 [LLM 可观测性](https://clickhouse.com/resources/engineering/llm-observability)——监控 AI agent 自身的延迟、token 用量和幻觉率。
 
-{{< figure src="/images/posts/clickhouse/blog-0069-ai-sre-observability-architecture/01-flow.svg" caption="AI SRE copilot 的参考架构：OpenTelemetry Collector 汇入 ClickHouse，MCP server 把受限的 SQL 面暴露给模型，copilot 迭代查询后把证据和建议交给值班工程师，动作始终由人执行。" >}}
+![AI SRE copilot 的参考架构：OpenTelemetry Collector 汇入 ClickHouse，MCP server 把受限的 SQL 面暴露给模型，copilot 迭代查询后把证据和建议交给值班工程师，动作始终由人执行。](/images/posts/clickhouse/blog-0069-ai-sre-observability-architecture/01-flow.svg)
 
 例如，值班工程师可能问：
 

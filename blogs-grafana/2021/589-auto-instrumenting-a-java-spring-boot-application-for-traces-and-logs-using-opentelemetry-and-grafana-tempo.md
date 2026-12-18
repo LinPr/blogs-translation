@@ -22,7 +22,7 @@
 
 自动埋点（auto-instrumentation）是我此前没太多经验的领域。在 Grafana Labs，我们主要用 Go 开发，享受不到这种便利。不过社区对 Java 自动埋点的兴趣极大，于是我着手弄清楚，用这套崭新的 [OpenTelemetry 自动埋点](https://github.com/open-telemetry/opentelemetry-java-instrumentation)库能做到什么程度。
 
-我们来深入这项技术，看看如何把 traces 卸到 [Tempo](/oss/tempo/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，把 logs 送到 [Loki](/oss/loki/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，凑成一个足够有说服力的自动埋点故事。
+我们来深入这项技术，看看如何把 traces 卸到 [Tempo](https://grafana.com/oss/tempo/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，把 logs 送到 [Loki](https://grafana.com/oss/loki/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，凑成一个足够有说服力的自动埋点故事。
 
 ## 起步
 
@@ -57,7 +57,7 @@
 
 ## 那日志呢？
 
-Tempo 自身当时只是一个 [key value 存储](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，依赖外部系统来索引和发现 trace。正因如此，我们需要应用里有某种日志，带上 trace id 和其他字段，才能方便地找到对应的 trace。另外，这些日志要被送到 Loki。
+Tempo 自身当时只是一个 [key value 存储](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text)，依赖外部系统来索引和发现 trace。正因如此，我们需要应用里有某种日志，带上 trace id 和其他字段，才能方便地找到对应的 trace。另外，这些日志要被送到 Loki。
 
 准备好见识 Java 魔法。
 
@@ -85,9 +85,9 @@ JAVA_OPTS= ...
 
 再仔细看这条 trace，能看到不少有价值的信息，比如请求的路径和实际执行的查询。（原文此处为 trace 详情截图，抓取时丢失。）干得漂亮，OTel Java 的各位！
 
-{{< figure src="/images/posts/grafana/589-auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/01-auto-instrumentation.svg" caption="零代码改动的自动埋点链路：javaagent 通过 `-javaagent` 挂进 JVM，span 用 OTLP/gRPC 推给 Tempo，Grafana 再把 trace 与 Loki 里的日志对上。" >}}
+![零代码改动的自动埋点链路：javaagent 通过 `-javaagent` 挂进 JVM，span 用 OTLP/gRPC 推给 Tempo，Grafana 再把 trace 与 Loki 里的日志对上。](/images/posts/grafana/589-auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/01-auto-instrumentation.svg)
 
-{{< figure src="/images/posts/grafana/589-auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/02-traces-logs.svg" caption="traces 与 logs 分头落库、在 Grafana 汇合：Tempo 不自建索引，靠日志行里的 traceId 完成 trace 的发现与跳转。" >}}
+![traces 与 logs 分头落库、在 Grafana 汇合：Tempo 不自建索引，靠日志行里的 traceId 完成 trace 的发现与跳转。](/images/posts/grafana/589-auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/02-traces-logs.svg)
 
 ## 后续工作
 
@@ -95,7 +95,7 @@ JAVA_OPTS= ...
 
 `{container_name="tomcat_service"} |= "/api/users"`
 
-如果我们自己写[自定义的请求日志器](https://www.baeldung.com/spring-http-logging)，就可以用 logfmt 记下一堆字段，让 Loki 非常开心。借助 [LogQL](/docs/loki/latest/logql/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text) 的新扩展，我们本可以写出这样的查询：
+如果我们自己写[自定义的请求日志器](https://www.baeldung.com/spring-http-logging)，就可以用 logfmt 记下一堆字段，让 Loki 非常开心。借助 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text) 的新扩展，我们本可以写出这样的查询：
 
 `{container_name="tomcat_service"} | logfmt | path = "/api/users" | duration > 1s`
 
@@ -103,7 +103,7 @@ JAVA_OPTS= ...
 
 ## 更多关于 Tempo
 
-想进一步了解 Tempo，可以看我的网络研讨会 [Getting started with tracing and Grafana Tempo](/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=blog&plcmt=in-text)，现在可以按需回看。你也可以在 [Grafana Cloud](/products/cloud/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text) 上免费获得 Tempo 的 open-beta 访问权限。我们有新的免费版和付费版 Grafana Cloud 套餐来适配各种用例——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+想进一步了解 Tempo，可以看我的网络研讨会 [Getting started with tracing and Grafana Tempo](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo/?pg=blog&plcmt=in-text)，现在可以按需回看。你也可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo&plcmt=in-text) 上免费获得 Tempo 的 open-beta 访问权限。我们有新的免费版和付费版 Grafana Cloud 套餐来适配各种用例——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

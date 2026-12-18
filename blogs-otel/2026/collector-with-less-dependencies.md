@@ -20,13 +20,13 @@
 
 ---
 
-我偏好自建发行版的原因之一，是控制需要分发的二进制大小，并确保引入的依赖尽可能少。依赖越少意味着二进制越小、攻击面越小，在漏洞公开时需要跟踪的第三方模块也更少。[OpenTelemetry Collector Builder（ocb）](/docs/collector/extend/ocb/)让这件事成为可能：你写一个 YAML manifest 文件来挑选关心的组件，ocb 把它们编译成最终的二进制。
+我偏好自建发行版的原因之一，是控制需要分发的二进制大小，并确保引入的依赖尽可能少。依赖越少意味着二进制越小、攻击面越小，在漏洞公开时需要跟踪的第三方模块也更少。[OpenTelemetry Collector Builder（ocb）](https://opentelemetry.io/docs/collector/extend/ocb/)让这件事成为可能：你写一个 YAML manifest 文件来挑选关心的组件，ocb 把它们编译成最终的二进制。
 
 > 💡 **译注**：resource detector（资源探测器）在进程启动时自动探测运行环境，把 `cloud.provider`、`k8s.pod.name`、`host.name` 之类的属性注入到 `Resource` 中，此后该进程产出的所有 span / metric / log 都会带上这些属性。Collector 内置了数十个探测器，覆盖 AWS、GCP、Azure、阿里云、Kubernetes、Docker 等各种环境；问题在于它们各自引入自己的云厂商 SDK，即使你只在一种环境里运行，也会把全部 SDK 编进二进制。
 
 ## Resource detector
 
-限制组件数量固然好，但正如[最近有用户反馈](https://github.com/open-telemetry/opentelemetry-collector/issues/16075)的那样，resource detector 会用你根本用不到的依赖把二进制撑大。Resource detector 用于向进程产出的遥测数据中[自动注入 resource 属性](/docs/specs/otel/resource/sdk/#resource-detector)。它们在云环境中非常有用，因为你希望尽可能多地掌握应用与服务部署情况的信息。
+限制组件数量固然好，但正如[最近有用户反馈](https://github.com/open-telemetry/opentelemetry-collector/issues/16075)的那样，resource detector 会用你根本用不到的依赖把二进制撑大。Resource detector 用于向进程产出的遥测数据中[自动注入 resource 属性](https://opentelemetry.io/docs/specs/otel/resource/sdk/#resource-detector)。它们在云环境中非常有用，因为你希望尽可能多地掌握应用与服务部署情况的信息。
 
 问题在于，面向不同环境（各种云厂商、容器运行时等）的探测器各自带着自己的依赖。选择一个支持资源探测的组件（例如 resource detection processor），就会把它所有的探测器都编译进来，哪怕你只在一种环境中运行。
 

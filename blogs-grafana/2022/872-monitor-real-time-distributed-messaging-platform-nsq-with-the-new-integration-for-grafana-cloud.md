@@ -20,7 +20,7 @@ NSQ 这类消息队列最难排查的问题不是「挂了」，而是「topic �
 
 ---
 
-今天我很高兴介绍面向 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 的 NSQ 集成——Grafana Cloud 是把你的所有指标、日志和 trace 与 Grafana 汇聚在一起、实现全栈可观测性的平台。
+今天我很高兴介绍面向 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 的 NSQ 集成——Grafana Cloud 是把你的所有指标、日志和 trace 与 Grafana 汇聚在一起、实现全栈可观测性的平台。
 
 [NSQ](https://nsq.io/) 是一个为大规模运行而设计的实时分布式消息平台，每天能处理数十亿条消息。相对于 Kafka、RabbitMQ、ActiveMQ 这类消息队列，它是一个简单且轻量的替代选择。
 
@@ -28,13 +28,13 @@ NSQ 这类消息队列最难排查的问题不是「挂了」，而是「topic �
 
 ## 上手
 
-NSQ 可以把指标[发到](https://nsq.io/components/nsqd.html#statsd--graphite-integration) StatsD daemon，但并不原生支持 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标格式。[Grafana Cloud Metrics](/products/cloud/features/?pg=monitor-real-time-distributed-messaging-platform-nsq-with-the-new-integration-for-grafana-cloud&plcmt=in-text#cloud-metrics?pg=blog&plcmt=body-txt) 同时支持 Graphite 与 Prometheus 两种时序数据库，所以把指标推进 Grafana Cloud 有三条路：
+NSQ 可以把指标[发到](https://nsq.io/components/nsqd.html#statsd--graphite-integration) StatsD daemon，但并不原生支持 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标格式。[Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=monitor-real-time-distributed-messaging-platform-nsq-with-the-new-integration-for-grafana-cloud&plcmt=in-text#cloud-metrics?pg=blog&plcmt=body-txt) 同时支持 Graphite 与 Prometheus 两种时序数据库，所以把指标推进 Grafana Cloud 有三条路：
 
-1. 在 nsqd daemon 旁边跑 statsd，把指标中继到 [Graphite](/docs/grafana-cloud/metrics-graphite/?pg=blog&plcmt=body-txt)
+1. 在 nsqd daemon 旁边跑 statsd，把指标中继到 [Graphite](https://grafana.com/docs/grafana-cloud/metrics-graphite/?pg=blog&plcmt=body-txt)
 2. 用社区的 Prometheus [nsq exporter](https://github.com/lovoo/nsq_exporter)
-3. 用 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把 statsd 指标转换成 Prometheus 格式，存进 [Grafana Cloud Prometheus](/docs/grafana-cloud/metrics-prometheus/?pg=blog&plcmt=body-txt)
+3. 用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把 statsd 指标转换成 Prometheus 格式，存进 [Grafana Cloud Prometheus](https://grafana.com/docs/grafana-cloud/metrics-prometheus/?pg=blog&plcmt=body-txt)
 
-这个集成选了最后一条路，因为用 Prometheus 的话，我们可以用告警来补充指标，跟踪 NSQ topic 队列的堆积。它同时让部署更稳健——你很可能已经在用一个统一的 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把各类可观测性数据（指标、日志、trace）送进 Grafana Cloud。
+这个集成选了最后一条路，因为用 Prometheus 的话，我们可以用告警来补充指标，跟踪 NSQ topic 队列的堆积。它同时让部署更稳健——你很可能已经在用一个统一的 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 把各类可观测性数据（指标、日志、trace）送进 Grafana Cloud。
 
 为了让集成生效，用 `-statsd-address` 把 `nsqd` 指向 Grafana Agent，像这样：
 
@@ -149,8 +149,7 @@ integrations:
 
 这条链路可以这样理解：nsqd 只会把「点分命名」的 StatsD 指标推出去，Grafana Agent 里的 statsd_exporter 按上面的映射把它们重命名、并把路径里的 topic/channel 提成 label，之后写入 Grafana Cloud Prometheus，由 dashboard 与告警消费。
 
-{{< figure src="/images/posts/grafana/872-monitor-real-time-distributed-messaging-platform-nsq-with-the-new-integration-for-grafana-cloud/01-statsd-bridge.svg"
-    caption="指标链路：nsqd 只输出 StatsD，statsd_exporter 在转换为 Prometheus 格式的同时把 instance/topic/channel 提升为 label，最终落到 Grafana Cloud Prometheus。" >}}
+![指标链路：nsqd 只输出 StatsD，statsd_exporter 在转换为 Prometheus 格式的同时把 instance/topic/channel 提升为 label，最终落到 Grafana Cloud Prometheus。](/images/posts/grafana/872-monitor-real-time-distributed-messaging-platform-nsq-with-the-new-integration-for-grafana-cloud/01-statsd-bridge.svg)
 
 > 💡 **译注**：为什么非要多这一层转换？因为 StatsD 的名字是纯字符串、没有 label 概念，而 Prometheus 的判断全压在 label 上——只有把 topic、channel 变成 label，你才能写出 `nsq_topic_channel_message_count{topic="orders"}` 这样的查询，才能按 topic 分组画曲线、才能让告警规则精确到某一个堆积的 channel。`mapping_config` 本质上就是把 StatsD 的命名层级「重新解释」成 Prometheus 的维度。另外 `ttl: 1m30s` 决定了一条没再出现的映射关系保留多久，写短了会让指标名忽有忽无。
 
@@ -166,19 +165,19 @@ integrations:
 
 ![按 nsqd 实例分组的 dashboard，带内存统计](https://a-us.storyblok.com/f/1022730/c496c78ad5/nsqblog2.png)
 
-做临时分析时，想从一个视图跳到另一个视图？或者你发现某个 topic 堵了，现在想看它在影响哪个 nsqd 实例？用 [Dashboard links](/docs/grafana/latest/linking/dashboard-links/?pg=blog&plcmt=body-txt) 和 [Data links](/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt) 就能在这两者之间切换，而且不会丢掉你已经选中的 topic。
+做临时分析时，想从一个视图跳到另一个视图？或者你发现某个 topic 堵了，现在想看它在影响哪个 nsqd 实例？用 [Dashboard links](https://grafana.com/docs/grafana/latest/linking/dashboard-links/?pg=blog&plcmt=body-txt) 和 [Data links](https://grafana.com/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt) 就能在这两者之间切换，而且不会丢掉你已经选中的 topic。
 
 ![用 dashboard link 在逻辑视图与基础设施视图之间带参跳转](https://a-us.storyblok.com/f/1022730/4719103021/nsqblog3.png)
 
-除了 dashboard，告警规则也是这个集成的一部分，可以就关键问题通知你。装好集成之后，直接到你 Grafana 栈的 [Alerts](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 区块即可。
+除了 dashboard，告警规则也是这个集成的一部分，可以就关键问题通知你。装好集成之后，直接到你 Grafana 栈的 [Alerts](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 区块即可。
 
 ## 试一试！
 
-NSQ 集成现在已经对 Grafana Cloud 用户开放。如果你还没在用 Grafana Cloud，我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！这是开始观测指标、日志、trace 和 dashboard 最省事的方式。
+NSQ 集成现在已经对 Grafana Cloud 用户开放。如果你还没在用 Grafana Cloud，我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！这是开始观测指标、日志、trace 和 dashboard 最省事的方式。
 
-关于在 Grafana Cloud 与 NSQ 上做监控和告警的更多信息，可以看我们的[文档](/docs/grafana-cloud/integrations/integrations/integration-nsq/?pg=blog&plcmt=body-txt)，或者加入 [Grafana Labs 社区 Slack](https://grafana.slack.com/?redir=%2Farchives%2FC02258LJ6HY) 的 #integrations 频道。
+关于在 Grafana Cloud 与 NSQ 上做监控和告警的更多信息，可以看我们的[文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-nsq/?pg=blog&plcmt=body-txt)，或者加入 [Grafana Labs 社区 Slack](https://grafana.slack.com/?redir=%2Farchives%2FC02258LJ6HY) 的 #integrations 频道。
 
-敬请期待后续关于如何最好地使用 [Grafana Cloud 集成](/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)的内容。也欢迎告诉我们你想看到什么！
+敬请期待后续关于如何最好地使用 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)的内容。也欢迎告诉我们你想看到什么！
 
 ## 总结
 

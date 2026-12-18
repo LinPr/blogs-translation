@@ -105,7 +105,7 @@
 
 抓取 system 表需要小心处理，以确保不会因缓冲区刷写而漏数据。幸运的是，几乎所有 system 表数据本质上都是时间序列。SysEx 利用这一点：在一个滑动时间窗内查询，并且刻意落后于真实时间一个小的缓冲——通常是五分钟。这个延迟让内部缓冲区有机会刷写，确保 scraper 查询某个节点时，该时间窗内的所有相关行都已存在且完整。这个策略被证明可靠，并满足了我们在事件及时、完整送达 LogHouse 方面的内部 SLA。
 
-{{< figure src="/images/posts/clickhouse/blog-0819-scaling-observability-beyond-100pb-wide-events-replacing-otel/01-flow.svg" caption="SysEx 的抓取路径：scraper 按哈希环认领源实例，在落后 5 分钟的滑动窗口上 SELECT system 表，把 Native 字节流直接写进 LogHouse；schema 变了就新建版本表，查询时用 Merge 引擎跨版本统一。" >}}
+![SysEx 的抓取路径：scraper 按哈希环认领源实例，在落后 5 分钟的滑动窗口上 SELECT system 表，把 Native 字节流直接写进 LogHouse；schema 变了就新建版本表，查询时用 Merge 引擎跨版本统一。](/images/posts/clickhouse/blog-0819-scaling-observability-beyond-100pb-wide-events-replacing-otel/01-flow.svg)
 
 SysEx 是用 Go 写的，和我们在 ClickHouse Cloud 的大多数基础设施组件一样。这自然会给熟悉 Go ClickHouse 客户端的人带来一个问题：读写 ClickHouse 时，我们怎么避开客户端内建的 marshalling/unmarshalling？默认情况下，客户端会把数据转成 Go 原生类型，这会让逐字节拷贝失去意义。为解决这个问题，我们[向 Go 客户端提交了改进](https://github.com/ClickHouse/clickhouse-go/pull/1233)，让它能够**完全绕过内部 marshalling**，从而让 SysEx 以原生格式把数据从源集群直接流到 LogHouse——不解码、不重新编码、不分配中间数据结构。
 
@@ -145,7 +145,7 @@ SysEx 解锁的众多强大能力之一，是把客户用来监控单个 ClickHo
 
 其次，我们的支持看板现在可以嵌入客户所依赖的同一批深度诊断查询，但附带来自中心化遥测的富化上下文。排查客户问题时，支持工程师可以运行熟悉的 Advanced Dashboard 查询，同时与网络日志、Kubernetes 事件、数据平面和控制平面事件做关联——全都在同一个界面里。
 
-![在 Grafana 里关联网络日志与 ClickHouse 遥测](/uploads/grafana_zoom_67ef33f55d.gif)
+![在 Grafana 里关联网络日志与 ClickHouse 遥测](https://clickhouse.com/uploads/grafana_zoom_67ef33f55d.gif)
 
 ### 20 倍数据、少 90% CPU：重写背后的数字
 

@@ -70,8 +70,7 @@ Tekton 在业界被广泛采用，Puppet 与 Ford Motor Company 等公司都在�
 
 下图是这些组件对应的执行模型分层：
 
-{{< figure src="/images/posts/cncf/1449-tekton-becomes-a-cncf-incubating-project/01-layers.svg"
-    caption="Tekton 的执行模型：PipelineRun 实例化 Pipeline，Pipeline 编排 TaskRun，TaskRun 展开为若干 Step 容器，数据通过 Workspace 或 Trusted Artifacts 在 Step 之间传递。" >}}
+![Tekton 的执行模型：PipelineRun 实例化 Pipeline，Pipeline 编排 TaskRun，TaskRun 展开为若干 Step 容器，数据通过 Workspace 或 Trusted Artifacts 在 Step 之间传递。](/images/posts/cncf/1449-tekton-becomes-a-cncf-incubating-project/01-layers.svg)
 
 ### 社区亮点
 

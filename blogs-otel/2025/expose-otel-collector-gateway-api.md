@@ -39,7 +39,7 @@
 - **Serverless 函数 / PaaS：** 运行在 serverless 平台（如 AWS Lambda、Google Cloud Functions）或集群外平台即服务上的应用可能需要导出 OTLP 数据。
 - **外部监控 agent：** 第三方 agent 或本地运行的开发实例需要连接集群内的共享 Collector。
 - **客户端监控：** 来自浏览器和移动应用等外部客户端的遥测。虽然 mTLS 可能不用于
-  [从浏览器导出遥测](/docs/languages/js/getting-started/browser/)，
+  [从浏览器导出遥测](https://opentelemetry.io/docs/languages/js/getting-started/browser/)，
   但 Collector 最终仍必须对外可用。
 
 下图示意整体数据流：
@@ -110,7 +110,7 @@
 - 配置一个 `GRPCRoute`，把来自 `Gateway` 的 gRPC 流量路由到内部 OTel Collector 服务。
 - 配置一个外部客户端（另一个 OTel Collector），使用客户端证书并信任 Root CA，通过 OTLP/gRPC 导出数据。
 
-![场景图](scenario-flow.png)
+![场景图](<https://opentelemetry.io/blog/2025/expose-otel-collector-gateway-api/scenario-flow.png)
 
 ## 设置
 

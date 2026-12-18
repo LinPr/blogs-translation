@@ -238,8 +238,7 @@ spec:
 
 下图是两个 Application 在 App-of-Apps 里的层次与安装顺序：
 
-{{< figure src="/images/posts/cncf/1459-gitops-policy-as-code-securing-kubernetes-with-argo-cd-and-kyverno/01-app-of-apps.svg"
-    caption="App-of-Apps 结构与 sync-wave 顺序：根应用先创建 kyverno（wave 1），再创建 kyverno-policies（wave 2），保证策略生效时引擎已经就绪。" >}}
+![App-of-Apps 结构与 sync-wave 顺序：根应用先创建 kyverno（wave 1），再创建 kyverno-policies（wave 2），保证策略生效时引擎已经就绪。](/images/posts/cncf/1459-gitops-policy-as-code-securing-kubernetes-with-argo-cd-and-kyverno/01-app-of-apps.svg)
 
 ### 步骤 5：包装并配置 Kyverno policies Helm chart
 

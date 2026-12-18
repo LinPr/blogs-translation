@@ -38,7 +38,7 @@
 不使用 limits 是一笔权衡——如果有额外资源可用，它机会主义地改善了性能，但降低了性能的可预测性，而这可能在将来反噬。有几种做法可以重新提高可预测性。我们挑两种来分析：
 
 - **把工作负载的 limits 配置为比 requests 高出某个固定（且较小的）百分比**——我称之为*固定比例余量*（fixed-fraction headroom）。这允许使用一部分额外的共享资源，同时把每节点的超卖比例约束住，也可以用来指导工作负载的最坏情况估算。注意 limits 的百分比越大，不同工作负载之间可能出现的性能差异就越大。
-- **把工作负载配置为 `requests` = `limits`**。从某种角度看，这等价于给每个 pod 分配一台资源受限的小机器；性能相当可预测。这也把 pod 放进了 *Guaranteed* QoS 类别，使其只有在节点资源压力下 *BestEffort* 与 *Burstable* 的 pod 都被驱逐之后才会被驱逐（见 [Quality of Service for Pods](/docs/concepts/workloads/pods/pod-qos/)）。
+- **把工作负载配置为 `requests` = `limits`**。从某种角度看，这等价于给每个 pod 分配一台资源受限的小机器；性能相当可预测。这也把 pod 放进了 *Guaranteed* QoS 类别，使其只有在节点资源压力下 *BestEffort* 与 *Burstable* 的 pod 都被驱逐之后才会被驱逐（见 [Quality of Service for Pods](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/)）。
 
 其他情况也可以考虑，但这大概是最容易讨论的两种。
 
@@ -54,8 +54,7 @@
 
 下图把三种配置放到「节点物理容量」这条基线上一并比较：
 
-{{< figure src="/images/posts/kubernetes/552-the-case-for-kubernetes-resource-limits/01-cases.svg"
-    caption="第 1、2 条线是固定比例余量的两种取值：余量小于集群未分配比例时，末端那份容量谁也拿不到；余量足够大时它变成可争抢的 overcommit。第 3 条线 requests = limits 没有旋钮可调，未被分配的容量只能空着。" >}}
+![第 1、2 条线是固定比例余量的两种取值：余量小于集群未分配比例时，末端那份容量谁也拿不到；余量足够大时它变成可争抢的 overcommit。第 3 条线 requests = limits 没有旋钮可调，未被分配的容量只能空着。](/images/posts/kubernetes/552-the-case-for-kubernetes-resource-limits/01-cases.svg)
 
 在配置固定比例余量限制时，这部分未分配资源中的一定比例可供 pod 使用。如果集群中未分配资源的比例低于我们用于设置固定比例余量的常数（见图第 2 条线），那么所有 pod 加起来在理论上可以把节点资源用尽；否则就必然有一部分资源被浪费（见图第 1 条线）。为了消除这种不可避免的资源浪费，固定比例余量的百分比应配置为至少等于预期的未分配资源比例。
 

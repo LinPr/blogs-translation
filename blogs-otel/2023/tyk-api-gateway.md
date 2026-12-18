@@ -59,7 +59,7 @@ API 网关作为 API 的前端代理，在 API 流量的管理和安全方面扮
 
 > 💡 **译注**：OTLP（OpenTelemetry Protocol）默认通过 gRPC 发送至 `localhost:4317`，也可使用 HTTP 协议发送至 `localhost:4318`。OTel Collector 负责接收、处理并导出遥测数据到后端（如 Jaeger、Tempo）。
 
-在 OpenTelemetry 之前，Tyk Gateway 已经支持了 10 多种不同的 metrics、logs 和 traces 导出格式。维护这些支持需要大量工程资源。OpenTelemetry 简化了这一过程，提供了一种更高效、更标准化的遥测数据采集与导出方式。因此，我们的用户获得了将遥测数据传输到更广泛的[可观测性工具和厂商](/ecosystem/vendors/)的灵活性。
+在 OpenTelemetry 之前，Tyk Gateway 已经支持了 10 多种不同的 metrics、logs 和 traces 导出格式。维护这些支持需要大量工程资源。OpenTelemetry 简化了这一过程，提供了一种更高效、更标准化的遥测数据采集与导出方式。因此，我们的用户获得了将遥测数据传输到更广泛的[可观测性工具和厂商](https://opentelemetry.io/ecosystem/vendors/)的灵活性。
 
 我们现已弃用对 OpenTracing 的支持，转而采用 OpenTelemetry 做分布式追踪，并计划在未来利用 OpenTelemetry 简化 metrics 和 logs 的导出。
 
@@ -85,7 +85,7 @@ API 网关作为 API 的前端代理，在 API 流量的管理和安全方面扮
 
 Tyk 会导出两个 span：一个用于 API 调用的总耗时，另一个用于对上游服务的调用，如下面 Jaeger 的截图所示。
 
-![Typ API Gateway distributed trace](tyk-api-gateway-opentelemetry-trace.png)
+![Typ API Gateway distributed trace](<https://opentelemetry.io/blog/2023/tyk-api-gateway/tyk-api-gateway-opentelemetry-trace.png)
 
 ### 为单个 API 启用详细追踪
 
@@ -93,7 +93,7 @@ Tyk 会导出两个 span：一个用于 API 调用的总耗时，另一个用于
 
 你可以在这里快速发现限流中间件报告的问题：
 
-![Typ API Gateway distributed trace with middleware details](tyk-api-gateway-opentelemetry-trace-detail.png)
+![Typ API Gateway distributed trace with middleware details](<https://opentelemetry.io/blog/2023/tyk-api-gateway/tyk-api-gateway-opentelemetry-trace-detail.png)
 
 ### 用 OpenTelemetry 为自定义插件插桩
 
@@ -103,7 +103,7 @@ Tyk 支持使用自定义插件（也称为自定义中间件）来扩展功能�
 
 ## 下一步？
 
-随着 [OTel Go metrics SDK 首个稳定版本发布](/blog/2023/otel-go-metrics-sdk-stable/)，我们将研究对 OpenTelemetry metrics 的支持。敬请关注更新，也欢迎随时[在 Tyk 社区分享反馈](https://community.tyk.io/)。
+随着 [OTel Go metrics SDK 首个稳定版本发布](https://opentelemetry.io/blog/2023/otel-go-metrics-sdk-stable/)，我们将研究对 OpenTelemetry metrics 的支持。敬请关注更新，也欢迎随时[在 Tyk 社区分享反馈](https://community.tyk.io/)。
 
 ---
 

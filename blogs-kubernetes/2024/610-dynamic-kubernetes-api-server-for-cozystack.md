@@ -24,15 +24,15 @@
 
 嗨！我是 Andrei Kvapil，在关注 Kubernetes 与云原生工具的社区里你可能更熟悉我的 ID [@kvaps](https://github.com/kvaps)。本文想分享我们是如何在开源 PaaS 平台 Cozystack 中实现自己的扩展 API Server 的。
 
-Kubernetes 强大的可扩展能力确实让我惊叹。你大概已经熟悉[控制器](/docs/concepts/architecture/controller/)（controller）的概念，以及 [kubebuilder](https://book.kubebuilder.io/) 和 [operator-sdk](https://sdk.operatorframework.io/) 这类帮你实现它的框架。概括地说，它们让你可以通过定义自定义资源（CRD）并编写额外的控制器来处理业务逻辑——对这些资源做协调与管理——从而扩展 Kubernetes 集群。这条路有大量文档，网上关于如何开发自己的 operator 的资料非常丰富。
+Kubernetes 强大的可扩展能力确实让我惊叹。你大概已经熟悉[控制器](https://kubernetes.io/docs/concepts/architecture/controller/)（controller）的概念，以及 [kubebuilder](https://book.kubebuilder.io/) 和 [operator-sdk](https://sdk.operatorframework.io/) 这类帮你实现它的框架。概括地说，它们让你可以通过定义自定义资源（CRD）并编写额外的控制器来处理业务逻辑——对这些资源做协调与管理——从而扩展 Kubernetes 集群。这条路有大量文档，网上关于如何开发自己的 operator 的资料非常丰富。
 
-但这并不是[扩展 Kubernetes API](/docs/concepts/extend-kubernetes/#api-extensions) 的唯一方式。对于更复杂的场景，例如实现命令式（imperative）逻辑、管理子资源（subresource）、动态生成响应，Kubernetes API 的*聚合层*（aggregation layer）提供了一个有效的替代方案。通过聚合层，你可以开发一个自定义的扩展 API Server，并把它无缝集成进整个 Kubernetes API 框架。
+但这并不是[扩展 Kubernetes API](https://kubernetes.io/docs/concepts/extend-kubernetes/#api-extensions) 的唯一方式。对于更复杂的场景，例如实现命令式（imperative）逻辑、管理子资源（subresource）、动态生成响应，Kubernetes API 的*聚合层*（aggregation layer）提供了一个有效的替代方案。通过聚合层，你可以开发一个自定义的扩展 API Server，并把它无缝集成进整个 Kubernetes API 框架。
 
 本文会探讨 API 聚合层、它擅长解决哪类问题、在哪些情况下不那么合适，以及我们如何用这套模型在 Cozystack 中实现了自己的扩展 API Server。
 
 ## 什么是 API 聚合层？
 
-先把定义理清楚，避免后面混淆。[API 聚合层](/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation/)是 Kubernetes 的一个特性，而扩展 API Server 是聚合层所用 API Server 的一个具体实现。扩展 API Server 与标准 Kubernetes API Server 很像，区别在于它独立运行，并处理你自己的特定资源类型的请求。
+先把定义理清楚，避免后面混淆。[API 聚合层](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation/)是 Kubernetes 的一个特性，而扩展 API Server 是聚合层所用 API Server 的一个具体实现。扩展 API Server 与标准 Kubernetes API Server 很像，区别在于它独立运行，并处理你自己的特定资源类型的请求。
 
 所以，聚合层让你可以写自己的扩展 API Server，把它轻松集成进 Kubernetes，并直接处理某个 group 下资源的请求。与 CRD 机制不同，扩展 API 以 APIService 的形式注册到 Kubernetes，告诉 Kubernetes 有一个新的 API Server，并承认它服务某些 API。
 
@@ -53,8 +53,7 @@ v1alpha1.apps.cozystack.io    	cozy-system/cozystack-api 	True    	7h29m
 
 下图示意一次请求的完整路径：
 
-{{< figure src="/images/posts/kubernetes/610-dynamic-kubernetes-api-server-for-cozystack/01-aggregation-routing.svg"
-    caption="聚合层只做路由：kube-apiserver 依据 APIService 把 apps.cozystack.io 的请求转发给 cozystack-api，扩展侧再翻译成 HelmRelease 交由 FluxCD 落地，自身不保存任何状态。" >}}
+![聚合层只做路由：kube-apiserver 依据 APIService 把 apps.cozystack.io 的请求转发给 cozystack-api，扩展侧再翻译成 HelmRelease 交由 FluxCD 落地，自身不保存任何状态。](/images/posts/kubernetes/610-dynamic-kubernetes-api-server-for-cozystack/01-aggregation-routing.svg)
 
 ## 何时使用 API 聚合层
 
@@ -184,8 +183,7 @@ Kubernetes 中广泛使用的 RBAC 系统不允许基于标签或 spec 中的特
 
 我们没有任何额外的控制器在这些资源之间同步状态。所有对扩展 API Server 中资源的请求都被透明代理到 HelmRelease，反之亦然。这消除了中间状态，也免去了编写控制器与同步逻辑的必要。
 
-{{< figure src="/images/posts/kubernetes/610-dynamic-kubernetes-api-server-for-cozystack/02-two-way-conversion.svg"
-    caption="同一份数据的两副面孔：对外暴露按 chart 命名的 Application，对内仍是 FluxCD 消费的 HelmRelease，转换发生在请求路径上，因此没有中间态与同步延迟。" >}}
+![同一份数据的两副面孔：对外暴露按 chart 命名的 Application，对内仍是 FluxCD 消费的 HelmRelease，转换发生在请求路径上，因此没有中间态与同步延迟。](/images/posts/kubernetes/610-dynamic-kubernetes-api-server-for-cozystack/02-two-way-conversion.svg)
 
 ## 实现
 

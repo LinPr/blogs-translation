@@ -67,7 +67,7 @@ FinOps 是一门倡导共同责任、把所有利益相关者（技术、业务�
 
 LambdaTest 的实践几乎完整走了一遍「归属 → 可见 → 洞察 → 行动」这条链路，下面的图把这条链路与后文各小节对应起来：
 
-{{< figure src="/images/posts/cncf/803-finops-for-kubernetes-engineering-cost-optimization/01-cost-flow.svg" caption="Kubernetes 成本治理的四层链路：先让成本可归属，再让它可见，然后才谈得上洞察与行动。" >}}
+![Kubernetes 成本治理的四层链路：先让成本可归属，再让它可见，然后才谈得上洞察与行动。](/images/posts/cncf/803-finops-for-kubernetes-engineering-cost-optimization/01-cost-flow.svg)
 
 要展示 FinOps 实践长期影响的一个绝佳例子是 [LambdaTest](https://www.lambdatest.com/)。这家年轻公司以云平台形式提供在线浏览器与操作系统测试的基础设施，在拿到首轮融资后快速扩张了服务规模，但在后续几轮融资期间遭遇了云成本突然尖峰的挑战。
 

@@ -26,7 +26,7 @@
 
 新的 Pod 字段 `supplementalGroupsPolicy` 最初作为需显式开启的 Alpha 特性在 Kubernetes v1.31 引入，随后在 v1.33 晋级 Beta。现在，该特性已正式可用。它让你能对 Linux 容器中的附加组（supplemental groups）实施更精确的控制，从而强化安全态势——尤其是在访问卷的场景下。此外，它还提升了容器内 UID/GID 细节的透明度，带来更好的安全可观测性。
 
-如果你计划从 v1.32 或更早版本升级集群，请注意自 Beta（v1.33）以来引入了一些行为上的破坏性变更。详情参见上一篇晋级 Beta 的博客中的[「Beta 引入的行为变更」](/blog/2025/05/06/kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/#the-behavioral-changes-introduced-in-beta)和[「升级注意事项」](/blog/2025/05/06/kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/#upgrade-consideration)两节。
+如果你计划从 v1.32 或更早版本升级集群，请注意自 Beta（v1.33）以来引入了一些行为上的破坏性变更。详情参见上一篇晋级 Beta 的博客中的[「Beta 引入的行为变更」](https://kubernetes.io/blog/2025/05/06/kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/#the-behavioral-changes-introduced-in-beta)和[「升级注意事项」](https://kubernetes.io/blog/2025/05/06/kubernetes-v1-33-fine-grained-supplementalgroups-control-beta/#upgrade-consideration)两节。
 
 ## 动机：容器镜像里 `/etc/group` 定义的隐式组成员关系
 
@@ -77,8 +77,7 @@ group-defined-in-image:x:50000:user-defined-in-image
 
 下图对比两种策略下同一个 Pod 的组计算结果：
 
-{{< figure src="/images/posts/kubernetes/692-kubernetes-v1-35-fine-grained-supplementalgroups-control-ga/01-merge-vs-strict.svg"
-    caption="同一个 Pod manifest 只差 supplementalGroupsPolicy 一个字段：Merge 把镜像 /etc/group 里的 50000 也挂上去，Strict 只保留显式声明的 3000 与 4000。" >}}
+![同一个 Pod manifest 只差 supplementalGroupsPolicy 一个字段：Merge 把镜像 /etc/group 里的 50000 也挂上去，Strict 只保留显式声明的 3000 与 4000。](/images/posts/kubernetes/692-kubernetes-v1-35-fine-grained-supplementalgroups-control-ga/01-merge-vs-strict.svg)
 
 > 💡 **译注**：为什么这算安全漏洞而不是「多给一个组也无所谓」？Linux 的卷权限按 GID 判定，多一个附加组就等于多一把钥匙。更麻烦的是这把钥匙不在 Pod manifest 里，Kyverno、OPA Gatekeeper 这类准入策略看到的是干净的 spec，审计日志里也查不到。所以问题的本质不是「组多」，而是「不可见」。
 
@@ -180,8 +179,7 @@ status:
 
 下图示意策略的执行路径：
 
-{{< figure src="/images/posts/kubernetes/692-kubernetes-v1-35-fine-grained-supplementalgroups-control-ga/02-runtime-path.svg"
-    caption="kubelet 只负责把 Pod 上的策略转成 CRI 请求，真正计算 GID 集合并调用 setgroups(2) 的是 CRI runtime——所以 Strict 的可用性取决于 runtime 版本。" >}}
+![kubelet 只负责把 Pod 上的策略转成 CRI 请求，真正计算 GID 集合并调用 setgroups(2) 的是 CRI runtime——所以 Strict 的可用性取决于 runtime 版本。](/images/posts/kubernetes/692-kubernetes-v1-35-fine-grained-supplementalgroups-control-ga/02-runtime-path.svg)
 
 随着容器运行时普遍支持该特性，各种安全策略可能开始把 `Strict` 行为视为更安全的做法并加以强制。最佳实践是确保你的 Pod 已为此做好准备，即所有附加组都透明地在 Pod spec 中声明，而不是藏在镜像里。
 
@@ -191,7 +189,7 @@ status:
 
 ## 如何了解更多
 
-- [为 Pod 或容器配置 security context](/docs/tasks/configure-pod-container/security-context/)
+- [为 Pod 或容器配置 security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
   了解 `supplementalGroupsPolicy` 的更多细节
 - [KEP-3619: Fine-grained SupplementalGroups control](https://github.com/kubernetes/enhancements/issues/3619)
 

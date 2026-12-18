@@ -17,14 +17,14 @@
 
 ## 导读
 
-你可以通过 [Ansible](https://www.ansible.com/) 在多台 Linux 主机上扩展部署 [OpenTelemetry Collector](/docs/collector/deploy/)，使其在你的可观测性架构中既作为 [gateway](/docs/collector/deploy/gateway/) 又作为 [agent](/docs/collector/deploy/agent/) 运行。以这种双重角色使用 OpenTelemetry Collector，可以稳健地采集并转发 metrics、traces 和 logs 到分析与可视化平台。（全文分 6 个小节展开。）
+你可以通过 [Ansible](https://www.ansible.com/) 在多台 Linux 主机上扩展部署 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/deploy/)，使其在你的可观测性架构中既作为 [gateway](https://opentelemetry.io/docs/collector/deploy/gateway/) 又作为 [agent](https://opentelemetry.io/docs/collector/deploy/agent/) 运行。以这种双重角色使用 OpenTelemetry Collector，可以稳健地采集并转发 metrics、traces 和 logs 到分析与可视化平台。（全文分 6 个小节展开。）
 
 ---
 
 你可以通过 [Ansible](https://www.ansible.com/) 在多台 Linux 主机上扩展部署
-[OpenTelemetry Collector](/docs/collector/deploy/)，使其在你的可观测性架构中既作为
-[gateway](/docs/collector/deploy/gateway/) 又作为
-[agent](/docs/collector/deploy/agent/) 运行。以这种双重角色使用 OpenTelemetry Collector，可以稳健地采集并转发 metrics、traces 和 logs 到分析与可视化平台。
+[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/deploy/)，使其在你的可观测性架构中既作为
+[gateway](https://opentelemetry.io/docs/collector/deploy/gateway/) 又作为
+[agent](https://opentelemetry.io/docs/collector/deploy/agent/) 运行。以这种双重角色使用 OpenTelemetry Collector，可以稳健地采集并转发 metrics、traces 和 logs 到分析与可视化平台。
 
 我们将介绍一种使用 Ansible 在整个基础设施中部署和管理 OpenTelemetry Collector 可扩展实例的策略。在以下示例中，我们使用 [Grafana](https://grafana.com/) 作为 metrics 的目标后端。
 

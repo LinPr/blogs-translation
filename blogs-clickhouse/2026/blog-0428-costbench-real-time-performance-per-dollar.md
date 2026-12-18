@@ -146,7 +146,7 @@ GROUP BY day;
 
 [交互式图示：fresh-data path 的三项职责](https://clickhouse.com/uploads/costbench_p01_04_frame_fit_20261103_95d4eeb771.html)
 
-{{< figure src="/images/posts/clickhouse/blog-0428-costbench-real-time-performance-per-dollar/01-flow.svg" caption="fresh-data path 的三项职责与两条查询路径：三项职责并行常驻并共同决定查询引擎还剩多少工作，① 只是入口，②③ 完成得如何直接决定查询侧的扫描与聚合量。" >}}
+![fresh-data path 的三项职责与两条查询路径：三项职责并行常驻并共同决定查询引擎还剩多少工作，① 只是入口，②③ 完成得如何直接决定查询侧的扫描与聚合量。](/images/posts/clickhouse/blog-0428-costbench-real-time-performance-per-dollar/01-flow.svg)
 
 ① **把新鲜数据摄入列式存储**，随到随写。
 

@@ -57,8 +57,7 @@ WebAssembly（Wasm）组件已经就位，并且正在解锁新的计算范式�
 
 下图对照两者的职责分层：
 
-{{< figure src="/images/posts/cncf/860-how-webassembly-components-extend-the-frontiers-of-kubernetes-to-multi-cloud-edge-and-beyond/01-analogy.svg"
-    caption="wasmCloud 与 Kubernetes 的层次对照：wadm 对应调度器 / 控制器 / API server，lattice 对应 API server 的连接中枢，Wasmtime 对应 kubelet 的执行职责。" >}}
+![wasmCloud 与 Kubernetes 的层次对照：wadm 对应调度器 / 控制器 / API server，lattice 对应 API server 的连接中枢，Wasmtime 对应 kubelet 的执行职责。](/images/posts/cncf/860-how-webassembly-components-extend-the-frontiers-of-kubernetes-to-multi-cloud-edge-and-beyond/01-analogy.svg)
 
 ## 多云、边缘以及更远处
 
@@ -70,8 +69,7 @@ WebAssembly（Wasm）组件已经就位，并且正在解锁新的计算范式�
 
 下图示意声明式的提交与下发路径：
 
-{{< figure src="/images/posts/cncf/860-how-webassembly-components-extend-the-frontiers-of-kubernetes-to-multi-cloud-edge-and-beyond/02-operator-flow.svg"
-    caption="wasmcloud-operator 的调和路径：Application CRD 被转成 wadm 应用清单，再经 lattice 下发到各宿主上的 Wasmtime 执行。" >}}
+![wasmcloud-operator 的调和路径：Application CRD 被转成 wadm 应用清单，再经 lattice 下发到各宿主上的 Wasmtime 执行。](/images/posts/cncf/860-how-webassembly-components-extend-the-frontiers-of-kubernetes-to-multi-cloud-edge-and-beyond/02-operator-flow.svg)
 
 这个 operator 已经在工厂产线上投入使用。借助组件，制造分析公司 [MachineMetrics](https://www.youtube.com/watch?v=fQdkNGZqYZA&list=PLj6h78yzYM2MQteKoXxICTWiUdZYEw6RI&index=6) 可以在边缘设备上直接处理高频数据并实时流向云端——运行在容器极具挑战的环境里，同时始终与 Kubernetes 集成。MachineMetrics 数据平台团队的工程师 Jochen Rau 表示：「wasmCloud-operator 让这件事用我们现有的工具就能轻松管理。我们把计算负载部署在 wasmCloud 的 lattice 上。我们正在跨越边缘与云的边界。」
 

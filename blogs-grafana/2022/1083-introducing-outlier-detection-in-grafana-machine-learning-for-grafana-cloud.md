@@ -21,7 +21,7 @@
 
 ---
 
-Outlier Detection 现已成为 [Grafana Machine Learning](/docs/grafana-cloud/machine-learning/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text) 工具集的一部分，在 Grafana Cloud 中面向 Pro 和 Advanced 用户开放。有了这个功能，你可以监控一组相似的对象，比如 Kubernetes 里经负载均衡的 pod，并在其中一部分开始表现得与同伴不同时收到告警。
+Outlier Detection 现已成为 [Grafana Machine Learning](https://grafana.com/docs/grafana-cloud/machine-learning/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text) 工具集的一部分，在 Grafana Cloud 中面向 Pro 和 Advanced 用户开放。有了这个功能，你可以监控一组相似的对象，比如 Kubernetes 里经负载均衡的 pod，并在其中一部分开始表现得与同伴不同时收到告警。
 
 ## Outlier Detection 是做什么的
 
@@ -45,14 +45,13 @@ Outlier Detection 现已成为 [Grafana Machine Learning](/docs/grafana-cloud/ma
 
 下图是从建检测器到出告警的路径：检测器建好之后，告警直接复用它的查询，不必重新写一遍 PromQL。
 
-{{< figure src="/images/posts/grafana/1083-introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/01-detector-to-alert.svg"
-    caption="从建检测器到出告警：一条返回多序列的查询 → 敏感度调节 → Create Outlier 保存 → Create Alert 复用同一条查询。" >}}
+![从建检测器到出告警：一条返回多序列的查询 → 敏感度调节 → Create Outlier 保存 → Create Alert 复用同一条查询。](/images/posts/grafana/1083-introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/01-detector-to-alert.svg)
 
 ## Grafana Alerting 与 Outlier Detection
 
-想在数据中检测到 outlier 时收到告警，就把 [Grafana Alerting](/products/alerting/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text) 和 outlier detector 一起用。查看你已创建的 outlier detector，点击 **Create Alert** 按钮。这会把你带到熟悉的告警创建页面，查询已经预配好。选一个告警文件夹，点 **Save**。
+想在数据中检测到 outlier 时收到告警，就把 [Grafana Alerting](https://grafana.com/products/alerting/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text) 和 outlier detector 一起用。查看你已创建的 outlier detector，点击 **Create Alert** 按钮。这会把你带到熟悉的告警创建页面，查询已经预配好。选一个告警文件夹，点 **Save**。
 
-默认告警会在**至少一个 pod** 行为异常时通知你。如果要按「一定百分比的 pod 异常」来告警，请使用基于聚合的 outlier 告警规则。更多信息请参考 [Grafana Machine Learning 文档](/docs/grafana-cloud/machine-learning/outlier-detection/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text#creating-an-aggregated-outlier-based-alert)。
+默认告警会在**至少一个 pod** 行为异常时通知你。如果要按「一定百分比的 pod 异常」来告警，请使用基于聚合的 outlier 告警规则。更多信息请参考 [Grafana Machine Learning 文档](https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text#creating-an-aggregated-outlier-based-alert)。
 
 > 💡 **译注**：这里默认规则与聚合规则的区别不在触发阈值高低，而在**求值维度**。默认规则对每条序列单独求值，任何一条越界就进入 firing，适合「绝对不能有漏网之鱼」；聚合规则先把「异常序列数 / 总序列数」算成一个比例再比较阈值，等于给告警加了「影响面」这个过滤条件，代价是少量异常会被统计稀释——所以它更适合副本数多、单个 pod 抖动频繁的场景。
 
@@ -75,20 +74,19 @@ DBSCAN 则不会把这种情况判为 outlier，因为所有序列仍然彼此�
 
 下图把两种算法的适用边界并排摆出来：
 
-{{< figure src="/images/posts/grafana/1083-introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/02-dbscan-vs-mad.svg"
-    caption="DBSCAN 按同一时间戳上序列间的相对位置找离群点，正常带随趋势移动；MAD 按每条序列自身的历史分布找偏离，适合稳定带内的数据。" >}}
+![DBSCAN 按同一时间戳上序列间的相对位置找离群点，正常带随趋势移动；MAD 按每条序列自身的历史分布找偏离，适合稳定带内的数据。](/images/posts/grafana/1083-introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud/02-dbscan-vs-mad.svg)
 
 我们建议你用两种算法都试一遍你的数据，并调整敏感度，看看哪种最合适。
 
 ## 现在就在 Grafana Machine Learning 中试用 Outlier Detection
 
-Grafana Machine Learning 里的 Outlier Detection 是识别一组相似 pod 中异常数据的有力工具。它今天已作为 Grafana Cloud 中 Grafana ML 的一部分，面向 Pro 和 Advanced 用户提供。（如果你还没有在用 Grafana Cloud，[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+Grafana Machine Learning 里的 Outlier Detection 是识别一组相似 pod 中异常数据的有力工具。它今天已作为 Grafana Cloud 中 Grafana ML 的一部分，面向 Pro 和 Advanced 用户提供。（如果你还没有在用 Grafana Cloud，[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 
 如果有任何问题，或者想分享你的使用经验，欢迎来 [Grafana Labs 社区 Slack 工作区](https://slack.grafana.com/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text)的 #machine-learning 频道找我们。
 
-更多信息请参考 [Grafana Machine Learning 文档](/docs/grafana-cloud/machine-learning/outlier-detection/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text)。祝你在数据里玩得开心、挖到洞察！
+更多信息请参考 [Grafana Machine Learning 文档](https://grafana.com/docs/grafana-cloud/machine-learning/outlier-detection/?pg=introducing-outlier-detection-in-grafana-machine-learning-for-grafana-cloud&plcmt=in-text)。祝你在数据里玩得开心、挖到洞察！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们有慷慨的永久免费额度，也有适配各种使用场景的付费方案。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和仪表盘最省事的方式。我们有慷慨的永久免费额度，也有适配各种使用场景的付费方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

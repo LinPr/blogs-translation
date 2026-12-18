@@ -33,8 +33,7 @@
 
 下图是这个三层结构：
 
-{{< figure src="/images/posts/cncf/406-12-metrics-to-measure-api-strategy-and-business-success/01-metrics-pyramid.svg"
-    caption="API 指标金字塔：底层运维指标回答「能不能跑稳」，中层采用指标回答「有没有人用」，顶层产品指标回答「值不值钱」；越往上层越需要和业务方共同定义。" >}}
+![API 指标金字塔：底层运维指标回答「能不能跑稳」，中层采用指标回答「有没有人用」，顶层产品指标回答「值不值钱」；越往上层越需要和业务方共同定义。](/images/posts/cncf/406-12-metrics-to-measure-api-strategy-and-business-success/01-metrics-pyramid.svg)
 
 本文拆解 12 个必须衡量的关键指标，讨论它们如何赋能基础设施团队与应用团队，并解释这些指标与真实业务目标之间的关系。
 

@@ -39,9 +39,9 @@ Service 的 `.spec.externalIPs` 字段是为非云集群提供类云负载均衡
 
 本次废弃针对的是上述第一项。如果你没有在任何 Service 中设置 `externalIPs` 字段，那么它与你无关。
 
-话虽如此，作为预防措施，你可能仍然希望启用 [DenyServiceExternalIPs](/docs/reference/access-authn-authz/admission-controllers/#denyserviceexternalips) 准入控制器，以阻止未来对该 `externalIPs` 字段的任何使用。
+话虽如此，作为预防措施，你可能仍然希望启用 [DenyServiceExternalIPs](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#denyserviceexternalips) 准入控制器，以阻止未来对该 `externalIPs` 字段的任何使用。
 
-{{< figure src="/images/posts/kubernetes/734-kubernetes-v1-36-deprecation-and-removal-of-service-externalips/01-compare.svg" caption="问题根源在「IP 由谁写」：externalIPs 把 IP 放进用户可写的 .spec，kube-proxy 无条件信任；替代方案都把地址分配权交给管理员或控制器，并留有 RBAC 与归属校验的余地。" >}}
+![问题根源在「IP 由谁写」：externalIPs 把 IP 放进用户可写的 .spec，kube-proxy 无条件信任；替代方案都把地址分配权交给管理员或控制器，并留有 RBAC 与归属校验的余地。](/images/posts/kubernetes/734-kubernetes-v1-36-deprecation-and-removal-of-service-externalips/01-compare.svg)
 
 ## `externalIPs` 的替代方案
 
@@ -186,11 +186,11 @@ Gateway API 项目是 Kubernetes 内下一代 Ingress、负载均衡与 Service 
 
 本次废弃的粗略时间线如下：
 
-1. 随着 Kubernetes 1.36 的发布，该字段被废弃；Kubernetes 现在会在用户使用该字段时发出[警告](/blog/2020/09/03/warnings/)
+1. 随着 Kubernetes 1.36 的发布，该字段被废弃；Kubernetes 现在会在用户使用该字段时发出[警告](https://kubernetes.io/blog/2020/09/03/warnings/)
 2. 大约一年后（最早 v1.40），对 `.spec.externalIPs` 的支持将在 kube-proxy 中被禁用，但如果用户需要更多时间迁移，会有办法重新选择启用
 3. 大约再一年后（最早 v1.43），支持将被完全禁用；用户将无法重新选择启用
 
-{{< figure src="/images/posts/kubernetes/734-kubernetes-v1-36-deprecation-and-removal-of-service-externalips/02-timeline.svg" caption="分三步走：先只发警告，再移除实现但留 opt-in，最后彻底移除并由 conformance 兜底。两次至少一年的间隔，是留给存量清单的迁移窗口。" >}}
+![分三步走：先只发警告，再移除实现但留 opt-in，最后彻底移除并由 conformance 兜底。两次至少一年的间隔，是留给存量清单的迁移窗口。](/images/posts/kubernetes/734-kubernetes-v1-36-deprecation-and-removal-of-service-externalips/02-timeline.svg)
 
 ---
 

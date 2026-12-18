@@ -24,8 +24,7 @@
 
 Linkerd 在云上有三种装法，对应三种环境。下图是两条最主要的路径在关键差异上的对照：
 
-{{< figure src="/images/posts/cncf/434-deploying-linkerd-in-the-cloud-azure-aws-or-gcp/01-install-paths.svg"
-    caption="CLI 与 Helm 两条安装路径：控制面组件相同，差别在副本数、证书来源与升级方式。" >}}
+![CLI 与 Helm 两条安装路径：控制面组件相同，差别在副本数、证书来源与升级方式。](/images/posts/cncf/434-deploying-linkerd-in-the-cloud-azure-aws-or-gcp/01-install-paths.svg)
 
 正如我在 [Linkerd 入门](https://buoyant.io/blog/introduction-to-the-linkerd-service-mesh)一文中所讨论的，Service Mesh 提供了重要且强大的安全性、可靠性和可观测性能力。尽管不少工程师因为觉得它复杂而对落地 Service Mesh 望而却步，但如果你用的是 Linkerd，就没有任何理由再等下去。
 
@@ -86,8 +85,7 @@ Your private key has been saved in issuer.key.
 
 两级证书的分工如下图所示：
 
-{{< figure src="/images/posts/cncf/434-deploying-linkerd-in-the-cloud-azure-aws-or-gcp/02-cert-chain.svg"
-    caption="Linkerd 的 mTLS 证书链：信任锚只注入控制面，中间 CA 由 identity 组件持有，proxy 的身份证书在运行时动态签发。" >}}
+![Linkerd 的 mTLS 证书链：信任锚只注入控制面，中间 CA 由 identity 组件持有，proxy 的身份证书在运行时动态签发。](/images/posts/cncf/434-deploying-linkerd-in-the-cloud-azure-aws-or-gcp/02-cert-chain.svg)
 
 > 💡 **译注**：为什么必须是两级而不是一张自签证书？因为 Linkerd 的 proxy 证书默认 24 小时就轮换一次，签发动作由控制面的 `linkerd-identity` 组件在 Pod 启动时完成。如果只有一张根证书，那么轮换就等于换根——所有已注入的 proxy 都要重新配置信任锚，滚动更新期间必然出现中断。拆成「根只做信任锚、中间 CA 负责日常签发」之后，轮换只是中间层的事，根证书可以几年不动。这也是 `--not-after 8760h`（一年）的含义：中间 CA 有明确有效期，到期前需要重新签发并 `helm upgrade`。
 

@@ -53,8 +53,7 @@
 
 下图就是这个校验流程：
 
-{{< figure src="/images/posts/cncf/1328-applying-rbac-to-databases-on-kubernetes-practical-real-world-examples/01-request-check.svg"
-    caption="平台层 RBAC 的请求校验：用户动作先与 CSV 策略比对，命中即放行，否则返回授权错误；检查发生在每次请求，而非登录时。" >}}
+![平台层 RBAC 的请求校验：用户动作先与 CSV 策略比对，命中即放行，否则返回授权错误；检查发生在每次请求，而非登录时。](/images/posts/cncf/1328-applying-rbac-to-databases-on-kubernetes-practical-real-world-examples/01-request-check.svg)
 
 ## 启用 RBAC
 
@@ -77,8 +76,7 @@ Kubernetes 已经提供了[原生 RBAC 系统](https://kubernetes.io/docs/refere
 
 这种做法更安全，用户只拿到真正需要的那部分权限。它在云原生项目里是个常见模式：[Percona Everest](https://docs.percona.com/everest/administer/rbac.html?h=rbac) 和 [ArgoCD](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/) 都用额外一层 RBAC 在应用层管理用户动作，而 Kubernetes RBAC 继续保护集群及其资源。
 
-{{< figure src="/images/posts/cncf/1328-applying-rbac-to-databases-on-kubernetes-practical-real-world-examples/02-two-layers.svg"
-    caption="两层 RBAC 的分工：平台层决定用户能通过 UI/CLI/API 做哪些业务动作，Kubernetes 原生 RBAC 决定平台自身的 ServiceAccount 能碰哪些集群资源。" >}}
+![两层 RBAC 的分工：平台层决定用户能通过 UI/CLI/API 做哪些业务动作，Kubernetes 原生 RBAC 决定平台自身的 ServiceAccount 能碰哪些集群资源。](/images/posts/cncf/1328-applying-rbac-to-databases-on-kubernetes-practical-real-world-examples/02-two-layers.svg)
 
 ## 拆开 RBAC 策略（Everest 示例）
 

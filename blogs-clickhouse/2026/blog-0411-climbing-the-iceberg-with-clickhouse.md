@@ -51,7 +51,7 @@ ClickHouse 在 lakehouse 与数据湖语境下的用法有几种场景，大致�
 * 对数据湖 / lakehouse 做即席查询与联邦查询
 * 对数据湖 / lakehouse 做高频查询
 
-{{< figure src="/images/posts/clickhouse/blog-0411-climbing-the-iceberg-with-clickhouse/01-flow.svg" caption="ClickHouse 与数据湖的三种接法：同一份湖上数据，按访问频率决定是搬进来（s3queue 增量灌入）、原地查（icebergCluster 下推谓词与分区），还是只做字典关联（MongoDB 键值补全）。" >}}
+![ClickHouse 与数据湖的三种接法：同一份湖上数据，按访问频率决定是搬进来（s3queue 增量灌入）、原地查（icebergCluster 下推谓词与分区），还是只做字典关联（MongoDB 键值补全）。](/images/posts/clickhouse/blog-0411-climbing-the-iceberg-with-clickhouse/01-flow.svg)
 
 ### 从数据湖加载数据到 ClickHouse
 

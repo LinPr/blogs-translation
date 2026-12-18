@@ -65,8 +65,7 @@ proxy server 运行在服务 Pod 内部，服务 Pod 的路由表则是通过在
 
 > 💡 **译注**：为什么要绕这么一圈，而不是直接给应用打补丁？因为混沌实验必须做到「与应用无关」——Litmus 不知道你的进程用什么语言、监听哪个 socket，唯一能动的公共面是网络栈。`nsenter` 加 IPtables 的组合正好满足这一点：它从外部进入目标 Pod 的 network namespace 改路由，进程本身毫无察觉，实验结束把规则删掉即可恢复，不需要重启、不需要改镜像。这也解释了后面的两个必填参数——`TARGET_SERVICE_PORT` 必须是被重定向的 Pod 级端口，`NETWORK_INTERFACE` 必须指向真正承载该流量的网卡。
 
-{{< figure src="/images/posts/cncf/254-introduction-to-http-chaos-in-litmuschaos/01-proxy-path.svg"
-    caption="注入 HTTP Chaos 后，原本直达应用的请求先被 IPtables 改道到 proxy server，由它修改请求/响应后再转发，响应沿同一路径返回。" >}}
+![注入 HTTP Chaos 后，原本直达应用的请求先被 IPtables 改道到 proxy server，由它修改请求/响应后再转发，响应沿同一路径返回。](/images/posts/cncf/254-introduction-to-http-chaos-in-litmuschaos/01-proxy-path.svg)
 
 作为对照，未注入时请求是一条直路，中间没有任何环节能改写内容：
 

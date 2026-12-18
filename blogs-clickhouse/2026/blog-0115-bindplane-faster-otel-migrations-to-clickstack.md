@@ -96,7 +96,7 @@ ClickStack 把日志、指标和 trace 收敛到由 ClickHouse 驱动的单一�
 
 Bindplane 通过[路由 connector](https://docs.bindplane.com/integrations/connectors) 和[目的地级 processor](https://docs.bindplane.com/how-to-guides/routing-telemetry)，让你能细粒度地控制数据去向。下面是大多数迁移中都会出现的两种模式。
 
-{{< figure src="/images/posts/clickhouse/blog-0115-bindplane-faster-otel-migrations-to-clickstack/01-flow.svg" caption="迁移期的分流结构：一份 Bindplane configuration 同时连多个目的地，每条目的路径各自决定接收哪些数据——ClickStack 走 catch-all，老后端只留高严重度日志，其他系统按属性过滤。" >}}
+![迁移期的分流结构：一份 Bindplane configuration 同时连多个目的地，每条目的路径各自决定接收哪些数据——ClickStack 走 catch-all，老后端只留高严重度日志，其他系统按属性过滤。](/images/posts/clickhouse/blog-0115-bindplane-faster-otel-migrations-to-clickstack/01-flow.svg)
 
 ### 示例：一次迁移一个服务 {#example-migrate-services-one-at-a-time}
 

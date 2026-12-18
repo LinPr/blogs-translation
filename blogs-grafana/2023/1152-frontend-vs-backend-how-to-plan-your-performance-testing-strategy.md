@@ -26,12 +26,11 @@
 
 两类测试在口径与成本上的差异可以概括如下——左侧关注「用户感受到的完成时间」，右侧关注「应用侧能扛住多少」：
 
-{{< figure src="/images/posts/grafana/1152-frontend-vs-backend-how-to-plan-your-performance-testing-strategy/01-frontend-vs-backend.svg"
-    caption="前端与后端性能测试的对照：前端覆盖约 80% 的用户侧问题但资源开销大、响应时间不随并发放大；后端覆盖最难排查的 20% 且响应时间随并发劣化。" >}}
+![前端与后端性能测试的对照：前端覆盖约 80% 的用户侧问题但资源开销大、响应时间不随并发放大；后端覆盖最难排查的 20% 且响应时间随并发劣化。](/images/posts/grafana/1152-frontend-vs-backend-how-to-plan-your-performance-testing-strategy/01-frontend-vs-backend.svg)
 
 ## 为什么（以及在哪儿）做前端性能测试
 
-前端性能测试在[界面层](/blog/2023/02/10/watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability/?pg=frontend-vs-backend-how-to-plan-your-performance-testing-strategy&plcmt=in-text)验证用户体验。基本上，它覆盖的是用户访问你的 Web 应用时看到的一切，无论在笔记本还是其他设备上。这可能涉及通过浏览器自动化用户与站点的交互——比如点击按钮、填写表单，或者让脚本在浏览器里加载并运行。
+前端性能测试在[界面层](https://grafana.com/blog/2023/02/10/watch-how-to-pair-grafana-faro-and-grafana-k6-for-frontend-observability/?pg=frontend-vs-backend-how-to-plan-your-performance-testing-strategy&plcmt=in-text)验证用户体验。基本上，它覆盖的是用户访问你的 Web 应用时看到的一切，无论在笔记本还是其他设备上。这可能涉及通过浏览器自动化用户与站点的交互——比如点击按钮、填写表单，或者让脚本在浏览器里加载并运行。
 
 我们为前端性能测试分析的指标，通常与后端测试用的指标差别很大。假设我们想知道：用户点击一个跳转按钮后，页面渲染出来要多久。这和测量服务器响应时间不是一回事；那次完整的往返要考虑更多东西——比如网络延迟，或者客户端脚本运行并显示出所请求信息所花的时间。
 
@@ -103,7 +102,7 @@ export default function () {
 
 无论你最终用哪个（些）工具，同时测试前端与后端性能，才能给你关于应用真实表现的最清晰视图。
 
-*上手 k6 最简单的方式是 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试额度以及更多内容。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*上手 k6 最简单的方式是 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试额度以及更多内容。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

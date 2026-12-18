@@ -49,8 +49,7 @@
 
 你有 **90 分钟**回答 **60 道题**，这个时间量通常被认为足够，**及格线**是 **>75%**。要做好遇到一些相当刁钻题目的准备。我标记了好几道题留待复查，也建议你这么做，因为有时下一道题里能发现上一道题的提示或部分答案，这样你就能回头参考。价格方面，考试费 **250 美元**，但**经常**能碰到**折扣**，比如**黑五**促销，或者 KubeCon、Open Source Summit 等 CNCF 活动临近的日期。
 
-{{< figure src="/images/posts/cncf/985-how-to-ace-kcna-kubernetes-and-cloud-native-associate-exam/01-exam-flow.svg"
-    caption="KCNA 考务节奏：真正容易踩坑的不是答题本身，而是开考前的证件与房间预检窗口，以及「先标记、后复查」的答题习惯。" >}}
+![KCNA 考务节奏：真正容易踩坑的不是答题本身，而是开考前的证件与房间预检窗口，以及「先标记、后复查」的答题习惯。](/images/posts/cncf/985-how-to-ace-kcna-kubernetes-and-cloud-native-associate-exam/01-exam-flow.svg)
 
 上图把考务环节按时间顺序串了起来，可以看出真正的风险点集中在开考前那半小时。
 

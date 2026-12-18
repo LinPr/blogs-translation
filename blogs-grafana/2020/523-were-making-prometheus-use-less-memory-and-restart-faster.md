@@ -20,9 +20,9 @@
 
 ---
 
-几个月前，我写过[把 head block 的完整 chunk 从磁盘 memory-map](/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=were-making-prometheus-use-less-memory-and-restart-faster&plcmt=in-text) 这件事。该特性在 Prometheus v2.19.0 中引入，降低了内存占用和重启时间。
+几个月前，我写过[把 head block 的完整 chunk 从磁盘 memory-map](https://grafana.com/blog/2020/06/10/new-in-prometheus-v2.19.0-memory-mapping-of-full-chunks-of-the-head-block-reduces-memory-usage-by-as-much-as-40/?pg=were-making-prometheus-use-less-memory-and-restart-faster&plcmt=in-text) 这件事。该特性在 Prometheus v2.19.0 中引入，降低了内存占用和重启时间。
 
-此外，还有另一个 [Prometheus](/oss/prometheus/?pg=were-making-prometheus-use-less-memory-and-restart-faster&plcmt=in-text) 特性正在开发中：[在关机时快照内存中的数据以加快重启](https://github.com/prometheus/prometheus/pull/7229)。它预计能把重启时间削减一个很大的倍数。
+此外，还有另一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=were-making-prometheus-use-less-memory-and-restart-faster&plcmt=in-text) 特性正在开发中：[在关机时快照内存中的数据以加快重启](https://github.com/prometheus/prometheus/pull/7229)。它预计能把重启时间削减一个很大的倍数。
 
 这两项特性构成了我在 KubeCon + CloudNativeCon EU 演讲的核心内容，题目就叫 *Make Prometheus Use Less Memory and Restart Faster*。想了解更多就去看演讲吧！
 
@@ -32,7 +32,7 @@
 
 在 memory mapping 之后，我们内存里还剩一些数据。借助快照（snapshotting），我们在关机期间把这部分残留的内存数据转储到磁盘。启动时，我们可以用这份快照加上 memory-mapped 的 chunk 恢复内存中的状态，同时完全跳过 WAL。这能把重启时间降低一个很大的倍数，因为 WAL replay 是重启中最慢的部分。
 
-{{< figure src="/images/posts/grafana/523-were-making-prometheus-use-less-memory-and-restart-faster/01-restart-path.svg" caption="重启路径的演进：v2.19.0 让 head chunk 常驻磁盘、按需映射，已有 chunk 覆盖的 sample 不再重放；快照特性进一步把剩余内存状态落盘，使 WAL 重放被整段跳过。" >}}
+![重启路径的演进：v2.19.0 让 head chunk 常驻磁盘、按需映射，已有 chunk 覆盖的 sample 不再重放；快照特性进一步把剩余内存状态落盘，使 WAL 重放被整段跳过。](/images/posts/grafana/523-were-making-prometheus-use-less-memory-and-restart-faster/01-restart-path.svg)
 
 这项工作仍在进行中，一些细节可能会变。特性一旦合入，我们就会写博客介绍，所以别忘了回来看看更新！
 

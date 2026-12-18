@@ -185,7 +185,7 @@ go run .
 
 访问 <http://localhost:4321> 验证 server 正在运行。注意没有 agent 显示：
 
-![No agents display on opamp server demo UI](opamp-server-no-agents.png)
+![No agents display on opamp server demo UI](<https://opentelemetry.io/blog/2022/opamp/opamp-server-no-agents.png)
 
 接下来，编辑 internal/examples/supervisor/bin/supervisor.yaml 指向我们的 agent。应类似这样：
 
@@ -206,11 +206,11 @@ go build -o ./supervisor ../main.go
 
 我们现在有了一个由 OpAMP server、supervisor 和我们的 server 组成的系统。
 
-![OpAMP server, supervisor and agent relations](opamp-server-supervisor-agent-relations.png)
+![OpAMP server, supervisor and agent relations](<https://opentelemetry.io/blog/2022/opamp/opamp-server-supervisor-agent-relations.png)
 
 通过 supervisor，我们现在可在 <http://localhost:4321> 看到运行中的 agent。选中它并将 `instrument: true` 传到其配置。
 
-![Our service configurations over opamp server](opamp-server-agent-config.png)
+![Our service configurations over opamp server](<https://opentelemetry.io/blog/2022/opamp/opamp-server-agent-config.png)
 
 你可在 supervisor 控制台日志中看到变化：
 

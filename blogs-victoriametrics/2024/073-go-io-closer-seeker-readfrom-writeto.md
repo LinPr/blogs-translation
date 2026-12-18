@@ -23,7 +23,7 @@
 
 本文是 I/O 系列第二篇：
 
-1. [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
+1. [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
 2. Go I/O Closer, Seeker, WriterTo, and ReaderFrom（就是本文）。
 
 我们已经讲了 reader 与 writer 的基础，甚至触及了一些让生活更轻松的标准库实现，比如 `bufio.Reader/Writer` 与 `os.File`。
@@ -172,7 +172,7 @@ type WriterTo interface {
 
 1. **WriterTo**：如果源（reader）实现了 `WriterTo` 接口，说明源知道如何把数据直接写给目标。于是 `io.Copy()` 调用 `WriteTo()` 方法，跳过任何额外 buffer 的需要。
 2. **ReaderFrom**：如果目标（writer）实现了 `io.ReaderFrom`，说明它知道如何直接从源读取数据，于是 `io.Copy()` 转而调用 `ReadFrom()` 方法。
-3. **32 KB buffer 兜底**：如果两者都没实现，`io.Copy()` 会回退到常规方式：从源读进内部 buffer 再写给目标。你可能还记得[上一篇文章](/blog/go-io-reader-writer/)说过，默认 buffer 大小是 32 KB。
+3. **32 KB buffer 兜底**：如果两者都没实现，`io.Copy()` 会回退到常规方式：从源读进内部 buffer 再写给目标。你可能还记得[上一篇文章](https://victoriametrics.com/blog/go-io-reader-writer/)说过，默认 buffer 大小是 32 KB。
 
 再补充一点：这些接口也会被 `bufio.Reader` 与 `bufio.Writer` 优先考虑，也就是那些带缓冲的 reader 与 writer 会寻找 `WriterTo` 与 `ReaderFrom` 实现，有就使用它们。
 
@@ -368,12 +368,12 @@ func main() {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [How Go Arrays Work and Get Tricky with For-Range](/blog/go-array/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Golang Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [How Go Arrays Work and Get Tricky with For-Range](https://victoriametrics.com/blog/go-array/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Golang Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -381,9 +381,9 @@ func main() {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [io](/blog/tags/io/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [io](https://victoriametrics.com/blog/tags/io/)
 
 ---
 

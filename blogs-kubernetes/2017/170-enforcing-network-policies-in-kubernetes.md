@@ -22,9 +22,9 @@
 
 ---
 
-***编者按：**本文是[探讨 Kubernetes 1.8 新特性的深度系列文章](/blog/2017/10/five-days-of-kubernetes-18)中的一篇。*
+***编者按：**本文是[探讨 Kubernetes 1.8 新特性的深度系列文章](https://kubernetes.io/blog/2017/10/five-days-of-kubernetes-18)中的一篇。*
 
-Kubernetes 现在提供了这样的能力：通过[网络策略](/docs/concepts/services-networking/network-policies/)来实施「哪些 Pod 可以与哪些 Pod 通信」的规则。该特性在 Kubernetes 1.7 中已成为 stable，可以在受支持的网络插件上直接使用。Kubernetes 1.8 版本又为它增加了更强的能力。
+Kubernetes 现在提供了这样的能力：通过[网络策略](https://kubernetes.io/docs/concepts/services-networking/network-policies/)来实施「哪些 Pod 可以与哪些 Pod 通信」的规则。该特性在 Kubernetes 1.7 中已成为 stable，可以在受支持的网络插件上直接使用。Kubernetes 1.8 版本又为它增加了更强的能力。
 
 ## 网络策略：它意味着什么？
 
@@ -34,12 +34,11 @@ Kubernetes 现在提供了这样的能力：通过[网络策略](/docs/concepts/
 
 下图对比有无策略的两种状态：
 
-{{< figure src="/images/posts/kubernetes/170-enforcing-network-policies-in-kubernetes/01-whitelist-model.svg"
-    caption="NetworkPolicy 是白名单模型：未配置任何策略时 Pod 之间互通无阻；一旦有了 default-deny，命名空间内入向流量默认全部丢弃，必须逐条显式放行。" >}}
+![NetworkPolicy 是白名单模型：未配置任何策略时 Pod 之间互通无阻；一旦有了 default-deny，命名空间内入向流量默认全部丢弃，必须逐条显式放行。](/images/posts/kubernetes/170-enforcing-network-policies-in-kubernetes/01-whitelist-model.svg)
 
 ## 如何为集群添加网络策略？
 
-网络策略由网络插件实现。这些插件通常会在你的集群里安装一套 overlay 网络，以实施所配置的网络策略。包括 [Calico](/docs/tasks/configure-pod-container/calico-network-policy/)、[Romana](/docs/tasks/configure-pod-container/romana-network-policy/) 与 [Weave Net](/docs/tasks/configure-pod-container/weave-network-policy/) 在内的多个网络插件都支持使用网络策略。
+网络策略由网络插件实现。这些插件通常会在你的集群里安装一套 overlay 网络，以实施所配置的网络策略。包括 [Calico](https://kubernetes.io/docs/tasks/configure-pod-container/calico-network-policy/)、[Romana](https://kubernetes.io/docs/tasks/configure-pod-container/romana-network-policy/) 与 [Weave Net](https://kubernetes.io/docs/tasks/configure-pod-container/weave-network-policy/) 在内的多个网络插件都支持使用网络策略。
 
 Google Container Engine（GKE）也通过 Calico 网络插件为[网络策略](https://cloud.google.com/container-engine/docs/network-policy)提供 beta 支持，用下面的命令创建集群即可启用：
 
@@ -58,8 +57,7 @@ gcloud beta container clusters create --enable-network-policy
 
 下图说明这两个 selector 的分工：
 
-{{< figure src="/images/posts/kubernetes/170-enforcing-network-policies-in-kubernetes/02-selectors.svg"
-    caption="一条 ingress 规则里，spec.podSelector 圈定「保护谁」，ingress.from 圈定「谁能进来」；前者必填，后者缺省即全拒——这条不对称是理解 NetworkPolicy 的关键。" >}}
+![一条 ingress 规则里，spec.podSelector 圈定「保护谁」，ingress.from 圈定「谁能进来」；前者必填，后者缺省即全拒——这条不对称是理解 NetworkPolicy 的关键。](/images/posts/kubernetes/170-enforcing-network-policies-in-kubernetes/02-selectors.svg)
 
 ## 示例：限制到某个 Pod 的流量
 
@@ -83,7 +81,7 @@ spec:
           app: foo
 ```
 
-一旦应用了这份配置，就只有带标签 **app: foo** 的 Pod 能与带标签 **app: nginx** 的 Pod 通信。更详细的教程见 [Kubernetes 文档](/docs/tasks/administer-cluster/declare-network-policy/)。
+一旦应用了这份配置，就只有带标签 **app: foo** 的 Pod 能与带标签 **app: nginx** 的 Pod 通信。更详细的教程见 [Kubernetes 文档](https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/)。
 
 ## 示例：默认阻断所有 Pod 之间的流量
 
@@ -112,9 +110,9 @@ spec:
 
 ## 了解更多
 
-- 延伸阅读：[网络策略文档](/docs/concepts/services-networking/network-policies/)
+- 延伸阅读：[网络策略文档](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - 延伸阅读：[非官方网络策略指南](https://ahmet.im/blog/kubernetes-network-policy/)
-- 动手实践：[声明一条网络策略](/docs/tasks/administer-cluster/declare-network-policy/)
+- 动手实践：[声明一条网络策略](https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/)
 - 试一试：[网络策略配方集](https://github.com/ahmetb/kubernetes-networkpolicy-tutorial)
 
 ## 总结

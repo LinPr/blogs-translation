@@ -55,8 +55,7 @@ Keycloak 26.2 于 2025 年 4 月 11 日发布，主要亮点如下：
 
 下图展示一次跨服务调用中的令牌交换：
 
-{{< figure src="/images/posts/cncf/1192-prepare-your-application-landscape-for-zero-trust-with-keycloak-26-2/01-token-exchange.svg"
-    caption="Token Exchange 的工作方式：应用 A 持有的令牌 audience 指向自己，经 Keycloak 换发后应用 B 只拿到 aud=B、scope 更窄的新令牌。" >}}
+![Token Exchange 的工作方式：应用 A 持有的令牌 audience 指向自己，经 Keycloak 换发后应用 B 只拿到 aud=B、scope 更窄的新令牌。](/images/posts/cncf/1192-prepare-your-application-landscape-for-zero-trust-with-keycloak-26-2/01-token-exchange.svg)
 
 > 💡 **译注**：为什么不能把应用 A 的令牌直接转发给应用 B？因为 access token 的 `aud` 声明了「这张票是给谁用的」，B 一旦接受一个 `aud=A` 的令牌，就等于承认「任何持有 A 令牌的调用方都能访问我」，audience 校验形同虚设。Token exchange 的价值在于：它由授权服务器（这里是 Keycloak）重新签发一张 `aud=B`、scope 收窄的新令牌，用户的身份（subject）被保留，但调用链上每一跳的权限都重新定义。这样即使某个服务被攻破，攻击者拿到的也只是那张「只对某一下游有效、几分钟就过期」的令牌，横向移动的窗口被压到最小。
 

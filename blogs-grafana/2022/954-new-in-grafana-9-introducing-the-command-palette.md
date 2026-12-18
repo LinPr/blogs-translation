@@ -20,7 +20,7 @@ Grafana 的 UX 改进通常从「刚踏上可观测性之旅的新人」出发�
 
 ---
 
-Grafana 是一款[开源工具](https://github.com/grafana/grafana)，面向背景各异、技能水平不同的各类用户。很多改进 Grafana 用户体验的项目，出发点都是先想一个刚刚踏上可观测性之旅的人。然而在去年年底，一支 [Grafana Labs 黑客松](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=new-in-grafana-9-introducing-the-command-palette&plcmt=in-text)团队换了个方向：通过给 Grafana 引入命令面板，来改进我们重度用户的使用体验。
+Grafana 是一款[开源工具](https://github.com/grafana/grafana)，面向背景各异、技能水平不同的各类用户。很多改进 Grafana 用户体验的项目，出发点都是先想一个刚刚踏上可观测性之旅的人。然而在去年年底，一支 [Grafana Labs 黑客松](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=new-in-grafana-9-introducing-the-command-palette&plcmt=in-text)团队换了个方向：通过给 Grafana 引入命令面板，来改进我们重度用户的使用体验。
 
 ## 什么是命令面板？
 
@@ -40,9 +40,9 @@ Grafana 是一款[开源工具](https://github.com/grafana/grafana)，面向背�
 
 ## 进一步了解 Grafana 9
 
-Grafana 9 这次发布带来了一系列[新功能与新特性](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-introducing-the-command-palette&plcmt=in-text)，比如导航与搜索的改进、新的 Prometheus 和 Grafana Loki 查询构建器，以及安全更新。想进一步了解这个最新稳定版，可以看最新的 [Grafana 文档](/docs/grafana/latest/whatsnew/whats-new-in-v9-0/?pg=blog&plcmt=body-txt)，或者观看我们在 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上的「[Deep dive into Grafana 9](/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)」，现已可点播。
+Grafana 9 这次发布带来了一系列[新功能与新特性](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=new-in-grafana-9-introducing-the-command-palette&plcmt=in-text)，比如导航与搜索的改进、新的 Prometheus 和 Grafana Loki 查询构建器，以及安全更新。想进一步了解这个最新稳定版，可以看最新的 [Grafana 文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v9-0/?pg=blog&plcmt=body-txt)，或者观看我们在 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上的「[Deep dive into Grafana 9](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)」，现已可点播。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们有慷慨的永久免费套餐，也有适配各种场景的方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们有慷慨的永久免费套餐，也有适配各种场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

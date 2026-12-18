@@ -36,7 +36,7 @@ foobar demo 由两个**极其**复杂的服务组成：foo 和 bar。
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/grafana/653-get-started-with-distributed-tracing-and-grafana-tempo-using-foobar-a-demo-written-in-python/01-trace-path.svg" caption="foobar 的追踪链路：foo 与 bar 各自用 OTel SDK 插桩并通过 OTLP gRPC 上报，同一个 Collector 批量转发给 Tempo，最后由 Grafana 的 Tempo data source 按 trace_id 取回整条 trace。" >}}
+![foobar 的追踪链路：foo 与 bar 各自用 OTel SDK 插桩并通过 OTLP gRPC 上报，同一个 Collector 批量转发给 Tempo，最后由 Grafana 的 Tempo data source 按 trace_id 取回整条 trace。](/images/posts/grafana/653-get-started-with-distributed-tracing-and-grafana-tempo-using-foobar-a-demo-written-in-python/01-trace-path.svg)
 
 > 💡 **译注**：这里用 Collector 做中转而不是让服务直连 Tempo，是有原因的。SDK 里的 exporter 只能做很有限的缓冲和重试，进程一退出，队列里没发出去的 span 就丢了；Collector 是个独立进程，能做 batching、重试、限流，还能按 pipeline 把同一批数据同时发给多个后端。代价是多了一跳和一份运维成本，但在本地 demo 里它恰好是「生产上应该长什么样」的最小示意。
 
@@ -153,11 +153,11 @@ def bar():
 
 ## 收尾
 
-这篇博客里我们玩了一会儿 foobar，借助分布式追踪和 k6 发现了一些奇怪的行为。如果你想更深入学分布式追踪，可以看之前那篇 "[A beginner's guide to distributed tracing](/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/)"。
+这篇博客里我们玩了一会儿 foobar，借助分布式追踪和 k6 发现了一些奇怪的行为。如果你想更深入学分布式追踪，可以看之前那篇 "[A beginner's guide to distributed tracing](https://grafana.com/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/)"。
 
 如果对 k6 有兴趣，可以看[文档](https://k6.io/docs/)和 [Github 仓库](https://github.com/k6io/k6)。
 
-如果你觉得 Tempo 挺酷，可以点播观看 ["Getting started with tracing and Grafana Tempo" 网络研讨会](/go/webinar/getting-started-with-tracing-and-grafana-tempo/)。你可以在 [Grafana Cloud](/products/cloud/) 上免费获得 Tempo 的 open-beta 访问权限。我们有免费和付费的 Grafana Cloud 套餐，适配各种使用场景——[现在就免费注册](/auth/sign-up/create-user)。
+如果你觉得 Tempo 挺酷，可以点播观看 ["Getting started with tracing and Grafana Tempo" 网络研讨会](https://grafana.com/go/webinar/getting-started-with-tracing-and-grafana-tempo/)。你可以在 [Grafana Cloud](https://grafana.com/products/cloud/) 上免费获得 Tempo 的 open-beta 访问权限。我们有免费和付费的 Grafana Cloud 套餐，适配各种使用场景——[现在就免费注册](https://grafana.com/auth/sign-up/create-user)。
 
 ---
 

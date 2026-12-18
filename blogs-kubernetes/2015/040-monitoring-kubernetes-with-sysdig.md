@@ -99,7 +99,7 @@ Sysdig Cloud 的核心功能之一是 groups，它让你为应用和基础设施
 
 下图把两种视角并排放在一起，注意它们的叶子节点都是同一批容器：
 
-{{< figure src="/images/posts/kubernetes/040-monitoring-kubernetes-with-sysdig/01-compare.svg" caption="同一套集群的两种索引方式：物理层级回答「哪台机器、谁在抢资源」，逻辑层级回答「哪个 service 慢、pod 散在哪」，Sysdig Cloud 的 groups 让二者指向同一批容器。" >}}
+![同一套集群的两种索引方式：物理层级回答「哪台机器、谁在抢资源」，逻辑层级回答「哪个 service 慢、pod 散在哪」，Sysdig Cloud 的 groups 让二者指向同一批容器。](/images/posts/kubernetes/040-monitoring-kubernetes-with-sysdig/01-compare.svg)
 
 如果你关心的是底层物理资源的利用率——比如找出 noisy neighbor——那物理层级很合适。但如果你想探查应用和微服务的性能，逻辑层级通常是最好的起点。
 

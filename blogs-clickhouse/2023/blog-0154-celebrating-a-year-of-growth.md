@@ -95,7 +95,7 @@
 
 祝你度过一个美好而愉快的假期季！
 
-**你的 ClickHouse Cloud 试用期已经结束，但还有更多想探索的？[告诉我们](/company/contact?loc=year-in-review-2023)，我们会延长你的免费试用。**
+**你的 ClickHouse Cloud 试用期已经结束，但还有更多想探索的？[告诉我们](https://clickhouse.com/company/contact?loc=year-in-review-2023)，我们会延长你的免费试用。**
 
 ---
 

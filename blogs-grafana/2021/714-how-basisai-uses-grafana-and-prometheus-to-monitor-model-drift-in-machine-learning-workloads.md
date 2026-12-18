@@ -38,10 +38,9 @@
 
 下图示意整条链路的位置关系：
 
-{{< figure src="/images/posts/grafana/714-how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads/01-drift-pipeline.svg"
-    caption="Boxkite 的模型漂移监控链路：训练与生产两侧都按特征生成 histogram，经 /metrics 暴露给 Prometheus，最后在 Grafana 的 histogram 面板里叠在一起对比。" >}}
+![Boxkite 的模型漂移监控链路：训练与生产两侧都按特征生成 histogram，经 /metrics 暴露给 Prometheus，最后在 Grafana 的 histogram 面板里叠在一起对比。](/images/posts/grafana/714-how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads/01-drift-pipeline.svg)
 
-在底层，Boxkite 借助 [Prometheus](/oss/prometheus/?pg=how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads&plcmt=in-text)——一个久经考验、广为人知的指标采集工具——从你的训练特征和生产特征里自动创建 histogram。算出来的 histogram 通过一个 metrics 端点暴露出来，让 Prometheus 周期性抓取。
+在底层，Boxkite 借助 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads&plcmt=in-text)——一个久经考验、广为人知的指标采集工具——从你的训练特征和生产特征里自动创建 histogram。算出来的 histogram 通过一个 metrics 端点暴露出来，让 Prometheus 周期性抓取。
 
 > 💡 **译注**：这里的关键是把「分布」而不是「单个数值」编码进时序。Prometheus histogram 会按 `le`（小于等于某个上界的桶）把观测值分桶计数，因此一条 histogram 在时间轴上其实是一组累计计数器；只要桶边界一致，训练侧和线上侧的分布就可以逐桶对齐比较，这正是后面算 KL divergence 和 K-S 统计量的前提。
 
@@ -53,7 +52,7 @@
 
 *图 2：展示一个回归模型输入与输出分布的 dashboard。Feature 1 是类别型数据，Feature 0 是连续型数据。训练与生产的 histogram 都由 Boxkite 生成。*
 
-Grafana 的 [histogram 可视化](/docs/grafana/latest/basics/intro-histograms/?pg=how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads&plcmt=in-text#introduction-to-histograms-and-heatmaps)帮我们清楚地看出 Feature 1 在训练与生产之间存在分布漂移；而 Feature 0 看不出可见的差异。
+Grafana 的 [histogram 可视化](https://grafana.com/docs/grafana/latest/basics/intro-histograms/?pg=how-basisai-uses-grafana-and-prometheus-to-monitor-model-drift-in-machine-learning-workloads&plcmt=in-text#introduction-to-histograms-and-heatmaps)帮我们清楚地看出 Feature 1 在训练与生产之间存在分布漂移；而 Feature 0 看不出可见的差异。
 
 我们用两个指标来量化模型漂移：类别型数据用 KL divergence，连续型数据用 K-S 检验。两个指标都可以[用 PromQL 实现](https://github.com/boxkite-ml/boxkite/blob/master/examples/grafana-prometheus/metrics/dashboards/model.json#L119)，并配上相应的告警阈值。查询构造的细节在[我们的演示视频](https://www.youtube.com/watch?v=07WQL8SJQwg&t=2042s&ab_channel=BasisAI)里有进一步讲解。
 

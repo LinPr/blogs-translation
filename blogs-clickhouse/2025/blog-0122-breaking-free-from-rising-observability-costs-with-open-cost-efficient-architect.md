@@ -126,7 +126,7 @@ _列式存储把各列分开存放在磁盘上，对列做排序，并支持 Del
 
 简言之，列式存储把可观测性重新定义成**又一个数据问题**。压缩、基数、查询速度、schema 灵活性在同一套架构里被解决，这正是前几代工具拿不出的地基。
 
-{{< figure src="/images/posts/clickhouse/blog-0122-breaking-free-from-rising-observability-costs-with-open-cost-efficient-architect/01-compare.svg" caption="两代架构的分野：左侧三大支柱各配一个专用存储，语义强但只能靠标签关联；右侧把三种信号与业务数据放进同一个列式引擎，关联在同一次查询里完成。" >}}
+![两代架构的分野：左侧三大支柱各配一个专用存储，语义强但只能靠标签关联；右侧把三种信号与业务数据放进同一个列式引擎，关联在同一次查询里完成。](/images/posts/clickhouse/blog-0122-breaking-free-from-rising-observability-costs-with-open-cost-efficient-architect/01-compare.svg)
 
 > 💡 **译注**：为什么「三大支柱」这个比喻反而有害？它把**数据模型的划分**（日志是文本、指标是数字、链路是树）和**存储的划分**混为一谈。日志、指标、链路在写入时的确形状不同，但真正难的问题——「这个延迟尖峰是不是由那次发布引起的」——需要把它们放在一起查。一旦每种信号被关进独立引擎，跨信号的关联就只能靠预先设计的标签或 trace ID，而那些恰恰是你在事后调查时最缺的东西。统一引擎的代价是写入端要处理异构格式（这就是 OTel 与 JSON 类型要解决的问题），收益是事后不必再猜该去哪张表找线索。
 

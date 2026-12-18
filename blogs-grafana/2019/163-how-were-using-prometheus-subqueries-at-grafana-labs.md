@@ -23,7 +23,7 @@
 
 在 [Prometheus 2.7 版本](https://github.com/prometheus/prometheus/releases/tag/v2.7.0)中，Ganesh Vernekar 加了一个叫 "Subqueries"（子查询）的特性。Ganesh 在 Prometheus 博客上[写过一篇子查询用法说明](https://prometheus.io/blog/2019/01/28/subquery-support/)。本文分享我们在 Grafana Labs 使用它的两个真实例子。
 
-子查询让某一类查询可以以 ad hoc 的方式打到 [Prometheus](/oss/prometheus/?pg=how-were-using-prometheus-subqueries-at-grafana-labs&plcmt=in-text) 上。在此之前，Prometheus 不允许你对一个函数的输出取 [range vector](https://prometheus.io/docs/prometheus/latest/querying/basics/#range-vector-selectors)，你只能对时间序列选择器取 range vector。我们当初主要用两条理由来为这个限制辩护：(1) 我们认为这类查询的性能会很差；(2) 它顺带阻止了你去算 [rate of a sum——这在 Prometheus 里是绝对不该做的事](https://www.robustperception.io/rate-then-sum-never-sum-then-rate)。
+子查询让某一类查询可以以 ad hoc 的方式打到 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-were-using-prometheus-subqueries-at-grafana-labs&plcmt=in-text) 上。在此之前，Prometheus 不允许你对一个函数的输出取 [range vector](https://prometheus.io/docs/prometheus/latest/querying/basics/#range-vector-selectors)，你只能对时间序列选择器取 range vector。我们当初主要用两条理由来为这个限制辩护：(1) 我们认为这类查询的性能会很差；(2) 它顺带阻止了你去算 [rate of a sum——这在 Prometheus 里是绝对不该做的事](https://www.robustperception.io/rate-then-sum-never-sum-then-rate)。
 
 但过去几年变了很多。Prometheus 2.0 引入了新的存储引擎，查询性能也做了大量改进，所以理由 (1) 已经不成立了——于是在去年 8 月的 [PromCon 之后的 dev summit](https://groups.google.com/forum/#!topic/prometheus-developers/NdvpnJnttRo) 上，我们决定是时候把子查询加进来。
 
@@ -31,7 +31,7 @@
 
 下图把这条求值链拆开画：
 
-{{< figure src="/images/posts/grafana/163-how-were-using-prometheus-subqueries-at-grafana-labs/01-subquery-eval.svg" caption="子查询的执行顺序是「由内向外」：内层表达式按 step 逐点求值生成中间序列，方括号把它重采样成 range vector，外层 _over_time 函数再对其聚合。" >}}
+![子查询的执行顺序是「由内向外」：内层表达式按 step 逐点求值生成中间序列，方括号把它重采样成 range vector，外层 _over_time 函数再对其聚合。](/images/posts/grafana/163-how-were-using-prometheus-subqueries-at-grafana-labs/01-subquery-eval.svg)
 
 ## 计费
 

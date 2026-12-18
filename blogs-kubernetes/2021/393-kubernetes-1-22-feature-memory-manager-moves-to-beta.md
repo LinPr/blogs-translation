@@ -64,8 +64,7 @@ Memory Manager 主要做两件事：
 
 下图示意了这个两段式流程以及各组件之间的调用关系：
 
-{{< figure src="/images/posts/kubernetes/393-kubernetes-1-22-feature-memory-manager-moves-to-beta/01-admission-flow.svg"
-    caption="准入阶段 Memory Manager 只提供 NUMA 提示并记录分配；真正的 NUMA 节点信息在 PreCreateContainer 阶段才回传给 kubelet，由它通过 CRI 传给容器运行时。" >}}
+![准入阶段 Memory Manager 只提供 NUMA 提示并记录分配；真正的 NUMA 节点信息在 PreCreateContainer 阶段才回传给 kubelet，由它通过 CRI 传给容器运行时。](/images/posts/kubernetes/393-kubernetes-1-22-feature-memory-manager-moves-to-beta/01-admission-flow.svg)
 
 ### 来说说配置
 
@@ -77,7 +76,7 @@ Memory Manager 主要做两件事：
 `--memory-manager-policy` 的取值很直白：`Static`。而决定 `--reserved-memory` 该写什么则需要多想一下。要正确配置它，你应该遵循两条主要规则：
 
 - `memory` 资源的保留量必须大于零。
-- 该资源类型的保留量必须等于该资源的 [NodeAllocatable](/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable)（`kube-reserved + system-reserved + eviction-hard`）。关于内存保留的更多内容，可以参考 [Reserve Compute Resources for System Daemons](/docs/tasks/administer-cluster/reserve-compute-resources/)。
+- 该资源类型的保留量必须等于该资源的 [NodeAllocatable](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#node-allocatable)（`kube-reserved + system-reserved + eviction-hard`）。关于内存保留的更多内容，可以参考 [Reserve Compute Resources for System Daemons](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/)。
 
 > 💡 **译注**：为什么必须「恰好等于」NodeAllocatable，而不是「至少等于」？因为 Static 策略把节点的可分配内存按 NUMA 节点切成互不重叠的块，如果保留量小于 NodeAllocatable，剩下的差额仍然会被 kubelet 当作可分配内存参与装箱，于是同一块物理内存在管理器状态里被记了两次；反之如果保留量偏大，则部分内存永远不会被分配，节点容量凭空缩水。这个等式本质上是「管理器的账本必须与 kubelet 的可分配账本严格对齐」的一致性约束。
 

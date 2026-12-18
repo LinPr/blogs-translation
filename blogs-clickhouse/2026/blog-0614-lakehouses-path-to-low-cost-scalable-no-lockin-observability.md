@@ -107,7 +107,7 @@ _用户必须配置 compaction 时的文件数量、文件大小上下限，以�
 
 文件格式与表格式都能与对象存储良好集成，但这套架构也暴露出若干现实限制——下面就来探讨。
 
-{{< figure src="/images/posts/clickhouse/blog-0614-lakehouses-path-to-low-cost-scalable-no-lockin-observability/01-layers.svg" caption="Lakehouse 的分层堆栈：对象存储之上是 Parquet 文件，再往上是开放表格式与 catalog，最上面才是查询引擎——每一层都在为上一层补语义，而可观测性要的「快速点查」正好落在最吃力的那一层。" >}}
+![Lakehouse 的分层堆栈：对象存储之上是 Parquet 文件，再往上是开放表格式与 catalog，最上面才是查询引擎——每一层都在为上一层补语义，而可观测性要的「快速点查」正好落在最吃力的那一层。](/images/posts/clickhouse/blog-0614-lakehouses-path-to-low-cost-scalable-no-lockin-observability/01-layers.svg)
 
 ## 把开放表格式用于可观测性的挑战
 
@@ -206,7 +206,7 @@ Lance 最终未必会成为可观测性所用的格式，但它与其他新兴�
 
 ## ClickHouse 与开放表格式
 
-我们相信开放表格式最终会成为[开放、低成本可观测性架构](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)的核心组件，为海量遥测数据提供长期存储。ClickHouse 在支持这一转变上处于独特位置。作为一个已在可观测性数据存储与查询上得到规模验证的数据库，它同时具备快速摄入、高效压缩、低延迟分析这些性能特征，天然适合与开放表格式集成。
+我们相信开放表格式最终会成为[开放、低成本可观测性架构](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)的核心组件，为海量遥测数据提供长期存储。ClickHouse 在支持这一转变上处于独特位置。作为一个已在可观测性数据存储与查询上得到规模验证的数据库，它同时具备快速摄入、高效压缩、低延迟分析这些性能特征，天然适合与开放表格式集成。
 
 ClickHouse 多年来一直支持查询 Parquet 文件，并通过持续[改进 Parquet reader](https://clickhouse.com/blog/clickhouse-release-25-08) [保持性能领先](http://bit.ly/3WETHVh)。近期的更新引入了 row group 内部的跨列并行化，允许同一 row group 中的不同列被并发读取。这一方式充分利用现代多核系统，显著提升宽表吞吐。新 reader 还会合并 I/O 请求，把相邻的小读取拼成更大、更高效的操作。这在高延迟对象存储上尤其有效：ClickHouse 可以预先登记预期的字节范围，发出更少、更大的读请求，从而最大化顺序吞吐。
 

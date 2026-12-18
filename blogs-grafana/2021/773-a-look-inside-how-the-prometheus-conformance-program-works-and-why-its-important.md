@@ -41,8 +41,7 @@ Prometheus 是云原生指标监控的行业标准，安装量达数十万套、
 
 下图示意一次认证的完整流程：
 
-{{< figure src="/images/posts/grafana/773-a-look-inside-how-the-prometheus-conformance-program-works-and-why-its-important/01-conformance-flow.svg"
-    caption="认证流程：先确定产品属于哪一（几）个类别，再跑该类别的全部合规测试，各项得分相乘得到总分，100% 才可签署协议并获得兼容标识。" >}}
+![认证流程：先确定产品属于哪一（几）个类别，再跑该类别的全部合规测试，各项得分相乘得到总分，100% 才可签署协议并获得兼容标识。](/images/posts/grafana/773-a-look-inside-how-the-prometheus-conformance-program-works-and-why-its-important/01-conformance-flow.svg)
 
 目前，软件和服务被归入以下[类别](https://docs.google.com/document/d/1VGMme9RgpclqF4CF2woNmgFqq0J7nqHn-l72uNmAxhA/edit#heading=h.cq2dxdkk21gv)：
 

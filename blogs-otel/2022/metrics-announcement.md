@@ -51,7 +51,7 @@ JS 的 RC 版计划于下周发布，更多语言将在未来几个月内发布�
 
 ## 入门
 
-如果你已经在混合使用 OpenTelemetry 的 API、SDK、语言 agent 和 Collector，那么你只需将 OpenTelemetry 产物更新到最新版本即可访问发布候选版的指标功能。我们目前正在更新[官方 OpenTelemetry 文档](/docs/)中各产物的指标能力。示例和补充文档也在添加到各产物对应的 GitHub 仓库中。
+如果你已经在混合使用 OpenTelemetry 的 API、SDK、语言 agent 和 Collector，那么你只需将 OpenTelemetry 产物更新到最新版本即可访问发布候选版的指标功能。我们目前正在更新[官方 OpenTelemetry 文档](https://opentelemetry.io/docs/)中各产物的指标能力。示例和补充文档也在添加到各产物对应的 GitHub 仓库中。
 
 ## OpenTelemetry 的下一步
 

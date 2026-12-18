@@ -32,13 +32,13 @@
 
 [本地化][Localization]是 2025 年最突出的成就之一。在 2024 年推出的五种语言基础上，今年我们新增了三种语言：
 
-- [孟加拉语](/bn/) — 2025 年 5 月 16 日
-- [乌克兰语](/uk/) — 2025 年 7 月 30 日
-- [罗马尼亚语](/ro/) — 2025 年 9 月 11 日
+- [孟加拉语](https://opentelemetry.io/bn/) — 2025 年 5 月 16 日
+- [乌克兰语](https://opentelemetry.io/uk/) — 2025 年 7 月 30 日
+- [罗马尼亚语](https://opentelemetry.io/ro/) — 2025 年 9 月 11 日
 
 这使得我们达到 **八种支持的语言**，标志着可访问性和全球覆盖面的重要里程碑。
 
-![自开始以来各语言的本地化贡献](localization-contributions-by-lang-since-inception.png)
+![自开始以来各语言的本地化贡献](https://opentelemetry.io/blog/2026/2025-year-in-review/localization-contributions-by-lang-since-inception.png)
 
 [Localization]: /docs/contributing/localization/
 

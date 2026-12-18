@@ -74,8 +74,7 @@ Kotlin 实现提供了一个机会：既能设计与这些环境更匹配的 API
 
 下图对比这两种模式的差异：
 
-{{< figure src="/images/posts/cncf/1447-announcing-a-kotlin-multiplatform-api-and-sdk-for-opentelemetry/01-modes.svg"
-    caption="Compatibility Mode 复用 opentelemetry-java 的成熟实现，Regular Mode 用 Kotlin 原生实现规范，后者才能覆盖 iOS / JavaScript 等非 JVM 目标。" >}}
+![Compatibility Mode 复用 opentelemetry-java 的成熟实现，Regular Mode 用 Kotlin 原生实现规范，后者才能覆盖 iOS / JavaScript 等非 JVM 目标。](/images/posts/cncf/1447-announcing-a-kotlin-multiplatform-api-and-sdk-for-opentelemetry/01-modes.svg)
 
 - **Compatibility Mode（兼容模式）**：此模式下，Kotlin API 与 OpenTelemetry Java SDK 互操作。这让 Android 与 JVM 用户可以采用符合 Kotlin 习惯的接口，同时继续依赖成熟的 opentelemetry-java SDK。它为已有 OpenTelemetry 埋点的团队提供了一条摩擦很小的迁移路径。
 - **Regular Mode（常规模式）**：此模式下，SDK 运行在规范的 Kotlin 原生实现之上。它支持 iOS、JavaScript 等非 JVM 目标，并为面向客户端的优化提供了更大空间。
@@ -86,8 +85,7 @@ Kotlin 实现提供了一个机会：既能设计与这些环境更匹配的 API
 
 KMP 项目在共享代码里写一次埋点，构建时落到各平台：
 
-{{< figure src="/images/posts/cncf/1447-announcing-a-kotlin-multiplatform-api-and-sdk-for-opentelemetry/02-targets.svg"
-    caption="同一套 Kotlin API 面向 Android、iOS、JavaScript：Android 走 Compatibility Mode 复用 Java SDK，非 JVM 目标走 Regular Mode。" >}}
+![同一套 Kotlin API 面向 Android、iOS、JavaScript：Android 走 Compatibility Mode 复用 Java SDK，非 JVM 目标走 Regular Mode。](/images/posts/cncf/1447-announcing-a-kotlin-multiplatform-api-and-sdk-for-opentelemetry/02-targets.svg)
 
 ## 项目当前状态
 

@@ -21,7 +21,7 @@
 
 ---
 
-> 更新 2023-09-06 19:30 UTC：事后复盘（post-incident review）与时间线已[发布在博客上](/blog/2023/09/06/grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)。
+> 更新 2023-09-06 19:30 UTC：事后复盘（post-incident review）与时间线已[发布在博客上](https://grafana.com/blog/2023/09/06/grafana-security-update-post-incident-review-and-timeline-for-gpg-signing-key-rotation/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)。
 >
 > 更新 2023-08-31 16:00 UTC：我们最初发布这篇博客时，事后复盘与完整时间线尚未定稿。但我们决定尽快发布以下内容，因为我们坚信透明。事件时间线准备就绪后我们会分享。
 
@@ -144,7 +144,7 @@ sudo wget -q -O /usr/share/keyrings/grafana.key https://apt.grafana.com/gpg.key
 
 ## 报告安全问题
 
-如果你认为自己发现了一个安全漏洞，请把报告发送到 [security@grafana.com](mailto:security@grafana.com)。该地址可用于 Grafana Labs 所有开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)）。我们只在该地址接受漏洞报告。我们希望你在发送消息时用我们的 PGP 密钥加密。密钥指纹为
+如果你认为自己发现了一个安全漏洞，请把报告发送到 [security@grafana.com](mailto:security@grafana.com)。该地址可用于 Grafana Labs 所有开源与商业产品（包括但不限于 Grafana、Grafana Cloud、Grafana Enterprise 以及 [grafana.com](https://grafana.com/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)）。我们只在该地址接受漏洞报告。我们希望你在发送消息时用我们的 PGP 密钥加密。密钥指纹为
 
 `225E 6A9B BB15 A37E 95EB 6312 C66A 51CC B44C 27E0`
 
@@ -152,9 +152,9 @@ sudo wget -q -O /usr/share/keyrings/grafana.key https://apt.grafana.com/gpg.key
 
 ## 安全公告
 
-我们在博客上维护了一个[安全分类](/tags/security/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)，任何包含安全修复的补丁，我们都会在那里发布摘要、修复与缓解细节。
+我们在博客上维护了一个[安全分类](https://grafana.com/tags/security/?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)，任何包含安全修复的补丁，我们都会在那里发布摘要、修复与缓解细节。
 
-你也可以订阅我们的 [RSS feed](/tags/security/index.xml?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)。
+你也可以订阅我们的 [RSS feed](https://grafana.com/tags/security/index.xml?pg=grafana-security-update-gpg-signing-key-rotation&plcmt=in-text)。
 
 ---
 

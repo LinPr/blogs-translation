@@ -83,7 +83,7 @@ Prometheus 作为时序数据库，用 label 来标识和查询指标。如果 r
 
 用户访谈和利益相关方对话一样富有启发性。我们原计划访谈约 10 位用户（说实话有点雄心），最终访谈了 7 位，他们都分享了极有帮助的观点。
 
-用户提到最突出的痛点是：在当前集成方式下做 join 的复杂度。另一个被提到的问题是字符集限制导致的指标名不一致，但我了解到这个问题后来已经解决了，因为最近的 Prometheus 版本[已支持 UTF-8 字符](/blog/2024/11/06/prometheus-3.0-and-opentelemetry-a-practical-guide-to-storing-and-querying-otel-data/?pg=how-should-prometheus-handle-opentelemetry-resource-attributes-a-ux-research-report&plcmt=in-text#utf-8)（不过这又引入了在 PromQL 中使用更繁琐的带引号 selector 语法的需求）。
+用户提到最突出的痛点是：在当前集成方式下做 join 的复杂度。另一个被提到的问题是字符集限制导致的指标名不一致，但我了解到这个问题后来已经解决了，因为最近的 Prometheus 版本[已支持 UTF-8 字符](https://grafana.com/blog/2024/11/06/prometheus-3.0-and-opentelemetry-a-practical-guide-to-storing-and-querying-otel-data/?pg=how-should-prometheus-handle-opentelemetry-resource-attributes-a-ux-research-report&plcmt=in-text#utf-8)（不过这又引入了在 PromQL 中使用更繁琐的带引号 selector 语法的需求）。
 
 关于心智模型，很多用户（受访者和问卷受访者都包括）并不区分 resource attribute 与 Prometheus label，他们倾向于把它们当作同一回事。
 
@@ -156,7 +156,7 @@ Prometheus 作为时序数据库，用 label 来标识和查询指标。如果 r
 
 我期待继续在 UX 与云原生系统的交叉领域工作。如果你有类似这次导师制的机会，请通过 [LinkedIn](https://www.linkedin.com/in/victoria-nduka/) 或[邮件](mailto:victoria.nduka@grafana.com)联系我。我是个很努力的人——问我的导师们就知道。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

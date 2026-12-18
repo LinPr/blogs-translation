@@ -25,13 +25,13 @@
 
 "GitLab 是一家透明到离谱的公司，"GitLab 监控方向的 Staff Backend Engineer Ben Kochie 说。"GitLab 出现数据库故障时，我们会在 [YouTube](https://www.youtube.com/channel/UCnMGQ8QHMAnVIsI3xJrihhg/featured) 上直播恢复过程。"
 
-GitLab 对自己的指标也是同样毫无保留。"我们所有的 [Prometheus](/oss/prometheus/?pg=a-look-inside-gitlabs-public-dashboards&plcmt=in-text) 指标都放在一个[公开的 Grafana dashboard](https://dashboards.gitlab.com/d/RZmbBr7mk/gitlab-triage?refresh=30s&orgId=1) 上，"Kochie 对聚集在 [GrafanaCon](https://www.grafanacon.org/2019/) 的听众说。"这简直疯狂。"
+GitLab 对自己的指标也是同样毫无保留。"我们所有的 [Prometheus](https://grafana.com/oss/prometheus/?pg=a-look-inside-gitlabs-public-dashboards&plcmt=in-text) 指标都放在一个[公开的 Grafana dashboard](https://dashboards.gitlab.com/d/RZmbBr7mk/gitlab-triage?refresh=30s&orgId=1) 上，"Kochie 对聚集在 [GrafanaCon](https://www.grafanacon.org/2019/) 的听众说。"这简直疯狂。"
 
 *（原文此处配图：GitLab Dashboard）*
 
 GitLab 与 Grafana 的合作远早于 Kochie 加入公司。"我们内部一直在用它——但「透明」的一部分含义就是，我们希望能把所有内部性能指标展示给用户和客户。"
 
-Kochie 在[他的 GrafanaCon 演讲](https://www.youtube.com/watch?v=3ZbSw1oeUhI&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=18&t=1s)里，梳理了 GitLab 如何跟上[公开 dashboard](/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=a-look-inside-gitlabs-public-dashboards&plcmt=in-text) 这股潮流。
+Kochie 在[他的 GrafanaCon 演讲](https://www.youtube.com/watch?v=3ZbSw1oeUhI&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=18&t=1s)里，梳理了 GitLab 如何跟上[公开 dashboard](https://grafana.com/blog/2019/05/16/worth-a-look-public-grafana-dashboards/?pg=a-look-inside-gitlabs-public-dashboards&plcmt=in-text) 这股潮流。
 
 ## 从 Ruby 开始
 
@@ -63,11 +63,11 @@ Kochie 团队接下来引入的是 Thanos 查询层，它为全公司所有 Prom
 
 下图是这条公网查询链路上各段的职责划分：
 
-{{< figure src="/images/posts/grafana/211-a-look-inside-gitlabs-public-dashboards/01-flow.svg" caption="公网请求不直连内网 Prometheus：Trickster 先按时间对齐做缓存命中，未命中的部分才穿透到 Thanos，由 Thanos 从各个内网 Prometheus 分片里 select 并合并结果，最后回填缓存。" >}}
+![公网请求不直连内网 Prometheus：Trickster 先按时间对齐做缓存命中，未命中的部分才穿透到 Thanos，由 Thanos 从各个内网 Prometheus 分片里 select 并合并结果，最后回填缓存。](/images/posts/grafana/211-a-look-inside-gitlabs-public-dashboards/01-flow.svg)
 
 最初那套「用 federation 把数据搬到外部 Prometheus」的思路，与最终采用的「第三副本 + Thanos 统一查询」在隔离方式上完全不同：
 
-{{< figure src="/images/posts/grafana/211-a-look-inside-gitlabs-public-dashboards/02-compare.svg" caption="左边是复制数据（多一份存储、多一条链路，且 federation 本身不 scale）；右边是复制采集、共享查询（数据仍只在内网，公网只拿到查询结果的切片），后者也是 GitLab 后来能继续水平分片的前提。" >}}
+![左边是复制数据（多一份存储、多一条链路，且 federation 本身不 scale）；右边是复制采集、共享查询（数据仍只在内网，公网只拿到查询结果的切片），后者也是 GitLab 后来能继续水平分片的前提。](/images/posts/grafana/211-a-look-inside-gitlabs-public-dashboards/02-compare.svg)
 
 ## 加一点 Trickster
 

@@ -59,17 +59,17 @@ x86 与 ARM 构建之间的主要差别在于我们用于数据编码的库。x8
 
 最初的 CPU profiling 证实了这一猜想，并显示出使用 [gozstd](https://github.com/valyala/gozstd) 库带来的性能提升：
 
-[](/blog/vm-on-arm/cpu_before_optimize.webp)优化前 VictoriaMetrics 的 CPU 使用
+[](https://victoriametrics.com/blog/vm-on-arm/cpu_before_optimize.webp)优化前 VictoriaMetrics 的 CPU 使用
 
-[](/blog/vm-on-arm/cpu_optimized.webp)优化后 VictoriaMetrics 的 CPU 使用
+[](https://victoriametrics.com/blog/vm-on-arm/cpu_optimized.webp)优化后 VictoriaMetrics 的 CPU 使用
 
 优化后的 ARM 与 x86 版本在磁盘 IO 占用上几乎一致：
 
-[](/blog/vm-on-arm/disk_usage.webp)benchmark 期间的磁盘写入/读取
+[](https://victoriametrics.com/blog/vm-on-arm/disk_usage.webp)benchmark 期间的磁盘写入/读取
 
 x86 版本的查询性能比优化后的 ARM 快约 10%，比未优化的 ARM 快约 25%：
 
-[](/blog/vm-on-arm/query_performance.webp)benchmark 期间的查询延迟
+[](https://victoriametrics.com/blog/vm-on-arm/query_performance.webp)benchmark 期间的查询延迟
 
 下图汇总了三种构建在关键指标上的差距：
 

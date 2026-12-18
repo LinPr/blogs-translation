@@ -32,7 +32,7 @@
 
 这个可视化一开始很简单：看起来很像柱状图。有最小值和最大值，每根条的颜色取决于定义的阈值以及分配给阈值的颜色。
 
-{{< figure src="/images/posts/grafana/170-sneak-preview-of-new-visualizations-coming-to-grafana/01-compare.svg" caption="同一个面板容器里两种单值可视化的差别：圆形 Gauge 受限于正方形区域，Bar Gauge 能沿长边铺满，并可以按 series 横向堆叠。" >}}
+![同一个面板容器里两种单值可视化的差别：圆形 Gauge 受限于正方形区域，Bar Gauge 能沿长边铺满，并可以按 series 横向堆叠。](/images/posts/grafana/170-sneak-preview-of-new-visualizations-coming-to-grafana/01-compare.svg)
 
 *（截图：Bar Gauge 基础款，纵向排列）*
 
@@ -86,7 +86,7 @@
 
 ## 试用并反馈
 
-新的 Bar Gauge 面板将在下一个 Grafana 版本（v6.2）中以 beta 形式发布，但你现在就可以下载最新的 [nightly build](/grafana/download/nightly) 试用。然后在你的[配置 / 环境变量设置](/docs/installation/configuration/)里启用 alpha 面板。
+新的 Bar Gauge 面板将在下一个 Grafana 版本（v6.2）中以 beta 形式发布，但你现在就可以下载最新的 [nightly build](https://grafana.com/grafana/download/nightly) 试用。然后在你的[配置 / 环境变量设置](https://grafana.com/docs/installation/configuration/)里启用 alpha 面板。
 
 ```
 [panels]

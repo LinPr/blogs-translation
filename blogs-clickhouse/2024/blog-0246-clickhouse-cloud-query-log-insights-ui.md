@@ -51,7 +51,7 @@ ClickHouse Cloud 里的 SQL console 对此稍有改善（至少视觉上是这�
 * **目标 #3** —— 简化那些依赖 query log 的查询调试与优化流程
 * **目标 #4** —— 从 query log 中给出基于上下文的「智能」建议与洞察，进一步简化查询调试与优化
 
-{{< figure src="/images/posts/clickhouse/blog-0246-clickhouse-cloud-query-log-insights-ui/01-flow.svg" caption="Query Insights 的读取链路：每条查询在每个副本各写一份记录，界面这一层统一用 clusterAllReplicas() 聚合后再渲染成指标与图表。" >}}
+![Query Insights 的读取链路：每条查询在每个副本各写一份记录，界面这一层统一用 clusterAllReplicas() 聚合后再渲染成指标与图表。](/images/posts/clickhouse/blog-0246-clickhouse-cloud-query-log-insights-ui/01-flow.svg)
 
 ## 采取迭代式的做法
 

@@ -100,8 +100,7 @@ spec:
 
 下图示意一份 ClusterClass 如何被多个 Cluster 复用：
 
-{{< figure src="/images/posts/kubernetes/403-capi-clusterclass-and-managed-topologies/01-class-to-clusters.svg"
-    caption="ClusterClass 只定义形状，Cluster 通过 topology.class 引用它并给出自己的副本数与版本。" >}}
+![ClusterClass 只定义形状，Cluster 通过 topology.class 引用它并给出自己的副本数与版本。](/images/posts/kubernetes/403-capi-clusterclass-and-managed-topologies/01-class-to-clusters.svg)
 
 ## 托管拓扑（Managed Topologies）
 
@@ -142,8 +141,7 @@ Cluster API 的全部能力——可扩展性、生命周期自动化、稳定�
 
 控制器如何把单个 `Cluster` 展开成一组下层对象：
 
-{{< figure src="/images/posts/kubernetes/403-capi-clusterclass-and-managed-topologies/02-managed-topology.svg"
-    caption="托管拓扑的 reconcile 链路：Cluster 只写意图，CAPI 控制器读取 ClusterClass 模板后创建并持续对齐控制面、工作节点与基础设施对象。" >}}
+![托管拓扑的 reconcile 链路：Cluster 只写意图，CAPI 控制器读取 ClusterClass 模板后创建并持续对齐控制面、工作节点与基础设施对象。](/images/posts/kubernetes/403-capi-clusterclass-and-managed-topologies/02-managed-topology.svg)
 
 > 💡 **译注**：为什么要把「形状」和「实例」拆成两个对象？因为集群配置的真正痛点是**配置漂移**——每个集群各自一份 YAML，改一处就要改 N 份，时间一长谁也不知道哪个集群是最新模板。ClusterClass 把模板集中成一份只读的「类」，Cluster 只保留差异化参数（副本数、版本、节点池大小），于是升级模板只改一处、所有引用它的集群在下一次 reconcile 时被拉回一致状态。这也是后来 Cluster API 引入「类继承 / 变量覆盖」的动机所在。
 

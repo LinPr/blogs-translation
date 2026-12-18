@@ -22,7 +22,7 @@
 
 ## 欢迎回到 TimeShift
 
-本周的大新闻：**Grafana v5.0 已经合入 master 分支，并且可以在 nightly 构建里跑起来了**。我们非常兴奋能把这一版交给社区，也期待收到大家对新特性和改进的反馈——说好说坏都欢迎。下面这段视频里可以看到，有几个改动相当大，目标都是改善工作流、团队组织、权限管理和整体使用体验。看视频，然后[自己下载一个 nightly 构建试试](/grafana/download?pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text)。
+本周的大新闻：**Grafana v5.0 已经合入 master 分支，并且可以在 nightly 构建里跑起来了**。我们非常兴奋能把这一版交给社区，也期待收到大家对新特性和改进的反馈——说好说坏都欢迎。下面这段视频里可以看到，有几个改动相当大，目标都是改善工作流、团队组织、权限管理和整体使用体验。看视频，然后[自己下载一个 nightly 构建试试](https://grafana.com/grafana/download?pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text)。
 
 v5.0 的重点改动：
 
@@ -51,7 +51,7 @@ v5.0 的重点改动：
 
 ## 来自博客圈
 
-[**用 Prometheus 和 Grafana 监控 MySQL**](https://www.youtube.com/watch?v=mTmzPnAj-iE&list=PLeoxx10paaAn_xHJ5wBhnBJyW_d5G7-Bl&index=17)：Julien Pivotto（他也会在 GrafanaCon EU 上演讲）上个月做了一场关于用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text) 加 Grafana 监控 MySQL 的分享，讲得很好，slides 也可以看。
+[**用 Prometheus 和 Grafana 监控 MySQL**](https://www.youtube.com/watch?v=mTmzPnAj-iE&list=PLeoxx10paaAn_xHJ5wBhnBJyW_d5G7-Bl&index=17)：Julien Pivotto（他也会在 GrafanaCon EU 上演讲）上个月做了一场关于用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text) 加 Grafana 监控 MySQL 的分享，讲得很好，slides 也可以看。
 
 [**监控你的 Docker 容器**](https://blog.eleven-labs.com/fr/monitorer-ses-containers-docker/)：`docker stats` 给出的信息通常不足以有效管理容器。这篇文章讨论如何用 cAdvisor、Prometheus 和 Grafana 摸清 Docker 的性能状况。
 
@@ -119,7 +119,7 @@ Grafana Kubernetes App 用来监控 Kubernetes 集群的性能。它包含四张
 
 告诉我们你怎么看 timeShift。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_26&pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text)发帖。发现了我漏掉的文章？发给我。帮我们把 timeShift 做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_26&pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_26&pg=timeshiftgrafanabuzz-1w-issue-26&plcmt=in-text)。
 
 ---
 

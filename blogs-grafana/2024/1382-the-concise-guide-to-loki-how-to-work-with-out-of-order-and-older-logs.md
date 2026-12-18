@@ -21,15 +21,15 @@
 
 ---
 
-跟这个项目待久一些的人可能还记得，有一段时期 [Loki](/oss/loki/?pg=blog&plcmt=body-txt) 会拒绝任何比它已收到的日志行更早的日志。这确实简化了 Loki 的内部实现，但对很多真实场景来说是个很大的不便。
+跟这个项目待久一些的人可能还记得，有一段时期 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 会拒绝任何比它已收到的日志行更早的日志。这确实简化了 Loki 的内部实现，但对很多真实场景来说是个很大的不便。
 
-这个不便如此之大，以致我们几年前决定解决它。当时 Owen Diehl 写了一篇很好的[博客](/blog/2021/12/03/new-feature-in-loki-2.4-no-more-ordering-constraint/?pg=blog&plcmt=body-txt)，详细说明了解决方案里涉及的工程考量。如果你想了解方案是怎么造出来的细枝末节，那篇很值得一读，但高层总结大致是这样的：工程永远充满取舍，我们试图在性能、运营成本与功能之间找到平衡，从而给出我们认为对 Loki 及其用户最有效的方案。
+这个不便如此之大，以致我们几年前决定解决它。当时 Owen Diehl 写了一篇很好的[博客](https://grafana.com/blog/2021/12/03/new-feature-in-loki-2.4-no-more-ordering-constraint/?pg=blog&plcmt=body-txt)，详细说明了解决方案里涉及的工程考量。如果你想了解方案是怎么造出来的细枝末节，那篇很值得一读，但高层总结大致是这样的：工程永远充满取舍，我们试图在性能、运营成本与功能之间找到平衡，从而给出我们认为对 Loki 及其用户最有效的方案。
 
 今天这篇文章我想聊聊这些取舍 —— 不太关注我们*为什么*做这些取舍，而更多关注它们*如何*影响你使用 Loki 的方式。我会用一些动画来帮助可视化它的工作机制，并解释当你把更早的日志摄入 Loki 时应该预期什么。所以系好安全带，准备迎接：「简明排序指南」！
 
 ## 乱序摄入如何工作
 
-正如我在[本系列第一篇](/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=blog&plcmt=body-txt)中所述，Loki 的设计重点是摄入时高速、低成本。它也一般预期在处理较新的数据（也就是它收到的数据的时间戳在距离当前时间几秒到几分钟之内）。因此，我们做乱序方案的首要目标，是确保 Loki 在合理时间内接受并存储延迟到达的日志。
+正如我在[本系列第一篇](https://grafana.com/blog/2023/12/11/open-source-log-monitoring-the-concise-guide-to-grafana-loki/?pg=blog&plcmt=body-txt)中所述，Loki 的设计重点是摄入时高速、低成本。它也一般预期在处理较新的数据（也就是它收到的数据的时间戳在距离当前时间几秒到几分钟之内）。因此，我们做乱序方案的首要目标，是确保 Loki 在合理时间内接受并存储延迟到达的日志。
 
 我们把「合理的时间」定义为一小时。技术上说它被定义为 `max_chunk_age/2`，但你应该像我们在 Grafana Labs 那样把 `max_chunk_age` 设为两小时（后面会细说）。Loki 对乱序日志摄入的规则是这样的：
 
@@ -51,7 +51,7 @@
 
 ### 摄入更早的数据
 
-在 Loki 配置的 [limits\_config](/docs/loki/latest/configure/?pg=blog&plcmt=body-txt#limits_config) 部分，有两个设置控制旧数据的摄入：
+在 Loki 配置的 [limits\_config](https://grafana.com/docs/loki/latest/configure/?pg=blog&plcmt=body-txt#limits_config) 部分，有两个设置控制旧数据的摄入：
 
 
 ```
@@ -72,7 +72,7 @@ reject_old_samples_max_age: 1w
 max_chunk_age / 2
 ```
 
-`max_chunk_age` 可以在 [ingester 配置](/docs/loki/latest/configure/?pg=blog&plcmt=body-txt#ingester)中找到。
+`max_chunk_age` 可以在 [ingester 配置](https://grafana.com/docs/loki/latest/configure/?pg=blog&plcmt=body-txt#ingester)中找到。
 
 这里的默认值是两小时。我*强烈不建议*通过提高这个值来扩大乱序窗口。在 Grafana Labs 我们不这么运行 Loki，所以我也没法轻易告诉你你会遇到什么挑战。我建议尝试用 labels 把 stream 分开，让它们能被分别摄入。
 
@@ -96,7 +96,7 @@ Loki 这样设计，是因为我们知道 ingester 允许的 `max_chunk_age` 是
 
 希望这有助于解释 Loki 中乱序日志摄入与旧日志摄入是如何工作的。我们确实努力在「支持 Loki 的典型用例」与「照顾其他用例」之间找到恰当平衡 —— 并且尽量不增加成本、不牺牲性能。
 
-如果你想了解更多，可以看看[我的 Grafana Labs 作者页面](/author/ed/?pg=the-concise-guide-to-loki-how-to-work-with-out-of-order-and-older-logs&plcmt=in-text)，发现我们 Loki 指南的其他篇目！
+如果你想了解更多，可以看看[我的 Grafana Labs 作者页面](https://grafana.com/author/ed/?pg=the-concise-guide-to-loki-how-to-work-with-out-of-order-and-older-logs&plcmt=in-text)，发现我们 Loki 指南的其他篇目！
 
 下图对比了「在乱序窗口内」与「超出窗口」两种情况的处理结果：
 
@@ -125,7 +125,7 @@ Loki 这样设计，是因为我们知道 ingester 允许的 `max_chunk_age` 是
 
 > 💡 **译注**：Loki 之所以对乱序这么敏感，是因为它把同一 stream 的日志按时间顺序追加到 chunk 里，chunk 一旦被封存就不可改写。允许任意乱序意味着要么频繁回写已封存的 chunk，要么保留大量开放 chunk，两者都会破坏 Loki「摄入快、成本低」的设计目标。所以它的折中方案是「允许一小时的乱序缓冲」，超过这个范围就只能靠 labels 把数据拆成不同 stream 来绕开。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

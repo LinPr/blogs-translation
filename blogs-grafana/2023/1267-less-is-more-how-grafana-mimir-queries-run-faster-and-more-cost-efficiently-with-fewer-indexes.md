@@ -17,7 +17,7 @@
 
 ## 导读
 
-过去六个月里，我们一直在优化 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)（用于长期指标存储的开源 TSDB）的查询性能。首先，我们通过流式返回结果解决了 Mimir store-gateway 组件中的大部分内存不足（OOM）错误，这在[之前的博客](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)中讨论过。我们也写过[我们如何从 store-gateway 中移除 mmap](/blog/2023/07/17/improving-query-performance-in-grafana-mimir-why-we-dropped-mmap-from-the-store-gateway/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)，结果健康检查超时基本消失了。（全文分 3 个小节展开。）
+过去六个月里，我们一直在优化 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)（用于长期指标存储的开源 TSDB）的查询性能。首先，我们通过流式返回结果解决了 Mimir store-gateway 组件中的大部分内存不足（OOM）错误，这在[之前的博客](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)中讨论过。我们也写过[我们如何从 store-gateway 中移除 mmap](https://grafana.com/blog/2023/07/17/improving-query-performance-in-grafana-mimir-why-we-dropped-mmap-from-the-store-gateway/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)，结果健康检查超时基本消失了。（全文分 3 个小节展开。）
 
 ---
 
@@ -35,11 +35,11 @@
 
 ### 用持续性能分析定位 OOM
 
-我们使用 [Grafana Pyroscope](https://github.com/grafana/pyroscope)——这个[开源的持续性能分析平台](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)——每 15 秒抓取并存储一次 store-gateway 的内存 profile。这帮助我们看到代码中哪些函数占用了最多的在用内存，因而对 OOM 贡献最大。
+我们使用 [Grafana Pyroscope](https://github.com/grafana/pyroscope)——这个[开源的持续性能分析平台](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)——每 15 秒抓取并存储一次 store-gateway 的内存 profile。这帮助我们看到代码中哪些函数占用了最多的在用内存，因而对 OOM 贡献最大。
 
 我们拿不到 OOM 发生那一刻的内存使用状态。但我们可以分析 OOM 之前的内存使用情况，以及其他只是内存使用出现尖峰、而没有真正 OOM 的 store-gateway 副本的内存使用情况。
 
-我们的发现令人惊讶。高达 95% 的内存被序列 ID（也叫 "postings"）占据——它们是 64 位整数，用于在 TSDB block 中标识一条时间序列。（关于它们在 Prometheus 查询中扮演什么角色，详见[之前的博客](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)。）
+我们的发现令人惊讶。高达 95% 的内存被序列 ID（也叫 "postings"）占据——它们是 64 位整数，用于在 TSDB block 中标识一条时间序列。（关于它们在 Prometheus 查询中扮演什么角色，详见[之前的博客](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)。）
 
 序列 ID 本应相比序列标签与样本 chunk 的大小可以忽略不计，但出于某种原因并非如此。下面的 profile 显示，在一个 store-gateway 副本中，函数 `fetchPostings` 占用了总 16GiB 堆内存中的 15.2GiB。同样重要的是要注意，抓取到的序列 ID 并不只是查询实际返回的那些序列的 ID，它们还包括查询执行中间步骤抓取的 ID，后面我们会更详细地看到。
 
@@ -91,7 +91,7 @@ sum(avg_over_time(successful_requests_total:rate5m{service="cortex", slo="writes
 
 更让人恼火的是，对于上面这条查询，`cluster=~".+"` 匹配器实际上并没有过滤掉任何序列。换句话说，即使用户不带这个匹配器去跑那条查询，结果也是一样的。我们把这类匹配器称为"**宽匹配器（broad matchers）**"。特别是这个 `cluster` 匹配器，它带来 640MB 的成本，却完全没改变查询结果。
 
-除此之外，查询有时会带上多个宽匹配器（例如 `namespace=~".+"` 与 `pod=~".+"`）。它们通常是从 Grafana 仪表盘的[模板变量](/docs/grafana/latest/dashboards/variables/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text#templates)里溜进来的——那些变量被设成了包含所有取值。有时这些宽匹配器一条序列都过滤不掉，有时能过滤掉几条。
+除此之外，查询有时会带上多个宽匹配器（例如 `namespace=~".+"` 与 `pod=~".+"`）。它们通常是从 Grafana 仪表盘的[模板变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text#templates)里溜进来的——那些变量被设成了包含所有取值。有时这些宽匹配器一条序列都过滤不掉，有时能过滤掉几条。
 
 那么，当查询里出现宽匹配器时，我们该如何优化 Mimir？
 
@@ -158,15 +158,15 @@ sum(avg_over_time(successful_requests_total:rate5m{service="cortex", slo="writes
 
 在我们关于 Grafana Mimir 优化的博客系列中，我们展示了如何通过在 store-gateway（负责查询长期存储的组件）上的工作来改善 Grafana Mimir 的查询体验。
 
-第一篇博客中，我们介绍了[结果流式返回](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，它显著缓解了 store-gateway 中查询的内存复杂度。这项工作之后，store-gateway 能服务大得多的查询，其内存占用也不再是响应大小的函数。
+第一篇博客中，我们介绍了[结果流式返回](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，它显著缓解了 store-gateway 中查询的内存复杂度。这项工作之后，store-gateway 能服务大得多的查询，其内存占用也不再是响应大小的函数。
 
-接下来，我们处理了 [store-gateway 如何从磁盘读取文件](/blog/2023/07/17/improving-query-performance-in-grafana-mimir-why-we-dropped-mmap-from-the-store-gateway/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)。我们消除了 golang 中 mmap 的不可预测行为，最终让 store-gateway 的性能更一致，并减少了并发用户查询之间的相互干扰。
+接下来，我们处理了 [store-gateway 如何从磁盘读取文件](https://grafana.com/blog/2023/07/17/improving-query-performance-in-grafana-mimir-why-we-dropped-mmap-from-the-store-gateway/?pg=less-is-more-how-grafana-mimir-queries-run-faster-and-more-cost-efficiently-with-fewer-indexes&plcmt=in-text)。我们消除了 golang 中 mmap 的不可预测行为，最终让 store-gateway 的性能更一致，并减少了并发用户查询之间的相互干扰。
 
 最后，正如本文所描述的，我们优化了一类特定的查询——它们最终被证明比我们预想的更耗资源。我们利用 Prometheus TSDB block 索引的特定布局，优化了 store-gateway 使用倒排索引的方式，消除了不必要的查找。
 
 随着我们继续打磨 Grafana Mimir 的查询体验，我们已经识别出一些工作，要让 querier 组件中的 PromQL 求值以流式方式完成。这与 store-gateway 中的流式化工作类似，但还会改善对最近摄入样本的查询方式，并把查询的内存足迹与其结果大小解耦。敬请期待未来 Mimir 版本中的更多改进！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)** 是上手指标、日志、追踪与仪表盘最简便的方式。我们有一个慷慨的永久免费层级，以及适配各种用例的付费方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)** 是上手指标、日志、追踪与仪表盘最简便的方式。我们有一个慷慨的永久免费层级，以及适配各种用例的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

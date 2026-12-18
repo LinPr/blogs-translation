@@ -275,7 +275,7 @@ promise.then((result) => {
 
 查看[开发者文档](https://developer.luzmo.com/guide/embedding--component-api-reference)了解更多可定制项！
 
-{{< figure src="/images/posts/clickhouse/blog-0147-building-user-facing-dashboards-with-clickhouse-and-luzmo/01-flow.svg" caption="嵌入鉴权的关键在服务端：后端用 API key/token 换取带 parameter_overrides 的 embed token，浏览器只拿 id + token 渲染组件，永远看不到主凭据，也就无法自行扩大数据可见范围。" >}}
+![嵌入鉴权的关键在服务端：后端用 API key/token 换取带 parameter_overrides 的 embed token，浏览器只拿 id + token 渲染组件，永远看不到主凭据，也就无法自行扩大数据可见范围。](/images/posts/clickhouse/blog-0147-building-user-facing-dashboards-with-clickhouse-and-luzmo/01-flow.svg)
 
 ## 资源
 

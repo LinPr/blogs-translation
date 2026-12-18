@@ -37,7 +37,7 @@
 
 ## 来自博客圈
 
-[**一套面向 Docker 宿主机、容器与容器化服务的监控方案**](https://stefanprodan.com/2016/a-monitoring-solution-for-docker-hosts-containers-and-containerized-services/)：Stefan 在找一个可自托管的开源监控方案。面对越来越多的开源 TSDB，他讲了自己为什么选 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-14&plcmt=in-text)，并完整走了一遍他如何监控 Docker 宿主机、容器与服务。
+[**一套面向 Docker 宿主机、容器与容器化服务的监控方案**](https://stefanprodan.com/2016/a-monitoring-solution-for-docker-hosts-containers-and-containerized-services/)：Stefan 在找一个可自托管的开源监控方案。面对越来越多的开源 TSDB，他讲了自己为什么选 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-14&plcmt=in-text)，并完整走了一遍他如何监控 Docker 宿主机、容器与服务。
 
 [**用 ES、Beats、Logstash 和 Grafana 做实时 API 性能监控**](https://medium.com/aubergine-solutions/real-time-api-performance-monitoring-with-es-beat-logstash-and-grafana-21f67655f41e)：随着 API 成为业务的核心，监控 API 性能变得极其重要。Hiren 最近为一个项目搭了实时的 API 响应时间监控，并分享了实施方案与配置。
 
@@ -138,7 +138,7 @@ Sven Klemm 提交了一个 PR，为 Grafana 增加新的 Postgres 数据源，�
 
 你怎么看？希望在这里看到什么？在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_14&pg=timeshiftgrafanabuzz-1w-issue-14&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_14&pg=timeshiftgrafanabuzz-1w-issue-14&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_14&pg=timeshiftgrafanabuzz-1w-issue-14&plcmt=in-text)。
 
 > 💡 **译注**：读这类 2017 年的周报，最有价值的不是当时的发布公告，而是「问题形状」的留存——插件兼容、SQL 直连的取舍、IoT 时序数据的聚合下推，这三件事在 Grafana 后来的版本里都还在被反复处理，只是换成了更明确的机制（插件签名与版本校验、backend 数据源插件、Mimir/Loki 这类专用后端）。把当年的临时方案和今天的正式机制对着看，比单读一篇新功能公告更能理解这个项目为什么会变成现在这样。
 

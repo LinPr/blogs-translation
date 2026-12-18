@@ -22,7 +22,7 @@ Grafana Agent 的 Flow 模式把遥测管道从「写 YAML 配置块」变成「
 
 [Grafana Agent v0.30](https://github.com/grafana/agent/releases/tag/v0.30.0) 来了！
 
-过去几个 Grafana Agent 版本对我们来说都相当激动人心。我们推出了 [Agent Flow](/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/)，作为一种配置、运行和调试遥测管道的新方式。我们还宣布了 [OpenTelemetry Collector 组件](/blog/2022/11/09/grafana-agent-0.29.0-release-new-opentelemetry-components/)，以扩展我们的 [Big Tent](/blog/2022/11/01/watch-grafana-labs-ceo-co-founder-raj-dutt-discuss-why-companies-need-observability/) 理念，让用户能在 Prometheus 与 OTel 两个生态之间无缝切换。
+过去几个 Grafana Agent 版本对我们来说都相当激动人心。我们推出了 [Agent Flow](https://grafana.com/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/)，作为一种配置、运行和调试遥测管道的新方式。我们还宣布了 [OpenTelemetry Collector 组件](https://grafana.com/blog/2022/11/09/grafana-agent-0.29.0-release-new-opentelemetry-components/)，以扩展我们的 [Big Tent](https://grafana.com/blog/2022/11/01/watch-grafana-labs-ceo-co-founder-raj-dutt-discuss-why-companies-need-observability/) 理念，让用户能在 Prometheus 与 OTel 两个生态之间无缝切换。
 
 最新的这个版本延续了这股势头：引入用于构建日志流水线的 Loki 组件，并宣布 Flow 模式进入 Beta！
 
@@ -61,8 +61,7 @@ loki.write "onprem" {
 
 下图是这段配置对应的数据流：
 
-{{< figure src="/images/posts/grafana/1081-grafana-agent-v0-30-flow-adds-support-for-logging-pipelines-and-graduates-to-beta/01-logging-pipeline.svg"
-    caption="组件通过引用串联：discovery.file 输出 targets，loki.source.file 读取后交给 loki.write 的 receiver；变换环节（loki.relabel / loki.process）插在这条链路的中间。" >}}
+![组件通过引用串联：discovery.file 输出 targets，loki.source.file 读取后交给 loki.write 的 receiver；变换环节（loki.relabel / loki.process）插在这条链路的中间。](/images/posts/grafana/1081-grafana-agent-v0-30-flow-adds-support-for-logging-pipelines-and-graduates-to-beta/01-logging-pipeline.svg)
 
 我们已经计划增加用于在 Loki 日志与 OpenTelemetry logs 之间互相转换的组件，敬请期待后续消息。
 

@@ -21,27 +21,27 @@
 
 ---
 
-> *说明：这篇博客在 2023 年 11 月做过更新。我们还发布了[这篇博客的更新版本](/blog/2024/08/27/how-to-quickly-gain-operational-insights-using-grafana-cloud-integrations/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)，讲的是用 Grafana Alloy（我们对 OpenTelemetry Collector 的开源发行版，内置 Prometheus pipeline）配合 Grafana Cloud integrations。我们的开源遥测 Agent Grafana Agent 和 Grafana Agent Operator 现已废弃。*
+> *说明：这篇博客在 2023 年 11 月做过更新。我们还发布了[这篇博客的更新版本](https://grafana.com/blog/2024/08/27/how-to-quickly-gain-operational-insights-using-grafana-cloud-integrations/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)，讲的是用 Grafana Alloy（我们对 OpenTelemetry Collector 的开源发行版，内置 Prometheus pipeline）配合 Grafana Cloud integrations。我们的开源遥测 Agent Grafana Agent 和 Grafana Agent Operator 现已废弃。*
 
-[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手观测 metrics、logs 和 traces 最省事的方式。
+[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手观测 metrics、logs 和 traces 最省事的方式。
 
 我们说「最省事」是认真的：Grafana Cloud 的设计目标就是让刚入门的可观测性实践者也能用。作为新用户，你不需要一头扎进 Prometheus 的搭建细节里，也不需要从零琢磨怎么画 Grafana dashboard。integrations 就是原因所在。
 
 ## 什么是 Grafana Cloud integrations？
 
-[Integrations](/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt) 把 Grafana Agent、为该技术定制的 Grafana dashboard、以及最佳实践的告警默认值打包在一起，面向 Linux 主机、数据库、NGINX 服务器这类常见的可观测目标。目前大约有 100 种技术可以通过我们的集成开箱即用地被观测，而且这个目录还在不断扩大。
+[Integrations](https://grafana.com/docs/grafana-cloud/integrations/?pg=blog&plcmt=body-txt) 把 Grafana Agent、为该技术定制的 Grafana dashboard、以及最佳实践的告警默认值打包在一起，面向 Linux 主机、数据库、NGINX 服务器这类常见的可观测目标。目前大约有 100 种技术可以通过我们的集成开箱即用地被观测，而且这个目录还在不断扩大。
 
 那它是怎么运作的？
 
-首先登录你的 Grafana Cloud 账号。如果还没有，今天就可以[注册一个永久免费账号](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。接着点 **+ Connect data** 按钮开始，你会进入 Connections 控制台，这里可以在数据源插件、可观测性集成、自定义数据方案，以及 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Synthetic Monitoring](/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) 这类 Grafana Cloud 应用之间做选择。按 “integration” 过滤，找到你想观测的技术。为了演示，我选的是 [Linux Server](/solutions/linux-node/monitor/?pg=blog&plcmt=body-txt)。
+首先登录你的 Grafana Cloud 账号。如果还没有，今天就可以[注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。接着点 **+ Connect data** 按钮开始，你会进入 Connections 控制台，这里可以在数据源插件、可观测性集成、自定义数据方案，以及 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/monitor-public-endpoints/?pg=blog&plcmt=body-txt) 这类 Grafana Cloud 应用之间做选择。按 “integration” 过滤，找到你想观测的技术。为了演示，我选的是 [Linux Server](https://grafana.com/solutions/linux-node/monitor/?pg=blog&plcmt=body-txt)。
 
-文档里有一份[快速上手指南](/docs/grafana-cloud/quickstart/agent_linuxnode/?pg=blog&plcmt=body-txt)，完整走了一遍在 Linux 节点上配置指标采集的流程。
+文档里有一份[快速上手指南](https://grafana.com/docs/grafana-cloud/quickstart/agent_linuxnode/?pg=blog&plcmt=body-txt)，完整走了一遍在 Linux 节点上配置指标采集的流程。
 
 用上集成之后，你几分钟内就能跑起一套基于 Prometheus 和 Grafana 的可观测性栈，包含 Agent、预配置好的 dashboard 和告警默认值。这里涉及好几块内容，我们逐个说。
 
 ## 什么是 Grafana Agent？
 
-[Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 负责采集观测数据并发送到 Grafana Cloud。它基于 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)，同时也兼容 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 生态和 [Grafana 开源栈](/oss/?pg=blog&plcmt=body-txt)（Loki、Grafana、Tempo、Mimir、Pyroscope）。
+[Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 负责采集观测数据并发送到 Grafana Cloud。它基于 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)，同时也兼容 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 生态和 [Grafana 开源栈](https://grafana.com/oss/?pg=blog&plcmt=body-txt)（Loki、Grafana、Tempo、Mimir、Pyroscope）。
 
 这个 Agent 使用的是一个代码子集，只保留与托管指标交互相关的部分，具体包括：
 
@@ -52,8 +52,7 @@
 
 开始时，把 Agent 安装到你想采集指标的那台节点上。你可以在基础设施的多台节点上安装多个 Agent 实例。Grafana Cloud integrations 会引导你完成 Agent 的配置，把采集到的指标发往 Grafana Cloud 里的集中式数据存储。
 
-{{< figure src="/images/posts/grafana/576-how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/01-integration-pipeline.svg"
-    caption="集成打通的四个环节：节点上的 exporter 被 Agent scrape，经 WAL 缓冲后 remote_write 到 Grafana Cloud 的集中指标库，dashboard 与告警在云端用 PromQL 查询。" >}}
+![集成打通的四个环节：节点上的 exporter 被 Agent scrape，经 WAL 缓冲后 remote_write 到 Grafana Cloud 的集中指标库，dashboard 与告警在云端用 PromQL 查询。](/images/posts/grafana/576-how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/01-integration-pipeline.svg)
 
 Agent 的用途并不局限于按集成采集和发送指标，集成只是让这个过程更简单。你也可以配置 Agent 去抓取已有的 [Prometheus exporters](https://prometheus.io/docs/instrumenting/exporters/)，再把这些指标发到集中式数据存储。有经验的用户会喜欢这种灵活性：既能继续用自己熟悉的 exporter，又能享受用 Agent 完成这些事的简洁。
 
@@ -63,19 +62,19 @@ Agent 的用途并不局限于按集成采集和发送指标，集成只是让�
 
 ## Grafana Cloud 集成自带的 dashboard 展示什么？
 
-安装一个集成时，至少会自动安装一个该集成对应的 [Grafana dashboard](/docs/grafana/latest/dashboards/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)。这个 dashboard 已经准备好展示 Agent 送来的指标——甚至在你还没把 Agent 配好、跑起来之前就已经装好了。数据一到，图表和其他可视化几分钟内就会开始有内容。最棒的一点是：这不是随便什么数据，展示的是针对该技术的最佳实践监控面板。很多集成还会提供多个 dashboard，甚至包含日志。
+安装一个集成时，至少会自动安装一个该集成对应的 [Grafana dashboard](https://grafana.com/docs/grafana/latest/dashboards/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)。这个 dashboard 已经准备好展示 Agent 送来的指标——甚至在你还没把 Agent 配好、跑起来之前就已经装好了。数据一到，图表和其他可视化几分钟内就会开始有内容。最棒的一点是：这不是随便什么数据，展示的是针对该技术的最佳实践监控面板。很多集成还会提供多个 dashboard，甚至包含日志。
 
 集成提供的 dashboard 展示的是一组精心挑选的面板，目标是给你流畅、有用的体验。等你经验多了，也可以创建自己的 dashboard，甚至做出同时展示多个数据源指标的面板！不过一开始，你什么都不用做，只需享受集成已经带好的东西。
 
 ## Grafana Cloud integrations 自带哪些告警默认值？
 
-[Grafana Cloud 告警](/docs/grafana-cloud/alerts/grafana-cloud-alerting/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)不会自动发出去。集成里包含一组精挑细选的规则，帮你起步——什么时候该告警、怎么告、发给谁。这些策划好的默认规则让上手告警这件事容易得多。
+[Grafana Cloud 告警](https://grafana.com/docs/grafana-cloud/alerts/grafana-cloud-alerting/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text)不会自动发出去。集成里包含一组精挑细选的规则，帮你起步——什么时候该告警、怎么告、发给谁。这些策划好的默认规则让上手告警这件事容易得多。
 
 这里的默认规则和你自己创建的规则都使用 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/)。
 
 集成给告警提供了一个起点，但你并不受限于它自带的那几条规则，也不必只用 PromQL；你同样可以创建自己的规则。
 
-你可以创建或上传一份使用 [Prometheus Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) 的 YAML 配置来创建告警。这些告警走 Prometheus 风格的告警规则，既可以基于 Prometheus 指标，也可以基于 [Loki](/oss/loki/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text) 日志数据来配置。熟悉 Prometheus 的人会喜欢这一点：recording rule 和 alerting rule 两种类型都支持，且配置方式与标准 Prometheus 规则一致。
+你可以创建或上传一份使用 [Prometheus Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) 的 YAML 配置来创建告警。这些告警走 Prometheus 风格的告警规则，既可以基于 Prometheus 指标，也可以基于 [Loki](https://grafana.com/oss/loki/?pg=how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations&plcmt=in-text) 日志数据来配置。熟悉 Prometheus 的人会喜欢这一点：recording rule 和 alerting rule 两种类型都支持，且配置方式与标准 Prometheus 规则一致。
 
 ## 为什么应该用 Grafana Cloud integrations？
 
@@ -89,7 +88,7 @@ Grafana Cloud integrations 提供：
 
 当然，你完全可以自建一套 Grafana 实例，但要达到 Grafana Cloud 提供的同等能力，需要投入大量时间和精力。反过来说，等你积累了经验、想做点与众不同的东西时，你依然可以在集成提供的基础上做配置和扩展。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们最近给慷慨的永久免费套餐加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们最近给慷慨的永久免费套餐加了新功能，包括三个用户可使用全部 Enterprise 插件。此外还有适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 > 💡 **译注**：这篇是 2021 年的入门教程，读的时候要把「当时的选择」和「现在的选择」分开：文中 Agent 的四块职责（发现、抓取、WAL、remote write）在 Alloy 里变成了一个个可组合的 component，概念没变，装配方式变了。
 

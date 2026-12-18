@@ -23,19 +23,19 @@
 
 > 本文经过更新，以反映 Wavefront 数据源插件在 Grafana Cloud 用户中可用性的变化。
 
-*大家好，我是 Grafana Labs 解决方案工程团队的 Eldin。之前的文章里你可能读到过 [ObservabilityCON](/about/events/observabilitycon/2020/) 的发布消息，或者 [ServiceNow 插件](/blog/2020/10/01/new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/) 最新更新的速览。本周的文章由 Mike 来写，他负责我们的 Wavefront 插件。——Eldin*
+*大家好，我是 Grafana Labs 解决方案工程团队的 Eldin。之前的文章里你可能读到过 [ObservabilityCON](https://grafana.com/about/events/observabilitycon/2020/) 的发布消息，或者 [ServiceNow 插件](https://grafana.com/blog/2020/10/01/new-features-in-the-servicenow-plugin-for-grafana-table-query-annotations-and-more/) 最新更新的速览。本周的文章由 Mike 来写，他负责我们的 Wavefront 插件。——Eldin*
 
-大家好！我是 Mike J.，Grafana Labs 解决方案工程团队里比较新的成员。今天我要展示我们最新的心头好之一：Enterprise 插件 [Wavefront](/grafana/plugins/grafana-wavefront-datasource)。
+大家好！我是 Mike J.，Grafana Labs 解决方案工程团队里比较新的成员。今天我要展示我们最新的心头好之一：Enterprise 插件 [Wavefront](https://grafana.com/grafana/plugins/grafana-wavefront-datasource)。
 
 ## Wavefront 特别在哪里
 
 2020 年初，Wavefront 团队被并入 VMware 现代应用业务单元下新组建的「Tanzu」产品组合。虽然它的正式名字是「[VMware Tanzu Observability by Wavefront](https://www.wavefront.com/)」，但大多数人还是简单叫它 Wavefront——一个高扩展、高查询速度的指标可观测性 SaaS，拥有一流的直方图支持、一流的查询语言，以及为消费 Spring Boot 应用分布式追踪数据而做的易用性设计。对需要规模和速度的组织来说，它确实很擅长自己该做的事。而成为 Tanzu 产品组合的一部分之后，它能与 TMC（Tanzu Mission Control）集成，用来管理你的 Kubernetes 集群。总而言之，非常酷的技术。
 
-借助 Grafana 的 Wavefront 插件，你既能用上 Wavefront 里你喜欢的一切，又能把其它数据源集中在一起并排可视化。结果是什么？就是那种灵活的[单窗格视图](/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/)——衡量系统与应用健康状况的底层指标摆在一起，可以快速做关联和排障，缩短 [MTTR](/blog/2019/07/02/pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops/)。
+借助 Grafana 的 Wavefront 插件，你既能用上 Wavefront 里你喜欢的一切，又能把其它数据源集中在一起并排可视化。结果是什么？就是那种灵活的[单窗格视图](https://grafana.com/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/)——衡量系统与应用健康状况的底层指标摆在一起，可以快速做关联和排障，缩短 [MTTR](https://grafana.com/blog/2019/07/02/pro-tips-how-to-decrease-mttr-and-increase-uptime-with-grafana-and-victorops/)。
 
 ## 开箱即用的 Kubernetes 面板
 
-随这次发布一起提供的，还有开箱即用的 Kubernetes 面板。需要注意的是，这些面板是为 Wavefront/Telegraf agent 设计的，并不支持 [Prometheus](/oss/prometheus/) 或其它 Kubernetes 插桩方式（下面「混合环境」用例里会细说）。下图是我个人 minikube Kubernetes 集群上的 Wavefront 数据在 Grafana 里的样子。首先是集群、节点、Pod 与容器的总览：
+随这次发布一起提供的，还有开箱即用的 Kubernetes 面板。需要注意的是，这些面板是为 Wavefront/Telegraf agent 设计的，并不支持 [Prometheus](https://grafana.com/oss/prometheus/) 或其它 Kubernetes 插桩方式（下面「混合环境」用例里会细说）。下图是我个人 minikube Kubernetes 集群上的 Wavefront 数据在 Grafana 里的样子。首先是集群、节点、Pod 与容器的总览：
 
 *（原文此处是一张截图：Grafana 中的 Kubernetes 总览面板。）*
 
@@ -83,7 +83,7 @@
 
 ## 开始使用
 
-上手很简单。把 Wavefront 插件[安装](/docs/grafana/latest/plugins/installation/)到 Grafana 之后，进入 **Configuration > Data Sources > Add data source** 把 Wavefront 配置成数据源，填好认证信息，数据源就可以查询了。
+上手很简单。把 Wavefront 插件[安装](https://grafana.com/docs/grafana/latest/plugins/installation/)到 Grafana 之后，进入 **Configuration > Data Sources > Add data source** 把 Wavefront 配置成数据源，填好认证信息，数据源就可以查询了。
 
 和 Wavefront 本身很像，Grafana 的查询编辑器支持两种模式：Raw Queries 和点选式的 Query Builder。如果你不熟悉 Wavefront，Query Builder 绝对是更好的选择；如果你是 Wavefront 老手，raw 模式会让你倍感亲切，因为它提供的正是你早已习惯的那套语法。
 
@@ -97,15 +97,15 @@ Wavefront 插件的模板变量配置非常强大。使用变量能让最终用�
 
 ## 几个小技巧
 
-- 点开 **Permissions** 标签页可以启用[数据源权限](/docs/grafana/latest/permissions/datasource_permissions/)。这是 Enterprise 特性，能控制谁能看到、谁能查询你特定的 Wavefront 数据源。
+- 点开 **Permissions** 标签页可以启用[数据源权限](https://grafana.com/docs/grafana/latest/permissions/datasource_permissions/)。这是 Enterprise 特性，能控制谁能看到、谁能查询你特定的 Wavefront 数据源。
 - 如果构造 Wavefront 查询时记不住指标名和它的分支，用插件的**自动补全**。
-- 一定要用上插件对 [annotations](/grafana/plugins/grafana-wavefront-datasource#using-annotations) 的支持。annotation 是时间序列图上的告警浮层，以弹窗形式显示，包含告警名称和一个直达 Wavefront 中该告警的链接。
+- 一定要用上插件对 [annotations](https://grafana.com/grafana/plugins/grafana-wavefront-datasource#using-annotations) 的支持。annotation 是时间序列图上的告警浮层，以弹窗形式显示，包含告警名称和一个直达 Wavefront 中该告警的链接。
 
-{{< figure src="/images/posts/grafana/516-the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/01-mixed-estate.svg" caption="混合数据源查询：面板选 –Mixed– 后，query A 用 Wavefront 的 formula、query B 用 PromQL，两条结果回到同一张时间序列图上。" >}}
+![混合数据源查询：面板选 –Mixed– 后，query A 用 Wavefront 的 formula、query B 用 PromQL，两条结果回到同一张时间序列图上。](/images/posts/grafana/516-the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/01-mixed-estate.svg)
 
-Wavefront Enterprise 插件对拥有 [Grafana Cloud](/products/cloud/) 账号或 [Grafana Enterprise](/products/enterprise/grafana/) 授权的用户开放。想了解更多或开始使用，请看 [Wavefront 解决方案页](/solutions/wavefront/visualize/) 或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Wavefront)。
+Wavefront Enterprise 插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/) 授权的用户开放。想了解更多或开始使用，请看 [Wavefront 解决方案页](https://grafana.com/solutions/wavefront/visualize/) 或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Wavefront)。
 
-*如果你还没有在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册，免费试用 Grafana Cloud Pro 14 天*](/auth/sign-up/create-user?cta=Wavefront)*，不限指标、日志、追踪与用户数，长期保留，并且可以使用一个 Enterprise 插件。*
+*如果你还没有在用 Grafana Cloud——上手可观测性最省事的方式——*[*现在注册，免费试用 Grafana Cloud Pro 14 天*](https://grafana.com/auth/sign-up/create-user?cta=Wavefront)*，不限指标、日志、追踪与用户数，长期保留，并且可以使用一个 Enterprise 插件。*
 
 ---
 

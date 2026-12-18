@@ -80,12 +80,12 @@
 
 下图对比了这次讨论中两种装配路径：salt 时代按厂商分叉的脚本，与 ansible 期望的「最小镜像 + 单一收敛」：
 
-{{< figure src="/images/posts/kubernetes/032-weekly-kubernetes-community-hangout_23/01-compare.svg" caption="左侧是 salt 时代的分叉结构：GCE、AWS、Vagrant 各自用脚本处理证书与网络；右侧是 ansible 的目标结构：一条 SSH 收敛链路把最小镜像变成可运行节点，代价是全量重跑与 241 步的复杂度。" >}}
+![左侧是 salt 时代的分叉结构：GCE、AWS、Vagrant 各自用脚本处理证书与网络；右侧是 ansible 的目标结构：一条 SSH 收敛链路把最小镜像变成可运行节点，代价是全量重跑与 241 步的复杂度。](/images/posts/kubernetes/032-weekly-kubernetes-community-hangout_23/01-compare.svg)
 
 > 💡 **译注**：为什么「ansible 没有 client」这句话是这次讨论的关键？因为有 client 的配置管理工具（如 salt、Chef）需要在目标机上常驻一个 agent，而 agent 自身的安装、升级、证书引导又变成新的自举问题——集群还没起来，你就得先让每台机器能跑起 agent。ansible 走 SSH+Python 的路子，把「机器上要预装什么」压到了近乎零，这对「用最小镜像起机器」这个目标是决定性的。但代价也很直接：没有常驻 agent 就没有本地状态，一切靠重跑全部任务来收敛，于是在 241 步的规模下，改一个证书参数就要把整条链路再走一遍。这个取舍后来被 kubeadm 用另一条路绕开——既不引入 agent，也不用通用配置管理工具，而是把「拉集群」写成一个专用程序，用 `phase` 子命令让你只重跑某一段。
 
-- [←上一篇](/blog/2015/07/strong-simple-ssl-for-kubernetes/)
-- [下一篇→](/blog/2015/07/the-growing-kubernetes-ecosystem/)
+- [←上一篇](https://kubernetes.io/blog/2015/07/strong-simple-ssl-for-kubernetes/)
+- [下一篇→](https://kubernetes.io/blog/2015/07/the-growing-kubernetes-ecosystem/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

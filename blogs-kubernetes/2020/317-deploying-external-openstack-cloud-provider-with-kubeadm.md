@@ -82,9 +82,9 @@ hostnamectl set-hostname master1
 
 接下来我们按官方文档，用 kubeadm 安装 docker 与 Kubernetes。
 
-按[容器运行时](/docs/setup/production-environment/container-runtimes/)文档中的步骤安装 Docker。
+按[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)文档中的步骤安装 Docker。
 
-注意，Kubernetes 的[最佳实践是使用 systemd 作为 cgroup driver](/docs/setup/production-environment/container-runtimes/#cgroup-drivers)。如果你使用内部容器镜像仓库，请把它们加进 docker 配置。
+注意，Kubernetes 的[最佳实践是使用 systemd 作为 cgroup driver](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers)。如果你使用内部容器镜像仓库，请把它们加进 docker 配置。
 
 ```
 # Install Docker CE
@@ -131,7 +131,7 @@ systemctl restart docker
 systemctl enable docker
 ```
 
-按[安装 kubeadm](/docs/setup/production-environment/tools/kubeadm/install-kubeadm/) 文档中的步骤安装 kubeadm。
+按[安装 kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/) 文档中的步骤安装 kubeadm。
 
 ```
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
@@ -166,7 +166,7 @@ lsmod | grep br_netfilter
 modprobe br_netfilter
 ```
 
-关于如何创建单 control-plane 集群，官方文档见[用 kubeadm 创建单 control-plane 集群](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。
+关于如何创建单 control-plane 集群，官方文档见[用 kubeadm 创建单 control-plane 集群](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/)。
 
 我们大体上遵循那份文档，但为 cloud provider 增加一些额外配置。为了更清楚，我们给 control-plane 节点使用一份 `kubeadm-config.yml`。在这份配置里，我们指定使用外部 OpenStack cloud provider，以及它的配置文件在哪里。我们还在 apiserver 的 runtime config 中启用了 storage API，这样就能在 Kubernetes 中把 OpenStack 卷用作持久卷。
 
@@ -423,8 +423,7 @@ kubeadm join  --config kubeadm-config.yml
 
 到这个阶段，我们就有了一个带外部 OpenStack cloud provider 的可用 Kubernetes 集群。provider 告诉 Kubernetes Kubernetes 节点与 OpenStack 虚机之间的映射关系。当 Kubernetes 想把一个持久卷挂到某个 Pod 上时，它可以借助这张映射判断该 Pod 运行在哪台 OpenStack 虚机上，并把底层的 OpenStack 卷挂到那台虚机上。
 
-{{< figure src="/images/posts/kubernetes/317-deploying-external-openstack-cloud-provider-with-kubeadm/01-cloud-provider.svg"
-    caption="外部 provider 的初始化：kubeadm 拉起的节点带 uninitialized 污点，CCM 查询 OpenStack 后写入 ProviderID 并去掉污点，节点才进入可调度状态。" >}}
+![外部 provider 的初始化：kubeadm 拉起的节点带 uninitialized 污点，CCM 查询 OpenStack 后写入 ProviderID 并去掉污点，节点才进入可调度状态。](/images/posts/kubernetes/317-deploying-external-openstack-cloud-provider-with-kubeadm/01-cloud-provider.svg)
 
 > 💡 **译注**：为什么要费劲把 provider 拆成「外部」？因为树内的 cloud provider 代码编译在 kube-controller-manager 里，云厂商的 API 变更、认证方式、配额逻辑只能跟着 Kubernetes 的发版节奏走，云厂商无法独立发布。改成外部组件后，CCM 变成一个普通工作负载，可以单独升级、单独发版。代价就是本文这一堆手工步骤：节点不会自动初始化，必须由 CCM 主动查询云 API 把 `ProviderID` 打到 Node 对象上——而 `ProviderID` 正是「Pod 跑在哪台虚机」这张映射的锚点，没有它，Cinder 卷根本不知道该挂到哪。
 
@@ -745,8 +744,7 @@ spec:
 
 Pod 运行起来后，卷会被挂载到该 Pod 上。回到 OpenStack 看，就能看到这个 Cinder 卷已经挂到 Pod 所在的那台 worker 节点上。
 
-{{< figure src="/images/posts/kubernetes/317-deploying-external-openstack-cloud-provider-with-kubeadm/02-cinder-csi.svg"
-    caption="同样是两段式：CSI controller 侧负责在 Cinder 建卷并挂到虚机，node 插件负责把设备绑定进 Pod 的挂载命名空间。" >}}
+![同样是两段式：CSI controller 侧负责在 Cinder 建卷并挂到虚机，node 插件负责把设备绑定进 Pod 的挂载命名空间。](/images/posts/kubernetes/317-deploying-external-openstack-cloud-provider-with-kubeadm/02-cinder-csi.svg)
 
 ```
 # openstack volume show 6b5f3296-b0eb-40cd-bd4f-2067a0d6287f

@@ -25,7 +25,7 @@
 
 下图是这 13 个项目在分类上的分布：
 
-{{< figure src="/images/posts/cncf/1266-exploring-cloud-native-projects-in-sandbox-13-arrivals-from-2024-h2/01-sandbox-map.svg" caption="2024 H2 进入 CNCF Sandbox 的 13 个项目按官方分类的分布：安全合规、调度编排、服务网格各有 2 个，其余七个方向各 1 个。" >}}
+![2024 H2 进入 CNCF Sandbox 的 13 个项目按官方分类的分布：安全合规、调度编排、服务网格各有 2 个，其余七个方向各 1 个。](/images/posts/cncf/1266-exploring-cloud-native-projects-in-sandbox-13-arrivals-from-2024-h2/01-sandbox-map.svg)
 
 ## 安全与合规
 
@@ -214,7 +214,7 @@ OVN-Kubernetes 是 Red Hat OpenShift Container Platform 的默认 CNI（对上�
 
 下图把这套控制面到数据面的翻译链路串起来：
 
-{{< figure src="/images/posts/cncf/1266-exploring-cloud-native-projects-in-sandbox-13-arrivals-from-2024-h2/02-ovn-k8s-planes.svg" caption="OVN-Kubernetes 默认模式：K8s 对象经 ovnkube-master 转成 OVN 逻辑实体存入 NBDB，northd 编译成逻辑流写入 sbdb，各节点上的 ovn-controller 再翻译成 OpenFlow 下发给 OVS。" >}}
+![OVN-Kubernetes 默认模式：K8s 对象经 ovnkube-master 转成 OVN 逻辑实体存入 NBDB，northd 编译成逻辑流写入 sbdb，各节点上的 ovn-controller 再翻译成 OpenFlow 下发给 OVS。](/images/posts/cncf/1266-exploring-cloud-native-projects-in-sandbox-13-arrivals-from-2024-h2/02-ovn-k8s-planes.svg)
 
 ## 可观测性
 

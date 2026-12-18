@@ -36,7 +36,7 @@ Prometheus 是云原生监控事实上的标准。它的工作方式非常简单
 
 一个利用上述特性的、大规模多应用架构的示例可能长这样：
 
-[](/blog/opentelemetry-prometheus-and-more/metrics_monitoring.webp)*监控架构*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/metrics_monitoring.webp)*监控架构*
 
 > 💡 **译注**：这里的关键分野是「采集」与「存储/查询」的解耦。传统单体 Prometheus 把两者绑在一起，因此受单机容量限制；一旦把数据通过 remote write 推给远端存储（Thanos、Mimir、VictoriaMetrics 之类），采集侧就可以退化成无状态的 agent 集群，按目标数量水平扩展，而存储侧独立扩展。这也解释了为什么下文 benchmark 里要专门对比「守护模式」的 Prometheus。
 
@@ -113,7 +113,7 @@ OpenTelemetry 带来许多概念，例如 Signal，它指的是某一类遥测�
 
 整体的 benchmark 架构如下：
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark_setup.webp)*Benchmark 架构*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark_setup.webp)*Benchmark 架构*
 
 下图示意本次 benchmark 的拓扑：
 
@@ -143,15 +143,15 @@ OpenTelemetry 带来许多概念，例如 Signal，它指的是某一类遥测�
 
 首先，作为基线，我们跑了几天的 benchmark，以确定各个被测对象的资源占用。
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-1-resource.webp)*结果 #1 的 CPU 与内存*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-1-resource.webp)*结果 #1 的 CPU 与内存*
 
 看起来把 **Prometheus** 从 **2.x** 升级到 **3.x** 并不能帮你省下任何 CPU 或内存。而且 Prometheus 是所有被测对象中内存占用最高的。**OpenTelemetry Collector** 作为数据采集 agent，CPU 开销非常高，内存占用也相对较高。
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-1-traffic.webp)*结果 #1 的流量*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-1-traffic.webp)*结果 #1 的流量*
 
 网络流量反映了不同协议的效率。由于各被测对象抓取的是同一批目标，入流量基本一致。出流量显示，**Prometheus 3.x 中的 remote write 2.0 相比 remote write 1.0 节省了 40% 的带宽**。OTLP 的效率也不算高。vmagent 使用 [VictoriaMetrics remote write 协议](https://docs.victoriametrics.com/vmagent/#victoriametrics-remote-write-protocol)，它是 Prometheus remote write 1.0 的一个变体，用不同的压缩算法 [zstd](https://github.com/valyala/gozstd) 替代了效率较低的 [Snappy](https://github.com/google/snappy)，从而显著节省带宽。
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-1-disk.webp)*结果 #1 的磁盘*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-1-disk.webp)*结果 #1 的磁盘*
 
 实例上的磁盘占用包括操作系统占用的空间，以及各被测对象产生的持久化数据。磁盘占用的波动反映了被测对象的使用情况。
 
@@ -179,7 +179,7 @@ service:
 
 通过添加 `extensions: [pprof]`，我们采集了 OpenTelemetry Collector 的 [profile 样本](../../202412-otlp-remote-write/otel-profile.prof)。剖析结果告诉我们，OpenTelemetry Collector 在抓取操作上花的时间更多，因此可以合理推断开销来自 **Prometheus receiver**。
 
-[](/blog/opentelemetry-prometheus-and-more/otel-profile.webp)*对 OpenTelemetry Collector 做剖析*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/otel-profile.webp)*对 OpenTelemetry Collector 做剖析*
 
 考虑到以 Prometheus 文本格式抓取指标并不是 OpenTelemetry（Collector）的主要功能，这些性能缺陷看起来是合理的。优化它会是一个有趣的过程，但这不是本文的重点。
 
@@ -187,11 +187,11 @@ service:
 
 于是我们重新设计了 OpenTelemetry Collector 的数据采集流程，并考察它在**推送模式**下采集数据时的资源占用。新架构如下：
 
-[](/blog/opentelemetry-prometheus-and-more/otel_setup.webp)*OpenTelemetry Collector 的搭建*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/otel_setup.webp)*OpenTelemetry Collector 的搭建*
 
 **OpenTelemetry Collector helper** 仍然用 Prometheus receiver 抓取 Node exporter 的指标。数据随后由 OTLP exporter 以每秒 40 次请求、不做批处理的方式导出到 OpenTelemetry Collector。
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-otel-receiver.webp)*对 OpenTelemetry Collector 做 benchmark*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-otel-receiver.webp)*对 OpenTelemetry Collector 做 benchmark*
 
 通过对比我们发现，在这种模式下，OpenTelemetry Collector 的 CPU 占用下降了 1.56 倍，内存占用下降了 3.23 倍。
 
@@ -199,13 +199,13 @@ service:
 
 vmagent 定制版 remote write 1.0 的极低带宽占用让我们很意外，于是我们尝试把 zstd 也整合进 remote write 2.0。在 Prometheus 3.x 源码中做了一些简单修改后，我们观察到了以下结果：
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-prometheus-vmagent-zstd.webp)*带 zstd 的 Prometheus 3.x*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-prometheus-vmagent-zstd.webp)*带 zstd 的 Prometheus 3.x*
 
 借助 zstd，remote write 2.0 的带宽占用降低了 30%。我们本以为压缩算法的变化会影响 CPU 占用。然而在相同工作负载下，CPU 占用仅上升了 4%，可以忽略不计。可以合理认为，对于关心带宽、把基础设施分布到多个云厂商、需要跨可用区传输数据的用户，zstd 提供了显著价值。
 
 ### 完整结果
 
-[](/blog/opentelemetry-prometheus-and-more/benchmark-full.webp)*Benchmark 结果*
+[](https://victoriametrics.com/blog/opentelemetry-prometheus-and-more/benchmark-full.webp)*Benchmark 结果*
 
 benchmark 结果也可以在这里查看：[snapshots.raintank.io](https://snapshots.raintank.io/dashboard/snapshot/HS3eUWxbt8sjwyOByd6WclWElEAyUUMv?orgId=0)。
 
@@ -221,14 +221,14 @@ benchmark 结果也可以在这里查看：[snapshots.raintank.io](https://snaps
 
 随着 OpenTelemetry 和 Prometheus 不断推出新标准，如果更多 exporter 能增加支持以充分利用它们，新协议会展现出优势。但就目前而言，用户似乎仍有理由沿用既有标准。毕竟迁移与升级带来的不只是收益，还有不可忽视的成本。
 
-- [monitoring](/blog/tags/monitoring/)
-- [time series database](/blog/tags/time-series-database/)
-- [benchmark](/blog/tags/benchmark/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [prometheus](/blog/tags/prometheus/)
-- [vmagent](/blog/tags/vmagent/)
-- [remote write](/blog/tags/remote-write/)
-- [otlp](/blog/tags/otlp/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [time series database](https://victoriametrics.com/blog/tags/time-series-database/)
+- [benchmark](https://victoriametrics.com/blog/tags/benchmark/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [remote write](https://victoriametrics.com/blog/tags/remote-write/)
+- [otlp](https://victoriametrics.com/blog/tags/otlp/)
 
 ---
 

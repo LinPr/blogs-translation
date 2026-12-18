@@ -22,7 +22,7 @@
 
 不管用的是 Grafana 还是别的工具，dashboard 泛滥（dashboard sprawl）都是真问题。当用户涨到几千、dashboard 也涨到几千时，你自然会想更多地了解这个工具在组织里是怎么被使用的。毕竟，dashboard 如果没人用，它就帮不到任何人。
 
-管理大型安装正是 [Grafana Enterprise](/products/enterprise/) 增强 Grafana 的方向之一，而我们在 [7.0 中推出的 usage insights](/docs/grafana/latest/guides/whats-new-in-v7-0/#usage-insights-and-presence-indicator) 是其中的关键部分。
+管理大型安装正是 [Grafana Enterprise](https://grafana.com/products/enterprise/) 增强 Grafana 的方向之一，而我们在 [7.0 中推出的 usage insights](https://grafana.com/docs/grafana/latest/guides/whats-new-in-v7-0/#usage-insights-and-presence-indicator) 是其中的关键部分。
 
 最初我们试着用一个自定义数据源插件，收集每次查询的相关数据。看起来可行，于是我们去问客户，客户确认：这对他们有用。
 
@@ -32,7 +32,7 @@
 
 ## Dashboard 使用情况洞察
 
-usage insights 最直观的用法是「dashboard 里的 dashboard」视图——[dashboard insights](/docs/grafana/latest/enterprise/usage-insights/)。你能看到某个 dashboard 被用了多少、产生了多少错误、谁在用、谁在改。这些信息能帮你发现不健康的 dashboard。而如果某个 dashboard 你出于某种原因想删掉，它也能帮你找出还在用它的活跃用户，好在删除前先通知到人。
+usage insights 最直观的用法是「dashboard 里的 dashboard」视图——[dashboard insights](https://grafana.com/docs/grafana/latest/enterprise/usage-insights/)。你能看到某个 dashboard 被用了多少、产生了多少错误、谁在用、谁在改。这些信息能帮你发现不健康的 dashboard。而如果某个 dashboard 你出于某种原因想删掉，它也能帮你找出还在用它的活跃用户，好在删除前先通知到人。
 
 我们既想在这里给出尽可能多的信息，又希望它可理解，而且特别在意它能上能下地扩展。这意味着要尽量少存数据。我们不想过度依赖清理脚本——它们 I/O 密集、会破坏数据库索引，本身就是潜在的可扩展性问题。通过去重并限制 usage insights 数据的增长，我们能用极低的 CPU、I/O、内存和磁盘成本提供重要洞察。代价是，我们没法把 usage insights 当作数据源来做自定义查询。
 
@@ -58,7 +58,7 @@ usage insights 的路线图上想做的事有上百万件，所以必须不断�
 
 你可以把 Grafana 跑在从树莓派到 IBM 大型机、再到巨型 Kubernetes 集群的任何地方。所以最大的挑战之一是：确保资源很少的 Grafana 用户不会被 usage insights 拖垮，同时仍然提供有用的洞察，让你能以最适合组织的方式使用 Grafana。这也是我们在持续改进的方向。
 
-虽然还有很多属于未来，但 dashboard 的 usage insights 和用户在线状态指示器已经在 [Grafana Enterprise 7](/products/enterprise/) 里默认开启，你可以直接去看自己 dashboard 的那些数字了。
+虽然还有很多属于未来，但 dashboard 的 usage insights 和用户在线状态指示器已经在 [Grafana Enterprise 7](https://grafana.com/products/enterprise/) 里默认开启，你可以直接去看自己 dashboard 的那些数字了。
 
 ---
 

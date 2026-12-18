@@ -259,7 +259,7 @@ async function get_all_rows(table, lower_bound) {
 
 你可以[在这里](https://perspective-clickhouse.vercel.app/)试玩最终的应用。
 
-{{< figure src="/images/posts/clickhouse/blog-0848-streaming-real-time-visualizations-clickhouse-apache-arrow-perpsective/01-flow.svg" caption="两条取数路径：实时模式每 30–50ms 轮询一次、以 Arrow 格式取一个滑动窗口，只保留最新 2 万行；速度测试模式用 ArrowStream 边收边喂，浏览器端按批次更新 Perspective table 与 view。">}}
+![两条取数路径：实时模式每 30–50ms 轮询一次、以 Arrow 格式取一个滑动窗口，只保留最新 2 万行；速度测试模式用 ArrowStream 边收边喂，浏览器端按批次更新 Perspective table 与 view。](/images/posts/clickhouse/blog-0848-streaming-real-time-visualizations-clickhouse-apache-arrow-perpsective/01-flow.svg)
 
 ## 结论
 

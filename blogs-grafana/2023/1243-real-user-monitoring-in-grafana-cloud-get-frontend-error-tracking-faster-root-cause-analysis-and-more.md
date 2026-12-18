@@ -43,7 +43,7 @@ Web 应用的前端是用户直接交互的那部分。它是你交付给客户�
 
 现代前端应用在终端用户设备上运行的代码越来越多，因此也越来越复杂。用户可能从各种设备、浏览器和操作系统访问你的站点，这让「始终保证兼容」几乎不可能。网络带宽与 CPU 不同的用户，体验到的性能也可能不同。前端依赖的第三方集成越来越多，又额外增加了出 bug 的风险。前端发生的事越多，可能出错的地方就越多。
 
-[Frontend Observability](/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 通过在 Grafana Cloud 中开箱即用地测量并报告 [Web Vitals](/docs/grafana-cloud/frontend-observability/navigate-frontend-observability/?pg=blog&plcmt=body-txt)——例如 Time to First Byte（TTFB）、Largest Contentful Paint（LCP）、First Input Delay（FID）与 Cumulative Layout Shift（CLS）——让你即时理解真实的终端用户体验。你还可以按任何对你的业务有意义的维度（设备类型、应用版本、session ID）对数据做「切片与分块」，并下钻查看某类用户如何与你的站点交互。
+[Frontend Observability](https://grafana.com/products/cloud/frontend-observability-for-real-user-monitoring/?pg=blog&plcmt=body-txt) 通过在 Grafana Cloud 中开箱即用地测量并报告 [Web Vitals](https://grafana.com/docs/grafana-cloud/frontend-observability/navigate-frontend-observability/?pg=blog&plcmt=body-txt)——例如 Time to First Byte（TTFB）、Largest Contentful Paint（LCP）、First Input Delay（FID）与 Cumulative Layout Shift（CLS）——让你即时理解真实的终端用户体验。你还可以按任何对你的业务有意义的维度（设备类型、应用版本、session ID）对数据做「切片与分块」，并下钻查看某类用户如何与你的站点交互。
 
 ## 快速识别并解决前端错误
 
@@ -94,7 +94,7 @@ Frontend Observability 还能按应用名、浏览器类型、时间范围等参
 
 不同的受众可能对前端性能数据有不同的视图需求。例如 SRE 可能关注前端应用是否满足 SLA，而产品负责人可能想知道前端性能对转化率或其他业务 KPI 的影响。
 
-Frontend Observability 的数据存储在 Grafana Cloud Logs——一个高度可扩展的日志监控方案，由 Grafana Loki 驱动，使用 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询。这让你能灵活地把日志形式的前端性能数据转换成与 Prometheus 兼容的指标，并创建自定义 Grafana 仪表盘，与团队和干系人分享。例如，你可以把前端性能数据与来自多个数据源的应用、业务与基础设施性能数据关联起来，获得「单一窗格」视图，看清软件性能如何影响业务表现。
+Frontend Observability 的数据存储在 Grafana Cloud Logs——一个高度可扩展的日志监控方案，由 Grafana Loki 驱动，使用 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询。这让你能灵活地把日志形式的前端性能数据转换成与 Prometheus 兼容的指标，并创建自定义 Grafana 仪表盘，与团队和干系人分享。例如，你可以把前端性能数据与来自多个数据源的应用、业务与基础设施性能数据关联起来，获得「单一窗格」视图，看清软件性能如何影响业务表现。
 
 ## Frontend Observability 中的真实用户监控如何工作
 
@@ -119,9 +119,9 @@ Frontend Observability 现在对所有 Grafana Cloud 用户正式可用，包括
 3. 按说明把 Grafana Faro Web SDK 加到你的应用中。
 4. 享受开箱即用的终端用户体验洞察！
 
-完整的实现细节与最佳实践，请参见我们的 [Frontend Observability 文档](/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt)。
+完整的实现细节与最佳实践，请参见我们的 [Frontend Observability 文档](https://grafana.com/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt)。
 
-*还不是 Grafana Cloud 用户？你可以[注册一个免费账户](/auth/sign-up/create-user?pg=blog-frontend-observability&plcmt=in-text)，其中包含每月 5 万次前端会话，以及更多。*
+*还不是 Grafana Cloud 用户？你可以[注册一个免费账户](https://grafana.com/auth/sign-up/create-user?pg=blog-frontend-observability&plcmt=in-text)，其中包含每月 5 万次前端会话，以及更多。*
 
 ---
 

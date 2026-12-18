@@ -23,15 +23,15 @@
 
 当我在[去年 11 月底加入 k6 团队](https://www.youtube.com/watch?v=zcYeboT5FYE&list=PLJdv3RhAQXNHsC8OOV3ZjwZvC9tRoAYF2)时，脑子里最先冒出来的问题是：「它和 JMeter 比起来怎么样？」我来自性能测试咨询背景，过去几年里 JMeter 一直是我毫无疑问的首选工具。
 
-那么我为什么会在 k6 的地盘上谈我有多喜欢 JMeter？首先，k6 团队相当开放透明，尤其是在 k6 还有哪些地方可以改进这件事上；其次，我想分享自己愿意把 k6 当作[负载测试](/load-testing/?pg=k6-vs-jmeter-comparison&plcmt=in-text)工具来探索的理由——也正是这些理由，最终说服我加入了做它的团队。
+那么我为什么会在 k6 的地盘上谈我有多喜欢 JMeter？首先，k6 团队相当开放透明，尤其是在 k6 还有哪些地方可以改进这件事上；其次，我想分享自己愿意把 k6 当作[负载测试](https://grafana.com/load-testing/?pg=k6-vs-jmeter-comparison&plcmt=in-text)工具来探索的理由——也正是这些理由，最终说服我加入了做它的团队。
 
 ## JMeter 是什么？
 
-[JMeter](https://jmeter.apache.org/) 是 [Apache 基金会](https://www.apache.org/)完全用 Java 构建的开源[负载测试工具](/load-testing/load-testing-tools/?pg=k6-vs-jmeter-comparison&plcmt=in-text)。它于 1998 年首次发布，当年引起轰动，是因为它敢于挑战那些更流行但收费的负载测试工具：别人卖大价钱的东西，它直接免费公开给所有人使用。虽然脚本也可以用代码扩展，但 JMeter 里大部分脚本工作是通过 UI 完成的。截至本文写作时，JMeter 的最新版本是 5.4。
+[JMeter](https://jmeter.apache.org/) 是 [Apache 基金会](https://www.apache.org/)完全用 Java 构建的开源[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=k6-vs-jmeter-comparison&plcmt=in-text)。它于 1998 年首次发布，当年引起轰动，是因为它敢于挑战那些更流行但收费的负载测试工具：别人卖大价钱的东西，它直接免费公开给所有人使用。虽然脚本也可以用代码扩展，但 JMeter 里大部分脚本工作是通过 UI 完成的。截至本文写作时，JMeter 的最新版本是 5.4。
 
 ## k6 是什么？
 
-k6 是 [Load Impact](https://loadimpact.com) 于 2017 年发布的开源[负载测试工具](https://github.com/grafana/k6)。LoadImpact 此前的业务由 SaaS 平台（即今天的 [Grafana Cloud k6](/products/cloud/k6/?pg=k6-vs-jmeter-comparison&plcmt=in-text)）和专业服务两部分组成。k6 用 Go 编写，但脚本用 JavaScript 编写。与 JMeter 的路子相反，k6 的主要卖点是基于代码的脚本编写，以及把开发者体验放在极高的优先级上。k6 的最新版本是 0.30。
+k6 是 [Load Impact](https://loadimpact.com) 于 2017 年发布的开源[负载测试工具](https://github.com/grafana/k6)。LoadImpact 此前的业务由 SaaS 平台（即今天的 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=k6-vs-jmeter-comparison&plcmt=in-text)）和专业服务两部分组成。k6 用 Go 编写，但脚本用 JavaScript 编写。与 JMeter 的路子相反，k6 的主要卖点是基于代码的脚本编写，以及把开发者体验放在极高的优先级上。k6 的最新版本是 0.30。
 
 ## 哪个更好？
 
@@ -49,7 +49,7 @@ JMeter 有 GUI。很多测试团队仅仅凭这一点就决定了负载测试工
 
 我一直认为 JMeter 对用户友好，但一位做开发的朋友最近指出：你第一次打开 JMeter 时看到的 Test Plan 界面，完全没有提示你该怎么创建一个 HTTP sampler，也没有任何一个图标能往 test plan 里添加元素。你得自己摸索一阵才会发现，右键点击 test plan，或者走 **Edit** > **Add**，才会弹出你真正需要的「Add」菜单。他说得有道理：UI 的好坏在某种程度上是主观的。但我仍然认为，对非开发者来说，摸索一个 UI 肯定比摸索一段代码更容易。
 
-k6 的工具本身不带 GUI，但 [k6 Test Builder](/docs/k6/latest/using-k6/test-authoring/test-builder/?pg=k6-vs-jmeter-comparison&plcmt=in-text) 是免费提供的。它是一个用 GUI 界面创建测试的方式，虽然它被放在 k6 cloud 里，但使用它不需要任何订阅。不过它的功能没有 JMeter 那么完整。
+k6 的工具本身不带 GUI，但 [k6 Test Builder](https://grafana.com/docs/k6/latest/using-k6/test-authoring/test-builder/?pg=k6-vs-jmeter-comparison&plcmt=in-text) 是免费提供的。它是一个用 GUI 界面创建测试的方式，虽然它被放在 k6 cloud 里，但使用它不需要任何订阅。不过它的功能没有 JMeter 那么完整。
 
 JMeter 还开箱支持大量协议与特性。下面是 JMeter [官方列出的支持协议](https://jmeter.apache.org/index.html)：
 
@@ -66,9 +66,9 @@ JMeter 还开箱支持大量协议与特性。下面是 JMeter [官方列出的�
 
 作为对比，k6 支持以下协议：
 
-- Web - HTTP/1.1、[HTTP/2](/docs/k6/latest/using-k6/protocols/http-2/?pg=k6-vs-jmeter-comparison&plcmt=in-text)（Java、NodeJS、PHP、[ASP.NET](http://ASP.NET)，……）
-- [WebSockets](/docs/k6/latest/using-k6/protocols/websockets/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
-- [gRPC](/docs/k6/latest/using-k6/protocols/grpc/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
+- Web - HTTP/1.1、[HTTP/2](https://grafana.com/docs/k6/latest/using-k6/protocols/http-2/?pg=k6-vs-jmeter-comparison&plcmt=in-text)（Java、NodeJS、PHP、[ASP.NET](http://ASP.NET)，……）
+- [WebSockets](https://grafana.com/docs/k6/latest/using-k6/protocols/websockets/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
+- [gRPC](https://grafana.com/docs/k6/latest/using-k6/protocols/grpc/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
 - SOAP / REST web services
 
 以上是原生支持的协议。不过两个工具都允许开发第三方插件来扩展协议支持。通过 xk6 构建的 [k6 社区扩展](https://github.com/topics/xk6)数量在增长，但 [JMeter 插件](https://jmeter-plugins.org/)的数量仍然更多。很多情况下，你的应用所使用的协议会直接替你把工具选掉。
@@ -125,7 +125,7 @@ JMeter 本身安装起来也相当容易，但在装 JMeter 之前，你得先�
 
 **插件**
 
-k6 [支持插件](/docs/k6/latest/extensions/?pg=k6-vs-jmeter-comparison&plcmt=in-text)，但插件不是必需的。大多数场景下，k6 的内置功能就绰绰有余。这与 JMeter 形成鲜明对比：在 JMeter 里一切都是插件……连 [Plugin Manager](https://jmeter-plugins.org/wiki/PluginsManager/) 自己都是插件！
+k6 [支持插件](https://grafana.com/docs/k6/latest/extensions/?pg=k6-vs-jmeter-comparison&plcmt=in-text)，但插件不是必需的。大多数场景下，k6 的内置功能就绰绰有余。这与 JMeter 形成鲜明对比：在 JMeter 里一切都是插件……连 [Plugin Manager](https://jmeter-plugins.org/wiki/PluginsManager/) 自己都是插件！
 
 大多数 JMeter 用户会认为，在开始使用之前，有一组标准插件是你应该先下载的。而一个新 JMeter 用户未必知道去哪儿找这些插件，于是开箱体验可能就没那么令人满意。
 
@@ -167,7 +167,7 @@ k6 用 Go 编写，而 Go 在设计上就把性能放在心上。Go 是编译型
 
 > 「在 Java 里创建新线程并不是内存高效的做法。每个线程大约消耗 1 MB 的堆内存，如果你最终开起成千上万个线程，它们会给堆带来巨大压力，并因 out of memory 导致进程退出。另外，如果你想在两个或更多线程之间通信，那是非常困难的。」—— [Keval Patel](https://medium.com/@kevalpatel2106/why-should-you-learn-go-f607681fad65)
 
-{{< figure src="/images/posts/grafana/584-k6-vs-jmeter-comparison/01-threading-model.svg" caption="JMeter 与 k6 的执行模型对比：前者的虚拟用户绑定在 JVM 线程上，等待即阻塞；后者跑在 goroutine 上，由 Go Scheduler 在少量线程上复用调度，因此同样的机器能撑起数量级更多的 VU。" >}}
+![JMeter 与 k6 的执行模型对比：前者的虚拟用户绑定在 JVM 线程上，等待即阻塞；后者跑在 goroutine 上，由 Go Scheduler 在少量线程上复用调度，因此同样的机器能撑起数量级更多的 VU。](/images/posts/grafana/584-k6-vs-jmeter-comparison/01-threading-model.svg)
 
 ### 实践中的性能收益
 
@@ -185,7 +185,7 @@ k6 更低的内存占用，正是它能跑更多虚拟用户、产生更多负�
 
 > 「许多压测人员的常见误解是：要想产生大负载，就必须用分布式执行（把压测分发到多台机器上）。在 k6 里并非如此。」—— [Rafaela Azevedo](https://azevedorafaela.com/2020/07/06/load-tests-jmeter-vs-k6/)
 
-负载测试工具[有很多不同类型](/load-testing/types-of-load-testing/?pg=k6-vs-jmeter-comparison&plcmt=in-text)，但 k6 的不同之处在于它处理硬件资源的方式。单个 k6 进程会高效地用满压测机的所有 CPU 核心。一个 k6 实例通常就足够产生 30,000–40,000 个并发用户（VU）的负载。这个量级的 VU 可以打出每秒 30 万次以上的请求（RPS）。
+负载测试工具[有很多不同类型](https://grafana.com/load-testing/types-of-load-testing/?pg=k6-vs-jmeter-comparison&plcmt=in-text)，但 k6 的不同之处在于它处理硬件资源的方式。单个 k6 进程会高效地用满压测机的所有 CPU 核心。一个 k6 实例通常就足够产生 30,000–40,000 个并发用户（VU）的负载。这个量级的 VU 可以打出每秒 30 万次以上的请求（RPS）。
 
 **不会遇到内存溢出错误**
 
@@ -224,7 +224,7 @@ JMeter 启动时也会弹出这样一条提示。
 
 ### 当你想做目标导向的测试时
 
-一个压测人员在新项目开始时能问的最重要的问题是「为什么」。Test plan 应当直接针对团队做负载测试的理由来制定，而这应当体现在非功能需求里。非功能需求又应当给出可接受性能的边界。这类边界（也就是阈值）的一个常见例子是：测试期间所有事务的平均响应时间低于 3 秒。k6 通过[全局阈值](/docs/k6/latest/using-k6/thresholds/?pg=k6-vs-jmeter-comparison&plcmt=in-text)把这件事做成了脚本里的原生能力，你还可以自定义指标并在阈值里使用：
+一个压测人员在新项目开始时能问的最重要的问题是「为什么」。Test plan 应当直接针对团队做负载测试的理由来制定，而这应当体现在非功能需求里。非功能需求又应当给出可接受性能的边界。这类边界（也就是阈值）的一个常见例子是：测试期间所有事务的平均响应时间低于 3 秒。k6 通过[全局阈值](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=k6-vs-jmeter-comparison&plcmt=in-text)把这件事做成了脚本里的原生能力，你还可以自定义指标并在阈值里使用：
 
 ```js
 import http from 'k6/http';
@@ -323,7 +323,7 @@ JMeter 脚本也可以放上 Git。同一个脚本在 JMeter 里是这样的：
 
 **测试即代码给你控制权**
 
-把脚本写成纯代码，能减少歧义：你不会被糟糕的 UI 设计或第三方插件的 bug 限制住。k6 脚本是 TypeScript 类型的，所以大多数 IDE 在你写脚本时都支持自动补全——相当于代码版的提示气泡，只不过通用得多。k6 脚本还让你可以自由导入并使用 JS 库，从而在别人已经写好的代码上构建。虽然 k6 不是 NodeJS，但甚至有[一些 NodeJS 包](/docs/k6/latest/using-k6/modules/?pg=k6-vs-jmeter-comparison&plcmt=in-text)可以打包给你的脚本用。
+把脚本写成纯代码，能减少歧义：你不会被糟糕的 UI 设计或第三方插件的 bug 限制住。k6 脚本是 TypeScript 类型的，所以大多数 IDE 在你写脚本时都支持自动补全——相当于代码版的提示气泡，只不过通用得多。k6 脚本还让你可以自由导入并使用 JS 库，从而在别人已经写好的代码上构建。虽然 k6 不是 NodeJS，但甚至有[一些 NodeJS 包](https://grafana.com/docs/k6/latest/using-k6/modules/?pg=k6-vs-jmeter-comparison&plcmt=in-text)可以打包给你的脚本用。
 
 **没有外部依赖**
 
@@ -390,10 +390,10 @@ k6 运行不需要 NodeJS 或任何其他东西，这也降低了出现影响脚
 - 本文的视频版总结：[JMeter vs k6: Comparing two popular open source load testing tool](https://youtu.be/noZppBruOSY)
 - [Load tests: Jmeter vs K6](https://azevedorafaela.com/2020/07/06/load-tests-jmeter-vs-k6/)，Rafaela Azevedo。
 - [K6 vs. JMeter - Head2Head](https://www.linkedin.com/pulse/k6-vs-jmeter-head2head-twan-koot/)，Twan Koot。
-- [Olo delivers faster testing and improved collaboration](/success/k6-olo/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
-- [k6 testimonials](/success/?technology=k6&pg=k6-vs-jmeter-comparison&plcmt=in-text)
+- [Olo delivers faster testing and improved collaboration](https://grafana.com/success/k6-olo/?pg=k6-vs-jmeter-comparison&plcmt=in-text)
+- [k6 testimonials](https://grafana.com/success/?technology=k6&pg=k6-vs-jmeter-comparison&plcmt=in-text)
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及面向各种场景的付费方案。[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及面向各种场景的付费方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

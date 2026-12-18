@@ -26,7 +26,7 @@
 
 ## 引言
 
-延续[我们关于为 PostgreSQL 到 ClickHouse 构建变更数据捕获（CDC）管道](/blog/clickhouse-postgresql-change-data-capture-cdc-part-1)的系列，本篇聚焦于搭建一条可用管道所需的步骤与配置。为此我们使用一份同时装载进 Postgres 和 ClickHouse 的示例数据集。把 Postgres 视作事实来源，对它施加插入、更新、删除的混合负载。用一条由 Debezium、ClickHouse Kafka Connect 和物化视图构成的 CDC 管道，我们可以在 ClickHouse 的一张表上以近实时的方式反映这些变更。
+延续[我们关于为 PostgreSQL 到 ClickHouse 构建变更数据捕获（CDC）管道](https://clickhouse.com/blog/clickhouse-postgresql-change-data-capture-cdc-part-1)的系列，本篇聚焦于搭建一条可用管道所需的步骤与配置。为此我们使用一份同时装载进 Postgres 和 ClickHouse 的示例数据集。把 Postgres 视作事实来源，对它施加插入、更新、删除的混合负载。用一条由 Debezium、ClickHouse Kafka Connect 和物化视图构成的 CDC 管道，我们可以在 ClickHouse 的一张表上以近实时的方式反映这些变更。
 
 示例中我们使用 ClickHouse Cloud 集群上的一个开发实例，以及一个 AWS Aurora 的 Postgres 实例。不过这些示例在同等规格的自管集群上也应可以复现。或者，[现在就开通你的 ClickHouse Cloud](https://clickhouse.cloud/signUp) 集群，拿到 300 美元额度。基础设施的事交给我们，你只管查数据。
 
@@ -180,7 +180,7 @@ SETTINGS index_granularity = 8192
 
 ![Final CDC schema.png](https://clickhouse.com/uploads/Final_CDC_schema_021b49888b.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0302-clickhouse-postgresql-change-data-capture-cdc-part-2/01-flow.svg" caption="CDC 管道各环节：Postgres 的 WAL 经 Debezium 逻辑解码成带 before/after 的 JSON 事件，Kafka 保证同一行的变更落同一分区，Kafka Connect sink 按分区成批写入，物化视图再把嵌套 JSON 摊平成 ReplacingMergeTree 的一行。" >}}
+![CDC 管道各环节：Postgres 的 WAL 经 Debezium 逻辑解码成带 before/after 的 JSON 事件，Kafka 保证同一行的变更落同一分区，Kafka Connect sink 按分区成批写入，物化视图再把嵌套 JSON 摊平成 ReplacingMergeTree 的一行。](/images/posts/clickhouse/blog-0302-clickhouse-postgresql-change-data-capture-cdc-part-2/01-flow.svg)
 
 这一架构假定用户已有 Kafka 实例并启用了 [Kafka Connect 框架](https://docs.confluent.io/platform/current/connect/index.html)。示例中我们假定用户使用 Confluent Cloud 托管 Kafka，它会为事件自动创建合适的 topic。不过自管理的 Kafka 安装同样受支持。所提出的 schema 适用于任何写入 Debezium 生成事件的摄取管道。Debezium 的安装说明以及 topic 配置的注意事项见[此处](https://debezium.io/documentation/reference/stable/install.html)。
 
@@ -444,7 +444,7 @@ ORDER BY tuple()
 
 * [plugin.name](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-plugin-name)——安装在 PostgreSQL 服务器上的 PostgreSQL 逻辑解码插件的名称。我们推荐 `pgoutput`。
 * [slot.name](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-slot-name)——逻辑解码槽名称。它在同一数据库和 schema 内必须唯一。如果只复制一张表，用 `debezium`。
-* [publication.name](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-publication-name)——使用 `pgoutput` 时为流式传输变更而创建的 PostgreSQL publication 的名称。如果你已把 Postgres 用户配置了[足够权限](/blog/clickhouse-postgresql-change-data-capture-cdc-part-2#configuring-postgresql)，它会在启动时创建。也可以预先创建。可使用默认的 `dbz_publication`。
+* [publication.name](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-publication-name)——使用 `pgoutput` 时为流式传输变更而创建的 PostgreSQL publication 的名称。如果你已把 Postgres 用户配置了[足够权限](https://clickhouse.com/blog/clickhouse-postgresql-change-data-capture-cdc-part-2#configuring-postgresql)，它会在启动时创建。也可以预先创建。可使用默认的 `dbz_publication`。
 * [table.include.list](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-table-include-list)——可选的、逗号分隔的正则列表，匹配你想捕获其变更的表的全限定标识符。确保格式为 `<schema_name>.<table_name>`。示例中我们使用 `public.uk_price_paid`。**该参数只能指定一张表。**
 * [tombstones.on.delete](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-property-tombstones-on-delete)——控制删除事件之后是否跟随一个 tombstone 事件。设为 `false`。如果你有意使用[日志压缩](https://kafka.apache.org/documentation/#compaction)，可以设为 `true`——但那要求你在 ClickHouse Sink 里丢弃这些 tombstone。
 * [publication.autocreate.mode](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-publication-autocreate-mode)——设为 `filtered`。这会让 publication 只为 `table.include.list` 属性中的那批表创建。更多细节见[此处](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-publication-autocreate-mode)。

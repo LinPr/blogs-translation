@@ -21,7 +21,7 @@
 
 ---
 
-Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 9](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 带给大家，今年我们是在 [GrafanaCONline](/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt) 上介绍它的。除了推出 [Grafana Loki 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)、新的[命令面板](/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)，以及让[基于角色的访问控制正式 GA](/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt) 之外，我们还对 Grafana 的导航与搜索功能做了大幅更新，目的是在用户的可观测性旅程中持续支持社区和用户。
+Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 9](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 带给大家，今年我们是在 [GrafanaCONline](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt) 上介绍它的。除了推出 [Grafana Loki 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)、新的[命令面板](https://grafana.com/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)，以及让[基于角色的访问控制正式 GA](https://grafana.com/blog/2022/06/27/new-in-grafana-9-role-based-access-control-rbac-is-now-ga/?pg=blog&plcmt=body-txt) 之外，我们还对 Grafana 的导航与搜索功能做了大幅更新，目的是在用户的可观测性旅程中持续支持社区和用户。
 
 ## Grafana 9 的导航
 
@@ -39,7 +39,7 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 ![导航栏中的星标 dashboard 区块](https://a-us.storyblok.com/f/1022730/ad13568792/grafana-9-features-starred-dashboards.png/m/filters:format(webp):quality(90)/)
 
-*注：导航栏里的星标 dashboard 目前是需要主动开启的功能，只能通过启用* *`savedItems`* *feature flag 来访问。关于 feature toggle 的更多内容，见我们的 Grafana 文档中的* *[feature toggles](/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)* *。*
+*注：导航栏里的星标 dashboard 目前是需要主动开启的功能，只能通过启用* *`savedItems`* *feature flag 来访问。关于 feature toggle 的更多内容，见我们的 Grafana 文档中的* *[feature toggles](https://grafana.com/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)* *。*
 
 > 💡 **译注**：为什么这些功能都藏在 feature flag 后面？因为 `savedItems` 和 `dashboardPreviews` 都改动了导航与检索的**数据模型**——前者要为每个用户持久化一份「收藏」清单，后者要额外存储并定期刷新每个 dashboard 的缩略图快照。这类落库的、长期有后台任务在跑的能力，一旦放出去就很难再改语义，所以 Grafana 选择先在 OSS 里以 opt-in 方式收集反馈，同时只在 Cloud 上按需开通。想试的话，把对应的 flag 打开就行，不需要换版本。
 
@@ -57,27 +57,27 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 整体搜索性能也提升了：查询和排序都变快了，结果相关性更高，因为 Grafana 现在由全文检索技术驱动。
 
-*注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`panelTitleSearch`* *feature flag 访问。关于 feature toggle 的更多内容，见* *[feature toggles](/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)**。*
+*注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`panelTitleSearch`* *feature flag 访问。关于 feature toggle 的更多内容，见* *[feature toggles](https://grafana.com/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)**。*
 
 ![按 panel 标题搜索的搜索结果](https://a-us.storyblok.com/f/1022730/97b94250e5/grafana-9-features-search-panel-titles.png/m/filters:format(webp):quality(90)/)
 
 ### dashboard 预览（beta）
 
-搜索 dashboard 变容易的另一个原因，是 dashboard 预览。dashboard 预览给出全部可用 dashboard 的缩略总览，当 dashboard 的名字不足以帮你判断时，它能让你快速找到对的那一个。有趣的事实：这个功能是公司内部一次 [Grafana Labs hackathon](/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=blog&plcmt=body-txt) 上，一个 Grafanista 小队做出来的！
+搜索 dashboard 变容易的另一个原因，是 dashboard 预览。dashboard 预览给出全部可用 dashboard 的缩略总览，当 dashboard 的名字不足以帮你判断时，它能让你快速找到对的那一个。有趣的事实：这个功能是公司内部一次 [Grafana Labs hackathon](https://grafana.com/blog/2022/01/14/all-about-the-grafana-labs-hackathon-2.0/?pg=blog&plcmt=body-txt) 上，一个 Grafanista 小队做出来的！
 
-*注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`dashboardPreviews`* *feature flag 访问。更多细节参见* *[Dashboard previews 文档](/docs/grafana/next/dashboards/previews/?pg=blog&plcmt=body-txt)* *。*
+*注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`dashboardPreviews`* *feature flag 访问。更多细节参见* *[Dashboard previews 文档](https://grafana.com/docs/grafana/next/dashboards/previews/?pg=blog&plcmt=body-txt)* *。*
 
 ![dashboard 预览视图](https://a-us.storyblok.com/f/1022730/870987d4a1/grafana-9-features-dashboard-preview.png/m/filters:format(webp):quality(90)/)
 
 ## 告诉我们你怎么看 Grafana 9！
 
-Grafana 9 的导航与搜索更新，会让个人和团队都更容易使用 Grafana。如果你想在 Grafana Cloud 上使用其中任何 beta 功能，请联系 [Grafana Labs 客户支持](/contact?pg=new-in-grafana-9-search-grafana-panel-titles-preview-dashboards-better-navigation-and-more&plcmt=in-text)。
+Grafana 9 的导航与搜索更新，会让个人和团队都更容易使用 Grafana。如果你想在 Grafana Cloud 上使用其中任何 beta 功能，请联系 [Grafana Labs 客户支持](https://grafana.com/contact?pg=new-in-grafana-9-search-grafana-panel-titles-preview-dashboards-better-navigation-and-more&plcmt=in-text)。
 
-想看到 Grafana 9 全部最新功能的演示——包括新的 [Grafana Loki 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt) 和[命令面板](/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)——你可以按需回看 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上的「[Deep dive into Grafana 9](/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)」专场。
+想看到 Grafana 9 全部最新功能的演示——包括新的 [Grafana Loki 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt) 和[命令面板](https://grafana.com/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=blog&plcmt=body-txt)——你可以按需回看 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 上的「[Deep dive into Grafana 9](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/?pg=blog&plcmt=body-txt)」专场。
 
 Grafanista 们会继续创新以改进性能与可用性，但我们依然很想要社区的反馈！直接联系我们，或者在 [GitHub discussions](https://github.com/grafana/grafana/discussions/50887)、[Grafana Labs Community Slack](https://slack.grafana.com/?pg=new-in-grafana-9-search-grafana-panel-titles-preview-dashboards-better-navigation-and-more&plcmt=in-text) 里告诉我们你对 Grafana UX 的想法。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最省事的方式。我们有一个慷慨的永久免费额度，以及适配各种场景的付费方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最省事的方式。我们有一个慷慨的永久免费额度，以及适配各种场景的付费方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

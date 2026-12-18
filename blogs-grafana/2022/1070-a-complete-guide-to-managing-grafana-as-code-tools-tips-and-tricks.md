@@ -21,7 +21,7 @@
 
 ---
 
-我们都知道 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 有多好用，而[用代码来配置它们](/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=blog&plcmt=body-txt)能让你把这套东西的价值再放大一层。
+我们都知道 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 有多好用，而[用代码来配置它们](https://grafana.com/blog/2020/02/26/how-to-configure-grafana-as-code/?pg=blog&plcmt=body-txt)能让你把这套东西的价值再放大一层。
 
 如今 Grafana 的各类资源大多可以用声明式的方式当作代码管理，这就带来了代码评审、代码复用，以及总体上更好的工作流。
 
@@ -31,11 +31,11 @@
 
 下图是所有这些工具共有的骨架——它们真正的差别只在中间那一步：
 
-{{< figure src="/images/posts/grafana/1070-a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks/01-as-code-loop.svg" caption="声明式定义进 Git、由 CI 或控制器 apply 到 Grafana 实例；不管用哪种工具，UI 上的手改都会被下一次同步覆盖。" >}}
+![声明式定义进 Git、由 CI 或控制器 apply 到 Grafana 实例；不管用哪种工具，UI 上的手改都会被下一次同步覆盖。](/images/posts/grafana/1070-a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks/01-as-code-loop.svg)
 
 ## Grafana Terraform provider
 
-Grafana 管理员可以用 [Terraform provider for Grafana](/docs/grafana-cloud/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt) 管理 dashboard 与[告警](/blog/2022/09/20/grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting/?pg=blog&plcmt=body-txt)、添加 Synthetic Monitoring 探针与检查项、管理身份与访问权限等等。
+Grafana 管理员可以用 [Terraform provider for Grafana](https://grafana.com/docs/grafana-cloud/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt) 管理 dashboard 与[告警](https://grafana.com/blog/2022/09/20/grafana-alerts-as-code-get-started-with-terraform-and-grafana-alerting/?pg=blog&plcmt=body-txt)、添加 Synthetic Monitoring 探针与检查项、管理身份与访问权限等等。
 
 一段创建 dashboard 的 Terraform 配置示例如下：
 
@@ -48,13 +48,13 @@ resource "grafana_dashboard" "metrics" {
 }
 ```
 
-上手可以看 [Grafana Terraform provider 的快速入门指南](/docs/grafana-cloud/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt)，或者直接翻阅 [provider 文档](https://registry.terraform.io/providers/grafana/grafana/latest/docs)。
+上手可以看 [Grafana Terraform provider 的快速入门指南](https://grafana.com/docs/grafana-cloud/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt)，或者直接翻阅 [provider 文档](https://registry.terraform.io/providers/grafana/grafana/latest/docs)。
 
 #### 推荐给谁用？
 
 Grafana Terraform provider 更适合那些**已经在非 Grafana 场景里用 Terraform** 的用户。
 
-如果你现在想管理 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 或 [Grafana OSS 部署](https://github.com/grafana/grafana)上的整个 Grafana 资源生态，最好就用 Grafana Terraform provider，因为相比 Grafana 其他的 as code 方案，它支持的 Grafana 资源种类最多。
+如果你现在想管理 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 或 [Grafana OSS 部署](https://github.com/grafana/grafana)上的整个 Grafana 资源生态，最好就用 Grafana Terraform provider，因为相比 Grafana 其他的 as code 方案，它支持的 Grafana 资源种类最多。
 
 #### 已知限制
 
@@ -64,7 +64,7 @@ Grafana Terraform provider 更适合那些**已经在非 Grafana 场景里用 Te
 
 ## Grafana Ansible collection
 
-配置管理类的资源可以通过 [Ansible collection for Grafana](/blog/2022/09/01/how-to-get-started-with-the-new-grafana-ansible-collection-for-grafana-cloud/?pg=blog&plcmt=body-txt) 来管。它可管理的资源很多，包括文件夹、cloud stack 和 dashboard。对于那些还没被 Grafana Ansible collection 覆盖的资源，用户可以写 Ansible playbook 去调 HTTP API 来编程式管理。
+配置管理类的资源可以通过 [Ansible collection for Grafana](https://grafana.com/blog/2022/09/01/how-to-get-started-with-the-new-grafana-ansible-collection-for-grafana-cloud/?pg=blog&plcmt=body-txt) 来管。它可管理的资源很多，包括文件夹、cloud stack 和 dashboard。对于那些还没被 Grafana Ansible collection 覆盖的资源，用户可以写 Ansible playbook 去调 HTTP API 来编程式管理。
 
 *注：[Grafana Ansible collection](https://github.com/grafana/grafana-ansible-collection) 当时正与 [community.grafana Ansible collection](https://github.com/ansible-collections/community.grafana/discussions/278) 合并。*
 
@@ -94,10 +94,10 @@ Grafana Terraform provider 更适合那些**已经在非 Grafana 场景里用 Te
 
 [Grizzly](https://grafana.github.io/grizzly/) 是一个命令行工具，让你用代码管理可观测性资源。Grizzly 对 Grafana 资源采用了受 Kubernetes 启发的 YAML 表示法，所以上手相对容易。Grizzly 支持在 Grafana 实例之间迁移 dashboard，也能拉取已经存在的 Grafana 资源信息。Grizzly 目前支持：
 
-- [Grafana dashboard](/grafana/dashboards/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text) / dashboard 文件夹
-- Grafana [data source](/docs/grafana/latest/datasources/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text)
+- [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text) / dashboard 文件夹
+- Grafana [data source](https://grafana.com/docs/grafana/latest/datasources/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text)
 - Grafana Cloud 里的 Prometheus recording rule / alert
-- Grafana Cloud [Synthetic Monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text) 检查项
+- Grafana Cloud [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=a-complete-guide-to-managing-grafana-as-code-tools-tips-and-tricks&plcmt=in-text) 检查项
 
 Grizzly 也能部署用 Grafonnet 写的 Jsonnet 构建出来的 dashboard。（详见 [Grafonnet 文档](https://grafana.github.io/grafonnet-lib/usage/#grizzly)。）
 
@@ -119,7 +119,7 @@ Grizzly 最适合两类人：已经在用 Jsonnet 管理 Grafana 资源的，或
 
 #### 已知限制
 
-Grizzly 目前不支持 [Grafana OnCall](/oss/oncall/?pg=blog&plcmt=body-txt) 和 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 资源。
+Grizzly 目前不支持 [Grafana OnCall](https://grafana.com/oss/oncall/?pg=blog&plcmt=body-txt) 和 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 资源。
 
 ## Grafana Crossplane provider
 
@@ -194,7 +194,7 @@ spec:
 
 #### 已知限制
 
-它只对 [Grafana OSS](/oss/grafana?pg=blog&plcmt=body-txt) 生效，所以 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用户用不了。另外，Grafana Operator 没有 Helm chart，对于流水线围绕 Helm 构建的组织来说这可能是个问题。
+它只对 [Grafana OSS](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 生效，所以 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用户用不了。另外，Grafana Operator 没有 Helm chart，对于流水线围绕 Helm 构建的组织来说这可能是个问题。
 
 ## Grafana as code 方案对比
 
@@ -209,9 +209,9 @@ spec:
 | Grafana Operator | Grafana 及其资源 | Kubernetes CRD | 不能（仅 OSS） | Operator + K8s |
 | Grafana API + GitHub Actions | 取决于你调的 API | curl / 脚本 | 能 | CI runner |
 
-想了解更多，或者想开始用 Grafana 的 as code 工具，可以去看各个工具的仓库，或者[联系我们的团队](/contact/?pg=blog&plcmt=body-txt)。
+想了解更多，或者想开始用 Grafana 的 as code 工具，可以去看各个工具的仓库，或者[联系我们的团队](https://grafana.com/contact/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最简单的方式。我们提供慷慨的永久免费额度和适配各种场景的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

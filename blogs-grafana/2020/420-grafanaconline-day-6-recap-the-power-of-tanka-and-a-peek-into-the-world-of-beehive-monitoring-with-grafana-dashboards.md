@@ -20,7 +20,7 @@
 
 ---
 
-GrafanaCONline 正在直播！希望你能赶上我们安排的精彩[线上场次](/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text#schedule)。
+GrafanaCONline 正在直播！希望你能赶上我们安排的精彩[线上场次](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text#schedule)。
 
 如果你还没跟上这些演讲，这里是会议第六天你错过内容：
 
@@ -28,7 +28,7 @@ GrafanaCONline 正在直播！希望你能赶上我们安排的精彩[线上场�
 
 想看看只用五行代码部署一个 Grafana dashboard 吗？这是 Grafana Labs 软件工程师 Malcolm Holmes 关于 Tanka 的演讲亮点之一——Tanka 是一个用 Jsonnet 语言管理 Kubernetes 资源的强大工具。他的演讲还解释了把 dashboard 和代码一起部署的好处，讨论了如何用 Tanka 和 Jsonnet 管理 Kubernetes 资源，以及更多内容。
 
-完整演讲在[这里](/go/grafanaconline/tanka-declarative-dashboards-for-declarative-clusters/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)。
+完整演讲在[这里](https://grafana.com/go/grafanaconline/tanka-declarative-dashboards-for-declarative-clusters/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)。
 
 > 💡 **译注**：为什么非要把 dashboard 塞进代码仓库？因为 Grafana 的 dashboard 本质是一份 JSON，在 UI 里改完再导出、再想办法塞回仓库，中间一定会漂移：线上那份被谁顺手改了一个阈值，仓库里的副本完全不知情，下一个环境部署时又把它覆盖回去。Tanka 的解法不是在 Grafana 侧加功能，而是在交付侧换工具——Jsonnet 是一门把 JSON 当程序写的配置语言（可复用函数、可 import、可拼装），Tanka 则在它之上封装了 `kubectl apply` 那套流程。dashboard 变成 Jsonnet 里的一次函数调用之后，它就能和 Deployment、Service 一起被 diff、被 review、被同一个 CI 推送，「五行代码」的意义不在短，而在于它是一段可版本化、可参数化的代码，而不是一份只能被 UI 改动的数据。
 
@@ -36,17 +36,17 @@ GrafanaCONline 正在直播！希望你能赶上我们安排的精彩[线上场�
 
 Hiveeyes Project 的数据艺术家 Matthias Mehldau 展示了 Grafana dashboard 如何帮助养蜂人监控蜂箱、天气记录与预报。他还谈到用 dashboard 比较来自不同网络的颗粒物（PM）传感器测量值，以及开发一个校正 dashboard 来补偿低成本湿度传感器。
 
-点播这场演讲在[这里](/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)。
+点播这场演讲在[这里](https://grafana.com/go/grafanaconline/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)。
 
 ## 今天的场次
 
-- [Loki Future](/go/grafanaconline/loki-future/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)，演讲者是 Grafana Labs 高级软件工程师 **Ed Welch** 与 **Cyril Tovena**
+- [Loki Future](https://grafana.com/go/grafanaconline/loki-future/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)，演讲者是 Grafana Labs 高级软件工程师 **Ed Welch** 与 **Cyril Tovena**
 
-- [Powerful graph representations in Grafana](/go/grafanaconline/powerful-graph-representations-in-grafana/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)，演讲者是 **Julien Pivotto**
+- [Powerful graph representations in Grafana](https://grafana.com/go/grafanaconline/powerful-graph-representations-in-grafana/?isource=blog&pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)，演讲者是 **Julien Pivotto**
 
 别忘了，活动期间你可以在 Slack 上和 Grafana 社区交流、获取 Grafana Labs 团队的最新消息。在[这里](https://slack.grafana.com/?pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text)注册并加入 `#grafanaconline` 频道。
 
-完整日程见[这里](/about/events/grafanacon/2020/?pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text#schedule)。
+完整日程见[这里](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-day-6-recap-the-power-of-tanka-and-a-peek-into-the-world-of-beehive-monitoring-with-grafana-dashboards&plcmt=in-text#schedule)。
 
 ---
 

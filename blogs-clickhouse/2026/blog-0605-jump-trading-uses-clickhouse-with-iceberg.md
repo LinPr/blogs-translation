@@ -86,7 +86,7 @@ Jump 团队希望新架构保持简单。受 [Netflix 双写流水线](https://c
 
 ![jump-double-write-pipeline 1.jpg](https://clickhouse.com/uploads/jump_double_write_pipeline_1_35ef929405.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0605-jump-trading-uses-clickhouse-with-iceberg/01-flow.svg" caption="双写把一条实时链路拆成两种消费节奏：Kafka 仍是唯一入口，一组消费者写 ClickHouse 实时表、一组写 Iceberg Parquet 到对象存储，再由 ClickHouse 直接读 Iceberg 把两条腿缝成统一视图——实时与批量因此各自独立伸缩，却共享同一份事件。" >}}
+![双写把一条实时链路拆成两种消费节奏：Kafka 仍是唯一入口，一组消费者写 ClickHouse 实时表、一组写 Iceberg Parquet 到对象存储，再由 ClickHouse 直接读 Iceberg 把两条腿缝成统一视图——实时与批量因此各自独立伸缩，却共享同一份事件。](/images/posts/clickhouse/blog-0605-jump-trading-uses-clickhouse-with-iceberg/01-flow.svg)
 
 这种统一是硬性要求。Jump 希望团队能在 Iceberg 与 ClickHouse 之间无缝切换，在两套系统上跑同样的查询，并根据业务需求获得不同的延迟与性能特征。
 

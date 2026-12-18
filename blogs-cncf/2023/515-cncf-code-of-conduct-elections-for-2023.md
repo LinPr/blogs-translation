@@ -67,8 +67,7 @@ TOC 将在 TOC 邮件列表上开启提名征集。
 
 从提名到结果公布一共五周左右，中间夹着两周资格核验与一周投票：
 
-{{< figure src="/images/posts/cncf/515-cncf-code-of-conduct-elections-for-2023/01-election-timeline.svg"
-    caption="2023 年 CoCC 选举日程：9 月 8 日开启提名，9 月 19 日截止并随即进入两周资格核验，10 月 3 日分发选票，10 月 10 日公布结果。" >}}
+![2023 年 CoCC 选举日程：9 月 8 日开启提名，9 月 19 日截止并随即进入两周资格核验，10 月 3 日分发选票，10 月 10 日公布结果。](/images/posts/cncf/515-cncf-code-of-conduct-elections-for-2023/01-election-timeline.svg)
 
 ## CoCC 选举日程
 

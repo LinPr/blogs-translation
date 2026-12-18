@@ -26,8 +26,7 @@ Andrew Ng 教授的 [agentic translation](https://www.linkedin.com/posts/andrewy
 
 下图是这套组合的调用栈：
 
-{{< figure src="/images/posts/cncf/905-building-a-translation-agent-on-llamaedge/01-stack.svg"
-    caption="agent 只依赖 OpenAI 兼容接口，换模型只需替换服务端加载的 GGUF 与 prompt-template，agent 代码不用动。" >}}
+![agent 只依赖 OpenAI 兼容接口，换模型只需替换服务端加载的 GGUF 与 prompt-template，agent 代码不用动。](/images/posts/cncf/905-building-a-translation-agent-on-llamaedge/01-stack.svg)
 
 > 💡 **译注**：这里的「换模型只换服务端」之所以成立，是因为 translation-agent 走的是 OpenAI 的 `/v1/chat/completions` 协议，而 LlamaEdge 的 `llama-api-server` 实现了同一套接口。agent 侧只认 `OPENAI_BASE_URL` 与模型名字符串，因此模型规模、量化方式、跑在 CPU 还是 GPU 上，对上层都是透明的——这正是把「模型」和「应用」解耦的价值。
 
@@ -207,8 +206,7 @@ Llama-3 与 Gemma-2 都是不错的 LLM，但它们的上下文窗口相对较�
 
 两种窗口档位对应的可翻译范围差别很大：
 
-{{< figure src="/images/posts/cncf/905-building-a-translation-agent-on-llamaedge/02-context-window.svg"
-    caption="上下文窗口是可翻译文本长度的硬上限：4k 窗口只能处理短文，128k 窗口才能容纳整本书级别的文本。" >}}
+![上下文窗口是可翻译文本长度的硬上限：4k 窗口只能处理短文，128k 窗口才能容纳整本书级别的文本。](/images/posts/cncf/905-building-a-translation-agent-on-llamaedge/02-context-window.svg)
 
 我们拿[一篇介绍紫禁城与凡尔赛宫合作的长篇中文文章](https://hackmd.io/vuFYZTVsQZyKmkeQ3ThZQw?view#Source-text)，喂给由本地 Phi-3-medium-128k 驱动的 Translation Agent。
 

@@ -96,7 +96,7 @@ ClickHouse 源码仓库里有三类测试：[功能测试](https://clickhouse.co
 
 覆盖率报告用的测试和配置与常规 CI 运行完全相同，只是跑在用 `-DWITH_COVERAGE=ON` 构建的二进制上。23 个测试分片并行：1 个跑单元测试，14 个跑功能测试套件的各种配置，8 个跑集成模块。每个分片产出一份 profile，一个 merge 任务把 23 份 profile 合成一个 tracefile 并渲染 HTML。整轮约 2 小时，每 3 小时在 master 最新提交上重跑一次。合并是全有或全无：只要有一个 profile 缺失或损坏，任务就什么都不发布，因为「部分测量」比「没有测量」更糟。这里有一个 [例子](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=130036&sha=latest&name_0=PR)，可以看到某个 CI 报告里所有 LLVM 分片和最后的 merge 任务。
 
-{{< figure src="/images/posts/clickhouse/blog-0550-how-well-is-clickhouse-tested/01-flow.svg" caption="master 覆盖率报告的产生路径：23 个分片各自产出 profile，merge 任务合成后再渲染成 HTML，缺一份就整体不发布。" >}}
+![master 覆盖率报告的产生路径：23 个分片各自产出 profile，merge 任务合成后再渲染成 HTML，缺一份就整体不发布。](/images/posts/clickhouse/blog-0550-how-well-is-clickhouse-tested/01-flow.svg)
 
 ## 我怎样才能看到 ClickHouse 的覆盖率？
 
@@ -171,7 +171,7 @@ PR 变更的行会在表里查最近三份夜间导出。任何拥有匹配区�
 
 为了让这张表保持最新，它通过一次带 `-DWITH_COVERAGE_DEPTH=ON` 的夜间构建来更新，在这种构建下服务器能读取自己的 LLVM 计数器。每个测试开始前，runner 执行 `SYSTEM SET COVERAGE TEST '<test name>'`。服务器冲刷上一个测试的计数器，用自身二进制的覆盖率映射把它们解析成文件与行区间，写入 `system.coverage_log`，然后重置计数器。功能测试是一个一个跑的，所以计数器只属于一个测试。集成测试按模块记录，通过每个 server、Keeper 和 bridge 进程写在各自日志旁边的文件——因为一个模块随时可能杀掉它的服务器。每个分片结束时，行被导出到 CIDB。
 
-{{< figure src="/images/posts/clickhouse/blog-0550-how-well-is-clickhouse-tested/02-flow.svg" caption="测试选择的工作方式：PR 的变更行在 per-test 覆盖表里查候选，按「罕见且窄」打分后交给定向 sanitizer 任务，另外两个来源（触碰文件、近期失败）永远全跑。" >}}
+![测试选择的工作方式：PR 的变更行在 per-test 覆盖表里查候选，按「罕见且窄」打分后交给定向 sanitizer 任务，另外两个来源（触碰文件、近期失败）永远全跑。](/images/posts/clickhouse/blog-0550-how-well-is-clickhouse-tested/02-flow.svg)
 
 ## 每个 PR 的覆盖率：只提升真正需要的信心
 

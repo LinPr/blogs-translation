@@ -55,8 +55,7 @@ DCGM_FI_DEV_MEM_CLOCK{gpu="0", UUID="GPU-604ac76c-d9cf-fef3-62e9-d92044ab6e52",c
 DCGM_FI_DEV_MEMORY_TEMP{gpu="0", UUID="GPU-604ac76c-d9cf-fef3-62e9-d92044ab6e52",container="foo",namespace="bar",pod="baz"} 9223372036854775794
 ```
 
-{{< figure src="/images/posts/kubernetes/363-third-party-device-metrics-reaches-ga/01-plugin-metrics-flow.svg"
-    caption="设备指标之所以能带上 Pod 归属，是因为 exporter 除了读 GPU，还要向 kubelet 的 PodResources API 反查「这块卡分配给了哪个 Pod」。" >}}
+![设备指标之所以能带上 Pod 归属，是因为 exporter 除了读 GPU，还要向 kubelet 的 PodResources API 反查「这块卡分配给了哪个 Pod」。](/images/posts/kubernetes/363-third-party-device-metrics-reaches-ga/01-plugin-metrics-flow.svg)
 
 每个 agent 都应当遵循节点监控指南。换句话说，插件应当以 Prometheus 格式产生指标，新指标不应当对 Kubernetes 基础本身有任何依赖。
 
@@ -66,7 +65,7 @@ DCGM_FI_DEV_MEMORY_TEMP{gpu="0", UUID="GPU-604ac76c-d9cf-fef3-62e9-d92044ab6e52"
 
 随着插件监控系统毕业，Kubernetes 正在弃用由 kubelet 上报的 NVIDIA GPU 指标。
 
-在 Kubernetes 1.20 中 [DisableAcceleratorMetrics](/docs/concepts/cluster-administration/system-metrics/#disable-accelerator-metrics) 特性默认启用，NVIDIA GPU 不再是 Kubernetes 中的特殊公民。从厂商中立的角度看这是件好事，也让最合适的人可以按自己的发布节奏维护插件！
+在 Kubernetes 1.20 中 [DisableAcceleratorMetrics](https://kubernetes.io/docs/concepts/cluster-administration/system-metrics/#disable-accelerator-metrics) 特性默认启用，NVIDIA GPU 不再是 Kubernetes 中的特殊公民。从厂商中立的角度看这是件好事，也让最合适的人可以按自己的发布节奏维护插件！
 
 用户现在需要安装 [NVIDIA GDGM exporter](https://github.com/NVIDIA/gpu-monitoring-tools)，或者使用 [bindings](https://github.com/nvidia/go-nvml) 来采集更准确、更完整的 NVIDIA GPU 指标。这次弃用意味着你不能再依赖 kubelet 上报的指标，例如 `container_accelerator_duty_cycle` 或 `container_accelerator_memory_used_bytes`——它们此前被用来获取 NVIDIA GPU 的内存使用率。
 
@@ -80,7 +79,7 @@ DCGM_FI_DEV_MEMORY_TEMP{gpu="0", UUID="GPU-604ac76c-d9cf-fef3-62e9-d92044ab6e52"
 
 你可能还会对其他指标感兴趣，例如 `DCGM_FI_DEV_GPU_TEMP`（GPU 温度）或 DCGM\_FI\_DEV\_POWER\_USAGE（功耗）。[默认指标集合](https://github.com/NVIDIA/gpu-monitoring-tools/blob/d5c9bb55b4d1529ca07068b7f81e690921ce2b59/etc/dcgm-exporter/default-counters.csv)可以在 NVIDIA 的 [Data Center GPU Manager 文档](https://docs.nvidia.com/datacenter/dcgm/latest/dcgm-api/group__dcgmFieldIdentifiers.html)中找到。
 
-注意，在这个版本中你仍然可以把 `DisableAcceleratorMetrics` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/) 设为 *false*，这样就重新启用了 kubelet 上报 NVIDIA GPU 指标的能力。
+注意，在这个版本中你仍然可以把 `DisableAcceleratorMetrics` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/) 设为 *false*，这样就重新启用了 kubelet 上报 NVIDIA GPU 指标的能力。
 
 配合 Pod Resources API 的毕业，这些工具可以用来生成[能用于可视化仪表盘](https://grafana.com/grafana/dashboards/12239)的 GPU 遥测数据；原文此处以一张示例图展示了效果（抓取到的正文只保留了占位，图片资源已丢失，故此处从略）。
 

@@ -23,7 +23,7 @@
 
 把性能测试集成进 CI 流水线，你就能更早发现性能问题，向生产环境交付更稳定、更高性能的应用。本教程将带你走一遍如何用 Grafana k6 把性能测试接进 GitLab 环境。
 
-你会学到：如何把 k6 的[负载测试](/load-testing/?pg=load-testing-with-gitlab&plcmt=in-text)集成进 GitLab、如何更早发现性能问题，以及在不同场景下该选哪种实现路径。
+你会学到：如何把 k6 的[负载测试](https://grafana.com/load-testing/?pg=load-testing-with-gitlab&plcmt=in-text)集成进 GitLab、如何更早发现性能问题，以及在不同场景下该选哪种实现路径。
 
 ## 前置条件
 
@@ -53,7 +53,7 @@ export default function () {
 }
 ```
 
-你可以用下面的命令在本地运行这个测试。请先确保已经[安装 k6](/docs/k6/latest/get-started/installation/?pg=load-testing-with-gitlab&plcmt=in-text)。
+你可以用下面的命令在本地运行这个测试。请先确保已经[安装 k6](https://grafana.com/docs/k6/latest/get-started/installation/?pg=load-testing-with-gitlab&plcmt=in-text)。
 
 ```bash
 k6 run performance-test.js
@@ -96,9 +96,9 @@ default ✓ [======================================] 50 VUs  1m0s
 
 ## 配置阈值
 
-这个[负载测试示例](/load-testing/load-testing-examples/?pg=load-testing-with-gitlab&plcmt=in-text)的下一步，是为应用的性能设定**服务等级目标（SLO）**。SLO 是保证系统和应用可靠性的关键一环。如果你目前还没有定义任何 SLA 或 SLO，现在正是开始考虑需求的好时机。
+这个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=load-testing-with-gitlab&plcmt=in-text)的下一步，是为应用的性能设定**服务等级目标（SLO）**。SLO 是保证系统和应用可靠性的关键一环。如果你目前还没有定义任何 SLA 或 SLO，现在正是开始考虑需求的好时机。
 
-然后你可以在测试脚本里用 [thresholds](/docs/k6/latest/using-k6/thresholds/?pg=load-testing-with-gitlab&plcmt=in-text) 把 SLO 配成 **pass/fail 判据**。k6 会在测试执行期间评估这些阈值，并把结果告诉你。
+然后你可以在测试脚本里用 [thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=load-testing-with-gitlab&plcmt=in-text) 把 SLO 配成 **pass/fail 判据**。k6 会在测试执行期间评估这些阈值，并把结果告诉你。
 
 如果测试中某条阈值不达标，k6 会以非零退出码结束，这就等于告诉 CI 工具：**这一步失败了**。
 
@@ -165,13 +165,13 @@ loadtest-local:
     - k6 run ./loadtests/performance-test.js
 ```
 
-注意上面的配置里我们用了 [k6 Docker 镜像](https://hub.docker.com/r/grafana/k6)。想了解其他安装方式，可以看 [k6 安装文档](/docs/k6/latest/get-started/installation/?pg=load-testing-with-gitlab&plcmt=in-text)。
+注意上面的配置里我们用了 [k6 Docker 镜像](https://hub.docker.com/r/grafana/k6)。想了解其他安装方式，可以看 [k6 安装文档](https://grafana.com/docs/k6/latest/get-started/installation/?pg=load-testing-with-gitlab&plcmt=in-text)。
 
 最终你的仓库结构应该像下面这样。你也可以直接 fork [k6-gitlab-example](https://gitlab.com/loadimpact/k6-gitlab-example) 仓库。
 
-下图是四个 stage 的推进顺序，架构上与 [Jenkins 版教程](/blog/load-testing-with-jenkins/?pg=load-testing-with-gitlab&plcmt=in-text)完全一致，只是把编排器换成了 GitLab：
+下图是四个 stage 的推进顺序，架构上与 [Jenkins 版教程](https://grafana.com/blog/load-testing-with-jenkins/?pg=load-testing-with-gitlab&plcmt=in-text)完全一致，只是把编排器换成了 GitLab：
 
-{{< figure src="/images/posts/grafana/509-load-testing-with-gitlab/01-ci-pipeline.svg" caption="GitLab CI 里的四个 stage：应用构建、部署、本地 k6 压测、云端 k6 压测；压测阶段用 grafana/k6 镜像，脚本与阈值随仓库一起版本化。" >}}
+![GitLab CI 里的四个 stage：应用构建、部署、本地 k6 压测、云端 k6 压测；压测阶段用 grafana/k6 镜像，脚本与阈值随仓库一起版本化。](/images/posts/grafana/509-load-testing-with-gitlab/01-ci-pipeline.svg)
 
 然后点击侧边栏菜单的 `Build -> Jobs` 部分。
 
@@ -186,20 +186,20 @@ loadtest-local:
 
 以下这些常见情况，你可能会想触发云端测试：
 
-- 你想从一个或多个地理位置（[load zone](/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-gitlab&plcmt=in-text)）运行测试。
+- 你想从一个或多个地理位置（[load zone](https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-gitlab&plcmt=in-text)）运行测试。
 - 你想跑一个高负载测试，需要的算力超过 CI 服务器能提供的量。
 
 如果其中任何一条符合你的需求，那么云端测试就是你的选择。
 
 > 在开始配置 GitLab 之前，最好先熟悉一下云端执行的工作方式，我们建议你先试试**从自己的机器上触发一次云端测试**。
 >
-> *参考[从 CLI 运行云端测试](/docs/grafana-cloud/k6/get-started/run-cloud-tests-from-the-cli/?pg=load-testing-with-gitlab&plcmt=in-text)这份指南，了解如何把测试负载分发到多个地理位置，以及云端执行的更多信息。*
+> *参考[从 CLI 运行云端测试](https://grafana.com/docs/grafana-cloud/k6/get-started/run-cloud-tests-from-the-cli/?pg=load-testing-with-gitlab&plcmt=in-text)这份指南，了解如何把测试负载分发到多个地理位置，以及云端执行的更多信息。*
 
 两种方式的分工可以用一张图说清：
 
-{{< figure src="/images/posts/grafana/509-load-testing-with-gitlab/02-local-vs-cloud.svg" caption="`k6 run` 与 `k6 cloud` 的分工：前者受限于 CI runner 的规格与单点发压，后者把负载交给 Grafana Cloud k6，可跨 load zone 发压，结果页由作业日志里的 URL 给出。" >}}
+![`k6 run` 与 `k6 cloud` 的分工：前者受限于 CI runner 的规格与单点发压，后者把负载交给 Grafana Cloud k6，可跨 load zone 发压，结果页由作业日志里的 URL 给出。](/images/posts/grafana/509-load-testing-with-gitlab/02-local-vs-cloud.svg)
 
-接下来，我们演示如何从 GitLab CI 触发云端测试。如果你还没有 [Grafana Cloud](/products/cloud/k6/?src=k6io&pg=load-testing-with-gitlab&plcmt=in-text) 账号，可以[现在注册一个免费账号](/auth/sign-up/create-user?src=k6io&pg=load-testing-with-gitlab&plcmt=in-text)。之后复制你的 [token](/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-gitlab&plcmt=in-text)。你还需要把 project ID 设置为环境变量。project ID 会显示在[项目页](/docs/grafana-cloud/k6/projects-and-users/projects/?pg=load-testing-with-gitlab&plcmt=in-text)的项目名下方。
+接下来，我们演示如何从 GitLab CI 触发云端测试。如果你还没有 [Grafana Cloud](https://grafana.com/products/cloud/k6/?src=k6io&pg=load-testing-with-gitlab&plcmt=in-text) 账号，可以[现在注册一个免费账号](https://grafana.com/auth/sign-up/create-user?src=k6io&pg=load-testing-with-gitlab&plcmt=in-text)。之后复制你的 [token](https://grafana.com/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-gitlab&plcmt=in-text)。你还需要把 project ID 设置为环境变量。project ID 会显示在[项目页](https://grafana.com/docs/grafana-cloud/k6/projects-and-users/projects/?pg=load-testing-with-gitlab&plcmt=in-text)的项目名下方。
 
 导航到 GitLab 仓库的 `Settings -> CI/CD` 并展开变量（variables）。GitLab 运行 job 时，`K6_CLOUD_TOKEN` 环境变量会自动帮你完成云端服务的认证。你还需要把 `K6_CLOUD_PROJECT_ID` 设成你的 project ID。具体操作可以参考[在 UI 中定义自定义 CI/CD 变量](https://docs.gitlab.com/ee/ci/variables/#define-a-cicd-variable-in-the-ui)这份指南。
 
@@ -271,7 +271,7 @@ loadtest-cloud:
 
 希望你喜欢这篇文章。我们很乐意听到你的反馈。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度和覆盖各种使用场景的套餐。[现在免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度和覆盖各种使用场景的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

@@ -21,9 +21,9 @@
 
 ---
 
-这正是我们推出 [Grafana Traces Drilldown](/docs/grafana-cloud/visualizations/simplified-exploration/traces/get-started/?pg=llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces&plcmt=in-text) 的原因——这个应用让你通过简化、免查询（queryless）的体验，快速调查并可视化追踪数据。
+这正是我们推出 [Grafana Traces Drilldown](https://grafana.com/docs/grafana-cloud/visualizations/simplified-exploration/traces/get-started/?pg=llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces&plcmt=in-text) 的原因——这个应用让你通过简化、免查询（queryless）的体验，快速调查并可视化追踪数据。
 
-现在，我们很高兴分享另一项进一步简化追踪数据探索的更新：[Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt)，这个由 [Grafana Tempo](/oss/tempo/?pg=llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces&plcmt=in-text) 驱动的全托管分布式追踪系统，如今[直接支持 Model Context Protocol（MCP）](/whats-new/2025-08-08-access-tracing-data-using-mcp-server-in-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
+现在，我们很高兴分享另一项进一步简化追踪数据探索的更新：[Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)，这个由 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=llm-powered-insights-into-your-tracing-data-introducing-mcp-support-in-grafana-cloud-traces&plcmt=in-text) 驱动的全托管分布式追踪系统，如今[直接支持 Model Context Protocol（MCP）](https://grafana.com/whats-new/2025-08-08-access-tracing-data-using-mcp-server-in-grafana-cloud-traces/?pg=blog&plcmt=body-txt)。
 
 [MCP](https://modelcontextprotocol.io/overview) 是由 Anthropic 开发、被广泛采用的协议，它标准化了应用程序如何向大语言模型（LLM）提供上下文。通过把 MCP 集成进 Grafana Cloud Traces，你现在可以用 [Claude Code](https://www.anthropic.com/claude-code) 或 [Cursor](https://cursor.com/en) 这类 LLM 驱动的工具来分析追踪数据并从中获得价值。这让你更容易理解服务之间的交互，也更快地调查和诊断问题。
 
@@ -35,7 +35,7 @@
 
 ### 环境准备
 
-要让 Claude 使用 Grafana Cloud 中的 Tempo MCP 端点，需要一个 [Grafana Cloud API](/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt) token，以及在 Claude 里做一些配置。
+要让 Claude 使用 Grafana Cloud 中的 Tempo MCP 端点，需要一个 [Grafana Cloud API](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt) token，以及在 Claude 里做一些配置。
 
 Claude 能够传 HTTP header——从技术上说，[basic 认证](https://en.wikipedia.org/wiki/Basic_access_authentication)所需的就这么多——但由于 Claude Code 没有直接支持认证，我们需要在 token 和 tenant ID 上做点小手脚。
 
@@ -80,7 +80,7 @@ Claude 查询了属性值，并立刻开始找 trace：
 
 并且描述了读路径（read path）是如何工作的：
 
-它还建议了几个其他 [TraceQL](/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询，供我想深入了解时使用。不错！
+它还建议了几个其他 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询，供我想深入了解时使用。不错！
 
 ### Claude，哪里出问题了？
 
@@ -112,9 +112,9 @@ Claude 查询了属性值，并立刻开始找 trace：
 
 如果你有兴趣参与，可以看看[本地 MCP 示例](https://github.com/grafana/tempo/blob/main/docs/sources/tempo/api_docs/mcp-server.md#quick-start)，使用这个特性，提交 issue 和 PR，并告诉我们你的想法！
 
-想了解更多，也可以参考 [Grafana Cloud Traces](/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt) 与 [Grafana Tempo](/docs/tempo/next/api_docs/mcp-server/?pg=blog&plcmt=body-txt) 的 MCP 文档。
+想了解更多，也可以参考 [Grafana Cloud Traces](https://grafana.com/docs/grafana-cloud/send-data/traces/mcp-server/?pg=blog&plcmt=body-txt) 与 [Grafana Tempo](https://grafana.com/docs/tempo/next/api_docs/mcp-server/?pg=blog&plcmt=body-txt) 的 MCP 文档。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费层，以及适用于各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces、dashboard 等能力最简单的方式。我们提供慷慨的永久免费层，以及适用于各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

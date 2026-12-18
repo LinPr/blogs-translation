@@ -126,7 +126,7 @@ ClickStack Cloud 建立在 ClickHouse Cloud 的架构之上，后者分离了计
 
 这项能力目前正在积极开发中，预计在 private preview 结束后可用。
 
-{{< figure src="/images/posts/clickhouse/blog-0404-clickstack-cloud-private-preview/01-flow.svg" caption="ClickStack Cloud 的摄入路径：Collector 把 OTLP 数据发到托管端点，先入由对象存储兜底的持久队列，再由弹性摄入层按流量压力分配资源写入 ClickHouse。" >}}
+![ClickStack Cloud 的摄入路径：Collector 把 OTLP 数据发到托管端点，先入由对象存储兜底的持久队列，再由弹性摄入层按流量压力分配资源写入 ClickHouse。](/images/posts/clickhouse/blog-0404-clickstack-cloud-private-preview/01-flow.svg)
 
 > 💡 **译注**：为什么「持久事件队列 + 对象存储兜底」是托管摄入层的关键设计？可观测性流量的突发性来自事故本身——服务出问题时，恰恰是日志量、trace 量、报错量同时暴涨的时候。如果摄入路径只有内存缓冲，那么越需要数据的时候越容易丢数据，而丢失的正是定位根因最需要的那几分钟。把队列落到对象存储之后，摄入端可以先「接住」流量再把压力传导给下游，下游再临时扩容；代价是多一次对象存储往返带来的延迟，收益是突发期间不丢数据、且用户完全不需要感知到这次扩容。
 
@@ -150,7 +150,7 @@ ClickStack Cloud 则为想要更开箱即用路径的团队设计：
 
 > ClickStack Cloud 的定价尚未最终确定，但我们的理念很明确：应当简单、可预测，并在规模化时保持成本效率。我们计划在接下来几个月的 private preview 阶段敲定定价。
 
-{{< figure src="/images/posts/clickhouse/blog-0404-clickstack-cloud-private-preview/02-compare.svg" caption="两种托管形态的分工：Managed ClickStack 保留对 schema、管线和算力的直接控制，ClickStack Cloud 把运维复杂度收进平台，二者互补而非替代。" >}}
+![两种托管形态的分工：Managed ClickStack 保留对 schema、管线和算力的直接控制，ClickStack Cloud 把运维复杂度收进平台，二者互补而非替代。](/images/posts/clickhouse/blog-0404-clickstack-cloud-private-preview/02-compare.svg)
 
 ## 加入 private preview {#join-the-private-preview}
 

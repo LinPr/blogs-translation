@@ -25,7 +25,7 @@
 
 本文聚焦 [Bosch BME 680](https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme680/)，它是一颗集成传感器，可以测量空气温度、相对湿度、环境压力和[空气质量指数](https://en.wikipedia.org/wiki/Air_quality_index)。它非常适合作为入门项目，既好玩又能立刻带来实际收益。无论是监控你的家庭办公室、酒窖，还是任何其他你想了解情况的房间或区域。
 
-本文是按 [Grafana Cloud](/products/cloud/?pg=iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud&plcmt=in-text)（我们全托管的可观测性平台）来写的，但你也可以把它用在本地 Prometheus 上。如果你还没在用 Grafana Cloud，我建议你试一试。免费套餐覆盖 metrics、logs、traces 和 dashboard；而据我了解到的内部信息，「永久免费、市场上最慷慨的额度」这个说法是真能站得住脚的。如果这听起来有意思，可以[在这里注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+本文是按 [Grafana Cloud](https://grafana.com/products/cloud/?pg=iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud&plcmt=in-text)（我们全托管的可观测性平台）来写的，但你也可以把它用在本地 Prometheus 上。如果你还没在用 Grafana Cloud，我建议你试一试。免费套餐覆盖 metrics、logs、traces 和 dashboard；而据我了解到的内部信息，「永久免费、市场上最慷慨的额度」这个说法是真能站得住脚的。如果这听起来有意思，可以[在这里注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 *注：我们对小节标题收到了一些疑问。它们大多取自[互联网梗](https://en.wikipedia.org/wiki/All_your_base_are_belong_to_us)。*
 
@@ -85,7 +85,7 @@ BME 280：
 
 下图是数据从传感器到面板的完整链路：
 
-{{< figure src="/images/posts/grafana/704-iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud/01-iot-pipeline.svg" caption="BME680 通过 I2C 挂在 ESP32 上，Kraken 固件把读数推给 Grafana Cloud 托管的 Prometheus 远端写入端点，探索视图、dashboard 与 alert 规则都读同一份序列。" >}}
+![BME680 通过 I2C 挂在 ESP32 上，Kraken 固件把读数推给 Grafana Cloud 托管的 Prometheus 远端写入端点，探索视图、dashboard 与 alert 规则都读同一份序列。](/images/posts/grafana/704-iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud/01-iot-pipeline.svg)
 
 ## 配置 Arduino IDE
 
@@ -131,7 +131,7 @@ BME 280：
 
 最后一步也是最重要的一步：享受它。
 
-和往常一样，最后说一句：我们正在尽可能快地招人。如果你觉得不限主题的黑客松很有意思，而且 Grafana 总体上听起来是个不错的工作去处，[来看看我们提供了什么](/about/careers/?pg=iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud&plcmt=in-text)。
+和往常一样，最后说一句：我们正在尽可能快地招人。如果你觉得不限主题的黑客松很有意思，而且 Grafana 总体上听起来是个不错的工作去处，[来看看我们提供了什么](https://grafana.com/about/careers/?pg=iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud&plcmt=in-text)。
 
 > 💡 **译注**：这篇教程里最容易踩的坑不是硬件，而是 `instance` 这个标签。Kraken 固件把 `instance` 写进每条 metric 的标签集，而 Prometheus 的序列身份由「指标名 + 完整标签集」决定。如果你部署三个传感器却都留着默认的 `instance` 值，它们会写进同一条序列，三个房间的读数互相覆盖，面板上看到的是一条跳来跳去的曲线而不是三条曲线——症状很像「传感器坏了」，实际是标签撞了。这也是为什么作者特意在第 3 步让你改 `instance`，并且建议一次多买几个元件、给它们编号：编号对应标签值，物理实体和时序身份才能一一对上。
 

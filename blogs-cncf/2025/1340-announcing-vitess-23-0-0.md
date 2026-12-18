@@ -55,8 +55,7 @@ Vitess 团队很高兴发布 Vitess 23.0.0 —— Vitess 的最新大版本。�
 
 下图是这个四步序列的时序，顺序不能调换：
 
-{{< figure src="/images/posts/cncf/1340-announcing-vitess-23-0-0/02-operator-upgrade.svg"
-    caption="Operator 升级路径：先用 innodb_fast_shutdown=0 让 8.0 实例干净停库，再换镜像跨到 8.4，最后撤回参数。" >}}
+![Operator 升级路径：先用 innodb_fast_shutdown=0 让 8.0 实例干净停库，再换镜像跨到 8.4，最后撤回参数。](/images/posts/cncf/1340-announcing-vitess-23-0-0/02-operator-upgrade.svg)
 
 > 💡 **译注**：`innodb_fast_shutdown` 决定 InnoDB 关闭时做多少收尾工作。取值 `0` 表示关闭时完成 full purge 与 change buffer 合并、把脏页刷干净；`1`（默认）会跳过部分步骤，`2` 连刷盘都跳过、直接把日志留着下次启动做崩溃恢复。跨大版本升级之所以必须先设成 `0`，是因为 8.4 启动时要做数据字典相关的迁移，如果进来的是一个「看起来像崩溃后」的实例，恢复过程会和升级动作叠在一起，出问题很难界定责任方。因此这四步的本质是：先把「关库」这件事做干净，再让新版本接手。
 
@@ -73,8 +72,7 @@ Vitess 团队很高兴发布 Vitess 23.0.0 —— Vitess 的最新大版本。�
 
 下图示意这两个新指标各自落在哪个组件、能下钻到什么维度：
 
-{{< figure src="/images/posts/cncf/1340-announcing-vitess-23-0-0/01-metrics.svg"
-    caption="Vitess 23 的三个观测/默认值改动点：VTGate 的事务计数、VTOrc 的跳过恢复计数，以及 VTTablet 的认证插件默认值。" >}}
+![Vitess 23 的三个观测/默认值改动点：VTGate 的事务计数、VTOrc 的跳过恢复计数，以及 VTTablet 的认证插件默认值。](/images/posts/cncf/1340-announcing-vitess-23-0-0/01-metrics.svg)
 
 > 💡 **译注**：`SkippedRecoveries` 带 `Reason` 维度，是这次最实用的一个变化。过去「VTOrc 没有去恢复这个分片」只能靠在日志里翻，运维无法区分「恢复失败」和「压根没触发/被主动放弃」——前者要立刻处理，后者往往是因为刚刚有人工操作或正在做计划内切换，属于正常行为。把跳过原因变成指标标签之后，告警就能只对真正需要介入的那类原因触发，避免恢复告警长期被噪声淹没。
 

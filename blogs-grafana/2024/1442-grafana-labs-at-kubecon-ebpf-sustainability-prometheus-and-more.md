@@ -23,7 +23,7 @@ Grafana Labs 是今年 KubeCon Europe 的自豪的银牌赞助商，包括 3 月
 
 Grafana Labs 又要去 KubeCon 了，我们想在那里见到你！
 
-[KubeCon + CloudNativeCon Europe 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/) 将于 3 月 19 日（周二）到 3 月 22 日（周五）在巴黎凡尔赛门展览中心（Paris Expo Porte De Versailles）举行。这场大会是 CNCF 的旗舰活动，汇聚了来自世界各地的开源爱好者。Grafana Labs 是今年 KubeCon Europe 的[自豪的银牌赞助商](/about/events/kubecon/2024/?pg=blog&plcmt=body-txt)，包括 3 月 19 日的 [Observability Day 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/observability-day/)。
+[KubeCon + CloudNativeCon Europe 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/) 将于 3 月 19 日（周二）到 3 月 22 日（周五）在巴黎凡尔赛门展览中心（Paris Expo Porte De Versailles）举行。这场大会是 CNCF 的旗舰活动，汇聚了来自世界各地的开源爱好者。Grafana Labs 是今年 KubeCon Europe 的[自豪的银牌赞助商](https://grafana.com/about/events/kubecon/2024/?pg=blog&plcmt=body-txt)，包括 3 月 19 日的 [Observability Day 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/observability-day/)。
 
 如果你打算参加，欢迎到 KubeCon 赞助商解决方案展示区的 **L6 展位**来见见团队、拿点周边。你也可以[联系我们预约会议](https://go2.grafana.com/KubeConParisMeetingRequest2024.html?pg=blog&plcmt=body-txt)，与我们的专家交流，并继续往下读，了解我们参与的各个议程。
 
@@ -67,7 +67,7 @@ Grafana Labs 软件工程师、CNCF 环境可持续性负责人（Lead）Niki Ma
 
 **3 月 21 日（周四），17:25 - 18:00 CET**
 
-杰出工程师（Distinguished Engineer）Bryan Boreham 与 Red Hat 首席软件工程师 Simon Pasquier 将主讲这场关于 [Prometheus](/oss/prometheus/?pg=grafana-labs-at-kubecon-ebpf-sustainability-prometheus-and-more&plcmt=in-text) 的演讲 —— 它是一个开源系统监控系统，也是 CNCF 毕业（Graduated）项目。Prometheus 受益于丰富的生态，包括 Alertmanager、多语言客户端库、用于在 Kubernetes 上安装的 Prometheus Operator，以及数十个提供原始数据的 Exporter。
+杰出工程师（Distinguished Engineer）Bryan Boreham 与 Red Hat 首席软件工程师 Simon Pasquier 将主讲这场关于 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-labs-at-kubecon-ebpf-sustainability-prometheus-and-more&plcmt=in-text) 的演讲 —— 它是一个开源系统监控系统，也是 CNCF 毕业（Graduated）项目。Prometheus 受益于丰富的生态，包括 Alertmanager、多语言客户端库、用于在 Kubernetes 上安装的 Prometheus Operator，以及数十个提供原始数据的 Exporter。
 
 ### [Contribfest：用 Kubernetes Operator 动手实践 Prometheus 指标采集的扩展](https://kccnceu2024.sched.com/event/1YkTo/contribfest-hands-on-scaling-of-prometheus-metric-collection-with-kubernetes-operators-bartlomiej-plotka-google-arthur-silva-sens-coralogix-mahmoud-amin-google-jesus-vazquez-grafana-labs)
 
@@ -110,7 +110,7 @@ Grafana Labs 软件工程师、CNCF 环境可持续性负责人（Lead）Niki Ma
 
 > 💡 **译注**：几个术语。**uprobe / uretprobe** 是 eBPF 的用户态探针：uprobe 在函数入口插桩，uretprobe 在函数返回时触发，二者成对使用才能测出「函数执行了多久」—— 但受管运行时的栈在两者之间可能变化，这正是这场演讲要讨论的难点之一。**Prometheus agent** 是 Prometheus 的一种运行模式，只做抓取与 remote write、不做本地查询与告警评估，因此资源开销更小，适合「边缘采集 → 中心存储」的架构。**Contribfest** 是 KubeCon 的协作式动手环节，参与者直接给项目提 PR，而不是单纯听讲。另外，**强弱关联**是分布式追踪里监控异步链路的两种经典做法：父子关系会让一个 trace 无限膨胀且语义失真，links 则保留「相关但非父子」的关系 —— Johannes 的结论不是二选一有多好，而是要在两者之间挑「最不坏」的那个。
 
-*想找更多与 Grafana Labs 互动的方式？看看我们的[活动页面](/about/events/?pg=blog&plcmt=body-txt)，了解即将到来的线下与线上活动。*
+*想找更多与 Grafana Labs 互动的方式？看看我们的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)，了解即将到来的线下与线上活动。*
 
 ---
 

@@ -58,8 +58,7 @@ AI 生成的配置可能语法合法、语义却危险，而且它们以机器�
 
 下图示意这套治理闭环的走向：
 
-{{< figure src="/images/posts/cncf/1627-meshery-becomes-a-cncf-incubating-project/02-governance-flow.svg"
-    caption="AI 生成的配置先被导入统一的声明式模型，经 dry-run 与可视化 diff 后才进入 PR 评审与生产部署，人始终在链条中间而不是末尾。" >}}
+![AI 生成的配置先被导入统一的声明式模型，经 dry-run 与可视化 diff 后才进入 PR 评审与生产部署，人始终在链条中间而不是末尾。](/images/posts/cncf/1627-meshery-becomes-a-cncf-incubating-project/02-governance-flow.svg)
 
 在实现层面，Meshery 的[架构](https://docs.meshery.io/concepts/architecture/)把 Meshery Server、UI、CLI、Operator 与 MeshSync 组成的核心，与 Adapters、Providers、Models 三类扩展点配对，后者远远超出 Kubernetes 的范围，也能管理非 Kubernetes 基础设施，包括数百个 AWS、Google Cloud 与 Azure 服务。
 
@@ -88,8 +87,7 @@ Meshery 的主要[组件](https://docs.meshery.io/concepts/architecture/)包括�
 
 下图把这些组件按层摆开：
 
-{{< figure src="/images/posts/cncf/1627-meshery-becomes-a-cncf-incubating-project/01-architecture.svg"
-    caption="Meshery 的分层：UI/CLI 之上是 Server 与 Database 组成的控制面，集群内由 Operator、MeshSync、Broker 维持状态一致，最外层靠扩展点覆盖 K8s 与多云。" >}}
+![Meshery 的分层：UI/CLI 之上是 Server 与 Database 组成的控制面，集群内由 Operator、MeshSync、Broker 维持状态一致，最外层靠扩展点覆盖 K8s 与多云。](/images/posts/cncf/1627-meshery-becomes-a-cncf-incubating-project/01-architecture.svg)
 
 > 💡 **译注**：这里有一个容易混淆的点——文中「主要组件」写的是「300+ 集成」，而上一段说生态「近 400 个集成」。两个数字统计口径不同：前者是这份组件清单里列的 Extension Ecosystem 条目数，后者是更宽泛的生态集成总数（含扩展组织下尚未进入该清单的部分）。引用时建议用「数百个」而不是钉死某一个数。
 

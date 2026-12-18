@@ -34,7 +34,7 @@ Amazon Elastic Compute Cloud（AWS EC2）是云端运行应用最流行的方式
 - 已配置好的 [AWS CLI](https://aws.amazon.com/cli/)（运行 `aws configure`）。
 - 一个已经配好 Loki 数据源的 Grafana 实例。
 
-为了简化，我们使用 Grafana Cloud 的 Loki 和 Grafana 实例，但如果你跑的是自己的 Loki 与 Grafana，所有步骤完全一样。（可以[在这里](/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)获取 Grafana Cloud Loki 的 30 天试用。）
+为了简化，我们使用 Grafana Cloud 的 Loki 和 Grafana 实例，但如果你跑的是自己的 Loki 与 Grafana，所有步骤完全一样。（可以[在这里](https://grafana.com/products/cloud/?pg=blog&cta=loki-promtail-tutorial&plcmt=in-text)获取 Grafana Cloud Loki 的 30 天试用。）
 
 为了让学习过程更简单，下面所有操作都是手工执行。但在真实环境里，我们建议使用 [Terraform](https://www.terraform.io/)、[CloudFormation](https://aws.amazon.com/fr/cloudformation/)、[Ansible](https://www.ansible.com/) 或 [Chef](https://www.chef.io/) 这类自动化配置工具。
 
@@ -96,7 +96,7 @@ ssh ec2-user@ec2-13-59-62-37.us-east-2.compute.amazonaws.com
 
 首先用 `sudo -s` 确保以 root 身份操作。
 
-接着下载、安装 [Promtail](/docs/loki/latest/clients/promtail/?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 并赋予可执行权限：
+接着下载、安装 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 并赋予可执行权限：
 
 ```
 mkdir /opt/promtail && cd /opt/promtail
@@ -201,7 +201,7 @@ Jul 08 15:48:57 ip-172-31-45-69.us-east-2.compute.internal promtail-linux-amd64[
 Jul 08 15:48:57 ip-172-31-45-69.us-east-2.compute.internal promtail-linux-amd64[2732]: level=info ts=2020-07-08T15:48:57.56029474Z caller=main.go:67 msg="Starting Promtail" version="(version=1.5.0, branch=HEAD, revision=12c7eab8)"
 ```
 
-现在你可以在 Grafana 里用 [LogQL](/docs/loki/latest/logql?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 查询 `{zone="us-east-2"}`，验证 Loki 已经正确收到实例日志。
+现在你可以在 Grafana 里用 [LogQL](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 查询 `{zone="us-east-2"}`，验证 Loki 已经正确收到实例日志。
 
 ## 发送 systemd 日志
 
@@ -224,15 +224,15 @@ Jul 08 15:48:57 ip-172-31-45-69.us-east-2.compute.internal promtail-linux-amd64[
 
 注意你可以用 [relabeling](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#relabel_config) 把 systemd 的标签转换成你想要的形状。最后确认 journald 日志路径正确，某些系统上可能不一样。
 
-> [下载最终的配置示例](/docs/loki/latest/send-data/promtail/cloud/ec2/promtail-ec2-final.yaml?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text)。
+> [下载最终的配置示例](https://grafana.com/docs/loki/latest/send-data/promtail/cloud/ec2/promtail-ec2-final.yaml?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text)。
 
 就这样！保存配置后，你可以 `reboot` 机器（或者只重启服务 `systemctl restart promtail.service`）。
 
-回到 Grafana，在 Explore 里用 [LogQL](/docs/loki/latest/logql?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 查询 `{unit="promtail.service"}`，确认 Promtail 自己的日志也能查到。最后别忘了试试 [live tailing](/docs/grafana/latest/features/datasources/loki/?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text#live-tailing)，看日志被 Loki 摄入时实时滚动出现。
+回到 Grafana，在 Explore 里用 [LogQL](https://grafana.com/docs/loki/latest/logql?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text) 查询 `{unit="promtail.service"}`，确认 Promtail 自己的日志也能查到。最后别忘了试试 [live tailing](https://grafana.com/docs/grafana/latest/features/datasources/loki/?pg=loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs&plcmt=in-text#live-tailing)，看日志被 Loki 摄入时实时滚动出现。
 
 ---
 
-{{< figure src="/images/posts/grafana/453-loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/01-promtail-flow.svg" caption="EC2 上的 Promtail：服务发现先找出本机 target，relabel 决定保留哪些标签与文件，日志行再经 push API 送往 Loki，最终在 Grafana Explore 里用 LogQL 查询。" >}}
+![EC2 上的 Promtail：服务发现先找出本机 target，relabel 决定保留哪些标签与文件，日志行再经 push API 送往 Loki，最终在 Grafana Explore 里用 LogQL 查询。](/images/posts/grafana/453-loki-tutorial-how-to-set-up-promtail-on-aws-ec2-to-find-and-analyze-your-logs/01-promtail-flow.svg)
 
 ## 总结
 

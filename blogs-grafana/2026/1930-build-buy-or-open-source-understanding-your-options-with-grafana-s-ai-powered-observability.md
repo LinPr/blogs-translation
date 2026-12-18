@@ -41,13 +41,13 @@
 
 开源是 Grafana 的血脉所在。团队可以：
 
-- 采用 [Grafana](/oss/?pg=blog&plcmt=body-txt)、[Prometheus](https://prometheus.io/)、[Loki](/oss/loki/?pg=blog&plcmt=body-txt)、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)、[Pyroscope](/oss/pyroscope/?pg=blog&plcmt=body-txt)、[Alloy](/docs/alloy/latest/?pg=blog&plcmt=body-txt) 以及其它 OSS 组件
+- 采用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Prometheus](https://prometheus.io/)、[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)、[Pyroscope](https://grafana.com/oss/pyroscope/?pg=blog&plcmt=body-txt)、[Alloy](https://grafana.com/docs/alloy/latest/?pg=blog&plcmt=body-txt) 以及其它 OSS 组件
 - 遵循 [OpenTelemetry](https://opentelemetry.io/) 等开放标准
 - 通过 [Grafana MCP server](https://github.com/grafana/mcp-grafana) 接入自己的 AI
 - 在 OSS 原语之上构建自动化
 - 避免锁定，保持基础设施透明
 
-这条"中间路线"是许多组织开始探索 AI 驱动可观测性时的入口。开源给了你坚实的基础，而不必从零开始——用于采集、存储、查询遥测的成熟工具，建立在开放标准之上，并由一个[庞大而活跃的社区](/community/?pg=blog&plcmt=body-txt)塑造。这种灵活性让团队能在系统与需求演进时，试验、扩展和调整自己的可观测性工作流。
+这条"中间路线"是许多组织开始探索 AI 驱动可观测性时的入口。开源给了你坚实的基础，而不必从零开始——用于采集、存储、查询遥测的成熟工具，建立在开放标准之上，并由一个[庞大而活跃的社区](https://grafana.com/community/?pg=blog&plcmt=body-txt)塑造。这种灵活性让团队能在系统与需求演进时，试验、扩展和调整自己的可观测性工作流。
 
 但开源可观测性只是基础，不是完整的 AI 方案。要把这个基础变成可用的 AI 驱动体验，需要开源并不开箱提供的那一层系统。
 
@@ -71,8 +71,8 @@
 
 这就是我们在 Grafana Cloud 中构建两大 AI 辅助支柱的原因：
 
-1. **[Grafana Assistant](/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)** 是你在整个 Grafana 生态里的副驾驶。它用自然语言交互帮你穿越复杂性，协助生成与改进查询，引导你填补遥测中的缺口，让任何人——不只是新手或可观测性专家——都能快速得到答案。
-2. **[Assistant Investigations](/docs/grafana-cloud/machine-learning/assistant/guides/investigation/?pg=blog&plcmt=body-txt)** 像一支专家团队一样与你并肩工作。它持续汇聚相关信号、呈现洞察、识别可能原因，并在问题处理的全程与你协作——主动帮你理解正在发生什么，而不需要你自己追每一个细节。
+1. **[Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/?pg=blog&plcmt=body-txt)** 是你在整个 Grafana 生态里的副驾驶。它用自然语言交互帮你穿越复杂性，协助生成与改进查询，引导你填补遥测中的缺口，让任何人——不只是新手或可观测性专家——都能快速得到答案。
+2. **[Assistant Investigations](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/guides/investigation/?pg=blog&plcmt=body-txt)** 像一支专家团队一样与你并肩工作。它持续汇聚相关信号、呈现洞察、识别可能原因，并在问题处理的全程与你协作——主动帮你理解正在发生什么，而不需要你自己追每一个细节。
 
 这两项能力都经过深思熟虑地构建：让运维复杂系统更简单、更快、负担小得多。在幕后，我们投入了大量工作让 Grafana Assistant 与 Assistant Investigations 对工程团队真正有用。可观测性里的 AI 不是"建一次就完"的东西——它需要被持续打磨。
 
@@ -81,7 +81,7 @@
 - **上下文感知的模型编排：** 我们分析哪些模型、工具与检索方法最适合特定任务——从生成查询、关联信号到协助根因分析。这种编排帮助 AI 更明智地决定如何帮助你、何时深入挖掘、何时抛出重要发现。
 - **持续评估与改进循环：** 每个版本都吸收真实用户交互、边界情况与可观测性中新兴模式的经验。我们精炼提示词、调整推理策略、扩展系统对遥测如何演进的理解。这种持续迭代确保 AI 对齐团队今天的需求——而不是一年前的需求。
 - **跨遥测信号的深度集成：** Grafana Assistant 与 Assistant Investigations 不是独立体验，而是编织在仪表盘、查询、metrics、logs、traces、profiles、告警等等之中。这些集成意味着 AI 能带着更丰富的上下文运作，并支撑横跨你技术栈多个组件的工作流。
-- **通过开放接口实现定制与扩展：** 我们提供方式让团队把 AI 塑造成贴合自身环境的形态——无论是通过自定义 MCP server 连接内部系统、用领域专属的[规则](/docs/grafana-cloud/machine-learning/assistant/configure/rules/?pg=blog&plcmt=body-txt)或元数据丰富 AI、创建 [playbook](/docs/grafana-cloud/machine-learning/assistant/playbooks/?pg=blog&plcmt=body-txt) 引导调查，还是集成专有知识源来引导推理与回答。这让组织能把 Grafana 的 AI 定制到自己的内部上下文，同时仍能受益于我们维护的底层模型、编排与可观测性感知逻辑。
+- **通过开放接口实现定制与扩展：** 我们提供方式让团队把 AI 塑造成贴合自身环境的形态——无论是通过自定义 MCP server 连接内部系统、用领域专属的[规则](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/configure/rules/?pg=blog&plcmt=body-txt)或元数据丰富 AI、创建 [playbook](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/playbooks/?pg=blog&plcmt=body-txt) 引导调查，还是集成专有知识源来引导推理与回答。这让组织能把 Grafana 的 AI 定制到自己的内部上下文，同时仍能受益于我们维护的底层模型、编排与可观测性感知逻辑。
 
 我们知道，今天许多组织都在纠结：哪些场景用厂商提供的 AI 特性，哪些场景自建与内部工具和数据深度集成的 agentic 系统。*我们不认为两者互斥。*
 

@@ -48,8 +48,7 @@
 
 CNCF 平台成熟度模型中 Interfaces 这一方面，描述的是开发者如何与平台能力交互、如何消费它们。它有四个层级，每一级反映的是：为了让事情发生，平台团队还需要被卷进来多少。
 
-{{< figure src="/images/posts/cncf/1591-platform-engineering-maturity-from-toolchain-to-self-service/01-interface-levels.svg"
-    caption="Interfaces 的四个层级：从定制流程到集成服务，每升一级，平台团队需要留在环路里的次数就少一层。" >}}
+![Interfaces 的四个层级：从定制流程到集成服务，每升一级，平台团队需要留在环路里的次数就少一层。](/images/posts/cncf/1591-platform-engineering-maturity-from-toolchain-to-self-service/01-interface-levels.svg)
 
 ### Level 1：定制流程（Custom Processes）
 
@@ -81,8 +80,7 @@ Level 3 是自助服务，用户拥有真正的自主权，几乎不需要 maint
 
 在 Level 2，这两者看起来和感觉起来可能一模一样，但在规模化之后，它们彻底分道扬镳。
 
-{{< figure src="/images/posts/cncf/1591-platform-engineering-maturity-from-toolchain-to-self-service/02-l2-vs-l3.svg"
-    caption="Level 2 与 Level 3 的分野：界面形态可以完全相同，区别在于边界情况由谁负责——是平台团队接单，还是护栏之内的自助。" >}}
+![Level 2 与 Level 3 的分野：界面形态可以完全相同，区别在于边界情况由谁负责——是平台团队接单，还是护栏之内的自助。](/images/posts/cncf/1591-platform-engineering-maturity-from-toolchain-to-self-service/02-l2-vs-l3.svg)
 
 > 💡 **译注**：为什么这里强调"看起来一样"？因为 Level 2 和 Level 3 在演示场景下几乎无法区分：同样的门户、同样的 CLI、同样的一键按钮。真正的差异只在那 30% 的边界情况上暴露——Level 2 把它们路由给人，Level 3 把它们路由给参数与策略。所以判断成熟度不能看界面，要看"谁在例外路径的末端"。
 

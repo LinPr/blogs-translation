@@ -22,7 +22,7 @@
 
 ---
 
-有了随 [Loki 2.3](/blog/2021/08/06/loki-2.3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 一起发布的 pattern parser，写 LogQL 查询访问 Loki 的日志数据一下子简单了。它让针对非结构化日志格式的查询变得容易书写。而且 pattern parser 比正则表达式 parser 快一个数量级。下面详细说说。
+有了随 [Loki 2.3](https://grafana.com/blog/2021/08/06/loki-2.3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 一起发布的 pattern parser，写 LogQL 查询访问 Loki 的日志数据一下子简单了。它让针对非结构化日志格式的查询变得容易书写。而且 pattern parser 比正则表达式 parser 快一个数量级。下面详细说说。
 
 ## 日志解析之痛
 
@@ -40,7 +40,7 @@ regexp "^(\\S+) (?P<user_identifier>\\S+) (?P<user>\\S+) \\[(.*)\\] \"(?P<method
 
 ## 认识 pattern parser
 
-[Loki v2.3.0](/blog/2021/08/06/loki-2.3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 带来了 pattern parser。它用起来简单，从非结构化日志里抽数据又极其高效。
+[Loki v2.3.0](https://grafana.com/blog/2021/08/06/loki-2.3-is-out-custom-retention-15x-query-speed-on-recent-data-prometheus-style-recording-rules/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 带来了 pattern parser。它用起来简单，从非结构化日志里抽数据又极其高效。
 
 剧透一下！同一条查询用 pattern parser 写出来是这样：
 
@@ -74,7 +74,7 @@ sum by (method,status) (rate({stream="stdout",container="nginx"}
 
 捕获的匹配范围是：从行首起，或者从上一组字面量之后起，到行尾止，或者到下一组字面量之前止。如果某个捕获匹配不上，pattern parser 就停止处理这一行。默认情况下，pattern 表达式锚定在日志行的开头。如果你想改变这个行为，就让表达式以匿名捕获 `<_>` 打头。
 
-{{< figure src="/images/posts/grafana/719-new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs/01-parse-flow.svg" caption="pattern parser 把日志行当作文本模板来切：字面量是锚点，捕获只负责字面量之间那一段；任何一步匹配失败，整行即被丢弃。" >}}
+![pattern parser 把日志行当作文本模板来切：字面量是锚点，捕获只负责字面量之间那一段；任何一步匹配失败，整行即被丢弃。](/images/posts/grafana/719-new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs/01-parse-flow.svg)
 
 ## Pattern parser 示例
 
@@ -123,9 +123,9 @@ quantile_over_time(0.99,
 
 ## 了解更多
 
-为了展示 pattern 表达式有多好读、多简单，我们在 [GitHub 仓库里放了一批查询示例](https://github.com/grafana/loki/blob/main/pkg/logql/log/pattern/pattern_test.go#L15-L105)。你也可以在[文档里进一步了解 pattern parser](/docs/loki/next/logql/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text#pattern)。
+为了展示 pattern 表达式有多好读、多简单，我们在 [GitHub 仓库里放了一批查询示例](https://github.com/grafana/loki/blob/main/pkg/logql/log/pattern/pattern_test.go#L15-L105)。你也可以在[文档里进一步了解 pattern parser](https://grafana.com/docs/loki/next/logql/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text#pattern)。
 
-希望你用上这个又快又省事的日志解析方式。可以在 [Grafana Cloud](/products/cloud/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 上免费试用 pattern parser——那是上手指标、日志、链路和仪表盘最省事的方式。[在这里注册免费账号](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+希望你用上这个又快又省事的日志解析方式。可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=new-in-loki-2-3-logql-pattern-parser-makes-it-easier-to-extract-data-from-unstructured-logs&plcmt=in-text) 上免费试用 pattern parser——那是上手指标、日志、链路和仪表盘最省事的方式。[在这里注册免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

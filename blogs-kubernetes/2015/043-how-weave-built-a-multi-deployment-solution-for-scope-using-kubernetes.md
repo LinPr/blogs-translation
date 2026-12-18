@@ -87,7 +87,7 @@ Scope 内部本来就有一条干净的分界线，把数据采集和用户交�
 
 下图是最终落地的分层结构——探针在客户侧采集，云端前端接收请求，支撑服务负责账号、实例生命周期与自省，状态最终落在 RDS：
 
-{{< figure src="/images/posts/kubernetes/043-how-weave-built-a-multi-deployment-solution-for-scope-using-kubernetes/01-layers.svg" caption="托管版 Scope 的四层结构：探针在客户环境采集，云端 frontend 按请求属性路由，支撑微服务处理账号与实例生命周期，持久化交给 RDS。" >}}
+![托管版 Scope 的四层结构：探针在客户环境采集，云端 frontend 按请求属性路由，支撑微服务处理账号与实例生命周期，持久化交给 RDS。](/images/posts/kubernetes/043-how-weave-built-a-multi-deployment-solution-for-scope-using-kubernetes/01-layers.svg)
 
 ### 本地 Kubernetes
 

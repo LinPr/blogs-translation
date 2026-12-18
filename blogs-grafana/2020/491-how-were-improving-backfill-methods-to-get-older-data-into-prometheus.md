@@ -21,7 +21,7 @@
 
 ---
 
-几周前，我和 Red Hat 的首席软件工程师 Bartek Plotka 在 [KubeCon + CloudNativeCon EU](https://events.linuxfoundation.org/kubecon--cloudnativecon-europe/) 上做了一场 [Prometheus](/oss/prometheus/?pg=how-were-improving-backfill-methods-to-get-older-data-into-prometheus&plcmt=in-text) 深度分享。我们聊了很多话题，亮点包括 Prometheus 的扩展、remote-write 和元数据。分享最后我们做了一个小 demo，演示如何从 CSV 文件把数据导入 Prometheus。
+几周前，我和 Red Hat 的首席软件工程师 Bartek Plotka 在 [KubeCon + CloudNativeCon EU](https://events.linuxfoundation.org/kubecon--cloudnativecon-europe/) 上做了一场 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-were-improving-backfill-methods-to-get-older-data-into-prometheus&plcmt=in-text) 深度分享。我们聊了很多话题，亮点包括 Prometheus 的扩展、remote-write 和元数据。分享最后我们做了一个小 demo，演示如何从 CSV 文件把数据导入 Prometheus。
 
 我想借这篇博客进一步讲清 Prometheus 里 backfill 的现状。但首先我要澄清 backfill 是什么：它不是把实时数据推进 Prometheus 的办法，而是批量加载大量更早数据的手段。
 
@@ -83,7 +83,7 @@ metric1,pod,abc-2,1594885432,,,some help2,1245214.23421,gauge,,bytes,
 
 ---
 
-{{< figure src="/images/posts/grafana/491-how-were-improving-backfill-methods-to-get-older-data-into-prometheus/01-offline-backfill.svg" caption="离线 backfill 的共同形态：用 promtool 在 Prometheus 之外按时间范围生成 block，再把 block 移进数据目录，由 Prometheus 启动时加载。" >}}
+![离线 backfill 的共同形态：用 promtool 在 Prometheus 之外按时间范围生成 block，再把 block 移进数据目录，由 Prometheus 启动时加载。](/images/posts/grafana/491-how-were-improving-backfill-methods-to-get-older-data-into-prometheus/01-offline-backfill.svg)
 
 ## 总结
 

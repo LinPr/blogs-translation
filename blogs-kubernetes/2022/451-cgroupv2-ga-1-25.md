@@ -22,15 +22,15 @@ cgroup 是 Kubernetes 实现 requests/limits 的底层机制，而 Linux 同时�
 
 ---
 
-Kubernetes 1.25 让 cgroup v2 正式 GA（general availability），[kubelet](/docs/concepts/overview/components/#kubelet) 因此可以使用最新的容器资源管理能力。
+Kubernetes 1.25 让 cgroup v2 正式 GA（general availability），[kubelet](https://kubernetes.io/docs/concepts/overview/components/#kubelet) 因此可以使用最新的容器资源管理能力。
 
 ## 什么是 cgroup
 
-有效的[资源管理](/docs/concepts/configuration/manage-resources-containers/)是 Kubernetes 的关键一环，它涉及管理节点上有限的计算资源，例如 CPU、内存和存储。
+有效的[资源管理](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)是 Kubernetes 的关键一环，它涉及管理节点上有限的计算资源，例如 CPU、内存和存储。
 
 *cgroup* 是 Linux 内核提供的一种能力，用来建立资源管理功能，比如限制 CPU 使用量、为运行中的进程设置内存上限。
 
-当你使用 Kubernetes 的资源管理能力——例如为 Pod 和容器配置 [requests 与 limits](/docs/concepts/configuration/manage-resources-containers/#requests-and-limits)——Kubernetes 正是靠 cgroup 来落实这些 requests 与 limits。
+当你使用 Kubernetes 的资源管理能力——例如为 Pod 和容器配置 [requests 与 limits](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits)——Kubernetes 正是靠 cgroup 来落实这些 requests 与 limits。
 
 Linux 内核提供两代 cgroup：cgroup v1 和 cgroup v2。
 
@@ -53,10 +53,9 @@ cgroup v2 自 2016 年起就在 Linux 内核中开发，近几年在整个容器
 
 两代 cgroup 的结构差异如下：
 
-{{< figure src="/images/posts/kubernetes/451-cgroupv2-ga-1-25/02-v1-vs-v2.svg"
-    caption="cgroup v1 按控制器分裂成多棵层级树，同一进程要在多处登记；cgroup v2 收敛为单棵树，控制器在同一层级上按需启用，子树可以安全地整体委托给容器。" >}}
+![cgroup v1 按控制器分裂成多棵层级树，同一进程要在多处登记；cgroup v2 收敛为单棵树，控制器在同一层级上按需启用，子树可以安全地整体委托给容器。](/images/posts/kubernetes/451-cgroupv2-ga-1-25/02-v1-vs-v2.svg)
 
-部分 Kubernetes 特性只能依赖 cgroup v2 来实现更强的资源管理与隔离。例如 [MemoryQoS 特性](/blog/2021/11/26/qos-memory-resources/)用于提升内存利用率，它就依赖 cgroup v2 的功能才能启用。kubelet 后续新增的资源管理特性，也会继续利用 cgroup v2 的新能力。
+部分 Kubernetes 特性只能依赖 cgroup v2 来实现更强的资源管理与隔离。例如 [MemoryQoS 特性](https://kubernetes.io/blog/2021/11/26/qos-memory-resources/)用于提升内存利用率，它就依赖 cgroup v2 的功能才能启用。kubelet 后续新增的资源管理特性，也会继续利用 cgroup v2 的新能力。
 
 ## 如何使用 cgroup v2
 
@@ -71,7 +70,7 @@ cgroup v2 自 2016 年起就在 Linux 内核中开发，近几年在整个容器
 - Arch Linux（自 2021 年 4 月起）
 - RHEL 及兼容 RHEL 的发行版（自 9 起）
 
-要确认你的发行版是否默认使用 cgroup v2，可以参考[检查 cgroup 版本](/docs/concepts/architecture/cgroups/#check-cgroup-version)，或查阅发行版自身的文档。
+要确认你的发行版是否默认使用 cgroup v2，可以参考[检查 cgroup 版本](https://kubernetes.io/docs/concepts/architecture/cgroups/#check-cgroup-version)，或查阅发行版自身的文档。
 
 如果你使用的是托管 Kubernetes 服务，请向服务商确认他们如何采纳 cgroup v2，以及你是否需要采取任何动作。
 
@@ -81,14 +80,13 @@ cgroup v2 自 2016 年起就在 Linux 内核中开发，近几年在整个容器
 - 容器运行时支持 cgroup v2，例如：
   - [containerd](https://containerd.io/) v1.4 或更高版本
   - [cri-o](https://cri-o.io/) v1.20 或更高版本
-- kubelet 与容器运行时都配置为使用 [systemd cgroup driver](/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)
+- kubelet 与容器运行时都配置为使用 [systemd cgroup driver](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)
 
-kubelet 和容器运行时通过 [cgroup driver](/docs/setup/production-environment/container-runtimes/#cgroup-drivers) 来设置 cgroup 参数。在使用 cgroup v2 时，强烈建议 kubelet 和容器运行时都使用 [systemd cgroup driver](/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)，从而让系统上只有一个 cgroup manager。具体如何为 kubelet 和容器运行时配置该 driver，请参阅 [systemd cgroup driver 文档](/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)。
+kubelet 和容器运行时通过 [cgroup driver](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#cgroup-drivers) 来设置 cgroup 参数。在使用 cgroup v2 时，强烈建议 kubelet 和容器运行时都使用 [systemd cgroup driver](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)，从而让系统上只有一个 cgroup manager。具体如何为 kubelet 和容器运行时配置该 driver，请参阅 [systemd cgroup driver 文档](https://kubernetes.io/docs/setup/production-environment/container-runtimes/#systemd-cgroup-driver)。
 
 下图示意 cgroup v2 下 kubelet、cgroup driver 与内核 cgroup 树之间的关系：
 
-{{< figure src="/images/posts/kubernetes/451-cgroupv2-ga-1-25/01-limit-path.svg"
-    caption="Pod 的 requests/limits 由 kubelet 交给 CRI 运行时，二者通过同一个 systemd cgroup driver 写入 cgroup v2 的单一层级；若 kubelet 与运行时各用一套 driver，就会有两个 manager 争抢同一棵树的控制权。" >}}
+![Pod 的 requests/limits 由 kubelet 交给 CRI 运行时，二者通过同一个 systemd cgroup driver 写入 cgroup v2 的单一层级；若 kubelet 与运行时各用一套 driver，就会有两个 manager 争抢同一棵树的控制权。](/images/posts/kubernetes/451-cgroupv2-ga-1-25/01-limit-path.svg)
 
 > 💡 **译注**：为什么一定要「系统上只有一个 cgroup manager」？每个 manager 都会维护一整套自己认为正确的 cgroup 子树（包括目录结构、`cgroup.subtree_control` 状态和各类控制器开关），并在自己的视角下做增删。当两个 manager 同时管理同一棵树时，后写的一方会覆盖前者的配置，导致限额悄悄失效，或者整个子树被清空。systemd 本身就是宿主上那套 cgroup 的所有者，所以让 kubelet 和容器运行时都走它，才能保证只有一个人在动这棵树。
 
@@ -111,7 +109,7 @@ kubelet 和容器运行时通过 [cgroup driver](/docs/setup/production-environm
 
 ## 了解更多
 
-- 阅读 [Kubernetes cgroup v2 文档](/docs/concepts/architecture/cgroups/)
+- 阅读 [Kubernetes cgroup v2 文档](https://kubernetes.io/docs/concepts/architecture/cgroups/)
 - 阅读增强提案 [KEP 2254](https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/2254-cgroup-v2/README.md)
 - 在 Linux man 手册中了解 [cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html)，在 Linux 内核文档中了解 [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 

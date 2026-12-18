@@ -33,8 +33,7 @@
 
 下图把两种方案在四条判断线上的差异放在一起：
 
-{{< figure src="/images/posts/cncf/1357-an-architectural-decision-containers-on-bare-metal-or-on-virtual-machines/01-bare-metal-vs-vm.svg"
-    caption="性能已经不再是分水岭；真正的差别集中在隔离边界、Kubernetes 版本密度、资源限制的刚性，以及支撑多租户 SLA 的能力上。" >}}
+![性能已经不再是分水岭；真正的差别集中在隔离边界、Kubernetes 版本密度、资源限制的刚性，以及支撑多租户 SLA 的能力上。](/images/posts/cncf/1357-an-architectural-decision-containers-on-bare-metal-or-on-virtual-machines/01-bare-metal-vs-vm.svg)
 
 #### **性能**
 
@@ -56,8 +55,7 @@ namespace 在设计上并不是用来充当安全边界的。裸金属方案的�
 
 下图对比资源限制在这两层上的刚性差异：
 
-{{< figure src="/images/posts/cncf/1357-an-architectural-decision-containers-on-bare-metal-or-on-virtual-machines/02-resource-limits.svg"
-    caption="裸金属上 limit 由 cgroup 在共享内核里执行，争抢时会被压缩；VM 上资源在 hypervisor 层就被切走，容器看到的是一份不会缩水的配额。" >}}
+![裸金属上 limit 由 cgroup 在共享内核里执行，争抢时会被压缩；VM 上资源在 hypervisor 层就被切走，容器看到的是一份不会缩水的配额。](/images/posts/cncf/1357-an-architectural-decision-containers-on-bare-metal-or-on-virtual-machines/02-resource-limits.svg)
 
 #### **选择正确的架构**
 

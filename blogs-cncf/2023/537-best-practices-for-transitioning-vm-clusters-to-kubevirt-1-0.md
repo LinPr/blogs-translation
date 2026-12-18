@@ -53,8 +53,7 @@ KubeVirt 把 QEMU 与 libvirt 这层可信虚拟化层容器化，让 VM 能像�
 
 下图是这条控制链路：`virt-api` 只负责把 VM 对象写进 API，`virt-controller` 负责对齐期望与实际状态，真正落到节点的是 DaemonSet 形式的 `virt-handler`，最终由 `virt-launcher` 拉起 QEMU 进程。
 
-{{< figure src="/images/posts/cncf/537-best-practices-for-transitioning-vm-clusters-to-kubevirt-1-0/01-control-path.svg"
-    caption="KubeVirt 1.0 控制链路：virt-api 扩展 API 后由 virt-controller 收敛状态，virt-handler 作为节点 DaemonSet 调用 virt-launcher 中的 libvirt 启停 QEMU。" >}}
+![KubeVirt 1.0 控制链路：virt-api 扩展 API 后由 virt-controller 收敛状态，virt-handler 作为节点 DaemonSet 调用 virt-launcher 中的 libvirt 启停 QEMU。](/images/posts/cncf/537-best-practices-for-transitioning-vm-clusters-to-kubevirt-1-0/01-control-path.svg)
 
 v1.0 的发布意味着 KubeVirt 社区在过去六年里从想法走到了生产就绪的虚拟机管理方案，其重要特征是在扩展项目的同时保持 API 稳定。发布节奏也调整为与 Kubernetes 对齐，从而带来更好的稳定性、兼容性与支持。
 

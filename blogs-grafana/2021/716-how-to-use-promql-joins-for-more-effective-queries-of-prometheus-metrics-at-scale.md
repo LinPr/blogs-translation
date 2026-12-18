@@ -63,7 +63,7 @@ sum by (release) (rate(node_cpu_seconds_total{mode="idle"}[5m]) * on (instance) 
 
 ### Textfile exporter
 
-Prometheus Node Exporter 和 [Grafana Agent](/docs/grafana-cloud/agent/?pg=how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale&plcmt=in-text)都支持 [*textfile* collector](https://github.com/prometheus/node_exporter#textfile-collector)。它让 agent 能够解析并采集一个文本文件，文件内容是按 [Prometheus exposition 格式](https://prometheus.io/docs/instrumenting/exposition_formats/)书写的指标。这个能力对于快速生成「包含元数据、可供 PromQL 查询使用的静态指标」很重要。
+Prometheus Node Exporter 和 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale&plcmt=in-text)都支持 [*textfile* collector](https://github.com/prometheus/node_exporter#textfile-collector)。它让 agent 能够解析并采集一个文本文件，文件内容是按 [Prometheus exposition 格式](https://prometheus.io/docs/instrumenting/exposition_formats/)书写的指标。这个能力对于快速生成「包含元数据、可供 PromQL 查询使用的静态指标」很重要。
 
 利用上面这个能力，你可以创建包含唯一标签组合的 info metric，再在 PromQL join 查询里与其他指标配合使用。你要做的只是创建一个包含所需 info metric 的文件并暴露给 Prometheus——手写或者写脚本都可以。
 
@@ -116,11 +116,9 @@ groups:
 
 下图对比了两种做法，以及 `sli_info` 在链路里的位置：
 
-{{< figure src="/images/posts/grafana/716-how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale/01-compare.svg"
-    caption="两种「给聚合序列补标签」的做法：从「每指标一条规则」收敛为「一份映射文件 + 一条 join 规则」，规则数不再随指标数增长。" >}}
+![两种「给聚合序列补标签」的做法：从「每指标一条规则」收敛为「一份映射文件 + 一条 join 规则」，规则数不再随指标数增长。](/images/posts/grafana/716-how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale/01-compare.svg)
 
-{{< figure src="/images/posts/grafana/716-how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale/02-info-metric-path.svg"
-    caption="sli_info 的数据通路：生成脚本写出 exposition 格式文本，Grafana Agent 的 textfile collector 采集后 remote_write 到 Cortex，供带 join 的规则求值使用。" >}}
+![sli_info 的数据通路：生成脚本写出 exposition 格式文本，Grafana Agent 的 textfile collector 采集后 remote_write 到 Cortex，供带 join 的规则求值使用。](/images/posts/grafana/716-how-to-use-promql-joins-for-more-effective-queries-of-prometheus-metrics-at-scale/02-info-metric-path.svg)
 
 > 💡 **译注**：上面的示例表达式在原文中括号并不配平（`count by (...) ((... > 100)` 少一个右括号），照抄会报 parse error，实际使用时需要补上。另外要注意 join 的方向与匹配键：`* on (labelone,labeltwo) group_left(reference_label)` 表示以左侧的指标为主体、按两个标签去右侧找唯一一条 `sli_info`；如果 `labelone`/`labeltwo` 的组合在 info 文件里不唯一（同一组合出现多行），就会命中 `many-to-one` 匹配错误，因此生成文件时要保证这组键是去重的。
 

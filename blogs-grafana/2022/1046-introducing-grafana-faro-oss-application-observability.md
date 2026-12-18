@@ -20,7 +20,7 @@
 
 ---
 
-今天，在 [ObservabilityCON 2022 主题演讲](/blog/2022/11/02/observabilitycon-2022-announcements)期间，我们宣布了一个面向前端应用可观测性的新开源项目 [Grafana Faro](https://github.com/grafana/faro-web-sdk)。这个项目以一个高度可配置的 Web SDK 起步，它给 Web 应用插桩、抓取可观测性信号。这些前端遥测数据随后可以和后端、基础设施数据关联起来，构成无缝的全栈可观测性。
+今天，在 [ObservabilityCON 2022 主题演讲](https://grafana.com/blog/2022/11/02/observabilitycon-2022-announcements)期间，我们宣布了一个面向前端应用可观测性的新开源项目 [Grafana Faro](https://github.com/grafana/faro-web-sdk)。这个项目以一个高度可配置的 Web SDK 起步，它给 Web 应用插桩、抓取可观测性信号。这些前端遥测数据随后可以和后端、基础设施数据关联起来，构成无缝的全栈可观测性。
 
 为什么需要 Faro，为什么是现在？
 
@@ -30,16 +30,15 @@
 
 ## 什么是 Grafana Faro？
 
-当我们开始探索前端应用可观测性时，起步方式和我们的很多项目一样：从开源开始。[Grafana Faro](/oss/faro/) 是一个开源项目，让你能收集 Web 应用前端健康状况的数据。
+当我们开始探索前端应用可观测性时，起步方式和我们的很多项目一样：从开源开始。[Grafana Faro](https://grafana.com/oss/faro/) 是一个开源项目，让你能收集 Web 应用前端健康状况的数据。
 
 设想这样一个场景：你运营一家网店，希望顾客在黑色星期五这类大型活动期间能正常访问——那时流量可能暴涨 100 倍。
 
-你已经在用 Grafana 监控基础设施，用 [OpenTelemetry](/oss/opentelemetry/) 监控 API。但前端呢？也就是顾客真正在用的那部分系统？
+你已经在用 Grafana 监控基础设施，用 [OpenTelemetry](https://grafana.com/oss/opentelemetry/) 监控 API。但前端呢？也就是顾客真正在用的那部分系统？
 
 Grafana Faro 提供了一个开源 JavaScript 库——Grafana Faro Web SDK，你可以把它加进前端应用。它会自动开始收集日志、错误与性能指标（例如 web vitals），补上 metadata 让有用条目更容易被找到，然后转发给 Grafana Agent（需启用 app agent receiver 集成），再由 Agent 把数据送入 Prometheus、Grafana Loki 或 Grafana Tempo。
 
-{{< figure src="/images/posts/grafana/1046-introducing-grafana-faro-oss-application-observability/01-faro-flow.svg"
-    caption="Faro 的采集链路：浏览器里的 SDK 自动采集日志、错误与性能数据，经 Grafana Agent 的 app agent receiver 接收，再分流写入 Loki、Tempo、Prometheus，与后端信号并入同一套查询。" >}}
+![Faro 的采集链路：浏览器里的 SDK 自动采集日志、错误与性能数据，经 Grafana Agent 的 app agent receiver 接收，再分流写入 Loki、Tempo、Prometheus，与后端信号并入同一套查询。](/images/posts/grafana/1046-introducing-grafana-faro-oss-application-observability/01-faro-flow.svg)
 
 Faro 还提供事件 API，可用于捕获用户事件、还原顾客在你的应用里的操作路径。当你想理解用户如何与应用交互、如何使用它时，这非常有用。
 
@@ -52,7 +51,7 @@ Faro 还提供事件 API，可用于捕获用户事件、还原顾客在你的�
 - 易于使用的手动插桩 API
 - 完全可定制、可扩展
 
-更多信息请查阅 Grafana Faro Web SDK 的[配置文档](/docs/agent/latest/configuration/integrations/integrations-next/app-agent-receiver-config/)与[快速上手](https://github.com/grafana/faro-web-sdk/blob/main/docs/sources/tutorials/quick-start-browser.md)。
+更多信息请查阅 Grafana Faro Web SDK 的[配置文档](https://grafana.com/docs/agent/latest/configuration/integrations/integrations-next/app-agent-receiver-config/)与[快速上手](https://github.com/grafana/faro-web-sdk/blob/main/docs/sources/tutorials/quick-start-browser.md)。
 
 ## Grafana Cloud 中由 Faro 驱动的前端应用可观测性
 
@@ -78,7 +77,7 @@ Faro 还提供事件 API，可用于捕获用户事件、还原顾客在你的�
 
 我们致力于为开源社区做贡献，把自己的工程与运维经验投入到打造一个易用的前端监控方案上。
 
-现在就试试 [Grafana Faro](https://github.com/grafana/faro-web-sdk)；想了解更多，请看我们的 [Grafana Faro 文档](/docs/grafana-cloud/faro-web-sdk/)。
+现在就试试 [Grafana Faro](https://github.com/grafana/faro-web-sdk)；想了解更多，请看我们的 [Grafana Faro 文档](https://grafana.com/docs/grafana-cloud/faro-web-sdk/)。
 
 > 💡 **译注**：为什么 Faro 要绕一层 Grafana Agent，而不是让浏览器直接把数据发到 Loki 或 Tempo？原因有三：一是**凭据不能下发到浏览器**——把后端写入凭证塞进前端 JS 等于公开；二是浏览器侧需要**批量、重试、限流与 CORS 终结**，这些正是 Agent 的职责；三是 Agent 已经以 DaemonSet 或 sidecar 形式存在，复用它意味着前端信号与后端信号**共享同一套 collector 配置与标签体系**，关联才做得起来。托管版把这一层换成 Cloud 里的专用 Collector，逻辑是一样的，只是运维责任转移给了 Grafana。
 

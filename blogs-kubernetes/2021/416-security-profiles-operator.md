@@ -28,12 +28,11 @@ seccomp、SELinux、AppArmor 这三套 Linux 安全机制在 Kubernetes 里一�
 
 距上一次 [v0.3.0](https://github.com/kubernetes-sigs/security-profiles-operator/releases/tag/v0.3.0) 发布已经有一段时间了。在过去半年里，我们通过 290 个提交加入了新特性、微调了已有功能，并重写了文档。
 
-其中一个亮点是，我们现在可以用 operator 的 [log enricher](https://github.com/kubernetes-sigs/security-profiles-operator/blob/71b3915/installation-usage.md#log-enricher-based-recording) 来录制 seccomp 和 SELinux 策略。这让我们得以减少录制所需的依赖：以前节点上必须有 [auditd](https://linux.die.net/man/8/auditd)，或者退而求其次有 [syslog](https://en.wikipedia.org/wiki/Syslog) 在跑。operator 中所有策略录制的工作方式都是一致的：使用 `ProfileRecording` CRD 以及对应的[标签选择器](/docs/concepts/overview/working-with-objects/labels/)。log enricher 本身也可以用来收集节点的 seccomp 与 SELinux 消息，从中得到有用的信息。详情见[官方文档](https://github.com/kubernetes-sigs/security-profiles-operator/blob/71b3915/installation-usage.md#using-the-log-enricher)。
+其中一个亮点是，我们现在可以用 operator 的 [log enricher](https://github.com/kubernetes-sigs/security-profiles-operator/blob/71b3915/installation-usage.md#log-enricher-based-recording) 来录制 seccomp 和 SELinux 策略。这让我们得以减少录制所需的依赖：以前节点上必须有 [auditd](https://linux.die.net/man/8/auditd)，或者退而求其次有 [syslog](https://en.wikipedia.org/wiki/Syslog) 在跑。operator 中所有策略录制的工作方式都是一致的：使用 `ProfileRecording` CRD 以及对应的[标签选择器](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)。log enricher 本身也可以用来收集节点的 seccomp 与 SELinux 消息，从中得到有用的信息。详情见[官方文档](https://github.com/kubernetes-sigs/security-profiles-operator/blob/71b3915/installation-usage.md#using-the-log-enricher)。
 
 下图示意录制链路：
 
-{{< figure src="/images/posts/kubernetes/416-security-profiles-operator/01-recording-flow.svg"
-    caption="录制入口统一为 ProfileRecording CRD：log enricher 从节点日志里抓 AVC 与 seccomp 消息，eBPF 录制器直接在内核侧收集系统调用；录制结果落到 SeccompProfile / SelinuxProfile，而 AppArmorProfile 仅供加载与卸载，本版本尚不支持录制。" >}}
+![录制入口统一为 ProfileRecording CRD：log enricher 从节点日志里抓 AVC 与 seccomp 消息，eBPF 录制器直接在内核侧收集系统调用；录制结果落到 SeccompProfile / SelinuxProfile，而 AppArmorProfile 仅供加载与卸载，本版本尚不支持录制。](/images/posts/kubernetes/416-security-profiles-operator/01-recording-flow.svg)
 
 ### seccomp 相关改进
 

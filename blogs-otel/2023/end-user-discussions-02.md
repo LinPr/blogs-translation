@@ -87,7 +87,7 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 **问：** span links 有哪些用例？
 
-**答：** [span links](/docs/concepts/signals/traces/#span-links) 用于表示一个或多个 span 之间的因果关系。它是原始 traces 规范的一部分，目前状态已稳定。可用于链接相关但异步运行的 trace。
+**答：** [span links](https://opentelemetry.io/docs/concepts/signals/traces/#span-links) 用于表示一个或多个 span 之间的因果关系。它是原始 traces 规范的一部分，目前状态已稳定。可用于链接相关但异步运行的 trace。
 
 例如，span links 可用于批处理操作中，把由多个发起 span 触发的 span 关联起来。span 之间可以通过 links 建立多对多映射。Jaeger 的 UI 支持 span links。
 
@@ -149,9 +149,9 @@ OpenTelemetry 终端用户小组会议每月召开，分别面向美洲（AMER�
 
 如果你有关于在组织内使用 OpenTelemetry 的故事想分享，我们很乐意倾听！分享途径：
 
-- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- [加入我们的 OTel in Practice 环节](/community/end-user/otel-in-practice/)
+- 在 [CNCF 社区 Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- [加入我们的 OTel in Practice 环节](https://opentelemetry.io/community/end-user/otel-in-practice/)
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 
 请务必在 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [Twitter](https://twitter.com/opentelemetry) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

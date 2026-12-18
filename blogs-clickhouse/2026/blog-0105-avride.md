@@ -44,7 +44,7 @@ Avride 的数据管道始于车辆本身。汽车和配送机器人产生传感�
 
 不过，事情并非一直如此。当团队需要为数据基础设施寻找新的地基时，ClickHouse 是顺理成章的答案。
 
-{{< figure src="/images/posts/clickhouse/blog-0105-avride/01-flow.svg" caption="两条管道各自产出指标：仿真管道回放行程得到离线指标，处理管道从真实行驶中提取在线指标，两者都落到 ClickHouse 并供 Grafana 查询；索引层则负责回答「某辆车某段时间的数据放在哪个对象存储里」。" >}}
+![两条管道各自产出指标：仿真管道回放行程得到离线指标，处理管道从真实行驶中提取在线指标，两者都落到 ClickHouse 并供 Grafana 查询；索引层则负责回答「某辆车某段时间的数据放在哪个对象存储里」。](/images/posts/clickhouse/blog-0105-avride/01-flow.svg)
 
 ## Iceberg 带来的问题 {#the-iceberg-problem}
 

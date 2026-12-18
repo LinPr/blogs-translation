@@ -110,8 +110,7 @@ kubectl csr approve john
 
 下面这张图把上面这段流程串起来：CSR 解决「你是谁」，绑定解决「你能做什么」，`auth can-i` 负责事后验证。
 
-{{< figure src="/images/posts/cncf/1016-kubernetes-rbac-improve-the-k8s-security-posture/01-authn-authz-flow.svg"
-    caption="认证与授权是两段独立的流程：CSR 批准后身份成立（authN），再由 RoleBinding/ClusterRoleBinding 授予权限（authZ），最后用 kubectl auth can-i 验证实际效果。" >}}
+![认证与授权是两段独立的流程：CSR 批准后身份成立（authN），再由 RoleBinding/ClusterRoleBinding 授予权限（authZ），最后用 kubectl auth can-i 验证实际效果。](/images/posts/cncf/1016-kubernetes-rbac-improve-the-k8s-security-posture/01-authn-authz-flow.svg)
 
 ## 设置用户权限
 
@@ -122,8 +121,7 @@ kubectl csr approve john
 
 我们来看看这两种权限分别怎么创建。
 
-{{< figure src="/images/posts/cncf/1016-kubernetes-rbac-improve-the-k8s-security-posture/02-scope-compare.svg"
-    caption="四类 RBAC 对象只有两种作用域：Role/RoleBinding 只在声明它的命名空间内生效，ClusterRole/ClusterRoleBinding 覆盖集群内所有命名空间。" >}}
+![四类 RBAC 对象只有两种作用域：Role/RoleBinding 只在声明它的命名空间内生效，ClusterRole/ClusterRoleBinding 覆盖集群内所有命名空间。](/images/posts/cncf/1016-kubernetes-rbac-improve-the-k8s-security-posture/02-scope-compare.svg)
 
 ### Role 与 RoleBinding
 

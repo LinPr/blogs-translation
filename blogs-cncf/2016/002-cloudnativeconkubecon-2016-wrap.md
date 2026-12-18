@@ -27,7 +27,7 @@
 
 下图把这篇回顾里散落的时间点串起来：会议本身、会期公告、以及通向 2017 年双城站的几个截止日期。
 
-{{< figure src="/images/posts/cncf/002-cloudnativeconkubecon-2016-wrap/01-timeline.svg" caption="从 2016 年 11 月的西雅图到 2017 年的 Berlin / Austin：会期公告集中在 11 月上旬释放，而 12 月的两个截止日期决定了下一年谁能上台。" >}}
+![从 2016 年 11 月的西雅图到 2017 年的 Berlin / Austin：会期公告集中在 11 月上旬释放，而 12 月的两个截止日期决定了下一年谁能上台。](/images/posts/cncf/002-cloudnativeconkubecon-2016-wrap/01-timeline.svg)
 
 以下是现场的第一批印象：
 

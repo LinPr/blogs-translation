@@ -17,7 +17,7 @@
 
 ## 导读
 
-尖峰测试是一种[负载测试](/load-testing/?pg=spike-testing&plcmt=in-text)，用于验证系统在突发的、海量的使用量冲击下能否存活并保持性能。（全文分 4 个小节展开。）
+尖峰测试是一种[负载测试](https://grafana.com/load-testing/?pg=spike-testing&plcmt=in-text)，用于验证系统在突发的、海量的使用量冲击下能否存活并保持性能。（全文分 4 个小节展开。）
 
 ---
 
@@ -25,7 +25,7 @@
 
 尖峰测试在非常短的、甚至不存在的爬坡时间内把负载提到极高。它通常没有平台期，或者平台期极短 —— 因为这些场景下真实用户一般不会待在那里多走几个步骤。同样，降载时间也非常快或不存在，让流程只迭代一次。
 
-这个测试可能包含与前面几种测试不同的流程，因为尖峰在生产中往往并不属于[平常的一天](/blog/2024/01/30/average-load-testing/?pg=spike-testing&plcmt=in-text)。它也可能需要在脚本中新增、删除或修改那些在平均负载测试中没有的流程。
+这个测试可能包含与前面几种测试不同的流程，因为尖峰在生产中往往并不属于[平常的一天](https://grafana.com/blog/2024/01/30/average-load-testing/?pg=spike-testing&plcmt=in-text)。它也可能需要在脚本中新增、删除或修改那些在平均负载测试中没有的流程。
 
 团队有时应改造系统，以便在活动期间为高需求流程提供资源或提高其优先级。
 
@@ -35,7 +35,7 @@
 
 当系统预期会收到突发活动冲击时，必须执行这个负载测试。
 
-当系统预期出现这种行为时，尖峰测试正是能帮助识别系统将如何表现、以及能否在突发冲击中存活的[负载测试类型](/load-testing/types-of-load-testing/?pg=spike-testing&plcmt=in-text)。负载显著高于平均水平，且可能聚焦于与其他测试类型不同的一组流程。
+当系统预期出现这种行为时，尖峰测试正是能帮助识别系统将如何表现、以及能否在突发冲击中存活的[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=spike-testing&plcmt=in-text)。负载显著高于平均水平，且可能聚焦于与其他测试类型不同的一组流程。
 
 ## 需要考虑的点
 
@@ -52,7 +52,7 @@
 
 有时测试可能需要一小段平台期。如果需要平台期，一般也很短。降载也可以很快或不需要，因为目标是突然提高系统负载。
 
-下面是使用 Grafana k6 执行尖峰测试的[负载测试示例](/load-testing/load-testing-examples/?pg=spike-testing&plcmt=in-text)：
+下面是使用 Grafana k6 执行尖峰测试的[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=spike-testing&plcmt=in-text)：
 
 
 ```
@@ -111,7 +111,7 @@ export default () => {
 
 > 💡 **译注**：尖峰测试最容易踩的坑是把它当负载测试跑 —— 如果爬坡设成 10 分钟，那就已经给自动扩缩容留出了反应时间，测出来的其实是「扩容能力」而非「瞬间承受力」。尖峰测试的爬坡要短到接近瞬时，逼系统在无准备状态下暴露队列堆积、连接池耗尽、限流缺失等问题。同时注意：它通常「跑不完」是预期内的，判据不是全部成功，而是关键流程是否存活、恢复要多久。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

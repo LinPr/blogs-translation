@@ -85,11 +85,11 @@ docker compose logs client
 
 这里我们在 Jaeger 上查看 trace 图。我们可以看到每个与数据库操作的耗时和参数。
 
-![Jaeger UI 示例](jaeger-example.png)
+![Jaeger UI 示例](https://opentelemetry.io/blog/2024/getting-started-with-otelsql/jaeger-example.png)
 
 这里我们在 Prometheus 上查看 `db_sql_latency_milliseconds_sum` 指标。
 
-![Prometheus UI 示例](prometheus-example.png)
+![Prometheus UI 示例](https://opentelemetry.io/blog/2024/getting-started-with-otelsql/prometheus-example.png)
 
 更多 otelsql 生成的 metrics 选项可在
 [otelsql 文档](https://github.com/XSAM/otelsql/blob/60175c288b74731b8f4b70d909c295efe7c2cc98/README.md?from_branch=main#metric-instruments)
@@ -147,7 +147,7 @@ services:
 ```
 
 这个 Docker compose 文件包含五个服务。`client` 服务是从 Dockerfile 构建的 MySQL 客户端，源代码是示例目录中的 main.go。`client` 服务在 `mysql` 服务启动后运行。然后它初始化 OpenTelemetry 客户端和 otelsql 插桩，向 `mysql` 服务发起 SQL 查询，并通过
-[OpenTelemetry Protocol (OTLP)](/docs/specs/otel/protocol/)
+[OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otel/protocol/)
 把 metrics 和 trace 数据发送到 `otel-collector` 服务。
 
 收到数据后，`otel-collector` 服务转换数据格式，把 metrics 数据发送到 `prometheus` 服务，把 trace 数据发送到 `jaeger` 服务。
@@ -310,7 +310,7 @@ docker compose up client
 
 客户端完成后，我们可以在 Jaeger 上查看刚才生成的 trace 的 trace 图。
 
-![类真实场景的 Jaeger UI 示例](real-world-like-jaeger-example.png)
+![类真实场景的 Jaeger UI 示例](https://opentelemetry.io/blog/2024/getting-started-with-otelsql/real-world-like-jaeger-example.png)
 
 从图中我们可知整个示例耗时 1 秒完成。这种变慢的根因与数据库的网络延迟和时间戳查询无关。是 `SELECT SLEEP(1)` 查询导致了变慢。
 
@@ -350,7 +350,7 @@ SELECT * from FOO /*traceparent='00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba
 
 然后支持 `Sqlcommenter` 的数据库可以用指定的 trace 记录该查询的操作，并把其 trace span 发布到 trace 存储中，这样你就能在一个地方看到应用 trace span 与数据库查询 trace span 的关联。
 
-![来自 Google Cloud 文档的 Sqlcommenter 示例](sqlcommenter-example.png)
+![来自 Google Cloud 文档的 Sqlcommenter 示例](https://opentelemetry.io/blog/2024/getting-started-with-otelsql/sqlcommenter-example.png)
 
 > 图片来自
 > [Google Cloud 文档](https://cloud.google.com/blog/products/databases/sqlcommenter-merges-with-opentelemetry)。

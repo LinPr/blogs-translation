@@ -31,11 +31,11 @@
 
 ## Poseidon-Firmament 调度器如何工作
 
-从高层来看，[Poseidon-Firmament 调度器](/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)在默认 Kubernetes 调度器之外，引入了新颖的、基于流网络图的调度能力，从而增强了现有的 Kubernetes 调度功能。它把调度问题建模为流网络图上的约束优化问题——将调度归约为一个最小费用最大流优化问题。由于自带重新调度能力，这个新调度器能够形成一个全局最优的调度环境，不断动态地精化工作负载的放置。
+从高层来看，[Poseidon-Firmament 调度器](https://kubernetes.io/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)在默认 Kubernetes 调度器之外，引入了新颖的、基于流网络图的调度能力，从而增强了现有的 Kubernetes 调度功能。它把调度问题建模为流网络图上的约束优化问题——将调度归约为一个最小费用最大流优化问题。由于自带重新调度能力，这个新调度器能够形成一个全局最优的调度环境，不断动态地精化工作负载的放置。
 
 ## 关键优势
 
-基于流图调度的 [Poseidon-Firmament 调度器](/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)提供了以下关键优势：
+基于流图调度的 [Poseidon-Firmament 调度器](https://kubernetes.io/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)提供了以下关键优势：
 
 - 工作负载（Pod）以批量方式调度，使调度决策能覆盖超大规模。
 - 基于大量的性能测试结果，随着集群中节点数增加，Poseidon-Firmament 的扩展性远好于 Kubernetes 默认调度器。原因在于 Poseidon-Firmament 能在工作负载之间摊薄（amortize）越来越多的工作量。
@@ -50,8 +50,7 @@ Firmament 调度器在流网络上运行最小费用流算法来找出一条最�
 
 下图是一张流网络示例：集群里有两个任务（工作负载或 Pod）和四台机器（节点）——左侧的每个工作负载都是一个单位流量的源头。要想让这个优化问题有可行解，所有流量都必须被排入汇点节点（S）。
 
-{{< figure src="/images/posts/kubernetes/261-poseidon-firmament-scheduler-flow-network-graph-based-scheduler/01-flow-network.svg"
-    caption="流网络模型：每个待调度 Pod 是流量源头、每台机器是中间通路，弧上的 capacity 限制可调度余量、cost 表达放置偏好；把全部流量汇入 sink 的最优解就是一批 Pod 的放置方案。" >}}
+![流网络模型：每个待调度 Pod 是流量源头、每台机器是中间通路，弧上的 capacity 限制可调度余量、cost 表达放置偏好；把全部流量汇入 sink 的最优解就是一批 Pod 的放置方案。](/images/posts/kubernetes/261-poseidon-firmament-scheduler-flow-network-graph-based-scheduler/01-flow-network.svg)
 
 > 💡 **译注**：为什么"调度"能变成"流"？关键在于把两个看似不同的约束塞进同一种表示：Pod 必须被放且只能放在一台机器上，这天然对应"每个源点产生 1 单位流量、每条 Pod→Node 弧 capacity 为 1"；而"这个 Pod 更适合放那台机器"是偏好，对应弧上的 cost。于是"把一批 Pod 排布到集群"和"把流量从源送到汇、总代价最小"就成了同一个问题，可以直接复用成熟的 min-cost max-flow 求解器。更重要的副产品是：既然每次求解都是从全局重新算，重新调度（把已经在跑的 Pod 挪走）就不再需要额外机制——它只是换一批输入再解一次。
 
@@ -59,10 +58,9 @@ Firmament 调度器在流网络上运行最小费用流算法来找出一条最�
 
 Poseidon 是一个服务，充当 Firmament 调度器与 Kubernetes 之间的集成胶水。它在默认 Kubernetes 调度器之外引入了新的、基于流网络图的 Firmament 调度能力，从而增强现有的 Kubernetes 调度功能；多个调度器可以同时运行。下图描述了整体设计的高层视图，即 Poseidon 集成胶水如何与底层的 Firmament 流网络图调度器协同工作。
 
-{{< figure src="/images/posts/kubernetes/261-poseidon-firmament-scheduler-flow-network-graph-based-scheduler/02-poseidon-integration.svg"
-    caption="Poseidon 的接入位置：它 watch apiserver 拿到待调度的 Pod，聚成批次交给 Firmament 求解，再把 Pod→Node 的绑定结果写回 apiserver。" >}}
+![Poseidon 的接入位置：它 watch apiserver 拿到待调度的 Pod，聚成批次交给 Firmament 求解，再把 Pod→Node 的绑定结果写回 apiserver。](/images/posts/kubernetes/261-poseidon-firmament-scheduler-flow-network-graph-based-scheduler/02-poseidon-integration.svg)
 
-作为 Kubernetes 多调度器支持的一部分，每个新 Pod 通常由默认调度器调度；但 Kubernetes 允许通过另一个自定义调度器的名字（在我们的场景里就是 [Poseidon-Firmament](/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)）在该 Pod 部署时指定由谁调度。这种情况下，默认调度器会忽略这个 Pod，让 Poseidon 调度器把它调度到相关节点上。
+作为 Kubernetes 多调度器支持的一部分，每个新 Pod 通常由默认调度器调度；但 Kubernetes 允许通过另一个自定义调度器的名字（在我们的场景里就是 [Poseidon-Firmament](https://kubernetes.io/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)）在该 Pod 部署时指定由谁调度。这种情况下，默认调度器会忽略这个 Pod，让 Poseidon 调度器把它调度到相关节点上。
 
 #### 注意：
 
@@ -70,9 +68,9 @@ Poseidon 是一个服务，充当 Firmament 调度器与 Kubernetes 之间的集
 
 ## 可能的适用场景——什么时候该用它
 
-由于批量调度方式相对 K8s 逐 Pod 调度方式的优势，[Poseidon-Firmament 调度器](/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)能在规模下提供极高吞吐的调度环境。在我们大量的测试中，只要各 Job（Replicasets / Deployments / Jobs）中到来的 Pod 的资源需求（CPU / 内存）是均匀的，就能观察到可观的吞吐收益，这主要归功于跨 Job 的工作量摊薄效率。
+由于批量调度方式相对 K8s 逐 Pod 调度方式的优势，[Poseidon-Firmament 调度器](https://kubernetes.io/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)能在规模下提供极高吞吐的调度环境。在我们大量的测试中，只要各 Job（Replicasets / Deployments / Jobs）中到来的 Pod 的资源需求（CPU / 内存）是均匀的，就能观察到可观的吞吐收益，这主要归功于跨 Job 的工作量摊薄效率。
 
-尽管 [Poseidon-Firmament 调度器](/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)能够调度多种类型的工作负载（服务型、批处理等），以下是最能发挥其长处的几类用例：
+尽管 [Poseidon-Firmament 调度器](https://kubernetes.io/docs/concepts/extend-kubernetes/poseidon-firmament-alternate-scheduler/)能够调度多种类型的工作负载（服务型、批处理等），以下是最能发挥其长处的几类用例：
 
 1. 对于由大量任务组成的"大数据 / AI"作业，吞吐收益非常巨大。
 2. 对于工作负载资源需求在各 Job（Replicasets / Deployments / Jobs）之间均匀的服务或批处理作业场景，吞吐收益同样可观。

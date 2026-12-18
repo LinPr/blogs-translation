@@ -104,8 +104,7 @@ Ozone 在让流水线可移植性变成无缝用户体验这件事上迈出了�
 
 下图示意这条 AI 驱动的转换链路：
 
-{{< figure src="/images/posts/cncf/780-workflow-automation-pipeline-portability-with-ai-driven-devex/01-conversion-flow.svg"
-    caption="AI 驱动的流水线转换链路：先导出旧流水线定义，再由 LLM 在提示工程与样例流水线的约束下生成目标平台的 YAML。" >}}
+![AI 驱动的流水线转换链路：先导出旧流水线定义，再由 LLM 在提示工程与样例流水线的约束下生成目标平台的 YAML。](/images/posts/cncf/780-workflow-automation-pipeline-portability-with-ai-driven-devex/01-conversion-flow.svg)
 
 ## 为什么你需要流水线可移植性
 

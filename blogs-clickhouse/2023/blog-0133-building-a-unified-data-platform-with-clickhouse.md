@@ -88,7 +88,7 @@
 
 有了可靠且可伸缩的摄取，我们就能用上集群的另一个关键组件：Materialized View。
 
-{{< figure src="/images/posts/clickhouse/blog-0133-building-a-unified-data-platform-with-clickhouse/01-flow.svg" caption="统一平台的查询侧结构：原始日志落进 raw 表后，物化视图在写入时就把它变换成按查询模式预聚合的专用表，API 只读这些窄表，因此每条请求要扫的数据极少。" >}}
+![统一平台的查询侧结构：原始日志落进 raw 表后，物化视图在写入时就把它变换成按查询模式预聚合的专用表，API 只读这些窄表，因此每条请求要扫的数据极少。](/images/posts/clickhouse/blog-0133-building-a-unified-data-platform-with-clickhouse/01-flow.svg)
 
 ## 为性能做优化
 

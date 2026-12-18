@@ -17,13 +17,13 @@
 
 ## 导读
 
-可观测性传统上是围绕三个核心面来构想的：日志、指标与追踪。多年来，这些元素被视为可观测性的[「支柱」](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=blog&plcmt=body-txt)，作为系统监控的基础构件，为改善系统性能提供关键洞察。（全文分 2 个小节展开。）
+可观测性传统上是围绕三个核心面来构想的：日志、指标与追踪。多年来，这些元素被视为可观测性的[「支柱」](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=blog&plcmt=body-txt)，作为系统监控的基础构件，为改善系统性能提供关键洞察。（全文分 2 个小节展开。）
 
 ---
 
 然而，随着系统复杂度的指数级增长，我们需要对可观测性有一个更全面、更统一的视角。持续剖析（continuous profiling）正好提供了这一点——它能把资源使用与延迟的洞察一直下推到代码级别。它并不只是又加了一根柱子——它挑战了「柱子各自独立」这个前提本身，转而提倡一种整体、集成的系统健康与性能视角。
 
-与可观测性的这一转向相一致，我们一直在把我们完全托管的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 可观测性技术栈中的 profiles 与指标、日志、追踪无缝集成起来。今天，我们非常高兴地宣布：由 [Grafana Pyroscope](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt) 开源项目驱动的 [Grafana Cloud Profiles](/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt) 现已正式可用（GA）。
+与可观测性的这一转向相一致，我们一直在把我们完全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 可观测性技术栈中的 profiles 与指标、日志、追踪无缝集成起来。今天，我们非常高兴地宣布：由 [Grafana Pyroscope](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=blog&plcmt=body-txt) 开源项目驱动的 [Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles-for-continuous-profiling/?pg=blog&plcmt=body-txt) 现已正式可用（GA）。
 
 让团队能在 Grafana 内把 profiles 与日志、指标、追踪关联起来，进一步打破了可观测性的传统孤岛。在[金融科技创业公司 Alpaca](https://alpaca.markets/)，首席技术官 Raja Bhatia 说：「在把高吞吐、低延迟交易系统的性能推向极限时，每一纳秒都很重要。」
 
@@ -96,8 +96,8 @@
 
 1. 用以下任一方式为你的应用加上剖析：
 
-   - [Grafana Agent](/docs/pyroscope/latest/configure-client/grafana-agent/?pg=blog&plcmt=body-txt)（推荐）：agent 与应用一起运行，并周期性地从应用中拉取 profiles。这种方式适合你想从现有应用采集 profiles、又不想改源码的场景。
-   - [Pyroscope 语言 SDK](/docs/pyroscope/next/configure-client/language-sdks/?pg=blog&plcmt=body-txt)：从应用直接把 profiles 推送到 Grafana Cloud 服务端。
+   - [Grafana Agent](https://grafana.com/docs/pyroscope/latest/configure-client/grafana-agent/?pg=blog&plcmt=body-txt)（推荐）：agent 与应用一起运行，并周期性地从应用中拉取 profiles。这种方式适合你想从现有应用采集 profiles、又不想改源码的场景。
+   - [Pyroscope 语言 SDK](https://grafana.com/docs/pyroscope/next/configure-client/language-sdks/?pg=blog&plcmt=body-txt)：从应用直接把 profiles 推送到 Grafana Cloud 服务端。
 2. 用你的 Grafana Cloud 凭证配置客户端。
 3. 刷新这个页面，开始对你的代码做持续剖析。
 
@@ -127,9 +127,9 @@
   B 的代价：需引入 SDK 并改代码；收益：控制更细（按需启停、附加标签）
 ```
 
-想了解更多，请看我们的 [Grafana Cloud Profiles 文档](/docs/grafana-cloud/monitor-applications/profiles/?pg=blog&plcmt=body-txt)或联系 [Grafana Labs 支持](/contact/?pg=blog&plcmt=body-txt)。
+想了解更多，请看我们的 [Grafana Cloud Profiles 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/profiles/?pg=blog&plcmt=body-txt)或联系 [Grafana Labs 支持](https://grafana.com/contact/?pg=blog&plcmt=body-txt)。
 
-*如果你还没在用 Grafana Cloud，我们有一个慷慨的永久免费层级，包含 50GB profiles，以及 10k 指标、50GB 日志与 50GB 追踪，供 3 个月活用户使用。* *[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*如果你还没在用 Grafana Cloud，我们有一个慷慨的永久免费层级，包含 50GB profiles，以及 10k 指标、50GB 日志与 50GB 追踪，供 3 个月活用户使用。* *[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

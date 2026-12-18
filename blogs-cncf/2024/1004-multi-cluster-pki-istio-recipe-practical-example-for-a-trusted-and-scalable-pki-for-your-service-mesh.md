@@ -60,8 +60,7 @@ EJBCA 提供了大规模管理 PKI 的开源方案。与 OpenSSL 或 Istio 内�
 
 下图是 Istio 中 mTLS 证书签发与续期的流程示意，从 Istiod 控制面下发 Envoy 配置，一直到最终由 EJBCA 完成签发：
 
-{{< figure src="/images/posts/cncf/1004-multi-cluster-pki-istio-recipe-practical-example-for-a-trusted-and-scalable-pki-for-your-service-mesh/01-csr-flow.svg"
-    caption="证书签发链路：Istiod 为代理发起 CSR，istio-csr 把它转成 cert-manager 资源，cert-manager 按 Issuer 向 EJBCA 申请，根私钥始终留在 CA 侧。" >}}
+![证书签发链路：Istiod 为代理发起 CSR，istio-csr 把它转成 cert-manager 资源，cert-manager 按 Issuer 向 EJBCA 申请，根私钥始终留在 CA 侧。](/images/posts/cncf/1004-multi-cluster-pki-istio-recipe-practical-example-for-a-trusted-and-scalable-pki-for-your-service-mesh/01-csr-flow.svg)
 
 ## PKI 最佳实践与合规
 

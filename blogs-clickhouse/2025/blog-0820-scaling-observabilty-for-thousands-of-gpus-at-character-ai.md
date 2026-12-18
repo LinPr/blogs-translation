@@ -95,7 +95,7 @@ Character.AI 选择 ClickHouse Cloud 来摄取更多数据并降低成本。这�
 
 从一开始，Mustafa 就强调简单和高效。团队把 OpenTelemetry Collector 作为 DaemonSet 部署在每个 Kubernetes 节点上，直接读取容器日志。这避免了对应用日志配置做侵入式改动，也不需要改任何代码就能无缝摄取。
 
-{{< figure src="/images/posts/clickhouse/blog-0820-scaling-observabilty-for-thousands-of-gpus-at-character-ai/01-layers.svg" caption="Character.AI 当前的三段链路：agent 层负责采集与过滤，写入侧靠批量与 auto-scaling 扛住峰值，查询侧用 ClickStack 直接读 ClickHouse——刻意不设中间网关层。" >}}
+![Character.AI 当前的三段链路：agent 层负责采集与过滤，写入侧靠批量与 auto-scaling 扛住峰值，查询侧用 ClickStack 直接读 ClickHouse——刻意不设中间网关层。](/images/posts/clickhouse/blog-0820-scaling-observabilty-for-thousands-of-gpus-at-character-ai/01-layers.svg)
 
 但要从数千个 collector 大规模摄取日志，也暴露出新挑战。每个应用都直接往 ClickHouse 推，这意味着必须针对高吞吐摄取做优化。批处理变得必不可少。通过开启[异步插入](https://clickhouse.com/docs/optimize/asynchronous-inserts)并调优 batch size，他们在保持低摄取延迟的同时把写放大压到了最小。
 

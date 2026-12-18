@@ -25,11 +25,11 @@
 
 SaaS 创业公司 [Torqata](https://torqata.com/) 想做的是把这件事修好。
 
-「关于轮胎行业——可以说整个汽车行业——你需要知道的是，它在如何思考数据的用途、如何用数据洞察驱动更高效更好的决策上，还相当陈旧，」Torqata CTO AJ Pryor 说。他在 GrafanaCONline 2022 上做了一场题为「[How Grafana Unified Alerting powers Torqata's data health scorecard system](/go/grafanaconline/2022/torqata-pos-unified-alerting-use-case/?pg=blog&plcmt=body-txt)」的演讲。
+「关于轮胎行业——可以说整个汽车行业——你需要知道的是，它在如何思考数据的用途、如何用数据洞察驱动更高效更好的决策上，还相当陈旧，」Torqata CTO AJ Pryor 说。他在 GrafanaCONline 2022 上做了一场题为「[How Grafana Unified Alerting powers Torqata's data health scorecard system](https://grafana.com/go/grafanaconline/2022/torqata-pos-unified-alerting-use-case/?pg=blog&plcmt=body-txt)」的演讲。
 
 但要让它成真，Torqata 需要用自己的流式数据摄取平台把来自几十个来源的数据聚合起来。而要让这套系统可扩展，它还得能轻松接入新零售商，让对方快速开始共享数据、做出更好的决策。Grafana 正是在这里发挥作用。
 
-> 说明：[Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt)（此前称为 Unified Alerting）已随 Grafana 9 的发布完成更新。想全面了解新的告警体验，请看 [Grafana Alerting 文档](/docs/grafana/latest/alerting/?pg=how-grafana-alerting-powers-torqatas-data-health-scorecard-system&plcmt=in-text)以及这篇[介绍最新变化的 Grafana Alerting 博客](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=how-grafana-alerting-powers-torqatas-data-health-scorecard-system&plcmt=in-text)。
+> 说明：[Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)（此前称为 Unified Alerting）已随 Grafana 9 的发布完成更新。想全面了解新的告警体验，请看 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/?pg=how-grafana-alerting-powers-torqatas-data-health-scorecard-system&plcmt=in-text)以及这篇[介绍最新变化的 Grafana Alerting 博客](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=how-grafana-alerting-powers-torqatas-data-health-scorecard-system&plcmt=in-text)。
 
 ## 用 Grafana 告警加速客户接入
 
@@ -37,8 +37,7 @@ Torqata 建了一套告警系统，为自己和客户的顺利运行提供保障
 
 下图是这条链路的数据流向：门店数据每天至少上报一次，经摄取层与 ETL 微服务落到持久层，再由 BigQuery 分析，最终在 Grafana 里既做快照也做深挖。
 
-{{< figure src="/images/posts/grafana/1082-how-grafana-alerting-powers-torqatas-data-health-scorecard-system/01-data-pipeline.svg"
-    caption="Torqata 数据链路：POS 与门店数据进入 Google Cloud 上的摄取层，经 ETL 写入 data lake / warehouse，BigQuery 完成分析后统一在 Grafana 呈现。" >}}
+![Torqata 数据链路：POS 与门店数据进入 Google Cloud 上的摄取层，经 ETL 写入 data lake / warehouse，BigQuery 完成分析后统一在 Grafana 呈现。](/images/posts/grafana/1082-how-grafana-alerting-powers-torqatas-data-health-scorecard-system/01-data-pipeline.svg)
 
 最终目标是把数据暴露给终端客户：这些数据通过一个 Angular Web 应用交付，零售商可以用它获取定价洞察和备货建议。新加入的门店需要让自身的数据采集满足若干标准，才能享受这套分析，因此公司建了一个可扩展、可延展的记分卡系统——它既能读懂已有的数据源，也能在接入过程中发现新的数据源。
 
@@ -50,10 +49,9 @@ Torqata 建了一套告警系统，为自己和客户的顺利运行提供保障
 
 下图是这套机制的求值结构：规则只有一条，实例按标签组合展开，新门店上线不需要新规则。
 
-{{< figure src="/images/posts/grafana/1082-how-grafana-alerting-powers-torqatas-data-health-scorecard-system/02-multidim-fanout.svg"
-    caption="多维告警的求值扇出：一条带通配符的规则为每个门店标签组合生成独立告警实例，实例数随客户规模增长而规则数量不变。" >}}
+![多维告警的求值扇出：一条带通配符的规则为每个门店标签组合生成独立告警实例，实例数随客户规模增长而规则数量不变。](/images/posts/grafana/1082-how-grafana-alerting-powers-torqatas-data-health-scorecard-system/02-multidim-fanout.svg)
 
-这些属性被存为一条单独记录，他们用一个自定义 webhook，通过 notification channel 和 policy 串起来，把这些记录提取出来并存进数据库。之后团队可以把它扩展到多个检查项，并按需添加条件。举例来说，如果他们想知道某个数据源是不是已经断供，可以写一条查询打到多个数据源——通过 [Grafana 插件](/grafana/plugins/?pg=blog&plcmt=body-txt)接入的 Graphite、PostgreSQL 或 Prometheus——算出距最后一次收到文件已经过了多少天。
+这些属性被存为一条单独记录，他们用一个自定义 webhook，通过 notification channel 和 policy 串起来，把这些记录提取出来并存进数据库。之后团队可以把它扩展到多个检查项，并按需添加条件。举例来说，如果他们想知道某个数据源是不是已经断供，可以写一条查询打到多个数据源——通过 [Grafana 插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)接入的 Graphite、PostgreSQL 或 Prometheus——算出距最后一次收到文件已经过了多少天。
 
 Torqata 自托管 Grafana OSS，这套系统在生产环境已经用了一年多。他们现在每几分钟就要管理数十万条告警，没有出现任何问题。
 
@@ -73,7 +71,7 @@ Customer Integrations and Engagement 团队负责维护并扩展 Torqata 客户�
 
 「我们更懂客户、也更懂数据，这让我们更有创造力，并把这种优势交给内部相关方，再延伸到客户身上，」Kore 说。
 
-*[观看完整演讲](/go/grafanaconline/2022/torqata-pos-unified-alerting-use-case/?pg=blog&plcmt=body-txt)，了解更多用 Grafana 搭建的 Torqata 告警系统，包括实施过程中的经验教训。也欢迎查看 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的全部场次，现已可点播。*
+*[观看完整演讲](https://grafana.com/go/grafanaconline/2022/torqata-pos-unified-alerting-use-case/?pg=blog&plcmt=body-txt)，了解更多用 Grafana 搭建的 Torqata 告警系统，包括实施过程中的经验教训。也欢迎查看 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的全部场次，现已可点播。*
 
 ---
 

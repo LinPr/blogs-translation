@@ -86,7 +86,7 @@
 
 从 v0.136 开始，[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 通过[实验性的 profiles 信号](https://opentelemetry.io/blog/2024/state-profiling/)支持 continuous profiling。该实现位于 [ebpf-profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/) 仓库。目前只支持 amd64/arm64 的 Linux 目标；不过这已覆盖了本地/云部署中的大多数使用场景。
 
-[Grafana Alloy](/docs/alloy/latest/?pg=blog&plcmt=body-txt) 是 Grafana Labs 的 OpenTelemetry Collector 发行版，内建 Prometheus pipeline，并支持 metrics、logs、traces 和 profiles；它在此基础上进一步提供了原生栈展开以及 C++/Rust 函数名 demangle 能力。
+[Grafana Alloy](https://grafana.com/docs/alloy/latest/?pg=blog&plcmt=body-txt) 是 Grafana Labs 的 OpenTelemetry Collector 发行版，内建 Prometheus pipeline，并支持 metrics、logs、traces 和 profiles；它在此基础上进一步提供了原生栈展开以及 C++/Rust 函数名 demangle 能力。
 
 接下来我们会同时用上这两个特性。
 
@@ -102,7 +102,7 @@
 
 - 2 台 c7a.2xlarge AWS 实例
 - 在其中一台服务器上以 root 运行安装好的 Grafana Alloy
-- [Grafana Cloud Profiles](/products/cloud/profiles/?pg=blog&plcmt=body-txt)，由 Grafana Pyroscope 驱动的托管 continuous profiling 工具
+- [Grafana Cloud Profiles](https://grafana.com/products/cloud/profiles/?pg=blog&plcmt=body-txt)，由 Grafana Pyroscope 驱动的托管 continuous profiling 工具
 - 一个用 C++ 构建的数据库可执行文件。我选了 [DuckDB](https://duckdb.org/)，因为它容易从源码构建也容易做基准测试。
 
 生成数据集之后，我们可以在两台服务器上都安装 DuckDB，生成 TPC-H 数据集，并在其中一台机器上用下面这份相当简单的文件配置 Alloy：

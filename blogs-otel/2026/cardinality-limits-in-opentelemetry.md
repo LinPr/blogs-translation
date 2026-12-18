@@ -19,7 +19,7 @@ OpenTelemetry 指标 SDK 中的基数限制（cardinality limit）是一种内�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
@@ -27,7 +27,7 @@ OpenTelemetry 指标设计为在生产中安全使用。这种安全的一部分
 
 这种保护是有用的，但它有一个许多用户未曾预料的后果：当指标流溢出时，总值仍然正确，而按属性过滤或分组的查询可能少计。这可能影响在溢出开始前看起来正确的仪表盘、服务级别目标（SLO）和告警。
 
-metrics 概念文档现在有一个 [Cardinality limits](/docs/concepts/signals/metrics/#cardinality-limits) 章节，详细解释 SDK 行为。本文是那份文档的运维配套。它解释该限制在实践中意味着什么、为什么溢出测量上的每个属性都受影响、如何选择合理限制、如何检查你是否已触及限制，以及如何在生产中监控它。
+metrics 概念文档现在有一个 [Cardinality limits](https://opentelemetry.io/docs/concepts/signals/metrics/#cardinality-limits) 章节，详细解释 SDK 行为。本文是那份文档的运维配套。它解释该限制在实践中意味着什么、为什么溢出测量上的每个属性都受影响、如何选择合理限制、如何检查你是否已触及限制，以及如何在生产中监控它。
 
 ## 基本模型
 
@@ -84,7 +84,7 @@ Resource 属性和插桩 scope 属性不同。它们不属于被溢出替换的�
 
 - 原始 URL、用户输入、请求 ID、会话 ID 和无界错误消息通常不应作为指标属性。
 - 路由模板、状态码、HTTP 方法和有界错误类别通常是更安全的指标属性。
-- 如果一个属性对 logs 或 traces 有用但对指标聚合无用，用 [View](/docs/concepts/signals/metrics/#views) 从指标流中移除它，或在上游修复插桩。
+- 如果一个属性对 logs 或 traces 有用但对指标聚合无用，用 [View](https://opentelemetry.io/docs/concepts/signals/metrics/#views) 从指标流中移除它，或在上游修复插桩。
 
 如果属性是有意的，根据你预期 SDK 同时持有的组合数来确定限制大小。
 
@@ -174,7 +174,7 @@ count by (__name__, job) (
 
 ## 延伸阅读
 
-- [Cardinality limits](/docs/concepts/signals/metrics/#cardinality-limits)：完整概念文档，包括哪些豁免于限制以及时序性如何影响它
+- [Cardinality limits](https://opentelemetry.io/docs/concepts/signals/metrics/#cardinality-limits)：完整概念文档，包括哪些豁免于限制以及时序性如何影响它
 - [OpenTelemetry Metrics SDK 规范：Cardinality Limits][spec-cardinality]
 - [Metrics That Lie: Understanding OpenTelemetry's Cardinality Capping and Its Implications](https://youtu.be/QTeA16I_hME)，我在 KubeCon EU 2026 的闪电演讲
 

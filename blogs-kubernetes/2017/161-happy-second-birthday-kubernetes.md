@@ -22,7 +22,7 @@
 
 ---
 
-和每年 7 月一样，我们很高兴庆祝 Kubernetes 的两岁生日！自 1.0 作为开源项目 GA 发布以来的两年里，[Kubernetes](/docs/whatisk8s/)（缩写 K8s）已经成长为速度最快的云相关项目。项目拥有超过 2,611 名多元背景的贡献者，从独立开发者到全球领先企业；过去 12 个月里产生了 50,685 个 commit。在 GitHub 全部 5,400 万个项目中，Kubernetes 按贡献代码的独立开发者数量排进前 5；它的 [PR 与 issue 评论数](https://www.cncf.io/blog/2017/02/27/measuring-popularity-kubernetes-using-bigquery/)也超过 GitHub 上的任何其他项目。
+和每年 7 月一样，我们很高兴庆祝 Kubernetes 的两岁生日！自 1.0 作为开源项目 GA 发布以来的两年里，[Kubernetes](https://kubernetes.io/docs/whatisk8s/)（缩写 K8s）已经成长为速度最快的云相关项目。项目拥有超过 2,611 名多元背景的贡献者，从独立开发者到全球领先企业；过去 12 个月里产生了 50,685 个 commit。在 GitHub 全部 5,400 万个项目中，Kubernetes 按贡献代码的独立开发者数量排进前 5；它的 [PR 与 issue 评论数](https://www.cncf.io/blog/2017/02/27/measuring-popularity-kubernetes-using-bigquery/)也超过 GitHub 上的任何其他项目。
 
 图 1：Kubernetes [排名](https://www.cncf.io/blog/2017/02/27/measuring-popularity-kubernetes-using-bigquery)
 

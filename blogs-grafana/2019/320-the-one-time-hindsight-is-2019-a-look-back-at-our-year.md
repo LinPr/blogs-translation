@@ -22,23 +22,23 @@
 
 Grafana Labs 这一年过得相当热闹。随着 2019 年走向尾声，这里做一次回顾。
 
-### 1. 我们[庆祝了 Grafana Labs 的 5 周年](/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
+### 1. 我们[庆祝了 Grafana Labs 的 5 周年](https://grafana.com/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
 
 ### 2. Grafana 的活跃安装量翻倍以上，达到 482,000。
 
 ### 3. 我们的团队从 37 人成长到 105 人，分布在 22 个国家（此前是 11 个）。
 
-### 4. 我们[完成了 2400 万美元的 Series A 融资](/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，这笔资金将支撑我们的愿景：构建一个开放、可组合的可观测性平台，把可观测性的三大支柱——logs、metrics、traces——汇聚到以 Grafana 为中心的单一体验中。
+### 4. 我们[完成了 2400 万美元的 Series A 融资](https://grafana.com/blog/2019/10/24/what-24-million-means-for-our-open-source-community/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，这笔资金将支撑我们的愿景：构建一个开放、可组合的可观测性平台，把可观测性的三大支柱——logs、metrics、traces——汇聚到以 Grafana 为中心的单一体验中。
 
-### 5. 我们新增了三位关键团队成员：[Douglas Hanna](/blog/2019/10/25/meet-the-grafana-labs-team-douglas-hanna/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，Chief Operating Officer；[Dave Kranowitz](/blog/2019/11/01/meet-the-grafana-labs-team-dave-kranowitz/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，Vice President of Global Sales；以及 Ryan McKinley，Vice President of Applications。
+### 5. 我们新增了三位关键团队成员：[Douglas Hanna](https://grafana.com/blog/2019/10/25/meet-the-grafana-labs-team-douglas-hanna/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，Chief Operating Officer；[Dave Kranowitz](https://grafana.com/blog/2019/11/01/meet-the-grafana-labs-team-dave-kranowitz/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)，Vice President of Global Sales；以及 Ryan McKinley，Vice President of Applications。
 
-### 6. 在我们推出它不到一年后，[Loki 随 v1.0.0 达到 GA](/blog/2019/11/20/loki-reaches-ga-with-v1.0.0-release/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
+### 6. 在我们推出它不到一年后，[Loki 随 v1.0.0 达到 GA](https://grafana.com/blog/2019/11/20/loki-reaches-ga-with-v1.0.0-release/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
 
-### 7. 团队成员在 28 场活动上做了演讲，包括 [KubeCon EU 的一场 keynote](/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)以及 [KubeCon NA 的 6 场演讲](/blog/2019/11/29/icymi-find-all-the-grafana-labs-talks-at-kubecon-here/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
+### 7. 团队成员在 28 场活动上做了演讲，包括 [KubeCon EU 的一场 keynote](https://grafana.com/blog/2019/05/27/grafana-labs-at-kubecon-what-is-the-future-of-observability/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)以及 [KubeCon NA 的 6 场演讲](https://grafana.com/blog/2019/11/29/icymi-find-all-the-grafana-labs-talks-at-kubecon-here/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
 
 ### 8. 我们发布了 177 篇博客文章，涵盖工程实践、操作指南、团队成员介绍，甚至展示了我们的工作空间。
 
-### 9. 在 PromCon、KubeCon NA 和 AWS re:Invent 上，我们推出了[以碳抵消形式实现的可持续周边](/blog/2019/11/07/why-we-offset-200-of-carbon-emissions-for-all-promcon-attendees/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
+### 9. 在 PromCon、KubeCon NA 和 AWS re:Invent 上，我们推出了[以碳抵消形式实现的可持续周边](https://grafana.com/blog/2019/11/07/why-we-offset-200-of-carbon-emissions-for-all-promcon-attendees/?pg=the-one-time-hindsight-is-2019-a-look-back-at-our-year&plcmt=in-text)。
 
 敬同样精彩的 2020！
 

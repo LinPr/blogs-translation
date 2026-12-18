@@ -17,7 +17,7 @@
 
 ## 导读
 
-[OpenTelemetry Collector](/docs/collector/) 是一个用于处理与导出遥测数据的通用工具。得益于其模块化设计，它支持从多种来源摄入，并路由到同样多的可观测性后端。这种基于独立 receiver、processor 和 exporter 的设计，使得第三方可以开发新的后端支持，也允许用户配置为其用例定制的遥测 pipeline。（全文分 4 个小节展开。）
+[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 是一个用于处理与导出遥测数据的通用工具。得益于其模块化设计，它支持从多种来源摄入，并路由到同样多的可观测性后端。这种基于独立 receiver、processor 和 exporter 的设计，使得第三方可以开发新的后端支持，也允许用户配置为其用例定制的遥测 pipeline。（全文分 4 个小节展开。）
 
 ---
 
@@ -84,7 +84,7 @@ exporters:
 kubectl apply -f k8s/manifest.yaml -n otel-collector
 ```
 
-使用前面展示的构建文件生成的 Collector，匹配的 [OpenTelemetry Collector 配置](/docs/collector/configuration/) 应类似如下：
+使用前面展示的构建文件生成的 Collector，匹配的 [OpenTelemetry Collector 配置](https://opentelemetry.io/docs/collector/configuration/) 应类似如下：
 
 ```yaml
 receivers:

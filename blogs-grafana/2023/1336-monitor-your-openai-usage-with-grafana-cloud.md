@@ -21,7 +21,7 @@
 
 ---
 
-随着基于 OpenAI 的应用愈发复杂，我们必须有工具来观察它们如何运作，才能在需要时运行并修复它们。正因如此，我们很高兴推出 [Grafana Cloud 的 OpenAI 集成](/solutions/openai/monitor/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text)，它能帮你控制成本、跟踪并优化资源，并持续关注应用回答的有效性与准确性。本文将更仔细地讨论为什么需要监控 OpenAI 用量，并演示如何用我们预置的 dashboard 轻松上手，确保应用平稳运行。
+随着基于 OpenAI 的应用愈发复杂，我们必须有工具来观察它们如何运作，才能在需要时运行并修复它们。正因如此，我们很高兴推出 [Grafana Cloud 的 OpenAI 集成](https://grafana.com/solutions/openai/monitor/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text)，它能帮你控制成本、跟踪并优化资源，并持续关注应用回答的有效性与准确性。本文将更仔细地讨论为什么需要监控 OpenAI 用量，并演示如何用我们预置的 dashboard 轻松上手，确保应用平稳运行。
 
 ## 为什么需要监控 OpenAI 用量？
 
@@ -111,11 +111,11 @@
 
 ## 在 Grafana Cloud 中上手 OpenAI 集成
 
-> *注意：在不支持 [Influx Telegraf](/docs/grafana-cloud/monitor-infrastructure/metrics/metrics-influxdb/push-from-telegraf/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text) 的地区，Grafana Cloud 中的 OpenAI 集成无法工作。Grafana OpenAI 集成目前支持 ***Python***，未来计划支持其他语言。*
+> *注意：在不支持 [Influx Telegraf](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/metrics/metrics-influxdb/push-from-telegraf/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text) 的地区，Grafana Cloud 中的 OpenAI 集成无法工作。Grafana OpenAI 集成目前支持 ***Python***，未来计划支持其他语言。*
 
 要上手 Grafana OpenAI 集成，请按以下步骤操作：
 
-1. 登录你的 Grafana 实例（如果你还没用 Grafana Cloud，[今天就注册一个永久免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+1. 登录你的 Grafana 实例（如果你还没用 Grafana Cloud，[今天就注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 2. 登录后，进入「Connections」页面
 3. 在 Connections 页面中搜索「OpenAI」
 4. 进入 OpenAI 集成后，按「Configuration Details」页面上的步骤操作
@@ -189,7 +189,7 @@ print(response)
 
 - **YOUR\_OPENAI\_API\_KEY：** 替换为你的真实 OpenAI API key
 - **YOUR\_PROMETHEUS\_METRICS\_URL：** 把该 URL 替换为你的 Prometheus URL
-- **YOUR\_LOKI\_LOGS\_URL：** 替换为你想发送 [Grafana Loki](/oss/loki/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text) 日志的 URL
+- **YOUR\_LOKI\_LOGS\_URL：** 替换为你想发送 [Grafana Loki](https://grafana.com/oss/loki/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text) 日志的 URL
 - **YOUR\_METRICS\_USERNAME：** 替换为 Prometheus 的用户名
 - **YOUR\_LOGS\_USERNAME：** 替换为 Loki 的用户名
 - **YOUR\_ACCESS\_TOKEN：** 替换为鉴权所需的 Cloud Access Policy token
@@ -202,7 +202,7 @@ print(response)
 
 Grafana Cloud 新的 OpenAI 集成让你只需几个简单步骤，就能比以往更轻松地监控 OpenAI 用量。借助预置 dashboard，你只需关注最重要的指标 —— 并在出问题时轻松发现。
 
-想了解更多，请前往我们的 [OpenAI 集成文档](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-openai/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text)。
+想了解更多，请前往我们的 [OpenAI 集成文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-openai/?pg=monitor-your-openai-usage-with-grafana-cloud&plcmt=in-text)。
 
 我们很想知道你的想法，欢迎在 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=blog&plcmt=body-txt) 的 [#integrations](https://app.slack.com/client/T05675Y01/C02258LJ6HY) 频道提供反馈！
 
@@ -241,7 +241,7 @@ Grafana Cloud 新的 OpenAI 集成让你只需几个简单步骤，就能比以�
 
 > 💡 **译注**：这里的 token 是计费与上下文长度的基本单位，不是鉴权用的 token（本文中的 `access_token` 才是鉴权凭据）。一次请求的成本由 prompt tokens（输入）+ completion tokens（输出）共同决定，且不同模型的单价不同 —— 这也是为什么 dashboard 要把 token 用量按模型拆开来展示。
 
-*到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 里试试 OpenAI 集成吧，这是上手指标、日志、trace 与 dashboard 最省事的方式。想了解我们慷慨的永久免费套餐与覆盖各种场景的方案，[现在就注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 里试试 OpenAI 集成吧，这是上手指标、日志、trace 与 dashboard 最省事的方式。想了解我们慷慨的永久免费套餐与覆盖各种场景的方案，[现在就注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

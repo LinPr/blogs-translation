@@ -21,24 +21,24 @@
 
 ---
 
-这就是为什么我们对 Grafana OnCall 一项更强的收益感到兴奋：我们的 on-call 管理工具与你已经在用的 Grafana LGTM Stack 其余部分（日志用 [Loki](/oss/loki/?pg=blog&plcmt=body-txt)、可视化用 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、链路用 [Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)、指标用 [Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)）相集成。而近几个月，我们一直专注于在 Grafana OnCall、[Grafana IRM](/products/cloud/irm/?pg=blog&plcmt=body-txt) 套件的其余部分，以及作为整体的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 之间打造无缝的工作流。
+这就是为什么我们对 Grafana OnCall 一项更强的收益感到兴奋：我们的 on-call 管理工具与你已经在用的 Grafana LGTM Stack 其余部分（日志用 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、可视化用 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、链路用 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)、指标用 [Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)）相集成。而近几个月，我们一直专注于在 Grafana OnCall、[Grafana IRM](https://grafana.com/products/cloud/irm/?pg=blog&plcmt=body-txt) 套件的其余部分，以及作为整体的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 之间打造无缝的工作流。
 
-本文是我们关于 Grafana OnCall [一系列改进文章](/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)[其中之一](/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=blog&plcmt=body-txt)，我们会重点讲一些工作流上的改动 —— 它们能减少重复劳动与上下文切换，让你更快地识别并响应事故。
+本文是我们关于 Grafana OnCall [一系列改进文章](https://grafana.com/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)[其中之一](https://grafana.com/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=blog&plcmt=body-txt)，我们会重点讲一些工作流上的改动 —— 它们能减少重复劳动与上下文切换，让你更快地识别并响应事故。
 
 ## 从 Grafana OnCall 的告警组自动运行 Sift
 
-现在，你可以把 [Sift](/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text) —— 我们在 Grafana Cloud 里由机器学习驱动的诊断功能 —— 配置成每次新的 [Grafana OnCall 告警组](/docs/oncall/latest/manage/mobile-app/alert-groups-feed/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text)被创建时就运行。换句话说，自动诊断会附带在每一次新的寻呼上。Sift 会翻查与该告警组相关的日志、指标与链路，检查常见的故障模式，从而缩短团队理解「为什么被寻呼」所需的时间。
+现在，你可以把 [Sift](https://grafana.com/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text) —— 我们在 Grafana Cloud 里由机器学习驱动的诊断功能 —— 配置成每次新的 [Grafana OnCall 告警组](https://grafana.com/docs/oncall/latest/manage/mobile-app/alert-groups-feed/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text)被创建时就运行。换句话说，自动诊断会附带在每一次新的寻呼上。Sift 会翻查与该告警组相关的日志、指标与链路，检查常见的故障模式，从而缩短团队理解「为什么被寻呼」所需的时间。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
 你可以通过 Grafana OnCall 里新的 Sift outgoing webhook 获得这个收益。这个 webhook 让你能把一次 Sift 调查作为 on-call 升级链的一环触发，从而对每一个告警组都自动做一次调查。Sift 甚至会把结果回写到告警组的解决备注里，这样你还没确认告警，就能在 Slack 或 Grafana OnCall 里看到结果！
 
 %3Aquality(90)%2F&w=3840&q=75)
-> *注意：我们让从仪表盘运行 Sift 变得更简单了，也扩展了它会执行的检查类型。**[详见这里](/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text)**。*
+> *注意：我们让从仪表盘运行 Sift 变得更简单了，也扩展了它会执行的检查类型。**[详见这里](https://grafana.com/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=a-better-grafana-oncall-seamless-workflows-with-the-rest-of-grafana-cloud&plcmt=in-text)**。*
 
 ## 把 Grafana OnCall 添加为 Grafana Alerting 的 contact point
 
-我们改进了 Grafana Alerting 里的 contact point 体验，让把 Grafana OnCall 接入 [Grafana Alerting](/products/cloud/alerting/?pg=blog&plcmt=body-txt) 变得更简单。现在你能在 contact point UI 里看到各种 Grafana OnCall 集成，让团队配置更快。如下方截图所示，只要在 Grafana Alerting 左侧导航里进入 **Contact points**，点击 **+ Add contact point**，给这个 contact point 起个名字，然后在一个全新且令人兴奋的 Grafana OnCall 集成之间选择即可。如果你选的是已有 contact point，下拉菜单会自动填充可选内容。
+我们改进了 Grafana Alerting 里的 contact point 体验，让把 Grafana OnCall 接入 [Grafana Alerting](https://grafana.com/products/cloud/alerting/?pg=blog&plcmt=body-txt) 变得更简单。现在你能在 contact point UI 里看到各种 Grafana OnCall 集成，让团队配置更快。如下方截图所示，只要在 Grafana Alerting 左侧导航里进入 **Contact points**，点击 **+ Add contact point**，给这个 contact point 起个名字，然后在一个全新且令人兴奋的 Grafana OnCall 集成之间选择即可。如果你选的是已有 contact point，下拉菜单会自动填充可选内容。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -56,7 +56,7 @@
 
 ## 通过 Grafana OnCall 轻松为事故添加响应者
 
-你还可以[直接从活跃事故中通过 Grafana OnCall 寻呼用户或团队](/blog/2023/12/13/easily-page-participants-to-accelerate-incident-response-in-grafana-irm/?pg=blog&plcmt=body-txt)。有了这个新功能，参与者能访问他们在整个 Grafana 中看到的同一份用户与团队列表，并通过同时使用 Grafana Incident 与 Grafana OnCall，更轻松地跨团队协同。
+你还可以[直接从活跃事故中通过 Grafana OnCall 寻呼用户或团队](https://grafana.com/blog/2023/12/13/easily-page-participants-to-accelerate-incident-response-in-grafana-irm/?pg=blog&plcmt=body-txt)。有了这个新功能，参与者能访问他们在整个 Grafana 中看到的同一份用户与团队列表，并通过同时使用 Grafana Incident 与 Grafana OnCall，更轻松地跨团队协同。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -95,11 +95,11 @@
 
 ## 进一步了解 Grafana OnCall
 
-以上只是 Grafana OnCall 近期改进的一部分。如果你想了解更多，可以看看我们的姊妹篇：我们在[用户体验](/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)与[大规模运营](/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=blog&plcmt=body-txt)方面所做的改动。
+以上只是 Grafana OnCall 近期改进的一部分。如果你想了解更多，可以看看我们的姊妹篇：我们在[用户体验](https://grafana.com/blog/2023/08/31/a-better-grafana-oncall-web-based-scheduling-mobile-app-email-support/?pg=blog&plcmt=body-txt)与[大规模运营](https://grafana.com/blog/2023/09/18/a-better-grafana-oncall-delivering-on-features-for-users-at-scale/?pg=blog&plcmt=body-txt)方面所做的改动。
 
-你也可以查阅我们的文档获取更多信息，并观看我们的[《Incident management with Grafana IRM & SLOS in Grafana Cloud》](/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)网络研讨会，进一步了解 Grafana OnCall 以及更广泛的 Grafana IRM 产品。
+你也可以查阅我们的文档获取更多信息，并观看我们的[《Incident management with Grafana IRM & SLOS in Grafana Cloud》](https://grafana.com/go/webinar/getting-started-with-grafana-incident-response-and-management-irm-and-slo/?pg=blog&plcmt=body-txt)网络研讨会，进一步了解 Grafana OnCall 以及更广泛的 Grafana IRM 产品。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与仪表盘最简单的方式。我们最近为慷慨的永久免费套餐增加了新功能，包括三个用户可访问全部 Enterprise 插件。此外还有适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)* *！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路与仪表盘最简单的方式。我们最近为慷慨的永久免费套餐增加了新功能，包括三个用户可访问全部 Enterprise 插件。此外还有适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)* *！*
 
 ---
 

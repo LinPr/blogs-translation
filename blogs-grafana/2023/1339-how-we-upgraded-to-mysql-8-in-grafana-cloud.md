@@ -17,7 +17,7 @@
 
 ## 导读
 
-从今年 6 月前后开始，由于 MySQL 5.7 在 10 月到达生命周期终点，我们把 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的 Grafana 数据库从 MySQL 5.7 升级到了 MySQL 8。这个项目涉及数十台 MySQL 数据库服务器上的数万个客户数据库，横跨多个云厂商和多个 Kubernetes 集群。（全文分 9 个小节展开。）
+从今年 6 月前后开始，由于 MySQL 5.7 在 10 月到达生命周期终点，我们把 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的 Grafana 数据库从 MySQL 5.7 升级到了 MySQL 8。这个项目涉及数十台 MySQL 数据库服务器上的数万个客户数据库，横跨多个云厂商和多个 Kubernetes 集群。（全文分 9 个小节展开。）
 
 ---
 
@@ -60,7 +60,7 @@
 
 任何数据库升级的关键，是制定一个按风险递增分阶段推进的计划。这样等到我们触及生产环境时，过程中已经修掉了所有不兼容与 bug。
 
-在 Grafana Cloud 中，我们有若干环境：development、staging、canary 与 production。我们还有不同层级的客户：[Free、Pro 与 Advanced](/pricing/?pg=blog&plcmt=body-txt)。我们需要按上述顺序把升级推进到这些环境与客户层级。
+在 Grafana Cloud 中，我们有若干环境：development、staging、canary 与 production。我们还有不同层级的客户：[Free、Pro 与 Advanced](https://grafana.com/pricing/?pg=blog&plcmt=body-txt)。我们需要按上述顺序把升级推进到这些环境与客户层级。
 
 我们的计划包含以下阶段：
 
@@ -118,7 +118,7 @@
 
 > 💡 **译注**：`mysqldump` 导出的是逻辑备份（SQL 语句），恢复时需要重新执行 INSERT 与建索引，因此库越大越慢，且导入期间目标库无法接受业务写入。这就是为什么作者对那几个 3-10GB 的库要单独排期 —— 不是流程不支持，而是停机窗口超出了「少于 1 分钟」的目标。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费套餐，各种场景都有对应方案。[今天就来免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费套餐，各种场景都有对应方案。[今天就来免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

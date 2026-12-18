@@ -32,7 +32,7 @@ Ookla 其实已经提供了[相当好用的工具](https://www.ookla.com/ookla-f
 
 > **Note**：ClickHouse 支持多种可视化工具，这份数据集用起来都很合适，包括但不限于 Superset。我们这里刻意限制成「只用 SQL」，纯粹是为了好玩！
 
-在深入数据集之前，我们先快速回顾一下 Apache Iceberg 的价值，以及它与 ClickHouse 的关系。已经熟悉这个话题的读者，可以直接[跳到开始查询的部分](/blog/exploring-global-internet-speeds-with-apache-iceberg-clickhouse#exploring-the-data)。
+在深入数据集之前，我们先快速回顾一下 Apache Iceberg 的价值，以及它与 ClickHouse 的关系。已经熟悉这个话题的读者，可以直接[跳到开始查询的部分](https://clickhouse.com/blog/exploring-global-internet-speeds-with-apache-iceberg-clickhouse#exploring-the-data)。
 
 ## Apache Iceberg
 
@@ -568,7 +568,7 @@ FROM numbers(0, 16)
 
 ClickHouse 通过[一系列函数](https://clickhouse.com/docs/en/sql-reference/functions/geo/h3)支持 h3，其中包括用 [`geoToH3`](https://clickhouse.com/docs/en/sql-reference/functions/geo/h3#geotoh3) 把经纬度按指定分辨率转成 h3 索引。借此我们可以把质心转成 h3 索引，在其上聚合、计算平均下载速度等统计量。聚合完成后，再用 [`h3ToGeoBoundary`](https://clickhouse.com/docs/en/sql-reference/functions/geo/h3#h3togeoboundary) 逆向：把 h3 索引和它的六边形转回多边形。最后用墨卡托投影和 `SVG` 函数产出 SVG。整个过程如下：
 
-{{< figure src="/images/posts/clickhouse/blog-0471-exploring-global-internet-speeds-with-apache-iceberg-clickhouse/01-flow.svg" caption="纯 SQL 出图的完整链路：多边形按鞋带公式算出质心，质心转成 h3 索引后按六边形聚合，再用 h3ToGeoBoundary 取回边界、逐点做墨卡托投影，最后由 SVG() 拼成一行行 polygon 标签写进文件。" >}}
+![纯 SQL 出图的完整链路：多边形按鞋带公式算出质心，质心转成 h3 索引后按六边形聚合，再用 h3ToGeoBoundary 取回边界、逐点做墨卡托投影，最后由 SVG() 拼成一行行 polygon 标签写进文件。](/images/posts/clickhouse/blog-0471-exploring-global-internet-speeds-with-apache-iceberg-clickhouse/01-flow.svg)
 
 上图展示的是分辨率为 6 时的结果，共产出 14,117,882 个多边形，文件大小 165MB。在 Macbook M2 上，Chrome 渲染大约需要 1 分钟。
 通过调整分辨率，我们可以控制多边形大小和可视化细节的粒度。如果把分辨率降到 4，文件大小也随之降到 9.2MB，图像变粗，Chrome 几乎可以瞬时渲染。

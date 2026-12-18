@@ -29,8 +29,7 @@ Keycloak 项目已完成其模糊测试审计。审计由英国安全公司 Ada 
 
 下图示意这次审计的落地路径：
 
-{{< figure src="/images/posts/cncf/1039-keycloak-completes-fuzzing-audit/01-fuzzing-audit.svg"
-    caption="从 Ada Logics 编写 harness，到并入 OSS-Fuzz 构建后持续运行：审计的产出不是报告，而是长期跑的测试。" >}}
+![从 Ada Logics 编写 harness，到并入 OSS-Fuzz 构建后持续运行：审计的产出不是报告，而是长期跑的测试。](/images/posts/cncf/1039-keycloak-completes-fuzzing-audit/01-fuzzing-audit.svg)
 
 审计过程中，审计团队还为 Keycloak 编写了一套覆盖面很广的模糊测试套件，既针对复杂的处理例程，也针对与第三方服务交互的那部分代码——后者是通过在 fuzz 测试中 mock 这些第三方服务来实现的。审计团队共编写了 24 个新的 harness，并将它们全部加入 Keycloak 的 OSS-Fuzz 集成，使其在 OSS-Fuzz 基础设施上持续运行。随后，审计团队评估了 OSS-Fuzz 的反馈，根据这些反馈调整并改进 fuzz 测试，还为部分 fuzz 测试补充了种子语料库（seed corpus）。
 

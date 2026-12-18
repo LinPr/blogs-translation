@@ -34,8 +34,7 @@
 
 下图是整条告警调查流水线：
 
-{{< figure src="/images/posts/cncf/1470-auto-diagnosing-kubernetes-alerts-with-holmesgpt-and-cncf-tools/01-alert-pipeline.svg"
-    caption="Robusta 先完成富化并把告警投进 Slack，HolmesGPT 才被触发；因此结论不能新开消息，而必须回填到已经存在的线程里——后面那段 200 行 playbook 主要就是在解决这件事。" >}}
+![Robusta 先完成富化并把告警投进 Slack，HolmesGPT 才被触发；因此结论不能新开消息，而必须回填到已经存在的线程里——后面那段 200 行 playbook 主要就是在解决这件事。](/images/posts/cncf/1470-auto-diagnosing-kubernetes-alerts-with-holmesgpt-and-cncf-tools/01-alert-pipeline.svg)
 
 我们选了 HolmesGPT（CNCF Sandbox），原因在于它的工作方式：**ReAct 模式**。LLM 读一条告警，选一个工具，读结果，再决定下一步查什么。如果是 Pod 重启，它可能先从退出码入手，然后通过 VPC peering 跨集群拉 Loki 日志，再看 Prometheus 里的 CPU 压力。这条路径没有被写死——它取决于模型实际发现了什么。
 
@@ -66,8 +65,7 @@ Robusta 会在 Holmes 排查完成之前就把告警发到 Slack，所以 playbo
 
 下图是这个对比：
 
-{{< figure src="/images/posts/cncf/1470-auto-diagnosing-kubernetes-alerts-with-holmesgpt-and-cncf-tools/02-with-vs-without-runbook.svg"
-    caption="同一条 ClickHouse 握手告警、同一个模型的两次排查。差异全部来自 runbook 里的排除规则，它把模型的搜索空间从「所有已知假设」压缩到「这个 namespace 里真实存在的工具链」。" >}}
+![同一条 ClickHouse 握手告警、同一个模型的两次排查。差异全部来自 runbook 里的排除规则，它把模型的搜索空间从「所有已知假设」压缩到「这个 namespace 里真实存在的工具链」。](/images/posts/cncf/1470-auto-diagnosing-kubernetes-alerts-with-holmesgpt-and-cncf-tools/02-with-vs-without-runbook.svg)
 
 我们现在维护 7 份 runbook，按 namespace 和告警类型组织。当一次排查的结论是错的，我们问的第一个问题是「runbook 覆盖到这个情况了吗」，而不是「我们是不是需要一个更好的模型」。
 

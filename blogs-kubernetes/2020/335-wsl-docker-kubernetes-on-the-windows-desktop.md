@@ -54,8 +54,7 @@ Kubernetes 最初是为在 Linux 环境中部署和使用而设计的。然而�
 
 整篇文章涉及的四层结构如下图所示，后面每一步都能对应到其中某一层：
 
-{{< figure src="/images/posts/kubernetes/335-wsl-docker-kubernetes-on-the-windows-desktop/01-stack.svg"
-    caption="本地方案的分层：Windows 侧只负责消费端口，WSL2 发行版提供命令，Docker Desktop 的后端提供 daemon 与 socket，最底层才是真正跑节点的 KinD 或 Minikube。" >}}
+![本地方案的分层：Windows 侧只负责消费端口，WSL2 发行版提供命令，Docker Desktop 的后端提供 daemon 与 socket，最底层才是真正跑节点的 KinD 或 Minikube。](/images/posts/kubernetes/335-wsl-docker-kubernetes-on-the-windows-desktop/01-stack.svg)
 
 读这张图时可以记住一个判据：**某条命令能用，说明它所在的那一层已经打通**。文中那几次 `docker version` 就是这个判据的实测：只勾引擎时仍然报错（第三层没接上），把发行版挂上去之后才通过。
 

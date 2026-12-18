@@ -209,7 +209,7 @@ AggregatingTransform: Use parallel merge for single level fixed hash map.
 
 一句话：**现在每个按小整数键的 GROUP BY 都走全并行合并路径**，从而获得额外的加速。
 
-> 想深入了解这项优化的工程实现，见[为固定哈希表并行化 ClickHouse 聚合合并](/blog/parallelizing-fixed-hashmap-aggregation-merge-in-clickhouse)。
+> 想深入了解这项优化的工程实现，见[为固定哈希表并行化 ClickHouse 聚合合并](https://clickhouse.com/blog/parallelizing-fixed-hashmap-aggregation-merge-in-clickhouse)。
 
 ## 把投影当作二级索引
 

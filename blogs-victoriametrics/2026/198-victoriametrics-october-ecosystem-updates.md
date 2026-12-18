@@ -180,11 +180,11 @@ CPU 保持低位而 RAM 保持高位。每个值单独看都很熟悉，但它�
 
 我们不能保证你有一个安静的值班夜。我们能保证的是：如果哪里出了问题，你会更早发现，也会更快找到原因。拿点糖果，享受这个诡异季节。下个月我们会带着更多内容回来。
 
-- [cloud](/blog/tags/cloud/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [vmestimator](/blog/tags/vmestimator/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [new features](/blog/tags/new-features/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [vmestimator](https://victoriametrics.com/blog/tags/vmestimator/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [new features](https://victoriametrics.com/blog/tags/new-features/)
 
 ---
 

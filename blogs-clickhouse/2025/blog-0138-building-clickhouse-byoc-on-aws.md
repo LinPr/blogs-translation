@@ -64,7 +64,7 @@ ClickHouse BYOC 的一个核心设计目标，是让 ClickHouse 管理服务与�
 
 ![Blog_BYOC_architecture_202502_V1.0-02.png](https://clickhouse.com/uploads/Blog_BYOC_architecture_202502_V1_0_02_c92ad04457.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0138-building-clickhouse-byoc-on-aws/01-flow.svg" caption="BYOC 的管理面与数据面分离：管理面留在 ClickHouse VPC 负责编排，ClickHouse 实例与数据全部落在客户 VPC 内。" >}}
+![BYOC 的管理面与数据面分离：管理面留在 ClickHouse VPC 负责编排，ClickHouse 实例与数据全部落在客户 VPC 内。](/images/posts/clickhouse/blog-0138-building-clickhouse-byoc-on-aws/01-flow.svg)
 
 * **管理服务**负责任务编排、配置管理、监控、备份等。管理服务位于 ClickHouse 的 VPC 中，不直接访问客户数据，而是通过安全的私有端点与客户资源交互。
 * **数据面**是 ClickHouse 运行的地方。它位于客户 VPC 内，保证所有数据存储、处理和查询都发生在客户掌控的基础设施上。数据面可定制，客户可以按需配置 EC2 实例、VPC 设置和安全组。
@@ -238,7 +238,7 @@ BYOC 为客户带来灵活性、安全性与可扩展性，让他们完全掌控
 
 ## 立即开始
 
-如果 AWS 上的 ClickHouse BYOC 符合你的需求，请[联系我们](/cloud/bring-your-own-cloud)开始使用。
+如果 AWS 上的 ClickHouse BYOC 符合你的需求，请[联系我们](https://clickhouse.com/cloud/bring-your-own-cloud)开始使用。
 
 ---
 

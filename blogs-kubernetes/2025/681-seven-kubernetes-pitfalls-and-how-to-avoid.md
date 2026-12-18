@@ -38,12 +38,12 @@ Kubernetes 既强大又让人抓狂，这早就不是什么秘密。我刚开始
 ### 如何避免：
 
 - 从适中的 `requests` 起步（例如 `100m` CPU、`128Mi` 内存），观察应用表现。
-- 监控真实用量并逐步调整数值；[HorizontalPodAutoscaler](/docs/tasks/run-application/horizontal-pod-autoscale/) 可以帮你基于指标自动扩缩。
+- 监控真实用量并逐步调整数值；[HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) 可以帮你基于指标自动扩缩。
 - 用 `kubectl top pods` 或你的日志/监控工具确认自己没有配置过高或过低。
 
 **我的现实检验**：早期我从没想过内存 limits。本地集群上一切看起来都正常。然后在更大的环境里，Pod 一个接一个被 *OOMKilled*。教训记住了。
 
-关于为容器配置资源 requests 与 limits 的详细说明，请参阅 [Assign Memory Resources to Containers and Pods](/docs/tasks/configure-pod-container/assign-memory-resource/)（Kubernetes 官方文档的一部分）。
+关于为容器配置资源 requests 与 limits 的详细说明，请参阅 [Assign Memory Resources to Containers and Pods](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/)（Kubernetes 官方文档的一部分）。
 
 > 💡 **译注**：为什么 requests 缺失会导致「Pod 被堆到同一节点」？因为调度器做的是**装箱**而不是**实测**：它按 `requests` 之和判断节点剩余可分配量，而不是按实际用量。没有 requests，一个 Pod 在调度器眼里就是「零需求」，于是同一节点会被塞进远超其真实承载能力的 Pod 数量，直到实际内存/CPU 打满。这也是「本地集群没事、生产就崩」的典型原因——本地负载轻，塞多少都不显形。
 
@@ -60,7 +60,7 @@ liveness、readiness、startup 探针是 Kubernetes 用来监控容器健康与�
 
 下图是三种探针的分工：
 
-{{< figure src="/images/posts/kubernetes/681-seven-kubernetes-pitfalls-and-how-to-avoid/01-probes.svg" caption="startupProbe 只在启动期生效，通过后 readiness 与 liveness 才开始判断；readinessProbe 失败只摘流量不重启，livenessProbe 失败才会重启容器。" >}}
+![startupProbe 只在启动期生效，通过后 readiness 与 liveness 才开始判断；readinessProbe 失败只摘流量不重启，livenessProbe 失败才会重启容器。](/images/posts/kubernetes/681-seven-kubernetes-pitfalls-and-how-to-avoid/01-probes.svg)
 
 ### 如何避免：
 
@@ -70,7 +70,7 @@ liveness、readiness、startup 探针是 Kubernetes 用来监控容器健康与�
 
 **我的现实检验**：有一次我给一个加载较慢的 Web 服务忘了配 readiness 探针。用户在应用就绪前就访问了它，遇到奇怪的超时，我挠头排查了好几个小时。一个三行的 readiness 探针本可以省下这一天。
 
-关于为容器配置 liveness、readiness 与 startup 探针的完整说明，请参阅官方 Kubernetes 文档中的 [Configure Liveness, Readiness and Startup Probes](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)。
+关于为容器配置 liveness、readiness 与 startup 探针的完整说明，请参阅官方 Kubernetes 文档中的 [Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)。
 
 ## 3. 「看容器日志就行了」（遗言）
 
@@ -104,7 +104,7 @@ liveness、readiness、startup 探针是 Kubernetes 用来监控容器健康与�
 
 - **给所有东西打 label**，标明用途或负责人。这样你可以轻松查出哪些资源已经没人需要。
 - **定期审计**集群：跑 `kubectl get all -n <namespace>` 看看实际在跑什么，确认都是合理的。
-- **采用 Kubernetes 的垃圾回收**：[K8s 文档](/docs/concepts/workloads/controllers/garbage-collection/)说明了如何自动移除从属对象。
+- **采用 Kubernetes 的垃圾回收**：[K8s 文档](https://kubernetes.io/docs/concepts/workloads/controllers/garbage-collection/)说明了如何自动移除从属对象。
 - **借助策略自动化**：[Kyverno](https://kyverno.io/) 这类工具可以在一定时间后自动删除或阻止陈旧资源，或强制执行生命周期策略，让你不必记住每一个清理步骤。
 
 **我的现实检验**：一次黑客松之后，我忘了拆掉一个绑了外部负载均衡器的 `test-svc`。三周后我才意识到，这三周一直在为那个负载均衡器付费。捂脸。
@@ -129,9 +129,9 @@ liveness、readiness、startup 探针是 Kubernetes 用来监控容器健康与�
 
 ### 如何避免：
 
-- 用 [RBAC](/docs/reference/access-authn-authz/rbac/) 定义 Kubernetes 内的角色与权限。RBAC 是默认且支持最广的授权机制，但 Kubernetes 也允许使用其他 authorizer。对于更高级或外部的策略需求，可以考虑 [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/)（基于 Rego）、[Kyverno](https://kyverno.io/)，或用 CEL、[Cedar](https://cedarpolicy.com/) 这类策略语言编写的自定义 webhook。
+- 用 [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) 定义 Kubernetes 内的角色与权限。RBAC 是默认且支持最广的授权机制，但 Kubernetes 也允许使用其他 authorizer。对于更高级或外部的策略需求，可以考虑 [OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/)（基于 Rego）、[Kyverno](https://kyverno.io/)，或用 CEL、[Cedar](https://cedarpolicy.com/) 这类策略语言编写的自定义 webhook。
 - 把镜像固定到具体版本（别再用 `:latest` 了！）。这能让你清楚知道实际部署的是什么。
-- 研究 [Pod Security Admission](/docs/concepts/security/pod-security-admission/)（或 Kyverno 等方案），强制执行非 root 容器、只读文件系统等要求。
+- 研究 [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/)（或 Kyverno 等方案），强制执行非 root 容器、只读文件系统等要求。
 
 **我的现实检验**：我从没遭遇过重大的安全事故，但听过的警示故事足够多。如果不收紧，出事只是时间问题。
 
@@ -139,7 +139,7 @@ liveness、readiness、startup 探针是 Kubernetes 用来监控容器健康与�
 
 Kubernetes 很棒，但它不会读心——你不告诉它你需要什么，它不会自动做对。把这些坑记在心里，能帮你避免大量头疼和浪费时间。错误总会发生（相信我，我犯过不少），但每一次都是更深入理解 Kubernetes 底层工作原理的机会。
 
-如果你想深入，[官方文档](/docs/home/)和[社区 Slack](http://slack.kubernetes.io/)是很好的下一步。当然也欢迎分享你自己的惨痛经历或成功经验——毕竟我们都在同一场云原生冒险里。
+如果你想深入，[官方文档](https://kubernetes.io/docs/home/)和[社区 Slack](http://slack.kubernetes.io/)是很好的下一步。当然也欢迎分享你自己的惨痛经历或成功经验——毕竟我们都在同一场云原生冒险里。
 
 **祝你发布顺利！**
 

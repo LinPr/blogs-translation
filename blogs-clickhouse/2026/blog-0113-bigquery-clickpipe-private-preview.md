@@ -70,7 +70,7 @@ connector 自动处理 BigQuery 的类型体系，包括那些无法直接映射
 
 ***BigQuery ClickPipe：** 用户配置一个 ClickPipe 指向 BigQuery 中所需的目标表，提供服务账号密钥用于认证（1）。一个 BigQuery 作业把数据导出到中间 GCS 桶（2-3）。ClickPipes 从暂存桶读取（4），并把数据插入 ClickHouse Cloud 的表（5）。服务之间的认证通过 IAM 管理。*
 
-{{< figure src="/images/posts/clickhouse/blog-0113-bigquery-clickpipe-private-preview/01-flow.svg" caption="BigQuery ClickPipe 的数据路径：原生 export job 先把表写成 1 GB 分片的压缩 Avro 落进中间 GCS 桶，ClickPipes 再从暂存桶并行读出写入 ClickHouse Cloud，全程用 IAM 授权。" >}}
+![BigQuery ClickPipe 的数据路径：原生 export job 先把表写成 1 GB 分片的压缩 Avro 落进中间 GCS 桶，ClickPipes 再从暂存桶并行读出写入 ClickHouse Cloud，全程用 IAM 授权。](/images/posts/clickhouse/blog-0113-bigquery-clickpipe-private-preview/01-flow.svg)
 
 **前置准备：**
 

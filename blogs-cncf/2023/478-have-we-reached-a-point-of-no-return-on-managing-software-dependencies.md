@@ -246,8 +246,7 @@ JavaScript 的包数量远多于 Python，这并不意外。这是 JavaScript �
 
 把上面三组数字按来源拆开，暴露面的构成是这样的：
 
-{{< figure src="/images/posts/cncf/478-have-we-reached-a-point-of-no-return-on-managing-software-dependencies/01-dependency-layers.svg"
-    caption="同一份应用代码在不同基底上的暴露面对比：写进 requirements.txt 的应用依赖只有个位数，真正把漏洞数量推上去的是被一并带进来的系统包。" >}}
+![同一份应用代码在不同基底上的暴露面对比：写进 requirements.txt 的应用依赖只有个位数，真正把漏洞数量推上去的是被一并带进来的系统包。](/images/posts/cncf/478-have-we-reached-a-point-of-no-return-on-managing-software-dependencies/01-dependency-layers.svg)
 
 > CVE 漏洞要谨慎解读；其中有很多误报，也不是每个都能被利用。这正是 Chainguard 和业内的关键玩家创建 [OpenVex](https://www.chainguard.dev/unchained/accelerate-vex-adoption-through-openvex) 的原因：简单说，它是一个“否定式”漏洞数据库，可以随制品一起分发，告诉消费者哪些才是真正可被利用的威胁。
 

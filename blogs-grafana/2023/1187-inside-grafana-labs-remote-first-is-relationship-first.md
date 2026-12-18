@@ -23,7 +23,7 @@
 
 组织内部的这些个人连接，也被称为**社会资本（social capital）**，往往是营造团队成长环境的关键。但在 Grafana Labs 这样的远程优先环境中——我们 900 多名员工分布在 40 多个国家——它是不可或缺的。
 
-当我转入 Grafana Labs 应用可观测性（Application Observability）部门担任产品经理、聚焦 [OpenTelemetry](/oss/opentelemetry/?pg=blog&plcmt=body-txt) 与数据摄入管道时，社会资本的重要性变得格外清晰。这个角色对跨部门多个团队有大量依赖。我需要确保所有人对齐，这意味着要和好几个人沟通，确保他们能正确规划并优先处理我团队所需的工作。关系在我团队内部会自然形成，但跨团队时就不那么容易建立了——尤其当这些团队分布在全球不同区域时。这正是社会资本发挥作用的地方。
+当我转入 Grafana Labs 应用可观测性（Application Observability）部门担任产品经理、聚焦 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=blog&plcmt=body-txt) 与数据摄入管道时，社会资本的重要性变得格外清晰。这个角色对跨部门多个团队有大量依赖。我需要确保所有人对齐，这意味着要和好几个人沟通，确保他们能正确规划并优先处理我团队所需的工作。关系在我团队内部会自然形成，但跨团队时就不那么容易建立了——尤其当这些团队分布在全球不同区域时。这正是社会资本发挥作用的地方。
 
 > 💡 **译注**：**social capital（社会资本）** 在这里不是经济学意义上的宏观概念，而是指两个人之间积累起来的信任额度：你越好地了解一个人、越多次在他需要时出现，这个额度就越高。它的特点是**只能靠时间投入积累、无法靠流程替代**，因此在分布式团队中必须被显式地「投资」——比如 1:1、线下 offsite、闲聊时间——否则会因为缺少偶遇式的互动而自然衰减。
 
@@ -57,11 +57,11 @@
 
 当然，不是每个人都能出差一整周。在上面的跨团队例子中，有些人因为各种个人原因无法参加线下会议。但和同事建立良好关系并不要求你攒够飞行里程。同样，也不能只等着 offsite 来补充你的「资本」。组织必须有意识地帮助团队随着时间建立纽带，形成持续的势头来鼓励连接。
 
-那我们该怎么做？这个问题不好回答，我们探索过远程公司培养[团队动能](/blog/2022/01/07/building-an-effective-remote-first-team-during-the-pandemic/?pg=blog&plcmt=body-txt)的不同方式。但归根结底，它落到一个字上：**做个真实的人**。以下是五个可以尝试的最佳实践：
+那我们该怎么做？这个问题不好回答，我们探索过远程公司培养[团队动能](https://grafana.com/blog/2022/01/07/building-an-effective-remote-first-team-during-the-pandemic/?pg=blog&plcmt=body-txt)的不同方式。但归根结底，它落到一个字上：**做个真实的人**。以下是五个可以尝试的最佳实践：
 
-1. **让 1:1 带上人情味**：1:1 是积累社会资本最强的单一工具。定期和你密切协作的人交谈，并把这段时间当作优先事项。在我与 Grafana Labs CTO [Tom Wilkie](/author/tom/?pg=blog&plcmt=body-txt) 的 1:1 中，他总是先聊些工作之外的事。他会关心我，问我生活过得怎么样。比如最近一次对话中，他问我感情状况如何、女朋友怎么样。（Tom，我们还挺好的！）这看起来可能过于私密，但这正是我与 Tom 之间因社会资本而形成的关系。我自己也有把会议限制在工作话题上的毛病，这是我正在积极改变的地方。
+1. **让 1:1 带上人情味**：1:1 是积累社会资本最强的单一工具。定期和你密切协作的人交谈，并把这段时间当作优先事项。在我与 Grafana Labs CTO [Tom Wilkie](https://grafana.com/author/tom/?pg=blog&plcmt=body-txt) 的 1:1 中，他总是先聊些工作之外的事。他会关心我，问我生活过得怎么样。比如最近一次对话中，他问我感情状况如何、女朋友怎么样。（Tom，我们还挺好的！）这看起来可能过于私密，但这正是我与 Tom 之间因社会资本而形成的关系。我自己也有把会议限制在工作话题上的毛病，这是我正在积极改变的地方。
 2. **真实且敢于示弱**：疫情期间我的经理是 [Dee Kitchen](https://uk.linkedin.com/in/davidk)，Grafana Labs 的工程高级总监。他们通过示弱、分享非常私人的故事来积累社会资本。当时我正经历倦怠（burn out），但他们为我创造了安全空间，让我也能示弱、敞开心扉。这积累起了一座社会资本之山，即便在离开 Dee 的组织两年之后它依然存在。他们曾为我挺身而出，所以我也为他们挺身而出。只要他们提出请求，我必定第一时间处理。我不确定自己能否模仿 Dee，但他们在建立——以及维护——真诚关系方面为我立下了黄金标准。
-3. **庆祝胜利**：Grafana Labs 工程高级经理[Myrle Krantz](/author/myrle_krantz/?pg=blog&plcmt=body-txt) 指出，当一个团队共同达成目标、发布新特性时，我们会积累大量社会资本。人们为共同构建的成果自豪时，对自己、对他人的感觉都会变好！庆祝这些时刻吧。也许在一次大型发布之后，给每个人寄一件 T 恤来纪念这一刻。永远要认可每个人的努力与贡献。
+3. **庆祝胜利**：Grafana Labs 工程高级经理[Myrle Krantz](https://grafana.com/author/myrle_krantz/?pg=blog&plcmt=body-txt) 指出，当一个团队共同达成目标、发布新特性时，我们会积累大量社会资本。人们为共同构建的成果自豪时，对自己、对他人的感觉都会变好！庆祝这些时刻吧。也许在一次大型发布之后，给每个人寄一件 T 恤来纪念这一刻。永远要认可每个人的努力与贡献。
 4. **创造闲聊空间**：鼓励围绕共同兴趣展开讨论。比如团队里的游戏玩家可以用会议的前几分钟互相分享新游戏。这些随意的交流对积累社会资本极其有效。
 5. **多做实验**：始终尝试发现积累社会资本的新方式。比如我给自己定了几个社会资本目标：
 
@@ -90,7 +90,7 @@
 
 线上的持续小投入维持关系不衰减，线下的集中投入负责充值，两者缺一不可。
 
-感谢 [Richard Hartmann](/author/richih/?pg=inside-grafana-labs-remote-first-is-relationship-first&plcmt=in-text)、Myrle Krantz 与 [Fabian Stäber](/author/fabian_staber/?pg=inside-grafana-labs-remote-first-is-relationship-first&plcmt=in-text) 审阅草稿、提供反馈，当然还有——通过这篇博客积累社会资本！
+感谢 [Richard Hartmann](https://grafana.com/author/richih/?pg=inside-grafana-labs-remote-first-is-relationship-first&plcmt=in-text)、Myrle Krantz 与 [Fabian Stäber](https://grafana.com/author/fabian_staber/?pg=inside-grafana-labs-remote-first-is-relationship-first&plcmt=in-text) 审阅草稿、提供反馈，当然还有——通过这篇博客积累社会资本！
 
 ---
 

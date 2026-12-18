@@ -123,8 +123,7 @@ kubectl apply -f expose-k8s-api.yaml
 
 下图是本方案里一个请求的完整路径：
 
-{{< figure src="/images/posts/cncf/1151-expose-the-kubernetes-api-and-access-it-anywhere/01-request-path.svg"
-    caption="请求路径：kubectl 带 token 连到 ngrok 边缘，边缘通过 Agent 的出站长连接把流量转发给 kubernetes service，最终仍由 kube-apiserver 做 RBAC 校验。" >}}
+![请求路径：kubectl 带 token 连到 ngrok 边缘，边缘通过 Agent 的出站长连接把流量转发给 kubernetes service，最终仍由 kube-apiserver 做 RBAC 校验。](/images/posts/cncf/1151-expose-the-kubernetes-api-and-access-it-anywhere/01-request-path.svg)
 
 ### 修改配置，让 kubectl 连到外部集群
 

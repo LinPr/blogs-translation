@@ -32,8 +32,7 @@
 
 下图示意这条闭环如何运转：
 
-{{< figure src="/images/posts/cncf/377-cncf-fuzzing-open-source-projects-for-security-and-reliability/01-fuzzing-loop.svg"
-    caption="OSS-Fuzz 的持续模糊测试闭环：fuzzer 与项目代码同仓维护，崩溃自动进入 issue 跟踪，修复合并后再次运行即为回归验证。" >}}
+![OSS-Fuzz 的持续模糊测试闭环：fuzzer 与项目代码同仓维护，崩溃自动进入 issue 跟踪，修复合并后再次运行即为回归验证。](/images/posts/cncf/377-cncf-fuzzing-open-source-projects-for-security-and-reliability/01-fuzzing-loop.svg)
 
 ## 2022 与 2023 年：改善 CNCF 模糊测试的现状
 

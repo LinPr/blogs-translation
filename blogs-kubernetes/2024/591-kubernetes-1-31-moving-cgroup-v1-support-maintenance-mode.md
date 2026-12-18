@@ -37,8 +37,7 @@ cgroup 有两个版本：[v1](https://docs.kernel.org/admin-guide/cgroup-v1/inde
 
 下图展示了一个 Pod 在 cgroup v2 下的层级：Pod 一层、容器一层，最下面才是内核控制器。
 
-{{< figure src="/images/posts/kubernetes/591-kubernetes-1-31-moving-cgroup-v1-support-maintenance-mode/01-cgroup-tree.svg"
-    caption="kubelet 为每个 Pod 建一个父 cgroup，容器运行时再为每个容器切出子 cgroup；requests/limits 最终落到 cpu.weight、cpu.max、memory.max、io.max 等接口文件上。" >}}
+![kubelet 为每个 Pod 建一个父 cgroup，容器运行时再为每个容器切出子 cgroup；requests/limits 最终落到 cpu.weight、cpu.max、memory.max、io.max 等接口文件上。](/images/posts/kubernetes/591-kubernetes-1-31-moving-cgroup-v1-support-maintenance-mode/01-cgroup-tree.svg)
 
 ### Kubernetes 如何使用 cgroups
 
@@ -59,8 +58,7 @@ Linux 社区一直把 cgroup v2 作为新特性和改进的落点。主流 Linux
 
 下图对比了两代 cgroup 的模型差异：
 
-{{< figure src="/images/posts/kubernetes/591-kubernetes-1-31-moving-cgroup-v1-support-maintenance-mode/02-v1-vs-v2.svg"
-    caption="v1 每个控制器一棵独立的树，进程要在多棵树里重复登记；v2 只有一棵统一层级树，进程写一次即对全部控制器生效。" >}}
+![v1 每个控制器一棵独立的树，进程要在多棵树里重复登记；v2 只有一棵统一层级树，进程写一次即对全部控制器生效。](/images/posts/kubernetes/591-kubernetes-1-31-moving-cgroup-v1-support-maintenance-mode/02-v1-vs-v2.svg)
 
 ## 把 cgroup v1 支持转入维护模式
 
@@ -88,8 +86,8 @@ Linux 社区一直把 cgroup v2 作为新特性和改进的落点。主流 Linux
 ## 延伸阅读
 
 - [Linux cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html)
-- [Kubernetes 中的 Cgroup v2](/docs/concepts/architecture/cgroups/)
-- [Kubernetes 1.25：cgroup v2 晋级 GA](/blog/2022/08/31/cgroupv2-ga-1-25/)
+- [Kubernetes 中的 Cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/)
+- [Kubernetes 1.25：cgroup v2 晋级 GA](https://kubernetes.io/blog/2022/08/31/cgroupv2-ga-1-25/)
 
 ---
 

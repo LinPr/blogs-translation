@@ -22,8 +22,7 @@
 
 下图是 BIF 的查询链路：
 
-{{< figure src="/images/posts/cncf/450-base-image-finder-an-open-source-tool-for-identifying-base-images/01-bif-flow.svg"
-    caption="BIF 的两种入口共用同一条链路：直接传镜像引用由 BIF 自行解析，或用 Skopeo 抽出 layer digest 后传入；服务端拿指纹比对基础镜像库并关联 CVE 数据，最后给出「换到哪个版本能消掉哪些 CVE」。" >}}
+![BIF 的两种入口共用同一条链路：直接传镜像引用由 BIF 自行解析，或用 Skopeo 抽出 layer digest 后传入；服务端拿指纹比对基础镜像库并关联 CVE 数据，最后给出「换到哪个版本能消掉哪些 CVE」。](/images/posts/cncf/450-base-image-finder-an-open-source-tool-for-identifying-base-images/01-bif-flow.svg)
 
 ---
 

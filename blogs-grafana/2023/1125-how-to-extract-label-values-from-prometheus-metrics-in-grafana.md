@@ -26,9 +26,9 @@ Prometheus 指标通常以数值的形式可视化成图表，并按标签分类
 
 ## 在 Grafana 中配置 Prometheus 数据源
 
-我们先从 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 数据源开始。进入我刚刚提到的 Grafana Play dashboard，点击 **Explore** 图标。从下拉菜单中选择「Robust Perception Sample」，搜索 `alertmanager_build_info` 指标，然后点击 **Run Query**，你会看到一条值恒为 1 的扁平曲线。
+我们先从 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 数据源开始。进入我刚刚提到的 Grafana Play dashboard，点击 **Explore** 图标。从下拉菜单中选择「Robust Perception Sample」，搜索 `alertmanager_build_info` 指标，然后点击 **Run Query**，你会看到一条值恒为 1 的扁平曲线。
 
-我们来看看 `alertmanager_build_info` 这个指标。你很快就会发现这张图没什么用，因为数值只有 1。但如果你看指标的名字，这里的数字 1 并不是重点。所有有用的数据都在标签里——从这里我们可以看到，当前运行的 [Alertmanager](/docs/grafana/latest/datasources/alertmanager/?pg=blog&plcmt=body-txt) 是 HEAD 分支上的某个 git commit，运行在 go1.14.4 上。
+我们来看看 `alertmanager_build_info` 这个指标。你很快就会发现这张图没什么用，因为数值只有 1。但如果你看指标的名字，这里的数字 1 并不是重点。所有有用的数据都在标签里——从这里我们可以看到，当前运行的 [Alertmanager](https://grafana.com/docs/grafana/latest/datasources/alertmanager/?pg=blog&plcmt=body-txt) 是 HEAD 分支上的某个 git commit，运行在 go1.14.4 上。
 
 > 💡 **译注**：`alertmanager_build_info` 这类指标在 Prometheus 生态里叫 info metric：它的唯一作用是携带标签，值恒为 1。之所以要用 `max(...)` 而不是直接查询，是为了在多个副本、多个 scrape target 之间存在重复序列时做一次收敛，保证表格里每个 tag 组合只出现一行。
 
@@ -38,7 +38,7 @@ Prometheus 指标通常以数值的形式可视化成图表，并按标签分类
 
 我做的第一件事是进入 Grafana 的 **Dashboards** 区域，新建一个 dashboard。你在 Play 上没有这个权限，但可以在自己的 Grafana 实例上跟着做。
 
-然后我新建一个面板，命名为「Extract Prometheus Labels」。在 **Data source** 下，我选择刚才在上面探索过的示例数据源，并选择 `alertmanager_build_info` 指标。如果你有自己的 Grafana 实例，[可以挑](/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt)手边任意一个简单的 Prometheus 指标跟着做。
+然后我新建一个面板，命名为「Extract Prometheus Labels」。在 **Data source** 下，我选择刚才在上面探索过的示例数据源，并选择 `alertmanager_build_info` 指标。如果你有自己的 Grafana 实例，[可以挑](https://grafana.com/docs/grafana/latest/getting-started/get-started-grafana-prometheus/?pg=blog&plcmt=body-txt)手边任意一个简单的 Prometheus 指标跟着做。
 
 接下来，在面板编辑页右上角你看到 **Time series** 的位置，我们要改为选择 **Table** 可视化。这一点很重要，因为大多数 Prometheus 标签信息都不是能画成图的数字，而是分类变量或文本片段，最适合放进表格。
 
@@ -52,7 +52,7 @@ Prometheus 指标通常以数值的形式可视化成图表，并按标签分类
 
 ## 定制列的显示
 
-看过这个表格布局之后，回到面板编辑对话框。在查询区点击 **Code**，进入指标查询的 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 视图，而不是用查询构建器。
+看过这个表格布局之后，回到面板编辑对话框。在查询区点击 **Code**，进入指标查询的 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 视图，而不是用查询构建器。
 
 目前我们的查询代码只是拉取那一个简单指标：`alertmanager_build_info`。
 
@@ -70,12 +70,11 @@ max(alertmanager_build_info) by (revision, version, goversion)
 
 下面这张图概括了从查询到成表的整个处理链路：
 
-{{< figure src="/images/posts/grafana/1125-how-to-extract-label-values-from-prometheus-metrics-in-grafana/01-label-pipeline.svg"
-    caption="标签值提取的三步链路：PromQL 即时查询取出标签列 → Transform 的 Organize fields 隐藏 Time/Value → Table 面板只渲染标签。" >}}
+![标签值提取的三步链路：PromQL 即时查询取出标签列 → Transform 的 Organize fields 隐藏 Time/Value → Table 面板只渲染标签。](/images/posts/grafana/1125-how-to-extract-label-values-from-prometheus-metrics-in-grafana/01-label-pipeline.svg)
 
 ## 用数据转换整理字段
 
-Transform 是一种[重塑数据的强大方式](/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)。我们要选择一个叫「Organize fields」的转换。
+Transform 是一种[重塑数据的强大方式](https://grafana.com/docs/grafana/latest/panels-visualizations/query-transform-data/transform-data/?pg=blog&plcmt=body-txt)。我们要选择一个叫「Organize fields」的转换。
 
 注意字段名旁边的眼睛图标。我点了 **Time** 和 **Value** 旁边的眼睛，这两个字段现在被隐藏了。如果愿意，我还可以添加一个新名字，让字段在标题中以不同的名称出现。
 

@@ -22,16 +22,16 @@
 
 ---
 
-容器技术正在席卷整个基础设施世界。容器确实解决或简化了基础设施管理流程，但它们也在编排层面引入了相当大的复杂度。这正是 Kubernetes 出手相救的地方。就像指挥家指挥一支管弦乐队，[Kubernetes](/docs/concepts/overview/what-is-kubernetes/) 统管我们这一整组容器——自动启动、停止、创建、销毁它们，让应用始终顺畅运行。
+容器技术正在席卷整个基础设施世界。容器确实解决或简化了基础设施管理流程，但它们也在编排层面引入了相当大的复杂度。这正是 Kubernetes 出手相救的地方。就像指挥家指挥一支管弦乐队，[Kubernetes](https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/) 统管我们这一整组容器——自动启动、停止、创建、销毁它们，让应用始终顺畅运行。
 
-Kubernetes 通过引入 [pod](/docs/concepts/workloads/pods/pod/) 和 [service](/docs/concepts/services-networking/service/) 这样的抽象层级，让容器化基础设施的管理容易得多。我们不再需要操心应用跑在哪、资源够不够用。但这并不改变一个事实：为了保证良好性能，我们仍然必须监控应用、跑应用的容器，以及 Kubernetes 本身。
+Kubernetes 通过引入 [pod](https://kubernetes.io/docs/concepts/workloads/pods/pod/) 和 [service](https://kubernetes.io/docs/concepts/services-networking/service/) 这样的抽象层级，让容器化基础设施的管理容易得多。我们不再需要操心应用跑在哪、资源够不够用。但这并不改变一个事实：为了保证良好性能，我们仍然必须监控应用、跑应用的容器，以及 Kubernetes 本身。
 
 **重新思考 Kubernetes 时代的监控**
 
 就像容器彻底改变了我们对「在虚拟机上跑服务」的理解，Kubernetes 也改变了我们与容器打交道的方式。好消息是，只要监控到位，Kubernetes 自带的抽象层级就能给你一份完整的基础设施视图——即便容器和应用一直在移动。但 Kubernetes 监控要求我们重新思考和调整策略，因为它在几个方面都与监控传统主机（虚拟机或物理机）不同。
 
 **标签与 label 变得至关重要**
-当容器及其编排完全交给 Kubernetes 管理之后，label 就成了我们与 Pod、容器交互的唯一方式。正因如此，label 对监控来说极其关键：所有指标和事件都会按基础设施各层的 [label](/docs/concepts/overview/working-with-objects/labels/) 被切片、被切分。用一套有逻辑、易理解的 schema 来定义 label 是必须的，这样你的指标才能尽可能有用。
+当容器及其编排完全交给 Kubernetes 管理之后，label 就成了我们与 Pod、容器交互的唯一方式。正因如此，label 对监控来说极其关键：所有指标和事件都会按基础设施各层的 [label](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) 被切片、被切分。用一套有逻辑、易理解的 schema 来定义 label 是必须的，这样你的指标才能尽可能有用。
 
 **需要监控的组件变多了**
 
@@ -43,14 +43,14 @@ Kubernetes 通过引入 [pod](/docs/concepts/workloads/pods/pod/) 和 [service](
 
 下图是这四层的包裹关系，以及每层各自能回答的问题：
 
-{{< figure src="/images/posts/kubernetes/156-kubernetes-monitoring-guide/01-four-layers.svg" caption="Kubernetes 监控的四个对象层：自上而下是「跑在」的包裹关系——应用跑在容器里，容器被调度到节点上，节点由 Kubernetes 控制面管理；排障时自下而上逐层排除。" >}}
+![Kubernetes 监控的四个对象层：自上而下是「跑在」的包裹关系——应用跑在容器里，容器被调度到节点上，节点由 Kubernetes 控制面管理；排障时自下而上逐层排除。](/images/posts/kubernetes/156-kubernetes-monitoring-guide/01-four-layers.svg)
 
 **应用一直在移动**
 Kubernetes 依据调度策略动态调度应用，所以你不会总知道应用跑在哪。但它们依然需要被监控。这就是为什么必须选用带服务发现能力的监控系统或工具：它会自动跟随移动的容器调整指标采集，让应用在不停机的情况下被持续监控。
 
 **为分布式集群做好准备**
 
-Kubernetes 具备[这种能力](/docs/tasks/federation/federation-service-discovery/#hybrid-cloud-capabilities)：把容器化应用分布到多个数据中心，甚至可能分布到不同的云厂商。这意味着指标必须在这些不同来源之间被采集并聚合。
+Kubernetes 具备[这种能力](https://kubernetes.io/docs/tasks/federation/federation-service-discovery/#hybrid-cloud-capabilities)：把容器化应用分布到多个数据中心，甚至可能分布到不同的云厂商。这意味着指标必须在这些不同来源之间被采集并聚合。
 
 关于 Kubernetes 固有的这些新监控挑战，以及如何应对它们，我们最近发布了一份[深入的 Kubernetes 监控指南](https://www.datadoghq.com/blog/monitoring-kubernetes-era/)。该系列的第一部分讲如何把监控策略调整到 Kubernetes 时代。
 

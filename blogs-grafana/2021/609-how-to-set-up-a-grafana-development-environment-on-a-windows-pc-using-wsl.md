@@ -75,7 +75,7 @@ macOS 本身就开箱支持 Linux，因此在 Mac 上启动开发环境很直接
 
 Grafana 由两大部分组成：前端和后端。要在你的机器上完整运行 Grafana 应用，必须同时启动前端和后端。
 
-{{< figure src="/images/posts/grafana/609-how-to-set-up-a-grafana-development-environment-on-a-windows-pc-using-wsl/01-dev-stack-layers.svg" caption="开发栈的分层：Windows 提供虚拟化与 Docker，WSL2 提供 Linux 运行时和整条工具链，Grafana 自身则是 backend 与 frontend 两个独立进程，测试数据源再由 devenv 的 Docker Compose 拉起。" >}}
+![开发栈的分层：Windows 提供虚拟化与 Docker，WSL2 提供 Linux 运行时和整条工具链，Grafana 自身则是 backend 与 frontend 两个独立进程，测试数据源再由 devenv 的 Docker Compose 拉起。](/images/posts/grafana/609-how-to-set-up-a-grafana-development-environment-on-a-windows-pc-using-wsl/01-dev-stack-layers.svg)
 
 ### 后端
 
@@ -128,7 +128,7 @@ password: admin
 
 你也可以在 **grafana/devenv/docker/blocks** 里找到所有可用数据库的列表。
 
-现在你已经搭好了环境，可以开始探索或为 Grafana 做贡献了！想了解更多[开始为 Grafana 项目做贡献](/blog/2020/11/24/how-i-started-contributing-to-the-grafana-open-source-project/)的体验，以及 [Grafana 7.4](/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/)引入的所有最新特性。
+现在你已经搭好了环境，可以开始探索或为 Grafana 做贡献了！想了解更多[开始为 Grafana 项目做贡献](https://grafana.com/blog/2020/11/24/how-i-started-contributing-to-the-grafana-open-source-project/)的体验，以及 [Grafana 7.4](https://grafana.com/blog/2021/02/04/grafana-7.4-released-next-generation-graph-panel-with-30-fps-live-streaming-prometheus-exemplar-support-trace-to-logs-and-more/)引入的所有最新特性。
 
 ---
 

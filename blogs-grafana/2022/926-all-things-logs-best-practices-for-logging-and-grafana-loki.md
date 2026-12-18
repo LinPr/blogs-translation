@@ -23,11 +23,11 @@
 
 宇宙里最悲伤的日志行是什么？是一条没有上下文的日志行。
 
-这是 Grafana Labs 软件工程师、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 技术负责人 Ed Welch 说的。他做客最新一期「[Grafana's Big Tent](https://bigtent.fm/)」——我们那档[新播客](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)，聊可观测性周边的人、社区、技术与工具——与 Grafana Labs 文化副总裁 Matt Toback、工程总监 Mat Ryer 一起对谈。
+这是 Grafana Labs 软件工程师、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 技术负责人 Ed Welch 说的。他做客最新一期「[Grafana's Big Tent](https://bigtent.fm/)」——我们那档[新播客](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)，聊可观测性周边的人、社区、技术与工具——与 Grafana Labs 文化副总裁 Matt Toback、工程总监 Mat Ryer 一起对谈。
 
 去听最新一期「[All things logs](https://bigtent.fm/5)」，了解如何以终为始地设计日志策略、为什么结构化日志会提升你的生活质量，以及你大概不知道 Go 社区里存在的 logfmt 吟唱。
 
-另外，想了解更多日志与 Grafana Loki 的内容，欢迎参加我们 5 月 19 日的免费网络研讨会「[Scaling and securing your logs with Grafana Loki](/go/webinar/scaling-logs-with-grafana-loki/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)」。
+另外，想了解更多日志与 Grafana Loki 的内容，欢迎参加我们 5 月 19 日的免费网络研讨会「[Scaling and securing your logs with Grafana Loki](https://grafana.com/go/webinar/scaling-logs-with-grafana-loki/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)」。
 
 *注：本文字稿为篇幅与清晰度做过编辑。*
 
@@ -91,7 +91,7 @@
 
 **Mat：** 当你开始大规模运行系统时，这些日志突然就真的堆起来了。就像你之前说的，一条日志是有代价的，我以前真没这么想过。那么说到存储日志，我们该怎么做？思路是什么？
 
-**Ed：** 日志确实会带来规模问题。显然我有点偏见，但我认为 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 是解决这个问题的好办法。在 Loki 里，我们先把它当成规模问题，其次才是搜索问题。这正是日志索引变得重要的地方。如果你建了一个巨大的索引，你就得存储它、加载它。而当规模到某个程度，这个索引本身又成了新的规模问题：你手上有一个能搜得极快的玩意儿，前提是你给它足够的内存和资源。
+**Ed：** 日志确实会带来规模问题。显然我有点偏见，但我认为 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 是解决这个问题的好办法。在 Loki 里，我们先把它当成规模问题，其次才是搜索问题。这正是日志索引变得重要的地方。如果你建了一个巨大的索引，你就得存储它、加载它。而当规模到某个程度，这个索引本身又成了新的规模问题：你手上有一个能搜得极快的玩意儿，前提是你给它足够的内存和资源。
 
 在 Loki 里，索引是被刻意做小的，它只是一些关于「你的日志来自哪里」的元数据，用来方便找到它们。我们不是像书末索引那样精确告诉你「这个词在第 23 页」，而是有一张目录，告诉我们「这个词在 100–300 页之间」；然后我们让 100 台计算机同时去读这些页。这有资源成本，但成本是瞬时的、可控的——你可以设定同时读多少并行度，同时只保存一个很小的索引。
 
@@ -99,11 +99,11 @@
 
 **Ed：** 很大程度上因为它只是一些键值对。键值对标识一个日志流（log stream），那才是我们存储的唯一实体。日志以流的形式进来，我们把这些流打包成一定大小的块（block），然后刷盘、存进对象存储。那个键值对就是找到你日志的方式。
 
-[Loki 里的标签](/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)大概是最重要、也最需要做对的事情之一，因为如果你选了基数极高的标签，最后等于自己建了一个反向索引。你会得到一个能精确告诉你日志行在哪儿的标签，但索引变得巨大，反而彻底违背了初衷。
+[Loki 里的标签](https://grafana.com/blog/2020/08/27/the-concise-guide-to-labels-in-loki/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text)大概是最重要、也最需要做对的事情之一，因为如果你选了基数极高的标签，最后等于自己建了一个反向索引。你会得到一个能精确告诉你日志行在哪儿的标签，但索引变得巨大，反而彻底违背了初衷。
 
 **Mat：** 那你在 Loki 里见过的好标签有哪些例子？
 
-**Ed：** environment、cluster、application。在 [Kubernetes](/solutions/kubernetes/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text) 世界里，我们会用 `pod` 作为标签。理想情况下，你一天内搅动的 stream 不要超过 300,000 个。目标始终应该是：把标签当成一种直观找到日志的方式。我设计标签的方式，是想一想「我会怎么去找我要找的东西」，这通常能很好地映射到一套合适的标签集。
+**Ed：** environment、cluster、application。在 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=all-things-logs-best-practices-for-logging-and-grafana-loki&plcmt=in-text) 世界里，我们会用 `pod` 作为标签。理想情况下，你一天内搅动的 stream 不要超过 300,000 个。目标始终应该是：把标签当成一种直观找到日志的方式。我设计标签的方式，是想一想「我会怎么去找我要找的东西」，这通常能很好地映射到一套合适的标签集。
 
 > 💡 **译注**：所谓「反向索引」的陷阱，本质是把本该放在查询期的开销挪到了写入期。用 `userId` 当标签，等于为每个用户维护一个 stream，写入时索引要为每个新 stream 记一笔，随时间只增不减；而 Loki 的整个成本模型建立在「索引小、查询贵一点但可并行」之上。所以标签的判断标准始终是「找日志时会不会用它作为入口」，而不是「这个字段唯不唯一」——唯一性恰恰是高基数的来源。
 

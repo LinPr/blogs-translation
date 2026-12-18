@@ -72,7 +72,7 @@ Fetch 评估过的其他实时分析方案在这些方面都不够。「其他�
 
 *FAST 的夜间管道：从 Snowflake 经 S3 进入版本化的 ClickHouse 表。*
 
-{{< figure src="/images/posts/clickhouse/blog-0479-fetch-agentic-analytics/01-flow.svg" caption="FAST 的夜间管道：Snowflake 全量导出到 S3，ClickPipes 装入一个新的版本化表，随后把视图重指向该表——LLM 永远只查这一个视图，版本切换与回滚都发生在视图这一层。" >}}
+![FAST 的夜间管道：Snowflake 全量导出到 S3，ClickPipes 装入一个新的版本化表，随后把视图重指向该表——LLM 永远只查这一个视图，版本切换与回滚都发生在视图这一层。](/images/posts/clickhouse/blog-0479-fetch-agentic-analytics/01-flow.svg)
 
 Brendan 承认这不是教科书式的做法。「理想世界里我们会做增量加载，但为了尽量减少 join、榨出尽可能多的性能，我们用了非常宽的表结构，所有维度数据都在每一行里。」由于这种结构不适合轻量更新，夜间全量刷新在简单性上胜出。
 

@@ -17,11 +17,11 @@
 
 ## 导读
 
-Canvas panel 将在 Grafana 10 中正式可用（Generally Available），它把 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 的能力与自定义元素的灵活性结合在一起。[Canvas 可视化](/docs/grafana/latest/panels-visualizations/visualizations/canvas/?pg=blog&plcmt=body-txt)是可扩展的、由表单构建的面板，你可以用它把元素精确放置在静态与动态布局中。这让你能够以标准 Grafana 面板无法做到的方式设计自定义可视化并叠加数据，而且全部都在 Grafana 的 UI 中完成。（全文分 4 个小节展开。）
+Canvas panel 将在 Grafana 10 中正式可用（Generally Available），它把 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 的能力与自定义元素的灵活性结合在一起。[Canvas 可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/canvas/?pg=blog&plcmt=body-txt)是可扩展的、由表单构建的面板，你可以用它把元素精确放置在静态与动态布局中。这让你能够以标准 Grafana 面板无法做到的方式设计自定义可视化并叠加数据，而且全部都在 Grafana 的 UI 中完成。（全文分 4 个小节展开。）
 
 ---
 
-如果你用过流行的 UI 与网页设计工具，那么设计 Canvas panel 会让你觉得非常熟悉。下面我们来看看这个特性是如何开发出来的，也会讨论用户如何从 Canvas panel 中获益，并回顾我们在 [Grafana 9.5](/blog/2023/04/26/grafana-9.5-release/?pg=use-canvas-panels-to-customize-visualizations-in-grafana&plcmt=in-text) 所包含的 beta 版本中做出的几项升级。
+如果你用过流行的 UI 与网页设计工具，那么设计 Canvas panel 会让你觉得非常熟悉。下面我们来看看这个特性是如何开发出来的，也会讨论用户如何从 Canvas panel 中获益，并回顾我们在 [Grafana 9.5](https://grafana.com/blog/2023/04/26/grafana-9.5-release/?pg=use-canvas-panels-to-customize-visualizations-in-grafana&plcmt=in-text) 所包含的 beta 版本中做出的几项升级。
 
 ## Grafana Canvas panel 的由来
 
@@ -51,7 +51,7 @@ Canvas panel 并不只适用于经典的合成监控（synthetic monitoring）�
 
 ## 近期开发进展
 
-在今年早些时候的 [Grafana 9.4 发布](/blog/2023/02/28/grafana-9.4-release/?pg=use-canvas-panels-to-customize-visualizations-in-grafana&plcmt=in-text)中，我们对 Canvas 做了一批重大增强，包括在元素之间绘制连接线、添加 data link，甚至新增了 server 元素。
+在今年早些时候的 [Grafana 9.4 发布](https://grafana.com/blog/2023/02/28/grafana-9.4-release/?pg=use-canvas-panels-to-customize-visualizations-in-grafana&plcmt=in-text)中，我们对 Canvas 做了一批重大增强，包括在元素之间绘制连接线、添加 data link，甚至新增了 server 元素。
 
 内容很多，我们逐一来看看！首先，建议你看一下下面这个 Grafana 9.4 视频，它概述了元素间连接、server 元素类型集成等额外能力。
 
@@ -95,7 +95,7 @@ Grafana 中的 Canvas panel 自诞生以来已经走了很远，如今是创建�
 
 我们迫不及待想看用户用这些新工具创造出什么，以及他们会如何继续拓展 Grafana 的可能性边界。与此同时，我们非常希望听到你对 Canvas 的反馈。请看[这个 Github 讨论](https://github.com/grafana/grafana/discussions/56835)并加入对话！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

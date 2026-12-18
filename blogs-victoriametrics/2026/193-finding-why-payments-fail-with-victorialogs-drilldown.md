@@ -166,11 +166,11 @@ Payment 版本 2.0.3 会以「Invalid token」拒绝 gold 等级客户的扣款�
 
 Drilldown 也在 [VictoriaMetrics Grafana playground](https://play-grafana.victoriametrics.com/explore?schemaVersion=1&panes=%7B%226hn%22%3A%7B%22datasource%22%3A%22PD775F2863313E6C7%22%2C%22queries%22%3A%5B%7B%22refId%22%3A%22A%22%2C%22datasource%22%3A%7B%22type%22%3A%22victoriametrics-logs-datasource%22%2C%22uid%22%3A%22PD775F2863313E6C7%22%7D%2C%22expr%22%3A%22*%22%2C%22editorMode%22%3A%22code%22%2C%22queryType%22%3A%22instant%22%7D%5D%2C%22range%22%3A%7B%22from%22%3A%22now-1h%22%2C%22to%22%3A%22now%22%7D%2C%22panelsState%22%3A%7B%22logs%22%3A%7B%22sortOrder%22%3A%22Descending%22%2C%22columns%22%3A%5B%22Time%22%2C%22Line%22%5D%2C%22visualisationType%22%3A%22logs%22%2C%22labelFieldName%22%3A%22labels%22%7D%7D%2C%22compact%22%3Afalse%7D%7D&orgId=1) 上启用了：打开 Explore，切到 Code 模式，点击 **Drilldown**，就能在实时数据上试用，不用安装任何东西。如果遇到什么问题，请到[数据源仓库](https://github.com/VictoriaMetrics/victorialogs-datasource) 开 issue。
 
-- [VictoriaLogs](/blog/tags/victorialogs/)
-- [Grafana](/blog/tags/grafana/)
-- [Drilldown](/blog/tags/drilldown/)
-- [OpenTelemetry](/blog/tags/opentelemetry/)
-- [Logs](/blog/tags/logs/)
+- [VictoriaLogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [Grafana](https://victoriametrics.com/blog/tags/grafana/)
+- [Drilldown](https://victoriametrics.com/blog/tags/drilldown/)
+- [OpenTelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [Logs](https://victoriametrics.com/blog/tags/logs/)
 
 ---
 

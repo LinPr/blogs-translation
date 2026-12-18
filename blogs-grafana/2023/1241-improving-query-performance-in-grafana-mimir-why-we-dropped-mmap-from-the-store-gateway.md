@@ -17,7 +17,7 @@
 
 ## 导读
 
-近几个月来，我们一直在改进 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 的性能——那是用于长期存储指标的开源、水平可扩展、高可用的多租户 TSDB。在之前的一篇博客中，Mimir 工程师 Dimitar Dimitrov 与 Marco Pracucci 介绍了 [store-gateway](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)——Mimir 中一个专用服务，负责以优化的方式从对象存储取指标数据——他们详述了我们为把查询处理时的 OOM 错误降到最低所做的更新。（全文分 6 个小节展开。）
+近几个月来，我们一直在改进 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 的性能——那是用于长期存储指标的开源、水平可扩展、高可用的多租户 TSDB。在之前的一篇博客中，Mimir 工程师 Dimitar Dimitrov 与 Marco Pracucci 介绍了 [store-gateway](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)——Mimir 中一个专用服务，负责以优化的方式从对象存储取指标数据——他们详述了我们为把查询处理时的 OOM 错误降到最低所做的更新。（全文分 6 个小节展开。）
 
 ---
 
@@ -29,7 +29,7 @@ index-header 是 Prometheus TSDB block 索引的一个子集，Mimir 用它来�
 
 Mimir 基于 [Prometheus](https://prometheus.io/)，因此沿用 Prometheus TSDB 格式来存储摄入的时间序列。Prometheus 被设计为在单节点、本地挂盘的环境下运行，而 Mimir 则利用 Amazon S3 或 Google Cloud Storage（GCS）这类对象存储，以远超单机所能承载的规模提供高性能。
 
-考虑到对象存储在性能与成本上的不同特性，Mimir 在 Prometheus 存储格式的基础上做了增强，以在不把账单撑爆的前提下提供高性能。Mimir 与 Prometheus 不同的一个典型例子，就是为每个 block 使用 [index-header](/docs/mimir/latest/references/architecture/binary-index-header/?pg=blog&plcmt=body-txt)。（block 是时间序列的存储单元；2 小时、6 小时或 24 小时窗口内的大量时间序列会被压缩在一起，存放在单个 block 中。）
+考虑到对象存储在性能与成本上的不同特性，Mimir 在 Prometheus 存储格式的基础上做了增强，以在不把账单撑爆的前提下提供高性能。Mimir 与 Prometheus 不同的一个典型例子，就是为每个 block 使用 [index-header](https://grafana.com/docs/mimir/latest/references/architecture/binary-index-header/?pg=blog&plcmt=body-txt)。（block 是时间序列的存储单元；2 小时、6 小时或 24 小时窗口内的大量时间序列会被压缩在一起，存放在单个 block 中。）
 
 index-header 只包含每个 TSDB block 索引的一部分——信息刚好够 store-gateway 判断某个 block 是否含有匹配查询的时间序列，以及如果含有，需要加载该 block 的哪些部分才能取到相关数据。这让 store-gateway 在响应查询时只需检索 block 的一个子集。block 可能有好几 GB 大，但大多数查询只需要 block 里几 KB 的数据。
 
@@ -57,7 +57,7 @@ index-header 只包含每个 TSDB block 索引的一部分——信息刚好够 
 
 ## 油水不相溶：为什么 mmap 和 Go 走不到一起
 
-作为 [Grafana Cloud Metrics](/products/cloud/metrics/?pg=blog&plcmt=body-txt) 的一部分，我们运行着几十个 Mimir 集群。在这些集群中，我们看到有些实例上的 store-gateway 变慢、或对查询请求失去响应。这意味着我们的客户有时会遇到更慢的查询与错误——当他们依赖我们的技术栈去监控自己那些关键业务系统时，这可不是我们想要的。
+作为 [Grafana Cloud Metrics](https://grafana.com/products/cloud/metrics/?pg=blog&plcmt=body-txt) 的一部分，我们运行着几十个 Mimir 集群。在这些集群中，我们看到有些实例上的 store-gateway 变慢、或对查询请求失去响应。这意味着我们的客户有时会遇到更慢的查询与错误——当他们依赖我们的技术栈去监控自己那些关键业务系统时，这可不是我们想要的。
 
 还有几个其他症状似乎与这种延迟和错误率相对应。特别是，在这些问题出现前后，我们还看到 index-header 加载活动增加，以及实例健康检查超时。这些健康检查非常简单：Kubernetes 对 store-gateway 实例的 `/ready` 发起一个 HTTP GET 请求，store-gateway 返回 HTTP 200。store-gateway 一旦启动完成，响应应该是近乎瞬时的，然而它们却要花超过一秒。
 
@@ -114,7 +114,7 @@ mmap：阻塞点对调度器不可见，线程被悄悄占死
 
 ## 影响：健康检查不再超时
 
-我们已经在不使用 mmap 的情况下运行 store-gateway 将近六个月，配合[我们近期做的其他改进](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，它们的观感性能与稳定性都有了显著提升。
+我们已经在不使用 mmap 的情况下运行 store-gateway 将近六个月，配合[我们近期做的其他改进](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，它们的观感性能与稳定性都有了显著提升。
 
 我前面提到我们看到的健康检查超时数量相当可观。部署这个改动之后，我们看到健康检查超时基本消失了。例如，我们为每个 Grafana Cloud Metrics 集群运行三个可用区的 store-gateway，下面这张图展示了某个集群在禁用 mmap 之前与之后，各个可用区的健康检查超时速率：
 
@@ -139,13 +139,13 @@ mmap：阻塞点对调度器不可见，线程被悄悄占死
 
 ## Grafana Mimir 的下一步
 
-除了从 store-gateway 中移除 mmap 之外，我们还[优化了 store-gateway](/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，通过从对象存储渐进读取数据、并经由流式传输更高效地发给 querier，消除了 OOM 错误。
+除了从 store-gateway 中移除 mmap 之外，我们还[优化了 store-gateway](https://grafana.com/blog/2023/07/06/breaking-the-memory-barrier-how-grafana-mimirs-store-gateway-overcame-out-of-memory-errors/?pg=blog&plcmt=body-txt)，通过从对象存储渐进读取数据、并经由流式传输更高效地发给 querier，消除了 OOM 错误。
 
 在未来的文章中，我们会覆盖 Mimir 的其他改进，包括 querier 如何利用流式传输，以及 store-gateway 中引入的一项优化——以更低的 CPU 与内存占用找出匹配标签匹配器的序列。
 
-想了解更多 Grafana Mimir，请查看我们的免费网络研讨会「[Grafana Mimir 入门：可扩展到 10 亿指标及以上的开源时序数据库](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」以及 [Grafana Mimir 文档](/docs/mimir/latest/?pg=blog&plcmt=body-txt)。
+想了解更多 Grafana Mimir，请查看我们的免费网络研讨会「[Grafana Mimir 入门：可扩展到 10 亿指标及以上的开源时序数据库](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)」以及 [Grafana Mimir 文档](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

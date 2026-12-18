@@ -37,8 +37,7 @@ KitOps 的一个常见用例，是从 Hugging Face 这类第三方来源，为�
 
 下图示意 ModelKit 从声明到分发的完整链路：
 
-{{< figure src="/images/posts/cncf/1110-kitops-1-0-release-proven-in-production-and-looking-to-cncf/01-modelkit-flow.svg"
-    caption="ModelKit 打包与分发链路：Kitfile 声明内容，kit pack 生成 OCI artifact 推入企业 registry，运行侧 kit unpack 还原，全程复用仓库鉴权与审计。" >}}
+![ModelKit 打包与分发链路：Kitfile 声明内容，kit pack 生成 OCI artifact 推入企业 registry，运行侧 kit unpack 还原，全程复用仓库鉴权与审计。](/images/posts/cncf/1110-kitops-1-0-release-proven-in-production-and-looking-to-cncf/01-modelkit-flow.svg)
 
 这次 1.0 发布不只是功能与版本号的变动，它是一种表态。KitOps 承诺交付的核心功能已经完成，并经过生产验证。社区反复打磨这些接口，直到它们足以承载重型生产使用。
 

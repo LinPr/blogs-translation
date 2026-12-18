@@ -23,7 +23,7 @@
 
 对工程团队来说，这类灾难有很多形态。比如，你可能用了没有 `WHERE` 子句的 `DELETE` 语句去删数据库里的一行，结果把全部行都删了。
 
-为了保护你免于在 Grafana Cloud 中误删关键资源，我们引入了一个叫做**[删除保护（deletion protection）](/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt/#update-stack)**的特性。本文中我们会更仔细地看看删除保护是什么、如何启用、以及如何把它整合进你的基础设施即代码（infrastructure as code）工作流。
+为了保护你免于在 Grafana Cloud 中误删关键资源，我们引入了一个叫做**[删除保护（deletion protection）](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt/#update-stack)**的特性。本文中我们会更仔细地看看删除保护是什么、如何启用、以及如何把它整合进你的基础设施即代码（infrastructure as code）工作流。
 
 ## Grafana Cloud 中的删除保护是什么？
 
@@ -31,7 +31,7 @@
 
 一旦启用，它就会在多个渠道上阻止删除尝试，包括：
 
-- [Grafana Cloud UI（通过 grafana.com）](/auth/sign-in?pg=deletion-protection-in-grafana-cloud-a-simple-way-to-safeguard-your-observability-stack&plcmt=in-text)
+- [Grafana Cloud UI（通过 grafana.com）](https://grafana.com/auth/sign-in?pg=deletion-protection-in-grafana-cloud-a-simple-way-to-safeguard-your-observability-stack&plcmt=in-text)
 - [Grafana Terraform provider](https://github.com/grafana/terraform-provider-grafana)
 - [Grafana Crossplane provider](https://github.com/grafana/crossplane-provider-grafana)
 - [Grafana Ansible collection](https://github.com/grafana/grafana-ansible-collection)
@@ -40,21 +40,21 @@
 
 ## 如何启用删除保护
 
-从上个月开始，所有新创建的 Grafana Cloud stack 在通过 [grafana.com](/?pg=blog&plcmt=body-txt)、以及受支持版本的 Terraform、Crossplane 与 Ansible 创建时，都会**默认启用**删除保护。
+从上个月开始，所有新创建的 Grafana Cloud stack 在通过 [grafana.com](https://grafana.com/?pg=blog&plcmt=body-txt)、以及受支持版本的 Terraform、Crossplane 与 Ansible 创建时，都会**默认启用**删除保护。
 
 这意味着你必须显式禁用这层保护，之后 stack 才能被删除。
 
 要手动开关删除保护，你有几种方式：
 
 - **使用 Grafana Cloud UI**：进入你的 stack 设置，勾选删除保护复选框以启用。取消勾选以禁用。
-- **使用 Grafana Cloud API**：用 [Cloud API](/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt/#update-stack) 发一个 `GET` 请求，并更新 `deleteProtection` 属性的值。值为 `true` 启用该特性，为 `false` 则禁用。
+- **使用 Grafana Cloud API**：用 [Cloud API](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=blog&plcmt=body-txt/#update-stack) 发一个 `GET` 请求，并更新 `deleteProtection` 属性的值。值为 `true` 启用该特性，为 `false` 则禁用。
 - **使用下面描述的某一种基础设施即代码方式**。
 
 ## 删除保护：基础设施即代码支持
 
 在 Grafana Labs，我们相信自动化对于可观测性工作流获得健壮、可预测、可靠的结果是必不可少的。Grafana Cloud 通过提供若干工具与集成来支持基础设施即代码，让你能用代码以声明式方式管理与供给 Grafana 资源。
 
-删除保护在我们的基础设施即代码集成中得到完整支持：[Terraform](/docs/grafana-cloud/developer-resources/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt)、[Crossplane](/docs/grafana-cloud/developer-resources/infrastructure-as-code/?pg=blog&plcmt=body-txt/#grafana-crossplane-provider) 与 [Ansible](/docs/grafana-cloud/developer-resources/infrastructure-as-code/?pg=blog&plcmt=body-txt/#grafana-ansible-collection)。
+删除保护在我们的基础设施即代码集成中得到完整支持：[Terraform](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/terraform/?pg=blog&plcmt=body-txt)、[Crossplane](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/?pg=blog&plcmt=body-txt/#grafana-crossplane-provider) 与 [Ansible](https://grafana.com/docs/grafana-cloud/developer-resources/infrastructure-as-code/?pg=blog&plcmt=body-txt/#grafana-ansible-collection)。
 
 ### Terraform 支持
 
@@ -123,9 +123,9 @@ spec:
 
 我们希望 Grafana Cloud 的这个新能力让你能更灵活、更安全地管理资源。
 
-想了解更多，请查看我们的[技术文档](/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=deletion-protection-in-grafana-cloud-a-simple-way-to-safeguard-your-observability-stack&plcmt=in-text#delete-stack)。
+想了解更多，请查看我们的[技术文档](https://grafana.com/docs/grafana-cloud/developer-resources/api-reference/cloud-api/?pg=deletion-protection-in-grafana-cloud-a-simple-way-to-safeguard-your-observability-stack&plcmt=in-text#delete-stack)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

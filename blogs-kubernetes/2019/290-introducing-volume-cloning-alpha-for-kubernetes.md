@@ -28,8 +28,7 @@ Kubernetes v1.15 引入了 volume cloning 的 alpha 支持。该特性允许你�
 
 许多存储系统都提供创建卷「克隆」的能力。克隆是已有卷的副本，它在系统上是一个独立的唯一卷，但源卷上的数据被复制到了目标（克隆）。克隆与快照相似，都是卷在某个时间点的副本，但克隆不是从卷创建一个新的快照对象，而是创建一个新的独立卷——有时这被理解为「预先填充新建的卷」。
 
-{{< figure src="/images/posts/kubernetes/290-introducing-volume-cloning-alpha-for-kubernetes/01-clone-flow.svg"
-    caption="克隆的调用链：用户在 PVC 的 dataSource 中引用同 namespace 的源 PVC，kube-apiserver 触发供应，由实现了 CLONE_VOLUME 的 CSI driver 把源卷数据复制进新卷。" >}}
+![克隆的调用链：用户在 PVC 的 dataSource 中引用同 namespace 的源 PVC，kube-apiserver 触发供应，由实现了 CLONE_VOLUME 的 CSI driver 把源卷数据复制进新卷。](/images/posts/kubernetes/290-introducing-volume-cloning-alpha-for-kubernetes/01-clone-flow.svg)
 
 ## 为什么要给 Kubernetes 加上克隆
 

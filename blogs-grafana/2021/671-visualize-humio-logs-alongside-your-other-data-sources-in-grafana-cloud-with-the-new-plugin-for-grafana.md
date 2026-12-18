@@ -20,13 +20,13 @@
 
 ---
 
-能纵览全局、并在彼此割裂的数据之间即时切换，是 [Grafana Cloud](/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text) 提供的核心价值之一。我们这个可组合的可观测性平台把 Prometheus 和 Graphite 的指标、Loki 的日志、Tempo 的链路与 Grafana 集成在一起——同时也允许你并行地从任意其他数据源接入数据。
+能纵览全局、并在彼此割裂的数据之间即时切换，是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text) 提供的核心价值之一。我们这个可组合的可观测性平台把 Prometheus 和 Graphite 的指标、Loki 的日志、Tempo 的链路与 Grafana 集成在一起——同时也允许你并行地从任意其他数据源接入数据。
 
 有了全新的 [Humio](https://www.humio.com/) Grafana 数据源插件，你可以把 Humio 的日志数据加进这份清单。Humio 的日志管理平台是专门为让 DevOps、ITOps 和安全团队能够实时聚合、搜索、告警和可视化大规模分布式数据而构建的。与 Grafana 的集成让 Humio 用户能轻松地用 Humio 数据（以及其他任意数量的数据源）创建 Grafana dashboard，跨部门共享，从而快速解决问题。
 
 ## 开始使用 Grafana Cloud
 
-Grafana Cloud 是开始观测指标、日志、链路和 dashboard 最简单的方式。当你[注册一个 Grafana Cloud 账号](/auth/sign-up/create-user?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，以下这些永久免费：
+Grafana Cloud 是开始观测指标、日志、链路和 dashboard 最简单的方式。当你[注册一个 Grafana Cloud 账号](https://grafana.com/auth/sign-up/create-user?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，以下这些永久免费：
 
 - 10,000 条 Prometheus 或 Graphite 指标序列
 - 50GB 日志
@@ -35,25 +35,25 @@ Grafana Cloud 是开始观测指标、日志、链路和 dashboard 最简单的�
 - 合成监控（Synthetic monitoring）
 - 最多 3 名团队成员的使用权限
 
-账号自带 [Grafana Cloud Pro](/products/cloud/pricing/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text) 的 14 天免费试用，其中包含更高的存储上限，以及一系列以团队协作为核心的高级功能，例如更长的数据保留期、高级认证、报表和用量洞察。14 天结束后，你可以决定是否付费继续使用升级后的 Pro 方案，或者自动转为免费方案。
+账号自带 [Grafana Cloud Pro](https://grafana.com/products/cloud/pricing/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text) 的 14 天免费试用，其中包含更高的存储上限，以及一系列以团队协作为核心的高级功能，例如更长的数据保留期、高级认证、报表和用量洞察。14 天结束后，你可以决定是否付费继续使用升级后的 Pro 方案，或者自动转为免费方案。
 
 要注册 Grafana Cloud 账号：
 
-1. 打开 [https://grafana.com/products/cloud/](/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)
+1. 打开 [https://grafana.com/products/cloud/](https://grafana.com/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)
 2. 点击横幅上的 Start for free。
-3. 按提示完成账号设置，并进入 [Cloud Portal](/docs/grafana-cloud/cloud-portal/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
+3. 按提示完成账号设置，并进入 [Cloud Portal](https://grafana.com/docs/grafana-cloud/cloud-portal/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
 
 ## 安装 Humio 插件
 
-Grafana [插件库](/grafana/plugins?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)中有 40 多个数据源插件，覆盖众多流行的数据存储、云服务和应用程序，全部支持一键安装到 Grafana Cloud。
+Grafana [插件库](https://grafana.com/grafana/plugins?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)中有 40 多个数据源插件，覆盖众多流行的数据存储、云服务和应用程序，全部支持一键安装到 Grafana Cloud。
 
-1. 在浏览器中打开官方 [Grafana Plugins 页面](/plugins?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，找到 [Humio 插件](/grafana/plugins/humio-datasource/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
+1. 在浏览器中打开官方 [Grafana Plugins 页面](https://grafana.com/plugins?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，找到 [Humio 插件](https://grafana.com/grafana/plugins/humio-datasource/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
 2. 点击该插件，然后点击 Installation 标签页。
 3. 在 Installation 标签页的 For 字段里，点击你要安装插件的那台 Grafana 实例的名字。
 
 Grafana Cloud 会自动处理插件安装。
 
-你可以在文档中了解更多[Grafana Cloud 入门](/docs/grafana-cloud/getting-started/gs-visualize/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)的信息。
+你可以在文档中了解更多[Grafana Cloud 入门](https://grafana.com/docs/grafana-cloud/getting-started/gs-visualize/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)的信息。
 
 ## Humio + Grafana
 
@@ -61,7 +61,7 @@ Humio 自有一套可定制的 dashboard，而 Grafana 提供的是跨整个组�
 
 装好 Humio 插件之后，你可以用所有支持的 panel 类型创建任意 Grafana dashboard，并使用 Humio 查询语言的全部能力从 Humio 取回结果，在 Grafana 中呈现。这一切都可以在 Grafana 界面内完成。
 
-{{< figure src="/images/posts/grafana/671-visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana/01-humio-datasource-layers.svg" caption="插件并不搬运数据，只是把 Humio 加进 Grafana 的数据源列表：查询仍在 Humio 侧执行，Grafana 负责把结果与指标、链路放进同一组 panel。" >}}
+![插件并不搬运数据，只是把 Humio 加进 Grafana 的数据源列表：查询仍在 Humio 侧执行，Grafana 负责把结果与指标、链路放进同一组 panel。](/images/posts/grafana/671-visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana/01-humio-datasource-layers.svg)
 
 新插件还支持在编写 Humio 查询时使用变量，这使得你可以创建模板，在构建多个相似 dashboard panel 时省下时间。对 annotation 的支持则让 dashboard 能够以不熟悉数据格式的查看者也能轻松理解的方式，纳入对重要事件和数据的说明。
 
@@ -73,9 +73,9 @@ Schibsted 是挪威的一家媒体集团，其 DevOps 与安全团队用 Humio �
 
 ## 结语
 
-如果你已经在把 Grafana 作为所有业务 dashboard 的标准化工具，这个插件让你能把 Humio 无缝纳入可以在 Grafana 中可视化的工具与数据源集合。想了解更多关于 Humio Grafana 数据源插件的信息，请见[插件页面](/grafana/plugins/humio-datasource/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
+如果你已经在把 Grafana 作为所有业务 dashboard 的标准化工具，这个插件让你能把 Humio 无缝纳入可以在 Grafana 中可视化的工具与数据源集合。想了解更多关于 Humio Grafana 数据源插件的信息，请见[插件页面](https://grafana.com/grafana/plugins/humio-datasource/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
 
-如果你是 Grafana 新手，可以看看 [Grafana Cloud](/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)——我们面向指标、日志和链路的完全可组合的可观测性栈；以及为大型组织定制的自托管 [Grafana Enterprise Stack](/products/enterprise/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，在你的基础设施上提供可扩展且安全的指标、日志与 Grafana。[你可以从这里开始](/get/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
+如果你是 Grafana 新手，可以看看 [Grafana Cloud](https://grafana.com/products/cloud/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)——我们面向指标、日志和链路的完全可组合的可观测性栈；以及为大型组织定制的自托管 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)，在你的基础设施上提供可扩展且安全的指标、日志与 Grafana。[你可以从这里开始](https://grafana.com/get/?pg=visualize-humio-logs-alongside-your-other-data-sources-in-grafana-cloud-with-the-new-plugin-for-grafana&plcmt=in-text)。
 
 ---
 

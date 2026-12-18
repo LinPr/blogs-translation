@@ -53,8 +53,7 @@
 
 Flux 的 reconcile 是一条逐级传递的链，v0.40 改动的正是链条的起点：
 
-{{< figure src="/images/posts/cncf/327-flux-february-2023-update/01-reconcile-chain.svg"
-    caption="Flux 的 reconcile 链：GitRepository 决定拉哪一版内容，Kustomization 负责渲染与 apply，HelmRelease 负责 chart 的安装与升级，每一步都由独立 controller 反复收敛。" >}}
+![Flux 的 reconcile 链：GitRepository 决定拉哪一版内容，Kustomization 负责渲染与 apply，HelmRelease 负责 chart 的安装与升级，每一步都由独立 controller 反复收敛。](/images/posts/cncf/327-flux-february-2023-update/01-reconcile-chain.svg)
 
 > 💡 **译注**：`.spec.ref.name` 的意义不只是「能拉 PR 分支」。它让 PR 预览环境（preview environment）可以用纯 GitOps 的方式实现——CI 只需保证 PR 分支上有清单，Flux 就会把这个分支当作一个独立的 source reconcile 到一个隔离的 namespace 里，PR 关闭时删掉 `GitRepository` 即可回收。此前这类需求通常得在外围再写一套部署流水线，而两套路径的配置漂移正是 GitOps 想消除的东西。
 

@@ -75,15 +75,13 @@ AI Cloud 的工作方式如下：
 
 下图把上面这些能力串成一条生命周期链路：
 
-{{< figure src="/images/posts/cncf/1140-ai-cloud-what-why-and-how/02-ml-lifecycle.svg"
-    caption="AI/ML 生命周期在 AI Cloud 上的落点：摄取、预处理、分布式训练、部署、监控迭代，每一环都由托管服务承接，用户只需关心模型本身。" >}}
+![AI/ML 生命周期在 AI Cloud 上的落点：摄取、预处理、分布式训练、部署、监控迭代，每一环都由托管服务承接，用户只需关心模型本身。](/images/posts/cncf/1140-ai-cloud-what-why-and-how/02-ml-lifecycle.svg)
 
 ## AI Cloud 的核心组件
 
 下图自下而上给出这五层的堆叠关系：算力与网络是地基，数据是燃料，MLOps 是流水线，安全合规则横切所有层。
 
-{{< figure src="/images/posts/cncf/1140-ai-cloud-what-why-and-how/01-component-stack.svg"
-    caption="AI Cloud 的组件栈：上层服务的每一次能力承诺，最终都落在下层的算力、存储与网络配置上。" >}}
+![AI Cloud 的组件栈：上层服务的每一次能力承诺，最终都落在下层的算力、存储与网络配置上。](/images/posts/cncf/1140-ai-cloud-what-why-and-how/01-component-stack.svg)
 
 ### 计算资源
 

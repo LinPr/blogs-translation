@@ -72,7 +72,7 @@ CDN 可以缓存静态数据，但不能在边缘运行应用。从社交媒体�
 
 相比之下，hosted edge 环境可以在边缘运行应用，意味着终端用户发往中心化云机房的请求少得多，对于超出静态数据范围的用例有巨大的延迟优势。
 
-{{< figure src="/images/posts/cncf/170-hosted-edge-vs-cloud-the-battle-for-latency-and-security/01-cdn-vs-edge.svg" caption="CDN 与 Hosted Edge 的分界：前者只在边缘缓存静态内容、动态请求仍回源，后者能在边缘直接执行应用逻辑，并可同地部署 WAF 等安全能力。" >}}
+![CDN 与 Hosted Edge 的分界：前者只在边缘缓存静态内容、动态请求仍回源，后者能在边缘直接执行应用逻辑，并可同地部署 WAF 等安全能力。](/images/posts/cncf/170-hosted-edge-vs-cloud-the-battle-for-latency-and-security/01-cdn-vs-edge.svg)
 
 ## 用厂商中立网络与动态工作负载实现 Hosted Edge
 

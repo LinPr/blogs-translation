@@ -52,8 +52,7 @@ EU Data Act 促进互操作性、降低更换供应商的壁垒。AI Act 引入�
 
 下图是这四层的关系：
 
-{{< figure src="/images/posts/cncf/1526-how-data-sovereignty-is-changing-cloud-native-infrastructure-design/01-sovereign-stack.svg"
-    caption="主权平台的四层分工：Kubernetes 承担策略与准入控制，GitOps 把同一份期望状态分发到每个辖区集群，policy as code 在准入阶段强制辖区约束，OpenStack 提供可自持的算力、网络、存储与身份底座——每一层都留在运营方自己的司法辖区内。" >}}
+![主权平台的四层分工：Kubernetes 承担策略与准入控制，GitOps 把同一份期望状态分发到每个辖区集群，policy as code 在准入阶段强制辖区约束，OpenStack 提供可自持的算力、网络、存储与身份底座——每一层都留在运营方自己的司法辖区内。](/images/posts/cncf/1526-how-data-sovereignty-is-changing-cloud-native-infrastructure-design/01-sovereign-stack.svg)
 
 ### Kubernetes 作为主权的控制平面
 

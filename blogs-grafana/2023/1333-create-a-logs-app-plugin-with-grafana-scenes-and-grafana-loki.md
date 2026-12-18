@@ -17,11 +17,11 @@
 
 ## 导读
 
-Grafana 的插件工具帮助开发者扩展 Grafana 的核心功能，并以现代化的构建配置与零配置方式更快地创建插件。与此同时，Grafana Scenes 是一个新的前端库，[随 Grafana 10 引入](/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)，让开发者能在 Grafana 应用插件内直接构建类似 dashboard 的体验 —— 例如查询与转换、动态面板渲染、时间范围等。（全文分 5 个小节展开。）
+Grafana 的插件工具帮助开发者扩展 Grafana 的核心功能，并以现代化的构建配置与零配置方式更快地创建插件。与此同时，Grafana Scenes 是一个新的前端库，[随 Grafana 10 引入](https://grafana.com/about/events/grafanacon/2023/session/dynamic-dashboards-with-grafana-scenes/?pg=blog&plcmt=body-txt)，让开发者能在 Grafana 应用插件内直接构建类似 dashboard 的体验 —— 例如查询与转换、动态面板渲染、时间范围等。（全文分 5 个小节展开。）
 
 ---
 
-本文中，我们将探索如何结合 [Grafana 插件工具](/developers/plugin-tools/?pg=blog&plcmt=body-txt)、[Grafana Scenes](/developers/scenes/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) —— 我们这个可水平扩展、高可用、多租户的开源日志聚合系统 —— 来创建一个用于查询与可视化日志的日志应用插件。
+本文中，我们将探索如何结合 [Grafana 插件工具](https://grafana.com/developers/plugin-tools/?pg=blog&plcmt=body-txt)、[Grafana Scenes](https://grafana.com/developers/scenes/?pg=blog&plcmt=body-txt) 与 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) —— 我们这个可水平扩展、高可用、多租户的开源日志聚合系统 —— 来创建一个用于查询与可视化日志的日志应用插件。
 
 ## 工具与需求
 
@@ -45,7 +45,7 @@ Grafana 的插件工具帮助开发者扩展 Grafana 的核心功能，并以现
 
 ## 配置 Loki 数据源
 
-为简单起见，我们跳过搭建 Loki 实例与向它写入数据的过程，不过[我们的文档](/docs/loki/latest/setup/install/?pg=blog&plcmt=body-txt)可以帮你上手 Loki 与 Promtail。
+为简单起见，我们跳过搭建 Loki 实例与向它写入数据的过程，不过[我们的文档](https://grafana.com/docs/loki/latest/setup/install/?pg=blog&plcmt=body-txt)可以帮你上手 Loki 与 Promtail。
 
 或者，如果你更想得到一个能跑的应用插件、而不是真实数据，可以用 [Grafana 的 Docker 开发环境](https://github.com/grafana/grafana/tree/main/devenv)快速获得一个带示例数据的 Loki 实例。搭建过程可能简单到只需在控制台运行 `make devenv sources=loki`。
 
@@ -62,11 +62,11 @@ Grafana 的插件工具帮助开发者扩展 Grafana 的核心功能，并以现
 
 ## 在 Grafana Scenes 中组合一个 scene
 
-Grafana Scenes 中的 [scene](/developers/scenes/core-concepts/?pg=blog&plcmt=body-txt#scene) 是一组对象的集合（这些对象称为 scene object），分别代表数据、时间范围、变量、布局与可视化等不同组件。本节我们将逐步为 Loki 应用组合一个 scene。
+Grafana Scenes 中的 [scene](https://grafana.com/developers/scenes/core-concepts/?pg=blog&plcmt=body-txt#scene) 是一组对象的集合（这些对象称为 scene object），分别代表数据、时间范围、变量、布局与可视化等不同组件。本节我们将逐步为 Loki 应用组合一个 scene。
 
 ### scene 的首页
 
-要确认你的 Grafana 实例正在运行你的项目，在 <http://localhost:3100> 的实例中进入左侧菜单的 **Apps**。到那里你应该看到一个链接，名字就是创建空项目时你配置的名称。脚手架生成的 Scenes 应用自带三个路由：**Page with tabs**、**Page with drilldown** 与 **Hello world**，如下图所示。（如果还没做，现在正是熟悉 Scenes [目录结构](/developers/plugin-tools/get-started/folder-structure/?pg=blog&plcmt=body-txt)与随附示例代码的好时机。）
+要确认你的 Grafana 实例正在运行你的项目，在 <http://localhost:3100> 的实例中进入左侧菜单的 **Apps**。到那里你应该看到一个链接，名字就是创建空项目时你配置的名称。脚手架生成的 Scenes 应用自带三个路由：**Page with tabs**、**Page with drilldown** 与 **Hello world**，如下图所示。（如果还没做，现在正是熟悉 Scenes [目录结构](https://grafana.com/developers/plugin-tools/get-started/folder-structure/?pg=blog&plcmt=body-txt)与随附示例代码的好时机。）
 
 本示例中，我们聚焦位于 `src/pages/Home.tsx` 的 **Home** 路由 —— 也就是用户浏览应用插件默认页面时渲染的组件。
 
@@ -143,7 +143,7 @@ const timeRange = new SceneTimeRange({
 
 接下来我们需要用户输入。为此我们会用不同类型的控件来创建变量，每个变量都有一个名字与一个变量值。
 
-- `DataSourceVariable` 让用户从该 Grafana 实例已配置的数据源中选择一个。选中数据源后会创建一个变量。该变量有名字，并可在查询与其他组件中插值。你可以在我们的文档中了解更多关于 [Grafana 变量](/developers/scenes/variables/?pg=blog&plcmt=body-txt)的内容，包括如何[添加与管理它们](/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=blog&plcmt=body-txt)。
+- `DataSourceVariable` 让用户从该 Grafana 实例已配置的数据源中选择一个。选中数据源后会创建一个变量。该变量有名字，并可在查询与其他组件中插值。你可以在我们的文档中了解更多关于 [Grafana 变量](https://grafana.com/developers/scenes/variables/?pg=blog&plcmt=body-txt)的内容，包括如何[添加与管理它们](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=blog&plcmt=body-txt)。
 
 
 ```typescript
@@ -156,7 +156,7 @@ const dsHandler = new DataSourceVariable({
 });
 ```
 
-- `QueryVariable` 让你在下拉框中展示由查询生成的一组值，比如指标名或服务器名。本例中我们会让 Loki 返回 stream selector 的名称。你可以在我们的[变量](/developers/scenes/variables/?pg=blog&plcmt=body-txt)与 [Loki 文档](/docs/loki/latest/get-started/labels/?pg=blog&plcmt=body-txt)中读到更多。
+- `QueryVariable` 让你在下拉框中展示由查询生成的一组值，比如指标名或服务器名。本例中我们会让 Loki 返回 stream selector 的名称。你可以在我们的[变量](https://grafana.com/developers/scenes/variables/?pg=blog&plcmt=body-txt)与 [Loki 文档](https://grafana.com/docs/loki/latest/get-started/labels/?pg=blog&plcmt=body-txt)中读到更多。
 
 
 ```typescript
@@ -212,9 +212,9 @@ const queryRunner = new SceneQueryRunner({
 
 #### 1. Stat 面板
 
-我们要创建的第一个可视化是 [stat](/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)。Stat 展示一个醒目的大数值，可选配一条图形 sparkline。你可以用阈值或 override 控制背景色或数值颜色。为此，我们会组合一个 `QueryRunner` 与一个 `PanelBuilder`。
+我们要创建的第一个可视化是 [stat](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/stat/?pg=blog&plcmt=body-txt)。Stat 展示一个醒目的大数值，可选配一条图形 sparkline。你可以用阈值或 override 控制背景色或数值颜色。为此，我们会组合一个 `QueryRunner` 与一个 `PanelBuilder`。
 
-查询方面，我们会用[指标查询](/docs/loki/latest/query/metric_queries/?pg=blog&plcmt=body-txt)。Loki 允许你把日志信息转成时间序列，从而以多种方式绘图。本示例中我们想可视化这些日志在所选时间段内的速率。
+查询方面，我们会用[指标查询](https://grafana.com/docs/loki/latest/query/metric_queries/?pg=blog&plcmt=body-txt)。Loki 允许你把日志信息转成时间序列，从而以多种方式绘图。本示例中我们想可视化这些日志在所选时间段内的速率。
 
 
 ```typescript
@@ -245,7 +245,7 @@ const statPanel = PanelBuilders.stat()
 	});
 ```
 
-如前所述，查询 `sum(rate({$stream_name="$stream_value"} [$__auto]))` 中的变量会被用户输入替换。`$__auto` [是一个 Grafana 变量](/docs/grafana-cloud/connect-externally-hosted/data-sources/loki/template-variables?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text#use-__auto-variable-for-loki-metric-queries)，为你的 `rate()` 查询提供合适的时长值。
+如前所述，查询 `sum(rate({$stream_name="$stream_value"} [$__auto]))` 中的变量会被用户输入替换。`$__auto` [是一个 Grafana 变量](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/data-sources/loki/template-variables?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text#use-__auto-variable-for-loki-metric-queries)，为你的 `rate()` 查询提供合适的时长值。
 
 ***注意：**取决于 Grafana 版本，`$__auto` 可能不可用。如果你的查询报错，试试 `$__interval`。*
 
@@ -289,7 +289,7 @@ const timeSeriesPanel = PanelBuilders.timeseries()
 
 #### 3. 日志面板
 
-最后是压轴：日志面板。配方相同：[日志查询](/docs/loki/latest/query/log_queries/?pg=blog&plcmt=body-txt) + 日志可视化。
+最后是压轴：日志面板。配方相同：[日志查询](https://grafana.com/docs/loki/latest/query/log_queries/?pg=blog&plcmt=body-txt) + 日志可视化。
 
 
 ```typescript
@@ -318,7 +318,7 @@ const logsPanel = PanelBuilders.logs()
 
 现在我们已经具备创建应用所需的全部积木。最后一幕需要把所有这些对象交给 Scenes 库，并定义如何在 UI 中组织它们。
 
-为编排这些条目，我们会用[网格布局（grid layout）](/developers/scenes/scene-layout/?pg=blog&plcmt=body-txt#grid-layout)。这是 Grafana 中 dashboard 的默认行为，网格布局让你在 scene 里获得类似体验。我们会在一个 `SceneGridLayout` 里放三个 `SceneGridItem` 组件。
+为编排这些条目，我们会用[网格布局（grid layout）](https://grafana.com/developers/scenes/scene-layout/?pg=blog&plcmt=body-txt#grid-layout)。这是 Grafana 中 dashboard 的默认行为，网格布局让你在 scene 里获得类似体验。我们会在一个 `SceneGridLayout` 里放三个 `SceneGridItem` 组件。
 
 为把变量交给 scene，我们会把它们放进一个 `SceneVariableSet`。
 
@@ -423,11 +423,11 @@ export function getBasicScene() {
 
 希望你已经了解到构建 Grafana 插件有多么容易、Scenes 库在构建带可视化的动态用户界面时表达力有多强，以及如何把这些概念与 Grafana Loki 结合，创建一个与日志协作的应用。你可以在[这个 GitHub 仓库](https://github.com/grafana/hackathon-2023-08-logs-access/)中了解更多关于创建日志应用插件的内容。
 
-你也可以进一步了解 Grafana Scenes —— 它在九月[正式可用](/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text) —— 看看最近的这期 [Grafana Office Hours](/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text)。
+你也可以进一步了解 Grafana Scenes —— 它在九月[正式可用](https://grafana.com/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text) —— 看看最近的这期 [Grafana Office Hours](https://grafana.com/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=create-a-logs-app-plugin-with-grafana-scenes-and-grafana-loki&plcmt=in-text)。
 
 感谢一路跟随！
 
-*上手 Grafana 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，它有慷慨的永久免费套餐，且各种场景都有对应套餐。[今天就来免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*上手 Grafana 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，它有慷慨的永久免费套餐，且各种场景都有对应套餐。[今天就来免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

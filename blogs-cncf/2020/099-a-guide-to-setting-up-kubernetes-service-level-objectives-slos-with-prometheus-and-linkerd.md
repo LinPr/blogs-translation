@@ -50,7 +50,7 @@ SLO（service level objective，服务等级目标）近来成为刻画应用可
 
 下图展示这条链路中各角色的分工——指标由网格产生，PromQL 负责归一化，最后才成为面板上可读的预算数字：
 
-{{< figure src="/images/posts/cncf/099-a-guide-to-setting-up-kubernetes-service-level-objectives-slos-with-prometheus-and-linkerd/01-flow.svg" caption="从 golden metrics 到错误预算：sidecar 记录响应分类，PromQL 计算 compliance，再按公式折算成剩余错误预算。" >}}
+![从 golden metrics 到错误预算：sidecar 记录响应分类，PromQL 计算 compliance，再按公式折算成剩余错误预算。](/images/posts/cncf/099-a-guide-to-setting-up-kubernetes-service-level-objectives-slos-with-prometheus-and-linkerd/01-flow.svg)
 
 ### 准备：连接 Kubernetes 集群并安装 Linkerd CLI
 

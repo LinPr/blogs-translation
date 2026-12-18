@@ -21,13 +21,13 @@
 
 ---
 
-我们在 [Wercker](http://wercker.com/) 很喜欢 Kubernetes，把全部基础设施都建在它上面。部署任何东西时你都需要对正在发生的事有良好可见性，而日志是窥视应用内部运转的第一扇窗。老牌的 `tail -f` 已经存在很久，Kubernetes 也把它内置进了 [kubectl](/docs/user-guide/kubectl-overview/)。
+我们在 [Wercker](http://wercker.com/) 很喜欢 Kubernetes，把全部基础设施都建在它上面。部署任何东西时你都需要对正在发生的事有良好可见性，而日志是窥视应用内部运转的第一扇窗。老牌的 `tail -f` 已经存在很久，Kubernetes 也把它内置进了 [kubectl](https://kubernetes.io/docs/user-guide/kubectl-overview/)。
 
 我得说明，tail 绝不是用来调试问题的工具，你更应该把日志送到更持久的地方，比如 [Elasticsearch](https://www.elastic.co/products/elasticsearch)。不过在需要快速调试某个东西、或者你还没搭好持久化日志的场景下（比如在 [Minikube](https://github.com/kubernetes/minikube) 里开发应用），tail 仍然有它的位置。
 
 **多 Pod**
 
-Kubernetes 里有 [Replication Controller](/docs/user-guide/replication-controller/) 的概念，它保证同时有 n 个 Pod 在运行。这使得滚动更新和冗余成为可能。考虑到配置起来相当容易，实在没什么理由不去用它。
+Kubernetes 里有 [Replication Controller](https://kubernetes.io/docs/user-guide/replication-controller/) 的概念，它保证同时有 n 个 Pod 在运行。这使得滚动更新和冗余成为可能。考虑到配置起来相当容易，实在没什么理由不去用它。
 
 但现在有多个 Pod 在跑，而且它们各自有唯一的 id。这里有个问题：你得知道确切的 Pod id（用 `kubectl get pods`），而每次 Pod 被创建时这个 id 都会变，所以你每次都得重新查一遍。另一个要考虑的事实是，Kubernetes 会对流量做负载均衡，所以你不会知道请求最终落到哪个 Pod 上。如果你在 tail Pod A，而流量跑到了 Pod B，你就会错过发生的事情。
 
@@ -115,7 +115,7 @@ $ stern service
 + service-1786497219-2rbt1 server Log message from server
 ```
 
-{{< figure src="/images/posts/kubernetes/120-tail-kubernetes-with-stern/01-fanout-stern.svg" caption="Stern 用一次正则匹配把多个 Pod 的多个容器流复用到同一条输出上，并在 Pod 被重建后自动把跟随目标切到新 Pod。" >}}
+![Stern 用一次正则匹配把多个 Pod 的多个容器流复用到同一条输出上，并在 Pod 被重建后自动把跟随目标切到新 Pod。](/images/posts/kubernetes/120-tail-kubernetes-with-stern/01-fanout-stern.svg)
 
 此外，如果某个 Pod 在部署过程中被杀掉并重新创建，Stern 会停止监听旧 Pod，并自动挂到新的那个上。再也不需要去弄清楚新建 Pod 的 id 是什么了。
 

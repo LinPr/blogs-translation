@@ -197,8 +197,7 @@ IPVS 负责负载均衡，但它无法处理 kube-proxy 中的其他技巧，例
 
 总的来说，对 IPVS proxier 而言，无论有多少 Service/Pod，iptables 规则数量都是静态的。
 
-{{< figure src="/images/posts/kubernetes/221-ipvs-based-in-cluster-load-balancing-deep-dive/01-ipvs-vs-iptables.svg"
-    caption="同一批 Service 在两种模式下的节点侧结构：iptables 模式规则数随 Service×Endpoint 线性增长，IPVS 模式只多一张恒定的 iptables/ipset 兜底表。" >}}
+![同一批 Service 在两种模式下的节点侧结构：iptables 模式规则数随 Service×Endpoint 线性增长，IPVS 模式只多一张恒定的 iptables/ipset 兜底表。](/images/posts/kubernetes/221-ipvs-based-in-cluster-load-balancing-deep-dive/01-ipvs-vs-iptables.svg)
 
 ### 以 IPVS 模式运行 kube-proxy
 

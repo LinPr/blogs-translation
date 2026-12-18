@@ -35,7 +35,7 @@
 
 不到一美分。
 
-本文展示基准测试结果。配套文章（[链接](/blog/clickhouse-fast-joins)）解释了这些数字背后两年的 join 工程。
+本文展示基准测试结果。配套文章（[链接](https://clickhouse.com/blog/clickhouse-fast-joins)）解释了这些数字背后两年的 join 工程。
 
 ## 基准测试设置
 
@@ -126,7 +126,7 @@
 
 ![Blog-JOINS-results.003.png](https://clickhouse.com/uploads/Blog_JOINS_results_003_cf3d793dd4.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0876-tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift/01-compare.svg" caption="性价比得分是计算成本与运行时间的乘积，越低越好；ClickHouse Cloud 的得分最低，最接近的对比配置约为它的 2 倍。" >}}
+![性价比得分是计算成本与运行时间的乘积，越低越好；ClickHouse Cloud 的得分最低，最接近的对比配置约为它的 2 倍。](/images/posts/clickhouse/blog-0876-tpc-h-clickhouse-cloud-vs-snowflake-databricks-bigquery-redshift/01-compare.svg)
 
 **ClickHouse Cloud** 排名第一。
 
@@ -168,7 +168,7 @@ SF100 的结果体现了 ClickHouse 目前的水平：单个 59 核计算节点�
 
 但 SF100 不是故事的终点。
 
-在更大的规模因子下，例如 **TPC-H SF1000 及更高**，join 执行需要跨多节点正确扩展。这正是工程团队接下来聚焦的方向，即 ClickHouse Cloud 中针对大型分布式 join 的[多阶段分布式查询执行](/blog/multi-stage-distributed-query-execution-clickhouse-cloud)。
+在更大的规模因子下，例如 **TPC-H SF1000 及更高**，join 执行需要跨多节点正确扩展。这正是工程团队接下来聚焦的方向，即 ClickHouse Cloud 中针对大型分布式 join 的[多阶段分布式查询执行](https://clickhouse.com/blog/multi-stage-distributed-query-execution-clickhouse-cloud)。
 
 那是下一章。而这一章之所以成立，靠的是过去两年的 join 工程。
 
@@ -182,7 +182,7 @@ SF100 的结果体现了 ClickHouse 目前的水平：单个 59 核计算节点�
 
 这些进展来自整个技术栈的改进：更快的 hash join、更好的执行计划、相关子查询支持、延迟列复制、runtime filter，以及基于统计信息的 join 重排序。
 
-配套文章（[链接](/blog/clickhouse-fast-joins)）讲述了这些数字背后的工程故事：ClickHouse 如何从「快，但不擅长 join」变成默认就具备竞争力的 join 性能。
+配套文章（[链接](https://clickhouse.com/blog/clickhouse-fast-joins)）讲述了这些数字背后的工程故事：ClickHouse 如何从「快，但不擅长 join」变成默认就具备竞争力的 join 性能。
 
 > 两年专注的 join 工程让 ClickHouse 在 TPC-H SF100 join 密集型负载上快了 26 倍，正是这一点让这些基准结果得以成立。
 

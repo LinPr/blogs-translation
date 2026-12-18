@@ -29,13 +29,13 @@
 
 到目前为止，Grafana 的 GitHub 仓库里累计有[约 200 个 issue](https://github.com/grafana/grafana/issues?q=is%3Aissue+phantomjs+)提到 PhantomJS。其中很多是 bug 和安全相关的问题，主要原因是 PhantomJS 在支持现代 Web 技术方面已经力不从心。这些年来，在 Grafana 里维护 PhantomJS 支持简直是一场噩梦。移除 PhantomJS 支持一直是 Grafana 项目的高优先级事项，而到了 2018 年 3 月、PhantomJS 维护者[宣布](https://github.com/ariya/phantomjs/issues/15344)项目终止之后，这件事就更加紧迫了。
 
-从那之后，我们一直在往「移除 PhantomJS」的方向推进。2019 年 10 月 Grafana v6.4 发布时，我们[宣布](/blog/2019/10/02/grafana-v6.4-released/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#phantomjs-deprecation)废弃 PhantomJS。本月即将发布的 Grafana v7.0 会移除所有 PhantomJS 支持，也就是说 Grafana 将不再内置任何 image renderer。
+从那之后，我们一直在往「移除 PhantomJS」的方向推进。2019 年 10 月 Grafana v6.4 发布时，我们[宣布](https://grafana.com/blog/2019/10/02/grafana-v6.4-released/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#phantomjs-deprecation)废弃 PhantomJS。本月即将发布的 Grafana v7.0 会移除所有 PhantomJS 支持，也就是说 Grafana 将不再内置任何 image renderer。
 
 ## 认识 Grafana Image Renderer 插件
 
-作为 PhantomJS 的替代品，我们开发了 [Grafana Image Renderer 插件](/grafana/plugins/grafana-image-renderer?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。它运行在后端，用 headless 浏览器（Chromium/Chrome）把 panel 和 dashboard 渲染成 PNG 图片。
+作为 PhantomJS 的替代品，我们开发了 [Grafana Image Renderer 插件](https://grafana.com/grafana/plugins/grafana-image-renderer?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。它运行在后端，用 headless 浏览器（Chromium/Chrome）把 panel 和 dashboard 渲染成 PNG 图片。
 
-这个插件从 2018 年 6 月 Grafana v5.2.0 发布时就得到了支持；不过当时要用它，你必须自己从源码构建。2019 年 8 月，插件正式发布并上架 [grafana.com](/grafana/plugins?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)，你可以用 [Grafana CLI](/docs/grafana/latest/administration/cli/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#grafana-cli) 工具安装。一个月后，[Grafana Image Renderer Docker 镜像](https://hub.docker.com/r/grafana/grafana-image-renderer)的第一个官方版本发布。
+这个插件从 2018 年 6 月 Grafana v5.2.0 发布时就得到了支持；不过当时要用它，你必须自己从源码构建。2019 年 8 月，插件正式发布并上架 [grafana.com](https://grafana.com/grafana/plugins?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)，你可以用 [Grafana CLI](https://grafana.com/docs/grafana/latest/administration/cli/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#grafana-cli) 工具安装。一个月后，[Grafana Image Renderer Docker 镜像](https://hub.docker.com/r/grafana/grafana-image-renderer)的第一个官方版本发布。
 
 插件有两种装法：作为 Grafana 插件装在本机，与 Grafana 并排跑在它自己的进程里；或者作为远程渲染服务运行，用 Docker 托管，也可以当独立应用跑。
 
@@ -77,11 +77,11 @@ Creating example_renderer_1 ... done
 Creating example_grafana_1  ... done
 ```
 
-这同时会创建一个内部网络，Grafana 和渲染服务可以在其中用 DNS 名互相访问。DNS 名就是 Docker Compose 文件里的 service 名：`grafana` 和 `renderer`。因此我们通过环境变量 [GF\_RENDERING\_SERVER\_URL](/docs/grafana/latest/installation/configuration/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#server-url) 把渲染服务的地址配成 <http://renderer:8081/render>。Grafana 调用渲染服务时，会把「要拿去渲染的 URL」一并传过去。这个 URL 默认是 <http://localhost:3000>（由 Grafana 配置决定）。所以我们又通过环境变量 [GF\_RENDERING\_CALLBACK\_URL](/docs/grafana/latest/installation/configuration/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#callback-url) 把它改成回调地址 <http://grafana:3000/render>。
+这同时会创建一个内部网络，Grafana 和渲染服务可以在其中用 DNS 名互相访问。DNS 名就是 Docker Compose 文件里的 service 名：`grafana` 和 `renderer`。因此我们通过环境变量 [GF\_RENDERING\_SERVER\_URL](https://grafana.com/docs/grafana/latest/installation/configuration/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#server-url) 把渲染服务的地址配成 <http://renderer:8081/render>。Grafana 调用渲染服务时，会把「要拿去渲染的 URL」一并传过去。这个 URL 默认是 <http://localhost:3000>（由 Grafana 配置决定）。所以我们又通过环境变量 [GF\_RENDERING\_CALLBACK\_URL](https://grafana.com/docs/grafana/latest/installation/configuration/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#callback-url) 把它改成回调地址 <http://grafana:3000/render>。
 
 下图是这套配置下渲染请求的往返链路：
 
-{{< figure src="/images/posts/grafana/408-grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs/01-render-flow.svg" caption="渲染请求的往返：Grafana 把请求发给渲染服务，渲染服务用 headless Chromium 打开 callback_url 指向的面板页面，截图后把 PNG 返回给 Grafana。" >}}
+![渲染请求的往返：Grafana 把请求发给渲染服务，渲染服务用 headless Chromium 打开 callback_url 指向的面板页面，截图后把 PNG 返回给 Grafana。](/images/posts/grafana/408-grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs/01-render-flow.svg)
 
 为了能从外部访问内部网络里的 Grafana 和渲染服务，你需要查一下它们的 IP 地址。可以用下面的命令检查 Docker 网络、找到 IP：
 
@@ -112,13 +112,13 @@ Creating example_grafana_1  ... done
 
 插件打包成单个可执行文件，内含 [Node.js](https://nodejs.org/) 运行时和 [Chromium 浏览器](https://www.chromium.org/Home)。这意味着你不需要在系统上预装 Node.js 和 Chromium 才能让它工作。
 
-不过，Chromium 浏览器依赖一些系统库，如果你系统上没装全这些库，渲染时就会报错。更多细节和排障方法，请参考 [Grafana Image Rendering 文档](/docs/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
+不过，Chromium 浏览器依赖一些系统库，如果你系统上没装全这些库，渲染时就会报错。更多细节和排障方法，请参考 [Grafana Image Rendering 文档](https://grafana.com/docs/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
 
-插件安装步骤见[插件安装文档](/grafana/plugins/grafana-image-renderer/installation?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。我们计划在 Grafana v7.0 稳定版本月发布时，补充更多关于配置与监控的说明。
+插件安装步骤见[插件安装文档](https://grafana.com/grafana/plugins/grafana-image-renderer/installation?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。我们计划在 Grafana v7.0 稳定版本月发布时，补充更多关于配置与监控的说明。
 
 ## 建议与最佳实践
 
-如果你用 Docker 跑 Grafana，我们强烈建议你也用 Docker 跑远程渲染服务。在 Grafana 官方 Docker 镜像里安装该插件是不被支持的；不过如果你执意要走这条不推荐的路，这里有[构建自定义 Docker 镜像的说明](/docs/grafana/latest/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#run-in-custom-grafana-docker-image)。
+如果你用 Docker 跑 Grafana，我们强烈建议你也用 Docker 跑远程渲染服务。在 Grafana 官方 Docker 镜像里安装该插件是不被支持的；不过如果你执意要走这条不推荐的路，这里有[构建自定义 Docker 镜像的说明](https://grafana.com/docs/grafana/latest/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#run-in-custom-grafana-docker-image)。
 
 由于底层用的是真正的浏览器，它对 CPU 和内存的消耗相当可观。我们建议至少从几 GB 内存起步。
 
@@ -126,7 +126,7 @@ Creating example_grafana_1  ... done
 
 为了承受更多的渲染请求和更高的负载，我们建议用「增加运行实例数 + 前面挂负载均衡」的方式来横向扩容。
 
-[Grafana Cloud](/products/cloud/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 就是这么做的。我们把渲染服务托管在 Kubernetes 上：集群里有一个 deployment，包含多个渲染服务 pod，由前置的 ingress 提供负载均衡。这样一套部署可以为多个 Grafana 实例提供渲染能力。
+[Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 就是这么做的。我们把渲染服务托管在 Kubernetes 上：集群里有一个 deployment，包含多个渲染服务 pod，由前置的 ingress 提供负载均衡。这样一套部署可以为多个 Grafana 实例提供渲染能力。
 
 默认情况下，每个渲染请求都会启动一个新的 headless 浏览器。这让服务容易遭受拒绝服务（DDoS）攻击。在准备把这套东西部署到 Grafana Cloud 时，我们做了一些调研，研究如何防御 DDoS 攻击并优化渲染图片的吞吐量。你可以看这个 [GitHub pull request](https://github.com/grafana/grafana-image-renderer/pull/84)，里面也包含压测结果的细节。
 
@@ -161,30 +161,30 @@ services:
 
 ### 监控服务
 
-该服务可以配置暴露一个 [Prometheus](/oss/prometheus/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 指标端点。我们发布了一个 [dashboard](/grafana/dashboards/12203?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)，详细说明了如何用 Prometheus 作为数据源来配置和监控渲染服务。
+该服务可以配置暴露一个 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 指标端点。我们发布了一个 [dashboard](https://grafana.com/grafana/dashboards/12203?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)，详细说明了如何用 Prometheus 作为数据源来配置和监控渲染服务。
 
 ## 已知问题与限制
 
-从我们收到的 bug 报告来看，在多种架构和平台上支持 headless 浏览器确实很有挑战。但在社区和客户的帮助下，我们已经解决了其中大部分问题。遇到问题时，我们建议先看[排障指南](/docs/grafana/latest/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#troubleshoot-image-rendering)。如果没解决，请查看[未关闭的 GitHub issue](https://github.com/grafana/grafana-image-renderer/issues)，或者在你遇到的问题还没被提过的情况下[新开一个 issue](https://github.com/grafana/grafana-image-renderer/issues/new/choose)。有其他疑问可以在 [Grafana Community](https://community.grafana.com/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 提问。
+从我们收到的 bug 报告来看，在多种架构和平台上支持 headless 浏览器确实很有挑战。但在社区和客户的帮助下，我们已经解决了其中大部分问题。遇到问题时，我们建议先看[排障指南](https://grafana.com/docs/grafana/latest/administration/image_rendering/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text#troubleshoot-image-rendering)。如果没解决，请查看[未关闭的 GitHub issue](https://github.com/grafana/grafana-image-renderer/issues)，或者在你遇到的问题还没被提过的情况下[新开一个 issue](https://github.com/grafana/grafana-image-renderer/issues/new/choose)。有其他疑问可以在 [Grafana Community](https://community.grafana.com/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 提问。
 
 - ~~如果没有启用 IPv6，Grafana Image Renderer 插件就无法工作。我们正在研究可能的解决方案。目前的临时方案是改用远程渲染服务。详情请参考这个~~ ~~[GitHub issue](https://github.com/grafana/grafana-image-renderer/issues/48)~~ ~~。~~ 截至本文撰写时的最新版本 v2.0.0 已解决 IPv6 问题。
 - Grafana Image Renderer 插件和 Docker 镜像目前不支持 ARM 架构。有一个[开放的 GitHub issue](https://github.com/grafana/grafana-image-renderer/issues/7)在请求 ARM 支持，里面包含一些社区给出的变通建议。我们希望使用 ARM 设备且有此需求的用户去给该 issue 点赞，并分享对你场景有价值的信息。关注度足够的话我们会优先处理。当然，如果有人愿意贡献代码，我们非常欢迎。
-- 使用 [Grafana Cloud](/products/cloud/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 时，你不需要操心配置和搭建 Grafana Image Renderer——我们替你托管。
+- 使用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text) 时，你不需要操心配置和搭建 Grafana Image Renderer——我们替你托管。
 
 ## 写在最后
 
 即将发布的 Grafana v7.0 会移除内置的 image renderer（PhantomJS），并以 Grafana Image Renderer 插件替代。我们会继续完善图片渲染相关文档。
 
-7.0 beta 现在已经可用！[点此下载](/grafana/download/7.0.0-beta1?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
+7.0 beta 现在已经可用！[点此下载](https://grafana.com/grafana/download/7.0.0-beta1?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
 
 看看我们其他 7.0 预览文章：
 
-- [自动网格布局](/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
-- [新的 table panel](/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
-- [Explore 中的 query history](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
-- [panel inspector](/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
+- [自动网格布局](https://grafana.com/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
+- [新的 table panel](https://grafana.com/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
+- [Explore 中的 query history](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
+- [panel inspector](https://grafana.com/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)
 
-随着 7.0 在 GrafanaCONline 期间正式发布，我们会公布更多消息。想收到更新以及如何收看 GrafanaCONline 直播演讲的信息，请[在此报名](/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
+随着 7.0 在 GrafanaCONline 期间正式发布，我们会公布更多消息。想收到更新以及如何收看 GrafanaCONline 直播演讲的信息，请[在此报名](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafana-7-0-preview-new-image-renderer-plugin-to-replace-phantomjs&plcmt=in-text)。
 
 ---
 

@@ -34,8 +34,7 @@
 
 一旦 agent 只是一个 YAML，那么「构建 agent 的 agent」就是一个能写某种 YAML 的普通 agent。没有新框架，没有插件。一个 `Agent`、三个工具，再加一段知道 `Agent` 长什么样的提示词。
 
-{{< figure src="/images/posts/cncf/1632-from-zero-to-agent-builder-running-kagent-on-your-laptop/02-request-path.svg"
-    caption="图 1：一句话到新 agent 的路径。UI 或 curl 发来 A2A 消息，agent-builder 产出 manifest，tool-server 执行 apply（此处暂停等人工审批），API server 用 RBAC 只放行 agents.kagent.dev，controller 再把它 reconcile 成一个讲 A2A 的 pod。" >}}
+![图 1：一句话到新 agent 的路径。UI 或 curl 发来 A2A 消息，agent-builder 产出 manifest，tool-server 执行 apply（此处暂停等人工审批），API server 用 RBAC 只放行 agents.kagent.dev，controller 再把它 reconcile 成一个讲 A2A 的 pod。](/images/posts/cncf/1632-from-zero-to-agent-builder-running-kagent-on-your-laptop/02-request-path.svg)
 
 > 💡 **译注**：这里的关键洞察是「把控制面接口降到数据面能写的格式」。agent builder 之所以不需要专门的脚手架，是因为 kagent 把 agent 定义设计成了普通的 CRD——模型只要会写 YAML 就能「编程」，而不必调用某个专有的创建 API。这也意味着 builder 的权限边界可以直接复用 Kubernetes 的 RBAC，而不是另造一套授权模型。
 
@@ -298,8 +297,7 @@ kubectl --context=kind-kagent-builder -n kagent get agents
 
 ## 为什么是三道护栏而不是一道
 
-{{< figure src="/images/posts/cncf/1632-from-zero-to-agent-builder-running-kagent-on-your-laptop/01-guardrails.svg"
-    caption="图 4：三道护栏的分工。提示词只是最上面那层请求，下面三层各自独立生效——白名单决定模型能看见哪些工具，审批决定人什么时候介入，RBAC 才是 API server 上的硬边界。" >}}
+![图 4：三道护栏的分工。提示词只是最上面那层请求，下面三层各自独立生效——白名单决定模型能看见哪些工具，审批决定人什么时候介入，RBAC 才是 API server 上的硬边界。](/images/posts/cncf/1632-from-zero-to-agent-builder-running-kagent-on-your-laptop/01-guardrails.svg)
 
 很容易以为提示词就够了。并不够，而且不是因为模型有恶意。模型会写错 YAML、会用很有创意的方式重试、会误解请求。
 

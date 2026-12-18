@@ -49,7 +49,7 @@ ClickHouse 是一个开源的列式 OLAP（在线分析处理）数据库，面�
 
 ![postgres-clickhouse-integration.png](https://clickhouse.com/uploads/postgres_clickhouse_integration_7fb994367a.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0651-migrating-data-between-clickhouse-postgres/01-flow.svg" caption="Postgres 与 ClickHouse 的分工：过滤条件下推到事务库走索引，聚合与 JOIN 回到列式引擎完成，数据不必先落一份副本。" >}}
+![Postgres 与 ClickHouse 的分工：过滤条件下推到事务库走索引，聚合与 JOIN 回到列式引擎完成，数据不必先落一份副本。](/images/posts/clickhouse/blog-0651-migrating-data-between-clickhouse-postgres/01-flow.svg)
 
 ## 业务场景与数据集
 

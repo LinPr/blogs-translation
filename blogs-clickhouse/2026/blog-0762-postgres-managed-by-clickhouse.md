@@ -74,8 +74,7 @@ ClickHouse Managed Postgres 是一个企业级托管 Postgres 服务，底层是
 
 ![postgres-launch-2.png](https://clickhouse.com/uploads/postgres_launch_2_5b8721a622.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0762-postgres-managed-by-clickhouse/01-flow.svg"
-    caption="统一数据栈的数据路径：事务写进 Postgres，WAL 经 ClickPipes 的 CDC 持续复制到 ClickHouse，分析查询由 pg_clickhouse 在 SQL 层下推，应用始终只面对一条 Postgres 连接。" >}}
+![统一数据栈的数据路径：事务写进 Postgres，WAL 经 ClickPipes 的 CDC 持续复制到 ClickHouse，分析查询由 pg_clickhouse 在 SQL 层下推，应用始终只面对一条 Postgres 连接。](/images/posts/clickhouse/blog-0762-postgres-managed-by-clickhouse/01-flow.svg)
 
 ### Postgres 到 ClickHouse 的复制
 

@@ -25,7 +25,7 @@ ilert 团队一直在开发 VictoriaMetrics 集成，作为其产品能力的一
 
 ## 提升监控与告警能力
 
-连续性与效率至关重要。先进的监控方案与响应迅速的告警系统相互配合，是维持系统完整性与性能的关键。以这一愿景为核心，ilert 很高兴揭晓其丰富集成目录中的最新成员：[VictoriaMetrics](/products/victoriametrics/)。这一集成对正在努力提升监控与告警能力的 DevOps 团队和 IT 专业人员来说，是一次重要的进步。
+连续性与效率至关重要。先进的监控方案与响应迅速的告警系统相互配合，是维持系统完整性与性能的关键。以这一愿景为核心，ilert 很高兴揭晓其丰富集成目录中的最新成员：[VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/)。这一集成对正在努力提升监控与告警能力的 DevOps 团队和 IT 专业人员来说，是一次重要的进步。
 
 ## ilert 事件管理平台
 
@@ -46,7 +46,7 @@ VictoriaMetrics 与 ilert 的集成营造出一个无缝环境，把实时指标
 
 ## ilert 如何增强 VictoriaMetrics 的功能
 
-[VictoriaMetrics](/products/victoriametrics/) 与 ilert 的集成形成有力组合，不仅确保全面监控，还带来无与伦比的告警响应能力。
+[VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/) 与 ilert 的集成形成有力组合，不仅确保全面监控，还带来无与伦比的告警响应能力。
 
 ### 精准的实时告警
 
@@ -82,17 +82,17 @@ ilert 为 VictoriaMetrics 的监控体系带来结构化的 on-call 排班。团
 
 > 💡 **译注**：**on-call 排班（on-call schedules）** 与「告警升级（escalation）」是事件管理的两个独立机制：排班决定「此刻谁负责」，升级决定「多久没人响应就找下一层」。二者组合才能在无人确认时自动把告警推给后备人员，这是 ilert 这类平台相对「只发通知」的 webhook 的核心增值点。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [ilert](/blog/tags/ilert/)
-- [monitoring](/blog/tags/monitoring/)
-- [observability](/blog/tags/observability/)
-- [devops](/blog/tags/devops/)
-- [alerting](/blog/tags/alerting/)
-- [metrics](/blog/tags/metrics/)
-- [on-call](/blog/tags/on-call/)
-- [management](/blog/tags/management/)
-- [incident](/blog/tags/incident/)
-- [communications](/blog/tags/communications/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [ilert](https://victoriametrics.com/blog/tags/ilert/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [devops](https://victoriametrics.com/blog/tags/devops/)
+- [alerting](https://victoriametrics.com/blog/tags/alerting/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [on-call](https://victoriametrics.com/blog/tags/on-call/)
+- [management](https://victoriametrics.com/blog/tags/management/)
+- [incident](https://victoriametrics.com/blog/tags/incident/)
+- [communications](https://victoriametrics.com/blog/tags/communications/)
 
 ---
 

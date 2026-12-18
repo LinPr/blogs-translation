@@ -18,7 +18,7 @@ OpenTelemetry Collector 的 Kubernetes Attributes Processor 正式发布 v1.0.0 
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 
@@ -30,13 +30,13 @@ LLMS 索引：[llms.txt](/llms.txt)
 
 ## 我们如何走到这里，接下来是什么
 
-自 2025 年底起，OpenTelemetry Collector SIG 一直在致力于[多个组件的稳定性](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/44130)，作为 OpenTelemetry 项目["Stable by Default"](/blog/2025/stability-proposal-announcement/) 工作的一部分。这些工作延续并补充了[已有努力](https://github.com/open-telemetry/opentelemetry-collector/issues/9375)，以提供 Collector 库框架稳定性并产出 v1 Collector 发行版。
+自 2025 年底起，OpenTelemetry Collector SIG 一直在致力于[多个组件的稳定性](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/44130)，作为 OpenTelemetry 项目["Stable by Default"](https://opentelemetry.io/blog/2025/stability-proposal-announcement/) 工作的一部分。这些工作延续并补充了[已有努力](https://github.com/open-telemetry/opentelemetry-collector/issues/9375)，以提供 Collector 库框架稳定性并产出 v1 Collector 发行版。
 
-感谢终端用户在 [Collector 调查](/blog/2026/otel-collector-follow-up-survey-analysis/) 中的反馈，我们了解了最常用的组件，以及稳定性和可靠性是用户最优先的关注点之一。这明确了应聚焦哪些组件以及通向稳定性的路线图——它聚焦于[一套严格的标准](https://github.com/open-telemetry/opentelemetry-collector/blob/7d1c25d46b14cce04a820d92a4ce462bf7a04b0b/docs/component-stability.md#stable)，旨在满足用户期望。
+感谢终端用户在 [Collector 调查](https://opentelemetry.io/blog/2026/otel-collector-follow-up-survey-analysis/) 中的反馈，我们了解了最常用的组件，以及稳定性和可靠性是用户最优先的关注点之一。这明确了应聚焦哪些组件以及通向稳定性的路线图——它聚焦于[一套严格的标准](https://github.com/open-telemetry/opentelemetry-collector/blob/7d1c25d46b14cce04a820d92a4ce462bf7a04b0b/docs/component-stability.md#stable)，旨在满足用户期望。
 
 满足这些标准并非易事：稳定一个组件还涉及稳定其依赖的相应语义约定和规范的部分内容，因此 Collector SIG 与 K8s 语义约定 SIG、系统语义约定 SIG 和 Prometheus 互操作性 SIG 等其他 SIG 密切协作。
 
-K8s 语义约定 SIG [很早就发现了这一依赖](/blog/2026/k8s-semconv-rc/)，并于 2025 年 11 月开始[聚焦稳定化相应 K8s 语义约定](https://github.com/open-telemetry/semantic-conventions/issues/3120)的工作。2026 年 3 月，这些语义约定达到 Release Candidate 状态，并于 2026 年 6 月[作为稳定版在语义约定 v1.42.0 中发布](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.42.0)。
+K8s 语义约定 SIG [很早就发现了这一依赖](https://opentelemetry.io/blog/2026/k8s-semconv-rc/)，并于 2025 年 11 月开始[聚焦稳定化相应 K8s 语义约定](https://github.com/open-telemetry/semantic-conventions/issues/3120)的工作。2026 年 3 月，这些语义约定达到 Release Candidate 状态，并于 2026 年 6 月[作为稳定版在语义约定 v1.42.0 中发布](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.42.0)。
 
 这使 Kubernetes attributes processor 能够以稳定的 K8s 属性丰富遥测数据，确保组件的遥测在未来保持稳定。伴随着使组件满足稳定性要求的[长期工作](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/44483)，该组件[经历了毕业流程](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/49274)。经过数周的沟通和已在生产中使用该组件的终端用户以及重新分发它的厂商的支持，该组件被批准为 v1.0.0。
 

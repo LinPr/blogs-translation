@@ -44,8 +44,7 @@ k0s 由来自 Mirantis 和 Replicated 的人维护，设计上可运行在广泛
 
 下图示意单个二进制内部承载的层次：
 
-{{< figure src="/images/posts/cncf/1059-understanding-k0s-a-lightweight-kubernetes-distribution-for-the-community/01-single-binary.svg"
-    caption="k0s 把控制面与节点组件打包进一个可执行文件，运行时解出的是各组件的真实二进制，因此对宿主机外部依赖的要求极低。" >}}
+![k0s 把控制面与节点组件打包进一个可执行文件，运行时解出的是各组件的真实二进制，因此对宿主机外部依赖的要求极低。](/images/posts/cncf/1059-understanding-k0s-a-lightweight-kubernetes-distribution-for-the-community/01-single-binary.svg)
 
 ### **k0s 的关键特性**
 
@@ -66,8 +65,7 @@ k0s 由来自 Mirantis 和 Replicated 的人维护，设计上可运行在广泛
 - **k3s 与 k0s：** k3s 和 k0s 都是轻量级 Kubernetes 发行版，但 k0s 的取向更简单、更极简。k3s 需要的资源更少，而 k0s 以单二进制、无外部依赖提供了更完整的功能集。k3s 同样针对边缘环境做了优化，而 k0s 在为运行大规模 Kubernetes 集群提供更大灵活性。
 - **托管 vs 自管：** 与 Amazon 的 EKS 或 Google 的 GKE 这类托管 Kubernetes 服务不同，k0s 是自管方案。这让用户对集群与配置拥有完全控制权，因此适合那些希望获得灵活性、又不愿承担管理复杂 Kubernetes 集群开销的开发者或团队。
 
-{{< figure src="/images/posts/cncf/1059-understanding-k0s-a-lightweight-kubernetes-distribution-for-the-community/02-k3s-vs-k0s.svg"
-    caption="k3s 与 k0s 的取舍不同：前者把资源占用压得更低，后者用零外部依赖与内置 HA 换取更完整的开箱能力。" >}}
+![k3s 与 k0s 的取舍不同：前者把资源占用压得更低，后者用零外部依赖与内置 HA 换取更完整的开箱能力。](/images/posts/cncf/1059-understanding-k0s-a-lightweight-kubernetes-distribution-for-the-community/02-k3s-vs-k0s.svg)
 
 为了支撑 k0s 集群的管理，有 [k0smotron](https://k0smotron.io/?utm_source=paid-search&utm_medium=google&utm_campaign=2025q4-brand-global&utm_content=k0smotron&gad_source=1&gclid=CjwKCAiA3ZC6BhBaEiwAeqfvytfVY2MMumfhLV9FpxghjanA9lUK3UOvHYgwrE0K84v2JPVAHfcSCxoCZoYQAvD_BwE) 用于高效管理 k0s Kubernetes 集群。它让你可以在一个管理集群内部运行 Kubernetes 控制面，并且通过与 Cluster API 的集成来简化各种集群操作，为集群的开通、扩缩容与升级等任务提供支持。
 

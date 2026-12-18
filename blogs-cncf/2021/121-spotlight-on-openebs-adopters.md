@@ -28,7 +28,7 @@
 
 下图对比这两种存储组织的差别：
 
-{{< figure src="/images/posts/cncf/121-spotlight-on-openebs-adopters/01-compare.svg" caption="CAS 把存储控制面拆成随工作负载部署的服务：每个工作负载、每个小团队各有一套，韧性靠软件副本提供，而非外置阵列。" >}}
+![CAS 把存储控制面拆成随工作负载部署的服务：每个工作负载、每个小团队各有一套，韧性靠软件副本提供，而非外置阵列。](/images/posts/cncf/121-spotlight-on-openebs-adopters/01-compare.svg)
 
 OpenEBS 最初由 [**MayaData**](https://mayadata.io/) 开发，现在是 CNCF Sandbox 项目，拥有一个由组织和个人组成的活跃社区。
 

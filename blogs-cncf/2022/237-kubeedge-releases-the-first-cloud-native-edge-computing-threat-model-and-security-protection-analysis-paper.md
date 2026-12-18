@@ -54,8 +54,7 @@
 
 下图按信任边界把 KubeEdge 的 5 个威胁面自上而下排开：
 
-{{< figure src="/images/posts/cncf/237-kubeedge-releases-the-first-cloud-native-edge-computing-threat-model-and-security-protection-analysis-paper/01-trust-boundaries.svg"
-    caption="信任自下向上流动：每跨过一个边界权限就升一级，因此越靠下的组件越必须被隔离——这正是 5 个威胁面按「外来者能接触到什么」排序的依据。" >}}
+![信任自下向上流动：每跨过一个边界权限就升一级，因此越靠下的组件越必须被隔离——这正是 5 个威胁面按「外来者能接触到什么」排序的依据。](/images/posts/cncf/237-kubeedge-releases-the-first-cloud-native-edge-computing-threat-model-and-security-protection-analysis-paper/01-trust-boundaries.svg)
 
 ### 外部恶意攻击者的攻击面
 

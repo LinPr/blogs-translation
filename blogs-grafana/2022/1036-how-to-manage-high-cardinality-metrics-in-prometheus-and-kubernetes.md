@@ -20,13 +20,13 @@
 
 ---
 
-过去几个月里，我们在与用户的交流中反复遇到一个共同主题：管理可观测性成本。这些成本的增长速度，已经超过了它所监控的应用与基础设施的规模增速。随着企业转向云原生架构、[Prometheus 的流行度](/go/observabilitycon/2020/the-evolution-of-prometheus-observability/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)持续上升，[指标基数](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)（指标与标签的笛卡尔组合）随之增长并不令人意外。但增长的速度让一些企业措手不及，如今已成为构建和维护可观测性体系与实践时最受关注的问题之一。
+过去几个月里，我们在与用户的交流中反复遇到一个共同主题：管理可观测性成本。这些成本的增长速度，已经超过了它所监控的应用与基础设施的规模增速。随着企业转向云原生架构、[Prometheus 的流行度](https://grafana.com/go/observabilitycon/2020/the-evolution-of-prometheus-observability/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)持续上升，[指标基数](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)（指标与标签的笛卡尔组合）随之增长并不令人意外。但增长的速度让一些企业措手不及，如今已成为构建和维护可观测性体系与实践时最受关注的问题之一。
 
-如果这听起来很熟悉，而你正在探索如何控制指标增长，可以观看我们的网络研讨会「[How to control metrics growth in Prometheus and Kubernetes with Grafana Cloud](/go/webinar/managing-rising-metrics-costs-and-cardinality-with-grafana-cloud/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)」，学习今天就能开始实施的可操作技巧。
+如果这听起来很熟悉，而你正在探索如何控制指标增长，可以观看我们的网络研讨会「[How to control metrics growth in Prometheus and Kubernetes with Grafana Cloud](https://grafana.com/go/webinar/managing-rising-metrics-costs-and-cardinality-with-grafana-cloud/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)」，学习今天就能开始实施的可操作技巧。
 
 ## 但指标为什么会以前所未有的速度增长？
 
-云原生环境与基于微服务的架构，再加上开发者的自治与灵活性，构成了时间序列数据指数增长的完美组合。在 [Kubernetes](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 这类云原生基础设施中，抽象层次越高，时间序列就越多。过去一台裸金属服务器跑一个应用，现在变成了许多 Pod 跑着许多不同的微服务，散布在许多不同的节点上。每个被抽象出来的层次都需要一个 label 以便唯一标识，而每个组件都会产生自己的指标，形成各自独有的时间序列集合。
+云原生环境与基于微服务的架构，再加上开发者的自治与灵活性，构成了时间序列数据指数增长的完美组合。在 [Kubernetes](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 这类云原生基础设施中，抽象层次越高，时间序列就越多。过去一台裸金属服务器跑一个应用，现在变成了许多 Pod 跑着许多不同的微服务，散布在许多不同的节点上。每个被抽象出来的层次都需要一个 label 以便唯一标识，而每个组件都会产生自己的指标，形成各自独有的时间序列集合。
 
 此外，Kubernetes 中工作负载的瞬时性最终也会制造更多时间序列。以 `kube_pod_status_phase` 指标（kube-state-metrics 之一）为例，每次 Pod 状态变化——比如从「pending」变成「running」，再到「failed」或「succeeded」——都会生成一条新的时间序列。取决于集群事件的发生频率，尤其是有大量短命 job 时，仅跟踪单个 Pod 的状态就可能产生大量指标。
 
@@ -46,7 +46,7 @@
 
 它也会影响可观测性平台自身的性能。随着数据库增长，任何一次查询所访问的时间序列数量也在增长，这会在你查询或可视化数据时显著拖慢系统。加载缓慢的 dashboard 或迟迟不返回的查询，会在排查故障时拉长 MTTR。
 
-*注：使用云原生可观测性平台的好处——比如由最具可扩展性的时间序列数据库 [Grafana Mimir](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt) 驱动的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)——在于时间序列数量增长时，你不会遇到这些性能问题。*
+*注：使用云原生可观测性平台的好处——比如由最具可扩展性的时间序列数据库 [Grafana Mimir](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt) 驱动的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)——在于时间序列数量增长时，你不会遇到这些性能问题。*
 
 ## 那么我该如何控制指标增长？
 
@@ -60,30 +60,29 @@
 
 下图按基数与价值把指标分成四个象限。你应当先从第 3 象限入手，找出那些成本高却没人用的指标。对于落在第 4 象限的指标，重新评估其粒度与 label 架构，能为「有价值但基数高」的指标和 label 带来很好的回报。
 
-{{< figure src="/images/posts/grafana/1036-how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes/01-cardinality-quadrant.svg"
-    caption="按基数与使用价值划分的四象限：第 3 象限（高基数、无价值）可直接丢弃，第 4 象限（高基数、高价值）应通过降粒度、改 label 架构来压缩，而不是一刀切删掉。" >}}
+![按基数与使用价值划分的四象限：第 3 象限（高基数、无价值）可直接丢弃，第 4 象限（高基数、高价值）应通过降粒度、改 label 架构来压缩，而不是一刀切删掉。](/images/posts/grafana/1036-how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes/01-cardinality-quadrant.svg)
 
 #### 识别高基数指标与 label
 
-Grafana Cloud Pro 与 Advanced 方案包含一套[基数管理 dashboard](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)，用于识别高基数指标与 label，并指导你的优化工作。
+Grafana Cloud Pro 与 Advanced 方案包含一套[基数管理 dashboard](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)，用于识别高基数指标与 label，并指导你的优化工作。
 
 想了解更多如何用 Grafana dashboard 轻松监控基数，可以看：
 
-- [How to manage cardinality with out-of-the-box dashboards in Grafana Cloud](/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
-- [Analyzing metrics usage with cardinality management dashboards](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
+- [How to manage cardinality with out-of-the-box dashboards in Grafana Cloud](https://grafana.com/blog/2022/02/28/how-to-manage-cardinality-with-out-of-the-box-dashboards-in-grafana-cloud/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
+- [Analyzing metrics usage with cardinality management dashboards](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
 
-如果你是 Grafana Cloud 用户，想进一步了解指标优化，[联系我们](/contact?pg=blog&plcmt=body-txt&aud=cost-opt)。
+如果你是 Grafana Cloud 用户，想进一步了解指标优化，[联系我们](https://grafana.com/contact?pg=blog&plcmt=body-txt&aud=cost-opt)。
 
 #### 发现未被使用的指标
 
-[Mimirtool](/docs/mimir/latest/operators-guide/tools/mimirtool/?pg=blog&plcmt=body-txt) 是一个开源工具，可用于识别 Mimir、Prometheus 或兼容 Prometheus 的数据库中那些没有被 dashboard、告警或 recording rule 使用的指标。Mimirtool 通过命令行执行，会生成一个包含未使用指标的 JSON 文件。
+[Mimirtool](https://grafana.com/docs/mimir/latest/operators-guide/tools/mimirtool/?pg=blog&plcmt=body-txt) 是一个开源工具，可用于识别 Mimir、Prometheus 或兼容 Prometheus 的数据库中那些没有被 dashboard、告警或 recording rule 使用的指标。Mimirtool 通过命令行执行，会生成一个包含未使用指标的 JSON 文件。
 
 如果某些指标完全未被使用，且临时查询或未来项目不需要它们，就可以安全地丢弃。
 
 在这些文档里可以了解更多关于用 Mimirtool 识别未使用指标的内容：
 
-- [How to quickly find unused metrics and get more value from Grafana Cloud](/blog/2021/07/02/how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/?pg=blog&plcmt=body-txt)
-- [Analyzing and reducing metrics usage with Grafana Mimirtool](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-analysis-mimirtool/?pg=blog&plcmt=body-txt)
+- [How to quickly find unused metrics and get more value from Grafana Cloud](https://grafana.com/blog/2021/07/02/how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/?pg=blog&plcmt=body-txt)
+- [Analyzing and reducing metrics usage with Grafana Mimirtool](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-analysis-mimirtool/?pg=blog&plcmt=body-txt)
 
 ### 2. 弄清哪些团队对指标增长负责
 
@@ -93,7 +92,7 @@ Grafana Cloud Advanced 包含 Usage Insights，帮助你识别环境中基数的
 
 想了解更多关于用 usage group 监控指标分配的内容，可以看这篇博客：
 
-- [Grafana usage insights: How to track who is sending what metrics to your stack in Grafana Cloud](/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=blog&plcmt=body-txt)
+- [Grafana usage insights: How to track who is sending what metrics to your stack in Grafana Cloud](https://grafana.com/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=blog&plcmt=body-txt)
 
 ### 3. 开始优化指标
 
@@ -111,7 +110,7 @@ Grafana Cloud Advanced 包含 Usage Insights，帮助你识别环境中基数的
 
 想了解更多关于调整 `scrape_interval` 的内容，可以看我们的文档：
 
-- [Changing your metrics scrape interval](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/changing-scrape-interval/?pg=blog&plcmt=body-txt)
+- [Changing your metrics scrape interval](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/changing-scrape-interval/?pg=blog&plcmt=body-txt)
 
 #### 检查 histogram
 
@@ -133,7 +132,7 @@ Histogram 让你能理解某个量的分布。这个分布的精度由 histogram
 
 想了解更多关于减少 Prometheus 指标用量与 relabel 配置的内容，可以看我们的文档：
 
-- [Reducing Prometheus metrics usage with relabeling](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-reduction/?pg=blog&plcmt=body-txt)
+- [Reducing Prometheus metrics usage with relabeling](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-reduction/?pg=blog&plcmt=body-txt)
 
 #### 减少 label
 
@@ -182,16 +181,16 @@ my_metric_total{env="dev"} 11
 你可以在以下资源中了解更多关于 Prometheus recording rule 与 relabel 配置的内容：
 
 - [Prometheus recording rules](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/)
-- [Reducing Prometheus metrics usage with relabeling](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-reduction/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
-- [How relabeling in Prometheus works](/blog/2022/03/21/how-relabeling-in-prometheus-works/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
+- [Reducing Prometheus metrics usage with relabeling](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/usage-reduction/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
+- [How relabeling in Prometheus works](https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/?pg=how-to-manage-high-cardinality-metrics-in-prometheus-and-kubernetes&plcmt=in-text)
 
 ## 用 Grafana Cloud 了解更多 Prometheus 与 Kubernetes 中的指标管理
 
-想开始理解你环境中的基数、把成本归因到团队与环境、并优化指标成本，请[注册 Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。其中包含 14 天的 Grafana Cloud Pro 试用，你可以在自己的环境里试用基数管理 dashboard、usage group 以及其他技术。
+想开始理解你环境中的基数、把成本归因到团队与环境、并优化指标成本，请[注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。其中包含 14 天的 Grafana Cloud Pro 试用，你可以在自己的环境里试用基数管理 dashboard、usage group 以及其他技术。
 
-想了解更多如何在 Prometheus 与 Kubernetes 环境中控制指标成本，也可以点播我们的网络研讨会「[How to control metrics growth in Prometheus and Kubernetes with Grafana Cloud](/go/webinar/managing-rising-metrics-costs-and-cardinality-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
+想了解更多如何在 Prometheus 与 Kubernetes 环境中控制指标成本，也可以点播我们的网络研讨会「[How to control metrics growth in Prometheus and Kubernetes with Grafana Cloud](https://grafana.com/go/webinar/managing-rising-metrics-costs-and-cardinality-with-grafana-cloud/?pg=blog&plcmt=body-txt)」。
 
-如果你是 Grafana Cloud 用户，想知道我们如何在你的指标优化旅程中提供帮助，请[联系我们](/contact?pg=blog&plcmt=body-txt&aud=cost-opt)。
+如果你是 Grafana Cloud 用户，想知道我们如何在你的指标优化旅程中提供帮助，请[联系我们](https://grafana.com/contact?pg=blog&plcmt=body-txt&aud=cost-opt)。
 
 ---
 

@@ -25,12 +25,12 @@ Cloudflare Workers 是一个开发者平台，可把 serverless 函数、前端�
 
 [Cloudflare Workers](https://workers.cloudflare.com/product/workers-ai) 是一个开发者平台，可把 serverless 函数、前端、容器和数据库部署到覆盖全球 330 多个城市的网络中。然而随着应用规模增长，拥有合适的可观测性工具来排查问题、监控性能并在问题出现时收到告警，就变得至关重要。
 
-上个月，Cloudflare Workers 宣布支持[导出 OpenTelemetry logs 和 traces](https://blog.cloudflare.com/workers-tracing-now-in-open-beta/)，让你可以把这些数据直接发送到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)。通过采用 [OpenTelemetry Protocol](https://opentelemetry.io/)（OTLP）作为传输层，并在两个平台上都提供简便的配置流程，你可以把 Workers 应用的 traces 和 logs 直接流入你的 Grafana Cloud stack。
+上个月，Cloudflare Workers 宣布支持[导出 OpenTelemetry logs 和 traces](https://blog.cloudflare.com/workers-tracing-now-in-open-beta/)，让你可以把这些数据直接发送到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。通过采用 [OpenTelemetry Protocol](https://opentelemetry.io/)（OTLP）作为传输层，并在两个平台上都提供简便的配置流程，你可以把 Workers 应用的 traces 和 logs 直接流入你的 Grafana Cloud stack。
 
-新的 [Cloudflare Workers 集成（面向 Grafana Cloud）](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-cloudflare-workers/?pg=blog&plcmt=body-txt)提供预置仪表盘，让你能快速可视化数据并从中获得价值。这包括按请求位置、耗时等属性下钻到 traces 和 logs 的能力。把数据发送到 Grafana Cloud 后，你可以使用：
+新的 [Cloudflare Workers 集成（面向 Grafana Cloud）](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-cloudflare-workers/?pg=blog&plcmt=body-txt)提供预置仪表盘，让你能快速可视化数据并从中获得价值。这包括按请求位置、耗时等属性下钻到 traces 和 logs 的能力。把数据发送到 Grafana Cloud 后，你可以使用：
 
-- [Grafana Cloud Traces](/products/cloud/traces/?pg=blog&plcmt=body-txt)，由 [Grafana Tempo](/docs/tempo/latest/?pg=blog&plcmt=body-txt) 驱动，提供分布式追踪能力，可跟随一个请求穿过你的 Worker
-- [Grafana Cloud Logs](/products/cloud/logs/?pg=blog&plcmt=body-txt)，由 [Grafana Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 驱动，存储日志以便你集中检索
+- [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=blog&plcmt=body-txt)，由 [Grafana Tempo](https://grafana.com/docs/tempo/latest/?pg=blog&plcmt=body-txt) 驱动，提供分布式追踪能力，可跟随一个请求穿过你的 Worker
+- [Grafana Cloud Logs](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)，由 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 驱动，存储日志以便你集中检索
 
 ## 开箱即用的 traces、logs 和仪表盘
 

@@ -222,8 +222,7 @@ Peak memory usage: 47.25 GiB.
 
 这个引擎的工作方式是定期轮询 bucket、跟踪其中存在的文件，并把状态存在 ClickHouse Keeper 节点里。默认情况下，每次轮询取到的文件列表会与已存储的列表比对，从而识别出新文件。上图展示了新文件如何被处理（并加入 Keeper）以及插入到队列表中。队列表本身并不存储数据，但[增量物化视图](https://clickhouse.com/docs/materialized-view/incremental-materialized-view)可以订阅它，在把行插入到可查询的表之前做转换。
 
-{{< figure src="/images/posts/clickhouse/blog-0094-announcing-ruby-gem-analytics-powered-by-clickhouse/01-flow.svg"
-    caption="RubyGems 下载日志的摄取链路：Ruby Central 每小时把 gzip NDJSON 推到 GCS，S3Queue 表引擎轮询发现新文件并交给增量物化视图，最终写入原始表与日聚合表。" >}}
+![RubyGems 下载日志的摄取链路：Ruby Central 每小时把 gzip NDJSON 推到 GCS，S3Queue 表引擎轮询发现新文件并交给增量物化视图，最终写入原始表与日聚合表。](/images/posts/clickhouse/blog-0094-announcing-ruby-gem-analytics-powered-by-clickhouse/01-flow.svg)
 
 要搭建我们的管道，只需要两条 DDL 命令——一条建队列，另一条建增量物化视图，由它订阅变更并把结果推送到上面的 downloads 表。
 

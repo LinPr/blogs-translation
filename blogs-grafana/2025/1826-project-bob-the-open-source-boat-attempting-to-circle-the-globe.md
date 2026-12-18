@@ -23,7 +23,7 @@ Andrew McCalip 的工作与卫星和航天器相关，所以他并不是那种�
 
 [Project Bob](https://www.projectbob.xyz/) 的目标是成为第一艘完成环球航行的自主航行船。开源工具将实时监控这条 14 英尺长的太阳能船只上的每一项细节——从电量到位置与航向。它还会用船上摄像头、传感器与一根 Starlink 天线，通过自定义的 Grafana Cloud dashboard 向公众直播视频与遥测数据。
 
-McCalip 在他最近的 [GrafanaCON 2025 演讲](/events/grafanacon/2025/monitor-project-bob-droneship-with-grafana-and-tailscale/?pg=blog&plcmt=body-txt)中分享了 Project Bob 的故事，展示了今天的开源软件在应对真实工程挑战时的力量。
+McCalip 在他最近的 [GrafanaCON 2025 演讲](https://grafana.com/events/grafanacon/2025/monitor-project-bob-droneship-with-grafana-and-tailscale/?pg=blog&plcmt=body-txt)中分享了 Project Bob 的故事，展示了今天的开源软件在应对真实工程挑战时的力量。
 
 「我其实已经有 10 年没怎么写过软件了，」他说。「所以我回来一看，发现已经有这么一整套庞大而精彩的工具生态，这是我上一次做软件时还不存在的。」
 

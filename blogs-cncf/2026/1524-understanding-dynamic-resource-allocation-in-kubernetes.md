@@ -358,8 +358,7 @@ metadata:
 
 下图是本篇用到的 DRA 对象与调度路径之间的关系：
 
-{{< figure src="/images/posts/cncf/1524-understanding-dynamic-resource-allocation-in-kubernetes/01-object-model.svg"
-    caption="DRA 的分配链路：DRA driver 为每个节点发布 ResourceSlice（设备清单与属性/容量），Pod 通过 ResourceClaim 或 ResourceClaimTemplate 声明需求，kube-scheduler 的 DRA 插件按 DeviceClass 与 CEL 选择器在 ResourceSlice 中挑选设备，kubelet 再把它注入容器。" >}}
+![DRA 的分配链路：DRA driver 为每个节点发布 ResourceSlice（设备清单与属性/容量），Pod 通过 ResourceClaim 或 ResourceClaimTemplate 声明需求，kube-scheduler 的 DRA 插件按 DeviceClass 与 CEL 选择器在 ResourceSlice 中挑选设备，kubelet 再把它注入容器。](/images/posts/cncf/1524-understanding-dynamic-resource-allocation-in-kubernetes/01-object-model.svg)
 
 ## 动手实践 DRA
 
@@ -865,8 +864,7 @@ kubectl delete -f lab04.yaml
 
 下图把两种模式的差异并排放一下：
 
-{{< figure src="/images/posts/cncf/1524-understanding-dynamic-resource-allocation-in-kubernetes/02-device-plugin-vs-dra.svg"
-    caption="Device Plugin 把同类设备当作可计数的整数资源，只能靠节点标签与亲和性间接筛选；DRA 把每台设备的属性与容量暴露成 ResourceSlice，由调度器按 CEL 表达式精确匹配并直接分配。" >}}
+![Device Plugin 把同类设备当作可计数的整数资源，只能靠节点标签与亲和性间接筛选；DRA 把每台设备的属性与容量暴露成 ResourceSlice，由调度器按 CEL 表达式精确匹配并直接分配。](/images/posts/cncf/1524-understanding-dynamic-resource-allocation-in-kubernetes/02-device-plugin-vs-dra.svg)
 
 ## 小结
 

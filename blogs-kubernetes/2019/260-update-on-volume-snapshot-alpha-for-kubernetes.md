@@ -62,8 +62,7 @@ CSI external-snapshotter sidecar 容器的 [v1.x.x 版本](https://github.com/ku
 
 在最初的 alpha 版本中，快照不支持指定回收策略。删除快照对象总是导致快照被删除。在 Kubernetes v1.13 中，新增了快照内容的 `DeletionPolicy`。它让管理员可以配置：当 `VolumeSnapshot` 对象被删除后，与之绑定的 `VolumeSnapshotContent` 会怎样。卷快照的 `DeletionPolicy` 可以是 `Retain` 或 `Delete`。如果未指定值，默认值取决于该 `SnapshotContent` 对象是通过静态绑定还是动态供给创建的。
 
-{{< figure src="/images/posts/kubernetes/260-update-on-volume-snapshot-alpha-for-kubernetes/01-snapshot-objects.svg"
-    caption="快照的父子对象链：VolumeSnapshot 与 VolumeSnapshotContent 成对绑定，真正的数据在 CSI driver 背后的存储系统里，删除父对象时由 DeletionPolicy 决定内容对象去留。" >}}
+![快照的父子对象链：VolumeSnapshot 与 VolumeSnapshotContent 成对绑定，真正的数据在 CSI driver 背后的存储系统里，删除父对象时由 DeletionPolicy 决定内容对象去留。](/images/posts/kubernetes/260-update-on-volume-snapshot-alpha-for-kubernetes/01-snapshot-objects.svg)
 
 ### Retain
 
@@ -71,7 +70,7 @@ CSI external-snapshotter sidecar 容器的 [v1.x.x 版本](https://github.com/ku
 
 ### Delete
 
-`Delete` 策略会启用自动删除：既从 Kubernetes 删除绑定的 `VolumeSnapshotContent` 对象，也删除外部基础设施中对应的存储资产（例如 AWS EBS 快照或 GCE PD 快照等）。动态供给的快照会继承其 [`VolumeSnapshotClass`](/docs/concepts/storage/volume-snapshot-classes/) 的删除策略，该策略默认为 `Delete`。管理员应当按期望的保留策略配置 `VolumeSnapshotClass`。对于单个 `VolumeSnapshotContent`，可以在创建之后通过 patch 对象来改变策略。
+`Delete` 策略会启用自动删除：既从 Kubernetes 删除绑定的 `VolumeSnapshotContent` 对象，也删除外部基础设施中对应的存储资产（例如 AWS EBS 快照或 GCE PD 快照等）。动态供给的快照会继承其 [`VolumeSnapshotClass`](https://kubernetes.io/docs/concepts/storage/volume-snapshot-classes/) 的删除策略，该策略默认为 `Delete`。管理员应当按期望的保留策略配置 `VolumeSnapshotClass`。对于单个 `VolumeSnapshotContent`，可以在创建之后通过 patch 对象来改变策略。
 
 下面的示例演示如何检查一个动态供给的 `VolumeSnapshotContent` 的删除策略。
 

@@ -25,12 +25,11 @@
 
 处在 NFT 世界最前沿的公司之一，是区块链游戏工作室 [Dapper Labs](https://www.dapperlabs.com/)。他们利用区块链打造令人上瘾的游戏（比如 [CryptoKitties](https://www.cryptokitties.co/)）、验证数字收藏品的真伪，并为体育明星和音乐艺人运营粉丝代币。他们的数字交易卡系统 [NBA Top Shot](https://nbatopshot.com/) 已经完成了大约 1900 万笔交易。
 
-在「NFT 狂热」的氛围中，Dapper Labs 不得不超大规模扩张，以满足全球对加密收藏品的需求。公司的首席 SRE、兼 IT、安全与 SRE 团队的工程经理 Andrew Burian 很清楚：没有可观测性，公司不可能繁荣。于是在 2019 年，他搭建了一套可观测性栈，核心监控工具包括 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)、PagerDuty、[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)、Kubernetes 和 Google Cloud Platform。
+在「NFT 狂热」的氛围中，Dapper Labs 不得不超大规模扩张，以满足全球对加密收藏品的需求。公司的首席 SRE、兼 IT、安全与 SRE 团队的工程经理 Andrew Burian 很清楚：没有可观测性，公司不可能繁荣。于是在 2019 年，他搭建了一套可观测性栈，核心监控工具包括 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)、PagerDuty、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)、Kubernetes 和 Google Cloud Platform。
 
-{{< figure src="/images/posts/grafana/869-how-dapper-labs-uses-grafana-cloud-to-meet-the-global-demand-of-nft-mania/01-stack.svg"
-    caption="Dapper Labs 的可观测性链路：Kubernetes on GCP 上的服务产出指标、日志和 trace，统一汇入 Grafana Cloud 做查询与留存，告警再由 PagerDuty 分发给 on-call。" >}}
+![Dapper Labs 的可观测性链路：Kubernetes on GCP 上的服务产出指标、日志和 trace，统一汇入 Grafana Cloud 做查询与留存，告警再由 PagerDuty 分发给 on-call。](/images/posts/grafana/869-how-dapper-labs-uses-grafana-cloud-to-meet-the-global-demand-of-nft-mania/01-stack.svg)
 
-截至目前，Dapper Labs 的 SRE 团队监控着 400 万以上活跃 series，换算下来大约是每分钟 1200 万个数据点。日志用 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)、trace 用 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)，Dapper Labs 把所有可观测性数据都汇聚到 Grafana Cloud。
+截至目前，Dapper Labs 的 SRE 团队监控着 400 万以上活跃 series，换算下来大约是每分钟 1200 万个数据点。日志用 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)、trace 用 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)，Dapper Labs 把所有可观测性数据都汇聚到 Grafana Cloud。
 
 ## 巨大的回报
 
@@ -58,7 +57,7 @@ Burian 对 Dapper Labs 可观测性的整体愿景很简单：「真正的成功
 
 Burian 对公司的监控现状「从没这么满意过」，并计划在未来几个月到几年里，用 Grafana Tempo 更深入地做 tracing。他补充道：「从这里开始只会越来越好。」
 
-*想了解更多 Dapper Labs 的可观测性历程，请阅读他们的完整[成功案例](/success/dapper-labs?pg=blog&plcmt=body-txt)，并按需点播 Andrew Burian 在 [GrafanaCONline 2021 上的演讲](/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=blog&plcmt=in-text)。*
+*想了解更多 Dapper Labs 的可观测性历程，请阅读他们的完整[成功案例](https://grafana.com/success/dapper-labs?pg=blog&plcmt=body-txt)，并按需点播 Andrew Burian 在 [GrafanaCONline 2021 上的演讲](https://grafana.com/go/grafanaconline/2021/dapper-labs-grafana-cloud/?pg=blog&plcmt=in-text)。*
 
 ## 总结
 

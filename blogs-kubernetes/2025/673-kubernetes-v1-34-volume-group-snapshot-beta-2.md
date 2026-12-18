@@ -20,7 +20,7 @@
 
 ---
 
-卷组快照随着 Kubernetes 1.27 版本作为 Alpha 特性[引入](/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)，并在 Kubernetes 1.32 版本[进入 Beta](/blog/2024/12/18/kubernetes-1-32-volume-group-snapshot-beta/)。最近发布的 Kubernetes v1.34 把这份支持推进到了第二个 beta。卷组快照的支持依赖一套[面向组快照的扩展 API](https://kubernetes-csi.github.io/docs/group-snapshot-restore-feature.html#volume-group-snapshot-apis)。这些 API 让用户可以对一组卷拍摄崩溃一致性（crash consistent）快照。在底层，Kubernetes 使用标签选择器（label selector）把多个 PersistentVolumeClaim 归为一组再执行快照。一个关键目标是：让你把这组快照恢复到新的卷上，并基于这个崩溃一致的恢复点把工作负载找回来。
+卷组快照随着 Kubernetes 1.27 版本作为 Alpha 特性[引入](https://kubernetes.io/blog/2023/05/08/kubernetes-1-27-volume-group-snapshot-alpha/)，并在 Kubernetes 1.32 版本[进入 Beta](https://kubernetes.io/blog/2024/12/18/kubernetes-1-32-volume-group-snapshot-beta/)。最近发布的 Kubernetes v1.34 把这份支持推进到了第二个 beta。卷组快照的支持依赖一套[面向组快照的扩展 API](https://kubernetes-csi.github.io/docs/group-snapshot-restore-feature.html#volume-group-snapshot-apis)。这些 API 让用户可以对一组卷拍摄崩溃一致性（crash consistent）快照。在底层，Kubernetes 使用标签选择器（label selector）把多个 PersistentVolumeClaim 归为一组再执行快照。一个关键目标是：让你把这组快照恢复到新的卷上，并基于这个崩溃一致的恢复点把工作负载找回来。
 
 这项新特性只支持 [CSI](https://kubernetes-csi.github.io/docs/) 卷驱动。
 
@@ -32,11 +32,11 @@
 
 下图是卷组快照从 API 对象到存储系统的创建链路：
 
-{{< figure src="/images/posts/kubernetes/673-kubernetes-v1-34-volume-group-snapshot-beta-2/01-create-flow.svg" caption="用户先按 label selector 定义 VolumeGroupSnapshot，csi-snapshotter 汇总组内 PVC 后调用 CSI 的 CreateVolumeGroupSnapshot，由存储系统一次性打出一组崩溃一致快照。" >}}
+![用户先按 label selector 定义 VolumeGroupSnapshot，csi-snapshotter 汇总组内 PVC 后调用 CSI 的 CreateVolumeGroupSnapshot，由存储系统一次性打出一组崩溃一致快照。](/images/posts/kubernetes/673-kubernetes-v1-34-volume-group-snapshot-beta-2/01-create-flow.svg)
 
 下图对比了这次状态字段的替换：
 
-{{< figure src="/images/posts/kubernetes/673-kubernetes-v1-34-volume-group-snapshot-beta-2/02-status-fields.svg" caption="v1beta1 的 VolumeSnapshotHandlePairList 无法承载单个成员快照的恢复大小，v1beta2 换成 VolumeSnapshotInfoList 后信息才放得下。" >}}
+![v1beta1 的 VolumeSnapshotHandlePairList 无法承载单个成员快照的恢复大小，v1beta2 换成 VolumeSnapshotInfoList 后信息才放得下。](/images/posts/kubernetes/673-kubernetes-v1-34-volume-group-snapshot-beta-2/02-status-fields.svg)
 
 已有的 `v1beta1` API 对象会由 conversion webhook 转换为新的 `v1beta2` API 对象。
 

@@ -67,8 +67,7 @@ IT 市场上做 DR 能力的方案有几十种，既有云厂商内置的，比�
 
 下图是这套「计划—演练—修订」的年度闭环：
 
-{{< figure src="/images/posts/cncf/127-disaster-recovery-plan-how-to-make-sure-youre-prepared-for-the-worst/01-drp-loop.svg"
-    caption="DRP 的年度闭环：盘点组件与目标 → 写计划并入库 → 年度 dry-run 实跑 → 验证新站点，演练中发现的过期镜像与失效步骤回流到文档修订。" >}}
+![DRP 的年度闭环：盘点组件与目标 → 写计划并入库 → 年度 dry-run 实跑 → 验证新站点，演练中发现的过期镜像与失效步骤回流到文档修订。](/images/posts/cncf/127-disaster-recovery-plan-how-to-make-sure-youre-prepared-for-the-worst/01-drp-loop.svg)
 
 *这其实正是我们期望的状态。另一只靴子掉下来时保持冷静。*
 

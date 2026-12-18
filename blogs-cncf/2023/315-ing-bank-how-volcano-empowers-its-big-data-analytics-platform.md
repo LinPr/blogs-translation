@@ -79,7 +79,7 @@ ING 正在从 Hadoop 迁移到 Kubernetes。他们在作业管理与多框架支
 
 两种资源划分方式的差别如下：
 
-{{< figure src="/images/posts/cncf/315-ing-bank-how-volcano-empowers-its-big-data-analytics-platform/02-static-vs-dynamic.svg" caption="静态划分把同一批物理资源切成互不相通的两半，任何一侧的高峰都只能干等；动态共享让闲置资源按优先级与压力在批任务与在线服务之间流动。" >}}
+![静态划分把同一批物理资源切成互不相通的两半，任何一侧的高峰都只能干等；动态共享让闲置资源按优先级与压力在批任务与在线服务之间流动。](/images/posts/cncf/315-ing-bank-how-volcano-empowers-its-big-data-analytics-platform/02-static-vs-dynamic.svg)
 
 Volcano 是为 Kubernetes 开发的批调度引擎，具备以下能力：
 
@@ -93,7 +93,7 @@ Volcano 在批调度方面补齐了 Kubernetes 的能力。自 Apache Spark 3.3 
 
 下图是一次批作业从提交到落地的路径：
 
-{{< figure src="/images/posts/cncf/315-ing-bank-how-volcano-empowers-its-big-data-analytics-platform/01-scheduling-flow.svg" caption="Spark 作业先进入带权重与限额的 Volcano 队列，volcano-scheduler 按 DRF 计算的主导资源份额排序、必要时抢占，最后 bind 到节点由 kubelet 拉起 Pod。" >}}
+![Spark 作业先进入带权重与限额的 Volcano 队列，volcano-scheduler 按 DRF 计算的主导资源份额排序、必要时抢占，最后 bind 到节点由 kubelet 拉起 Pod。](/images/posts/cncf/315-ing-bank-how-volcano-empowers-its-big-data-analytics-platform/01-scheduling-flow.svg)
 
 ## 重点特性
 

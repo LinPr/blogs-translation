@@ -30,7 +30,7 @@
 
 在数据平面上，一次服务间调用会依次穿过两侧的 sidecar，业务代码完全不感知这层拦截：
 
-{{< figure src="/images/posts/cncf/136-networking-with-a-service-mesh-use-cases-best-practices-and-comparison-of-top-mesh-options/01-request-path.svg" caption="请求路径：前端 sidecar 把出向流量劫持进 mTLS 隧道，后端 sidecar 解密后本地转发给业务进程——所有路由、熔断、延迟注入都发生在这两跳之间。" >}}
+![请求路径：前端 sidecar 把出向流量劫持进 mTLS 隧道，后端 sidecar 解密后本地转发给业务进程——所有路由、熔断、延迟注入都发生在这两跳之间。](/images/posts/cncf/136-networking-with-a-service-mesh-use-cases-best-practices-and-comparison-of-top-mesh-options/01-request-path.svg)
 
 先从最常见的场景说起。
 

@@ -79,8 +79,7 @@ AI/ML 负载的兴起给 Kubernetes 带来了新挑战。这类负载往往高�
 
 下图展示了这条链路上的参与者：
 
-{{< figure src="/images/posts/kubernetes/654-navigating-failures-in-pods-with-devices/01-scheduling-chain.svg"
-    caption="一次带设备的 Pod 创建横跨三个组件：device plugin、kubelet、scheduler。六个动作之间的每一次交互（注册、上报容量、绑定、调用 Allocate）都可能中断，而中断的表现往往只是「Pod 起不来」。" >}}
+![一次带设备的 Pod 创建横跨三个组件：device plugin、kubelet、scheduler。六个动作之间的每一次交互（注册、上报容量、绑定、调用 Allocate）都可能中断，而中断的表现往往只是「Pod 起不来」。](/images/posts/kubernetes/654-navigating-failures-in-pods-with-devices/01-scheduling-chain.svg)
 
 由于参与者众多且彼此互联，其中的每一个组件、每一条连接都可能经历中断。这导致许多被当成故障的异常情况，并可能造成严重的工作负载中断：
 
@@ -134,7 +133,7 @@ Kubernetes 的目标是让这些组件之间的交互尽可能可靠。kubelet �
 
 另一种处理设备故障的 DIY 方式是对失败设备做逐 Pod 的反应。这种做法适用于实现为 Job 的*训练*负载。
 
-Pod 可以为设备故障定义特殊的错误码。例如，每当遇到意外的设备行为，Pod 就以一个特殊退出码退出。然后 Pod failure policy 可以以特殊方式处理这次设备故障。详见[使用 Pod 失败策略处理可重试与不可重试的 Pod 失败](/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
+Pod 可以为设备故障定义特殊的错误码。例如，每当遇到意外的设备行为，Pod 就以一个特殊退出码退出。然后 Pod failure policy 可以以特殊方式处理这次设备故障。详见[使用 Pod 失败策略处理可重试与不可重试的 Pod 失败](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
 
 对 Job 使用 *Pod failure policy* 方案存在一些问题：
 
@@ -222,8 +221,7 @@ Kubernetes 基础设施领域最容易理解，而且对于即将到来的从 De
 
 考虑这个场景：一个大型训练 job 需要 512 个 Pod 才能运行，其中一个 Pod 失败了。这意味着所有 Pod 都必须被中断并重新同步，才能重启失败的 step。总体上最高效的做法，通常是尽可能原地重启以复用 Pod，同时替换失败的 Pod 以清除它的错误状态。如下图所示：
 
-{{< figure src="/images/posts/kubernetes/654-navigating-failures-in-pods-with-devices/02-gang-restart.svg"
-    caption="gang 训练里一个 Pod 失败会让整个 step 失效；恢复路径的关键是「原地重启 511 个、替换 1 个」，从而复用已分配的设备与已经拉取的镜像，而不是整体删除重建。" >}}
+![gang 训练里一个 Pod 失败会让整个 step 失效；恢复路径的关键是「原地重启 511 个、替换 1 个」，从而复用已分配的设备与已经拉取的镜像，而不是整体删除重建。](/images/posts/kubernetes/654-navigating-failures-in-pods-with-devices/02-gang-restart.svg)
 
 这个场景是可以实现的，但由于 Kubernetes 缺少某些扩展点，所有实现它的方案都很脆弱。把这些扩展点加入 Kubernetes 以实现该场景，已在路线图之上。
 

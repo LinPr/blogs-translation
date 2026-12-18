@@ -47,7 +47,7 @@
 
 联邦测试文档更详细地描述了这些步骤。运行 e2e 测试与上传结果的脚本，简化了贡献新联邦测试任务的工作。至于搭建自动化测试任务、准备合适的 Kubernetes 部署环境的具体做法，则留给读者按自己的偏好决定。对使用 Jenkins 的组织来说，GCE 与 GKE 测试的 jenkins-job-builder 配置可以作为有用的示例。
 
-{{< figure src="/images/posts/kubernetes/085-bringing-end-to-end-kubernetes-testing-to-azure-2/01-flow.svg" caption="nightly 任务是一条单向流水线：kube-up.sh 在 Azure 上把集群装起来，e2e 跑完后由 upload-to-gcs.sh 把结果推到一个公共 bucket，看板脚本再从这里读取——上传格式与看板消费格式必须严格对齐，否则数据进了桶也不会出现在看板上。" >}}
+![nightly 任务是一条单向流水线：kube-up.sh 在 Azure 上把集群装起来，e2e 跑完后由 upload-to-gcs.sh 把结果推到一个公共 bucket，看板脚本再从这里读取——上传格式与看板消费格式必须严格对齐，否则数据进了桶也不会出现在看板上。](/images/posts/kubernetes/085-bringing-end-to-end-kubernetes-testing-to-azure-2/01-flow.svg)
 
 **回顾**
 

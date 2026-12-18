@@ -20,7 +20,7 @@
 
 价目表回答不了「同样一份分析负载，哪套仓库每美元性能最高」，因为各家对「计算资源」的定义、计量方式和容量定价都不一样。这篇文章的做法是把变量控制住：同一份生产来源的匿名数据集、同一套 43 条查询、同样的三种规模，各系统都用各自的原生存储格式、不做针对性调优，然后用 CostBench 把实测运行时间折算成可比成本。结论随规模放大而变得越来越单调——1B 行时五套系统还算挤在一个象限里，到 100B 行时只有 ClickHouse Cloud 没被推出「又快又便宜」的区域。读这篇要注意两点：这是厂商自测，且只比计算成本，平台功能面完全不同；但方法论和结果 JSON 都是公开可复现的，这点可以自己验证。
 
-{{< figure src="/images/posts/clickhouse/blog-0413-cloud-data-warehouses-cost-performance-comparison/01-flow.svg" caption="CostBench 的折算链路：同一份负载跑出原始运行时间后，逐家套用真实计算计费规则（credit / DBU / slot / RPU），得到统一成本，再以运行时间 × 成本归一化排名。" >}}
+![CostBench 的折算链路：同一份负载跑出原始运行时间后，逐家套用真实计算计费规则（credit / DBU / slot / RPU），得到统一成本，再以运行时间 × 成本归一化排名。](/images/posts/clickhouse/blog-0413-cloud-data-warehouses-cost-performance-comparison/01-flow.svg)
 
 ---
 
@@ -38,7 +38,7 @@
 
 价目表回答不了这个问题。
 
-[它们做不到](/blog/how-cloud-data-warehouses-bill-you)。不同厂商对计算的计量方式不同、对容量的定价方式不同、对「计算资源」的定义也不同，这让它们的数字在面值上根本无法比较。
+[它们做不到](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you)。不同厂商对计算的计量方式不同、对容量的定价方式不同、对「计算资源」的定义也不同，这让它们的数字在面值上根本无法比较。
 
 所以我们把**同一份**源自生产的分析负载，跑遍了五大云数据仓库：
 
@@ -59,7 +59,7 @@
 想要细节、图表和方法论，往下读。
 
 > **可复现的管线**：
-> 本文所有结果都由 [CostBench](/blog/how-cloud-data-warehouses-bill-you#before-we-dive-in-how-we-calculate-costs-with-costbench) 生成，那是我们开源且完全可复现的基准测试管线。CostBench 把各家真实的**计算**计费模型套用到原始运行时间上，因此成本对比既准确又可验证。
+> 本文所有结果都由 [CostBench](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#before-we-dive-in-how-we-calculate-costs-with-costbench) 生成，那是我们开源且完全可复现的基准测试管线。CostBench 把各家真实的**计算**计费模型套用到原始运行时间上，因此成本对比既准确又可验证。
 >
 > **存储不是重点**：
 > CostBench 也会计算每套系统的**存储成本**，但本文不强调这部分，因为存储定价简单、各家相近，且相对计算成本对分析负载而言可以忽略。
@@ -77,7 +77,7 @@
 
 （原文此处嵌入了一个交互式基准浏览器，可直接在页面上切换厂商、档位、集群规模与数据集规模。在线原文：<https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison>）
 
-如果你想了解这些数字是怎么产出的，全部细节都记录在文末的[附录](/blog/cloud-data-warehouses-cost-performance-comparison#appendix-benchmark-methodology)里。
+如果你想了解这些数字是怎么产出的，全部细节都记录在文末的[附录](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#appendix-benchmark-methodology)里。
 
 我们先看各系统在每个规模下的表现，从 1B 行开始。
 
@@ -89,15 +89,15 @@
 >
 > 今天的分析负载动辄在数百亿、数千亿甚至数万亿行上运行。[Tesla 向 ClickHouse 灌入了**超过一千万亿行**](https://clickhouse.com/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse#proving-the-system-at-scale)做压力测试，而 [ClickPy](https://clickpy.clickhouse.com/)——我们的 Python 客户端遥测数据集——已经超过[两万亿行](https://sql.clickhouse.com/?query=U0VMRUNUCiAgICAgICAgZm9ybWF0UmVhZGFibGVRdWFudGl0eShzdW0oY291bnQpKSBBUyB0b3RhbCwgdW5pcUV4YWN0KHByb2plY3QpIGFzIHByb2plY3RzIEZST00gcHlwaS5weXBpX2Rvd25sb2Fkcw&run_query=true)。
 
-下面的[散点图](/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 10 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
+下面的[散点图](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 10 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
 
 *（为了清晰我们直接隐藏了刻度标签，数据点的位置完全准确。上面的交互式基准浏览器展示了完整的数值坐标轴。）*
 
 ![Blog-Costs.008.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_008_3d74ce58e7.png)
 
-*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。）*
+*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。）*
 
-在 1B 行规模下，图表呈现出 3 个清晰的行为[象限](/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)。
+在 1B 行规模下，图表呈现出 3 个清晰的行为[象限](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)。
 
 | 分类 | 系统 / 档位 | 运行时间 | 成本 |
 |---|---|---|---|
@@ -116,7 +116,7 @@
 | 慢 & 低成本 | **Databricks（2X-Small）** | [约 712 秒](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/databricks/results_1B/clickbench_2X-Small_enriched.json) | [约 $0.55](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/databricks/results_1B/clickbench_2X-Small_enriched.json) |
 | 慢 & 低成本 | **Snowflake（X-Small）** | [约 785 秒](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/snowflake/results_1B/xs_enriched.json) | [约 $0.65](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/snowflake/results_1B/xs_enriched.json) |
 
-为了直接比较成本效率，下面的图表把运行时间和成本折叠成一个成本性能分（[定义见方法论](/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)）：
+为了直接比较成本效率，下面的图表把运行时间和成本折叠成一个成本性能分（[定义见方法论](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)）：
 
 ![Blog-Costs.009.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_009_18d232f919.png)
 
@@ -134,15 +134,15 @@
 
 ## 10B 行：裂缝开始显现
 
-下面的[散点图](/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 100 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
+下面的[散点图](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 100 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
 
 *（如前所述，为了视觉清晰我们隐藏了刻度标签，数据点位置仍反映真实底层数值。上面的交互式基准浏览器包含完整数值坐标轴。）*
 
 ![Blog-Costs.011.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_011_a2429a91bc.png)
 
-*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。）*
+*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。）*
 
-在 10B 行规模下，第一次真正的分化出现了。随着运行时间拉长、成本上升，各系统开始漂出「快 & 低成本」[象限](/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)。
+在 10B 行规模下，第一次真正的分化出现了。随着运行时间拉长、成本上升，各系统开始漂出「快 & 低成本」[象限](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)。
 
 | 分类 | 系统 / 档位 | 运行时间 | 成本 |
 |---|---|---|---|
@@ -162,7 +162,7 @@
 | 慢 & 高成本 | **Redshift Serverless（128 RPU）** | [约 1,068 秒](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/redshift-serverless/results_10B/enriched_10b.json) | [约 $13.58](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/redshift-serverless/results_10B/enriched_10b.json) |
 | 慢 & 高成本 | **Databricks（2X-Small）** | [约 17,558 秒（4.9 小时）](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/databricks/results_10B/clickbench_2X-Small_enriched.json) | [约 $13.66](https://github.com/ClickHouse/CostBench/blob/9455db619f29f5141b35f9efd93025867af1f56c/databricks/results_10B/clickbench_2X-Small_enriched.json) |
 
-再看[成本性能分](/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)，差距就毫不含糊了：
+再看[成本性能分](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)，差距就毫不含糊了：
 
 ![Blog-Costs.012.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_012_7d7df43431.png)
 
@@ -180,13 +180,13 @@
 
 ## 100B 行：真正的压力测试
 
-下面的[散点图](/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 1000 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
+下面的[散点图](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-to-read-the-scatter-plot-charts)展示了五套系统在 1000 亿行 ClickBench 跑批下的总运行时间（横轴）与总计算成本（纵轴）。
 
 *（如前所述，为了视觉清晰我们隐藏了刻度标签，数据点位置仍反映真实底层数值。上面的交互式基准浏览器包含完整数值坐标轴。）*
 
 ![Blog-Costs.014.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_014_291362ced8.png)
 
-*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。**由于两个轴都是对数刻度，纵向和横向的跳变比看起来更大。**）*
+*（图中展示的配置覆盖了每个引擎的完整光谱；[细节见附录](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#what-configurations-we-compare)。**由于两个轴都是对数刻度，纵向和横向的跳变比看起来更大。**）*
 
 在 100B 行规模下，分化变得戏剧化。即便在这个规模，ClickHouse Cloud 仍是唯一稳稳留在「快 & 低成本」区域的系统。
 
@@ -207,7 +207,7 @@
 
 *（Snowflake 和 Databricks 的最小仓库规格没有列在这里；在 100B 行下它们会跑上好几天，远超本次比较的范围。）*
 
-而[成本性能分](/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)视图让这个差距无法被忽略：
+而[成本性能分](https://clickhouse.com/blog/cloud-data-warehouses-cost-performance-comparison#how-we-measure-overall-cost-performance-ranking)视图让这个差距无法被忽略：
 
 ![Blog-Costs.015.png](https://cms.clickhouse-dev.com:1337/uploads/Blog_Costs_015_a93e315273.png)
 
@@ -265,19 +265,19 @@ ClickHouse Cloud 没有这样的天花板。
 
 *为保持结果公平与可复现，我们遵循标准的 [ClickBench 规则](https://github.com/ClickHouse/ClickBench/?tab=readme-ov-file#overview)：不做调优、不做引擎专属优化、不修改计算资源的最小/最大配置。这确保所有结果反映的是各系统开箱即用的表现，没有手工调参或针对负载的技巧（例如用物化视图预计算聚合）。*
 
-为了让计费模型互不兼容的各系统之间结果可比，我们用了配套文章里的 [CostBench 框架](/blog/how-cloud-data-warehouses-bill-you#before-we-dive-in-how-we-calculate-costs-with-costbench)。它取每条查询的原始运行时间，套用每个厂商真实的计算定价模型，产出一份统一数据集，包含每套系统上每条查询的**运行时间与计算成本**，外加**存储成本和系统元数据**。
+为了让计费模型互不兼容的各系统之间结果可比，我们用了配套文章里的 [CostBench 框架](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#before-we-dive-in-how-we-calculate-costs-with-costbench)。它取每条查询的原始运行时间，套用每个厂商真实的计算定价模型，产出一份统一数据集，包含每套系统上每条查询的**运行时间与计算成本**，外加**存储成本和系统元数据**。
 
 ### 我们比较哪些配置
 
 虽然交互式基准浏览器允许你比较*所有*档位和集群规模，但在本文里我们保持比较简单一致：
 
-* **[Snowflake](/blog/how-cloud-data-warehouses-bill-you#snowflake) 和 [Databricks](/blog/how-cloud-data-warehouses-bill-you#databricks-sql-serverless)**：各包含三个仓库规格——**最小**、**中等**和**最大的** Enterprise 级规格——以覆盖它们的完整实用光谱。*（更多 Snowflake 专属细节，包括 Gen 2 仓库、QAS 和新的仓库规格，见下面的说明。）*
+* **[Snowflake](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#snowflake) 和 [Databricks](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#databricks-sql-serverless)**：各包含三个仓库规格——**最小**、**中等**和**最大的** Enterprise 级规格——以覆盖它们的完整实用光谱。*（更多 Snowflake 专属细节，包括 Gen 2 仓库、QAS 和新的仓库规格，见下面的说明。）*
 
-* **[ClickHouse Cloud](/blog/how-cloud-data-warehouses-bill-you#clickhouse-cloud)**：ClickHouse Cloud 没有固定的仓库形态，所以不存在「小 / 中 / 大」档位。我们改为对每种数据集规模使用**一套固定的 ClickHouse Cloud Enterprise 级配置**。
+* **[ClickHouse Cloud](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#clickhouse-cloud)**：ClickHouse Cloud 没有固定的仓库形态，所以不存在「小 / 中 / 大」档位。我们改为对每种数据集规模使用**一套固定的 ClickHouse Cloud Enterprise 级配置**。
 
-* **[BigQuery](/blog/how-cloud-data-warehouses-bill-you#bigquery)**：BigQuery 在图表中出现两次，因为它是一个完全 serverless 的系统、没有集群规模的概念，但提供两种计费模型。我们跑一次负载（基础容量 2000 slots），然后用两种方式给同样的运行时间定价：Enterprise（按**slot 容量**计费）和 **On-demand**（按扫描 TiB 计费）。
+* **[BigQuery](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#bigquery)**：BigQuery 在图表中出现两次，因为它是一个完全 serverless 的系统、没有集群规模的概念，但提供两种计费模型。我们跑一次负载（基础容量 2000 slots），然后用两种方式给同样的运行时间定价：Enterprise（按**slot 容量**计费）和 **On-demand**（按扫描 TiB 计费）。
 
-* **[Redshift Serverless](/blog/how-cloud-data-warehouses-bill-you#redshift-serverless)**：Redshift Serverless 只出现一次，因为它同样没有仓库规格或档位。我们使用**默认的 128 RPU 基础配置**。
+* **[Redshift Serverless](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you#redshift-serverless)**：Redshift Serverless 只出现一次，因为它同样没有仓库规格或档位。我们使用**默认的 128 RPU 基础配置**。
 
 在适用的情况下，所有定价都取自同一个云厂商和区域（AWS us-east）；BigQuery 是例外，使用 GCP us-east。
 
@@ -316,7 +316,7 @@ Snowflake 的 [Interactive warehouses](https://docs.snowflake.com/en/user-guide/
 
 **我们假设所有系统都以完美的按秒粒度计费计算资源。**
 
-现实中，如[配套文章](/blog/how-cloud-data-warehouses-bill-you)详述的那样：
+现实中，如[配套文章](https://clickhouse.com/blog/how-cloud-data-warehouses-bill-you)详述的那样：
 
 * Snowflake、Databricks 和 ClickHouse Cloud 只在空闲超时之后才停止计费，而且当仓库/服务在运行时，各自都有 **1 分钟的最短计费**。
 

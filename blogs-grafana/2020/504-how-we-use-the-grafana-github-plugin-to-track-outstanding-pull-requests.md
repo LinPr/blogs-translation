@@ -23,7 +23,7 @@
 
 ## GitHub 数据源
 
-首先，我们很高兴宣布 [GitHub 数据源](/grafana/plugins/grafana-github-datasource?pg=how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests&plcmt=in-text)的第一个版本正式发布。源码在 [github.com/grafana/github-datasource](https://github.com/grafana/github-datasource)，欢迎提交贡献、功能需求和 bug 报告。
+首先，我们很高兴宣布 [GitHub 数据源](https://grafana.com/grafana/plugins/grafana-github-datasource?pg=how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests&plcmt=in-text)的第一个版本正式发布。源码在 [github.com/grafana/github-datasource](https://github.com/grafana/github-datasource)，欢迎提交贡献、功能需求和 bug 报告。
 
 借助 GitHub 数据源，Grafana 用户可以可视化 GitHub API 中的数据。其中一些能力包括：
 
@@ -96,7 +96,7 @@ GitHub 数据也可以用作变量。例如，我们可以建一个 `Repositorie
 
 发版和打 tag 往往是一次部署的起点，尤其在 Kubernetes 里，这些事件具体发生在哪一刻经常很难确认。
 
-有了 Annotations，你可以很轻松地把「某次 release 是什么时候推的」标出来，并看清它和你 [Prometheus](/oss/prometheus/?pg=how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests&plcmt=in-text) 查询之间的关系。
+有了 Annotations，你可以很轻松地把「某次 release 是什么时候推的」标出来，并看清它和你 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests&plcmt=in-text) 查询之间的关系。
 
 用 GitHub 数据源创建 annotation，和创建面板查询、变量查询没有任何区别。
 
@@ -123,7 +123,7 @@ GitHub 数据也可以用作变量。例如，我们可以建一个 `Repositorie
 
 > 💡 **译注**：这里的算式值得自己推一遍，因为它决定了「面板能不能随便加」。分页上限 100 条、额度 5,000 次/小时，意味着单个 token 每小时最多能翻 50 万条记录——听起来很多，但这是一次面板刷新内的共享预算，而 Grafana 每块面板、每个变量、每次自动刷新都在独立消耗它。缓存之所以是必需品而非优化项：同一个 `Pull Requests` 查询既被 Singlestat 用、又被 annotation 用，不去重就等于把额度乘以使用次数。
 
-{{< figure src="/images/posts/grafana/504-how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/01-query-path.svg" caption="GitHub 插件的查询路径：面板、变量、annotation 共用同一条查询链路，插件本身不做存储，每一跳都在消耗 token 额度。" >}}
+![GitHub 插件的查询路径：面板、变量、annotation 共用同一条查询链路，插件本身不做存储，每一跳都在消耗 token 额度。](/images/posts/grafana/504-how-we-use-the-grafana-github-plugin-to-track-outstanding-pull-requests/01-query-path.svg)
 
 ### 历史数据
 

@@ -25,7 +25,7 @@
 
 [PromCon](http://promcon.io) 本周在德国慕尼黑举办，Grafana Labs 很荣幸既赞助又在这场出色的会议上演讲。如果你没能到场，可以看[录制好的直播](https://promcon.io/2018-munich/stream/)，并在下面的博客汇总里下载幻灯片。左起：Tom Wilkie 与 David Kaltschmidt 正在为演讲做准备。
 
-我们还想祝贺 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text) 项目从孵化阶段进入[毕业](https://www.cncf.io/announcement/2018/08/09/prometheus-graduates/)，成为 CNCF 的正式项目！
+我们还想祝贺 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text) 项目从孵化阶段进入[毕业](https://www.cncf.io/announcement/2018/08/09/prometheus-graduates/)，成为 CNCF 的正式项目！
 
 希望你喜欢本周的文章与插件更新汇总。如果你看到某篇文章适合放进后续的 TimeShift，请[联系我们](mailto:hello@grafana.com)。
 
@@ -66,7 +66,7 @@
 
 #### Grafana 插件更新
 
-本周有两个新面板要展示，另外 Clickhouse 数据源插件有一个更新。我们把插件的更新做得很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text) 上一键更新。
+本周有两个新面板要展示，另外 Clickhouse 数据源插件有一个更新。我们把插件的更新做得很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text) 上一键更新。
 
 ```
             NEW PLUGIN
@@ -138,7 +138,7 @@
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_56&pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_56&pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_56&pg=timeshiftgrafanabuzz-1w-issue-56&plcmt=in-text)。
 
 ## 总结
 

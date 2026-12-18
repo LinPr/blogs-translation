@@ -118,7 +118,7 @@ ContainerStatus:
 
 下图把两者的字段差异摆在一起看，缺口就在右侧那两行「by design 缺失」的字段上：
 
-{{< figure src="/images/posts/cncf/1485-what-kubectl-debug-doesnt-tell-you-the-silent-evidence-gap/01-status-compare.svg" caption="ContainerStatus 与 EphemeralContainerStatus 的字段对比：普通容器靠 lastState 和 restartCount 把上一次终止记录留在 API 里，临时容器因为「失败不重启」的语义，这两个字段被设计性地排除，于是退出码只能活在当前 state 里。" >}}
+![ContainerStatus 与 EphemeralContainerStatus 的字段对比：普通容器靠 lastState 和 restartCount 把上一次终止记录留在 API 里，临时容器因为「失败不重启」的语义，这两个字段被设计性地排除，于是退出码只能活在当前 state 里。](/images/posts/cncf/1485-what-kubectl-debug-doesnt-tell-you-the-silent-evidence-gap/01-status-compare.svg)
 
 引入临时容器是为了在不影响 Pod 生命周期保证的前提下支持调试。它们的设计明确回避了重启语义，这也影响了它们在 Kubernetes API 中状态暴露的方式。Kubernetes 规范把临时容器定义为
 

@@ -64,8 +64,7 @@ Kubernetes 提供了一套在哪都一样的便利抽象，让你可以把应用
 
 下图把两种边界画法并排放在一起，左边是云上，右边是裸金属：
 
-{{< figure src="/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/01-cloud-vs-metal.svg"
-    caption="同一个 Kubernetes API，两种边界：云上把持久卷与负载均衡交给集群外的基础设施，裸金属上只能让它们跑在集群内，系统的复杂度因此完全不同。" >}}
+![同一个 Kubernetes API，两种边界：云上把持久卷与负载均衡交给集群外的基础设施，裸金属上只能让它们跑在集群内，系统的复杂度因此完全不同。](/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/01-cloud-vs-metal.svg)
 
 你自己判断：在云上，要更新一个节点，通常是删掉这台虚拟机（甚至直接用 `kubectl delete node`），然后让节点管理工具基于不可变镜像创建一台新的。新节点加入集群，然后作为一个节点「就这么工作了」——这是 Kubernetes 世界里非常简单、也非常常用的模式。很多集群每隔几分钟就订购一批新虚拟机，纯粹是因为它们能用更便宜的 spot 实例。但当你面对的是一台物理服务器时，你没法直接删掉重建：它往往还跑着某些集群服务、存着数据，更新流程也复杂得多。
 
@@ -120,7 +119,7 @@ cat config.yaml | docker run --rm -i -v /dev:/dev --privileged "ghcr.io/siderola
 
 但问题来了：你怎么把这个刚做出来的镜像送到节点上？
 
-我考虑 PXE 引导这件事已经有一段时间了。比如我两年前写过[文章](/blog/2021/12/22/kubernetes-in-kubernetes-and-pxe-bootable-server-farm/)介绍过的 **Kubefarm** 项目，就完全是用这个思路构建的。可惜它帮不上你部署那个承载其他集群的「第一父集群」。所以现在我们准备了一套方案，让你用同样的 PXE 路子把这件事做出来。
+我考虑 PXE 引导这件事已经有一段时间了。比如我两年前写过[文章](https://kubernetes.io/blog/2021/12/22/kubernetes-in-kubernetes-and-pxe-bootable-server-farm/)介绍过的 **Kubefarm** 项目，就完全是用这个思路构建的。可惜它帮不上你部署那个承载其他集群的「第一父集群」。所以现在我们准备了一套方案，让你用同样的 PXE 路子把这件事做出来。
 
 本质上你要做的，只是在容器里[临时运行](https://cozystack.io/docs/get-started/) **DHCP** 和 **PXE** 服务。然后节点就会从你的镜像引导，你再用一个 Debian 风格的脚本帮自己引导节点。
 
@@ -132,8 +131,7 @@ cat config.yaml | docker run --rm -i -v /dev:/dev --privileged "ghcr.io/siderola
 
 下图是从裸金属到可用集群的完整引导链路：
 
-{{< figure src="/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/02-provisioning.svg"
-    caption="引导链路：imager 预先打好内核模块，容器化的 DHCP/PXE 服务让节点通过网络加载镜像，talos-bootstrap 负责把集群拉起来并输出 kubeconfig。" >}}
+![引导链路：imager 预先打好内核模块，容器化的 DHCP/PXE 服务让节点通过网络加载镜像，talos-bootstrap 负责把集群拉起来并输出 kubeconfig。](/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/02-provisioning.svg)
 
 ## 交付系统组件
 
@@ -177,8 +175,7 @@ cozy-victoria-metrics-operator   victoria-metrics-operator   4m1s   True    Rele
 
 这些组件不是人工逐个安装的，而是由 FluxCD 从 Git 仓库拉取清单后逐个投递：
 
-{{< figure src="/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/03-fluxcd-delivery.svg"
-    caption="在新集群里装一次 FluxCD，它读取 Git 仓库中的 HelmRelease，把 cert-manager、Cilium、KubeVirt 等系统组件逐个收敛到期望状态。" >}}
+![在新集群里装一次 FluxCD，它读取 Git 仓库中的 HelmRelease，把 cert-manager、Cilium、KubeVirt 等系统组件逐个收敛到期望状态。](/images/posts/kubernetes/571-diy-create-your-own-cloud-with-kubernetes-part-1/03-fluxcd-delivery.svg)
 
 > 💡 **译注**：为什么这里强调「装一次 FluxCD」而不是「装一堆 Helm chart」？因为裸金属上的云平台本身就是一台需要反复重建的机器：节点会坏、集群会重装、租户集群会不断被创建。如果组件是手工 `helm install` 进去的，那么每次重建都要靠人回忆「上次装了什么、用了哪些参数」；而把清单放进 Git、让 FluxCD 去收敛，集群的状态就有了唯一可复现的来源，重建只是把同一份清单再喂给一个新集群而已。
 
@@ -186,7 +183,7 @@ cozy-victoria-metrics-operator   victoria-metrics-operator   4m1s   True    Rele
 
 最终你得到一个高度可复现的环境，可以交给任何人，并且确信它会按预期运行。这正是 [Cozystack](https://github.com/aenix-io/cozystack) 项目在做的事，你完全可以免费试用。
 
-在接下来的文章里，我会讨论[如何让 Kubernetes 准备好运行虚拟机](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-2/)以及[如何一键运行 Kubernetes 集群](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-3/)。敬请期待，会很有意思！
+在接下来的文章里，我会讨论[如何让 Kubernetes 准备好运行虚拟机](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-2/)以及[如何一键运行 Kubernetes 集群](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-3/)。敬请期待，会很有意思！
 
 ---
 

@@ -75,8 +75,7 @@
 
 这四条支柱是基础，类似「十诫」。整套哲学都建立在这些原则之上，并被所有 GitOps 工具共享——听起来像个邪教，不是吗？玩笑归玩笑，正是这种方法和一致性，塑造了当下我们在大规模场景中以最简单、最容易的方式交付部署与管理组件的方法，而这恰好很契合 Kubernetes 生态。
 
-{{< figure src="/images/posts/cncf/997-how-to-ace-the-certified-gitops-associate-cgoa-exam/01-domains.svg"
-    caption="CGOA 五大考纲域：术语、原则与模式合计 70%，工具只占 14%——复习重心应该放在概念而不是某个工具的按钮上。" >}}
+![CGOA 五大考纲域：术语、原则与模式合计 70%，工具只占 14%——复习重心应该放在概念而不是某个工具的按钮上。](/images/posts/cncf/997-how-to-ace-the-certified-gitops-associate-cgoa-exam/01-domains.svg)
 
 好，到这里我们已经很兴奋，想直接冲进考场，但该从哪里开始准备，尤其是在完全没有经验的时候？
 

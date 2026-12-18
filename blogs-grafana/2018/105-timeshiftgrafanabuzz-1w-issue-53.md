@@ -45,7 +45,7 @@
 
 #### 博客圈精选
 
-[**Grafana 如何帮助 PingCAP 排障 TiDB 部署**](/grafana/ping-cap-case-study?utm_source=blog&utm_campaign=timeshift_53&pg=timeshiftgrafanabuzz-1w-issue-53&plcmt=in-text)：一份案例研究，讲 PingCAP 如何用 Grafana 诊断并排障他们开源 TiDB 集群上的上千个指标。
+[**Grafana 如何帮助 PingCAP 排障 TiDB 部署**](https://grafana.com/grafana/ping-cap-case-study?utm_source=blog&utm_campaign=timeshift_53&pg=timeshiftgrafanabuzz-1w-issue-53&plcmt=in-text)：一份案例研究，讲 PingCAP 如何用 Grafana 诊断并排障他们开源 TiDB 集群上的上千个指标。
 
 [**用 Stream Analytics job 把 Azure 日志送进 Grafana**](https://www.linkedin.com/pulse/azure-log-grafana-using-stream-analytics-jobs-matthieu-rossi/)：学习如何用 Azure Stream Analytics job 把数据导出到 Azure SQL，并在 Grafana 里可视化。
 
@@ -109,7 +109,7 @@ Tom 还会分享一些把 Prometheus 监控榨出最大价值的小技巧，包�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_53&pg=timeshiftgrafanabuzz-1w-issue-53&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_53&pg=timeshiftgrafanabuzz-1w-issue-53&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_53&pg=timeshiftgrafanabuzz-1w-issue-53&plcmt=in-text)。
 
 ## 总结
 

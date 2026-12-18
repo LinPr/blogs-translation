@@ -41,7 +41,7 @@ Claude Code、OpenAI Codex、Gemini CLI、Qwen Code、OpenCode 这类工具带�
 > 💡 **译注**：OpenTelemetry（简称 OTel）提供了统一的三类信号（signal）：metrics、logs、traces，以及统一的传输协议 OTLP。工具只要支持 OTLP，就能把数据发给任何兼容后端，无需为每个后端单独写集成代码。
 
 在我的上一篇文章
-**[《AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack》](/blog/ai-agents-observability/)** 中，
+**[《AI Agents Observability with OpenTelemetry and the VictoriaMetrics Stack》](https://victoriametrics.com/blog/ai-agents-observability/)** 中，
 我介绍了用自动插桩库监控 AI Agent 的基础知识。
 今天我想聚焦在命令行形式的 vibe coding 工具上，看看如何为它们配置可观测性，
 以及它们开箱即用提供了哪些丰富的遥测数据。
@@ -113,11 +113,11 @@ VictoriaMetrics Stack 为所有可观测性信号提供了一套完整、统一�
 ```
 
 快速搭建指引（包括 Docker Compose 与 Helm 配置）
-请参考我**[上一篇关于 AI Agent 可观测性的文章](/blog/ai-agents-observability/#environment-setup)**。
+请参考我**[上一篇关于 AI Agent 可观测性的文章](https://victoriametrics.com/blog/ai-agents-observability/#environment-setup)**。
 
 最省事的起步方式是在 **[VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp)** 中创建部署。
 托管版 VictoriaMetrics 现在已经可用，托管版 VictoriaLogs 的支持也即将推出。
-如果你想做 PoC，请[联系我们](/contact-us/)。
+如果你想做 PoC，请[联系我们](https://victoriametrics.com/contact-us/)。
 否则，你也可以直接[注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp) 免费试用（无需信用卡）。
 
 ## 逐个工具配置

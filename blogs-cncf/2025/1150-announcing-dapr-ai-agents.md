@@ -101,8 +101,7 @@ Dapr Agents 保证 Agentic 工作流中执行的所有 activity 都会跑到完�
 
 下图是这套框架的分层结构：
 
-{{< figure src="/images/posts/cncf/1150-announcing-dapr-ai-agents/01-agent-layers.svg"
-    caption="Dapr Agents 的分层：业务侧只写 Agent 角色与工具，持久化、并发与容错由 Dapr Workflow、virtual actor 与 state store 承担。" >}}
+![Dapr Agents 的分层：业务侧只写 Agent 角色与工具，持久化、并发与容错由 Dapr Workflow、virtual actor 与 state store 承担。](/images/posts/cncf/1150-announcing-dapr-ai-agents/01-agent-layers.svg)
 
 ## 构建 LLM 任务工作流
 

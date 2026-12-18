@@ -27,7 +27,7 @@
 
 考虑到会议周里每一天都有重要的事情发生，团队干脆决定把更新写成日记的形式！那么，下面就开始了……
 
-{{< figure src="/images/posts/cncf/275-the-litmuschaos-diary-from-kubecon-cloudnativecon-north-america-2022/01-week-timeline.svg" caption="LitmusChaos 在 KubeCon NA 2022 的一周：从 3.0 Beta 发布、首届 Chaos Day，到用户案例、跨项目集成与维护者分享。" >}}
+![LitmusChaos 在 KubeCon NA 2022 的一周：从 3.0 Beta 发布、首届 Chaos Day，到用户案例、跨项目集成与维护者分享。](/images/posts/cncf/275-the-litmuschaos-diary-from-kubecon-cloudnativecon-north-america-2022/01-week-timeline.svg)
 
 ## 10 月 24 日，周一
 

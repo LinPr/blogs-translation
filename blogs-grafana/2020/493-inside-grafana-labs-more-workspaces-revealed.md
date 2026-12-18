@@ -20,9 +20,9 @@
 
 ---
 
-Grafana Labs 是一家 remote-first 公司，我们的[团队成员](/about/team/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)一直是[在家办公](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)的老手。而我们对待个人空间的认真程度，和对待[自定义 Grafana dashboard](/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text) 一样。
+Grafana Labs 是一家 remote-first 公司，我们的[团队成员](https://grafana.com/about/team/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)一直是[在家办公](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)的老手。而我们对待个人空间的认真程度，和对待[自定义 Grafana dashboard](https://grafana.com/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text) 一样。
 
-距离我们第一次[偷看](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)几个开发 Grafana 版本和[产品](/grafana/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)的工位，已经过去一年多了。这期间团队长大了（我们还在[招人](/about/careers/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)！），新的家庭办公室也设计好了——是时候再来看一眼 Grafana Labs 的魔法是在哪儿发生的了。
+距离我们第一次[偷看](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)几个开发 Grafana 版本和[产品](https://grafana.com/grafana/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)的工位，已经过去一年多了。这期间团队长大了（我们还在[招人](https://grafana.com/about/careers/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)！），新的家庭办公室也设计好了——是时候再来看一眼 Grafana Labs 的魔法是在哪儿发生的了。
 
 ## Tom Wilkie，产品副总裁
 
@@ -48,7 +48,7 @@ Grafana Labs 是一家 remote-first 公司，我们的[团队成员](/about/team
 
 Grafana 那张贴纸两者都算。
 
-桌子旁边（没入镜）还有一台台式机——Arch Linux / Windows 双系统——用来干重活：今年早些时候它直播了 [GrafanaCONline](/about/events/grafanacon/2020/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)。业余时间我用它打游戏，偶尔玩玩 3D 开发工具。
+桌子旁边（没入镜）还有一台台式机——Arch Linux / Windows 双系统——用来干重活：今年早些时候它直播了 [GrafanaCONline](https://grafana.com/about/events/grafanacon/2020/?pg=inside-grafana-labs-more-workspaces-revealed&plcmt=in-text)。业余时间我用它打游戏，偶尔玩玩 3D 开发工具。
 
 外设方面，我用一把很现代的 Apple Keyboard 和一只非常老派的 Microsoft「Wheel Mouse Optical」（还在 USB 1.1 上）。后者在我桌上待了快二十年。你还会看到一只 Logitech M570 轨迹球，我用它做更依赖鼠标的操作（读作：3D）。
 

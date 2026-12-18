@@ -82,8 +82,7 @@ KEDA 把伸缩所需的基础设施全都接过去替你管理，让你能按 30
 
 下图是这条伸缩链路的关键一环：
 
-{{< figure src="/images/posts/cncf/116-why-alibaba-cloud-uses-keda-for-application-autoscaling/01-keda-chain.svg"
-    caption="KEDA 只负责把外部事件转成 external metrics 并创建 HPA，真正的副本数计算仍由 HPA 完成。" >}}
+![KEDA 只负责把外部事件转成 external metrics 并创建 HPA，真正的副本数计算仍由 HPA 完成。](/images/posts/cncf/116-why-alibaba-cloud-uses-keda-for-application-autoscaling/01-keda-chain.svg)
 
 > 💡 **译注**：为什么 KEDA 要复用 HPA 而不是自己写一个伸缩控制器？因为 HPA 已经是 `kube-controller-manager` 里跑了很多年的控制循环，扩缩容速率限制、Pod 就绪判定、`status` 上报这些行为都被生态（kubectl、监控、运维手册）依赖了。KEDA 若另起一套，集群里就会出现两种语义不同的伸缩行为。复用 HPA 后，KEDA 的额外工作只剩两件：把事件源抽象成 trigger，把指标通过 metrics adapter 暴露出去——这也是它能替换掉集群里唯一 metrics server 的资本。
 

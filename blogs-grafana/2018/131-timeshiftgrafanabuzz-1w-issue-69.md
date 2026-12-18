@@ -42,7 +42,7 @@
 
 #### 博客圈精选
 
-[**Grafana 5.3.3 与 4.6.5 发布，包含重要安全修复**](/blog/2018/11/13/grafana-5.3.3-and-4.6.5-released-with-important-security-fix/?utm_source=blog&utm_campaign=timeshift_69&pg=timeshiftgrafanabuzz-1w-issue-69&plcmt=in-text)：Grafana 5.3.3 本周发布，其中包含针对 4.1.0 到 5.3.2 之间所有 Grafana 安装的重要安全修复。在博客文章里了解修复详情，今天就升级。
+[**Grafana 5.3.3 与 4.6.5 发布，包含重要安全修复**](https://grafana.com/blog/2018/11/13/grafana-5.3.3-and-4.6.5-released-with-important-security-fix/?utm_source=blog&utm_campaign=timeshift_69&pg=timeshiftgrafanabuzz-1w-issue-69&plcmt=in-text)：Grafana 5.3.3 本周发布，其中包含针对 4.1.0 到 5.3.2 之间所有 Grafana 安装的重要安全修复。在博客文章里了解修复详情，今天就升级。
 
 [**用 Prometheus 与 Grafana 做云原生监控**](https://blog.kubernauts.io/cloud-native-monitoring-with-prometheus-and-grafana-9c8003ab9c7)：随着容器化的到来，传统的应用监控方式迅速过时。这篇文章带你走一遍现代监控栈的组件与配置。
 
@@ -166,7 +166,7 @@
             KubeCon + CloudNativeCon North America 2018 | 华盛顿州西雅图 - 2018 年 12 月 10–13 日：
             David Kaltschmidt：Grafana 走向完整可观测性的开源之路 —— Grafana 正在「走出墙外」。为了让它更适用于交互式调试，David 和他的团队已经集成了可观测性的两大支柱——指标和日志。他们目前正在加入 tracing，以补全故障响应体验。所有这些都为了把被 page 之后那关键几分钟的上下文切换成本降到最低。
 
-            这场演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](/oss/prometheus/) 提供指标。通过它的 histogram，可以提取请求延迟，用来为来自 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保你的日志聚合系统里的每一行都带上 span 和 trace ID，反过来也一样：把记录下来的值与 span 关联起来。
+            这场演讲会演示我们用来把数据关联起来的各种方法。[Prometheus](https://grafana.com/oss/prometheus/) 提供指标。通过它的 histogram，可以提取请求延迟，用来为来自 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保你的日志聚合系统里的每一行都带上 span 和 trace ID，反过来也一样：把记录下来的值与 span 关联起来。
 
             David 会展示这些开源部件应如何部署，才能达成一种完整的可观测性，并带来能节省宝贵时间的、体验良好的用户界面。
 
@@ -179,7 +179,7 @@
 
 这就是本期 TimeShift 的全部内容。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_69&pg=timeshiftgrafanabuzz-1w-issue-69&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_69&pg=timeshiftgrafanabuzz-1w-issue-69&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_69&pg=timeshiftgrafanabuzz-1w-issue-69&plcmt=in-text)。
 
 ## 总结
 

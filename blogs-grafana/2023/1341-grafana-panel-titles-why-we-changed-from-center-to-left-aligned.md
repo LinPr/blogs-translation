@@ -21,7 +21,7 @@
 
 ---
 
-我们试图通过 [Grafana 9.5 版本中重新设计的 panel header](/docs/grafana/latest/whatsnew/whats-new-in-v9-5/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text#redesigned-dashboard-panel-is-generally-available)来解决这些挑战。该重设计意在支撑这些年涌现出的各种 Grafana 用例。如今，我们重设计的 panel header 已被广泛用于 dashboard 之外的场景，包括我们的 [React 与 Angular panel](/developers/plugin-tools/migration-guides/migrate-angularjs-to-react/?pg=blog&plcmt=body-txt)；Grafana 的其他部分也开始整合它们。例如 [Grafana app 插件](/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)已成功采用新的 panel header，暗示了它可观的潜力。
+我们试图通过 [Grafana 9.5 版本中重新设计的 panel header](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v9-5/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text#redesigned-dashboard-panel-is-generally-available)来解决这些挑战。该重设计意在支撑这些年涌现出的各种 Grafana 用例。如今，我们重设计的 panel header 已被广泛用于 dashboard 之外的场景，包括我们的 [React 与 Angular panel](https://grafana.com/developers/plugin-tools/migration-guides/migrate-angularjs-to-react/?pg=blog&plcmt=body-txt)；Grafana 的其他部分也开始整合它们。例如 [Grafana app 插件](https://grafana.com/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)已成功采用新的 panel header，暗示了它可观的潜力。
 
 话虽如此，发布这个新的 panel 设计的过程就像坐过山车。我们收到社区各式各样的反应 —— 有对新改进的正面反馈，也有对适应新细节（比如标题位置）的不满。此外，我们听说这次重设计带来了学习成本，对长期使用 Grafana 的用户尤其如此。
 
@@ -49,7 +49,7 @@
 2. 为每个元素分配独立空间
 3. 让每个元素只对应一种鼠标交互
 
-第一个挑战是元素摆放。扫描 Grafana 中形形色色的 panel —— 从 dashboard 与 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 到 [app 插件](/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)与原生功能 —— 我们注意到它们有三个共同点：标题、操作区、可视化。
+第一个挑战是元素摆放。扫描 Grafana 中形形色色的 panel —— 从 dashboard 与 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 到 [app 插件](https://grafana.com/grafana/plugins/app-plugins/?pg=blog&plcmt=body-txt)与原生功能 —— 我们注意到它们有三个共同点：标题、操作区、可视化。
 
 我们意识到 panel 本质上就是一张卡片，而卡片是一种常见 UI 元素：标题在左、菜单在右。这个简单的观察指引我们把菜单放在右侧，也正是用户直觉上会去找的位置。
 
@@ -61,7 +61,7 @@
 
 我们确实意识到移动标题位置可能有风险。这与传统居中标题差异很大，而那是长期用户熟悉、并围绕其搭建了大量 dashboard 的布局。
 
-但我们发现，这种传统布局最终是对空间的不高效利用，也无法容纳越来越多在开发更复杂 panel 的社区成员。所以我们为重设计设定了更宏大的目标：*新的 panel header 应该对所有人都可用，无论他们做的是 dashboard、插件，还是用 [Grafana Scenes](/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text) 做的 [scenes](/developers/scenes/core-concepts/?pg=blog&plcmt=body-txt#scene)**。
+但我们发现，这种传统布局最终是对空间的不高效利用，也无法容纳越来越多在开发更复杂 panel 的社区成员。所以我们为重设计设定了更宏大的目标：*新的 panel header 应该对所有人都可用，无论他们做的是 dashboard、插件，还是用 [Grafana Scenes](https://grafana.com/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text) 做的 [scenes](https://grafana.com/developers/scenes/core-concepts/?pg=blog&plcmt=body-txt#scene)**。
 
 ### 技术挑战
 
@@ -81,9 +81,9 @@
 
 ## Grafana panel header：讨论仍在继续
 
-令我们兴奋的是，panel header 重设计的影响超出了最初预期，并在 Grafana 下一代[插件开发](/docs/grafana/latest/developers/plugins/?pg=blog&plcmt=body-txt)中发挥作用。更多增强正在路上，比如 [UI extensions](/developers/plugin-tools/ui-extensions/?pg=blog&plcmt=body-txt)。
+令我们兴奋的是，panel header 重设计的影响超出了最初预期，并在 Grafana 下一代[插件开发](https://grafana.com/docs/grafana/latest/developers/plugins/?pg=blog&plcmt=body-txt)中发挥作用。更多增强正在路上，比如 [UI extensions](https://grafana.com/developers/plugin-tools/ui-extensions/?pg=blog&plcmt=body-txt)。
 
-但我们很想听到你更多的想法。自从 Grafana 创造者 Torkel Ödegaard 在 10 年前[向 Grafana 提交第一个 commit](/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text)以来，我们一直重视社区反馈。我们想进一步了解你在新的、改进后的 Grafana panel header 上的具体体验。我们的重设计没有覆盖哪些用例？它在哪些地方表现优秀？为便于交流，我们提供了一个[社区链接](https://community.grafana.com/t/the-panel-title-is-not-centered/85506/?pg=blog&plcmt=body-txt)来收集你的宝贵洞察。
+但我们很想听到你更多的想法。自从 Grafana 创造者 Torkel Ödegaard 在 10 年前[向 Grafana 提交第一个 commit](https://grafana.com/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=grafana-panel-titles-why-we-changed-from-center-to-left-aligned&plcmt=in-text)以来，我们一直重视社区反馈。我们想进一步了解你在新的、改进后的 Grafana panel header 上的具体体验。我们的重设计没有覆盖哪些用例？它在哪些地方表现优秀？为便于交流，我们提供了一个[社区链接](https://community.grafana.com/t/the-panel-title-is-not-centered/85506/?pg=blog&plcmt=body-txt)来收集你的宝贵洞察。
 
 我们的方法是理解并评估用户与 panel header 的广泛交互方式。我们乐于了解更多用例，因为这能为关于未来发展的讨论提供输入。
 

@@ -21,13 +21,13 @@
 
 ---
 
-2020 年 3 月 16 日，Grafana Cloud 的托管 [Prometheus](/oss/prometheus/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text) 在向 Hosted Prometheus 服务的 London 区域写入时，出现了约 12 分钟的部分故障，导致数据存储延迟，但没有数据丢失。对受此事件影响的客户，我表示歉意。提供你们需要的监控工具是我们的职责，当它们不可用时，我们就是在给你们添麻烦。我们非常严肃地对待这次故障。这篇博客说明发生了什么、我们如何响应，以及我们正在做什么来确保它不再发生。
+2020 年 3 月 16 日，Grafana Cloud 的托管 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text) 在向 Hosted Prometheus 服务的 London 区域写入时，出现了约 12 分钟的部分故障，导致数据存储延迟，但没有数据丢失。对受此事件影响的客户，我表示歉意。提供你们需要的监控工具是我们的职责，当它们不可用时，我们就是在给你们添麻烦。我们非常严肃地对待这次故障。这篇博客说明发生了什么、我们如何响应，以及我们正在做什么来确保它不再发生。
 
 ## 背景
 
 Grafana Cloud Hosted Prometheus 服务基于 [Cortex](https://github.com/cortexproject/cortex) 构建，这是一个 CNCF 项目，目标是做出水平可扩展、高可用、多租户的 Prometheus 服务。
 
-2019 年 1 月，我们增加了这样的能力：把[成对的 HA Prometheus 副本](/blog/2019/10/03/deduping-ha-prometheus-samples-in-cortex/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)的指标发到同一个 Hosted Prometheus 实例，并在摄入时对这些指标去重。为了实现这一点，我们会记录「我们已选举接受写入」的那个副本的身份；如果连续 15 秒没看到这个副本的指标，我们就改为接受下一个收到写入的副本，从而切换「被选举」的副本。为了跟踪这些身份，我们使用 [etcd](https://etcd.io/)——一个基于 [raft](https://raft.github.io/) 的分布式键值存储，Kubernetes 也用它来存运行时与配置数据。
+2019 年 1 月，我们增加了这样的能力：把[成对的 HA Prometheus 副本](https://grafana.com/blog/2019/10/03/deduping-ha-prometheus-samples-in-cortex/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)的指标发到同一个 Hosted Prometheus 实例，并在摄入时对这些指标去重。为了实现这一点，我们会记录「我们已选举接受写入」的那个副本的身份；如果连续 15 秒没看到这个副本的指标，我们就改为接受下一个收到写入的副本，从而切换「被选举」的副本。为了跟踪这些身份，我们使用 [etcd](https://etcd.io/)——一个基于 [raft](https://raft.github.io/) 的分布式键值存储，Kubernetes 也用它来存运行时与配置数据。
 
 > 💡 **译注**：为什么要为「哪个副本在写」单独存一份状态，而不是让两个副本都写、查询时再去重？因为 Cortex 的去重发生在写入路径上（distributor 决定接收谁的数据），而不是读取时。这个「选举结果」必须是所有 distributor 实例共享的强一致状态，否则两个 distributor 各自认一个副本，同一份样本就会被写两次。用 etcd 而不是 Cortex 自己的 ring，是因为这份状态要跨 distributor 副本、且对一致性极其敏感；代价就是把 etcd 的可用性和客户端连接管理也拖进了写入的关键路径——后面故障正是从这个依赖里长出来的。
 
@@ -41,7 +41,7 @@ Grafana Cloud Hosted Prometheus 服务基于 [Cortex](https://github.com/cortexp
 
 ## 检测与恢复
 
-我们使用[基于 SLO 的告警](/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)，它在 11:31 通知了我们的值班工程师——距离问题开始整整 11 分钟。由于这个问题表现为 20% 的错误率，按这个速率要约 18 小时才会击穿我们的月度 SLA。
+我们使用[基于 SLO 的告警](https://grafana.com/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)，它在 11:31 通知了我们的值班工程师——距离问题开始整整 11 分钟。由于这个问题表现为 20% 的错误率，按这个速率要约 18 小时才会击穿我们的月度 SLA。
 
 受影响的 distributor 在 11:32 被重启，错误随之停止，事故结束。
 
@@ -69,15 +69,15 @@ cli, err := clientv3.New(clientv3.Config{
 
 > 💡 **译注**：把「优雅终止」和「死连接检测」分开看，是两个不同层面的问题。这次 Kubernetes 侧的问题即使修好，也只能减少「突然死亡」的概率，不能消除——机器会坏、网络会断。客户端 keepalive 修的是「无论如何都能在秒级发现对端已死」，这是更根本的一层；只做前者，等于把可用性寄托在运维不出错上。
 
-这次故障也不全是坏消息：我们重度依赖 [Grafana Loki](/oss/loki?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)——我们新的日志聚合系统——在故障期间、恢复过程中以及事后复盘中快速翻查日志。没有 Loki，我们不可能这么快、这么准地完成这些工作。这意味着我们用户侧的恢复时间更短，也意味着在压力巨大的阶段我们的心智负担更小。
+这次故障也不全是坏消息：我们重度依赖 [Grafana Loki](https://grafana.com/oss/loki?pg=how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup&plcmt=in-text)——我们新的日志聚合系统——在故障期间、恢复过程中以及事后复盘中快速翻查日志。没有 Loki，我们不可能这么快、这么准地完成这些工作。这意味着我们用户侧的恢复时间更短，也意味着在压力巨大的阶段我们的心智负担更小。
 
 ---
 
-{{< figure src="/images/posts/grafana/385-how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup/01-timeline.svg" caption="故障时间线：etcd leader 节点被升级强杀后新 leader 10 秒内就位，但 distributor 卡在旧连接上，11 分钟后才被 SLO 告警发现。" >}}
+![故障时间线：etcd leader 节点被升级强杀后新 leader 10 秒内就位，但 distributor 卡在旧连接上，11 分钟后才被 SLO 告警发现。](/images/posts/grafana/385-how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup/01-timeline.svg)
 
 上图把 12 分钟里发生的事按时间排开，值得注意的是三段空白：leader 切换只用了 10 秒，从切换完成到出现错误隔了约 60 秒（客户端要等一次调用超时才察觉），而告警又晚了 11 分钟。故障恢复靠的是重启，不是自愈。
 
-{{< figure src="/images/posts/grafana/385-how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup/02-keepalive.svg" caption="同一份连接在改动前后的差别：没有 keepalive 时客户端无法察觉对端已死，开启探针后 10 秒一次 PING 就能触发重连与新 leader 发现。" >}}
+![同一份连接在改动前后的差别：没有 keepalive 时客户端无法察觉对端已死，开启探针后 10 秒一次 PING 就能触发重连与新 leader 发现。](/images/posts/grafana/385-how-a-production-outage-in-grafana-clouds-hosted-prometheus-service-was-caused-by-a-bad-etcd-client-setup/02-keepalive.svg)
 
 ## 总结
 

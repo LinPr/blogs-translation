@@ -17,7 +17,7 @@
 
 ## 导读
 
-![图中为五位获奖者的 GitHub 头像](otel-community-awards-2026.png)（全文分 1 个小节展开。）
+![图中为五位获奖者的 GitHub 头像](<https://opentelemetry.io/blog/2026/otel-community-awards/otel-community-awards-2026.png)（全文分 1 个小节展开。）
 
 ---
 

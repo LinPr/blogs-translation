@@ -48,7 +48,7 @@ Grafana 4.6-beta-2 现已可用！Grafana 4.6.0-beta2 带来以下修复：
 
 [**安装 Graphite 与 Grafana 来展示 Centreon 的图**](http://www.bujarra.com/instalando-graphite-grafana-visualizar-las-graficas-centreon/)：这篇文章提供了一份分步指南，把你的 Centreon 数据送进 Graphite，再在 Grafana 里做可视化。
 
-[**Bit v. Byte 第 3 集：Metrics for the Win**](https://www.bitvbyte.com/)：Bit v. Byte 是一档新的每周播客，聊 Web 行业、正在流行与已经在用的工具和技术。这一集深入 metrics，讨论了 Grafana、[Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-18&plcmt=in-text) 以及 NGINX Amplify。
+[**Bit v. Byte 第 3 集：Metrics for the Win**](https://www.bitvbyte.com/)：Bit v. Byte 是一档新的每周播客，聊 Web 行业、正在流行与已经在用的工具和技术。这一集深入 metrics，讨论了 Grafana、[Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-18&plcmt=in-text) 以及 NGINX Amplify。
 
 [**Code-Quickie：用 Grafana 可视化供暖**](https://www.frombeyond.de/2017/code-quickie-heizung-visualisieren-mit-grafana/)：冬天要来了，Reinhard 想监控自家锅炉房的各项数据。这篇文章不只讲怎么把数据画出来，还介绍了你可以用在自己家里的各种设备和传感器。
 
@@ -76,7 +76,7 @@ Grafana 4.6-beta-2 现已可用！Grafana 4.6.0-beta2 带来以下修复：
 
 下图是 Geoloop 一帧的取数路径：数据仍然留在外部时序库里，面板只负责按游标取数、按要素上色。
 
-{{< figure src="/images/posts/grafana/055-timeshiftgrafanabuzz-1w-issue-18/01-geoloop-dataflow.svg" caption="Geoloop 的渲染循环：每一帧在时间轴上取一个时刻的值，按 GeoJSON 要素映射成颜色，然后游标前进重放——数据源、几何、渲染三者解耦。" >}}
+![Geoloop 的渲染循环：每一帧在时间轴上取一个时刻的值，按 GeoJSON 要素映射成颜色，然后游标前进重放——数据源、几何、渲染三者解耦。](/images/posts/grafana/055-timeshiftgrafanabuzz-1w-issue-18/01-geoloop-dataflow.svg)
 
 **立即安装**
 
@@ -108,7 +108,7 @@ Grafana 4.6-beta-2 现已可用！Grafana 4.6.0-beta2 带来以下修复：
 
 下图对比白名单命中与不命中的两条去向：
 
-{{< figure src="/images/posts/grafana/055-timeshiftgrafanabuzz-1w-issue-18/02-cookie-whitelist-proxy.svg" caption="Grafana 代理的 cookie 过滤：只有白名单内的 cookie 会被转发到数据源后端，其余在代理层就被剥掉，避免会话凭据外泄。" >}}
+![Grafana 代理的 cookie 过滤：只有白名单内的 cookie 会被转发到数据源后端，其余在代理层就被剥掉，避免会话凭据外泄。](/images/posts/grafana/055-timeshiftgrafanabuzz-1w-issue-18/02-cookie-whitelist-proxy.svg)
 
 ## 本周推文
 
@@ -138,7 +138,7 @@ Grafana 4.6-beta-2 现已可用！Grafana 4.6.0-beta2 带来以下修复：
 
 告诉我们我们做得如何。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_18&pg=timeshiftgrafanabuzz-1w-issue-18&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_18&pg=timeshiftgrafanabuzz-1w-issue-18&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_18&pg=timeshiftgrafanabuzz-1w-issue-18&plcmt=in-text)。
 
 ---
 

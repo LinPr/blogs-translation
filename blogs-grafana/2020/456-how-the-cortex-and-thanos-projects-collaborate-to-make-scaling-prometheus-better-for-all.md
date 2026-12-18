@@ -24,14 +24,14 @@
 [Cortex](https://cortexmetrics.io) 和 [Thanos](https://thanos.io) 是两个非常出色的 Prometheus 横向扩展方案，现在已有许多公司在生产环境大规模运行它们。这两个项目同属 [CNCF Sandbox](https://www.cncf.io/sandbox-projects/#)，但最初的技术路线与设计哲学并不相同：
 
 - Cortex 从第一天起就是为可扩展性和高性能设计的，而 Thanos 最初更关注运维简单与成本效益。
-- Thanos 可以增量上线——先在你的 [Prometheus](/oss/prometheus/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text) 服务旁边跑一个 Thanos sidecar，之后按需再加别的组件；Cortex 则是全有或全无（all-or-none）的哲学。
+- Thanos 可以增量上线——先在你的 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text) 服务旁边跑一个 Thanos sidecar，之后按需再加别的组件；Cortex 则是全有或全无（all-or-none）的哲学。
 - Cortex 基于 push 模型（Prometheus 服务 remote-write 到 Cortex），而最初的 Thanos 只有 pull 模型（Thanos querier 在查询时从 Prometheus 拉取 series）。
 
-{{< figure src="/images/posts/grafana/456-how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/01-compare.svg" caption="两条路线的初始分歧：Cortex 以扩展性优先、走 push 与独立索引库，Thanos 以运维简单优先、走 pull 与纯对象存储。" >}}
+![两条路线的初始分歧：Cortex 以扩展性优先、走 push 与独立索引库，Thanos 以运维简单优先、走 pull 与纯对象存储。](/images/posts/grafana/456-how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/01-compare.svg)
 
 但随着时间推移，两个项目开始互相学习、甚至互相影响，这些差异也缩小了。Thanos 现在可以通过新引入的 [receiver 组件](https://thanos.io/components/receive.md/)支持 push 模型，并在可扩展性和性能两方面做了大量改进。同样，Cortex 的运维复杂度也显著降低：我们引入了单进程模式，去掉了部分外部依赖，还花了不少力气改进文档。
 
-在 [PromCon 2019](https://promcon.io/2019-munich/talks/two-households-both-alike-in-dignity-cortex-and-thanos/) 上，Cortex 的联合创始人 Tom Wilkie 和 Thanos 的联合创始人 Bartek Plotka 做过一场精彩的[演讲](/blog/2019/11/21/promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text)，讲的是 Cortex 与 Thanos 的异同。本周的 [PromCon Online](https://promcon.io/2020-online/talks/sharing-is-caring--leveraging-open-source-to-improve-cortex---thanos/) 上，Bartek 和我（新晋的 Cortex 与 Thanos 维护者）决定做一场续集，聊聊过去一年里这种协作是如何变得更紧密的。
+在 [PromCon 2019](https://promcon.io/2019-munich/talks/two-households-both-alike-in-dignity-cortex-and-thanos/) 上，Cortex 的联合创始人 Tom Wilkie 和 Thanos 的联合创始人 Bartek Plotka 做过一场精彩的[演讲](https://grafana.com/blog/2019/11/21/promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text)，讲的是 Cortex 与 Thanos 的异同。本周的 [PromCon Online](https://promcon.io/2020-online/talks/sharing-is-caring--leveraging-open-source-to-improve-cortex---thanos/) 上，Bartek 和我（新晋的 Cortex 与 Thanos 维护者）决定做一场续集，聊聊过去一年里这种协作是如何变得更紧密的。
 
 以下是回顾。
 
@@ -57,7 +57,7 @@ Cortex 过去需要两套后端存储来保存时序数据：一个对象存储�
 
 达成共识要花很长时间，你必须说服更大一群人。两个项目在策略上也有差异，所以我们向 Thanos 提的任何改动都必须对两个项目都成立，并且不能在性能或维护负担上带来任何明显的退步。
 
-而且有些改动最终要走两步：你先向 Thanos 提 PR，合并之后再把这些改动 backport 回 Cortex。更别说对 Prometheus 的贡献了，那条链还要长一步。而你知道 [Grafana Loki](/oss/loki/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text) 是依赖 Cortex 的吧？它的链路更长，是的，我有时能体会到他们的痛。
+而且有些改动最终要走两步：你先向 Thanos 提 PR，合并之后再把这些改动 backport 回 Cortex。更别说对 Prometheus 的贡献了，那条链还要长一步。而你知道 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text) 是依赖 Cortex 的吧？它的链路更长，是的，我有时能体会到他们的痛。
 
 走最短路径的诱惑非常大。也许你不把改进或修复 upstream，事情也做完了；也许你只是把它们往后推（我们都清楚，一旦推后就永远不会做）；又或者你采取极端做法，fork 一整个包来提速。
 
@@ -113,7 +113,7 @@ Thanos 的配置很优雅：紧凑、一致、易于上手。Cortex 的配置出
 
 协作不容易，但绝对值得。很难想象未来 Cortex 与 Thanos 之间的协作会变少。毕竟，**赢球的阵容不要动**。
 
-保重，注意安全；如果你想一起做点更大的事，[加入我们](/about/careers/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text#career-opportunities)！
+保重，注意安全；如果你想一起做点更大的事，[加入我们](https://grafana.com/about/careers/?pg=how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all&plcmt=in-text#career-opportunities)！
 
 ---
 

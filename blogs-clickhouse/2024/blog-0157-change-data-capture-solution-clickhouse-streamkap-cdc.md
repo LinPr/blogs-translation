@@ -43,7 +43,7 @@ Streamkap 最近把自身所有日志与指标的处理都切换到了 ClickHous
 
 ![streamkap_architecture.png](https://clickhouse.com/uploads/streamkap_architecture_19cc03bc3b.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0157-change-data-capture-solution-clickhouse-streamkap-cdc/01-flow.svg" caption="Streamkap 的 CDC 链路：源库变更经 Debezium 捕获写入 Kafka，Flink 在管道内完成类型映射、变换与去重，最后按 append 或 upsert 模式落到 MergeTree / ReplacingMergeTree。" >}}
+![Streamkap 的 CDC 链路：源库变更经 Debezium 捕获写入 Kafka，Flink 在管道内完成类型映射、变换与去重，最后按 append 或 upsert 模式落到 MergeTree / ReplacingMergeTree。](/images/posts/clickhouse/blog-0157-change-data-capture-solution-clickhouse-streamkap-cdc/01-flow.svg)
 
 ## 挑战
 

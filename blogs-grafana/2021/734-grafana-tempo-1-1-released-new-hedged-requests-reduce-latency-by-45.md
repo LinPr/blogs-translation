@@ -37,7 +37,7 @@ Grafana Tempo 1.1 已经发布，正如主版本号所暗示的，没有任何�
 
 下图示意一次对冲请求的时序：
 
-{{< figure src="/images/posts/grafana/734-grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45/01-hedged-requests.svg" caption="对冲请求：同一个后端读取请求在超过阈值后复制出第二份，先返回的那份结果被采用，另一份取消。" >}}
+![对冲请求：同一个后端读取请求在超过阈值后复制出第二份，先返回的那份结果被采用，另一份取消。](/images/posts/grafana/734-grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45/01-hedged-requests.svg)
 
 > 💡 **译注**：为什么要「复制请求」而不是「加大超时后重试」？因为长尾的成因常常是单次请求恰好落在某个慢盘或 GC 停顿上，等待并不能让它变快。对冲的做法是把「等待」换成「并行下注」：只要副本里有一个先到，尾延迟就被截断了。代价是阈值设得越低，额外发出的请求越多——所以阈值必须跟着后端 p99 这类统计分位数走，而不是拍脑袋定一个固定毫秒数。
 
@@ -51,7 +51,7 @@ Grafana Tempo 1.1 已经发布，正如主版本号所暗示的，没有任何�
 
 发往后端的查询减少了约 60%，成本节省相当可观。
 
-{{< figure src="/images/posts/grafana/734-grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45/02-tenant-index.svg" caption="tenant index 把「后端有哪些块」这件事从每个组件各算一遍，改成少数 compactor 算一次、其余组件共享。" >}}
+![tenant index 把「后端有哪些块」这件事从每个组件各算一遍，改成少数 compactor 算一次、其余组件共享。](/images/posts/grafana/734-grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45/02-tenant-index.svg)
 
 > 💡 **译注**：这说明的其实是一个通用的成本规律：轮询型元数据在组件数量上是乘法关系。N 个组件 × M 次轮询 = N×M 次对象存储 GET，而对象存储按请求计费。把轮询收敛到少数写者、让读者去拉成品，乘数就变成了加数——这也是为什么这类改动往往「性能」和「账单」一起改善。
 
@@ -65,7 +65,7 @@ Grafana Tempo 1.1 已经发布，正如主版本号所暗示的，没有任何�
 
 首先，querier 在[启动后立刻返回 404](https://github.com/grafana/tempo/issues/825)。原因是 querier 会在完成一整轮轮询之前就连接到 query-frontend。修复方式是要求必须完成一轮轮询才能结束启动流程。
 
-另外，如果你在用 memberlist，[不健康的 ring 成员有时会卡住](https://github.com/grafana/tempo/issues/142)。这个问题已经存在一段时间了，终于修掉的感觉真好。此外 memberlist 本身也做了改进，并加入新的默认值，以提升 ring 的可靠性、降低 CPU 和内存开销。感谢 [Peter Štibraný](/author/peter_stibrany/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text) 在 Cortex 中修复了这些问题！
+另外，如果你在用 memberlist，[不健康的 ring 成员有时会卡住](https://github.com/grafana/tempo/issues/142)。这个问题已经存在一段时间了，终于修掉的感觉真好。此外 memberlist 本身也做了改进，并加入新的默认值，以提升 ring 的可靠性、降低 CPU 和内存开销。感谢 [Peter Štibraný](https://grafana.com/author/peter_stibrany/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text) 在 Cortex 中修复了这些问题！
 
 ## 弃用！
 
@@ -81,7 +81,7 @@ Tempo 的发布节奏大致是每两个月一次。到目前为止这个节奏�
 
 如果你对更多 Tempo 消息或搜索进展感兴趣，欢迎加入公开的 Grafana Slack 频道 #tempo、[在论坛提问](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text)、[在 Twitter 上联系我们](https://twitter.com/actually_chores)，或者参加我们的[月度社区电话会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时候见！
 
-*上手 [Tempo](/oss/tempo/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text) 最简单的方式是 Grafana Cloud，我们的[免费额度现在包含 50GB trace](/products/cloud/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text)，外加 50GB 日志和 10K 系列指标。你可以[在这里免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
+*上手 [Tempo](https://grafana.com/oss/tempo/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text) 最简单的方式是 Grafana Cloud，我们的[免费额度现在包含 50GB trace](https://grafana.com/products/cloud/?pg=grafana-tempo-1-1-released-new-hedged-requests-reduce-latency-by-45&plcmt=in-text)，外加 50GB 日志和 10K 系列指标。你可以[在这里免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。*
 
 ---
 

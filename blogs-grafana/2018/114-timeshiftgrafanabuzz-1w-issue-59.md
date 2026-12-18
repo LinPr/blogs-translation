@@ -22,7 +22,7 @@
 
 ### 欢迎来到 TimeShift
 
-上周 TimeShift 休了个假，但 Grafana Labs 团队一直在忙。我们公布了针对 5.2.3 和 4.6.4 的重要安全修复，专门涉及 LDAP 与 OAuth 认证。请[阅读公告](/blog/2018/08/29/grafana-5.2.3-and-4.6.4-released-with-important-security-fix/?pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text)，如果还没升级请立即升级。
+上周 TimeShift 休了个假，但 Grafana Labs 团队一直在忙。我们公布了针对 5.2.3 和 4.6.4 的重要安全修复，专门涉及 LDAP 与 OAuth 认证。请[阅读公告](https://grafana.com/blog/2018/08/29/grafana-5.2.3-and-4.6.4-released-with-important-security-fix/?pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text)，如果还没升级请立即升级。
 
 本周我们发布了 Grafana 5.2.4 稳定版和 5.3.0-beta1。关于这两个版本的更多内容见下一节。
 
@@ -61,7 +61,7 @@
 
 [**在你的 Kubernetes 集群上部署 Helm / Tiller、Prometheus、AlertManager、Grafana、Elasticsearch**](http://www.devtech101.com/2018/09/04/deploying-helm-tiller-prometheus-alertmanager-grafana-elasticsearch-on-your-kubernetes-cluster/)：这是「配置 3 节点 Kubernetes master 集群」系列的第 8 部分。本文处理 Helm、Prometheus、Alertmanager、Grafana 与 Elasticsearch 的安装与配置。
 
-[**用云原生技术监控 Kubernetes 上的 Vault**](https://banzaicloud.com/blog/monitoring-vault-grafana/)：Bank Vaults 是 Pipeline PaaS 的核心构件。这篇文章讲的是在 Kubernetes 上用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text) 监控 Vault，并把指标展示在 Grafana 上。
+[**用云原生技术监控 Kubernetes 上的 Vault**](https://banzaicloud.com/blog/monitoring-vault-grafana/)：Bank Vaults 是 Pipeline PaaS 的核心构件。这篇文章讲的是在 Kubernetes 上用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text) 监控 Vault，并把指标展示在 Grafana 上。
 
 #### 我们在招人！
 
@@ -97,7 +97,7 @@ David Kaltschmidt：日志即将来到 Grafana —— Grafana 是一个开源 da
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_59&pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_59&pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_59&pg=timeshiftgrafanabuzz-1w-issue-59&plcmt=in-text)。
 
 ## 总结
 

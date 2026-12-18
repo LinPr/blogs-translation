@@ -20,7 +20,7 @@
 
 ---
 
-今天发新版本！v1.5.4 现在可以[下载](/get?pg=grafana-1-5-4-released&plcmt=in-text)。
+今天发新版本！v1.5.4 现在可以[下载](https://grafana.com/get?pg=grafana-1-5-4-released&plcmt=in-text)。
 
 一些小功能与增强。完整 changelog 见下载页。
 
@@ -36,7 +36,7 @@
 
 ---
 
-{{< figure src="/images/posts/grafana/003-grafana-1-5-4-released/01-unsaved-changes.svg" caption="未保存改动的两种离开路径：关闭页面或切换 dashboard 时，1.5.4 先把改动记下来再决定是否提示。" >}}
+![未保存改动的两种离开路径：关闭页面或切换 dashboard 时，1.5.4 先把改动记下来再决定是否提示。](/images/posts/grafana/003-grafana-1-5-4-released/01-unsaved-changes.svg)
 
 ## 总结
 

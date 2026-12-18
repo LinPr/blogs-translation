@@ -51,7 +51,7 @@
 
 下图是这套 harness 的测量路径：
 
-{{< figure src="/images/posts/cncf/174-benchmarking-linkerd-and-istio-2021-redux/01-harness.svg" caption="Kinvolk harness 的测量点：延迟在负载生成器一侧、按客户端视角统计，因此反映的是用户真正感知到的端到端开销，而非 proxy 内部计时。" >}}
+![Kinvolk harness 的测量点：延迟在负载生成器一侧、按客户端视角统计，因此反映的是用户真正感知到的端到端开销，而非 proxy 内部计时。](/images/posts/cncf/174-benchmarking-linkerd-and-istio-2021-redux/01-harness.svg)
 
 ## 测了哪些 service mesh 特性
 
@@ -98,7 +98,7 @@
 
 下图是两种数据面的构成差异：
 
-{{< figure src="/images/posts/cncf/174-benchmarking-linkerd-and-istio-2021-redux/02-data-plane.svg" caption="数据面构成：Istio 侧每个 pod 注入一个通用的 Envoy sidecar，Linkerd 侧是只做 service mesh 这一件事的 Rust 微代理，后者即为资源与延迟差距的主要来源。" >}}
+![数据面构成：Istio 侧每个 pod 注入一个通用的 Envoy sidecar，Linkerd 侧是只做 service mesh 这一件事的 Rust 微代理，后者即为资源与延迟差距的主要来源。](/images/posts/cncf/174-benchmarking-linkerd-and-istio-2021-redux/02-data-plane.svg)
 
 ## 小结与讨论
 

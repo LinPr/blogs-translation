@@ -17,13 +17,13 @@
 
 ## 导读
 
-把 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的资源（例如[通知策略](/docs/grafana/latest/alerting/fundamentals/notification-policies/notifications/?pg=blog&plcmt=body-txt)）以声明式方式 provision 出来，可以帮助你更快地部署资源、简化告警与通知流程。动手之前，先弄清 provision 通知策略的几种不同方式、它们各自如何工作、以及会带来哪些挑战，这一点很重要。（全文分 2 个小节展开。）
+把 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的资源（例如[通知策略](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notification-policies/notifications/?pg=blog&plcmt=body-txt)）以声明式方式 provision 出来，可以帮助你更快地部署资源、简化告警与通知流程。动手之前，先弄清 provision 通知策略的几种不同方式、它们各自如何工作、以及会带来哪些挑战，这一点很重要。（全文分 2 个小节展开。）
 
 ---
 
-在 Grafana Alerting 中，通知策略使用[告警标签](/docs/grafana/latest/alerting/fundamentals/annotation-label/how-to-use-labels/?pg=blog&plcmt=body-txt)来决定告警如何路由到不同的 contact point（接收方）。你可以有多条嵌套的通知策略 —— 也就是所谓树状结构 —— 每条告警先由默认策略评估，随后再由各个嵌套策略评估。默认通知策略也叫根通知策略。
+在 Grafana Alerting 中，通知策略使用[告警标签](https://grafana.com/docs/grafana/latest/alerting/fundamentals/annotation-label/how-to-use-labels/?pg=blog&plcmt=body-txt)来决定告警如何路由到不同的 contact point（接收方）。你可以有多条嵌套的通知策略 —— 也就是所谓树状结构 —— 每条告警先由默认策略评估，随后再由各个嵌套策略评估。默认通知策略也叫根通知策略。
 
-要创建或更新通知策略，你可以在浏览器里打开 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 在 UI 上点，也可以借助[配置文件](/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/?pg=blog&plcmt=body-txt#provision%5B%E2%80%A6%5D-policies)或 [API](/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt) 来 provision。
+要创建或更新通知策略，你可以在浏览器里打开 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 在 UI 上点，也可以借助[配置文件](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/?pg=blog&plcmt=body-txt#provision%5B%E2%80%A6%5D-policies)或 [API](https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt) 来 provision。
 
 不过，当通知策略是通过 API 或配置文件 provision 时，它在 UI 中就变成不可编辑的了。此时，被 provision 的通知策略顶部会出现这样的提示：
 
@@ -55,7 +55,7 @@
 
 要通过 API 创建新策略，按下面的步骤操作：
 
-1. 调用下面的端点，`GET` [通知策略树](/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#notification-policies)：
+1. 调用下面的端点，`GET` [通知策略树](https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#notification-policies)：
 
 `/api/v1/provisioning/policies`
 
@@ -65,7 +65,7 @@
 
 2. 对原始的策略树做你需要的修改。
 3. 在发送 `PUT` 请求（下面第 5 步）之前，先加上 `X-Disable-Provenance` 请求头。这个 header 告诉 Grafana：允许在 provision 之后仍然在 UI 中修改该策略。如果用于更新，只有该策略最初就是用这个 header provision 的，header 才会生效。这一步对保持策略在 UI 中可编辑尤为关键。
-4. 最后，把新的 JSON [发送](/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#notification-policies)到：
+4. 最后，把新的 JSON [发送](https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#notification-policies)到：
 
 `/api/v1/provisioning/policies`
 
@@ -79,7 +79,7 @@
 
 ### 创建 YAML 配置文件
 
-创建配置文件时，确保通过匹配 `receiver` 引用整棵策略树（下例中的第 4 行）。YAML 配置文件示例见我们的[文档](/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/?pg=blog&plcmt=body-txt/#provision-alert-rules)。
+创建配置文件时，确保通过匹配 `receiver` 引用整棵策略树（下例中的第 4 行）。YAML 配置文件示例见我们的[文档](https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/?pg=blog&plcmt=body-txt/#provision-alert-rules)。
 
 
 ```yaml
@@ -102,18 +102,18 @@ policies:
 
 ### 创建 JSON 配置文件
 
-你可以通过[这个 API](/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#span-idroute-get-policy-treespan-get-the-notification-policy-tree-_routegetpolicytree_/) 获取通知策略树，从而创建 JSON 配置文件：
+你可以通过[这个 API](https://grafana.com/docs/grafana/latest/developers/http_api/alerting_provisioning/?pg=blog&plcmt=body-txt/#span-idroute-get-policy-treespan-get-the-notification-policy-tree-_routegetpolicytree_/) 获取通知策略树，从而创建 JSON 配置文件：
 
 
 ```
 GET /api/v1/provisioning/policies
 ```
 
-想进一步了解 Grafana Alerting，请查阅我们的[文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana Alerting，请查阅我们的[文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：Grafana 中的 provenance 用来记录一个告警资源是「由谁/什么方式创建的」——`api`、`file` 或空。被标记为 `file` 的资源被视为由外部配置系统托管，UI 会锁定编辑入口，避免两边互相覆盖。`X-Disable-Provenance` 的作用就是让 Grafana 不把这次写入标记为 file，从而保留 UI 的可编辑性。
 
-*Grafana Alerting 在 [Grafana OSS](/oss/?pg=blog&plcmt=body-txt)、[Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中均可使用。上手最省事的方式是 Grafana Cloud 慷慨的永久免费套餐。* *[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*Grafana Alerting 在 [Grafana OSS](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中均可使用。上手最省事的方式是 Grafana Cloud 慷慨的永久免费套餐。* *[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

@@ -48,8 +48,7 @@
 
 本图把两条路径放在一起对照，可以看出真正的差异不在「换哪个控制器」，而在「换不换路由模型」：
 
-{{< figure src="/images/posts/cncf/1532-navigating-the-ingress-nginx-retirement/01-two-paths.svg"
-    caption="两条迁移路径的取舍：路径 A 保留 Ingress 资源与单一运维范式，代价是要逐条翻译专有注解、且 API 已功能冻结；路径 B 换到面向角色的 Gateway API，能力与延展性更好，但路由清单需要整体重写。" >}}
+![两条迁移路径的取舍：路径 A 保留 Ingress 资源与单一运维范式，代价是要逐条翻译专有注解、且 API 已功能冻结；路径 B 换到面向角色的 Gateway API，能力与延展性更好，但路由清单需要整体重写。](/images/posts/cncf/1532-navigating-the-ingress-nginx-retirement/01-two-paths.svg)
 
 ### 3. 路径 B：架构演进
 

@@ -30,7 +30,7 @@
 
 > 💡 **译注**：Podman 常被误解为「只是换了个名字的 Docker」，核心差异在架构：Docker 有一个常驻的 `dockerd` 守护进程，容器由它托管，客户端通过 socket 与它通信；Podman 没有守护进程，直接 fork/exec 出容器进程，容器就是当前用户的子进程。这带来两个实际后果——不需要 root 就能跑（rootless），以及可以用 systemd unit 或 `podman generate kube` 把容器生命周期交给系统管理。也正因为没有中心守护进程，「pod」这个概念必须由 Podman 自己实现，于是它选择了直接复用 Kubernetes 的 YAML 格式。
 
-本文会向你展示：通过 Podman 用容器部署完整的 Grafana LGTM 技术栈——Loki、Grafana、Tempo 和 Mimir——有多么简单。下面描述的方案同样适用于 [OSS 用户](/oss/?pg=blog&plcmt=body-txt)和 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 用户。
+本文会向你展示：通过 Podman 用容器部署完整的 Grafana LGTM 技术栈——Loki、Grafana、Tempo 和 Mimir——有多么简单。下面描述的方案同样适用于 [OSS 用户](https://grafana.com/oss/?pg=blog&plcmt=body-txt)和 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 用户。
 
 ## 服务器配置
 
@@ -78,8 +78,7 @@ sudo firewall-cmd --permanent --add-port={3000/tcp,3100/tcp,4317/tcp,4318/tcp,90
 
 下图示意这个 pod 里四个容器的连接关系与对外的端口划分：
 
-{{< figure src="/images/posts/grafana/1006-how-to-deploy-the-grafana-stack-using-podman/01-pod-topology.svg"
-    caption="一个由 podman play kube 拉起的多容器 pod：Grafana 是唯一面向前端的入口（3000），它向下连接 Mimir、Loki、Tempo 三个存储/查询后端，数据从应用侧通过各个后端的写入端口进入。" >}}
+![一个由 podman play kube 拉起的多容器 pod：Grafana 是唯一面向前端的入口（3000），它向下连接 Mimir、Loki、Tempo 三个存储/查询后端，数据从应用侧通过各个后端的写入端口进入。](/images/posts/grafana/1006-how-to-deploy-the-grafana-stack-using-podman/01-pod-topology.svg)
 
 ### 为 Grafana 配置数据源
 
@@ -89,9 +88,9 @@ Grafana、Grafana Mimir、Grafana Loki 和 Grafana Tempo 暴露之后，我们�
 
 接下来，我们把指标、日志和 trace 存储作为数据源加进来。登录 Grafana 后，点击左下角的齿轮图标，再点击 **Add data source**。配置 Prometheus、Grafana Loki 和 Grafana Tempo 数据源时，填入我们刚才暴露的端口即可；保存后逐个点击 **Save & test**，应该会看到绿色的连通性提示。
 
-就这样！你可以看到，无论用于本地测试/开发还是概念验证，通过单体部署方式用容器搭起整套 Grafana 技术栈有多简单。Grafana 技术栈启动并运行之后，我们就可以开始从系统和应用向这些后端发送指标、日志和 trace 数据——直接写入，或者使用 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 之类的工具。
+就这样！你可以看到，无论用于本地测试/开发还是概念验证，通过单体部署方式用容器搭起整套 Grafana 技术栈有多简单。Grafana 技术栈启动并运行之后，我们就可以开始从系统和应用向这些后端发送指标、日志和 trace 数据——直接写入，或者使用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 之类的工具。
 
-*想进一步了解 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt)，可以观看我们的点播网络研讨会「[Getting started with Grafana Enterprise and observability](/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea?pg=how-to-deploy-the-grafana-stack-using-podman&plcmt=in-text)」，或[联系我们的团队](/contact?about=grafana-enterprise&pg=blog&plcmt=body-txt)。*
+*想进一步了解 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt)，可以观看我们的点播网络研讨会「[Getting started with Grafana Enterprise and observability](https://grafana.com/go/webinar/getting-started-with-grafana-enterprise-and-observability-emea?pg=how-to-deploy-the-grafana-stack-using-podman&plcmt=in-text)」，或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&pg=blog&plcmt=body-txt)。*
 
 ---
 

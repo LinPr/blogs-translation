@@ -34,8 +34,7 @@
 
 招行利用 BFE 的全局与分布式可用区级负载均衡能力，跨 AZ 与跨 K8s 集群做流量均衡与故障容错，如下图所示。BFE 的均衡权重调整与 failover/failback 能在 20 秒内生效（相比之下 DNS 方案需要 8–10 分钟），应用的可用性与资源利用率因此提升。
 
-{{< figure src="/images/posts/cncf/293-with-bfe-china-merchants-bank-has-improved-application-availability-and-operation-efficiency/01-bfe-two-az.svg"
-    caption="每个可用区一套独立的 L4 LB + BFE + SLB + K8s 集群，BFE 之间跨 AZ 互通：正常情况下各自调度本区后端，某个可用区故障时由对侧接管流量，这也是恢复时间能压到 20 秒以内的结构原因。" >}}
+![每个可用区一套独立的 L4 LB + BFE + SLB + K8s 集群，BFE 之间跨 AZ 互通：正常情况下各自调度本区后端，某个可用区故障时由对侧接管流量，这也是恢复时间能压到 20 秒以内的结构原因。](/images/posts/cncf/293-with-bfe-china-merchants-bank-has-improved-application-availability-and-operation-efficiency/01-bfe-two-az.svg)
 
 BFE 也已与招行的云管理平台（CMP）集成，这得益于 BFE 的多租户模型与完整的 RESTful API 支持。现在每个应用团队都能通过 CMP 发布并配置自己的应用负载均衡，配置会在数秒内于 BFE 生效，全程自动化。因此应用可以在几分钟内进入生产。
 

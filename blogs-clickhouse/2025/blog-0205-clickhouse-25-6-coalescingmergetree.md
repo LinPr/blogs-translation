@@ -39,7 +39,7 @@
 - 你可以接受在 merge 期间完成的、落盘层面的最终收敛。
 - 你想避免整行覆盖（比如用 ReplacingMergeTree 那样），只想把缺失的值补上。
 
-一个很好的例子：**IoT 设备状态或配置快照**。（想想车队可观测性，比如 [Tesla](/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse)。）
+一个很好的例子：**IoT 设备状态或配置快照**。（想想车队可观测性，比如 [Tesla](https://clickhouse.com/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse)。）
 
 在现代联网车辆（比如电动车）里，遥测更新是分散在各个子系统中的：
 
@@ -102,7 +102,7 @@ ClickHouse 鼓励一种更简单的、只追加的模型：新字段到了就插
 
 > ClickHouse 对写入负载做了特别优化：[插入是完全隔离的](https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast#storage-layer-concurrent-inserts-are-isolated-from-each-other)，并行执行互不干扰，并且全速落盘，因为没有需要加锁或更新的全局结构（比如全局 B++ 索引）。插入之所以保持轻量，是因为把额外的工作——比如记录收敛——[推迟到了后台 merge](https://clickhouse.com/docs/concepts/why-clickhouse-is-so-fast#storage-layer-merge-time-computation)。
 >
-> 这套架构支撑极高的摄入吞吐；在某次生产部署中，ClickHouse 在内存与 CPU 使用稳定情况下持续做到[每秒超过 10 亿行](/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse#proving-the-system-at-scale)。
+> 这套架构支撑极高的摄入吞吐；在某次生产部署中，ClickHouse 在内存与 CPU 使用稳定情况下持续做到[每秒超过 10 亿行](https://clickhouse.com/blog/how-tesla-built-quadrillion-scale-observability-platform-on-clickhouse#proving-the-system-at-scale)。
 
 ### 问题所在：上万亿行
 
@@ -174,7 +174,7 @@ ORDER BY vin;
 
 用 CoalescingMergeTree，ClickHouse 会物理上把拥有相同排序键（比如 VIN）的行合并在一起。在[后台 part merge](https://clickhouse.com/docs/merges) 期间，它每列只保留最新的非 NULL 值，实际上是在**磁盘上**预先聚合了状态：
 
-{{< figure src="/images/posts/clickhouse/blog-0205-clickhouse-25-6-coalescingmergetree/01-flow.svg" caption="CoalescingMergeTree 的收敛过程：各子系统稀疏插入产生多个 part，后台 merge 按排序键归并、每列取最新非 NULL 值，最终只剩一个包含每车完整状态的 part。" >}}
+![CoalescingMergeTree 的收敛过程：各子系统稀疏插入产生多个 part，后台 merge 按排序键归并、每列取最新非 NULL 值，最终只剩一个包含每车完整状态的 part。](/images/posts/clickhouse/blog-0205-clickhouse-25-6-coalescingmergetree/01-flow.svg)
 
 上图展示了来自不同子系统（电池、GPS、传感器）的稀疏更新如何被 CoalescingMergeTree 逐步合并成一条收敛后的状态。每次更新只改动一部分列，ClickHouse 在后台 merge 时自动把共享同一排序键（本例中的 `vin`）的行合并起来，形成每辆车最新的完整状态。
 

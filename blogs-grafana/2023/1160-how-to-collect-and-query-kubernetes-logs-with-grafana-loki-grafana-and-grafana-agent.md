@@ -23,7 +23,7 @@
 
 Kubernetes 里的日志能帮你跟踪集群及其应用的健康状况。日志可以用来定位和调试发生的任何问题，也能用来洞察应用与系统的表现。更进一步，采集并分析应用日志和集群日志，还能帮你发现瓶颈、优化部署以获得更好的性能。
 
-话虽如此，Kubernetes 并没有原生的日志管理与分析方案。它只是把容器引擎提供的日志发送到[标准流](https://en.wikipedia.org/wiki/Standard_streams)。好在你可以接入一个独立后端来存储、分析和查询日志。例如，你可以用 [Grafana Loki](/oss/loki/) 这样的集中式日志方案，把整个 Kubernetes 集群的日志采集并汇总到一处。
+话虽如此，Kubernetes 并没有原生的日志管理与分析方案。它只是把容器引擎提供的日志发送到[标准流](https://en.wikipedia.org/wiki/Standard_streams)。好在你可以接入一个独立后端来存储、分析和查询日志。例如，你可以用 [Grafana Loki](https://grafana.com/oss/loki/) 这样的集中式日志方案，把整个 Kubernetes 集群的日志采集并汇总到一处。
 
 集中式日志方案能让你做这些事：
 
@@ -50,9 +50,9 @@ Kubernetes 里的日志能帮你跟踪集群及其应用的健康状况。日志
 
 ## Loki 部署模式
 
-Loki 有三种[部署模式](/docs/loki/latest/fundamentals/architecture/deployment-modes/)可选。大体上，这些模式让 DevOps 团队自己掌控 Loki 如何伸缩。
+Loki 有三种[部署模式](https://grafana.com/docs/loki/latest/fundamentals/architecture/deployment-modes/)可选。大体上，这些模式让 DevOps 团队自己掌控 Loki 如何伸缩。
 
-- **单体模式（Monolithic mode）**：顾名思义，该模式下所有 [Loki 组件](/docs/loki/latest/fundamentals/architecture/components/)——distributor、ingester、ruler、querier 和 query frontend——都以单个二进制或单个进程的形式跑在一个容器里。这种做法的优点是部署与配置都简单，适合想先试试 Loki 的人。对于读写量[每天不超过 100GB](/docs/loki/latest/fundamentals/architecture/deployment-modes/) 的场景也够用。
+- **单体模式（Monolithic mode）**：顾名思义，该模式下所有 [Loki 组件](https://grafana.com/docs/loki/latest/fundamentals/architecture/components/)——distributor、ingester、ruler、querier 和 query frontend——都以单个二进制或单个进程的形式跑在一个容器里。这种做法的优点是部署与配置都简单，适合想先试试 Loki 的人。对于读写量[每天不超过 100GB](https://grafana.com/docs/loki/latest/fundamentals/architecture/deployment-modes/) 的场景也够用。
 - **微服务模式（Microservices mode）**：该模式允许你把每个 Loki 组件当作独立目标来管理，团队因此能对伸缩性拥有最大控制权。不出所料，这种方案让 Loki 能处理海量日志，适合大型项目。但更强的日志处理能力，代价是更高的复杂度。
 - **可伸缩模式（Scalable mode）**：该模式让 Loki 可以扩展到每天数 TB 的日志量。做法是把读路径与写路径拆成独立的微服务，于是能按需轻松扩缩容。此外，读写目标分离还能把 Loki 的性能提升到单体方案难以达到的水平。但要注意，该模式需要一个负载均衡器或 gateway 来管理读写节点之间的流量。可以想见，可伸缩部署模式适合那些每天要处理大量日志的日志方案场景。
 
@@ -64,9 +64,9 @@ Loki 有三种[部署模式](/docs/loki/latest/fundamentals/architecture/deploym
 
 Grafana LGTM Stack（Loki 负责日志，Grafana 负责可视化，Tempo 负责追踪，Mimir 负责指标）是一套完整的开源可观测性生态。本教程会用到以下组件：
 
-- **[Grafana Loki](/oss/loki/)**：Loki 是一个受 Prometheus 启发、可水平扩展、高可用、多租户的日志聚合系统。正因如此，你可以把 Loki 看作这套部署的心脏，它负责处理日志。
-- **[Grafana](/?pg=blog&plcmt=body-txt)**：Grafana 是领先的开源可视化工具。本教程会用 Grafana 面板来可视化日志、执行查询和设置告警。
-- **[Grafana Agent](/docs/tempo/latest/configuration/grafana-agent/)**：你可以把 Grafana Agent 看作 LGTM Stack 的遥测采集器。虽然这里只用它采集日志，但 Grafana Agent 也以能采集应用与服务的指标、追踪而闻名。
+- **[Grafana Loki](https://grafana.com/oss/loki/)**：Loki 是一个受 Prometheus 启发、可水平扩展、高可用、多租户的日志聚合系统。正因如此，你可以把 Loki 看作这套部署的心脏，它负责处理日志。
+- **[Grafana](https://grafana.com/?pg=blog&plcmt=body-txt)**：Grafana 是领先的开源可视化工具。本教程会用 Grafana 面板来可视化日志、执行查询和设置告警。
+- **[Grafana Agent](https://grafana.com/docs/tempo/latest/configuration/grafana-agent/)**：你可以把 Grafana Agent 看作 LGTM Stack 的遥测采集器。虽然这里只用它采集日志，但 Grafana Agent 也以能采集应用与服务的指标、追踪而闻名。
 
 ### 前置条件
 
@@ -155,7 +155,7 @@ Installed components:
 * backend
 ```
 
-该命令会用你改过的本地 chart 安装 Loki、Grafana Agent Operator 和 MinIO。为简化教程，这里用 `--set loki.auth_enabled=false` 避免为 [Grafana Loki 认证](/docs/loki/latest/operations/authentication/)额外配置代理。
+该命令会用你改过的本地 chart 安装 Loki、Grafana Agent Operator 和 MinIO。为简化教程，这里用 `--set loki.auth_enabled=false` 避免为 [Grafana Loki 认证](https://grafana.com/docs/loki/latest/operations/authentication/)额外配置代理。
 
 Loki 和 Grafana Agent 装好之后，下一步是搭 Grafana 前端。
 
@@ -237,8 +237,7 @@ statefulset.apps/loki-write     3/3     40h
 
 现在日志栈各组件都已就位。接下来把 Loki 配置成 Grafana 的数据源，这是可视化 Kubernetes 日志的必要前提。
 
-{{< figure src="/images/posts/grafana/1160-how-to-collect-and-query-kubernetes-logs-with-grafana-loki-grafana-and-grafana-agent/01-deploy-topology.svg"
-    caption="可伸缩模式下的一次写入与一次查询：Grafana Agent 把 Pod 日志推到 gateway，gateway 转发给 write 落进 MinIO；查询时 gateway 转发给 read，read 从 MinIO 取回 chunk。" >}}
+![可伸缩模式下的一次写入与一次查询：Grafana Agent 把 Pod 日志推到 gateway，gateway 转发给 write 落进 MinIO；查询时 gateway 转发给 read，read 从 MinIO 取回 chunk。](/images/posts/grafana/1160-how-to-collect-and-query-kubernetes-logs-with-grafana-loki-grafana-and-grafana-agent/01-deploy-topology.svg)
 
 ## 在 Grafana 中配置数据源
 
@@ -274,7 +273,7 @@ Loki 配置成 Grafana 数据源之后，你就可以在 UI 里管理日志了�
 
 ### 如何在 Grafana 中查询日志
 
-在 Loki 里，你用 [LogQL](/docs/loki/latest/logql/) 这个受 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 启发的查询语言，通过 Kubernetes 标签与标签选择器来选定特定的日志流。此外，LogQL 支持两类查询：[日志查询](/docs/loki/latest/logql/log_queries/)和[指标查询](/docs/loki/latest/logql/metric_queries/)。
+在 Loki 里，你用 [LogQL](https://grafana.com/docs/loki/latest/logql/) 这个受 [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) 启发的查询语言，通过 Kubernetes 标签与标签选择器来选定特定的日志流。此外，LogQL 支持两类查询：[日志查询](https://grafana.com/docs/loki/latest/logql/log_queries/)和[指标查询](https://grafana.com/docs/loki/latest/logql/metric_queries/)。
 
 先从日志查询开始。点击左侧的指南针图标进入 Grafana Explore 视图。默认选中的是 **Query Builder**，它的目的是让不熟悉 LogQL 语法的用户更容易构建查询。不过本教程要用 LogQL，所以点开 **Code** 标签页。
 
@@ -290,7 +289,7 @@ Loki 配置成 Grafana 数据源之后，你就可以在 UI 里管理日志了�
 
 顶部会显示日志量，底部是实际的日志内容，效果等同于使用 `kubectl logs` 命令。另外顶部还有一个帮助框，解释所用的 LogQL 代码。
 
-上面的界面只展示了 [Grafana Explore](/docs/grafana/latest/explore/) 能力的一小部分。你可以添加更多查询、查看查询历史、自定义视图等等。
+上面的界面只展示了 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/) 能力的一小部分。你可以添加更多查询、查看查询历史、自定义视图等等。
 
 在 Grafana Explore 里还能做另一件事：执行指标查询。这类查询让你把日志画成图表，便于更容易地发现规律。
 

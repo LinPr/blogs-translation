@@ -38,7 +38,7 @@
 
 > 💡 **译注**：LokiLogger 的价值不在代码量，而在它出现在 Loki 早期生态最缺的位置——当时 Loki 的官方客户端集中在 Promtail 和少数语言，Elixir/Erlang 生态（Phoenix 应用常见）没有现成入口。由 SE 而不是核心团队来补这个缺口很典型：客户在 POC 里提问，SE 把答案写成库再回馈社区，产品文档里也就多了一个可复制的示例。
 
-**你的 GitHub 和 Twitter 账号？** GitHub：[wardbekker](https://github.com/wardbekker)，Twitter：[@wardbekker](https://twitter.com/wardbekker)。也欢迎看看我的 [YouTube 频道，里面是 Grafana 和 Loki 的视频](https://www.youtube.com/channel/UCUmDIE-mRKv00cv09AeCsqA)。（我还为此[写过一篇博客](/blog/2019/11/04/how-and-why-i-make-grafana-and-loki-tutorials-for-youtube/?pg=meet-the-grafana-labs-team-ward-bekker&plcmt=in-text)。）
+**你的 GitHub 和 Twitter 账号？** GitHub：[wardbekker](https://github.com/wardbekker)，Twitter：[@wardbekker](https://twitter.com/wardbekker)。也欢迎看看我的 [YouTube 频道，里面是 Grafana 和 Loki 的视频](https://www.youtube.com/channel/UCUmDIE-mRKv00cv09AeCsqA)。（我还为此[写过一篇博客](https://grafana.com/blog/2019/11/04/how-and-why-i-make-grafana-and-loki-tutorials-for-youtube/?pg=meet-the-grafana-labs-team-ward-bekker&plcmt=in-text)。）
 
 **空闲时间你喜欢做什么？** 和妻子、两个孩子待在一起，最好是在自然风光绝佳的地方。我也喜欢跑步，偏好长距离。
 

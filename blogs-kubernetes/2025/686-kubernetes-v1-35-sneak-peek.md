@@ -32,13 +32,13 @@
 
 移除 cgroup v1 支持只会影响那些在**不支持 cgroup v2 的老旧 Linux 发行版**上运行节点的集群管理员；在这些节点上，`kubelet` 会启动失败。管理员必须把节点迁移到启用了 cgroup v2 的系统。关于兼容性要求的更多细节，将在 v1.35 发布后不久的一篇博客文章中提供。
 
-了解更多，请阅读 [关于 cgroup v2](/docs/concepts/architecture/cgroups/)；你也可以通过 [KEP-5573：移除 cgroup v1 支持](https://kep.k8s.io/5573)跟进这项工作。
+了解更多，请阅读 [关于 cgroup v2](https://kubernetes.io/docs/concepts/architecture/cgroups/)；你也可以通过 [KEP-5573：移除 cgroup v1 支持](https://kep.k8s.io/5573)跟进这项工作。
 
 ### kube-proxy 中 ipvs 模式的弃用
 
-在好几个版本之前，Kubernetes 项目在 `kube-proxy` 中实现了 [ipvs](/docs/reference/networking/virtual-ips/#proxy-mode-ipvs) 模式。它被采纳为一种提供高性能 Service 负载均衡的方式，性能优于已有的 `iptables` 模式。然而，由于技术复杂度和需求分化，在 ipvs 与其他 `kube-proxy` 模式之间保持功能对等变得越来越困难。这造成了可观的技术债，也让 ipvs 后端难以与更新的网络能力并行支持。
+在好几个版本之前，Kubernetes 项目在 `kube-proxy` 中实现了 [ipvs](https://kubernetes.io/docs/reference/networking/virtual-ips/#proxy-mode-ipvs) 模式。它被采纳为一种提供高性能 Service 负载均衡的方式，性能优于已有的 `iptables` 模式。然而，由于技术复杂度和需求分化，在 ipvs 与其他 `kube-proxy` 模式之间保持功能对等变得越来越困难。这造成了可观的技术债，也让 ipvs 后端难以与更新的网络能力并行支持。
 
-Kubernetes 项目计划在 v1.35 中弃用 `kube-proxy` 的 `ipvs` 模式，以精简 `kube-proxy` 代码库。对于 Linux 节点，推荐的 `kube-proxy` 模式已经是 [nftables](/docs/reference/networking/virtual-ips/#proxy-mode-nftables)。
+Kubernetes 项目计划在 v1.35 中弃用 `kube-proxy` 的 `ipvs` 模式，以精简 `kube-proxy` 代码库。对于 Linux 节点，推荐的 `kube-proxy` 模式已经是 [nftables](https://kubernetes.io/docs/reference/networking/virtual-ips/#proxy-mode-nftables)。
 
 更多内容见 [KEP-5495：弃用 kube-proxy 中的 ipvs 模式](https://kep.k8s.io/5495)
 
@@ -48,7 +48,7 @@ Kubernetes 项目计划在 v1.35 中弃用 `kube-proxy` 的 `ipvs` 模式，以�
 
 这是最后的警告：如果你正在使用 containerd 1.X，那么在把 Kubernetes 升级到下一个版本之前，必须切换到 2.0 或更高版本。你可以监控 `kubelet_cri_losing_support` 指标，判断集群中是否有节点正在使用即将失去支持的 containerd 版本。
 
-更多内容见[这篇官方博客文章](/blog/2025/09/12/kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/#announcement-kubernetes-is-deprecating-containerd-v1-y-support)，或 [KEP-4033：从 CRI 发现 cgroup 驱动](https://kep.k8s.io/4033)
+更多内容见[这篇官方博客文章](https://kubernetes.io/blog/2025/09/12/kubernetes-v1-34-cri-cgroup-driver-lookup-now-ga/#announcement-kubernetes-is-deprecating-containerd-v1-y-support)，或 [KEP-4033：从 CRI 发现 cgroup 驱动](https://kep.k8s.io/4033)
 
 ## Kubernetes v1.35 的重点增强
 
@@ -68,13 +68,13 @@ Kubernetes 项目计划在 v1.35 中弃用 `kube-proxy` 的 `ipvs` 模式，以�
 
 下图是这条声明链路：节点把能力写进自身状态，调度器与准入控制读取同一份事实，从而在 Pod 落位之前就排除掉不兼容的节点。
 
-{{< figure src="/images/posts/kubernetes/686-kubernetes-v1-35-sneak-peek/01-declared-features.svg" caption="Node 通过 kubelet 把支持的特性写入 .status.declaredFeatures，kube-scheduler、准入控制器与 Cluster Autoscaler 读取同一份声明来决定 Pod 能否落到该节点。" >}}
+![Node 通过 kubelet 把支持的特性写入 .status.declaredFeatures，kube-scheduler、准入控制器与 Cluster Autoscaler 读取同一份声明来决定 Pod 能否落到该节点。](/images/posts/kubernetes/686-kubernetes-v1-35-sneak-peek/01-declared-features.svg)
 
 > 💡 **译注**：为什么不用节点标签就够了？标签是**人工维护的静态事实**，写上去之后没人保证它随版本变化而更新；升级期间 Kubelet 版本可能比控制面低，标签却还停留在旧值。node declared features 的关键在于它由 kubelet **自己上报**且与特性门控绑定——门控关掉，声明就自动消失，不会留下「看起来支持、实际不支持」的脏标签。这是个把「配置漂移」转成「运行时事实」的例子。
 
 ### Pod 资源原地更新
 
-Kubernetes 正在把 Pod 资源的原地更新提升为正式可用（GA）。这个特性允许用户在不重启 Pod 或容器的前提下调整 `cpu` 和 `memory` 资源。此前，这类修改需要重建 Pod，可能中断工作负载，对有状态或批处理应用尤其如此。之前的 Kubernetes 版本已经允许你修改已有 Pod 的基础设施资源配置（requests 和 limits），这让[垂直扩缩容](/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)更平滑、提升效率，也能简化方案开发。
+Kubernetes 正在把 Pod 资源的原地更新提升为正式可用（GA）。这个特性允许用户在不重启 Pod 或容器的前提下调整 `cpu` 和 `memory` 资源。此前，这类修改需要重建 Pod，可能中断工作负载，对有状态或批处理应用尤其如此。之前的 Kubernetes 版本已经允许你修改已有 Pod 的基础设施资源配置（requests 和 limits），这让[垂直扩缩容](https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)更平滑、提升效率，也能简化方案开发。
 
 Container Runtime Interface（CRI）也做了改进：为 Windows 和未来的运行时扩展了 `UpdateContainerResources` API，同时让 `ContainerStatus` 能够上报实时的资源配置。这些改动的组合让 Kubernetes 的扩缩容更快、更灵活，且不造成中断。该特性在 v1.27 以 alpha 引入，v1.33 进入 beta，现在以 v1.35 转 stable 为目标。
 
@@ -92,7 +92,7 @@ Container Runtime Interface（CRI）也做了改进：为 Windows 和未来的�
 
 ### 污点的数值比较
 
-Kubernetes 正在增强[污点与容忍](/docs/concepts/scheduling-eviction/taint-and-toleration/)，为其加入数值比较运算符，例如 `Gt`（大于）和 `Lt`（小于）。
+Kubernetes 正在增强[污点与容忍](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)，为其加入数值比较运算符，例如 `Gt`（大于）和 `Lt`（小于）。
 
 此前，容忍只支持精确匹配（`Equal`）或存在性匹配（`Exists`），这对可靠性 SLA 这类数值属性并不适用。
 
@@ -120,7 +120,7 @@ Kubernetes 正在增强[污点与容忍](/docs/concepts/scheduling-eviction/tain
 
 这让数据、二进制文件或 ML 模型能够借助标准 registry 工具无缝分发，把数据与容器镜像彻底解耦，也消除了对复杂 init container 或启动脚本的需求。该卷类型自 v1.33 起处于 beta，v1.35 中很可能默认启用。
 
-你可以试试 [`image` 卷](/docs/concepts/storage/volumes/#image)的 beta 版本，也可以从 [KEP-4639：OCI Volume Source](https://kep.k8s.io/4639) 进一步了解相关计划。
+你可以试试 [`image` 卷](https://kubernetes.io/docs/concepts/storage/volumes/#image)的 beta 版本，也可以从 [KEP-4639：OCI Volume Source](https://kep.k8s.io/4639) 进一步了解相关计划。
 
 ## 想了解更多？
 

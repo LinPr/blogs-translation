@@ -42,8 +42,7 @@ Flux 支持从 OCI Artifact 同步期望状态配置，也能校验这些 artifa
 Flux 社区的成员构建了 [D2 参考架构](https://fluxcd.control-plane.io/guides/d2-architecture-reference/)，其中带有可以在 kind 集群上运行的示例[仓库](https://github.com/controlplaneio-fluxcd/d2-fleet)。
 期望状态被拆分为独立的 fleet、infra 与 apps 仓库，各个 add-on 与组件的配置被打包成已签名的 OCI Artifact，然后可以从 fleet 控制产物出发，独立部署到不同的目标集群：
 
-{{< figure src="/images/posts/cncf/1215-moving-secure-gitops-forward-with-flux/01-oci-provenance.svg"
-    caption="D2 参考架构的产物链路：fleet/infra/apps 三个仓库经 CI 构建成签名 OCI Artifact，签名中编码 workflow 与分支；目标集群的 OCIRepository 用 matchOIDCIdentity 校验来源后才拉取部署。" >}}
+![D2 参考架构的产物链路：fleet/infra/apps 三个仓库经 CI 构建成签名 OCI Artifact，签名中编码 workflow 与分支；目标集群的 OCIRepository 用 matchOIDCIdentity 校验来源后才拉取部署。](/images/posts/cncf/1215-moving-secure-gitops-forward-with-flux/01-oci-provenance.svg)
 
 这些 OCI Artifact 会把 GitHub Actions 构建 runner 的 workflow 与分支名编码进 artifact 签名，因此集群可以只接受能验证来自 `main` 分支上特定 workflow 的构建。
 这通过在部署 apps、infra 与 policy 租户的 ResourceSet 中设置 `OCIRepository` 的 `spec.verify.matchOIDCIdentity` 字段来强制执行。下面是一个示例：

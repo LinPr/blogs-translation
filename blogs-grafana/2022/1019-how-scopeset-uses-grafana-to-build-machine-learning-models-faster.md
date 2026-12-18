@@ -10,7 +10,7 @@
 
 - ScopeSET 在欧空局（ESA）项目中把 Grafana 接进 ML 训练流水线，原始输入数据的分析时间**缩短了一半**。
 - 之前的 CSV 可视化方案在约 **10 万行** 数据时浏览器就开始卡顿，而 Grafana 渲染 10 万行以上的曲线依然流畅。
-- 集成成本极低：只是一段 Python 辅助函数，调用 [Grafana HTTP API](/docs/grafana/latest/developers/http_api/) 拼出仪表盘链接，在 JupyterLab 里一键打开。
+- 集成成本极低：只是一段 Python 辅助函数，调用 [Grafana HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/) 拼出仪表盘链接，在 JupyterLab 里一键打开。
 - 图表靠 Infinity 插件直接从 HDFS 存储的 HTTP 端点拉取 CSV，不需要把数据先导入时序数据库。
 - 数据来自 CubeSAT MOVE-II 的 3 个板载温度传感器，采样率 2 秒、标称区间取一个月；标称区间的起止时间戳目前仍需手工填回 notebook。
 - 因为不同异常场景需要不同的模型，单次分析提速会随调查次数被成倍放大。
@@ -47,7 +47,7 @@
 
 ## 解决方案：集成 Grafana
 
-我们的平台由一组核心服务构成，包括具备大数据能力的 HDFS 存储、ETL（抽取、转换、加载）组件、分析脚本、Angular Web 前端，以及若干辅助工具。我们用一个小小的 Python 辅助函数，把 Jupyter notebook 的代码和 Grafana 连起来——它只用了一小部分 [Grafana HTTP API](/docs/grafana/latest/developers/http_api/?pg=blog&plcmt=body-txt)，就能在 notebook 里点一下鼠标、把 HDFS 存储中的 CSV 文件渲染出来：
+我们的平台由一组核心服务构成，包括具备大数据能力的 HDFS 存储、ETL（抽取、转换、加载）组件、分析脚本、Angular Web 前端，以及若干辅助工具。我们用一个小小的 Python 辅助函数，把 Jupyter notebook 的代码和 Grafana 连起来——它只用了一小部分 [Grafana HTTP API](https://grafana.com/docs/grafana/latest/developers/http_api/?pg=blog&plcmt=body-txt)，就能在 notebook 里点一下鼠标、把 HDFS 存储中的 CSV 文件渲染出来：
 
 这个函数随后可以这样使用：
 
@@ -55,10 +55,9 @@
 
 人工检视用的视图，可以在 notebook 里点击生成的链接打开：
 
-要让这套流程生效，我们安装了 Grafana 的 [Infinity 插件](/grafana/plugins/yesoreyeram-infinity-datasource/?pg=blog&plcmt=body-txt)，它会直接从我们 HDFS 存储的某个端点加载 CSV 文件。
+要让这套流程生效，我们安装了 Grafana 的 [Infinity 插件](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/?pg=blog&plcmt=body-txt)，它会直接从我们 HDFS 存储的某个端点加载 CSV 文件。
 
-{{< figure src="/images/posts/grafana/1019-how-scopeset-uses-grafana-to-build-machine-learning-models-faster/01-integration.svg"
-    caption="ScopeSET 的集成路径：notebook 只负责调 HTTP API 拼出带时间窗的仪表盘 URL，数据由 Grafana 的 Infinity 插件回源从 HDFS 端点拉取，图表渲染在 Grafana 里完成。" >}}
+![ScopeSET 的集成路径：notebook 只负责调 HTTP API 拼出带时间窗的仪表盘 URL，数据由 Grafana 的 Infinity 插件回源从 HDFS 端点拉取，图表渲染在 Grafana 里完成。](/images/posts/grafana/1019-how-scopeset-uses-grafana-to-build-machine-learning-models-faster/01-integration.svg)
 
 于是，领域专家想获取标称数据的时间区间时，现在可以轻松缩放到各个区域并圈出标称区间：
 

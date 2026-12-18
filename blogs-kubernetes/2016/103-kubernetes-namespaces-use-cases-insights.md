@@ -28,11 +28,11 @@
 
 **引言**
 
-Kubernetes 是一个包含多个概念的系统。其中许多概念会在 RESTful API 中表现为「对象」（通常也被称为「资源」或「kind」）。[Namespace](/docs/user-guide/namespaces/) 就是其中之一。在 Kubernetes 中，Namespace 是把单个 Kubernetes 集群切分成多个虚拟集群的方式。本文会举例说明我们的客户是如何使用 Namespace 的。
+Kubernetes 是一个包含多个概念的系统。其中许多概念会在 RESTful API 中表现为「对象」（通常也被称为「资源」或「kind」）。[Namespace](https://kubernetes.io/docs/user-guide/namespaces/) 就是其中之一。在 Kubernetes 中，Namespace 是把单个 Kubernetes 集群切分成多个虚拟集群的方式。本文会举例说明我们的客户是如何使用 Namespace 的。
 
 不过先打个比方：Namespace 就像人的姓氏。一个姓氏（比如 Wong）标识一个家庭单元。在 Wong 家族内部，某个成员（比如 Sam Wong）在家里直接叫「Sam」就够了；一旦走出家族、为了避免「哪个 Sam？」的歧义，他就会被称为「Sam Wong」，甚至「旧金山的 Sam Wong」。
 
-Namespace 是一种逻辑分区能力，它让一个 Kubernetes 集群可以被多个用户、多个用户团队，或一个拥有多个应用的用户共用，而无需担心不希望的相互干扰。每个用户、团队或应用都可以存在于自己的 Namespace 中，与其他集群使用者相互隔离，就像自己是集群的唯一使用者一样。（此外，[Resource Quota](/docs/admin/resourcequota/) 提供了把集群资源的一个子集分配给某个 Namespace 的能力。）
+Namespace 是一种逻辑分区能力，它让一个 Kubernetes 集群可以被多个用户、多个用户团队，或一个拥有多个应用的用户共用，而无需担心不希望的相互干扰。每个用户、团队或应用都可以存在于自己的 Namespace 中，与其他集群使用者相互隔离，就像自己是集群的唯一使用者一样。（此外，[Resource Quota](https://kubernetes.io/docs/admin/resourcequota/) 提供了把集群资源的一个子集分配给某个 Namespace 的能力。）
 
 除了最琐碎的用法，使用 Namespace 都会带来收益。本文会介绍我们在 Google Cloud Platform 上见到的最常见的 Namespace 用法，但这份清单并不穷尽，我们也很有兴趣了解你遇到的其它例子。
 
@@ -102,13 +102,13 @@ Namespace 是一种逻辑分区能力，它让一个 Kubernetes 集群可以被�
 
 下图是本文反复强调的分界线：Namespace 提供的是逻辑划分，独立集群才是物理隔离。
 
-{{< figure src="/images/posts/kubernetes/103-kubernetes-namespaces-use-cases-insights/01-isolation-boundary.svg" caption="Namespace 与独立集群的区别不在「能不能分区」，而在「能不能强制」。同一集群内所有 Pod 共享 kubelet、网络与内核，Namespace 只是 API 层的名字作用域；一旦需要阻断跨租户流量或套用合规审计，边界就必须上移到集群。" >}}
+![Namespace 与独立集群的区别不在「能不能分区」，而在「能不能强制」。同一集群内所有 Pod 共享 kubelet、网络与内核，Namespace 只是 API 层的名字作用域；一旦需要阻断跨租户流量或套用合规审计，边界就必须上移到集群。](/images/posts/kubernetes/103-kubernetes-namespaces-use-cases-insights/01-isolation-boundary.svg)
 
 ## 注意事项（Caveat Gubernator）
 
 你也许希望，但无法创建 Namespace 的层级结构。Namespace 不能互相嵌套。例如你不能创建一个叫 my-team.my-org 的 Namespace，但或许可以叫 team-org。
 
-Namespace 的创建和使用都很容易，但也很容易不小心把代码部署到错误的 Namespace。良好的 DevOps 卫生习惯建议尽量把流程文档化、自动化，这会有帮助。避免用错 Namespace 的另一个办法是设置 [kubectl context](/docs/reference/generated/kubectl/kubectl-commands#-em-set-context-em-)。
+Namespace 的创建和使用都很容易，但也很容易不小心把代码部署到错误的 Namespace。良好的 DevOps 卫生习惯建议尽量把流程文档化、自动化，这会有帮助。避免用错 Namespace 的另一个办法是设置 [kubectl context](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#-em-set-context-em-)。
 
 如前所述，Kubernetes（当时）并不提供跨 Namespace 强制执行安全的机制。你只应在可信域内（例如内部使用）使用 Namespace，而当你需要能够保证某个集群用户或其资源无法访问其他 Namespace 的资源时，就不要用 Namespace。这一增强的安全能力正在 Kubernetes 的认证与授权特别兴趣小组中讨论，欢迎到 [SIG-Auth](https://github.com/kubernetes/kubernetes/wiki/SIG-Auth) 参与。
 

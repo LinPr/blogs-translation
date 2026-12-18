@@ -53,7 +53,7 @@ ClickPipes 使用 AWS PrivateLink 与 VPC Lattice 实现跨 VPC 资源访问
 2. 提供一份 Resource-Configuration，指明应该共享哪个资源
 3. 把 Resource-Configuration 共享给 ClickHouse，供 ClickPipes 使用
 
-{{< figure src="/images/posts/clickhouse/blog-0389-clickpipes-crossvpc-resource-endpoints/01-flow.svg" caption="跨 VPC 共享的三个对象：Resource Gateway 提供进入 VPC 的入口，Resource Configuration 声明具体共享哪个资源，最后通过 RAM 把配置共享给 ClickHouse 账号——链路里没有负载均衡器。" >}}
+![跨 VPC 共享的三个对象：Resource Gateway 提供进入 VPC 的入口，Resource Configuration 声明具体共享哪个资源，最后通过 RAM 把配置共享给 ClickHouse 账号——链路里没有负载均衡器。](/images/posts/clickhouse/blog-0389-clickpipes-crossvpc-resource-endpoints/01-flow.svg)
 
 ### 创建 Resource-Gateway
 

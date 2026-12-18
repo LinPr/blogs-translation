@@ -23,13 +23,13 @@
 
 两年前，一次断电让 Dropbox 的一个数据中心下线了。
 
-那不是普通的数据中心。它是 Dropbox 托管 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 的唯一一个，意味着工程师无法访问他们的日志数据。
+那不是普通的数据中心。它是 Dropbox 托管 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 的唯一一个，意味着工程师无法访问他们的日志数据。
 
 "上线 Loki 时我们考虑过数据中心故障，但它始终没有上升到优先级足够高、需要部署到多个数据中心的程度，"这家云存储公司的基础设施软件工程师 Chris Hodges 说。"现在我们付了代价。"
 
 这次事件成了 Dropbox 的转折点，他们把这个单一的分布式 Loki 集群演变成一个可靠的 PB 级日志平台——同时平衡开发者需求与运维现实。结果是，Dropbox 现在每秒可摄入高达 6 GB 日志，任意时刻存储量可达 5 PB，作为其扩展后的 30 天留存策略的一部分。
 
-"这对我们是一次很好的学习经历，"Hodges 说。他在上个月的 [GrafanaCON 2025 演讲](/events/grafanacon/2025/loki-at-dropbox-logging-at-petabyte-scale/?pg=blog&plcmt=body-txt)中讨论了这段历程并分享了在规模上运营 Loki 的策略。"我希望我们当时准备得更好，但它确实让我们明白了未来要做得更好需要做什么。"
+"这对我们是一次很好的学习经历，"Hodges 说。他在上个月的 [GrafanaCON 2025 演讲](https://grafana.com/events/grafanacon/2025/loki-at-dropbox-logging-at-petabyte-scale/?pg=blog&plcmt=body-txt)中讨论了这段历程并分享了在规模上运营 Loki 的策略。"我希望我们当时准备得更好，但它确实让我们明白了未来要做得更好需要做什么。"
 
 ## "一个统一的可观测性位置"
 

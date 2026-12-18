@@ -22,7 +22,7 @@
 
 #### 1. 学习是根本。
 
-不用说，GrafanaCon 上信息量极大。因为拥抱 Grafana 的人跨度极大——从自己折腾监控的爱好者到 Fortune 500 企业——GrafanaCon 提供了第一手了解「各种规模下监控长什么样」的机会。在这里你能向 eBay、Uber 这样的公司学习监控最佳实践，也能摸清最新开源监控工具的门道。GrafanaCon 不只是关于 Grafana，它覆盖整个开源监控生态：你可以深入了解 Prometheus、Graphite、InfluxDB、Kubernetes 以及其他项目。上一届 GrafanaCon，两天里有 30 多位演讲者登台，主题从 [Bloomberg 如何构建其监控基础设施](/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，到为服务做插桩的 [RED 方法](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)概览（由该方法创造者本人讲），再到新版 [Influx 函数式查询引擎](/blog/2018/07/26/how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/)的预览。
+不用说，GrafanaCon 上信息量极大。因为拥抱 Grafana 的人跨度极大——从自己折腾监控的爱好者到 Fortune 500 企业——GrafanaCon 提供了第一手了解「各种规模下监控长什么样」的机会。在这里你能向 eBay、Uber 这样的公司学习监控最佳实践，也能摸清最新开源监控工具的门道。GrafanaCon 不只是关于 Grafana，它覆盖整个开源监控生态：你可以深入了解 Prometheus、Graphite、InfluxDB、Kubernetes 以及其他项目。上一届 GrafanaCon，两天里有 30 多位演讲者登台，主题从 [Bloomberg 如何构建其监控基础设施](https://grafana.com/blog/2018/06/28/evolution-of-telemetry-at-bloomberg/)，到为服务做插桩的 [RED 方法](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/)概览（由该方法创造者本人讲），再到新版 [Influx 函数式查询引擎](https://grafana.com/blog/2018/07/26/how-the-new-influx-query-engine-was-designedand-how-to-use-it-with-grafana/)的预览。
 
 > 💡 **译注**：这里「跨规模对照」是会议相对文档的核心优势。监控方案的选型几乎总是被规模决定的——单机 Prometheus 加几百条 series 和千万级 active series 是两种完全不同的工程问题，采样、分片、降基数、长期存储的策略在两边会做出相反的选择。文档只能写通用做法，只有把「10 台机器」和「10 万台机器」的实践者放在同一个会场，你才能判断自己处在哪一档、下一步该换掉哪个组件。
 

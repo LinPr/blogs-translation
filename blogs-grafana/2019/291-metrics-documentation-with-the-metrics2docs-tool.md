@@ -21,7 +21,7 @@
 
 ---
 
-[Metrictank](https://github.com/grafana/metrictank) 暴露了大量指标，用来帮助在生产环境运维这套软件。随着 [Metrictank 团队](/oss/metrictank/?pg=metrics-documentation-with-the-metrics2docs-tool&plcmt=in-text)（Grafana Labs 内部 Metrictank 的主要 on-call 团队）不断扩张、新人陆续加入，加之越来越多客户在自己机房部署这套软件，我们在 Metrictank 暴露的指标上需要解决几个问题：
+[Metrictank](https://github.com/grafana/metrictank) 暴露了大量指标，用来帮助在生产环境运维这套软件。随着 [Metrictank 团队](https://grafana.com/oss/metrictank/?pg=metrics-documentation-with-the-metrics2docs-tool&plcmt=in-text)（Grafana Labs 内部 Metrictank 的主要 on-call 团队）不断扩张、新人陆续加入，加之越来越多客户在自己机房部署这套软件，我们在 Metrictank 暴露的指标上需要解决几个问题：
 
 - 公开文档应当说明存在哪些指标、以及每个指标的含义。
 - 代码里应当有注释说明每个指标的含义。
@@ -53,7 +53,7 @@
 
 整条链路的形状很固定：源码是唯一事实来源，工具只负责「读注解 → 排版」，校验步骤负责防止有人忘了重跑。
 
-{{< figure src="/images/posts/grafana/291-metrics-documentation-with-the-metrics2docs-tool/01-flow.svg" caption="指标声明旁的注解是唯一事实来源：metrics2docs 用 go/parser 解析出注释与指标名的对应关系，渲染成 docs/metrics.md；QA 脚本再重新生成一次并比对，diff 不为空即视为文档过期。" >}}
+![指标声明旁的注解是唯一事实来源：metrics2docs 用 go/parser 解析出注释与指标名的对应关系，渲染成 docs/metrics.md；QA 脚本再重新生成一次并比对，diff 不为空即视为文档过期。](/images/posts/grafana/291-metrics-documentation-with-the-metrics2docs-tool/01-flow.svg)
 
 > 💡 **译注**：为什么注解一定要「贴着」指标声明？因为这类文档生成器本质上是在 Go 的 AST 上做匹配：注释只有挂在声明节点（`GenDecl`/`AssignStmt`）上，工具才能把「这段文字」和「这个指标名」无损地绑定起来，中间隔着几行、跨了函数就匹配不上了。更关键的是位置本身带来的约束——声明指标的人在同一行写完注释，是成本最低的时刻；而单独的 wiki 页面既没有机制感知字段改名，也没有 CI 能判定它已经漂移，这就是「文档永远滞后」的根因。用生成物替代手写文档，等于把「一致性」从人的自觉变成了构建步骤。
 

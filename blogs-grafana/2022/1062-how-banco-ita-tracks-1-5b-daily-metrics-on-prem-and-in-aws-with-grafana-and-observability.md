@@ -23,7 +23,7 @@
 
 巴西的 Banco Itaú 是拉丁美洲最大的银行，因此当性能或可用性问题影响到它的应用时，引发的连锁反应可能是巨大的。
 
-「这会影响巴西整个经济，也可能损害其他银行的业务。」Banco Itaú 的 SRE 经理 Ana Paula Genari Martin 在她[最近的 ObservabilityCON 演讲](/go/observabilitycon/2022/how-banco-itau-solves-infrastructure-puzzles-with-1-billion-metrics-using-grafana/?pg=blog&plcmt=body-txt)中说。
+「这会影响巴西整个经济，也可能损害其他银行的业务。」Banco Itaú 的 SRE 经理 Ana Paula Genari Martin 在她[最近的 ObservabilityCON 演讲](https://grafana.com/go/observabilitycon/2022/how-banco-itau-solves-infrastructure-puzzles-with-1-billion-metrics-using-grafana/?pg=blog&plcmt=body-txt)中说。
 
 考虑到其数字业务的规模，让这些应用持续运行绝非易事。Banco Itaú 约有 16,000 名技术人员，分布在 1,840 个跨职能团队中，其中包括 15,000 名在多种技术栈上工作的工程师。他们每天从本地数据中心和 AWS 摄入 15 亿条指标。
 
@@ -45,14 +45,13 @@ Banco Itaú 在这个领域一直是先行者，它是巴西第一家建网站�
 
 为了支撑这段旅程，他们建了一个庞大的文档库，让用户有能力自己完成这些任务。此外还有一个类似 Stack Overflow 的问答站点，用户可以提交问题，由 Martin 团队里的工程师审阅回答。如果某个问题反复出现，解决方案随后会被补进文档。
 
-如今，他们拥有 500 多个 [Grafana 组织](/docs/grafana/latest/administration/organization-management/?pg=blog&plcmt=body-txt)和约 4,500 个面板，用来可视化数据、改善可观测性。谁可以编辑这些面板是有限制的，但公司内任何人都可以查看或分享它们，以获得更好的洞察。
+如今，他们拥有 500 多个 [Grafana 组织](https://grafana.com/docs/grafana/latest/administration/organization-management/?pg=blog&plcmt=body-txt)和约 4,500 个面板，用来可视化数据、改善可观测性。谁可以编辑这些面板是有限制的，但公司内任何人都可以查看或分享它们，以获得更好的洞察。
 
 「我们用 Grafana 来理解正在发生什么、把它解释清楚，并在事故期间做出反应。」Martin 说。
 
 下图是这个平台的组织形态：一个自助入口，扇出到四类信号后端。
 
-{{< figure src="/images/posts/grafana/1062-how-banco-ita-tracks-1-5b-daily-metrics-on-prem-and-in-aws-with-grafana-and-observability/01-platform-fanout.svg"
-    caption="平台即服务：约 50 人 SRE 团队维护入口，全公司 1,840 个团队自助使用；指标、日志、链路、APM 各有一套后端，尚未收敛到单一后端。" >}}
+![平台即服务：约 50 人 SRE 团队维护入口，全公司 1,840 个团队自助使用；指标、日志、链路、APM 各有一套后端，尚未收敛到单一后端。](/images/posts/grafana/1062-how-banco-ita-tracks-1-5b-daily-metrics-on-prem-and-in-aws-with-grafana-and-observability/01-platform-fanout.svg)
 
 ## 管理迁往 AWS 的过程，以及接下来做什么
 
@@ -68,18 +67,17 @@ Banco Itaú 在这个领域一直是先行者，它是巴西第一家建网站�
 
 下图是这个交通灯机制从变更到响应的闭环：
 
-{{< figure src="/images/posts/grafana/1062-how-banco-ita-tracks-1-5b-daily-metrics-on-prem-and-in-aws-with-grafana-and-observability/02-aws-traffic-light.svg"
-    caption="AWS 交通灯面板：云厂商的一次变更先把灯打红，人可以从灯下钻，也可以让 Alertmanager 直接通知双方团队，形成跨公司的事故响应闭环。" >}}
+![AWS 交通灯面板：云厂商的一次变更先把灯打红，人可以从灯下钻，也可以让 Alertmanager 直接通知双方团队，形成跨公司的事故响应闭环。](/images/posts/grafana/1062-how-banco-ita-tracks-1-5b-daily-metrics-on-prem-and-in-aws-with-grafana-and-observability/02-aws-traffic-light.svg)
 
 他们还在向技术栈上游走，监控托管在 AWS 上的应用和业务指标，确保客户能够按预期走完旅程。对那些在可观测性旅程上走得更远的团队，他们可以把自身对用户行为的理解与 Grafana 的信号结合起来，更容易识别潜在的客户问题。
 
 展望未来，Banco Itaú 希望采用 SLI 和 SLO，以遵循 SRE 最佳实践。他们还计划在 Grafana 上构建统一的「单一面板」（single pane of glass），让团队不必在日志、指标、链路追踪和事故响应等工具之间来回切换。
 
-作为这些整合努力的一部分，他们也在为日志探索混合方案，有可能把 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 加进来。而在指标侧，虽然他们高度依赖 Thanos，但 Martin 表示它确实存在一些挑战，因此他们正考虑用 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 来补足 Prometheus 的存储需求。
+作为这些整合努力的一部分，他们也在为日志探索混合方案，有可能把 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 加进来。而在指标侧，虽然他们高度依赖 Thanos，但 Martin 表示它确实存在一些挑战，因此他们正考虑用 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 来补足 Prometheus 的存储需求。
 
 > 💡 **译注**：为什么一家银行会同时用 Thanos 和 Mimir？Thanos 与 Mimir 解决的是同一个问题的两个阶段——当 Prometheus 单机无法容纳全量历史指标时，Thanos 的路线是「保留 Prometheus 本地 TSDB，再通过 sidecar 把块上传到对象存储、由 Querier 做全局查询」，改动小、但查询路径长、运维组件多；Mimir 的路线是把写路径整个接管（distributor → ingester → 对象存储），原生支持多租户与水平扩展，代价是采集端要改成 `remote_write`。文中「Thanos 有挑战、考虑 Mimir 补足」正是这种演进：不是替换掉 Prometheus 生态，而是换掉存储与查询这一层。同理，日志侧从 Splunk 转向「混合方案 + Loki」也不是为了功能，而是为了按标签索引的低成本与和指标共用的标签体系。
 
-*[点播观看 Banco Itaú 的完整演讲](/go/observabilitycon/2022/how-banco-itau-solves-infrastructure-puzzles-with-1-billion-metrics-using-grafana/?pg=blog&plcmt=body-txt)* *，了解更多他们如何在大规模下管理站点可靠性与性能。还有更多* *[ObservabilityCON 内容](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)* *可以探索，包括 Grafana Labs 最新开源项目的动态，以及由 JPMorgan Chase、Wells Fargo、Adobe 等公司专家带来的分享！*
+*[点播观看 Banco Itaú 的完整演讲](https://grafana.com/go/observabilitycon/2022/how-banco-itau-solves-infrastructure-puzzles-with-1-billion-metrics-using-grafana/?pg=blog&plcmt=body-txt)* *，了解更多他们如何在大规模下管理站点可靠性与性能。还有更多* *[ObservabilityCON 内容](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)* *可以探索，包括 Grafana Labs 最新开源项目的动态，以及由 JPMorgan Chase、Wells Fargo、Adobe 等公司专家带来的分享！*
 
 ---
 

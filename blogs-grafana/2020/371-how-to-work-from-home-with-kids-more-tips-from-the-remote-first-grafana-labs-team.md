@@ -21,7 +21,7 @@
 
 ---
 
-上周我们发布了 remote-first 的 Grafana Labs 团队关于[如何高效在家办公](/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)的建议。为什么还要再写一篇？
+上周我们发布了 remote-first 的 Grafana Labs 团队关于[如何高效在家办公](https://grafana.com/blog/2020/03/12/how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team/?pg=how-to-work-from-home-with-kids-more-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)的建议。为什么还要再写一篇？
 
 因为孩子。
 

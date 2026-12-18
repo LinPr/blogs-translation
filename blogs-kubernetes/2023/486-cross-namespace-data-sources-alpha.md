@@ -29,14 +29,13 @@ Kubernetes v1.26 于上个月发布，引入了一个 Alpha 特性：即使源�
 
 下图是这条判定链路的顺序：
 
-{{< figure src="/images/posts/kubernetes/486-cross-namespace-data-sources-alpha/01-flow.svg"
-    caption="跨命名空间供货的判定顺序：先把「谁能访问我」的决定权交给数据源所在的命名空间，再谈供货。" >}}
+![跨命名空间供货的判定顺序：先把「谁能访问我」的决定权交给数据源所在的命名空间，再谈供货。](/images/posts/kubernetes/486-cross-namespace-data-sources-alpha/01-flow.svg)
 
 ## 试一试
 
 使用跨命名空间卷供应需要满足以下条件：
 
-- 为 kube-apiserver 与 kube-controller-manager 启用 `AnyVolumeDataSource` 和 `CrossNamespaceVolumeDataSource` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)
+- 为 kube-apiserver 与 kube-controller-manager 启用 `AnyVolumeDataSource` 和 `CrossNamespaceVolumeDataSource` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)
 - 安装特定 `VolumeSnapShot` controller 的 CRD
 - 安装 CSI Provisioner controller 并启用 `CrossNamespaceVolumeDataSource` 特性门控
 - 安装 CSI 驱动

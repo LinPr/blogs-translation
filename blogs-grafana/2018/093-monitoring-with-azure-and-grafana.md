@@ -30,7 +30,7 @@
 
 下图示意这个插件在「取数」这一段做了什么：
 
-{{< figure src="/images/posts/grafana/093-monitoring-with-azure-and-grafana/01-azure-merge.svg" caption="Azure Monitor 插件把平台侧的资源指标与应用侧的请求数据汇入同一次查询，两者在同一条时间轴上对齐后才能直接看出因果。" >}}
+![Azure Monitor 插件把平台侧的资源指标与应用侧的请求数据汇入同一次查询，两者在同一条时间轴上对齐后才能直接看出因果。](/images/posts/grafana/093-monitoring-with-azure-and-grafana/01-azure-merge.svg)
 
 插件把两条独立的取数通道抽象成一次查询视图，因此「资源指标」与「应用指标」能在同一时间轴上对齐比较。
 

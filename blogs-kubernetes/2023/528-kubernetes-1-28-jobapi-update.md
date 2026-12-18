@@ -22,9 +22,9 @@
 
 ---
 
-这篇文章讨论 Kubernetes 1.28 中为改善批处理用户体验而新增的两个特性：[Pod replacement policy](/docs/concepts/workloads/controllers/job/#pod-replacement-policy) 和 [Backoff limit per index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index)。
+这篇文章讨论 Kubernetes 1.28 中为改善批处理用户体验而新增的两个特性：[Pod replacement policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-replacement-policy) 和 [Backoff limit per index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index)。
 
-这两个特性延续了由 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 开启的工作，目标是改进 Job 中 Pod 失败的处理方式。
+这两个特性延续了由 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 开启的工作，目标是改进 Job 中 Pod 失败的处理方式。
 
 ## Pod replacement policy
 
@@ -43,12 +43,11 @@
 - 尚在等待调度的 Pod 更难拿到集群资源——在现有 Pod 完全终止之前，Kubernetes 可能需要花很长时间才能找到可用节点。
 - 如果启用了 cluster autoscaler，替代 Pod 可能触发不必要的扩容。
 
-{{< figure src="/images/posts/kubernetes/528-kubernetes-1-28-jobapi-update/01-replacement-policy.svg"
-    caption="两种行为的唯一差别在于「以什么为界」：默认以 Terminating 为界立即补 Pod，podReplacementPolicy: Failed 则等到旧 Pod 进入 Failed 相位才补，因此同一 index 上不会出现两个 Pod 并行。" >}}
+![两种行为的唯一差别在于「以什么为界」：默认以 Terminating 为界立即补 Pod，podReplacementPolicy: Failed 则等到旧 Pod 进入 Failed 相位才补，因此同一 index 上不会出现两个 Pod 并行。](/images/posts/kubernetes/528-kubernetes-1-28-jobapi-update/01-replacement-policy.svg)
 
 ### 如何使用？
 
-这是一个 Alpha 特性，需要在集群中开启 `JobPodReplacementPolicy` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)来启用。
+这是一个 Alpha 特性，需要在集群中开启 `JobPodReplacementPolicy` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)来启用。
 
 在集群中启用该特性后，创建一个指定 `podReplacementPolicy` 字段的新 Job 即可使用，如下所示：
 
@@ -76,11 +75,11 @@ kubectl get jobs/myjob -o=jsonpath='{.items[*].status.terminating}'
 
 这对 Kueue 这类外部队列控制器特别有用：它们会持续统计 Job 正在运行的 Pod 所占用的配额，直到资源从当前处于终止中的 Job 上真正回收为止。
 
-注意，当使用自定义的 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 时，`podReplacementPolicy: Failed` 就是默认值。
+注意，当使用自定义的 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 时，`podReplacementPolicy: Failed` 就是默认值。
 
 ## Backoff limit per index
 
-默认情况下，[Indexed Job](/docs/concepts/workloads/controllers/job/#completion-mode) 的 Pod 失败次数都会计入由 `.spec.backoffLimit` 表示的全局重试上限。这意味着，如果存在一个持续失败的 index，它会被反复重启直到耗尽该上限。一旦上限达到，整个 Job 就被标记为失败，而有些 index 可能连启动的机会都没有。
+默认情况下，[Indexed Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/#completion-mode) 的 Pod 失败次数都会计入由 `.spec.backoffLimit` 表示的全局重试上限。这意味着，如果存在一个持续失败的 index，它会被反复重启直到耗尽该上限。一旦上限达到，整个 Job 就被标记为失败，而有些 index 可能连启动的机会都没有。
 
 对于希望对每个 index 的 Pod 失败独立处理的场景，这就有问题了。举例来说，如果你用 Indexed Job 跑集成测试，每个 index 对应一个测试套件，这时你可能想容忍偶发的 flake 测试，允许每个套件重试 1 到 2 次。但其中也可能存在某些有 bug 的套件，让对应的 index 持续失败。这种情况下，你大概更希望限制这些坏套件的重试次数，同时让其他套件正常完成。
 
@@ -91,7 +90,7 @@ kubectl get jobs/myjob -o=jsonpath='{.items[*].status.terminating}'
 
 ### 如何使用？
 
-这是一个 Alpha 特性，需要在集群中开启 `JobBackoffLimitPerIndex` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)来启用。
+这是一个 Alpha 特性，需要在集群中开启 `JobBackoffLimitPerIndex` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)来启用。
 
 在集群中启用该特性后，你就可以创建一个指定 `.spec.backoffLimitPerIndex` 字段的 Indexed Job 了。
 
@@ -177,7 +176,7 @@ kubectl get jobs job-backoff-limit-per-index-fail-index -o yaml
 
 ## 如何了解更多？
 
-- 阅读用户文档：[Pod replacement policy](/docs/concepts/workloads/controllers/job/#pod-replacement-policy)、[Backoff limit per index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 以及 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
+- 阅读用户文档：[Pod replacement policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-replacement-policy)、[Backoff limit per index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 以及 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy)。
 - 阅读对应的 KEP：[Pod Replacement Policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3939-allow-replacement-when-fully-terminated)、[Backoff limit per index](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3850-backoff-limits-per-index-for-indexed-jobs) 以及 [Pod failure policy](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures)。
 
 ## 参与其中

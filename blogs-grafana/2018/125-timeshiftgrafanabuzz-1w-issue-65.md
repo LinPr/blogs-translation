@@ -58,7 +58,7 @@
 
 [**把 Stackdriver 引入为 Grafana 数据源**](https://cloud.google.com/blog/products/management-tools/introducing-stackdriver-as-a-data-source-for-grafana)：Google Cloud 团队收到了大量客户请求，希望在 Grafana 里查看 Stackdriver 数据，所以我们与他们紧密合作，在 v5.3 中构建并发布了 Grafana 的 Stackdriver 插件。这篇文章给出了一些 Stackdriver 的背景，并演示如何开始使用这个 beta 插件。请试一试，我们期待你的反馈。
 
-[**用 PostgreSQL/TimescaleDB 查询编辑器让时序探索更轻松**](/blog/2018/10/15/make-time-series-exploration-easier-with-the-postgresql/timescaledb-query-editor/?pg=timeshiftgrafanabuzz-1w-issue-65&plcmt=in-text)：Grafana v5.3 为 PostgreSQL 数据源带来了新的可视化查询编辑器。TimescaleDB 的人在这个功能上做了大量工作（感谢 [@svenklemm](https://github.com/svenklemm)），并写了一篇很棒的介绍，讲怎么用这个新查询构建器以及一些最佳实践。
+[**用 PostgreSQL/TimescaleDB 查询编辑器让时序探索更轻松**](https://grafana.com/blog/2018/10/15/make-time-series-exploration-easier-with-the-postgresql/timescaledb-query-editor/?pg=timeshiftgrafanabuzz-1w-issue-65&plcmt=in-text)：Grafana v5.3 为 PostgreSQL 数据源带来了新的可视化查询编辑器。TimescaleDB 的人在这个功能上做了大量工作（感谢 [@svenklemm](https://github.com/svenklemm)），并写了一篇很棒的介绍，讲怎么用这个新查询构建器以及一些最佳实践。
 
 [**Azure Monitor —— 在 Grafana 中合并 Azure Monitor 与 Azure Log Analytics 数据**](https://www.stefanroth.net/2018/10/12/azure-monitor-combine-azure-monitor-and-azure-log-analytics-data-in-grafana/)：在这篇文章里，Stefan 带你走完把 Azure Monitor 与 Azure LogAnalytics 数据合并、并把图表嵌进 Grafana 的步骤。
 
@@ -92,7 +92,7 @@ Matt Toback：*为 Flux 优化 Grafana 平台* —— Flux 是 InfluxData 新的
 
 **Docker London Meetup | 英国伦敦 - 2018 年 11 月 22 日**
 
-Tom Wilkie：*用 Prometheus 监控 Docker* —— [Prometheus](/oss/prometheus/) 已成为云原生应用事实上的监控系统，许多系统原生暴露 Prometheus 指标。在这个演讲中 Tom 会梳理一套能跑起来的 Prometheus-on-Docker 监控系统的所有活动部件，包括服务发现、node-exporter、cAdvisor 与 Grafana。Tom 还会分享一些把 Prometheus 监控榨出最大价值的小技巧，包括常见的坑以及你应该针对什么做告警。
+Tom Wilkie：*用 Prometheus 监控 Docker* —— [Prometheus](https://grafana.com/oss/prometheus/) 已成为云原生应用事实上的监控系统，许多系统原生暴露 Prometheus 指标。在这个演讲中 Tom 会梳理一套能跑起来的 Prometheus-on-Docker 监控系统的所有活动部件，包括服务发现、node-exporter、cAdvisor 与 Grafana。Tom 还会分享一些把 Prometheus 监控榨出最大价值的小技巧，包括常见的坑以及你应该针对什么做告警。
 
 **KubeCon + CloudNativeCon North America 2018 | 华盛顿州西雅图 - 2018 年 12 月 10–13 日**
 
@@ -118,7 +118,7 @@ David 会展示这些开源组件应当如何部署，才能在一种吸引人�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_65&pg=timeshiftgrafanabuzz-1w-issue-65&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_65&pg=timeshiftgrafanabuzz-1w-issue-65&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_65&pg=timeshiftgrafanabuzz-1w-issue-65&plcmt=in-text)。
 
 ## 总结
 

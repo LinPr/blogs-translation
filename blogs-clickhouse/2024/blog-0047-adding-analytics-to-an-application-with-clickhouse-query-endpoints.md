@@ -32,7 +32,7 @@ API endpoints 不只是让接口变简单——它们带来了[关注点分离](
 
 配合这篇博客，我们还提供了一本小 cookbook，其中包含本文所加可视化的独立代码。
 
-{{< figure src="/images/posts/clickhouse/blog-0047-adding-analytics-to-an-application-with-clickhouse-query-endpoints/01-flow.svg" caption="Query Endpoint 的位置：前端只带参数发起 HTTP 调用，SQL、角色、配额与 CORS 都留在 ClickHouse Cloud 一侧，因此改查询不用重新部署应用。" >}}
+![Query Endpoint 的位置：前端只带参数发起 HTTP 调用，SQL、角色、配额与 CORS 都留在 ClickHouse Cloud 一侧，因此改查询不用重新部署应用。](/images/posts/clickhouse/blog-0047-adding-analytics-to-an-application-with-clickhouse-query-endpoints/01-flow.svg)
 
 ## ClickPy 是什么？
 

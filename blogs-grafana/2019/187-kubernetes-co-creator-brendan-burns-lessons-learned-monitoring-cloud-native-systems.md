@@ -34,7 +34,7 @@ Burns 现在是微软的杰出工程师（distinguished engineer），他提到�
 
 「我们不断制造这些层次，是因为整个技术栈实在太他妈复杂了，没人可能真正把它彻底想明白。」他说。「我们需要的是一件东西。我们需要它有一个好的实现。我们需要把工作共享出来。共享才能孕育出专业化的能力。」
 
-容器带来的解耦，为监控之类的新接口提供了一层抽象。「如果我把 [Prometheus](/oss/prometheus/?pg=kubernetes-co-creator-brendan-burns-lessons-learned-monitoring-cloud-native-systems&plcmt=in-text) 的 scrape API 挂在容器的边界上，那么监控系统突然就能亮起来、自动拉走我的指标，两者之间其实没有任何交互。」Burns 说。
+容器带来的解耦，为监控之类的新接口提供了一层抽象。「如果我把 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubernetes-co-creator-brendan-burns-lessons-learned-monitoring-cloud-native-systems&plcmt=in-text) 的 scrape API 挂在容器的边界上，那么监控系统突然就能亮起来、自动拉走我的指标，两者之间其实没有任何交互。」Burns 说。
 
 「于是想思考监控的人可以专心思考监控，」他补充道，「而我作为应用开发者，可以专心考虑我想暴露哪些监控指标，我们俩真的不需要对话。这极大地释放了能力。」此外，容器还让我们能把监控组件作为独立部件交付——它可以是开源的、自研的，或者来自厂商。
 

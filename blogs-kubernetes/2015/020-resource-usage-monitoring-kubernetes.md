@@ -23,11 +23,11 @@
 
 ---
 
-理解应用部署后的行为，对扩容应用和提供可靠服务至关重要。在 Kubernetes 集群里，应用性能可以从很多层级去考察：容器、[pod](/docs/user-guide/pods)、[service](/docs/user-guide/services)，以及整个集群。作为 Kubernetes 的一部分，我们希望在这些层级上都为用户提供运行中应用的详细资源用量信息。这能让用户深入了解应用的表现，并在可能的情况下定位应用瓶颈。为此，[Heapster](https://github.com/kubernetes/heapster) 应运而生——它是一个为 Kubernetes 提供基础监控平台的项目。
+理解应用部署后的行为，对扩容应用和提供可靠服务至关重要。在 Kubernetes 集群里，应用性能可以从很多层级去考察：容器、[pod](https://kubernetes.io/docs/user-guide/pods)、[service](https://kubernetes.io/docs/user-guide/services)，以及整个集群。作为 Kubernetes 的一部分，我们希望在这些层级上都为用户提供运行中应用的详细资源用量信息。这能让用户深入了解应用的表现，并在可能的情况下定位应用瓶颈。为此，[Heapster](https://github.com/kubernetes/heapster) 应运而生——它是一个为 Kubernetes 提供基础监控平台的项目。
 
 下图是这条采集链路的四段结构：
 
-{{< figure src="/images/posts/kubernetes/020-resource-usage-monitoring-kubernetes/01-flow.svg" caption="cAdvisor 只管采集本机容器，Kubelet 把数据汇总成 pod 维度，Heapster 跨节点抓取并按 label 聚合，最后推给存储后端供查询与展示。" >}}
+![cAdvisor 只管采集本机容器，Kubelet 把数据汇总成 pod 维度，Heapster 跨节点抓取并按 label 聚合，最后推给存储后端供查询与展示。](/images/posts/kubernetes/020-resource-usage-monitoring-kubernetes/01-flow.svg)
 
 **概览**
 
@@ -81,8 +81,8 @@ Google Cloud Monitoring 是一个托管监控服务，让你可视化应用中�
 
 > 💡 **译注**：为什么这套 2015 年的架构后来会被整个换掉？关键在最后那一步「push」。Heapster 是**主动去拉**各个 Kubelet 的数据，再**主动推**给后端——这意味着监控的规模和形态被 Heapster 这个单点决定了：它必须知道所有节点、必须能把数据转换成一两种后端的格式、后端换一种就得改 Heapster 的代码。2016 年之后 Kubernetes 转向了相反的方向：每个组件自己暴露 `/metrics`，由 Prometheus 这类系统按服务发现去拉。职责从「一个聚合器全包」变成「生产者只负责暴露、消费者只负责拉取」，于是新增一种后端不再需要动集群侧的代码。理解这一点，就能理解为什么这篇文章里的 cAdvisor → Kubelet → Heapster 链路今天只剩前两段还以 metrics-server 的形式存在。
 
-- [←上一篇](/blog/2015/05/Weekly-Kubernetes-Community-Hangout/)
-- [下一篇→](/blog/2015/05/kubernetes-release-0170/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/Weekly-Kubernetes-Community-Hangout/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/kubernetes-release-0170/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

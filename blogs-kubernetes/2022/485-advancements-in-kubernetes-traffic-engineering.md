@@ -46,8 +46,7 @@ spec:
 
 在底层，Kubernetes 会为该 Service 分配一个 NodePort，kube-proxy 随后用它来提供从 NodePort 到 Pod 的网络数据通路。之后，某个控制器会把集群中所有可用节点加入负载均衡器的后端池，并以该 Service 指定的 NodePort 作为后端的 target port。
 
-{{< figure src="/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/01-lb-path.svg"
-    caption="LoadBalancer 型 Service 的典型数据通路：外部负载均衡器把节点 NodePort 当作后端，再由 kube-proxy 转发到 Pod。" >}}
+![LoadBalancer 型 Service 的典型数据通路：外部负载均衡器把节点 NodePort 当作后端，再由 kube-proxy 转发到 Pod。](/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/01-lb-path.svg)
 
 为 Service 设置 `externalTrafficPolicy: Local` 往往是有益的，可以避免流量在「没有健康 Pod 的节点」与「有健康 Pod 的节点」之间多跳。使用 `externalTrafficPolicy: Local` 时，会额外分配一个 NodePort 用于健康检查，从而把不含健康 Pod 的节点排除在负载均衡器的后端池之外。
 
@@ -57,8 +56,7 @@ spec:
 
 下图对比启用前后的行为差异：
 
-{{< figure src="/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/02-terminating-endpoints.svg"
-    caption="ProxyTerminatingEndpoints 的双重动作：一边把流量继续送给终止中的 Pod，一边让健康检查失败，把新连接从该节点引开。" >}}
+![ProxyTerminatingEndpoints 的双重动作：一边把流量继续送给终止中的 Pod，一边让健康检查失败，把新连接从该节点引开。](/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/02-terminating-endpoints.svg)
 
 ### EndpointSlice 条件
 
@@ -80,8 +78,7 @@ Service 的 `internalTrafficPolicy` 字段默认为 `Cluster`，此时流量被�
 
 当 `internalTrafficPolicy` 设为 `Local` 时，只有当存在与同一节点本地可用的端点时，kube-proxy 才会转发该 Service 的内部流量。
 
-{{< figure src="/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/03-internal-traffic-policy.svg"
-    caption="internalTrafficPolicy 的两种取值：Cluster 随机分发到全部端点，Local 只走本节点端点且在无本地端点时丢包。" >}}
+![internalTrafficPolicy 的两种取值：Cluster 随机分发到全部端点，Local 只走本节点端点且在无本地端点时丢包。](/images/posts/kubernetes/485-advancements-in-kubernetes-traffic-engineering/03-internal-traffic-policy.svg)
 
 #### 注意：
 

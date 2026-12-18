@@ -21,7 +21,7 @@
 
 ---
 
-如果你还没读过那篇，我强烈建议去看看：[Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)。它是那些让 VictoriaMetrics 产品更快的优化技巧之一。先读后读都行，完全看你。
+如果你还没读过那篇，我强烈建议去看看：[Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)。它是那些让 VictoriaMetrics 产品更快的优化技巧之一。先读后读都行，完全看你。
 
 > 💡 **译注**：弱指针（weak pointer）是一种**不阻止垃圾回收（GC）**的引用。普通指针是「强引用」，只要它还指向某块内存，GC 就不能回收；弱指针则相反，它只是「顺便知道」这块内存在哪，一旦没有任何强引用持有该内存，GC 就可以回收它，而所有指向它的弱指针会自动变成 `nil`。这让「缓存」「驻留表」「附属数据」这类结构可以在不阻止回收的前提下挂靠到主对象上。
 
@@ -111,11 +111,11 @@ func main() {
 
 现在，如果你把这段代码里的 `string` 指针换成别的类型——比如 `*int`、`*bool` 或其他类型，你可能会注意到行为不一样，最后那个 `strong` 输出可能不是 `nil`。
 
-这和 Go 处理 `int`、`bool`、`float32`、`float64` 之类的「微小对象」（tiny object）的方式有关。这些类型会按微小对象分配，即使它们实际上已经没人用了，垃圾回收器也可能不会在这一轮 GC 里立刻清理掉。想深入了解，可以去看看 [Go Runtime Finalizer and Keep Alive](/blog/go-runtime-finalizer-keepalive/) 里关于微小对象分配的内容。
+这和 Go 处理 `int`、`bool`、`float32`、`float64` 之类的「微小对象」（tiny object）的方式有关。这些类型会按微小对象分配，即使它们实际上已经没人用了，垃圾回收器也可能不会在这一轮 GC 里立刻清理掉。想深入了解，可以去看看 [Go Runtime Finalizer and Keep Alive](https://victoriametrics.com/blog/go-runtime-finalizer-keepalive/) 里关于微小对象分配的内容。
 
 弱指针在特定场景下管理内存非常实用。
 
-- 比如，它们非常适合规范化映射（canonicalization map）——也就是你只想为某份数据保留唯一一份副本的场景。这和之前[关于字符串驻留的讨论](/blog/go-unique-package-intern-string/)是相通的。
+- 比如，它们非常适合规范化映射（canonicalization map）——也就是你只想为某份数据保留唯一一份副本的场景。这和之前[关于字符串驻留的讨论](https://victoriametrics.com/blog/go-unique-package-intern-string/)是相通的。
 - 另一种场景是，你希望某块内存的生命周期与另一个对象保持一致，类似 JavaScript 的 WeakMap。WeakMap 允许对象在不再被使用时被自动清理。
 
 所以，弱指针的主要好处是它们让你能告诉垃圾回收器：*「嘿，如果没人用这个资源，扔掉它也没关系——我随时可以重建它。」* 这对那些占用大量内存、但只在被主动使用时才需要存在的对象非常合适。
@@ -198,12 +198,12 @@ func main() {
 
 相关文章：
 
-- [VictoriaMetrics 的 Golang 系列](/categories/go-@-victoriametrics)
-- [Go 数组如何工作，以及 for-range 的坑](/blog/go-array/)
-- [Go 的切片：要么长，要么回家](/blog/go-slice/)
-- [Go map 揭秘：键值对到底是怎么存的](/blog/go-map/)
-- [Go 的 defer：从基础到陷阱](/blog/defer-in-go/)
-- [Vendoring，或者说 go mod vendor：那是什么？](/blog/vendoring-go-mod-vendor/)
+- [VictoriaMetrics 的 Golang 系列](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go 数组如何工作，以及 for-range 的坑](https://victoriametrics.com/blog/go-array/)
+- [Go 的切片：要么长，要么回家](https://victoriametrics.com/blog/go-slice/)
+- [Go map 揭秘：键值对到底是怎么存的](https://victoriametrics.com/blog/go-map/)
+- [Go 的 defer：从基础到陷阱](https://victoriametrics.com/blog/defer-in-go/)
+- [Vendoring，或者说 go mod vendor：那是什么？](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -211,9 +211,9 @@ func main() {
 
 而我们是一群 Gopher，热爱研究、实验和分享关于 Go 及其生态的知识。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [weak pointer](/blog/tags/weak-pointer/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [weak pointer](https://victoriametrics.com/blog/tags/weak-pointer/)
 
 ---
 

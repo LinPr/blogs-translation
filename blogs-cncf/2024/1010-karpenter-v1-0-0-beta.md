@@ -35,8 +35,7 @@ Karpenter 的扩缩通过 Kubernetes 原生 YAML 控制，具体是使用 [NodeP
 
 下图是这个供应循环的形状：
 
-{{< figure src="/images/posts/cncf/1010-karpenter-v1-0-0-beta/01-provision.svg"
-    caption="Karpenter 的供应循环：监听 unschedulable Pod，解析其调度约束，调用云厂商 API 创建实例，节点注册后 Pod 被绑定。" >}}
+![Karpenter 的供应循环：监听 unschedulable Pod，解析其调度约束，调用云厂商 API 创建实例，节点注册后 Pod 被绑定。](/images/posts/cncf/1010-karpenter-v1-0-0-beta/01-provision.svg)
 
 NodePool 对 Karpenter 在集群中供应的节点设定约束。每个 NodePool 定义诸如实例类型、可用区、架构（例如 AMD64 或 ARM64）、容量类型（spot 或 on-demand）等要求，以及适用于该 NodePool 中所有节点的其他节点设置。它还允许对 NodePool 可消耗的 CPU、内存、GPU 等资源总量设置上限。下面是 NodePool 配置的一个示例。
 
@@ -103,8 +102,7 @@ Karpenter 支持所有标准的 Kubernetes 调度约束，例如 node selector�
 
 Karpenter 中的 NodeClass 让你能为集群中的节点配置云厂商专属设置。每个 NodePool 引用一个 NodeClass，后者决定 Karpenter 供应节点时的具体配置。例如在 AWS 的 [EC2NodeClass](https://karpenter.sh/docs/concepts/nodeclasses/) 里，你可以指定 [Amazon Machine Image (AMI)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) 族、子网与安全组选择器、[AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/) role / instance profile、节点 label 以及各种 Kubelet 配置；Azure 侧对应的则是 [AKSNodeClass](https://learn.microsoft.com/en-gb/azure/aks/node-autoprovision?tabs=azure-cli#node-image-updates)。
 
-{{< figure src="/images/posts/cncf/1010-karpenter-v1-0-0-beta/02-nodepool-nodeclass.svg"
-    caption="NodePool 与 NodeClass 的分工：NodePool 声明「要什么」，通过 nodeClassRef 引用 NodeClass 决定「怎么建」。" >}}
+![NodePool 与 NodeClass 的分工：NodePool 声明「要什么」，通过 nodeClassRef 引用 NodeClass 决定「怎么建」。](/images/posts/cncf/1010-karpenter-v1-0-0-beta/02-nodepool-nodeclass.svg)
 
 ## 不止于扩缩
 

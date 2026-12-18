@@ -25,23 +25,23 @@ KubeCon 的走廊对话（hallway track）往往比议程更吸引人，代价�
 
 ### 《Debugging Live Applications the Kubernetes Way》—— Joe Elliott
 
-Elliott 现场演示了一种直截了当、Kubernetes 原生的办法：从 sidecar 开始调试应用。它可以对应用做低影响的 profiling，既不用安装软件包，也不必把节点改得一团乱。回顾文章在[这里](/blog/2019/11/26/kubecon-recap-how-to-debug-live-applications-in-kubernetes/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
+Elliott 现场演示了一种直截了当、Kubernetes 原生的办法：从 sidecar 开始调试应用。它可以对应用做低影响的 profiling，既不用安装软件包，也不必把节点改得一团乱。回顾文章在[这里](https://grafana.com/blog/2019/11/26/kubecon-recap-how-to-debug-live-applications-in-kubernetes/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
 
 ### 《Blazin' Fast PromQL》—— Tom Wilkie
 
-Wilkie 讲了一系列 Cortex 用来加速 PromQL 查询的技术，并演示了如何借助这些技术，在 Thanos 和 [Prometheus](/oss/prometheus/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text) 上也拿到同样的改进。回顾文章在[这里](/blog/2019/12/18/even-more-blazin-fast-promql/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
+Wilkie 讲了一系列 Cortex 用来加速 PromQL 查询的技术，并演示了如何借助这些技术，在 Thanos 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text) 上也拿到同样的改进。回顾文章在[这里](https://grafana.com/blog/2019/12/18/even-more-blazin-fast-promql/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
 
 ### 《How to Include Latency in SLO-Based Alerting》—— Björn "Beorn" Rabenstein
 
-这位 Prometheus maintainer 拆解了如何把 *The Site Reliability Workbook* 里的原则，落到 Prometheus 中基于延迟的 SLO 上。回顾文章在[这里](/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
+这位 Prometheus maintainer 拆解了如何把 *The Site Reliability Workbook* 里的原则，落到 Prometheus 中基于延迟的 SLO 上。回顾文章在[这里](https://grafana.com/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
 
 ### 《Every Way We DDoSed Our Cortex》—— Goutham Veeramachaneni
 
-这位 Cortex contributor 分享了这个「分布式版 Prometheus」的 Day 2 运维经验：容量规划、查询性能调试，以及整体健康监控。回顾文章在[这里](/blog/2019/12/02/kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
+这位 Cortex contributor 分享了这个「分布式版 Prometheus」的 Day 2 运维经验：容量规划、查询性能调试，以及整体健康监控。回顾文章在[这里](https://grafana.com/blog/2019/12/02/kubecon-recap-configuring-cortex-for-maximum-performance-at-scale/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
 
 ### 《Cloud Native Architecture: Monoliths or Microservices?》—— Goutham Veeramachaneni 与 Ed Welch
 
-两人针对微服务的一个常见痛点——配置与部署过于复杂——给出了一个正在 Thanos、Loki 和 Cortex 中使用的解法：一个单二进制应用，既能当单体跑，也能按微服务横向扩展。回顾文章在[这里](/blog/2019/12/03/kubecon-recap-cloud-native-architecture-monoliths-or-microservices/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
+两人针对微服务的一个常见痛点——配置与部署过于复杂——给出了一个正在 Thanos、Loki 和 Cortex 中使用的解法：一个单二进制应用，既能当单体跑，也能按微服务横向扩展。回顾文章在[这里](https://grafana.com/blog/2019/12/03/kubecon-recap-cloud-native-architecture-monoliths-or-microservices/?pg=icymi-find-all-the-grafana-labs-talks-at-kubecon-here&plcmt=in-text)。
 
 ### 《Intro: Prometheus》—— Ganesh Vernekar 与 Fastly 的 Matt Layher
 

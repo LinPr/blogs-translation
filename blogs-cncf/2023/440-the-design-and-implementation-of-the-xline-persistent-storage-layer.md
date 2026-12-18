@@ -93,13 +93,13 @@ Xline 主要服务于跨云数据中心的强一致元数据管理，这类负�
 
 先看 Xline 当前的整体架构：
 
-{{< figure src="/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/01-architecture.svg" caption="Xline 的五层架构：访问层、共识模块、业务逻辑模块、存储 API 层、存储引擎层。存储 API 层同时为共识模块与业务模块提供各自的 StorageApi。" >}}
+![Xline 的五层架构：访问层、共识模块、业务逻辑模块、存储 API 层、存储引擎层。存储 API 层同时为共识模块与业务模块提供各自的 StorageApi。](/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/01-architecture.svg)
 
 自上而下，Xline 的整体架构可以分为访问层、共识模块、业务逻辑模块、存储 API 层和存储引擎层。存储 API 层负责向业务模块和共识模块提供与业务相关的 StorageApi，同时抽象掉底层存储引擎的实现细节。存储引擎层负责真正的数据持久化操作。
 
 下面以一次 PUT 请求为例理解数据写入过程。当客户端向 Xline Server 发起 PUT 请求时，会发生以下事件：
 
-{{< figure src="/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/02-put-flow.svg" caption="PUT 请求的写入路径：KvServer 校验后经 CurpClient 发出 Propose，快路径冲突检测通过即由 cmd_worker 执行，日志提交后 apply 到存储引擎。" >}}
+![PUT 请求的写入路径：KvServer 校验后经 CurpClient 发出 Propose，快路径冲突检测通过即由 cmd_worker 执行，日志提交后 apply 到存储引擎。](/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/02-put-flow.svg)
 
 1. `KvServer` 收到客户端的 `PutRequest` 并做合法性校验。请求通过校验后，它用自己的 `CurpClient` 向 `Curp Server` 发送 `propose` RPC 请求。
 2. `Curp Server` 收到 `Propose` 请求后，首先进入快路径（fast path）流程。它把请求中的命令存入推测执行池（Speculative Executed Pool，即 `spec_pool`），以判断该命令是否与池中已有命令冲突。若存在冲突，返回 `ProposeError::KeyConflict` 并等待慢路径完成；否则继续走当前快路径。
@@ -110,7 +110,7 @@ Xline 主要服务于跨云数据中心的强一致元数据管理，这类负�
 
 下图展示了 `StorageApi` 与 `StorageEngine` 两个 trait 之间的关系，以及它们对应的数据结构。
 
-{{< figure src="/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/03-interface.svg" caption="两个 trait 的分层关系：StorageApi 由上层模块各自定义，StorageEngine 只提供机制，CurpStore 与 DB 负责两者之间的翻译。" >}}
+![两个 trait 的分层关系：StorageApi 由上层模块各自定义，StorageEngine 只提供机制，CurpStore 与 DB 负责两者之间的翻译。](/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/03-interface.svg)
 
 ### 存储引擎层
 
@@ -447,7 +447,7 @@ where
 
 其中 `LeaseStore` 和 `AuthStore` 的恢复逻辑相对简单，这里不再深入。重点看 `KvStore` 的恢复过程，其恢复流程如下图：
 
-{{< figure src="/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/04-kvstore-recovery.svg" caption="KvStore 的恢复流程：先把 kv 表全量载入并设置 current revision，再逐条按 kv.lease 更新 lease 信息、重建索引，最后为各 key 回填 lease_id。" >}}
+![KvStore 的恢复流程：先把 kv 表全量载入并设置 current revision，再逐条按 kv.lease 更新 lease 信息、重建索引，最后为各 key 回填 lease_id。](/images/posts/cncf/440-the-design-and-implementation-of-the-xline-persistent-storage-layer/04-kvstore-recovery.svg)
 
 #### 恢复时机
 

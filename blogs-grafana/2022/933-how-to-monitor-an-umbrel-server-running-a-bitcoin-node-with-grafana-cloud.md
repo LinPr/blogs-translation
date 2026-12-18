@@ -24,7 +24,7 @@
 
 加密货​​币与法币有一个重大共同需求：支撑其网络的服务器必须安全、可靠、始终保持更新，这样交易才能在任何时刻发生。
 
-Bitcoin 爱好者中流行的一个工具是 [Umbrel](https://github.com/getumbrel/umbrel)，它是一台可以在家里运行的个人服务器，让用户跑自己的节点。借助 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)、Graphite 和 Python，你可以监控 Umbrel 服务器的存储、内存和温度指标，让你的节点始终在线、随时可以处理交易。
+Bitcoin 爱好者中流行的一个工具是 [Umbrel](https://github.com/getumbrel/umbrel)，它是一台可以在家里运行的个人服务器，让用户跑自己的节点。借助 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)、Graphite 和 Python，你可以监控 Umbrel 服务器的存储、内存和温度指标，让你的节点始终在线、随时可以处理交易。
 
 下面我就来一步步演示怎么做，不过先聊几句 Bitcoin 的基础知识。
 
@@ -42,12 +42,11 @@ Bitcoin 爱好者中流行的一个工具是 [Umbrel](https://github.com/getumbr
 
 以下步骤假设你在一台运行 Debian 的 Raspberry Pi 4 上运行 Umbrel 服务器。
 
-读完本教程，你应该能够把 Umbrel 的内存、存储和温度指标发送到 [Grafana Cloud 的 Graphite](/oss/graphite/?pg=blog&plcmt=body-txt) 指标后端。
+读完本教程，你应该能够把 Umbrel 的内存、存储和温度指标发送到 [Grafana Cloud 的 Graphite](https://grafana.com/oss/graphite/?pg=blog&plcmt=body-txt) 指标后端。
 
 下图是整个过程的数据流向：
 
-{{< figure src="/images/posts/grafana/933-how-to-monitor-an-umbrel-server-running-a-bitcoin-node-with-grafana-cloud/01-metrics-path.svg"
-    caption="Umbrel 指标路径：cron 每 10 分钟触发一次 Python 脚本，脚本读取本地状态文件后把三个指标 POST 到 Grafana Cloud 的 Graphite 后端，再由 Explore 或预置仪表盘查询。" >}}
+![Umbrel 指标路径：cron 每 10 分钟触发一次 Python 脚本，脚本读取本地状态文件后把三个指标 POST 到 Grafana Cloud 的 Graphite 后端，再由 Explore 或预置仪表盘查询。](/images/posts/grafana/933-how-to-monitor-an-umbrel-server-running-a-bitcoin-node-with-grafana-cloud/01-metrics-path.svg)
 
 ### 操作步骤
 
@@ -151,13 +150,13 @@ except requests.exceptions.HTTPError as error:
 
 **Step 8：** 用你的 Grafana Cloud 实例探索 Umbrel 服务器的指标。点击 Explore 图标，或在浏览器中访问 `/explore` 路径进入 Explore 页面。
 
-下面是一个[仪表盘](/grafana/dashboards/16304?pg=blog&plcmt=body-txt)示例，展示了温度、存储和内存指标。
+下面是一个[仪表盘](https://grafana.com/grafana/dashboards/16304?pg=blog&plcmt=body-txt)示例，展示了温度、存储和内存指标。
 
 就这样！你还可以更进一步：创建自定义仪表盘、增加新的指标或告警、邀请亲友一起看服务器的活动，等等。玩得开心！
 
 > 💡 **译注**：这里没有用 Prometheus 或 Grafana Agent，是因为 Umbrel 本身就定期把状态写成 JSON 文件，而 Graphite 的写入协议极简——一个 POST 带上 `name`/`value`/`time`/`interval` 就能落库。注意脚本里的 `interval: 600` 与 crontab 的 `*/10` 是同一个 600 秒：Graphite 用 `interval` 来判断样本之间的空隙该怎么解释，两者不一致会让曲线在聚合时出现锯齿或空洞。另外 `time` 字段是字符串化的整数时间戳，这也是 Graphite 的怪癖之一。（原文脚本中的 `string_request_url` 只写了路径，实际运行时需要补上你自己的 Graphite 写入端点。）
 
-*Grafana Cloud 是上手指标、日志、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手指标、日志、traces 和仪表盘最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

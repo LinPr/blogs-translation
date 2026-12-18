@@ -130,8 +130,7 @@ KEP 遵循 Google Design Document 的理念与原则。和 Google Design Documen
 - **Major Themes Deadline**：这是团队收集本发布周期重大变更的截止时间。这些主要主题会向媒体重点介绍。
 - **Final Release Cut**：发布最终产物、发布博客上线、通过各沟通渠道公布版本号、文档更新、仓库限制解除。
 
-{{< figure src="/images/posts/cncf/429-version-after-version-how-the-open-source-project-kubernetes-releases-its-software/01-release-cycle.svg"
-    caption="一个 Kubernetes 发布周期的七个节点：前三个在收敛变更范围（谁参与、哪些 KEP 进来、KEP 冻结），后四个在收敛代码与对外沟通（博客冻结、代码冻结、主题定稿、最终出包）。" >}}
+![一个 Kubernetes 发布周期的七个节点：前三个在收敛变更范围（谁参与、哪些 KEP 进来、KEP 冻结），后四个在收敛代码与对外沟通（博客冻结、代码冻结、主题定稿、最终出包）。](/images/posts/cncf/429-version-after-version-how-the-open-source-project-kubernetes-releases-its-software/01-release-cycle.svg)
 
 每个 Kubernetes 发布周期都需要投入巨大的精力。它涉及众多人员、多个截止时间和大量必须完成的任务。release lead 负责为整个发布周期维护一份完整的[跟踪 issue](https://github.com/kubernetes/sig-release/issues/2223)，目前其中包含 100 多个复选框，代表各种「正式」任务。此外还需要大量额外工作，尤其是在沟通、以及让发布团队的表现从一个周期到下一个周期不断提升方面。
 

@@ -81,8 +81,7 @@
 
 **Tom：** 我希望不是！否则这事就太难了。我希望存在一些可以应用到多个系统上的通用方法论，这些系统也许共享同一种架构。但没错，我认为我们仍在摸索最好的方法论是什么、最好的监控方式是什么。当然，随着它越来越成熟，这也会越来越自动化。
 
-{{< figure src="/images/posts/grafana/961-what-is-observability-best-practices-key-metrics-methodologies-and-more/01-golden-signals-vs-red.svg"
-    caption="四黄金信号与 RED 方法的对照：RED 只保留面向请求的 Rate / Errors / Duration 三项，刻意去掉了按资源度量的 saturation，这正是它在消息总线式架构上失效的原因。" >}}
+![四黄金信号与 RED 方法的对照：RED 只保留面向请求的 Rate / Errors / Duration 三项，刻意去掉了按资源度量的 saturation，这正是它在消息总线式架构上失效的原因。](/images/posts/grafana/961-what-is-observability-best-practices-key-metrics-methodologies-and-more/01-golden-signals-vs-red.svg)
 
 ## 基于 SLO 的监控，以及追踪的问题
 
@@ -102,13 +101,13 @@
 
 ## 告警的坑与最佳实践
 
-**Mat：** 所以当你说到这么多数据时，[Grafana Loki](/oss/loki/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text) 让把这些数据都留着变得非常便宜，于是你就有了海量数据。这也是 AI 可以开始帮我们的另一个领域——替我们看那些数据，试着给我们洞察。围绕这一点还能做什么？
+**Mat：** 所以当你说到这么多数据时，[Grafana Loki](https://grafana.com/oss/loki/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text) 让把这些数据都留着变得非常便宜，于是你就有了海量数据。这也是 AI 可以开始帮我们的另一个领域——替我们看那些数据，试着给我们洞察。围绕这一点还能做什么？
 
 > 「你应该永远对症状告警，而不是对原因告警。除了磁盘快满。那正是证明这条规则的例外。你应该永远对症状告警——并且让这些症状尽可能贴近用户。」 **—— Tom Wilkie**
 
-**Tom：** 一个可能有点争议的观点：你不应该盯着 [Grafana 里的看板](/grafana/dashboards/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text)。你知道，你走进办公室，看到墙上挂着大屏，上面多半是一个 Grafana 实例。我是说，它确实很漂亮、很好看，但它是个干扰。我不想付工程师的工资，也不想把我的时间花在盯着看板上、试图判断有没有东西坏掉——而这件事我本可以写一段代码替我完成。那段代码叫做告警（alert）。
+**Tom：** 一个可能有点争议的观点：你不应该盯着 [Grafana 里的看板](https://grafana.com/grafana/dashboards/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text)。你知道，你走进办公室，看到墙上挂着大屏，上面多半是一个 Grafana 实例。我是说，它确实很漂亮、很好看，但它是个干扰。我不想付工程师的工资，也不想把我的时间花在盯着看板上、试图判断有没有东西坏掉——而这件事我本可以写一段代码替我完成。那段代码叫做告警（alert）。
 
-我认为你应该用[告警](/products/alerting/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text)。我认为这是个非常普遍的大错误，尤其是对 Grafana 看板这种东西——它们太漂亮、太好用了。做出这些好东西太容易了，而你又想分享自己的成果，于是有时就会在这上面过度投入。
+我认为你应该用[告警](https://grafana.com/products/alerting/?pg=what-is-observability-best-practices-key-metrics-methodologies-and-more&plcmt=in-text)。我认为这是个非常普遍的大错误，尤其是对 Grafana 看板这种东西——它们太漂亮、太好用了。做出这些好东西太容易了，而你又想分享自己的成果，于是有时就会在这上面过度投入。
 
 **Mat：** 你也能在告警上过度投入吗？会不会最后告警太多？
 
@@ -120,8 +119,7 @@
 
 来自 Soundcloud、Prometheus 和 Google 的 Bjorn [Rabenstein] 向我解释，我们需要错误预算。与其在小窗口内对「违反 SLO」告警，你应该用某种倍数，在越来越大的窗口上对「违反 SLO」告警。你真正在告警的是**你消耗错误预算的速率**。他解释这一点的时候我震惊了。我们在自己的服务里实现了它，pager 负载和随之而来的告警疲劳就这么消失了。
 
-{{< figure src="/images/posts/grafana/961-what-is-observability-best-practices-key-metrics-methodologies-and-more/02-burn-rate-chain.svg"
-    caption="错误预算燃烧率告警的判定链路：短窗口负责灵敏、长窗口负责抑制抖动，只有当错误预算的消耗速度超过阈值时才通知值班——这正是它与「5 分钟内违约就 page」的本质区别。" >}}
+![错误预算燃烧率告警的判定链路：短窗口负责灵敏、长窗口负责抑制抖动，只有当错误预算的消耗速度超过阈值时才通知值班——这正是它与「5 分钟内违约就 page」的本质区别。](/images/posts/grafana/961-what-is-observability-best-practices-key-metrics-methodologies-and-more/02-burn-rate-chain.svg)
 
 *想听完整的一期、补齐你错过的节目，可以在* *[Apple Podcasts](https://podcasts.apple.com/us/podcast/grafanas-big-tent/id1616725129)* *和* *[Spotify](https://open.spotify.com/show/3beQvS8to0rYs1gxOnPrfD?si=bf046f54fe214615)**上订阅「Grafana's Big Tent」播客。*
 

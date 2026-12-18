@@ -124,7 +124,7 @@ from svglib import Canvas, BLUE, GREEN, VIOLET, TEAL, ORANGE, RED, GRAY, MUTED
 c = Canvas(900, 420)
 c.title('Loki 写入路径', '数据从 distributor 到对象存储')
 # ... 用 c.box / c.arrow / c.chip / c.line 排布，坐标由 tw() 计算
-c.save('site/static/images/posts/<site>/<slug>/01-write-path.svg',
+c.save('images/posts/<site>/<slug>/01-write-path.svg',
        '/tmp/shot.png')
 ```
 
@@ -134,7 +134,7 @@ c.save('site/static/images/posts/<site>/<slug>/01-write-path.svg',
   `ORANGE` 可恢复失败、`RED` 不可恢复失败。
 - **必须截图检查**：`c.save(svg, png)` 后用 `read_image` 看一遍 PNG，
   确认文字没溢出、元素没重叠、箭头指对位置。不看图几乎必出问题。
-- 产物路径：`site/static/images/posts/<section>/<slug>/<NN>-<短名>.svg`
+- 产物路径：`images/posts/<section>/<slug>/<NN>-<短名>.svg`
   （`section` 取 `grafana` / `kubernetes` / `cncf` / `otel` / `victoriametrics`）。
 
 ### 3.3 怎么嵌进正文

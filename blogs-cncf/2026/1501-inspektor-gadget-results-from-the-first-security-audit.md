@@ -84,8 +84,7 @@ OSTIF 委托 [Shielder](https://www.shielder.com/) 执行评估。两名研究�
 
 下图示意审计的范围划分与三类产出：
 
-{{< figure src="/images/posts/cncf/1501-inspektor-gadget-results-from-the-first-security-audit/01-audit-scope.svg"
-    caption="审计由 OSTIF 协调、CNCF 出资、Shielder 执行；三套环境跑五种方法，最终收敛为 3 个漏洞（均有补丁）、6 条加固建议和 6 种 gadget 绕过场景。" >}}
+![审计由 OSTIF 协调、CNCF 出资、Shielder 执行；三套环境跑五种方法，最终收敛为 3 个漏洞（均有补丁）、6 条加固建议和 6 种 gadget 绕过场景。](/images/posts/cncf/1501-inspektor-gadget-results-from-the-first-security-audit/01-audit-scope.svg)
 
 ## 这对用户意味着什么
 

@@ -21,9 +21,9 @@
 
 ---
 
-## Polystat [grafana-polystat-panel 插件](/plugins/grafana-polystat-panel?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)
+## Polystat [grafana-polystat-panel 插件](https://grafana.com/plugins/grafana-polystat-panel?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)
 
-接续 [Grafana 插件教程：Polystat Panel（第一部分）](/blog/2019/04/02/grafana-plugin-tutorial-polystat-panel-part-1/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)……
+接续 [Grafana 插件教程：Polystat Panel（第一部分）](https://grafana.com/blog/2019/04/02/grafana-plugin-tutorial-polystat-panel-part-1/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)……
 
 第一部分结束时，我们得到了一组多边形，每个多边形代表 [Kubernetes](https://kubernetes.io) statefulset 里的一个 [Cassandra](http://cassandra.apache.org/) 节点。基于 cAdvisor 的 CPU / 内存 / 磁盘使用率指标由 Prometheus 抓取。
 
@@ -33,7 +33,7 @@
 
 下图是这条下钻链路的结构：
 
-{{< figure src="/images/posts/grafana/172-grafana-plugin-tutorial-polystat-panel-part-2/01-flow.svg" caption="每一层都是同一个 polystat 面板，只是 composite 的粒度和 clickthrough 的目标不同，靠 URL 参数把上下文传下去。" >}}
+![每一层都是同一个 polystat 面板，只是 composite 的粒度和 clickthrough 的目标不同，靠 URL 参数把上下文传下去。](/images/posts/grafana/172-grafana-plugin-tutorial-polystat-panel-part-2/01-flow.svg)
 
 dashboard 从总览开始：
 
@@ -157,7 +157,7 @@ dashboard/db/cassandra?var-environment=ops-us-east
 
 ### 面板！
 
-这些面板已经发布到 [grafana.com](/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)，可以在这里下载：
+这些面板已经发布到 [grafana.com](https://grafana.com/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text)，可以在这里下载：
 
 1. Basic Rollup
 2. Templated Rollup
@@ -202,7 +202,7 @@ Polystat 是一个非常灵活的「multi-stat」类面板，可用于总览和�
 
 > 💡 **译注**：为什么 composite 是这套方案的关键？Polystat 的渲染逻辑是「一个 composite → 一个多边形 → 一个聚合状态」，所以「汇总」这个需求本质上不是在视图层做聚合，而是在 composite 的查询范围上做聚合——把 `pod_name=~"cassandra-sfs-.*"` 的匹配范围从一个 pod 放大到一个 statefulset，就得到集群级多边形。这也解释了作者为什么反复抱怨「每个集群都要手工加一个 composite」：因为 composite 是面板里的静态配置项，而 `$Cluster` 是个变量，变量能改变查询的匹配值，却不能在当年动态地「多复制出几个 composite」。等到模板变量可以在 composite 名称里插值，这个多选器才真正完整。
 
-一定要在 [grafana.com](/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text) 上分享你的 Polystat dashboard！
+一定要在 [grafana.com](https://grafana.com/?pg=grafana-plugin-tutorial-polystat-panel-part-2&plcmt=in-text) 上分享你的 Polystat dashboard！
 
 ## 总结
 

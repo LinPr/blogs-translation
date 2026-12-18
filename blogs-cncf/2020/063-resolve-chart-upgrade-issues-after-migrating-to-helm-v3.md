@@ -34,7 +34,7 @@ Helm v3 [几个月前发布了](https://helm.sh/blog/helm-3-released/)，带来�
 
 下图对比这两条路径的取舍：
 
-{{< figure src="/images/posts/cncf/063-resolve-chart-upgrade-issues-after-migrating-to-helm-v3/01-compare.svg" caption="方法一搬的是逻辑数据（导出 SQL 再回灌），与存储实现无关；方法二搬的是持久卷本身，因此能保留原有卷上的文件布局，但要求 chart 支持复用已存在的 PVC。" >}}
+![方法一搬的是逻辑数据（导出 SQL 再回灌），与存储实现无关；方法二搬的是持久卷本身，因此能保留原有卷上的文件布局，但要求 chart 支持复用已存在的 PVC。](/images/posts/cncf/063-resolve-chart-upgrade-issues-after-migrating-to-helm-v3/01-compare.svg)
 
 > 💡 **译注**：为什么这里不能直接 `helm upgrade` 把 StatefulSet 改对？因为 StatefulSet 的 `spec.volumeClaimTemplates`、`spec.serviceName` 等字段在对象创建后就是不可变的，API Server 会直接拒绝这类 patch；而 v2 → v3 迁移过程中，`helm-2to3` 重建的是 release 记录（Secret 里的元数据），并不重写已经存在的 StatefulSet。于是新旧两份定义在升级时一对比，差异就落在不可变字段上，报错不可避免。绕过它的唯一现实做法就是「不要改那个对象」——另建一个干净的 release，把数据或卷搬过去，让新对象从一开始就按 v3 的定义创建。这也解释了为什么两条方法都要新建 release：修复的对象不是报错本身，而是产生报错的那个对象。
 

@@ -158,7 +158,7 @@ kubectl create configmap pc-config-map -n vm-objects --from-file=pccert.pem
 
 下图把 KubeVirt 与 CDI 这两条安装路径，以及镜像从 Prism Central 到 PVC 的流向串起来：
 
-{{< figure src="/images/posts/cncf/155-how-to-run-containers-and-vms-side-by-side-on-nutanix-karbon/01-architecture.svg" caption="KubeVirt operator 创建 CR 后由 virt-handler 在每个节点上落地 VM 操作；CDI 的 datavolume-controller 则通过 Secret 与 ConfigMap 访问 Prism Central 的 v3 REST API，把磁盘镜像写成 PVC，再由 VMI 以 virtio 挂载。" >}}
+![KubeVirt operator 创建 CR 后由 virt-handler 在每个节点上落地 VM 操作；CDI 的 datavolume-controller 则通过 Secret 与 ConfigMap 访问 Prism Central 的 v3 REST API，把磁盘镜像写成 PVC，再由 VMI 以 virtio 挂载。](/images/posts/cncf/155-how-to-run-containers-and-vms-side-by-side-on-nutanix-karbon/01-architecture.svg)
 
 ## 创建 DataVolume
 

@@ -60,8 +60,7 @@ Kubescape Storage 已正式 GA。这个组件利用 [Kubernetes Aggregated API](
 
 下图示意这一架构变化前后，Agent 与集群交互方式的差异：
 
-{{< figure src="/images/posts/cncf/1454-announcing-kubescape-4-0-enterprise-stability-meets-the-ai-era/01-agent-consolidation.svg"
-    caption="4.0 之前：host-sensor 以临时高权限 DaemonSet 弹出、host-agent 与 node-agent 并存；4.0 之后：能力收敛到单一 node-agent，核心微服务通过直连 API 访问它。" >}}
+![4.0 之前：host-sensor 以临时高权限 DaemonSet 弹出、host-agent 与 node-agent 并存；4.0 之后：能力收敛到单一 node-agent，核心微服务通过直连 API 访问它。](/images/posts/cncf/1454-announcing-kubescape-4-0-enterprise-stability-meets-the-ai-era/01-agent-consolidation.svg)
 
 ### Kubescape 进入 AI 时代
 

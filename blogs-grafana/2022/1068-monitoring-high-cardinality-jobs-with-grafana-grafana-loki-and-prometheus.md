@@ -22,17 +22,17 @@
 
 *Ricardo Liberato 是一位顾问，用 Grafana 生态为客户构建方案，把问题从数据中心一路带到业务领域。可以通过* *<http://liberato.pt>* *联系他。*
 
-从 2006 年起，我就在为一家财富 100 强的生命科学公司做咨询，构建越来越强的可观测性方案。我们最初是自研，在 Grafana 3 时代迁到了 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 和 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)。这家公司的数据湖有 3000 多个节点，承载它的数据与负载基础设施，而我们用 Grafana 监控它已经愉快地用了六年。
+从 2006 年起，我就在为一家财富 100 强的生命科学公司做咨询，构建越来越强的可观测性方案。我们最初是自研，在 Grafana 3 时代迁到了 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)。这家公司的数据湖有 3000 多个节点，承载它的数据与负载基础设施，而我们用 Grafana 监控它已经愉快地用了六年。
 
-在这篇文章里，我想分享我用 Grafana、Prometheus、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 以及自研 exporter 的经验，讲讲我们如何利用 Loki 与 Prometheus 之间深层的协同效应来监控高基数作业。
+在这篇文章里，我想分享我用 Grafana、Prometheus、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 以及自研 exporter 的经验，讲讲我们如何利用 Loki 与 Prometheus 之间深层的协同效应来监控高基数作业。
 
 但先让我从「我们怎么走到这里」说起。
 
-2018 年 [Grafana Loki 项目公布](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus&plcmt=in-text) 时，我们看到可以用它越过基础设施监控、开始往作业内部看，去提取作业执行的性能信息。这件事光靠指标是做不到的，原因有两个：作业运行是短命的，会造成时间序列数量的爆炸（高基数会随着时间毁掉 Prometheus 的性能）；而「这次作业执行完成了什么」这类信息只存在于日志里。
+2018 年 [Grafana Loki 项目公布](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus&plcmt=in-text) 时，我们看到可以用它越过基础设施监控、开始往作业内部看，去提取作业执行的性能信息。这件事光靠指标是做不到的，原因有两个：作业运行是短命的，会造成时间序列数量的爆炸（高基数会随着时间毁掉 Prometheus 的性能）；而「这次作业执行完成了什么」这类信息只存在于日志里。
 
-把 [Grafana Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 加进我们已有的 Grafana + Prometheus 监控之后，我们就能监控作业的真实性能，从而知道哪些表被装载了、流式装载的装载周期完成了多少次。这让我们把装载的周期时间从 20 分钟降到了 6 分钟以内。把指标和日志信息结合起来，我们得以深入理解计算和内存在哪里被高效利用、又在哪里被浪费。这释放出了支撑这些流式作业的云基础设施成本的 **40%** 节省。
+把 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 加进我们已有的 Grafana + Prometheus 监控之后，我们就能监控作业的真实性能，从而知道哪些表被装载了、流式装载的装载周期完成了多少次。这让我们把装载的周期时间从 20 分钟降到了 6 分钟以内。把指标和日志信息结合起来，我们得以深入理解计算和内存在哪里被高效利用、又在哪里被浪费。这释放出了支撑这些流式作业的云基础设施成本的 **40%** 节省。
 
-下面我会深入讲这两个用例，也会重点介绍我们构建的 `job_exporter`——它利用 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 与 Loki 之间的共生关系，打破了高基数这道墙。
+下面我会深入讲这两个用例，也会重点介绍我们构建的 `job_exporter`——它利用 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 与 Loki 之间的共生关系，打破了高基数这道墙。
 
 ## 数据装载的技术栈
 
@@ -62,7 +62,7 @@
 
 ### 集群性能
 
-在 Clusters 面板（黄色描边）里，我们对比来自 Job Controller（Databricks API）的响应与 [Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 从作业侧采集到的信息。我们比对 **Expected** 与 **Found** 两列，集群不健康时据此告警。右下角的面板用堆叠图展示同样的信息，它与我们任意时刻在计算上花多少钱有直接相关性。
+在 Clusters 面板（黄色描边）里，我们对比来自 Job Controller（Databricks API）的响应与 [Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 从作业侧采集到的信息。我们比对 **Expected** 与 **Found** 两列，集群不健康时据此告警。右下角的面板用堆叠图展示同样的信息，它与我们任意时刻在计算上花多少钱有直接相关性。
 
 ### 作业性能
 
@@ -102,8 +102,7 @@
 
 我们有四条信息流，通过 Grafana 里的 label 与 Prometheus 和 Loki 无缝整合。
 
-{{< figure src="/images/posts/grafana/1068-monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus/01-four-flows.svg"
-    caption="四条信息流的结构：低基数的执行状态与资源指标进 Prometheus，高基数的状态变更与执行日志进 Loki，两侧共用同一套 label，才能在同一个面板里对齐同一次作业执行。" >}}
+![四条信息流的结构：低基数的执行状态与资源指标进 Prometheus，高基数的状态变更与执行日志进 Loki，两侧共用同一套 label，才能在同一个面板里对齐同一次作业执行。](/images/posts/grafana/1068-monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus/01-four-flows.svg)
 
 在 Prometheus 里，我们存两条流：
 
@@ -132,8 +131,7 @@ job exporter 是一个高度调优过的 Go 二进制，可以在运行时通过
 
 下图展示了这些 actor 之间的交互：
 
-{{< figure src="/images/posts/grafana/1068-monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus/02-exporter-actors.svg"
-    caption="job_exporter 的四个可配置部件：Source 适配各作业引擎并映射到通用模型，Store 挡住超配额的重复调用，Exporter 暴露 probe 与 metrics 端点，Logger 把每次状态变更的完整 payload 旁路写进 Loki。" >}}
+![job_exporter 的四个可配置部件：Source 适配各作业引擎并映射到通用模型，Store 挡住超配额的重复调用，Exporter 暴露 probe 与 metrics 端点，Logger 把每次状态变更的完整 payload 旁路写进 Loki。](/images/posts/grafana/1068-monitoring-high-cardinality-jobs-with-grafana-grafana-loki-and-prometheus/02-exporter-actors.svg)
 
 > 💡 **译注**：这里说的 actor 不是 Akka 那种并发模型，而是「可独立配置的组件角色」。真正值得注意的设计是 **Store 与 Logger 的分工**：Store 把「最近一次读到的状态」留在内存里，既省 API 调用，又让 Exporter 每次被抓取时不必回源；Logger 则只记录**变化**（mutation），把完整 payload 旁路到 Loki。于是 Prometheus 侧看到的永远是一组稳定、低基数的时间序列，而 Loki 侧保留的是完整历史——这正是「同一份状态、两种存储」得以成立的原因。
 

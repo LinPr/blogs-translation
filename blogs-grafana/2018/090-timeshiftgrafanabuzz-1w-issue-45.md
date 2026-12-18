@@ -22,7 +22,7 @@
 
 ### 欢迎回到 TimeShift
 
-除了每周例行的 Grafana 相关文章汇总与活动预告，我们很高兴地宣布 **Grafana v5.1.3 已发布**！另外——**我们正在招人！** 记得看看我们的[开放职位](/about/hiring?utm_source=blog&utm_campaign=timeshift_45&pg=timeshiftgrafanabuzz-1w-issue-45&plcmt=in-text)。
+除了每周例行的 Grafana 相关文章汇总与活动预告，我们很高兴地宣布 **Grafana v5.1.3 已发布**！另外——**我们正在招人！** 记得看看我们的[开放职位](https://grafana.com/about/hiring?utm_source=blog&utm_campaign=timeshift_45&pg=timeshiftgrafanabuzz-1w-issue-45&plcmt=in-text)。
 
 #### 最新版本：Grafana 5.1.3
 
@@ -94,7 +94,7 @@ Jacob Lisi：*Kubernetes 长什么样？用 Grafana 做性能监控与可视化*
 
 你希望在这里看到什么？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_45&pg=timeshiftgrafanabuzz-1w-issue-45&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_45&pg=timeshiftgrafanabuzz-1w-issue-45&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_45&pg=timeshiftgrafanabuzz-1w-issue-45&plcmt=in-text)。
 
 ## 总结
 

@@ -22,11 +22,11 @@ AKS 这类托管 Kubernetes 的痛点在于：控制面不让你碰，节点指�
 
 随着越来越多的组织采用 Microsoft Azure Kubernetes Service（AKS）这类云服务，监控并管理这些服务的性能与可靠性变得愈发重要。如果你今天正在使用 AKS，那么 Grafana Cloud 能提供你监控分布式应用所需的灵活性、性能与可视化能力。
 
-本文会演示如何配置 [Grafana Agent](/docs/grafana-cloud/data-configuration/agent/)，使用新发布的 [azure_exporter](/docs/agent/latest/configuration/integrations/azure-exporter-config/) 来抓取 Microsoft Azure 的指标，具体来说是抓 AKS 的指标。此外，我们还会探讨这种做法的优势，并展示如何轻松地在 [Grafana Cloud](/products/cloud/) 里把这些指标可视化出来。
+本文会演示如何配置 [Grafana Agent](https://grafana.com/docs/grafana-cloud/data-configuration/agent/)，使用新发布的 [azure_exporter](https://grafana.com/docs/agent/latest/configuration/integrations/azure-exporter-config/) 来抓取 Microsoft Azure 的指标，具体来说是抓 AKS 的指标。此外，我们还会探讨这种做法的优势，并展示如何轻松地在 [Grafana Cloud](https://grafana.com/products/cloud/) 里把这些指标可视化出来。
 
 ## 为什么应该用 Grafana Agent 采集 Azure 指标
 
-先来看看配置 Grafana Agent 从 Azure 采集指标有哪些好处，以及为什么把指标存进 [Grafana Cloud Metrics](/blog/2022/09/16/grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/) 可能比使用 Grafana 的 Azure Monitor 插件更合适。
+先来看看配置 Grafana Agent 从 Azure 采集指标有哪些好处，以及为什么把指标存进 [Grafana Cloud Metrics](https://grafana.com/blog/2022/09/16/grafana-cloud-metrics-a-guide-to-what-metrics-to-monitor-and-best-practices/) 可能比使用 Grafana 的 Azure Monitor 插件更合适。
 
 以下是抓取 Azure 指标并存进 Grafana Cloud Metrics 的三个主要好处：
 
@@ -36,7 +36,7 @@ AKS 这类托管 Kubernetes 的痛点在于：控制面不让你碰，节点指�
 
 ### Grafana Agent 对比 Grafana 的 Azure Monitor 插件
 
-在 Grafana Labs，我们秉持「大帐篷」（big tent）理念，也就是在用户所在之处与他们相遇。所以正如刚才提到的，你完全可以用 [Azure Monitor 插件](/docs/grafana/latest/datasources/azure-monitor/)来跟踪你的 AKS 集群。但我们认为，用 Grafana Agent 配合 azure_exporter 集成比用 Azure Monitor 插件有几项优势：
+在 Grafana Labs，我们秉持「大帐篷」（big tent）理念，也就是在用户所在之处与他们相遇。所以正如刚才提到的，你完全可以用 [Azure Monitor 插件](https://grafana.com/docs/grafana/latest/datasources/azure-monitor/)来跟踪你的 AKS 集群。但我们认为，用 Grafana Agent 配合 azure_exporter 集成比用 Azure Monitor 插件有几项优势：
 
 1. **更强的控制力。** 用 Grafana Agent，你可以只抓自己关心的指标；而 Azure Monitor 插件可能会采集比你需要更多的指标。
 2. **更好的性能。** Grafana Agent 采集和发送指标的效率比 Azure Monitor 插件更高。
@@ -47,8 +47,7 @@ AKS 这类托管 Kubernetes 的痛点在于：控制面不让你碰，节点指�
 
 下图示意完整链路——Agent 主动轮询而非查询时回源，是这条路线的关键差别：
 
-{{< figure src="/images/posts/grafana/1156-scrape-azure-metrics-and-monitor-aks-using-grafana-agent/01-data-flow.svg"
-    caption="Grafana Agent 用 azure_exporter 轮询 Azure 指标 API，抓到的指标再经 Prometheus remote write 落到 Grafana Cloud Metrics，最终由 Grafana 用 PromQL 查询。" >}}
+![Grafana Agent 用 azure_exporter 轮询 Azure 指标 API，抓到的指标再经 Prometheus remote write 落到 Grafana Cloud Metrics，最终由 Grafana 用 PromQL 查询。](/images/posts/grafana/1156-scrape-azure-metrics-and-monitor-aks-using-grafana-agent/01-data-flow.svg)
 
 ## 如何配置 Grafana Agent 抓取 Azure 指标
 
@@ -56,7 +55,7 @@ AKS 这类托管 Kubernetes 的痛点在于：控制面不让你碰，节点指�
 
 ### 1. 下载并安装 Grafana Agent 0.32
 
-第一步是在系统上安装 Grafana Agent 0.32。下载链接与安装说明见 [Grafana 文档](/docs/agent/latest/set-up/install-agent-linux/)。
+第一步是在系统上安装 Grafana Agent 0.32。下载链接与安装说明见 [Grafana 文档](https://grafana.com/docs/agent/latest/set-up/install-agent-linux/)。
 
 ### 2. 创建 Grafana Agent 配置所需的 Azure 认证信息
 
@@ -82,7 +81,7 @@ AKS 这类托管 Kubernetes 的痛点在于：控制面不让你碰，节点指�
 
 ### 4. 获取 Grafana Cloud 中 Prometheus remote write 端点的用户名、密码和 URL
 
-接下来需要拿到 Grafana Cloud 里 Prometheus remote write 端点的用户名、密码和 URL。Grafana Agent 会把抓到的指标发到这个端点。这些值可以在 [Grafana Cloud Metrics 设置页](/auth/sign-in/?plcmt=top-nav&cta=myaccount)找到。
+接下来需要拿到 Grafana Cloud 里 Prometheus remote write 端点的用户名、密码和 URL。Grafana Agent 会把抓到的指标发到这个端点。这些值可以在 [Grafana Cloud Metrics 设置页](https://grafana.com/auth/sign-in/?plcmt=top-nav&cta=myaccount)找到。
 
 记下 remote write 端点与用户名，必要时生成一个新密码。
 
@@ -152,7 +151,7 @@ export AZURE_CLIENT_SECRET="t27YD9bAblsATMd9a9asd8adkkX.GcYb"
 
 通过把 Grafana Agent 与 azure_exporter 集成搭配使用，你可以比用 Azure Monitor 插件更高效地采集和发送指标，同时拥有更强的控制力与灵活性。这种做法与 Grafana Cloud Metrics 集成得更好，让你能构建强大的仪表盘，并深入了解基础设施的性能表现。
 
-*[Grafana Cloud](/products/cloud/) 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](/auth/sign-up/create-user)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/) 是上手指标、日志、trace 与仪表盘最轻松的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user)！*
 
 ---
 

@@ -116,8 +116,7 @@ Devtron 的 CD 能力包括：选择部署类型（Automatic 或 Manual）、部
 
 下图是两者分工的边界——关键点是 Jenkins 的输出物只是镜像，部署动作完全不经过它：
 
-{{< figure src="/images/posts/cncf/975-kubernetes-ci-cd-pipeline-with-jenkins-and-devtron/01-ci-cd-split.svg"
-    caption="Jenkins 只负责构建与推送镜像；推送完成后由 Webhook 通知 Devtron，后续的审批、策略校验与发布策略全部在 Devtron 侧完成。" >}}
+![Jenkins 只负责构建与推送镜像；推送完成后由 Webhook 通知 Devtron，后续的审批、策略校验与发布策略全部在 Devtron 侧完成。](/images/posts/cncf/975-kubernetes-ci-cd-pipeline-with-jenkins-and-devtron/01-ci-cd-split.svg)
 
 #### **Step 1：安装 Devtron**
 
@@ -197,8 +196,7 @@ Devtron 的 [Jenkins 插件](https://docs.devtron.ai/usage/plugins/plugin-list/j
 
 Devtron 的 CD 之所以能承载这些要求，是因为它把「检查」变成了流水线里可插拔的阶段，而不是靠脚本里加 `if`：
 
-{{< figure src="/images/posts/cncf/975-kubernetes-ci-cd-pipeline-with-jenkins-and-devtron/02-cd-stages.svg"
-    caption="Devtron 的 CD 流水线分 Pre-Deployment / Deployment / Post-Deployment 三段，扫描、审批、通知各挂在自己的阶段上，因此策略校验发生在部署动作之前。" >}}
+![Devtron 的 CD 流水线分 Pre-Deployment / Deployment / Post-Deployment 三段，扫描、审批、通知各挂在自己的阶段上，因此策略校验发生在部署动作之前。](/images/posts/cncf/975-kubernetes-ci-cd-pipeline-with-jenkins-and-devtron/02-cd-stages.svg)
 
 ## 结论
 

@@ -21,13 +21,13 @@
 
 ---
 
-1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当 metric 遇上 **vminsert**：一段数据投递的故事](/blog/vminsert-how-it-works/)
+1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当 metric 遇上 **vminsert**：一段数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
 5. vmstorage 的 IndexDB 如何工作？（就是本篇）
-6. [**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+6. [**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 本篇讨论假定你已经看过前面的文章，那些文章覆盖了 vmstorage 如何处理数据写入，以及它处理数据时发生了什么。
 
@@ -456,21 +456,21 @@ flush 这一步并不会把那些 block 原样写入：
    权衡：按天索引查得快，占空间多；范围宽时切回全局索引
 ```
 
-*最后，在合并 small part、合并 big part 以及把数据 flush 到磁盘方面，IndexDB 遵循的流程几乎与[主存储](/blog/vmstorage-retention-merging-deduplication/)相同。所以这里跳过，避免重复。*
+*最后，在合并 small part、合并 big part 以及把数据 flush 到磁盘方面，IndexDB 遵循的流程几乎与[主存储](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)相同。所以这里跳过，避免重复。*
 
-下一篇：[**vmstorage** 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/)
+下一篇：[**vmstorage** 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/)
 
 ## 我们是谁
 
 我们是 VictoriaMetrics，一支提供开源、高可扩展、高性价比的监控、日志与追踪方案的团队，被全球用户信赖以降低他们的可观测性成本。更多细节请查看 [VictoriaMetrics](https://docs.victoriametrics.com/)、[VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) 和 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/)。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [indexdb](/blog/tags/indexdb/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [indexdb](https://victoriametrics.com/blog/tags/indexdb/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

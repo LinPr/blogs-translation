@@ -53,8 +53,7 @@
 
 下图把这四条路径按「算力与数据落在哪」排开：
 
-{{< figure src="/images/posts/cncf/732-cloud-strategies-and-edge-computing/01-extension-paths.svg"
-    caption="四条延伸路径：混合云把弹性留在公有云、把数据面放到本地；边缘云把算力下沉到设备侧；多云改变的是供应商组合；多区域改变的是地理位置。" >}}
+![四条延伸路径：混合云把弹性留在公有云、把数据面放到本地；边缘云把算力下沉到设备侧；多云改变的是供应商组合；多区域改变的是地理位置。](/images/posts/cncf/732-cloud-strategies-and-edge-computing/01-extension-paths.svg)
 
 ## 不同行业的用例
 

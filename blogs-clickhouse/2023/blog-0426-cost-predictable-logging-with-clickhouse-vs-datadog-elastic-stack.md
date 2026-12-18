@@ -31,7 +31,7 @@
 
 任何集中式日志存储最重要的能力，是能快速聚合、分析并检索来自各种来源的海量日志数据。这种集中化让排障流程更顺，更容易定位服务中断的根因。Elastic、Datadog 和 Splunk 正是靠这个价值主张取得了巨大成功。
 
-**用户对价格越来越敏感，而[开箱即用方案高昂且不可预测的成本](/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)迫使许多人采用激进的日志采样，这种妥协[本可以通过一套有效的日志管理策略避免](https://clickhouse.com/resources/engineering/managing-petabyte-scale-logs-without-sampling)。**
+**用户对价格越来越敏感，而[开箱即用方案高昂且不可预测的成本](https://clickhouse.com/blog/breaking-free-from-rising-observability-costs-with-open-cost-efficient-architectures)迫使许多人采用激进的日志采样，这种妥协[本可以通过一套有效的日志管理策略避免](https://clickhouse.com/resources/engineering/managing-petabyte-scale-logs-without-sampling)。**
 
 本文介绍 CGW 栈（ClickHouse、Grafana、WarpStream，即「Can't Go Wrong」），并演示它对典型日志数据能给出 10 倍以上的压缩率；再配合存储与计算分离，一个 ClickHouse Cloud 的 [Development 档实例](https://clickhouse.com/pricing)就能从容承载 **1.5TiB 日志数据**（假设列数与我们的样例数据相近，约 50 亿行），压缩后不到 100GiB。全并行化的查询执行引擎加上底层优化，保证在这些数据量上多数典型 SRE 查询的性能仍在 1 秒以内——我们的基准测试证实了这一点。
 
@@ -47,7 +47,7 @@ ClickHouse 可以单独作为日志存储引擎使用，但我们很清楚，用
 
 ![CGW 栈](https://clickhouse.com/uploads/CGW_stack_858b4d49a5.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0426-cost-predictable-logging-with-clickhouse-vs-datadog-elastic-stack/01-flow.svg" caption="CGW 栈的日志链路：OTEL 采集后经 WarpStream 以 Kafka 协议缓冲，再由 ClickPipes 写入 ClickHouse Cloud，Grafana 通过官方插件查询；每层都能独立伸缩，因此成本可按层估算。" >}}
+![CGW 栈的日志链路：OTEL 采集后经 WarpStream 以 Kafka 协议缓冲，再由 ClickPipes 写入 ClickHouse Cloud，Grafana 通过官方插件查询；每层都能独立伸缩，因此成本可按层估算。](/images/posts/clickhouse/blog-0426-cost-predictable-logging-with-clickhouse-vs-datadog-elastic-stack/01-flow.svg)
 
 ## WarpStream 是什么？
 

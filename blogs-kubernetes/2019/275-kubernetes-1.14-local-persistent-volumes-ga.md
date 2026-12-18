@@ -8,7 +8,7 @@
 
 ## 核心要点
 
-- Local Persistent Volumes 在 **Kubernetes 1.14 晋升 GA**：1.7 为 alpha、1.10 为 beta，GA 后 API 受 [弃用政策](/docs/reference/using-api/deprecation-policy/) 保护，可用于生产。
+- Local Persistent Volumes 在 **Kubernetes 1.14 晋升 GA**：1.7 为 alpha、1.10 为 beta，GA 后 API 受 [弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/) 保护，可用于生产。
 - 与 HostPath 的根本区别在**调度器感知卷所属节点**：使用 Local PV 的 Pod 永远被调度回同一节点，HostPath 则可能被挪走导致数据丢失。
 - GA 唯一新增的大特性是**支持裸块设备**，由 Kubernetes 自动格式化并挂载文件系统；此前需要人工预先格式化。
 - GA 仍**不支持动态供给**，需要用 [sig-storage-local-static-provisioner](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner) 这个外部静态 provisioner 管理 PV 生命周期。
@@ -21,17 +21,17 @@
 
 ---
 
-[Local Persistent Volumes](/docs/concepts/storage/volumes/#local) 特性已在 Kubernetes 1.14 中晋升为 GA。它最早在 Kubernetes 1.7 以 alpha 形式引入，随后在 Kubernetes 1.10 [晋升 beta](https://kubernetes.io/blog/2018/04/13/local-persistent-volumes-beta/)。GA 里程碑意味着 Kubernetes 用户可以依赖该特性及其 API 用于生产环境。GA 特性受 Kubernetes [弃用政策](/docs/reference/using-api/deprecation-policy/) 的保护。
+[Local Persistent Volumes](https://kubernetes.io/docs/concepts/storage/volumes/#local) 特性已在 Kubernetes 1.14 中晋升为 GA。它最早在 Kubernetes 1.7 以 alpha 形式引入，随后在 Kubernetes 1.10 [晋升 beta](https://kubernetes.io/blog/2018/04/13/local-persistent-volumes-beta/)。GA 里程碑意味着 Kubernetes 用户可以依赖该特性及其 API 用于生产环境。GA 特性受 Kubernetes [弃用政策](https://kubernetes.io/docs/reference/using-api/deprecation-policy/) 的保护。
 
 ## 什么是本地持久卷？
 
 本地持久卷表示直接挂载到单个 Kubernetes Node 上的本地磁盘。
 
-Kubernetes 提供了强大的卷插件系统，让 Kubernetes 工作负载可以用[多种](/docs/concepts/storage/volumes/#types-of-volumes)块存储与文件存储来持久化数据。这些插件大多提供的是远程存储——远程存储系统持久化数据时不依赖于数据来源所在的 Kubernetes 节点。而远程存储通常无法提供本地直挂存储那样稳定的高性能保证。有了 Local Persistent Volume 插件，Kubernetes 工作负载现在可以用应用开发者早已熟悉的同一套卷 API 来消费高性能本地存储。
+Kubernetes 提供了强大的卷插件系统，让 Kubernetes 工作负载可以用[多种](https://kubernetes.io/docs/concepts/storage/volumes/#types-of-volumes)块存储与文件存储来持久化数据。这些插件大多提供的是远程存储——远程存储系统持久化数据时不依赖于数据来源所在的 Kubernetes 节点。而远程存储通常无法提供本地直挂存储那样稳定的高性能保证。有了 Local Persistent Volume 插件，Kubernetes 工作负载现在可以用应用开发者早已熟悉的同一套卷 API 来消费高性能本地存储。
 
 ## 它与 HostPath 卷有何不同？
 
-要更好地理解本地持久卷的价值，把它和 [HostPath 卷](/docs/concepts/storage/volumes/#hostpath)对比一下很有帮助。HostPath 卷把宿主节点文件系统上的一个文件或目录挂载进 Pod；类似地，本地持久卷把一块本地磁盘或分区挂载进 Pod。
+要更好地理解本地持久卷的价值，把它和 [HostPath 卷](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath)对比一下很有帮助。HostPath 卷把宿主节点文件系统上的一个文件或目录挂载进 Pod；类似地，本地持久卷把一块本地磁盘或分区挂载进 Pod。
 
 最大的区别是：**Kubernetes 调度器知道某个本地持久卷属于哪个节点**。使用 HostPath 卷时，引用了 HostPath 卷的 Pod 可能被调度器挪到另一个节点，结果就是数据丢失。而使用本地持久卷时，Kubernetes 调度器会确保使用该本地持久卷的 Pod 始终被调度到同一个节点上。
 
@@ -39,7 +39,7 @@ HostPath 卷既可以通过 PersistentVolumeClaim（PVC）引用，也可以直�
 
 此外还有两个好处：支持在挂载时格式化块设备，以及通过 fsGroup 设置卷的所有者。
 
-{{< figure src="/images/posts/kubernetes/275-kubernetes-1.14-local-persistent-volumes-ga/01-hostpath-vs-local-pv.svg" caption="HostPath 与 Local PV 的差异不在「挂的是本地盘」，而在于调度器是否知道卷绑定在哪台节点，这决定了 Pod 被挪走后数据会不会丢。" >}}
+![HostPath 与 Local PV 的差异不在「挂的是本地盘」，而在于调度器是否知道卷绑定在哪台节点，这决定了 Pod 被挪走后数据会不会丢。](/images/posts/kubernetes/275-kubernetes-1.14-local-persistent-volumes-ga/01-hostpath-vs-local-pv.svg)
 
 ## GA 带来了哪些新东西？
 
@@ -49,13 +49,13 @@ HostPath 卷既可以通过 PersistentVolumeClaim（PVC）引用，也可以直�
 
 ## GA 版本的局限
 
-在 GA 阶段，本地持久卷**不支持**[动态卷供给](/docs/concepts/storage/dynamic-provisioning/)。不过有一个[外部控制器](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner)可以帮助管理节点上各块磁盘的本地 PersistentVolume 生命周期，其中包括创建 PersistentVolume 对象、在应用释放磁盘后清理并复用这些磁盘。
+在 GA 阶段，本地持久卷**不支持**[动态卷供给](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)。不过有一个[外部控制器](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner)可以帮助管理节点上各块磁盘的本地 PersistentVolume 生命周期，其中包括创建 PersistentVolume 对象、在应用释放磁盘后清理并复用这些磁盘。
 
 ## 如何使用本地持久卷？
 
 工作负载可以用与远程存储后端相同的 PersistentVolumeClaim 接口来申请本地持久卷。这让跨集群、跨云、跨 on-prem 环境替换存储后端变得很容易。
 
-首先应当创建一个 StorageClass，设置 `volumeBindingMode: WaitForFirstConsumer` 以启用[卷拓扑感知调度](/docs/concepts/storage/storage-classes/#volume-binding-mode)。该模式指示 Kubernetes 延迟绑定 PVC，直到使用它的 Pod 被调度为止。
+首先应当创建一个 StorageClass，设置 `volumeBindingMode: WaitForFirstConsumer` 以启用[卷拓扑感知调度](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode)。该模式指示 Kubernetes 延迟绑定 PVC，直到使用它的 Pod 被调度为止。
 
 ```
 kind: StorageClass
@@ -142,7 +142,7 @@ local-pv-3796b049   368Gi      RWO            Delete           Available        
 local-pv-3ddecaea   368Gi      RWO            Delete           Bound       default/local-vol-local-test-1   local-storage              19m
 ```
 
-你可以在 Kubernetes 网站上找到该特性的完整[文档](/docs/concepts/storage/volumes/#local)。
+你可以在 Kubernetes 网站上找到该特性的完整[文档](https://kubernetes.io/docs/concepts/storage/volumes/#local)。
 
 > 💡 **译注**：`WaitForFirstConsumer` 是本地卷能用起来的前提，而不是可选优化。默认的 `Immediate` 模式会在创建 PVC 时立刻挑一个 PV 绑定，而那时 Pod 还没调度，于是 PVC 可能绑到 A 节点的盘、Pod 却被调度到 B 节点——绑定关系一旦成立就不可更改，Pod 只能一直 Pending。改成 `WaitForFirstConsumer` 后，绑定推迟到调度决策时发生，调度器可以同时考虑「盘在哪台机器」和「Pod 想去哪台机器」。
 
@@ -180,7 +180,7 @@ Kubernetes 的 Local Persistent Volume 接口凭借其高性能、低延迟的�
 
 本地静态 provisioner 提供了一些[指导](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner/blob/master/docs/best-practices.md)来帮助回答这些问题。最好的做法是能为每个本地卷独占一整块磁盘（用于 IO 隔离）、每个卷独占一个完整分区（用于容量隔离）。在我们的云环境中这比较容易，因为可以自由搭配本地磁盘。但如果在 on-prem 使用本地卷，受可用磁盘数量及其特性的限制，硬件约束可能成为瓶颈。
 
-在最初测试本地卷时，我们希望彻底理解（计划内与计划外的）[中断](/docs/concepts/workloads/pods/disruptions/)会对使用本地存储的 Pod 造成什么影响，因此开始测试一些故障场景。我们发现，当本地卷变得不可用而节点仍然可用时（例如对磁盘进行维护），使用该本地卷的 Pod 会卡在 ContainerCreating 状态，直到它能挂载该卷为止。如果节点变得不可用，例如被从集群中移除或被 [drain](/docs/tasks/administer-cluster/safely-drain-node/)，那么该节点上使用本地卷的 Pod 会卡在 Unknown 或 Pending 状态，具体取决于节点是否被优雅地移除。
+在最初测试本地卷时，我们希望彻底理解（计划内与计划外的）[中断](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)会对使用本地存储的 Pod 造成什么影响，因此开始测试一些故障场景。我们发现，当本地卷变得不可用而节点仍然可用时（例如对磁盘进行维护），使用该本地卷的 Pod 会卡在 ContainerCreating 状态，直到它能挂载该卷为止。如果节点变得不可用，例如被从集群中移除或被 [drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)，那么该节点上使用本地卷的 Pod 会卡在 Unknown 或 Pending 状态，具体取决于节点是否被优雅地移除。
 
 要把 Pod 从这些中间状态中恢复，必须删除把 Pod 绑定到其本地卷的 PVC，然后删除 Pod 使其得以重新调度（或者等到节点与磁盘重新可用）。我们在为 M3DB 构建 [operator](https://github.com/m3db/m3db-operator) 时考虑到了这一点：当 Pod 被重新调度时，operator 会相应调整集群拓扑，使新 Pod 能从剩余的两个对等节点优雅地拉取数据。最终我们计划把删除与重新调度的过程完全自动化。
 

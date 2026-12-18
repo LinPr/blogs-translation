@@ -31,7 +31,7 @@ ADS-B（Automatic Dependent Surveillance-Broadcast）是一种用来广播各类
 
 这个网站聚合并可视化了海量的空中交通数据。数据存放在一个 [ClickHouse](https://github.com/ClickHouse/ClickHouse/) 数据库里，查询是即时发出的。你可以用自定义 SQL 调整可视化效果，从 500 亿条记录一路下钻到单条记录。结果就是一些相当壮观的图像！
 
-本文主要讲这个 demo 是怎么做出来的，但如果你想直接看，可以[跳到文末](/blog/interactive-visualization-analytics-adsb-flight-data-with-clickhouse#awesome-visualizations)欣赏那些让人掉下巴的画面。
+本文主要讲这个 demo 是怎么做出来的，但如果你想直接看，可以[跳到文末](https://clickhouse.com/blog/interactive-visualization-analytics-adsb-flight-data-with-clickhouse#awesome-visualizations)欣赏那些让人掉下巴的画面。
 
 另一个选择是访问 [https://adsb.exposed](https://adsb.exposed)，找到你所在城市的可视化图，然后分享到社交媒体上！我们会给最美的一张图送一件 ClickHouse T 恤，获奖者将在 4 月 30 日的[下一次社区电话会议](https://clickhouse.com/company/events/v24-4-community-release-call)上公布。
 
@@ -114,7 +114,7 @@ ctx.putImageData(image, 0, 0, 0, 0, 1024, 1024);
 
 我们用了三张不同细节层次的表：`planes_mercator` 含 100% 的数据，`planes_mercator_sample10` 含 10%，`planes_mercator_sample100` 含 1%。加载从 1% 采样开始，这样即使是在渲染整个世界，也能立刻给出响应。第一层细节加载完成后，它继续请求 10% 那一层，然后才推进到 100% 的全量数据。这就产生了很漂亮的渐进加载效果。
 
-{{< figure src="/images/posts/clickhouse/blog-0566-interactive-visualization-analytics-adsb-flight-data-with-clickhouse/01-flow.svg" caption="adsb.exposed 的数据链路：两个公开数据源写入 planes_mercator，物化视图按 rand() 采样出 10% 与 1% 两张派生表，浏览器以 SQL 带上 z/x/y 参数请求瓦片，拿回 RowBinary 像素后画进 Canvas，先渲染 1% 再逐级补到全量。" >}}
+![adsb.exposed 的数据链路：两个公开数据源写入 planes_mercator，物化视图按 rand() 采样出 10% 与 1% 两张派生表，浏览器以 SQL 带上 z/x/y 参数请求瓦片，拿回 RowBinary 像素后画进 Canvas，先渲染 1% 再逐级补到全量。](/images/posts/clickhouse/blog-0566-interactive-visualization-analytics-adsb-flight-data-with-clickhouse/01-flow.svg)
 
 图像的像素数据也会在客户端缓存，用的就是一个简单的 JavaScript 对象：
 

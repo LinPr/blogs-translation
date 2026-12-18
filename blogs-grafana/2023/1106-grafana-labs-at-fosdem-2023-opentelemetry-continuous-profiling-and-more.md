@@ -20,23 +20,23 @@
 
 ---
 
-我们非常高兴能再次线下参加 [FOSDEM](https://fosdem.org/2023/)！FOSDEM 办过一些我参加过的最好的线上活动，但没有什么能比得上[线下活动](/blog/2022/12/27/grafana-labs-top-10-moments-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)和现场观众。FOSDEM 还以它的 hallway track 闻名，而那种体验只有在现实里才有。
+我们非常高兴能再次线下参加 [FOSDEM](https://fosdem.org/2023/)！FOSDEM 办过一些我参加过的最好的线上活动，但没有什么能比得上[线下活动](https://grafana.com/blog/2022/12/27/grafana-labs-top-10-moments-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)和现场观众。FOSDEM 还以它的 hallway track 闻名，而那种体验只有在现实里才有。
 
 如果你从没听说过 FOSDEM，那我很乐意告诉你：它是地球上同类活动中规模最大的开源会议——对参会者免费，由志愿者运营。会议每年二月的第一个周末举行（今年是 2 月 4 日至 5 日），地点在布鲁塞尔的 [Université Libre de Bruxelles](https://www.ulb.be/en)。届时会有大约 8,000 名参会者、759 场演讲，以及 55 个不同的 developer room（也就是 devroom）。
 
 > 💡 **译注**：devroom 是 FOSDEM 最有特色的组织方式——它把议程切成几十条并行分轨，每条分轨由对应社区自己征集、自己筛选演讲，而不是由大会统一排。所以看一个 devroom 的议题分布，基本就能看出这个领域当年在关心什么。本文提到的 Monitoring and Observability devroom 由 Grafana 一方主持了七年，正好是一条观察可观测性演进的纵线：早年是「怎么采集指标」，后来是「怎么统一协议」，现在轮到「怎么解释成本」。
 
-FOSDEM 给了我们直接和用户对话、接触更广泛监控与可观测性社区、以及就「如何把监控与可观测性做得更好」交换想法的机会。Grafana 能与许多[不同的数据源](/grafana/plugins/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)集成，所以 FOSDEM 是一个很好的场合，让我们能在同一个地方接触各类软件的用户、贡献者和维护者。
+FOSDEM 给了我们直接和用户对话、接触更广泛监控与可观测性社区、以及就「如何把监控与可观测性做得更好」交换想法的机会。Grafana 能与许多[不同的数据源](https://grafana.com/grafana/plugins/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)集成，所以 FOSDEM 是一个很好的场合，让我们能在同一个地方接触各类软件的用户、贡献者和维护者。
 
 ## 来 Grafana Labs 的 FOSDEM 展台找我们
 
-今年是我们第五年在 FOSDEM 拥有 [Grafana Labs 展台](https://fosdem.org/2023/stands/)。每年我们都能听到[关于我们的工具被如何使用的好故事](/blog/2022/12/30/grafana-dashboards-in-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)，也直接从社区拿到很好的反馈。我个人最喜欢的 FOSDEM 故事之一，是有人用 Grafana [监控蜂箱](https://www.youtube.com/watch?v=SKwkrjGETgg)。
+今年是我们第五年在 FOSDEM 拥有 [Grafana Labs 展台](https://fosdem.org/2023/stands/)。每年我们都能听到[关于我们的工具被如何使用的好故事](https://grafana.com/blog/2022/12/30/grafana-dashboards-in-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)，也直接从社区拿到很好的反馈。我个人最喜欢的 FOSDEM 故事之一，是有人用 Grafana [监控蜂箱](https://www.youtube.com/watch?v=SKwkrjGETgg)。
 
-如果你对 Grafana Labs 的[开源软件](/blog/2022/12/28/grafana-labs-open-source-projects-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)有任何问题或反馈，或者只是想和监控、可观测性爱好者待一会儿，别客气，来 **K 楼一层** 找我们。想要贴纸的话我们也备好了——Grafana Labs 展台上永远有贴纸！
+如果你对 Grafana Labs 的[开源软件](https://grafana.com/blog/2022/12/28/grafana-labs-open-source-projects-2022/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)有任何问题或反馈，或者只是想和监控、可观测性爱好者待一会儿，别客气，来 **K 楼一层** 找我们。想要贴纸的话我们也备好了——Grafana Labs 展台上永远有贴纸！
 
 ## 进一步了解 OpenTelemetry、持续性能剖析与应用监控
 
-Fabian Stäber、Richard “RichiH” Hartmann 和我本人主持 FOSDEM 的 Monitoring and Observability devroom 已经七年了。今年的场次在 2 月 5 日（周日），地点是 [Lameere UB2.252A（Lameere）](https://fosdem.org/2023/schedule/room/ub2252a_lameere/)——Janson 之外最大的房间。连续多年审阅投稿是件很迷人的事，能看到整个行业在怎么变。今年最大的几个方向是 [OpenTelemetry](/oss/opentelemetry/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)、[持续性能剖析](/blog/2022/07/08/how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)和 eBPF。
+Fabian Stäber、Richard “RichiH” Hartmann 和我本人主持 FOSDEM 的 Monitoring and Observability devroom 已经七年了。今年的场次在 2 月 5 日（周日），地点是 [Lameere UB2.252A（Lameere）](https://fosdem.org/2023/schedule/room/ub2252a_lameere/)——Janson 之外最大的房间。连续多年审阅投稿是件很迷人的事，能看到整个行业在怎么变。今年最大的几个方向是 [OpenTelemetry](https://grafana.com/oss/opentelemetry/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)、[持续性能剖析](https://grafana.com/blog/2022/07/08/how-continuous-profiling-can-help-track-resource-usage-reduce-latencies-and-more/?pg=grafana-labs-at-fosdem-2023-opentelemetry-continuous-profiling-and-more&plcmt=in-text)和 eBPF。
 
 - 周日 09:00 - 09:05 RichiH Hartmann - [Monitoring and Observability Devroom 开场](https://fosdem.org/2023/schedule/event/intro/)
 - 周日 10:30 - 11:00 Fabian Stäber - [用 Grafana 和 OpenTelemetry 做应用监控](https://fosdem.org/2023/schedule/event/apm/)

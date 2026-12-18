@@ -28,8 +28,7 @@ Fairwinds 基于 **33 万+ 工作负载**、数百家组织的数据，制作了
 
 这六个方面并非同一类问题，它们分别作用在 Pod 生命周期的不同阶段：
 
-{{< figure src="/images/posts/cncf/787-a-2024-k8s-benchmark-report-the-latest-trends-in-workload-reliability/01-lifecycle.svg"
-    caption="六项配置的落点：requests 影响调度器把 Pod 放到哪，limits 影响运行中抢多少，readiness 与 liveness 影响健康判定，replicas 影响故障后的替换，imagePullPolicy 影响用的是哪一份镜像。" >}}
+![六项配置的落点：requests 影响调度器把 Pod 放到哪，limits 影响运行中抢多少，readiness 与 liveness 影响健康判定，replicas 影响故障后的替换，imagePullPolicy 影响用的是哪一份镜像。](/images/posts/cncf/787-a-2024-k8s-benchmark-report-the-latest-trends-in-workload-reliability/01-lifecycle.svg)
 
 ## 缺少 liveness 与 readiness 探针
 

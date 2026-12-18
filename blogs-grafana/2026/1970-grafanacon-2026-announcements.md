@@ -49,7 +49,7 @@ NeoSapien 正在构建一个 AI 原生的可穿戴平台，用语音转文字与
 
 祝贺所有获奖者！
 
-开幕主题演讲只是本周 GrafanaCON 30 多场会议中的一场，这些会议将围绕开源技术提供技巧、窍门与更新。查看[完整议程](/events/observabilitycon/agenda/?pg=grafanacon-2026-announcements&plcmt=in-text)，想了解更多 GrafanaCON 信息，请阅读我们[关于该活动的新闻稿](https://grafana.com/press/?pg=grafanacon-2026-announcements&plcmt=in-text)。
+开幕主题演讲只是本周 GrafanaCON 30 多场会议中的一场，这些会议将围绕开源技术提供技巧、窍门与更新。查看[完整议程](https://grafana.com/events/observabilitycon/agenda/?pg=grafanacon-2026-announcements&plcmt=in-text)，想了解更多 GrafanaCON 信息，请阅读我们[关于该活动的新闻稿](https://grafana.com/press/?pg=grafanacon-2026-announcements&plcmt=in-text)。
 
 下图示意四个获奖 dashboard 各自解决的"信号→决策"闭环：
 

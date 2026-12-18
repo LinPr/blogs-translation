@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes 社区[最近宣布](/blog/2023/08/31/legacy-package-repository-deprecation/)，他们的旧版软件包仓库已被冻结，随后迁移到了由 [OpenBuildService（OBS）](https://build.opensuse.org/project/subprojects/isv:kubernetes)驱动的、[社区自有的新包仓库](/blog/2023/08/15/pkgs-k8s-io-introduction)。CRI-O 长期以来一直[使用 OBS 构建自己的软件包](https://github.com/cri-o/cri-o/blob/e292f17/install.md#install-packaged-versions-of-cri-o)，但到目前为止，所有打包工作都是手工完成的。
+Kubernetes 社区[最近宣布](https://kubernetes.io/blog/2023/08/31/legacy-package-repository-deprecation/)，他们的旧版软件包仓库已被冻结，随后迁移到了由 [OpenBuildService（OBS）](https://build.opensuse.org/project/subprojects/isv:kubernetes)驱动的、[社区自有的新包仓库](https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction)。CRI-O 长期以来一直[使用 OBS 构建自己的软件包](https://github.com/cri-o/cri-o/blob/e292f17/install.md#install-packaged-versions-of-cri-o)，但到目前为止，所有打包工作都是手工完成的。
 
 CRI-O 社区非常热爱 Kubernetes，因此很高兴地宣布：
 
@@ -32,8 +32,7 @@ CRI-O 社区非常热爱 Kubernetes，因此很高兴地宣布：
 
 下图是这套打包与分发链路的全貌：上游 tag 与分支经每日对账进入 CRI-O CI，产出可复现的静态二进制包；OBS 子项目将其编译为 rpm 与 deb，测试管线验证可安装后，再由 krel 发布到 pkgs.k8s.io，最终由节点侧的 `dnf` / `apt` 安装。
 
-{{< figure src="/images/posts/kubernetes/541-cri-o-community-package-infrastructure/01-package-pipeline.svg"
-    caption="CRI-O 包的构建与分发：上游 tag 与分支经每日对账进入 CI 生成可复现静态包，再由 OBS 编译为 rpm/deb，经测试管线验证后由 krel 发布到 pkgs.k8s.io。" >}}
+![CRI-O 包的构建与分发：上游 tag 与分支经每日对账进入 CI 生成可复现静态包，再由 OBS 编译为 rpm/deb，经测试管线验证后由 krel 发布到 pkgs.k8s.io。](/images/posts/kubernetes/541-cri-o-community-package-infrastructure/01-package-pipeline.svg)
 
 ## 如何使用新软件包
 
@@ -154,7 +153,7 @@ systemctl start crio.service
 
 如果把 CRI-O 包路径中的 `prerelease:/main` 前缀换成 `stable:/v1.28`、`stable:/v1.29`、`prerelease:/v1.28` 或 `prerelease:/v1.29`，就可以使用另一条流的包。
 
-[用 `kubeadm` 引导集群](/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)可以通过执行 `kubeadm init` 命令完成，它会自动检测到 CRI-O 正在后台运行。另外还有针对 [Fedora 38](https://github.com/cri-o/packaging/blob/91df5f7/test/rpm/Vagrantfile) 和 [Ubuntu 22.04](https://github.com/cri-o/packaging/blob/91df5f7/test/deb/Vagrantfile) 的 `Vagrantfile` 示例，可用于配合 `kubeadm` 测试这些包。
+[用 `kubeadm` 引导集群](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)可以通过执行 `kubeadm init` 命令完成，它会自动检测到 CRI-O 正在后台运行。另外还有针对 [Fedora 38](https://github.com/cri-o/packaging/blob/91df5f7/test/rpm/Vagrantfile) 和 [Ubuntu 22.04](https://github.com/cri-o/packaging/blob/91df5f7/test/deb/Vagrantfile) 的 `Vagrantfile` 示例，可用于配合 `kubeadm` 测试这些包。
 
 ## 底层是如何工作的
 

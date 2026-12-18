@@ -48,7 +48,7 @@ ClickHouse 中的一张表由若干 data part 组成，这些 part 按用户指�
 
 一个常见原因是使用了[基数](https://en.wikipedia.org/wiki/Cardinality)过高的分区键。建表时用户可以选择一列作为分区键，数据会按它分隔。每个键值都会创建一个新的文件系统目录。这本来是一种数据管理技巧，让用户能在逻辑上干净地把表内数据切开，配合 DROP PARTITION 之类的操作可以快速删除某个子集。但这项强大的功能很容易被误用——用户把它当成一种简单的查询优化手段。
 
-{{< figure src="/images/posts/clickhouse/blog-0418-common-getting-started-issues-with-clickhouse/01-flow.svg" caption="part 的生命周期：一次 INSERT 攒成批、按主键排序生成 data part，只有同一分区内的 part 才会被后台合并，因此分区键的基数直接决定了合并能否收敛。" >}}
+![part 的生命周期：一次 INSERT 攒成批、按主键排序生成 data part，只有同一分区内的 part 才会被后台合并，因此分区键的基数直接决定了合并能否收敛。](/images/posts/clickhouse/blog-0418-common-getting-started-issues-with-clickhouse/01-flow.svg)
 
 关键在于：**属于不同分区的 part 永远不会被合并**。如果选了 `date_time_ms` 这种高基数的键做分区键，那么散落在几千个目录里的 part 就永远不可能是合并候选，于是突破预设上限，并在后续 INSERT 时报出「Too many inactive parts (N). Parts cleaning are processing significantly slower than inserts」。解决很简单：选一个[基数小于 1000 的分区键](https://clickhouse.com/docs/optimize/partitioning-key)。
 

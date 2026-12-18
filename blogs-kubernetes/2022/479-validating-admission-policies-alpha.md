@@ -23,9 +23,9 @@
 
 在 Kubernetes 1.26 中，验证型准入策略（validating admission policies）的第一个 alpha 版本已经可用！
 
-验证型准入策略使用 [Common Expression Language](https://github.com/google/cel-spec)（CEL），为[验证型准入 webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks) 提供了一种声明式的、进程内的替代方案。
+验证型准入策略使用 [Common Expression Language](https://github.com/google/cel-spec)（CEL），为[验证型准入 webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-admission-webhooks) 提供了一种声明式的、进程内的替代方案。
 
-CEL 最初是为了 [CustomResourceDefinition 的 Validation rules](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules) 而引入 Kubernetes 的。这项增强把 CEL 在 Kubernetes 中的用途扩展到了覆盖面广得多的准入场景。
+CEL 最初是为了 [CustomResourceDefinition 的 Validation rules](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules) 而引入 Kubernetes 的。这项增强把 CEL 在 Kubernetes 中的用途扩展到了覆盖面广得多的准入场景。
 
 准入 webhook 的开发和运维都可能相当繁重。webhook 开发者必须实现并维护一个处理准入请求的二进制程序。此外，准入 webhook 的运维也很复杂：每个 webhook 都必须被部署、被监控，并且要有明确的升级与回滚方案。更糟的是，一旦某个 webhook 超时或变得不可用，Kubernetes 控制面就可能跟着不可用。这项增强把 CEL 表达式嵌入 Kubernetes 资源，而不是调用远程的 webhook 二进制，从而避开了准入 webhook 的大部分复杂性。
 
@@ -73,8 +73,7 @@ spec:
 
 验证型准入策略具有很高的可配置性，策略作者可以定义出可参数化、并能按集群管理员的需要限定作用范围的策略。
 
-{{< figure src="/images/posts/kubernetes/479-validating-admission-policies-alpha/01-policy-binding.svg"
-    caption="策略与绑定的分工：ValidatingAdmissionPolicy 只描述校验逻辑，ValidatingAdmissionPolicyBinding 通过 namespaceSelector 与 paramRef 决定它对哪些命名空间生效、用哪份参数；求值全部发生在 kube-apiserver 进程内。" >}}
+![策略与绑定的分工：ValidatingAdmissionPolicy 只描述校验逻辑，ValidatingAdmissionPolicyBinding 通过 namespaceSelector 与 paramRef 决定它对哪些命名空间生效、用哪份参数；求值全部发生在 kube-apiserver 进程内。](/images/posts/kubernetes/479-validating-admission-policies-alpha/01-policy-binding.svg)
 
 例如，上面那条准入策略可以被改造成可配置的形式：
 
@@ -133,7 +132,7 @@ maxReplicas: 1000
 
 希望这已经让你窥见验证型准入策略能做到什么！还有很多特性我们尚未提及。
 
-想了解更多，请阅读 [Validating Admission Policy](/docs/reference/access-authn-authz/validating-admission-policy/)。
+想了解更多，请阅读 [Validating Admission Policy](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/)。
 
 我们正在努力为准入策略补充更多特性、并让这项增强更易用。试试看，把反馈发给我们，帮我们构建一个比准入 webhook 更简单的替代方案！
 

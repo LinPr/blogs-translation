@@ -41,11 +41,11 @@ Bug 修复：
 
 #### 博客圈精选
 
-[**关于 OSS 许可证战争，你需要知道的一切（上）**](/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1./?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：Grafana Labs 联合创始人兼 CEO Raj Dutt 描述了新一代商业开源公司与云的主导地位如何引爆一场许可证战争——它让人怀疑「开源」这个词本身的意义，也可能改变软件被开发、被资助、被交付的方式。作为入门，可以看 GrafanaCon 上关于同一话题的[那场激烈圆桌](https://www.youtube.com/watch?v=hvX3Q8kGz_0)。
+[**关于 OSS 许可证战争，你需要知道的一切（上）**](https://grafana.com/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1./?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：Grafana Labs 联合创始人兼 CEO Raj Dutt 描述了新一代商业开源公司与云的主导地位如何引爆一场许可证战争——它让人怀疑「开源」这个词本身的意义，也可能改变软件被开发、被资助、被交付的方式。作为入门，可以看 GrafanaCon 上关于同一话题的[那场激烈圆桌](https://www.youtube.com/watch?v=hvX3Q8kGz_0)。
 
-[**GrafanaCon 洛杉矶站回顾：Grafana 6.0、LGTM 以及更多**](/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：如果你上个月没能来 GrafanaCon LA，我们整理了一份回顾，讲你错过了什么，并附上所有[演讲视频](https://www.grafanacon.org/2019/videos)的链接。
+[**GrafanaCon 洛杉矶站回顾：Grafana 6.0、LGTM 以及更多**](https://grafana.com/blog/2019/03/19/grafanacon-l.a.-recap-grafana-6.0-lgtm-and-more/?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：如果你上个月没能来 GrafanaCon LA，我们整理了一份回顾，讲你错过了什么，并附上所有[演讲视频](https://www.grafanacon.org/2019/videos)的链接。
 
-[**Pro Tips：Booking.com 如何用 Graphite 扛住每秒数百万指标**](/blog/2019/03/21/how-booking.com-handles-millions-of-metrics-per-second-with-graphite/?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：这场来自 GrafanaCon EU 2018 的演讲讨论了 [Booking.com](http://Booking.com) 如何把它的 Graphite 监控栈扩容到处理每秒超过 1000 万个唯一点，以及大规模处理指标时会遇到的挑战。
+[**Pro Tips：Booking.com 如何用 Graphite 扛住每秒数百万指标**](https://grafana.com/blog/2019/03/21/how-booking.com-handles-millions-of-metrics-per-second-with-graphite/?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)：这场来自 GrafanaCon EU 2018 的演讲讨论了 [Booking.com](http://Booking.com) 如何把它的 Graphite 监控栈扩容到处理每秒超过 1000 万个唯一点，以及大规模处理指标时会遇到的挑战。
 
 [**在 VMware Enterprise PKS 上用 Prometheus 开始做应用监控**](https://blogs.vmware.com/cloudnative/2019/03/20/monitoring-prometheus-vmware-enterprise-pks/)：随着应用从单体迁移到微服务和 Kubernetes，你监控应用的方式也在变。但该从哪里开始？Xiao 展示了如何无痛地用 Prometheus 和 Grafana 起步。
 
@@ -84,7 +84,7 @@ Callum Styan：Grafana Loki —— 面向事故调查的日志聚合。深入了
 - 5 月 23 日 —— Tom Wilkie，Grafana Loki：像 Prometheus，但为日志而生
 - 5 月 23 日 —— David Kaltschmidt，为睡眠不足的 oncall 准备万无一失的 Kubernetes dashboard
 
-Cortex 为 [Prometheus](/oss/prometheus/) 指标提供水平可扩展、高可用、多租户的长期存储，以及一个水平可扩展、兼容 Prometheus 的查询 API。Cortex 让用户可以部署一套集中式的、全局聚合的视图，看到所有 Prometheus 实例的数据，并无限期存储。在这场演讲里我们会讨论这种完全解耦、面向微服务的 Cortex 架构的好处以及如何部署它，也会讨论在大规模下运维 Cortex 的一些挑战，以及 Cortex 的未来。Cortex 是一个 CNCF sandbox 项目。
+Cortex 为 [Prometheus](https://grafana.com/oss/prometheus/) 指标提供水平可扩展、高可用、多租户的长期存储，以及一个水平可扩展、兼容 Prometheus 的查询 API。Cortex 让用户可以部署一套集中式的、全局聚合的视图，看到所有 Prometheus 实例的数据，并无限期存储。在这场演讲里我们会讨论这种完全解耦、面向微服务的 Cortex 架构的好处以及如何部署它，也会讨论在大规模下运维 Cortex 的一些挑战，以及 Cortex 的未来。Cortex 是一个 CNCF sandbox 项目。
 
 Loki 是一个受 Prometheus 启发、水平可扩展、高可用的日志聚合系统。它的设计目标是成本可控、易于运维，因为它不索引日志内容，而是为每条日志流索引标签。
 
@@ -113,7 +113,7 @@ Tom Wilkie：Grafana Loki —— 受 Prometheus 启发的开源日志系统。�
 
 我们一直想让 TimeShift 更好。如果你有反馈，请告诉我们！发邮件、发推，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_82&pg=timeshiftgrafanabuzz-1w-issue-82&plcmt=in-text)。
 
 > 💡 **译注**：为什么本期反复强调 Loki「不索引日志内容、只索引标签」？这是它与 Elasticsearch 路线最根本的分歧，也决定了成本结构。Elasticsearch 为每条日志建倒排索引，所以你能对任意字段做全文检索，代价是索引体积往往与原始日志同量级甚至更大，写入还要分词、合并段。Loki 只把标签（来自 Prometheus 服务发现的 `job`、`namespace`、`pod` 等）建成索引，日志内容原样压进对象存储；查询时先用标签在索引里圈出「哪几个流、哪段时间」，再去暴力扫那一段的压缩块。换来的结果是存储成本大幅下降、运维简单（无索引分片生命周期），代价是「按内容搜关键词」这类查询会随扫描量线性变慢——所以 Loki 的用法是「先靠标签把范围缩小到可接受，再 grep」。
 

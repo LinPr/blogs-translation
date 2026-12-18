@@ -45,8 +45,7 @@
 
 下图把这套编码规则摊开来看：
 
-{{< figure src="/images/posts/cncf/291-a-look-at-the-2022-velocity-of-cncf-linux-foundation-and-top-30-open-source-projects/01-bubble-axes.svg"
-    caption="velocity 气泡图的三个维度：横向是提交量、纵向是 PR/issue 量、圈的面积是作者数。因为跨项目差着好几个数量级，两个轴都取对数，所以位置只表示量级，位移方向才是趋势信号。" >}}
+![velocity 气泡图的三个维度：横向是提交量、纵向是 PR/issue 量、圈的面积是作者数。因为跨项目差着好几个数量级，两个轴都取对数，所以位置只表示量级，位移方向才是趋势信号。](/images/posts/cncf/291-a-look-at-the-2022-velocity-of-cncf-linux-foundation-and-top-30-open-source-projects/01-bubble-axes.svg)
 
 当前与过往的[所有报告](https://github.com/cncf/velocity#current-reports)都在 GitHub 上，其中包括下面这些 Google Sheets 里的清单与图表：
 

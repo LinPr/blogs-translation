@@ -32,8 +32,7 @@ CEL 在 Kubernetes 中的应用面很广。以 validating admission policy 为�
 
 下图对比了两种准入路径的差异：
 
-{{< figure src="/images/posts/cncf/1086-cel-ebrating-simplicity-mastering-kubernetes-policy-enforcement-with-cel/01-webhook-vs-cel.svg"
-    caption="webhook 式准入把策略判断放到 API server 之外，多一跳网络调用和一套需要独立运维的服务；CEL 把判断搬进 API server 进程内，策略只是一段线性时间求值的表达式。" >}}
+![webhook 式准入把策略判断放到 API server 之外，多一跳网络调用和一套需要独立运维的服务；CEL 把判断搬进 API server 进程内，策略只是一段线性时间求值的表达式。](/images/posts/cncf/1086-cel-ebrating-simplicity-mastering-kubernetes-policy-enforcement-with-cel/01-webhook-vs-cel.svg)
 
 [CEL Playground](https://playcel.undistro.io/) 是一件用于试验 CEL 表达式的开源工具，为策略的测试与验证提供了极有价值的资源。这个基于浏览器的应用完全在本地运行，用户可以安全地测试 CEL 表达式以及诸如 admission policy 这样的集成点，而不必冒影响集群稳定性的风险。它直观的界面支持输入表达式、提供样例数据、实时查看结果，包括成本评估。这个环境降低了 CEL 的采纳门槛，让经验丰富的专业人士和刚接触 Kubernetes 策略执行的人都能上手。
 

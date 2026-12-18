@@ -34,7 +34,7 @@ ClickHouse 一个很妙的能力是可以用物化视图把表串起来：数据
 2. 一个物化视图校验并转换它
 3. 一张最终表只保存通过校验的数据
 
-{{< figure src="/images/posts/clickhouse/blog-0376-clickhouse-webhook-endpoint/01-flow.svg" caption="三段式：staging 表收下每个请求，物化视图用 HMAC 重算签名并比对，只有匹配的行才被写入 logs 表。" >}}
+![三段式：staging 表收下每个请求，物化视图用 HMAC 重算签名并比对，只有匹配的行才被写入 logs 表。](/images/posts/clickhouse/blog-0376-clickhouse-webhook-endpoint/01-flow.svg)
 
 ## 建表
 

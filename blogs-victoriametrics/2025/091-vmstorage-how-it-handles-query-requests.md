@@ -21,13 +21,13 @@
 
 ---
 
-1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](/blog/vmagent-how-it-works/)
-2. [**vmstorage** 如何处理数据写入](/blog/vmstorage-how-it-handles-data-ingestion/)
-3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](/blog/vmstorage-retention-merging-deduplication/)
-4. [当 metric 遇上 **vminsert**：一段数据投递的故事](/blog/vminsert-how-it-works/)
-5. [**vmstorage** 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)
+1. [VictoriaMetrics 的 agent（**vmagent**）如何工作](https://victoriametrics.com/blog/vmagent-how-it-works/)
+2. [**vmstorage** 如何处理数据写入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/)
+3. [**vmstorage** 如何处理数据：retention、merge、deduplication……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)
+4. [当 metric 遇上 **vminsert**：一段数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)
+5. [**vmstorage** 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)
 6. **vmstorage** 如何处理来自 vmselect 的查询请求（就是本篇）
-7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)
+7. [深入 **vmselect**：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)
 
 本篇讨论假定你已经看过前面的文章，那些文章覆盖了 vmstorage 的 IndexDB 如何工作。
 
@@ -60,7 +60,7 @@ vmselect 发来的不只是查询请求——它会向 vmstorage 询问各种东
 
 这里有个很棒的特性是 tracing（`-traceEnable`），它恰好是我最喜欢的功能之一。tracing 让你能定位查询处理过程中的瓶颈——可以把它类比成 PostgreSQL 里的 `EXPLAIN ANALYZE`。它会展示一个查询经过了哪些确切步骤，以及每一步花了多少时间。
 
-如果你好奇，有一篇很棒的文章深入讲了这个特性：[如何降低监控开销 - Roman Khavronenko](/blog/reducing-costs-p2/)。
+如果你好奇，有一篇很棒的文章深入讲了这个特性：[如何降低监控开销 - Roman Khavronenko](https://victoriametrics.com/blog/reducing-costs-p2/)。
 
 来自 `vmselect` 的请求还有一个超时，默认设为 30 秒。我们会在 vminsert 那篇文章里进一步谈这个超时，这里先放一放。
 
@@ -201,7 +201,7 @@ block 中存储的所有 time series 数据共享同一个 `TSID`，它就是在
 
 *vmstorage 如何处理来自 vmselect 的查询请求*
 
-那么……恭喜你读到这里。在等待本系列下一篇的同时，你可以多读一些[用 VictoriaMetrics 做监控](/categories/monitoring/)的内容。
+那么……恭喜你读到这里。在等待本系列下一篇的同时，你可以多读一些[用 VictoriaMetrics 做监控](https://victoriametrics.com/categories/monitoring/)的内容。
 
 ## 我们是谁
 
@@ -209,13 +209,13 @@ block 中存储的所有 time series 数据共享同一个 `TSID`，它就是在
 
 如果你发现任何过时内容或有疑问，欢迎在 [X（@func25）](https://twitter.com/func25) 上私信我。
 
-- [vmstorage](/blog/tags/vmstorage/)
-- [vmselect](/blog/tags/vmselect/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
-- [time series](/blog/tags/time-series/)
+- [vmstorage](https://victoriametrics.com/blog/tags/vmstorage/)
+- [vmselect](https://victoriametrics.com/blog/tags/vmselect/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
 
 ---
 

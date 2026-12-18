@@ -69,8 +69,7 @@ Dawn 强调，要支持多元与包容，重要的是我们不要在职场（或
 
 下图对比了这两种数据面形态的关键差异：
 
-{{< figure src="/images/posts/cncf/426-a-comprehensive-report-on-my-first-in-person-attendance-at-kubecon-cloudnativecon-2023-europe/01-mesh-models.svg"
-    caption="服务网格的两种数据面形态：sidecar 把代理塞进每个 Pod，成本随 Pod 数线性增长；sidecarless 把 L4 处理下沉到节点级 eBPF 或 ztunnel，开销变成按节点计。" >}}
+![服务网格的两种数据面形态：sidecar 把代理塞进每个 Pod，成本随 Pod 数线性增长；sidecarless 把 L4 处理下沉到节点级 eBPF 或 ztunnel，开销变成按节点计。](/images/posts/cncf/426-a-comprehensive-report-on-my-first-in-person-attendance-at-kubecon-cloudnativecon-2023-europe/01-mesh-models.svg)
 
 > 💡 **译注**：sidecarless 之所以不是「简单地把代理删掉」，是因为它把原来由每个 sidecar 独立维护的能力拆到了不同层：L4 连接与转发下沉到节点上的 eBPF 或 ztunnel，L7 策略（鉴权、重试、路由）只在真正需要时由 waypoint/ingress 这类按命名空间或服务共享的代理承接。代价是排障路径变长——一次请求可能经过 eBPF、ztunnel、waypoint 三处，出问题时要知道去哪儿看日志。
 

@@ -80,8 +80,7 @@
 
 下面这张图是一个关键任务在移动端可能经历的生命周期：
 
-{{< figure src="/images/posts/cncf/847-why-embrace-created-span-snapshots-for-mobile-observability-with-opentelemetry/01-span-snapshot.svg"
-    caption="移动端 span 的两次投递：应用在前台启动任务后转入后台，SDK 先把「无 endTime 的快照」随会话 payload 送出；若应用被系统杀死，快照在下次启动时被恢复成失败 span；若任务正常完成，则按 OTel 规范导出一份完整 span。" >}}
+![移动端 span 的两次投递：应用在前台启动任务后转入后台，SDK 先把「无 endTime 的快照」随会话 payload 送出；若应用被系统杀死，快照在下次启动时被恢复成失败 span；若任务正常完成，则按 OTel 规范导出一份完整 span。](/images/posts/cncf/847-why-embrace-created-span-snapshots-for-mobile-observability-with-opentelemetry/01-span-snapshot.svg)
 
 ## Embrace 如何把 span 快照做成方案
 

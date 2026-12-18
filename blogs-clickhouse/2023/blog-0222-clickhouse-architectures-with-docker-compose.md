@@ -45,7 +45,7 @@ ClickHouse Cloud 免去了管理这些复杂配置的痛苦，让你能专注于
 
 **1S_2R**：如果你看本文顶部那张图，会发现集群名叫 **cluster_1S_2R**。这意味着该集群有一个分片、两个副本。**1S_2R** 是 ClickHouse 社区里常用的简写。
 
-{{< figure src="/images/posts/clickhouse/blog-0222-clickhouse-architectures-with-docker-compose/01-topology.svg" caption="1S_2R 拓扑：两台 ClickHouse 节点持有同一分片的两份副本，复制元数据交给独立的 3 节点 ClickHouse Keeper 集群，奇数个 Keeper 才能形成仲裁。" >}}
+![1S_2R 拓扑：两台 ClickHouse 节点持有同一分片的两份副本，复制元数据交给独立的 3 节点 ClickHouse Keeper 集群，奇数个 Keeper 才能形成仲裁。](/images/posts/clickhouse/blog-0222-clickhouse-architectures-with-docker-compose/01-topology.svg)
 
 ### 部署选型考量
 

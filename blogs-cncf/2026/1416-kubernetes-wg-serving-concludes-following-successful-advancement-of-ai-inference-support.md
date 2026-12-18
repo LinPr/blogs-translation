@@ -49,8 +49,7 @@ Gateway [API Inference Extension 项目](https://github.com/kubernetes-sigs/gate
 
 [Inference Perf](https://github.com/kubernetes-sigs/inference-perf) 项目由 SIG Scalability 赞助，无需变更归属。
 
-{{< figure src="/images/posts/cncf/1416-kubernetes-wg-serving-concludes-following-successful-advancement-of-ai-inference-support/01-workstreams.svg"
-    caption="WG Serving 收集到的需求在解散后的流向：一部分交给 llm-d 与 AIBrix 继续演进，其余按领域拆回常设 SIG 与工作组，Gateway API Inference Extension 归属不变。" >}}
+![WG Serving 收集到的需求在解散后的流向：一部分交给 llm-d 与 AIBrix 继续演进，其余按领域拆回常设 SIG 与工作组，Gateway API Inference Extension 归属不变。](/images/posts/cncf/1416-kubernetes-wg-serving-concludes-following-successful-advancement-of-ai-inference-support/01-workstreams.svg)
 
 CNCF 感谢所有参与 WG Serving、帮助推动 Kubernetes 成为 AI 推理工作负载平台的贡献者。
 

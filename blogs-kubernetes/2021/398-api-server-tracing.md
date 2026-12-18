@@ -40,8 +40,7 @@ Kubernetes API Server 是追踪的绝佳候选，原因有几点：
 
 下图展示了一个请求在追踪视图里被打成的 span 结构：
 
-{{< figure src="/images/posts/kubernetes/398-api-server-tracing/01-span-tree.svg"
-    caption="一次 kubectl 请求形成的 span 树：API Server 是根 span，向 etcd 的 Range RPC 与向 admission webhook 的调用各是一个子 span。" >}}
+![一次 kubectl 请求形成的 span 树：API Server 是根 span，向 etcd 的 Range RPC 与向 admission webhook 的调用各是一个子 span。](/images/posts/kubernetes/398-api-server-tracing/01-span-tree.svg)
 
 ## 用一个 webhook 试用 APIServer Tracing
 

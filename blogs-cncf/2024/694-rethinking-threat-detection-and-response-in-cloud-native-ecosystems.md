@@ -41,8 +41,7 @@ Falco Talon 代表了我们在云原生系统中处理 TDR 方式的范式转变
 
 下图对比两种处置路径：
 
-{{< figure src="/images/posts/cncf/694-rethinking-threat-detection-and-response-in-cloud-native-ecosystems/01-response-paths.svg"
-    caption="两种威胁处置路径：传统 EDR 直接 SIGKILL，进程无清理机会、运维无感知；Falco Talon 走 Kubernetes 原生动作，先 SIGTERM 优雅终止，并可附带 NetworkPolicy 与标签隔离。" >}}
+![两种威胁处置路径：传统 EDR 直接 SIGKILL，进程无清理机会、运维无感知；Falco Talon 走 Kubernetes 原生动作，先 SIGTERM 优雅终止，并可附带 NetworkPolicy 与标签隔离。](/images/posts/cncf/694-rethinking-threat-detection-and-response-in-cloud-native-ecosystems/01-response-paths.svg)
 
 ## 优雅终止的运维影响
 

@@ -30,8 +30,7 @@
 
 下图是从准入请求到面板的完整链路：
 
-{{< figure src="/images/posts/cncf/1572-good-apps-arent-born-theyre-guided-building-observable-policy-as-code/01-policy-telemetry.svg"
-    caption="准入决策发生在 Kyverno webhook 内部（允许则写入 etcd，拒绝则返回错误）；同一个进程在 :8000 暴露计数器，由 vmagent 抓取后 remote write 到 VictoriaMetrics，Grafana 用 PromQL 查询。" >}}
+![准入决策发生在 Kyverno webhook 内部（允许则写入 etcd，拒绝则返回错误）；同一个进程在 :8000 暴露计数器，由 vmagent 抓取后 remote write 到 VictoriaMetrics，Grafana 用 PromQL 查询。](/images/posts/cncf/1572-good-apps-arent-born-theyre-guided-building-observable-policy-as-code/01-policy-telemetry.svg)
 
 ## 为什么这很重要：社区影响与从业者价值
 
@@ -169,8 +168,7 @@ Handling connection for 8000
 
 下图是五类策略在生命周期上的分工：
 
-{{< figure src="/images/posts/cncf/1572-good-apps-arent-born-theyre-guided-building-observable-policy-as-code/02-five-policies.svg"
-    caption="五类策略从命名空间初始化（Generate）一路覆盖到对象删除拦截（Delete），每一类都在 Kyverno 里对应一种规则类型，并各自产生可查询的准入指标。" >}}
+![五类策略从命名空间初始化（Generate）一路覆盖到对象删除拦截（Delete），每一类都在 Kyverno 里对应一种规则类型，并各自产生可查询的准入指标。](/images/posts/cncf/1572-good-apps-arent-born-theyre-guided-building-observable-policy-as-code/02-five-policies.svg)
 
 ### 1. 校验策略（Validating Policy）
 

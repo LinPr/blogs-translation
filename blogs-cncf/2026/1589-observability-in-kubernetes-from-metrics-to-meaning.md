@@ -247,8 +247,7 @@ Kubernetes 可观测性中最重要的转变不是采集更多数据，而是把
 
 CNCF 白皮书建议尽可能在多种信号之间使用同一套元数据结构，并强烈建议在 tracing 与 logging 之间共享请求标识符，以支持底层关联。这条建议是实践性的，不是理论性的：如果日志和 trace 使用同一个请求身份，工程师可以在两者之间直接跳转，而不必手工重建那次事件。
 
-{{< figure src="/images/posts/cncf/1589-observability-in-kubernetes-from-metrics-to-meaning/02-correlation-path.svg"
-    caption="一次真实排障的关联路径：指标先报出 p99 越过 1s，trace 用 trace_id 指出 payment.authorize 这一跳最耗时，日志再用同一个 request context 给出 upstream_timeout 的确切原因。" >}}
+![一次真实排障的关联路径：指标先报出 p99 越过 1s，trace 用 trace_id 指出 payment.authorize 这一跳最耗时，日志再用同一个 request context 给出 upstream_timeout 的确切原因。](/images/posts/cncf/1589-observability-in-kubernetes-from-metrics-to-meaning/02-correlation-path.svg)
 
 ## Semantic conventions 让 telemetry 可复用
 
@@ -316,8 +315,7 @@ data:
 
 对 Kubernetes 运维者来说，这意味着"从指标到理解"实际上是一段成熟度旅程：指标指出症状，trace 框定路径，日志解释事件，profile 定位代码级原因。
 
-{{< figure src="/images/posts/cncf/1589-observability-in-kubernetes-from-metrics-to-meaning/01-signal-ladder.svg"
-    caption="四种信号各自回答一个问题：指标圈定哪个服务、trace 指出哪一跳、日志给出哪一次事件、profile 归因到哪段代码。越往右采集越贵，所以应当由左向右逐级下钻，而不是一开始就全量采集。" >}}
+![四种信号各自回答一个问题：指标圈定哪个服务、trace 指出哪一跳、日志给出哪一次事件、profile 归因到哪段代码。越往右采集越贵，所以应当由左向右逐级下钻，而不是一开始就全量采集。](/images/posts/cncf/1589-observability-in-kubernetes-from-metrics-to-meaning/01-signal-ladder.svg)
 
 ## 为信号质量而设计
 

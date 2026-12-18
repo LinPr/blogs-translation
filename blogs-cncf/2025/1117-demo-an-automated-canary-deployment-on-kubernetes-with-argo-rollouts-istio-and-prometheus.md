@@ -232,11 +232,9 @@ cat analysis.yaml
 
 流量是这样被切开、又是这样被判定成败的：
 
-{{< figure src="/images/posts/cncf/1117-demo-an-automated-canary-deployment-on-kubernetes-with-argo-rollouts-istio-and-prometheus/01-traffic-split.svg"
-    caption="hey 持续打流量，Istio Gateway 按 VirtualService 的权重把请求分配给 stable 与 canary 两套 ReplicaSet；权重由 Rollout 的 strategy 控制，Argo Rollouts 本身不参与数据面转发。" >}}
+![hey 持续打流量，Istio Gateway 按 VirtualService 的权重把请求分配给 stable 与 canary 两套 ReplicaSet；权重由 Rollout 的 strategy 控制，Argo Rollouts 本身不参与数据面转发。](/images/posts/cncf/1117-demo-an-automated-canary-deployment-on-kubernetes-with-argo-rollouts-istio-and-prometheus/01-traffic-split.svg)
 
-{{< figure src="/images/posts/cncf/1117-demo-an-automated-canary-deployment-on-kubernetes-with-argo-rollouts-istio-and-prometheus/02-analysis-loop.svg"
-    caption="换镜像触发新 ReplicaSet，Rollout 逐步放量并在每个 step 触发 AnalysisRun；AnalysisRun 查 Prometheus 的成功率，不达标就回滚到 stable。" >}}
+![换镜像触发新 ReplicaSet，Rollout 逐步放量并在每个 step 触发 AnalysisRun；AnalysisRun 查 Prometheus 的成功率，不达标就回滚到 stable。](/images/posts/cncf/1117-demo-an-automated-canary-deployment-on-kubernetes-with-argo-rollouts-istio-and-prometheus/02-analysis-loop.svg)
 
 ### 可看的东西太多了！
 

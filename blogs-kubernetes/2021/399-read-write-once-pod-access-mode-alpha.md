@@ -22,7 +22,7 @@ ReadWriteOnce 这个名字容易让人误以为「只能有一个 Pod 写」，�
 
 ---
 
-上个月发布的 Kubernetes v1.22 为 [PersistentVolume](/docs/concepts/storage/persistent-volumes/#persistent-volumes) 和 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) 引入了一种新的访问模式 ReadWriteOncePod。借助这个 Alpha 特性，Kubernetes 允许你把卷的访问权限制到集群内的单个 Pod 上。
+上个月发布的 Kubernetes v1.22 为 [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes) 和 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) 引入了一种新的访问模式 ReadWriteOncePod。借助这个 Alpha 特性，Kubernetes 允许你把卷的访问权限制到集群内的单个 Pod 上。
 
 ## 什么是访问模式，为什么重要？
 
@@ -30,7 +30,7 @@ ReadWriteOnce 这个名字容易让人误以为「只能有一个 Pod 写」，�
 
 例如，像网络文件共享这样的存储系统，可以让许多用户同时读写数据。在另一些场景里，可能允许所有人读、但不允许写。对于高度敏感的数据，可能只允许一个用户读写，其他任何人都不行。
 
-在 Kubernetes 的世界里，[访问模式](/docs/concepts/storage/persistent-volumes/#access-modes)就是定义持久存储如何被消费的方式。这些访问模式是 PersistentVolume（PV）与 PersistentVolumeClaim（PVC）spec 的一部分。
+在 Kubernetes 的世界里，[访问模式](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)就是定义持久存储如何被消费的方式。这些访问模式是 PersistentVolume（PV）与 PersistentVolumeClaim（PVC）spec 的一部分。
 
 ```
 kind: PersistentVolumeClaim
@@ -76,14 +76,13 @@ ReadWriteOnce 访问模式把卷访问限制在单个*节点*上，这意味着�
 
 有了 ReadWriteOncePod，这些问题就消失了。在 PVC 上设置该访问模式，Kubernetes 就保证只有一个 Pod 拥有访问权。
 
-{{< figure src="/images/posts/kubernetes/399-read-write-once-pod-access-mode-alpha/01-rwo-vs-rwop.svg"
-    caption="两种「一次写入」模式的约束粒度：ReadWriteOnce 只锁节点，同节点上的 Pod A 与 Pod B 仍能同时写；ReadWriteOncePod 锁到 Pod，PVC 一旦被占用，第二个 Pod 在调度阶段就失败。" >}}
+![两种「一次写入」模式的约束粒度：ReadWriteOnce 只锁节点，同节点上的 Pod A 与 Pod B 仍能同时写；ReadWriteOncePod 锁到 Pod，PVC 一旦被占用，第二个 Pod 在调度阶段就失败。](/images/posts/kubernetes/399-read-write-once-pod-access-mode-alpha/01-rwo-vs-rwop.svg)
 
 > 💡 **译注**：为什么 RWO 只能做到节点级？因为挂载本身是节点级动作——CSI 的 `ControllerPublishVolume`（attach）和 kubelet 的挂载都是按节点、按卷进行的，同一节点上多个 Pod 直接共享同一个挂载点，内核层面无法区分是哪个 Pod 在写。ReadWriteOncePod 因此不靠文件系统强制，而是在调度与挂载链路上做互斥：PVC 一旦被某个 Pod 占用，调度器就不再允许其他 Pod 绑定它。
 
 ## 我如何使用它？
 
-ReadWriteOncePod 访问模式在 Kubernetes v1.22 中是 Alpha，且仅支持 CSI 卷。第一步，你需要为 `kube-apiserver`、`kube-scheduler` 和 `kubelet` 开启 ReadWriteOncePod 这个[特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。可以通过设置命令行参数来开启：
+ReadWriteOncePod 访问模式在 Kubernetes v1.22 中是 Alpha，且仅支持 CSI 卷。第一步，你需要为 `kube-apiserver`、`kube-scheduler` 和 `kubelet` 开启 ReadWriteOncePod 这个[特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。可以通过设置命令行参数来开启：
 
 ```
 --feature-gates="...,ReadWriteOncePod=true"
@@ -112,7 +111,7 @@ spec:
       storage: 1Gi
 ```
 
-如果你的存储插件支持[动态供给](/docs/concepts/storage/dynamic-provisioning/)，新建的 PersistentVolume 会自动带上 ReadWriteOncePod 访问模式。
+如果你的存储插件支持[动态供给](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)，新建的 PersistentVolume 会自动带上 ReadWriteOncePod 访问模式。
 
 #### 迁移已有的 PersistentVolume
 
@@ -165,11 +164,11 @@ kubectl apply -f cat-pictures-writer-deployment.yaml
 kubectl patch pv cat-pictures-pv -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
 ```
 
-关于使用 PersistentVolume 与 PersistentVolumeClaim 的更多细节，可以阅读[配置 Pod 使用 PersistentVolume 存储](/docs/tutorials/configuration/configure-persistent-volume-storage/)。
+关于使用 PersistentVolume 与 PersistentVolumeClaim 的更多细节，可以阅读[配置 Pod 使用 PersistentVolume 存储](https://kubernetes.io/docs/tutorials/configuration/configure-persistent-volume-storage/)。
 
 ## 哪些卷插件支持它？
 
-唯一支持该特性的卷插件是 CSI driver。SIG Storage 不打算为 in-tree 插件支持它，因为作为 [CSI 迁移](/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/#what-is-the-timeline-status)的一部分，in-tree 插件正在被废弃。对于那些偏好使用传统 in-tree 卷 API 并开启了 CSI 迁移的用户，Beta 阶段可能会考虑提供支持。
+唯一支持该特性的卷插件是 CSI driver。SIG Storage 不打算为 in-tree 插件支持它，因为作为 [CSI 迁移](https://kubernetes.io/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/#what-is-the-timeline-status)的一部分，in-tree 插件正在被废弃。对于那些偏好使用传统 in-tree 卷 API 并开启了 CSI 迁移的用户，Beta 阶段可能会考虑提供支持。
 
 ## 作为存储厂商，我如何为我的 CSI driver 增加对该访问模式的支持？
 

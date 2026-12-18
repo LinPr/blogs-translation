@@ -20,9 +20,9 @@
 
 ---
 
-Grafana v7.0 引入的[新插件平台](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=learn-how-to-build-your-first-grafana-panel-plugin-during-this-weeks-webinar&plcmt=in-text#plugins-platform)让你能比以往更快地构建高质量的自定义插件，从而做出自己的可视化与数据源集成，把 Grafana 的体验再提升一个档次。
+Grafana v7.0 引入的[新插件平台](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=learn-how-to-build-your-first-grafana-panel-plugin-during-this-weeks-webinar&plcmt=in-text#plugins-platform)让你能比以往更快地构建高质量的自定义插件，从而做出自己的可视化与数据源集成，把 Grafana 的体验再提升一个档次。
 
-想知道怎么开始？9 月 2 日来参加 Developer Advocate Marcus Olsson 和 Solutions Engineer Christine Wang 的直播 webinar：「[All about plugins: Building your first panel plugin](/go/webinar/building-your-first-panel-plugin/?pg=blog&plcmt=body-txt)」。
+想知道怎么开始？9 月 2 日来参加 Developer Advocate Marcus Olsson 和 Solutions Engineer Christine Wang 的直播 webinar：「[All about plugins: Building your first panel plugin](https://grafana.com/go/webinar/building-your-first-panel-plugin/?pg=blog&plcmt=body-txt)」。
 
 直播中 Christine 和 Marcus 会讲：
 
@@ -34,7 +34,7 @@ Grafana v7.0 引入的[新插件平台](/blog/2020/05/18/grafana-v7.0-released-n
 
 如果你有基础的 Web 开发经验，并且想用自定义可视化扩展自己的监控体验，这场 webinar 就是为你准备的。
 
-这场 webinar 在本周三举行，[现在就去报名](/go/webinar/building-your-first-panel-plugin/?pg=blog&plcmt=body-txt)；在那之前，可以先翻翻这些[热门社区插件](/blog/2020/08/26/popular-community-plugins-that-can-improve-your-grafana-dashboards/?pg=learn-how-to-build-your-first-grafana-panel-plugin-during-this-weeks-webinar&plcmt=in-text)找找灵感。
+这场 webinar 在本周三举行，[现在就去报名](https://grafana.com/go/webinar/building-your-first-panel-plugin/?pg=blog&plcmt=body-txt)；在那之前，可以先翻翻这些[热门社区插件](https://grafana.com/blog/2020/08/26/popular-community-plugins-that-can-improve-your-grafana-dashboards/?pg=learn-how-to-build-your-first-grafana-panel-plugin-during-this-weeks-webinar&plcmt=in-text)找找灵感。
 
 > 💡 **译注**：v7.0 之前，panel 插件基本是写在 Grafana 主仓里的 AngularJS 指令，构建链和 Grafana 自身耦合，升级一次框架就可能让社区插件集体失效。v7.0 把插件改成独立的 npm 包、用 React 组件实现，再用 `@grafana/toolkit` 统一脚手架与打包，插件作者面对的边界一下清楚了，这也是为什么一场 webinar 就敢承诺带你从零写出第一个 panel——真正被省略掉的是过去那套「先学会 Grafana 内部约定」的前置成本。
 

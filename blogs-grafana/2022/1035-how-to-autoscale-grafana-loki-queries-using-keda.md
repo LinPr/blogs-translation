@@ -20,7 +20,7 @@ Loki 的 querier 是读路径上真正干活的组件，而它的负载在一天
 
 ---
 
-[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 是 Grafana Labs 的开源日志聚合系统，灵感来自 [Prometheus](https://prometheus.io/)。Loki 可水平扩展、高可用、支持多租户。此外，[Grafana Cloud Logs](/logs/?pg=blog&plcmt=body-txt) 是我们在 Grafana Loki 之上构建的全托管、轻量、高性价比日志聚合系统，为个人、团队和大型企业提供免费与付费方案。
+[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 是 Grafana Labs 的开源日志聚合系统，灵感来自 [Prometheus](https://prometheus.io/)。Loki 可水平扩展、高可用、支持多租户。此外，[Grafana Cloud Logs](https://grafana.com/logs/?pg=blog&plcmt=body-txt) 是我们在 Grafana Loki 之上构建的全托管、轻量、高性价比日志聚合系统，为个人、团队和大型企业提供免费与付费方案。
 
 我们以极大规模运营 Grafana Cloud Logs，集群分布在不同的区域和云平台上，比如 AWS、Microsoft Azure 和 Google Cloud。我们的云服务每天在数千个租户之间摄取数百 TB 数据、查询数 PB 数据。更麻烦的是，一天之内资源消耗会有很大的起伏，这让手工扩缩集群变得极其困难——既要对用户有响应性，又要对我们有成本效益。
 
@@ -28,7 +28,7 @@ Loki 的 querier 是读路径上真正干活的组件，而它的负载在一天
 
 ## 为什么需要自动扩缩
 
-Loki 读路径上负责处理 Grafana Cloud Logs 查询的组件之一是 *querier*，也就是把 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询匹配到日志上的组件。可以想见，要达到这么高的吞吐量，我们需要大量 querier。然而这个需求在一天中会随集群负载的显著变化而波动。直到最近，我们都是按负载手工扩缩 querier，但这个做法有三个主要问题：
+Loki 读路径上负责处理 Grafana Cloud Logs 查询的组件之一是 *querier*，也就是把 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt) 查询匹配到日志上的组件。可以想见，要达到这么高的吞吐量，我们需要大量 querier。然而这个需求在一天中会随集群负载的显著变化而波动。直到最近，我们都是按负载手工扩缩 querier，但这个做法有三个主要问题：
 
 1. 负载上升时，扩缩 querier 会滞后。
 2. 我们可能过度配置集群，让 querier 长时间空转。
@@ -42,12 +42,11 @@ Kubernetes 自带一个水平扩缩 Pod 的方案：[HorizontalPodAutoscaler](ht
 
 CPU 和内存用量通常足以判断何时扩缩，但可能还有别的指标或事件需要考虑。在我们这个场景里，我们想基于一些 Prometheus 指标来扩缩。从 Kubernetes 1.23 起，HPA 就支持[外部指标](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)了，所以我们本可以选择 Prometheus adapter 来基于 Prometheus 指标扩缩。但 KEDA 让这件事更简单。
 
-KEDA 是一个最初由 Microsoft 和 Red Hat 开发的开源项目，我们在 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 的类似场景里已经在内部使用它了。除了熟悉之外，我们选它是因为它更成熟，而且它允许基于来自不同数据源（例如 Prometheus）的事件和指标来扩缩任意 Pod。KEDA 构建在 HPA 之上，并暴露一个新的 Kubernetes metrics server，把新指标提供给由 KEDA 创建的 HPA。
+KEDA 是一个最初由 Microsoft 和 Red Hat 开发的开源项目，我们在 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 的类似场景里已经在内部使用它了。除了熟悉之外，我们选它是因为它更成熟，而且它允许基于来自不同数据源（例如 Prometheus）的事件和指标来扩缩任意 Pod。KEDA 构建在 HPA 之上，并暴露一个新的 Kubernetes metrics server，把新指标提供给由 KEDA 创建的 HPA。
 
 下图是这几个组件的连接关系——关键点在于 KEDA 并没有取代 HPA，而是给 HPA 供数：
 
-{{< figure src="/images/posts/grafana/1035-how-to-autoscale-grafana-loki-queries-using-keda/01-keda-architecture.svg"
-    caption="KEDA 的定位：query-scheduler 暴露 inflight 指标给 Prometheus，KEDA 的 metrics server 把它转成 HPA 可消费的外部指标，HPA 再决定 querier Deployment 的副本数。" >}}
+![KEDA 的定位：query-scheduler 暴露 inflight 指标给 Prometheus，KEDA 的 metrics server 把它转成 HPA 可消费的外部指标，HPA 再决定 querier Deployment 的副本数。](/images/posts/grafana/1035-how-to-autoscale-grafana-loki-queries-using-keda/01-keda-architecture.svg)
 
 ## 我们如何在 querier 上使用 KEDA
 
@@ -58,7 +57,7 @@ querier 从 query scheduler 队列里拉取查询，在 querier worker 上处理
 
 除此之外，我们希望避免因为短时负载尖峰而扩容。那种情况下，查询处理完的速度很可能比扩容还快。
 
-基于这个思路，我们按「已入队查询数 + 正在运行的查询数」来扩缩，我们把这称为 **inflight requests**。query scheduler 组件会暴露一个新指标 `cortex_query_scheduler_inflight_requests`，它用 [summary](/blog/2022/03/01/how-summary-metrics-work-in-prometheus/?pg=blog&plcmt=body-txt) 来跟踪 inflight 请求的分位数。使用分位数，我们就可以在指标出现短时尖峰时不去扩容。
+基于这个思路，我们按「已入队查询数 + 正在运行的查询数」来扩缩，我们把这称为 **inflight requests**。query scheduler 组件会暴露一个新指标 `cortex_query_scheduler_inflight_requests`，它用 [summary](https://grafana.com/blog/2022/03/01/how-summary-metrics-work-in-prometheus/?pg=blog&plcmt=body-txt) 来跟踪 inflight 请求的分位数。使用分位数，我们就可以在指标出现短时尖峰时不去扩容。
 
 有了这个指标，我们就能用查询里的 quantile（Q）和 range（R）参数来微调扩缩行为。Q 越高，指标对短时尖峰越敏感。R 增大时，我们降低了指标随时间的变化幅度。R 值更大有助于防止 autoscaler 过于频繁地改动副本数。
 
@@ -80,7 +79,7 @@ sum(
 
 `desiredReplicas = ceil[1 * (20 / 4)] = 5`
 
-基于这个思路，我们现在可以创建 KEDA ScaledObject 来控制 querier 的自动扩缩。下面的资源定义配置 KEDA 从 [http://prometheus.default:9090/prometheus](/oss/loki/?pg=blog&plcmt=body-txt) 拉取指标。它最多扩到 50 个 querier、最少缩到 10 个 querier，使用 inflight 请求指标的第 75 百分位，并在两分钟内聚合其最大值。扩缩阈值仍然是每个 querier 4 个 worker。
+基于这个思路，我们现在可以创建 KEDA ScaledObject 来控制 querier 的自动扩缩。下面的资源定义配置 KEDA 从 [http://prometheus.default:9090/prometheus](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 拉取指标。它最多扩到 50 个 querier、最少缩到 10 个 querier，使用 inflight 请求指标的第 75 百分位，并在两分钟内聚合其最大值。扩缩阈值仍然是每个 querier 4 个 worker。
 
 ```yaml
 apiVersion: keda.sh/v1alpha1
@@ -110,7 +109,7 @@ spec:
 
 在把方案部署到内部和生产环境之前，我们做了若干实验和基准测试来验证它。要做基准测试，还有什么比 [Grafana k6](https://k6.io/) 更合适？
 
-借助 [k6 的 Grafana Loki 扩展](/blog/2022/06/08/a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/?pg=blog&plcmt=body-txt)，我们[写了一个 k6 测试](https://gist.github.com/salvacorts/7f6fe8e53dcbdfc38606f3892918cfcc)，由多个虚拟用户（VU；实际上就是 runner 线程）向 Loki 开发集群迭代发送不同类型的查询。我们尝试用下面的序列来模拟真实世界中的可变流量：
+借助 [k6 的 Grafana Loki 扩展](https://grafana.com/blog/2022/06/08/a-quick-guide-to-load-testing-grafana-loki-with-grafana-k6/?pg=blog&plcmt=body-txt)，我们[写了一个 k6 测试](https://gist.github.com/salvacorts/7f6fe8e53dcbdfc38606f3892918cfcc)，由多个虚拟用户（VU；实际上就是 runner 线程）向 Loki 开发集群迭代发送不同类型的查询。我们尝试用下面的序列来模拟真实世界中的可变流量：
 
 1. 用两分钟从 5 个 VU 增加到 50 个。
 2. 保持 50 个 VU 一分钟。
@@ -190,9 +189,9 @@ summary: HPA has been running at max replicas for an extended time
 
 ## 了解更多关于 Grafana Loki 自动扩缩的内容
 
-Loki 文档中新增了一份[自动扩缩运维指南](/docs/loki/next/operations/autoscaling_queriers/?pg=blog&plcmt=body-txt)。我们期待继续提升 Loki 的易用性、让它更具成本效益。希望这篇博客对你有用，也欢迎看看我们更多[关于 Loki 的内容](/tags/loki/?pg=blog&plcmt=body-txt)。
+Loki 文档中新增了一份[自动扩缩运维指南](https://grafana.com/docs/loki/next/operations/autoscaling_queriers/?pg=blog&plcmt=body-txt)。我们期待继续提升 Loki 的易用性、让它更具成本效益。希望这篇博客对你有用，也欢迎看看我们更多[关于 Loki 的内容](https://grafana.com/tags/loki/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们有慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们有慷慨的永久免费额度，以及适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

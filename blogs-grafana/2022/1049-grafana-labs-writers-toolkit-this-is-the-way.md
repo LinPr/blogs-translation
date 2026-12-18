@@ -23,9 +23,9 @@
 
 在 Grafana Labs，我们深知清晰、信息充分的技术文档对用户的成功至关重要——无论他们是刚刚上手，还是正赶着排查某个问题。正因如此，Grafana Labs 的文档与技术写作团队很高兴宣布：我们发布了第一个、完完全全属于自己的作者工具包。
 
-[Grafana Labs Writers' Toolkit](/docs/writers-toolkit?pg=blog&plcmt=body-txt) 的目标是让每个人都能为 Grafana Labs 的文档做贡献，不论其职能或角色。所以，无论你是在 Grafana Labs 工作，还是来自世界各地、为我们贡献代码的开源贡献者之一，我们都想帮你写出尽可能好的文档。
+[Grafana Labs Writers' Toolkit](https://grafana.com/docs/writers-toolkit?pg=blog&plcmt=body-txt) 的目标是让每个人都能为 Grafana Labs 的文档做贡献，不论其职能或角色。所以，无论你是在 Grafana Labs 工作，还是来自世界各地、为我们贡献代码的开源贡献者之一，我们都想帮你写出尽可能好的文档。
 
-在 Grafana Labs，[开源写在我们 DNA 里](/oss/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)。因此我们希望让贡献文档变得更容易。但我们也清楚，并非人人都是专业的技术写作者。工具包提供写作指导与模板，把技术文档的门槛降下来。你提交贡献之后，接手的会是技术写作团队，他们会和你协作，重点始终是帮用户最好地拿到自己需要的信息。这样一来，开发者的时间就被释放出来，可以专注于打造那些解决有趣问题的出色技术。
+在 Grafana Labs，[开源写在我们 DNA 里](https://grafana.com/oss/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)。因此我们希望让贡献文档变得更容易。但我们也清楚，并非人人都是专业的技术写作者。工具包提供写作指导与模板，把技术文档的门槛降下来。你提交贡献之后，接手的会是技术写作团队，他们会和你协作，重点始终是帮用户最好地拿到自己需要的信息。这样一来，开发者的时间就被释放出来，可以专注于打造那些解决有趣问题的出色技术。
 
 我们把 [Google 的开发者文档风格指南](https://developers.google.com/style)作为主要规范，因为说实话，他们这块做得非常出色，没有理由把轮子重新发明一遍。
 
@@ -37,8 +37,8 @@ Writers' Toolkit 在这套基线之上，提供了一套独特的风格与写作
 
 Writers' Toolkit 由三个主要部分组成：
 
-- **风格指南。** 除了采用 Google 开发者文档风格指南作为编辑规范的主要来源，我们[还加入了 Grafana Labs 自己的专题内容](/docs/writers-toolkit/style-guide/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)，包括声音与语气，以及包容性写作指南。
-- **写作指南。** [写作指南](/docs/writers-toolkit/writing-guide/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)的主要目标是帮你规划、撰写并发布技术内容。在这份指南里，你能找到上手所需的各种信息，包括 Markdown 规范、各类题材的写法指南、信息架构指南等等。
+- **风格指南。** 除了采用 Google 开发者文档风格指南作为编辑规范的主要来源，我们[还加入了 Grafana Labs 自己的专题内容](https://grafana.com/docs/writers-toolkit/style-guide/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)，包括声音与语气，以及包容性写作指南。
+- **写作指南。** [写作指南](https://grafana.com/docs/writers-toolkit/writing-guide/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)的主要目标是帮你规划、撰写并发布技术内容。在这份指南里，你能找到上手所需的各种信息，包括 Markdown 规范、各类题材的写法指南、信息架构指南等等。
 - **模板。** 我们提供了 [concept](https://github.com/grafana/writers-toolkit/blob/main/docs/static/templates/concept-template.md)、[task](https://github.com/grafana/writers-toolkit/blob/main/docs/static/templates/task-template.md) 与 [reference](https://github.com/grafana/writers-toolkit/blob/main/docs/static/templates/reference-template.md) 三种题材模板，让你直接进入写作状态。复制一份模板 Markdown 文件、加进你的分支，就可以开工了！
 
 ## 扩大规模，支撑交付速度
@@ -58,15 +58,15 @@ Writers' Toolkit 由三个主要部分组成：
 
 我们用一套简单、可重复的信息架构来组织技术文档，既保证用户能找到自己要找的东西，也保证贡献者知道自己该写什么。这套架构刻意保持简单、以用户为中心、正确、及时、一致，结构清晰，让读者在寻找答案时能顺利抵达。为此，我们把 Writers' Toolkit 设计成遵循下面这套组织方式：
 
-- **Concepts（概念）**：通过概述各个 [Grafana Labs OSS 项目](/oss/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)相关的功能与概念，帮读者建立理解。
+- **Concepts（概念）**：通过概述各个 [Grafana Labs OSS 项目](https://grafana.com/oss/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)相关的功能与概念，帮读者建立理解。
 - **Tasks（任务）**：通过具体的操作指引，帮读者动手做、动手学。
 - **References（参考）**：帮那些想完整了解所有选项的读者掌握全貌。
 
 Writers' Toolkit 对这三类内容都提供支撑。通过帮贡献者理解「我们需要什么」以及「该怎么写出来」，我们得以保证文档全面、准确，从而建立起坚实的基线。
 
-我们致力于产出并维护尽可能最好的技术文档。在过去一年多的时间里，我们的文档团队规模扩大到了原来的三倍以上，并且[还在继续招人](/about/careers/open-positions/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)。Writers' Toolkit 是这份承诺的一部分，希望你觉得它有用。我们期待你用起来，也期待你告诉我们怎样才能把它做得更好！
+我们致力于产出并维护尽可能最好的技术文档。在过去一年多的时间里，我们的文档团队规模扩大到了原来的三倍以上，并且[还在继续招人](https://grafana.com/about/careers/open-positions/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)。Writers' Toolkit 是这份承诺的一部分，希望你觉得它有用。我们期待你用起来，也期待你告诉我们怎样才能把它做得更好！
 
-*从今天就开始帮忙吧——为* *[Loki](/docs/loki/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)**、* *[Grafana](/docs/grafana/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)**、* *[Tempo](/docs/tempo/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)** 或* *[Mimir](/docs/mimir/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)** 贡献内容！* *[Writers' Toolkit](https://github.com/grafana/writers-toolkit)* *面向所有想为 Grafana Labs 文档做贡献、想理解我们如何构建文档，或者想用自己的技术文档解决一个有趣问题的人。*
+*从今天就开始帮忙吧——为* *[Loki](https://grafana.com/docs/loki/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)**、* *[Grafana](https://grafana.com/docs/grafana/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)**、* *[Tempo](https://grafana.com/docs/tempo/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)** 或* *[Mimir](https://grafana.com/docs/mimir/latest/?pg=grafana-labs-writers-toolkit-this-is-the-way&plcmt=in-text)** 贡献内容！* *[Writers' Toolkit](https://github.com/grafana/writers-toolkit)* *面向所有想为 Grafana Labs 文档做贡献、想理解我们如何构建文档，或者想用自己的技术文档解决一个有趣问题的人。*
 
 > 💡 **译注**：这篇公告最容易被读成「又发了一份风格指南」，但真正值得注意的是它背后的分工模式。技术写作团队并没有试图拦截所有贡献，而是把规范前置成模板和指南，让工程师先写出一份「结构上已经合格」的草稿，再由写作团队做协作式兜底。这么做的原因很实际：Grafana 生态的文档面（Loki、Tempo、Mimir、Grafana、Alloy 等）扩张速度远快于专职写作者的招聘速度，靠人力线性增长是追不上的。也正因如此，文中才会强调 concepts / tasks / references 这套三层架构——它不是排版偏好，而是把「读者意图」映射成「文档类型」的契约，让非专业写作者也能一次选对题材，从而把技术债挡在提交之前。
 

@@ -28,7 +28,7 @@
 
 ## Service API 的更新
 
-在 1.20 之前，[Service](/docs/concepts/services-networking/service/) 是单栈的，要用两个地址族就得为每个地址族各建一个 Service。1.20 重新实现了 Service，使其可以同时容纳两个地址族，用户体验因此简化：一个 Service 就能处理 IPv4 和 IPv6 两类工作负载。运行在 IPv4 与 IPv6 任意组合上的 Service 之间，都可以做双栈负载均衡。
+在 1.20 之前，[Service](https://kubernetes.io/docs/concepts/services-networking/service/) 是单栈的，要用两个地址族就得为每个地址族各建一个 Service。1.20 重新实现了 Service，使其可以同时容纳两个地址族，用户体验因此简化：一个 Service 就能处理 IPv4 和 IPv6 两类工作负载。运行在 IPv4 与 IPv6 任意组合上的 Service 之间，都可以做双栈负载均衡。
 
 Service API 现在有了支持双栈的新字段，取代原先的单一 `ipFamily` 字段。
 
@@ -38,8 +38,7 @@ Service API 现在有了支持双栈的新字段，取代原先的单一 `ipFami
 
 两个地址族的取舍全都落在 Service 与 Pod 各自的字段上，下图对比了单栈与双栈两种形态：
 
-{{< figure src="/images/posts/kubernetes/411-dual-stack-networking-ga/01-single-vs-dual.svg"
-    caption="单栈下一个 Service 只有一个 clusterIP；双栈下 ipFamilyPolicy、ipFamilies、clusterIPs 三个字段共同决定地址分配，而 Pod 侧拿到几个 IP 仍取决于 CNI 插件。" >}}
+![单栈下一个 Service 只有一个 clusterIP；双栈下 ipFamilyPolicy、ipFamilies、clusterIPs 三个字段共同决定地址分配，而 Pod 侧拿到几个 IP 仍取决于 CNI 插件。](/images/posts/kubernetes/411-dual-stack-networking-ga/01-single-vs-dual.svg)
 
 注意 Pod 也是双栈的。但对某个具体 Pod 而言，不可能在同一地址族里设置多个 IP 地址。
 
@@ -51,13 +50,13 @@ Kubernetes 1.23 在把该特性晋级为 stable 的同时移除了这个特性�
 
 Service 按你的配置来，但 Pod 默认取 CNI 插件给出的结果。如果你的 CNI 插件只分配单栈 IP，除非 `ipFamilyPolicy` 明确要求 `PreferDualStack` 或 `RequireDualStack`，否则你拿到的是单栈。如果 CNI 插件分配双栈 IP，`pod.status.PodIPs` 默认就是双栈的。
 
-即便双栈已经可用，使用它也不是强制的。文档中的示例展示了[双栈 Service 配置](/docs/concepts/services-networking/dual-stack/#dual-stack-service-configuration-scenarios)的多种可能。
+即便双栈已经可用，使用它也不是强制的。文档中的示例展示了[双栈 Service 配置](https://kubernetes.io/docs/concepts/services-networking/dual-stack/#dual-stack-service-configuration-scenarios)的多种可能。
 
 ## 现在就可以试用双栈
 
-上游 Kubernetes 已经把[双栈网络](/docs/concepts/services-networking/dual-stack/)作为 GA（stable）特性支持，但各家厂商对双栈 Kubernetes 的支持程度可能不同。节点需要用可路由的 IPv4/IPv6 网络接口来供给。Pod 需要是双栈的。给 Pod 分配 IP 地址的是[网络插件](/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)，所以真正需要支持双栈的，是集群所用的那个网络插件。部分容器网络接口（CNI）插件支持双栈，kubenet 也支持。
+上游 Kubernetes 已经把[双栈网络](https://kubernetes.io/docs/concepts/services-networking/dual-stack/)作为 GA（stable）特性支持，但各家厂商对双栈 Kubernetes 的支持程度可能不同。节点需要用可路由的 IPv4/IPv6 网络接口来供给。Pod 需要是双栈的。给 Pod 分配 IP 地址的是[网络插件](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/)，所以真正需要支持双栈的，是集群所用的那个网络插件。部分容器网络接口（CNI）插件支持双栈，kubenet 也支持。
 
-生态对双栈的支持正在增多：你可以[用 kubeadm 创建双栈集群](/docs/setup/production-environment/tools/kubeadm/dual-stack-support/)，在本地[用 KIND 试一个双栈集群](https://kind.sigs.k8s.io/docs/user/configuration/#ip-family)，也可以在云厂商上部署双栈集群（先确认该厂商文档里 CNI 或 kubenet 的可用情况）。
+生态对双栈的支持正在增多：你可以[用 kubeadm 创建双栈集群](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/dual-stack-support/)，在本地[用 KIND 试一个双栈集群](https://kind.sigs.k8s.io/docs/user/configuration/#ip-family)，也可以在云厂商上部署双栈集群（先确认该厂商文档里 CNI 或 kubenet 的可用情况）。
 
 > 💡 **译注**：为什么 GA 之后「默认仍是单栈」这件事值得强调？因为双栈不是零成本开关——它要求节点双栈寻址、CNI 分配两个地址、kube-proxy 与 DNS 都要按双栈规则处理，任何一个环节缺位都会导致 Pod 只能拿到一族地址。Kubernetes 的做法是把「能力」和「策略」分开：能力（`IPv6DualStack`）在 1.23 变成永远开启，而策略交给 Service 上的 `ipFamilyPolicy` 与 CNI 的实际分配，这样运维不用为了升级而被迫改造网络，也让集群可以从单栈平滑地长成双栈。
 

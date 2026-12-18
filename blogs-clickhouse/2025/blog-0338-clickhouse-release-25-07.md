@@ -76,7 +76,7 @@ merge 本来就在后台跑，于是我们让它多干一点活，额外开销�
 
 无论你更新一行还是一百万行，现在都快、都省，并且完全声明式。
 
-{{< figure src="/images/posts/clickhouse/blog-0338-clickhouse-release-25-07/01-flow.svg" caption="轻量级 UPDATE 的路径：语句不修改原 data part，只写一份 patch part；后台 merge 时按行范围把 patch 应用到 data part，删除则体现为 _row_exists=0。" >}}
+![轻量级 UPDATE 的路径：语句不修改原 data part，只写一份 patch part；后台 merge 时按行范围把 patch 应用到 data part，删除则体现为 _row_exists=0。](/images/posts/clickhouse/blog-0338-clickhouse-release-25-07/01-flow.svg)
 
 > 💡 **译注**：为什么 UPDATE 要绕这么一大圈？因为 MergeTree 的 part 一旦落盘就不可变且按主键有序，原地改一行意味着重写整列（经典 mutation），代价与列宽、part 大小成正比。而「插入 + 后台合并」本来就是 MergeTree 最擅长、最便宜的路径：写入只追加，合并时数据已经在内存里被顺带处理。patch part 只是把「合并」这个已有动作扩展成「顺便把变更贴上去」，所以新增成本几乎为零，也解释了为什么更新可见延迟能比等一次 mutation 快上百倍。
 

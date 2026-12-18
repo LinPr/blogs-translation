@@ -31,7 +31,7 @@
 
 虽然通过 OAuth 平台认证的方式很多，我们这里只讨论客户端凭证（client credentials）与用户名/密码（username/password）两种。随文给出的认证代码与用例模板也有助于揭开 OAuth 认证流程的面纱。
 
-这就是本文要探讨的[负载测试](/load-testing/)场景：
+这就是本文要探讨的[负载测试](https://grafana.com/load-testing/)场景：
 
 1. 你想用 Grafana k6 对系统做负载测试。
 2. 你的端点由 OAuth 协议保护。
@@ -48,7 +48,7 @@
 
 ### OAuth 2.0 授权类型
 
-授予用户访问权限的方式很多，但在这个[负载测试示例](/load-testing/load-testing-examples/)里，我们聚焦隐式流程下的两种主要做法：
+授予用户访问权限的方式很多，但在这个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/)里，我们聚焦隐式流程下的两种主要做法：
 
 **1. Client credentials grant（客户端凭证授权）**用于服务器、微服务或守护进程之间的认证：
 
@@ -280,7 +280,7 @@ export default function (data) {
 }
 ```
 
-{{< figure src="/images/posts/grafana/501-how-to-load-test-oauth-secured-apis/01-setup-lifecycle.svg" caption="k6 里 OAuth 的执行时序：setup 阶段只换一次 token，之后每个 VU 都复用这份 token 去打被测系统的业务端点。" >}}
+![k6 里 OAuth 的执行时序：setup 阶段只换一次 token，之后每个 VU 都复用这份 token 去打被测系统的业务端点。](/images/posts/grafana/501-how-to-load-test-oauth-secured-apis/01-setup-lifecycle.svg)
 
 ## 结论
 
@@ -290,7 +290,7 @@ export default function (data) {
 
 希望你喜欢这篇文章。欢迎反馈意见与可改进之处。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

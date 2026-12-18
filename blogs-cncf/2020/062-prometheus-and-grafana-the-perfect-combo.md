@@ -37,7 +37,7 @@ Prometheus 服务端是数据存放的地方，通过多个节点来横向支撑
 
 每个 Prometheus 服务端都是独立的，不依赖网络存储或远程服务等其他组件。它被设计成「当其他一切都在燃烧时，最后一个还站得住的可靠工具」。
 
-{{< figure src="/images/posts/cncf/062-prometheus-and-grafana-the-perfect-combo/01-pull-flow.svg" caption="拉取模型下，Prometheus 主动向被监控目标的 /metrics 端点发起抓取并把结果写入本地 TSDB，Grafana 只通过 PromQL 查询它；数据流方向与「应用向服务端上报」的推送模型正好相反。" >}}
+![拉取模型下，Prometheus 主动向被监控目标的 /metrics 端点发起抓取并把结果写入本地 TSDB，Grafana 只通过 PromQL 查询它；数据流方向与「应用向服务端上报」的推送模型正好相反。](/images/posts/cncf/062-prometheus-and-grafana-the-perfect-combo/01-pull-flow.svg)
 
 Prometheus 还有一个独立模块 [Alertmanager](https://github.com/prometheus/alertmanager)，用于自定义并在应用内触发告警。
 

@@ -24,7 +24,7 @@
 
 如果没有这个项目，.NET 开发者需要使用插桩库来自动生成遥测数据。例如，要为入站 ASP.NET Core 请求做插桩，你需要使用 ASP.NET Core 插桩库并用 OpenTelemetry SDK 初始化它。
 
-现在，开发者可以使用[自动插桩](/docs/specs/otel/glossary/#automatic-instrumentation)来初始化[信号](/docs/specs/otel/glossary/#signals)提供者，并为受支持的[已插桩库](/docs/specs/otel/glossary/#instrumented-library)生成遥测数据。这种方式有以下几个好处：
+现在，开发者可以使用[自动插桩](https://opentelemetry.io/docs/specs/otel/glossary/#automatic-instrumentation)来初始化[信号](https://opentelemetry.io/docs/specs/otel/glossary/#signals)提供者，并为受支持的[已插桩库](https://opentelemetry.io/docs/specs/otel/glossary/#instrumented-library)生成遥测数据。这种方式有以下几个好处：
 
 - 通过[字节码插桩](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/blob/v0.1.0-beta.1/docs/design.md#bytecode-instrumentations)为自动插桩提供了一条技术路径，相比仅依赖已发布的插桩库，可以支持更多的自动插桩场景
 - 无需安装和初始化插桩库

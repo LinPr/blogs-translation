@@ -28,7 +28,7 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范](/docs/specs/otel/)
+##### [规范](https://opentelemetry.io/docs/specs/otel/)
 
 最新更新（v1.25.0）主要对 Metrics 和 Logs 带来了若干改动。指标名最大长度从 63 个字符增加到 255 个字符。`MetricProducer` 规范已进入特性冻结并稳定化。新增了同步式 gauge 仪表并对指标点持久化做了澄清，并将 “advice” 一词替换为 “advisory parameters”。新增了一条规定：`SimpleFixedSizeExemplarReservoir` 的默认大小为 1。Logs 方面，GCP 数据模型已更新为使用 `TraceFlags` 而非 `gcp.trace_sampled`。此外，OpenTelemetry Protocol 中的一项修改修正并澄清了 OTLP exporter 规范中 “transient error” 的定义。
 
@@ -38,7 +38,7 @@
 
 完整详情请见 [v1.24.0 与 v1.25.0 之间的变更](https://github.com/open-telemetry/opentelemetry-specification/compare/v1.24.0...v1.25.0)。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 在 OpenTelemetry Collector（v0.86.0）的最新发布中，做了若干重要更新。logging exporter 已被弃用，并由新增的 debug exporter 取代。此外，linux/s390x 架构现已纳入交叉构建测试。
 
@@ -73,7 +73,7 @@ v0.85.0 中也有若干破坏性变更：
 - Target allocator 不再有默认内存和 CPU 限制，以匹配 collector 默认值。
 - 使用 Prometheus exporter 时会创建 ServiceMonitors。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [版本 1.30](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.30.1) 包含许多对 incubating API 和 SDK 的更新。在 API incubator 中新增了实验性同步 gauge。SDK Metric System 通过新增属性 advice API、`AttributesProcessor.toString`、属性过滤 helper 增强了功能，并把指标名最大长度从 63 增加到 255 字符。Prometheus exporter 对非 UCUM 单位及其在 TYPE 和 HELP 注释中的单位附加做了改动。
 
@@ -87,7 +87,7 @@ v0.85.0 中也有若干破坏性变更：
 
 新增了 hibernate reactive 的 Java agent 插桩。增强包括支持 AWS Secrets Manager JDBC URL、改进对语义约定变更的支持、将 `javaagent` 加入插桩 BOM 等。还修复了若干 bug，例如 OpenJ9 的 `getDefinedPackage` 查找问题、Lettuce 插桩中的 key 序列化问题、JMX 自动插桩在无触发时不工作的问题等。
 
-#### [Go](/docs/languages/go/)
+#### [Go](https://opentelemetry.io/docs/languages/go/)
 
 [版本 1.19.0](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.19.0) 是 Metrics 的首个稳定版本，标准项目稳定性保证现已适用于 `go.opentelemetry.io/otel/sdk/metric` 包。
 
@@ -104,13 +104,13 @@ v0.85.0 中也有若干破坏性变更：
 - Jaeger exporter 和示例已被移除，因为 Jaeger 现在原生支持 OTLP。
 - 不再保证 Go 1.20 之前版本的兼容性。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [版本 1.17.0](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.17.0) 修复了之前版本中一个意外的破坏性变更。
 
 实验包中有若干重要变更，包括弃用旧版配置 API。
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [版本 1.6.0](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.6.0) 包含对 metrics 的小幅更新。
 

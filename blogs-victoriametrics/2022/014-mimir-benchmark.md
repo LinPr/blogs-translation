@@ -70,7 +70,7 @@ scrapeConfigUpdateInterval: 10m
 
 我以前从未使用过 Cortex 或 Mimir，因此我从[这些文档](https://grafana.com/docs/mimir/latest/operators-guide/architecture/)以及[分布式安装](https://github.com/grafana/mimir/tree/main/operations/helm/charts/mimir-distributed)的 Helm chart 开始探索这个项目。它的架构如下图所示：
 
-[](/blog/mimir-benchmark/mimir_arch.webp)Mimir 分布式架构
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir_arch.webp)Mimir 分布式架构
 
 图中有 7 个不同的组件，让 Mimir 第一印象就是个复杂的系统。好在 helm chart 让事情简单了不少，并且给出了随负载而定的资源分配建议。[大负载的建议配置](https://github.com/grafana/mimir/blob/main/operations/helm/charts/mimir-distributed/large.yaml)要求约 140 个 CPU 与 800GB 内存来支撑 1000 万条 active series。对一次简单的基准测试来说，这个要求太高了，所以我从[小负载](https://github.com/grafana/mimir/blob/main/operations/helm/charts/mimir-distributed/small.yaml)的推荐配置开始——它面向 100 万条 active series，资源需求约为 30 个 CPU 与 200GB 内存。
 
@@ -127,7 +127,7 @@ mimir:
 
 VictoriaMetrics 的[集群架构](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/#architecture-overview)如下所示：
 
-[](/blog/mimir-benchmark/vmcluster_arch.webp)VictoriaMetrics 集群架构
+[](https://victoriametrics.com/blog/mimir-benchmark/vmcluster_arch.webp)VictoriaMetrics 集群架构
 
 VictoriaMetrics 有 3 种不同类型的组件，同样可以通过 [helm chart](https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-metrics-cluster) 部署。VictoriaMetrics 集群的组件与 Mimir 的组件不同，资源画像也不同。Mimir 的某些组件需要更多内存，而 VictoriaMetrics 的组件需要更多 CPU。因此在资源分配上，我会尽量不超出为 Mimir 分配的资源边界：
 
@@ -192,13 +192,13 @@ VictoriaMetrics 自带用于自我监控的 [Grafana 仪表盘](https://grafana.
 
 Mimir 与 VictoriaMetrics 都完全能够处理 `360k samples/s` 的摄入速率：
 
-[](/blog/mimir-benchmark/mimir-vm-ingestion-rate-active-series.webp)Mimir 与 VictoriaMetrics 的摄入速率和 active time series 数量
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir-vm-ingestion-rate-active-series.webp)Mimir 与 VictoriaMetrics 的摄入速率和 active time series 数量
 
 VictoriaMetrics 与 Mimir 之间的 active time series 数量略有不同，因为两者计算方式不同。由于存在非零 churn rate，Mimir 的 active time series 数量持续增长，并且每 2 小时在新 TSDB block 创建时重置回去。
 
 [Ingester](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/ingester/) 是 Mimir 中负责接收与处理写入的组件，它把接收到的数据存储在内存中。这种做法大幅降低了写放大，并减少了对磁盘的访问频率。但每 2 小时（可配置）ingester 需要把所有缓冲数据刷到磁盘、创建一个新的 TSDB block 并上传到对象存储。这个操作会影响磁盘使用指标：
 
-[](/blog/mimir-benchmark/mimir-vm-disk.webp)Mimir 与 VictoriaMetrics 的磁盘统计
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir-vm-disk.webp)Mimir 与 VictoriaMetrics 的磁盘统计
 
 Mimir 的磁盘 IO 在大部分时间里保持相当低，几乎只有 VictoriaMetrics 的 1/2，但每 2 小时 Mimir 开始创建 TSDB block 时会额外消耗磁盘资源。
 
@@ -215,19 +215,19 @@ gsutil du -sh gs://mimir-bench-tsdb/
 
 VictoriaMetrics 的 CPU 使用比 Mimir 低：
 
-[](/blog/mimir-benchmark/mimir-vm-cpu.webp)Mimir 与 VictoriaMetrics 的 CPU 使用
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir-vm-cpu.webp)Mimir 与 VictoriaMetrics 的 CPU 使用
 
 好奇的读者可以在[快照](https://snapshots.raintank.io/dashboard/snapshot/1lXGSoVm6xVDtKVZ8LFQvBCG1uDYKChJ?viewPanel=2)中看到每个 pod 的 CPU 使用详情。这些指标再次证明两个方案在架构与组件设计上差异很大。对 Mimir 来说，CPU 消耗大户是 [ingester](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/ingester/)——仅它们就平均消耗 13 个 CPU 核，峰值达 18 核，达到其 limit 的 80%。对 VictoriaMetrics 来说，大部分 CPU 由 [vmselect](https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/#architecture-overview) 消耗：平均 7 个 CPU，峰值达 12 个 CPU 核，达到其 limit 的 70%。在这次基准测试中，VictoriaMetrics 平均比 Mimir 少消耗 **1.7 倍 CPU**。
 
 内存使用在 Mimir 与 VictoriaMetrics 之间同样不同：
 
-[](/blog/mimir-benchmark/mimir-vm-memory.webp)Mimir 与 VictoriaMetrics 的内存使用
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir-vm-memory.webp)Mimir 与 VictoriaMetrics 的内存使用
 
 在这次基准测试中，VictoriaMetrics 使用的内存约为 Mimir 的 **1/5**。更详细的组件级对比见[快照](https://snapshots.raintank.io/dashboard/snapshot/1lXGSoVm6xVDtKVZ8LFQvBCG1uDYKChJ)。最有价值的结论是：Mimir 的 ingester 运行得非常接近 limit，利用率达 80-90%。这意味着负载再增长就可能触发 OOM。
 
 读查询延迟数据如下：
 
-[](/blog/mimir-benchmark/mimir-vm-latency.webp)Mimir 与 VictoriaMetrics 的读查询延迟
+[](https://victoriametrics.com/blog/mimir-benchmark/mimir-vm-latency.webp)Mimir 与 VictoriaMetrics 的读查询延迟
 
 如前所述，读负载只包含 [instant query](https://docs.victoriametrics.com/victoriametrics/keyconcepts/#instant-query)，由外部 ruler 执行针对 node_exporter 指标的[告警规则](https://github.com/VictoriaMetrics/prometheus-benchmark/blob/main/chart/files/alerts.yaml)产生。规则列表既包含轻量查询，也包含要扫描数小时数据的重查询。这会影响延迟，使两个方案的第 50 百分位落在 100 到 500ms 之间。但第 99 百分位对 Mimir 最高达到 **47 秒**，对 VictoriaMetrics 最高达到 **20 秒**。
 
@@ -331,25 +331,25 @@ writeReplicas: 4
 
 基准测试结果记录在上一轮所用仪表盘的[快照](https://snapshots.raintank.io/dashboard/snapshot/hoDTqThPYDoLQ6YfHeGsRVtTB80pMLG5)中：
 
-[](/blog/mimir-benchmark/vm-ingestion-rate-active-series.webp)VictoriaMetrics 的摄入速率与 active time series
+[](https://victoriametrics.com/blog/mimir-benchmark/vm-ingestion-rate-active-series.webp)VictoriaMetrics 的摄入速率与 active time series
 
 *我还抓取了 [VictoriaMetrics 集群仪表盘](https://snapshots.raintank.io/dashboard/snapshot/J61xIFLm5oV2Q5MDaQ2kADq3JeG18RUQ)的快照，包含各组件更详细的指标。*
 
 VictoriaMetrics 在基准测试期间保持稳定，成功接收约 180 万 samples/s、2900 万条 active time series（计入副本则是 5800 万）。与上一轮测试相比，CPU 利用率显著上升：
 
-[](/blog/mimir-benchmark/vm-cpu.webp)VictoriaMetrics 的 CPU 使用
+[](https://victoriametrics.com/blog/mimir-benchmark/vm-cpu.webp)VictoriaMetrics 的 CPU 使用
 
 平均使用量现在达到可用 32 核中的约 26 核。如果查看[每个 pod 的 CPU 利用率](https://snapshots.raintank.io/dashboard/snapshot/hoDTqThPYDoLQ6YfHeGsRVtTB80pMLG5?orgId=2&viewPanel=38)，会看到 vmstorage 平均运行在 80%、峰值高达 99%。这意味着进一步扩展需要给 vmstorage 节点更多 CPU。
 
 相反，VictoriaMetrics 只用了允许内存的 1/4：
 
-[](/blog/mimir-benchmark/vm-memory.webp)VictoriaMetrics 的内存使用
+[](https://victoriametrics.com/blog/mimir-benchmark/vm-memory.webp)VictoriaMetrics 的内存使用
 
 存储节点上的内存平均利用率约为 30%。这意味着在摄入速率不变的情况下，active time series 数量还能翻倍。
 
 随着负载增加，查询延迟显著恶化：
 
-[](/blog/mimir-benchmark/vm-latency.webp)VictoriaMetrics 的读查询延迟
+[](https://victoriametrics.com/blog/mimir-benchmark/vm-latency.webp)VictoriaMetrics 的读查询延迟
 
 仔细排查后发现是 vmselect 之间负载均衡不佳。VictoriaMetrics 集群的 helm chart 使用标准 Kubernetes service 做负载均衡，这没提供多少灵活性。基于这次基准测试的结果，我们计划通过 nginx [采用更好的均衡策略](https://github.com/VictoriaMetrics/helm-charts/issues/376)，做法与 Mimir 的 helm chart 类似。
 

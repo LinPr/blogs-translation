@@ -66,7 +66,7 @@ Adaptive Traces 把尾部采样作为一项完全托管的能力引入 Grafana C
 
 ### 推荐策略与自定义策略
 
-上手尾部采样可能令人望而生畏，为此 Adaptive Traces [推荐三条基础策略](/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/manage-recommendations/?pg=blog&plcmt=body-txt)，构成一个面面俱到的采样配置，在削减量的同时保留慢 trace 与错误 trace。你也可以[定义灵活、可自定义的采样策略](/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/create-policies/?pg=blog&plcmt=body-txt)，只捕获你需要的 tracing 数据。例如，你可以配置规则摄入某个服务所有带错误状态的 trace，或捕获另一个服务随机的 5% trace。
+上手尾部采样可能令人望而生畏，为此 Adaptive Traces [推荐三条基础策略](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/manage-recommendations/?pg=blog&plcmt=body-txt)，构成一个面面俱到的采样配置，在削减量的同时保留慢 trace 与错误 trace。你也可以[定义灵活、可自定义的采样策略](https://grafana.com/docs/grafana-cloud/adaptive-telemetry/adaptive-traces/create-policies/?pg=blog&plcmt=body-txt)，只捕获你需要的 tracing 数据。例如，你可以配置规则摄入某个服务所有带错误状态的 trace，或捕获另一个服务随机的 5% trace。
 
 > 💡 **译注**：Adaptive Traces 的顺序是"先算 metrics、后丢弃 trace"。这一点很关键：如果先采样再聚合，比如某个错误率指标基于 1% 的样本计算，一旦该样本恰好偏向（窗口小、错误少），比率就会严重失真。Grafana Cloud 的做法是在 ingestion 阶段用全量 span 计算 span metrics / service graph，再按尾部策略决定哪些 trace 落盘保留。
 

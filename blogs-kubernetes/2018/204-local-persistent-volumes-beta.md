@@ -21,7 +21,7 @@
 
 ---
 
-[Local Persistent Volumes](/docs/concepts/storage/volumes/#local) 是 Kubernetes 1.10 中的 beta 特性，它让你可以在 StatefulSet 中利用本地磁盘。你可以把直接挂载的本地磁盘声明为 PersistentVolume，并用与以往完全相同的 PersistentVolumeClaim 对象在 StatefulSet 中使用它们——而在此之前，这类 PVC 只支持远程卷类型。
+[Local Persistent Volumes](https://kubernetes.io/docs/concepts/storage/volumes/#local) 是 Kubernetes 1.10 中的 beta 特性，它让你可以在 StatefulSet 中利用本地磁盘。你可以把直接挂载的本地磁盘声明为 PersistentVolume，并用与以往完全相同的 PersistentVolumeClaim 对象在 StatefulSet 中使用它们——而在此之前，这类 PVC 只支持远程卷类型。
 
 持久化存储对于运行有状态应用至关重要，Kubernetes 已经通过 StatefulSet、PersistentVolumeClaim 和 PersistentVolume 支持这类工作负载。这些原语很好地支持了远程卷类型——这类卷可以从集群中任意节点访问——却不支持本地卷，因为本地卷只能从特定节点访问。随着在 Kubernetes 中运行更多工作负载的需求增长，在可复制的有状态工作负载中使用本地高速 SSD 的需求也在增长。
 
@@ -61,8 +61,7 @@ volumeBindingMode: WaitForFirstConsumer
 
 下图示意这条延迟绑定的链路：
 
-{{< figure src="/images/posts/kubernetes/204-local-persistent-volumes-beta/01-binding-flow.svg"
-    caption="WaitForFirstConsumer 把 PV 绑定推迟到 Pod 调度阶段：调度器先按 nodeAffinity 等方法选定节点，再在同节点上完成绑定与挂载。" >}}
+![WaitForFirstConsumer 把 PV 绑定推迟到 Pod 调度阶段：调度器先按 nodeAffinity 等方法选定节点，再在同节点上完成绑定与挂载。](/images/posts/kubernetes/204-local-persistent-volumes-beta/01-binding-flow.svg)
 
 > 💡 **译注**：为什么非要等到调度之后再绑定？因为本地 PV 的可用性取决于「哪台机器」，而这恰恰是调度器才掌握的信息。如果在 PVC 创建时就按容量随手绑一个 PV，很可能绑到 A 节点的盘上，而 Pod 因为资源或亲和性最终被调度到 B 节点——要么调度失败，要么被迫把 Pod 拉回 A 节点、牺牲其他约束。把绑定时机往后挪，就让「选盘」和「选节点」变成同一个决策；这也正是 `volumeBindingMode` 这个字段被放在 StorageClass 上、而不是写死在 PV 里的原因——绑定策略属于存储类别的属性。
 
@@ -116,8 +115,7 @@ spec:
 
 下图示意这个发现循环：
 
-{{< figure src="/images/posts/kubernetes/204-local-persistent-volumes-beta/02-discovery-loop.svg"
-    caption="local volume manager 的发现循环：监视 discovery 目录生成 PV，PVC 删除后清空卷并删掉 PV，下一轮发现又把它注册成可复用的新 PV。" >}}
+![local volume manager 的发现循环：监视 discovery 目录生成 PV，PVC 删除后清空卷并删掉 PV，下一轮发现又把它注册成可复用的新 PV。](/images/posts/kubernetes/204-local-persistent-volumes-beta/02-discovery-loop.svg)
 
 ## 在 Pod 中使用本地卷
 
@@ -156,7 +154,7 @@ kind: StatefulSet
 
 ## 文档
 
-Kubernetes 网站提供了[本地持久卷](/docs/concepts/storage/volumes/#local)的完整文档。
+Kubernetes 网站提供了[本地持久卷](https://kubernetes.io/docs/concepts/storage/volumes/#local)的完整文档。
 
 ## 未来的增强
 
@@ -167,11 +165,11 @@ Kubernetes 网站提供了[本地持久卷](/docs/concepts/storage/volumes/#loca
 
 ## 互补特性
 
-[Pod 优先级与抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/)是另一个与本地持久卷互补的 Kubernetes 特性。当你的应用使用本地存储时，它必须被调度到本地卷所在的那个特定节点上。你可以给本地存储工作负载较高的优先级，这样如果该节点没有空间运行你的工作负载，Kubernetes 可以抢占低优先级的工作负载来腾出位置。
+[Pod 优先级与抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)是另一个与本地持久卷互补的 Kubernetes 特性。当你的应用使用本地存储时，它必须被调度到本地卷所在的那个特定节点上。你可以给本地存储工作负载较高的优先级，这样如果该节点没有空间运行你的工作负载，Kubernetes 可以抢占低优先级的工作负载来腾出位置。
 
-对于那些必须维持法定人数（quorum）的工作负载，[Pod 中断预算](/docs/concepts/workloads/pods/disruptions/)也非常重要。为工作负载设置中断预算，可以确保它不会因为资源自愿性中断事件（例如升级期间的节点 drain）而掉到 quorum 以下。
+对于那些必须维持法定人数（quorum）的工作负载，[Pod 中断预算](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)也非常重要。为工作负载设置中断预算，可以确保它不会因为资源自愿性中断事件（例如升级期间的节点 drain）而掉到 quorum 以下。
 
-[Pod 亲和性与反亲和性](/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity-beta-feature)确保你的工作负载要么放在一起、要么分散到不同故障域。如果你在单个节点上有多个可用的本地持久卷，那么最好指定一个 Pod 反亲和性策略，把工作负载分散到多个节点上。注意，如果你想让多个 Pod 共享同一个本地持久卷，则不需要指定 Pod 亲和性策略。调度器理解本地持久卷的位置约束，会把你的 Pod 调度到正确的节点上。
+[Pod 亲和性与反亲和性](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity-beta-feature)确保你的工作负载要么放在一起、要么分散到不同故障域。如果你在单个节点上有多个可用的本地持久卷，那么最好指定一个 Pod 反亲和性策略，把工作负载分散到多个节点上。注意，如果你想让多个 Pod 共享同一个本地持久卷，则不需要指定 Pod 亲和性策略。调度器理解本地持久卷的位置约束，会把你的 Pod 调度到正确的节点上。
 
 ## 参与进来
 

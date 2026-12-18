@@ -22,7 +22,7 @@ Ingress 是 Kubernetes 少见的「一个资源养出一个生态」的案例，
 
 ---
 
-Ingress 资源是 Kubernetes 众多成功故事之一。它催生了一个[多样化的 Ingress controller 生态](/docs/concepts/services-networking/ingress-controllers/)，这些 controller 以标准化且一致的方式运行在数十万个集群中。这种标准化帮助用户接纳了 Kubernetes。然而，在 Ingress 诞生五年之后，已经出现了碎片化的迹象：形态各异却又[惊人地相似的 CRD](https://dave.cheney.net/paste/ingress-is-dead-long-live-ingressroute.pdf)，以及[被过度堆叠的注解](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/)。让 Ingress 无处不在的那种可移植性，同时也限制了它的未来。
+Ingress 资源是 Kubernetes 众多成功故事之一。它催生了一个[多样化的 Ingress controller 生态](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/)，这些 controller 以标准化且一致的方式运行在数十万个集群中。这种标准化帮助用户接纳了 Kubernetes。然而，在 Ingress 诞生五年之后，已经出现了碎片化的迹象：形态各异却又[惊人地相似的 CRD](https://dave.cheney.net/paste/ingress-is-dead-long-live-ingressroute.pdf)，以及[被过度堆叠的注解](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/)。让 Ingress 无处不在的那种可移植性，同时也限制了它的未来。
 
 2019 年 KubeCon San Diego 上，一群热情的贡献者聚在一起讨论 [Ingress 的演进方向](https://static.sched.com/hosted_files/kccncna19/a5/Kubecon%20San%20Diego%202019%20-%20Evolving%20the%20Kubernetes%20Ingress%20APIs%20to%20GA%20and%20Beyond%20%5BPUBLIC%5D.pdf)。讨论溢出到了街对面酒店的大堂，而它结出的果实后来被称为 [Gateway API](https://gateway-api.sigs.k8s.io)。这场讨论建立在几个关键假设之上：
 
@@ -41,8 +41,7 @@ Ingress 资源是 Kubernetes 众多成功故事之一。它催生了一个[多�
 
 下图是这三层职责的分工：集群管理员掌握信任边界，业务团队只在自己的命名空间里写路由。
 
-{{< figure src="/images/posts/kubernetes/379-evolving-kubernetes-networking-with-the-gateway-api/01-role-layers.svg"
-    caption="GatewayClass 定义「用谁来干」，Gateway 定义「在哪里、用什么证书监听」，Route 定义「流量怎么分」；前三者由平台团队持有，Route 属于业务团队。" >}}
+![GatewayClass 定义「用谁来干」，Gateway 定义「在哪里、用什么证书监听」，Route 定义「流量怎么分」；前三者由平台团队持有，Route 属于业务团队。](/images/posts/kubernetes/379-evolving-kubernetes-networking-with-the-gateway-api/01-role-layers.svg)
 
 ### Gateway API 长什么样？
 
@@ -191,8 +190,7 @@ metadata:
 
 下图对比了 Ingress 与 Gateway API 在表达能力上的差异：
 
-{{< figure src="/images/posts/kubernetes/379-evolving-kubernetes-networking-with-the-gateway-api/02-ingress-vs-gateway.svg"
-    caption="Ingress 把所有能力压进注解，可移植性靠「大家都实现同一批注解」的默契；Gateway API 把能力提升为一等字段，并给出一致性级别来约束实现方。" >}}
+![Ingress 把所有能力压进注解，可移植性靠「大家都实现同一批注解」的默契；Gateway API 把能力提升为一等字段，并给出一致性级别来约束实现方。](/images/posts/kubernetes/379-evolving-kubernetes-networking-with-the-gateway-api/02-ingress-vs-gateway.svg)
 
 ### 角色导向设计
 

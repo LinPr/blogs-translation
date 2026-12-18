@@ -45,10 +45,9 @@ flaky 测试成了我们必须解决的问题，因为它们不只在 pull reque
 
 通过检查 [DRONE_BUILD_STATUS](https://docs.drone.io/pipeline/environment/reference/drone-build-status/)、[DRONE_STAGE_STATUS](https://docs.drone.io/pipeline/environment/reference/drone-stage-status/)、[DRONE_STEP_NAME](https://docs.drone.io/pipeline/environment/reference/drone-step-name/) 这类环境变量，我们能拿到关于构建状态的非常有价值的信息。这些环境变量需要被导出并存储起来，这样我们才能查询它们，并为 CI 构建创建有意义的 dashboard 和告警。
 
-我们把 Drone server 配置成向一个服务发送 webhook，由该服务监听这些 webhook。listener 从 webhook 拿到信息后，用一个我们自研的 Prometheus exporter 把指标导出，并存进 [Grafana Mimir](/oss/mimir/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text)。
+我们把 Drone server 配置成向一个服务发送 webhook，由该服务监听这些 webhook。listener 从 webhook 拿到信息后，用一个我们自研的 Prometheus exporter 把指标导出，并存进 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text)。
 
-{{< figure src="/images/posts/grafana/1116-how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/01-ci-observability.svg"
-    caption="CI 可观测性链路：Drone server 把构建事件 webhook 给 listener，listener 一条路导出 Prometheus 指标到 Mimir，另一条路把日志落到 GCS 供 Loki 查询，两路最终都在 Grafana 里汇合到 dashboard 与告警。" >}}
+![CI 可观测性链路：Drone server 把构建事件 webhook 给 listener，listener 一条路导出 Prometheus 指标到 Mimir，另一条路把日志落到 GCS 供 Loki 查询，两路最终都在 Grafana 里汇合到 dashboard 与告警。](/images/posts/grafana/1116-how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/01-ci-observability.svg)
 
 ## 用 PromQL 查询 Prometheus
 
@@ -74,18 +73,17 @@ sum(increase(drone_webhook_stage_count{stage_status=~"failure|success", repo="gr
 
 解释一下：与构建数指标类似，这里我们用成功的 stage 数除以 stage 总数。一次构建可能包含多个 stage，其中既有成功的也有失败的。
 
-{{< figure src="/images/posts/grafana/1116-how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/02-hierarchy.svg"
-    caption="Drone 的三层结构：一个 build 包含若干 stage，一个 stage 包含若干 step，每个 step 跑在自己的 Docker 容器里；两个计数指标分别落在 build 与 stage 这两层。" >}}
+![Drone 的三层结构：一个 build 包含若干 stage，一个 stage 包含若干 step，每个 step 跑在自己的 Docker 容器里；两个计数指标分别落在 build 与 stage 这两层。](/images/posts/grafana/1116-how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci/02-hierarchy.svg)
 
 这样，我们就能看清不同类型 stage / 流水线的成功率，并据此采取行动。
 
 ## 用 Grafana Loki 查询 Drone 日志
 
-除了用 Prometheus 和 PromQL 导出有价值的指标，我们也用 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 和 [LogQL](/docs/loki/latest/logql/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text)。与 Prometheus 类似，只是我们不再寻找指标，而是在 Drone CI 产生的日志里检索。我们把每个具体构建的 Drone 日志全部存进 Google Cloud Storage（GCS）桶，之后再查询。
+除了用 Prometheus 和 PromQL 导出有价值的指标，我们也用 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 和 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text)。与 Prometheus 类似，只是我们不再寻找指标，而是在 Drone CI 产生的日志里检索。我们把每个具体构建的 Drone 日志全部存进 Google Cloud Storage（GCS）桶，之后再查询。
 
 由于每个 Drone CI step 都跑在 Docker 容器里，有些字段可以很容易地查询出来并给出关于构建的信息，它们可以在 [GitHub](https://github.com/drone-runners/drone-runner-docker/blob/master/engine/compiler/compiler.go) 上找到。
 
-此外，Loki 还能检测出可用于查询的字段（参见我们 Grafana 文档里的 [detected fields](/docs/grafana/latest/explore/logs-integration/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text#labels-and-detected-fields)）。
+此外，Loki 还能检测出可用于查询的字段（参见我们 Grafana 文档里的 [detected fields](https://grafana.com/docs/grafana/latest/explore/logs-integration/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text#labels-and-detected-fields)）。
 
 用这条查询可以做出一个面板，展示每个 stage 的构建耗时，这样我们就能看清每个 stage 要跑多久。这给了我们优化时间、把速度提上去的空间。同时，如果发现异常，我们就能知道是合并了某个 PR 之后引入的代码让 stage 变慢了。
 
@@ -101,7 +99,7 @@ avg by(pipeline) (avg_over_time({app="drone-webhook-listener"} | json | msg="Pip
 
 我们观察到，有几个测试时而通过、时而失败——也就是 flaky。我们通过创建 issue 把所有不同的测试失败分派给不同的团队，请他们修复或移除这些 flaky 测试。在他们处理完所有 issue 之后，我们对同样的 commit 加上 flaky 测试的修复再跑一遍构建，以此确认 CI 里的其他部分没有被改动，且在不必要的情况下真实代码也没有被修改。
 
-这样反复做了几轮之后，构建成功率上升了，我们把它视为一个令人满意的比率。在提升成功率之后，我们用 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text) 设置了告警：当比率低于我们可接受的构建成功率阈值时通知我们。当 flaky 测试再次出现时，构建成功率极可能又开始下降。一旦低于阈值，我们就会收到告警，然后创建 issue 并分派给合适的团队去修复。
+这样反复做了几轮之后，构建成功率上升了，我们把它视为一个令人满意的比率。在提升成功率之后，我们用 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=how-we-reduced-flaky-tests-using-grafana-prometheus-grafana-loki-and-drone-ci&plcmt=in-text) 设置了告警：当比率低于我们可接受的构建成功率阈值时通知我们。当 flaky 测试再次出现时，构建成功率极可能又开始下降。一旦低于阈值，我们就会收到告警，然后创建 issue 并分派给合适的团队去修复。
 
 ### 再也没有 flaky 测试了！
 
@@ -109,7 +107,7 @@ avg by(pipeline) (avg_over_time({app="drone-webhook-listener"} | json | msg="Pip
 
 能够使用 Grafana 及其相关数据源、以及 Drone CI 这样强大的工具，让我们对自己的构建和流程同时拥有高层与底层的视野。把所用 CI 工具的能力发挥到极致，让我们得以百分之百地掌控整个流程，并立即采取行动——这些行动也会牵涉其他团队和部门。这样，我们就能确保流水线始终健康、Grafana 被正确地构建与打包，并把最高质量的产品发布出去！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

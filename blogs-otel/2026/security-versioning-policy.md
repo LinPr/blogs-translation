@@ -23,7 +23,7 @@ OpenTelemetry 更新了其[客户端版本策略（client versioning policy）](
 
 ## 为什么稳定性需要为安全修复留一条通道
 
-我们的工程价值观写着[「我们重视稳定性」](/community/mission/#we-value-stability)。这个承诺很重要：应用和库依赖 OpenTelemetry，升级可观测性工具的过程应当是**可预期**的。
+我们的工程价值观写着[「我们重视稳定性」](https://opentelemetry.io/community/mission/#we-value-stability)。这个承诺很重要：应用和库依赖 OpenTelemetry，升级可观测性工具的过程应当是**可预期**的。
 
 但不变的行为也可能变成安全负担。例如，接收无上限的遥测数据，可能让攻击者把应用输入转化为过量的内存占用。而一个「拒绝以前可接受输入」的防护措施，即便每个应用都还能编译通过，也已经改变了行为。
 

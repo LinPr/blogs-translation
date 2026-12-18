@@ -50,8 +50,7 @@ Konveyor 的后续版本将不止于呈现信息，而会覆盖现代化旅程�
 
 下图是这四点串起来的关系：
 
-{{< figure src="/images/posts/cncf/407-modernize-legacy-applications-to-kubernetes-at-scale/01-unified-experience.svg"
-    caption="Konveyor 的 Unified Experience：先在整个应用组合上呈现事实，据此决策与规划，最后由 Migrator 执行重构；v0.1 主要落在前两段，执行阶段的自动化是后续版本的方向。" >}}
+![Konveyor 的 Unified Experience：先在整个应用组合上呈现事实，据此决策与规划，最后由 Migrator 执行重构；v0.1 主要落在前两段，执行阶段的自动化是后续版本的方向。](/images/posts/cncf/407-modernize-legacy-applications-to-kubernetes-at-scale/01-unified-experience.svg)
 
 关于统一体验的更多信息，可以在上游仓库中找到：
 

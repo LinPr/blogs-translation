@@ -28,7 +28,7 @@
 
 **当前所在地/时区：** 加拿大温哥华，太平洋时区。就我所知，我仍然是公司里唯一在西海岸的人！
 
-**你在 Grafana Labs 做什么？** 我做 [Cortex](https://github.com/cortexproject/cortex) 和 [Prometheus](https://prometheus.io/)。在加入 Grafana 之前，我已经用业余时间给 [Prometheus](/oss/prometheus/?pg=meet-the-grafana-labs-team-callum-styan&plcmt=in-text) 贡献了大约一年。如果你用过 [Prometheus remote write](/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/?pg=meet-the-grafana-labs-team-callum-styan&plcmt=in-text)，那是我重写的，让它能用上 Write Ahead Log（WAL）。
+**你在 Grafana Labs 做什么？** 我做 [Cortex](https://github.com/cortexproject/cortex) 和 [Prometheus](https://prometheus.io/)。在加入 Grafana 之前，我已经用业余时间给 [Prometheus](https://grafana.com/oss/prometheus/?pg=meet-the-grafana-labs-team-callum-styan&plcmt=in-text) 贡献了大约一年。如果你用过 [Prometheus remote write](https://grafana.com/blog/2019/03/25/whats-new-in-prometheus-2.8-wal-based-remote-write/?pg=meet-the-grafana-labs-team-callum-styan&plcmt=in-text)，那是我重写的，让它能用上 Write Ahead Log（WAL）。
 
 **你参与哪些开源项目？** 我主要在做上游 Prometheus，但最近大部分时间花在给 Cortex 增加「接收来自 HA Prometheus 实例的样本」这个支持上。
 

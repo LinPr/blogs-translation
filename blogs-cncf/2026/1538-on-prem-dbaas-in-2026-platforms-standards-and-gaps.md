@@ -36,8 +36,7 @@
 
 如果今天一个开发团队需要数据库，流程通常落在两种模式之一。
 
-{{< figure src="/images/posts/cncf/1538-on-prem-dbaas-in-2026-platforms-standards-and-gaps/01-two-paths.svg"
-    caption="两条路径的取舍是结构性的：自管 operator 换回云中立，代价是运维责任；平台集中供给换回开发者体验，代价是云依赖与数据主权风险。" >}}
+![两条路径的取舍是结构性的：自管 operator 换回云中立，代价是运维责任；平台集中供给换回开发者体验，代价是云依赖与数据主权风险。](/images/posts/cncf/1538-on-prem-dbaas-in-2026-platforms-standards-and-gaps/01-two-paths.svg)
 
 第一种模式把运维所有权直接交给团队。开发团队在自己的 Kubernetes 环境里部署并管理数据库 operator。对 PostgreSQL 来说，这可能是基于 Patroni 的方案，或其他 Kubernetes 原生的 operator。MariaDB、键值存储以及许多其他数据库技术也都有类似模式。
 
@@ -154,8 +153,7 @@ kind: BackupSchedule
 
 同一个 PostgresService，平台团队可以决定用哪种后端满足它——消费者对此毫无感知：
 
-{{< figure src="/images/posts/cncf/1538-on-prem-dbaas-in-2026-platforms-standards-and-gaps/02-klutch-fanout.svg"
-    caption="Klutch 的解耦点：本地集群里只有 CRD，中央控制面按策略选择用开源 operator、自建管线、商业平台还是云托管服务来兑现；换后端时本地清单不需要改。" >}}
+![Klutch 的解耦点：本地集群里只有 CRD，中央控制面按策略选择用开源 operator、自建管线、商业平台还是云托管服务来兑现；换后端时本地清单不需要改。](/images/posts/cncf/1538-on-prem-dbaas-in-2026-platforms-standards-and-gaps/02-klutch-fanout.svg)
 
 注意箭头上写的是「复制」而不是「调用」：本地集群与中央控制面之间同步的是对象本身，而不是转发一次远端 HTTP 请求。这正是它与 OSBAPI 那套「开发者调用 broker 接口、broker 在远端开资源」最直观的区别——对象进了 API server，就自动具备 GitOps 同步、RBAC 管控和 `kubectl get` 可观测这三件事。
 

@@ -31,7 +31,7 @@
 
 Grafana 4.6.2 已可用，包含若干 bug 修复：
 
-- **Prometheus**：修复 Grafana 中新增的 [Prometheus](/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。细节见 issue #9777。
+- **Prometheus**：修复 Grafana 中新增的 [Prometheus](https://grafana.com/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。细节见 issue #9777。
 - **Color picker**：用文本框输入或粘贴颜色字符串之后出现的 bug（#9769）。
 - **Cloudwatch**：改用 golang 1.9.2 构建（#9667，感谢 @mtanda）。
 - **Heatmap**：修复「time series buckets」模式的 tooltip（#9332）。
@@ -43,11 +43,11 @@ Grafana 4.6.2 已可用，包含若干 bug 修复：
 
 ## 来自博客圈
 
-[**Grafana Labs 加入 CNCF**](/about/press/cncf-announcement?utm_source=blog&utm_campaign=timeshift_25&pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text)：Grafana Labs 正式加入 Cloud Native Computing Foundation（CNCF）。我们期待与 CNCF 社区一起推动 metrics 的民主化，帮助统一那些传统上彼此割裂的信息。
+[**Grafana Labs 加入 CNCF**](https://grafana.com/about/press/cncf-announcement?utm_source=blog&utm_campaign=timeshift_25&pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text)：Grafana Labs 正式加入 Cloud Native Computing Foundation（CNCF）。我们期待与 CNCF 社区一起推动 metrics 的民主化，帮助统一那些传统上彼此割裂的信息。
 
 [**自动化 Web 性能回归告警**](https://calendar.perfplanet.com/2017/automating-web-performance-regression-alerts/)：Peter 和他的团队需要一种更快、更省事的方式，来发现 Wikimedia Foundation 的 Web 性能回归。Grafana 4 的告警功能正好是他们要的。这篇文章讲了他们为 RUM 和 synthetic 测试搭告警的全过程，也分享了 dashboard 上最终配好的那些告警。
 
-[**如何在 Ubuntu 17.10 上安装 Grafana**](http://www.techsupportpk.com/2017/12/how-to-install-grafana-on-ubuntu-1710.html)：从标题就能猜到，这篇文章带你在这版最新的 Ubuntu（或更早版本）上安装并配置 Grafana。它还讲了如何用 [Grafana CLI](/docs/administration/cli/?pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text#grafana-cli?utm_source=blog&utm_campaign=timeshift_25) 工具安装插件。
+[**如何在 Ubuntu 17.10 上安装 Grafana**](http://www.techsupportpk.com/2017/12/how-to-install-grafana-on-ubuntu-1710.html)：从标题就能猜到，这篇文章带你在这版最新的 Ubuntu（或更早版本）上安装并配置 Grafana。它还讲了如何用 [Grafana CLI](https://grafana.com/docs/administration/cli/?pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text#grafana-cli?utm_source=blog&utm_campaign=timeshift_25) 工具安装插件。
 
 [**Prometheus：带上 Alertmanager、cAdvisor 和 Grafana 启动服务端**](https://rtfm.co.ua/prometheus-zapusk-servera-s-alertmanager-cadvisor-i-grafana/)：一份详细的分步教程，教你怎么用 cAdvisor、Prometheus 和 Grafana 从零开始监控 Docker。
 
@@ -121,7 +121,7 @@ Grafana 4.6.2 已可用，包含若干 bug 修复：
 
 很难相信这已经是 timeShift 的第 25 期了！写这些周报我很开心，但也想听听你的看法。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_25&pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text)发帖。发现了我没收进来的文章？发给我。帮我们把 timeShift 做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_25&pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_25&pg=timeshiftgrafanabuzz-1w-issue-25&plcmt=in-text)。
 
 ---
 

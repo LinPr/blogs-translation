@@ -22,35 +22,35 @@
 
 在分布式追踪这个领域里找准方向并不容易，而要让一套追踪方案里的各个部件协同工作，也颇为棘手。
 
-但追踪带来的收益是无可否认的。为你的应用/服务加上[分布式追踪](/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)，可以带来：
+但追踪带来的收益是无可否认的。为你的应用/服务加上[分布式追踪](https://grafana.com/blog/2021/01/25/a-beginners-guide-to-distributed-tracing-and-how-it-can-increase-an-applications-performance/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)，可以带来：
 
 - 看清请求如何在系统中流转
 - 轻松查看各个服务调用（内部/外部）的延迟
 - 出问题时，工具箱里多一件武器
 
-作为一名 DevOps 工程师，我在 Proactima AS 的多个项目里用过 [Cortex](/oss/cortex/?pg=blog&plcmt=in-text)、[Grafana](/oss/?pg=blog&plcmt=in-text) 和 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text)。这家公司的客户组合相当多元，横跨交通运输、能源、石油天然气、金融、医疗与公共部门。无论哪个行业、项目规模多大，我对现有技术栈的功能、性能和配置选项一直很满意。所以当我们决定把追踪加进来时，自然的选择就是 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text)——到目前为止，它给到了我想要的一切，甚至更多。
+作为一名 DevOps 工程师，我在 Proactima AS 的多个项目里用过 [Cortex](https://grafana.com/oss/cortex/?pg=blog&plcmt=in-text)、[Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 和 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)。这家公司的客户组合相当多元，横跨交通运输、能源、石油天然气、金融、医疗与公共部门。无论哪个行业、项目规模多大，我对现有技术栈的功能、性能和配置选项一直很满意。所以当我们决定把追踪加进来时，自然的选择就是 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)——到目前为止，它给到了我想要的一切，甚至更多。
 
-Tempo 提供了一个 trace-neutral 的后端，可以存储并查询所有常见的 trace 格式。Tempo 后端的这种灵活性，也让这个开源方案很容易嵌入几乎任何环境。你可以按需[以任意规模](/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)部署 Tempo，而且独立的写入路径与读取路径可以按负载各自扩缩。
+Tempo 提供了一个 trace-neutral 的后端，可以存储并查询所有常见的 trace 格式。Tempo 后端的这种灵活性，也让这个开源方案很容易嵌入几乎任何环境。你可以按需[以任意规模](https://grafana.com/blog/2020/10/27/announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)部署 Tempo，而且独立的写入路径与读取路径可以按负载各自扩缩。
 
 > 💡 **译注**：trace-neutral 指的是 Tempo 不强制统一的 trace 数据模型或 SDK，而是按 Jaeger、Zipkin、OpenCensus、OTLP 等多种格式原样接收、直接落对象存储，查询时才按 traceID 拉取并解析。这样做的好处是接入成本低、写入路径极简（只需 block 生成与压缩），代价是查询侧不能做复杂的服务端聚合——这也是 Tempo 后来引入 TraceQL 的动因。
 
-本文会带你把所有必要的部件连起来，最终得到一个能从 [Grafana](/oss/?pg=blog&plcmt=in-text) 实例采集 trace 的系统。这个 Grafana 实例位于 [NGINX Ingress Controller](https://kubernetes.github.io/ingress-nginx/) 之后，并运行在 [Linkerd](https://linkerd.io/) service mesh 中。
+本文会带你把所有必要的部件连起来，最终得到一个能从 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 实例采集 trace 的系统。这个 Grafana 实例位于 [NGINX Ingress Controller](https://kubernetes.github.io/ingress-nginx/) 之后，并运行在 [Linkerd](https://linkerd.io/) service mesh 中。
 
 ## 概览
 
 本文关注的这套技术栈如下：
 
-- Grafana Tempo（[v1.2](/blog/2021/11/10/grafana-tempo-1.2-released-new-features-make-monitoring-traces-2x-more-efficient/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)）
+- Grafana Tempo（[v1.2](https://grafana.com/blog/2021/11/10/grafana-tempo-1.2-released-new-features-make-monitoring-traces-2x-more-efficient/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)）
 - Linkerd（stable-2.11.1）
 - NGINX Ingress Controller（v1.0.4）
-- Grafana（[v8.2.4](/grafana/download/8.2.4/?pg=blog&plcmt=in-text)）
-- Grafana Loki（[v2.4](/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)）—— 可选
+- Grafana（[v8.2.4](https://grafana.com/grafana/download/8.2.4/?pg=blog&plcmt=in-text)）
+- Grafana Loki（[v2.4](https://grafana.com/blog/2021/11/10/loki-2.4-is-easier-to-run-with-a-new-simplified-deployment-model/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)）—— 可选
 
 安装各个组件的过程我不再赘述，这里只给出让它们协同工作所需的特定配置。
 
 下图是请求路径与 span 上报方式的高层概览：
 
-{{< figure src="/images/posts/grafana/833-configuring-grafana-tempo-and-linkerd-for-distributed-tracing/01-request-path.svg" caption="请求路径：外部请求经 NGINX Ingress 进入、穿过 Linkerd Proxy 抵达 Grafana，这条链路上的每个环节都是 span 的生成点（它们各自如何把 span 送出见下图）。" >}}
+![请求路径：外部请求经 NGINX Ingress 进入、穿过 Linkerd Proxy 抵达 Grafana，这条链路上的每个环节都是 span 的生成点（它们各自如何把 span 送出见下图）。](/images/posts/grafana/833-configuring-grafana-tempo-and-linkerd-for-distributed-tracing/01-request-path.svg)
 
 ## 把 span 发送到 Grafana Tempo
 
@@ -62,7 +62,7 @@ Grafana Tempo 本身不需要什么特定配置，你只需要确保它监听了
 - OpenCensus TCP（端口 55678）—— 用于来自 Linkerd Proxy 的 trace
 - Zipkin TCP（端口 9411）—— 用于来自 NGINX Ingress Controller 的 trace
 
-完整的受支持端点及其对应端口列表，请参阅 [API 文档](/docs/tempo/latest/api_docs/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#ingest/?pg=blog)。
+完整的受支持端点及其对应端口列表，请参阅 [API 文档](https://grafana.com/docs/tempo/latest/api_docs/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#ingest/?pg=blog)。
 
 Tempo 配置中 receiver 这一部分应当如下：
 
@@ -83,7 +83,7 @@ distributor:
 
 下图把「谁送 span、用什么协议、落到哪个端口」三件事对齐在一起：
 
-{{< figure src="/images/posts/grafana/833-configuring-grafana-tempo-and-linkerd-for-distributed-tracing/02-span-protocols.svg" caption="三种 span 来源分别用 Zipkin、OpenCensus、Jaeger Compact Thrift 三种协议汇入同一个 Tempo distributor；receiver 只需监听对应端口，无需做格式归一化。" >}}
+![三种 span 来源分别用 Zipkin、OpenCensus、Jaeger Compact Thrift 三种协议汇入同一个 Tempo distributor；receiver 只需监听对应端口，无需做格式归一化。](/images/posts/grafana/833-configuring-grafana-tempo-and-linkerd-for-distributed-tracing/02-span-protocols.svg)
 
 ## Linkerd
 
@@ -137,7 +137,7 @@ zipkin_propagation = true
 
 如果你把日志发送到 Grafana Loki，可以配置 Loki 数据源来做 traceID 检测。
 
-**通过 UI 配置**：编辑 Loki 数据源，添加一个 [Derived Field](/docs/grafana/latest/datasources/loki/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#derived-fields)：
+**通过 UI 配置**：编辑 Loki 数据源，添加一个 [Derived Field](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#derived-fields)：
 
 - Name：`TraceID`
 - Regex：`traceID=(+)`
@@ -151,7 +151,7 @@ zipkin_propagation = true
 
 现在在 Grafana 里随便点几下，制造一些请求。之后你有几种方式找到这些 trace：
 
-- *如果你在 [Grafana Tempo](/docs/tempo/latest/configuration/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#search) 和 [Grafana](https://github.com/grafana/tempo/blob/main/example/docker-compose/tempo-search/grafana.ini) 里都启用了实验性的 Tempo 搜索功能：*
+- *如果你在 [Grafana Tempo](https://grafana.com/docs/tempo/latest/configuration/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text#search) 和 [Grafana](https://github.com/grafana/tempo/blob/main/example/docker-compose/tempo-search/grafana.ini) 里都启用了实验性的 Tempo 搜索功能：*
 
   1. 进入 Explore
   2. 选择 Tempo 数据源
@@ -177,13 +177,13 @@ zipkin_propagation = true
 
 上面的示例展示了如何让追踪从 Ingress 收到的请求一路贯穿到栈的深处。举例来说，如果你也在跑 Cortex，可以[启用追踪](https://cortexmetrics.io/docs/guides/tracing/)，把请求继续往下跟。
 
-至于你自己的应用/服务，收集与发送 trace 有好几种方案。一个不错的选择是 [OpenTelemetry 项目](/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)：它为最常见的语言提供了 SDK，并支持不同的导出格式与传播格式。
+至于你自己的应用/服务，收集与发送 trace 有好几种方案。一个不错的选择是 [OpenTelemetry 项目](https://grafana.com/blog/2021/09/23/intro-to-distributed-tracing-with-tempo-opentelemetry-and-grafana-cloud/?pg=configuring-grafana-tempo-and-linkerd-for-distributed-tracing&plcmt=in-text)：它为最常见的语言提供了 SDK，并支持不同的导出格式与传播格式。
 
 不过在此之前，你应该先把这个方案跑起来试试！启动一个单实例的 Grafana Tempo 进程，往里发一些 trace，然后用 Grafana 探索这些追踪数据，想一想它能怎么融入你自己的技术栈。
 
-*想进一步了解 Grafana Tempo 并观看在线演示，可以注册我们 1 月 27 日由 Grafana Labs 专家主讲的免费网络研讨会[《用 Grafana 做分布式追踪：从 Tempo OSS 到 Enterprise》](/go/webinar/distributed-tracing-with-grafana/?pg=blog&plcmt=in-text)。*
+*想进一步了解 Grafana Tempo 并观看在线演示，可以注册我们 1 月 27 日由 Grafana Labs 专家主讲的免费网络研讨会[《用 Grafana 做分布式追踪：从 Tempo OSS 到 Enterprise》](https://grafana.com/go/webinar/distributed-tracing-with-grafana/?pg=blog&plcmt=in-text)。*
 
-*上手 Tempo 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费额度现在包含 50GB trace、50GB 日志以及 10K series 的指标。[立即免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
+*上手 Tempo 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费额度现在包含 50GB trace、50GB 日志以及 10K series 的指标。[立即免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
 
 ---
 

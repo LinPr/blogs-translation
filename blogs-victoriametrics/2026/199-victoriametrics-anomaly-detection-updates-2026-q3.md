@@ -17,18 +17,18 @@
 
 ## 导读
 
-**摘要：** 这个开发周期让「选什么来监控、如何调查一条 firing 的告警、如何把一个测过的检测器变成一次部署」都更容易了。VictoriaMetrics Anomaly Detection 新增了 peer-group 离群检测、一个用于相关信号的工作区、用标注异常来做调优，以及从告警到持久化结果的链接。动态预设和部署容量测算扩展了 AI 辅助工作流，而 TLS、健康检查和运行时改进则帮助运维它。我们从[Q2 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q2/)结束的地方继续：**九个服务版本，从 [v1.30.2](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1302) 到 [v1.32.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1320)**。这包含了 Q3 工作对应的十月和十一月后续发布，而不只是日历季度内的版本。（全文分 10 个小节展开。）
+**摘要：** 这个开发周期让「选什么来监控、如何调查一条 firing 的告警、如何把一个测过的检测器变成一次部署」都更容易了。VictoriaMetrics Anomaly Detection 新增了 peer-group 离群检测、一个用于相关信号的工作区、用标注异常来做调优，以及从告警到持久化结果的链接。动态预设和部署容量测算扩展了 AI 辅助工作流，而 TLS、健康检查和运行时改进则帮助运维它。我们从[Q2 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q2/)结束的地方继续：**九个服务版本，从 [v1.30.2](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1302) 到 [v1.32.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1320)**。这包含了 Q3 工作对应的十月和十一月后续发布，而不只是日历季度内的版本。（全文分 10 个小节展开。）
 
 ---
 
 **系列文章：**
 
-- 上一篇：[Q2'26 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q2/)
+- 上一篇：[Q2'26 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q2/)
 - **Q3'26 更新——你正在读这篇**
 
 ## 引言
 
-[VictoriaMetrics Anomaly Detection](/products/enterprise/anomaly-detection/)（`vmanomaly`）是我们 Enterprise 产品的一部分。它从 time series 中学习预期行为，把 anomaly score 写回 VictoriaMetrics，在那里 `vmalert` 之类的工具可以把它们变成告警。输入可以来自 metrics，也可以来自由 logs 和 traces 派生出的 metrics。[文档](https://docs.victoriametrics.com/anomaly-detection/)解释了各个组件和部署选项。
+[VictoriaMetrics Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/)（`vmanomaly`）是我们 Enterprise 产品的一部分。它从 time series 中学习预期行为，把 anomaly score 写回 VictoriaMetrics，在那里 `vmalert` 之类的工具可以把它们变成告警。输入可以来自 metrics，也可以来自由 logs 和 traces 派生出的 metrics。[文档](https://docs.victoriametrics.com/anomaly-detection/)解释了各个组件和部署选项。
 
 Q2 更新引入了 [Temporal Envelope](https://docs.victoriametrics.com/anomaly-detection/components/models/#temporal-envelope)，并把实验、Copilot 和 agent 工具拉得更近。这个周期接着回答下一批实际问题：哪些信号应该被比较？告警触发时检测器看到了什么？我能把它关心的事故指给它看吗？最终这份配置需要多少基础设施？
 
@@ -275,13 +275,13 @@ Temporal Envelope 也支持[多变量检测](https://docs.victoriametrics.com/an
 
 下一步是通过真实使用持续改进这些工作流：更丰富的上手体验、更强的调查工具，以及针对实验性能力更好的指引。告诉我们「选择、调优或运维一个检测器」中仍有哪一步太费劲。
 
-[申请 Enterprise 试用](/products/enterprise/trial/) 来试用 `vmanomaly`，或者[联系我们](/contact-us/)讨论你的监控场景。完整的逐版本细节见[服务 changelog](https://docs.victoriametrics.com/anomaly-detection/changelog/)和 [UI changelog](https://docs.victoriametrics.com/anomaly-detection/ui/#changelog)。
+[申请 Enterprise 试用](https://victoriametrics.com/products/enterprise/trial/) 来试用 `vmanomaly`，或者[联系我们](https://victoriametrics.com/contact-us/)讨论你的监控场景。完整的逐版本细节见[服务 changelog](https://docs.victoriametrics.com/anomaly-detection/changelog/)和 [UI changelog](https://docs.victoriametrics.com/anomaly-detection/ui/#changelog)。
 
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [observability](/blog/tags/observability/)
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [artificial intelligence](/blog/tags/artificial-intelligence/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [artificial intelligence](https://victoriametrics.com/blog/tags/artificial-intelligence/)
 
 ---
 

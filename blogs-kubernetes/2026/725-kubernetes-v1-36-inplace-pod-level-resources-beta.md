@@ -94,7 +94,7 @@ kubectl patch pod shared-pool-app --subresource resize --patch \
 - **扩容时**：先扩大 Pod 级 cgroup，腾出「空间」，再扩大各容器 cgroup。
 - **缩容时**：先节流各容器 cgroup，然后才收缩聚合的 Pod 级 cgroup。
 
-{{< figure src="/images/posts/kubernetes/725-kubernetes-v1-36-inplace-pod-level-resources-beta/01-resize-order.svg" caption="扩容必须自上而下（先扩 Pod 池再扩容器），缩容必须自下而上（先压容器再缩池）；反过来则会出现「子 cgroup 限额之和 > 父 cgroup 限额」的瞬间，触发限流甚至 OOM。" >}}
+![扩容必须自上而下（先扩 Pod 池再扩容器），缩容必须自下而上（先压容器再缩池）；反过来则会出现「子 cgroup 限额之和 > 父 cgroup 限额」的瞬间，触发限流甚至 OOM。](/images/posts/kubernetes/725-kubernetes-v1-36-inplace-pod-level-resources-beta/01-resize-order.svg)
 
 ## 可观测性：追踪扩缩容状态
 

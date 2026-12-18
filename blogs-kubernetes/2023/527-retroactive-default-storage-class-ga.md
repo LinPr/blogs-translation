@@ -21,12 +21,11 @@
 
 ---
 
-Kubernetes SIG Storage 团队宣布，作为 Kubernetes v1.25 中以 Alpha 引入的「追溯性默认 StorageClass 分配」（Retroactive Default StorageClass Assignment）特性，现已晋级为 GA，正式成为 Kubernetes v1.28 版本的一部分。这项增强显著改进了默认 [StorageClass](/docs/concepts/storage/storage-classes/) 分配给 PersistentVolumeClaim（PVC）的方式。
+Kubernetes SIG Storage 团队宣布，作为 Kubernetes v1.25 中以 Alpha 引入的「追溯性默认 StorageClass 分配」（Retroactive Default StorageClass Assignment）特性，现已晋级为 GA，正式成为 Kubernetes v1.28 版本的一部分。这项增强显著改进了默认 [StorageClass](https://kubernetes.io/docs/concepts/storage/storage-classes/) 分配给 PersistentVolumeClaim（PVC）的方式。
 
 启用该特性后，你不再需要先创建默认 StorageClass、再创建 PVC 才能完成类分配。相反，任何没有指定 StorageClass 的 PVC，现在都会被追溯性地更新，从而带上默认 StorageClass。这一增强确保 PVC 不再陷入未绑定状态，即便在创建 PVC 时还没有定义默认 StorageClass，存储供给也能顺畅完成。
 
-{{< figure src="/images/posts/kubernetes/527-retroactive-default-storage-class-ga/01-before-after.svg"
-    caption="GA 之后，默认类可以由控制面事后补写：PVC 先创建、默认 StorageClass 后出现，也能正常走到绑定，不再需要删掉 PVC 重建。" >}}
+![GA 之后，默认类可以由控制面事后补写：PVC 先创建、默认 StorageClass 后出现，也能正常走到绑定，不再需要删掉 PVC 重建。](/images/posts/kubernetes/527-retroactive-default-storage-class-ga/01-before-after.svg)
 
 ## 改变了什么？
 
@@ -38,7 +37,7 @@ PersistentVolume（PV）控制器已被修改，会自动为任何 `storageClass
 
 由于该特性已晋级为 GA，不再需要启用任何特性门控。只需确认你运行的 Kubernetes 版本是 v1.28 或更高，该特性即可直接使用。
 
-更多细节，请阅读 Kubernetes 文档中的[默认 StorageClass 分配](/docs/concepts/storage/persistent-volumes/#retroactive-default-storageclass-assignment)一节。你也可以阅读此前宣布 Beta 晋级的[博客文章](/blog/2023/01/05/retroactive-default-storage-class/)。
+更多细节，请阅读 Kubernetes 文档中的[默认 StorageClass 分配](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#retroactive-default-storageclass-assignment)一节。你也可以阅读此前宣布 Beta 晋级的[博客文章](https://kubernetes.io/blog/2023/01/05/retroactive-default-storage-class/)。
 
 如需提供反馈，欢迎加入 [Kubernetes 存储特别兴趣小组](https://github.com/kubernetes/community/tree/master/sig-storage)（SIG），或在我们的[公开 Slack 频道](https://app.slack.com/client/T09NY5SBT/C09QZFCE5)参与讨论。
 

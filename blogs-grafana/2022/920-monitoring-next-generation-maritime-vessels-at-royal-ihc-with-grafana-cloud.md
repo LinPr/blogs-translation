@@ -32,7 +32,7 @@ Derksen 的团队尝试过多种方案，从 Python 到 Excel，但没有一个�
 
 ## 从 Grafana OSS 起步
 
-这时 Derksen 的团队开始尝试用 [Grafana 的 OSS 版本](/oss/?pg=blog&plcmt=body-txt)来做数据可视化。团队很快做出了展示关键指标的 dashboard，覆盖性能、燃油，甚至环境统计——温度、浪高和风速。
+这时 Derksen 的团队开始尝试用 [Grafana 的 OSS 版本](https://grafana.com/oss/?pg=blog&plcmt=body-txt)来做数据可视化。团队很快做出了展示关键指标的 dashboard，覆盖性能、燃油，甚至环境统计——温度、浪高和风速。
 
 *一张示例 Grafana dashboard，展示产量、燃油消耗、服务时长、大气条件和告警状态等关键性能指标。*
 
@@ -44,13 +44,13 @@ Derksen 的团队尝试过多种方案，从 Python 到 Excel，但没有一个�
 
 ## 从 OSS 过渡到 Grafana Cloud
 
-Derksen 的团队很快迁到了 [Grafana Cloud Advanced](/products/cloud/?pg=blog&plcmt=body-txt) 方案，以利用其内置的访问与安全能力。现在，他们可以同时为多个客户提供安全的访问权限和 dashboard。Derksen 说：「我是荷兰人，我很直率。如果我不乐于分享 Grafana 给我们带来的好处，我今天就不会站在这里谈这件事。」
+Derksen 的团队很快迁到了 [Grafana Cloud Advanced](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 方案，以利用其内置的访问与安全能力。现在，他们可以同时为多个客户提供安全的访问权限和 dashboard。Derksen 说：「我是荷兰人，我很直率。如果我不乐于分享 Grafana 给我们带来的好处，我今天就不会站在这里谈这件事。」
 
-想进一步了解 Derksen 团队为客户维护的那些 dashboard，以及 Royal IHC 可观测性之旅的下一步，请看[完整的 Grafana 客户案例](/success/royal-ihc/?pg=blog&plcmt=body-txt)。
+想进一步了解 Derksen 团队为客户维护的那些 dashboard，以及 Royal IHC 可观测性之旅的下一步，请看[完整的 Grafana 客户案例](https://grafana.com/success/royal-ihc/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：这里的迁移动机值得留意——触发点不是「数据量变大」或「性能不够」，而是**访问控制**。船只监控是把同一批数据卖给不同客户的典型多租户场景：A 客户只能看 A 的船。Grafana OSS 的权限模型围绕「组织（Organization）+ 团队」设计，自己搭一套多租户隔离和单点登录成本很高；Grafana Cloud Advanced 把这部分做成内置能力，所以对这类「一套系统服务多个外部客户」的形态，云版的性价比往往高于自建。
 
-*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供慷慨的永久免费套餐，以及适配各种使用场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

@@ -46,8 +46,7 @@ L7 代理叫 *[waypoint](https://preliminary.istio.io/latest/docs/ambient/overvi
 
 L4 安全覆盖层与 L7 处理层的分离，允许增量采用 ambient 模式的数据面，这与早期「全量注入」sidecar 的非此即彼形成对比。用户可以先从安全的 L4 覆盖层开始，它已经提供了人们部署 Istio 所追求的大部分能力（mTLS、授权策略、遥测）。重试、流量切分、负载均衡、可观测性采集这类复杂的 L7 处理，可以之后按场景逐个启用。
 
-{{< figure src="/images/posts/cncf/1014-fast-secure-and-simple-istios-ambient-mode-reaches-general-availability-in-v1-24/01-sidecar-vs-ambient.svg"
-    caption="sidecar 与 ambient 的数据面结构对比：sidecar 把 L4 与 L7 能力都塞进每个 Pod 旁的独立代理，副本数随 Pod 数线性增长；ambient 用每节点一份的 ztunnel 承担 L4，L7 交给按作用范围部署的 waypoint。" >}}
+![sidecar 与 ambient 的数据面结构对比：sidecar 把 L4 与 L7 能力都塞进每个 Pod 旁的独立代理，副本数随 Pod 数线性增长；ambient 用每节点一份的 ztunnel 承担 L4，L7 交给按作用范围部署的 waypoint。](/images/posts/cncf/1014-fast-secure-and-simple-istios-ambient-mode-reaches-general-availability-in-v1-24/01-sidecar-vs-ambient.svg)
 
 > 💡 **译注**：为什么拆成两层能省钱？关键在于「共享」二字。sidecar 模式下，代理的副本数等于 Pod 副本数，每个代理都是独立的进程与独立的内存堆，即使空闲也要占住基础内存；而 ztunnel 是 DaemonSet，每个节点只有一份，其内存占用与节点上的 Pod 数量近乎线性而非倍乘。真正需要 L7 解析的流量通常只占少数，把这部分单独抽成 waypoint 后，绝大多数 Pod 到 Pod 的流量只经过一次轻量的 L4 转发。
 

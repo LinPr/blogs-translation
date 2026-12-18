@@ -80,8 +80,7 @@
 
 下图把五条定律排成一条链：前四条决定「怎么判」，第五条决定「判完能否被审计」：
 
-{{< figure src="/images/posts/cncf/295-the-five-laws-of-cloud-native-authorization/02-five-laws.svg"
-    caption="五条定律不是并列的功能清单，而是有依赖顺序的：统一服务提供执行点，实时检查与细粒度授权决定判定质量，策略即代码提供可管理性，决策日志负责闭环与取证。" >}}
+![五条定律不是并列的功能清单，而是有依赖顺序的：统一服务提供执行点，实时检查与细粒度授权决定判定质量，策略即代码提供可管理性，决策日志负责闭环与取证。](/images/posts/cncf/295-the-five-laws-of-cloud-native-authorization/02-five-laws.svg)
 
 ### 以分布式系统架构实现的统一授权服务
 
@@ -91,8 +90,7 @@
 
 这就导致授权本身是一个分布式系统，或者说[去中心化架构](https://www.aserto.com/blog/the-architectural-challenge-of-authorization?utm_medium=byline&utm_source=cncf&utm_campaign=kubecon)。
 
-{{< figure src="/images/posts/cncf/295-the-five-laws-of-cloud-native-authorization/01-central-vs-distributed.svg"
-    caption="左边是常见的错误做法：把授权收成一个远程调用，所有服务都要等它；右边是这条件律要求的形态——控制面集中管理策略与关系数据，执行点分散到每个服务旁边，判定在本地毫秒级完成。" >}}
+![左边是常见的错误做法：把授权收成一个远程调用，所有服务都要等它；右边是这条件律要求的形态——控制面集中管理策略与关系数据，执行点分散到每个服务旁边，判定在本地毫秒级完成。](/images/posts/cncf/295-the-five-laws-of-cloud-native-authorization/01-central-vs-distributed.svg)
 
 ### 实时访问检查
 

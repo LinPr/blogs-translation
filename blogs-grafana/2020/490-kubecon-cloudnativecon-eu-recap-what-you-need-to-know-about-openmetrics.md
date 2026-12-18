@@ -25,15 +25,15 @@
 
 Prometheus 改变了这一切。而现在，OpenMetrics 这个致力于确定指标暴露标准的工作组（受 [Prometheus exposition format](https://prometheus.io/docs/instrumenting/exposition_formats/) 影响）正把这个生态再往前推一步。
 
-8 月 20 日，在 [KubeCon + CloudNativeCon EU](https://events.linuxfoundation.org/kubecon--cloudnativecon-europe/register/) 上，Grafana Labs 社区总监、OpenMetrics 创始人 [Richard "RichiH" Hartmann](/author/richih/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 和 Robust Perception 的 Brian Brazil 做了一场 [OpenMetrics](https://github.com/OpenObservability/OpenMetrics) 入门，内容包括如何重写现有的 instrumentation、迁移需要做什么，以及要支持这套标准你的监控系统需要具备什么。
+8 月 20 日，在 [KubeCon + CloudNativeCon EU](https://events.linuxfoundation.org/kubecon--cloudnativecon-europe/register/) 上，Grafana Labs 社区总监、OpenMetrics 创始人 [Richard "RichiH" Hartmann](https://grafana.com/author/richih/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 和 Robust Perception 的 Brian Brazil 做了一场 [OpenMetrics](https://github.com/OpenObservability/OpenMetrics) 入门，内容包括如何重写现有的 instrumentation、迁移需要做什么，以及要支持这套标准你的监控系统需要具备什么。
 
-## [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 如何改变了游戏规则
+## [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 如何改变了游戏规则
 
 谈 OpenMetrics 就不可能不谈 Prometheus。
 
 Prometheus 很快成了云原生指标监控领域的事实标准，从而也让它背后的 exposition format 成了事实标准。
 
-「导出数据的这种便利引发了兼容指标端点的大爆发，」Hartmann 说，他同时也是 Grafana Labs [Prometheus](/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 团队的成员。「我们有成千上万个 exporter 和集成，都是人们为了让自己的东西进到 Prometheus 里而自己写的。」
+「导出数据的这种便利引发了兼容指标端点的大爆发，」Hartmann 说，他同时也是 Grafana Labs [Prometheus](https://grafana.com/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 团队的成员。「我们有成千上万个 exporter 和集成，都是人们为了让自己的东西进到 Prometheus 里而自己写的。」
 
 标准 exporter 和库同样让接入变得容易。「我们甚至更进一步，做了一个标准 exporter 脚手架，你可以用它写自己的 exporter，而不用操心 HTTP 端点怎么写，」Hartmann 说。「它就是那么简单、那么强大。」
 
@@ -151,13 +151,13 @@ Hartmann 在演讲结尾对这项工作终于修成正果表示乐观——不�
 
 「一直以来的顺序都是指标、日志、trace，」Hartmann 说。「OpenMetrics 在标准化 Prometheus 所做的事。Loki 是 Prometheus 的必然结果。我很期待接下来会发生什么，以及 exemplar 能带来什么样的规模。」
 
-*在 Grafana Labs 社区里了解更多 [Prometheus](/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 相关内容，并了解 Grafana Labs 在 [KubeCon + CloudNativeCon EU](/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 上的所有演讲。*
+*在 Grafana Labs 社区里了解更多 [Prometheus](https://grafana.com/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 相关内容，并了解 Grafana Labs 在 [KubeCon + CloudNativeCon EU](https://grafana.com/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text) 上的所有演讲。*
 
-*如果你想和 Prometheus、Cortex、Loki 以及我们的其他项目一起工作，何不看看 Grafana Labs 的[开放职位](/about/careers/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text)？*
+*如果你想和 Prometheus、Cortex、Loki 以及我们的其他项目一起工作，何不看看 Grafana Labs 的[开放职位](https://grafana.com/about/careers/?pg=kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics&plcmt=in-text)？*
 
 ---
 
-{{< figure src="/images/posts/grafana/490-kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics/01-format-compare.svg" caption="同一条 counter 在两种格式下的声明差异：Prometheus 文本格式把 `_total` 写进 `# TYPE` 行，OpenMetrics 的 `# TYPE` 用基础名并新增 `# UNIT`，样本行仍是 `_total`，结尾多一个 `#EOF`。" >}}
+![同一条 counter 在两种格式下的声明差异：Prometheus 文本格式把 `_total` 写进 `# TYPE` 行，OpenMetrics 的 `# TYPE` 用基础名并新增 `# UNIT`，样本行仍是 `_total`，结尾多一个 `#EOF`。](/images/posts/grafana/490-kubecon-cloudnativecon-eu-recap-what-you-need-to-know-about-openmetrics/01-format-compare.svg)
 
 ## 总结
 

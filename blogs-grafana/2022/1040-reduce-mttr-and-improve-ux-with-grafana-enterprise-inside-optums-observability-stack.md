@@ -24,7 +24,7 @@ Optum 的案例回答了一个很实际的问题：当一家公司已经用了�
 
 对 [Optum](https://www.optum.com/) 这家美国健康服务企业来说，它近 1.27 亿会员中的任何一位，都可能在某个时刻正经历上述人生事件之一。为了减轻这些压力，公司高度重视一种快速、可靠、简洁的 Web 体验，以便最好地回答用户的问题。这是客户体验的关键组成部分，因为站点的各个门户被用来查看医保信息、订购处方药、查找医疗机构等等。
 
-在最近的 GrafanaCONline 演讲「[Optum 如何用 Grafana Enterprise 获得其医疗网站自上而下的视图](/go/grafanaconline/2022/optum-portal-monitoring-with-grafana-enterprise-use-case/?pg=blog&plcmt=body-txt)」中，门户监控团队负责人 Mark Smith 分享了他的团队如何使用 [Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=body-txt) 构建一套网站性能监控系统——让从高管层到管理员再到开发团队的组织内各角色，都能轻松访问和解读数据，从而做出更好的决策。
+在最近的 GrafanaCONline 演讲「[Optum 如何用 Grafana Enterprise 获得其医疗网站自上而下的视图](https://grafana.com/go/grafanaconline/2022/optum-portal-monitoring-with-grafana-enterprise-use-case/?pg=blog&plcmt=body-txt)」中，门户监控团队负责人 Mark Smith 分享了他的团队如何使用 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 构建一套网站性能监控系统——让从高管层到管理员再到开发团队的组织内各角色，都能轻松访问和解读数据，从而做出更好的决策。
 
 ## 用 Grafana Enterprise 打通分散的数据源
 
@@ -40,12 +40,11 @@ Optum 的案例回答了一个很实际的问题：当一家公司已经用了�
 
 「厂商们一直建议我们把所有东西都实现在他们那里，但我们不可能一夜之间重写几百个页面和几千个组件，」Smith 说。「我们最终不会只落在一家厂商上——那家厂商会包揽所有数据的采集。」
 
-Smith 估计，单一厂商方案至少要三到五年才能完成，这不可接受。于是他们设计了一套架构，把多个数据源、复杂的组件交互和外部厂商数据混合在一起，再通过 [Grafana Enterprise dashboard](/products/enterprise/?pg=blog&plcmt=body-txt) 把数据可视化，从而提供即时洞察。
+Smith 估计，单一厂商方案至少要三到五年才能完成，这不可接受。于是他们设计了一套架构，把多个数据源、复杂的组件交互和外部厂商数据混合在一起，再通过 [Grafana Enterprise dashboard](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 把数据可视化，从而提供即时洞察。
 
 下图示意这套「数据源保持分散、可视化层统一」的结构：
 
-{{< figure src="/images/posts/grafana/1040-reduce-mttr-and-improve-ux-with-grafana-enterprise-inside-optums-observability-stack/01-data-flow.svg"
-    caption="Optum 的监控架构：多家厂商与内部数据源并存，不做集中重写，而是统一汇入 Grafana Enterprise，再按角色输出高管快照与研发明细两层 dashboard。" >}}
+![Optum 的监控架构：多家厂商与内部数据源并存，不做集中重写，而是统一汇入 Grafana Enterprise，再按角色输出高管快照与研发明细两层 dashboard。](/images/posts/grafana/1040-reduce-mttr-and-improve-ux-with-grafana-enterprise-inside-optums-observability-stack/01-data-flow.svg)
 
 采用这种做法后，团队尽管遇到了一些障碍——包括内部标准化程度有限、某些组件之间如何交互还不确定——还是很快构建出了一套健壮的网站性能监控方案。「借助 Grafana 和其他工具，我们推进得非常非常快，」Smith 说。「我们不用花大量时间开发插件或对接数据源——拿来就能用。」
 
@@ -61,7 +60,7 @@ Grafana Enterprise 让在这些 dashboard 之间穿行变得容易。而且由�
 
 随着网站性能数据被统一、关键指标在易读的 dashboard 中可视化，Smith 的团队现在能提供客户视角的实时数据，从而降低了 MTTR。「这让我们能够在公司内部推动会员体验的改进，我们对能做到这一点非常满意，」Smith 说。
 
-*[观看完整场次](/go/grafanaconline/2022/optum-portal-monitoring-with-grafana-enterprise-use-case/?pg=blog&plcmt=body-txt)* *，可以看到更多 Optum 的网站性能 dashboard，并了解指导他们开发的设计原则。我们在* *[GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有场次现已上线，可随时点播。*
+*[观看完整场次](https://grafana.com/go/grafanaconline/2022/optum-portal-monitoring-with-grafana-enterprise-use-case/?pg=blog&plcmt=body-txt)* *，可以看到更多 Optum 的网站性能 dashboard，并了解指导他们开发的设计原则。我们在* *[GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)* *的所有场次现已上线，可随时点播。*
 
 ## 总结
 

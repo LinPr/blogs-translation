@@ -24,7 +24,7 @@
 
 ## 前置条件
 
-- [k6](/docs/k6/latest/?pg=load-testing-with-jenkins&plcmt=in-text)，一款开源负载测试工具，用于测试 API、微服务和网站的性能。
+- [k6](https://grafana.com/docs/k6/latest/?pg=load-testing-with-jenkins&plcmt=in-text)，一款开源负载测试工具，用于测试 API、微服务和网站的性能。
 - [Jenkins](https://www.jenkins.io/)，一个开源、可扩展的自动化服务器，用于持续集成与持续交付（CI/CD）。
 
 *本教程中的示例可以在[这里](https://github.com/grafana/k6-example-jenkins)找到。*
@@ -50,7 +50,7 @@ export default function () {
 }
 ```
 
-你可以用下面的命令在本地运行这个测试。请先确保已经[安装 k6](/docs/k6/latest/set-up/install-k6/?pg=load-testing-with-jenkins&plcmt=in-text)。
+你可以用下面的命令在本地运行这个测试。请先确保已经[安装 k6](https://grafana.com/docs/k6/latest/set-up/install-k6/?pg=load-testing-with-jenkins&plcmt=in-text)。
 
 ```bash
 $ k6 run performance-test.js
@@ -137,7 +137,7 @@ Threshold 是很强大的功能，它提供一套灵活的 API，让你在同一
 2. 在 Jenkins 上创建一个新的 pipeline job，从仓库拉取变更。
 3. 给 GitHub 添加 webhook，把变更推送给 Jenkins pipeline，触发性能测试流水线。
 
-{{< figure src="/images/posts/grafana/497-load-testing-with-jenkins/01-pipeline.svg" caption="k6 接进 Jenkins 的链路：push 经 webhook 触发 pipeline，runner 上用 setup_k6.sh 装 k6，退出码再回流给 Jenkins 决定这一步是红是绿。" >}}
+![k6 接进 Jenkins 的链路：push 经 webhook 触发 pipeline，runner 上用 setup_k6.sh 装 k6，退出码再回流给 Jenkins 决定这一步是红是绿。](/images/posts/grafana/497-load-testing-with-jenkins/01-pipeline.svg)
 
 这条链上唯一的信号是 `k6 run` 的退出码：0 表示所有 threshold 都满足，非 0 表示至少一条不满足，Jenkins 据此把这一步标为成功或失败。
 
@@ -145,7 +145,7 @@ Threshold 是很强大的功能，它提供一套灵活的 API，让你在同一
 
 在项目根目录下创建一个名为 `Jenkinsfile` 的文件。这个配置文件会在检测到向远端仓库推送时触发 CI 构建。想了解更多，可以参考教程：[Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/)。
 
-除了 `Jenkinsfile`，我们还加了脚本 `setup_k6.sh`，用来在 runner 上安装 k6。安装 k6 的其他方式见 [k6 安装文档](/docs/k6/latest/set-up/install-k6/?pg=load-testing-with-jenkins&plcmt=in-text)。
+除了 `Jenkinsfile`，我们还加了脚本 `setup_k6.sh`，用来在 runner 上安装 k6。安装 k6 的其他方式见 [k6 安装文档](https://grafana.com/docs/k6/latest/set-up/install-k6/?pg=load-testing-with-jenkins&plcmt=in-text)。
 
 ```bash
 #!/bin/bash
@@ -201,16 +201,16 @@ GCP 平台会给出后续指引，包括 Jenkins 实例 URL、凭据，以及对
 
 以下常见场景你可能想触发云端测试：
 
-- 想从一或多个地理位置（[load zones](/docs/grafana-cloud/testing/k6/author-run/use-the-cli/?pg=load-testing-with-jenkins&plcmt=in-text#list-of-supported-load-zones)）运行测试。
+- 想从一或多个地理位置（[load zones](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/use-the-cli/?pg=load-testing-with-jenkins&plcmt=in-text#list-of-supported-load-zones)）运行测试。
 - 想跑高负载测试，所需计算资源超过 CI 服务器的供给。
 
 如果其中任一场景符合你的需求，那就该用 Grafana Cloud k6 来跑测试。
 
 > *在开始配置 Jenkins 之前，最好先熟悉云端执行的工作方式，我们建议你先在自己机器上试一次* ***云端测试*** *怎么触发。*
 >
-> *请参阅[从 CLI 运行云端测试](/docs/grafana-cloud/testing/k6/author-run/use-the-cli/?pg=load-testing-with-jenkins&plcmt=in-text)的指南，了解如何把测试负载分散到多个地理位置，以及云端执行的更多信息。*
+> *请参阅[从 CLI 运行云端测试](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/use-the-cli/?pg=load-testing-with-jenkins&plcmt=in-text)的指南，了解如何把测试负载分散到多个地理位置，以及云端执行的更多信息。*
 
-之后，在 Grafana Cloud k6 里进入 **Testing & synthetics** -> **Performance** -> **Settings** 下的 [Personal API token](/docs/grafana-cloud/testing/k6/author-run/tokens-and-cli-authentication/?pg=blog&plcmt=body-tx) 页面，复制你的 API token。你还需要把 project ID 设为环境变量。[project ID](/docs/grafana-cloud/testing/k6/author-run/use-the-cli/%20?pg=blog&plcmt=body-tx#run-a-cli-test-in-a-specific-project) 显示在 Grafana Cloud k6 项目页面里项目名下方。
+之后，在 Grafana Cloud k6 里进入 **Testing & synthetics** -> **Performance** -> **Settings** 下的 [Personal API token](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/tokens-and-cli-authentication/?pg=blog&plcmt=body-tx) 页面，复制你的 API token。你还需要把 project ID 设为环境变量。[project ID](https://grafana.com/docs/grafana-cloud/testing/k6/author-run/use-the-cli/%20?pg=blog&plcmt=body-tx#run-a-cli-test-in-a-specific-project) 显示在 Grafana Cloud k6 项目页面里项目名下方。
 
 进入 `https://<jenkins-instance-url>/credentials/`，把 `K6_API_TOKEN` 以 `secret text` 形式添加到 `global credentials`。
 

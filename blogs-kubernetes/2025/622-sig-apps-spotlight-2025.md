@@ -72,11 +72,11 @@ Kubernetes 项目的核心。这一次我们把焦点放在
 **Sandipan：SIG Apps 在为 Kubernetes 制定应用管理最佳实践方面扮演着关键角色。能否分享其中一些最佳实践，以及它们如何帮助改善应用生命周期管理？**
 
 1. 实现
-   [健康检查与 readiness probe](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+   [健康检查与 readiness probe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
    可以确保应用健康、准备好承接流量，从而提升可靠性与可用性。上述措施再配合完整的日志、
    监控与追踪方案，能让你看清应用的行为，从而快速定位并解决问题。
 2. 基于资源利用率或自定义指标
-   [自动伸缩你的应用](/docs/concepts/workloads/autoscaling/)，
+   [自动伸缩你的应用](https://kubernetes.io/docs/concepts/workloads/autoscaling/)，
    优化资源使用，并确保应用能应对不同的负载。
 3. 无状态应用用 Deployment，有状态应用用 StatefulSet，批处理负载用 Job 和 CronJob，
    需要在每个节点上运行守护进程则用 DaemonSet。用 Operator 和 CRD 扩展 Kubernetes API，

@@ -26,16 +26,15 @@
 
 ## 用 CI 流水线做性能测试的好处
 
-在[他在 ObservabilityCON 2021 上的演讲](/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=in-text)中，[Vonage](https://www.vonage.com/) 的 QA 架构师 Matthew Churcher 演示了他如何用 [k6](https://k6.io/)、GitHub Actions 和 [Grafana](/oss/?pg=blog&plcmt=in-text) 把性能测试直接做进 CI/CD 流水线。「有句老话说：'没有测试，那就是坏的。'」Churcher 说，「这话对功能测试成立，对性能测试同样成立。」
+在[他在 ObservabilityCON 2021 上的演讲](https://grafana.com/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=in-text)中，[Vonage](https://www.vonage.com/) 的 QA 架构师 Matthew Churcher 演示了他如何用 [k6](https://k6.io/)、GitHub Actions 和 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 把性能测试直接做进 CI/CD 流水线。「有句老话说：'没有测试，那就是坏的。'」Churcher 说，「这话对功能测试成立，对性能测试同样成立。」
 
 把性能测试直接纳入 CI 流水线，并不一定痛苦或昂贵，反而能省下拿到最终构建的时间。「在流水线里更早测试，你就能更早发现 bug。已经有很多证据表明，bug 发现得越早，修起来越便宜、越容易。」Churcher 说。
 
-在搭建这套方案时，Churcher 选中了 [Grafana Labs 的开源负载测试工具 k6](/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=how-to-build-performance-tests-into-your-ci-pipeline-with-k6-github-actions-and-grafana&plcmt=in-text)，原因是它的开源基因和出色的性能。与 Locust、hey 等其他性能测试工具相比，k6 给出的 requests per second（rps）显著更高。它也很适合容器化，Docker 仓库里提供了官方镜像。再加上用 GitHub Actions 做 CI/CD、用 Grafana 可视化结果，Churcher 得到了一套可以在每次提交时都跑性能测试的方案，既不会烧钱，也不会把所有工程师都占住。
+在搭建这套方案时，Churcher 选中了 [Grafana Labs 的开源负载测试工具 k6](https://grafana.com/about/press/2021/06/17/grafana-labs-brings-modern-open-source-load-testing-to-observability-with-acquisition-of-k6/?pg=how-to-build-performance-tests-into-your-ci-pipeline-with-k6-github-actions-and-grafana&plcmt=in-text)，原因是它的开源基因和出色的性能。与 Locust、hey 等其他性能测试工具相比，k6 给出的 requests per second（rps）显著更高。它也很适合容器化，Docker 仓库里提供了官方镜像。再加上用 GitHub Actions 做 CI/CD、用 Grafana 可视化结果，Churcher 得到了一套可以在每次提交时都跑性能测试的方案，既不会烧钱，也不会把所有工程师都占住。
 
-在演讲中，Churcher 展示了他这套方案的架构。他在流水线里构建一个样例应用，并把它部署到 Kubernetes。接着他把 k6 也部署到 Kubernetes，然后用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 打开自己的性能测试看板查看结果。
+在演讲中，Churcher 展示了他这套方案的架构。他在流水线里构建一个样例应用，并把它部署到 Kubernetes。接着他把 k6 也部署到 Kubernetes，然后用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 打开自己的性能测试看板查看结果。
 
-{{< figure src="/images/posts/grafana/801-how-to-build-performance-tests-into-your-ci-pipeline-with-k6-github-actions-and-grafana/01-ci-loop.svg"
-    caption="把压测当成 CI 里的普通一步：GitHub Actions 构建并部署样例应用到 Kubernetes，k6 以 Job 形式施加负载，结果写进 Grafana Cloud；阈值不通过时构建失败，反馈回到开发者手里。" >}}
+![把压测当成 CI 里的普通一步：GitHub Actions 构建并部署样例应用到 Kubernetes，k6 以 Job 形式施加负载，结果写进 Grafana Cloud；阈值不通过时构建失败，反馈回到开发者手里。](/images/posts/grafana/801-how-to-build-performance-tests-into-your-ci-pipeline-with-k6-github-actions-and-grafana/01-ci-loop.svg)
 
 > 💡 **译注**：为什么把 k6 也部署到 Kubernetes 里，而不是在 CI runner 上直接跑？因为压测工具本身会成为瓶颈：如果 k6 和被压的服务跑在同一台 runner 上，或者跑在跨地域的公网上，测出来的延迟里会混进大量与业务无关的噪声，甚至工具本身先被 CPU 打满，结果就是「压不上去」而不是「服务扛不住」。把 k6 放进集群内、靠近被测服务，压出来的数字才接近真实容量；代价是要为压测 Job 单独规划资源，并在结果里区分「被测服务的瓶颈」与「压测节点的瓶颈」。
 
@@ -53,9 +52,9 @@ Churcher 还分享了几条设置性能测试阈值的最佳实践。「把阈�
 
 「请一定要试着把性能测试加进你的 CI/CD 流水线。」Churcher 说。他还分享了一些免费的入门资源，包括 Grafana 的监控相关资源、云上指标以及看板。
 
-*想进一步了解性能测试的最佳实践，并看看如何按时间和按 build 展示趋势，请[观看完整的 ObservabilityCON 演讲](/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=in-text)。ObservabilityCON 2021 的所有专场现在都可以[点播观看](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。*
+*想进一步了解性能测试的最佳实践，并看看如何按时间和按 build 展示趋势，请[观看完整的 ObservabilityCON 演讲](https://grafana.com/go/observabilitycon/2021/performance-testing-vonage/?pg=blog&plcmt=in-text)。ObservabilityCON 2021 的所有专场现在都可以[点播观看](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。*
 
-*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试时长以及更多。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费套餐包含每月 500 虚拟用户小时的 k6 测试时长以及更多。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

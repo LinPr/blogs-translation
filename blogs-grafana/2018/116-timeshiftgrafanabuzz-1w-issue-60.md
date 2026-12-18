@@ -47,7 +47,7 @@
 
 ## 来自博客圈
 
-[**Monitoring Mixins 完全指南**](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?utm_source=blog&utm_campaign=timeshift_60&pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text)：这是最近慕尼黑 PromCon 的回顾，Tom Wilkie 深入讲了 monitoring mixins——一种把某个特定软件相关的 Grafana dashboard 模板与 Prometheus 告警打包在一起的方案。除了文字回顾，我们还附上了现场视频与他的演讲幻灯片。
+[**Monitoring Mixins 完全指南**](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?utm_source=blog&utm_campaign=timeshift_60&pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text)：这是最近慕尼黑 PromCon 的回顾，Tom Wilkie 深入讲了 monitoring mixins——一种把某个特定软件相关的 Grafana dashboard 模板与 Prometheus 告警打包在一起的方案。除了文字回顾，我们还附上了现场视频与他的演讲幻灯片。
 
 [**用 Chocolatey、Python、Telegraf 和 Grafana 上报临时产品的许可证到期**](https://medium.com/@fabienlenoir/reporting-end-of-license-on-temp-products-with-chocolatey-python-telegraf-and-grafana-7ca0a558f372)：Fabien 讲了他怎么用 Grafana 告警在自己软件的许可证快到期时收到通知。
 
@@ -61,7 +61,7 @@
 
 ## Grafana 插件更新
 
-本周有四个插件更新。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 在 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text) 上一键更新。
+本周有四个插件更新。更新 Grafana 插件很简单——自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 在 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text) 上一键更新。
 
 **USGS Water Services Data Source**——最重要的改动是 USGS 迁移了服务 URL，这一版顺势避开了 301 错误。另外，当你把瞬时服务缩放到一个较大的时间窗口时，它现在会很好地选取日均值。
 
@@ -93,7 +93,7 @@ Torkel Ödegaard：Grafana 上正在发生什么——在这场分享里，Torke
 
 Tom Wilkie：用 Prometheus 监控 Kubernetes——在这场演讲里，Tom 会剖析一套能跑起来的 Prometheus-on-Kubernetes 监控系统的所有活动部件，包括 kube-state-metrics、node-exporter、cAdvisor 和 Grafana。你会了解通往可用配置的几种路径：手工方式、使用 CoreOS 的 Prometheus Operator，或使用 Prometheus Ksonnet Mixin。
 
-Tom 还会分享一些榨干 [Prometheus](/oss/prometheus/) 监控价值的小技巧，包括常见坑以及你该对什么告警。
+Tom 还会分享一些榨干 [Prometheus](https://grafana.com/oss/prometheus/) 监控价值的小技巧，包括常见坑以及你该对什么告警。
 
 **All Things Open 2018 | 北卡罗来纳州罗利 - 2018 年 10 月 21–23 日**
 
@@ -117,7 +117,7 @@ David Kaltschmidt：日志即将进入 Grafana——Grafana 是一个开源 dash
 
 希望你喜欢这一期 TimeShift。你怎么看？还有别的类型的内容你想在这里看到吗？在下面给这一期留言，或者去我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_60&pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_60&pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上给我们点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_60&pg=timeshiftgrafanabuzz-1w-issue-60&plcmt=in-text)。
 
 ## 总结
 

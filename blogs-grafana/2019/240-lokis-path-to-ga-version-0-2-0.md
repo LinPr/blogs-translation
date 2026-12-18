@@ -24,7 +24,7 @@
 
 8 月 2 日星期五，Loki 迎来了第二个 beta 版本，一个迟到了很久的 0.2.0。为什么花了这么长时间？很大一部分是我自己的问题。在 0.1.0 时我做了一些工作，把发布流程建了起来，之后就把注意力放到别的事情上，于是改进这个流程的事被搁到了次要位置。这段时间里，我心里一直想着「等我把流程改好再发新版本」，于是一直在推迟。
 
-对我们所有人来说幸运的是，[sh0rez](https://github.com/sh0rez) 出现在这个项目里，并且[暑假加入了 Grafana Labs](/blog/2019/08/09/meet-the-grafana-labs-team-tom-braack/)，对我们的发布流程做出了很大贡献。事情重新回到正轨，可以开始更频繁地发布 Loki 了。
+对我们所有人来说幸运的是，[sh0rez](https://github.com/sh0rez) 出现在这个项目里，并且[暑假加入了 Grafana Labs](https://grafana.com/blog/2019/08/09/meet-the-grafana-labs-team-tom-braack/)，对我们的发布流程做出了很大贡献。事情重新回到正轨，可以开始更频繁地发布 Loki 了。
 
 那么相比 0.1.0 有什么变化？很多！看[已合并的 PR](https://github.com/grafana/loki/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Apr+merged%3A2019-06-03..2019-08-02+) 时，我很快意识到数量多到没法逐个点名。我尽力把比较重要的改动汇总进了 [changelog](https://github.com/grafana/loki/blob/master/CHANGELOG.md#020-2019-08-02)，这里再说其中一部分。
 
@@ -36,15 +36,15 @@
 
 ### 特性
 
-[日志处理 pipeline](/docs/loki/latest/clients/promtail/pipelines) 继续变得更健壮。新增了一个 stage，可以用 Go 的模板语言操作字符串值。时间戳解析也做了改进，支持 Unix 单调递增时间戳，也支持没有年份或没有时区的日期（这在很多 syslog 格式里很常见）。
+[日志处理 pipeline](https://grafana.com/docs/loki/latest/clients/promtail/pipelines) 继续变得更健壮。新增了一个 stage，可以用 Go 的模板语言操作字符串值。时间戳解析也做了改进，支持 Unix 单调递增时间戳，也支持没有年份或没有时区的日期（这在很多 syslog 格式里很常见）。
 
 fluent 插件遇到了一些麻烦：一个命名冲突被解决了，另外还有依赖更新和 bug 修复。
 
-新增了一个 [Docker 插件](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，同时也支持读取 systemd journal。（这次改动还有一些打包问题没解决，所以目前只有[自己编译 promtail](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/) 才能用。）
+新增了一个 [Docker 插件](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)，同时也支持读取 systemd journal。（这次改动还有一些打包问题没解决，所以目前只有[自己编译 promtail](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/) 才能用。）
 
-[loki-canary](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/) 应用被引入，用来帮我们监控 Loki 存储日志的准确性。
+[loki-canary](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/) 应用被引入，用来帮我们监控 Loki 存储日志的准确性。
 
-日志的实时 tailing 和 [logcli](/docs/loki/latest/getting-started/logcli) 也在持续改进。
+日志的实时 tailing 和 [logcli](https://grafana.com/docs/loki/latest/getting-started/logcli) 也在持续改进。
 
 另外正如开头提到的，构建与发布工具做了大幅改进，既简化了 Makefile，也能自动生成多架构容器镜像和预编译二进制。
 
@@ -54,7 +54,7 @@ fluent 插件遇到了一些麻烦：一个命名冲突被解决了，另外还�
 
 更频繁的发布！我们继续推动 Loki 走向第一个 GA 版本，为了配合这个过程，我们把目标定在每两周到每周发布一次，具体取决于改动量。这应该能确保所有特性和贡献都体现在 changelog 里，也让人更容易跟上项目正在经历的快速改进。
 
-社区方面的工作也在推进，最近给项目补上了[治理文档](/docs/loki/latest/community/governance/)，并且计划启动定期的社区电话会议。
+社区方面的工作也在推进，最近给项目补上了[治理文档](https://grafana.com/docs/loki/latest/community/governance/)，并且计划启动定期的社区电话会议。
 
 ## 感谢！
 

@@ -30,8 +30,7 @@ Xline 是 CNCF 沙箱项目，目标是跨数据中心、跨云的强一致 KV �
 
 下图是这处瓶颈的成因：冲突检测要回答「新命令的键区间是否碰到池里任一条已存在的区间」，而池中的区间是无序堆积的，线性扫描无法提前剪枝。
 
-{{< figure src="/images/posts/cncf/873-interval-tree-implementation-in-xline/01-linear-vs-tree.svg"
-    caption="冲突检测的两种做法：线性扫描必须逐条比对全部 n 条命令，区间树则靠「按 low 有序 + 子树 max」把一侧子树整棵跳过。" >}}
+![冲突检测的两种做法：线性扫描必须逐条比对全部 n 条命令，区间树则靠「按 low 有序 + 子树 max」把一侧子树整棵跳过。](/images/posts/cncf/873-interval-tree-implementation-in-xline/01-linear-vs-tree.svg)
 
 ## 区间树实现简介
 

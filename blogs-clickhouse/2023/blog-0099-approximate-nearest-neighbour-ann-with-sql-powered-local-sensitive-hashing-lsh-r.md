@@ -100,7 +100,7 @@ _参见 [ANN benchmarks](https://ann-benchmarks.com/index.html)_
 
 整个流程可以概括成四步，下面依次用 SQL 实现：
 
-{{< figure src="/images/posts/clickhouse/blog-0099-approximate-nearest-neighbour-ann-with-sql-powered-local-sensitive-hashing-lsh-r/01-flow.svg" caption="LSH 版向量索引的两级结构：先用 128 组随机超平面把每个向量压成 UInt128 位签名，查询时以汉明距离在 13 MiB 的位列上做 PREWHERE 粗筛，只把命中的 granule 交给 1.5 GiB 的向量列做精确余弦重排。" >}}
+![LSH 版向量索引的两级结构：先用 128 组随机超平面把每个向量压成 UInt128 位签名，查询时以汉明距离在 13 MiB 的位列上做 PREWHERE 粗筛，只把命中的 granule 交给 1.5 GiB 的向量列做精确余弦重排。](/images/posts/clickhouse/blog-0099-approximate-nearest-neighbour-ann-with-sql-powered-local-sensitive-hashing-lsh-r/01-flow.svg)
 
 ### 定义平面
 
@@ -526,7 +526,7 @@ GROUP BY approx_distance ORDER BY approx_distance ASC
 * 过滤到距离 5 再按余弦距离重排，结果质量比按汉明距离排序更好。性能也更优，响应时间比暴力搜索快最多 10 倍。但结果质量在我们的搜索词上并不一致地稳健，这促使我们把最小距离提高到 10。
 * 按距离 10 过滤再按余弦距离重排，能稳定给出高质量结果。这种做法比标准余弦距离快 4 倍。
 
-{{< figure src="/images/posts/clickhouse/blog-0099-approximate-nearest-neighbour-ann-with-sql-powered-local-sensitive-hashing-lsh-r/02-compare.svg" caption="以 cat 为例的两条执行路径：暴力 cosine 扫描要读 2.70 GB、210 万行全部参与计算；LSH 层把 PREWHERE 距离条件压在 13 MiB 的位列上，只读约 48 MB 的窗口再重算精确 cosine，用一点召回率换 3–9 倍响应时间。" >}}
+![以 cat 为例的两条执行路径：暴力 cosine 扫描要读 2.70 GB、210 万行全部参与计算；LSH 层把 PREWHERE 距离条件压在 13 MiB 的位列上，只读约 48 MB 的窗口再重算精确 cosine，用一点召回率换 3–9 倍响应时间。](/images/posts/clickhouse/blog-0099-approximate-nearest-neighbour-ann-with-sql-powered-local-sensitive-hashing-lsh-r/02-compare.svg)
 
 ### 更简单的平面
 

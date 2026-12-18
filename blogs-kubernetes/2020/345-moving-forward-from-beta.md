@@ -22,7 +22,7 @@
 
 ---
 
-在 Kubernetes 中，特性遵循一条[定义好的生命周期](/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)。最初，它只是某个感兴趣的开发者眼中一闪的灵光。然后也许在线上讨论中被草草勾画，画在相当于「咖啡馆餐巾纸」的线上版本上。这些粗糙的工作通常会变成一份 [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/blob/master/keps/sig-architecture/0000-kep-process/README.md#kubernetes-enhancement-proposal-process)（KEP），从那之后通常就变成了代码。
+在 Kubernetes 中，特性遵循一条[定义好的生命周期](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-stages)。最初，它只是某个感兴趣的开发者眼中一闪的灵光。然后也许在线上讨论中被草草勾画，画在相当于「咖啡馆餐巾纸」的线上版本上。这些粗糙的工作通常会变成一份 [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/blob/master/keps/sig-architecture/0000-kep-process/README.md#kubernetes-enhancement-proposal-process)（KEP），从那之后通常就变成了代码。
 
 从 Kubernetes v1.20 及之后，我们会把重点放在帮助这些代码毕业为稳定特性上。
 
@@ -42,7 +42,7 @@
 
 KEP 跟踪的不只是代码改进。本质上，任何需要向更广泛社区传达的事情都值得写一份 KEP。话虽如此，大多数 KEP 还是覆盖 Kubernetes 特性（以及实现它们的代码）。
 
-你可能知道 [Ingress](/docs/concepts/services-networking/ingress/) 已经在 Kubernetes 里待了一段时间，但你是否意识到它其实在 2015 年就进入 beta 了？为了推动事情向前走，Kubernetes 架构特别兴趣小组（SIG Architecture）有一个新思路。
+你可能知道 [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 已经在 Kubernetes 里待了一段时间，但你是否意识到它其实在 2015 年就进入 beta 了？为了推动事情向前走，Kubernetes 架构特别兴趣小组（SIG Architecture）有一个新思路。
 
 ## 避免「永久 beta」
 
@@ -55,12 +55,11 @@ KEP 跟踪的不只是代码改进。本质上，任何需要向更广泛社区�
 
 如果某个 beta API 在三个 Kubernetes 版本之后仍未毕业到 GA，那么下一个 Kubernetes 版本将弃用该 API 版本。在发布窗口之后的第一个 Kubernetes 版本之后，REST API 没有继续停留在同一 beta 版本的选项。
 
-{{< figure src="/images/posts/kubernetes/345-moving-forward-from-beta/01-beta-countdown.svg"
-    caption="beta 倒计时的四个节点：进入 beta 即开始计时，三个版本内必须毕业或出新 beta；窗口后的第一个版本弃用，再过 9 个月移除。" >}}
+![beta 倒计时的四个节点：进入 beta 即开始计时，三个版本内必须毕业或出新 beta；窗口后的第一个版本弃用，再过 9 个月移除。](/images/posts/kubernetes/345-moving-forward-from-beta/01-beta-countdown.svg)
 
 ### 对你意味着什么
 
-如果你在用 Kubernetes，那么你很可能正在用某个 beta 特性。就像我说的，这类东西到处都是。除了 Ingress，你可能还在用 [CronJob](/docs/concepts/workloads/controllers/cron-jobs/)、[PodSecurityPolicy](/docs/concepts/policy/pod-security-policy/)，或者别的。还有更大的可能：你所在的控制平面至少启用了一个 beta 特性。
+如果你在用 Kubernetes，那么你很可能正在用某个 beta 特性。就像我说的，这类东西到处都是。除了 Ingress，你可能还在用 [CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)、[PodSecurityPolicy](https://kubernetes.io/docs/concepts/policy/pod-security-policy/)，或者别的。还有更大的可能：你所在的控制平面至少启用了一个 beta 特性。
 
 如果你在使用或生成使用 Ingress 这类 beta API 的 Kubernetes 清单，就需要计划修订它们。当前的 API 会按时间表被弃用（就是我前面提到的 9 个月），再经过 9 个月，那些被弃用的 API 会被移除。到那时，如果想跟 Kubernetes 保持同步，你应该已经完成迁移了。
 

@@ -22,15 +22,15 @@
 
 能效（energy efficiency）这个词常用来形容家电或灯泡。但放到商业里，确保你的销售团队——以及客户——把自己的精力用对地方，才是成功的关键。
 
-这正是 [Utilita](https://utilita.co.uk/) 得到的一条重要经验。Utilita 是英国第一家、也是唯一一家专做 Smart Pay As You Go 能源的供应商。通过使用 [Grafana Enterprise](/products/enterprise/)——以及它的一系列企业功能和插件——来监控销售、支付和客户支持，他们节省了时间和成本，并把省下来的钱（和有用的信息）传递给了客户。
+这正是 [Utilita](https://utilita.co.uk/) 得到的一条重要经验。Utilita 是英国第一家、也是唯一一家专做 Smart Pay As You Go 能源的供应商。通过使用 [Grafana Enterprise](https://grafana.com/products/enterprise/)——以及它的一系列企业功能和插件——来监控销售、支付和客户支持，他们节省了时间和成本，并把省下来的钱（和有用的信息）传递给了客户。
 
-他们在 2019 年接触到 Grafana，而把它作为全公司范围的监控与可视化解法落地并不复杂。Utilita 的 Web 开发经理 Adrian Goater 说，因为公司是基于 Oracle 的，[Oracle 插件](/grafana/plugins/grafana-oracle-datasource)让这件事变得容易。
+他们在 2019 年接触到 Grafana，而把它作为全公司范围的监控与可视化解法落地并不复杂。Utilita 的 Web 开发经理 Adrian Goater 说，因为公司是基于 Oracle 的，[Oracle 插件](https://grafana.com/grafana/plugins/grafana-oracle-datasource)让这件事变得容易。
 
 他表示，Utilita 现在使用 Grafana 的强度「相当高」，其中他们越来越依赖的一项能力是告警。随着业务增长、客户变多，告警已经成为一个格外重要的工具。
 
 Grafana 解决的一个大问题出在客户注册流程上。过去，Utilita 常常要等到潜在新客户在网上完成注册之后，才发现对方并不具备获得服务的资格。这带来了收入损失和资源浪费。现在，他们有了一个 dashboard，可以实时监控注册流程。
 
-{{< figure src="/images/posts/grafana/619-why-implementing-grafana-enterprise-was-a-bright-idea-for-u-k-energy-supplier-utilita/01-monitoring-flow.svg" caption="Utilita 的接入方式：不需要改造 Oracle 业务库，Oracle 数据源插件把查询结果直接喂给 Grafana 的 dashboard 与告警规则，业务团队看面板即可闭环。" >}}
+![Utilita 的接入方式：不需要改造 Oracle 业务库，Oracle 数据源插件把查询结果直接喂给 Grafana 的 dashboard 与告警规则，业务团队看面板即可闭环。](/images/posts/grafana/619-why-implementing-grafana-enterprise-was-a-bright-idea-for-u-k-energy-supplier-utilita/01-monitoring-flow.svg)
 
 团队还为 Grafana 告警找到了许多别的用法。比如，他们最常用的一块 dashboard 会在客户开始给支付卡充值、却在完成之前停下来时通知他们。他们还使用 dashboard map，从而能在客户打电话来之前就发现停电并开始修复。
 
@@ -50,9 +50,9 @@ Utilita 已经把 Grafana 的用途从单纯的监控工具，扩展成了提升
 
 「多亏了 Grafana，」Goater 说，「我们现在有能力快速、高效地增加额外的技术——数字产品——而且给业务带来的额外成本非常低。」
 
-想进一步了解 Utilita 如何使用 Grafana Enterprise，可以在[这里](/success/utilita/)查看完整的成功案例。
+想进一步了解 Utilita 如何使用 Grafana Enterprise，可以在[这里](https://grafana.com/success/utilita/)查看完整的成功案例。
 
-*我们[最近推出了 Grafana Enterprise Stack](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/)，这是我们为大型企业量身打造的自管理可观测性技术栈。[在这里了解更多产品信息](/products/enterprise/)，如果想试用，欢迎[联系我们](/contact?about=grafana-enterprise)。*
+*我们[最近推出了 Grafana Enterprise Stack](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/)，这是我们为大型企业量身打造的自管理可观测性技术栈。[在这里了解更多产品信息](https://grafana.com/products/enterprise/)，如果想试用，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise)。*
 
 ---
 

@@ -127,8 +127,7 @@ OAM 中的 **Component** 定义了应用的运行实例。不同类型的 **Comp
 
 下图是从应用声明到实际资源的路径，也是「抽象」这一层的落点：
 
-{{< figure src="/images/posts/cncf/357-kubevela-the-road-to-cloud-native-application-and-platform-engineering/01-model-to-resource.svg"
-    caption="KubeVela 的渲染链路：Application 中的 Component 与 Trait 由平台方定义的 X-Definition（CUE 模板）渲染成 Kubernetes 资源，再由 Workflow 按 dependsOn 交付，最后由控制器持续调谐。" >}}
+![KubeVela 的渲染链路：Application 中的 Component 与 Trait 由平台方定义的 X-Definition（CUE 模板）渲染成 Kubernetes 资源，再由 Workflow 按 dependsOn 交付，最后由控制器持续调谐。](/images/posts/cncf/357-kubevela-the-road-to-cloud-native-application-and-platform-engineering/01-model-to-resource.svg)
 
 *KubeVela 借助 CUE 为 Component 与 Trait 做模板化。*
 
@@ -144,8 +143,7 @@ OAM 中的 **Component** 定义了应用的运行实例。不同类型的 **Comp
 
 下图对比了两种抽象粒度，差别不在模板语法，而在「谁能改哪一层」：
 
-{{< figure src="/images/posts/cncf/357-kubevela-the-road-to-cloud-native-application-and-platform-engineering/02-abstraction-compare.svg"
-    caption="以整包为单位的模板化，与以 Component/Trait 类型为单位的抽象，区别在于职责边界：前者的参数面即整个 values.yaml，后者由平台方以 X-Definition 收口。" >}}
+![以整包为单位的模板化，与以 Component/Trait 类型为单位的抽象，区别在于职责边界：前者的参数面即整个 values.yaml，后者由平台方以 X-Definition 收口。](/images/posts/cncf/357-kubevela-the-road-to-cloud-native-application-and-platform-engineering/02-abstraction-compare.svg)
 
 *KubeVela 把抽象的实现交给平台工程师，应用开发者则用预定义好的 Component 与 Trait 类型来组合 Application。*
 

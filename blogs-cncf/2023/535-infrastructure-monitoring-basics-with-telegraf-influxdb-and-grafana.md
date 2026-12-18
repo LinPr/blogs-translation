@@ -90,8 +90,7 @@ Telegraf 是我们首选的开源数据采集 agent，专门为采集指标与�
 
 按设计，Telegraf 表现得像一条数据流水线：你可以在数据到达最终输出之前，让它流经不同的插件完成处理与聚合。下面这张架构图很好地展示了这一点。
 
-{{< figure src="/images/posts/cncf/535-infrastructure-monitoring-basics-with-telegraf-influxdb-and-grafana/01-telegraf-pipeline.svg"
-    caption="Telegraf 的插件流水线：input 负责拉/推采集与解析，processor 做聚合与转换，aggregator 汇总，最后经 output 写出。" >}}
+![Telegraf 的插件流水线：input 负责拉/推采集与解析，processor 做聚合与转换，aggregator 汇总，最后经 output 写出。](/images/posts/cncf/535-infrastructure-monitoring-basics-with-telegraf-influxdb-and-grafana/01-telegraf-pipeline.svg)
 
 在演讲的这个位置，我深入讲了 Telegraf 的最佳实践与初次部署。强烈推荐去看我们的 [InfluxDB University 的 Telegraf 课程](https://university.influxdata.com/courses/telegraf-basics-tutorial/)了解更多。
 
@@ -128,8 +127,7 @@ Grafana 是一个开源的数据可视化与监控平台。它允许用户创建
 
 你可以在[这里](https://github.com/InfluxCommunity/InfluxDB-3-Quick-Starts)找到完整面板。
 
-{{< figure src="/images/posts/cncf/535-infrastructure-monitoring-basics-with-telegraf-influxdb-and-grafana/02-tig-architecture.svg"
-    caption="TIG 栈的整体分层：Telegraf 采集侧按领域接不同插件，InfluxDB 3.0 用 Arrow/Parquet/DataFusion 单库承载三类信号，Grafana 经 FlightSQL 用 SQL 查询。" >}}
+![TIG 栈的整体分层：Telegraf 采集侧按领域接不同插件，InfluxDB 3.0 用 Arrow/Parquet/DataFusion 单库承载三类信号，Grafana 经 FlightSQL 用 SQL 查询。](/images/posts/cncf/535-infrastructure-monitoring-basics-with-telegraf-influxdb-and-grafana/02-tig-architecture.svg)
 
 ### OpenTelemetry
 

@@ -42,8 +42,7 @@ NVIDIA Device Plugin 带来的好处包括：
 3. GPU 健康监控，让 Kubernetes 能为 GPU 加速负载维持稳定性与可靠性。
 4. 资源分享，允许多个 Pod 共用同一块 GPU——在 GPU 既稀缺又昂贵的今天，这一点至关重要。
 
-{{< figure src="/images/posts/cncf/804-accelerating-machine-learning-with-gpus-in-kubernetes-using-the-nvidia-device-plugin/01-device-plugin-arch.svg"
-    caption="device plugin 位于 kubelet 与物理 GPU 之间：向下枚举设备并上报健康，向上把 GPU 暴露成 nvidia.com/gpu 扩展资源供调度器分配。" >}}
+![device plugin 位于 kubelet 与物理 GPU 之间：向下枚举设备并上报健康，向上把 GPU 暴露成 nvidia.com/gpu 扩展资源供调度器分配。](/images/posts/cncf/804-accelerating-machine-learning-with-gpus-in-kubernetes-using-the-nvidia-device-plugin/01-device-plugin-arch.svg)
 
 ## 安装与配置 NVIDIA Device Plugin
 
@@ -118,8 +117,7 @@ config:
 
 作为 GPU 共享的入门介绍，这些内容应该够你起步了。本系列第 2 篇会更详细地讨论高级配置与最佳实践。
 
-{{< figure src="/images/posts/cncf/804-accelerating-machine-learning-with-gpus-in-kubernetes-using-the-nvidia-device-plugin/02-sharing-mig-vs-mps.svg"
-    caption="隔离要求决定选型：需要硬隔离且硬件是 Ampere 或更新架构就上 MIG；只是想把闲置算力分给多个 Pod、且能容忍互相影响就用 MPS。" >}}
+![隔离要求决定选型：需要硬隔离且硬件是 Ampere 或更新架构就上 MIG；只是想把闲置算力分给多个 Pod、且能容忍互相影响就用 MPS。](/images/posts/cncf/804-accelerating-machine-learning-with-gpus-in-kubernetes-using-the-nvidia-device-plugin/02-sharing-mig-vs-mps.svg)
 
 ## 用 NVIDIA Device Plugin 为 Pod 分配 GPU
 

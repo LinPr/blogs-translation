@@ -153,8 +153,7 @@ registerInstrumentations({
 
 下图是移动端 tracer 的各部件与它们的分工：
 
-{{< figure src="/images/posts/cncf/886-how-to-add-otel-instrumentation-to-a-react-native-app/02-tracer-layers.svg"
-    caption="移动端 tracer 初始化的五个部件：Resource 描述环境、Provider 承载全局配置、SpanProcessor 批量缓冲、Exporter 通过 OTLP 发出、Propagator 负责把上下文写进 HTTP 头。" >}}
+![移动端 tracer 初始化的五个部件：Resource 描述环境、Provider 承载全局配置、SpanProcessor 批量缓冲、Exporter 通过 OTLP 发出、Propagator 负责把上下文写进 HTTP 头。](/images/posts/cncf/886-how-to-add-otel-instrumentation-to-a-react-native-app/02-tracer-layers.svg)
 
 ## 让 Tracer 更贴合 React 的用法
 
@@ -199,8 +198,7 @@ export default function RootLayout() {
 
 下图是从客户端到后端的完整链路：
 
-{{< figure src="/images/posts/cncf/886-how-to-add-otel-instrumentation-to-a-react-native-app/01-trace-path.svg"
-    caption="fetch 自动插桩产生客户端 span，BatchSpanProcessor 通过 OTLP 发给 collector，同时 W3C propagator 把 traceparent 写进请求头，使后端的 span 归入同一条 trace。" >}}
+![fetch 自动插桩产生客户端 span，BatchSpanProcessor 通过 OTLP 发给 collector，同时 W3C propagator 把 traceparent 写进请求头，使后端的 span 归入同一条 trace。](/images/posts/cncf/886-how-to-add-otel-instrumentation-to-a-react-native-app/01-trace-path.svg)
 
 ## 添加属性以捕获移动设备上下文
 

@@ -361,7 +361,7 @@ completionTokens 总数是 218，与 OpenAI 报告的输出 token 数一致。pr
 
 > 💡 **译注**：这一步「对账」比它看起来重要得多。LLM 的成本核算完全依赖 token 口径，而这个口径有三处常见偏差：一是 `tokenCount`（用户输入的原始 token）与 `promptTokens`（加上 system prompt、历史对话、工具定义之后实际送给模型的 token）**不是一回事**，两者混用会让成本算错；二是流式响应下 token 是分片累加的，重复写入会翻倍；三是多家 provider 对同一段文本的计数本就不同。所以文中用 OpenAI 官方用量面板作为基准来对齐，是唯一的可靠办法。另外注意 `toUInt32OrZero(...)` 的用法——日志属性是字符串，遇到缺失或脏值直接 `toUInt32` 会让整条查询报错，转成 0 才能做稳妥的 `sum`。
 
-{{< figure src="/images/posts/clickhouse/blog-0627-llm-observability-clickstack-mcp/01-flow.svg" caption="采集拓扑：LibreChat 与 MCP server 各自通过 OTLP 或独立 filelog collector 上报；日志经共享卷读取、用 transform 处理器按文件名回填 service.name，最终统一落在 ClickStack 的 ClickHouse 表中。" >}}
+![采集拓扑：LibreChat 与 MCP server 各自通过 OTLP 或独立 filelog collector 上报；日志经共享卷读取、用 transform 处理器按文件名回填 service.name，最终统一落在 ClickStack 的 ClickHouse 表中。](/images/posts/clickhouse/blog-0627-llm-observability-clickstack-mcp/01-flow.svg)
 
 ### 跟踪一个更复杂的 prompt
 

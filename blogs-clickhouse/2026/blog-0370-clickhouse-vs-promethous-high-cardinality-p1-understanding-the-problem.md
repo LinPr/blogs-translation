@@ -121,7 +121,7 @@ memSeries 里样本的管理方式也有一些重要细节。默认情况下，P
 
 这还没算上系统级的额外结构，比如让查询能按标签选择器找到序列的倒排索引。这个倒排索引实际上为每个标签名和值存了一份「包含该标签对的所有序列引用」的列表。基数增加时，这些 posting list 会变长，进一步增加内存开销，也让跨大量标签组合求值的查询更吃力。
 
-{{< figure src="/images/posts/clickhouse/blog-0370-clickhouse-vs-promethous-high-cardinality-p1-understanding-the-problem/01-flow.svg" caption="Prometheus 的写入路径：命中已有序列时只是便宜的 append，未命中则要在写路径上创建 memSeries，并由 Head block 以约两小时为窗口在内存里持有样本。" >}}
+![Prometheus 的写入路径：命中已有序列时只是便宜的 append，未命中则要在写路径上创建 memSeries，并由 Head block 以约两小时为窗口在内存里持有样本。](/images/posts/clickhouse/blog-0370-clickhouse-vs-promethous-high-cardinality-p1-understanding-the-problem/01-flow.svg)
 
 ### 把结构落到磁盘
 

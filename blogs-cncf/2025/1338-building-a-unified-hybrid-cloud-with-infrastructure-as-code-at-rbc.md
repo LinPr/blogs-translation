@@ -40,7 +40,7 @@
 
 下图是从 Git 提交到资源变更的完整路径，注意策略校验发生在「执行代理」之前——这意味着不合规的变更根本到不了 API：
 
-{{< figure src="/images/posts/cncf/1338-building-a-unified-hybrid-cloud-with-infrastructure-as-code-at-rbc/01-iac-pipeline.svg" caption="RBC 的 IaC 部署路径：模块与 GitOps 提供一致的工作流，策略即代码在部署前拦下风险，执行代理把实际调用限制在本区域。" >}}
+![RBC 的 IaC 部署路径：模块与 GitOps 提供一致的工作流，策略即代码在部署前拦下风险，执行代理把实际调用限制在本区域。](/images/posts/cncf/1338-building-a-unified-hybrid-cloud-with-infrastructure-as-code-at-rbc/01-iac-pipeline.svg)
 
 ### 安全且受控的部署
 
@@ -80,7 +80,7 @@ RBC 标准化了自己的 IaC 模块，并把它们与 GitOps 工作流紧密集
 
 下图把这层抽象画开：上面是一份声明式配置，下面被翻译成三种完全不同的底座：
 
-{{< figure src="/images/posts/cncf/1338-building-a-unified-hybrid-cloud-with-infrastructure-as-code-at-rbc/02-provider-abstraction.svg" caption="provider 抽象层：同一份 IaC schema 扇出到公有云、本地数据中心与传统平台，差异被收敛在 provider 实现里。" >}}
+![provider 抽象层：同一份 IaC schema 扇出到公有云、本地数据中心与传统平台，差异被收敛在 provider 实现里。](/images/posts/cncf/1338-building-a-unified-hybrid-cloud-with-infrastructure-as-code-at-rbc/02-provider-abstraction.svg)
 
 ### 成果与未来计划
 

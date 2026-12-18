@@ -229,8 +229,7 @@ kubectl apply -f peer-service-config.yaml
 
 整个链路只有一处需要改代码：给它一个挂好代理的 Session。下图把「一次 `hf_hub_download` 到底经过了几层」拆开来看：
 
-{{< figure src="/images/posts/cncf/604-hugging-face-accelerates-distribution-of-models-and-datasets-based-on-dragonfly/01-dragonfly-path.svg"
-    caption="一次 LFS 下载经过的五层：适配器只做协议改写与代理挂载，切片、peer 选择与回源判断都在 dfdaemon / scheduler 侧完成。" >}}
+![一次 LFS 下载经过的五层：适配器只做协议改写与代理挂载，切片、peer 选择与回源判断都在 dfdaemon / scheduler 侧完成。](/images/posts/cncf/604-hugging-face-accelerates-distribution-of-models-and-datasets-based-on-dragonfly/01-dragonfly-path.svg)
 
 > 💡 **译注**：为什么一个轻量的 `HTTPAdapter` 就能把流量导进 P2P 网络？关键在于 Dragonfly 的 `dfdaemon` 实现的是**普通 HTTP 代理**，而不是 TLS 中间人。LFS 下载原本走 `https://cdn-lfs.huggingface.co`，代理无法解密或改写信道内的内容，所以 Python 侧必须先把 scheme 换成 `http://`——请求从加密连接降级为明文 HTTP，代理才能看到完整的 URL 与 `Range` 头，进而把「一个 2.62 GB 的大文件」切成可被 peer 交换的 piece。也正因为把加密省掉了，`security.insecure` 与 `certs` 这些信任配置才需要谨慎对待：P2P 网络上传输的是未经 TLS 保护的模型权重，跨不可信网络部署时应当补上内部 TLS 或网络隔离。
 

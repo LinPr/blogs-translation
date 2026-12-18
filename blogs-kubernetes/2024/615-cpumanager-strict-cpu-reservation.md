@@ -22,11 +22,11 @@ CPU Manager 的 static policy 允许你用 `reservedSystemCPUs` 把一批核「�
 
 ---
 
-在 Kubernetes v1.32 中，经过多年的社区讨论，我们很高兴为 [CPU Manager static policy](/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 引入 `strict-cpu-reservation` 选项。该特性目前处于 alpha 阶段，相关策略默认隐藏。只有在你于集群中显式启用 alpha 行为后，才能使用该策略。
+在 Kubernetes v1.32 中，经过多年的社区讨论，我们很高兴为 [CPU Manager static policy](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options) 引入 `strict-cpu-reservation` 选项。该特性目前处于 alpha 阶段，相关策略默认隐藏。只有在你于集群中显式启用 alpha 行为后，才能使用该策略。
 
 ## 理解该特性
 
-CPU Manager 的 static policy 用于降低延迟或提升性能。`reservedSystemCPUs` 为操作系统系统守护进程和 Kubernetes 系统守护进程定义了一个明确的 CPU 集合。该选项是为 Telco/NFV 类用例设计的：在这类场景中，不受控的中断/定时器可能会影响工作负载性能。你可以用它为系统/Kubernetes 守护进程以及中断/定时器指定明确的 cpuset，这样系统上其余的 CPU 就可以被工作负载独占使用，受不受控中断/定时器的影响更小。关于该参数的更多细节可以查阅[显式保留的 CPU 列表](/docs/tasks/administer-cluster/reserve-compute-resources/#explicitly-reserved-cpu-list)页面。
+CPU Manager 的 static policy 用于降低延迟或提升性能。`reservedSystemCPUs` 为操作系统系统守护进程和 Kubernetes 系统守护进程定义了一个明确的 CPU 集合。该选项是为 Telco/NFV 类用例设计的：在这类场景中，不受控的中断/定时器可能会影响工作负载性能。你可以用它为系统/Kubernetes 守护进程以及中断/定时器指定明确的 cpuset，这样系统上其余的 CPU 就可以被工作负载独占使用，受不受控中断/定时器的影响更小。关于该参数的更多细节可以查阅[显式保留的 CPU 列表](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/#explicitly-reserved-cpu-list)页面。
 
 如果你想保护系统守护进程与中断处理，最直接的办法就是使用 `reservedSystemCPUs` 选项。
 
@@ -36,8 +36,7 @@ CPU Manager 的 static policy 用于降低延迟或提升性能。`reservedSyste
 
 下图对比了启用前后的差别：
 
-{{< figure src="/images/posts/kubernetes/615-cpumanager-strict-cpu-reservation/01-strict-vs-default.svg"
-    caption="未启用时保留核仍留在共享池 defaultCpuSet 里，突发负载可以越界使用；启用后保留核被从共享池剔除，工作负载无论 requests 还是 limits 都碰不到它们。" >}}
+![未启用时保留核仍留在共享池 defaultCpuSet 里，突发负载可以越界使用；启用后保留核被从共享池剔除，工作负载无论 requests 还是 limits 都碰不到它们。](/images/posts/kubernetes/615-cpumanager-strict-cpu-reservation/01-strict-vs-default.svg)
 
 > 💡 **译注**：为什么「预留」会名不副实？因为 kubelet 的 CPU 分配是**准入时的一次性记账**，账本上只有 requests：Guaranteed Pod 按整数核从独占池分配，其余所有 Pod 都从共享池（`defaultCpuSet`）取 CPU，而共享池默认是把整台机器的 CPU 减去独占分配后的结果——保留核也在其中。运行时并没有一个「工作负载不许超过 requests」的执行点，cgroup 的 CPU 限额是按 limits 设的，所以 limits 高于 requests 的 Pod 只要真的跑起来，就能把保留核的时间片用在业务上。`strict-cpu-reservation` 做的事情很朴素：直接把保留核从共享池里删掉，让越界在分配阶段就不可能发生，而不是等到运行阶段再拦。
 
@@ -94,7 +93,7 @@ reservedSystemCPUs: "0,32,1,33,16,48"
 
 ## 延伸阅读
 
-请查看[在节点上控制 CPU 管理策略](/docs/tasks/administer-cluster/cpu-management-policies/)任务页面，以进一步了解 CPU Manager，以及它与其他节点级资源管理器之间的关系。
+请查看[在节点上控制 CPU 管理策略](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/)任务页面，以进一步了解 CPU Manager，以及它与其他节点级资源管理器之间的关系。
 
 ## 参与其中
 

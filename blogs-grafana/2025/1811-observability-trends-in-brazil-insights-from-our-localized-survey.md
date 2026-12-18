@@ -21,7 +21,7 @@
 
 ---
 
-可观测性是一个不断演进的领域，这也是 Grafana Labs 首次推出年度[可观测性调研（Observability Survey）](/observability-survey/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)的巴西版本。这是我们为了更好地理解当地组织如何采用可观测性，并与该地区及海外不断壮大的 Grafana 社区分享这些信息所做努力的一部分。
+可观测性是一个不断演进的领域，这也是 Grafana Labs 首次推出年度[可观测性调研（Observability Survey）](https://grafana.com/observability-survey/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)的巴西版本。这是我们为了更好地理解当地组织如何采用可观测性，并与该地区及海外不断壮大的 Grafana 社区分享这些信息所做努力的一部分。
 
 本文将分享调研结果中的亮点，包括：
 
@@ -47,7 +47,7 @@
 
 ![柱状图展示巴西与全球的可观测性部署方式：仅 SaaS、主要 SaaS、大致均等、主要自管理、仅自管理](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1371x669%2Fa964989ae8%2Fbrazil-observability-setup.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
-如上图所示，巴西人更倾向于把部署在 SaaS 与自管理之间分摊，而世界其他地区更偏向 SaaS。组织转向 SaaS，是为了把底层平台的管理工作交给 Grafana Labs 这样的可观测性厂商，从而腾出精力改善系统的健康度与韧性。根据我们的全球 2025 可观测性调研，世界其他地区[正越来越多地转向 SaaS](/blog/2025/03/25/observability-survey-takeaways/?pg=survey-2025&plcmt=toc-cta-1#market-awareness-is-on-the-rise)，所以未来几年巴西是否会走上同样的路径值得关注。
+如上图所示，巴西人更倾向于把部署在 SaaS 与自管理之间分摊，而世界其他地区更偏向 SaaS。组织转向 SaaS，是为了把底层平台的管理工作交给 Grafana Labs 这样的可观测性厂商，从而腾出精力改善系统的健康度与韧性。根据我们的全球 2025 可观测性调研，世界其他地区[正越来越多地转向 SaaS](https://grafana.com/blog/2025/03/25/observability-survey-takeaways/?pg=survey-2025&plcmt=toc-cta-1#market-awareness-is-on-the-rise)，所以未来几年巴西是否会走上同样的路径值得关注。
 
 推动可观测性采用的另一个关键因素，是使用开源软件与开放标准来促成多种数据类型的流转与统一。巴西组织在自身工作流中优先考虑开放标准，这并不令人意外。总体而言，60% 的组织"主要"或"仅"使用开源许可，另有 21% 在 OSS 与商业许可之间大致平分。而大多数人都在某种程度上使用 Prometheus（71%）与 OpenTelemetry（61%）（两者都包含回答"正在调研"、"正在做 POC"、"已在生产使用"、"广泛使用"或"排他性使用"的受访者）。
 
@@ -73,7 +73,7 @@ Prometheus 与 OpenTelemetry 都是维护可观测性开放标准的关键，它
 
 对比上图你会发现，巴西组织在某种程度上使用 SLO（"正在调研"、"POC"、"生产使用"、"广泛使用"、"排他性使用"）的可能性远高于世界其他地区（93% vs. 73%）。FinOps 也是同样情况（85% vs. 55%）。
 
-我们认为 SLO 是[定义并达成可靠性目标的重要框架](/tags/grafana-slo/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)。当我们问及这些组织希望达成的最重要成果时，最常见的回答是缩短平均解决时间（44%），其次是更好的责任归属（22%）与减少告警噪音（21%）。
+我们认为 SLO 是[定义并达成可靠性目标的重要框架](https://grafana.com/tags/grafana-slo/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)。当我们问及这些组织希望达成的最重要成果时，最常见的回答是缩短平均解决时间（44%），其次是更好的责任归属（22%）与减少告警噪音（21%）。
 
 同时，FinOps 是一个新兴领域，能帮助你更好地理解与管理成本控制。在 Grafana Labs，我们对 FinOps 的潜力非常看好——我们最近采用了 FinOps 开放成本与用量规范（[FOCUS](https://focus.finops.org/)），这是一个社区驱动、面向云账单数据的开放标准——看到巴西对 FinOps 关注度提升，我们倍感鼓舞。
 
@@ -105,13 +105,13 @@ Prometheus 与 OpenTelemetry 都是维护可观测性开放标准的关键，它
 
 ## 关于本次调研
 
-本次调研于去年年底在圣保罗举办的 ObservabilityCON on the Road 上进行。（今年我们还会再去！[了解我们 11 月 4 日在圣保罗的活动](/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)。）共有 127 人参与，覆盖多种人群特征：
+本次调研于去年年底在圣保罗举办的 ObservabilityCON on the Road 上进行。（今年我们还会再去！[了解我们 11 月 4 日在圣保罗的活动](https://grafana.com/events/observabilitycon-on-the-road/2025/sao-paulo/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)。）共有 127 人参与，覆盖多种人群特征：
 
 - **角色**：受访者来自十几个不同角色，从个人贡献者到高管都有。最常被提及的角色是 SRE（28%）与平台团队（20%）。
 - **行业**：参与者来自 17 个不同行业，其中软件与科技（33%）占比最大，其次是媒体与娱乐（28%）。
 - **规模**：各种规模的公司都有参与，最常见的是员工超过 5,000 人的企业（35%）。
 
-我们的第三届年度可观测性调研包含了其中许多相同问题，在全球范围开展，共收到 1,255 位行业从业者的回答。想了解更多，请查看[主报告](/observability-survey/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)以及[交互式 dashboard](https://play.grafana.org/d/feg4yc4qw3wn4b/third-annual-observability-survey?pg=survey-2025&plcmt=toc-cta-2&orgId=1&from=2025-03-13T02:49:20.476Z&to=2025-03-14T02:49:20.476Z&timezone=utc&var-region=$__all&var-role=$__all&var-size=$__all&var-industry=$__all&var-filters=%60Reg)。
+我们的第三届年度可观测性调研包含了其中许多相同问题，在全球范围开展，共收到 1,255 位行业从业者的回答。想了解更多，请查看[主报告](https://grafana.com/observability-survey/?pg=observability-trends-in-brazil-insights-from-our-localized-survey&plcmt=in-text)以及[交互式 dashboard](https://play.grafana.org/d/feg4yc4qw3wn4b/third-annual-observability-survey?pg=survey-2025&plcmt=toc-cta-2&orgId=1&from=2025-03-13T02:49:20.476Z&to=2025-03-14T02:49:20.476Z&timezone=utc&var-region=$__all&var-role=$__all&var-size=$__all&var-industry=$__all&var-filters=%60Reg)。
 
 ---
 

@@ -55,20 +55,20 @@ OpenTelemetry 开发者体验 SIG 近期调查了社区，以更好地了解 SIG
 
 虽然后端或运维工作者占受访者的大多数，但移动端和浏览器也有所代表，见下图三：
 
-![问卷回复图表。问题：你的组织在可观测性旅程中的位置？](image3.png)
+![问卷回复图表。问题：你的组织在可观测性旅程中的位置？](<https://opentelemetry.io/blog/2025/devex-survey/image3.png)
 
-![问卷回复图表。问题：你在哪些平台上运行 OpenTelemetry？](image11.png)
+![问卷回复图表。问题：你在哪些平台上运行 OpenTelemetry？](<https://opentelemetry.io/blog/2025/devex-survey/image11.png)
 
-![问卷回复图表。问题：你使用哪些编程语言与 OpenTelemetry 配合？](image7.png)
+![问卷回复图表。问题：你使用哪些编程语言与 OpenTelemetry 配合？](<https://opentelemetry.io/blog/2025/devex-survey/image7.png)
 
-![问卷回复图表。问题：你通常从事哪类服务？](image9.png)
+![问卷回复图表。问题：你通常从事哪类服务？](<https://opentelemetry.io/blog/2025/devex-survey/image9.png)
 
 ### 文档
 
 结果显示，绝大多数人在开始使用 OpenTelemetry 时从网站和语言 GitHub 仓库获取第一手信息（75.1% 和 43.8%），25.1% 从其厂商的文档开始。然而，在与手动插桩、自动插桩和 SDK 设置相关的三个问题中，不清楚的文档排名第一。在 Collector 方面，它仅次于"配置 processors"排名第二。
 
 关于文档用户体验的更多细节可在终端用户 SIG 进行的
-[调查](/blog/2024/otel-docs-survey/)
+[调查](https://opentelemetry.io/blog/2024/otel-docs-survey/)
 结果中找到。
 
 ### Collector 使用
@@ -79,23 +79,23 @@ OpenTelemetry 开发者体验 SIG 近期调查了社区，以更好地了解 SIG
 （[https://github.com/open-telemetry/opentelemetry-collector/tree/main/cmd/builder](https://github.com/open-telemetry/opentelemetry-collector/tree/d25efc7e2f31a3ba5347d0725a22d7bed1b4015d/cmd/builder?from_branch=main)）
 来构建自定义镜像、不感兴趣，还是缺少相关文档。
 
-![问卷响应图表。问题：开始运维 OpenTelemetry Collector 有多复杂？](image10.png)
+![问卷响应图表。问题：开始运维 OpenTelemetry Collector 有多复杂？](<https://opentelemetry.io/blog/2025/devex-survey/image10.png)
 
-![问卷响应图表。问题：你在哪些环境中使用 OpenTelemetry Collector？](image6.png)
+![问卷响应图表。问题：你在哪些环境中使用 OpenTelemetry Collector？](<https://opentelemetry.io/blog/2025/devex-survey/image6.png)
 
-![问卷响应图表。问题：你使用哪种 Collector 发行版？](image4.png)
+![问卷响应图表。问题：你使用哪种 Collector 发行版？](<https://opentelemetry.io/blog/2025/devex-survey/image4.png)
 
 ### SDK 与插桩
 
 手动插桩和 SDK 入门略微偏向更困难。另一方面，自动插桩明确倾向于更容易入门。尽管自动插桩入门相对简单，但结果显示丰富遥测数据更为困难。
 
-![问卷响应图表。问题：你是否直接使用 OpenTelemetry SDK 或通过所用语言的厂商 SDK？](image1.png)
+![问卷响应图表。问题：你是否直接使用 OpenTelemetry SDK 或通过所用语言的厂商 SDK？](<https://opentelemetry.io/blog/2025/devex-survey/image1.png)
 
-![问卷响应图表。问题：使用 OpenTelemetry 手动插桩你的应用有多复杂？](image8.png)
+![问卷响应图表。问题：使用 OpenTelemetry 手动插桩你的应用有多复杂？](<https://opentelemetry.io/blog/2025/devex-survey/image8.png)
 
-![问卷响应图表。问题：开始使用 OpenTelemetry SDK 有多复杂？](image2.png)
+![问卷响应图表。问题：开始使用 OpenTelemetry SDK 有多复杂？](<https://opentelemetry.io/blog/2025/devex-survey/image2.png)
 
-![问卷响应图表。问题：开始使用自动插桩有多复杂？](image5.png)
+![问卷响应图表。问题：开始使用自动插桩有多复杂？](<https://opentelemetry.io/blog/2025/devex-survey/image5.png)
 
 ### 调试
 

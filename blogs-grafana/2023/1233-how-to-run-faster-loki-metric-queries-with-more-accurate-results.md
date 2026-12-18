@@ -27,7 +27,7 @@
 >
 > 如果你用的是更早版本的 Grafana，或者想理解这里的原理，请继续往下读；但如果你只想要简版结论，那就用 `[$__auto]`！
 
-今天我想聊指标查询（metric query）。更具体地说，我想聊一个重要的概念，它会让你的查询跑得更快、结果更准确，并让（像我这样的）[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 运维者开心很多。
+今天我想聊指标查询（metric query）。更具体地说，我想聊一个重要的概念，它会让你的查询跑得更快、结果更准确，并让（像我这样的）[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 运维者开心很多。
 
 Loki 里的一条指标查询长这样：
 
@@ -39,7 +39,7 @@ count_over_time({app=”foo”}[1m])
 
 如果你像我一样注意力短、已经觉得无聊了——我理解。如果这篇文章你只想带走一件事，那就是：
 
-- 写**范围查询（range query）**时——也就是 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 里的默认形式、产出图形结果的那种——查询里**永远使用** **`[$__interval]`**。
+- 写**范围查询（range query）**时——也就是 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 里的默认形式、产出图形结果的那种——查询里**永远使用** **`[$__interval]`**。
 - 写**即时查询（instant query）**时——产出单个结果的那种——查询里**永远使用** **`[$__range]`**。
 
 > *编者注：提醒一下，只有当你使用较旧版本的 Grafana 时，这才应该是你唯一的结论。*
@@ -62,7 +62,7 @@ count_over_time({app=”foo”}[1m])
 
 ## Loki：像 Prometheus，但面向日志
 
-Loki 的查询语言大部分来自 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)。事实上，除了少数例外，Loki 里的指标查询与 Prometheus 里的查询是完全一样的。
+Loki 的查询语言大部分来自 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)。事实上，除了少数例外，Loki 里的指标查询与 Prometheus 里的查询是完全一样的。
 
 那我们走一遍这些查询是怎么工作的。
 
@@ -74,7 +74,7 @@ Loki 的查询语言大部分来自 [Prometheus](/oss/prometheus/?pg=blog&plcmt=
 
 我们可以改方括号里的那个值；它叫 `range`。
 
-Grafana 有个[变量](/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)能让我们的生活轻松很多。这个变量会自动把时间选择器映射到这个 range 值上，所以如果我们从时间选择器里选 1h 或 6h，查询就会自动调整到这个范围。
+Grafana 有个[变量](https://grafana.com/docs/grafana/latest/dashboards/variables/?pg=blog&plcmt=body-txt)能让我们的生活轻松很多。这个变量会自动把时间选择器映射到这个 range 值上，所以如果我们从时间选择器里选 1h 或 6h，查询就会自动调整到这个范围。
 
 *注：字体不太好看清，但这个变量是美元符号、两个下划线、range。*
 

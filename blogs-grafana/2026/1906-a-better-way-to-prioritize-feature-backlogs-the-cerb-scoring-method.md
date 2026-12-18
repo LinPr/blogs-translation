@@ -23,7 +23,7 @@
 
 有几种半客观地处理这个问题的方式，包括 [RICE](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)——我们团队以前用的就是它。RICE 方法用四个指标量化功能优先级：reach（触达）、impact（影响）、confidence（信心）和 effort（投入）。这些指标被代入下面的公式生成 RICE 分：`(reach * impact * confidence) / effort`。RICE 分更高的项目在团队待办中应当享有更高优先级。
 
-我的团队构建 Grafana Cloud 的 [SLO](/blog/slos-a-guide-to-setting-and-benefiting-from-service-level-objectives/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text) 和 [Service Center](/blog/improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text) 产品。虽然 RICE 方法把排序过程量化了，但我们在使用中遇到了一些希望改进的问题。
+我的团队构建 Grafana Cloud 的 [SLO](https://grafana.com/blog/slos-a-guide-to-setting-and-benefiting-from-service-level-objectives/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text) 和 [Service Center](https://grafana.com/blog/improve-service-reliability-and-ops-culture-with-grafana-cloud-service-center/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text) 产品。虽然 RICE 方法把排序过程量化了，但我们在使用中遇到了一些希望改进的问题。
 
 这就是为什么我们创建了一个修订并简化过的评分方法，称为 CERB（customer impact、excitement、relative size、business impact）。CERB 帮助团队识别最有价值的工作，并用可量化的指标为排序决策提供依据。本文详述我们希望通过排序解决的问题，并说明 CERB 评分模型如何运作。
 
@@ -56,7 +56,7 @@
 
 ### 兴奋度（Excitement）
 
-Grafana Labs 是一家工程驱动的公司，我们希望构建团队为之兴奋的功能。我们最成功的功能往往[始于 hackathon 点子](/blog/grafana-labs-hackathon-projects-where-are-they-now/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text)或开源贡献。这一项代表团队对做这个功能的热情程度。
+Grafana Labs 是一家工程驱动的公司，我们希望构建团队为之兴奋的功能。我们最成功的功能往往[始于 hackathon 点子](https://grafana.com/blog/grafana-labs-hackathon-projects-where-are-they-now/?pg=a-better-way-to-prioritize-feature-backlogs-the-cerb-scoring-method&plcmt=in-text)或开源贡献。这一项代表团队对做这个功能的热情程度。
 
 - 1 = 我不想做这个
 - 2 = 不是我的菜，但如果是团队优先事项我会做

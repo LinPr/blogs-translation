@@ -21,7 +21,7 @@
 
 ---
 
-[VictoriaLogs 的发布！](/blog/victorialogs-release/)
+[VictoriaLogs 的发布！](https://victoriametrics.com/blog/victorialogs-release/)
 
 本文中，我们想分享这些亮点的总结。
 
@@ -37,9 +37,9 @@
 
 从 VictoriaMetrics [v1.90](https://docs.victoriametrics.com/victoriametrics/changelog/#v1900) 起可用
 
-更多内容见 [Graphite API 用法文档](https://docs.victoriametrics.com/victoriametrics/integrations/graphite/#graphite-api-usage) 和/或我们的[公告博客](/blog/graphite-query-language-opensource/)。
+更多内容见 [Graphite API 用法文档](https://docs.victoriametrics.com/victoriametrics/integrations/graphite/#graphite-api-usage) 和/或我们的[公告博客](https://victoriametrics.com/blog/graphite-query-language-opensource/)。
 
-[](/blog/graphite-query-language-opensource/)
+[](https://victoriametrics.com/blog/graphite-query-language-opensource/)
 
 ### 2. VictoriaMetrics 现在支持 Windows！
 
@@ -117,16 +117,16 @@ VictoriaLogs 由工程师为工程师打造，是我们新的开源可扩展日�
 
 - 在生产负载下，所需磁盘空间与内存最多比 ElasticSearch 少 10x
 - 比 ElasticSearch 与 Grafana Loki 更易配置与运维
-- [LogsQL](/products/logsql)：一门简单却强大的查询语言
+- [LogsQL](https://victoriametrics.com/products/logsql)：一门简单却强大的查询语言
 
 在这里获取全部细节：
 
-- [公告博客](/blog/victorialogs-release/)
-- [产品页](/products/victorialogs/)
+- [公告博客](https://victoriametrics.com/blog/victorialogs-release/)
+- [产品页](https://victoriametrics.com/products/victorialogs/)
 - [文档](https://docs.victoriametrics.com/victorialogs/)
-- [LogsQL 页面](/products/logsql/)
+- [LogsQL 页面](https://victoriametrics.com/products/logsql/)
 
-[](/products/victorialogs/)
+[](https://victoriametrics.com/products/victorialogs/)
 
 ## **Q2 VictoriaMetrics 线上 Meetup**
 
@@ -153,11 +153,11 @@ VictoriaLogs 由工程师为工程师打造，是我们新的开源可扩展日�
 
 补看我们最新的博客文章，如果你想在后续博客中看到某些主题，请告诉我们。
 
-- [VictoriaMetrics bolsters move from monitoring to observability with VictoriaLogs release](/blog/victorialogs-release/)
-- [Never-firing alerts: What they are and how to deal with them](/blog/never-firing-alerts/)
-- [How to use VictoriaMetrics for monitoring with Netdata Agent](/blog/using-victoriametrics-and-netdata/)
-- [Releasing Graphite Query Language in Open Source VictoriaMetrics](/blog/graphite-query-language-opensource/)
-- [Q1 Roadmap Review & Q2 2023 Look Ahead](/blog/q1-roadmap-review-2023/)
+- [VictoriaMetrics bolsters move from monitoring to observability with VictoriaLogs release](https://victoriametrics.com/blog/victorialogs-release/)
+- [Never-firing alerts: What they are and how to deal with them](https://victoriametrics.com/blog/never-firing-alerts/)
+- [How to use VictoriaMetrics for monitoring with Netdata Agent](https://victoriametrics.com/blog/using-victoriametrics-and-netdata/)
+- [Releasing Graphite Query Language in Open Source VictoriaMetrics](https://victoriametrics.com/blog/graphite-query-language-opensource/)
+- [Q1 Roadmap Review & Q2 2023 Look Ahead](https://victoriametrics.com/blog/q1-roadmap-review-2023/)
 
 这就是我们 2023 Q2 的总结！
 

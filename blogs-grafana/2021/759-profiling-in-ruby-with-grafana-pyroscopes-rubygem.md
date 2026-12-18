@@ -22,7 +22,7 @@
 
 *本文最初发表于 [pyroscope.io](http://pyroscope.io)。Grafana Labs 于 2023 年收购了 Pyroscope。*
 
-本文要讲的是如何用 Grafana Pyroscope 的 RubyGem 在 Ruby 里做持续性能剖析。关于这个 RubyGem 的更多信息，可以查阅我们的 [Ruby 文档](/docs/pyroscope/latest/configure-client/language-sdks/ruby/)。
+本文要讲的是如何用 Grafana Pyroscope 的 RubyGem 在 Ruby 里做持续性能剖析。关于这个 RubyGem 的更多信息，可以查阅我们的 [Ruby 文档](https://grafana.com/docs/pyroscope/latest/configure-client/language-sdks/ruby/)。
 
 ## 背景
 
@@ -99,8 +99,7 @@ docker-compose up --build
 
 下图是这条剖析链路的走向，也解释了 tag 为什么能一路带到查询端：
 
-{{< figure src="/images/posts/grafana/759-profiling-in-ruby-with-grafana-pyroscopes-rubygem/01-pipeline.svg"
-    caption="应用进程内的 RubyGem 周期性采样调用栈并打上 tag，上报到 Pyroscope server；查询端按 app 与 tag 切片，才画得出指定区域的火焰图。" >}}
+![应用进程内的 RubyGem 周期性采样调用栈并打上 tag，上报到 Pyroscope server；查询端按 app 与 tag 切片，才画得出指定区域的火焰图。](/images/posts/grafana/759-profiling-in-ruby-with-grafana-pyroscopes-rubygem/01-pipeline.svg)
 
 ## 性能瓶颈在哪？
 
@@ -140,8 +139,7 @@ docker-compose up --build
 - 给 staging / production 环境打 tag
 - 给测试套件的不同部分打 tag
 
-{{< figure src="/images/posts/grafana/759-profiling-in-ruby-with-grafana-pyroscopes-rubygem/02-tag-scope.svg"
-    caption="静态 tag 在初始化时写一次、跟着实例活到底；动态 tag 只覆盖一段代码块，进出块自动增删——两者的作用范围决定了它们能回答哪一类问题。" >}}
+![静态 tag 在初始化时写一次、跟着实例活到底；动态 tag 只覆盖一段代码块，进出块自动增删——两者的作用范围决定了它们能回答哪一类问题。](/images/posts/grafana/759-profiling-in-ruby-with-grafana-pyroscopes-rubygem/02-tag-scope.svg)
 
 ## 未来路线图
 

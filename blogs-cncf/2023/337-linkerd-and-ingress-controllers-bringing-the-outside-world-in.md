@@ -43,8 +43,7 @@
 
 Linkerd 通常能与绝大多数 ingress controller 良好配合——你可以自由选择最适合自己的用户和应用的那一个。原因在于：对 Linkerd 来说，ingress controller 只是网格里另一个工作负载；而对 ingress controller 来说，Linkerd（通常）是不可见的。
 
-{{< figure src="/images/posts/cncf/337-linkerd-and-ingress-controllers-bringing-the-outside-world-in/01-ingress-path.svg"
-    caption="流量进入集群的路径：ingress controller 被注入到网格里，出方向由 Linkerd 代理接管，入方向则按需跳过端口以保留客户端 IP。" >}}
+![流量进入集群的路径：ingress controller 被注入到网格里，出方向由 Linkerd 代理接管，入方向则按需跳过端口以保留客户端 IP。](/images/posts/cncf/337-linkerd-and-ingress-controllers-bringing-the-outside-world-in/01-ingress-path.svg)
 
 ### ingress controller 只是网格里另一个工作负载
 
@@ -82,8 +81,7 @@ spec:
 
 Linkerd 期望发往某个 Service 的连接先送到该 Service 的 IP 地址，而*不是*直接送到它的某个 endpoint。你的 ingress controller 可能需要专门配置才能做到这一点。有些 ingress controller *只能*路由到 endpoints：这些就得用 `linkerd.io/inject: ingress` 而不是 `linkerd.io/inject: enabled` 来注入——但若有可能，把 ingress controller 配置成路由到 Service 要好得多。
 
-{{< figure src="/images/posts/cncf/337-linkerd-and-ingress-controllers-bringing-the-outside-world-in/02-service-vs-endpoints.svg"
-    caption="两种路由目标的差别：路由到 Service 时 Linkerd 在客户端侧完成服务发现；路由到 Endpoints 则绕过 Service，需要降级为 ingress 注入模式。" >}}
+![两种路由目标的差别：路由到 Service 时 Linkerd 在客户端侧完成服务发现；路由到 Endpoints 则绕过 Service，需要降级为 ingress 注入模式。](/images/posts/cncf/337-linkerd-and-ingress-controllers-bringing-the-outside-world-in/02-service-vs-endpoints.svg)
 
 > 💡 **译注**：为什么 Linkerd 一定要走 Service IP？因为它的服务发现（以及基于目标 Service 的策略、指标、mTLS 身份）都发生在「出站连接要发往哪个 Service」这一步。若 controller 自己把 Pod IP 解析出来，Linkerd 只看到「发往某个 IP:port 的连接」，Service 这一层的语义就丢了，只能退化成 `ingress` 模式——代价是入站流量也全量经过代理，客户端 IP 与端口跳过等配置随之失效。
 

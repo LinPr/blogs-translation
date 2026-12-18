@@ -20,7 +20,7 @@
 
 ---
 
-2023 年 2 月 1 日（星期三），[OpenTelemetry 终端用户工作组](/community/end-user/)举办了一场 Observability Abstract Workshop（可观测性摘要写作工作坊）。活动旨在帮助那些初涉演讲、有意提交可观测性主题小组讨论或演讲的人。工作坊邀请了 OpenTelemetry 社区成员 [Reese Lee](https://github.com/reese-lee)、[Daniel Kim](https://github.com/lazyplatypus)、[Rynn Mancuso](https://github.com/musingvirtual)、[Juraci Paixão Kröhling](https://github.com/jpkrohling) 和 [Adriana Villela](https://github.com/avillela) 分享经验与建议。
+2023 年 2 月 1 日（星期三），[OpenTelemetry 终端用户工作组](https://opentelemetry.io/community/end-user/)举办了一场 Observability Abstract Workshop（可观测性摘要写作工作坊）。活动旨在帮助那些初涉演讲、有意提交可观测性主题小组讨论或演讲的人。工作坊邀请了 OpenTelemetry 社区成员 [Reese Lee](https://github.com/reese-lee)、[Daniel Kim](https://github.com/lazyplatypus)、[Rynn Mancuso](https://github.com/musingvirtual)、[Juraci Paixão Kröhling](https://github.com/jpkrohling) 和 [Adriana Villela](https://github.com/avillela) 分享经验与建议。
 
 以下是工作坊主要要点的小结。无论你是身经百战的讲者还是刚起步的新人，这份指南都能提供一些技巧，帮助你把演讲投稿做到最好，提高被选中的概率。
 

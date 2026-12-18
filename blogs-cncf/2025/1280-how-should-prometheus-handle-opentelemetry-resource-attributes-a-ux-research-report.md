@@ -39,8 +39,7 @@ OpenTelemetry（OTel）里有个东西叫 [resource](https://opentelemetry.io/do
 
 下图把这两类路线的成本位置摊开来对比：
 
-{{< figure src="/images/posts/cncf/1280-how-should-prometheus-handle-opentelemetry-resource-attributes-a-ux-research-report/01-three-approaches.svg"
-    caption="提升属性把成本压在写入侧（全量映射是 cardinality，手动提升是人力），target_info + join 把成本压在查询侧——三种方案都没有消除成本，只是换了个位置。" >}}
+![提升属性把成本压在写入侧（全量映射是 cardinality，手动提升是人力），target_info + join 把成本压在查询侧——三种方案都没有消除成本，只是换了个位置。](/images/posts/cncf/1280-how-should-prometheus-handle-opentelemetry-resource-attributes-a-ux-research-report/01-three-approaches.svg)
 
 研究目标有三个：
 

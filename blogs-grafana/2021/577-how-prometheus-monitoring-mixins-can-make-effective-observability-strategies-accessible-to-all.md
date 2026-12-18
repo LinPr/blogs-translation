@@ -21,13 +21,13 @@
 
 ---
 
-三年前，Tom Wilkie 和 Frederic Branczyk [勾勒出](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)了 [Prometheus monitoring mixins](https://monitoring.mixins.dev/) 的想法。这是一种基于 jsonnet 的包格式，用来把逻辑相关的 Grafana dashboard 与 [Prometheus](/oss/prometheus/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text) 告警和规则分组、分发。其[前提](https://docs.google.com/document/d/1A9xvzwqnFVSOZ5fD3blKODXfsat5fg6ZhnKu9LK3lB4/edit)[是](https://docs.google.com/document/d/1oXfthGcAOMriy7PEqrq_E8ecz1U_Jyn3QYqEWoHN7S8/edit#)：可观测性世界需要一种机制，让系统作者不仅能把指标吐出来，还能给出「怎么用这些指标正确监控这套系统」的指引。
+三年前，Tom Wilkie 和 Frederic Branczyk [勾勒出](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)了 [Prometheus monitoring mixins](https://monitoring.mixins.dev/) 的想法。这是一种基于 jsonnet 的包格式，用来把逻辑相关的 Grafana dashboard 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text) 告警和规则分组、分发。其[前提](https://docs.google.com/document/d/1A9xvzwqnFVSOZ5fD3blKODXfsat5fg6ZhnKu9LK3lB4/edit)[是](https://docs.google.com/document/d/1oXfthGcAOMriy7PEqrq_E8ecz1U_Jyn3QYqEWoHN7S8/edit#)：可观测性世界需要一种机制，让系统作者不仅能把指标吐出来，还能给出「怎么用这些指标正确监控这套系统」的指引。
 
 为这个前提服务，mixin 引入的最重要的一件事，是借助 jsonnet 让用户能够通过注入和覆盖变量，即时定制 mixin。能注入、能覆盖，上游作者才可能做出有用的对象，而不必先替你决定——比如你的 etcd 集群到底该有 3 个还是 5 个节点。
 
 这件事的重要性此后只增不减。云原生的爆发式增长仍在继续，随之而来的是生产系统复杂度和数量的单调增长。除了最大的那些玩家，这种增长把有效的可观测性策略推得越来越远，运维信心也一并远去。mixin 有潜力缓解甚至逆转这一趋势：把这份责任中属于开源的那部分交还给开源社区本身，而不是要求每个组织一遍又一遍地重复造同一批运维产物。
 
-而且 mixin 是管用的！[Kubernetes mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin) 立下了 mixin 的水位线，证明这个方法从根本上能扛住 Kubernetes 那种高耸的复杂度。我们在 Grafana Labs 广泛使用 mixin。借助 [Tanka](/oss/tanka/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)，我们用 mixin 管理云平台上大量的 o11y 对象。它们也支撑着[让 Grafana Cloud 上的 metrics、logs、traces 能快速上手的那些集成](/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)——而且我们现在正以越来越快的节奏发布它们！
+而且 mixin 是管用的！[Kubernetes mixin](https://github.com/kubernetes-monitoring/kubernetes-mixin) 立下了 mixin 的水位线，证明这个方法从根本上能扛住 Kubernetes 那种高耸的复杂度。我们在 Grafana Labs 广泛使用 mixin。借助 [Tanka](https://grafana.com/oss/tanka/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)，我们用 mixin 管理云平台上大量的 o11y 对象。它们也支撑着[让 Grafana Cloud 上的 metrics、logs、traces 能快速上手的那些集成](https://grafana.com/blog/2021/01/13/how-to-get-started-quickly-with-metrics-logs-and-traces-using-grafana-cloud-integrations/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)——而且我们现在正以越来越快的节奏发布它们！
 
 但 mixin 的「长尾」……嗯，既没有我们希望的那么长，也没有那么自然生长。我们知道的那些 mixin，大多出自 Tom、Fred，或者认识他们、和他们共事的人。如果 mixin 真要在现实意义上抵消云原生持续的复杂度爆炸，这一点必须改变。
 
@@ -39,8 +39,7 @@
 
 第一，产出 mixin 既不算难到可怕，也谈不上轻松。[mixtool](https://github.com/monitoring-mixins/mixtool) 能帮忙做点脚手架和 CI 检查，但 jsonnet 大体上还是一个以文本为中心的工作流。用户得自己想办法搭出一个能跑的环境，在里面创建并测试规则、dashboard 和告警。如果要从 Jupyter notebook 这类交互式数据科学工具的关键作用里学到什么教训，那就是：我们不能指望人们在无法立即看到自己操作效果的情况下，还能愉快地查询、处理、操作数据。
 
-{{< figure src="/images/posts/grafana/577-how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all/01-mixin-lifecycle.svg"
-    caption="mixin 的生产与消费链路：作者写 jsonnet 库，mixtool 做 lint 与单元测试，消费方注入变量渲染成 dashboard JSON 与规则 YAML，最后落到 Grafana 与 Prometheus。链路越往右，越依赖本地知识。" >}}
+![mixin 的生产与消费链路：作者写 jsonnet 库，mixtool 做 lint 与单元测试，消费方注入变量渲染成 dashboard JSON 与规则 YAML，最后落到 Grafana 与 Prometheus。链路越往右，越依赖本地知识。](/images/posts/grafana/577-how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all/01-mixin-lifecycle.svg)
 
 消费 mixin 也有类似的麻烦。以文本为中心，意味着我们要求用户在脑子里把 jsonnet 求值成 dashboard JSON 和规则/告警 YAML，再预判把这些应用到 Grafana 和 Prometheus 之后会产生什么效果。哪怕对最懂行的人来说，这都是不小的认知负担；对我们其余人来说，真的需要在批准一个 PR 之前先看到应用后的效果，才敢说有信心。
 
@@ -62,7 +61,7 @@
 
 这可能意味着要离开 jsonnet（[CUE](https://cuelang.org/)，有人要吗？）。也可能不是！我们会边做边学、边分享，并把这一切带给更广的开源 mixin 社区。毕竟 mixin 不是只属于我们、可以由我们单方面改变的。
 
-就个人而言，我对一种可能性相当兴奋：我们新的 [Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=in-text) [免费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)能面向开源作者支撑起完整的 mixin 开发生命周期——「把 Grafana 当 IDE 用！」我们认为这里有巨大的潜力，既能减轻运维负担，也能让整个可观测性学科对每个写软件的人更可及。让我们[把指标民主化](/blog/2015/09/30/democratize-metrics-what-does-it-mean?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)吧！
+就个人而言，我对一种可能性相当兴奋：我们新的 [Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text) [免费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)能面向开源作者支撑起完整的 mixin 开发生命周期——「把 Grafana 当 IDE 用！」我们认为这里有巨大的潜力，既能减轻运维负担，也能让整个可观测性学科对每个写软件的人更可及。让我们[把指标民主化](https://grafana.com/blog/2015/09/30/democratize-metrics-what-does-it-mean?pg=how-prometheus-monitoring-mixins-can-make-effective-observability-strategies-accessible-to-all&plcmt=in-text)吧！
 
 ---
 

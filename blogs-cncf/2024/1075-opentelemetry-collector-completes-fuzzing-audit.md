@@ -52,8 +52,7 @@ Collector 的 fuzz 测试仍在进行，因此项目的新改动也能被测试�
 
 整套流程的实际形态是一个持续闭环，而不是一次性的审计：
 
-{{< figure src="/images/posts/cncf/1075-opentelemetry-collector-completes-fuzzing-audit/01-fuzzing-loop.svg"
-    caption="Collector 的 fuzz 测试闭环：接入 OSS-Fuzz 后由 49 个测试持续产出 crash 信号，上游修复后回注，审计完成后循环仍在运行。" >}}
+![Collector 的 fuzz 测试闭环：接入 OSS-Fuzz 后由 49 个测试持续产出 crash 信号，上游修复后回注，审计完成后循环仍在运行。](/images/posts/cncf/1075-opentelemetry-collector-completes-fuzzing-audit/01-fuzzing-loop.svg)
 
 想更深入了解审计过程，可以看[已发布的摘要](https://github.com/open-telemetry/community/blob/main/reports/ADA_Logics-collector-fuzzing-audit-2024.pdf)。
 

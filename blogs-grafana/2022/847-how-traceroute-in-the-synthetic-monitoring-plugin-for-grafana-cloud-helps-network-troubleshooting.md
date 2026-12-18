@@ -19,7 +19,7 @@
 
 ---
 
-[Grafana Cloud](/products/cloud?pg=blog%20placement&plcmt=in-text) 里可用的强大工具之一就是 [Synthetic Monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)，这是一种黑盒监控方案，能提供其他方式很难获得的洞察。它从外部、从世界各地观测应用的性能与可用性，从而给你一个不同的视角。于是你就能建立起对终端用户真实体验的理解。
+[Grafana Cloud](https://grafana.com/products/cloud?pg=blog%20placement&plcmt=in-text) 里可用的强大工具之一就是 [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)，这是一种黑盒监控方案，能提供其他方式很难获得的洞察。它从外部、从世界各地观测应用的性能与可用性，从而给你一个不同的视角。于是你就能建立起对终端用户真实体验的理解。
 
 但 Synthetic Monitoring 再强大也有局限。由于采集到的数据来自穿越公网的请求，你拿不到传统白盒监控工具里那些信息。
 
@@ -37,8 +37,7 @@
 
 下图示意一次 traceroute check 的输出是如何形成的：
 
-{{< figure src="/images/posts/grafana/847-how-traceroute-in-the-synthetic-monitoring-plugin-for-grafana-cloud-helps-network-troubleshooting/01-traceroute-path.svg"
-    caption="check 从探针发起，逐跳递增 TTL 得到路径；路径变化反映路由抖动，最后一个能回包的跳决定了故障位置。" >}}
+![check 从探针发起，逐跳递增 TTL 得到路径；路径变化反映路由抖动，最后一个能回包的跳决定了故障位置。](/images/posts/grafana/847-how-traceroute-in-the-synthetic-monitoring-plugin-for-grafana-cloud-helps-network-troubleshooting/01-traceroute-path.svg)
 
 ## 价值所在
 
@@ -48,9 +47,9 @@ traceroute 是深挖网络问题的理想工具，因为它能告诉你终端用
 
 我们正在积极收集 traceroute 下一步该往哪走的反馈，欢迎在 [GitHub](https://github.com/grafana/synthetic-monitoring-app) 或[社区论坛](https://community.grafana.com/?pg=how-traceroute-in-the-synthetic-monitoring-plugin-for-grafana-cloud-helps-network-troubleshooting&plcmt=in-text)告诉我们它用起来怎么样。
 
-想进一步了解 Synthetic Monitoring，可以看[文档](/docs/grafana-cloud/synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)、[插件安装指南](/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog%2Bplacement%3Dbody-txt&tab=installation&plcmt=in-text)，或者观看我们的[网络研讨会](/go/webinar/introducing-synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)。
+想进一步了解 Synthetic Monitoring，可以看[文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)、[插件安装指南](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog%2Bplacement%3Dbody-txt&tab=installation&plcmt=in-text)，或者观看我们的[网络研讨会](https://grafana.com/go/webinar/introducing-synthetic-monitoring/?pg=blog%20placement&plcmt=in-text)。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及覆盖各种用例的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog%20placement&plcmt=in-text)！*
+*Grafana Cloud 是上手 metrics、logs、traces 与 dashboard 最省事的方式。我们提供慷慨的永久免费额度，以及覆盖各种用例的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog%20placement&plcmt=in-text)！*
 
 ## 总结
 

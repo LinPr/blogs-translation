@@ -38,8 +38,7 @@ Kitex Proxyless 指的是：Kitex 服务可以绕过 Envoy sidecar 直接与 ist
 
 下图对比两种数据面形态——控制面是同一套 istiod，差别只在于谁来翻译规则：
 
-{{< figure src="/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/01-proxy-vs-proxyless.svg"
-    caption="Proxy 模式把 xDS 规则交给 sidecar 里的 Envoy 执行，业务进程与治理逻辑解耦但多了一跳和一份资源；Proxyless 把这层翻译搬进 RPC 框架内部，控制面不变、数据面变薄。" >}}
+![Proxy 模式把 xDS 规则交给 sidecar 里的 Envoy 执行，业务进程与治理逻辑解耦但多了一跳和一份资源；Proxyless 把这层翻译搬进 RPC 框架内部，控制面不变、数据面变薄。](/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/01-proxy-vs-proxyless.svg)
 
 ### 流量路由
 
@@ -66,8 +65,7 @@ Kitex Proxyless 指的是：Kitex 服务可以绕过 Envoy sidecar 直接与 ist
 
 可以看到，流量路由就是一个按某种规则选出对应 SubCluster 的过程：
 
-{{< figure src="/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/02-xds-router-chain.svg"
-    caption="xDS Router MW 只负责「选哪一组实例」，把结果写进 EndpointInfo.Tag；真正挑具体实例仍是负载均衡器的活。两者的分界正是这套设计的可扩展之处。" >}}
+![xDS Router MW 只负责「选哪一组实例」，把结果写进 EndpointInfo.Tag；真正挑具体实例仍是负载均衡器的活。两者的分界正是这套设计的可扩展之处。](/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/02-xds-router-chain.svg)
 
 ## 2. 泳道
 
@@ -145,8 +143,7 @@ Kitex Proxyless 指的是：Kitex 服务可以绕过 Envoy sidecar 直接与 ist
 
 下图把两条泳道画在一起，实线是 Base lane、虚线是 Branch lane：
 
-{{< figure src="/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/03-traffic-lane.svg"
-    caption="网关只染一次色（uid=100 → baggage env=dev），productpage 只负责透传；之后 reviews 与 ratings 各自按 Baggage 决定落在哪个 SubCluster，这才构成一条完整的泳道。" >}}
+![网关只染一次色（uid=100 → baggage env=dev），productpage 只负责透传；之后 reviews 与 ratings 各自按 Baggage 决定落在哪个 SubCluster，这才构成一条完整的泳道。](/images/posts/cncf/292-kitex-proxyless-practice-traffic-lane-implementation-with-istio-and-opentelemetry/03-traffic-lane.svg)
 
 ### 流量染色
 

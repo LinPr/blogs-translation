@@ -51,8 +51,7 @@ user namespace 是 Linux 的一项特性，它把容器内的用户和组标识�
 
 下图是一次具体映射的展开——注意映射的粒度是「每个容器一段区间」：
 
-{{< figure src="/images/posts/kubernetes/536-userns-alpha/01-uid-mapping.svg"
-    caption="容器 A 和容器 B 内部的 UID 0 都是 root，但在宿主机上分别是 100000 和 200000，两段区间互不重叠。所以「容器 A 的 root 能碰容器 B 的文件」这件事，在宿主机权限检查这一关就断了。" >}}
+![容器 A 和容器 B 内部的 UID 0 都是 root，但在宿主机上分别是 100000 和 200000，两段区间互不重叠。所以「容器 A 的 root 能碰容器 B 的文件」这件事，在宿主机权限检查这一关就断了。](/images/posts/kubernetes/536-userns-alpha/01-uid-mapping.svg)
 
 ## 1.28 的变化
 
@@ -72,8 +71,7 @@ Rodrigo 做了一个演示，利用 [CVE 2022-0492](https://unit42.paloaltonetwo
 
 > 💡 **译注**：为什么这个特性被反复强调成「几乎零成本」？因为容器里的进程绝大多数并不真的需要 root——它们只是习惯了以 root 启动，然后做几件其实可以在非特权下完成的事（读挂载进来的配置、绑一个 >1024 的端口）。user namespace 不需要你改 Dockerfile 或应用代码，它只是把「容器内是 root」这件事实重新解释成「在宿主机上是别人」。这也解释了为什么它对 CVE 有效：多数容器逃逸利用的是「逃逸之后拥有宿主机 root」这个前提，一旦这个前提被拆掉，漏洞本身可能还在，但利用链的后半段没东西可拿了。
 
-{{< figure src="/images/posts/kubernetes/536-userns-alpha/02-escape-privileges.svg"
-    caption="同一个 HIGH 级 CVE，在两种配置下的后果不在一个量级。左列是当前多数集群的默认状态：容器内 root 就是宿主机 root，授予的 capability 也在宿主机上生效。" >}}
+![同一个 HIGH 级 CVE，在两种配置下的后果不在一个量级。左列是当前多数集群的默认状态：容器内 root 就是宿主机 root，授予的 capability 也在宿主机上生效。](/images/posts/kubernetes/536-userns-alpha/02-escape-privileges.svg)
 
 ## 节点系统要求
 

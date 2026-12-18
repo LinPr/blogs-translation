@@ -20,9 +20,9 @@
 
 ---
 
-![建在海滨山背景中的高脚屋](house-on-stilts.jpg)
+![建在海滨山背景中的高脚屋](https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/house-on-stilts.jpg)
 
-[OpenTelemetry Collector](/docs/collector) 是我最喜欢的 OpenTelemetry（OTel）组件之一。它是一个灵活而强大的数据管道，允许你从一个或多个来源接收 OTel 数据，对其进行转换（包括批处理、过滤和脱敏），并导出到一个或多个可观测性后端进行分析。它是厂商中立的。它是可扩展的，意味着你可以为它创建自己的自定义组件。有什么理由不喜欢呢？
+[OpenTelemetry Collector](https://opentelemetry.io/docs/collector) 是我最喜欢的 OpenTelemetry（OTel）组件之一。它是一个灵活而强大的数据管道，允许你从一个或多个来源接收 OTel 数据，对其进行转换（包括批处理、过滤和脱敏），并导出到一个或多个可观测性后端进行分析。它是厂商中立的。它是可扩展的，意味着你可以为它创建自己的自定义组件。有什么理由不喜欢呢？
 
 不幸的是，就像许多工具一样，也很容易陷入一些坏习惯。今天，我将深入探讨五个 OpenTelemetry Collector 反模式，以及如何避免它们。让我们开始吧！
 
@@ -34,13 +34,13 @@
 
 Collector 有两种部署模式：agent 模式和 gateway 模式，两者都需要。
 
-在 [agent 模式](/docs/collector/deploy/agent/) 下，Collector 位于应用旁边或与应用同一主机上。
+在 [agent 模式](https://opentelemetry.io/docs/collector/deploy/agent/) 下，Collector 位于应用旁边或与应用同一主机上。
 
-![OTel Collector Agent 模式](otel-collector-agent.png)
+![OTel Collector Agent 模式](https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/otel-collector-agent.png)
 
-在 [gateway 模式](/docs/collector/deploy/gateway/) 下，遥测数据被发送到负载均衡器，负载均衡器再决定如何在一个 Collector 池中分配负载。由于你有一个 Collector 池，如果池中一个 Collector 故障，池中的其他 Collector 可以接管。这保证数据无中断地流向你的目的地。Gateway 模式通常按集群、数据中心或区域部署。
+在 [gateway 模式](https://opentelemetry.io/docs/collector/deploy/gateway/) 下，遥测数据被发送到负载均衡器，负载均衡器再决定如何在一个 Collector 池中分配负载。由于你有一个 Collector 池，如果池中一个 Collector 故障，池中的其他 Collector 可以接管。这保证数据无中断地流向你的目的地。Gateway 模式通常按集群、数据中心或区域部署。
 
-![OTel Collector Gateway 模式](otel-collector-gateway.png)
+![OTel Collector Gateway 模式](https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/otel-collector-gateway.png)
 
 那么该用哪种？agent 和 gateway 都用。
 
@@ -67,7 +67,7 @@ _结论：_ 拥有正确的 Collector 部署配置，将数据发送到可观测
 部署多个 Collector agent 和一个 Collector gateway 很好，但还不够。如果能知道某个 Collector 何时出故障或数据何时被丢弃，岂不更好？这样你就能在事态升级之前采取行动。这就是监控 Collector 的价值所在。
 
 但如何监控 Collector 呢？OTel Collector 已经会发出
-[用于自身监控的 metrics](/docs/collector/internal-telemetry/#use-internal-telemetry-to-monitor-the-collector)。这些 metrics 可以发送到你的可观测性后端进行监控。
+[用于自身监控的 metrics](https://opentelemetry.io/docs/collector/internal-telemetry/#use-internal-telemetry-to-monitor-the-collector)。这些 metrics 可以发送到你的可观测性后端进行监控。
 
 ### 3- 不使用合适的 Collector 发行版（或不自建发行版）
 
@@ -76,23 +76,23 @@ OpenTelemetry Collector 有两个官方发行版：
 [Contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib)。
 
 Core 发行版是一个精简的 Collector 发行版，供 OTel 开发者开发和测试。它包含一组基础的
-[extensions](/docs/collector/configuration/#service-extensions)、
-[connectors](/docs/collector/configuration/#connectors)、
-[receivers](/docs/collector/configuration/#receivers)、
-[processors](/docs/collector/configuration/#processors) 和
-[exporters](/docs/collector/configuration/#exporters)。
+[extensions](https://opentelemetry.io/docs/collector/configuration/#service-extensions)、
+[connectors](https://opentelemetry.io/docs/collector/configuration/#connectors)、
+[receivers](https://opentelemetry.io/docs/collector/configuration/#receivers)、
+[processors](https://opentelemetry.io/docs/collector/configuration/#processors) 和
+[exporters](https://opentelemetry.io/docs/collector/configuration/#exporters)。
 
 Contrib 发行版面向非 OTel 开发者进行实验和学习。它扩展了 Core 发行版，并包含由第三方（包括厂商和个人社区成员）创建的、对广大 OpenTelemetry 社区有用的组件。
 
 Core 和 Contrib 单独都不适合用于你的生产工作负载。仅使用 Core 太精简，无法满足组织需求。（尽管它的组件是绝对需要的！）虽然许多 OpenTelemetry 实践者在各自组织内部部署 Contrib，但它包含许多组件，你可能不需要每一个 exporter、receiver、processor、connector 和 extension。那样会过度臃肿，你的 Collector 实例会变得不必要地臃肿，可能增加攻击面。
 
 但如何挑选你需要的组件呢？答案是构建你自己的发行版，你可以使用一个叫
-[OpenTelemetry Collector Builder](/docs/collector/extend/ocb/)（OCB）的工具来完成。此外，在某些时候，你可能需要创建自己的自定义 Collector 组件，例如 processor 或 exporter。OCB 允许你集成你的自定义组件，并挑选你需要的 Contrib 组件。
+[OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/)（OCB）的工具来完成。此外，在某些时候，你可能需要创建自己的自定义 Collector 组件，例如 processor 或 exporter。OCB 允许你集成你的自定义组件，并挑选你需要的 Contrib 组件。
 
 > 💡 **译注**：OCB（OpenTelemetry Collector Builder）是官方工具，用于从 Core + Contrib 组件中按需组装出自定义的 Collector 二进制发行版。
 
 还值得一提的是，一些厂商构建了自己的
-[Collector 发行版](/ecosystem/distributions/)。这些是 OTel Collector 发行版，其 Collector 组件由该厂商专门策划。它们可能是自定义、厂商开发组件与精选 Collector Contrib 组件的组合。使用厂商特定发行版可确保你只使用所需的 Collector 组件，再次减少整体臃肿。
+[Collector 发行版](https://opentelemetry.io/ecosystem/distributions/)。这些是 OTel Collector 发行版，其 Collector 组件由该厂商专门策划。它们可能是自定义、厂商开发组件与精选 Collector Contrib 组件的组合。使用厂商特定发行版可确保你只使用所需的 Collector 组件，再次减少整体臃肿。
 
 _结论：_ 使用合适的发行版可减少臃肿，让你只包含所需的 Collector 组件。
 
@@ -104,13 +104,13 @@ _结论：_ 使用合适的发行版可减少臃肿，让你只包含所需的 C
 
 OpenTelemetry 允许你以两种方式之一将遥测信号从应用发送到可观测性后端：
 
-- [直接从应用发送](/docs/collector/deploy/other/no-collector/)
-- [通过 OpenTelemetry Collector 发送](/docs/collector/)
+- [直接从应用发送](https://opentelemetry.io/docs/collector/deploy/other/no-collector/)
+- [通过 OpenTelemetry Collector 发送](https://opentelemetry.io/docs/collector/)
 
 对于非生产系统，"直接从应用发送"遥测数据在你开始使用 OpenTelemetry 时完全没问题，但对于生产系统，这种方式既不适合也不推荐。相反，
-[OpenTelemetry 文档建议使用 OpenTelemetry Collector](/docs/collector/#when-to-use-a-collector)。为什么呢？
+[OpenTelemetry 文档建议使用 OpenTelemetry Collector](https://opentelemetry.io/docs/collector/#when-to-use-a-collector)。为什么呢？
 
-[根据 OTel 文档](/docs/collector/#when-to-use-a-collector)，Collector
+[根据 OTel 文档](https://opentelemetry.io/docs/collector/#when-to-use-a-collector)，Collector
 "允许你的服务快速卸载数据，Collector 可以负责额外处理，如重试、批处理、加密，甚至敏感数据过滤。"
 
 查看一些额外的 Collector 好处：

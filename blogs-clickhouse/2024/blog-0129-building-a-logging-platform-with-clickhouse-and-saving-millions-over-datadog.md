@@ -45,7 +45,7 @@ ClickHouse 自己的可观测性团队要把公司内部的日志平台从 Datad
 
 为了让别人也能从这段旅程中受益，我们把自家这套 ClickHouse 驱动的日志方案细节公开出来——**仅 AWS 区域就超过 19 PiB 未压缩、37 万亿行**。作为总体的设计哲学，我们力求把活动部件数量降到最低，并让设计尽可能简单、可复现。
 
-> 正如后文[成本分析一节](/blog/building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog#cost-analysis)所示，按 Datadog 与 AWS 的目录价计算（ClickHouse 托管成本与 S3 存储成本），对我们这类负载而言 ClickHouse 至少比 Datadog 便宜 200 倍。
+> 正如后文[成本分析一节](https://clickhouse.com/blog/building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog#cost-analysis)所示，按 Datadog 与 AWS 的目录价计算（ClickHouse 托管成本与 S3 存储成本），对我们这类负载而言 ClickHouse 至少比 Datadog 便宜 200 倍。
 
 ## 一支小团队，一个巨大挑战
 
@@ -166,7 +166,7 @@ OTel 常见的挫败之一是必须在 YAML 里声明复杂 pipeline，把 recei
 
 最直观的一点是架构有多简单。对此有几点重要说明：
 
-{{< figure src="/images/posts/clickhouse/blog-0129-building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog/01-flow.svg" caption="LogHouse 采集链路：节点上的 OTel agent 只负责转发，gateway 做批处理与变换，最终经 Null 表与物化视图落进 SharedMergeTree。" >}}
+![LogHouse 采集链路：节点上的 OTel agent 只负责转发，gateway 做批处理与变换，最终经 Null 表与物化视图落进 SharedMergeTree。](/images/posts/clickhouse/blog-0129-building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog/01-flow.svg)
 
 - 我们的 ClickHouse Cloud 环境（AWS）目前混用 `m5d.24xlarge`（96 vCPU、384GiB 内存）、`m5d.16xlarge`（64 vCPU、256GiB 内存）、`m5d.8xlarge`（32 vCPU、128GiB 内存）、`m5d.2xlarge`（8 vCPU、32GiB 内存）和 `r5d.2xlarge`（8 vCPU、64GiB）。由于 ClickHouse Cloud 允许用户创建总资源规模各异的集群（固定 1:4 的 vCPU:内存比），通过纵向与横向伸缩，ClickHouse pod 的实际规格会不同。这些 pod 如何打包到节点上本身是个话题，我们推荐[这篇博客](https://clickhouse.com/blog/packing-kubernetes-pods-more-efficiently-saving-money)。但总体而言，这意味着更大的实例类型承载更多 ClickHouse pod（它们产出我们的大部分日志数据）。所以实例规格与需要由 agent 转发的日志量之间存在强相关。
 - OTel Collector agent 以 [DaemonSet 形式部署在每个 Kubernetes 节点上](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)。分配给它们的资源取决于底层实例规格。总体我们有三档 T 恤尺码：small、medium、large。对 `m5d.16xlarge` 实例，我们使用 large agent，分配 1 vCPU 与 1GiB 内存。这足以在该节点被完全占满时仍采集节点上 ClickHouse 实例的日志。我们在 agent 层做最少的处理以压低资源开销，只从日志文件里抽时间戳来覆盖 Kubernetes 观测到的时间戳。给 agent 分配更多资源的影响不止是托管成本：更重要的，它们会影响我们 [operator 在节点上高效打包 ClickHouse 实例的能力](https://clickhouse.com/blog/packing-kubernetes-pods-more-efficiently-saving-money)，可能导致驱逐和资源闲置。下表是节点规格到 agent 资源的映射（仅 AWS）：
@@ -310,7 +310,7 @@ OTel collector 把字段汇进两个主要的 map：`ResourceAttributes` 与 `Lo
 
 ![logging_07.png](https://clickhouse.com/uploads/logging_07_ab9e5280d1.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0129-building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog/02-mv.svg" caption="插入期的行变换：写 Null 表只是入口，物化视图对每个插入块执行 SELECT，把 Map 里的热点 key 抽成独立列后落到目标 SharedMergeTree 表。" >}}
+![插入期的行变换：写 Null 表只是入口，物化视图对每个插入块执行 SELECT，把 Map 里的热点 key 抽成独立列后落到目标 SharedMergeTree 表。](/images/posts/clickhouse/blog-0129-building-a-logging-platform-with-clickhouse-and-saving-millions-over-datadog/02-mv.svg)
 
 借助这个机制，我们获得了一条灵活且原生的 ClickHouse 行变换路径。要改变从 map 中抽取哪些列、如何组织 schema，只需[先修改目标表，再更新视图以抽取所需列](https://clickhouse.com/docs/en/sql-reference/statements/alter/view)。
 

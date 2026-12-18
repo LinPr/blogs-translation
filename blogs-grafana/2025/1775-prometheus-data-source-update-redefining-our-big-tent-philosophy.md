@@ -25,9 +25,9 @@
 
 随着我们不断扩充超过 100 个 Grafana 插件的目录，我们一直专注于为 Grafana 开发更贴合各项具体技术的专用数据源。
 
-一个例子就是我们对核心 Prometheus 数据源的更新。去年我们弃用了原 Prometheus 数据源中的 AWS 认证，并创建了一个专门服务 AWS 用例的新插件：[Amazon Managed Service for Prometheus 插件](/grafana/plugins/grafana-amazonprometheus-datasource/?pg=blog&plcmt=body-txt&tab=overview)。如果你使用 Amazon Managed Prometheus（AMP），可以在[我们的 Amazon Managed Service for Prometheus 文档](/grafana/plugins/grafana-amazonprometheus-datasource/?pg=blog&plcmt=body-txt&tab=overview)中了解如何安装或迁移到新插件。
+一个例子就是我们对核心 Prometheus 数据源的更新。去年我们弃用了原 Prometheus 数据源中的 AWS 认证，并创建了一个专门服务 AWS 用例的新插件：[Amazon Managed Service for Prometheus 插件](https://grafana.com/grafana/plugins/grafana-amazonprometheus-datasource/?pg=blog&plcmt=body-txt&tab=overview)。如果你使用 Amazon Managed Prometheus（AMP），可以在[我们的 Amazon Managed Service for Prometheus 文档](https://grafana.com/grafana/plugins/grafana-amazonprometheus-datasource/?pg=blog&plcmt=body-txt&tab=overview)中了解如何安装或迁移到新插件。
 
-最近，我们在 Grafana 12 中弃用了原 Prometheus 数据源的 Microsoft Azure 认证，并构建了一个专门服务 Azure 用例的新插件：[Azure Monitor Managed Service for Prometheus](/grafana/plugins/grafana-azureprometheus-datasource/?pg=blog&plcmt=body-txt)。用户现在可以用 [Azure 当前的用户认证方式](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-user-identities)连接 Azure Monitor Managed Prometheus 数据源。安装与迁移细节见[我们的 Azure Monitor Managed Service for Prometheus 文档](/grafana/plugins/grafana-azureprometheus-datasource/?pg=blog&plcmt=body-txt)。
+最近，我们在 Grafana 12 中弃用了原 Prometheus 数据源的 Microsoft Azure 认证，并构建了一个专门服务 Azure 用例的新插件：[Azure Monitor Managed Service for Prometheus](https://grafana.com/grafana/plugins/grafana-azureprometheus-datasource/?pg=blog&plcmt=body-txt)。用户现在可以用 [Azure 当前的用户认证方式](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-user-identities)连接 Azure Monitor Managed Prometheus 数据源。安装与迁移细节见[我们的 Azure Monitor Managed Service for Prometheus 文档](https://grafana.com/grafana/plugins/grafana-azureprometheus-datasource/?pg=blog&plcmt=body-txt)。
 
 我们将继续探索如何让 Grafana 生态中的其它数据源随着时间推移变得更专用。
 
@@ -35,7 +35,7 @@
 
 这种对数据源更精细的聚焦，反映了我们"在用户所在之处满足用户"的承诺。
 
-今天的可观测性是一个复杂的空间。各种规模的公司都采用了大量开源与商业工具，来监控不断膨胀的基础设施、应用，甚至物理设备。在我们最近的[第三届年度可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt#so.-many.-tools.)中，受访用户平均在 Grafana 中配置了 16 个数据源，员工超过 5,000 人的公司平均为 24 个。
+今天的可观测性是一个复杂的空间。各种规模的公司都采用了大量开源与商业工具，来监控不断膨胀的基础设施、应用，甚至物理设备。在我们最近的[第三届年度可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt#so.-many.-tools.)中，受访用户平均在 Grafana 中配置了 16 个数据源，员工超过 5,000 人的公司平均为 24 个。
 
 对本文读者来说，可观测性工具的这轮爆发一直是 Grafana Labs 顺风前行的大潮，这不应让人意外——多亏我们对"大帐篷"（big tent）理念的坚持。我们相信组织应当掌握自己的可观测性策略、有自由选择自己的工具，并有能力把所有数据汇聚到一个视图里，无论数据在哪里。因此，Grafana 迅速成为集中式可观测性的事实标准可视化工具。
 
@@ -55,11 +55,11 @@ Prometheus 是个突出例子。经过十年的发展，这个开源项目已成
 
 我们认为这种"大帐篷"方式是一个我们在行业中看到的自然演进——因为我们持续收到新数据源的请求，它们跨越各种许可模式，支持各种平台特定认证、查询语言、特性等等。
 
-但互操作性仍然是我们路线图的主要驱动力之一。我们为 Grafana 维护[100+ 插件](/grafana/plugins/all-plugins/?pg=blog&plcmt=body-txt)，为监控第三方工具维护 [100+ Grafana Cloud 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/?pg=prometheus-data-source-update-redefining-our-big-tent-philosophy&plcmt=in-text)。我们的开源项目——包括 Grafana LGTM Stack 背后的核心技术（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 用于日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 用于可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 用于 trace、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 用于指标）——都构建在"大帐篷"原则之上。我们也为 Prometheus（我们是第一位的企业贡献者）与 OpenTelemetry 等开源项目做贡献，重点是让[两个项目之间更可互操作](/blog/2024/11/06/prometheus-3.0-and-opentelemetry-a-practical-guide-to-storing-and-querying-otel-data/?pg=prometheus-data-source-update-redefining-our-big-tent-philosophy&plcmt=in-text)。
+但互操作性仍然是我们路线图的主要驱动力之一。我们为 Grafana 维护[100+ 插件](https://grafana.com/grafana/plugins/all-plugins/?pg=blog&plcmt=body-txt)，为监控第三方工具维护 [100+ Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/?pg=prometheus-data-source-update-redefining-our-big-tent-philosophy&plcmt=in-text)。我们的开源项目——包括 Grafana LGTM Stack 背后的核心技术（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 用于日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用于可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 用于 trace、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 用于指标）——都构建在"大帐篷"原则之上。我们也为 Prometheus（我们是第一位的企业贡献者）与 OpenTelemetry 等开源项目做贡献，重点是让[两个项目之间更可互操作](https://grafana.com/blog/2024/11/06/prometheus-3.0-and-opentelemetry-a-practical-guide-to-storing-and-querying-otel-data/?pg=prometheus-data-source-update-redefining-our-big-tent-philosophy&plcmt=in-text)。
 
 虽然这是我们当前对"大帐篷"与互操作性的思考，但我们希望继续倾听社区、合作伙伴与用户的声音，以更好地改进我们的方式。如果你有反馈、问题或疑虑，请联系团队 [integrations@grafana.com](mailto:integrations@grafana.com)。
 
-我们还创建了一份[公开路线图](/docs/grafana-cloud/whats-new/2024-07-24-roadmap-for-new-data-sources/?pg=blog&plcmt=body-txt)，展示 Grafana Labs、我们的合作伙伴与社区正在构建的所有数据源插件。Grafana Cloud 用户现在可以看到我们当前的计划、申请新插件、为已有请求投票，或用想法和需求评论。
+我们还创建了一份[公开路线图](https://grafana.com/docs/grafana-cloud/whats-new/2024-07-24-roadmap-for-new-data-sources/?pg=blog&plcmt=body-txt)，展示 Grafana Labs、我们的合作伙伴与社区正在构建的所有数据源插件。Grafana Cloud 用户现在可以看到我们当前的计划、申请新插件、为已有请求投票，或用想法和需求评论。
 
 无论你以何种方式参与我们的社区，我们都希望听到你的声音，了解如何让 Grafana 的"大帐篷"更大更好。
 

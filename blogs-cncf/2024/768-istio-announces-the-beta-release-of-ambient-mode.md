@@ -37,8 +37,7 @@ Istio 的 ambient 模式面向「不需要改动、不需要重启应用」的�
 
 ztunnel 不再需要为了应对预期负载而在集群里超配内存与 CPU，从而大幅削减运行网格的额外开销。在某些用例中，节省可以超过 90% 甚至更多，同时仍然提供基于密码学身份的 mutual TLS 零信任安全、增强指标和 L4 授权策略。此外，用户可以按需为每个工作负载部署 L7 代理，也就是 *waypoint*，用于流量路由、更丰富的授权策略执行和企业级韧性能力。
 
-{{< figure src="/images/posts/cncf/768-istio-announces-the-beta-release-of-ambient-mode/01-sidecar-vs-ambient.svg"
-    caption="两种数据面形态的差异：sidecar 的开销随 Pod 数量线性增长，ambient 把 L4 处理收敛到节点级的 ztunnel，L7 只在实际需要时由 waypoint 提供。" >}}
+![两种数据面形态的差异：sidecar 的开销随 Pod 数量线性增长，ambient 把 L4 处理收敛到节点级的 ztunnel，L7 只在实际需要时由 waypoint 提供。](/images/posts/cncf/768-istio-announces-the-beta-release-of-ambient-mode/01-sidecar-vs-ambient.svg)
 
 ## 那我现有的那些 sidecar 怎么办？
 
@@ -50,8 +49,7 @@ sidecar 不会消失，它在 Istio 中仍然是一等公民。你可以继续�
 
 下图是流量在 ambient 数据面中的走向：
 
-{{< figure src="/images/posts/cncf/768-istio-announces-the-beta-release-of-ambient-mode/02-traffic-path.svg"
-    caption="ambient 的流量路径：ztunnel 承担必然发生的 L4 处理，waypoint 只在需要 L7 语义时被引入，不需要时流量可以直接按 L4 通路抵达目标服务。" >}}
+![ambient 的流量路径：ztunnel 承担必然发生的 L4 处理，waypoint 只在需要 L7 语义时被引入，不需要时流量可以直接按 L4 通路抵达目标服务。](/images/posts/cncf/768-istio-announces-the-beta-release-of-ambient-mode/02-traffic-path.svg)
 
 L4 安全覆盖层与 L7 处理层相互分离，使得 ambient 模式的数据面可以增量采纳——这与早先 sidecar「全量注入」的二元做法形成对比。用户可以先从安全覆盖层开始，它提供基于密码学身份的 mTLS、简单的 L4 授权策略和遥测。即便完全不启用任何 L7 处理，仅安全覆盖层就能显著缩小攻击面。之后，重试、流量切分、复杂的负载均衡和可观测数据采集这类 L7 处理，可以按用例逐个开启。
 

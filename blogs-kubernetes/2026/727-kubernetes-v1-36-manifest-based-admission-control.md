@@ -24,7 +24,7 @@
 
 如果你曾试图在一整片 Kubernetes 集群上强制执行某项安全策略，大概撞上过一个令人沮丧的鸡生蛋问题。准入策略是 API 对象，也就是说在有人创建它们之前它们并不存在，而任何拥有相应权限的人都能把它们删掉。集群 bootstrap 期间总有一段策略尚未生效的窗口，也没有任何办法阻止一个高权限用户移除它们。
 
-Kubernetes v1.36 引入了一个 Alpha 特性来解决这个问题：**manifest-based admission control**。它让你把 admission webhook 和基于 [CEL](/docs/reference/using-api/cel/) 的策略定义成磁盘上的文件，由 API server 在启动时、开始服务任何请求之前加载。
+Kubernetes v1.36 引入了一个 Alpha 特性来解决这个问题：**manifest-based admission control**。它让你把 admission webhook 和基于 [CEL](https://kubernetes.io/docs/reference/using-api/cel/) 的策略定义成磁盘上的文件，由 API server 在启动时、开始服务任何请求之前加载。
 
 ## 要补的那个缺口
 
@@ -36,7 +36,7 @@ Kubernetes v1.36 引入了一个 Alpha 特性来解决这个问题：**manifest-
 
 我们——Kubernetes SIG API Machinery——想要一种方式来说：「这些策略永远在线，没有例外。」
 
-{{< figure src="/images/posts/kubernetes/727-kubernetes-v1-36-manifest-based-admission-control/01-compare.svg" caption="基于 API 的准入与基于 manifest 的准入：前者要等对象创建完才生效、且无法拦截对自身配置资源的操作；后者在启动前从磁盘加载，恢复路径不经过 API。" >}}
+![基于 API 的准入与基于 manifest 的准入：前者要等对象创建完才生效、且无法拦截对自身配置资源的操作；后者在启动前从磁盘加载，恢复路径不经过 API。](/images/posts/kubernetes/727-kubernetes-v1-36-manifest-based-admission-control/01-compare.svg)
 
 ## 它是怎么工作的
 
@@ -103,7 +103,7 @@ spec:
         values: ["kube-system"]
 ```
 
-{{< figure src="/images/posts/kubernetes/727-kubernetes-v1-36-manifest-based-admission-control/02-load-path.svg" caption="manifest 的生命周期：启动前从 staticManifestsDir 读取并校验，校验通过才进入准入链；运行期文件一变就重新校验、原子替换。" >}}
+![manifest 的生命周期：启动前从 staticManifestsDir 读取并校验，校验通过才进入准入链；运行期文件一变就重新校验、原子替换。](/images/posts/kubernetes/727-kubernetes-v1-36-manifest-based-admission-control/02-load-path.svg)
 
 > 💡 **译注**：为什么这项特性只能用 CEL 策略而不是 webhook？因为「在 etcd 可用之前、在任何请求被服务之前就生效」要求校验过程完全在 API server 进程内完成，不能有外部依赖。基于 CEL 的 ValidatingAdmissionPolicy 是进程内求值，天然满足；而 webhook 需要建立网络连接，那个时刻 Service 和 Endpoints 可能还不存在。这也是为什么 manifest 版 webhook 只能是 URL 形式——URL 直连不依赖 Service 解析。
 
@@ -175,12 +175,12 @@ spec:
 
 在 Kubernetes v1.36 中试用：
 
-1. 为每个 kube-apiserver 启用 [`ManifestBasedAdmissionControlConfig`](/docs/reference/command-line-tools-reference/feature-gates/#ManifestBasedAdmissionControlConfig) 特性门控。
+1. 为每个 kube-apiserver 启用 [`ManifestBasedAdmissionControlConfig`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#ManifestBasedAdmissionControlConfig) 特性门控。
 2. 创建一个目录，放入你的静态 manifest 文件。如果你需要把它挂载进运行 API server 的那个 Pod，也一并做了。只读就行。
-3. 在你的 [`AdmissionConfiguration`](/docs/reference/access-authn-authz/admission-controllers/) 中把 `staticManifestsDir` 配成该目录路径。
+3. 在你的 [`AdmissionConfiguration`](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/) 中把 `staticManifestsDir` 配成该目录路径。
 4. 用 `--admission-control-config-file` 指向你的 `AdmissionConfiguration` 文件启动 API server。
 
-完整文档在 [Manifest-Based Admission Control](/docs/reference/access-authn-authz/manifest-admission-control/)，进展可以关注 [KEP-5793](https://kep.k8s.io/5793)。
+完整文档在 [Manifest-Based Admission Control](https://kubernetes.io/docs/reference/access-authn-authz/manifest-admission-control/)，进展可以关注 [KEP-5793](https://kep.k8s.io/5793)。
 
 我们很想听你的反馈。到 Kubernetes Slack 的 [#sig-api-machinery](https://kubernetes.slack.com/archives/C0EG7JC6T) 频道找我们（邀请见 <https://slack.k8s.io/>）。
 

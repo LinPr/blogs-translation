@@ -25,21 +25,21 @@
 
 *注：这种新的响应格式是实验性的，可能还会变化。*
 
-了解更多请见[该 PR](https://github.com/grafana/tempo/pull/5962/changes)、[12 月的 Tempo 社区电话会议](https://www.youtube.com/watch?v=w7NmzKfU734&list=PLDGkOdUX1Ujqe8WZ8T1h2pNjpll0t-KLw&index=2)以及 [Tempo API 文档](/docs/tempo/latest/api_docs/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text)。
+了解更多请见[该 PR](https://github.com/grafana/tempo/pull/5962/changes)、[12 月的 Tempo 社区电话会议](https://www.youtube.com/watch?v=w7NmzKfU734&list=PLDGkOdUX1Ujqe8WZ8T1h2pNjpll0t-KLw&index=2)以及 [Tempo API 文档](https://grafana.com/docs/tempo/latest/api_docs/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text)。
 
 ## metrics-generator 的增强
 
-[metrics-generator](/docs/tempo/latest/metrics-from-traces/metrics-generator/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text) 是一个可选的 Tempo 组件，从摄入的 span 中派生指标。它内部运行一组 processor，每个 processor 摄入 span 并产出指标。metrics-generator 生成的指标既能提供 [RED（Rate/Error/Duration）指标](/docs/tempo/latest/metrics-from-traces/metrics-queries/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#red-metrics-traceql-and-promql)，也能提供服务图（service graphs），展示服务之间的关系。这些能力依赖一组生成的 [span metrics](/docs/tempo/latest/metrics-from-traces/span-metrics/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text) 和服务指标。
+[metrics-generator](https://grafana.com/docs/tempo/latest/metrics-from-traces/metrics-generator/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text) 是一个可选的 Tempo 组件，从摄入的 span 中派生指标。它内部运行一组 processor，每个 processor 摄入 span 并产出指标。metrics-generator 生成的指标既能提供 [RED（Rate/Error/Duration）指标](https://grafana.com/docs/tempo/latest/metrics-from-traces/metrics-queries/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#red-metrics-traceql-and-promql)，也能提供服务图（service graphs），展示服务之间的关系。这些能力依赖一组生成的 [span metrics](https://grafana.com/docs/tempo/latest/metrics-from-traces/span-metrics/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text) 和服务指标。
 
-Tempo 2.10 中的以下功能，为调整 span metrics 与服务图的规模和调优提供了新手段，并且在你受限于 cardinality、需要设置最大 [active series](/docs/tempo/latest/metrics-from-traces/metrics-generator/active-series/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#active-series) 时，仍能尽可能榨取价值。
+Tempo 2.10 中的以下功能，为调整 span metrics 与服务图的规模和调优提供了新手段，并且在你受限于 cardinality、需要设置最大 [active series](https://grafana.com/docs/tempo/latest/metrics-from-traces/metrics-generator/active-series/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#active-series) 时，仍能尽可能榨取价值。
 
 ### 估算 active series 需求
 
-随着生成的指标序列越来越多，它们占用的存储空间也越多，成本会很高。你可以用 `tempo_metrics_generator_registry_max_active_series` 设置生成指标序列的上限，超过上限的新序列会被拒绝。该值默认为零，表示无限制。然而，如果你把最大 [active series](/docs/tempo/latest/metrics-from-traces/metrics-generator/active-series/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#active-series) 设为比如 30 万，你就无从知道有多少序列被丢弃、也不知道 active series 的总需求是多少。
+随着生成的指标序列越来越多，它们占用的存储空间也越多，成本会很高。你可以用 `tempo_metrics_generator_registry_max_active_series` 设置生成指标序列的上限，超过上限的新序列会被拒绝。该值默认为零，表示无限制。然而，如果你把最大 [active series](https://grafana.com/docs/tempo/latest/metrics-from-traces/metrics-generator/active-series/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text#active-series) 设为比如 30 万，你就无从知道有多少序列被丢弃、也不知道 active series 的总需求是多少。
 
 为此，我们新增了 `tempo_metrics_generator_registry_active_series_demand_estimate`——一个用于估算 active series 需求的新指标。
 
-这在 active series 达到上限时尤其有用。该指标使用 [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) 算法，以每租户极低的内存开销来估算 [cardinality](/blog/what-is-high-cardinality-and-is-it-as-scary-as-people-make-it-out-to-be-/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text)，而无需把被拒绝的序列存在内存里。所谓 cardinality，指的是集合中唯一元素的个数，在这里就是唯一指标序列的数量。对运维者来说，这个指标尤其有用，因为它能显示租户正在尝试创建、却创建不了多少条序列。
+这在 active series 达到上限时尤其有用。该指标使用 [HyperLogLog](https://en.wikipedia.org/wiki/HyperLogLog) 算法，以每租户极低的内存开销来估算 [cardinality](https://grafana.com/blog/what-is-high-cardinality-and-is-it-as-scary-as-people-make-it-out-to-be-/?pg=tempo-2-10-release-all-the-latest-features&plcmt=in-text)，而无需把被拒绝的序列存在内存里。所谓 cardinality，指的是集合中唯一元素的个数，在这里就是唯一指标序列的数量。对运维者来说，这个指标尤其有用，因为它能显示租户正在尝试创建、却创建不了多少条序列。
 
 下图有助于说明这一点：
 

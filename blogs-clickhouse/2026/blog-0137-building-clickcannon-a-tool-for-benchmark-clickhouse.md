@@ -108,7 +108,7 @@ ClickCannon 地址：https://github.com/ClickHouse/ClickCannon。
 
 > 注意这里必须解压。由于我们的吞吐上限是按未压缩字节算的，限速必须发生在解压之后。
 
-{{< figure src="/images/posts/clickhouse/blog-0137-building-clickcannon-a-tool-for-benchmark-clickhouse/01-pipeline.svg" caption="ClickCannon 的单条读入管线：限速器夹在解压器之后，因为吞吐目标以未压缩字节计；解出的块进入池中供插入侧复用。" >}}
+![ClickCannon 的单条读入管线：限速器夹在解压器之后，因为吞吐目标以未压缩字节计；解出的块进入池中供插入侧复用。](/images/posts/clickhouse/blog-0137-building-clickcannon-a-tool-for-benchmark-clickhouse/01-pipeline.svg)
 
 速度限制器本身是一个 reader，接收一个 bytes/s 目标值并用反馈回路贴住它。滑动窗口度量实际吞吐，一个轻量控制器把工作上限往目标值推动，令牌桶闸门在每次读取时执行该上限。
 

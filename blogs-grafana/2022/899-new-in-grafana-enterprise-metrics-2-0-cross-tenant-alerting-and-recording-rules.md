@@ -21,9 +21,9 @@ GEM 2.0 是 Grafana Enterprise Metrics 的一次大版本更新，底子是刚�
 
 ---
 
-在发布全新的开源 TSDB [Grafana Mimir](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt) 之后，我们很高兴紧接着推出 [Grafana Enterprise Metrics 2.0](/products/enterprise/metrics/?pg=blog&plcmt=body-txt)。
+在发布全新的开源 TSDB [Grafana Mimir](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt) 之后，我们很高兴紧接着推出 [Grafana Enterprise Metrics 2.0](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt)。
 
-GEM 2.0 构建在 [Grafana Mimir 2.0](/oss/mimir/?pg=blog&plcmt=body-txt) 之上。Mimir 是我们易于运维、面向大规模场景的数据库，我们已经展示过它能承载超过 [10 亿活跃序列](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)。这意味着 GEM 2.0 继承了 Mimir 的全部亮点，包括易于部署、原生多租户、高可用、持久化的长期指标存储，以及出色的查询性能。
+GEM 2.0 构建在 [Grafana Mimir 2.0](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 之上。Mimir 是我们易于运维、面向大规模场景的数据库，我们已经展示过它能承载超过 [10 亿活跃序列](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=blog&plcmt=body-txt)。这意味着 GEM 2.0 继承了 Mimir 的全部亮点，包括易于部署、原生多租户、高可用、持久化的长期指标存储，以及出色的查询性能。
 
 但 GEM 还包含一些额外功能，用来满足用户在自己的组织内大规模运维时序数据库的需要，其中就包括简化的租户管理。GEM 2.0 为此新增的一项能力，是实验性的跨租户告警与记录规则。
 
@@ -77,8 +77,7 @@ GEM 2.0 的跨租户告警规则在某些场景下尤其有用，比如你想针
 
 下图示意一条跨租户规则组从授权、提交流转到持续复核的完整路径：
 
-{{< figure src="/images/posts/grafana/899-new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules/01-cross-tenant-rules.svg"
-    caption="跨租户规则组的生命周期：管理员先用覆盖各 source_tenants 的 access policy 换取 token，规则组提交时把 policy 名一起存下；ruler 在内部持续评估，每次规则存储同步都重新核对该 policy 是否仍具备 metrics:read，权限被收回即停止评估。" >}}
+![跨租户规则组的生命周期：管理员先用覆盖各 source_tenants 的 access policy 换取 token，规则组提交时把 policy 名一起存下；ruler 在内部持续评估，每次规则存储同步都重新核对该 policy 是否仍具备 metrics:read，权限被收回即停止评估。](/images/posts/grafana/899-new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules/01-cross-tenant-rules.svg)
 
 要在 GEM 2.0 中配置跨租户告警或记录规则，管理员先从创建 access policy 开始。在上面的例子里，我们把 Team A 和 Team B 认定为 `source_tenants`，并在该 access policy 内定义适用于 Team A 与 Team B 的规则。然后管理员会生成一个 token，它相当于创建新规则组时的密码。规则评估的输出会写入该规则组被创建时所属的那个租户。
 
@@ -92,13 +91,13 @@ GEM 2.0 的跨租户告警规则在某些场景下尤其有用，比如你想针
 
 ## 了解更多 GEM 2.0
 
-就目前而言，你只能在 Grafana Alerting UI 里查看跨租户告警与记录规则；创建或编辑这些规则只能通过 [mimirtool](/docs/mimir/latest/operators-guide/tools/mimirtool/?pg=blog&plcmt=body-txt) 或直接调用 [ruler API](/docs/mimir/latest/operators-guide/reference-http-api/?pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules&plcmt=in-text#set-rule-group)。未来我们打算支持通过 Alerting UI 创建和修改跨租户告警与记录规则，让用户获得与单租户规则一致的点击式体验。
+就目前而言，你只能在 Grafana Alerting UI 里查看跨租户告警与记录规则；创建或编辑这些规则只能通过 [mimirtool](https://grafana.com/docs/mimir/latest/operators-guide/tools/mimirtool/?pg=blog&plcmt=body-txt) 或直接调用 [ruler API](https://grafana.com/docs/mimir/latest/operators-guide/reference-http-api/?pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules&plcmt=in-text#set-rule-group)。未来我们打算支持通过 Alerting UI 创建和修改跨租户告警与记录规则，让用户获得与单租户规则一致的点击式体验。
 
-想进一步了解跨租户告警与记录规则，请阅读我们的 [GEM 2.0 文档](/docs/metrics-enterprise/latest/tenant-management/tenant-federation/?pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules&plcmt=in-text#cross-tenant-alerting-and-recording-rules)以及[联邦记录规则文档](/docs/mimir/latest/operators-guide/reference-http-api/?src=fb&pg=plugins&plcmt=table#set-rule-group)。
+想进一步了解跨租户告警与记录规则，请阅读我们的 [GEM 2.0 文档](https://grafana.com/docs/metrics-enterprise/latest/tenant-management/tenant-federation/?pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules&plcmt=in-text#cross-tenant-alerting-and-recording-rules)以及[联邦记录规则文档](https://grafana.com/docs/mimir/latest/operators-guide/reference-http-api/?src=fb&pg=plugins&plcmt=table#set-rule-group)。
 
-*如果你想进一步了解 Grafana Enterprise Metrics，可以报名参加我们将于 4 月 19 日举办的免费网络研讨会[「Grafana 指标入门：Prometheus、Grafana Mimir、Graphite 及更多」](/go/webinar/intro-to-metrics-with-grafana-prometheus-mimir-graphite-and-beyond/?pg=blog&plcmt=body-txt)*。
+*如果你想进一步了解 Grafana Enterprise Metrics，可以报名参加我们将于 4 月 19 日举办的免费网络研讨会[「Grafana 指标入门：Prometheus、Grafana Mimir、Graphite 及更多」](https://grafana.com/go/webinar/intro-to-metrics-with-grafana-prometheus-mimir-graphite-and-beyond/?pg=blog&plcmt=body-txt)*。
 
-*如果你希望今天就试用 Grafana Enterprise Metrics，也欢迎[联系我们](/contact?about=grafana-enterprise-metrics%2F%3Fpg&plcmt=body-txt&pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules)*！
+*如果你希望今天就试用 Grafana Enterprise Metrics，也欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise-metrics%2F%3Fpg&plcmt=body-txt&pg=new-in-grafana-enterprise-metrics-2-0-cross-tenant-alerting-and-recording-rules)*！
 
 ---
 

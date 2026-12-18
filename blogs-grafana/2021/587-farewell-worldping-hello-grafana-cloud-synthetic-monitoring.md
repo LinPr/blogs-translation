@@ -25,11 +25,11 @@
 
 对 Grafana Labs 团队的很多成员来说，那个让人怀念的项目就是 worldPing。说个有趣的冷知识：worldPing 是我们对外发布的第一个产品！
 
-然而，过去几年里 Grafana Labs 作为一家公司变化很大。我们已经超越了最初的产品线——托管 Grafana 和 worldPing。如今我们的产品生态包括 [Prometheus](/oss/prometheus/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text) 和 [Graphite](/oss/graphite/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（指标）、[Loki](/oss/loki/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（日志）、[Tempo](/oss/tempo/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（链路），当然还有更明亮、更好的各代 Grafana。
+然而，过去几年里 Grafana Labs 作为一家公司变化很大。我们已经超越了最初的产品线——托管 Grafana 和 worldPing。如今我们的产品生态包括 [Prometheus](https://grafana.com/oss/prometheus/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text) 和 [Graphite](https://grafana.com/oss/graphite/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（指标）、[Loki](https://grafana.com/oss/loki/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（日志）、[Tempo](https://grafana.com/oss/tempo/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)（链路），当然还有更明亮、更好的各代 Grafana。
 
-我们的商业模式也演进了。比如，[Grafana Cloud 现在有免费额度](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)，每月包含最多 10,000 条活跃序列的指标和 50GB 日志。如今没有了成本门槛，任何人都可以快速开始监控自己的服务、配置告警，并在 metrics、logs、traces 之间切换来排障。
+我们的商业模式也演进了。比如，[Grafana Cloud 现在有免费额度](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)，每月包含最多 10,000 条活跃序列的指标和 50GB 日志。如今没有了成本门槛，任何人都可以快速开始监控自己的服务、配置告警，并在 metrics、logs、traces 之间切换来排障。
 
-Grafana Cloud 近期新增的可观测性特性之一是 [synthetic monitoring](/products/cloud/features/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text#synthetic-monitoring)，它是一个构建在 Prometheus blackbox exporter 之上的应用。因此，synthetic monitoring 是 worldPing 更新、更健壮的继任者。
+Grafana Cloud 近期新增的可观测性特性之一是 [synthetic monitoring](https://grafana.com/products/cloud/features/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text#synthetic-monitoring)，它是一个构建在 Prometheus blackbox exporter 之上的应用。因此，synthetic monitoring 是 worldPing 更新、更健壮的继任者。
 
 ## Synthetic monitoring：全新且改进的 worldPing
 
@@ -55,13 +55,13 @@ synthetic monitoring 着力于降低复杂度，同时利用 Grafana Cloud 的�
 
 为了确保从 worldPing 平滑过渡到 synthetic monitoring，我们鼓励你立刻在 Grafana Cloud 账号里开始使用 synthetic monitoring。synthetic monitoring 在 Grafana Cloud 中默认可用。
 
-进入 synthetic monitoring 后，只要点击「get started」按钮就可以开始创建检查了！读一读这篇关于[快速上手 synthetic monitoring](/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text) 的博客，以及我们的 [synthetic monitoring 文档](/docs/grafana-cloud/synthetic-monitoring/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
+进入 synthetic monitoring 后，只要点击「get started」按钮就可以开始创建检查了！读一读这篇关于[快速上手 synthetic monitoring](https://grafana.com/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text) 的博客，以及我们的 [synthetic monitoring 文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
 
-如果你目前没有在使用 Grafana Cloud，可以[注册 Pro 方案的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，体验不限量的指标、日志和用户，长期保留，团队协作特性等等。试用结束后，你会自动转入新的免费额度，可以免费访问我们的可组合可观测性平台，包含最多 10,000 条活跃序列、50GB 日志，指标与日志保留 14 天。[在官网上了解更多关于免费与 Pro 方案的信息](/products/cloud/?pg=hp&plcmt=hero-btn1)。
+如果你目前没有在使用 Grafana Cloud，可以[注册 Pro 方案的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，体验不限量的指标、日志和用户，长期保留，团队协作特性等等。试用结束后，你会自动转入新的免费额度，可以免费访问我们的可组合可观测性平台，包含最多 10,000 条活跃序列、50GB 日志，指标与日志保留 14 天。[在官网上了解更多关于免费与 Pro 方案的信息](https://grafana.com/products/cloud/?pg=hp&plcmt=hero-btn1)。
 
 ## worldPing 与 synthetic monitoring 的差异
 
-虽然两个应用都是为了给你一个从外部视角监控服务与系统的工具，但在功能与体验上有几处关键差异值得注意（除了我上面描述的、synthetic monitoring 构建在 Prometheus 之上所带来的好处）。我们的 [synthetic monitoring 文档](/docs/grafana-cloud/synthetic-monitoring/getting-started-from-wp/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)对这些差异有更详细的说明，这里我简要列一下。
+虽然两个应用都是为了给你一个从外部视角监控服务与系统的工具，但在功能与体验上有几处关键差异值得注意（除了我上面描述的、synthetic monitoring 构建在 Prometheus 之上所带来的好处）。我们的 [synthetic monitoring 文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/getting-started-from-wp/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)对这些差异有更详细的说明，这里我简要列一下。
 
 第一，如果你想给同一个端点创建几种不同类型的检查（HTTP、DNS、TCP、Ping），体验略有不同。在 worldPing 里，你输入一个端点，系统返回一个表单，你可以在其中为该端点创建不同类型的检查。
 
@@ -81,7 +81,7 @@ synthetic monitoring 着力于降低复杂度，同时利用 Grafana Cloud 的�
 
 要让这些告警真正触发，你必须完成两步：
 
-1. 为告警配置路由。你可以在 Grafana Cloud alerting 的 Alertmanager 标签页里做这件事。[参见我们的文档](/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
+1. 为告警配置路由。你可以在 Grafana Cloud alerting 的 Alertmanager 标签页里做这件事。[参见我们的文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。
 
 2. 当你创建想要告警的检查时，必须在检查表单的 Alerting 区域从下拉菜单中选择一档默认告警灵敏度（见下图）。
 
@@ -91,7 +91,7 @@ synthetic monitoring 着力于降低复杂度，同时利用 Grafana Cloud 的�
 
 worldPing 与 synthetic monitoring 的最后一个差异是应用的计价方式。worldPing 是一个独立应用，有自己的定价结构。基本上，worldPing 就是把检查简单地换算成美元：一定数量的检查对应一定数量的钱。
 
-由于 synthetic monitoring 是 Grafana Cloud 的一个特性，从 synthetic monitoring 发布的指标和日志，与发布到你 Grafana Cloud 的其它指标和日志同价。指标和日志被换算成活跃序列，再换算成美元。[在这里了解更多关于活跃序列的说明](/docs/grafana-cloud/billing-and-usage/metrics/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。最需要知道的一点是：在 worldPing 里所有检查同价，而在 synthetic monitoring 里不同检查类型的价格不同。不同检查类型发布的指标不同，一个 HTTP 检查可能发布更多指标 → 产生更多活跃序列 → 因此每个检查花更多钱。
+由于 synthetic monitoring 是 Grafana Cloud 的一个特性，从 synthetic monitoring 发布的指标和日志，与发布到你 Grafana Cloud 的其它指标和日志同价。指标和日志被换算成活跃序列，再换算成美元。[在这里了解更多关于活跃序列的说明](https://grafana.com/docs/grafana-cloud/billing-and-usage/metrics/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。最需要知道的一点是：在 worldPing 里所有检查同价，而在 synthetic monitoring 里不同检查类型的价格不同。不同检查类型发布的指标不同，一个 HTTP 检查可能发布更多指标 → 产生更多活跃序列 → 因此每个检查花更多钱。
 
 为了帮你理解检查选项与活跃序列之间的关联，我们在 synthetic monitoring UI 里做了一个好用的小计算器，展示你正在创建的检查会跑多少检查、指标、日志和活跃序列（见下图）。
 
@@ -101,7 +101,7 @@ worldPing 与 synthetic monitoring 的最后一个差异是应用的计价方式
 
 ## 别了，worldPing！
 
-4 月 1 日，就是我们和 worldPing 这位老朋友道别的日子。我们会让她安息，深深怀念她，然后继续前行。幸运的是，我们所有人都能用一个很棒的替代品。在这篇博客里学习如何[上手 synthetic monitoring](/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。如果还没试过，去你现有的 Grafana Cloud 实例里看看 synthetic monitoring，或者[今天就注册 Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=in-text)！
+4 月 1 日，就是我们和 worldPing 这位老朋友道别的日子。我们会让她安息，深深怀念她，然后继续前行。幸运的是，我们所有人都能用一个很棒的替代品。在这篇博客里学习如何[上手 synthetic monitoring](https://grafana.com/blog/2021/01/27/how-to-get-started-quickly-with-the-new-synthetic-monitoring-feature-in-grafana-cloud/?pg=farewell-worldping-hello-grafana-cloud-synthetic-monitoring&plcmt=in-text)。如果还没试过，去你现有的 Grafana Cloud 实例里看看 synthetic monitoring，或者[今天就注册 Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)！
 
 ---
 

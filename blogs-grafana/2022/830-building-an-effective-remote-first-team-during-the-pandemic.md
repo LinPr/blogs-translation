@@ -25,17 +25,17 @@
 
 过去 12 个多月里，我经历了职业生涯中最令人兴奋、最有收获的一段时光，充满了新的机会与学习。更重要的是，我很幸运地遇到并共事于 Grafana Labs 这些出色的人。
 
-我刚加入时，工程组织大约 150 人。我们一直在积极招聘（[现在还在招](/about/careers/?pg=blog&plcmt=in-text)），自那以后人数翻倍，超过 300 人。
+我刚加入时，工程组织大约 150 人。我们一直在积极招聘（[现在还在招](https://grafana.com/about/careers/?pg=blog&plcmt=in-text)），自那以后人数翻倍，超过 300 人。
 
 在一家公司的高速增长期加入，自有它的挑战。回头看，我非常感谢从第一天起就得到的支持——尤其是在疫情期间从零搭建一支远程优先的新团队这件事上。
 
 ## 我当初为什么加入 Grafana Labs？
 
-首先，我从 Grafana 的早期就在用[这个产品](/oss/?pg=blog&plcmt=in-text)，要说为什么喜欢它，我不需要想太久。
+首先，我从 Grafana 的早期就在用[这个产品](https://grafana.com/oss/?pg=blog&plcmt=in-text)，要说为什么喜欢它，我不需要想太久。
 
-更让我着迷的是 Grafana 背后的团队——他们做业务的方式，以及那套[格外打动我的文化](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)。我关注 Grafana Labs 的历程已经有几年了。在 [GrafanaCONline 2020](/about/events/grafanacon/2020/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text) 上，我参加了一场分享，Grafana Labs 的 CEO 兼联合创始人 Raj Dutt 和人才副总裁 Alice Farrell 聊了公司的[人与业务](/go/grafanaconline/2020/the-business-of-grafana-labs-conference-closing/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)。那场分享里展现出的透明度，正是我说服自己、去申请一个空缺岗位所需要的最后一块验证。
+更让我着迷的是 Grafana 背后的团队——他们做业务的方式，以及那套[格外打动我的文化](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)。我关注 Grafana Labs 的历程已经有几年了。在 [GrafanaCONline 2020](https://grafana.com/about/events/grafanacon/2020/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text) 上，我参加了一场分享，Grafana Labs 的 CEO 兼联合创始人 Raj Dutt 和人才副总裁 Alice Farrell 聊了公司的[人与业务](https://grafana.com/go/grafanaconline/2020/the-business-of-grafana-labs-conference-closing/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)。那场分享里展现出的透明度，正是我说服自己、去申请一个空缺岗位所需要的最后一块验证。
 
-在与团队交流并完成[面试](/about/careers/interviewing/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)之后，我了解了前方的挑战与机会，没多久就决定加入 [Grafana Enterprise](/products/enterprise/grafana/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text) 团队。
+在与团队交流并完成[面试](https://grafana.com/about/careers/interviewing/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)之后，我了解了前方的挑战与机会，没多久就决定加入 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text) 团队。
 
 ## 一开始是怎么起步的
 
@@ -63,13 +63,13 @@
 
 这些方案各有优劣。考虑到当时的情况与后续的项目，我们决定用我自己加上 Grafana Enterprise 团队的两位成员——[Alexander Zobnin](https://twitter.com/alexanderzobnin) 和 [Emil Tullstedt](https://twitter.com/sakjur)——来做种子。
 
-于是，Grafana Enterprise Operations 团队诞生了。我们的使命是为 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=in-text) 构建能力与功能，让企业客户能够以安全、可靠的方式更好地运维、治理和管理他们的 Grafana Enterprise 实例。
+于是，Grafana Enterprise Operations 团队诞生了。我们的使命是为 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=in-text) 构建能力与功能，让企业客户能够以安全、可靠的方式更好地运维、治理和管理他们的 Grafana Enterprise 实例。
 
 ## 把团队扩起来
 
 一起工作了几个月之后，我们三个很幸运地迎来了第一位新同事。我们自己也是一支新团队，很清楚必须保证这位新的 Grafanista 有一段顺利、愉快的过渡，所以我们相应地把 onboarding 体验放在了优先级最高的位置。
 
-Grafana Labs 的工程总监 David Kaltschmidt 在他的[博客文章](/blog/2021/02/19/what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)里讲过通用的 onboarding 实践，你也能在那里找到一份[入职计划的骨架](https://docs.google.com/document/d/1XdKA6kwi-nfag5EXxkR6Pq5Pn4XYXp-Xd7hhL8R2YnY/edit)，我们团队采用的就是它。
+Grafana Labs 的工程总监 David Kaltschmidt 在他的[博客文章](https://grafana.com/blog/2021/02/19/what-ive-learned-managing-engineers-and-my-own-work-life-balance-during-the-pandemic/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)里讲过通用的 onboarding 实践，你也能在那里找到一份[入职计划的骨架](https://docs.google.com/document/d/1XdKA6kwi-nfag5EXxkR6Pq5Pn4XYXp-Xd7hhL8R2YnY/edit)，我们团队采用的就是它。
 
 在我入职第一天，我拿到了一份专门的入职计划，列清了我在上岗初期要成功所需的一切信息。从搭好工位到了解 Grafana Labs 的工程原则，我需要的东西都能自助获取。
 
@@ -103,7 +103,7 @@ Grafana Labs 的工程总监 David Kaltschmidt 在他的[博客文章](/blog/202
 
 今年，我们期待更好地理解客户与用户的需求，更多地与 [Grafana 社区](https://community.grafana.com/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)协作，并据此调整自己，从而找到交付价值、产生影响的最优方式——而且是以一个团结的整体去做。
 
-*想加入我们吗？Grafana Labs 还在持续招聘！去看看我们的* *[招聘页面](/about/careers/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)* *，了解在招岗位。*
+*想加入我们吗？Grafana Labs 还在持续招聘！去看看我们的* *[招聘页面](https://grafana.com/about/careers/?pg=building-an-effective-remote-first-team-during-the-pandemic&plcmt=in-text)* *，了解在招岗位。*
 
 ---
 

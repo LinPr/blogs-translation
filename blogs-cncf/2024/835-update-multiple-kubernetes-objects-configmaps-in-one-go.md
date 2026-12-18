@@ -147,8 +147,7 @@ fi
 echo "----------------------------" >> update_cm.log
 ```
 
-{{< figure src="/images/posts/cncf/835-update-multiple-kubernetes-objects-configmaps-in-one-go/01-batch-patch.svg"
-    caption="脚本的三段结构：名单文件提供对象名，while 循环逐行读取，kubectl patch 每次都带上同一份 JSON 补丁，输出汇总到独立日志。" >}}
+![脚本的三段结构：名单文件提供对象名，while 循环逐行读取，kubectl patch 每次都带上同一份 JSON 补丁，输出汇总到独立日志。](/images/posts/cncf/835-update-multiple-kubernetes-objects-configmaps-in-one-go/01-batch-patch.svg)
 
 尽管拿去用，按你的需求随意调整。这个脚本是针对 ConfigMap 的，但如果有需要，同样的逻辑也可以写来操作其它对象。
 

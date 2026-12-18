@@ -52,14 +52,13 @@ spec:
   - `DoNotSchedule`（默认）告诉调度器不要调度它。这是硬约束。
   - `ScheduleAnyway` 告诉调度器仍然调度它，但会优先选择能降低 skew 的节点。这是软约束。
 
-{{< figure src="/images/posts/kubernetes/332-Introducing-PodTopologySpread/01-skew.svg"
-    caption="同一个待调度 Pod 放到 zone1 与 zone2 时各自的 skew：skew = 该域匹配数 − 所有合格域中的最小匹配数，前者违反 maxSkew=1，后者满足。" >}}
+![同一个待调度 Pod 放到 zone1 与 zone2 时各自的 skew：skew = 该域匹配数 − 所有合格域中的最小匹配数，前者违反 maxSkew=1，后者满足。](/images/posts/kubernetes/332-Introducing-PodTopologySpread/01-skew.svg)
 
 > 💡 **译注**：为什么 skew 的定义是「本域计数 − 全局最小」而不是「最大值减最小值」？因为调度是逐个 Pod 决策的，调度器并不需要一个描述整体不均衡度的数字，它只需要回答「把这个 Pod 放到某个节点后，那个域会偏离最稀疏的域多远」。减掉全局最小值，让最稀疏的域恒为 0、其他域为相对超出量，于是「skew ≤ maxSkew」直接翻译成「别让这个域超过最稀疏域 N 个」。这也解释了为什么结果是成批的节点而不是单个节点：同一域内所有节点的 skew 完全相同。
 
 ## 进阶用法
 
-正如特性名 "PodTopologySpread" 所暗示的，它的基本用法是让你的 workload 以绝对均匀（maxSkew=1）或相对均匀（maxSkew>=2）的方式运行。更多细节见[官方文档](/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
+正如特性名 "PodTopologySpread" 所暗示的，它的基本用法是让你的 workload 以绝对均匀（maxSkew=1）或相对均匀（maxSkew>=2）的方式运行。更多细节见[官方文档](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)。
 
 除了基本用法，还有一些进阶用法能让你的 workload 在高可用与集群利用率上受益。
 
@@ -98,7 +97,7 @@ spec:
 
 PodTopologySpread 是 Pod 级别的 API。因此，要使用这个特性，workload 作者需要了解集群底层的拓扑结构，然后为每个 workload 在 Pod spec 中指定合适的 `topologySpreadConstraints`。Pod 级 API 提供了最大的灵活性，但同时也支持指定集群级默认值。
 
-默认的 PodTopologySpread 约束允许你为集群中所有 workload 指定分布规则，并针对集群自身的拓扑做定制。这些约束可以由运维/管理员在启动 kube-scheduler 时，通过[调度配置（scheduling profile）API](/docs/reference/scheduling/profiles/) 里的 PodTopologySpread 插件参数来指定。
+默认的 PodTopologySpread 约束允许你为集群中所有 workload 指定分布规则，并针对集群自身的拓扑做定制。这些约束可以由运维/管理员在启动 kube-scheduler 时，通过[调度配置（scheduling profile）API](https://kubernetes.io/docs/reference/scheduling/profiles/) 里的 PodTopologySpread 插件参数来指定。
 
 一个示例配置大致如下：
 

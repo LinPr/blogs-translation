@@ -20,9 +20,9 @@
 
 ---
 
-大约半年前，我决定在家里做个小项目：把我对 IoT 的兴趣，和在 Grafana Labs 做解决方案工程师的经验凑在一起。我注意到自己的电费一直很高，于是打算用一块 Raspberry Pi，加上 [Prometheus](/oss/prometheus/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text) 和 Grafana，来监控我的用电量，搞清楚房子里到底是哪一部分在耗电。
+大约半年前，我决定在家里做个小项目：把我对 IoT 的兴趣，和在 Grafana Labs 做解决方案工程师的经验凑在一起。我注意到自己的电费一直很高，于是打算用一块 Raspberry Pi，加上 [Prometheus](https://grafana.com/oss/prometheus/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text) 和 Grafana，来监控我的用电量，搞清楚房子里到底是哪一部分在耗电。
 
-4 月 8 日我们办了一场关于[用 Grafana Cloud 监控树莓派](/blog/2021/04/07/learn-how-to-monitor-your-raspberry-pi-with-grafana-cloud-during-this-weeks-live-webinar/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)的 webinar，之后我就想把项目笔记分享出来，万一有人正想找下一个软件实验的点子呢。
+4 月 8 日我们办了一场关于[用 Grafana Cloud 监控树莓派](https://grafana.com/blog/2021/04/07/learn-how-to-monitor-your-raspberry-pi-with-grafana-cloud-during-this-weeks-live-webinar/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)的 webinar，之后我就想把项目笔记分享出来，万一有人正想找下一个软件实验的点子呢。
 
 ## 我在监控什么？
 
@@ -39,7 +39,7 @@
 
 软件
 
-- [免费的 Grafana Cloud 账号](/signup/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)
+- [免费的 Grafana Cloud 账号](https://grafana.com/signup/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)
 - [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/)
 - [HomeAssistant](https://www.home-assistant.io/)
 - Prometheus
@@ -48,10 +48,9 @@
 
 原文配了一张手绘架构图，这里按同样的组件关系重画成矢量图，方便看清每一步的边界：
 
-{{< figure src="/images/posts/grafana/640-learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus/01-flow.svg"
-    caption="采集链路：Emporia Vue 2 在配电箱里采样，HomeAssistant 通过厂商云 API 取数，Prometheus 再从 HomeAssistant scrape，最后 remote_write 到 Grafana Cloud。" >}}
+![采集链路：Emporia Vue 2 在配电箱里采样，HomeAssistant 通过厂商云 API 取数，Prometheus 再从 HomeAssistant scrape，最后 remote_write 到 Grafana Cloud。](/images/posts/grafana/640-learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus/01-flow.svg)
 
-简单解释一下上面这张图：右边是我的 Raspberry Pi，里面跑着两个容器化的应用——HomeAssistant 和 Prometheus。HomeAssistant 从 Emporia Vue 的云 API 抓取用电指标；Prometheus 随后去 scrape 这些已经存进 HomeAssistant 的指标，并把它们 remote write 到我的[免费 Grafana Cloud stack](/signup/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)。然后我用 Grafana 做可视化，数据源用的就是 Grafana Cloud 里默认就有的 Prometheus data source。
+简单解释一下上面这张图：右边是我的 Raspberry Pi，里面跑着两个容器化的应用——HomeAssistant 和 Prometheus。HomeAssistant 从 Emporia Vue 的云 API 抓取用电指标；Prometheus 随后去 scrape 这些已经存进 HomeAssistant 的指标，并把它们 remote write 到我的[免费 Grafana Cloud stack](https://grafana.com/signup/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)。然后我用 Grafana 做可视化，数据源用的就是 Grafana Cloud 里默认就有的 Prometheus data source。
 
 > 💡 **译注**：这个架构里最容易看错的一层是 HomeAssistant 的位置——它既是「智能家居控制台」，在这里又被当成一个 Prometheus exporter。之所以绕这一道，是因为 Emporia Vue 2 没有直接暴露本地接口，数据只能经过厂商云端；HomeAssistant 的 Emporia 集成负责那次需要账号鉴权的云调用，再由它自己的 `/api/prometheus` 端点把指标以 Prometheus 格式吐出来。代价是链路上多了两跳和一次云往返，所以数据天然有分钟级延迟——看趋势完全够，做实时功率保护就不行。作者在文中也提到，他打算写一个直接从 Emporia Vue API scrape 的 exporter，写完之后 HomeAssistant 这一层就可以去掉。
 
@@ -67,7 +66,7 @@
 
 ## 配置 Grafana Cloud
 
-下一步是配好 Grafana 和 Prometheus。我选择了 [Grafana Cloud](/products/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)——它自带托管的 Grafana 与 Prometheus 服务——用来做数据存储和数据可视化。你可以注册一个永久免费账号，附带 10,000 个 active series 的 Prometheus 或 Graphite 指标额度，以及 Loki 的 50GB 日志额度，对这个监控方案来说绝对绰绰有余。
+下一步是配好 Grafana 和 Prometheus。我选择了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)——它自带托管的 Grafana 与 Prometheus 服务——用来做数据存储和数据可视化。你可以注册一个永久免费账号，附带 10,000 个 active series 的 Prometheus 或 Graphite 指标额度，以及 Loki 的 50GB 日志额度，对这个监控方案来说绝对绰绰有余。
 
 创建好 Grafana Cloud 账号后，你会被重定向到 onboarding 引导页。找到 Prometheus（如下图），点击 continue 去配置它。
 
@@ -115,7 +114,7 @@
 
 ## 运行 Grafana
 
-难的部分已经过去了，现在登录你的 Grafana 云实例，导入这块[用电量 dashboard](/grafana/dashboards/13950?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)。如果前面每一步都做对了，你应该能在 dashboard 上看到实时的用电数据。
+难的部分已经过去了，现在登录你的 Grafana 云实例，导入这块[用电量 dashboard](https://grafana.com/grafana/dashboards/13950?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)。如果前面每一步都做对了，你应该能在 dashboard 上看到实时的用电数据。
 
 *我家的用电量 dashboard*
 
@@ -125,7 +124,7 @@
 
 > 💡 **译注**：原文这里有个容易照抄出错的细节：`docker-compose up-d` 是原文里的笔误，正确写法是 `docker-compose up -d`（`-d` 表示 detached，后台运行）。直接复制原文那条命令，docker-compose 会把它当成一个名为 `up-d` 的子命令而报错。这类「教程里的命令本身跑不通」是抄作业时最常见的一类坑，遇到先跑 `docker-compose up --help` 确认参数，别怀疑自己的环境。
 
-*上手 Grafana、* *[Prometheus](/oss/prometheus?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**、* *[Loki 做日志](/oss/loki/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**，以及* *[Tempo 做链路追踪](/oss/tempo/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)* *最简单的方式就是 Grafana Cloud，而且* *[我们最近刚上了一个新的免费套餐、也升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就可以免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)* *，看看哪个套餐符合你的场景。*
+*上手 Grafana、* *[Prometheus](https://grafana.com/oss/prometheus?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**、* *[Loki 做日志](https://grafana.com/oss/loki/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**，以及* *[Tempo 做链路追踪](https://grafana.com/oss/tempo/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)* *最简单的方式就是 Grafana Cloud，而且* *[我们最近刚上了一个新的免费套餐、也升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=learn-how-to-monitor-your-energy-use-at-home-with-a-raspberry-pi-grafana-and-prometheus&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就可以免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)* *，看看哪个套餐符合你的场景。*
 
 ---
 

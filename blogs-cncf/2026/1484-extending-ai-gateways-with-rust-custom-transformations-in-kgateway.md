@@ -58,7 +58,7 @@
 
 下图示意请求的完整走向：
 
-{{< figure src="/images/posts/cncf/1484-extending-ai-gateways-with-rust-custom-transformations-in-kgateway/01-request-flow.svg" caption="AI 网关的请求链路：curl 打到 kgateway-proxy（Envoy），filter 链上的 Rust dynamic module 执行自定义转换，请求经 URLRewrite 转发到 httpbun 的模拟 LLM，响应再带着自定义 header 回到客户端。" >}}
+![AI 网关的请求链路：curl 打到 kgateway-proxy（Envoy），filter 链上的 Rust dynamic module 执行自定义转换，请求经 URLRewrite 转发到 httpbun 的模拟 LLM，响应再带着自定义 header 回到客户端。](/images/posts/cncf/1484-extending-ai-gateways-with-rust-custom-transformations-in-kgateway/01-request-flow.svg)
 
 所有东西都用 kind（Kubernetes in Docker）跑在你的笔记本上。没有云成本，没有 API key。Rust 模块里的转换逻辑可以换成你真正需要的任何东西——本实验只是演示这套机制。
 
@@ -334,7 +334,7 @@ kind load docker-image envoy-wrapper:latest --name ai-gateway-lab
 
 下图把从源码到 Envoy 加载模块的这条构建/交付链路串起来：
 
-{{< figure src="/images/posts/cncf/1484-extending-ai-gateways-with-rust-custom-transformations-in-kgateway/02-build-pipeline.svg" caption="构建与投放链路：cargo 产出 librust_module.so，多阶段 Dockerfile 把它放进 envoyproxy/envoy:v1.36.4，kind load 把镜像塞进本地集群，GatewayParameters 再让 kgateway 用这个镜像起 proxy。" >}}
+![构建与投放链路：cargo 产出 librust_module.so，多阶段 Dockerfile 把它放进 envoyproxy/envoy:v1.36.4，kind load 把镜像塞进本地集群，GatewayParameters 再让 kgateway 用这个镜像起 proxy。](/images/posts/cncf/1484-extending-ai-gateways-with-rust-custom-transformations-in-kgateway/02-build-pipeline.svg)
 
 ### 第 6 部分：部署自定义 Envoy 镜像
 

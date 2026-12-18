@@ -20,28 +20,28 @@
 
 ---
 
-[ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)就要开始了！我们很期待把可观测性社区聚到一起，这场为期三天的线上活动将在 11 月 8 日（周一）09:00 UTC 开幕。
+[ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)就要开始了！我们很期待把可观测性社区聚到一起，这场为期三天的线上活动将在 11 月 8 日（周一）09:00 UTC 开幕。
 
-除了[一场会塞满激动人心新公告的开幕主题演讲](/go/observabilitycon/2021/keynote/?pg=blog&plcmt=in-text)，ObservabilityCON 还准备了 20 场线上 session，讲者来自世界各地，话题包括 observability-driven development、把 Prometheus 与遗留监控桥接起来、IoT SecOps 等等。
+除了[一场会塞满激动人心新公告的开幕主题演讲](https://grafana.com/go/observabilitycon/2021/keynote/?pg=blog&plcmt=in-text)，ObservabilityCON 还准备了 20 场线上 session，讲者来自世界各地，话题包括 observability-driven development、把 Prometheus 与遗留监控桥接起来、IoT SecOps 等等。
 
 为了帮你做好准备，这里有一份「如何把 ObservabilityCON 用到最大值」的快速指南：
 
 ## 观看演讲与参与 Q&A
 
-[ObservabilityCON 活动页](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)会是你观看演讲、参与实时 Q&A 的首选入口。活动日程和各个 session 的详情页也在那里。对于结尾带 Q&A 的场次，讲者会通过直播视频回答问题。要提交问题，在活动页上找到 Q&A 提交框即可。
+[ObservabilityCON 活动页](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)会是你观看演讲、参与实时 Q&A 的首选入口。活动日程和各个 session 的详情页也在那里。对于结尾带 Q&A 的场次，讲者会通过直播视频回答问题。要提交问题，在活动页上找到 Q&A 提交框即可。
 
 ## Grafana Labs Community Slack
 
 想和其他 ObservabilityCON 参会者交流？对活动有疑问？加入 [Grafana Labs Community Slack](https://slack.grafana.com/?pg=observabilitycon-2021-what-to-know-before-you-go&plcmt=in-text) 工作区，进 `#ObservabilityCON` 频道。别忘了打个招呼、自我介绍——我们这群人很友好的！
 
-请记住，我们的 [Grafana Labs 活动行为准则](/about/events/events-code-of-conduct/?pg=blog&plcmt=in-text)适用于所有活动。通过一贯而迅速地执行它，我们帮助确保每个人都能获得良好的活动体验，也让社区保持健康。
+请记住，我们的 [Grafana Labs 活动行为准则](https://grafana.com/about/events/events-code-of-conduct/?pg=blog&plcmt=in-text)适用于所有活动。通过一贯而迅速地执行它，我们帮助确保每个人都能获得良好的活动体验，也让社区保持健康。
 
 ## 动手 workshop
 
 想要更多手把手的帮助？现在还来得及报名技术专家的 Prometheus 和 Loki 入门场次。座位有限，现在就注册：
 
-- [Loki 入门](/go/webinar/observabilitycon2021-lokiworkshopwebinar-emea/?pg=blog&plcmt=in-text)，11 月 8 日（周一）10:00 CET / 09:00 UTC
-- [Prometheus 入门](/go/webinar/observabilitycon2021-introtopromworkshopwebinar/?pg=blog&plcmt=in-text)，11 月 8 日（周一）08:00 PST / 16:00 UTC
+- [Loki 入门](https://grafana.com/go/webinar/observabilitycon2021-lokiworkshopwebinar-emea/?pg=blog&plcmt=in-text)，11 月 8 日（周一）10:00 CET / 09:00 UTC
+- [Prometheus 入门](https://grafana.com/go/webinar/observabilitycon2021-introtopromworkshopwebinar/?pg=blog&plcmt=in-text)，11 月 8 日（周一）08:00 PST / 16:00 UTC
 
 ## 社交媒体
 

@@ -23,22 +23,22 @@
 
 > **注：**AI 正在改变我们周围的世界。今天，任何人、任何人都可以成为开发者，用 LLM 创建由 LLM 驱动的应用，而用户又可以借助更多 LLM 与之交互。
 >
-> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括生产中的工作负载（本文）、[AI agent](/blog/ai-observability-ai-agents?pg=ai-observability-llms-in-production&plcmt=in-text)、[MCP server](/blog/ai-observability-MCP-servers?pg=ai-observability-llms-in-production&plcmt=in-text) 以及[零代码 LLM](/blog/ai-observability-zero-code?pg=ai-observability-llms-in-production&plcmt=in-text)。
+> 可观测性从业者需要适应，并且需要合适的工具。在本系列中，我们将展示如何用 Grafana Cloud 监控 AI 应用，包括生产中的工作负载（本文）、[AI agent](https://grafana.com/blog/ai-observability-ai-agents?pg=ai-observability-llms-in-production&plcmt=in-text)、[MCP server](https://grafana.com/blog/ai-observability-MCP-servers?pg=ai-observability-llms-in-production&plcmt=in-text) 以及[零代码 LLM](https://grafana.com/blog/ai-observability-zero-code?pg=ai-observability-llms-in-production&plcmt=in-text)。
 
 把一个大型语言模型（LLM）应用从 demo 推进到生产规模的服务，会引出一些与在 notebook 里拿着 API key 玩时完全不同的问题。
 
 在生产环境，你必须回答：每个模型到底花了我们多少钱？我们把延迟控制在服务级别目标（SLO）之内了吗？我们是否在无意中返回了幻觉或有毒内容？系统是否容易受到 prompt 注入攻击？
 
-好消息是，像 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 这样的现代可观测性工具让你能在一个地方回答这些问题。在本指南中，你将学习如何用 [OpenLIT](https://github.com/openlit/openlit) SDK 与 Grafana Cloud 中的 [AI Observability](/docs/grafana-cloud/monitor-applications/ai-observability/?pg=blog&plcmt=body-txt) 为生成式 AI 工作负载搭建端到端的可观测性。
+好消息是，像 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 这样的现代可观测性工具让你能在一个地方回答这些问题。在本指南中，你将学习如何用 [OpenLIT](https://github.com/openlit/openlit) SDK 与 Grafana Cloud 中的 [AI Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/?pg=blog&plcmt=body-txt) 为生成式 AI 工作负载搭建端到端的可观测性。
 
 # 为什么用 Grafana Cloud 做 LLM 可观测性？
 
 AI Observability 建立在 Grafana Cloud 可视化与查询 metrics、logs、traces 与 profiles 的能力之上，并针对 AI 工作负载的独特需求做了裁剪。关键能力包括：
 
-- **[统一的 GenAI 监控](/docs/grafana-cloud/monitor-applications/ai-observability/genai/?pg=blog&plcmt=body-txt)****：**AI Observability 跟踪模型延迟、吞吐量与可用性，并呈现用户 prompt 与补全内容，让开发者理解使用模式。它还提供实时的成本管理与 token 分析，让团队看到消耗了多少输入/输出 token，以及每次调用花了多少钱。
-- **[质量与安全评估](/docs/grafana-cloud/monitor-applications/ai-observability/genai/evaluations/?pg=blog&plcmt=body-txt)****：**该集成在你的 trace 之上增加程序化评估器（programmatic evaluators），让你可以为幻觉创建告警、验证事实准确性、为内容质量评分。它还会监控有害性、偏见以及其它安全问题。这些评估信号可以用来把守部署关卡（gate deployments），并在模型质量漂移时提醒运维人员。
+- **[统一的 GenAI 监控](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/genai/?pg=blog&plcmt=body-txt)****：**AI Observability 跟踪模型延迟、吞吐量与可用性，并呈现用户 prompt 与补全内容，让开发者理解使用模式。它还提供实时的成本管理与 token 分析，让团队看到消耗了多少输入/输出 token，以及每次调用花了多少钱。
+- **[质量与安全评估](https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/genai/evaluations/?pg=blog&plcmt=body-txt)****：**该集成在你的 trace 之上增加程序化评估器（programmatic evaluators），让你可以为幻觉创建告警、验证事实准确性、为内容质量评分。它还会监控有害性、偏见以及其它安全问题。这些评估信号可以用来把守部署关卡（gate deployments），并在模型质量漂移时提醒运维人员。
 - **全栈可观测性**：除了 LLM 指标，Grafana Cloud（借助 OpenLIT）还监控向量数据库操作、Model Context Protocol（MCP）server 以及 GPU 性能。它跟踪整个 AI 栈的查询延迟、资源利用率与协议健康度。此外还有覆盖五大关键领域的预置仪表盘：GenAI 可观测性、GenAI 评估、向量数据库可观测性、MCP 可观测性与 GPU 监控。
-- **厂商中立的插桩**：该集成依赖 [OpenTelemetry](https://opentelemetry.io/)，因此你可以把 traces 与 metrics 导出到任何后端。Grafana Cloud 提供托管的 OpenTelemetry Protocol（OTLP）网关以及全托管的 [Prometheus](/docs/grafana-cloud/send-data/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt) 与 [Tempo](/docs/grafana-cloud/send-data/traces/?pg=blog&plcmt=body-txt) 服务，无需自己运行可观测性栈。
+- **厂商中立的插桩**：该集成依赖 [OpenTelemetry](https://opentelemetry.io/)，因此你可以把 traces 与 metrics 导出到任何后端。Grafana Cloud 提供托管的 OpenTelemetry Protocol（OTLP）网关以及全托管的 [Prometheus](https://grafana.com/docs/grafana-cloud/send-data/metrics/metrics-prometheus/?pg=blog&plcmt=body-txt) 与 [Tempo](https://grafana.com/docs/grafana-cloud/send-data/traces/?pg=blog&plcmt=body-txt) 服务，无需自己运行可观测性栈。
 
 下图示意生产级 GenAI 可观测性覆盖的四层对象：
 

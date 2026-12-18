@@ -93,7 +93,7 @@ CIS Amazon EKS Benchmark v1.7.0 包含 46 条安全建议，分布在五个关�
 
 三层各自的职责边界如下：
 
-{{< figure src="/images/posts/cncf/1257-automating-eks-cis-compliance-with-kyverno-and-kubebench/01-three-layers.svg" caption="三层校验的分工：plan-time 拦住 IaC 配置错误，runtime 在准入阶段持续校验资源，节点级由 kube-bench 进入系统检查文件权限与 kubelet 参数。" >}}
+![三层校验的分工：plan-time 拦住 IaC 配置错误，runtime 在准入阶段持续校验资源，节点级由 kube-bench 进入系统检查文件权限与 kubelet 参数。](/images/posts/cncf/1257-automating-eks-cis-compliance-with-kyverno-and-kubebench/01-three-layers.svg)
 
 ## 实现：完整的多层安全流水线
 
@@ -170,7 +170,7 @@ kyverno-json scan --policy ../../policies/opentofu/ --payload tofuplan.json
 
 整条流水线只有四步，每一步的产物都是下一步的输入：
 
-{{< figure src="/images/posts/cncf/1257-automating-eks-cis-compliance-with-kyverno-and-kubebench/02-plan-time-flow.svg" caption="Plan-Time 校验流水线：tofu plan 生成二进制 plan，tofu show -json 转成 JSON，kyverno-json 拿策略逐条 assert，任一条失败即可在 apply 之前拦下。" >}}
+![Plan-Time 校验流水线：tofu plan 生成二进制 plan，tofu show -json 转成 JSON，kyverno-json 拿策略逐条 assert，任一条失败即可在 apply 之前拦下。](/images/posts/cncf/1257-automating-eks-cis-compliance-with-kyverno-and-kubebench/02-plan-time-flow.svg)
 
 ### 第 3 步：用 Kyverno 做运行时策略强制
 

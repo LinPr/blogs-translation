@@ -24,7 +24,7 @@
 
 Pod 使用本地临时存储来做暂存空间、缓存和日志。本地临时存储的生命周期不会超出单个 Pod 的生命周期。它通过容器的可写层、日志目录以及 `EmptyDir` 卷暴露给 Pod。在这项特性引入之前，由于缺少本地存储的计量与隔离，曾出现过若干问题，例如 Pod 不知道自己还有多少本地存储可用，也无法申请有保证的本地存储。本地存储是一种尽力而为（best-effort）资源，Pod 可能因为其他 Pod 占满本地存储而被驱逐。
 
-[本地存储容量隔离特性](/docs/concepts/configuration/manage-resources-containers/#local-ephemeral-storage)允许用户像管理 CPU 和内存那样管理本地临时存储。它支持对 Pod 之间共享存储的容量隔离：如果某个 Pod 对共享存储的消耗超过了限制，可以通过驱逐该 Pod 来硬性限制其消耗。它还允许设置临时存储的 requests 用于资源预留。对共享的 `ephemeral-storage` 设置 limits 与 requests，和设置内存、CPU 消耗的 limits 与 requests 是类似的。
+[本地存储容量隔离特性](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#local-ephemeral-storage)允许用户像管理 CPU 和内存那样管理本地临时存储。它支持对 Pod 之间共享存储的容量隔离：如果某个 Pod 对共享存储的消耗超过了限制，可以通过驱逐该 Pod 来硬性限制其消耗。它还允许设置临时存储的 requests 用于资源预留。对共享的 `ephemeral-storage` 设置 limits 与 requests，和设置内存、CPU 消耗的 limits 与 requests 是类似的。
 
 > 💡 **译注**：这里说的"驱逐"不是调度层面的拒绝，而是运行期的结果。CPU 与内存被超用时的代价是节流（throttling）或 OOM Kill，而磁盘写满的代价是整台节点上的 kubelet、容器运行时乃至日志采集一起出问题——影响面远超单个 Pod。所以本地存储的隔离只能靠"提前计量 + 超限驱逐"来实现：它宁可牺牲那个越界的 Pod，也不能让节点根盘被写满。GA 的含义正是这套计量已经足够可靠，可以当作硬约束来依赖，而不是仅作告警参考。
 
@@ -32,8 +32,7 @@ Pod 使用本地临时存储来做暂存空间、缓存和日志。本地临时�
 
 本地临时存储的典型配置是把各种临时本地数据（emptyDir 卷、可写层、容器镜像、日志）都放在同一个文件系统上。通常 `/var/lib/kubelet` 和 `/var/log` 都位于系统的根文件系统上。如果用户以不同方式配置本地存储，kubelet 可能无法正确测量磁盘用量，也就无法使用这项特性。
 
-{{< figure src="/images/posts/kubernetes/458-local-storage-capacity-isolation-ga/01-accounting-layers.svg"
-    caption="本地临时存储的计量层次：节点根盘减去预留量得到 allocatable，调度器按 requests 准入，kubelet 按 Pod 级 limit 与 emptyDir 的 sizeLimit 驱逐。" >}}
+![本地临时存储的计量层次：节点根盘减去预留量得到 allocatable，调度器按 requests 准入，kubelet 按 Pod 级 limit 与 emptyDir 的 sizeLimit 驱逐。](/images/posts/kubernetes/458-local-storage-capacity-isolation-ga/01-accounting-layers.svg)
 
 #### 为本地临时存储设置 requests 与 limits
 
@@ -81,8 +80,7 @@ spec:
 
 最后，在这个例子中，emptyDir 卷把 sizeLimit 设为 5Gi。这意味着如果该 Pod 的 emptyDir 占用的本地存储超过 5GiB，该 Pod 就会被从节点上驱逐。
 
-{{< figure src="/images/posts/kubernetes/458-local-storage-capacity-isolation-ga/02-schedule-vs-evict.svg"
-    caption="两道闸门的分工：调度器只用 requests 之和与 allocatable 做准入判断，真正让 Pod 退场的是运行期 kubelet 的计量与驱逐。" >}}
+![两道闸门的分工：调度器只用 requests 之和与 allocatable 做准入判断，真正让 Pod 退场的是运行期 kubelet 的计量与驱逐。](/images/posts/kubernetes/458-local-storage-capacity-isolation-ga/02-schedule-vs-evict.svg)
 
 #### 为本地临时存储设置资源配额与 LimitRange
 
@@ -118,7 +116,7 @@ spec:
     type: Container
 ```
 
-此外，也可以为 kubelet 或系统预留 `ephemeral-storage`。例如 `--system-reserved=[cpu=100m][,][memory=100Mi][,][ephemeral-storage=10Gi][,][pid=1000] --kube-reserved=[cpu=100m][,][memory=100Mi][,][ephemeral-storage=5Gi][,][pid=1000]`。如果你的集群节点根盘容量为 100Gi，在设置 system-reserved 与 kube-reserved 的取值之后，可用的 allocatable 临时存储就会变成 85Gi。调度器会利用这一信息，依据每个节点的 request 与 allocatable 资源来分配 Pod。驱逐管理器同样会用 allocatable 资源来判断是否驱逐 Pod。更多细节参见[为系统守护进程预留计算资源](/docs/tasks/administer-cluster/reserve-compute-resources/)。
+此外，也可以为 kubelet 或系统预留 `ephemeral-storage`。例如 `--system-reserved=[cpu=100m][,][memory=100Mi][,][ephemeral-storage=10Gi][,][pid=1000] --kube-reserved=[cpu=100m][,][memory=100Mi][,][ephemeral-storage=5Gi][,][pid=1000]`。如果你的集群节点根盘容量为 100Gi，在设置 system-reserved 与 kube-reserved 的取值之后，可用的 allocatable 临时存储就会变成 85Gi。调度器会利用这一信息，依据每个节点的 request 与 allocatable 资源来分配 Pod。驱逐管理器同样会用 allocatable 资源来判断是否驱逐 Pod。更多细节参见[为系统守护进程预留计算资源](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/)。
 
 ### 我该如何参与？
 

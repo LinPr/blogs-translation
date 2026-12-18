@@ -45,7 +45,7 @@ out-of-tree 云厂商是指可以独立于 Kubernetes 核心进行开发、构�
 
 2017 年末，我们找到了一种让云厂商在不把集成加入 Kubernetes 主仓库（out-of-tree）的前提下构建集成的方式。这成为生态中新基础设施提供者与 Kubernetes 集成的事实标准。自那以后，我们一直在积极推进把所有云厂商迁移到 out-of-tree 架构——因为今天大多数集群仍在使用 in-tree 云厂商。
 
-{{< figure src="/images/posts/kubernetes/278-the-future-of-cloud-providers-in-kubernetes/01-in-tree-vs-out-of-tree.svg" caption="两种集成形态的差别在于云专属控制器跑在哪里：in-tree 混在 kube-controller-manager 与主仓库里，out-of-tree 则拆成独立的 cloud-controller-manager 组件。" >}}
+![两种集成形态的差别在于云专属控制器跑在哪里：in-tree 混在 kube-controller-manager 与主仓库里，out-of-tree 则拆成独立的 cloud-controller-manager 组件。](/images/posts/kubernetes/278-the-future-of-cloud-providers-in-kubernetes/01-in-tree-vs-out-of-tree.svg)
 
 ## 展望未来
 

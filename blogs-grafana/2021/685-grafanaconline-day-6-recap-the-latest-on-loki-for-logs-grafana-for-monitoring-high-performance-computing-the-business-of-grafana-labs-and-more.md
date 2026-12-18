@@ -20,33 +20,33 @@
 
 ---
 
-[GrafanaCONline 2021](/about/events/grafanacon/2021/?pg=blog&plcmt=in-text) 已经落幕！感谢每一位收看直播的观众，也感谢所有登台的演讲嘉宾。如果你想重温某个瞬间，[视频回放现已上线](/about/events/grafanacon/2021/?pg=blog&plcmt=in-text)。
+[GrafanaCONline 2021](https://grafana.com/about/events/grafanacon/2021/?pg=blog&plcmt=in-text) 已经落幕！感谢每一位收看直播的观众，也感谢所有登台的演讲嘉宾。如果你想重温某个瞬间，[视频回放现已上线](https://grafana.com/about/events/grafanacon/2021/?pg=blog&plcmt=in-text)。
 
 如果你错过了周四的几场演讲，下面是大会第六天你漏掉的内容：
 
-## [用 Grafana Loki 处理日志：花得更少，得到更多](/go/grafanaconline/2021/loki/?pg=blog&plcmt=in-text)
+## [用 Grafana Loki 处理日志：花得更少，得到更多](https://grafana.com/go/grafanaconline/2021/loki/?pg=blog&plcmt=in-text)
 
-软件工程师 Danny Kopping 开场先解释了 [Loki](/oss/loki/?pg=blog&plcmt=in-text) 的几项优势：成本低；查询语言对用过 PromQL 的人来说毫不陌生；与 Grafana 深度集成。自去年 Loki v2.0 发布以来，新增的能力包括自定义保留与删除、用 promtail 抓取 Windows Event log 并送入 Loki，以及对多行日志的支持。Kopping 演示了 recording rules——这是一个实验性特性，可以把针对日志的指标查询跑出来，产出真正的 Prometheus 指标。随后资深软件工程师 Cyril Tovena 接棒，讲 LogQL（Loki 的查询语言）以及如何用它从日志里挖出更多东西。他列举了几个有意思的用例，最后展望了 LogQL 的未来。如果你所在的是大公司，产品经理 Jen Villa 讲了要把 Loki 体验交付到最终用户手里需要哪些工作——无论是自建，还是走 [Grafana Enterprise Logs](/products/enterprise/logs/?pg=blog&plcmt=in-text)。软件工程师 Levente Balogh 做了现场演示。
+软件工程师 Danny Kopping 开场先解释了 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 的几项优势：成本低；查询语言对用过 PromQL 的人来说毫不陌生；与 Grafana 深度集成。自去年 Loki v2.0 发布以来，新增的能力包括自定义保留与删除、用 promtail 抓取 Windows Event log 并送入 Loki，以及对多行日志的支持。Kopping 演示了 recording rules——这是一个实验性特性，可以把针对日志的指标查询跑出来，产出真正的 Prometheus 指标。随后资深软件工程师 Cyril Tovena 接棒，讲 LogQL（Loki 的查询语言）以及如何用它从日志里挖出更多东西。他列举了几个有意思的用例，最后展望了 LogQL 的未来。如果你所在的是大公司，产品经理 Jen Villa 讲了要把 Loki 体验交付到最终用户手里需要哪些工作——无论是自建，还是走 [Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=blog&plcmt=in-text)。软件工程师 Levente Balogh 做了现场演示。
 
-本场回放见[这里](/go/grafanaconline/2021/loki/?pg=blog&plcmt=in-text)。
+本场回放见[这里](https://grafana.com/go/grafanaconline/2021/loki/?pg=blog&plcmt=in-text)。
 
 > 💡 **译注**：recording rules 之所以值得单独拿出来讲，是因为它改变了 Loki 的成本结构。Loki 的设计前提是「只索引标签、不索引正文」，所以每次 LogQL 聚合查询都要真的把时间范围内的日志块扫一遍——日志量越大，仪表盘越慢，而且每次刷新都要重扫。recording rules 让这类聚合按固定周期预先算好、以 Prometheus 指标的形式存下来，面板改成查询这些指标，于是重复查询的代价从「扫日志」降到「读时序」，还能直接被原有的 Prometheus 告警规则复用。它当时仍是实验特性，意味着规则语法和存储格式都可能变，不宜直接压在生产的关键路径上。
 
-## [在开源云原生 CI/CD 项目 Jenkins X 中用 Grafana 可视化持续交付指标](/go/grafanaconline/2021/jenkinsx-grafana/?pg=blog&plcmt=in-text)
+## [在开源云原生 CI/CD 项目 Jenkins X 中用 Grafana 可视化持续交付指标](https://grafana.com/go/grafanaconline/2021/jenkinsx-grafana/?pg=blog&plcmt=in-text)
 
 Dailymotion 首席工程师、[Jenkins X](https://jenkins-x.io/) 项目贡献者 Vincent Behar 分享了他们公司如何把 Jenkins X——一个构建在 Kubernetes 之上的开源云原生持续交付平台——和 Grafana 一起使用。他解释了团队怎样使用 Prometheus、Loki 和 Tempo，并展示了几块 dashboard，其中一块同时混用多个数据源。Behar 讲了持续交付指标（Continuous Delivery Indicators）的重要性、它们到底度量什么，然后分享了自己团队如何采集、存储和可视化这些指标。他还拆解了 Dailymotion 用 Helm 和 Kubernetes 部署 Grafana 的方式。
 
-本场回放见[这里](/go/grafanaconline/2021/jenkinsx-grafana/?pg=blog&plcmt=in-text)。
+本场回放见[这里](https://grafana.com/go/grafanaconline/2021/jenkinsx-grafana/?pg=blog&plcmt=in-text)。
 
-## [用 Grafana 增强高性能计算基础设施的可观测性](/go/grafanaconline/2021/hpc-grafana/?pg=blog&plcmt=in-text)
+## [用 Grafana 增强高性能计算基础设施的可观测性](https://grafana.com/go/grafanaconline/2021/hpc-grafana/?pg=blog&plcmt=in-text)
 
 来自美国国家超级计算应用中心（NCSA，原文写作 NSCA）的资深 HPC 存储工程师 J.D. Maloney 讲了高性能计算（HPC），以及疫情初期该中心如何让科学家和研究人员使用他们的系统去模拟药物有效性、建模 COVID-19 的传播。他介绍了这套复杂的 HPC 基础设施长什么样，以及 Grafana 如何同时帮到 NCSA 的用户和中心自己的工程师。比如，科学家们使用项目存储 dashboard，让研究团队看到自己在 NCSA 文件系统上的存储占用，从而有效地管理配额；他们还依赖队列利用率 dashboard、作业 dashboard 和作业规模分析——他提到这些反馈非常正面。他解释了 Grafana 如何帮助后端工程师集中指标、提升系统可见性，以及如何让他们用上基于趋势的告警。他强调的关键收益之一是：所有数据都能在一个地方看到，而不必在多个标签页之间切换、逐个查看不同厂商的 dashboard。
 
-本场回放见[这里](/go/grafanaconline/2021/hpc-grafana/?pg=blog&plcmt=in-text)。
+本场回放见[这里](https://grafana.com/go/grafanaconline/2021/hpc-grafana/?pg=blog&plcmt=in-text)。
 
 > 💡 **译注**：HPC 集群的可观测性和互联网服务差别很大。这里的「作业」不是几毫秒的 HTTP 请求，而是可能跑几天、占满几千个核的 MPI 任务；「队列利用率」决定了下一次能排进多少活；「项目存储占用」直接对应经费和配额。也正因为作业生命周期长，静态阈值告警几乎没用（CPU 打满是常态），必须看趋势——这就是 Maloney 强调 trend-based alerting 的原因；而把多家厂商的监控面板收敛到一个视图，本质上是让科学家不必为了看一眼队列去学四套界面。
 
-## [用 Grafana Stack 可视化并管理整体服务健康与告警](/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)
+## [用 Grafana Stack 可视化并管理整体服务健康与告警](https://grafana.com/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)
 
 云软件公司 Salesforce 借助 Grafana 的 dashboard、Prometheus、Loki 和各类插件来监控服务健康，并在全公司范围内产出产品可用性洞察。产品管理高级总监 Frances Zhao-Perez 开场介绍了 Salesforce 的可观测性产品组合，其中包括用 Grafana Labs 的云原生方案来支撑低延迟告警，并服务于自动修复和自动扩缩容。首席软件工程师 Pavan Rangavajhala 接着讲 Salesforce 如何用 Grafana 得出服务健康洞察。他走了一遍服务健康分析的生命周期，并指出 Salesforce 有**一块** dashboard，跑在约 5000+ 条彼此不同的表达式和阈值配置之上，这些配置由各服务的 owner 自己维护。他还解释了 Grafana 如何帮助公司构建能在大规模下工作的动态、复杂 dashboard。
 
@@ -56,17 +56,17 @@ Dailymotion 首席工程师、[Jenkins X](https://jenkins-x.io/) 项目贡献者
 
 演讲最后出场的是负责 Salesforce Commerce Cloud 的软件工程经理 Joe Pallotta。他演示了团队用来有效监控平台上客户性能的一块主要 dashboard，并解释了他们是**刻意**这样设计 dashboard 的：让关键洞察尽可能快地渲染出来。
 
-本场回放见[这里](/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)。
+本场回放见[这里](https://grafana.com/go/grafanaconline/2021/salesforce-grafana-stack/?pg=blog&plcmt=in-text)。
 
-## [Grafana Labs 的商业版图](/go/grafanaconline/2021/business-of-grafana-labs/?pg=blog&plcmt=in-text)
+## [Grafana Labs 的商业版图](https://grafana.com/go/grafanaconline/2021/business-of-grafana-labs/?pg=blog&plcmt=in-text)
 
-Grafana Labs CEO 兼联合创始人 Raj Dutt 用一场公司进展汇报为 GrafanaCONline 2021 收官。他说这是「丰收的一年」：团队在扩张，Grafana Labs 开源项目的采用在加速，营收走势良好，商业产品也在增长。他提到上一届 GrafanaCONline 上曾预测公司到 2020 年底会有 200 名员工——这个数字不仅提前达成，如今全球已经有约 400 名 Grafanista。（[而且我们还在招人！](/about/careers/?pg=blog&plcmt=in-text)）Dutt 介绍了 [Grafana](/oss/grafana/?pg=blog&plcmt=in-text)、[Loki](/oss/loki/?pg=blog&plcmt=in-text) 和 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 的采用情况，并强调公司营收增长超出了预期。他谈到不断演进的 Grafana Stack、Grafana 对「可组合」与「选择权」的坚持，也提到团队在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text) 和 [Free Forever 免费套餐](/auth/sign-up/create-user?pg=blog&plcmt=in-text)上的投入。
+Grafana Labs CEO 兼联合创始人 Raj Dutt 用一场公司进展汇报为 GrafanaCONline 2021 收官。他说这是「丰收的一年」：团队在扩张，Grafana Labs 开源项目的采用在加速，营收走势良好，商业产品也在增长。他提到上一届 GrafanaCONline 上曾预测公司到 2020 年底会有 200 名员工——这个数字不仅提前达成，如今全球已经有约 400 名 Grafanista。（[而且我们还在招人！](https://grafana.com/about/careers/?pg=blog&plcmt=in-text)）Dutt 介绍了 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=in-text)、[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 和 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 的采用情况，并强调公司营收增长超出了预期。他谈到不断演进的 Grafana Stack、Grafana 对「可组合」与「选择权」的坚持，也提到团队在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 和 [Free Forever 免费套餐](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)上的投入。
 
 最后，他放出一个大消息：Grafana Labs 收购了负载测试初创公司 k6。多年来，Grafana Labs 一直是 k6 开源工具的拥趸——它让用户在软件进入生产之前就能做测试。Dutt 表示，借这次收购，Grafana 社区和客户可以期待这套栈上会加入一些有意思的能力。
 
-本场回放见[这里](/go/grafanaconline/2021/business-of-grafana-labs/?pg=blog&plcmt=in-text)。
+本场回放见[这里](https://grafana.com/go/grafanaconline/2021/business-of-grafana-labs/?pg=blog&plcmt=in-text)。
 
-完整的 GrafanaCONline 2021 日程可以[在这里](/about/events/grafanacon/2021/sessions/?pg=blog&plcmt=in-text)重温。
+完整的 GrafanaCONline 2021 日程可以[在这里](https://grafana.com/about/events/grafanacon/2021/sessions/?pg=blog&plcmt=in-text)重温。
 
 另外别忘了，你随时可以在 Slack 上与 Grafana 社区交流、获取 Grafana Labs 团队的最新动态。注册入口在[这里](https://slack.grafana.com/?pg=blog&plcmt=in-text)。
 

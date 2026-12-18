@@ -108,23 +108,23 @@ VictoriaLogs 正是为正面应对这些挑战而设计，提供一个开源、�
 ## 延伸学习资源
 
 - [VictoriaLogs 文档](https://docs.victoriametrics.com/victorialogs/)
-- [VictoriaMetrics 博客](/blog/)
+- [VictoriaMetrics 博客](https://victoriametrics.com/blog/)
 - [社区 Slack](https://slack.victoriametrics.com/)
 - [GitHub 仓库](https://github.com/VictoriaMetrics/VictoriaMetrics)
-- [联系我们](/contact-us/)
+- [联系我们](https://victoriametrics.com/contact-us/)
 
 - 点击这里观看直播，或在 **YouTube** 上设置 🔔 提醒
   [From Chaos to Clarity With Victorialogs](https://www.youtube.com/watch?v=KbQcAoSZEi0)
 - 今天就动手体验 VictoriaLogs，亲眼见证这些好处！
-  [https://victoriametrics.com/products/victorialogs/](/products/victorialogs/)
+  [https://victoriametrics.com/products/victorialogs/](https://victoriametrics.com/products/victorialogs/)
 
 > 💡 **译注**：文中提到的「把日志汇总为指标」（Recording rules for summarizing logs as metrics）是日志方案常被忽略的一环：日志擅长回答「为什么」，指标擅长回答「趋势与告警」。VictoriaLogs 通过 vmalert + LogsQL 的 stats 计算把日志聚合成时间序列写回时序库，从而让告警走既有的指标通道，而排查时再回到日志细节——两套数据共用一条管道，而不是各维护一套。
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [log management](/blog/tags/log-management/)
-- [logs](/blog/tags/logs/)
-- [open source](/blog/tags/open-source/)
-- [log pipelines](/blog/tags/log-pipelines/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [log management](https://victoriametrics.com/blog/tags/log-management/)
+- [logs](https://victoriametrics.com/blog/tags/logs/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [log pipelines](https://victoriametrics.com/blog/tags/log-pipelines/)
 
 ---
 

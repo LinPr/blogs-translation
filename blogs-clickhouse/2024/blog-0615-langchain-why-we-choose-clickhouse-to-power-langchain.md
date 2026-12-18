@@ -138,7 +138,7 @@ LangChain 找到的这个方案，用下图最能说明：
 
 > 💡 **译注**：为什么不能直接给 `trace_id` 建二级索引？ClickHouse 的 data-skipping 索引是**块级**的——它只能告诉你「这个 granule 里可能有你要的值」，不能给出确切行位置，最终还是要扫过这些块再逐行过滤。而排序键是**物理顺序**，命中后是连续的区间读。所以当点查键不在排序键里时，把「键 → 排序键」的映射单独物化成一张表，比让引擎去猜哪几个块里有数据要可靠得多；代价是写入放大一倍，且两份数据的一致性要靠你自己的写入顺序来保证。
 
-{{< figure src="/images/posts/clickhouse/blog-0615-langchain-why-we-choose-clickhouse-to-power-langchain/01-trace-lookup.svg" caption="按 trace_id 点查的两跳路径：物化视图先把 trace_id 映射回主表排序键，再带着排序键去主表取行，避开全表扫描。" >}}
+![按 trace_id 点查的两跳路径：物化视图先把 trace_id 映射回主表排序键，再带着排序键去主表取行，避开全表扫描。](/images/posts/clickhouse/blog-0615-langchain-why-we-choose-clickhouse-to-power-langchain/01-trace-lookup.svg)
 
 ## 对 LangSmith 的云服务，选择 ClickHouse Cloud 而非自管理的关键考虑是什么？
 

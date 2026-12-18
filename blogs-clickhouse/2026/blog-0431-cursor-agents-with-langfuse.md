@@ -82,7 +82,7 @@ Cursor 按「每轮」而不是「每次模型调用」上报 token 用量。插
 
 **3.** 为了确认这条规则有用，团队用这些真实会话里的 prompt 构建了一个 [dataset](https://langfuse.com/docs/evaluation/experiments/datasets)。一个 evaluator 判断每个任务是否完成，[对比视图](https://langfuse.com/docs/evaluation/experiments/compare-experiments)则把这些分数与成本、延迟并排展示。成本下降且完成率保持住，规则才能发布。
 
-{{< figure src="/images/posts/clickhouse/blog-0431-cursor-agents-with-langfuse/01-flow.svg" caption="优化闭环：把贵的 turn 里重复的上下文固化成 project rule，再用真实 prompt 组成的 dataset 加 evaluator 验证成本下降且完成率不跌，才发布。" >}}
+![优化闭环：把贵的 turn 里重复的上下文固化成 project rule，再用真实 prompt 组成的 dataset 加 evaluator 验证成本下降且完成率不跌，才发布。](/images/posts/clickhouse/blog-0431-cursor-agents-with-langfuse/01-flow.svg)
 
 你也可以让 Cursor 自己去做这个检索。[Langfuse 插件](https://cursor.com/marketplace/langfuse/langfuse)会附带 Langfuse skill，通过 Langfuse CLI 把 trace、prompt、dataset 和分数交给 agent。把它和 Langfuse Observability 一起安装，然后问：「列出本周最贵的 Cursor turn，并说明它们的共同点。」
 

@@ -42,8 +42,7 @@ Kubernetes 集群部署在共享的云实例上，这意味着同一个集群可
 
 这四步构成一个闭环——前一步的产出是后一步的输入，而积累下来的历史数据最终回流到容量与成本规划：
 
-{{< figure src="/images/posts/cncf/512-4-ways-to-improve-long-term-kubernetes-capacity-and-cloud-costs-in-kubernetes/01-finops-loop.svg"
-    caption="FinOps 落地 Kubernetes 的四步闭环：先用 namespace 与 label 建立分组，再追踪支出、聚合趋势、做成本归因，最后用累积的历史数据回流驱动容量规划与 limits 调整。" >}}
+![FinOps 落地 Kubernetes 的四步闭环：先用 namespace 与 label 建立分组，再追踪支出、聚合趋势、做成本归因，最后用累积的历史数据回流驱动容量规划与 limits 调整。](/images/posts/cncf/512-4-ways-to-improve-long-term-kubernetes-capacity-and-cloud-costs-in-kubernetes/01-finops-loop.svg)
 
 ## 1. 提升成本可见性
 

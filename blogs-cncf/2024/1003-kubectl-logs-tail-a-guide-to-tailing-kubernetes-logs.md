@@ -55,8 +55,7 @@ Kubernetes 日志监控是指收集并分析集群内各类来源的日志数据
 
 下图示意这条路径：
 
-{{< figure src="/images/posts/cncf/1003-kubectl-logs-tail-a-guide-to-tailing-kubernetes-logs/01-log-path.svg"
-    caption="kubectl logs 读取的是容器运行时在节点上落下的 stdout/stderr 文件，Kubernetes 自身不承担日志存储。" >}}
+![kubectl logs 读取的是容器运行时在节点上落下的 stdout/stderr 文件，Kubernetes 自身不承担日志存储。](/images/posts/cncf/1003-kubectl-logs-tail-a-guide-to-tailing-kubernetes-logs/01-log-path.svg)
 
 **ii. 日志驱动与选项**
 
@@ -509,8 +508,7 @@ kubectl logs my-pod --tail=50
 
 下图对比最常用的两个选项：
 
-{{< figure src="/images/posts/cncf/1003-kubectl-logs-tail-a-guide-to-tailing-kubernetes-logs/02-tail-vs-follow.svg"
-    caption="--tail 只回看历史末尾若干行、读完即返回；--follow 会挂住连接持续推送新日志，两者组合才既看上下文又跟实时。" >}}
+![--tail 只回看历史末尾若干行、读完即返回；--follow 会挂住连接持续推送新日志，两者组合才既看上下文又跟实时。](/images/posts/cncf/1003-kubectl-logs-tail-a-guide-to-tailing-kubernetes-logs/02-tail-vs-follow.svg)
 
 ### 实用场景
 

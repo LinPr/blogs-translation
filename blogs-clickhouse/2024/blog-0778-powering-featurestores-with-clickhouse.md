@@ -51,7 +51,7 @@
 
 最简单的形态下，特征库是一个集中式的仓库，用于存储和管理特征数据，并充当唯一事实来源（source of truth）。
 
-通过提供允许特征存储、版本化和检索的 API，特征库力图在从开发到生产的整个过程中，为训练和推断提供一致的特征视图。无论是自建的内部方案还是现成产品，特征库实际提供的产品级特性都会有所差异：有些提供完整的数据平台，能够把数据聚合成特征，甚至提供用于训练模型的计算引擎——参见下文的[特征库类型](/blog/powering-featurestores-with-clickhouse#types-of-feature-store)；另一些只提供更轻量的抽象，管理元数据和版本化，而把训练与数据/特征存储交给与之集成的其他平台和数据库。
+通过提供允许特征存储、版本化和检索的 API，特征库力图在从开发到生产的整个过程中，为训练和推断提供一致的特征视图。无论是自建的内部方案还是现成产品，特征库实际提供的产品级特性都会有所差异：有些提供完整的数据平台，能够把数据聚合成特征，甚至提供用于训练模型的计算引擎——参见下文的[特征库类型](https://clickhouse.com/blog/powering-featurestores-with-clickhouse#types-of-feature-store)；另一些只提供更轻量的抽象，管理元数据和版本化，而把训练与数据/特征存储交给与之集成的其他平台和数据库。
 
 无论特征库本身内建多少能力，它们都向上提供了数据科学家和工程师所熟悉的数据抽象。除了以带版本的实体、特征、类别形式交付数据之外，大多数还暴露特征组（feature groups）、训练集（training sets）、批处理、流式处理，以及 point-in-time 查询的概念（例如能够识别某个特征在特定时间点的值，比如最新值）。
 
@@ -89,7 +89,7 @@
 ![detailed_feature_store.png](https://clickhouse.com/uploads/detailed_feature_store_ba8323ab08.png)
 
 * **数据源（Data source）**——虽然它可以简单到一个 CSV 文件，但通常是数据库或数据湖，文件格式如 Iceberg，并通过某个查询引擎访问。
-* **转换引擎（Transformation engine，可选）**——原始数据需要被转换成特征。简单情况下，一个特征可以对应某一列的值。更常见的是，它是某个转换过程的产物，涉及 join、聚合，以及改变列值结构和/或类型的表达式。有些特征库（参见[特征库类型](/blog/powering-featurestores-with-clickhouse#types-of-feature-store)）可能内建这类能力；另一些则把工作卸载给本地 Python 函数，或在数据集较大时卸载给数据库（底层甚至可能用 dbt）通过物化（materialization）完成，或交给 Spark 这类处理引擎。用 ClickHouse，这可以通过物化视图（Materialized View）实现。持续更新的特征往往需要某种流式管道，通常用 Flink 或 Spark Streaming 这类工具实现。如果这些转换被串联起来，通常需要某种有向无环图（DAG），并跟踪依赖关系。
+* **转换引擎（Transformation engine，可选）**——原始数据需要被转换成特征。简单情况下，一个特征可以对应某一列的值。更常见的是，它是某个转换过程的产物，涉及 join、聚合，以及改变列值结构和/或类型的表达式。有些特征库（参见[特征库类型](https://clickhouse.com/blog/powering-featurestores-with-clickhouse#types-of-feature-store)）可能内建这类能力；另一些则把工作卸载给本地 Python 函数，或在数据集较大时卸载给数据库（底层甚至可能用 dbt）通过物化（materialization）完成，或交给 Spark 这类处理引擎。用 ClickHouse，这可以通过物化视图（Materialized View）实现。持续更新的特征往往需要某种流式管道，通常用 Flink 或 Spark Streaming 这类工具实现。如果这些转换被串联起来，通常需要某种有向无环图（DAG），并跟踪依赖关系。
 * **离线（训练）存储（Offline / Training Store）**——离线存储持有前一阶段转换管道产出的特征。这些特征通常按实体分组，并关联一个标签（目标预测值）。通常，模型需要选择性地消费这些特征，可以迭代式地取，也可以按聚合取，可能多次且以随机顺序进行。模型常需要不止一个特征，因此需要把特征按「特征组」聚集——通常按实体 ID 和时间维度分组。这要求离线存储能够为某个特定时间点交付正确版本的特征和标签。这种「point-in-time 正确性」对需要增量训练的模型往往是根本性的。
 * **在线（推断）存储（Online / Inference Store）**——模型训练完成后即可部署用于预测。这个推断过程需要只有在预测时刻才可获得的信息，例如某笔交易的用户 ID。然而它也可能需要一些可能已预先算好的特征，例如代表历史购买行为的特征。这些特征在推断时计算往往过于昂贵，即使对 ClickHouse 也是如此。这些特征需要在延迟敏感的场景下、基于最新版本的数据提供服务，尤其是需要实时做出预测的场景，比如欺诈检测。特征可以从离线存储物化到在线存储以供服务。
 
@@ -147,7 +147,7 @@ _Featureform 架构——来源：[https://www.featureform.com/](https://www.fea
 
 * **数据源**——ClickHouse 能查询或摄入 70 多种不同文件格式的数据，包括 Iceberg、Delta Lake 这类数据湖格式，因此非常适合作为持有或查询数据的长期存储。通过用对象存储把存储与计算分离，ClickHouse Cloud 还能让数据被无限期保留——计算可以缩容甚至完全空闲以最小化成本。灵活的编解码器，加上列式存储和磁盘上的数据排序，最大化压缩率，从而最小化所需存储。用户可以轻松把 ClickHouse 与数据湖结合，用内建函数直接查询对象存储上的数据。
 
-{{< figure src="/images/posts/clickhouse/blog-0778-powering-featurestores-with-clickhouse/01-flow.svg" caption="特征从数据源到在线服务的四段链路：ClickHouse 在同一份列存上完成转换、离线组装与在线服务，横向只搬一次数据。" >}}
+![特征从数据源到在线服务的四段链路：ClickHouse 在同一份列存上完成转换、离线组装与在线服务，横向只搬一次数据。](/images/posts/clickhouse/blog-0778-powering-featurestores-with-clickhouse/01-flow.svg)
 
 * **转换引擎**——SQL 是声明数据转换的天然手段。再用 ClickHouse 的分析与统计函数扩展之后，这些转换会变得简洁且经过优化。除了作用于 ClickHouse 表（当 ClickHouse 用作数据存储时），表函数还允许对存放在 Parquet 等格式中、位于磁盘或对象存储上的数据写 SQL 查询，甚至可以查询 Postgres、MySQL 这类其他数据存储。完全并行的查询执行引擎，配合列式存储格式，让 ClickHouse 能在几秒内对 PB 级数据做聚合——不像在内存 DataFrame 上做转换，用户不会受内存限制。此外，物化视图允许在插入时转换数据，从而把计算从查询时重载到数据加载时。这些视图可以利用同样丰富的分析与统计函数，非常适合数据分析与汇总。如果 ClickHouse 现有的分析函数不够用，或需要集成自定义库，用户还可以使用用户定义函数（UDF）。
 

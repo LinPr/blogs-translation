@@ -26,7 +26,7 @@ beehiiv 成功的背后是它精细的数据基础设施——它让平台得以
 
 「在 newsletter 这个领域，我们产生的邮件数据非常多，」beehiiv 的数据基础设施与工程负责人 Eric Abis 说。「每封邮件被处理一次、每次落进收件箱、每次被延迟、每次被退信、每次被打开、每次点了链接——所有这些加起来就是数百万乃至数十亿个事件。」
 
-Eric 于 2023 年 8 月加入 beehiiv。在[最近于纽约举办的一场 meetup](/videos/transistion-from-postgres-to-clickhouse) 上，他分享了团队如何把 beehiiv 的数据运营从 Postgres 迁到 ClickHouse Cloud，并在效率、可扩展性和整体系统可靠性上取得了大幅改善。
+Eric 于 2023 年 8 月加入 beehiiv。在[最近于纽约举办的一场 meetup](https://clickhouse.com/videos/transistion-from-postgres-to-clickhouse) 上，他分享了团队如何把 beehiiv 的数据运营从 Postgres 迁到 ClickHouse Cloud，并在效率、可扩展性和整体系统可靠性上取得了大幅改善。
 
 ## 蜂巢初建
 

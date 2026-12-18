@@ -21,7 +21,7 @@
 
 ---
 
-在[第一部分](/blog/2016/04/08/timing-is-everything.-writing-the-clock-panel-plugin-for-grafana-3.0/)里，我写了一个简单的 Clock 插件。但它太简单了，对大多数人来说并不好用。这篇我会展示如何让这个插件可配置，同时借机讲清楚插件能怎样挂进 Grafana。要让 clock panel 更好用，我们至少应该能：
+在[第一部分](https://grafana.com/blog/2016/04/08/timing-is-everything.-writing-the-clock-panel-plugin-for-grafana-3.0/)里，我写了一个简单的 Clock 插件。但它太简单了，对大多数人来说并不好用。这篇我会展示如何让这个插件可配置，同时借机讲清楚插件能怎样挂进 Grafana。要让 clock panel 更好用，我们至少应该能：
 
 - 选择 12 小时制或 24 小时制
 - 设置背景色
@@ -164,7 +164,7 @@ onPanelTeardown() {
 
 > 💡 **译注**：为什么非要 cancel？Angular 的 `$timeout` 不只是延迟执行，它还会注册进 digest 循环，并在 promise 上挂着作用域。面板被销毁、`$scope` 被 `$destroy` 之后，未取消的 `$timeout` 回调仍在队列里，下一轮 digest 一旦触发，回调里的 `this.panel`、`this.$scope` 虽然还活着（被闭包引用），但已脱离视图——每秒跑一次、每切一次 dashboard 多留一个，这就是典型的「切页面越多越卡」。Grafana 特意提供 `panel-teardown` 事件，就是给插件一个对称的清理点：凡是 `init-edit-mode` / 构造函数里注册的东西，都应该在这里反向注销。
 
-{{< figure src="/images/posts/grafana/024-timing-is-everything-editor-mode-in-grafana-3-0-for-the-clock-panel-plugin/01-panel-data-flow.svg" caption="panel 数据的往返：`ctrl.panel` 是唯一来源，编辑器表单通过 `ng-model` 双向绑定它，Grafana 负责它与 dashboard JSON 之间的序列化，`module.html` 只负责读出来渲染。" >}}
+![panel 数据的往返：`ctrl.panel` 是唯一来源，编辑器表单通过 `ng-model` 双向绑定它，Grafana 负责它与 dashboard JSON 之间的序列化，`module.html` 只负责读出来渲染。](/images/posts/grafana/024-timing-is-everything-editor-mode-in-grafana-3-0-for-the-clock-panel-plugin/01-panel-data-flow.svg)
 
 ## 自定义完成！
 
@@ -203,7 +203,7 @@ if (this.panel.offsetFromUtc) {
 
 现在我们有了一个可自定义的数字 Clock Panel，能够显示不同时区的时间。
 
-{{< figure src="/images/posts/grafana/024-timing-is-everything-editor-mode-in-grafana-3-0-for-the-clock-panel-plugin/02-panel-lifecycle.svg" caption="插件方法的调用时点：构造函数写默认值并订阅事件，`init-edit-mode` 挂出编辑器页，编辑时重绘，`panel-teardown` 收尾清理。" >}}
+![插件方法的调用时点：构造函数写默认值并订阅事件，`init-edit-mode` 挂出编辑器页，编辑时重绘，`panel-teardown` 收尾清理。](/images/posts/grafana/024-timing-is-everything-editor-mode-in-grafana-3-0-for-the-clock-panel-plugin/02-panel-lifecycle.svg)
 
 ## 完成了！
 

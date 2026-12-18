@@ -83,8 +83,7 @@ spec:
 
 下图是这两条路径的分岔：同一次窗口关闭，两条 refresh 走到完全不同的同步语义，最终决定了 hook 跑不跑。
 
-{{< figure src="/images/posts/cncf/1671-when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/01-refresh-race.svg"
-    caption="同步窗口关闭时的 refresh 竞态：level-2（定时器）比对 targetRevision 走全量同步并运行 hook；level-1（对象事件）拿已记录 revision 自比，判定无变化后走 self-heal 局部同步，hook 被跳过。" >}}
+![同步窗口关闭时的 refresh 竞态：level-2（定时器）比对 targetRevision 走全量同步并运行 hook；level-1（对象事件）拿已记录 revision 自比，判定无变化后走 self-heal 局部同步，hook 被跳过。](/images/posts/cncf/1671-when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/01-refresh-race.svg)
 
 ## hook 不是保证
 
@@ -111,8 +110,7 @@ metadata:
 
 下图是这个修法的执行顺序：迁移不再是 hook，而是参与 wave 排序的普通资源。
 
-{{< figure src="/images/posts/cncf/1671-when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/02-sync-wave.svg"
-    caption="把迁移变成期望状态：Job 以 sync-wave -1 排在应用资源之前，任何同步路径都会创建它，Argo CD 等该 wave 健康后才进入下一波。" >}}
+![把迁移变成期望状态：Job 以 sync-wave -1 排在应用资源之前，任何同步路径都会创建它，Argo CD 等该 wave 健康后才进入下一波。](/images/posts/cncf/1671-when-a-sync-window-closes-how-argo-cd-self-heal-skipped-the-migration-hook/02-sync-wave.svg)
 
 有几个细节值得做对。每个发布用唯一的名字，比如在 Helm 模板里用镜像 tag，因为 Job 的 pod template 是不可变的。保持 prune 开启，让旧 Job 被清理掉。不要设置 *ttlSecondsAfterFinished*，否则 Kubernetes 会删掉这个 Job，self-heal 会看到一个缺失资源，你的迁移就会再跑一次。迁移本身无论如何要保持幂等。另外，在依赖这个做法之前，先在 staging 里跑一次故意失败的迁移——那是唯一一个我没测的场景。
 

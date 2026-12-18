@@ -21,13 +21,13 @@
 
 ---
 
-观看上方视频了解全部细节，或继续阅读以快速概览 Tempo 的最新更新。如果你想更深入，别犹豫，直接去看 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md?pg=blog&plcmt=body-txt#v230--2023-10-30) 或我们的 [Grafana Tempo 2.3 发布说明](/docs/tempo/latest/release-notes/v2-3/?pg=blog&plcmt=body-txt)。
+观看上方视频了解全部细节，或继续阅读以快速概览 Tempo 的最新更新。如果你想更深入，别犹豫，直接去看 [changelog](https://github.com/grafana/tempo/blob/main/CHANGELOG.md?pg=blog&plcmt=body-txt#v230--2023-10-30) 或我们的 [Grafana Tempo 2.3 发布说明](https://grafana.com/docs/tempo/latest/release-notes/v2-3/?pg=blog&plcmt=body-txt)。
 
 ## vParquet3
 
-vParquet3 是 Tempo 最新的 Parquet 后端版本。这个新格式有若干小改进，但最大特性是能够自选专用的字符串属性列（dedicated string attribute column），从而让 [TraceQL](/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询性能大幅提升。
+vParquet3 是 Tempo 最新的 Parquet 后端版本。这个新格式有若干小改进，但最大特性是能够自选专用的字符串属性列（dedicated string attribute column），从而让 [TraceQL](https://grafana.com/docs/tempo/latest/traceql/?pg=blog&plcmt=body-txt) 查询性能大幅提升。
 
-Parquet 后端默认会把大部分 span 属性放进一个大列。这意味着某些 TraceQL 查询会拉取远超所需的数据。有了 vParquet3，你可以使用[专用列配置](/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt)来缩小这个主属性列的大小。我们发现最值得抽出来的列，恰恰就是那些对该列体积贡献最大的属性，因此我们推荐用 [CLI 工具](/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt#tempo-cli)来帮助发现这些属性。
+Parquet 后端默认会把大部分 span 属性放进一个大列。这意味着某些 TraceQL 查询会拉取远超所需的数据。有了 vParquet3，你可以使用[专用列配置](https://grafana.com/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt)来缩小这个主属性列的大小。我们发现最值得抽出来的列，恰恰就是那些对该列体积贡献最大的属性，因此我们推荐用 [CLI 工具](https://grafana.com/docs/tempo/latest/operations/dedicated_columns/?pg=blog&plcmt=body-txt#tempo-cli)来帮助发现这些属性。
 
 看看我们在某个集群上线 vParquet3 后的搜索延迟下降：
 
@@ -144,9 +144,9 @@ Tempo 2.3 加入了带引号的属性名，让开发者可以自由创造糟糕�
 
 如果你有兴趣了解更多 Grafana Tempo 新闻或搜索进展，请加入我们的 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=grafana-tempo-2-3-release-faster-trace-queries-traceql-upgrades&plcmt=in-text) 的 #tempo 频道、在[我们的社区论坛](https://community.grafana.com/c/grafana-tempo/40?pg=grafana-tempo-2-3-release-faster-trace-queries-traceql-upgrades&plcmt=in-text)提问、在 [X（原 Twitter](https://twitter.com/actually_chores)）上联系我们，或参加我们[每月的 Tempo 社区电话会议](https://docs.google.com/document/d/1yGsI6ywU-PxZBjmq3p3vAXr9g5yBXSDk4NU8LGo8qeY/edit#)。到时见！
 
-如果你想更靠近「魔法发生的地方」，何不看看 Grafana Labs 的[空缺职位](/about/careers/?pg=grafana-tempo-2-3-release-faster-trace-queries-traceql-upgrades&plcmt=in-text)？
+如果你想更靠近「魔法发生的地方」，何不看看 Grafana Labs 的[空缺职位](https://grafana.com/about/careers/?pg=grafana-tempo-2-3-release-faster-trace-queries-traceql-upgrades&plcmt=in-text)？
 
-*上手 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 最省事的方式是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费套餐现在包含 50GB trace、50GB 日志与 10K 序列指标。你可以[免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
+*上手 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 最省事的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)，我们的永久免费套餐现在包含 50GB trace、50GB 日志与 10K 序列指标。你可以[免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)！*
 
 ---
 

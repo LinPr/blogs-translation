@@ -56,8 +56,7 @@ Kyverno 现在支持五种新的策略类型，其中 ValidatingPolicy 与 Mutat
 
 > 💡 **译注**：CEL 被选中的真正原因是「执行成本可预估」——API server 是所有写操作的必经关口，不能容忍一段策略在准入路径上做网络调用或全量列表查询。预编译 + 成本上限让原生策略只能作用于「本次请求的对象本身」，这从架构上划定了能力边界：凡是需要查别的资源、查外部数据、查镜像签名的判断，都做不进去。理解了这条边界，下面十条理由其实都是它的推论。
 
-{{< figure src="/images/posts/cncf/1324-kyverno-vs-kubernetes-policies-how-kyverno-complements-and-completes-kubernetes-policy-types/01-policy-scope.svg"
-    caption="左列是原生策略的固有约束，右列是 Kyverno 在同一份声明之上补出的能力；两者的交点只有「准入判定」本身。" >}}
+![左列是原生策略的固有约束，右列是 Kyverno 在同一份声明之上补出的能力；两者的交点只有「准入判定」本身。](/images/posts/cncf/1324-kyverno-vs-kubernetes-policies-how-kyverno-complements-and-completes-kubernetes-policy-types/01-policy-scope.svg)
 
 ### 1. 对已存在的资源应用策略
 
@@ -83,8 +82,7 @@ Kyverno 提供集成式报告：报告本身就是带命名空间的 Kubernetes 
 
 下图把策略在准入链路上的执行位置画出来，原生策略只占中间两段：
 
-{{< figure src="/images/posts/cncf/1324-kyverno-vs-kubernetes-policies-how-kyverno-complements-and-completes-kubernetes-policy-types/02-policy-lifecycle.svg"
-    caption="一次准入请求自上而下穿过 mutating、validating 两道关口，Kyverno 还能在入口前（CLI 预检）和落盘后（后台扫描、报告）介入。" >}}
+![一次准入请求自上而下穿过 mutating、validating 两道关口，Kyverno 还能在入口前（CLI 预检）和落盘后（后台扫描、报告）介入。](/images/posts/cncf/1324-kyverno-vs-kubernetes-policies-how-kyverno-complements-and-completes-kubernetes-policy-types/02-policy-lifecycle.svg)
 
 ### 6. 管理细粒度的策略异常
 

@@ -23,7 +23,7 @@
 
 当一家体育博彩技术公司发现，自家那套部署在本地的 Graphite 监控方案不再稳妥时，该怎么办？这就是 [Kambi](https://www.kambi.com/) 当初面对的困境：这家公司增长很快，热衷于使用开源技术，生产环境里跑着约 500 个不同的微服务，每秒有约 200,000 条指标消息涌入。
 
-在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的一场演讲中，Kambi 的站点可靠性工程师 Frank Stengård 讲述了这段经历：公司如何长得比 Graphite 更大、如何造出一个叫 Hadrianus（以那位著名的皇帝命名）的小型开源 Graphite 防火墙来对付一些棘手问题，以及如何把「海量的数据」成功迁移到 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)。
+在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的一场演讲中，Kambi 的站点可靠性工程师 Frank Stengård 讲述了这段经历：公司如何长得比 Graphite 更大、如何造出一个叫 Hadrianus（以那位著名的皇帝命名）的小型开源 Graphite 防火墙来对付一些棘手问题，以及如何把「海量的数据」成功迁移到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)。
 
 ![ObservabilityCON 2021 演讲：从 Graphite 迁移到 Grafana Cloud](https://a-us.storyblok.com/f/1022730/72c68e9817/obscon21_wednesday10_session4_ondemand.png)
 
@@ -33,8 +33,7 @@ Stengård 首先介绍了 Kambi 历史上那套「相当标准」的 Graphite �
 
 下图是这条写入链路：
 
-{{< figure src="/images/posts/grafana/800-how-kambi-migrated-from-an-in-house-graphite-solution-to-grafana-cloud/01-graphite-pipeline.svg"
-    caption="Kambi 原先的 Graphite 写入链路：500 个服务 → HAProxy 分流 → 6 个 carbon-relay → carbon-cache → 本地 whisper 文件，每一跳都意味着一次可能的丢点与一份独立的资源压力。" >}}
+![Kambi 原先的 Graphite 写入链路：500 个服务 → HAProxy 分流 → 6 个 carbon-relay → carbon-cache → 本地 whisper 文件，每一跳都意味着一次可能的丢点与一份独立的资源压力。](/images/posts/grafana/800-how-kambi-migrated-from-an-in-house-graphite-solution-to-grafana-cloud/01-graphite-pipeline.svg)
 
 过了一段时间，问题开始冒出来。Kambi 不只是丢指标，磁盘空间、CPU、甚至还有一点内存都在被耗尽。「有时候我基本上没法登录到 carbon-cache 节点，因为它们已经反应不过来了。」他说。
 
@@ -58,22 +57,21 @@ Stengård 的团队还发现，在 Graphite 里，许多指标的发送间隔比
 
 新软件上线后，Stengård 说 Kambi 的整体负载下降了 80%。磁盘 I/O 依然偏高，但已经比较可控；内存利用率依然偏高，但关键在于，正如他指出的，「东西不会再因为内存耗尽而随机死掉了」。
 
-{{< figure src="/images/posts/grafana/800-how-kambi-migrated-from-an-in-house-graphite-solution-to-grafana-cloud/02-hadrianus-mirror.svg"
-    caption="Hadrianus 处在所有服务与存储之间：校验通过的指标被复制成两份，一份继续喂给本地 Graphite 保留历史查询，另一份镜像到 Grafana Cloud，用真实生产流量验证新后端能否承接。" >}}
+![Hadrianus 处在所有服务与存储之间：校验通过的指标被复制成两份，一份继续喂给本地 Graphite 保留历史查询，另一份镜像到 Grafana Cloud，用真实生产流量验证新后端能否承接。](/images/posts/grafana/800-how-kambi-migrated-from-an-in-house-graphite-solution-to-grafana-cloud/02-hadrianus-mirror.svg)
 
 然而 Kambi 还在持续增长——意味着每时每刻都有更多指标被生成——现有的本地方案虽然是个不错的权宜之计，但未来肯定不够用。
 
-既然公司没法扩展 Graphite，Stengård 和团队决定改造 Hadrianus，让它能把数据以镜像副本的形式发给第三方服务商，比如 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)。他说，公司同时还想开始用 Prometheus 而不是 Graphite，因为 Prometheus 有更广泛的社区支持，在 Kubernetes 里也跑得稍微更好一些。
+既然公司没法扩展 Graphite，Stengård 和团队决定改造 Hadrianus，让它能把数据以镜像副本的形式发给第三方服务商，比如 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)。他说，公司同时还想开始用 Prometheus 而不是 Graphite，因为 Prometheus 有更广泛的社区支持，在 Kubernetes 里也跑得稍微更好一些。
 
 Kambi 是这样测试 Grafana Cloud 指标能力的：基本上就是把整个生产环境的全量数据直接发给 Grafana Cloud，确认它能不能扛住——结果它扛住了！
 
 ## 在 Grafana Cloud 上的成功
 
-Stengård 解释说，Grafana Cloud 最终很适合 Kambi，因为它既支持 Graphite，又提供了一条通往 Prometheus 的、可以循序渐进完成的迁移路径。这家公司本来就在用 [Grafana](/oss/?pg=blog&plcmt=in-text)，「所以把它搬到云上，对我们研发团队来说几乎是完全相同的使用体验」，他指出。他还补充说，未来 Kambi 的站点可靠性工程团队希望能用 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text) 替掉他们在 AWS 上现有的 Elasticsearch 方案。
+Stengård 解释说，Grafana Cloud 最终很适合 Kambi，因为它既支持 Graphite，又提供了一条通往 Prometheus 的、可以循序渐进完成的迁移路径。这家公司本来就在用 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text)，「所以把它搬到云上，对我们研发团队来说几乎是完全相同的使用体验」，他指出。他还补充说，未来 Kambi 的站点可靠性工程团队希望能用 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 替掉他们在 AWS 上现有的 Elasticsearch 方案。
 
-*想进一步了解 Kambi 如何使用 Hadrianus 与 Grafana Cloud，请观看完整的 [ObservabilityCON 专场](/go/observabilitycon/2021/migrating-from-graphite-to-grafana-cloud/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的所有专场现已可点播观看。*
+*想进一步了解 Kambi 如何使用 Hadrianus 与 Grafana Cloud，请观看完整的 [ObservabilityCON 专场](https://grafana.com/go/observabilitycon/2021/migrating-from-graphite-to-grafana-cloud/?pg=blog&plcmt=in-text)。我们在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 的所有专场现已可点播观看。*
 
-*想进一步了解 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)？[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看我们慷慨的永久免费套餐以及面向各种使用场景的方案。*
+*想进一步了解 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)？[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，看看我们慷慨的永久免费套餐以及面向各种使用场景的方案。*
 
 ---
 

@@ -22,7 +22,7 @@
 
 一趟去 DMV（美国车辆管理局）的经历——以及「这个系统一定存在更好、更现代的做法」这个念头——催生了 [PayIt](https://payitgov.com/)，一家 2013 年上线的、面向数字政府的安全云服务商。公司的使命是帮助州、地方与政府机构更好、更有效地触达公民，把依赖线下柜台缴费的方式转向[数字缴费](https://payitgov.com/payit-express-online-payment-processing/)。
 
-自 2015 年起，PayIt 就依赖 [Grafana](/grafana/) 满足其告警与可观测性需求。Grafana 帮助这家公司成功地向外部客户交付了一款获奖产品，同时也为内部团队提供了监控复杂系统、快速定位问题所需的数据。
+自 2015 年起，PayIt 就依赖 [Grafana](https://grafana.com/grafana/) 满足其告警与可观测性需求。Grafana 帮助这家公司成功地向外部客户交付了一款获奖产品，同时也为内部团队提供了监控复杂系统、快速定位问题所需的数据。
 
 PayIt 采用基于微服务的架构，并且是 Kubernetes 的极早期采用者——从 2015 年起就用它做容器编排。
 
@@ -30,17 +30,17 @@ PayIt 采用基于微服务的架构，并且是 Kubernetes 的极早期采用�
 
 但随着业务规模扩大、公司推出更多服务，他们再也没有简单的办法判断：某个下游服务是否正在影响上游的另一个服务，或者该查什么才能弄清楚。排查面向用户的问题也变得越来越困难。
 
-PayIt 一直在寻找云原生方案，最终在 Grafana 和 [Prometheus](/oss/prometheus/) 上找到了答案。
+PayIt 一直在寻找云原生方案，最终在 Grafana 和 [Prometheus](https://grafana.com/oss/prometheus/) 上找到了答案。
 
 ## 接入社区 dashboard 生态
 
 PayIt 目前有 36 个 Grafana dashboard，由数百个 panel 组成。其中约一半是基于 Kubernetes 的（集群监控、pod 监控、工作流、工作负载、控制面监控）。其余覆盖 Java 服务、node 服务以及各类指标。
 
-团队借助现成的[社区 dashboard](/grafana/dashboards)，很快就上手了 Grafana。「有了 Grafana dashboard，我们不需要去推断任何东西，一切都明确摆在那里。」PayIt 维护团队的软件工程经理 Matt Menzenski 说。由于创建 Grafana dashboard 并不需要专门技能，PayIt 也得以构建一些针对业务特定需求量身定制的 dashboard。
+团队借助现成的[社区 dashboard](https://grafana.com/grafana/dashboards)，很快就上手了 Grafana。「有了 Grafana dashboard，我们不需要去推断任何东西，一切都明确摆在那里。」PayIt 维护团队的软件工程经理 Matt Menzenski 说。由于创建 Grafana dashboard 并不需要专门技能，PayIt 也得以构建一些针对业务特定需求量身定制的 dashboard。
 
 下图是 PayIt 这套可观测性链路的形态：
 
-{{< figure src="/images/posts/grafana/647-how-payit-a-secure-cloud-service-provider-for-digital-government-uses-grafana-and-prometheus-for-observability-at-cloud-native-scale/01-observability-flow.svg" caption="PayIt 的指标链路：Kubernetes 上的微服务与 windows/node 收集器被 Prometheus 抓取，Grafana 在其上渲染 36 个 dashboard，并通过邮箱认证把同一份可见性开放给工程与非工程角色。" >}}
+![PayIt 的指标链路：Kubernetes 上的微服务与 windows/node 收集器被 Prometheus 抓取，Grafana 在其上渲染 36 个 dashboard，并通过邮箱认证把同一份可见性开放给工程与非工程角色。](/images/posts/grafana/647-how-payit-a-secure-cloud-service-provider-for-digital-government-uses-grafana-and-prometheus-for-observability-at-cloud-native-scale/01-observability-flow.svg)
 
 *PayIt 的生产 Node 服务 dashboard*
 
@@ -54,9 +54,9 @@ Menzenski 说，当他们意识到可以把已有数据可视化、并让它对�
 
 「有很多潜力我们才刚刚开始想。」Menzenski 说，「我个人觉得，我在这个工具上能做的事，我才刚刚摸到表面。」
 
-想进一步了解 PayIt 如何使用 Grafana，可以看他们的完整成功案例[点这里](/success/payit/)。
+想进一步了解 PayIt 如何使用 Grafana，可以看他们的完整成功案例[点这里](https://grafana.com/success/payit/)。
 
-*上手 Grafana、[Prometheus](/oss/prometheus)、[Loki 日志](/oss/loki)与 [Tempo 链路追踪](/oss/tempo) 最省力的方式就是 Grafana Cloud，我们最近新增了免费套餐并升级了付费套餐。如果你还没在用 Grafana Cloud，[今天就免费注册](/signup/cloud/connect-account/)看看哪个套餐适合你的用例。*
+*上手 Grafana、[Prometheus](https://grafana.com/oss/prometheus)、[Loki 日志](https://grafana.com/oss/loki)与 [Tempo 链路追踪](https://grafana.com/oss/tempo) 最省力的方式就是 Grafana Cloud，我们最近新增了免费套餐并升级了付费套餐。如果你还没在用 Grafana Cloud，[今天就免费注册](https://grafana.com/signup/cloud/connect-account/)看看哪个套餐适合你的用例。*
 
 ---
 

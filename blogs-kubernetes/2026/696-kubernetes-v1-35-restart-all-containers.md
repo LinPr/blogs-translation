@@ -24,11 +24,11 @@
 
 Kubernetes 1.35 的发布带来了一个强有力的新特性，提供了一项被反复要求的能力：触发整个 Pod 的原地（in-place）重启。这个特性叫 *Restart All Containers*（在 1.35 中为 Alpha），它给出了一种高效重置 Pod 状态的方式，相比删除并重建整个 Pod 这种资源开销巨大的做法要划算得多。该特性对 AI/ML 负载尤其有用：它让应用开发者可以专注于核心的训练逻辑，而把复杂的故障处理与恢复机制交给 sidecar 和声明式的 Kubernetes 配置。有了 `RestartAllContainers` 以及其他已规划好的增强，Kubernetes 会继续为构建最灵活、最健壮、最高效的 AI/ML 平台添砖加瓦。
 
-要启用这项新功能，需要打开 `RestartAllContainersOnContainerExits` 特性门控。这个 Alpha 特性扩展了 [*Container Restart Rules* 特性](/docs/concepts/workloads/pods/pod-lifecycle/#container-restart-rules)，后者已在 Kubernetes 1.35 晋级 Beta。
+要启用这项新功能，需要打开 `RestartAllContainersOnContainerExits` 特性门控。这个 Alpha 特性扩展了 [*Container Restart Rules* 特性](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restart-rules)，后者已在 Kubernetes 1.35 晋级 Beta。
 
 ## 问题所在：单个容器重启不够用，而重建 Pod 又太贵
 
-Kubernetes 长期以来支持 Pod 级别的重启策略（`restartPolicy`），后来也支持了[单个容器级别的重启策略](/blog/2025/08/29/kubernetes-v1-34-per-container-restart-policy/)。这些策略非常适合处理单个、隔离进程的崩溃。但很多现代应用有着更复杂的容器间依赖。例如：
+Kubernetes 长期以来支持 Pod 级别的重启策略（`restartPolicy`），后来也支持了[单个容器级别的重启策略](https://kubernetes.io/blog/2025/08/29/kubernetes-v1-34-per-container-restart-policy/)。这些策略非常适合处理单个、隔离进程的崩溃。但很多现代应用有着更复杂的容器间依赖。例如：
 
 - **init 容器**通过挂载卷或生成配置文件来准备环境。如果主应用容器破坏了这套环境，只重启那一个容器是不够的，整个初始化流程必须重新跑一遍。
 - **watcher sidecar** 监视系统健康。如果它检测到一种不可恢复但可重试的错误状态，就需要让主应用容器从干净状态重新开始。
@@ -58,17 +58,17 @@ Kubernetes 长期以来支持 Pod 级别的重启策略（`restartPolicy`），�
 
 下图对比了两种重置 Pod 的方式在保留资源上的差别：
 
-{{< figure src="/images/posts/kubernetes/696-kubernetes-v1-35-restart-all-containers/01-vs-recreate.svg" caption="删 Pod 重建会丢掉 Pod 身份、网络命名空间与全部挂载；RestartAllContainers 保留这些，只重放容器启动序列。" >}}
+![删 Pod 重建会丢掉 Pod 身份、网络命名空间与全部挂载；RestartAllContainers 保留这些，只重放容器启动序列。](/images/posts/kubernetes/696-kubernetes-v1-35-restart-all-containers/01-vs-recreate.svg)
 
 下图把一次原地重启的执行顺序串起来：
 
-{{< figure src="/images/posts/kubernetes/696-kubernetes-v1-35-restart-all-containers/02-restart-sequence.svg" caption="容器以匹配规则的退出码退出后，kubelet 终止全部容器（不执行 preStop），再从 init 容器开始重放启动序列。" >}}
+![容器以匹配规则的退出码退出后，kubelet 终止全部容器（不执行 preStop），再从 init 容器开始重放启动序列。](/images/posts/kubernetes/696-kubernetes-v1-35-restart-all-containers/02-restart-sequence.svg)
 
 ## 使用场景
 
 ### 1. 为 ML/批处理任务提供高效重启
 
-对 ML 训练任务来说，[故障时重新调度 worker Pod](/blog/2025/07/03/navigating-failures-in-pods-with-devices/#roadmap-for-failure-modes-container-code-failed) 是一次昂贵操作，会浪费宝贵的算力资源。在一个 1000 节点的训练集群上，重新调度的开销[每月可浪费超过 10 万美元的计算资源](https://docs.google.com/document/d/16zexVooHKPc80F4dVtUjDYK9DOpkVPRNfSv0zRtfFpk/edit?tab=t.0#bookmark=id.qwqcnzf96avw)。
+对 ML 训练任务来说，[故障时重新调度 worker Pod](https://kubernetes.io/blog/2025/07/03/navigating-failures-in-pods-with-devices/#roadmap-for-failure-modes-container-code-failed) 是一次昂贵操作，会浪费宝贵的算力资源。在一个 1000 节点的训练集群上，重新调度的开销[每月可浪费超过 10 万美元的计算资源](https://docs.google.com/document/d/16zexVooHKPc80F4dVtUjDYK9DOpkVPRNfSv0zRtfFpk/edit?tab=t.0#bookmark=id.qwqcnzf96avw)。
 
 借助 `RestartAllContainers` 动作，你可以用一套快得多的混合恢复策略来解决这个问题：只重建那些「坏」Pod（例如落在不健康节点上的 Pod），而对剩余健康 Pod 触发 `RestartAllContainers`。基准测试显示，这能把恢复开销[从分钟级降到数秒级](https://docs.google.com/document/d/16zexVooHKPc80F4dVtUjDYK9DOpkVPRNfSv0zRtfFpk/edit?tab=t.0#bookmark=id.cwkee8kar0i5)。
 
@@ -127,7 +127,7 @@ spec:
 
 ## 了解更多
 
-- 阅读 [Pod Lifecycle](/docs/concepts/workloads/pods/pod-lifecycle/#restart-all-containers) 的官方文档。
+- 阅读 [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-all-containers) 的官方文档。
 - 阅读 [KEP-5532: Restart All Containers on Container Exits](https://kep.k8s.io/5532) 中的详细提案。
 - 阅读 [JobSet issue #467](https://github.com/kubernetes-sigs/jobset/issues/467) 中关于 JobSet 原地重启的提案。
 

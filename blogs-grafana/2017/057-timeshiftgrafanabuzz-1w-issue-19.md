@@ -39,7 +39,7 @@ Grafana 4.6 Stable 现已可用！本次发布包含几项令人期待的新增�
 
 [**Lyft 的 Envoy dashboard**](https://medium.com/@mattklein123/lyfts-envoy-dashboards-5c91738816b1)：Lyft 开发 Envoy，是为了解决运维与可靠性上的种种头疼问题。Envoy 是一层「service mesh」底座，为应用架构提供 service discovery、load balancing、rate limiting、circuit breaking、stats、logging、tracing 等公共能力。他们最近公开了自己的 Envoy dashboard，并带你走一遍搭建过程。
 
-[**用 Prometheus 和 Grafana 监控 SQL 表里的数据**](https://jcooney.net/post/2017/10/23/prometheus-grafana-sql.html)：Joseph 最近做了一个概念验证，为一条 Microsoft SQL Server 查询的结果加上监控与告警。因为预见到以后还要从更多来源监控更多东西，他选择以 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text) 和 Grafana 作为起点。文章完整走了一遍把 SQL 查询暴露给 Prometheus、采集指标、配置告警、再在 Grafana 里可视化的步骤。
+[**用 Prometheus 和 Grafana 监控 SQL 表里的数据**](https://jcooney.net/post/2017/10/23/prometheus-grafana-sql.html)：Joseph 最近做了一个概念验证，为一条 Microsoft SQL Server 查询的结果加上监控与告警。因为预见到以后还要从更多来源监控更多东西，他选择以 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text) 和 Grafana 作为起点。文章完整走了一遍把 SQL 查询暴露给 Prometheus、采集指标、配置告警、再在 Grafana 里可视化的步骤。
 
 [**加密货币交易所的交易数据**](https://cointradeanalysis.com/dashboard/db/wex-tokens?refresh=15m&orgId=2)：发现有趣的公开 Grafana dashboard 这件事，最近越来越[常见](https://grafana.wikimedia.org/?orgId=1)了。本周我就碰到一块把加密货币交易所交易数据画出来的 dashboard。如果你也有想分享的公开 dashboard，告诉我们。
 
@@ -51,7 +51,7 @@ Grafana 4.6 Stable 现已可用！本次发布包含几项令人期待的新增�
 
 ## Grafana 插件
 
-每周我们都会评审有更新的插件，确认代码质量与兼容性之后才发布到 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text)。这个过程需要时间，感谢所有插件作者的沟通。本周有两个插件经受了大幅打磨，它们都相当受欢迎，所以我们建议你更新。更新方式很简单：自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键即可。
+每周我们都会评审有更新的插件，确认代码质量与兼容性之后才发布到 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text)。这个过程需要时间，感谢所有插件作者的沟通。本周有两个插件经受了大幅打磨，它们都相当受欢迎，所以我们建议你更新。更新方式很简单：自建 Grafana 用 `grafana-cli` 工具，Hosted Grafana 一键即可。
 
 ### Zabbix App 插件
 
@@ -105,7 +105,7 @@ Worldmap 面板也迎来了新版本：
 
 又一周过去了！告诉我们我们做得如何：在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_19&pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text)发帖。帮我们把这份周报做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_19&pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_19&pg=timeshiftgrafanabuzz-1w-issue-19&plcmt=in-text)。
 
 ---
 

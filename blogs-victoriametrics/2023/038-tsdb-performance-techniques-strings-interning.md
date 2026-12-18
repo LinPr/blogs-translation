@@ -26,9 +26,9 @@
 time series 数据库中的性能优化技巧：
 
 - 字符串 interning（你在这里）；
-- [函数缓存](/blog/tsdb-performance-techniques-functions-caching/)；
-- [为 CPU-bound 负载限制并发](/blog/tsdb-performance-techniques-limiting-concurrency/)；
-- [用于 CPU-bound 操作的 sync.Pool](/blog/tsdb-performance-techniques-sync-pool/)。
+- [函数缓存](https://victoriametrics.com/blog/tsdb-performance-techniques-functions-caching/)；
+- [为 CPU-bound 负载限制并发](https://victoriametrics.com/blog/tsdb-performance-techniques-limiting-concurrency/)；
+- [用于 CPU-bound 操作的 sync.Pool](https://victoriametrics.com/blog/tsdb-performance-techniques-sync-pool/)。
 
 ---
 
@@ -42,7 +42,7 @@ VictoriaMetrics 是一个用 Go 写的开源 [time series 数据库](https://en.
 
 ### Metrics
 
-[](/blog/tsdb-performance-techniques-strings-interning/what-is-a-metric.webp)一个你可能存入 TSDB 的示例 metric
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/what-is-a-metric.webp)一个你可能存入 TSDB 的示例 metric
 
 在 VictoriaMetrics 中，[数据模型](https://docs.victoriametrics.com/victoriametrics/keyconcepts/#data-model)围绕 [metric 这一概念](https://docs.victoriametrics.com/victoriametrics/keyconcepts/#what-is-a-metric)展开。一个 metric 是对**某个值**在**某个时间点**的观测。上图展示了一个采集 Go 安装信息的示例 metric。metric 由以下几部分构成：
 
@@ -75,7 +75,7 @@ go_memstats_alloc_bytes_total 1.423416806112e+12
 
 就 TSDB 而言，负载通常非常写密集。TSDB 需要处理每秒数百万次写并不罕见，而读通常要少几个数量级。看看下面两张图：
 
-[](/blog/tsdb-performance-techniques-strings-interning/ingestion-rate.webp)[](/blog/tsdb-performance-techniques-strings-interning/read-rate.webp)
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/ingestion-rate.webp)[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/read-rate.webp)
 
 某套 VictoriaMetrics 安装的写负载（左）与读负载（右）对比。
 
@@ -101,7 +101,7 @@ go_memstats_alloc_bytes_total 1.423416806112e+12
 
 为了避免多次存储同样的字符串，假如我们把每个唯一字符串只存一次、需要时引用它呢？这叫做 [string interning](https://en.wikipedia.org/wiki/String_interning)，它可以节省大量内存：
 
-[](/blog/tsdb-performance-techniques-strings-interning/strings-without-interning.webp)[](/blog/tsdb-performance-techniques-strings-interning/strings-with-interning.webp)
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/strings-without-interning.webp)[](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/strings-with-interning.webp)
 
 对字符串 `{version="go1.16.4"}` 执行 string interning。
 

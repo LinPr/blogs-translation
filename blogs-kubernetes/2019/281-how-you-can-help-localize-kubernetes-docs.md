@@ -21,7 +21,7 @@
 
 ---
 
-去年我们对 Kubernetes 网站做了优化，以[支持多语言内容](/blog/2018/11/08/kubernetes-docs-updates-international-edition/)。贡献者们用新增多个本地化作为回应：截至 2019 年 4 月，Kubernetes 文档已部分提供九种不同的语言版本，其中六种是 2019 年当年新增的。你可以在每页顶部的语言选择器里看到可用语言列表。
+去年我们对 Kubernetes 网站做了优化，以[支持多语言内容](https://kubernetes.io/blog/2018/11/08/kubernetes-docs-updates-international-edition/)。贡献者们用新增多个本地化作为回应：截至 2019 年 4 月，Kubernetes 文档已部分提供九种不同的语言版本，其中六种是 2019 年当年新增的。你可以在每页顶部的语言选择器里看到可用语言列表。
 
 所谓*部分提供*，是指这些本地化都是进行中的项目。它们的完成度跨度很大，从基本完成（例如 [1.12 的中文文档](https://v1-12.docs.kubernetes.io/zh-cn/)）到全新起步（例如 [1.14 的葡萄牙语文档](https://kubernetes.io/pt/)）。如果你有兴趣帮助某个已有本地化，请继续往下读！
 

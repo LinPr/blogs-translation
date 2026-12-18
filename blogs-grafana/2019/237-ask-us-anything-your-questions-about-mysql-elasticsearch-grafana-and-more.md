@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana Labs 社区](https://community.grafana.com/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)有 600 多位来自世界各地的开发者，为我们的开源项目做贡献。他们时不时也会提出一些非常好的问题，涉及怎么上手 Grafana、[怎么解决某个具体问题](/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)，或者各类功能的最佳实践怎么写。
+[Grafana Labs 社区](https://community.grafana.com/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)有 600 多位来自世界各地的开发者，为我们的开源项目做贡献。他们时不时也会提出一些非常好的问题，涉及怎么上手 Grafana、[怎么解决某个具体问题](https://grafana.com/blog/2019/05/07/ask-us-anything-should-i-run-prometheus-in-a-container/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)，或者各类功能的最佳实践怎么写。
 
 下面是 Grafana [社区论坛](https://community.grafana.com/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)上点击量最高的三个问题，以及 Grafana Labs 软件工程总监 Daniel Lee 给出的回答。
 
@@ -58,7 +58,7 @@ FROM meteo
 
 ## 回答
 
-MySQL 的[文档页面](/docs/features/datasources/mysql/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text#using-mysql-in-grafana)上有很多例子。
+MySQL 的[文档页面](https://grafana.com/docs/features/datasources/mysql/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text#using-mysql-in-grafana)上有很多例子。
 
 下面这条查询会返回原始的时间序列数据（时间序列就是一串「时间 + 值」的组合）：
 
@@ -96,9 +96,9 @@ select 'minute'  AS __text,  '%Y%m%d%H%i'  as __value
  union select  'month'  AS __text,  '%Y%m'  as  __value
 ```
 
-**注意：** 上面这个回答给出之后，Grafana 又发过好几个稳定版本。在去年发布的 [v5.4](/docs/guides/whats-new-in-v5-4/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text) 里，我们加了 MySQL 查询构建器（query builder），也就是说大多数情况下你可以不写 SQL 就把查询搭出来。详见[这里](/docs/features/datasources/mysql/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)。
+**注意：** 上面这个回答给出之后，Grafana 又发过好几个稳定版本。在去年发布的 [v5.4](https://grafana.com/docs/guides/whats-new-in-v5-4/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text) 里，我们加了 MySQL 查询构建器（query builder），也就是说大多数情况下你可以不写 SQL 就把查询搭出来。详见[这里](https://grafana.com/docs/features/datasources/mysql/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)。
 
-{{< figure src="/images/posts/grafana/237-ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more/01-compare.svg" caption="同一个 MySQL 表，表格面板吃「宽表」，时间序列面板吃「长表」：把指标名从列名挪到一列数据里，Grafana 才能把它识别成 series。" >}}
+![同一个 MySQL 表，表格面板吃「宽表」，时间序列面板吃「长表」：把指标名从列名挪到一列数据里，Grafana 才能把它识别成 series。](/images/posts/grafana/237-ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more/01-compare.svg)
 
 > 💡 **译注**：为什么同一条 SQL 在 Table 面板里显示正常，换成 Graph 面板就是空白？因为 Grafana 的时间序列模型要求「每一行 = 某一时刻某一个指标的一个采样点」，也就是三列：时间戳、数值、series 名（即 long format）。而 `SELECT date_insert, temperature` 返回的是「一行 = 一个时刻，多列 = 多个指标」的宽表（wide format），时间序列面板拿不到「这一列叫什么指标」，于是无从画起。`'temperature' as metric` 这个常量列就是在补上 series 名，`UNIX_TIMESTAMP()` 则是把 `datetime` 换成 Grafana 要的 epoch 秒。顺带一提，原文第二条 SQL 里的 `UNIX_TIMESTAMPE` 是笔误（多了一个 E），照抄会报错。
 
@@ -138,7 +138,7 @@ select 'minute'  AS __text,  '%Y%m%d%H%i'  as __value
 
 *（图：原文此处有两张截图，分别是第一条与第二条查询在 Grafana 里的写法）*
 
-**Grafana Labs 的核心信条之一是** **[built better together（一起构建更好）](/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)****。现在你也可以加入讨论，或者在 Grafana** **[社区论坛](https://community.grafana.com/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)****上提问。**
+**Grafana Labs 的核心信条之一是** **[built better together（一起构建更好）](https://grafana.com/blog/2019/06/17/how-grafana-labs-is-democratizing-metrics-now/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)****。现在你也可以加入讨论，或者在 Grafana** **[社区论坛](https://community.grafana.com/?pg=ask-us-anything-your-questions-about-mysql-elasticsearch-grafana-and-more&plcmt=in-text)****上提问。**
 
 > 💡 **译注**：为什么 `name:*` 查不出「name 缺失」的文档？因为在 Lucene 的 query string 语法里，`field:value` 这个形式要求字段「存在且值匹配」，一个根本不存在的字段不会匹配任何 `field:*` 模式；而 `name:*` 匹配的是「字段存在、值为任意」，它和「值为 null」并不是互补关系。`_exists_` 是 Elasticsearch 提供的元字段（metadata field），专门用来判断「这个字段有没有值」，`NOT _exists_:name` 才是「字段缺失或为 null」的正解。另外要注意这跟 Grafana 无关——Grafana 只是把查询字符串原样转发给 Elasticsearch，组装 `_exists_` 这件事是在 Elasticsearch 侧完成的。
 

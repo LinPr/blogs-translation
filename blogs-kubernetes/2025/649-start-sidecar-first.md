@@ -21,11 +21,11 @@
 
 ---
 
-在[《Kubernetes 多容器 Pod 概览》](/blog/2025/04/22/multi-container-pods-overview/)这篇博客里，你已经了解了多容器 Pod 的职责、主要架构模式，以及它们在 Kubernetes 中的实现方式。本文要讲的重点是：如何确保 sidecar 容器先于主应用启动。这件事比你想的要复杂得多！
+在[《Kubernetes 多容器 Pod 概览》](https://kubernetes.io/blog/2025/04/22/multi-container-pods-overview/)这篇博客里，你已经了解了多容器 Pod 的职责、主要架构模式，以及它们在 Kubernetes 中的实现方式。本文要讲的重点是：如何确保 sidecar 容器先于主应用启动。这件事比你想的要复杂得多！
 
 ## 简单回顾
 
-先提醒一下读者：[Kubernetes v1.29.0](/blog/2023/12/13/kubernetes-v1-29-release/) 增加了对 [sidecar 容器](/docs/concepts/workloads/pods/sidecar-containers/)的原生支持——现在可以把它们定义在 `.spec.initContainers` 字段里，但需要设置 `restartPolicy: Always`。下面的 Pod manifest 片段展示了这一点：
+先提醒一下读者：[Kubernetes v1.29.0](https://kubernetes.io/blog/2023/12/13/kubernetes-v1-29-release/) 增加了对 [sidecar 容器](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)的原生支持——现在可以把它们定义在 `.spec.initContainers` 字段里，但需要设置 `restartPolicy: Always`。下面的 Pod manifest 片段展示了这一点：
 
 ```
 initContainers:
@@ -38,9 +38,9 @@ initContainers:
         mountPath: /opt
 ```
 
-用 `.spec.initContainers` 块定义 sidecar，与传统的、在 `.spec.containers` 里放多个容器的多容器 Pod 相比，有什么特别之处？关键在于：所有 `.spec.initContainers` 都**总是**在主应用**之前**启动。而如果你定义的是 Kubernetes 原生 sidecar，它们会在主应用**之后**终止。此外，与 [Job](/docs/concepts/workloads/controllers/job/) 一起使用时，sidecar 容器在所属 Job 完成后仍应保持存活，甚至可能继续重启；Kubernetes 原生 sidecar 容器不会阻塞 Pod 的完成。
+用 `.spec.initContainers` 块定义 sidecar，与传统的、在 `.spec.containers` 里放多个容器的多容器 Pod 相比，有什么特别之处？关键在于：所有 `.spec.initContainers` 都**总是**在主应用**之前**启动。而如果你定义的是 Kubernetes 原生 sidecar，它们会在主应用**之后**终止。此外，与 [Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/) 一起使用时，sidecar 容器在所属 Job 完成后仍应保持存活，甚至可能继续重启；Kubernetes 原生 sidecar 容器不会阻塞 Pod 的完成。
 
-想了解更多，可以阅读官方教程 [Pod sidecar 容器](/docs/tutorials/configuration/pod-sidecar-containers/)。
+想了解更多，可以阅读官方教程 [Pod sidecar 容器](https://kubernetes.io/docs/tutorials/configuration/pod-sidecar-containers/)。
 
 ## 问题所在
 
@@ -54,7 +54,7 @@ initContainers:
 
 ## Readiness probe
 
-为了检验 Kubernetes 原生 sidecar 是否会把主应用的启动推迟到 sidecar 就绪之后，我们来做一个简短的实验。首先，我模拟一个永远不会就绪的 sidecar 容器——实现方式是一个永远不会成功的 readiness probe。提醒一下，[readiness probe](/docs/concepts/configuration/liveness-readiness-startup-probes/)检查的是容器是否已准备好开始接收流量，从而决定该 Pod 能否作为 Service 的后端。
+为了检验 Kubernetes 原生 sidecar 是否会把主应用的启动推迟到 sidecar 就绪之后，我们来做一个简短的实验。首先，我模拟一个永远不会就绪的 sidecar 容器——实现方式是一个永远不会成功的 readiness probe。提醒一下，[readiness probe](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)检查的是容器是否已准备好开始接收流量，从而决定该 Pod 能否作为 Service 的后端。
 
 （与标准 init container 不同，sidecar 容器可以配置 [probe](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)，这样 kubelet 就能监督 sidecar，并在出问题时介入。例如在 sidecar 容器健康检查失败时重启它。）
 
@@ -189,8 +189,7 @@ startupProbe:
 
 下图对比这三种方式在启动时序上的差别：
 
-{{< figure src="/images/posts/kubernetes/649-start-sidecar-first/01-probe-gating.svg"
-    caption="readinessProbe 只是个状态标记，kubelet 该起主容器还是照起；startupProbe 是真正的闸门，探测通过前主容器根本不会被创建。" >}}
+![readinessProbe 只是个状态标记，kubelet 该起主容器还是照起；startupProbe 是真正的闸门，探测通过前主容器根本不会被创建。](/images/posts/kubernetes/649-start-sidecar-first/01-probe-gating.svg)
 
 ## 那 postStart 生命周期钩子呢？
 
@@ -221,7 +220,7 @@ initContainers:
 
 ## Liveness probe
 
-一个有意思的练习是检查 sidecar 容器在 [liveness probe](/docs/concepts/configuration/liveness-readiness-startup-probes/)下的行为。
+一个有意思的练习是检查 sidecar 容器在 [liveness probe](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)下的行为。
 liveness probe 的行为和配置方式与 readiness probe 类似——区别只在于它不影响容器的就绪状态，而是在探测失败时重启容器。
 
 ```

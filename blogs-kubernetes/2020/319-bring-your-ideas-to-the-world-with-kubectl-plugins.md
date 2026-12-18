@@ -43,8 +43,7 @@
 
 进一步说，对于那些你想提给 `kubectl` 的命令，插件提供了一个安全的试验空间。先以插件形式预发布，你就能更快把功能推给终端用户，并迅速收集反馈。例如 [kubectl-debug](https://github.com/verb/kubectl-debug) 插件正通过一份 [KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-cli/20190805-kubectl-debug.md) 提议成为 `kubectl` 的内置命令。在此之前，插件作者可以先借助插件机制交付功能、收集反馈。
 
-{{< figure src="/images/posts/kubernetes/319-bring-your-ideas-to-the-world-with-kubectl-plugins/01-plugin-dispatch.svg"
-    caption="kubectl 插件的分发路径：kubectl 只按命名约定在 PATH 中找到同名可执行文件并启动子进程，插件自己用 client-go 与 API Server 通信。" >}}
+![kubectl 插件的分发路径：kubectl 只按命名约定在 PATH 中找到同名可执行文件并启动子进程，插件自己用 client-go 与 API Server 通信。](/images/posts/kubernetes/319-bring-your-ideas-to-the-world-with-kubectl-plugins/01-plugin-dispatch.svg)
 
 > 💡 **译注**：插件机制之所以能做到「不改 `kubectl` 就扩展 `kubectl`」，关键在于它压根不是一套 API：`kubectl` 遇到不认识的子命令时，只是按 `kubectl-<子命令名>` 的约定去 `PATH` 里找一个可执行文件，找到就 exec 它。因此插件的权限边界、语言、依赖、发布节奏都归作者自己，代价是 `kubectl` 无法对插件做任何校验，装了什么插件就等于授予了什么权限。
 

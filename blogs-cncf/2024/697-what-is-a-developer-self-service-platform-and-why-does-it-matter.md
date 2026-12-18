@@ -149,10 +149,7 @@ Ops 的首要目标之一是改善代码从提交到部署的流转。然而，�
 
 一个功能完备的[内部 DevOps 平台](https://www.facets.cloud/blog/driving-engineering-efficiency-with-internal-platforms)会在四大类工具上做集成。下面逐个看这些类别以及其中的工具示例。
 
-{{< figure src="/images/posts/cncf/697-what-is-a-developer-self-service-platform-and-why-does-it-matter/01-platform-model.svg"
-    alt="内部平台模型的四类集成能力"
-    caption="内部平台模型的四类集成能力：开发者从同一入口自助消费，四类能力并列集成在同一平台上，Ops 在每一类里预置 IaC 模板与策略护栏。基础设施供给解决「资源从哪来」，环境管理解决「跑到哪去、谁在用」，开发者加速与托管服务解决「每天开工要用的东西」。"
->}}
+![内部平台模型的四类集成能力：开发者从同一入口自助消费，四类能力并列集成在同一平台上，Ops 在每一类里预置 IaC 模板与策略护栏。基础设施供给解决「资源从哪来」，环境管理解决「跑到哪去、谁在用」，开发者加速与托管服务解决「每天开工要用的东西」。](/images/posts/cncf/697-what-is-a-developer-self-service-platform-and-why-does-it-matter/01-platform-model.svg)
 
 ### 1. 基础设施供给
 

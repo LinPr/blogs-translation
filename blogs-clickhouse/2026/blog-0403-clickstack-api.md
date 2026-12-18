@@ -142,7 +142,7 @@ curl -X POST \
 
 **提示：** OpenAPI spec 可以[下载](https://api.clickhouse.cloud/v1)，并且与你已经在用的工具兼容。把它导入 [Postman](https://www.postman.com/) 或 [Insomnia](https://insomnia.rest/) 生成一份即用集合，在 [Swagger Editor](https://editor.swagger.io/) 里打开以便在浏览器中探索端点，或者配合 [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)、[Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client) 这类 VS Code 扩展使用，获得不离开编辑器的轻量工作流。
 
-{{< figure src="/images/posts/clickhouse/blog-0403-clickstack-api/01-flow.svg" caption="配置的流向：版本控制里的看板与告警定义经 Cloud API 打到 /clickstack 端点，复用同一套 API key，创建出的资源在 ClickStack UI 中渲染一致。" >}}
+![配置的流向：版本控制里的看板与告警定义经 Cloud API 打到 /clickstack 端点，复用同一套 API key，创建出的资源在 ClickStack UI 中渲染一致。](/images/posts/clickhouse/blog-0403-clickstack-api/01-flow.svg)
 
 > 💡 **译注**：为什么「复用同一套 API key、不引入单独凭证」比多一套鉴权更值得强调？可观测性配置的自动化往往发生在 CI/CD 里，而 CI 的凭证管理是最容易出事的环节：多一套凭证就多一处轮换、多一处泄露面、多一处权限错配。把 ClickStack 端点挂在 ClickHouse Cloud API 的同一 base path 下，意味着团队已有的 key 轮换流程、权限模型、审计链路全部直接生效，接入成本从「再建一套 service account」降到「改一下 URL 前缀」。代价是权限粒度只能先跟着 Org Admin / Service Admin 走，细粒度控制要等后续版本——这是一个典型的「先把路打通，再收紧权限」的取舍。
 

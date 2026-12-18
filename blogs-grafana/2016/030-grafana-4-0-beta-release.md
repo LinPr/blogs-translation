@@ -21,7 +21,7 @@
 
 ---
 
-Grafana v4.0 Beta 现已[开放下载](/grafana/download?pg=grafana-4-0-beta-release&plcmt=in-text)。和往常一样，这个版本包含大量小的新功能、修复和 UX 改进。但在这些常规内容之上，还有一个核心新功能：**告警（Alerting）**！下面是 Grafana v4 新增内容的详细说明。
+Grafana v4.0 Beta 现已[开放下载](https://grafana.com/grafana/download?pg=grafana-4-0-beta-release&plcmt=in-text)。和往常一样，这个版本包含大量小的新功能、修复和 UX 改进。但在这些常规内容之上，还有一个核心新功能：**告警（Alerting）**！下面是 Grafana v4 新增内容的详细说明。
 
 ## 告警
 
@@ -111,7 +111,7 @@ grafana-cli plugins update-all
 
 ### 下载
 
-前往 [v4 下载页面](/grafana/download?pg=grafana-4-0-beta-release&plcmt=in-text) 获取下载链接与说明。
+前往 [v4 下载页面](https://grafana.com/grafana/download?pg=grafana-4-0-beta-release&plcmt=in-text) 获取下载链接与说明。
 
 非常感谢所有帮助提交 bug 报告、功能请求和 pull request 的 Grafana 用户与开发者！
 
@@ -123,11 +123,11 @@ grafana-cli plugins update-all
 
 ---
 
-{{< figure src="/images/posts/grafana/030-grafana-4-0-beta-release/01-alerting-loop.svg" caption="4.0 告警的执行闭环：grafana-server 按间隔求值面板上的规则，条件满足则改变状态、写入 annotation，并经由配置好的通知渠道发出消息。" >}}
+![4.0 告警的执行闭环：grafana-server 按间隔求值面板上的规则，条件满足则改变状态、写入 annotation，并经由配置好的通知渠道发出消息。](/images/posts/grafana/030-grafana-4-0-beta-release/01-alerting-loop.svg)
 
 告警闭环的关键在于「求值发生在服务端」：
 
-{{< figure src="/images/posts/grafana/030-grafana-4-0-beta-release/02-adhoc-filter.svg" caption="ad-hoc filter 与普通模板变量的区别：普通变量进入查询文本，ad-hoc filter 由 Grafana 在发请求前注入到该数据源的所有查询里。" >}}
+![ad-hoc filter 与普通模板变量的区别：普通变量进入查询文本，ad-hoc filter 由 Grafana 在发请求前注入到该数据源的所有查询里。](/images/posts/grafana/030-grafana-4-0-beta-release/02-adhoc-filter.svg)
 
 ## 总结
 

@@ -48,11 +48,11 @@
 
 为了让测试简单，每个系统都以单机模式运行在自己独立的 Kubernetes 节点上（GCP 上的 n2d-standard-8，8 vCPU、32 GB 内存）。SigNoz 和 ClickStack 把日志存在 ClickHouse 里，而 ClickHouse 自己无法接收日志采集器发来的日志。所以每个技术栈都在同一节点上跑一个自己的 collector（基于 OpenTelemetry collector），与 ClickHouse 并列。
 
-[](/blog/structured-log-ingestion-benchmark/setup.webp)测试环境：一个写入器把相同的日志发给 6 个系统。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/setup.webp)测试环境：一个写入器把相同的日志发给 6 个系统。
 
 我们同时把相同的日志发给每个系统。速率从 10k 行/秒开始，每 10 分钟增加 10k，直到 180k 行/秒。一个系统的最大写入速率，就是它成功存储过的最高速率，按完整 10 分钟一档取平均。如果某个系统崩了，我们只统计它第一次崩溃之前的档位，因为崩溃就是它的极限。
 
-[](/blog/structured-log-ingestion-benchmark/ramp.webp)最大写入速率是怎么读出来的。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/ramp.webp)最大写入速率是怎么读出来的。
 
 我们统计每个系统**实际存储**的行数，而不是它**接收**的行数。比如 SigNoz 和 ClickStack，collector 一收到行就应答，所以 collector 崩溃时会丢掉那些已经被接收的行。Loki 是个例外：它没有低成本的方式统计已存储的行数，但它在应答之前会把每一行写进 write-ahead log，所以对 Loki 我们统计已接收的行数。
 
@@ -83,7 +83,7 @@
 
 设想一个 125 个节点的 Kubernetes 集群，每个节点跑着 40 个不同应用的 pod。每个 pod 的日志构成一条 log stream，所以这个集群有 5,000 条 log stream。这是一个中等规模的集群，与我们在 VictoriaLogs 用户中见到的很多集群类似。
 
-[](/blog/structured-log-ingestion-benchmark/workload.webp)测试中的一条日志行，字段按变化频率分组。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/workload.webp)测试中的一条日志行，字段按变化频率分组。
 
 我们想看到每个系统在自身设计下能走多远。所以每个系统收到的是它偏好的格式。比如 Loki 通常从 Grafana Alloy 接收 protobuf。我们不会把同一种格式（比如 OTLP）发给所有系统。如果那么做，我们也会在测量每个系统转换该格式的能力，而不只是它存储日志的能力。
 
@@ -101,7 +101,7 @@
 
 ### 最大写入速率（行/秒）
 
-[](/blog/structured-log-ingestion-benchmark/max-rate.webp)各系统的最大写入速率。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/max-rate.webp)各系统的最大写入速率。
 
 - **Loki** 写入最多，139k 行/秒。
 - **VictoriaLogs** 第二，120k。
@@ -116,7 +116,7 @@
 
 各写入速率下的平均 CPU 核数。每条线终止于该系统的最大写入速率。
 
-[](/blog/structured-log-ingestion-benchmark/cpu-by-rate2.webp)各写入速率下的 CPU 使用。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/cpu-by-rate2.webp)各写入速率下的 CPU 使用。
 
 - 在 10k 行/秒——唯一一个所有系统都能处理的速率——**VictoriaLogs 和 Loki** 用了 0.4 核，**ClickStack** 0.9 核，**Elasticsearch** 1.0 核，**OpenSearch** 1.5 核，**SigNoz** 4.2 核。
 - 差距随速率扩大。在 40k 行/秒时，**VictoriaLogs 和 Loki** 用了 1.6 核，**ClickStack** 4.0 核，**Elasticsearch** 5.2 核。
@@ -128,7 +128,7 @@
 
 各写入速率下的峰值内存，不含操作系统 page cache。一条线终止于该系统还能跟得上的最后一个速率。
 
-[](/blog/structured-log-ingestion-benchmark/memory-by-rate.webp)各写入速率下的内存使用。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/memory-by-rate.webp)各写入速率下的内存使用。
 
 - **VictoriaLogs** 在每个速率下用的内存都最少，在 40k 行/秒时比 Loki 少 14 倍。
 - **Elasticsearch 和 OpenSearch** 无论速率高低都约占 17 GiB，因为它们在启动时就预留了固定大小的 heap。默认情况下 Elasticsearch 把它设为机器内存的一半（[源码](https://github.com/elastic/elasticsearch/blob/v9.5.5/distribution/tools/server-cli/src/main/java/org/elasticsearch/server/cli/MachineDependentHeap.java#L128-L143)）。OpenSearch 不会自动计算，所以我们给了它同样的大小。
@@ -141,7 +141,7 @@
 
 这张图展示每个系统存一百万行日志需要多少磁盘。作为参照，一百万行原始 JSON 大约是 887 MiB。SigNoz 是 N/A，因为它的 collector 一直崩溃，存下的行太少，而且不同运行之间数字变化太大、无法比较。
 
-[](/blog/structured-log-ingestion-benchmark/disk-space.webp)每一百万行所需的磁盘空间。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/disk-space.webp)每一百万行所需的磁盘空间。
 
 - **VictoriaLogs** 需要的磁盘最少，其次是 **ClickStack** 和 **Loki**。
 - **Elasticsearch** 需要的磁盘将近是 VictoriaLogs 的 5 倍，**OpenSearch** 是 10 倍。
@@ -192,7 +192,7 @@ Loki 的高写入速率让我们意外，但它的设计解释了这一点。Lok
 
 Loki 的设计有 3 项代价。第一项是内存。Loki 把每条 stream 最新的行留在内存里，以便一起压缩。这意味着它的内存随 stream 数量增长。集群更大，stream 就更多；任何集群在部署期间也会如此，因为每个新 pod 都开启新 stream。为了看清这要占多少内存，我们又用 10,000 和 15,000 条 stream 跑了测试。
 
-[](/blog/structured-log-ingestion-benchmark/loki-streams.webp)Loki 与 VictoriaLogs 在 5,000、10,000 和 15,000 条 stream 下的表现。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/loki-streams.webp)Loki 与 VictoriaLogs 在 5,000、10,000 和 15,000 条 stream 下的表现。
 
 在 15,000 条 stream 时，Loki 在 60k 行/秒处内存耗尽被杀掉。VictoriaLogs 在 stream 数量为 3 倍时只多用了 0.2 GiB。更多内存意味着更大的机器，以及留给查询缓存的更少内存。
 
@@ -228,7 +228,7 @@ Loki 几乎不建索引，并在查询时为此付出代价。Elasticsearch 正�
 - **一个倒排索引（inverted index）**，一个把每个词和每个值映射到包含它的那些行的字典，这样搜索可以直接跳到匹配的行。
 - **再把字段以列的形式存一遍**（doc values），用于排序和聚合。
 
-[](/blog/structured-log-ingestion-benchmark/inverted-index.webp)倒排索引如何找到一个词。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/inverted-index.webp)倒排索引如何找到一个词。
 
 这些让写入变得昂贵。在 40k 行/秒时，Elasticsearch 用了 5.2 核，而 VictoriaLogs 和 Loki 是 1.6 核，并且在约 48k 行/秒时耗尽 CPU。瓶颈是 CPU，不是磁盘。Elasticsearch 在应答之前把每个请求写入磁盘，但当我们在另一次运行里关掉这一点时，速率基本没变。
 
@@ -271,9 +271,9 @@ Loki 以查询速度为代价换取快速写入。Elasticsearch 以写入速度�
 1. 同一 stream 的日志长得很像。它们的字段几乎相同，而且其中很多几乎不变。namespace 在每一行都一样，日志级别只有几个值。VictoriaLogs 把每条 stream 的日志放在一起、把每个字段存进自己的列，这比整行压缩效果好得多。
 2. 很多查询只需要少数几个字段。比如统计所有应用的错误数，只需要 app 和 level。VictoriaLogs 只读取查询需要的那几列。
 
-[](/blog/structured-log-ingestion-benchmark/columns.webp)VictoriaLogs 如何存储一条 stream 的行。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/columns.webp)VictoriaLogs 如何存储一条 stream 的行。
 
-这样存日志已经让 VictoriaLogs 在磁盘上很紧凑、在聚合上很快，所以它在写入时只建轻量索引和少量 metadata。这就是为什么它能写入 120k 行/秒，是 Elasticsearch 的 2.5 倍，同时磁盘用量少 4.7 倍。只有 Loki 写入更快，正如上面所见。细节见[VictoriaLogs 如何存储你的日志](/blog/victorialogs-internals-columnar-storage-on-disk/)。
+这样存日志已经让 VictoriaLogs 在磁盘上很紧凑、在聚合上很快，所以它在写入时只建轻量索引和少量 metadata。这就是为什么它能写入 120k 行/秒，是 Elasticsearch 的 2.5 倍，同时磁盘用量少 4.7 倍。只有 Loki 写入更快，正如上面所见。细节见[VictoriaLogs 如何存储你的日志](https://victoriametrics.com/blog/victorialogs-internals-columnar-storage-on-disk/)。
 
 在查询侧，VictoriaLogs 对每个查询都在数秒内给出答案，并且在所有这些查询上都比 Loki 快。对 Elasticsearch，结果有好有坏，我们会在关于查询的文章里细看。VictoriaLogs 不建完整倒排索引，以保持写入和存储廉价。代价是：搜索一个常见词（在很多行里都出现的词）会慢一些。而罕见词，比如某个用户 ID，依然很快，因为它的 bloom filter 能让它跳过不可能包含该词的数据。
 
@@ -310,7 +310,7 @@ SigNoz 和 ClickStack 比 Loki 更让我们意外。两者都把日志存在 Cli
 
 较低的写入速率来自两个技术栈都必须在 ClickHouse 前放置的 collector。ClickHouse 是通用数据库，无法直接接收日志的常见格式，所以需要一个 OpenTelemetry collector 先把它们变成行。那个 collector 比 ClickHouse 本身用的 CPU 还多。在 10k 行/秒的 SigNoz 里，它用 2.7 核而 ClickHouse 用 1.5 核；在 ClickStack 的最大速率下，是 3.3 对 2.2。
 
-[](/blog/structured-log-ingestion-benchmark/collector-cpu.webp)各技术栈中 collector 与 ClickHouse 的 CPU。
+[](https://victoriametrics.com/blog/structured-log-ingestion-benchmark/collector-cpu.webp)各技术栈中 collector 与 ClickHouse 的 CPU。
 
 更大的磁盘占用很可能来自两个技术栈存储字段的方式。它们把日志存在一张固定列的 ClickHouse 表里，但 [OpenTelemetry 日志格式](https://opentelemetry.io/docs/specs/otel/logs/data-model/)只有少数固定字段，外加可以承载任意自定义数据的 attributes。固定字段（比如 Timestamp、SeverityText 和 TraceId）各自有列，压缩得很好。attributes 则被塞进少数几个 Map 列，很多字段的值混在一起，所以压缩效果差、查询也更慢。
 
@@ -336,15 +336,15 @@ VictoriaLogs 受 ClickHouse 启发，但它只为日志而构建（[FAQ](https:/
 
 你可以用我们的[基准测试仓库](https://github.com/VictoriaMetrics/logs-benchmark)复现主要的写入结果，并用[快速开始指南](https://docs.victoriametrics.com/victorialogs/quickstart/)试用 VictoriaLogs。如果你发现我们环境里有错误，或者知道如何把其中某个系统调得更好，请在[仓库](https://github.com/VictoriaMetrics/logs-benchmark/issues)开 issue，或通过 [VictoriaMetrics 的 Slack](https://slack.victoriametrics.com/) 联系我们。
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [loki](/blog/tags/loki/)
-- [elasticsearch](/blog/tags/elasticsearch/)
-- [opensearch](/blog/tags/opensearch/)
-- [signoz](/blog/tags/signoz/)
-- [clickstack](/blog/tags/clickstack/)
-- [clickhouse](/blog/tags/clickhouse/)
-- [kubernetes](/blog/tags/kubernetes/)
-- [open source](/blog/tags/open-source/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [loki](https://victoriametrics.com/blog/tags/loki/)
+- [elasticsearch](https://victoriametrics.com/blog/tags/elasticsearch/)
+- [opensearch](https://victoriametrics.com/blog/tags/opensearch/)
+- [signoz](https://victoriametrics.com/blog/tags/signoz/)
+- [clickstack](https://victoriametrics.com/blog/tags/clickstack/)
+- [clickhouse](https://victoriametrics.com/blog/tags/clickhouse/)
+- [kubernetes](https://victoriametrics.com/blog/tags/kubernetes/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
 
 ---
 

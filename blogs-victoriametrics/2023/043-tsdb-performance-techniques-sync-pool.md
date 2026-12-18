@@ -25,9 +25,9 @@
 
 时间序列数据库的性能优化技巧：
 
-- [字符串驻留（strings interning）](/blog/tsdb-performance-techniques-strings-interning/)；
-- [函数缓存](/blog/tsdb-performance-techniques-functions-caching/)；
-- [限制 CPU 密集型负载的并发度](/blog/tsdb-performance-techniques-limiting-concurrency/)；
+- [字符串驻留（strings interning）](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/)；
+- [函数缓存](https://victoriametrics.com/blog/tsdb-performance-techniques-functions-caching/)；
+- [限制 CPU 密集型负载的并发度](https://victoriametrics.com/blog/tsdb-performance-techniques-limiting-concurrency/)；
 - 用 sync.Pool 优化 CPU 密集型操作（你在这里）。
 
 ---
@@ -114,7 +114,7 @@ bbPool.Put(bb) // release buffer to the pool, so it can be reused
 
 你可以通过把 `ByteBufferPool` 拆成多个层级（level 或 bucket）来提升效率。
 
-[](/blog/tsdb-performance-techniques-sync-pool/buckets.gif)对象按大小归入不同 bucket 的示例
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-sync-pool/buckets.gif)对象按大小归入不同 bucket 的示例
 
 每个层级覆盖一段不同的缓冲区大小范围，请求方可以按预期需求申请特定大小。
 
@@ -174,8 +174,8 @@ func (sw *scrapeWork) scrape() {
 
 本文最初是 GopherCon Europe 2023 上的一场演讲。你可以在 YouTube 上[观看演讲](https://www.youtube.com/watch?v=NdjuW98ep_w)，或阅读[幻灯片](https://docs.google.com/presentation/d/1hquMVEwuefqCefPI-A1YulitQvCaib1MVXUao9DzHxQ/edit#slide=id.g2519af6abde_0_48)。
 
-- [performance](/blog/tags/performance/)
-- [go](/blog/tags/go/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
+- [go](https://victoriametrics.com/blog/tags/go/)
 
 ---
 

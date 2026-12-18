@@ -21,7 +21,7 @@
 
 ---
 
-回溯到 Kubernetes 1.28，我们曾在一篇[过往博客](/blog/2023/08/28/kubernetes-1-28-feature-mixed-version-proxy-alpha/)中，以 Alpha 特性（特性门控 `UnknownVersionInteroperabilityProxy`）的形式介绍了 `Mixed Version Proxy (MVP)`。它的目标简单却关键：让集群升级更安全，确保针对旧 API server 尚不认识的资源的请求，被正确路由到较新的对等 API server，而不是返回一个错误的 `404 Not Found`。
+回溯到 Kubernetes 1.28，我们曾在一篇[过往博客](https://kubernetes.io/blog/2023/08/28/kubernetes-1-28-feature-mixed-version-proxy-alpha/)中，以 Alpha 特性（特性门控 `UnknownVersionInteroperabilityProxy`）的形式介绍了 `Mixed Version Proxy (MVP)`。它的目标简单却关键：让集群升级更安全，确保针对旧 API server 尚不认识的资源的请求，被正确路由到较新的对等 API server，而不是返回一个错误的 `404 Not Found`。
 
 我们很高兴地宣布，混合版本代理在 Kubernetes 1.36 中晋级 Beta，并将默认启用！自首次发布以来，该特性已大幅演进，补齐了关键空白并现代化了架构。
 
@@ -37,7 +37,7 @@ MVP 通过把请求代理给能服务它的对等 API server 来解决这个问�
 
 下图是一次转发的完整路径：
 
-{{< figure src="/images/posts/kubernetes/736-kubernetes-1-36-feature-mixed-version-proxy-beta/01-proxy-path.svg" caption="旧 API server 判定无法本地服务后，从发现缓存里找到有能力处理的对等节点，代理请求并转发响应。" >}}
+![旧 API server 判定无法本地服务后，从发现缓存里找到有能力处理的对等节点，代理请求并转发响应。](/images/posts/kubernetes/736-kubernetes-1-36-feature-mixed-version-proxy-beta/01-proxy-path.svg)
 
 ## 自 1.28 以来它如何演变
 
@@ -47,12 +47,12 @@ MVP 通过把请求代理给能服务它的对等 API server 来解决这个问�
    在 Alpha 版本中，API server 依靠 `StorageVersion API` 判断哪些对等节点服务哪些资源。这种做法虽然可用，但有一个显著限制：`StorageVersion API` 尚不支持 CRD 和聚合 API。
    到 Beta，我们已经用 `Aggregated Discovery` 替换了对 `StorageVersion API` 调用的依赖。API server 现在使用聚合发现数据来动态了解对等节点的能力。
 2. 缺失的那块：对等聚合发现（Peer-Aggregated Discovery）
-   [1.28 的博客](/blog/2023/08/28/kubernetes-1-28-feature-mixed-version-proxy-alpha/)指出了一个显著空白：虽然我们能代理资源请求，但 discovery 请求仍然只显示本地 API server 所知道的内容。
+   [1.28 的博客](https://kubernetes.io/blog/2023/08/28/kubernetes-1-28-feature-mixed-version-proxy-alpha/)指出了一个显著空白：虽然我们能代理资源请求，但 discovery 请求仍然只显示本地 API server 所知道的内容。
    在 1.36 中，我们加入了对 `Peer-Aggregated Discovery` 的支持！现在，当客户端执行 discovery（例如列出可用 API）时，API server 会把自己的本地视图与所有活跃对等节点的发现数据合并。这为客户端提供了整个集群范围内所有可用 API 的完整、统一视图，无论它连接到哪台 API server。
 
 下图是合并过程：
 
-{{< figure src="/images/posts/kubernetes/736-kubernetes-1-36-feature-mixed-version-proxy-beta/02-peer-discovery.svg" caption="API server 取本地视图与各对等节点视图，确定性排序后拼成一份统一发现文档返回给客户端。" >}}
+![API server 取本地视图与各对等节点视图，确定性排序后拼成一份统一发现文档返回给客户端。](/images/posts/kubernetes/736-kubernetes-1-36-feature-mixed-version-proxy-beta/02-peer-discovery.svg)
 
 虽然对等聚合发现将成为默认行为（注意：只有在设置了 `--peer-ca-file` flag 时对等聚合发现才会启用，否则 server 会退回到只展示本地 API），但有些场景下你需要只查看当前所连接的那台 API server 提供的资源。你可以在请求的 `Accept` 头里加上 `profile=nopeer` 参数来获得这种非聚合视图（例如 `Accept: application/json;g=apidiscovery.k8s.io;v=v2;as=APIGroupDiscoveryList;profile=nopeer`）。
 

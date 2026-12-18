@@ -17,7 +17,7 @@
 
 ## 导读
 
-浸泡测试是[负载测试](/load-testing/?pg=soak-testing&plcmt=in-text)的另一种变体，与平均负载测试类似。它聚焦于长时间段，分析以下内容：（全文分 3 个小节展开。）
+浸泡测试是[负载测试](https://grafana.com/load-testing/?pg=soak-testing&plcmt=in-text)的另一种变体，与平均负载测试类似。它聚焦于长时间段，分析以下内容：（全文分 3 个小节展开。）
 
 ---
 
@@ -34,7 +34,7 @@
 
 大多数系统必须持续开机并连续工作数天、数周、数月而不需干预。这个测试验证系统在长时间使用下的稳定性与可靠性。
 
-这类[负载测试](/load-testing/types-of-load-testing/?pg=soak-testing&plcmt=in-text)检查那些只有长时间运行后才出现的常见性能缺陷。这些问题包括响应时间退化、内存或其他资源泄漏、数据饱和以及存储耗尽。
+这类[负载测试](https://grafana.com/load-testing/types-of-load-testing/?pg=soak-testing&plcmt=in-text)检查那些只有长时间运行后才出现的常见性能缺陷。这些问题包括响应时间退化、内存或其他资源泄漏、数据饱和以及存储耗尽。
 
 ### 需要考虑的点
 
@@ -80,7 +80,7 @@ export default () => {
 };
 ```
 
-要更复杂的行为，可以参阅我们 [k6 文档](/docs/k6/latest/examples?pg=soak-testing&plcmt=in-text)中更多[负载测试示例](/load-testing/load-testing-examples/?pg=soak-testing&plcmt=in-text)。
+要更复杂的行为，可以参阅我们 [k6 文档](https://grafana.com/docs/k6/latest/examples?pg=soak-testing&plcmt=in-text)中更多[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=soak-testing&plcmt=in-text)。
 
 注意，与平均负载测试一样，峰值负载平台停在 100 VU。浸泡测试的差别在时长 —— 这次浸泡的峰值负载保持八小时，而不是几分钟。
 
@@ -106,13 +106,13 @@ export default () => {
 
 ## 浸泡测试结果：分析
 
-如果我们在[冒烟测试](/blog/2024/01/30/smoke-testing/?pg=soak-testing&plcmt=in-text)与[平均负载测试](/docs/k6/latest/testing-guides/test-types/load-testing/?pg=soak-testing&plcmt=in-text)之后执行这个测试，那么系统应已在此前场景下表现良好。在这个测试中，随时间推移监控任何性能指标的变化。试着把任何影响与后端测量变化关联起来 —— 这些变化表明随时间发生的退化。这类变化可能是前面提到的渐进退化，也可能是响应时间与后端硬件资源的突然变化（或改善）。要检查的后端资源包括已消耗的 RAM、CPU、网络、云资源增长等。
+如果我们在[冒烟测试](https://grafana.com/blog/2024/01/30/smoke-testing/?pg=soak-testing&plcmt=in-text)与[平均负载测试](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/?pg=soak-testing&plcmt=in-text)之后执行这个测试，那么系统应已在此前场景下表现良好。在这个测试中，随时间推移监控任何性能指标的变化。试着把任何影响与后端测量变化关联起来 —— 这些变化表明随时间发生的退化。这类变化可能是前面提到的渐进退化，也可能是响应时间与后端硬件资源的突然变化（或改善）。要检查的后端资源包括已消耗的 RAM、CPU、网络、云资源增长等。
 
 预期结果是：后端性能与资源利用率在长时间段内保持稳定，或处于预期波动范围之内。
 
 > 💡 **译注**：浸泡测试专门抓的是「累积型」缺陷，典型有三类：内存/句柄泄漏（RSS 单调上升不回落）、连接池或日志文件耗尽（达到上限后突然失败）、以及缓存/索引膨胀导致延迟缓慢爬升。所以它的判据不是「平均延迟达标」，而是「平台期内延迟与资源曲线有没有单调趋势」。这也是为什么必须同时看后端资源 —— 只看 k6 端的响应时间，你可能要等到系统快挂掉才发现异常。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

@@ -21,13 +21,13 @@
 
 ---
 
-在过去四天里，Grafana Labs 的 [ObservabilityCON 2020](/about/events/observabilitycon/2020/?pg=blog&plcmt=in-text) 把 Grafana 社区聚在一起，做了一系列专注可观测性的演讲。希望你喜欢所有场次——现在都可以点播回看了。（从[活动页面](/about/events/observabilitycon/2020/?pg=observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase&plcmt=in-text#schedule?pg=blog)的日程里可以找到链接。）
+在过去四天里，Grafana Labs 的 [ObservabilityCON 2020](https://grafana.com/about/events/observabilitycon/2020/?pg=blog&plcmt=in-text) 把 Grafana 社区聚在一起，做了一系列专注可观测性的演讲。希望你喜欢所有场次——现在都可以点播回看了。（从[活动页面](https://grafana.com/about/events/observabilitycon/2020/?pg=observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase&plcmt=in-text#schedule?pg=blog)的日程里可以找到链接。）
 
 大会以可观测性专家的预测与建议、关于失败的课程，以及 Grafana Labs 团队成员展示 Grafana 与其他工具如何嵌入可观测性工作流收尾。
 
 如果你错过了第四天，这里是各场演讲的回顾：
 
-## [圆桌：可观测性的未来](/go/observabilitycon/2020/panel-future-of-observability/?pg=blog&plcmt=in-text)
+## [圆桌：可观测性的未来](https://grafana.com/go/observabilitycon/2020/panel-future-of-observability/?pg=blog&plcmt=in-text)
 
 Grafana Labs 的工程经理 Jessica Brown 主持了这场圆桌，嘉宾包括 Grafana Labs 解决方案工程师 Christine Wang、Honeycomb 开发者关系 Shelby Spees、Datadog 开发者关系 Daniel Maher，以及 Lightstep 首席开发者关系 Austin Parker。讨论涉及 OpenTelemetry、单一可观测性平台以及未来的走向。以下是 Q&A 的一些要点：
 
@@ -51,7 +51,7 @@ Wang 说不行。她见到的大多数公司用 Prometheus、Cortex 这类开源
 
 你可以在[这里](https://grafana.com/go/observabilitycon/2020/panel-future-of-observability/?pg=blog&plcmt=in-text)点播观看完整场次。
 
-## [Chaos Engineering × 可观测性：暴露未知](/go/observabilitycon/2020/chaos-engineering-x-observability-exposing-the-unknowns/?pg=blog&plcmt=in-text)
+## [Chaos Engineering × 可观测性：暴露未知](https://grafana.com/go/observabilitycon/2020/chaos-engineering-x-observability-exposing-the-unknowns/?pg=blog&plcmt=in-text)
 
 Gremlin 高级解决方案架构师 Jacob Plicque 用那个经典噩梦开场：半夜被工作电话叫醒，打开 dashboard 只看到一片红。两个数据中心里只有一个在上报，而你没有权限、也没有足够信息独自解决问题。
 
@@ -61,21 +61,21 @@ Chaos Engineering 有两个关键收益：「第一，我们可以主动发现�
 
 Plicque 说，关于混沌实验有一件重要的事必须注意：你要从小处、谨慎地开始，然后再扩大爆炸半径。在开发阶段就采用这一实践也很有帮助，这样工程师可以从一开始就按「会失败」来设计架构。
 
-{{< figure src="/images/posts/grafana/537-observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase/01-blast-radius.svg" caption="混沌实验的推进顺序：先在开发环境小范围注入，验证观测手段能看见它，再把同样的实验推到更大爆炸半径。" >}}
+![混沌实验的推进顺序：先在开发环境小范围注入，验证观测手段能看见它，再把同样的实验推到更大爆炸半径。](/images/posts/grafana/537-observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase/01-blast-radius.svg)
 
 他做了几个演示来展示排障场景，然后指出了应当跟进的问题与下一步。从可观测性的角度看，关注点应放在 KPI、MTTD、MTTR、延迟，以及错误（400s/500s）上。
 
 Plicque 强调互相分享失败故事很重要。「很多时候」，他说，「我们其实在解很多相同的问题。」
 
-你可以在[这里](/go/observabilitycon/2020/chaos-engineering-x-observability-exposing-the-unknowns/?pg=blog&plcmt=in-text)点播观看完整场次。
+你可以在[这里](https://grafana.com/go/observabilitycon/2020/chaos-engineering-x-observability-exposing-the-unknowns/?pg=blog&plcmt=in-text)点播观看完整场次。
 
-## [可观测性 Demo 展演](/go/observabilitycon/2020/observability-demo-showcase/?pg=blog&plcmt=in-text)
+## [可观测性 Demo 展演](https://grafana.com/go/observabilitycon/2020/observability-demo-showcase/?pg=blog&plcmt=in-text)
 
 在这场演讲里，四位 Grafana Labs 团队成员做了演示，展示 Grafana 与其他工具如何嵌入可观测性工作流。
 
-### [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text)
+### [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)
 
-解决方案工程师 Ronald McCollam 以 [Loki](/oss/loki/?pg=blog&plcmt=in-text) 开场——这是 Grafana Labs 构建的日志聚合与查询平台。「日志对于理解你的环境至关重要，从后端基础设施一直到应用，甚至今天还延伸到 IoT 设备这样的边缘」，他说。Loki 与 [Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text) 指标体系的目标高度一致，但使用它并不需要 Prometheus。
+解决方案工程师 Ronald McCollam 以 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 开场——这是 Grafana Labs 构建的日志聚合与查询平台。「日志对于理解你的环境至关重要，从后端基础设施一直到应用，甚至今天还延伸到 IoT 设备这样的边缘」，他说。Loki 与 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text) 指标体系的目标高度一致，但使用它并不需要 Prometheus。
 
 「日志是个难题」，McCollam 说。「由于日志体量巨大，日志管理系统的规模会非常难处理。而且即便跑起来了，你还要面对硬件开销、人力开销，以及那些让人流泪的软件管理与软件许可成本。即便到这一步，它仍然是自己的数据孤岛——跟指标数据配合得并不好。」
 
@@ -85,19 +85,19 @@ Loki 能在极大规模下工作，却仍能大幅削减成本，靠的是对日
 
 他随后用一个演示说明了 Loki 是怎么工作的。
 
-### [ServiceNow 插件](/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=in-text)
+### [ServiceNow 插件](https://grafana.com/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=in-text)
 
-高级解决方案工程师 Dave Frankel 展示了 [ServiceNow 数据源插件](/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=in-text)，该插件面向 [Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=in-text) 客户提供。「随着 ServiceNow 插件的最新版本发布」，他说，「你可以把 ServiceNow 当作告警通知渠道，从而让你的 Grafana 告警在你的 ServiceNow 实例里创建事件。」随后他演示了如何在 dashboard 上可视化 ServiceNow 数据；介绍了各种功能、查询类型、overrides 与 transformations（[Grafana 7](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=blog&plcmt=in-text) 的新特性）；展示了如何把 ServiceNow 与其他数据并用；等等。
+高级解决方案工程师 Dave Frankel 展示了 [ServiceNow 数据源插件](https://grafana.com/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=in-text)，该插件面向 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=in-text) 客户提供。「随着 ServiceNow 插件的最新版本发布」，他说，「你可以把 ServiceNow 当作告警通知渠道，从而让你的 Grafana 告警在你的 ServiceNow 实例里创建事件。」随后他演示了如何在 dashboard 上可视化 ServiceNow 数据；介绍了各种功能、查询类型、overrides 与 transformations（[Grafana 7](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=blog&plcmt=in-text) 的新特性）；展示了如何把 ServiceNow 与其他数据并用；等等。
 
-### [Wavefront 插件](/grafana/plugins/grafana-wavefront-datasource/?pg=blog&plcmt=in-text)
+### [Wavefront 插件](https://grafana.com/grafana/plugins/grafana-wavefront-datasource/?pg=blog&plcmt=in-text)
 
-接下来是解决方案工程师 Mike Johnson，他带大家过了一遍 Grafana 的 [Wavefront 插件](/grafana/plugins/grafana-wavefront-datasource?pg=observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase&plcmt=in-text)——一个可以管理 Kubernetes 集群的 Enterprise 插件。（Johnson 在[最近一篇博客](/blog/2020/10/05/the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/?pg=blog&plcmt=in-text)里写过它。）演示中，他谈到如何利用 [Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=blog&plcmt=in-text)（它能帮你把 Prometheus 的内存占用省下约 40%）、如何构建能把多个指标平台放在同一处的自定义 dashboard，以及如何利用 Grafana 的 [Kubernetes mixin](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=blog&plcmt=in-text)。他还展示了两个 Wavefront 健康度专用 dashboard，一个提供数据速率视图，另一个给出摄取量（PPS）的使用构成。
+接下来是解决方案工程师 Mike Johnson，他带大家过了一遍 Grafana 的 [Wavefront 插件](https://grafana.com/grafana/plugins/grafana-wavefront-datasource?pg=observabilitycon-day-4-recap-a-panel-discussion-on-observability-and-its-future-the-benefits-of-chaos-engineering-and-an-observability-demo-showcase&plcmt=in-text)——一个可以管理 Kubernetes 集群的 Enterprise 插件。（Johnson 在[最近一篇博客](https://grafana.com/blog/2020/10/05/the-new-wavefront-enterprise-plugin-brings-the-high-scale-high-speed-saas-to-your-grafana-dashboards/?pg=blog&plcmt=in-text)里写过它。）演示中，他谈到如何利用 [Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote-write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=blog&plcmt=in-text)（它能帮你把 Prometheus 的内存占用省下约 40%）、如何构建能把多个指标平台放在同一处的自定义 dashboard，以及如何利用 Grafana 的 [Kubernetes mixin](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=blog&plcmt=in-text)。他还展示了两个 Wavefront 健康度专用 dashboard，一个提供数据速率视图，另一个给出摄取量（PPS）的使用构成。
 
-### [New Relic 插件](/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=in-text)
+### [New Relic 插件](https://grafana.com/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=in-text)
 
-解决方案工程师 Christine Wang 讲解了如何快速上手 [New Relic 插件](/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=in-text)。New Relic 是一个流行的可观测性平台，其工具覆盖浏览器、基础设施与应用监控。它同样是 Enterprise 插件。该插件让你能在 Grafana 里可视化 APM 指标，并创建可以并排可视化任意数据源指标、日志与 trace 的 dashboard——比如把 New Relic 与 Prometheus、Datadog、Splunk 放在一起。
+解决方案工程师 Christine Wang 讲解了如何快速上手 [New Relic 插件](https://grafana.com/grafana/plugins/grafana-newrelic-datasource/?pg=blog&plcmt=in-text)。New Relic 是一个流行的可观测性平台，其工具覆盖浏览器、基础设施与应用监控。它同样是 Enterprise 插件。该插件让你能在 Grafana 里可视化 APM 指标，并创建可以并排可视化任意数据源指标、日志与 trace 的 dashboard——比如把 New Relic 与 Prometheus、Datadog、Splunk 放在一起。
 
-你可以在[这里](/go/observabilitycon/2020/observability-demo-showcase/?pg=blog&plcmt=in-text)点播观看完整场次。
+你可以在[这里](https://grafana.com/go/observabilitycon/2020/observability-demo-showcase/?pg=blog&plcmt=in-text)点播观看完整场次。
 
 再次感谢你参与 ObservabilityCON 2020！
 

@@ -124,8 +124,7 @@ virtctl migrate testvm
 
 下图把这七个步骤按「流量实际落在哪一端」重排，可以看清中断窗口的位置：
 
-{{< figure src="/images/posts/cncf/1162-kubevirt-live-migration-mastery-network-transparency-with-kube-ovn/01-live-migration.svg"
-    caption="源与目标共享同一 IP，入向流量在复制阶段被同时送往两端，但只有源端口真正收包；RARP 生效前的一瞬是唯一的中断窗口，实测小于 0.5 秒。" >}}
+![源与目标共享同一 IP，入向流量在复制阶段被同时送往两端，但只有源端口真正收包；RARP 生效前的一瞬是唯一的中断窗口，实测小于 0.5 秒。](/images/posts/cncf/1162-kubevirt-live-migration-mastery-network-transparency-with-kube-ovn/01-live-migration.svg)
 
 在这个流程中，网络中断主要发生在第 5 步与第 6 步之间。中断时间主要取决于 libvirt 发送 RARP 所需的时间。测试表明，网络中断时间可以控制在 0.5 秒以内，而 TCP 连接不会因此中断——重试机制会兜住这一小段丢包。
 

@@ -34,8 +34,7 @@
 
 下图是这些榜单的数据链路：
 
-{{< figure src="/images/posts/cncf/1105-2024-year-in-review-of-cncf-and-top-30-open-source-project-velocity/01-data-pipeline.svg"
-    caption="cncf/velocity 的脚本从 GitHub 拉取 commits、authors、PR 与 issue，汇总成当期报告，最后渲染成可交互的气泡图与明细表。" >}}
+![cncf/velocity 的脚本从 GitHub 拉取 commits、authors、PR 与 issue，汇总成当期报告，最后渲染成可交互的气泡图与明细表。](/images/posts/cncf/1105-2024-year-in-review-of-cncf-and-top-30-open-source-project-velocity/01-data-pipeline.svg)
 
 **CNCF 项目 —— 最近 12 个月**（[交互式图表](https://docs.google.com/spreadsheets/d/1Lh4rdlOFHyz8lDoiHRYGlR_yNkqvJsz2ld808lVubig/edit?usp=sharing)）
 

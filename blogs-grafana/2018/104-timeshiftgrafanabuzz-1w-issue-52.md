@@ -45,7 +45,7 @@
 
 #### 博客圈精选
 
-[**用 Grafana 给 Ballerina 做一次改造**](/blog/2018/07/12/guest-blog-post-ballerina-makeover-with-grafana/?utm_source=blog&utm_campaign=timeshift_52&pg=timeshiftgrafanabuzz-1w-issue-52&plcmt=in-text)：在这篇客座文章中，云原生编程语言 Ballerina 的团队演示了如何用 Grafana 轻松可视化 Ballerina 服务的指标，并一步步带你完成各组件的安装与配置。
+[**用 Grafana 给 Ballerina 做一次改造**](https://grafana.com/blog/2018/07/12/guest-blog-post-ballerina-makeover-with-grafana/?utm_source=blog&utm_campaign=timeshift_52&pg=timeshiftgrafanabuzz-1w-issue-52&plcmt=in-text)：在这篇客座文章中，云原生编程语言 Ballerina 的团队演示了如何用 Grafana 轻松可视化 Ballerina 服务的指标，并一步步带你完成各组件的安装与配置。
 
 [**Grafana 如何让我们的团队对自己的数据更自治**](https://www.linkedin.com/pulse/how-grafana-gives-our-teams-more-autonomy-data-vitor-godoy-pagan/)：俗话说，「授人以鱼不如授人以渔」，Vitor 展示了在 Intuit 内部，使用 Grafana 如何让各个团队有能力亲自动手探索自己的数据，并给出了在你的组织里启动这件事的分步指南。
 
@@ -99,7 +99,7 @@ Tom 还会分享一些把 Prometheus 监控榨出最大价值的小技巧，包�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_52&pg=timeshiftgrafanabuzz-1w-issue-52&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_52&pg=timeshiftgrafanabuzz-1w-issue-52&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_52&pg=timeshiftgrafanabuzz-1w-issue-52&plcmt=in-text)。
 
 ## 总结
 

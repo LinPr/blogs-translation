@@ -17,17 +17,17 @@
 
 ## 导读
 
-*注：Grafana Beyla [已捐赠](/blog/2025/05/07/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=observability-for-containerized-workloads-how-to-run-grafana-beyla-as-a-sidecar-in-amazon-ecs&plcmt=in-text)给 OpenTelemetry，新项目名为 OpenTelemetry eBPF Instrumentation。Beyla 将继续作为 Grafana Labs 对该上游项目的发行版存在。*（全文分 3 个小节展开。）
+*注：Grafana Beyla [已捐赠](https://grafana.com/blog/2025/05/07/opentelemetry-ebpf-instrumentation-beyla-donation/?pg=observability-for-containerized-workloads-how-to-run-grafana-beyla-as-a-sidecar-in-amazon-ecs&plcmt=in-text)给 OpenTelemetry，新项目名为 OpenTelemetry eBPF Instrumentation。Beyla 将继续作为 Grafana Labs 对该上游项目的发行版存在。*（全文分 3 个小节展开。）
 
 ---
 
-[Grafana Beyla](/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 是一个基于 eBPF 的开源自动插桩工具，帮你轻松开始应用可观测性，无需修改应用代码即可监控并可视化 Trace。[Amazon Elastic Container Service（ECS）](https://aws.amazon.com/ecs/)则是 AWS 上全托管的容器编排服务。
+[Grafana Beyla](https://grafana.com/oss/beyla-ebpf/?pg=blog&plcmt=body-txt) 是一个基于 eBPF 的开源自动插桩工具，帮你轻松开始应用可观测性，无需修改应用代码即可监控并可视化 Trace。[Amazon Elastic Container Service（ECS）](https://aws.amazon.com/ecs/)则是 AWS 上全托管的容器编排服务。
 
 本文探讨如何把 Grafana Beyla 与 Amazon ECS 集成，以增强 Amazon 托管容器化环境中的应用可观测性。借助 Beyla 基于 eBPF 的自动插桩，你可以无需改动代码就获得对容器化工作负载的深度可见性，加快上市时间并降低工程开销。
 
 具体来说，我们会讲清在 ECS [task](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html)（ECS 集群中最小的执行单元，可以把 ECS task 理解成 Kubernetes 的 pod）中把 Beyla 作为 [sidecar](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/) 运行的配置要求。
 
-在下面的示例中，我们使用跑在 [Amazon Elastic Compute Cloud（EC2）](https://aws.amazon.com/ec2/)上的 ECS——这个区分很重要，因为 Beyla 不支持 [AWS Fargate](https://aws.amazon.com/fargate/) 上的 ECS。原因是 Fargate 中的 ECS 不支持 eBPF，而这正是 Beyla 用来插桩应用的技术。我们还会用 [Grafana Alloy](/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt)——一个内置 Prometheus pipeline、支持指标/日志/Trace/Profile 的开源 OpenTelemetry collector——把所有遥测数据发到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。
+在下面的示例中，我们使用跑在 [Amazon Elastic Compute Cloud（EC2）](https://aws.amazon.com/ec2/)上的 ECS——这个区分很重要，因为 Beyla 不支持 [AWS Fargate](https://aws.amazon.com/fargate/) 上的 ECS。原因是 Fargate 中的 ECS 不支持 eBPF，而这正是 Beyla 用来插桩应用的技术。我们还会用 [Grafana Alloy](https://grafana.com/oss/alloy-opentelemetry-collector/?pg=blog&plcmt=body-txt)——一个内置 Prometheus pipeline、支持指标/日志/Trace/Profile 的开源 OpenTelemetry collector——把所有遥测数据发到 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)。
 
 关于这个主题的更多信息以及本文的部分代码示例，可以在[这个 GitHub 仓库](https://github.com/mwimpelberg28/ecsbeyla/tree/main)中找到。
 
@@ -89,13 +89,13 @@ Grafana Beyla 作为默认的基于 eBPF 的应用自动插桩方案，已在 Al
 
 对我的服务，我选择用负载均衡器指向 8443 端口，因为我的示例 Web 应用跑在 8443 上。此外，该服务**必须**与 Alloy 在同一个命名空间，这样才能与 receiver 通信。
 
-数据进入 [Grafana Cloud Traces](/products/cloud/traces//?pg=blog&plcmt=body-txt)（由 Grafana Tempo 驱动的全托管分布式追踪系统）后，你可以把它与来自任何来源的所有其它 Trace 一起查询，以监控并优化应用性能。下面的示例展示了 TraceQL 结果，而指标也会[从 Cloud Traces 自动生成](/docs/grafana-cloud/send-data/traces/metrics-generator/?pg=blog&plcmt=body-txt)，从而支撑 [Grafana Cloud Application Observability](/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt)。
+数据进入 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces//?pg=blog&plcmt=body-txt)（由 Grafana Tempo 驱动的全托管分布式追踪系统）后，你可以把它与来自任何来源的所有其它 Trace 一起查询，以监控并优化应用性能。下面的示例展示了 TraceQL 结果，而指标也会[从 Cloud Traces 自动生成](https://grafana.com/docs/grafana-cloud/send-data/traces/metrics-generator/?pg=blog&plcmt=body-txt)，从而支撑 [Grafana Cloud Application Observability](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt)。
 
 ## 小结
 
 把 Grafana Beyla 与 Amazon ECS 集成，通过大幅简化通往健壮应用可观测性的路径，带来立竿见影且长期的业务价值。归根结底，采用这种方式能提升服务可靠性、提高开发者生产力，并通过提供一个专为现代云环境打造的、可扩展的开源可观测性方案来支撑业务敏捷性。
 
-想了解更多，请查看 [Grafana Beyla](/docs/beyla/latest/?pg=blog&plcmt=body-txt) 和 [Grafana Alloy](/docs/alloy/latest/?pg=blog&plcmt=body-txt) 的文档，以及[这个 GitHub 仓库](https://github.com/mwimpelberg28/ecsbeyla/tree/main)。
+想了解更多，请查看 [Grafana Beyla](https://grafana.com/docs/beyla/latest/?pg=blog&plcmt=body-txt) 和 [Grafana Alloy](https://grafana.com/docs/alloy/latest/?pg=blog&plcmt=body-txt) 的文档，以及[这个 GitHub 仓库](https://github.com/mwimpelberg28/ecsbeyla/tree/main)。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、Trace、dashboard 等能力最简单的方式。我们提供慷慨的永久免费额度以及适合各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 

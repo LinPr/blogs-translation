@@ -43,8 +43,7 @@
 
 两者的定位差异决定了后续所有治理动作，下图把它们并排放在一起：
 
-{{< figure src="/images/posts/cncf/417-service-account-101-the-power-of-m2m-with-security-in-mind/01-account-compare.svg"
-    caption="用户账号与服务账号的定位差异：前者为真人身份服务、按角色授权；后者为自动化流程服务、按任务需要的最小权限授权。" >}}
+![用户账号与服务账号的定位差异：前者为真人身份服务、按角色授权；后者为自动化流程服务、按任务需要的最小权限授权。](/images/posts/cncf/417-service-account-101-the-power-of-m2m-with-security-in-mind/01-account-compare.svg)
 
 > 💡 **译注**：为什么专门强调「没有人类身份属性」？因为几乎所有服务账号事故都源于把它当人用：为图省事拿一个服务账号绑给开发者登录后台、把它的密钥贴进工单、或者给它沿用「某位离职同事」的权限集。一旦账号背后没有可问责的人，出了问题就只能追到账号本身，追不到操作者。
 
@@ -85,8 +84,7 @@
 
 下图示意一次典型的冒充提权链路：
 
-{{< figure src="/images/posts/cncf/417-service-account-101-the-power-of-m2m-with-security-in-mind/02-impersonation.svg"
-    caption="服务账号被冒充后的提权链路：攻击者只需拿到一次凭据，就能借服务账号的身份完成认证，权限随之从「低」跳到「该账号的全部授权」。" >}}
+![服务账号被冒充后的提权链路：攻击者只需拿到一次凭据，就能借服务账号的身份完成认证，权限随之从「低」跳到「该账号的全部授权」。](/images/posts/cncf/417-service-account-101-the-power-of-m2m-with-security-in-mind/02-impersonation.svg)
 
 事实上，服务账号可能在审计日志或安全分析工具中制造盲区，让人难以识别究竟是谁使用了这个账号。因此，它们在「谁对这些账号所执行的活动负责」这件事上会带来模糊性与责任缺失。
 

@@ -74,7 +74,7 @@ echo 'SELECT project, sum(count) as c FROM pypi.pypi_downloads GROUP BY project 
 
 这些特性提供了必要的积木，让 ClickHouse 可以从浏览器查询；但它们必须被仔细配置和落位——尤其是把实例暴露到公网的时候。下面这几层配置就是全部的安全边界，从传输一直收到负载形态：
 
-{{< figure src="/images/posts/clickhouse/blog-0145-building-single-page-applications-with-clickhouse-and-http/01-flow.svg" caption="纯客户端架构的六道闸门：HTTPS 只管传输、CORS 只管来源、角色与行列策略管可见数据、复杂度设置管单条查询、配额管总量、物化视图管「别让查询跑到那么重」。" >}}
+![纯客户端架构的六道闸门：HTTPS 只管传输、CORS 只管来源、角色与行列策略管可见数据、复杂度设置管单条查询、配额管总量、物化视图管「别让查询跑到那么重」。](/images/posts/clickhouse/blog-0145-building-single-page-applications-with-clickhouse-and-http/01-flow.svg)
 
 下面描述这些最佳实践时，我们只聚焦读请求。在开发面向公网的纯客户端应用时，这通常也是唯一适合放行的请求类型。我们还假设所有客户端（真实用户）都用同一个用户名发查询。不过这些原则很容易扩展到多个 ClickHouse 用户。
 

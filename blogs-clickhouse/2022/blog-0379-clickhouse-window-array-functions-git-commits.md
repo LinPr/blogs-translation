@@ -210,7 +210,7 @@ LIMIT 5
 
 本文演示了如何用窗口函数与数组函数解决 ClickHouse 中的序列问题。在我们的例子里，我们找出了在自己仓库中连续提交天数最多的作者。不过，类似的技术也可以应用到其他数据集上，用来发现序列模式。
 
-{{< figure src="/images/posts/clickhouse/blog-0379-clickhouse-window-array-functions-git-commits/01-flow.svg" caption="两步法的数据形态：窗口函数先为每个作者造出「上一次提交日」，再由 dateDiff 与 if 折叠成 0/1 序列；数组函数把这条序列按 0 切成若干连续段，各段长度取最大值减 1 即最长连续天数。" >}}
+![两步法的数据形态：窗口函数先为每个作者造出「上一次提交日」，再由 dateDiff 与 if 折叠成 0/1 序列；数组函数把这条序列按 0 切成若干连续段，各段长度取最大值减 1 即最长连续天数。](/images/posts/clickhouse/blog-0379-clickhouse-window-array-functions-git-commits/01-flow.svg)
 
 > 💡 **译注**：为什么一定要减 1？因为 `arraySplit` 的语义是「遇到条件为真就开一个新段」，而序列以 0 开头、段与段之间也由 0 分隔，所以每个含 N 个 1 的连续段都会变成一个长度为 N+1 的子数组（前面多带一个 0）。这也解释了为什么当某个作者只有一天提交、`consecutive` 全是 0 时结果是 -1 而不是 0——原文没有对这个边界做处理，若要严格，应在外面套一个 `greatest(..., 0)`。另外 `ORDER BY` 在窗口里不可省略：没有它，`1 PRECEDING` 取到的是任意一行，`dateDiff` 的结果就没有意义。
 

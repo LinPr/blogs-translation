@@ -43,7 +43,7 @@
 
 ## 搭建可观测性栈以监控 traces
 
-要搭建可观测性栈，你将运行 OpenTelemetry（OTel）[Collector](/docs/collector/)，它是一个从不同应用接收遥测数据并把数据发送到追踪后端的工具。作为追踪后端，你将使用 [Jaeger](https://www.jaegertracing.io/)，一个开源的 trace 收集与查询工具。
+要搭建可观测性栈，你将运行 OpenTelemetry（OTel）[Collector](https://opentelemetry.io/docs/collector/)，它是一个从不同应用接收遥测数据并把数据发送到追踪后端的工具。作为追踪后端，你将使用 [Jaeger](https://www.jaegertracing.io/)，一个开源的 trace 收集与查询工具。
 
 > 💡 **译注**：Collector 是 OTel 的核心组件，按 receiver（接收）→ processor（处理）→ exporter（导出）的管道（pipeline）方式组织，用于接收、处理并转发遥测数据。下方配置即体现了这一流水线结构。
 
@@ -353,11 +353,11 @@ Attributes:
 
 打开浏览器，访问位于 <http://localhost:16686/search> 的 Jaeger UI。你会看到 `apiserver`、`containerd` 和 `kubelet` 这几个服务都在发布 traces：
 
-![Jaeger 界面，服务下拉框中显示 apiserver、containerd 和 kubelet 服务作为选项](k8s-services-reported-on-jaeger.png)
+![Jaeger 界面，服务下拉框中显示 apiserver、containerd 和 kubelet 服务作为选项](https://opentelemetry.io/blog/2023/k8s-runtime-observability/k8s-services-reported-on-jaeger.png)
 
 选择 `apiserver` 并点击 **"Find Traces"**。这里可以看到来自 Kubernetes 控制面的 traces：
 
-![Jaeger 界面，显示为 apiserver 找到的一组 spans](spans-found-for-apiserver.png)
+![Jaeger 界面，显示为 apiserver 找到的一组 spans](https://opentelemetry.io/blog/2023/k8s-runtime-observability/spans-found-for-apiserver.png)
 
 让我们用 `kubectl` 对 Kubernetes 运行一个示例命令，比如运行一个 echo：
 
@@ -373,11 +373,11 @@ $ kubectl run -it --rm --restart=Never --image=alpine echo-command -- echo hi
 
 现在再次打开 Jaeger，选择 `kubelet` 服务、`syncPod` 操作，并加上标签 `k8s.pod=default/echo-command`，你应该能看到与这个 pod 相关的 spans：
 
-![Jaeger 界面，显示在 kubelet 服务上 syncPod 操作找到的一组 spans](syncpod-operations-on-kubelet.png)
+![Jaeger 界面，显示在 kubelet 服务上 syncPod 操作找到的一组 spans](https://opentelemetry.io/blog/2023/k8s-runtime-observability/syncpod-operations-on-kubelet.png)
 
 展开某条 trace，你会看到创建该 pod 的各项操作：
 
-![Jaeger 界面，展开单个 syncPod](single-syncpod-expanded.png)
+![Jaeger 界面，展开单个 syncPod](https://opentelemetry.io/blog/2023/k8s-runtime-observability/single-syncpod-expanded.png)
 
 ## 结论
 
@@ -394,7 +394,7 @@ $ kubectl run -it --rm --restart=Never --image=alpine echo-command -- echo hi
 - [Traces For Kubernetes System Components](https://kubernetes.io/docs/concepts/cluster-administration/system-traces/)
 - [Tracing on ContainerD](https://github.com/containerd/containerd/blob/459a95287ba66a0cde820435e9883bc3b0d0ab17/docs/tracing.md?from_branch=main)
 - [Kubernetes: Tools for Monitoring Resources](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-usage-monitoring/)
-- [OTel Collector quick start](/docs/collector/quick-start/)
+- [OTel Collector quick start](https://opentelemetry.io/docs/collector/quick-start/)
 - [Boosting Kubernetes container runtime observability with OpenTelemetry](https://kubernetes.io/blog/2022/12/01/runtime-observability-opentelemetry/)
 
 ---

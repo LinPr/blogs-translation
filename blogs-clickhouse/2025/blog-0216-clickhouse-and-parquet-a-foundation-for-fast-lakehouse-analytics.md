@@ -76,7 +76,7 @@ ClickHouse 的[查询引擎](https://clickhouse.com/docs/academic_overview#4-que
 
 查询①外部文件时，格式专用的 reader 读取并解析数据，②把它转换成 ClickHouse 的内存格式，交给查询引擎，引擎③处理成④最终结果。
 
-{{< figure src="/images/posts/clickhouse/blog-0216-clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics/01-flow.svg" caption="直接查询 Parquet 的四个步骤：reader 读文件并解析，转成内存格式后以 block 流式交给引擎，引擎完成过滤、聚合、排序后输出。" >}}
+![直接查询 Parquet 的四个步骤：reader 读文件并解析，转成内存格式后以 block 流式交给引擎，引擎完成过滤、聚合、排序后输出。](/images/posts/clickhouse/blog-0216-clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics/01-flow.svg)
 
 在本节余下部分，我们聚焦 Parquet reader。它与 ClickHouse 查询引擎结合，正是直接查询 Parquet 文件高性能的关键组件。
 
@@ -106,7 +106,7 @@ ClickHouse 中 Parquet 文件的查询性能主要由两个因素决定：
 
 ![Blog-FormatsReads.005.png](https://clickhouse.com/uploads/Blog_Formats_Reads_005_3fd2648fb1.png)
 
-在 Parquet 中，我们的[测试数据集](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#benchmark-setup-hardware-dataset-and-software)逻辑上由行与列组成，实际存储在一个或多个**文件**里。每个文件按如下层级组织数据：
+在 Parquet 中，我们的[测试数据集](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#benchmark-setup-hardware-dataset-and-software)逻辑上由行与列组成，实际存储在一个或多个**文件**里。每个文件按如下层级组织数据：
 
 ① **Row group**：存储的数据被划分为一个或多个水平分区，称为 row group。默认情况下，用 ClickHouse 写 Parquet 文件时，每个 row group 包含[100 万行](https://clickhouse.com/docs/operations/settings/formats#output_format_parquet_row_group_size)或[约 500 MB 数据](https://clickhouse.com/docs/operations/settings/formats#output_format_parquet_row_group_size_bytes)（压缩前）。
 
@@ -144,7 +144,7 @@ ClickHouse 不只是随处运行、查询一切，它还**几乎把一切都并�
 
 我们简单看三个例子，了解文件流与解析线程的平衡在实践中如何工作。
 
-{{< figure src="/images/posts/clickhouse/blog-0216-clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics/02-layers.svg" caption="Parquet 查询的四层并行：预取线程、解析线程、文件流、处理 lane，每一层由不同设置项控制，默认都对齐 CPU 核数。" >}}
+![Parquet 查询的四层并行：预取线程、解析线程、文件流、处理 lane，每一层由不同设置项控制，默认都对齐 CPU 核数。](/images/posts/clickhouse/blog-0216-clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics/02-layers.svg)
 
 ### 并行度实践：三个例子
 
@@ -202,7 +202,7 @@ SETTINGS max_threads = 4, max_parsing_threads = 4;
 
 #### 例 3：100 个 Parquet 文件，32 核
 
-最后我们展示一个不人为限制 `max_threads` 与 `max_parsing_threads` 阈值的例子。在我们的[测试机器](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#benchmark-setup-hardware-dataset-and-software)上（32 个 CPU 核），两者默认都是 `32`。文件路径模式匹配示例数据集全部 [100](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#generating-files-from-the-dataset) 个 Parquet 文件：
+最后我们展示一个不人为限制 `max_threads` 与 `max_parsing_threads` 阈值的例子。在我们的[测试机器](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#benchmark-setup-hardware-dataset-and-software)上（32 个 CPU 核），两者默认都是 `32`。文件路径模式匹配示例数据集全部 [100](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#generating-files-from-the-dataset) 个 Parquet 文件：
 
 ```bash
 clickhouse local --query "
@@ -229,13 +229,13 @@ ORDER BY u DESC LIMIT 10;
 
 ### 性能的下一步：更聪明、更细粒度的并行
 
-[即将到来的原生 Parquet reader](https://github.com/ClickHouse/ClickHouse/pull/78380) 不仅移除了 [Arrow 依赖](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#how-the-parquet-reader-works-today-and-whats-next)、消除了从 Arrow 数据到 ClickHouse 内部格式的内存拷贝（省时间也省内存），还带来了更细粒度、更具自适应性的并行：
+[即将到来的原生 Parquet reader](https://github.com/ClickHouse/ClickHouse/pull/78380) 不仅移除了 [Arrow 依赖](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#how-the-parquet-reader-works-today-and-whats-next)、消除了从 Arrow 数据到 ClickHouse 内部格式的内存拷贝（省时间也省内存），还带来了更细粒度、更具自适应性的并行：
 
 * **row group 内部的列级并行**：新 reader 不再只能并行处理整个 row group，它可以并发读取同一 row group 中的不同列，在可用 row group 较少时提升 CPU 利用率。
 
 * **合并 I/O 请求**：通过预先登记预期的文件区间，reader 能识别出细小且相邻的 I/O 操作，把它们合并成更少、更大的读取请求，从而提升吞吐——在高延迟存储上尤其明显。
 
-* **感知并行度的调度**：引擎可以按阶段与内存占用分配不同的并行度，例如对 [Bloom filter](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#io-reduction-what-we-skip-and-how) 这类小结构用高并行度，对批量列数据用更保守的并行度以降低内存压力。
+* **感知并行度的调度**：引擎可以按阶段与内存占用分配不同的并行度，例如对 [Bloom filter](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#io-reduction-what-we-skip-and-how) 这类小结构用高并行度，对批量列数据用更保守的并行度以降低内存压力。
 
 这些改动的设计目的是更好地利用系统资源，并在规模与复杂度各异的工作负载上保持吞吐一致。
 
@@ -251,14 +251,14 @@ Parquet 是列式格式，所以 reader 与 ClickHouse 查询引擎只访问查�
 **压缩与编码**
 通过对数据编码（例如使用字典编码或游程编码）并逐列压缩，Parquet 减少了存储与从磁盘读取的数据量。这不仅省空间，也加速查询。ClickHouse 可以扫描更少的数据、只解压需要的部分，并依据编码后的元数据跳过整段内容（见下文）。
 
-Parquet 在 [page](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales) 级别支持多种编码与压缩方案：
+Parquet 在 [page](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales) 级别支持多种编码与压缩方案：
 
 * Page 编码：Parquet 定义了若干[编码方案](https://parquet.apache.org/docs/file-format/data-pages/encodings/)以高效存储值。常见例子包括字典编码（见下文）与游程编码。
 
 * Page 压缩：编码之后，page 可以用 Snappy、LZ4、ZSTD 等算法[压缩](https://parquet.apache.org/docs/file-format/data-pages/compression/)，进一步减小文件体积与 I/O。
 
 **谓词下推（Predicate pushdown）**
-Parquet 通过存放在多个粒度层级上的元数据，实现了粗粒度的[谓词下推](https://homepages.cwi.nl/~boncz/msc/2018-BoudewijnBraams.pdf)。这些元数据[前面](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales)没有画出；下图现在把它们包含进来，依然用我们的 [Web 分析数据集](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales)作示例。同样为了清晰，图中 row group 只有六行，data page 每列只有三个值：
+Parquet 通过存放在多个粒度层级上的元数据，实现了粗粒度的[谓词下推](https://homepages.cwi.nl/~boncz/msc/2018-BoudewijnBraams.pdf)。这些元数据[前面](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales)没有画出；下图现在把它们包含进来，依然用我们的 [Web 分析数据集](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#parallelism-how-the-engine-scales)作示例。同样为了清晰，图中 row group 只有六行，data page 每列只有三个值：
 
 ![Blog-FormatsReads.011.png](https://clickhouse.com/uploads/Blog_Formats_Reads_011_7333b20d77.png)
 
@@ -325,7 +325,7 @@ ClickHouse 当前的 Parquet reader 支持
 
 ### 查询引擎模式
 
-为了获取除执行时间与内存占用之外的详细运行时指标，我们让 ClickHouse 引擎以服务器模式运行所有查询，即用 `clickhouse-client` 连接一个 `clickhouse-server` 进程。虽然文件查询也可以用 `clickhouse-local` 以独立模式运行引擎，但使用服务器让我们能通过[查询日志](https://clickhouse.com/docs/operations/system-tables/query_log)系统表捕获丰富的统计信息。重要的是，所有查询仍然直接在基于文件的数据上执行；没有数据被导入表中（除了额外的 MergeTree 基准测试，见[下文](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)）。而且无论使用哪种引擎模式，底层始终是同一个查询引擎、同一条代码路径。
+为了获取除执行时间与内存占用之外的详细运行时指标，我们让 ClickHouse 引擎以服务器模式运行所有查询，即用 `clickhouse-client` 连接一个 `clickhouse-server` 进程。虽然文件查询也可以用 `clickhouse-local` 以独立模式运行引擎，但使用服务器让我们能通过[查询日志](https://clickhouse.com/docs/operations/system-tables/query_log)系统表捕获丰富的统计信息。重要的是，所有查询仍然直接在基于文件的数据上执行；没有数据被导入表中（除了额外的 MergeTree 基准测试，见[下文](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)）。而且无论使用哪种引擎模式，底层始终是同一个查询引擎、同一条代码路径。
 
 ### 我们测了什么
 
@@ -357,15 +357,15 @@ ClickHouse 当前的 Parquet reader 支持
 
 查询 41 是一个典型的分析型负载，会做过滤、聚合、排序并应用 LIMIT。对所有格式，数据集都以预排序、ZSTD 压缩的方式存放在磁盘上。
 
-作为基线——尽管这是[苹果比橘子](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)——我们也包含了同样的查询在原生 MergeTree 表上运行的结果，表使用相同的预排序、ZSTD 压缩布局：
+作为基线——尽管这是[苹果比橘子](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)——我们也包含了同样的查询在原生 MergeTree 表上运行的结果，表使用相同的预排序、ZSTD 压缩布局：
 
 ![Blog-FormatsReads.013.png](https://clickhouse.com/uploads/Blog_Formats_Reads_013_83c1f3d7c3.png)
 
 这张图的主要焦点是：查询引擎为了执行查询必须处理总数据量的多大比例。图中条目按冷运行时排序（最快在前），有三个关键观察：
 
-1. **MergeTree**：作为 ClickHouse 的[原生格式](https://clickhouse.com/docs/parts)，MergeTree 能实现最激进的 I/O 削减，用上[全套优化](https://clickhouse.com/blog/clickhouse-gets-lazier-and-faster-introducing-lazy-materialization#the-building-blocks-of-io-efficiency-in-clickhouse)，包括 [PREWHERE](https://clickhouse.com/docs/optimize/prewhere) 与[惰性物化](https://clickhouse.com/blog/clickhouse-gets-lazier-and-faster-introducing-lazy-materialization)。在这条查询中，10 GiB 总量里只[处理](https://github.com/ClickHouse/examples/blob/main/blog-examples/FastFormatReads/clickhouse/results/clickhouse_mergetree_100000000_1746193290.json)了 19 MiB，主要归功于[稀疏主索引](https://clickhouse.com/docs/primary-indexes)——它能一次为多个复合主键谓词列高效扫描索引项，并依据磁盘上的物理数据顺序选出匹配的 row group。这带来极低的查询延迟：冷跑 30 毫秒、热跑 10 毫秒。对一个高度优化的*表引擎*来说，这是[意料之中](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)的。
+1. **MergeTree**：作为 ClickHouse 的[原生格式](https://clickhouse.com/docs/parts)，MergeTree 能实现最激进的 I/O 削减，用上[全套优化](https://clickhouse.com/blog/clickhouse-gets-lazier-and-faster-introducing-lazy-materialization#the-building-blocks-of-io-efficiency-in-clickhouse)，包括 [PREWHERE](https://clickhouse.com/docs/optimize/prewhere) 与[惰性物化](https://clickhouse.com/blog/clickhouse-gets-lazier-and-faster-introducing-lazy-materialization)。在这条查询中，10 GiB 总量里只[处理](https://github.com/ClickHouse/examples/blob/main/blog-examples/FastFormatReads/clickhouse/results/clickhouse_mergetree_100000000_1746193290.json)了 19 MiB，主要归功于[稀疏主索引](https://clickhouse.com/docs/primary-indexes)——它能一次为多个复合主键谓词列高效扫描索引项，并依据磁盘上的物理数据顺序选出匹配的 row group。这带来极低的查询延迟：冷跑 30 毫秒、热跑 10 毫秒。对一个高度优化的*表引擎*来说，这是[意料之中](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)的。
 
-2. **Parquet**：直接查询 Parquet 文件时，ClickHouse 已经靠[谓词下推](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#io-reduction-what-we-skip-and-how)（min/max 统计与 Bloom filter）把 I/O 砍掉了大约一半。然而当前限制——例如缺少 PREWHERE 与惰性物化——意味着仍有改进空间。尽管如此，它表现不错：这条查询中，14 GiB 里[处理](https://github.com/ClickHouse/examples/blob/main/blog-examples/FastFormatReads/results/parquet_100000000_1000000_sorted_zstd_1746194936.json)了 7 GiB；得益于高并行度（85 个并发线程），冷跑 170 毫秒、热跑 140 毫秒完成——大约比 MergeTree 慢 5 倍，但对一个*文件格式*来说仍然非常快。
+2. **Parquet**：直接查询 Parquet 文件时，ClickHouse 已经靠[谓词下推](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#io-reduction-what-we-skip-and-how)（min/max 统计与 Bloom filter）把 I/O 砍掉了大约一半。然而当前限制——例如缺少 PREWHERE 与惰性物化——意味着仍有改进空间。尽管如此，它表现不错：这条查询中，14 GiB 里[处理](https://github.com/ClickHouse/examples/blob/main/blog-examples/FastFormatReads/results/parquet_100000000_1000000_sorted_zstd_1746194936.json)了 7 GiB；得益于高并行度（85 个并发线程），冷跑 170 毫秒、热跑 140 毫秒完成——大约比 MergeTree 慢 5 倍，但对一个*文件格式*来说仍然非常快。
 
 3. 其他格式：大多数其他输入格式（例如 **CSV**、**JSON**、**Arrow**），或者像 **Native** 这样的格式，主要是为了便捷的数据加载，或用于[系统间高效数据传输](https://clickhouse.com/blog/clickhouse-input-format-matchup-which-is-fastest-most-efficient)，而不是直接做分析查询。结果就是，ClickBench 第 41 号查询冷跑耗时 30–43 秒、热跑 29–42 秒。虽然从技术上可以为这些格式实现列裁剪之类的 I/O 削减技术，ClickHouse 目前并没有这么做，因为这些格式通常不会被考虑用于大规模直接分析。在实践中，这往往意味着整个数据集（最多 21 GiB）都要被扫描和解析。
 
@@ -373,15 +373,15 @@ ClickHouse 当前的 Parquet reader 支持
 
 为补全图景，下图聚焦在*全部* 43 条 ClickBench 查询上的总运行时，它们与上一张图一样，直接跑在相同的文件格式上。为保持简洁，我们只报告运行时*总和*。与之前一样，被查询的数据集对每种格式都以预排序、ZSTD 压缩方式存放在磁盘上。
 
-作为对照，[纯粹出于好奇](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)，我们再次加入一个使用相同布局的原生 MergeTree 表。
+作为对照，[纯粹出于好奇](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)，我们再次加入一个使用相同布局的原生 MergeTree 表。
 
-> 本图中的所有结果都使用各格式预排序、ZSTD 压缩的版本，因为这一配置在所有被测组合（无论是否预排序，无压缩、LZ4 或 ZSTD）中始终给出最快的运行时。如果你好奇，我们把所有组合的完整结果发布在[这里](https://github.com/ClickHouse/examples/tree/2f9f05f7b04a1da6269b6d2c41499a9fa336c25c/blog-examples/FastFormatReads/results)，并附有一张冷运行时*总和*的[汇总图](/uploads/Blog_Formats_Reads_016_66ce48c3ea.png)。
+> 本图中的所有结果都使用各格式预排序、ZSTD 压缩的版本，因为这一配置在所有被测组合（无论是否预排序，无压缩、LZ4 或 ZSTD）中始终给出最快的运行时。如果你好奇，我们把所有组合的完整结果发布在[这里](https://github.com/ClickHouse/examples/tree/2f9f05f7b04a1da6269b6d2c41499a9fa336c25c/blog-examples/FastFormatReads/results)，并附有一张冷运行时*总和*的[汇总图](https://clickhouse.com/uploads/Blog_Formats_Reads_016_66ce48c3ea.png)。
 
 ![Blog-FormatsReads.014.png](https://clickhouse.com/uploads/Blog_Formats_Reads_014_22d723e649.png)
 
 全部 43 条 ClickBench 查询的冷运行时总和印证了查询 41 上看到的同一性能模式：
 
-1. **MergeTree**：全部查询只处理了 113 GiB 数据，MergeTree 遥遥领先地最高效，冷跑仅 28 秒完成——这是用全套原生优化做激进 I/O 削减的结果。正如[预料](/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)。
+1. **MergeTree**：全部查询只处理了 113 GiB 数据，MergeTree 遥遥领先地最高效，冷跑仅 28 秒完成——这是用全套原生优化做激进 I/O 削减的结果。正如[预料](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics#apples-vs-oranges)。
 
 2. **Parquet**：尽管目前还不支持 PREWHERE 与惰性物化，当前 reader 表现良好。得益于基于元数据的谓词下推与高并行度（单条查询最多 162 个并发处理线程），它在冷跑 56 秒内完成了全部 43 条查询的负载，处理了 468 GiB 数据。相比「43 条查询每条都从磁盘读完整 14 GiB 数据集」的 602 GiB 扫描量，这是可观的削减。虽然它比 MergeTree 慢了近 2 倍（冷跑 28 秒），但对一个*基于文件的格式*来说仍然交付了快速性能，说明 Parquet 内建的 min/max 统计与 Bloom filter 等优化确实有效。
 

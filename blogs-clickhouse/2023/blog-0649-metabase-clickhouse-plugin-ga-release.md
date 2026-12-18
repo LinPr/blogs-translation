@@ -26,7 +26,7 @@
 
 本文中，我们会回顾这个插件的历史、它走向 Metabase Cloud 的旅程，以及我们对未来的规划。
 
-想进一步了解 Metabase 与 ClickHouse 插件，欢迎参加我们 [3 月 7 日的联合 webinar](/company/events/2023-03-07-metabase-clickhouse-webinar)——我们会演示如何在多 TB 数据集上点几下就构建出可视化。作为预热，我们录制了一段简单的介绍，配合今天的公告一起发布。
+想进一步了解 Metabase 与 ClickHouse 插件，欢迎参加我们 [3 月 7 日的联合 webinar](https://clickhouse.com/company/events/2023-03-07-metabase-clickhouse-webinar)——我们会演示如何在多 TB 数据集上点几下就构建出可视化。作为预热，我们录制了一段简单的介绍，配合今天的公告一起发布。
 
 ## Metabase 是什么？
 

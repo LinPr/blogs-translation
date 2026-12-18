@@ -21,7 +21,7 @@
 
 ---
 
-Ruben 是 [2025 Golden Grot Awards](/golden-grot-awards/?pg=blog&plcmt=body-txt) 个人组的获奖者，也是我们首位两度获奖的选手。这位 Dell Technologies 的首席工程师[去年曾获奖](/blog/2024/05/31/monitoring-your-morning-commute-with-grafana-the-story-of-a-golden-grot-awards-winner/?pg=reaching-for-the-stars-how-a-golden-grot-awards-winner-monitors-the-international-space-station-with-grafana&plcmt=in-text)，作品是一个专注于导航他亚特兰大日常通勤的 dashboard；今年的参赛作品格局更大——大得多。
+Ruben 是 [2025 Golden Grot Awards](https://grafana.com/golden-grot-awards/?pg=blog&plcmt=body-txt) 个人组的获奖者，也是我们首位两度获奖的选手。这位 Dell Technologies 的首席工程师[去年曾获奖](https://grafana.com/blog/2024/05/31/monitoring-your-morning-commute-with-grafana-the-story-of-a-golden-grot-awards-winner/?pg=reaching-for-the-stars-how-a-golden-grot-awards-winner-monitors-the-international-space-station-with-grafana&plcmt=in-text)，作品是一个专注于导航他亚特兰大日常通勤的 dashboard；今年的参赛作品格局更大——大得多。
 
 Ruben 做了一个监控[国际空间站](https://www.nasa.gov/international-space-station/)（International Space Station，ISS）的 dashboard，追踪各种实时数据并接入了实时画面，让他在人间就能重温儿时的梦想。
 
@@ -51,7 +51,7 @@ Ruben 是三年前作为 DevOps 工程师加入 Dell 时接触 Grafana 的。虽
 
 "这意义重大，"他说。"赢得这个奖，意味着我在做的事是用户喜欢的、社区喜欢的、Grafana [Labs] 喜欢的，这就是获奖最棒的地方。"
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。**[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。**[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

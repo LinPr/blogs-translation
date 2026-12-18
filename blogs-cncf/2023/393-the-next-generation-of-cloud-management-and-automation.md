@@ -65,8 +65,7 @@
 
 把上面提到的三层放在一起看，自治技术要覆盖的范围是这样的：
 
-{{< figure src="/images/posts/cncf/393-the-next-generation-of-cloud-management-and-automation/01-autonomy-layers.svg"
-    caption="自治技术横切应用层、平台层、基础设施层：只把某一层做成自愈，并不构成文章所说的「自治云」。" >}}
+![自治技术横切应用层、平台层、基础设施层：只把某一层做成自愈，并不构成文章所说的「自治云」。](/images/posts/cncf/393-the-next-generation-of-cloud-management-and-automation/01-autonomy-layers.svg)
 
 ## **结语**
 

@@ -46,8 +46,7 @@ Profiles 将支持自身与 logs、metrics、traces 等其他信号之间的双�
 
 下面的示意图展示了 profile 与三种既有信号之间的双向关联：
 
-{{< figure src="/images/posts/cncf/771-opentelemetry-announces-support-for-profiling/01-profile-correlation.svg"
-    caption="Profiles 与 metrics、traces、logs 的双向关联：任一信号都可以作为起点，指向同一份按 resource 与时间戳定位的 profile 数据。" >}}
+![Profiles 与 metrics、traces、logs 的双向关联：任一信号都可以作为起点，指向同一份按 resource 与时间戳定位的 profile 数据。](/images/posts/cncf/771-opentelemetry-announces-support-for-profiling/01-profile-correlation.svg)
 
 > 💡 **译注**：这里的关键不是「多了一种信号」，而是「多了一个能定位到代码行的维度」。traces 和 metrics 都止步于「服务 / Pod / 接口」这一层抽象，它们是分布式视角的；profiling 是单进程内视角的，天然知道栈帧和行号。两者通过 resource 属性（服务名、Pod、进程）对齐，才有了从「哪个服务慢」跳到「哪一行慢」的可能。反过来说，如果 profile 不带上统一的 resource 标识，它就只是一份孤立的性能采样文件——所以 OTel 把 profile 定义成带 resource 的信号，而不是新增一种独立格式。
 

@@ -31,8 +31,7 @@
 
 核心抽象是 BareMetalHost 自定义资源。你声明想要什么（BMC 地址、凭据、目标镜像），剩下的交给 Metal3。典型的 BareMetalHost 生命周期如下：
 
-{{< figure src="/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/02-lifecycle.svg"
-    caption="BareMetalHost 的状态流转：注册、巡检、准备、可用、装机、已装机。整个过程中 Metal3 只使用标准 Redfish 调用。" >}}
+![BareMetalHost 的状态流转：注册、巡检、准备、可用、装机、已装机。整个过程中 Metal3 只使用标准 Redfish 调用。](/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/02-lifecycle.svg)
 
 Metal3 期望通过 IPMI 或 Redfish 与 BMC 通信。物理服务器自带这些接口，KubeVirt 虚拟机没有——除非你用 KubeVirtBMC 给它一个。
 
@@ -40,8 +39,7 @@ Metal3 期望通过 IPMI 或 Redfish 与 BMC 通信。物理服务器自带这�
 
 下面是演示环境的高层概览：
 
-{{< figure src="/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/01-topology.svg"
-    caption="组件拓扑：Metal3（BMO + Ironic）通过 Redfish 访问 KubeVirtBMC 暴露的虚拟 BMC，KubeVirtBMC 再把请求翻译成对 VirtualMachine 的 Kubernetes API 调用。" >}}
+![组件拓扑：Metal3（BMO + Ironic）通过 Redfish 访问 KubeVirtBMC 暴露的虚拟 BMC，KubeVirtBMC 再把请求翻译成对 VirtualMachine 的 Kubernetes API 调用。](/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/01-topology.svg)
 
 所有组件都跑在同一个 Kubernetes 集群里。Metal3 管理那些指向 KubeVirtBMC 所创建虚拟 BMC 端点的 BareMetalHost 资源。当 Metal3 让 Ironic 给主机上电或挂载引导镜像时，Ironic 会向 BMC Pod 发送 Redfish 请求。BMC Pod 把这些请求翻译成 Kubernetes API 调用，去控制 KubeVirt 虚拟机。Metal3 并不知道（也不关心）自己面对的是虚拟机。
 
@@ -507,8 +505,7 @@ metal3-demo-vm   provisioned               true             12m
 
 背后发生的事情是这样的：
 
-{{< figure src="/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/03-provision.svg"
-    caption="装机时的调用链：BMO 更新 image 字段，Ironic 组装引导介质，通过 Redfish 让 KubeVirtBMC 挂载虚拟介质，最终由 KubeVirt 把虚拟机开机并进入安装流程。" >}}
+![装机时的调用链：BMO 更新 image 字段，Ironic 组装引导介质，通过 Redfish 让 KubeVirtBMC 挂载虚拟介质，最终由 KubeVirt 把虚拟机开机并进入安装流程。](/images/posts/cncf/1592-metal3-meets-kubevirtbmc-provisioning-kubevirt-vms-like-bare-metal/03-provision.svg)
 
 整条流程是透明的。Metal3 和 Ironic 使用的都是标准 Redfish 调用。KubeVirtBMC 把它们翻译成针对 VirtualMachine 资源的 Kubernetes API 操作，再由 KubeVirt 负责虚拟机的实际生命周期。
 

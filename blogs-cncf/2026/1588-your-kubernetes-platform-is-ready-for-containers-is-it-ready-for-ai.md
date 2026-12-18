@@ -32,8 +32,7 @@ AI 并不要求平台团队放弃云原生实践。Kubernetes、GitOps、可观�
 
 那么，需要改变的是什么？
 
-{{< figure src="/images/posts/cncf/1588-your-kubernetes-platform-is-ready-for-containers-is-it-ready-for-ai/01-four-extensions.svg"
-    caption="需要扩展的四层与不必推倒的底座：调度、交付、观测、接口自下而上依次补齐，而 Kubernetes、GitOps、自动化与自助服务仍是它们共同的地基。" >}}
+![需要扩展的四层与不必推倒的底座：调度、交付、观测、接口自下而上依次补齐，而 Kubernetes、GitOps、自动化与自助服务仍是它们共同的地基。](/images/posts/cncf/1588-your-kubernetes-platform-is-ready-for-containers-is-it-ready-for-ai/01-four-extensions.svg)
 
 ## 把资源模型扩展到 CPU 和内存之外
 

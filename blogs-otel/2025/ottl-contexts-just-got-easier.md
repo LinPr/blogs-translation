@@ -18,7 +18,7 @@ OpenTelemetry Transformation Language (OTTL) 的上下文选择一直是用户�
 
 ---
 
-LLMS 索引：[llms.txt](/llms.txt)
+LLMS 索引：[llms.txt](https://opentelemetry.io/llms.txt)
 
 ---
 

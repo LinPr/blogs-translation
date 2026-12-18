@@ -31,7 +31,7 @@
 
 正如我们的联合创始人 Roman 最近在推文中说的：「这是艰难的一年。但我很高兴 VictoriaMetrics 仍在加速前进！」
 
-[](/blog/momentum-2022/tweet.webp)
+[](https://victoriametrics.com/blog/momentum-2022/tweet.webp)
 
 我们很高兴能够分享 [Open Cosmos](https://www.siliconrepublic.com/start-ups/victoriametrics-data-monitoring-satellites) 与 [CERN 的 CMS 团队](https://dcnnmagazine.com/data/victoriametrics-monitoring-cern/)等组织如何使用 VictoriaMetrics 的故事——在这些场景里，我们的技术真的被用来监控宇宙——以及许多其他类似故事。
 
@@ -61,7 +61,7 @@
 
 再次感谢过去一年里每一位为 VictoriaMetrics 做出贡献的人！
 
-我们很自豪是一家自筹资金的创业公司，通过为 VictoriaMetrics 及其[企业版](/products/enterprise/)提供[各类服务](/support/)实现盈利。我们的团队专注于解决客户与社区用户的需求，同时不断打磨与增强我们的软件。
+我们很自豪是一家自筹资金的创业公司，通过为 VictoriaMetrics 及其[企业版](https://victoriametrics.com/products/enterprise/)提供[各类服务](https://victoriametrics.com/support/)实现盈利。我们的团队专注于解决客户与社区用户的需求，同时不断打磨与增强我们的软件。
 
 本文总结我们在 2022 年的主要成就，包括最重要的特性、博客与演讲。
 
@@ -140,9 +140,9 @@
 
 ### **Top 3 博客**
 
-- [Grafana Mimir and VictoriaMetrics: Performance Tests](/blog/mimir-benchmark/)
-- [How to Choose a Scalable Open Source Time Series Database: The Cost of Scale](/blog/the-cost-of-scale/)
-- [Pricing comparison for Managed Prometheus](/blog/managed-prometheus-pricing/)
+- [Grafana Mimir and VictoriaMetrics: Performance Tests](https://victoriametrics.com/blog/mimir-benchmark/)
+- [How to Choose a Scalable Open Source Time Series Database: The Cost of Scale](https://victoriametrics.com/blog/the-cost-of-scale/)
+- [Pricing comparison for Managed Prometheus](https://victoriametrics.com/blog/managed-prometheus-pricing/)
 
 ### **Top 3 演讲**
 
@@ -169,7 +169,7 @@
 
 再次感谢过去一年里你的支持，祝你 2023 年顺利！
 
-PS：如果你想进一步了解我们的企业版特性，或获得更个性化的支持，[请点这里](/products/)。
+PS：如果你想进一步了解我们的企业版特性，或获得更个性化的支持，[请点这里](https://victoriametrics.com/products/)。
 
 下图示意 2022 年的增长主线与 2023 年路线图的承接关系：
 

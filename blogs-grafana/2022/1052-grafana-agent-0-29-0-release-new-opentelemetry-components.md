@@ -21,22 +21,21 @@ Grafana Agent 在 2022 年 9 月推出 Flow（基于组件的动态配置运行�
 
 ---
 
-今天，Grafana Agent 团队很高兴宣布 Grafana Agent [v0.29.0](https://github.com/grafana/agent/releases/tag/v0.29.0) 发布。今年 9 月，我们[介绍](/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)了一种更轻松地运行与配置 Grafana Agent 的新方式——[Grafana Agent Flow](/docs/agent/latest/flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)，这是我们基于组件构建的新动态配置运行时。
+今天，Grafana Agent 团队很高兴宣布 Grafana Agent [v0.29.0](https://github.com/grafana/agent/releases/tag/v0.29.0) 发布。今年 9 月，我们[介绍](https://grafana.com/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)了一种更轻松地运行与配置 Grafana Agent 的新方式——[Grafana Agent Flow](https://grafana.com/docs/agent/latest/flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)，这是我们基于组件构建的新动态配置运行时。
 
 在 Flow 之中，我们也践行 Grafana Labs 的大帐篷（big tent）理念，在 Agent v0.29.0 中为 traces、metrics 与 logs 引入了 [OpenTelemetry（OTel）Collector](https://opentelemetry.io/docs/collector/) 组件与转换器。
 
 ## 用 Flow 与 OpenTelemetry 规模化落地大帐篷战略
 
-怀着[大帐篷](/blog/2022/11/01/watch-grafana-labs-ceo-co-founder-raj-dutt-discuss-why-companies-need-observability/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)理念，我们的底层目标是让 Grafana Agent 成为处理来自各种来源与远端端点的遥测信号的最佳工具。过去，要给 Grafana Agent 增加新的 exporter 与 receiver，需要深入理解它的代码库才能开发和测试该功能。有了这个新版本，我们可以展示「新增组件、在格式之间互转」有多容易。Flow 与 OpenTelemetry 组件让我们以前所未有的速度与规模去迭代、打磨并采纳这种大帐篷思维。本次发布包含 11 个新的 Flow 组件，全部围绕 OTel 构建。
+怀着[大帐篷](https://grafana.com/blog/2022/11/01/watch-grafana-labs-ceo-co-founder-raj-dutt-discuss-why-companies-need-observability/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)理念，我们的底层目标是让 Grafana Agent 成为处理来自各种来源与远端端点的遥测信号的最佳工具。过去，要给 Grafana Agent 增加新的 exporter 与 receiver，需要深入理解它的代码库才能开发和测试该功能。有了这个新版本，我们可以展示「新增组件、在格式之间互转」有多容易。Flow 与 OpenTelemetry 组件让我们以前所未有的速度与规模去迭代、打磨并采纳这种大帐篷思维。本次发布包含 11 个新的 Flow 组件，全部围绕 OTel 构建。
 
-Flow 组件让开发者能以很低的摩擦为信号做转换、导出与接收。想创建新组件的开发者可以拿一个现有组件当模板，只需定义该组件接收什么数据、导出什么数据。把数据搬进搬出组件、何时实例化、何时更新，都由组件子系统处理。这套机制在此前的[《Introducing programmable pipelines with Grafana Agent Flow》](/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)中已经介绍过。
+Flow 组件让开发者能以很低的摩擦为信号做转换、导出与接收。想创建新组件的开发者可以拿一个现有组件当模板，只需定义该组件接收什么数据、导出什么数据。把数据搬进搬出组件、何时实例化、何时更新，都由组件子系统处理。这套机制在此前的[《Introducing programmable pipelines with Grafana Agent Flow》](https://grafana.com/blog/2022/09/29/introducing-programmable-pipelines-with-grafana-agent-flow/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)中已经介绍过。
 
 ## Grafana Agent Flow 中新的 OpenTelemetry 组件
 
 新的 OTel 组件可以接收 traces、logs 与 metrics。这些信号可以通过 `otelcol.receiver.otlp` 接收，然后经由 `otelcol.exporter.otlp` 或 `otelcol.exporter.otlphttp` 发送到兼容端点。
 
-{{< figure src="/images/posts/grafana/1052-grafana-agent-0-29-0-release-new-opentelemetry-components/01-otlp-pipeline.svg"
-    caption="Flow 中的 OTLP 收发链路：receiver 的输出接到 exporter 的输入，中间不落地，三种信号共用同一条 OTLP 通道。" >}}
+![Flow 中的 OTLP 收发链路：receiver 的输出接到 exporter 的输入，中间不落地，三种信号共用同一条 OTLP 通道。](/images/posts/grafana/1052-grafana-agent-0-29-0-release-new-opentelemetry-components/01-otlp-pipeline.svg)
 
 ```
 otelcol.receiver.otlp "otel" {
@@ -56,10 +55,9 @@ otelcol.exporter.otlp "default" {
 
 Flow 带来的一个重要新特性是能在格式之间转换信号，这样你就可以为自己的需求选用最合适的工具。
 
-借助 [otelcol.receiver.otlp](/docs/agent/next/flow/reference/components/otelcol.receiver.otlp/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)，Grafana Agent 可以接收指标，并用 [otelcol.exporter.prometheus](/docs/agent/next/flow/reference/components/otelcol.exporter.prometheus/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text) 完成转换。下面的流程说明了这一过程。
+借助 [otelcol.receiver.otlp](https://grafana.com/docs/agent/next/flow/reference/components/otelcol.receiver.otlp/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)，Grafana Agent 可以接收指标，并用 [otelcol.exporter.prometheus](https://grafana.com/docs/agent/next/flow/reference/components/otelcol.exporter.prometheus/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text) 完成转换。下面的流程说明了这一过程。
 
-{{< figure src="/images/posts/grafana/1052-grafana-agent-0-29-0-release-new-opentelemetry-components/02-otel-to-prom.svg"
-    caption="OTel 指标到 Prometheus 指标的转换路径：exporter 负责格式转换，remote_write 负责写入，转换后即可套用 Prometheus 的 relabel 规则。" >}}
+![OTel 指标到 Prometheus 指标的转换路径：exporter 负责格式转换，remote_write 负责写入，转换后即可套用 Prometheus 的 relabel 规则。](/images/posts/grafana/1052-grafana-agent-0-29-0-release-new-opentelemetry-components/02-otel-to-prom.svg)
 
 下面的 Flow 配置展示了这个新特性。
 
@@ -80,7 +78,7 @@ prometheus.remote_write "default" {
 }
 ```
 
-在这个例子中，Grafana Agent 创建了一个用于指标的 OTel receiver，把 OTel 的指标序列转换成 Prometheus 格式，然后把这些指标发往 remote\_write。这种方式的威力在于，它让你能对来自 OTel 的指标使用 [Prometheus relabel 规则](/blog/2022/03/21/how-relabeling-in-prometheus-works/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)以及任何其它 Prometheus 特性。这个联合体把 Prometheus 与 OTel 久经考验的代码结合起来，无论指标源自何处。
+在这个例子中，Grafana Agent 创建了一个用于指标的 OTel receiver，把 OTel 的指标序列转换成 Prometheus 格式，然后把这些指标发往 remote\_write。这种方式的威力在于，它让你能对来自 OTel 的指标使用 [Prometheus relabel 规则](https://grafana.com/blog/2022/03/21/how-relabeling-in-prometheus-works/?pg=grafana-agent-0-29-0-release-new-opentelemetry-components&plcmt=in-text)以及任何其它 Prometheus 特性。这个联合体把 Prometheus 与 OTel 久经考验的代码结合起来，无论指标源自何处。
 
 > 💡 **译注**：注意示例配置里的 receiver 标签是 `otelcol.receiver.prometheus`，而上一段正文举的例子是 `otelcol.receiver.otlp`——两者都能产出 OTel 指标，只是入口不同：前者从 Prometheus 抓取源取数，后者接收 OTLP 推送。原文这段代码与叙述并不严格对应，配置按原文照录，实际使用时按你的数据入口选对应 receiver 即可。另外值得知道的是，这个转换是有损的：OTel 的指标模型带 Resource、属性、exponential histogram 等概念，与 Prometheus 的「label set + 时间序列」并不一一对应，属性通常会被摊平成 label，高基数风险也随之转移过来，所以能转不等于该无脑转。
 

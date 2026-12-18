@@ -78,10 +78,10 @@ kubectl logs -l app=app3 --since=3h […]
 
 可观测性方面，Istio 确实依赖 Kiali。但在微服务世界里，我们总该展示还有别的选择也能满足需求，至少和默认方案一样好。
 
-[Grafana Tempo](/oss/tempo/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 和 [Grafana Loki](/oss/loki/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 就是做得不错的日志与追踪后端的例子。先不谈性能比较，值得考虑的优点有这些：
+[Grafana Tempo](https://grafana.com/oss/tempo/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 和 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 就是做得不错的日志与追踪后端的例子。先不谈性能比较，值得考虑的优点有这些：
 
 - Tempo 和 Loki 都能把数据存到 S3 bucket 上。这省掉了你维护并索引存储的负担——按你的需求，那部分可能根本不需要。
-- Tempo 和 Loki 都属于 [Grafana](/oss/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 体系。因此它们能与 Grafana dashboard 无缝集成。（说实话：我们都爱用 Grafana dashboard。）
+- Tempo 和 Loki 都属于 [Grafana](https://grafana.com/oss/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text) 体系。因此它们能与 Grafana dashboard 无缝集成。（说实话：我们都爱用 Grafana dashboard。）
 
 下面我们看看如何用 Istio 加 Grafana 技术栈来加速调试过程。
 
@@ -368,7 +368,7 @@ EOF
 
 上面的配置里，把两条链路接起来的是 Loki 数据源里的 `derivedFields`：`matcherRegex` 从日志行里抽出 Trace ID，`url: "$${__value.raw}"` 把抽到的值塞进链接，`datasourceUid: tempo` 指定点击后由哪个数据源承接。
 
-{{< figure src="/images/posts/grafana/736-how-istio-tempo-and-loki-speed-up-debugging-for-microservices/01-trace-and-log-paths.svg" caption="同一请求的两条链路：sidecar 产生的 span 经 OTel Collector 进 Tempo，access log 经 fluent-bit 进 Loki，Grafana 用日志里的 traceID 在两者间跳转。" >}}
+![同一请求的两条链路：sidecar 产生的 span 经 OTel Collector 进 Tempo，access log 经 fluent-bit 进 Loki，Grafana 用日志里的 traceID 在两者间跳转。](/images/posts/grafana/736-how-istio-tempo-and-loki-speed-up-debugging-for-microservices/01-trace-and-log-paths.svg)
 
 ### 试一试
 
@@ -423,7 +423,7 @@ TraceID 会立刻被传给 Tempo dashboard，展示出可追溯性和调用图�
 
 现在，把它做成生产可用的吧。
 
-*上手 Tempo 和 Loki 最简单的方式是 [Grafana Cloud](/products/cloud/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text)。我们有免费的（含 50GB trace 与日志）和付费的 Grafana Cloud 方案，适合各种场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
+*上手 Tempo 和 Loki 最简单的方式是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-istio-tempo-and-loki-speed-up-debugging-for-microservices&plcmt=in-text)。我们有免费的（含 50GB trace 与日志）和付费的 Grafana Cloud 方案，适合各种场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。*
 
 ---
 

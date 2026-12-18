@@ -50,8 +50,7 @@ spec:
 
 下图示意这个差异发生在哪一层：
 
-{{< figure src="/images/posts/kubernetes/577-recursive-read-only-mounts/01-submount.svg"
-    caption="readOnly: true 只作用于 /mnt 这个挂载点本身；/mnt/my-nfs-server 是宿主机上独立的另一个挂载，容器内的写入会绕过只读标志直达该子挂载。" >}}
+![readOnly: true 只作用于 /mnt 这个挂载点本身；/mnt/my-nfs-server 是宿主机上独立的另一个挂载，容器内的写入会绕过只读标志直达该子挂载。](/images/posts/kubernetes/577-recursive-read-only-mounts/01-submount.svg)
 
 ## 新的挂载选项：recursiveReadOnly
 
@@ -90,7 +89,7 @@ spec:
 要启用 `recursiveReadOnly` 挂载，必须使用以下组件：
 
 - Kubernetes：v1.30 或更高，并启用 `RecursiveReadOnlyMounts`
-  [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+  [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
   截至 v1.30，该门控标记为 Alpha。
 - CRI 运行时：
 
@@ -109,7 +108,7 @@ Kubernetes SIG Node 希望——也预期——该特性会在未来的 Kubernet
 
 ## 如何进一步了解？
 
-关于 `recursiveReadOnly` 挂载的更多细节，请查看[文档](/docs/concepts/storage/volumes/#read-only-mounts)。
+关于 `recursiveReadOnly` 挂载的更多细节，请查看[文档](https://kubernetes.io/docs/concepts/storage/volumes/#read-only-mounts)。
 
 ## 如何参与？
 

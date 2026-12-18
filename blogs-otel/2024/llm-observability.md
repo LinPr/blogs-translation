@@ -74,7 +74,7 @@
 
 ### 安装 OpenTelemetry Collector
 
-首先[安装 OpenTelemetry Collector](/docs/collector/install/)。
+首先[安装 OpenTelemetry Collector](https://opentelemetry.io/docs/collector/install/)。
 
 ### 配置 Collector
 

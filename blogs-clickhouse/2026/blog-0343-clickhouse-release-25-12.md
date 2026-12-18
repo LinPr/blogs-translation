@@ -64,7 +64,7 @@ ClickHouse 现在不再扫描所有相关 granule 之后再排序或过滤，而
 
 在我们的测试中，这把读取的数据量降低了**一到两个数量级**，把 Top-N 查询提速 **5–10 倍**；在超大表和冷缓存上收益更大。
 
-**关于内部实现细节（含示例与基准测试）的完整说明，见独立深度文章：** **[ClickHouse 如何用 granule 级数据跳过让 Top-N 查询更快](/blog/clickhouse-top-n-queries-granule-level-data-skipping)**
+**关于内部实现细节（含示例与基准测试）的完整说明，见独立深度文章：** **[ClickHouse 如何用 granule 级数据跳过让 Top-N 查询更快](https://clickhouse.com/blog/clickhouse-top-n-queries-granule-level-data-skipping)**
 
 > **社区反馈**
 >

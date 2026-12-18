@@ -40,8 +40,7 @@ falcosecurity/falco-talon	0.1.1        	0.1.1      	React to the events from Fal
 
 Talon 重新思考了组织在云原生架构中应该如何响应威胁，它提供了业界首个[**由 API 驱动的方法**](https://dzone.com/articles/rethinking-threat-detection-and-response-in-cloud)：直接借助已有的 API 原语来缓解威胁，例如 [**networkpolicy**](https://docs.falco-talon.org/docs/actionners/list/#ciliumnetworkpolicy)、[**label**](https://docs.falco-talon.org/docs/actionners/list/#kuberneteslabel) 的强制施加，以及优雅[**终止**](https://docs.falco-talon.org/docs/actionners/list/#kubernetesterminate)。这是一种无代码（no-code）的威胁隔离实现：在 YAML 里把 Falco 规则关联到 Falco 动作，然后让自动化的 API 响应自行发挥作用。在当下快速演进的 Kubernetes 与云环境中，这是最快、最高效也最可靠的做法。
 
-{{< figure src="/images/posts/cncf/1012-why-falcos-new-response-engine-is-a-game-changer-for-open-source-cloud-native-security/01-talon-flow.svg"
-    caption="Falco Talon 的响应链路：检测规则命中后，Talon 按 YAML 中声明的绑定挑选 actionner，最终落到 Kubernetes API 原语上执行隔离动作。检测侧与执行侧之间只靠 YAML 耦合，加一个响应动作不需要改引擎。" >}}
+![Falco Talon 的响应链路：检测规则命中后，Talon 按 YAML 中声明的绑定挑选 actionner，最终落到 Kubernetes API 原语上执行隔离动作。检测侧与执行侧之间只靠 YAML 耦合，加一个响应动作不需要改引擎。](/images/posts/cncf/1012-why-falcos-new-response-engine-is-a-game-changer-for-open-source-cloud-native-security/01-talon-flow.svg)
 
 > 💡 **译注**：Talon 之所以强调「API 驱动」，是因为在 Kubernetes 里几乎所有隔离手段最终都要落到 API 对象上——NetworkPolicy 改的是网络策略，label 改的是对象元数据，终止改的是 Pod 生命周期。绕开 API 直接操作节点（改 iptables、kill 进程）会与控制器、调度器、审计链脱节，还容易在节点重启或对象被重建后失效。把响应动作表达为 API 调用，等于把「安全动作」纳入与业务同一套声明式治理与 RBAC 体系，这也是它可以做到「无代码」的前提。
 

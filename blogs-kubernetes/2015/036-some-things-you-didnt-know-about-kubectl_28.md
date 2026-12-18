@@ -22,7 +22,7 @@
 
 ---
 
-[kubectl](/docs/reference/kubectl/) 是用来和 Kubernetes 集群打交道的命令行工具。很多人每天都在用它把容器化的工作负载部署到生产集群。但 kubectl 能做的事远不止 `kubectl create -f` 或 `kubectl rolling-update`。在容器编排与管理这件事上，kubectl 称得上是一把万能工具。下面我们介绍一些你也许还没见过的 kubectl 功能。
+[kubectl](https://kubernetes.io/docs/reference/kubectl/) 是用来和 Kubernetes 集群打交道的命令行工具。很多人每天都在用它把容器化的工作负载部署到生产集群。但 kubectl 能做的事远不止 `kubectl create -f` 或 `kubectl rolling-update`。在容器编排与管理这件事上，kubectl 称得上是一把万能工具。下面我们介绍一些你也许还没见过的 kubectl 功能。
 
 ## 运行交互式命令
 
@@ -114,7 +114,7 @@ home
 
 > 💡 **译注**：为什么 `exec` / `attach` / `port-forward` 都要绕经 apiserver，而不是让 kubectl 直连节点？因为直连意味着要把 kubelet 的端口暴露到集群外，并为每台节点单独管理凭据与网络策略。走 apiserver 转发后，认证、授权（RBAC）、审计只需在唯一入口做一次，kubectl 也只需持有一份 kubeconfig。代价是 apiserver 要承担流量中转，排障流量很大时它会先成为瓶颈。这四种能力共用下面这条链路：
 
-{{< figure src="/images/posts/kubernetes/036-some-things-you-didnt-know-about-kubectl_28/01-flow.svg" caption="logs、attach、exec、port-forward 都由 kubectl 经 apiserver 建立到 kubelet 的流式连接，再进入 Pod 内的容器，本地不直连节点。" >}}
+![logs、attach、exec、port-forward 都由 kubectl 经 apiserver 建立到 kubelet 的流式连接，再进入 Pod 内的容器，本地不直连节点。](/images/posts/kubernetes/036-some-things-you-didnt-know-about-kubectl_28/01-flow.svg)
 
 ## 添加或删除 Label
 
@@ -127,7 +127,7 @@ pod "redis-izl09" labeled
 
 ## 给对象加注解
 
-和 label 一样，你可以用 `kubectl annotate` 子命令给 API 对象增删 annotation。与 label 不同的是，annotation 的作用是帮助描述对象，而**不**用于通过 label 查询来识别 Pod（[关于 annotation 的更多细节](/docs/concepts/overview/working-with-objects/annotations/)）。例如，你可以给 Pod 加一个图标 URL 的 annotation，供 GUI 展示 Pod 时使用。
+和 label 一样，你可以用 `kubectl annotate` 子命令给 API 对象增删 annotation。与 label 不同的是，annotation 的作用是帮助描述对象，而**不**用于通过 label 查询来识别 Pod（[关于 annotation 的更多细节](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/)）。例如，你可以给 Pod 加一个图标 URL 的 annotation，供 GUI 展示 Pod 时使用。
 
 ```
 $> kubectl annotate pods redis-izl09 icon-url=http://goo.gl/XXBTWq
@@ -177,7 +177,7 @@ $> kubectl config view -o jsonpath="{.context[*].name}"
 
 ## 结论
 
-以上就是你可以在 Kubernetes 集群和 kubectl 命令行上做的、新鲜有趣的那些事。如果你刚接触 Kubernetes，可以看看 [Google Container Engine](https://cloud.google.com/container-engine/)，或者了解[上手 Kubernetes 的其他方式](/docs/tutorials/kubernetes-basics/)。
+以上就是你可以在 Kubernetes 集群和 kubectl 命令行上做的、新鲜有趣的那些事。如果你刚接触 Kubernetes，可以看看 [Google Container Engine](https://cloud.google.com/container-engine/)，或者了解[上手 Kubernetes 的其他方式](https://kubernetes.io/docs/tutorials/kubernetes-basics/)。
 
 ## 总结
 

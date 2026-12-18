@@ -55,7 +55,7 @@ JD Cloud 的 OSS 提供文件上传、存储、下载、分发、在线处理等
 
 我们希望元数据存储数据库可以无限扩展，比如容纳 1000 亿甚至 1 万亿行数据。但事实并非如此。
 
-{{< figure src="/images/posts/cncf/052-case-study-tikv-in-jd-cloud/01-compare.svg" caption="旧方案把「能存多少」押在分桶数量上，桶数一改就要 rehash 全量数据；TiKV 把「能存多少」交给 Region 自动分裂与调度，加机器即可扩容，这正是 JD Cloud 换存储底座的根本动机。" >}}
+![旧方案把「能存多少」押在分桶数量上，桶数一改就要 rehash 全量数据；TiKV 把「能存多少」交给 Region 自动分裂与调度，加机器即可扩容，这正是 JD Cloud 换存储底座的根本动机。](/images/posts/cncf/052-case-study-tikv-in-jd-cloud/01-compare.svg)
 
 ### 我们的探索
 
@@ -95,7 +95,7 @@ TiKV 与客户端相连。要理解 TiKV 如何工作，需要先弄清几个基
 - Raft group：Raft group 由同一个 Region 在不同节点上的副本组成。
 - Placement Driver（PD）：PD 负责在不同 TiKV 节点之间调度数据负载均衡。
 
-{{< figure src="/images/posts/cncf/052-case-study-tikv-in-jd-cloud/02-flow.svg" caption="写请求只落在某个 Region 的 leader 上，leader 把日志并发复制给同 group 的其他副本，多数派确认后才算提交。PD 不在这条通路上——它只决定 leader 归属、以及 Region 该不该拆或搬到别的 store。" >}}
+![写请求只落在某个 Region 的 leader 上，leader 把日志并发复制给同 group 的其他副本，多数派确认后才算提交。PD 不在这条通路上——它只决定 leader 归属、以及 Region 该不该拆或搬到别的 store。](/images/posts/cncf/052-case-study-tikv-in-jd-cloud/02-flow.svg)
 
 ### TiKV 的特性
 

@@ -44,8 +44,7 @@ Kuma 是一款面向 Kubernetes、VM 与裸金属环境的开源[服务网格](h
 
 [(Kuma 架构)](https://kuma.io/docs/2.2.x/introduction/architecture/)
 
-{{< figure src="/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/01-control-vs-data-plane.svg"
-    caption="Kuma 的两类角色：控制面 kuma-cp 只负责下发配置与策略、不承载业务流量；数据面 kuma-dp 以 sidecar 形式处在每个服务副本的请求执行路径上。" >}}
+![Kuma 的两类角色：控制面 kuma-cp 只负责下发配置与策略、不承载业务流量；数据面 kuma-dp 以 sidecar 形式处在每个服务副本的请求执行路径上。](/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/01-control-vs-data-plane.svg)
 
 Kuma 同时支持 Universal 与 Kubernetes 原生两种基础设施。接下来我们分别理解这两种基础设施模式下的架构。
 
@@ -284,8 +283,7 @@ $ minikube service list | grep gateway
 
 应用已经可以经由网关访问。这就是用 Kuma 的内置网关为应用配置网关的简便方式。
 
-{{< figure src="/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/03-gateway-route.svg"
-    caption="builtin 网关的请求链路：MeshGatewayInstance 负责起 pod 并暴露 LoadBalancer，MeshGateway 定义监听端口与协议，MeshGatewayRoute 把前缀匹配的请求转到 front-end 服务的 DPP。" >}}
+![builtin 网关的请求链路：MeshGatewayInstance 负责起 pod 并暴露 LoadBalancer，MeshGateway 定义监听端口与协议，MeshGatewayRoute 把前缀匹配的请求转到 front-end 服务的 DPP。](/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/03-gateway-route.svg)
 
 下一节我们将讨论可以在 Kuma 中启用的策略。Kuma Gateway 在 builtin 网关上[支持部分策略](https://kuma.io/docs/latest/explore/gateway/#policy-support)。
 
@@ -293,8 +291,7 @@ $ minikube service list | grep gateway
 
 Kuma 提供[策略（policies）](https://kuma.io/docs/2.2.x/policies/introduction/)，它们会与数据面配置合并，生成最终的代理配置。
 
-{{< figure src="/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/02-policy-to-proxy.svg"
-    caption="策略不会直接作用在应用上：kuma-cp 把策略与 Dataplane 实体合并，经 Envoy xDS API 实时推送给 DPP，由代理在服务间通信上强制执行。" >}}
+![策略不会直接作用在应用上：kuma-cp 把策略与 Dataplane 实体合并，经 Envoy xDS API 实时推送给 DPP，由代理在服务间通信上强制执行。](/images/posts/cncf/498-beginners-guide-to-kuma-service-mesh/02-policy-to-proxy.svg)
 
 ### Mutual TLS
 

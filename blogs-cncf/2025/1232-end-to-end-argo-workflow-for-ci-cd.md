@@ -87,8 +87,7 @@ Argo 允许在工作流里使用参数，让工作流变得动态。在我的 CI
 
 这个设计确保任务按正确顺序执行，同时避免不必要的阻塞。
 
-{{< figure src="/images/posts/cncf/1232-end-to-end-argo-workflow-for-ci-cd/01-dag.svg"
-    caption="ci-build-workflow 的 DAG 骨架：五个 template 各对应一个 Pod，箭头是 depends 关系；排在后面的 scan-image 与 scan-k8s 是两条独立支路，deploy 要等它们都完成。" >}}
+![ci-build-workflow 的 DAG 骨架：五个 template 各对应一个 Pod，箭头是 depends 关系；排在后面的 scan-image 与 scan-k8s 是两条独立支路，deploy 要等它们都完成。](/images/posts/cncf/1232-end-to-end-argo-workflow-for-ci-cd/01-dag.svg)
 
 📂 **卷与存储**
 
@@ -113,8 +112,7 @@ volumes:
     emptyDir: {}
 ```
 
-{{< figure src="/images/posts/cncf/1232-end-to-end-argo-workflow-for-ci-cd/02-shared-volume.svg"
-    caption="共享卷是所有步骤之间的隐式耦合：clone 写入 /work，后面的构建和清单扫描都从这里读，因此任何一个 template 忘了挂载这个 PVC，流水线就会在看似无关的步骤上失败。" >}}
+![共享卷是所有步骤之间的隐式耦合：clone 写入 /work，后面的构建和清单扫描都从这里读，因此任何一个 template 忘了挂载这个 PVC，流水线就会在看似无关的步骤上失败。](/images/posts/cncf/1232-end-to-end-argo-workflow-for-ci-cd/02-shared-volume.svg)
 
 在把容器镜像构建并推送到 Docker Hub 这类镜像仓库之前，我们需要先认证。Argo Workflows 用 Kubernetes Secret 安全地保存并在执行期间访问这些凭据。
 

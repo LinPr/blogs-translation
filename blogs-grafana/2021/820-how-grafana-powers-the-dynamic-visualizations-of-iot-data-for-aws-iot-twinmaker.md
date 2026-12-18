@@ -30,12 +30,11 @@
 
 ## 与多种数据源集成
 
-在底层，Grafana 从用户的系统中抓取那些完全不同的数据，涵盖从 [AWS IoT SiteWise](/blog/2020/12/16/with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards/?pg=how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker&plcmt=in-text) 告警、[Amazon Kinesis Video Streams](https://aws.amazon.com/kinesis/) 到存放在 SQL、Prometheus 及其他数据源中的 IoT 数据。
+在底层，Grafana 从用户的系统中抓取那些完全不同的数据，涵盖从 [AWS IoT SiteWise](https://grafana.com/blog/2020/12/16/with-the-new-aws-iot-sitewise-plugin-you-can-visualize-and-monitor-your-equipment-data-in-grafana-dashboards/?pg=how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker&plcmt=in-text) 告警、[Amazon Kinesis Video Streams](https://aws.amazon.com/kinesis/) 到存放在 SQL、Prometheus 及其他数据源中的 IoT 数据。
 
 下图示意这套集成中的取数路径：
 
-{{< figure src="/images/posts/grafana/820-how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker/01-data-path.svg"
-    caption="TwinMaker 只承载孪生模型（实体与设备的关系），真正的指标与视频由 Grafana 通过各数据源插件在查询时实时拉取，因此数据无需先搬进孪生存储。" >}}
+![TwinMaker 只承载孪生模型（实体与设备的关系），真正的指标与视频由 Grafana 通过各数据源插件在查询时实时拉取，因此数据无需先搬进孪生存储。](/images/posts/grafana/820-how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker/01-data-path.svg)
 
 数字孪生创建好之后，开发者可以用面向 [Amazon Managed Grafana](https://aws.amazon.com/grafana/) 的 AWS IoT TwinMaker 插件，构建一个基于 Web 的应用，把数字孪生显示在工厂操作员和维护工程师用来监控、检查设施与工业系统的设备上。
 
@@ -47,7 +46,7 @@
 
 例如，在这个饼干工厂的模型里，你可以在针对特定搅拌机定制的仪表盘之间切换，或者查看另一台电机。点击设备会切换布局，以展示与该特定视角相关的内容。
 
-要了解更多关于如何创建数字孪生的信息，请查看 [AWS IoT TwinMaker 文档](https://docs.aws.amazon.com/iot-twinmaker/index.html)，并阅读[如何上手](/grafana/plugins/grafana-iot-twinmaker-app/?pg=how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker&plcmt=in-text)面向 Grafana 的 AWS IoT TwinMaker 应用插件。
+要了解更多关于如何创建数字孪生的信息，请查看 [AWS IoT TwinMaker 文档](https://docs.aws.amazon.com/iot-twinmaker/index.html)，并阅读[如何上手](https://grafana.com/grafana/plugins/grafana-iot-twinmaker-app/?pg=how-grafana-powers-the-dynamic-visualizations-of-iot-data-for-aws-iot-twinmaker&plcmt=in-text)面向 Grafana 的 AWS IoT TwinMaker 应用插件。
 
 ## 总结
 

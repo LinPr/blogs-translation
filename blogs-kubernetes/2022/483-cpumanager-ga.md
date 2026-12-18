@@ -21,10 +21,10 @@
 
 ---
 
-CPU Manager 是 kubelet（Kubernetes 的节点代理）的一部分，它让用户能够为容器分配独占的 CPU。自 Kubernetes v1.10 [转入 Beta](/blog/2018/07/24/feature-highlight-cpu-manager/) 以来，CPU Manager 证明了自己足够可靠，也确实履行了为容器分配独占 CPU 的职责，采用率稳步上升，使它成为性能关键型与低延迟场景的标配组件。随着时间推移，大部分改动都是缺陷修复或内部重构，其中以下几项是用户可见的、值得注意的变化：
+CPU Manager 是 kubelet（Kubernetes 的节点代理）的一部分，它让用户能够为容器分配独占的 CPU。自 Kubernetes v1.10 [转入 Beta](https://kubernetes.io/blog/2018/07/24/feature-highlight-cpu-manager/) 以来，CPU Manager 证明了自己足够可靠，也确实履行了为容器分配独占 CPU 的职责，采用率稳步上升，使它成为性能关键型与低延迟场景的标配组件。随着时间推移，大部分改动都是缺陷修复或内部重构，其中以下几项是用户可见的、值得注意的变化：
 
 - [支持显式预留 CPU](https://github.com/Kubernetes/Kubernetes/pull/83592)：此前已经可以为系统资源（包括 kubelet 自身）请求预留一定数量的 CPU，这些 CPU 不会被用于独占分配；现在还可以显式指定预留**哪些** CPU，而不是让 kubelet 自动挑选。
-- [向容器上报独占分配的 CPU](https://github.com/Kubernetes/Kubernetes/pull/97415)：做法与设备上报类似，通过 kubelet 本地的 [PodResources API](/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources) 暴露。
+- [向容器上报独占分配的 CPU](https://github.com/Kubernetes/Kubernetes/pull/97415)：做法与设备上报类似，通过 kubelet 本地的 [PodResources API](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/#monitoring-device-plugin-resources) 暴露。
 - [优化系统资源的使用](https://github.com/Kubernetes/Kubernetes/pull/101771)：消除了不必要的 sysfs 变更。
 
 CPU Manager 已经走到了「拿来就能用」的程度，因此在 Kubernetes v1.26 中它转为正式可用（GA）。
@@ -39,10 +39,9 @@ CPU Manager 支持两种运行模式，通过它的**策略**（policy）来配�
 
 下图是两种策略的分界线——独占分配的关键前提只有两个：Guaranteed QoS 与整数核请求：
 
-{{< figure src="/images/posts/kubernetes/483-cpumanager-ga/01-policies.svg"
-    caption="none 与 static 两种策略的差异：只有在 static 策略下、且满足 Guaranteed QoS 与整数 vCPU 请求时，容器才会拿到独占 cpuset。" >}}
+![none 与 static 两种策略的差异：只有在 static 策略下、且满足 Guaranteed QoS 与整数 vCPU 请求时，容器才会拿到独占 cpuset。](/images/posts/kubernetes/483-cpumanager-ga/01-policies.svg)
 
-这使得 Kubernetes 项目能够把 CPU Manager 核心组件与核心 CPU 分配算法转为 GA，同时在该领域开启新一轮实验。在 Kubernetes v1.26 中，CPU Manager 支持[三个不同的策略选项](/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options)：
+这使得 Kubernetes 项目能够把 CPU Manager 核心组件与核心 CPU 分配算法转为 GA，同时在该领域开启新一轮实验。在 Kubernetes v1.26 中，CPU Manager 支持[三个不同的策略选项](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#static-policy-options)：
 
 `full-pcpus-only`
 :   把 CPU Manager 的核心分配算法限制为只分配完整的物理核，从而减少那些允许共享核心的硬件技术带来的「吵闹邻居」问题。
@@ -63,7 +62,7 @@ CPU Manager 支持两种运行模式，通过它的**策略**（policy）来配�
 
 ## 延伸阅读
 
-请查看[在节点上控制 CPU 管理策略](/docs/tasks/administer-cluster/cpu-management-policies/)任务页，了解 CPU Manager 的更多细节，以及它与其他节点级资源管理器之间的关系。
+请查看[在节点上控制 CPU 管理策略](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/)任务页，了解 CPU Manager 的更多细节，以及它与其他节点级资源管理器之间的关系。
 
 ## 参与其中
 

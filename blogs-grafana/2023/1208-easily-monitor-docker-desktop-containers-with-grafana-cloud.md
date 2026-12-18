@@ -21,7 +21,7 @@
 
 ---
 
-面向这些用户，我们很高兴地宣布 Grafana Cloud 推出了**首个、也是唯一一个面向 Docker Desktop 的监控方案**。Grafana Cloud 的[全新 Docker Desktop 方案](/solutions/docker-desktop/monitor/?pg=blog&plcmt=body-txt)让开发者与用户可以监控运行在 Docker Desktop 内部的容器的指标与日志。用户还可以利用 Docker Desktop 的 Grafana Cloud 扩展内嵌的 Grafana Agent，抓取任何 Prometheus 支持的目标，或启用并使用其他多个 [Grafana Cloud 集成](/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。
+面向这些用户，我们很高兴地宣布 Grafana Cloud 推出了**首个、也是唯一一个面向 Docker Desktop 的监控方案**。Grafana Cloud 的[全新 Docker Desktop 方案](https://grafana.com/solutions/docker-desktop/monitor/?pg=blog&plcmt=body-txt)让开发者与用户可以监控运行在 Docker Desktop 内部的容器的指标与日志。用户还可以利用 Docker Desktop 的 Grafana Cloud 扩展内嵌的 Grafana Agent，抓取任何 Prometheus 支持的目标，或启用并使用其他多个 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。
 
 你可以在 Docker Desktop 扩展市场中安装 [Grafana Cloud 扩展](https://hub.docker.com/extensions/grafana/docker-desktop-extension/)，轻松开始监控你的 Docker Desktop 实例。下面我们走一遍如何配置 Grafana Cloud 账号并开始监控 Docker Desktop 实例。
 
@@ -58,7 +58,7 @@
 
 ## 如何为 Grafana Cloud 配置 Docker Desktop
 
-Docker Desktop 集成使用开源 [cadvisor](https://github.com/google/cadvisor) exporter 为 Docker 引擎生成的指标。我们已把 cadvisor exporter 内嵌进 [Grafana Agent](/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt)，这样你就能更轻松地在自己的环境中运行它，用单个 agent 与单份配置同时采集服务器的指标与日志。
+Docker Desktop 集成使用开源 [cadvisor](https://github.com/google/cadvisor) exporter 为 Docker 引擎生成的指标。我们已把 cadvisor exporter 内嵌进 [Grafana Agent](https://grafana.com/docs/grafana-cloud/data-configuration/agent/?pg=blog&plcmt=body-txt)，这样你就能更轻松地在自己的环境中运行它，用单个 agent 与单份配置同时采集服务器的指标与日志。
 
 [Docker Desktop 的 Grafana Cloud 扩展](https://hub.docker.com/extensions/grafana/docker-desktop-extension)内嵌了一个 Grafana Agent 实例，以及一个 UI，让你可以轻松配置并连接到 Grafana Cloud，开始发送指标与日志。
 
@@ -66,9 +66,9 @@ Docker Desktop 集成使用开源 [cadvisor](https://github.com/google/cadvisor)
 
 按照以下简单步骤，即可用 Grafana Cloud 开始监控你的 Docker Desktop 部署：
 
-1. 登录你的 Grafana Cloud 账号，使用 Docker Desktop 集成需要它。（如果你没有 Grafana Cloud 账号，可以[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+1. 登录你的 Grafana Cloud 账号，使用 Docker Desktop 集成需要它。（如果你没有 Grafana Cloud 账号，可以[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 2. 在 Grafana Cloud 上的 Grafana 实例中，使用左侧导航栏找到 **Connections Console**（Home > Connections > Connect data）。
-3. 安装 **Docker Desktop 集成**。按步骤在 Docker Desktop 中安装 Grafana Cloud 扩展，并开始从中采集日志与指标。更多信息请参考[如何安装与管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档。关于为本集成配置扩展的细节，请参考 [Docker Desktop 集成](/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker-desktop/?pg=blog&plcmt=body-txt)文档。
+3. 安装 **Docker Desktop 集成**。按步骤在 Docker Desktop 中安装 Grafana Cloud 扩展，并开始从中采集日志与指标。更多信息请参考[如何安装与管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=blog&plcmt=body-txt)文档。关于为本集成配置扩展的细节，请参考 [Docker Desktop 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-docker-desktop/?pg=blog&plcmt=body-txt)文档。
 
 ## 开始监控你的 Docker Desktop 实例
 
@@ -110,7 +110,7 @@ Docker Desktop 集成使用开源 [cadvisor](https://github.com/google/cadvisor)
 
 由于 Grafana Agent 已内嵌在 Docker Desktop 的 Grafana Cloud 扩展中，它可以很容易地被配置去监控运行在 Docker Desktop 上、且受 Grafana Agent 支持的其他系统。
 
-举例来说，你可以用 [Grafana Cloud 的 MySQL 集成](/solutions/mysql/monitor/?pg=blog&plcmt=body-txt)配合 Docker Desktop 扩展，监控容器里跑的 [MySQL](https://hub.docker.com/_/mysql)。
+举例来说，你可以用 [Grafana Cloud 的 MySQL 集成](https://grafana.com/solutions/mysql/monitor/?pg=blog&plcmt=body-txt)配合 Docker Desktop 扩展，监控容器里跑的 [MySQL](https://hub.docker.com/_/mysql)。
 
 在 Grafana Cloud 上安装 MySQL 集成：导航到 **Connections Console**（Home > Connections > Connect data），点击 **MySQL** 磁贴。
 
@@ -137,7 +137,7 @@ docker network connect bridge grafana-docker-desktop-extension-agent
 
 现在你就能在 MySQL 集成（Grafana Cloud）安装时附带的仪表盘上看到 MySQL 指标了。
 
-上面的示例只演示了如何为 MySQL 实例启用指标采集。但用这个方法，你同样可以借助扩展内的 Grafana Agent，配置日志采集以及任何其他 [Grafana Cloud 集成](/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。
+上面的示例只演示了如何为 MySQL 实例启用指标采集。但用这个方法，你同样可以借助扩展内的 Grafana Agent，配置日志采集以及任何其他 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/?pg=blog&plcmt=body-txt)。
 
 ## 进一步了解 Docker Desktop 与 Grafana Cloud
 
@@ -145,7 +145,7 @@ Docker Desktop 集成中提供的预置 Grafana 仪表盘与告警，能帮你�
 
 试试我们的 Docker Desktop 集成，并告诉我们你的想法！你可以在 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道联系我们。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

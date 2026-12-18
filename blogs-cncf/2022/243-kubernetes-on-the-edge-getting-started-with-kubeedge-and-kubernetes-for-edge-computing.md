@@ -111,8 +111,7 @@ KubeEdge 高度重视保护开发者数据的安全。最近一次[独立安全]
 
 KubeEdge 的架构包含许多不同组件，它们被划分为云侧与边缘侧两部分。本节我们来看 KubeEdge 两侧的主要组件。
 
-{{< figure src="/images/posts/cncf/243-kubernetes-on-the-edge-getting-started-with-kubeedge-and-kubernetes-for-edge-computing/01-architecture.svg"
-    caption="KubeEdge 云边分工：云侧 CloudCore 通过 Kubernetes API 感知期望状态并经 CloudHub 下发，边缘侧 EdgeCore 用 EdgeHub 接收、MetaManager 落本地 SQLite、Edged 真正操作容器，设备数据则经 EventBus/DeviceTwin 与 Mappers 回流。" >}}
+![KubeEdge 云边分工：云侧 CloudCore 通过 Kubernetes API 感知期望状态并经 CloudHub 下发，边缘侧 EdgeCore 用 EdgeHub 接收、MetaManager 落本地 SQLite、Edged 真正操作容器，设备数据则经 EventBus/DeviceTwin 与 Mappers 回流。](/images/posts/cncf/243-kubernetes-on-the-edge-getting-started-with-kubeedge-and-kubernetes-for-edge-computing/01-architecture.svg)
 
 ### KubeEdge 云侧组件
 

@@ -39,7 +39,7 @@ Grafana 有四种插件类型：
 - Panel
 - Dashboard
 
-所有 datasource 和 panel 都是插件，Grafana 自带大量内置插件，也有一些外部插件。想了解它们的更多信息，请看 [Grafana 文档](/docs/plugins/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)。
+所有 datasource 和 panel 都是插件，Grafana 自带大量内置插件，也有一些外部插件。想了解它们的更多信息，请看 [Grafana 文档](https://grafana.com/docs/plugins/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)。
 
 我这次只聚焦 panel 插件。Grafana 里的 panel 就是数据在 dashboard 上的呈现方式，最主要的 panel 是 graph panel。panel 可以有一个像 Graphite 这样的 datasource 为它提供数据，但也可以没有。时钟面板唯一的输入就是当前时间，这不需要 datasource——用 JavaScript 取日期和时间就够了。
 
@@ -47,7 +47,7 @@ Grafana 有四种插件类型：
 
 ## 准备 Grafana
 
-你可以用官方优化过的 Grafana 发布包来开发插件，也可以跑一个本地自行构建的 Grafana 开发服务器。这两种方式差别不大，除非你的插件需要引用 Grafana 的样式变量，或者你希望排查插件问题时有更好的异常调用栈。[按这里的说明](/docs/project/building_from_source/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)可以学会怎么构建 Grafana。插件开发的通用说明[在这里](https://github.com/grafana/grafana/blob/master/docs/sources/plugins/development.md)。
+你可以用官方优化过的 Grafana 发布包来开发插件，也可以跑一个本地自行构建的 Grafana 开发服务器。这两种方式差别不大，除非你的插件需要引用 Grafana 的样式变量，或者你希望排查插件问题时有更好的异常调用栈。[按这里的说明](https://grafana.com/docs/project/building_from_source/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)可以学会怎么构建 Grafana。插件开发的通用说明[在这里](https://github.com/grafana/grafana/blob/master/docs/sources/plugins/development.md)。
 
 ## 上手
 
@@ -194,7 +194,7 @@ module.exports = function(grunt) {
 
 下图是这套构建的产物走向：
 
-{{< figure src="/images/posts/grafana/023-timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0/01-build-pipeline.svg" caption="Grunt 的默认任务链：清空 dist，拷贝非 JS 资源与 plugin.json，再由 Babel 把 src 下的 ES6 编译进 dist；Grafana 只要看到 dist 就只用 dist。" >}}
+![Grunt 的默认任务链：清空 dist，拷贝非 JS 资源与 plugin.json，再由 Babel 把 src 下的 ES6 编译进 dist；Grafana 只要看到 dist 就只用 dist。](/images/posts/grafana/023-timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0/01-build-pipeline.svg)
 
 ## 3. 写一些插件 JavaScript
 
@@ -274,11 +274,11 @@ grafana-cli plugins install grafana-clock-panel
 
 要发布插件，先在 [Grafana.net](http://Grafana.net) 上注册账号，然后去 Slack 找 Grafana 的开发者，他们会帮你完成最后一步。[发布说明可以在 Grafana.net 上找到](https://grafana.net/getting-started)。
 
-在[下一篇文章](/blog/2016/04/15/timing-is-everything.-editor-mode-in-grafana-3.0-for-the-clock-panel-plugin/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)里，我们会看看怎么让时钟变得可配置。我希望能够选择日期与时间的格式、12/24 小时制、自定义颜色、字号等等。让它做倒计时也应该很容易。
+在[下一篇文章](https://grafana.com/blog/2016/04/15/timing-is-everything.-editor-mode-in-grafana-3.0-for-the-clock-panel-plugin/?pg=timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0&plcmt=in-text)里，我们会看看怎么让时钟变得可配置。我希望能够选择日期与时间的格式、12/24 小时制、自定义颜色、字号等等。让它做倒计时也应该很容易。
 
 下图把「磁盘上的两个文件」到「dashboard 上的一个 panel」之间的关系串起来：
 
-{{< figure src="/images/posts/grafana/023-timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0/02-plugin-architecture.svg" caption="Grafana 3.0 的插件发现与加载：plugin.json 负责注册与版本约束，module.js 导出 SDK 基类，最终由 dashboard 把 panel 渲染出来。" >}}
+![Grafana 3.0 的插件发现与加载：plugin.json 负责注册与版本约束，module.js 导出 SDK 基类，最终由 dashboard 把 panel 渲染出来。](/images/posts/grafana/023-timing-is-everything-writing-the-clock-panel-plugin-for-grafana-3-0/02-plugin-architecture.svg)
 
 ### 参考资料
 

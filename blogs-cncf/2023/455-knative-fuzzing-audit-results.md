@@ -43,8 +43,7 @@ Knative 很高兴地宣布完成其模糊测试（fuzzing）安全审计。审�
 
 下图是覆盖率引导 fuzzing 的闭环，注意反馈边来自「执行后新增的覆盖率」，而不是来自被测代码本身：
 
-{{< figure src="/images/posts/cncf/455-knative-fuzzing-audit-results/01-fuzz-loop.svg"
-    caption="覆盖率引导 fuzzing 的闭环：引擎从语料库变异出输入喂给目标 API，插桩统计命中分支，只有带来新覆盖率的输入才回到语料库。" >}}
+![覆盖率引导 fuzzing 的闭环：引擎从语料库变异出输入喂给目标 API，插桩统计命中分支，只有带来新覆盖率的输入才回到语料库。](/images/posts/cncf/455-knative-fuzzing-audit-results/01-fuzz-loop.svg)
 
 ## 对 Knative 做模糊测试
 

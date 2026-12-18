@@ -35,7 +35,7 @@
 
 下一步，需要把 NetScaler CPX 插入 GCP ingress 负载均衡器的数据路径，这样 CPX 才能把流量分发到前端 Web 服务器。NetScaler 团队做了修改，让 NetScaler CPX 监听 API Server 事件，并自我配置以创建 VIP、IP table 规则与 server 规则，从而接住 ingress 流量并在前端应用之间做负载均衡。Google Cloud Platform 团队提供了反馈与协助，验证这些为跨越技术障碍所做的修改。完成！
 
-{{< figure src="/images/posts/kubernetes/086-citrix-netscaler-and-kubernetes/01-flow.svg" caption="CPX 被插进 GCP ingress 负载均衡器之后的数据路径：云侧 LB 只负责把流量引到节点，节点上的 CPX 再按 Service/Endpoints 的最新状态做 L4–L7 分发，两者边界清晰才不至于互相打架。" >}}
+![CPX 被插进 GCP ingress 负载均衡器之后的数据路径：云侧 LB 只负责把流量引到节点，节点上的 CPX 再按 Service/Endpoints 的最新状态做 L4–L7 分发，两者边界清晰才不至于互相打架。](/images/posts/kubernetes/086-citrix-netscaler-and-kubernetes/01-flow.svg)
 
 > 💡 **译注**：为什么是「监听 API Server 事件」而不是读配置文件？因为在 Kubernetes 里 Service、Endpoints 都是持续变化的活对象——Pod 重建、副本扩缩、滚动更新都会改变后端地址集合。如果 CPX 依赖静态配置，每次变更都得有人或某个脚本去同步，很快就会漂移。改为 watch API Server（本质上就是 List-Watch），CPX 自己成为「控制器」：期望状态来自 API 对象，实际状态（VIP、iptables 规则）由它收敛过去。这正是后来 ingress controller 与各类 operator 的共同骨架。
 

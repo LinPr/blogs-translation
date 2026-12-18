@@ -34,11 +34,11 @@ Istio 服务网格部署的 Envoy 代理是确保传入和传出请求被正确�
 
 > 注意：应用至少需要配置传播 `traceparent` 头部。
 
-Envoy 提供多种 [HTTP tracer](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/config/trace/trace) 用于追踪请求，包括 [OpenTelemetry tracer](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/config/trace/v3/opentelemetry.proto)。[Tracer](/docs/concepts/signals/traces/#tracer) 可以直接在 Envoy 中配置（当作为独立组件使用时），也可以通过 Istio 为所有 Envoy 实例统一配置。
+Envoy 提供多种 [HTTP tracer](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/config/trace/trace) 用于追踪请求，包括 [OpenTelemetry tracer](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/config/trace/v3/opentelemetry.proto)。[Tracer](https://opentelemetry.io/docs/concepts/signals/traces/#tracer) 可以直接在 Envoy 中配置（当作为独立组件使用时），也可以通过 Istio 为所有 Envoy 实例统一配置。
 
 下图示例展示了 Istio 和 Envoy 如何协同追踪请求：
 
-![Istio 和 Envoy 的分布式追踪](envoy-tracing.png)
+![Istio 和 Envoy 的分布式追踪](<https://opentelemetry.io/blog/2024/new-otel-features-envoy-istio/envoy-tracing.png)
 
 > 💡 **译注**：Context Propagation（上下文传播）是分布式追踪的基础——请求在服务间传递时，需通过 `traceparent` 等头部携带 trace context（含 trace ID、span ID 等），使各跳产生的 span 能被组装成完整调用链。即使应用未做业务插桩，只要透传了 trace 头部，Envoy 代理即可在网格层生成完整的分布式 trace。
 
@@ -54,7 +54,7 @@ Envoy 中的 [OpenTelemetry tracer](https://www.envoyproxy.io/docs/envoy/v1.29.4
 
 ### Resource detector
 
-Envoy 现内置 [Environment Resource Detector](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/extensions/tracers/opentelemetry/resource_detectors/v3/environment_resource_detector.proto)。该 resource detector 遵循 [OTel 规范](/docs/specs/otel/resource/sdk/#specifying-resource-information-via-an-environment-variable)，允许用户进一步丰富 Envoy 代理产生的 span。
+Envoy 现内置 [Environment Resource Detector](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/extensions/tracers/opentelemetry/resource_detectors/v3/environment_resource_detector.proto)。该 resource detector 遵循 [OTel 规范](https://opentelemetry.io/docs/specs/otel/resource/sdk/#specifying-resource-information-via-an-environment-variable)，允许用户进一步丰富 Envoy 代理产生的 span。
 
 [resource detector 特性](https://github.com/envoyproxy/envoy/pull/29547)不仅添加了环境变量检测器，还使其他 resource detector 能通过 Envoy 内置的扩展机制轻松添加。
 
@@ -62,7 +62,7 @@ Envoy 现内置 [Environment Resource Detector](https://www.envoyproxy.io/docs/e
 
 ### 自定义 sampler
 
-Envoy 新增的另一个令人兴奋的特性是可以实现和配置自定义 sampler。Envoy 遵循 [OTel Sampler 接口](/docs/specs/otel/trace/sdk/#sampler)，使任何人都能贡献自己的 sampler。
+Envoy 新增的另一个令人兴奋的特性是可以实现和配置自定义 sampler。Envoy 遵循 [OTel Sampler 接口](https://opentelemetry.io/docs/specs/otel/trace/sdk/#sampler)，使任何人都能贡献自己的 sampler。
 
 Envoy 内置 [Always On Sampler](https://www.envoyproxy.io/docs/envoy/v1.29.4/api-v3/extensions/tracers/opentelemetry/samplers/v3/always_on_sampler.proto)，简单转发所有 span。这个基础实现可用作更智能 sampler 的参考实现。
 
@@ -172,7 +172,7 @@ kubectl exec "$(kubectl get pod -l app=ratings -o jsonpath='{.items[0].metadata.
 
 然后可以在 Jaeger UI 上查看——你应该能看到一些 traces！
 
-![在 Jaeger 中查看分布式 trace](jaeger.png)
+![在 Jaeger 中查看分布式 trace](<https://opentelemetry.io/blog/2024/new-otel-features-envoy-istio/jaeger.png)
 
 从 Envoy 产生的 span 中你可以看到（按顺序）：
 

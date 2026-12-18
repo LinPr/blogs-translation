@@ -78,8 +78,7 @@ Kubernetes 在 2014 年成立时，Google 承担了构建并维护「让项目�
 
 下图示意迁移完成后这些服务的归属关系：
 
-{{< figure src="/images/posts/kubernetes/336-an-introduction-to-the-k8s-infrastructure-working-group/01-ownership.svg"
-    caption="经由 wg-k8s-infra 迁移的几项服务：DNS、镜像仓库、publishing-bot 与 gcsweb 都跑在社区拥有的集群上，权限与账单由社区流程而非某个厂商管理。" >}}
+![经由 wg-k8s-infra 迁移的几项服务：DNS、镜像仓库、publishing-bot 与 gcsweb 都跑在社区拥有的集群上，权限与账单由社区流程而非某个厂商管理。](/images/posts/kubernetes/336-an-introduction-to-the-k8s-infrastructure-working-group/01-ownership.svg)
 
 需要强调的是，上面每一项的「社区所有」都不只是换个账号：DNS 记录由社区成员提 issue 来改，镜像仓库对所有子项目开放，publishing-bot 与 gcsweb 的集群本身也归社区。基础设施的所有权，最终体现在「谁能改它」这件事上。
 

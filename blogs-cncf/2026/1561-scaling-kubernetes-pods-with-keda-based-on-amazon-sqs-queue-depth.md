@@ -61,8 +61,7 @@
 
 这一模型让扩缩决策直接与尚未完成的工作量绑定。
 
-{{< figure src="/images/posts/cncf/1561-scaling-kubernetes-pods-with-keda-based-on-amazon-sqs-queue-depth/01-scaling-chain.svg"
-    caption="SQS 队列深度驱动的扩缩链路：KEDA 只负责把「还有多少活」翻译成 HPA 的外部指标，真正调整副本数的仍是 HPA。" >}}
+![SQS 队列深度驱动的扩缩链路：KEDA 只负责把「还有多少活」翻译成 HPA 的外部指标，真正调整副本数的仍是 HPA。](/images/posts/cncf/1561-scaling-kubernetes-pods-with-keda-based-on-amazon-sqs-queue-depth/01-scaling-chain.svg)
 
 ### 3. 实现步骤
 

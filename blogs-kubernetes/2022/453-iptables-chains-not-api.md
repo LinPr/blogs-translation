@@ -64,8 +64,7 @@ kube-proxy 使用 `KUBE-MARK-MASQ` 的原因是：很多情况下它需要对同
 
 下图是这条「打标记 → 稍后 masquerade」的路径：
 
-{{< figure src="/images/posts/kubernetes/453-iptables-chains-not-api/01-mark-and-masq.svg"
-    caption="为什么 kube-proxy 不能一次做完 DNAT 和 MASQUERADE：DNAT 必须发生在路由决策之前（PREROUTING/OUTPUT），而 masquerade 的源地址取决于路由结果，只能放到 POSTROUTING；中间靠数据包 mark 把两次匹配串起来。" >}}
+![为什么 kube-proxy 不能一次做完 DNAT 和 MASQUERADE：DNAT 必须发生在路由决策之前（PREROUTING/OUTPUT），而 masquerade 的源地址取决于路由结果，只能放到 POSTROUTING；中间靠数据包 mark 把两次匹配串起来。](/images/posts/kubernetes/453-iptables-chains-not-api/01-mark-and-masq.svg)
 
 如果你有*大量*规则，需要像 kube-proxy 那样对同一批数据包同时施加 DNAT 和 masquerade，那么你大概会想要类似的安排。但在很多情况下，使用 `KUBE-MARK-MASQ` 的组件只是因为照抄了 kube-proxy 的写法，却没有理解 kube-proxy 为什么要那样做。这些组件中的许多都可以很轻松地改写成分别使用 DNAT 规则和 masquerade 规则。（在不涉及 DNAT 的情况下，使用 `KUBE-MARK-MASQ` 就更没有意义了；直接把你的规则从 `PREROUTING` 搬到 `POSTROUTING` 并调用 `-j MASQUERADE` 即可。）
 

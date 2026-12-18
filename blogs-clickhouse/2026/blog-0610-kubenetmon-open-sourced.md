@@ -153,7 +153,7 @@ tcp      6 431999 ESTABLISHED src=10.1.0.27 dst=10.1.131.55 sport=37670 dport=10
 
 _kubenetmon 示意图。kubenetmon-agent 以极小占用作为 DaemonSet 跑在每台节点上，抓取 conntrack，并通过 gRPC 把 conntrack 数据转发给 kubenetmon-server。kubenetmon-server 为观测数据标注 Kubernetes 集群元数据，将它们攒批，然后推送到 LogHouse——我们内部的 ClickHouse 分析集群。_
 
-{{< figure src="/images/posts/clickhouse/blog-0610-kubenetmon-open-sourced/01-flow.svg" caption="kubenetmon 的四段链路：agent 从内核 conntrack 抓取并原子清零计数器，经 gRPC 交给无状态的 server 打 Kubernetes 标签，再以 async insert 攒批写入 LogHouse 的 SummingMergeTree。" >}}
+![kubenetmon 的四段链路：agent 从内核 conntrack 抓取并原子清零计数器，经 gRPC 交给无状态的 server 打 Kubernetes 标签，再以 async insert 攒批写入 LogHouse 的 SummingMergeTree。](/images/posts/clickhouse/blog-0610-kubenetmon-open-sourced/01-flow.svg)
 
 这是我们在 LogHouse 里为网络数据创建的表定义：
 

@@ -271,7 +271,7 @@ transactions_total{payment_method="credit_card", currency="USD"}
 
 下图对比了这两类标签在序列数量上的差别：
 
-{{< figure src="/images/posts/cncf/1248-prometheus-labels-understanding-and-best-practices/01-cardinality.svg" caption="低基数标签的组合数量是有限的小数字；一旦混入 user_id、request_id 这类每个请求都不同的标签，序列总数按乘法放大到几十万级，内存索引与每次查询的扫描量随之恶化。" >}}
+![低基数标签的组合数量是有限的小数字；一旦混入 user_id、request_id 这类每个请求都不同的标签，序列总数按乘法放大到几十万级，内存索引与每次查询的扫描量随之恶化。](/images/posts/cncf/1248-prometheus-labels-understanding-and-best-practices/01-cardinality.svg)
 
 ### 实践中调试与管理标签
 

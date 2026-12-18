@@ -24,11 +24,11 @@
 
 在更早的版本里，你打开一块仪表盘的那一刻，Grafana 就会为每一个 panel 发出查询——即使那些 panel 必须滚动才能看到。这会给你后端的数据源制造很高的负载尖峰。而与此同时，你可能根本不会往下滚到那些 panel，那么为它们执行查询就是纯属浪费。
 
-懒加载在 5 月的 [v6.2 版本](/blog/2019/05/22/grafana-v6.2-released/?pg=a-closer-look-at-lazy-loading-grafana-dashboards&plcmt=in-text) 中引入，它让数据源后端不必执行全部查询，从而削减后端上的重负载尖峰。对于不可见的 panel，Grafana 不会发出任何数据查询；它会随着你的滚动按需加载 panel。
+懒加载在 5 月的 [v6.2 版本](https://grafana.com/blog/2019/05/22/grafana-v6.2-released/?pg=a-closer-look-at-lazy-loading-grafana-dashboards&plcmt=in-text) 中引入，它让数据源后端不必执行全部查询，从而削减后端上的重负载尖峰。对于不可见的 panel，Grafana 不会发出任何数据查询；它会随着你的滚动按需加载 panel。
 
 下图对比了两种时机：
 
-{{< figure src="/images/posts/grafana/219-a-closer-look-at-lazy-loading-grafana-dashboards/01-compare.svg" caption="懒加载改变的不是查询本身，而是查询的时机：从「打开仪表盘时一次性全发」变成「随滚动分批发」，于是数据源侧看到的尖峰被摊平。" >}}
+![懒加载改变的不是查询本身，而是查询的时机：从「打开仪表盘时一次性全发」变成「随滚动分批发」，于是数据源侧看到的尖峰被摊平。](/images/posts/grafana/219-a-closer-look-at-lazy-loading-grafana-dashboards/01-compare.svg)
 
 懒加载是默认开启的，也就是说，这本该是一个你不需要操心的东西。
 

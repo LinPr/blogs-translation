@@ -37,10 +37,9 @@ CustomResourceDefinitions 这批新进展的主题是数据一致性与原生行
 
 沿着这个方向，我们重新思考了 CRD 中基于 OpenAPI 的校验 schema：从 1.15 起，我们会用一项名为「structural schema」的约束检查每个 schema。它基本上强制 CustomResource 中每个字段都具备非多态、完整的类型。未来我们将要求使用 structural schema，尤其是下面列出的所有新特性，并把违规情况记录在 `NonStructural` condition 中。非结构化 schema 在 v1beta1 API group 中暂时仍可继续工作。但任何严肃的 CRD 应用都应在可预见的未来迁移到 structural schema。
 
-关于什么样的 schema 才算结构化，本周晚些时候会在 kubernetes.io 上发布一篇博客详述，当然它也[记录在 Kubernetes 文档中](/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/#specifying-a-structural-schema)。
+关于什么样的 schema 才算结构化，本周晚些时候会在 kubernetes.io 上发布一篇博客详述，当然它也[记录在 Kubernetes 文档中](https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/#specifying-a-structural-schema)。
 
-{{< figure src="/images/posts/kubernetes/288-kubernetes-1-15-release-announcement/01-crd-prereq.svg"
-    caption="1.15 中所有 CRD 新能力的共同前置是 structural schema：OpenAPI 发布、版本转换、pruning、defaulting 都挂在它上面，非结构化 schema 只是「还能跑」。" >}}
+![1.15 中所有 CRD 新能力的共同前置是 structural schema：OpenAPI 发布、版本转换、pruning、defaulting 都挂在它上面，非结构化 schema 只是「还能跑」。](/images/posts/kubernetes/288-kubernetes-1-15-release-announcement/01-crd-prereq.svg)
 
 **beta：CustomResourceDefinition Webhook 版本转换**
 
@@ -82,9 +81,9 @@ admission webhook 还有其他较小的改动，尤其是 `objectSelector`（用
 
 让 Kubernetes 的安装、升级和配置更健壮，是本周期 SIG Cluster Lifecycle 的主要关注点（见我们上一次[社区更新](https://docs.google.com/presentation/d/1QUOsQxfEfHlMq4lPjlK2ewQHsr9peEKymDw5_XwZm8Q/edit?usp=sharing)）。1.15 优先处理了裸金属工具链和生产级用户故事（例如高可用场景）中的缺陷修复。
 
-**kubeadm** 这个集群生命周期构建块，持续获得高效引导生产集群所需的功能与稳定性工作。kubeadm 将高可用（HA）能力提升为 beta，允许用户使用熟悉的 `kubeadm init` 和 `kubeadm join` 命令来[配置并部署 HA 控制平面](/docs/setup/production-environment/tools/kubeadm/high-availability/)。我们还专门创建了一整套新的测试套件，以确保这些特性长期保持稳定。
+**kubeadm** 这个集群生命周期构建块，持续获得高效引导生产集群所需的功能与稳定性工作。kubeadm 将高可用（HA）能力提升为 beta，允许用户使用熟悉的 `kubeadm init` 和 `kubeadm join` 命令来[配置并部署 HA 控制平面](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/)。我们还专门创建了一整套新的测试套件，以确保这些特性长期保持稳定。
 
-1.15 中证书管理变得更健壮，kubeadm 现在会在证书过期前（升级时）无缝轮换你的所有证书。关于如何管理证书，请查阅 [kubeadm 文档](/docs/reference/setup-tools/kubeadm/kubeadm-alpha/)。
+1.15 中证书管理变得更健壮，kubeadm 现在会在证书过期前（升级时）无缝轮换你的所有证书。关于如何管理证书，请查阅 [kubeadm 文档](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-alpha/)。
 
 kubeadm 配置文件 API 在 1.15 中从 v1beta1 迁移到 v1beta2。
 

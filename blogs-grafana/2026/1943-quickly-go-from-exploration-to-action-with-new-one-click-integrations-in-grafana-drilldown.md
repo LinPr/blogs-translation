@@ -21,7 +21,7 @@ Grafana Drilldown 系列应用提供了一种免查询（queryless）、点击�
 
 ---
 
-以前，这意味着离开 Drilldown、手动复制查询、在 Grafana 的 dashboard、Alerting 与 "Explore" 界面之间来回跳转，才能接着往下做。但我们很高兴地告诉你，这一点已经改变：现在这些 [Drilldown 应用](/docs/grafana/latest/visualizations/simplified-exploration/?pg=quickly-go-from-exploration-to-action-with-new-one-click-integrations-in-grafana-drilldown&plcmt=in-text) 直接与 Grafana 的核心功能集成，让你一键从探索走向行动。
+以前，这意味着离开 Drilldown、手动复制查询、在 Grafana 的 dashboard、Alerting 与 "Explore" 界面之间来回跳转，才能接着往下做。但我们很高兴地告诉你，这一点已经改变：现在这些 [Drilldown 应用](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/?pg=quickly-go-from-exploration-to-action-with-new-one-click-integrations-in-grafana-drilldown&plcmt=in-text) 直接与 Grafana 的核心功能集成，让你一键从探索走向行动。
 
 通过消除上下文切换和手动复制查询，你在 Grafana 里导航的时间更少，解决问题的时间更多。要讲的内容很多，我们把每个新功能逐一拆解：先回顾改了什么，再补充一些如何最大化利用这些更新的背景。
 

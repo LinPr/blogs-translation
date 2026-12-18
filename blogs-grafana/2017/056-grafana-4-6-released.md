@@ -24,12 +24,12 @@
 
 ## 发布亮点
 
-[Grafana 4.6 版本](/grafana/download?pg=grafana-4-6-released&plcmt=in-text)包含了一些令人兴奋、也被期待已久的新增能力：
+[Grafana 4.6 版本](https://grafana.com/grafana/download?pg=grafana-4-6-released&plcmt=in-text)包含了一些令人兴奋、也被期待已久的新增能力：
 
-- 全新的 [Postgres 数据源](/docs/features/datasources/postgres/?pg=grafana-4-6-released&plcmt=in-text)
-- 为 Graph 面板创建你自己的 [Annotations](/docs/reference/annotations?pg=grafana-4-6-released&plcmt=in-text)
+- 全新的 [Postgres 数据源](https://grafana.com/docs/features/datasources/postgres/?pg=grafana-4-6-released&plcmt=in-text)
+- 为 Graph 面板创建你自己的 [Annotations](https://grafana.com/docs/reference/annotations?pg=grafana-4-6-released&plcmt=in-text)
 - Cloudwatch 告警支持
-- [Prometheus](/oss/prometheus/?pg=grafana-4-6-released&plcmt=in-text) 查询编辑器增强
+- [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-4-6-released&plcmt=in-text) 查询编辑器增强
 
 这是个不小的版本，其他功能和修复请见下面的 Changelog 一节。
 
@@ -37,15 +37,15 @@
 
 ![在 Graph 面板上拖拽出区间后弹出的 Add Annotation 视图](https://a-us.storyblok.com/f/1022730/b37e330fcf/add_annotation_region.png)
 
-Annotations 提供了一种用丰富的事件在图上标记时间点的方式。现在你可以直接在 Graph 面板上添加 annotation 事件与区间了！只要按住 CTRL/CMD + 点击，或者拖拽出一段区域，就会打开 **Add Annotation** 视图。[Annotations](/docs/reference/annotations?pg=grafana-4-6-released&plcmt=in-text) 文档已经更新，补充了这个新特性的细节。
+Annotations 提供了一种用丰富的事件在图上标记时间点的方式。现在你可以直接在 Graph 面板上添加 annotation 事件与区间了！只要按住 CTRL/CMD + 点击，或者拖拽出一段区域，就会打开 **Add Annotation** 视图。[Annotations](https://grafana.com/docs/reference/annotations?pg=grafana-4-6-released&plcmt=in-text) 文档已经更新，补充了这个新特性的细节。
 
 > 💡 **译注**：annotation 解决的是「图上的尖峰到底是谁干的」这个问题。监控曲线只能告诉你「2:14 延迟涨了」，说不清原因；annotation 把「2:10 发布了 v1.8.2」这条外部事实钉在同一个时间轴上，两个信号一对齐，因果就出来了。4.6 之前建标注要么走 API、要么在 dashboard 设置里填表单，操作成本高到没人愿意在事故当下用；改成面板内 CTRL/CMD + click 之后，标注才真正变成「随手记一笔」的动作。event 是单个时刻，region 是一段 `[from, to]` 区间——前者适合发布、重启这类瞬时动作，后者适合压测、故障持续期这类有始有终的窗口。
 
-{{< figure src="/images/posts/grafana/056-grafana-4-6-released/01-annotation.svg" caption="Annotation 的两种形态：CTRL/CMD + click 打出的 event 是时间轴上一根竖线，拖拽出的 region 是一段带起止时间的色块；两者都只是带时间戳的记录，由面板渲染成标记。" >}}
+![Annotation 的两种形态：CTRL/CMD + click 打出的 event 是时间轴上一根竖线，拖拽出的 region 是一段带起止时间的色块；两者都只是带时间戳的记录，由面板渲染成标记。](/images/posts/grafana/056-grafana-4-6-released/01-annotation.svg)
 
 ### Cloudwatch
 
-CloudWatch 现在支持[告警](/docs/alerting/rules/?pg=grafana-4-6-released&plcmt=in-text)。你现在可以为任意 CloudWatch metric 设置告警规则！
+CloudWatch 现在支持[告警](https://grafana.com/docs/alerting/rules/?pg=grafana-4-6-released&plcmt=in-text)。你现在可以为任意 CloudWatch metric 设置告警规则！
 
 ![CloudWatch 数据源的告警规则配置界面](https://a-us.storyblok.com/f/1022730/ab80011b2d/cloudwatch_alerting.png)
 
@@ -86,7 +86,7 @@ Grafana v4.6 现在内置了 PostgreSQL 的 datasource 插件。日志或指标�
 
 下图把这条改动的影响面画清楚：面板查询与后台告警评估走的是同一条代理路径，所以证书一出问题，两边会同时失败。
 
-{{< figure src="/images/posts/grafana/056-grafana-4-6-released/02-query-path.svg" caption="4.6 的取数与告警链路：面板请求经 Grafana 后端的 datasource proxy 转发到数据源，告警评估复用同一条路径；因此「默认校验 TLS」这一改动同时影响手动查询与后台告警。" >}}
+![4.6 的取数与告警链路：面板请求经 Grafana 后端的 datasource proxy 转发到数据源，告警评估复用同一条路径；因此「默认校验 TLS」这一改动同时影响手动查询与后台告警。](/images/posts/grafana/056-grafana-4-6-released/02-query-path.svg)
 
 ## 小改进
 
@@ -103,13 +103,13 @@ Grafana v4.6 现在内置了 PostgreSQL 的 datasource 插件。日志或指标�
 
 ## 下载
 
-下载链接与安装说明都在 [v4.6 下载页](/grafana/download?pg=grafana-4-6-released&plcmt=in-text)。
+下载链接与安装说明都在 [v4.6 下载页](https://grafana.com/grafana/download?pg=grafana-4-6-released&plcmt=in-text)。
 
 ## GrafanaCon EU 早鸟票即将结束
 
 [早鸟折扣](https://ti.to/grafanacon/grafanacon-eu/with/e1i8kk09ih8)很快就要结束了，但你还剩几天时间可以锁定更低的价格。我们会在 10 月 31 日关闭早鸟票，所以别等到最后一刻才去用这个折扣！
 
-另外，10 月 31 日之前仍然可以提交演讲。我们欢迎各种时长、技术与非技术的演讲。[现在就提交 CFP](/grafanacon-cfp?pg=grafana-4-6-released&plcmt=in-text)。
+另外，10 月 31 日之前仍然可以提交演讲。我们欢迎各种时长、技术与非技术的演讲。[现在就提交 CFP](https://grafana.com/grafanacon-cfp?pg=grafana-4-6-released&plcmt=in-text)。
 
 现在就抢早鸟票
 

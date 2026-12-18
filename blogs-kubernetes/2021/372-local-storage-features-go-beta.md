@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes 中的[「通用临时卷」](/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)与[「存储容量追踪」](/docs/concepts/storage/storage-capacity/)两个特性，在 Kubernetes 1.21 中晋升为 beta。配合 CSI external-provisioner 的[分布式供应支持](https://github.com/kubernetes-csi/external-provisioner#deployment-on-each-node)，那些管理节点本地存储的 Container Storage Interface（CSI）驱动的开发与部署都变得容易了很多。
+Kubernetes 中的[「通用临时卷」](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)与[「存储容量追踪」](https://kubernetes.io/docs/concepts/storage/storage-capacity/)两个特性，在 Kubernetes 1.21 中晋升为 beta。配合 CSI external-provisioner 的[分布式供应支持](https://github.com/kubernetes-csi/external-provisioner#deployment-on-each-node)，那些管理节点本地存储的 Container Storage Interface（CSI）驱动的开发与部署都变得容易了很多。
 
 这篇博客解释这类驱动以前是怎么工作的，以及用这些新特性可以把驱动做得多简单。
 
@@ -32,7 +32,7 @@ Kubernetes 中的[「通用临时卷」](/docs/concepts/storage/ephemeral-volume
 
 ### 需要一个中心组件
 
-第一个问题是卷供应：它是通过 Kubernetes 控制面处理的。必须有某个组件对 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）做出反应并创建卷。通常这由一个中心部署的 [CSI external-provisioner](https://kubernetes-csi.github.io/docs/external-provisioner.html) 加上一个随后连接存储后端的 CSI 驱动组件来完成。但对于本地存储，根本不存在这样的后端。
+第一个问题是卷供应：它是通过 Kubernetes 控制面处理的。必须有某个组件对 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）做出反应并创建卷。通常这由一个中心部署的 [CSI external-provisioner](https://kubernetes-csi.github.io/docs/external-provisioner.html) 加上一个随后连接存储后端的 CSI 驱动组件来完成。但对于本地存储，根本不存在这样的后端。
 
 TopoLVM 的解法是让它自己的各个组件通过 Kubernetes API server 互相通信——创建自定义资源，然后各自对其做出反应。于是，尽管 TopoLVM 基于 CSI 这个与具体容器编排器无关的标准，它却只能在 Kubernetes 上工作。
 
@@ -46,12 +46,11 @@ TopoLVM 和 PMEM-CSI 都用 scheduler extender 解决了这个问题。这确实
 
 ### 重新调度
 
-本地存储的一个常见用途是临时空间（scratch space）。对于这种用途，比持久卷更合适的是随 Pod 创建、随 Pod 销毁的临时卷。最初用 CSI 驱动支持临时卷的 API（因此被称为 [「*CSI* 临时卷」](/docs/concepts/storage/ephemeral-volumes/#csi-ephemeral-volumes)）是[为轻量卷设计的](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/20190122-csi-inline-volumes.md)——那种卷创建基本不会失败。它的卷创建发生在 Pod 已经永久调度到某个节点之后，与传统的供应方式（先尝试创建卷，再把 Pod 调度到节点上）正好相反。CSI 驱动必须专门修改才能支持「CSI 临时卷」，TopoLVM 和 PMEM-CSI 都做了这个改造。但由于该特性在 Kubernetes 中的设计，一旦节点上的存储容量耗尽，Pod 可能永久卡住。scheduler extender 试图避免这种情况，但没法做到 100% 可靠。
+本地存储的一个常见用途是临时空间（scratch space）。对于这种用途，比持久卷更合适的是随 Pod 创建、随 Pod 销毁的临时卷。最初用 CSI 驱动支持临时卷的 API（因此被称为 [「*CSI* 临时卷」](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#csi-ephemeral-volumes)）是[为轻量卷设计的](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/20190122-csi-inline-volumes.md)——那种卷创建基本不会失败。它的卷创建发生在 Pod 已经永久调度到某个节点之后，与传统的供应方式（先尝试创建卷，再把 Pod 调度到节点上）正好相反。CSI 驱动必须专门修改才能支持「CSI 临时卷」，TopoLVM 和 PMEM-CSI 都做了这个改造。但由于该特性在 Kubernetes 中的设计，一旦节点上的存储容量耗尽，Pod 可能永久卡住。scheduler extender 试图避免这种情况，但没法做到 100% 可靠。
 
 下图对比了这两种供应思路：
 
-{{< figure src="/images/posts/kubernetes/372-local-storage-features-go-beta/02-provisioning-compare.svg"
-    caption="把「中心协调」换成「各自发布状态 + 调度器读状态」，是 1.21 这两个特性共同的思路。" >}}
+![把「中心协调」换成「各自发布状态 + 调度器读状态」，是 1.21 这两个特性共同的思路。](/images/posts/kubernetes/372-local-storage-features-go-beta/02-provisioning-compare.svg)
 
 ## Kubernetes 1.21 中的增强
 
@@ -61,16 +60,15 @@ TopoLVM 和 PMEM-CSI 都用 scheduler extender 解决了这个问题。这确实
 
 ### 存储容量追踪
 
-scheduler extender 仍然需要某种办法来了解每个节点上的容量。PMEM-CSI 在 v0.9.0 切换到分布式供应时，是通过查询本地驱动容器暴露的 metrics 数据来实现的。但彻底消除对 scheduler extender 的需求对用户也更好，因为驱动部署会变得更简单。[存储容量追踪](/docs/concepts/storage/storage-capacity/)（[1.19 引入](/blog/2020/09/01/ephemeral-volumes-with-storage-capacity-tracking/)，1.21 晋升 beta）实现了这一点。它的做法是把容量信息发布到 `CSIStorageCapacity` 对象里。调度器自己用这些信息过滤掉不合适的节点。由于信息可能不够新，Pod 仍有可能被分配到存储不足的节点，只是概率更低；等信息刷新之后，该 Pod 的下一轮调度尝试应该会成功。
+scheduler extender 仍然需要某种办法来了解每个节点上的容量。PMEM-CSI 在 v0.9.0 切换到分布式供应时，是通过查询本地驱动容器暴露的 metrics 数据来实现的。但彻底消除对 scheduler extender 的需求对用户也更好，因为驱动部署会变得更简单。[存储容量追踪](https://kubernetes.io/docs/concepts/storage/storage-capacity/)（[1.19 引入](https://kubernetes.io/blog/2020/09/01/ephemeral-volumes-with-storage-capacity-tracking/)，1.21 晋升 beta）实现了这一点。它的做法是把容量信息发布到 `CSIStorageCapacity` 对象里。调度器自己用这些信息过滤掉不合适的节点。由于信息可能不够新，Pod 仍有可能被分配到存储不足的节点，只是概率更低；等信息刷新之后，该 Pod 的下一轮调度尝试应该会成功。
 
 ### 通用临时卷
 
-所以 CSI 驱动仍然需要具备从糟糕调度决策中恢复的能力，而这对「CSI 临时卷」来说被证明是无法实现的。[「*通用*临时卷」](/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)是 1.21 中晋升 beta 的另一个特性，它没有这个限制。该特性新增了一个控制器，按 Pod 的生命周期创建并管理 PVC，因此正常的恢复机制对它们同样有效。已有的存储驱动无需为这个新场景增加任何新逻辑，就能处理这些 PVC。
+所以 CSI 驱动仍然需要具备从糟糕调度决策中恢复的能力，而这对「CSI 临时卷」来说被证明是无法实现的。[「*通用*临时卷」](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)是 1.21 中晋升 beta 的另一个特性，它没有这个限制。该特性新增了一个控制器，按 Pod 的生命周期创建并管理 PVC，因此正常的恢复机制对它们同样有效。已有的存储驱动无需为这个新场景增加任何新逻辑，就能处理这些 PVC。
 
 下图示意容量追踪的路径：
 
-{{< figure src="/images/posts/kubernetes/372-local-storage-features-go-beta/01-capacity-tracking.svg"
-    caption="本地 CSI 驱动按节点发布容量，调度器读取 CSIStorageCapacity 过滤节点，再由每节点一个的 external-provisioner 就地建卷。" >}}
+![本地 CSI 驱动按节点发布容量，调度器读取 CSIStorageCapacity 过滤节点，再由每节点一个的 external-provisioner 就地建卷。](/images/posts/kubernetes/372-local-storage-features-go-beta/01-capacity-tracking.svg)
 
 > 💡 **译注**：为什么把容量写成 `CSIStorageCapacity` 对象就能替掉 scheduler extender？关键在于「谁是数据的所有者」。extender 是把驱动插进调度流程里回答问题，这意味着驱动的部署必须知道 kube-scheduler 的地址、证书、以及集群特有的调度配置，跨集群就不可移植。而 `CSIStorageCapacity` 只是 API server 里的普通对象，驱动负责写、调度器负责读，中间靠标准的 watch 机制解耦，双方都不需要知道对方在哪。代价是信息有延迟——这也是原文特别说明「Pod 仍可能被分到容量不足的节点，只是概率更低」的原因。
 
@@ -88,7 +86,7 @@ scheduler extender 仍然需要某种办法来了解每个节点上的容量。P
 
 ## 启用新特性与下一步
 
-随着这些特性在 1.21 中进入 beta，启用它们不需要任何额外操作。通用临时卷在 CSI 驱动不做改动的情况下也能工作。更多信息见[文档](/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)以及之前那篇[相关博客](/blog/2020/09/01/ephemeral-volumes-with-storage-capacity-tracking/)。从 alpha 到 beta，API 完全没有变化。
+随着这些特性在 1.21 中进入 beta，启用它们不需要任何额外操作。通用临时卷在 CSI 驱动不做改动的情况下也能工作。更多信息见[文档](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes)以及之前那篇[相关博客](https://kubernetes.io/blog/2020/09/01/ephemeral-volumes-with-storage-capacity-tracking/)。从 alpha 到 beta，API 完全没有变化。
 
 对于另外两个特性，external-provisioner 的文档说明了 CSI 驱动开发者必须如何修改驱动的部署方式，以支持[存储容量追踪](https://github.com/kubernetes-csi/external-provisioner#capacity-support)与[分布式供应](https://github.com/kubernetes-csi/external-provisioner#deployment-on-each-node)。这两个特性相互独立，因此只启用其中一个也没问题。
 

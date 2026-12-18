@@ -46,7 +46,7 @@ RangeStream 的大部分工作是由一位相对较新的 etcd 贡献者 [Jeffre
 
 下图对比了两种读取大结果集的方式：
 
-{{< figure src="/images/posts/kubernetes/737-etcd-370-beta/01-range-stream.svg" caption="Range 要等服务端备齐完整结果集才返回，RangeStream 则按块推送，客户端的缓冲内存从「取决于结果集大小」变成「取决于块大小」。" >}}
+![Range 要等服务端备齐完整结果集才返回，RangeStream 则按块推送，客户端的缓冲内存从「取决于结果集大小」变成「取决于块大小」。](/images/posts/kubernetes/737-etcd-370-beta/01-range-stream.svg)
 
 ## 移除 v2store
 

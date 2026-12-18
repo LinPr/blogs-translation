@@ -54,9 +54,9 @@ Bug 修复：
 
 [**Grafana | DigitalOcean Marketplace**](https://marketplace.digitalocean.com/apps/grafana)：Grafana 是新的 DigitalOcean Marketplace 上首批 1-click App 之一。
 
-[**为什么你应该把 Grafana 和 OCI 一起用**](https://blogs.oracle.com/developers/why-you-should-be-using-grafana-with-oci)：我们最近宣布了 [Oracle Cloud Infrastructure as a Data Source for Grafana](/blog/2019/02/25/oracle-cloud-infrastructure-as-a-data-source-for-grafana/?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text) 的发布。在 Oracle 博客的后续文章里，Todd Sharp 讲了他在 Grafana 里做出第一块 OCI dashboard 时立刻感受到的好处，以及你为什么该用起来。
+[**为什么你应该把 Grafana 和 OCI 一起用**](https://blogs.oracle.com/developers/why-you-should-be-using-grafana-with-oci)：我们最近宣布了 [Oracle Cloud Infrastructure as a Data Source for Grafana](https://grafana.com/blog/2019/02/25/oracle-cloud-infrastructure-as-a-data-source-for-grafana/?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text) 的发布。在 Oracle 博客的后续文章里，Todd Sharp 讲了他在 Grafana 里做出第一块 OCI dashboard 时立刻感受到的好处，以及你为什么该用起来。
 
-[**New City Energy 如何用 Grafana 支撑可持续性**](/blog/2019/03/14/how-new-city-energy-is-supporting-sustainability-with-grafana/?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text)：在这场 GrafanaCon EU 2018 的演讲里，Andrew Rodgers 展示了 Grafana 如何帮助华盛顿特区降低能源成本与碳足迹。
+[**New City Energy 如何用 Grafana 支撑可持续性**](https://grafana.com/blog/2019/03/14/how-new-city-energy-is-supporting-sustainability-with-grafana/?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text)：在这场 GrafanaCon EU 2018 的演讲里，Andrew Rodgers 展示了 Grafana 如何帮助华盛顿特区降低能源成本与碳足迹。
 
 [**IoT 的远程监控与告警**](https://cloud.google.com/solutions/remote-monitoring-and-alerting-for-iot)：学习如何用 Google Cloud Platform、Prometheus 和 Grafana 为 IoT 设备搭建远程监控与告警。
 
@@ -64,7 +64,7 @@ Bug 修复：
 
 [**Prometheus：用 Ansible 搭 RTFM 博客监控——Grafana、Loki 与 promtail**](https://rtfm.co.ua/en/prometheus-rtfm-blog-monitoring-set-up-with-ansible-grafana-loki-and-promtail/)：在这篇文章里，[setevoy](https://rtfm.co.ua/en/about-2/) 描述了 Prometheus、node\_exporter、Grafana、Loki 与 promtail 的搭建过程。他还列出了过程中遇到的一些小问题以及他所做的排查，好让别人轻松一点。
 
-[**[视频] 用 Prometheus 与 Grafana 监控 Open Liberty**](https://blog.sebastian-daschner.com/entries/openliberty-monitoring-prometheus-grafana)：学习如何用 Prometheus 和 Grafana 给 Open Liberty 实例加上监控。视频里讲了如何配置 Open Liberty，以及如何在 Kubernetes 集群里把该实例和数据库、Prometheus 一起跑起来。然后看一份示例 Grafana dashboard，你可以轻松[导入](/dashboards/9595?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text)它来可视化这些数据。
+[**[视频] 用 Prometheus 与 Grafana 监控 Open Liberty**](https://blog.sebastian-daschner.com/entries/openliberty-monitoring-prometheus-grafana)：学习如何用 Prometheus 和 Grafana 给 Open Liberty 实例加上监控。视频里讲了如何配置 Open Liberty，以及如何在 Kubernetes 集群里把该实例和数据库、Prometheus 一起跑起来。然后看一份示例 Grafana dashboard，你可以轻松[导入](https://grafana.com/dashboards/9595?pg=timeshiftgrafanabuzz-1w-issue-81&plcmt=in-text)它来可视化这些数据。
 
 [**如何上手用 CrateDB 与 Grafana 可视化时序数据**](https://dzone.com/articles/how-to-get-started-using-cratedb-and-grafana-to-vi)：这是一份让 CrateDB 与 Grafana 跑起来的快速演练。几分钟内你就能学会安装 CrateDB 与 Grafana、生成一些数据、添加 PostgreSQL 数据源，并把生成的数据可视化到一块新的 Grafana dashboard 上。
 

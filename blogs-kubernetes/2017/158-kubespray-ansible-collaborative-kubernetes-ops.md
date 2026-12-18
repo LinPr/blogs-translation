@@ -26,7 +26,7 @@
 
 让 Kubernetes 在运维上足够强健，是一个被广泛认同的优先事项，我一直在跟踪这个项目周边的各种部署尝试。[处于孵化阶段的 Kubespray 项目](https://github.com/kubernetes-incubator/kubespray)对我而言格外有意思，因为它使用广受欢迎的 Ansible 工具集，在云上与物理目标上都能构建出强健、可升级的集群。我相信，使用运维人员熟悉的工具，能让我们的社区成长起来。
 
-我们很兴奋地看到 Kubespray 所支持平台的广度，以及它处理各种选项的能力——比如集成 Ceph 以支持 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 的持久化，以及用 Helm 简化应用上架。这些补充让我们得以完整接入 [OpenStack Helm charts](https://github.com/att-comdev/openstack-helm)（[演示视频](https://www.youtube.com/watch?v=wZ0vMrdx4a4&list=PLXPBeIrpXjfjabMbwYyDULOX3kZmlxEXK&index=2)）。
+我们很兴奋地看到 Kubespray 所支持平台的广度，以及它处理各种选项的能力——比如集成 Ceph 以支持 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 的持久化，以及用 Helm 简化应用上架。这些补充让我们得以完整接入 [OpenStack Helm charts](https://github.com/att-comdev/openstack-helm)（[演示视频](https://www.youtube.com/watch?v=wZ0vMrdx4a4&list=PLXPBeIrpXjfjabMbwYyDULOX3kZmlxEXK&index=2)）。
 
 通过与上游源码合作、而不是另造一套安装脚本，我们获得了更大社区带来的好处。这需要额外的开发投入；但我们相信，帮助分享运维实践会让整个社区更强。这也正是 [SIG-Cluster Ops](https://github.com/kubernetes/community/tree/master/sig-cluster-ops) 背后的动机。
 
@@ -80,7 +80,7 @@ rebar deployments create [contents from cluster01 file]
 
 下图是这段 JSON 到集群的流转路径——三个 `rebar` 命令各自负责一层对象，Kubespray 负责最后一跳：
 
-{{< figure src="/images/posts/kubernetes/158-kubespray-ansible-collaborative-kubernetes-ops/01-deploy-flow.svg" caption="从 JSON 到集群的四段职责：Multideploy.sh 把集群定义翻译成 rebar 命令，Digital Rebar 依次创建 provider / tenant / deployment 并申请节点，SSH 就绪后交给 Kubespray 的 Ansible playbook 完成安装。" >}}
+![从 JSON 到集群的四段职责：Multideploy.sh 把集群定义翻译成 rebar 命令，Digital Rebar 依次创建 provider / tenant / deployment 并申请节点，SSH 就绪后交给 Kubespray 的 Ansible playbook 完成安装。](/images/posts/kubernetes/158-kubespray-ansible-collaborative-kubernetes-ops/01-deploy-flow.svg)
 
 > 💡 **译注**：这里为什么强调「用运维人员熟悉的工具」而不是「造一个更好的部署器」？因为 Kubernetes 集群安装本质上是把一堆机器配置到某种期望状态，而 Ansible 的幂等 playbook 模型天生适合描述这件事，运维人员已有心智模型和排障经验。换一套新 DSL 意味着所有运维要重新学习如何定位失败步骤——这就是作者说的「一致性」成本，它不在代码里，而在人的经验里。
 

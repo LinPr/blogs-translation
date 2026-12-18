@@ -20,13 +20,13 @@
 
 ---
 
-四个月前我才刚写过一篇[关于 Prometheus histogram 的博客](/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text)。当时我预告了准备在（线上的）KubeCon Europe 2020 做的演讲。8 月 20 日，这场演讲终于讲完了。它也补全了上一篇博客里提到的 histogram 演讲三部曲。推荐的观看顺序如下：
+四个月前我才刚写过一篇[关于 Prometheus histogram 的博客](https://grafana.com/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text)。当时我预告了准备在（线上的）KubeCon Europe 2020 做的演讲。8 月 20 日，这场演讲终于讲完了。它也补全了上一篇博客里提到的 histogram 演讲三部曲。推荐的观看顺序如下：
 
 1. [Secret History of Prometheus Histograms](https://fosdem.org/2020/schedule/event/histograms/)。FOSDEM，比利时布鲁塞尔。
 2. [Prometheus Histograms – Past, Present, and Future](https://promcon.io/2019-munich/talks/prometheus-histograms-past-present-and-future/)。PromCon，德国慕尼黑。
 3. [Better Histograms For Prometheus](https://kccnceu20.sched.com/event/ZekL/better-histograms-for-prometheus-bjorn-rabenstein-grafana-labs)。KubeCon EU，线上，任何地方。
 
-这场演讲谈的是 [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text) histogram 一个（但愿是）光明的未来——在那个未来里，我们许多人再熟悉不过的那些现存问题都已经被解决。为了拿出一个「更好的 histogram」方案，我基于 Grafana Labs Cortex 集群的真实生产数据做了相当认真的研究。目前我正在把提案整理成一份干净的文稿，准备提交给 Prometheus 社区做进一步讨论。在此之前，你可以在 [YouTube](https://www.youtube.com/watch?v=HG7uzON-IDM) 上看我的 KubeCon 演讲，或者看看[这个 GitHub 仓库](https://github.com/beorn7/histogram_experiments)——我把结果以粗略的形式收集在那里。
+这场演讲谈的是 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text) histogram 一个（但愿是）光明的未来——在那个未来里，我们许多人再熟悉不过的那些现存问题都已经被解决。为了拿出一个「更好的 histogram」方案，我基于 Grafana Labs Cortex 集群的真实生产数据做了相当认真的研究。目前我正在把提案整理成一份干净的文稿，准备提交给 Prometheus 社区做进一步讨论。在此之前，你可以在 [YouTube](https://www.youtube.com/watch?v=HG7uzON-IDM) 上看我的 KubeCon 演讲，或者看看[这个 GitHub 仓库](https://github.com/beorn7/histogram_experiments)——我把结果以粗略的形式收集在那里。
 
 在演讲里，我列了一份愿望清单，写的是我们希望新 histogram 具备哪些性质。
 
@@ -44,9 +44,9 @@
 
 原文说这项改动要「从 instrumentation 经 exposition 和存储一直到查询」贯穿整条栈，画出来是这样——新 histogram 不是某一个组件的局部改动：
 
-{{< figure src="/images/posts/grafana/484-kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus/01-stack.svg" caption="新 histogram 的改动范围：instrumentation、exposition、TSDB 存储与查询任何一层没跟上，稀疏编码的收益就传不到终点。" >}}
+![新 histogram 的改动范围：instrumentation、exposition、TSDB 存储与查询任何一层没跟上，稀疏编码的收益就传不到终点。](/images/posts/grafana/484-kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus/01-stack.svg)
 
-*在 Grafana Labs 社区里了解更多关于 [Prometheus](/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text) 的内容，并在[这里](/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text)了解 Grafana Labs 在 KubeCon + CloudNativeCon EU 上的全部演讲。*
+*在 Grafana Labs 社区里了解更多关于 [Prometheus](https://grafana.com/categories/prometheus/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text) 的内容，并在[这里](https://grafana.com/blog/2020/08/14/kubecon--cloudnativecon-preview-grafana-labs-team-members-talk-about-prometheus-cortex-and-openmetrics/?pg=kubecon-cloudnativecon-eu-recap-better-histograms-for-prometheus&plcmt=in-text)了解 Grafana Labs 在 KubeCon + CloudNativeCon EU 上的全部演讲。*
 
 ---
 

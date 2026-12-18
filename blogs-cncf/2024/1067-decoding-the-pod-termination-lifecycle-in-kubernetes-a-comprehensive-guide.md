@@ -43,8 +43,7 @@ SIGTERM 信号是一个指示：容器内的进程应当停止。这些进程有
 
 下面是优雅终止的时间序列图：
 
-{{< figure src="/images/posts/cncf/1067-decoding-the-pod-termination-lifecycle-in-kubernetes-a-comprehensive-guide/01-termination-timeline.svg"
-    caption="Pod 终止的时序：preStop 与 SIGTERM 共享同一个宽限期预算，预算耗尽后由 SIGKILL 强制收尾。" >}}
+![Pod 终止的时序：preStop 与 SIGTERM 共享同一个宽限期预算，预算耗尽后由 SIGKILL 强制收尾。](/images/posts/cncf/1067-decoding-the-pod-termination-lifecycle-in-kubernetes-a-comprehensive-guide/01-termination-timeline.svg)
 
 `preStop` 钩子在容器被终止之前执行。
 

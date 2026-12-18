@@ -49,8 +49,7 @@ Beta 版本提供了自动插桩的基础能力，包含以下关键特性：
 
 下图示意一次请求在 eBPF 自动插桩下被观测的路径：
 
-{{< figure src="/images/posts/cncf/1132-announcing-the-beta-release-of-opentelemetry-go-auto-instrumentation-using-ebpf/01-ebpf-flow.svg"
-    caption="eBPF 探针挂在用户态函数边界上读取参数与返回值，组装成 Span 后经 OTLP 发给后端；应用本身既不感知 SDK，也不需要重新编译。" >}}
+![eBPF 探针挂在用户态函数边界上读取参数与返回值，组装成 Span 后经 OTLP 发给后端；应用本身既不感知 SDK，也不需要重新编译。](/images/posts/cncf/1132-announcing-the-beta-release-of-opentelemetry-go-auto-instrumentation-using-ebpf/01-ebpf-flow.svg)
 
 ## 走向稳定
 

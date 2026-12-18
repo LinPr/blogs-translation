@@ -13,7 +13,7 @@
 - 官方对社区状态给出的判断很直接：ClickHouse 已成为「值得专门讲一场、至少也要拿来比较或引用」的常见数据库产品，而[两年前](https://clickhouse.com/blog/click-house-at-percona-live-2017)大家还在问「ClickHouse 是个啥」。
 - 全场与 ClickHouse 相关的演讲覆盖六七个方向：与 MariaDB ColumnStore 的列式对比、ClickHouse 新版本为何更快、入门教程、基于 ClickHouse 源码的 TiFlash、MySQL 数据复制到分析系统、时序存储选型、以及一个真实落地案例。
 - VirtualHealth 的 Alexey Rubin 结论：ClickHouse 明显更快，MariaDB ColumnStore 对 MySQL 用户更熟悉。
-- PingCAP 的 Ruoxi Sun 介绍 TiFlash——基于 ClickHouse 源码的 TiDB 列式分析扩展，提供类似 [MergeTree](/docs/en/engines/table-engines/mergetree-family/mergetree/) 的表引擎、挂到 TiDB 复制链路、并带面向近期更新的行式内存缓存；当时 PingCAP **没有开源计划**。
+- PingCAP 的 Ruoxi Sun 介绍 TiFlash——基于 ClickHouse 源码的 TiDB 列式分析扩展，提供类似 [MergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree/) 的表引擎、挂到 TiDB 复制链路、并带面向近期更新的行式内存缓存；当时 PingCAP **没有开源计划**。
 
 ## 导读
 
@@ -35,7 +35,7 @@
 
 ![2019-percona-live-3.jpeg](https://clickhouse.com/uploads/2019_percona_live_3_1e5bfcf029.jpeg)
 
-来自 PingCAP 的 Ruoxi Sun 介绍了 TiFlash——基于 ClickHouse 源码、面向 TiDB 分析场景的列式扩展。基本上，它提供了一个类似 [MergeTree](/docs/en/engines/table-engines/mergetree-family/mergetree/) 的表引擎，该引擎接入了 TiDB 的复制链路，并带有一个面向近期更新的、对行式友好的内存缓存。遗憾的是，PingCAP 当时并没有把 TiFlash 开源的打算。[幻灯片](https://www.percona.com/live/19/sites/default/files/slides/Making%20HTAP%20Real%20with%20TiFlash%20--%20A%20TiDB%20Native%20Columnar%20Extension%20-%20FileId%20-%20174070.pdf)。
+来自 PingCAP 的 Ruoxi Sun 介绍了 TiFlash——基于 ClickHouse 源码、面向 TiDB 分析场景的列式扩展。基本上，它提供了一个类似 [MergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree/) 的表引擎，该引擎接入了 TiDB 的复制链路，并带有一个面向近期更新的、对行式友好的内存缓存。遗憾的是，PingCAP 当时并没有把 TiFlash 开源的打算。[幻灯片](https://www.percona.com/live/19/sites/default/files/slides/Making%20HTAP%20Real%20with%20TiFlash%20--%20A%20TiDB%20Native%20Columnar%20Extension%20-%20FileId%20-%20174070.pdf)。
 
 ![2019-percona-live-4.jpeg](https://clickhouse.com/uploads/2019_percona_live_4_16f9e05dec.jpeg)
 

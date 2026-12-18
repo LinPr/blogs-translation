@@ -51,13 +51,13 @@ Kubernetes v1.36 的改进同时落在 client-go 和 kube-controller-manager 中
 
 这些控制器都作用于 Pod，而 Pod 在多数集群里争用最激烈。对这些控制器而言改动默认开启，可以通过把 `StaleControllerConsistency<API type>` 特性门控设为 `false` 来对指定控制器关闭。例如要关闭 DaemonSet 控制器的该特性，就把特性门控 `StaleControllerConsistencyDaemonSet` 设为 `false`。
 
-相关特性门控开启后，控制器在动手前会先检查缓存的[最新 resource version](/docs/reference/using-api/api-concepts/#resource-versions)。如果缓存的最新 resource version 低于控制器为该对象写入 API server 的版本，控制器就不动手。原因是它的缓存已经过期，不掌握集群状态的最新信息。
+相关特性门控开启后，控制器在动手前会先检查缓存的[最新 resource version](https://kubernetes.io/docs/reference/using-api/api-concepts/#resource-versions)。如果缓存的最新 resource version 低于控制器为该对象写入 API server 的版本，控制器就不动手。原因是它的缓存已经过期，不掌握集群状态的最新信息。
 
 > 💡 **译注**：这里的关键是「读己之写」（read your own writes）——控制器刚把期望状态写进 API server，紧接着从缓存读回来的却可能是写入之前的旧版本。Kubernetes 用 resource version 而不是时间戳来比较，是因为 RV 由 etcd 单调递增分配，天然反映写入先后，不受节点间时钟偏差影响。判断「缓存是否可靠」因此变成一个简单的整数比较，而不是猜「大概同步好了吧」。
 
 下图是一次「写入 → 判定」的时序：
 
-{{< figure src="/images/posts/kubernetes/723-kubernetes-v1-36-staleness-mitigation-for-controllers/01-rv-check.svg" caption="控制器写入对象后记下返回的 resource version，informer 缓存随后才通过 watch 追上来；追平之前 EnsureReady 返回 false，本轮调谐被跳过。" >}}
+![控制器写入对象后记下返回的 resource version，informer 缓存随后才通过 watch 追上来；追平之前 EnsureReady 返回 false，本轮调谐被跳过。](/images/posts/kubernetes/723-kubernetes-v1-36-staleness-mitigation-for-controllers/01-rv-check.svg)
 
 ### 供 informer 作者使用
 
@@ -96,7 +96,7 @@ UID 用于区分同名但不同的对象，例如对象被删除后又重建。`
 
 ### 指标
 
-v1.36 为 kube-controller-manager 增加了以下 [alpha 指标](/docs/reference/instrumentation/metrics/#list-of-alpha-kubernetes-metrics)：
+v1.36 为 kube-controller-manager 增加了以下 [alpha 指标](https://kubernetes.io/docs/reference/instrumentation/metrics/#list-of-alpha-kubernetes-metrics)：
 
 `stale_sync_skips_total`：控制器因缓存陈旧而跳过同步的次数。该指标为每个使用陈旧状态缓解特性的控制器暴露，subsystem 即该控制器名。
 

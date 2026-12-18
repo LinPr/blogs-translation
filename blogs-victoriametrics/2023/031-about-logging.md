@@ -21,11 +21,11 @@
 
 ---
 
-你们中的大多数人通过 [VictoriaMetrics](/products/victoriametrics/) 认识我们——那是我们的开源 time series 数据库与监控方案。指标是我们的「本行」；但作为工程师，我们过去也被现代日志系统惹得够呛，它们往往制造更多复杂度，而不是消除复杂度。
+你们中的大多数人通过 [VictoriaMetrics](https://victoriametrics.com/products/victoriametrics/) 认识我们——那是我们的开源 time series 数据库与监控方案。指标是我们的「本行」；但作为工程师，我们过去也被现代日志系统惹得够呛，它们往往制造更多复杂度，而不是消除复杂度。
 
 本文讨论日志是什么、为什么重要（作为复习或简要介绍），我们为什么产生与收集日志，以及随之而来的成本。
 
-本文还会剖析我们为什么、以及如何打造出梦想中的[日志管理方案](/products/victorialogs/)！
+本文还会剖析我们为什么、以及如何打造出梦想中的[日志管理方案](https://victoriametrics.com/products/victorialogs/)！
 
 ## **日志是什么，日志管理是什么？**
 
@@ -160,7 +160,7 @@ VictoriaLogs 针对高负载做了优化：它能在单个节点上高效存储�
 
 ## **总结**
 
-通过 [VictoriaLogs](/products/victorialogs/) 我们打造出了梦想中的日志管理方案：
+通过 [VictoriaLogs](https://victoriametrics.com/products/victorialogs/) 我们打造出了梦想中的日志管理方案：
 
 一个用户友好且成本高效的日志数据库，我们希望与用户社区一起持续改进它，就像我们对 VictoriaMetrics 所做的那样。
 

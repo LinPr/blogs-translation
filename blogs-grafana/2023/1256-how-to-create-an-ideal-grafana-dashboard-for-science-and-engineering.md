@@ -23,15 +23,15 @@
 
 *Mikhail Volkov 是 Volkov Labs 的创始人兼 CEO，他们为 Grafana 开发开源与商业插件。*
 
-我们成为今年 [Grafana Golden Grot Awards](/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt) [决赛入围者](/blog/2023/05/01/help-choose-the-golden-grot-awards-winners/?pg=blog&plcmt=body-txt)（这个奖项旨在表彰那些创造出色仪表盘的 Grafana 社区成员）的旅程，始于 COVID-19 疫情爆发前夕两兄弟之间的一次对话。一位是科学软件、计算机视觉与嵌入式系统开发者，另一位是核材料科学家。两人都想从根本上改变科学家与工程师开展实验、分析数据、分享与可视化结果的方式。
+我们成为今年 [Grafana Golden Grot Awards](https://grafana.com/about/events/grafanacon/2023/golden-grot-awards/?pg=blog&plcmt=body-txt) [决赛入围者](https://grafana.com/blog/2023/05/01/help-choose-the-golden-grot-awards-winners/?pg=blog&plcmt=body-txt)（这个奖项旨在表彰那些创造出色仪表盘的 Grafana 社区成员）的旅程，始于 COVID-19 疫情爆发前夕两兄弟之间的一次对话。一位是科学软件、计算机视觉与嵌入式系统开发者，另一位是核材料科学家。两人都想从根本上改变科学家与工程师开展实验、分析数据、分享与可视化结果的方式。
 
 最终，Christopher 与 Kevin Field 在各自的地下室里创立了 Theia Scientific, LLC，想利用人工智能（AI）与机器学习（ML）的最新进展，为科学与工程实验自动化图像分析与数据量化。
 
-一年之后，Theia Scientific 与 Volkov Labs 合作，打造了[一个由 Grafana](/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=blog&plcmt=body-txt) 驱动的[自适应科学可观测性平台](/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=blog&plcmt=body-txt)，用于运行前沿的 AI/ML 模型并监控其性能。
+一年之后，Theia Scientific 与 Volkov Labs 合作，打造了[一个由 Grafana](https://grafana.com/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=blog&plcmt=body-txt) 驱动的[自适应科学可观测性平台](https://grafana.com/blog/2022/04/29/how-theia-scientific-and-volkov-labs-use-grafana-and-ai-to-analyze-scientific-images/?pg=blog&plcmt=body-txt)，用于运行前沿的 AI/ML 模型并监控其性能。
 
 这次合作产出了你在这里看到的这面漂亮仪表盘（图 1），我们以此参加了 Golden Grot Awards 的专业仪表盘类别评选。
 
-它包含五个不同的数据源、多个由社区维护的[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)，并混合了原生与自定义可视化，让科学家与工程师能实时观测他们的 AI 模型与实验。（想看我们仪表盘的实际运行？请查看我们在 GrafanaCON 的演讲[「用 Grafana 与机器学习做实时显微图像分析」](/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)。）
+它包含五个不同的数据源、多个由社区维护的[插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)，并混合了原生与自定义可视化，让科学家与工程师能实时观测他们的 AI 模型与实验。（想看我们仪表盘的实际运行？请查看我们在 GrafanaCON 的演讲[「用 Grafana 与机器学习做实时显微图像分析」](https://grafana.com/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=blog&plcmt=body-txt)。）
 
 在本文中，我们将重点介绍这面仪表盘的不同特性，并解释它们为什么对可观测性有价值。
 
@@ -85,11 +85,11 @@ Vision 面板一个有用的功能是：框的颜色与不透明度（见图 6�
 
 ### 表格可视化
 
-上面第二行最左的面板是一个原生 [Table](/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt) 可视化，显示 Vision 面板中所展示图像里检测到的所有对象类别，以及每个类别的平均置信度与计数。这是针对当前显示在 Vision 面板中的那一张图的；但实时采集实际上是随时间流过的图像流，也就是视频。
+上面第二行最左的面板是一个原生 [Table](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt) 可视化，显示 Vision 面板中所展示图像里检测到的所有对象类别，以及每个类别的平均置信度与计数。这是针对当前显示在 Vision 面板中的那一张图的；但实时采集实际上是随时间流过的图像流，也就是视频。
 
 ### 热力图面板
 
-一段视频本质上是一个**时间序列数据的快照容器**，只不过数据类型恰好是强度值的二维热力图，也就是图像。[Grafana 的本职就是观测并可视化时间序列数据流](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)，所以第二行从左数第二个面板，是 AI/ML 模型对所有特征检测置信度的[热力图](/docs/grafana/latest/panels-visualizations/visualizations/heatmap/?pg=blog&plcmt=body-txt)。随着模型随时间变得更有信心，我们看到热力图变深、更集中到 80% 附近。
+一段视频本质上是一个**时间序列数据的快照容器**，只不过数据类型恰好是强度值的二维热力图，也就是图像。[Grafana 的本职就是观测并可视化时间序列数据流](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)，所以第二行从左数第二个面板，是 AI/ML 模型对所有特征检测置信度的[热力图](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/heatmap/?pg=blog&plcmt=body-txt)。随着模型随时间变得更有信心，我们看到热力图变深、更集中到 80% 附近。
 
 ### 特征计数时间序列面板
 
@@ -97,7 +97,7 @@ Vision 面板一个有用的功能是：框的颜色与不透明度（见图 6�
 
 ### 对比度直方图
 
-这个面板（图 8）位于图 1 第二行的最右侧。它展示了另一种可视化，为调节图像处理条件以获得最优图像分析提供有用的反馈。对比度[直方图](/docs/grafana-cloud/introduction/histograms/?pg=blog&plcmt=body-txt)是一个条形面板，使用 Theia API 数据源。该数据的 endpoint 经过了高度优化，以避免阻塞仪表盘中其他面板的更新，同时仍能为用户产出有意义的信息。
+这个面板（图 8）位于图 1 第二行的最右侧。它展示了另一种可视化，为调节图像处理条件以获得最优图像分析提供有用的反馈。对比度[直方图](https://grafana.com/docs/grafana-cloud/introduction/histograms/?pg=blog&plcmt=body-txt)是一个条形面板，使用 Theia API 数据源。该数据的 endpoint 经过了高度优化，以避免阻塞仪表盘中其他面板的更新，同时仍能为用户产出有意义的信息。
 
 对比度直方图在显微学以及任何处理图像数据的科学实验中都是无价的可视化。Acquisition 面板抽屉可以从左侧滑出，当用户通过仪表盘上的控件调整亮度、对比度、gamma 等参数时，Contrast Histogram 面板会实时变化。把它与正上方的 Vision 面板结合起来看，用户就能立即得到关于这些实验性、用户可调参数对结果的影响与效果的反馈。
 
@@ -178,11 +178,11 @@ Theia Scientific 的技术与仪器、实验无关。一台 Theiascope™ 可以
 
 *想与社区分享你的 Grafana 故事与仪表盘？写信到* *[stories@grafana.com](mailto:stories@grafana.com)**。*
 
-Theiascope™ 平台在科学与工程领域的成功，来自对 Grafana 可定制性的充分利用。它为我们提供了丰富的可视化、大量数据源选择，以及轻松创建自定义插件的能力。同时，它也让我们把可观测性与反馈作为这面科学仪表盘的核心概念。我们计划迁移到 [Grafana 10](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)，并使用新的 [Grafana Scenes](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt) 框架来构建动态仪表盘、扩展 Theiascope™ App 插件，以此延续这份成功。这将包括通过 WebSockets 增加实时流，用于边缘计算硬件的指标监控，例如设备温度、GPU 内存占用与 CPU 利用率。
+Theiascope™ 平台在科学与工程领域的成功，来自对 Grafana 可定制性的充分利用。它为我们提供了丰富的可视化、大量数据源选择，以及轻松创建自定义插件的能力。同时，它也让我们把可观测性与反馈作为这面科学仪表盘的核心概念。我们计划迁移到 [Grafana 10](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)，并使用新的 [Grafana Scenes](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt) 框架来构建动态仪表盘、扩展 Theiascope™ App 插件，以此延续这份成功。这将包括通过 WebSockets 增加实时流，用于边缘计算硬件的指标监控，例如设备温度、GPU 内存占用与 CPU 利用率。
 
 我们将利用 Grafana 技术栈对异构、多样数据源的适应性与日益增长的包容性，来应对科学家与工程师在开展研究与分析图像时不断演变的挑战。
 
-随着 Theiascope™ 部署规模的增长、以及我们持续与科学家和工程师合作解决他们的需求，我们正在通过 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 数据库、实时流式传输，以及创建一个用于监控分布式 AI 应用的新社区数据源，为平台增加更多可观测性。
+随着 Theiascope™ 部署规模的增长、以及我们持续与科学家和工程师合作解决他们的需求，我们正在通过 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 数据库、实时流式传输，以及创建一个用于监控分布式 AI 应用的新社区数据源，为平台增加更多可观测性。
 
 *想与社区分享你的 Grafana 故事与仪表盘？写信到* *[stories@grafana.com](mailto:stories@grafana.com)**。*
 

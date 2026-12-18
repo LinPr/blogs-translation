@@ -37,7 +37,7 @@ Patrician 节点是我们大部分基础设施运行的地方。这些节点有�
 
 Controller 就是控制器，我打赌我们的 Controller 和你的长得一模一样。
 
-{{< figure src="/images/posts/kubernetes/083-automation-platform-at-wercker-with-kubernetes/01-compare-nodes.svg" caption="两类节点的分工本质上是信任边界：Patrician 承载平台自身的有状态服务，Peasant 只跑用户提交的公开作业，因此前者的网络可达性远高于后者。" >}}
+![两类节点的分工本质上是信任边界：Patrician 承载平台自身的有状态服务，Peasant 只跑用户提交的公开作业，因此前者的网络可达性远高于后者。](/images/posts/kubernetes/083-automation-platform-at-wercker-with-kubernetes/01-compare-nodes.svg)
 
 **动态 Pod**
 

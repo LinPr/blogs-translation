@@ -66,13 +66,11 @@ OpAMP 顾名思义，首先是一个网络协议规范，用于远程管理大�
 
 下图把三种接管方式放在一起对照——区别不在协议，而在「谁来执行配置变更」：
 
-{{< figure src="/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/01-opamp-topology.svg"
-    caption="OpAMP 的三种接管方式：extension 只读、仅上报；supervisor 具备读写能力、靠重启生效并带失败回滚；Bridge 把 OpAMP 消息翻译成集群内的 CRD，交给 Operator 落地。" >}}
+![OpAMP 的三种接管方式：extension 只读、仅上报；supervisor 具备读写能力、靠重启生效并带失败回滚；Bridge 把 OpAMP 消息翻译成集群内的 CRD，交给 Operator 落地。](/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/01-opamp-topology.svg)
 
 supervisor 这个闭环值得单独画一遍，因为它的每个环节都对应一类线上故障：
 
-{{< figure src="/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/03-supervisor-loop.svg"
-    caption="supervisor 的配置下发闭环：写盘、重启、健康检查，失败则回滚到 known-good 配置。代价是一次重启，收益是坏配置不会让整条遥测管道长时间静默。" >}}
+![supervisor 的配置下发闭环：写盘、重启、健康检查，失败则回滚到 known-good 配置。代价是一次重启，收益是坏配置不会让整条遥测管道长时间静默。](/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/03-supervisor-loop.svg)
 
 ## 不止 OTel Collector：OpAMP 也用于 Kubernetes、SDK 等
 
@@ -92,8 +90,7 @@ Andy 提到 OpenTelemetry Java SDK 也能讲 OpAMP 并接收远程配置。用�
 
 Andy 描述了问题与解法：「假设我在组织的多个集群里部署了 10 万个 collector，与其让这 10 万个 collector 全部连到管理平台，我可以部署 100 个 OpAMP 网关，让每个网关上连 1,000 个 collector，然后这 100 个网关再连到管理平台。」
 
-{{< figure src="/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/02-gateway-fanin.svg"
-    caption="OpAMP Gateway 的连接扇入：每个网关承接约 1,000 条下游长连接，向上只维持一条连接。对管理平面而言，1 万个还是 100 万个 collector 已经不再重要，压在上面的连接数恒定。" >}}
+![OpAMP Gateway 的连接扇入：每个网关承接约 1,000 条下游长连接，向上只维持一条连接。对管理平面而言，1 万个还是 100 万个 collector 已经不再重要，压在上面的连接数恒定。](/images/posts/cncf/1534-operating-opentelemetry-at-scale-with-opamp/02-gateway-fanin.svg)
 
 OpAMP Gateway 是一个 OpenTelemetry Collector extension。它运行在 collector 内部，充当多路复用器，把来自成千上万个边缘 collector 的 OpAMP 消息聚合起来，再通过更少数量的上游连接转发出去。你可以把它类比成 OpenTelemetry 网关处理遥测数据的方式，只不过它处理的是控制面。
 

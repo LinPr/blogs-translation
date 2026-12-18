@@ -43,13 +43,13 @@ Grafana v5.1 稳定版已发布！两个最大的新特性是 MSSQL Server 的�
 
 #### 博客圈精选
 
-[**Grafana v5.1 有什么新东西**](/blog/2018/04/26/grafana-v5.1-released/?utm_source=blog&utm_campaign=timeshift_42&pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text)：Daniel 写了一篇详尽的博客，介绍 Grafana v5.1 稳定版包含的更新，涵盖新特性、bug 修复和其他值得关注的亮点。
+[**Grafana v5.1 有什么新东西**](https://grafana.com/blog/2018/04/26/grafana-v5.1-released/?utm_source=blog&utm_campaign=timeshift_42&pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text)：Daniel 写了一篇详尽的博客，介绍 Grafana v5.1 稳定版包含的更新，涵盖新特性、bug 修复和其他值得关注的亮点。
 
 [**特别报道：纽约的企业基础设施生态**](https://techcrunch.com/2018/04/21/new-yorks-enterprise-infrastructure-ecosystem/)：TechCrunch 写了一篇特别报道，讲纽约的企业科技生态以及这座城市里蓬勃生长的创业公司，其中提到了「Voxel Mafia」——[NS1](https://ns1.com)、[Packet](https://packet.net) 和 Grafana Labs 这些公司都出自这个圈子。
 
 [**用 Kafka、OpenTSDB 和 Grafana 做大脑监测**](https://www.svds.com/brain-monitoring-kafka-opentsdb-grafana/)：这篇 2016 年 7 月的有趣文章最近又被翻了出来，讲一组数据科学家如何用 Grafana 可视化脑电波（EEG）数据。
 
-[**Kubernetes，从本地到生产（Django 系列）：6——用 Helm 加上 Prometheus 与 Grafana 监控**](https://medium.com/@markgituma/kubernetes-local-to-production-with-django-6-add-prometheus-grafana-monitoring-with-helm-926fafbe1d)：该系列的第 6 篇教程，讲如何为 k8s 资源与应用监控集成 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text) 和 Grafana。别忘了看看[这个系列的其余部分](https://medium.com/@markgituma/kubernetes-local-to-production-with-django-1-introduction-d73adc9ce4b4)。
+[**Kubernetes，从本地到生产（Django 系列）：6——用 Helm 加上 Prometheus 与 Grafana 监控**](https://medium.com/@markgituma/kubernetes-local-to-production-with-django-6-add-prometheus-grafana-monitoring-with-helm-926fafbe1d)：该系列的第 6 篇教程，讲如何为 k8s 资源与应用监控集成 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text) 和 Grafana。别忘了看看[这个系列的其余部分](https://medium.com/@markgituma/kubernetes-local-to-production-with-django-1-introduction-d73adc9ce4b4)。
 
 [**Istio 101：用 Minikube 上手**](https://medium.com/google-cloud/istio-101-with-minikube-9a748ec59546)：学习如何在 Minikube 上安装 Istio 以及 Prometheus、Grafana 这类 add-on。Minikube 给你一个本地 k8s 集群，非常适合在会议 WiFi 不稳的时候做现场 demo。
 
@@ -107,7 +107,7 @@ David Kaltschmidt —— *Grafana and IFQL*
 
 感谢你读完又一期 timeShift。你希望在这里看到什么？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_42&pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_42&pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_42&pg=timeshiftgrafanabuzz-1w-issue-42&plcmt=in-text)。
 
 ## 总结
 

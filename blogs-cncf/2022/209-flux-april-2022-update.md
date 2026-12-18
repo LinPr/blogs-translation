@@ -40,8 +40,7 @@
 
 把这些放一边，以下是本次发布的高亮内容：
 
-{{< figure src="/images/posts/cncf/209-flux-april-2022-update/01-reconcile.svg"
-    caption="Flux 的 reconcile 链路与 0.29 的改动落点：凭证收紧发生在 controller 连集群这一段，可调参数则落在 source 产物回收与重试退避上；notification 新增的「恢复」事件补上了失败之后的状态回正通知。" >}}
+![Flux 的 reconcile 链路与 0.29 的改动落点：凭证收紧发生在 controller 连集群这一段，可调参数则落在 source 产物回收与重试退避上；notification 新增的「恢复」事件补上了失败之后的状态回正通知。](/images/posts/cncf/209-flux-april-2022-update/01-reconcile.svg)
 
 #### 通知能力改进
 

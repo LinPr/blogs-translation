@@ -85,11 +85,9 @@ TLDR：IDP 是企业的平台层，由专属的平台工程团队以产品的方
 
 这五个平面构成了 IDP，但它们需要一个编排层——一层「胶水」，确保各平面协同工作而不是彼此孤立。Platform Orchestrator 是 IDP 真正达到企业级的关键。这不仅因为它把各部分串起来了，更因为它带来了关键的企业能力，例如 RBAC，以及跨所有工作流与服务的清晰治理。
 
-{{< figure src="/images/posts/cncf/630-internal-developer-platform-vs-internal-developer-portal-vs-paas/01-five-planes.svg"
-    caption="企业级 IDP 的五个平面：Platform Orchestrator 居中充当编排胶水，向下动态配置资源平面，向右引用安全平面的密钥，开发者只与最上层的控制平面打交道。" >}}
+![企业级 IDP 的五个平面：Platform Orchestrator 居中充当编排胶水，向下动态配置资源平面，向右引用安全平面的密钥，开发者只与最上层的控制平面打交道。](/images/posts/cncf/630-internal-developer-platform-vs-internal-developer-portal-vs-paas/01-five-planes.svg)
 
-{{< figure src="/images/posts/cncf/630-internal-developer-platform-vs-internal-developer-portal-vs-paas/02-idp-vs-portal-vs-paas.svg"
-    caption="三者的定位差异：IDP 是整体平台层，门户只是它面向开发者的一个接口，PaaS 则是厂商交付的成品，无法覆盖棕地企业的边缘场景。" >}}
+![三者的定位差异：IDP 是整体平台层，门户只是它面向开发者的一个接口，PaaS 则是厂商交付的成品，无法覆盖棕地企业的边缘场景。](/images/posts/cncf/630-internal-developer-platform-vs-internal-developer-portal-vs-paas/02-idp-vs-portal-vs-paas.svg)
 
 ### 关键设计原则
 

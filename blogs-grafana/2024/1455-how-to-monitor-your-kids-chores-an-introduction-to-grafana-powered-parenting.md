@@ -21,16 +21,16 @@
 
 ---
 
-具体来说，我着手在 [Grafana Cloud](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 里监控孩子们收拾房间的进度，并在他们没收拾房间时自动通知他们。这个任务的成果，被我和我妻子 Elizabeth（亲切地）称为 *Roboparenting*（机器人育儿）。
+具体来说，我着手在 [Grafana Cloud](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 里监控孩子们收拾房间的进度，并在他们没收拾房间时自动通知他们。这个任务的成果，被我和我妻子 Elizabeth（亲切地）称为 *Roboparenting*（机器人育儿）。
 
 本文会完整走一遍我是怎么搭出这套 Roboparenting 方案的，包括：
 
 - 如何创建带动态元素的 Slack 消息，并让它们调用一个用 Python 写的自定义 endpoint。
 - 如何把 endpoint 交互产生的事件数据记录进 MySQL 数据库。
 - 如何用 Python 为 Prometheus 写一个自定义 exporter，并用 Grafana Agent 把指标与日志发到 Grafana Cloud。
-- 如何用 Grafana IRM（含 [Grafana OnCall](/docs/oncall/latest/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt)）生成告警并把告警路由到 Slack。
+- 如何用 Grafana IRM（含 [Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=blog&plcmt=body-txt) 与 [Grafana Incident](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/?pg=blog&plcmt=body-txt)）生成告警并把告警路由到 Slack。
 
-*注意：以上这些我都是用 Grafana Cloud 的免费套餐完成的。如果你还没有免费的 Grafana Cloud 账号，可以* *[今天注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**。*
+*注意：以上这些我都是用 Grafana Cloud 的免费套餐完成的。如果你还没有免费的 Grafana Cloud 账号，可以* *[今天注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**。*
 
 我也会聊一点我是怎么说服两个男孩参与这个项目的（幸运的是，考虑到他们对技术天然的兴趣，这并不太难）。开始吧。
 
@@ -221,7 +221,7 @@ if __name__ == '__main__':
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-默认通知策略会把我 Grafana Cloud 实例上的所有告警都路由到 [Grafana OnCall](/docs/oncall/latest/?pg=blog&plcmt=body-txt)。
+默认通知策略会把我 Grafana Cloud 实例上的所有告警都路由到 [Grafana OnCall](https://grafana.com/docs/oncall/latest/?pg=blog&plcmt=body-txt)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
@@ -237,7 +237,7 @@ if __name__ == '__main__':
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-展望未来，等我们收集到更多数据之后，我想用 [Grafana SLO](/docs/grafana-cloud/alerting-and-irm/slo/introduction/?pg=blog&plcmt=body-txt) 做一张 SLO 仪表盘。再说一次，我们还在采用的早期阶段，仍在摸索最合适的告警方式与时机，以确保每个人每天早上都会响应。谁知道呢 —— 等我们达成一份双方都能接受的服务等级协议，我甚至可能引入绩效惩罚或奖金 😉。
+展望未来，等我们收集到更多数据之后，我想用 [Grafana SLO](https://grafana.com/docs/grafana-cloud/alerting-and-irm/slo/introduction/?pg=blog&plcmt=body-txt) 做一张 SLO 仪表盘。再说一次，我们还在采用的早期阶段，仍在摸索最合适的告警方式与时机，以确保每个人每天早上都会响应。谁知道呢 —— 等我们达成一份双方都能接受的服务等级协议，我甚至可能引入绩效惩罚或奖金 😉。
 
 下图把整套 Roboparenting 方案的数据流串起来看：
 
@@ -286,7 +286,7 @@ if __name__ == '__main__':
 
 > 💡 **译注**：几个技术要点。第一，`ROBOPARENT_ROOM_COMPLIANCE = ROOM_STATUS - REQUIRED_ROOM_STATUS >= 0` 这种「用减法把状态比较变成可告警的数值」的做法很常用，本质是把布尔判定编码成 0/1 gauge，因为没有原生布尔类型的指标。第二，原文提到的 **recorded query**（录制查询）是 Grafana Cloud 预计算指标的机制，它把一条 PromQL 的结果物化成新的指标，适合跨数据源计算，但代价就是原文列出的三点：不可编辑、不可查看源查询、以及无法用 `by (kid)` 保持单指标名。第三，`prometheus_client` 的 **CustomCollector** 每次 `collect()` 被调用时都会重新查库，所以 `while True: time.sleep(30)` 只是保活，真正的数据刷新发生在 Prometheus/Grafana Agent 来抓取的那一刻 —— 这一点常被误解为「每 30 秒更新一次指标」。第四，`GaugeMetricFamily` 的第二个参数是 `documentation` 字段，在 `/metrics` 输出里会变成 `# HELP` 行，写不写都不影响抓取。第五，这套方案里 Slack 只是「人机界面」，真正的数据权威在 MySQL —— 想让这套东西在真实生产里可靠，需要保证 webhook 的幂等与事件顺序。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

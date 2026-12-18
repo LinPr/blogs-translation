@@ -22,7 +22,7 @@ StatefulSet 从 1.5 引入、1.9 稳定之后，一直守着「一次只更新�
 
 ---
 
-Kubernetes 的 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/) 自 1.5 引入、1.9 转为稳定以来，被广泛用于运行有状态应用。它提供稳定的 Pod 身份、每个 Pod 独立的持久存储，以及有序的优雅部署、扩缩容和滚动更新。你可以把 StatefulSet 理解为运行复杂有状态应用的一块原子积木。随着 Kubernetes 使用范围扩大，需要 StatefulSet 的场景也越来越多。其中很多场景——特别是使用 `OrderedReady` Pod 管理策略时——需要比当前「一次一个 Pod」更快的滚动更新。
+Kubernetes 的 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 自 1.5 引入、1.9 转为稳定以来，被广泛用于运行有状态应用。它提供稳定的 Pod 身份、每个 Pod 独立的持久存储，以及有序的优雅部署、扩缩容和滚动更新。你可以把 StatefulSet 理解为运行复杂有状态应用的一块原子积木。随着 Kubernetes 使用范围扩大，需要 StatefulSet 的场景也越来越多。其中很多场景——特别是使用 `OrderedReady` Pod 管理策略时——需要比当前「一次一个 Pod」更快的滚动更新。
 
 下面是一些例子：
 
@@ -114,8 +114,7 @@ web-0   1/1     Running             0          1s
 
 下图把这三批的顺序画了出来：
 
-{{< figure src="/images/posts/kubernetes/439-maxunavailable-for-statefulset/01-batches.svg"
-    caption="maxUnavailable=2 时 5 副本的滚动更新被切成 3 批：批次之间必须等上一批全部 Ready，批次内部的就绪顺序不保证。" >}}
+![maxUnavailable=2 时 5 副本的滚动更新被切成 3 批：批次之间必须等上一批全部 Ready，批次内部的就绪顺序不保证。](/images/posts/kubernetes/439-maxunavailable-for-statefulset/01-batches.svg)
 
 在 Kubernetes 中，StatefulSet 更新 Pod 时遵循严格的顺序。在这个例子里，更新从副本 4 开始，然后副本 3、副本 2，依此类推，一次一个 Pod。一次只更新一个时，不可能出现 3 比 4 先运行且就绪的情况。而当 `maxUnavailable` 大于 1 时（示例里我设为 2），副本 3 完全可能比副本 4 先就绪——这是允许的。如果你作为开发者把 `maxUnavailable` 设成大于 1，就应该知道这种结果会出现，并确保你的应用能处理由此产生的顺序问题。`maxUnavailable` 大于 1 时，顺序保证只在**批与批之间**成立：第 2 批（副本 2 和 1）的 Pod 必须等第 0 批（副本 4 和 3）的 Pod 就绪后，才能开始更新。
 
@@ -127,8 +126,7 @@ web-0   1/1     Running             0          1s
 
 两种策略的差异如下图所示：
 
-{{< figure src="/images/posts/kubernetes/439-maxunavailable-for-statefulset/02-policies.svg"
-    caption="同样的 maxUnavailable=2，OrderedReady 只并行终止、新 Pod 仍逐个创建；Parallel 则在终止与创建两侧都并发（bursting）。" >}}
+![同样的 maxUnavailable=2，OrderedReady 只并行终止、新 Pod 仍逐个创建；Parallel 则在终止与创建两侧都并发（bursting）。](/images/posts/kubernetes/439-maxunavailable-for-statefulset/02-policies.svg)
 
 所以，你现在可能有一堆疑问：
 
@@ -139,7 +137,7 @@ web-0   1/1     Running             0          1s
 
 ## 延伸阅读与后续步骤
 
-- [Maximum unavailable Pods](/docs/concepts/workloads/controllers/statefulset/#maximum-unavailable-pods)
+- [Maximum unavailable Pods](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#maximum-unavailable-pods)
 - [MaxUnavailable for StatefulSet 的 KEP](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/961-maxunavailable-for-statefulset)
 - [实现（PR）](https://github.com/kubernetes/kubernetes/pull/82162/files)
 - [Enhancement Tracking Issue](https://github.com/kubernetes/enhancements/issues/961)

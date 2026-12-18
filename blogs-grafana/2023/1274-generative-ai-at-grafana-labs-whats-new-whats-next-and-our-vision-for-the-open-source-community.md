@@ -28,19 +28,19 @@
 - **赋能工程师**，既包括 Grafana Labs 内部的，也包括我们全球社区里的
 - **覆盖风险**，因为安全与长期价值胜过炫目的演示
 
-下面重点介绍我们已发布的、基于大语言模型（LLM）技术的首批 Grafana 特性；同时，秉承 Grafana Labs [公开透明地分享](/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)这一核心文化价值观，我们也会介绍我们的长期思路。
+下面重点介绍我们已发布的、基于大语言模型（LLM）技术的首批 Grafana 特性；同时，秉承 Grafana Labs [公开透明地分享](https://grafana.com/blog/2020/12/09/the-7-cultural-values-that-drive-grafana-labs/?pg=blog&plcmt=body-txt)这一核心文化价值观，我们也会介绍我们的长期思路。
 
 ## 用 Grafana Incident auto-summary 简化事故响应
 
 对on-call 工程师来说，收尾一次事故既是一种解脱，也是一项成就。太好了，服务又稳定了！但待办清单上还有另一个紧急问题……等等，还要写"文书"？！事后复盘很重要，而它依赖好的记录。但写总结既乏味又耗时，这恰恰是你刚扑灭一场火之后最不想做的事。
 
-今天我们推出 Grafana Incident auto-summary，它一键就能生成一份有用的概要，抓住事故时间线中的关键细节。我们从 6 月起就在内部使用 auto-summary，从今天起你也可以用了，Grafana Cloud 的任何套餐都行，包括我们慷慨的永久免费套餐。（还没有 Grafana Cloud 账号？[今天就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+今天我们推出 Grafana Incident auto-summary，它一键就能生成一份有用的概要，抓住事故时间线中的关键细节。我们从 6 月起就在内部使用 auto-summary，从今天起你也可以用了，Grafana Cloud 的任何套餐都行，包括我们慷慨的永久免费套餐。（还没有 Grafana Cloud 账号？[今天就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
-Grafana Incident auto-summary 也标志着 Grafana Incident 中新的 [OpenAI 集成](/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-open-ai/?pg=blog&plcmt=body-txt)所使能的首个特性。只需带上你自己的 [OpenAI API key](http://platform.openai.com) 即可开始。
+Grafana Incident auto-summary 也标志着 Grafana Incident 中新的 [OpenAI 集成](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-open-ai/?pg=blog&plcmt=body-txt)所使能的首个特性。只需带上你自己的 [OpenAI API key](http://platform.openai.com) 即可开始。
 
 ### Grafana Incident auto-summary 如何工作
 
-auto-summary 最初是我们的 LLM 实验之一：我们把 LLM 应用到不同的用户问题上，并构建衡量我们能解决得多好的方式。为了把人工投入保持得低，我们同时使用语言指标与自动评估：我们用 GPT 把生成的总结与我们内部事故的人工撰写报告做比较。这帮助我们快速迭代，改进提示质量、修正边界情况。（举个例子？坚持使用[无责表述](/blog/2022/03/04/turn-mistakes-into-wins-how-our-no-blame-culture-works-at-grafana-labs/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)。我们曾发现一份生成的总结里包含"有罪的团队受到了训斥"这样的话，它其实是基于时间线里一句在上下文中说得通的玩笑式评论，但放进总结就不合适了。）
+auto-summary 最初是我们的 LLM 实验之一：我们把 LLM 应用到不同的用户问题上，并构建衡量我们能解决得多好的方式。为了把人工投入保持得低，我们同时使用语言指标与自动评估：我们用 GPT 把生成的总结与我们内部事故的人工撰写报告做比较。这帮助我们快速迭代，改进提示质量、修正边界情况。（举个例子？坚持使用[无责表述](https://grafana.com/blog/2022/03/04/turn-mistakes-into-wins-how-our-no-blame-culture-works-at-grafana-labs/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)。我们曾发现一份生成的总结里包含"有罪的团队受到了训斥"这样的话，它其实是基于时间线里一句在上下文中说得通的玩笑式评论，但放进总结就不合适了。）
 
 我们将在后续博客中分享更多关于评估框架的内容。我们也计划把为社区打造的这套工具与数据集发布出来，让大家能在真正有用的特性上继续迭代。
 
@@ -48,9 +48,9 @@ auto-summary 最初是我们的 LLM 实验之一：我们把 LLM 应用到不同
 
 ## 以大帐篷、开源的方式构建强大的生成式 AI 特性
 
-开源不只是 Grafana 起源故事里的一个细节。它已经[融入我们今天运作的方式](/blog/2022/12/28/grafana-labs-open-source-projects-2022/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)，而 Grafana 的领导层非常希望我们为社区在各处都使能生成式 AI 特性。我们想为你在 Grafana 中构建的广大数据源、可视化与流程提供动力，而这正是大帐篷、开源方式能比私有内部开发做得好得多的地方。
+开源不只是 Grafana 起源故事里的一个细节。它已经[融入我们今天运作的方式](https://grafana.com/blog/2022/12/28/grafana-labs-open-source-projects-2022/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)，而 Grafana 的领导层非常希望我们为社区在各处都使能生成式 AI 特性。我们想为你在 Grafana 中构建的广大数据源、可视化与流程提供动力，而这正是大帐篷、开源方式能比私有内部开发做得好得多的地方。
 
-已经有一个开源、由 LLM 驱动的 Grafana 特性问世了：Partner Data Source 团队把基础 OpenAI 支持合入了 [Azure Data Explorer 数据源](/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)，于是你可以描述你需要的 KQL 查询并得到建议。想了解更多，请看 [GitHub 上的 Azure Data Explorer 数据源](https://github.com/grafana/azure-data-explorer-datasource/pull/577)以及[我们近期的博客](/blog/2023/07/25/lessons-learned-from-integrating-openai-into-a-grafana-data-source/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)。
+已经有一个开源、由 LLM 驱动的 Grafana 特性问世了：Partner Data Source 团队把基础 OpenAI 支持合入了 [Azure Data Explorer 数据源](https://grafana.com/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)，于是你可以描述你需要的 KQL 查询并得到建议。想了解更多，请看 [GitHub 上的 Azure Data Explorer 数据源](https://github.com/grafana/azure-data-explorer-datasource/pull/577)以及[我们近期的博客](https://grafana.com/blog/2023/07/25/lessons-learned-from-integrating-openai-into-a-grafana-data-source/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)。
 
 不过那还是个孤立的特性。我们的目标是让任何插件（或 Grafana 核心产品）都能轻松加入 LLM 驱动的特性，而不必强迫用户逐一启用和配置。为做到这一点，我们在核心 Grafana 中构建架构支持，让你能在一处配置与管理你的 LLM 集成。
 
@@ -112,13 +112,13 @@ auto-summary 最初是我们的 LLM 实验之一：我们把 LLM 应用到不同
 
 如果你很想给自己的 OSS 插件加入 LLM 驱动的特性，请保持关注！我们很快会在博客上分享更多内容。
 
-你可以在 [Grafana Cloud](/products/cloud/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text) 中试用 Grafana Incident auto-summary，包括我们的永久免费套餐。（[今天就注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）只需添加 [OpenAI 集成](/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-open-ai/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text) 即可启用——你需要填入 OpenAI API key 的详细信息——并[告诉我们你的看法](https://github.com/grafana/incident-community/discussions)。
+你可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text) 中试用 Grafana Incident auto-summary，包括我们的永久免费套餐。（[今天就注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）只需添加 [OpenAI 集成](https://grafana.com/docs/grafana-cloud/alerting-and-irm/incident/configure/integrations/configure-open-ai/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text) 即可启用——你需要填入 OpenAI API key 的详细信息——并[告诉我们你的看法](https://github.com/grafana/incident-community/discussions)。
 
-你在用 [Azure Data Explorer](/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=blog&plcmt=body-txt) 新的查询生成器吗？[开一个 GitHub 讨论帖](https://github.com/grafana/azure-data-explorer-datasource/discussions/new/choose)，分享你的想法与反馈。
+你在用 [Azure Data Explorer](https://grafana.com/grafana/plugins/grafana-azure-data-explorer-datasource/?pg=blog&plcmt=body-txt) 新的查询生成器吗？[开一个 GitHub 讨论帖](https://github.com/grafana/azure-data-explorer-datasource/discussions/new/choose)，分享你的想法与反馈。
 
 一如既往，欢迎在我们的 [Grafana Labs 社区 Slack](https://slack.grafana.com/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)与[社区论坛](https://community.grafana.com/?pg=generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community&plcmt=in-text)中交流。
 
-*如果你还没有在用 Grafana Cloud——上手可观测性最简单的方式——* *[现在注册，获取 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、追踪与用户，长期保留，以及对所有 Enterprise 插件的访问。*
+*如果你还没有在用 Grafana Cloud——上手可观测性最简单的方式——* *[现在注册，获取 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、追踪与用户，长期保留，以及对所有 Enterprise 插件的访问。*
 
 ---
 

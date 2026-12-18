@@ -32,7 +32,7 @@
 
 **你在 Grafana Labs 做什么？**
 
-我负责构建 [Grafana Cloud integrations](/docs/grafana-cloud/integrations/?pg=meet-the-grafana-labs-team-ryan-geyer-who-creates-dashboards-to-help-users-get-started-quickly-with-grafana-cloud&plcmt=in-text)，也就是那些容易上手消费的 dashboard，帮人们更顺畅地完成 [Grafana Cloud](/products/cloud/?pg=meet-the-grafana-labs-team-ryan-geyer-who-creates-dashboards-to-help-users-get-started-quickly-with-grafana-cloud&plcmt=in-text) 的 onboarding，更快体验到 Grafana 那种让人眼睛一亮的强大。
+我负责构建 [Grafana Cloud integrations](https://grafana.com/docs/grafana-cloud/integrations/?pg=meet-the-grafana-labs-team-ryan-geyer-who-creates-dashboards-to-help-users-get-started-quickly-with-grafana-cloud&plcmt=in-text)，也就是那些容易上手消费的 dashboard，帮人们更顺畅地完成 [Grafana Cloud](https://grafana.com/products/cloud/?pg=meet-the-grafana-labs-team-ryan-geyer-who-creates-dashboards-to-help-users-get-started-quickly-with-grafana-cloud&plcmt=in-text) 的 onboarding，更快体验到 Grafana 那种让人眼睛一亮的强大。
 
 > 💡 **译注**：为什么一家公司要专门安排一位高级工程师去做「示例 dashboard」？因为 SaaS 可观测性产品的流失点往往不在功能，而在「装完 agent 之后屏幕上还是空的」那段时间：用户不确定采集有没有通、不知道该看哪个指标，于是放弃。integrations 把采集配置和 dashboard 一起下发，用户第一次打开就能看到有意义的曲线，这个「首次有价值的时刻」被提前了，试用转化率才有保障。也因此这个岗位考核的不是新功能，而是别人上手有多快。
 

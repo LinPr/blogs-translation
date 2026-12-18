@@ -21,9 +21,9 @@
 
 ---
 
-Grafana v4.5 现在[可以下载了](/grafana/download?pg=grafana-4-5-released&plcmt=in-text)。这个版本对 Prometheus、Elasticsearch、MySQL 以及 Table 面板都做了相当重要的改进。
+Grafana v4.5 现在[可以下载了](https://grafana.com/grafana/download?pg=grafana-4-5-released&plcmt=in-text)。这个版本对 Prometheus、Elasticsearch、MySQL 以及 Table 面板都做了相当重要的改进。
 
-## [Prometheus](/oss/prometheus/?pg=grafana-4-5-released&plcmt=in-text) 查询编辑器
+## [Prometheus](https://grafana.com/oss/prometheus/?pg=grafana-4-5-released&plcmt=in-text) 查询编辑器
 
 新的查询编辑器带有完整的语法高亮，并对指标、函数和 range vector 提供自动补全。除此之外，函数文档也直接集成进了查询编辑器里！
 
@@ -31,7 +31,7 @@ Grafana v4.5 现在[可以下载了](/grafana/download?pg=grafana-4-5-released&p
 
 下图是一次面板查询经过的链路，也是这一版新增的 Query Inspector 所观测的位置：
 
-{{< figure src="/images/posts/grafana/049-grafana-4-5-released/01-query-path.svg" caption="面板只负责把「要什么」表达成 query model，翻译成后端语法和网络往返都发生在 DataSource 插件这一层；Query Inspector 截获的正是插件层的 request/response 原文。" >}}
+![面板只负责把「要什么」表达成 query model，翻译成后端语法和网络往返都发生在 DataSource 插件这一层；Query Inspector 截获的正是插件层的 request/response 原文。](/images/posts/grafana/049-grafana-4-5-released/01-query-path.svg)
 
 面板只负责把「要什么」表达成 query model，真正翻译成后端语法的是 DataSource 插件，网络往返也发生在插件这一层。Query Inspector 截获的正是插件层的 request/response 原文，所以它看到的东西和面板最终渲染出的图形之间还隔着一步数据处理——这正是它能用来区分「后端没返回」和「返回了但画错了」的原因。
 
@@ -39,7 +39,7 @@ Grafana v4.5 现在[可以下载了](/grafana/download?pg=grafana-4-5-released&p
 
 原文这一节只有标题、没有展开正文（发布时漏掉了段落），对应内容见下方 changelog 中的「新特性」与「增强」两条：点击表格里的值即可添加 ad-hoc filter，并且这类 filter 已从 term filter 改为 query phrase match filter。
 
-{{< figure src="/images/posts/grafana/049-grafana-4-5-released/02-term-vs-phrase.svg" caption="同一个「点击表格里的值」动作，前后走的是两条不同的查询路径：term filter 要求字段未被分词，phrase match 走分词后的查询路径，所以 4.5 之后在默认 text 字段上才真的能筛出结果。" >}}
+![同一个「点击表格里的值」动作，前后走的是两条不同的查询路径：term filter 要求字段未被分词，phrase match 走分词后的查询路径，所以 4.5 之后在默认 text 字段上才真的能筛出结果。](/images/posts/grafana/049-grafana-4-5-released/02-term-vs-phrase.svg)
 
 > 💡 **译注**：从 term 换成 phrase match 不是措辞问题，而是「点了没反应」这类 bug 的根因修复。term filter 要求字段是 keyword/raw（未分词的精确值），而 Elasticsearch 默认把字符串字段做成 `text`（分词后存进倒排索引），对着 `text` 字段发 term 查询，命中率基本为零。phrase match 走的是分词后的查询路径，于是「在表格里点一下 `error` 加过滤」在普通 `text` 字段上才真的能筛出东西。
 
@@ -75,7 +75,7 @@ Query Inspector 是一个新特性，用来展示查询的请求与响应。当�
 
 数据源选择、选项与帮助现在都位于你的指标查询上方。
 
-{{< figure src="/images/posts/grafana/049-grafana-4-5-released/03-min-time-interval.svg" caption="旧语义下设定值是「钉子」，新语义下是「地板」：窄时间范围仍取设定值，时间范围拉宽后自动步长可以超过它，于是同一块面板在两个时间窗下的点密度不再一致。" >}}
+![旧语义下设定值是「钉子」，新语义下是「地板」：窄时间范围仍取设定值，时间范围拉宽后自动步长可以超过它，于是同一块面板在两个时间窗下的点密度不再一致。](/images/posts/grafana/049-grafana-4-5-released/03-min-time-interval.svg)
 
 > 💡 **译注**：这条改动真正会咬人的地方在于「理论上零影响」这个判断的成立条件。旧语义下 `1d` 是一个钉子：不管时间范围多宽，一小时一个点就是一小时一个点。新语义下它是一个地板：查询 30 天时，Grafana 会为了不超过面板像素数而自动把区间放大到 `1d` 以上。结果是同一块 dashboard 在「最近 6 小时」和「最近 30 天」两个视图下，点的密度不再一致——依赖「点数恒等于时间跨度 / 1d」的告警表达式或容量估算，会在拉长时间范围后悄悄失真。
 
@@ -92,7 +92,7 @@ Query Inspector 是一个新特性，用来展示查询的请求与响应。当�
 
 ## 下载
 
-前往 [v4.5 下载页](/grafana/download?pg=grafana-4-5-released&plcmt=in-text)获取下载链接与安装说明。
+前往 [v4.5 下载页](https://grafana.com/grafana/download?pg=grafana-4-5-released&plcmt=in-text)获取下载链接与安装说明。
 
 ## 致谢
 

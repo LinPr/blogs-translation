@@ -42,7 +42,7 @@
 
 [**仪表盘即代码**](https://www.weave.works/blog/grafana-dashboards-as-code/)：来自 Weaveworks 的 Jonathan Lange 带你一步步把仪表盘和配置纳入版本控制，让你能像对待其他代码或配置一样对待它们。他也会在即将举行的 [GrafanaCon EU](https://grafanacon.org) 上就此主题做演讲。
 
-[**OpenShift 上的 Prometheus 告警**](https://blog.openshift.com/prometheus-alerts-on-openshift/)：[Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-32&plcmt=in-text) 现在是 OpenShift 技术栈中的原生产品。这份指南会帮你配置 OpenShift 的 Prometheus 发送邮件告警，并带你完成 Grafana 侧的设置，以可视化集群指标。
+[**OpenShift 上的 Prometheus 告警**](https://blog.openshift.com/prometheus-alerts-on-openshift/)：[Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-32&plcmt=in-text) 现在是 OpenShift 技术栈中的原生产品。这份指南会帮你配置 OpenShift 的 Prometheus 发送邮件告警，并带你完成 Grafana 侧的设置，以可视化集群指标。
 
 [**MakeMyTrip 的大规模电商网站监控**](https://medium.com/makemytrip-engineering/monitoring-large-scale-e-commerce-websites-at-makemytrip-part-1-ce50499b90ee)：看看各种规模的公司如何实现监控、以及他们为什么做出某些决定，总是很有意思。这个仍在更新的系列聚焦在线旅游公司 MakeMyTrip，深入他们监控栈的每一个方面。
 
@@ -52,7 +52,7 @@
 
 把这条思路画成链路，它其实是在「人写的东西」与「实例里的东西」之间插了一层可审查的中转：
 
-{{< figure src="/images/posts/grafana/074-timeshiftgrafanabuzz-1w-issue-32/01-dashboards-as-code.svg" caption="「仪表盘即代码」在工具链上的位置：仪表盘 JSON 与变量从 Git 出发，经 CI 校验与 diff 后推送到 Grafana 的 provisioning 接口，最终才变成人眼看到的面板；反向则可以从实例导出快照回仓库做回滚。" >}}
+![「仪表盘即代码」在工具链上的位置：仪表盘 JSON 与变量从 Git 出发，经 CI 校验与 diff 后推送到 Grafana 的 provisioning 接口，最终才变成人眼看到的面板；反向则可以从实例导出快照回仓库做回滚。](/images/posts/grafana/074-timeshiftgrafanabuzz-1w-issue-32/01-dashboards-as-code.svg)
 
 > 💡 **译注**：为什么仪表盘值得进 Git？因为「点击出来的 JSON」有两个致命属性：一是**不可复现**——没人记得住当初那 40 个面板的查询是怎么改的；二是**不可审阅**——一个人悄悄改了告警阈值，没有 diff 也没有 review。把它纳入版本控制之后，仪表盘的变更就获得了和代码一样的待遇：可以 code review、可以回滚、可以把「新集群上线」变成一次 `apply`。代价也存在：Grafana 的 UI 编辑与文件内容之间会形成两个真相源，所以实践中通常要约定「生产环境只读，改动必须走 PR」，否则下一次有人在界面上顺手改一格，Git 里的版本就成了谎言。这条思路后来在 Grafana 里被固化成 provisioning 与 as-code 相关能力。
 
@@ -138,7 +138,7 @@ IT 监控能在硬件损坏或性能瓶颈造成实际业务损失或中断之�
 
 你怎么看？还有别的类型的内容希望在这里看到吗？可以在下方本文评论区留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-32&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-32&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-32&plcmt=in-text)。
 
 ---
 

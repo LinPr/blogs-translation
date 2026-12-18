@@ -30,13 +30,13 @@
 
 这些预测随后可用于构建可靠的系统，去检测与度量缺陷——把 [k6 这样的负载测试服务](https://k6.io/)与 [Gremlin](https://www.gremlin.com/) 这类混沌工程平台结合起来，帮助代码演进并形成更好的反馈回路。
 
-在他在 [ObservabilityCON 2021](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 题为[《JPMorgan Chase 的可观测性驱动开发》](/go/observabilitycon/2021/observability-driven-development-jpmc/?pg=blog&plcmt=in-text)的演讲中，Ravi 强调了可观测性对这一渐进式学习过程同样至关重要，并着重谈到「左移韧性实践带来的收益，以及这样做如何让业务快速前进」。
+在他在 [ObservabilityCON 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text) 题为[《JPMorgan Chase 的可观测性驱动开发》](https://grafana.com/go/observabilitycon/2021/observability-driven-development-jpmc/?pg=blog&plcmt=in-text)的演讲中，Ravi 强调了可观测性对这一渐进式学习过程同样至关重要，并着重谈到「左移韧性实践带来的收益，以及这样做如何让业务快速前进」。
 
 ## 为什么可观测性等同于基础设施创新
 
 在渐进式学习中，会产生大量数据；当团队试图分辨哪些对推进项目有益、哪些只是噪声时，这些数据常常令人分心。
 
-「为了放大或抑制这些反馈回路中涌出的信号，我们需要好的可观测性工具，」Ravi 说。「拥抱 [Loki](/oss/loki/?pg=blog&plcmt=in-text)、[Tempo](/oss/tempo/?pg=blog&plcmt=in-text) 和 k6 这样的开源社区项目，是通往基础设施自动化与基础设施创新的前进方向。」
+「为了放大或抑制这些反馈回路中涌出的信号，我们需要好的可观测性工具，」Ravi 说。「拥抱 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text) 和 k6 这样的开源社区项目，是通往基础设施自动化与基础设施创新的前进方向。」
 
 Ravi 概述了他可观测性驱动开发策略的三个关键组成部分：
 

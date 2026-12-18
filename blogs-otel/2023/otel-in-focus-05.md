@@ -29,7 +29,7 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范（Specification）](/docs/specs/otel/)
+##### [规范（Specification）](https://opentelemetry.io/docs/specs/otel/)
 
 [1.21 版本](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.21.0)已发布，包含若干重要变更：
 
@@ -37,7 +37,7 @@
 - 为基于文件的 OpenTelemetry 配置奠定基础。
 - OpenCensus 兼容性规范已标记为 stable。
 
-##### [Collector](/docs/collector/)
+##### [Collector](https://opentelemetry.io/docs/collector/)
 
 [0.78.0 版本](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.78.0)已发布，连同 0.77 一起。这些版本解决了若干重要的核心问题：
 
@@ -50,21 +50,21 @@
 
 此外，[collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/releases/tag/v0.78.0) 也做了若干改动与增强。[Operator](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.77.0) 现在除 Python、Java、Node.js 和 .NET 之外，还支持 Golang 和 Apache HTTP server 的自动插桩（auto-instrumentation）。
 
-##### [Go](/docs/languages/go/)
+##### [Go](https://opentelemetry.io/docs/languages/go/)
 
 [1.16.0/0.39.0 版本](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.16.0)标志着 Go 中的 OpenTelemetry Metric API 进入 stable 发布。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 [1.26 版本](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.26.0)是 Log Bridge 的发布候选版本（Release Candidate）。该版本允许 log appender 把现有日志框架的日志桥接进来，使用户可以配置 Log SDK 并决定日志如何被处理和导出。此外，opentelemetry-opentracing-shim 现已 stable，同时还有其他若干 bug 修复与改进。
 
 [Java Instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/tag/v1.26.0) 新增了对 vertx-sql-client 的插桩支持，并修复了若干 bug。
 
-#### [JavaScript](/docs/languages/js/)
+#### [JavaScript](https://opentelemetry.io/docs/languages/js/)
 
 [1.13 版本](https://github.com/open-telemetry/opentelemetry-js/releases/tag/v1.13.0)已发布，新增了对 gRPC 日志导出的支持，并修复了若干 bug。
 
-#### [Python](/docs/languages/python/)
+#### [Python](https://opentelemetry.io/docs/languages/python/)
 
 [1.18 版本](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.18.0)新增了一项允许通过环境变量设置直方图聚合（histogram aggregation）的特性，并修复了若干与资源探测（resource detection）、导出以及抑制插桩相关的 bug。
 
@@ -74,7 +74,7 @@
 - 修复 `opentelemetry.sdk.metrics.view` 中 ExponentialBucketHistogramAggregation 的导出问题
 - 修复 OTLP Exporter 的 headers 类型不匹配问题
 
-#### [.NET](/docs/languages/dotnet/)
+#### [.NET](https://opentelemetry.io/docs/languages/dotnet/)
 
 [1.5.0-rc1 版本](https://github.com/open-telemetry/opentelemetry-dotnet/releases/tag/core-1.5.0-rc.1)在多个包上包含大量 bug 修复。
 
@@ -88,9 +88,9 @@
 
 ### 来自博客……
 
-[OpenTelemetry Lambda Layers](/blog/2023/lambda-release/)现已可用。祝贺 Functions-as-a-Service SIG 完成这次发布！
+[OpenTelemetry Lambda Layers](https://opentelemetry.io/blog/2023/lambda-release/)现已可用。祝贺 Functions-as-a-Service SIG 完成这次发布！
 
-博客上新了一批讨论 [Histograms vs. Summaries](/blog/2023/histograms-vs-summaries/) 与 [Exponential Histograms](/blog/2023/exponential-histograms/) 的系列文章，对这一重要话题做了概览。
+博客上新了一批讨论 [Histograms vs. Summaries](https://opentelemetry.io/blog/2023/histograms-vs-summaries/) 与 [Exponential Histograms](https://opentelemetry.io/blog/2023/exponential-histograms/) 的系列文章，对这一重要话题做了概览。
 
 ## 新闻与即将到来的活动
 

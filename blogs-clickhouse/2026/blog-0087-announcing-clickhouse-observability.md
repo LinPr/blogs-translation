@@ -72,7 +72,7 @@ ClickHouse Observability 把这件事变成我们的责任。你决定发什么�
 
 ![ClickHouse Observability 服务创建后的概览页](https://clickhouse.com/uploads/2026_11_08_14_58_03_048a269c19.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0087-announcing-clickhouse-observability/01-flow.svg" caption="ClickHouse Observability 的数据通路：OTel Collector 照旧采集，只需把 exporter 指向托管 OTLP endpoint；摄取与查询的计算分离，所以调查量突增时由平台扩查询侧，用户不必预先 sizing。" >}}
+![ClickHouse Observability 的数据通路：OTel Collector 照旧采集，只需把 exporter 指向托管 OTLP endpoint；摄取与查询的计算分离，所以调查量突增时由平台扩查询侧，用户不必预先 sizing。](/images/posts/clickhouse/blog-0087-announcing-clickhouse-observability/01-flow.svg)
 
 遥测一到，就能开始调查了。在 ClickStack UI 里搜日志、看指标、跟链路，把有用的查询沉淀成团队会反复回来看的仪表盘与告警。
 

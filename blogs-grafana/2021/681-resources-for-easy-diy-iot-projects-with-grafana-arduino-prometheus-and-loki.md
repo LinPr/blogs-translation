@@ -20,9 +20,9 @@
 
 ---
 
-今天我和 Ed Welch 一起讲了 GrafanaCONline 的这场分享：[「用 Grafana 轻松做 DIY IoT 项目」](/go/grafanaconline/2021/diy-iot/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)。希望我们成功说服了你：入门 IoT 可以既简单又好玩！
+今天我和 Ed Welch 一起讲了 GrafanaCONline 的这场分享：[「用 Grafana 轻松做 DIY IoT 项目」](https://grafana.com/go/grafanaconline/2021/diy-iot/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)。希望我们成功说服了你：入门 IoT 可以既简单又好玩！
 
-如果你错过了直播（或者想再看一遍），大会结束后录像会[在这里提供点播](/go/grafanaconline/2021/diy-iot/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)。
+如果你错过了直播（或者想再看一遍），大会结束后录像会[在这里提供点播](https://grafana.com/go/grafanaconline/2021/diy-iot/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)。
 
 如果你想动手试试我们分享的任意一个项目，[去看看这个 GitHub 仓库](https://github.com/grafana/diy-iot)，里面有如何搭建 Arduino 和 Grafana Cloud、以及如何用 Prometheus 和 Loki 发送指标与日志的完整说明。
 
@@ -46,7 +46,7 @@
 
 > 💡 **译注**：这四个库是分层而不是并列的。`prometheus-arduino` 和 `loki-arduino` 是面向用户的 API 层，负责把一次采样或一行日志编码成各自后端的请求格式；`arduino-prom-loki-transport` 是两者共用的传输层，处理 WiFi 连接、TLS 和 HTTP 发送；`arduino-snappy-proto` 则是更底下的编解码细节——Prometheus remote write 与 Loki push 的请求体都是 snappy 压缩的 protobuf，而 MCU 上没有现成的 snappy 实现，只能自己写一个。之所以要拆成四层，是因为一块 ESP32 的 flash 通常只有几 MB，用户不该为了发一条日志把整个协议栈都编进去，分层之后按需引入即可。
 
-我们所有演示项目都用了 [Grafana Cloud](/products/cloud/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)，这是开始观测 metrics、logs、traces 并制作 dashboard 最省事的方式。[注册一个 Grafana Cloud 账号](/signup/cloud/connect-account?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)，你可以永久免费获得：10K series 的 Prometheus 或 Graphite 指标、50GB 日志，以及 50GB trace。
+我们所有演示项目都用了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)，这是开始观测 metrics、logs、traces 并制作 dashboard 最省事的方式。[注册一个 Grafana Cloud 账号](https://grafana.com/signup/cloud/connect-account?pg=resources-for-easy-diy-iot-projects-with-grafana-arduino-prometheus-and-loki&plcmt=in-text)，你可以永久免费获得：10K series 的 Prometheus 或 Graphite 指标、50GB 日志，以及 50GB trace。
 
 把你的 IoT 项目分享给我们吧！我们等不及想看看你会做出什么。
 

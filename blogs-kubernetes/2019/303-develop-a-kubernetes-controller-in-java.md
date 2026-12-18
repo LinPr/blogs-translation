@@ -30,8 +30,7 @@ Java 毫无疑问是世界上最流行的编程语言之一，但在一段时间
 
 下图是一个控制器最核心的回路：informer 负责把 API server 的状态同步到本地缓存，work queue 负责去重与限速，reconciler 只处理队列里的 key，然后按需要把期望状态写回 API server。
 
-{{< figure src="/images/posts/kubernetes/303-develop-a-kubernetes-controller-in-java/01-reconcile-loop.svg"
-    caption="控制器回路的四段：kube-apiserver 的 list/watch 喂给 informer 的本地缓存，事件变成 key 进入限速队列，reconciler 消费 key 并把结果写回 API server——这也是 Java controller-builder 里 watch / workQueue / reconciler / workerCount 四个概念的位置。" >}}
+![控制器回路的四段：kube-apiserver 的 list/watch 喂给 informer 的本地缓存，事件变成 key 进入限速队列，reconciler 消费 key 并把结果写回 API server——这也是 Java controller-builder 里 watch / workQueue / reconciler / workerCount 四个概念的位置。](/images/posts/kubernetes/303-develop-a-kubernetes-controller-in-java/01-reconcile-loop.svg)
 
 > 💡 **译注**：为什么一定要 informer + work queue，而不是直接在 watch 回调里写业务？因为 watch 是流式的、会断的、会重放的，直接在回调里做重活既容易漏事件，也会把 API server 打爆。informer 把 watch 结果落进本地缓存并提供 lister（读缓存不发请求），work queue 则把「要处理什么」压缩成去重后的 key，还顺带做了失败退避重试——控制器的幂等性正是建立在这两层之上。
 

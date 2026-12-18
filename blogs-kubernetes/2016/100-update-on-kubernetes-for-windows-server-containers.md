@@ -79,7 +79,7 @@ Kubemark 是一个性能测试工具，让用户在仿真集群上做实验。�
 
 下图示意这种「真控制面 + 假节点」的分离结构，注意 hollow-node 是被调度成基础集群里的普通 Pod 的：
 
-{{< figure src="/images/posts/kubernetes/100-update-on-kubernetes-for-windows-server-containers/01-flow.svg" caption="压测客户端打的是 Kubemark 自己的 apiserver，这个 apiserver 与真 etcd、调度器一起跑在专用 VM 上；2000 个 hollow-node 只是基础集群里的 Pod，它们不启动容器，但对 apiserver 的 watch/list 负载与真 kubelet 相当。" >}}
+![压测客户端打的是 Kubemark 自己的 apiserver，这个 apiserver 与真 etcd、调度器一起跑在专用 VM 上；2000 个 hollow-node 只是基础集群里的 Pod，它们不启动容器，但对 apiserver 的 watch/list 负载与真 kubelet 相当。](/images/posts/kubernetes/100-update-on-kubernetes-for-windows-server-containers/01-flow.svg)
 
 **真集群与 Kubemark 中测得的性能对比**
 

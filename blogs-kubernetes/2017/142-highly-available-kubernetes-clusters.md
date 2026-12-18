@@ -48,7 +48,7 @@ $ export ENABLE_ETCD_QUORUM_READ=true
 $ KUBE_GCE_ZONE=europe-west1-b ./cluster/kube-up.sh
 ```
 
-接下来，我们会在 zone europe-west1-c 和 europe-west1-d 中各添加一个额外的 worker 节点池，每个池三个节点（关于添加 worker 节点池的更多细节可以在[这里](/docs/setup/multiple-zones/)找到）：
+接下来，我们会在 zone europe-west1-c 和 europe-west1-d 中各添加一个额外的 worker 节点池，每个池三个节点（关于添加 worker 节点池的更多细节可以在[这里](https://kubernetes.io/docs/setup/multiple-zones/)找到）：
 
 ```
 $ KUBE_USE_EXISTING_MASTER=true KUBE_GCE_ZONE=europe-west1-c ./cluster/kube-up.sh
@@ -68,7 +68,7 @@ $ KUBE_GCE_ZONE=europe-west1-d KUBE_REPLICATE_EXISTING_MASTER=true ./cluster/kub
 
 下图是搭完之后的样子——三个 master 副本在同一个负载均衡器后面，worker 池按 zone 分布：
 
-{{< figure src="/images/posts/kubernetes/142-highly-available-kubernetes-clusters/01-ha-topology.svg" caption="HA 布局的关键在于 master 副本共享同一个 kube-apiserver endpoint：客户端只认负载均衡器的 IP，副本增删对客户端透明，代价是切换 IP 时需要等待传播。" >}}
+![HA 布局的关键在于 master 副本共享同一个 kube-apiserver endpoint：客户端只认负载均衡器的 IP，副本增删对客户端透明，代价是切换 IP 时需要等待传播。](/images/posts/kubernetes/142-highly-available-kubernetes-clusters/01-ha-topology.svg)
 
 **验证 HA 集群是否按预期工作**
 

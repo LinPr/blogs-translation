@@ -45,8 +45,7 @@ CiliumCon 最初是 2023 年在阿姆斯特丹举办的 KubeCon + CloudNativeCon
 
 下图是这套栈的关系：
 
-{{< figure src="/images/posts/cncf/1625-ciliumcon-is-back-at-kubecon-cloudnativecon-north-america-2026/01-stack.svg"
-    caption="Cilium 技术栈共享同一套 eBPF 内核数据路径：Cilium 提供网络与策略，Hubble 在其上做可观测，Tetragon 在内核层做运行时安全。" >}}
+![Cilium 技术栈共享同一套 eBPF 内核数据路径：Cilium 提供网络与策略，Hubble 在其上做可观测，Tetragon 在内核层做运行时安全。](/images/posts/cncf/1625-ciliumcon-is-back-at-kubecon-cloudnativecon-north-america-2026/01-stack.svg)
 
 ### 议程上有什么
 

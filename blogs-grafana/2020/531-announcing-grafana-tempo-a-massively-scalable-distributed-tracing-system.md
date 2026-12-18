@@ -21,7 +21,7 @@
 
 ---
 
-Grafana Labs 很自豪地宣布一个易运维、可大规模扩展、成本可控的分布式追踪系统：[Tempo](/oss/tempo/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text)。Tempo 被设计成一个健壮的 trace id 查找存储，它唯一的依赖是对象存储（GCS / S3）。
+Grafana Labs 很自豪地宣布一个易运维、可大规模扩展、成本可控的分布式追踪系统：[Tempo](https://grafana.com/oss/tempo/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text)。Tempo 被设计成一个健壮的 trace id 查找存储，它唯一的依赖是对象存储（GCS / S3）。
 
 来 Grafana [Slack](https://slack.grafana.com/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text) 的 #tempo 频道，或者 [tempo-users Google 群组](https://groups.google.com/forum/#!forum/tempo-users)，今天就可以参与进来！
 
@@ -35,7 +35,7 @@ Grafana Labs 很自豪地宣布一个易运维、可大规模扩展、成本可�
 
 Tempo 目前正在摄入、存储并保留我们生产、预发、开发环境整条读路径的数据，保留期 14 天。它全天候持续消费约 17 万 spans/秒，攒批之后存进 GCS。
 
-{{< figure src="/images/posts/grafana/531-announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/01-write-path.svg" caption="Tempo 的写入路径：span 从任意开源追踪协议进来，攒批成 block 落到对象存储；因为不做倒排索引，整条链路上唯一需要长期维护的依赖就是 GCS/S3。" >}}
+![Tempo 的写入路径：span 从任意开源追踪协议进来，攒批成 block 落到对象存储；因为不做倒排索引，整条链路上唯一需要长期维护的依赖就是 GCS/S3。](/images/posts/grafana/531-announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/01-write-path.svg)
 
 > 💡 **译注**：为什么「不索引」值得单独拿出来讲？在 Elasticsearch 里，一条 trace 的每个 tag 都会进倒排索引；100% 采样意味着索引体积与写入放大跟着 span 数线性上涨，这也是很多团队最终退回 1% 降采样的真实原因——不是不想留全量，是索引付不起。Tempo 把查询模型收窄成「你知道 trace id，我来取」之后，存储退化成对象存储上的 block，成本跟着压缩后的 span 体积走。代价同样明确：**没有 trace id 就查不到**，所以必须先有日志或指标给出那一条 id，这也是文章后半段三种「Linking」存在的理由。
 
@@ -43,7 +43,7 @@ Tempo 目前正在摄入、存储并保留我们生产、预发、开发环境�
 
 ### 从日志链到 trace
 
-[Loki](/docs/grafana/latest/datasources/loki/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text#derived-fields) 和其他日志数据源可以被配置成：从日志行里的 trace id 生成链接。何必被现有追踪后端的搜索能力限制住？用日志，你可以按 path、状态码、延迟、用户、ip，或者任何能塞进同一行的字段来搜。
+[Loki](https://grafana.com/docs/grafana/latest/datasources/loki/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text#derived-fields) 和其他日志数据源可以被配置成：从日志行里的 trace id 生成链接。何必被现有追踪后端的搜索能力限制住？用日志，你可以按 path、状态码、延迟、用户、ip，或者任何能塞进同一行的字段来搜。
 
 比如这样一行日志：
 
@@ -61,7 +61,7 @@ path=/api/v1/users status=500 latency=25ms traceid=598083459f85afab userid=4928
 
 ![Grafana 图上的 exemplar：悬停展开能看到 traceID，直接从 p99 曲线的那个点跳到对应 trace](https://a-us.storyblok.com/f/1022730/7e4e9b15cc/tempo2.png)
 
-日志让你按记录下来的字段找到确切的那条 trace；exemplar 则让你找到「exemplify 了某个模式」的 trace。你可以把基于指标查询的 trace 链接直接嵌进 Grafana 的图里。用 [Prometheus](/oss/prometheus/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text) 查询调出 p99、500 错误码、特定 endpoint，你所有的 trace 就都成了「你正在看的这个模式」的相关样本。
+日志让你按记录下来的字段找到确切的那条 trace；exemplar 则让你找到「exemplify 了某个模式」的 trace。你可以把基于指标查询的 trace 链接直接嵌进 Grafana 的图里。用 [Prometheus](https://grafana.com/oss/prometheus/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text) 查询调出 p99、500 错误码、特定 endpoint，你所有的 trace 就都成了「你正在看的这个模式」的相关样本。
 
 > 💡 **译注**：日志与 exemplar 的分工，可以按「你手上有什么线索」来记。日志是**已知异常现象**的检索：你已经从日志里看到那条 500，需要 trace 来解释为什么。exemplar 是**已知异常形状**的检索：你只看到 p99 翘起来，但不知道是哪一次请求，于是从采样点上挂的 trace id 反查现场。前者依赖日志里恰好带着 trace id，后者则有前提——指标本身得带 exemplar（典型是 histogram 指标，且抓取链路上的 Prometheus 与 exporter 支持），否则图上根本没有可点的点。
 
@@ -75,13 +75,13 @@ path=/api/v1/users status=500 latency=25ms traceid=598083459f85afab userid=4928
 
 trace 立刻指出请求路径里是哪个环节出的错，日志则帮你判断为什么错。
 
-{{< figure src="/images/posts/grafana/531-announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/02-discovery.svg" caption="三跳排障链路：指标尖峰给出 exemplar，exemplar 给出 trace id，Tempo 按 id 取出整条 trace，再由 Grafana Agent 写入的一致元数据跳回该服务的日志。" >}}
+![三跳排障链路：指标尖峰给出 exemplar，exemplar 给出 trace id，Tempo 按 id 取出整条 trace，再由 Grafana Agent 写入的一致元数据跳回该服务的日志。](/images/posts/grafana/531-announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system/02-discovery.svg)
 
 ## 开始用吧
 
 如果你想在只花现有系统零头的成本下，摄入并存储更多 trace……如果你准备用日志和 exemplar 大幅提升分布式追踪后端的检索灵活度……如果你已经开始垂涎那些把指标、日志、trace 无缝连起来的 Grafana 集成……那么也许是时候换一个新后端，让运维同学继续 maintain……Tempo 吧。
 
-来 Grafana Slack 的 #tempo 频道，或者 tempo-users Google 群组；也可以点播我们的 [ObservabilityCon 场次「Tracing made simple with Grafana」](/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)，深入了解 Tempo！你可以在 [Grafana Cloud](/products/cloud/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text) 上免费获得 Tempo 的 open-beta 使用权。我们新推出了覆盖各种场景的免费与付费 Grafana Cloud 套餐——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+来 Grafana Slack 的 #tempo 频道，或者 tempo-users Google 群组；也可以点播我们的 [ObservabilityCon 场次「Tracing made simple with Grafana」](https://grafana.com/go/observabilitycon/2020/tracing-made-simple-with-grafana/?pg=blog&plcmt=body-txt)，深入了解 Tempo！你可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=announcing-grafana-tempo-a-massively-scalable-distributed-tracing-system&plcmt=in-text) 上免费获得 Tempo 的 open-beta 使用权。我们新推出了覆盖各种场景的免费与付费 Grafana Cloud 套餐——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

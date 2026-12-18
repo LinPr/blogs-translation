@@ -28,7 +28,7 @@ Kalnacs 和团队在很多领域都觉得 Grafana 价值巨大，下面是他们
 
 下图是从压测工具到决策的完整链路，三条实践分别落在这条链路的不同环节：
 
-{{< figure src="/images/posts/grafana/132-pro-tips-using-grafana-in-quality-assurance/01-flow.svg" caption="压测工具把结果按 InfluxDB 协议写入，Grafana 负责叠加其他指标并让团队对着同一张图讨论。" >}}
+![压测工具把结果按 InfluxDB 协议写入，Grafana 负责叠加其他指标并让团队对着同一张图讨论。](/images/posts/grafana/132-pro-tips-using-grafana-in-quality-assurance/01-flow.svg)
 
 #### 1. 给测试结果补上上下文
 
@@ -38,7 +38,7 @@ Kalnacs 的 Grafana 之旅始于一件很简单的事：Evolution 想知道游�
 
 #### 2. 实时监控性能测试
 
-「有时性能测试可能很长：30 分钟、1 小时、也许 4 小时，甚至可能是一天，」Kalnacs 说。「在这些测试运行过程中拿到反馈相当重要。」Evolution 的团队大量依赖开源压测工具 Apache JMeter，因为它易用：借助它的 GUI，点几下就能创建测试。而且对 Kalnacs 的用途而言，它还原生支持按 InfluxDB 协议导出数据。「我从 [grafana.com/dashboards](/dashboards?pg=pro-tips-using-grafana-in-quality-assurance&plcmt=in-text) 拿了一个 dashboard，加进一个已有测试，几分钟内我就已经拿到了测试的实时结果，」他说。「在 JMeter 里，我们可以在测试运行时观察被测系统的表现，这是个相当好的特性。如果你有长时间的性能测试，就可以边跑边监控，甚至在测试结束前就下一些结论。」
+「有时性能测试可能很长：30 分钟、1 小时、也许 4 小时，甚至可能是一天，」Kalnacs 说。「在这些测试运行过程中拿到反馈相当重要。」Evolution 的团队大量依赖开源压测工具 Apache JMeter，因为它易用：借助它的 GUI，点几下就能创建测试。而且对 Kalnacs 的用途而言，它还原生支持按 InfluxDB 协议导出数据。「我从 [grafana.com/dashboards](https://grafana.com/dashboards?pg=pro-tips-using-grafana-in-quality-assurance&plcmt=in-text) 拿了一个 dashboard，加进一个已有测试，几分钟内我就已经拿到了测试的实时结果，」他说。「在 JMeter 里，我们可以在测试运行时观察被测系统的表现，这是个相当好的特性。如果你有长时间的性能测试，就可以边跑边监控，甚至在测试结束前就下一些结论。」
 
 为了提供更多上下文，Kalnacs 补充说，在 dashboard 上叠加更多信息很容易。「比如你可以把被测系统的 CPU 负载这类关键性能指标加到这张图上，它会给你多得多的信息。」
 

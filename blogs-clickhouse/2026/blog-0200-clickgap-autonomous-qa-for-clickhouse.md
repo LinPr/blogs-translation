@@ -203,7 +203,7 @@ ClickHouse 的开发横跨公共与私有仓库。最近，第二个完全隔离
 
 clickgap-private 如何从 N 而不是从 0 开始：读取跨命名空间单向联邦，写入按键归属过滤。什么都不复制，什么都没有私有内容回流——继承发生在查询时，而不是靠拷贝。
 
-{{< figure src="/images/posts/clickhouse/blog-0200-clickgap-autonomous-qa-for-clickhouse/01-flow.svg" caption="一条发现从合入到对外提交的路径：十道关卡中八道由普通代码强制执行，只有覆盖率 kill-test 与对抗裁决交给模型；任一关不过就进归档箱，不会出现在公共 tracker 上。" >}}
+![一条发现从合入到对外提交的路径：十道关卡中八道由普通代码强制执行，只有覆盖率 kill-test 与对抗裁决交给模型；任一关不过就进归档箱，不会出现在公共 tracker 上。](/images/posts/clickhouse/blog-0200-clickgap-autonomous-qa-for-clickhouse/01-flow.svg)
 
 ## 如果你想在自己的代码库上这么做 {#if_you_want_this_for_your_own_codebase}
 

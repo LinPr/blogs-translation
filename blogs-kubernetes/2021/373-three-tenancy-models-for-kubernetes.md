@@ -30,8 +30,7 @@ Kubernetes Multi-Tenancy 工作组的职责是定义 Kubernetes 的租户模型�
 
 下图对比了其中两种代表性模型：
 
-{{< figure src="/images/posts/kubernetes/373-three-tenancy-models-for-kubernetes/01-models-compare.svg"
-    caption="namespaces 与 clusters 两种模型的核心取舍：共享换效率，独占换隔离；control planes as a service 是二者之间的第三条路。" >}}
+![namespaces 与 clusters 两种模型的核心取舍：共享换效率，独占换隔离；control planes as a service 是二者之间的第三条路。](/images/posts/kubernetes/373-three-tenancy-models-for-kubernetes/01-models-compare.svg)
 
 ## 命名空间即服务（Namespaces as a Service）
 
@@ -39,13 +38,13 @@ Kubernetes Multi-Tenancy 工作组的职责是定义 Kubernetes 的租户模型�
 
 为了隔离租户工作负载，每个命名空间还必须包含：
 
-- **[role binding](/docs/reference/access-authn-authz/rbac/#rolebinding-and-clusterrolebinding)：** 用于控制对该命名空间的访问
-- **[network policy](/docs/concepts/services-networking/network-policies/)：** 阻止租户之间的网络流量
-- **[resource quota](/docs/concepts/policy/resource-quotas/)：** 限制用量并保证租户之间的公平性
+- **[role binding](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#rolebinding-and-clusterrolebinding)：** 用于控制对该命名空间的访问
+- **[network policy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)：** 阻止租户之间的网络流量
+- **[resource quota](https://kubernetes.io/docs/concepts/policy/resource-quotas/)：** 限制用量并保证租户之间的公平性
 
 在这个模型下，租户共享 ClusterRole、CustomResourceDefinition（CRD）这样的集群级资源，因此不能创建或更新这些集群级资源。
 
-[Hierarchical Namespace Controller（HNC）](/blog/2020/08/14/introducing-hierarchical-namespaces/)项目让基于命名空间的租户管理更容易：它允许用户在一个命名空间下再创建子命名空间，并在命名空间层级内传播资源。这样一来，租户可以自助创建命名空间，而不需要集群级权限。
+[Hierarchical Namespace Controller（HNC）](https://kubernetes.io/blog/2020/08/14/introducing-hierarchical-namespaces/)项目让基于命名空间的租户管理更容易：它允许用户在一个命名空间下再创建子命名空间，并在命名空间层级内传播资源。这样一来，租户可以自助创建命名空间，而不需要集群级权限。
 
 [Multi-Tenancy Benchmarks（MTB）](https://github.com/kubernetes-sigs/multi-tenancy/tree/master/benchmarks)项目提供了一套基准和一个命令行工具，执行若干配置检查与运行时检查，报告租户命名空间是否被正确隔离、必要的安全控制是否到位。
 
@@ -67,16 +66,16 @@ Kubernetes Multi-Tenancy 工作组的职责是定义 Kubernetes 的租户模型�
 
 ## 安全考量
 
-云原生安全涉及不同的系统层次和生命周期阶段，正如 CNCF SIG Security 的[《Cloud Native Security Whitepaper》](/blog/2020/11/18/cloud-native-security-for-your-clusters)所述。如果没有在全部层次和阶段实施恰当的安全措施，Kubernetes 的租户隔离就可能被攻破，一个租户的安全事件会威胁到其他租户。
+云原生安全涉及不同的系统层次和生命周期阶段，正如 CNCF SIG Security 的[《Cloud Native Security Whitepaper》](https://kubernetes.io/blog/2020/11/18/cloud-native-security-for-your-clusters)所述。如果没有在全部层次和阶段实施恰当的安全措施，Kubernetes 的租户隔离就可能被攻破，一个租户的安全事件会威胁到其他租户。
 
 对任何刚接触 Kubernetes 的用户来说，很重要的一点是认识到：全新安装的上游 Kubernetes 集群默认是不安全的，你必须投入精力去加固它，才能避免安全问题。
 
 至少需要以下安全措施：
 
 - 镜像扫描：容器镜像中的漏洞可被利用来执行命令、访问更多资源。
-- [RBAC](/docs/reference/access-authn-authz/rbac/)：对*命名空间即服务*来说，用户角色与权限必须在每个命名空间级别正确配置；对其他模型，租户可能需要被限制访问集中管理的附加服务与其他集群级资源。
-- [network policy](/docs/concepts/services-networking/network-policies/)：对*命名空间即服务*，建议使用默认拒绝所有 ingress 与 egress 流量的 network policy，以阻止跨租户网络流量；对其他租户模型，这也是一项推荐的最佳实践。
-- [Kubernetes Pod Security Standards](/docs/concepts/security/pod-security-standards/)：为了强制执行 Pod 加固的最佳实践，建议把 `Restricted` 策略作为租户工作负载的默认值，只在确有需要时配置例外。
+- [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)：对*命名空间即服务*来说，用户角色与权限必须在每个命名空间级别正确配置；对其他模型，租户可能需要被限制访问集中管理的附加服务与其他集群级资源。
+- [network policy](https://kubernetes.io/docs/concepts/services-networking/network-policies/)：对*命名空间即服务*，建议使用默认拒绝所有 ingress 与 egress 流量的 network policy，以阻止跨租户网络流量；对其他租户模型，这也是一项推荐的最佳实践。
+- [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)：为了强制执行 Pod 加固的最佳实践，建议把 `Restricted` 策略作为租户工作负载的默认值，只在确有需要时配置例外。
 - [CIS Benchmarks for Kubernetes](https://www.cisecurity.org/benchmark/kubernetes/)：应使用 CIS Kubernetes 基准指南来正确配置 Kubernetes 控制面与工作节点组件。
 
 额外的建议还包括使用：
@@ -85,7 +84,7 @@ Kubernetes Multi-Tenancy 工作组的职责是定义 Kubernetes 的租户模型�
 - 运行时扫描器：用于检测并上报运行时安全事件。
 - 基于 VM 的容器沙箱：用于更强的数据面隔离。
 
-虽然恰当的安全措施与租户模型无关（不管选哪个模型都必须做），但在共享集群中缺少 [Pod 安全](/docs/concepts/security/pod-security-standards/)这类基本安全控制，就等于给了攻击者破坏租户模型、甚至跨租户访问敏感信息的手段，整体风险敞口随之上升。
+虽然恰当的安全措施与租户模型无关（不管选哪个模型都必须做），但在共享集群中缺少 [Pod 安全](https://kubernetes.io/docs/concepts/security/pod-security-standards/)这类基本安全控制，就等于给了攻击者破坏租户模型、甚至跨租户访问敏感信息的手段，整体风险敞口随之上升。
 
 ## 小结
 
@@ -97,7 +96,7 @@ Kubernetes Multi-Tenancy 工作组的职责是定义 Kubernetes 的租户模型�
 
 **控制面即服务**模型提供了一种既能共享单个 Kubernetes 集群资源、又能让租户管理自己集群级资源的方式。共享工作节点资源提升了资源效率，但也引入了共享集群固有的跨租户安全与隔离问题。
 
-在很多情况下，组织会同时使用多种租户模型来应对不同用例，因为不同的产品团队与开发团队有不同的需求。遵循安全与管理的最佳实践，例如应用 [Pod Security Standards](/docs/concepts/security/pod-security-standards/)、不使用 `default` 命名空间，会让从一个模型切换到另一个模型变得更容易。
+在很多情况下，组织会同时使用多种租户模型来应对不同用例，因为不同的产品团队与开发团队有不同的需求。遵循安全与管理的最佳实践，例如应用 [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/)、不使用 `default` 命名空间，会让从一个模型切换到另一个模型变得更容易。
 
 [Kubernetes Multi-Tenancy 工作组](https://github.com/kubernetes-sigs/multi-tenancy)已经创建了多个项目，例如 [Hierarchical Namespaces Controller](https://github.com/kubernetes-sigs/multi-tenancy/tree/master/incubator/hnc)、[Virtual Cluster](https://github.com/kubernetes-sigs/multi-tenancy/tree/master/incubator/virtualcluster) / [CAPI Nested](https://github.com/kubernetes-sigs/cluster-api-provider-nested) 和 [Multi-Tenancy Benchmarks](https://github.com/kubernetes-sigs/multi-tenancy/tree/master/benchmarks)，让多租户模型的供应与管理更容易。
 

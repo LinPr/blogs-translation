@@ -63,7 +63,7 @@ IBM DB2 Enterprise 数据源是我们近期新增的若干 Enterprise 数据源�
 
 同样在 GrafanaCON 2026 上宣布的 Grafana Marketplace 是一个新平台，让独立软件供应商（ISV）、系统集成商（SI）以及 Grafana 社区的开发者可以销售和分发为 Grafana 开发的插件。
 
-该市场目前处于试点阶段。想了解更多，包括如何参与，请见我们的[市场博客文章](/blog/grafana-marketplace-pilot?pg=grafana-13-release-all-the-latest-features&plcmt=in-text)。
+该市场目前处于试点阶段。想了解更多，包括如何参与，请见我们的[市场博客文章](https://grafana.com/blog/grafana-marketplace-pilot?pg=grafana-13-release-all-the-latest-features&plcmt=in-text)。
 
 ## 更多关于 Grafana 13 的信息
 
@@ -85,7 +85,7 @@ IBM DB2 Enterprise 数据源是我们近期新增的若干 Enterprise 数据源�
 
 你的贡献，从 pull request 到宝贵的反馈，对持续改进 Grafana 至关重要。你的热情与投入激励着 Grafana Labs 不断创新、提升 Grafana 平台。
 
-*想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的* *[公告博客文章](/blog/grafanacon-2026-announcements?pg=grafana-13-release-all-the-latest-features&plcmt=in-text)**。*
+*想了解本次以及 GrafanaCON 2026 所有其它激动人心的更新，请查看我们的* *[公告博客文章](https://grafana.com/blog/grafanacon-2026-announcements?pg=grafana-13-release-all-the-latest-features&plcmt=in-text)**。*
 
 下图示意 Grafana 13 这次发布的四条主线：
 

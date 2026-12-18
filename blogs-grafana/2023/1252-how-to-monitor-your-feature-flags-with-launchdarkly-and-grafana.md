@@ -56,10 +56,10 @@ Grafana Cloud 的 LaunchDarkly 集成把这两个强大平台的优势结合起�
 
 要开始把 LaunchDarkly 与 Grafana 搭配使用，按以下简单步骤操作：
 
-1. 登录你的 Grafana Cloud。你还需要一个拥有 **Annotation writer** 角色的 Grafana [服务账户](/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt#service-accounts)及对应的服务账户 token。如果你还没有 Grafana Cloud 账户，可以今天就[注册一个永久免费账户](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
+1. 登录你的 Grafana Cloud。你还需要一个拥有 **Annotation writer** 角色的 Grafana [服务账户](https://grafana.com/docs/grafana/latest/administration/service-accounts/?pg=blog&plcmt=body-txt#service-accounts)及对应的服务账户 token。如果你还没有 Grafana Cloud 账户，可以今天就[注册一个永久免费账户](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)。
 2. 在 LaunchDarkly 中安装 Grafana 集成。访问 [LaunchDarkly 文档](https://docs.launchdarkly.com/integrations/grafana)了解如何安装与配置。请注意：此功能仅对 LaunchDarkly 的 Pro 或 Enterprise 客户可用。
 
-LaunchDarkly 的 Grafana 集成是这样工作的：它通过 Grafana 的 annotations API 向 Grafana 发送带有事件专属标签的 annotation 事件。Annotation 提供了一种[在可视化上标注事件发生点](/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations?pg=blog&plcmt=body-txt)的方式。它们会以竖线和图标的形式展示在图表面板上（例如[时间序列](/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)、[状态时间线](/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)或[蜡烛图](/docs/grafana/latest/panels-visualizations/visualizations/candlestick/?pg=blog&plcmt=body-txt)）。当你把鼠标悬停在某个 annotation 上时，会看到事件描述与事件标签。文本字段里还可以包含指向其他系统、提供更多细节的链接。
+LaunchDarkly 的 Grafana 集成是这样工作的：它通过 Grafana 的 annotations API 向 Grafana 发送带有事件专属标签的 annotation 事件。Annotation 提供了一种[在可视化上标注事件发生点](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/annotate-visualizations?pg=blog&plcmt=body-txt)的方式。它们会以竖线和图标的形式展示在图表面板上（例如[时间序列](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/?pg=blog&plcmt=body-txt)、[状态时间线](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/state-timeline/?pg=blog&plcmt=body-txt)或[蜡烛图](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/candlestick/?pg=blog&plcmt=body-txt)）。当你把鼠标悬停在某个 annotation 上时，会看到事件描述与事件标签。文本字段里还可以包含指向其他系统、提供更多细节的链接。
 
 整条链路是这样的：
 
@@ -83,7 +83,7 @@ LaunchDarkly 的 Grafana 集成是这样工作的：它通过 Grafana 的 annota
   → 指标异常与开关变更在同一条时间轴上对上
 ```
 
-在 LaunchDarkly 中设置好集成后，你就可以开始把 Grafana 连接到偏好的数据源。这正是 Grafana Labs 真正出彩的地方。Grafana Cloud [可连接数百个](/grafana/plugins/?pg=blog&plcmt=body-txt)[最流行的数据源](/solutions/?pg=blog&plcmt=body-txt)，包括数据库、日志管理系统或指标采集器，帮助你在功能管理工作流中充分释放可观测性数据的潜力。
+在 LaunchDarkly 中设置好集成后，你就可以开始把 Grafana 连接到偏好的数据源。这正是 Grafana Labs 真正出彩的地方。Grafana Cloud [可连接数百个](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)[最流行的数据源](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)，包括数据库、日志管理系统或指标采集器，帮助你在功能管理工作流中充分释放可观测性数据的潜力。
 
 随后，LaunchDarkly 会就任何功能开关、环境或项目的变更向 Grafana 发送事件。如果你希望限制所监控的范围，也可以在 LaunchDarkly 中使用过滤器，限定哪些数据被发送到 Grafana。
 

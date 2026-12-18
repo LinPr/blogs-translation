@@ -57,7 +57,7 @@
 
 #### 博客圈精选
 
-[**参加 GrafanaCon 的 8 个理由（以及怎么让老板派你去）**](/blog/2018/09/27/8-reasons-why-you-should-attend-grafanacon-and-how-to-get-your-boss-to-send-you/)：我们理解——会议很贵。但你学到的东西、遇到的人、留下的记忆是无价的。这篇文章梳理了参加 GrafanaCon 的主要收益，希望足以说服你公司：不派你去实在不明智。
+[**参加 GrafanaCon 的 8 个理由（以及怎么让老板派你去）**](https://grafana.com/blog/2018/09/27/8-reasons-why-you-should-attend-grafanacon-and-how-to-get-your-boss-to-send-you/)：我们理解——会议很贵。但你学到的东西、遇到的人、留下的记忆是无价的。这篇文章梳理了参加 GrafanaCon 的主要收益，希望足以说服你公司：不派你去实在不明智。
 
 [**用 Prometheus 与 Grafana 为 Porcupine 做插桩**](https://blog.sebastian-daschner.com/entries/porcupine-metrics-grafana)：Adam Bien 的 Porcupine 库让配置专用 executor service（充当应用层的舱壁隔离）变得简单。Sebastian 写了一个扩展，通过 MicroProfile Metrics 暴露 Porcupine 的统计数据，再经 Prometheus 在 Grafana 中可视化。
 
@@ -69,7 +69,7 @@
 
 #### Grafana 插件更新
 
-本周我们更新了一款[高级插件](/plugins?premium=1)。要更新自建 Grafana 中的任意插件，使用 grafana-cli 工具；Hosted Grafana 则可一键更新。
+本周我们更新了一款[高级插件](https://grafana.com/plugins?premium=1)。要更新自建 Grafana 中的任意插件，使用 grafana-cli 工具；Hosted Grafana 则可一键更新。
 
 **已更新插件**
 
@@ -103,7 +103,7 @@ David Kaltschmidt：日志即将来到 Grafana —— Grafana 是一个开源 da
 
 David Kaltschmidt：用 Grafana 走通完整可观测性的开源路径 —— Grafana 正在「走下墙」。为了让它更适合交互式调试，David 和他的团队已经打通了可观测性的两大支柱——指标与日志。他们目前正在补齐 tracing，以完成整套故障响应体验。这一切都是为了把被 page 之后那关键的几分钟里切换上下文的成本降到最低。
 
-这场演讲会演示我们用来把数据关联起来的各种方法。指标由 [Prometheus](/oss/prometheus/) 提供。借助它的 histogram，可以提取请求延迟，用来给 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保日志聚合系统的每一行都带上 span 与 trace ID，反过来也一样：把被记录的值关联到 span 上。
+这场演讲会演示我们用来把数据关联起来的各种方法。指标由 [Prometheus](https://grafana.com/oss/prometheus/) 提供。借助它的 histogram，可以提取请求延迟，用来给 Jaeger 的每个 tracing span 提供信息。Grafana 还会确保日志聚合系统的每一行都带上 span 与 trace ID，反过来也一样：把被记录的值关联到 span 上。
 
 David 会展示这些开源部件应该如何部署，才能获得完整可观测性、并且是在一种能省下宝贵几分钟的顺手体验里。
 
@@ -113,7 +113,7 @@ David 会展示这些开源部件应该如何部署，才能获得完整可观�
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user)。
 
 ## 总结
 

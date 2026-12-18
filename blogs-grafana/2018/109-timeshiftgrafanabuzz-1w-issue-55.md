@@ -46,7 +46,7 @@
 
 #### 博客圈精选
 
-[**RED 方法：如何为你的服务做指标埋点**](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?utm_source=blog&utm_campaign=timeshift_55&pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text)：Grafana Labs 自家的 Tom Wilkie 在 GrafanaCon EU 上做了一场精彩的演讲，讲他那套面向微服务的监控哲学「RED 方法」，以及如何把它与其他方法组合使用，从而同时了解用户与机器「开不开心」。
+[**RED 方法：如何为你的服务做指标埋点**](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?utm_source=blog&utm_campaign=timeshift_55&pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text)：Grafana Labs 自家的 Tom Wilkie 在 GrafanaCon EU 上做了一场精彩的演讲，讲他那套面向微服务的监控哲学「RED 方法」，以及如何把它与其他方法组合使用，从而同时了解用户与机器「开不开心」。
 
 [**Plaid.com 支撑 9600+ 个集成的监控系统**](https://www.infoq.com/news/2018/08/plaid-monitoring-scaling)：[Plaid.com](http://plaid.com) 是一家金融科技公司，与超过 9600 家金融机构做了集成。这篇文章讨论 [Plaid.com](http://Plaid.com) 如何用 AWS Kinesis、Prometheus、Alertmanager 与 Grafana 解决可扩展性与延迟方面的挑战，以监控他们数量庞大的集成。
 
@@ -60,7 +60,7 @@
 
 #### Grafana 插件更新
 
-本周 Instana 更新了他们的插件，增加了额外功能。更新 Instana（或任何）插件有两种简单办法——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text) 上一键更新。
+本周 Instana 更新了他们的插件，增加了额外功能。更新 Instana（或任何）插件有两种简单办法——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text) 上一键更新。
 
 ```
             UPDATED PLUGIN
@@ -114,7 +114,7 @@
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_55&pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_55&pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_55&pg=timeshiftgrafanabuzz-1w-issue-55&plcmt=in-text)。
 
 ## 总结
 

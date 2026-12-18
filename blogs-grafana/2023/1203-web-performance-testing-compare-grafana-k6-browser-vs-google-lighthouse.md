@@ -89,7 +89,7 @@ export default async function () {
 }
 ```
 
-k6 browser 测试只能通过 [k6 OSS](https://k6.io/open-source/?pg=blog&plcmt=body-txt) 运行。不过，让 k6 browser 成为 [Grafana Cloud k6](/docs/grafana-cloud/k6?pg=blog&plcmt=body-txt) 一部分的工作正在进行中。
+k6 browser 测试只能通过 [k6 OSS](https://k6.io/open-source/?pg=blog&plcmt=body-txt) 运行。不过，让 k6 browser 成为 [Grafana Cloud k6](https://grafana.com/docs/grafana-cloud/k6?pg=blog&plcmt=body-txt) 一部分的工作正在进行中。
 
 另一方面，Lighthouse 测试可以通过多种方式生成，包括：
 
@@ -176,7 +176,7 @@ Lighthouse 还会跟踪一个叫 [Speed Index](https://developer.chrome.com/en/d
 
 k6 browser 同样属于 lab data 范畴。它报告的指标来自 k6 处理的隔离执行，并配合特定的测试配置。
 
-要准确测量 Core Web Vitals，你需要 field data（现场数据）。与 lab data 不同，field data 采集自真实用户，因此更贴近真实用户体验。PageSpeed Insights 与 [Chrome User Experience Report](https://developer.chrome.com/docs/crux/dashboard/) 这类工具可以提供来自真实用户的洞察。另一个选择是使用真实用户监控类可观测性方案，例如 [Grafana Faro](/oss/faro/?pg=blog&plcmt=body-txt)，来监控真实用户的前端体验。
+要准确测量 Core Web Vitals，你需要 field data（现场数据）。与 lab data 不同，field data 采集自真实用户，因此更贴近真实用户体验。PageSpeed Insights 与 [Chrome User Experience Report](https://developer.chrome.com/docs/crux/dashboard/) 这类工具可以提供来自真实用户的洞察。另一个选择是使用真实用户监控类可观测性方案，例如 [Grafana Faro](https://grafana.com/oss/faro/?pg=blog&plcmt=body-txt)，来监控真实用户的前端体验。
 
 ## 可以同时使用这两个 Web 性能测试工具吗？
 

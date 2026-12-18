@@ -20,7 +20,7 @@
 
 ---
 
-几个月前，在 Grafana 的 hack days 期间，我做了自己的第一套监控方案：[酸面团发酵监控系统](/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/)。搭起来特别有意思，我也很享受这个过程。所以当下一场 Grafana hack day 临近时，我开始琢磨：下一套监控系统做点什么好？我想多了解什么？想在哪些方面做得更好？说实话，我没费什么劲就想到了——我环顾四周，它们就在那儿：我那些心爱的植物，我确实喜欢它们，但也确实不知道怎么照顾它们。于是我决定尽我所能去理解它们，做一套**植物监控系统**。具体来说，是给我的牛油果做监控。
+几个月前，在 Grafana 的 hack days 期间，我做了自己的第一套监控方案：[酸面团发酵监控系统](https://grafana.com/blog/2020/06/17/how-to-monitor-a-sourdough-starter-with-grafana/)。搭起来特别有意思，我也很享受这个过程。所以当下一场 Grafana hack day 临近时，我开始琢磨：下一套监控系统做点什么好？我想多了解什么？想在哪些方面做得更好？说实话，我没费什么劲就想到了——我环顾四周，它们就在那儿：我那些心爱的植物，我确实喜欢它们，但也确实不知道怎么照顾它们。于是我决定尽我所能去理解它们，做一套**植物监控系统**。具体来说，是给我的牛油果做监控。
 
 ## 要监控什么？
 
@@ -59,9 +59,9 @@
 
 ### 配置 Grafana Cloud
 
-下一步是把数据库和 Grafana 准备好。我选了 [Grafana Cloud](/products/cloud/)，它自带托管的 Grafana、[Grafana Loki](/oss/loki/) 和 Graphite，正好覆盖存储与可视化。它的[免费层](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/)提供 Graphite 指标的 10,000 个 series 和 Loki 的 50GB 日志，对这套监控方案来说绝对够用。
+下一步是把数据库和 Grafana 准备好。我选了 [Grafana Cloud](https://grafana.com/products/cloud/)，它自带托管的 Grafana、[Grafana Loki](https://grafana.com/oss/loki/) 和 Graphite，正好覆盖存储与可视化。它的[免费层](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/)提供 Graphite 指标的 10,000 个 series 和 Loki 的 50GB 日志，对这套监控方案来说绝对够用。
 
-我去[注册了 Grafana Cloud](/auth/sign-up/create-user)，建了一个新账号。账号一配好，就能看到自己的 portal，里面是托管的 Grafana、Loki 和 Graphite 实例。
+我去[注册了 Grafana Cloud](https://grafana.com/auth/sign-up/create-user)，建了一个新账号。账号一配好，就能看到自己的 portal，里面是托管的 Grafana、Loki 和 Graphite 实例。
 
 到这一步，我还为 Loki 和 Graphite 各建了 API key，用来把这套监控系统的指标推送到这两个数据库里。
 
@@ -163,7 +163,7 @@ Arduino 原生支持一种叫 Arduino Programming Language（APL）的语言，�
 
 一切配置正确之后，很快我就能看到数据源源不断地进入 Graphite 和 Loki 数据库。
 
-{{< figure src="/images/posts/grafana/612-how-i-built-a-monitoring-system-for-my-avocado-plant-with-arduino-and-grafana-cloud/01-data-flow.svg" caption="整套系统的数据链路：ESP32 在 loop() 里轮询四类传感器，把读数带上 API key 分别推给 Graphite 和 Loki，再由托管的 Grafana 查询出来渲染成面板。" >}}
+![整套系统的数据链路：ESP32 在 loop() 里轮询四类传感器，把读数带上 API key 分别推给 Graphite 和 Loki，再由托管的 Grafana 查询出来渲染成面板。](/images/posts/grafana/612-how-i-built-a-monitoring-system-for-my-avocado-plant-with-arduino-and-grafana-cloud/01-data-flow.svg)
 
 ## 在 Grafana 里可视化数据
 

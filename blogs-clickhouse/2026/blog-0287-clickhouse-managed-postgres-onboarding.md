@@ -101,7 +101,7 @@ ClickHouse Managed Postgres 不只是一个托管版 Postgres。它是一套统�
 
 只需几次点击，你就能配置一个 **Postgres CDC ClickPipe**：它先把现有的 Postgres 数据拷贝到 ClickHouse，再持续复制每一次变更。几分钟内数据就在流入 ClickHouse，两者之间的延迟不到一分钟。于是你有了一个系统跑操作型负载、一个系统跑分析，它们保持同步，而你不需要自己搭建和维护一条管道。
 
-{{< figure src="/images/posts/clickhouse/blog-0287-clickhouse-managed-postgres-onboarding/01-flow.svg" caption="新引导的四步路径：NVMe Postgres 承载事务写入，ClickPipes 负责迁移与 CDC，ClickHouse 承接分析，pg_clickhouse 再把两者收成一个查询层。" >}}
+![新引导的四步路径：NVMe Postgres 承载事务写入，ClickPipes 负责迁移与 CDC，ClickHouse 承接分析，pg_clickhouse 再把两者收成一个查询层。](/images/posts/clickhouse/blog-0287-clickhouse-managed-postgres-onboarding/01-flow.svg)
 
 ![](https://clickhouse.com/uploads/managed_postgres_aug2026_image7_1e1bcce0ab.png)
 

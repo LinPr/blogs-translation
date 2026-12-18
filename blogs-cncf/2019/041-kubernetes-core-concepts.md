@@ -102,7 +102,7 @@ Secret 与 ConfigMap 非常相似，顾名思义，它们是「秘密」的 [3][
 
 下图是这些对象在一次外部请求中的典型串接关系：
 
-{{< figure src="/images/posts/cncf/041-kubernetes-core-concepts/01-flow.svg" caption="外部请求依次穿过 Ingress 规则、Service、Pod 与容器：Service 只做 L4 转发，L7 路由与 TLS 终止由 Ingress Controller 完成。" >}}
+![外部请求依次穿过 Ingress 规则、Service、Pod 与容器：Service 只做 L4 转发，L7 路由与 TLS 终止由 Ingress Controller 完成。](/images/posts/cncf/041-kubernetes-core-concepts/01-flow.svg)
 
 这些对象并不是平级的，而是层层包裹：Service 靠 selector 选中 Pod，Pod 内的容器共享同一个 network namespace，所以「给 Service 一个稳定地址」实质上是在给一组会漂移的 Pod IP 做代理。Kubernetes 是一个自动化容器编排的平台，让应用能在各式各样的平台上规模化运行，这些平台可以按实现者的意愿混合不同的处理器架构和操作系统。
 

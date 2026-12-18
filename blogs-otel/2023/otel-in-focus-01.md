@@ -39,11 +39,11 @@
 
 ## 项目更新
 
-过去几个月，通过线上和线下的社区讨论，我们制定并发布了新的公开 [路线图](/community/roadmap/)！这份路线图并非一成不变的优先级清单，更像是关于我们关注点和优先次序的指南。
+过去几个月，通过线上和线下的社区讨论，我们制定并发布了新的公开 [路线图](https://opentelemetry.io/community/roadmap/)！这份路线图并非一成不变的优先级清单，更像是关于我们关注点和优先次序的指南。
 
 对 AWS Lambda 或其他 Functions-as-a-Service 工作负载感兴趣，想知道如何从中发出 OpenTelemetry 数据？我们的 [FaaS 工作组](https://github.com/open-telemetry/community#implementation-sigs) 已重新启动来解决这个问题。欢迎参加会议，或 [查看他们的会议纪要](https://docs.google.com/document/d/187XYoQcXQ9JxS_5v2wvZ0NEysaJ02xoOYNXj08pT0zc/) 了解更多。
 
-[终端用户工作组](/blog/2023/end-user-discussions-01) 已发布本月讨论的小结。如果你是 OpenTelemetry 用户，这些会议是与同行交流、讨论如何使用项目的好机会。
+[终端用户工作组](https://opentelemetry.io/blog/2023/end-user-discussions-01) 已发布本月讨论的小结。如果你是 OpenTelemetry 用户，这些会议是与同行交流、讨论如何使用项目的好机会。
 
 ## 新闻与即将举办的活动
 

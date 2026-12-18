@@ -25,8 +25,8 @@
 
 本文是 `Supercharging your large ClickHouse data loads` 系列的一部分：
 
-- [为大规模数据加载调优速度](/blog/supercharge-your-clickhouse-data-loads-part2)
-- [让大规模数据加载具备韧性](/blog/supercharge-your-clickhouse-data-loads-part3)
+- [为大规模数据加载调优速度](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part2)
+- [让大规模数据加载具备韧性](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part3)
 
 ## 引言
 
@@ -40,13 +40,13 @@ ClickHouse [在设计上](https://clickhouse.com/docs/en/faq/general/why-clickho
 
 ![large_data_loads-p1-01.png](https://clickhouse.com/uploads/large_data_loads_p1_01_c741aed514.png)
 
-服务器收到一段数据（例如来自一条 [insert 查询](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)），然后 ① 按分区键把收到的数据（[至少](/blog/supercharge-your-clickhouse-data-loads-part1#when-the-server-forms-the-blocks)）形成一个内存中的插入 [block](https://clickhouse.com/docs/en/development/architecture#block)（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个）。block 里的数据会被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)，并执行表引擎相关的[优化](https://clickhouse.com/docs/en/operations/settings/settings#optimize-on-insert)。接着数据被[压缩](https://clickhouse.com/docs/en/about-us/distinctive-features#data-compression)，② 以一个新的数据 [part](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)的形式写入数据库存储。
+服务器收到一段数据（例如来自一条 [insert 查询](https://clickhouse.com/docs/en/sql-reference/statements/insert-into)），然后 ① 按分区键把收到的数据（[至少](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#when-the-server-forms-the-blocks)）形成一个内存中的插入 [block](https://clickhouse.com/docs/en/development/architecture#block)（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个）。block 里的数据会被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)，并执行表引擎相关的[优化](https://clickhouse.com/docs/en/operations/settings/settings#optimize-on-insert)。接着数据被[压缩](https://clickhouse.com/docs/en/about-us/distinctive-features#data-compression)，② 以一个新的数据 [part](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-data-storage)的形式写入数据库存储。
 
-注意也有一些[情况](/blog/supercharge-your-clickhouse-data-loads-part1#when-the-client-forms-the-blocks)是由客户端而非服务器来形成插入 block 的。
+注意也有一些[情况](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#when-the-client-forms-the-blocks)是由客户端而非服务器来形成插入 block 的。
 
 有三个主要因素会影响 ClickHouse 数据插入机制的性能与资源占用：**insert block 大小**、**insert 并行度**和**硬件规格**。本文余下部分就来讨论这些因素以及配置它们的方式。
 
-{{< figure src="/images/posts/clickhouse/blog-0853-supercharge-your-clickhouse-data-loads-part1/01-flow.svg" caption="插入的闭环：数据先在内存里按分区键攒成 block，排序与压缩后落成一个 part；part 攒多了触发后台 merge，而 merge 与 insert 争抢同一批 CPU 和内存——这正是后文三个旋钮互相牵制的原因。" >}}
+![插入的闭环：数据先在内存里按分区键攒成 block，排序与压缩后落成一个 part；part 攒多了触发后台 merge，而 merge 与 insert 争抢同一批 CPU 和内存——这正是后文三个旋钮互相牵制的原因。](/images/posts/clickhouse/blog-0853-supercharge-your-clickhouse-data-loads-part1/01-flow.svg)
 
 ## insert block 大小
 
@@ -54,7 +54,7 @@ ClickHouse [在设计上](https://clickhouse.com/docs/en/faq/general/why-clickho
 
 ![large_data_loads-p1-02.png](https://clickhouse.com/uploads/large_data_loads_p1_02_b803b7ca13.png)
 
-insert block 大小同时影响 ClickHouse 服务器的[磁盘文件](https://en.wikipedia.org/wiki/Category:Disk_file_systems) [I/O](https://en.wikipedia.org/wiki/Input/output) 用量与内存用量。更大的 block 占用更多内存，但会生成更大、数量更少的初始 part。ClickHouse 为加载大量数据而需要创建的 part 越少，所需的磁盘文件 I/O 与自动[后台合并](/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)也就越[少](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#data-needs-to-be-batched-for-optimal-performance)。
+insert block 大小同时影响 ClickHouse 服务器的[磁盘文件](https://en.wikipedia.org/wiki/Category:Disk_file_systems) [I/O](https://en.wikipedia.org/wiki/Input/output) 用量与内存用量。更大的 block 占用更多内存，但会生成更大、数量更少的初始 part。ClickHouse 为加载大量数据而需要创建的 part 越少，所需的磁盘文件 I/O 与自动[后台合并](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)也就越[少](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#data-needs-to-be-batched-for-optimal-performance)。
 
 如何配置 insert block 大小，取决于数据是怎么摄入的：是 ClickHouse 服务器自己去拉，还是外部客户端推过来？
 
@@ -66,7 +66,7 @@ insert block 大小同时影响 ClickHouse 服务器的[磁盘文件](https://en
 
 在数据完全加载之前，服务器会执行一个循环：
 
-① 拉取并解析下一段数据，从中形成内存中的数据 block（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个）。
+① 拉取并解析下一段数据，从中形成内存中的数据 block（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个）。
 
 ② 把 block 写入存储上新的 part。
 
@@ -89,13 +89,13 @@ insert block 大小同时影响 ClickHouse 服务器的[磁盘文件](https://en
 
 ##### 服务器形成 block 时
 
-当客户端取到一批数据，用[同步](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#synchronous-data-inserts-primer)插入查询以非 native 格式发出去时（例如 [JDBC driver](https://github.com/ClickHouse/clickhouse-java) 插入时[使用](https://github.com/ClickHouse/clickhouse-java#features) [RowBinary](https://clickhouse.com/docs/en/interfaces/formats#rowbinary)），服务器会解析 insert 查询的数据，从中形成（至少）一个内存 block（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），并以 part 的形式写入存储：
+当客户端取到一批数据，用[同步](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#synchronous-data-inserts-primer)插入查询以非 native 格式发出去时（例如 [JDBC driver](https://github.com/ClickHouse/clickhouse-java) 插入时[使用](https://github.com/ClickHouse/clickhouse-java#features) [RowBinary](https://clickhouse.com/docs/en/interfaces/formats#rowbinary)），服务器会解析 insert 查询的数据，从中形成（至少）一个内存 block（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），并以 part 的形式写入存储：
 
 ![large_data_loads-p1-04.png](https://clickhouse.com/uploads/large_data_loads_p1_04_00ae369460.png)
 
-insert 查询的行值数量自动决定了 block 大小。不过一个 block（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键）的最大尺寸可以用 [max_insert_block_size](https://clickhouse.com/docs/en/operations/settings/settings#settings-max_insert_block_size) 行设置来配置。如果由 insert 查询数据形成的单个 block 包含超过 `max_insert_block_size` 行（默认值[约为](https://clickhouse.com/docs/en/operations/settings/settings#settings-max_insert_block_size) 100 万行），那么服务器会相应创建额外的 block 与 part。
+insert 查询的行值数量自动决定了 block 大小。不过一个 block（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键）的最大尺寸可以用 [max_insert_block_size](https://clickhouse.com/docs/en/operations/settings/settings#settings-max_insert_block_size) 行设置来配置。如果由 insert 查询数据形成的单个 block 包含超过 `max_insert_block_size` 行（默认值[约为](https://clickhouse.com/docs/en/operations/settings/settings#settings-max_insert_block_size) 100 万行），那么服务器会相应创建额外的 block 与 part。
 
-为了最小化创建的（以及[待合并](/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)的）part 数量，我们通常[建议](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#data-needs-to-be-batched-for-optimal-performance)在客户端缓冲数据、按批次插入，也就是「少而大」的插入，而不是「多而小」的插入。
+为了最小化创建的（以及[待合并](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)的）part 数量，我们通常[建议](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#data-needs-to-be-batched-for-optimal-performance)在客户端缓冲数据、按批次插入，也就是「少而大」的插入，而不是「多而小」的插入。
 
 ##### 客户端形成 block 时
 
@@ -110,7 +110,7 @@ ClickHouse 命令行客户端（[clickhouse-client](https://clickhouse.com/docs/
  --query "INSERT INTO t FORMAT CSV" < data.csv
 ```
 
-那么客户端自己会解析数据、从中形成内存 block（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），以 native 格式通过 ClickHouse native 协议发给服务器，服务器再把 block 作为 part 写入存储：
+那么客户端自己会解析数据、从中形成内存 block（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），以 native 格式通过 ClickHouse native 协议发给服务器，服务器再把 block 作为 part 写入存储：
 
 ![large_data_loads-p1-05.png](https://clickhouse.com/uploads/large_data_loads_p1_05_210c345b0d.png)
 
@@ -126,7 +126,7 @@ ClickHouse 命令行客户端（[clickhouse-client](https://clickhouse.com/docs/
 
 ![large_data_loads-p1-06.png](https://clickhouse.com/uploads/large_data_loads_p1_06_6f3e4ad9c9.png)
 
-使用异步插入时，收到的 insert 查询里的数据首先被放进一个内存缓冲区（见上图 ①、②、③），然后 ④ 当缓冲区按[配置项](https://clickhouse.com/docs/en/optimize/asynchronous-inserts)被刷出时（例如攒够了一定量的数据），服务器解析缓冲区里的数据并从中形成内存 block（[每个](/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），⑤ 以 part 的形式写入存储。如果单个 block 会包含超过 `max_insert_block_size` 行，那么服务器会相应创建额外的 block 与 part。
+使用异步插入时，收到的 insert 查询里的数据首先被放进一个内存缓冲区（见上图 ①、②、③），然后 ④ 当缓冲区按[配置项](https://clickhouse.com/docs/en/optimize/asynchronous-inserts)被刷出时（例如攒够了一定量的数据），服务器解析缓冲区里的数据并从中形成内存 block（[每个](https://clickhouse.com/blog/common-getting-started-issues-with-clickhouse#poorly-chosen-partitioning-key)分区键一个），⑤ 以 part 的形式写入存储。如果单个 block 会包含超过 `max_insert_block_size` 行，那么服务器会相应创建额外的 block 与 part。
 
 ### part 越多 = 后台 part 合并越多
 
@@ -146,7 +146,7 @@ ClickHouse 会持续把 part [合并](https://clickhouse.com/blog/asynchronous-d
 
 回到 ①
 
-注意 ClickHouse 不一定一次性把整个待合并 part 加载进内存。基于若干[因素](https://clickhouse.com/codebrowser/ClickHouse/src/Storages/MergeTree/MergeTreeSettings.h.html#DB::MergeTreeSettingsTraits::Data::vertical_merge_algorithm_min_rows_to_activate)，为了降低内存消耗（代价是合并速度），所谓的[垂直合并](https://clickhouse.com/codebrowser/ClickHouse/src/Storages/MergeTree/MergeTreeSettings.h.html#DB::MergeTreeSettingsTraits::Data::enable_vertical_merge_algorithm)会按 block 分块加载并合并 part，而不是一口气做完。此外注意，[增加](/blog/supercharge-your-clickhouse-data-loads-part1#hardware-size) CPU 核数与 RAM 大小会提高后台合并的吞吐。
+注意 ClickHouse 不一定一次性把整个待合并 part 加载进内存。基于若干[因素](https://clickhouse.com/codebrowser/ClickHouse/src/Storages/MergeTree/MergeTreeSettings.h.html#DB::MergeTreeSettingsTraits::Data::vertical_merge_algorithm_min_rows_to_activate)，为了降低内存消耗（代价是合并速度），所谓的[垂直合并](https://clickhouse.com/codebrowser/ClickHouse/src/Storages/MergeTree/MergeTreeSettings.h.html#DB::MergeTreeSettingsTraits::Data::enable_vertical_merge_algorithm)会按 block 分块加载并合并 part，而不是一口气做完。此外注意，[增加](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#hardware-size) CPU 核数与 RAM 大小会提高后台合并的吞吐。
 
 被合并进更大 part 的 part 会被标记为 [inactive](https://clickhouse.com/docs/en/operations/system-tables/parts)，并在[可配置](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#old-parts-lifetime)的若干分钟之后最终被删除。随着时间推移，这会形成一棵由合并后的 part 组成的树。Merge [Tree] 表（[合并树](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family)）的名字就来源于此：
 
@@ -222,9 +222,9 @@ ClickHouse 服务器可以[并发地](https://clickhouse.com/docs/en/operations/
 
 可用的 CPU 核数与 RAM 大小会影响：
 
-* 所支持的 [part 初始大小](/blog/supercharge-your-clickhouse-data-loads-part1#insert-block-size)
-* 可能的 [insert 并行度](/blog/supercharge-your-clickhouse-data-loads-part1#insert-parallelism)
-* [后台 part 合并](/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)的吞吐
+* 所支持的 [part 初始大小](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#insert-block-size)
+* 可能的 [insert 并行度](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#insert-parallelism)
+* [后台 part 合并](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)的吞吐
 
 并因此影响整体的摄入吞吐。
 
@@ -236,7 +236,7 @@ CPU 核数与 RAM 大小改起来有多容易，取决于摄入发生在 ClickHo
 
 ![large_data_loads-p1-16.png](https://clickhouse.com/uploads/large_data_loads_p1_16_57f6d9e7b9.png)
 
-额外的服务器随后会自动[参与](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#example)[并行数据摄入](/blog/supercharge-your-clickhouse-data-loads-part1#insert-parallelism)和[后台 part 合并](/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)，从而大幅缩短整体摄入时间。
+额外的服务器随后会自动[参与](https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates#example)[并行数据摄入](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#insert-parallelism)和[后台 part 合并](https://clickhouse.com/blog/supercharge-your-clickhouse-data-loads-part1#more-parts--more-background-part-merges)，从而大幅缩短整体摄入时间。
 
 ### 传统 shared-nothing ClickHouse 集群
 

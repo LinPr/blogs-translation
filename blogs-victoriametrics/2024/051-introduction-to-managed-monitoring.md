@@ -60,11 +60,11 @@
 - [Elastic](https://www.elastic.co/)
 - [Logz.io](http://Logz.io/)
 - [Honeycomb.io](http://Honeycomb.io/)
-- [VictoriaMetrics Cloud](/products/cloud/)
+- [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)
 
 相比综合可观测性平台，聚焦型平台提供更实惠的替代方案，但功能范围更有限。对于内部已经在运行某种技术、希望转向托管模式的团队，它是很好的选择。对于希望节省成本、又不确定是否需要更综合平台那些功能的组织，聚焦型平台同样是很好的选项。
 
-[VictoriaMetrics Cloud](/products/cloud/) 是一个聚焦型可观测性平台，提供托管的指标存储与查询。它自带大量集成（[Prometheus](https://docs.victoriametrics.com/victoriametrics/#how-to-scrape-prometheus-exporters-such-as-node-exporter)、[Datadog](https://docs.victoriametrics.com/victoriametrics/integrations/datadog/)、[Grafana](https://docs.victoriametrics.com/victoriametrics/integrations/grafana/) 等），并围绕 VictoriaMetrics 著称的资源效率构建了透明的定价模型。
+[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 是一个聚焦型可观测性平台，提供托管的指标存储与查询。它自带大量集成（[Prometheus](https://docs.victoriametrics.com/victoriametrics/#how-to-scrape-prometheus-exporters-such-as-node-exporter)、[Datadog](https://docs.victoriametrics.com/victoriametrics/integrations/datadog/)、[Grafana](https://docs.victoriametrics.com/victoriametrics/integrations/grafana/) 等），并围绕 VictoriaMetrics 著称的资源效率构建了透明的定价模型。
 
 ## 托管 Prometheus 服务
 
@@ -118,7 +118,7 @@
 
 自建服务器时，即便在云上，开通一台新服务器也要花时间。这促使许多组织保留过剩容量。虽然这解决了负载意外尖峰的问题，但可能造成浪费、抬高成本。托管服务可以非常快速地扩容，让你按实际负载匹配实例规格。
 
-并非所有托管监控服务对所有企业都更具成本效益——许多服务定价不透明，导致你最终付的钱超出预期。如果成本是你决策的因素之一，购买前务必审视定价结构。正因如此，VictoriaMetrics Cloud 在设计上注重[价格透明](/products/cloud/#pricing)。你始终能预知月底的 VictoriaMetrics 账单是多少。
+并非所有托管监控服务对所有企业都更具成本效益——许多服务定价不透明，导致你最终付的钱超出预期。如果成本是你决策的因素之一，购买前务必审视定价结构。正因如此，VictoriaMetrics Cloud 在设计上注重[价格透明](https://victoriametrics.com/products/cloud/#pricing)。你始终能预知月底的 VictoriaMetrics 账单是多少。
 
 ## 可扩展性
 
@@ -158,19 +158,19 @@
 
 ---
 
-VictoriaMetrics 是一个高性能、完全开源的时间序列数据库，可与现有监控栈集成。如果你有兴趣为自己的业务尝试托管监控，何不看看 VictoriaMetrics Cloud？[VictoriaMetrics Cloud](/products/cloud/) 不仅提供 VictoriaMetrics 的企业级功能，还提供透明的定价与出色的资源及成本效率。
+VictoriaMetrics 是一个高性能、完全开源的时间序列数据库，可与现有监控栈集成。如果你有兴趣为自己的业务尝试托管监控，何不看看 VictoriaMetrics Cloud？[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 不仅提供 VictoriaMetrics 的企业级功能，还提供透明的定价与出色的资源及成本效率。
 
 > 💡 **译注**：**托管监控（managed monitoring）** 与「SaaS 可观测性」不完全等同：前者强调「谁负责运行这套系统」，可以是托管开源组件（如托管 Prometheus、托管 Grafana 栈），也可以是厂商自研平台。判断是否划算的关键不是月费高低，而是把「基础设施 + 专业人力 + 维护 + 合规」的总拥有成本（TCO）一起算进去——这正是文中反复强调的视角。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [open source](/blog/tags/open-source/)
-- [prometheus](/blog/tags/prometheus/)
-- [metrics](/blog/tags/metrics/)
-- [cloud](/blog/tags/cloud/)
-- [managed prometheus](/blog/tags/managed-prometheus/)
-- [victoriametrics cloud](/blog/tags/victoriametrics-cloud/)
-- [managed monitoring](/blog/tags/managed-monitoring/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [cloud](https://victoriametrics.com/blog/tags/cloud/)
+- [managed prometheus](https://victoriametrics.com/blog/tags/managed-prometheus/)
+- [victoriametrics cloud](https://victoriametrics.com/blog/tags/victoriametrics-cloud/)
+- [managed monitoring](https://victoriametrics.com/blog/tags/managed-monitoring/)
 
 ---
 

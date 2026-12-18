@@ -21,11 +21,11 @@
 
 ---
 
-Grafana Alerting 在通知模板方面做了重大改进。因此，本文指南中的部分信息可能已经过时。想了解 Grafana Alerting 通知模板及其用法的更多内容，请参阅[文档](/docs/grafana-cloud/alerting-and-irm/alerting/configure-notifications/template-notifications/?pg=grafana-alerting-a-beginners-guide-to-templating-alert-notifications&plcmt=in-text)。
+Grafana Alerting 在通知模板方面做了重大改进。因此，本文指南中的部分信息可能已经过时。想了解 Grafana Alerting 通知模板及其用法的更多内容，请参阅[文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/alerting/configure-notifications/template-notifications/?pg=grafana-alerting-a-beginners-guide-to-templating-alert-notifications&plcmt=in-text)。
 
-我们经常看到关于如何给告警做模板的问题。在 Grafana 中，你可以用自定义 label 和 annotation 来模板化告警的信息，也可以用 notification template 来模板化通知长什么样、包含哪些信息。很多用户把这两者搞混，尽管它们是两个独立的功能、有不同的使用场景。不过，对于那些还不熟悉 Prometheus 告警系统设计模型的人来说，这种混淆是可以理解的——而 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt) 正是基于这个模型。
+我们经常看到关于如何给告警做模板的问题。在 Grafana 中，你可以用自定义 label 和 annotation 来模板化告警的信息，也可以用 notification template 来模板化通知长什么样、包含哪些信息。很多用户把这两者搞混，尽管它们是两个独立的功能、有不同的使用场景。不过，对于那些还不熟悉 Prometheus 告警系统设计模型的人来说，这种混淆是可以理解的——而 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt) 正是基于这个模型。
 
-这篇博客中，我们会试着厘清一些混淆。我们会看基于 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 的告警系统如何工作、以及它与「给告警做模板」的关系。我们也会探讨模板化自定义 label 与 annotation、以及 notification template 之间的差异，包括什么时候该用哪个。最后，我们会看四个可以在配置自己的告警时使用的实例。
+这篇博客中，我们会试着厘清一些混淆。我们会看基于 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 的告警系统如何工作、以及它与「给告警做模板」的关系。我们也会探讨模板化自定义 label 与 annotation、以及 notification template 之间的差异，包括什么时候该用哪个。最后，我们会看四个可以在配置自己的告警时使用的实例。
 
 ## 理解基于 Prometheus 的告警系统
 
@@ -35,8 +35,7 @@ Grafana Alerting 在通知模板方面做了重大改进。因此，本文指南
 
 两个子系统的分工可以画成这样——左侧决定「这是哪条告警」，右侧决定「通知长什么样」：
 
-{{< figure src="/images/posts/grafana/1154-grafana-alerting-a-beginners-guide-to-templating-alert-notifications/01-generator-vs-receiver.svg"
-    caption="Grafana Alerting 的两侧分工：告警生成器求值规则并用 label / annotation 定型告警，告警接收器（Alertmanager）再用 notification template 渲染出最终通知。" >}}
+![Grafana Alerting 的两侧分工：告警生成器求值规则并用 label / annotation 定型告警，告警接收器（Alertmanager）再用 notification template 渲染出最终通知。](/images/posts/grafana/1154-grafana-alerting-a-beginners-guide-to-templating-alert-notifications/01-generator-vs-receiver.svg)
 
 ### label 和 annotation 是什么？
 
@@ -56,11 +55,11 @@ Grafana 的用户界面很好地隐藏了这种复杂度，但理解「你用 Gr
 
 当你想要新增或修改告警的唯一标识时，应该模板化 label。典型场景是查询返回的 label 不完整、或者不够有描述性。但请记住：长句子最好留给 summary 和 description annotation。你还应避免把查询的值放进 label，因为告警每次求值很可能返回不同的值，这会让 Grafana 在你其实只想要一条告警时创建几十甚至几百条。
 
-当你想要给告警加 summary、description 或其他信息、且不改变它的唯一标识时，应该模板化 annotation。如果你认为查询的值能给告警增加含义，就可以把它用在 annotation 里。事实上，这是写 Prometheus 规则时非常常见的做法。关于模板化 label 和 annotation 的更多信息见[这里](/docs/grafana/v9.4/alerting/fundamentals/annotation-label/variables-label-annotation/?pg=blog&plcmt=body-txt)。
+当你想要给告警加 summary、description 或其他信息、且不改变它的唯一标识时，应该模板化 annotation。如果你认为查询的值能给告警增加含义，就可以把它用在 annotation 里。事实上，这是写 Prometheus 规则时非常常见的做法。关于模板化 label 和 annotation 的更多信息见[这里](https://grafana.com/docs/grafana/v9.4/alerting/fundamentals/annotation-label/variables-label-annotation/?pg=blog&plcmt=body-txt)。
 
 ### 什么时候该模板化通知？
 
-当你想要改变告警「长什么样」时，应该模板化通知。在这里你可以选择通知里应该包含哪些 label、annotation 和链接。notification template 不是给单条告警添加信息的地方——那最好在规则里用 label 和 annotation 完成。关于模板化通知的更多信息见[这里](/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)。
+当你想要改变告警「长什么样」时，应该模板化通知。在这里你可以选择通知里应该包含哪些 label、annotation 和链接。notification template 不是给单条告警添加信息的地方——那最好在规则里用 label 和 annotation 完成。关于模板化通知的更多信息见[这里](https://grafana.com/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)。
 
 ### 为什么默认通知包含那么多信息？
 
@@ -70,7 +69,7 @@ Grafana 的用户界面很好地隐藏了这种复杂度，但理解「你用 Gr
 
 ## Grafana Alerting 中模板用法的 4 个实例
 
-基础讲完了，我们来看着手解决常见用例的几个实例，以及在模板化时可以采用的几种不同思路。如果你还不熟悉如何模板化 label 和 annotation，请看[对应文档](/docs/grafana/v9.4/alerting/fundamentals/annotation-label/variables-label-annotation/?pg=grafana-alerting-a-beginners-guide-to-templating-alert-notifications&plcmt=in-text)。你也可以读[新版改进后的文档](/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)，了解如何用 Go 模板语言编写 notification template、以及如何在 Grafana 中使用它们。（注意：以下实例假设你运行的是 Grafana 9.4。）
+基础讲完了，我们来看着手解决常见用例的几个实例，以及在模板化时可以采用的几种不同思路。如果你还不熟悉如何模板化 label 和 annotation，请看[对应文档](https://grafana.com/docs/grafana/v9.4/alerting/fundamentals/annotation-label/variables-label-annotation/?pg=grafana-alerting-a-beginners-guide-to-templating-alert-notifications&plcmt=in-text)。你也可以读[新版改进后的文档](https://grafana.com/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)，了解如何用 Go 模板语言编写 notification template、以及如何在 Grafana 中使用它们。（注意：以下实例假设你运行的是 Grafana 9.4。）
 
 ### 1. 触发与恢复的告警，带 summary annotation
 
@@ -255,9 +254,9 @@ The web server web1 has been responding to 5% of HTTP requests with 5xx errors f
 - View on Grafana: https://example.com/grafana/alerting/grafana/view
 ```
 
-这些只是给告警做模板的众多方式中的一部分。如果你想看更多实例，请查看我们新版改进后的文档[这里](/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)。
+这些只是给告警做模板的众多方式中的一部分。如果你想看更多实例，请查看我们新版改进后的文档[这里](https://grafana.com/docs/grafana/v9.4/alerting/manage-notifications/template-notifications/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路和仪表盘最简单的方式。我们有慷慨的永久免费额度，以及适配各种使用场景的套餐。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路和仪表盘最简单的方式。我们有慷慨的永久免费额度，以及适配各种使用场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

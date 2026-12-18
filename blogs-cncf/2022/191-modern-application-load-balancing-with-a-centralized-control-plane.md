@@ -96,8 +96,7 @@ ADC 部署可以按任何合理的方式在逻辑上组织——需要的话，�
 
 下图对比三种 ADC 模型的职责分布：
 
-{{< figure src="/images/posts/cncf/191-modern-application-load-balancing-with-a-centralized-control-plane/01-adc-models.svg"
-    caption="一体化 ADC 把控制与转发绑在一处，去中心化 ADC 把两者一起复制到每个应用，集中式控制平面只把控制逻辑收上来、数据平面仍可任意布点。" >}}
+![一体化 ADC 把控制与转发绑在一处，去中心化 ADC 把两者一起复制到每个应用，集中式控制平面只把控制逻辑收上来、数据平面仍可任意布点。](/images/posts/cncf/191-modern-application-load-balancing-with-a-centralized-control-plane/01-adc-models.svg)
 
 ## 什么时候该用集中式应用交付控制平面？
 
@@ -124,8 +123,7 @@ ADC 部署可以按任何合理的方式在逻辑上组织——需要的话，�
 
 控制平面与数据平面解耦之后，管理路径和转发路径就分开了：
 
-{{< figure src="/images/posts/cncf/191-modern-application-load-balancing-with-a-centralized-control-plane/02-control-vs-data.svg"
-    caption="控制平面负责下发策略与收集指标，数据平面只负责按策略转发；应用团队通过自助入口提交变更，由控制平面统一校验后下发。" >}}
+![控制平面负责下发策略与收集指标，数据平面只负责按策略转发；应用团队通过自助入口提交变更，由控制平面统一校验后下发。](/images/posts/cncf/191-modern-application-load-balancing-with-a-centralized-control-plane/02-control-vs-data.svg)
 
 ## 面向现代应用服务的下一代智能控制平面
 

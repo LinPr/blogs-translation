@@ -40,8 +40,7 @@ Dapr 1.18 引入了一组新能力来应对这些挑战：**工作流历史签�
 
 下图示意这三项能力在同一条执行链上的分工：
 
-{{< figure src="/images/posts/cncf/1507-introducing-verifiable-execution-in-dapr-1-18/01-trust-chain.svg"
-    caption="可验证执行的链路：工作流在每一步对历史记录签名，执行血脉随请求一起传播到下游服务与 Agent，下游再用证明来校验「这次执行确实来自那条被批准的链路」。" >}}
+![可验证执行的链路：工作流在每一步对历史记录签名，执行血脉随请求一起传播到下游服务与 Agent，下游再用证明来校验「这次执行确实来自那条被批准的链路」。](/images/posts/cncf/1507-introducing-verifiable-execution-in-dapr-1-18/01-trust-chain.svg)
 
 ### 为什么可观测性不够
 

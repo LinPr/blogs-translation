@@ -22,13 +22,13 @@
 
 ---
 
-***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
+***编者按：**本文是关于 Kubernetes 1.5 新特性的[系列深度文章](https://kubernetes.io/blog/2016/12/five-days-of-kubernetes-1-5/)之一。*
 
-在最新版本 [Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 中，我们把原名为 PetSet 的特性以 [StatefulSet](/docs/concepts/abstractions/controllers/statefulsets/) 的名字推进到 beta。API 对象除了社区选定的名字之外没有大的改动，但我们为集合中 Pod 的部署增加了「每个序号最多一个 Pod」的语义。加上有序部署、有序终止、唯一的网络名和持久稳定的存储，我们认为这已经是一套足以支撑许多容器化有状态工作负载的正确原语。我们并不宣称这个特性 100% 完成（毕竟它是软件），但我们相信它在当前形态下是有用的，并且可以在走向最终 GA 的过程中以向后兼容的方式扩展 API。
+在最新版本 [Kubernetes 1.5](https://kubernetes.io/blog/2016/12/kubernetes-1-5-supporting-production-workloads/) 中，我们把原名为 PetSet 的特性以 [StatefulSet](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/) 的名字推进到 beta。API 对象除了社区选定的名字之外没有大的改动，但我们为集合中 Pod 的部署增加了「每个序号最多一个 Pod」的语义。加上有序部署、有序终止、唯一的网络名和持久稳定的存储，我们认为这已经是一套足以支撑许多容器化有状态工作负载的正确原语。我们并不宣称这个特性 100% 完成（毕竟它是软件），但我们相信它在当前形态下是有用的，并且可以在走向最终 GA 的过程中以向后兼容的方式扩展 API。
 
 **什么时候 StatefulSet 是我的存储应用的正确选择？**
 
-[Deployments](/docs/user-guide/deployments/) 和 [ReplicaSets](/docs/user-guide/replicasets/) 是在 Kubernetes 上运行应用无状态副本的好办法，但它们的语义并不真正适合部署有状态应用。StatefulSet 的目的是提供一个语义正确的控制器，用来部署范围广泛的有状态工作负载。然而，把你的存储应用搬到 Kubernetes 上并不总是正确的选择。在你全力投入「存储层与编排框架收敛」之前，应该先问自己几个问题。
+[Deployments](https://kubernetes.io/docs/user-guide/deployments/) 和 [ReplicaSets](https://kubernetes.io/docs/user-guide/replicasets/) 是在 Kubernetes 上运行应用无状态副本的好办法，但它们的语义并不真正适合部署有状态应用。StatefulSet 的目的是提供一个语义正确的控制器，用来部署范围广泛的有状态工作负载。然而，把你的存储应用搬到 Kubernetes 上并不总是正确的选择。在你全力投入「存储层与编排框架收敛」之前，应该先问自己几个问题。
 
 **你的应用能使用远程存储运行，还是必须依赖本地存储介质？**
 
@@ -52,10 +52,10 @@ Kubernetes 目前还不支持跨容器的网络或存储 I/O 隔离。把存储�
 
 **一个实际例子 —— ZooKeeper**
 
-[ZooKeeper](https://zookeeper.apache.org/doc/current/) 是 StatefulSet 的一个有意思的用例，原因有两个。第一，它证明了 StatefulSet 可以用来在 Kubernetes 上运行一个分布式的、强一致的存储应用。第二，它是在 Kubernetes 上运行 [Apache Hadoop](http://hadoop.apache.org/) 和 [Apache Kafka](https://kafka.apache.org/) 这类工作负载的前置条件。Kubernetes 文档里有一份在 Kubernetes 上部署 ZooKeeper ensemble 的[深度教程](/docs/tutorials/stateful-application/zookeeper/)，下面我们概述其中几个关键特性。
+[ZooKeeper](https://zookeeper.apache.org/doc/current/) 是 StatefulSet 的一个有意思的用例，原因有两个。第一，它证明了 StatefulSet 可以用来在 Kubernetes 上运行一个分布式的、强一致的存储应用。第二，它是在 Kubernetes 上运行 [Apache Hadoop](http://hadoop.apache.org/) 和 [Apache Kafka](https://kafka.apache.org/) 这类工作负载的前置条件。Kubernetes 文档里有一份在 Kubernetes 上部署 ZooKeeper ensemble 的[深度教程](https://kubernetes.io/docs/tutorials/stateful-application/zookeeper/)，下面我们概述其中几个关键特性。
 
 **创建一个 ZooKeeper ensemble**
-创建 ensemble 就像用 [kubectl create](/docs/reference/generated/kubectl/kubectl-commands#create) 生成 manifest 中定义的对象一样简单。
+创建 ensemble 就像用 [kubectl create](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#create) 生成 manifest 中定义的对象一样简单。
 
 ```
 $ kubectl create -f http://k8s.io/docs/tutorials/stateful-application/zookeeper.yaml
@@ -111,7 +111,7 @@ zk-2      1/1       Running   0         40s
 
 这个先后顺序是理解 StatefulSet 的关键，下图把它画出来：
 
-{{< figure src="/images/posts/kubernetes/133-statefulset-run-scale-stateful-applications-in-kubernetes/01-ordered-create.svg" caption="有序创建：zk-0 进入 Running 且 Ready 后才创建 zk-1，依此类推；Pod 的序号同时决定了 myid 与 DNS 名，这正是「稳定身份」的含义。" >}}
+![有序创建：zk-0 进入 Running 且 Ready 后才创建 zk-1，依此类推；Pod 的序号同时决定了 myid 与 DNS 名，这正是「稳定身份」的含义。](/images/posts/kubernetes/133-statefulset-run-scale-stateful-applications-in-kubernetes/01-ordered-create.svg)
 
 查看 StatefulSet 中每个 Pod 的 hostname，可以看到 Pod 的 hostname 里也包含它的序号。
 
@@ -269,7 +269,7 @@ zk-0      0/1       Terminating   0         15m
 zk-0      0/1       Terminating   0         15m
 ```
 
-你可以用 [kubectl apply](/docs/reference/generated/kubectl/kubectl-commands#apply) 重新创建 zk 这个 StatefulSet，重新部署 ensemble。
+你可以用 [kubectl apply](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#apply) 重新创建 zk 这个 StatefulSet，重新部署 ensemble。
 
 ```
 $  kubectl apply -f http://k8s.io/docs/tutorials/stateful-application/zookeeper.yaml
@@ -305,11 +305,11 @@ ZooKeeper 把它的状态机复制到 ensemble 中不同的服务器上，目的
 
 你应该始终为集群中的关键进程预留余量容量；如果你这么做了，在这个例子里 Kubernetes Scheduler 会把 Pod 重新调度到另一个节点，中断会很短暂。
 
-如果你的服务 SLA 不允许因单个节点故障而产生哪怕短暂的中断，你就应该使用 [PodAntiAffinity](/docs/user-guide/node-selection/) 注解。用于创建这个 ensemble 的 manifest 里就包含这样的注解，它告诉 Kubernetes Scheduler 不要把 zk 这个 StatefulSet 中多于一个 Pod 放在同一节点上。
+如果你的服务 SLA 不允许因单个节点故障而产生哪怕短暂的中断，你就应该使用 [PodAntiAffinity](https://kubernetes.io/docs/user-guide/node-selection/) 注解。用于创建这个 ensemble 的 manifest 里就包含这样的注解，它告诉 Kubernetes Scheduler 不要把 zk 这个 StatefulSet 中多于一个 Pod 放在同一节点上。
 
 **容忍计划内维护**
 
-用于创建 ZooKeeper ensemble 的 manifest 还会创建一个 [PodDisruptionBudget](/docs/admin/disruptions/)，名为 `zk-budget`。`zk-budget` 告诉 Kubernetes 该服务能容忍的 disruption（不健康 Pod）上限。
+用于创建 ZooKeeper ensemble 的 manifest 还会创建一个 [PodDisruptionBudget](https://kubernetes.io/docs/admin/disruptions/)，名为 `zk-budget`。`zk-budget` 告诉 Kubernetes 该服务能容忍的 disruption（不健康 Pod）上限。
 
 ```
  {
@@ -351,7 +351,7 @@ NAME        MIN-AVAILABLE   ALLOWED-DISRUPTIONS   AGE
 zk-budget   2               1                     2h
 ```
 
-`zk-budget` 表明 ensemble 至少要有两个成员可用，ensemble 才算健康。如果你在把节点下线之前尝试 drain 它，而 drain 会终止某个违反该 budget 的 Pod，那么 drain 操作会失败。如果你用 [kubectl drain](/docs/reference/generated/kubectl/kubectl-commands#drain) 配合 PodDisruptionBudget，在维护或退役之前 cordon 节点并驱逐所有 Pod，就能确保这个过程对有状态应用不具有破坏性。
+`zk-budget` 表明 ensemble 至少要有两个成员可用，ensemble 才算健康。如果你在把节点下线之前尝试 drain 它，而 drain 会终止某个违反该 budget 的 Pod，那么 drain 操作会失败。如果你用 [kubectl drain](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#drain) 配合 PodDisruptionBudget，在维护或退役之前 cordon 节点并驱逐所有 Pod，就能确保这个过程对有状态应用不具有破坏性。
 
 > 💡 **译注**：为什么这两件事必须分开做？反亲和性解决的是「意外」——节点猝死的瞬间，两个成员不会一起消失；disruption budget 解决的是「故意」——维护时你明确要驱逐 Pod，Kubernetes 需要一个数字来阻止你一次驱逐太多。前者是调度约束，只在 Pod 首次放置时生效；后者是 API 对象，在驱逐请求发生时被 `kubectl drain` 检查。ZooKeeper 这类 quorum 系统两者都需要：只有反亲和性，节点还能一个一个被维护掉；只有 budget，一次硬件故障仍可能同时带走两个成员。
 

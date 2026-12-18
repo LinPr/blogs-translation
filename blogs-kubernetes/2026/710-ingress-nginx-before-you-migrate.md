@@ -22,7 +22,7 @@ Ingress-NGINX 用了这么多年，很多行为已经变成「事实标准」—
 
 ---
 
-正如 [2025 年 11 月宣布](/blog/2025/11/11/ingress-nginx-retirement/)的那样，Kubernetes 将于 2026 年 3 月退役 Ingress-NGINX。尽管它被广泛使用，Ingress-NGINX 却充满了出人意料的默认值和副作用——而这些很可能此刻就存在于你的集群里。本文把这些行为挑出来，让你能安全迁移，并有意识地决定保留哪些行为。文章还会对比 Ingress-NGINX 与 Gateway API，并说明如何在 Gateway API 中保留 Ingress-NGINX 的行为。每一节里反复出现的风险模式是同一个：一个看起来正确的翻译，如果没有考虑 Ingress-NGINX 的怪癖，仍然可能导致故障。
+正如 [2025 年 11 月宣布](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)的那样，Kubernetes 将于 2026 年 3 月退役 Ingress-NGINX。尽管它被广泛使用，Ingress-NGINX 却充满了出人意料的默认值和副作用——而这些很可能此刻就存在于你的集群里。本文把这些行为挑出来，让你能安全迁移，并有意识地决定保留哪些行为。文章还会对比 Ingress-NGINX 与 Gateway API，并说明如何在 Gateway API 中保留 Ingress-NGINX 的行为。每一节里反复出现的风险模式是同一个：一个看起来正确的翻译，如果没有考虑 Ingress-NGINX 的怪癖，仍然可能导致故障。
 
 我假设作为读者的你对 Ingress-NGINX 和 Ingress API 有一定了解。大多数示例使用 [`httpbin`](https://github.com/postmanlabs/httpbin) 作为后端。
 
@@ -120,7 +120,7 @@ spec:
 
 另一种方式是，上述代理都支持用 `(?i)` 标志表示大小写不敏感匹配。使用该标志，模式可以写成 `(?i)/[a-z]{3}.*`。
 
-{{< figure src="/images/posts/kubernetes/710-ingress-nginx-before-you-migrate/01-regex-semantics.svg" caption="同一个 path 模式在两侧的匹配语义：Ingress-NGINX 把正则当「大小写不敏感的前缀」来用，因此 /uuid、/UUID、/uuid/x 全部命中；Envoy 系 Gateway API 实现把它当完整、大小写敏感的模式，只有恰好三个字母才命中。迁移时若保持模式不变，前缀流量会整段落到 404。" >}}
+![同一个 path 模式在两侧的匹配语义：Ingress-NGINX 把正则当「大小写不敏感的前缀」来用，因此 /uuid、/UUID、/uuid/x 全部命中；Envoy 系 Gateway API 实现把它当完整、大小写敏感的模式，只有恰好三个字母才命中。迁移时若保持模式不变，前缀流量会整段落到 404。](/images/posts/kubernetes/710-ingress-nginx-before-you-migrate/01-regex-semantics.svg)
 
 > 💡 **译注**：为什么 Ingress-NGINX 的正则会变成「前缀式」？因为它在生成 NGINX 配置时把这个 location 渲染成 `~*` 修饰符的正则 location，NGINX 的正则 location 是**从路径开头开始匹配**的（相当于隐式加了 `^`），匹配成功后也不要求吃完整条路径；而 `~*` 正是大小写不敏感。Gateway API 的 `RegularExpression` 没有规定这两点，Envoy 的 `safe_regex` 默认做完整匹配（隐式 `^...$`）、大小写敏感。所以两边不是「同一套正则语法、参数不同」，而是**匹配模型不同**——这也解释了为什么修复方式通常要显式补 `.*` 和 `(?i)`。
 
@@ -187,7 +187,7 @@ curl -sS -H "Host: regex-match.example.com" http://<your-ingress-ip>/headers
 
 **注意：** httpbin 的 `/headers` 端点返回请求头。响应体里包含请求头，说明请求成功路由到了 httpbin。
 
-{{< figure src="/images/posts/kubernetes/710-ingress-nginx-before-you-migrate/02-host-scoped-annotation.svg" caption="注解的污染范围：use-regex 写在一条 Ingress 上，但它改变的是整个 host 的匹配语义，同 host 下其它 Ingress 的 Exact/Prefix path 一并被当作正则处理。这也让 /Header 这样的拼写错误被静默容忍——迁移到 Gateway API 后错误暴露，流量直接 404。" >}}
+![注解的污染范围：use-regex 写在一条 Ingress 上，但它改变的是整个 host 的匹配语义，同 host 下其它 Ingress 的 Exact/Prefix path 一并被当作正则处理。这也让 /Header 这样的拼写错误被静默容忍——迁移到 Gateway API 后错误暴露，流量直接 404。](/images/posts/kubernetes/710-ingress-nginx-before-you-migrate/02-host-scoped-annotation.svg)
 
 Gateway API 不会静默地把 `Exact` 和 `Prefix` 匹配转换或解释成正则模式。所以如果你把上面的 Ingress 转换成下面这条 HTTP route、并保留了拼写错误与匹配类型，那么 `/headers` 的请求会返回 404 Not Found 而不是 200 OK。
 
@@ -447,7 +447,7 @@ spec:
 
 *URL 规范化*是这样一个过程：在把 URL 与 Ingress 规则匹配并路由之前，先把它转换成规范形式。规范化的具体规则定义在 [RFC 3986 第 6.2 节](https://datatracker.ietf.org/doc/html/rfc3986#section-6.2)，以下是一些例子：
 
-- 去掉只是 `.` 的路径段：`my/./path -> my/path`
+- 去掉只是 `.` 的路径段：`my/path -> my/path`
 - `..` 路径段会吃掉前一段：`my/../path -> /path`
 - 把路径中连续的斜杠去重：`my//path -> my/path`
 

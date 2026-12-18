@@ -172,8 +172,7 @@ ARMO 的安全研究员在 Kyverno 准入控制器的容器镜像签名校验机
 
 **使用容器沙箱项目**（如 [gVisor](https://gvisor.dev/)）来加固容器边界：它在多租户系统中提供强隔离，从而防御容器逃逸与提权。
 
-{{< figure src="/images/posts/cncf/286-2022-kubernetes-vulnerabilities-main-takeaways/01-attack-surface.svg"
-    caption="把 2022 年的 8 个代表性 CVE 按攻击者所处位置分层：越靠下的层，一旦突破，攻击者能拿到的权限越大，也越难只靠准入策略拦住。" >}}
+![把 2022 年的 8 个代表性 CVE 按攻击者所处位置分层：越靠下的层，一旦突破，攻击者能拿到的权限越大，也越难只靠准入策略拦住。](/images/posts/cncf/286-2022-kubernetes-vulnerabilities-main-takeaways/01-attack-surface.svg)
 
 > 💡 **译注**：为什么值得按「层」重新排布这些 CVE？因为漏洞的**处置方式**由位置决定，而不是由 CVSS 分数决定。处在应用与工具层（Argo CD、Grafana）的问题，绝大多数靠改配置就能消掉——关掉匿名访问、别给 cluster-admin、升级版本；处在准入层的 Kyverno 问题，需要你反过来审计「校验链路本身是否可信」，即 registry 与代理是不是攻击者可及的；而内核层的 CVE-2022-0185 只能靠限制 capabilities 与沙箱来兜底，打补丁前几乎无解。同一张表里，9.0 分的 cr8escape 可能只需要一条 Pod Security 策略，10.0 分的 Argo CD 绕过可能只需要翻一个开关——先看自己在哪一层，再看分数。
 

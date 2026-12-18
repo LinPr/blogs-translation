@@ -37,7 +37,7 @@
 
 这三条合起来说明这一版的定位——不是加能力，而是把「每天都在走的操作路径」修稳：
 
-{{< figure src="/images/posts/grafana/078-timeshiftgrafanabuzz-1w-issue-35/01-regression-focus.svg" caption="新版重写布局引擎与 UI 之后，时间范围和变量这类「藏在 URL 里的隐式状态」最容易出现回归；beta 1 把修复集中在覆盖权限、Esc 键、保存后状态重置三条路径上，为下周的 v5 stable 清障。" >}}
+![新版重写布局引擎与 UI 之后，时间范围和变量这类「藏在 URL 里的隐式状态」最容易出现回归；beta 1 把修复集中在覆盖权限、Esc 键、保存后状态重置三条路径上，为下周的 v5 stable 清障。](/images/posts/grafana/078-timeshiftgrafanabuzz-1w-issue-35/01-regression-focus.svg)
 
 查看完整 release notes 了解功能与修复，下方还有一段 v5 实操视频。
 
@@ -88,7 +88,7 @@ Grafana 能成为你活动的一部分，我们很兴奋。希望下次我们能
 
 又一个本期结束。你怎么看？希望在这里看到其他类型的内容吗？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_35&pg=timeshiftgrafanabuzz-1w-issue-35&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_35&pg=timeshiftgrafanabuzz-1w-issue-35&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_35&pg=timeshiftgrafanabuzz-1w-issue-35&plcmt=in-text)。
 
 > 💡 **译注**：这一期修的三条看起来都是「小问题」，但它们共同指向 5.0 的一个真实代价：新版重写了 dashboard 布局引擎和整个 UI，**时间范围与变量的状态管理**也跟着被重做，于是出现了「保存后 time range / variable 被重置」这类回归。#109462 的影响面其实不小——在很多使用方式里，dashboard 的 URL 里带着 `from`/`to` 和 `var-xxx` 参数，团队会把一条带着固定时间窗和变量取值的链接贴进工单或告警消息；一旦保存动作把这些参数冲掉，别人打开的就不是同一个视图。同理，Esc 键在面板编辑模式下失灵、dashboard 覆盖权限判断出错，都是「每天都在走的操作路径被打断」。这也是为什么 v5 stable 发布前的一版 beta 选择只修 bug、不加特性：布局引擎的改动面太大，任何新功能都会让回归定位变难。
 

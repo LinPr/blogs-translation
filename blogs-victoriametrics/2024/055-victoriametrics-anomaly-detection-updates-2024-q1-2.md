@@ -17,16 +17,16 @@
 
 ## 导读
 
-通过这篇博文，我们很高兴推出季度性的 **「What's New」** 系列，向更广泛的读者介绍 [VictoriaMetrics Anomaly Detection](/products/enterprise/anomaly-detection/index.html)（简称 `vmanomaly`）的最新特性与改进。这第一篇将同时覆盖 *2024 年的 Q1 与 Q2*。（全文分 8 个小节展开。）
+通过这篇博文，我们很高兴推出季度性的 **「What's New」** 系列，向更广泛的读者介绍 [VictoriaMetrics Anomaly Detection](https://victoriametrics.com/products/enterprise/anomaly-detection/index.html)（简称 `vmanomaly`）的最新特性与改进。这第一篇将同时覆盖 *2024 年的 Q1 与 Q2*。（全文分 8 个小节展开。）
 
 ---
 
-敬请期待后续关于[异常检测](/blog/tags/anomaly-detection/)的内容。
+敬请期待后续关于[异常检测](https://victoriametrics.com/blog/tags/anomaly-detection/)的内容。
 
 **系列文章：**
 
 - **H1'24 更新——你正在读这篇**
-- 下一篇：[H2'24 更新](/blog/victoriametrics-anomaly-detection-updates-2024-q3/)
+- 下一篇：[H2'24 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2024-q3/)
 
 ## 版本发布
 
@@ -34,7 +34,7 @@
 
 - 一种用于解决孤立可观测性任务的新模式（即所谓的 [presets](https://docs.victoriametrics.com/anomaly-detection/presets/)，例如针对 `node-exporter` 产出的指标）。
 - 新模型，例如 [MAD](https://docs.victoriametrics.com/anomaly-detection/components/models/#mad-median-absolute-deviation) 与 [AutoTuned](https://docs.victoriametrics.com/anomaly-detection/components/models/#autotuned)，以拓宽用例覆盖面，并为机器学习知识有限的用户简化模型使用。
-- 领域相关的参数，例如 [`detection_direction`](https://docs.victoriametrics.com/anomaly-detection/components/models/#detection-direction) 与 [`min_dev_from_expected`](https://docs.victoriametrics.com/anomaly-detection/components/models/#minimal-deviation-from-expected)，可对异常检测模型做细致调优，以减少[假阳性](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)并更好地契合具体业务需求。
+- 领域相关的参数，例如 [`detection_direction`](https://docs.victoriametrics.com/anomaly-detection/components/models/#detection-direction) 与 [`min_dev_from_expected`](https://docs.victoriametrics.com/anomaly-detection/components/models/#minimal-deviation-from-expected)，可对异常检测模型做细致调优，以减少[假阳性](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)并更好地契合具体业务需求。
 - 一种让异常检测模型在 `fit` 阶段之后转储到宿主机文件系统（而非留在内存中）的模式。资源密集型配置（大量模型、大量指标、更大的 [`fit_window` 参数](https://docs.victoriametrics.com/anomaly-detection/components/scheduler/#periodic-scheduler-config-example)）和/或会保存拟合数据的第三方模型（如 [ProphetModel](https://docs.victoriametrics.com/anomaly-detection/components/models/#prophet) 或 [HoltWinters](https://docs.victoriametrics.com/anomaly-detection/components/models/#holt-winters)）将大幅降低 RAM 消耗，代价是 `infer` 稍慢。
 - 增强对[多模型](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1100)、[多 scheduler](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1110) 与[多查询](https://docs.victoriametrics.com/anomaly-detection/components/models/#queries)配置的支持，从而支持更灵活、更节省资源的部署方式。
 
@@ -55,7 +55,7 @@
 
 为进一步提升 `vmanomaly` 的易用性，我们引入了新的 **preset 模式**，从 [v1.13.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1130) 起可用。该模式可以对广为人知的指标做更简单的配置与异常检测，例如 [`node_exporter`](https://github.com/prometheus/node_exporter) 产出的那些指标——它们通常很难用基于静态阈值的告警规则来监控。
 
-这种做法代表着一种范式转变：从关注**原始指标值**的传统[基于静态阈值的告警规则](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#rule-based-alerting)，转向基于 [`anomaly_scores`](https://docs.victoriametrics.com/anomaly-detection/faq/#what-is-anomaly-score) 的静态规则。anomaly score 提供了一个一致、默认的阈值，该阈值随时间保持稳定，并会根据趋势、季节性与数据量级自动调整，因此减少了维护所需的工程投入。这些分数由[我们的机器学习模型](https://docs.victoriametrics.com/anomaly-detection/components/models)产出，模型会在不同时间窗口上定期重新训练，以确保告警保持时效性并能响应不断变化的数据模式。
+这种做法代表着一种范式转变：从关注**原始指标值**的传统[基于静态阈值的告警规则](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#rule-based-alerting)，转向基于 [`anomaly_scores`](https://docs.victoriametrics.com/anomaly-detection/faq/#what-is-anomaly-score) 的静态规则。anomaly score 提供了一个一致、默认的阈值，该阈值随时间保持稳定，并会根据趋势、季节性与数据量级自动调整，因此减少了维护所需的工程投入。这些分数由[我们的机器学习模型](https://docs.victoriametrics.com/anomaly-detection/components/models)产出，模型会在不同时间窗口上定期重新训练，以确保告警保持时效性并能响应不断变化的数据模式。
 
 此外，preset 模式**将用户输入降到最低**。你只需在[配置文件](https://docs.victoriametrics.com/anomaly-detection/components/)的 [`reader`](https://docs.victoriametrics.com/anomaly-detection/components/reader/) 与 [`writer`](https://docs.victoriametrics.com/anomaly-detection/components/writer/) 部分指定 preset 名称与数据源，就能配置 `vmanomaly`。其他所有参数都是预配置好的。作为 preset 的一部分，你还能获得额外的[资产](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/master/deployment/docker/vmanomaly/vmanomaly-node-exporter-preset)，例如 Grafana Dashboard、告警规则与指南：
 
@@ -81,7 +81,7 @@ writer:
 
 ## 新增可用模型
 
-我们持续增强 `vmanomaly`，使其适用于各种异常检测用例。在 [v1.8.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v180) 中，我们引入了 [MAD](https://docs.victoriametrics.com/anomaly-detection/components/models/index.html#mad-median-absolute-deviation)（Median Absolute Deviation，中位数绝对偏差）模型。这种稳健的异常检测方法**比基于标准差的方法（如 [ZScore](https://docs.victoriametrics.com/anomaly-detection/components/models/#z-score)）对离群值更不敏感**。但请注意，像 MAD 这样的模型最好用于[季节性](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)很弱且[没有趋势](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend)的数据。
+我们持续增强 `vmanomaly`，使其适用于各种异常检测用例。在 [v1.8.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v180) 中，我们引入了 [MAD](https://docs.victoriametrics.com/anomaly-detection/components/models/index.html#mad-median-absolute-deviation)（Median Absolute Deviation，中位数绝对偏差）模型。这种稳健的异常检测方法**比基于标准差的方法（如 [ZScore](https://docs.victoriametrics.com/anomaly-detection/components/models/#z-score)）对离群值更不敏感**。但请注意，像 MAD 这样的模型最好用于[季节性](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#seasonality)很弱且[没有趋势](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#trend)的数据。
 
 使用 MAD 模型的示例[配置](https://docs.victoriametrics.com/anomaly-detection/components/)：
 
@@ -133,7 +133,7 @@ models:
 
 ## 用领域知识精细调整异常检测
 
-为了提供更精确、更能感知上下文的异常检测，`vmanomaly` 引入了领域相关的参数，例如 [`detection_direction`](https://docs.victoriametrics.com/anomaly-detection/components/models/#detection-direction) 与 [`min_dev_from_expected`](https://docs.victoriametrics.com/anomaly-detection/components/models/#minimal-deviation-from-expected)。这些参数有助于减少[假阳性](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，并让模型行为与具体业务需求对齐。
+为了提供更精确、更能感知上下文的异常检测，`vmanomaly` 引入了领域相关的参数，例如 [`detection_direction`](https://docs.victoriametrics.com/anomaly-detection/components/models/#detection-direction) 与 [`min_dev_from_expected`](https://docs.victoriametrics.com/anomaly-detection/components/models/#minimal-deviation-from-expected)。这些参数有助于减少[假阳性](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，并让模型行为与具体业务需求对齐。
 
 在 [v1.13.0](https://docs.victoriametrics.com/anomaly-detection/changelog/#v1130) 中引入的 `detection_direction` 参数，允许用户指定**异常相对于期望值的方向**。当领域知识表明只有值朝**特定方向**偏离才算显著异常时，这个参数特别有用。可选值为：`both`、`above_expected` 与 `below_expected`。
 
@@ -296,7 +296,7 @@ models:
     # other model args ...
 ```
 
-把**同一个[查询](https://docs.victoriametrics.com/anomaly-detection/components/reader/)挂到不同模型**上，例如，用投票聚合（voting aggregation）组合出更聪明的告警规则来减少[假阳性](/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，例如 `(avg(anomaly_score) by (for)) > 1`——其中由 [`writer`](https://docs.victoriametrics.com/anomaly-detection/components/writer/) 产出的 `for` label 保存了查询别名，anomaly score 会对挂到该查询上的所有模型取平均。
+把**同一个[查询](https://docs.victoriametrics.com/anomaly-detection/components/reader/)挂到不同模型**上，例如，用投票聚合（voting aggregation）组合出更聪明的告警规则来减少[假阳性](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-handbook-chapter-1/#false-positive)，例如 `(avg(anomaly_score) by (for)) > 1`——其中由 [`writer`](https://docs.victoriametrics.com/anomaly-detection/components/writer/) 产出的 `for` label 保存了查询别名，anomaly score 会对挂到该查询上的所有模型取平均。
 
 ```
 # other config sections ...
@@ -340,12 +340,12 @@ models:
 
 > 💡 **译注**：`anomaly_scores` 与「异常分数」是 `vmanomaly` 的输出形式而非最终判断——它输出的是「当前值与期望值的偏差有多大」这一连续值（通常阈值 1 表示置信边界）。这也解释了 presets 的价值：把告警规则写成 `anomaly_score > 1` 即可，因为「超出置信区间」这件事已经被模型折算进分数里，分数本身对趋势、季节性和数据量级做了归一化，所以同一个阈值能跨指标复用。
 
-想测试 [**VictoriaMetrics Anomaly Detection**](/products/enterprise/anomaly-detection) 能如何增强你的监控？请在[这里](/products/enterprise/trial/)申请试用，如有任何问题请[联系我们](/contact-us/)。
+想测试 [**VictoriaMetrics Anomaly Detection**](https://victoriametrics.com/products/enterprise/anomaly-detection) 能如何增强你的监控？请在[这里](https://victoriametrics.com/products/enterprise/trial/)申请试用，如有任何问题请[联系我们](https://victoriametrics.com/contact-us/)。
 
-- [vmanomaly](/blog/tags/vmanomaly/)
-- [anomaly detection](/blog/tags/anomaly-detection/)
-- [product updates](/blog/tags/product-updates/)
-- [victoriametrics](/blog/tags/victoriametrics/)
+- [vmanomaly](https://victoriametrics.com/blog/tags/vmanomaly/)
+- [anomaly detection](https://victoriametrics.com/blog/tags/anomaly-detection/)
+- [product updates](https://victoriametrics.com/blog/tags/product-updates/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
 
 ---
 

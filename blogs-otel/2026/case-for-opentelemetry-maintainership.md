@@ -31,7 +31,7 @@ OpenTelemetry 几乎在每个维度上都在增长：贡献者、贡献量、仓
 
 要干净地度量这件事很难，因为有若干混杂因素：缺少随时间变化的维护者数据；大量自动化 PR（例如 Renovate、Dependabot）及其评审会扭曲数据；维护者负担并未被均匀分担。我拉取了 OpenTelemetry 各仓库自 2024 年以来的全部 PR 与评审数据并做了分析。结果可能并不令人意外：从 2026 年初开始，流入 PR 的增长开始超过活跃评审者（我用来近似维护者容量）的增长。从 2024 年 9 月到 2026 年 9 月，流入 PR 与评审者之比上升了 56%。
 
-![2024 至 2026 年流入 pull request 与活跃评审者的对比图。](maintainer-burden.png)
+![2024 至 2026 年流入 pull request 与活跃评审者的对比图。](<https://opentelemetry.io/blog/2026/case-for-opentelemetry-maintainership/maintainer-burden.png)
 
 | 指标 | 2024 年 9 月 | 2026 年 9 月 | 变化 |
 | :-------------------------------- | -------------: | -------------: | ------: |

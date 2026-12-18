@@ -102,7 +102,7 @@ ClickHouse 一直有能力把单个查询扩展到多个节点。在 shared-noth
 
 ClickHouse 不再把一个查询当成「一次分布式扇出 + 一次最终合并」来执行，而是把查询计划切成多个 stage，在 worker 节点上并行运行。在 stage 之间，由 exchange 算子把中间结果整理成下一个 stage 所需的形状。
 
-{{< figure src="/images/posts/clickhouse/blog-0668-multi-stage-distributed-query-execution-clickhouse-cloud/01-flow.svg" caption="一条 join 型查询的执行链路：每个 stage 只做自己能独立完成的事，stage 之间由 exchange 按 key 重分布，worker 因此变成可互换的计算单元。" >}}
+![一条 join 型查询的执行链路：每个 stage 只做自己能独立完成的事，stage 之间由 exchange 按 key 重分布，worker 因此变成可互换的计算单元。](/images/posts/clickhouse/blog-0668-multi-stage-distributed-query-execution-clickhouse-cloud/01-flow.svg)
 
 ![Blog-Distributed_JOINS-introduction.007.png](https://clickhouse.com/uploads/Blog_Distributed_JOINS_introduction_007_f6cb8aa8b8.png)
 

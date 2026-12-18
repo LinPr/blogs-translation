@@ -17,14 +17,14 @@
 
 ## 导读
 
-5 月，VictoriaMetrics Observability Stack 包含两个 VictoriaMetrics 版本发布，以及 [VictoriaMetrics Operator 的新 LTS 版本](/blog/operator-lts/)。（全文分 3 个小节展开。）
+5 月，VictoriaMetrics Observability Stack 包含两个 VictoriaMetrics 版本发布，以及 [VictoriaMetrics Operator 的新 LTS 版本](https://victoriametrics.com/blog/operator-lts/)。（全文分 3 个小节展开。）
 
 ---
 
 过去几周我们还发布了两篇深度文章：
 
-- [Airbnb 如何用 OpenTelemetry 与 vmagent 构建高吞吐 metrics pipeline](/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/)：深入讲解 Airbnb 如何用 vmagent 搭建大规模聚合 pipeline。
-- [多级可观测性：应对多样化工作负载的实用方案](/blog/multi-tier-observability-a-practical-way-to-handle-diverse-workloads/)：一套实用架构，用于处理多样化工作负载，而不必把所有信号都塞进同一条存储与查询路径。
+- [Airbnb 如何用 OpenTelemetry 与 vmagent 构建高吞吐 metrics pipeline](https://victoriametrics.com/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/)：深入讲解 Airbnb 如何用 vmagent 搭建大规模聚合 pipeline。
+- [多级可观测性：应对多样化工作负载的实用方案](https://victoriametrics.com/blog/multi-tier-observability-a-practical-way-to-handle-diverse-workloads/)：一套实用架构，用于处理多样化工作负载，而不必把所有信号都塞进同一条存储与查询路径。
 
 本期发布综述涵盖以下组件的更新：
 

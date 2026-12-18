@@ -31,8 +31,7 @@ Kubernetes 中最常见、最令人沮丧的问题之一，是 Pod 在重启过�
 
 下图是从现象到根因的收窄路径：
 
-{{< figure src="/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/01-crashloop-debug.svg"
-    caption="CrashLoopBackOff 的四步排查链路：先看 Pod 状态与重启次数，再读 Events，再看当前日志，日志为空时回退到上一次崩溃实例的日志。" >}}
+![CrashLoopBackOff 的四步排查链路：先看 Pod 状态与重启次数，再读 Events，再看当前日志，日志为空时回退到上一次崩溃实例的日志。](/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/01-crashloop-debug.svg)
 
 ### 第 1 步：列出所有 Pod
 
@@ -281,8 +280,7 @@ kubectl describe service
 
 下图给出连不通时的排查顺序：
 
-{{< figure src="/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/02-service-debug.svg"
-    caption="Service 排查的四步：列出 Service → 看 endpoints 是否为空 → 在 Pod 内测 DNS 解析 → 测 HTTP 健康端点是否可达。" >}}
+![Service 排查的四步：列出 Service → 看 endpoints 是否为空 → 在 Pod 内测 DNS 解析 → 测 HTTP 健康端点是否可达。](/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/02-service-debug.svg)
 
 ### 第 2 步：检查集群内的 DNS 问题
 
@@ -382,8 +380,7 @@ kubectl describe hpa my-app
 
 下图把 OOMKilled 的处置收敛成四步：
 
-{{< figure src="/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/03-oomkilled.svg"
-    caption="OOMKilled 的四步处置：量化用量 → 查配额与泄漏 → 补 memory limit → 用 HPA 吸收尖峰。" >}}
+![OOMKilled 的四步处置：量化用量 → 查配额与泄漏 → 补 memory limit → 用 HPA 吸收尖峰。](/images/posts/cncf/1295-top-kubernetes-k8s-troubleshooting-techniques-part-1/03-oomkilled.svg)
 
 ## 使用监控与追踪工具
 

@@ -160,7 +160,7 @@ FROM walk;
 
 而在 `WITH RECURSIVE … UNION` 里，哈希表**需要为整条查询维护一个去重集合**。每一轮迭代产生的每个候选行，都必须跟到目前为止见过的所有 key 比对。把表的一部分送到磁盘，就意味着每次成员判断都要读回来，这对吞吐是灾难性的。所以这张表在整个查询生命周期内留在内存里，直到可达集被完整物化。
 
-{{< figure src="/images/posts/clickhouse/blog-0152-can-your-postgres-survive-a-bad-query/01-compare.svg" caption="同一条病态查询的两种失败路径：内存封顶时 Postgres 自己返回 ERROR 并保住集群；不封顶时 OOM killer 杀掉 backend，Postgres 判定共享内存可能损坏并重启整个集群。" >}}
+![同一条病态查询的两种失败路径：内存封顶时 Postgres 自己返回 ERROR 并保住集群；不封顶时 OOM killer 杀掉 backend，Postgres 判定共享内存可能损坏并重启整个集群。](/images/posts/clickhouse/blog-0152-can-your-postgres-survive-a-bad-query/01-compare.svg)
 
 ## 基准测试 {#benchmarking}
 

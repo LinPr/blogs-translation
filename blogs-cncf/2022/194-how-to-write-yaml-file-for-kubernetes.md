@@ -40,8 +40,7 @@
 
 为 Kubernetes 编写 YAML 文件时，有四个必填字段必须出现：APIVersion、Kind、Metadata 和 Specifications。
 
-{{< figure src="/images/posts/cncf/194-how-to-write-yaml-file-for-kubernetes/01-four-required-fields.svg"
-    caption="四个必填字段的关系：apiVersion 决定可用的 API 组与版本，kind 决定对象类型，metadata 定义对象身份，spec 才描述期望状态；后者的合法字段由前两者共同约束。" >}}
+![四个必填字段的关系：apiVersion 决定可用的 API 组与版本，kind 决定对象类型，metadata 定义对象身份，spec 才描述期望状态；后者的合法字段由前两者共同约束。](/images/posts/cncf/194-how-to-write-yaml-file-for-kubernetes/01-four-required-fields.svg)
 
 ### apiVersion
 

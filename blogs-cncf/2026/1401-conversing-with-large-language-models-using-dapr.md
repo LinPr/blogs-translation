@@ -174,8 +174,7 @@ public class AssistantMessageDemo {
 
 你不需要嵌入各家专有的 SDK、也不需要自己处理 API 的古怪之处，只需把 LLM 声明为 Dapr 组件。运行时负责集成细节：重试、认证，以及 provider 之间的所有细小差异。
 
-{{< figure src="/images/posts/cncf/1401-conversing-with-large-language-models-using-dapr/01-conversation-flow.svg"
-    caption="应用只面向 Dapr 的 conversation API，provider 的鉴权、重试与请求格式由 sidecar 按组件声明处理。" >}}
+![应用只面向 Dapr 的 conversation API，provider 的鉴权、重试与请求格式由 sidecar 按组件声明处理。](/images/posts/cncf/1401-conversing-with-large-language-models-using-dapr/01-conversation-flow.svg)
 
 ## 总结
 

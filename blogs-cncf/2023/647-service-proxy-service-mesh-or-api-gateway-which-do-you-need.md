@@ -77,8 +77,7 @@
 
 下图展示三者在请求路径上的位置差异：
 
-{{< figure src="/images/posts/cncf/647-service-proxy-service-mesh-or-api-gateway-which-do-you-need/01-traffic-path.svg"
-    caption="同一个请求会依次穿过边缘的 API 网关、集群内的 sidecar 代理，每一层负责的横切关注点不同：网关管鉴权与限流，sidecar 管 mTLS 与重试熔断。" >}}
+![同一个请求会依次穿过边缘的 API 网关、集群内的 sidecar 代理，每一层负责的横切关注点不同：网关管鉴权与限流，sidecar 管 mTLS 与重试熔断。](/images/posts/cncf/647-service-proxy-service-mesh-or-api-gateway-which-do-you-need/01-traffic-path.svg)
 
 ## API 网关
 
@@ -131,8 +130,7 @@ API 管理不只是 API 网关的控制面，或许更重要的是，它是业�
 
 三者职责的对比可以这样看：
 
-{{< figure src="/images/posts/cncf/647-service-proxy-service-mesh-or-api-gateway-which-do-you-need/02-three-roles.svg"
-    caption="三者的分工：service proxy 是可复用的数据面，service mesh 在其上叠加控制面做集群内统一治理，API gateway 面向系统边缘与 API 消费方。" >}}
+![三者的分工：service proxy 是可复用的数据面，service mesh 在其上叠加控制面做集群内统一治理，API gateway 面向系统边缘与 API 消费方。](/images/posts/cncf/647-service-proxy-service-mesh-or-api-gateway-which-do-you-need/02-three-roles.svg)
 
 当然，在服务代理、服务网格与 API 网关之间做选择，并不是二选一，你可以组合使用。归根到底，取决于你想达成什么结果。你需要网络内的零信任安全吗？服务网格可以帮你自动化。你想在开发中采取 API-first 的方式吗？那么 API 网关正好派上用场。两者都想要？为什么不呢！事实上，何不现在就[看看 Tyk 如何与服务网格协作](https://tyk.io/blog/how-does-tyk-work-with-a-service-mesh/)？
 

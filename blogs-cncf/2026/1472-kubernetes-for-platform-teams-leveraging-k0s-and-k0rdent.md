@@ -55,8 +55,7 @@ HCP 不在每个集群的专属节点上跑 API server、etcd 和控制器，而
 
 下图是这三层之间的职责划分：
 
-{{< figure src="/images/posts/cncf/1472-kubernetes-for-platform-teams-leveraging-k0s-and-k0rdent/01-stack.svg"
-    caption="k0rdent 跑在 k0s 管理集群里做编排，OpenStack 只负责提供 worker 节点 VM——控制面永远不落到业务集群的节点上。" >}}
+![k0rdent 跑在 k0s 管理集群里做编排，OpenStack 只负责提供 worker 节点 VM——控制面永远不落到业务集群的节点上。](/images/posts/cncf/1472-kubernetes-for-platform-teams-leveraging-k0s-and-k0rdent/01-stack.svg)
 
 #### 1. 准备环境
 
@@ -411,8 +410,7 @@ openstack server list
 
 两种拓扑的资源账对比：
 
-{{< figure src="/images/posts/cncf/1472-kubernetes-for-platform-teams-leveraging-k0s-and-k0rdent/02-compare.svg"
-    caption="传统拓扑把控制面成本乘以集群数，HCP 把控制面成本压在管理集群一处——这张账也是「从管集群到运维一套管集群的系统」的经济学基础。" >}}
+![传统拓扑把控制面成本乘以集群数，HCP 把控制面成本压在管理集群一处——这张账也是「从管集群到运维一套管集群的系统」的经济学基础。](/images/posts/cncf/1472-kubernetes-for-platform-teams-leveraging-k0s-and-k0rdent/02-compare.svg)
 
 ### 欢迎来 k0s 和 k0rdent 社区看看
 

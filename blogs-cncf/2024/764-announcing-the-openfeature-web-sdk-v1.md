@@ -33,13 +33,11 @@ OpenFeature 从诞生起就被问「客户端什么时候支持」。这篇文�
 
 > 💡 **译注**：为什么 Web 端非要「静态」？因为浏览器里一次页面加载可能要连续求值几十个 flag，而每次远程求值都要跨网络、受 provider 可用性影响。把 context 固定下来，SDK 就能把「同一个 flag key + 同一份 context」的结果缓存住，只在必要时刷新；即使 provider 临时不可用，也能用上一次的缓存值继续渲染。代价是 context 不能在会话内逐次变化——需要请求级动态变量的场景，仍然应该由服务端求值。
 
-{{< figure src="/images/posts/cncf/764-announcing-the-openfeature-web-sdk-v1/01-eval-flow.svg"
-    caption="Web SDK 的求值链路：应用提供静态 context，provider 只负责单次求值，缓存与回退由 SDK 承担。" >}}
+![Web SDK 的求值链路：应用提供静态 context，provider 只负责单次求值，缓存与回退由 SDK 承担。](/images/posts/cncf/764-announcing-the-openfeature-web-sdk-v1/01-eval-flow.svg)
 
 下图把两种上下文范式的取舍并排对比：
 
-{{< figure src="/images/posts/cncf/764-announcing-the-openfeature-web-sdk-v1/02-context-paradigms.svg"
-    caption="静态上下文用「上下文在会话期内不变」换取缓存与容错；动态上下文保留了逐次变化的灵活性，但依赖后端实时计算。" >}}
+![静态上下文用「上下文在会话期内不变」换取缓存与容错；动态上下文保留了逐次变化的灵活性，但依赖后端实时计算。](/images/posts/cncf/764-announcing-the-openfeature-web-sdk-v1/02-context-paradigms.svg)
 
 ## 影响不止于客户端
 

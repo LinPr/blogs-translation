@@ -22,13 +22,13 @@
 
 把日历标出来！Grafana Labs 将于 2 月 27 日（周四）在湾区举办我们有史以来第一场用户组聚会。来参加这个信息密度极高的动手下午吧：我们聊聊可观测性里真正管用的东西，也会深入 metrics、logs 和 tracing 的具体细节。
 
-下午以一场两小时的圆桌开始，聚焦 [Prometheus](/oss/prometheus/) 和 Grafana，台上是 Grafana Labs 的工程师和重度用户。接下来我会讲一讲 Grafana Labs 在可观测性上的下一步。然后进入分会场，主题包括 logging 最佳实践、Prometheus 横向扩展等。
+下午以一场两小时的圆桌开始，聚焦 [Prometheus](https://grafana.com/oss/prometheus/) 和 Grafana，台上是 Grafana Labs 的工程师和重度用户。接下来我会讲一讲 Grafana Labs 在可观测性上的下一步。然后进入分会场，主题包括 logging 最佳实践、Prometheus 横向扩展等。
 
 聚会最后是 happy hour，你可以和 Grafanistas（Grafana 人）以及同场的终端用户见面、闲聊。
 
 期待见到你！
 
-[点此报名参加](/go/sf-user-group/)
+[点此报名参加](https://grafana.com/go/sf-user-group/)
 
 ## 时间
 

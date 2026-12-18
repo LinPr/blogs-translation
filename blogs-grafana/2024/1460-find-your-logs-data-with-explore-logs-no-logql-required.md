@@ -29,11 +29,11 @@
 
 ## 我们爱 LogQL
 
-Grafana Loki 是 Grafana Labs 的[开源日志聚合项目](https://github.com/grafana/loki)，它提供了一门强大的查询语言 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)。站点可靠性工程师（SRE）与其他 Loki 专家喜欢用它来按关键词过滤日志、通过选择特定 label 降低噪声，以及执行其他操作，从而得到理解系统的答案。
+Grafana Loki 是 Grafana Labs 的[开源日志聚合项目](https://github.com/grafana/loki)，它提供了一门强大的查询语言 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)。站点可靠性工程师（SRE）与其他 Loki 专家喜欢用它来按关键词过滤日志、通过选择特定 label 降低噪声，以及执行其他操作，从而得到理解系统的答案。
 
-日志可以生成指标，指标被放进仪表盘来可视化关键洞察。还能设置告警并接入 [Grafana Incident Response & Management](/products/cloud/irm/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)（IRM）—— 里面包含 [Grafana OnCall](/products/cloud/oncall/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 与 [Grafana Incident](/products/cloud/incident/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)，这样在出问题时你能确保及早收到预警。
+日志可以生成指标，指标被放进仪表盘来可视化关键洞察。还能设置告警并接入 [Grafana Incident Response & Management](https://grafana.com/products/cloud/irm/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)（IRM）—— 里面包含 [Grafana OnCall](https://grafana.com/products/cloud/oncall/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 与 [Grafana Incident](https://grafana.com/products/cloud/incident/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)，这样在出问题时你能确保及早收到预警。
 
-这些同样的查询也可以用来驱动 [Grafana 仪表盘可视化](/docs/grafana/latest/panels-visualizations/visualizations/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)，让你读懂自己的日志。LogQL 真的很强大！只是有一个前提……
+这些同样的查询也可以用来驱动 [Grafana 仪表盘可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)，让你读懂自己的日志。LogQL 真的很强大！只是有一个前提……
 
 ## 「可我不会 LogQL！」
 
@@ -69,7 +69,7 @@ Explore Logs 提供工具，按 label、探测字段与 pattern 进一步可视�
 
 ### Label
 
-在 Loki 中，[label](/docs/loki/latest/get-started/labels/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 是用来组织和标识日志流的键值对。Label 被附加到日志流上，帮助用户高效地查询、过滤和聚合日志。它们类似于其他日志系统里的 tag 或元数据。
+在 Loki 中，[label](https://grafana.com/docs/loki/latest/get-started/labels/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 是用来组织和标识日志流的键值对。Label 被附加到日志流上，帮助用户高效地查询、过滤和聚合日志。它们类似于其他日志系统里的 tag 或元数据。
 
 Explore Logs 会为每个 label 生成一张日志量图表，让你轻易看出哪些最活跃。
 
@@ -142,7 +142,7 @@ err: code=<_> msg=”<_>” trace_id=<_>
 
 具体的值被剥掉，只留下组成模板（也就是 pattern）的字符串常量与 LogQL 占位符。
 
-> **你知道吗？** 在 [Loki 3.0](https://github.com/grafana/loki) 里，你可以用 [pattern filter](/docs/loki/latest/query/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text#pattern-match-filter-operators) 替代 RegExp，从而获得更快的查询速度。
+> **你知道吗？** 在 [Loki 3.0](https://github.com/grafana/loki) 里，你可以用 [pattern filter](https://grafana.com/docs/loki/latest/query/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text#pattern-match-filter-operators) 替代 RegExp，从而获得更快的查询速度。
 
 ## 还能用 Explore Logs 做什么？
 
@@ -158,7 +158,7 @@ err: code=<_> msg=”<_>” trace_id=<_>
 
 ### 在 Explore 中打开
 
-Explore 里有没有一个你很喜欢、但 Explore Logs 里还没有的功能？这时候 LogQL 对你是不是真的很有用？你可以轻松跳到 [Explore](/docs/grafana/latest/explore/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) —— 我们用于探索数百种数据源（包括 Loki）的 UI —— 同时保留你当前的上下文。
+Explore 里有没有一个你很喜欢、但 Explore Logs 里还没有的功能？这时候 LogQL 对你是不是真的很有用？你可以轻松跳到 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) —— 我们用于探索数百种数据源（包括 Loki）的 UI —— 同时保留你当前的上下文。
 
 ## Explore Logs 是怎么工作的
 
@@ -227,7 +227,7 @@ Explore Logs 是共情、创造力与辛勤工作的成果。我们要感谢迄�
 
 ## 自己试一试！
 
-Explore Logs 今天就可以预览。你可以在 [Explore Logs GitHub 仓库](https://github.com/grafana/explore-logs)里了解更多。你也可以从仓库安装，并配合 [Grafana 11](/blog/2024/04/09/grafana-11-release-all-the-new-features/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 与 [Loki 3.0](/blog/2024/04/09/grafana-loki-3.0-release-all-the-new-features/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 使用 Explore Logs —— 这两者都是在 [GrafanaCON 2024 上宣布的](/blog/2024/04/09/grafanacon-2024-a-guide-to-all-the-announcements-from-grafana-labs/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)。
+Explore Logs 今天就可以预览。你可以在 [Explore Logs GitHub 仓库](https://github.com/grafana/explore-logs)里了解更多。你也可以从仓库安装，并配合 [Grafana 11](https://grafana.com/blog/2024/04/09/grafana-11-release-all-the-new-features/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 与 [Loki 3.0](https://grafana.com/blog/2024/04/09/grafana-loki-3.0-release-all-the-new-features/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text) 使用 Explore Logs —— 这两者都是在 [GrafanaCON 2024 上宣布的](https://grafana.com/blog/2024/04/09/grafanacon-2024-a-guide-to-all-the-announcements-from-grafana-labs/?pg=find-your-logs-data-with-explore-logs-no-logql-required&plcmt=in-text)。
 
 或者你也可以在 [Grafana Play 环境](https://play.grafana.org/a/grafana-lokiexplore-app/explore?mode=start&patterns=&var-patterns=&logId=&var-filters=)里试试 Explore Logs。
 

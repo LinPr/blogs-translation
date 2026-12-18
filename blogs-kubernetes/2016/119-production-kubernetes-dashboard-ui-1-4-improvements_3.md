@@ -24,7 +24,7 @@
 
 上周 [Kubernetes 1.4](https://kubernetes.io/blog/2016/09/kubernetes-1-4-making-it-easy-to-run-on-kuberentes-anywhere/) 发布，Dashboard——Kubernetes 的官方 Web UI——也随之带来了一批令人兴奋的更新与改进。过去三个月对 Dashboard 团队来说是忙碌的三个月，我们很高兴在这里分享这些努力最终落成的特性。如果你还不熟悉 Dashboard，[GitHub 仓库](https://github.com/kubernetes/dashboard#kubernetes-dashboard)是很好的起点。
 
-在拆开这些新特性之前，先快速回顾一下：Dashboard 最初于 2016 年 3 月发布。它整个生命周期的关注点之一一直是「上手体验」——对 Kubernetes 新手来说，它没那么令人生畏；并且通过一次展示多个资源，它补上了 [kubectl](/docs/user-guide/kubectl-overview/)（CLI）所缺少的上下文感。但在最初那个版本之后，产品团队意识到，一味为初学者做打磨其实是操之过急了：Dashboard 还有一些根本性的产品需求没有满足，而只有满足了这些需求，它才可能有一个真正高效的、能引导新用户的 UX。这就成了本次发布的使命：通过展示更多资源、发挥 Web UI 在监控与排障上的长处，并用对用户友好的方式把这一切组织起来，从而缩小 Dashboard 与 kubectl 之间的差距。
+在拆开这些新特性之前，先快速回顾一下：Dashboard 最初于 2016 年 3 月发布。它整个生命周期的关注点之一一直是「上手体验」——对 Kubernetes 新手来说，它没那么令人生畏；并且通过一次展示多个资源，它补上了 [kubectl](https://kubernetes.io/docs/user-guide/kubectl-overview/)（CLI）所缺少的上下文感。但在最初那个版本之后，产品团队意识到，一味为初学者做打磨其实是操之过急了：Dashboard 还有一些根本性的产品需求没有满足，而只有满足了这些需求，它才可能有一个真正高效的、能引导新用户的 UX。这就成了本次发布的使命：通过展示更多资源、发挥 Web UI 在监控与排障上的长处，并用对用户友好的方式把这一切组织起来，从而缩小 Dashboard 与 kubectl 之间的差距。
 
 **监控图表**
 
@@ -48,7 +48,7 @@
 
 在 1.1 里，所有资源只是简单地堆在同一张页面上。侧边栏的引入让你可以快速跳到集群的任意一个方面。走到这个方案，意味着我们花了大量时间思考 Kubernetes 对象的层级结构——这件事很难，因为按设计，这些对象之间的契合方式更像一个活的有机体，而不是一组嵌套的线性关系。我们最终拿到的方案，在「分组带来的组织性」和「保留尽可能多相关信息的鸟瞰视角」之间取得了平衡。侧边栏的设计简单而灵活，以便将来容纳更多资源。它的一级对象（例如 "Workloads"、"Services and Discovery"）会把子对象收拢在下面，未来还会把子对象的聚合数据也放进去。
 
-{{< figure src="/images/posts/kubernetes/119-production-kubernetes-dashboard-ui-1-4-improvements_3/01-compare-nav.svg" caption="导航模型的这次改动是 1.4 的结构性变化：1.1 把所有资源平铺在一页里，1.4 改成按对象归属分组的侧边栏，集群级对象被单独收进 Admin 区。" >}}
+![导航模型的这次改动是 1.4 的结构性变化：1.1 把所有资源平铺在一页里，1.4 改成按对象归属分组的侧边栏，集群级对象被单独收进 Admin 区。](/images/posts/kubernetes/119-production-kubernetes-dashboard-ui-1-4-improvements_3/01-compare-nav.svg)
 
 [](https://lh4.googleusercontent.com/wam1i4Y3GGLwNFxynWYK17me9UDCaw3yo0dDqqTt7Y79bJ5YK7uHd3yreRnftPOtRkOvo-CjlWNPEx2raBdCN5JTxG2fU3fwqeIPsDaeuqhnWl0IrSYQ32uC7cVt2q51LQNhialX)
 
@@ -66,7 +66,7 @@ Dashboard 遵循 Google 的 [Material design](https://material.google.com/) 体�
 
 进入对应的 Namespace 之后，我打开 Deployment，看有没有什么不对劲的地方。果然，我注意到 CPU 使用量出现了一个尖峰。
 
-我意识到需要对那个应用做一次滚动更新，升到一个能扛住当前明显上涨的请求量的新版本，于是我更新了这个 Deployment 的镜像，随之创建出一个新的 [Replica Set](/docs/user-guide/replicasets/)。
+我意识到需要对那个应用做一次滚动更新，升到一个能扛住当前明显上涨的请求量的新版本，于是我更新了这个 Deployment 的镜像，随之创建出一个新的 [Replica Set](https://kubernetes.io/docs/user-guide/replicasets/)。
 
 既然这个 Replica Set 已经创建好了，我可以打开它某个 Pod 的日志，确认它已经成功连上了 API server。
 

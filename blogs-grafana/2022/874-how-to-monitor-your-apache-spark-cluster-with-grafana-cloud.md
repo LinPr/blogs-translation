@@ -20,9 +20,9 @@ Spark 的可观测性有个很具体的落差：它的内置 metrics 系统暴�
 
 ---
 
-在 Grafana Labs，我们在构建 [Grafana Cloud 的集成](/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)时，常常在想如何帮用户踏上他们的可观测性之旅。我们喜欢把一部分注意力放在你在这条路上可能遇到的各种技术上。这样，在你使用 Grafana Labs 产品时，我们就能分享与它们打交道的最佳方式。
+在 Grafana Labs，我们在构建 [Grafana Cloud 的集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)时，常常在想如何帮用户踏上他们的可观测性之旅。我们喜欢把一部分注意力放在你在这条路上可能遇到的各种技术上。这样，在你使用 Grafana Labs 产品时，我们就能分享与它们打交道的最佳方式。
 
-这篇文章里，我聚焦 Apache 家族里最常用的平台之一 Spark，带你了解如何使用面向 Grafana Cloud 的新 [Apache Spark 集成](/docs/grafana-cloud/integrations/integrations/integration-apache-spark/?pg=blog&plcmt=body-txt)。（还没有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号？[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
+这篇文章里，我聚焦 Apache 家族里最常用的平台之一 Spark，带你了解如何使用面向 Grafana Cloud 的新 [Apache Spark 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-apache-spark/?pg=blog&plcmt=body-txt)。（还没有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号？[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）
 
 ## 基础
 
@@ -40,12 +40,11 @@ Grafana Cloud 的 Apache Spark 集成第一版把重点放在 Worker Nodes 上�
 
 这个集成基于内置的 Prometheus 插件，该插件从 3.0 版本起可用，需要按照[文档](https://spark.apache.org/docs/3.0.0-preview/monitoring.html)启用。[dzlab](https://dzlab.github.io/) 的[这篇教程](https://dzlab.github.io/bigdata/2020/07/03/spark3-monitoring-1/)可能也有帮助。
 
-下一步是配置 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 去抓取你的 Apache Spark 节点。细节请参考 [Spark 集成文档](/docs/grafana-cloud/integrations/integrations/integration-apache-spark/?pg=blog&plcmt=body-txt)。
+下一步是配置 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 去抓取你的 Apache Spark 节点。细节请参考 [Spark 集成文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-apache-spark/?pg=blog&plcmt=body-txt)。
 
 整个链路是这样的：Spark 的 Prometheus 插件在 Worker Node 上暴露指标端点，Grafana Agent 主动去 scrape，指标写入 Grafana Cloud，最后由集成里的 dashboard 呈现 Worker Nodes 与 job 的状态。
 
-{{< figure src="/images/posts/grafana/874-how-to-monitor-your-apache-spark-cluster-with-grafana-cloud/01-scrape-path.svg"
-    caption="抓取路径：Spark 3.0+ 内置的 Prometheus 插件在 Worker Node 上暴露指标，Grafana Agent 负责 scrape 并推送到 Grafana Cloud，dashboard 只覆盖 Worker Nodes 这一层。" >}}
+![抓取路径：Spark 3.0+ 内置的 Prometheus 插件在 Worker Node 上暴露指标，Grafana Agent 负责 scrape 并推送到 Grafana Cloud，dashboard 只覆盖 Worker Nodes 这一层。](/images/posts/grafana/874-how-to-monitor-your-apache-spark-cluster-with-grafana-cloud/01-scrape-path.svg)
 
 > 💡 **译注**：为什么这里必须讲清「插件由谁暴露、Agent 由谁配置」？因为 Spark 的指标默认并不是以 Prometheus 格式暴露的——早期版本只有基于 servlet 的 JSON metrics endpoint，需要额外适配。Spark 3.0 内置 Prometheus 插件之后，采集端才第一次能像抓普通 exporter 一样抓 Spark；而抓取动作本身仍然在 Grafana Agent 侧完成，这意味着「dashboard 空白」既可能是集群没开插件，也可能是 Agent 没配上，排查要分两段看。
 
@@ -55,7 +54,7 @@ Grafana Cloud 的 Apache Spark 集成第一版把重点放在 Worker Nodes 上�
 
 试用一下面向 Grafana Cloud 的 Apache Spark 集成，告诉我们你的想法，或者分享你认为对完整观测 Spark 集群有帮助的其他功能。你可以在 [Grafana Labs Slack 社区](https://slack.grafana.com/?pg=how-to-monitor-your-apache-spark-cluster-with-grafana-cloud&plcmt=in-text)通过 #Integrations 找到我们。
 
-*Grafana Cloud 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。* *[现在免费注册](/auth/sign-up/create-user??pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有一个慷慨的永久免费套餐，以及适合每种用例的方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user??pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

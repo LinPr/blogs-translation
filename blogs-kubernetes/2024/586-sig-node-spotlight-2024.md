@@ -48,7 +48,7 @@
 
 **M/G/S：** Kubernetes 运行在形状各异、规格不同的节点上，从硬件廉价的物理小 VM，到为 AI/ML 优化的大型 GPU 节点。节点可能连续在线数月，也可能是短命的——因为跑在云厂商的闲置算力上，随时会被抢占。
 
-[`kubelet`](/docs/concepts/architecture/#kubelet)——节点上的 Kubernetes agent——必须在所有这些环境中可靠工作。而 kubelet 操作的性能在今天正变得越来越重要。一方面，随着 Kubernetes 越来越多地被用于电信和零售环境的超小节点，它需要把资源占用压到尽可能小；另一方面，在每台节点都极其昂贵的 AI/ML 场景里，操作晚上一秒钟都可能明显改变计算的成本。
+[`kubelet`](https://kubernetes.io/docs/concepts/architecture/#kubelet)——节点上的 Kubernetes agent——必须在所有这些环境中可靠工作。而 kubelet 操作的性能在今天正变得越来越重要。一方面，随着 Kubernetes 越来越多地被用于电信和零售环境的超小节点，它需要把资源占用压到尽可能小；另一方面，在每台节点都极其昂贵的 AI/ML 场景里，操作晚上一秒钟都可能明显改变计算的成本。
 
 ## 挑战与机会
 
@@ -68,17 +68,17 @@
 
 **Arpit：** 有没有一些 SIG Node 正在密切关注或正在集成进 Kubernetes 的具体技术或进展？
 
-**M/G/S：** 我们依赖的组件的进展，比如[容器运行时](/docs/setup/production-environment/container-runtimes/)（例如 [containerd](https://containerd.io/) 和 [CRI-O](https://cri-o.io/)）以及操作系统特性，既是我们贡献的地方，也是我们密切留意的地方。举个例子，即将到来的 *cgroup v1* 废弃与移除，需要 Kubernetes 和 SIG Node 引导用户度过；containerd 也在发布 `2.0` 版本，移除了已废弃的特性，这同样会影响到 Kubernetes 用户。
+**M/G/S：** 我们依赖的组件的进展，比如[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)（例如 [containerd](https://containerd.io/) 和 [CRI-O](https://cri-o.io/)）以及操作系统特性，既是我们贡献的地方，也是我们密切留意的地方。举个例子，即将到来的 *cgroup v1* 废弃与移除，需要 Kubernetes 和 SIG Node 引导用户度过；containerd 也在发布 `2.0` 版本，移除了已废弃的特性，这同样会影响到 Kubernetes 用户。
 
 **Arpit：** 能否分享一段你们在担任 SIG Node 维护者期间特别引以为豪的难忘经历或成就？
 
-**Matthias：** 我觉得最好的时刻是我的第一个 KEP（引入 [`startupProbe`](/docs/concepts/workloads/pods/pod-lifecycle/#container-probes)）终于毕业到 GA。我也很喜欢看到自己的贡献被贡献者每天使用，比如那个包含 GitHub 树哈希的评论——它让 LGTM 能在 squash commit 之后依然保留。
+**Matthias：** 我觉得最好的时刻是我的第一个 KEP（引入 [`startupProbe`](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes)）终于毕业到 GA。我也很喜欢看到自己的贡献被贡献者每天使用，比如那个包含 GitHub 树哈希的评论——它让 LGTM 能在 squash commit 之后依然保留。
 
 ## Sidecar 容器
 
 **Arpit：** 能否多介绍一些 sidecar 容器的概念，以及它在 Kubernetes 语境下的演进？
 
-**M/G/S：** [sidecar 容器](/docs/concepts/workloads/pods/sidecar-containers/)的概念可以追溯到 2015 年，当时 Kubernetes 引入了组合容器的想法。这些额外的容器与主应用容器运行在同一个 Pod 里，被视为一种在不修改核心代码库的前提下扩展和增强应用功能的方式。sidecar 的早期采用者用自定义脚本和配置来管理它们，但这种做法在一致性和可扩展性上带来了挑战。
+**M/G/S：** [sidecar 容器](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)的概念可以追溯到 2015 年，当时 Kubernetes 引入了组合容器的想法。这些额外的容器与主应用容器运行在同一个 Pod 里，被视为一种在不修改核心代码库的前提下扩展和增强应用功能的方式。sidecar 的早期采用者用自定义脚本和配置来管理它们，但这种做法在一致性和可扩展性上带来了挑战。
 
 **Arpit：** 能否分享一些 sidecar 容器特别有用的具体用例或示例？
 

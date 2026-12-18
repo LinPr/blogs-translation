@@ -395,7 +395,7 @@ LIMIT 10
 
 ![analyzing_flow_logs.png](https://clickhouse.com/uploads/analyzing_flow_logs_cedec304da.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0076-analyzing-aws-fow-logs-using-clickhouse/01-flow.svg" caption="整条链路：Flow Logs 以 Parquet 落到 S3，由 s3() 表函数整段摄取进以 action 打头的 MergeTree，查询时再靠 EC2 元数据字典把 IP 翻译成可用区与组件标签。" >}}
+![整条链路：Flow Logs 以 Parquet 落到 S3，由 s3() 表函数整段摄取进以 action 打头的 MergeTree，查询时再靠 EC2 元数据字典把 IP 翻译成可用区与组件标签。](/images/posts/clickhouse/blog-0076-analyzing-aws-fow-logs-using-clickhouse/01-flow.svg)
 
 ### 第 5.1 步：获取 AWS IP 的元数据
 

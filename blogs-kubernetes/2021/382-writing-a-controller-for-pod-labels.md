@@ -47,8 +47,7 @@ StatefulSet [原生就支持这件事](https://kubernetes.io/docs/concepts/workl
 
 下图是这段请求链路里各步骤的先后顺序，也是这个方案失败的原因：
 
-{{< figure src="/images/posts/kubernetes/382-writing-a-controller-for-pod-labels/01-webhook-ordering.svg"
-    caption="ReplicaSet 只发 namePrefix；admission 链在名字生成之前执行，所以 webhook 里 pod.Name 为空——只能等对象落盘之后再去补 label。" >}}
+![ReplicaSet 只发 namePrefix；admission 链在名字生成之前执行，所以 webhook 里 pod.Name 为空——只能等对象落盘之后再去补 label。](/images/posts/kubernetes/382-writing-a-controller-for-pod-labels/01-webhook-ordering.svg)
 
 一旦 Pod 存在于 Kubernetes API 中，它基本就是不可变的，但我们仍然可以添加 label。甚至可以直接在命令行上做：
 
@@ -304,8 +303,7 @@ import (
 
 下图把 `Reconcile` 的完整控制循环画了出来，包括两条重新入队的路径：
 
-{{< figure src="/images/posts/kubernetes/382-writing-a-controller-for-pod-labels/02-reconcile-loop.svg"
-    caption="Reconcile 是幂等的：期望状态与实际状态一致就直接返回；写回时遇到 Conflict 或 NotFound 说明世界变了，重新入队比就地重试更安全。" >}}
+![Reconcile 是幂等的：期望状态与实际状态一致就直接返回；写回时遇到 Conflict 或 NotFound 说明世界变了，重新入队比就地重试更安全。](/images/posts/kubernetes/382-writing-a-controller-for-pod-labels/02-reconcile-loop.svg)
 
 ## 在集群上运行控制器
 

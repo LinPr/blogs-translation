@@ -86,7 +86,7 @@ Max 说，[ReplacingMergeTree](https://clickhouse.com/docs/engines/table-engines
 
 所有这些让 Max 退后一步发问：「我们为什么会有可变数据？我们为什么要更新？因为传统可观测性系统里，人们是不更新的。」这些问题成了一个转折点，重塑了 Langfuse 在规模化下对 agent 行为与可观测性的建模方式。
 
-{{< figure src="/images/posts/clickhouse/blog-0617-langfuse-llm-analytics/01-mutable-to-immutable.svg" caption="从可变到不可变：旧模型按 span 多次写入、靠读取时去重并与巨表 join；新模型把 trace 与 span 压进一张不可变宽表，元数据直接内联，用冗余换取无 join 读取。" >}}
+![从可变到不可变：旧模型按 span 多次写入、靠读取时去重并与巨表 join；新模型把 trace 与 span 压进一张不可变宽表，元数据直接内联，用冗余换取无 join 读取。](/images/posts/clickhouse/blog-0617-langfuse-llm-analytics/01-mutable-to-immutable.svg)
 
 ## 唯一的不可变之路
 

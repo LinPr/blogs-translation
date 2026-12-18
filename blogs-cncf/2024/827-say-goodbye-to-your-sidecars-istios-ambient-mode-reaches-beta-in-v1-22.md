@@ -52,7 +52,7 @@ L7 代理叫做 *[waypoints](https://istio.io/latest/docs/ambient/overview/#wayp
 
 下图示意 ambient 模式的两层数据面结构：
 
-{{< figure src="/images/posts/cncf/827-say-goodbye-to-your-sidecars-istios-ambient-mode-reaches-beta-in-v1-22/01-layers.svg" caption="ambient 模式把数据面拆成两层：节点级共享的 ztunnel 承担 L4 安全覆盖，可选的 waypoint 承担 L7 处理。入网只需给命名空间打 label，应用本身完全不用改。" >}}
+![ambient 模式把数据面拆成两层：节点级共享的 ztunnel 承担 L4 安全覆盖，可选的 waypoint 承担 L7 处理。入网只需给命名空间打 label，应用本身完全不用改。](/images/posts/cncf/827-say-goodbye-to-your-sidecars-istios-ambient-mode-reaches-beta-in-v1-22/01-layers.svg)
 
 L4 安全覆盖层与 L7 处理层之间的分离，让 ambient 模式数据面可以增量采用——这与早期 sidecar「全有或全无」的注入方式形成对照。用户可以先从安全的 L4 覆盖层开始，它已经提供了人们部署 Istio 的绝大部分理由（mTLS、授权策略和遥测）。而重试、流量切分、负载均衡、可观测性采集这类复杂的 L7 处理，则可以按场景逐个启用。
 

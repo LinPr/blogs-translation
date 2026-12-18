@@ -21,7 +21,7 @@
 
 ---
 
-在 Kubernetes 1.25 中，[CustomResourceDefinition 的校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)（CRD）已升级为 Beta！
+在 Kubernetes 1.25 中，[CustomResourceDefinition 的校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)（CRD）已升级为 Beta！
 
 校验规则让你可以用 [Common Expression Language](https://github.com/google/cel-spec)（CEL）声明自定义资源该如何校验。例如：
 
@@ -53,7 +53,7 @@ kind: CustomResourceDefinition
 | `self == oldSelf` | 校验必填字段一旦设置就不可变 |
 | `self.created + self.ttl < self.expired` | 校验 'expired' 日期晚于 'create' 日期加 'ttl' 时长 |
 
-校验规则表达力强且灵活。想进一步了解校验规则能做什么，请参阅[校验规则文档](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。
+校验规则表达力强且灵活。想进一步了解校验规则能做什么，请参阅[校验规则文档](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)。
 
 ## 为什么选 CEL？
 
@@ -72,8 +72,7 @@ kind: CustomResourceDefinition
 
 下图对比两条校验路径的差别：
 
-{{< figure src="/images/posts/kubernetes/460-crd-validation-rules-beta/01-webhook-vs-cel.svg"
-    caption="webhook 方案把校验放到 API server 之外的远程服务上，CEL 规则则内联在 CRD schema 中、在 API server 内本地求值。" >}}
+![webhook 方案把校验放到 API server 之外的远程服务上，CEL 规则则内联在 CRD schema 中、在 API server 内本地求值。](/images/posts/kubernetes/460-crd-validation-rules-beta/01-webhook-vs-cel.svg)
 
 ## 开始使用校验规则
 
@@ -100,7 +99,7 @@ CRD 校验规则的良好实践：
 
 ## CRD 转换规则
 
-[转换规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#transition-rules)（Transition Rules）让校验规则可以把资源的新状态与旧状态做比较。你用转换规则来确保集群的 API server 不接受非法的状态转换。转换规则就是引用了 `oldSelf` 的校验规则。只有当旧值与新值同时存在时，API server 才会对转换规则求值。
+[转换规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#transition-rules)（Transition Rules）让校验规则可以把资源的新状态与旧状态做比较。你用转换规则来确保集群的 API server 不接受非法的状态转换。转换规则就是引用了 `oldSelf` 的校验规则。只有当旧值与新值同时存在时，API server 才会对转换规则求值。
 
 转换规则的例子：
 
@@ -136,7 +135,7 @@ CRD 校验规则的良好实践：
 
 ### 估算成本限制
 
-CEL 在设计上刻意非图灵完备，因此不存在停机问题。CEL 利用这一设计选择引入了"估算成本"子系统，能够静态计算任意 CEL 表达式的最坏情况运行开销。校验规则[已与估算成本系统集成](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#resource-use-by-validation-functions)，如果某个 CEL 表达式的估算成本足够差（高），它就不允许被包含进 CRD。估算成本的上限设得相当高，通常要在一个无界尺寸的对象上做 O(n^2) 或更差的运算才会超限。幸运的是，修复办法通常很简单：由于成本系统能感知 CRD schema 中声明的大小限制，CRD 作者可以给 schema 加上大小限制（数组用 `maxItems`、map 用 `maxProperties`、字符串用 `maxLength`）来降低估算成本。
+CEL 在设计上刻意非图灵完备，因此不存在停机问题。CEL 利用这一设计选择引入了"估算成本"子系统，能够静态计算任意 CEL 表达式的最坏情况运行开销。校验规则[已与估算成本系统集成](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#resource-use-by-validation-functions)，如果某个 CEL 表达式的估算成本足够差（高），它就不允许被包含进 CRD。估算成本的上限设得相当高，通常要在一个无界尺寸的对象上做 O(n^2) 或更差的运算才会超限。幸运的是，修复办法通常很简单：由于成本系统能感知 CRD schema 中声明的大小限制，CRD 作者可以给 schema 加上大小限制（数组用 `maxItems`、map 用 `maxProperties`、字符串用 `maxLength`）来降低估算成本。
 
 良好实践：
 

@@ -24,7 +24,7 @@ AI/ML 训练和批处理任务没法按单 Pod 调度：一个训练 Job 的多�
 
 AI/ML 与批处理工作负载带来了超越简单「逐 Pod 调度」的独特挑战。在 Kubernetes v1.35 中，我们推出了第一批*工作负载感知调度*（workload-aware scheduling）改进，包括基础性的 Workload API、构建在 Pod 框架之上的基础 *gang scheduling* 支持，以及用于高效处理相同 Pod 的*机会式批处理*（opportunistic batching）特性。
 
-Kubernetes v1.36 带来了一次显著的架构演进：清晰地分离 API 关注点——Workload API 充当静态模板，而新的 PodGroup API 负责运行时状态。为支撑这一点，`kube-scheduler` 新增了一个*PodGroup 调度周期*，使工作负载的原子化处理成为可能，并为未来的增强打下基础。本次发布还首次推出*拓扑感知调度*与*工作负载感知抢占*的初版实现，以推进调度能力。此外，*面向工作负载的 ResourceClaim 支持*为 PodGroup 解锁了*动态资源分配（[DRA](/docs/concepts/resource-management/dynamic-resource-allocation/)）*。最后，为了展示真实环境的就绪度，v1.36 交付了 Job controller 与新 API 之间集成的第一阶段。
+Kubernetes v1.36 带来了一次显著的架构演进：清晰地分离 API 关注点——Workload API 充当静态模板，而新的 PodGroup API 负责运行时状态。为支撑这一点，`kube-scheduler` 新增了一个*PodGroup 调度周期*，使工作负载的原子化处理成为可能，并为未来的增强打下基础。本次发布还首次推出*拓扑感知调度*与*工作负载感知抢占*的初版实现，以推进调度能力。此外，*面向工作负载的 ResourceClaim 支持*为 PodGroup 解锁了*动态资源分配（[DRA](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)）*。最后，为了展示真实环境的就绪度，v1.36 交付了 Job controller 与新 API 之间集成的第一阶段。
 
 ## Workload 与 PodGroup API 更新
 
@@ -98,7 +98,7 @@ spec:
 
 通过让 Workload 保持静态模板、同时把 PodGroup 提升为一等独立 API，我们为在未来的 Kubernetes 版本中构建更高级的工作负载调度能力打下了坚实基础。
 
-{{< figure src="/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/01-api-layers.svg" caption="三层职责：Workload 是控制器写下的静态模板，PodGroup 是调度器真正读取的运行时对象，Pod 通过 schedulingGroup 挂到 PodGroup 上。ownerReferences 指向的仍是 Job 这类「真正的」工作负载对象。" >}}
+![三层职责：Workload 是控制器写下的静态模板，PodGroup 是调度器真正读取的运行时对象，Pod 通过 schedulingGroup 挂到 PodGroup 上。ownerReferences 指向的仍是 Job 这类「真正的」工作负载对象。](/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/01-api-layers.svg)
 
 > 💡 **译注**：为什么要费劲把模板和运行时状态拆开？在 v1alpha1 里，一个 Workload 对象既要当控制器声明的期望形状（会被 watch、被各种 controller 解析），又要在每次调度、每个 Pod 状态变化时被写入——写入就会 bump `resourceVersion`，所有 watch 该对象的组件都会被唤醒。JobSet、LeaderWorkerSet 这类上层控制器可能有上千个副本组，状态写放大直接变成 API server 的压力。拆开之后，模板是几乎只读的，状态写落在可分片的 PodGroup 上，读写两条路径彻底解耦。
 
@@ -121,7 +121,7 @@ spec:
 
 虽然调度器仍会把 Pod 留在 `PreEnqueue` 状态直至满足 `minCount` 要求，但真正的调度阶段现在完全依赖新的 PodGroup 周期。具体来说，在算法执行期间，调度器会校验可调度的 Pod 数量是否满足 `minCount`。如果集群无法容纳所需的最小数量，则没有任何 Pod 被绑定。该组失败，并等待足够资源释放。
 
-{{< figure src="/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/02-scheduling-cycle.svg" caption="PodGroup 调度周期的五个阶段：聚齐整组后只取一次集群快照，用同一份状态评估所有成员，最后原子提交。任何一步不满足 minCount，整组一起退回队列。" >}}
+![PodGroup 调度周期的五个阶段：聚齐整组后只取一次集群快照，用同一份状态评估所有成员，最后原子提交。任何一步不满足 minCount，整组一起退回队列。](/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/02-scheduling-cycle.svg)
 
 ### 局限性
 
@@ -179,7 +179,7 @@ Kubernetes v1.36 交付了这个基础版本的拓扑感知调度，而 Kubernet
 
 在 Kubernetes v1.36 中，这些字段只被工作负载感知抢占机制尊重。参与这组特性的人们希望在未来版本中把这些字段的支持扩展到其他中断源，包括逐 Pod 调度周期中使用的默认抢占。
 
-{{< figure src="/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/03-preemption-compare.svg" caption="默认抢占以单个 Pod 为单位、逐节点寻找受害者，凑不齐整组需要的空间；workload-aware 抢占把 PodGroup 整体当抢占者，可以跨节点同时腾空间。" >}}
+![默认抢占以单个 Pod 为单位、逐节点寻找受害者，凑不齐整组需要的空间；workload-aware 抢占把 PodGroup 整体当抢占者，可以跨节点同时腾空间。](/images/posts/kubernetes/733-kubernetes-v1-36-advancing-workload-aware-scheduling/03-preemption-compare.svg)
 
 ```
 apiVersion: scheduling.k8s.io/v1alpha2
@@ -248,7 +248,7 @@ spec:
 
 在 Kubernetes v1.36 中，Job controller 可以代你创建并管理 Workload 与 PodGroup 对象，使那些代表紧耦合并行应用（例如分布式 AI 训练）的 Job 无需任何额外工具就能被 gang 调度。没有这项集成时，你得自己创建 Workload 和 PodGroup，并把它们的引用接进 Pod 模板。现在，Job controller 原生地自动化了这个过程。
 
-当 [`WorkloadWithJob`](/docs/reference/command-line-tools-reference/feature-gates/#WorkloadWithJob) 特性门控启用时，Job controller 会自动：
+当 [`WorkloadWithJob`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#WorkloadWithJob) 特性门控启用时，Job controller 会自动：
 
 - 为每个符合条件的 Job 创建一个 Workload 以及对应的运行时 PodGroup；
 - 在该 Job 创建的每个 Pod 上设置 `.spec.schedulingGroup`，从而让调度器把它们当作一个 gang；
@@ -259,7 +259,7 @@ spec:
 为了让第一个特性迭代保持可预测，Job controller 只在 Job 具有明确定义的固定形状时才创建 Workload 和 PodGroup：
 
 - `.spec.parallelism` 大于 1
-- [`.spec.completionMode`](/docs/concepts/workloads/controllers/job/#completion-mode) 为 `Indexed`
+- [`.spec.completionMode`](https://kubernetes.io/docs/concepts/workloads/controllers/job/#completion-mode) 为 `Indexed`
 - `.spec.completions` 等于 `.spec.parallelism`
 - Pod 模板上尚未设置 `schedulingGroup`
 
@@ -310,15 +310,15 @@ Job controller 会创建一个由该 Job 拥有的 Workload 与 PodGroup，并�
 
 下面所有工作负载感知调度的改进在 v1.36 中都以 Alpha 特性提供。要尝试它们，你必须配置以下内容：
 
-- 前置条件：Workload 与 PodGroup API 支持。在 `kube-apiserver` 与 `kube-scheduler` 上都启用 [`GenericWorkload`](/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控，并确保 `scheduling.k8s.io/v1alpha2` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")已启用。
+- 前置条件：Workload 与 PodGroup API 支持。在 `kube-apiserver` 与 `kube-scheduler` 上都启用 [`GenericWorkload`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#GenericWorkload) 特性门控，并确保 `scheduling.k8s.io/v1alpha2` [API 组](/docs/concepts/overview/kubernetes-api/#api-groups-and-versioning "A set of related paths in the Kubernetes API.")已启用。
 
 满足前置条件后，你可以启用具体的特性：
 
-- Gang scheduling：在 `kube-scheduler` 上启用 [`GangScheduling`](/docs/reference/command-line-tools-reference/feature-gates/#GangScheduling) 特性门控。
-- 拓扑感知调度：在 `kube-scheduler` 上启用 [`TopologyAwareWorkloadScheduling`](/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
-- 工作负载感知抢占：在 `kube-scheduler` 上启用 [`WorkloadAwarePreemption`](/docs/reference/command-line-tools-reference/feature-gates/#WorkloadAwarePreemption) 特性门控（同时需要启用 `GangScheduling`）。
-- 面向工作负载的 DRA ResourceClaim 支持：在 `kube-apiserver`、`kube-controller-manager`、`kube-scheduler` 和 `kubelet` 上启用 [`DRAWorkloadResourceClaims`](/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。
-- Workload API 与 Job controller 的集成：在 `kube-apiserver` 与 `kube-controller-manager` 上启用 [`WorkloadWithJob`](/docs/reference/command-line-tools-reference/feature-gates/#EnableWorkloadWithJob) 特性门控。
+- Gang scheduling：在 `kube-scheduler` 上启用 [`GangScheduling`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#GangScheduling) 特性门控。
+- 拓扑感知调度：在 `kube-scheduler` 上启用 [`TopologyAwareWorkloadScheduling`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#TopologyAwareWorkloadScheduling) 特性门控。
+- 工作负载感知抢占：在 `kube-scheduler` 上启用 [`WorkloadAwarePreemption`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#WorkloadAwarePreemption) 特性门控（同时需要启用 `GangScheduling`）。
+- 面向工作负载的 DRA ResourceClaim 支持：在 `kube-apiserver`、`kube-controller-manager`、`kube-scheduler` 和 `kubelet` 上启用 [`DRAWorkloadResourceClaims`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#DRAWorkloadResourceClaims) 特性门控。
+- Workload API 与 Job controller 的集成：在 `kube-apiserver` 与 `kube-controller-manager` 上启用 [`WorkloadWithJob`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#EnableWorkloadWithJob) 特性门控。
 
 我们鼓励你在测试集群中试用工作负载感知调度，并分享你的经验，帮助塑造 Kubernetes 调度的未来。你可以通过以下方式发送反馈：
 

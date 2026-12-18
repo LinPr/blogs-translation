@@ -58,8 +58,7 @@
 
 组织必须问自己：为了继续用美国云厂商，就为了这个而在云账单上多付 100 倍，财务上说得过去吗？
 
-{{< figure src="/images/posts/cncf/574-confidential-computing-great-for-security-not-for-privacy/02-encryption-vs-law.svg"
-    caption="加密解决「谁能破解」，管辖权解决「谁能合法索取」；两列对照的正是文章的核心论点。" >}}
+![加密解决「谁能破解」，管辖权解决「谁能合法索取」；两列对照的正是文章的核心论点。](/images/posts/cncf/574-confidential-computing-great-for-security-not-for-privacy/02-encryption-vs-law.svg)
 
 ## 一句话说清机密计算怎么工作
 
@@ -74,8 +73,7 @@
 
 这里必须停一下。要让硬件既快又安全，真的很难。在本文写作时，为部分 CC 实现提供支撑的 Intel SGX 已经被发现 [8 个安全漏洞](https://en.wikipedia.org/wiki/Software_Guard_Extensions#List_of_SGX_vulnerabilities)。AMD SEV-SNP 也[被发现存在安全漏洞](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-1013.html)。我们姑且闭一只眼，假定没有安全漏洞，来分析 CC 的价值。
 
-{{< figure src="/images/posts/cncf/574-confidential-computing-great-for-security-not-for-privacy/01-trust-boundary.svg"
-    caption="机密计算把云厂商的 hypervisor 挡在 enclave 之外，但信任链的终点仍是硬件厂商本身——这才是它挡不住法律请求的地方。" >}}
+![机密计算把云厂商的 hypervisor 挡在 enclave 之外，但信任链的终点仍是硬件厂商本身——这才是它挡不住法律请求的地方。](/images/posts/cncf/574-confidential-computing-great-for-security-not-for-privacy/01-trust-boundary.svg)
 
 ## 为什么机密计算挡不住美国 CLOUD Act 与 FISA？
 

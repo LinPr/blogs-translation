@@ -40,7 +40,7 @@ In-Place Pod Resize 让 CPU 和内存的 requests 与 limits 变为可变，允�
 
 ## 如何开始使用原地调整 Pod 资源？
 
-详细的使用说明与示例见官方文档：[调整分配给容器的 CPU 与内存资源](/docs/tasks/configure-pod-container/resize-container-resources/)。
+详细的使用说明与示例见官方文档：[调整分配给容器的 CPU 与内存资源](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)。
 
 ## 这对我有什么帮助？
 
@@ -58,7 +58,7 @@ In-Place Pod Resize 是一块基础构件，支撑无缝的垂直自动扩缩容
 - 随负载动态伸缩以实现高效装箱（bin-packing）。
 - 启动时为 JIT 编译临时提高资源。
 
-{{< figure src="/images/posts/kubernetes/689-kubernetes-v1-35-in-place-pod-resize-ga/01-resize-flow.svg" caption="一次调整的路径：用户在 spec 里写期望值并发起 resize 子资源请求，kubelet 监听变更后调整 cgroup，再把实际生效的资源回写到 status。" >}}
+![一次调整的路径：用户在 spec 里写期望值并发起 resize 子资源请求，kubelet 监听变更后调整 cgroup，再把实际生效的资源回写到 status。](/images/posts/kubernetes/689-kubernetes-v1-35-in-place-pod-resize-ga/01-resize-flow.svg)
 
 ## Beta（1.33）到 Stable（1.35）之间的变化
 

@@ -57,8 +57,7 @@ PVC 使用 `linstor-csi-lvm-thin-r2` 这个 storage class，它会供给一个 t
 
 容器的 mountPath 是 `/root/.cache/huggingface`。这是 vLLM 容器缓存已下载模型权重的位置。把这个路径架在持久卷上，模型就只会从 Hugging Face 下载一次，之后 pod 重启会完全跳过下载，因为这些文件会留在 LINSTOR 提供的持久存储上。
 
-{{< figure src="/images/posts/cncf/1539-running-a-self-hosted-llm-in-kubernetes-with-vllm/01-model-storage-path.svg"
-    caption="权重只在第一次启动时从 Hugging Face 落到 LINSTOR 卷上，此后每次重启都直接读本地副本；卷本身由 DRBD 双副本保护，不因单个节点故障丢失。" >}}
+![权重只在第一次启动时从 Hugging Face 落到 LINSTOR 卷上，此后每次重启都直接读本地副本；卷本身由 DRBD 双副本保护，不因单个节点故障丢失。](/images/posts/cncf/1539-running-a-self-hosted-llm-in-kubernetes-with-vllm/01-model-storage-path.svg)
 
 执行下面的命令来创建 PVC 和 Hugging Face token secret：
 
@@ -240,8 +239,7 @@ curl http://vllm-server.default.svc.cluster.local:8000/v1/chat/completions \
 
 接下来，你可以尝试给集群加入 GPU 节点以获得显著更好的性能，或者用自己的私有数据继续训练模型，让它更贴合你的具体用例。如果你正在朝混合 AI 的方向走，一个自然的下一步是叠一层推理路由器，按成本、延迟或能力要求在本地部署与托管 API 之间分发请求。[llm-d 项目](https://github.com/llm-d/llm-d)就是一个为 Kubernetes 设计的开源请求路由器，正适合这类场景。
 
-{{< figure src="/images/posts/cncf/1539-running-a-self-hosted-llm-in-kubernetes-with-vllm/02-hybrid-routing.svg"
-    caption="混合推理的分流位置：路由器按成本、延迟或能力判断每个请求该留在本地 vLLM 还是发给托管 API；本文搭好的是「本地 vLLM」这条腿。" >}}
+![混合推理的分流位置：路由器按成本、延迟或能力判断每个请求该留在本地 vLLM 还是发给托管 API；本文搭好的是「本地 vLLM」这条腿。](/images/posts/cncf/1539-running-a-self-hosted-llm-in-kubernetes-with-vllm/02-hybrid-routing.svg)
 这些后续步骤是值得进一步探索的方向，而不是本文实验覆盖的配置。
 
 如果你对用 vLLM 或在 Kubernetes 中用 LINSTOR 运行任何容器化应用有疑问，或者想了解 LINBIT® 软件在你的环境中的其他用法，可以加入 [LINBIT Community Forum](https://forums.linbit.com/)。

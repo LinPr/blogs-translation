@@ -106,7 +106,7 @@ ShareThis 从最初那个让你把内容分享到喜欢的社交服务的小挂�
 
 总的来说，迁到 Kubernetes 起初看起来令人生畏，但实际上远没有我们想的那么复杂和有破坏性。而另一端的回报，是一家能以客户期望的速度做出反应的公司。
 
-{{< figure src="/images/posts/kubernetes/sharethis-kubernetes-in-production/01-compare.svg" caption="迁移前后的对照：运维对象从「服务器」换成「Pod 与 Service」，变更粒度也从「对数据中心的大改」变成「对云的小步快跑」。" >}}
+![迁移前后的对照：运维对象从「服务器」换成「Pod 与 Service」，变更粒度也从「对数据中心的大改」变成「对云的小步快跑」。](/images/posts/kubernetes/sharethis-kubernetes-in-production/01-compare.svg)
 
 > 💡 **译注**：文章里被反复提到的「replication controller」是 Kubernetes 在 Deployment 之前的原生控制器，负责维持指定数量的 pod 副本；它后来被 ReplicaSet 取代，而日常使用中我们几乎只会写 Deployment。理解这个时间点很重要：2016 年初 `kubectl rolling-update` 还是滚动发布的主要手段，Deployment 的声明式滚动更新尚未成为默认路径。作者说「滚动发布与回滚内建在工具链里」，指的是当时这套 RC + rolling-update 的组合，而不是今天基于 Deployment 的 `rollout` 子命令。
 

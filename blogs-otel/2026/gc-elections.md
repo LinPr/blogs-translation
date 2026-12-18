@@ -34,7 +34,7 @@ OpenTelemetry 项目很高兴地宣布 2026 年 OpenTelemetry 治理委员会（
 
 ## 想加入治理委员会吗？
 
-如果你一直参与 OpenTelemetry 并见证它的成长，或者你是一名希望帮助我们把 OpenTelemetry 做得更好的最终用户，现在正是考虑竞选治理委员会席位的时候。你可以在[这篇博客](/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的职责，也可以参阅[章程文档](https://github.com/open-telemetry/community/blob/12e094130fc85f8990d5c0ccf1493004848baa0f/governance-charter.md?from_branch=main)。
+如果你一直参与 OpenTelemetry 并见证它的成长，或者你是一名希望帮助我们把 OpenTelemetry 做得更好的最终用户，现在正是考虑竞选治理委员会席位的时候。你可以在[这篇博客](https://opentelemetry.io/blog/2019/opentelemetry-governance-committee-explained/)中了解治理委员会的职责，也可以参阅[章程文档](https://github.com/open-telemetry/community/blob/12e094130fc85f8990d5c0ccf1493004848baa0f/governance-charter.md?from_branch=main)。
 
 你可以在 **2026 年 10 月 16 日 23:59 AoE** 之前，通过向[候选人名单](https://github.com/open-telemetry/community/blob/65ca9aa67c4790e2c39984f9356b349c87861ab8/elections/2026/governance-committee-candidates.md?from_branch=main)提交 Pull Request 来提名自己（或他人）——详细要求见治理委员会选举的[提名说明](https://github.com/open-telemetry/community/blob/65ca9aa67c4790e2c39984f9356b349c87861ab8/elections/2026/governance-committee-election.md?from_branch=main#nominations)。
 

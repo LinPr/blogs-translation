@@ -47,7 +47,7 @@
 
 在异步系统里实现测试隔离有三条主要路径，它们在成本、复杂度和隔离保证上各有取舍：
 
-{{< figure src="/images/posts/cncf/1317-testing-asynchronous-workflows-using-opentelemetry-and-istio/02-three-approaches.svg" caption="从基础设施级到请求级，隔离粒度越来越细、成本越来越低，代价是对路由正确性的依赖越来越强。" >}}
+![从基础设施级到请求级，隔离粒度越来越细、成本越来越低，代价是对路由正确性的依赖越来越强。](/images/posts/cncf/1317-testing-asynchronous-workflows-using-opentelemetry-and-istio/02-three-approaches.svg)
 
 ### **1. 基础设施级隔离**
 
@@ -83,7 +83,7 @@
 
 这套架构的做法是给每个测试租户分配一个唯一标识，并维护它到具体待测服务版本的映射。这个租户 ID 会沿着同步（HTTP/gRPC）和异步（消息队列）两条通信路径传播，使每一跳都能做出动态路由决策。
 
-{{< figure src="/images/posts/cncf/1317-testing-asynchronous-workflows-using-opentelemetry-and-istio/01-request-isolation.svg" caption="请求级隔离的完整链路：同步段由 Istio 按 header 选 subset，异步段靠消息头续传租户标识，所有消费者统一向 RouteService 确认这条消息是否归自己处理。" >}}
+![请求级隔离的完整链路：同步段由 Istio 按 header 选 subset，异步段靠消息头续传租户标识，所有消费者统一向 RouteService 确认这条消息是否归自己处理。](/images/posts/cncf/1317-testing-asynchronous-workflows-using-opentelemetry-and-istio/01-request-isolation.svg)
 
 ## 用于租户映射的中心化 RouteService
 

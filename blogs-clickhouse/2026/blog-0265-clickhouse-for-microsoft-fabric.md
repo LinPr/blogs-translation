@@ -77,7 +77,7 @@ ClickHouse workload for Microsoft Fabric 就是为了解决这个问题，现在
 
 关于安全、隐私与合规的细节，请查看我们的[供应商证明](https://clickhouse.com/legal/clickhouse-microsoft-fabric-workload-attestation)。
 
-{{< figure src="/images/posts/clickhouse/blog-0265-clickhouse-for-microsoft-fabric/01-flow.svg" caption="三层职责划分：Fabric 只负责 item 生命周期与身份传递，ClickPipes 负责把 OneLake 表作为加速副本灌进专用服务，查询实际发生在独立计费的 ClickHouse Cloud 算力上——这就是 agent 负载不会挤占 Power BI capacity 的原因。" >}}
+![三层职责划分：Fabric 只负责 item 生命周期与身份传递，ClickPipes 负责把 OneLake 表作为加速副本灌进专用服务，查询实际发生在独立计费的 ClickHouse Cloud 算力上——这就是 agent 负载不会挤占 Power BI capacity 的原因。](/images/posts/clickhouse/blog-0265-clickhouse-for-microsoft-fabric/01-flow.svg)
 
 ## 接下来 {#whats_next}
 

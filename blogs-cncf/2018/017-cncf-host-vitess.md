@@ -28,7 +28,7 @@ TOC 的毕业标准为每个 CNCF 项目规定了对应的成熟度：inception�
 
 Vitess 最初是 YouTube 的内部方案，用于应对海量存储的扩展问题；它是一个通过通用分片（generalized sharding）实现 MySQL 水平扩展的数据库编排系统。Vitess 把分片路由逻辑封装起来，使应用代码与数据库查询无需关心数据如何分布到多个分片。借助 Vitess，组织甚至可以在需求增长时拆分与合并分片，而切换步骤是原子的、只需几秒。BetterCloud、Flipkart、Quiz of Kings、Slack、Square Cash、Stitch Labs 和 YouTube 等公司在生产与部署的不同阶段使用 Vitess；Booking.com、GitHub、HubSpot、Slack 和 Square 等组织也是项目的活跃贡献者。
 
-{{< figure src="/images/posts/cncf/017-cncf-host-vitess/01-flow.svg" caption="VTGate 是应用唯一的入口：它按 keyrange 把一条 SQL 翻译成「发给哪几个分片」，再把多分片结果聚合回去。应用侧连的仍然是单库单表的 MySQL，因此分片方案属于拓扑数据而非代码常量——这也是重新分片只需要一次数据搬迁加一次元数据切换的原因。" >}}
+![VTGate 是应用唯一的入口：它按 keyrange 把一条 SQL 翻译成「发给哪几个分片」，再把多分片结果聚合回去。应用侧连的仍然是单库单表的 MySQL，因此分片方案属于拓扑数据而非代码常量——这也是重新分片只需要一次数据搬迁加一次元数据切换的原因。](/images/posts/cncf/017-cncf-host-vitess/01-flow.svg)
 
 “Slack 正在对我们服务核心的 MySQL 基础设施做一次大规模迁移，”Slack 高级主任工程师 Michael Demmer 说，“驱动力是需要一套能随最大客户与功能需求增长的架构来扩展，同时又要维持稳定、高性能的服务——我们的服务每小时执行数十亿次 MySQL 事务。我们需要一个提供熟悉的、功能完整的 SQL 接口的方案，并且希望继续用 MySQL 作为后端存储，以保持我们的运维经验与熟练度。Vitess 在这个目标上是自然的选择，到目前为止它服务得很好。”
 

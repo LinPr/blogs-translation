@@ -30,18 +30,17 @@ HostProcess 容器是什么，它又为什么有用？
 
 现在你可以把任意负载打包进容器镜像、在运行时把卷映射进容器，然后像管理其他 Kubernetes 工作负载一样管理它们。你既得到了容器化打包与部署方式带来的全部好处，又降低了管理与开发两方面的成本。集群运维人员需要手工登录 Windows 节点执行管理职责的日子，已经过去了。
 
-[HostProcess 容器](/docs/tasks/configure-pod-container/create-hostprocess-pod/)与常规的 Windows Server 容器差异相当大。它们以进程的形式直接运行在宿主机上，并沿用你所指定的用户的访问策略。HostProcess 容器以 Windows 内置的系统账户运行，或以你定义的某个用户组中的临时用户身份运行。HostProcess 容器还共享宿主机的网络命名空间，并能访问、配置宿主机可见的存储挂载。与之相反，Windows Server 容器高度隔离，位于独立的执行命名空间中；默认情况下，从 Windows Server 容器直接访问宿主机是被明确禁止的。
+[HostProcess 容器](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)与常规的 Windows Server 容器差异相当大。它们以进程的形式直接运行在宿主机上，并沿用你所指定的用户的访问策略。HostProcess 容器以 Windows 内置的系统账户运行，或以你定义的某个用户组中的临时用户身份运行。HostProcess 容器还共享宿主机的网络命名空间，并能访问、配置宿主机可见的存储挂载。与之相反，Windows Server 容器高度隔离，位于独立的执行命名空间中；默认情况下，从 Windows Server 容器直接访问宿主机是被明确禁止的。
 
 ## 它是怎么工作的？
 
-Windows HostProcess 容器是用 Windows 的 [*Job Objects*](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) 实现的，这与此前基于 server silo 的容器模型不同。Job Objects 是 Windows 操作系统的一个组件，能够把一组进程当作一个整体（也就是一个 *job*）来管理，并给整个组施加资源约束。Job objects 是 Windows 操作系统特有的，与 Kubernetes 的 [Job API](/docs/concepts/workloads/controllers/job/) 没有任何关系。它们不做进程或文件系统隔离，因此特权负载可以按所需权限查看和修改宿主文件系统，以及其他宿主机资源。init 进程以及它启动的所有进程（包括用户显式启动的进程）都被归入该容器对应的 job object。当 init 进程退出或被通知退出时，job 中所有进程都会被通知退出，job handle 被关闭，存储被卸载。
+Windows HostProcess 容器是用 Windows 的 [*Job Objects*](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) 实现的，这与此前基于 server silo 的容器模型不同。Job Objects 是 Windows 操作系统的一个组件，能够把一组进程当作一个整体（也就是一个 *job*）来管理，并给整个组施加资源约束。Job objects 是 Windows 操作系统特有的，与 Kubernetes 的 [Job API](https://kubernetes.io/docs/concepts/workloads/controllers/job/) 没有任何关系。它们不做进程或文件系统隔离，因此特权负载可以按所需权限查看和修改宿主文件系统，以及其他宿主机资源。init 进程以及它启动的所有进程（包括用户显式启动的进程）都被归入该容器对应的 job object。当 init 进程退出或被通知退出时，job 中所有进程都会被通知退出，job handle 被关闭，存储被卸载。
 
-HostProcess 容器与 Linux 特权容器支持相似的场景，但实现方式差别很大（命名上的差别正是由此而来）。HostProcess 容器有自己的一套 [PodSecurityContext](/docs/reference/generated/kubernetes-api/v1.25/#windowssecuritycontextoptions-v1-core) 字段，用来配置 Linux 特权容器的那些字段对它们**不生效**。为 Windows 宿主机开启特权访问，与 Linux 上的做法在根本上是两件不同的事，因此两者的配置方式和能力集差异显著。下图给出 Windows HostProcess 容器的整体结构，并与常规 Windows Server 容器对比：
+HostProcess 容器与 Linux 特权容器支持相似的场景，但实现方式差别很大（命名上的差别正是由此而来）。HostProcess 容器有自己的一套 [PodSecurityContext](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.25/#windowssecuritycontextoptions-v1-core) 字段，用来配置 Linux 特权容器的那些字段对它们**不生效**。为 Windows 宿主机开启特权访问，与 Linux 上的做法在根本上是两件不同的事，因此两者的配置方式和能力集差异显著。下图给出 Windows HostProcess 容器的整体结构，并与常规 Windows Server 容器对比：
 
-{{< figure src="/images/posts/kubernetes/475-windows-host-process-containers-ga/01-container-model.svg"
-    caption="Windows Server 容器靠 server silo 做隔离，HostProcess 容器则用 Job Object 把进程组直接挂在宿主机上，共享宿主网络命名空间、按指定用户身份访问宿主资源。" >}}
+![Windows Server 容器靠 server silo 做隔离，HostProcess 容器则用 Job Object 把进程组直接挂在宿主机上，共享宿主网络命名空间、按指定用户身份访问宿主资源。](/images/posts/kubernetes/475-windows-host-process-containers-ga/01-container-model.svg)
 
-在转为 Stable 之前，这个特性补上了两个重要能力：以本地用户账户运行，以及一种更简单的卷挂载访问方式。想了解更多，请阅读[创建一个 Windows HostProcess Pod](/docs/tasks/configure-pod-container/create-hostprocess-pod/)。
+在转为 Stable 之前，这个特性补上了两个重要能力：以本地用户账户运行，以及一种更简单的卷挂载访问方式。想了解更多，请阅读[创建一个 Windows HostProcess Pod](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)。
 
 > 💡 **译注**：为什么 HostProcess 不复用 Linux 特权容器那套 `securityContext.privileged`，而要另造一套字段？因为两者的权限模型根本不同。Linux 侧是靠 capability、namespace 与 cgroup 在同一个内核里做权限裁剪，容器进程本质仍是宿主机进程，只是被剥掉了大部分能力，所以「提权」= 把 capability 加回去。Windows 侧普通容器跑在 server silo（一种轻量级隔离环境）里，进程与宿主之间有真实的边界；HostProcess 干脆放弃这层边界，改用 Job Object 只做「进程组 + 资源约束」管理。既然没有边界要拆，「特权」这个概念就无从复用，只能单独定义运行身份、卷访问方式这些维度。
 
@@ -67,16 +66,16 @@ HostProcess 容器可以用你选定的任意基础镜像构建。不过为了�
 FROM mcr.microsoft.com/oss/kubernetes/windows-host-process-containers-base-image:v1.0.0
 ```
 
-你可以在 [HostProcess Pod](/docs/concepts/workloads/pods/#privileged-mode-for-containers) 里运行 HostProcess 容器。
+你可以在 [HostProcess Pod](https://kubernetes.io/docs/concepts/workloads/pods/#privileged-mode-for-containers) 里运行 HostProcess 容器。
 
-要开始运行 Windows 容器，请参阅[部署 Windows 节点](/docs/setup/production-environment/windows/)的通用指引。如果你有一个满足条件的节点（例如操作系统为 Windows、容器运行时为 containerd v1.7 或更高版本），就可以部署一个带一个或多个 HostProcess 容器的 Pod。更多信息见[创建一个 Windows HostProcess Pod - 前提条件](/docs/tasks/configure-pod-container/create-hostprocess-pod/#before-you-begin)。
+要开始运行 Windows 容器，请参阅[部署 Windows 节点](https://kubernetes.io/docs/setup/production-environment/windows/)的通用指引。如果你有一个满足条件的节点（例如操作系统为 Windows、容器运行时为 containerd v1.7 或更高版本），就可以部署一个带一个或多个 HostProcess 容器的 Pod。更多信息见[创建一个 Windows HostProcess Pod - 前提条件](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/#before-you-begin)。
 
 请注意，同一个 Pod 内不能把 HostProcess 容器与普通 Windows 容器混在一起用。
 
 ## 我可以从哪里了解更多？
 
-- 动手做一遍[创建一个 Windows HostProcess Pod](/docs/tasks/configure-pod-container/create-hostprocess-pod/)
-- 阅读 Kubernetes 的 [Pod 安全标准](/docs/concepts/security/pod-security-standards/)与 [Pod 安全准入](/docs/concepts/security/pod-security-admission/)
+- 动手做一遍[创建一个 Windows HostProcess Pod](https://kubernetes.io/docs/tasks/configure-pod-container/create-hostprocess-pod/)
+- 阅读 Kubernetes 的 [Pod 安全标准](https://kubernetes.io/docs/concepts/security/pod-security-standards/)与 [Pod 安全准入](https://kubernetes.io/docs/concepts/security/pod-security-admission/)
 - 阅读增强提案 [Windows Privileged Containers and Host Networking Mode](https://github.com/kubernetes/enhancements/tree/master/keps/sig-windows/1981-windows-privileged-container-support)（KEP-1981）
 - 观看 KubeCon NA 2022 的演讲 [Windows HostProcess for Configuration and Beyond](https://www.youtube.com/watch?v=LcXT9pVkwvo)
 

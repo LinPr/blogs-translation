@@ -17,13 +17,13 @@
 
 ## 导读
 
-[](/blog/lts-status-h2-2023/lts-state-h2-2023.webp)VictoriaMetrics LTS 版本的状态（全文分 4 个小节展开。）
+[](https://victoriametrics.com/blog/lts-status-h2-2023/lts-state-h2-2023.webp)VictoriaMetrics LTS 版本的状态（全文分 4 个小节展开。）
 
 ---
 
 我们每月多次发布 VictoriaMetrics，其中至少包含一次重要更新。然而，由于这些新版本常常引入新特性，它们可能不够稳定。这就是我们还会在常规版本之外定期发布[长期支持版本（LTS）](https://en.wikipedia.org/wiki/Long-term_support)的原因。这些 LTS 版本只专注于 bug 修复，不含新特性与性能改进。
 
-我们[承诺](/blog/lts-status-h1-2023/)每六个月发布一次 LTS 版本，并支持它们一年。让我概述 LTS 版本最近的变更。
+我们[承诺](https://victoriametrics.com/blog/lts-status-h1-2023/)每六个月发布一次 LTS 版本，并支持它们一年。让我概述 LTS 版本最近的变更。
 
 > 💡 **译注**：LTS 的运作方式与常规版本的关键差别，在于「**只修 bug、不加特性**」这条约束。常规版本为了保持向前推进，每次都会带新特性与性能改进，但这些改动同时也带来行为变更的风险；LTS 分支则是从某个常规版本切出来后，只接受 bugfix 回移植，因此它的行为在一年支持期内高度可预测。这也解释了本文的升级建议逻辑：v1.87.x → v1.93.x 之间跨越了几十个常规版本，累积了若干 non-backward compatible 变更，所以必须翻 CHANGELOG；而 v1.93.x 中出现问题时回退到 v1.91.3，是因为 LTS 分支之间不保证平滑回退。
 

@@ -21,7 +21,7 @@
 
 ---
 
-今天，我们向你介绍 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)——世界上扩展性最强、性能最好的开源时间序列数据库。Mimir 让你可以[扩展到 10 亿个指标](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=announcing-grafana-mimir&plcmt=in-text)甚至更多，同时带来简化的部署、高可用、多租户、持久化存储，以及最高比 Cortex 快 40 倍的极速查询性能。Mimir 托管在 <https://github.com/grafana/mimir>，采用 AGPLv3 许可。
+今天，我们向你介绍 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)——世界上扩展性最强、性能最好的开源时间序列数据库。Mimir 让你可以[扩展到 10 亿个指标](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=announcing-grafana-mimir&plcmt=in-text)甚至更多，同时带来简化的部署、高可用、多租户、持久化存储，以及最高比 Cortex 快 40 倍的极速查询性能。Mimir 托管在 <https://github.com/grafana/mimir>，采用 AGPLv3 许可。
 
 Mimir 是指标领域的一个新项目，但它站在巨人的肩膀上。要理解为什么要有 Mimir、为什么是现在，我们需要倒带，讲一讲 Cortex 的历史。
 
@@ -31,16 +31,15 @@ Mimir 是指标领域的一个新项目，但它站在巨人的肩膀上。要�
 
 下图是这段演进的完整时间线：
 
-{{< figure src="/images/posts/grafana/889-announcing-grafana-mimir/01-cortex-timeline.svg"
-    caption="从 2016 年 Cortex 立项、2018 年进入 CNCF sandbox、2020 年晋升孵化，到 2021 年 Grafana 系项目切换为 AGPLv3，最终在 2022-03-31 分叉出 Grafana Mimir 2.0。" >}}
+![从 2016 年 Cortex 立项、2018 年进入 CNCF sandbox、2020 年晋升孵化，到 2021 年 Grafana 系项目切换为 AGPLv3，最终在 2022-03-31 分叉出 Grafana Mimir 2.0。](/images/posts/grafana/889-announcing-grafana-mimir/01-cortex-timeline.svg)
 
 ## Cortex、Loki、Tempo 与 Grafana Enterprise Metrics
 
-随着时间推移，Cortex 成了许多其他项目的基础，包括 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)（「像 Prometheus，但面向日志」）、[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)（面向分布式追踪）以及 [Grafana Enterprise Metrics（GEM）](/products/enterprise/metrics/?pg=blog&plcmt=body-txt)。Grafana Labs [在 2020 年推出这款产品](/blog/2020/09/17/introducing-grafana-metrics-enterprise-a-prometheus-as-a-service-solution-for-enterprise-scale/?pg=blog&plcmt=body-txt)，把 Prometheus 带给大型组织，并加上了让它达到企业级所需的特性——比如额外的安全能力、访问控制、简化的管理 UI——目标是卖给那些既没时间、也没意愿自己搭建这些的组织。我们的目标是让 GEM 成为「一键搞定」的按钮，从第一天起就满足所有企业要求。
+随着时间推移，Cortex 成了许多其他项目的基础，包括 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)（「像 Prometheus，但面向日志」）、[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)（面向分布式追踪）以及 [Grafana Enterprise Metrics（GEM）](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt)。Grafana Labs [在 2020 年推出这款产品](https://grafana.com/blog/2020/09/17/introducing-grafana-metrics-enterprise-a-prometheus-as-a-service-solution-for-enterprise-scale/?pg=blog&plcmt=body-txt)，把 Prometheus 带给大型组织，并加上了让它达到企业级所需的特性——比如额外的安全能力、访问控制、简化的管理 UI——目标是卖给那些既没时间、也没意愿自己搭建这些的组织。我们的目标是让 GEM 成为「一键搞定」的按钮，从第一天起就满足所有企业要求。
 
 与此同时，云厂商和 ISV 也推出了各自基于 Cortex 的产品，却对项目没有同等程度的贡献。一家公司构建技术、其他公司以更低成本提供，因为它们不必投资于开源代码——这个循环根本不可持续。作为回应，我们开始把更多投入放到 GEM 而不是 Cortex 上。我们是一家明确偏向开源的公司，所以这件事让我们非常不舒服：我们在 GEM 里构建的一些与扩展性、性能相关的特性，我们真心认为应该属于开源。
 
-如很多人所知，去年我们[把开源项目的许可证改了](/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=blog&plcmt=body-txt)——Grafana、Grafana Loki 和 Grafana Tempo 从 Apache 2.0 改为 AGPLv3。这是一个[经 OSI 批准](https://opensource.org/licenses/alphabetical)的许可证，在保留开源自由的同时，鼓励第三方把代码回馈给社区。从 Grafana Labs 创立之初，我们的目标就是围绕开源项目建立可持续的商业模式，让商业产品的收入能够被重新投入到技术和社区中。AGPL 许可证有助于在开源的「价值创造」与商业化的「价值获取」之间取得平衡。
+如很多人所知，去年我们[把开源项目的许可证改了](https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=blog&plcmt=body-txt)——Grafana、Grafana Loki 和 Grafana Tempo 从 Apache 2.0 改为 AGPLv3。这是一个[经 OSI 批准](https://opensource.org/licenses/alphabetical)的许可证，在保留开源自由的同时，鼓励第三方把代码回馈给社区。从 Grafana Labs 创立之初，我们的目标就是围绕开源项目建立可持续的商业模式，让商业产品的收入能够被重新投入到技术和社区中。AGPL 许可证有助于在开源的「价值创造」与商业化的「价值获取」之间取得平衡。
 
 > 💡 **译注**：这里的关键是 Apache 2.0 与 AGPLv3 的差别，而不是「开源 vs 闭源」。Apache 2.0 允许云厂商把 Cortex 拿来做成托管服务、修改后不必公开改动。AGPLv3 的触发条件是「通过网络提供服务」——只要用户通过网络与该软件交互，就必须提供对应源码。这正是 SaaS 场景的漏洞补丁，也是为什么「以更低成本转售」的模式在 AGPL 下不再成立。代价是部分企业法务会直接禁用 AGPL 依赖，所以 Grafana Labs 同时保留了商业授权的 GEM。
 
@@ -54,10 +53,9 @@ Mimir 把我们在 Cortex 中构建的最好的部分，与为支撑 GEM 和 Gra
 
 下图对比了两者在许可、治理与能力上的差异：
 
-{{< figure src="/images/posts/grafana/889-announcing-grafana-mimir/02-cortex-vs-mimir.svg"
-    caption="Cortex 受 CNCF 章程约束必须保持 Apache 2.0，Mimir 则以 AGPLv3 开源并纳入分片 compactor、分片查询引擎等原商业能力。" >}}
+![Cortex 受 CNCF 章程约束必须保持 Apache 2.0，Mimir 则以 AGPLv3 开源并纳入分片 compactor、分片查询引擎等原商业能力。](/images/posts/grafana/889-announcing-grafana-mimir/02-cortex-vs-mimir.svg)
 
-对我们的 Grafana Cloud 和 Grafana Enterprise Metrics 客户来说，一切照旧——这两款产品已经基于 Grafana Mimir 运行了好几个月。对目前运行 Cortex 的组织，在「大版本升级」的约束范围内，Mimir 可以直接替换。大多数部署[从 Cortex 迁移到 Mimir 用时不到 10 分钟](/docs/mimir/latest/migration-guide/migrating-from-cortex/?pg=blog&plcmt=body-txt)。
+对我们的 Grafana Cloud 和 Grafana Enterprise Metrics 客户来说，一切照旧——这两款产品已经基于 Grafana Mimir 运行了好几个月。对目前运行 Cortex 的组织，在「大版本升级」的约束范围内，Mimir 可以直接替换。大多数部署[从 Cortex 迁移到 Mimir 用时不到 10 分钟](https://grafana.com/docs/mimir/latest/migration-guide/migrating-from-cortex/?pg=blog&plcmt=body-txt)。
 
 ## 指标的未来
 
@@ -65,7 +63,7 @@ Mimir 的愿景不是做「最好的可扩展 Prometheus」，而是做「最好
 
 既然 Mimir 已经发布，各地的用户都可以把这几块拼起来，组成我认为最强大、最全面、最可组合的开源可观测性技术栈——LGTM 栈：Loki 负责日志、Grafana 负责可视化、Tempo 负责追踪、Mimir 负责指标。
 
-*想了解更多，请阅读[与 CEO Raj Dutt 的问答](/blog/2022/03/30/qa-with-our-ceo-about-grafana-mimir/?pg=blog&plcmt=body-txt)，并报名参加 4 月 26 日的网络研讨会：[Grafana Mimir 入门——可扩展到 10 亿指标以上的开源时间序列数据库](/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)。*
+*想了解更多，请阅读[与 CEO Raj Dutt 的问答](https://grafana.com/blog/2022/03/30/qa-with-our-ceo-about-grafana-mimir/?pg=blog&plcmt=body-txt)，并报名参加 4 月 26 日的网络研讨会：[Grafana Mimir 入门——可扩展到 10 亿指标以上的开源时间序列数据库](https://grafana.com/go/webinar/intro-to-grafana-mimir/?pg=blog&plcmt=body-txt)。*
 
 ---
 

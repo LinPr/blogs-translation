@@ -37,8 +37,7 @@
 
 这四步是一条有依赖关系的链条，前一步的输出才是后一步的输入：
 
-{{< figure src="/images/posts/cncf/1119-platform-adoption-strategies/01-adoption-flow.svg"
-    caption="问题陈述推导出使命与愿景，使命与愿景再被翻译成高管关心的业务成果与 KPI，最后落到治理、培训、度量构成的可持续基础；跳过任何一步，后面都会缺依据。" >}}
+![问题陈述推导出使命与愿景，使命与愿景再被翻译成高管关心的业务成果与 KPI，最后落到治理、培训、度量构成的可持续基础；跳过任何一步，后面都会缺依据。](/images/posts/cncf/1119-platform-adoption-strategies/01-adoption-flow.svg)
 
 ## 向高管层传递价值主张
 

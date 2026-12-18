@@ -38,13 +38,13 @@ Kubernetes 能够以「考虑 CPU 封装内缓存拓扑」的方式来放置工�
 
 矩阵中的蓝色条目代表共享同一块 uncore cache 的 CPU 之间的延迟，灰色条目代表分属不同 uncore cache 的 CPU 之间的延迟。跨 cache 的 CPU 间延迟，高于同一 cache 内 CPU 之间的延迟。
 
-启用 `prefer-align-cpus-by-uncorecache` 后，[static CPU Manager](/docs/concepts/policy/node-resource-managers/#static-policy) 在为容器分配 CPU 资源时，会尽量让分配给同一个容器的所有 CPU 共享同一块 uncore cache。该策略按 best-effort 方式工作：它依据容器的资源需求、并考虑到节点上的可分配资源，尽量降低一个容器的 CPU 分散在多个 uncore cache 上的程度。
+启用 `prefer-align-cpus-by-uncorecache` 后，[static CPU Manager](https://kubernetes.io/docs/concepts/policy/node-resource-managers/#static-policy) 在为容器分配 CPU 资源时，会尽量让分配给同一个容器的所有 CPU 共享同一块 uncore cache。该策略按 best-effort 方式工作：它依据容器的资源需求、并考虑到节点上的可分配资源，尽量降低一个容器的 CPU 分散在多个 uncore cache 上的程度。
 
 只要条件允许，就把工作负载跑在「所需 uncore cache 数量最少」的那组 CPU 上，应用便能享受更低的缓存延迟（如前文的矩阵所示），同时减少与其他工作负载的缓存争用，最终往往体现为整体吞吐提升。这个收益只在节点的处理器采用 split uncore cache 拓扑时才会出现。
 
 下图展示启用该特性后 uncore cache 对齐的效果。
 
-{{< figure src="/images/posts/kubernetes/663-kubernetes-v1-34-prefer-align-by-uncore-cache-cpumanager-static-policy-optimization/01-uncore-align.svg" caption="分 CPU 的结果一样，物理归属不同：左侧是默认的打包分配，两个容器都压在 Uncore Cache 0 上、且 Container 2 还横跨了另一块缓存；右侧开启 prefer-align-cpus-by-uncorecache 后，每个容器各自落在一块缓存内。" >}}
+![分 CPU 的结果一样，物理归属不同：左侧是默认的打包分配，两个容器都压在 Uncore Cache 0 上、且 Container 2 还横跨了另一块缓存；右侧开启 prefer-align-cpus-by-uncorecache 后，每个容器各自落在一块缓存内。](/images/posts/kubernetes/663-kubernetes-v1-34-prefer-align-by-uncore-cache-cpumanager-static-policy-optimization/01-uncore-align.svg)
 
 默认情况下，Kubernetes 不考虑 uncore cache 拓扑，容器拿到的 CPU 资源是按打包（packed）方式分配的。结果就是：Container 1 和 Container 2 可能在 Uncore Cache 0 上争抢缓存访问，从而互相成为 noisy neighbor；同时 Container 2 的 CPU 会分散在两块缓存上，引入跨 cache 延迟。
 
@@ -58,7 +58,7 @@ Kubernetes 能够以「考虑 CPU 封装内缓存拓扑」的方式来放置工�
 
 要启用这个特性，请把 CPU Manager Policy 设为 `static`，并通过 CPU Manager Policy Options 打开 `prefer-align-cpus-by-uncorecache`。
 
-在 Kubernetes 1.34 中，该特性处于 beta 阶段，还需要同时开启 `CPUManagerPolicyBetaOptions` 这个[feature gate](/docs/reference/command-line-tools-reference/feature-gates/)。
+在 Kubernetes 1.34 中，该特性处于 beta 阶段，还需要同时开启 `CPUManagerPolicyBetaOptions` 这个[feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 把下面这段追加到 kubelet 配置文件中：
 
@@ -83,9 +83,9 @@ reservedSystemCPUs: "0"
 
 ## 延伸阅读
 
-阅读 [Node Resource Managers](/docs/concepts/policy/node-resource-managers/)，了解 CPU Manager 与可用的各种策略。
+阅读 [Node Resource Managers](https://kubernetes.io/docs/concepts/policy/node-resource-managers/)，了解 CPU Manager 与可用的各种策略。
 
-`prefer-align-cpus-by-uncorecache` 的文档见[这里](/docs/concepts/policy/node-resource-managers/#prefer-align-cpus-by-uncorecache)。
+`prefer-align-cpus-by-uncorecache` 的文档见[这里](https://kubernetes.io/docs/concepts/policy/node-resource-managers/#prefer-align-cpus-by-uncorecache)。
 
 关于 `prefer-align-cpus-by-uncorecache` 的实现细节，请参阅 [Kubernetes Enhancement Proposal](https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4800-cpumanager-split-uncorecache)。
 

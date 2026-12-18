@@ -21,27 +21,27 @@
 
 ---
 
-接续我们的 [2025 更新](/blog/victoriametrics-anomaly-detection-updates-2025/)，这里回顾 VictoriaMetrics Anomaly Detection 在 2026 Q1 的演进。
+接续我们的 [2025 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/)，这里回顾 VictoriaMetrics Anomaly Detection 在 2026 Q1 的演进。
 
-敬请期待关于[异常检测](/tags/anomaly-detection/)的后续内容。
+敬请期待关于[异常检测](https://victoriametrics.com/tags/anomaly-detection/)的后续内容。
 
 **系列文章：**
 
-- 上一篇：[2025 更新](/blog/victoriametrics-anomaly-detection-updates-2025/)
+- 上一篇：[2025 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/)
 - **Q1'26 更新 —— 你正在读这篇**
-- 下一篇：[Q2'26 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q2/)
+- 下一篇：[Q2'26 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q2/)
 
 ### 引言
 
-给可能还不熟悉的朋友：[VictoriaMetrics Anomaly Detection（vmanomaly）](/products/enterprise/anomaly-detection/) 是我们面向企业客户提供的异常检测产品。它帮助团队发现类时间序列数据中的意外变化，无论这些数据来自 metrics、由 logs 派生的 metrics，还是由 traces 派生的 metrics。目标是简化告警、降低维护开销，并提升整个可观测性栈的信号质量。[从文档了解更多](https://docs.victoriametrics.com/anomaly-detection/)。
+给可能还不熟悉的朋友：[VictoriaMetrics Anomaly Detection（vmanomaly）](https://victoriametrics.com/products/enterprise/anomaly-detection/) 是我们面向企业客户提供的异常检测产品。它帮助团队发现类时间序列数据中的意外变化，无论这些数据来自 metrics、由 logs 派生的 metrics，还是由 traces 派生的 metrics。目标是简化告警、降低维护开销，并提升整个可观测性栈的信号质量。[从文档了解更多](https://docs.victoriametrics.com/anomaly-detection/)。
 
-总体来看，2026 Q1 的重点不是某个单一的基础性发布，而是改进 [2025 回顾](/blog/victoriametrics-anomaly-detection-updates-2025/) 中勾勒的整个 `vmanomaly` 工作流：更简单的产品上手、更好的 UI 人体工学、UI 内直接的 AI 辅助、更广的 playground 覆盖，以及更多与模型无关的工具来降低生产环境的误报。
+总体来看，2026 Q1 的重点不是某个单一的基础性发布，而是改进 [2025 回顾](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/) 中勾勒的整个 `vmanomaly` 工作流：更简单的产品上手、更好的 UI 人体工学、UI 内直接的 AI 辅助、更广的 playground 覆盖，以及更多与模型无关的工具来降低生产环境的误报。
 
 > 💡 **译注**：vmanomaly 的工作方式是「**离线训练 + 在线打分**」：它按 scheduler 周期性地对每个 query 跑 ML 模型，产出一条条 `anomaly_score`，再把分数写回 VictoriaMetrics，与原始指标一起做 dashboard 和告警。因此它不改变原始数据，只是**在旁边多生成一条信号**——这也是后文说「异常检测提升的是信号质量，而不是清洗数据」的原因。
 
 ### Q1 亮点
 
-本季度延续了 [2025 年](/blog/victoriametrics-anomaly-detection-updates-2025/)确立的方向：
+本季度延续了 [2025 年](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/)确立的方向：
 
 **让异常检测更容易试用、更容易运维，也更容易贴合真实场景——从 PoC 到生产**。
 
@@ -90,7 +90,7 @@
 
 - 更好地可视化业务参数以及它们如何影响异常检测行为，例如检测方向（向上/向下的蓝色区域）、期望值，以及偏差阈值（期望值周围的黄色边界）。打开方式是在图例里切换「Business Arguments」选项，或者把 `&show_business_boundaries=true` 加到 UI 的[默认状态](https://docs.victoriametrics.com/anomaly-detection/ui/#default-state)里。
 
-这延续了 [Q4'2025 引入的 UI 工作](/blog/victoriametrics-anomaly-detection-updates-2025/#ui)，但重心从「UI 存在了」转向「基于真实用户的反馈，UI 正在变成一个更实用的日常工作流工具」。
+这延续了 [Q4'2025 引入的 UI 工作](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/#ui)，但重心从「UI 存在了」转向「基于真实用户的反馈，UI 正在变成一个更实用的日常工作流工具」。
 
 ### UI 内的 AI 辅助
 
@@ -175,7 +175,7 @@ models:
 
 ### 面向 Traces 的公共 Playground
 
-在 [2025 年](/blog/victoriametrics-anomaly-detection-updates-2025/#public-playground)，我们上线了公共 playground，让用户不必部署完整的企业版就能试用 `vmanomaly`。Q1'26 用第三个 playground 做了扩展，这次聚焦于由 traces 派生的 metrics。
+在 [2025 年](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2025/#public-playground)，我们上线了公共 playground，让用户不必部署完整的企业版就能试用 `vmanomaly`。Q1'26 用第三个 playground 做了扩展，这次聚焦于由 traces 派生的 metrics。
 
 公共 playground 现在覆盖：
 
@@ -211,7 +211,7 @@ Q1'26 也包含围绕配置中 `server` [部分](https://docs.victoriametrics.co
 - 更新 `vmanomaly` MCP server 与 skills（一旦发布），以便更轻松的产品上手与跨产品交互
 - 面向 Kubernetes、VictoriaMetrics、`node-exporter` 等数据源的动态预设，带 metric 子集发现能力，让你为常见用例（配置、告警规则等）在最重要的信号上点几下就搭好异常检测
 - 根因分析，结合 logs、traces 与 metrics 辅助因果下钻
-- 与 [VictoriaMetrics Cloud](/products/cloud/) 集成
+- 与 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 集成
 
 敬请期待！
 

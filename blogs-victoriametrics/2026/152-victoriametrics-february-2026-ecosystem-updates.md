@@ -23,7 +23,7 @@
 
 这是把可观测性与 AI agent 结合的一个很好的方式。那篇文章值得一读，简而言之：他们搭建了一套临时、隔离的可观测性栈，为 Codex 提供 metrics、logs 与 traces，帮助 AI 获得更多上下文，从而为它的编码循环补充有价值的信息。统一的栈带来了这类「短生命周期、AI 优先」工作流所需的可扩展性，OpenAI 的场景正是如此。
 
-如果你想复刻他们的搭建方式，Alexander 那篇[用 OpenTelemetry 与 VictoriaMetrics 观测 AI agent](/blog/ai-agents-observability/index.html) 的完整指南是最好的起点。
+如果你想复刻他们的搭建方式，Alexander 那篇[用 OpenTelemetry 与 VictoriaMetrics 观测 AI agent](https://victoriametrics.com/blog/ai-agents-observability/index.html) 的完整指南是最好的起点。
 
 本轮更新覆盖以下产品的发布：
 
@@ -170,7 +170,7 @@ VictoriaLogs 有什么新东西？
 - VictoriaMetrics：[v1.36.0](https://docs.victoriametrics.com/victoriametrics/changelog/changelog_2026/#v11360)、[v1.35.0](https://docs.victoriametrics.com/victoriametrics/changelog/changelog_2026/#v11350)
 - VictoriaLogs：[v1.46.0](https://docs.victoriametrics.com/victorialogs/changelog/)、[v1.45.0](https://docs.victoriametrics.com/victorialogs/changelog/#v1450)、[v1.44.0](https://docs.victoriametrics.com/victorialogs/changelog/#v1440)
 
-感谢使用 VictoriaMetrics —— [敬请期待更多更新](/contact-us/#communities)。
+感谢使用 VictoriaMetrics —— [敬请期待更多更新](https://victoriametrics.com/contact-us/#communities)。
 
 ---
 

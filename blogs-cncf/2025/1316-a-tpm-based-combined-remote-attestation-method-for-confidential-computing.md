@@ -59,7 +59,7 @@ Intel TDX、AMD SNP 这类机密计算技术依赖硬件控制的信任根（Roo
 
 下图是最终的信任链形态——注意它并不是取代 TEE 原生证明，而是在其上叠加一条企业可管理的证书路径：
 
-{{< figure src="/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/01-trust-chain.svg" caption="混合根信任的五级链条：物理 TPM 的 AIK 向上由 Privacy CA 背书，向下为每个 CVM 的 vAIK 签发证书，最终由 vAIK 签名的报告承载完整性度量值。" >}}
+![混合根信任的五级链条：物理 TPM 的 AIK 向上由 Privacy CA 背书，向下为每个 CVM 的 vAIK 签发证书，最终由 vAIK 签名的报告承载完整性度量值。](/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/01-trust-chain.svg)
 
 ## 流程概览
 
@@ -82,7 +82,7 @@ Intel TDX、AMD SNP 这类机密计算技术依赖硬件控制的信任根（Roo
 
 下图是运行时这一段请求与签发的往返路径：
 
-{{< figure src="/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/02-runtime-flow.svg" caption="CVM 每次启动都要重新走一遍 vAIK 证书签发：vTPM 通过 hypercall 把请求送到物理 TPM，再由 Privacy CA 完成背书。" >}}
+![CVM 每次启动都要重新走一遍 vAIK 证书签发：vTPM 通过 hypercall 把请求送到物理 TPM，再由 Privacy CA 完成背书。](/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/02-runtime-flow.svg)
 
 ### 3. 验证阶段
 
@@ -113,7 +113,7 @@ Intel TDX、AMD SNP 这类机密计算技术依赖硬件控制的信任根（Roo
 
 下图把两条路线的取舍并排放一下：
 
-{{< figure src="/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/03-compare.svg" caption="纯 TEE 原生证明与企业自持信任锚的混合证明：前者简单但受制于厂商，后者多一层改造却换来了吊销与信任锚的自主权。" >}}
+![纯 TEE 原生证明与企业自持信任锚的混合证明：前者简单但受制于厂商，后者多一层改造却换来了吊销与信任锚的自主权。](/images/posts/cncf/1316-a-tpm-based-combined-remote-attestation-method-for-confidential-computing/03-compare.svg)
 
 ---
 

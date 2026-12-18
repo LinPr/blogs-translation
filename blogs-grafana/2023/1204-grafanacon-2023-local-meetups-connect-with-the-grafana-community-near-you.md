@@ -23,7 +23,7 @@
 
 线下活动在培育 Grafana 社区内部联系方面，持续发挥着重要作用。
 
-正因如此，配合我们将于 6 月 12 日至 14 日直播的线上 [GrafanaCON 2023 大会](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，我们非常高兴地主办一系列 GrafanaCON 2023 本地聚会（Local Meetups）。
+正因如此，配合我们将于 6 月 12 日至 14 日直播的线上 [GrafanaCON 2023 大会](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，我们非常高兴地主办一系列 GrafanaCON 2023 本地聚会（Local Meetups）。
 
 这些两小时的线下活动将在整个六月期间，于全球 20 多个城市举办。参会者将听到关于我们最新大版本 Grafana 10 的深度讲解，并有时间与 Grafana 专家进行深入问答。当然也不全是正事：每场聚会都会留出充足时间，让参会者与本地 Grafana 社区成员建立联系、拓展人脉。
 
@@ -69,11 +69,11 @@
 [墨西哥城](https://go2.grafana.com/GrafanaCONLocalMexicoCityMeetup.html?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text) | 6 月 19 日（周一）
 [亚特兰大](https://www.meetup.com/grafana-and-friends-atlanta/events/292828903/?pg=blog&plcmt=body-txt) | 6 月 29 日（周四）
 
-你可以[在这里](/about/events/grafanacon/2023/local/?pg=blog&plcmt=body-txt)查看 GrafanaCON 本地聚会的完整地点列表。此外，各城市的详细议程现已公布。
+你可以[在这里](https://grafana.com/about/events/grafanacon/2023/local/?pg=blog&plcmt=body-txt)查看 GrafanaCON 本地聚会的完整地点列表。此外，各城市的详细议程现已公布。
 
-如果你赶不上线下聚会，也仍可在家里体验 GrafanaCON。[立即报名](/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，查看 GrafanaCON 2023 的全部线上议程，包括关于[家庭实验室项目](/blog/2023/05/15/from-home-automation-to-personal-fitness-check-out-these-grafana-homelab-projects/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)、[监控 IoT](/blog/2023/04/24/learn-how-to-monitor-iot-devices-with-grafana/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)、[社区故事](/blog/2023/05/08/space-energy-security-discover-different-grafana-use-cases/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)等演讲。
+如果你赶不上线下聚会，也仍可在家里体验 GrafanaCON。[立即报名](https://grafana.com/about/events/grafanacon/2023/?pg=blog&plcmt=body-txt)，查看 GrafanaCON 2023 的全部线上议程，包括关于[家庭实验室项目](https://grafana.com/blog/2023/05/15/from-home-automation-to-personal-fitness-check-out-these-grafana-homelab-projects/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)、[监控 IoT](https://grafana.com/blog/2023/04/24/learn-how-to-monitor-iot-devices-with-grafana/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)、[社区故事](https://grafana.com/blog/2023/05/08/space-energy-security-discover-different-grafana-use-cases/?pg=grafanacon-2023-local-meetups-connect-with-the-grafana-community-near-you&plcmt=in-text)等演讲。
 
-*想找更多与 Grafana Labs 建立联系的方式？请查看我们的[活动页面](/about/events/?pg=blog&plcmt=body-txt)，了解即将举办的线上与线下活动，包括教育性网络研讨会与大会。*
+*想找更多与 Grafana Labs 建立联系的方式？请查看我们的[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)，了解即将举办的线上与线下活动，包括教育性网络研讨会与大会。*
 
 ---
 

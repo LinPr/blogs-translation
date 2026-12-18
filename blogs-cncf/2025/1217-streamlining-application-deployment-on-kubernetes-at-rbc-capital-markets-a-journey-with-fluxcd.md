@@ -72,8 +72,7 @@ FluxCD 是一个 GitOps 工具，帮助我们自动化 Kubernetes 上应用的�
 
 FluxCD 被配置为监视这些租户仓库，并把应用部署到 Kubernetes 集群中各自对应的 namespace。这让租户能够独立管理自己的应用，同时遵守平台的治理策略。
 
-{{< figure src="/images/posts/cncf/1217-streamlining-application-deployment-on-kubernetes-at-rbc-capital-markets-a-journey-with-fluxcd/01-deploy-topology.svg"
-    caption="平台层与租户层各自持有 OCI 仓库，FluxCD 分别调和后写入平台 namespace 与各租户 namespace，RBAC 把租户的写入范围限制在自身 namespace 内。" >}}
+![平台层与租户层各自持有 OCI 仓库，FluxCD 分别调和后写入平台 namespace 与各租户 namespace，RBAC 把租户的写入范围限制在自身 namespace 内。](/images/posts/cncf/1217-streamlining-application-deployment-on-kubernetes-at-rbc-capital-markets-a-journey-with-fluxcd/01-deploy-topology.svg)
 
 #### 3. 多租户隔离
 
@@ -83,8 +82,7 @@ FluxCD 被配置为监视这些租户仓库，并把应用部署到 Kubernetes �
 
 FluxCD 与我们的 CI/CD（持续集成／持续部署）流水线无缝集成。当租户把变更推送到自己的仓库时，FluxCD 会自动获取这些变更并部署到相应环境。这让我们以最少的人工介入实现持续交付。
 
-{{< figure src="/images/posts/cncf/1217-streamlining-application-deployment-on-kubernetes-at-rbc-capital-markets-a-journey-with-fluxcd/02-cd-loop.svg"
-    caption="一次变更的生命周期：租户提交 → CI 构建并推送 OCI artifact → FluxCD 检测新版本并调和 → 集群到达期望状态，失败时回退到上一个 OCI 版本。" >}}
+![一次变更的生命周期：租户提交 → CI 构建并推送 OCI artifact → FluxCD 检测新版本并调和 → 集群到达期望状态，失败时回退到上一个 OCI 版本。](/images/posts/cncf/1217-streamlining-application-deployment-on-kubernetes-at-rbc-capital-markets-a-journey-with-fluxcd/02-cd-loop.svg)
 
 ### 在 RBC Capital Markets 使用 FluxCD 的收益
 

@@ -21,9 +21,9 @@
 
 ---
 
-我们丰富的 [Grafana 数据源](/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)生态直接反映了这些价值——今天，我们很高兴分享该生态的一个近期里程碑。
+我们丰富的 [Grafana 数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt)生态直接反映了这些价值——今天，我们很高兴分享该生态的一个近期里程碑。
 
-Grafana Labs 的 [Grafana Google Cloud BigQuery 数据源](/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)已成功获得 **Google Cloud Ready – BigQuery** 认定。
+Grafana Labs 的 [Grafana Google Cloud BigQuery 数据源](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)已成功获得 **Google Cloud Ready – BigQuery** 认定。
 
 [Google Cloud Ready - BigQuery](https://cloud.google.com/bigquery/docs/bigquery-ready-overview) 是一个合作伙伴集成验证计划，目的是提升客户对合作伙伴与 [BigQuery](https://cloud.google.com/bigquery) 集成质量的信心。
 
@@ -37,7 +37,7 @@ Grafana Labs 的 [Grafana Google Cloud BigQuery 数据源](/grafana/plugins/graf
 
 Grafana 的 Google Cloud BigQuery 数据源关键特性包括：
 
-- **查询与可视化**：直接在 Grafana dashboard 中可视化 Google Cloud BigQuery 数据，支持时间序列与表格两种可视化。你可以用 [macro](/docs/plugins/yesoreyeram-infinity-datasource/latest/query/macros/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text) 简化语法并让查询动态化，例如按时间范围过滤。
+- **查询与可视化**：直接在 Grafana dashboard 中可视化 Google Cloud BigQuery 数据，支持时间序列与表格两种可视化。你可以用 [macro](https://grafana.com/docs/plugins/yesoreyeram-infinity-datasource/latest/query/macros/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text) 简化语法并让查询动态化，例如按时间范围过滤。
 - **灵活的认证方式**：数据源支持通过 [Google Service Account key（JWT）](https://cloud.google.com/iam/docs/service-account-creds)、[VM metadata server](https://cloud.google.com/compute/docs/metadata/overview)（运行在 Google Cloud Compute Engine 上时）以及 [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation)（运行在 Google Kubernetes Engine 上时）进行认证，从而适配不同部署场景。
 - **SQL 查询编辑器**：使用强大的 SQL 编辑器，对 BigQuery 标准 SQL、dataset、表、列、macro 与模板变量提供丰富自动补全。
 - **可视化查询编辑器**：不想写 SQL？没问题。数据源也包含可视化查询编辑器，支持基础聚合、过滤、分组、排序，以及原始查询预览。
@@ -46,9 +46,9 @@ Grafana 的 Google Cloud BigQuery 数据源关键特性包括：
 
 ## 了解更多与下一步
 
-想进一步了解 Grafana 的 Google Cloud BigQuery 数据源（包括如何安装、配置与 provisioning），请访问我们的[插件目录页面](/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana 的 Google Cloud BigQuery 数据源（包括如何安装、配置与 provisioning），请访问我们的[插件目录页面](https://grafana.com/grafana/plugins/grafana-bigquery-datasource/?pg=blog&plcmt=body-txt)。
 
-你也可以在[这篇博客](/blog/2025/02/25/data-sources-visualizations-and-apps-a-guide-to-extending-and-customizing-grafana/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text)中、以及观看这场[网络研讨会](/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text)来了解我们广泛的 Grafana 数据源插件生态。
+你也可以在[这篇博客](https://grafana.com/blog/2025/02/25/data-sources-visualizations-and-apps-a-guide-to-extending-and-customizing-grafana/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text)中、以及观看这场[网络研讨会](https://grafana.com/go/webinar/unify-your-data-with-grafana-plugins-datadog-splunk-mongodb/?pg=visualize-google-cloud-bigquery-data-in-grafana-the-latest-updates-key-features-and-more&plcmt=in-text)来了解我们广泛的 Grafana 数据源插件生态。
 
 *[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、Trace、dashboard 等能力最简单的方式。我们提供慷慨的永久免费额度以及适合各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 

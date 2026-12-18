@@ -21,13 +21,13 @@
 
 ---
 
-3 月 11 日星期四，[Grafana Cloud](/products/cloud/) Hosted Prometheus 服务在 us-central 区域发生了约 2 小时的中断。对受影响的客户，我们诚挚道歉。我们的职责是提供你需要的监控工具，而当这些工具不可用时，说白了，我们让你的日子更难过了。
+3 月 11 日星期四，[Grafana Cloud](https://grafana.com/products/cloud/) Hosted Prometheus 服务在 us-central 区域发生了约 2 小时的中断。对受影响的客户，我们诚挚道歉。我们的职责是提供你需要的监控工具，而当这些工具不可用时，说白了，我们让你的日子更难过了。
 
 我们非常重视这次故障。经过详尽的复盘，我们写了这篇文章，解释发生了什么、我们如何响应，以及我们正在做什么来确保它不再发生。
 
 ## 背景
 
-我们在全球多个 Kubernetes 集群上运行约 15 个大型 [Grafana Enterprise Metrics（GEM）](/products/enterprise/metrics/) 集群。这些集群是多租户的，通过 GEM 的数据与性能隔离能力，在大量 Grafana Cloud 用户之间安全共享。
+我们在全球多个 Kubernetes 集群上运行约 15 个大型 [Grafana Enterprise Metrics（GEM）](https://grafana.com/products/enterprise/metrics/) 集群。这些集群是多租户的，通过 GEM 的数据与性能隔离能力，在大量 Grafana Cloud 用户之间安全共享。
 
 具体来说，我们对单个租户能向集群发送多少数据、以及能发多快设了上限。这些限额的设计目的是保护其它租户和整个集群，避免某个租户写得太快把集群「打爆」。集群的容量规划正是基于这些限额等因素来做的。
 
@@ -39,7 +39,7 @@
 
 针对这个客户配置的限额本应保护住集群。然而，限额执行方式上的一个 bug，使得这个租户（并非他们的过错）把集群压垮了。
 
-{{< figure src="/images/posts/grafana/626-how-we-responded-to-a-2-hour-outage-in-our-grafana-cloud-hosted-prometheus-service/01-incident-timeline.svg" caption="故障时间线：3 月 10 日的新租户入驻只是一个普通变更，真正的雪崩发生在 3 月 11 日限额未生效之后，并由错误路径开销与恢复期重放风暴逐级放大。" >}}
+![故障时间线：3 月 10 日的新租户入驻只是一个普通变更，真正的雪崩发生在 3 月 11 日限额未生效之后，并由错误路径开销与恢复期重放风暴逐级放大。](/images/posts/grafana/626-how-we-responded-to-a-2-hour-outage-in-our-grafana-cloud-hosted-prometheus-service/01-incident-timeline.svg)
 
 这次过载在我们的技术栈里引发了级联失败。我们发现，错误处理路径比成功路径更费 CPU。我们的内部认证网关过载、健康检查失败，随后负载均衡器把它们从池子里摘了出去。
 

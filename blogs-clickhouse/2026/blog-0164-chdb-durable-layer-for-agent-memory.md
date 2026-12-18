@@ -80,7 +80,7 @@ pip install "chdb[durable]"
 
 ![](https://clickhouse.com/uploads/durable_object_flow_clickhouse_dc2171fa7b.jpg)
 
-{{< figure src="/images/posts/clickhouse/blog-0164-chdb-durable-layer-for-agent-memory/01-flow.svg" caption="Durable Layer 的三段边界：热查询留在进程内的 MergeTree 工作副本，flush() 才把写入发布到桶，checkpoint() 折叠 WAL，新主机按名字打开同一个对象完成恢复。" >}}
+![Durable Layer 的三段边界：热查询留在进程内的 MergeTree 工作副本，flush() 才把写入发布到桶，checkpoint() 折叠 WAL，新主机按名字打开同一个对象完成恢复。](/images/posts/clickhouse/blog-0164-chdb-durable-layer-for-agent-memory/01-flow.svg)
 
 ### 端到端示例：写入与恢复 {#end-to-end-example-write-and-recover}
 

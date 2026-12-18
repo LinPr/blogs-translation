@@ -26,7 +26,7 @@
 
 Vimeo 最为人熟知的是精致的 UI 和高质量的视频流媒体，但在幕后，它运行着一套庞大的后端系统，其特征是从超过 10 亿个视频中产生的巨量数据。据 Vimeo 首席数据工程师 Zeev Feldbeine 介绍，这套基础设施每天处理 **200 亿条微事件**——加载、播放、暂停、跳过——并为用户行为和视频表现提供实时分析。
 
-两年前，Zeev 主导了 Vimeo 数据架构的改造，在[纽约最近的一场 meetup](/videos/scalable-video-analytics) 上，他分享了团队采用 ClickHouse 的历程。结果相当可观：查询性能、成本效率和整体系统可靠性都有大幅改善。
+两年前，Zeev 主导了 Vimeo 数据架构的改造，在[纽约最近的一场 meetup](https://clickhouse.com/videos/scalable-video-analytics) 上，他分享了团队采用 ClickHouse 的历程。结果相当可观：查询性能、成本效率和整体系统可靠性都有大幅改善。
 
 ## 难以扩展
 
@@ -64,7 +64,7 @@ Zeev 和团队使用 ClickHouse 的 **MergeTree** 系列引擎来优化数据存
 
 目前，Vimeo 把 ClickHouse 部署在 **Google Cloud Platform** 上自管的 **Kubernetes** 环境中。这套方案带来了按需动态扩缩容的灵活性，同时维持高可用与容错能力。Zeev 和团队还使用 **Velero** 这类开源工具实现了备份策略，而 ClickHouse 的副本（replication）特性保证了分布式节点间的数据一致性。
 
-{{< figure src="/images/posts/clickhouse/blog-0110-behind-the-scenes-how-clickhouse-helps-vimeo-power-video-analytics-at-scale/01-flow.svg" caption="Vimeo 新链路：每天 200 亿条微事件先由 Apache Spark 汇聚写入 ClickHouse，MergeTree 列存配合 SSD 热数据与 HDD 归档承担存储，最终为看板和内部 BI 提供亚秒级查询。" >}}
+![Vimeo 新链路：每天 200 亿条微事件先由 Apache Spark 汇聚写入 ClickHouse，MergeTree 列存配合 SSD 热数据与 HDD 归档承担存储，最终为看板和内部 BI 提供亚秒级查询。](/images/posts/clickhouse/blog-0110-behind-the-scenes-how-clickhouse-helps-vimeo-power-video-analytics-at-scale/01-flow.svg)
 
 ## 全方位的收益
 
@@ -84,7 +84,7 @@ Zeev 和团队使用 ClickHouse 的 **MergeTree** 系列引擎来优化数据存
 
 对 Zeev 和团队来说，切换到 ClickHouse 带来了他们所需的稳定性、效率和可扩展性。「我觉得我可以去给 ClickHouse 当个出色的销售，」Zeev 笑着说。「它是我用过的最好的产品之一。」
 
-无论你是想提升性能、削减成本，还是高效地扩展业务，ClickHouse 都能提供你改造数据运营所需的工具。[加入我们不断壮大的开源社区](/slack)，或者[免费试用 ClickHouse Cloud 30 天](https://clickhouse.cloud/signUp?loc=vimeo-blog)。
+无论你是想提升性能、削减成本，还是高效地扩展业务，ClickHouse 都能提供你改造数据运营所需的工具。[加入我们不断壮大的开源社区](https://clickhouse.com/slack)，或者[免费试用 ClickHouse Cloud 30 天](https://clickhouse.cloud/signUp?loc=vimeo-blog)。
 
 ## 总结
 

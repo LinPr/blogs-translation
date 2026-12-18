@@ -115,8 +115,7 @@ Server version: unavailable
 
 整个注入链路是纯文本的，下图把「取 manifest → 改写 → 应用」三段拆开：
 
-{{< figure src="/images/posts/kubernetes/237-hands-on-with-linkerd-2.0/01-inject-pipeline.svg"
-    caption="linkerd inject 的纯文本链路：kubectl 取出的 YAML 经 inject 追加入 sidecar 与 initContainer，再 apply 回去；Deployment 逐个 pod 滚动，所以服务不中断。" >}}
+![linkerd inject 的纯文本链路：kubectl 取出的 YAML 经 inject 追加入 sidecar 与 initContainer，再 apply 回去；Deployment 逐个 pod 滚动，所以服务不中断。](/images/posts/kubernetes/237-hands-on-with-linkerd-2.0/01-inject-pipeline.svg)
 
 现在，`web` 服务上已经跑着一个服务 sidecar 了！
 
@@ -138,8 +137,7 @@ Server version: unavailable
 
 下图把这条下钻路径画成四步，注意方向是「先宽后窄」：从聚合成功率出发，每次只问一个更具体的问题：
 
-{{< figure src="/images/posts/kubernetes/237-hands-on-with-linkerd-2.0/02-debug-path.svg"
-    caption="用 Linkerd 逐层收缩故障范围：web 成功率异常 → 发现 voting 依赖失败 → 定位到出向调用 /VotePoop → tap 确认返回 gRPC status code 2。" >}}
+![用 Linkerd 逐层收缩故障范围：web 成功率异常 → 发现 voting 依赖失败 → 定位到出向调用 /VotePoop → tap 确认返回 gRPC status code 2。](/images/posts/kubernetes/237-hands-on-with-linkerd-2.0/02-debug-path.svg)
 
 最后，如果我们点击最右列那一行的「tap」图标，就会进入与这个 endpoint 匹配的实时请求列表。这让我们能确认请求确实失败了（它们全都返回 [gRPC status code 2](https://godoc.org/google.golang.org/grpc/codes#Code)，表示出错）。
 

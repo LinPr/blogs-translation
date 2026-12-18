@@ -94,7 +94,7 @@ Second message
 
 ### 将指标导出到 Prometheus
 
-指标可以通过任何受支持的 metric exporter 导出到你选择的后端。完整的 exporter 列表及其配置选项见 [Properties: exporters](/docs/languages/java/configuration/#properties-exporters)。
+指标可以通过任何受支持的 metric exporter 导出到你选择的后端。完整的 exporter 列表及其配置选项见 [Properties: exporters](https://opentelemetry.io/docs/languages/java/configuration/#properties-exporters)。
 
 例如，你可以用 OTLP exporter 把指标导出到 OTel Collector，做一些处理后再在所选后端消费。为简便起见，本例直接把指标导出到 Prometheus。
 
@@ -123,7 +123,7 @@ docker run -d \
 
 Prometheus 容器应该已运行。现在可以访问 <http://localhost:9090> 浏览 Prometheus 仪表盘。这里我们在 Prometheus 上查看 `kafka_request_count_total` 指标。
 
-![在 Prometheus 上展示的 Kafka Broker 示例指标](prometheus.png)
+![在 Prometheus 上展示的 Kafka Broker 示例指标](<https://opentelemetry.io/blog/2023/jmx-metric-insight/prometheus.png)
 
 另见 [Prometheus 安装选项](https://prometheus.io/docs/prometheus/latest/installation/)。
 
@@ -149,15 +149,15 @@ docker run -d -p 3000:3000 grafana/grafana
 
 现在访问 <http://localhost:3000> 进入 Grafana 首页。点击 Add Data Source 并选择 Prometheus，填入 HTTP URL，默认为 <http://localhost:9090>。然后即可新建 Dashboard，在多种可视化（Graph、Singlestat、Gauge、Table、Text 等）中选择，创建新的面板并添加想观察的任何指标。下面是一个包含 6 个面板的示例仪表盘，每个面板观察一项指标，可以实时观察 Kafka Broker 的健康状况。
 
-![展示 6 项 Kafka Broker 指标的 Grafana 仪表盘](grafana.png)
+![展示 6 项 Kafka Broker 指标的 Grafana 仪表盘](<https://opentelemetry.io/blog/2023/jmx-metric-insight/grafana.png)
 
 ## OTel 演示应用中的 JMX Metric Insight
 
-你也可以探索官方的 [OpenTelemetry Astronomy Shop 演示应用](https://github.com/open-telemetry/opentelemetry-demo)。其中将 checkout 服务与会计、欺诈检测服务连接起来的 [消息队列服务](https://github.com/open-telemetry/opentelemetry-demo/tree/65489fd5faaff8438832e41fa7b3577f37565022/src/kafka?from_branch=main) 基于 Kafka，并使用 JMX Metric Insight 模块开箱即用地导出 Kafka broker 指标。可参阅 [文档](/docs/demo/services/kafka/)。
+你也可以探索官方的 [OpenTelemetry Astronomy Shop 演示应用](https://github.com/open-telemetry/opentelemetry-demo)。其中将 checkout 服务与会计、欺诈检测服务连接起来的 [消息队列服务](https://github.com/open-telemetry/opentelemetry-demo/tree/65489fd5faaff8438832e41fa7b3577f37565022/src/kafka?from_branch=main) 基于 Kafka，并使用 JMX Metric Insight 模块开箱即用地导出 Kafka broker 指标。可参阅 [文档](https://opentelemetry.io/docs/demo/services/kafka/)。
 
-![展示 kafka_request_count 指标的 Prometheus 仪表盘](kafka-request-count-dashboard.png)
+![展示 kafka_request_count 指标的 Prometheus 仪表盘](<https://opentelemetry.io/blog/2023/jmx-metric-insight/kafka-request-count-dashboard.png)
 
-![在 metrics explorer 中查看的 Kafka 指标列表](metrics-explorer.png)
+![在 metrics explorer 中查看的 Kafka 指标列表](<https://opentelemetry.io/blog/2023/jmx-metric-insight/metrics-explorer.png)
 
 ## 该模块的更多能力
 

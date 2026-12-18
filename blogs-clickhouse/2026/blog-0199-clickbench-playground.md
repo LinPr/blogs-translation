@@ -144,7 +144,7 @@ ClickBench 的多数条目用本地数据集，少数有远程选项——它们
 
 系统快照里已经包含运行中（已启动）的数据库进程，加上上面的各种优化，即使是几百 GB 的镜像，启动时间也在 5 秒以内。这很方便——比如我决定在任何查询报错之后都从快照重建系统。所以你可以去 Playground 执行 `DROP TABLE hits` 甚至 `SYSTEM SHUTDOWN`，但它不会「毒化」下一个用户的 Playground——它会被重置。
 
-{{< figure src="/images/posts/clickhouse/blog-0199-clickbench-playground/01-flow.svg" caption="Playground 的请求生命周期：查中快照恢复出活着的数据库进程，查询在隔离的微虚拟机里执行，出错或空闲就丢弃整台虚拟机，下次从同一快照重建。" >}}
+![Playground 的请求生命周期：查中快照恢复出活着的数据库进程，查询在隔离的微虚拟机里执行，出错或空闲就丢弃整台虚拟机，下次从同一快照重建。](/images/posts/clickhouse/blog-0199-clickbench-playground/01-flow.svg)
 
 # 有趣的事
 

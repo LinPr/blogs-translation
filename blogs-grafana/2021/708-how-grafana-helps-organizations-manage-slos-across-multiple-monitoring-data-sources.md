@@ -20,7 +20,7 @@ SRE 团队通常用一组 SLI 判断应用是否健康，但 SLI 往往散落在
 
 ---
 
-「SLO 是 SRE 最喜欢的词，」Grafana Labs 首席软件工程师 Björn "Beorn" Rabenstein 在 [KubeCon + CloudNativeCon NA 2019 的演讲](/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)中说。「当然，它对设计决策也很有用——帮你定下正确的目标、用正确的方式设置告警。它的一切都是好的。」
+「SLO 是 SRE 最喜欢的词，」Grafana Labs 首席软件工程师 Björn "Beorn" Rabenstein 在 [KubeCon + CloudNativeCon NA 2019 的演讲](https://grafana.com/blog/2019/11/27/kubecon-recap-how-to-include-latency-in-slo-based-alerting/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)中说。「当然，它对设计决策也很有用——帮你定下正确的目标、用正确的方式设置告警。它的一切都是好的。」
 
 那么，当事情变糟的时候会发生什么？
 
@@ -32,13 +32,13 @@ SRE 团队通常用一组 SLI 判断应用是否健康，但 SLI 往往散落在
 
 SLI 往往是用多个指标系统和 APM 方案分别度量的。
 
-无论你手上的数据源是否基于 Prometheus，[Grafana Enterprise](/products/enterprise/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)——我们面向自管理环境的可观测性技术栈——都有独特的能力把彼此割裂的数据源汇入一个统一总览，再通过 server-side math 表达式把这些信息组合进交互式 dashboard，从而把来自多个来源的 error budget 合并起来。
+无论你手上的数据源是否基于 Prometheus，[Grafana Enterprise](https://grafana.com/products/enterprise/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)——我们面向自管理环境的可观测性技术栈——都有独特的能力把彼此割裂的数据源汇入一个统一总览，再通过 server-side math 表达式把这些信息组合进交互式 dashboard，从而把来自多个来源的 error budget 合并起来。
 
 下图就是这条合并链路：
 
-{{< figure src="/images/posts/grafana/708-how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/01-slo-merge.svg" caption="Grafana 在查询层用 server-side math 把 Prometheus 兼容数据源与 AppDynamics 的 SLI 合成为一条整体 SLO 曲线，再驱动告警出口。" >}}
+![Grafana 在查询层用 server-side math 把 Prometheus 兼容数据源与 AppDynamics 的 SLI 合成为一条整体 SLO 曲线，再驱动告警出口。](/images/posts/grafana/708-how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/01-slo-merge.svg)
 
-例如，把 [Grafana Cloud Metrics](/products/cloud/features/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text#cloud-metrics) 与 AppDynamics 上报的两个 SLI 取最近 30 天数据组合起来，就能得到一张整体 SLO 图表。
+例如，把 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text#cloud-metrics) 与 AppDynamics 上报的两个 SLI 取最近 30 天数据组合起来，就能得到一张整体 SLO 图表。
 
 - SLI 1 的 error budget [Grafana Cloud Metrics] + SLI 2 的 error budget [AppDynamics]
 
@@ -50,19 +50,19 @@ SLI 违约和 error budget 超支还可以用 Grafana 内置的 rules-based form
 
 SLI 可以度量单个实体，比如主机、Pod 或服务；也可以借助 metric label 跨多个实体度量。
 
-配合 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text) 或 [Grafana Cloud Metrics](/products/cloud/features/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text#cloud-metrics)，基于 Prometheus 的数据源里的 SLI 可以借助 PromQL 的能力构建。Grafana Cloud——我们全托管的可观测性技术栈——和 Grafana Enterprise 也都支持通过 API 或 [Grafana 的新一代告警插件](/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)创建和管理 SLI，这两种方式都足够灵活、也都能直接落到行动。
+配合 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text) 或 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text#cloud-metrics)，基于 Prometheus 的数据源里的 SLI 可以借助 PromQL 的能力构建。Grafana Cloud——我们全托管的可观测性技术栈——和 Grafana Enterprise 也都支持通过 API 或 [Grafana 的新一代告警插件](https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources&plcmt=in-text)创建和管理 SLI，这两种方式都足够灵活、也都能直接落到行动。
 
 当 SLI 被突破时，可以通过对接 PagerDuty、ProdMon 之类的下游系统或自动化端点，把 SRE 团队叫起来。
 
 至于 page 还是开 ticket，取决于错误预算的燃烧速度：
 
-{{< figure src="/images/posts/grafana/708-how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/02-burn-rate-triage.svg" caption="同一套 SLI，按 error budget 的燃烧速率分诊：急性故障立即 page，慢性问题走工单。" >}}
+![同一套 SLI，按 error budget 的燃烧速率分诊：急性故障立即 page，慢性问题走工单。](/images/posts/grafana/708-how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/02-burn-rate-triage.svg)
 
 最妙的是？用 Grafana 能跟踪的 SLI 数量没有上限。Grafana 一些最大的客户监控着数千个应用，折算下来是在他们的环境里跟踪数以万计的 SLI。
 
 建立有效的 SLO 与 SLI 是值得引入组织的最佳实践，既能保障系统可用性，又不至于把团队累垮。而 Grafana 让建立和监控这些指标的过程变得顺滑。
 
-*如需 Grafana Enterprise 的演示，请点击* *[此处](/contact?about=grafana-enterprise-stack&pg=blog&plcmt=in-text)**。或者想注册 Grafana Cloud 免费试用，* *[从这里了解更多](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**。*
+*如需 Grafana Enterprise 的演示，请点击* *[此处](https://grafana.com/contact?about=grafana-enterprise-stack&pg=blog&plcmt=in-text)**。或者想注册 Grafana Cloud 免费试用，* *[从这里了解更多](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**。*
 
 ---
 

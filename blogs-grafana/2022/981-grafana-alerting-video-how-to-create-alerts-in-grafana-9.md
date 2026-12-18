@@ -20,32 +20,31 @@ Grafana 9.0 把告警从「挂在 dashboard panel 上」改成了独立的规则
 
 ---
 
-随着 [Grafana 9.0](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 发布，我们推出了全新改进的 [Grafana Alerting](/products/alerting?pg=blog&plcmt=body-txt) 体验，它现在是所有产品中的默认告警系统。
+随着 [Grafana 9.0](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt) 发布，我们推出了全新改进的 [Grafana Alerting](https://grafana.com/products/alerting?pg=blog&plcmt=body-txt) 体验，它现在是所有产品中的默认告警系统。
 
-除了基于社区反馈对 Grafana Alerting 做出重大改进、并提供更[完善的告警文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)来引导用户之外，我们还制作了易于上手的视频教程，帮你开始创建告警。
+除了基于社区反馈对 Grafana Alerting 做出重大改进、并提供更[完善的告警文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)来引导用户之外，我们还制作了易于上手的视频教程，帮你开始创建告警。
 
 ## Grafana Alerting 中的 3 种告警规则
 
-先来梳理一下你在 Grafana 9.0 中可以创建的[告警规则](/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt)类型：
+先来梳理一下你在 Grafana 9.0 中可以创建的[告警规则](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/?pg=blog&plcmt=body-txt)类型：
 
 1. **Grafana-managed alert**
 
-[Grafana-managed 告警](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)是由 Grafana 自己存储并执行的规则。它可以横跨 SQL、Prometheus、InfluxDB 等多个不同的数据源，并能处理复杂条件。
+[Grafana-managed 告警](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)是由 Grafana 自己存储并执行的规则。它可以横跨 SQL、Prometheus、InfluxDB 等多个不同的数据源，并能处理复杂条件。
 
 1. **Mimir- 或 Loki-managed alert**
 
-[Mimir 或 Loki 告警](/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)只包含一条用 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 或 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt) 写的查询。这类规则存储在 Mimir 或 Loki 的 ruler 上并由其执行，与 Grafana 运行时本身完全解耦。
+[Mimir 或 Loki 告警](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)只包含一条用 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt) 或 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=blog&plcmt=body-txt) 写的查询。这类规则存储在 Mimir 或 Loki 的 ruler 上并由其执行，与 Grafana 运行时本身完全解耦。
 
 1. **Mimir 或 Loki recording rule**
 
-[Recording rule](/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-recording-rule/?pg=blog&plcmt=body-txt)用来预计算昂贵查询的结果。这样得到的查询结果会比每次都重新执行查询快得多。
+[Recording rule](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-recording-rule/?pg=blog&plcmt=body-txt)用来预计算昂贵查询的结果。这样得到的查询结果会比每次都重新执行查询快得多。
 
 在下面的视频教程中，我们会聚焦于配置 Grafana-managed 告警和 Mimir-managed 告警。
 
 下图是这三种规则的执行位置差异——同样的「规则」在 Grafana 里定义，但评估发生在两个完全不同的地方：
 
-{{< figure src="/images/posts/grafana/981-grafana-alerting-video-how-to-create-alerts-in-grafana-9/01-rule-types.svg"
-    caption="Grafana-managed 规则由 Grafana 运行时跨数据源评估；Mimir/Loki-managed 规则与 recording rule 则下推到 Mimir/Loki 的 ruler 上执行，Grafana 退化为定义界面与统一查看入口。" >}}
+![Grafana-managed 规则由 Grafana 运行时跨数据源评估；Mimir/Loki-managed 规则与 recording rule 则下推到 Mimir/Loki 的 ruler 上执行，Grafana 退化为定义界面与统一查看入口。](/images/posts/grafana/981-grafana-alerting-video-how-to-create-alerts-in-grafana-9/01-rule-types.svg)
 
 ## 如何创建 Grafana-managed 告警
 
@@ -58,9 +57,9 @@ Grafana 9.0 把告警从「挂在 dashboard panel 上」改成了独立的规则
 
 创建 Grafana-managed 告警时，评估间隔和持续时间都可以设置。我们的示例把这条告警配置为每分钟评估一次，并且只有在持续至少 5 分钟出现 500 内部服务器错误时才触发。
 
-接下来演示会走一遍如何给告警命名、把它组织到文件夹里，然后给规则指定一个[告警组](/docs/grafana/latest/alerting/alert-groups/?pg=blog&plcmt=body-txt)——这是 Grafana Alerting 中与 Prometheus 里同名概念等价的功能。你还可以给告警规则添加 annotation 和更多上下文，比如 summary 或 runbook。
+接下来演示会走一遍如何给告警命名、把它组织到文件夹里，然后给规则指定一个[告警组](https://grafana.com/docs/grafana/latest/alerting/alert-groups/?pg=blog&plcmt=body-txt)——这是 Grafana Alerting 中与 Prometheus 里同名概念等价的功能。你还可以给告警规则添加 annotation 和更多上下文，比如 summary 或 runbook。
 
-更多信息请查看 [Grafana-managed 告警文档](/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)。
+更多信息请查看 [Grafana-managed 告警文档](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：这里的 evaluation interval 与 duration 是两个独立的时间概念，新手最容易混淆。`evaluation interval`（示例为 1m）决定「多久算一次」，`duration`（示例为 5m）决定「条件连续成立多久才算触发」——后者在没有数据或值反复抖动时起关键作用，它会先进入 pending 状态，只有持续满足才转到 firing。把两者分开设置的意义在于：评估频率影响告警的灵敏度与后端负载，持续时间则用来抑制瞬时抖动带来的噪声告警。
 
@@ -74,17 +73,17 @@ Grafana 9.0 把告警从「挂在 dashboard panel 上」改成了独立的规则
 
 最后，点击 **Save and Exit** 之后，规则会由 Mimir alert ruler 处理并保存。
 
-更多信息请查看 [Grafana Mimir-managed 告警文档](/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)。
+更多信息请查看 [Grafana Mimir-managed 告警文档](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-mimir-loki-managed-rule/?pg=blog&plcmt=body-txt)。
 
 ## 进一步了解 Grafana Alerting
 
-Grafana Alerting 系统中这些全新改进的功能，现在在 Grafana 9 中对所有用户默认启用。虽然 Grafana 用户目前还可以选择[回滚](/docs/grafana/latest/alerting/migrating-alerts/roll-back/?pg=blog&plcmt=body-txt)到以前基于 dashboard panel 的告警体验（现在称为「legacy alerting」），但我们将在 Grafana 10 中正式移除该功能。
+Grafana Alerting 系统中这些全新改进的功能，现在在 Grafana 9 中对所有用户默认启用。虽然 Grafana 用户目前还可以选择[回滚](https://grafana.com/docs/grafana/latest/alerting/migrating-alerts/roll-back/?pg=blog&plcmt=body-txt)到以前基于 dashboard panel 的告警体验（现在称为「legacy alerting」），但我们将在 Grafana 10 中正式移除该功能。
 
-想进一步了解 Grafana Alerting，请阅读 [Grafana Alerting 文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)，或访问 [Grafana Alerting 页面](/products/alerting/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana Alerting，请阅读 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)，或访问 [Grafana Alerting 页面](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt)。
 
-Grafana Alerting 团队还在 GrafanaCONline 2022 的场次[「Grafana 9 中的告警：有哪些新特性与改进」](/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)里深入讲解了最新特性，该场次可按需回看。
+Grafana Alerting 团队还在 GrafanaCONline 2022 的场次[「Grafana 9 中的告警：有哪些新特性与改进」](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/?pg=blog&plcmt=body-txt)里深入讲解了最新特性，该场次可按需回看。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、链路和 dashboard 最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、链路和 dashboard 最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

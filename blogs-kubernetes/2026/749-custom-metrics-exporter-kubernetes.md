@@ -24,7 +24,7 @@ Kubernetes 天然只懂 CPU 和内存，但真实的扩缩决策几乎总是取�
 
 Kubernetes 自带对 CPU 和内存的感知，但现实中大多数扩缩容决策所依赖的信号，完全落在这个狭窄窗口之外：队列里还有多少消息在等待、上一个批处理作业花了多久、一个 Pod 上挂着多少个活跃的 WebSocket 连接。当内置指标不够用时，*metrics exporter* 就是填补这道缝隙的东西。
 
-本文带你从零写一个这样的 exporter，把它打包成容器，并接进集群，让 Prometheus——并最终让 [HorizontalPodAutoscaler](/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/)——能够消费它。
+本文带你从零写一个这样的 exporter，把它打包成容器，并接进集群，让 Prometheus——并最终让 [HorizontalPodAutoscaler](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/)——能够消费它。
 
 ## exporter 到底在做什么
 
@@ -324,15 +324,15 @@ rate(worker_jobs_processed_total{status="success"}[2m])
 
 下面这张图概括了从 exporter 到自动扩缩的完整链路：
 
-{{< figure src="/images/posts/kubernetes/749-custom-metrics-exporter-kubernetes/01-metrics-pipeline.svg" caption="exporter 只负责暴露 /metrics；Prometheus 通过 ServiceMonitor 或注解发现并抓取、落盘，再由 Prometheus Adapter 把自定义指标注册进 Custom Metrics API，HPA 才能真正按队列深度这类信号扩缩。" >}}
+![exporter 只负责暴露 /metrics；Prometheus 通过 ServiceMonitor 或注解发现并抓取、落盘，再由 Prometheus Adapter 把自定义指标注册进 Custom Metrics API，HPA 才能真正按队列深度这类信号扩缩。](/images/posts/kubernetes/749-custom-metrics-exporter-kubernetes/01-metrics-pipeline.svg)
 
 ## 接下来做什么
 
-一个能工作的 exporter 是基础，而不是终点。自然的下一步是把这些指标暴露给 [HorizontalPodAutoscaler](/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，让你的工作负载按真正驱动负载的信号扩缩，而不仅仅按 CPU。这需要一个 metrics adapter——部署最广的选择是 Prometheus Adapter——它把你的自定义指标注册进 Kubernetes 的 Custom Metrics API。注册之后，集群里任何 HorizontalPodAutoscaler 都可以在自己的 `metrics` 块里直接引用 `worker_queue_depth` 或 `worker_jobs_processed_total`。
+一个能工作的 exporter 是基础，而不是终点。自然的下一步是把这些指标暴露给 [HorizontalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)，让你的工作负载按真正驱动负载的信号扩缩，而不仅仅按 CPU。这需要一个 metrics adapter——部署最广的选择是 Prometheus Adapter——它把你的自定义指标注册进 Kubernetes 的 Custom Metrics API。注册之后，集群里任何 HorizontalPodAutoscaler 都可以在自己的 `metrics` 块里直接引用 `worker_queue_depth` 或 `worker_jobs_processed_total`。
 
 > 💡 **译注**：为什么中间还要多一个 adapter？因为 HPA 不直接跟 Prometheus 说话——它只认 `custom.metrics.k8s.io` 和 `external.metrics.k8s.io` 这两个聚合 API，通过 API server 的 aggregation layer 调用。Prometheus Adapter 就是把「PromQL 查询」翻译成「Kubernetes 指标 API 响应」的那一层。这也解释了为什么 HPA 里的 `metrics` 条目要写成一个近似查询的结构（指标名 + 目标值 + 可选的选择器），扩展性上的代价换来的是 HPA 不必内置任何具体监控系统的知识。
 
-关于这套配置的实操讲解，见 [基于多个指标与自定义指标的自动扩缩](/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics)。至于覆盖数据库、消息中间件和云服务的现成 exporter 目录，[Prometheus exporters and integrations](https://prometheus.io/docs/instrumenting/exporters/) 页面是一个不错的起点。
+关于这套配置的实操讲解，见 [基于多个指标与自定义指标的自动扩缩](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics)。至于覆盖数据库、消息中间件和云服务的现成 exporter 目录，[Prometheus exporters and integrations](https://prometheus.io/docs/instrumenting/exporters/) 页面是一个不错的起点。
 
 ---
 

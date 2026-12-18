@@ -20,9 +20,9 @@
 
 ---
 
-我们在此前的[文章](/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)里谈过为什么我们认为 exemplar 这个概念如此有价值：它能让你从指标轻松跳到**恰好正确**的那条 trace，从而消除「大海捞针」的问题。
+我们在此前的[文章](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)里谈过为什么我们认为 exemplar 这个概念如此有价值：它能让你从指标轻松跳到**恰好正确**的那条 trace，从而消除「大海捞针」的问题。
 
-我们对这个想法足够热情，以至于参与贡献了[必要的代码改动](https://github.com/prometheus/prometheus/pull/6635)，把这项能力带进 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 生态。现在我们很高兴地宣布，这项能力已经扩展到 [Grafana Cloud Metrics](/products/cloud/features/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text#cloud-metrics)——我们在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中那个可水平扩展的 Prometheus 长期存储后端。
+我们对这个想法足够热情，以至于参与贡献了[必要的代码改动](https://github.com/prometheus/prometheus/pull/6635)，把这项能力带进 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 生态。现在我们很高兴地宣布，这项能力已经扩展到 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text#cloud-metrics)——我们在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中那个可水平扩展的 Prometheus 长期存储后端。
 
 ## 什么是 exemplar？
 
@@ -40,7 +40,7 @@ Exemplar 让你能从一条指标转向「例证（exemplify）」了这条指�
 
 ## exemplar 是怎么工作的？
 
-在底层，exemplar 的工作原理是把 trace ID 附加到指标上。借用我同事 Richard "RichiH" Hartmann [此前文章](/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)里的例子，一个带 exemplar 标注的 histogram 指标大致是这样：
+在底层，exemplar 的工作原理是把 trace ID 附加到指标上。借用我同事 Richard "RichiH" Hartmann [此前文章](https://grafana.com/blog/2021/03/31/intro-to-exemplars-which-enable-grafana-tempos-distributed-tracing-at-massive-scale/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)里的例子，一个带 exemplar 标注的 histogram 指标大致是这样：
 
 ```
 # TYPE request_duration_seconds histogram
@@ -51,12 +51,11 @@ request_duration_seconds_bucket{le="10"} 17 # {trace_id="oHg5SJYRHA0"} 9.8
 
 exemplar 标注就是 `#` 之后的全部内容。在上面的例子里，如果你想知道一个请求耗时小于等于 0.1 秒的 trace，那你就可以去看 `trace_id` 为 `AAA5S4ois0o` 的那条，它耗时 0.054 秒。
 
-在 [Prometheus](/oss/?pg=blog&plcmt=body-txt) 里[启用 histogram](/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text) 的那项工作，重点就在于造出一种能存储并查回这些标注的方式。要把 histogram 支持扩展到 Grafana Cloud Metrics，就需要引入这些 Prometheus 改动并让它们在那里也能跑通。
+在 [Prometheus](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 里[启用 histogram](https://grafana.com/blog/2020/04/14/how-histograms-changed-the-game-for-monitoring-time-series-with-prometheus/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text) 的那项工作，重点就在于造出一种能存储并查回这些标注的方式。要把 histogram 支持扩展到 Grafana Cloud Metrics，就需要引入这些 Prometheus 改动并让它们在那里也能跑通。
 
 下图示意这条链路上 trace ID 是如何伴随指标一起流动的：
 
-{{< figure src="/images/posts/grafana/864-introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/01-exemplar-path.svg"
-    caption="应用在发指标时把当前 span 的 trace ID 作为 exemplar 一起写出；Grafana Agent 通过 remote_write 同时送往指标后端与 trace 后端，Grafana 查询指标拿到 trace ID 后再去 Tempo 取整条 trace。" >}}
+![应用在发指标时把当前 span 的 trace ID 作为 exemplar 一起写出；Grafana Agent 通过 remote_write 同时送往指标后端与 trace 后端，Grafana 查询指标拿到 trace ID 后再去 Tempo 取整条 trace。](/images/posts/grafana/864-introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics/01-exemplar-path.svg)
 
 > 💡 **译注**：为什么非得把 trace ID 塞进指标，而不是事后按时间戳去 traces 里找？因为「同一个 bucket 里那些慢请求」在时间轴上彼此重叠，靠时间窗口匹配只能落在几十毫秒到几秒的模糊区间里，命中率随并发量下降。exemplar 把这个关联关系在**写入时**就固定下来——它是采样的、每个 bucket 只留少量样本，存储代价约等于零，但换来的是确定性跳转，而不是概率性猜测。
 
@@ -66,11 +65,11 @@ exemplar 标注就是 `#` 之后的全部内容。在上面的例子里，如果
 
 1. 你的应用需要产出 traces。
 2. 你的应用在发出指标时，需要把这些 trace ID 一并带上。
-3. 你需要一个存放指标的地方（例如 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)）、一个存放 traces 的地方（例如 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)），以及一个配置好能与两者通信的 [Grafana](/oss/?pg=blog&plcmt=body-txt) 实例。
+3. 你需要一个存放指标的地方（例如 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)）、一个存放 traces 的地方（例如 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)），以及一个配置好能与两者通信的 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 实例。
 
 如果听起来工程量大，别担心！去看看 [TNS-Demo](https://github.com/grafana/tns)，它提供了一个绝佳的示例，展示这一切如何协同工作。
 
-TNS（"The New Stack"）应用是一个简单的三层应用，做了插桩以暴露指标（含 exemplar）、日志（与本文主题无关）和 traces。该 demo 部署了一个 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 来采集所有这些遥测数据，并推送到指标、日志、trace 后端存储——也就是 Prometheus、[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)。它还部署了预置 dashboard 的 [Grafana](/oss/?pg=blog&plcmt=body-txt)，这些 dashboard 已经把 exemplar 层叠好了。
+TNS（"The New Stack"）应用是一个简单的三层应用，做了插桩以暴露指标（含 exemplar）、日志（与本文主题无关）和 traces。该 demo 部署了一个 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 来采集所有这些遥测数据，并推送到指标、日志、trace 后端存储——也就是 Prometheus、[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 和 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)。它还部署了预置 dashboard 的 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)，这些 dashboard 已经把 exemplar 层叠好了。
 
 ![TNS demo 的可观测性栈：Prometheus 存指标、Loki 存日志、Tempo 存 traces，Grafana 作为查询与可视化层](https://a-us.storyblok.com/f/1022730/e6d41d6b32/exemplar-grafana-cloud-metrics-architecture.png)
 
@@ -78,7 +77,7 @@ TNS（"The New Stack"）应用是一个简单的三层应用，做了插桩以�
 
 （顺便说一句，虽然 Prometheus 主要是 pull 架构，但在这个 demo 里我们用的是它的 [remote write 接收能力](https://prometheus.io/docs/prometheus/latest/feature_flags/#remote-write-receiver)。）
 
-既然我们已经在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 里启用了 exemplar，把这套 demo 稍作调整，就能看到 exemplar 在完全托管的可观测性栈里是什么样子。
+既然我们已经在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 里启用了 exemplar，把这套 demo 稍作调整，就能看到 exemplar 在完全托管的可观测性栈里是什么样子。
 
 ![Grafana Cloud 版拓扑：Grafana Agent 把遥测直接送往托管的 logs、metrics、traces 服务](https://a-us.storyblok.com/f/1022730/8bd3b10768/exemplars-grafana-cloud-metrics-cloud-architecture.png)
 
@@ -108,9 +107,9 @@ traces:
 
 ## exemplar 在 Grafana Enterprise Stack 中会如何工作
 
-Grafana Enterprise Stack 用户将能在下个版本发布的 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=body-txt)（GEM）中看到 exemplar 支持，所需改动几乎一模一样：只要把 Grafana Agent `metrics` 配置里的 URL 和 basic auth 信息改成指向你的 GEM 集群，并给它正确的 token 与 tenant 名即可。
+Grafana Enterprise Stack 用户将能在下个版本发布的 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=body-txt)（GEM）中看到 exemplar 支持，所需改动几乎一模一样：只要把 Grafana Agent `metrics` 配置里的 URL 和 basic auth 信息改成指向你的 GEM 集群，并给它正确的 token 与 tenant 名即可。
 
-由于我们的栈与 OSS 完全兼容，这套 exemplar 工作流对 GEM + [OSS Tempo](/blog/2022/01/25/grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text) 的用户成立，对 GEM + [Grafana Enterprise Traces](/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)（GET）的用户同样成立。
+由于我们的栈与 OSS 完全兼容，这套 exemplar 工作流对 GEM + [OSS Tempo](https://grafana.com/blog/2022/01/25/grafana-tempo-1-3-released-backend-datastore-search-auto-forget-compactors-and-more/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text) 的用户成立，对 GEM + [Grafana Enterprise Traces](https://grafana.com/blog/2021/11/09/introducing-grafana-enterprise-traces/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text)（GET）的用户同样成立。
 
 ![GEM 拓扑：自托管的 Grafana Enterprise Metrics 在下个版本接收 Grafana Agent 或 Prometheus 发来的 exemplar](https://a-us.storyblok.com/f/1022730/4d1170d68f/exemplars-grafana-cloud-metrics-enterprise-architecture.png)
 
@@ -118,11 +117,11 @@ Grafana Enterprise Stack 用户将能在下个版本发布的 [Grafana Enterpris
 
 ## 结论
 
-我们很高兴为 [Grafana Cloud Metrics](/products/cloud/features/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text#cloud-metrics) 增加 exemplar 支持，因为它给用户提供了从指标走向 traces 的新路径。我们相信，metrics、logs、traces 之间的连接做得越好，你就越容易用上每种遥测类型各自的独特优势。因此，你也更容易找到事故根因、更快解决它们。
+我们很高兴为 [Grafana Cloud Metrics](https://grafana.com/products/cloud/features/?pg=introducing-exemplar-support-in-grafana-cloud-tightly-coupling-traces-to-your-metrics&plcmt=in-text#cloud-metrics) 增加 exemplar 支持，因为它给用户提供了从指标走向 traces 的新路径。我们相信，metrics、logs、traces 之间的连接做得越好，你就越容易用上每种遥测类型各自的独特优势。因此，你也更容易找到事故根因、更快解决它们。
 
-准备好把 exemplar 发给我们了吗？查阅[文档](/docs/grafana-cloud/exemplars/?pg=blog&plcmt=body-txt)了解如何在 Grafana Cloud 中上手，Grafana Enterprise Metrics 的用法见[这里](/docs/metrics-enterprise/next/operations/exemplars/?pg=blog&plcmt=body-txt)。
+准备好把 exemplar 发给我们了吗？查阅[文档](https://grafana.com/docs/grafana-cloud/exemplars/?pg=blog&plcmt=body-txt)了解如何在 Grafana Cloud 中上手，Grafana Enterprise Metrics 的用法见[这里](https://grafana.com/docs/metrics-enterprise/next/operations/exemplars/?pg=blog&plcmt=body-txt)。
 
-*如果你还没用上 Grafana Cloud——开始做可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户席位、长期保留，以及高级团队协作功能。*
+*如果你还没用上 Grafana Cloud——开始做可观测性最省事的方式——[现在注册即可获得 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的 metrics、logs、traces 和用户席位、长期保留，以及高级团队协作功能。*
 
 ## 总结
 

@@ -71,7 +71,7 @@ Kubernetes v1.37 带来了对 [Lifecycle Conditions](https://kubernetes.io/blog/
 2. **自己做反应**。我们不尝试原地修复节点。一个报告了硬件或内核问题的节点会被摘出服务，工作负载重新调度到健康节点上。我们写了一个控制器 [node-problem-mitigator（NPM）](https://github.com/ClickHouse/node-problem-mitigator)，它监听 NPD 发布的 Condition，并为每个 Condition 应用一个配置好的响应，从纯观测一直到终止实例。
 3. **留下证据**。在这个项目之前，从不健康节点上收集诊断信息是一场与 drain 抢时间的手工赛跑，而且常常是节点已经不响应了。运维得记住不同 CSP 的不同步骤，再执行同一串命令把采集到的数据上传到共享存储里分析。我们创建了 node-debug-collector 来解决这些问题。
 
-{{< figure src="/images/posts/clickhouse/blog-0698-node-reliability-across-three-clouds/01-flow.svg" caption="三段式闭环：NPD 把节点内的内核与系统信号转成 Node Condition，NPM 只消费 Condition 并逐档加压（evaluate → drain → terminate），NDC 在节点消失前把证据取走——处置动作因此可以和「判断谁坏了」解耦。" >}}
+![三段式闭环：NPD 把节点内的内核与系统信号转成 Node Condition，NPM 只消费 Condition 并逐档加压（evaluate → drain → terminate），NDC 在节点消失前把证据取走——处置动作因此可以和「判断谁坏了」解耦。](/images/posts/clickhouse/blog-0698-node-reliability-across-three-clouds/01-flow.svg)
 
 ## Node Problem Detector：把不健康的节点暴露给 Kubernetes {#node_problem_detector_exposing_unhealthy_nodes_to_kubernetes}
 

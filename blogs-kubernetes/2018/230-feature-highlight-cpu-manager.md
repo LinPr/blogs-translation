@@ -20,11 +20,11 @@
 
 这篇文章解释 Kubelet 的 CPU Manager 到底解决了什么问题：同一条节点上多个 Pod 争抢 CPU 时，负载会在不同 CPU 之间漂移、被 CFS 限流、还会互相污染缓存，这些都会让「对延迟敏感」的负载表现得不可预测。CPU Manager 的做法很直接——给 Guaranteed 且请求整核的容器分配一组独占逻辑 CPU，把「共享」换成「独占」。读完之后你应该能判断自己的负载是否需要它、怎么开、以及它的三条局限在哪里；文中还给出了 PARSEC 与 TensorFlow 两组实测数据来说明收益来自哪里。
 
-本文介绍 [CPU Manager](/docs/tasks/administer-cluster/cpu-management-policies/)，这是 [Kubernetes](https://kubernetes.io/) 中的一个 beta 特性。CPU Manager 特性通过在 [Kubelet](/docs/reference/command-line-tools-reference/kubelet/)（Kubernetes 的节点代理）中把独占 CPU 分配给特定 Pod 容器，来实现更好的工作负载放置。
+本文介绍 [CPU Manager](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/)，这是 [Kubernetes](https://kubernetes.io/) 中的一个 beta 特性。CPU Manager 特性通过在 [Kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/)（Kubernetes 的节点代理）中把独占 CPU 分配给特定 Pod 容器，来实现更好的工作负载放置。
 
 ## 听起来不错！但 CPU Manager 对我有用吗？
 
-取决于你的工作负载。Kubernetes 集群中的单个计算节点可以运行许多 [Pod](/docs/concepts/workloads/pods/pod/)，其中一些 Pod 可能在跑 CPU 密集型负载。在这种场景下，这些 Pod 可能争抢该计算节点上可用的 CPU 资源。当争抢加剧时，取决于 Pod 是否被限流以及调度时 CPU 的可用情况，负载可能会被挪到不同的 CPU 上执行。也可能存在负载对上下文切换敏感的情况。在上述所有场景中，负载的性能都可能受到影响。
+取决于你的工作负载。Kubernetes 集群中的单个计算节点可以运行许多 [Pod](https://kubernetes.io/docs/concepts/workloads/pods/pod/)，其中一些 Pod 可能在跑 CPU 密集型负载。在这种场景下，这些 Pod 可能争抢该计算节点上可用的 CPU 资源。当争抢加剧时，取决于 Pod 是否被限流以及调度时 CPU 的可用情况，负载可能会被挪到不同的 CPU 上执行。也可能存在负载对上下文切换敏感的情况。在上述所有场景中，负载的性能都可能受到影响。
 
 如果你的负载对这类场景敏感，那么可以启用 CPU Manager，通过为负载分配独占 CPU 来获得更好的性能隔离。
 
@@ -39,7 +39,7 @@ CPU Manager 可能对具备以下特征的负载有帮助：
 
 ## 好！我该怎么用？
 
-使用 CPU Manager 很简单。首先，在集群计算节点的 Kubelet 上[用 Static 策略启用 CPU Manager](/docs/tasks/administer-cluster/cpu-management-policies/#cpu-management-policies)。然后配置你的 Pod 处于 [Guaranteed 服务质量（QoS）类](/docs/tasks/configure-pod-container/quality-service-pod/#create-a-pod-that-gets-assigned-a-qos-class-of-guaranteed)。为需要独占核的容器请求整数个 CPU 核（例如 `1000m`、`4000m`）。像以前一样创建 Pod（例如 `kubectl create -f pod.yaml`）。然后*瞧*，CPU Manager 会按容器的 CPU request 为 Pod 中每个容器分配独占 CPU。
+使用 CPU Manager 很简单。首先，在集群计算节点的 Kubelet 上[用 Static 策略启用 CPU Manager](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#cpu-management-policies)。然后配置你的 Pod 处于 [Guaranteed 服务质量（QoS）类](https://kubernetes.io/docs/tasks/configure-pod-container/quality-service-pod/#create-a-pod-that-gets-assigned-a-qos-class-of-guaranteed)。为需要独占核的容器请求整数个 CPU 核（例如 `1000m`、`4000m`）。像以前一样创建 Pod（例如 `kubectl create -f pod.yaml`）。然后*瞧*，CPU Manager 会按容器的 CPU request 为 Pod 中每个容器分配独占 CPU。
 
 ```
 apiVersion: v1
@@ -69,7 +69,7 @@ spec:
 
 对 Kubernetes 以及本文的目的而言，我们讨论大多数 Linux 发行版中可用的三种 CPU 资源控制。前两种是 CFS shares（我在这台系统上占多少加权公平的 CPU 时间）和 CFS quota（我在一个周期内的 CPU 时间硬上限）。CPU Manager 用的是第三种控制，叫 CPU 亲和性（我被允许在哪些逻辑 CPU 上执行）。
 
-默认情况下，Kubernetes 集群中某个计算节点上运行的所有 Pod 与容器都可以在系统的任意可用核上执行。可分配的 shares 与 quota 总量受限于[显式为 Kubernetes 与系统守护进程保留的](/docs/tasks/administer-cluster/reserve-compute-resources/) CPU 资源。不过，可以用 [Pod 规约中的 CPU limit](/docs/tasks/configure-pod-container/assign-cpu-resource/#specify-a-cpu-request-and-a-cpu-limit) 来指定所用 CPU 时间的上限。Kubernetes 使用 [CFS quota](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt) 对 Pod 容器强制执行 CPU 上限。
+默认情况下，Kubernetes 集群中某个计算节点上运行的所有 Pod 与容器都可以在系统的任意可用核上执行。可分配的 shares 与 quota 总量受限于[显式为 Kubernetes 与系统守护进程保留的](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) CPU 资源。不过，可以用 [Pod 规约中的 CPU limit](https://kubernetes.io/docs/tasks/configure-pod-container/assign-cpu-resource/#specify-a-cpu-request-and-a-cpu-limit) 来指定所用 CPU 时间的上限。Kubernetes 使用 [CFS quota](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt) 对 Pod 容器强制执行 CPU 上限。
 
 当 CPU Manager 以 `static` 策略启用时，它管理一个共享 CPU 池。初始时这个共享池包含计算节点上的全部 CPU。当 Kubelet 创建一个处于 Guaranteed Pod 中、CPU request 为整数的容器时，该容器的 CPU 会从共享池中移除，并在容器的整个生命周期内被独占分配。其他容器会从这些被独占分配的 CPU 上迁走。
 
@@ -77,8 +77,7 @@ spec:
 
 下图是一次分配的完整生命周期：共享池在节点启动时是全集，每次创建/删除 Guaranteed 整核容器都会改变池的边界。
 
-{{< figure src="/images/posts/kubernetes/230-feature-highlight-cpu-manager/01-shared-pool.svg"
-    caption="static 策略下的共享池：独占容器的 CPU 从池中摘出、生命周期内不回池；非独占容器（Burstable / BestEffort / 非整数 Guaranteed）始终在剩余池上执行。" >}}
+![static 策略下的共享池：独占容器的 CPU 从池中摘出、生命周期内不回池；非独占容器（Burstable / BestEffort / 非整数 Guaranteed）始终在剩余池上执行。](/images/posts/kubernetes/230-feature-highlight-cpu-manager/01-shared-pool.svg)
 
 ## 请再多讲点细节……
 
@@ -94,8 +93,7 @@ Static 策略为 Guaranteed QoS 类中请求整数 CPU 的 Pod 容器分配独�
 
 这三级的取舍可以直接画成一张图：越往下走，跨 socket 流量与缓存共享的风险越高。
 
-{{< figure src="/images/posts/kubernetes/230-feature-highlight-cpu-manager/02-topology-order.svg"
-    caption="Static 策略的拓扑分配顺序：先整 socket（完全避免跨 socket 内存流量），再整物理核（拿全一对超线程，共享 L1/L2），最后才退化到「任意可用逻辑 CPU」。前两级都是尽力而为，不保证成功。" >}}
+![Static 策略的拓扑分配顺序：先整 socket（完全避免跨 socket 内存流量），再整物理核（拿全一对超线程，共享 L1/L2），最后才退化到「任意可用逻辑 CPU」。前两级都是尽力而为，不保证成功。](/images/posts/kubernetes/230-feature-highlight-cpu-manager/02-topology-order.svg)
 
 ## CPU Manager 如何改善性能隔离？
 

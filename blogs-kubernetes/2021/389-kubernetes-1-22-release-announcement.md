@@ -70,7 +70,7 @@ kubelet 新增了一个针对默认 seccomp profile 的 alpha 特性，并带有
 
 一个新的 alpha 特性允许以非 root 用户运行 `kubeadm` 控制面组件。这是 `kubeadm` 中呼声很高的一项安全措施。要试用它，你必须启用 `kubeadm` 专属的 `RootlessControlPlane` feature gate。当你使用这个 alpha 特性部署集群时，你的控制面以更低的权限运行。
 
-对于 `kubeadm`，Kubernetes 1.22 还带来了新的 [v1beta3 配置 API](/docs/reference/config-api/kubeadm-config.v1beta3/)。这次迭代增加了一些长期被要求的功能，并废弃了一些现有功能。v1beta3 现在是首选的 API 版本；v1beta2 API 也仍然可用，尚未被废弃。
+对于 `kubeadm`，Kubernetes 1.22 还带来了新的 [v1beta3 配置 API](https://kubernetes.io/docs/reference/config-api/kubeadm-config.v1beta3/)。这次迭代增加了一些长期被要求的功能，并废弃了一些现有功能。v1beta3 现在是首选的 API 版本；v1beta2 API 也仍然可用，尚未被废弃。
 
 ## 主要变更
 

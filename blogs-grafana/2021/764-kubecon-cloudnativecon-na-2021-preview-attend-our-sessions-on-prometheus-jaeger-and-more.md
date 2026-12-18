@@ -35,7 +35,7 @@
 
 周五，10 月 15 日，太平洋时间上午 11:55
 
-高级软件工程师 Chris Marchbanks 和 Red Hat 的 Bartek Plotka 都是 Prometheus 的 maintainer，他们将一起聊聊 [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-na-2021-preview-attend-our-sessions-on-prometheus-jaeger-and-more&plcmt=in-text) 如何随云原生生态一同演进。随着越来越多组织采用云原生方式，所有项目都在创新、都在寻求改进，以跟上不同部署形态与架构带来的需求。Chris 和 Bartek 会重点介绍那些进阶的、实验性的或即将推出的功能，用来支撑新的用例。
+高级软件工程师 Chris Marchbanks 和 Red Hat 的 Bartek Plotka 都是 Prometheus 的 maintainer，他们将一起聊聊 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-na-2021-preview-attend-our-sessions-on-prometheus-jaeger-and-more&plcmt=in-text) 如何随云原生生态一同演进。随着越来越多组织采用云原生方式，所有项目都在创新、都在寻求改进，以跟上不同部署形态与架构带来的需求。Chris 和 Bartek 会重点介绍那些进阶的、实验性的或即将推出的功能，用来支撑新的用例。
 
 ## [Cortex: Intro and Production Tips](https://sched.co/lV8d)
 

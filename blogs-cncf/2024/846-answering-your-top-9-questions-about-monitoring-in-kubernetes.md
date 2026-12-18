@@ -46,8 +46,7 @@
 
 下面这张图是这条责任边界的一个切分方式：
 
-{{< figure src="/images/posts/cncf/846-answering-your-top-9-questions-about-monitoring-in-kubernetes/01-ownership.svg"
-    caption="Kubernetes 监控的责任切分：节点、控制面、add-on 归平台/SRE 团队；应用日志、业务指标、扩缩容事件归应用团队；资源打满这类灰区由双方通过工单协作。" >}}
+![Kubernetes 监控的责任切分：节点、控制面、add-on 归平台/SRE 团队；应用日志、业务指标、扩缩容事件归应用团队；资源打满这类灰区由双方通过工单协作。](/images/posts/cncf/846-answering-your-top-9-questions-about-monitoring-in-kubernetes/01-ownership.svg)
 
 ## 5. 在采用自适应黄金信号追踪之前，怎么做基线？
 

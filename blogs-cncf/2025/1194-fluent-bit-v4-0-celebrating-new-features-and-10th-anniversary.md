@@ -98,8 +98,7 @@ traces 采样主要有两种方式：head sampling 与 tail sampling：
 
 下图对比了这两种决策时机：
 
-{{< figure src="/images/posts/cncf/1194-fluent-bit-v4-0-celebrating-new-features-and-10th-anniversary/01-sampling-compare.svg"
-    caption="Head sampling 在根 span 创建时就拍板，开销小但看不到最终结果；tail sampling 收完整条 trace 再决定，能精准保留错误与慢请求，代价是要缓存。" >}}
+![Head sampling 在根 span 创建时就拍板，开销小但看不到最终结果；tail sampling 收完整条 trace 再决定，能精准保留错误与慢请求，代价是要缓存。](/images/posts/cncf/1194-fluent-bit-v4-0-celebrating-new-features-and-10th-anniversary/01-sampling-compare.svg)
 
 下面是一个把 head sampling 配置为 40% 的例子，结果是原始 100 条 trace 中大约有 40 条被采样保留：
 

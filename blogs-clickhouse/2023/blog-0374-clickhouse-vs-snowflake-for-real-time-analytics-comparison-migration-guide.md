@@ -27,7 +27,7 @@ Snowflake 是为「把本地数据仓库搬上云」而生的，长跑批报表�
 这个 ClickHouse 与 Snowflake 的博客系列由两部分组成，两部分可以独立阅读。
 
 * **比较与迁移**——本文聚焦于梳理 ClickHouse 与 Snowflake 在架构上的相似与差异，并重点介绍 ClickHouse Cloud 中特别契合实时分析场景的那些特性。对于想把负载从 Snowflake 迁到 ClickHouse 的用户，我们会讨论数据集层面的差异以及一种迁移数据的手段。
-* [**基准与成本分析**](/blog/clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis)——系列的另一篇对一个拟议应用的实时分析查询集做了基准测试。这些查询在两种系统上都用上了范围很广的优化手段来评估，并直接对比成本。结果显示，在我们的基准里 ClickHouse Cloud 在成本和性能上都优于 Snowflake：
+* [**基准与成本分析**](https://clickhouse.com/blog/clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis)——系列的另一篇对一个拟议应用的实时分析查询集做了基准测试。这些查询在两种系统上都用上了范围很广的优化手段来评估，并直接对比成本。结果显示，在我们的基准里 ClickHouse Cloud 在成本和性能上都优于 Snowflake：
 
     * 在生产环境中，ClickHouse Cloud 的成本效益是 Snowflake 的 3–5 倍。
     * ClickHouse Cloud 的查询速度是 Snowflake 的 2 倍以上。
@@ -146,7 +146,7 @@ _注：虽然上述建议一致，但 Snowflake [确实建议在 clustering key 
 
 想在 Snowflake 与 ClickHouse 之间迁移数据的用户，可以用 S3 之类的对象存储作为传输的中间存储。这个过程依赖 Snowflake 的 `COPY INTO` 和 ClickHouse 的 `INSERT INTO SELECT` 命令，流程如下。
 
-{{< figure src="/images/posts/clickhouse/blog-0374-clickhouse-vs-snowflake-for-real-time-analytics-comparison-migration-guide/01-migration.svg" caption="迁移三段式：Snowflake 用 External Stage + COPY INTO 把 Parquet 落到对象存储，ClickHouse 再用 s3() 表函数把文件读回并写入 MergeTree。" >}}
+![迁移三段式：Snowflake 用 External Stage + COPY INTO 把 Parquet 落到对象存储，ClickHouse 再用 s3() 表函数把文件读回并写入 MergeTree。](/images/posts/clickhouse/blog-0374-clickhouse-vs-snowflake-for-real-time-analytics-comparison-migration-guide/01-migration.svg)
 
 #### 从 Snowflake 卸载 {#unloading-from-snowflake}
 
@@ -261,7 +261,7 @@ SETTINGS input_format_null_as_default = 1, input_format_parquet_case_insensitive
 
 ## 结论 {#conclusion}
 
-本文针对实时分析场景对比了 Snowflake 和 ClickHouse，考察了两者的相似与差异。我们识别出了对该场景有益的 ClickHouse 特性，并探讨了用户如何从 Snowflake 迁移负载。在[本系列的下一篇](/blog/clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis)中，我们会介绍一个示例实时分析应用，指出压缩和插入性能上的差异，并对代表性查询做基准测试，最后以一份成本分析收尾，展示用 ClickHouse Cloud 可能节省多少。
+本文针对实时分析场景对比了 Snowflake 和 ClickHouse，考察了两者的相似与差异。我们识别出了对该场景有益的 ClickHouse 特性，并探讨了用户如何从 Snowflake 迁移负载。在[本系列的下一篇](https://clickhouse.com/blog/clickhouse-vs-snowflake-for-real-time-analytics-benchmarks-cost-analysis)中，我们会介绍一个示例实时分析应用，指出压缩和插入性能上的差异，并对代表性查询做基准测试，最后以一份成本分析收尾，展示用 ClickHouse Cloud 可能节省多少。
 
 ---
 

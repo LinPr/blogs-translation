@@ -45,8 +45,7 @@
 
 虽然这个单 VM 实验是一个简化示例，但下图更接近真实气隙环境的样子：
 
-{{< figure src="/images/posts/kubernetes/542-bootstrap-an-air-gapped-cluster-with-kubeadm/01-airgap-topology.svg"
-    caption="单机气隙实验的拓扑：左侧在联网的宿主机上备齐 rpm、二进制、镜像 tar 与清单，经 scp 搬到气隙内 VM；VM 内部署 containerd + kubeadm 控制面，另用 Docker 跑一个只承载 CNI 与业务镜像的本地 registry。" >}}
+![单机气隙实验的拓扑：左侧在联网的宿主机上备齐 rpm、二进制、镜像 tar 与清单，经 scp 搬到气隙内 VM；VM 内部署 containerd + kubeadm 控制面，另用 Docker 跑一个只承载 CNI 与业务镜像的本地 registry。](/images/posts/kubernetes/542-bootstrap-an-air-gapped-cluster-with-kubeadm/01-airgap-topology.svg)
 
 注意，环境与互联网之间仍然存在刻意的隔离。为了保持图示简洁，还有些东西没有画出来，例如气隙安全侧的恶意软件扫描。
 
@@ -171,7 +170,7 @@ reboot
 
 在笔记本/宿主机上，下载上一节列举的全部制品。由于气隙 VM 运行 Fedora 37，这部分的所有依赖都是 Fedora 37 的。注意，此流程只在 AArch64 或 AMD64 架构上可行，因为它们最流行、获取渠道也最广。你可以在任何有写权限的地方执行此流程；家目录是完全可以的选择。
 
-注意，需要跨气隙搬运的 Kubernetes 相关操作系统包现在可以在 [pkgs.k8s.io](/blog/2023/08/15/pkgs-k8s-io-introduction/) 找到。本文会组合使用 Fedora 仓库与 GitHub 来下载所有必需的制品。你为自己的集群做这件事时，应当决定是使用官方 Kubernetes 包，还是使用操作系统发行版提供的官方包——两者都是有效选择。
+注意，需要跨气隙搬运的 Kubernetes 相关操作系统包现在可以在 [pkgs.k8s.io](https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/) 找到。本文会组合使用 Fedora 仓库与 GitHub 来下载所有必需的制品。你为自己的集群做这件事时，应当决定是使用官方 Kubernetes 包，还是使用操作系统发行版提供的官方包——两者都是有效选择。
 
 ```bash
 # Set architecture variables
@@ -740,8 +739,7 @@ zarf package deploy
 
 手工逐类搬运与 Zarf 单包交付的差异如下：
 
-{{< figure src="/images/posts/kubernetes/542-bootstrap-an-air-gapped-cluster-with-kubeadm/02-manual-vs-zarf.svg"
-    caption="两种跨气隙交付方式的对比：手工方式需要逐类梳理并分别搬运 rpm、二进制、镜像与清单，Zarf 则把 chart 与镜像声明在 zarf.yaml 中，打包成单个 tar.zst，跨气隙只搬一个文件。" >}}
+![两种跨气隙交付方式的对比：手工方式需要逐类梳理并分别搬运 rpm、二进制、镜像与清单，Zarf 则把 chart 与镜像声明在 zarf.yaml 中，打包成单个 tar.zst，跨气隙只搬一个文件。](/images/posts/kubernetes/542-bootstrap-an-air-gapped-cluster-with-kubeadm/02-manual-vs-zarf.svg)
 
 ## 结论
 

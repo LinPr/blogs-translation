@@ -19,35 +19,35 @@ ObservabilityCON 2021 的三天议程结束后，Grafana Labs 接着用三场网
 
 ---
 
-在 ObservabilityCON 2021 上，我们连续三天发布了[一堆新功能](/blog/2021/11/09/observabilitycon-announcements/?pg=learn-about-reducing-mttr-scaling-metrics-and-the-real-cost-of-observability-in-our-new-webinars&plcmt=in-text)，议程也[排得满满当当](/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。如果你还觉得意犹未尽，现在就报名我们[接下来的网络研讨会](/videos/?pg=blog&plcmt=in-text)吧——由 Grafana Labs 的技术专家主讲。
+在 ObservabilityCON 2021 上，我们连续三天发布了[一堆新功能](https://grafana.com/blog/2021/11/09/observabilitycon-announcements/?pg=learn-about-reducing-mttr-scaling-metrics-and-the-real-cost-of-observability-in-our-new-webinars&plcmt=in-text)，议程也[排得满满当当](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=in-text)。如果你还觉得意犹未尽，现在就报名我们[接下来的网络研讨会](https://grafana.com/videos/?pg=blog&plcmt=in-text)吧——由 Grafana Labs 的技术专家主讲。
 
-## [用 Grafana 可观测性栈缩短 MTTR：Prometheus、Loki 和 Tempo](/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=in-text)
+## [用 Grafana 可观测性栈缩短 MTTR：Prometheus、Loki 和 Tempo](https://grafana.com/go/webinar/opinionated-observability-stack-prometheus-loki-tempo/?pg=blog&plcmt=in-text)
 
 **11 月 16 日（周二）PST 9:30 / EST 12:30 / UTC 17:30**
 
-Grafana Labs 首席解决方案工程师 Patrick Brennan 将演示如何用 Grafana 这套「有主见的」技术栈——指标用 [Prometheus](/docs/grafana/latest/getting-started/getting-started-prometheus/?pg=blog&plcmt=in-text)、日志用 [Loki](/oss/loki/?pg=blog&plcmt=in-text)、链路用 [Tempo](/oss/tempo/?pg=blog&plcmt=in-text)——不只是把 MTTR 降下来。你还会更清楚地掌握环境的整体状态，并学会处理那些持续制造麻烦的深层问题。
+Grafana Labs 首席解决方案工程师 Patrick Brennan 将演示如何用 Grafana 这套「有主见的」技术栈——指标用 [Prometheus](https://grafana.com/docs/grafana/latest/getting-started/getting-started-prometheus/?pg=blog&plcmt=in-text)、日志用 [Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text)、链路用 [Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=in-text)——不只是把 MTTR 降下来。你还会更清楚地掌握环境的整体状态，并学会处理那些持续制造麻烦的深层问题。
 
 这场研讨会还会演示：在 Grafana 里，你可以先看指标发现问题，再切到日志，全程不需要手工操作；随后还能无缝转到链路，进一步锁定根因。
 
 > 💡 **译注**：这里说的「有主见的栈」（opinionated stack）不是营销词，而是指三件套在设计上就共享同一套标签（label）语义和服务标识——指标、日志、链路都带 `job`、`instance`、`service_name` 这类共同维度，Grafana 才能靠这些维度自动把指标面板上的异常关联到对应日志流和 trace。如果三者标签对不上，所谓「点一下就跳过去」就不成立；这也是为什么先用哪种信号、后跳哪种信号能被固化成一套流程。
 
-## [Grafana 指标入门：Prometheus、Graphite 及更多（EMEA 场）](/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond-emea/?pg=blog&plcmt=in-text)
+## [Grafana 指标入门：Prometheus、Graphite 及更多（EMEA 场）](https://grafana.com/go/webinar/intro-to-metrics-with-grafana-prometheus-graphite-and-beyond-emea/?pg=blog&plcmt=in-text)
 
 **11 月 17 日（周三）CET 10:00 / UTC 09:00**
 
 在这场研讨会中，Grafana Labs 软件工程经理 Dan Mihai Dinu 和高级软件工程师 Christian Simon 会剖析用户扩展指标系统时遇到的几类难题，以及 Grafana Labs 如何帮组织解决这些问题。
 
-借助 [Grafana Cloud Metrics](/products/cloud/?pg=blog&plcmt=in-text) 和 [Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=blog&plcmt=in-text) 这类产品，你可以轻松存储、查询和管理指标。用 Grafana Cloud，你可以直接拿现有的指标上手。而在这场线上分享里，你会看到指标在任何可观测性策略中扮演的关键角色。
+借助 [Grafana Cloud Metrics](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text) 和 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=blog&plcmt=in-text) 这类产品，你可以轻松存储、查询和管理指标。用 Grafana Cloud，你可以直接拿现有的指标上手。而在这场线上分享里，你会看到指标在任何可观测性策略中扮演的关键角色。
 
-## [可观测性的真实 TCO（总拥有成本）](/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)
+## [可观测性的真实 TCO（总拥有成本）](https://grafana.com/go/webinar/tco-of-observability/?pg=blog&plcmt=in-text)
 
 **12 月 14 日（周二）PST 9:30 / EST 12:30 / UTC 17:30**
 
-如今企业可以从大量开源和商业技术中做选择，这本身就说明工程师们强烈希望能搭出更[贴合自身需求的可观测性方案](/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=learn-about-reducing-mttr-scaling-metrics-and-the-real-cost-of-observability-in-our-new-webinars&plcmt=in-text)。这些技术确实带来正向的业务结果：降低宕机影响、改善客户体验、提升运营卓越度。但可观测性的实践者往往缺少工具，无法把讨论从项目的技术细节拉到解决方案在组织内的价值上。
+如今企业可以从大量开源和商业技术中做选择，这本身就说明工程师们强烈希望能搭出更[贴合自身需求的可观测性方案](https://grafana.com/blog/2021/11/08/the-18-most-popular-data-source-plugins-for-grafana-in-2021/?pg=learn-about-reducing-mttr-scaling-metrics-and-the-real-cost-of-observability-in-our-new-webinars&plcmt=in-text)。这些技术确实带来正向的业务结果：降低宕机影响、改善客户体验、提升运营卓越度。但可观测性的实践者往往缺少工具，无法把讨论从项目的技术细节拉到解决方案在组织内的价值上。
 
 Grafana Labs 首席解决方案工程师 Abdelkrim Hadjidj 会讲解价值工程（value engineering, VE）如何把一套可观测性栈的真实成本——以及真实的节省——讲清楚。你会学到如何搭建并定制一个总拥有成本（TCO）工具，产出整体、可量化、可执行的指标给业务相关方，不论你是要为新的可观测性项目争取预算，还是想找数据支撑一次晋升申请。
 
-*想看在深度演示、深入讨论和答疑回放，请浏览我们的[全部网络研讨会与大会点播视频](/videos/?pg=blog&plcmt=in-text)。*
+*想看在深度演示、深入讨论和答疑回放，请浏览我们的[全部网络研讨会与大会点播视频](https://grafana.com/videos/?pg=blog&plcmt=in-text)。*
 
 ---
 

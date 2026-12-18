@@ -28,8 +28,7 @@
 
 原文此处配有一张示意图，展示不同规模的开源项目分别需要处理哪些任务。随着规模与采用率上升，你的任务会改变、会分化，项目结构也必须随之调整以承载这些变化。下图为按文中三个阶段整理的版本：
 
-{{< figure src="/images/posts/cncf/359-outlining-the-structure-of-your-open-source-software-project/01-three-phases.svg"
-    caption="开源项目结构的三个阶段：任务重心从「写代码」移到「写文档、建流程」，最后移到「交出所有权、建治理」。" >}}
+![开源项目结构的三个阶段：任务重心从「写代码」移到「写文档、建流程」，最后移到「交出所有权、建治理」。](/images/posts/cncf/359-outlining-the-structure-of-your-open-source-software-project/01-three-phases.svg)
 
 下面我按这三个阶段来组织全文。同样地，请带着「这只是一家之言」的心态来读。你完全可以把阶段拆得更细、引入更多区分与复杂度，或者对「如何管理与组织开源项目」有一套完全不同的想法，那都没问题。我们来看看这三个阶段分别是什么。
 

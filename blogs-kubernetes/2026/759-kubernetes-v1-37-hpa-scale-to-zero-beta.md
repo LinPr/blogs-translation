@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes v1.37 加入了把工作负载水平缩容到零副本的 API 支持。该特性现已进入 Beta 并默认启用。使用合适的*对象指标*（object metric）或*外部指标*（external metric）的 [HorizontalPodAutoscaler](/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)（HPA）现在可以把工作负载缩到零副本，并在指标变化时把它重新拉起来。
+Kubernetes v1.37 加入了把工作负载水平缩容到零副本的 API 支持。该特性现已进入 Beta 并默认启用。使用合适的*对象指标*（object metric）或*外部指标*（external metric）的 [HorizontalPodAutoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)（HPA）现在可以把工作负载缩到零副本，并在指标变化时把它重新拉起来。
 
 在 v1.37 之前，要做到从零扩容，你需要一个 add-on、外部组件，或者手动启用 Alpha 特性门控。现在它已经是 Kubernetes 核心的一部分。
 
@@ -40,7 +40,7 @@ HPA 通常按 CPU 或内存用量伸缩。这两种指标都来自运行中的 P
 
 下图对比了两类指标在副本数为零时的处境：
 
-{{< figure src="/images/posts/kubernetes/759-kubernetes-v1-37-hpa-scale-to-zero-beta/01-metric-compare.svg" caption="resource metric 由 kubelet 从运行中的 Pod 采集，副本数为 0 时采集源消失，HPA 拿不到任何信号；external metric（如队列长度）由适配器直接从 Prometheus 等外部系统读取，与副本数无关。" >}}
+![resource metric 由 kubelet 从运行中的 Pod 采集，副本数为 0 时采集源消失，HPA 拿不到任何信号；external metric（如队列长度）由适配器直接从 Prometheus 等外部系统读取，与副本数无关。](/images/posts/kubernetes/759-kubernetes-v1-37-hpa-scale-to-zero-beta/01-metric-compare.svg)
 
 下面的例子用外部指标把一个队列消费者在零副本与多副本之间来回伸缩。
 
@@ -116,7 +116,7 @@ spec:
 
 下图是 0 与 N 之间一个完整的伸缩回合：
 
-{{< figure src="/images/posts/kubernetes/759-kubernetes-v1-37-hpa-scale-to-zero-beta/02-scale-cycle.svg" caption="缩到零后 HPA 进入「持有零态」的循环：继续读外部指标，但受 5 分钟稳定窗口约束不急着扩；指标持续上升才调度 Pod 并启动应用，冷启动时间就发生在这最后一步。" >}}
+![缩到零后 HPA 进入「持有零态」的循环：继续读外部指标，但受 5 分钟稳定窗口约束不急着扩；指标持续上升才调度 Pod 并启动应用，冷启动时间就发生在这最后一步。](/images/posts/kubernetes/759-kubernetes-v1-37-hpa-scale-to-zero-beta/02-scale-cycle.svg)
 
 ## HPA 如何区分「零」与「暂停」
 
@@ -157,7 +157,7 @@ Kubernetes v1.37 在为「从外部指标缩到零、再扩回来」补上集成
 
 ## 我可以在哪里了解更多？
 
-- 阅读[缩到零与从零扩起](/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#scaling-to-and-from-zero)的文档。
+- 阅读[缩到零与从零扩起](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#scaling-to-and-from-zero)的文档。
 - 阅读 [KEP-2021：HPA 支持为对象指标和外部指标在零 Pod 与多 Pod 之间伸缩](https://kep.k8s.io/2021)。
 - 了解如何为外部指标配置 [Prometheus Adapter](https://github.com/kubernetes-sigs/prometheus-adapter/blob/v0.12.0/docs/externalmetrics.md)。
 

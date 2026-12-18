@@ -21,11 +21,11 @@ Grafana Alerting 帮你几乎在问题发生的那一刻就识别出来 —— �
 
 ---
 
-Telegram 是接收告警的一个可行选择，尤其当你想要个人通知而不是发给整个团队的通知时。本文我们将展示如何把 [Telegram](https://telegram.org/) 与 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 集成，让你在 Telegram 应用中接收告警通知。
+Telegram 是接收告警的一个可行选择，尤其当你想要个人通知而不是发给整个团队的通知时。本文我们将展示如何把 [Telegram](https://telegram.org/) 与 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 集成，让你在 Telegram 应用中接收告警通知。
 
 ## 起步：你的 Telegram bot API token 与 chat ID
 
-要把 Grafana 与 Telegram 集成，你需要两项信息：Telegram 的 **bot API token** 与 **chat ID**（也就是你想要接收告警规则通知的那个 Telegram 聊天的 ID）。在本文后面，我们会用这些信息在 Grafana Alerting 中创建一个面向 Telegram 的 [contact point](/docs/grafana/latest/alerting/fundamentals/contact-points/?pg=blog&plcmt=body-txt)。然后我们会把它关联到一个 Grafana Alerting 的[通知策略](/docs/grafana/latest/alerting/fundamentals/notification-policies/notifications/?pg=blog&plcmt=body-txt)，由后者把告警路由到我们的 Telegram contact point。
+要把 Grafana 与 Telegram 集成，你需要两项信息：Telegram 的 **bot API token** 与 **chat ID**（也就是你想要接收告警规则通知的那个 Telegram 聊天的 ID）。在本文后面，我们会用这些信息在 Grafana Alerting 中创建一个面向 Telegram 的 [contact point](https://grafana.com/docs/grafana/latest/alerting/fundamentals/contact-points/?pg=blog&plcmt=body-txt)。然后我们会把它关联到一个 Grafana Alerting 的[通知策略](https://grafana.com/docs/grafana/latest/alerting/fundamentals/notification-policies/notifications/?pg=blog&plcmt=body-txt)，由后者把告警路由到我们的 Telegram contact point。
 
 ### 设置你的 Telegram bot
 
@@ -86,11 +86,11 @@ Telegram 是接收告警的一个可行选择，尤其当你想要个人通知�
 3. 点击 **Edit**
 4. 把 **Default contact point** 改为 `telegram`
 
-*注：如果你有多个 contact point，你会想新增一个通知策略而不是修改默认策略，这样才能把特定告警路由到 Telegram。详情见* *[此处](/docs/grafana/latest/alerting/alerting-rules/create-notification-policy/?pg=how-to-integrate-grafana-alerting-and-telegram&plcmt=in-text#add-new-nested-policy)**。*
+*注：如果你有多个 contact point，你会想新增一个通知策略而不是修改默认策略，这样才能把特定告警路由到 Telegram。详情见* *[此处](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-notification-policy/?pg=how-to-integrate-grafana-alerting-and-telegram&plcmt=in-text#add-new-nested-policy)**。*
 
 就这些！按以上步骤操作后，你就能在 Telegram 中收到 Grafana 告警。
 
-想进一步了解 Grafana Alerting，请查看我们的[技术文档](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana Alerting，请查看我们的[技术文档](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt)。
 
 下图示意告警从评估到落到 Telegram 的完整链路：
 
@@ -121,7 +121,7 @@ Telegram 是接收告警的一个可行选择，尤其当你想要个人通知�
 
 > 💡 **译注**：Grafana Alerting 的三段式结构（Alert rule → Notification policy → Contact point）与 Prometheus Alertmanager 的 route/receiver 模型基本一致，但 Grafana 把「规则」也纳入了同一套 UI。文中提到的 `Test` 按钮实际会向 contact point 发送一条测试通知，因此它同时验证了 token 与 chat ID 两项 —— 如果 bot 没被加进目标群，chat ID 就是无效的，测试也会失败。另外注意群聊的 chat ID 是负数，这是 Telegram 区分私聊与群聊的约定。
 
-*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。上手最省事的方式是使用 Grafana Cloud 慷慨的永久免费套餐。* *[现在就免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*Grafana Alerting 可用于 Grafana OSS、Grafana Enterprise 或 Grafana Cloud。上手最省事的方式是使用 Grafana Cloud 慷慨的永久免费套餐。* *[现在就免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

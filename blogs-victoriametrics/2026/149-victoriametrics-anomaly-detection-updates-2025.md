@@ -21,17 +21,17 @@
 
 ---
 
-敬请期待后续关于[异常检测](/tags/anomaly-detection/)的内容。
+敬请期待后续关于[异常检测](https://victoriametrics.com/tags/anomaly-detection/)的内容。
 
 **系列文章：**
 
-- 上一篇：[H2’24 更新](/blog/victoriametrics-anomaly-detection-updates-2024-q3/)
+- 上一篇：[H2’24 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2024-q3/)
 - **2025 年更新 —— 你正在读这篇**
-- 下一篇：[Q1’26 更新](/blog/victoriametrics-anomaly-detection-updates-2026-q1/)
+- 下一篇：[Q1’26 更新](https://victoriametrics.com/blog/victoriametrics-anomaly-detection-updates-2026-q1/)
 
 ### 引言
 
-先给不熟悉的朋友做个介绍：[VictoriaMetrics Anomaly Detection（vmanomaly）](/products/enterprise/anomaly-detection/) 是我们面向企业客户提供的异常检测产品。它帮助团队从 [VictoriaMetrics](https://docs.victoriametrics.com/victoriametrics/)、[VictoriaLogs](http://docs.victoriametrics.com/victorialogs/) 或 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/) 中获取的类时序数据（纯指标，或从消息派生的指标）里，发现行为上的意外变化，从而简化告警规则的编写与维护、提升信号可靠性并降低运维开销。[更多 vmanomaly 介绍见文档](https://docs.victoriametrics.com/anomaly-detection/)。
+先给不熟悉的朋友做个介绍：[VictoriaMetrics Anomaly Detection（vmanomaly）](https://victoriametrics.com/products/enterprise/anomaly-detection/) 是我们面向企业客户提供的异常检测产品。它帮助团队从 [VictoriaMetrics](https://docs.victoriametrics.com/victoriametrics/)、[VictoriaLogs](http://docs.victoriametrics.com/victorialogs/) 或 [VictoriaTraces](https://docs.victoriametrics.com/victoriatraces/) 中获取的类时序数据（纯指标，或从消息派生的指标）里，发现行为上的意外变化，从而简化告警规则的编写与维护、提升信号可靠性并降低运维开销。[更多 vmanomaly 介绍见文档](https://docs.victoriametrics.com/anomaly-detection/)。
 
 VictoriaMetrics Anomaly Detection 这一年相当高产，大量用户反馈对产品演进的走向产生了重要影响。**所以首先：衷心感谢所有提供反馈的用户！**
 
@@ -206,7 +206,7 @@ MCP server 后续会逐步获得更多功能与改进，敬请期待 2026 年的
 - 简化异常检测部署的上手、管理与维护。
 - **动态** [preset](https://docs.victoriametrics.com/anomaly-detection/presets/)，支持指标子集发现（如 Kubernetes、VictoriaMetrics、node-exporter），以及 AI 辅助的智能化产物生成（配置、告警规则等）。
 - [根因分析（Root-cause analysis）](https://en.wikipedia.org/wiki/Root-cause_analysis)，辅助做因果式的事件下钻。
-- 与 [VictoriaMetrics Cloud](/products/cloud/) 集成，提供无缝的「异常检测即服务」体验。
+- 与 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 集成，提供无缝的「异常检测即服务」体验。
 
 敬请期待！
 

@@ -25,7 +25,7 @@
 
 [KubeCon + CloudNativeCon North American 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/)将于 11 月 12 日（周二）至 11 月 15 日（周五）在犹他州盐湖城举行，把开源爱好者聚集到 Cloud Native Computing Foundation 的旗舰大会。Grafana Labs 是今年 KubeCon North America 的[骄傲的银牌赞助商](https://grafana.com/events/kubecon/?pg=grafana-labs-at-kubecon-opentelemetry-prometheus-3-0-ebpf-and-more&plcmt=in-text)，包括 [Observability Day 2024](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/observability-day/)。
 
-如果你打算参加，欢迎到 KubeCon 赞助商解决方案展示区的 **R7 展位**，来见见团队、拿点周边（如果你在那儿填了我们的[可观测性调查](/observability-survey/?pg=blog&plcmt=body-txt)，还有机会抽中特别周边）。你也可以[联系我们安排一次会谈](https://go2.grafana.com/2024-11-KubeConNorthAmerica2024-AMER-Externalmeetingrequestpage_KubeCONNA2024-Externalmeetingrequestpage.html/?pg=grafana-labs-at-kubecon-opentelemetry-prometheus-3-0-ebpf-and-more&plcmt=in-text)，与我们的专家交流；或者参加我们参与的某个演讲（继续往下读了解更多）。
+如果你打算参加，欢迎到 KubeCon 赞助商解决方案展示区的 **R7 展位**，来见见团队、拿点周边（如果你在那儿填了我们的[可观测性调查](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt)，还有机会抽中特别周边）。你也可以[联系我们安排一次会谈](https://go2.grafana.com/2024-11-KubeConNorthAmerica2024-AMER-Externalmeetingrequestpage_KubeCONNA2024-Externalmeetingrequestpage.html/?pg=grafana-labs-at-kubecon-opentelemetry-prometheus-3-0-ebpf-and-more&plcmt=in-text)，与我们的专家交流；或者参加我们参与的某个演讲（继续往下读了解更多）。
 
 ## **有 Grafana Labs 参与的 KubeCon 演讲**
 

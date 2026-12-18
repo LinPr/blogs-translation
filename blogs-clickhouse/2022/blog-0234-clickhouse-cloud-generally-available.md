@@ -48,7 +48,7 @@ ClickHouse Cloud 已完全可用于生产。它符合 SOC 2 Type II，提供 upt
 
 服务再安全，如果它宕机或不可靠也没有意义。我们知道，可用性与可靠性是选择云服务时最重要的考量之一。作为 GA 的一部分，ClickHouse Cloud 现在有了[公开 status page](https://status.clickhouse.com/)。对我们来说，对服务质量与可靠性保持透明很重要。status page 展示各区域的可用性和事件（当前与历史），并支持用户订阅任何服务中断的告警。
 
-当然，没有人希望经历中断，因此 ClickHouse 也为在 ClickHouse Cloud 上跑生产负载的用户提供 uptime SLA。请[联系我们](/company/contact)了解我们的 SLA 政策。
+当然，没有人希望经历中断，因此 ClickHouse 也为在 ClickHouse Cloud 上跑生产负载的用户提供 uptime SLA。请[联系我们](https://clickhouse.com/company/contact)了解我们的 SLA 政策。
 
 ![GA_status_page.png](https://clickhouse.com/uploads/GA_status_page_bb51b6d9e0.png)
 

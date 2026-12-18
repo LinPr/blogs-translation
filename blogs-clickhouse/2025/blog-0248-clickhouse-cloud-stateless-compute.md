@@ -48,7 +48,7 @@ ClickHouse Cloud 不再需要磁盘了。计算节点不在本地存任何东西
 
 这就是目前支撑 ClickHouse Cloud 部署的架构。
 
-{{< figure src="/images/posts/clickhouse/blog-0248-clickhouse-cloud-stateless-compute/01-stages.svg" caption="四步演进：Stage 0 元数据与数据都在本地盘，Stage 1 把数据搬进对象存储，Stage 2 把热数据缓存移出计算节点，Stage 3 把元数据搬进 Shared Catalog，计算节点最终只剩 CPU 与内存。" >}}
+![四步演进：Stage 0 元数据与数据都在本地盘，Stage 1 把数据搬进对象存储，Stage 2 把热数据缓存移出计算节点，Stage 3 把元数据搬进 Shared Catalog，计算节点最终只剩 CPU 与内存。](/images/posts/clickhouse/blog-0248-clickhouse-cloud-stateless-compute/01-stages.svg)
 
 让我们倒回到起点：每个节点把所有东西都存在本地。
 
@@ -215,7 +215,7 @@ Shared 数据库引擎把所有数据库和表定义存在一个由 Keeper 支�
 > 接下来两节会深入 Shared 数据库引擎和 catalog 的实际工作原理，涵盖协调、一致性，以及我们不得不解决的各种刁钻边界情况。
 >
 > 如果你好奇底层魔法是怎么发生的，继续读，好好享受！
-> 如果你只想看高层要点，可以[直接跳到后面](/blog/clickhouse-cloud-stateless-compute#3-provisioning-built-for-speed-and-getting-faster)，我们不会介意。
+> 如果你只想看高层要点，可以[直接跳到后面](https://clickhouse.com/blog/clickhouse-cloud-stateless-compute#3-provisioning-built-for-speed-and-getting-faster)，我们不会介意。
 
 ### 1. 通过细粒度协调实现云规模 DDL
 
@@ -295,7 +295,7 @@ Shared 数据库引擎引入了**分阶段对象生命周期**，这是一个新
 
 Shared Catalog 里的每个对象都会经过一小撮定义良好的阶段（记录在对象的 `stage` 字段里，就是上面「架构实战」动画里看到的那个），确保从创建到删除的转换是安全的：
 
-{{< figure src="/images/posts/clickhouse/blog-0248-clickhouse-cloud-stateless-compute/02-lifecycle.svg" caption="Shared Catalog 的对象生命周期：DDL 先以 INTENTION 写入元数据，成功后才转 CREATED；DROP 只推进到 DROP_SCHEDULED 并留给后台线程物理删除，宽限期内因此可以 UNDROP。" >}}
+![Shared Catalog 的对象生命周期：DDL 先以 INTENTION 写入元数据，成功后才转 CREATED；DROP 只推进到 DROP_SCHEDULED 并留给后台线程物理删除，宽限期内因此可以 UNDROP。](/images/posts/clickhouse/blog-0248-clickhouse-cloud-stateless-compute/02-lifecycle.svg)
 
 **① INTENTION：准备创建**
 
@@ -364,7 +364,7 @@ Shared Catalog 里的每个对象都会经过一小撮定义良好的阶段（�
 
 ### 4. 跨原生格式与开放格式的无状态计算
 
-Shared Catalog 支撑的不只是内部元数据。它还支撑像 [DataLakeCatalog](/docs/engines/database-engines/datalakecatalog) 这样的[集成数据库引擎](https://clickhouse.com/docs/engines/database-engines)，让无状态计算节点能无缝连接外部 catalog，比如 [Hive](https://clickhouse.com/blog/clickhouse-release-25-05#hive-metastore-catalog-for-iceberg)、[AWS Glue](https://clickhouse.com/blog/clickhouse-release-25-03#aws-glue-and-unity-catalogs)、[Unity](https://clickhouse.com/blog/clickhouse-release-25-03#aws-glue-and-unity-catalogs) 或 [Polaris](https://clickhouse.com/blog/clickhouse-release-24-12#iceberg-rest-catalog-and-schema-evolution-support)。这些集成让 ClickHouse 能[直接](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics)列举并查询 Iceberg、Delta Lake 这类外部开放表格式。
+Shared Catalog 支撑的不只是内部元数据。它还支撑像 [DataLakeCatalog](https://clickhouse.com/docs/engines/database-engines/datalakecatalog) 这样的[集成数据库引擎](https://clickhouse.com/docs/engines/database-engines)，让无状态计算节点能无缝连接外部 catalog，比如 [Hive](https://clickhouse.com/blog/clickhouse-release-25-05#hive-metastore-catalog-for-iceberg)、[AWS Glue](https://clickhouse.com/blog/clickhouse-release-25-03#aws-glue-and-unity-catalogs)、[Unity](https://clickhouse.com/blog/clickhouse-release-25-03#aws-glue-and-unity-catalogs) 或 [Polaris](https://clickhouse.com/blog/clickhouse-release-24-12#iceberg-rest-catalog-and-schema-evolution-support)。这些集成让 ClickHouse 能[直接](https://clickhouse.com/blog/clickhouse-and-parquet-a-foundation-for-fast-lakehouse-analytics)列举并查询 Iceberg、Delta Lake 这类外部开放表格式。
 
 同样的性能分层依然适用，和原生表一样：
 

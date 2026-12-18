@@ -35,8 +35,7 @@ Kubernetes 中最常用的日志代理是 Fluentd，它是一个开源的数据�
 
 下图是使用 Fluentd 做日志采集的流程示意：
 
-{{< figure src="/images/posts/cncf/444-kubernetes-logging-best-practices/01-logging-pipeline.svg"
-    caption="容器日志先由运行时写到节点上的 /var/log/containers，节点上的 Fluentd（DaemonSet）tail 这些文件、补充 Pod 元数据后转发到集中式后端；应用侧只需要把结构化日志打到 stdout/stderr。" >}}
+![容器日志先由运行时写到节点上的 /var/log/containers，节点上的 Fluentd（DaemonSet）tail 这些文件、补充 Pod 元数据后转发到集中式后端；应用侧只需要把结构化日志打到 stdout/stderr。](/images/posts/cncf/444-kubernetes-logging-best-practices/01-logging-pipeline.svg)
 
 **Kubernetes 日志的最佳实践：**
 

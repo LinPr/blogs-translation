@@ -22,7 +22,7 @@
 
 ---
 
-在 Kubernetes 中，[Service](/docs/concepts/services-networking/service/) 是对一组 Pod 上运行的应用进行暴露的抽象方式。Service 可以拥有一个集群作用域的虚拟 IP 地址（使用 `type: ClusterIP` 的 Service）。客户端可以用这个虚拟 IP 连接，Kubernetes 随后会把流量负载均衡到该 Service 背后不同的 Pod 上。
+在 Kubernetes 中，[Service](https://kubernetes.io/docs/concepts/services-networking/service/) 是对一组 Pod 上运行的应用进行暴露的抽象方式。Service 可以拥有一个集群作用域的虚拟 IP 地址（使用 `type: ClusterIP` 的 Service）。客户端可以用这个虚拟 IP 连接，Kubernetes 随后会把流量负载均衡到该 Service 背后不同的 Pod 上。
 
 ## Service ClusterIP 是如何分配的？
 
@@ -79,8 +79,7 @@ spec:
 
 下图对比三种典型网段下静态段与动态段的实际切分结果：
 
-{{< figure src="/images/posts/kubernetes/437-service-ip-dynamic-and-static-allocation/01-static-vs-dynamic-band.svg"
-    caption="ClusterIP 地址池的分段：静态段固定从段首开始，长度按 min(max(16, cidrSize/16), 256) 计算，其余全部留给动态分配。" >}}
+![ClusterIP 地址池的分段：静态段固定从段首开始，长度按 min(max(16, cidrSize/16), 256) 计算，其余全部留给动态分配。](/images/posts/kubernetes/437-service-ip-dynamic-and-static-allocation/01-static-vs-dynamic-band.svg)
 
 示例如下：
 

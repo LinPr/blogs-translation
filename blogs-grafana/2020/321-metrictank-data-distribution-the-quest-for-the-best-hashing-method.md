@@ -43,7 +43,7 @@ partition 分配通过对指标元数据做哈希来完成。
 
 过去我们直接使用 Sarama 内置的 partitioner：用 Fnv-1a（32 位）哈希一个 `[]byte` key，再对结果按 partition 数量取模。当我们不得不重构分区逻辑时，正好是研究一下能不能做得更好的时机。
 
-尤其是，我们知道 [Booking.com 的 Graphite 团队在采用 jump hash 后报告了不错的结果](/blog/2019/03/21/how-booking.com-handles-millions-of-metrics-per-second-with-graphite/?pg=metrictank-data-distribution-the-quest-for-the-best-hashing-method&plcmt=in-text)，所以想看看我们会不会有类似的体验。而由于 jumphash 要求 uint64 输入（而不是任意 byte slice），我们很好奇：把输入预处理成 uint64 喂给 go-jump，最好的函数是哪一个。
+尤其是，我们知道 [Booking.com 的 Graphite 团队在采用 jump hash 后报告了不错的结果](https://grafana.com/blog/2019/03/21/how-booking.com-handles-millions-of-metrics-per-second-with-graphite/?pg=metrictank-data-distribution-the-quest-for-the-best-hashing-method&plcmt=in-text)，所以想看看我们会不会有类似的体验。而由于 jumphash 要求 uint64 输入（而不是任意 byte slice），我们很好奇：把输入预处理成 uint64 喂给 go-jump，最好的函数是哪一个。
 
 ### 分区函数
 
@@ -100,7 +100,7 @@ partition 分配通过对指标元数据做哈希来完成。
 
 > 💡 **译注**：jump hash 的价值在于「加 partition 时几乎不用搬数据」——它不需要像一致性哈希那样维护环或虚拟节点表，只靠 `n` 和 key 就能直接算出下标，时间复杂度 O(log n)、零内存，而且扩容时平均只有约 1/n 的 key 会换位置。代价是它只接受 uint64，所以必须先用一个真正的哈希函数把 `orgID`、metric name、tags 压成 64 位；这也是文中比较的其实是「哪个哈希函数当预处理器」而不是「哪个分配算法」的原因。反过来，FNV-1a + 取模这种经典做法在 partition 数量变化时会让几乎所有 key 重新洗牌。
 
-{{< figure src="/images/posts/grafana/321-metrictank-data-distribution-the-quest-for-the-best-hashing-method/01-partition.svg" caption="Metrictank 的分区链路：指标元数据先被哈希压成 uint64，再由 jump hash 映射到 partition ID，同 ID 的实例收下这条指标。" >}}
+![Metrictank 的分区链路：指标元数据先被哈希压成 uint64，再由 jump hash 映射到 partition ID，同 ID 的实例收下这条指标。](/images/posts/grafana/321-metrictank-data-distribution-the-quest-for-the-best-hashing-method/01-partition.svg)
 
 ## 结论
 

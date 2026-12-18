@@ -103,8 +103,7 @@ Ingress NGINX controller 是 Kubernetes 生态里部署最广的 controller 之�
 
 下图是切换前后 Route 53 里权重与目标的变化：
 
-{{< figure src="/images/posts/cncf/1492-zero-downtime-migration-from-ingress-nginx-to-envoy-gateway/01-weighted-dns-cutover.svg"
-    caption="加权 DNS 切换：两个后端始终注册在同一个主机名下，切换只改 aws-weight 的数值。因为记录本身不删不建，传播与回滚都走同一条路径，也避开了 TTL 造成的黑洞窗口。" >}}
+![加权 DNS 切换：两个后端始终注册在同一个主机名下，切换只改 aws-weight 的数值。因为记录本身不删不建，传播与回滚都走同一条路径，也避开了 TTL 造成的黑洞窗口。](/images/posts/cncf/1492-zero-downtime-migration-from-ingress-nginx-to-envoy-gateway/01-weighted-dns-cutover.svg)
 
 > 💡 **译注**：为什么「改权重」比「改记录」安全？DNS 是最终一致系统，客户端与本地 resolver 会缓存记录直到 TTL 到期，你无法命令全世界的缓存立刻失效。加权记录把「目标地址」和「流量比例」拆成两层：地址一直在、只是权重变化，所以切换过程中任何时刻都有可用的解析结果，不存在「新旧地址都不对」的中间态。这也是回滚可以秒级完成的原因——它只是在同一组记录上把两个数字换回来。
 

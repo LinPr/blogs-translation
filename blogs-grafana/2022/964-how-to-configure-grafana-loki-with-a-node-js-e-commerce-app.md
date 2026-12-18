@@ -20,7 +20,7 @@
 
 ---
 
-我最近在 Grafana 内部换了团队，现在有机会和 [Grafana Loki](/oss/loki/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 打交道——这是我们那个高效的日志聚合系统，用来存储和查询来自基础设施或应用的日志。在 Grafana，我们一贯「吃自己的狗粮」，所以还有什么比拿一个我自己真能用上的简单场景来熟悉 Loki 更好的办法呢。
+我最近在 Grafana 内部换了团队，现在有机会和 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 打交道——这是我们那个高效的日志聚合系统，用来存储和查询来自基础设施或应用的日志。在 Grafana，我们一贯「吃自己的狗粮」，所以还有什么比拿一个我自己真能用上的简单场景来熟悉 Loki 更好的办法呢。
 
 ## 指标与蜂蜜之地
 
@@ -38,20 +38,20 @@
 
 我想弄清楚到底是什么让顾客卡住，并且对生意有*更多*可见性。所以我从加日志能力开始，以便更好地支持网站访客——下面我把整个过程都讲给你。这篇博客要做的事是：
 
-1. 创建一个免费的 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号。
+1. 创建一个免费的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号。
 2. 把 [Node.js](https://github.com/nodejs/node) 应用的日志发送到 Grafana Cloud Logs（它由 [Grafana Loki](https://github.com/grafana/loki) 驱动）。
 3. 查询这些日志。
-4. 在 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 里搭几个漂亮的面板。
+4. 在 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 里搭几个漂亮的面板。
 
 ## 环境准备
 
 通常人们是从文件里读日志的。我的网站跑在 Google 的 PaaS 产品 [Firebase](https://firebase.google.com/) 上，所以我拿不到文件系统，我需要一个地方把日志送出去。
 
-我第一个查的是怎么把日志发给 Grafana Loki。官方有一份[受支持的客户端列表](/docs/loki/latest/clients/?pg=blog&plcmt=body-txt)，但那些更适合体量大、可配置性要求高的部署。我跑的是个小网站，需要简单的东西。我没法碰基础设施，所以决定用 JS 的社区客户端之一：[winston-loki](https://github.com/JaniAnttonen/winston-loki)。这个库会把我的日志消息攒成批，再通过 API 发给 Loki。不过你也可以挑任何最适合自己的客户端库。
+我第一个查的是怎么把日志发给 Grafana Loki。官方有一份[受支持的客户端列表](https://grafana.com/docs/loki/latest/clients/?pg=blog&plcmt=body-txt)，但那些更适合体量大、可配置性要求高的部署。我跑的是个小网站，需要简单的东西。我没法碰基础设施，所以决定用 JS 的社区客户端之一：[winston-loki](https://github.com/JaniAnttonen/winston-loki)。这个库会把我的日志消息攒成批，再通过 API 发给 Loki。不过你也可以挑任何最适合自己的客户端库。
 
 ## 创建 Grafana Cloud 账号
 
-先从最前面的做起：注册一个免费的 [Grafana Cloud](/auth/sign-up/create-user?pg=blog&plcmt=body-txt) 账号。我是用 Google 账号登录注册的。然后在 Grafana Cloud 门户里点击 **Send logs**。
+先从最前面的做起：注册一个免费的 [Grafana Cloud](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt) 账号。我是用 Google 账号登录注册的。然后在 Grafana Cloud 门户里点击 **Send logs**。
 
 拿到你这个唯一的 URL，之后就用它通过 API 发日志。它长这样：`https://197263:<Your Grafana.com API Key>@logs-prod-eu-west-0.grafana.net/loki/api/v1/push`
 
@@ -232,8 +232,7 @@ bootstrap()
 
 下图是这条链路上日志从产生到被查询的完整走向：
 
-{{< figure src="/images/posts/grafana/964-how-to-configure-grafana-loki-with-a-node-js-e-commerce-app/01-logging-pipeline.svg"
-    caption="请求进入 Express 后由两个中间件补上耗时与错误信息，winston-loki 攒批推送，落到 Grafana Cloud Logs 后再由 Explore 与面板消费。" >}}
+![请求进入 Express 后由两个中间件补上耗时与错误信息，winston-loki 攒批推送，落到 Grafana Cloud Logs 后再由 Explore 与面板消费。](/images/posts/grafana/964-how-to-configure-grafana-loki-with-a-node-js-e-commerce-app/01-logging-pipeline.svg)
 
 回到 Grafana Explore，我们可以开始用 LogQL 翻日志了。
 
@@ -241,7 +240,7 @@ bootstrap()
 
 ## 在 Grafana Cloud 里查询日志
 
-在 Grafana Explore 里，你可以用 [LogQL](/docs/loki/latest/logql/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text)——Grafana Loki 那套受 PromQL 启发的查询语言——轻松地在日志里穿行。我们试几个例子：
+在 Grafana Explore 里，你可以用 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text)——Grafana Loki 那套受 PromQL 启发的查询语言——轻松地在日志里穿行。我们试几个例子：
 
 - 取出选定时间范围内的全部日志。
 
@@ -253,7 +252,7 @@ bootstrap()
 
 > 💡 **译注**：这里是 Loki 最容易被人低估的一步——LogQL 不只是「grep 日志」，它有一整套 metrics query：用 `count_over_time({origin="api"} [5m])` 这类区间函数把日志行按时间窗口计数，再套 `sum by (url)` 之类的聚合，就得到和 Prometheus 一模一样的时间序列。这正是下一步那个 dashboard 能画出「Orders placed」「New user registrations」的原因：没有额外埋点，指标是从日志里算出来的。
 
-[LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 非常强大，一旦你理解了它的语法和能力，想怎么过滤日志都行。另外还有一个新的 [Grafana Loki 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text)，是我们在 [Grafana 9](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 里推出的，它帮用户编写、编辑并理解简单和复杂的查询——不需要任何 LogQL 经验。
+[LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 非常强大，一旦你理解了它的语法和能力，想怎么过滤日志都行。另外还有一个新的 [Grafana Loki 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text)，是我们在 [Grafana 9](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=how-to-configure-grafana-loki-with-a-node-js-e-commerce-app&plcmt=in-text) 里推出的，它帮用户编写、编辑并理解简单和复杂的查询——不需要任何 LogQL 经验。
 
 ## 搭几个漂亮的 Grafana dashboard
 
@@ -263,11 +262,11 @@ bootstrap()
 
 ![作者的 Grafana dashboard：Business 与 Performance 两块](https://a-us.storyblok.com/f/1022730/4a305b60c0/grafana-loki-nodejs-dashboard.png/m/filters:format(webp):quality(90)/)
 
-我有一个 Business 区块，用 [stat panels](/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt) 展示所选时间范围内的「已下订单数」和「新用户注册数」。
+我有一个 Business 区块，用 [stat panels](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt) 展示所选时间范围内的「已下订单数」和「新用户注册数」。
 
-我的 Performance 区块展示请求数与延迟，我还打算后续[创建告警](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)，一旦出问题就收到通知。
+我的 Performance 区块展示请求数与延迟，我还打算后续[创建告警](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=blog&plcmt=body-txt)，一旦出问题就收到通知。
 
-我还开启了 [Synthetic Monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，于是白得了一个开箱即用的 dashboard，展示网站的健康状况。
+我还开启了 [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，于是白得了一个开箱即用的 dashboard，展示网站的健康状况。
 
 ![Synthetic Monitoring 自带的应用健康看板](https://a-us.storyblok.com/f/1022730/c0941a3c32/grafana-loki-nodejs-app-synthetic-monitoring.png/m/filters:format(webp):quality(90)/)
 
@@ -277,7 +276,7 @@ bootstrap()
 
 希望这篇文章能帮你快速从自己的 Node.js 应用里拿到有用的洞察——并因此享受到甜美的回报。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最省事的方式。我们有一个慷慨的永久免费额度，以及适配各种场景的付费方案。* *[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、追踪和 dashboard 最省事的方式。我们有一个慷慨的永久免费额度，以及适配各种场景的付费方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ## 总结
 

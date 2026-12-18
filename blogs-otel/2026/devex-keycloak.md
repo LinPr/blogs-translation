@@ -27,7 +27,7 @@
 
 ## 原生集成何时胜过 agent：来自 Java 世界的经验
 
-显而易见的第一步是 [OpenTelemetry Java agent](/docs/zero-code/java/agent/)——一种零代码方案，在启动时挂载并即时改写字节码，从而为任意 JVM 应用引入 tracing。它让团队能够快速探索 OpenTelemetry 的各项特性，但代价立刻显现：对 Keycloak 来说，本来近乎瞬时的启动被 agent 拖长了数十秒。这并非 Keycloak 独有。agent 必须扫描、并可能转换应用加载的每一个类，agent 维护者[已确认这种启动开销是该方案固有的](https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/8629)，用户报告的启动时间增幅约为三分之一。
+显而易见的第一步是 [OpenTelemetry Java agent](https://opentelemetry.io/docs/zero-code/java/agent/)——一种零代码方案，在启动时挂载并即时改写字节码，从而为任意 JVM 应用引入 tracing。它让团队能够快速探索 OpenTelemetry 的各项特性，但代价立刻显现：对 Keycloak 来说，本来近乎瞬时的启动被 agent 拖长了数十秒。这并非 Keycloak 独有。agent 必须扫描、并可能转换应用加载的每一个类，agent 维护者[已确认这种启动开销是该方案固有的](https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/8629)，用户报告的启动时间增幅约为三分之一。
 
 > 💡 **译注**：Java agent 的「零代码」来自 `-javaagent` 参数——JVM 启动时加载 agent，由它在类加载阶段用字节码插桩改写每个类。功能上很省事，但这份全量扫描/改写的开销落在启动路径上。原生框架集成（如 Quarkus 扩展）通常在构建期或框架初始化期完成埋点，因此没有这份运行时成本。
 
@@ -85,7 +85,7 @@ spec:
 
 关于这些功能的完整搭建指南，请参考 Keycloak 官方文档中的 [telemetry](https://www.keycloak.org/observability/telemetry) 与 [tracing](https://www.keycloak.org/observability/tracing)。
 
-![Jaeger UI 展示一条 Keycloak trace，其中包含 HTTP 请求、认证流程与数据库查询的 span](jaeger-tracing.png)
+![Jaeger UI 展示一条 Keycloak trace，其中包含 HTTP 请求、认证流程与数据库查询的 span](<https://opentelemetry.io/blog/2026/devex-keycloak/jaeger-tracing.png)
 
 _图片来源：[Keycloak tracing 指南](https://www.keycloak.org/observability/tracing)。_
 
@@ -110,7 +110,7 @@ Pull（Prometheus）                            Push（OTLP）
 
 ## 痛点与社区需求
 
-展望未来，社区明确呼吁更多的标准化和更好的工具。对 Keycloak 来说，身份提供方（identity provider）缺少标准化的[语义约定（semantic conventions）](/docs/specs/semconv/)，意味着只能依赖自定义前缀，这对期待整个生态保持一致性的用户来说是一种摩擦。
+展望未来，社区明确呼吁更多的标准化和更好的工具。对 Keycloak 来说，身份提供方（identity provider）缺少标准化的[语义约定（semantic conventions）](https://opentelemetry.io/docs/specs/semconv/)，意味着只能依赖自定义前缀，这对期待整个生态保持一致性的用户来说是一种摩擦。
 
 Martin Bartoš 强调，对非专家而言入门门槛依然很高：
 

@@ -44,8 +44,7 @@ Flux CD 另一个很有意思的地方是，人们可能在不知情的情况下
 
 这张图的关键在于「什么算进 Flux」，把它摊开就更清楚了：
 
-{{< figure src="/images/posts/cncf/623-gitops-goes-mainstream-flux-cd-boasts-largest-ecosystem/01-flux-ecosystem.svg"
-    caption="Flux 生态的三种计入方式：自报直接使用、被其他平台嵌入（用户并不自知）、以及生态 operator 与扩展。口径不同，排名会变；这也是「最大生态」这一说法需要附加说明的原因。" >}}
+![Flux 生态的三种计入方式：自报直接使用、被其他平台嵌入（用户并不自知）、以及生态 operator 与扩展。口径不同，排名会变；这也是「最大生态」这一说法需要附加说明的原因。](/images/posts/cncf/623-gitops-goes-mainstream-flux-cd-boasts-largest-ecosystem/01-flux-ecosystem.svg)
 
 要说清楚：这只是一个样本。更大的图景是——GitOps 已经成为主流！
 

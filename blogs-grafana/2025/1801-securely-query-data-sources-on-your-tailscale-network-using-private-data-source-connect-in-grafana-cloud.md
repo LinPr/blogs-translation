@@ -21,7 +21,7 @@
 
 ---
 
-[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 已经能让你通过 [Private Data Source Connect（PDC）](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)安全地查询私有数据源——这套方案用于在 Grafana Cloud 实例（或 stack）与私有网络中受保护的数据源之间建立私密、安全的连接。PDC 让你轻松享受 Grafana Cloud 的便利与特性，同时仍能访问你的全部数据，无论它在哪。
+[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 已经能让你通过 [Private Data Source Connect（PDC）](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=blog&plcmt=body-txt)安全地查询私有数据源——这套方案用于在 Grafana Cloud 实例（或 stack）与私有网络中受保护的数据源之间建立私密、安全的连接。PDC 让你轻松享受 Grafana Cloud 的便利与特性，同时仍能访问你的全部数据，无论它在哪。
 
 今天，PDC 变得更强、更灵活。我们很高兴分享 **[Tailscale](https://tailscale.com/) 与 Grafana Cloud 之间新的集成**——它让你能直接从 Grafana Cloud stack 查询 Tailscale 网络上的数据源。
 
@@ -44,18 +44,18 @@ Tailscale 让你通过直接连接用户、设备与资源来创建一个安全�
 下面细看这个集成提供了什么。
 
 1. **安全且私密的数据访问**：借助 Tailscale，查询私有数据源可以保持私密——不需要向公网开放任何端点。Grafana Cloud 可以代表你临时加入你的 tailnet，并安全地查询 tailnet 内的数据源。由于 Grafana Cloud stack 与 tailnet 之间的所有流量都加密，数据保持安全。你还能享用 Tailscale 强大的访问控制机制，也就是说你的 Grafana Cloud stack 只能访问你需要的那些端点。
-2. **简化配置、降低运维开销**：使用 Tailscale 的 Private Data Source Connect 是运行 [PDC agent](/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text#private-data-source-connect-pdc-concepts) 的一种更简单替代方案。要连接 tailnet 上的数据源，你只需用 [MagicDNS](https://tailscale.com/kb/1081/magicdns) 填入数据源的 [tailnet 地址](https://tailscale.com/kb/1015/100.x-addresses)或机器名，并提供 Tailscale auth key。你无需承担运维 PDC agent、监控其连接状态的开销。连接私有 tailnet 上的内部数据源变得直截了当，而且借助 Grafana Cloud，你获得的是一个全托管的可观测性平台，减少运维负担。
-3. **用 Grafana Cloud 扩展可观测性**：相比自建 stack，Grafana Cloud 提供更高级的可观测性方案与更大的便利性。它让你能利用 [Prometheus](https://prometheus.io/)、[Grafana Loki](/oss/loki/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text) 与 [Grafana Tempo](/oss/tempo/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text) 等开源工具的能力，而无需自行安装或维护它们的开销。使用 Grafana Cloud 也意味着你不必把 Grafana 服务器暴露到互联网上，也不必为远程访问维护反向代理。你可以从任何地方查询私有网络中的数据源，且不牺牲安全——这使它非常适合分布式团队与远程办公。
+2. **简化配置、降低运维开销**：使用 Tailscale 的 Private Data Source Connect 是运行 [PDC agent](https://grafana.com/docs/grafana-cloud/connect-externally-hosted/private-data-source-connect/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text#private-data-source-connect-pdc-concepts) 的一种更简单替代方案。要连接 tailnet 上的数据源，你只需用 [MagicDNS](https://tailscale.com/kb/1081/magicdns) 填入数据源的 [tailnet 地址](https://tailscale.com/kb/1015/100.x-addresses)或机器名，并提供 Tailscale auth key。你无需承担运维 PDC agent、监控其连接状态的开销。连接私有 tailnet 上的内部数据源变得直截了当，而且借助 Grafana Cloud，你获得的是一个全托管的可观测性平台，减少运维负担。
+3. **用 Grafana Cloud 扩展可观测性**：相比自建 stack，Grafana Cloud 提供更高级的可观测性方案与更大的便利性。它让你能利用 [Prometheus](https://prometheus.io/)、[Grafana Loki](https://grafana.com/oss/loki/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text) 与 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=securely-query-data-sources-on-your-tailscale-network-using-private-data-source-connect-in-grafana-cloud&plcmt=in-text) 等开源工具的能力，而无需自行安装或维护它们的开销。使用 Grafana Cloud 也意味着你不必把 Grafana 服务器暴露到互联网上，也不必为远程访问维护反向代理。你可以从任何地方查询私有网络中的数据源，且不牺牲安全——这使它非常适合分布式团队与远程办公。
 
 ## 了解更多并开始使用
 
 [Tailscale 与 Grafana Cloud 集成](https://tailscale.com/blog/grafana-integration-secure-data-sources)目前处于私有预览，所以目前我们建议只在非生产 stack 上使用。你可以[注册](https://forms.gle/ZyG714ABiUq4Auiv8)私有预览，我们会联系符合条件的用户进行上线引导。如果你不在首批名单里也别担心；等该特性准备好进入公开预览，我们会给你发邮件。
 
-想进一步了解 PDC，请查看我们的 [Private Data Source Connect 文档](/docs/grafana-cloud/private-data-source-connect/?pg=blog&plcmt=body-txt)。
+想进一步了解 PDC，请查看我们的 [Private Data Source Connect 文档](https://grafana.com/docs/grafana-cloud/private-data-source-connect/?pg=blog&plcmt=body-txt)。
 
 *Tailscale 是一个"身份优先"的连接方案，能在任何网络或环境中安全地连接人、机器与服务。想进一步了解 Tailscale 如何简化你的网络访问，请访问 [tailscale.com](http://tailscale.com)。*
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等最简单的方式。我们提供慷慨的永久免费额度，以及适用于各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

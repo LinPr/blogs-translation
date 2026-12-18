@@ -147,8 +147,7 @@ time                   level description   location       pH   water_level
 
 下图把九项差异按「InfluxQL 隐式约定 → SQL 显式写法」逐条对齐，并标出哪些只是改写、哪些真的改变了语义：
 
-{{< figure src="/images/posts/cncf/867-sql-simplifies-tsdb-how-to-migrate-from-influxql-to-sql/01-mapping.svg"
-    caption="InfluxQL 到 SQL 的迁移映射：左列是 InfluxQL 的隐式约定，右列是 SQL 里必须显式写出的等价形式，中间一列标注差异项；橙色项是真的改变了语义、结果会不同，灰色项只是语法改写。" >}}
+![InfluxQL 到 SQL 的迁移映射：左列是 InfluxQL 的隐式约定，右列是 SQL 里必须显式写出的等价形式，中间一列标注差异项；橙色项是真的改变了语义、结果会不同，灰色项只是语法改写。](/images/posts/cncf/867-sql-simplifies-tsdb-how-to-migrate-from-influxql-to-sql/01-mapping.svg)
 
 ### 时间戳列
 
@@ -230,8 +229,7 @@ SQL 标准不区分数据列与标签列，把它们都当作普通列处理。�
 
 InfluxQL 与 SQL 在标识符用法上的差异示例如下：
 
-{{< figure src="/images/posts/cncf/867-sql-simplifies-tsdb-how-to-migrate-from-influxql-to-sql/02-identifiers.svg"
-    caption="标识符规则对比：InfluxQL 强制双引号且大小写敏感；SQL 允许裸标识符并按方言折叠大小写（MySQL/PostgreSQL 行为不同），写迁移脚本时这是最容易静默出错的一处。" >}}
+![标识符规则对比：InfluxQL 强制双引号且大小写敏感；SQL 允许裸标识符并按方言折叠大小写（MySQL/PostgreSQL 行为不同），写迁移脚本时这是最容易静默出错的一处。](/images/posts/cncf/867-sql-simplifies-tsdb-how-to-migrate-from-influxql-to-sql/02-identifiers.svg)
 
 ### JOIN
 

@@ -23,13 +23,13 @@
 
 TimescaleDB 是一个打包成 Postgres 扩展的开源数据库，它支持时序，但「看起来就像是纯 Postgres」，Timescale 产品负责人 Diana Hsieh 说。「所以你能用上整个生态：Postgres 里启用的所有函数——比如 JSON 索引、关系表、post JSON——都能和 Timescale 一起工作。」
 
-去年，Timescale 把 PostgreSQL 查询构建器贡献给了 Grafana v5.3。[PostgreSQL 数据源](/docs/features/datasources/postgres/?pg=how-postgresql-and-grafana-can-improve-monitoring-together&plcmt=in-text)的新可视化查询编辑器让用户更容易探索时序数据，因为它改善了 PostgreSQL 中所存数据的可发现性。用户可以用下拉菜单、在有效选项的约束下构造查询，也可以用宏来表达时序特有的功能。
+去年，Timescale 把 PostgreSQL 查询构建器贡献给了 Grafana v5.3。[PostgreSQL 数据源](https://grafana.com/docs/features/datasources/postgres/?pg=how-postgresql-and-grafana-can-improve-monitoring-together&plcmt=in-text)的新可视化查询编辑器让用户更容易探索时序数据，因为它改善了 PostgreSQL 中所存数据的可发现性。用户可以用下拉菜单、在有效选项的约束下构造查询，也可以用宏来表达时序特有的功能。
 
 「我们当初决定做这个东西，是因为它真的能让 SQL 水平参差不齐的人都更容易写出查询，而不只是照顾高级用户，」Hsieh 在 [GrafanaCon](https://www.grafanacon.org/) 上对听众说。
 
 这个查询构建器允许用户自动填充不同的列，于是「那些更多做 devops、也许只会写 PromQL 的人，也能用一个看起来更眼熟的查询编辑器，」Hsieh 解释。
 
-这个工具还会反映每个 Grafana 实例被赋予的权限。「用户可以知道自己在某个数据库里能查哪张表，而不必真的了解底层数据库里的 schema 长什么样，」Hsieh 说。（关于查询构建器的更多特性，可以看[这篇博客](/blog/2018/10/15/make-time-series-exploration-easier-with-the-postgresql/timescaledb-query-editor/?pg=how-postgresql-and-grafana-can-improve-monitoring-together&plcmt=in-text)。）
+这个工具还会反映每个 Grafana 实例被赋予的权限。「用户可以知道自己在某个数据库里能查哪张表，而不必真的了解底层数据库里的 schema 长什么样，」Hsieh 说。（关于查询构建器的更多特性，可以看[这篇博客](https://grafana.com/blog/2018/10/15/make-time-series-exploration-easier-with-the-postgresql/timescaledb-query-editor/?pg=how-postgresql-and-grafana-can-improve-monitoring-together&plcmt=in-text)。）
 
 但 SQL 对时序监控系统来说，到底是不是一个可行的方案？在 GrafanaCon 上，Hsieh 在她的演讲里[把围绕 SQL 的疑虑逐一驳掉了](https://www.youtube.com/watch?v=14njJrtsB_M&list=PLDGkOdUX1UjqKc3ryyoSpWZvs7yktklQr&index=36)。
 
@@ -73,7 +73,7 @@ Hsieh 承认，这是「房间里的大象」。
 
 下图对比「整表一个索引」与「按时间切 chunk」两种组织方式对写入路径的影响。
 
-{{< figure src="/images/posts/grafana/202-how-postgresql-and-grafana-can-improve-monitoring-together/01-compare.svg" caption="左侧是「整表一个索引」的退化路径，右侧是按时间切 chunk 后的写入路径；差别不在语言，而在索引建在哪一级。" >}}
+![左侧是「整表一个索引」的退化路径，右侧是按时间切 chunk 后的写入路径；差别不在语言，而在索引建在哪一级。](/images/posts/grafana/202-how-postgresql-and-grafana-can-improve-monitoring-together/01-compare.svg)
 
 用 Timescale 时，如果用户往一张表里写，底层会自动发生分区。如果来的是时序查询，它会走一个为时序优化的查询规划器；而如果你写的是标准 SQL，它就走标准的 SQL 查询路径。
 

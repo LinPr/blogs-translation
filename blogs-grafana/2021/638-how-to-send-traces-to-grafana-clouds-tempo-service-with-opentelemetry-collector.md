@@ -20,7 +20,7 @@
 
 ---
 
-作为一家开源公司，我们理解开放标准和互操作性的价值。这对 [Grafana Cloud](/products/cloud/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text) 和我们用于 trace 的托管 Tempo 服务同样成立，后者目前处于 beta 阶段。
+作为一家开源公司，我们理解开放标准和互操作性的价值。这对 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text) 和我们用于 trace 的托管 Tempo 服务同样成立，后者目前处于 beta 阶段。
 
 [Grafana Agent](https://github.com/grafana/agent) 让向 Grafana Cloud 发送 trace 变得简单，但它不是必需的。事实上，Grafana Cloud 的 Tempo 服务对外暴露的是一个符合标准的 gRPC 端点，它遵循 [Open Telemetry TraceService](https://github.com/open-telemetry/opentelemetry-proto/blob/e62655731f02540dd57785f1e7d0126ee9e1bcc4/opentelemetry/proto/collector/trace/v1/trace_service.proto#L29)，并使用 HTTP Basic 认证。任何能用正确的 HTTP header 调用这个端点的工具，都可以发送 trace。
 
@@ -103,8 +103,7 @@ HotROD demo 通过环境变量指向 collector；collector 的配置文件被挂
 
 下图是这条链路的样子：
 
-{{< figure src="/images/posts/grafana/638-how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector/01-trace-path.svg"
-    caption="trace 的三跳路径：HotROD 以 Jaeger Thrift compact 发到 Collector 的 6831 端口，Collector 用 jaeger receiver 收、batch processor 攒批、otlp exporter 以 gRPC + Basic 认证发往 Grafana Cloud Tempo 的 443 端口。" >}}
+![trace 的三跳路径：HotROD 以 Jaeger Thrift compact 发到 Collector 的 6831 端口，Collector 用 jaeger receiver 收、batch processor 攒批、otlp exporter 以 gRPC + Basic 认证发往 Grafana Cloud Tempo 的 443 端口。](/images/posts/grafana/638-how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector/01-trace-path.svg)
 
 ## 查看一条 trace
 
@@ -120,9 +119,9 @@ hotrod_1     | … Dispatch successful     ... "trace_id": "32f2c9dcb3456820"...
 
 ## 收尾
 
-这篇文章里我们看到 Grafana Cloud 如何借助行业标准提供高度灵活性，让你使用顺手的工具。如果你已经在用 Grafana Agent，或者想进一步了解它，可以看我们之前关于[开始发送 trace](/blog/2020/11/17/tracing-with-the-grafana-cloud-agent-and-grafana-tempo/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)和给 [Java](/blog/2021/02/03/auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)、[.NET](/blog/2021/02/11/instrumenting-a-.net-web-api-using-opentelemetry-tempo-and-grafana-cloud/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text) 应用做插桩的博客。
+这篇文章里我们看到 Grafana Cloud 如何借助行业标准提供高度灵活性，让你使用顺手的工具。如果你已经在用 Grafana Agent，或者想进一步了解它，可以看我们之前关于[开始发送 trace](https://grafana.com/blog/2020/11/17/tracing-with-the-grafana-cloud-agent-and-grafana-tempo/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)和给 [Java](https://grafana.com/blog/2021/02/03/auto-instrumenting-a-java-spring-boot-application-for-traces-and-logs-using-opentelemetry-and-grafana-tempo/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)、[.NET](https://grafana.com/blog/2021/02/11/instrumenting-a-.net-web-api-using-opentelemetry-tempo-and-grafana-cloud/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text) 应用做插桩的博客。
 
-想试用我们的托管 Tempo 服务 beta，可以[免费注册 Grafana Cloud](/signup/cloud/connect-account?pg=blog&plcmt=in-text)。Grafana Cloud 是开始观察 metrics、logs、traces 和 dashboard 最简便的方式，我们[有免费和付费方案](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)适配各种使用场景。
+想试用我们的托管 Tempo 服务 beta，可以[免费注册 Grafana Cloud](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)。Grafana Cloud 是开始观察 metrics、logs、traces 和 dashboard 最简便的方式，我们[有免费和付费方案](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-to-send-traces-to-grafana-clouds-tempo-service-with-opentelemetry-collector&plcmt=in-text)适配各种使用场景。
 
 ---
 

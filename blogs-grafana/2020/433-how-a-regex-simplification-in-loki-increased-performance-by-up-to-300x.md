@@ -20,11 +20,11 @@
 
 ---
 
-去年我们把 [Loki](/oss/loki/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 升为 GA 版本时，已经有 137 位以上的贡献者提交了 1000 多次贡献。在它被证明足够稳定——我们自己的 ops 集群每月用它存储 40TB、5000 亿行日志——之后，我们也把托管版 Loki 加进了 [Grafana Cloud](/products/cloud/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 的产品线。
+去年我们把 [Loki](https://grafana.com/oss/loki/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 升为 GA 版本时，已经有 137 位以上的贡献者提交了 1000 多次贡献。在它被证明足够稳定——我们自己的 ops 集群每月用它存储 40TB、5000 亿行日志——之后，我们也把托管版 Loki 加进了 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 的产品线。
 
 不过有一个问题反复冒出来，尤其是在用 Go 写应用的开发者中间：[regex 包很慢](https://github.com/golang/go/issues/26623)。
 
-我们的目标一直是让 [Loki](/categories/loki/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 不只是省钱，也要高效，所以我们决定正面解决这个问题。这篇博客会拆解速度问题的根因，以及 Grafana Labs 团队如何找到一条变通路径来提升 Loki 的整体性能。
+我们的目标一直是让 [Loki](https://grafana.com/categories/loki/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 不只是省钱，也要高效，所以我们决定正面解决这个问题。这篇博客会拆解速度问题的根因，以及 Grafana Labs 团队如何找到一条变通路径来提升 Loki 的整体性能。
 
 ## 问题
 
@@ -60,11 +60,11 @@ Go 团队最初预期更多工程师会把这个包用于生产服务——在�
 
 字节比较不仅提升了原包的性能、压低了成本，也没有牺牲 Go 团队实现的原有安全措施，因为我们不需要替换 Loki 里的 regex 包。
 
-{{< figure src="/images/posts/grafana/433-how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/01-regex-path.svg" caption="同一个 `|~` 过滤器在 Loki 里有两条执行路径：能简化成字面量子串就走 `bytes.Contains`，不能简化才落回 Go 的 `regexp` 引擎。" >}}
+![同一个 `|~` 过滤器在 Loki 里有两条执行路径：能简化成字面量子串就走 `bytes.Contains`，不能简化才落回 Go 的 `regexp` 引擎。](/images/posts/grafana/433-how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x/01-regex-path.svg)
 
 ## 结果
 
-对 `{namespace="loki-dev"}` 加 `|~ "foo|bar"` 跑 24 小时范围的查询，[Loki v1.4.0](/blog/2020/04/01/loki-v1.4.0-released-with-query-statistics-and-up-to-300x-regex-optimization/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 引入正则简化之后，结果从 11.5s 降到 1.5s。
+对 `{namespace="loki-dev"}` 加 `|~ "foo|bar"` 跑 24 小时范围的查询，[Loki v1.4.0](https://grafana.com/blog/2020/04/01/loki-v1.4.0-released-with-query-statistics-and-up-to-300x-regex-optimization/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 引入正则简化之后，结果从 11.5s 降到 1.5s。
 
 > 有些正则在行过滤上很慢，特别是 `{app="foo"} |~ "err|panic"` 这类选择分支。我深入看了 golang 的 regexp/syntax 包，找到了把它们简化用于行过滤的办法。结果说明一切：[pic.twitter.com/19R0r5QLVR](http://pic.twitter.com/19R0r5QLVR)
 >
@@ -76,7 +76,7 @@ Go 团队最初预期更多工程师会把这个包用于生产服务——在�
 
 未来我们想做的一件事，是把 [这个 PR](https://github.com/grafana/loki/pull/1787) 里的工作抽出来，做成一个整个生态都能用的包。我们希望任何在跑「只做过滤、不需要取值」的项目的人，也能用上这份工作。
 
-我们还在 [GrafanaCONline 2020](/blog/2020/06/01/grafanaconline-recap-grafana-7-0-prometheus-deep-dives-loki-future-electric-cars-wine-waste-and-more/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 上分享了我们对 [Loki 未来的构想](/go/grafanaconline/loki-future/?isource=blog&pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text)，其中提到了团队的一些长期目标和非目标、我们想加哪些特性，以及围绕 LogQL 查询语言的活跃讨论和计划。你可以[在这里](/go/grafanaconline/loki-future/?isource=blog&pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text)看这场演讲的录像。
+我们还在 [GrafanaCONline 2020](https://grafana.com/blog/2020/06/01/grafanaconline-recap-grafana-7-0-prometheus-deep-dives-loki-future-electric-cars-wine-waste-and-more/?pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text) 上分享了我们对 [Loki 未来的构想](https://grafana.com/go/grafanaconline/loki-future/?isource=blog&pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text)，其中提到了团队的一些长期目标和非目标、我们想加哪些特性，以及围绕 LogQL 查询语言的活跃讨论和计划。你可以[在这里](https://grafana.com/go/grafanaconline/loki-future/?isource=blog&pg=how-a-regex-simplification-in-loki-increased-performance-by-up-to-300x&plcmt=in-text)看这场演讲的录像。
 
 ## 总结
 

@@ -20,11 +20,11 @@
 
 ---
 
-> 该面板目前处于 alpha 版本，仍在开发中。要按现状使用它，你需要修改配置文件，在 `panels` 段里设置 `enable_alpha = true`。更多信息见这个[页面](/docs/grafana/latest/setup-grafana/configure-grafana/?pg=introducing-the-xyz-chart-a-three-dimensional-way-to-visualize-your-data-in-grafana&plcmt=in-text#enable_alpha?pg=blog&plcmt=body-txt)。
+> 该面板目前处于 alpha 版本，仍在开发中。要按现状使用它，你需要修改配置文件，在 `panels` 段里设置 `enable_alpha = true`。更多信息见这个[页面](https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/?pg=introducing-the-xyz-chart-a-three-dimensional-way-to-visualize-your-data-in-grafana&plcmt=in-text#enable_alpha?pg=blog&plcmt=body-txt)。
 
-二维图形是可观测性领域可视化数据的事实标准，而 Grafana 很擅长用这种方式画图。针对不同类型的数据有不同的面板可用，我们最近还发布了 [XY chart](/grafana/plugins/xychart/?pg=blog&plcmt=body-txt)，用来呈现两个变量之间的关系。
+二维图形是可观测性领域可视化数据的事实标准，而 Grafana 很擅长用这种方式画图。针对不同类型的数据有不同的面板可用，我们最近还发布了 [XY chart](https://grafana.com/grafana/plugins/xychart/?pg=blog&plcmt=body-txt)，用来呈现两个变量之间的关系。
 
-但这让我们开始思考：如果再增加一个能找出三个变量之间联系的图表，是否也能带来价值？我们认为可以，这就是我们推出交互式 [XYZ chart](/grafana/plugins/grafana-xyzchart-panel/?pg=blog&plcmt=body-txt) 插件的原因。
+但这让我们开始思考：如果再增加一个能找出三个变量之间联系的图表，是否也能带来价值？我们认为可以，这就是我们推出交互式 [XYZ chart](https://grafana.com/grafana/plugins/grafana-xyzchart-panel/?pg=blog&plcmt=body-txt) 插件的原因。
 
 过去，三维图表常因为太难解读而不受待见。但我们相信，只要有合适的设计、放在合适的场景里，它就能成为可视化数据的一件强力工具。确实存在适合这类图表的场景，而我们认为 Grafana 正是放它的合适位置。
 
@@ -40,7 +40,7 @@
 
 ## 如何使用 XYZ chart
 
-在 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 里用 XYZ chart 非常简单。它会根据给定数据自动尝试匹配所需的 X、Y、Z 字段，方式是挑出它找到的前三个数值字段。在 `Auto` 模式下，你可以指定某一个字段表示 X 值，另外两个维度则由接下来找到的数值字段自动填充。
+在 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 里用 XYZ chart 非常简单。它会根据给定数据自动尝试匹配所需的 X、Y、Z 字段，方式是挑出它找到的前三个数值字段。在 `Auto` 模式下，你可以指定某一个字段表示 X 值，另外两个维度则由接下来找到的数值字段自动填充。
 
 为了做更细粒度的设置，用户可以切到 `Manual` 模式，逐个指定每个维度对应哪个字段。
 

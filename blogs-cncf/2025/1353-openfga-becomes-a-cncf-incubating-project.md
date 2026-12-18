@@ -29,8 +29,7 @@
 
 下图是一次授权检查经过的环节：
 
-{{< figure src="/images/posts/cncf/1353-openfga-becomes-a-cncf-incubating-project/01-check-path.svg"
-    caption="SDK 把问题发给 OpenFGA server，server 按已存储的授权模型对关系元组求值，元组本身落在可替换的存储适配器里。" >}}
+![SDK 把问题发给 OpenFGA server，server 按已存储的授权模型对关系元组求值，元组本身落在可替换的存储适配器里。](/images/posts/cncf/1353-openfga-becomes-a-cncf-incubating-project/01-check-path.svg)
 
 > 💡 **译注**：ReBAC 与 RBAC 的根本差别在「权限挂在谁身上」。RBAC 把权限挂在角色上，问的是「你这个角色能不能读」；ReBAC 直接把权限表达成图上的路径，问的是「你和这份文档之间有没有一条 `viewer` 的边」——可以是直接授予，也可以是「你是这个 team 的 member，team 是 folder 的 owner，folder 是 document 的 parent」。后者能自然表达「分享给某个人」这种 RBAC 需要爆炸式建角色的场景，代价是每次判断都要在图上求值，所以缓存和查询能力（`ListObjects`）才成了生产可用的关键。
 

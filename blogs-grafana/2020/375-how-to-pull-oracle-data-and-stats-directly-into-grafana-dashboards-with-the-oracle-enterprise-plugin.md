@@ -23,9 +23,9 @@
 
 > *本文已更新，以反映 Oracle data source 对 Grafana Cloud 用户开放情况的变化。*
 
-*你好！我是 Grafana Labs 解决方案工程团队的 Eldin Nikocevic。在之前的文章里，你可能读过 Grafana 的 [Splunk](/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text) 或 [ServiceNow](/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text) 插件。本周的文章里，我来介绍 [Aengus Rooney](/blog/2019/12/13/meet-the-grafana-labs-team-aengus-rooney/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text)，由他来讲我们的 Oracle Enterprise 数据源。—— Eldin*
+*你好！我是 Grafana Labs 解决方案工程团队的 Eldin Nikocevic。在之前的文章里，你可能读过 Grafana 的 [Splunk](https://grafana.com/blog/2020/02/18/everything-you-need-to-know-about-the-splunk-plugin-for-grafana/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text) 或 [ServiceNow](https://grafana.com/blog/2020/02/03/introducing-the-new-servicenow-plugin-for-grafana/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text) 插件。本周的文章里，我来介绍 [Aengus Rooney](https://grafana.com/blog/2019/12/13/meet-the-grafana-labs-team-aengus-rooney/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text)，由他来讲我们的 Oracle Enterprise 数据源。—— Eldin*
 
-Grafana 的[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)是扩展 Grafana 面板与数据源的一条快捷通道。借助 GoLang 的 oci8 库，[Oracle 数据源插件](/grafana/plugins/grafana-oracle-datasource/?pg=blog&plcmt=body-txt)让你把 Oracle 的数据和指标直接拉进 Grafana 面板——不必把数据抽取并加载到「又一个数据仓库」——这意味着你既可以孤立地看单个数据库的数据，也可以把它与其他数据源混合（例如其他 Oracle 库、其他数据库技术、MSSQL、MySQL、Maria、Postgres、RDS 等）。这样一来，几分钟内就能发现并可视化数据中的相关性与协变性。
+Grafana 的[插件](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)是扩展 Grafana 面板与数据源的一条快捷通道。借助 GoLang 的 oci8 库，[Oracle 数据源插件](https://grafana.com/grafana/plugins/grafana-oracle-datasource/?pg=blog&plcmt=body-txt)让你把 Oracle 的数据和指标直接拉进 Grafana 面板——不必把数据抽取并加载到「又一个数据仓库」——这意味着你既可以孤立地看单个数据库的数据，也可以把它与其他数据源混合（例如其他 Oracle 库、其他数据库技术、MSSQL、MySQL、Maria、Postgres、RDS 等）。这样一来，几分钟内就能发现并可视化数据中的相关性与协变性。
 
 作为一个过去和很多数据库打过交道的人，我觉得这个插件在易用性、可扩展性，以及实时跨库混合查询上的能力，让它成为分析与可视化工具箱里一件很有力的工具。
 
@@ -43,11 +43,11 @@ Grafana 的[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)是扩展 Grafana �
 
 下面这张图示意一次查询的完整走向：
 
-{{< figure src="/images/posts/grafana/375-how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin/01-query-path.svg" caption="Oracle 查询链路：面板把 SQL 直接发到 Oracle 实例，结果集回到 Grafana 渲染，中间没有 ETL 或数据仓库这一跳。" >}}
+![Oracle 查询链路：面板把 SQL 直接发到 Oracle 实例，结果集回到 Grafana 渲染，中间没有 ETL 或数据仓库这一跳。](/images/posts/grafana/375-how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin/01-query-path.svg)
 
 ## 配置 Oracle 插件
 
-那么，怎么把这一切跑起来？在 Grafana 服务器上[装好 data source](/grafana/plugins/grafana-oracle-datasource/installation/?pg=blog&plcmt=body-txt) 之后，我们需要在 Configuration 区块里把它加进 Grafana 的数据源：`Configuration` => `Datasources` => `Add`。找到 Oracle 数据源，填完连接信息：
+那么，怎么把这一切跑起来？在 Grafana 服务器上[装好 data source](https://grafana.com/grafana/plugins/grafana-oracle-datasource/installation/?pg=blog&plcmt=body-txt) 之后，我们需要在 Configuration 区块里把它加进 Grafana 的数据源：`Configuration` => `Datasources` => `Add`。找到 Oracle 数据源，填完连接信息：
 
 *（注意：安装该 data source 有一些依赖，例如 [Oracle Instant Client](https://www.oracle.com/uk/database/technologies/instant-client/downloads.html)。）*
 
@@ -57,11 +57,11 @@ Grafana 的[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)是扩展 Grafana �
 
 查询编辑器还有一个很好用的 SQL 语句自动补全：
 
-现在，让我们用几个查询来试试这个插件。在插件页面上，[我们提供了一些 macros](/docs/plugins/grafana-oracle-datasource/latest/?pg=blog&plcmt=body-txt)，可以用来简化语法，并支持日期范围过滤这类动态片段。
+现在，让我们用几个查询来试试这个插件。在插件页面上，[我们提供了一些 macros](https://grafana.com/docs/plugins/grafana-oracle-datasource/latest/?pg=blog&plcmt=body-txt)，可以用来简化语法，并支持日期范围过滤这类动态片段。
 
 ## 设置数据库告警
 
-有了 Oracle 数据源和 graph panel，你就能在 Grafana 里设置告警。你可以像下面这个例子那样设置阈值，也可以拖动滑块来基于数据设置告警。更多内容请阅读 [Grafana 中的 unified alerting](/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text)，并查看我们的[文档](/docs/grafana/latest/alerting/rules/?pg=blog&plcmt=body-txt)！
+有了 Oracle 数据源和 graph panel，你就能在 Grafana 里设置告警。你可以像下面这个例子那样设置阈值，也可以拖动滑块来基于数据设置告警。更多内容请阅读 [Grafana 中的 unified alerting](https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/?pg=how-to-pull-oracle-data-and-stats-directly-into-grafana-dashboards-with-the-oracle-enterprise-plugin&plcmt=in-text)，并查看我们的[文档](https://grafana.com/docs/grafana/latest/alerting/rules/?pg=blog&plcmt=body-txt)！
 
 举例来说，对 Blocked Users 或 Sessions 做告警是非常有用的能力，而配置它只要几秒钟！在 panel 的 alert 视图里，把 blocked users 计数设为「大于零」，再设置规则触发时要发出的通知——搞定！
 
@@ -73,11 +73,11 @@ Grafana 的[插件](/grafana/plugins/?pg=blog&plcmt=body-txt)是扩展 Grafana �
 
 ## 了解更多
 
-好了，今天的时间就到这里。Oracle 插件对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用。更多信息或想要上手，请查看 [Oracle 解决方案页面](/solutions/oracle-database/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Oracle&pg=blog&plcmt=body-txt)。
+好了，今天的时间就到这里。Oracle 插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账户或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 授权的用户可用。更多信息或想要上手，请查看 [Oracle 解决方案页面](https://grafana.com/solutions/oracle-database/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=Oracle&pg=blog&plcmt=body-txt)。
 
 也欢迎[在 Twitter 上找我们](https://twitter.com/grafana)，告诉我们你接下来想听哪个插件。祝你面板愉快，下次见！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最简单的途径——**[现在就注册 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Oracle)**，包含无限 metrics、logs、traces 和用户，长期保留，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最简单的途径——**[现在就注册 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=Oracle)**，包含无限 metrics、logs、traces 和用户，长期保留，并可访问一个 Enterprise 插件。*
 
 ---
 

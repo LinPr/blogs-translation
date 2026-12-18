@@ -180,7 +180,7 @@ ORDER BY monthYear ASC
 
 我们预计很多人会好奇这个特性是怎么实现的。请期待很快会有一篇讲内部实现的后续博客。
 
-{{< figure src="/images/posts/clickhouse/blog-0309-clickhouse-release-23-01/01-inverted-index.svg" caption="倒排索引作为跳数索引的工作方式：查询先由索引把 granule 裁剪到候选集，再只对候选 granule 做文本匹配，省掉全表线性扫描。" >}}
+![倒排索引作为跳数索引的工作方式：查询先由索引把 granule 裁剪到候选集，再只对候选 granule 做文本匹配，省掉全表线性扫描。](/images/posts/clickhouse/blog-0309-clickhouse-release-23-01/01-inverted-index.svg)
 
 > 💡 **译注**：把倒排索引做成「跳数索引」而不是独立索引结构，是这里最关键的设计选择。ClickHouse 的数据天然按 granule（默认 8192 行）组织，跳数索引的契约就是「告诉我哪些 granule 不可能命中」，于是倒排索引只需要回答「某个 token 出现在哪些 granule 里」，不必维护行级位置。这解释了为什么它没有短语匹配能力——要知道两个词是否相邻，必须知道每个词在文档里的偏移，而 granule 级的倒排列表把这个信息丢掉了。换来的是索引体积小、可以和 `MergeTree` 的其他跳过索引共用同一套合并与物化流程。
 

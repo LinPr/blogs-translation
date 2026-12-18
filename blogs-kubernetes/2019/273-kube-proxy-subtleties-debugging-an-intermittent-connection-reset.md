@@ -76,8 +76,7 @@ Pod 是有生命周期的、会消失的。绝大多数情况下，人们想要�
 
 *连接重置的包流*
 
-{{< figure src="/images/posts/kubernetes/273-kube-proxy-subtleties-debugging-an-intermittent-connection-reset/01-conntrack-invalid.svg"
-    caption="两条返回路径的分叉点：conntrack 认得包时源地址被改回 Service VIP；标记为 INVALID 时原始 Pod IP 直接漏给客户端，引发 RST。" >}}
+![两条返回路径的分叉点：conntrack 认得包时源地址被改回 Service VIP；标记为 INVALID 时原始 Pod IP 直接漏给客户端，引发 RST。](/images/posts/kubernetes/273-kube-proxy-subtleties-debugging-an-intermittent-connection-reset/01-conntrack-invalid.svg)
 
 ## 如何解决？
 

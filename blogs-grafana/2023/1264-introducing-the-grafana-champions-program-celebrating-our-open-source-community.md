@@ -25,7 +25,7 @@
 
 没有它的[开源社区](https://github.com/grafana/grafana)，Grafana 根本不会存在。我们认为把时间和精力投在致敬贡献者上很重要；过去几个月里，这意味着去思考如何表彰与感谢那些推动社区前行的了不起的人们。
 
-Grafana 开发者关系（Developer Advocacy）团队一直在做这件事，今天我们很高兴宣布 [Grafana Champions 计划](/community/champions/?pg=blog&plcmt=body-txt)正式启动。
+Grafana 开发者关系（Developer Advocacy）团队一直在做这件事，今天我们很高兴宣布 [Grafana Champions 计划](https://grafana.com/community/champions/?pg=blog&plcmt=body-txt)正式启动。
 
 ## 什么是 Grafana Champions 计划？
 
@@ -33,21 +33,21 @@ Grafana 开发者关系（Developer Advocacy）团队一直在做这件事，今
 
 这就是 Grafana Champions 计划背后的动机。Champions 可以担任各种各样的职位，但所有人都共享一个特质：他们是社区的经纬，因为他们已经把参与和帮助他人变成了习惯。他们是那种你一看名字就认得的人——因为你读过好几篇他们的博客或教程；他们是在支持论坛里能找到答案的人，也是我们在 GitHub 上 fork 其项目的人。
 
-这些 Grafana Champions 早在计划启动之前就已存在，而现在我们选择为他们命名并予以认可。为了确定首批成员，团队联系了一批早已在我们视野中、且符合特定标准的人。我们特别在寻找那些热衷于指导他人、乐于把丰富知识分享给社区的人，覆盖 Grafana LGTM Stack 的所有组件（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/docs/grafana/latest/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/docs/tempo/latest/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](/docs/mimir/latest/?pg=blog&plcmt=body-txt) 负责指标）。
+这些 Grafana Champions 早在计划启动之前就已存在，而现在我们选择为他们命名并予以认可。为了确定首批成员，团队联系了一批早已在我们视野中、且符合特定标准的人。我们特别在寻找那些热衷于指导他人、乐于把丰富知识分享给社区的人，覆盖 Grafana LGTM Stack 的所有组件（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/docs/tempo/latest/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt) 负责指标）。
 
 你也可以成为一名 Grafana Champion。申请方式见下文，但先来看……
 
 ## 认识首届 Grafana Champions
 
-我们以一些了不起的贡献者来启动这个计划。下面是简要介绍。你可以在 [Champions 页面了解更多关于他们的信息](/community/champions/?pg=blog&plcmt=body-txt)。
+我们以一些了不起的贡献者来启动这个计划。下面是简要介绍。你可以在 [Champions 页面了解更多关于他们的信息](https://grafana.com/community/champions/?pg=blog&plcmt=body-txt)。
 
 ### Grant Pinkos
 
-Grant 在密歇根州底特律附近经营着两家企业。他喜欢工业 IoT、工业 4.0、吉他独奏和博美犬，拥有工程学士学位与 MBA 学位。Grant [活跃于](https://github.com/gpinkos)社区讨论，曾在 [GrafanaCon](/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=body-txt)做过演讲，并撰写过[一篇教程](/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)。
+Grant 在密歇根州底特律附近经营着两家企业。他喜欢工业 IoT、工业 4.0、吉他独奏和博美犬，拥有工程学士学位与 MBA 学位。Grant [活跃于](https://github.com/gpinkos)社区讨论，曾在 [GrafanaCon](https://grafana.com/go/grafanaconline/2021/plant-efficiency-grafana-cloud/?pg=blog&plcmt=body-txt)做过演讲，并撰写过[一篇教程](https://grafana.com/tutorials/create-alerts-from-flux-queries/?pg=blog&plcmt=body-txt)。
 
 ### Mikhail Volkov
 
-Mikhail 是 [Volkov Labs](https://volkovlabs.io/) 的创始人兼 CEO，他们在那里开发[面向 Grafana 的开源与商业插件](https://github.com/VolkovLabs)。Mikhail 在 [GrafanaCon](/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=introducing-the-grafana-champions-program-celebrating-our-open-source-community&plcmt=in-text)做过演讲，为他们的 [YouTube](https://www.youtube.com/channel/UCQadniwbukI6ZmTN2oTTb-g) 频道与[博客](https://volkovlabs.io/blog/)创作内容，并活跃于社区讨论。
+Mikhail 是 [Volkov Labs](https://volkovlabs.io/) 的创始人兼 CEO，他们在那里开发[面向 Grafana 的开源与商业插件](https://github.com/VolkovLabs)。Mikhail 在 [GrafanaCon](https://grafana.com/go/grafanaconline/2022/theia-scientific-ml-for-image-analysis-use-case/?pg=introducing-the-grafana-champions-program-celebrating-our-open-source-community&plcmt=in-text)做过演讲，为他们的 [YouTube](https://www.youtube.com/channel/UCQadniwbukI6ZmTN2oTTb-g) 频道与[博客](https://volkovlabs.io/blog/)创作内容，并活跃于社区讨论。
 
 ### Anais Urlichs
 
@@ -55,7 +55,7 @@ Anais 是 Aqua Security 的开源开发者关系工程师（Developer Advocate�
 
 ### Jan Garaj
 
-Jan 也以公司名 Monitoring Artist 为人所知，他非常活跃于社区与 Stack Overflow 的讨论，在自己有深厚专长的领域提供建议，例如 AWS、容器、认证、授权与单点登录。他最喜欢的话题是 [OpenTelemetry collector](/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector/?pg=blog&plcmt=body-txt)。他热爱云监控，还维护着一套广受欢迎的 Amazon CloudWatch 指标 Grafana 仪表盘。而他公开监控项目背后的数字本身就说明了一切——[5k+ GitHub star](https://github.com/jangaraj/)、1,500 万+ Grafana 仪表盘下载量、7,000 万+ Docker 镜像拉取量。
+Jan 也以公司名 Monitoring Artist 为人所知，他非常活跃于社区与 Stack Overflow 的讨论，在自己有深厚专长的领域提供建议，例如 AWS、容器、认证、授权与单点登录。他最喜欢的话题是 [OpenTelemetry collector](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector/?pg=blog&plcmt=body-txt)。他热爱云监控，还维护着一套广受欢迎的 Amazon CloudWatch 指标 Grafana 仪表盘。而他公开监控项目背后的数字本身就说明了一切——[5k+ GitHub star](https://github.com/jangaraj/)、1,500 万+ Grafana 仪表盘下载量、7,000 万+ Docker 镜像拉取量。
 
 ### Josiah Solomon
 

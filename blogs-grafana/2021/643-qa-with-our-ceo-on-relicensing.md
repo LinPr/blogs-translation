@@ -21,7 +21,7 @@
 
 ---
 
-*当 Grafana Labs 的 CEO 兼联合创始人 Raj Dutt 向团队宣布公司会把[核心开源项目从 Apache 2.0 重新许可为 AGPLv3](/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text) 时，他开放了讨论，并鼓励有任何进一步问题的人直接来找他。我们相信诚实与透明，所以从 Grafanistas 那里收集了尖锐的问题，由 Raj 在这篇公开 Q&A 中作答。*
+*当 Grafana Labs 的 CEO 兼联合创始人 Raj Dutt 向团队宣布公司会把[核心开源项目从 Apache 2.0 重新许可为 AGPLv3](https://grafana.com/blog/2021/04/20/grafana-loki-tempo-relicensing-to-agplv3/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text) 时，他开放了讨论，并鼓励有任何进一步问题的人直接来找他。我们相信诚实与透明，所以从 Grafanistas 那里收集了尖锐的问题，由 Raj 在这篇公开 Q&A 中作答。*
 
 ## 为什么是现在？有没有什么具体事件触发了这次变更？
 
@@ -77,11 +77,11 @@ AWS 是我们的战略合作伙伴，考虑到 AWS 就 AMG 与我们之间的商
 
 绝大多数用户从第一天起就会符合 AGPL 的要求。AGPL 其实并不难遵守。我们预计很多用户会有疑问，但他们也会发现适应 AGPL 并不困难。
 
-我们的策略是胡萝卜，不是大棒。虽然我们会执行许可条款，但我们从根本上相信，把生意做好的最佳路径很简单：做出优秀的开源软件，听取用户/社区的反馈，帮助人们成功，赢得足够的信任，让他们愿意给我们时间去解释和教育他们我们商业产品（Grafana Cloud 和 Grafana Enterprise Stack）的价值。我们在 Grafana Cloud 上也尝试了类似的做法，提供了[一个非常慷慨的免费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)：和开源一样，用户不必与我们发生商业往来，也能用上完整的 Grafana Stack。随着时间推移，很大比例的用户依然不会成为商业客户，但会有很多人成为。
+我们的策略是胡萝卜，不是大棒。虽然我们会执行许可条款，但我们从根本上相信，把生意做好的最佳路径很简单：做出优秀的开源软件，听取用户/社区的反馈，帮助人们成功，赢得足够的信任，让他们愿意给我们时间去解释和教育他们我们商业产品（Grafana Cloud 和 Grafana Enterprise Stack）的价值。我们在 Grafana Cloud 上也尝试了类似的做法，提供了[一个非常慷慨的免费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)：和开源一样，用户不必与我们发生商业往来，也能用上完整的 Grafana Stack。随着时间推移，很大比例的用户依然不会成为商业客户，但会有很多人成为。
 
 ## 这次变更与 Grafana Labs 的 CLA（贡献者许可协议）有什么关系？
 
-在重新许可的同时，我们也在更新[我们的 CLA](/docs/grafana/latest/developers/cla/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)，以避免许可不兼容。是否愿意按新条款继续贡献，将由每位贡献者自己决定。不过我们的新 CLA 基于 Apache Software Foundation 提出的 CLA，因此我们不认为它会打击社区的积极性。
+在重新许可的同时，我们也在更新[我们的 CLA](https://grafana.com/docs/grafana/latest/developers/cla/?pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)，以避免许可不兼容。是否愿意按新条款继续贡献，将由每位贡献者自己决定。不过我们的新 CLA 基于 Apache Software Foundation 提出的 CLA，因此我们不认为它会打击社区的积极性。
 
 ## 我们是否应该担心 AGPL 还没有经过充分的司法检验？
 
@@ -97,7 +97,7 @@ AGPLv3 已经存在 14 年了。事实上，有非常多流行的开源技术采
 
 这取决于他们想满足的使用场景。在某些情况下，我们建议他们重新审视那个认定 AGPL 不可接受的组织的政策。我们听说过一些案例：AGPL 项目在某些组织内的采用率显著增长（例如 MongoDB），这引发了进一步评估，并最终接受了 AGPL 项目。如果组织政策没有内部变化，用户还有一些选择。
 
-他们可以继续使用旧的 Apache 版本，可以考虑采用 Grafana Cloud，或者**对于不打算修改代码的用户，直接使用我们的 [Enterprise 下载版](/grafana/download?edition=enterprise&pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)。这是一个免费使用、专有许可的编译产物，功能与 AGPL 版本一致**，并且购买 license key 之后可以升级以使用 Grafana Enterprise 的全部商业功能（企业插件、高级安全、报表、支持等）。
+他们可以继续使用旧的 Apache 版本，可以考虑采用 Grafana Cloud，或者**对于不打算修改代码的用户，直接使用我们的 [Enterprise 下载版](https://grafana.com/grafana/download?edition=enterprise&pg=qa-with-our-ceo-on-relicensing&plcmt=in-text)。这是一个免费使用、专有许可的编译产物，功能与 AGPL 版本一致**，并且购买 license key 之后可以升级以使用 Grafana Enterprise 的全部商业功能（企业插件、高级安全、报表、支持等）。
 
 作为最后一个选项，对于想修改 AGPL 版本、并以分发或通过网络提供服务的方式对外提供、同时又不愿承担 AGPL 公开修改义务的客户，可以按我们的付费专有许可条款对 AGPL 版本进行再许可，这能满足上述需求。
 

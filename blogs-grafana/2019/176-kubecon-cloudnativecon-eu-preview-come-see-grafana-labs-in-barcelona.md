@@ -40,7 +40,7 @@ KubeCon + CloudNativeCon 的车队这个月要回到欧洲了，预计将有 10,
 
 **Grafana Labs 展台**位于赞助商展区的 SE2。过来打个招呼吧，工程团队的 David、Tom、Goutham 和 Ganesh 都在。
 
-**Prometheus 展台**位于赞助商展区的 SE14。Grafana Labs 的 Goutham Veeramachaneni 会在场，聊 [Prometheus](/oss/prometheus/?pg=kubecon-cloudnativecon-eu-preview-come-see-grafana-labs-in-barcelona&plcmt=in-text) 项目的最新进展。
+**Prometheus 展台**位于赞助商展区的 SE14。Grafana Labs 的 Goutham Veeramachaneni 会在场，聊 [Prometheus](https://grafana.com/oss/prometheus/?pg=kubecon-cloudnativecon-eu-preview-come-see-grafana-labs-in-barcelona&plcmt=in-text) 项目的最新进展。
 
 **预约会谈**，和我们的团队聊聊 Grafana Enterprise 与 Grafana Cloud 的更多细节：[在这里登记](https://calendly.com/aude-grafana/kubecon)，或发邮件到 [kubecon@grafana.com](mailto:kubecon@grafana.com)。
 

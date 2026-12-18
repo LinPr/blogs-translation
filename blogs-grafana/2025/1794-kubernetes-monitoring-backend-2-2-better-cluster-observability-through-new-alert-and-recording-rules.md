@@ -17,7 +17,7 @@
 
 ## 导读
 
-我们很高兴地宣布，Grafana Cloud 中 [Kubernetes Monitoring](/solutions/kubernetes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text) 解决方案后端的 [2.2.0 版本](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/release-notes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text#220-1)现已可用。（全文分 4 个小节展开。）
+我们很高兴地宣布，Grafana Cloud 中 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text) 解决方案后端的 [2.2.0 版本](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/release-notes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text#220-1)现已可用。（全文分 4 个小节展开。）
 
 ---
 
@@ -75,7 +75,7 @@ Kubernetes Monitoring 应用增强了对 `namespace_workload_pod:kube_pod_owner:
 
 ## 开始使用
 
-[2.2.0 版本现已可用](/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/release-notes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text#220-1)，随时可以部署。新告警会自动开始监控你的集群，而改进后的 recording 规则会增强你现有的 dashboard 与查询。
+[2.2.0 版本现已可用](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/kubernetes-monitoring/release-notes/?pg=kubernetes-monitoring-backend-2-2-better-cluster-observability-through-new-alert-and-recording-rules&plcmt=in-text#220-1)，随时可以部署。新告警会自动开始监控你的集群，而改进后的 recording 规则会增强你现有的 dashboard 与查询。
 
 无论你运行的是小型开发集群，还是管理大规模生产环境，这些增强都会帮你更好地掌握 Kubernetes 基础设施的可见性与控制力。
 

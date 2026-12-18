@@ -41,8 +41,7 @@ GPU 团队通常面对一个糟糕的取舍。给每个团队一套自己的 Kub
 
 下图是这套 lab 的实际布局：管理集群里是 Kamaji 与两个托管的控制面，集群之外是两个各自独立的 worker 容器。
 
-{{< figure src="/images/posts/cncf/1641-multi-tenant-gpu-kubernetes-on-simulated-hardware-with-kamaji-and-hami/01-topology.svg"
-    caption="实验拓扑：kind 管理集群内跑 Kamaji 与两个租户的控制面 Pod，租户 worker 是接入 kind 网络的独立容器并各自运行 HAMi；租户之间只共享管理集群与 kamaji-etcd（数据分租户存放）。" >}}
+![实验拓扑：kind 管理集群内跑 Kamaji 与两个租户的控制面 Pod，租户 worker 是接入 kind 网络的独立容器并各自运行 HAMi；租户之间只共享管理集群与 kamaji-etcd（数据分租户存放）。](/images/posts/cncf/1641-multi-tenant-gpu-kubernetes-on-simulated-hardware-with-kamaji-and-hami/01-topology.svg)
 
 ## 为什么是 Kamaji + HAMi
 
@@ -259,8 +258,7 @@ kubectl annotate node $NODE \
 
 下图中虚线那一跳就是关键集成点。API server 跑在管理集群里，但 HAMi 的 webhook 跑在租户 worker 上，所以准入调用要穿过 Kamaji 的 Konnectivity 隧道。如果这一跳断了，GPU Pod 就会退回默认调度器，HAMi 永远不会看见它们。
 
-{{< figure src="/images/posts/cncf/1641-multi-tenant-gpu-kubernetes-on-simulated-hardware-with-kamaji-and-hami/02-schedule-hop.svg"
-    caption="GPU Pod 的调度往返：请求进入租户 API server 后，准入 webhook 调用必须穿过 Konnectivity 隧道回到租户 worker 上的 HAMi webhook，再由 hami-scheduler 完成绑定——这一跳断了，Pod 就会落到默认调度器。" >}}
+![GPU Pod 的调度往返：请求进入租户 API server 后，准入 webhook 调用必须穿过 Konnectivity 隧道回到租户 worker 上的 HAMi webhook，再由 hami-scheduler 完成绑定——这一跳断了，Pod 就会落到默认调度器。](/images/posts/cncf/1641-multi-tenant-gpu-kubernetes-on-simulated-hardware-with-kamaji-and-hami/02-schedule-hop.svg)
 
 ## 测试结果
 

@@ -17,7 +17,7 @@
 
 ## 导读
 
-既然你会点开这篇文章，我就假设你已经知道 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 是一个很棒的工具，能把指标可视化并呈现到仪表盘上。自从 2022 年推出 [Grafana Loki 的 LogQL 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)以来，展示并可视化日志也变得容易了。（全文分 11 个小节展开。）
+既然你会点开这篇文章，我就假设你已经知道 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 是一个很棒的工具，能把指标可视化并呈现到仪表盘上。自从 2022 年推出 [Grafana Loki 的 LogQL 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=blog&plcmt=body-txt)以来，展示并可视化日志也变得容易了。（全文分 11 个小节展开。）
 
 ---
 
@@ -29,15 +29,15 @@
 
 ## 背景基础
 
-[Grafana Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 你可能已经听说过，是一个可水平扩展的日志聚合系统，设计目标是在与格式无关的前提下，让你轻松把日志与指标、trace 关联起来，并从日志中提取指标。Loki 有一套强大的查询语言 [LogQL](/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)，让搜索与分析日志变得容易。（如果你熟悉 [PromQL](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)——可观测性社区常用的一种 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 查询语言——用起来会尤其简单。）
+[Grafana Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 你可能已经听说过，是一个可水平扩展的日志聚合系统，设计目标是在与格式无关的前提下，让你轻松把日志与指标、trace 关联起来，并从日志中提取指标。Loki 有一套强大的查询语言 [LogQL](https://grafana.com/docs/loki/latest/logql/?pg=blog&plcmt=body-txt)，让搜索与分析日志变得容易。（如果你熟悉 [PromQL](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=blog&plcmt=body-txt)——可观测性社区常用的一种 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 查询语言——用起来会尤其简单。）
 
-说到用 Grafana 理解数据，大多数人会先用 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 试几条查询，然后用一个 ✨ 漂亮 ✨ 的可视化把查询作为 panel 加到新建或已有的仪表盘上。将来要查指标时，就跳过再进 Explore 这一步，直接到仪表盘上用过滤器与变量看指标。显然，这种访问模式比总是临时查询一切高效得多——而当你要用 Grafana 仪表盘尽快定位生产问题时，这一点很重要。
+说到用 Grafana 理解数据，大多数人会先用 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 试几条查询，然后用一个 ✨ 漂亮 ✨ 的可视化把查询作为 panel 加到新建或已有的仪表盘上。将来要查指标时，就跳过再进 Explore 这一步，直接到仪表盘上用过滤器与变量看指标。显然，这种访问模式比总是临时查询一切高效得多——而当你要用 Grafana 仪表盘尽快定位生产问题时，这一点很重要。
 
 我在现实中见过很多刚接触 Grafana 与 Loki 相对不久的用户，一开始都从 Explore 视图临时查询一切。我没有足够数据解释为什么会这样，但我会尽量展示如何跨过这个阶段，成为更高效的 Grafana Loki 与 Grafana 用户。
 
 ## 仪表盘化的好处
 
-Grafana 有多种方式查询 Loki 中的日志，但最重要的两种模式是 [Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 与仪表盘。
+Grafana 有多种方式查询 Loki 中的日志，但最重要的两种模式是 [Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 与仪表盘。
 
 Explore 是探索日志的最佳方式。它让你快速搜索日志、查看日志指标，并了解标签名及其取值。你甚至可以实时观察日志流。
 
@@ -53,7 +53,7 @@ LogQL 非常强大，只要查询得当，你常常会惊讶于仅凭几行日�
 
 #### 快速免责声明
 
-在继续之前请注意，这不是一份逐步操作的 Grafana 教程。就本文而言，我假设你知道如何创建仪表盘、添加 panel、给仪表盘添加变量。如果你不会，建议先阅读 [Grafana 仪表盘文档](/docs/grafana/latest/dashboards/?pg=blog&plcmt=body-txt)再往下看。我只会描述高层配置，并展示查询示例与结果截图。
+在继续之前请注意，这不是一份逐步操作的 Grafana 教程。就本文而言，我假设你知道如何创建仪表盘、添加 panel、给仪表盘添加变量。如果你不会，建议先阅读 [Grafana 仪表盘文档](https://grafana.com/docs/grafana/latest/dashboards/?pg=blog&plcmt=body-txt)再往下看。我只会描述高层配置，并展示查询示例与结果截图。
 
 本节所有 panel 的数据源类型——你可能已经猜到了——是 Loki。我还录制了[这个视频](https://www.youtube.com/watch?v=EPLvB1eVJJk&ab_channel=StefanDunkler)配套本文，其中我按下面的步骤创建了一个简单示例仪表盘。
 
@@ -146,7 +146,7 @@ Loki 中的行过滤器（line filter）改动很小但很强大。它让你能�
 
 这个漂亮且信息丰富的饼图让你轻松理解所有日志行中 HTTP 方法的相对分布。
 
-你希望这个饼图成为可交互组件——点击饼图某一部分就能据此过滤或跳转到其他仪表盘吗？那就该上 [data link](/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=blog&plcmt=body-txt) 了！
+你希望这个饼图成为可交互组件——点击饼图某一部分就能据此过滤或跳转到其他仪表盘吗？那就该上 [data link](https://grafana.com/docs/grafana/latest/panels-visualizations/configure-data-links/?pg=blog&plcmt=body-txt) 了！
 
 ## 5. 用 data link 实现动态过滤或下钻
 
@@ -170,7 +170,7 @@ Data link 让你能用查询结果的（元）数据来丰富任意 URL。这可
 
 ## 6. 添加使用说明以加速推广
 
-总有办法让仪表盘更漂亮、更好用。选一个统一的配色主题，[遵循仪表盘通用最佳实践](/docs/grafana/latest/dashboards/build-dashboards/best-practices/?pg=blog&plcmt=body-txt)，或者如果你真想提供远超外观层面的价值，就加一个或多个 text panel 写下如何使用该仪表盘。可以包含这些细节：需要哪些输入？怎么过滤？应该先过滤什么才能更快得到结果？如果你直接把构建该仪表盘的场景定义写在仪表盘上，就不必每次有新用户上手时都亲自解释一遍。
+总有办法让仪表盘更漂亮、更好用。选一个统一的配色主题，[遵循仪表盘通用最佳实践](https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/?pg=blog&plcmt=body-txt)，或者如果你真想提供远超外观层面的价值，就加一个或多个 text panel 写下如何使用该仪表盘。可以包含这些细节：需要哪些输入？怎么过滤？应该先过滤什么才能更快得到结果？如果你直接把构建该仪表盘的场景定义写在仪表盘上，就不必每次有新用户上手时都亲自解释一遍。
 
 下图示意这六项改进在交互链路上的位置：
 
@@ -208,7 +208,7 @@ Grafana 是把 Loki 日志可视化的出色工具，LogQL 查询语言则让搜
 
 关于如何最大化利用日志仪表盘，我还有更多想法，敬请期待后续文章！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

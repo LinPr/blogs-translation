@@ -50,8 +50,7 @@ FinOps 方法论通过帮助跨职能的业务条线协作达成云支出目标�
 
 在 Kubernetes 成本管理生态上使用 FinOps 方法论，将帮助你基于对不同参数（包括资源、对象、基础设施组件、特性等）的使用情况来管理成本。本节我们探讨 Pod 级一些常见的成本管理 FinOps 策略。
 
-{{< figure src="/images/posts/cncf/211-adopting-finops-tool-for-pod-level-kubernetes-cost-management/01-cost-attribution.svg"
-    caption="Pod 级成本归因链：从云账单逐层下钻到 namespace、Pod，再由 label 映射回业务单元；每一层都依赖一个 Kubernetes 原生对象（allocatable、ResourceQuota、requests/limits、label）。" >}}
+![Pod 级成本归因链：从云账单逐层下钻到 namespace、Pod，再由 label 映射回业务单元；每一层都依赖一个 Kubernetes 原生对象（allocatable、ResourceQuota、requests/limits、label）。](/images/posts/cncf/211-adopting-finops-tool-for-pod-level-kubernetes-cost-management/01-cost-attribution.svg)
 
 ### 设置 Pod 的 Requests 与 Limits
 

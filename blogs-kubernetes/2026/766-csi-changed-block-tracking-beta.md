@@ -22,9 +22,9 @@
 
 ---
 
-CSI 驱动的 Changed Block Tracking（CBT）支持在 2025 年 9 月[以 Alpha 发布](/blog/2025/09/25/csi-changed-block-tracking/)。随着 [external-snapshot-metadata](https://github.com/kubernetes-csi/external-snapshot-metadata) 项目在 2026 年 3 月发布 `v1.0.0`，该特性进入 **Beta**。
+CSI 驱动的 Changed Block Tracking（CBT）支持在 2025 年 9 月[以 Alpha 发布](https://kubernetes.io/blog/2025/09/25/csi-changed-block-tracking/)。随着 [external-snapshot-metadata](https://github.com/kubernetes-csi/external-snapshot-metadata) 项目在 2026 年 3 月发布 `v1.0.0`，该特性进入 **Beta**。
 
-如果你还不熟悉 Kubernetes 存储中的*变更块追踪*（changed block tracking），[Alpha 公告](/blog/2025/09/25/csi-changed-block-tracking/)里讲了动机、三个主要组件（CSI `SnapshotMetadata` gRPC 服务、`SnapshotMetadataService` CRD，以及 `external-snapshot-metadata` sidecar），以及如何使用该 API 的完整演练。CBT 目前只适用于块设备卷；文件卷和网络文件共享的变更列表追踪不在该特性覆盖范围内。本文聚焦 Beta 阶段有哪些不同。
+如果你还不熟悉 Kubernetes 存储中的*变更块追踪*（changed block tracking），[Alpha 公告](https://kubernetes.io/blog/2025/09/25/csi-changed-block-tracking/)里讲了动机、三个主要组件（CSI `SnapshotMetadata` gRPC 服务、`SnapshotMetadataService` CRD，以及 `external-snapshot-metadata` sidecar），以及如何使用该 API 的完整演练。CBT 目前只适用于块设备卷；文件卷和网络文件共享的变更列表追踪不在该特性覆盖范围内。本文聚焦 Beta 阶段有哪些不同。
 
 ## Beta 新增了什么
 
@@ -38,7 +38,7 @@ CSI 驱动的 Changed Block Tracking（CBT）支持在 2025 年 9 月[以 Alpha 
 
 下图展示了 Beta 阶段各组件的调用关系——CRD 负责服务发现，真正的块差异由 gRPC 流返回：
 
-{{< figure src="/images/posts/kubernetes/766-csi-changed-block-tracking-beta/01-cbt-call-path.svg" caption="备份应用先读 SnapshotMetadataService CRD 找到驱动的元数据服务地址，再通过 gRPC 调用 GetMetadataAllocated / GetMetadataDelta，由 external-snapshot-metadata sidecar 转给 CSI 驱动，最终以流的形式返回变更块区间。" >}}
+![备份应用先读 SnapshotMetadataService CRD 找到驱动的元数据服务地址，再通过 gRPC 调用 GetMetadataAllocated / GetMetadataDelta，由 external-snapshot-metadata sidecar 转给 CSI 驱动，最终以流的形式返回变更块区间。](/images/posts/kubernetes/766-csi-changed-block-tracking-beta/01-cbt-call-path.svg)
 
 ## 兼容性
 
@@ -48,7 +48,7 @@ CSI 驱动的 Changed Block Tracking（CBT）支持在 2025 年 9 月[以 Alpha 
 
 ## 试用
 
-[Alpha 博客中的入门章节](/blog/2025/09/25/csi-changed-block-tracking/#getting-started)依然适用。简要来说：
+[Alpha 博客中的入门章节](https://kubernetes.io/blog/2025/09/25/csi-changed-block-tracking/#getting-started)依然适用。简要来说：
 
 1. 确认你的 CSI 驱动支持卷快照，并能部署 `external-snapshot-metadata` sidecar。
 2. 安装 `SnapshotMetadataService` CRD（来自 `v1.0.0` 发布版的 `v1beta1` 定义）。

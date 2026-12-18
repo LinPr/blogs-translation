@@ -23,7 +23,7 @@
 
 *Edgardo Peregrino 是一位自由职业软件开发者、写作者、创客和 IT 技术员。*
 
-六年来，我一直是个热情的创客，专注机器人方向。最近我进入了云原生计算的世界，这让我能把创客项目与 [Grafana](/oss/?pg=blog&plcmt=body-txt)、[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)、Jaeger 这类开源工具结合起来。
+六年来，我一直是个热情的创客，专注机器人方向。最近我进入了云原生计算的世界，这让我能把创客项目与 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt)、[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)、Jaeger 这类开源工具结合起来。
 
 我从 2016 年买下第一块 Raspberry Pi 3、第一次学会点亮一颗 LED 起就拥抱了开源。此后我学会了用键盘、Android 手机、Intel Neural Compute Stick 2（用于目标检测）等方式控制机器人。后来我决定加上 Grafana 做实时监控，以确保机器人在任何时候都在运行，并且请求之间的延迟极小。此前确实没人尝试过这件事，所以我觉得该由我正面接下这个挑战。
 
@@ -87,12 +87,11 @@
 
 有了集群之后，我把浏览器指向 localhost 的 5000 端口，然后来回移动机器人。这样就产生了 Prometheus 和 Jaeger 可以消费、并送往 Grafana 的数据。
 
-{{< figure src="/images/posts/grafana/963-monitoring-robots-in-real-time-with-grafana-and-other-cloud-native-solutions/01-monitoring-pipeline.svg"
-    caption="两台机器人的监控数据链路：Flask 应用把每次 GPIO 操作暴露成 HTTP 接口，Prometheus Flask Exporter 在其上暴露请求数与耗时指标，Prometheus 抓取后由 Grafana 查询呈现；Jaeger 的 span 走另一条链路，最终汇入同一块看板。" >}}
+![两台机器人的监控数据链路：Flask 应用把每次 GPIO 操作暴露成 HTTP 接口，Prometheus Flask Exporter 在其上暴露请求数与耗时指标，Prometheus 抓取后由 Grafana 查询呈现；Jaeger 的 span 走另一条链路，最终汇入同一块看板。](/images/posts/grafana/963-monitoring-robots-in-real-time-with-grafana-and-other-cloud-native-solutions/01-monitoring-pipeline.svg)
 
 ### 看板
 
-当确认采样数据足够之后，我做出了自己的 Grafana [看板](/grafana/dashboards/?pg=blog&plcmt=body-txt)（下图），看到数据被呈现成各种图表。
+当确认采样数据足够之后，我做出了自己的 Grafana [看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)（下图），看到数据被呈现成各种图表。
 
 ![Grafana 看板](https://a-us.storyblok.com/f/1022730/ac56113ef7/monitoringrobots5.png/m/filters:format(webp):quality(90)/)
 

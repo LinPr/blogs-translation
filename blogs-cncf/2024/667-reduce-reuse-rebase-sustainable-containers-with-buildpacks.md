@@ -40,8 +40,7 @@ Buildpacks 把应用源码转成容器镜像。它们可以配合 Docker 使用�
 
 下图是 rebase 的四个步骤——请注意整个过程没有任何一次重新构建：
 
-{{< figure src="/images/posts/cncf/667-reduce-reuse-rebase-sustainable-containers-with-buildpacks/01-rebase-flow.svg"
-    caption="rebase 的路径：检查是否存在更新的 base image，用新的 OS 层替换旧的，改写 app image 的 layer metadata，产物直接是新镜像而无须构建。" >}}
+![rebase 的路径：检查是否存在更新的 base image，用新的 OS 层替换旧的，改写 app image 的 layer metadata，产物直接是新镜像而无须构建。](/images/posts/cncf/667-reduce-reuse-rebase-sustainable-containers-with-buildpacks/01-rebase-flow.svg)
 
 Buildpacks 的 rebase 过程最终用既有层加上新的操作系统层构造出一个新容器镜像，全程不需要 build。核心上，镜像 rebase 是个简单流程：通过检查 app image，rebase 能判断该应用的 base image 是否存在更新版本（本地或 registry 中）。如果存在更新版本，rebase 就更新 app image 的 layer metadata，指向新的 base image 版本。这本质上是一次编辑 JSON 文件的操作，耗时毫秒级，消耗的计算资源极少。
 
@@ -53,8 +52,7 @@ rebase 让应用开发者或运维者可以在 run image 变化时快速更新 a
 
 下图把同一次 OS 安全更新在两种构建方式下的代价并排放在一起：
 
-{{< figure src="/images/posts/cncf/667-reduce-reuse-rebase-sustainable-containers-with-buildpacks/02-rebuild-vs-rebase.svg"
-    caption="同一个 OS 补丁：Dockerfile 路线要为每个镜像重跑依赖安装与编译，Buildpacks 路线只需重挂 OS 层。" >}}
+![同一个 OS 补丁：Dockerfile 路线要为每个镜像重跑依赖安装与编译，Buildpacks 路线只需重挂 OS 层。](/images/posts/cncf/667-reduce-reuse-rebase-sustainable-containers-with-buildpacks/02-rebuild-vs-rebase.svg)
 
 ## 像对待单元测试一样对待「绿色」
 

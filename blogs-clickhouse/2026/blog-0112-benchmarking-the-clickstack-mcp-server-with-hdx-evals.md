@@ -32,7 +32,7 @@
 
 > `hdx-evals` 是开源的，位于 HyperDX 仓库。如果你想跟着代码看，见 [github.com/hyperdxio/hyperdx/tree/main/packages/hdx-eval](http://github.com/hyperdxio/hyperdx/tree/main/packages/hdx-eval)。
 
-{{< figure src="/images/posts/clickhouse/blog-0112-benchmarking-the-clickstack-mcp-server-with-hdx-evals/01-flow.svg" caption="hdx-evals 的单次评测路径：从置备隔离环境、克隆生产 OTel 表结构，到用固定 seed 灌入合成遥测、在独立沙箱里跑 Claude Code，最后按程序化检查加 LLM 盲评加工具错误惩罚合成一个分数。" >}}
+![hdx-evals 的单次评测路径：从置备隔离环境、克隆生产 OTel 表结构，到用固定 seed 灌入合成遥测、在独立沙箱里跑 Claude Code，最后按程序化检查加 LLM 盲评加工具错误惩罚合成一个分数。](/images/posts/clickhouse/blog-0112-benchmarking-the-clickstack-mcp-server-with-hdx-evals/01-flow.svg)
 
 ## ClickStack MCP 对比 ClickHouse MCP {#clickstack_mcp_vs_clickhouse_mcp}
 

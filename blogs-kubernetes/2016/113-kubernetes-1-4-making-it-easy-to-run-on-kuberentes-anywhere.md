@@ -34,34 +34,34 @@
 
 **两条命令创建集群** —— 要开始使用 Kubernetes，用户必须先供给节点、安装 Kubernetes 并引导集群。用户的一个常见诉求是：在任意云（公有云、私有云或裸金属）上都有一个简单、可移植的方式来完成这件事。
 
-- Kubernetes 1.4 引入了 ['kubeadm'](/docs/getting-started-guides/kubeadm/)，把引导过程缩减为两条命令，不涉及任何复杂脚本。Kubernetes 安装完成后，`kubeadm init` 启动 master，`kubeadm join` 把节点加入集群。
+- Kubernetes 1.4 引入了 ['kubeadm'](https://kubernetes.io/docs/getting-started-guides/kubeadm/)，把引导过程缩减为两条命令，不涉及任何复杂脚本。Kubernetes 安装完成后，`kubeadm init` 启动 master，`kubeadm join` 把节点加入集群。
 - 安装还被「把 Kubernetes 与其依赖一起打包」进一步简化，覆盖包括 Red Hat 与 Ubuntu Xenial 在内的多数主流 Linux 发行版。这意味着用户现在可以用 `apt-get`、`yum` 这类熟悉的工具安装 Kubernetes。
-- 附加组件的部署（例如 overlay 网络）借助 [DaemonSet](/docs/admin/daemons/) 可以缩减为一条命令。
-- 支撑这份简洁的，是新的证书 API 及其在 kubelet [TLS bootstrap](/docs/admin/master-node-communication/#kubelet-tls-bootstrap) 中的应用，以及一个新的发现 API。
+- 附加组件的部署（例如 overlay 网络）借助 [DaemonSet](https://kubernetes.io/docs/admin/daemons/) 可以缩减为一条命令。
+- 支撑这份简洁的，是新的证书 API 及其在 kubelet [TLS bootstrap](https://kubernetes.io/docs/admin/master-node-communication/#kubelet-tls-bootstrap) 中的应用，以及一个新的发现 API。
 
 **扩展的有状态应用支持** —— 云原生应用天生为容器而写，但许多既有应用还需要额外特性才能轻松容器化。最常见的是批处理、数据库和键值存储这类有状态应用。在 Kubernetes 1.4 中，我们引入了一系列简化此类应用部署的特性，包括：
 
-- [ScheduledJob](/docs/user-guide/scheduled-jobs/) 以 Alpha 形式引入，让用户可以按固定间隔运行批处理作业。
+- [ScheduledJob](https://kubernetes.io/docs/user-guide/scheduled-jobs/) 以 Alpha 形式引入，让用户可以按固定间隔运行批处理作业。
 - init-containers 进入 Beta，回应了「在启动主应用之前先运行一个或多个容器」的需求，例如在启动数据库或多层应用时对依赖排序。
-- [Dynamic PVC Provisioning](/docs/user-guide/persistent-volumes/) 进入 Beta。该特性现在让集群管理员可以暴露多个存储 provisioner，并允许用户通过新的 Storage Class API 对象进行选择。
+- [Dynamic PVC Provisioning](https://kubernetes.io/docs/user-guide/persistent-volumes/) 进入 Beta。该特性现在让集群管理员可以暴露多个存储 provisioner，并允许用户通过新的 Storage Class API 对象进行选择。
 - 针对 MariaDB、MySQL、Jenkins 这类常见有状态应用，经过整理与预测试的 [Helm charts](https://github.com/kubernetes/charts) 将可以通过 Helm 包管理器第 2 版实现一条命令启动。
 
 **集群联邦 API 的扩充** —— 全球客户最常提的能力之一，是构建横跨多个区域与多个云的集群来运行应用。
 
-- [Federated Replica Sets](/docs/user-guide/federation/replicasets/) Beta —— 副本现在可以跨越部分或全部集群，从而实现跨区域或跨云复制。联邦副本总数以及各集群的相对权重／副本数，由一个 federated replica-set controller 持续调和，以确保你在每个区域／云中都拥有所需的 pod。
-- Federated Services 现在进入 Beta，同时 [secrets](/docs/user-guide/federation/secrets/)、[events](/docs/user-guide/federation/events) 与 [namespaces](/docs/user-guide/federation/namespaces) 也被加入联邦 API。
-- [Federated Ingress](/docs/user-guide/federation/federated-ingress/) Alpha —— 从 Google Cloud Platform（GCP）开始，用户可以创建一个单一的 L7 全局负载均衡 VIP，覆盖部署在 GCP 内一个集群联邦中的各项服务。借助 GCP 中的 Federated Ingress，外部客户端指向单个 IP 地址，就会被送到该 GCP 联邦中任意区域或可用区里最近、且有余量的集群。
+- [Federated Replica Sets](https://kubernetes.io/docs/user-guide/federation/replicasets/) Beta —— 副本现在可以跨越部分或全部集群，从而实现跨区域或跨云复制。联邦副本总数以及各集群的相对权重／副本数，由一个 federated replica-set controller 持续调和，以确保你在每个区域／云中都拥有所需的 pod。
+- Federated Services 现在进入 Beta，同时 [secrets](https://kubernetes.io/docs/user-guide/federation/secrets/)、[events](https://kubernetes.io/docs/user-guide/federation/events) 与 [namespaces](https://kubernetes.io/docs/user-guide/federation/namespaces) 也被加入联邦 API。
+- [Federated Ingress](https://kubernetes.io/docs/user-guide/federation/federated-ingress/) Alpha —— 从 Google Cloud Platform（GCP）开始，用户可以创建一个单一的 L7 全局负载均衡 VIP，覆盖部署在 GCP 内一个集群联邦中的各项服务。借助 GCP 中的 Federated Ingress，外部客户端指向单个 IP 地址，就会被送到该 GCP 联邦中任意区域或可用区里最近、且有余量的集群。
 
 **容器安全支持** —— 多租户集群的管理员需要有能力在租户、基础设施组件和系统最终用户之间提供不同的权限集合。
 
-- [Pod Security Policy](/docs/user-guide/pod-security-policy/) 是一个新对象，让集群管理员可以控制 pod／容器 security context 的创建与校验。管理员可以把 service account、组和用户与一组约束关联起来，从而定义 security context。
-- 新增 [AppArmor](/docs/admin/apparmor/) 支持，让管理员能运行更安全的部署，并对系统做更好的审计与监控。用户只需设置一个字段，就能把容器配置为在指定的 AppArmor profile 中运行。
+- [Pod Security Policy](https://kubernetes.io/docs/user-guide/pod-security-policy/) 是一个新对象，让集群管理员可以控制 pod／容器 security context 的创建与校验。管理员可以把 service account、组和用户与一组约束关联起来，从而定义 security context。
+- 新增 [AppArmor](https://kubernetes.io/docs/admin/apparmor/) 支持，让管理员能运行更安全的部署，并对系统做更好的审计与监控。用户只需设置一个字段，就能把容器配置为在指定的 AppArmor profile 中运行。
 
 **基础设施增强** —— 我们继续基于用户与生态的需求，扩充 Kubernetes 的调度器、存储与客户端能力。
 
-- 调度器 —— 为希望自定义 Kubernetes 如何共置或分散 pod 的用户，引入 [inter-pod affinity 与 anti-affinity](/docs/user-guide/node-selection/) Alpha。同时为 DNS、Heapster、Kube Dashboard 这类[集群附加组件提供优先级调度能力](/docs/admin/rescheduler/#guaranteed-scheduling-of-critical-add-on-pods)。
+- 调度器 —— 为希望自定义 Kubernetes 如何共置或分散 pod 的用户，引入 [inter-pod affinity 与 anti-affinity](https://kubernetes.io/docs/user-guide/node-selection/) Alpha。同时为 DNS、Heapster、Kube Dashboard 这类[集群附加组件提供优先级调度能力](https://kubernetes.io/docs/admin/rescheduler/#guaranteed-scheduling-of-critical-add-on-pods)。
 - 中断 SLO —— 引入 Pod Disruption Budget，用于限制集群管理操作（例如节点升级）在任一时刻删除 pod 所带来的影响。
-- 存储 —— 新增 Quobyte 与 Azure Data Disk 的[卷插件](/docs/user-guide/volumes/)。
+- 存储 —— 新增 Quobyte 与 Azure Data Disk 的[卷插件](https://kubernetes.io/docs/user-guide/volumes/)。
 - 客户端 —— 新增 Swagger 2.0 支持，使非 Go 客户端也能使用。
 
 **Kubernetes Dashboard UI** —— 最后，一个外观出色的 Kubernetes [Dashboard UI](https://github.com/kubernetes/dashboard#kubernetes-dashboard)，与 CLI 有 90% 的功能对齐度，用于一目了然的日常管理。
@@ -72,7 +72,7 @@
 
 **可用性**
 
-Kubernetes 1.4 可在 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](http://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试 [Hello World 应用](/docs/hellonode/)。
+Kubernetes 1.4 可在 [get.k8s.io](http://get.k8s.io/) 下载，也可通过托管在 [GitHub](http://github.com/kubernetes/kubernetes) 上的开源仓库获取。想开始使用 Kubernetes，可以试试 [Hello World 应用](https://kubernetes.io/docs/hellonode/)。
 
 想参与这个项目，请加入[每周社区会议](https://groups.google.com/forum/#!forum/kubernetes-community-video-chat)，或从这里标记为 help 的条目开始贡献。
 

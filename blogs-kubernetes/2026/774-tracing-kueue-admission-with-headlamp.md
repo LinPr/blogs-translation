@@ -22,7 +22,7 @@
 
 ---
 
-你提交一个 [Kubernetes Job](/docs/concepts/workloads/controllers/job/)，然后等它的 Pod 出现。一分钟过去，又一分钟。Job 仍是 suspended，没有应用日志，甚至可能连一个可以检视的 Pod 都没有。
+你提交一个 [Kubernetes Job](https://kubernetes.io/docs/concepts/workloads/controllers/job/)，然后等它的 Pod 出现。一分钟过去，又一分钟。Job 仍是 suspended，没有应用日志，甚至可能连一个可以检视的 Pod 都没有。
 
 在 [Kueue](https://kueue.sigs.k8s.io/) 管理的集群里，这可以完全正常。Kueue 可能还在判断这个 Job 能否使用所请求的资源。真正有用的问题不只是「Pod 为什么 Pending」，而首先是「Kueue 准入这个 Workload 了吗」。
 
@@ -47,7 +47,7 @@ Kueue 和 Kubernetes 调度器回答的是不同的问题。
 
 下图就是这条准入链路：
 
-{{< figure src="/images/posts/kubernetes/774-tracing-kueue-admission-with-headlamp/01-admission-chain.svg" caption="Kueue 准入链路：Job 被 Kueue 包成 Workload，Workload 经命名空间的 LocalQueue 指向集群级的 ClusterQueue，ClusterQueue 再按 ResourceFlavor 和 Cohort 解释配额；Headlamp 插件把这条关系链做成可点击的跳转。" >}}
+![Kueue 准入链路：Job 被 Kueue 包成 Workload，Workload 经命名空间的 LocalQueue 指向集群级的 ClusterQueue，ClusterQueue 再按 ResourceFlavor 和 Cohort 解释配额；Headlamp 插件把这条关系链做成可点击的跳转。](/images/posts/kubernetes/774-tracing-kueue-admission-with-headlamp/01-admission-chain.svg)
 
 ## Headlamp 优先的排查路径
 
@@ -159,7 +159,7 @@ LocalQueue 页面显示：
 
 下图是这个判断的分叉点：
 
-{{< figure src="/images/posts/kubernetes/774-tracing-kueue-admission-with-headlamp/02-two-branches.svg" caption="先分清是哪一段卡住：Kueue 只决定「能不能开始」，一旦 Admitted=True，剩下的 Pending 就该到 Job/Pod/节点的调度信息里找原因，两边混着查是最常见的误区。" >}}
+![先分清是哪一段卡住：Kueue 只决定「能不能开始」，一旦 Admitted=True，剩下的 Pending 就该到 Job/Pod/节点的调度信息里找原因，两边混着查是最常见的误区。](/images/posts/kubernetes/774-tracing-kueue-admission-with-headlamp/02-two-branches.svg)
 
 ## 如果 Workload 已被准入，就切换视图
 
@@ -169,7 +169,7 @@ LocalQueue 页面显示：
 2. 打开 **Workloads → Pods**，按 Job 名或命名空间过滤。
 3. 选中一个 `Pending` 的 Pod，读它的 **Events** 部分。
 
-在这个阶段，要找的是调度器关心的问题，比如节点容量不足、[节点亲和](/docs/concepts/scheduling-eviction/assign-pod-node/)、[污点与容忍](/docs/concepts/scheduling-eviction/taint-and-toleration/)、拓扑约束、PersistentVolume 绑定，或者镜像拉取失败。
+在这个阶段，要找的是调度器关心的问题，比如节点容量不足、[节点亲和](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)、[污点与容忍](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)、拓扑约束、PersistentVolume 绑定，或者镜像拉取失败。
 
 这条交接规则是本文最有用的一条排查原则：
 

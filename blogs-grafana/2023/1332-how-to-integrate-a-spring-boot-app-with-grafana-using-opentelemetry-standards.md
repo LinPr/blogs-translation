@@ -21,7 +21,7 @@
 
 ---
 
-在 Bright Inventions，我们为客户开发软件解决方案时始终把应用优化放在首位。然而，你无法优化你没有度量过的东西。这正是 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) 这类工具发挥作用的地方 —— 它提供了强大的平台，用来实时可视化与分析指标。
+在 Bright Inventions，我们为客户开发软件解决方案时始终把应用优化放在首位。然而，你无法优化你没有度量过的东西。这正是 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) 这类工具发挥作用的地方 —— 它提供了强大的平台，用来实时可视化与分析指标。
 
 Spring Boot 是广为人知的框架，我们每天都在用。它自带一套指标与监控能力。不过，要真正驾驭这些指标，接入 Grafana 这样的可视化工具会带来巨大价值。
 
@@ -196,13 +196,13 @@ service:
 - 定义了 attributes processor，用来添加或修改遥测数据的属性。
 
   - `attributes/metrics` 设置为插入来自 ${DEPLOY_ENV} 环境变量值的 `deployment.environment`，并丢弃 process_command_args 这个指标标签 —— 它很长，而且我们不会用到。
-  - `attributes/logs` 按 [Grafana Labs 的建议](/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector//?pg=blog&plcmt=body-txt)进行配置。
+  - `attributes/logs` 按 [Grafana Labs 的建议](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/setup/collector/opentelemetry-collector//?pg=blog&plcmt=body-txt)进行配置。
 
 #### Exporters
 
 - 定义了 OTLP Exporter，把 trace 数据发送到 ${TEMPO_ENDPOINT} 环境变量指定的端点。它使用 basicauth/traces 扩展做认证。
 - 定义了 prometheusremotewrite exporter，把指标数据发送到 ${PROM_ENDPOINT} 环境变量指定的端点。它使用 basicauth/metrics 扩展做认证。
-- 配置了 Grafana Loki exporter，把日志发送到 [Grafana Cloud Logs](/products/cloud/logs/?pg=blog&plcmt=body-txt)。
+- 配置了 Grafana Loki exporter，把日志发送到 [Grafana Cloud Logs](https://grafana.com/products/cloud/logs/?pg=blog&plcmt=body-txt)。
 
 #### Service
 
@@ -218,7 +218,7 @@ service:
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-请注意，生成的配置中会显式写出用户名、密码与端点。出于安全考虑，我们建议把它们设为环境变量。**善用该特性快速获取指标（[Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)）、日志（[Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)）与 trace（[Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt)）的凭证与端点**。
+请注意，生成的配置中会显式写出用户名、密码与端点。出于安全考虑，我们建议把它们设为环境变量。**善用该特性快速获取指标（[Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)）、日志（[Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)）与 trace（[Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt)）的凭证与端点**。
 
 这些环境变量应存放在 .env 文件中：
 
@@ -369,13 +369,13 @@ networks:
 
 ## 第 5 步：在 Grafana 中利用产出的数据
 
-现在你可以用提供给 Tempo、Loki 与 Prometheus 的数据来[构建你的第一个 dashboard](/docs/grafana/latest/getting-started/build-first-dashboard/?pg=blog&plcmt=body-txt)，或[导入已有 dashboard](/docs/grafana/latest/dashboards/manage-dashboards/?pg=blog&plcmt=body-txt#export-and-import-dashboards)。
+现在你可以用提供给 Tempo、Loki 与 Prometheus 的数据来[构建你的第一个 dashboard](https://grafana.com/docs/grafana/latest/getting-started/build-first-dashboard/?pg=blog&plcmt=body-txt)，或[导入已有 dashboard](https://grafana.com/docs/grafana/latest/dashboards/manage-dashboards/?pg=blog&plcmt=body-txt#export-and-import-dashboards)。
 
-我们推荐使用[专为本示例准备的 dashboard](/grafana/dashboards/18860-http-metrics-opentelemetry/?pg=how-to-integrate-a-spring-boot-app-with-grafana-using-opentelemetry-standards&plcmt=in-text)。
+我们推荐使用[专为本示例准备的 dashboard](https://grafana.com/grafana/dashboards/18860-http-metrics-opentelemetry/?pg=how-to-integrate-a-spring-boot-app-with-grafana-using-opentelemetry-standards&plcmt=in-text)。
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-而在审视 tracing 与日志方面，[Grafana Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 功能似乎相当顺手。
+而在审视 tracing 与日志方面，[Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 功能似乎相当顺手。
 
 ## 准备开始优化了吗？
 

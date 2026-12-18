@@ -109,8 +109,7 @@ Rego 是 OPA 的策略语言，设计目标是基于输入数据做策略判定�
 
 下图示意 OPAL 的推送式分发链路：
 
-{{< figure src="/images/posts/cncf/1156-open-policy-agent-best-practices-for-a-secure-deployment/01-opal-push.svg"
-    caption="OPAL 推送式策略分发：Git 仓库是唯一事实来源，OPAL server 监听变更并广播，OPAL client 作为 sidecar 拉取下发给本地 OPA，OPA 自身不再需要出网。" >}}
+![OPAL 推送式策略分发：Git 仓库是唯一事实来源，OPAL server 监听变更并广播，OPAL client 作为 sidecar 拉取下发给本地 OPA，OPA 自身不再需要出网。](/images/posts/cncf/1156-open-policy-agent-best-practices-for-a-secure-deployment/01-opal-push.svg)
 
 *OPAL 的事件驱动架构：通过 OPAL client 把数据推送到 OPA*
 

@@ -97,7 +97,7 @@ ORDER BY flush_time DESC
 
 ![async_query_log.png](https://clickhouse.com/uploads/async_query_log_f39c1dc4eb.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0664-monitoring-troubleshooting-insert-queries-clickhouse/01-flow.svg" caption="一条 INSERT 在各日志表中的落点：query_log 记查询本身，异步插入额外经过 asynchronous_insert_log 的 flush 记录，最终都体现在 part_log 的 NewPart。" >}}
+![一条 INSERT 在各日志表中的落点：query_log 记查询本身，异步插入额外经过 asynchronous_insert_log 的 flush 记录，最终都体现在 part_log 的 NewPart。](/images/posts/clickhouse/blog-0664-monitoring-troubleshooting-insert-queries-clickhouse/01-flow.svg)
 
 ### 监控同步插入
 

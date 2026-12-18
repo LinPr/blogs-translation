@@ -48,13 +48,11 @@ Notary Project 于 [2024 年 2 月 8 日](https://notaryproject.dev/blog/2024/an
 
 下图是签名与验证在整条交付链路上的位置：
 
-{{< figure src="/images/posts/cncf/769-join-notary-project-at-kubecon-cloudnativecon-europe-2024/01-sign-verify-chain.svg"
-    caption="Notary Project 的签名与验证链路：签名随 artifact 一起存进 OCI 仓库，验签发生在 artifact 被准入到 Kubernetes 之前，因此信任是被部署链路真正检查的。" >}}
+![Notary Project 的签名与验证链路：签名随 artifact 一起存进 OCI 仓库，验签发生在 artifact 被准入到 Kubernetes 之前，因此信任是被部署链路真正检查的。](/images/posts/cncf/769-join-notary-project-at-kubecon-cloudnativecon-europe-2024/01-sign-verify-chain.svg)
 
 插件化的密钥管理让签名私钥不必离开企业既有的密钥基础设施：
 
-{{< figure src="/images/posts/cncf/769-join-notary-project-at-kubecon-cloudnativecon-europe-2024/02-key-plugins.svg"
-    caption="notation 通过插件调用外部 KMS/HSM：私钥留在 AWS Signer、Azure Key Vault 等既有系统里，notation 只负责发起签名请求，这解释了为什么 v1.1.0 的插件生命周期管理是关键一步。" >}}
+![notation 通过插件调用外部 KMS/HSM：私钥留在 AWS Signer、Azure Key Vault 等既有系统里，notation 只负责发起签名请求，这解释了为什么 v1.1.0 的插件生命周期管理是关键一步。](/images/posts/cncf/769-join-notary-project-at-kubecon-cloudnativecon-europe-2024/02-key-plugins.svg)
 
 ### 与 CI/CD 集成
 

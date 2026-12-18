@@ -27,7 +27,7 @@
 
 然而，中断正变得越来越常见。今天的网络规模极其庞大、复杂程度极高，想完全避免宕机几乎不可能。互联网的规模大约领先云规模 20 年。仅在 2000 到 2021 年之间，互联网使用量的增长就达到[接近 1,332%](https://www.internetworldstats.com/stats.htm)。所以即便是一个相对小的网络，也可能等同于你的云规模。
 
-这就是为什么一套可靠的网络监控方案对于「故障真的发生时，网络工程师能快速诊断、定位并解决」是必不可少的。你需要一流的可观测性工具，而这正是 [Grafana](/oss/?pg=blog&plcmt=in-text) 能帮上忙的地方。
+这就是为什么一套可靠的网络监控方案对于「故障真的发生时，网络工程师能快速诊断、定位并解决」是必不可少的。你需要一流的可观测性工具，而这正是 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=in-text) 能帮上忙的地方。
 
 ## 从 SNMP 开始
 
@@ -35,20 +35,19 @@
 
 监控网络最常用的方法之一是使用简单网络管理协议，即 [SNMP](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)。SNMP 于 1988 年首次提出，它比名字听起来要复杂得多。深入 SNMP 的内部机制超出本文范围，但它的核心是一个被网络管理工具用来查询大量数据变量的协议，这些变量汇集在 IP 设备上的管理信息库（[MIB](https://en.wikipedia.org/wiki/Management_information_base)）里。
 
-在 Grafana Labs，我们希望帮助大家更轻松地监控这些重要的网络设备，并提供几种简单的上手方式。我们的 [SNMP mixin](https://github.com/prometheus/snmp_exporter/tree/main/snmp-mixin) 是监控网络设备的一个很好的基线。[mixin](/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text) 是一个可配置、可复用、可扩展的包，把 Grafana 看板与 [Prometheus](/oss/prometheus/?pg=blog&plcmt=in-text) 规则和告警打包在一起。
+在 Grafana Labs，我们希望帮助大家更轻松地监控这些重要的网络设备，并提供几种简单的上手方式。我们的 [SNMP mixin](https://github.com/prometheus/snmp_exporter/tree/main/snmp-mixin) 是监控网络设备的一个很好的基线。[mixin](https://grafana.com/blog/2018/09/13/everything-you-need-to-know-about-monitoring-mixins/?pg=a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text) 是一个可配置、可复用、可扩展的包，把 Grafana 看板与 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=in-text) 规则和告警打包在一起。
 
-如果你正在使用 Prometheus，可以利用 [snmp\_exporter](https://github.com/prometheus/snmp_exporter)，上面提到的 SNMP mixin 正是它的一部分。这是另一种可用来有效监控网络设备、并将采集到的数据在 [Grafana 看板](/grafana/dashboards/?pg=blog&plcmt=in-text)中可视化的方法。它提供了更多灵活性，并允许你导入 MIB，从而按需监控任意网络设备上的任意指标。
+如果你正在使用 Prometheus，可以利用 [snmp\_exporter](https://github.com/prometheus/snmp_exporter)，上面提到的 SNMP mixin 正是它的一部分。这是另一种可用来有效监控网络设备、并将采集到的数据在 [Grafana 看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=in-text)中可视化的方法。它提供了更多灵活性，并允许你导入 MIB，从而按需监控任意网络设备上的任意指标。
 
 > 💡 **译注**：为什么入门要先分清 mixin 与 exporter 两条路径？因为它们的职责完全不同：`snmp_exporter` 负责「把 SNMP 的 OID 翻译成 Prometheus 能抓的时序」，解决的是**采集**；mixin 负责「拿到这些时序之后怎么用」，解决的是**看板与告警的默认口径**。先上 mixin 能在一小时内得到一套可用视图，但 OID 映射是固定的；反过来自己配 exporter 灵活，却要先把 MIB 读懂。多数团队的现实做法是拿 mixin 当基线，再按设备型号补 OID。
 
 下图是这条指标链路的全貌：
 
-{{< figure src="/images/posts/grafana/837-a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/01-snmp-metrics.svg"
-    caption="SNMP 抓取链路：设备上的 OID 由 snmp_exporter 按 MIB 翻译成 /metrics 端点，Prometheus 定期 scrape 并执行规则告警，Grafana 用 PromQL 查询出图。" >}}
+![SNMP 抓取链路：设备上的 OID 由 snmp_exporter 按 MIB 翻译成 /metrics 端点，Prometheus 定期 scrape 并执行规则告警，Grafana 用 PromQL 查询出图。](/images/posts/grafana/837-a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/01-snmp-metrics.svg)
 
 ## 用 Grafana 可视化网络性能
 
-为了让你看到「能做到什么程度」，原文在这里展示了四块 Grafana 看板，它们展示送往 [Grafana Loki](/oss/loki/?pg=blog&plcmt=in-text) 的 SNMP Prometheus 网络指标与 syslog，并把两者统一到单一视图，以及 SNMP 指标与 syslog 数据的并排关联视图：
+为了让你看到「能做到什么程度」，原文在这里展示了四块 Grafana 看板，它们展示送往 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=in-text) 的 SNMP Prometheus 网络指标与 syslog，并把两者统一到单一视图，以及 SNMP 指标与 syslog 数据的并排关联视图：
 
 - *Unifi 家庭网络看板（Unifi home networking dashboard）*
 - *流量与数据包看板（Traffic and packets dashboard）*
@@ -57,8 +56,7 @@
 
 下图是日志这条支线的走向，它最终与上面的指标链路汇合：
 
-{{< figure src="/images/posts/grafana/837-a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/02-syslog-logs.svg"
-    caption="syslog 支线：设备的日志与链路状态变更经采集器打标签后推入 Loki，在 Grafana 里与 SNMP 指标按同一时间轴并排对照，用于解释「指标为什么在那个时刻抖了一下」。" >}}
+![syslog 支线：设备的日志与链路状态变更经采集器打标签后推入 Loki，在 Grafana 里与 SNMP 指标按同一时间轴并排对照，用于解释「指标为什么在那个时刻抖了一下」。](/images/posts/grafana/837-a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus/02-syslog-logs.svg)
 
 ## 结论
 
@@ -66,9 +64,9 @@
 
 这个 SNMP 系列的下一篇会更详细地讲 `snmp_exporter`，展示如何利用它满足你的网络监控需求。我们还会带你走一遍安装过程，并说明如何确保你在看板里可视化的正是你想要的那些网络指标。
 
-我要特别感谢两位出色的同事 Eldin Nikocevic 和 Richard "RichiH" Hartmann 对本文的意见。如果你有兴趣加入我们的解决方案工程师或客户成功工程师团队，帮助用户走完他们的可观测性之旅，请查看我们的[招聘](/about/careers/?pg=a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)页面。
+我要特别感谢两位出色的同事 Eldin Nikocevic 和 Richard "RichiH" Hartmann 对本文的意见。如果你有兴趣加入我们的解决方案工程师或客户成功工程师团队，帮助用户走完他们的可观测性之旅，请查看我们的[招聘](https://grafana.com/about/careers/?pg=a-beginners-guide-to-network-monitoring-with-grafana-and-prometheus&plcmt=in-text)页面。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=in-text)* *是开始使用指标、日志、追踪和看板最便捷的方式。我们提供慷慨的永久免费额度和适配各种场景的套餐。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=in-text)* *是开始使用指标、日志、追踪和看板最便捷的方式。我们提供慷慨的永久免费额度和适配各种场景的套餐。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)**！*
 
 ---
 

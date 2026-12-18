@@ -27,7 +27,7 @@
 
 这个版本里还有一些弃用与移除，请务必读到文末「v1.34 的晋级、弃用与移除」一节。
 
-{{< figure src="/images/posts/kubernetes/659-kubernetes-v1-34-release/01-enhancements.svg" caption="v1.34 的 58 项增强按成熟度分布：23 项晋级 Stable、22 项进入 Beta、13 项进入 Alpha。" >}}
+![v1.34 的 58 项增强按成熟度分布：23 项晋级 Stable、22 项进入 Beta、13 项进入 Alpha。](/images/posts/kubernetes/659-kubernetes-v1-34-release/01-enhancements.svg)
 
 ## 发布主题与徽标
 
@@ -47,7 +47,7 @@ Kubernetes v1.34 塞满了新特性和改进。以下是发布团队想重点介
 
 ### Stable：DRA 核心晋级 GA
 
-[Dynamic Resource Allocation](/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）为选择、分配、共享和配置 GPU、TPU、NIC 以及其他设备提供了更强大的方式。
+[Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/)（DRA）为选择、分配、共享和配置 GPU、TPU、NIC 以及其他设备提供了更强大的方式。
 
 自 v1.30 发布以来，DRA 一直基于*结构化参数*来申领设备，而这些参数对 Kubernetes 核心是不透明的。这项增强的灵感来自存储卷的动态供应。带结构化参数的 DRA 依赖一组支撑性的 API 类型：`resource.k8s.io` 下的 ResourceClaim、DeviceClass、ResourceClaimTemplate 和 ResourceSlice，同时为 Pod 的 `.spec` 扩展了一个新字段 `resourceClaims`。
 
@@ -71,7 +71,7 @@ KYAML 旨在成为更安全、歧义更少的 YAML 子集，专为 Kubernetes �
 
 KYAML 针对 YAML 和 JSON 各自的具体问题做了回应。YAML 对空白的敏感性要求你小心处理缩进与嵌套，而它可选的字符串引号会导致意料之外的类型强转（例如["挪威问题"](https://hitchdev.com/strictyaml/why/implicit-typing-removed/)）。与此同时，JSON 不支持注释，且对尾随逗号和键必须加引号有严格要求。
 
-你可以写 KYAML 并把它作为输入传给任何版本的 `kubectl`，因为所有 KYAML 文件同时也是合法的 YAML。在 `kubectl` v1.34 上，你还可以通过设置环境变量 `KUBECTL_KYAML=true` 来[请求 KYAML 输出](/docs/reference/kubectl/#syntax-1)（比如 `kubectl get -o kyaml …`）。如果你更习惯，仍然可以要求 JSON 或 YAML 格式的输出。
+你可以写 KYAML 并把它作为输入传给任何版本的 `kubectl`，因为所有 KYAML 文件同时也是合法的 YAML。在 `kubectl` v1.34 上，你还可以通过设置环境变量 `KUBECTL_KYAML=true` 来[请求 KYAML 输出](https://kubernetes.io/docs/reference/kubectl/#syntax-1)（比如 `kubectl get -o kyaml …`）。如果你更习惯，仍然可以要求 JSON 或 YAML 格式的输出。
 
 这项工作属于 [KEP #5295](https://kep.k8s.io/5295)，由 SIG CLI 主导。
 
@@ -103,7 +103,7 @@ KYAML 针对 YAML 和 JSON 各自的具体问题做了回应。YAML 对空白的
 
 ### 用 VolumeAttributesClass 修改卷
 
-[VolumeAttributesClass](/docs/concepts/storage/volume-attributes-classes/) 在 v1.34 晋级稳定。VolumeAttributesClass 是一个通用的、Kubernetes 原生的 API，用于修改卷参数（比如预配 IO）。如果供应商支持，它允许工作负载在线纵向扩展卷，以在成本与性能之间取得平衡。
+[VolumeAttributesClass](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) 在 v1.34 晋级稳定。VolumeAttributesClass 是一个通用的、Kubernetes 原生的 API，用于修改卷参数（比如预配 IO）。如果供应商支持，它允许工作负载在线纵向扩展卷，以在成本与性能之间取得平衡。
 
 和 Kubernetes 里所有新的卷特性一样，这个 API 通过[容器存储接口（CSI）](https://kubernetes-csi.github.io/docs/)实现。你的供应商专属 CSI 驱动必须支持新的 ModifyVolume API，也就是这项特性在 CSI 侧的那一半。
 
@@ -113,7 +113,7 @@ KYAML 针对 YAML 和 JSON 各自的具体问题做了回应。YAML 对空白的
 
 Kubernetes v1.29 引入了一种配置文件格式来管理 API server 的客户端认证，摆脱了此前对大量命令行选项的依赖。
 
-[AuthenticationConfiguration](/docs/reference/access-authn-authz/authentication/#using-authentication-configuration) 类型允许管理员支持多个 JWT 认证器、CEL 表达式校验以及动态重载。
+[AuthenticationConfiguration](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-authentication-configuration) 类型允许管理员支持多个 JWT 认证器、CEL 表达式校验以及动态重载。
 
 这项变更显著改善了集群认证设置的可管理性与可审计性，并已在 v1.34 晋级稳定。
 
@@ -149,7 +149,7 @@ Kubernetes 的授权器（包括 webhook 授权器和内置的 node 授权器）
 
 半随机的资源删除顺序会造成安全缺口或非预期行为，比如 Pod 在其关联的 NetworkPolicy 被删除后仍然存活。
 
-这项改进为 Kubernetes 的[命名空间](/docs/concepts/overview/working-with-objects/namespaces/)引入了更有结构的删除流程，以确保资源移除安全且可确定。通过强制执行尊重逻辑与安全依赖的结构化删除顺序，这种做法保证 Pod 先于其他资源被移除。
+这项改进为 Kubernetes 的[命名空间](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)引入了更有结构的删除流程，以确保资源移除安全且可确定。通过强制执行尊重逻辑与安全依赖的结构化删除顺序，这种做法保证 Pod 先于其他资源被移除。
 
 该特性在 Kubernetes v1.33 引入，在 v1.34 晋级稳定。晋级通过缓解非确定性删除带来的风险提升了安全性与可靠性，也包括 [CVE-2024-7598](https://github.com/advisories/GHSA-r56h-j38w-hrqq) 中描述的漏洞。
 
@@ -292,7 +292,7 @@ DRA 通过 ResourceClaim 或 ResourceClaimTemplate 里的 `adminAccess` 字段�
 
 ### 变异准入策略
 
-[MutatingAdmissionPolicies](/docs/reference/access-authn-authz/mutating-admission-policy/) 为变异准入 webhook 提供了一种声明式的、进程内的替代方案。这项特性利用 CEL 的对象实例化与 JSON Patch 策略，结合 Server Side Apply 的合并算法。
+[MutatingAdmissionPolicies](https://kubernetes.io/docs/reference/access-authn-authz/mutating-admission-policy/) 为变异准入 webhook 提供了一种声明式的、进程内的替代方案。这项特性利用 CEL 的对象实例化与 JSON Patch 策略，结合 Server Side Apply 的合并算法。
 
 它允许管理员直接在 API server 中定义变异规则，从而显著简化准入控制。
 
@@ -338,7 +338,7 @@ Windows 节点上的 `kubelet` 现在可以检测系统关机事件，并开始�
 
 原地调整 Pod 资源在 v1.33 晋级 beta 并默认启用，在 v1.34 获得进一步改进，包括支持减少内存用量以及与 Pod 级资源集成。
 
-该特性在 v1.34 仍为 beta。详细用法说明与示例请参考文档：[Resize CPU and Memory Resources assigned to Containers](/docs/tasks/configure-pod-container/resize-container-resources/)。
+该特性在 v1.34 仍为 beta。详细用法说明与示例请参考文档：[Resize CPU and Memory Resources assigned to Containers](https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/)。
 
 这项工作属于 [KEP #1287](https://kep.k8s.io/1287)，由 SIG Node 和 SIG Autoscaling 主导。
 
@@ -350,7 +350,7 @@ Windows 节点上的 `kubelet` 现在可以检测系统关机事件，并开始�
 
 在集群内认证工作负载、尤其是与 API server 通信时，主要依赖 ServiceAccount token。这些 token 虽然有效，但对于为双向 TLS（mTLS）建立强大且可验证的身份并不总是理想，在与期望证书认证的外部系统集成时还会带来挑战。
 
-Kubernetes v1.34 引入了内置机制，让 Pod 可以通过 [PodCertificateRequests](/docs/reference/access-authn-authz/certificate-signing-requests/#pod-certificate-requests) 获取 X.509 证书。`kubelet` 可以为 Pod 请求和管理证书，这些证书随后可用于通过 mTLS 向 Kubernetes API server 和其他服务认证。
+Kubernetes v1.34 引入了内置机制，让 Pod 可以通过 [PodCertificateRequests](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#pod-certificate-requests) 获取 X.509 证书。`kubelet` 可以为 Pod 请求和管理证书，这些证书随后可用于通过 mTLS 向 Kubernetes API server 和其他服务认证。
 
 主要收益是为 Pod 提供了更健壮、更灵活的身份机制。它提供了一种原生方式来实现强 mTLS 认证，而不必只依赖 bearer token，让 Kubernetes 与标准安全实践对齐，也简化了与具备证书感知能力的可观测性和安全工具的集成。
 
@@ -362,7 +362,7 @@ Kubernetes v1.34 引入了内置机制，让 Pod 可以通过 [PodCertificateReq
 
 然而，这打开了一条滥用与绕过安全控制的攻击路径，因为 `host` 字段可以被设为**任意**值，包括安全敏感的外部主机，或节点上的 localhost。
 
-在 Kubernetes v1.34 中，只有当 Pod 要么不设置 `host` 字段、要么根本不使用这类探针时，才满足 [Restricted](/docs/concepts/security/pod-security-standards/#restricted) Pod 安全标准。你可以用 *Pod security admission* 或第三方方案来强制 Pod 满足这一标准。由于这些是安全控制，请查阅文档以理解你所选强制机制的局限与行为。
+在 Kubernetes v1.34 中，只有当 Pod 要么不设置 `host` 字段、要么根本不使用这类探针时，才满足 [Restricted](https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted) Pod 安全标准。你可以用 *Pod security admission* 或第三方方案来强制 Pod 满足这一标准。由于这些是安全控制，请查阅文档以理解你所选强制机制的局限与行为。
 
 这项工作属于 [KEP #4940](https://kep.k8s.io/4940)，由 SIG Auth 主导。
 
@@ -410,7 +410,7 @@ Kubernetes v1.33 增加了对资源驱动公布设备可用切片而不是把整
 
 Kubernetes 调度器变得更为可靠：它会推迟把 Pod 绑定到节点，直到其所需的外部资源（比如可挂载设备或 FPGA）被确认就绪。
 
-这个延迟机制实现在调度框架的 [PreBind 阶段](/docs/concepts/scheduling-eviction/scheduling-framework/#pre-bind)。在这个阶段，调度器会检查所有必需的设备条件是否满足，然后才继续绑定。这使得与外部设备控制器的协调成为可能，确保调度更稳健、更可预测。
+这个延迟机制实现在调度框架的 [PreBind 阶段](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/#pre-bind)。在这个阶段，调度器会检查所有必需的设备条件是否满足，然后才继续绑定。这使得与外部设备控制器的协调成为可能，确保调度更稳健、更可预测。
 
 这项工作属于 [KEP #5007](https://kep.k8s.io/5007)，由 WG Device Management 主导。
 
@@ -468,7 +468,7 @@ Kubernetes v1.34 引入了 `ContainerRestartRules` 特性门控。启用后，�
 
 ### 弃用与移除
 
-随着 Kubernetes 的发展与成熟，为了改善项目整体健康，一些特性可能被弃用、移除，或被更好的特性替代。关于这个流程的更多细节，见 Kubernetes 的[弃用与移除策略](/docs/reference/using-api/deprecation-policy/)。Kubernetes v1.34 包含若干项弃用。
+随着 Kubernetes 的发展与成熟，为了改善项目整体健康，一些特性可能被弃用、移除，或被更好的特性替代。关于这个流程的更多细节，见 Kubernetes 的[弃用与移除策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。Kubernetes v1.34 包含若干项弃用。
 
 #### 手工配置 cgroup 驱动被弃用
 
@@ -496,7 +496,7 @@ Kubernetes v1.28 增加了一种方式，让 `kubelet` 可以查询 CRI 实现�
 
 #### `PreferClose` 流量分布被弃用
 
-Kubernetes [Service](/docs/concepts/services-networking/service/) 里的 `spec.trafficDistribution` 字段让用户表达流量应如何路由到 Service 端点的偏好。
+Kubernetes [Service](https://kubernetes.io/docs/concepts/services-networking/service/) 里的 `spec.trafficDistribution` 字段让用户表达流量应如何路由到 Service 端点的偏好。
 
 [KEP-3015](https://kep.k8s.io/3015) 弃用 `PreferClose`，并引入两个额外的值：`PreferSameZone` 和 `PreferSameNode`。`PreferSameZone` 是既有 `PreferClose` 的别名，用于澄清其语义。`PreferSameNode` 允许在可能时把连接投递到本地端点，不可能时回落到远端端点。
 
@@ -510,9 +510,9 @@ Kubernetes v1.34 发布的全量细节请看我们的[发布说明](https://gith
 
 ## 获取方式
 
-Kubernetes v1.34 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.34.0) 或 [Kubernetes 下载页面](/releases/download/)下载。
+Kubernetes v1.34 可在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.34.0) 或 [Kubernetes 下载页面](https://kubernetes.io/releases/download/)下载。
 
-要开始使用 Kubernetes，可以看这些[交互式教程](/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.34。
+要开始使用 Kubernetes，可以看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [minikube](https://minikube.sigs.k8s.io/) 运行本地 Kubernetes 集群。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) 轻松安装 v1.34。
 
 ## 发布团队
 

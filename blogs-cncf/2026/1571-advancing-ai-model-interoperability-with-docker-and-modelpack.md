@@ -79,8 +79,7 @@ docker model package --format=cncf
 
 模型产出之后，得到的制品可以发布到 OCI registry，供个人和兼容的 serving 框架消费。
 
-{{< figure src="/images/posts/cncf/1571-advancing-ai-model-interoperability-with-docker-and-modelpack/01-modelpack-flow.svg"
-    caption="ModelPack 把模型变成 OCI artifact：权重按 model-spec 组织成 manifest + layers，push 进普通 OCI registry，再由任意兼容的 serving 框架 pull 下来运行。" >}}
+![ModelPack 把模型变成 OCI artifact：权重按 model-spec 组织成 manifest + layers，push 进普通 OCI registry，再由任意兼容的 serving 框架 pull 下来运行。](/images/posts/cncf/1571-advancing-ai-model-interoperability-with-docker-and-modelpack/01-modelpack-flow.svg)
 
 > 💡 **译注**：为什么「用 OCI artifact 装模型」比「自定义模型 registry」更值钱？因为 OCI 分发规范已经把认证、分块上传、内容寻址、镜像层去重、GC、镜像代理与缓存这一整套基础设施都定好了，registry 厂商也早已实现。自建模型 registry 意味着重新解决这些问题，而且每换一个平台就要再搬一次。用 OCI artifact，模型就能搭上 Docker Hub / Quay / Harbor 现成的分发与缓存链路——这也是为什么 ModelPack 只需定义「manifest 里放什么」，而不必定义「怎么传输」。
 

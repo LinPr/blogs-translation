@@ -25,7 +25,7 @@
 
 [Opsdis](https://opsdis.com/) 就是为此而生的。这家位于瑞典哥德堡的可观测性咨询公司，专注于帮客户落地监控与指标系统，让他们跟得上云计算和容器化环境不断扩张的世界。
 
-Opsdis 是 Grafana Labs [合作伙伴计划](/partnerships/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)的一员。该计划为那些基于 Grafana 构建方案、帮助客户达成可观测性、监控与数据可视化目标的服务商，提供专门的支持与成长机会。「Grafana Labs 在推的这套工具栈对我们来说真的很关键，」Opsdis 的 CTO Anders Håål 说，「它非常说得通，尤其是现在有了 [Loki](/oss/loki/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)，把进阶的日志和指标组合到一起。」
+Opsdis 是 Grafana Labs [合作伙伴计划](https://grafana.com/partnerships/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)的一员。该计划为那些基于 Grafana 构建方案、帮助客户达成可观测性、监控与数据可视化目标的服务商，提供专门的支持与成长机会。「Grafana Labs 在推的这套工具栈对我们来说真的很关键，」Opsdis 的 CTO Anders Håål 说，「它非常说得通，尤其是现在有了 [Loki](https://grafana.com/oss/loki/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)，把进阶的日志和指标组合到一起。」
 
 ## 一个「有分量」的问题
 
@@ -33,9 +33,9 @@ Opsdis 是 Grafana Labs [合作伙伴计划](/partnerships/?pg=how-an-observabil
 
 当时 Cind 只有人工监控流程。如果某个现场（比如木材场或仓库）出了问题，客户得打电话给支持团队，团队再远程连到该现场，手工逐个 grep 每个日志文件，看看所有进程是不是都在跑。
 
-Opsdis 用 [Prometheus](/oss/prometheus/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)、Loki 和 Grafana，配合全托管的 [Grafana Cloud](/products/cloud/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 服务，为 Cind 搭了一套易于扩展的监控系统。现在 Cind 能监控关键系统进程和现场摄像头的健康与状态，也能收集整个系统的日志。这套系统部署在每个客户现场（现场数量超过 50 个），并提供跨这些站点的可见性。
+Opsdis 用 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)、Loki 和 Grafana，配合全托管的 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 服务，为 Cind 搭了一套易于扩展的监控系统。现在 Cind 能监控关键系统进程和现场摄像头的健康与状态，也能收集整个系统的日志。这套系统部署在每个客户现场（现场数量超过 50 个），并提供跨这些站点的可见性。
 
-{{< figure src="/images/posts/grafana/729-how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud/01-topology.svg" caption="部署形状：每个客户现场各跑一套本地采集（Prometheus 抓指标、Loki 收日志），数据汇到 Grafana Cloud 的托管后端，三档模板化仪表盘在中心侧统一查看 50 多个站点。" >}}
+![部署形状：每个客户现场各跑一套本地采集（Prometheus 抓指标、Loki 收日志），数据汇到 Grafana Cloud 的托管后端，三档模板化仪表盘在中心侧统一查看 50 多个站点。](/images/posts/grafana/729-how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud/01-topology.svg)
 
 ## 看到成效
 
@@ -47,11 +47,11 @@ Cind 的运维团队在 Grafana 里用几张模板化仪表盘。有一张总览
 
 Håål 说，Cind 的新监控系统让团队开始琢磨下一步能做什么。「可观测性的这一面，已经成了他们自己开发流程的一部分。」
 
-想进一步了解 Opsdis 为 Cind 打造的基于 Grafana 的监控方案，可以看他们的完整成功案例[这里](/success/how-opsdis-is-building-custom-monitoring-solutions-on-grafana-cloud/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)。
+想进一步了解 Opsdis 为 Cind 打造的基于 Grafana 的监控方案，可以看他们的完整成功案例[这里](https://grafana.com/success/how-opsdis-is-building-custom-monitoring-solutions-on-grafana-cloud/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)。
 
 > 💡 **译注**：这个案例里真正起作用的不是「换了套工具」，而是**把排障从「拉模式」变成「推模式」**。人工流程的本质是「客户先感知、再上报、再远程登录」，整条链路上每一环都有人为延迟，而且只有客户能触发起始信号；一旦指标和日志都持续汇到中心，异常检测和趋势对比就能在无人上报的情况下发生，这才是「在客户发现问题之前修掉」在机制上成立的原因。Opsdis 选择在每个现场本地采集再汇到 Grafana Cloud，而不是把所有原始数据直接推到云端，也是因为边缘站点带宽与连通性不可靠——本地留一份、中心看全局，是多站点场景的常见折中。
 
-*上手 Grafana、[Prometheus](/oss/prometheus?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)、[用于日志的 Loki](/oss/loki/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 和[用于追踪的 Tempo](/oss/tempo/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 最省事的方式就是 Grafana Cloud，我们[最近还新增了免费计划并升级了付费计划](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就免费注册](/signup/cloud/connect-account?pg=blog&plcmt=in-text)，看看哪个计划符合你的场景。*
+*上手 Grafana、[Prometheus](https://grafana.com/oss/prometheus?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)、[用于日志的 Loki](https://grafana.com/oss/loki/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 和[用于追踪的 Tempo](https://grafana.com/oss/tempo/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text) 最省事的方式就是 Grafana Cloud，我们[最近还新增了免费计划并升级了付费计划](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud&plcmt=in-text)。如果你还没在用 Grafana Cloud，[现在就免费注册](https://grafana.com/signup/cloud/connect-account?pg=blog&plcmt=in-text)，看看哪个计划符合你的场景。*
 
 ---
 

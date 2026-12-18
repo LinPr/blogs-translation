@@ -38,7 +38,7 @@
 
 下图示意这两条路径的代价差异：
 
-{{< figure src="/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/01-kernel-alloc.svg" caption="Linux 内存分配的 fast path 与 slow path：越往下走，分配延迟越大，direct reclaim 同步发生在业务进程上下文里，是延迟抖动的直接来源。" >}}
+![Linux 内存分配的 fast path 与 slow path：越往下走，分配延迟越大，direct reclaim 同步发生在业务进程上下文里，是延迟抖动的直接来源。](/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/01-kernel-alloc.svg)
 
 #### 内存回收
 
@@ -139,7 +139,7 @@ Katalyst Memory Advisor 的架构经过多轮讨论与迭代。它采用插件�
 
 下图示意节点侧这几类组件的分工：
 
-{{< figure src="/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/02-architecture.svg" caption="Katalyst Memory Advisor 的节点侧组件：Eviction Manager 负责判责、Memory QRM 负责执行、SysAdvisor 负责算阈值，Reporter/MetaServer 负责上报与元数据。" >}}
+![Katalyst Memory Advisor 的节点侧组件：Eviction Manager 负责判责、Memory QRM 负责执行、SysAdvisor 负责算阈值，Reporter/MetaServer 负责上报与元数据。](/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/02-architecture.svg)
 
 ### 详细设计
 
@@ -196,7 +196,7 @@ echo 100G > memory.reclaim
 
 下图示意从检测到缓解的递进关系：
 
-{{< figure src="/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/03-mitigation.svg" caption="四级递进缓解：异常程度从低到高，依次用禁止调度、调 Memcg、清缓存、驱逐来止血，越往后对 victim Pod 的伤害越大。" >}}
+![四级递进缓解：异常程度从低到高，依次用禁止调度、调 Memcg、清缓存、驱逐来止血，越往后对 victim Pod 的伤害越大。](/images/posts/cncf/800-how-katalyst-guarantees-memory-qos-for-colocated-applications/03-mitigation.svg)
 
 #### reclaimed\_cores 的资源上限
 

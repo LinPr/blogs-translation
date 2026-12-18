@@ -25,7 +25,7 @@
 
 还没注册？还有时间。团体折扣从两人的 20% 起，五人及以上最高可达 40%。
 
-[注册 GrafanaCON 2026](/events/grafanacon/?pg=blog&plcmt=body-txt%5C#register)
+[注册 GrafanaCON 2026](https://grafana.com/events/grafanacon/?pg=blog&plcmt=body-txt%5C#register)
 
 如果你已经注册，我们迫不及待想见到你。以下是如何充分利用你的 GrafanaCON 体验。
 
@@ -33,51 +33,51 @@
 
 抵达之前，查看收件箱里来自 [events@grafana.com](mailto:events@grafana.com) 的门票确认邮件。不需要打印任何东西，在设备上出示邮件即可。
 
-活动地点是 Palau de Congressos de Catalunya, Av. Diagonal 661, Les Corts, 08028 Barcelona。交通与场馆详情见 [FAQ](/events/grafanacon/questions?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)。如果你需要住宿，Torre Melina, a Gran Meliá Hotel 仍有折扣房，距会场步行两分钟。在[这里](https://events.melia.com/en/events/torre-melina-gran-melia/GRAFANA-LABS-)预订。
+活动地点是 Palau de Congressos de Catalunya, Av. Diagonal 661, Les Corts, 08028 Barcelona。交通与场馆详情见 [FAQ](https://grafana.com/events/grafanacon/questions?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)。如果你需要住宿，Torre Melina, a Gran Meliá Hotel 仍有折扣房，距会场步行两分钟。在[这里](https://events.melia.com/en/events/torre-melina-gran-melia/GRAFANA-LABS-)预订。
 
 小贴士：胸牌领取正式在会议开始前一天开放，即 4 月 20 日周一的 8:00 到 17:00。早点来避开排队，周二主议程 9:00 开幕主题演讲开始时你就准备好了。
 
 ## 第二步：规划你独一无二的参会体验
 
-有 [30+ 场会议](/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Ask the Experts](/events/grafanacon/agenda/ask-the-experts?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Science Fair](/events/grafanacon/agenda/science-fair?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Birds of a Feather](/events/grafanacon/birds-of-a-feather/overview?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 和一场社区派对，每个人都能找到适合自己的内容。收藏完整的 [GrafanaCON 议程](/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 查看全部安排。以下是部分亮点：
+有 [30+ 场会议](https://grafana.com/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Ask the Experts](https://grafana.com/events/grafanacon/agenda/ask-the-experts?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Science Fair](https://grafana.com/events/grafanacon/agenda/science-fair?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)、[Birds of a Feather](https://grafana.com/events/grafanacon/birds-of-a-feather/overview?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 和一场社区派对，每个人都能找到适合自己的内容。收藏完整的 [GrafanaCON 议程](https://grafana.com/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 查看全部安排。以下是部分亮点：
 
 ### 动手实验课
 
 周一专门安排由 Grafana Labs 工程师带领的动手实验课。截至 4 月 16 日，以下实验还留有少量名额：
 
-- [OpenTelemetry](/events/grafanacon/hands-on-labs/opentelemetry-instrumentation?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：把 metrics、logs 和 traces 发送到开源 Grafana LGTM Stack
-- [Actually Useful AI](/events/grafanacon/hands-on-labs/grafana-plugins-with-ai?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：用 AI 构建一个使用 AI 的 Grafana 插件
-- [Alloy](/events/grafanacon/hands-on-labs/telemetry-pipelines?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：用 OpenTelemetry 风格的 collector 与 Prometheus pipeline 构建遥测管道
+- [OpenTelemetry](https://grafana.com/events/grafanacon/hands-on-labs/opentelemetry-instrumentation?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：把 metrics、logs 和 traces 发送到开源 Grafana LGTM Stack
+- [Actually Useful AI](https://grafana.com/events/grafanacon/hands-on-labs/grafana-plugins-with-ai?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：用 AI 构建一个使用 AI 的 Grafana 插件
+- [Alloy](https://grafana.com/events/grafanacon/hands-on-labs/telemetry-pipelines?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：用 OpenTelemetry 风格的 collector 与 Prometheus pipeline 构建遥测管道
 
-动手实验课需要在常规会议通行证之外单独购票。更多细节见[动手实验课页面](/events/grafanacon/hands-on-labs/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)。
+动手实验课需要在常规会议通行证之外单独购票。更多细节见[动手实验课页面](https://grafana.com/events/grafanacon/hands-on-labs/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)。
 
 ### 技术深潜与社区主导的会议
 
-会议于周二 9:00 以[开幕主题演讲](/events/grafanacon/agenda/keynote?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)拉开帷幕，Grafana Labs 联合创始人兼 CEO Raj Dutt、联合创始人兼 CGO Torkel Ödegaard 以及 Grafana Labs 工程团队将揭晓围绕我们开源项目、AI 进展的重大公告，当然还会公布 Grafana 13 的新内容。（附注：主题演讲会直播，家里的同事也能看。）
+会议于周二 9:00 以[开幕主题演讲](https://grafana.com/events/grafanacon/agenda/keynote?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)拉开帷幕，Grafana Labs 联合创始人兼 CEO Raj Dutt、联合创始人兼 CGO Torkel Ödegaard 以及 Grafana Labs 工程团队将揭晓围绕我们开源项目、AI 进展的重大公告，当然还会公布 Grafana 13 的新内容。（附注：主题演讲会直播，家里的同事也能看。）
 
 在为期两天的 GrafanaCON 会议中，将有超过 30 场会议，你可以了解开源可观测性的最新进展，并从更广泛社区的真实用例中学习。以下是部分内容预告：
 
 **来自 Grafana Labs 的会议**
 
-- [Grafana 13 深潜](/events/grafanacon/agenda/grafana-13-new-features-platform-updates?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：规模化运维、灵活 dashboard、更快获得答案
-- [深入 Loki 的新架构](/events/grafanacon/agenda/loki-petabyte-scale-logging-architecture?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：PB 级规模的日志洞察
-- [Alloy 的 OpenTelemetry engine](/events/grafanacon/agenda/grafana-alloy-opentelemetry-engine?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：Grafana 中的 Collector YAML 与原生 OTel pipeline
-- [扩展 Grafana Assistant](/events/grafanacon/agenda/building-steerable-ai-agents-context?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：为 AI agent 提供正确的上下文，让团队在 Grafana 中更快从信号走向行动
-- [Grafana Alerting](/events/grafanacon/agenda/latest-grafana-alerting-updates?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：单一统一引擎与多团队通知策略
-- [k6 2.0](/events/grafanacon/agenda/ai-assisted-testing-k6-v2?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：负载测试与可靠性方面的新进展
+- [Grafana 13 深潜](https://grafana.com/events/grafanacon/agenda/grafana-13-new-features-platform-updates?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：规模化运维、灵活 dashboard、更快获得答案
+- [深入 Loki 的新架构](https://grafana.com/events/grafanacon/agenda/loki-petabyte-scale-logging-architecture?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：PB 级规模的日志洞察
+- [Alloy 的 OpenTelemetry engine](https://grafana.com/events/grafanacon/agenda/grafana-alloy-opentelemetry-engine?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：Grafana 中的 Collector YAML 与原生 OTel pipeline
+- [扩展 Grafana Assistant](https://grafana.com/events/grafanacon/agenda/building-steerable-ai-agents-context?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：为 AI agent 提供正确的上下文，让团队在 Grafana 中更快从信号走向行动
+- [Grafana Alerting](https://grafana.com/events/grafanacon/agenda/latest-grafana-alerting-updates?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：单一统一引擎与多团队通知策略
+- [k6 2.0](https://grafana.com/events/grafanacon/agenda/ai-assisted-testing-k6-v2?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：负载测试与可靠性方面的新进展
 
 **来自社区的会议**
 
-- [Google](/events/grafanacon/agenda/planet-scale-dashboards-google-grafana?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：减少苦工、强化事故响应、行星级 dashboard
-- [The LEGO Group](/events/grafanacon/agenda/lego-grafana-dashboard-framework?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：当平台团队赋能构建者时的可观测性
-- [DIGI4ECO](/events/grafanacon/agenda/digital-twin-ocean-4D-monitoring?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：海洋、机器人、AI 与 Grafana 用于修复遥测
-- [Irish Rail](/events/grafanacon/agenda/irish-rail-monitoring-platform-grafana?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：一家有 180 年历史的铁路公司如何用开放监控平台实现现代化
+- [Google](https://grafana.com/events/grafanacon/agenda/planet-scale-dashboards-google-grafana?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：减少苦工、强化事故响应、行星级 dashboard
+- [The LEGO Group](https://grafana.com/events/grafanacon/agenda/lego-grafana-dashboard-framework?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：当平台团队赋能构建者时的可观测性
+- [DIGI4ECO](https://grafana.com/events/grafanacon/agenda/digital-twin-ocean-4D-monitoring?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：海洋、机器人、AI 与 Grafana 用于修复遥测
+- [Irish Rail](https://grafana.com/events/grafanacon/agenda/irish-rail-monitoring-platform-grafana?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：一家有 180 年历史的铁路公司如何用开放监控平台实现现代化
 
-还有 Drive Terra、Python Software Foundation、ESNet 等更多！查看 [GrafanaCON 议程](/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 了解全部演讲的完整清单。
+还有 Drive Terra、Python Software Foundation、ESNet 等更多！查看 [GrafanaCON 议程](https://grafana.com/events/grafanacon/agenda/?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text) 了解全部演讲的完整清单。
 
 此外，务必关注：
 
-- [The Golden Grot Awards](/events/grafanacon/golden-grot-awards?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：我们将展示每个类别（专业与个人）的前三名 dashboard，并在台上为大奖得主庆祝。
+- [The Golden Grot Awards](https://grafana.com/events/grafanacon/golden-grot-awards?pg=grafanacon-2026-in-barcelona-what-not-to-miss&plcmt=in-text)：我们将展示每个类别（专业与个人）的前三名 dashboard，并在台上为大奖得主庆祝。
 
 ### 走廊话题（hallway track）
 

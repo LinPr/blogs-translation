@@ -12,7 +12,7 @@
 - Kubernetes v1.27 把 StatefulSet 的 PVC 保留策略推入 Beta，特性门控 `StatefulSetAutoDeletePVC` 默认开启。
 - 新策略由两个互相独立的字段组成：`whenDeleted`（整个 StatefulSet 被删除时）与 `whenScaled`（仅缩容时），各自取 `Retain` 或 `Delete`，组合出四种行为。
 - 两个字段都取 `Retain` 是默认值，也就是此前的行为：PVC 永不自动清理，必须手工删除。
-- 删除走的是正常的[对象删除](/docs/concepts/architecture/garbage-collection/)流程，因此底层 PV 的回收策略（`Retain` / `Delete`）依然被尊重。
+- 删除走的是正常的[对象删除](https://kubernetes.io/docs/concepts/architecture/garbage-collection/)流程，因此底层 PV 的回收策略（`Retain` / `Delete`）依然被尊重。
 - `Pod` 因为 node drain 被重建**不算**「副本不再需要」，PVC 不会因此被删除；只有缩容与 StatefulSet 删除才会触发。
 - 机制依赖 owner reference：Kubernetes 无法知道是谁设置了某个 reference，StatefulSet 控制器有可能与自行设置 reference 的自定义控制器互相覆盖——这是作者明确点出的实践风险。
 
@@ -22,7 +22,7 @@
 
 ---
 
-Kubernetes v1.27 把 [`StatefulSet`](/docs/concepts/workloads/controllers/statefulset/) 的一个新策略机制推入 Beta，用于控制其 [`PersistentVolumeClaim`](/docs/concepts/storage/persistent-volumes/)（PVC）的生命周期。新的 PVC 保留策略让用户可以指定：当 `StatefulSet` 被删除、或 `StatefulSet` 中的副本被缩容时，由 `StatefulSet` spec 模板生成的那些 PVC 应该被自动删除，还是被保留。
+Kubernetes v1.27 把 [`StatefulSet`](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) 的一个新策略机制推入 Beta，用于控制其 [`PersistentVolumeClaim`](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)（PVC）的生命周期。新的 PVC 保留策略让用户可以指定：当 `StatefulSet` 被删除、或 `StatefulSet` 中的副本被缩容时，由 `StatefulSet` spec 模板生成的那些 PVC 应该被自动删除，还是被保留。
 
 ## 它解决了什么问题
 
@@ -34,7 +34,7 @@ Kubernetes v1.27 把 [`StatefulSet`](/docs/concepts/workloads/controllers/statef
 
 新的 `StatefulSet` PVC 保留策略用于控制由 `StatefulSet` 的 `volumeClaimTemplate` 创建的 PVC 是否删除、以及何时删除。有两个场景会发生这种情况。
 
-第一个场景是 `StatefulSet` 资源被删除（这意味着所有副本也随之被删除）。这由 `whenDeleted` 策略控制。第二个场景由 `whenScaled` 控制，即 `StatefulSet` 被缩容、移除了其中一部分（而非全部）副本时。在这两种场景下，策略都可以取 `Retain`——对应的 PVC 不会被触碰；或者取 `Delete`——意味着 PVC 会被删除。删除是通过正常的[对象删除](/docs/concepts/architecture/garbage-collection/)完成的，因此比方说，底层 PV 的所有保留策略都会得到遵守。
+第一个场景是 `StatefulSet` 资源被删除（这意味着所有副本也随之被删除）。这由 `whenDeleted` 策略控制。第二个场景由 `whenScaled` 控制，即 `StatefulSet` 被缩容、移除了其中一部分（而非全部）副本时。在这两种场景下，策略都可以取 `Retain`——对应的 PVC 不会被触碰；或者取 `Delete`——意味着 PVC 会被删除。删除是通过正常的[对象删除](https://kubernetes.io/docs/concepts/architecture/garbage-collection/)完成的，因此比方说，底层 PV 的所有保留策略都会得到遵守。
 
 这个策略构成一个包含四种情况的组合矩阵。我会逐一走一遍，并为每种情况给出示例。
 
@@ -53,12 +53,11 @@ Kubernetes v1.27 把 [`StatefulSet`](/docs/concepts/workloads/controllers/statef
 
 下图把四种组合并排放在一起：
 
-{{< figure src="/images/posts/kubernetes/509-kubernetes-1-27-statefulset-pvc-auto-deletion-beta/01-retention-matrix.svg"
-    caption="两个字段各自独立取值，所以四种组合都要想清楚；默认值是两个 Retain，与旧行为完全一致。" >}}
+![两个字段各自独立取值，所以四种组合都要想清楚；默认值是两个 Retain，与旧行为完全一致。](/images/posts/kubernetes/509-kubernetes-1-27-statefulset-pvc-auto-deletion-beta/01-retention-matrix.svg)
 
 > 💡 **译注**：为什么这个特性要拆成「两个开关」而不是一个「删不删」的布尔值？因为缩容与整体删除在语义上完全不同。缩容往往是一次**可逆的**弹性动作——流量低谷缩掉两个副本，高峰再扩回来，此时保留 PVC 相当于保住了预热好的本地状态；而删除 StatefulSet 通常是「这个工作负载不再需要了」的终局动作，PVC 里的东西多半已无意义。用两个字段表达，才能覆盖「缩容要快、下线要干净」这类组合诉求。反过来也要注意：`Delete` 是不可撤销的，配错一次就是数据没了。
 
-访问[文档](/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-policies)可以看到所有细节。
+访问[文档](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-policies)可以看到所有细节。
 
 ## 下一步
 

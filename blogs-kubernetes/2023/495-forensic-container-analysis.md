@@ -78,8 +78,7 @@ checkpoint 完成后，归档会出现在 `/var/lib/kubelet/checkpoints/checkpoi
 
 下文分析这个归档时，我统一把它称作 `checkpoint.tar`。
 
-{{< figure src="/images/posts/kubernetes/495-forensic-container-analysis/01-checkpoint-create.svg"
-    caption="checkpoint 的生成链路：一次对 kubelet 的 POST 请求，CRI 实现调用 CRIU 冻结容器进程并把内存页与内核对象写入磁盘，最后打包成 tar 归档。" >}}
+![checkpoint 的生成链路：一次对 kubelet 的 POST 请求，CRI 实现调用 CRIU 冻结容器进程并把内存页与内核对象写入磁盘，最后打包成 tar 归档。](/images/posts/kubernetes/495-forensic-container-analysis/01-checkpoint-create.svg)
 
 ## 用 `checkpointctl` 做归档级分析
 
@@ -117,8 +116,7 @@ CRIU dump statistics
 - `stats-dump` —— 这个文件里的数据就是 `checkpointctl --print-stats` 用来展示 dump 统计的来源
 - `rootfs-diff.tar` —— 这个文件包含容器文件系统上所有被修改过的文件
 
-{{< figure src="/images/posts/kubernetes/495-forensic-container-analysis/02-analysis-views.svg"
-    caption="同一个归档的五种看法：checkpointctl 给概览，rootfs-diff.tar 给文件系统变更，crit 给进程与命名空间状态，pages-*.img 给明文内存，gdb 给到寄存器级别。" >}}
+![同一个归档的五种看法：checkpointctl 给概览，rootfs-diff.tar 给文件系统变更，crit 给进程与命名空间状态，pages-*.img 给明文内存，gdb 给到寄存器级别。](/images/posts/kubernetes/495-forensic-container-analysis/02-analysis-views.svg)
 
 ### 文件系统变化 —— `rootfs-diff.tar`
 

@@ -20,7 +20,7 @@
 
 ---
 
-> 更新：Grafana k6 的负载与性能测试现已原生可用在 Grafana Cloud 中。现有 k6 Cloud 客户不受影响，他们会在之后的某个时间点迁移到新体验。[开始使用 Grafana Cloud k6 →](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
+> 更新：Grafana k6 的负载与性能测试现已原生可用在 Grafana Cloud 中。现有 k6 Cloud 客户不受影响，他们会在之后的某个时间点迁移到新体验。[开始使用 Grafana Cloud k6 →](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)
 >
 > 本文的[原始版本](https://k6.io/blog/reverse-load-test/)发表在 Grafana k6 博客上。
 
@@ -94,12 +94,11 @@
 
 下图示意这次反向压测的观测范围：
 
-{{< figure src="/images/posts/grafana/1120-load-testing-grafana-k6-peak-spike-and-soak-tests/01-reverse-load-path.svg"
-    caption="反向压测把整条自有链路都纳入观测：k6 生成负载打到可无限扩容的 SUT，测试结果再经摄入与 RabbitMQ 队列写入时序数据库，最终由前端读取展示。" >}}
+![反向压测把整条自有链路都纳入观测：k6 生成负载打到可无限扩容的 SUT，测试结果再经摄入与 RabbitMQ 队列写入时序数据库，最终由前端读取展示。](/images/posts/grafana/1120-load-testing-grafana-k6-peak-spike-and-soak-tests/01-reverse-load-path.svg)
 
 #### 监控
 
-我们的测试环境就是你运行 k6 Cloud 脚本时用的同一个环境。（架构可以看[这里](https://k6.io/blog/the-glorious-backend/)。）我们之所以敢在生产环境里跑测试，是因为我们在 [Grafana](/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 里密切监控着一系列系统指标。有了主动监控，我们知道可以在性能恶化之前停掉测试。具体来说，我们的监控覆盖：
+我们的测试环境就是你运行 k6 Cloud 脚本时用的同一个环境。（架构可以看[这里](https://k6.io/blog/the-glorious-backend/)。）我们之所以敢在生产环境里跑测试，是因为我们在 [Grafana](https://grafana.com/oss/grafana/?pg=blog&plcmt=body-txt) dashboard 里密切监控着一系列系统指标。有了主动监控，我们知道可以在性能恶化之前停掉测试。具体来说，我们的监控覆盖：
 
 - 消息队列
 - 数据库指标
@@ -201,8 +200,7 @@
 
 我们的 autoscaler 用 RabbitMQ 中排队的消息数来判断是否需要更多 ingest worker pod。当一个长时间测试启动、系统追上来之后，消息数会下降，然后走平。过一段时间，系统把 pod 数缩下去。但由于同一个重负载测试还在继续跑，消息数又涨起来，这个循环就以「波浪」形态周而复始。
 
-{{< figure src="/images/posts/grafana/1120-load-testing-grafana-k6-peak-spike-and-soak-tests/02-autoscale-wave.svg"
-    caption="以队列长度为唯一扩容信号的后果：扩容消化积压 → 曲线走平 → 缩容 → 同一测试继续产生积压，pod 数在长测试中反复过冲与回撤。" >}}
+![以队列长度为唯一扩容信号的后果：扩容消化积压 → 曲线走平 → 缩容 → 同一测试继续产生积压，pod 数在长测试中反复过冲与回撤。](/images/posts/grafana/1120-load-testing-grafana-k6-peak-spike-and-soak-tests/02-autoscale-wave.svg)
 
 我们正在研究如何实现更聪明的自动扩缩容，让 pod 数量始终保持在最优水平。
 
@@ -240,7 +238,7 @@
 
 每个 SUT 都不一样。要给出最佳实践，你就必须写得非常笼统。因为适合你 SUT 的测试，取决于你系统的特性、你的 SLO，以及你产生负载的能力。
 
-*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长等。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*上手 k6 最简单的方式是通过 Grafana Cloud k6。免费额度包含每月 500 虚拟用户小时的 k6 测试时长等。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

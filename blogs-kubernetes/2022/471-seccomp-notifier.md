@@ -61,13 +61,11 @@ seccomp notify 特性由 Linux 5.9 引入的一组改动构成。它让内核能
 
 下图是通知从容器进程一路上报到 CRI-O 的路径：
 
-{{< figure src="/images/posts/kubernetes/471-seccomp-notifier/01-notify-flow.svg"
-    caption="seccomp notifier 事件链路：CRI-O 把 profile 里的拦截动作改写为 SCMP_ACT_NOTIFY，由 OCI 运行时建立 socket，被拦下的系统调用连同计数一起回到 CRI-O。" >}}
+![seccomp notifier 事件链路：CRI-O 把 profile 里的拦截动作改写为 SCMP_ACT_NOTIFY，由 OCI 运行时建立 socket，被拦下的系统调用连同计数一起回到 CRI-O。](/images/posts/kubernetes/471-seccomp-notifier/01-notify-flow.svg)
 
 这条链路要成立，内核、OCI 运行时、CRI-O 和 Pod 注解四层必须同时满足，缺任何一层注解都会被静默忽略：
 
-{{< figure src="/images/posts/kubernetes/471-seccomp-notifier/02-prerequisites.svg"
-    caption="启用 seccomp notifier 的四层前提：从内核的 notify 机制，到 OCI 运行时的 socket、CRI-O 的注解白名单，最后是 Pod 上的注解取值。" >}}
+![启用 seccomp notifier 的四层前提：从内核的 notify 机制，到 OCI 运行时的 socket、CRI-O 的注解白名单，最后是 Pod 上的注解取值。](/images/posts/kubernetes/471-seccomp-notifier/02-prerequisites.svg)
 
 首先我们需要运行 CRI-O 最新的 `main` 版本，因为写作时 v1.26.0 还没发布。你可以从[源码](https://github.com/cri-o/cri-o/blob/main/install.md#build-and-install-cri-o-from-source)编译，或者用 [get 脚本](https://github.com/cri-o/cri-o#installing-cri-o)获取预编译的二进制包。CRI-O 的 seccomp notifier 特性受一个注解控制，必须显式允许，例如用下面这样的配置 drop-in：
 

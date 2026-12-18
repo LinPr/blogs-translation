@@ -34,7 +34,7 @@ _我们欢迎 DeepL 作为客座作者来到本博客。往下读，看看 DeepL
 
 ![DeepLArchitecture.png](https://clickhouse.com/uploads/Deep_L_Architecture_c7545bef5f.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0439-deepls-journey-with-clickhouse/01-flow.svg" caption="DeepL 分析 MVP 的数据链路：浏览器事件经 API 校验后进 Kafka 缓冲，sink 按 protobuf 生成的表结构批量写入单节点 ClickHouse，Metabase 负责可视化。" >}}
+![DeepL 分析 MVP 的数据链路：浏览器事件经 API 校验后进 Kafka 缓冲，sink 按 protobuf 生成的表结构批量写入单节点 ClickHouse，Metabase 负责可视化。](/images/posts/clickhouse/blog-0439-deepls-journey-with-clickhouse/01-flow.svg)
 
 MVP 在几周内就拼装完成，并证明了这套系统能轻松处理我们扔给它的数据量，查询时间也非常出色。
 

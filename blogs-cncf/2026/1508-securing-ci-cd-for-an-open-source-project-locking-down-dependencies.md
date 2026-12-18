@@ -32,8 +32,7 @@
 
 下图是这套依赖防线由外到内的五层，越往下越靠近「构建时不需要再信任任何远程状态」：
 
-{{< figure src="/images/posts/cncf/1508-securing-ci-cd-for-an-open-source-project-locking-down-dependencies/01-defense-in-depth.svg"
-    caption="Cilium 的依赖防线：SHA 摘要锁定消除可变 tag，受控更新通道吸收新版本，vendoring 让构建时零外部解析，静态分析兜住配置失误；中间那层传递依赖是目前唯一还必须依赖上游修复的缺口。" >}}
+![Cilium 的依赖防线：SHA 摘要锁定消除可变 tag，受控更新通道吸收新版本，vendoring 让构建时零外部解析，静态分析兜住配置失误；中间那层传递依赖是目前唯一还必须依赖上游修复的缺口。](/images/posts/cncf/1508-securing-ci-cd-for-an-open-source-project-locking-down-dependencies/01-defense-in-depth.svg)
 
 ### 用 SHA 摘要固定 GitHub Actions
 

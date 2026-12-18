@@ -33,7 +33,7 @@
 - 客户为什么访问不了我的服务？
 - 我的 Kubernetes pod 为什么在不停重启？
 
-**监控。** 很多人用 [Prometheus](/oss/prometheus/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text) 和 Graphite 的指标做监控，但你也可以从日志里生成指标——比如统计网站的 error rate，并在它超过阈值时告警。
+**监控。** 很多人用 [Prometheus](https://grafana.com/oss/prometheus/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text) 和 Graphite 的指标做监控，但你也可以从日志里生成指标——比如统计网站的 error rate，并在它超过阈值时告警。
 
 **网络安全。** 几乎每天都有大型数据泄露的新闻。实时日志分析可以检测正在进行的入侵，日志在事后取证中也能帮你弄清哪些服务器被攻陷了。
 
@@ -63,9 +63,9 @@
 
 ## Loki 不一样
 
-传统日志聚合方案的这些核心挑战，促使 Grafana Labs 产品副总裁 Tom Wilkie 在 2018 年初创建了 [Grafana Loki](/oss/loki/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。这个 100% 开源的日志聚合工具在日志管理上采取了独特路线：它**只索引每条日志行中的一小部分元数据**。在设计上，[Loki 的数据模型和查询语言也极其接近 Prometheus](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。这些特点给用户带来以下好处：
+传统日志聚合方案的这些核心挑战，促使 Grafana Labs 产品副总裁 Tom Wilkie 在 2018 年初创建了 [Grafana Loki](https://grafana.com/oss/loki/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。这个 100% 开源的日志聚合工具在日志管理上采取了独特路线：它**只索引每条日志行中的一小部分元数据**。在设计上，[Loki 的数据模型和查询语言也极其接近 Prometheus](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。这些特点给用户带来以下好处：
 
-- 运营与运行成本比传统方案低（好几个）数量级。（在 Grafana Labs，我们[由 Loki 驱动的托管日志方案](/products/cloud/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)定价为 0.50 美元/GB，保留 1 个月。）
+- 运营与运行成本比传统方案低（好几个）数量级。（在 Grafana Labs，我们[由 Loki 驱动的托管日志方案](https://grafana.com/products/cloud/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)定价为 0.50 美元/GB，保留 1 个月。）
 - 可横向扩展——可以想象 PB 级。
 - 与 Kubernetes、Prometheus 以及在 Grafana 内的可视化非常契合。
 
@@ -106,17 +106,17 @@ Method        = GET
 HTTPStatus    = 500
 ```
 
-Loki 只预先索引少数几个低基数字段，因此 Loki 的索引非常小。我们可以按时间范围和已被索引的字段（在 Loki 里称为 label；可以看看最近这篇关于 [Loki label 最佳实践](/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)的博客）来过滤日志，然后对剩下的日志行用子串搜索或正则表达式做扫描。事实证明，从长远看这更高效，而且完美契合调试排障场景——你要做的正是在浩如烟海的日志里找那根针，并把自己的 Prometheus 指标和日志关联起来。
+Loki 只预先索引少数几个低基数字段，因此 Loki 的索引非常小。我们可以按时间范围和已被索引的字段（在 Loki 里称为 label；可以看看最近这篇关于 [Loki label 最佳实践](https://grafana.com/blog/2020/04/21/how-labels-in-loki-can-make-log-queries-faster-and-easier/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)的博客）来过滤日志，然后对剩下的日志行用子串搜索或正则表达式做扫描。事实证明，从长远看这更高效，而且完美契合调试排障场景——你要做的正是在浩如烟海的日志里找那根针，并把自己的 Prometheus 指标和日志关联起来。
 
 下图是两种索引策略在同一行日志上的差异：
 
-{{< figure src="/images/posts/grafana/411-an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/01-index-compare.svg" caption="同一行 Apache 访问日志，Elasticsearch 把每个字段都写进倒排索引，Loki 只索引时间戳与少量低基数 label，正文压缩成 chunk 留给查询时扫描。" >}}
+![同一行 Apache 访问日志，Elasticsearch 把每个字段都写进倒排索引，Loki 只索引时间戳与少量低基数 label，正文压缩成 chunk 留给查询时扫描。](/images/posts/grafana/411-an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system/01-index-compare.svg)
 
 > 💡 **译注**：这里的关键不是「索引少所以快」，而是「索引少所以写入便宜」，代价被转移到了读取上。查一条日志时 Loki 必须把命中的 chunk 解压、逐行扫一遍做正则匹配，所以它的延迟随扫描量线性增长——这也是为什么 Loki 强调「label 要选低基数、查询要先缩小时间范围」。反过来说，如果你需要一个能对任意字段做聚合、排序、join 的分析型日志系统，Loki 的暴力扫描会成为瓶颈；而如果你 90% 的查询都是「某个服务最近 15 分钟报了什么错」，那么牺牲那部分能力换取数量级的成本下降是划算的。
 
 ## 开始使用 Grafana Loki
 
-你可以在几分钟内通过 [Grafana Cloud](/products/cloud/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text) 上手 Loki。我们新的免费和付费 Grafana Cloud 方案可以适配各种场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+你可以在几分钟内通过 [Grafana Cloud](https://grafana.com/products/cloud/?pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text) 上手 Loki。我们新的免费和付费 Grafana Cloud 方案可以适配各种场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 如果你对 Loki 的日志聚合思路感兴趣，可以看看我录的（稍微更技术一些的）入门视频：
 
@@ -128,7 +128,7 @@ Loki 只预先索引少数几个低基数字段，因此 Loki 的索引非常小
 
 **A closer look at the new Grafana Metrics and Logs correlations features**
 
-如果想更深入了解 Loki 的架构决策，我推荐[我们最近关于 Loki 的 webinar](/go/webinar-intro-to-loki-like-prometheus-but-for-logs/?isource=blog&pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。
+如果想更深入了解 Loki 的架构决策，我推荐[我们最近关于 Loki 的 webinar](https://grafana.com/go/webinar-intro-to-loki-like-prometheus-but-for-logs/?isource=blog&pg=an-only-slightly-technical-introduction-to-loki-the-prometheus-inspired-open-source-logging-system&plcmt=in-text)。
 
 ---
 

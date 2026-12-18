@@ -40,8 +40,7 @@
 
 下图是 bootstrap 的四个步骤——注意它不是「一次性配置」，而是一条可以反复执行、并支撑后续轮转的通道：
 
-{{< figure src="/images/posts/kubernetes/238-kubernetes-1-12-release-announcement/01-tls-bootstrap.svg"
-    caption="Kubelet TLS Bootstrap：kubelet 生成私钥与 CSR → 提交到 certificates.k8s.io → 由集群 CA 批准并签发 → 获得绑定 Node 身份、可自动轮换的证书。" >}}
+![Kubelet TLS Bootstrap：kubelet 生成私钥与 CSR → 提交到 certificates.k8s.io → 由集群 CA 批准并签发 → 获得绑定 Node 身份、可自动轮换的证书。](/images/posts/kubernetes/238-kubernetes-1-12-release-announcement/01-tls-bootstrap.svg)
 
 与此同时，[Kubelet 服务端证书的 bootstrap 与轮转](https://github.com/kubernetes/features/issues/267)正在转入 beta。目前，kubelet 首次启动时会生成一对自签证书/密钥，用于接受入向 TLS 连接。这个特性引入了一个流程：先在本地生成密钥，然后向集群 API server 发出证书签名请求（CSR），以获得由集群根证书颁发机构签发的对应证书。此外，当证书临近过期时，将使用同一机制申请更新后的证书。
 
@@ -75,7 +74,7 @@ Horizontal Pod Autoscaler 中的[任意/自定义指标](https://github.com/kube
 
 ## 可用性
 
-Kubernetes 1.12 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.12.0)。要开始使用 Kubernetes，请查看这些[交互式教程](/docs/tutorials/)。你也可以用 [Kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 安装 1.12。
+Kubernetes 1.12 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.12.0)。要开始使用 Kubernetes，请查看这些[交互式教程](https://kubernetes.io/docs/tutorials/)。你也可以用 [Kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 安装 1.12。
 
 ## 为期 5 天的特性博客系列
 

@@ -210,7 +210,7 @@ chfdw_settings_assign_hook(const char *newval, void *extra)
 
 这个做法能正确使用 `extra` 数据：check hook 里不做别的赋值，assign hook 里除了赋值什么都不做，从而消除了出错风险。我要做的只剩一件事：想清楚怎么用一次 `guc_malloc()` 分配出一整块包含 key/value 列表的内存。
 
-{{< figure src="/images/posts/clickhouse/blog-0859-taming-postgres-guc-extra-data/01-flow.svg" caption="正确的职责划分：check hook 解析取值、用一次 guc_malloc 申请单块内存并把 *extra 指向它，之后内存归 guc.c 管；assign hook 只把 *extra 赋给变量，因此不可能失败。" >}}
+![正确的职责划分：check hook 解析取值、用一次 guc_malloc 申请单块内存并把 *extra 指向它，之后内存归 guc.c 管；assign hook 只把 *extra 赋给变量，因此不可能失败。](/images/posts/clickhouse/blog-0859-taming-postgres-guc-extra-data/01-flow.svg)
 
 ## 第四次尝试
 

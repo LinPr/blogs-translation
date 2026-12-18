@@ -27,8 +27,7 @@ Kubescape 是一个开源 Kubernetes 安全项目，目标是在整个开发与�
 
 > 💡 **译注**：为什么 Kubescape 要同时保留 CLI 和 Operator 两种形态？因为它们对应两个不同的决策时机。CLI 用在 CI/CD 流水线里，此时集群还不存在（或即将被创建），你能检查的是 Helm chart、YAML 和 RBAC 这些**声明**；Operator 跑在集群里，看到的是**运行时事实**——哪个 Pod 真的发起了可疑连接、镜像里真的有那个 CVE。很多安全工具的盲区就在这里：只查声明会漏掉漂移，只查运行时会失去在合入代码前拦截的机会。两者都覆盖，才能把「防止错误进集群」和「发现集群里已经发生的坏事」连起来。
 
-{{< figure src="/images/posts/cncf/1129-kubescape-becomes-a-cncf-incubating-project/01-cli-vs-operator.svg"
-    caption="Kubescape 的两个使用现场：CLI 在 CI/CD 里检查声明，Operator 在集群内查运行时事实，分别以内嵌的 OPA 与 eBPF（Inspektor Gadget）为内核。" >}}
+![Kubescape 的两个使用现场：CLI 在 CI/CD 里检查声明，Operator 在集群内查运行时事实，分别以内嵌的 OPA 与 eBPF（Inspektor Gadget）为内核。](/images/posts/cncf/1129-kubescape-becomes-a-cncf-incubating-project/01-cli-vs-operator.svg)
 
 Kubescape 由 ARMO 于 2021 年创建，ARMO 是一家专注云运行时安全的网络安全公司。自诞生以来，Kubescape 一直是增长最快的开源安全项目之一，在云原生社区获得了可观的采用。
 

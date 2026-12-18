@@ -181,8 +181,7 @@ spec:
 
 下图展示同一套策略引擎如何同时服务准入与服务边缘两条路径：
 
-{{< figure src="/images/posts/cncf/1358-announcing-kyverno-release-1-16/01-unified-enforcement.svg"
-    caption="准入期的 ValidatingPolicy 与边缘的 Authz Server 共用同一套 CEL 策略引擎：策略只写一次，裁决点从 API server 一路延伸到 Envoy 与普通 HTTP 服务。" >}}
+![准入期的 ValidatingPolicy 与边缘的 Authz Server 共用同一套 CEL 策略引擎：策略只写一次，裁决点从 API server 一路延伸到 Envoy 与普通 HTTP 服务。](/images/posts/cncf/1358-announcing-kyverno-release-1-16/01-unified-enforcement.svg)
 
 ### 推出 Kyverno SDK
 

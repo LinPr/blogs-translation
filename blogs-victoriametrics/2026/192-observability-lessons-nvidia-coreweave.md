@@ -21,7 +21,7 @@
 
 ---
 
-就像 [OpenAI 选择我们的可观测性技术栈做内部开发](/blog/observability-lessons-from-openai/) 或 [Airbnb 用 vmagent 聚合每秒 1 亿个 sample](/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/) 那两次一样，看到大家如何使用我们的项目，我非常高兴。这是[开源本身就是最好的营销](/blog/open-source-is-good-marketing/)的一个完美例证。
+就像 [OpenAI 选择我们的可观测性技术栈做内部开发](https://victoriametrics.com/blog/observability-lessons-from-openai/) 或 [Airbnb 用 vmagent 聚合每秒 1 亿个 sample](https://victoriametrics.com/blog/how-airbnb-built-a-high-volume-metrics-pipeline-with-opentelemetry-and-vmagent/) 那两次一样，看到大家如何使用我们的项目，我非常高兴。这是[开源本身就是最好的营销](https://victoriametrics.com/blog/open-source-is-good-marketing/)的一个完美例证。
 
 两家公司使用 VictoriaMetrics 都不只是为了仪表盘：在 NVIDIA 它驱动一个 autoscaler，在 CoreWeave 它为一个 AI agent 提供数据。
 
@@ -65,7 +65,7 @@
 有意思的是，NVIDIA 并没有强制用户使用 VictoriaMetrics。这套技术栈用 [OpenTelemetry](https://docs.victoriametrics.com/opentelemetry/) Collector 收集 metrics，并通过开放协议转发。但 NVIDIA *确实选择* 了 VictoriaMetrics 作为默认的 metrics 后端。发布说明里没说 NVIDIA 为什么选 VictoriaMetrics，不过我能想到几个理由：
 
 - 简单：VictoriaMetrics 以单个二进制运行，没有外部依赖。
-- 高效：[比 Prometheus 占用更少内存和磁盘](/blog/reducing-costs-p1/)的 metrics 存储，能在集群上留出更多空闲资源干正事。
+- 高效：[比 Prometheus 占用更少内存和磁盘](https://victoriametrics.com/blog/reducing-costs-p1/)的 metrics 存储，能在集群上留出更多空闲资源干正事。
 - 可靠：metrics 必须可靠。如果后端挂了，扩缩容就停了。这让 VictoriaMetrics 成为 NVCF 里一个关键的活动部件。VictoriaMetrics 的设计目标就是在非正常关机后也不损坏数据，并且能在数秒内重启。
 - 许可：VictoriaMetrics 是 Apache 2.0，所以 NVIDIA 可以自由地把它打包进自己的技术栈并再分发。
 
@@ -126,12 +126,12 @@ Rick 懂物理，也知道 CoreWeave 本来就在收集温度和湿度读数。�
 
 如果你在某个有意思的地方跑着 VictoriaMetrics，我们很想听听。[给仓库点个 star](https://github.com/victoriametrics/victoriametrics)，试试我们自己的 [MCP server](https://docs.victoriametrics.com/ai-tools/#mcp-servers)，或者在评论区、[我们的 Slack 频道](https://slack.victoriametrics.com/)讲讲你的故事。
 
-- [ai](/blog/tags/ai/)
-- [ai agents](/blog/tags/ai-agents/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
-- [opentelemetry](/blog/tags/opentelemetry/)
-- [victoriametrics](/blog/tags/victoriametrics/)
+- [ai](https://victoriametrics.com/blog/tags/ai/)
+- [ai agents](https://victoriametrics.com/blog/tags/ai-agents/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [opentelemetry](https://victoriametrics.com/blog/tags/opentelemetry/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
 
 ---
 

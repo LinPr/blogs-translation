@@ -30,7 +30,7 @@
 
 **当前所在地 / 时区：** 我住在英国布里斯托（Bristol），写这篇文章时处于 UTC+1 时区。布里斯托被形容为「热闹又松弛」，也是「伦敦之外最具国际化气息的中心之一」。我喜欢它，是因为这里的独立精酿啤酒厂密度高得离谱。
 
-**你在 Grafana Labs 做什么？** 我负责支撑 [Grafana Cloud](/products/cloud/?pg=meet-the-grafana-labs-team-dafydd-thomas-an-engineer-working-on-grafana-cloud&plcmt=in-text) 的系统，具体说是那些管理「我们为客户运行的 Grafana 实例」的系统。我们也会在大规模运行 Grafana 的过程中识别出值得改进的地方。希望这些工作能让 Grafana Cloud 成为市面上最好的监控体验。
+**你在 Grafana Labs 做什么？** 我负责支撑 [Grafana Cloud](https://grafana.com/products/cloud/?pg=meet-the-grafana-labs-team-dafydd-thomas-an-engineer-working-on-grafana-cloud&plcmt=in-text) 的系统，具体说是那些管理「我们为客户运行的 Grafana 实例」的系统。我们也会在大规模运行 Grafana 的过程中识别出值得改进的地方。希望这些工作能让 Grafana Cloud 成为市面上最好的监控体验。
 
 我决定加入这个团队，是因为我想找一家工程主导、同时文化上重视身心健康与合理工作生活平衡的公司。另一个原因是我在上一家公司就用过 Grafana 的全套产品，并且从中获益良多。
 

@@ -20,9 +20,9 @@
 
 ---
 
-在业界，关于可观测性长期以来的理论是：一套成功的栈由三个关键部分组成——[指标（metrics）](/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=whats-next-for-observability&plcmt=in-text)、[日志（logging）](/blog/2019/08/12/lokis-path-to-ga-version-0.2.0/?pg=whats-next-for-observability&plcmt=in-text)和[追踪（tracing）](/blog/2019/09/11/the-future-of-grafanas-ui/?pg=whats-next-for-observability&plcmt=in-text)。
+在业界，关于可观测性长期以来的理论是：一套成功的栈由三个关键部分组成——[指标（metrics）](https://grafana.com/blog/2019/09/19/how-to-get-blazin-fast-promql/?pg=whats-next-for-observability&plcmt=in-text)、[日志（logging）](https://grafana.com/blog/2019/08/12/lokis-path-to-ga-version-0.2.0/?pg=whats-next-for-observability&plcmt=in-text)和[追踪（tracing）](https://grafana.com/blog/2019/09/11/the-future-of-grafanas-ui/?pg=whats-next-for-observability&plcmt=in-text)。
 
-「这是给刚接触可观测性的人用的思维模型，帮他们搞清楚要做好这件事需要落地哪些东西，」Grafana Labs 产品副总裁 [Tom Wilkie](/author/tom/?pg=whats-next-for-observability&plcmt=in-text) 说。他 5 月在 [KubeCon + CloudNativeCon EU](/blog/2019/05/31/grafana-labs-at-kubecon-all-the-highlights/?pg=whats-next-for-observability&plcmt=in-text) 上与 Red Hat 软件工程师 [Frederic Branczyk](https://twitter.com/fredbrancz?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor) 一起做了一场主题演讲。
+「这是给刚接触可观测性的人用的思维模型，帮他们搞清楚要做好这件事需要落地哪些东西，」Grafana Labs 产品副总裁 [Tom Wilkie](https://grafana.com/author/tom/?pg=whats-next-for-observability&plcmt=in-text) 说。他 5 月在 [KubeCon + CloudNativeCon EU](https://grafana.com/blog/2019/05/31/grafana-labs-at-kubecon-all-the-highlights/?pg=whats-next-for-observability&plcmt=in-text) 上与 Red Hat 软件工程师 [Frederic Branczyk](https://twitter.com/fredbrancz?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor) 一起做了一场主题演讲。
 
 「我们手上已经有所有这些数据，我们告诉人们：只要你有指标、有日志、有追踪，可观测性就被你解决了，」Branczyk 补充道。「但我们不这么认为。可观测性还有很多东西要发生。」
 
@@ -36,15 +36,15 @@
 
 **1. 指标（Metrics）** 通常指时间序列数据，用于观察内存占用、延迟这类趋势。
 
-「[CNCF](https://www.cncf.io/) 在这个领域有一些很不错的项目，」Wilkie 说。「[OpenMetrics](https://openmetrics.io/) 是一种把指标从应用里暴露出来的 exposition 格式，而 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 现在大概已经是 [Kubernetes](/grafana/plugins/grafana-kubernetes-app?pg=whats-next-for-observability&plcmt=in-text) 及其上应用的既成监控系统。」
+「[CNCF](https://www.cncf.io/) 在这个领域有一些很不错的项目，」Wilkie 说。「[OpenMetrics](https://openmetrics.io/) 是一种把指标从应用里暴露出来的 exposition 格式，而 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 现在大概已经是 [Kubernetes](https://grafana.com/grafana/plugins/grafana-kubernetes-app?pg=whats-next-for-observability&plcmt=in-text) 及其上应用的既成监控系统。」
 
 > 💡 **译注**：这里说的「exposition 格式」指的是应用通过 HTTP `/metrics` 端点把指标「摆出来」让 Prometheus 抓取的那套文本约定（`# HELP`、`# TYPE`、`metric{label="v"} 1.0`），OpenMetrics 就是把这套约定标准化。之所以强调「暴露」而不是「推送」，是因为 Prometheus 的拉取模型决定了：应用只要能被访问到，Prometheus 就能采到，不需要应用知道监控系统在哪——这也是它后来成为 Kubernetes 事实标准的架构原因。
 
-**2. 日志（Logs）** 日志，或者说事件，是 Kubernetes 里容器输出的东西。CNCF 在这个方向有 [Fluentd](/grafana/dashboards/3522?pg=whats-next-for-observability&plcmt=in-text)，另外还有基于 SQL 的日志传送方案。
+**2. 日志（Logs）** 日志，或者说事件，是 Kubernetes 里容器输出的东西。CNCF 在这个方向有 [Fluentd](https://grafana.com/grafana/dashboards/3522?pg=whats-next-for-observability&plcmt=in-text)，另外还有基于 SQL 的日志传送方案。
 
 **3. 追踪（Traces）**「这大概是最难用一句话概括的一个，」Wilkie 说。「我把分布式追踪理解为：一个请求在你的应用穿越众多服务的过程中，把它记录下来并可视化的方式。」
 
-这个领域里有 OpenTelemetry，也有 [Jaeger](/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=whats-next-for-observability&plcmt=in-text)——一个 CNCF 项目，Wilkie 说 Grafana Labs「自己也在用」。
+这个领域里有 OpenTelemetry，也有 [Jaeger](https://grafana.com/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/?pg=whats-next-for-observability&plcmt=in-text)——一个 CNCF 项目，Wilkie 说 Grafana Labs「自己也在用」。
 
 ## 预测一：支柱之间的关联会更多
 
@@ -52,19 +52,19 @@
 
 三支柱之所以能关联，前提是它们共享同一套元数据：Prometheus 的服务发现产出 `job`、`pod`、`namespace` 这类标签，Loki 直接复用这套标签来标注日志流，Exemplar 则从指标一侧反向指回一条具体的 trace。下图示意这三条关联路径：
 
-{{< figure src="/images/posts/grafana/280-whats-next-for-observability/01-correlation.svg" caption="三支柱共用同一套标签作为关联锚点：指标与日志靠 label 对齐，trace 靠 exemplar 从直方图 bucket 跳进来。" >}}
+![三支柱共用同一套标签作为关联锚点：指标与日志靠 label 对齐，trace 靠 exemplar 从直方图 bucket 跳进来。](/images/posts/grafana/280-whats-next-for-observability/01-correlation.svg)
 
 以下是三个今天就能做到的、提供自动关联的示例工作流与项目：
 
 *（幻灯片：关联）*
 
-**1. Grafana Loki**「第一个系统其实是我自己参与的项目，叫 [Loki](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=whats-next-for-observability&plcmt=in-text)，」Wilkie 说。他另外还做了一场[单独的 KubeCon 演讲](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=whats-next-for-observability&plcmt=in-text)，讲这个 Grafana Labs 六个月前开源的日志聚合系统。此后「我们收到了非常好的反响，很多人给了我们很有价值的反馈」。
+**1. Grafana Loki**「第一个系统其实是我自己参与的项目，叫 [Loki](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=whats-next-for-observability&plcmt=in-text)，」Wilkie 说。他另外还做了一场[单独的 KubeCon 演讲](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=whats-next-for-observability&plcmt=in-text)，讲这个 Grafana Labs 六个月前开源的日志聚合系统。此后「我们收到了非常好的反响，很多人给了我们很有价值的反馈」。
 
-[Loki](/oss/loki?pg=whats-next-for-observability&plcmt=in-text) 使用 Prometheus 的服务发现来自动找到集群里的各个 job。然后它把这份服务发现、以及服务发现给出的标签，关联到日志流上，从而保留上下文并[帮你省钱](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=whats-next-for-observability&plcmt=in-text)。
+[Loki](https://grafana.com/oss/loki?pg=whats-next-for-observability&plcmt=in-text) 使用 Prometheus 的服务发现来自动找到集群里的各个 job。然后它把这份服务发现、以及服务发现给出的标签，关联到日志流上，从而保留上下文并[帮你省钱](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=whats-next-for-observability&plcmt=in-text)。
 
 「正是这种系统化、一致的元数据，在你的日志和指标之间保持一致，才让两者之间的无缝切换成为可能，」Wilkie 说。
 
-**2. Elasticsearch 与 Zipkin**「[Elasticsearch](/docs/features/datasources/elasticsearch/?pg=whats-next-for-observability&plcmt=in-text) 大概是目前最流行的日志聚合系统，这一点连我也承认，」Wilkie 说。「而 [Zipkin](/grafana/dashboards/1598?pg=whats-next-for-observability&plcmt=in-text) 是最早的开源分布式追踪系统。」
+**2. Elasticsearch 与 Zipkin**「[Elasticsearch](https://grafana.com/docs/features/datasources/elasticsearch/?pg=whats-next-for-observability&plcmt=in-text) 大概是目前最流行的日志聚合系统，这一点连我也承认，」Wilkie 说。「而 [Zipkin](https://grafana.com/grafana/dashboards/1598?pg=whats-next-for-observability&plcmt=in-text) 是最早的开源分布式追踪系统。」
 
 在 Kibana——也就是 Elasticsearch 的 UI——里，有个叫 field formatters 的功能，可以让人在追踪和日志之间建超链接。
 
@@ -72,7 +72,7 @@
 
 **3. OpenTelemetry** 不久前，Google 的 OpenCensus 和 CNCF 的 OpenTracing 合并成一个开源项目 [OpenTelemetry](https://thenewstack.io/opentracing-opencensus-merge-into-a-single-new-project-opentelemetry/)，现在由 CNCF 运营。
 
-在 OpenTracing 里，exemplar 的用法是关联的另一个例子。「[Exemplar](/blog/2019/09/11/the-future-of-grafanas-ui/?pg=whats-next-for-observability&plcmt=in-text) 是关联到直方图每一个 bucket 上的示例 trace ID，」Wilkie 说。「这样你就能看到是什么造成了高延迟，并直接跳到那条 trace。」
+在 OpenTracing 里，exemplar 的用法是关联的另一个例子。「[Exemplar](https://grafana.com/blog/2019/09/11/the-future-of-grafanas-ui/?pg=whats-next-for-observability&plcmt=in-text) 是关联到直方图每一个 bucket 上的示例 trace ID，」Wilkie 说。「这样你就能看到是什么造成了高延迟，并直接跳到那条 trace。」
 
 「我喜欢 OpenTelemetry 是开源的这一点，」Wilkie 补充道。「不过我确实还不知道有哪个服务端的开源系统真正实现了这个工作流。如果我错了，来找我。」（他的 Twitter 是 [@tom\_wilkie](https://twitter.com/tom_wilkie)！）
 
@@ -132,7 +132,7 @@ Google 发表过多篇关于这件事的白皮书，也有一些商业软件在�
 
 「对我来说，kube logs 真正缺的是能拿到那些已经消失的 pod 的日志——也就是在滚动升级过程中消失的、OOM 的或者启动失败的 pod 的日志，」Wilkie 说。
 
-**3. Grafana Loki** 上面这个问题正是 Wilkie 开发 Loki 的原因。Loki 是 Grafana Labs 设计的无索引日志聚合系统，目标是[既好运行又好扩展](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=whats-next-for-observability&plcmt=in-text)。
+**3. Grafana Loki** 上面这个问题正是 Wilkie 开发 Loki 的原因。Loki 是 Grafana Labs 设计的无索引日志聚合系统，目标是[既好运行又好扩展](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=whats-next-for-observability&plcmt=in-text)。
 
 「它不具备 Elasticsearch 那种能力，」Wilkie 说。「你不会拿 Loki 做业务分析。Loki 真正面向的是开发者排障这个场景。」
 

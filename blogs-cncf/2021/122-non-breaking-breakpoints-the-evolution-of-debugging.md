@@ -74,7 +74,7 @@
 1. 把正确的 SDK 挂到你的代码上。它就是一行代码，加进去就能在任何时间、远程地、即时取回数据。
 2. SDK 装好、IDE 打开着当前正在运行应用的仓库之后，你只需设置一个 Non-Breaking Breakpoint，并确保运行中的应用会执行到那行。完成之后——快照就会朝你飞来。比发明火容易吧？
 
-{{< figure src="/images/posts/cncf/122-non-breaking-breakpoints-the-evolution-of-debugging/01-compare.svg" caption="三代调试方式的分野：日志与 debugger 都要求「先改代码/停应用」，Non-Breaking Breakpoint 则在运行中按需取数。" >}}
+![三代调试方式的分野：日志与 debugger 都要求「先改代码/停应用」，Non-Breaking Breakpoint 则在运行中按需取数。](/images/posts/cncf/122-non-breaking-breakpoints-the-evolution-of-debugging/01-compare.svg)
 
 > 💡 **译注**：为什么这类工具明明号称「不改代码」，却仍然要求你先加一行 SDK？因为「不重新部署」和「零准备」是两件事。SDK 必须在**启动时**就完成字节码插桩 / agent 挂载，为运行期留好注入点；之后设点只是往这条已存在的通道里下发指令，所以不用重启、不用重新构建。这也划出了它的适用边界：加 SDK 那一行本身**仍然是一次部署**，而且对已经在跑、没装过 SDK 的进程，你没法事后补上。选型时可以直接拿这条去问厂商——「我的老服务没装过 agent，能不能直接调试」，答案多半是不能。
 

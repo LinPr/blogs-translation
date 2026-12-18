@@ -41,7 +41,7 @@
 
 情况很清楚：公司需要一个更可靠、更可扩展的伙伴来帮助实现目标。「时间不等人了，」Abhijeet 说。
 
-{{< figure src="/images/posts/clickhouse/blog-0747-pinot-to-clickhouse-constant-contact/01-compare.svg" caption="两套栈的直接对照：Pinot 依赖 broker / server / controller / ZooKeeper 多组件、16 GB 堆内存与 MMAP 读盘；ClickHouse 只需单 server 加 Keeper、2 GB 内存，并用 pread 加 LSM 原生合并。" >}}
+![两套栈的直接对照：Pinot 依赖 broker / server / controller / ZooKeeper 多组件、16 GB 堆内存与 MMAP 读盘；ClickHouse 只需单 server 加 Keeper、2 GB 内存，并用 pread 加 LSM 原生合并。](/images/posts/clickhouse/blog-0747-pinot-to-clickhouse-constant-contact/01-compare.svg)
 
 ## 从 Apache Pinot 迁移到 ClickHouse
 

@@ -543,7 +543,7 @@ GROUP BY date
 └────────────────────────┘
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0063-aggregate-functions-combinators-in-clickhouse-for-arrays-maps-and-states/01-flow.svg" caption="聚合状态的写入与查询路径：明细行先被 sumState() 折叠成可合并的中间状态写入 AggregatingMergeTree，后台 merge 合并这些状态，查询时再用 sumMerge() 求出标量结果——省下的空间正是「不保留明细，只保留足够再合并的状态」换来的。" >}}
+![聚合状态的写入与查询路径：明细行先被 sumState() 折叠成可合并的中间状态写入 AggregatingMergeTree，后台 merge 合并这些状态，查询时再用 sumMerge() 求出标量结果——省下的空间正是「不保留明细，只保留足够再合并的状态」换来的。](/images/posts/clickhouse/blog-0063-aggregate-functions-combinators-in-clickhouse-for-arrays-maps-and-states/01-flow.svg)
 
 > **Note**：ClickHouse 还提供了一种基于[物化视图（materialized views）](https://clickhouse.com/blog/using-materialized-views-in-clickhouse)使用聚合表引擎的简便方式。另外 ClickHouse 还提供了 [SimpleState](https://clickhouse.com/docs/en/sql-reference/aggregate-functions/combinators/#-simplestate) 组合器，它是某些聚合函数（如 `sum`、`min`）的优化版本。
 

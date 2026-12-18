@@ -24,9 +24,9 @@
 
 作为更广泛的开源云原生可观测性战略的一部分——该战略围绕 [AWS Distro for OpenTelemetry](https://aws.amazon.com/blogs/aws/public-preview-aws-distro-open-telemetry/) 这类产品展开——Grafana Labs 与 AWS 正在联手，进一步推进云原生可观测性。
 
-这次合作意在为 AWS 与 Grafana 双方的客户和用户创造最好的体验。我们正在积极协作，让 [Grafana Agent](/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 成为把指标负载写入 Prometheus 风格后端的最佳方式。Grafana Agent 最初是围绕 [Prometheus](/oss/prometheus/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 与 [Cortex](/oss/cortex/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 背后的技术起步的。这保证了它与 AWS 在云原生指标领域各项服务的原生兼容性。凭借我们对多种 Prometheus exporter 的原生集成，它是云原生指标监控、同时也是云原生日志功能所需的那个单一二进制。Grafana Agent 完整内嵌了 OpenTelemetry tracing，因此也是把数据发往 OpenTelemetry 兼容后端的理想选择。这正是 AWS 与 Grafana Labs 的共同意图：让高度相关的可观测性信号能以超大规模体量被发出并采集。
+这次合作意在为 AWS 与 Grafana 双方的客户和用户创造最好的体验。我们正在积极协作，让 [Grafana Agent](https://grafana.com/blog/2020/03/18/introducing-grafana-cloud-agent-a-remote_write-focused-prometheus-agent-that-can-save-40-on-memory-usage/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 成为把指标负载写入 Prometheus 风格后端的最佳方式。Grafana Agent 最初是围绕 [Prometheus](https://grafana.com/oss/prometheus/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 与 [Cortex](https://grafana.com/oss/cortex/?pg=aws-and-grafana-labs-are-working-together-on-cloud-native-observability&plcmt=in-text) 背后的技术起步的。这保证了它与 AWS 在云原生指标领域各项服务的原生兼容性。凭借我们对多种 Prometheus exporter 的原生集成，它是云原生指标监控、同时也是云原生日志功能所需的那个单一二进制。Grafana Agent 完整内嵌了 OpenTelemetry tracing，因此也是把数据发往 OpenTelemetry 兼容后端的理想选择。这正是 AWS 与 Grafana Labs 的共同意图：让高度相关的可观测性信号能以超大规模体量被发出并采集。
 
-{{< figure src="/images/posts/grafana/560-aws-and-grafana-labs-are-working-together-on-cloud-native-observability/01-agent-flow.svg" caption="Grafana Agent 的定位：从 Prometheus 风格的抓取与 remote_write 出发，把指标、日志、OTel tracing 三类信号统一到一个二进制里发往各自的后端。" >}}
+![Grafana Agent 的定位：从 Prometheus 风格的抓取与 remote_write 出发，把指标、日志、OTel tracing 三类信号统一到一个二进制里发往各自的后端。](/images/posts/grafana/560-aws-and-grafana-labs-are-working-together-on-cloud-native-observability/01-agent-flow.svg)
 
 我们并不止步于现有成果，还在云原生生态内打造更多、更好的集成。
 

@@ -34,7 +34,7 @@
 
 #### 博客圈精选
 
-[**［视频］用 Azure 与 Grafana 做监控**](/blog/2018/05/31/monitoring-with-azure-and-grafana/?utm_source=blog&utm_campaign=timeshift_47&pg=timeshiftgrafanabuzz-1w-issue-47&plcmt=in-text)：Grafana Labs 首席工程师 Daniel Lee 最近做了一场演讲，回答了几个问题：我们为什么要监控系统？什么是白盒监控？Azure Monitor 插件是什么，我该怎么用它监控自己的 Azure 资源？在讲完一些监控基本原则之后，他深入介绍了新的 Azure Monitor 插件，并演示如何创建你自己的 Grafana 插件。
+[**［视频］用 Azure 与 Grafana 做监控**](https://grafana.com/blog/2018/05/31/monitoring-with-azure-and-grafana/?utm_source=blog&utm_campaign=timeshift_47&pg=timeshiftgrafanabuzz-1w-issue-47&plcmt=in-text)：Grafana Labs 首席工程师 Daniel Lee 最近做了一场演讲，回答了几个问题：我们为什么要监控系统？什么是白盒监控？Azure Monitor 插件是什么，我该怎么用它监控自己的 Azure 资源？在讲完一些监控基本原则之后，他深入介绍了新的 Azure Monitor 插件，并演示如何创建你自己的 Grafana 插件。
 
 [**CERN 如何使用 Linux 与开源**](https://www.linux.com/blog/2018/5/how-cern-using-linux-open-source)：欧洲核子研究组织（CERN）是开源软件的拥护者。他们不自己发明并维护一套方案，而是复用那些已经在解决类似挑战的开源项目的既有成果，并回馈项目以壮大社区。CERN 是 Grafana 的重度用户，也在我们最近的大会上做过分享。可以看看那场[「Monitoring at CERN」](https://www.youtube.com/watch?v=ksjDBjApl6Q)演讲。
 
@@ -92,7 +92,7 @@ Jacob Lisi：Kubernetes 长什么样？用 Grafana 做性能监控与可视化 �
 
 你希望在这里看到什么内容？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_47&pg=timeshiftgrafanabuzz-1w-issue-47&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_47&pg=timeshiftgrafanabuzz-1w-issue-47&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_47&pg=timeshiftgrafanabuzz-1w-issue-47&plcmt=in-text)。
 
 ## 总结
 

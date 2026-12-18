@@ -29,8 +29,7 @@ Kubernetes 的采用率持续攀升，它也因此成为网络攻击的首要目
 
 下图是这四条链路共享的骨架——后续每一种入口，都是在这条骨架上替换第一步的发现方式：
 
-{{< figure src="/images/posts/cncf/660-top-four-kubernetes-attack-chains-and-how-to-break-them/01-attack-chain.svg"
-    caption="四条攻击链共享同一节奏：入口不同，但都沿着「默认挂载的 token → 宽松 RBAC → 数据外带」这条阶梯上升。" >}}
+![四条攻击链共享同一节奏：入口不同，但都沿着「默认挂载的 token → 宽松 RBAC → 数据外带」这条阶梯上升。](/images/posts/cncf/660-top-four-kubernetes-attack-chains-and-how-to-break-them/01-attack-chain.svg)
 
 ## 攻击路径 A：暴露端点攻击
 

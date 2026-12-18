@@ -74,7 +74,7 @@ Hacker News 和 Stack Overflow 里有大量关于开发者工具现状的数据�
 
 ![结构化 + 非结构化](https://clickhouse.com/uploads/Structured_unstructured_f1385f8be9.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0141-building-hackernews-stackoverflow-chatbot-with-llamaindex-and-clickhouse/01-flow.svg" caption="SQLAutoVectorQueryEngine 的路由机制：先用 LLM 判断问题该走 SQL 还是向量检索，若走 SQL 还会判断是否要用检索结果扩写问题，最后把两路上下文交给 LLM 生成回答。" >}}
+![SQLAutoVectorQueryEngine 的路由机制：先用 LLM 判断问题该走 SQL 还是向量检索，若走 SQL 还会判断是否要用检索结果扩写问题，最后把两路上下文交给 LLM 生成回答。](/images/posts/clickhouse/blog-0141-building-hackernews-stackoverflow-chatbot-with-llamaindex-and-clickhouse/01-flow.svg)
 
 用 ClickHouse 让我们的问题简化了，因为它既可以作为结构化信息源（问卷，通过 SQL 访问），也可以作为非结构化信息源（通过向量检索）。但通常这仍需大量应用层胶水与测试工作：从确保 prompt 有效，到在决策点解析响应。
 

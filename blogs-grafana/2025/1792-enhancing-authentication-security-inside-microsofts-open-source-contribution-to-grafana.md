@@ -23,7 +23,7 @@
 
 但有一个小问题：现有的认证方式并不完全满足他们的需求。
 
-本文基于微软软件工程师 John Naizer 最近在 [GrafanaCON 2025 的演讲](/events/grafanacon/2025/microsoft-open-source-contributions-to-grafana/?pg=blog&plcmt=body-txt)，你会了解微软为填补这个空缺所采取的创新做法，以及 Naizer 在参与 Grafana 开源社区过程中学到的经验。
+本文基于微软软件工程师 John Naizer 最近在 [GrafanaCON 2025 的演讲](https://grafana.com/events/grafanacon/2025/microsoft-open-source-contributions-to-grafana/?pg=blog&plcmt=body-txt)，你会了解微软为填补这个空缺所采取的创新做法，以及 Naizer 在参与 Grafana 开源社区过程中学到的经验。
 
 "归根结底，你不只是在推代码，你是在一次一个 pull request 地赢得信任，"Naizer 说。
 

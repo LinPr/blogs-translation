@@ -89,7 +89,7 @@ ClickStack 的事件模式设计为补充、而非取代传统搜索。工作流
 
 即便用了 Drain3 这样轻量的算法，在查询时对上十亿行做聚类也不现实。为平衡准确度与性能，ClickStack 施加了**采样**：选出统计上具代表性的 10,000 条事件用于分析，目标是在几秒内返回簇。采样是随机的但均匀分布，以保证覆盖查询时间范围与各个服务。
 
-{{< figure src="/images/posts/clickhouse/blog-0461-event-patterns-clickstack/01-flow.svg" caption="查询时聚类的链路：搜索结果集先做均匀采样得到 1 万条事件，由 Pyodide 在浏览器内执行 Drain3 提取模板并聚成模式，最后把簇的频率与时间分布渲染成视图。" >}}
+![查询时聚类的链路：搜索结果集先做均匀采样得到 1 万条事件，由 Pyodide 在浏览器内执行 Drain3 提取模板并聚成模式，最后把簇的频率与时间分布渲染成视图。](/images/posts/clickhouse/blog-0461-event-patterns-clickstack/01-flow.svg)
 
 例如，在分析上面例子中的日志时，ClickStack 可能发出这样的查询：
 

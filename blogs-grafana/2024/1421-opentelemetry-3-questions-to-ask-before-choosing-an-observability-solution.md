@@ -35,9 +35,9 @@
 
 作为一个起点，可以看看 [OpenTelemetry Vendors 页面](https://opentelemetry.io/ecosystem/vendors/)，它不仅标明厂商对 OTel 项目的支持，还能让人一窥某些厂商带来的潜在「锁定」风险。要收获 OTel 的全部好处，你应当能够轻松地从某个商业方案迁移到开源替代方案。这意味着无需被迫使用定制的 distribution 或 SDK，并且各组件能与其他工具互操作。
 
-在 Grafana Labs，我们以多层面的方式回馈 OTel 社区。是的，我们[为 OpenTelemetry 项目做贡献](https://opentelemetry.devstats.cncf.io/d/4/company-statistics-by-repository-group?orgId=1&var-period=w&var-metric=contributions&var-repogroup_name=All&var-companies=All&from=now-90d&to=now)，我们在行业会议上[做关于 OTel 的演讲](/blog/2023/10/27/kubecon--cloudnativecon-north-america-2023-preview-it-sustainability-opentelemetry-kubernetes-cost-monitoring-and-more/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)，分享我们的[OpenTelemetry 最佳实践](/blog/2023/12/18/opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)指南，并且有团队成员在 [CNCF](https://www.cncf.io/people/governing-board/) 与 [OpenTelemetry](https://github.com/open-telemetry/community/blob/main/community-members.md#governance-committee) 的治理委员会中。
+在 Grafana Labs，我们以多层面的方式回馈 OTel 社区。是的，我们[为 OpenTelemetry 项目做贡献](https://opentelemetry.devstats.cncf.io/d/4/company-statistics-by-repository-group?orgId=1&var-period=w&var-metric=contributions&var-repogroup_name=All&var-companies=All&from=now-90d&to=now)，我们在行业会议上[做关于 OTel 的演讲](https://grafana.com/blog/2023/10/27/kubecon--cloudnativecon-north-america-2023-preview-it-sustainability-opentelemetry-kubernetes-cost-monitoring-and-more/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)，分享我们的[OpenTelemetry 最佳实践](https://grafana.com/blog/2023/12/18/opentelemetry-best-practices-a-users-guide-to-getting-started-with-opentelemetry/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)指南，并且有团队成员在 [CNCF](https://www.cncf.io/people/governing-board/) 与 [OpenTelemetry](https://github.com/open-telemetry/community/blob/main/community-members.md#governance-committee) 的治理委员会中。
 
-但除了对 OTel 项目的直接贡献，我们持续优先关注 OTel [与 Prometheus 的互操作性](/blog/2023/07/20/a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)。我们相信，这两个项目合在一起[将打破](/blog/2024/01/08/observability-trends-and-predictions-for-2024-ci/cd-observability-is-in.-spiking-costs-are-out./?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)基础设施可观测性与应用可观测性之间的隔阂，为支撑可靠软件的所有组件提供统一视图。当然，Grafana Labs 在更广义的 OSS 社区一直非常活跃 —— 不只是与我们自己的 [OSS 项目](/oss/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)相关，也活跃于生态中的其他项目，例如 Cortex 与 Graphite。
+但除了对 OTel 项目的直接贡献，我们持续优先关注 OTel [与 Prometheus 的互操作性](https://grafana.com/blog/2023/07/20/a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)。我们相信，这两个项目合在一起[将打破](https://grafana.com/blog/2024/01/08/observability-trends-and-predictions-for-2024-ci/cd-observability-is-in.-spiking-costs-are-out./?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)基础设施可观测性与应用可观测性之间的隔阂，为支撑可靠软件的所有组件提供统一视图。当然，Grafana Labs 在更广义的 OSS 社区一直非常活跃 —— 不只是与我们自己的 [OSS 项目](https://grafana.com/oss/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)相关，也活跃于生态中的其他项目，例如 Cortex 与 Graphite。
 
 ### 2. 这个可观测性方案究竟是如何支持 OpenTelemetry 数据的？
 
@@ -47,7 +47,7 @@ OpenTelemetry 为数据定义了[插桩方法与语义约定](https://openteleme
 
 首先，这可能意味着专有 agent 可用的功能并非都能用于 OTel 数据。这有时并非一眼可见，而是藏在细则里。其次，如果某个 agent 或数据库在存储时改动了数据，之后你再导出这些数据，就可能需要大量处理才能与另一个厂商或平台共享。
 
-在 Grafana Labs，每一个指标、日志与链路都是一等公民，你创建的每一个仪表盘、告警或工作流都可以基于 OpenTelemetry 来源的数据完成。我们支持原生接收 OpenTelemetry 协议（OTLP）数据，[Grafana Agent](/docs/agent/latest/?pg=blog&plcmt=body-txt) 也支持通过 OTLP 接收指标、日志与链路。
+在 Grafana Labs，每一个指标、日志与链路都是一等公民，你创建的每一个仪表盘、告警或工作流都可以基于 OpenTelemetry 来源的数据完成。我们支持原生接收 OpenTelemetry 协议（OTLP）数据，[Grafana Agent](https://grafana.com/docs/agent/latest/?pg=blog&plcmt=body-txt) 也支持通过 OTLP 接收指标、日志与链路。
 
 ### 3. 有哪些功能可以管理并优化成本？
 
@@ -57,7 +57,7 @@ OpenTelemetry 提供了一种把可观测性数据发送到后端的新方式，
 
 OpenTelemetry 插桩本身并没有提供很多内置手段来做这件事 —— 所以，你存储数据的后端与可视化工具应当提供这种透明度。
 
-Grafana Cloud 内置了相应工具，可监控指标摄入量、对高基数告警，并通过 [Adaptive Metrics](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text) 降低总支出。这些工具不仅带来成本节省，还让你的可观测性支出可预测，并让你清楚未来会在哪一档，便于做预算。
+Grafana Cloud 内置了相应工具，可监控指标摄入量、对高基数告警，并通过 [Adaptive Metrics](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text) 降低总支出。这些工具不仅带来成本节省，还让你的可观测性支出可预测，并让你清楚未来会在哪一档，便于做预算。
 
 下图把三个问题转化成一个可执行的评估框架：
 
@@ -89,7 +89,7 @@ Grafana Cloud 内置了相应工具，可监控指标摄入量、对高基数告
 
 ## 更多 Grafana 与 OpenTelemetry 资源
 
-想进一步了解 Grafana Labs 与 OTel？一定要看看我们[近期的博客文章](/tags/opentelemetry/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)，以及我们的[Application Observability 文档](/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt)。如果你已准备好上手，最快最简单的方式是使用 [OpenTelemetry Integration for Grafana Cloud](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=blog&plcmt=body-txt)。
+想进一步了解 Grafana Labs 与 OTel？一定要看看我们[近期的博客文章](https://grafana.com/tags/opentelemetry/?pg=opentelemetry-3-questions-to-ask-before-choosing-an-observability-solution&plcmt=in-text)，以及我们的[Application Observability 文档](https://grafana.com/docs/grafana-cloud/monitor-applications/application-observability/?pg=blog&plcmt=body-txt)。如果你已准备好上手，最快最简单的方式是使用 [OpenTelemetry Integration for Grafana Cloud](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-opentelemetry/?pg=blog&plcmt=body-txt)。
 
 ---
 

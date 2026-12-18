@@ -14,7 +14,7 @@
 
 ## 导读
 
-自 OpenTelemetry 首次[介绍](/blog/2024/profiling/) Profiles 以来，构建一个与 traces、metrics、logs 并列的统一行业持续生产性能剖析（continuous production profiling）标准的势头不断增强。今天，Profiling SIG 很高兴地宣布，Profiles 信号已正式进入[公开 Alpha](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/oteps/0232-maturity-of-otel.md#alpha) 阶段，我们已准备好接受更广泛的社区使用与反馈。（全文分 7 个小节展开。）
+自 OpenTelemetry 首次[介绍](https://opentelemetry.io/blog/2024/profiling/) Profiles 以来，构建一个与 traces、metrics、logs 并列的统一行业持续生产性能剖析（continuous production profiling）标准的势头不断增强。今天，Profiling SIG 很高兴地宣布，Profiles 信号已正式进入[公开 Alpha](https://github.com/open-telemetry/opentelemetry-specification/blob/v1.55.0/oteps/0232-maturity-of-otel.md#alpha) 阶段，我们已准备好接受更广泛的社区使用与反馈。（全文分 7 个小节展开。）
 
 ---
 
@@ -44,7 +44,7 @@
 
 > 💡 **译注**：off-CPU 事件指线程因等待（如 I/O、锁、定时器）而离开 CPU 的时刻。与 on-CPU 剖析（关注线程在 CPU 上执行什么）互补，off-CPU 剖析用于定位线程“卡”在哪里。
 
-- 资源属性（Resource attributes）允许用额外信息扩充数据模型。字符串字典支持高效的（[网络体积小 40%](https://github.com/open-telemetry/sig-profiling/blob/ec8a031b86205e905a1211e162f6f7691a6ff5d2/otlp-bench/reports/2025-11-27-gh733-resource-attr-dict/README.md?from_branch=main)）将剖析数据关联到发出对应 logs、metrics 或 traces 的同一 [resource](/docs/concepts/resources/)。
+- 资源属性（Resource attributes）允许用额外信息扩充数据模型。字符串字典支持高效的（[网络体积小 40%](https://github.com/open-telemetry/sig-profiling/blob/ec8a031b86205e905a1211e162f6f7691a6ff5d2/otlp-bench/reports/2025-11-27-gh733-resource-attr-dict/README.md?from_branch=main)）将剖析数据关联到发出对应 logs、metrics 或 traces 的同一 [resource](https://opentelemetry.io/docs/concepts/resources/)。
 
 > 💡 **译注**：Resource 是 OpenTelemetry 数据模型中描述遥测数据来源实体的概念，例如一个服务实例、一个 Kubernetes Pod 或一台主机。把剖析数据关联到 resource，就能把 profile 与同一来源的 traces/metrics/logs 联系起来。
 
@@ -61,7 +61,7 @@ OTLP Profiles 最初受 pprof 格式启发，并与 `pprof` 维护者协作开�
 
 ## 借助 eBPF 剖析代理实现零摩擦洞察
 
-Elastic 将其 [eBPF 剖析代理](https://github.com/open-telemetry/opentelemetry-ebpf-profiler)[捐赠](/blog/2024/elastic-contributes-continuous-profiling-agent/)给 OpenTelemetry，并与 OTel Collector 集成后，每位 OpenTelemetry 用户都能在 Linux 上获得低开销、全系统级的持续剖析能力，支持最广泛使用的语言运行时，且无需任何额外插桩。
+Elastic 将其 [eBPF 剖析代理](https://github.com/open-telemetry/opentelemetry-ebpf-profiler)[捐赠](https://opentelemetry.io/blog/2024/elastic-contributes-continuous-profiling-agent/)给 OpenTelemetry，并与 OTel Collector 集成后，每位 OpenTelemetry 用户都能在 Linux 上获得低开销、全系统级的持续剖析能力，支持最广泛使用的语言运行时，且无需任何额外插桩。
 
 > 💡 **译注**：eBPF（extended Berkeley Packet Filter）是 Linux 内核的可编程虚拟机，允许在不修改应用代码、甚至不重启应用的前提下，在内核态采集系统级事件。基于 eBPF 的剖析器可同时观测多种语言运行时，开销极低。
 
@@ -89,7 +89,7 @@ Profiles 横向集成的若干典型案例包括：
 - OTel Collector 现支持以特定格式接收 Profiles 数据，或用基础设施信息补充剖析数据。
   - [pprof receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/cb1f1bb54ee849b4c569eb8f6a950c0f9c7c6d43/receiver/pprofreceiver?from_branch=main) 可接收 pprof 格式文件的剖析数据。
   - [k8sattributesprocessor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/cc10682103a84a8d7700d6e64c469d7a1469af49/processor/k8sattributesprocessor?from_branch=main) 可用 Kubernetes 元数据补充剖析数据。
-  - [OTTL](/docs/collector/transforming-telemetry/) 支持可构建自定义规则来转换或过滤剖析数据。
+  - [OTTL](https://opentelemetry.io/docs/collector/transforming-telemetry/) 支持可构建自定义规则来转换或过滤剖析数据。
 
 > 💡 **译注**：OTTL（OpenTelemetry Transformation Language）是 Collector 中用于在管道内对遥测数据进行条件判断、修改、过滤的领域专用语言。
 
@@ -97,13 +97,13 @@ Profiles 横向集成的若干典型案例包括：
 
 ## 如何开始
 
-要了解更多关于 OpenTelemetry Profiles 的信息，可以访问 OpenTelemetry [文档](/docs/)中的 [profiles 概念](/docs/concepts/signals/profiles)页面。
+要了解更多关于 OpenTelemetry Profiles 的信息，可以访问 OpenTelemetry [文档](https://opentelemetry.io/docs/)中的 [profiles 概念](https://opentelemetry.io/docs/concepts/signals/profiles)页面。
 
 开始实际部署的最简单方式，是将 OpenTelemetry [eBPF profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler) 与一个支持 OTLP Profiles 的后端结合使用。由于该信号仍在开发中，生产可用的后端尚未出现，但多家厂商正在支持 OpenTelemetry Profiles。
 
 为加速开发与实验，Elastic 开源了一款名为 [devfiler](https://github.com/elastic/devfiler) 的桌面应用，它重新实现了 eBPF profiler 的后端部分（采集、数据存储、符号化与 UI）。请注意，devfiler 并非真正的生产后端，不应作为生产用途使用。更多说明请参考 eBPF profiler [仓库](https://github.com/open-telemetry/opentelemetry-ebpf-profiler)。
 
-![Devfiler 示例](devfiler-latest.png)
+![Devfiler 示例](https://opentelemetry.io/blog/2026/profiles-alpha/devfiler-latest.png)
 
 ## 致谢
 
@@ -142,7 +142,7 @@ Profiles 横向集成的若干典型案例包括：
 
 同时，在迈向下一个里程碑的过程中，还有许多令人兴奋的工作正在进行：
 
-- 由于信号间的关联对可观测性的成功至关重要，目前[正在进行工作](https://github.com/open-telemetry/opentelemetry-specification/pull/4855)，在基于 eBPF 的代理（如 [OBI](/docs/zero-code/obi/) 和 Profiling Agent）之间共享信息。
+- 由于信号间的关联对可观测性的成功至关重要，目前[正在进行工作](https://github.com/open-telemetry/opentelemetry-specification/pull/4855)，在基于 eBPF 的代理（如 [OBI](https://opentelemetry.io/docs/zero-code/obi/) 和 Profiling Agent）之间共享信息。
 
 > 💡 **译注**：OBI（OpenTelemetry eBPF Instrumentation）是 OTel 旗下基于 eBPF 的零代码插桩项目，可在不修改应用代码的情况下采集网络与系统级遥测数据。
 

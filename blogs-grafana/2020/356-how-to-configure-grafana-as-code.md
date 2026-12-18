@@ -26,13 +26,13 @@ Grafana 的仪表盘能做很多事，但你知道把它当作代码来配置，
 
 ## 太多太多仪表盘了
 
-Pivotto 开场先肯定了 [Grafana](/oss/) 丰富的 UI——它让创建好看的仪表盘变得很容易。也正因为容易，你最终会想创建很多很多仪表盘；而仪表盘越多，你越能快速看懂基础设施里发生了什么。
+Pivotto 开场先肯定了 [Grafana](https://grafana.com/oss/) 丰富的 UI——它让创建好看的仪表盘变得很容易。也正因为容易，你最终会想创建很多很多仪表盘；而仪表盘越多，你越能快速看懂基础设施里发生了什么。
 
 他说，这一切看着都很美好，直到时间流逝，你要为偏好和目标互相冲突的一群人维护一套仪表盘；或者你陷入混乱，因为一张图用某种颜色表示错误，而新做的一张用了另一种颜色；又或者 Grafana 出了个新特性，你需要改 50 张仪表盘才能用上它。结果就是，确保仪表盘既能用又好看，不再是一件简单的事。
 
 「这就是为什么你会想把仪表盘当作代码来用。」他说，并强调这件事对所有人都很重要——从开发者到运维——大家看同一张仪表盘时应该看到同样的东西、读出同样的含义、并且完全按你理解的方式去理解它。「而这非常难做到。」
 
-Grafana 仪表盘可以[用很多种方式创建](/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/)：通过 Grafana UI、通过 Grafana 的 REST API、通过 Terraform provider，甚至直接写进 Grafana 数据库。
+Grafana 仪表盘可以[用很多种方式创建](https://grafana.com/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/)：通过 Grafana UI、通过 Grafana 的 REST API、通过 Terraform provider，甚至直接写进 Grafana 数据库。
 
 「但不止于此，如今 Grafana 开箱即支持 file provisioning。」Pivotto 解释道，「意思是你可以对 Grafana 说：'嘿，请去某个特定目录，把里面所有 JSON 文件都当作仪表盘加载进来。'而当你更新那些文件时，Grafana 会自动拾取并直接更新你的仪表盘——当你想用代码写仪表盘、并让它们与文件内容保持一致时，这真的很好用。」
 
@@ -179,7 +179,7 @@ deployment.new( ... ) + {
 
 「两张仪表盘之间我们复用了 99% 的代码。」Pivotto 说，「所以如果你设计一次、想让多个团队复用它，即使你开始加颜色——比如我想用红色表示已用空间、绿色表示空闲空间——你也可以套用到任何类型的指标上，以完全一致的方式展示同样的东西。」
 
-{{< figure src="/images/posts/grafana/356-how-to-configure-grafana-as-code/01-jsonnet-flow.svg" caption="代码化链路：Jsonnet/Grafonnet 源码经 jsonnet 求值成 JSON，写进 Grafana 的 provisioning 目录，由 file provisioning 自动加载为仪表盘——更新文件即更新仪表盘，无需重启。" >}}
+![代码化链路：Jsonnet/Grafonnet 源码经 jsonnet 求值成 JSON，写进 Grafana 的 provisioning 目录，由 file provisioning 自动加载为仪表盘——更新文件即更新仪表盘，无需重启。](/images/posts/grafana/356-how-to-configure-grafana-as-code/01-jsonnet-flow.svg)
 
 ## 未来
 
@@ -189,7 +189,7 @@ Holmes 说，Grafana Labs 内部有过不少关于如何把 Grafana 实例的代
 
 Grafonnet 是一个开源项目，Holmes 说在未来一年左右，他预计这个库的发展会加速。
 
-*[Grafana Cloud](/products/cloud/)* *是上手仪表盘、指标、日志和链路追踪最简单的方式。我们有慷慨的永久免费方案，也有适配各种使用场景的付费方案。* *[现在免费注册](/auth/sign-up/create-user)!*
+*[Grafana Cloud](https://grafana.com/products/cloud/)* *是上手仪表盘、指标、日志和链路追踪最简单的方式。我们有慷慨的永久免费方案，也有适配各种使用场景的付费方案。* *[现在免费注册](https://grafana.com/auth/sign-up/create-user)!*
 
 ## 总结
 

@@ -68,7 +68,7 @@ spec:
 
 下图对比两类探针的职责，混淆它们是生产事故的常见来源：
 
-{{< figure src="/images/posts/cncf/145-best-practices-for-load-balancing-kubernetes-containers/01-probes.svg" caption="readiness 只影响「是否被送到负载均衡后面」，失败时 Pod 不重启；liveness 失败会触发 kubelet 重启容器，把外部依赖写进 liveness 会导致级联重启。" >}}
+![readiness 只影响「是否被送到负载均衡后面」，失败时 Pod 不重启；liveness 失败会触发 kubelet 重启容器，把外部依赖写进 liveness 会导致级联重启。](/images/posts/cncf/145-best-practices-for-load-balancing-kubernetes-containers/01-probes.svg)
 
 ## 为 Deployment 启用 liveness probe
 

@@ -28,7 +28,7 @@
 
 <!-- markdownlint-disable heading-increment -->
 
-##### [规范（Specification）](/docs/specs/otel/)
+##### [规范（Specification）](https://opentelemetry.io/docs/specs/otel/)
 
 [1.19 版本](https://github.com/open-telemetry/opentelemetry-specification/releases/tag/v1.19.0)已发布，包含若干重要更新。
 
@@ -36,7 +36,7 @@
 - 为澄清其用途，Logs API 已更名为 Logs Bridge API。
 - 语义约定更新。
 
-##### [Collector](/docs/collector/) 与 contrib
+##### [Collector](https://opentelemetry.io/docs/collector/) 与 contrib
 
 Collector 已发布 [0.74/v1.0-rc8 版本](https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.74.0)，并带来新版 [operator](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.74.0)。亮点包括：
 
@@ -47,7 +47,7 @@ Collector 已发布 [0.74/v1.0-rc8 版本](https://github.com/open-telemetry/ope
 
 > 💡 **译注**：Connector 是 Collector 中的一种组件，既能作为 exporter 接收某条 pipeline 的数据，又能作为 receiver 把数据重新注入另一条 pipeline，可用于 spanmetrics（把 spans 转换为 metrics）等场景。
 
-##### [Go](/docs/languages/go/)
+##### [Go](https://opentelemetry.io/docs/languages/go/)
 
 [v1.15.0-rc.2 版本](https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.15.0-rc.2)已发布。1.15 版本将随 Metrics v1 支持及相应的稳定性保证一同发布。该发布候选版本的其他亮点包括：
 
@@ -55,7 +55,7 @@ Collector 已发布 [0.74/v1.0-rc8 版本](https://github.com/open-telemetry/ope
 - metric 数据新增 exemplar 支持。
 - 若干优化、bug 修复以及移除/弃用。
 
-##### [Java](/docs/languages/java/)
+##### [Java](https://opentelemetry.io/docs/languages/java/)
 
 Java SDK [1.24.0 版本](https://github.com/open-telemetry/opentelemetry-java/releases/tag/v1.24.0)已发布，包含对 metrics SDK 的若干优化和 bug 修复。
 
@@ -65,7 +65,7 @@ Java SDK [1.24.0 版本](https://github.com/open-telemetry/opentelemetry-java/re
 - Ktor 和 Spring Webflux 库可通过库插桩。
 - 对 RxJava2、Cassandra、Spring Boot 等插桩包的改进。
 
-##### [Python](/docs/languages/python/)
+##### [Python](https://opentelemetry.io/docs/languages/python/)
 
 [1.17 版本](https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.17.0)已发布，包含若干修复与改进，最值得注意的是支持指数直方图（exponential histograms）！
 

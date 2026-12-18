@@ -39,7 +39,7 @@
 
 这就是为什么跑在托管 Postgres 上的应用经常随着用量增长而变慢，即便 CPU 和内存看起来都很宽裕。在你为了绕开这份延迟而增加一个本地数据层之前，先确认真正的瓶颈是不是数据库底下的那层存储。
 
-{{< figure src="/images/posts/clickhouse/blog-0447-does-your-application-need-local-data-or-faster-postgres/01-compare.svg" caption="两条路的差别不在「快多少」而在「谁负责对账」：本地副本把读变快、把写路径与一致性责任留给应用；本地 NVMe 的 Postgres 让读写仍落在同一个权威源上，却把跨网络的存储访问消掉。" >}}
+![两条路的差别不在「快多少」而在「谁负责对账」：本地副本把读变快、把写路径与一致性责任留给应用；本地 NVMe 的 Postgres 让读写仍落在同一个权威源上，却把跨网络的存储访问消掉。](/images/posts/clickhouse/blog-0447-does-your-application-need-local-data-or-faster-postgres/01-compare.svg)
 
 ## 你需要第二份数据吗？
 

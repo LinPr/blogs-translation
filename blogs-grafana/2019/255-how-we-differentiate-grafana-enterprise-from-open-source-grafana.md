@@ -20,7 +20,7 @@
 
 ---
 
-我们希望把 Grafana Labs 建成一家可持续的开源公司。为了同时支撑开源项目本身与 [Grafana](https://github.com/grafana/grafana) 社区的活跃，我们提供了一整套付费产品与服务。[Grafana Enterprise](/products/enterprise?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text) 上线一年多，它为已经成熟或正在走向成熟、有企业级要求的组织补上了若干关键能力，扩展了 Grafana 的功能范围。
+我们希望把 Grafana Labs 建成一家可持续的开源公司。为了同时支撑开源项目本身与 [Grafana](https://github.com/grafana/grafana) 社区的活跃，我们提供了一整套付费产品与服务。[Grafana Enterprise](https://grafana.com/products/enterprise?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text) 上线一年多，它为已经成熟或正在走向成熟、有企业级要求的组织补上了若干关键能力，扩展了 Grafana 的功能范围。
 
 本文会讲其中一部分功能，以及我们依据什么决定某个功能该进 Grafana Enterprise。
 
@@ -32,7 +32,7 @@
 
 由于我们发现很多客户同时使用其中好几种工具，只要订阅 Grafana Enterprise，就能一次性拿到全部集成。这样公司里各个团队都能从 Grafana 获得价值，整条业务链也能更接近「Grafana 作为单一窗格」的集中式可观测性。
 
-***认证与安全***：对企业而言，在全公司推广一个工具时最大的挑战之一，是管理既有用户的访问控制，并减少新老用户的管理摩擦。为帮助跨越这些障碍，Grafana Enterprise 提供了 [LDAP 后台同步](/docs/auth/enhanced_ldap/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)、[数据源权限](/docs/permissions/datasource_permissions/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)和[团队同步](/docs/auth/team-sync/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)能力。
+***认证与安全***：对企业而言，在全公司推广一个工具时最大的挑战之一，是管理既有用户的访问控制，并减少新老用户的管理摩擦。为帮助跨越这些障碍，Grafana Enterprise 提供了 [LDAP 后台同步](https://grafana.com/docs/auth/enhanced_ldap/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)、[数据源权限](https://grafana.com/docs/permissions/datasource_permissions/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)和[团队同步](https://grafana.com/docs/auth/team-sync/?pg=how-we-differentiate-grafana-enterprise-from-open-source-grafana&plcmt=in-text)能力。
 
 把这些能力组合起来用，Grafana Enterprise 的管理员就能快速把访问权限开放给所有相关干系人，同时锁住敏感的数据源与仪表盘，而且不必把 Grafana 实例完全拆开。从 v6.4 起，我们还发布了 SAML 集成，以便适配客户现有的身份体系。
 
@@ -56,7 +56,7 @@
 
 在继续壮大开源项目以及支撑它的付费产品的过程中，我们会坚持这样的决策方式。
 
-[进一步了解 Grafana Enterprise](/contact)
+[进一步了解 Grafana Enterprise](https://grafana.com/contact)
 
 ## 总结
 

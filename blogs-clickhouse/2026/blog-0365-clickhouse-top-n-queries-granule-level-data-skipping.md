@@ -112,7 +112,7 @@ SELECT * FROM T ORDER BY c ASC LIMIT 3;
 
 *（注意实践中可能读取超过三个 granule，因为数据是按 block 处理的，而一个 block 可能跨越多个相邻 granule；并且[多个线程会并行处理数据](https://clickhouse.com/docs/optimize/query-parallelism#distributing-work-across-processing-lanes)。）*
 
-{{< figure src="/images/posts/clickhouse/blog-0365-clickhouse-top-n-queries-granule-level-data-skipping/01-compare.svg" caption="两种裁剪的决策时机不同：无谓词时在读取前用 minmax 静态选定 granule；带谓词时先由主索引筛掉不可能命中的块，再在读取过程中用当前第 N 名作阈值逐个剪掉。" >}}
+![两种裁剪的决策时机不同：无谓词时在读取前用 minmax 静态选定 granule；带谓词时先由主索引筛掉不可能命中的块，再在读取过程中用当前第 N 名作阈值逐个剪掉。](/images/posts/clickhouse/blog-0365-clickhouse-top-n-queries-granule-level-data-skipping/01-compare.svg)
 
 ### 基准：静态 Top-N
 
@@ -251,7 +251,7 @@ Peak memory usage: 47.28 MiB.
 
 如上所述，ClickHouse 做到这一点的方式，是在查询执行*过程中*持续维护当前 Top-N 阈值，并用 minmax data skipping index 动态跳过那些取值无法改进 Top-10 结果的 granule。
 
-{{< figure src="/images/posts/clickhouse/blog-0365-clickhouse-top-n-queries-granule-level-data-skipping/02-loop.svg" caption="动态阈值是一个闭环：每读到新的候选就重算第 N 名，阈值只会变紧不会变松，因此可剪掉的 granule 单调增多，结果凑满即可停止读取。" >}}
+![动态阈值是一个闭环：每读到新的候选就重算第 N 名，阈值只会变紧不会变松，因此可剪掉的 granule 单调增多，结果凑满即可停止读取。](/images/posts/clickhouse/blog-0365-clickhouse-top-n-queries-granule-level-data-skipping/02-loop.svg)
 
 ## 生产规模验证
 

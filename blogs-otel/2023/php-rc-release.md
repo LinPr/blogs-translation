@@ -31,7 +31,7 @@ OpenTelemetry PHP 团队很高兴地宣布 [opentelemetry-php](https://github.co
 
 ## 你能怎样帮助？
 
-如果你是 OpenTelemetry PHP 新手，最好的起点是[入门文档](/docs/languages/php/getting-started/)。
+如果你是 OpenTelemetry PHP 新手，最好的起点是[入门文档](https://opentelemetry.io/docs/languages/php/getting-started/)。
 
 我们正在寻找开发者在其 PHP 代码库中测试此插桩。我们乐于跟进可能出现的任何问题——请随时在我们的仓库 [GitHub issues](https://github.com/open-telemetry/opentelemetry-php/issues/) 中提 issue。也欢迎在以下任何仓库提交 Pull Request：
 

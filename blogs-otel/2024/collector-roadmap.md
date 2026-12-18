@@ -14,16 +14,16 @@
 
 ## 导读
 
-[OpenTelemetry Collector](/docs/collector/) 是 OpenTelemetry 中非常受欢迎的组件，已经进行了相当长时间的开发。它是一个二进制程序，允许接收多种格式的遥测数据，进行转换后发送到目的地。过去几年在各种博客文章和演讲中对 Collector 有诸多介绍。如果你还没有机会了解 Collector，这里有一份相关演讲的小清单：
+[OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 是 OpenTelemetry 中非常受欢迎的组件，已经进行了相当长时间的开发。它是一个二进制程序，允许接收多种格式的遥测数据，进行转换后发送到目的地。过去几年在各种博客文章和演讲中对 Collector 有诸多介绍。如果你还没有机会了解 Collector，这里有一份相关演讲的小清单：
 
 ---
 
 - [Connected Observability Pipelines in the OpenTelemetry Collector - Dan Jaglowski](https://www.youtube.com/watch?v=uPpZ23iu6kI)
-- [OpenTelemetry Collector Antipatterns - Adriana Villela](/blog/2024/otel-collector-anti-patterns/)
+- [OpenTelemetry Collector Antipatterns - Adriana Villela](https://opentelemetry.io/blog/2024/otel-collector-anti-patterns/)
 - [Telemetry Showdown: Fluent Bit Vs. OpenTelemetry Collector - Henrik Rexed](https://www.youtube.com/watch?v=ykq1F_3PmJw)
 - [OpenTelemetry Collector Deployment Patterns - Juraci Kröhling](https://www.youtube.com/watch?v=WhRrwSHDBFs)
 - [OTTL Me Why Transforming Telemetry in the OpenTelemetry Collector Just Got Better - Tyler Helmuth & Evan Bradley](https://www.youtube.com/watch?v=uVs0oUV72CE)
-- [Manage OpenTelemetry Collectors at scale with Ansible - Ishan Jain](/blog/2024/scaling-collectors/)
+- [Manage OpenTelemetry Collectors at scale with Ansible - Ishan Jain](https://opentelemetry.io/blog/2024/scaling-collectors/)
 
 Collector 已经成为希望通过采用 OpenTelemetry 来改进系统遥测数据的组织的核心组件。世界各地的组织已经采用了它，并通过管道成功处理大量数据，正如以下演讲所记录的：
 
@@ -35,7 +35,7 @@ Collector 已经成为希望通过采用 OpenTelemetry 来改进系统遥测数�
 
 几个月前，社区[发出呼吁](https://github.com/open-telemetry/community/issues/1971)，要求宣布 OpenTelemetry Collector 稳定。
 
-![Can haz Collector v1?](can-haz-collector.png)
+![Can haz Collector v1?](https://opentelemetry.io/blog/2024/collector-roadmap/can-haz-collector.png)
 
 你可能会问自己：“为什么会有人希望 Collector 被宣布为稳定？你刚刚才说它已经在生产中使用了！”没错，Collector 及其配置在核心组件方面已经相当稳定了一段时间。然而，对于希望采用 Collector 的各种组织来说，“非官方稳定”还不够好：
 

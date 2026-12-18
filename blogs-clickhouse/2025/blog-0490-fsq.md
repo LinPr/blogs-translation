@@ -200,7 +200,7 @@ INSERT INTO foursquare_mercator SELECT * FROM s3('s3://fsq-os-places-us-east-1/r
 
 整个数据集导入耗时 **42 秒**，占用 **11 GB**。
 
-{{< figure src="/images/posts/clickhouse/blog-0490-fsq/01-flow.svg" caption="从 S3 上的 Parquet 原样读入，写入时物化为 Mercator 坐标并按 Morton 曲线排序，前端按瓦片范围做 minmax 剪枝后栅格化成图。" >}}
+![从 S3 上的 Parquet 原样读入，写入时物化为 Mercator 坐标并按 Morton 曲线排序，前端按瓦片范围做 minmax 剪枝后栅格化成图。](/images/posts/clickhouse/blog-0490-fsq/01-flow.svg)
 
 > 💡 **译注**：这里的关键不是「加索引」，而是**让存储顺序等于访问顺序**。地图前端一次只请求一个矩形瓦片，而 `ORDER BY mortonEncode(mercator_x, mercator_y)` 让二维相邻的点在磁盘上大体相邻，于是同一个瓦片的数据落在少量连续的 granule 里，`minmax` 索引才能把绝大部分数据直接跳过。如果换成按 `fsq_place_id` 排序，即便有索引也要扫遍全表——列存数据库的排序键本质上就是「预建的聚簇索引」。
 

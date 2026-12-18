@@ -21,7 +21,7 @@
 
 ---
 
-Kubernetes in-tree 存储插件向 [Container Storage Interface (CSI)](/blog/2019/01/15/container-storage-interface-ga/) 迁移的基础设施，自 v1.17 起就已经是 [Beta](/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/)。CSI migration 在 Kubernetes v1.14 中作为 Alpha 引入。自那以后，SIG Storage 与其他 Kubernetes 特别兴趣小组一直致力于确保该特性的稳定性与兼容性，为 CSI Migration 转 GA 做准备。
+Kubernetes in-tree 存储插件向 [Container Storage Interface (CSI)](https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/) 迁移的基础设施，自 v1.17 起就已经是 [Beta](https://kubernetes.io/blog/2019/12/09/kubernetes-1-17-feature-csi-migration-beta/)。CSI migration 在 Kubernetes v1.14 中作为 Alpha 引入。自那以后，SIG Storage 与其他 Kubernetes 特别兴趣小组一直致力于确保该特性的稳定性与兼容性，为 CSI Migration 转 GA 做准备。
 
 SIG Storage 很高兴地宣布，核心 CSI Migration 特性在 Kubernetes v1.25 版本中**正式可用**（generally available）！
 
@@ -29,7 +29,7 @@ SIG Storage 曾在 v1.23 写过一篇 [CSI Migration 状态更新](https://kuber
 
 ## 快速回顾：什么是 CSI Migration，为什么要迁移？
 
-Container Storage Interface（CSI）的设计目标是帮助 Kubernetes 替换其现有的 in-tree 存储驱动机制——尤其是厂商专有插件。Kubernetes 对 [Container Storage Interface](https://github.com/container-storage-interface/spec/blob/master/spec.md#README) 的支持自 Kubernetes v1.13 起就已经[正式可用](/blog/2019/01/15/container-storage-interface-ga/)。引入对 CSI driver 的支持，是为了让 Kubernetes 与存储后端技术之间新增与维护集成变得更容易。使用 CSI driver 能带来更好的可维护性（驱动作者可以自定发布周期与支持生命周期），并减少出现漏洞的机会（in-tree 代码变少，出错的风险随之降低，集群运维者也可以只选择其集群需要的存储驱动）。
+Container Storage Interface（CSI）的设计目标是帮助 Kubernetes 替换其现有的 in-tree 存储驱动机制——尤其是厂商专有插件。Kubernetes 对 [Container Storage Interface](https://github.com/container-storage-interface/spec/blob/master/spec.md#README) 的支持自 Kubernetes v1.13 起就已经[正式可用](https://kubernetes.io/blog/2019/01/15/container-storage-interface-ga/)。引入对 CSI driver 的支持，是为了让 Kubernetes 与存储后端技术之间新增与维护集成变得更容易。使用 CSI driver 能带来更好的可维护性（驱动作者可以自定发布周期与支持生命周期），并减少出现漏洞的机会（in-tree 代码变少，出错的风险随之降低，集群运维者也可以只选择其集群需要的存储驱动）。
 
 随着越来越多的 CSI Driver 被创建并达到生产可用，SIG Storage 希望所有 Kubernetes 用户都能从 CSI 模式中受益。然而，受 Kubernetes 架构约定所限，我们不能破坏与既有存储 API 类型的兼容性。我们想出的解决方案就是 CSI migration：一个把 in-tree API 翻译成等价 CSI API、并把操作委派给替代 CSI driver 的特性。
 
@@ -41,8 +41,7 @@ CSI migration 这项工作使得用存储后端对应的 [CSI driver](https://ku
 
 下图示意迁移后调用路径的变化：
 
-{{< figure src="/images/posts/kubernetes/461-storage-in-tree-to-csi-migration-status-update-1.25/01-csi-migration.svg"
-    caption="PVC/PV 层面的旧 API 保持不变，CSI Migration 翻译层把操作转成 CSI 调用，交给对应驱动去访问存储后端。" >}}
+![PVC/PV 层面的旧 API 保持不变，CSI Migration 翻译层把操作转成 CSI 调用，交给对应驱动去访问存储后端。](/images/posts/kubernetes/461-storage-in-tree-to-csi-migration-status-update-1.25/01-csi-migration.svg)
 
 ## 时间线与状态如何？
 
@@ -77,7 +76,7 @@ CSI migration 这项工作使得用存储后端对应的 [CSI driver](https://ku
 - 如果你是 Kubernetes 发行版维护者，这意味着你此前如果关闭了 `CSIMigration` 特性门控，现在不再允许这样做，因为该特性门控已被锁定。
 - 如果你是 Kubernetes 存储驱动开发者，这意味着你可以预期 CSI migration 库不会有向后不兼容的变更。
 - 如果你是 Kubernetes 维护者，日常开发流程不会有变化。
-- 如果你是 Kubernetes 用户，日常使用流程不会有变化。如果遇到任何存储相关问题，请联系运维你集群的人（如果那个人就是你，请联系你的 Kubernetes 发行版提供方，或从[社区](/community/#discuss)获取帮助）。
+- 如果你是 Kubernetes 用户，日常使用流程不会有变化。如果遇到任何存储相关问题，请联系运维你集群的人（如果那个人就是你，请联系你的 Kubernetes 发行版提供方，或从[社区](https://kubernetes.io/community/#discuss)获取帮助）。
 
 ## 存储驱动 CSI Migration GA 意味着什么？
 

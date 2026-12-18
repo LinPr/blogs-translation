@@ -20,13 +20,13 @@
 
 ---
 
-直到不久前，[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用户还需要依赖 API key 来向这个可组合的可观测性平台读写数据。这些 API key 功能非常有限，限制了管理员细粒度管理账户访问的能力。
+直到不久前，[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用户还需要依赖 API key 来向这个可组合的可观测性平台读写数据。这些 API key 功能非常有限，限制了管理员细粒度管理账户访问的能力。
 
-我们清楚地意识到这些短板，也一直在努力改造并替换这些 API key，做出更灵活、更可靠、更安全的东西。正因如此，我们非常高兴地告诉你：[Grafana Cloud Access Policies](/docs/grafana-cloud/authentication-and-permissions/access-policies?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 已加入 Grafana Cloud。
+我们清楚地意识到这些短板，也一直在努力改造并替换这些 API key，做出更灵活、更可靠、更安全的东西。正因如此，我们非常高兴地告诉你：[Grafana Cloud Access Policies](https://grafana.com/docs/grafana-cloud/authentication-and-permissions/access-policies?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 已加入 Grafana Cloud。
 
 ## 为什么要告别 API key？
 
-我们的 API key 陪伴我们走了很远。它们帮助成千上万的用户在 Grafana Cloud 上读写数 TB 的数据，但它们也有局限。这些 [API key](/docs/grafana-cloud/reference/create-api-key/?pg=blog&plcmt=body-txt) 的权限级别完全由一个粗粒度的角色定义（例如 `Viewer`、`Editor`、`Admin`）。这些角色带有隐式权限，并且作用于 Grafana Cloud organization 内的所有东西。在规模较小时这足够好用，但当你增加彼此隔离的环境时，问题就出现了。
+我们的 API key 陪伴我们走了很远。它们帮助成千上万的用户在 Grafana Cloud 上读写数 TB 的数据，但它们也有局限。这些 [API key](https://grafana.com/docs/grafana-cloud/reference/create-api-key/?pg=blog&plcmt=body-txt) 的权限级别完全由一个粗粒度的角色定义（例如 `Viewer`、`Editor`、`Admin`）。这些角色带有隐式权限，并且作用于 Grafana Cloud organization 内的所有东西。在规模较小时这足够好用，但当你增加彼此隔离的环境时，问题就出现了。
 
 为了说明，我们来看一个包含两个 stack 的 Grafana Cloud organization：
 
@@ -65,10 +65,9 @@ Access Policies:
    Realms: [dev-stack, prod-stack]
 ```
 
-在这个场景里，`metrics-write-policy` 只能向 `dev-stack` 中的 [Mimir](/oss/mimir/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 写指标，`logs-read-policy` 只能从 `prod-stack` 中的 [Loki](/oss/loki/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 读日志，而 `editor-policy` 可以在 `dev-stack` 和 `prod-stack` 中向 Mimir 写指标、从 Loki 读日志。
+在这个场景里，`metrics-write-policy` 只能向 `dev-stack` 中的 [Mimir](https://grafana.com/oss/mimir/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 写指标，`logs-read-policy` 只能从 `prod-stack` 中的 [Loki](https://grafana.com/oss/loki/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text) 读日志，而 `editor-policy` 可以在 `dev-stack` 和 `prod-stack` 中向 Mimir 写指标、从 Loki 读日志。
 
-{{< figure src="/images/posts/grafana/1060-grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys/01-compare.svg"
-    caption="两种授权模型的对比：旧 API key 用一个粗粒度角色覆盖整个 organization；Access Policy 把权限拆成显式 scope（做什么）与 realm（对哪个 stack 生效）两个维度，因此可以精确表达「只往 dev-stack 写指标」。" >}}
+![两种授权模型的对比：旧 API key 用一个粗粒度角色覆盖整个 organization；Access Policy 把权限拆成显式 scope（做什么）与 realm（对哪个 stack 生效）两个维度，因此可以精确表达「只往 dev-stack 写指标」。](/images/posts/grafana/1060-grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys/01-compare.svg)
 
 如你所见，用访问策略替代 API key，我们在定义权限时有了更多选择。这意味着一旦密钥泄漏，暴露面更小。此外，scope 和 realm 形成了护栏，有助于避免开发者误操作带来的影响。最后，这些访问策略的用途与能力因为显式的 scope 而简单清晰。
 
@@ -76,7 +75,7 @@ Access Policies:
 
 除了已经讨论的收益，Cloud Access Policies 还有几个你可能会觉得有用的新特性。
 
-**按 label 过滤（label 级访问控制）。** 这让你可以[进一步细化访问策略的权限](/docs/grafana-cloud/authentication-and-permissions/access-policies/label-access-policies/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text)。除了 realm 和 scope，访问策略还可以带上 Prometheus label selector，用来决定哪些指标和日志可以被查询。
+**按 label 过滤（label 级访问控制）。** 这让你可以[进一步细化访问策略的权限](https://grafana.com/docs/grafana-cloud/authentication-and-permissions/access-policies/label-access-policies/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text)。除了 realm 和 scope，访问策略还可以带上 Prometheus label selector，用来决定哪些指标和日志可以被查询。
 
 这是把数据隔离到单个 stack 内特定团队的好办法。你不必像上面那样创建多个 stack，而是可以创建多个带不同过滤条件的 Grafana 数据源。
 
@@ -86,9 +85,9 @@ Access Policies:
 
 ## Grafana Cloud Access Policies 的下一步
 
-Cloud Access Policies 今天已对所有 Grafana Cloud 用户正式可用（GA），我们计划在未来某个时点用访问策略完全取代 API key。在撰写本文时，访问策略的 [scope 集合仍然有限](/docs/grafana-cloud/authentication-and-permissions/access-policies/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text#scopes?pg=blog&plcmt=body-txt)，主要用于查询和发送数据。不过最终，与 Grafana Cloud 相关的所有能力都会有对应 scope。这将让组织能为用户定义更细粒度的权限，从而获得更好的安全性。
+Cloud Access Policies 今天已对所有 Grafana Cloud 用户正式可用（GA），我们计划在未来某个时点用访问策略完全取代 API key。在撰写本文时，访问策略的 [scope 集合仍然有限](https://grafana.com/docs/grafana-cloud/authentication-and-permissions/access-policies/?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text#scopes?pg=blog&plcmt=body-txt)，主要用于查询和发送数据。不过最终，与 Grafana Cloud 相关的所有能力都会有对应 scope。这将让组织能为用户定义更细粒度的权限，从而获得更好的安全性。
 
-*想进一步了解 Cloud Access Policies，请[查阅文档](/docs/grafana-cloud/authentication-and-permissions/access-policies?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text)，其中有更详细的说明，并展示了如何使用 API 与插件。如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、链路追踪和用户，长期保留，以及一个 Enterprise 插件的使用权。*
+*想进一步了解 Cloud Access Policies，请[查阅文档](https://grafana.com/docs/grafana-cloud/authentication-and-permissions/access-policies?pg=grafana-cloud-access-policies-say-hi-to-the-new-cloud-api-keys&plcmt=in-text)，其中有更详细的说明，并展示了如何使用 API 与插件。如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——* *[现在注册即可获得 Grafana Cloud Pro 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的指标、日志、链路追踪和用户，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ## 总结
 

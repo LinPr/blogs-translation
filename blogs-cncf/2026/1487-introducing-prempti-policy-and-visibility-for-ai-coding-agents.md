@@ -56,7 +56,7 @@ Prempti 作为轻量用户空间服务与你的编码代理并行运行。它不
 
 下图示意一次工具调用的完整判定回路：
 
-{{< figure src="/images/posts/cncf/1487-introducing-prempti-policy-and-visibility-for-ai-coding-agents/01-intercept-loop.svg" caption="工具调用的拦截回路：Prempti 的 hook 在调用执行前触发，事件经 Unix socket 送进 Falco 规则引擎，裁决（Allow/Deny/Ask）再沿原路返回代理；Deny 时还会附带结构化原因，让代理自己能向用户解释。" >}}
+![工具调用的拦截回路：Prempti 的 hook 在调用执行前触发，事件经 Unix socket 送进 Falco 规则引擎，裁决（Allow/Deny/Ask）再沿原路返回代理；Deny 时还会附带结构化原因，让代理自己能向用户解释。](/images/posts/cncf/1487-introducing-prempti-policy-and-visibility-for-ai-coding-agents/01-intercept-loop.svg)
 
 Prempti 用 Falco 的插件系统定义了新的事件源（`coding_agent`），字段是为这个语境专门设计的：`tool.name`、`tool.input_command`、`tool.file_path`、`agent.cwd` 等等。如果你写过 Falco 规则，这些策略会立刻让你觉得眼熟。
 

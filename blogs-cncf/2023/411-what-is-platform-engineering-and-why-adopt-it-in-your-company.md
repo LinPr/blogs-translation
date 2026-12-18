@@ -71,8 +71,7 @@ Platform Engineering 让开发者对他们需要的基础设施与技术能力�
 
 两种思路各有优势与挑战，选 DevOps 还是 Platform Engineering，取决于组织的具体需求和长期目标。
 
-{{< figure src="/images/posts/cncf/411-what-is-platform-engineering-and-why-adopt-it-in-your-company/01-devops-vs-pe.svg"
-    caption="两种做法的侧重对照。注意原文的态度并不是二选一：它给出的判断依据是项目规模、组织文化和团队既有技能，而不是「哪个更先进」。" >}}
+![两种做法的侧重对照。注意原文的态度并不是二选一：它给出的判断依据是项目规模、组织文化和团队既有技能，而不是「哪个更先进」。](/images/posts/cncf/411-what-is-platform-engineering-and-why-adopt-it-in-your-company/01-devops-vs-pe.svg)
 
 **更大、更复杂的项目**可能从 **Platform Engineering** 思路中获益更多，因为它更灵活、更可扩展；而对于更小或复杂度更低的项目，DevOps 思路可能就够了。
 

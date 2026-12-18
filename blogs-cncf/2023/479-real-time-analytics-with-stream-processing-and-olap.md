@@ -59,8 +59,7 @@
 
 下图是本文要搭建的整条链路：
 
-{{< figure src="/images/posts/cncf/479-real-time-analytics-with-stream-processing-and-olap/01-pipeline.svg"
-    caption="Kafka 采集原始事件，RisingWave 用 SQL 做增量计算与富化后写回 Kafka，Pinot 以 REALTIME 表摄入并提供 OLAP 查询，Superset 通过 pinotdb 驱动做可视化。" >}}
+![Kafka 采集原始事件，RisingWave 用 SQL 做增量计算与富化后写回 Kafka，Pinot 以 REALTIME 表摄入并提供 OLAP 查询，Superset 通过 pinotdb 驱动做可视化。](/images/posts/cncf/479-real-time-analytics-with-stream-processing-and-olap/01-pipeline.svg)
 
 ## 开始动手
 

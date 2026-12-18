@@ -22,15 +22,15 @@
 
 **引言**
 
-随着客户从无状态工作负载走向运行有状态应用，Kubernetes 中的持久卷成为基础设施。Kubernetes 支持 MySQL、Kafka、Cassandra 和 Couchbase 这类有状态应用已有一段时间，而 PetSet 的引入显著改善了这种支持。具体来说，[Pet Set](/docs/user-guide/petset/) 带来的供给与启动排序流程、扩缩与持久关联能力，使得对「宠物」（需要一致处理与持久放置的应用）的自动扩缩成为可能。
+随着客户从无状态工作负载走向运行有状态应用，Kubernetes 中的持久卷成为基础设施。Kubernetes 支持 MySQL、Kafka、Cassandra 和 Couchbase 这类有状态应用已有一段时间，而 PetSet 的引入显著改善了这种支持。具体来说，[Pet Set](https://kubernetes.io/docs/user-guide/petset/) 带来的供给与启动排序流程、扩缩与持久关联能力，使得对「宠物」（需要一致处理与持久放置的应用）的自动扩缩成为可能。
 
-Datera 是面向云部署的弹性块存储，它通过 [FlexVolume](/docs/user-guide/volumes/#flexvolume) 框架[无缝集成到了 Kubernetes](http://datera.io/blog-library/8/19/datera-simplifies-stateful-containers-on-kubernetes-13)。基于容器的第一性原理，Datera 让应用资源的供给与底层物理基础设施解耦。这为有状态应用带来了清晰的契约（也就是说，不依赖、也不需要直接了解底层物理基础设施）、声明式格式，以及最终的可移植性。
+Datera 是面向云部署的弹性块存储，它通过 [FlexVolume](https://kubernetes.io/docs/user-guide/volumes/#flexvolume) 框架[无缝集成到了 Kubernetes](http://datera.io/blog-library/8/19/datera-simplifies-stateful-containers-on-kubernetes-13)。基于容器的第一性原理，Datera 让应用资源的供给与底层物理基础设施解耦。这为有状态应用带来了清晰的契约（也就是说，不依赖、也不需要直接了解底层物理基础设施）、声明式格式，以及最终的可移植性。
 
 Kubernetes 通过 yaml 配置为定义底层应用基础设施提供了极大的灵活性，而 Datera 让这份配置可以被传递给存储基础设施以实现持久化。借助 Datera AppTemplates 这一概念，在 Kubernetes 环境中，有状态应用可以被自动化地扩缩。
 
 **部署持久存储**
 
-持久存储使用 Kubernetes 的 [PersistentVolume](/docs/user-guide/persistent-volumes/#persistent-volumes) 子系统来定义。PersistentVolume 是卷插件，定义的是独立于使用它的 Pod 生命周期而存活的卷。它们可以由 NFS、iSCSI 或云厂商特定的存储系统实现。Datera 为 PersistentVolume 开发了一个卷插件，可以为 Kubernetes 的 Pod 在 Datera Data Fabric 上供给 iSCSI 块存储。
+持久存储使用 Kubernetes 的 [PersistentVolume](https://kubernetes.io/docs/user-guide/persistent-volumes/#persistent-volumes) 子系统来定义。PersistentVolume 是卷插件，定义的是独立于使用它的 Pod 生命周期而存活的卷。它们可以由 NFS、iSCSI 或云厂商特定的存储系统实现。Datera 为 PersistentVolume 开发了一个卷插件，可以为 Kubernetes 的 Pod 在 Datera Data Fabric 上供给 iSCSI 块存储。
 
 Datera 卷插件由 minion 节点上的 kubelet 调用，并通过 REST API 把调用转发给 Datera Data Fabric。下面是一个使用 Datera 插件的 PersistentVolume 部署示例：
 
@@ -327,7 +327,7 @@ test-petset-2               1/1       Running   0          9s
 
 下图把这条链路串起来——从 Pod 里的 `volumeMounts` 到节点上的一块 iSCSI 设备：
 
-{{< figure src="/images/posts/kubernetes/106-stateful-applications-using-kubernetes-datera/01-pv-provisioning.svg" caption="声明式对象逐级解析：Pod 只写 claimName，PVC 负责匹配规格，kubelet 在节点上调用 FlexVolume 驱动 datera/iscsi，真正的供给发生在 Datera Data Fabric 一侧，最终以 iSCSI 块设备的形式挂到节点并被容器看到。" >}}
+![声明式对象逐级解析：Pod 只写 claimName，PVC 负责匹配规格，kubelet 在节点上调用 FlexVolume 驱动 datera/iscsi，真正的供给发生在 Datera Data Fabric 一侧，最终以 iSCSI 块设备的形式挂到节点并被容器看到。](/images/posts/kubernetes/106-stateful-applications-using-kubernetes-datera/01-pv-provisioning.svg)
 
 > 💡 **译注**：为什么 PetSet 必须配一个 `clusterIP: None` 的 headless Service？PetSet 要给每个副本一个**可预测且稳定**的 DNS 名（`test-petset-0.test-service`），而普通 Service 只会给出一个负载均衡后的 ClusterIP，解析结果是一个虚拟 IP、无法指名到某个副本。headless Service 不做反向代理，DNS 直接返回 Pod IP，这才让「按序号互相发现」成为可能——Cassandra、ZooKeeper 这类需要成员互相寻址的集群正是靠这个机制启动的。
 

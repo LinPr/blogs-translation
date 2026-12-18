@@ -127,8 +127,7 @@ CloudNativePG 提供了一个叫「Replica clusters」的特性，让你可以�
 
 3 个不同可用区里每个 Postgres 实例独占一个 worker 节点、至少带一个同步副本、全部在单一 Kubernetes 集群内——这毫无疑问是我 15 年以上职业生涯中见过的、从第 0 天到第 2 天体验最好的 Postgres 运行方式。
 
-{{< figure src="/images/posts/cncf/546-recommended-architectures-for-postgresql-in-kubernetes/01-tiers.svg"
-    caption="三档架构的本质差别不是功能多少，而是故障域从「整套共享存储」一路收缩到「单个节点」；越往下，可预期性越高，需要的人与运维投入也越多。" >}}
+![三档架构的本质差别不是功能多少，而是故障域从「整套共享存储」一路收缩到「单个节点」；越往下，可预期性越高，需要的人与运维投入也越多。](/images/posts/cncf/546-recommended-architectures-for-postgresql-in-kubernetes/01-tiers.svg)
 
 ### 超越单一 Kubernetes 集群
 
@@ -140,8 +139,7 @@ CloudNativePG 提供了一个叫「Replica clusters」的特性，让你可以�
 
 > 💡 **译注**：为什么「从对象存储拉 WAL」就能顶替流复制？因为 PostgreSQL 的恢复本质上是「重放 WAL 到某个 LSN 或时间点」——流复制只是把 WAL 通过网络实时推过去，归档恢复则是按需从对象存储拉。两者重放的是同一份日志，差别只在延迟与是否常驻连接：流复制毫秒级，拉归档受归档周期（这里是 5 分钟）限制。这也解释了为什么 RPO 的数字恰好等于 WAL 归档间隔。
 
-{{< figure src="/images/posts/cncf/546-recommended-architectures-for-postgresql-in-kubernetes/02-replica-cluster.svg"
-    caption="副本集群：左侧主集群把 WAL 与基础备份归档到区域对象存储，右侧副本集群只需拉取这些 WAL 就能追平，无需常驻的流复制连接。" >}}
+![副本集群：左侧主集群把 WAL 与基础备份归档到区域对象存储，右侧副本集群只需拉取这些 WAL 就能追平，无需常驻的流复制连接。](/images/posts/cncf/546-recommended-architectures-for-postgresql-in-kubernetes/02-replica-cluster.svg)
 
 更进一步，副本集群可以仅靠从源集群的对象存储（左侧那个，前提是右侧集群有读权限）拉取 WAL 文件来保持同步，不需要任何活跃的流复制——用的是 PostgreSQL 自 2006 年 8.2 版本引入 warm standby 以来就有的能力。在 CloudNativePG 里，这个特性开箱即可为跨区域灾备提供大约最多 5 分钟的 RPO。取决于网络和数据库工作负载，你还可以在主集群与副本集群之间启用流复制，用 mTLS 和两端之间的安全通道，把跨区域 RPO 压到接近 0。
 

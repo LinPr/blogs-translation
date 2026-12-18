@@ -57,7 +57,7 @@ Grafana 3.0.1 到 7.0.1 的 avatar 功能存在 SSRF 类访问控制不当问题
 
 下图示意该漏洞的利用路径：
 
-{{< figure src="/images/posts/grafana/430-grafana-6-7-4-and-7-0-2-released-with-important-security-fix/01-ssrf-path.svg" caption="CVE-2020-13379 的利用链路：未认证用户把任意 URL 塞进 avatar 接口，Grafana 用自己的网络身份去请求，再把响应体回显给请求方。" >}}
+![CVE-2020-13379 的利用链路：未认证用户把任意 URL 塞进 avatar 接口，Grafana 用自己的网络身份去请求，再把响应体回显给请求方。](/images/posts/grafana/430-grafana-6-7-4-and-7-0-2-released-with-important-security-fix/01-ssrf-path.svg)
 
 > 💡 **译注**：SSRF 的危险程度完全取决于 Grafana 进程所处的网络位置。avatar 本是「取一张用户头像」的小功能，它发起请求时用的是 Grafana 自己的身份和网络可达性——于是原本从公网进不去的元数据服务、内网管理接口，都能借这台机器的手访问到，并把响应原样带回来。这也是为什么缓解措施是「阻断 `/avatar/*`」而不是「过滤输入 URL」：黑名单式的 URL 校验在重定向、DNS rebinding 面前几乎必失手，直接掐掉入口才可靠。至于后面的段错误，属于同一入口的健壮性缺陷——传入构造过的 URL 对象会让服务崩溃。
 

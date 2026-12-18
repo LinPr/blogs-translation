@@ -53,8 +53,7 @@ NYU 教授、in-toto 联合创造者 Justin Cappos 表达了他对这次事件�
 
 基于这一认识，我们来探讨健壮发布流程的关键组成部分：
 
-{{< figure src="/images/posts/cncf/875-lessons-from-crowdstrikes-buggy-update-the-critical-importance-of-robust-release-processes/02-release-pillars.svg"
-    caption="健壮发布流程的六个组成部分。它们不是并列的「加分项」：缺哪一项，风险就会沿链路整体前移，最终变成「更新直接推向全量用户」。" >}}
+![健壮发布流程的六个组成部分。它们不是并列的「加分项」：缺哪一项，风险就会沿链路整体前移，最终变成「更新直接推向全量用户」。](/images/posts/cncf/875-lessons-from-crowdstrikes-buggy-update-the-critical-importance-of-robust-release-processes/02-release-pillars.svg)
 
 1. **全面测试**：在与生产系统高度相似的环境中，对更新做充分测试。
 2. **完整性校验**：使用密码学技术验证发布流程中每一步的完整性，确保任何未授权改动都无法不被发现。
@@ -82,8 +81,7 @@ in-toto 是一个开源框架，以密码学方式保证软件供应链的完整
 
 下图是这条链的形状：每一步的输入必须与上一步的产物按规则匹配（`MATCH`），产物则被显式声明（`CREATE`）；任何一个环节断开，最终产物就无法通过验证。
 
-{{< figure src="/images/posts/cncf/875-lessons-from-crowdstrikes-buggy-update-the-critical-importance-of-robust-release-processes/01-intoto-layout.svg"
-    caption="in-toto layout 的步骤链：代码评审 → 单元测试 → 构建 → 最终产物校验，每一步的 materials 与 products 都被密码学绑定。" >}}
+![in-toto layout 的步骤链：代码评审 → 单元测试 → 构建 → 最终产物校验，每一步的 materials 与 products 都被密码学绑定。](/images/posts/cncf/875-lessons-from-crowdstrikes-buggy-update-the-critical-importance-of-robust-release-processes/01-intoto-layout.svg)
 
 ### 一个简单的 in-toto layout 示例
 

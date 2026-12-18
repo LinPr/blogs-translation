@@ -167,7 +167,7 @@ ClickHouse 不复制数据，而是为源表的每一个 part 在克隆表里建
 
 这**就是** part 级 copy-on-write。克隆没有引入新的写入路径，它复用的正是支撑所有数据修改的那套存储机制。
 
-{{< figure src="/images/posts/clickhouse/blog-0858-table-cloning/01-flow.svg" caption="克隆只建立 part 目录并通过硬链接共享文件，不复制字节；对克隆执行 UPDATE 只重写被命中的那个 part，其余 part 与源表继续共享同一批列文件。" >}}
+![克隆只建立 part 目录并通过硬链接共享文件，不复制字节；对克隆执行 UPDATE 只重写被命中的那个 part，其余 part 与源表继续共享同一批列文件。](/images/posts/clickhouse/blog-0858-table-cloning/01-flow.svg)
 
 ### 源表不再特殊
 

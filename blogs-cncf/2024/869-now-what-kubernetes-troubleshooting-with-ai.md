@@ -30,8 +30,7 @@
 
 下图把这套「采集 → 解释」的链路画开，后面各节讲的能力都挂在这条链上：
 
-{{< figure src="/images/posts/cncf/869-now-what-kubernetes-troubleshooting-with-ai/01-architecture.svg"
-    caption="K8sGPT 的工作方式：内置与自定义分析器在集群侧采集诊断数据，再交给 AI 后端（OpenAI / Azure OpenAI / Bedrock 等）转成自然语言解释与建议，输出到 CLI 或 Operator。" >}}
+![K8sGPT 的工作方式：内置与自定义分析器在集群侧采集诊断数据，再交给 AI 后端（OpenAI / Azure OpenAI / Bedrock 等）转成自然语言解释与建议，输出到 CLI 或 Operator。](/images/posts/cncf/869-now-what-kubernetes-troubleshooting-with-ai/01-architecture.svg)
 
 ## K8sGPT 的关键特性
 

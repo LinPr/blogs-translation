@@ -74,7 +74,7 @@
 - **集中式策略配置（Centralized Policy Configuration）**：把所有配置整合到一处，有助于我们理顺它，并确保我们遵守自己试图建立的所有标准。
 - **策略引擎（Policy Engines）**：必须有一块软件，知道如何使用我们配置的策略、知道如何做出正确的决策。这个平面需要去中心化，原因有几个：第一，它必须反应极快；第二，我们希望技术栈的每一部分都能直接与这个平面通信，并基于这些决策执行权限判定。
 
-{{< figure src="/images/posts/cncf/823-love-hate-and-policy-languages-an-introduction-to-decision-making-engines/01-layers.svg" caption="授权决策的五层划分：从代码、服务、数据库、后端到前端，每层回答的问题不同；策略配置集中在一处，而策略引擎去中心化地贴近每一层执行。" >}}
+![授权决策的五层划分：从代码、服务、数据库、后端到前端，每层回答的问题不同；策略配置集中在一处，而策略引擎去中心化地贴近每一层执行。](/images/posts/cncf/823-love-hate-and-policy-languages-an-introduction-to-decision-making-engines/01-layers.svg)
 
 ### 复杂度——数据点与决策疲劳
 

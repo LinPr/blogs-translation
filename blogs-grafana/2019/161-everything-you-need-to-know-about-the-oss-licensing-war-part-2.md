@@ -18,7 +18,7 @@
 
 这是 Grafana Labs CEO Raj Dutt 系列文章的第二篇，接着讲 2015–2019 年 Elasticsearch 与 AWS 的这段公案。它回答两个问题：开源公司为什么会集体改许可证，以及 AWS 宣布 "open distribution" 到底算不算 fork。结论很直接——作者认为这就是 fork，而 AWS 那套"我们在保护开源"的说辞站不住脚。读完你能理清这场许可证之争的双方动机，也能明白为什么这类冲突在 2019 年集中爆发。
 
-[上次我们讲到](/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1.)：AWS 在 2015 年拿走了 Elasticsearch 软件，上线了自己的云服务；Elastic N.V. 则加码押注"开放核心（open core）"策略。
+[上次我们讲到](https://grafana.com/blog/2019/03/20/everything-you-need-to-know-about-the-oss-licensing-war-part-1.)：AWS 在 2015 年拿走了 Elasticsearch 软件，上线了自己的云服务；Elastic N.V. 则加码押注"开放核心（open core）"策略。
 
 一旦 AWS 决定提供某个项目（比如 Elasticsearch）的托管服务，它就立刻变成任何想做同样事情的人——包括软件背后的公司本身——真正可怕的竞争对手。AWS 拥有巨大的规模、运维专长，以及各种会不断叠加放大的网络效应。
 

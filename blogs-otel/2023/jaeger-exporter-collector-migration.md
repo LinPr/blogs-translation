@@ -50,7 +50,7 @@ service:
 
 ## 构建自定义 Collector
 
-如果切换到 OTLP exporter 不可行，替代方案是构建包含 Jaeger exporter 的自定义 Collector。参见[构建自定义 collector](/docs/collector/extend/ocb/)。你的 manifest 文件需包含以下行以添加 Jaeger exporter：
+如果切换到 OTLP exporter 不可行，替代方案是构建包含 Jaeger exporter 的自定义 Collector。参见[构建自定义 collector](https://opentelemetry.io/docs/collector/extend/ocb/)。你的 manifest 文件需包含以下行以添加 Jaeger exporter：
 
 ```yaml
 exporters:

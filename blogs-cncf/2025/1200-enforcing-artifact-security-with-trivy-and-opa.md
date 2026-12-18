@@ -27,8 +27,7 @@
 
 下图是这两个工具在制品入库路径上的分工：
 
-{{< figure src="/images/posts/cncf/1200-enforcing-artifact-security-with-trivy-and-opa/01-gate.svg"
-    caption="入库门禁的四段式：制品推送触发扫描，扫描结果作为 OPA 的输入（input），OPA 返回 reason 集合，再由平台侧按 reason 执行放行、隔离或告警。" >}}
+![入库门禁的四段式：制品推送触发扫描，扫描结果作为 OPA 的输入（input），OPA 返回 reason 集合，再由平台侧按 reason 执行放行、隔离或告警。](/images/posts/cncf/1200-enforcing-artifact-security-with-trivy-and-opa/01-gate.svg)
 
 ### 用 Trivy 做漏洞检测
 
@@ -95,8 +94,7 @@ reason contains msg if {
 
 下图把「检测面」与「裁决面」的职责拆开看：
 
-{{< figure src="/images/posts/cncf/1200-enforcing-artifact-security-with-trivy-and-opa/02-split.svg"
-    caption="Trivy 只产出结构化事实（漏洞、许可证、CVSS、修复版本），OPA 只消费这些事实产出裁决。两侧可以各自独立替换与升级。" >}}
+![Trivy 只产出结构化事实（漏洞、许可证、CVSS、修复版本），OPA 只消费这些事实产出裁决。两侧可以各自独立替换与升级。](/images/posts/cncf/1200-enforcing-artifact-security-with-trivy-and-opa/02-split.svg)
 
 ### 为什么这种做法重要
 

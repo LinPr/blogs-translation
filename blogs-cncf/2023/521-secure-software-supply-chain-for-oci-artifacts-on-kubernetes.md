@@ -148,8 +148,7 @@ OCI artifact 是构建 Kubernetes 环境中所用容器镜像的起点。因此�
 
 下图展示了 OCI artifact 在整条链路上的位置，以及每个环节可以施加的校验手段：
 
-{{< figure src="/images/posts/cncf/521-secure-software-supply-chain-for-oci-artifacts-on-kubernetes/01-oci-chain.svg"
-    caption="OCI artifact 从源码到集群的链路：每个环节都要回答两个问题——这个产物是谁构建的（provenance / signature），以及它一路传输有没有被改过（digest 一致性）。" >}}
+![OCI artifact 从源码到集群的链路：每个环节都要回答两个问题——这个产物是谁构建的（provenance / signature），以及它一路传输有没有被改过（digest 一致性）。](/images/posts/cncf/521-secure-software-supply-chain-for-oci-artifacts-on-kubernetes/01-oci-chain.svg)
 
 有哪些最佳实践？以下是几条：
 
@@ -164,8 +163,7 @@ OCI artifact 是构建 Kubernetes 环境中所用容器镜像的起点。因此�
 
 这六条实践可以归到四个收口点上，各自对应一类具体风险：
 
-{{< figure src="/images/posts/cncf/521-secure-software-supply-chain-for-oci-artifacts-on-kubernetes/02-risk-fanout.svg"
-    caption="把六条最佳实践映射到四个可落地的收口点：签名回答「谁构建的」，SBOM 回答「用了什么」，流水线关卡回答「怎么构建的」，准入控制回答「能不能跑」。" >}}
+![把六条最佳实践映射到四个可落地的收口点：签名回答「谁构建的」，SBOM 回答「用了什么」，流水线关卡回答「怎么构建的」，准入控制回答「能不能跑」。](/images/posts/cncf/521-secure-software-supply-chain-for-oci-artifacts-on-kubernetes/02-risk-fanout.svg)
 
 ## 总结
 

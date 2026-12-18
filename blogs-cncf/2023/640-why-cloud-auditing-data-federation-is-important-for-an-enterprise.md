@@ -29,8 +29,7 @@ Cloud Auditing Data Federation（CADF）的价值在于：它让规范化的审�
 
 下图示意 CADF 在多厂商环境中的位置：把各家云提供商各不相同的审计接口，收敛成一个统一的事件模型，再交给企业的审计消费端使用。
 
-{{< figure src="/images/posts/cncf/640-why-cloud-auditing-data-federation-is-important-for-an-enterprise/01-cadf-federation.svg"
-    caption="CADF 联邦：云厂商各自的审计接口先被映射为同一套规范化事件（who / what / action / 结果 / 时间），企业侧的 SIEM、报表与合规检查只面对这一种格式。" >}}
+![CADF 联邦：云厂商各自的审计接口先被映射为同一套规范化事件（who / what / action / 结果 / 时间），企业侧的 SIEM、报表与合规检查只面对这一种格式。](/images/posts/cncf/640-why-cloud-auditing-data-federation-is-important-for-an-enterprise/01-cadf-federation.svg)
 
 **为什么需要 CADF：**
 

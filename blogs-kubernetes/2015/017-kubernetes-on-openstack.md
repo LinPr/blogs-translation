@@ -51,12 +51,12 @@
 
 下图示意这次集成中各方的分工——OpenStack 交出基础设施与身份，Kubernetes 交出编排，Murano 负责把两者装配起来：
 
-{{< figure src="/images/posts/kubernetes/017-kubernetes-on-openstack/01-murano-stack.svg" caption="Community App Catalog 里的一个条目就是一个 Murano package：它声明需要哪些 OpenStack 资源，并在这些资源上安装 Kubernetes 集群与一组示例应用。" >}}
+![Community App Catalog 里的一个条目就是一个 Murano package：它声明需要哪些 OpenStack 资源，并在这些资源上安装 Kubernetes 集群与一组示例应用。](/images/posts/kubernetes/017-kubernetes-on-openstack/01-murano-stack.svg)
 
 > 💡 **译注**：为什么"把 Kubernetes 放进应用目录"在当时算一件大事？因为 2015 年的 OpenStack 用户要跑容器，得自己在 Nova 虚机上装 Docker、装 etcd、配 flannel、拉 kubelet 证书，任何一步错都得从头排查。Community App Catalog 用的是 Murano——OpenStack 的应用编排服务，它把"装一套软件需要哪些资源、按什么顺序执行"写成一个可发布的 package。于是"搭一个 Kubernetes 集群"从一份几十页的文档，变成了目录里一个带版本的条目，可复用、可审计、可撤销。这也是后来 Helm chart 与 Operator 思路的先声：把运维知识打包成可分发制品。
 
-- [←上一篇](/blog/2015/05/docker-and-kubernetes-and-appc/)
-- [下一篇→](/blog/2015/06/Weekly-Kubernetes-Community-Hangout/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/docker-and-kubernetes-and-appc/)
+- [下一篇→](https://kubernetes.io/blog/2015/06/Weekly-Kubernetes-Community-Hangout/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

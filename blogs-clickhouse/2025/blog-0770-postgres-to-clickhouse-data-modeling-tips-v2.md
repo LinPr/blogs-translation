@@ -76,7 +76,7 @@ ORDER BY id;
 
 > 💡 **译注**：这里的关键设计是「不原地改数据」。ClickHouse 的列式 part 一旦落盘就不可变，原地 UPDATE 代价极高，所以 CDC 把每次变更都写成一条新行，用 `_peerdb_version` 单调递增来标识新旧。代价是同一主键会出现多条物理行，必须靠 `FINAL` 或后台 merge 把逻辑上的「最新版本」还原出来——这也是后文所有去重话题的根源。
 
-{{< figure src="/images/posts/clickhouse/blog-0770-postgres-to-clickhouse-data-modeling-tips-v2/01-flow.svg" caption="Postgres CDC 到 ClickHouse 的复制链路：逻辑解码把变更交给 ClickPipes/PeerDB，后者以版本化插入写入 ReplacingMergeTree。" >}}
+![Postgres CDC 到 ClickHouse 的复制链路：逻辑解码把变更交给 ClickPipes/PeerDB，后者以版本化插入写入 ReplacingMergeTree。](/images/posts/clickhouse/blog-0770-postgres-to-clickhouse-data-modeling-tips-v2/01-flow.svg)
 
 ### 举例说明
 
@@ -274,7 +274,7 @@ ALTER TABLE posts MODIFY SETTING min_age_to_force_merge_on_partition_only=true;
 
 ### 使用刷新式物化视图
 
-定义自定义排序键（ORDER BY）的一个简单办法是用刷新式物化视图（MV）。它允许你周期性地（比如每 5 分钟或 10 分钟）把整张表按期望的排序键复制一份。更多细节和注意事项见[上文](/blog/postgres-to-clickhouse-data-modeling-tips-v2#refreshable-material-view)。
+定义自定义排序键（ORDER BY）的一个简单办法是用刷新式物化视图（MV）。它允许你周期性地（比如每 5 分钟或 10 分钟）把整张表按期望的排序键复制一份。更多细节和注意事项见[上文](https://clickhouse.com/blog/postgres-to-clickhouse-data-modeling-tips-v2#refreshable-material-view)。
 
 下面是一个带自定义 ORDER BY 及必要去重的刷新式 MV 示例：
 
@@ -466,7 +466,7 @@ Peak memory usage: 5.44 GiB.
 
 #### 用刷新式物化视图做原始反范式化
 
-用刷新式物化视图扁平化数据很简单，而且能在刷新时一并过滤掉重复数据，方法见[去重策略一节](/blog/postgres-to-clickhouse-data-modeling-tips-v2#deduplication-strategy)。
+用刷新式物化视图扁平化数据很简单，而且能在刷新时一并过滤掉重复数据，方法见[去重策略一节](https://clickhouse.com/blog/postgres-to-clickhouse-data-modeling-tips-v2#deduplication-strategy)。
 
 举个把 posts 表和 users 表扁平化的例子。
 

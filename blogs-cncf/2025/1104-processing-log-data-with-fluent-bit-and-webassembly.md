@@ -51,8 +51,7 @@ Fluent Bit 也提供了用于富化的 filter，可以增删字段或修改字�
 
 下图是这个 filter 在管道中的位置：
 
-{{< figure src="/images/posts/cncf/1104-processing-log-data-with-fluent-bit-and-webassembly/01-pipeline.svg"
-    caption="记录被 input 采集后进入 wasm filter，go_filter 就地改写 JSON 并返回新记录，再交给 output 落地。" >}}
+![记录被 input 采集后进入 wasm filter，go_filter 就地改写 JSON 并返回新记录，再交给 output 落地。](/images/posts/cncf/1104-processing-log-data-with-fluent-bit-and-webassembly/01-pipeline.svg)
 
 ## 准备工作
 
@@ -236,8 +235,7 @@ tinygo build -wasm-abi=generic -target=wasi -o filter.wasm filter.go
 
 下图是这条构建链：
 
-{{< figure src="/images/posts/cncf/1104-processing-log-data-with-fluent-bit-and-webassembly/02-build-chain.svg"
-    caption="Go 源码经 TinyGo 编译成 WASI 模块，运行时 Fluent Bit 只需挂载 .wasm 文件并按路径加载，不依赖 Go 工具链。" >}}
+![Go 源码经 TinyGo 编译成 WASI 模块，运行时 Fluent Bit 只需挂载 .wasm 文件并按路径加载，不依赖 Go 工具链。](/images/posts/cncf/1104-processing-log-data-with-fluent-bit-and-webassembly/02-build-chain.svg)
 
 ## 配置 Fluent Bit 使用 WASM 插件
 

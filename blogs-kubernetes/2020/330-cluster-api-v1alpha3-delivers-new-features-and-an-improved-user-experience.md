@@ -119,8 +119,7 @@ kubectl patch kubeadmcontrolplane example --type=json -p '[{"op": "replace", "pa
 
 Cluster API 用户现在可以把节点部署到不同的故障域中，从而降低因某个域中断而导致集群故障的风险。这对控制面尤其重要：如果一个域中的节点失效，只要控制面对其他域中的节点仍然可用，集群就能继续运行。
 
-{{< figure src="/images/posts/kubernetes/330-cluster-api-v1alpha3-delivers-new-features-and-an-improved-user-experience/01-failure-domains.svg"
-    caption="KCP 在故障域之间均匀分布控制面副本：新增节点优先落到现存节点最少的可用域，被标记为 controlPlane: false 的域不参与调度。" >}}
+![KCP 在故障域之间均匀分布控制面副本：新增节点优先落到现存节点最少的可用域，被标记为 controlPlane: false 的域不参与调度。](/images/posts/kubernetes/330-cluster-api-v1alpha3-delivers-new-features-and-an-improved-user-experience/01-failure-domains.svg)
 
 > **什么是故障域？**
 > 故障域是一种把「会因某种故障而同时不可用」的资源归为一组的方式。例如，在许多公有云中，「可用区」就是默认的故障域。一个可用区对应一个数据中心。因此，如果某个数据中心因停电或自然灾害而停摆，该可用区内的所有资源都会变得不可用。如果你在自己的硬件上运行 Kubernetes，你的故障域可能是一个机架、一台网络交换机或一个配电单元。
@@ -161,8 +160,7 @@ Kubernetes 在设计上就能容忍它们，也能帮助你的应用容忍它们
 
 Cluster API 现在包含一个 MachineHealthCheck 资源，以及一个监控节点健康状况的 controller。当它检测到不健康的节点时，会将其移除。（另一个 Cluster API controller 会检测到该节点已被移除，并补建一个新的。）你可以按需配置这个 controller。你可以配置移除节点前等待多久。你也可以为不健康节点的数量设置阈值。达到阈值后，就不再移除更多节点。等待时长可以用来容忍短暂的中断，阈值则用来防止同时替换过多节点。
 
-{{< figure src="/images/posts/kubernetes/330-cluster-api-v1alpha3-delivers-new-features-and-an-improved-user-experience/02-mhc-loop.svg"
-    caption="MachineHealthCheck 的自动替换回路：控制器删除不健康的 Machine，MachineSet 随即补建新节点；maxUnhealthy 阈值到达后停止删除，避免故障扩散成批量替换。" >}}
+![MachineHealthCheck 的自动替换回路：控制器删除不健康的 Machine，MachineSet 随即补建新节点；maxUnhealthy 阈值到达后停止删除，避免故障扩散成批量替换。](/images/posts/kubernetes/330-cluster-api-v1alpha3-delivers-new-features-and-an-improved-user-experience/02-mhc-loop.svg)
 
 controller 只会移除由 Cluster API MachineSet 管理的节点。controller 不会移除控制面节点——无论这些节点由基于 Kubeadm 的 Control Plane 管理，还是像 v1alpha2 中那样由用户自己管理。更多内容请参见 [MachineHealthCheck 的限制与注意事项](https://cluster-api.sigs.k8s.io/tasks/healthcheck.html#limitations-and-caveats-of-a-machinehealthcheck)。
 

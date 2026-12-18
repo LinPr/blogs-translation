@@ -17,21 +17,21 @@
 
 ## 导读
 
-我们很高兴地宣布 [VictoriaMetrics Cloud](/products/cloud/)推出新的 deployment 选项：用户现在可以在**亚太地区**启动 VictoriaMetrics deployment——具体来说是 AWS 的 **ap-southeast-1（新加坡）**！（全文分 3 个小节展开。）
+我们很高兴地宣布 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/)推出新的 deployment 选项：用户现在可以在**亚太地区**启动 VictoriaMetrics deployment——具体来说是 AWS 的 **ap-southeast-1（新加坡）**！（全文分 3 个小节展开。）
 
 ---
 
 这一新增补齐了我们此前在**欧洲**和**美国**已有的区域，直接回应了客户希望 VictoriaMetrics Cloud 更贴近其亚洲基础设施与团队的需求。简而言之，这意味着**更低的延迟和区域数据主权**。
 
-![](/blog/cloud-new-region-ap-southeast-1/regions.webp)在 VictoriaMetrics Cloud 中选择区域
+![](https://victoriametrics.com/blog/cloud-new-region-ap-southeast-1/regions.webp)在 VictoriaMetrics Cloud 中选择区域
 
-正如我们在 [2025 Q2 更新](/blog/q2-2025-whats-new-victoriametrics-cloud/)博文中已经预告的，这次新扩展紧随一系列新功能之后：Access Token 的增强多租户支持、新的 [MCP Server 集成](/blog/q2-2025-whats-new-victoriametrics-cloud/)，以及帮助你识别哪些 metrics 真正被使用的分析工具——让你做得更多的同时省得更多。
+正如我们在 [2025 Q2 更新](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/)博文中已经预告的，这次新扩展紧随一系列新功能之后：Access Token 的增强多租户支持、新的 [MCP Server 集成](https://victoriametrics.com/blog/q2-2025-whats-new-victoriametrics-cloud/)，以及帮助你识别哪些 metrics 真正被使用的分析工具——让你做得更多的同时省得更多。
 
 ## 今天就试用
 
 想看看实际效果？[注册 VictoriaMetrics Cloud](https://console.victoriametrics.cloud/signUp)——无需信用卡——即可获得 **200 美元免费额度**，探索我们的全部功能。
 
-想知道这些额度能做什么？从 Prometheus、OpenTelemetry 集成到告警规则，以及对数十种工具的原生支持，看看[这篇博文](/blog/integrations-made-easy-with-victoriametrics-cloud/)里集成有多简单。
+想知道这些额度能做什么？从 Prometheus、OpenTelemetry 集成到告警规则，以及对数十种工具的原生支持，看看[这篇博文](https://victoriametrics.com/blog/integrations-made-easy-with-victoriametrics-cloud/)里集成有多简单。
 
 ## 帮我们塑造未来
 
@@ -44,7 +44,7 @@
 
 想快速上手？我们的[文档](https://docs.victoriametrics.com/victoriametrics-cloud/)会带你走完全部流程——从 deployment 到集成和 API 使用。
 
-如果你需要在更多区域使用 VictoriaMetrics Cloud，[告诉我们](/contact-us)！
+如果你需要在更多区域使用 VictoriaMetrics Cloud，[告诉我们](https://victoriametrics.com/contact-us)！
 
 > 💡 **译注**：这里的区域（region）是云服务商的地理分区概念，例如 AWS 的 `ap-southeast-1` 指新加坡、`us-east-1` 指弗吉尼亚北部。选择区域会影响三件事：网络往返延迟（RTT）、跨区数据传输费用，以及数据驻留（data residency）合规要求。多区域部署通常意味着每个区域各自是一份独立的 VictoriaMetrics 实例，而不是一个跨区域集群。
 

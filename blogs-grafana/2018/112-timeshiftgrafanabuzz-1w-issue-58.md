@@ -22,7 +22,7 @@
 
 ### 欢迎来到 TimeShift
 
-本周重点推荐的文章包括：用 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text) 和 Grafana 监控 Kubernetes 的终极指南、如何构建有效的 dashboard，以及一篇帮你把 PromQL 弄明白的指南。
+本周重点推荐的文章包括：用 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text) 和 Grafana 监控 Kubernetes 的终极指南、如何构建有效的 dashboard，以及一篇帮你把 PromQL 弄明白的指南。
 
 因为美国劳动节假期将至，TimeShift 要短暂休刊，但我们很快回来！
 
@@ -67,7 +67,7 @@ Grafana Labs 又开放了新职位！你热爱开源软件吗？你享受攻克�
 
 #### Grafana 插件更新
 
-插件作者经常加新功能、修 bug，所以保持插件更新很重要。我们把更新流程做得很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](/?pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text) 一键更新。
+插件作者经常加新功能、修 bug，所以保持插件更新很重要。我们把更新流程做得很简单——自建 Grafana 用 grafana-cli 工具，Hosted Grafana 在 [grafana.com](https://grafana.com/?pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text) 一键更新。
 
 **更新插件**
 
@@ -117,7 +117,7 @@ David Kaltschmidt：日志即将来到 Grafana —— Grafana 是一个开源 da
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_58&pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_58&pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_58&pg=timeshiftgrafanabuzz-1w-issue-58&plcmt=in-text)。
 
 ## 总结
 

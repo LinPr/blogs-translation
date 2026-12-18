@@ -33,7 +33,7 @@
 
 整套系统的数据链路如下：
 
-{{< figure src="/images/posts/grafana/439-how-to-monitor-a-sourdough-starter-with-grafana/01-iot-flow.svg" caption="数据链路：DHT11/HC-SR04 采集后由 ESP32 带着 write token 写入 InfluxDB Cloud，Grafana 再通过 Flux 数据源用 read token 只读查询。" >}}
+![数据链路：DHT11/HC-SR04 采集后由 ESP32 带着 write token 写入 InfluxDB Cloud，Grafana 再通过 Flux 数据源用 read token 只读查询。](/images/posts/grafana/439-how-to-monitor-a-sourdough-starter-with-grafana/01-iot-flow.svg)
 
 ## 硬件
 

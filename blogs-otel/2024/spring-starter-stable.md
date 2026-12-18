@@ -24,7 +24,7 @@
 
 本文将说明何时应使用 Spring Starter、"稳定"到底意味着什么、主要功能有哪些，以及我们面临的挑战。最后一部分，我们会用一个 [GraalVM native image](https://www.graalvm.org/latest/reference-manual/native-image/) 应用来演示 starter 的部分功能。
 
-如果你只想快速上手，请查阅 [Spring Starter 文档](/docs/zero-code/java/spring-boot-starter)。
+如果你只想快速上手，请查阅 [Spring Starter 文档](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter)。
 
 ## 何时使用 Spring Starter？
 
@@ -34,10 +34,10 @@
 - OpenTelemetry Java agent 的**启动开销**超出你的要求
 - 已使用其他监控 Java agent，且与 OpenTelemetry Java agent 存在兼容性问题
 - 希望通过 **Spring Boot 配置文件**（`application.properties`、`application.yml`）来配置 OpenTelemetry Spring Boot starter——这在 OpenTelemetry Java agent 下不可用
-- 希望**以编程方式配置** OpenTelemetry Spring Boot starter，例如使用 Spring bean 实现[动态 auth header](/docs/zero-code/java/spring-boot-starter/programmatic-configuration/#configure-the-exporter-programmatically)（OpenTelemetry Java agent 需[扩展](/docs/zero-code/java/agent/extensions/)才能做到）
+- 希望**以编程方式配置** OpenTelemetry Spring Boot starter，例如使用 Spring bean 实现[动态 auth header](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/programmatic-configuration/#configure-the-exporter-programmatically)（OpenTelemetry Java agent 需[扩展](https://opentelemetry.io/docs/zero-code/java/agent/extensions/)才能做到）
 - **使用代码依赖**：无需添加任何 JVM 选项（例如在 Dockerfile 中），只需在 `pom.xml` 或 `build.gradle` 中添加一个依赖和一个 BOM 即可
 
-也许有点出乎意料：如果你没有构建 Spring native image 应用，我们的默认建议是使用基于字节码插桩的 [**OpenTelemetry Java agent**](/docs/zero-code/java/agent)，因为它比 Spring Starter 提供更多开箱即用的插桩——后文会看到这一点。
+也许有点出乎意料：如果你没有构建 Spring native image 应用，我们的默认建议是使用基于字节码插桩的 [**OpenTelemetry Java agent**](https://opentelemetry.io/docs/zero-code/java/agent)，因为它比 Spring Starter 提供更多开箱即用的插桩——后文会看到这一点。
 
 > 💡 **译注**：
 > - **Auto-Instrumentation（自动插桩）**：在不修改业务代码的前提下自动为应用注入遥测采集逻辑。OpenTelemetry Java agent 通过 `-javaagent` 在 JVM 启动时挂载并做字节码插桩；Spring Starter 则通过 Spring 的自动配置机制注入。
@@ -49,11 +49,11 @@ Spring Starter 现已稳定，意味着它已可用于生产环境。
 
 - **稳定的 API**：API 已稳定，不会以破坏用户的方式变更。
 - **稳定的配置**：配置选项已稳定，不会以破坏用户的方式变更。
-- **成熟的文档**：[文档](/docs/zero-code/java/spring-boot-starter/) 已成熟，覆盖 Spring Starter 的各个方面。
-- **社区支持**：Spring Starter 拥有一个[社区](/community/)（`otel-java` Slack 频道），用户可在遇到问题时寻求帮助。
+- **成熟的文档**：[文档](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/) 已成熟，覆盖 Spring Starter 的各个方面。
+- **社区支持**：Spring Starter 拥有一个[社区](https://opentelemetry.io/community/)（`otel-java` Slack 频道），用户可在遇到问题时寻求帮助。
 - **定期更新**：Spring Starter 处于积极维护中，会持续推出新功能和 bug 修复。
 
-请注意，Spring Starter 使用了部分尚未稳定的语义约定，这些约定仍在演进、未来可能变更。[HTTP 语义约定](/docs/specs/semconv/http/http-metrics/) 已稳定、不会变更。[Database 语义约定](https://github.com/open-telemetry/semantic-conventions/blob/v1.38.0/docs/database/database-metrics.md) 仍处于实验阶段、可能变更，但预计将在 2024 年底趋于稳定。
+请注意，Spring Starter 使用了部分尚未稳定的语义约定，这些约定仍在演进、未来可能变更。[HTTP 语义约定](https://opentelemetry.io/docs/specs/semconv/http/http-metrics/) 已稳定、不会变更。[Database 语义约定](https://github.com/open-telemetry/semantic-conventions/blob/v1.38.0/docs/database/database-metrics.md) 仍处于实验阶段、可能变更，但预计将在 2024 年底趋于稳定。
 
 > 💡 **译注**：**Semantic Conventions（语义约定）** 为遥测属性定义标准名称与含义。某一约定达到"stable（稳定）"意味着它向后兼容、不会再以破坏性方式变更；"experimental（实验性）"则表示仍可能变化。
 
@@ -63,7 +63,7 @@ Spring Starter 现已稳定，意味着它已可用于生产环境。
 
 ### 开箱即用的插桩
 
-OpenTelemetry starter 为最常用的场景提供了[开箱即用的插桩](/docs/zero-code/java/spring-boot-starter/out-of-the-box-instrumentation/)。OpenTelemetry Java agent 包含更多[开箱即用插桩](/docs/zero-code/java/agent/disable/#suppressing-specific-agent-instrumentation)，但你可以在 Spring Starter 中通过[添加少量配置](/docs/zero-code/java/spring-boot-starter/additional-instrumentations/)来 opt-in 额外的插桩。
+OpenTelemetry starter 为最常用的场景提供了[开箱即用的插桩](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/out-of-the-box-instrumentation/)。OpenTelemetry Java agent 包含更多[开箱即用插桩](https://opentelemetry.io/docs/zero-code/java/agent/disable/#suppressing-specific-agent-instrumentation)，但你可以在 Spring Starter 中通过[添加少量配置](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/additional-instrumentations/)来 opt-in 额外的插桩。
 
 我们重点改进的一个例子是 Logback 插桩。
 
@@ -73,15 +73,15 @@ OpenTelemetry starter 为最常用的场景提供了[开箱即用的插桩](/doc
 
 ### 声明式 SDK 自动配置
 
-Spring Boot starter 允许你设置所有 [SDK autoconfiguration](/docs/languages/java/configuration/) 属性——与 OpenTelemetry Java agent 一致。
+Spring Boot starter 允许你设置所有 [SDK autoconfiguration](https://opentelemetry.io/docs/languages/java/configuration/) 属性——与 OpenTelemetry Java agent 一致。
 
 但起初，Spring Boot starter 仅支持在 Spring Boot 配置文件中使用部分配置属性——有些属性与 OpenTelemetry Java agent 兼容，有些则不兼容；还有些属性完全不支持，使得在 OpenTelemetry Java agent 与 Spring Boot starter 之间切换非常困难。
 
-第一步，我们让 Spring Boot starter 使用与 OpenTelemetry Java agent 相同的 [SDK autoconfiguration](/docs/languages/java/configuration/)，从而两者可共用同一套属性。
+第一步，我们让 Spring Boot starter 使用与 OpenTelemetry Java agent 相同的 [SDK autoconfiguration](https://opentelemetry.io/docs/languages/java/configuration/)，从而两者可共用同一套属性。
 
 然而 SDK autoconfiguration 并不支持 Spring Boot 配置文件，因此我们实现了 [ConfigProperties](https://github.com/open-telemetry/opentelemetry-java/blob/78a917da2e8f4bc3645f4fb10361e3e844aab9fb/sdk-extensions/autoconfigure-spi/src/main/java/io/opentelemetry/sdk/autoconfigure/spi/ConfigProperties.java?from_branch=main) 接口，在其中加入从 Spring [Environment](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/env/Environment.html) 查找 Spring 配置值的逻辑。
 
-列表和 map 需要特殊处理——你需要为[列表](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/properties/SpringConfigProperties.java#L104-L106)和 [map](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/properties/SpringConfigProperties.java#L126-L140) 编写一个 `@ConfigurationProperties` 类，因为 Spring Boot Environment 不能直接处理它们。所幸 Spring Boot 有办法把字符串转换为列表和 [map](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/MapConverter.java)，因此你可以通过单一环境变量（依[规范](/docs/languages/sdk-configuration/general/#otel_resource_attributes)）或[Spring Boot 配置文件](/docs/zero-code/java/spring-boot-starter/sdk-configuration/#general-configuration)来传入 resource 属性。
+列表和 map 需要特殊处理——你需要为[列表](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/properties/SpringConfigProperties.java#L104-L106)和 [map](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/properties/SpringConfigProperties.java#L126-L140) 编写一个 `@ConfigurationProperties` 类，因为 Spring Boot Environment 不能直接处理它们。所幸 Spring Boot 有办法把字符串转换为列表和 [map](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/release/v2.6.x/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/internal/MapConverter.java)，因此你可以通过单一环境变量（依[规范](https://opentelemetry.io/docs/languages/sdk-configuration/general/#otel_resource_attributes)）或[Spring Boot 配置文件](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/sdk-configuration/#general-configuration)来传入 resource 属性。
 
 ### 编程式 SDK 自动配置
 
@@ -89,9 +89,9 @@ Spring Boot 用户还期望能用 Spring bean 做高级配置。SDK autoconfigur
 
 [Spring Starter 对 ComponentLoader 接口的实现](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/f7cba3b86167946b3783fb8e575f1c169aec6972/instrumentation/spring/spring-boot-autoconfigure/src/main/java/io/opentelemetry/instrumentation/spring/autoconfigure/OpenTelemetryAutoConfiguration.java?from_branch=main#L162-L181) 利用 Spring 的 `ApplicationContext` 查找特定类型的所有 bean。
 
-这样你就可以把自定义的 customizer 及其他 SDK 组件注册为 Spring bean。可在 [OpenTelemetry SDK autoconfiguration SPI 文档](/docs/languages/java/configuration/#spi-service-provider-interface) 中查看可被实现为 Spring bean 的 SPI 接口。
+这样你就可以把自定义的 customizer 及其他 SDK 组件注册为 Spring bean。可在 [OpenTelemetry SDK autoconfiguration SPI 文档](https://opentelemetry.io/docs/languages/java/configuration/#spi-service-provider-interface) 中查看可被实现为 Spring bean 的 SPI 接口。
 
-你应该能通过实现一个返回 [`AutoConfigurationCustomizerProvider`](/docs/languages/java/configuration/#autoconfigurationcustomizerprovider) 实例的 bean 来定制 OpenTelemetry SDK 的大部分方面——这是一种符合 Spring Boot 习惯的定制方式。
+你应该能通过实现一个返回 [`AutoConfigurationCustomizerProvider`](https://opentelemetry.io/docs/languages/java/configuration/#autoconfigurationcustomizerprovider) 实例的 bean 来定制 OpenTelemetry SDK 的大部分方面——这是一种符合 Spring Boot 习惯的定制方式。
 
 下面示例展示如何创建一个 bean，把 sampler 定制为丢弃路径以 `/actuator` 开头的 span：
 
@@ -173,9 +173,9 @@ mvn -Pnative spring-boot:build-image -Dspring-boot.build-image.imageName=spring-
 public class PostgresIntegrationTests
 ```
 
-OpenTelemetry Spring Boot starter 通过 [OpenTelemetry Protocol](/docs/specs/otlp/)（OTLP）发送遥测数据，默认通过 HTTP 发送，你也可以[切换为 gRPC](/docs/languages/java/configuration/#properties-exporters)。
+OpenTelemetry Spring Boot starter 通过 [OpenTelemetry Protocol](https://opentelemetry.io/docs/specs/otlp/)（OTLP）发送遥测数据，默认通过 HTTP 发送，你也可以[切换为 gRPC](https://opentelemetry.io/docs/languages/java/configuration/#properties-exporters)。
 
-我们将加入一个 [OpenTelemetry Collector](/docs/collector/) 并在 Collector 日志中展示遥测数据。你也可以使用自己偏好的兼容 OTLP 的后端——这里为简便起见使用 Collector 日志。
+我们将加入一个 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) 并在 Collector 日志中展示遥测数据。你也可以使用自己偏好的兼容 OTLP 的后端——这里为简便起见使用 Collector 日志。
 
 为此，先在 `spring-petclinic` 目录下添加如下 `docker-compose-otel.yml` 文件：
 
@@ -630,7 +630,7 @@ collector-1  | Buckets #14, Count: 0
 
 借助 Spring PetClinic 应用，我们展示了 OpenTelemetry Spring Boot starter 的部分功能。
 
-如需了解其他功能，欢迎查阅 [OpenTelemetry Spring Boot starter 文档](/docs/zero-code/java/spring-boot-starter) 并在 [Slack](/community/) 上提问。
+如需了解其他功能，欢迎查阅 [OpenTelemetry Spring Boot starter 文档](https://opentelemetry.io/docs/zero-code/java/spring-boot-starter) 并在 [Slack](https://opentelemetry.io/community/) 上提问。
 
 ---
 

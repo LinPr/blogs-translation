@@ -22,7 +22,7 @@
 
 ---
 
-继续我们这个「只用 Kubernetes 生态造自己的云」系列。在[上一篇文章](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里，我们讲了如何基于 Talos Linux 和 Flux CD 准备一套基础的 Kubernetes 发行版。这一篇我们会介绍 Kubernetes 里几种不同的虚拟化技术，并把在 Kubernetes 里运行虚拟机所需的一切准备好——主要是存储和网络。
+继续我们这个「只用 Kubernetes 生态造自己的云」系列。在[上一篇文章](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里，我们讲了如何基于 Talos Linux 和 Flux CD 准备一套基础的 Kubernetes 发行版。这一篇我们会介绍 Kubernetes 里几种不同的虚拟化技术，并把在 Kubernetes 里运行虚拟机所需的一切准备好——主要是存储和网络。
 
 我们会聊到 KubeVirt、LINSTOR 和 Kube-OVN 这些技术。
 
@@ -30,7 +30,7 @@
 
 另一方面，Kubernetes 最初并不是按多租户系统设计的，也就是说它的基本使用模式是：每个独立项目、每个开发团队都建一个自己的 Kubernetes 集群。
 
-虚拟机是云环境里把租户彼此隔离开的主要手段。在虚拟机里，用户可以用管理员权限执行代码和程序，但这不会影响其他租户或环境本身。换句话说，虚拟机让你实现[硬多租户隔离](/docs/concepts/security/multi-tenancy/#isolation)，从而可以运行在租户之间互不信任的环境里。
+虚拟机是云环境里把租户彼此隔离开的主要手段。在虚拟机里，用户可以用管理员权限执行代码和程序，但这不会影响其他租户或环境本身。换句话说，虚拟机让你实现[硬多租户隔离](https://kubernetes.io/docs/concepts/security/multi-tenancy/#isolation)，从而可以运行在租户之间互不信任的环境里。
 
 ## Kubernetes 里的虚拟化技术
 
@@ -42,8 +42,7 @@
 
 下图是一台 KubeVirt 虚拟机从 API 对象到落盘的运行路径，注意热迁移发生时换掉的是承载它的容器：
 
-{{< figure src="/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/01-vm-stack.svg"
-    caption="KubeVirt 的 VM 就是一个跑在 virt-launcher Pod 里的 QEMU 进程：迁移时换的是容器，卷则通过 CSI 以块设备形式直接挂给虚拟机。" >}}
+![KubeVirt 的 VM 就是一个跑在 virt-launcher Pod 里的 QEMU 进程：迁移时换的是容器，卷则通过 CSI 以块设备形式直接挂给虚拟机。](/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/01-vm-stack.svg)
 
 还有一个替代项目 [Virtink](https://github.com/smartxworks/virtink)，它用 [Cloud-Hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) 实现轻量虚拟化，最初的目标是用 Cluster API 运行虚拟的 Kubernetes 集群。
 
@@ -69,8 +68,7 @@ KubeVirt [安装很简单](https://kubevirt.io/user-guide/operations/installatio
 
 下图把外部存储与超融合本地存储这两种布局并排放在一起：
 
-{{< figure src="/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/02-storage.svg"
-    caption="外部存储把数据放在计算节点之外，由厂商或独立团队运维；超融合则把本地盘做成软件定义存储，数据局部性更好但运维更复杂。" >}}
+![外部存储把数据放在计算节点之外，由厂商或独立团队运维；超融合则把本地盘做成软件定义存储，数据局部性更好但运维更复杂。](/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/02-storage.svg)
 
 外部存储在企业系统里通常很受欢迎，因为这类存储往往由外部厂商提供，运维也由厂商负责。与 Kubernetes 的集成只需要在集群里装一个小组件——CSI driver，它负责在这个存储里供应卷，并把卷挂到 Kubernetes 运行的 Pod 上。不过这类存储方案也可以用纯开源技术实现，比较流行的方案之一是由 [democratic-csi](https://github.com/democratic-csi/democratic-csi) driver 驱动的 [TrueNAS](https://www.truenas.com/)。
 
@@ -84,7 +82,7 @@ KubeVirt [安装很简单](https://kubevirt.io/user-guide/operations/installatio
 
 #### 注意：
 
-如果你用的是我们[上一篇文章](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里描述的 Talos Linux，你需要提前启用必要的内核模块，并按[这份说明](https://github.com/piraeusdatastore/piraeus-operator/blob/v2/docs/how-to/talos.md)配置 piraeus。
+如果你用的是我们[上一篇文章](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-1/)里描述的 Talos Linux，你需要提前启用必要的内核模块，并按[这份说明](https://github.com/piraeusdatastore/piraeus-operator/blob/v2/docs/how-to/talos.md)配置 piraeus。
 
 ## 为 Kubernetes 上的虚拟机准备网络
 
@@ -92,8 +90,7 @@ KubeVirt [安装很简单](https://kubevirt.io/user-guide/operations/installatio
 
 下图把这四层自下而上叠在一起：
 
-{{< figure src="/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/03-network-layers.svg"
-    caption="Kubernetes 网络的四层：节点网络由数据中心提供，Pod 网络由 CNI 提供，Service 网络负责服务发现，最上面一层才轮到外部负载均衡把流量放进来。" >}}
+![Kubernetes 网络的四层：节点网络由数据中心提供，Pod 网络由 CNI 提供，Service 网络负责服务发现，最上面一层才轮到外部负载均衡把流量放进来。](/images/posts/kubernetes/572-diy-create-your-own-cloud-with-kubernetes-part-2/03-network-layers.svg)
 
 > 💡 **译注**：为什么要把网络硬拆成四层？因为虚拟机同时出现在这四层里：它的网卡由 CNI 附着（第二层）、它的 IP 要在热迁移后保持不变（跨节点，第一层的地址空间）、它的业务要能通过 Service 被访问（第三层）、它对外还要有稳定 VIP（第四层）。搞混层次，就会出现「VM 能 ping 通但集群外访问不到」这类问题。
 
@@ -145,7 +142,7 @@ Cilium 基于 eBPF 技术，可以高效地把 Linux 网络栈的活儿下推，
 
 关于 Kubernetes 里虚拟化、存储与网络的概览就到这里。文中提到的这些技术都已在 [Cozystack](https://github.com/aenix-io/cozystack) 平台上可用并预先配置好，你可以在上面无限制地试用它们。
 
-在[下一篇文章](/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-3/)里，我会详细讲如何在此基础上，实现一键供应全功能 Kubernetes 集群。
+在[下一篇文章](https://kubernetes.io/blog/2024/04/05/diy-create-your-own-cloud-with-kubernetes-part-3/)里，我会详细讲如何在此基础上，实现一键供应全功能 Kubernetes 集群。
 
 ---
 

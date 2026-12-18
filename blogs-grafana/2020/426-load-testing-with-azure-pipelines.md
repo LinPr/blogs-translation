@@ -80,7 +80,7 @@ export default function () {
 
 下图是这个脚本的时间结构：
 
-{{< figure src="/images/posts/grafana/426-load-testing-with-azure-pipelines/01-stages.svg" caption="k6 的 stages 把 40 秒测试拆成爬升、保持、回落三段，每段的 duration 与 target 共同决定 VU 数量随时间的变化。" >}}
+![k6 的 stages 把 40 秒测试拆成爬升、保持、回落三段，每段的 duration 与 target 共同决定 VU 数量随时间的变化。](/images/posts/grafana/426-load-testing-with-azure-pipelines/01-stages.svg)
 
 ### 表达你的性能目标
 
@@ -159,7 +159,7 @@ steps:
 
 在云端跑测试对用户是透明的，脚本不需要任何改动，只要在流水线配置里加上 `cloud: true`。
 
-要让这个脚本工作，你需要从 [Grafana Cloud k6 拿到账户令牌](/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-azure-pipelines&plcmt=in-text)并把它加为变量。Azure Pipeline 命令会把你的账户令牌作为 `K6_CLOUD_TOKEN` 环境变量传给 Docker 实例，k6 读取它来自动完成向 Grafana Cloud k6 的认证。
+要让这个脚本工作，你需要从 [Grafana Cloud k6 拿到账户令牌](https://grafana.com/docs/grafana-cloud/k6/author-run/tokens-and-cli-authentication/?pg=load-testing-with-azure-pipelines&plcmt=in-text)并把它加为变量。Azure Pipeline 命令会把你的账户令牌作为 `K6_CLOUD_TOKEN` 环境变量传给 Docker 实例，k6 读取它来自动完成向 Grafana Cloud k6 的认证。
 
 默认情况下，云服务会从弗吉尼亚北部（Ashburn）发起测试。不过我们会给之前的脚本加一点代码，用来选择另一个负载区域：
 
@@ -180,7 +180,7 @@ export const options = {
 };
 ```
 
-这会把 100% 的虚拟用户放在爱尔兰。想了解更多负载区域选项，请看[这里](/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-azure-pipelines&plcmt=in-text)。
+这会把 100% 的虚拟用户放在爱尔兰。想了解更多负载区域选项，请看[这里](https://grafana.com/docs/grafana-cloud/k6/author-run/cloud-scripting-extras/load-zones/?pg=load-testing-with-azure-pipelines&plcmt=in-text)。
 
 现在，我们建议你先在自己机器上试试怎么触发一次云测试。在终端执行下面的命令：
 

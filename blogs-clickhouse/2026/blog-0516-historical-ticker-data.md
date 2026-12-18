@@ -61,7 +61,7 @@ tick 数据往往压缩得特别好，因为它恰好具备这些性质：时间
 现在来看一个实操示例，展示如何用 ClickHouse 查询历史 tick 数据。
 我们使用 [Binance 的公开行情归档](https://data.binance.vision/)——一个免费、可公开再分发的数据集，包含数十亿条记录。
 
-{{< figure src="/images/posts/clickhouse/blog-0516-historical-ticker-data/01-flow.svg" caption="完整链路：ZIP 归档由 file() 直接读取并 INSERT 进 trades / quotes 两张 MergeTree 表，压缩与索引都在写入时一次完成，查询走标准 SQL。" >}}
+![完整链路：ZIP 归档由 file() 直接读取并 INSERT 进 trades / quotes 两张 MergeTree 表，压缩与索引都在写入时一次完成，查询走标准 SQL。](/images/posts/clickhouse/blog-0516-historical-ticker-data/01-flow.svg)
 
 ### 在 clickhouse-local 上跑一个月数据 {#one-month-of-data-on-clickhouse-local}
 

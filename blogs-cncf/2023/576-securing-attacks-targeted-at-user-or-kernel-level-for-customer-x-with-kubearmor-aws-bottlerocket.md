@@ -94,8 +94,7 @@ KubeArmor 的内核在于：通过 eBPF 支持对应用行为的可观测性，�
 
 该卷挂载点的位置随后由 `analyzer` 容器读取分析。
 
-{{< figure src="/images/posts/cncf/576-securing-attacks-targeted-at-user-or-kernel-level-for-customer-x-with-kubearmor-aws-bottlerocket/02-atlas-pod.svg"
-    caption="Atlas 检测 Pod 的结构：init-dependencies 把待审查的仓库与依赖落到共享卷后退出，analyzer 再读取该卷；风险发生在下载阶段，此时 postscript 可能已经被执行。" >}}
+![Atlas 检测 Pod 的结构：init-dependencies 把待审查的仓库与依赖落到共享卷后退出，analyzer 再读取该卷；风险发生在下载阶段，此时 postscript 可能已经被执行。](/images/posts/cncf/576-securing-attacks-targeted-at-user-or-kernel-level-for-customer-x-with-kubearmor-aws-bottlerocket/02-atlas-pod.svg)
 
 **关注点：**
 
@@ -148,8 +147,7 @@ KubeArmor 利用 eBPF（extended Berkeley Packet Filter）增强可观测性与�
 
 在最后一个场景中，我们展示 KubeArmor 如何只允许特定进程（例如 Apache 与 Ping）使用特定网络原语（UDP、TCP 与 RAW）。这样既实现了对网络操作的细粒度控制，又拒绝其他协议，从而提升安全性。
 
-{{< figure src="/images/posts/cncf/576-securing-attacks-targeted-at-user-or-kernel-level-for-customer-x-with-kubearmor-aws-bottlerocket/01-defense-layers.svg"
-    caption="双层防护的分工：Bottlerocket 在宿主层收敛可写面与模块加载，KubeArmor 在容器层用 LSM 拦截进程执行、文件访问与网络原语。" >}}
+![双层防护的分工：Bottlerocket 在宿主层收敛可写面与模块加载，KubeArmor 在容器层用 LSM 拦截进程执行、文件访问与网络原语。](/images/posts/cncf/576-securing-attacks-targeted-at-user-or-kernel-level-for-customer-x-with-kubearmor-aws-bottlerocket/01-defense-layers.svg)
 
 ## 结论
 

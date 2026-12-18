@@ -28,8 +28,7 @@
 
 用户随后在 PersistentVolumeClaim（PVC）中指定 `volumeAttributesClassName`，声明自己想要哪一类属性。真正的动作通过 Container Storage Interface（CSI）完成：当引用某个 VolumeAttributesClass 的 PVC 被更新时，关联的 CSI driver 会与底层存储系统交互，把指定的变更应用到卷上。
 
-{{< figure src="/images/posts/kubernetes/667-kubernetes-v1-34-volume-attributes-class/01-modify-flow.svg"
-    caption="修改链路：PVC 只换一个类名引用，属性变更由 CSI driver 调用存储后端完成，不需要重建卷。" >}}
+![修改链路：PVC 只换一个类名引用，属性变更由 CSI driver 调用存储后端完成，不需要重建卷。](/images/posts/kubernetes/667-kubernetes-v1-34-volume-attributes-class/01-modify-flow.svg)
 
 > 💡 **译注**：关键在于「谁真正执行修改」。VolumeAttributesClass 只是一组参数，Kubernetes 自己并不认识 IOPS、吞吐这些概念，把新参数下发到阵列的是各家的 CSI driver（对应 CSI 规范里的 `ControllerModifyVolume`）。所以「支持 VAC」不是一个二元开关，而是驱动与存储产品逐字段实现的结果——文章末尾专门列出驱动清单，原因就在这里。升级集群或换驱动之前，先确认你依赖的字段仍然支持。
 
@@ -53,8 +52,7 @@ VolumeAttributesClass 本身并没有新增配额类型，但可以配置 Kubern
 
 实现方式是在 ResourceQuota 中使用 `scopeSelector` 字段，匹配 `.spec.volumeAttributesClassName` 被设为某个 VolumeAttributesClass 名称的 PVC。更多细节见[这里](https://kubernetes.io/docs/concepts/policy/resource-quotas/#resource-quota-per-volumeattributesclass)。
 
-{{< figure src="/images/posts/kubernetes/667-kubernetes-v1-34-volume-attributes-class/02-beta-vs-ga.svg"
-    caption="GA 相对 Beta 增加的两块能力：失败可取消（补齐失败路径），以及按 VolumeAttributesClass 限定配额（把类引用纳入治理）。" >}}
+![GA 相对 Beta 增加的两块能力：失败可取消（补齐失败路径），以及按 VolumeAttributesClass 限定配额（把类引用纳入治理）。](/images/posts/kubernetes/667-kubernetes-v1-34-volume-attributes-class/02-beta-vs-ga.svg)
 
 ## 驱动支持 VolumeAttributesClass
 

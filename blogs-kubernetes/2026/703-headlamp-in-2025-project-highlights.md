@@ -64,8 +64,7 @@ Kubernetes 应用常常横跨多个 namespace 和多种资源类型，排障就�
 
 下图把这些新视图放在一起看，它们其实构成了从「一次任务」到「API 调用」的层次：
 
-{{< figure src="/images/posts/kubernetes/703-headlamp-in-2025-project-highlights/01-view-layers.svg"
-    caption="Headlamp 2025 的视图分层：Activities 承载「一次任务」，Projects 把跨 namespace/跨集群的资源归组为应用，地图层与多集群视图提供横向关联，插件层在核心 UI 之上叠加能力。" >}}
+![Headlamp 2025 的视图分层：Activities 承载「一次任务」，Projects 把跨 namespace/跨集群的资源归组为应用，地图层与多集群视图提供横向关联，插件层在核心 UI 之上叠加能力。](/images/posts/kubernetes/703-headlamp-in-2025-project-highlights/01-view-layers.svg)
 
 ### 导航与 Activities
 

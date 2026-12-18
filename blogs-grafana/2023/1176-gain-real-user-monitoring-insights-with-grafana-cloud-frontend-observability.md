@@ -17,11 +17,11 @@
 
 ## 导读
 
-在 ObservabilityCON 2022 上，我们[宣布](/blog/2022/11/02/introducing-grafana-faro-oss-application-observability/?pg=gain-real-user-monitoring-insights-with-grafana-cloud-frontend-observability&plcmt=in-text)了 Grafana Cloud Frontend Observability 的限量私密预览计划——这是我们用于真实用户监控（RUM）的托管服务。今天，我们很高兴推出公开预览计划，让所有 Grafana Cloud 用户都能使用 Frontend Observability，包括我们慷慨的永久免费方案用户。只需在 Grafana Cloud UI 左侧导航的 **Apps** 下找到 **Frontend**，点击进入即可完成配置。（还不是 Grafana Cloud 用户？你可以现在就注册一个[免费账户](/auth/sign-up/create-user?pg=blog&plcmt=frontend-monitoring-public-preview)。）（全文分 5 个小节展开。）
+在 ObservabilityCON 2022 上，我们[宣布](https://grafana.com/blog/2022/11/02/introducing-grafana-faro-oss-application-observability/?pg=gain-real-user-monitoring-insights-with-grafana-cloud-frontend-observability&plcmt=in-text)了 Grafana Cloud Frontend Observability 的限量私密预览计划——这是我们用于真实用户监控（RUM）的托管服务。今天，我们很高兴推出公开预览计划，让所有 Grafana Cloud 用户都能使用 Frontend Observability，包括我们慷慨的永久免费方案用户。只需在 Grafana Cloud UI 左侧导航的 **Apps** 下找到 **Frontend**，点击进入即可完成配置。（还不是 Grafana Cloud 用户？你可以现在就注册一个[免费账户](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=frontend-monitoring-public-preview)。）（全文分 5 个小节展开。）
 
 ---
 
-[Grafana Cloud Frontend Observability](/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt) 由我们用于遥测采集的开源 Web SDK [Grafana Faro](https://github.com/grafana/faro-web-sdk) 驱动，为研发、运维与 SRE 团队开箱即用地提供其 Web 应用真实终端用户体验的洞察，并让他们能快速理解与解决未捕获的错误。
+[Grafana Cloud Frontend Observability](https://grafana.com/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt) 由我们用于遥测采集的开源 Web SDK [Grafana Faro](https://github.com/grafana/faro-web-sdk) 驱动，为研发、运维与 SRE 团队开箱即用地提供其 Web 应用真实终端用户体验的洞察，并让他们能快速理解与解决未捕获的错误。
 
 ## 什么是前端可观测性，为什么重要？
 
@@ -49,7 +49,7 @@
 
 ## 用前端数据构建自定义 Grafana 仪表盘
 
-Frontend Observability 的数据存储在 Grafana Cloud Logs 中——这是一个高度可扩展的日志方案，由 Grafana Loki 驱动，使用 [LogQL](/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=gain-real-user-monitoring-insights-with-grafana-cloud-frontend-observability&plcmt=in-text) 查询。因此，你可以用自己的前端数据构建自定义 Grafana 仪表盘，实现更灵活、更全面的报表与分析。
+Frontend Observability 的数据存储在 Grafana Cloud Logs 中——这是一个高度可扩展的日志方案，由 Grafana Loki 驱动，使用 [LogQL](https://grafana.com/blog/2022/05/12/10-things-you-didnt-know-about-logql/?pg=gain-real-user-monitoring-insights-with-grafana-cloud-frontend-observability&plcmt=in-text) 查询。因此，你可以用自己的前端数据构建自定义 Grafana 仪表盘，实现更灵活、更全面的报表与分析。
 
 下面是一个基于原始数据构建的 Grafana 仪表盘示例，它总结了网站上某次具体用户会话的信息。
 
@@ -75,18 +75,18 @@ SDK 端负责采集，Cloud 端负责聚合与展示，原始数据同时可用�
 
 ## 立即试用 Grafana Cloud Frontend Observability
 
-Frontend Observability 现已面向所有 Grafana Cloud 客户开放，包括永久免费方案用户，处于[公开预览](/docs/release-life-cycle/?pg=blog&plcmt=body-txt)阶段。上手很简单：
+Frontend Observability 现已面向所有 Grafana Cloud 客户开放，包括永久免费方案用户，处于[公开预览](https://grafana.com/docs/release-life-cycle/?pg=blog&plcmt=body-txt)阶段。上手很简单：
 
 1. 在 Grafana Cloud 左侧垂直导航的 **Apps** 下找到 **Frontend**。
 2. 通过 Web 界面注册你的应用 URL。
 3. 按照说明把 Grafana Faro Web SDK 加入你的应用。
 4. 享受对前端应用行为与性能的开箱即用洞察！
 
-完整的实施细节与最佳实践见 [Frontend Observability 文档](/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt)。
+完整的实施细节与最佳实践见 [Frontend Observability 文档](https://grafana.com/docs/grafana-cloud/frontend-observability/?pg=blog&plcmt=body-txt)。
 
 在准备向所有 Grafana Cloud 用户正式提供该功能的过程中，我们很期待为 Frontend Observability 增加更多特性。在此之前，我们很想听听你对 Frontend Observability 的看法，以及你希望接下来看到哪些功能。欢迎来 [Grafana Labs Community Slack](https://grafana.slack.com/archives/C048UH68BM5) 的 #Faro 频道直接与我们交流。
 
-*还不是 Grafana Cloud 用户？你可以* *[注册免费账户](/auth/sign-up/create-user?pg=blog&plcmt=frontend-monitoring-public-preview)* *，其中包含 10k metrics、50GB logs、50GB traces 等额度。*
+*还不是 Grafana Cloud 用户？你可以* *[注册免费账户](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=frontend-monitoring-public-preview)* *，其中包含 10k metrics、50GB logs、50GB traces 等额度。*
 
 ---
 

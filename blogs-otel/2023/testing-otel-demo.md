@@ -20,7 +20,7 @@
 
 ---
 
-[OpenTelemetry Demo](/ecosystem/demo/) 是一个模拟望远镜商店的系统，由多种语言编写的微服务组成，每个服务处理该分布式系统的一项特定功能。其目的是展示如何在一个应用中使用 [OpenTelemetry](/) 工具和 SDK 来获取遥测数据以监控结果，甚至[跨多个服务追踪问题](/docs/demo/#scenarios)。
+[OpenTelemetry Demo](https://opentelemetry.io/ecosystem/demo/) 是一个模拟望远镜商店的系统，由多种语言编写的微服务组成，每个服务处理该分布式系统的一项特定功能。其目的是展示如何在一个应用中使用 [OpenTelemetry](/) 工具和 SDK 来获取遥测数据以监控结果，甚至[跨多个服务追踪问题](https://opentelemetry.io/docs/demo/#scenarios)。
 
 维护 demo 的一个挑战是，在向生态系统添加新功能的同时，确保现有功能和遥测按预期工作。几个月前，OpenTelemetry Demo 团队围绕这个问题[发起了一场讨论](https://github.com/open-telemetry/opentelemetry-demo/issues/873)，以防止未来的系统变更对微服务结果及其遥测产生不良影响。这最终促成了[向 demo 添加基于 trace 的测试](https://github.com/open-telemetry/opentelemetry-demo/pull/877)。
 
@@ -31,7 +31,7 @@
 > 💡 **译注**：基于 trace 的测试与传统断言的区别在于「观察点」的位置：传统集成测试断言 HTTP 响应码和响应体，而这里断言的是应用内部发出的 span——同样的外部行为，内部可能走了完全不同（甚至错误）的依赖路径。之所以能这么做，前提是 OTel Demo 里每个下游调用都被自动或手动插桩，否则测试脚本看不到那些内部节点。
 
 
-基于 trace 的测试（trace-based testing）是一种通过触发对系统的操作、然后通过检查系统在调用过程中产生的 [traces](/docs/concepts/signals/traces/) 来验证结果、从而验证系统行为的测试方式。
+基于 trace 的测试（trace-based testing）是一种通过触发对系统的操作、然后通过检查系统在调用过程中产生的 [traces](https://opentelemetry.io/docs/concepts/signals/traces/) 来验证结果、从而验证系统行为的测试方式。
 
 这个术语由 Ted Young 在 2018 年 KubeCon North America 的演讲 [Trace Driven Development: Unifying Testing and Observability](https://www.youtube.com/watch?v=NU-fTr-udZg) 中推广。
 
@@ -43,7 +43,7 @@
 4. 通过与预期结果对比来验证操作输出和 trace 数据。这涉及分析 trace 数据以确保系统按预期运行且输出正确。
 5. 如果 trace 数据与预期结果不匹配，测试应失败。有了 trace 数据，开发者可以调查问题并对系统或测试做出必要的修改。
 
-![基于 trace 的测试在分布式系统上运行的示例](./trace-based-testing-diagram.png)
+![基于 trace 的测试在分布式系统上运行的示例](https://opentelemetry.io/blog/2023/testing-otel-demo/trace-based-testing-diagram.png)
 
 这类测试允许同时测试分布式系统中多个组件，确保它们正确地协同工作。它还提供了一种测试系统在真实条件下行为的方式，例如外部服务的故障或慢响应。
 
@@ -56,7 +56,7 @@
 3. 决定购买
 4. 完成结账流程
 
-我们基于[demo 中已有的测试](/docs/demo/tests/)构建了两类测试：
+我们基于[demo 中已有的测试](https://opentelemetry.io/docs/demo/tests/)构建了两类测试：
 
 - 集成测试
 - 端到端测试
@@ -109,12 +109,12 @@ spec:
 
 我们可以看到两种类型的断言：
 
-- 第一个断言针对 `CurrencyService` 发出的 trace [span](/docs/concepts/signals/traces/#spans)。它通过检查 [span 属性](/docs/concepts/signals/traces/#attributes) `app.currency.conversion.from` 和 `app.currency.conversion.to` 是否有正确值，来验证服务收到了一次从 USD 到 CAD 的转换操作。
+- 第一个断言针对 `CurrencyService` 发出的 trace [span](https://opentelemetry.io/docs/concepts/signals/traces/#spans)。它通过检查 [span 属性](https://opentelemetry.io/docs/concepts/signals/traces/#attributes) `app.currency.conversion.from` 和 `app.currency.conversion.to` 是否有正确值，来验证服务收到了一次从 USD 到 CAD 的转换操作。
 - 第二个断言针对代表操作输出的 trace span，检查响应体是否具有 `nanos` 属性且值小于等于 `599380800`。
 
 ### 端到端测试
 
-端到端测试基于使用 [Cypress](https://www.cypress.io/) 的前端测试。我们通过前端使用的 API 调用服务，检查服务间的交互是否正确。我们还验证 trace 是否在服务间正确[传播](/docs/concepts/signals/traces/#context-propagation)。
+端到端测试基于使用 [Cypress](https://www.cypress.io/) 的前端测试。我们通过前端使用的 API 调用服务，检查服务间的交互是否正确。我们还验证 trace 是否在服务间正确[传播](https://opentelemetry.io/docs/concepts/signals/traces/#context-propagation)。
 
 对于这些测试，我们考虑了一个基于 demo 主要用例的场景："_用户购买产品_"，对 [Front-end service](https://github.com/open-telemetry/opentelemetry-demo/tree/79227c47898b0d4e1b96d0fff205d48faba11551/src/frontend?from_branch=main) API 执行以下操作：
 
@@ -146,7 +146,7 @@ spec:
 
 在这组测试序列中，最后一步——用户结账——由于操作复杂性而最为有趣。它协调并触发了几乎所有系统服务的调用，我们可以从该操作的 Jaeger trace 截图中看到：
 
-![checkout service formatted](./checkout-formatted.png)
+![checkout service formatted](https://opentelemetry.io/blog/2023/testing-otel-demo/checkout-formatted.png)
 
 在此操作中，我们可以看到对多个服务的内部调用，如 [Frontend](https://github.com/open-telemetry/opentelemetry-demo/tree/79227c47898b0d4e1b96d0fff205d48faba11551/src/frontend?from_branch=main)、[CheckoutService](https://github.com/open-telemetry/opentelemetry-demo/tree/0a39d4446596318ede4248c9442c690244e6501c/src/checkoutservice?from_branch=main)、[CartService](https://github.com/open-telemetry/opentelemetry-demo/tree/193eaa36824403f24e3fdb744a9a746e17a0b3c2/src/cart?from_branch=main)、[ProductCatalogService](https://github.com/open-telemetry/opentelemetry-demo/tree/8cb101d461f737beff7d3b804e97c78a7f47f6fa/src/productcatalogservice?from_branch=main)、[CurrencyService](https://github.com/open-telemetry/opentelemetry-demo/tree/e3548c621744514f48e71d7ada96632edd345545/src/currencyservice?from_branch=main) 等。
 
@@ -263,11 +263,11 @@ spec:
 
 一个有趣的案例是 [EmailService](https://github.com/open-telemetry/opentelemetry-demo/tree/969fe3bb0165a6f9e4684a0c69abb7d156fef230/src/emailservice?from_branch=main) 的行为。首次构建测试时，直接使用 AVA 测试提供的 payload 调用它，traces 显示服务成功但伴随 HTTP `500` 错误，如 Jaeger 所示。
 
-![single-email-formatted.png](./single-email-formatted.png)
+![single-email-formatted.png](https://opentelemetry.io/blog/2023/testing-otel-demo/single-email-formatted.png)
 
 然而，作为 checkout 流程的一部分运行时，它按预期执行，如这张 Jaeger 截图所示：
 
-![email-under-checkout-formatted.png](./email-under-checkout-formatted.png)
+![email-under-checkout-formatted.png](https://opentelemetry.io/blog/2023/testing-otel-demo/email-under-checkout-formatted.png)
 
 发生了什么？通过深入查看遥测数据和代码，我们发现由于 Email 服务使用 Ruby 编写并采用 `snake_case` 标准，不应以 `JSON` 的 `pascalCase` 发送订单详情：
 
@@ -301,7 +301,7 @@ spec:
 
 这样做之后，我们成功调用了该服务，评估结果如下所示：
 
-![email-success-formatted.png](./email-success-formatted-2.png)
+![email-success-formatted.png](https://opentelemetry.io/blog/2023/testing-otel-demo/email-success-formatted-2.png)
 
 这类案例很有趣，因为它可能发生在其他真实场景中，借助测试和遥测数据的帮助，我们能够定位并解决问题。在[这个测试](https://github.com/open-telemetry/opentelemetry-demo/blob/62d1d9be11e63e824605d349cfeda37f0a0479b7/test/tracetesting/email-service/confirmation.yaml?from_branch=main)中，我们选择不使用与 Checkout 服务相同的模式。
 

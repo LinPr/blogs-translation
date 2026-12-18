@@ -138,7 +138,7 @@ Annoy 算法，图源：[Alexey Milovidov](https://twitter.com/ClickHouseDB/stat
 
 _上图展示的是 Annoy 算法。它的做法是在语料上构建一棵树状索引。这棵树通过基于所用距离度量（通常是欧氏距离）递归地把数据划分到更小的子空间来构建，划分会一直持续到子空间内只剩下少量数据点，或达到树的某一深度。查询时从根节点开始遍历这棵树，在每一层选择离查询点最近的节点，并评估它的子节点，直到抵达叶子节点——该叶子节点含有离查询点最近的一部分数据点。最后，通过计算查询点与叶子节点中数据点之间的距离，就能找到最近邻。_
 
-{{< figure src="/images/posts/clickhouse/blog-0902-vector-search-clickhouse-p1/01-compare.svg" caption="精确匹配与近似匹配的取舍：线性扫描保证 100% 召回但代价是 O(n)，ANN 索引靠预建的空间划分把候选集缩到极小，用召回率换延迟。" >}}
+![精确匹配与近似匹配的取舍：线性扫描保证 100% 召回但代价是 O(n)，ANN 索引靠预建的空间划分把候选集缩到极小，用召回率换延迟。](/images/posts/clickhouse/blog-0902-vector-search-clickhouse-p1/01-compare.svg)
 
 ## 生成嵌入 {#generating-embeddings}
 

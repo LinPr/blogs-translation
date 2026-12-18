@@ -20,17 +20,17 @@
 
 ---
 
-本文介绍如何上手 [k6 browser](https://github.com/grafana/xk6-browser)——这是 [k6 的实验性模块](/docs/k6/latest/javascript-api/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#k6experimental)，它加入了浏览器级别的 API，让你在 Grafana k6 测试中与浏览器交互并采集 Web 性能指标。
+本文介绍如何上手 [k6 browser](https://github.com/grafana/xk6-browser)——这是 [k6 的实验性模块](https://grafana.com/docs/k6/latest/javascript-api/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#k6experimental)，它加入了浏览器级别的 API，让你在 Grafana k6 测试中与浏览器交互并采集 Web 性能指标。
 
 你可以看下面的补充视频，深入了解用 Grafana k6 做浏览器测试；也可以继续往下读，弄清 k6 browser 是什么、如何编写并运行第一个测试，以及看看 k6 browser API。
 
 ## 超越协议层的测试
 
-多年来，Grafana k6 已经作为「开发者体验最好的开源性能测试工具」为人所知。我们的大部分精力都放在提供一个[负载测试](/load-testing/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)工具，帮助你测试服务器或后端系统。我们的[完整负载测试指南](/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——其中梳理了不同的[负载测试类型](/load-testing/types-of-load-testing/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——建议始终把用户放在心上，而只做后端性能测试，只覆盖了你性能测试工作中的一半。
+多年来，Grafana k6 已经作为「开发者体验最好的开源性能测试工具」为人所知。我们的大部分精力都放在提供一个[负载测试](https://grafana.com/load-testing/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)工具，帮助你测试服务器或后端系统。我们的[完整负载测试指南](https://grafana.com/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——其中梳理了不同的[负载测试类型](https://grafana.com/load-testing/types-of-load-testing/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——建议始终把用户放在心上，而只做后端性能测试，只覆盖了你性能测试工作中的一半。
 
 假设你要测试网站的用户体验，并确认某个具体用户旅程上不存在性能问题。这种情况下，**你需要把一部分性能测试工作从浏览器视角来做，并考虑对用户流程做更贴近真实的端到端测试。**
 
-大多数[负载测试工具](/load-testing/load-testing-tools/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)专注于测试 API 端点，但用户平时交互的对象并不是 API 端点。用户交互的对象是浏览器，所以测试浏览器性能同样重要，这样才能端到端地理解用户与你的 Web 应用交互时到底发生了什么。
+大多数[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)专注于测试 API 端点，但用户平时交互的对象并不是 API 端点。用户交互的对象是浏览器，所以测试浏览器性能同样重要，这样才能端到端地理解用户与你的 Web 应用交互时到底发生了什么。
 
 前端与后端性能测试如果各自孤立地做，都各有优劣，我们在下面的视频里做了更详细的讨论。
 
@@ -46,11 +46,11 @@ k6 browser 模块把浏览器自动化和端到端 Web 测试带进 k6，同时�
 
 下图是混合测试的流量分配：
 
-{{< figure src="/images/posts/grafana/1093-how-to-add-browser-level-apis-for-web-performance-metrics/01-hybrid-vu-mix.svg" caption="同一份 k6 脚本里的两个 scenario：协议层用几十个 VU 撑起负载，浏览器层只留 1–2 个 VU 驱动 Chromium 观察前端。" >}}
+![同一份 k6 脚本里的两个 scenario：协议层用几十个 VU 撑起负载，浏览器层只留 1–2 个 VU 驱动 Chromium 观察前端。](/images/posts/grafana/1093-how-to-add-browser-level-apis-for-web-performance-metrics/01-hybrid-vu-mix.svg)
 
 ## 编写测试
 
-我们来模拟一个用户访问[测试应用](https://test.k6.io/)并登录的过程。你也可以从 [k6 browser 模块文档](/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)里复制一份示例脚本直接开始。
+我们来模拟一个用户访问[测试应用](https://test.k6.io/)并登录的过程。你也可以从 [k6 browser 模块文档](https://grafana.com/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)里复制一份示例脚本直接开始。
 
 ```
 import { browser } from 'k6/experimental/browser';
@@ -94,16 +94,16 @@ export default async function () {
 }
 ```
 
-上面这段代码里发生了不少事，尤其是引入了[异步操作](/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#asynchronous-operations)，我们拆开看：
+上面这段代码里发生了不少事，尤其是引入了[异步操作](https://grafana.com/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#asynchronous-operations)，我们拆开看：
 
 1. 我们从 `k6/experimental/browser` 模块导入 `browser`。
-2. 接着用 [options](/docs/k6/latest/using-k6/k6-options/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 配置测试运行行为。我们还把浏览器场景选项的 type 设为 `chromium`，这是必须的。
-3. 要在浏览器实例里新建页面，我们在[默认函数](/docs/k6/latest/using-k6/test-lifecycle/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#the-vu-stage)里调用 `browser.newPage()`——默认函数是 k6 已有的机制。
+2. 接着用 [options](https://grafana.com/docs/k6/latest/using-k6/k6-options/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 配置测试运行行为。我们还把浏览器场景选项的 type 设为 `chromium`，这是必须的。
+3. 要在浏览器实例里新建页面，我们在[默认函数](https://grafana.com/docs/k6/latest/using-k6/test-lifecycle/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#the-vu-stage)里调用 `browser.newPage()`——默认函数是 k6 已有的机制。
 4. 我们用 `page.goto` 并传入测试应用的 URL 来访问页面。`page.goto` 是异步操作，所以需要等它完成，使用 `await` 关键字。
-5. 操作完成后，我们用 [`page.locator`](/docs/k6/latest/javascript-api/k6-experimental/browser/locator/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 与我们想要的元素交互。例子里创建了两个 locator，一个对应登录名，一个对应登录密码。我们用 [`type`](/docs/k6/latest/javascript-api/k6-experimental/browser/locator/type/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 方法把用户名和密码输入字段。
+5. 操作完成后，我们用 [`page.locator`](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/locator/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 与我们想要的元素交互。例子里创建了两个 locator，一个对应登录名，一个对应登录密码。我们用 [`type`](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/locator/type/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 方法把用户名和密码输入字段。
 6. 要点击登录按钮，我们用 `click` 方法，这也是一个异步操作。点击提交按钮会引发页面导航，我们需要等它加载完成，所以还需要 `page.waitForNavigation()`——它同样是异步操作，因为导航完成之前页面不会就绪。
 7. 因为有两个异步操作，我们需要用 `Promise.all([])` 等这两个 promise 都 resolve 之后再继续，以避免任何竞态条件。
-8. 接着我们用 k6 的 [check](/docs/k6/latest/javascript-api/k6/check/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 功能来断言某个元素的文本内容。
+8. 接着我们用 k6 的 [check](https://grafana.com/docs/k6/latest/javascript-api/k6/check/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 功能来断言某个元素的文本内容。
 9. 最后，我们关闭页面和浏览器。
 
 > 💡 **译注**：第 7 步是这段脚本唯一容易写错的地方，值得解释为什么。`submitButton.click()` 触发了表单提交，页面随之开始导航；如果不先开始等待导航就开始等 click 的 promise，浏览器可能在 `waitForNavigation()` 注册监听之前就已经完成跳转，于是它会一直等到超时。`Promise.all([...])` 的关键不在「并行」，而在于**同时启动这两个异步操作**——`page.waitForNavigation()` 必须在新页面加载之前就被调用。这也是 Playwright 里同样的写法，属于这类 API 的通用坑。
@@ -118,13 +118,13 @@ export default async function () {
 K6_BROWSER_HEADLESS=false k6 run script.js
 ```
 
-如果运行命令时遇到问题，请看我们的[运行测试文档](/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#run-a-test)。
+如果运行命令时遇到问题，请看我们的[运行测试文档](https://grafana.com/docs/k6/latest/using-k6-browser/running-browser-tests/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text#run-a-test)。
 
 浏览器启动之后，你可以更直观地看到用户实际看到的内容，从而发现盲点、抓住那些在协议层检测不到的浏览器相关问题。
 
 ### 浏览器指标
 
-测试结束后，k6 的汇总输出里会额外跟踪[浏览器指标](/docs/k6/latest/using-k6-browser/metrics/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)。由浏览器测试触发的 HTTP 请求也会被报告。
+测试结束后，k6 的汇总输出里会额外跟踪[浏览器指标](https://grafana.com/docs/k6/latest/using-k6-browser/metrics/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)。由浏览器测试触发的 HTTP 请求也会被报告。
 
 ```
   browser_data_received.......: 5.8 kB  2.6 kB/s
@@ -148,7 +148,7 @@ K6_BROWSER_HEADLESS=false k6 run script.js
 
 ## k6 browser API
 
-[k6 browser API](/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)的目标是与 NodeJS 的 [Playwright API](https://playwright.dev/docs/api/class-playwright) 大致兼容，这样 k6 用户不必再学一套全新的 API。
+[k6 browser API](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)的目标是与 NodeJS 的 [Playwright API](https://playwright.dev/docs/api/class-playwright) 大致兼容，这样 k6 用户不必再学一套全新的 API。
 
 目前 k6 的 API 是同步的。然而，许多浏览器操作本身是异步的，为了更贴近 Playwright API，我们正在把大部分浏览器方法迁移为异步。这意味着：k6 browser 虽然已经可以使用，但要提醒你，我们的 API 仍在经历一些变化。
 
@@ -170,15 +170,15 @@ K6_BROWSER_HEADLESS=false k6 run script.js
 
 另一方面，如果你通过启动大量浏览器来做负载测试，那需要显著更多的负载生成资源，成本会变得相当高。
 
-为了弥补两种方式各自的短板，推荐的做法是采用[混合式性能测试](/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——即通过协议层与浏览器层同时测试后端和前端系统。在混合方式下，你用协议层撑起绝大部分负载，同时保留一两个浏览器层虚拟用户，这样也能看到前端在发生什么。
+为了弥补两种方式各自的短板，推荐的做法是采用[混合式性能测试](https://grafana.com/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)——即通过协议层与浏览器层同时测试后端和前端系统。在混合方式下，你用协议层撑起绝大部分负载，同时保留一两个浏览器层虚拟用户，这样也能看到前端在发生什么。
 
 k6 browser 模块的好处，正是能为你提供这种混合式性能测试。虽然用多个工具也能做到，但用这个模块的好处在于它构建在 k6 之上——也就是说，你可以在同一份脚本里同时有协议层测试和浏览器层测试。
 
-我们来看一个[负载测试示例](/load-testing/load-testing-examples/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)里，这会写成什么代码。
+我们来看一个[负载测试示例](https://grafana.com/load-testing/load-testing-examples/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)里，这会写成什么代码。
 
 ### 编写混合测试
 
-我们推荐的一个常见场景，是把少量浏览器层测试与较大规模的协议层测试混在一起。要让浏览器层测试和协议层测试并发运行，可以使用 [scenarios](/docs/k6/latest/using-k6/scenarios/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)。
+我们推荐的一个常见场景，是把少量浏览器层测试与较大规模的协议层测试混在一起。要让浏览器层测试和协议层测试并发运行，可以使用 [scenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)。
 
 ```
 import { browser } from 'k6/experimental/browser';
@@ -234,8 +234,8 @@ export function news() {
 
 我们把上面这段代码拆开看：
 
-1. 我们用 [options](/docs/k6/latest/using-k6/k6-options/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 配置测试运行行为。在这个脚本里，我们声明了两个 scenario 来配置具体的工作负载：一个叫 `browser` 的浏览器层测试，一个叫 `news` 的协议层测试。
-2. `browser` 和 `news` 两个 scenario 都用了 [constant-vu executor](/docs/k6/latest/using-k6/scenarios/executors/constant-vus/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，它以固定数量的虚拟用户在指定时间内尽可能多地执行迭代。
+1. 我们用 [options](https://grafana.com/docs/k6/latest/using-k6/k6-options/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text) 配置测试运行行为。在这个脚本里，我们声明了两个 scenario 来配置具体的工作负载：一个叫 `browser` 的浏览器层测试，一个叫 `news` 的协议层测试。
+2. `browser` 和 `news` 两个 scenario 都用了 [constant-vu executor](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-vus/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，它以固定数量的虚拟用户在指定时间内尽可能多地执行迭代。
 3. 接着声明了两个 JavaScript 函数 `browserTest()` 和 `news()`。这两个函数包含虚拟用户要执行的代码。`browserTest()` 函数代表浏览器层测试，它只是访问一个测试 URL、勾选一个复选框，然后验证复选框是否被成功勾上；而 `news()` 函数代表协议层测试，它向另一个 URL 发送 GET 请求并检查状态码是否返回 200。
 4. 因为我们用了 scenarios，这两个函数彼此独立，因此并行运行。
 
@@ -284,20 +284,20 @@ news    ✓ [======================================] 20 VUs  1m0s
 
 ## 参与 k6
 
-k6 browser 最初是一个[扩展](/docs/k6/latest/extensions/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，而从 [k6 0.43.0 版本](https://github.com/grafana/k6/releases/tag/v0.43.0)开始，它已作为实验性模块打包进 k6，无需单独二进制或编译步骤即可使用！我们还计划把 k6 browser 集成进 k6 cloud，作为私有 beta 的一部分。我们认为浏览器自动化是 Web 应用测试的重要组成部分，对 k6 browser 也有很大的目标。我们的[路线图](https://github.com/grafana/xk6-browser/blob/main/ROADMAP.md)详细列出了关键状态更新以及短期、中期和长期目标。
+k6 browser 最初是一个[扩展](https://grafana.com/docs/k6/latest/extensions/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，而从 [k6 0.43.0 版本](https://github.com/grafana/k6/releases/tag/v0.43.0)开始，它已作为实验性模块打包进 k6，无需单独二进制或编译步骤即可使用！我们还计划把 k6 browser 集成进 k6 cloud，作为私有 beta 的一部分。我们认为浏览器自动化是 Web 应用测试的重要组成部分，对 k6 browser 也有很大的目标。我们的[路线图](https://github.com/grafana/xk6-browser/blob/main/ROADMAP.md)详细列出了关键状态更新以及短期、中期和长期目标。
 
 话虽如此，我们需要你的帮助！k6 browser 还比较新，我们需要社区帮忙试用这个工具并给出反馈。
 
-看看我们的 [GitHub 项目](https://github.com/grafana/xk6-browser)，读读我们的[文档](/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，然后动手玩玩这个工具。如果发现问题，请在 GitHub 项目上提出，或者到我们的[社区论坛](https://community.grafana.com/c/grafana-k6/k6-browser/79?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)寻求额外支持。
+看看我们的 [GitHub 项目](https://github.com/grafana/xk6-browser)，读读我们的[文档](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)，然后动手玩玩这个工具。如果发现问题，请在 GitHub 项目上提出，或者到我们的[社区论坛](https://community.grafana.com/c/grafana-k6/k6-browser/79?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)寻求额外支持。
 
 ## 更多 k6 browser 资源
 
 - [视频：用 k6 做浏览器测试](https://www.youtube.com/watch?v=N7VJ9X5yAKo)
-- [k6 的网站负载测试指南](/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)
+- [k6 的网站负载测试指南](https://grafana.com/blog/2024/01/30/load-testing-websites/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)
 - [视频：前端 vs. 后端性能测试](https://www.youtube.com/watch?v=xVACRP5qIJI)
-- [k6 browser 文档](/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)
+- [k6 browser 文档](https://grafana.com/docs/k6/latest/javascript-api/k6-experimental/browser/?pg=how-to-add-browser-level-apis-for-web-performance-metrics&plcmt=in-text)
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手性能测试最省事的方式。我们提供慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手性能测试最省事的方式。我们提供慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

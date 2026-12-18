@@ -29,7 +29,7 @@
 
 下图示意集成后一次镜像拉取要经过的组件：
 
-{{< figure src="/images/posts/cncf/272-dragonfly-integrates-nydus-for-image-acceleration-practice/01-pull-path.svg" caption="Nydus mirror 模式下的镜像拉取链路：containerd 经 nydus snapshotter 交给 nydusd，nydusd 再把 blob 请求转给本机 dfdaemon，最终由 Dragonfly 调度 P2P 或回源 registry。" >}}
+![Nydus mirror 模式下的镜像拉取链路：containerd 经 nydus snapshotter 交给 nydusd，nydusd 再把 blob 请求转给本机 dfdaemon，最终由 Dragonfly 调度 P2P 或回源 registry。](/images/posts/cncf/272-dragonfly-integrates-nydus-for-image-acceleration-practice/01-pull-path.svg)
 
 ## 快速开始
 
@@ -441,7 +441,7 @@ $ grep mirrors /var/lib/containerd-nydus/logs/**/*log
 
 这些场景在链路上依次退到更「便宜」的数据源：
 
-{{< figure src="/images/posts/cncf/272-dragonfly-integrates-nydus-for-image-acceleration-practice/02-cache-layers.svg" caption="缓存回退层级：从 Nydus 本地缓存、Dragonfly 本地/远端 peer 缓存，一路退到 seed peer 与源站 registry；越往下代价越高。" >}}
+![缓存回退层级：从 Nydus 本地缓存、Dragonfly 本地/远端 peer 缓存，一路退到 seed peer 与源站 registry；越往下代价越高。](/images/posts/cncf/272-dragonfly-integrates-nydus-for-image-acceleration-practice/02-cache-layers.svg)
 
 测试结果表明，`nydus mirror` 模式与 `dragonfly P2P` 集成后，用 `nydus` 下载镜像相比 `OCIv1` 模式能有效缩短镜像下载时间。`nydus` 冷启动与 `nydus & dragonfly` 冷启动基本接近。只要命中 `dragonfly` 缓存，效果都优于只用 `nydus`。最关键的一点是：如果一个非常大的 `kubernetes` 集群用 `nydus` 拉取镜像，每个镜像层的下载都会按需产生大量 range 请求，导致源站 registry 的 `QPS` 过高、registry 的 `QPS` 相对偏高。Dragonfly 能有效减少回源 registry 的请求数和下载流量。最理想的情况下，`dragonfly` 可以让同一个任务只回源下载一次。
 

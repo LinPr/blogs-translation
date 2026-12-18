@@ -22,7 +22,7 @@
 
 Kubernetes 以运行可伸缩的工作负载而闻名。它会根据工作负载的资源使用情况来扩缩容：工作负载扩容时会创建更多应用实例。当应用对你的产品至关重要时，你会希望即使集群处于资源压力之下，这些新实例也依然能被调度出去。这个问题的一个显而易见的解法是超额配置集群资源，为扩容场景预留一定量的空闲资源。这种做法通常有效，但成本更高——你得为那些大部分时间都闲置的资源付钱。
 
-[Pod 优先级与抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/)是 Kubernetes 1.14 中正式 GA 的一项调度器特性，它让你可以为关键工作负载获得高水平的调度确定性，而不必超额配置集群。它还提供了一种在不牺牲关键工作负载可靠性的前提下提升集群资源利用率的方式。
+[Pod 优先级与抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)是 Kubernetes 1.14 中正式 GA 的一项调度器特性，它让你可以为关键工作负载获得高水平的调度确定性，而不必超额配置集群。它还提供了一种在不牺牲关键工作负载可靠性的前提下提升集群资源利用率的方式。
 
 ## 成本可控的调度保证
 
@@ -36,7 +36,7 @@ Kubernetes 以运行可伸缩的工作负载而闻名。它会根据工作负载
 
 借助 Pod 优先级与抢占，你可以在 Autoscaler 配置中为集群设定一个最大规模，从而在不让服务可用性受损的前提下控制成本。此外，抢占比向集群添加新节点快得多：高优先级 Pod 在数秒内就被调度出去，这对延迟敏感的服务至关重要。
 
-{{< figure src="/images/posts/kubernetes/277-pod-priority-and-preemption-in-kubernetes/01-preemption-flow.svg" caption="抢占的决策路径：高优先级 Pod 调度失败时不是等待扩容，而是由调度器挑出一批低优先级 Pod 驱逐，腾出资源后立即完成绑定。" >}}
+![抢占的决策路径：高优先级 Pod 调度失败时不是等待扩容，而是由调度器挑出一批低优先级 Pod 驱逐，腾出资源后立即完成绑定。](/images/posts/kubernetes/277-pod-priority-and-preemption-in-kubernetes/01-preemption-flow.svg)
 
 ## 提升集群资源利用率
 

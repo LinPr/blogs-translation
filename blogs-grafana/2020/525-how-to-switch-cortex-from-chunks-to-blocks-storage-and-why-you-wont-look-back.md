@@ -21,7 +21,7 @@ Cortex 1.4 把 blocks 引擎做到了可用于生产，但真正卡住老用户�
 
 ---
 
-如果你一直在关注 Cortex——[Prometheus](/oss/prometheus/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text) 的长期分布式存储——的博客更新，想必注意到了最近的 [Cortex 1.4 发布](/blog/2020/10/06/now-ga-cortex-blocks-storage-for-running-prometheus-at-scale-with-reduced-operational-complexity/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)，它的重点是让对「blocks 引擎」的支持达到可用于生产的水平。Marco Pracucci 已经写过 [Cortex 里的 blocks 支持、它如何降低以超大规模运行 Prometheus 的运维复杂度](/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)，以及 Grafana Labs 为什么在这件事上投入了这么多。所以这篇我要聚焦一个对长期使用 Cortex 的人很重要的问题：
+如果你一直在关注 Cortex——[Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text) 的长期分布式存储——的博客更新，想必注意到了最近的 [Cortex 1.4 发布](https://grafana.com/blog/2020/10/06/now-ga-cortex-blocks-storage-for-running-prometheus-at-scale-with-reduced-operational-complexity/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)，它的重点是让对「blocks 引擎」的支持达到可用于生产的水平。Marco Pracucci 已经写过 [Cortex 里的 blocks 支持、它如何降低以超大规模运行 Prometheus 的运维复杂度](https://grafana.com/blog/2020/07/29/how-blocks-storage-in-cortex-reduces-operational-complexity-for-running-prometheus-at-massive-scale/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)，以及 Grafana Labs 为什么在这件事上投入了这么多。所以这篇我要聚焦一个对长期使用 Cortex 的人很重要的问题：
 
 **如果你现在跑的是以前的「chunks」存储，到底该怎么切换到 blocks？**
 
@@ -35,9 +35,9 @@ Cortex 1.4 把 blocks 引擎做到了可用于生产，但真正卡住老用户�
 
 现在，Cortex 已经[能同时查询两套存储并合并结果](https://github.com/cortexproject/cortex/pull/2747)，也能正确处理并[合并来自 chunks-based 与 block-based ingester 的数据](https://github.com/cortexproject/cortex/pull/3013)——而这正是迁移过程中查询 Cortex 会遇到的场景。
 
-我们[制定了一套执行这次迁移的流程](https://cortexmetrics.io/docs/blocks-storage/migrate-cortex-cluster-from-chunks-to-blocks/)，并且已经成功迁移了多个支撑我们 [Hosted Metrics 服务](/products/cloud/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)的生产集群。
+我们[制定了一套执行这次迁移的流程](https://cortexmetrics.io/docs/blocks-storage/migrate-cortex-cluster-from-chunks-to-blocks/)，并且已经成功迁移了多个支撑我们 [Hosted Metrics 服务](https://grafana.com/products/cloud/?pg=how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back&plcmt=in-text)的生产集群。
 
-{{< figure src="/images/posts/grafana/525-how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back/01-migration.svg" caption="迁移期间的读路径：写入路径改为落 blocks 之后，历史时间窗仍落在 chunks 里，querier 必须同时问两套存储并把结果合并，否则迁移那一刻的长区间查询会出现断档。" >}}
+![迁移期间的读路径：写入路径改为落 blocks 之后，历史时间窗仍落在 chunks 里，querier 必须同时问两套存储并把结果合并，否则迁移那一刻的长区间查询会出现断档。](/images/posts/grafana/525-how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back/01-migration.svg)
 
 > 💡 **译注**：为什么非要「双读」而不是「切完再看」？因为 Prometheus 的查询几乎总会跨越迁移时刻：一个 `rate(x[1h])` 的窗口大概率一部分落在 chunks 时代、一部分落在 blocks 时代。如果读取路径只认 blocks，迁移当天的长区间查询要么报错、要么静默返回残缺曲线——后者更危险。双读把「存储格式切换」变成对查询透明的一件事，代价是迁移窗口内每次查询都要扇出到两套存储再做合并，延迟会上升，所以要盯住迁移期间 querier 的耗时。另外，合并 ingester 数据这一条针对的是另一类不一致：迁移中同时存在两种 ingester，同一个 series 的近期样本可能从两边都返回，不去重就会双计。
 
@@ -53,7 +53,7 @@ Cortex OSS 现在提供了一整套[做 chunks 到 blocks 转换的工具](https
 
 这些工具协同工作，把已有的 chunks 转换成 blocks。
 
-{{< figure src="/images/posts/grafana/525-how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back/02-conversion.svg" caption="blocksconvert 的三段式流水线：Scanner 按「单用户单天」切出 plan 写成文件，Scheduler 把 plan 派给空闲 Builder，Builder 下载 chunk、构建 block 并上传到长期存储；瓶颈只在 Builder 的磁盘与并行度。" >}}
+![blocksconvert 的三段式流水线：Scanner 按「单用户单天」切出 plan 写成文件，Scheduler 把 plan 派给空闲 Builder，Builder 下载 chunk、构建 block 并上传到长期存储；瓶颈只在 Builder 的磁盘与并行度。](/images/posts/grafana/525-how-to-switch-cortex-from-chunks-to-blocks-storage-and-why-you-wont-look-back/02-conversion.svg)
 
 **在我们的转换过程中，我们算出 blocks 占用的空间比 chunks 存储少 20% 到 60%。**
 

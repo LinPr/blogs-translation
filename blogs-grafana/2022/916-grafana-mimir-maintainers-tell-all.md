@@ -23,11 +23,11 @@
 
 和所有北欧神明、漫威反派一样，每个开源项目都有一个精彩的起源故事。
 
-最新一期 [「Grafana's Big Tent」](https://bigtent.fm/) 播客就提供了这种「代码背后」的视角，讲述 Grafana Mimir 的构建历程——这是 Grafana Labs [在 3 月推出的](/blog/2022/03/30/announcing-grafana-mimir/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text)水平可扩展、高性能的开源时序数据库。
+最新一期 [「Grafana's Big Tent」](https://bigtent.fm/) 播客就提供了这种「代码背后」的视角，讲述 Grafana Mimir 的构建历程——这是 Grafana Labs [在 3 月推出的](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text)水平可扩展、高性能的开源时序数据库。
 
 在「[Grafana Mimir: Maintainers tell all](https://bigtent.fm/4)」这一期里，Big Tent 主持人 Tom Wilkie 和 Mat Ryer 请来了 Grafana Labs 的两位工程师、同时也是 Mimir 维护者的 Marco Pracucci 和 Cyril Tovena，深入探讨这个最新开源项目的规划与实现。
 
-在这一期里，你会了解到我们为什么要做 Mimir、如何扩展到 [10 亿条 active series](/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text)、像 [split-and-merge compactor](/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text) 这样的新特性、团队正在做的未来功能，以及我们为什么把项目命名为 Mimir（「我个人其实一直在游说叫 Mjölnir，索尔的锤子，」Tom 说）。
+在这一期里，你会了解到我们为什么要做 Mimir、如何扩展到 [10 亿条 active series](https://grafana.com/blog/2022/04/08/how-we-scaled-our-new-prometheus-tsdb-grafana-mimir-to-1-billion-active-series/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text)、像 [split-and-merge compactor](https://grafana.com/blog/2022/04/19/how-grafana-mimirs-split-and-merge-compactor-enables-scaling-metrics-to-1-billion-active-series/?pg=grafana-mimir-maintainers-tell-all&plcmt=in-text) 这样的新特性、团队正在做的未来功能，以及我们为什么把项目命名为 Mimir（「我个人其实一直在游说叫 Mjölnir，索尔的锤子，」Tom 说）。
 
 *说明：本文字幕稿为篇幅与清晰度做过编辑。*
 

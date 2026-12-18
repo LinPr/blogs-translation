@@ -78,15 +78,15 @@ dashboard 权限只限制用户能查看和编辑哪些 dashboard 与文件夹�
 
 下图是这套 provisioning 的链路：
 
-{{< figure src="/images/posts/grafana/079-grafana-v5-0-released/01-provisioning.svg" caption="配置文件是事实来源，Grafana 启动时把它读入并写进数据库；正因为落在数据库里，dashboard 才能被 star、被设为 home dashboard、被单独授权，而 GUI 默认只读。" >}}
+![配置文件是事实来源，Grafana 启动时把它读入并写进数据库；正因为落在数据库里，dashboard 才能被 star、被设为 home dashboard、被单独授权，而 GUI 默认只读。](/images/posts/grafana/079-grafana-v5-0-released/01-provisioning.svg)
 
 ### 数据源
 
-数据源现在可以用配置文件设置。这些数据源默认无法从 Grafana GUI 编辑。也可以从配置文件里更新和删除数据源。更多信息见 [data source provisioning 文档](/docs/administration/provisioning/?pg=grafana-v5-0-released&plcmt=in-text#datasources)。
+数据源现在可以用配置文件设置。这些数据源默认无法从 Grafana GUI 编辑。也可以从配置文件里更新和删除数据源。更多信息见 [data source provisioning 文档](https://grafana.com/docs/administration/provisioning/?pg=grafana-v5-0-released&plcmt=in-text#datasources)。
 
 ### Dashboards
 
-我们还弃用了 `[dashboard.json]`，改用新的 dashboard provisioner，它让磁盘上的 dashboard 与 Grafana 数据库里的 dashboard 保持同步。相比旧的 `[dashboard.json]` 特性，dashboard provisioner 有多个优势。我们不再把 dashboard 存在内存里，而是插入数据库，这使得给 dashboard 加星标、把某个 dashboard 设为 home dashboard、设置权限，以及其他那些「期望 dashboard 存在于数据库里」的 Grafana 功能都成为可能。更多信息见 [dashboard provisioning 文档](/docs/administration/provisioning/?pg=grafana-v5-0-released&plcmt=in-text#dashboards)
+我们还弃用了 `[dashboard.json]`，改用新的 dashboard provisioner，它让磁盘上的 dashboard 与 Grafana 数据库里的 dashboard 保持同步。相比旧的 `[dashboard.json]` 特性，dashboard provisioner 有多个优势。我们不再把 dashboard 存在内存里，而是插入数据库，这使得给 dashboard 加星标、把某个 dashboard 设为 home dashboard、设置权限，以及其他那些「期望 dashboard 存在于数据库里」的 Grafana 功能都成为可能。更多信息见 [dashboard provisioning 文档](https://grafana.com/docs/administration/provisioning/?pg=grafana-v5-0-released&plcmt=in-text#dashboards)
 
 > 💡 **译注**：这里换掉的不只是一个配置项，而是 dashboard 的生命周期归属。旧的 `[dashboard.json]` 走的是「启动时把 JSON 读进内存、渲染时直接吐出」的路径，dashboard 在 Grafana 眼里只是一个外部文件，因此 star、home dashboard、权限这些需要持久化状态的功能全都用不了。新的 provisioner 反过来：文件只负责「声明期望状态」，启动和轮询时把状态写进数据库，实际读写都在数据库上发生——文件与数据库的差异体现在 `version` 与 `updated` 时间戳上，文件变了才更新。这也是后来 Grafana 的 provisioning 一直保持的模型：文件管声明，数据库管运行时；代价是被 provision 的 dashboard 在 UI 里改不动，改了下次同步就被覆盖。
 
@@ -102,7 +102,7 @@ Graphite 查询编辑器已经更新，支持最新的 Graphite 版本（v1.1）
 
 ## 下载
 
-前往 [下载页面](/grafana/download?pg=grafana-v5-0-released&plcmt=in-text) 获取下载链接与说明。
+前往 [下载页面](https://grafana.com/grafana/download?pg=grafana-v5-0-released&plcmt=in-text) 获取下载链接与说明。
 
 ## 致谢
 

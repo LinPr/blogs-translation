@@ -21,22 +21,22 @@
 
 ---
 
-在 Grafana，我们一直在发布新功能，帮用户把 [Grafana Cloud](/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 用得更好。过去几个月里，我们让开箱即用的看板和 Grafana Cloud 里的新可视化更容易上手，也引入了查询缓存、「prettify JSON」选项以及 [cortex-tools](https://github.com/grafana/cortex-tools#analyse) 的一些命令，让你的数据、看板和查询更高效。最后，我们还加了新的方式来自定义你的 Grafana Cloud 体验，包括改进的报表（reporting）、合成监控（synthetic monitoring）等。
+在 Grafana，我们一直在发布新功能，帮用户把 [Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 用得更好。过去几个月里，我们让开箱即用的看板和 Grafana Cloud 里的新可视化更容易上手，也引入了查询缓存、「prettify JSON」选项以及 [cortex-tools](https://github.com/grafana/cortex-tools#analyse) 的一些命令，让你的数据、看板和查询更高效。最后，我们还加了新的方式来自定义你的 Grafana Cloud 体验，包括改进的报表（reporting）、合成监控（synthetic monitoring）等。
 
-**开始使用 Grafana Cloud：** 如果你还不熟悉，[Grafana Cloud](/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 是开始做可观测性最省事的方式——指标（[Prometheus](/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 与 Graphite）、日志（[Grafana Loki](/oss/loki/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)）、链路（[Grafana Tempo](/oss/tempo/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)）和看板。我们提供[免费与付费的 Grafana Cloud 套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，覆盖各种使用场景——你现在就可以[免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+**开始使用 Grafana Cloud：** 如果你还不熟悉，[Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 是开始做可观测性最省事的方式——指标（[Prometheus](https://grafana.com/oss/prometheus/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 与 Graphite）、日志（[Grafana Loki](https://grafana.com/oss/loki/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)）、链路（[Grafana Tempo](https://grafana.com/oss/tempo/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)）和看板。我们提供[免费与付费的 Grafana Cloud 套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，覆盖各种使用场景——你现在就可以[免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ## Grafana 8.1：更多可视化，以及在 Grafana Cloud 里探索日志与链路的新方式
 
-我们很高兴地宣布 [Grafana 8.1](/docs/grafana/latest/whatsnew/whats-new-in-v8-1/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 已在 [Grafana Cloud](/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 中可用，其中包含一些相当独特的可视化，例如：
+我们很高兴地宣布 [Grafana 8.1](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v8-1/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text) 中可用，其中包含一些相当独特的可视化，例如：
 
 ### Geomap 面板
 
-借助 [Geomap 面板](/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，你可以用地理空间数据（geospatial data）查看并自定义世界地图。你还可以方便地配置各种叠加样式（overlay）和地图视图设置，聚焦到数据中那些重要的、与位置相关的特征上。
+借助 [Geomap 面板](https://grafana.com/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，你可以用地理空间数据（geospatial data）查看并自定义世界地图。你还可以方便地配置各种叠加样式（overlay）和地图视图设置，聚焦到数据中那些重要的、与位置相关的特征上。
 
 **了解更多：**
 
-- [查看文档](/docs/grafana/latest/visualizations/geomap/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用 Geomap 面板
-- [阅读博客](/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana/latest/visualizations/geomap/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用 Geomap 面板
+- [阅读博客](https://grafana.com/blog/2021/08/17/whats-new-in-grafana-8.1-geomap-panel/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ### Annotations 面板
 
@@ -44,7 +44,7 @@
 
 **了解更多：**
 
-- [查看文档](/docs/grafana/latest/visualizations/annotations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用 Annotations 面板
+- [查看文档](https://grafana.com/docs/grafana/latest/visualizations/annotations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用 Annotations 面板
 
 ### Time series 面板的改进
 
@@ -52,12 +52,12 @@ Time series 面板现在支持按阈值或渐变色阶（gradient color scale）
 
 **了解更多：**
 
-- [查看文档](/docs/grafana/latest/visualizations/time-series/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用改进后的 Time series 面板
-- [阅读博客](/blog/2021/09/10/new-in-grafana-8.1-gradient-mode-for-time-series-visualizations-and-dynamic-panel-configuration/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana/latest/visualizations/time-series/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用改进后的 Time series 面板
+- [阅读博客](https://grafana.com/blog/2021/09/10/new-in-grafana-8.1-gradient-mode-for-time-series-visualizations-and-dynamic-panel-configuration/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ### Explore 里为日志「prettify JSON」
 
-Grafana 8.1 的变化不止于可视化。新的[「prettify JSON」选项](/docs/grafana/next/whatsnew/whats-new-in-v8-1/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#prettify-json-for-logs-in-explore)让你在探索数据时，更容易查看、审阅和查找 JSON 格式日志里的相关内容。
+Grafana 8.1 的变化不止于可视化。新的[「prettify JSON」选项](https://grafana.com/docs/grafana/next/whatsnew/whats-new-in-v8-1/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#prettify-json-for-logs-in-explore)让你在探索数据时，更容易查看、审阅和查找 JSON 格式日志里的相关内容。
 
 这是一条普通的 JSON 日志。
 
@@ -69,14 +69,14 @@ Grafana 8.1 的变化不止于可视化。新的[「prettify JSON」选项](/doc
 
 **了解更多：**
 
-- 见 Grafana 文档中的 [trace to logs 章节](/docs/grafana/next/datasources/tempo/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#trace-to-logs)
+- 见 Grafana 文档中的 [trace to logs 章节](https://grafana.com/docs/grafana/next/datasources/tempo/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#trace-to-logs)
 
 ## 接入全部数据从未如此简单
 
 更多的集成意味着 Kafka、Nomad、Jenkins 等开箱即用的看板。配置、安装、连接并维护这些组件通常需要大量领域知识，而且既繁琐又耗时。集成把这些工作全都抽象掉了。
 
-- [集成列表](/docs/grafana-cloud/integrations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [了解如何安装和管理集成](/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [集成列表](https://grafana.com/docs/grafana-cloud/integrations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [了解如何安装和管理集成](https://grafana.com/docs/grafana-cloud/integrations/install-and-manage-integrations/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 用下面这些新的 Cloud 集成，为你的服务拿到预配置的看板：
 
@@ -84,24 +84,24 @@ Grafana 8.1 的变化不止于可视化。新的[「prettify JSON」选项](/doc
 
 为你的 Kafka Broker 集群、Zookeeper 集群、Kafka Connect 集群、Schema Registry 集群和 ksqldb 集群提供看板，另外还有一个专门展示 topic 信息与消费延迟（consumption lag）的看板。
 
-- [查看文档](/docs/grafana-cloud/integrations/integrations/integration-kafka/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [阅读博客](/blog/2021/07/26/get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-kafka/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [阅读博客](https://grafana.com/blog/2021/07/26/get-comprehensive-monitoring-for-your-apache-kafka-ecosystem-instances-quickly-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ### Jenkins
 
 这个集成关注构建基础设施的状态，以及已定义 job 的耗时与健康度。
 
-- [查看文档](/docs/grafana-cloud/integrations/integrations/integration-jenkins/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-jenkins/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ### GitHub
 
 GitHub 集成让 agent 可以把指标发到 Grafana Cloud，并附带一块好用的默认可视化看板。
 
-- [查看文档](/docs/grafana-cloud/integrations/integrations/integration-github/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [查看文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-github/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ## 面向大团队与海量数据的新企业级能力
 
-以下功能面向 Grafana Cloud Pro 与 Advanced 套餐的用户。如果你还没在用 Grafana Cloud Pro 或 Advanced，可以[立即注册 14 天免费的 Pro 试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)，或在 [cloud portal](/docs/grafana-cloud/fundamentals/cloud-portal/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#your-grafana-cloud-stack) 的 Billing/Manage Subscriptions 里升级订阅。
+以下功能面向 Grafana Cloud Pro 与 Advanced 套餐的用户。如果你还没在用 Grafana Cloud Pro 或 Advanced，可以[立即注册 14 天免费的 Pro 试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)，或在 [cloud portal](https://grafana.com/docs/grafana-cloud/fundamentals/cloud-portal/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#your-grafana-cloud-stack) 的 Billing/Manage Subscriptions 里升级订阅。
 
 ### 在 Grafana Cloud 中获取查询缓存
 
@@ -111,8 +111,8 @@ Grafana Cloud 现在会缓存后端数据源的查询结果，消除不必要的
 
 **了解更多：**
 
-- 见 [Grafana Enterprise 文档中的查询缓存章节](/docs/grafana/latest/enterprise/query-caching/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- 阅读这篇博客：[用 Grafana Cloud 的查询缓存降低成本、提升性能](/blog/2021/09/02/reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- 见 [Grafana Enterprise 文档中的查询缓存章节](https://grafana.com/docs/grafana/latest/enterprise/query-caching/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- 阅读这篇博客：[用 Grafana Cloud 的查询缓存降低成本、提升性能](https://grafana.com/blog/2021/09/02/reduce-costs-and-increase-performance-with-query-caching-in-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 > 💡 **译注**：为什么查询缓存值得单独放在「企业级」里？因为它的收益取决于团队规模，而不是单次查询的耗时。单人用 Grafana 时，同一块看板一天可能只被打开几次，缓存省不下多少；但当一个团队里几十号人反复刷新同样几块看板时，每次刷新都是一次对数据源的完整回源查询——缓存把 N 次回源变成 1 次，省下的是数据源的 API 配额与账单。这也解释了另一个设计细节：缓存是开在**数据源**上而不是面板上的，因为「同一条查询」的判定发生在数据源层。
 
@@ -122,7 +122,7 @@ Grafana Cloud 现在会缓存后端数据源的查询结果，消除不必要的
 
 **了解更多：**
 
-- 见 [Grafana Enterprise 文档中的 reporting 章节](/docs/grafana/latest/enterprise/reporting/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#create-or-update-a-report)
+- 见 [Grafana Enterprise 文档中的 reporting 章节](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text#create-or-update-a-report)
 
 ### 在 Cloud Portal 里为 Google、GitHub 或 Azure AD 账号配置 OAuth
 
@@ -130,7 +130,7 @@ Grafana Cloud 现在会缓存后端数据源的查询结果，消除不必要的
 
 **了解更多：**
 
-- [查看文档](/docs/grafana-cloud/authentication-and-permissions/authorization/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，在 Grafana Cloud 中配置 OAuth
+- [查看文档](https://grafana.com/docs/grafana-cloud/authentication-and-permissions/authorization/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，在 Grafana Cloud 中配置 OAuth
 
 ## 合成监控：可为检查自定义阈值，可过滤 probe 位置
 
@@ -138,7 +138,7 @@ Grafana Cloud 现在会缓存后端数据源的查询结果，消除不必要的
 
 **了解更多：**
 
-- [查看文档](/docs/grafana-cloud/synthetic-monitoring/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用合成监控
+- [查看文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)，开始使用合成监控
 
 ### cortex-tools 的一组新命令
 
@@ -146,7 +146,7 @@ Grafana Cloud 现在会缓存后端数据源的查询结果，消除不必要的
 
 **了解更多：**
 
-- 看这份指南，了解如何[用 cortextool 分析并减少指标用量](/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/usage-analysis-cortextool/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- 看这份指南，了解如何[用 cortextool 分析并减少指标用量](https://grafana.com/docs/grafana-cloud/metrics-control-usage/control-prometheus-metrics-usage/usage-analysis-cortextool/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ## 现已支持 EU 区域
 
@@ -158,15 +158,15 @@ Grafana Cloud 现在已在 EU 可用。创建新的 stack 时，只需选择你�
 
 **技巧与诀窍：**
 
-- [把 Kube-Prometheus Helm stack 迁移到 Grafana Cloud 的指南](/docs/grafana-cloud/quickstart/helm-operator-migration/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [如何用 Grafana Cloud 规模化地搭建合成监控](/blog/2021/07/15/how-to-set-up-synthetic-monitoring-at-scale-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [了解如何在多个监控数据源之间管理 SLO](/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [把 Kube-Prometheus Helm stack 迁移到 Grafana Cloud 的指南](https://grafana.com/docs/grafana-cloud/quickstart/helm-operator-migration/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [如何用 Grafana Cloud 规模化地搭建合成监控](https://grafana.com/blog/2021/07/15/how-to-set-up-synthetic-monitoring-at-scale-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [了解如何在多个监控数据源之间管理 SLO](https://grafana.com/blog/2021/07/23/how-grafana-helps-organizations-manage-slos-across-multiple-monitoring-data-sources/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 **有趣的用例：**
 
-- [在家里、办公室或数据中心用 Prometheus 指标和 Grafana Cloud 做 IoT](/blog/2021/07/19/iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [一家可观测性咨询公司如何用 Grafana Cloud 解决客户的监控问题](/blog/2021/08/20/how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
-- [Agrology 的 IoT 监控实践](/blog/2021/08/18/grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [在家里、办公室或数据中心用 Prometheus 指标和 Grafana Cloud 做 IoT](https://grafana.com/blog/2021/07/19/iot-at-your-home-work-or-data-center-with-prometheus-metrics-and-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [一家可观测性咨询公司如何用 Grafana Cloud 解决客户的监控问题](https://grafana.com/blog/2021/08/20/how-an-observability-consulting-company-solved-a-clients-monitoring-issues-with-grafana-cloud/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
+- [Agrology 的 IoT 监控实践](https://grafana.com/blog/2021/08/18/grafana-meetup-recap-slo-tips-agrologys-iot-monitoring-setup-and-wide-time-series-format/?pg=whats-new-in-grafana-cloud-for-september-2021-new-panels-query-caching-synthetic-monitoring-updates-and-more&plcmt=in-text)
 
 ---
 

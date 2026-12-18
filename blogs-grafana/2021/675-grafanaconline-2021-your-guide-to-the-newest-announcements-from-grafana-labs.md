@@ -21,7 +21,7 @@
 
 ---
 
-除了社区成员分享各自用例的精彩演讲之外，[GrafanaCONline 2021](/about/events/grafanacon/2021/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text) 还包含多场由 Grafana 团队带来的分享，讲 Grafana 的最新功能和用例。整周之内，我们会陆续揭晓新功能、用现场 demo 深入细节，并分享我们对 Grafana 未来的规划。
+除了社区成员分享各自用例的精彩演讲之外，[GrafanaCONline 2021](https://grafana.com/about/events/grafanacon/2021/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text) 还包含多场由 Grafana 团队带来的分享，讲 Grafana 的最新功能和用例。整周之内，我们会陆续揭晓新功能、用现场 demo 深入细节，并分享我们对 Grafana 未来的规划。
 
 从新的可视化到大刀阔斧的性能改进，再到统一告警、细粒度访问控制这些呼声最高的功能，要分享的东西非常多。面对这么多新公告和新功能，我们希望你能清楚去哪儿了解细节。下面就是 Grafana Labs 最新发布的全指南。
 
@@ -74,18 +74,18 @@ Library panels 解决了这个问题：用户可以构建能在多个 dashboard 
 
 一定要看看最近的一些插件，包括：
 
-- [Salesforce](/grafana/plugins/grafana-salesforce-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)（beta）
-- [Jira](/grafana/plugins/grafana-jira-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [GitLab](/grafana/plugins/grafana-gitlab-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [Splunk Infrastructure Monitoring](/grafana/plugins/grafana-splunk-monitoring-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)（原 SignalFx）
+- [Salesforce](https://grafana.com/grafana/plugins/grafana-salesforce-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)（beta）
+- [Jira](https://grafana.com/grafana/plugins/grafana-jira-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [GitLab](https://grafana.com/grafana/plugins/grafana-gitlab-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [Splunk Infrastructure Monitoring](https://grafana.com/grafana/plugins/grafana-splunk-monitoring-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)（原 SignalFx）
 
 如果你已经在用 Grafana 插件，可以关注以下插件的新更新与改进：
 
-- [AppDynamics](/grafana/plugins/dlopes7-appdynamics-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [Azure Monitor](/grafana/plugins/grafana-azure-monitor-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [Elasticsearch](/docs/grafana/latest/datasources/elasticsearch/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [Graphite](/grafana/plugins/graphite/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
-- [Jaeger](/docs/grafana/latest/datasources/jaeger/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [AppDynamics](https://grafana.com/grafana/plugins/dlopes7-appdynamics-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [Azure Monitor](https://grafana.com/grafana/plugins/grafana-azure-monitor-datasource/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [Elasticsearch](https://grafana.com/docs/grafana/latest/datasources/elasticsearch/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [Graphite](https://grafana.com/grafana/plugins/graphite/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
+- [Jaeger](https://grafana.com/docs/grafana/latest/datasources/jaeger/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)
 
 ### 安全与认证
 
@@ -128,11 +128,11 @@ Grafana Enterprise 客户会注意到一些新工具，它们让报表更精准�
 
 ### 进一步了解并开始使用 Grafana 8.0
 
-- 6 月 9 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加 [Grafana 8.0 深入解读专场](/go/grafanaconline/2021/grafana-8/?pg=blog&plcmt=in-text)，看 demo 并了解更多。
-- 阅读关于 Grafana 8.0 发布的[博客文章](/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
+- 6 月 9 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加 [Grafana 8.0 深入解读专场](https://grafana.com/go/grafanaconline/2021/grafana-8/?pg=blog&plcmt=in-text)，看 demo 并了解更多。
+- 阅读关于 Grafana 8.0 发布的[博客文章](https://grafana.com/blog/2021/06/08/grafana-8.0-unified-grafana-and-prometheus-alerts-live-streaming-new-visualizations-and-more/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
 - 在我们[新的 Grafana Play dashboard](https://play.grafana.org/d/YI95GyqMz/1-new-features-in-v8-0?orgId=1)里看看 v8 有哪些新东西。
-- 今天就可以[下载 Grafana 8.0 或在云上试用](/get/?utm_source=blog&utm_campaign=v80&pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
-- 升级 Grafana 安装的更多信息请参考[升级文档](/docs/grafana/latest/installation/upgrading/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
+- 今天就可以[下载 Grafana 8.0 或在云上试用](https://grafana.com/get/?utm_source=blog&utm_campaign=v80&pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
+- 升级 Grafana 安装的更多信息请参考[升级文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
 
 ## 告警
 
@@ -144,15 +144,15 @@ Grafana Enterprise 客户会注意到一些新工具，它们让报表更精准�
 
 此外，Grafana 告警现在为所有 Grafana 用户和数据源提供统一的告警能力——无论你用的是开源版，还是 Grafana Labs 的 Enterprise 与 Cloud 栈。
 
-在这个版本里，Grafana 仍然支持旧的 Grafana 告警。要使用新的告警体验，用户必须主动选择加入并启用 feature toggle，以触发相应的迁移。请阅读文档了解[如何启用该功能](/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)以及会发生哪些变化。
+在这个版本里，Grafana 仍然支持旧的 Grafana 告警。要使用新的告警体验，用户必须主动选择加入并启用 feature toggle，以触发相应的迁移。请阅读文档了解[如何启用该功能](https://grafana.com/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)以及会发生哪些变化。
 
 > 💡 **译注**：为什么统一告警要放在 feature toggle 后面、而不是直接切换？因为两者的数据模型根本不同：dashboard 告警把规则挂在面板上、一个面板一条规则，状态存在 Grafana 自己的数据库里；Prometheus 告警的规则是外部服务里的表达式，状态由 Prometheus 与 Alertmanager 维护。合并意味着要把前者「翻译」成后者那套以查询和表达式为中心的模型，包括静默、通知策略、告警分组这些语义对齐。迁移一旦有偏差，后果是在故障时漏报或重复通知——这是少数不能靠「升级后再说」蒙过去的变更，所以官方选择让用户自己挑时间、自己确认迁移结果。
 
 ### 进一步了解并开始使用 Grafana Alerting
 
-- 6 月 16 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加 [Grafana 告警的下一步专场](/go/grafanaconline/2021/alerting/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
-- 阅读[文档](/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)了解如何启用 Grafana 告警。
-- 今天就可以试用[云端的 Grafana 告警](/get/?utm_source=blog&utm_campaign=v80&pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
+- 6 月 16 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加 [Grafana 告警的下一步专场](https://grafana.com/go/grafanaconline/2021/alerting/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
+- 阅读[文档](https://grafana.com/docs/grafana/next/alerting/unified-alerting/opt-in/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)了解如何启用 Grafana 告警。
+- 今天就可以试用[云端的 Grafana 告警](https://grafana.com/get/?utm_source=blog&utm_campaign=v80&pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
 
 ## 追踪
 
@@ -164,13 +164,13 @@ Grafana Enterprise 客户会注意到一些新工具，它们让报表更精准�
 
 ### 免费获得 Grafana Cloud Traces！
 
-除 Tempo 1.0 之外，我们还宣布 Grafana Cloud Traces 正式可用，它在我们全托管的 [Grafana Cloud 可观测性栈](/products/cloud/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)里把 trace 与 metrics、logs、dashboard 整合在一起。在 Grafana Cloud 的免费层里，用户可以免费分析最多 50GB 的 trace。
+除 Tempo 1.0 之外，我们还宣布 Grafana Cloud Traces 正式可用，它在我们全托管的 [Grafana Cloud 可观测性栈](https://grafana.com/products/cloud/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)里把 trace 与 metrics、logs、dashboard 整合在一起。在 Grafana Cloud 的免费层里，用户可以免费分析最多 50GB 的 trace。
 
 ### 进一步了解并开始使用追踪
 
-- 6 月 10 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加[《用 Grafana Tempo 做开源分布式追踪》专场](/go/grafanaconline/2021/grafana-tempo/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
-- 阅读关于 Tempo 1.0 发布的[博客文章](/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
-- [注册一个 Grafana Cloud 账号](/get/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，快速开始使用 Grafana Cloud Traces。
+- 6 月 10 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加[《用 Grafana Tempo 做开源分布式追踪》专场](https://grafana.com/go/grafanaconline/2021/grafana-tempo/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
+- 阅读关于 Tempo 1.0 发布的[博客文章](https://grafana.com/blog/2021/06/09/grafana-tempo-is-now-ga-with-the-release-of-v1.0/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)。
+- [注册一个 Grafana Cloud 账号](https://grafana.com/get/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，快速开始使用 Grafana Cloud Traces。
 
 ## 日志
 
@@ -180,12 +180,12 @@ Grafana Explore 里原来的日志视图，最多只显示查询返回的行数�
 
 ### 进一步了解并开始使用日志
 
-- 6 月 17 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加[《用 Grafana Loki 花更少的钱看更多日志》专场](/go/grafanaconline/2021/loki/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
-- [注册一个 Grafana Cloud 账号](/get/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，快速开始使用 Grafana Cloud Logs。
+- 6 月 17 日太平洋时间 9:00（美东 12:00，UTC 16:00）参加[《用 Grafana Loki 花更少的钱看更多日志》专场](https://grafana.com/go/grafanaconline/2021/loki/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，看 demo 并了解更多。
+- [注册一个 Grafana Cloud 账号](https://grafana.com/get/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)，快速开始使用 Grafana Cloud Logs。
 
 ## Grafana Machine Learning
 
-在[《Grafana Labs 机器学习的未来》](/go/grafanaconline/2021/machine-learning/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)这场分享中，我们宣布了 Grafana Machine Learning 的早期访问计划。这个新能力让 Grafana Cloud 用户能够创建高级预测与自适应告警、自动化根因分析，最终更好地理解自己的系统。
+在[《Grafana Labs 机器学习的未来》](https://grafana.com/go/grafanaconline/2021/machine-learning/?pg=grafanaconline-2021-your-guide-to-the-newest-announcements-from-grafana-labs&plcmt=in-text)这场分享中，我们宣布了 Grafana Machine Learning 的早期访问计划。这个新能力让 Grafana Cloud 用户能够创建高级预测与自适应告警、自动化根因分析，最终更好地理解自己的系统。
 
 与市面上其他 AI 和机器学习方案相比，Grafana Machine Learning 并不试图对每个指标都套用机器学习、再从结果里筛出「洞察」。相反，我们专注于构建新工具，帮用户理解对他们真正重要的关键指标。
 

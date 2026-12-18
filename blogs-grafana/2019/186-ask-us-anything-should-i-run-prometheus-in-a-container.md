@@ -23,13 +23,13 @@
 
 在 Grafana Labs，客户关于最佳实践的问题我们天天都在处理。最近有家公司问，它是不是应该跑容器化的 Prometheus 环境，而不是基于 VM 的。我们觉得这个回答也值得在这里分享。
 
-**那么：你应该把 [Prometheus](/oss/prometheus/?pg=ask-us-anything-should-i-run-prometheus-in-a-container&plcmt=in-text) 跑在容器里吗？**
+**那么：你应该把 [Prometheus](https://grafana.com/oss/prometheus/?pg=ask-us-anything-should-i-run-prometheus-in-a-container&plcmt=in-text) 跑在容器里吗？**
 
 如果你在 Kubernetes 里监控服务，那你大概会想把 Prometheus 跑在 Kubernetes 里，因此也就是跑成容器。这是因为 Prometheus 需要能直连每一个 target 才能抓取指标。Kubernetes 给每个 Pod 一个唯一 IP 地址，但通常这些地址只在 Kubernetes 集群内部可达。
 
 下图把这条约束画清楚了：Prometheus 抓取走的是普通 HTTP 请求，能不能抓到完全取决于它和目标之间有没有网络路径。
 
-{{< figure src="/images/posts/grafana/186-ask-us-anything-should-i-run-prometheus-in-a-container/01-flow.svg" caption="Prometheus 主动向每个 target 发起 scrape；当 target 只有集群内的 Pod IP 时，跑在集群外的 Prometheus 根本没有路由可以过去。" >}}
+![Prometheus 主动向每个 target 发起 scrape；当 target 只有集群内的 Pod IP 时，跑在集群外的 Prometheus 根本没有路由可以过去。](/images/posts/grafana/186-ask-us-anything-should-i-run-prometheus-in-a-container/01-flow.svg)
 
 一般而言，你希望 Prometheus 服务器尽可能靠近你的服务运行。如果你有多个彼此无法通信的私有网络，那你多半需要多个 Prometheus 服务器，每个私有网络一个——或者每个网络两个以实现 HA。
 
@@ -43,7 +43,7 @@
 
 **有关于监控最佳实践的问题想问我们？发邮件到 [help@grafana.com](mailto:help@grafana.com)。**
 
-**想了解更多，看我们所有[与 Prometheus 相关的博客文章](/tags/prometheus/?pg=ask-us-anything-should-i-run-prometheus-in-a-container&plcmt=in-text)。**
+**想了解更多，看我们所有[与 Prometheus 相关的博客文章](https://grafana.com/tags/prometheus/?pg=ask-us-anything-should-i-run-prometheus-in-a-container&plcmt=in-text)。**
 
 ## 总结
 

@@ -28,7 +28,7 @@
 
 **为流量分段**
 
-这对应用开发者意味着什么？Kubernetes 终于获得了提供[纵深防御](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))所需的能力。流量可以被分段，应用的不同部分可以被独立加固。例如，你可以非常轻松地通过特定的网络策略保护每一个服务：位于某个 Service 后面、由某个 [Replication Controller](/docs/user-guide/replication-controller/) 标识的所有 Pod，本身就已经被某个特定 label 标识了。因此你可以用同一个 label 给这些 Pod 应用策略。
+这对应用开发者意味着什么？Kubernetes 终于获得了提供[纵深防御](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))所需的能力。流量可以被分段，应用的不同部分可以被独立加固。例如，你可以非常轻松地通过特定的网络策略保护每一个服务：位于某个 Service 后面、由某个 [Replication Controller](https://kubernetes.io/docs/user-guide/replication-controller/) 标识的所有 Pod，本身就已经被某个特定 label 标识了。因此你可以用同一个 label 给这些 Pod 应用策略。
 
 纵深防御长期以来一直被推荐为最佳[实践](https://kubernetes.io/blog/2016/08/security-best-practices-kubernetes-deployment)。在 AWS 和 OpenStack 上，通过给 VM 应用安全组，这种应用不同部分或层级之间的隔离很容易实现。
 
@@ -117,7 +117,7 @@ Romana 会在 Kubernetes 网络策略被创建时检测到它们，将其翻译�
 
 下图示意单个连接的两种数据包在策略链上的不同命运：
 
-{{< figure src="/images/posts/kubernetes/110-high-performance-network-policies-kubernetes/01-compare.svg" caption="只有连接的首包需要依次遍历全部策略规则，一旦被接受，连接状态就被记入 conntrack 快速查找表，后续数据包只需查表即可放行——因此稳态吞吐与策略条数基本无关，而大量短连接的场景才会真正暴露策略开销。" >}}
+![只有连接的首包需要依次遍历全部策略规则，一旦被接受，连接状态就被记入 conntrack 快速查找表，后续数据包只需查表即可放行——因此稳态吞吐与策略条数基本无关，而大量短连接的场景才会真正暴露策略开销。](/images/posts/kubernetes/110-high-performance-network-policies-kubernetes/01-compare.svg)
 
 这类「流表」是网络设备中常见的优化手段，看来 iptables 也相当有效地使用了同样的技术。
 

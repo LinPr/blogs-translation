@@ -41,7 +41,7 @@ Grafana v4.4.2 现在可以下载了。本次发布包含少量更新和一些 b
 
 这些文章看起来主题各异，但拆开之后链路几乎是同一个模子：采集端 → 时序库 → Grafana 查询。本期出现的几种组合如下：
 
-{{< figure src="/images/posts/grafana/043-timeshiftgrafanabuzz-1w-issue-7/01-issue-stack.svg" caption="本期文章的监控栈组合：采集端换无数种，中间的时序库在 InfluxDB / Graphite / Prometheus 之间切换，Grafana 只负责按数据源插件去查询并渲染，不存数据。" >}}
+![本期文章的监控栈组合：采集端换无数种，中间的时序库在 InfluxDB / Graphite / Prometheus 之间切换，Grafana 只负责按数据源插件去查询并渲染，不存数据。](/images/posts/grafana/043-timeshiftgrafanabuzz-1w-issue-7/01-issue-stack.svg)
 
 > 💡 **译注**：这三条链路的角色分工值得记一下——collectd 之类的采集端只负责「定时取数并推出去」，InfluxDB / Graphite 负责落盘和按时间范围查询，Grafana 全程不存指标，它只是在收到面板刷新请求时，用对应的数据源插件（InfluxDB、Graphite、Prometheus、MySQL）向时序库发一条查询，再把结果画成图。所以「Grafana 里看不到数据」这件事，九成要先查数据源能不能连通、查询语句对不对，而不是查 Grafana 本身。也正因为 Grafana 与存储解耦，本期这些文章才能把同一块 dashboard 在 InfluxDB、Graphite、Prometheus 之间来回移植。
 
@@ -97,7 +97,7 @@ Aaron Brown 是 GitHub 的 Site Reliability Engineer，他会深入讲解 GitHub
 
 请告诉我们做得如何。我们希望这份内容能一直是 Grafana 社区的有价值资源。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_7&pg=timeshiftgrafanabuzz-1w-issue-7&plcmt=in-text)发帖。帮我们把它做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_7&pg=timeshiftgrafanabuzz-1w-issue-7&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_7&pg=timeshiftgrafanabuzz-1w-issue-7&plcmt=in-text)。
 
 ---
 

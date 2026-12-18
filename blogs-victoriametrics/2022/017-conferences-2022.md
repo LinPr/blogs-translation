@@ -61,7 +61,7 @@
 
 我们会在展区 S124 展位，找那个宇航员标志，我们会分享 VictoriaMetrics 巧克力，以及我们在开源监控与时间序列数据库各方面的心得。
 
-[](/blog/conferences-2022/image2.webp)
+[](https://victoriametrics.com/blog/conferences-2022/image2.webp)
 
 注册参会：<https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/register/>
 
@@ -69,7 +69,7 @@
 
 如果你查看我们的 Offers，会找到在 AWS 上使用 VictoriaMetrics Cloud 的 200 美元入门包链接！
 
-[](/blog/conferences-2022/image3.webp)
+[](https://victoriametrics.com/blog/conferences-2022/image3.webp)
 
 底特律见，或者线上见！
 
@@ -85,7 +85,7 @@ VictoriaMetrics 创始人 Aliaksandr Valialkin 将在今年的 OSMC 上演讲，
 
 演讲时间为 11 月 15 日 10:30 CET。
 
-[](/blog/conferences-2022/image4.webp)
+[](https://victoriametrics.com/blog/conferences-2022/image4.webp)
 
 ## *OSA Con 2022 - The Open Source Monitoring Conference*
 
@@ -99,7 +99,7 @@ VictoriaMetrics 联合创始人 Roman Khavronenko 将在欧洲中部时间 16:00
 
 > 💡 **译注**：这里说的特殊之处在于「写入是追加、查询是范围扫描」，而不是「按主键随机读写」。关系型数据库的 B-tree 索引针对点查优化，一旦面对「按 series + 时间区间取出几百万个 sample 并做聚合」就会严重失配；TSDB 因此改用 LSM/类 LSM 的列式存储、按 series 建立倒排索引、并对时间戳做 delta 编码。理解这个错配，是理解 VictoriaMetrics 为何自研存储引擎的前提。
 
-[](/blog/conferences-2022/image5.webp)
+[](https://victoriametrics.com/blog/conferences-2022/image5.webp)
 
 期待在路上、以及在这三场会议的线上与你相见！
 

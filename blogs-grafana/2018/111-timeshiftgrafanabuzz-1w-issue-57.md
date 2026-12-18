@@ -107,7 +107,7 @@ David Kaltschmidt：日志即将来到 Grafana —— Grafana 是一个开源 da
 
 希望你喜欢这一期 TimeShift。你怎么看？还有哪些类型的内容你希望在这里看到？在下面给本期留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_57&pg=timeshiftgrafanabuzz-1w-issue-57&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_57&pg=timeshiftgrafanabuzz-1w-issue-57&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，在 [Facebook](https://www.facebook.com/grafana) 上点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_57&pg=timeshiftgrafanabuzz-1w-issue-57&plcmt=in-text)。
 
 ## 总结
 

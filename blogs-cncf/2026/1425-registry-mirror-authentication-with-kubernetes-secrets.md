@@ -110,8 +110,7 @@ CRI-O credential provider 实现了一套工作流：从 service account token �
    - 向 kubelet 返回一个空的成功响应
 3. CRI-O 使用该 auth 文件完成 mirror 认证，并在镜像拉取后清理它
 
-{{< figure src="/images/posts/cncf/1425-registry-mirror-authentication-with-kubernetes-secrets/01-credential-flow.svg"
-    caption="凭据的产生与消费路径：kubelet 只负责把 Pod 身份和镜像名交给插件，插件换取 namespace 范围内的 Secret 后写一份短命 auth 文件，CRI-O 按命名约定发现它并用于 mirror 认证，拉取结束即删除。" >}}
+![凭据的产生与消费路径：kubelet 只负责把 Pod 身份和镜像名交给插件，插件换取 namespace 范围内的 Secret 后写一份短命 auth 文件，CRI-O 按命名约定发现它并用于 mirror 认证，拉取结束即删除。](/images/posts/cncf/1425-registry-mirror-authentication-with-kubernetes-secrets/01-credential-flow.svg)
 
 ### 完整的组件交互流程
 
@@ -390,8 +389,7 @@ time="..." level=info msg="authorized request" http.request.host="localhost:5000
 
 考虑一个威胁场景：namespace A 中一个被攻陷的 Pod 试图访问 namespace B 的凭据。攻击会失败，因为 Pod 中的 service account token 只授予 namespace A 的访问权，API server 会拒绝在 namespace B 中 list Secret 的尝试。即使攻击者能设法直接调用 credential provider，它也只能取到 namespace A 的 Secret。这构成了纵深防御：凭据从不出现在其他 namespace 可访问的位置。
 
-{{< figure src="/images/posts/cncf/1425-registry-mirror-authentication-with-kubernetes-secrets/02-trust-boundary.svg"
-    caption="两种凭据来源的安全边界对比：节点级凭据把身份摊给整个节点，namespace 级凭据把身份收在租户内部，镜像加速的收益可以保留而隔离性不必让位。" >}}
+![两种凭据来源的安全边界对比：节点级凭据把身份摊给整个节点，namespace 级凭据把身份收在租户内部，镜像加速的收益可以保留而隔离性不必让位。](/images/posts/cncf/1425-registry-mirror-authentication-with-kubernetes-secrets/02-trust-boundary.svg)
 
 auth 文件本身也是短命的。它们在镜像拉取开始时按需创建，由 CRI-O 在拉取过程中使用，并发拉取时会被原子地移动到临时位置以避免竞态，拉取完成后即被删除。这把凭据存在于磁盘上的时间窗口压到最小。
 

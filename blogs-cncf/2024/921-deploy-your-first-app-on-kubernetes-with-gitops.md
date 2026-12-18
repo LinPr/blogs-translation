@@ -33,8 +33,7 @@ ArgoCD 是一个开源、声明式的 Kubernetes GitOps 持续交付工具。它
 
 下图是它唯一的核心动作：
 
-{{< figure src="/images/posts/cncf/921-deploy-your-first-app-on-kubernetes-with-gitops/01-sync-loop.svg"
-    caption="ArgoCD 同步闭环：Git 仓库定义期望状态，ArgoCD 持续比对差异并驱动集群收敛；开启自动同步后，漂移会被自动纠正。" >}}
+![ArgoCD 同步闭环：Git 仓库定义期望状态，ArgoCD 持续比对差异并驱动集群收敛；开启自动同步后，漂移会被自动纠正。](/images/posts/cncf/921-deploy-your-first-app-on-kubernetes-with-gitops/01-sync-loop.svg)
 
 ### ArgoCD 的关键特性：
 

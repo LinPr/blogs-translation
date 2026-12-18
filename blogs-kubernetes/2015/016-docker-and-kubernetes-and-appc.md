@@ -38,8 +38,8 @@ Google 一直坚定地支持 Docker 这项事业，并在 Docker 上投入巨大
 
 > 💡 **译注**：为什么一句"支持 appc"会被读成"抛弃 Docker"？因为在 2015 年，容器格式与运行时是绑死的：选 appc 就等于选 rkt、等于不选 Docker，而 Docker 当时几乎是容器的同义词，于是"多支持一个运行时"在观感上就成了"分流"。这也解释了文章为什么要把 LMCTFY、LibContainer、GKE/GAE、4 亿次下载这些事实逐条摆出来——它要证明的是投入没有减少，而不是新增了投入。更深一层的背景是：Google 真正想要的是"编排层不与任何运行时绑定"，这个诉求后来由 CRI（v1.5 引入）实现，而 dockershim 在 v1.24 被移除，说明"中立"最终是靠接口而不是靠"同时支持两种实现"达成的。
 
-- [←上一篇](/blog/2015/05/weekly-kubernetes-community-hangout_18/)
-- [下一篇→](/blog/2015/05/kubernetes-on-openstack/)
+- [←上一篇](https://kubernetes.io/blog/2015/05/weekly-kubernetes-community-hangout_18/)
+- [下一篇→](https://kubernetes.io/blog/2015/05/kubernetes-on-openstack/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

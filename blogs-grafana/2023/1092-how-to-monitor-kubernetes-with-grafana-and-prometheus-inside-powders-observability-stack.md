@@ -30,19 +30,19 @@
 
 我在 [Powder](https://powder.gg/) 做 DevOps 工程师。Powder 是一个 AI 驱动的游戏平台，会自动保存你最喜欢游戏里的高光片段，并让你在游戏过程中赢取真实奖励。为了服务这个游戏片段平台，我们依赖 Amazon Elastic Kubernetes Service（EKS）等云服务来托管平台应用。
 
-说到 Kubernetes 监控，Prometheus 长期以来的首选开源方案——它甚至是继 Kubernetes 之后第二个从 CNCF 毕业的项目。部署 Prometheus 时，我们选择了 [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)，因为团队已经很熟悉这个 Helm Chart——它把 Prometheus、Prometheus Operator、Grafana、Alertmanager 以及大量内置默认配置打成了一个包。我们还用 [Promtail](/docs/loki/latest/clients/promtail/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text) 和 Grafana Loki 收集全部基础设施与应用日志，然后存到 Amazon S3。
+说到 Kubernetes 监控，Prometheus 长期以来的首选开源方案——它甚至是继 Kubernetes 之后第二个从 CNCF 毕业的项目。部署 Prometheus 时，我们选择了 [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack)，因为团队已经很熟悉这个 Helm Chart——它把 Prometheus、Prometheus Operator、Grafana、Alertmanager 以及大量内置默认配置打成了一个包。我们还用 [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text) 和 Grafana Loki 收集全部基础设施与应用日志，然后存到 Amazon S3。
 
-我们管理着好几个 Kubernetes 集群，但为了方便，我们只用**一个 federated Grafana 实例**，通过 AWS 的 VPC peering 查询所有集群。Grafana 让我们很容易把全部指标汇集到一处并做可视化。每个集群我们配两个 Grafana 数据源——一个用于 Prometheus 指标，一个用于 [Grafana Loki](/oss/loki/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text) 的日志。我们的技术小队用这个 Grafana 实例来开发、测试和运维技术栈，其中包括一部分依赖 Amazon CloudWatch 指标的云基础设施，但我们的主要组件仍然是跑在 Kubernetes 上的应用。
+我们管理着好几个 Kubernetes 集群，但为了方便，我们只用**一个 federated Grafana 实例**，通过 AWS 的 VPC peering 查询所有集群。Grafana 让我们很容易把全部指标汇集到一处并做可视化。每个集群我们配两个 Grafana 数据源——一个用于 Prometheus 指标，一个用于 [Grafana Loki](https://grafana.com/oss/loki/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text) 的日志。我们的技术小队用这个 Grafana 实例来开发、测试和运维技术栈，其中包括一部分依赖 Amazon CloudWatch 指标的云基础设施，但我们的主要组件仍然是跑在 Kubernetes 上的应用。
 
 因为 Kubernetes 位居我们基础设施的核心，我装上了 [dotdc/grafana-dashboards-kubernetes](https://github.com/dotdc/grafana-dashboards-kubernetes) 里的 dashboard——那是我自己的开源项目，我熟悉它，也知道它会给 kube-prometheus-stack 已有的 Grafana dashboard 做一个很好的补充。
 
 下图是这套架构里各部分的连接关系：
 
-{{< figure src="/images/posts/grafana/1092-how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack/01-federated-grafana.svg" caption="Powder 的监控拓扑：多个 EKS 集群各自跑 Prometheus 与 Loki，只保留一个 federated Grafana 通过 VPC peering 统一查询，日志最终落到 S3。" >}}
+![Powder 的监控拓扑：多个 EKS 集群各自跑 Prometheus 与 Loki，只保留一个 federated Grafana 通过 VPC peering 统一查询，日志最终落到 S3。](/images/posts/grafana/1092-how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack/01-federated-grafana.svg)
 
 > 💡 **译注**：这里「federated Grafana」不是指 Grafana 有个叫 federation 的功能，而是指**把远端的多个 Prometheus 数据源挂到同一个 Grafana 实例上**。Prometheus 自己的联邦（federation）是另一个东西：让一个 Prometheus 从另一个 Prometheus 的 `/federate` 端点抓取聚合后的序列，适合做层级汇总。两种做法各有取舍——多数据源意味着每个查询只打到目标集群、没有额外的一份聚合副本，但跨集群的联合查询（比如「所有集群的 pod 总数」）要在 Grafana 侧用 `merge` 或多次查询拼；Prometheus 联邦则能在中心侧做单次查询，代价是多一层抓取和存储。Powder 选前者，是因为它要的是「按集群切换视角」，而不是全局聚合。
 
-我们的团队开始用这些 dashboard，并根据他们的反馈，把那些对所有用户都有益的改动回馈到项目里。同一时期，我也在业余时间实现一些我认为对项目有用的功能和想法。例如，我和项目贡献者 [Richard Durso](https://twitter.com/richdurso) 一起实现了他的想法，在「pods」dashboard 上利用 Kubernetes 的 requests 与 limits 让容器和 pod 的规格配置更容易（见[这个 issue](https://github.com/dotdc/grafana-dashboards-kubernetes/issues/21)）。我也受 Grafana 的网络研讨会「[Grafana dashboard 设计入门](/go/webinar/guide-to-dashboard-design/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text)」这类线上资源启发，推荐每个做 Grafana dashboard 的人都去看看。
+我们的团队开始用这些 dashboard，并根据他们的反馈，把那些对所有用户都有益的改动回馈到项目里。同一时期，我也在业余时间实现一些我认为对项目有用的功能和想法。例如，我和项目贡献者 [Richard Durso](https://twitter.com/richdurso) 一起实现了他的想法，在「pods」dashboard 上利用 Kubernetes 的 requests 与 limits 让容器和 pod 的规格配置更容易（见[这个 issue](https://github.com/dotdc/grafana-dashboards-kubernetes/issues/21)）。我也受 Grafana 的网络研讨会「[Grafana dashboard 设计入门](https://grafana.com/go/webinar/guide-to-dashboard-design/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=in-text)」这类线上资源启发，推荐每个做 Grafana dashboard 的人都去看看。
 
 ## 让开源社区参与进来
 
@@ -63,11 +63,11 @@
 
 用 Grafana 已经成了我们的日常习惯。它让我们得以理解和精细调优应用与基础设施。Grafana 周边的社区很大，在 Slack 和 GitHub 上也非常活跃，需要帮助时很有用。
 
-再往前一步，我们正在从 OpenTracing 迁移到 OpenTelemetry，同时从 Jaeger 切换到 [Grafana Tempo](/oss/tempo/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=body-txt)。这将让我们再向前迈一步，走向完整使用 Grafana LGTM Stack，并确保可观测性的三大支柱良好地集成在一起。
+再往前一步，我们正在从 OpenTracing 迁移到 OpenTelemetry，同时从 Jaeger 切换到 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=how-to-monitor-kubernetes-with-grafana-and-prometheus-inside-powders-observability-stack&plcmt=body-txt)。这将让我们再向前迈一步，走向完整使用 Grafana LGTM Stack，并确保可观测性的三大支柱良好地集成在一起。
 
 PS：感谢 Grafana 的 Customer and Community Marketing 团队给我这个机会，在 Grafana 博客上分享这个故事。
 
-*如果你有兴趣监控自己的 Kubernetes 集群，又不想全部自己动手，我们提供 [Grafana Cloud 中的 Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)——这是适配所有 Kubernetes 使用水平的完整方案，开箱即可访问 Kubernetes 基础设施的 metrics、logs 与 Kubernetes events，并自带预构建 dashboard 和告警。Kubernetes Monitoring 对所有 [Grafana Cloud](/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以[今天就注册一个免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*如果你有兴趣监控自己的 Kubernetes 集群，又不想全部自己动手，我们提供 [Grafana Cloud 中的 Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)——这是适配所有 Kubernetes 使用水平的完整方案，开箱即可访问 Kubernetes 基础设施的 metrics、logs 与 Kubernetes events，并自带预构建 dashboard 和告警。Kubernetes Monitoring 对所有 [Grafana Cloud](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 用户开放，包括我们慷慨的免费套餐用户。如果你还没有 Grafana Cloud 账号，可以[今天就注册一个免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

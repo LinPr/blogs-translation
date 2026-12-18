@@ -22,13 +22,13 @@ Gateway API 即将 GA，摆在存量用户面前的问题是「几十上百个 I
 
 ---
 
-> ***更新**：[Ingress2Gateway v1.0](/blog/2026/03/20/ingress2gateway-1-0-release/) 现已发布！*
+> ***更新**：[Ingress2Gateway v1.0](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/) 现已发布！*
 
-今天我们发布 [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway)，一个能帮你从 [Ingress](/docs/concepts/services-networking/ingress/) 迁移到 [Gateway API](https://gateway-api.sigs.k8s.io) 的工具。Gateway API 距离晋级 GA 只有几周时间了，如果你还没升级，现在是考虑这件事的时候了！
+今天我们发布 [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway)，一个能帮你从 [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) 迁移到 [Gateway API](https://gateway-api.sigs.k8s.io) 的工具。Gateway API 距离晋级 GA 只有几周时间了，如果你还没升级，现在是考虑这件事的时候了！
 
 ## 背景
 
-在不断演进的 Kubernetes 世界里，网络至关重要。随着越来越多应用被部署到 Kubernetes 集群，如何有效地把这些服务暴露给客户端就成了关键问题。如果你用过 Kubernetes，那你多半熟悉 [Ingress API](/docs/concepts/services-networking/ingress/)，它一直是管理服务外部访问的首选方案。
+在不断演进的 Kubernetes 世界里，网络至关重要。随着越来越多应用被部署到 Kubernetes 集群，如何有效地把这些服务暴露给客户端就成了关键问题。如果你用过 Kubernetes，那你多半熟悉 [Ingress API](https://kubernetes.io/docs/concepts/services-networking/ingress/)，它一直是管理服务外部访问的首选方案。
 
 Ingress API 提供了把外部流量路由到集群内应用的方式，对许多 Kubernetes 用户来说是不可或缺的工具。但 Ingress 有其局限；随着应用变得越来越复杂、对集群的要求越来越高，这些局限会成为瓶颈。
 
@@ -40,8 +40,7 @@ Ingress API 提供了把外部流量路由到集群内应用的方式，对许�
 
 下图对比了两者在「谁配什么」上的差别：
 
-{{< figure src="/images/posts/kubernetes/546-introducing-ingress2gateway/01-roles.svg"
-    caption="Ingress 把所有配置压进一个对象，运维与开发者只能共管；Gateway API 沿 GatewayClass → Gateway → HTTPRoute 三层切分职责，每一层可以有不同的 owner 与 RBAC。" >}}
+![Ingress 把所有配置压进一个对象，运维与开发者只能共管；Gateway API 沿 GatewayClass → Gateway → HTTPRoute 三层切分职责，每一层可以有不同的 owner 与 RBAC。](/images/posts/kubernetes/546-introducing-ingress2gateway/01-roles.svg)
 
 ## Gateway API
 
@@ -111,8 +110,7 @@ Gateway API 在设计上把可扩展性当作核心特性。它不强制推行�
 
 整个迁移是「新旧并存、切流验证、再下线」的渐进过程，下图把它画成一条时间轴：
 
-{{< figure src="/images/posts/kubernetes/546-introducing-ingress2gateway/02-migration.svg"
-    caption="七步迁移的两个关键安全点：第 4 步必须人工复核转换结果再 apply，第 7 步必须确认 Ingress 上已无流量再删除。DNS 切换发生在验证之后、删除之前。" >}}
+![七步迁移的两个关键安全点：第 4 步必须人工复核转换结果再 apply，第 7 步必须确认 Ingress 上已无流量再删除。DNS 切换发生在验证之后、删除之前。](/images/posts/kubernetes/546-introducing-ingress2gateway/02-migration.svg)
 
 ## 小结
 

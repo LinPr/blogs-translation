@@ -37,7 +37,7 @@
 当在主指标提供方那里扩展指标变得太贵时，在组织内各处起 Prometheus 来承载溢出的指标。
 
 - **优点：** 简单、快速、省钱。
-- **取舍：** 这是临时方案。随时间推移扩展 Prometheus 有[它自己的挑战](/blog/2022/07/28/how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)。而且数据分散在不同系统里，事故期间要关联不同信号极其困难。
+- **取舍：** 这是临时方案。随时间推移扩展 Prometheus 有[它自己的挑战](https://grafana.com/blog/2022/07/28/how-grafana-mimir-helped-pipedrive-overcome-prometheus-scalability-limits/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)。而且数据分散在不同系统里，事故期间要关联不同信号极其困难。
 
 ### 3. 造新的手工流程
 
@@ -84,9 +84,9 @@ Grafana Cloud 提供了一套创新且可靠的方案，成本可预测，并有
 
 ### Grafana Labs 如何帮忙
 
-Grafana Cloud 提供[账单/用量仪表盘](/grafana/dashboards/7651?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)这类工具，配合直白的计价框架——[活跃序列（active series）与每分钟数据点数（DPM）](/docs/grafana-cloud/account-management/billing-and-usage/active-series-and-dpm/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)——获得**月度用量的详细拆解**。有了这些开箱即用的仪表盘，客户不仅获得用量的透明度，还获得了在扩展过程中系统性应对指标爆炸的工具。除开箱即用的仪表盘之外，我们也看到客户借助 Grafana 可视化的能力构造自定义仪表盘，对自己成本的走势给出可视化摘要。
+Grafana Cloud 提供[账单/用量仪表盘](https://grafana.com/grafana/dashboards/7651?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)这类工具，配合直白的计价框架——[活跃序列（active series）与每分钟数据点数（DPM）](https://grafana.com/docs/grafana-cloud/account-management/billing-and-usage/active-series-and-dpm/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)——获得**月度用量的详细拆解**。有了这些开箱即用的仪表盘，客户不仅获得用量的透明度，还获得了在扩展过程中系统性应对指标爆炸的工具。除开箱即用的仪表盘之外，我们也看到客户借助 Grafana 可视化的能力构造自定义仪表盘，对自己成本的走势给出可视化摘要。
 
-Grafana Cloud 的所有套餐（Free、Pro、Advanced）还都包含一套[基数管理仪表盘（cardinality management）](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)，用于识别高基数指标，以及推高你账单的那些指标上的标签。这些仪表盘让你看清这些高基数指标中哪些在用、哪些没在用，从而在你决定删除未使用指标以降账单时有可行动的洞察。
+Grafana Cloud 的所有套餐（Free、Pro、Advanced）还都包含一套[基数管理仪表盘（cardinality management）](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/cardinality-management/?pg=blog&plcmt=body-txt)，用于识别高基数指标，以及推高你账单的那些指标上的标签。这些仪表盘让你看清这些高基数指标中哪些在用、哪些没在用，从而在你决定删除未使用指标以降账单时有可行动的洞察。
 
 ## 归因（Attribute）：是谁在推高账单？
 
@@ -95,11 +95,11 @@ Grafana Cloud 的所有套餐（Free、Pro、Advanced）还都包含一套[基�
 > 1. 哪个团队、应用或环境（dev vs. prod）在推高账单？
 > 2. 我能用这些数据在内部做 showback（展示分摊）或 chargeback（内部计费）吗？
 
-如果你拥有展示账单与用量走势的数据，作为集中式可观测性团队，你可能想知道谁该为用量上涨负责，具体是哪些团队与环境对基数的贡献最大。常常有人（意外或无意地）引入了一个取值极多的新标签，导致整体序列数迅速上涨。（[在我们的博客上了解更多关于基数尖峰的内容。](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)）
+如果你拥有展示账单与用量走势的数据，作为集中式可观测性团队，你可能想知道谁该为用量上涨负责，具体是哪些团队与环境对基数的贡献最大。常常有人（意外或无意地）引入了一个取值极多的新标签，导致整体序列数迅速上涨。（[在我们的博客上了解更多关于基数尖峰的内容。](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text)）
 
 ### Grafana Labs 如何帮忙
 
-Grafana Cloud Advanced 包含[用量组（usage groups）](/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=blog&plcmt=body-txt)，帮助识别你环境中指标量的来源。**你可以按时间跟踪带有某个标签或某组标签的时间序列数量，从而理解不同团队、环境或应用如何贡献到你的整体序列数。**由于这些数据以时间序列形式提供，你可以很容易在 Grafana 仪表盘上定位到某个时点的某次变更如何导致了可观测性账单的上涨。
+Grafana Cloud Advanced 包含[用量组（usage groups）](https://grafana.com/blog/2022/08/11/grafana-usage-insights-how-to-track-who-is-sending-what-metrics-to-your-stack-in-grafana-cloud/?pg=blog&plcmt=body-txt)，帮助识别你环境中指标量的来源。**你可以按时间跟踪带有某个标签或某组标签的时间序列数量，从而理解不同团队、环境或应用如何贡献到你的整体序列数。**由于这些数据以时间序列形式提供，你可以很容易在 Grafana 仪表盘上定位到某个时点的某次变更如何导致了可观测性账单的上涨。
 
 此外，对集中式可观测性团队来说，用量组可以用来把遥测消耗关联到团队或环境，并进一步做 showback 或 chargeback。
 
@@ -115,7 +115,7 @@ Grafana Cloud Advanced 包含[用量组（usage groups）](/blog/2022/08/11/graf
 
 ### Grafana Labs 如何帮忙
 
-[Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text) 是 Grafana Cloud 中的成本管理特性，帮助集中式可观测性团队识别并消除未使用的指标，从而最大化可观测性支出的效率与 ROI。**指标在摄入时被转换为基数更低的版本，方式是聚合掉低价值的标签，从而减少客户持久化的时间序列总数，进而降低账单。**
+[Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text) 是 Grafana Cloud 中的成本管理特性，帮助集中式可观测性团队识别并消除未使用的指标，从而最大化可观测性支出的效率与 ROI。**指标在摄入时被转换为基数更低的版本，方式是聚合掉低价值的标签，从而减少客户持久化的时间序列总数，进而降低账单。**
 
 Adaptive Metrics 会分析进入 Grafana Cloud 的每个指标，并将其与用户访问和交互该指标的方式做比较。它会分析告警规则、记录规则、仪表盘，以及 Grafana Cloud 中 30 天的查询日志，以判定某个指标是未使用、部分使用，还是可观测性生态中不可或缺的一部分。
 
@@ -135,7 +135,7 @@ Adaptive Metrics 会分析进入 Grafana Cloud 的每个指标，并将其与用
 
 然后你可以检查这些指标，对不那么关键的指标调大 `scrape_interval` 来降成本。**通常，不那么关键的指标可以设为 60 秒的 `scrape_interval`，这最多能把成本降低 50%。**
 
-想了解更多关于调整 `scrape_interval` 的内容，请看我们的[文档](/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/changing-scrape-interval/?pg=blog&plcmt=body-txt)。
+想了解更多关于调整 `scrape_interval` 的内容，请看我们的[文档](https://grafana.com/docs/grafana-cloud/billing-and-usage/control-prometheus-metrics-usage/changing-scrape-interval/?pg=blog&plcmt=body-txt)。
 
 > 💡 **译注**：这篇里有两个数字值得停下来想清楚，因为它们的**量级差异**才是整套成本管理的真正结构：
 >
@@ -191,17 +191,17 @@ Adaptive Metrics 会分析进入 Grafana Cloud 的每个指标，并将其与用
 
 ### Grafana Labs 如何帮忙
 
-**Grafana Cloud 的账单仪表盘让用户能获得关于系统未来状态与指标用量的预测。**你还可以用 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text) 为活跃序列用量设置告警，也可以对用量组创建告警，这样当某个团队、环境或应用超出用量时你也能收到告警。在告警规则内，你还可以设置自定义的预算阈值，从而只在该条件满足时告警。这对提醒用量中的意外尖峰很有用。
+**Grafana Cloud 的账单仪表盘让用户能获得关于系统未来状态与指标用量的预测。**你还可以用 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text) 为活跃序列用量设置告警，也可以对用量组创建告警，这样当某个团队、环境或应用超出用量时你也能收到告警。在告警规则内，你还可以设置自定义的预算阈值，从而只在该条件满足时告警。这对提醒用量中的意外尖峰很有用。
 
-想了解更多关于如何设置告警，请看我们的[账单与用量文档](/docs/grafana-cloud/account-management/billing-and-usage/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text#set-up-an-alert-for-active-series-usage)。
+想了解更多关于如何设置告警，请看我们的[账单与用量文档](https://grafana.com/docs/grafana-cloud/account-management/billing-and-usage/?pg=metrics-cost-management-in-grafana-cloud-guide&plcmt=in-text#set-up-an-alert-for-active-series-usage)。
 
 ## 进一步了解 Grafana Cloud 中的指标管理
 
-想了解更多 Grafana Cloud 中的指标管理，请查看我们的 [Adaptive Metrics 网页](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)与[文档](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
+想了解更多 Grafana Cloud 中的指标管理，请查看我们的 [Adaptive Metrics 网页](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt)与[文档](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)。
 
 如果你想对我们的任何指标管理工具提供反馈，或对 Adaptive Metrics 有特性请求，请告诉我们！在 Grafana 社区论坛的 [Grafana Cloud 板块](https://community.grafana.com/c/grafanacloud/34?pg=blog&plcmt=body-txt)留下问题或评论。
 
-如果你还没有在用 Grafana Cloud——上手可观测性最简单的方式——[现在注册，获取 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的指标、日志、追踪与用户，长期保留，以及对所有 Enterprise 插件的访问。
+如果你还没有在用 Grafana Cloud——上手可观测性最简单的方式——[现在注册，获取 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)，包含不限量的指标、日志、追踪与用户，长期保留，以及对所有 Enterprise 插件的访问。
 
 ---
 

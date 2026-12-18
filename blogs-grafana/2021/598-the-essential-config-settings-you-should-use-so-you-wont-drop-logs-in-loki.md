@@ -50,7 +50,7 @@ ingester 接收来自 distributor 的写入，在内存中缓冲，最终把压�
 
 #### 关键配置项
 
-下面是 [`ingester_config`](/docs/loki/latest/configuration/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text#ingester_config) 里几个对维持 Loki 的可用性和持久性保证很重要的配置项。
+下面是 [`ingester_config`](https://grafana.com/docs/loki/latest/configuration/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text#ingester_config) 里几个对维持 Loki 的可用性和持久性保证很重要的配置项。
 
 1. `replication_factor` 前面已经提到的复制因子，也就是 Loki 应该在刷写到存储之前为日志数据保留多少份副本以免丢失。我们建议设为 `3`。
 2. `heartbeat_timeout` 心跳超时之后，该 ingester 会被后续写入跳过。一个重要的后果是：这*同时*也是 ring 整体无响应、导致*所有* ingester 都被写入跳过（基本等于全集群停止摄取）的最长时间。我们建议设为 `10m`，比 ring 可能出现无响应的预期时间更长（也就是说，一个 consul 被杀死后完全来得及在这段时间内恢复）。
@@ -62,8 +62,7 @@ ingester 接收来自 distributor 的写入，在内存中缓冲，最终把压�
 3. `max_chunk_age` 最大 chunk 年龄是单个日志流（标签名和标签值都相同的一组日志）在 ingester 内存中最多缓冲多久就要被刷写。低吞吐的日志流通常先撞到这个阈值。为了在「chunk 覆盖的时间范围不过长」和「不产生太多小 chunk」之间取得平衡，我们建议设为 `2h`。
 4. `chunk_idle_period` chunk 空闲期是 Loki 等待一条日志条目的最长时间，超过就认为该日志流空闲（过期），对应的 chunk 会被刷写。对写入很慢的日志流设得太低，会刷出太多小 chunk；设得太高，则可能让因基数变化而已经更替的日志流占用内存过久。我们建议设在 `1h` 到 `2h` 之间。它可以与 `max_chunk_age` 相同，但设得更长意味着日志流总是会在 `max_chunk_age` 时被刷写，这会让某些指标不够准确。
 
-{{< figure src="/images/posts/grafana/598-the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki/01-write-path.svg"
-    caption="写入路径：distributor 校验并预处理后按 ring 选出 3 个 ingester 写副本，收到 2 份成功即返回 ACK；ingester 在内存缓冲 chunk 的同时把写入追加到 WAL。" >}}
+![写入路径：distributor 校验并预处理后按 ring 选出 3 个 ingester 写副本，收到 2 份成功即返回 ACK；ingester 在内存缓冲 chunk 的同时把写入追加到 WAL。](/images/posts/grafana/598-the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki/01-write-path.svg)
 
 ## WAL
 
@@ -73,7 +72,7 @@ ingester 接收来自 distributor 的写入，在内存中缓冲，最终把压�
 
 ### 关键配置项
 
-下面几个 WAL 配置建议，位于 [`ingester_config`](/docs/loki/latest/configuration/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text#ingester_config) 的一个子节里：
+下面几个 WAL 配置建议，位于 [`ingester_config`](https://grafana.com/docs/loki/latest/configuration/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text#ingester_config) 的一个子节里：
 
 1. `enabled` 我们建议启用 WAL，作为防止数据丢失的第二层保护。
 2. `dir` 我们建议为 WAL 指定一块独立磁盘上的目录。
@@ -81,14 +80,13 @@ ingester 接收来自 distributor 的写入，在内存中缓冲，最终把压�
 
 > 💡 **译注**：为什么副本和 WAL 缺一不可？它们保护的是两种完全不同的失败。副本解决的是「某个 ingester 进程没了，另外两份还在」，数据在别的进程内存里所以写得回来；但三个 ingester 同时重启（滚动升级、机房掉电）时，三份数据都在各自内存里，副本救不了你——这时只有落过盘的 WAL 能把数据捞回来。反过来，WAL 只在本机磁盘上，磁盘或整机彻底损坏时也只能靠副本。所以原文说两者叠加才敢讲「日志不会留在半路」。
 
-{{< figure src="/images/posts/grafana/598-the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki/02-wal-replay.svg"
-    caption="WAL 回放：ingester 崩溃重启后从磁盘按序回放已确认的写入；当回放占用的内存触到 replay_memory_ceiling 时先 pause，让 ingester 把已有数据刷出去再继续。" >}}
+![WAL 回放：ingester 崩溃重启后从磁盘按序回放已确认的写入；当回放占用的内存触到 replay_memory_ceiling 时先 pause，让 ingester 把已有数据刷出去再继续。](/images/posts/grafana/598-the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki/02-wal-replay.svg)
 
 ## 结语
 
 以上就是我们这份确保 Loki 不丢日志的简短指南。我们发现，把 `WAL` 和 `replication_factor` 提供的保证合在一起，就可以比较有把握地说：不会有日志被落下。
 
-*上手 Grafana、Prometheus、Loki 和用于追踪的 Tempo 最省事的方式是 Grafana Cloud，我们* *[最近新增了免费套餐并升级了付费套餐](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *，看看哪个套餐适合你的场景。*
+*上手 Grafana、Prometheus、Loki 和用于追踪的 Tempo 最省事的方式是 Grafana Cloud，我们* *[最近新增了免费套餐并升级了付费套餐](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=the-essential-config-settings-you-should-use-so-you-wont-drop-logs-in-loki&plcmt=in-text)**。如果你还没在用 Grafana Cloud，* *[今天就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)* *，看看哪个套餐适合你的场景。*
 
 ---
 

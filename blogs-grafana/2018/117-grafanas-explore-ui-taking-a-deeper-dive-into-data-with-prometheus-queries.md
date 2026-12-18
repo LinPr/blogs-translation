@@ -27,7 +27,7 @@
 
 为了让这件事更容易，Grafana Labs 做了 [Explore UI](https://github.com/grafana/grafana/projects/8)：它让你能快速迭代 Prometheus 查询，同时保持你的 dashboard 原封不动。「Grafana 目前正处在从 dashboard 方案向可观测性平台演进的路上，」Grafana Labs UX 总监 David Kaltschmidt 在八月的那场 [PromCon 演讲](https://www.youtube.com/watch?v=YDkCgQ802aY&feature=youtu.be&t=1798)中解释道。
 
-Explore UI 的设计目标，是同时嵌进排障与数据探索这两类工作流。而在 186,000 多个 Grafana 安装中，有 54,000 个把 [Prometheus](/oss/prometheus/?pg=grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries&plcmt=in-text) 作为数据源——比去年增长了三倍——先聚焦 Prometheus 查询是合理的。
+Explore UI 的设计目标，是同时嵌进排障与数据探索这两类工作流。而在 186,000 多个 Grafana 安装中，有 54,000 个把 [Prometheus](https://grafana.com/oss/prometheus/?pg=grafanas-explore-ui-taking-a-deeper-dive-into-data-with-prometheus-queries&plcmt=in-text) 作为数据源——比去年增长了三倍——先聚焦 Prometheus 查询是合理的。
 
 「我们想给查询、给 Grafana 带来多得多的交互性，」Kaltschmidt 说，「我们迭代了几轮，做出了这个更以查询为中心的视图，而不是经典的那种更偏可视化的 Grafana dashboard。」
 

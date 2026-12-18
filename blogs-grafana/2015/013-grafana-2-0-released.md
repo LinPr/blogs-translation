@@ -22,21 +22,21 @@
 
 Grafana 2.0 stable 现已发布，可以下载使用。
 
-我们提供 `deb`、`rpm` 以及通用的二进制 tar 包供下载，同时也维护 APT 和 YUM 仓库。如果你的平台不在其中，请参阅[从源码构建](/docs/v2.0/project/building_from_source/?pg=grafana-2-0-released&plcmt=in-text)指南。
+我们提供 `deb`、`rpm` 以及通用的二进制 tar 包供下载，同时也维护 APT 和 YUM 仓库。如果你的平台不在其中，请参阅[从源码构建](https://grafana.com/docs/v2.0/project/building_from_source/?pg=grafana-2-0-released&plcmt=in-text)指南。
 
-- [下载页面](/get?pg=grafana-2-0-released&plcmt=in-text)
-- [在 Debian / Ubuntu 上安装](/docs/installation/debian/?pg=grafana-2-0-released&plcmt=in-text)
-- [在基于 RPM 的 Linux 上安装（CentOS、Fedora、OpenSuse、RedHat）](/docs/installation/rpm/?pg=grafana-2-0-released&plcmt=in-text)
-- [通过 Docker 安装](/docs/installation/docker/?pg=grafana-2-0-released&plcmt=in-text)
-- [从 1.x 迁移到 2.x](/docs/v2.0/installation/migrating_to2/?pg=grafana-2-0-released&plcmt=in-text)
+- [下载页面](https://grafana.com/get?pg=grafana-2-0-released&plcmt=in-text)
+- [在 Debian / Ubuntu 上安装](https://grafana.com/docs/installation/debian/?pg=grafana-2-0-released&plcmt=in-text)
+- [在基于 RPM 的 Linux 上安装（CentOS、Fedora、OpenSuse、RedHat）](https://grafana.com/docs/installation/rpm/?pg=grafana-2-0-released&plcmt=in-text)
+- [通过 Docker 安装](https://grafana.com/docs/installation/docker/?pg=grafana-2-0-released&plcmt=in-text)
+- [从 1.x 迁移到 2.x](https://grafana.com/docs/v2.0/installation/migrating_to2/?pg=grafana-2-0-released&plcmt=in-text)
 
 > 💡 **译注**：一个看起来只是「版本号 +1」的发布，为什么需要单独的迁移指南？因为 2.0 是 Grafana 第一次自带后端服务（Go 编写）。1.x 是一堆静态文件，扔给 nginx 就能跑，dashboard 存在 Elasticsearch / InfluxDB 或本地文件里；2.0 起多了一个需要启动的进程、一份 `grafana.ini`、以及内嵌数据库里的 dashboard 与用户数据。所谓「迁移」主要不是改 dashboard 的 JSON——那部分是向后兼容的——而是把安装布局、配置项和数据落点从「无状态前端」搬到「有状态服务」。这也是公告把安装指南和迁移指南并列在下载链接下面的原因：选错入口，后面每一步都会别扭。
 
-{{< figure src="/images/posts/grafana/013-grafana-2-0-released/01-acquire-paths.svg" caption="公告给出的获取路径：先判断现有部署是不是 1.x，是则先迁移再安装；否则按平台在 deb / rpm / Docker / 自编译四条渠道里选一条。" >}}
+![公告给出的获取路径：先判断现有部署是不是 1.x，是则先迁移再安装；否则按平台在 deb / rpm / Docker / 自编译四条渠道里选一条。](/images/posts/grafana/013-grafana-2-0-released/01-acquire-paths.svg)
 
 ## Grafana v2.0 的新特性
 
-- 阅读 [Grafana 2.0 新特性](/docs/guides/whats-new-in-v2/?pg=grafana-2-0-released&plcmt=in-text)一文
+- 阅读 [Grafana 2.0 新特性](https://grafana.com/docs/guides/whats-new-in-v2/?pg=grafana-2-0-released&plcmt=in-text)一文
 - 试用更新后的 [demo 站点](https://play.grafana.org)
 - 观看 screencast《Grafana 2.0 有哪些新东西》（<https://www.youtube.com/watch?v=FC13uhFRsVw&list=PLDGkOdUX1Ujo3wHw9-z5Vo12YLqXRjzg2&index=3>）
 

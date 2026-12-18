@@ -53,7 +53,7 @@
 
 下图示意这条从采集到呈现的链路：
 
-{{< figure src="/images/posts/cncf/166-how-to-add-observability-to-your-application-pipeline/01-pipeline.svg" caption="四类遥测先归一到同一个仓库、同一套结构，再按受众拆成不同视图；缺了中间这层归一，采集再多也只是数据堆。" >}}
+![四类遥测先归一到同一个仓库、同一套结构，再按受众拆成不同视图；缺了中间这层归一，采集再多也只是数据堆。](/images/posts/cncf/166-how-to-add-observability-to-your-application-pipeline/01-pipeline.svg)
 
 例如，Snapt Nova 就是按这种思路设计的，它把 [ADC-as-a-service 动态地提供到任意数量的网络节点、任意组合的后端](https://www.snapt.net/platforms/nova-adc)上，并从所有这些节点采集遥测数据。结果是，Nova 能在复杂的混合环境中产出端到端的遥测。
 

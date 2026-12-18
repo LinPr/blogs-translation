@@ -23,7 +23,7 @@
 
 多年来，Cortex 集群已经可以扩到数百个副本。相对简单的 Dynamo 风格复制依赖读写上的 quorum 一致性。但正因如此，超过一个副本发生故障就可能导致所有租户一起中断。Shuffle sharding 通过为每个租户自动挑选一个随机的「副本集」解决了这个问题，让你既能隔离租户，又能降低中断概率。
 
-这篇文章从理论和实践两方面深入探讨 Cortex 里的 shuffle sharding 如何为 [Prometheus](/oss/prometheus/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 带来更好的可扩展性和更强的隔离性。就像我上周在 [KubeCon + CloudNativeCon Europe](https://kccnceu2021.sched.com/event/iE5o/better-scalability-and-more-isolation-the-cortex-shuffle-sharding-story-tom-wilkie-grafana-labs) 上做的那样，我们也会走一遍 Cortex 读路径和写路径上的设计。
+这篇文章从理论和实践两方面深入探讨 Cortex 里的 shuffle sharding 如何为 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 带来更好的可扩展性和更强的隔离性。就像我上周在 [KubeCon + CloudNativeCon Europe](https://kccnceu2021.sched.com/event/iE5o/better-scalability-and-more-isolation-the-cortex-shuffle-sharding-story-tom-wilkie-grafana-labs) 上做的那样，我们也会走一遍 Cortex 读路径和写路径上的设计。
 
 但先来看看 Cortex 以及它把可观测性集中到单个集群里的能力，并回顾在实现 shuffle sharding 之前负载分布是怎么工作的。
 
@@ -66,8 +66,7 @@ shuffle sharding 就在这里登场。它为每个租户在集群内部挑一个
 
 下图把这条路径串起来：
 
-{{< figure src="/images/posts/grafana/656-how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus/01-shuffle-shard.svg"
-    caption="shuffle sharding 的写路径：tenant ID 哈希后从全集群里选出 N 个节点构成该租户的 shuffle shard，写入只在这个子集内按 RF=3 / quorum=2 复制，因此子集外的节点故障与这个租户无关。" >}}
+![shuffle sharding 的写路径：tenant ID 哈希后从全集群里选出 N 个节点构成该租户的 shuffle shard，写入只在这个子集内按 RF=3 / quorum=2 复制，因此子集外的节点故障与这个租户无关。](/images/posts/grafana/656-how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus/01-shuffle-shard.svg)
 
 例如在原文所展示的三个节点故障场景里，只有一个租户受影响，因为 Dolphin 和 Fox 各自只有一个节点被波及。结果就是，即使处于部分降级状态，shuffle sharding 也给了你强得多的容错能力。
 
@@ -85,7 +84,7 @@ shuffle sharding 就在这里登场。它为每个租户在集群内部挑一个
 
 现在，在决定给每个租户多少节点时，有个权衡要考虑：节点越少，隔离越好。但如果给租户更多节点，就能把负载摊得更均匀。这很重要，因为 Cortex 集群里的租户规模并不一样：有非常大的租户，也有非常小的租户，中间什么规模都有。
 
-在 Grafana Labs，更好的负载均衡不只是「锦上添花」。更好的负载均衡能带来更高的资源利用率，也就是更低的集群运行成本。如果你像我们在 [Grafana Cloud](/products/cloud/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 里那样把 Cortex 当 SaaS 平台来跑，这一点非常重要。
+在 Grafana Labs，更好的负载均衡不只是「锦上添花」。更好的负载均衡能带来更高的资源利用率，也就是更低的集群运行成本。如果你像我们在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 里那样把 Cortex 当 SaaS 平台来跑，这一点非常重要。
 
 所以我们提出一个简单算法：给租户分配的 shuffle shard 数量与其 series 数量成比例。
 
@@ -109,11 +108,11 @@ shuffle sharding 就在这里登场。它为每个租户在集群内部挑一个
 
 在 Cortex 项目生命周期的早期，我们就开始关注查询性能，做了查询缓存、并行化和分片。
 
-2018 年我们加入了 CNCF sandbox，此后投入大量精力让 Cortex 更易用、建设社区：上线了[官网](https://cortexmetrics.io/)，并发布了 [1.0 版本](/blog/2020/04/02/cortex-v1.0-released-the-highly-scalable-fast-prometheus-implementation-is-generally-available-for-production-use/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)。
+2018 年我们加入了 CNCF sandbox，此后投入大量精力让 Cortex 更易用、建设社区：上线了[官网](https://cortexmetrics.io/)，并发布了 [1.0 版本](https://grafana.com/blog/2020/04/02/cortex-v1.0-released-the-highly-scalable-fast-prometheus-implementation-is-generally-available-for-production-use/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)。
 
-更近一些，我们专注在 Cortex 里新且有吸引力的功能上。我们加了一个叫 [block storage](/blog/2021/01/28/how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 的系统，做的是类似 [Thanos](/blog/2020/07/16/how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 的事情。其他新功能包括 query federation、放宽部分多租户隔离以便查询多个租户的数据，以及按租户 retention，让不同租户可以有不同的数据保留时长。当然，还有我们在 [2020 年底](/blog/2020/12/23/cortex-2020-year-in-review/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)加入的 shuffle sharding。
+更近一些，我们专注在 Cortex 里新且有吸引力的功能上。我们加了一个叫 [block storage](https://grafana.com/blog/2021/01/28/how-we-live-migrated-massive-cortex-clusters-to-blocks-storage-with-zero-impact-to-grafana-cloud-customers/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 的系统，做的是类似 [Thanos](https://grafana.com/blog/2020/07/16/how-the-cortex-and-thanos-projects-collaborate-to-make-scaling-prometheus-better-for-all/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text) 的事情。其他新功能包括 query federation、放宽部分多租户隔离以便查询多个租户的数据，以及按租户 retention，让不同租户可以有不同的数据保留时长。当然，还有我们在 [2020 年底](https://grafana.com/blog/2020/12/23/cortex-2020-year-in-review/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)加入的 shuffle sharding。
 
-如果你想在自己的组织里试试 Cortex，可以[注册 30 天免费 Grafana Cloud 试用](/products/cloud/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)。
+如果你想在自己的组织里试试 Cortex，可以[注册 30 天免费 Grafana Cloud 试用](https://grafana.com/products/cloud/?pg=how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus&plcmt=in-text)。
 
 ---
 

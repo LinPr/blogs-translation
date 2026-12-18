@@ -40,7 +40,7 @@ HA 备库严格保留给故障转移，不暴露给读流量。备库上的读�
 
 > 💡 **译注**：这里把「备库不接读」写成架构约束而不是配置开关，是因为两件事在同一台机器上会互相伤害。一是延迟：备库要持续回放主库的 WAL，一旦有重查询抢走 I/O 与 CPU，回放就落后，而复制延迟直接决定故障转移时丢多少数据。二是就绪度：备库必须随时能接管，若此时还挂着一批长查询，切换就得等它们结束或者被强杀。更隐蔽的是第三点——长查询持有的快照会阻塞主库的 VACUUM 回收旧版本行，导致表膨胀。所以「HA 副本」和「只读副本」在工程上是两个不同的角色，混用省下的机器钱，往往要在故障当天还回来。
 
-{{< figure src="/images/posts/clickhouse/blog-0456-enterprise-postgres-service-in-clickhouse-cloud/01-flow.svg" caption="托管 Postgres 的写入路径：提交只需在 quorum 内被备库确认，WAL 另由 WAL-G 持续归档以支撑 PITR 与 fork，复制槽则把变更送进 ClickPipes。" >}}
+![托管 Postgres 的写入路径：提交只需在 quorum 内被备库确认，WAL 另由 WAL-G 持续归档以支撑 PITR 与 fork，复制槽则把变更送进 ClickPipes。](/images/posts/clickhouse/blog-0456-enterprise-postgres-service-in-clickhouse-cloud/01-flow.svg)
 
 ## 可靠的 CDC 到 ClickHouse（故障转移安全的复制槽）
 

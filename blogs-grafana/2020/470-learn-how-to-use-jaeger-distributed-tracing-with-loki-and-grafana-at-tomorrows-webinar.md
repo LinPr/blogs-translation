@@ -19,9 +19,9 @@
 
 ---
 
-对分布式追踪感兴趣？希望你能参加明天这场入门 webinar，主讲人是 [Grafana Labs 高级后端开发 Joe Elliott](/author/joe/?pg=learn-how-to-use-jaeger-distributed-tracing-with-loki-and-grafana-at-tomorrows-webinar&plcmt=in-text)。现在可以注册参加直播，也可以注册后另外收取点播回放的链接。
+对分布式追踪感兴趣？希望你能参加明天这场入门 webinar，主讲人是 [Grafana Labs 高级后端开发 Joe Elliott](https://grafana.com/author/joe/?pg=learn-how-to-use-jaeger-distributed-tracing-with-loki-and-grafana-at-tomorrows-webinar&plcmt=in-text)。现在可以注册参加直播，也可以注册后另外收取点播回放的链接。
 
-## [分布式追踪入门](/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=tracing-webinar)
+## [分布式追踪入门](https://grafana.com/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=tracing-webinar)
 
 **8 月 6 日 9:30 AM PT / 12:30 PM ET / 18:30 CET / 16:30 UTC 直播**
 
@@ -29,7 +29,7 @@
 
 > 💡 **译注**：这个 demo 的顺序值得注意——它是先「从日志找到线索」再「跳到 trace」，而不是反过来。原因是排障的真实起点通常是某条报错日志或某个异常时间点，此时你手上只有一个 request id 或时间窗；把 Loki 的搜索结果直接联动到 Jaeger 的 trace，等于把「日志里的一句话」变成「一次请求的完整调用链」。这种日志与链路的双向跳转需要在日志里注入 trace id（或反过来在 span 上记录日志字段），是这类集成能否真正省时间的关键，也是 demo 里最容易被忽略的一步。
 
-[在这里注册「Introduction to distributed tracing」webinar](/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=tracing-webinar)。
+[在这里注册「Introduction to distributed tracing」webinar](https://grafana.com/go/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt&cta=tracing-webinar)。
 
 ## 总结
 

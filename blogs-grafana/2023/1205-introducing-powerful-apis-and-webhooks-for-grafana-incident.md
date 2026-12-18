@@ -17,7 +17,7 @@
 
 ## 导读
 
-Grafana Incident 是 Grafana 的[强大事件响应工具](/products/cloud/incident/?pg=blog&plcmt=body-txt)，开箱即带一系列集成，包括 Zoom 与 Google Meet 空间、GitHub 与 JIRA issue，甚至还有用于事后复盘的 Google Doc 模板。（全文分 6 个小节展开。）
+Grafana Incident 是 Grafana 的[强大事件响应工具](https://grafana.com/products/cloud/incident/?pg=blog&plcmt=body-txt)，开箱即带一系列集成，包括 Zoom 与 Google Meet 空间、GitHub 与 JIRA issue，甚至还有用于事后复盘的 Google Doc 模板。（全文分 6 个小节展开。）
 
 ---
 
@@ -62,7 +62,7 @@ Grafana Incident 是 Grafana 的[强大事件响应工具](/products/cloud/incid
 
 JSON/HTTP RPC API 提供底层编程控制，如果你要构建自定义集成或自动化复杂工作流，这非常理想。例如，你可以用 API 创建 incident、添加任务、更新活动时间线。
 
-下面探讨一个真实世界的 API 使用示例。（你也可以直接跳到[文档了解这个 API](/docs/grafana-cloud/incident/api/?pg=blog&plcmt=body-txt)，或者浏览[参考材料](/docs/grafana-cloud/incident/api/reference/?pg=blog&plcmt=body-txt)。）
+下面探讨一个真实世界的 API 使用示例。（你也可以直接跳到[文档了解这个 API](https://grafana.com/docs/grafana-cloud/incident/api/?pg=blog&plcmt=body-txt)，或者浏览[参考材料](https://grafana.com/docs/grafana-cloud/incident/api/reference/?pg=blog&plcmt=body-txt)。）
 
 要以编程方式向某个 incident 发布消息，你可以写代码向 API 发起 HTTP POST 请求。
 
@@ -86,15 +86,15 @@ curl “https://your-stack.grafana.net/api/plugins/grafana-incident-app/resource
 - URL 是你这个实例的 API 端点，其中包含 `ActivityService.AddActivity` 服务与方法。
 - **–request POST** 表示发起 POST 请求。
 - **–header** 参数设置 Content-Type 与 Authorization 头——Bearer 值应当来自你要使用的那个服务账号。
-- **–data** 参数设置 JSON 请求体，这里是一个 [AddActivityRequest 对象](/docs/grafana-cloud/incident/api/reference/json/?pg=blog&plcmt=body-txt#addactivityrequest)，其中指定了 `activityKind` 为 `userNote`、一个 markdown 正文，以及要追加该笔记的 incident ID。
+- **–data** 参数设置 JSON 请求体，这里是一个 [AddActivityRequest 对象](https://grafana.com/docs/grafana-cloud/incident/api/reference/json/?pg=blog&plcmt=body-txt#addactivityrequest)，其中指定了 `activityKind` 为 `userNote`、一个 markdown 正文，以及要追加该笔记的 incident ID。
 
-curl 命令让你能轻松地把这类自动化加进脚本，但你也可以根据代码的运行位置，选择使用某一[官方客户端库](/docs/grafana-cloud/incident/api/client-libraries/?pg=blog&plcmt=body-txt)来与该 API 交互。
+curl 命令让你能轻松地把这类自动化加进脚本，但你也可以根据代码的运行位置，选择使用某一[官方客户端库](https://grafana.com/docs/grafana-cloud/incident/api/client-libraries/?pg=blog&plcmt=body-txt)来与该 API 交互。
 
 ## 用例 2：在 ServiceNow 中触发工作流
 
 Outgoing webhook 可以配置为在特定事件发生时触发。例如，当 Grafana Incident 中声明了一个 incident 时，你可以触发其他系统中的工作流。这让你能自动化重复性任务，精简事件响应管理流程。
 
-很多团队都需要让多种技术栈保持同步。我们的工具能干净地嵌入你现有的流程。举例来说，我们可能希望：每当 Grafana Incident 中声明一个 incident，就在 ServiceNow 中创建一个 incident。（你也可以通过文档了解更多，先从[配置 Outgoing Webhook](/docs/grafana-cloud/incident/integrations/configure-outgoing-webhooks/?pg=introducing-powerful-apis-and-webhooks-for-grafana-incident&plcmt=in-text)开始。）
+很多团队都需要让多种技术栈保持同步。我们的工具能干净地嵌入你现有的流程。举例来说，我们可能希望：每当 Grafana Incident 中声明一个 incident，就在 ServiceNow 中创建一个 incident。（你也可以通过文档了解更多，先从[配置 Outgoing Webhook](https://grafana.com/docs/grafana-cloud/incident/integrations/configure-outgoing-webhooks/?pg=introducing-powerful-apis-and-webhooks-for-grafana-incident&plcmt=in-text)开始。）
 
 > *注：你必须是 Grafana Cloud 中的管理员才能配置 Outgoing Webhook。*
 
@@ -122,7 +122,7 @@ Outgoing webhook 可以配置为在特定事件发生时触发。例如，当 Gr
 
 #### 第 5 步：用 Explore REST API 开发并测试
 
-使用 Explore REST API 功能来开发和测试你的 handler。你可以从 [Outgoing Webhook Payload 参考文档](/docs/grafana-cloud/incident/api/reference/json/?pg=blog&plcmt=body-txt#outgoingwebhookpayload)中获取一个示例 JSON 负载。
+使用 Explore REST API 功能来开发和测试你的 handler。你可以从 [Outgoing Webhook Payload 参考文档](https://grafana.com/docs/grafana-cloud/incident/api/reference/json/?pg=blog&plcmt=body-txt#outgoingwebhookpayload)中获取一个示例 JSON 负载。
 
 要测试集成，可以声明一个演练（drill）incident：点击 **+ Drill**，或在聊天工具里输入 “`/incident drill something went wrong`”。
 
@@ -144,7 +144,7 @@ incident 上的标签可以是任意字符串，有些团队使用分组值（�
 
 #### 第 2 步：在 OnCall 中创建 Webhook 集成
 
-为了让 [Grafana OnCall](/products/cloud/oncall/?pg=blog&plcmt=body-txt) 接收 webhook，你必须先启用它并拿到一个唯一 URL。
+为了让 [Grafana OnCall](https://grafana.com/products/cloud/oncall/?pg=blog&plcmt=body-txt) 接收 webhook，你必须先启用它并拿到一个唯一 URL。
 
 1. 进入 **OnCall > Integrations**。
 2. 点击 **+ New integration to receive alerts**。
@@ -216,9 +216,9 @@ incident 上的标签可以是任意字符串，有些团队使用分组值（�
 
 你的团队有自己的工作流和独特的工具组合，这会让采用新工具变得费力。Grafana Incident 的 API 与 webhook 让你完整掌握事件管理流程，能够集成合适的工具，把那些苦活进一步自动化掉。
 
-你可以现在就前往 [Grafana Incident API 文档](/docs/grafana-cloud/incident/api/?pg=introducing-powerful-apis-and-webhooks-for-grafana-incident&plcmt=in-text)开始使用。如果有任何疑问或需要帮助，请通过 [Grafana Incident 社区 GitHub 仓库](https://github.com/grafana/incident-community)联系我们。
+你可以现在就前往 [Grafana Incident API 文档](https://grafana.com/docs/grafana-cloud/incident/api/?pg=introducing-powerful-apis-and-webhooks-for-grafana-incident&plcmt=in-text)开始使用。如果有任何疑问或需要帮助，请通过 [Grafana Incident 社区 GitHub 仓库](https://github.com/grafana/incident-community)联系我们。
 
-*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
+*Grafana Cloud 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**！*
 
 ---
 

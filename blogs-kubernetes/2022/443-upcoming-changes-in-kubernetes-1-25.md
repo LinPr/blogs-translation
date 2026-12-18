@@ -26,7 +26,7 @@
 
 ## Kubernetes API 的移除与弃用流程
 
-Kubernetes 项目对特性有一份[记录完备的弃用策略](/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一个 API 的更新、稳定版本可用时才可被弃用；每个稳定性级别的 API 都有最短存活期。被弃用的 API 是指已经标记为将在未来某个 Kubernetes 版本中移除的 API；在真正被移除之前（距弃用至少一年），它仍然可以正常工作，但使用时会显示警告。被移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
+Kubernetes 项目对特性有一份[记录完备的弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)。该策略规定：稳定 API 只有在同一个 API 的更新、稳定版本可用时才可被弃用；每个稳定性级别的 API 都有最短存活期。被弃用的 API 是指已经标记为将在未来某个 Kubernetes 版本中移除的 API；在真正被移除之前（距弃用至少一年），它仍然可以正常工作，但使用时会显示警告。被移除的 API 在当前版本中不再可用，此时你必须迁移到替代方案。
 
 - 正式发布（GA）或稳定的 API 版本可以被标记为弃用，但不能在 Kubernetes 的同一个大版本内被移除。
 - Beta 或预发布 API 版本在被弃用后，必须继续支持 3 个发布版本。
@@ -36,7 +36,7 @@ Kubernetes 项目对特性有一份[记录完备的弃用策略](/docs/reference
 
 ## 关于 PodSecurityPolicy 的说明
 
-在 Kubernetes v1.25 中，我们将在 [v1.21 弃用 PodSecurityPolicy](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/) 之后正式移除它。PodSecurityPolicy 曾忠实地为我们服务，但它复杂且常常令人困惑的用法迫使我们做出改变，而这些改变不幸地属于破坏性变更。为了解决这个问题，我们用一个替代方案来取代它：Pod Security Admission，它也会在这个版本中转为 stable。如果你目前依赖 PodSecurityPolicy，请按照[迁移到 Pod Security Admission](/docs/tasks/configure-pod-container/migrate-from-psp/) 的说明操作。
+在 Kubernetes v1.25 中，我们将在 [v1.21 弃用 PodSecurityPolicy](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/) 之后正式移除它。PodSecurityPolicy 曾忠实地为我们服务，但它复杂且常常令人困惑的用法迫使我们做出改变，而这些改变不幸地属于破坏性变更。为了解决这个问题，我们用一个替代方案来取代它：Pod Security Admission，它也会在这个版本中转为 stable。如果你目前依赖 PodSecurityPolicy，请按照[迁移到 Pod Security Admission](https://kubernetes.io/docs/tasks/configure-pod-container/migrate-from-psp/) 的说明操作。
 
 ## Kubernetes v1.25 的重大变更
 
@@ -46,8 +46,7 @@ Kubernetes 项目对特性有一份[记录完备的弃用策略](/docs/reference
 
 把 in-tree 卷插件迁移到树外 CSI 驱动的工作仍在继续，核心的 CSI Migration 特性在 v1.25 转为 GA。这是彻底移除 in-tree 卷插件的重要一步。
 
-{{< figure src="/images/posts/kubernetes/443-upcoming-changes-in-kubernetes-1-25/01-in-tree-vs-csi.svg"
-    caption="in-tree 插件与树外 CSI 驱动的差别：前者与 Kubernetes 共享代码库和发版节奏，后者通过 gRPC 独立交付，这正是 CSI Migration 想换掉的那层耦合。" >}}
+![in-tree 插件与树外 CSI 驱动的差别：前者与 Kubernetes 共享代码库和发版节奏，后者通过 gRPC 独立交付，这正是 CSI Migration 想换掉的那层耦合。](/images/posts/kubernetes/443-upcoming-changes-in-kubernetes-1-25/01-in-tree-vs-csi.svg)
 
 > 💡 **译注**：为什么「插件在不在主仓库」值得单独拿出来讲？因为 in-tree 卷插件的代码和 kube-controller-manager、kubelet 编译在一起，一个插件的 bug 只能靠发一个 Kubernetes 补丁版本来修，存储厂商也没法让自己的驱动和产品版本对齐。CSI 把这条边界切在 gRPC 接口上：驱动可以独立发版、独立修 bug，Kubernetes 只需要保证接口兼容。CSI Migration 做的就是给还没搬走的 in-tree 插件加一层翻译，让旧 API 的调用被转成 CSI 调用——所以它必须先 GA，in-tree 代码才有可能删干净。
 
@@ -75,7 +74,7 @@ Kubernetes 项目对特性有一份[记录完备的弃用策略](/docs/reference
 
 ## 展望
 
-官方公布的 [Kubernetes 1.26 计划移除的 API 清单](/docs/reference/using-api/deprecation-guide/#v1-26)是：
+官方公布的 [Kubernetes 1.26 计划移除的 API 清单](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-26)是：
 
 - Beta 阶段的 FlowSchema 和 PriorityLevelConfiguration API（`flowcontrol.apiserver.k8s.io/v1beta1`）
 - Beta 阶段的 HorizontalPodAutoscaler API（`autoscaling/v2beta2`）
@@ -90,7 +89,7 @@ Kubernetes 项目对特性有一份[记录完备的弃用策略](/docs/reference
 - [Kubernetes 1.24](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.24.md#deprecation)
 - 随 [Kubernetes 1.25](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.25.md#deprecation) 一起到来的弃用项，我们会在该版本的 CHANGELOG 中正式通告。
 
-关于弃用与移除流程的更多信息，请参阅 Kubernetes 官方的[弃用策略](/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
+关于弃用与移除流程的更多信息，请参阅 Kubernetes 官方的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-parts-of-the-api)文档。
 
 ---
 

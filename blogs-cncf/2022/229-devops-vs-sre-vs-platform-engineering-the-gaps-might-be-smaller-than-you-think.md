@@ -48,7 +48,7 @@
 
 下图是这条因果链的完整走向——复杂度从哪里来、在哪个环节断掉、以及平台团队为什么被当作解法：
 
-{{< figure src="/images/posts/cncf/229-devops-vs-sre-vs-platform-engineering-the-gaps-might-be-smaller-than-you-think/01-causal-chain.svg" caption="认知负荷上升后，DevOps 左移与 SRE 在实践中常常落成影子运维与假 SRE；内部平台团队把复杂度收进 IDP，才能同时满足「更高稳定性」和「you build, you run it」。" >}}
+![认知负荷上升后，DevOps 左移与 SRE 在实践中常常落成影子运维与假 SRE；内部平台团队把复杂度收进 IDP，才能同时满足「更高稳定性」和「you build, you run it」。](/images/posts/cncf/229-devops-vs-sre-vs-platform-engineering-the-gaps-might-be-smaller-than-you-think/01-causal-chain.svg)
 
 ## 假 SRE
 

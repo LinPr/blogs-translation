@@ -36,7 +36,7 @@ kubelet 通过 gRPC 框架、经 Unix socket 与容器运行时（或该运行�
 
 下图是这层关系——kubelet 不再感知具体运行时，只认两个 gRPC 服务：
 
-{{< figure src="/images/posts/kubernetes/128-container-runtime-interface-cri-in-kubernetes/01-fanout.svg" caption="CRI 把「kubelet 与运行时之间怎么说话」固定成 gRPC 协议：同一份 kubelet 二进制可以对接 Docker、cri-o、rktlet 或 frakti，差别只在于各 shim 对 PodSandbox 的解释。" >}}
+![CRI 把「kubelet 与运行时之间怎么说话」固定成 gRPC 协议：同一份 kubelet 二进制可以对接 Docker、cri-o、rktlet 或 frakti，差别只在于各 shim 对 PodSandbox 的解释。](/images/posts/kubernetes/128-container-runtime-interface-cri-in-kubernetes/01-fanout.svg)
 
 protocol buffers [API](https://github.com/kubernetes/kubernetes/blob/release-1.5/pkg/kubelet/api/v1alpha1/runtime/api.proto) 包含两个 gRPC 服务：`ImageService` 和 `RuntimeService`。`ImageService` 提供从仓库拉取镜像、检查镜像、删除镜像的 RPC。`RuntimeService` 包含管理 Pod 与容器生命周期的 RPC，以及与容器交互的调用（exec/attach/port-forward）。一个同时管理镜像与容器的单体容器运行时（例如 Docker 和 rkt）可以通过单个 socket 同时提供这两个服务。socket 可以在 kubelet 中通过 `--container-runtime-endpoint` 和 `--image-service-endpoint` 两个 flag 设置。
 

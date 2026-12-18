@@ -28,7 +28,7 @@
 
 把 [ClickStack](https://clickhouse.com/docs/use-cases/observability/clickstack/overview)（一个 ClickHouse 原生的可观测性后端）与 [Odigos](https://odigos.io/)（一个零代码的 OpenTelemetry 埋点平台）组合起来，就能消除这些缺口。两者合力，让「快速、一致、大规模地采集分布式系统里的高质量遥测」成为可能。
 
-{{< figure src="/images/posts/clickhouse/blog-0708-odigos-full-fidelity-tracing/01-flow.svg" caption="全保真链路的四段：Odigos 用 eBPF 在库级别注入探针，遥测控制面按延迟与错误率调整采样，数据经 OTLP 进入 ClickStack（Collector + ClickHouse），最后由 HyperDX 用 SQL 查询。" >}}
+![全保真链路的四段：Odigos 用 eBPF 在库级别注入探针，遥测控制面按延迟与错误率调整采样，数据经 OTLP 进入 ClickStack（Collector + ClickHouse），最后由 HyperDX 用 SQL 查询。](/images/posts/clickhouse/blog-0708-odigos-full-fidelity-tracing/01-flow.svg)
 
 ## 真正的问题：可观测性缺口 {#the-real-problem-observability-gaps}
 

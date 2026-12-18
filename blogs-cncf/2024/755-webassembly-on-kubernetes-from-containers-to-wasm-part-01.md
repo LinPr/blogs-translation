@@ -48,8 +48,7 @@ WebAssembly 从设计之初就是为了解决 JavaScript 的性能问题。借�
 
 下表是 WebAssembly 与容器的详细对比，可作参考：[WebAssembly vs Linux Container](https://wasmedge.org/wasm_linux_container/)。
 
-{{< figure src="/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/01-container-vs-wasm.svg"
-    caption="容器与 Wasm 的取舍对照：启动速度、镜像体积、隔离模型、可移植性四项同时改善，代价是系统接口要靠 WASI 补齐、生态成熟度不及 OCI。" >}}
+![容器与 Wasm 的取舍对照：启动速度、镜像体积、隔离模型、可移植性四项同时改善，代价是系统接口要靠 WASI 补齐、生态成熟度不及 OCI。](/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/01-container-vs-wasm.svg)
 
 ## 在 Linux 容器里运行 Wasm 模块
 
@@ -68,8 +67,7 @@ WebAssembly 从设计之初就是为了解决 JavaScript 的性能问题。借�
 
 下图是这两层的分工，以及 Wasm 运行时在其中的落点。
 
-{{< figure src="/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/02-runtime-layers.svg"
-    caption="容器运行时的两层分工：高层运行时负责镜像的拉取、解包与 config.json 生成，低层运行时只负责隔离并启动进程；Wasm 运行时要么被低层运行时内置，要么由 shim 直接接管。" >}}
+![容器运行时的两层分工：高层运行时负责镜像的拉取、解包与 config.json 生成，低层运行时只负责隔离并启动进程；Wasm 运行时要么被低层运行时内置，要么由 shim 直接接管。](/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/02-runtime-layers.svg)
 
 我们可以在低层和高层容器运行时上都开启 Wasm 支持。
 
@@ -91,8 +89,7 @@ WebAssembly 正在推动第三波云计算浪潮。作为容器编排领域事�
 
 下图说明 `RuntimeClass` 在调度中的位置。
 
-{{< figure src="/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/03-runtimeclass-scheduling.svg"
-    caption="RuntimeClass 只声明 handler 名字与节点约束：Pod 通过 runtimeClassName 选中它，kubelet 再要求节点上注册了同名 handler，否则容器起不来。" >}}
+![RuntimeClass 只声明 handler 名字与节点约束：Pod 通过 runtimeClassName 选中它，kubelet 再要求节点上注册了同名 handler，否则容器起不来。](/images/posts/cncf/755-webassembly-on-kubernetes-from-containers-to-wasm-part-01/03-runtimeclass-scheduling.svg)
 
 要在 Kubernetes 节点上开启 Wasm 支持，可以用 `Kwasm` Operator 把这个过程自动化，而不必手工安装带 Wasm 运行时库的容器运行时。[Kwasm](https://kwasm.sh/) 是一个 Kubernetes Operator，能自动为你的 Kubernetes 节点添加 WebAssembly 支持。该 Operator 通过 *[kwasm-node-installer](https://github.com/KWasm/kwasm-node-installer)* 项目来修改底层 Kubernetes 节点。
 

@@ -20,9 +20,9 @@
 
 ---
 
-看[负载测试](/load-testing/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)结果时，你应该先看主图——从这张图里能读出非常多的信息。
+看[负载测试](https://grafana.com/load-testing/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)结果时，你应该先看主图——从这张图里能读出非常多的信息。
 
-默认情况下我们会画两个指标：虚拟用户数（VUs）和虚拟用户加载时间（VU load time）。按定义，VU load time 衡量的是一个虚拟用户在执行分配给它的用户场景时，完成一轮迭代内所有 HTTP 请求所需的时长。如果你用[负载测试工具](/load-testing/load-testing-tools/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)跑一个简单的 URL 测试，结果大概是毫秒级；如果你用我们的 Chrome 扩展录制了一段长流程，那你看到的可能是分钟级。
+默认情况下我们会画两个指标：虚拟用户数（VUs）和虚拟用户加载时间（VU load time）。按定义，VU load time 衡量的是一个虚拟用户在执行分配给它的用户场景时，完成一轮迭代内所有 HTTP 请求所需的时长。如果你用[负载测试工具](https://grafana.com/load-testing/load-testing-tools/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)跑一个简单的 URL 测试，结果大概是毫秒级；如果你用我们的 Chrome 扩展录制了一段长流程，那你看到的可能是分钟级。
 
 ## 找趋势
 
@@ -40,7 +40,7 @@
 
 我们的 VU 都是「超常发挥型选手」：你让它每秒发 100 万个请求，它真的会去试（然后惨烈失败——可怜的小虚拟用户）。最常见的情形是脚本写得太激进，或者测试的 VUs 数量太大。小毛病正是这样长成大问题的。（听起来是不是有点像你正在对自己系统做的测试？）
 
-如果你发现压测机被过度使用，最好先停下来退一步，重新分析脚本和/或测试配置。因为踩进这个坑实在不算难，我们把相关最佳实践写在知识库里了，见[这里](/docs/k6/latest/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)。
+如果你发现压测机被过度使用，最好先停下来退一步，重新分析脚本和/或测试配置。因为踩进这个坑实在不算难，我们把相关最佳实践写在知识库里了，见[这里](https://grafana.com/docs/k6/latest/?pg=how-to-read-your-load-testing-reports&plcmt=in-text)。
 
 ### 各个指标分别看什么
 
@@ -64,7 +64,7 @@ URL 标签页会列出测试期间请求过的每一个资源。有没有哪个 
 
 下图示意 load time 这条曲线究竟由哪些段拼成——这也是为什么「只看总时长」不足以定位问题：
 
-{{< figure src="/images/posts/grafana/075-how-to-read-your-load-testing-reports/01-flow.svg" caption="VU load time 是一个虚拟用户跑完一轮迭代内全部 HTTP 请求的耗时总和；带宽走平、SUT 资源打满、下游慢查询，任何一段变长都会把总时长顶起来，所以必须再往下钻到 URL 和 Pages 维度。" >}}
+![VU load time 是一个虚拟用户跑完一轮迭代内全部 HTTP 请求的耗时总和；带宽走平、SUT 资源打满、下游慢查询，任何一段变长都会把总时长顶起来，所以必须再往下钻到 URL 和 Pages 维度。](/images/posts/grafana/075-how-to-read-your-load-testing-reports/01-flow.svg)
 
 ## 结论
 
@@ -72,7 +72,7 @@ URL 标签页会列出测试期间请求过的每一个资源。有没有哪个 
 
 测试愉快！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。* *[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 Grafana k6 与性能测试最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的付费方案。* *[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 > 💡 **译注**：这篇文章写于 2018 年，当时 Grafana Labs 还没收购 k6（收购发生在 2021 年），所以文中的 load testing 产品叫 Load Impact，而文末指向 Grafana Cloud 的链接是后来回填的。理解这一点很重要——文中「主图只画 VUs 和 VU load time」正是 Load Impact / k6 那套模型的默认视图：一个 VU 反复执行 `default` 函数，`http_req_duration` 累加成一轮迭代的耗时。今天在 k6 里对应的指标名是 `vus`、`http_req_duration`、`http_req_failed`，而「load gen 健康度超过 50% 就要警惕」这条经验依然成立：压测机 CPU 打满会让脚本里的等待时间被拉长，测出来的就不是被测系统的延迟，而是压测机自己的排队。
 

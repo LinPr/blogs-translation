@@ -50,8 +50,7 @@
 
 无论你已经是 Controller 的爱好者，还是只想弄明白大家在热议什么，都可以看看 [kubebuilder 仓库](https://github.com/kubernetes-sigs/kubebuilder)，或者翻一翻 [kubebuilder book](https://book.kubebuilder.io) 里的示例，了解构建 Controller 有多简单轻松。
 
-{{< figure src="/images/posts/kubernetes/234-introducing-kubebuilder-an-sdk-for-building-kubernetes-apis-using-crds/01-scaffold-flow.svg"
-    caption="kubebuilder 的开发与发布流程：init、create api、make install & make run 三步得到可运行的 Controller，再用 docker-build / docker-push / deploy 三步把 API 交给集群；RBAC、集成测试、Dockerfile、Makefile 都由脚手架生成。" >}}
+![kubebuilder 的开发与发布流程：init、create api、make install & make run 三步得到可运行的 Controller，再用 docker-build / docker-push / deploy 三步把 API 交给集群；RBAC、集成测试、Dockerfile、Makefile 都由脚手架生成。](/images/posts/kubernetes/234-introducing-kubebuilder-an-sdk-for-building-kubernetes-apis-using-crds/01-scaffold-flow.svg)
 
 > 💡 **译注**：为什么这件事值得单独做一个 SDK？因为「写一个 Controller」的难点从来不是那几十行 `Reconcile` 逻辑，而是它周围的一整圈配套：如何把 CRD 装进集群、如何为 Controller 生成最小权限的 RBAC、如何写集成测试、如何把镜像构建进部署流程。这些环节每一个都不难，但每一个都容易做错，且做错之后往往以「权限不足」「测试跑不起来」这类间接症状暴露。Kubebuilder 的价值在于把这些「周边」变成脚手架的一部分：它替你做了一遍被 Kubernetes 核心 API 验证过的选择，于是你可以只关心业务逻辑，而不是 API machinery 的细节。
 

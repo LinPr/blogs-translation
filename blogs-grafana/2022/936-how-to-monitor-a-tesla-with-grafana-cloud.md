@@ -21,7 +21,7 @@
 
 ---
 
-我加入 Grafana Labs 的主要原因之一，是 Grafana 能覆盖的使用场景和目标实在太广。你不仅可以用它[监控 Kubernetes 环境](/solutions/kubernetes/?pg=blog&plcmt=body-txt?)，或者在同一个视图里同时看 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 的指标、[Jaeger](/go/webinar/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt) 的 trace、[Elasticsearch](/blog/2021/07/29/how-were-working-with-the-elastic-team-to-make-the-elasticsearch-data-source-for-grafana-even-more-powerful/?pg=blog&plcmt=body-txt) 的日志；它还能帮你[维持一个蜂群的健康](/go/grafanaconline/2020/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?pg=blog&plcmt=body-txt)，或者[跑 Doom](/blog/2022/03/31/can-grafana-run-doom/?pg=blog&plcmt=body-txt)。秉持 Grafana 所信奉的 Big Tent 哲学（我们那档新[播客](/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=blog&plcmt=body-txt)的名字也来源于此），可能性是无穷的。
+我加入 Grafana Labs 的主要原因之一，是 Grafana 能覆盖的使用场景和目标实在太广。你不仅可以用它[监控 Kubernetes 环境](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt?)，或者在同一个视图里同时看 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 的指标、[Jaeger](https://grafana.com/go/webinar/introduction-to-distributed-tracing/?pg=blog&plcmt=body-txt) 的 trace、[Elasticsearch](https://grafana.com/blog/2021/07/29/how-were-working-with-the-elastic-team-to-make-the-elasticsearch-data-source-for-grafana-even-more-powerful/?pg=blog&plcmt=body-txt) 的日志；它还能帮你[维持一个蜂群的健康](https://grafana.com/go/grafanaconline/2020/whats-the-bee-weather-how-to-correct-particulate-matter-readings-in-grafana-of-course/?pg=blog&plcmt=body-txt)，或者[跑 Doom](https://grafana.com/blog/2022/03/31/can-grafana-run-doom/?pg=blog&plcmt=body-txt)。秉持 Grafana 所信奉的 Big Tent 哲学（我们那档新[播客](https://grafana.com/blog/2022/04/04/welcome-to-grafanas-big-tent-a-podcast-about-people-community-tech-and-tools-around-observability/?pg=blog&plcmt=body-txt)的名字也来源于此），可能性是无穷的。
 
 这也正是本文的灵感来源。
 
@@ -33,7 +33,7 @@
 
 现在我想把这段经验分享给现在或未来的 Tesla 车主。
 
-（如果想看另一种用 Grafana 分析电动车数据的做法，[可以看看 Ed Welch 是怎么折腾他的 Nissan Leaf 的](/go/grafanaconline/2020/nissan-leaf-cloud-all-the-things/?pg=blog&plcmt=body-txt)。）
+（如果想看另一种用 Grafana 分析电动车数据的做法，[可以看看 Ed Welch 是怎么折腾他的 Nissan Leaf 的](https://grafana.com/go/grafanaconline/2020/nissan-leaf-cloud-all-the-things/?pg=blog&plcmt=body-txt)。）
 
 ## 你需要准备什么
 
@@ -49,13 +49,13 @@
 
 另外还需要：
 
-- 一个 [Grafana Cloud 账号](/products/cloud/?pg=blog&plcmt=body-txt)
-- [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)（装在树莓派本地）
+- 一个 [Grafana Cloud 账号](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)
+- [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)（装在树莓派本地）
 - 这个 [teslafi_exporter](https://github.com/neredera/teslafi_exporter)
 
 ## 第 1 步：在 Grafana Cloud 上准备好 Grafana 和 Prometheus
 
-首先，在 Grafana Cloud 上开一个账号，这样才能可视化 Tesla 的数据。（已有账号可以跳过；没有的话，[在这里免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
+首先，在 Grafana Cloud 上开一个账号，这样才能可视化 Tesla 的数据。（已有账号可以跳过；没有的话，[在这里免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。）
 
 等 Grafana Cloud 里的 Prometheus 和 Grafana 都跑起来了，就可以专心搞树莓派和 TeslaFi 的数据采集了。
 
@@ -63,8 +63,7 @@
 
 如下图所示，你还需要在 Pi 上跑一个 Prometheus 实例。数据先落到本机实例，再通过 `remote_write` 发到 Grafana Cloud 里那个更大、高可用、更稳定的 Prometheus 实例。
 
-{{< figure src="/images/posts/grafana/936-how-to-monitor-a-tesla-with-grafana-cloud/01-metrics-path.svg"
-    caption="数据路径：TeslaFi 轮询车辆状态并通过 HTTP 暴露指标，Pi 上的 Prometheus 抓取 exporter 的 9998 端口，再用 remote_write 把样本推给 Grafana Cloud 的 Prometheus，Grafana 从云端查询出图。Pi 只承担采集与转发，不落长期存储。" >}}
+![数据路径：TeslaFi 轮询车辆状态并通过 HTTP 暴露指标，Pi 上的 Prometheus 抓取 exporter 的 9998 端口，再用 remote_write 把样本推给 Grafana Cloud 的 Prometheus，Grafana 从云端查询出图。Pi 只承担采集与转发，不落长期存储。](/images/posts/grafana/936-how-to-monitor-a-tesla-with-grafana-cloud/01-metrics-path.svg)
 
 先要能通过 ssh 或直接操作访问 Pi 的命令行。我的 Pi 没有接有线键盘和外接显示器，所以是用 headless 方式配好 ssh 的。我是照着[这篇文章](https://desertbot.io/blog/headless-raspberry-pi-3-bplus-ssh-wifi-setup)弄起来的。
 
@@ -227,7 +226,7 @@ remote_write:
     password: your_password_here
 ```
 
-要拿到 `remote_write` 段所需的 url、用户名和密码，请进入 Cloud 管理后台：**[https://grafana.com/orgs/your_org_name_here](/orgs/your_org_name_here?pg=how-to-monitor-a-tesla-with-grafana-cloud&plcmt=in-text)**
+要拿到 `remote_write` 段所需的 url、用户名和密码，请进入 Cloud 管理后台：**[https://grafana.com/orgs/your_org_name_here](https://grafana.com/orgs/your_org_name_here?pg=how-to-monitor-a-tesla-with-grafana-cloud&plcmt=in-text)**
 
 *原文配图：Cloud 管理后台里的 Prometheus 实例详情入口。*
 
@@ -297,7 +296,7 @@ sudo systemctl status teslafi_exporter.service
 
 感谢阅读。如果有问题，可以在 GitHub（@stewam7）或 Twitter（@stew_grafana）上找我。
 
-*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最简单的方式。我们提供慷慨的永久免费层，以及适配各种用例的付费方案。[现在就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手 metrics、logs、traces 和仪表盘最简单的方式。我们提供慷慨的永久免费层，以及适配各种用例的付费方案。[现在就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

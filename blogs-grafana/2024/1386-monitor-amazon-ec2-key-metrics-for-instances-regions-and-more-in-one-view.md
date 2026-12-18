@@ -21,13 +21,13 @@ Amazon EC2 是 AWS 上最早提供的服务之一，它推动了云平台进入 
 
 ---
 
-这就是为什么我们很兴奋在 Grafana Cloud 中推出新的 [EC2 监控方案](/docs/grafana-cloud/monitor-infrastructure/aws/monitor-svcs/amazon-ec2/?pg=blog&plcmt=body-txt)。借助最新的 AWS 集成，你可以更快、更容易地开始观测 EC2 实例，而不需要管理和配置本地 agent。
+这就是为什么我们很兴奋在 Grafana Cloud 中推出新的 [EC2 监控方案](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/aws/monitor-svcs/amazon-ec2/?pg=blog&plcmt=body-txt)。借助最新的 AWS 集成，你可以更快、更容易地开始观测 EC2 实例，而不需要管理和配置本地 agent。
 
-本文我们会展示这个新方案的好处 —— 它提供的应用内体验与我们广受欢迎的 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt) 应用类似。我们还会演示如何在几个快速步骤内上手，让你今天就能在 Grafana Cloud 里开始监控 AWS 计算实例。
+本文我们会展示这个新方案的好处 —— 它提供的应用内体验与我们广受欢迎的 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt) 应用类似。我们还会演示如何在几个快速步骤内上手，让你今天就能在 Grafana Cloud 里开始监控 AWS 计算实例。
 
 ## 为什么应该用新的 EC2 监控方案
 
-这个聚焦 EC2 的新方案是用 [Grafana Scenes](/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=blog&plcmt=body-txt) 构建的，它提供更多「有主见」的体验，帮你：
+这个聚焦 EC2 的新方案是用 [Grafana Scenes](https://grafana.com/blog/2023/09/12/grafana-scenes-is-generally-available-start-building-highly-interactive-apps-today/?pg=blog&plcmt=body-txt) 构建的，它提供更多「有主见」的体验，帮你：
 
 - 聚焦不同场景下的优先指标（并屏蔽那些对你的目标不那么重要的指标噪声）
 - 以更易消化的方式查看几十到几千个实例
@@ -74,7 +74,7 @@ Overview 标签给你所有账户、所有区域中全部实例的鸟瞰视图�
 
 做法是遵循以下步骤：
 
-1. 登录你的 Grafana Cloud 账号。如果你还没有，可以[今天注册一个永久免费账号](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
+1. 登录你的 Grafana Cloud 账号。如果你还没有，可以[今天注册一个永久免费账号](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。
 2. 导航到 Connections 页面，然后点击 **Add new connection**
 3. 搜索「AWS」并点击 AWS 卡片
 4. 选择 CloudWatch metrics 选项
@@ -94,7 +94,7 @@ Overview 标签给你所有账户、所有区域中全部实例的鸟瞰视图�
 
 新的 EC2 方案现已面向 Grafana Cloud 提供，今天就来试试！也请告诉我们你的想法；到我们的 [Grafana Labs Community Slack](https://app.slack.com/client/T05675Y01/C05675Y4F) 的 #Integrations 频道分享你的看法。
 
-如果你想监控其他环境，可以看看我们的[方案页面](/solutions/?pg=blog&plcmt=body-txt)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台，包括更多监控几十种 AWS 服务的方式。在 Grafana Labs，我们有「大帐篷」哲学 —— 在尽可能多的数据源与环境之间提供一致的体验，我们也会持续扩展方案以满足社区需求。
+如果你想监控其他环境，可以看看我们的[方案页面](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)，那里列出了我们能用 Grafana Cloud 帮你可视化与监控的其他工具与平台，包括更多监控几十种 AWS 服务的方式。在 Grafana Labs，我们有「大帐篷」哲学 —— 在尽可能多的数据源与环境之间提供一致的体验，我们也会持续扩展方案以满足社区需求。
 
 下图示意这套方案的数据采集路径与应用内视图的关系：
 
@@ -124,7 +124,7 @@ Overview 标签给你所有账户、所有区域中全部实例的鸟瞰视图�
 
 > 💡 **译注**：文中反复出现 opinionated 一词，在 Grafana 语境里指「官方已经替你决定好查询、面板布局和阈值」的预置体验，相对于「给你一个空白 dashboard 自己搭」。这类视图的好处是开箱即用，代价是灵活性受限，所以文末提到仍可下钻查看全部可用指标。另外 scrape job 是 Grafana Cloud 中「一组按固定间隔从数据源拉取指标的配置」的说法，与 Prometheus 的 scrape config 概念一致。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手 metrics、logs、traces、dashboard 等能力最省事的方式。我们提供慷慨的永久免费套餐以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

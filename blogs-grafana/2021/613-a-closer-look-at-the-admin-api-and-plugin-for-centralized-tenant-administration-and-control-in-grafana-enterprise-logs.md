@@ -20,15 +20,15 @@
 
 ---
 
-继我们[推出 Grafana Enterprise Logs](/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/)之后——它是 [Grafana Enterprise Stack](/products/enterprise/) 的最新成员——这次我们来深入看看它的一个关键特性：admin API 与 admin 插件。
+继我们[推出 Grafana Enterprise Logs](https://grafana.com/blog/2021/02/17/introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution/)之后——它是 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/) 的最新成员——这次我们来深入看看它的一个关键特性：admin API 与 admin 插件。
 
-[Grafana Loki](/oss/loki/) 是 Grafana Labs 的日志聚合项目，也是 Grafana Enterprise Logs（GEL）的地基。Loki 支持多租户的方式，是让客户端通过请求头传入 tenant ID，从而把进来的数据或查询路由到该租户的数据、并且只路由到该租户的数据。Loki 之所以这样设计，是为了灵活，这与它的姊妹项目 [Cortex](/oss/cortex/) 一脉相承。
+[Grafana Loki](https://grafana.com/oss/loki/) 是 Grafana Labs 的日志聚合项目，也是 Grafana Enterprise Logs（GEL）的地基。Loki 支持多租户的方式，是让客户端通过请求头传入 tenant ID，从而把进来的数据或查询路由到该租户的数据、并且只路由到该租户的数据。Loki 之所以这样设计，是为了灵活，这与它的姊妹项目 [Cortex](https://grafana.com/oss/cortex/) 一脉相承。
 
 和 Loki 一样，Grafana Enterprise Logs 开箱即支持多租户，而且我们把集中式的租户管理与控制直接做进了软件里，让你可以创建租户（在 GEL 里我们称之为 instance），以及控制数据进出这些 instance 的 access policy 与 token。这一切都通过 GEL 暴露的 admin API 完成。这是关键特性之一，能让你免于自己去实现并维护这些防护和能力。很多组织都需要限制或控制对日志数据的访问，而用 API 来做这件事被认为是业界最佳实践。
 
-在 GEL 里，管理员有两种方式配置这些资源：一是直接使用 admin API，配合你所在组织当前用于资源编排的系统（例如 Puppet、Chef、Ansible）；二是使用官方提供的 [Grafana Enterprise Logs 管理插件](/grafana/plugins/grafana-enterprise-logs-app)，它提供接近 GUI 的体验，但底层调用的仍是同一套 API。
+在 GEL 里，管理员有两种方式配置这些资源：一是直接使用 admin API，配合你所在组织当前用于资源编排的系统（例如 Puppet、Chef、Ansible）；二是使用官方提供的 [Grafana Enterprise Logs 管理插件](https://grafana.com/grafana/plugins/grafana-enterprise-logs-app)，它提供接近 GUI 的体验，但底层调用的仍是同一套 API。
 
-如果你用过 [Grafana Enterprise Metrics](/products/enterprise/metrics/) 的 admin API，这套 API 会让你觉得非常熟悉。Grafana 插件暴露的 HTTP 端点可以创建 **instance**（租户）、**access policy** 和 **token**，此外还有其它能力。下面看看这三者分别怎么创建。
+如果你用过 [Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/) 的 admin API，这套 API 会让你觉得非常熟悉。Grafana 插件暴露的 HTTP 端点可以创建 **instance**（租户）、**access policy** 和 **token**，此外还有其它能力。下面看看这三者分别怎么创建。
 
 ## Instance
 
@@ -77,7 +77,7 @@ POST /admin/api/v1/accesspolicies
 
 ## Token
 
-有了 instance 和 access policy，终于可以创建 token 了。用这条 `team-a-read-and-write-ap` access policy 创建的 token，可以在 Grafana 里读取这个 instance 的数据，因为它带有 `logs:read` scope。同样的 token 也可以用来把数据写进这个 instance——借助 [Grafana Agent](/docs/grafana-cloud/agent/) 或 [promtail](/docs/loki/latest/clients/promtail/)（独立的 Loki 客户端），因为关联的 access policy 同时具备 `logs:write` scope。
+有了 instance 和 access policy，终于可以创建 token 了。用这条 `team-a-read-and-write-ap` access policy 创建的 token，可以在 Grafana 里读取这个 instance 的数据，因为它带有 `logs:read` scope。同样的 token 也可以用来把数据写进这个 instance——借助 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/) 或 [promtail](https://grafana.com/docs/loki/latest/clients/promtail/)（独立的 Loki 客户端），因为关联的 access policy 同时具备 `logs:write` scope。
 
 ```
 POST /admin/api/v1/tokens
@@ -106,7 +106,7 @@ POST /admin/api/v1/tokens
 
 或者在 UI 里完成这一步。
 
-{{< figure src="/images/posts/grafana/613-a-closer-look-at-the-admin-api-and-plugin-for-centralized-tenant-administration-and-control-in-grafana-enterprise-logs/01-tenant-chain.svg" caption="GEL 的授权链：token 只是凭据，它绑定到某条 access policy，policy 的 realms 指向具体 instance、scopes 决定能读还是能写，客户端自始至终只持有 token。" >}}
+![GEL 的授权链：token 只是凭据，它绑定到某条 access policy，policy 的 realms 指向具体 instance、scopes 决定能读还是能写，客户端自始至终只持有 token。](/images/posts/grafana/613-a-closer-look-at-the-admin-api-and-plugin-for-centralized-tenant-administration-and-control-in-grafana-enterprise-logs/01-tenant-chain.svg)
 
 > 💡 **译注**：为什么要把 token 和 access policy 拆成两层，而不是直接给 token 配权限？因为两者的变化频率完全不同。权限定义（能读哪些 instance、读还是写、什么时候过期）属于策略，改动要走变更评审、要能审计；而凭据属于消耗品，会随 CI 流水线重建、随人员流动轮换、随泄露嫌疑作废。分成两层之后，轮换 token 只要重新 POST 一次 tokens 端点，权限一行都不用动；反过来调整权限，也不必去追查哪些客户端手里还攥着旧凭据。这也是所有成熟权限系统的共同形状——AWS 的 IAM policy 与 access key、Kubernetes 的 Role 与 ServiceAccount 的 token，都是同一个思路。
 
@@ -139,7 +139,7 @@ loki:
 
 ## 了解更多
 
-想更深入地了解 Grafana Enterprise Logs，记得报名 3 月 18 日的网络研讨会[「Grafana Enterprise Logs: Logging with security and scale」](/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/)。你也可以[在文档里读到更多关于 GEL 的内容](/docs/enterprise-logs/latest/)，如果想试用，欢迎[联系我们](/contact?about=grafana-enterprise-logs)。
+想更深入地了解 Grafana Enterprise Logs，记得报名 3 月 18 日的网络研讨会[「Grafana Enterprise Logs: Logging with security and scale」](https://grafana.com/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale/)。你也可以[在文档里读到更多关于 GEL 的内容](https://grafana.com/docs/enterprise-logs/latest/)，如果想试用，欢迎[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs)。
 
 ---
 

@@ -22,20 +22,20 @@
 
 很难想出一个 Grafana *从未*被用过的场景。
 
-- 可视化[智慧城市 IoT 设备](/blog/2022/08/08/monitoring-smart-city-iot-devices-with-grafana-and-grafana-loki-inside-the-fuelics-observability-stack/?pg=blog&plcmt=body-txt)的数据？可以。
-- 监控[一条宠物蟒蛇](/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=blog&plcmt=body-txt)？嘶——可以。
-- 帮 1.27 亿人[找到他们的医疗服务](/blog/2022/10/26/reduce-mttr-and-improve-ux-with-grafana-enterprise-inside-optums-observability-stack/?pg=blog&plcmt=body-txt)？做过。
-- 追踪[一份酸面团酵母](/blog/2022/06/09/how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud/?pg=blog&plcmt=body-txt)？做过。
-- 照护[年长的亲人](/blog/2022/03/16/taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/?pg=blog&plcmt=body-txt)？当然。
+- 可视化[智慧城市 IoT 设备](https://grafana.com/blog/2022/08/08/monitoring-smart-city-iot-devices-with-grafana-and-grafana-loki-inside-the-fuelics-observability-stack/?pg=blog&plcmt=body-txt)的数据？可以。
+- 监控[一条宠物蟒蛇](https://grafana.com/blog/2022/09/09/monitoring-a-pet-python-with-grafana/?pg=blog&plcmt=body-txt)？嘶——可以。
+- 帮 1.27 亿人[找到他们的医疗服务](https://grafana.com/blog/2022/10/26/reduce-mttr-and-improve-ux-with-grafana-enterprise-inside-optums-observability-stack/?pg=blog&plcmt=body-txt)？做过。
+- 追踪[一份酸面团酵母](https://grafana.com/blog/2022/06/09/how-to-monitor-a-sourdough-starter-with-prometheus-and-grafana-cloud/?pg=blog&plcmt=body-txt)？做过。
+- 照护[年长的亲人](https://grafana.com/blog/2022/03/16/taking-care-of-your-loved-ones-with-grafana-and-other-open-source-solutions/?pg=blog&plcmt=body-txt)？当然。
 - NASA 的 [Astra 发射](https://www.youtube.com/watch?v=kr5eccZdIyk&t=6363s)？Houston，我们有一块 Grafana 实例。
 
-2013 年 12 月，Torkel Ödegaard 用第一次提交[启动了 Grafana 开源项目](/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=blog&plcmt=body-txt)，他说：「我的目标是让时间序列数据触达更广泛的受众，让搭建仪表盘更容易，让图表和仪表盘更具交互性。」
+2013 年 12 月，Torkel Ödegaard 用第一次提交[启动了 Grafana 开源项目](https://grafana.com/blog/2019/10/04/grafana-labs-at-5-how-we-got-here-and-where-were-going/?pg=blog&plcmt=body-txt)，他说：「我的目标是让时间序列数据触达更广泛的受众，让搭建仪表盘更容易，让图表和仪表盘更具交互性。」
 
 差不多九年、无数次提交之后，[Grafana](https://github.com/grafana/grafana) 现在可以庆祝它的社区变得如此之大：**目前有超过 100 万个活跃的 Grafana 实例在运行！**
 
-「人们通常用 Grafana 来监控 IT 基础设施、服务器、容器、Kubernetes 工作负载。但 Grafana 远远超出了 IT 运维管理的范畴。」Grafana Labs 首席执行官兼联合创始人 Raj Dutt 在 [GrafanaCONline 2022 的主题演讲](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)中说，「我们总是被看到的用例所启发——人们用 Grafana 解决的那些有趣问题，以及[社区]从各种数据库里可视化出来的那些有意思的数据。」
+「人们通常用 Grafana 来监控 IT 基础设施、服务器、容器、Kubernetes 工作负载。但 Grafana 远远超出了 IT 运维管理的范畴。」Grafana Labs 首席执行官兼联合创始人 Raj Dutt 在 [GrafanaCONline 2022 的主题演讲](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt)中说，「我们总是被看到的用例所启发——人们用 Grafana 解决的那些有趣问题，以及[社区]从各种数据库里可视化出来的那些有意思的数据。」
 
-我们的使命是持续以契合广泛用户需求（与好奇心）的方式开发 Grafana，这些用户既包括个人贡献者，也包括跨国集团。在今年的 [Grafana 9 发布](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)中，我们专注于改善 Grafana 的用户体验，让可观测性和数据可视化对每个人都更简单、更易得。而在之后的每一个版本里，我们都在改进功能，让你可以创建并[与更广大的开源社区分享你的所有精彩 Grafana 仪表盘](/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=blog&plcmt=body-txt)。
+我们的使命是持续以契合广泛用户需求（与好奇心）的方式开发 Grafana，这些用户既包括个人贡献者，也包括跨国集团。在今年的 [Grafana 9 发布](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=blog&plcmt=body-txt)中，我们专注于改善 Grafana 的用户体验，让可观测性和数据可视化对每个人都更简单、更易得。而在之后的每一个版本里，我们都在改进功能，让你可以创建并[与更广大的开源社区分享你的所有精彩 Grafana 仪表盘](https://grafana.com/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=blog&plcmt=body-txt)。
 
 但没有你们，我们走不到这里。我们感谢整个 Grafana 社区，所以对所有的用户、贡献者和客户，我们只想说一句：**Thanks a million!**
 

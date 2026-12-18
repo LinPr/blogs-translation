@@ -32,7 +32,7 @@ SIG Storage 覆盖的问题比名字听起来复杂得多：临时与持久、�
 
 **Frederico（FSM）**：你好，感谢给我这个机会了解更多关于 SIG Storage 的情况。能否介绍一下你自己、你的角色，以及你是如何参与到 SIG Storage 中的？
 
-**Xing Yang（XY）**：我是 VMware 的技术负责人，从事云原生存储方面的工作，同时也是 SIG Storage 的 co-chair。我在 2017 年底开始参与 K8s SIG Storage，起点是为 [VolumeSnapshot](/docs/concepts/storage/volume-snapshots/) 项目做贡献。当时 VolumeSnapshot 项目还处在实验性的 pre-alpha 阶段，需要贡献者，所以我自告奋勇去帮忙。之后我与其他社区成员一起，把 VolumeSnapshot 推到 2018 年 K8s 1.12 的 Alpha、2019 年 K8s 1.17 的 Beta，最终在 2020 年的 1.20 成为 GA。
+**Xing Yang（XY）**：我是 VMware 的技术负责人，从事云原生存储方面的工作，同时也是 SIG Storage 的 co-chair。我在 2017 年底开始参与 K8s SIG Storage，起点是为 [VolumeSnapshot](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) 项目做贡献。当时 VolumeSnapshot 项目还处在实验性的 pre-alpha 阶段，需要贡献者，所以我自告奋勇去帮忙。之后我与其他社区成员一起，把 VolumeSnapshot 推到 2018 年 K8s 1.12 的 Alpha、2019 年 K8s 1.17 的 Beta，最终在 2020 年的 1.20 成为 GA。
 
 **FSM**：只看 [SIG Storage 章程](https://github.com/kubernetes/community/blob/master/sig-storage/charter.md) 就能看出 SIG Storage 覆盖的范围很广，能否描述一下这个 SIG 是如何组织的？
 
@@ -48,12 +48,11 @@ SIG Storage 覆盖的问题比名字听起来复杂得多：临时与持久、�
 
 **XY**：在 Kubernetes 中，一次卷操作会涉及多个组件。例如，创建一个使用 PVC 的 Pod 就涉及多个组件。有 AttachDetachController 和 external-attacher 负责把 PVC 挂载到 Pod 上，有 kubelet 负责把 PVC 挂载到 Pod 内，当然 CSI driver 也参与其中。在多个组件之间协调时，有时会出现竞态条件。
 
-另一个挑战与核心 API 和 [Custom Resource Definitions](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）之分有关，这个不算存储特有。CRD 是在不给 Kubernetes 核心本身增加太多代码的前提下扩展其能力的好办法。然而，这也意味着运行一个 Kubernetes 集群时需要许多外部组件。
+另一个挑战与核心 API 和 [Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）之分有关，这个不算存储特有。CRD 是在不给 Kubernetes 核心本身增加太多代码的前提下扩展其能力的好办法。然而，这也意味着运行一个 Kubernetes 集群时需要许多外部组件。
 
 从 SIG Storage 的角度看，最典型的一个例子是 Volume Snapshot。Volume Snapshot API 被定义为 CRD，API 定义和控制器都在树外。有一个通用的 snapshot controller 和一个 snapshot validation webhook，应该像部署 kube-controller-manager 那样部署在控制平面上。虽然 Volume Snapshot 是 CRD，但它是 SIG Storage 的核心特性。我们建议 K8s 集群发行版部署 Volume Snapshot 的 CRD、snapshot controller 和 snapshot validation webhook，然而大多数时候我们看不到发行版部署它们。于是这就成了存储厂商的问题：现在部署这些与驱动无关的通用组件成了他们的责任。如果客户想使用不止一个存储系统、部署不止一个 CSI driver，这可能导致冲突。
 
-{{< figure src="/images/posts/kubernetes/446-sig-storage-spotlight/01-volume-attach-mount.svg"
-    caption="一次卷操作的组件接力：控制平面的 AttachDetachController 与 external-attacher 负责 attach，节点上的 kubelet 负责 mount，CSI driver 贯穿两侧。任何一段状态对不上，Pod 就停在 ContainerCreating。" >}}
+![一次卷操作的组件接力：控制平面的 AttachDetachController 与 external-attacher 负责 attach，节点上的 kubelet 负责 mount，CSI driver 贯穿两侧。任何一段状态对不上，Pod 就停在 ContainerCreating。](/images/posts/kubernetes/446-sig-storage-spotlight/01-volume-attach-mount.svg)
 
 **FSM**：问题不只是单个存储系统的复杂性，你还要考虑它们在 Kubernetes 里如何一起使用？
 

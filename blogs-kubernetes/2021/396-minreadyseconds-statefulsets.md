@@ -32,8 +32,7 @@
 
 下图示意了 `Ready` 与 `Available` 之间新增的那段缓冲：
 
-{{< figure src="/images/posts/kubernetes/396-minreadyseconds-statefulsets/01-ready-to-available.svg"
-    caption="Pod 通过就绪检查后并不会立刻计入 availableReplicas，要再等 minReadySeconds 秒；StatefulSet 也才据此推进滚动更新。" >}}
+![Pod 通过就绪检查后并不会立刻计入 availableReplicas，要再等 minReadySeconds 秒；StatefulSet 也才据此推进滚动更新。](/images/posts/kubernetes/396-minreadyseconds-statefulsets/01-ready-to-available.svg)
 
 > 💡 **译注**：为什么 `Ready` 和 `Available` 要分成两个概念？`Ready` 回答的是「kubelet 视角下这个容器现在能不能接请求」，由 readinessProbe 决定，粒度是秒级甚至更细；`Available` 回答的是「编排器视角下这个 Pod 已经稳定可用了，可以把它算进副本数、可以继续推进滚动更新」。后者要覆盖就绪检查无法观测的东西——比如进程内的状态同步、外部负载均衡的规则传播、服务注册的生效延迟。`minReadySeconds` 就是让运维把自己的领域知识（「这类应用起来后还要 N 秒才能真干活」）注入到这个判定里。
 
@@ -58,8 +57,8 @@ StatefulSet 控制器同时监听 `StatefulSet` 以及与之关联的 `Pod`。�
 ## 我如何了解更多？
 
 - 阅读 KEP：[minReadySeconds for StatefulSets](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/2599-minreadyseconds-for-statefulsets#readme)
-- 阅读文档：StatefulSet 的[最小就绪秒数](/docs/concepts/workloads/controllers/statefulset/#minimum-ready-seconds)
-- 查阅 StatefulSet 的 [API 定义](/docs/reference/kubernetes-api/workload-resources/stateful-set-v1/)
+- 阅读文档：StatefulSet 的[最小就绪秒数](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#minimum-ready-seconds)
+- 查阅 StatefulSet 的 [API 定义](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/stateful-set-v1/)
 
 ## 我如何参与？
 

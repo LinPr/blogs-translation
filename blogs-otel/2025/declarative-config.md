@@ -184,7 +184,7 @@ Go 有声明式配置的[部分实现][go-package]。每个支持的 schema 版�
 要了解更多关于声明式配置的工作，可以探索以下附加资源：
 
 - [Simplifying OpenTelemetry with Configuration - Alex Boten, Honeycomb & Jack Berg, New Relic][yt-config]
-- [声明式配置文档](/docs/languages/sdk-configuration/declarative-configuration/)
+- [声明式配置文档](https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/)
 - [声明式配置仓库][declarative-repo]
 
 [drop-spans-issue]:

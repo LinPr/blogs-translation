@@ -92,7 +92,7 @@ sudo chmod a+r /var/log/access.log
 
 最后但同样重要的是，我们用 Fluent Bit 的 [HTTP output](https://docs.fluentbit.io/manual/pipeline/outputs/http) 插件配合几个参数把日志路由到 ClickHouse。从 URI 里可以看到，我们用的是前面创建的数据库和表。
 
-{{< figure src="/images/posts/clickhouse/blog-0696-nginx-logs-to-clickhouse-fluent-bit/01-flow.svg" caption="Fluent Bit 的三个插件串成一条链路：tail 读文件并按 nginx_access 格式解析，nest 把字段收到 log 键下，HTTP output 用 JSONEachRow 写进 ClickHouse 的 JSON 列。" >}}
+![Fluent Bit 的三个插件串成一条链路：tail 读文件并按 nginx_access 格式解析，nest 把字段收到 log 键下，HTTP output 用 JSONEachRow 写进 ClickHouse 的 JSON 列。](/images/posts/clickhouse/blog-0696-nginx-logs-to-clickhouse-fluent-bit/01-flow.svg)
 
 ### Fluent Bit 配置
 

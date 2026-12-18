@@ -23,7 +23,7 @@
 
 太空中没有大气层替我们挡住太阳的紫外线。在轨的宇航员每天受到的辐射相当于 8 次 X 光检查，而保护他们的空间站和宇航服会因辐射等因素逐渐老化。在国际空间站（ISS）上工作的科学家想更深入地了解轨道上的紫外线（UV）辐射，以便设计出更好的材料。
 
-当然，在这样一个极度不友好的地点做实时实验，麻烦事很多。总部位于阿肯色州 Fayetteville 的 Ozark Integrated Circuits 专攻的正是这类环境。「我们的使命是把 IoT 带到下一个前沿，」公司总裁兼 CEO Matt Francis 在 [GrafanaCONline 2021 的演讲](/go/grafanaconline/2021/year-in-space-iss/?pg=blog&plcmt=in-text)中说。「我们设计并制造电子设备，让数字企业可以在任何地方运转——高温、严寒、剧烈振动，甚至强辐射环境。」而在 Grafana 的帮助下，地球上的研究人员可以访问、分析并可视化这些 IoT 数据。
+当然，在这样一个极度不友好的地点做实时实验，麻烦事很多。总部位于阿肯色州 Fayetteville 的 Ozark Integrated Circuits 专攻的正是这类环境。「我们的使命是把 IoT 带到下一个前沿，」公司总裁兼 CEO Matt Francis 在 [GrafanaCONline 2021 的演讲](https://grafana.com/go/grafanaconline/2021/year-in-space-iss/?pg=blog&plcmt=in-text)中说。「我们设计并制造电子设备，让数字企业可以在任何地方运转——高温、严寒、剧烈振动，甚至强辐射环境。」而在 Grafana 的帮助下，地球上的研究人员可以访问、分析并可视化这些 IoT 数据。
 
 Ozark 的方案叫 XNode：为在任何环境中工作而设计的单板计算机。「在 Ozark，我们用了不少相当独特的材料，其中之一是碳化硅，」Francis 说。「它能承受更高的温度，500°C 甚至更高。而事实证明，它对紫外光非常敏感。」
 
@@ -35,13 +35,13 @@ Ozark 的方案叫 XNode：为在任何环境中工作而设计的单板计算�
 
 于是他们实现了一套基于 Grafana 的实时信息展示系统。「数据如果不能被看见、不能从中学习，就没有价值，」Francis 说，他在演讲中展示了这块面板的许多细节功能。「Grafana 是一个了不起的工具，能让人从任意规模的数据集中获得洞察。」
 
-{{< figure src="/images/posts/grafana/695-monitoring-uv-sensors-on-the-international-space-station-with-grafana/01-data-flow.svg" caption="ISS 紫外传感器数据链路：三个 XNode 模块每 4 秒上报，地面用 Python 解码器拆包写入 Postgres，再由 Grafana 做实时聚合，并把读数与空间站位置等地理数据关联起来。" >}}
+![ISS 紫外传感器数据链路：三个 XNode 模块每 4 秒上报，地面用 Python 解码器拆包写入 Postgres，再由 Grafana 做实时聚合，并把读数与空间站位置等地理数据关联起来。](/images/posts/grafana/695-monitoring-uv-sensors-on-the-international-space-station-with-grafana/01-data-flow.svg)
 
 Ozark 的这项工作，现在正帮助 NASA 及其他机构的专家，去发现关于 UV 对 ISS 影响的新认识。
 
 但太空并不是 Ozark 的终点。这家公司正在把 IoT 和 Grafana 带进其他不友好的环境，包括温度可以超过 400°C 的深层地热能源勘探。「开放的可观测性不只改变了我们运营的方式，」Francis 说，「也改变了我们思考产品和使命的方式。」
 
-*想了解更多 Ozark 如何用 Grafana 监控国际空间站上的 UV 传感器，可以观看* *[完整演讲视频](/go/grafanaconline/2021/year-in-space-iss/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的全部场次现已可按需回看。*
+*想了解更多 Ozark 如何用 Grafana 监控国际空间站上的 UV 传感器，可以观看* *[完整演讲视频](https://grafana.com/go/grafanaconline/2021/year-in-space-iss/?pg=blog&plcmt=in-text)**。GrafanaCONline 2021 的全部场次现已可按需回看。*
 
 ---
 

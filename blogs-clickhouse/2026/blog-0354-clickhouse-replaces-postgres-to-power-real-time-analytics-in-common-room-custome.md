@@ -23,7 +23,7 @@
 
 ---
 
-[Common Room](https://www.commonroom.io/) 成立于 2020 年，是一个 AI 驱动的客户情报平台，帮助组织端到端地智能化运营 GTM（go-to-market）。数字信号捕获、统一身份与账户情报、AI 与自动化被整合进同一个平台，让 GTM 团队能在正确的时间、带着正确的上下文触达正确的人。创始软件工程师之一 Kirill Sapchuk 在[最近一场 ClickHouse meetup](/videos/commonroom-clickhouse) 上介绍了 Common Room，并分享了他们在数据管理上的历程。
+[Common Room](https://www.commonroom.io/) 成立于 2020 年，是一个 AI 驱动的客户情报平台，帮助组织端到端地智能化运营 GTM（go-to-market）。数字信号捕获、统一身份与账户情报、AI 与自动化被整合进同一个平台，让 GTM 团队能在正确的时间、带着正确的上下文触达正确的人。创始软件工程师之一 Kirill Sapchuk 在[最近一场 ClickHouse meetup](https://clickhouse.com/videos/commonroom-clickhouse) 上介绍了 Common Room，并分享了他们在数据管理上的历程。
 
 ![Common Room 平台示意](https://clickhouse.com/uploads/common_room_img1_7927389f93.png)
 
@@ -49,7 +49,7 @@ Common Room 还实现了可刷新物化视图（refreshable materialized view）
 
 > 💡 **译注**：为什么这里非要用两个「合并树」引擎，而不能像 Postgres 那样直接 `UPDATE`？因为 ClickHouse 的列存是围绕「一次写入、按 part 不可变」设计的：更新不会原地改字节，而是写入一条新版本行，由后台 merge 去重。于是「更新」的语义被下沉到查询期——`ReplacingMergeTree` 靠排序键 + 版本列挑出最新一条，不加 `<FINAL>` 时可能同时读到新旧两份，加了 `<FINAL>` 才在查询期做归并（23.12 的优化正是让这个归并便宜很多）。删除则更麻烦：默认没有「墓碑」概念，所以要用 `VersionCollapsingMergeTree` 的 +1/-1 成对行来表达「这一行作废了」，否则被删的行会永远留在 part 里，表只增不减。换句话说，这两个引擎不是「ClickHouse 也有 UPDATE」，而是把可变数据的成本显式挪到了写放大与查询归并上——在 25%/天的更新率下，这个取舍必须提前算清楚。
 
-ClickHouse 已被证明是 Common Room 技术栈中极有价值的一环，让他们能在最新与历史数据之上高效执行复杂的分析查询，而不牺牲性能。[观看视频](/videos/commonroom-clickhouse)了解更多。
+ClickHouse 已被证明是 Common Room 技术栈中极有价值的一环，让他们能在最新与历史数据之上高效执行复杂的分析查询，而不牺牲性能。[观看视频](https://clickhouse.com/videos/commonroom-clickhouse)了解更多。
 
 ## 总结
 

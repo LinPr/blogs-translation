@@ -38,9 +38,9 @@ PSI 为 CPU、内存和 I/O 暴露指标，并分为 `some` 与 `full` 两类压
 
 ## Kubernetes 中的 PSI 指标
 
-开启 `KubeletPSI` feature gate 之后，kubelet 就能从 Linux 内核采集 PSI 指标，并通过两条渠道暴露出来：[Summary API](/docs/reference/instrumentation/node-metrics/#summary-api-source) 和 `/metrics/cadvisor` Prometheus 端点。由此你可以在节点、Pod 与容器级别监控资源压力并配置告警。
+开启 `KubeletPSI` feature gate 之后，kubelet 就能从 Linux 内核采集 PSI 指标，并通过两条渠道暴露出来：[Summary API](https://kubernetes.io/docs/reference/instrumentation/node-metrics/#summary-api-source) 和 `/metrics/cadvisor` Prometheus 端点。由此你可以在节点、Pod 与容器级别监控资源压力并配置告警。
 
-{{< figure src="/images/posts/kubernetes/665-kubernetes-v1-34-introducing-psi-metrics-beta/01-psi-path.svg" caption="PSI 指标的采集链路：内核在 cgroup v2 内维护压力计数，kubelet 在 KubeletPSI gate 打开后读取并换算成累积秒数计数器，同时经 /metrics/cadvisor 与 Summary API 暴露，供 Prometheus 抓取。" >}}
+![PSI 指标的采集链路：内核在 cgroup v2 内维护压力计数，kubelet 在 KubeletPSI gate 打开后读取并换算成累积秒数计数器，同时经 /metrics/cadvisor 与 Summary API 暴露，供 Prometheus 抓取。](/images/posts/kubernetes/665-kubernetes-v1-34-introducing-psi-metrics-beta/01-psi-path.svg)
 
 以下新指标可通过 `/metrics/cadvisor` 以 Prometheus 暴露格式获取：
 
@@ -70,7 +70,7 @@ PSI 为 CPU、内存和 I/O 暴露指标，并分为 `some` 与 `full` 两类压
 
 我们很高兴把 PSI 指标带给 Kubernetes 社区，并期待你的反馈。作为 beta 特性，我们正在持续改进和扩展这项能力，目标是稳定的 GA 发布。欢迎你试用并把体验告诉我们。
 
-想进一步了解 PSI 指标，请查看官方的 [Kubernetes 文档](/docs/reference/instrumentation/understand-psi-metrics/)。也可以在 [#sig-node](https://kubernetes.slack.com/messages/sig-node) Slack 频道参与讨论。
+想进一步了解 PSI 指标，请查看官方的 [Kubernetes 文档](https://kubernetes.io/docs/reference/instrumentation/understand-psi-metrics/)。也可以在 [#sig-node](https://kubernetes.slack.com/messages/sig-node) Slack 频道参与讨论。
 
 ---
 

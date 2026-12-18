@@ -27,9 +27,9 @@
 
 超过 150 名 Grafanista 从公司各地赶来参加这场线上 offsite。他们主要来自 Cloud 部门，但也有其他工程团队以及 GTM（Go-to-Market）团队的成员。参与者来自 32 个国家，横跨全球一半的时区，也横跨秋季与春季两个半球。
 
-相比 2020 年 6 月我们的第一场线上 Cloud offsite，这次是巨大的扩张——那场活动在我加入公司之前举办（我们的社区总监 Richard “RichiH” Hartmann [写过一篇文章](/blog/2020/06/30/learning-by-doing-making-virtual-offsites-work/?pg=virtual-offsite-ideas-that-work-how-the-grafana-cloud-team-brings-together-150-people-online&plcmt=in-text)记录那次活动）。当时参与者只有 20 出头，而整个 Grafana Labs 的员工数还不如今天整个 Grafana Cloud 部门多。
+相比 2020 年 6 月我们的第一场线上 Cloud offsite，这次是巨大的扩张——那场活动在我加入公司之前举办（我们的社区总监 Richard “RichiH” Hartmann [写过一篇文章](https://grafana.com/blog/2020/06/30/learning-by-doing-making-virtual-offsites-work/?pg=virtual-offsite-ideas-that-work-how-the-grafana-cloud-team-brings-together-150-people-online&plcmt=in-text)记录那次活动）。当时参与者只有 20 出头，而整个 Grafana Labs 的员工数还不如今天整个 Grafana Cloud 部门多。
 
-Grafana Labs 从创立之初就是 [remote-first](/blog/2020/06/29/grafana-labs-secrets-to-building-and-supporting-a-happy-team/?pg=virtual-offsite-ideas-that-work-how-the-grafana-cloud-team-brings-together-150-people-online&plcmt=in-text) 的，三位创始人分布在三个大洲。疫情之前，我们经常出差、定期线下见面。如今我们的业务和人数都在强劲增长，但由于旅行限制，参加这次 offsite 的多数 Grafanista 从未在线下见过彼此。在缺少线下互动的情况下，定期的线上 offsite 已经成为我们整合这支多元团队最重要的方式之一。
+Grafana Labs 从创立之初就是 [remote-first](https://grafana.com/blog/2020/06/29/grafana-labs-secrets-to-building-and-supporting-a-happy-team/?pg=virtual-offsite-ideas-that-work-how-the-grafana-cloud-team-brings-together-150-people-online&plcmt=in-text) 的，三位创始人分布在三个大洲。疫情之前，我们经常出差、定期线下见面。如今我们的业务和人数都在强劲增长，但由于旅行限制，参加这次 offsite 的多数 Grafanista 从未在线下见过彼此。在缺少线下互动的情况下，定期的线上 offsite 已经成为我们整合这支多元团队最重要的方式之一。
 
 > 💡 **译注**：remote-first 与「被迫远程」（remote-forced）不是一回事。remote-first 意味着流程、文档、决策默认按「有人不在同一间会议室」来设计——会议必有记录、决策落在文档里、信息不靠走廊闲聊传播；而 remote-forced 只是把线下流程原样搬到视频会议里，结果是远程参与者天然处于信息劣势。作者在文中的分组议题里专门问了「从 remote-forced 转到 remote-first 是什么体验」，原因就在这里：前者只改变地点，后者改变协作方式。
 
@@ -122,7 +122,7 @@ Zoom 支撑 150 人的主会场完全够用。我们请分组讨论的主持人�
 
 但即使疫情结束，也许我们不需要每个季度都线下相聚。旅行对很多 Grafanista 来说是负担，包括有幼儿的父母、残障人士、需要办签证的人。减少旅行也能显著降低我们的碳足迹。大多数人并不希望线上活动完全取代线下活动，但有 50% 的问卷受访者希望即使在线下可行之后，仍有部分活动以线上形式举办，另有 30% 持观望态度。所以我们很可能会继续把一部分活动放在线上。
 
-*如果你想参与 Grafana Labs 正在做的事——包括 offsite——欢迎考虑加入我们。[我们正在招聘！](/about/careers/open-positions/?pg=blog&plcmt=in-text)*
+*如果你想参与 Grafana Labs 正在做的事——包括 offsite——欢迎考虑加入我们。[我们正在招聘！](https://grafana.com/about/careers/open-positions/?pg=blog&plcmt=in-text)*
 
 ---
 

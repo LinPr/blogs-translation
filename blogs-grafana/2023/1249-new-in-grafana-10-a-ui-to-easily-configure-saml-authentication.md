@@ -17,11 +17,11 @@
 
 ## 导读
 
-除了利用用户名与密码的内置用户认证之外，Grafana 还支持[多种机制](/docs/grafana/next/setup-grafana/configure-security/configure-authentication/?pg=blog&plcmt=body-txt#configure-authentication)来认证用户，让你可以安全地把实例与外部身份提供方（IdP）集成。（全文分 4 个小节展开。）
+除了利用用户名与密码的内置用户认证之外，Grafana 还支持[多种机制](https://grafana.com/docs/grafana/next/setup-grafana/configure-security/configure-authentication/?pg=blog&plcmt=body-txt#configure-authentication)来认证用户，让你可以安全地把实例与外部身份提供方（IdP）集成。（全文分 4 个小节展开。）
 
 ---
 
-我们很高兴宣布，随着 [Grafana 10.0](/grafana/download/10.0.0-preview?pg=blog&plcmt=body-txt) 的发布，我们引入了一个新的用户界面，简化了 Grafana 实例的 SAML 认证配置。这个新 UI 可用于 [Grafana Enterprise](/docs/grafana/next/introduction/grafana-enterprise/?pg=blog&plcmt=body-txt)，以及 [Grafana Cloud 的 Free、Pro 与 Advanced](/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 版本。
+我们很高兴宣布，随着 [Grafana 10.0](https://grafana.com/grafana/download/10.0.0-preview?pg=blog&plcmt=body-txt) 的发布，我们引入了一个新的用户界面，简化了 Grafana 实例的 SAML 认证配置。这个新 UI 可用于 [Grafana Enterprise](https://grafana.com/docs/grafana/next/introduction/grafana-enterprise/?pg=blog&plcmt=body-txt)，以及 [Grafana Cloud 的 Free、Pro 与 Advanced](https://grafana.com/docs/grafana-cloud/?pg=blog&plcmt=body-txt) 版本。
 
 > 💡 **译注**：SAML 认证里最容易混淆的是「谁向谁断言身份」，把角色分清楚，后面的配置项就都能对号入座：
 >
@@ -35,7 +35,7 @@
 
 ## 配置 SAML 认证：配置文件 vs. UI
 
-你可以用 Grafana 配置文件，或者用[新引入的用户界面](/docs/grafana/next/setup-grafana/configure-security/configure-authentication/saml-ui/?pg=blog&plcmt=body-txt)来配置 Grafana 中的 SAML 认证。两种方式提供相同的配置项，你在两者之间的选择取决于偏好与具体场景。
+你可以用 Grafana 配置文件，或者用[新引入的用户界面](https://grafana.com/docs/grafana/next/setup-grafana/configure-security/configure-authentication/saml-ui/?pg=blog&plcmt=body-txt)来配置 Grafana 中的 SAML 认证。两种方式提供相同的配置项，你在两者之间的选择取决于偏好与具体场景。
 
 如果你希望 Grafana 的所有配置都集中在一处，你可能会选择把所有 SAML 设置都保留在配置文件里。不过，Grafana 的 SAML UI 有几个优势：
 
@@ -46,7 +46,7 @@
 
 ## 探索 SAML 用户界面
 
-要在 Grafana Enterprise 或 Grafana Cloud 中访问该 UI，请在 Grafana 实例的导航菜单中进入 **Administration** > **Authentication** > **Configure SAML** 区域。请注意，要访问该页面，用户必须拥有 `settings:read` 与 `settings:write` 权限，并具备 `settings:auth.saml:*` 范围。详细的前置设置说明请参考[文档](/docs/grafana/next/setup-grafana/configure-security/configure-authentication/saml-ui/?pg=blog&plcmt=body-txt#before-you-begin)。
+要在 Grafana Enterprise 或 Grafana Cloud 中访问该 UI，请在 Grafana 实例的导航菜单中进入 **Administration** > **Authentication** > **Configure SAML** 区域。请注意，要访问该页面，用户必须拥有 `settings:read` 与 `settings:write` 权限，并具备 `settings:auth.saml:*` 范围。详细的前置设置说明请参考[文档](https://grafana.com/docs/grafana/next/setup-grafana/configure-security/configure-authentication/saml-ui/?pg=blog&plcmt=body-txt#before-you-begin)。
 
 SAML 用户界面遵循分步流程来配置认证。每一步都会校验输入，如果有任何不正确，就会显示错误信息。在最后一步，你可以在启用配置之前测试它的正确性。
 
@@ -92,9 +92,9 @@ SAML 用户界面遵循分步流程来配置认证。每一步都会校验输入
 
 我们希望这个用于配置 SAML 认证的新用户界面能提升你使用 Grafana 的体验，并简化设置流程。
 
-我们也在研究为 Grafana 引入更多界面，让认证与授权的设置对 Grafana 管理员而言成为顺畅、轻松的体验。如果你正在考虑设置其他认证集成，可以看看 Grafana 中[如何配置认证](/docs/grafana/next/setup-grafana/configure-security/configure-authentication/?pg=blog&plcmt=body-txt)。
+我们也在研究为 Grafana 引入更多界面，让认证与授权的设置对 Grafana 管理员而言成为顺畅、轻松的体验。如果你正在考虑设置其他认证集成，可以看看 Grafana 中[如何配置认证](https://grafana.com/docs/grafana/next/setup-grafana/configure-security/configure-authentication/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们最近为慷慨的永久免费额度添加了新特性，包括三个用户可访问所有 Enterprise 插件。此外还有适配各种场景的付费计划。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是开始使用指标、日志、追踪与仪表盘最简便的方式。我们最近为慷慨的永久免费额度添加了新特性，包括三个用户可访问所有 Enterprise 插件。此外还有适配各种场景的付费计划。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

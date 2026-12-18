@@ -24,7 +24,7 @@ Grafana 7.0 把 traces 接进了自家 UI，这篇文章回答的是「接进来
 
 分布式追踪能解决以上所有问题。与火焰图类似，分布式追踪帮你理解应用里正在发生什么，无论它是单体应用，还是拥有数百个微服务的分布式应用。
 
-把 traces 支持加进 Grafana，是我们打造完整可观测性平台这一长期目标的一部分。我们去年起步，推出了 [Explore](/docs/grafana/latest/features/explore/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text) 和[第一批日志集成](/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki//?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)。今年，随着 [Grafana 7.0 刚刚发布](/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)，我们更进一步，加上了 trace viewer，以及面向两个流行分布式追踪系统 [Jaeger](https://www.jaegertracing.io/) 和 [Zipkin](https://zipkin.io/) 的数据源。
+把 traces 支持加进 Grafana，是我们打造完整可观测性平台这一长期目标的一部分。我们去年起步，推出了 [Explore](https://grafana.com/docs/grafana/latest/features/explore/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text) 和[第一批日志集成](https://grafana.com/blog/2019/01/02/closer-look-at-grafanas-user-interface-for-loki//?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)。今年，随着 [Grafana 7.0 刚刚发布](https://grafana.com/blog/2020/05/18/grafana-v7.0-released-new-plugin-architecture-visualizations-transformations-native-trace-support-and-more/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)，我们更进一步，加上了 trace viewer，以及面向两个流行分布式追踪系统 [Jaeger](https://www.jaegertracing.io/) 和 [Zipkin](https://zipkin.io/) 的数据源。
 
 开始做追踪集成时，有一个问题是：trace view 这个可视化组件该怎么实现。我们不想重新发明轮子，想把精力集中在功能与可用性上。Jaeger 团队做了一件非常出色的工作，用我们已经在用的同一套技术提供了极好的 UI 和功能完备的 trace view 组件。既然他们愿意把这套 UI 嵌进 Grafana，这比任何其他方案都更合理。所以要向他们致谢——做出这么好的工具并开源，让其他人也能受益。
 
@@ -38,11 +38,11 @@ Grafana 7.0 把 traces 接进了自家 UI，这篇文章回答的是「接进来
 
 Jaeger 和 Zipkin 数据源都只带基础查询功能：你可以按 trace ID 搜索，也可以基于 service name、operation name 和 trace duration 从选择器里挑出一条 trace。
 
-在 Grafana 里直接看 trace，只是可观测性体验的一小部分。真正的挑战是搞清楚你该去看什么。作为走向完整体验的第一步，我们还引入了与 [Loki derived fields](/docs/grafana/latest/features/datasources/loki/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text#derived-fields) 的内部链接。
+在 Grafana 里直接看 trace，只是可观测性体验的一小部分。真正的挑战是搞清楚你该去看什么。作为走向完整体验的第一步，我们还引入了与 [Loki derived fields](https://grafana.com/docs/grafana/latest/features/datasources/loki/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text#derived-fields) 的内部链接。
 
 derived fields 允许你通过解析日志内容动态创建新字段。除此之外，它还允许你用字段值添加链接。在 Grafana 7.0 之前，你已经可以用这个功能创建字段并添加任意外部链接。现在你还可以配置指向 Grafana 内受支持数据源的链接，并把字段值作为目标数据源查询的一部分。例如，你可以用 `traceID=(\w+)` 这样的正则表达式从日志里捕获 trace ID，然后把它作为 Jaeger 查询的值。这个链接随后会打开 Explore，Jaeger 数据源已选中、trace ID 已填好。
 
-{{< figure src="/images/posts/grafana/422-new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin/01-derived-field-link.svg" caption="日志到链路的跳转链路：derived field 用正则从日志行抽出 traceID 生成内部链接，点击后在 Explore 里以 Jaeger 数据源打开该 trace，再由 trace viewer 渲染。" >}}
+![日志到链路的跳转链路：derived field 用正则从日志行抽出 traceID 生成内部链接，点击后在 Explore 里以 Jaeger 数据源打开该 trace，再由 trace viewer 渲染。](/images/posts/grafana/422-new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin/01-derived-field-link.svg)
 
 这是你利用多个数据源、在它们之间关联数据的最早方式之一。接下来，我们会支持更多数据源和更多集成。从指标里找到 trace、从 trace 跳到它的日志，以及与最常见的云厂商集成，都只是正在推进的事情中的几件。
 
@@ -52,16 +52,16 @@ derived fields 允许你通过解析日志内容动态创建新字段。除此�
 
 ## 升级到 Grafana 7.0
 
-想试用 trace view 以及 Jaeger、Zipkin 集成，在[这里](/get/?isource=blog&pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)获取 7.0。
+想试用 trace view 以及 Jaeger、Zipkin 集成，在[这里](https://grafana.com/get/?isource=blog&pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)获取 7.0。
 
-[获取 Grafana 7.0](/get/?isource=blog)
+[获取 Grafana 7.0](https://grafana.com/get/?isource=blog)
 
 再看看 Grafana 7.0 的其他新特性：
 
-- [auto grid layout](/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
-- [新版 table panel](/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
-- [Explore 中的查询历史](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
-- [panel inspector](/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
+- [auto grid layout](https://grafana.com/blog/2020/04/23/grafana-v7.0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
+- [新版 table panel](https://grafana.com/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
+- [Explore 中的查询历史](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
+- [panel inspector](https://grafana.com/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=new-in-grafana-7-0-trace-viewer-and-integrations-with-jaeger-and-zipkin&plcmt=in-text)
 
 ---
 

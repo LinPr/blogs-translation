@@ -45,8 +45,7 @@
 
 下图是这两个 CRD 与底层 Pod 的关系：
 
-{{< figure src="/images/posts/kubernetes/650-introducing-gateway-api-inference-extension/01-crd-layers.svg"
-    caption="InferenceModel 是面向调用方的名字层，InferencePool 是面向基础设施的 Pod 池层；同一个池可以被多个 InferenceModel 以不同权重引用，从而在模型级别做流量拆分。" >}}
+![InferenceModel 是面向调用方的名字层，InferencePool 是面向基础设施的 Pod 池层；同一个池可以被多个 InferenceModel 以不同权重引用，从而在模型级别做流量拆分。](/images/posts/kubernetes/650-introducing-gateway-api-inference-extension/01-crd-layers.svg)
 
 ## 请求流程
 
@@ -61,8 +60,7 @@
 
 下图展示这三步在链路中的位置：
 
-{{< figure src="/images/posts/kubernetes/650-introducing-gateway-api-inference-extension/02-request-flow.svg"
-    caption="与普通 Service 的差别就在第 2 步：Gateway 先向 ESE 要一个「该发给谁」的答案，ESE 则持续从各副本采集队列长度和 KV cache 占用等指标。" >}}
+![与普通 Service 的差别就在第 2 步：Gateway 先向 ESE 要一个「该发给谁」的答案，ESE 则持续从各副本采集队列长度和 KV cache 占用等指标。](/images/posts/kubernetes/650-introducing-gateway-api-inference-extension/02-request-flow.svg)
 
 这个额外步骤提供了一种更聪明、模型感知的路由机制，而客户端仍然感觉像是一次普通的单次请求。此外，这个设计是可扩展的——任何 Inference Gateway 都可以通过增加推理专用扩展来支持新的路由策略、更高级的调度逻辑或特殊硬件需求。随着项目持续成长，我们鼓励贡献者开发与同一套底层 Gateway API 模型完全兼容的新扩展，进一步拓展高效、智能的 GenAI/LLM 路由的可能性。
 

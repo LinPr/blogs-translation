@@ -149,7 +149,7 @@ Viralo 的用户量达到 **1000 万**后，原来的 PostgreSQL 分析方案崩
 
 现在他们可以追踪一次请求的完整路径——从应用出发，穿过 NATS JetStream，进入 ClickHouse 的查询执行——并在一个视图里看到全貌。
 
-{{< figure src="/images/posts/clickhouse/blog-0022-202511-newsletter/01-flow.svg" caption="把 ClickHouse 自己的查询 span 送进 OTel 的思路：增量物化视图在写入时逐行触发，把 span 行发往 URL 引擎指向的 collector 接口，于是链路在应用、消息队列与数据库之间连成一条。" >}}
+![把 ClickHouse 自己的查询 span 送进 OTel 的思路：增量物化视图在写入时逐行触发，把 span 行发往 URL 引擎指向的 collector 接口，于是链路在应用、消息队列与数据库之间连成一条。](/images/posts/clickhouse/blog-0022-202511-newsletter/01-flow.svg)
 
 > 💡 **译注**：这个绕法的关键在于「谁主动发」的责任划分。常规链路里 SDK 在进程内组装 span 再主动 OTLP 上报，但 ClickHouse 作为数据库，查询执行发生在服务端内部，你没法往里塞一个 SDK。增量物化视图恰好提供了一个「数据一落表就执行一段动作」的钩子，而 `URL` 表引擎本身就能对外发 HTTP 请求——两者组合起来，等于在数据库侧实现了一个被动的 span 导出器。代价是每一批插入都会触发一次 HTTP 调用，所以适合低频的查询元数据，不适合高基数的业务数据。
 

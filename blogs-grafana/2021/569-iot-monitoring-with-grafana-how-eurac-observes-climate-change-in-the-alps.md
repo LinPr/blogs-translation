@@ -38,11 +38,11 @@ Eurac Research 团队把 Grafana 用在好几个不同目的上。除了基础�
 
 我们采集到的经验数据本身无所谓好坏丑。做研究我们要的是好数据；做维护，我们需要快速把坏数据画出来。丑数据不一定带负面含义，它可能只是把意外摆到你面前——比如一个土壤温度传感器在半夜记录到温度峰值，原因是有一头奶牛选错了地方当厕所。是的，这件事 Grafana 也能帮上忙。
 
-*原文配图（好数据）：Grafana 帮助在不同传感器、不同时间尺度之间探索模式。图中用 [plotly](/grafana/plugins/natel-plotly-panel?pg=iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps&plcmt=in-text) 插件展示了土壤含水量与土壤水势之间的关系（即所谓的水分保持曲线）。*
+*原文配图（好数据）：Grafana 帮助在不同传感器、不同时间尺度之间探索模式。图中用 [plotly](https://grafana.com/grafana/plugins/natel-plotly-panel?pg=iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps&plcmt=in-text) 插件展示了土壤含水量与土壤水势之间的关系（即所谓的水分保持曲线）。*
 
 下图是这个监测系统的数据链路：
 
-{{< figure src="/images/posts/grafana/569-iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps/01-dataflow.svg" caption="Eurac 的监测链路：24 台太阳能供电的微气候站每 15 分钟采一次样，经不稳定移动网络回传，写入后端 InfluxDB，再由 Grafana 同时承担运维监控、趋势分析与公众展示三种用途。" >}}
+![Eurac 的监测链路：24 台太阳能供电的微气候站每 15 分钟采一次样，经不稳定移动网络回传，写入后端 InfluxDB，再由 Grafana 同时承担运维监控、趋势分析与公众展示三种用途。](/images/posts/grafana/569-iot-monitoring-with-grafana-how-eurac-observes-climate-change-in-the-alps/01-dataflow.svg)
 
 > 💡 **译注**：这条链路上真正决定成败的不是 Grafana，而是「数据能不能按时到」。传感器靠太阳能供电意味着冬季日照不足时会掉电，移动网络不稳定意味着回传会积压甚至丢包，而 15 分钟的采样间隔意味着一次掉线要等好几个周期才能在面板上看出异常。正因如此，团队才把 dashboard 当成维护工具来用：不是看「科学结论」，而是看哪台站的最后一个数据点停在几小时前——这类指标（last sample age、station heartbeat）在科研 IoT 里往往比任何气象变量都被更频繁地查看。
 

@@ -46,8 +46,7 @@ Kubernetes 能高效处理动态的资源伸缩，但应用部署与更新仍需
 
 五步之间的关系是层层叠加的——下层解决资源问题，上层解决一致性问题：
 
-{{< figure src="/images/posts/cncf/514-how-to-use-worflows-for-a-unifiyed-experience-of-open-source-tools/01-workflow-stack.svg"
-    caption="文章的五步框架：Kubernetes 负责资源弹性与部署载体，工作流在其上补齐可重复的部署更新、跨云弹性、多云治理与应用上下文集中。" >}}
+![文章的五步框架：Kubernetes 负责资源弹性与部署载体，工作流在其上补齐可重复的部署更新、跨云弹性、多云治理与应用上下文集中。](/images/posts/cncf/514-how-to-use-worflows-for-a-unifiyed-experience-of-open-source-tools/01-workflow-stack.svg)
 
 ## 用户不中断才是一切的前提：服务连续性的重要性
 

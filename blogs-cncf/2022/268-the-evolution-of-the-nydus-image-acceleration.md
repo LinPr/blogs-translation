@@ -53,8 +53,7 @@
 
 Nydus RAFS 镜像格式与 OCIv1 的结构差异如下图：
 
-{{< figure src="/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/01-compare-oci-vs-rafs.svg"
-    caption="OCIv1 把元数据与数据绑死在层内 tgz 里，访问任何文件都得先拉整层；RAFS 把 bootstrap 与 blob 拆开，元数据先行，文件区间才能按需拉取、chunk 才能跨层跨镜像复用。" >}}
+![OCIv1 把元数据与数据绑死在层内 tgz 里，访问任何文件都得先拉整层；RAFS 把 bootstrap 与 blob 拆开，元数据先行，文件区间才能按需拉取、chunk 才能跨层跨镜像复用。](/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/01-compare-oci-vs-rafs.svg)
 
 ## RAFS v6 镜像格式
 
@@ -92,8 +91,7 @@ EROFS 文件系统具有以下特性：
 
 新的 RAFS v6 镜像格式组成如下图：
 
-{{< figure src="/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/02-rafs-v6-layout.svg"
-    caption="RAFS v6 镜像 = 一份完整 bootstrap（超级块、inode、目录项、chunk 索引）+ 若干只存 chunk 数据的 blob；启动时只拉 bootstrap，blob 里的区间按 chunk 索引逐个触发。" >}}
+![RAFS v6 镜像 = 一份完整 bootstrap（超级块、inode、目录项、chunk 索引）+ 若干只存 chunk 数据的 blob；启动时只拉 bootstrap，blob 里的区间按 chunk 索引逐个触发。](/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/02-rafs-v6-layout.svg)
 
 改进后的 Nydus 镜像服务架构在原有链路上增加了对（基于 EROFS 的）RAFS v6 镜像格式的支持，核心组件仍是用户态守护进程 Nydusd 与内核侧的 EROFS、fscache，读路径的细节见下一节。
 
@@ -115,8 +113,7 @@ fscache/cachefiles（下文统称 fscache）是 Linux 系统中相对成熟的�
 
 否则（cache miss），会通知用户态服务 Nydusd 处理该请求，容器进程在此睡眠；Nydusd 从远端拉取数据，通过 fscache 写入 cache 文件，再唤醒原先睡眠的进程。进程被唤醒后即可从 cache 文件读到数据。
 
-{{< figure src="/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/03-erofs-fscache-path.svg"
-    caption="读路径的两分支：cache hit 全程在内核里完成，不产生上下文切换；只有 cache miss 才唤醒 Nydusd，进程睡到数据被写进 cachefile 为止。" >}}
+![读路径的两分支：cache hit 全程在内核里完成，不产生上下文切换；只有 cache miss 才唤醒 Nydusd，进程睡到数据被写进 cachefile 为止。](/images/posts/cncf/268-the-evolution-of-the-nydus-image-acceleration/03-erofs-fscache-path.svg)
 
 ### 方案优势
 

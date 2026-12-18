@@ -22,11 +22,11 @@ PDB 的初衷是「驱逐一个 Pod 之前先确认还有足够的健康副本�
 
 ---
 
-确保对应用的干扰不影响其可用性，并不是一件简单的事。上个月发布的 Kubernetes v1.26 允许你为 [PodDisruptionBudget](/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets)（PDB）指定*不健康 Pod 的驱逐策略*，帮你在节点管理操作期间维持这种可用性。本文会深入介绍为 PDB 引入的这些改动，以及它们如何给应用所有者更大的干扰管理灵活性。
+确保对应用的干扰不影响其可用性，并不是一件简单的事。上个月发布的 Kubernetes v1.26 允许你为 [PodDisruptionBudget](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets)（PDB）指定*不健康 Pod 的驱逐策略*，帮你在节点管理操作期间维持这种可用性。本文会深入介绍为 PDB 引入的这些改动，以及它们如何给应用所有者更大的干扰管理灵活性。
 
 ## 它解决了什么问题？
 
-由 API 发起的 Pod 驱逐会尊重 PodDisruptionBudget（PDB）。这意味着：针对某个 Pod 的驱逐请求所代表的[自愿干扰](/docs/concepts/scheduling-eviction/#pod-disruption)，不应打断受保护的应用，PDB 的 `.status.currentHealthy` 也不应低于 `.status.desiredHealthy`。正在运行但不[健康](/docs/tasks/run-application/configure-pdb/#healthiness-of-a-pod)的 Pod 不计入 PDB 状态，但只有在应用没有被干扰的情况下，才允许驱逐它们。这有助于让已被干扰或尚未启动的应用尽快恢复可用，而不会因为驱逐造成额外停机。
+由 API 发起的 Pod 驱逐会尊重 PodDisruptionBudget（PDB）。这意味着：针对某个 Pod 的驱逐请求所代表的[自愿干扰](https://kubernetes.io/docs/concepts/scheduling-eviction/#pod-disruption)，不应打断受保护的应用，PDB 的 `.status.currentHealthy` 也不应低于 `.status.desiredHealthy`。正在运行但不[健康](https://kubernetes.io/docs/tasks/run-application/configure-pdb/#healthiness-of-a-pod)的 Pod 不计入 PDB 状态，但只有在应用没有被干扰的情况下，才允许驱逐它们。这有助于让已被干扰或尚未启动的应用尽快恢复可用，而不会因为驱逐造成额外停机。
 
 遗憾的是，这给希望「不做任何人工干预就能 drain 节点」的集群管理员带来了麻烦。行为异常、Pod 处于 `CrashLoopBackOff` 状态（由 bug 或配置错误导致）的应用，或者干脆一直无法进入 Ready 的 Pod，会让这件事难上加难。当一个应用的所有 Pod 都不健康时，任何驱逐请求都会因为违反 PDB 而失败。在这种情况下，节点 drain 无法取得任何进展。
 
@@ -53,17 +53,15 @@ API 发起的驱逐是触发 Pod 优雅终止的流程。这个流程可以由�
 
 下面这张流程图给出一次驱逐请求要经过的判断路径：
 
-{{< figure src="/images/posts/kubernetes/488-unhealthy-pod-eviction-policy-for-pdbs/01-eviction-path.svg"
-    caption="kubectl drain 或直接调 API 产生的驱逐请求，都要先过 PDB 这道关；Pod 健康时按 budget 放行，不健康时才轮到 unhealthyPodEvictionPolicy 决定。" >}}
+![kubectl drain 或直接调 API 产生的驱逐请求，都要先过 PDB 这道关；Pod 健康时按 budget 放行，不健康时才轮到 unhealthyPodEvictionPolicy 决定。](/images/posts/kubernetes/488-unhealthy-pod-eviction-policy-for-pdbs/01-eviction-path.svg)
 
 两种策略的差异浓缩在一张对比图里：
 
-{{< figure src="/images/posts/kubernetes/488-unhealthy-pod-eviction-policy-for-pdbs/02-policy-compare.svg"
-    caption="IfHealthyBudget 保住最后一份可用性，代价是全部 Pod 不健康时 drain 会卡死；AlwaysAllow 让维护总能推进，代价是可能失去正在抢救中的副本。" >}}
+![IfHealthyBudget 保住最后一份可用性，代价是全部 Pod 不健康时 drain 会卡死；AlwaysAllow 让维护总能推进，代价是可能失去正在抢救中的副本。](/images/posts/kubernetes/488-unhealthy-pod-eviction-policy-for-pdbs/02-policy-compare.svg)
 
 ## 我该如何使用它？
 
-这是一个 Alpha 特性，意味着你必须为 kube-apiserver 开启 `PDBUnhealthyPodEvictionPolicy` [feature gate](/docs/reference/command-line-tools-reference/feature-gates/)，通过命令行参数 `--feature-gates=PDBUnhealthyPodEvictionPolicy=true` 来启用。
+这是一个 Alpha 特性，意味着你必须为 kube-apiserver 开启 `PDBUnhealthyPodEvictionPolicy` [feature gate](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)，通过命令行参数 `--feature-gates=PDBUnhealthyPodEvictionPolicy=true` 来启用。
 
 下面是一个例子。假设你已经在集群里开启了该 feature gate，并且已经定义了一个运行普通 Web 服务器的 Deployment，你给这个 Deployment 的 Pod 打了 `app: nginx` 标签。你想限制可避免的干扰，同时你也清楚 best effort 可用性对这个应用来说已经足够。你决定即使这些 Web 服务器 Pod 不健康也允许驱逐。于是你创建一个 PDB 来守护这个应用，并为其不健康 Pod 的驱逐指定 `AlwaysAllow` 策略：
 
@@ -85,8 +83,8 @@ spec:
 ## 我可以在哪里了解更多？
 
 - 阅读 KEP：[Unhealthy Pod Eviction Policy for PDBs](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb)
-- 阅读文档：PodDisruptionBudget 的[不健康 Pod 驱逐策略](/docs/tasks/run-application/configure-pdb/#unhealthy-pod-eviction-policy)
-- 查阅 Kubernetes 文档中关于 [PodDisruptionBudget](/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets)、[节点 drain](/docs/tasks/administer-cluster/safely-drain-node/) 与[驱逐](/docs/concepts/scheduling-eviction/api-eviction/) 的内容
+- 阅读文档：PodDisruptionBudget 的[不健康 Pod 驱逐策略](https://kubernetes.io/docs/tasks/run-application/configure-pdb/#unhealthy-pod-eviction-policy)
+- 查阅 Kubernetes 文档中关于 [PodDisruptionBudget](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets)、[节点 drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) 与[驱逐](https://kubernetes.io/docs/concepts/scheduling-eviction/api-eviction/) 的内容
 
 ## 我该如何参与？
 

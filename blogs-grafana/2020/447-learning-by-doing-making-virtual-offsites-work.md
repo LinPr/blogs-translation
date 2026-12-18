@@ -27,15 +27,15 @@
 
 一个团队或其他一群人，前往一个不错的地方，花时间讨论和思考某个主题，通常持续一周，并在前后留出旅行时间。理想情况下，它会与多数人本来就会参加的大会重合。其他约会一律取消，值班尽可能从参与者身上轮开，社交活动穿插在工作之间。
 
-这算是一种工作假期：把你从日常琐务和救火中解放出来，让你的心智有余力做正经的工程思考。一家好酒店或度假村，加上日常责任的减少，可以让人释放、振奋，以新的方式看待问题。它也让整个群体就下一年或下个季度要发生的事做同步，并面对面建立[信任](/blog/2020/03/26/community-series-what-trust-means/)，享受人际互动相对[书面沟通](/blog/2020/03/05/community-series-on-online-communication/)的全部好处。如果你的团队一年没有 1 到 4 次 offsite，你应该和你的经理谈谈，或者干脆去看看我们的[招聘页面](/about/careers/)。
+这算是一种工作假期：把你从日常琐务和救火中解放出来，让你的心智有余力做正经的工程思考。一家好酒店或度假村，加上日常责任的减少，可以让人释放、振奋，以新的方式看待问题。它也让整个群体就下一年或下个季度要发生的事做同步，并面对面建立[信任](https://grafana.com/blog/2020/03/26/community-series-what-trust-means/)，享受人际互动相对[书面沟通](https://grafana.com/blog/2020/03/05/community-series-on-online-communication/)的全部好处。如果你的团队一年没有 1 到 4 次 offsite，你应该和你的经理谈谈，或者干脆去看看我们的[招聘页面](https://grafana.com/about/careers/)。
 
 然后 COVID-19 来了。
 
 在 Grafana Labs，offsite 是线下的。我们想要线下 offsite 带来的全部职业、个人和情感上的收益，但当时做不到。
 
-两周前，我们为参与 Cortex、[Grafana Agent](https://github.com/grafana/agent)、[Loki](/oss/loki/)、[Prometheus](https://prometheus.io/) 和 [Tanka](/oss/tanka/) 的团队办了第一场线上 offsite；我们也邀请了 Metrictank 团队。为了从这次经历中学习并改进未来的线上与线下 offsite，我在事后做了一次问卷，并认为有些心得值得分享给更多人。
+两周前，我们为参与 Cortex、[Grafana Agent](https://github.com/grafana/agent)、[Loki](https://grafana.com/oss/loki/)、[Prometheus](https://prometheus.io/) 和 [Tanka](https://grafana.com/oss/tanka/) 的团队办了第一场线上 offsite；我们也邀请了 Metrictank 团队。为了从这次经历中学习并改进未来的线上与线下 offsite，我在事后做了一次问卷，并认为有些心得值得分享给更多人。
 
-由于[我们团队](/about/team/)真正是全球分布的，我们需要覆盖的核心时区从印度一直跨到温哥华。最终我们选了欧洲傍晚、每周 4 天、每天 2.5 小时的方案。从温哥华的清晨开始、到印度的深夜结束，是我们能做到的「最不坏」的分布，而且所有回复问卷或直接给我反馈的人都对这个时间满意。
+由于[我们团队](https://grafana.com/about/team/)真正是全球分布的，我们需要覆盖的核心时区从印度一直跨到温哥华。最终我们选了欧洲傍晚、每周 4 天、每天 2.5 小时的方案。从温哥华的清晨开始、到印度的深夜结束，是我们能做到的「最不坏」的分布，而且所有回复问卷或直接给我反馈的人都对这个时间满意。
 
 ## 好的部分
 
@@ -73,7 +73,7 @@ Grafana Labs 特别擅长的一件事是：承认某件事行不通，评估哪�
 
 所以第三天我们计划用 Zoom 和 Slack。Zoom 负责视频，一个专用的 Slack 频道负责 offsite 的聊天（原文此处玩了个 offsite/offside 的双关）。问题被提出时就 pin 到频道里，在一个环节结束时回答，答完就 unpin。自然而然，我们开始在环节还在进行时就在 thread 里讨论问题，把它们扩展和细化。大约 10% 的情况里，我们在 Q&A 甚至还没开始前就已经关闭并 unpin 了问题。这非常有效、非常高效。
 
-{{< figure src="/images/posts/grafana/447-learning-by-doing-making-virtual-offsites-work/01-question-pipeline.svg" caption="第三天的提问管道：视频只承载主讲，提问一律走 Slack 频道 pin + thread，段末统一 Q&A 后 unpin；约 10% 的问题在 Q&A 开始前就已在 thread 中解决。" >}}
+![第三天的提问管道：视频只承载主讲，提问一律走 Slack 频道 pin + thread，段末统一 Q&A 后 unpin；约 10% 的问题在 Q&A 开始前就已在 thread 中解决。](/images/posts/grafana/447-learning-by-doing-making-virtual-offsites-work/01-question-pipeline.svg)
 
 
 第四天，我们本来计划进一步实验 Slack 频道的结构，但第三天的方案效果太好，我们决定不再改。
@@ -122,7 +122,7 @@ Slack 上的毒舌和玩笑、以及游戏之夜，确实帮我们互相认识�
 
 另一方面，我不会假装线上 offsite 能完全替代线下。我们都期待未来能再见到彼此，或者第一次见到彼此。但我们已经从线上 offsite 中学到东西，也会继续学。我们会持续把心得反哺到线下 offsite。一年两次线下加两次线上的节奏可能说得通，毕竟线上更容易组织、对环境更轻，而且就是单纯地好玩。
 
-只是可能没有掷斧头、生巨大的篝火、在 offsite 前先参加一场大会、乐高竞速搭建、在主办城市长途散步和观光、或者互相做饭那么好玩。不过，如你所知，我们正在[招人](/about/careers/)。;)
+只是可能没有掷斧头、生巨大的篝火、在 offsite 前先参加一场大会、乐高竞速搭建、在主办城市长途散步和观光、或者互相做饭那么好玩。不过，如你所知，我们正在[招人](https://grafana.com/about/careers/)。;)
 
 ## 总结
 

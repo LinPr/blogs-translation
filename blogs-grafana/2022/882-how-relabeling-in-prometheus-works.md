@@ -95,8 +95,7 @@ target 确定之后，`metric_relabel_configs` 步骤在抓取**之后**执行�
 
 下图把这三个位置放回指标生命周期里：
 
-{{< figure src="/images/posts/grafana/882-how-relabeling-in-prometheus-works/01-stages.svg"
-    caption="relabeling 的三个生效位置：relabel_configs 在抓取前选 target，metric_relabel_configs 在入库前选 series，write_relabel_configs 在发送前决定去哪个远端端点。" >}}
+![relabeling 的三个生效位置：relabel_configs 在抓取前选 target，metric_relabel_configs 在入库前选 series，write_relabel_configs 在发送前决定去哪个远端端点。](/images/posts/grafana/882-how-relabeling-in-prometheus-works/01-stages.svg)
 
 > 💡 **译注**：为什么强调「阶段」而不只是「语法」？因为这三个块能看到的标签集是不一样的——`relabel_configs` 阶段 `__name__`、真实 metric 标签都还不存在（还没抓），只有 SD 给的 `__meta_*`；到了 `metric_relabel_configs`，标签已经齐全，但网络请求已经发出去了，带宽和序列解析的开销已经花掉。所以「在哪一层丢数据」直接决定你省下的是存储、还是连采集开销一起省掉，这也是为什么成本优化文档总是先劝你在 `relabel_configs` 里砍 target。
 
@@ -353,8 +352,7 @@ $ python3
 
 把 8 台实例的分片关系画出来是这样的：
 
-{{< figure src="/images/posts/grafana/882-how-relabeling-in-prometheus-works/02-hashmod.svg"
-    caption="hashmod 分片：先用 hashmod 把 target 映射到 [0,7]，再用 keep 让每台 Prometheus 只保留自己那一份，实现抓取负载的水平切分。" >}}
+![hashmod 分片：先用 hashmod 把 target 映射到 \[0,7\]，再用 keep 让每台 Prometheus 只保留自己那一份，实现抓取负载的水平切分。](/images/posts/grafana/882-how-relabeling-in-prometheus-works/02-hashmod.svg)
 
 ### `labelmap`
 

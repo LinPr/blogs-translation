@@ -145,7 +145,7 @@ var master = {};
 
 当然，只要一门语言支持 HTTP 和 JSON，你就能从任何语言里使用这个 sidecar。
 
-{{< figure src="/images/posts/kubernetes/047-simple-leader-election-with-kubernetes/01-leader-election-loop.svg" caption="选主是一个闭环：候选者用 ResourceVersion 做 compare-and-swap 抢占 Endpoints 上的 annotation，赢家持续心跳续期，心跳中断后别的候选者改写 annotation 完成接管。" >}}
+![选主是一个闭环：候选者用 ResourceVersion 做 compare-and-swap 抢占 Endpoints 上的 annotation，赢家持续心跳续期，心跳中断后别的候选者改写 annotation 完成接管。](/images/posts/kubernetes/047-simple-leader-election-with-kubernetes/01-leader-election-loop.svg)
 
 > 💡 **译注**：为什么偏偏要用 `ResourceVersion`？Kubernetes 的 API 没有给你锁，只给你「乐观并发」：`GET` 到对象时拿到一个版本号，`PUT` 时带上它，如果期间别人改过，apiserver 就返回 409 Conflict，这次写入失败。于是「读到当前 leader 不是我 / 版本号仍是我上次写的 / 那我就把自己写成 leader」这三步合起来，就构成了一次原子的抢占；失败的一方不用回滚，重新读一遍再试即可。这也是为什么候选者集合必须是集群里已经存在的对象——Kubernetes 只对已有对象做版本控制。
 

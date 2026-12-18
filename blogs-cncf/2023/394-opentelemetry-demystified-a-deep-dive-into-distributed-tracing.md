@@ -105,8 +105,7 @@ OpenTelemetry 让开发者和运维人员可以全面了解被监控系统的行
 
 OpenTelemetry 中的数据生命周期包含若干步骤：
 
-{{< figure src="/images/posts/cncf/394-opentelemetry-demystified-a-deep-dive-into-distributed-tracing/01-data-lifecycle.svg"
-    caption="OTel 数据生命周期的七个阶段：插桩在进程内产生数据，SDK 负责汇聚与采样，Collector 负责按时间分批、转换并导出到后端。" >}}
+![OTel 数据生命周期的七个阶段：插桩在进程内产生数据，SDK 负责汇聚与采样，Collector 负责按时间分批、转换并导出到后端。](/images/posts/cncf/394-opentelemetry-demystified-a-deep-dive-into-distributed-tracing/01-data-lifecycle.svg)
 
 1. **插桩（Instrumentation）：** 开发者用 API 为自己的代码插桩，指明要采集哪些指标以及如何采集。
 2. **数据汇聚（Data pooling）：** 数据通过 SDK 汇聚，并被传输去处理和导出。

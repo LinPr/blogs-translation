@@ -21,9 +21,9 @@
 
 ---
 
-没人愿意把时间浪费在无穷无尽的日志行里翻找，这也是我们持续投入 [Grafana Logs Drilldown](/docs/grafana/latest/explore/simplified-exploration/logs/?pg=blog&plcmt=body-txt) 的原因——它是一个帮你更快找到所需信息的工具。借助 Logs Drilldown，你可以轻松过滤日志，用 volumes 与文本模式深入挖掘数据，获得自动生成的可视化，并发现相关联的日志——全程都不用写查询。
+没人愿意把时间浪费在无穷无尽的日志行里翻找，这也是我们持续投入 [Grafana Logs Drilldown](https://grafana.com/docs/grafana/latest/explore/simplified-exploration/logs/?pg=blog&plcmt=body-txt) 的原因——它是一个帮你更快找到所需信息的工具。借助 Logs Drilldown，你可以轻松过滤日志，用 volumes 与文本模式深入挖掘数据，获得自动生成的可视化，并发现相关联的日志——全程都不用写查询。
 
-自[去年推出该应用](/blog/2024/04/09/find-your-logs-data-with-explore-logs-no-logql-required/?pg=blog&plcmt=body-txt)以来，我们做了大量改进，所以想分享一些我们最喜欢的技巧，帮你把 Logs Drilldown 用到位。我们也会附上 [GrafanaCON 2025 演讲](/events/grafanacon/2025/logs-drilldown-grafana-loki/?pg=blog&plcmt=body-txt)中同一主题的片段，提供更多背景。
+自[去年推出该应用](https://grafana.com/blog/2024/04/09/find-your-logs-data-with-explore-logs-no-logql-required/?pg=blog&plcmt=body-txt)以来，我们做了大量改进，所以想分享一些我们最喜欢的技巧，帮你把 Logs Drilldown 用到位。我们也会附上 [GrafanaCON 2025 演讲](https://grafana.com/events/grafanacon/2025/logs-drilldown-grafana-loki/?pg=blog&plcmt=body-txt)中同一主题的片段，提供更多背景。
 
 所以，无论你是刚接触 Loki，还是已经精通 LogQL，我们都来展示一下如何加速排障、降低基础设施与应用上的 MTTR。
 
@@ -48,7 +48,7 @@
 
 ## 分片（shard）你的查询
 
-取数是 Drilldown 体验中必不可少的一环，而[自动流分片（automatic stream sharding）](/docs/loki/latest/operations/automatic-stream-sharding/?pg=blog&plcmt=body-txt)确实能帮助更快拿到结果。本质上，它把一条查询拆成多条独立查询，依次执行；当你面对海量数据、又希望避免对单个字符串触发限流时，这一点尤其重要。
+取数是 Drilldown 体验中必不可少的一环，而[自动流分片（automatic stream sharding）](https://grafana.com/docs/loki/latest/operations/automatic-stream-sharding/?pg=blog&plcmt=body-txt)确实能帮助更快拿到结果。本质上，它把一条查询拆成多条独立查询，依次执行；当你面对海量数据、又希望避免对单个字符串触发限流时，这一点尤其重要。
 
 一旦启用自动流分片，Drilldown 会向 Loki 询问 `__stream_shard__` 的取值；如果返回了值，它就会据此分组，以更小的顺序片段执行当前查询。想快速看看实际效果，请看下面的片段：
 

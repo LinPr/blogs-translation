@@ -17,15 +17,15 @@
 
 ## 导读
 
-我们持续在 Grafana Cloud 里发布有用的更新与有趣的特性 —— 这是我们完全托管的可观测性平台，由开源 Grafana LGTM Stack 驱动（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。（全文分 6 个小节展开。）
+我们持续在 Grafana Cloud 里发布有用的更新与有趣的特性 —— 这是我们完全托管的可观测性平台，由开源 Grafana LGTM Stack 驱动（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 存日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 存链路、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 存指标）。（全文分 6 个小节展开。）
 
 ---
 
-这个月也不例外。在我们的年度社区大会 GrafanaCON（今年在阿姆斯特丹线下举办）上，[我们发布了一系列新功能](/blog/2024/04/09/grafanacon-2024-a-guide-to-all-the-announcements-from-grafana-labs/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)：不写一条查询就能深入指标（你没看错）、给广受欢迎的 Canvas 面板加了有趣的扩展、原生支持 OpenTelemetry 日志，以及更多。
+这个月也不例外。在我们的年度社区大会 GrafanaCON（今年在阿姆斯特丹线下举办）上，[我们发布了一系列新功能](https://grafana.com/blog/2024/04/09/grafanacon-2024-a-guide-to-all-the-announcements-from-grafana-labs/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)：不写一条查询就能深入指标（你没看错）、给广受欢迎的 Canvas 面板加了有趣的扩展、原生支持 OpenTelemetry 日志，以及更多。
 
-如果你错过了，这里汇总了本月 Grafana Cloud 最新最强的升级。你也可以在我们的 [What's New in Grafana Cloud 文档](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt)里读到我们为 Grafana Cloud 添加的所有功能。
+如果你错过了，这里汇总了本月 Grafana Cloud 最新最强的升级。你也可以在我们的 [What's New in Grafana Cloud 文档](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt)里读到我们为 Grafana Cloud 添加的所有功能。
 
-而如果你还不是 Grafana Cloud 用户……那还在等什么呢？你可以用我们慷慨的 Cloud Free 套餐免费试用这里任何一项功能。[今天就注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号吧！
+而如果你还不是 Grafana Cloud 用户……那还在等什么呢？你可以用我们慷慨的 Cloud Free 套餐免费试用这里任何一项功能。[今天就注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个账号吧！
 
 ## Grafana 仪表盘与可视化新功能
 
@@ -35,7 +35,7 @@
 
 有了 Explore Metrics，你可以找到或选择一个指标名，然后立刻看到合适的可视化 —— 无论你的指标是 gauge、counter 还是 histogram。你可以按指标的每个 label 拆解查看，从而轻松发现按 namespace、cluster 或任何其他属性维度的异常。这是缩小延迟、错误或其他问题来源的高效方式 —— 而且全程都是点点鼠标。
 
-想了解更多，请阅读我们的 [Explore Metrics 文档](/docs/grafana/latest/explore/explore-metrics/?pg=blog&plcmt=body-txt)。
+想了解更多，请阅读我们的 [Explore Metrics 文档](https://grafana.com/docs/grafana/latest/explore/explore-metrics/?pg=blog&plcmt=body-txt)。
 
 ### 给表格行上色
 
@@ -43,11 +43,11 @@
 
 这个功能适用于很多场景，包括把状态字段映射成颜色（例如 `info`、`debug`、`warning`），以及让行按阈值自动上色。这是我们让表格格式设置更顺畅的方式之一，让你能用表格可视化快速扫读数据。
 
-想了解更多，请参考[表格可视化文档](/docs/grafana/v11.0/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt#color-background-gradient-or-solid)。
+想了解更多，请参考[表格可视化文档](https://grafana.com/docs/grafana/v11.0/panels-visualizations/visualizations/table/?pg=blog&plcmt=body-txt#color-background-gradient-or-solid)。
 
 ### Canvas 可视化的改进
 
-自从我们在 Grafana 9.x 里引入 Canvas panel 以来，它的人气与功能都在增长。除了引入[平移与缩放](/docs/grafana/latest/whatsnew/whats-new-in-v10-3/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#canvas-visualization-supports-pan-and-zoom)与[添加交互式按钮](/docs/grafana/latest/whatsnew/whats-new-in-v10-2/?pg=blog&plcmt=body-txt#create-interactive-buttons-in-canvas-visualizations)的能力之外，我们很高兴为 Canvas panel 引入以下增强。
+自从我们在 Grafana 9.x 里引入 Canvas panel 以来，它的人气与功能都在增长。除了引入[平移与缩放](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-3/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#canvas-visualization-supports-pan-and-zoom)与[添加交互式按钮](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-2/?pg=blog&plcmt=body-txt#create-interactive-buttons-in-canvas-visualizations)的能力之外，我们很高兴为 Canvas panel 引入以下增强。
 
 **流程图能力：** 这些改进在社区里呼声很高，包括新增：
 
@@ -62,11 +62,11 @@
 
 **无限平移：** 有了这个新的编辑器选项，你现在可以查看并浏览非常大的 canvas。这个选项在 **Pan and zoom** 开关打开时显示。想试用的话，请联系 Grafana Support 在 Grafana Cloud 里启用平移与缩放功能。
 
-想了解这些功能的更多内容，请查看我们的 [Canvas panel 文档](/docs/grafana-cloud/visualizations/panels-visualizations/visualizations/canvas/?pg=blog&plcmt=body-txt)。
+想了解这些功能的更多内容，请查看我们的 [Canvas panel 文档](https://grafana.com/docs/grafana-cloud/visualizations/panels-visualizations/visualizations/canvas/?pg=blog&plcmt=body-txt)。
 
 ### 由 Scenes 驱动的仪表盘
 
-去年，Grafana 创始人 Torkel Ödegaard [宣布了 Scenes](/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text) —— 我们用于 Grafana 仪表盘的新前端框架。现在，构成一个仪表盘的一切 —— 面板、变量、行、时间范围、转换（transformation）与区块（section）—— 都是开发者可以纳入自己应用的组件。
+去年，Grafana 创始人 Torkel Ödegaard [宣布了 Scenes](https://grafana.com/blog/2023/08/03/new-in-grafana-10-grafana-scenes-for-building-dynamic-dashboarding-experiences/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text) —— 我们用于 Grafana 仪表盘的新前端框架。现在，构成一个仪表盘的一切 —— 面板、变量、行、时间范围、转换（transformation）与区块（section）—— 都是开发者可以纳入自己应用的组件。
 
 自那以后，我们一直在做仪表盘架构的大幅更新。我们很自豪地宣布它已迁移到 Scenes 库。这次迁移给我们带来了更稳定、更动态、更灵活的 Scenes 驱动仪表盘。
 
@@ -89,11 +89,11 @@
 
 ### Azure Monitor 数据源中基于用户的认证
 
-有了这个新的实验性功能，现在可以限制用户访问 [Azure Monitor 数据源](/docs/grafana/latest/datasources/azure-monitor/?pg=blog&plcmt=body-txt)中的特定数据。
+有了这个新的实验性功能，现在可以限制用户访问 [Azure Monitor 数据源](https://grafana.com/docs/grafana/latest/datasources/azure-monitor/?pg=blog&plcmt=body-txt)中的特定数据。
 
 如果你使用 Azure Monitor，你可以把用户的凭证随查询一起转发，这样每个使用 Grafana 的人只能访问他们在 Azure 控制台里能看到的那部分 Azure Monitor 遥测数据。
 
-想了解更多，请阅读我们的 [Azure Monitor 文档](/docs/grafana/next/datasources/azure-monitor/?pg=blog&plcmt=body-txt#configure-current-user-authentication)。
+想了解更多，请阅读我们的 [Azure Monitor 文档](https://grafana.com/docs/grafana/next/datasources/azure-monitor/?pg=blog&plcmt=body-txt#configure-current-user-authentication)。
 
 Azure Monitor 数据源 UI 截图
 
@@ -119,13 +119,13 @@ Team LBAC 在 Cloud Logs 中可用，它根据 Grafana 里为每个团队设置�
 
 这个强大的功能让 Grafana 管理员可以把每个实例的日志数据源总数从数百个减少到仅一个。Team LBAC 还让多个团队能共用同一个仪表盘，因为每个团队都会被应用适配其用例的访问控制规则。
 
-想了解这些功能与最佳实践，请前往我们的 [Team LBAC 文档](/docs/grafana/latest/administration/data-source-management/teamlbac/?pg=blog&plcmt=body-txt)。
+想了解这些功能与最佳实践，请前往我们的 [Team LBAC 文档](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/?pg=blog&plcmt=body-txt)。
 
 ### 原生 OpenTelemetry 日志支持
 
 虽然此前已经可以把 OTel 日志摄入 Cloud Logs，但查询体验并不理想。为了给选择 OpenTelemetry 的用户提供原生的 OTel 日志体验，我们为 Grafana Cloud Logs 添加了原生 OpenTelemetry 摄取支持。
 
-通过底层利用[结构化元数据（structured metadata）](/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#structured-metadata-for-cloud-logs)，Cloud Logs 现在为通过我们的 Cloud OTLP 端点发送的日志提供了更简洁的语法与更好的查询性能。
+通过底层利用[结构化元数据（structured metadata）](https://grafana.com/docs/grafana-cloud/whats-new/?pg=blog&plcmt=body-txt#structured-metadata-for-cloud-logs)，Cloud Logs 现在为通过我们的 Cloud OTLP 端点发送的日志提供了更简洁的语法与更好的查询性能。
 
 ## 内置生成式 AI 支持
 
@@ -135,12 +135,12 @@ Team LBAC 在 Cloud Logs 中可用，它根据 Grafana 里为每个团队设置�
 
 然后试试我们的某项 AI 驱动功能：
 
-- [解释火焰图](/docs/grafana-cloud/monitor-applications/profiles/flamegraphs/?pg=blog&plcmt=body-txt)并就如何解决问题给出建议
-- 为仪表盘与仪表盘面板[建议标题与描述](/blog/2024/04/09/grafana-11-release-all-the-new-features/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#faster-ai-powered-titles-and-descriptions)
-- 在 [Sift](/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)（我们用于事件响应的 AI 驱动诊断功能）里解释错误日志行
-- 在处理事件时[自动总结事件](/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#streamline-incident-response-with-grafana-incident-auto-summary)
+- [解释火焰图](https://grafana.com/docs/grafana-cloud/monitor-applications/profiles/flamegraphs/?pg=blog&plcmt=body-txt)并就如何解决问题给出建议
+- 为仪表盘与仪表盘面板[建议标题与描述](https://grafana.com/blog/2024/04/09/grafana-11-release-all-the-new-features/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#faster-ai-powered-titles-and-descriptions)
+- 在 [Sift](https://grafana.com/blog/2024/02/21/ai-powered-diagnostics-for-incident-response-new-sift-features-in-grafana-irm/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)（我们用于事件响应的 AI 驱动诊断功能）里解释错误日志行
+- 在处理事件时[自动总结事件](https://grafana.com/blog/2023/08/28/generative-ai-at-grafana-labs-whats-new-whats-next-and-our-vision-for-the-open-source-community/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text#streamline-incident-response-with-grafana-incident-auto-summary)
 
-想了解更多，[查看我们的 LLM plugin 文档](/docs/grafana-cloud/alerting-and-irm/machine-learning/configure/llm-plugin/?pg=blog&plcmt=body-txt)。
+想了解更多，[查看我们的 LLM plugin 文档](https://grafana.com/docs/grafana-cloud/alerting-and-irm/machine-learning/configure/llm-plugin/?pg=blog&plcmt=body-txt)。
 
 ## 把性能测试结果作为 Grafana 仪表盘分享
 
@@ -150,16 +150,16 @@ Team LBAC 在 Cloud Logs 中可用，它根据 Grafana 里为每个团队设置�
 
 Grafana Cloud k6 新增的 export summary 功能，让你能把测试结果导出成一个清晰、全面的 Grafana 仪表盘，其中包含带关键指标的面板与图表，例如最大吞吐量、HTTP 失败数、平均响应时间等。然后你可以轻松地把仪表盘分享给其他团队成员、编辑它，或把它导出为 PDF。
 
-想了解更多，请参考 Grafana Cloud k6 文档里的[导出测试结果](/docs/grafana-cloud/k6/analyze-results/export-results/?pg=blog&plcmt=body-txt#export-as-summary)。
+想了解更多，请参考 Grafana Cloud k6 文档里的[导出测试结果](https://grafana.com/docs/grafana-cloud/k6/analyze-results/export-results/?pg=blog&plcmt=body-txt#export-as-summary)。
 
 ## 新增与改进的 Grafana Cloud 方案
 
-- [PgBouncer](/solutions/pgbouncer/monitor/?pg=blog&plcmt=body-txt)。获得 4 个告警与 3 个预置仪表盘，用于监控这个 PostgreSQL 数据库的轻量级连接池的指标与日志。
-- [OpenStack](/solutions/openstack/monitor/?pg=blog&plcmt=body-txt)。用 Grafana Cloud 监控你的开源云基础设施。这个集成包含 9 个告警与 5 个预置仪表盘，用于监控并可视化 OpenStack 的指标与日志，其中包含专为计算、网络与存储设计的仪表盘。
-- [InfluxDB](/solutions/influxdb/monitor/?pg=blog&plcmt=body-txt)。监控并可视化这个开源时序数据库系统的指标与日志 —— 它常用于 DevOps 与基础设施监控、IoT 应用、实时分析等场景。这个集成包含 6 个告警与 3 个预置仪表盘，用于监控你的集群。
-- [SQL Server。](/solutions/microsoft-sql-server/monitor/?pg=blog&plcmt=body-txt)我们扩展了 Microsoft SQL Server 集成的凭证认证方式。除了既有的 SQL server 凭证支持之外，我们现在也支持 [Windows 凭证认证](/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-mssql/?pg=blog&plcmt=body-txt#post-install-configuration-for-the-microsoft-sql-server-integration)。
+- [PgBouncer](https://grafana.com/solutions/pgbouncer/monitor/?pg=blog&plcmt=body-txt)。获得 4 个告警与 3 个预置仪表盘，用于监控这个 PostgreSQL 数据库的轻量级连接池的指标与日志。
+- [OpenStack](https://grafana.com/solutions/openstack/monitor/?pg=blog&plcmt=body-txt)。用 Grafana Cloud 监控你的开源云基础设施。这个集成包含 9 个告警与 5 个预置仪表盘，用于监控并可视化 OpenStack 的指标与日志，其中包含专为计算、网络与存储设计的仪表盘。
+- [InfluxDB](https://grafana.com/solutions/influxdb/monitor/?pg=blog&plcmt=body-txt)。监控并可视化这个开源时序数据库系统的指标与日志 —— 它常用于 DevOps 与基础设施监控、IoT 应用、实时分析等场景。这个集成包含 6 个告警与 3 个预置仪表盘，用于监控你的集群。
+- [SQL Server。](https://grafana.com/solutions/microsoft-sql-server/monitor/?pg=blog&plcmt=body-txt)我们扩展了 Microsoft SQL Server 集成的凭证认证方式。除了既有的 SQL server 凭证支持之外，我们现在也支持 [Windows 凭证认证](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/integrations/integration-reference/integration-mssql/?pg=blog&plcmt=body-txt#post-install-configuration-for-the-microsoft-sql-server-integration)。
 
-查看 [Grafana Cloud 方案的完整列表](/solutions/?pg=blog&plcmt=body-txt)，其中包含 [Kubernetes Monitoring](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Linux](/solutions/linux-node/monitor/?pg=blog&plcmt=body-txt)、[MongoDB](/solutions/mongodb/monitor/?pg=blog&plcmt=body-txt) 等等。
+查看 [Grafana Cloud 方案的完整列表](https://grafana.com/solutions/?pg=blog&plcmt=body-txt)，其中包含 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Linux](https://grafana.com/solutions/linux-node/monitor/?pg=blog&plcmt=body-txt)、[MongoDB](https://grafana.com/solutions/mongodb/monitor/?pg=blog&plcmt=body-txt) 等等。
 
 > ## Grafana 中 AngularJS 的弃用：如何做好准备
 >
@@ -169,11 +169,11 @@ Grafana Cloud k6 新增的 export summary 功能，让你能把测试结果导�
 >
 > 这补全了管理菜单下 Plugins 页面上已有的警告。
 >
-> 我们还开发了一个开源工具 [detect-angular-dashboards](https://github.com/grafana/detect-angular-dashboards)。它可以针对任何 Grafana 实例运行，生成一份报告，列出所有存在 AngularJS 插件依赖的仪表盘，以及正在使用哪些插件。该工具还能检测带 AngularJS 依赖的[私有插件](/legal/plugins/?pg=blog&plcmt=body-txt)；不过这个特定功能只在 Grafana 10.1 或更高版本上有效。
+> 我们还开发了一个开源工具 [detect-angular-dashboards](https://github.com/grafana/detect-angular-dashboards)。它可以针对任何 Grafana 实例运行，生成一份报告，列出所有存在 AngularJS 插件依赖的仪表盘，以及正在使用哪些插件。该工具还能检测带 AngularJS 依赖的[私有插件](https://grafana.com/legal/plugins/?pg=blog&plcmt=body-txt)；不过这个特定功能只在 Grafana 10.1 或更高版本上有效。
 >
-> 为避免 Grafana 仪表盘出现任何中断，我们建议你迁移到基于 React 的[可视化](/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)与[数据源](/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt) —— 即 Grafana 自带的或来自 [Grafana 插件目录](/grafana/plugins/?pg=blog&plcmt=body-txt)的那些。
+> 为避免 Grafana 仪表盘出现任何中断，我们建议你迁移到基于 React 的[可视化](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/?pg=blog&plcmt=body-txt)与[数据源](https://grafana.com/docs/grafana/latest/datasources/?pg=blog&plcmt=body-txt) —— 即 Grafana 自带的或来自 [Grafana 插件目录](https://grafana.com/grafana/plugins/?pg=blog&plcmt=body-txt)的那些。
 >
-> 想了解更多，请参考 [Angular 支持弃用](/docs/grafana/latest/developers/angular_deprecation/?pg=blog&plcmt=body-txt)文档（其中包含[推荐的替代插件](/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)）、阅读[我们博客上的迁移指南](/blog/2024/03/11/removal-of-angularjs-support-in-grafana-what-you-need-to-know/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)，并看看我们[关于弃用警告如何工作的视频演示](https://www.youtube.com/watch?v=XlEVs6g8dC8)。
+> 想了解更多，请参考 [Angular 支持弃用](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/?pg=blog&plcmt=body-txt)文档（其中包含[推荐的替代插件](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/angular-plugins/?pg=blog&plcmt=body-txt)）、阅读[我们博客上的迁移指南](https://grafana.com/blog/2024/03/11/removal-of-angularjs-support-in-grafana-what-you-need-to-know/?pg=grafana-cloud-updates-explore-metrics-without-promql-native-opentelemetry-log-support-cool-panels-and-more&plcmt=in-text)，并看看我们[关于弃用警告如何工作的视频演示](https://www.youtube.com/watch?v=XlEVs6g8dC8)。
 
 下图把本月更新的几块内容按「能做什么」归到一起：
 
@@ -211,7 +211,7 @@ Grafana Cloud k6 新增的 export summary 功能，让你能把测试结果导�
 
 > 💡 **译注**：几个要点。第一，**Explore Metrics 与 Explore Logs 是一家人**：两者都是「无查询探索」体验，一个面向 Prometheus 指标、一个面向 Loki 日志，后来在 Grafana 里被统一归到 Drilldown 系列应用下（相关应用在 2025 年 2 月由 Explore apps 更名为 Drilldown apps）。第二，**Team LBAC 为什么能「把数百个数据源减成一个」**：传统做法是每个团队一个数据源、各自配 label 过滤，维护成本随团队数线性增长；LBAC 把「谁能看哪些 label」变成 Grafana 侧的规则，数据源只剩一个逻辑入口，权限收敛到团队配置上。第三，**Team LBAC 与 Loki 多租户不是一回事**：LBAC 是 Grafana 层面在**查询时**注入 label selector 做过滤，租户（`X-Scope-OrgID`）是存储层面在**写入与读取路径**上的硬隔离 —— 前者灵活但依赖 Grafana 侧配置正确，后者是更硬的边界。第四，**原生 OTel 日志的性能从哪来**：以前走 Loki Exporter 是把 OTel 日志序列化成 JSON 塞进日志行，查询时再反序列化；现在把属性放进 structured metadata（存储在块索引之外的独立列），查询时不必解 JSON，所以「语法更简洁 + 性能更好」是同一次架构调整的两面。第五，**PDF 那个 7 分钟 → 11 秒不是纯优化**：旧实现是按面板数量串行渲染，新实现把渲染与面板编排解耦并并行化，所以复杂度不再与面板数成正比 —— 这也是它顺带修好「按变量重复的面板」渲染问题的原因。第六，**Azure Monitor 的基于用户认证还是实验性功能**，且需要转发用户凭证，安全评审时要一并考虑凭证在 Grafana 侧的传递路径。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)* *是上手指标、日志、链路、仪表盘等能力最简单的方式。我们提供慷慨的永久免费套餐，以及适配各种场景的方案。* *[现在就免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

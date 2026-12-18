@@ -66,8 +66,7 @@ StatefulSet 在 Kubernetes 1.5 中引入，并在 1.9 版本转为稳定。它�
 
 在整体架构中，我们采用两级 Operator 的方式：在 Karmada 的控制面部署一个 Karmada Xline Operator，它负责解释并拆分定义在 Karmada 上的一些 Xline 资源，再把它们下发给成员集群。成员集群上的 Xline Operator 监测到对应资源被创建后，进入 Reconcile 流程完成操作。
 
-{{< figure src="/images/posts/cncf/805-early-explorations-and-practices-of-xline-a-stateful-application-managed-by-karmada/01-two-tier-operator.svg"
-    caption="两级 Operator 的分工：Karmada 侧只做解释、拆分与下发，成员集群侧的 Operator 才真正把拓扑换算成 Pod 与 DNS 名。" >}}
+![两级 Operator 的分工：Karmada 侧只做解释、拆分与下发，成员集群侧的 Operator 才真正把拓扑换算成 Pod 与 DNS 名。](/images/posts/cncf/805-early-explorations-and-practices-of-xline-a-stateful-application-managed-by-karmada/01-two-tier-operator.svg)
 
 **部署**
 
@@ -98,8 +97,7 @@ Karmada 下有状态应用的缩容与扩容具体分为两类：
 3. Karmada Xline Operator 会拆分资源并把它们分发到 member4。
 4. member4 上的 Xline Operator 收到对应资源，进入相应的 Reconcile 流程，调用 Xline client 执行 member add，达成共识后启动新的 Xline Pod，并重复上述过程，直到 member4 上的 Xline 副本数达到指定数量。
 
-{{< figure src="/images/posts/cncf/805-early-explorations-and-practices-of-xline-a-stateful-application-managed-by-karmada/02-horizontal-scale-out.svg"
-    caption="横向扩容的四个阶段：顶层资源被拆成成员集群的 CR，成员集群再逐个执行 member add，未就绪前不能发起下一次。" >}}
+![横向扩容的四个阶段：顶层资源被拆成成员集群的 CR，成员集群再逐个执行 member add，未就绪前不能发起下一次。](/images/posts/cncf/805-early-explorations-and-practices-of-xline-a-stateful-application-managed-by-karmada/02-horizontal-scale-out.svg)
 
 **纵向扩容**
 

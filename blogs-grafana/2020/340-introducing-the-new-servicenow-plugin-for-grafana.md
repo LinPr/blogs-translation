@@ -20,11 +20,11 @@
 
 ---
 
-你们好！我们是 Christine Wang 和 Eldin Nicocevic，来自 Solutions Engineering——Grafana Labs 里专门帮助用户把 [Grafana Enterprise](/products/enterprise/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 用到极致的团队。
+你们好！我们是 Christine Wang 和 Eldin Nicocevic，来自 Solutions Engineering——Grafana Labs 里专门帮助用户把 [Grafana Enterprise](https://grafana.com/products/enterprise/?pg=blog&plcmt=body-txt) 和 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 用到极致的团队。
 
 在上一段职业生涯里，Eldin 为好几家公司管理过客户体验部门，至今还记得为了让团队看清工单队列而每天跑报表的痛苦。Christine 则如她所说，「在 frontline 技术支持岗位上熬过了该熬的」——在工单、SLA 和逐渐消磨的客户耐心之间穿行。
 
-所以今天，我们想聊一个显然非常贴近我们内心的东西：全新的 [ServiceNow 数据源插件](/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=body-txt)。
+所以今天，我们想聊一个显然非常贴近我们内心的东西：全新的 [ServiceNow 数据源插件](https://grafana.com/grafana/plugins/grafana-servicenow-datasource/?pg=blog&plcmt=body-txt)。
 
 > *本文已更新，以反映 ServiceNow 数据源插件对 Grafana Cloud 用户可用性的变化。*
 
@@ -44,23 +44,23 @@
 
 下图示意数据从 ServiceNow 到最终输出的路径：
 
-{{< figure src="/images/posts/grafana/340-introducing-the-new-servicenow-plugin-for-grafana/01-incident-correlation.svg" caption="ServiceNow 插件路径：Grafana 通过 REST 从 ServiceNow 拉取 Incident / Change 数据，与其他指标数据源在面板上按时间对齐，再由 alert 与 PDF report 输出。" >}}
+![ServiceNow 插件路径：Grafana 通过 REST 从 ServiceNow 拉取 Incident / Change 数据，与其他指标数据源在面板上按时间对齐，再由 alert 与 PDF report 输出。](/images/posts/grafana/340-introducing-the-new-servicenow-plugin-for-grafana/01-incident-correlation.svg)
 
 ## 几个小贴士
 
-- 记得用上 [data links](/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt)，这样你点着 dashboard 一路下钻、在 ServiceNow 采集的数据之外找到支撑数据时，排障流程是连贯的。
-- 借助添加和配置 [alerts](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的能力，你可以通知任意渠道，避免 SLA 违约。
-- 我们说到底是在做「让你在公司里显得靠谱」这门生意，所以别忘了配一份每日 [PDF report](/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)，让老板每天下班时直接在收件箱里收到统计结果。
+- 记得用上 [data links](https://grafana.com/docs/grafana/latest/linking/data-links/?pg=blog&plcmt=body-txt)，这样你点着 dashboard 一路下钻、在 ServiceNow 采集的数据之外找到支撑数据时，排障流程是连贯的。
+- 借助添加和配置 [alerts](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 的能力，你可以通知任意渠道，避免 SLA 违约。
+- 我们说到底是在做「让你在公司里显得靠谱」这门生意，所以别忘了配一份每日 [PDF report](https://grafana.com/docs/grafana/latest/enterprise/reporting/?pg=blog&plcmt=body-txt)，让老板每天下班时直接在收件箱里收到统计结果。
 
-在我们收工之前再送一个好东西：如果你已经装了 [Grafana 6.6](/docs/grafana/latest/guides/whats-new-in-v6-6/?pg=introducing-the-new-servicenow-plugin-for-grafana&plcmt=in-text)，一定要试试 News Panel，这样就能把内部状态页嵌进 dashboard：
+在我们收工之前再送一个好东西：如果你已经装了 [Grafana 6.6](https://grafana.com/docs/grafana/latest/guides/whats-new-in-v6-6/?pg=introducing-the-new-servicenow-plugin-for-grafana&plcmt=in-text)，一定要试试 News Panel，这样就能把内部状态页嵌进 dashboard：
 
 ## 了解更多
 
-ServiceNow 数据源插件对拥有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用。想了解更多或开始使用，请前往 [ServiceNow 解决方案页面](/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](/contact?about=grafana-enterprise&topic=enterprise-plugin&value=ServiceNow&pg=blog&plcmt=body-txt)。
+ServiceNow 数据源插件对拥有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 账号或 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 许可的用户可用。想了解更多或开始使用，请前往 [ServiceNow 解决方案页面](https://grafana.com/solutions/servicenow/visualize/?pg=blog&plcmt=body-txt)或[联系我们的团队](https://grafana.com/contact?about=grafana-enterprise&topic=enterprise-plugin&value=ServiceNow&pg=blog&plcmt=body-txt)。
 
 搭好你的 ServiceNow dashboard 之后，请[来跟我们说一声](https://twitter.com/grafana)——我们很喜欢看社区做出来的东西。和往常一样，happy dashboarding！
 
-*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册，免费试用 Grafana Cloud Pro 14 天](/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=ServiceNow)**，享无限 metrics、logs、traces 和用户数，长期保留，并可访问一个 Enterprise 插件。*
+*如果你还没在用 Grafana Cloud——上手可观测性最省事的方式——**[现在注册，免费试用 Grafana Cloud Pro 14 天](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt&cta=ServiceNow)**，享无限 metrics、logs、traces 和用户数，长期保留，并可访问一个 Enterprise 插件。*
 
 ---
 

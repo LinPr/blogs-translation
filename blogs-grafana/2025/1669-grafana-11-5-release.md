@@ -25,7 +25,7 @@ Grafana 11.5 来了，带来新功能以增强你在 Grafana 中分享、迁移�
 
 Grafana 11.5 来了，带来新功能以增强你在 Grafana 中分享、迁移并告警全部数据的方式。
 
-[Grafana 11.5：立即下载](/grafana/download/11.5.0/?pg=blog&plcmt=body-txt)
+[Grafana 11.5：立即下载](https://grafana.com/grafana/download/11.5.0/?pg=blog&plcmt=body-txt)
 
 以下是本次 Grafana 版本的部分亮点。如果你想要本次发布全部变化的更多细节，请参阅[变更日志](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)或[新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v11-5/?pg=blog&plcmt=body-txt)。
 
@@ -131,7 +131,7 @@ Elasticsearch 数据源插件现在支持 Elasticsearch 的 cross-cluster search
 
 对于厌倦了本地运行 Grafana、想搬到云上的用户，有好消息。你现在可以用 Grafana Cloud Migration Assistant，只需几次点击就把 Grafana OSS 或 Grafana Enterprise 实例迁移到 Grafana Cloud。
 
-在 Grafana 11.5 中，我们新增了通过 Migration Assistant 迁移 [Grafana 插件目录](/grafana/plugins/all-plugins/?pg=blog&plcmt=body-txt)中 100 多个插件中任意一个的能力。
+在 Grafana 11.5 中，我们新增了通过 Migration Assistant 迁移 [Grafana 插件目录](https://grafana.com/grafana/plugins/all-plugins/?pg=blog&plcmt=body-txt)中 100 多个插件中任意一个的能力。
 
 我们还让从自管实例迁移 Grafana Alerting 资源变得轻松。不必再逐条手工迁移告警，Migration Assistant 为你节省时间，几分钟内即可把告警复制到 Grafana Cloud 实例。
 
@@ -146,7 +146,7 @@ Elasticsearch 数据源插件现在支持 Elasticsearch 的 cross-cluster search
 PDC 现在支持更多 AWS 数据源插件，包括：
 
 - AWS Athena（[Version 2.19.0](https://github.com/grafana/athena-datasource/releases/tag/v2.19.0)）
-- Amazon Aurora（[Version 0.4.0](/grafana/plugins/grafana-aurora-datasource/?tab=changelog&pg=grafana-11-5-release&plcmt=in-text)）
+- Amazon Aurora（[Version 0.4.0](https://grafana.com/grafana/plugins/grafana-aurora-datasource/?tab=changelog&pg=grafana-11-5-release&plcmt=in-text)）
 - OpenSearch（[Version 2.21.0](https://github.com/grafana/opensearch-datasource/releases/tag/v2.21.0)）
 - Amazon Redshift（[Version 1.20.0](https://github.com/grafana/redshift-datasource/releases/tag/v1.20.0)）
 - AWS X-Ray（[Version 2.13.0](https://github.com/grafana/x-ray-datasource/releases/tag/v2.13.0)）
@@ -187,7 +187,7 @@ Enterprise 用户可以利用新的 RBAC 权限，OSS 用户则可以通过托�
 
 ## 升级到 Grafana 11.5
 
-立即下载 [Grafana 11.5](/grafana/download/11.5.0?pg=grafana-11-5-release&plcmt=in-text)，或注册 Grafana Cloud 体验全部最新功能——它提供真正有用的永久免费套餐以及适配各种使用场景的付费方案。今天就注册[免费的 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
+立即下载 [Grafana 11.5](https://grafana.com/grafana/download/11.5.0?pg=grafana-11-5-release&plcmt=in-text)，或注册 Grafana Cloud 体验全部最新功能——它提供真正有用的永久免费套餐以及适配各种使用场景的付费方案。今天就注册[免费的 Grafana Cloud](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt) 账号。
 
 我们的 [Grafana 升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/?pg=blog&plcmt=body-txt)也为希望从早期版本升级的用户提供了分步说明，以确保平稳过渡。
 

@@ -36,7 +36,7 @@ Kubernetes v1.36 以 Alpha 形式引入 **server-side sharded list and watch**�
 
 服务端分片的 list 与 watch 通过把过滤上移到 API server 来解决这个问题。每个副本告诉 API server 自己负责哪个哈希区间，API server 只发送匹配的事件。
 
-{{< figure src="/images/posts/kubernetes/729-kubernetes-v1-36-server-side-sharded-list-and-watch/01-compare.svg" caption="客户端分片与服务端过滤：左侧每个副本都收全量流再丢弃，右侧 API server 按 shardSelector 在源头过滤，每个副本只拿到自己那份。" >}}
+![客户端分片与服务端过滤：左侧每个副本都收全量流再丢弃，右侧 API server 按 shardSelector 在源头过滤，每个副本只拿到自己那份。](/images/posts/kubernetes/729-kubernetes-v1-36-server-side-sharded-list-and-watch/01-compare.svg)
 
 ## 它是怎么工作的
 
@@ -88,7 +88,7 @@ factory := informers.NewSharedInformerFactoryWithOptions(client, resyncPeriod,
     "shardRange(object.metadata.uid, '0x8000000000000000', '0xc000000000000000')"
 ```
 
-{{< figure src="/images/posts/kubernetes/729-kubernetes-v1-36-server-side-sharded-list-and-watch/02-ranges.svg" caption="2 副本把 64 位哈希空间对半切；单副本也可用 || 组合多个不连续区间，覆盖不均匀的分片布局。" >}}
+![2 副本把 64 位哈希空间对半切；单副本也可用 || 组合多个不连续区间，覆盖不均匀的分片布局。](/images/posts/kubernetes/729-kubernetes-v1-36-server-side-sharded-list-and-watch/02-ranges.svg)
 
 ## 验证服务端是否支持
 
@@ -115,7 +115,7 @@ factory := informers.NewSharedInformerFactoryWithOptions(client, resyncPeriod,
 该特性处于 Alpha，需要在 API server 上启用 `ShardedListAndWatch` 特性门控。我们正在收集控制器作者与运维大规模集群的用户的反馈。
 
 - [KEP-5866: Server-Side Sharded List and Watch](https://github.com/kubernetes/enhancements/issues/5866)
-- [API Concepts: Sharded list and watch](/docs/reference/using-api/api-concepts/#sharded-list-and-watch)
+- [API Concepts: Sharded list and watch](https://kubernetes.io/docs/reference/using-api/api-concepts/#sharded-list-and-watch)
 - [SIG API Machinery](https://github.com/kubernetes/community/tree/master/sig-api-machinery)
 
 如果有问题或反馈，请加入 [Kubernetes Slack](https://slack.k8s.io/) 的 `#sig-api-machinery` 频道。

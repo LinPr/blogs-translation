@@ -71,7 +71,7 @@ TiKV 是[云原生计算基金会](https://www.cncf.io/)（CNCF）的毕业项�
 
 不过，我们想再往前走一步。几年前，Google 为 BigTable 提出了「可插拔 coprocessor」框架（见 [Jeff Dean 在 LADIS '09 的演讲，第 66–67 页](https://de.scribd.com/doc/21631448/Dean-Keynote-Ladis2009)）。它没有对用户开放，所以很遗憾你用不上，但他们在内部使用。思路是：你可以部署*任意*程序，直接运行在存储节点上！这能节省大量网络带宽，并利用存储节点已有的硬件资源。这意味着我们从「*一组固定的、可在存储节点执行的算子*」走到了「*任意代码*」。
 
-{{< figure src="/images/posts/cncf/138-mentorship-spotlight-looking-back-at-the-lfx-mentorship-program-spring-21-my-journey-to-becoming-a-tikv-contributor/01-coprocessor-compare.svg" caption="两种 coprocessor 的边界：传统方案只下推预定义算子，可插拔框架把下推单元从算子换成任意插件，代价是插件拿到的数据访问权限要靠约定与审核来约束。" >}}
+![两种 coprocessor 的边界：传统方案只下推预定义算子，可插拔框架把下推单元从算子换成任意插件，代价是插件拿到的数据访问权限要靠约定与审核来约束。](/images/posts/cncf/138-mentorship-spotlight-looking-back-at-the-lfx-mentorship-program-spring-21-my-journey-to-becoming-a-tikv-contributor/01-coprocessor-compare.svg)
 
 它长什么样？你先按数据库的某个接口开发一个「coprocessor」。这个 coprocessor 有直接的数据访问权限（所以你必须小心，别把事情搞砸）。然后你把「coprocessor 插件」部署到数据库里。激活之后，你就可以向 coprocessor 发请求；coprocessor 处理请求并返回你想要的结果。但由于我们面对的是一个*分布式*数据库，你只能拿到各个节点的结果，因此可能需要自己合并。
 

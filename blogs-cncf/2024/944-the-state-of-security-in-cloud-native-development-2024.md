@@ -46,8 +46,7 @@
 
 下图把其中六项实践按两组并排对比，差距一目了然：
 
-{{< figure src="/images/posts/cncf/944-the-state-of-security-in-cloud-native-development-2024/01-practice-gap.svg"
-    caption="自评「明显更安全」与「两年基本没变」两组在六项高频安全实践上的采用率对比，差距最大的是合规检查与漏洞扫描修复。" >}}
+![自评「明显更安全」与「两年基本没变」两组在六项高频安全实践上的采用率对比，差距最大的是合规检查与漏洞扫描修复。](/images/posts/cncf/944-the-state-of-security-in-cloud-native-development-2024/01-practice-gap.svg)
 
 ### **挑战是什么？**
 

@@ -21,7 +21,7 @@
 
 ---
 
-> *注：调查现已结束。请现在查看 [Grafana Labs Observability Survey 2024](/observability-survey/?pg=blog&plcmt=body-txt) 了解最终报告。*
+> *注：调查现已结束。请现在查看 [Grafana Labs Observability Survey 2024](https://grafana.com/observability-survey/?pg=blog&plcmt=body-txt) 了解最终报告。*
 
 假日季正当时，第二届年度 Grafana Labs 可观测性调查也是。虽然还有时间[发出你的声音](https://docs.google.com/forms/d/12V2XC4QFaN5VjQ329BGJWCer1dJ8EqNONNmE8b48FAk/)，但我们想在大家开始收尾 2023 之际，先给你剧透一下 Grafana 社区都说了什么。
 

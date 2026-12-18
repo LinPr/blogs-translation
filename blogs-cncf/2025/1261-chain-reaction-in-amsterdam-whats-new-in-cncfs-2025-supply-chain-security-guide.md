@@ -58,8 +58,7 @@ John 会重点介绍 [CNCF](https://landscape.cncf.io/) 与 [OpenSSF](https://op
 
 下图示意这七个项目在供应链各环节中的位置：
 
-{{< figure src="/images/posts/cncf/1261-chain-reaction-in-amsterdam-whats-new-in-cncfs-2025-supply-chain-security-guide/01-supply-chain-layers.svg"
-    caption="从产生 SBOM 到验证与分发：protobom / Bomctl 负责数据与搬运，GUAC 做聚合查询，in-toto / SBOMit 负责证明，SLSA 与 TUF 定义等级并保护更新通道。" >}}
+![从产生 SBOM 到验证与分发：protobom / Bomctl 负责数据与搬运，GUAC 做聚合查询，in-toto / SBOMit 负责证明，SLSA 与 TUF 定义等级并保护更新通道。](/images/posts/cncf/1261-chain-reaction-in-amsterdam-whats-new-in-cncfs-2025-supply-chain-security-guide/01-supply-chain-layers.svg)
 
 **也别忘了：公共部门软件安全深度专场**
 

@@ -124,7 +124,7 @@ NAME                       READY   STATUS             RESTARTS   AGE
 nginx-65fd88fc88-8xjc9     0/1     ImagePullBackOff   0          32m
 ```
 
-{{< figure src="/images/posts/cncf/1231-smart-uses-of-imagepullsecrets-in-kubernetes-cluster-with-serviceaccounts/01-sa-injection.svg" caption="Secret 只在 ServiceAccount 上声明一次，Pod 创建时由准入控制器把 imagePullSecrets 注入进去，kubelet 再据此向私有仓库认证。" >}}
+![Secret 只在 ServiceAccount 上声明一次，Pod 创建时由准入控制器把 imagePullSecrets 注入进去，kubelet 再据此向私有仓库认证。](/images/posts/cncf/1231-smart-uses-of-imagepullsecrets-in-kubernetes-cluster-with-serviceaccounts/01-sa-injection.svg)
 
 – 创建 docker-registry 类型的 Secret
 
@@ -193,7 +193,7 @@ $ k get pods nginx-65fd88fc88-w8mph -o yaml | grep -i imagepullse -A 1
   - name: dockersec
 ```
 
-{{< figure src="/images/posts/cncf/1231-smart-uses-of-imagepullsecrets-in-kubernetes-cluster-with-serviceaccounts/02-compare.svg" caption="两种做法的差别只在于「Secret 名字写几遍」：写 N 遍就要改 N 处，写 1 遍就只改 ServiceAccount。" >}}
+![两种做法的差别只在于「Secret 名字写几遍」：写 N 遍就要改 N 处，写 1 遍就只改 ServiceAccount。](/images/posts/cncf/1231-smart-uses-of-imagepullsecrets-in-kubernetes-cluster-with-serviceaccounts/02-compare.svg)
 
 > 💡 **译注**：为什么 Pod 里会"自动出现"这个字段？因为 Pod 创建时要经过 `ServiceAccount` 准入控制器（admission controller），它会把 ServiceAccount 上的 `imagePullSecrets` 合并进 Pod 的 `spec.imagePullSecrets`——是**真的写进了 Pod 对象**，不是运行时借用。所以这条规则只对**新建**的 Pod 生效，已经在跑的旧 Pod 不会因为你 patch 了 ServiceAccount 就拿到凭据，必须重建。这也是作者要先 `delete pod` 再观察的原因。
 

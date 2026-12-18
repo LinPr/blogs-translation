@@ -20,17 +20,17 @@
 
 ---
 
-Grafana Labs 最近举办了[公司史上第一届全员 hackathon](/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text)，我们和 [Björn “Beorn” Rabenstein](/author/beorn/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text) 联手，把稀疏高分辨率直方图（sparse high-resolution histograms）在 [Prometheus TSDB](/blog/2020/07/27/what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text) 里做成了一个能跑的 prototype。
+Grafana Labs 最近举办了[公司史上第一届全员 hackathon](https://grafana.com/blog/2021/10/01/highlights-from-grafana-labs-first-company-wide-hackathon/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text)，我们和 [Björn “Beorn” Rabenstein](https://grafana.com/author/beorn/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text) 联手，把稀疏高分辨率直方图（sparse high-resolution histograms）在 [Prometheus TSDB](https://grafana.com/blog/2020/07/27/what-recent-optimizations-in-the-prometheus-storage-engine-tsdb-will-enable-in-the-future/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text) 里做成了一个能跑的 prototype。
 
 Prometheus TSDB 现在已获得实验性支持，可以存储和读取这种新的稀疏高分辨率直方图。在 PromCon 2021 上，我们公布了项目进行中的最新结果。（想深入了解稀疏直方图，可以看 Björn 写的[详细设计文档](https://docs.google.com/document/d/1cLNv3aufPZb3fNfaJgdaRBZsInZKKIHo9E6HinJVbpM/edit)。）
 
-你也可以查看 Grafana Labs [ObservabilityCON 2021](/go/observabilitycon/2021/metrics-platform/?pg=blog&plcmt=in-text) 上关于稀疏直方图的最新分享。
+你也可以查看 Grafana Labs [ObservabilityCON 2021](https://grafana.com/go/observabilitycon/2021/metrics-platform/?pg=blog&plcmt=in-text) 上关于稀疏直方图的最新分享。
 
 ## Prometheus 里直方图已知的那些事
 
 直方图到底是什么？
 
-简单说，[直方图](/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text)是把数值观测按区间归类、并统计每个区间内观测次数的一种方式，用它看数据分布很有用，比如延迟指标。
+简单说，[直方图](https://grafana.com/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb&plcmt=in-text)是把数值观测按区间归类、并统计每个区间内观测次数的一种方式，用它看数据分布很有用，比如延迟指标。
 
 Prometheus 目前的实现如下：每个 bucket 用一条 series 表示，每条 series 带一个标签声明区间的上界，以及取值小于等于该上界的观测次数。也就是说，计数是**累积**存储的（每个 bucket 包含更小 bucket 的计数）。此外还有一些额外的 series，比如装所有观测值之和的 `_sum`，以及装观测总数的 `_count`。
 
@@ -46,8 +46,7 @@ Prometheus 目前的实现如下：每个 bucket 用一条 series 表示，每�
 
 下图对照了两种实现在 TSDB 里的存储形态差异：
 
-{{< figure src="/images/posts/grafana/783-how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/01-series-model.svg"
-    caption="传统直方图把每个 bucket 摊成一条 series，17 条 series 才凑出一个直方图；稀疏直方图把 bucket 布局写进 chunk 元数据，一条 series 装下全部 bucket，索引项因此只剩 1/17。" >}}
+![传统直方图把每个 bucket 摊成一条 series，17 条 series 才凑出一个直方图；稀疏直方图把 bucket 布局写进 chunk 元数据，一条 series 装下全部 bucket，索引项因此只剩 1/17。](/images/posts/grafana/783-how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/01-series-model.svg)
 
 ## prototype 内部
 
@@ -85,8 +84,7 @@ Prometheus 目前的实现如下：每个 bucket 用一条 series 表示，每�
 
 下图是 chunk 内部从元数据到样本的编码分层：
 
-{{< figure src="/images/posts/grafana/783-how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/02-chunk-encoding.svg"
-    caption="chunk 头部的 schema 与 bucket 游程描述了形状，样本则是三级递进压缩：第一个样本全量存、第二个存 delta、第三个起存 delta-of-delta，只有浮点的 sum 字段沿用 XOR 编码。" >}}
+![chunk 头部的 schema 与 bucket 游程描述了形状，样本则是三级递进压缩：第一个样本全量存、第二个存 delta、第三个起存 delta-of-delta，只有浮点的 sum 字段沿用 XOR 编码。](/images/posts/grafana/783-how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/02-chunk-encoding.svg)
 
 第一个进来的直方图样本，我们把所有字段原样存储——整数、浮点数、整数序列都按原始值写。第二个直方图开始存 delta。从第三个直方图起，其余全部存 delta-of-delta。唯一例外是 `sum` 字段：因为它是浮点数，我们沿用与标准时间序列相同的 XOR 编码。
 

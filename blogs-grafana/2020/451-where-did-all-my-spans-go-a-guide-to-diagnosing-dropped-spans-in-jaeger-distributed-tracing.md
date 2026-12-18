@@ -30,11 +30,11 @@
 
 In Process Client -> Jaeger Agent -> Jaeger Collector -> Kafka -> Jaeger Ingester -> Cassandra
 
-我们在 Grafana Labs 主要用 Go，所以会专门讨论 [Jaeger Go Client](https://github.com/jaegertracing/jaeger-client-go)。另外，所有指标都用 [Prometheus](https://github.com/prometheus/prometheus) 抓取、聚合和查询。关于 Grafana Labs 如何使用 Jaeger 的更多细节，可以看[这篇博客](/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/)。
+我们在 Grafana Labs 主要用 Go，所以会专门讨论 [Jaeger Go Client](https://github.com/jaegertracing/jaeger-client-go)。另外，所有指标都用 [Prometheus](https://github.com/prometheus/prometheus) 抓取、聚合和查询。关于 Grafana Labs 如何使用 Jaeger 的更多细节，可以看[这篇博客](https://grafana.com/blog/2019/09/09/how-grafana-labs-is-running-jaeger-at-scale-with-prometheus-and-envoy/)。
 
 下图是把这篇文章的排查对象画成一条链路：
 
-{{< figure src="/images/posts/grafana/451-where-did-all-my-spans-go-a-guide-to-diagnosing-dropped-spans-in-jaeger-distributed-tracing/01-pipeline.svg" caption="Jaeger 的 span 摄入链路与各环节的「丢在哪」指标：客户端 reporter 队列、agent 的 UDP 队列、collector 队列三处是主要丢弃点，ingester 依赖 Kafka 排队只会变慢。" >}}
+![Jaeger 的 span 摄入链路与各环节的「丢在哪」指标：客户端 reporter 队列、agent 的 UDP 队列、collector 队列三处是主要丢弃点，ingester 依赖 Kafka 排队只会变慢。](/images/posts/grafana/451-where-did-all-my-spans-go-a-guide-to-diagnosing-dropped-spans-in-jaeger-distributed-tracing/01-pipeline.svg)
 
 ## F5 是魔法
 

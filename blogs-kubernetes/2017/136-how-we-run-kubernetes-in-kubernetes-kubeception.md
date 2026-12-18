@@ -62,7 +62,7 @@ Kubernetes 自带一套不断增长的、面向多租户用例的特性。然而
 
 为了确保可以从外部访问每个内层 Kubernetes 集群的 API 与服务，我们在 Giantnetes 中运行一套多级 HAproxy ingress controller，把 Kubernetes 的 VM 连接到硬件负载均衡器上。
 
-{{< figure src="/images/posts/kubernetes/136-how-we-run-kubernetes-in-kubernetes-kubeception/01-two-levels.svg" caption="自下而上四层：Mayu 引导物理机、kubelet 自托管外层 Giantnetes、Pod 里用 KVM/qemu 跑出 VM、VM 组成内层用户集群；隔离边界落在 VM 而不是 namespace。" >}}
+![自下而上四层：Mayu 引导物理机、kubelet 自托管外层 Giantnetes、Pod 里用 KVM/qemu 跑出 VM、VM 组成内层用户集群；隔离边界落在 VM 而不是 namespace。](/images/posts/kubernetes/136-how-we-run-kubernetes-in-kubernetes-kubeception/01-two-levels.svg)
 
 **用 kubectl 查看 Giantnetes**
 

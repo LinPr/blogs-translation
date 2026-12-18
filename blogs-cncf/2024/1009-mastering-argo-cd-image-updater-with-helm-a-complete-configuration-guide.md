@@ -33,8 +33,7 @@ Argo CD Image Updater 的妙处在于简单与灵活。你只需给 Argo CD 的 
 
 下图是这个闭环的形状：
 
-{{< figure src="/images/posts/cncf/1009-mastering-argo-cd-image-updater-with-helm-a-complete-configuration-guide/01-flow.svg"
-    caption="Argo CD Image Updater 的工作闭环：轮询仓库拿到新 tag，按策略筛选后回写，再由 Argo CD 同步到工作负载。" >}}
+![Argo CD Image Updater 的工作闭环：轮询仓库拿到新 tag，按策略筛选后回写，再由 Argo CD 同步到工作负载。](/images/posts/cncf/1009-mastering-argo-cd-image-updater-with-helm-a-complete-configuration-guide/01-flow.svg)
 
 ## 使用场景与它解决的问题
 
@@ -228,8 +227,7 @@ Argo CD Image Updater 支持两种把新镜像版本传递给 Argo CD 的回写�
 
 回写方式及其配置是按应用逐个设置的，不同方式还有各自额外的配置项。本文的示例都使用 `argocd` 更新方式，它是默认方式，无需进一步配置。在生产环境中，建议使用 `git` 更新方式，把 Argo CD Image Updater 所做的变更持久化到 Git 仓库里。
 
-{{< figure src="/images/posts/cncf/1009-mastering-argo-cd-image-updater-with-helm-a-complete-configuration-guide/02-write-back.svg"
-    caption="两种 write-back 方式对比：argocd 直接改 Application 资源（快但不持久），git 提交到应用仓库（可审计、符合 GitOps）。" >}}
+![两种 write-back 方式对比：argocd 直接改 Application 资源（快但不持久），git 提交到应用仓库（可审计、符合 GitOps）。](/images/posts/cncf/1009-mastering-argo-cd-image-updater-with-helm-a-complete-configuration-guide/02-write-back.svg)
 
 ## 更新策略
 

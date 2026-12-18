@@ -27,15 +27,15 @@
 ## 环境
 
 首先，我们需要搭建一个环境，演示使用 OpenTelemetry 插桩和可观测性进行监控和调试的最佳实践。为此，我们建议使用官方的
-[OpenTelemetry Demo](/docs/demo/)，这是一个名为 Astronomy Shop 的分布式系统示例。得益于
-[OpenTelemetry Protocol](/docs/specs/otlp/)（OTLP），我们只需把 Collector 中的标准 OTLP exporter 指向
+[OpenTelemetry Demo](https://opentelemetry.io/docs/demo/)，这是一个名为 Astronomy Shop 的分布式系统示例。得益于
+[OpenTelemetry Protocol](https://opentelemetry.io/docs/specs/otlp/)（OTLP），我们只需把 Collector 中的标准 OTLP exporter 指向
 [New Relic](https://newrelic.com/)——我们在 Skyscanner 选择的可观测性平台，它与其他平台一样，正全面拥抱开放标准以接收遥测数据。
 
 > 💡 **译注**：OTLP（OpenTelemetry Protocol）是 OTel 的标准数据传输协议，使不同系统和后端之间可以统一传输 traces/metrics/logs 等遥测数据。
 
 该系统包含可注入平台的回归问题，帮助我们演示服务级别目标（SLO）、tracing、logs、metrics 等的重要性。例如，我们可以观察流量在各组件间的流转，如下图所示。由于 OpenTelemetry 生态系统的一部分是开源的，我们可以轻松引入任何将由 OpenTelemetry 贡献者审查的新功能。
 
-![Astronomy Shop 中的分布式追踪示例](tracing-example.png)
+![Astronomy Shop 中的分布式追踪示例](https://opentelemetry.io/blog/2024/demo-skyscanner/tracing-example.png)
 
 ## 可观测性游戏日
 
@@ -45,7 +45,7 @@
 
 这个游戏模拟一次生产事件，由一名被称为游戏大师（GM，Game Master）的主持人主持，观众中有人转动轮子并讲解一个事件或故障。参与者被分成若干团队，任务是尽快识别并解决问题。如果解决方案不是最优的，GM 可以通过引入一个新工具或视角来提供帮助，从而给出处理事件的不同视角（知识分享）。这个练习可以针对不同事件多次重复。
 
-![厄运之轮示例](wheel.png)
+![厄运之轮示例](https://opentelemetry.io/blog/2024/demo-skyscanner/wheel.png)
 
 ## 结果
 

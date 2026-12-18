@@ -59,8 +59,7 @@
 
 下图是这三个来源汇入同一个 `restclient.Config` 的过程。
 
-{{< figure src="/images/posts/kubernetes/701-clientcmd-apiserver-access/01-merge-config.svg"
-    caption="clientcmd 的三个配置来源：加载规则负责合并 kubeconfig 文件，ConfigOverrides 承接命令行参数，两者都延迟到 ClientConfig() 调用时才真正求值。" >}}
+![clientcmd 的三个配置来源：加载规则负责合并 kubeconfig 文件，ConfigOverrides 承接命令行参数，两者都延迟到 ClientConfig() 调用时才真正求值。](/images/posts/kubernetes/701-clientcmd-apiserver-access/01-merge-config.svg)
 
 ### 整体流程
 

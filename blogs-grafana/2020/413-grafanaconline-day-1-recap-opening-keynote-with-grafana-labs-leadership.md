@@ -22,20 +22,20 @@
 
 GrafanaCONline 正在直播！希望你能赶上我们接下来几周安排的精彩场次。
 
-会议昨天以[一场主题演讲](/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)开场，演讲者是 Grafana 创造者 Torkel Ödegaard、Grafana Labs CEO Raj Dutt 以及产品副总裁（也是 Cortex 联合创造者）Tom Wilkie。
+会议昨天以[一场主题演讲](https://grafana.com/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)开场，演讲者是 Grafana 创造者 Torkel Ödegaard、Grafana Labs CEO Raj Dutt 以及产品副总裁（也是 Cortex 联合创造者）Tom Wilkie。
 
-Raj 带大家走了一趟回忆之旅，讲述 Grafana Labs（以及 GrafanaCon）至今的历史，并展示了社区里一些很酷的 dashboard。Tom 讲了 [Grafana Cloud 指标与日志 SaaS 平台](/products/cloud/?pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)的进展，涉及 Loki、Cortex、Metrictank、Grafana Agent 和 worldPing。Torkel 则讲述 Grafana 项目的故事——从 2014 年 1 月 1 日他关于它的第一条推文，到对即将发布的 7.0 的一些预告。
+Raj 带大家走了一趟回忆之旅，讲述 Grafana Labs（以及 GrafanaCon）至今的历史，并展示了社区里一些很酷的 dashboard。Tom 讲了 [Grafana Cloud 指标与日志 SaaS 平台](https://grafana.com/products/cloud/?pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)的进展，涉及 Loki、Cortex、Metrictank、Grafana Agent 和 worldPing。Torkel 则讲述 Grafana 项目的故事——从 2014 年 1 月 1 日他关于它的第一条推文，到对即将发布的 7.0 的一些预告。
 
 另外还有一条大新闻：活跃 Grafana 安装量已突破 55 万。
 
-如果你错过了主题演讲，可以在[这里](/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)看点播。用邮箱登录一次之后，你就能访问 GrafanaCONline 的全部演讲。
+如果你错过了主题演讲，可以在[这里](https://grafana.com/go/grafanaconline/opening-keynote-yesterday-today-and-tomorrow/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)看点播。用邮箱登录一次之后，你就能访问 GrafanaCONline 的全部演讲。
 
 敬请关注今天的场次：
 
-- [worldPing](/go/grafanaconline/worldping/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)，演讲者是 Grafana Labs 联合创始人兼 CTO Anthony Woods
-- [Fillet your herrings using Grafana: an open source implementation for Industry 4.0](/go/grafanaconline/fillet-your-herrings-using-grafana-an-open-source-implementation-for-industry-40/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)，演讲者是 René de Theije
+- [worldPing](https://grafana.com/go/grafanaconline/worldping/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)，演讲者是 Grafana Labs 联合创始人兼 CTO Anthony Woods
+- [Fillet your herrings using Grafana: an open source implementation for Industry 4.0](https://grafana.com/go/grafanaconline/fillet-your-herrings-using-grafana-an-open-source-implementation-for-industry-40/?isource=blog&pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)，演讲者是 René de Theije
 
-完整日程见[这里](/about/events/grafanacon/2020/?pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text#schedule)。
+完整日程见[这里](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text#schedule)。
 
 别忘了，活动期间你可以在 Slack 上和 Grafana 社区交流、获取 Grafana Labs 团队的最新消息。在[这里](https://slack.grafana.com/?pg=grafanaconline-day-1-recap-opening-keynote-with-grafana-labs-leadership&plcmt=in-text)注册并加入 `#grafanaconline` 频道。
 

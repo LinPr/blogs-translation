@@ -32,7 +32,7 @@ KAITO 是 CNCF Sandbox 项目，负责在就绪的生产环境中自动部署模
 
 下图是三个工具在同一条流水线上的衔接关系：
 
-{{< figure src="/images/posts/cncf/1251-standardizing-ai-ml-workflows-on-kubernetes-with-kitops-cog-and-kaito/01-mlops-pipeline.svg" caption="KitOps 把模型、代码、数据、配置打成 OCI 制品 ModelKit 并推入容器仓库；Cog 消费同一个包在本地构建镜像、跑通推理；KAITO 从仓库取出同一制品，在 Kubernetes 上按推理负载开出算力并部署服务。" >}}
+![KitOps 把模型、代码、数据、配置打成 OCI 制品 ModelKit 并推入容器仓库；Cog 消费同一个包在本地构建镜像、跑通推理；KAITO 从仓库取出同一制品，在 Kubernetes 上按推理负载开出算力并部署服务。](/images/posts/cncf/1251-standardizing-ai-ml-workflows-on-kubernetes-with-kitops-cog-and-kaito/01-mlops-pipeline.svg)
 
 ## 为什么这些工具很适合 MLOps
 

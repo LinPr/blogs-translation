@@ -23,10 +23,10 @@
 
 本文是基础监控系列的一部分，旨在为初学者和有经验的用户澄清监控概念：
 
-1. [Counter、Gauge、Histogram 与 Summary](/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
+1. [Counter、Gauge、Histogram 与 Summary](https://victoriametrics.com/blog/prometheus-monitoring-metrics-counters-gauges-histogram-summaries/)
 2. instant 查询与 range 查询详解（就是本篇）
-3. [函数、子查询、操作符与修饰符](/blog/prometheus-monitoring-function-operator-modifier/)
-4. [告警规则、记录规则与 Alertmanager](/blog/alerting-recording-rules-alertmanager/)
+3. [函数、子查询、操作符与修饰符](https://victoriametrics.com/blog/prometheus-monitoring-function-operator-modifier/)
+4. [告警规则、记录规则与 Alertmanager](https://victoriametrics.com/blog/alerting-recording-rules-alertmanager/)
 
 这些年来，我们收到很多关于 MetricsQL/PromQL 的问题，甚至来自有经验的用户——尤其是关于 range 查询和 instant 查询。本文很基础，但事实证明它对解释「为什么你的查询表现得像现在这样」非常重要。
 
@@ -315,7 +315,7 @@ Prometheus 期望**每个求值 step 上每条 time series 一个 sample**。
 
 它假定查询意在从 start 到 end 每 5 分钟取一个 sample。所以，当用在 range 查询中时，`http_requests_total[5m]` 的行为就和 `last_over_time(http_requests_total[5m])` 一样，为每个 step 取最近的值。
 
-那么……恭喜你读到这里。在等待本系列下一篇的同时，你可以多读一些[用 VictoriaMetrics 做监控](/categories/monitoring/)的内容。
+那么……恭喜你读到这里。在等待本系列下一篇的同时，你可以多读一些[用 VictoriaMetrics 做监控](https://victoriametrics.com/categories/monitoring/)的内容。
 
 ## 保持联系
 
@@ -325,12 +325,12 @@ Prometheus 期望**每个求值 step 上每条 time series 一个 sample**。
 
 如果你想监控服务、追踪指标、了解一切运行情况，可以看看 [VictoriaMetrics](https://docs.victoriametrics.com/)。它是一种快速、**开源**且省钱的方式，帮你盯住基础设施。
 
-- [prometheus](/blog/tags/prometheus/)
-- [promql](/blog/tags/promql/)
-- [metricsql](/blog/tags/metricsql/)
-- [time series database](/blog/tags/time-series-database/)
-- [open source](/blog/tags/open-source/)
-- [monitoring](/blog/tags/monitoring/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [promql](https://victoriametrics.com/blog/tags/promql/)
+- [metricsql](https://victoriametrics.com/blog/tags/metricsql/)
+- [time series database](https://victoriametrics.com/blog/tags/time-series-database/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
 
 ---
 

@@ -29,13 +29,13 @@
 
 - [**Kubernetes, Prometheus and Grafana**](https://www.youtube.com/watch?v=2h9mNMpgY58)：在这篇博客加视频里，Thaddeus Elms 探讨了 Kubernetes 里的 autoscaling，以及环境被压到高负载时该如何监控。
 - [**Export/backup all Grafana dashboards at once**](https://blog.dictvm.org/export-all-grafana-graphs/)：Daniel 介绍了 [grafcli](https://github.com/m110/grafcli)——一个用 Python 写的 Grafana 命令行工具，可以一次性导出你所有的 dashboard。
-- [**Scaling Graphite on AWS**](https://community.zuora.com/t5/Engineering-Blog/Scaling-Graphite-on-AWS/ba-p/18621)：这篇文章记录了 Zuora 在混合环境里扩容 Graphite 的历程。文中还提到了我们的朋友 Jason Dixon 和他的书 [Monitoring Graphite](http://shop.oreilly.com/product/0636920035794.do)，以及他做的一份 Graphite Carbon Metrics dashboard——你现在就可以[导入到 Grafana](/dashboards/311?utm_source=blog&utm_campaign=timeshift_4&pg=timeshiftgrafanabuzz-1w-issue-4&plcmt=in-text)。
+- [**Scaling Graphite on AWS**](https://community.zuora.com/t5/Engineering-Blog/Scaling-Graphite-on-AWS/ba-p/18621)：这篇文章记录了 Zuora 在混合环境里扩容 Graphite 的历程。文中还提到了我们的朋友 Jason Dixon 和他的书 [Monitoring Graphite](http://shop.oreilly.com/product/0636920035794.do)，以及他做的一份 Graphite Carbon Metrics dashboard——你现在就可以[导入到 Grafana](https://grafana.com/dashboards/311?utm_source=blog&utm_campaign=timeshift_4&pg=timeshiftgrafanabuzz-1w-issue-4&plcmt=in-text)。
 - [**InfluxDB+Grafana Persistence and Graphing**](https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761)：这篇教程带你安装 InfluxDB 和 Grafana，并把它们接到 openHAB 上，用来监控智能家居里的设备。
 - [**Introducing Matomy's New Monitoring Solution: InfluxDB – Grafana**](http://www.matomy.com/blog/meet-matomys-new-monitoring-solution-influxdb-grafana/)：Matomy 讲述了自己为了更好的性能、精度和存储，如何升级原有的 Graphite 监控栈。
 - [**Automated Monitoring with Grafana and Prometheus**](https://serradev.wordpress.com/2017/06/12/automated-monitoring-with-grafana-and-prometheus/)：dashboard 一改就要在各个环境之间同步一遍，这事很烦。在这篇文章里，Fabio 展示了他做的 Docker 镜像如何让 Grafana dashboard 在不同环境间保持一致。
 - [**How to Utilize the Heapster+InfluxDB+Grafana Stack in Kubernetes for Monitoring Pods**](https://dzone.com/articles/how-to-utilize-the-heapster-influxdb-grafana-stack)：当你已经搭好 Kubernetes 集群、构建并跑起了应用或微服务的 Docker 镜像，下一步就是配一套像样的监控和告警机制。这篇文章带你一步步在 Kubernetes 里搭起三个开源工具，用来监控 worker node、pod 和 service。
 
-{{< figure src="/images/posts/grafana/040-timeshiftgrafanabuzz-1w-issue-4/01-ecosystem-map.svg" caption="本周文章的监控栈全景：左侧三类数据源各自流向 Grafana，右侧是真正落地的使用场景；底部是社区自发补上的仪表盘工程化手段——grafcli 备份、Docker 镜像同步、DingTalk 告警。" >}}
+![本周文章的监控栈全景：左侧三类数据源各自流向 Grafana，右侧是真正落地的使用场景；底部是社区自发补上的仪表盘工程化手段——grafcli 备份、Docker 镜像同步、DingTalk 告警。](/images/posts/grafana/040-timeshiftgrafanabuzz-1w-issue-4/01-ecosystem-map.svg)
 
 #### 插件与仪表盘
 
@@ -83,7 +83,7 @@ Timescale 的团队会讲 TimescaleDB、它作为 Prometheus 后端（他们自�
 
 很难相信这已经是 timeShift 的第 4 期了！我们想知道自己做得怎么样：这些每周汇总对你有用吗？我们会继续调整格式，但也欢迎你随时提意见。可以在下面评论这篇文章，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_4&pg=timeshiftgrafanabuzz-1w-issue-4&plcmt=in-text)发帖。有你的帮助，我们能做得更好。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_4&pg=timeshiftgrafanabuzz-1w-issue-4&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们 [Facebook](https://www.facebook.com/grafana) 点赞，加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_4&pg=timeshiftgrafanabuzz-1w-issue-4&plcmt=in-text)。
 
 > 💡 **译注**：文中反复出现的 "scripted dashboard" 是 2017 年 Grafana 唯一的「动态 dashboard」手段：URL 上挂 `script=` 参数，由服务端执行一个 JS 文件来生成整份 dashboard JSON，可以在渲染前先去别的系统取元数据。它和 dashboard as code 不是一回事——脚本产出的是运行时的 dashboard，改完不落盘、不进 Git，所以同一时期社区才需要 grafcli 这类工具把 dashboard 导出来存进版本库。
 

@@ -28,8 +28,7 @@
 
 容器有一个清晰的生命周期——build、ship、run。人们在 build 阶段（例如容器镜像扫描）和 ship 阶段（例如安全的容器编排）已经投入了大量关注，而 runtime 阶段受到的审视往往较少。然而这个阶段至关重要：正是应用活着、在处理数据的时候，它们才成为攻击者眼中诱人的目标。
 
-{{< figure src="/images/posts/cncf/517-introduction-what-is-container-runtime-security/02-lifecycle.svg"
-    caption="容器生命周期的三段安全投入：build 与 ship 两段已有成熟工具链，run 段最薄却决定逃逸发生时的爆炸半径。" >}}
+![容器生命周期的三段安全投入：build 与 ship 两段已有成熟工具链，run 段最薄却决定逃逸发生时的爆炸半径。](/images/posts/cncf/517-introduction-what-is-container-runtime-security/02-lifecycle.svg)
 
 容器是隔离的，但它们**共享宿主机的内核**。如果恶意行为者从某个容器里逃逸出去，就可能访问到其他容器或宿主机，导致严重的安全事件。因此，在运行时部署健壮的安全措施至关重要。
 
@@ -57,8 +56,7 @@
 
 下图展示运行时安全的检测与响应闭环：
 
-{{< figure src="/images/posts/cncf/517-introduction-what-is-container-runtime-security/01-runtime-detect.svg"
-    caption="运行时安全的四段链路：进程发起系统调用，内核侧 eBPF 探针先做过滤，用户态规则引擎按 YAML condition 判定，命中后经 webhook 触发自动处置。" >}}
+![运行时安全的四段链路：进程发起系统调用，内核侧 eBPF 探针先做过滤，用户态规则引擎按 YAML condition 判定，命中后经 webhook 触发自动处置。](/images/posts/cncf/517-introduction-what-is-container-runtime-security/01-runtime-detect.svg)
 
 内核侧的 eBPF 探针负责把系统调用事件筛出来，用户态的规则引擎只处理「可能有问题」的那部分；一旦命中，告警流向文件、stdout 或 webhook，由后两者再触发自动化处置。
 

@@ -63,27 +63,27 @@ OpenTelemetry 贡献者体验 SIG（Contributor Experience SIG）
 [贡献指南](https://github.com/open-telemetry/sig-contributor-experience/issues/31)
 的工作正在进行中，但 OpenTelemetry 的贡献者入门体验显然还有改进空间。
 
-![一张 100% 堆叠条形图，展示知道如何入门的新贡献者比例](chart-1-get-started.png)
+![一张 100% 堆叠条形图，展示知道如何入门的新贡献者比例](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-1-get-started.png)
 
 改善入门体验的潜在方式之一是鼓励新贡献者参加 SIG 会议。在回答了该问题的受访者中，**82% 认为 SIG 会议有用**。进一步的调查分析证实了会议的有用性。
 
 例如，我们发现定期参加 SIG 会议的贡献者更可能知道如何开始在任何 SIG 中贡献。
 
-![一张堆叠条形图，展示参会者中知道如何入门的比例](chart-2-meeting-attendance-get-started.png)
+![一张堆叠条形图，展示参会者中知道如何入门的比例](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-2-meeting-attendance-get-started.png)
 
 参加 SIG 会议可能还有其他益处。参会者更可能知道哪些提案更有可能被接受，以及如何贡献自己想贡献的内容。
 
-![一张柱状图，展示参会者与非参会者中知道哪些提案会被接受、如何贡献自己想要的内容以及能够解决问题的比例](chart-3-meeting-attendance-other-knowledge.png)
+![一张柱状图，展示参会者与非参会者中知道哪些提案会被接受、如何贡献自己想要的内容以及能够解决问题的比例](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-3-meeting-attendance-other-knowledge.png)
 
 ### 为 SIG 贡献
 
 为像 OpenTelemetry 这样的开源项目贡献需要时间——既来自贡献者，也来自评审人。为了评估项目在提供及时反馈方面的表现，我们询问了受访者关于其体验的问题。回答者中不到一半（98 份回复中的 48 份，即 49%）能获得及时反馈。当我们把这些答案与贡献者对项目决策周密程度的看法进行比较时，得到下面的热力图。我们可以粗略得出结论：当贡献者获得及时反馈时，他们更可能认为决策足够周密。但分析这些数据也引出一个重要问题：我们不知道开源项目中及时反馈的合理基线是什么。我们鼓励其他开源项目也开展贡献者调查，以便把它们的贡献者体验与 OpenTelemetry 贡献者的体验进行比较。
 
-![一张热力表，对比及时反馈问题与决策过程周密程度问题的回答](chart-4-timely-feedback.png)
+![一张热力表，对比及时反馈问题与决策过程周密程度问题的回答](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-4-timely-feedback.png)
 
 调查还询问贡献者最终是否能够为自己和用户解决问题。我们把这些答案与贡献者的资历做了比较。结果显示，更大比例的新贡献者——资历不足两年者——能够解决问题：新贡献者为 77%，而有经验的贡献者为 65%。
 
-![一张堆叠条形图，展示新贡献者与有经验贡献者中能解决问题的比例](chart-5-solve-problems.png)
+![一张堆叠条形图，展示新贡献者与有经验贡献者中能解决问题的比例](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-5-solve-problems.png)
 
 我们的开放式问题收到了
 [许多深思熟虑的回复](https://github.com/open-telemetry/sig-end-user/blob/5960784a7e300dc23cbde4fba1bf391180a9e79f/end-user-surveys/contributor-experience/otel-contributor-experience-survey-free-form-questions.csv?from_branch=main)：
@@ -126,15 +126,15 @@ OpenTelemetry 维护者占调查受访者的 37.5%。我们请他们就担任领
 
 维护者表示感受到高度的自主性。在 1（低）到 5（高）的量表上，没有人把自主性评为低于 3，89% 把自主性评为 4 或 5。
 
-![一张柱状图，展示维护者对项目自主性感受的 3、4、5 评分数量](chart-6-autonomy.png)
+![一张柱状图，展示维护者对项目自主性感受的 3、4、5 评分数量](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-6-autonomy.png)
 
 在 43 位就其 SIG 是否符合 OpenTelemetry 规范作答的维护者中，16 位表示其 SIG 尚未实现规范。其余 27 位将其 SIG 评为基本符合、主要符合或完全符合。近 50% 表示其项目主要符合。
 
-![一张柱状图，展示声称其项目远未符合、主要符合或完全符合项目规范的维护者数量](chart-7-spec-compliance.png)
+![一张柱状图，展示声称其项目远未符合、主要符合或完全符合项目规范的维护者数量](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-7-spec-compliance.png)
 
 三分之二的维护者受访者（44 人中的 29 人）与技术委员会或治理委员会有过互动，但其中不到一半知道领导委员会的优先级。
 
-![一张 100% 堆叠条形图，展示维护者是否知道领导层优先级各回答的百分比](chart-8-leadership-priorities.png)
+![一张 100% 堆叠条形图，展示维护者是否知道领导层优先级各回答的百分比](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-8-leadership-priorities.png)
 
 与技术委员会和治理委员会相关的其他问题的回复正在另行整理和分析，与本文分开。我们计划在不久的将来在公开渠道向 OpenTelemetry 维护者和委员会呈现结果。
 
@@ -142,7 +142,7 @@ OpenTelemetry 维护者占调查受访者的 37.5%。我们请他们就担任领
 
 我们请受访者用自己的话说明哪种活动对项目发展有用。32 位贡献者作了回答，几乎所有人都表示希望有更多线下活动。许多人还明确表示，他们更希望把时间花在彼此协作上而不是听演讲。我们把回复粗略分为六个类别。有些回复落入多个类别。
 
-![一张柱状图，展示落入每种活动类别的回复数量](chart-9-event-categories.png)
+![一张柱状图，展示落入每种活动类别的回复数量](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-9-event-categories.png)
 
 我们还询问贡献者过去和未来参加
 [KubeCon + CloudNativeCon](https://www.cncf.io/kubecon-cloudnativecon-events/)——云原生技术旗舰大会——的情况。随着首届
@@ -158,13 +158,13 @@ OpenTelemetry 维护者占调查受访者的 37.5%。我们请他们就担任领
 
 我们很想知道哪些 KubeCon 大会能吸引更多来自大会举办地区以外的 OTel 参会者。来自印度和日本的 KubeCon 大会的受访者总共只有 5 位报告参会，因此我们未将它们纳入以下比较。但值得注意的是，这 5 位受访者全部来自 APAC 以外的地区。在其余 3 场大会中，KubeCon 北美吸引了最大比例来自其他地区的 OpenTelemetry 贡献者。
 
-![一张柱状图，展示来自大会同一地区和其他地区的参会者比例](chart-10-kubecon-regions.png)
+![一张柱状图，展示来自大会同一地区和其他地区的参会者比例](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-10-kubecon-regions.png)
 
 在那些曾参加或计划未来参加 KubeCon 的受访者中，绝大多数对自己地区举办一场独立的、仅供 OpenTelemetry 贡献者参加的活动感兴趣：73 人中的 63 人（86%）会参加。相比之下，那些未曾也不打算参加 KubeCon 的受访者，对自己地区举办一场专门贡献者活动的兴趣略低：46 人中的 34 人（74%）表示会参加。
 
 我们分析了最后一个活动问题：如果你曾参加过 KubeCon + CloudNativeCon，你是否参与过 OpenTelemetry 相关活动，包括 OpenTelemetry Observatory、Contribfest 或维护者议题？在 73 位曾参加或将要参加会议的受访者中，53 人（73%）表示也至少参加过一次 OTel 专属活动。
 
-![一张柱状图，展示也至少参加过一次 OTel 专属活动的参会者数量](chart-11-kubecon-activities.png)
+![一张柱状图，展示也至少参加过一次 OTel 专属活动的参会者数量](<https://opentelemetry.io/blog/2025/contribex-survey-results/chart-11-kubecon-activities.png)
 
 ### 调查反馈
 
@@ -181,7 +181,7 @@ OpenTelemetry 维护者占调查受访者的 37.5%。我们请他们就担任领
 
 - [#otel-contributor-experience Slack 频道](https://cloud-native.slack.com/archives/C06TMJ2R0SK)
 - [#otel-sig-end-user Slack 频道](https://cloud-native.slack.com/archives/C01RT3MSWGZ)
-- [终端用户资源页面](/community/end-user/)
+- [终端用户资源页面](https://opentelemetry.io/community/end-user/)
 
 ---
 

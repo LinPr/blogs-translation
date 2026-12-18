@@ -24,7 +24,7 @@ Metrics for all——以及 all for metrics。
 
 在 Grafana，我们不仅努力为人们提供一个统一可观测性 metrics 的「single pane of glass」（单一视图）。从一开始，我们的使命就是倡导 metrics 的民主化——这个理念是说，范式需要在「谁能存数据」、「为什么需要存」以及最终「能用它做什么」之间发生转移。
 
-Grafana 用户是数据访问需求既庞杂又多样化的一个绝佳例子。Grafana 有接近 25 万个活跃安装，实施方从[财富 500 强企业](/blog/2019/05/20/how-verizon-achieved-automation-and-self-service-with-grafana/)到[小微企业](/blog/2019/05/13/using-grafana-to-monitor-ems-ambulance-service-operations/)。就连对家用自动化感兴趣的个人，也会搭 dashboard 来跟踪用电量或温控之类的指标。
+Grafana 用户是数据访问需求既庞杂又多样化的一个绝佳例子。Grafana 有接近 25 万个活跃安装，实施方从[财富 500 强企业](https://grafana.com/blog/2019/05/20/how-verizon-achieved-automation-and-self-service-with-grafana/)到[小微企业](https://grafana.com/blog/2019/05/13/using-grafana-to-monitor-ems-ambulance-service-operations/)。就连对家用自动化感兴趣的个人，也会搭 dashboard 来跟踪用电量或温控之类的指标。
 
 看到「人们觉得自己有能力可视化数据」和「人们对使用时间序列与测量数据感到兴奋」这两件事汇合在一起，真的很令人激动。但在过去，信息并没有这么容易获取。
 
@@ -64,7 +64,7 @@ Grafana 的另一个核心理念是「built better together」（一起才能做
 
 [Grafana 社区](https://community.grafana.com/)包含全球 600 多名开发者。这种协作正是「橡胶落地」的地方，也是为什么产品会变成企业可观测性的核心部分，而不只是角落里的小项目。
 
-我们有一些资源，可以展示人们如何使用 Grafana，以及他们自己做出的一些有意思的可视化。在 [Grafana.com](https://grafana.com) 上，你可以在 [Dashboards 板块](/dashboards)里找到社区驱动的 dashboard 和 plugin。你可以按数据源筛选，看看别人发布出来、并且乐于分享的 dashboard 合集。你会看到配置 template variables 的技巧，比如重复面板（repeating panels）之类你可能根本没想到要试的招数。你可以把这些 dashboard 重新混搭（remix），用到自己的场景里。
+我们有一些资源，可以展示人们如何使用 Grafana，以及他们自己做出的一些有意思的可视化。在 [Grafana.com](https://grafana.com) 上，你可以在 [Dashboards 板块](https://grafana.com/dashboards)里找到社区驱动的 dashboard 和 plugin。你可以按数据源筛选，看看别人发布出来、并且乐于分享的 dashboard 合集。你会看到配置 template variables 的技巧，比如重复面板（repeating panels）之类你可能根本没想到要试的招数。你可以把这些 dashboard 重新混搭（remix），用到自己的场景里。
 
 当然，我们的核心之一就是我们是开源项目，所以你有能力塑造 Grafana 的未来。遇到问题时，[GitHub 上的 Grafana 仓库](https://github.com/grafana/grafana)是你提 issue 的主要入口。核心开发团队在那里非常活跃。推动 Grafana 前进、让它变成你想要的样子，最快的方式就是参与开源社区。
 

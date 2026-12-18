@@ -32,7 +32,7 @@
 
 **你在 Grafana Labs 做什么？**
 
-我负责 People Ops 团队。People Ops 覆盖[招聘](/about/careers/?pg=meet-the-grafana-labs-team-alice-farrell-vp-of-people-ops&plcmt=in-text)，以及更传统的说法里会被称为 Human Resources 的那部分工作。我有一支很棒的团队，所以我的工作是纯粹的享受。
+我负责 People Ops 团队。People Ops 覆盖[招聘](https://grafana.com/about/careers/?pg=meet-the-grafana-labs-team-alice-farrell-vp-of-people-ops&plcmt=in-text)，以及更传统的说法里会被称为 Human Resources 的那部分工作。我有一支很棒的团队，所以我的工作是纯粹的享受。
 
 我 2019 年 1 月加入 Grafana Labs，当时公司只有 37 人。现在我们已经增长到 140 人出头，分布在 27 个不同的国家。我在 remote-first 的组织里工作了 9 年，现在无法想象用其他方式运作。同事分布在这么多不同的地点，常常让我的角色充满挑战，但这正是让我保持兴趣的原因。没有两天是一样的，而且我能和来自如此多不同背景与文化的、极具才华的人共事。把这些人迎进来成为新的 Grafanistas，并帮助团队建成一家让他们愿意长期留下来的公司，既是极好的挑战，也是巨大的荣幸。在我的职业生涯中，只有少数几家公司真正抓住了我的心和灵魂。Grafana Labs 绝对排在那份名单的最前面。
 

@@ -107,7 +107,7 @@ restore_command = '/usr/bin/walg-daemon-client /tmp/wal-g wal-fetch %f %p'
 
 > 💡 **译注**：为什么「多给点负载反而更快」不是 bug？因为基于归档的复制是**按段**粒度的：只有当 WAL 段被切换并上传，副本才可能拿到新数据，而切换条件一个是写满 16MB（快），一个是超时 60 秒（慢）。空载系统永远走不到第一个条件，于是延迟就等于 `archive_timeout`。这也解释了为什么这类问题总在压测早期暴露——此时负载恰好落在 U 形的左端。
 
-{{< figure src="/images/posts/clickhouse/blog-0888-tuning-postgres-read-replicas/01-flow.svg" caption="基于归档的复制路径：主库写满 16MB 或超过 archive_timeout 才切换 WAL 段，上传对象存储后副本轮询拉取、重放；每一环都可能是延迟来源。" >}}
+![基于归档的复制路径：主库写满 16MB 或超过 archive_timeout 才切换 WAL 段，上传对象存储后副本轮询拉取、重放；每一环都可能是延迟来源。](/images/posts/clickhouse/blog-0888-tuning-postgres-read-replicas/01-flow.svg)
 
 ## 总结
 

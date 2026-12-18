@@ -29,11 +29,11 @@
 
 要在 Kubernetes Job 中实现容错，可以设置 `spec.backoffLimit` 字段。该字段指定可容忍的失败总数。
 
-然而，对于每个 index 都被视为相互独立的工作负载，例如[易并行（embarassingly parallel）](https://en.wikipedia.org/wiki/Embarrassingly_parallel)负载，`spec.backoffLimit` 字段往往不够灵活。举例来说，你可能会用 [Indexed Job](/docs/tasks/job/indexed-parallel-processing-static/) 里的一个 index 代表一套集成测试，从而并行跑多套测试。在这种设置下，一个快速失败的 index（测试套件）很可能耗尽你容忍 Pod 失败的全部预算，结果其他 index 根本跑不起来。
+然而，对于每个 index 都被视为相互独立的工作负载，例如[易并行（embarassingly parallel）](https://en.wikipedia.org/wiki/Embarrassingly_parallel)负载，`spec.backoffLimit` 字段往往不够灵活。举例来说，你可能会用 [Indexed Job](https://kubernetes.io/docs/tasks/job/indexed-parallel-processing-static/) 里的一个 index 代表一套集成测试，从而并行跑多套测试。在这种设置下，一个快速失败的 index（测试套件）很可能耗尽你容忍 Pod 失败的全部预算，结果其他 index 根本跑不起来。
 
 为了弥补这个局限，Kubernetes 引入了 *backoff limit per index*，允许你按 index 控制重试次数。
 
-{{< figure src="/images/posts/kubernetes/643-kubernetes-v1-33-jobs-backoff-limit-per-index-goes-ga/02-budget-layers.svg" caption="三层失败预算：Job 共享的 backoffLimit 是 v1.33 之前唯一手段，backoffLimitPerIndex 把预算下沉到每个 index，maxFailedIndexes 则在 Job 层面再兜一道护栏，防止在整体已经不可救的情况下继续消耗算力。" >}}
+![三层失败预算：Job 共享的 backoffLimit 是 v1.33 之前唯一手段，backoffLimitPerIndex 把预算下沉到每个 index，maxFailedIndexes 则在 Job 层面再兜一道护栏，防止在整体已经不可救的情况下继续消耗算力。](/images/posts/kubernetes/643-kubernetes-v1-33-jobs-backoff-limit-per-index-goes-ga/02-budget-layers.svg)
 
 ## 按 index 的退避上限如何工作
 
@@ -42,7 +42,7 @@
 此外，还可以细调错误处理：
 
 - 通过设置 `spec.maxFailedIndexes` 字段，为失败的 index 总数设定上限。一旦超过该限制，整个 Job 被终止。
-- 利用 [Pod Failure Policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 机制中的 `FailIndex` 动作，定义一条用于探测失败 index 的短路规则。
+- 利用 [Pod Failure Policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 机制中的 `FailIndex` 动作，定义一条用于探测失败 index 的短路规则。
 
 当可容忍的失败次数被超出时，Job 会将那个 index 标记为失败，并将其列入 Job 的 `status.failedIndexes` 字段。
 
@@ -71,18 +71,18 @@ podFailurePolicy:
 
 在这个例子中，Job 按如下方式处理 Pod 失败：
 
-- 忽略任何带有内置[中断状况（disruption condition）](/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions)（名为 `DisruptionTarget`）的失败 Pod。这些 Pod 不计入 Job 的退避上限。
+- 忽略任何带有内置[中断状况（disruption condition）](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions)（名为 `DisruptionTarget`）的失败 Pod。这些 Pod 不计入 Job 的退避上限。
 - 如果失败 Pod 的任一容器以退出码 42 结束，则依据匹配到的 `FailIndex` 规则，将该 Pod 对应的 index 判定为失败。
 - 对任意 index 的首次失败进行重试，除非该 index 是因匹配到 `FailIndex` 规则而失败。
 - 如果失败的 index 数超过 5（由 `spec.maxFailedIndexes` 字段设置），则判定整个 Job 失败。
 
-{{< figure src="/images/posts/kubernetes/643-kubernetes-v1-33-jobs-backoff-limit-per-index-goes-ga/01-failure-branches.svg" caption="一次 Pod 失败如何记账：podFailurePolicy 的规则按顺序匹配，命中 Ignore 则完全不消耗预算，命中 FailIndex 则立刻终结该 index，只有未命中任何规则时才走退避重试的缺省路径。" >}}
+![一次 Pod 失败如何记账：podFailurePolicy 的规则按顺序匹配，命中 Ignore 则完全不消耗预算，命中 FailIndex 则立刻终结该 index，只有未命中任何规则时才走退避重试的缺省路径。](/images/posts/kubernetes/643-kubernetes-v1-33-jobs-backoff-limit-per-index-goes-ga/01-failure-branches.svg)
 
 ## 进一步了解
 
-- 阅读与 Pod Failure Policy 特性密切相关的博客：[Kubernetes 1.31: Pod Failure Policy for Jobs Goes GA](/blog/2024/08/19/kubernetes-1-31-pod-failure-policy-for-jobs-goes-ga/)
-- 关于使用 Pod failure policy（包括 FailIndex 的用法）的实操指南，见 [Handling retriable and non-retriable pod failures with Pod failure policy](/docs/tasks/job/pod-failure-policy/)
-- 阅读 [Backoff limit per index](/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 与 [Pod failure policy](/docs/concepts/workloads/controllers/job/#pod-failure-policy) 的文档
+- 阅读与 Pod Failure Policy 特性密切相关的博客：[Kubernetes 1.31: Pod Failure Policy for Jobs Goes GA](https://kubernetes.io/blog/2024/08/19/kubernetes-1-31-pod-failure-policy-for-jobs-goes-ga/)
+- 关于使用 Pod failure policy（包括 FailIndex 的用法）的实操指南，见 [Handling retriable and non-retriable pod failures with Pod failure policy](https://kubernetes.io/docs/tasks/job/pod-failure-policy/)
+- 阅读 [Backoff limit per index](https://kubernetes.io/docs/concepts/workloads/controllers/job/#backoff-limit-per-index) 与 [Pod failure policy](https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy) 的文档
 - 阅读 [Backoff Limits Per Index For Indexed Jobs](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3850-backoff-limits-per-index-for-indexed-jobs) 的 KEP
 
 ## 参与进来

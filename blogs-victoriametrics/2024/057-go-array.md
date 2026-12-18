@@ -23,7 +23,7 @@
 
 一如既往，我们从头开始，然后稍微深入一点。别担心，从不同角度看，array 会变得相当有意思。
 
-我们会在下一部分讲 slice，~~等它写好我就放到这里~~，它已经发布了：[Slices in Go: Grow Big or Go Home](/blog/go-slice/)。
+我们会在下一部分讲 slice，~~等它写好我就放到这里~~，它已经发布了：[Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)。
 
 ## 什么是数组？
 
@@ -432,14 +432,14 @@ func main() {
 
 相关文章：
 
-- [Golang Series at VictoriaMetrics](/categories/go-@-victoriametrics)
-- [Go I/O Readers, Writers, and Data in Motion.](/blog/go-io-reader-writer/)
-- [Slices in Go: Grow Big or Go Home](/blog/go-slice/)
-- [Go Defer: From Basic To Traps](/blog/defer-in-go/)
-- [Go Sync Mutex: Normal and Starvation Mode](/blog/go-sync-mutex/)
-- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](/blog/go-map/)
-- [Inside Go's Unique Package: String Interning Simplified](/blog/go-unique-package-intern-string/)
-- [Vendoring, or go mod vendor: What is it?](/blog/vendoring-go-mod-vendor/)
+- [Golang Series at VictoriaMetrics](https://victoriametrics.com/categories/go-@-victoriametrics)
+- [Go I/O Readers, Writers, and Data in Motion.](https://victoriametrics.com/blog/go-io-reader-writer/)
+- [Slices in Go: Grow Big or Go Home](https://victoriametrics.com/blog/go-slice/)
+- [Go Defer: From Basic To Traps](https://victoriametrics.com/blog/defer-in-go/)
+- [Go Sync Mutex: Normal and Starvation Mode](https://victoriametrics.com/blog/go-sync-mutex/)
+- [Go Maps Explained: How Key-Value Pairs Are Actually Stored](https://victoriametrics.com/blog/go-map/)
+- [Inside Go's Unique Package: String Interning Simplified](https://victoriametrics.com/blog/go-unique-package-intern-string/)
+- [Vendoring, or go mod vendor: What is it?](https://victoriametrics.com/blog/vendoring-go-mod-vendor/)
 
 ## 我们是谁
 
@@ -447,11 +447,11 @@ func main() {
 
 而我们是 Gophers，一群热爱研究、实验并分享 Go 及其生态知识的爱好者。
 
-- [go](/blog/tags/go/)
-- [golang](/blog/tags/golang/)
-- [array](/blog/tags/array/)
-- [slice](/blog/tags/slice/)
-- [for-range](/blog/tags/for-range/)
+- [go](https://victoriametrics.com/blog/tags/go/)
+- [golang](https://victoriametrics.com/blog/tags/golang/)
+- [array](https://victoriametrics.com/blog/tags/array/)
+- [slice](https://victoriametrics.com/blog/tags/slice/)
+- [for-range](https://victoriametrics.com/blog/tags/for-range/)
 
 ---
 

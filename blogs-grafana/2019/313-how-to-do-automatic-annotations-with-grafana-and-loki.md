@@ -24,7 +24,7 @@ Grafana 的 annotation 很好用！它把事件发生的时刻清楚标出来，
 
 ## Grafana Loki Annotations
 
-从 6.4.0 起，Loki 查询就可以用来在 Grafana dashboard 上[自动生成 annotation](/docs/reference/annotations/?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text#querying-other-data-sources)了。查询返回的每一行日志，其文本都会在对应时间点自动显示为一条 annotation。
+从 6.4.0 起，Loki 查询就可以用来在 Grafana dashboard 上[自动生成 annotation](https://grafana.com/docs/reference/annotations/?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text#querying-other-data-sources)了。查询返回的每一行日志，其文本都会在对应时间点自动显示为一条 annotation。
 
 要添加 annotation 查询，进 **Dashboard Settings** → **Annotations** → **New**，选一个 Loki 数据源（已选中），写一条挑出你想展示的日志行的查询，就完事了。
 
@@ -46,7 +46,7 @@ logger 的原始输出是这样的：
 
 ## Promtail 配置
 
-Promtail 带一条[可配置度很高的 pipeline](/docs/loki/latest/clients/promtail/pipelines?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text)，我们用它将 JSON 字段提取成 Loki 标签，并重写日志行本身。
+Promtail 带一条[可配置度很高的 pipeline](https://grafana.com/docs/loki/latest/clients/promtail/pipelines?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text)，我们用它将 JSON 字段提取成 Loki 标签，并重写日志行本身。
 
 ```
   - match:
@@ -72,7 +72,7 @@ Promtail 带一条[可配置度很高的 pipeline](/docs/loki/latest/clients/pro
           source: notes
 ```
 
-这份配置抽出 `name`、`namespace`、`type` 和 `verb` 四个 JSON 字段，让它们可以被这样的 [LogQL 查询](/docs/loki/latest/logql?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text)直接查：
+这份配置抽出 `name`、`namespace`、`type` 和 `verb` 四个 JSON 字段，让它们可以被这样的 [LogQL 查询](https://grafana.com/docs/loki/latest/logql?pg=how-to-do-automatic-annotations-with-grafana-and-loki&plcmt=in-text)直接查：
 
 ```
 {container_name="kube-diff-logger", diff_namespace="loki", diff_type=”deployment”, diff_name="ingester"}
@@ -88,11 +88,11 @@ Promtail 带一条[可配置度很高的 pipeline](/docs/loki/latest/clients/pro
 
 下图是这条链路的全貌：
 
-{{< figure src="/images/posts/grafana/313-how-to-do-automatic-annotations-with-grafana-and-loki/01-pipeline.svg" caption="从 K8s Deployment 变更到图上标注：diff-logger 写 JSON 日志，Promtail 提取字段并重写行文本，Loki 存储与索引，Grafana 的 annotation query 逐行生成标注。" >}}
+![从 K8s Deployment 变更到图上标注：diff-logger 写 JSON 日志，Promtail 提取字段并重写行文本，Loki 存储与索引，Grafana 的 annotation query 逐行生成标注。](/images/posts/grafana/313-how-to-do-automatic-annotations-with-grafana-and-loki/01-pipeline.svg)
 
 Promtail 内部的四个阶段是有严格先后顺序的，下图示意这个顺序为什么不能乱：
 
-{{< figure src="/images/posts/grafana/313-how-to-do-automatic-annotations-with-grafana-and-loki/02-promtail-stages.svg" caption="Promtail pipeline 阶段顺序：json 先解析出字段，timestamp 覆盖时间戳，labels 把字段提升为索引标签，output 最后把日志行重写为可读文本。" >}}
+![Promtail pipeline 阶段顺序：json 先解析出字段，timestamp 覆盖时间戳，labels 把字段提升为索引标签，output 最后把日志行重写为可读文本。](/images/posts/grafana/313-how-to-do-automatic-annotations-with-grafana-and-loki/02-promtail-stages.svg)
 
 下面这张内存占用 dashboard 展示了：当 Loki 的 ingester deployment 更新时，图上会出现 annotation。自然，这与内存占用重置是对应的，因为 Kubernetes 的 pod 在滚动。用这个手法，你可以把延迟、成功率或任何其它指标的变化，直接和 deployment 的变更对上。
 

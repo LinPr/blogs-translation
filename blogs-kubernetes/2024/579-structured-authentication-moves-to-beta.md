@@ -44,8 +44,8 @@ Kubernetes 项目之所以增加「从文件读取配置」，是因为它比命
 
 1. **多个 JWT authenticator**：你可以同时配置多个 JWT authenticator。这样就能直接使用多个身份提供方（例如 Okta、Keycloak、GitLab），而不需要 Dex 这样在多个 IdP 之间做多路复用的中间层。
 2. **动态配置**：你可以在不重启 API server 的情况下修改配置。这样就能在不中断 API server 的前提下增删改 authenticator。
-3. **任意符合 JWT 规范的 token**：你可以用任何符合 JWT 规范的 token 来做认证。这样就能使用任何支持 JWT 的身份提供方签发的 token。合法 JWT payload 的最低要求是必须包含 Kubernetes 文档中[结构化认证配置](/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)页面所记录的 claim。
-4. **CEL（Common Expression Language）支持**：你可以用 [CEL](/docs/reference/using-api/cel/) 判断 token 的 claim 是否与用户在 Kubernetes 中的属性（例如 username、group）匹配。这样就能用复杂逻辑来判断 token 是否有效。
+3. **任意符合 JWT 规范的 token**：你可以用任何符合 JWT 规范的 token 来做认证。这样就能使用任何支持 JWT 的身份提供方签发的 token。合法 JWT payload 的最低要求是必须包含 Kubernetes 文档中[结构化认证配置](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)页面所记录的 claim。
+4. **CEL（Common Expression Language）支持**：你可以用 [CEL](https://kubernetes.io/docs/reference/using-api/cel/) 判断 token 的 claim 是否与用户在 Kubernetes 中的属性（例如 username、group）匹配。这样就能用复杂逻辑来判断 token 是否有效。
 5. **多个 audience**：你可以为单个 authenticator 配置多个 audience。这样一个 authenticator 可以服务多个 audience，例如 `kubectl` 和 dashboard 使用不同的 OAuth client。
 6. **使用不支持 OpenID Connect discovery 的身份提供方**：你可以使用那些不支持 [OpenID Connect discovery](https://openid.net/specs/openid-connect-discovery-1_0.html) 的身份提供方。唯一的要求是把 discovery 文档托管在 issuer 之外的位置（例如集群本地），并在配置文件中指定 `issuer.discoveryURL`。
 
@@ -110,8 +110,7 @@ jwt:
 
 这条链路在 API server 内是这样走的：客户端带着 token 来，某个 authenticator 认领它，CEL 表达式对 claim 做校验和映射，最终产出一个 Kubernetes 眼中的用户。
 
-{{< figure src="/images/posts/kubernetes/579-structured-authentication-moves-to-beta/01-auth-chain.svg"
-    caption="结构化认证配置的处理链路：token 依次经过 issuer 匹配与签名校验、CEL claim 校验，最后按 claimMappings 映射成 username / groups / uid / extra。" >}}
+![结构化认证配置的处理链路：token 依次经过 issuer 匹配与签名校验、CEL claim 校验，最后按 claimMappings 映射成 username / groups / uid / extra。](/images/posts/kubernetes/579-structured-authentication-moves-to-beta/01-auth-chain.svg)
 
 > 💡 **译注**：`claimValidationRules` 只回答「这个 token 能不能用」，`claimMappings` 才回答「用起来是谁」。两者分开设计的好处是：想临时收紧某个租户的准入，只加一条校验规则即可，不必动映射；而映射改了也不会影响「谁能通过」这一层的语义。示例里的 `userValidationRules` 更进一步，拦在映射之后，用来防止 IdP 侧被篡改后伪造出 `system:` 前缀的用户名——这一点很关键，因为 `system:masters` 这类组名一旦被外部 IdP 注入，等于直接拿到集群管理权限。
 
@@ -175,7 +174,7 @@ jwt:
 - 通过 CEL 表达式让分布式 claim（distributed claims）可用。
 - 为访问 `issuer.url` 和 `issuer.discoveryURL` 提供 egress selector 配置支持。
 
-你可以在 Kubernetes 文档的[结构化认证配置](/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)页面了解更多关于该特性的信息。也可以跟踪 [KEP-3331](https://kep.k8s.io/3331) 来了解后续 Kubernetes 版本中的进展。
+你可以在 Kubernetes 文档的[结构化认证配置](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-authentication-configuration)页面了解更多关于该特性的信息。也可以跟踪 [KEP-3331](https://kep.k8s.io/3331) 来了解后续 Kubernetes 版本中的进展。
 
 ## 试一试
 

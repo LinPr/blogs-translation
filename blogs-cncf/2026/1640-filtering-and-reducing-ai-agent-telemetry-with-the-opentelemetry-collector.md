@@ -135,8 +135,7 @@ export OTEL_LOG_TOOL_CONTENT=1
 
 下面这张图是这套双管线的骨架：同一个 receiver 同时喂 raw 和 optimized，唯一的区别在中间那排处理器上。
 
-{{< figure src="/images/posts/cncf/1640-filtering-and-reducing-ai-agent-telemetry-with-the-opentelemetry-collector/01-dual-pipeline.svg"
-    caption="同一份 OTLP 输入扇出成 raw / optimized 两条管线：raw 只做 batch（对照组），optimized 串联 filter、transform、groupbyattrs 做削减，两条线最终都写进同一个 Grafana LGTM，用于对比字节数与基数。" >}}
+![同一份 OTLP 输入扇出成 raw / optimized 两条管线：raw 只做 batch（对照组），optimized 串联 filter、transform、groupbyattrs 做削减，两条线最终都写进同一个 Grafana LGTM，用于对比字节数与基数。](/images/posts/cncf/1640-filtering-and-reducing-ai-agent-telemetry-with-the-opentelemetry-collector/01-dual-pipeline.svg)
 
 ## 步骤 2：日志——丢弃、删除、裁剪、哈希
 
@@ -253,8 +252,7 @@ transform/logs_delete_fields:
 
 下面这张图解释为什么顺序不能颠倒——窗口合并必须发生在 `delta_to_cumulative` 之前：
 
-{{< figure src="/images/posts/cncf/1640-filtering-and-reducing-ai-agent-telemetry-with-the-opentelemetry-collector/02-metrics-window.svg"
-    caption="指标管线的四步时序：先按 2 秒窗口攒批（batch/metrics_window），再用 groupbyattrs/compact 把同名指标收拢到同一个 resource，然后统一时间戳并按属性求和，最后才做 delta→cumulative 转换。" >}}
+![指标管线的四步时序：先按 2 秒窗口攒批（batch/metrics_window），再用 groupbyattrs/compact 把同名指标收拢到同一个 resource，然后统一时间戳并按属性求和，最后才做 delta→cumulative 转换。](/images/posts/cncf/1640-filtering-and-reducing-ai-agent-telemetry-with-the-opentelemetry-collector/02-metrics-window.svg)
 
 ## 步骤 4：Traces——裁剪，而不是采样
 

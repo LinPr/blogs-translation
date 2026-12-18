@@ -81,7 +81,7 @@ Postgres to Postgres ClickPipe 对拉取与推送两侧的瞬时错误都具备�
 
 > 原文此处是一段产品演示视频（`https://clickhouse.com/uploads/PG_Auto_Full_web_1addd06105.mp4`），展示向导式的 ClickPipe 创建流程，可回到原文页面查看。
 
-{{< figure src="/images/posts/clickhouse/blog-0395-clickpipes-postgres-to-postgres/01-flow.svg" caption="托管迁移的三段分工：源端 Postgres 的全部数据库对象先被自动 dump，ClickPipe 在服务内事务化 restore 并接上并行初始加载与 CDC，割接后应用直连 Postgres by ClickHouse，对象已保留所以行为不变。" >}}
+![托管迁移的三段分工：源端 Postgres 的全部数据库对象先被自动 dump，ClickPipe 在服务内事务化 restore 并接上并行初始加载与 CDC，割接后应用直连 Postgres by ClickHouse，对象已保留所以行为不变。](/images/posts/clickhouse/blog-0395-clickpipes-postgres-to-postgres/01-flow.svg)
 
 > 💡 **译注**：为什么「事务化应用 schema dump + 幂等重试」这件事值得单列一条？因为一次 dump 文件里通常有几百到几千条 DDL，任何一条失败都会留下一个「半迁移」的目标库——表建了一半、序列没建、触发器缺失。传统做法是人工定位失败点、手工补执行，再祈祷没有副作用。把整个 dump 包在一个事务里，失败即整体回滚，重试就是从干净状态重来；代价是目标端要能承受一个大事务，收益是反复重试不会污染目标库。
 

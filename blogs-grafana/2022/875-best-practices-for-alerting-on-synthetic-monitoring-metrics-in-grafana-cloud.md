@@ -20,19 +20,19 @@
 
 ---
 
-有没有想过你的应用从「外部」看起来是什么样子？[synthetic monitoring](/blog/2020/10/05/intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text) 能从客户视角给你的应用一个全局视图，通过模拟用户体验来观察系统和应用的表现。
+有没有想过你的应用从「外部」看起来是什么样子？[synthetic monitoring](https://grafana.com/blog/2020/10/05/intro-to-synthetic-monitoring-and-grafana-labs-new-iteration-on-worldping/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text) 能从客户视角给你的应用一个全局视图，通过模拟用户体验来观察系统和应用的表现。
 
-实现这一点的一个工具是 [Synthetic Monitoring 应用](/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog&plcmt=body-txt)，它是 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中提供的黑盒监控方案。你可以用 [Synthetic Monitoring](/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt) 从世界各地监控你的服务。截至目前，我们在 [22 个位置都有探针](/docs/grafana-cloud/synthetic-monitoring/probes/?pg=blog&plcmt=body-txt)。我们也支持 [private probe](/docs/grafana-cloud/synthetic-monitoring/private-probes/?pg=blog&plcmt=body-txt)，让你可以从任意位置发起检查，包括在安全网络内部执行检查。
+实现这一点的一个工具是 [Synthetic Monitoring 应用](https://grafana.com/grafana/plugins/grafana-synthetic-monitoring-app/?pg=blog&plcmt=body-txt)，它是 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中提供的黑盒监控方案。你可以用 [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt) 从世界各地监控你的服务。截至目前，我们在 [22 个位置都有探针](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/probes/?pg=blog&plcmt=body-txt)。我们也支持 [private probe](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/private-probes/?pg=blog&plcmt=body-txt)，让你可以从任意位置发起检查，包括在安全网络内部执行检查。
 
-Synthetic Monitoring 的 check 会把数据发送到你的 Grafana Cloud 账号。（还没有 Grafana Cloud 账号？[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）之后你就可以像处理其他 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 指标一样，在 [Grafana](/oss/?pg=blog&plcmt=body-txt) 里对这些数据做查询、可视化和告警。
+Synthetic Monitoring 的 check 会把数据发送到你的 Grafana Cloud 账号。（还没有 Grafana Cloud 账号？[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！）之后你就可以像处理其他 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 指标一样，在 [Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 里对这些数据做查询、可视化和告警。
 
 ## Synthetic Monitoring 让告警更简单
 
 在与客户合作的过程中，我们意识到有些痛点是 Synthetic Monitoring 指标告警所特有的。随着时间推移，我们积累了一些最佳实践，让配置 Synthetic Monitoring 告警这件事更容易、更有效。
 
-我们也在产品上做了改动来简化指标告警。我们在 Synthetic Monitoring 应用的 Alerts 标签页下引入了一组预定义告警，只需点击一个按钮就能创建告警。更多内容请参阅我们的 [Synthetic Monitoring 告警文档](/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=blog&plcmt=body-txt)。
+我们也在产品上做了改动来简化指标告警。我们在 Synthetic Monitoring 应用的 Alerts 标签页下引入了一组预定义告警，只需点击一个按钮就能创建告警。更多内容请参阅我们的 [Synthetic Monitoring 告警文档](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=blog&plcmt=body-txt)。
 
-虽然预定义告警覆盖的是一些最常见的场景，但它们未必满足所有用户。对于需要扩展告警的用户，我们还发布了一篇博客，介绍 [Grafana Cloud 中用户最常问的 5 类 synthetic monitoring 告警](/blog/2022/01/11/top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud/?pg=blog&plcmt=body-txt)，其中包含一些常用告警表达式，以及如何创建自定义告警的更多细节。
+虽然预定义告警覆盖的是一些最常见的场景，但它们未必满足所有用户。对于需要扩展告警的用户，我们还发布了一篇博客，介绍 [Grafana Cloud 中用户最常问的 5 类 synthetic monitoring 告警](https://grafana.com/blog/2022/01/11/top-5-user-requested-synthetic-monitoring-alerts-in-grafana-cloud/?pg=blog&plcmt=body-txt)，其中包含一些常用告警表达式，以及如何创建自定义告警的更多细节。
 
 ## Synthetic Monitoring 告警的最佳实践
 
@@ -44,7 +44,7 @@ Synthetic Monitoring 的 check 会把数据发送到你的 Grafana Cloud 账号�
 
 - 当你希望针对同一个指标用不同阈值创建多条告警时，先创建一条 recording rule。recording rule 让告警更易管理，因为你不需要在每条告警规则里重复完整的查询表达式。
 - 当同一个底层指标上挂了多条告警时，推荐使用 recording rule 来加快告警评估。
-- recording rule 会生成指标，而这些指标会计入[用于计费的 active series](/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text#active-series?pg=blog&plcmt=body-txt)。为了避免 recording rule 产生[高 cardinality](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)，请对告警中要用到的标签做 `sum by`，并把其余标签排除在 `sum by` 之外，从而丢弃它们。
+- recording rule 会生成指标，而这些指标会计入[用于计费的 active series](https://grafana.com/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text#active-series?pg=blog&plcmt=body-txt)。为了避免 recording rule 产生[高 cardinality](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)，请对告警中要用到的标签做 `sum by`，并把其余标签排除在 `sum by` 之外，从而丢弃它们。
 
 ### 告警表达式
 
@@ -60,8 +60,7 @@ Synthetic Monitoring 的 check 会把数据发送到你的 Grafana Cloud 账号�
 
 下面这条链路画出了从「探针发请求」到「通知发出去」之间，哪一步该放 recording rule、哪一步该放 `for`：
 
-{{< figure src="/images/posts/grafana/875-best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud/01-alert-pipeline.svg"
-    caption="Synthetic Monitoring 告警评估链路：探针周期性执行 check 并写入 Prometheus 指标；需要多阈值时用 recording rule 预聚合；告警规则在 `sum by` 之后配合 range 与 `for` 判定，最后交给 Alertmanager 去重路由。" >}}
+![Synthetic Monitoring 告警评估链路：探针周期性执行 check 并写入 Prometheus 指标；需要多阈值时用 recording rule 预聚合；告警规则在 `sum by` 之后配合 range 与 `for` 判定，最后交给 Alertmanager 去重路由。](/images/posts/grafana/875-best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud/01-alert-pipeline.svg)
 
 > 💡 **译注**：为什么「短 range + 低频 check」必然误报？PromQL 的 range 是对区间内的样本求值，区间长度小于采集间隔时，区间内可能一个样本都没有，`rate()` / `avg_over_time()` 会返回空值或极小分母的结果，于是表达式一会儿有值一会儿没值，评估结果在「有数据」和「无数据」之间跳变。把 range 设成 check 间隔的 3–4 倍，才能保证每个评估点都看到足够样本。
 
@@ -73,26 +72,26 @@ Synthetic Monitoring 的 check 会把数据发送到你的 Grafana Cloud 账号�
 
 ### 测试告警表达式
 
-- 用 [Grafana Explore](/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 测试告警表达式。这是快速回看历史数据、看看你的告警在哪些情况下本会触发的好办法。
+- 用 [Grafana Explore](https://grafana.com/docs/grafana/latest/explore/?pg=blog&plcmt=body-txt) 测试告警表达式。这是快速回看历史数据、看看你的告警在哪些情况下本会触发的好办法。
 - 你可以查看 `ALERTS{}` 这条 Prometheus 时间序列，了解哪些告警当前处于 active（pending 或 firing）状态，或者曾经处于 active 状态。
 
 ## 了解更多
 
 希望这份指南能帮你为 Synthetic Monitoring 指标写出更好、更有效的告警，并避开那些会导致误报或告警抖动的常见陷阱。
 
-如果你想进一步了解，可以看看我们的网络研讨会「[Introducing Synthetic Monitoring](/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)」，可按需免费观看。此外，下面还有一些值得一看的资源：
+如果你想进一步了解，可以看看我们的网络研讨会「[Introducing Synthetic Monitoring](https://grafana.com/go/webinar/introducing-synthetic-monitoring/?pg=blog&plcmt=body-txt)」，可按需免费观看。此外，下面还有一些值得一看的资源：
 
-- [Synthetic Monitoring alerting | Synthetic Monitoring Docs](/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)
-- [Grafana Cloud alerting | Grafana Cloud Docs](/docs/grafana-cloud/alerts/grafana-cloud-alerting/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)
+- [Synthetic Monitoring alerting | Synthetic Monitoring Docs](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/synthetic-monitoring-alerting/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)
+- [Grafana Cloud alerting | Grafana Cloud Docs](https://grafana.com/docs/grafana-cloud/alerts/grafana-cloud-alerting/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)
 - [Defining alerting rules | Prometheus Docs](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/#defining-alerting-rules)
 - [Recording rules | Prometheus Docs](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/)
 - [PromQL Query functions](https://prometheus.io/docs/prometheus/latest/querying/functions/#functions)
 - [PromQL Operators](https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching)
-- [Active series and DPM | Grafana Cloud Docs](/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text#active-series)
+- [Active series and DPM | Grafana Cloud Docs](https://grafana.com/docs/grafana-cloud/fundamentals/active-series-and-dpm/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text#active-series)
 
-如果你对 Synthetic Monitoring 告警还有更多疑问，请查看 [Grafana Cloud 支持选项](/docs/grafana-cloud/fundamentals/support/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)。
+如果你对 Synthetic Monitoring 告警还有更多疑问，请查看 [Grafana Cloud 支持选项](https://grafana.com/docs/grafana-cloud/fundamentals/support/?pg=best-practices-for-alerting-on-synthetic-monitoring-metrics-in-grafana-cloud&plcmt=in-text)。
 
-*如果你还没有使用 Grafana Cloud——开始上手可观测性最简便的方式——* *[立即注册，获取 Grafana Cloud Pro 的 14 天免费试用](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的 metrics、logs、traces 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
+*如果你还没有使用 Grafana Cloud——开始上手可观测性最简便的方式——* *[立即注册，获取 Grafana Cloud Pro 的 14 天免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)**，包含不限量的 metrics、logs、traces 和用户，长期保留，以及一个 Enterprise 插件的使用权。*
 
 ---
 

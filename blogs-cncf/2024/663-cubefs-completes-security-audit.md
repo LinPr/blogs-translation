@@ -25,8 +25,7 @@
 
 下图是这三个工作面各自覆盖的内容：
 
-{{< figure src="/images/posts/cncf/663-cubefs-completes-security-audit/01-audit-scope.svg"
-    caption="审计的三个工作面：威胁模型描述资产与入口，SLSA 评审盯发布链路，代码评审看漏洞与安全健康度。" >}}
+![审计的三个工作面：威胁模型描述资产与入口，SLSA 评审盯发布链路，代码评审看漏洞与安全健康度。](/images/posts/cncf/663-cubefs-completes-security-audit/01-audit-scope.svg)
 
 CubeFS 的威胁模型围绕项目的四个组件构建（元数据子系统、数据子系统、资源管理、对象子系统），正是这四个组件让 CubeFS 能在部署于 Kubernetes 之上的应用与数据库之上工作。报告中详细描述了构成威胁模型的架构与权限设计，以及一张威胁行为者及其特征的网格。由于该项目不连接互联网，威胁行为者就是用户、代码贡献者，或拥有同等权限的人。这使得 CubeFS 开箱即用部署的信任流图极其直接、清晰——正如 Ada Logics 在审计报告中所建模的那样。
 

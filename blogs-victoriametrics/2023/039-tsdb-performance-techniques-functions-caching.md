@@ -25,10 +25,10 @@
 
 time series 数据库中的性能优化技巧：
 
-- [字符串 interning](/blog/tsdb-performance-techniques-strings-interning/)；
+- [字符串 interning](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/)；
 - 函数缓存（你在这里）；
-- [为 CPU-bound 负载限制并发](/blog/tsdb-performance-techniques-limiting-concurrency/)；
-- [用于 CPU-bound 操作的 sync.Pool](/blog/tsdb-performance-techniques-sync-pool/)。
+- [为 CPU-bound 负载限制并发](https://victoriametrics.com/blog/tsdb-performance-techniques-limiting-concurrency/)；
+- [用于 CPU-bound 操作的 sync.Pool](https://victoriametrics.com/blog/tsdb-performance-techniques-sync-pool/)。
 
 ---
 
@@ -36,7 +36,7 @@ time series 数据库中的性能优化技巧：
 
 举例来说，你的某些 scrape target 生成的 metric label 带下划线（`_`），另一些 target 生成的 label 带连字符（`-`）。Relabeling 让你能把这一点统一起来，使数据库查询更易编写：
 
-[](/blog/tsdb-performance-techniques-function-caching/relabeling-example.webp)一条把连字符替换为下划线的 relabeling 规则示例。你可以在[我们的 playground](https://play.victoriametrics.com/select/accounting/1/6a716b0f-38bc-4856-90ce-448fd713e3fe/prometheus/graph/#/relabeling?config=-+action%3A+labelmap_all%0A++regex%3A+%22-%22%0A++replacement%3A+%22_%22&labels=%7B__name__%3D%22metric%22%2C+foo-bar-baz%3D%22qux%22%7D)里玩一玩 VictoriaMetrics 的 relabeling 功能。
+[](https://victoriametrics.com/blog/tsdb-performance-techniques-function-caching/relabeling-example.webp)一条把连字符替换为下划线的 relabeling 规则示例。你可以在[我们的 playground](https://play.victoriametrics.com/select/accounting/1/6a716b0f-38bc-4856-90ce-448fd713e3fe/prometheus/graph/#/relabeling?config=-+action%3A+labelmap_all%0A++regex%3A+%22-%22%0A++replacement%3A+%22_%22&labels=%7B__name__%3D%22metric%22%2C+foo-bar-baz%3D%22qux%22%7D)里玩一玩 VictoriaMetrics 的 relabeling 功能。
 
 Relabeling 一旦定义，就会在 `vmagent` 每次从你的 target 采集 metric 时发生；但正如我们之前所见，`vmagent` 很可能会多次看到同样的 metric label。这意味着如果我们曾经见到 `foo-bar-baz` 并把它改成 `foo_bar_baz`，那么在下一次 scrape 时我们极可能还要做同样的变换。在这种情况下，缓存 relabeling 函数的结果很可能降低 CPU 使用。
 
@@ -131,7 +131,7 @@ var unsupportedPromChars = regexp.MustCompile(`[^a-zA-Z0-9_:]`)
 
 ### 小结
 
-VictoriaMetrics 为 relabeling 功能使用函数结果缓存，但**不**用它来缓存数据库查询。对数据库查询来说，可能取值的范围太大，我们的缓存命中率很可能很低。与 [字符串 interning](/blog/tsdb-performance-techniques-strings-interning/)一样，函数结果缓存只有**被缓存的变体数量有限**时才效果最好，这样才能达到**高缓存命中率**。
+VictoriaMetrics 为 relabeling 功能使用函数结果缓存，但**不**用它来缓存数据库查询。对数据库查询来说，可能取值的范围太大，我们的缓存命中率很可能很低。与 [字符串 interning](https://victoriametrics.com/blog/tsdb-performance-techniques-strings-interning/)一样，函数结果缓存只有**被缓存的变体数量有限**时才效果最好，这样才能达到**高缓存命中率**。
 
 敬请期待本系列的新博客！
 

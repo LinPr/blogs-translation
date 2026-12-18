@@ -138,7 +138,7 @@ ALTER TABLE `users` ADD COLUMN `email_address` String;
 
 很好！Atlas 检测到了已存在的表，并规划出把缺失的列加到目标数据库的迁移。我们点 `Apply` 把数据库带到期望状态。
 
-{{< figure src="/images/posts/clickhouse/blog-0639-manage-your-clickHouse-schema-as-code-using-atlas/01-flow.svg" caption="声明式迁移的执行路径：schema.sql 描述期望状态，Atlas 读取目标库元数据做 diff，生成可审阅的 DDL 计划，确认后才执行。" >}}
+![声明式迁移的执行路径：schema.sql 描述期望状态，Atlas 读取目标库元数据做 diff，生成可审阅的 DDL 计划，确认后才执行。](/images/posts/clickhouse/blog-0639-manage-your-clickHouse-schema-as-code-using-atlas/01-flow.svg)
 
 > 💡 **译注**：`--dev-url` 是这套流程里最容易被忽略、也最关键的参数。ClickHouse 的很多 DDL 无法只靠文本比对推导——比如物化列的表达式、代码列的编码、索引类型是否等价，都必须真正建一次表才能确认。Atlas 会在这个临时 dev 数据库里把「期望状态」完整建出来，再拿它和「当前状态」比，从而把「计划出错」的风险挡在 `Apply` 之前，而不是在你的生产库上试出来。
 

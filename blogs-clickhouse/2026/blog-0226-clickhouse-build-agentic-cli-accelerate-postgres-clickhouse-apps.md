@@ -71,7 +71,7 @@ clickhouse.build CLI 使用多个任务专用的 agent，把 Postgres 支撑的 
 
 主要有 3 个 agent：
 
-{{< figure src="/images/posts/clickhouse/blog-0226-clickhouse-build-agentic-cli-accelerate-postgres-clickhouse-apps/01-flow.svg" caption="三个主 agent 依次交接：Scanner 产出扫描报告，Data migrator 换算成 ClickPipes API 调用，Code migrator 落改代码；每一步的改动都要过 QA 子 agent。" >}}
+![三个主 agent 依次交接：Scanner 产出扫描报告，Data migrator 换算成 ClickPipes API 调用，Code migrator 落改代码；每一步的改动都要过 QA 子 agent。](/images/posts/clickhouse/blog-0226-clickhouse-build-agentic-cli-accelerate-postgres-clickhouse-apps/01-flow.svg)
 
 ### Scanner
 

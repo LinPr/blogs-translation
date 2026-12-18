@@ -21,7 +21,7 @@ Docker 是 Kubernetes 最早支持、也是被硬编码进 kubelet 的容器运�
 
 ---
 
-Kubernetes 将在即将到来的 v1.24 版本中移除 dockershim。我们很高兴能借此再次践行社区价值观：支持开源容器运行时、让 kubelet 更小、并提升使用 Kubernetes 的团队的工程效率。如果你的 Kubernetes 集群[使用 Docker Engine 作为容器运行时](/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/)，请准备好在 1.24 中完成迁移！想知道自己是否受影响，请参考[检查 dockershim 移除是否影响你](/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。
+Kubernetes 将在即将到来的 v1.24 版本中移除 dockershim。我们很高兴能借此再次践行社区价值观：支持开源容器运行时、让 kubelet 更小、并提升使用 Kubernetes 的团队的工程效率。如果你的 Kubernetes 集群[使用 Docker Engine 作为容器运行时](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/)，请准备好在 1.24 中完成迁移！想知道自己是否受影响，请参考[检查 dockershim 移除是否影响你](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you/)。
 
 ## 为什么要离开 dockershim
 
@@ -35,11 +35,11 @@ Docker 是 Kubernetes 使用的第一个容器运行时。这也是 Docker 对�
 
 ## 弃用时间表
 
-我们在 2020 年 12 月[正式宣布](/blog/2020/12/08/kubernetes-1-20-release-announcement/)弃用 dockershim。彻底移除的目标定在 Kubernetes 1.24，也就是 2022 年 4 月。这个时间表符合我们的[弃用策略](/docs/reference/using-api/deprecation-policy/#deprecating-a-feature-or-behavior)——弃用的行为在宣布之后必须继续正常工作至少 1 年。
+我们在 2020 年 12 月[正式宣布](https://kubernetes.io/blog/2020/12/08/kubernetes-1-20-release-announcement/)弃用 dockershim。彻底移除的目标定在 Kubernetes 1.24，也就是 2022 年 4 月。这个时间表符合我们的[弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/#deprecating-a-feature-or-behavior)——弃用的行为在宣布之后必须继续正常工作至少 1 年。
 
-包含 dockershim 的 Kubernetes 1.23 版本，我们还会在 Kubernetes 项目里继续支持一年。对于托管 Kubernetes 服务商而言，厂商支持很可能持续更久，但这取决于各家公司自己的安排。无论如何，我们相信所有集群运维方都有时间完成迁移。如果你对 dockershim 移除还有更多疑问，请参考 [Dockershim 弃用常见问题](/dockershim)。
+包含 dockershim 的 Kubernetes 1.23 版本，我们还会在 Kubernetes 项目里继续支持一年。对于托管 Kubernetes 服务商而言，厂商支持很可能持续更久，但这取决于各家公司自己的安排。无论如何，我们相信所有集群运维方都有时间完成迁移。如果你对 dockershim 移除还有更多疑问，请参考 [Dockershim 弃用常见问题](https://kubernetes.io/dockershim)。
 
-我们曾在[你准备好移除 Dockershim 了吗](/blog/2021/11/12/are-you-ready-for-dockershim-removal/)这份问卷中询问大家是否觉得迁移准备就绪。我们收到了 600 多份回复。感谢每一位花时间填写问卷的人。
+我们曾在[你准备好移除 Dockershim 了吗](https://kubernetes.io/blog/2021/11/12/are-you-ready-for-dockershim-removal/)这份问卷中询问大家是否觉得迁移准备就绪。我们收到了 600 多份回复。感谢每一位花时间填写问卷的人。
 
 结果显示，要帮大家平稳迁移，我们还有很长的路要走。其他容器运行时确实存在，也已经被大量推广。但许多用户告诉我们，他们仍然依赖 dockershim，有时还存在需要返工重做的依赖。其中一些依赖并不在你的控制范围内。基于你们的反馈，我们正在采取以下一些措施。
 

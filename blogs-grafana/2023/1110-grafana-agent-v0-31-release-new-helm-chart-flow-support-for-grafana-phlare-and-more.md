@@ -44,11 +44,11 @@ docker run ^
   grafana/agent:v0.31.0-windows
 ```
 
-关于容器部署的更多信息，请参考我们的 [Grafana Agent 文档](/docs/agent/v0.31/set-up/install-agent-docker/?pg=blog&plcmt=body-txt/#run-agent-in-a-windows-container)。
+关于容器部署的更多信息，请参考我们的 [Grafana Agent 文档](https://grafana.com/docs/agent/v0.31/set-up/install-agent-docker/?pg=blog&plcmt=body-txt/#run-agent-in-a-windows-container)。
 
 ## 为 Grafana Phlare 采集 profiling 数据
 
-[Grafana Phlare](/oss/phlare/?pg=blog&plcmt=body-txt) 是 Grafana Labs 新推出的[开源项目](https://github.com/grafana/phlare)，用于持续性能分析（continuous profiling）。现在你可以用 Grafana Agent 从抓取目标拉取 Google [pprof](https://github.com/google/pprof/blob/main/doc/README.md) 格式的数据，发到 Phlare 数据库里存储。配置可以简单到只用两个新的 [Grafana Agent Flow](/docs/agent/v0.31/flow/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 组件——[phlare.scrape](/docs/agent/v0.31/flow/reference/components/phlare.scrape/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 和 [phlare.write](/docs/agent/v0.31/flow/reference/components/phlare.write/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)。
+[Grafana Phlare](https://grafana.com/oss/phlare/?pg=blog&plcmt=body-txt) 是 Grafana Labs 新推出的[开源项目](https://github.com/grafana/phlare)，用于持续性能分析（continuous profiling）。现在你可以用 Grafana Agent 从抓取目标拉取 Google [pprof](https://github.com/google/pprof/blob/main/doc/README.md) 格式的数据，发到 Phlare 数据库里存储。配置可以简单到只用两个新的 [Grafana Agent Flow](https://grafana.com/docs/agent/v0.31/flow/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 组件——[phlare.scrape](https://grafana.com/docs/agent/v0.31/flow/reference/components/phlare.scrape/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 和 [phlare.write](https://grafana.com/docs/agent/v0.31/flow/reference/components/phlare.write/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)。
 
 > 💡 **译注**：Flow 是 Agent 的新配置模式，用「组件 + 引用」取代旧版静态配置里一堆平铺的段。每个组件有输入和输出，`forward_to = [phlare.write.staging.receiver]` 这类写法把组件连成一张依赖图，Agent 据此决定启动顺序和并发——这也是它能用两三个组件就拼出一条采集链路的原因。旧版静态配置在 v0.31 仍然可用，两条路径并存是 Flow 迁回期的基本设定。
 
@@ -82,7 +82,7 @@ phlare.write "staging" {
 }
 ```
 
-你也可以借助 Flow 组件 [discovery.kubernetes](/docs/agent/v0.31/flow/reference/components/discovery.kubernetes/?pg=blog&plcmt=body-txt) 和 [discovery.relabel](/docs/agent/v0.31/flow/reference/components/discovery.relabel/?pg=blog&plcmt=body-txt)，自动发现并抓取 Kubernetes Pod 的 profiles。
+你也可以借助 Flow 组件 [discovery.kubernetes](https://grafana.com/docs/agent/v0.31/flow/reference/components/discovery.kubernetes/?pg=blog&plcmt=body-txt) 和 [discovery.relabel](https://grafana.com/docs/agent/v0.31/flow/reference/components/discovery.relabel/?pg=blog&plcmt=body-txt)，自动发现并抓取 Kubernetes Pod 的 profiles。
 
 ```
 discovery.kubernetes "phlare_kubernetes" {
@@ -120,11 +120,11 @@ phlare.scrape "default" {
 
 今后 Grafana Agent 将成为 Grafana Phlare 的默认 agent，我们也计划在未来实现更多 profiling 特性。
 
-想开始用持续性能分析，可以看我们[最近关于 Grafana Phlare 的博客文章](/blog/2022/11/14/watch-how-to-get-started-with-grafana-phlare-for-continuous-profiling/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)！
+想开始用持续性能分析，可以看我们[最近关于 Grafana Phlare 的博客文章](https://grafana.com/blog/2022/11/14/watch-how-to-get-started-with-grafana-phlare-for-continuous-profiling/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)！
 
 ## 用 PrometheusRule CRD 配置 Grafana Mimir
 
-多亏了新的 [mimir.rules.kubernetes](/docs/agent/v0.31/flow/reference/components/mimir.rules.kubernetes/?pg=blog&plcmt=body-txt) Flow 组件，Grafana Agent 现在可以从 Prometheus Operator 的 [PrometheusRule CRD](https://prometheus-operator.dev/docs/operator/design/#prometheusrule) 自动发现 Kubernetes 资源，并把它们加载进 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 实例。一个 Agent 配置示例是这样的：
+多亏了新的 [mimir.rules.kubernetes](https://grafana.com/docs/agent/v0.31/flow/reference/components/mimir.rules.kubernetes/?pg=blog&plcmt=body-txt) Flow 组件，Grafana Agent 现在可以从 Prometheus Operator 的 [PrometheusRule CRD](https://prometheus-operator.dev/docs/operator/design/#prometheusrule) 自动发现 Kubernetes 资源，并把它们加载进 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 实例。一个 Agent 配置示例是这样的：
 
 ```
 mimir.rules.kubernetes "local" {
@@ -145,11 +145,11 @@ mimir.rules.kubernetes "local" {
 }
 ```
 
-[Prometheus Rules](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules) 允许用户预计算频繁需要、或者计算代价高昂的表达式，并把结果保存成一组新的时间序列。Grafana Mimir 在其 [ruler](/docs/mimir/latest/operators-guide/architecture/components/ruler/?pg=blog&plcmt=body-txt) 组件里支持这种 Rule 格式。这些规则随后既可以用于[告警](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)，也可以用来改善 [PromQL 查询](/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)的查询耗时。
+[Prometheus Rules](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/#recording-rules) 允许用户预计算频繁需要、或者计算代价高昂的表达式，并把结果保存成一组新的时间序列。Grafana Mimir 在其 [ruler](https://grafana.com/docs/mimir/latest/operators-guide/architecture/components/ruler/?pg=blog&plcmt=body-txt) 组件里支持这种 Rule 格式。这些规则随后既可以用于[告警](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)，也可以用来改善 [PromQL 查询](https://grafana.com/blog/2020/02/04/introduction-to-promql-the-prometheus-query-language/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)的查询耗时。
 
 ## 把 OpenTelemetry 格式的日志转换成 Grafana Loki 格式
 
-想通过 gRPC 接收 OpenTelemetry 日志数据，再把它送到 Loki 吗？随着 Grafana Agent v0.31 发布，这已经成为可能：新的 [otelcol.exporter.loki](/docs/agent/v0.31/flow/reference/components/otelcol.exporter.loki/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 组件可以把任意 OpenTelemetry 格式的日志转换成 Grafana Loki 格式，这样 Agent 就能把它们发给 Loki 实例，像这样：
+想通过 gRPC 接收 OpenTelemetry 日志数据，再把它送到 Loki 吗？随着 Grafana Agent v0.31 发布，这已经成为可能：新的 [otelcol.exporter.loki](https://grafana.com/docs/agent/v0.31/flow/reference/components/otelcol.exporter.loki/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text) 组件可以把任意 OpenTelemetry 格式的日志转换成 Grafana Loki 格式，这样 Agent 就能把它们发给 Loki 实例，像这样：
 
 ```
 otelcol.receiver.otlp "default" {
@@ -177,21 +177,20 @@ loki.write "local" {
 
 上面两条链路的组件连接关系如下：
 
-{{< figure src="/images/posts/grafana/1110-grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more/01-flow-graph.svg"
-    caption="Agent Flow 里的两条链路：上面是把 pprof profile 从 Kubernetes Pod 送进 Phlare，下面是把 OTLP 日志转成 Loki 格式写出；组件之间靠 forward_to / output 引用连线。" >}}
+![Agent Flow 里的两条链路：上面是把 pprof profile 从 Kubernetes Pod 送进 Phlare，下面是把 OTLP 日志转成 Loki 格式写出；组件之间靠 forward_to / output 引用连线。](/images/posts/grafana/1110-grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more/01-flow-graph.svg)
 
 ## 把 Grafana Loki 格式的日志转换成 OpenTelemetry 格式
 
-反方向的转换——从 Grafana Loki 格式转成 OpenTelemetry 格式——现在可以通过 [otelcol.receiver.loki](/docs/agent/v0.31/flow/reference/components/otelcol.receiver.loki/?pg=blog&plcmt=body-txt) 组件实现。这样一来，你可以先通过我们的任意 [loki.source.](/docs/agent/v0.31/flow/reference/components/?pg=blog&plcmt=body-txt) 组件摄取日志，再用 [loki.process](/docs/agent/v0.31/flow/reference/components/loki.process/?pg=blog&plcmt=body-txt) 处理，最后把它们发往 Grafana Loki 数据库、发往 OpenTelemetry 兼容的端点，或者两边都发。
+反方向的转换——从 Grafana Loki 格式转成 OpenTelemetry 格式——现在可以通过 [otelcol.receiver.loki](https://grafana.com/docs/agent/v0.31/flow/reference/components/otelcol.receiver.loki/?pg=blog&plcmt=body-txt) 组件实现。这样一来，你可以先通过我们的任意 [loki.source.](https://grafana.com/docs/agent/v0.31/flow/reference/components/?pg=blog&plcmt=body-txt) 组件摄取日志，再用 [loki.process](https://grafana.com/docs/agent/v0.31/flow/reference/components/loki.process/?pg=blog&plcmt=body-txt) 处理，最后把它们发往 Grafana Loki 数据库、发往 OpenTelemetry 兼容的端点，或者两边都发。
 
 ## 如何升级或开始使用 Grafana Agent
 
 如果你是 Grafana Agent 的新用户，有两种上手方式：
 
-1. Agent 的未来是 Grafana Agent Flow。它目前处于 beta，如果你想试试，可以先从 [Flow 文档](/docs/agent/v0.31/flow/getting_started/?pg=blog&plcmt=body-txt)开始，然后进入[教程](/docs/agent/v0.31/flow/tutorials/?pg=blog&plcmt=body-txt)。
-2. 想从 Agent 稳定（非 Flow）的部分开始，请看我们的[快速入门指南](/docs/agent/v0.31/set-up/quick-starts/?pg=blog&plcmt=body-txt)。
+1. Agent 的未来是 Grafana Agent Flow。它目前处于 beta，如果你想试试，可以先从 [Flow 文档](https://grafana.com/docs/agent/v0.31/flow/getting_started/?pg=blog&plcmt=body-txt)开始，然后进入[教程](https://grafana.com/docs/agent/v0.31/flow/tutorials/?pg=blog&plcmt=body-txt)。
+2. 想从 Agent 稳定（非 Flow）的部分开始，请看我们的[快速入门指南](https://grafana.com/docs/agent/v0.31/set-up/quick-starts/?pg=blog&plcmt=body-txt)。
 
-v0.31.0 的完整新特性列表见 GitHub 上的[发布说明](https://github.com/grafana/agent/releases/tag/v0.31.0-rc.0)。已废弃特性和破坏性变更的清单，可以直接看文档里的 [Agent 升级指南](/docs/agent/v0.31/upgrade-guide/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)。
+v0.31.0 的完整新特性列表见 GitHub 上的[发布说明](https://github.com/grafana/agent/releases/tag/v0.31.0-rc.0)。已废弃特性和破坏性变更的清单，可以直接看文档里的 [Agent 升级指南](https://grafana.com/docs/agent/v0.31/upgrade-guide/?pg=grafana-agent-v0-31-release-new-helm-chart-flow-support-for-grafana-phlare-and-more&plcmt=in-text)。
 
 我们随时乐意与社区交流！可以通过以下任一渠道联系我们：
 
@@ -199,7 +198,7 @@ v0.31.0 的完整新特性列表见 GitHub 上的[发布说明](https://github.c
 - 下一次在 Google Meet 上举行的[社区电话会议](https://docs.google.com/document/d/1TqaZD1JPfNadZ4V81OCBPCG_TksDYGlNlGdMnTWUSpo/edit)
 - 我们 GitHub 仓库的 [issues](https://github.com/grafana/agent/issues) 或 [discussions](https://github.com/grafana/agent/discussions) 区
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 与仪表盘最便捷的方式。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

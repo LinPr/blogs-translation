@@ -56,8 +56,7 @@ Netris 软件还会在 VPC 网关之间、以及 VPC 网关朝向交换机 fabri
 
 下图对比这两类服务的高可用方式：
 
-{{< figure src="/images/posts/cncf/567-under-the-hood-of-fault-tolerant-private-cloud-network-part-2-the-how/01-service-ha.svg"
-    caption="同一套 VPC 网关上的两类服务：ACL / DNAT / L4 LB 无连接跟踪，所有网关同时服务（active/active）；SNAT 需要 conntrack，靠 BGP 通告选出一台 active 主，其余网关按通告转发。" >}}
+![同一套 VPC 网关上的两类服务：ACL / DNAT / L4 LB 无连接跟踪，所有网关同时服务（active/active）；SNAT 需要 conntrack，靠 BGP 通告选出一台 active 主，其余网关按通告转发。](/images/posts/cncf/567-under-the-hood-of-fault-tolerant-private-cloud-network-part-2-the-how/01-service-ha.svg)
 
 ### 传统 VRRP 太老派了，但我们有一个非传统的用法
 
@@ -97,8 +96,7 @@ Netris 会在所有网络到网络的链路上自动配置 BGP，依靠 BGP mult
 
 下图把这些冗余机制按层归位：
 
-{{< figure src="/images/posts/cncf/567-under-the-hood-of-fault-tolerant-private-cloud-network-part-2-the-how/02-ha-layers.svg"
-    caption="容错私有云的冗余落点：上游与 fabric 之间靠 BGP multipath + BFD，默认网关下沉到每台交换机（anycast），服务器侧可选 EVPN-MH、LACP 多归 LAG 或 L3 ROH。" >}}
+![容错私有云的冗余落点：上游与 fabric 之间靠 BGP multipath + BFD，默认网关下沉到每台交换机（anycast），服务器侧可选 EVPN-MH、LACP 多归 LAG 或 L3 ROH。](/images/posts/cncf/567-under-the-hood-of-fault-tolerant-private-cloud-network-part-2-the-how/02-ha-layers.svg)
 
 ### 结论
 

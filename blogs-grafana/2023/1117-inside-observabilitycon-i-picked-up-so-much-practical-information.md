@@ -25,21 +25,21 @@
 
 > 💡 **译注**：这篇文章属于「用户证言」类内容，读的时候要留意它的立场：它出现在 Grafana Labs 官方博客上，天然带有推广属性。它的信息价值不在于结论「值得去」，而在于作者描述的具体收益路径——workshop 的动手密度、演讲回放的可复用性、以及会后还能继续提问的人脉。这三条是可以迁移到自己团队评估任何技术会议的标准。
 
-我一直对厂商活动抱有戒心。以我的经验，它们大多是营销宣讲，几乎或完全没有能应用到自己场景的内容。尽管如此，去年我还是说服经理让我去参加 [ObservabilityCON 2022](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)，看看能学到什么。我的期望是能拿到一些实用知识，回到工作岗位就能立刻用上。（剧透：我确实拿到了！）
+我一直对厂商活动抱有戒心。以我的经验，它们大多是营销宣讲，几乎或完全没有能应用到自己场景的内容。尽管如此，去年我还是说服经理让我去参加 [ObservabilityCON 2022](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)，看看能学到什么。我的期望是能拿到一些实用知识，回到工作岗位就能立刻用上。（剧透：我确实拿到了！）
 
 ## 我的可观测性历程
 
-过去几年我一直在学习可观测性——我大概在 2020 年发现了 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)，从那以后一直在用。工作中，我的职责之一是向业务和技术决策者提供关于基础设施的指标。如果基础设施表现不好，我们就会失去竞争优势（甚至更糟），所以我们必须在小问题变成大问题之前就发现它。
+过去几年我一直在学习可观测性——我大概在 2020 年发现了 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)，从那以后一直在用。工作中，我的职责之一是向业务和技术决策者提供关于基础设施的指标。如果基础设施表现不好，我们就会失去竞争优势（甚至更糟），所以我们必须在小问题变成大问题之前就发现它。
 
 为了更高效地监控基础设施，我几乎把手头所有事情都自动化了。公司有一些开源工具，包括 Grafana，它们在采集信息、为交换机或服务器这类具体组件提供时间序列视图方面相当不错。基于这些数据，我利用各个应用提供的 REST API 写利用率报告和告警。
 
 一切都还不错，直到我意识到：我在重复地写脚本，并且花越来越多时间为自己本来用来「自动化基础设施监控」的工具编写部署代码。拉其他团队成员参与这些工具的维护或改进也很费时间，而且我还得写越来越多的代码，把告警和报告接到邮件、聊天这类投递渠道上。
 
-找到 Grafana 之后，我做的第一件事就是尝试接入其他数据源。我很快发现，把数据集中到一个地方有多容易——在那里我可以利用多种展示层，让团队其他人也能看到。接着我开始用[告警机制](/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=inside-observabilitycon-i-picked-up-so-much-practical-information&plcmt=in-text)，然后就被它征服了。我不仅能替换掉所有自研告警，还能用其他事件去丰富它们，甚至几乎不费力气就能把它们投递到多个目的地。
+找到 Grafana 之后，我做的第一件事就是尝试接入其他数据源。我很快发现，把数据集中到一个地方有多容易——在那里我可以利用多种展示层，让团队其他人也能看到。接着我开始用[告警机制](https://grafana.com/blog/2022/06/14/grafana-alerting-explore-our-latest-updates-in-grafana-9/?pg=inside-observabilitycon-i-picked-up-so-much-practical-information&plcmt=in-text)，然后就被它征服了。我不仅能替换掉所有自研告警，还能用其他事件去丰富它们，甚至几乎不费力气就能把它们投递到多个目的地。
 
 在公司里，我不是唯一一个用上 Grafana 的人。我在业务侧的同事同样需要摄取和分析数据，以便制定最有竞争力的策略。那需要同一份数据的多个视图、回归测试和细致的分析，而 Grafana 帮他们把这些都做到了。
 
-我是在读 Grafana 的[教程](/tutorials/?pg=blog&plcmt=body-txt)和[文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、并参与一个关于该产品的线上论坛时，偶然看到 ObservabilityCON 的信息的。能与为 Grafana 生态做贡献的开发者、以及其他同样在使用它的业内人士当面交流，了解他们基础设施的运行特性，这个可能性让我很兴奋。
+我是在读 Grafana 的[教程](https://grafana.com/tutorials/?pg=blog&plcmt=body-txt)和[文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、并参与一个关于该产品的线上论坛时，偶然看到 ObservabilityCON 的信息的。能与为 Grafana 生态做贡献的开发者、以及其他同样在使用它的业内人士当面交流，了解他们基础设施的运行特性，这个可能性让我很兴奋。
 
 ## 我的 ObservabilityCON 2022 之行
 
@@ -47,11 +47,11 @@
 
 ### 会前 workshop
 
-第一天我参加了「Alerting 入门」workshop。它非常实用，用定义清晰的任务把我们带进 [Grafana Alerting](/products/alerting/?pg=blog&plcmt=body-txt) 框架。它还涵盖了扩展性和告警优化技巧（比如借助 [Grafana Mimir](/oss/mimir/?pg=blog&plcmt=body-txt)）这类主题。讲师是 Grafana Labs 的 Edwin Gonzalez，他对所有内容都非常精通，还能就教程未直接覆盖的主题提供额外信息（例如用 Go 写告警模板）。我觉得这个 workshop 非常令人满意，而且我惊讶于我们在这么短的时间里覆盖了这么多内容——通常实验课的时间永远都不够！
+第一天我参加了「Alerting 入门」workshop。它非常实用，用定义清晰的任务把我们带进 [Grafana Alerting](https://grafana.com/products/alerting/?pg=blog&plcmt=body-txt) 框架。它还涵盖了扩展性和告警优化技巧（比如借助 [Grafana Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt)）这类主题。讲师是 Grafana Labs 的 Edwin Gonzalez，他对所有内容都非常精通，还能就教程未直接覆盖的主题提供额外信息（例如用 Go 写告警模板）。我觉得这个 workshop 非常令人满意，而且我惊讶于我们在这么短的时间里覆盖了这么多内容——通常实验课的时间永远都不够！
 
 ### 客户演讲
 
-ObservabilityCON 第二天的议程非常有用。我喜欢看其他公司怎么用 Grafana，尤其是在和我相同的工作领域。我发现他们的历程与我相似，也给了我一些关于未来投入方向的想法。演讲质量相当不错，而且 Grafana 事后[把演讲放到网上按需提供](/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)，这是一个加分项——它让没参会的同事也能看到。
+ObservabilityCON 第二天的议程非常有用。我喜欢看其他公司怎么用 Grafana，尤其是在和我相同的工作领域。我发现他们的历程与我相似，也给了我一些关于未来投入方向的想法。演讲质量相当不错，而且 Grafana 事后[把演讲放到网上按需提供](https://grafana.com/about/events/observabilitycon/2022/?pg=blog&plcmt=body-txt)，这是一个加分项——它让没参会的同事也能看到。
 
 ### Grafana Labs 主导的 demo 与现场演示
 
@@ -65,7 +65,7 @@ ObservabilityCON 第二天的议程非常有用。我喜欢看其他公司怎么
 
 参加 ObservabilityCON 最终被证明是个明智的决定。我非常享受这场会议，而且内容对我这样的 Grafana 用户确实相关。你能看出 Grafana Labs 的人努力把它做成一种体验：既能提升你的实操能力，也让你更清楚下一步该改进什么。如果可以，我强烈推荐参加一场 ObservabilityCON。至于我，肯定会再去的。因为现在我知道它提供什么了，在未来的活动上我能把时间利用得更充分。
 
-*我们正把 ObservabilityCON 带到你附近的城市！了解更多关于 [ObservabilityCON on the Road](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 的信息——这是 Grafana Labs 将在世界各地举办的一系列线下活动，把开源可观测性社区聚在一起。*
+*我们正把 ObservabilityCON 带到你附近的城市！了解更多关于 [ObservabilityCON on the Road](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt) 的信息——这是 Grafana Labs 将在世界各地举办的一系列线下活动，把开源可观测性社区聚在一起。*
 
 ---
 

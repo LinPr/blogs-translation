@@ -130,7 +130,7 @@ PARTITION BY toStartOfMonth(started_at)
 ORDER BY (id, updated_at)
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0661-monitor-github-action-workflow-job-queues/01-flow.svg" caption="作业事件的采集与分析链路：webhook 每次状态变化插一行，Lambda 原样写入 MergeTree，直到查询时才用 argMax 把同一个 job 的多条事件收敛成当前状态。" >}}
+![作业事件的采集与分析链路：webhook 每次状态变化插一行，Lambda 原样写入 MergeTree，直到查询时才用 argMax 把同一个 job 的多条事件收敛成当前状态。](/images/posts/clickhouse/blog-0661-monitor-github-action-workflow-job-queues/01-flow.svg)
 
 ### 结果
 
@@ -147,7 +147,7 @@ GROUP BY hour
 ORDER BY hour ASC
 ```
 
-![jobs_queued_or_waiting.png](/uploads/jobs_queued_or_waiting_744bce346a.png)
+![jobs_queued_or_waiting.png](https://clickhouse.com/uploads/jobs_queued_or_waiting_744bce346a.png)
 
 一个更有意思的查询是：按一天中的时段展示作业在队列里花费的总时长。这里我们一并给出平均值、最大值和第 90 百分位：
 
@@ -165,7 +165,7 @@ SELECT max(time_spent) as max_time_spent, avg(time_spent) as avg_time_spent, qua
 ) GROUP BY hour ORDER BY hour ASC
 ```
 
-![time_in_queue.png](/uploads/time_in_queue_6571bb664d.png)
+![time_in_queue.png](https://clickhouse.com/uploads/time_in_queue_6571bb664d.png)
 
 最后，再多加一点复杂度，我们就能看到 self-managed GitHub runner 当前的 ClickHouse 队列大小：
 

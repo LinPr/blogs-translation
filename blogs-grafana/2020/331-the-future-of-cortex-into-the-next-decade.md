@@ -20,7 +20,7 @@
 
 ---
 
-Cortex 项目是一个可水平扩展的 [Prometheus](/oss/prometheus/?pg=the-future-of-cortex-into-the-next-decade&plcmt=in-text) 实现，也是 CNCF 项目，它已经三年多了，丝毫没有放缓的迹象。眼下 Cortex 里有很多事情在同时推进，但有时并不清楚我们为什么要做这些事。所以我想给 Cortex 社区——以及更广泛的 Prometheus 社区——一些关于我们意图的说明，尤其是与 [Thanos 项目](https://thanos.io/) 相关的那部分。
+Cortex 项目是一个可水平扩展的 [Prometheus](https://grafana.com/oss/prometheus/?pg=the-future-of-cortex-into-the-next-decade&plcmt=in-text) 实现，也是 CNCF 项目，它已经三年多了，丝毫没有放缓的迹象。眼下 Cortex 里有很多事情在同时推进，但有时并不清楚我们为什么要做这些事。所以我想给 Cortex 社区——以及更广泛的 Prometheus 社区——一些关于我们意图的说明，尤其是与 [Thanos 项目](https://thanos.io/) 相关的那部分。
 
 ## 一点背景
 
@@ -36,7 +36,7 @@ Prometheus 默认保留 15 天，超过 15 天的数据会被删除。这个设�
 
 Prometheus 是单节点系统，扩展它的方式是功能分片（大致可以理解为每个团队拿到自己的一对 Prometheus）。由于 Prometheus 必须靠近它所监控的系统，每个不同的集群都需要一对不同的 Prometheus。这虽然能工作，但没有一种无缝且高效的方式把两个不同 Prometheus 服务器的数据合并起来。
 
-外面有很多方案试图解决这两个问题，但最认真的竞争者（我完全没有偏见 :P）是 Thanos 和 Cortex。两者目标非常相似，最初的作者和维护者都是 Prometheus 的维护者，但它们走的是截然不同的路线。Thanos 用户更多、更易用，而 Cortex 存在时间更长、被用在更大的集群里。更重要的是，Cortex 经历了 18 个月以上的严格性能改进冲刺，这让它在大查询上极快。（更深入的比较见博文[《两个家族，同样尊贵：Cortex 与 Thanos》](/blog/2019/11/21/promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/?pg=the-future-of-cortex-into-the-next-decade&plcmt=in-text)。）
+外面有很多方案试图解决这两个问题，但最认真的竞争者（我完全没有偏见 :P）是 Thanos 和 Cortex。两者目标非常相似，最初的作者和维护者都是 Prometheus 的维护者，但它们走的是截然不同的路线。Thanos 用户更多、更易用，而 Cortex 存在时间更长、被用在更大的集群里。更重要的是，Cortex 经历了 18 个月以上的严格性能改进冲刺，这让它在大查询上极快。（更深入的比较见博文[《两个家族，同样尊贵：Cortex 与 Thanos》](https://grafana.com/blog/2019/11/21/promcon-recap-two-households-both-alike-in-dignity-cortex-and-thanos/?pg=the-future-of-cortex-into-the-next-decade&plcmt=in-text)。）
 
 > 💡 **译注**：为什么「15 天保留期」这件事不能靠改个默认值解决？Prometheus 的保留期是从命令行参数和配置读取的，但它同时影响着 WAL 大小、block 压缩策略和磁盘水位告警的默认阈值——这些行为被大量部署脚本、Helm chart 和运维手册当作既定事实。改默认值会让所有依赖「15 天后自动清理」的容量规划失效，磁盘可能在升级后一周内被写满，所以官方宁可把它留到 3.0 的 breaking change 窗口。这也是长期存储必须外置、而不能指望 Prometheus 自己解决的根因。
 
@@ -50,7 +50,7 @@ Cortex 更适合那些想为内部团队提供集中式监控体验的企业。�
 
 这种集中化让组织能够通过专注与领域专长建立「卓越中心」。懂 Prometheus 的人可以负责指标基础设施，而不是把维护负担摊到组织里的每个团队。相比之下，在「每个团队一套 Prometheus」的模式下，中央运维团队得不断为新旧多套 Prometheus 做资源分配、调优、升级，还得访问不同集群里的不同 Prometheus 才能取出用量统计。我认为 Cortex 是帮助这些企业把整个机群迁移到 Prometheus 的关键，而上面这个例子是大多数采用者的主要用例，而不只是简单的长期存储。
 
-{{< figure src="/images/posts/grafana/331-the-future-of-cortex-into-the-next-decade/01-positioning.svg" caption="Cortex 与 Thanos 的分工：两者要解决的问题相同，差别在运维复杂度与规模上限——只补长期存储的团队用 Thanos 就够了，25M+ series 且需要集中多租户供给的企业才轮到 Cortex。" >}}
+![Cortex 与 Thanos 的分工：两者要解决的问题相同，差别在运维复杂度与规模上限——只补长期存储的团队用 Thanos 就够了，25M+ series 且需要集中多租户供给的企业才轮到 Cortex。](/images/posts/grafana/331-the-future-of-cortex-into-the-next-decade/01-positioning.svg)
 
 ## 缺失的部分
 

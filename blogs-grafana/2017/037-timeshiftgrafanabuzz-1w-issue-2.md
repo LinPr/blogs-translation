@@ -28,7 +28,7 @@
 
 ## 来自博客圈
 
-- [**用 Prometheus 和 Grafana 监控 MariaDB 服务器**](https://medium.com/bitnami-perspectives/monitoring-a-mariadb-server-using-prometheus-and-grafana-5ee3d1c5360e)：Sameer 在这篇里讲了给一个现成的 chart（这里是 MariaDB）加上 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text) 端点、再用 Grafana 监控其性能的完整过程。
+- [**用 Prometheus 和 Grafana 监控 MariaDB 服务器**](https://medium.com/bitnami-perspectives/monitoring-a-mariadb-server-using-prometheus-and-grafana-5ee3d1c5360e)：Sameer 在这篇里讲了给一个现成的 chart（这里是 MariaDB）加上 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text) 端点、再用 Grafana 监控其性能的完整过程。
 - [**用 Telegraf、InfluxDB 和 Grafana 监控 Docker**](https://aperogeek.fr/monitoring-docker-with-telegraf-influxdb-and-grafana/)：快速过一遍如何用 Telegraf 采集容器指标、存进 InfluxDB、再在 Grafana 里出图。
 - [**用 Hawkular OpenShift Agent 监控 OpenShift 上的微服务**](http://www.hawkular.org/blog/2017/01/17/obst-hosa.html)：Hawkular 项目推出了 Hawkular OpenShift Agent（HOSA），它以基础设施级组件的形式部署在 OpenShift 中。HOSA 运行在每个节点上，监控该节点上的 pod，并把采集到的指标发送给 Hawkular-Metrics。
 - [**监控 NiFi —— Ambari 与 Grafana**](https://pierrevillard.com/2017/05/16/monitoring-nifi-ambari-grafana/)：Apache NiFi 系列文章中的一篇，讨论如何用 Ambari Metrics 配合 Grafana 改进 NiFi 的监控。
@@ -37,13 +37,13 @@
 
 下图把这六篇里出现过的三条典型链路并排画出来——它们看起来不同，区别其实只在中间那段：
 
-{{< figure src="/images/posts/grafana/037-timeshiftgrafanabuzz-1w-issue-2/01-three-stacks.svg" caption="本期六篇实践可归纳为三条链路：Prometheus 主动拉取 exporter、Telegraf 推送进 InfluxDB、HOSA 以节点级 agent 写入 Hawkular-Metrics；对 Grafana 来说三者都只是一个 datasource。" >}}
+![本期六篇实践可归纳为三条链路：Prometheus 主动拉取 exporter、Telegraf 推送进 InfluxDB、HOSA 以节点级 agent 写入 Hawkular-Metrics；对 Grafana 来说三者都只是一个 datasource。](/images/posts/grafana/037-timeshiftgrafanabuzz-1w-issue-2/01-three-stacks.svg)
 
 > 💡 **译注**：pull 与 push 的差别不只是方向。Prometheus 属于 pull：它按 scrape interval 主动去抓，因此「目标是否活着」本身就是一条免费得到的指标（`up`），采集端不需要知道 Prometheus 在哪，加一台 Prometheus 也不用改 exporter 配置；代价是网络策略要放行入向流量，短命任务（几秒就结束的 job）容易抓不到，所以后来才有了 Pushgateway 这个补丁。Telegraf 属于 push：agent 知道后端地址，短命任务与 NAT 后面的设备都能报上来，但后端挂了 agent 只能先缓存，而且「目标消失」和「目标正常」在数据上区分不出来。这一期六篇文章的采样方式刚好覆盖了这两条路线的典型场景。
 
 ## 插件与仪表盘
 
-我们很高兴地看到，自从 Grafana v3 推出新的可插拔架构以来，插件安装量已经超过 100,000 次。你可以在自己的自建环境或 Hosted Grafana 实例里，从[官网](/plugins?utm_source=blog&utm_campaign=timeshift_2&pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text)发现并安装插件。下面是一些最近新增和更新的插件。
+我们很高兴地看到，自从 Grafana v3 推出新的可插拔架构以来，插件安装量已经超过 100,000 次。你可以在自己的自建环境或 Hosted Grafana 实例里，从[官网](https://grafana.com/plugins?utm_source=blog&utm_campaign=timeshift_2&pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text)发现并安装插件。下面是一些最近新增和更新的插件。
 
 - **SimpleJson**：SimpleJson 是一个通用的后端数据源，是许多 Grafana 数据源插件的基础。它同时也是让任何应用直接通过 HTTP 把指标暴露给 Grafana 的一种机制。最新版本增加了 basic auth。
 - **NetXMS**：面向 NetXMS 开源监控系统的 Grafana 数据源。
@@ -54,7 +54,7 @@
 
 下图把本期六个插件按它们挂载的扩展点分开：
 
-{{< figure src="/images/posts/grafana/037-timeshiftgrafanabuzz-1w-issue-2/02-plugin-hooks.svg" caption="六个插件分属三类扩展点：SimpleJson 与 NetXMS 在服务端把查询翻译成后端协议，Discrete Panel、Alarm Box、Status Dot 注册新的可视化类型，GoogleCalendar 则是往时间轴写事件。" >}}
+![六个插件分属三类扩展点：SimpleJson 与 NetXMS 在服务端把查询翻译成后端协议，Discrete Panel、Alarm Box、Status Dot 注册新的可视化类型，GoogleCalendar 则是往时间轴写事件。](/images/posts/grafana/037-timeshiftgrafanabuzz-1w-issue-2/02-plugin-hooks.svg)
 
 > 💡 **译注**：SimpleJson 这类「通用后端」插件的存在，说明 Grafana 的 datasource 接口抽象得足够干净——它不要求后端是时序数据库，只要求能返回「时间戳 + 数值」的序列。于是协议转换被推到了写插件的人身上，Grafana 自己不必为每个后端改代码。这也是为什么 2017 年前后 Grafana 的数据源数量能迅速膨胀：接一套新系统的工作量，从「改 Grafana 核心」降到「写一个返回 JSON 的 HTTP 服务」。代价是每个插件的查询能力参差不齐，有些只支持最简单的 `timeserie` 查询，聚合、变量、告警在它们身上都不完整。
 
@@ -72,7 +72,7 @@
 
 这一系列文章里有什么你特别想看到的内容吗？太长？太短？无聊得要命？告诉我们。可以在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_2&pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text)发帖。有你的帮助，我们才能把它做成一份真正有用的资源。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_2&pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_2&pg=timeshiftgrafanabuzz-1w-issue-2&plcmt=in-text)。
 
 ---
 

@@ -52,8 +52,7 @@
 
 下图是单个请求在各级服务间的传播过程：
 
-{{< figure src="/images/posts/cncf/1490-designing-end-to-end-ingress-request-tracing-for-multi-tenant-saas-platforms/01-trace-propagation.svg"
-    caption="一个 Trace ID 在入口层生成后原样流过所有服务；每个服务新建自己的 Span ID，并在下游调用时把当前 Span ID 作为父 Span ID 传下去，父子链构成的层级让运维者能看出请求是在哪一跳、哪一个环节失败的。" >}}
+![一个 Trace ID 在入口层生成后原样流过所有服务；每个服务新建自己的 Span ID，并在下游调用时把当前 Span ID 作为父 Span ID 传下去，父子链构成的层级让运维者能看出请求是在哪一跳、哪一个环节失败的。](/images/posts/cncf/1490-designing-end-to-end-ingress-request-tracing-for-multi-tenant-saas-platforms/01-trace-propagation.svg)
 
 *在上图中，单个 Trace ID 原样流过所有服务（认证、编排、数据层），代表客户请求的完整生命周期。每个服务创建自己的 Span ID；当服务 A 调用服务 B 时，它同时传递 Trace ID 和自己的 Span ID（服务 B 将其记录为父 span）。这个层级让运维者不仅能看到「请求失败了」，还能看到「是哪个服务、在序列中的哪个位置失败的」。*
 

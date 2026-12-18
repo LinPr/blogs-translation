@@ -95,8 +95,7 @@ Weave Policy Engine 让组织能够自动化安全、增强合规、加速部署
 
 下图示意策略在 GitOps 管道的哪些位置参与评估：
 
-{{< figure src="/images/posts/cncf/502-automated-security-in-gitops-pipelines-with-weave-policy-engine/01-policy-gates.svg"
-    caption="同一条 policy-as-code 策略可以在 CI 构建、Flux CD 同步与集群准入三个阶段复用：越靠左失败越早、修复成本越低，越靠右则越接近最终裁决。" >}}
+![同一条 policy-as-code 策略可以在 CI 构建、Flux CD 同步与集群准入三个阶段复用：越靠左失败越早、修复成本越低，越靠右则越接近最终裁决。](/images/posts/cncf/502-automated-security-in-gitops-pipelines-with-weave-policy-engine/01-policy-gates.svg)
 
 此外，Weave Policy Agent 提供了专门针对 Flux CD 应用的高级策略配置。它支持细粒度访问控制与租户感知策略，从而在多租户环境中实现隔离与合规。这确保安全策略被精确应用到 Flux CD 应用上，提供更细的控制粒度并降低未授权访问的风险。关于 Weave Policy Engine 的功能、能力与收益，可以看[这篇博客](https://www.weave.works/blog/weave-policy-engine-is-now-open-source)。
 

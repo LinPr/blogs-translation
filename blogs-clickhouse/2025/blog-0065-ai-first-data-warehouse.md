@@ -126,7 +126,7 @@ Anthropic 发布 Claude 3.5 Sonnet，随后是 Claude 3.7 和 4.0，标志着 LL
 | 数据仓库 | ClickHouse Cloud | 主分析数据库 |
 | 文档 | GitHub \+ 文件系统 | 业务词典、字段定义、流程文档 |
 
-{{< figure src="/images/posts/clickhouse/blog-0065-ai-first-data-warehouse/01-flow.svg" caption="一次提问的完整路径：LibreChat 收下问题交给 Claude，Claude 通过三个 MCP Server 分别取数据、取 DBT 模型与业务词典、取列字典，再把生成的 SQL 打到 ClickHouse Cloud 上执行，结果回到 UI 渲染成图表——MCP 这一层正是把「接数据库」变成「接上下文」的地方。" >}}
+![一次提问的完整路径：LibreChat 收下问题交给 Claude，Claude 通过三个 MCP Server 分别取数据、取 DBT 模型与业务词典、取列字典，再把生成的 SQL 打到 ClickHouse Cloud 上执行，结果回到 UI 渲染成图表——MCP 这一层正是把「接数据库」变成「接上下文」的地方。](/images/posts/clickhouse/blog-0065-ai-first-data-warehouse/01-flow.svg)
 
 ### 安全与隐私考量
 

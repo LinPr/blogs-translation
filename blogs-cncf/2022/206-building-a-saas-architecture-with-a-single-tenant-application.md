@@ -97,8 +97,7 @@ Provisioning Server 是整个 Cloud 架构的大脑，或者说指挥控制中�
 
 下图是三个组件与两类集群的关系：
 
-{{< figure src="/images/posts/cncf/206-building-a-saas-architecture-with-a-single-tenant-application/01-cloud-architecture.svg"
-    caption="注册请求进入 Customer Web Server 后，由 Provisioning Server 在某个应用集群里创建 installation，Operator 再把 installation 翻译成该集群内的实际 Kubernetes 资源；CnC 集群只承载控制面。" >}}
+![注册请求进入 Customer Web Server 后，由 Provisioning Server 在某个应用集群里创建 installation，Operator 再把 installation 翻译成该集群内的实际 Kubernetes 资源；CnC 集群只承载控制面。](/images/posts/cncf/206-building-a-saas-architecture-with-a-single-tenant-application/01-cloud-architecture.svg)
 
 ## 基础设施
 

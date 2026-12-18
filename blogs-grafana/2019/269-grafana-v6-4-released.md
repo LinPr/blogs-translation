@@ -68,15 +68,15 @@ logs 面板用来显示支持日志的数据源返回的日志行，例如 Elast
 
 ## Data Links 改进
 
-Grafana 6.3 引入了创建 [Data Links](/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=grafana-v6-4-released&plcmt=in-text) 的新方式。Grafana 6.4 改进了 Data Links，并把它加到了 Gauge 与 Bar Gauge 面板里。
+Grafana 6.3 引入了创建 [Data Links](https://grafana.com/blog/2019/08/27/new-in-grafana-6.3-easy-to-use-data-links/?pg=grafana-v6-4-released&plcmt=in-text) 的新方式。Grafana 6.4 改进了 Data Links，并把它加到了 Gauge 与 Bar Gauge 面板里。
 
 有了 Data Links，你可以定义指向其他 dashboard 与系统的动态链接。链接现在可以引用模板变量，也可以引用查询结果，比如 series 名与标签、字段名、值和时间。
 
-关于 Data Links 及其用法，详见[文档](/docs/features/panels/graph/?pg=grafana-v6-4-released&plcmt=in-text#data-link)。
+关于 Data Links 及其用法，详见[文档](https://grafana.com/docs/features/panels/graph/?pg=grafana-v6-4-released&plcmt=in-text#data-link)。
 
 ## 用 series override 把常量变成一条线
 
-有些 graph 查询结果每个 series 只有一个数据点，但可以借助 [series overrides](/features/panels/graph/?pg=grafana-v6-4-released&plcmt=in-text#series-overrides) 在 graph 面板里显示出来。要让一条水平线穿过该数据点的 Y 值、横跨整张图，加一个 series override 并选择 `Transform > constant`。
+有些 graph 查询结果每个 series 只有一个数据点，但可以借助 [series overrides](https://grafana.com/features/panels/graph/?pg=grafana-v6-4-released&plcmt=in-text#series-overrides) 在 graph 面板里显示出来。要让一条水平线穿过该数据点的 Y 值、横跨整张图，加一个 series override 并选择 `Transform > constant`。
 
 ## 在面板之间共享查询结果
 
@@ -84,7 +84,7 @@ Grafana 6.4 延续了 6.3 开始的工作：构建一套能支撑健壮分析与
 
 所有这一切解锁的第一个新功能，就是面板之间可以共享查询结果。举例来说，如果你有一个昂贵的查询，可以把同一份结果同时可视化成 graph、table 和 singlestat 面板。要复用另一个面板的查询结果，把数据源选成 `-- Dashboard --`，然后选择那个面板。
 
-为了让共享查询结果更强大，我们还引入了一个 transform 步骤，让你可以只选取查询结果中的特定部分再做变换。这个新的 transform 功能处于 [alpha](/docs/installation/configuration/?pg=grafana-v6-4-released&plcmt=in-text#enable-alpha) 状态，必须在配置文件里启用。
+为了让共享查询结果更强大，我们还引入了一个 transform 步骤，让你可以只选取查询结果中的特定部分再做变换。这个新的 transform 功能处于 [alpha](https://grafana.com/docs/installation/configuration/?pg=grafana-v6-4-released&plcmt=in-text#enable-alpha) 状态，必须在配置文件里启用。
 
 我们的主数据模型 DataFrame 现在采用[列式](https://en.wikipedia.org/wiki/Column-oriented_DBMS)布局，这会让前端处理更容易。DataSource 查询接口也做了更新，以便更好地支持流式：结果现在可以返回 `Promise<result>`，也可以返回 `Observable<result>`。关于实时数据流，未来还会有更多，敬请关注！
 
@@ -100,7 +100,7 @@ Grafana 6.4 延续了 6.3 开始的工作：构建一套能支撑健壮分析与
 
 用于渲染 dashboard 与面板图像的 [PhantomJS](https://phantomjs.org/) 已被标记为弃用，并将在未来的 Grafana 版本中移除。从现在起，如果 Grafana 启动时检测到 PhantomJS 在用，就会打印一条弃用警告。
 
-请考虑从 PhantomJS 迁移到 [Grafana Image Renderer 插件](/grafana/plugins/grafana-image-renderer?pg=grafana-v6-4-released&plcmt=in-text)。
+请考虑从 PhantomJS 迁移到 [Grafana Image Renderer 插件](https://grafana.com/grafana/plugins/grafana-image-renderer?pg=grafana-v6-4-released&plcmt=in-text)。
 
 ## 基于 Alpine 的 Docker 镜像
 
@@ -114,7 +114,7 @@ Grafana 的 Docker 镜像现在基于 Alpine 3.10，并且在扫描镜像安全�
 
 该功能目前仅限 Grafana Server Admin 使用。
 
-关于这个新功能的用法，请参考[指南](/docs/auth/ldap/?pg=grafana-v6-4-released&plcmt=in-text#ldap-debug-view)。
+关于这个新功能的用法，请参考[指南](https://grafana.com/docs/auth/ldap/?pg=grafana-v6-4-released&plcmt=in-text#ldap-debug-view)。
 
 ## Grafana Enterprise
 
@@ -130,11 +130,11 @@ Grafana 的 Docker 镜像现在基于 Alpine 3.10，并且在扫描镜像安全�
 
 GitLab OAuth 获得了 Team Sync 支持，从而可以把你的 GitLab Group 与 Grafana 里的 Team 同步起来。
 
-[进一步了解 Team Sync](/docs/auth/team-sync/?pg=grafana-v6-4-released&plcmt=in-text)。
+[进一步了解 Team Sync](https://grafana.com/docs/auth/team-sync/?pg=grafana-v6-4-released&plcmt=in-text)。
 
 ## 升级
 
-参见[升级说明](/docs/installation/upgrading/?pg=grafana-v6-4-released&plcmt=in-text#upgrading-to-v6-4)。
+参见[升级说明](https://grafana.com/docs/installation/upgrading/?pg=grafana-v6-4-released&plcmt=in-text#upgrading-to-v6-4)。
 
 ## 变更日志
 
@@ -142,7 +142,7 @@ GitLab OAuth 获得了 Team Sync 支持，从而可以把你的 GitLab Group 与
 
 ## 下载
 
-前往[下载页](/grafana/download?utm_source=blog&utm_campaign=v64&pg=grafana-v6-4-released&plcmt=in-text)获取下载链接与说明。
+前往[下载页](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v64&pg=grafana-v6-4-released&plcmt=in-text)获取下载链接与说明。
 
 ## 致谢
 

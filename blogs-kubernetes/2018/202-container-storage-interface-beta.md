@@ -41,7 +41,7 @@ Kubernetes 的 CSI 实现进入 beta 还意味着：
 
 - Kubernetes 兼容 CSI spec 的 [v0.2](https://github.com/container-storage-interface/spec/releases/tag/v0.2.0)（不再是 [v0.1](https://github.com/container-storage-interface/spec/releases/tag/v0.1.0)）
   - CSI spec v0.1 与 v0.2 之间存在破坏性变更，因此现有 CSI 驱动必须先更新为兼容 0.2，才能在 Kubernetes 1.10.0+ 上使用。
-- [挂载传播（mount propagation）](/docs/concepts/storage/volumes/#mount-propagation)也进入了 beta。该特性允许容器与宿主机之间双向挂载，是容器化 CSI 驱动的必要条件。
+- [挂载传播（mount propagation）](https://kubernetes.io/docs/concepts/storage/volumes/#mount-propagation)也进入了 beta。该特性允许容器与宿主机之间双向挂载，是容器化 CSI 驱动的必要条件。
 - Kubernetes 的 `VolumeAttachment` 对象在 v1.9 中引入于 storage v1alpha1 group，现在被加入 storage v1beta1 group。
 - Kubernetes 的 `CSIPersistentVolumeSource` 对象已提升为 beta。
   同时为 `CSIPersistentVolumeSource` 对象新增了 `VolumeAttributes` 字段（在 alpha 阶段，这些信息是通过 annotation 传递的）。
@@ -108,8 +108,7 @@ spec:
 
 下图是这条动态供给链路：
 
-{{< figure src="/images/posts/kubernetes/202-container-storage-interface-beta/02-dynamic-provisioning.svg"
-    caption="动态供给：PVC 通过 StorageClass 指名 provisioner，external-provisioner 代 Kubernetes 调用驱动的 CreateVolume，再自动创建 PV 并完成绑定。" >}}
+![动态供给：PVC 通过 StorageClass 指名 provisioner，external-provisioner 代 Kubernetes 调用驱动的 CreateVolume，再自动创建 PV 并完成绑定。](/images/posts/kubernetes/202-container-storage-interface-beta/02-dynamic-provisioning.svg)
 
 ### 预置卷
 
@@ -170,8 +169,7 @@ spec:
 
 下图是这三步的分工：
 
-{{< figure src="/images/posts/kubernetes/202-container-storage-interface-beta/03-attach-mount.svg"
-    caption="从调度到可用：attach 发生在 controller 侧（对应 VolumeAttachment），stage 与 publish 发生在节点侧，最后由 kubelet 把挂载点 bind mount 进容器。" >}}
+![从调度到可用：attach 发生在 controller 侧（对应 VolumeAttachment），stage 与 publish 发生在节点侧，最后由 kubelet 把挂载点 bind mount 进容器。](/images/posts/kubernetes/202-container-storage-interface-beta/03-attach-mount.svg)
 
 更多细节请参阅 CSI 实现的[设计文档](https://github.com/kubernetes/community/blob/master/contributors/design-proposals/storage/container-storage-interface.md)与[文档](https://kubernetes-csi.github.io/)。
 
@@ -190,14 +188,13 @@ Kubernetes 上的 CSI 卷驱动部署必须满足一些[最低要求](https://gi
 - [driver-registrar](https://github.com/kubernetes-csi/driver-registrar)
   - 把 CSI 驱动注册到 kubelet（未来），并把驱动自定义的 `NodeId`（通过对 CSI endpoint 调用 `GetNodeID` 取得）加到 Kubernetes Node API 对象的 annotation 上
 - [livenessprobe](https://github.com/kubernetes-csi/livenessprobe)
-  - 可以放进 CSI 插件 Pod，以启用 [Kubernetes Liveness Probe](/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/) 机制
+  - 可以放进 CSI 插件 Pod，以启用 [Kubernetes Liveness Probe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/) 机制
 
 存储厂商可以用这些组件为自己的插件构建 Kubernetes 部署，同时让 CSI 驱动完全不需要感知 Kubernetes 的存在。
 
 下图是这四个 sidecar 各自的职责：
 
-{{< figure src="/images/posts/kubernetes/202-container-storage-interface-beta/01-csi-sidecars.svg"
-    caption="CSI 部署形态：sidecar 容器 watch 存储 API 对象，再翻译成对 CSI 驱动的 gRPC 调用；驱动本身只实现 CSI 规范，不引入任何 Kubernetes 依赖。" >}}
+![CSI 部署形态：sidecar 容器 watch 存储 API 对象，再翻译成对 CSI 驱动的 gRPC 调用；驱动本身只实现 CSI 规范，不引入任何 Kubernetes 依赖。](/images/posts/kubernetes/202-container-storage-interface-beta/01-csi-sidecars.svg)
 
 ## 在哪里可以找到 CSI 驱动？
 

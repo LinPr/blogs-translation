@@ -67,18 +67,18 @@ StorageObjectInUseProtection 特性现在已稳定，它会阻止删除[已绑�
 
 ## 可用性
 
-Kubernetes 1.11 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.11.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)。
+Kubernetes 1.11 已可在 [GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.11.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)。
 
-你也可以用 kubeadm 安装 1.11。1.11.0 会以 Deb 与 RPM 包的形式提供，可在 6 月 28 日左右通过 [Kubeadm 集群安装器](/docs/setup/independent/create-cluster-kubeadm/)安装。
+你也可以用 kubeadm 安装 1.11。1.11.0 会以 Deb 与 RPM 包的形式提供，可在 6 月 28 日左右通过 [Kubeadm 集群安装器](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/)安装。
 
 ## 4 天特性博客系列
 
 如果你想更深入地探索这些特性，请两周后回来看我们的「4 Days of Kubernetes」系列，我们会详细走读以下特性：
 
-- Day 1：[基于 IPVS 的集群内 Service 负载均衡正式 GA](/blog/2018/07/09/ipvs-based-in-cluster-load-balancing-deep-dive/)
-- Day 2：[CoreDNS 晋升正式可用](/blog/2018/07/10/coredns-ga-for-kubernetes-cluster-dns/)
-- Day 3：[Dynamic Kubelet Configuration 进入 beta](/blog/2018/07/11/dynamic-kubelet-configuration/)
-- Day 4：[使用 Kubernetes 调整 PersistentVolume 大小](/blog/2018/07/12/resizing-persistent-volumes-using-kubernetes/)
+- Day 1：[基于 IPVS 的集群内 Service 负载均衡正式 GA](https://kubernetes.io/blog/2018/07/09/ipvs-based-in-cluster-load-balancing-deep-dive/)
+- Day 2：[CoreDNS 晋升正式可用](https://kubernetes.io/blog/2018/07/10/coredns-ga-for-kubernetes-cluster-dns/)
+- Day 3：[Dynamic Kubelet Configuration 进入 beta](https://kubernetes.io/blog/2018/07/11/dynamic-kubelet-configuration/)
+- Day 4：[使用 Kubernetes 调整 PersistentVolume 大小](https://kubernetes.io/blog/2018/07/12/resizing-persistent-volumes-using-kubernetes/)
 
 ## 发布团队
 

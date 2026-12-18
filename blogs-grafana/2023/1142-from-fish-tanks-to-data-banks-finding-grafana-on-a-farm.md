@@ -24,7 +24,7 @@
 
 那是 2014 年，我刚拿到海洋生态学学位，脑子里觉得这是个好主意。当然，真正把它建起来并运营下去——严格说是一个鱼菜共生农场——比我预想的难太多了。
 
-这些事发生在另一段「工作人生」里，远在我以高级解决方案工程师的身份加入 Grafana Labs 之前，但并不早于我熟悉 [Grafana](/oss/grafana/)。事实上，Grafana 的监控能力在我管理和改进养殖技术的过程中扮演了重要角色。
+这些事发生在另一段「工作人生」里，远在我以高级解决方案工程师的身份加入 Grafana Labs 之前，但并不早于我熟悉 [Grafana](https://grafana.com/oss/grafana/)。事实上，Grafana 的监控能力在我管理和改进养殖技术的过程中扮演了重要角色。
 
 不过我有点讲快了。首先我想告诉你的是，我在建农场这几年经历的起起落落，以及它最终如何把我引向 Grafana。我想说明我在农场学到的许多教训，如何在我做工程师的日子里帮到我，以及它如何在 Grafana Labs 这里完成闭环。
 
@@ -80,8 +80,7 @@ Aquaponics 是 aquaculture（养鱼）与 hydroponics（在水培介质中种菜
 
 下图是当年那套系统的形状：
 
-{{< figure src="/images/posts/grafana/1142-from-fish-tanks-to-data-banks-finding-grafana-on-a-farm/01-farm-stack.svg"
-    caption="农场监控链路：传感器经 Arduino / Raspberry Pi 采集，PubNub 汇总上报，写入中央服务器上的 PostgreSQL，最后由 Grafana 把多个数据源画在同一块看板上。" >}}
+![农场监控链路：传感器经 Arduino / Raspberry Pi 采集，PubNub 汇总上报，写入中央服务器上的 PostgreSQL，最后由 Grafana 把多个数据源画在同一块看板上。](/images/posts/grafana/1142-from-fish-tanks-to-data-banks-finding-grafana-on-a-farm/01-farm-stack.svg)
 
 ## 离开，再回来
 
@@ -95,7 +94,7 @@ Aquaponics 是 aquaculture（养鱼）与 hydroponics（在水培介质中种菜
 
 > 💡 **译注**：为什么这篇「农场故事」值得放进可观测性文档库？因为它把监控的一条底层逻辑讲透了——**先有度量，才有判断**。失效的不是某个传感器，而是「简单等于安全」这个假设：定时器 + 浮球开关是开环控制，没有任何反馈回路。加上传感器和看板，系统才从开环变成闭环：能观测 → 能发现相关性 → 能调整参数。这套推理跟今天做 SLO、做告警阈值没有本质区别，只是对象从鱼池换成了服务。
 
-*进一步了解 [Grafana Labs 团队](/about/team/)和我们的[远程优先文化](/categories/culture/)，想成为正式的 Grafanista，请访问我们的[招聘页面](/about/careers/)。*
+*进一步了解 [Grafana Labs 团队](https://grafana.com/about/team/)和我们的[远程优先文化](https://grafana.com/categories/culture/)，想成为正式的 Grafanista，请访问我们的[招聘页面](https://grafana.com/about/careers/)。*
 
 ---
 

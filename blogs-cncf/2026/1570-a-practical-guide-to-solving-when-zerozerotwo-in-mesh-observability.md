@@ -71,8 +71,7 @@ Istio 装好了，指标和日志都正常，唯独 trace 一打开就是断的�
 
 第一个来自应用内部的 OpenTelemetry SDK。第二个来自 Envoy sidecar。乍一看这挺有希望——更多 span 应该意味着更好的可见性。实际上，你拿到的是同一个请求的两棵互不相干的 trace 树。
 
-{{< figure src="/images/posts/cncf/1570-a-practical-guide-to-solving-when-zerozerotwo-in-mesh-observability/01-split-trace.svg"
-    caption="应用侧与 mesh 侧各说各话：一边只有业务语义，一边只有网络语义，两者都不足以单独回答「这个请求为什么失败」。" >}}
+![应用侧与 mesh 侧各说各话：一边只有业务语义，一边只有网络语义，两者都不足以单独回答「这个请求为什么失败」。](/images/posts/cncf/1570-a-practical-guide-to-solving-when-zerozerotwo-in-mesh-observability/01-split-trace.svg)
 
 这才是真正的集成问题。你不需要更多遥测。你需要已经有的遥测**能协同工作**。
 
@@ -170,8 +169,7 @@ trace 统一之后，OpenTelemetry Demo 作为生产系统需要什么的示例�
 
 这才是值得追求的结果。
 
-{{< figure src="/images/posts/cncf/1570-a-practical-guide-to-solving-when-zerozerotwo-in-mesh-observability/02-fixed-pipeline.svg"
-    caption="修复后的链路：应用在 W3C 头之外额外发 B3，Envoy 用 Zipkin tracer 续接上下文后把 span 发给 Collector 的 Zipkin receiver，Collector 再统一以 OTLP 送往 Jaeger。" >}}
+![修复后的链路：应用在 W3C 头之外额外发 B3，Envoy 用 Zipkin tracer 续接上下文后把 span 发给 Collector 的 Zipkin receiver，Collector 再统一以 OTLP 送往 Jaeger。](/images/posts/cncf/1570-a-practical-guide-to-solving-when-zerozerotwo-in-mesh-observability/02-fixed-pipeline.svg)
 
 ## 最后：为什么 Collector 在这里是中心
 

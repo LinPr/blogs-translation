@@ -34,7 +34,7 @@
 
 当 ClickHouse ① 收到一条异步插入查询，这条查询的数据会 ② 立即先写进内存 buffer。与 ① 异步地、且只在 ③ 下一次 buffer flush 发生时，buffer 里的数据才会被[排序](https://clickhouse.com/docs/en/optimize/sparse-primary-indexes#data-is-stored-on-disk-ordered-by-primary-key-columns)并作为一个 part 写入数据库存储。在 buffer 被 flush 之前，来自同一客户端或其他客户端的其他异步插入查询的数据也可以被收集进这个 buffer。因此这次 flush 产生的 part 里，可能装着好几条异步插入查询的数据。注意，一次 flush [可能](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-parts)产生多个 part，而任意时刻[也可能](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-buffers)有多个 buffer 在同时工作。
 
-{{< figure src="/images/posts/clickhouse/blog-0663-monitoring-asynchronous-data-inserts-in-clickhouse/01-flow.svg" caption="异步插入的三阶段：查询数据立即进入内存 buffer，buffer 按 flush 阈值批量排序落盘，一个 buffer 因分区键可能一次写出多个 part。" >}}
+![异步插入的三阶段：查询数据立即进入内存 buffer，buffer 按 flush 阈值批量排序落盘，一个 buffer 因分区键可能一次写出多个 part。](/images/posts/clickhouse/blog-0663-monitoring-asynchronous-data-inserts-in-clickhouse/01-flow.svg)
 
 ## 相关的 system 表
 
@@ -124,7 +124,7 @@ ClickHouse 提供[基于 SQL 的可观测性](https://clickhouse.com/blog/the-st
 
 ### 简单直接的情形
 
-当目标表没有使用分区键、且每条插入查询的形状与 settings 都相同时，我们会看到 buffer 按[配置](https://clickhouse.com/docs/en/operations/settings/settings#asynchronous-insert-settings)的 flush 阈值设置被刷出，并且 buffer flush 与写入磁盘的 part 之间是 1:1 的关系。这是[按](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-buffers)节点发生的。下面 [buffer flush](/blog/monitoring-asynchronous-data-inserts-in-clickhouse#buffer-flushes) 与 [part 创建](blog/monitoring-asynchronous-data-inserts-in-clickhouse#part-creations)两个查询的示例结果说明了这一点：
+当目标表没有使用分区键、且每条插入查询的形状与 settings 都相同时，我们会看到 buffer 按[配置](https://clickhouse.com/docs/en/operations/settings/settings#asynchronous-insert-settings)的 flush 阈值设置被刷出，并且 buffer flush 与写入磁盘的 part 之间是 1:1 的关系。这是[按](https://clickhouse.com/blog/asynchronous-data-inserts-in-clickhouse#there-can-be-multiple-buffers)节点发生的。下面 [buffer flush](https://clickhouse.com/blog/monitoring-asynchronous-data-inserts-in-clickhouse#buffer-flushes) 与 [part 创建](blog/monitoring-asynchronous-data-inserts-in-clickhouse#part-creations)两个查询的示例结果说明了这一点：
 
 ![monitoring_async_inserts_08.png](https://clickhouse.com/uploads/monitoring_async_inserts_08_330f3facff.png)
 

@@ -67,8 +67,7 @@
 
 下图是这套结构的分层：
 
-{{< figure src="/images/posts/grafana/774-grafana-hackathon-2021-meet-the-alchemists/01-query-stack.svg"
-    caption="三层结构：前端只暴露统一的查询编辑器，中间由 DataFusion 查询代理承接并把过滤条件下推，底层为每个数据源各写一个后端连接器；数据不进 Grafana 存储，而是在返回结果上即时计算。" >}}
+![三层结构：前端只暴露统一的查询编辑器，中间由 DataFusion 查询代理承接并把过滤条件下推，底层为每个数据源各写一个后端连接器；数据不进 Grafana 存储，而是在返回结果上即时计算。](/images/posts/grafana/774-grafana-hackathon-2021-meet-the-alchemists/01-query-stack.svg)
 
 > 💡 **译注**：为什么这套设计里「下推过滤」（push down filter）是关键词？如果只是把数据源全量结果拉回 Grafana 再交给 DataFusion 跑 SQL，那么一个时序查询可能要传几百万行，网络和内存立刻成为瓶颈。所谓下推，是把 `WHERE time > now-1h AND host='a'` 这类条件下传到数据源自己的查询语言里，让它只返回必要的行，DataFusion 只处理剩下的 join、聚合、表达式计算。Travis 解析「序列化表达式树」就是在做这件事：把 DataFusion 的逻辑计划翻译成各数据源能懂的过滤条件。这也解释了他们为什么会撞墙——如果数据源只支持按聚合窗口返回结果，就没有「原始行」可供下推过滤，整个模型的前提就失效了。
 

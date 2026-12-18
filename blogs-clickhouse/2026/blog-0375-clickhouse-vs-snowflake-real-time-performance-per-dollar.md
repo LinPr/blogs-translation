@@ -251,7 +251,7 @@ ClickHouse 在插入期间更新汇总；Snowflake 则异步刷新。下图展�
 
 ClickHouse 在引擎内原生完成 ① 列式存储、② 原始数据排序和 ③ 有序预聚合。Snowflake 把同样的工作拆到分别计费的服务上。
 
-{{< figure src="/images/posts/clickhouse/blog-0375-clickhouse-vs-snowflake-real-time-performance-per-dollar/01-preparation.svg" caption="同样的三项准备工作：ClickHouse 在一个摄入服务里串行完成，Snowflake 拆成 Snowpipe Streaming 与独立的 serverless 刷新两个计费单元。" >}}
+![同样的三项准备工作：ClickHouse 在一个摄入服务里串行完成，Snowflake 拆成 Snowpipe Streaming 与独立的 serverless 刷新两个计费单元。](/images/posts/clickhouse/blog-0375-clickhouse-vs-snowflake-real-time-performance-per-dollar/01-preparation.svg)
 
 > 💡 **译注**：准备成本相差 2.8 倍，原因不只是单价。ClickHouse 的排序、预聚合都发生在同一次插入冲刷的临界区里——数据在内存里只过一遍，顺手按 `(sym, t)` 排好写下去，同一个块再喂给增量视图算出 `(sym, day)` 汇总。Snowflake 为了让摄入和刷新能各自伸缩，把这两步拆成了两个服务，于是同一份字节要被序列化、传输、再解析两次，还得额外付一份独立算力的钱。这是「解耦」换来的弹性所必须支付的代价，而不是实现水平的高低。
 

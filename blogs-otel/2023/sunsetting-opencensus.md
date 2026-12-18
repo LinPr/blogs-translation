@@ -19,7 +19,7 @@
 
 ---
 
-我们很高兴地宣布，OpenTelemetry 已在 C++、.NET、Go、Java、JavaScript、PHP 和 Python 中达到了与 OpenCensus 的功能对等（feature parity）。其中大多数语言已有 Tracing 和 Metrics SDK 的 [stable 发布](/docs/languages/#status-and-releases)，Go 和 PHP 也即将跟上。这意味着 OpenTelemetry 可以以与 OpenCensus 同等的功能水平采集和导出遥测数据。除此之外，OpenTelemetry 还提供了[更丰富的插桩库和 exporter 生态](/ecosystem/)，以及[活跃的开源社区](https://www.cncf.io/blog/2023/01/11/a-look-at-the-2022-velocity-of-cncf-linux-foundation-and-top-30-open-source-projects/)。
+我们很高兴地宣布，OpenTelemetry 已在 C++、.NET、Go、Java、JavaScript、PHP 和 Python 中达到了与 OpenCensus 的功能对等（feature parity）。其中大多数语言已有 Tracing 和 Metrics SDK 的 [stable 发布](https://opentelemetry.io/docs/languages/#status-and-releases)，Go 和 PHP 也即将跟上。这意味着 OpenTelemetry 可以以与 OpenCensus 同等的功能水平采集和导出遥测数据。除此之外，OpenTelemetry 还提供了[更丰富的插桩库和 exporter 生态](https://opentelemetry.io/ecosystem/)，以及[活跃的开源社区](https://www.cncf.io/blog/2023/01/11/a-look-at-the-2022-velocity-of-cncf-linux-foundation-and-top-30-open-source-projects/)。
 
 因此，我们将于 2023 年 7 月 31 日归档所有 OpenCensus GitHub 仓库（[census-instrumentation/opencensus-python][] 除外[^python-timeline]）。我们很高兴看到 [OpenTelemetry 的长期规划](https://medium.com/opentracing/a-roadmap-to-convergence-b074e5815289)逐步成为现实，并鼓励所有 OpenCensus 用户迁移到 OpenTelemetry。
 
@@ -40,7 +40,7 @@ OpenTelemetry 项目的一个[关键目标](https://medium.com/opentracing/mergi
 
 尽管 OpenTelemetry 从未打算成为 OpenCensus 的严格超集，但大多数 API 和数据模型是兼容的。迁移应被视为一次"主版本升级"，你可能会在遥测数据中注意到一些变化。
 
-关于预期的变化以及建议的迁移工作流，详见 [OpenCensus 兼容性规范](/docs/specs/otel/compatibility/opencensus#migration-path)。
+关于预期的变化以及建议的迁移工作流，详见 [OpenCensus 兼容性规范](https://opentelemetry.io/docs/specs/otel/compatibility/opencensus#migration-path)。
 
 ## 2023 年 7 月 31 日之后会怎样
 
@@ -67,7 +67,7 @@ OpenTelemetry 项目的一个[关键目标](https://medium.com/opentracing/mergi
 [^shim-next-release]: Python 和 JavaScript 的 shim 包即将发布。
 
 [^shim-support]:
-    这些 shim 实现了 stable 的 [OpenCensus 兼容性规范](/docs/specs/otel/compatibility/opencensus#migration-path)，并将在 [OpenTelemetry 长期支持](/docs/specs/otel/versioning-and-stability/#long-term-support)指南所规定的时间之后至少再支持一年。
+    这些 shim 实现了 stable 的 [OpenCensus 兼容性规范](https://opentelemetry.io/docs/specs/otel/compatibility/opencensus#migration-path)，并将在 [OpenTelemetry 长期支持](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/#long-term-support)指南所规定的时间之后至少再支持一年。
 
 ---
 

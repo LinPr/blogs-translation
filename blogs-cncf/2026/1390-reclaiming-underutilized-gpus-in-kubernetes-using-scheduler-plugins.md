@@ -59,13 +59,11 @@ Kubernetes 默认的抢占机制（DefaultPreemption）可以驱逐低优先级�
 
 下图示意插件介入的时机：
 
-{{< figure src="/images/posts/cncf/1390-reclaiming-underutilized-gpus-in-kubernetes-using-scheduler-plugins/01-postfilter-flow.svg"
-    caption="调度链路：Filter 失败后进入 PostFilter，ReclaimIdleResource 取代 DefaultPreemption，用 Prometheus 的利用率数据决定是否驱逐。" >}}
+![调度链路：Filter 失败后进入 PostFilter，ReclaimIdleResource 取代 DefaultPreemption，用 Prometheus 的利用率数据决定是否驱逐。](/images/posts/cncf/1390-reclaiming-underutilized-gpus-in-kubernetes-using-scheduler-plugins/01-postfilter-flow.svg)
 
 与内置抢占的分工差别在于判据——它不只问「谁优先级低」，还问「谁其实没在用」：
 
-{{< figure src="/images/posts/cncf/1390-reclaiming-underutilized-gpus-in-kubernetes-using-scheduler-plugins/02-preemption-compare.svg"
-    caption="DefaultPreemption 与 ReclaimIdleResource 的判定依据对比：前者只看优先级，后者叠加利用率、空闲窗口与容忍期。" >}}
+![DefaultPreemption 与 ReclaimIdleResource 的判定依据对比：前者只看优先级，后者叠加利用率、空闲窗口与容忍期。](/images/posts/cncf/1390-reclaiming-underutilized-gpus-in-kubernetes-using-scheduler-plugins/02-preemption-compare.svg)
 
 ### 它是怎么工作的
 

@@ -27,7 +27,7 @@
 
 在数字营销中，数据是有效广告策略的基石。GENIEE 的客户依赖海量实时数据——从 impressions、clicks 到 conversions 和 costs——来微调投放、最大化回报。每天产生的数据点有数十亿个，GENIEE 需要一个能高效处理、存储和分析这些信息的数据库管理系统。只有这样才能交付准确的实时洞察，让广告主快速做出有依据的决策。
 
-自 2017 年以来，ClickHouse 一直是 GENIEE 数据运营的核心，承担中央报表数据库的角色。在 [2024 年 6 月的东京 meetup](/videos/tokyo-meetup-accelerate-advertising-performance-reporting-with-clickhouse) 上，工程师 Takafumi Kataoka 讲述了团队最近的决定：把 ClickHouse 的使用范围扩展到数据聚合。这一举措带来了更快的报表、更好的系统稳定性和更低的成本。
+自 2017 年以来，ClickHouse 一直是 GENIEE 数据运营的核心，承担中央报表数据库的角色。在 [2024 年 6 月的东京 meetup](https://clickhouse.com/videos/tokyo-meetup-accelerate-advertising-performance-reporting-with-clickhouse) 上，工程师 Takafumi Kataoka 讲述了团队最近的决定：把 ClickHouse 的使用范围扩展到数据聚合。这一举措带来了更快的报表、更好的系统稳定性和更低的成本。
 
 ## 旧系统已经不够用了
 
@@ -69,21 +69,21 @@ GENIEE 的新数据架构以两套 ClickHouse 集群为中心——一套做日�
 
 ### Kafka 表引擎
 
-GENIEE 仍然用 Kafka 做实时数据接入，但现在通过 [Kafka table engine](/docs/en/integrations/kafka/kafka-table-engine) 把日志直接写进 ClickHouse。这条精简后的路径意味着系统能以极低延迟承接大量写入数据。
+GENIEE 仍然用 Kafka 做实时数据接入，但现在通过 [Kafka table engine](https://clickhouse.com/docs/en/integrations/kafka/kafka-table-engine) 把日志直接写进 ClickHouse。这条精简后的路径意味着系统能以极低延迟承接大量写入数据。
 
 ### Materialized View（物化视图）
 
-ClickHouse 的 [materialized views](/docs/en/materialized-view) 让 GENIEE 可以预先聚合 impressions、clicks 这类广告数据，把查询时间从小时级压到分钟级。物化视图会触发自动的数据解析与聚合，报表流程因此进一步简化。
+ClickHouse 的 [materialized views](https://clickhouse.com/docs/en/materialized-view) 让 GENIEE 可以预先聚合 impressions、clicks 这类广告数据，把查询时间从小时级压到分钟级。物化视图会触发自动的数据解析与聚合，报表流程因此进一步简化。
 
 > 💡 **译注**：Flink 时代之所以频繁失败，是因为「聚合」是一个有状态的长期运行作业：作业重启、checkpoint 失效、算子状态不一致，都会让结果错位，只能人工重算。换成 ClickHouse 的增量物化视图后，聚合变成「写入时顺带算一遍、写进目标表」的普通 INSERT 路径——作业崩了重跑一批数据即可，不需要恢复一个长期状态机。再叠加 SummingMergeTree 在后台把同一个 GROUP BY key 的部分聚合结果合并成一行，正确性就不再依赖某个进程一直活着。
 
 ### SummingMergeTree 引擎
 
-借助 ClickHouse 的 [SummingMergeTree](/docs/en/engines/table-engines/mergetree-family/summingmergetree) 引擎，GENIEE 把 impressions、costs 这类指标的聚合完全自动化了。旧系统里那种人工处理和重算，从此不必再做。
+借助 ClickHouse 的 [SummingMergeTree](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/summingmergetree) 引擎，GENIEE 把 impressions、costs 这类指标的聚合完全自动化了。旧系统里那种人工处理和重算，从此不必再做。
 
 ### 字典与元数据处理
 
-通过 ClickHouse 的 [dictionaries 功能](/docs/en/sql-reference/dictionaries)，GENIEE 可以高效地把 key 映射为属性值，尤其是广告主元数据。这减少了数据重复、加快了实时查找，进一步提升了整体数据架构的效率。
+通过 ClickHouse 的 [dictionaries 功能](https://clickhouse.com/docs/en/sql-reference/dictionaries)，GENIEE 可以高效地把 key 映射为属性值，尤其是广告主元数据。这减少了数据重复、加快了实时查找，进一步提升了整体数据架构的效率。
 
 ## 速度、稳定性与可扩展性
 
@@ -103,7 +103,7 @@ ClickHouse 的 [materialized views](/docs/en/materialized-view) 让 GENIEE 可�
 
 凭借 ClickHouse 的灵活性与可扩展性，GENIEE 完全有条件继续增长，为客户交付更快、更可靠的洞察。随着业务演进，Takafumi 和团队相信 ClickHouse 仍会是他们数据基础设施的基石，让他们在广告技术与数字营销领域保持领先。
 
-想进一步了解 ClickHouse 如何让你的数据运营更快、更高效，可以[免费试用 ClickHouse Cloud 30 天](/cloud)，或者[加入我们的开源社区](/docs/en/getting-started/quick-start)。
+想进一步了解 ClickHouse 如何让你的数据运营更快、更高效，可以[免费试用 ClickHouse Cloud 30 天](https://clickhouse.com/cloud)，或者[加入我们的开源社区](https://clickhouse.com/docs/en/getting-started/quick-start)。
 
 ---
 

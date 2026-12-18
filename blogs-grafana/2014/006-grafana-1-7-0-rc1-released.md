@@ -12,7 +12,7 @@
 - InfluxDB 在这一版里同时占三处：dashboard 存储、指标数据源、annotation 数据源，部署上省掉一个额外组件。
 - Elasticsearch 新增 annotation 数据源支持，annotation 从此不必绑定指标后端，Graphite / InfluxDB / Elasticsearch 三者都能提供事件。
 - 图例新增 *Align as table* 与 *Right side* 两种排布：前者把 series 与数值竖向对齐成表，后者把图例挪到图右侧。
-- 文档同步重写，新增 [Getting started](/docs/features/intro?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 与 [Troubleshooting](/docs/troubleshooting?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 两篇指南。
+- 文档同步重写，新增 [Getting started](https://grafana.com/docs/features/intro?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 与 [Troubleshooting](https://grafana.com/docs/troubleshooting?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 两篇指南。
 - 作者 Torkel 从上周起全职开发 Grafana，当时除自己公司（Coding Instinct AB）的储蓄外没有赞助也没有收入，公开征集赞助商，并把付费高级版与托管版列为备选出路。
 
 ## 导读
@@ -21,11 +21,11 @@
 
 ---
 
-新版本来了！v1.7.0-rc1 现在可以[下载](/get?pg=grafana-1-7-0-rc1-released&plcmt=in-text)。
+新版本来了！v1.7.0-rc1 现在可以[下载](https://grafana.com/get?pg=grafana-1-7-0-rc1-released&plcmt=in-text)。
 
 这是一个大版本，包含许多新功能和改进。同时也有大量架构层面的改动（这也是它被定级为 release candidate 的原因）。
 
-{{< figure src="/images/posts/grafana/006-grafana-1-7-0-rc1-released/02-rc-release-flow.svg" caption="1.7.0 先发 rc1 再转正式版的路径：功能与架构改动一起进主干，rc 阶段用于真实部署验证，问题按 changelog 逐条修，验证通过才去掉 rc 标记。" >}}
+![1.7.0 先发 rc1 再转正式版的路径：功能与架构改动一起进主干，rc 阶段用于真实部署验证，问题按 changelog 逐条修，验证通过才去掉 rc 标记。](/images/posts/grafana/006-grafana-1-7-0-rc1-released/02-rc-release-flow.svg)
 
 > 💡 **译注**：release candidate（候选版本）不是「差不多能用的测试版」，而是「功能已经冻结、只等真实部署验伤」的阶段。作者把架构改动当成标 rc 的理由，是因为这类改动动的不是界面而是地基——数据源插件接口、dashboard 存储格式、配置项都可能变，一旦有部署方踩到问题，修补往往要动数据而不是改一行 CSS。所以 rc 的潜台词是：想尝鲜可以上，生产环境请等 1.7.0 正式版，并先读 changelog。
 
@@ -40,17 +40,17 @@
 
 下图把这一版里三条彼此独立的后端链路画在一起：
 
-{{< figure src="/images/posts/grafana/006-grafana-1-7-0-rc1-released/01-three-paths.svg" caption="1.7.0 里三条可分别配置的链路：dashboard 存在哪、指标从哪个数据源查、annotation 从哪读。InfluxDB 在这一版里同时出现在三处。" >}}
+![1.7.0 里三条可分别配置的链路：dashboard 存在哪、指标从哪个数据源查、annotation 从哪读。InfluxDB 在这一版里同时出现在三处。](/images/posts/grafana/006-grafana-1-7-0-rc1-released/01-three-paths.svg)
 
 > 💡 **译注**：在 Grafana 的模型里，这三件事从来不是一个开关。dashboard 存储决定「面板定义 JSON 存在哪」（本地文件、Elasticsearch 或 InfluxDB）；数据源决定「面板去查谁」；annotation 数据源决定「图上那些竖线（部署、发布、告警事件）从哪来」。1.7 把后两者从指标数据源上解耦，于是你可以「指标查 Graphite、事件读 Elasticsearch」，不必为了看事件而把指标也搬过去。把 dashboard 存进 InfluxDB 的意义类似：面板定义跟着已有的 InfluxDB 走，省掉一个文件共享或数据库依赖。
 
 ### 文档
 
-文档也做了一次大改，包含大量改进与新增。例如新增了 [Getting started](/docs/features/intro?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 指南，以及 [Troubleshooting](/docs/troubleshooting?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 指南。
+文档也做了一次大改，包含大量改进与新增。例如新增了 [Getting started](https://grafana.com/docs/features/intro?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 指南，以及 [Troubleshooting](https://grafana.com/docs/troubleshooting?pg=grafana-1-7-0-rc1-released&plcmt=in-text) 指南。
 
 ### 修复与小改动
 
-本次发布还有一些小改进和修复，也包含一批架构改进，它们会让后续的功能和新增内容更容易实现与维护。完整列表见[下载页](/get?pg=grafana-1-7-0-rc1-released&plcmt=in-text)上的 changelog。
+本次发布还有一些小改进和修复，也包含一批架构改进，它们会让后续的功能和新增内容更容易实现与维护。完整列表见[下载页](https://grafana.com/get?pg=grafana-1-7-0-rc1-released&plcmt=in-text)上的 changelog。
 
 ## Grafana 与全职开发
 

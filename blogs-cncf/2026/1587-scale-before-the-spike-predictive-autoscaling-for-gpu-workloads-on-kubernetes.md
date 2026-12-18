@@ -33,8 +33,7 @@
 - 06:15 – 新 Pod 开始调度
 - 06:45 – 首批 GPU 节点完成供给，Pod 真正跑起来
 
-{{< figure src="/images/posts/cncf/1587-scale-before-the-spike-predictive-autoscaling-for-gpu-workloads-on-kubernetes/01-timeline.svg"
-    caption="那次事故的时间线：从流量尖峰到首批 GPU 节点就绪用了 45 分钟，而尖峰本身早已结束——GPU 节点的物理供给时间就是 reactive 扩缩的结构性上限。" >}}
+![那次事故的时间线：从流量尖峰到首批 GPU 节点就绪用了 45 分钟，而尖峰本身早已结束——GPU 节点的物理供给时间就是 reactive 扩缩的结构性上限。](/images/posts/cncf/1587-scale-before-the-spike-predictive-autoscaling-for-gpu-workloads-on-kubernetes/01-timeline.svg)
 
 到 06:45，尖峰已经结束了。客户早就撞上了错误。系统尝试过扩容，但基础设施的物理规律不配合。
 
@@ -58,8 +57,7 @@
 
 控制器每 60 秒运行一次。它摄入过去一小时的指标，通过训练好的模型做推理，检查是否正在发生突发，然后逐步扩容。等到需求在 10 分钟后真正到来时，容量已经热好并等着了。
 
-{{< figure src="/images/posts/cncf/1587-scale-before-the-spike-predictive-autoscaling-for-gpu-workloads-on-kubernetes/02-loop.svg"
-    caption="控制器的每轮循环：Predictor 给出未来 10 分钟的需求，Burst Detector 在预测被打破时加大扩容量，Graduated Scaler 以 20 Pod/分钟分波放行，最终直接 patch Deployment 副本数。" >}}
+![控制器的每轮循环：Predictor 给出未来 10 分钟的需求，Burst Detector 在预测被打破时加大扩容量，Graduated Scaler 以 20 Pod/分钟分波放行，最终直接 patch Deployment 副本数。](/images/posts/cncf/1587-scale-before-the-spike-predictive-autoscaling-for-gpu-workloads-on-kubernetes/02-loop.svg)
 
 **Part 1：预测器（Bi-LSTM）**
 

@@ -73,8 +73,7 @@ Operator 抽象掉了 Kubernetes 原语，也免去了配置数据库的需要�
 
 向前看，我们预期会出现另一层抽象，帮助用户对抗上面列出的这些复杂度问题。我们猜测会有更多开源方案以 Web 应用或新 API 的形式出现。这正是开源软件的力量所在——先造出 Kubernetes 这样的东西，再把它变得更好。
 
-{{< figure src="/images/posts/cncf/880-the-inevitable-kubernetes-10-years-still-a-lot-to-do/01-abstraction-layers.svg"
-    caption="文章的三段结构对应三层抽象：原生原语负责「跑起来」，Operator 负责把 day-2 运维编码化，平台层再试着把多云、多库的差异收进同一套 API。" >}}
+![文章的三段结构对应三层抽象：原生原语负责「跑起来」，Operator 负责把 day-2 运维编码化，平台层再试着把多云、多库的差异收进同一套 API。](/images/posts/cncf/880-the-inevitable-kubernetes-10-years-still-a-lot-to-do/01-abstraction-layers.svg)
 
 Percona 就是一个试图正面解决复杂度、多云、多数据库这三类问题的公司。我们最近发布了 [Percona Everest](https://docs.percona.com/everest/index.html)，一个开源云原生数据库平台，为用户提供「点一下就运行」的数据库管理与使用体验。Percona Everest 之所以独特、值得一试，是因为我们在同一个平台里解决了上面提到的这些问题。
 

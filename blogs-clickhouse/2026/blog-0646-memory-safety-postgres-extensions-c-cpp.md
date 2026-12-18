@@ -36,7 +36,7 @@
 
 这几个扩展各自采取了不同的内存安全策略。
 
-{{< figure src="/images/posts/clickhouse/blog-0646-memory-safety-postgres-extensions-c-cpp/01-flow.svg" caption="Postgres 的 ERROR 语义：palloc 失败时 ereport 用 longjmp 直接回跳到 PG_CATCH，中间栈帧上的 C++ 析构函数全部被跳过，因此 C++ 的 try/catch 无论怎么包都接不住。" >}}
+![Postgres 的 ERROR 语义：palloc 失败时 ereport 用 longjmp 直接回跳到 PG_CATCH，中间栈帧上的 C++ 析构函数全部被跳过，因此 C++ 的 try/catch 无论怎么包都接不住。](/images/posts/clickhouse/blog-0646-memory-safety-postgres-extensions-c-cpp/01-flow.svg)
 
 ## pg_clickhouse {#pg_clickhouse}
 

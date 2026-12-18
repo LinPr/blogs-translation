@@ -28,7 +28,7 @@
 
 10 月 26 日（周三）16:30 ET
 
-在从追踪系统转向监控系统的过程中，Jaeger 最近弃用了自己的原生客户端，改用由即将到来的 OpenTelemetry 项目维护的客户端。Grafana Labs 首席软件工程师 [Joe Elliott](/author/joe/?pg=blog&plcmt=body-txt) 与 [Logz.io](http://Logz.io) CTO [Jonah Kowall](https://twitter.com/jkowall) 会讨论这对用户的影响以及前行的路径。他们会讲解如何用 OpenTelemetry 客户端对应用做自动插桩，以及构建可扩展 trace pipeline、把数据送到 Jaeger 后端的最佳实践。
+在从追踪系统转向监控系统的过程中，Jaeger 最近弃用了自己的原生客户端，改用由即将到来的 OpenTelemetry 项目维护的客户端。Grafana Labs 首席软件工程师 [Joe Elliott](https://grafana.com/author/joe/?pg=blog&plcmt=body-txt) 与 [Logz.io](http://Logz.io) CTO [Jonah Kowall](https://twitter.com/jkowall) 会讨论这对用户的影响以及前行的路径。他们会讲解如何用 OpenTelemetry 客户端对应用做自动插桩，以及构建可扩展 trace pipeline、把数据送到 Jaeger 后端的最佳实践。
 
 这既是了解这次变更的好机会，也是参与贡献的入口——项目维护者一直在寻找新的协作者、贡献者和用户，如果你有兴趣帮忙，也欢迎来听。
 
@@ -36,7 +36,7 @@
 
 10 月 27 日（周四）15:25 ET
 
-欢迎加入 Grafana Labs 高级软件工程师 [Ganesh Vernekar](/author/ganesh/?pg=kubecon-na-2022-preview&plcmt=in-text) 与 Grafana Labs 社区总监 [Richard “RichiH” Hartmann](/author/richih/?pg=kubecon-na-2022-preview&plcmt=in-text) 的这场广泛讨论，主题是 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)——云原生指标监控事实上的标准。两人会为云原生技术的新手准备入门内容，同时也会深入当前的发展动态。
+欢迎加入 Grafana Labs 高级软件工程师 [Ganesh Vernekar](https://grafana.com/author/ganesh/?pg=kubecon-na-2022-preview&plcmt=in-text) 与 Grafana Labs 社区总监 [Richard “RichiH” Hartmann](https://grafana.com/author/richih/?pg=kubecon-na-2022-preview&plcmt=in-text) 的这场广泛讨论，主题是 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)——云原生指标监控事实上的标准。两人会为云原生技术的新手准备入门内容，同时也会深入当前的发展动态。
 
 Ganesh 和 RichiH 都是 Prometheus 团队成员，所以这也是你提出任何与项目相关问题的机会。
 
@@ -56,9 +56,9 @@ Nadine 侧重项目的方法论与研究结论，Matthias 则走一遍在 Kubern
 
 对 Kubernetes 部署来说，GitOps 能让审批集成、变更历史校验和 hook 自动化都更容易。但如果你的用户已经习惯了另一种工作方式，推广起来就会很困难。如果你的用户日常并不直接在 Git 里干活，而你既想拿到 GitOps 的好处、又不想拖慢他们，那这场演讲就是为你准备的。
 
-Grafana Labs 的两位首席现场工程师 [Éamon Ryan](/author/eamon/?pg=kubecon-na-2022-preview&plcmt=in-text) 和 [Heds Simons](/author/heds_simons/?pg=kubecon-na-2022-preview&plcmt=in-text) 会讲 Grafana Labs 如何把一个混乱、不可靠的内部环境，改造成由 GitOps、Kubernetes、Terraform 等驱动的高效运转的系统。更重要的是，他们会讲清如何在最终用户完全不需要学习或接触 Git 的前提下做到这一点。
+Grafana Labs 的两位首席现场工程师 [Éamon Ryan](https://grafana.com/author/eamon/?pg=kubecon-na-2022-preview&plcmt=in-text) 和 [Heds Simons](https://grafana.com/author/heds_simons/?pg=kubecon-na-2022-preview&plcmt=in-text) 会讲 Grafana Labs 如何把一个混乱、不可靠的内部环境，改造成由 GitOps、Kubernetes、Terraform 等驱动的高效运转的系统。更重要的是，他们会讲清如何在最终用户完全不需要学习或接触 Git 的前提下做到这一点。
 
-*出发前想多了解 Kubernetes 监控？可以看看我们的* *[Kubernetes 监控入门指南](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt)**。如果你想了解 Grafana Cloud 的 Kubernetes Monitoring 能如何帮助你的组织，请访问我们的* *[Kubernetes 解决方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，阅读* *[Kubernetes Monitoring 相关文档](/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)**，或点播观看我们的网络研讨会「**[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)**」。*
+*出发前想多了解 Kubernetes 监控？可以看看我们的* *[Kubernetes 监控入门指南](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt)**。如果你想了解 Grafana Cloud 的 Kubernetes Monitoring 能如何帮助你的组织，请访问我们的* *[Kubernetes 解决方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)**，阅读* *[Kubernetes Monitoring 相关文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/?pg=blog&plcmt=body-txt)**，或点播观看我们的网络研讨会「**[用 Grafana Cloud 开箱即用地做 Kubernetes 监控](https://grafana.com/go/webinar/kubernetes-monitoring-with-grafana-cloud/?pg=blog&plcmt=body-txt)**」。*
 
 ## 总结
 

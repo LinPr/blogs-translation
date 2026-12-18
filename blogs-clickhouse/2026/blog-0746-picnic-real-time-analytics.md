@@ -53,7 +53,7 @@ RTI 平台的架构「算不上什么火箭科学」，Max 说。即便如此，
 
 *Picnic 的实时数据管道：事件在 ClickHouse 中处理，在 Grafana 中可视化。*
 
-{{< figure src="/images/posts/clickhouse/blog-0746-picnic-real-time-analytics/01-flow.svg" caption="Picnic RTI 平台的数据流：运营事件经 RabbitMQ / Kafka 汇聚，由自研 Java 摄入服务统一落表，在 ClickHouse 内先过物化视图完成解析与聚合，最后经 SQL 供 Grafana 自助看板消费。" >}}
+![Picnic RTI 平台的数据流：运营事件经 RabbitMQ / Kafka 汇聚，由自研 Java 摄入服务统一落表，在 ClickHouse 内先过物化视图完成解析与聚合，最后经 SQL 供 Grafana 自助看板消费。](/images/posts/clickhouse/blog-0746-picnic-real-time-analytics/01-flow.svg)
 
 链路从事件溯源层开始。这一层包括发出运营事件的 Java 后端服务、发送点击流的移动应用，以及跟踪商品组合、车辆信息、仓库布局等内容的缓慢变化维度数据。
 

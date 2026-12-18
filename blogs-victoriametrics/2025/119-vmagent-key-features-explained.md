@@ -17,7 +17,7 @@
 
 ## 导读
 
-本文是[基础系列（Basic Series）](/blog/victoriametrics-getting-started/)的一部分，作为快速上手 VictoriaMetrics 的起点。（全文分 9 个小节展开。）
+本文是[基础系列（Basic Series）](https://victoriametrics.com/blog/victoriametrics-getting-started/)的一部分，作为快速上手 VictoriaMetrics 的起点。（全文分 9 个小节展开。）
 
 ---
 
@@ -431,12 +431,12 @@ groups:
 
 如果你发现内容过时或有疑问，欢迎在 [X (@func25)](https://twitter.com/func25) 上给我发私信。
 
-- [vmagent](/blog/tags/vmagent/)
-- [open source](/blog/tags/open-source/)
-- [database](/blog/tags/database/)
-- [metrics](/blog/tags/metrics/)
-- [monitoring](/blog/tags/monitoring/)
-- [high-availability](/blog/tags/high-availability/)
+- [vmagent](https://victoriametrics.com/blog/tags/vmagent/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [database](https://victoriametrics.com/blog/tags/database/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [monitoring](https://victoriametrics.com/blog/tags/monitoring/)
+- [high-availability](https://victoriametrics.com/blog/tags/high-availability/)
 
 ---
 

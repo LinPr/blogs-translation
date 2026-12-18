@@ -22,11 +22,11 @@
 
 ---
 
-**更新（2021 年 12 月）**：从 v1.23 起，Kubernetes 已经内建了 gRPC 健康探针。要了解更多，见[配置 Liveness、Readiness 与 Startup 探针](/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)。本文最初写的是用外部工具完成同一件事。
+**更新（2021 年 12 月）**：从 v1.23 起，Kubernetes 已经内建了 gRPC 健康探针。要了解更多，见[配置 Liveness、Readiness 与 Startup 探针](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-grpc-liveness-probe)。本文最初写的是用外部工具完成同一件事。
 
 [gRPC](https://grpc.io) 正在成为云原生微服务之间通信的通用语言（lingua franca）。如果你今天要把 gRPC 应用部署到 Kubernetes，可能会琢磨健康检查该怎么配才最合适。本文介绍 [grpc-health-probe](https://github.com/grpc-ecosystem/grpc-health-probe/)，一种 Kubernetes 原生的 gRPC 应用健康检查方式。
 
-如果你还不熟悉：Kubernetes 的[健康检查](/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)（liveness 与 readiness 探针）就是那个在你睡觉时仍然保证应用可用的东西。它们发现无响应的 Pod，把它标记为不健康，并让这些 Pod 被重启或重新调度。
+如果你还不熟悉：Kubernetes 的[健康检查](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)（liveness 与 readiness 探针）就是那个在你睡觉时仍然保证应用可用的东西。它们发现无响应的 Pod，把它标记为不健康，并让这些 Pod 被重启或重新调度。
 
 Kubernetes [并不原生支持](https://github.com/kubernetes/kubernetes/issues/21493) gRPC 健康检查。这就让部署到 Kubernetes 的 gRPC 开发者只剩下三种做法：
 
@@ -40,8 +40,7 @@ Kubernetes [并不原生支持](https://github.com/kubernetes/kubernetes/issues/
 
 下图对比三种内建探针在 gRPC 场景下的能力边界：
 
-{{< figure src="/images/posts/kubernetes/239-health-checking-grpc-servers-on-kubernetes/01-probe-options.svg"
-    caption="三种内建探针各自能验证到的层次：httpGet 需要另起 HTTP/1.1 端点，tcpSocket 只到内核握手，exec 才能真正问到应用层。" >}}
+![三种内建探针各自能验证到的层次：httpGet 需要另起 HTTP/1.1 端点，tcpSocket 只到内核握手，exec 才能真正问到应用层。](/images/posts/kubernetes/239-health-checking-grpc-servers-on-kubernetes/01-probe-options.svg)
 
 ## 引入 grpc-health-probe
 
@@ -66,8 +65,7 @@ Kubernetes [并不原生支持](https://github.com/kubernetes/kubernetes/issues/
 
 下图是这套 exec 探针的调用路径——探针不经过网络，只在 Pod 内部闭环：
 
-{{< figure src="/images/posts/kubernetes/239-health-checking-grpc-servers-on-kubernetes/02-exec-probe-flow.svg"
-    caption="kubelet 的 exec 探针在容器内拉起 grpc_health_probe，后者通过 localhost 调用同 Pod 的 gRPC 服务，读的是应用自己上报的健康状态。" >}}
+![kubelet 的 exec 探针在容器内拉起 grpc_health_probe，后者通过 localhost 调用同 Pod 的 gRPC 服务，读的是应用自己上报的健康状态。](/images/posts/kubernetes/239-health-checking-grpc-servers-on-kubernetes/02-exec-probe-flow.svg)
 
 ## 下一步
 
@@ -78,7 +76,7 @@ Kubernetes [并不原生支持](https://github.com/kubernetes/kubernetes/issues/
 ## 延伸阅读
 
 - 协议：[GRPC Health Checking Protocol](https://github.com/grpc/grpc/blob/v1.15.0/doc/health-checking.md)（[health.proto](https://github.com/grpc/grpc/blob/v1.15.0/src/proto/grpc/health/v1/health.proto)）
-- 文档：[Kubernetes liveness and readiness probes](/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)
+- 文档：[Kubernetes liveness and readiness probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/)
 - 文章：[Advanced Kubernetes Health Check Patterns](https://ahmet.im/blog/advanced-kubernetes-health-checks/)
 
 ---

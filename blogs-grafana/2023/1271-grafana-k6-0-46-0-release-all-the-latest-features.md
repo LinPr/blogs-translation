@@ -23,7 +23,7 @@ k6 现在可以配置为向 Loki 日志输出发送自定义 header。通过新�
 
 Grafana k6 v0.46.0 来了！
 
-新版本带来了配置 TLS 的能力、[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中新的用量报告与 PDF 报告，以及对 [Grafana k6 OSS](https://k6.io/open-source/) 和 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 的大量改进。
+新版本带来了配置 TLS 的能力、[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中新的用量报告与 PDF 报告，以及对 [Grafana k6 OSS](https://k6.io/open-source/) 和 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 的大量改进。
 
 下面是 Grafana k6 v0.46.0 的概览，以及 k6 团队与社区的其他重要更新。
 
@@ -32,7 +32,7 @@ Grafana k6 v0.46.0 来了！
 新版本包括：
 
 - **可对每个 gRPC 连接单独配置 TLS：** `k6/net/grpc` 与 `k6/experimental/grpc` 模块现在支持通过 [ConnectParams](https://k6.io/docs/javascript-api/k6-net-grpc/client/client-connect/#connectparams) 按连接配置 TLS。这在连接到单个 gRPC 服务器、为每个虚拟用户（VU）使用不同 TLS 设置时很有用，从同一个 VU 连接多个 gRPC 服务器时也同样适用。
-- **支持 [k6 x Tempo](/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)：** Grafana Cloud k6 与 [Grafana Cloud Traces](/products/cloud/traces/?pg=grafana-k6-0-46-0-release-all-the-latest-features&plcmt=in-text) 的客户将能够使用现有的 [k6/experimental/tracing](https://k6.io/docs/javascript-api/k6-experimental/tracing/) 模块在 k6 中发起追踪，从而用追踪数据带来的指标与聚合信息丰富他们的测试运行分析页。新的 cloud traces 对 `k6 cloud` 运行将开箱即用。而在 `k6 run` 执行的情形下，需要把环境变量 `K6_CLOUD_TRACES_ENABLED` 设为 `true`。
+- **支持 [k6 x Tempo](https://grafana.com/docs/grafana-cloud/k6/analyze-results/integration-with-grafana-cloud-traces/?pg=blog&plcmt=body-txt)：** Grafana Cloud k6 与 [Grafana Cloud Traces](https://grafana.com/products/cloud/traces/?pg=grafana-k6-0-46-0-release-all-the-latest-features&plcmt=in-text) 的客户将能够使用现有的 [k6/experimental/tracing](https://k6.io/docs/javascript-api/k6-experimental/tracing/) 模块在 k6 中发起追踪，从而用追踪数据带来的指标与聚合信息丰富他们的测试运行分析页。新的 cloud traces 对 `k6 cloud` 运行将开箱即用。而在 `k6 run` 执行的情形下，需要把环境变量 `K6_CLOUD_TRACES_ENABLED` 设为 `true`。
 - **Cloud output v2：** 我们刷新了 cloud output，引入了一套更高效的端到端方案，用于摄入测试产生的指标。主要变化在于刷写指标所用的协议，现在是基于二进制载荷的 HTTP。用户体验上没有显著差别。
 - **xk6-browser 扩展**版本升到 v1.0.2，其中包含破坏性变更。详见下文 "k6 browser 更新"。
 - k6 现在可以配置为**向 Loki 日志输出发送自定义 header**。通过新增的 `header` 配置项实现，用法类似 `label`：
@@ -85,14 +85,14 @@ export default async function () {
 
 ## Grafana Cloud k6 新特性
 
-今年我们宣布 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用（GA），这是我们在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的托管性能测试方案。如果你想试试，Grafana Cloud 有永久免费套餐，每月 500 虚拟用户小时等。[今天就免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。*注意：现有 k6 Cloud 客户不会受到影响——他们将在稍后日期迁移到新体验。*
+今年我们宣布 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt) 正式可用（GA），这是我们在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的托管性能测试方案。如果你想试试，Grafana Cloud 有永久免费套餐，每月 500 虚拟用户小时等。[今天就免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)。*注意：现有 k6 Cloud 客户不会受到影响——他们将在稍后日期迁移到新体验。*
 
 我们持续为 Grafana Cloud k6 增加更多特性。最近的一些新增包括：
 
-- 你可以**[调度测试](/docs/grafana-cloud/k6/author-run/schedule-a-test/?pg=blog&plcmt=body-txt)**，让它在固定时间与固定间隔运行。
+- 你可以**[调度测试](https://grafana.com/docs/grafana-cloud/k6/author-run/schedule-a-test/?pg=blog&plcmt=body-txt)**，让它在固定时间与固定间隔运行。
 - **活动面板（activity panel）**列出当前活跃的测试运行，便于快速跳转、提供便利与全局感知。
 - **用量报告（usage reports）**帮助跟踪团队性能测试项目上发生的一切。
-- 你可以**[自定义并导出测试结果的 PDF](/docs/grafana-cloud/k6/analyze-results/export-results/?pg=blog&plcmt=body-txt)**，用于跟踪与和团队成员分享数据。
+- 你可以**[自定义并导出测试结果的 PDF](https://grafana.com/docs/grafana-cloud/k6/analyze-results/export-results/?pg=blog&plcmt=body-txt)**，用于跟踪与和团队成员分享数据。
 
 ## k6-operator
 
@@ -194,7 +194,7 @@ k6 与所有扩展都受到了某个第三方构建注册表移除 Protobuf 与 
 
 ## k6 Champions
 
-[Grafana k6 Champions 计划](/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=grafana-k6-0-46-0-release-all-the-latest-features&plcmt=in-text)旨在表彰社区内的专家，放大他们的贡献，并与 k6 团队合作。
+[Grafana k6 Champions 计划](https://grafana.com/blog/2022/12/23/introducing-the-grafana-k6-champions-program/?pg=grafana-k6-0-46-0-release-all-the-latest-features&plcmt=in-text)旨在表彰社区内的专家，放大他们的贡献，并与 k6 团队合作。
 
 我们又有好消息：我们已经接受了三位贡献者加入该计划。你可以查看他们各自的 k6 Champion 专访：
 
@@ -215,7 +215,7 @@ k6 与所有扩展都受到了某个第三方构建注册表移除 Protobuf 与 
 
 如果你对即将发布的 k6 消息感兴趣，或想与 k6 社区交流，请在 [Slack](https://k6.io/slack)、[Twitter](https://twitter.com/k6_io)、[LinkedIn](https://www.linkedin.com/company/k6io) 或 [YouTube](https://www.youtube.com/@k6io) 上找我们。测试愉快！
 
-*今天就下载最新版* *[k6 OSS](https://k6.io/docs/)*，或在 Grafana Cloud 上开始性能测试——它有慷慨的永久免费额度，包含 500 虚拟用户小时（VUh），并为各种用例提供套餐。* *[现在就免费注册！](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)*
+*今天就下载最新版* *[k6 OSS](https://k6.io/docs/)*，或在 Grafana Cloud 上开始性能测试——它有慷慨的永久免费额度，包含 500 虚拟用户小时（VUh），并为各种用例提供套餐。* *[现在就免费注册！](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)*
 
 ---
 

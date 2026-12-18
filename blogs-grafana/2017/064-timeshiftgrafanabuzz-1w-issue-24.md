@@ -29,7 +29,7 @@
 
 Grafana 4.6.2 现已可用，包含一批 bug 修复：
 
-- **Prometheus**：修复了 Grafana 中新增的 [Prometheus](/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。详情见 issue #9777
+- **Prometheus**：修复了 Grafana 中新增的 [Prometheus](https://grafana.com/oss/prometheus/) 告警的 bug。如果你用 Prometheus 做告警，务必下载这个版本。详情见 issue #9777
 - **Color picker**：修复了用文本框输入来修改/粘贴颜色字符串之后的 bug #9769
 - **Cloudwatch**：改用 golang 1.9.2 构建 #9667，感谢 @mtanda
 - **Heatmap**：修复了「time series buckets」模式下的 tooltip #9332
@@ -75,7 +75,7 @@ GrafanaCon EU 的门票卖得很快，但我们还为你留了一个座位。201
 
 > 💡 **译注**：Ace Editor 带来的 reformat 解决的是一类具体痛点：ClickHouse 的查询往往很长，嵌套子查询、`WITH` 子句、窗口函数叠在一起，手写时为了对齐会反复调空格，改一个字段就得重排一遍。格式化把这个动作自动化了——但它只改变文本形态，不改变语义，也不会替你发现写错的列名。CHProxy 则完全是另一层的组件：它是放在 ClickHouse 前面的 HTTP 代理，负责连接池、按用户限流、把查询路由到不同集群。两者经常一起出现在生产部署里，但 Grafana 插件本身并不包含 CHProxy，能不能用上取决于你的 ClickHouse 侧怎么搭。
 
-{{< figure src="/images/posts/grafana/064-timeshiftgrafanabuzz-1w-issue-24/01-clickhouse-query-path.svg" caption="ClickHouse 数据源的查询链路：Ace Editor 只负责浏览器里的编写与格式化，查询经服务端代理发出，CHProxy 是 ClickHouse 侧可选的独立组件。" >}}
+![ClickHouse 数据源的查询链路：Ace Editor 只负责浏览器里的编写与格式化，查询经服务端代理发出，CHProxy 是 ClickHouse 侧可选的独立组件。](/images/posts/grafana/064-timeshiftgrafanabuzz-1w-issue-24/01-clickhouse-query-path.svg)
 
 **Influx Admin Panel** —— 这个面板收到了一批小修复。带新功能的版本很快就会到来。
 
@@ -137,7 +137,7 @@ GrafanaCon EU 的门票卖得很快，但我们还为你留了一个座位。201
 
 如果你觉得这些周报有价值，请告诉我们。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_24&pg=timeshiftgrafanabuzz-1w-issue-24&plcmt=in-text)发帖。发现了我漏掉的文章？发给我。帮我们把 timeShift 做得更好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_24&pg=timeshiftgrafanabuzz-1w-issue-24&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_24&pg=timeshiftgrafanabuzz-1w-issue-24&plcmt=in-text)。
 
 ---
 

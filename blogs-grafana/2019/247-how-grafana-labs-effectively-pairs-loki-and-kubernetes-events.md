@@ -20,7 +20,7 @@
 
 ---
 
-我们在 Grafana Labs 内部铺开 [Loki](/oss/loki?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text) 之后，想要的日志就不只是普通应用日志了。特别是在排查由配置、[Kubernetes](https://kubernetes.io/) 或节点重启引起的中断时，我们发现 Kubernetes events 极其有用。
+我们在 Grafana Labs 内部铺开 [Loki](https://grafana.com/oss/loki?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text) 之后，想要的日志就不只是普通应用日志了。特别是在排查由配置、[Kubernetes](https://kubernetes.io/) 或节点重启引起的中断时，我们发现 Kubernetes events 极其有用。
 
 ## 工作原理
 
@@ -55,7 +55,7 @@ LAST SEEN   TYPE  REASON            KIND      MESSAGE
 
 ## Grafana Labs 如何配对 Loki 与 Kubernetes Events
 
-最近一次排查[我们的那次生产环境中断](/blog/2019/07/24/how-a-production-outage-was-caused-using-kubernetes-pod-priorities/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)时，Kubernetes events 确实派上了用场：
+最近一次排查[我们的那次生产环境中断](https://grafana.com/blog/2019/07/24/how-a-production-outage-was-caused-using-kubernetes-pod-priorities/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)时，Kubernetes events 确实派上了用场：
 
 ```
 15m 15m 1 ingester-6f9b57ccbd-rq9qs.15b2d20d55e14865 Pod Normal Preempted default-scheduler by /querier-9467b8d85-7kwf5 on node gke-us-central1-us-central1-bigger-no-6dc155a4-jsqx
@@ -69,11 +69,11 @@ eventrouter 的一个好处是可插拔，你可以自己写一个 *Loki sink*�
 
 下图是这条采集链路：eventrouter 订阅集群 Events 并转成 JSON 行输出，Promtail 读文件、打标签后推给 Loki，最后在 Grafana 里查询。
 
-{{< figure src="/images/posts/grafana/247-how-grafana-labs-effectively-pairs-loki-and-kubernetes-events/01-flow.svg" caption="Events 从 kube-apiserver 到 Grafana 的四段链路：eventrouter 负责订阅与转 JSON，Promtail 负责尾随、pipeline 打标签与推送，Loki 负责索引标签与存储日志块。" >}}
+![Events 从 kube-apiserver 到 Grafana 的四段链路：eventrouter 负责订阅与转 JSON，Promtail 负责尾随、pipeline 打标签与推送，Loki 负责索引标签与存储日志块。](/images/posts/grafana/247-how-grafana-labs-effectively-pairs-loki-and-kubernetes-events/01-flow.svg)
 
 部署 eventrouter 之后，用 `{name=’eventrouter’}` 查询就能在 Kubernetes 里看到 events，非常简单。但随后我注意到 events 数量太多，于是决定至少应该能按 namespace 选择或排序 events。
 
-为此，我利用 Promtail 的 [pipeline 配置](/docs/loki/latest/clients/promtail/pipelines?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，把 namespace 作为额外的 label 加到发往 Loki 的日志上：
+为此，我利用 Promtail 的 [pipeline 配置](https://grafana.com/docs/loki/latest/clients/promtail/pipelines?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，把 namespace 作为额外的 label 加到发往 Loki 的日志上：
 
 ```
 - match:
@@ -98,15 +98,15 @@ eventrouter 的一个好处是可插拔，你可以自己写一个 *Loki sink*�
 
 ## 更多关于 Loki
 
-去年 12 月在 KubeCon 北美站发布的 [Loki](https://github.com/grafana/loki)，是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，它优化了存储、搜索与聚合，同时让日志能在 Grafana 里原生地轻松探索。Loki 在设计上既能[以微服务形态、也能以单体形态](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)轻松运行，并且能[把日志和指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，帮用户省钱。
+去年 12 月在 KubeCon 北美站发布的 [Loki](https://github.com/grafana/loki)，是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，它优化了存储、搜索与聚合，同时让日志能在 Grafana 里原生地轻松探索。Loki 在设计上既能[以微服务形态、也能以单体形态](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)轻松运行，并且能[把日志和指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，帮用户省钱。
 
-不到一年之后，Loki 在 GitHub 上已有近 6,500 颗星，并正[快速接近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
+不到一年之后，Loki 在 GitHub 上已有近 6,500 颗星，并正[快速接近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
 
-在 Grafana Labs，我们一直在努力开发让它成为现实的关键特性，包括 [loki-canary 对缺失日志的早期检测](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)、[Docker 日志驱动插件与对 systemd 的支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，以及通过 [pipeline stage 给非结构化日志添加结构](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
+在 Grafana Labs，我们一直在努力开发让它成为现实的关键特性，包括 [loki-canary 对缺失日志的早期检测](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)、[Docker 日志驱动插件与对 systemd 的支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)，以及通过 [pipeline stage 给非结构化日志添加结构](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
 
-你也可以阅读我们关于 Loki 查询优化的三篇系列文章，涵盖[对 Go 的运用](/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)、[迭代器](/blog/2019/08/19/lokis-path-to-ga-query-optimization-part-two/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)以及[数据摄入保留与 label 查询](/blog/2019/08/20/lokis-path-to-ga-query-optimization-part-three/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
+你也可以阅读我们关于 Loki 查询优化的三篇系列文章，涵盖[对 Go 的运用](https://grafana.com/blog/2019/08/15/lokis-path-to-ga-query-optimization-part-one/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)、[迭代器](https://grafana.com/blog/2019/08/19/lokis-path-to-ga-query-optimization-part-two/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)以及[数据摄入保留与 label 查询](https://grafana.com/blog/2019/08/20/lokis-path-to-ga-query-optimization-part-three/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
 
-记得常回来看看更多[关于 Loki 的内容](/categories/loki/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
+记得常回来看看更多[关于 Loki 的内容](https://grafana.com/categories/loki/?pg=how-grafana-labs-effectively-pairs-loki-and-kubernetes-events&plcmt=in-text)。
 
 ## 总结
 

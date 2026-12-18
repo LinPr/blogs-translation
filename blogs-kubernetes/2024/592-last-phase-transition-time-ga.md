@@ -24,7 +24,7 @@
 
 在此宣布：PersistentVolume 的 `lastTransitionTime` 状态字段在 Kubernetes v1.31 中正式可用（General Availability，GA）！
 
-Kubernetes SIG Storage 团队很高兴地宣布，「PersistentVolumeLastPhaseTransitionTime」这一特性在 Kubernetes v1.28 中以 alpha 形式引入，如今已达到 GA 状态，正式成为 Kubernetes v1.31 发行版的一部分。这项增强帮助 Kubernetes 用户了解一个 [PersistentVolume](/docs/concepts/storage/persistent-volumes/) 是在何时于不同相位之间切换的，从而支持更高效、更有依据的资源管理。
+Kubernetes SIG Storage 团队很高兴地宣布，「PersistentVolumeLastPhaseTransitionTime」这一特性在 Kubernetes v1.28 中以 alpha 形式引入，如今已达到 GA 状态，正式成为 Kubernetes v1.31 发行版的一部分。这项增强帮助 Kubernetes 用户了解一个 [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) 是在何时于不同相位之间切换的，从而支持更高效、更有依据的资源管理。
 
 对于 v1.31 集群，你现在可以假定每个 PersistentVolume 对象都带有 `.status.lastTransitionTime` 字段，其中保存着该卷最近一次切换相位的时间戳。这一变化不是立即生效的：新字段会在某个 PersistentVolume 被更新、并在升级到 Kubernetes v1.31 之后**首次**发生相位切换（`Pending`、`Bound` 或 `Released`）时被填充。
 
@@ -34,12 +34,11 @@ Kubernetes SIG Storage 团队很高兴地宣布，「PersistentVolumeLastPhaseTr
 
 下图展示了 PV 的相位流转以及每一步写入的时间戳：
 
-{{< figure src="/images/posts/kubernetes/592-last-phase-transition-time-ga/01-phase-transitions.svg"
-    caption="每次相位变化时，API server 把当前时间写入 .status.lastTransitionTime；因此这个字段记录的是「最近一次变化」，而不是「创建时间」。" >}}
+![每次相位变化时，API server 把当前时间写入 .status.lastTransitionTime；因此这个字段记录的是「最近一次变化」，而不是「创建时间」。](/images/posts/kubernetes/592-last-phase-transition-time-ga/01-phase-transitions.svg)
 
 > 💡 **译注**：为什么升级后不能给所有存量 PV 一次性补上时间戳？因为「上一次相位切换发生在何时」这个信息在旧数据里根本不存在——补任何值都是编造。Kubernetes 选择让字段保持为空，直到该卷下一次真实发生相位切换。这意味着升级后如果你立刻去查一个挂了几个月没动过的 PV，会得到空值，这不是 bug。要判断「这个卷在当前相位待了多久」，需要同时处理「字段为空」这种情况。
 
-更多细节请阅读 Kubernetes 文档中的[相位切换时间戳](/docs/concepts/storage/persistent-volumes/#phase-transition-timestamp)一节。你也可以阅读此前那篇[博客文章](/blog/2023/10/23/persistent-volume-last-phase-transition-time)，它宣布了该特性在 v1.28 中以 alpha 形式引入。
+更多细节请阅读 Kubernetes 文档中的[相位切换时间戳](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#phase-transition-timestamp)一节。你也可以阅读此前那篇[博客文章](https://kubernetes.io/blog/2023/10/23/persistent-volume-last-phase-transition-time)，它宣布了该特性在 v1.28 中以 alpha 形式引入。
 
 如需提供反馈，请加入我们的 [Kubernetes Storage 特别兴趣小组](https://github.com/kubernetes/community/tree/master/sig-storage)（SIG），或参与我们的[公共 Slack 频道](https://app.slack.com/client/T09NY5SBT/C09QZFCE5)中的讨论。
 

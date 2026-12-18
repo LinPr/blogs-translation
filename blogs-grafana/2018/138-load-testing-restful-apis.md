@@ -23,7 +23,7 @@
 
 *本文最初发表在 [k6.io](https://k6.io/) 上，作者是 George Spanos。Grafana Labs 于 2021 年收购了 k6。*
 
-REST API 大约占当前所有在用 API 的 83%。API 的性能测试对于保障整体系统性能正变得越来越关键。我们来看看如何用 [Grafana k6](/oss/k6/?pg=load-testing-restful-apis&plcmt=in-text) 这个开源负载测试工具对 REST API 的 endpoint 做性能测试。
+REST API 大约占当前所有在用 API 的 83%。API 的性能测试对于保障整体系统性能正变得越来越关键。我们来看看如何用 [Grafana k6](https://grafana.com/oss/k6/?pg=load-testing-restful-apis&plcmt=in-text) 这个开源负载测试工具对 REST API 的 endpoint 做性能测试。
 
 ![对 RESTful API 做负载测试](https://a-us.storyblok.com/f/1022730/7a4637dc51/restful-apis-diagram.png)
 
@@ -39,7 +39,7 @@ REST API 大约占当前所有在用 API 的 83%。API 的性能测试对于保�
 
 一个 RESTful API 服务通常有很多 endpoint。不要通过测试一个 endpoint 去推断另一个 endpoint 的性能特征。这个简单的事实意味着：每个 endpoint 都应该用不同的假设、指标和阈值来测。从单个 endpoint 开始，是启动 API 性能测试的明智做法。
 
-为了对我们的 REST API endpoint 跑小规模负载测试，我们会使用命令行界面（CLI）的 **k6 本地执行模式**。关于如何在本地安装 k6，请看我们的[技术文档](/docs/k6/latest/set-up/install-k6/?pg=load-testing-restful-apis&plcmt=in-text)。
+为了对我们的 REST API endpoint 跑小规模负载测试，我们会使用命令行界面（CLI）的 **k6 本地执行模式**。关于如何在本地安装 k6，请看我们的[技术文档](https://grafana.com/docs/k6/latest/set-up/install-k6/?pg=load-testing-restful-apis&plcmt=in-text)。
 
 当你开始测试类生产环境时，你很可能需要用到 [Cloud Insights](https://k6.io/docs/cloud/analyzing-results/performance-insights) 提供的自动化负载测试结果分析。
 
@@ -101,7 +101,7 @@ WARN[0067] Request Failed error="Get http://api.dev.loadimpact.com/v3/users" : n
 // Client.Timeout exceeded while awaiting headers
 ```
 
-我们立刻明白大部分请求超时了。这是因为默认超时值设为 60 秒，而响应时间超过了这个上限。我们可以在 [http.get](/docs/k6/latest/javascript-api/k6-http/get/?pg=load-testing-restful-apis&plcmt=in-text) 调用里提供自己的 [Params.timeout](/docs/k6/latest/javascript-api/k6-http/params/?pg=load-testing-restful-apis&plcmt=in-text) 来加大超时。
+我们立刻明白大部分请求超时了。这是因为默认超时值设为 60 秒，而响应时间超过了这个上限。我们可以在 [http.get](https://grafana.com/docs/k6/latest/javascript-api/k6-http/get/?pg=load-testing-restful-apis&plcmt=in-text) 调用里提供自己的 [Params.timeout](https://grafana.com/docs/k6/latest/javascript-api/k6-http/params/?pg=load-testing-restful-apis&plcmt=in-text) 来加大超时。
 
 但我们现在还不想这么做。假设我们认为 60 秒对于这个 GET 请求返回完整响应来说已经很充裕了。我们想弄清楚的是：在什么条件下我们的 API 才能为这个 endpoint 返回正常、无错的响应。
 
@@ -154,7 +154,7 @@ k6 run -d 30s -u 20 ./script.js
 
 下图是 k6 虚拟用户的执行闭环，`sleep` 正是让这个循环产生间隙的地方：
 
-{{< figure src="/images/posts/grafana/138-load-testing-restful-apis/01-vu-loop.svg" caption="k6 的每个 VU 是一个闭环：发请求 → 等响应 → 执行 sleep → 立刻进入下一轮迭代；去掉 sleep 就等于让循环没有间隙。" >}}
+![k6 的每个 VU 是一个闭环：发请求 → 等响应 → 执行 sleep → 立刻进入下一轮迭代；去掉 sleep 就等于让循环没有间隙。](/images/posts/grafana/138-load-testing-restful-apis/01-vu-loop.svg)
 
 > 💡 **译注**：`sleep` 在这里不是「让测试更慢」的妥协，而是对真实用户行为的建模——真实用户拿到响应后会阅读、点击、思考，不会零间隔地连发请求。没有 think time 的压测测出来的不是系统的服务能力，而是「把所有 VU 变成无限并发的攻击器」时的崩溃点。这也是为什么加了 `sleep(1)` 之后成功率反而飙升：不是系统变快了，而是负载回到了它本来能承受的量级。
 
@@ -191,9 +191,9 @@ export default function () {
 
 这里要注意几点：
 
-1. 我们把 `http.get` 换成了 `http.post`。k6 支持一整组 HTTP 方法，可以看[这里](/docs/k6/latest/javascript-api/k6-http/?pg=load-testing-restful-apis&plcmt=in-text)。
+1. 我们把 `http.get` 换成了 `http.post`。k6 支持一整组 HTTP 方法，可以看[这里](https://grafana.com/docs/k6/latest/javascript-api/k6-http/?pg=load-testing-restful-apis&plcmt=in-text)。
 2. 我们现在期望 201 状态码，这在创建资源的 endpoint 上很常见。
-3. 我们引入了两个魔法变量 **VU 和 ITER**。我们用它们为 POST 数据生成唯一的动态数据。关于它们的更多内容看[这里](/docs/k6/latest/using-k6/execution-context-variables/?pg=load-testing-restful-apis&plcmt=in-text)。
+3. 我们引入了两个魔法变量 **VU 和 ITER**。我们用它们为 POST 数据生成唯一的动态数据。关于它们的更多内容看[这里](https://grafana.com/docs/k6/latest/using-k6/execution-context-variables/?pg=load-testing-restful-apis&plcmt=in-text)。
 
 有了前几次测试的经验，我们决定跑脚本时保持相同的 VU 和 sleep 值：
 
@@ -209,7 +209,7 @@ k6 run -d 30s -u 20 ./script.js
 
 ## 把一切合到一起
 
-现在我们可以创建一个同时测试两个 endpoint 的脚本，同时为它们各自提供独立的基线性能[阈值](/docs/k6/latest/using-k6/thresholds/?pg=load-testing-restful-apis&plcmt=in-text)。
+现在我们可以创建一个同时测试两个 endpoint 的脚本，同时为它们各自提供独立的基线性能[阈值](https://grafana.com/docs/k6/latest/using-k6/thresholds/?pg=load-testing-restful-apis&plcmt=in-text)。
 
 ```
 import http from "k6/http";
@@ -280,7 +280,7 @@ export default function () {
 
 1. 我们为每个 endpoint 创建了独立的 rate 和 trend。
 2. 我们通过 `options` 变量定义了自定义阈值。我们把阈值放宽了一些，因为不想太贴近系统的极限——GET（Users）的第 95 百分位小于 500ms，POST（Organizations）小于 800ms。
-3. 我们引入了 [batch()](/docs/k6/latest/javascript-api/k6-http/batch/?pg=load-testing-restful-apis&plcmt=in-text) 调用，它让我们能并行执行多种类型的请求。
+3. 我们引入了 [batch()](https://grafana.com/docs/k6/latest/javascript-api/k6-http/batch/?pg=load-testing-restful-apis&plcmt=in-text) 调用，它让我们能并行执行多种类型的请求。
 
 因为我们对系统施加了更多并发负载，我们也决定把 VU 数量降到 15：
 
@@ -294,7 +294,7 @@ k6 run -d 30s -u 15 ./script.js
 
 我们看到所有请求都被成功处理。此外我们现在多了 2 个 rate（“Create Organization” 和 “List Users”），并带有关于其阈值状态的直观标识。具体来说，Create Organization 通过了，但 List Users 失败，因为 500ms 的 p(95) 阈值被突破了。
 
-下一步合乎逻辑的动作是针对那个失败的阈值采取行动。我们是应该提高阈值，还是应该让 API 代码更高效？无论如何，现在我们至少拥有了把负载测试集成进工作流所需的全部工具和知识。你可以继续阅读我们的一些 CI/CD [集成](/docs/k6/latest/misc/integrations/?pg=load-testing-restful-apis&plcmt=in-text#continuous-integration-and-continuous-delivery)指南来延伸这条路。
+下一步合乎逻辑的动作是针对那个失败的阈值采取行动。我们是应该提高阈值，还是应该让 API 代码更高效？无论如何，现在我们至少拥有了把负载测试集成进工作流所需的全部工具和知识。你可以继续阅读我们的一些 CI/CD [集成](https://grafana.com/docs/k6/latest/misc/integrations/?pg=load-testing-restful-apis&plcmt=in-text#continuous-integration-and-continuous-delivery)指南来延伸这条路。
 
 ## 总结
 

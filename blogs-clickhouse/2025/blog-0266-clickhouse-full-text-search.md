@@ -129,7 +129,7 @@ ClickHouse 的全文搜索由一个**原生倒排索引**驱动，也叫 *text i
 
 在底层，ClickHouse 用更高级的数据结构来存储和压缩字典与 posting list，下面继续探讨。
 
-{{< figure src="/images/posts/clickhouse/blog-0266-clickhouse-full-text-search/01-flow.svg" caption="一次 token 查找的路径：先在 FST 字典里定位，累加路径输出得到 posting list 的字节偏移，再读出由 Roaring bitmap 编码的行号集合。" >}}
+![一次 token 查找的路径：先在 FST 字典里定位，累加路径输出得到 posting list 的字节偏移，再读出由 Roaring bitmap 编码的行号集合。](/images/posts/clickhouse/blog-0266-clickhouse-full-text-search/01-flow.svg)
 
 ### FST：空间高效的字典
 
@@ -659,7 +659,7 @@ token 从罕见一直到非常高频：
 
 这个优化**完全自动**，你不需要改查询。我们还在继续改进**冷启动性能**，并会很快让该特性正式可用。
 
-{{< figure src="/images/posts/clickhouse/blog-0266-clickhouse-full-text-search/02-row-level.svg" caption="行级过滤的关键差异：旧路径读完 granule 还要解压文本列再逐行判断，新路径直接把 posting list 变成虚拟布尔列，只读被查询的列。" >}}
+![行级过滤的关键差异：旧路径读完 granule 还要解压文本列再逐行判断，新路径直接把 posting list 变成虚拟布尔列，只读被查询的列。](/images/posts/clickhouse/blog-0266-clickhouse-full-text-search/02-row-level.svg)
 
 > 💡 **译注**：这里的「行级直接过滤」之所以成立，是因为文本索引的 posting list 存的是**精确**行号——不像 minmax、bloom filter 那类跳数索引只给出「这批行可能不匹配」的粗粒度提示，所以它天然可以跳过「读列再逐行确认」这一步。索引粒度默认从 1 调到 64 是同一个权衡的另一面：粒度越小，索引定位越精确，但索引本身要重复存更多 token；粒度越大则索引体积小、写入快，代价是偶尔多读一点数据。理解了这一点，就能明白为什么这个优化对高频词收益最大——频率越高，旧路径第二步要解压的文本列就越多。
 

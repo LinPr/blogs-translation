@@ -31,7 +31,7 @@
 
 本文比较使用托管 [Prometheus](https://prometheus.io/) 服务的成本——Prometheus 事实上已成为现代监控的标准。
 
-我们要看看在 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/)、[Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 与 [VictoriaMetrics Cloud](/products/cloud/) 上承载相同工作负载的成本是多少。
+我们要看看在 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/)、[Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 与 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 上承载相同工作负载的成本是多少。
 
 ## 工作负载
 
@@ -100,9 +100,9 @@ $10000.00 + $32000.00 + $33072.00 = $75072.00
 
 ## VictoriaMetrics Cloud
 
-2022 年 2 月我们宣布 [VictoriaMetrics Cloud 可用](/blog/managed-victoriametrics-announcement/)，并估算过它在最小实例上能承载的工作负载。在 [VictoriaMetrics Cloud](/products/cloud/) 中，不对 sample 数或 cardinality 收费，入向流量也是免费的。客户只为三样东西付费：计算资源（vCPU 与内存）、存储容量与出向流量。
+2022 年 2 月我们宣布 [VictoriaMetrics Cloud 可用](https://victoriametrics.com/blog/managed-victoriametrics-announcement/)，并估算过它在最小实例上能承载的工作负载。在 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 中，不对 sample 数或 cardinality 收费，入向流量也是免费的。客户只为三样东西付费：计算资源（vCPU 与内存）、存储容量与出向流量。
 
-在 [VictoriaMetrics Cloud 可用性](/blog/managed-victoriametrics-announcement/)公告中，我们使用的工作负载与本文非常接近。实际上还略高一些：211k samples/s、约 110 万条唯一 time series。VictoriaMetrics 在 t3.medium 的 AWS 实例上轻松承载这个工作负载（外加读负载），因此成本如下：
+在 [VictoriaMetrics Cloud 可用性](https://victoriametrics.com/blog/managed-victoriametrics-announcement/)公告中，我们使用的工作负载与本文非常接近。实际上还略高一些：211k samples/s、约 110 万条唯一 time series。VictoriaMetrics 在 t3.medium 的 AWS 实例上轻松承载这个工作负载（外加读负载），因此成本如下：
 
 ```
 Compute: $0.25/h for t3.medium instance
@@ -125,9 +125,9 @@ $182.50 + $146.00 = $328.50
 
 > 💡 **译注**：这里 `retention` 相关的磁盘预留逻辑是 VictoriaMetrics 的常见容量规划经验：为了支持 `-retentionPeriod=1` 以及后台 merge 的空间放大，通常需要按「数据量 × 2」准备磁盘。上述计算把 440 GB 的样本量乘以 2 得到约 880 GB，四舍五入为 1 TB。
 
-对于相同工作负载，[VictoriaMetrics Cloud](/products/cloud/) 的价格比 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/) 低 **40 倍**，比 [Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 低 **228 倍**。
+对于相同工作负载，[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 的价格比 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/) 低 **40 倍**，比 [Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 低 **228 倍**。
 
-我同意这个对比并非真正意义上的「苹果对苹果」。在 [VictoriaMetrics Cloud](/products/cloud/) 中，无论现有工作负载多少，你都要为计算资源付费——10k samples/s 与 100k samples/s 大约都是每月 $200。而在 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/) 与 [Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 中，你只为实际写入的数据付费。另一方面，[VictoriaMetrics Cloud](/products/cloud/) 的成本估算极其可预测且透明。
+我同意这个对比并非真正意义上的「苹果对苹果」。在 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 中，无论现有工作负载多少，你都要为计算资源付费——10k samples/s 与 100k samples/s 大约都是每月 $200。而在 [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/) 与 [Google Cloud Managed Service for Prometheus](https://cloud.google.com/stackdriver/docs/managed-prometheus) 中，你只为实际写入的数据付费。另一方面，[VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 的成本估算极其可预测且透明。
 
 下图对比三种方案的计费模型：
 
@@ -157,9 +157,9 @@ $182.50 + $146.00 = $328.50
 
 这次对比中我们跳过了读查询的价格，因为它与使用场景高度相关。有些公司一天只打开几次 Grafana 仪表盘看指标，有些公司则要跑相当昂贵的、覆盖一个月周期的、用于 SLO 计算的 recording rule。我建议读者自行估算读负载的成本。至于摄入成本的估算，建议使用 Google 与 AWS 提供的计算器，或使用我为本文制作的[电子表格](https://docs.google.com/spreadsheets/d/16C34YXjb64iP0gEUNwr48f_XmBujAPLM66hMUxgCP6Q/edit#gid=0)。按这些计算，sample 摄入速率与成本（不含存储成本）的关系如下：
 
-[](/blog/managed-prometheus-pricing/pricing-comparison.webp)基于摄入速率的 AWS 与 Google 托管 Prometheus 定价对比
+[](https://victoriametrics.com/blog/managed-prometheus-pricing/pricing-comparison.webp)基于摄入速率的 AWS 与 Google 托管 Prometheus 定价对比
 
-在 [VictoriaMetrics Cloud](/products/cloud/) 中，**100 万 samples/s** 的摄入速率可以由 m5.8xlarge 实例承载，每月大约 **$6k**；而在 AWS 与 Google 的托管 Prometheus 服务中，这分别要花 **$47k（7 倍）** 与 **$327k（54 倍）**。我相信 [VictoriaMetrics Cloud](/products/cloud/) 是中高工作负载的绝佳选择。
+在 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 中，**100 万 samples/s** 的摄入速率可以由 m5.8xlarge 实例承载，每月大约 **$6k**；而在 AWS 与 Google 的托管 Prometheus 服务中，这分别要花 **$47k（7 倍）** 与 **$327k（54 倍）**。我相信 [VictoriaMetrics Cloud](https://victoriametrics.com/products/cloud/) 是中高工作负载的绝佳选择。
 
 除了 VictoriaMetrics 本身提供的全部特性外，该服务还提供易于配置与运行的监控方案，没有额外的复杂度与维护负担。作为欢迎礼包，我们为[新注册账户](https://console.victoriametrics.cloud/signUp)提供 **$200** 赠金——足够免费运行一个 2vCPU、4GB RAM 的 VictoriaMetrics 实例一个月！
 
@@ -179,7 +179,7 @@ AWS 与 Google 都采用按用量计费，但它们在摄入、存储与查询/�
 
 ### 托管 Prometheus 服务的定价在摄入、存储与查询用量上是怎么计算的？
 
-托管 Prometheus 的定价通常由摄入的 sample 数、存储的数据量、retention 周期以及查询/读量决定。在 VictoriaMetrics，我们建议围绕 scrape 间隔、active series 数量、cardinality 以及仪表盘或告警的频率来建模成本。关于我们云端各套餐的最新信息，请阅读这篇博客：[https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/](/blog/new-tiers-in-victoriametrics-cloud-2025/)
+托管 Prometheus 的定价通常由摄入的 sample 数、存储的数据量、retention 周期以及查询/读量决定。在 VictoriaMetrics，我们建议围绕 scrape 间隔、active series 数量、cardinality 以及仪表盘或告警的频率来建模成本。关于我们云端各套餐的最新信息，请阅读这篇博客：[https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/](https://victoriametrics.com/blog/new-tiers-in-victoriametrics-cloud-2025/)
 
 ### 使用托管 Prometheus 服务是否就不再需要管理基础设施、扩缩容与维护？
 

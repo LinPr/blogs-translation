@@ -24,7 +24,7 @@ OpenTelemetry .NET SIG 很高兴地宣布 OpenTelemetry .NET 自动插桩的[首
 
 > 💡 **译注**：自动插桩（Auto-Instrumentation）指无需修改业务代码即可为应用生成 traces/metrics/logs 的能力，通常通过 agent 或字节码注入实现；手动插桩（Manual Instrumentation）则是开发者在代码中显式调用 OTel API 来产生遥测数据。
 
-要开始使用，请[阅读文档](/docs/zero-code/dotnet)或浏览[示例](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/tree/8b0d32d5fc7b809a264ea1d70b69c8d3c32fb297/examples?from_branch=main)，了解 OpenTelemetry .NET 自动插桩覆盖的不同插桩场景。
+要开始使用，请[阅读文档](https://opentelemetry.io/docs/zero-code/dotnet)或浏览[示例](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/tree/8b0d32d5fc7b809a264ea1d70b69c8d3c32fb297/examples?from_branch=main)，了解 OpenTelemetry .NET 自动插桩覆盖的不同插桩场景。
 
 欢迎反馈：
 

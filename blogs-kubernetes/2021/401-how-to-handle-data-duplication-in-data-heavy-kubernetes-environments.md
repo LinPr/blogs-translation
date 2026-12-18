@@ -32,13 +32,13 @@
 
 ## VolumeSnapshot 来救场
 
-Kubernetes 在 1.12 把 [VolumeSnapshot](/docs/concepts/storage/volume-snapshots/) 作为 Alpha 引入，1.17 进入 Beta，1.20 达到 GA。VolumeSnapshot 使用存储提供方的专用 API 来复制数据卷。
+Kubernetes 在 1.12 把 [VolumeSnapshot](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) 作为 Alpha 引入，1.17 进入 Beta，1.20 达到 GA。VolumeSnapshot 使用存储提供方的专用 API 来复制数据卷。
 
 由于数据本来就在同一个存储设备（设备阵列）上，对于支持本地快照的存储提供方（大多数本地部署存储提供方）而言，复制数据通常是一次元数据操作。你要做的只是让一块新磁盘指向一个不可变快照，然后只保存增量（或者让它做整盘复制）。作为发生在存储后端内部的操作，它要快得多，而且通常不涉及网络传输。公有云的存储提供方底层工作方式略有不同：它们把快照保存到对象存储，在「复制」磁盘时再从对象存储拷回块存储。技术上，云厂商侧确实消耗了大量计算与网络资源，但从 Kubernetes 用户的视角看，无论快照存储在本地还是远端，VolumeSnapshot 的表现是一样的，这个操作不涉及任何计算与网络资源开销。
 
 ## 听起来我们已经有了解决方案，对吧？
 
-实际上，VolumeSnapshot **是命名空间级的**，Kubernetes 保护命名空间级数据不被租户（Namespace）之间共享。这个 Kubernetes 限制是有意的设计决策，目的是让运行在不同 Namespace 中的 Pod 无法挂载另一个应用的 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）。
+实际上，VolumeSnapshot **是命名空间级的**，Kubernetes 保护命名空间级数据不被租户（Namespace）之间共享。这个 Kubernetes 限制是有意的设计决策，目的是让运行在不同 Namespace 中的 Pod 无法挂载另一个应用的 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）。
 
 绕开它的一种做法是在一个 Namespace 里创建多个内容重复的卷。但这很容易引用到错误的那份副本。
 
@@ -66,8 +66,7 @@ Kubernetes 在 1.12 把 [VolumeSnapshot](/docs/concepts/storage/volume-snapshots
 
 下图示意这条链路上各对象的引用关系：
 
-{{< figure src="/images/posts/kubernetes/401-how-to-handle-data-duplication-in-data-heavy-kubernetes-environments/01-golden-snapshot-flow.svg"
-    caption="黄金快照的导入链路：云上快照经 snapshotHandle 导入为集群级的 VolumeSnapshotContent，再由各 Namespace 内的 VolumeSnapshot 引用，最终供给该 Namespace 的 PVC 和 Pod。" >}}
+![黄金快照的导入链路：云上快照经 snapshotHandle 导入为集群级的 VolumeSnapshotContent，再由各 Namespace 内的 VolumeSnapshot 引用，最终供给该 Namespace 的 PVC 和 Pod。](/images/posts/kubernetes/401-how-to-handle-data-duplication-in-data-heavy-kubernetes-environments/01-golden-snapshot-flow.svg)
 
 ## 步骤 1：确定磁盘
 
@@ -135,7 +134,7 @@ id: 6645363163809389170
 
 现在我已经有了黄金快照，它是不可变数据。每个团队都会拿到这份数据的一份副本，团队成员可以随意修改它——前提是为每个团队新建 EBS/持久磁盘。
 
-下面我为每个 Namespace 定义一个 manifest。为了省时间，你可以用 `sed` 或 `yq`、[Kustomize](/docs/tasks/manage-kubernetes-objects/kustomization/) 这类 Kubernetes 感知的模板工具，或者在 CI/CD 流水线里做变量替换，来替换 Namespace 名称（比如把「sandbox01」改成「sandbox42」）。
+下面我为每个 Namespace 定义一个 manifest。为了省时间，你可以用 `sed` 或 `yq`、[Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) 这类 Kubernetes 感知的模板工具，或者在 CI/CD 流水线里做变量替换，来替换 Namespace 名称（比如把「sandbox01」改成「sandbox42」）。
 
 这是一个示例 manifest：
 

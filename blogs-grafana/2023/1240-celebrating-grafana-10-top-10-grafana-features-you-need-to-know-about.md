@@ -17,13 +17,13 @@
 
 ## 导读
 
-自从 Grafana 十年前起步以来，[这个开源项目](https://github.com/grafana/grafana)已经有超过 43,000 次 commit。Grafana 创始人 Torkel Ödegaard 个人就贡献了其中 7,600 多次，他最近[回顾了自己的一些个人最爱](/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)——从早期的查询构建器一直到最新的导航更新。（全文分 12 个小节展开。）
+自从 Grafana 十年前起步以来，[这个开源项目](https://github.com/grafana/grafana)已经有超过 43,000 次 commit。Grafana 创始人 Torkel Ödegaard 个人就贡献了其中 7,600 多次，他最近[回顾了自己的一些个人最爱](https://grafana.com/blog/2023/06/16/celebrating-grafana-10-torkels-top-10-moments-from-a-decade-of-dashboarding/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)——从早期的查询构建器一直到最新的导航更新。（全文分 12 个小节展开。）
 
 ---
 
 有强烈感受的不只 Torkel 一个。结果发现，让 Grafana 团队*不*偏心实在太难了：我们请工程师、产品经理、UX 设计师等等各自说出一个自己在 Grafana 里最爱的功能。有人点出了面板与 UI 里藏着的宝石，有人忍不住聊自己参与做的功能——这也不能怪他们，每项增强都相当棒。
 
-在本文中，你将看到我们的*「不算完全无偏见，但依然完全站得住脚的」Grafana 十大特性榜单*是怎么来的。你可以在 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 上把这些特性连同 [Grafana 10 引入的全部最新更新](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)都玩一遍——它有一个慷慨的永久免费额度，以及适合各种使用场景的方案。（还没有 Grafana Cloud 账户？[今天免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
+在本文中，你将看到我们的*「不算完全无偏见，但依然完全站得住脚的」Grafana 十大特性榜单*是怎么来的。你可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 上把这些特性连同 [Grafana 10 引入的全部最新更新](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=blog&plcmt=body-txt)都玩一遍——它有一个慷慨的永久免费额度，以及适合各种使用场景的方案。（还没有 Grafana Cloud 账户？[今天免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！）
 
 ## 1. Grafana Live
 
@@ -31,7 +31,7 @@
 **引入版本：** Grafana 8.0
 **它做什么：** Grafana 内置了流式（streaming）支持——无需外部数据源。把数据推送到 `/api/live/push/:streamId`，然后用内置的 Grafana 数据源选中那条流，就能实时可视化它。
 
-想了解更多，请查看我们的 [Grafana Live 文档](/docs/grafana/latest/setup-grafana/set-up-grafana-live/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
+想了解更多，请查看我们的 [Grafana Live 文档](https://grafana.com/docs/grafana/latest/setup-grafana/set-up-grafana-live/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
 
 ## 2. 查询构建器
 
@@ -39,7 +39,7 @@
 **引入版本：** Grafana 9.0
 **它做什么：** 这个提名有点私人，因为是我参与做的功能，但我真的很喜欢查询构建器。我们为 Grafana Loki 与 Prometheus（见下图）构建了查询构建器，帮助新用户跨过门槛、在 Grafana 里起步。现在即便你不太确定查询语言该怎么写，也能查询并可视化数据。
 
-想了解更多，请阅读我们关于 [Prometheus 查询构建器](/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)和 [Loki 查询构建器](/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)的博客。
+想了解更多，请阅读我们关于 [Prometheus 查询构建器](https://grafana.com/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)和 [Loki 查询构建器](https://grafana.com/blog/2022/07/05/new-in-grafana-9-the-grafana-loki-query-builder-makes-writing-logql-queries-easier/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)的博客。
 
 ## 3. 命令面板
 
@@ -47,7 +47,7 @@
 **引入版本：** Grafana 9.0
 **它做什么：** 不用鼠标、双手不离键盘地在 Grafana UI 里穿梭。按下 `cmd + k`，一个菜单弹出来，所有你需要的键盘命令都触手可及。
 
-想了解更多，请阅读我们[关于命令面板的博客](/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
+想了解更多，请阅读我们[关于命令面板的博客](https://grafana.com/blog/2022/06/22/new-in-grafana-9-introducing-the-command-palette/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
 
 ## 4. 基于角色的访问控制（RBAC）更新\*
 
@@ -57,7 +57,7 @@
 
 *\* 该特性仅在 Grafana Enterprise 与 Grafana Cloud Advanced 中可用。*
 
-想了解更多，请查看我们的 [RBAC 文档](/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
+想了解更多，请查看我们的 [RBAC 文档](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
 
 ## 5. 公开仪表盘
 
@@ -65,7 +65,7 @@
 **引入版本：** Grafana 9.1
 **它做什么：** 公开仪表盘让你能把 Grafana 仪表盘分享给任何人，即便对方不是你 Grafana 组织中的成员。用户现在可以分享带最新数据的仪表盘——无论为工作还是为娱乐。
 
-想了解更多，请阅读博客上关于[公开仪表盘](/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)的文章。
+想了解更多，请阅读博客上关于[公开仪表盘](https://grafana.com/blog/2022/08/17/new-in-grafana-9.1-share-your-grafana-dashboard-with-anyone-via-public-dashboards/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)的文章。
 
 ## 6. 可视化建议
 
@@ -73,7 +73,7 @@
 **引入版本：** Grafana 9.1
 **它做什么：** 这个功能藏在面板编辑选项里。它会分析你的数据与查询上下文，为可视化提供智能建议。与其一个一个点开各种可视化类型，你可以立刻总览数据在许多不同面板里长什么样。更棒的是，它用的是查询返回的真实数据而不是样本数据。它还很聪明，能建议同一可视化但启用不同选项——所以这个功能也是一种教用户「Grafana 可视化能做什么」的方式。
 
-想了解更多，请查看我们的[可视化文档](/docs/grafana/latest/panels-visualizations/visualizations/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
+想了解更多，请查看我们的[可视化文档](https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
 
 ## 7. 从 Explore 到仪表盘
 
@@ -81,7 +81,7 @@
 **引入版本：** Grafana 9.0
 **它做什么：** 轻松地把 Explore 界面里的一次数据探索会话转换、搬移成一个完整的仪表盘。这个特性提供了从临时数据探索到仪表盘内更持久、可分享的可视化之间的无缝过渡。
 
-想更熟悉 Explore，请阅读我们的 [Grafana 文档](/docs/grafana/latest/explore/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
+想更熟悉 Explore，请阅读我们的 [Grafana 文档](https://grafana.com/docs/grafana/latest/explore/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text)。
 
 ## 8. 链式变量
 
@@ -89,7 +89,7 @@
 **引入版本：** Grafana 8.0
 **它做什么：** 这个功能简单但用途广泛。你可以用模板变量去过滤*其他模板变量*。这样做，你就能建立一组渐进的过滤器，帮你精确下钻到想找的数据，而不用无尽地滚动。
 
-更多信息请参见我们的[链式变量文档](/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text#chained-variables)。
+更多信息请参见我们的[链式变量文档](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text#chained-variables)。
 
 > 💡 **译注**：**链式变量（chained variables）** 是仪表盘设计中一个看似不起眼、实则决定可用性的功能。它的机制是：变量 B 的查询里引用变量 A，于是 A 变化时 B 的候选值会被重新计算。
 >
@@ -111,7 +111,7 @@
 **引入版本：** Grafana 8.2
 **它做什么：** 直接在 Grafana 内部查找并安装插件，全程无需重启系统打断你。插件目录把构建仪表盘的复杂度降下来，让你不必是个技术高手也能踏入插件这个多样的世界。
 
-想了解更多，请阅读博客上关于[插件目录](/blog/2021/10/07/grafana-8.2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text#a-dynamic-plugin-catalog-and-plugin-experience)的文章。
+想了解更多，请阅读博客上关于[插件目录](https://grafana.com/blog/2021/10/07/grafana-8.2-released-dynamic-plugin-catalog-new-fine-grained-access-control-permissions-and-more/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text#a-dynamic-plugin-catalog-and-plugin-experience)的文章。
 
 这十项功能按「影响了哪一层用户」大致可以分三类，理解这个分层有助于判断自己该先上手哪个：
 
@@ -136,21 +136,21 @@
 
 ## 开始使用 Grafana 10
 
-无论你管理着海量数据、分析指标，还是单纯热爱制作引人入胜的仪表盘，[Grafana 10](/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text) 都带来了新的能力，帮你超越单纯的数据可视化。你将能组织出讲得通复杂信息的叙述、把洞察分享给更广泛的受众，或者驱动更有影响力、更有把握的决策。
+无论你管理着海量数据、分析指标，还是单纯热爱制作引人入胜的仪表盘，[Grafana 10](https://grafana.com/blog/2023/06/13/grafana-10-release-all-the-new-features-to-know/?pg=celebrating-grafana-10-top-10-grafana-features-you-need-to-know-about&plcmt=in-text) 都带来了新的能力，帮你超越单纯的数据可视化。你将能组织出讲得通复杂信息的叙述、把洞察分享给更广泛的受众，或者驱动更有影响力、更有把握的决策。
 
-完整的新特性列表，请查看我们的 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或者 [Grafana 10.0 新特性文档](/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)。
+完整的新特性列表，请查看我们的 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/main/CHANGELOG.md)，或者 [Grafana 10.0 新特性文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v10-0/?pg=blog&plcmt=body-txt)。
 
 你也可以加入我们的 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=blog&plcmt=body-txt)，讨论任何新特性、工作流，或者如何把这些变化融入你的仪表盘、查询与可视化。
 
-想看到所有最新特性的现场演示，请查看我们 GrafanaCON 2023 的场次「[深入 Grafana 10](/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)」，或者观看我们 7 月 19 日的免费网络研讨会「[Grafana LGTM 技术栈入门](/go/webinar/getting-started-with-grafana-lgtm-stack/?pg=videos&plcmt=upcoming-webinars)」。
+想看到所有最新特性的现场演示，请查看我们 GrafanaCON 2023 的场次「[深入 Grafana 10](https://grafana.com/about/events/grafanacon/2023/session/grafana-10-deep-dive/?pg=blog&plcmt=body-txt)」，或者观看我们 7 月 19 日的免费网络研讨会「[Grafana LGTM 技术栈入门](https://grafana.com/go/webinar/getting-started-with-grafana-lgtm-stack/?pg=videos&plcmt=upcoming-webinars)」。
 
 ## 今天就升级 Grafana
 
-今天[下载最新版本的 Grafana](/grafana/download/?pg=blog&plcmt=body-txt)，或者在 Grafana Cloud 上试用——它有一个慷慨的永久免费额度，以及适合各种使用场景的方案。[今天免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
+今天[下载最新版本的 Grafana](https://grafana.com/grafana/download/?pg=blog&plcmt=body-txt)，或者在 Grafana Cloud 上试用——它有一个慷慨的永久免费额度，以及适合各种使用场景的方案。[今天免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)
 
-关于升级 Grafana 安装的更多信息，请参考我们的[升级 Grafana 文档](/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)。
+关于升级 Grafana 安装的更多信息，请参考我们的[升级 Grafana 文档](https://grafana.com/docs/grafana/latest/installation/upgrading/?pg=blog&plcmt=body-txt)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与仪表盘的最简单方式。我们近期为慷慨的永久免费额度新增了特性，包括三个用户可使用全部企业级插件。而且有适合各种使用场景的方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)！*
 
 ---
 

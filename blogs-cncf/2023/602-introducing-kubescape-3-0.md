@@ -157,7 +157,7 @@ Kubescape 有两种方式扫描运行中的集群：通过 Helm chart 安装集�
 
 下图示意 3.0 里的数据路径——扫描结果先落成集群内资源，再由 exporter 转成指标：
 
-{{< figure src="/images/posts/cncf/602-introducing-kubescape-3-0/01-incluster-scan-flow.svg" caption="Kubescape 3.0 的集群内数据路径：CLI 或集群内 agent 产出扫描结果，以 CRD 形式存储，再由 Prometheus exporter 暴露指标并接 Alertmanager 告警。" >}}
+![Kubescape 3.0 的集群内数据路径：CLI 或集群内 agent 产出扫描结果，以 CRD 形式存储，再由 Prometheus exporter 暴露指标并接 Alertmanager 告警。](/images/posts/cncf/602-introducing-kubescape-3-0/01-incluster-scan-flow.svg)
 
 ### 第三方集群数据服务
 

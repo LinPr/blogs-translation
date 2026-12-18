@@ -21,19 +21,19 @@
 
 ---
 
-今天，我们发布一款新产品：[Grafana Enterprise Logs](/products/enterprise/logs/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。它由用于云原生日志聚合的开源项目 [Grafana Loki](/oss/loki/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 驱动，由该项目的维护者构建，为我们不断壮大的、面向企业的自管理可观测性栈添上了令人兴奋的一块。
+今天，我们发布一款新产品：[Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。它由用于云原生日志聚合的开源项目 [Grafana Loki](https://grafana.com/oss/loki/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 驱动，由该项目的维护者构建，为我们不断壮大的、面向企业的自管理可观测性栈添上了令人兴奋的一块。
 
-我们一体化的 [Grafana Enterprise Stack](/products/enterprise/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 现在包含：
+我们一体化的 [Grafana Enterprise Stack](https://grafana.com/products/enterprise/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 现在包含：
 
-- **[Grafana Enterprise](/products/enterprise/grafana/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**：Grafana 的增强版，包含企业功能、支持服务，以及针对 Splunk、New Relic、MongoDB、ServiceNow、Oracle 和 Snowflake 等其他商业工具的数据源插件。
-- **[Grafana Enterprise Metrics](/products/enterprise/metrics/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**：一个无限扩展、兼容 Prometheus 的指标系统，面向大型组织设计，使用和维护都很简单。
-- **[Grafana Enterprise Logs](/products/enterprise/logs/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**。
+- **[Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**：Grafana 的增强版，包含企业功能、支持服务，以及针对 Splunk、New Relic、MongoDB、ServiceNow、Oracle 和 Snowflake 等其他商业工具的数据源插件。
+- **[Grafana Enterprise Metrics](https://grafana.com/products/enterprise/metrics/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**：一个无限扩展、兼容 Prometheus 的指标系统，面向大型组织设计，使用和维护都很简单。
+- **[Grafana Enterprise Logs](https://grafana.com/products/enterprise/logs/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)**。
 
-**注意：** 我们也在 [Grafana Cloud](/products/cloud/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 提供完全托管的全栈方案，它的[免费套餐包含 10K 条 Prometheus 指标序列和 50GB 日志](/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。
+**注意：** 我们也在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text) 提供完全托管的全栈方案，它的[免费套餐包含 10K 条 Prometheus 指标序列和 50GB 日志](https://grafana.com/blog/2021/01/12/the-new-grafana-cloud-the-only-composable-observability-stack-for-metrics-logs-and-traces-now-with-free-and-paid-plans-to-suit-every-use-case/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。
 
 日志是现代可观测性栈的关键支柱之一。向云原生和微服务架构的迁移，带来了日志量的爆炸式增长。日志虽然很有价值，但我们经常从企业客户那里听到：随着业务规模扩大，其他日志方案会变得贵到无法承受，而且不能与指标原生集成。
 
-开源的 Loki 项目解决了这些问题——自[我们在 2018 年发布它](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)以来，它的人气一路飙升。Loki 只索引日志周边的元数据，而不索引日志行本身，这让它成为一个快速、高性价比且高度可扩展的方案。通过使用与 Prometheus 相同的服务发现，Loki 能保证你的日志与指标拥有一致的标签——这让你可以在指标与日志之间无缝切换，保留上下文、节省时间。Loki 把所有东西都存在常见的对象存储里，依赖最少，运维也因此简化。
+开源的 Loki 项目解决了这些问题——自[我们在 2018 年发布它](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)以来，它的人气一路飙升。Loki 只索引日志周边的元数据，而不索引日志行本身，这让它成为一个快速、高性价比且高度可扩展的方案。通过使用与 Prometheus 相同的服务发现，Loki 能保证你的日志与指标拥有一致的标签——这让你可以在指标与日志之间无缝切换，保留上下文、节省时间。Loki 把所有东西都存在常见的对象存储里，依赖最少，运维也因此简化。
 
 但企业往往需要额外功能，包括访问控制、赔偿条款与支持保证，才能推动更广泛的采用。许多公司不能把日志放在云上，需要本地部署方案。
 
@@ -75,9 +75,9 @@ Grafana Enterprise Logs 与开源 Loki 已有的功能集 100% 兼容。它在 L
 
 ## 进一步了解 Grafana Enterprise Logs
 
-我们将在 3 月 18 日一场一小时的网络研讨会上深入介绍 Grafana Enterprise Logs。[现在注册「Grafana Enterprise Logs: Logging with security and scale」](/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。
+我们将在 3 月 18 日一场一小时的网络研讨会上深入介绍 Grafana Enterprise Logs。[现在注册「Grafana Enterprise Logs: Logging with security and scale」](https://grafana.com/go/webinar/grafana-enterprise-logs-logging-with-security-and-scale?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)。
 
-你也可以[在文档里进一步了解 Grafana Enterprise Logs](/docs/enterprise-logs/latest/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)；如果想试用，[联系我们](/contact?about=grafana-enterprise-logs&pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)！
+你也可以[在文档里进一步了解 Grafana Enterprise Logs](https://grafana.com/docs/enterprise-logs/latest/?pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)；如果想试用，[联系我们](https://grafana.com/contact?about=grafana-enterprise-logs&pg=introducing-grafana-enterprise-logs-a-core-part-of-the-grafana-enterprise-stack-integrated-observability-solution&plcmt=in-text)！
 
 ---
 

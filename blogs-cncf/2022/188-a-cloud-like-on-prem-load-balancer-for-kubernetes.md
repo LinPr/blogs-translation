@@ -79,8 +79,7 @@
 
 下图把「交换机做 L3」和「网关做 L4」两种落点的能力差异并排放：
 
-{{< figure src="/images/posts/cncf/188-a-cloud-like-on-prem-load-balancer-for-kubernetes/01-switch-vs-gateway.svg"
-    caption="交换机的 ECMP 只能按五元组哈希做 L3 分发，无法按目的端口挑后端；网络网关可以在做路由的同时按端口 DNAT 到不同后端。" >}}
+![交换机的 ECMP 只能按五元组哈希做 L3 分发，无法按目的端口挑后端；网络网关可以在做路由的同时按端口 DNAT 到不同后端。](/images/posts/cncf/188-a-cloud-like-on-prem-load-balancer-for-kubernetes/01-switch-vs-gateway.svg)
 
 ## 为什么网络网关是做四层负载均衡的好位置？
 
@@ -143,8 +142,7 @@ spec:
 
 下图示意一条入向请求从公网 VIP 到 Pod 的完整路径：
 
-{{< figure src="/images/posts/cncf/188-a-cloud-like-on-prem-load-balancer-for-kubernetes/02-request-path.svg"
-    caption="公网 VIP 落在网络网关上，由 nftables 按端口 DNAT 到某个节点的 NodePort，再由节点本地的转发规则送到 Pod。" >}}
+![公网 VIP 落在网络网关上，由 nftables 按端口 DNAT 到某个节点的 NodePort，再由节点本地的转发规则送到 Pod。](/images/posts/cncf/188-a-cloud-like-on-prem-load-balancer-for-kubernetes/02-request-path.svg)
 
 我自己做过网络运维，从中学到很多；也从我们的客户身上学到很多——他们用 Netris 运行着中到大型的私有云基础设施。
 

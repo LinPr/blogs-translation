@@ -28,7 +28,7 @@ ClickHouse 早就有官方的 Terraform provider，但它管的是「云上的�
 
 ![Terraform provider 示意图](https://cms.clickhouse-dev.com:1337/uploads/Terraform_5c3b11375a.png)
 
-{{< figure src="/images/posts/clickhouse/blog-0680-new-terraform-provider-manage-clickhouse-database-users-roles-and-privileges-wit/01-flow.svg" caption="两个 provider 的分工：clickhouse 走 Cloud OpenAPI 管控制平面，clickhousedbops 用 native 协议连库、以 SQL 在数据平面里落成数据库/用户/角色/授权。" >}}
+![两个 provider 的分工：clickhouse 走 Cloud OpenAPI 管控制平面，clickhousedbops 用 native 协议连库、以 SQL 在数据平面里落成数据库/用户/角色/授权。](/images/posts/clickhouse/blog-0680-new-terraform-provider-manage-clickhouse-database-users-roles-and-privileges-wit/01-flow.svg)
 
 ## Terraform provider 上手指南
 

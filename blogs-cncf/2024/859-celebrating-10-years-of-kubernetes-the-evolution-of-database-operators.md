@@ -25,8 +25,7 @@
 
 下图把这条演进线索按时间排开：
 
-{{< figure src="/images/posts/cncf/859-celebrating-10-years-of-kubernetes-the-evolution-of-database-operators/01-evolution.svg"
-    caption="数据库 operator 的十年演进：2016 年的 operator 概念与 StatefulSet 是分水岭，此前的 Kubernetes 无法承载有状态负载。" >}}
+![数据库 operator 的十年演进：2016 年的 operator 概念与 StatefulSet 是分水岭，此前的 Kubernetes 无法承载有状态负载。](/images/posts/cncf/859-celebrating-10-years-of-kubernetes-the-evolution-of-database-operators/01-evolution.svg)
 
 **早期与关键发展**
 

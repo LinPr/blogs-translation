@@ -94,8 +94,7 @@ sum by (k8s_namespace_name) (app_ads_ad_requests_total)
 
 下图对比了这两种做法在 PromQL 上的差别：
 
-{{< figure src="/images/posts/cncf/522-a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/01-target-info.svg"
-    caption="resource 属性只存在 target_info 里时，每次按 namespace 筛选都要做 vector join；把属性复制成普通 label 后，筛选退化为一次 label matcher。" >}}
+![resource 属性只存在 target_info 里时，每次按 namespace 筛选都要做 vector join；把属性复制成普通 label 后，筛选退化为一次 label matcher。](/images/posts/cncf/522-a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/01-target-info.svg)
 
 ## 3. 理解命名约定与限制
 
@@ -148,8 +147,7 @@ static DoubleHistogram createDurationHistogram(
 
 下图对比了两种导出方式在数据流上的差异：
 
-{{< figure src="/images/posts/cncf/522-a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/02-exporters.svg"
-    caption="左：Prometheus exporter 让每个 Collector 暴露一个聚合的 /metrics，Prometheus 逐个拉取，抓取瞬间形成尖峰且难以水平扩展；右：Remote Write exporter 主动推送，多个 Collector 可并行扩展。" >}}
+![左：Prometheus exporter 让每个 Collector 暴露一个聚合的 /metrics，Prometheus 逐个拉取，抓取瞬间形成尖峰且难以水平扩展；右：Remote Write exporter 主动推送，多个 Collector 可并行扩展。](/images/posts/cncf/522-a-practical-guide-to-data-collection-with-opentelemetry-and-prometheus/02-exporters.svg)
 
 ## 7. 配置乱序（OOO）写入
 

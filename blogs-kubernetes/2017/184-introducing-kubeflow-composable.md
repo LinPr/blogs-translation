@@ -35,18 +35,18 @@ Kubernetes 迅速成为「在任何地方部署复杂工作负载」的混合方
 为解决这些问题，我们宣布创建 Kubeflow 项目：一个新的开源 GitHub 仓库，致力于让在 Kubernetes 上使用 ML 栈变得简单、快速且可扩展。这个仓库包含：
 
 - JupyterHub，用于创建与管理交互式 Jupyter notebook
-- 一个 TensorFlow [Custom Resource](/docs/concepts/api-extension/custom-resources/)（CRD），可以配置为使用 CPU 或 GPU，并通过一个设置调整到集群的规模
+- 一个 TensorFlow [Custom Resource](https://kubernetes.io/docs/concepts/api-extension/custom-resources/)（CRD），可以配置为使用 CPU 或 GPU，并通过一个设置调整到集群的规模
 - 一个 TF Serving 容器
 
 因为这个方案依赖 Kubernetes，所以它能在 Kubernetes 能跑的任何地方运行。起一个集群就能开工。
 
 这三块东西在一次部署里是怎么组合起来的：
 
-{{< figure src="/images/posts/kubernetes/184-introducing-kubeflow-composable/01-kubeflow-stack.svg" caption="Kubeflow 最初的三块组件：JupyterHub 负责交互式开发，TFJob（TensorFlow CRD）用声明式 YAML 描述 trainers / PS / GPU 数量，TF Serving 把导出的模型挂成在线推理服务。" >}}
+![Kubeflow 最初的三块组件：JupyterHub 负责交互式开发，TFJob（TensorFlow CRD）用声明式 YAML 描述 trainers / PS / GPU 数量，TF Serving 把导出的模型挂成在线推理服务。](/images/posts/kubernetes/184-introducing-kubeflow-composable/01-kubeflow-stack.svg)
 
 ## 使用 Kubeflow
 
-假设你手上有两个不同的 Kubernetes 集群：一个本地 [minikube](https://github.com/kubernetes/minikube) 集群，和一个[带 GPU 的 GKE 集群](https://docs.google.com/forms/d/1JNnoUe1_3xZvAogAi16DwH6AjF2eu08ggED24OGO7Xc/viewform?edit_requested=true)；并且你已经定义了两个 [kubectl context](/docs/tasks/access-application-cluster/configure-access-multiple-clusters/#define-clusters-users-and-contexts)，分别叫 minikube 和 gke。
+假设你手上有两个不同的 Kubernetes 集群：一个本地 [minikube](https://github.com/kubernetes/minikube) 集群，和一个[带 GPU 的 GKE 集群](https://docs.google.com/forms/d/1JNnoUe1_3xZvAogAi16DwH6AjF2eu08ggED24OGO7Xc/viewform?edit_requested=true)；并且你已经定义了两个 [kubectl context](https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/#define-clusters-users-and-contexts)，分别叫 minikube 和 gke。
 
 首先初始化我们的 [ksonnet](https://github.com/ksonnet) 应用，并安装 Kubeflow 包。（要用 ksonnet，得先在操作系统上装好它——安装说明在[这里](https://github.com/ksonnet/ksonnet)）
 

@@ -94,8 +94,7 @@
 
 下图把这条链路画成一条管道：每一段都在减少数据量、增加上下文。
 
-{{< figure src="/images/posts/cncf/982-how-to-transform-telemetry-data-from-ingest-to-actionable-insights/01-ingest-to-insight.svg"
-    caption="从摄入到可行动洞察：过滤降噪、聚合降维、可视化呈现，最后落到具体的排查与决策动作。" >}}
+![从摄入到可行动洞察：过滤降噪、聚合降维、可视化呈现，最后落到具体的排查与决策动作。](/images/posts/cncf/982-how-to-transform-telemetry-data-from-ingest-to-actionable-insights/01-ingest-to-insight.svg)
 
 > 💡 **译注**：这条链路之所以强调顺序，是因为每一步都在为下一步减少候选集——过滤把「全部数据」缩到「可疑时间窗」，聚合把「海量点」缩成「趋势」，可视化再把它变成人能一眼扫完的形状。跳过前面直接看看板，等于把降维工作交给眼睛，数据量一大就失效。另外要注意：过滤器一旦写错，后面所有步骤都会在一个错误的子集上「正确地」得出结论，这是可观测性排障里最常见也最难发现的坑。
 

@@ -33,7 +33,7 @@
 
 **当前所在地/时区：** 我现在住在爱尔兰的戈尔韦（Galway），我人生大部分时间都在这里度过。
 
-**你在 Grafana Labs 做什么？** 我是全栈工程师，大部分时间在做 [Explore](/docs/features/explore/?pg=meet-the-grafana-labs-team-kay-delaney&plcmt=in-text)，不过偶尔也会做 Grafana 的其他部分。
+**你在 Grafana Labs 做什么？** 我是全栈工程师，大部分时间在做 [Explore](https://grafana.com/docs/features/explore/?pg=meet-the-grafana-labs-team-kay-delaney&plcmt=in-text)，不过偶尔也会做 Grafana 的其他部分。
 
 **你参与哪些开源项目？** 除了 Grafana，我也给 Slate 和 [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) 贡献过一点东西。没什么特别有意思的，都是 bug 修复之类的，但能参与别的开源项目总归是件好事！
 

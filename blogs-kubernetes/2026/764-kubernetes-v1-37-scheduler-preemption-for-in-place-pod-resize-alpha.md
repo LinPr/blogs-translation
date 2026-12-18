@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- 核心的 [原地 Pod 扩缩容](/blog/2025/12/19/kubernetes-v1-35-in-place-Pod-resize-ga/)（In-Place Pod Resize）在 v1.35 已经 GA，但节点没有余量时，Kubelet 只能把扩容请求标成 `Deferred` 并无限期等待。
+- 核心的 [原地 Pod 扩缩容](https://kubernetes.io/blog/2025/12/19/kubernetes-v1-35-in-place-Pod-resize-ga/)（In-Place Pod Resize）在 v1.35 已经 GA，但节点没有余量时，Kubelet 只能把扩容请求标成 `Deferred` 并无限期等待。
 - v1.37 新增 **scheduler preemption for in-place Pod resize**（Alpha，特性门控 `InPlacePodVerticalScalingSchedulerPreemption`）：由 `kube-scheduler` 在受影响的**同一台 Node** 上抢占低优先级 Pod，为高优先级 Pod 的原地扩容腾出空间。
 - 抢占严格局限于该 Pod 已绑定的节点；即使把该节点上所有可抢占的低优先级工作负载都驱逐完仍不够，扩容会继续停留在 `Deferred`。
 - 调度器把扩容所需资源视为**已消费**，避免调度竞态和重复分配，Kubelet 才能在抢占生效后执行扩容。
@@ -22,7 +22,7 @@
 
 ---
 
-在 Kubernetes 中，资源分配历来是 Pod 初次调度与放置时做出的静态决定。随着核心的[原地 Pod 扩缩容](/blog/2025/12/19/kubernetes-v1-35-in-place-Pod-resize-ga/)特性在 v1.35 晋升为 General Availability，应用开发者和集群运维人员获得了动态调整运行中容器 CPU 与内存分配的能力，而且不会引入破坏性重启或应用停机。
+在 Kubernetes 中，资源分配历来是 Pod 初次调度与放置时做出的静态决定。随着核心的[原地 Pod 扩缩容](https://kubernetes.io/blog/2025/12/19/kubernetes-v1-35-in-place-Pod-resize-ga/)特性在 v1.35 晋升为 General Availability，应用开发者和集群运维人员获得了动态调整运行中容器 CPU 与内存分配的能力，而且不会引入破坏性重启或应用停机。
 
 然而，原地扩缩容也带来了一个独特的资源调度缝隙：如果一个运行中的 Pod 请求的扩容超过了宿主节点的可分配余量，Kubelet 只能把这个请求标记为 `Deferred`。该 Pod 会无限期停在这个状态，等待节点上的资源自然腾出来。
 
@@ -30,7 +30,7 @@
 
 ## 「Deferred」扩容的难题
 
-要理解为什么需要这套抢占机制，先看看 Kubernetes 如何处理运行中 Pod 的扩缩容。当用户或控制器（例如 [Vertical Pod Autoscaler](/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)）更新一个活跃容器的资源 requests 时，Kubelet 会评估底层节点是否有足够的空闲可分配容量来满足这次上调。
+要理解为什么需要这套抢占机制，先看看 Kubernetes 如何处理运行中 Pod 的扩缩容。当用户或控制器（例如 [Vertical Pod Autoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)）更新一个活跃容器的资源 requests 时，Kubelet 会评估底层节点是否有足够的空闲可分配容量来满足这次上调。
 
 如果节点资源已被充分利用、无法满足新的 limits，Kubelet 会把该容器的 `resizeStatus`（在 Pod 的 `status.containerStatuses[]` 中上报）设为 `Deferred`。与 `Infeasible` 的扩容请求（因为超出物理机边界、namespace limit range 或准入配额而被立即拒绝）不同，`Deferred` 状态表示请求本身合法，只是暂时无法执行，需要等待节点容量变得可用。
 
@@ -82,7 +82,7 @@
 
 下图展示了抢占与扩容的完整闭环：
 
-{{< figure src="/images/posts/kubernetes/764-kubernetes-v1-37-scheduler-preemption-for-in-place-pod-resize-alpha/01-preemption-loop.svg" caption="Kubelet 发现节点余量不足 → 置 Deferred → 调度器拦截该 Pod 并做单节点抢占 → 驱逐低优先级 Pod → 资源视为已预留 → Kubelet 执行扩容并上报 ResizeCompleted。" >}}
+![Kubelet 发现节点余量不足 → 置 Deferred → 调度器拦截该 Pod 并做单节点抢占 → 驱逐低优先级 Pod → 资源视为已预留 → Kubelet 执行扩容并上报 ResizeCompleted。](/images/posts/kubernetes/764-kubernetes-v1-37-scheduler-preemption-for-in-place-pod-resize-alpha/01-preemption-loop.svg)
 
 ## 节点级的抢占配置
 

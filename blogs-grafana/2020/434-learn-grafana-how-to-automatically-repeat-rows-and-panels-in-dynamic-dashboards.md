@@ -24,11 +24,11 @@
 
 变量让你用同一份仪表盘服务所有服务。从下拉菜单里选你要看的服务，面板就只显示那个服务的指标。
 
-[Grafana](/oss/?pg=blog&plcmt=body-txt) 让你用*模板变量*（template variable）构建动态仪表盘。查询里出现的任何变量，都会在查询发给数据库之前被替换成该变量的当前值。
+[Grafana](https://grafana.com/oss/?pg=blog&plcmt=body-txt) 让你用*模板变量*（template variable）构建动态仪表盘。查询里出现的任何变量，都会在查询发给数据库之前被替换成该变量的当前值。
 
 你当然可以创建一个自定义变量、手动填好可用值，但模板变量的威力来自它能查询数据源、根据数据动态更新取值——比如一个集群里所有节点的主机名。
 
-变量的常见用法是在面板内部过滤数据。这篇博客属于 *Learn Grafana* 系列（该系列讲怎么构建[有效](/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=blog&plcmt=body-txt)且[高效](/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)的仪表盘），我们要看的是如何通过*重复面板*（repeated panels）这个特性动态地增删整个面板。
+变量的常见用法是在面板内部过滤数据。这篇博客属于 *Learn Grafana* 系列（该系列讲怎么构建[有效](https://grafana.com/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=blog&plcmt=body-txt)且[高效](https://grafana.com/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)的仪表盘），我们要看的是如何通过*重复面板*（repeated panels）这个特性动态地增删整个面板。
 
 ## 如何重复面板
 
@@ -73,7 +73,7 @@
 
 我们已经看到如何从变量动态生成面板。接下来看如何动态添加整行面板！重复行（repeated rows）让你动态生成整组面板。
 
-设想你要做一个 [RED 仪表盘](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=blog&plcmt=body-txt)。对每个服务，你想要三个面板，分别显示流量（traffic）、错误数（errors）和请求耗时。我们可以为每个指标各建一个重复面板，但更理想的做法是把同一个服务的面板归到一组。
+设想你要做一个 [RED 仪表盘](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=blog&plcmt=body-txt)。对每个服务，你想要三个面板，分别显示流量（traffic）、错误数（errors）和请求耗时。我们可以为每个指标各建一个重复面板，但更理想的做法是把同一个服务的面板归到一组。
 
 我们来看看如何用*重复行*重复成组的面板。
 
@@ -97,25 +97,25 @@
 
 ## 重复面板的坑
 
-我理解你想给 300 个生产实例都建重复面板的冲动，但用重复面板并不能成为偏离[良好仪表盘设计](/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/?pg=blog&plcmt=body-txt)的借口。
+我理解你想给 300 个生产实例都建重复面板的冲动，但用重复面板并不能成为偏离[良好仪表盘设计](https://grafana.com/blog/2020/08/25/3-tips-to-improve-your-grafana-dashboard-design/?pg=blog&plcmt=body-txt)的借口。
 
 首先，每个重复面板都会向数据源单独发一条查询。这很快就会变得很贵！
 
-{{< figure src="/images/posts/grafana/434-learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/01-compare.svg" caption="面板级重复与行级重复的分工：前者平铺单个面板，后者把一组面板整体复制；两者的查询开销都随选中值数量线性增长。" >}}
+![面板级重复与行级重复的分工：前者平铺单个面板，后者把一组面板整体复制；两者的查询开销都随选中值数量线性增长。](/images/posts/grafana/434-learn-grafana-how-to-automatically-repeat-rows-and-panels-in-dynamic-dashboards/01-compare.svg)
 
-正因如此，要避免对高度易变的变量（比如 [Kubernetes](/blog/2021/11/19/a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/?pg=blog&plcmt=body-txt) 里的 pod 名）做面板重复。应该把重复面板用在状态、优先级、机型这类维度上。
+正因如此，要避免对高度易变的变量（比如 [Kubernetes](https://grafana.com/blog/2021/11/19/a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/?pg=blog&plcmt=body-txt) 里的 pod 名）做面板重复。应该把重复面板用在状态、优先级、机型这类维度上。
 
-这篇博客里我们看了如何创建重复面板和重复行——两个避免在 Grafana 仪表盘里维护大量重复面板的实用特性。更多信息请查阅[重复面板](/docs/grafana/latest/variables/repeat-panels-or-rows/?pg=blog&plcmt=body-txt)的文档。
+这篇博客里我们看了如何创建重复面板和重复行——两个避免在 Grafana 仪表盘里维护大量重复面板的实用特性。更多信息请查阅[重复面板](https://grafana.com/docs/grafana/latest/variables/repeat-panels-or-rows/?pg=blog&plcmt=body-txt)的文档。
 
 ## 了解更多
 
 要充分发挥 Grafana 的作用，可以看看我 *Learn Grafana* 系列里其他几篇易上手的指南：
 
-- [How to build a scatter plot plugin in Grafana 7.0](/blog/2020/06/24/learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7.0/?pg=blog&plcmt=body-txt)
-- [How to use dual axis graphs](/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=blog&plcmt=body-txt)
-- [Share query results between panels to reduce load time](/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)
+- [How to build a scatter plot plugin in Grafana 7.0](https://grafana.com/blog/2020/06/24/learn-grafana-how-to-build-a-scatter-plot-plugin-in-grafana-7.0/?pg=blog&plcmt=body-txt)
+- [How to use dual axis graphs](https://grafana.com/blog/2020/03/10/learn-grafana-how-to-use-dual-axis-graphs/?pg=blog&plcmt=body-txt)
+- [Share query results between panels to reduce load time](https://grafana.com/blog/2020/10/14/learn-grafana-share-query-results-between-panels-to-reduce-load-time/?pg=blog&plcmt=body-txt)
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手仪表盘、指标、日志和追踪最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手仪表盘、指标、日志和追踪最省事的方式。我们提供慷慨的永久免费额度，以及适配各种场景的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ## 总结
 

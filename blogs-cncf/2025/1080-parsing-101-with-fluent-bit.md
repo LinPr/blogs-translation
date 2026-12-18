@@ -116,8 +116,7 @@ Fluent Bit 社区的一位成员就此主题做了一个视频，如果你更偏
 
 接下来的章节会深入介绍 Fluent Bit 如何通过解析能力帮你跨过这些障碍。
 
-{{< figure src="/images/posts/cncf/1080-parsing-101-with-fluent-bit/01-parse-pipeline.svg"
-    caption="Fluent Bit 的处理链路：原始日志行先经 Parser 变成带字段和时间戳的结构化记录，filter 才有字段可判断，最后交给 output 路由。" >}}
+![Fluent Bit 的处理链路：原始日志行先经 Parser 变成带字段和时间戳的结构化记录，filter 才有字段可判断，最后交给 output 路由。](/images/posts/cncf/1080-parsing-101-with-fluent-bit/01-parse-pipeline.svg)
 
 ## Fluent Bit 解析器上手
 
@@ -234,8 +233,7 @@ docker run \\
 	/fluent-bit/bin/fluent-bit -c /fluent-bit/etc/fluent-bit.yaml
 ```
 
-{{< figure src="/images/posts/cncf/1080-parsing-101-with-fluent-bit/02-multiline.svg"
-    caption="行式解析与多行解析的差别：同一段 Java 异常，行式解析产出 6 条独立记录，多行解析用「起始行 + 续行」规则合成 1 条。" >}}
+![行式解析与多行解析的差别：同一段 Java 异常，行式解析产出 6 条独立记录，多行解析用「起始行 + 续行」规则合成 1 条。](/images/posts/cncf/1080-parsing-101-with-fluent-bit/02-multiline.svg)
 
 ## 自定义 Fluent Bit 解析器
 

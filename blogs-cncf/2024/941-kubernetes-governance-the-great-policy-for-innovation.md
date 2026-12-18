@@ -78,8 +78,7 @@ SK Telecom 正在向金融、广播等传统业务领域提供 TKS（SK Telecom 
 
 下图是我们提出的治理体系：策略以代码描述 → 通过 CRD 与 GitOps 下发 → 由 Admission 单点拦截 → 审计结果反过来驱动策略增删。
 
-{{< figure src="/images/posts/cncf/941-kubernetes-governance-the-great-policy-for-innovation/02-governance-loop.svg"
-    caption="治理闭环：执行点收敛到 Admission 之后，审计与策略迭代形成闭环，不必再到多个 IT 系统里分别核对配置。" >}}
+![治理闭环：执行点收敛到 Admission 之后，审计与策略迭代形成闭环，不必再到多个 IT 系统里分别核对配置。](/images/posts/cncf/941-kubernetes-governance-the-great-policy-for-innovation/02-governance-loop.svg)
 
 ### **开源方案**
 
@@ -89,8 +88,7 @@ Kubernetes 中的 Kube API Server 通过 Admission webhook 提供功能扩展。
 
 这两个方案可以简要对比，见下图。
 
-{{< figure src="/images/posts/cncf/941-kubernetes-governance-the-great-policy-for-innovation/01-compare.svg"
-    caption="OPA Gatekeeper 与 Validating Admission Policy 的能力对照：前者支持 validating + mutating 且能结合外部数据，后者是 1.30 起内置的 CEL 方案，只做校验。" >}}
+![OPA Gatekeeper 与 Validating Admission Policy 的能力对照：前者支持 validating + mutating 且能结合外部数据，后者是 1.30 起内置的 CEL 方案，只做校验。](/images/posts/cncf/941-kubernetes-governance-the-great-policy-for-innovation/01-compare.svg)
 
 两者都通过部署 Kubernetes 自定义资源来实施策略，因此你可以用 GitOps 这类通用流水线来管理策略的下发。
 

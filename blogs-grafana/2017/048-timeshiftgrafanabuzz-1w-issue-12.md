@@ -21,7 +21,7 @@
 
 ---
 
-欢迎回到新一期 timeShift。本周我们重点介绍 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-12&plcmt=in-text) 和 PromCon 2017 的视频，另外还有一堆插件更新要展示。也别忘记给 GrafanaCon EU 提交你的演讲议题，顺便看看 Grafana Labs 正在招的岗位！
+欢迎回到新一期 timeShift。本周我们重点介绍 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-12&plcmt=in-text) 和 PromCon 2017 的视频，另外还有一堆插件更新要展示。也别忘记给 GrafanaCon EU 提交你的演讲议题，顺便看看 Grafana Labs 正在招的岗位！
 
 #### 最新发布
 
@@ -40,7 +40,7 @@
 
 这六项改动看着零散，其实是两组：查询侧在重写编辑器，呈现侧在补链接和 Query Inspector。一次查询从面板发出到画出来，中间要过几道手，Query Inspector 打开的是其中最容易被怀疑的那一段。
 
-{{< figure src="/images/posts/grafana/048-timeshiftgrafanabuzz-1w-issue-12/01-query-inspector.svg" caption="一次查询依次经过面板/编辑器、Grafana 后端（datasource proxy）、数据源；Query Inspector 同时截下面板的原始请求与数据源的原始响应。" >}}
+![一次查询依次经过面板/编辑器、Grafana 后端（datasource proxy）、数据源；Query Inspector 同时截下面板的原始请求与数据源的原始响应。](/images/posts/grafana/048-timeshiftgrafanabuzz-1w-issue-12/01-query-inspector.svg)
 
 > 💡 **译注**：为什么这一版把力气全压在查询编辑器上？因为 Grafana 自己不存数据，面板上的一切都取决于「查询能不能写对」。2017 年的 PromQL 已经有几十个函数、指标名和标签名又长又相似，没有补全时写错一个 label 的代价是「保存 → 刷新 → 看图不对 → 回去改」这一整圈；把语法高亮、补全和函数文档塞进编辑器，省掉的正是这一圈。同理，Query Inspector 解决的是另一个方向的成本：面板画出来不对时，你以前无法判断是查询发错了、数据源返回错了，还是渲染映射错了，只能逐层猜；能看见原始请求与响应，就把三段里的一段直接排除掉。
 
@@ -60,7 +60,7 @@
 
 我们总是很乐意宣布已有插件的更新，这一周有一大堆！升级插件很简单：如果你用的是自建（on-prem）Grafana，`grafana-cli` 会负责升级；如果你用的是 Hosted Grafana，点一下一键升级按钮就行。
 
-{{< figure src="/images/posts/grafana/048-timeshiftgrafanabuzz-1w-issue-12/02-plugin-upgrade.svg" caption="本周六款插件更新的升级路径：自建走 grafana-cli，托管点按钮；两条路都要求先导出面板 JSON 备份。" >}}
+![本周六款插件更新的升级路径：自建走 grafana-cli，托管点按钮；两条路都要求先导出面板 JSON 备份。](/images/posts/grafana/048-timeshiftgrafanabuzz-1w-issue-12/02-plugin-upgrade.svg)
 
 **Status Panel** —— Status Panel 在最新版本里收到大量更新，以下是其中一部分：
 
@@ -131,7 +131,7 @@
 
 我们一直想知道这份周报还能怎么改进。在本文下方留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_12&pg=timeshiftgrafanabuzz-1w-issue-12&plcmt=in-text)发帖。帮我们把周报做得越来越好！
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_12&pg=timeshiftgrafanabuzz-1w-issue-12&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，或者加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_12&pg=timeshiftgrafanabuzz-1w-issue-12&plcmt=in-text)。
 
 ---
 

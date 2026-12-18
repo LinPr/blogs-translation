@@ -30,14 +30,13 @@ Kubernetes 1.13 是迄今为止最短的发布之一，只有 10 周。本次发
 
 这三个特性虽然一起在 1.13 毕业，但各自的起点和节奏并不相同：
 
-{{< figure src="/images/posts/kubernetes/253-kubernetes-1-13-release-announcement/01-ga-timeline.svg"
-    caption="CSI 从 v1.9 的 alpha 走到 v1.13 的 GA，kubeadm 与 CoreDNS 则分别沿集群生命周期与 DNS 两条线推进；同一版本里的「毕业」是三条独立曲线的交点。" >}}
+![CSI 从 v1.9 的 alpha 走到 v1.13 的 GA，kubeadm 与 CoreDNS 则分别沿集群生命周期与 DNS 两条线推进；同一版本里的「毕业」是三条独立曲线的交点。](/images/posts/kubernetes/253-kubernetes-1-13-release-announcement/01-ga-timeline.svg)
 
 下面深入看看本次发布的关键特性：
 
 ## kubeadm 正式 GA，Kubernetes 集群管理得到简化
 
-大多数真正上手过 Kubernetes 的人，多少都用过 kubeadm。它是管理集群生命周期的必备工具，覆盖从创建、配置到升级的全过程；而现在 kubeadm 正式 GA 了。[kubeadm](/docs/reference/setup-tools/kubeadm/) 负责在既有硬件上引导生产集群、以最佳实践的方式配置 Kubernetes 核心组件、为新节点提供安全又简便的加入流程，并支持便捷的升级。这次 GA 发布值得注意的地方在于那些已经毕业的高级特性，特别是围绕可插拔性与可配置性的部分。kubeadm 的定位是同时面向管理员和上层自动化系统的工具箱，而这个版本朝着这个方向迈出了重要一步。
+大多数真正上手过 Kubernetes 的人，多少都用过 kubeadm。它是管理集群生命周期的必备工具，覆盖从创建、配置到升级的全过程；而现在 kubeadm 正式 GA 了。[kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/) 负责在既有硬件上引导生产集群、以最佳实践的方式配置 Kubernetes 核心组件、为新节点提供安全又简便的加入流程，并支持便捷的升级。这次 GA 发布值得注意的地方在于那些已经毕业的高级特性，特别是围绕可插拔性与可配置性的部分。kubeadm 的定位是同时面向管理员和上层自动化系统的工具箱，而这个版本朝着这个方向迈出了重要一步。
 
 ## Container Storage Interface（CSI）进入 GA
 
@@ -71,7 +70,7 @@ CoreDNS 现在是 Kubernetes 1.13+ 推荐的 DNS 方案。项目已经把公共�
 
 ## 获取方式
 
-Kubernetes 1.13 已可[从 GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.13.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)。你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.13。
+Kubernetes 1.13 已可[从 GitHub 下载](https://github.com/kubernetes/kubernetes/releases/tag/v1.13.0)。想开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)。你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.13。
 
 ## 特性博客系列
 

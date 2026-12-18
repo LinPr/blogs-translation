@@ -38,8 +38,7 @@ RustCoder 是一个构建在 **Gaia 平台**上的 AI 编程助手，整合了�
 
 下图示意它的运行时结构：前端只负责收发，真正的推理与资料检索都在服务端：
 
-{{< figure src="/images/posts/cncf/1085-rustcoder-ai-assisted-rust-learning/01-runtime.svg"
-    caption="RustCoder 把「编辑器」「接口」「模型与资料」三层拆开：前端可以是 Cursor、Zed 或任意 CI 工具，中间是一层 OpenAI 兼容的 /v1 接口，模型与 Rust 学习资料留在服务端维护。" >}}
+![RustCoder 把「编辑器」「接口」「模型与资料」三层拆开：前端可以是 Cursor、Zed 或任意 CI 工具，中间是一层 OpenAI 兼容的 /v1 接口，模型与 Rust 学习资料留在服务端维护。](/images/posts/cncf/1085-rustcoder-ai-assisted-rust-learning/01-runtime.svg)
 
 ## RustCoder 实战
 

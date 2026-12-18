@@ -40,8 +40,7 @@ Karmada 通过资源解释器（resource interpreter）获取工作负载的副�
 
 下图示意这条解析路径的变化：
 
-{{< figure src="/images/posts/cncf/1314-karmada-v1-15-released-enhanced-resource-awareness-for-multi-template-workloads/01-multi-template-resource.svg"
-    caption="资源解释器从「只读一个模板」变为「按 component 逐个解析」，ResourceBinding 里因此多出 components 列表，FederatedResourceQuota 的 overallUsed 才是各模板之和。" >}}
+![资源解释器从「只读一个模板」变为「按 component 逐个解析」，ResourceBinding 里因此多出 components 列表，FederatedResourceQuota 的 overallUsed 才是各模板之和。](/images/posts/cncf/1314-karmada-v1-15-released-enhanced-resource-awareness-for-multi-template-workloads/01-multi-template-resource.svg)
 
 假设你部署了一个 FlinkDeployment，其资源配置如下：
 
@@ -128,8 +127,7 @@ spec:
 
 这条链路可以画成四个阶段：
 
-{{< figure src="/images/posts/cncf/1314-karmada-v1-15-released-enhanced-resource-awareness-for-multi-template-workloads/02-state-preservation.svg"
-    caption="状态保留的四个阶段：控制器按 JSONPath 抽出 jobID → 以别名标签注入 → 成员集群的 Kyverno 据此改写 initialSavepointPath → Flink 从 checkpoint 恢复。" >}}
+![状态保留的四个阶段：控制器按 JSONPath 抽出 jobID → 以别名标签注入 → 成员集群的 Kyverno 据此改写 initialSavepointPath → Flink 从 checkpoint 恢复。](/images/posts/cncf/1314-karmada-v1-15-released-enhanced-resource-awareness-for-multi-template-workloads/02-state-preservation.svg)
 
 该能力广泛适用于能够从特定 savepoint 启动的有状态应用。这些应用可以沿用上述流程，实现集群级故障转移中的状态持久化与恢复。
 

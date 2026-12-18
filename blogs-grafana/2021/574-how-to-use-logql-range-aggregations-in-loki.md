@@ -20,11 +20,11 @@
 
 ---
 
-在我持续更新的 [Loki](/oss/loki/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) how-to 系列里，我已经分享过写出[快速过滤查询](/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)、几秒钟过滤 TB 级数据的全部技巧，以及[如何转义特殊字符](/blog/2021/01/05/how-to-escape-special-characters-with-lokis-logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)。
+在我持续更新的 [Loki](https://grafana.com/oss/loki/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) how-to 系列里，我已经分享过写出[快速过滤查询](https://grafana.com/blog/2020/12/08/how-to-create-fast-queries-with-lokis-logql-to-filter-terabytes-of-logs-in-seconds/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)、几秒钟过滤 TB 级数据的全部技巧，以及[如何转义特殊字符](https://grafana.com/blog/2021/01/05/how-to-escape-special-characters-with-lokis-logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)。
 
 这篇博客要讲的是：如何用 Loki 的指标查询（metric query）按时间聚合日志数据。
 
-{{< figure src="/images/posts/grafana/574-how-to-use-logql-range-aggregations-in-loki/01-metric-query.svg" caption="一条 LogQL 指标查询的求值顺序：label matcher 选流 → line filter 逐行筛 → parser 抽 label → unwrap 把某个 label 当样本值 → 在 [1m] 窗口上做区间聚合。" >}}
+![一条 LogQL 指标查询的求值顺序：label matcher 选流 → line filter 逐行筛 → parser 抽 label → unwrap 把某个 label 当样本值 → 在 \[1m\] 窗口上做区间聚合。](/images/posts/grafana/574-how-to-use-logql-range-aggregations-in-loki/01-metric-query.svg)
 
 ## 现有的聚合操作
 
@@ -45,7 +45,7 @@ sum by (host) (rate({job="mysql"} |= "error" != "timeout" | json | duration > 10
 
 第二类是解包区间（unwrapped range），它用抽取出来的 label 作为样本值，而不是用日志行本身。
 
-不过，要在聚合中选择使用哪个 label，日志查询必须以 [unwrap 表达式](/docs/loki/latest/logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text#range-vector-aggregation)结尾，并且**可选地**再加一个 label filter 表达式来丢弃错误。
+不过，要在聚合中选择使用哪个 label，日志查询必须以 [unwrap 表达式](https://grafana.com/docs/loki/latest/logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text#range-vector-aggregation)结尾，并且**可选地**再加一个 label filter 表达式来丢弃错误。
 
 支持对解包区间进行运算的函数有：
 
@@ -68,7 +68,7 @@ quantile_over_time(0.99,
     | unwrap request_time [1m])) by (path)
 ```
 
-需要说明的是，这里的 `quantile_over_time` 和 [Prometheus](/oss/prometheus/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) 里的一样，**不是**估算。区间内的所有值都会被排序，然后精确算出第 99 百分位。
+需要说明的是，这里的 `quantile_over_time` 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) 里的一样，**不是**估算。区间内的所有值都会被排序，然后精确算出第 99 百分位。
 
 解包表达式的 `rate` 是新增的、也非常有用。比如你每次记录抓取到的字节数，就可以用 `rate` 得到系统的吞吐量。
 
@@ -98,7 +98,7 @@ rate({container="ingress-nginx",service="hosted-grafana”} | json | __error__="
 
 用 `logfmt` 和 `json` 解析器构建指标查询时，**务必**加上分组，因为这是削减结果序列的唯一办法——而这两个解析器可能隐式地抽出成吨的 label。
 
-{{< figure src="/images/posts/grafana/574-how-to-use-logql-range-aggregations-in-loki/02-grouping-compare.svg" caption="分组的两种写法：Prometheus 式必须先做向量运算再分组，Loki 的 avg/max/min/stddev/quantile_over_time 可以直接在区间聚合上 by (...)。" >}}
+![分组的两种写法：Prometheus 式必须先做向量运算再分组，Loki 的 avg/max/min/stddev/quantile_over_time 可以直接在区间聚合上 by (...)。](/images/posts/grafana/574-how-to-use-logql-range-aggregations-in-loki/02-grouping-compare.svg)
 
 ---
 
@@ -106,11 +106,11 @@ rate({container="ingress-nginx",service="hosted-grafana”} | json | __error__="
 
 区间向量操作非常适合统计日志量；但当它和 LogQL 解析器、解包表达式组合起来时，就能从日志里提炼出一整套全新的指标，让你不改一行代码也能获得对系统的可见性。
 
-我们还没有详细讲过 LogQL 解析器和解包表达式，但你绝对应该去翻[文档](/docs/loki/latest/logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)，了解如何抽取新的 label 并在指标查询里使用它们。
+我们还没有详细讲过 LogQL 解析器和解包表达式，但你绝对应该去翻[文档](https://grafana.com/docs/loki/latest/logql/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)，了解如何抽取新的 label 并在指标查询里使用它们。
 
 > 💡 **译注**：为什么 Loki 能在区间聚合上直接分组，Prometheus 不行？根源在数据模型：Prometheus 的一条 series 由 label 唯一确定，区间函数必须在「同一 series 的时间序列」上求值，所以分组只能发生在向量运算这一层；而 LogQL 的 unwrap 把日志行的某个字段拉成了样本值，这个动作本身就发生在选流之后，Loki 天然知道每个样本属于哪条流、带哪些 label，于是可以在取出样本的同时按 label 归组。反过来说，这也意味着「忘记分组」在 Loki 里比在 Prometheus 里更危险：`| json` 可能一次解析出几十个 label，每个 label 组合都是一条新 series，没加 `by (...)` 就直接把基数顶穿。
 
-如果你想试试 Loki，可以[自己安装](/docs/loki/latest/installation/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)，也可以在 [Grafana Cloud](/products/cloud/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) 上几分钟内跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+如果你想试试 Loki，可以[自己安装](https://grafana.com/docs/loki/latest/installation/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text)，也可以在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-use-logql-range-aggregations-in-loki&plcmt=in-text) 上几分钟内跑起来。我们刚刚发布了新的 Grafana Cloud 免费版与付费版，覆盖各种使用场景——[现在就可以免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 ---
 

@@ -50,7 +50,7 @@
 - 我做了一些较小的任务，比如修 bug、改样式、改进功能。我很喜欢自己能得到详细的工作反馈，从中受益很多。
 - 我和入职伙伴兼导师 Andrej 每周有很棒的学习环节，主题包括函数式编程、observables 和 typescript。
 - 我开始做一个新的 Grafana 功能，到目前为止是很棒的学习经历。由于这个新功能需要 UX 研究，我有机会和 UX 设计师 Jess 一起工作、跟岗观察，她非常细致地带我走完了 UX 流程。之后我们一起头脑风暴了几个想法，等 Jess 准备好最终设计，我就可以开始实现。
-- 我协助了（或者更准确说是：旁观了）[Grafana 6.4.0-beta2](/grafana/download/6.4.0-beta2?pg=what-its-like-working-remotely-as-a-junior-dev&plcmt=in-text) 的发布，也更多了解了发布是怎么管理的。
+- 我协助了（或者更准确说是：旁观了）[Grafana 6.4.0-beta2](https://grafana.com/grafana/download/6.4.0-beta2?pg=what-its-like-working-remotely-as-a-junior-dev&plcmt=in-text) 的发布，也更多了解了发布是怎么管理的。
 - 我还写了一篇博客，讲[怎样开始给这个开源项目做贡献](https://medium.com/@ivanahuckova/how-to-contribute-to-grafana-as-junior-dev-c01fe3064502)。
 
 > 💡 **译注**：这里值得注意的不是「远程也能学」，而是学习被拆成了可异步消费的形态——录播的会议、写在文档里的工作流、可以跟岗的 UX 流程、以及一个被明确指定的入职伙伴。远程带教之所以在这些条件下成立，是因为「随时可查的文字与录像」替代了「恰好坐在旁边的人」；一旦公司没有这层基础设施，同样的岗位就会变成孤岛。

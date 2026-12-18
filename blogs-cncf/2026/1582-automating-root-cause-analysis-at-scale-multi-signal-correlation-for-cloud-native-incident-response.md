@@ -134,7 +134,7 @@ S_overall = w1 × S_temporal + w2 × S_path
 
 「在 15:24 到 15:28 之间，payment-service 的 `/charge` 接口错误率上升 4 倍（基线 0.2%，观测 0.8%）。这先于 checkout-service `/complete` 的延迟尖峰（p99 从 340ms 升至 2100ms），后者又向前端传播为 HTTP 500 错误。基于时间上的先后关系和图中位置，故障很可能源自 payment-service。置信度：0.87。」
 
-{{< figure src="/images/posts/cncf/1582-automating-root-cause-analysis-at-scale-multi-signal-correlation-for-cloud-native-incident-response/01-rca-pipeline.svg" caption="五步流水线：拓扑限定搜索范围 → 按信号独立检测 → 时间聚类与指纹去重 → 图上定因果方向 → 合成置信分并生成叙述。" >}}
+![五步流水线：拓扑限定搜索范围 → 按信号独立检测 → 时间聚类与指纹去重 → 图上定因果方向 → 合成置信分并生成叙述。](/images/posts/cncf/1582-automating-root-cause-analysis-at-scale-multi-signal-correlation-for-cloud-native-incident-response/01-rca-pipeline.svg)
 
 ## 嵌入更大的可靠性平台
 

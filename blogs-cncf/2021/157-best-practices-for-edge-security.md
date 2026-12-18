@@ -54,7 +54,7 @@
 
 下图对比扁平网络与分段隔离网络在「被攻陷之后」的差别：
 
-{{< figure src="/images/posts/cncf/157-best-practices-for-edge-security/01-network-segmentation.svg" caption="扁平网络让一次入侵可横向移动到关键系统；分段隔离把后果限制在被攻陷的那一张网内，跨网只走 VPN 白名单。" >}}
+![扁平网络让一次入侵可横向移动到关键系统；分段隔离把后果限制在被攻陷的那一张网内，跨网只走 VPN 白名单。](/images/posts/cncf/157-best-practices-for-edge-security/01-network-segmentation.svg)
 
 对于需要同时在这两张网络上工作的人或系统来说，独立组网确实不便，因为用户必须穿行于只放行特定地址、规则严格的 VPN。但通过把关键业务与边缘彻底隔离，你能大幅降低边缘网络被攻陷后波及关键系统的风险——这让那些麻烦的流程变得值得。
 

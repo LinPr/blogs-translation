@@ -34,7 +34,7 @@
 
 ## secrets management 实战：Synthetic Monitoring 公开预览
 
-Grafana Cloud 中第一个接入我们新 secret manager 的产品是 [Synthetic Monitoring](/products/cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)。这是一个被高度期待的功能，能为用户带来明确而即时的价值，所以我们来看看它如何改变你在 Synthetic Monitoring 里能做的事。
+Grafana Cloud 中第一个接入我们新 secret manager 的产品是 [Synthetic Monitoring](https://grafana.com/products/cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)。这是一个被高度期待的功能，能为用户带来明确而即时的价值，所以我们来看看它如何改变你在 Synthetic Monitoring 里能做的事。
 
 ### 老办法：把凭证写进代码
 
@@ -80,7 +80,7 @@ const response = http.get('https://api.example.com/data', {
 3. 在 check 中加入新的 secrets 模块：`import secrets from 'k6/secrets';`
 4. 更新你的 check：用 `secrets.get('my-secret')` 语法替换硬编码的值
 
-你可以在下图中看到这个流程在 UI 里的样子。更多细节请查看我们的[文档](/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud&plcmt=in-text)。
+你可以在下图中看到这个流程在 UI 里的样子。更多细节请查看我们的[文档](https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/create-checks/manage-secrets/?pg=secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud&plcmt=in-text)。
 
 ![用户创建一个 secret](https://grafana.com/mw/_next/image/?url=https%3A%2F%2Fa-us.storyblok.com%2Ff%2F1022730%2F1999x869%2Fd0a6feeaf9%2Fsecrets-management-config.png%2Fm%2Ffilters%3Aformat(webp)%3Aquality(90)%2F&w=768&q=75)
 
@@ -120,9 +120,9 @@ secret 的值与名称、描述等元数据完全分开存储。这让团队协�
 
 #### 可观测
 
-在 Grafana Labs，内部自用（dogfood）我们自己的可观测性产品是技术战略的核心部分。因此，Grafana Cloud 的 secrets management 用 logs、traces 与 metrics 按 [RED Method](/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud&plcmt=in-text)做了插桩分析，以发现任何潜在问题。
+在 Grafana Labs，内部自用（dogfood）我们自己的可观测性产品是技术战略的核心部分。因此，Grafana Cloud 的 secrets management 用 logs、traces 与 metrics 按 [RED Method](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/?pg=secure-credential-storage-for-your-observability-stack-introducing-secrets-management-in-grafana-cloud&plcmt=in-text)做了插桩分析，以发现任何潜在问题。
 
-> **注意**：想了解我们如何维持高标准的数据隐私与安全，请看我们的[安全合规页面](/legal/security-compliance/?pg=blog&plcmt=body-txt)。
+> **注意**：想了解我们如何维持高标准的数据隐私与安全，请看我们的[安全合规页面](https://grafana.com/legal/security-compliance/?pg=blog&plcmt=body-txt)。
 
 ## 不止于 Synthetic Monitoring
 
@@ -138,7 +138,7 @@ Synthetic Monitoring 只是 Grafana Cloud secrets management 的起点。我们�
 
 这代表着对安全基础设施的一笔重要投入，它将在整个 Grafana 生态中解锁新能力。从 Synthetic Monitoring 到数据源，再到我们尚未想象到的未来集成，你都会有一种安全、可审计的方式来管理那些驱动你可观测性 stack 的凭证。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

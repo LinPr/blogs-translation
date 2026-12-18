@@ -24,13 +24,13 @@
 
 只要你和任何使用告警系统的团队打过交道，你就知道**告警疲劳（alert fatigue）**有多容易发生。那些无休止、不可预测（甚至有时候能预测）的 ping、邮件和通知，足以把最心平气和的人逼疯。
 
-但在 [Grafana Alerting](/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 里，你可以控制**告警什么时候该发通知、什么时候该保持安静**。虽然你可能已经知道「你**可以**压掉这些噪音」，但你未必清楚：到底是该 silence 通知，还是干脆临时 mute 掉它更好。
+但在 [Grafana Alerting](https://grafana.com/docs/grafana/latest/alerting/?pg=blog&plcmt=body-txt) 里，你可以控制**告警什么时候该发通知、什么时候该保持安静**。虽然你可能已经知道「你**可以**压掉这些噪音」，但你未必清楚：到底是该 silence 通知，还是干脆临时 mute 掉它更好。
 
 这篇指南会给你一个各功能的高层理解，并给出何时使用它们的示例。
 
 ## 什么是 mute timing？
 
-[Mute timing](/docs/grafana/latest/alerting/configure-notifications/mute-timings/?pg=blog&plcmt=body-txt) 是**重复出现的时间区间**，在这些区间内不会生成或发送任何新的告警通知。它们是为**可预期的、按计划执行的抑制**而设计的，比如在例行维护期，或一天/一周中的特定时段。
+[Mute timing](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/mute-timings/?pg=blog&plcmt=body-txt) 是**重复出现的时间区间**，在这些区间内不会生成或发送任何新的告警通知。它们是为**可预期的、按计划执行的抑制**而设计的，比如在例行维护期，或一天/一周中的特定时段。
 
 Mute timing 按定义好的日程重复。这个节奏可以是「每周一 13:00–14:00」，也可以是「仅在每月 15 日和 30 日」。
 
@@ -48,7 +48,7 @@ Mute timing 会被应用到一条 notification policy 上，并影响在该区�
 
 ## 什么是 silence？
 
-[Silence](/docs/grafana/latest/alerting/configure-notifications/silences/?pg=blog&plcmt=body-txt) 是**一次性**的告警通知抑制，覆盖一个特定时长——通常用于临时场景，比如一次性的维护窗口或某个运维事件。
+[Silence](https://grafana.com/docs/grafana/latest/alerting/configure-notifications/silences/?pg=blog&plcmt=body-txt) 是**一次性**的告警通知抑制，覆盖一个特定时长——通常用于临时场景，比如一次性的维护窗口或某个运维事件。
 
 Silence 有明确的开始与结束时间，**不会重复**。一旦过期，它们会在 UI 中保留五天，但**无法手动移除**。
 
@@ -113,7 +113,7 @@ Mute timing 与 silence 是 Grafana 生态中两个非常重要的工具，帮�
 
 告警愉快！
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)**是开始使用 metrics、logs、traces、dashboard 等的最简单方式。我们有一个慷慨的永久免费套餐，以及适配各种用例的方案。**[立即免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 > 💡 **译注**：**这两个功能最容易被混淆的地方，是把它们当成"同一个能力的两种界面"——但它们作用在告警流水线的两个不同阶段，这一点决定了你怎么选**。**把告警的路径拆开看**：**① 规则评估 → ② 产生告警实例（带一组 label）→ ③ 按 notification policy 的路由树决定发到哪个 contact point → ④ 发送**。**Mute timing 作用在 ③**：**它是挂在某条 notification policy 上的时间区间**，命中区间时，**这条 policy 下面的所有告警在这个时间段内不会发出通知**。**Silence 作用在 ②到④ 之间**：**它是用 label matcher 去匹配具体的告警实例**，命中就压掉。**这个差别带来两个非常实际的后果**：**（1）粒度不同**——**mute timing 的粒度是"policy 分支"，silence 的粒度是"任意 label 组合"**（包括 `__alert_rule_uid__` 这种精确到单条规则的）。**（2）谁来管不同**——**mute timing 是"配置"（属于 notification policy 的一部分，长期存在、随配置走）**；**silence 是"操作"（值班时临时创建，是一次运维动作）**。**所以正确的问法不是"哪个更好"，而是"这件事是配置问题还是操作问题"**：**如果是"每周三凌晨备份"，那是配置 → mute timing**；**如果是"我现在正在改数据库，先压 30 分钟"，那是操作 → silence**。**混用会出问题**：**用 silence 处理每周维护，意味着你每周都得记得手工建一次（总有一天会忘）**；**用 mute timing 处理临时故障，意味着你要去改 notification policy 配置（改完还得记得改回来，而"记得改回来"是永远靠不住的）**。
 

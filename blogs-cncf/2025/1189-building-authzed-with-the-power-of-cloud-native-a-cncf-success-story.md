@@ -35,8 +35,7 @@ AuthZed 的创始人们从云原生社区的早期就参与其中。我们在「
 
 AuthZed 的核心基础设施依赖以下这些关键的 CNCF 项目。
 
-{{< figure src="/images/posts/cncf/1189-building-authzed-with-the-power-of-cloud-native-a-cncf-success-story/01-stack.svg"
-    caption="三个 CNCF 项目分别填上编排、遥测、调用三层缺失的标准化 API，三层共享同一套交付模型。" >}}
+![三个 CNCF 项目分别填上编排、遥测、调用三层缺失的标准化 API，三层共享同一套交付模型。](/images/posts/cncf/1189-building-authzed-with-the-power-of-cloud-native-a-cncf-success-story/01-stack.svg)
 
 Kubernetes 提供了云无关的部署平台，让我们可以把 [SpiceDB](https://authzed.com/spicedb) 打包进容器，并在任何地方可预期地管理它。我们采用 Operator 模式——这得益于团队早期开发第一批 operator 的经验——来自动化复杂的部署与升级任务，简化我们 SaaS 产品与客户自管实例两边的运维。
 

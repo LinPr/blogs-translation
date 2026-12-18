@@ -24,7 +24,7 @@
 
 于是一支六人志愿团队站了出来填补这个空缺——五位经济学家和一位数据科学家，都来自巴巴什-博尧伊大学。他们用 Grafana 建起了 [Romanian Economic Impact Monitor](https://econ.ubbcluj.ro/roem/)（罗马尼亚经济影响监测站），这是一个综合性的新冠信息站点，把政府采取的行动与大流行的演进对应起来，并近乎实时地追踪相关经济指标。
 
-“我们想要一个公共 dashboard，让公众可以进去自己获取信息，”兰卡斯特大学助理教授 Dénes Csala 在他 [GrafanaCONline 2021 的演讲](/go/grafanaconline/2021/covid-public-dashboard/?pg=using-grafana-academics-created-a-next-level-dashboard-tracking-the-impact-of-covid-19-in-romania&plcmt=in-text)中说。“我们的出发点来自「大学作为公共机构在危机时期应当扮演什么角色」这个问题。也许它能扮演的最好的角色，就是让公众知情。”
+“我们想要一个公共 dashboard，让公众可以进去自己获取信息，”兰卡斯特大学助理教授 Dénes Csala 在他 [GrafanaCONline 2021 的演讲](https://grafana.com/go/grafanaconline/2021/covid-public-dashboard/?pg=using-grafana-academics-created-a-next-level-dashboard-tracking-the-impact-of-covid-19-in-romania&plcmt=in-text)中说。“我们的出发点来自「大学作为公共机构在危机时期应当扮演什么角色」这个问题。也许它能扮演的最好的角色，就是让公众知情。”
 
 一开始，团队考虑过几种方案，其中包括用 D3.js 自己把整个站点写出来。“我们想考察相当多的方案，”Csala 说。“但为了持续更新所需要的工作量，以及仅仅让它跑起来就要付出的工作，基本上把这些方案都否掉了。”Grafana 最终成了正确的选择，不只是因为实现起来容易，还因为它给了团队足够的灵活性去定制一个落地页，把层层叠叠、种类繁多的数据放在一起，拼出这场疫情的详细图景。
 
@@ -34,7 +34,7 @@
 
 在演讲中，Csala 逐一介绍了团队用到的各种插件和自行想出的变通办法。“请记住，我们当中没有一个人真的是软件工程师，”Csala 说，并开玩笑说他们在不少地方不得不用了「创可贴式」的做法。“但我们确实让它跑起来了。到现在我们已经运营了大约一年。而现在我们是这个国家访问量最高的新冠信息站点之一。”
 
-*想进一步了解 Csala 和他的同事如何用 Grafana 搭建这个罗马尼亚新冠影响监测站，请[观看完整场次的视频](/go/grafanaconline/2021/covid-public-dashboard/?pg=using-grafana-academics-created-a-next-level-dashboard-tracking-the-impact-of-covid-19-in-romania&plcmt=in-text)。所有 GrafanaCONline 2021 的场次现在都可以点播回看。*
+*想进一步了解 Csala 和他的同事如何用 Grafana 搭建这个罗马尼亚新冠影响监测站，请[观看完整场次的视频](https://grafana.com/go/grafanaconline/2021/covid-public-dashboard/?pg=using-grafana-academics-created-a-next-level-dashboard-tracking-the-impact-of-covid-19-in-romania&plcmt=in-text)。所有 GrafanaCONline 2021 的场次现在都可以点播回看。*
 
 > 💡 **译注**：这个案例最反直觉的地方在于，团队没有选「更专业」的 D3.js。D3.js 的自由度确实更高，但它的成本不在第一版，而在**第 N 版**：疫情数据每天变，政策每周变，任何一处口径调整都要改代码、重新部署。Grafana 的价值恰好是把「数据」与「呈现」拆开——数据源更新了，dashboard 自己就刷新，加一个指标往往只是往 panel 里多写一条 query。对一支没有工程师、还要长期运营的志愿团队来说，这种「不用碰代码就能维持更新」的能力，比任何视觉定制都重要。反过来说，用 Grafana 做面向公众的站点也有代价：它是为运维设计的工具，SEO、可访问性、移动端排版这些面向公众的细节都得靠插件和创可贴去补，这也是 Csala 提到「band-aid method」的原因。
 

@@ -67,8 +67,7 @@ Flux CD 是一个为 Kubernetes 集群配置管理提供 GitOps 能力的工具�
 
 下图示意 Flux CD 的对账环：
 
-{{< figure src="/images/posts/cncf/526-what-is-flux-cd/01-reconcile-loop.svg"
-    caption="Flux 的控制器从 Git 仓库获取期望状态，渲染成清单后同步到集群，再持续比对差异并纠正偏移。" >}}
+![Flux 的控制器从 Git 仓库获取期望状态，渲染成清单后同步到集群，再持续比对差异并纠正偏移。](/images/posts/cncf/526-what-is-flux-cd/01-reconcile-loop.svg)
 
 **延伸阅读：**
 
@@ -163,8 +162,7 @@ GitOps Toolkit 组件包括：
 
 下图示意 GitOps Toolkit 里各控制器的分工：
 
-{{< figure src="/images/posts/cncf/526-what-is-flux-cd/02-toolkit-components.svg"
-    caption="source-controller 统一获取 Git / Helm / OCI 制品，其余控制器分别负责渲染应用、管理 Helm release、回写镜像版本与对外发通知。" >}}
+![source-controller 统一获取 Git / Helm / OCI 制品，其余控制器分别负责渲染应用、管理 Helm release、回写镜像版本与对外发通知。](/images/posts/cncf/526-what-is-flux-cd/02-toolkit-components.svg)
 
 ## 用 Flux CD 搭建 GitOps 流水线需要什么
 

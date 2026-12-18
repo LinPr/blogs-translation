@@ -43,8 +43,7 @@ Kubernetes 支持两种机制来更新上报的节点卷上限：
 - **周期性更新（Periodic Updates）**：CSI 驱动指定一个间隔，周期性刷新节点的可分配容量。
 - **响应式更新（Reactive Updates）**：当卷挂载因资源耗尽（`ResourceExhausted` 错误）而失败时，立即触发一次更新。
 
-{{< figure src="/images/posts/kubernetes/670-kubernetes-v1-34-mutable-csi-node-allocatable-count/01-periodic-update.svg"
-    caption="周期性更新链路：CSIDriver 声明间隔，kubelet 按间隔调用 NodeGetInfo，把真实可分配数写回 CSINode 供调度器读取。" >}}
+![周期性更新链路：CSIDriver 声明间隔，kubelet 按间隔调用 NodeGetInfo，把真实可分配数写回 CSINode 供调度器读取。](/images/posts/kubernetes/670-kubernetes-v1-34-mutable-csi-node-allocatable-count/01-periodic-update.svg)
 
 ### 启用该特性
 
@@ -74,8 +73,7 @@ spec:
 
 当卷挂载操作因 `ResourceExhausted` 错误（gRPC code `8`）失败时，Kubernetes 会立即更新可分配数量，而不是等下一次周期性更新。随后 kubelet 把受影响的 Pod 标记为 Failed，使其控制器可以重建这些 Pod。这避免了 Pod 永久卡在 `ContainerCreating` 状态。
 
-{{< figure src="/images/posts/kubernetes/670-kubernetes-v1-34-mutable-csi-node-allocatable-count/02-reactive-update.svg"
-    caption="响应式更新：attach 报 ResourceExhausted 时立即刷新可分配数，并把卡住的 Pod 标记为 Failed，由控制器重建后重新调度。" >}}
+![响应式更新：attach 报 ResourceExhausted 时立即刷新可分配数，并把卡住的 Pod 标记为 Failed，由控制器重建后重新调度。](/images/posts/kubernetes/670-kubernetes-v1-34-mutable-csi-node-allocatable-count/02-reactive-update.svg)
 
 ## 开始使用
 

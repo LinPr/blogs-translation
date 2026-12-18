@@ -15,7 +15,7 @@
 
 ## 导读
 
-OpenTelemetry（OTel）不仅可以帮助你排查和处理"未知的未知"问题，在管理诸如系统指标监控这类常规任务上也大有可为，例如磁盘使用率、服务器可用性或 SSL 证书到期日期。这可以通过使用 [OpenTelemetry Collector](/docs/collector) 的[90 多个 receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/944d4a82c408d58f9d8ba1a1d4783094301af0de/receiver?from_branch=main) 中的任意一个来实现，例如 [Host Metrics Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/receiver/hostmetricsreceiver?from_branch=main) 或 [HTTP Check Receiver](/blog/2023/synthetic-testing/)。（全文分 5 个小节展开。）
+OpenTelemetry（OTel）不仅可以帮助你排查和处理"未知的未知"问题，在管理诸如系统指标监控这类常规任务上也大有可为，例如磁盘使用率、服务器可用性或 SSL 证书到期日期。这可以通过使用 [OpenTelemetry Collector](https://opentelemetry.io/docs/collector) 的[90 多个 receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/944d4a82c408d58f9d8ba1a1d4783094301af0de/receiver?from_branch=main) 中的任意一个来实现，例如 [Host Metrics Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/receiver/hostmetricsreceiver?from_branch=main) 或 [HTTP Check Receiver](https://opentelemetry.io/blog/2023/synthetic-testing/)。（全文分 5 个小节展开。）
 
 ---
 
@@ -122,7 +122,7 @@ $ ./otelcol --config collector-config.yml
 
 > [!NOTE]
 >
-> 出于测试目的，你可以使用 [OpenTelemetry Collector Contrib](https://github.com/open-telemetry/opentelemetry-collector-releases/tree/b590e8bc74a5aacca1236f02b10bafeb4959dd96/distributions/otelcol-contrib?from_branch=main) 发行版，它包含所有可用的 receiver。但在生产环境中，你可以使用 OpenTelemetry Collector Builder（[`ocb`](https://github.com/open-telemetry/opentelemetry-collector/tree/d25efc7e2f31a3ba5347d0725a22d7bed1b4015d/cmd/builder?from_branch=main)）来[构建自己的 Collector](/docs/collector/extend/ocb/)。以下是一个建议的配置：
+> 出于测试目的，你可以使用 [OpenTelemetry Collector Contrib](https://github.com/open-telemetry/opentelemetry-collector-releases/tree/b590e8bc74a5aacca1236f02b10bafeb4959dd96/distributions/otelcol-contrib?from_branch=main) 发行版，它包含所有可用的 receiver。但在生产环境中，你可以使用 OpenTelemetry Collector Builder（[`ocb`](https://github.com/open-telemetry/opentelemetry-collector/tree/d25efc7e2f31a3ba5347d0725a22d7bed1b4015d/cmd/builder?from_branch=main)）来[构建自己的 Collector](https://opentelemetry.io/docs/collector/extend/ocb/)。以下是一个建议的配置：
 >
 > ```yaml
 > dist:
@@ -182,7 +182,7 @@ Value: 4356471
 
 Carbon Receiver 使用 `;` 作为分隔符拆分 `<metric path>`，以提取指标名（第一项）和数据点属性（其他所有项）。在我们的示例中，这意味着指标名将是 `tls.server.not_after.time_left`，并且会有数据点属性 `unit: Str(s)`。
 
-虽然这种方法简单直接，但它不允许你设置其他细节，例如 [resource](/docs/concepts/resources/)、指标描述，尤其是指标单位。
+虽然这种方法简单直接，但它不允许你设置其他细节，例如 [resource](https://opentelemetry.io/docs/concepts/resources/)、指标描述，尤其是指标单位。
 
 不过，[Transform Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/processor/transformprocessor?from_branch=main) 可以帮你解决这个问题。通过在 `collector-config.yml` 中加入 OpenTelemetry Transformation Language（OTTL）语句，你可以将数据点属性 `unit` 转换为指标的单位：
 
@@ -245,7 +245,7 @@ Value: 4356471
 
 > 💡 **译注**：OTTL（OpenTelemetry Transformation Language）是 Collector 中用于在流水线中变换遥测数据的领域专用语言，可在 Transform Processor 中对 metric、datapoint、resource 等执行 `set`、`delete_key` 等操作。
 
-如果你希望将指标与已用 OpenTelemetry 插桩的[服务](/docs/specs/semconv/resource/#service)关联，可以先在 shell 脚本中将 `service.name` 和 `service.namespace` 作为数据点属性添加：
+如果你希望将指标与已用 OpenTelemetry 插桩的[服务](https://opentelemetry.io/docs/specs/semconv/resource/#service)关联，可以先在 shell 脚本中将 `service.name` 和 `service.namespace` 作为数据点属性添加：
 
 ```shell
 metricName="tls.server.not_after.time_left;unit=s;service.name=otel-webserver;service.namespace=opentelemetry.io"
@@ -308,7 +308,7 @@ Transform Processor 和 OTTL 提供了广泛的能力。更多信息请参阅：
 
 ## 额外内容：使用 OTLP！
 
-虽然使用 Carbon Receiver 和 Transform Processor 是收集自定义指标的可靠方法，但使用外部格式将指标导入 OpenTelemetry 似乎不太常规，尤其考虑到 [OpenTelemetry Protocol](/docs/specs/otlp/)（OTLP）已经提供了你需要的一切。
+虽然使用 Carbon Receiver 和 Transform Processor 是收集自定义指标的可靠方法，但使用外部格式将指标导入 OpenTelemetry 似乎不太常规，尤其考虑到 [OpenTelemetry Protocol](https://opentelemetry.io/docs/specs/otlp/)（OTLP）已经提供了你需要的一切。
 
 作为使用 Carbon Receiver 的替代方案，你也可以使用 [OTLP JSON](https://github.com/open-telemetry/opentelemetry-proto/tree/b5947908941290bfa11cec2abf714e700412b5d7/examples?from_branch=main) 来发送自定义指标：
 

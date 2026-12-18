@@ -21,9 +21,9 @@
 
 ---
 
-一切都从 [Cortex](/blog/2019/08/08/cncf-project-cortex-v0-1-released/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 开始——它是 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 的水平可扩展集群版，三年前创建，现在是 CNCF Sandbox 项目。
+一切都从 [Cortex](https://grafana.com/blog/2019/08/08/cncf-project-cortex-v0-1-released/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 开始——它是 [Prometheus](https://prometheus.io/docs/visualization/grafana/) 的水平可扩展集群版，三年前创建，现在是 CNCF Sandbox 项目。
 
-Cortex 使用和 [Prometheus](/oss/prometheus/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 相同的 PromQL 引擎、相同的 chunk 格式——字面上就是同一份代码库。"我们真正做的事情，是用另一种方式把它们粘在一起，用一堆分布式系统算法和一致性哈希让它变得[水平可扩展](/blog/2019/05/21/grafana-labs-at-kubecon-the-latest-on-cortex/?pg=how-to-get-blazin-fast-promql&plcmt=in-text)，"Grafana Labs 产品副总裁 [Tom Wilkie](/author/tom/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 在[最近的一次演讲](https://youtu.be/eyBbImSDOrI)中解释道。"它要解决的问题和 Thanos 非常相似，但我们的解法完全不同。"
+Cortex 使用和 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 相同的 PromQL 引擎、相同的 chunk 格式——字面上就是同一份代码库。"我们真正做的事情，是用另一种方式把它们粘在一起，用一堆分布式系统算法和一致性哈希让它变得[水平可扩展](https://grafana.com/blog/2019/05/21/grafana-labs-at-kubecon-the-latest-on-cortex/?pg=how-to-get-blazin-fast-promql&plcmt=in-text)，"Grafana Labs 产品副总裁 [Tom Wilkie](https://grafana.com/author/tom/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 在[最近的一次演讲](https://youtu.be/eyBbImSDOrI)中解释道。"它要解决的问题和 Thanos 非常相似，但我们的解法完全不同。"
 
 "对于[你所有的 Prometheus 服务器]，Cortex 给你一个全局视图，"Wilkie 说。Cortex 保证你的图表里没有空洞，同时提供多租户的长期存储。
 
@@ -49,7 +49,7 @@ Cortex 使用与 Prometheus 相同的 PromQL 引擎，它从 "querier" 起步。
 
 **Cortex：缓存**
 
-Grafana Labs 团队做的第一件事是加缓存，具体是 memcache。它由 Grafana Labs 的 Prometheus maintainer [Goutham Veeramachneni](/blog/2019/09/13/meet-the-grafana-labs-team-goutham-veeramachaneni/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 实现，目标是既让索引缓存尽可能有效，又不要过度缓存、偶尔返回过期结果。"那真的很难，"Wilkie 说。
+Grafana Labs 团队做的第一件事是加缓存，具体是 memcache。它由 Grafana Labs 的 Prometheus maintainer [Goutham Veeramachneni](https://grafana.com/blog/2019/09/13/meet-the-grafana-labs-team-goutham-veeramachaneni/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 实现，目标是既让索引缓存尽可能有效，又不要过度缓存、偶尔返回过期结果。"那真的很难，"Wilkie 说。
 
 幸运的是 chunk 缓存是不可变的。"一旦写下去，我们就可以永远缓存它们，它们永远不会变，"Wilkie 说。"更好的是，它们实际上是内容寻址的（content addressed），所以如果有完全相同的 chunk，它们会自己去重。"
 
@@ -65,7 +65,7 @@ Grafana Labs 团队做的第一件事是加缓存，具体是 memcache。它由 
 
 下面深入看 Cortex 的查询前端如何与缓存配合。
 
-{{< figure src="/images/posts/grafana/263-how-to-get-blazin-fast-promql/01-flow.svg" caption="查询前端把一条 PromQL 拆成按天的子查询：起止时间先对齐到 step 让缓存键稳定，命中结果缓存就直接返回，未命中才按用户入队、交给多个 querier 并行执行。" >}}
+![查询前端把一条 PromQL 拆成按天的子查询：起止时间先对齐到 step 让缓存键稳定，命中结果缓存就直接返回，未命中才按用户入队、交给多个 querier 并行执行。](/images/posts/grafana/263-how-to-get-blazin-fast-promql/01-flow.svg)
 
 上面我们查的是一个 shipping job，以及发往该 job 的请求速率。
 
@@ -101,7 +101,7 @@ Grafana Labs 团队做的第一件事是加缓存，具体是 memcache。它由 
 
 "按时间并行化查询非常酷，也让它更快了，但我真正想做的是同时按 series 并行化，"Wilkie 解释。"你可以把其中一个维度想成时间，另一个维度是序列。我想把每一天再切成 100 个不同的 shard，每个 shard 只处理 1/100 的序列。"
 
-Cortex 团队的另一位 Grafana Labs 开发者 [Ganesh Vernekar](/author/ganesh/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 还让 Cortex 能够自动识别表达式里的子查询，并自动替换为相关的 reporting rules。这个特性还没合并，但很快会来。
+Cortex 团队的另一位 Grafana Labs 开发者 [Ganesh Vernekar](https://grafana.com/author/ganesh/?pg=how-to-get-blazin-fast-promql&plcmt=in-text) 还让 Cortex 能够自动识别表达式里的子查询，并自动替换为相关的 reporting rules。这个特性还没合并，但很快会来。
 
 另外，Wilkie 说，"随着我们开发 Cortex 并把它弄坏，有时候我们不得不回头问我们的 Prometheus 开发者，为什么我们把 Cortex 弄坏了。所以如果这个库能处理 HA 对之间的空洞（gaps）会非常有用。"
 

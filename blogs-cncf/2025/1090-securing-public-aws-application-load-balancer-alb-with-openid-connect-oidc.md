@@ -54,8 +54,7 @@ AWS Application Load Balancer（ALB）与 OpenID Connect（OIDC）配合，可�
 
 下图是一次请求在未认证状态下走完的完整握手：
 
-{{< figure src="/images/posts/cncf/1090-securing-public-aws-application-load-balancer-alb-with-openid-connect-oidc/01-oidc-handshake.svg"
-    caption="ALB 作为守门人：未认证请求被 302 重定向到 IdP，登录后由 IdP 回调 /oauth2/idpresponse 递交 ID Token，ALB 校验通过才把请求转发给后端微服务。" >}}
+![ALB 作为守门人：未认证请求被 302 重定向到 IdP，登录后由 IdP 回调 /oauth2/idpresponse 递交 ID Token，ALB 校验通过才把请求转发给后端微服务。](/images/posts/cncf/1090-securing-public-aws-application-load-balancer-alb-with-openid-connect-oidc/01-oidc-handshake.svg)
 
 把 OIDC 与 ALB 集成之所以重要，有几个原因。它保证你的应用受集中式认证机制保护，用户必须通过受信任的身份提供方完成认证，身份被验证之后才能获得应用访问权。这显著降低了未授权访问的风险，因为用户不经过 OIDC 认证就无法访问后端服务。OIDC 还带来单点登录（SSO）这类能力，用户在多个应用之间只需登录一次，既改善体验又维持安全访问。
 

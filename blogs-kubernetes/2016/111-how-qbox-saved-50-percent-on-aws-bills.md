@@ -41,11 +41,11 @@
 
 我们观察到的性能提升，来自单台机器上能「塞」进多少个容器。讽刺的是，我们开始做 Docker 实验的初衷是想避免「吵闹邻居」（noisy neighbor）——我们以为多个容器共享同一台 VM 时这不可避免。然而那种隔离本身也成了瓶颈，既影响性能也影响成本。举个现实中的例子：如果一台机器有 2 核而你实际需要 3 核，你就麻烦了。公有云的 VM 很少提供 3 核，所以典型做法是买 4 核、然后不把它用满。
 
-这正是 Kubernetes 开始发光的地方。它有 [requests 与 limits](/docs/user-guide/compute-resources/) 的概念，能对资源共享做细粒度控制。多个容器可以共享底层宿主 VM，而不必担心「吵闹邻居」。比如它们可以申请对一定量 RAM 的独占控制权，也可以预先定义上限以应对溢出。这是一种实用、高性能且划算的多租户方案。我们得以同时拿到单租户与多租户两个世界的好处。
+这正是 Kubernetes 开始发光的地方。它有 [requests 与 limits](https://kubernetes.io/docs/user-guide/compute-resources/) 的概念，能对资源共享做细粒度控制。多个容器可以共享底层宿主 VM，而不必担心「吵闹邻居」。比如它们可以申请对一定量 RAM 的独占控制权，也可以预先定义上限以应对溢出。这是一种实用、高性能且划算的多租户方案。我们得以同时拿到单租户与多租户两个世界的好处。
 
 下图是这两种资源组织方式的对比：
 
-{{< figure src="/images/posts/kubernetes/111-how-qbox-saved-50-percent-on-aws-bills/01-compare.svg" caption="左侧是虚拟机独占模式：一个 Elasticsearch 节点吃一台 VM，机型粒度粗导致长期闲置；右侧是 Kubernetes 打包模式：多个容器共享更大的宿主 VM，用 requests/limits 切分 CPU 与内存，闲置被收回而隔离仍在。" >}}
+![左侧是虚拟机独占模式：一个 Elasticsearch 节点吃一台 VM，机型粒度粗导致长期闲置；右侧是 Kubernetes 打包模式：多个容器共享更大的宿主 VM，用 requests/limits 切分 CPU 与内存，闲置被收回而隔离仍在。](/images/posts/kubernetes/111-how-qbox-saved-50-percent-on-aws-bills/01-compare.svg)
 
 > 💡 **译注**：为什么 `requests` 与 `limits` 能同时解决「隔离」和「打包」？因为 Kubernetes 对两者的处理不同——`requests` 是**调度依据**，调度器只把 Pod 放到剩余可分配量足够满足 requests 的节点上，所以它保证了「至少拿得到这么多」；`limits` 是**运行期上限**，由 cgroup 在容器越界时施加 CPU 节流或内存 OOM。前者让多个租户能被安全地叠在一台机器上，后者防止某个租户突发时把邻居挤死。Qbox 说的「可申请独占 RAM、又可定义溢出上限」，指的正是这套双参数语义——在纯虚拟机模式下只有「整台买下」这一种粒度，这个中间地带并不存在。
 

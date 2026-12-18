@@ -58,8 +58,7 @@ Kubernetes 很好地解决了「在几乎任意规模上管理超大工作负载
 
 下面是一张概念图，展示一名软件工程师为了搭建一个更健壮、具备自动扩缩容、容器生命周期管理与更好系统可靠性的环境，需要手工实现哪些组件。
 
-{{< figure src="/images/posts/cncf/1143-too-complex-its-not-kubernetes-its-what-it-does/01-manual-vs-k8s.svg"
-    caption="同一套电商系统的两种落地方式：左侧每一条都要自己实现并维护，右侧每一条都由控制面代为完成——复杂度没有消失，只是换了承担者。" >}}
+![同一套电商系统的两种落地方式：左侧每一条都要自己实现并维护，右侧每一条都由控制面代为完成——复杂度没有消失，只是换了承担者。](/images/posts/cncf/1143-too-complex-its-not-kubernetes-its-what-it-does/01-manual-vs-k8s.svg)
 
 Kubernetes 擅长的恰恰就是这些事：编排容器化微服务、帮助分散工作负载、平滑承接更大的流量、维持可用性——这些都是 Kubernetes 的标准议题。
 
@@ -71,8 +70,7 @@ Kubernetes 擅长的恰恰就是这些事：编排容器化微服务、帮助分
 
 同一个应用架构放到 Kubernetes 集群上，大致是这样的：
 
-{{< figure src="/images/posts/cncf/1143-too-complex-its-not-kubernetes-its-what-it-does/02-abstraction-layers.svg"
-    caption="抽象的分层：业务应用只声明「我要什么」，调度、副本维持、服务发现、健康探测这些分布式系统原语被压进控制面，最终落到可替换的物理资源池上。" >}}
+![抽象的分层：业务应用只声明「我要什么」，调度、副本维持、服务发现、健康探测这些分布式系统原语被压进控制面，最终落到可替换的物理资源池上。](/images/posts/cncf/1143-too-complex-its-not-kubernetes-its-what-it-does/02-abstraction-layers.svg)
 
 图里没有画出来的是：Kubernetes 如何在不同的主机上拉起容器、跟踪它们的健康状态，并响应硬件故障或流量激增这类事件。
 

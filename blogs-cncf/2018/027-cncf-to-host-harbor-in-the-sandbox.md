@@ -26,7 +26,7 @@
 
 下图示意 Harbor 相对开源 Distribution 多出来的那几层：
 
-{{< figure src="/images/posts/cncf/027-cncf-to-host-harbor-in-the-sandbox/01-layers.svg" caption="Distribution 只负责按协议存取 manifests 与 blobs；Harbor 在它之上叠了治理能力（签名、扫描、复制）与控制面（多租户、RBAC、审计），最终把内容落到本地文件系统或对象存储上。" >}}
+![Distribution 只负责按协议存取 manifests 与 blobs；Harbor 在它之上叠了治理能力（签名、扫描、复制）与控制面（多租户、RBAC、审计），最终把内容落到本地文件系统或对象存储上。](/images/posts/cncf/027-cncf-to-host-harbor-in-the-sandbox/01-layers.svg)
 
 Harbor 项目是一个开源云原生 registry，用于存储、签名与扫描内容。它由 [VMware](https://www.vmware.com/) 创建，通过补充用户通常需要的功能——例如安全、身份与管理——来扩展开源的 Docker Distribution，并支持镜像在 registry 之间复制。该项目在 GitHub 上有 4,600 多颗星，还提供漏洞分析、基于角色的访问控制、活动审计等高级安全特性。
 

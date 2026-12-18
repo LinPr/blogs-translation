@@ -24,9 +24,9 @@
 
 作为一个长期折腾各种小玩意的人，因为新冠疫情被困在家里、无聊得要命，我凑齐了复刻那套配置所需的全部灵感。另外，我最近刚把 3D 打印培养成爱好，立刻就发现了一个 Grafana 的用处：监控我的打印。于是我就一头扎进去了！
 
-{{< figure src="/images/posts/grafana/507-how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/01-data-path.svg" caption="整条链路：OctoPrint 通过插件把打印机状态导出成指标，Prometheus 按时抓取，Grafana 再用 PromQL 算出耗时、成本与耗材余量。" >}}
+![整条链路：OctoPrint 通过插件把打印机状态导出成指标，Prometheus 按时抓取，Grafana 再用 PromQL 算出耗时、成本与耗材余量。](/images/posts/grafana/507-how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing/01-data-path.svg)
 
-我了解到，通过 [OctoPrint](https://octoprint.org/)（3D 打印中间件）的插件，你可以把数据自动导出到 Postgres、InfluxDB 和 [Prometheus](/oss/prometheus/?pg=how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing&plcmt=in-text)——都是 Grafana 支持的数据源格式。花了大约两个小时把数据库配好之后，我发现所有东西都能和 Grafana 说上话了！「那接下来呢……？」我心想……
+我了解到，通过 [OctoPrint](https://octoprint.org/)（3D 打印中间件）的插件，你可以把数据自动导出到 Postgres、InfluxDB 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-im-using-grafana-and-prometheus-to-monitor-my-3d-printing&plcmt=in-text)——都是 Grafana 支持的数据源格式。花了大约两个小时把数据库配好之后，我发现所有东西都能和 Grafana 说上话了！「那接下来呢……？」我心想……
 
 把数据都看了一遍之后，我意识到自己不只是能做出炫酷、能拿去跟朋友炫耀的监控看板，还能用它来帮忙算**每一件打印的成本**！此外，它还能帮我追踪每种颜色的耗材还剩多少。下面是我为这些用途搭的一个桌面看板示例：
 

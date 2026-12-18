@@ -80,8 +80,7 @@
 
 下图把这四层串起来：
 
-{{< figure src="/images/posts/cncf/267-container-security-what-it-is-and-how-to-implement-it/01-slsa-layers.svg"
-    caption="SLSA 视角的四层供应链验证：Artifacts 是起点，Metadata 记录「谁怎么构建的」，Attestations 把元数据绑到可信身份上，Policies 在准入阶段做最终裁决。" >}}
+![SLSA 视角的四层供应链验证：Artifacts 是起点，Metadata 记录「谁怎么构建的」，Attestations 把元数据绑到可信身份上，Policies 在准入阶段做最终裁决。](/images/posts/cncf/267-container-security-what-it-is-and-how-to-implement-it/01-slsa-layers.svg)
 
 > 💡 **译注**：为什么说「只校验镜像签名还不够」？因为签名只能回答「这份镜像是不是某人签的」，回答不了「它是用什么源码、在什么构建环境里产出的」。攻击者完全可以不改你的镜像，而是攻破构建流水线，让它在「合法签名」的前提下产出带后门的产物——SolarWinds 事件就是这一类。SLSA 把 provenance 与 attestation 单独列为一层，正是为了把「谁构建的」这个事实也纳入可签名、可校验的范围。而 Policies 放在最后一层，是因为前面的元数据再完整，也需要有强制执行的入口——Kubernetes 的准入控制就是那个入口。
 
@@ -119,8 +118,7 @@
 
 下图给出从构建到运行的主要检查点：
 
-{{< figure src="/images/posts/cncf/267-container-security-what-it-is-and-how-to-implement-it/02-pipeline.svg"
-    caption="容器从构建到运行的安全检查点：基础镜像的来源、构建后的 SBOM 与 CVE 扫描、入库时的 cosign 签名、以及准入阶段的校验，每一环都对应上文的一条实践。" >}}
+![容器从构建到运行的安全检查点：基础镜像的来源、构建后的 SBOM 与 CVE 扫描、入库时的 cosign 签名、以及准入阶段的校验，每一环都对应上文的一条实践。](/images/posts/cncf/267-container-security-what-it-is-and-how-to-implement-it/02-pipeline.svg)
 
 ### 5. 使用最小化、短生命周期的容器
 

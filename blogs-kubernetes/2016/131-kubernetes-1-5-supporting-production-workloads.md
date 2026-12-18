@@ -34,26 +34,26 @@ StatefulSet 与 PodDisruptionBudget 双双进入 beta。这两项特性合起来
 
 **新增内容**
 
-[**StatefulSet**](/docs/concepts/abstractions/controllers/statefulsets/) beta（原名 PetSet）让那些需要持久身份或每实例存储的工作负载可以在 Kubernetes 上被[创建](/docs/tutorials/stateful-application/basic-stateful-set/#creating-a-statefulset)、[伸缩](/docs/tutorials/stateful-application/basic-stateful-set/#scaling-a-statefulset)、[删除](/docs/tutorials/stateful-application/basic-stateful-set/#deleting-statefulsets)和[修复](/docs/tasks/manage-stateful-set/debugging-a-statefulset/)。你可以用 StatefulSet 简化任何有状态服务的部署，仓库里提供了教程示例。为了确保永远不会出现两个身份相同的 Pod，Kubernetes 的 node controller 不再对无响应的节点强制删除 Pod。它改为等待旧 Pod 被确认死亡，确认方式有几种：kubelet 回报并确认旧 Pod 已终止时自动确认；集群管理员删除该节点时自动确认；或者数据库管理员确认安全后强制删除旧 Pod。现在用户如果试图通过 CLI 强制删除 Pod，会收到警告。对于将从 PetSet 迁移到 StatefulSet 的用户，请遵循升级[指南](/docs/tasks/manage-stateful-set/upgrade-pet-set-to-stateful-set)。
+[**StatefulSet**](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/) beta（原名 PetSet）让那些需要持久身份或每实例存储的工作负载可以在 Kubernetes 上被[创建](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#creating-a-statefulset)、[伸缩](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#scaling-a-statefulset)、[删除](https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#deleting-statefulsets)和[修复](https://kubernetes.io/docs/tasks/manage-stateful-set/debugging-a-statefulset/)。你可以用 StatefulSet 简化任何有状态服务的部署，仓库里提供了教程示例。为了确保永远不会出现两个身份相同的 Pod，Kubernetes 的 node controller 不再对无响应的节点强制删除 Pod。它改为等待旧 Pod 被确认死亡，确认方式有几种：kubelet 回报并确认旧 Pod 已终止时自动确认；集群管理员删除该节点时自动确认；或者数据库管理员确认安全后强制删除旧 Pod。现在用户如果试图通过 CLI 强制删除 Pod，会收到警告。对于将从 PetSet 迁移到 StatefulSet 的用户，请遵循升级[指南](https://kubernetes.io/docs/tasks/manage-stateful-set/upgrade-pet-set-to-stateful-set)。
 
-**[PodDisruptionBudget](/docs/admin/disruptions/)** beta 是一个 API 对象，用来指定一组 Pod 在任意时刻必须保持运行的最小副本数或最小百分比。有了 PodDisruptionBudget，应用部署者可以确保「自愿驱逐 Pod」的集群操作永远不会同时干掉太多副本，以致造成数据丢失、服务中断或不可接受的服务降级。在 Kubernetes 1.5 中，`kubectl drain` 命令支持 PodDisruptionBudget，从而可以为了维护活动安全地 drain 节点；不久的将来，节点升级与集群 autoscaler（移除节点时）也会用到它。对于基于 quorum 的应用，这可以用来保证运行中的副本数永远不低于 quorum 所需数量；对于 Web 前端，则可以用来保证承载负载的副本数永远不低于某个百分比。
+**[PodDisruptionBudget](https://kubernetes.io/docs/admin/disruptions/)** beta 是一个 API 对象，用来指定一组 Pod 在任意时刻必须保持运行的最小副本数或最小百分比。有了 PodDisruptionBudget，应用部署者可以确保「自愿驱逐 Pod」的集群操作永远不会同时干掉太多副本，以致造成数据丢失、服务中断或不可接受的服务降级。在 Kubernetes 1.5 中，`kubectl drain` 命令支持 PodDisruptionBudget，从而可以为了维护活动安全地 drain 节点；不久的将来，节点升级与集群 autoscaler（移除节点时）也会用到它。对于基于 quorum 的应用，这可以用来保证运行中的副本数永远不低于 quorum 所需数量；对于 Web 前端，则可以用来保证承载负载的副本数永远不低于某个百分比。
 
-**[Kubefed](/docs/admin/federation/kubefed.md)** alpha 是一个新的命令行工具，用于帮助管理联邦集群，让部署新的联邦控制面、往已有联邦里增删集群都变得简单。集群联邦的另一项新增是把 [ConfigMaps](/docs/user-guide/federation/configmap.md) alpha、[DaemonSets](/docs/user-guide/federation/daemonsets.md) alpha 和 [deployments](/docs/user-guide/federation/deployment.md) alpha 加入了[联邦 API](/docs/user-guide/federation/index.md)，让你可以从单一端点跨多个集群创建、更新、删除这些对象。
+**[Kubefed](https://kubernetes.io/docs/admin/federation/kubefed.md)** alpha 是一个新的命令行工具，用于帮助管理联邦集群，让部署新的联邦控制面、往已有联邦里增删集群都变得简单。集群联邦的另一项新增是把 [ConfigMaps](https://kubernetes.io/docs/user-guide/federation/configmap.md) alpha、[DaemonSets](https://kubernetes.io/docs/user-guide/federation/daemonsets.md) alpha 和 [deployments](https://kubernetes.io/docs/user-guide/federation/deployment.md) alpha 加入了[联邦 API](https://kubernetes.io/docs/user-guide/federation/index.md)，让你可以从单一端点跨多个集群创建、更新、删除这些对象。
 
-**[HA Masters](/docs/admin/ha-master-gce.md)** alpha 提供了在 GCE 上用 kube-up/kube-down 脚本创建与删除带高可用（复制）master 的集群的能力。它支持部署按 zone 分布的 HA master：每个 zone 至少一个 etcd 副本、至少一个 API server，而 scheduler、controller-manager 这类通过 master 选举工作的组件也跨 zone 分布。
+**[HA Masters](https://kubernetes.io/docs/admin/ha-master-gce.md)** alpha 提供了在 GCE 上用 kube-up/kube-down 脚本创建与删除带高可用（复制）master 的集群的能力。它支持部署按 zone 分布的 HA master：每个 zone 至少一个 etcd 副本、至少一个 API server，而 scheduler、controller-manager 这类通过 master 选举工作的组件也跨 zone 分布。
 
-**[Windows server containers](/docs/getting-started-guides/windows/)** alpha 提供了对 Windows Server 2016 节点的初步支持，以及调度 Windows Server Containers 的能力。
+**[Windows server containers](https://kubernetes.io/docs/getting-started-guides/windows/)** alpha 提供了对 Windows Server 2016 节点的初步支持，以及调度 Windows Server Containers 的能力。
 
 **[Container Runtime Interface](https://github.com/kubernetes/kubernetes/blob/release-1.5/docs/devel/container-runtime-interface.md)**（CRI）alpha 引入 v1 CRI API，以支持可插拔的容器运行时；一个实验性的 docker-CRI 集成已经可以测试并收集反馈。
 
-[**Node conformance test**](/docs/admin/node-conformance.md) beta 是一个容器化的测试框架，为节点提供系统验证与功能测试。该测试验证节点是否满足 Kubernetes 的最低要求；通过测试的节点才有资格加入 Kubernetes。节点一致性测试位于 `gcr.io/google_containers/node-test:0.2`，供用户验证节点配置。
+[**Node conformance test**](https://kubernetes.io/docs/admin/node-conformance.md) beta 是一个容器化的测试框架，为节点提供系统验证与功能测试。该测试验证节点是否满足 Kubernetes 的最低要求；通过测试的节点才有资格加入 Kubernetes。节点一致性测试位于 `gcr.io/google_containers/node-test:0.2`，供用户验证节点配置。
 
 这些只是我们今年最后一个版本的部分亮点。完整列表请访问[发布说明](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md#v151)。
 
 > 💡 **译注**：这一版最容易被忽略但影响最深远的是 node controller 的行为变化。以前节点失联后 Pod 会被很快强制删除并在别处重建，这对无状态服务是优点，对有状态服务却是灾难——存储还挂在旧 Pod 上，新 Pod 却带着同一个身份起来了。改成「等确认死亡」之后，可用性让位于正确性，代价是节点故障时该 Pod 的恢复会变慢，这也正是 PodDisruptionBudget 与人工干预流程被同时强调的原因。
 
 **可用性**
-Kubernetes 1.5 可以在 GitHub 上[这里](https://github.com/kubernetes/kubernetes/releases/tag/v1.5.1)下载，也可以通过 [get.k8s.io](http://get.k8s.io/) 获取。想开始用 Kubernetes，试试新的[交互式教程](/docs/tutorials/kubernetes-basics/)。别忘了在假期前把 1.5 跑起来试试！
+Kubernetes 1.5 可以在 GitHub 上[这里](https://github.com/kubernetes/kubernetes/releases/tag/v1.5.1)下载，也可以通过 [get.k8s.io](http://get.k8s.io/) 获取。想开始用 Kubernetes，试试新的[交互式教程](https://kubernetes.io/docs/tutorials/kubernetes-basics/)。别忘了在假期前把 1.5 跑起来试试！
 
 **用户采用**
 距离 GA 已经一年半，[Kubernetes 的用户采用](http://kubernetes.io/case-studies/)速度持续超出预期。在生产环境运行 Kubernetes 的组织里，既有全球最大的公司，也有年轻的创业公司，以及介于两者之间的一切。由于 Kubernetes 是开放的、可以在任何地方运行，我们看到了形态各异的平台上的采用：Pokémon Go（Google Cloud）、Ticketmaster（AWS）、SAP（OpenStack）、Box（裸金属），以及上述环境混合搭配的混合环境。以下是几个用户亮点：

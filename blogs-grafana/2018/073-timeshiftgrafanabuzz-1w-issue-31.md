@@ -22,7 +22,7 @@
 
 ### 欢迎来到 TimeShift
 
-这一期 TimeShift 的活动内容特别多。我们一直在忙着准备 Grafana v5 Beta 的发布，同时敲定即将到来的 GrafanaCon 的各项细节。下面你会看到一场关于 [Prometheus](/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-31&plcmt=in-text) 监控的演示、一次对问题 ADSL 线路的追踪，以及如何在 Grafana 中把 Elasticsearch 用作数据源。请享用！
+这一期 TimeShift 的活动内容特别多。我们一直在忙着准备 Grafana v5 Beta 的发布，同时敲定即将到来的 GrafanaCon 的各项细节。下面你会看到一场关于 [Prometheus](https://grafana.com/oss/prometheus/?pg=timeshiftgrafanabuzz-1w-issue-31&plcmt=in-text) 监控的演示、一次对问题 ADSL 线路的追踪，以及如何在 Grafana 中把 Elasticsearch 用作数据源。请享用！
 
 #### 最新稳定版本
 
@@ -44,7 +44,7 @@
 
 这三篇正好对应「指标从哪来 → 存在哪 → 怎么画」三段。ADSL 那篇的链路最完整，可以画成一条从 DSL 调制解调器到面板的直线：
 
-{{< figure src="/images/posts/grafana/073-timeshiftgrafanabuzz-1w-issue-31/01-adsl-pipeline.svg" caption="一条问题 ADSL 线路的完整链路：modem 提供同步速率与信噪比，树莓派上的 Telegraf 用 SNMP 采集，InfluxDB 做长期存储与降采样，Grafana 按需查询区间。" >}}
+![一条问题 ADSL 线路的完整链路：modem 提供同步速率与信噪比，树莓派上的 Telegraf 用 SNMP 采集，InfluxDB 做长期存储与降采样，Grafana 按需查询区间。](/images/posts/grafana/073-timeshiftgrafanabuzz-1w-issue-31/01-adsl-pipeline.svg)
 
 > 💡 **译注**：为什么这类「长期追踪一条线路」的需求非要用 Telegraf + InfluxDB 而不是直接看路由器的 Web 界面？因为路由器界面只给**当前值**，而 ADSL 的典型故障模式是「每隔几小时断一次、每次重连后速率掉一点」——这种缓慢劣化只能通过几个月的曲线看出来，单次快照永远看不出来。Telegraf 的价值在于它把 SNMP 之类五花八门的采集方式统一成一种输出格式，而 InfluxDB 的价值在于按时间组织的存储 + 自动降采样（retention policy / continuous query），让几个月的数据仍然查得动。这也解释了为什么这套组合在 IoT 与家用监控场景里长期占主流：它足够便宜，能跑在功耗几瓦的板子上。
 
@@ -130,7 +130,7 @@ IT 监控能在硬件损坏或性能瓶颈造成实际业务损失或中断之�
 
 你怎么看？还有别的类型的内容希望在这里看到吗？可以在下方本文评论区留言，或者到我们的[社区论坛](https://community.grafana.com?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-31&plcmt=in-text)发帖。
 
-在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-31&plcmt=in-text)。
+在 [Twitter](https://twitter.com/grafana) 上关注我们，给我们的 [Facebook](https://www.facebook.com/grafana) 点赞，并加入 [Grafana Labs 社区](https://grafana.com/auth/sign-up/create-user?utm_source=blog&utm_campaign=timeshift_31&pg=timeshiftgrafanabuzz-1w-issue-31&plcmt=in-text)。
 
 ---
 

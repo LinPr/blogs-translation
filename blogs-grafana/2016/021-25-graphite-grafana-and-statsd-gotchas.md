@@ -34,7 +34,7 @@ ngrep -d any -W byline port 2003   # carbon traffic
 ngrep -d any -W byline port 8125   # statsd traffic
 ```
 
-让 Graphite 直接吐 JSON（在请求后追加 `&format=json`）也非常有帮助。包括 [Grafana](/?pg=25-graphite-grafana-and-statsd-gotchas&plcmt=in-text) 在内的很多看板本来就是这么做的，所以你可以直接用浏览器的网络面板分析请求。至于 whisper 文件，Graphite 自带一批有用的工具，比如 whisper-info、whisper-dump、whisper-fetch 等。
+让 Graphite 直接吐 JSON（在请求后追加 `&format=json`）也非常有帮助。包括 [Grafana](https://grafana.com/?pg=25-graphite-grafana-and-statsd-gotchas&plcmt=in-text) 在内的很多看板本来就是这么做的，所以你可以直接用浏览器的网络面板分析请求。至于 whisper 文件，Graphite 自带一批有用的工具，比如 whisper-info、whisper-dump、whisper-fetch 等。
 
 *我们开始吧：*
 
@@ -99,7 +99,7 @@ Graphite 当然可以改成严格遵循逻辑规则：等式里一出现 null，
 
 > 💡 **译注**：这四层聚合是这篇文章的骨架——它们各自独立运行，彼此完全不知道对方选了哪个聚合函数。`storage-aggregation.conf` 只影响落盘时的 rollup；`consolidateBy()` 只影响这一次渲染；Grafana 的 min/max/avg 只是对「已经被改过两道的数据」再算一遍。所以同一条原始数据，在「1 分钟视图」和「1 天视图」里可能经历了完全不同的函数，数值不可比。理解这一点，后面第 6、7、8 条就都是它的推论。
 
-{{< figure src="/images/posts/grafana/021-25-graphite-grafana-and-statsd-gotchas/01-pipeline.svg" caption="指标从客户端到看板要穿过 statsd → carbon/whisper → render → Grafana 四段，每段都按自己的规则改一次数值，问题也就分散落在这条链路上。" >}}
+![指标从客户端到看板要穿过 statsd → carbon/whisper → render → Grafana 四段，每段都按自己的规则改一次数值，问题也就分散落在这条链路上。](/images/posts/grafana/021-25-graphite-grafana-and-statsd-gotchas/01-pipeline.svg)
 
 ### 3) runtime consolidation 期间的 null 处理
 
@@ -184,7 +184,7 @@ statsd 允许你配置 `flushInterval`，也就是它多久计算一次输出统
 
 > 💡 **译注**：为什么这件事要紧？因为 premarking 会让「聚合后的点」在时间轴上整体左移一个区间宽度——1 分钟粒度聚合到 10 分钟粒度后，那个点落在 10 分钟窗口的**开头**，但它实际覆盖的是这 10 分钟里的全部数据。于是看图的人会拿「10:00 这个点」去和机器日志里 10:00 之后发生的事件对齐，永远对不上。跨系统做事故复盘时，这类几秒到几分钟的错位足以让人得出错误结论。
 
-{{< figure src="/images/posts/grafana/021-25-graphite-grafana-and-statsd-gotchas/02-timestamp.svg" caption="同一个观测窗口，premarking 把标签打在窗口起点、postmarking 打在终点；Graphite 还叠加了「时间戳向下取整到区间起点」，两层错位会累积成十几秒的偏差。" >}}
+![同一个观测窗口，premarking 把标签打在窗口起点、postmarking 打在终点；Graphite 还叠加了「时间戳向下取整到区间起点」，两层错位会累积成十几秒的偏差。](/images/posts/grafana/021-25-graphite-grafana-and-statsd-gotchas/02-timestamp.svg)
 
 ### 14) statsd 的 timing 类型不只是用来记耗时
 

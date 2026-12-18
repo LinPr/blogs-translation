@@ -48,7 +48,7 @@
 
 下图把这层「缺失的中间层」摊开来看：
 
-{{< figure src="/images/posts/cncf/085-why-do-we-hit-a-wall-when-introducing-microservice-architecture/01-layers.svg" caption="企业通常把精力投在两端——上层的服务逻辑拆分（DDD）和下层的应用框架；真正决定微服务能否跑起来的是中间那层：数据怎么解耦、一致性怎么保证、状态与对象生命周期怎么管、事务与事件怎么调度。" >}}
+![企业通常把精力投在两端——上层的服务逻辑拆分（DDD）和下层的应用框架；真正决定微服务能否跑起来的是中间那层：数据怎么解耦、一致性怎么保证、状态与对象生命周期怎么管、事务与事件怎么调度。](/images/posts/cncf/085-why-do-we-hit-a-wall-when-introducing-microservice-architecture/01-layers.svg)
 
 去中心化架构下的各种设计，和过去那种「把认知建立起来就行」的思路并不一样。过去可以在单个数据库里实现的功能、在共享内存里完成的事情，现在要被搬到不同的机器和节点上，再跨网络协作。对很多开发者来说，这是一个新领域、一种新的设计模型，旧经验甚至毫无用处。
 

@@ -23,11 +23,11 @@
 
 由于需要处理的数据量巨大，监控可能变得昂贵。本文将介绍存储与处理监控指标以降低成本的最佳方式，以及 VictoriaMetrics 能提供什么帮助。
 
-本文只涉及开源方案。VictoriaMetrics [以开源为荣](/blog/bsl-is-short-term-fix-why-we-choose-open-source/)。如果你熟悉 Prometheus、Thanos、Mimir 或 VictoriaMetrics，会更容易从本文获益。
+本文只涉及开源方案。VictoriaMetrics [以开源为荣](https://victoriametrics.com/blog/bsl-is-short-term-fix-why-we-choose-open-source/)。如果你熟悉 Prometheus、Thanos、Mimir 或 VictoriaMetrics，会更容易从本文获益。
 
 ---
 
-在[上一篇](/blog/reducing-costs-p1/)中，你看到了用 VictoriaMetrics 替换 Prometheus 如何让监控更高效。如果说那相当于换一辆更快的车来赢更多比赛，那么本篇你将学到如何成为更好的车手——通过对数据更聪明地处理。
+在[上一篇](https://victoriametrics.com/blog/reducing-costs-p1/)中，你看到了用 VictoriaMetrics 替换 Prometheus 如何让监控更高效。如果说那相当于换一辆更快的车来赢更多比赛，那么本篇你将学到如何成为更好的车手——通过对数据更聪明地处理。
 
 ## 用查询追踪定位瓶颈
 
@@ -44,17 +44,17 @@ sum(rate(grpc_server_handled_total[5m]))
 
 在最近 **30 天**的数据上执行这条查询大约需要 **4 秒**：
 
-[](/blog/reducing-costs-p2/trace-1.webp)30 天的查询执行需要 4 秒。我们能弄清原因吗？
+[](https://victoriametrics.com/blog/reducing-costs-p2/trace-1.webp)30 天的查询执行需要 4 秒。我们能弄清原因吗？
 
 为了弄清原因，我们可以在 UI 中打开 `Trace query` 开关后重新执行查询。这会返回 VictoriaMetrics 处理该查询所经历的各个步骤，以及每一步的耗时：
 
-[](/blog/reducing-costs-p2/trace-2.webp)启用追踪后的 30 天查询。
+[](https://victoriametrics.com/blog/reducing-costs-p2/trace-2.webp)启用追踪后的 30 天查询。
 
 在上面的截图中，蓝色条表示每一步所占时间的百分比。子步骤通过缩进表示，每个步骤的绝对耗时显示在步骤下方。除了在 UI 中可见，追踪信息还会以 JSON 形式发送，这意味着你也可以用程序化方式分析追踪结果。
 
 继续查看追踪结果，可以看到 **91%** 的时间花在 `vmselect` 上，用于聚合 **约 9400 条 series**、包含 **1300 万个数据样本**的数据：
 
-[](/blog/reducing-costs-p2/trace-3.webp)30 天查询：处理 9.4K 条 series，1300 万个数据样本。
+[](https://victoriametrics.com/blog/reducing-costs-p2/trace-3.webp)30 天查询：处理 9.4K 条 series，1300 万个数据样本。
 
 `vmselect` 是 VictoriaMetrics 的[查询处理前端](https://docs.victoriametrics.com/cluster-victoriametrics/#architecture-overview)，在[演练环境](https://play.victoriametrics.com/)中它只分配了一个 CPU。可见这条查询慢的原因，是在单个 CPU 上处理了海量数据。因此要加速查询，我们有两个选择：
 
@@ -68,7 +68,7 @@ sum(rate(grpc_server_handled_total[5m]))
 为什么上面那条查询会返回超过 **9000 条 [time series](https://docs.victoriametrics.com/keyconcepts/#time-series)** 以及如此多的 [samples](https://docs.victoriametrics.com/keyconcepts/#raw-samples)？
 要理解我们的数据，可以使用 **cardinality explorer** 这个工具，它可通过 VictoriaMetrics UI 访问。对跟随[演练环境](https://play.victoriametrics.com/)操作的读者，可以通过「Explore」>「Explore cardinality」打开。
 
-[](/blog/reducing-costs-p2/cardinality-explorer-1.webp)Cardinality explorer 视图。
+[](https://victoriametrics.com/blog/reducing-costs-p2/cardinality-explorer-1.webp)Cardinality explorer 视图。
 
 Cardinality explorer 展示 VictoriaMetrics 中已存储指标的相关信息。
 默认视图按 time series 数量列出排名靠前的 [metric names](https://docs.victoriametrics.com/keyconcepts/#structure-of-a-metric)，从上面的截图可以看到，`grpc_server_handled_total` 是我们存储的规模最大的指标之一。
@@ -78,11 +78,11 @@ Cardinality explorer 展示 VictoriaMetrics 中已存储指标的相关信息。
 
 点击指标名会进入下钻视图，展示该指标存储的标签。下面是 `grpc_server_handled_total` 的下钻结果：
 
-[](/blog/reducing-costs-p2/cardinality-explorer-2.webp)Cardinality explorer：`grpc\_server\_handled\_total` 指标详情。
+[](https://victoriametrics.com/blog/reducing-costs-p2/cardinality-explorer-2.webp)Cardinality explorer：`grpc\_server\_handled\_total` 指标详情。
 
 该指标上最「昂贵」的 [label](https://docs.victoriametrics.com/keyconcepts/#labels) 是 `grpc_method`，它有 63 个唯一值。63 听起来不算多，但一个指标需要存储的唯一 time series 数量（即 [cardinality](https://docs.victoriametrics.com/keyconcepts/#cardinality)）是由各 label 的唯一值数量**相乘**计算出来的。这意味着 `grpc_method` 让我们这条查询需要检索的 time series 数量**放大了 63 倍**。
 
-我们最初执行的查询并不需要 `grpc_method` 提供的精度。既然不需要这个特定的 label，我们就可以去掉它，查询会显著变快。在处理 time series 数据库时，把 cardinality 控制在合理范围是一项强大的手段。更多内容见我们的 [cardinality explorer 博文](/blog/cardinality-explorer/)。
+我们最初执行的查询并不需要 `grpc_method` 提供的精度。既然不需要这个特定的 label，我们就可以去掉它，查询会显著变快。在处理 time series 数据库时，把 cardinality 控制在合理范围是一项强大的手段。更多内容见我们的 [cardinality explorer 博文](https://victoriametrics.com/blog/cardinality-explorer/)。
 
 Cardinality explorer 可以帮你识别：
 
@@ -98,14 +98,14 @@ Cardinality explorer 为「我们想分析的指标为什么昂贵」提供了�
 
 使用 Prometheus 时，你可能会用 [recording rules](https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/) 来提升查询速度。Recording rules 通过创建一组新的、time series 数量更少的指标来预聚合数据。查询预聚合后 series 更少的指标，比查询原始指标更快。
 
-[](/blog/reducing-costs-p2/stream-aggregation-1.webp)Recording rules 概念：数据先落库，再由 Ruler 聚合。
+[](https://victoriametrics.com/blog/reducing-costs-p2/stream-aggregation-1.webp)Recording rules 概念：数据先落库，再由 Ruler 聚合。
 
 Recording rules 作用于**已经写入数据库**的数据，并把聚合后的版本写回数据库。这意味着 recording rules **增加了**你需要存储的数据总量。Recording rules 需要按间隔周期执行，也会给数据库带来额外负载。
 
 VictoriaMetrics 提供了 recording rules 的替代方案——[流式聚合（streaming aggregation）](https://docs.victoriametrics.com/victoriametrics/stream-aggregation/)。
 流式聚合与 recording rules 概念相似，区别在于聚合发生在数据进入数据库**之前**。
 
-[](/blog/reducing-costs-p2/stream-aggregation-2.webp)流式聚合概念：数据入库前先聚合。
+[](https://victoriametrics.com/blog/reducing-costs-p2/stream-aggregation-2.webp)流式聚合概念：数据入库前先聚合。
 
 在写入之前就完成聚合，你最终只存储之后会查询的数据。下面是 [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) 中流式聚合的配置示例：
 
@@ -121,7 +121,7 @@ VictoriaMetrics 提供了 recording rules 的替代方案——[流式聚合（s
 
 上面的配置已在[演练环境](https://play.victoriametrics.com/)中可用，跟随操作的读者可以直接查询。查询这个指标而不是未聚合的指标，可把耗时从 **4 秒**降到**零点几秒**：
 
-[](/blog/reducing-costs-p2/stream-aggregation-3.webp)对比查询原始指标与流式聚合产出的指标。
+[](https://victoriametrics.com/blog/reducing-costs-p2/stream-aggregation-3.webp)对比查询原始指标与流式聚合产出的指标。
 
 流式聚合既省钱又加速查询：
 
@@ -166,13 +166,13 @@ VictoriaMetrics 允许你配置希望保留的[有效数字](https://en.wikipedi
 
 网络使用也是监控开销的一部分。在同一云厂商的同一网络区域内通常免费，但跨可用区（Availability Zone）之间就要付费。
 
-[](/blog/reducing-costs-p2/network-1.webp)可用区之间的网络流量。
+[](https://victoriametrics.com/blog/reducing-costs-p2/network-1.webp)可用区之间的网络流量。
 
 这意味着，如果你想搭建高可用的监控平台，就必须跨区发送流量。而这类流量的价格取决于云厂商的计费，可能成为月度账单中相当大的一部分。
 
 VictoriaMetrics [vmagent](https://docs.victoriametrics.com/victoriametrics/vmagent/) 使用增强版 Prometheus remote-write 协议，压缩效果更好：
 
-[](/blog/reducing-costs-p2/network-2.webp)切换到 VictoriaMetrics 原生 `remote\_write` 协议后的网络流量变化。
+[](https://victoriametrics.com/blog/reducing-costs-p2/network-2.webp)切换到 VictoriaMetrics 原生 `remote\_write` 协议后的网络流量变化。
 
 上图是一位 VictoriaMetrics 客户切换为 VictoriaMetrics 原生 `remote_write` 协议前后的网络使用截图。相比默认的 Prometheus `remote_write` 协议，该用户实现了 **4.5 倍**的网络使用降低，直接影响了其云厂商账单。
 
@@ -184,7 +184,7 @@ VictoriaMetrics [vmagent](https://docs.victoriametrics.com/victoriametrics/vmage
 | **remoteWrite.maxBlockSize**、**remoteWrite.maxRowsPerBlock**、**remoteWrite.flushInterval** | 增大批大小以获得更好的压缩率，代价是延迟 |
 | **remoteWrite.significantFigures**、**remoteWrite.roundDigits** | 降低精度/熵，获得更好的压缩率 |
 
-更多内容，我们专门写了一篇博文讲[用 VictoriaMetrics 节省网络成本](/blog/victoriametrics-remote-write/)。
+更多内容，我们专门写了一篇博文讲[用 VictoriaMetrics 节省网络成本](https://victoriametrics.com/blog/victoriametrics-remote-write/)。
 
 下图示意流式聚合相对 recording rules 在数据流位置上的关键差别：
 
@@ -221,9 +221,9 @@ VictoriaMetrics [vmagent](https://docs.victoriametrics.com/victoriametrics/vmage
 本文最初是 stackconf 2023 上的一场演讲。你可以在 YouTube 上[观看演讲](https://www.youtube.com/watch?v=lnVnF79XdoE)，或[阅读幻灯片](https://www.slideshare.net/RomanKhavronenko/how-to-reduce-expenses-on-monitoringpdf)。
 这个 [YouTube 播放列表](https://www.youtube.com/playlist?list=PLXT8DSiuv5ylmEbeWptT-512GpOF8_Ppj)收录了我们团队的更多分享。
 
-- [performance](/blog/tags/performance/)
-- [prometheus](/blog/tags/prometheus/)
-- [cost-efficient monitoring](/blog/tags/cost-efficient-monitoring/)
+- [performance](https://victoriametrics.com/blog/tags/performance/)
+- [prometheus](https://victoriametrics.com/blog/tags/prometheus/)
+- [cost-efficient monitoring](https://victoriametrics.com/blog/tags/cost-efficient-monitoring/)
 
 ---
 

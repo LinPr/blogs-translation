@@ -61,8 +61,7 @@ AWS CloudWatch 的运作方式是：从各类来源采集指标、[日志](https
 
 下图示意这条链路：
 
-{{< figure src="/images/posts/cncf/1052-aws-cloudwatch-metrics-explained-how-to-monitor-and-optimize-your-cloud-resources/01-cloudwatch-flow.svg"
-    caption="CloudWatch 的数据流向：各数据源的指标经 Agent 或 API 进入 CloudWatch，由告警规则评估是否越过阈值，再通过 SNS 通知或直接触发 Auto Scaling、Lambda 等自动化动作。" >}}
+![CloudWatch 的数据流向：各数据源的指标经 Agent 或 API 进入 CloudWatch，由告警规则评估是否越过阈值，再通过 SNS 通知或直接触发 Auto Scaling、Lambda 等自动化动作。](/images/posts/cncf/1052-aws-cloudwatch-metrics-explained-how-to-monitor-and-optimize-your-cloud-resources/01-cloudwatch-flow.svg)
 
 ## AWS CloudWatch 中需要监控的核心指标
 

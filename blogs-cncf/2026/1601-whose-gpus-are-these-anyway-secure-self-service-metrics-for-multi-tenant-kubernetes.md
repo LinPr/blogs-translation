@@ -64,8 +64,7 @@
 
 在**写路径**上，代理周期性地采集每个租户 curated 过的指标，remote-write 进该租户自己的 Prometheus。对于 HA 租户，它会解析每个副本的 pod DNS 并写入全部副本，使每个实例持有完全相同的数据。这些都不稀奇：Prometheus、服务发现，加一层租户模型的 remote-write。
 
-{{< figure src="/images/posts/cncf/1601-whose-gpus-are-these-anyway-secure-self-service-metrics-for-multi-tenant-kubernetes/01-read-path.svg"
-    caption="租户读路径：请求经 Nginx 负载均衡进入 kube-rbac-proxy 完成认证鉴权，tenant-aware 代理再按租户的 namespace 过滤后向 Prometheus 后端扇出查询。" >}}
+![租户读路径：请求经 Nginx 负载均衡进入 kube-rbac-proxy 完成认证鉴权，tenant-aware 代理再按租户的 namespace 过滤后向 Prometheus 后端扇出查询。](/images/posts/cncf/1601-whose-gpus-are-these-anyway-secure-self-service-metrics-for-multi-tenant-kubernetes/01-read-path.svg)
 
 > 💡 **译注**：为什么强制点必须放在「查询语言之下」？如果靠正则去检查 PromQL 文本里有没有 `namespace=`，那么 `{__name__=~".*", namespace!="gpu-team"}` 或子查询、`label_replace` 之类的写法都能绕过去。prom-label-proxy 的做法是解析 PromQL 语法树，在 AST 层面改写 matcher，因此不存在「文本上看起来合法、语义上越权」的空间。
 
@@ -92,8 +91,7 @@ kube-rbac-proxy 负责认证与鉴权。它用 Kubernetes 原生的身份和 RBA
 
 对一个典型租户来说，这大致是 97% 的 series 削减，从一万多降到几百。更小的存储查得更快、花得更少，而且不可能泄漏它从未采集过的数据。noisy neighbor 问题也随之缩小，因为全机队级的存储离开了日常仪表盘的关键路径。我们最初那个团队从空仪表盘变成了拥有自己的 Prometheus。
 
-{{< figure src="/images/posts/cncf/1601-whose-gpus-are-these-anyway-secure-self-service-metrics-for-multi-tenant-kubernetes/02-metric-isolation.svg"
-    caption="把隔离从查询时前移到采集时：租户存储的 series 从整机队的 10,000+ 降到本 namespace 的约 300，查询变快、成本下降，且不可能泄漏未采集的数据。" >}}
+![把隔离从查询时前移到采集时：租户存储的 series 从整机队的 10,000+ 降到本 namespace 的约 300，查询变快、成本下降，且不可能泄漏未采集的数据。](/images/posts/cncf/1601-whose-gpus-are-these-anyway-secure-self-service-metrics-for-multi-tenant-kubernetes/02-metric-isolation.svg)
 
 ## 租户实际要做什么
 

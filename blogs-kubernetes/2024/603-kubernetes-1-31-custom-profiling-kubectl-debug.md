@@ -68,8 +68,7 @@ kubectl debug example-pod -it --image=customapp --custom=partial_container.yaml
 
 下图对比了两种方式的能力边界：
 
-{{< figure src="/images/posts/kubernetes/603-kubernetes-1-31-custom-profiling-kubectl-debug/01-static-vs-custom.svg"
-    caption="左侧静态 profile 是写死的几套字段组合，遇到需要改动容器字段的场景只能退回 Pod 复制；右侧 v1.31 的自定义 profile 允许只覆盖想改的字段，但 command、image 等被禁用。" >}}
+![左侧静态 profile 是写死的几套字段组合，遇到需要改动容器字段的场景只能退回 Pod 复制；右侧 v1.31 的自定义 profile 允许只覆盖想改的字段，但 command、image 等被禁用。](/images/posts/kubernetes/603-kubernetes-1-31-custom-profiling-kubectl-debug/01-static-vs-custom.svg)
 
 再看另一个例子，用 JSON 一次性修改多个字段（改端口号、加资源限制、改环境变量）：
 
@@ -101,8 +100,7 @@ kubectl debug example-pod -it --image=customapp --custom=partial_container.yaml
 
 从 `--custom` 到最终注入的临时容器，中间要过一道合并与校验流程：
 
-{{< figure src="/images/posts/kubernetes/603-kubernetes-1-31-custom-profiling-kubectl-debug/02-custom-merge-path.svg"
-    caption="自定义 profile 的生效路径：CLI 只接收容器字段片段，解码后与 kubectl debug 生成的默认容器 spec 合并，命中禁用字段直接报错，通过校验的才作为临时容器注入目标 Pod。" >}}
+![自定义 profile 的生效路径：CLI 只接收容器字段片段，解码后与 kubectl debug 生成的默认容器 spec 合并，命中禁用字段直接报错，通过校验的才作为临时容器注入目标 Pod。](/images/posts/kubernetes/603-kubernetes-1-31-custom-profiling-kubectl-debug/02-custom-merge-path.svg)
 
 ## 约束
 

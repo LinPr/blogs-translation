@@ -63,9 +63,9 @@ Scylla 是一个采用 shard-per-core 架构的分布式数据库。每颗 CPU �
 
 ## Loki 2.0
 
-去年十月发布的 Loki 2.0 给出了这个问题的另一条解法。[Grafana Loki](/oss/loki?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text) 是一个受 [Prometheus](/oss/prometheus/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text) 启发的日志聚合系统。它最初可以被当作 Prometheus 的指标生成器来用。这本身就不错——能基于日志消息造出临时指标，这一点你应该熟悉。
+去年十月发布的 Loki 2.0 给出了这个问题的另一条解法。[Grafana Loki](https://grafana.com/oss/loki?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text) 是一个受 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text) 启发的日志聚合系统。它最初可以被当作 Prometheus 的指标生成器来用。这本身就不错——能基于日志消息造出临时指标，这一点你应该熟悉。
 
-2.0 版本的众多新特性之中，有一项是[能够生成告警](/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text#generate-alerts-from-any-query)。
+2.0 版本的众多新特性之中，有一项是[能够生成告警](https://grafana.com/blog/2020/10/28/loki-2.0-released-transform-logs-as-youre-querying-them-and-set-up-alerts-within-loki/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text#generate-alerts-from-any-query)。
 
 这意义很大。在特定条件下，它等价于无限基数。
 
@@ -73,7 +73,7 @@ Scylla 是一个采用 shard-per-core 架构的分布式数据库。每颗 CPU �
 
 对比一下：只靠 Prometheus 达到同样效果，你得为每个 key 建一条指标、把它存成标签，当然，这是无界的。
 
-在深入 Scylla 上的技术细节之前，注意 Loki 文档中关于基数的[最佳实践](/docs/loki/latest/best-practices/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)。
+在深入 Scylla 上的技术细节之前，注意 Loki 文档中关于基数的[最佳实践](https://grafana.com/docs/loki/latest/best-practices/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)。
 
 总体上，基数要压低；Loki 会在查询时为你即时生成标签！用 Loki 时你使用它类似 Prometheus PromQL 的查询语言。找特定日志行时你会用标签，但与其事先把它们建出来，不如只保留少量标签做粗筛，让 Loki 快速扫描所有匹配项。
 
@@ -91,7 +91,7 @@ Scylla 是一个采用 shard-per-core 架构的分布式数据库。每颗 CPU �
   - 它本身是 Grafana 数据源，配合 Grafana Explore 使用。
 - Loki 的告警会作为 alert table 的一部分显示在 Grafana dashboard 里。
 
-{{< figure src="/images/posts/grafana/668-how-to-alert-on-high-cardinality-data-with-grafana-loki/01-loki-three-roles.svg" caption="Loki 在 Scylla 监控栈里的三重角色：同一批日志行，一路被 Loki 的告警规则求值送进 Alertmanager，一路被聚合成低基数指标供 Prometheus 抓取，还有一路留给 Grafana Explore 按需查原始日志。" >}}
+![Loki 在 Scylla 监控栈里的三重角色：同一批日志行，一路被 Loki 的告警规则求值送进 Alertmanager，一路被聚合成低基数指标供 Prometheus 抓取，还有一路留给 Grafana Explore 按需查原始日志。](/images/posts/grafana/668-how-to-alert-on-high-cardinality-data-with-grafana-loki/01-loki-three-roles.svg)
 
 > 💡 **译注**：这里的关键是「一条日志，三种消费方式」——它不是重复建设，而是在不增加索引基数的前提下把同一份数据卖给三类用途。Loki 只给少量标签建索引，`keyspace` / `table` / `key` 这些高基数字段始终躺在日志正文里等查询时被解析，所以无论集群里有多少张表、多少个 key，索引体积都不变；代价是查询要对候选日志行做扫描，因此它适合「出问题了，去查细节」，而不适合「长期、任意时间点地聚合」。
 
@@ -113,7 +113,7 @@ Scylla 是一个采用 shard-per-core 架构的分布式数据库。每颗 CPU �
 
 把这些工具组合起来——让 Loki 同时生成指标和告警——是一种很强的能力，任何使用 Prometheus + Grafana 监控栈的人都应该把它放进工具箱。
 
-*想进一步了解 Loki 2.0 及后续版本？别错过 6 月 17 日的 GrafanaCONline 场次「**[Get more and spend less with Grafana Loki for logs](/go/grafanaconline/2021/loki/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)**」，[现在免费注册](/about/events/grafanacon/2021/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)！*
+*想进一步了解 Loki 2.0 及后续版本？别错过 6 月 17 日的 GrafanaCONline 场次「**[Get more and spend less with Grafana Loki for logs](https://grafana.com/go/grafanaconline/2021/loki/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)**」，[现在免费注册](https://grafana.com/about/events/grafanacon/2021/?pg=how-to-alert-on-high-cardinality-data-with-grafana-loki&plcmt=in-text)！*
 
 ---
 

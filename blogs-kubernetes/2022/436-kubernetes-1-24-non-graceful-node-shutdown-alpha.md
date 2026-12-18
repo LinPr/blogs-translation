@@ -26,7 +26,7 @@ Kubernetes v1.24 引入了对 [Non-Graceful Node Shutdown](https://github.com/ku
 
 ## 它与 Graceful Node Shutdown 有何不同
 
-你可能听说过 Kubernetes 的 [Graceful Node Shutdown](/docs/concepts/architecture/nodes/#graceful-node-shutdown) 能力，并且想知道 Non-Graceful Node Shutdown 与它究竟差在哪。Graceful Node Shutdown 让 Kubernetes 能够探测到节点正在干净地关机，并恰当地处理这种情况。只有在 kubelet 能于真正的关机动作发生**之前**探测到时，一次节点关机才谈得上「优雅」。然而在某些情形下，关机动作并不会被 kubelet 探测到——这可能是因为关机命令没有触发 kubelet 所依赖的 systemd inhibitor locks 机制，也可能是因为配置错误（`ShutdownGracePeriod` 和 `ShutdownGracePeriodCriticalPods` 没有配对）。
+你可能听说过 Kubernetes 的 [Graceful Node Shutdown](https://kubernetes.io/docs/concepts/architecture/nodes/#graceful-node-shutdown) 能力，并且想知道 Non-Graceful Node Shutdown 与它究竟差在哪。Graceful Node Shutdown 让 Kubernetes 能够探测到节点正在干净地关机，并恰当地处理这种情况。只有在 kubelet 能于真正的关机动作发生**之前**探测到时，一次节点关机才谈得上「优雅」。然而在某些情形下，关机动作并不会被 kubelet 探测到——这可能是因为关机命令没有触发 kubelet 所依赖的 systemd inhibitor locks 机制，也可能是因为配置错误（`ShutdownGracePeriod` 和 `ShutdownGracePeriodCriticalPods` 没有配对）。
 
 优雅节点关机依赖 Linux 专有的支持。kubelet 不会监视 Windows 节点上即将发生的关机（这一点在未来的 Kubernetes 版本中可能会变化）。
 
@@ -41,14 +41,13 @@ web-1   1/1     Terminating   0          100m   10.244.1.3   k8s-node-433-163927
 
 下图给出从节点失效到 Pod 在别处重建的完整路径：
 
-{{< figure src="/images/posts/kubernetes/436-kubernetes-1-24-non-graceful-node-shutdown-alpha/01-failover-flow.svg"
-    caption="Non-Graceful Node Shutdown 的四个阶段：kubelet 未感知的关机让 Pod 卡在 Terminating，管理员打上 out-of-service 污点后卷被摘除、替代 Pod 才得以在存活节点上启动。" >}}
+![Non-Graceful Node Shutdown 的四个阶段：kubelet 未感知的关机让 Pod 卡在 Terminating，管理员打上 out-of-service 污点后卷被摘除、替代 Pod 才得以在存活节点上启动。](/images/posts/kubernetes/436-kubernetes-1-24-non-graceful-node-shutdown-alpha/01-failover-flow.svg)
 
 > 💡 **译注**：为什么要引入一个「人工声明」的污点，而不是让控制器自动判定节点死亡？因为从控制面看，「节点因为网络分区暂时失联」和「节点永久损坏」在现象上几乎一样。如果控制面自行认定节点死亡并强制摘卷，一旦发生网络分区而节点其实还在写盘，就会出现两个 Pod 同时写同一块卷的分裂脑。所以这一步的判断责任被显式交给人（或外部健康检查系统），Kubernetes 只保证「你声明之后，我能干净地完成摘卷与重建」。
 
 ## 试用新的非优雅关机处理
 
-要使用非优雅节点关机处理，你必须为 `kube-controller-manager` 组件启用 `NodeOutOfServiceVolumeDetach` [特性门控](/docs/reference/command-line-tools-reference/feature-gates/)。
+要使用非优雅节点关机处理，你必须为 `kube-controller-manager` 组件启用 `NodeOutOfServiceVolumeDetach` [特性门控](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。
 
 在节点关机的情形下，你可以手动把该节点标记为 out of service（不提供服务）。在打上这个污点之前，你应当确认节点确实已经关机（而不是正处在重启过程中）。你可以在一次 kubelet 未能提前探测并处理的关机之后打上该污点；另一种适用情形是节点因硬件故障或操作系统损坏而进入不可恢复状态。污点的取值可以是 `node.kubernetes.io/out-of-service=nodeshutdown:NoExecute` 或 `node.kubernetes.io/out-of-service=nodeshutdown:NoSchedule`。
 
@@ -75,7 +74,7 @@ web-1   1/1     Running   0          10m    10.244.1.7   k8s-node-433-1639279804
 
 ## 如何了解更多
 
-请查阅非优雅节点关机的[文档](/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
+请查阅非优雅节点关机的[文档](https://kubernetes.io/docs/concepts/architecture/nodes/#non-graceful-node-shutdown)。
 
 ## 如何参与
 

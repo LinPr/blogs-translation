@@ -40,8 +40,7 @@ Kubernetes 文档明确记录过这些绕过路径。举例来说，static pod �
 
 admission webhook 是必要的第一层，但作为唯一的一层并不充分。纵深防御意味着要在某个无法被跳过的点上强制执行策略，无论容器是如何被调度出来的。
 
-{{< figure src="/images/posts/cncf/1560-runtime-supply-chain-verification-using-the-node-resource-interface-nri/01-two-layers.svg"
-    caption="Admission webhook 与 NRI 插件的关系：前者看得见 API 请求，后者看得见真正被执行的每个容器，二者是纵深防御的两道关卡而非替代关系。" >}}
+![Admission webhook 与 NRI 插件的关系：前者看得见 API 请求，后者看得见真正被执行的每个容器，二者是纵深防御的两道关卡而非替代关系。](/images/posts/cncf/1560-runtime-supply-chain-verification-using-the-node-resource-interface-nri/01-two-layers.svg)
 
 ## 在运行时这一层做校验
 
@@ -80,8 +79,7 @@ admission webhook 可以被跳过，但 NRI 钩子无法从 API 层绕过，因�
 
 流程起始于容器运行时调用插件的 `CreateContainer` 钩子。插件提取 image digest、查该 namespace 的策略、查本地缓存，缓存未命中时从 registry 获取证明。
 
-{{< figure src="/images/posts/cncf/1560-runtime-supply-chain-verification-using-the-node-resource-interface-nri/02-verify-flow.svg"
-    caption="CreateContainer 钩子内的校验顺序：VSA 优先且命中即短路；无 VSA 时 SLSA 与 VEX 并行执行，最终落到放行或拒绝。" >}}
+![CreateContainer 钩子内的校验顺序：VSA 优先且命中即短路；无 VSA 时 SLSA 与 VEX 并行执行，最终落到放行或拒绝。](/images/posts/cncf/1560-runtime-supply-chain-verification-using-the-node-resource-interface-nri/02-verify-flow.svg)
 
 工作流里内嵌的设计决策：
 

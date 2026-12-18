@@ -32,7 +32,7 @@ Cross-Cloud CI 团队一直以大约每月一个的速度往 [dashboard](https:/
 
 下图示意一条测试结果从构建产物到 dashboard 的完整链路：
 
-{{< figure src="/images/posts/cncf/022-cncf-launches-cross-cloud-ci-project-adds-onap-networking-project-to-dashboard-overview/01-flow.svg" caption="跨云测试系统分 build、cross-cloud、cross-project 三个组件：build 复用项目原有 CI 的产物或重新生成，cross-cloud 把产物部署到各云厂商，cross-project 验证项目之间的互操作，结果统一进状态仓库，再由 dashboard 每日发布。" >}}
+![跨云测试系统分 build、cross-cloud、cross-project 三个组件：build 复用项目原有 CI 的产物或重新生成，cross-cloud 把产物部署到各云厂商，cross-project 验证项目之间的互操作，结果统一进状态仓库，再由 dashboard 每日发布。](/images/posts/cncf/022-cncf-launches-cross-cloud-ci-project-adds-onap-networking-project-to-dashboard-overview/01-flow.svg)
 
 Cross-cloud CI 项目由一套跨云测试系统、一个状态仓库服务器和一个 dashboard 组成。跨云测试系统有三个组件（build、cross-cloud、cross-project），对所有支持的云厂商，持续验证每个 CNCF 项目在 stable 与 head 上每次提交的互操作性。该测试系统可以复用项目自选 CI 系统已有的产物，也可以生成新的构建产物。状态仓库服务器收集测试结果，dashboard 把它们展示出来。想更好地理解项目的由来与至今的工作，可阅读这份更新过的 [High-Level Overview README](https://github.com/crosscloudci/crosscloudci/blob/master/README.md)。
 

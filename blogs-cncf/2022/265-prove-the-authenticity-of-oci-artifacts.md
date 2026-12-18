@@ -219,8 +219,7 @@ cert-manager-webhook-76fdf7c485-9v82g      1/1     Running   0          76s
 
 下图把这条链路串起来：
 
-{{< figure src="/images/posts/cncf/265-prove-the-authenticity-of-oci-artifacts/01-verify-chain.svg"
-    caption="带签名校验的 OCI 交付链路：manifest 目录经 flux push 打成 OCI artifact，cosign 把签名作为独立 artifact 推到同一 registry，Flux 侧 OCIRepository 先验签再拉取，Kustomization 才把内容 apply 到集群。" >}}
+![带签名校验的 OCI 交付链路：manifest 目录经 flux push 打成 OCI artifact，cosign 把签名作为独立 artifact 推到同一 registry，Flux 侧 OCIRepository 先验签再拉取，Kustomization 才把内容 apply 到集群。](/images/posts/cncf/265-prove-the-authenticity-of-oci-artifacts/01-verify-chain.svg)
 
 ## 更进一步
 

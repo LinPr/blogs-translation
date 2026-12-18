@@ -20,20 +20,19 @@
 
 ---
 
-我们很高兴地宣布，[Grafana Alerting](/products/alerting/) 的文件 provisioning 已经在 [Grafana 9.1](/blog/2022/08/16/grafana-9.1-release/) 中到来。这个特性让你可以用磁盘上的文件配置整套告警栈，就像你可能已经在[数据源](/grafana/plugins/)或 [dashboard](/grafana/dashboards/) 上做的那样。[Terraform Grafana provider](https://registry.terraform.io/providers/grafana/grafana/latest/docs) 也已更新，允许 provisioning Grafana Alerting 资源。
+我们很高兴地宣布，[Grafana Alerting](https://grafana.com/products/alerting/) 的文件 provisioning 已经在 [Grafana 9.1](https://grafana.com/blog/2022/08/16/grafana-9.1-release/) 中到来。这个特性让你可以用磁盘上的文件配置整套告警栈，就像你可能已经在[数据源](https://grafana.com/grafana/plugins/)或 [dashboard](https://grafana.com/grafana/dashboards/) 上做的那样。[Terraform Grafana provider](https://registry.terraform.io/providers/grafana/grafana/latest/docs) 也已更新，允许 provisioning Grafana Alerting 资源。
 
 ## Grafana Alerting 的文件 provisioning 如何工作
 
 启动时，Grafana 会在 provisioning 目录的 `alerting` 子目录里查找所有文件。我们为你保留了组织数据的自由：你可以按团队划分，每个团队一个文件；也可以所有团队共用一个大文件；或者按对象类型一个文件——全凭你的偏好。
 
-读取文件后，Grafana 会插入新对象、更新发生变化的对象，并删除旧对象。Provisioning 在启动时只发生一次；如果想重新跑一遍，可以用 [provisioning API](/docs/grafana/latest/developers/http_api/admin/#reload-provisioning-configurations) 再次触发。
+读取文件后，Grafana 会插入新对象、更新发生变化的对象，并删除旧对象。Provisioning 在启动时只发生一次；如果想重新跑一遍，可以用 [provisioning API](https://grafana.com/docs/grafana/latest/developers/http_api/admin/#reload-provisioning-configurations) 再次触发。
 
-如果想了解如何准备这些文件、每种对象需要哪些字段，可以查阅我们为 Grafana Alerting 写的详细 [provisioning 文档](/docs/grafana/latest/administration/provisioning/#alerting)。
+如果想了解如何准备这些文件、每种对象需要哪些字段，可以查阅我们为 Grafana Alerting 写的详细 [provisioning 文档](https://grafana.com/docs/grafana/latest/administration/provisioning/#alerting)。
 
 下图是这条链路的执行顺序——注意「比对」这一步才是关键，它决定了你的文件是权威来源而不是一次性导入：
 
-{{< figure src="/images/posts/grafana/997-new-in-grafana-alerting-file-provisioning/01-provisioning.svg"
-    caption="文件 provisioning 的执行链：启动时读取 alerting 子目录，与数据库中已有对象做差集，再按增 / 改 / 删写回，结果在 UI 中标记为 Provisioned。" >}}
+![文件 provisioning 的执行链：启动时读取 alerting 子目录，与数据库中已有对象做差集，再按增 / 改 / 删写回，结果在 UI 中标记为 Provisioned。](/images/posts/grafana/997-new-in-grafana-alerting-file-provisioning/01-provisioning.svg)
 
 ## 文件 provisioning 与 Grafana Alerting UI 的关系
 
@@ -98,15 +97,15 @@ spec:
 
 **免责声明**：如果你需要保留历史告警，或类似需要 Grafana 历史数据的场景，持久化数据库有时仍然有用。
 
-想进一步了解如何开始使用 [Kubernetes Monitoring](/solutions/kubernetes/)——我们在 Grafana Cloud 中提供预置 dashboard、告警等完整能力的 Kubernetes 方案——可以访问 [Kubernetes Monitoring 方案页](/solutions/kubernetes/)，或查阅 [Kubernetes Monitoring 文档](/docs/grafana-cloud/kubernetes-monitoring/)。
+想进一步了解如何开始使用 [Kubernetes Monitoring](https://grafana.com/solutions/kubernetes/)——我们在 Grafana Cloud 中提供预置 dashboard、告警等完整能力的 Kubernetes 方案——可以访问 [Kubernetes Monitoring 方案页](https://grafana.com/solutions/kubernetes/)，或查阅 [Kubernetes Monitoring 文档](https://grafana.com/docs/grafana-cloud/kubernetes-monitoring/)。
 
 ## 进一步了解 Grafana Alerting
 
-文件 provisioning 只是自 [Grafana 9.0](/go/grafanaconline/2022/grafana-9-deep-dive/) 推出新版 Grafana Alerting 体验以来，我们引入的众多新特性与改进之一。要开始使用 Grafana Alerting，可以看看我们简单易懂的[如何创建 Grafana 告警的视频](/blog/2022/08/01/grafana-alerting-video-how-to-create-alerts-in-grafana-9/)，点播我们的[ Grafana Alerting 深度讲解](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/)，或阅读详尽的 [Grafana Alerting 文档](/docs/grafana/latest/alerting/)。
+文件 provisioning 只是自 [Grafana 9.0](https://grafana.com/go/grafanaconline/2022/grafana-9-deep-dive/) 推出新版 Grafana Alerting 体验以来，我们引入的众多新特性与改进之一。要开始使用 Grafana Alerting，可以看看我们简单易懂的[如何创建 Grafana 告警的视频](https://grafana.com/blog/2022/08/01/grafana-alerting-video-how-to-create-alerts-in-grafana-9/)，点播我们的[ Grafana Alerting 深度讲解](https://grafana.com/go/grafanaconline/2022/grafana-cloud-creating-prometheus-style-alerts/)，或阅读详尽的 [Grafana Alerting 文档](https://grafana.com/docs/grafana/latest/alerting/)。
 
 如果你对文件 provisioning 或 Grafana Alerting 体验有任何反馈，欢迎在 [Grafana GitHub 仓库](https://github.com/grafana/grafana/issues)开 issue，或在我们的 [Grafana Labs Community Slack](https://slack.grafana.com/) 里发起讨论！
 
-*[Grafana Cloud](/products/cloud/) 是上手指标、日志、链路和 dashboard 最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](/auth/sign-up/create-user/)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/) 是上手指标、日志、链路和 dashboard 最简单的方式。我们提供慷慨的永久免费额度，以及适配各种用例的套餐。[立即免费注册](https://grafana.com/auth/sign-up/create-user/)！*
 
 ---
 

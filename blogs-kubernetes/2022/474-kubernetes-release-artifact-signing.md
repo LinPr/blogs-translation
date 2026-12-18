@@ -90,12 +90,11 @@ tlog entry verified with uuid: 5d54b39222e3fa9a21bcb0badd8aac939b4b0d1d9085b37f1
 Verified OK
 ```
 
-上述所有步骤，以及如何验证容器镜像，都在关于[验证已签名的 Kubernetes 产物](/docs/tasks/administer-cluster/verify-signed-artifacts/)的官方文档中有说明。在接下来的某个 Kubernetes 版本中，我们将努力让整体方案更成熟，确保真正**所有** Kubernetes 产物都被签名。此外，我们正在考虑使用 Kubernetes 自有的基础设施来完成签名（根信任）与验证（透明日志）流程。
+上述所有步骤，以及如何验证容器镜像，都在关于[验证已签名的 Kubernetes 产物](https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/)的官方文档中有说明。在接下来的某个 Kubernetes 版本中，我们将努力让整体方案更成熟，确保真正**所有** Kubernetes 产物都被签名。此外，我们正在考虑使用 Kubernetes 自有的基础设施来完成签名（根信任）与验证（透明日志）流程。
 
 下图是这套验证在客户端侧的实际数据路径：
 
-{{< figure src="/images/posts/kubernetes/474-kubernetes-release-artifact-signing/01-verify-flow.svg"
-    caption="验证链路：产物、签名、证书三者一起下载，cosign 校验后到 rekor 透明日志确认这条签名记录真实存在，任何一环被替换都会失败。" >}}
+![验证链路：产物、签名、证书三者一起下载，cosign 校验后到 rekor 透明日志确认这条签名记录真实存在，任何一环被替换都会失败。](/images/posts/kubernetes/474-kubernetes-release-artifact-signing/01-verify-flow.svg)
 
 ## 参与其中
 

@@ -19,7 +19,7 @@
 ---
 
 <!-- prettier-ignore -->
-![OTel Unplugged logo](logo.jpeg)
+![OTel Unplugged logo](https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/logo.jpeg)
 {style="margin: auto; max-width: 9rem;"}
 
 </div>

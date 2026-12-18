@@ -135,8 +135,7 @@ PASS
 
 下图对比这两条测试路径的差别：
 
-{{< figure src="/images/posts/kubernetes/310-testing-of-csi-drivers/01-sanity-vs-e2e.svg"
-    caption="csi-sanity 绕过 Kubernetes 直接对 driver 发 gRPC 调用；e2e.test 从 PVC 等普通用户 API 出发，经过 apiserver、kubelet 再到 driver。" >}}
+![csi-sanity 绕过 Kubernetes 直接对 driver 发 gRPC 调用；e2e.test 从 PVC 等普通用户 API 出发，经过 apiserver、kubelet 再到 driver。](/images/posts/kubernetes/310-testing-of-csi-drivers/01-sanity-vs-e2e.svg)
 
 ## 端到端测试
 

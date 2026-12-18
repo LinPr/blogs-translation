@@ -23,9 +23,9 @@ Grafana 的 login 与 email 字段区分大小写，于是同一名用户很容�
 
 > **注意**：（2024 年 10 月 22 日）两年之后，我们正在移除 Grafana CLI。建议管理员在受支持的版本上继续使用 CLI，最高到 Grafana 11.4。更多信息见公开的 [GitHub issue](https://github.com/grafana/grafana/pull/95135)。
 
-在 Grafana Labs，我们一直在努力的一件事，是让 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 变得更一致。考虑到 Grafana 在全球的采用率不断提升，以及我们支持的用户数量和认证提供方数量，我们希望为 login 和 email 字段建立更好的默认行为。
+在 Grafana Labs，我们一直在努力的一件事，是让 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 变得更一致。考虑到 Grafana 在全球的采用率不断提升，以及我们支持的用户数量和认证提供方数量，我们希望为 login 和 email 字段建立更好的默认行为。
 
-本文介绍你在 [Grafana 9.3](/blog/2022/11/29/grafana-9.3-release/?pg=blog&plcmt=body-txt) 中能看到的一项改进：Grafana CLI 新增一个命令，用来管理用户中「大小写不敏感匹配」的 login 或 email，并说明怎么使用它。
+本文介绍你在 [Grafana 9.3](https://grafana.com/blog/2022/11/29/grafana-9.3-release/?pg=blog&plcmt=body-txt) 中能看到的一项改进：Grafana CLI 新增一个命令，用来管理用户中「大小写不敏感匹配」的 login 或 email，并说明怎么使用它。
 
 ## 背景故事
 
@@ -35,7 +35,7 @@ Grafana 的 login 与 email 字段区分大小写，于是同一名用户很容�
 
 > 💡 **译注**：为什么不干脆给 `login` 列加一个大小写不敏感的唯一索引，让数据库直接拒绝重复？因为存量数据已经冲突了，加索引会失败；而合并账号意味着要决定「保留谁的权限、删掉谁的」，哪一步做错都无法回滚。所以 Grafana 选择把决策交给人工：工具只负责列出候选、生成可编辑的补丁文件，把「不可逆的写库」收敛成一条需要显式确认的 `ingest-file`。
 
-*注意：使用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 时不会遇到用户身份冲突；你的 Grafana 实例如果搭配 [MySQL](/grafana/plugins/mysql/?pg=guide-to-using-the-new-grafana-cli-user-identity-conflict-tool-in-grafana-9-3&plcmt=in-text) 运行，也不会遇到。*
+*注意：使用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 时不会遇到用户身份冲突；你的 Grafana 实例如果搭配 [MySQL](https://grafana.com/grafana/plugins/mysql/?pg=guide-to-using-the-new-grafana-cli-user-identity-conflict-tool-in-grafana-9-3&plcmt=in-text) 运行，也不会遇到。*
 
 当一个 login 或 email 小写化之后对应到两个及以上用户时，就发生了用户身份冲突。
 
@@ -217,7 +217,7 @@ case_insensitive_login = true
 
 希望这个新工具对你有用，能帮你清掉未使用的账号，也省掉处理用户大小写 login 的麻烦。如果你想知道我们「为什么、怎么做」背后的技术理由，可以[看看 GitHub 上的原始 issue](https://github.com/grafana/grafana/issues/52345)。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供长期免费的慷慨额度，以及适配各种场景的付费方案。[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手 metrics、logs、traces 和 dashboard 最省事的方式。我们提供长期免费的慷慨额度，以及适配各种场景的付费方案。[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

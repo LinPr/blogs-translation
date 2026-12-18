@@ -62,8 +62,7 @@ KWOK 可用于多种目的：
 
 下图展示了 KWOK 集群里一次「创建 Pod」请求经过的路径，可以看到它与真实集群最大的差别就在最后一步：
 
-{{< figure src="/images/posts/kubernetes/494-introducing-kwok/01-architecture.svg"
-    caption="KWOK 的模拟回路：kubectl 的请求照常进入 kube-apiserver，kwok 以 watch 的方式看到对象变化后，直接把「模拟出来」的节点 / Pod 状态 patch 回 API server，全程没有 kubelet 参与。" >}}
+![KWOK 的模拟回路：kubectl 的请求照常进入 kube-apiserver，kwok 以 watch 的方式看到对象变化后，直接把「模拟出来」的节点 / Pod 状态 patch 回 API server，全程没有 kubelet 参与。](/images/posts/kubernetes/494-introducing-kwok/01-architecture.svg)
 
 ## 有哪些局限？
 
@@ -77,8 +76,7 @@ KWOK 并不打算完全取代其他方案。有一些局限你需要了解：
 
 下图对比了两种集群在执行体上的差别：
 
-{{< figure src="/images/posts/kubernetes/494-introducing-kwok/02-compare.svg"
-    caption="同一套控制平面、同一个 API，区别只在「谁把 Node 和 Pod 的状态写回去」：真实集群由每台机器上的 kubelet 负责，KWOK 集群由模拟器负责。" >}}
+![同一套控制平面、同一个 API，区别只在「谁把 Node 和 Pod 的状态写回去」：真实集群由每台机器上的 kubelet 负责，KWOK 集群由模拟器负责。](/images/posts/kubernetes/494-introducing-kwok/02-compare.svg)
 
 ## 快速上手
 

@@ -86,7 +86,7 @@ Telegraf 由 Influx Data 免费提供，很可能是你开始做 Grafana dashboa
 
 下图是这条最小链路：
 
-{{< figure src="/images/posts/grafana/286-how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/01-flow.svg" caption="Telegraf 负责采集主机指标并写入 InfluxDB，Grafana 只做查询与展示——这是整套家庭 dashboard 里最标准、也最容易复现的一段。" >}}
+![Telegraf 负责采集主机指标并写入 InfluxDB，Grafana 只做查询与展示——这是整套家庭 dashboard 里最标准、也最容易复现的一段。](/images/posts/grafana/286-how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/01-flow.svg)
 
 你可以[在这里](https://g-ee.alexsguardian.net/books/telegraf)看到一些相当全面的 Telegraf 安装与使用教程。
 
@@ -169,7 +169,7 @@ Varken 自带一块很好看的默认 dashboard，但我不需要上面所有面
 
 刷好并配置完新固件、并用 [SolarWinds 的 MIB Walker](https://www.solarwinds.com/engineers-toolset/use-cases/mib-walk) 确认路由器已经在输出 SNMP 指标之后，我就准备好搭一个数据采集器把指标写进 InfluxDB 了。最后我选了 Prometheus 加 Prometheus SNMP Connector。
 
-我目前还没有 Windows 上的 [Prometheus](/oss/prometheus/?pg=how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen&plcmt=in-text) 或 Prometheus SNMP Connector 安装教程，不过 Alexander H. 写了一份 Docker 上的 Prometheus 安装教程，见[这里](https://g-ee.alexsguardian.net/books/prometheus/page/prometheus-in-docker)。
+我目前还没有 Windows 上的 [Prometheus](https://grafana.com/oss/prometheus/?pg=how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen&plcmt=in-text) 或 Prometheus SNMP Connector 安装教程，不过 Alexander H. 写了一份 Docker 上的 Prometheus 安装教程，见[这里](https://g-ee.alexsguardian.net/books/prometheus/page/prometheus-in-docker)。
 
 ### 实时 HTTP 摄像头流
 
@@ -231,7 +231,7 @@ AT&T 网络的爬虫可以[在这里下载](https://github.com/alexandzors/g-ee/
 
 下图是四类数据源汇到同一块屏的形态：
 
-{{< figure src="/images/posts/grafana/286-how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/02-fanout.svg" caption="四类来源的接入方式差别很大：Telegraf 走标准写入，iframe 干脆没有查询，Varken 是多跳转换，账单靠定时爬虫——Grafana 只统一了消费端，没有也没打算统一生产端。" >}}
+![四类来源的接入方式差别很大：Telegraf 走标准写入，iframe 干脆没有查询，Varken 是多跳转换，账单靠定时爬虫——Grafana 只统一了消费端，没有也没打算统一生产端。](/images/posts/grafana/286-how-to-set-up-this-next-level-personal-home-dashboard-in-your-kitchen/02-fanout.svg)
 
 ## 其他考虑
 

@@ -17,7 +17,7 @@ flow(
     title='数据流向',
     sub='三种信号共用一条 OTLP 通道',
     notes=['OTLP', 'OTLP'],
-    out='site/static/images/posts/grafana/x/01-flow.svg',
+    out='images/posts/grafana/x/01-flow.svg',
 )
 ```
 

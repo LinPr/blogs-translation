@@ -92,7 +92,7 @@ _____
 
 下图示意这条外部请求路径：F5 并不直接认识 Pod，它只把流量交给某个节点，入节点之后才由 kube-proxy 完成到后端 Pod 的一跳。
 
-{{< figure src="/images/posts/kubernetes/125-skytap-modernizing-microservice-architecture-with-kubernetes/01-flow.svg" caption="F5 只按后端池把请求打到节点，节点上的 kube-proxy 负责最后一步转发，Pod 地址对负载均衡器不可见。" >}}
+![F5 只按后端池把请求打到节点，节点上的 kube-proxy 负责最后一步转发，Pod 地址对负载均衡器不可见。](/images/posts/kubernetes/125-skytap-modernizing-microservice-architecture-with-kubernetes/01-flow.svg)
 
 而 F5 后端池里的节点列表是动态的，靠一个专门的「load balancer」Pod 维持：它 watch Kubernetes 的 svc 对象，一旦发现 Pod 增减就调用 F5 的 Web API 更新池成员。于是「Pod 会漂移」这件事被挡在了负载均衡设备之外，对发起请求的客户端完全不可见。
 
@@ -106,7 +106,7 @@ _____
 - 构建一个负载分析与伸缩服务（简单吧？）
 - 如果负载模式匹配伸缩服务中配置的触发器（例如请求速率或请求量超过某个界限），执行：`kubectl scale --replicas=COUNT rc NAME`
 
-这将让我们在平台层面而非应用自身实现细粒度的自动扩缩容控制——但我们也会评估 Kubernetes 中的 [**Horizontal Pod Autoscaling**](/docs/user-guide/horizontal-pod-autoscaling/)，它可能无需自定义服务就能满足我们的需求。
+这将让我们在平台层面而非应用自身实现细粒度的自动扩缩容控制——但我们也会评估 Kubernetes 中的 [**Horizontal Pod Autoscaling**](https://kubernetes.io/docs/user-guide/horizontal-pod-autoscaling/)，它可能无需自定义服务就能满足我们的需求。
 
 请关注[我们的 GitHub 账号](https://github.com/skytap)与 [Skytap 博客](https://www.skytap.com/blog/)；随着我们对这类问题的解决方案逐步成熟，我们希望与开源社区分享我们构建的东西。
 

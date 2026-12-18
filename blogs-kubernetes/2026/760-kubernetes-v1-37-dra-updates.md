@@ -22,7 +22,7 @@ DRA 从 1.34 的 KEP 接受到 1.37 的扩展资源支持 GA，走完了「让�
 
 ---
 
-Kubernetes 1.37 来了，[Dynamic Resource Allocation（DRA）](/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)继续突破它最初的边界！本次发布把 DRA 的扩展资源（Extended Resource）支持带到 GA——这是团队连续三个版本为之努力的里程碑。此外还有多个特性晋升 Beta 或 GA，以及一批新的 Alpha 特性补齐本版本。
+Kubernetes 1.37 来了，[Dynamic Resource Allocation（DRA）](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)继续突破它最初的边界！本次发布把 DRA 的扩展资源（Extended Resource）支持带到 GA——这是团队连续三个版本为之努力的里程碑。此外还有多个特性晋升 Beta 或 GA，以及一批新的 Alpha 特性补齐本版本。
 
 下面我逐一介绍 Kubernetes 1.37 里 DRA 的新东西。
 
@@ -34,7 +34,7 @@ Kubernetes 1.37 来了，[Dynamic Resource Allocation（DRA）](/docs/concepts/s
 
 下图是这条迁移路径上的三个角色如何对接：
 
-{{< figure src="/images/posts/kubernetes/760-kubernetes-v1-37-dra-updates/01-extended-resource-ga.svg" caption="存量 Pod 里仍然只写 example.com/gpu，中间不再需要 device plugin：扩展资源名直接标注在 DeviceClass 上，由 DRA 驱动完成到设备的匹配，工作负载 YAML 一行不改。" >}}
+![存量 Pod 里仍然只写 example.com/gpu，中间不再需要 device plugin：扩展资源名直接标注在 DeviceClass 上，由 DRA 驱动完成到设备的匹配，工作负载 YAML 一行不改。](/images/posts/kubernetes/760-kubernetes-v1-37-dra-updates/01-extended-resource-ga.svg)
 
 [带可能的标准化网络接口数据的 ResourceClaim 状态](https://www.kubernetes.dev/resources/keps/4817/)给 ResourceClaim 的 `.status` 增加了一个 `devices` 字段，让 DRA 驱动可以上报逐设备的状态——对网络设备而言，包括接口名、MAC 地址和 IP 地址。这让用户和控制器第一次能看到「设备在 Pod 里配好之后」的状态，此前这个状态是不可见的；也让构建依赖设备所报 IP 的网络服务这类东西成为可能。
 
@@ -60,11 +60,11 @@ Kubernetes 1.37 来了，[Dynamic Resource Allocation（DRA）](/docs/concepts/s
 
 [DRA：可选节点操作](https://www.kubernetes.dev/resources/keps/5945)让驱动可以跳过 kubelet 的 prepare 与 unprepare 调用——对于那些在节点上根本不需要做任何准备的分配。这样就能避免在「本地确实无事可做」的分配上产生对驱动的不必要依赖。
 
-[派生属性](https://www.kubernetes.dev/resources/keps/6080)是一个新特性，让你用 [CEL](/docs/reference/using-api/cel/) 表达式按自己的规则来配对设备。在此之前，要把不同厂商的设备配到一起（比如同一个 NUMA 节点上的 GPU/TPU 与网卡），只有当两个驱动使用完全相同的属性名时才行得通。如果一个用 `numa`、另一个用 `numaNode`，调度器就没法把它们配起来。现在你可以在自己的 manifest 里轻松抹平这些差异，不必再等硬件厂商就标准化属性名达成一致。除了解决命名差异，你还可以用 CEL 处理更复杂的场景，比如从一个冗长的一体化拓扑字符串里切出特定的 ID，或者按设备的可用容量把它们划进自定义的性能档位。
+[派生属性](https://www.kubernetes.dev/resources/keps/6080)是一个新特性，让你用 [CEL](https://kubernetes.io/docs/reference/using-api/cel/) 表达式按自己的规则来配对设备。在此之前，要把不同厂商的设备配到一起（比如同一个 NUMA 节点上的 GPU/TPU 与网卡），只有当两个驱动使用完全相同的属性名时才行得通。如果一个用 `numa`、另一个用 `numaNode`，调度器就没法把它们配起来。现在你可以在自己的 manifest 里轻松抹平这些差异，不必再等硬件厂商就标准化属性名达成一致。除了解决命名差异，你还可以用 CEL 处理更复杂的场景，比如从一个冗长的一体化拓扑字符串里切出特定的 ID，或者按设备的可用容量把它们划进自定义的性能档位。
 
 下图展示了这两条路径的差别：
 
-{{< figure src="/images/posts/kubernetes/760-kubernetes-v1-37-dra-updates/02-derived-attributes.svg" caption="左边是旧路径：两个驱动的属性名必须逐字相同才能配对，名字一不一致调度器就只能放弃；右边是 Derived Attributes，用 CEL 在 manifest 里把 numa / numaNode 归一到同一个值，配对逻辑从厂商手里回到用户手里。" >}}
+![左边是旧路径：两个驱动的属性名必须逐字相同才能配对，名字一不一致调度器就只能放弃；右边是 Derived Attributes，用 CEL 在 manifest 里把 numa / numaNode 归一到同一个值，配对逻辑从厂商手里回到用户手里。](/images/posts/kubernetes/760-kubernetes-v1-37-dra-updates/02-derived-attributes.svg)
 
 [DRA 设备兼容性分组](https://www.kubernetes.dev/resources/keps/5963)让驱动给设备的各个分区打上兼容性分组标签——比如同一张 GPU 上的 MIG 与 vGPU 配置——这样调度器会在前面就直接拒绝不兼容的组合，而不是等到驱动在节点准备阶段失败。它由 `DRADeviceCompatibilityGroups` 特性门控控制，默认关闭。
 

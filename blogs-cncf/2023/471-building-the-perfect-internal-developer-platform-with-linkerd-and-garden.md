@@ -62,8 +62,7 @@ inputs:
 
 下图把这条自助交付链路串起来：
 
-{{< figure src="/images/posts/cncf/471-building-the-perfect-internal-developer-platform-with-linkerd-and-garden/01-idp-flow.svg"
-    caption="开发者只写目标状态，Garden 负责渲染并按依赖顺序建集群、部署，Linkerd 在集群之上提供多集群连通与黄金指标。" >}}
+![开发者只写目标状态，Garden 负责渲染并按依赖顺序建集群、部署，Linkerd 在集群之上提供多集群连通与黄金指标。](/images/posts/cncf/471-building-the-perfect-internal-developer-platform-with-linkerd-and-garden/01-idp-flow.svg)
 
 ## Linkerd 在自助式开发者平台中的位置
 
@@ -124,8 +123,7 @@ Config Template 和 Helm Chart 的 values.yaml 一样，向你的开发者团队
 
 以上全部按依赖顺序执行，并在整个 SDLC 范围内共享缓存。
 
-{{< figure src="/images/posts/cncf/471-building-the-perfect-internal-developer-platform-with-linkerd-and-garden/02-compare.svg"
-    caption="Helm Chart 的抽象边界在 Kubernetes 资源内；Config Template 把「集群、中间件、微服务、测试」整体当作一个可渲染单元。" >}}
+![Helm Chart 的抽象边界在 Kubernetes 资源内；Config Template 把「集群、中间件、微服务、测试」整体当作一个可渲染单元。](/images/posts/cncf/471-building-the-perfect-internal-developer-platform-with-linkerd-and-garden/02-compare.svg)
 
 我们还可以更进一步：初始化新集群，然后把它绑定到你现有的集群拓扑上。开发者只需要等集群创建一次，之后就可用上网络级黄金指标、多集群故障切换与延迟感知的服务。把这种自动化，以及数据库、服务与编排的广度与深度都做到与生产一致，在一台开发者笔记本上是不可能实现的。
 

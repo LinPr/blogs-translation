@@ -84,8 +84,7 @@ DRA 用 claims 模型替代了整数计数，并且刻意做成 PersistentVolume
 
 DRA 里没有任何东西替换这一层。DRA 驱动的职责止于 [Container Device Interface](https://docs.docker.com/build/building-cdi/)（CDI）：告诉运行时该挂哪些设备节点、设哪些环境变量。进程开始调用 CUDA 之后发生什么，按设计就不在范围内。所以现实的架构是把两者配对：DRA 作为请求与调度的语言，HAMi-core 作为运行时的肌肉，中间由一个驱动把前者翻译成后者。
 
-{{< figure src="/images/posts/cncf/1567-does-kubernetes-dra-replace-hami/02-responsibility-split.svg"
-    caption="一条按比例切分的 GPU 请求要经过四段：表达、记账、交付、强制。DRA 负责前三段，HAMi-core 负责最后一段——这一段决定了配额到底能不能成为硬上限。" >}}
+![一条按比例切分的 GPU 请求要经过四段：表达、记账、交付、强制。DRA 负责前三段，HAMi-core 负责最后一段——这一段决定了配额到底能不能成为硬上限。](/images/posts/cncf/1567-does-kubernetes-dra-replace-hami/02-responsibility-split.svg)
 
 ## HAMi 今天交付的 DRA 栈
 
@@ -121,8 +120,7 @@ helm install hami-dra hami-dra/hami-dra
 
 [文档把这一点说得很直白](https://project-hami.io/docs/installation/how-to-use-hami-dra)，原因也由上面所有内容推出：两个记账者——scheduler extender 和 DRA 调度器——各自都会认为自己拥有同一块 VRAM，而彼此看不见对方的承诺。每个集群选一种模式。
 
-{{< figure src="/images/posts/cncf/1567-does-kubernetes-dra-replace-hami/01-two-pipelines.svg"
-    caption="同一份「1/8 张卡」请求的两条路径：左边靠 webhook、extender 和私有 annotation 拼出来，右边由 claims 模型在第一等的 API 对象里表达；但两边最终都必须落到容器内的同一个强制层。" >}}
+![同一份「1/8 张卡」请求的两条路径：左边靠 webhook、extender 和私有 annotation 拼出来，右边由 claims 模型在第一等的 API 对象里表达；但两边最终都必须落到容器内的同一个强制层。](/images/posts/cncf/1567-does-kubernetes-dra-replace-hami/01-two-pipelines.svg)
 
 ## 同一块 GPU 切片，旧写法与新写法
 

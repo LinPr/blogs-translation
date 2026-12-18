@@ -17,7 +17,7 @@
 
 ## 导读
 
-监控你的身份提供商（identity provider）日志，对识别潜在安全威胁至关重要。这些日志对安全团队极为重要，他们可能会把它们存进 [Grafana Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 这类专用工具，以便更好地访问与分析。（全文分 2 个小节展开。）
+监控你的身份提供商（identity provider）日志，对识别潜在安全威胁至关重要。这些日志对安全团队极为重要，他们可能会把它们存进 [Grafana Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 这类专用工具，以便更好地访问与分析。（全文分 2 个小节展开。）
 
 ---
 

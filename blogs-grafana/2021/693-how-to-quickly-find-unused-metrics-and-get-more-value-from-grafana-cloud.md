@@ -26,7 +26,7 @@
 
 当我们和一批 Grafana Cloud 用户聊到这个挑战时，我们意识到：如果能回答「哪些指标没有被使用」这个问题，就能给用户一条快速上手的路径，去弄清楚哪些指标才是重要的。
 
-我们很高兴分享 [cortex-tools](https://github.com/grafana/cortex-tools#analyse)（我们与 [Grafana Cloud](/products/cloud/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text) 交互用的命令行工具）[最近发布的一组命令](https://github.com/grafana/cortex-tools/releases/tag/v0.8.0)，它**会生成一份指标清单，按 cardinality 排序，列出那些没有被使用的指标。**
+我们很高兴分享 [cortex-tools](https://github.com/grafana/cortex-tools#analyse)（我们与 [Grafana Cloud](https://grafana.com/products/cloud/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text) 交互用的命令行工具）[最近发布的一组命令](https://github.com/grafana/cortex-tools/releases/tag/v0.8.0)，它**会生成一份指标清单，按 cardinality 排序，列出那些没有被使用的指标。**
 
 在这些命令（`analyse` 系列命令）的语境里，「未使用指标」目前的定义是：在 Grafana Cloud 存储中是一条活跃序列，但没有出现在某个 Grafana 实例的任何 dashboard 上。
 
@@ -43,17 +43,17 @@
 
 下图是这两条命令与后续删除动作在链路里的位置：
 
-{{< figure src="/images/posts/grafana/693-how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/01-unused-metrics-flow.svg" caption="cortextool 用两条命令分别读取 Grafana 的 dashboard 与 Cloud Prometheus 的活跃序列，差集按 cardinality 排序后，最终通过 remote_write 的 write_relabel_configs 在采集侧拦下。" >}}
+![cortextool 用两条命令分别读取 Grafana 的 dashboard 与 Cloud Prometheus 的活跃序列，差集按 cardinality 排序后，最终通过 remote_write 的 write_relabel_configs 在采集侧拦下。](/images/posts/grafana/693-how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud/01-unused-metrics-flow.svg)
 
 没有出现在你 Grafana dashboard 上的指标，是删除的首要候选。我们仍然建议在删除前与团队和相关方确认，但这份清单应该能成为你思考指标使用情况的一个不错的起点。请记住：用于告警和查询的指标，以及出现在使用模板变量的 dashboard 上的指标，都会被判定为未使用。
 
-想了解这个功能的更多细节，[看这里的文档](/docs/grafana-cloud/how-do-i/control-prometheus-metrics-usage/usage-analysis-cortextool/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)。
+想了解这个功能的更多细节，[看这里的文档](https://grafana.com/docs/grafana-cloud/how-do-i/control-prometheus-metrics-usage/usage-analysis-cortextool/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)。
 
 > 💡 **译注**：这里的判定口径是「是否被 dashboard 引用」，而不是「是否被查询」。这个差别决定了整套方法的适用边界。真实环境里一条指标可能被三类东西用到——面板、告警规则、临时排障查询。后两者不会被 `analyse grafana` 看到，所以它们会被判成「未使用」；而告警依赖的指标一旦删掉，告警会静默失效，比面板变空危险得多。另外，2021 年的实现读的是 dashboard JSON 里显式出现的指标名，通过模板变量或变量查询间接拉取的指标也识别不出来。所以正确用法是：把清单当**候选池**，逐条回溯告警规则与仪表盘引用之后再动手，而不要拿它当删除清单直接执行。
 
 ## 删除未使用的指标
 
-现在你手上有一份未被使用指标的清单了，接下来怎么把它们从[写入（ingestion）](/docs/grafana-cloud/billing-and-usage/metrics/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)里去掉？假设你看到 `metric_a` 和 `metric_b` 没有在任何 Grafana dashboard 中使用，cardinality 又太高，而你不需要它们。
+现在你手上有一份未被使用指标的清单了，接下来怎么把它们从[写入（ingestion）](https://grafana.com/docs/grafana-cloud/billing-and-usage/metrics/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)里去掉？假设你看到 `metric_a` 和 `metric_b` 没有在任何 Grafana dashboard 中使用，cardinality 又太高，而你不需要它们。
 
 如果你用 Prometheus 或 Grafana Agent 把指标发到 Grafana Cloud，就需要修改 remote_write 配置，阻止这些指标被发送出去。
 
@@ -83,7 +83,7 @@ remote_write:
 
 ## 下一步
 
-Grafana Cloud 让上手 metrics、logs、traces 和 dashboard 都变得很容易。（如果你还没在用，看看我们覆盖各种使用场景的 [Grafana Cloud 免费与付费方案](/products/cloud/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)，并[注册免费试用](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。）我们使命的一部分，就是让你能掌控自己的数据。你在试用这个功能的过程中，我们[很想听听你的反馈](/contact?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)。这个方向上还会有更多进展——我们正在改进这些工具，让你对自己的 metrics、logs 和 traces 使用情况有更多洞察。
+Grafana Cloud 让上手 metrics、logs、traces 和 dashboard 都变得很容易。（如果你还没在用，看看我们覆盖各种使用场景的 [Grafana Cloud 免费与付费方案](https://grafana.com/products/cloud/?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)，并[注册免费试用](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。）我们使命的一部分，就是让你能掌控自己的数据。你在试用这个功能的过程中，我们[很想听听你的反馈](https://grafana.com/contact?pg=how-to-quickly-find-unused-metrics-and-get-more-value-from-grafana-cloud&plcmt=in-text)。这个方向上还会有更多进展——我们正在改进这些工具，让你对自己的 metrics、logs 和 traces 使用情况有更多洞察。
 
 ---
 

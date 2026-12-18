@@ -33,7 +33,7 @@ SkySilk 不仅在办公室内用 Grafana 仪表盘监控服务与性能，也用
 
 > 💡 **译注**：这里的价值不在「集成」本身，而在**故障时的信息寻址成本**。传统排障是「Icinga 里看到主机 DOWN → 猜是网络还是负载 → 切到 Grafana 看网卡丢包/延迟曲线 → 再切回去确认服务状态」，每切一次就要重新对一遍时间轴和主机名，而这两步的时间对齐恰恰最容易出错。把两个数据源画在同一页、共用同一时间轴之后，判断「是网络抖动导致的探活失败，还是服务真的挂了」从多次跳转变成了同屏对比——这才是「单页」的意义。
 
-{{< figure src="/images/posts/grafana/357-how-skysilk-cloud-services-uses-grafana-dashboards/01-usage-topology.svg" caption="一套自托管 Grafana 同时供三个消费方使用：办公室大屏、经 API 取数的客户面板，以及与 Icinga Web 2 拼成一页的排障视图。" >}}
+![一套自托管 Grafana 同时供三个消费方使用：办公室大屏、经 API 取数的客户面板，以及与 Icinga Web 2 拼成一页的排障视图。](/images/posts/grafana/357-how-skysilk-cloud-services-uses-grafana-dashboards/01-usage-topology.svg)
 
 这也解释了为什么「同一套 dashboard」比「三套定制页面」更划算：数据源和告警规则只维护一份，三个消费方各自只决定怎么看。
 

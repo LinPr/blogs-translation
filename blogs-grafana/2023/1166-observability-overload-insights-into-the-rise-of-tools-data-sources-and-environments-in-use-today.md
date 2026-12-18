@@ -23,13 +23,13 @@ Grafana Labs 2023 年可观测性调查收集了 250 多位从业者的回答，
 
 面对数不清的可观测性工具、数据源与环境，今天部署和管理分布式应用的组织，往往要打一场硬仗才能看清应用性能。
 
-这正是 [Grafana Labs 2023 年可观测性调查](/observability-survey-2023/?pg=blog&plcmt=body-txt)的一个关键结论，该调查收录了 250 多位行业从业者的反馈——他们对这些复杂性再熟悉不过。举例来说，大多数 Grafana 用户会从至少四个数据源拉取数据，而三分之二的受访者表示，他们所在的团队里使用了至少四种可观测性工具。
+这正是 [Grafana Labs 2023 年可观测性调查](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt)的一个关键结论，该调查收录了 250 多位行业从业者的反馈——他们对这些复杂性再熟悉不过。举例来说，大多数 Grafana 用户会从至少四个数据源拉取数据，而三分之二的受访者表示，他们所在的团队里使用了至少四种可观测性工具。
 
 本文会细看与工具和数据过载相关的一些发现，给出可观测性行业当下的全景，也会深入探讨一些公司如何通过把可观测性工作集中化，成功应对工具蔓延。
 
 ## 可观测性工具与数据源之间的关系
 
-在我们的可观测性调查中，**68% 的活跃 Grafana 用户在 Grafana 里配置了至少四个数据源**。这并不令人意外：遵循可观测性最佳实践的组织，依赖所谓的可观测性三大支柱——metrics、logs、traces——来追踪应用状态。（在 Grafana Labs，我们还认为[持续 profiling](/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=observability-overload-insights-into-the-rise-of-tools-data-sources-and-environments-in-use-today&plcmt=in-text)正在成为新兴的第四大支柱。）
+在我们的可观测性调查中，**68% 的活跃 Grafana 用户在 Grafana 里配置了至少四个数据源**。这并不令人意外：遵循可观测性最佳实践的组织，依赖所谓的可观测性三大支柱——metrics、logs、traces——来追踪应用状态。（在 Grafana Labs，我们还认为[持续 profiling](https://grafana.com/blog/2023/03/15/pyroscope-grafana-phlare-join-for-oss-continuous-profiling/?pg=observability-overload-insights-into-the-rise-of-tools-data-sources-and-environments-in-use-today&plcmt=in-text)正在成为新兴的第四大支柱。）
 
 这些遥测数据绑定在应用与基础设施的不同侧面，团队往往需要不同的工具来采集它们。在某个水平上，团队内工具数量与数据源数量之间存在基线级别的对等：调查中 66% 的受访者表示自己使用了四个或更多可观测性工具，68% 的 Grafana 用户配置了四个或更多数据源。
 
@@ -63,8 +63,7 @@ Grafana Labs 2023 年可观测性调查收集了 250 多位从业者的回答，
 
 即便是把可观测性集中在单一环境的那三分之二受访者，也无法就「观测哪个环境」达成一致——42% 使用云基础设施，36% 是本地部署，22% 依赖受管云环境。
 
-{{< figure src="/images/posts/grafana/1166-observability-overload-insights-into-the-rise-of-tools-data-sources-and-environments-in-use-today/01-sprawl-to-centralized.svg"
-    caption="碎片化的三层：环境分散（三种部署形态并存）→ 工具与数据源各自为政（68% 用户有 4 个以上数据源）→ 集中式可观测性收口（70% 采用，其中 83% 省下时间或成本）。" >}}
+![碎片化的三层：环境分散（三种部署形态并存）→ 工具与数据源各自为政（68% 用户有 4 个以上数据源）→ 集中式可观测性收口（70% 采用，其中 83% 省下时间或成本）。](/images/posts/grafana/1166-observability-overload-insights-into-the-rise-of-tools-data-sources-and-environments-in-use-today/01-sprawl-to-centralized.svg)
 
 ## 我们的「大帐篷」理念
 

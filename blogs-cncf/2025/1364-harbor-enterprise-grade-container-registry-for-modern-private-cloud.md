@@ -135,8 +135,7 @@ data_volume: /data/harbor
 
 再回到 Harbor UI，就能看到 nginx 镜像已经躺在 Harbor 里，组织内的开发者可以直接用它部署 nginx。
 
-{{< figure src="/images/posts/cncf/1364-harbor-enterprise-grade-container-registry-for-modern-private-cloud/01-harbor-architecture.svg"
-    caption="一次 docker push 在 Harbor 里的路径：nginx 终结 TLS，core 做鉴权并签发 token，registry 校验 token 后把 OCI 制品落到 data_volume 或对象存储。" >}}
+![一次 docker push 在 Harbor 里的路径：nginx 终结 TLS，core 做鉴权并签发 token，registry 校验 token 后把 OCI 制品落到 data_volume 或对象存储。](/images/posts/cncf/1364-harbor-enterprise-grade-container-registry-for-modern-private-cloud/01-harbor-architecture.svg)
 
 > 💡 **译注**：为什么 Harbor 的 push 必须经过 `core` 和 `registry` 两个服务，而不是直接写存储？因为镜像仓库的权限模型和对象存储的权限模型是两套东西：`registry`（distribution）只认 token，不认「谁是谁」；`core` 才持有 project、成员、RBAC 和复制策略。所以一次 `docker push` 实际是「core 鉴权并签发 scoped token → registry 校验 token 再落盘」，这也是为什么 Harbor 出问题时要先分辨是 `core` 挂了还是 `registry` 挂了。
 

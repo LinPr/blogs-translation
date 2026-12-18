@@ -26,8 +26,7 @@
 
 下图对比两种触发方式：
 
-{{< figure src="/images/posts/kubernetes/694-kubernetes-v1-35-watch-based-route-reconciliation-in-ccm/01-poll-vs-watch.svg"
-    caption="变化只发生在触发层：左侧按固定周期无差别轮询，右侧由 node 事件驱动，并保留 12h–24h 的随机兜底；reconcile 循环本身没有改动。" >}}
+![变化只发生在触发层：左侧按固定周期无差别轮询，右侧由 node 事件驱动，并保留 12h–24h 的随机兜底；reconcile 循环本身没有改动。](/images/posts/kubernetes/694-kubernetes-v1-35-watch-based-route-reconciliation-in-ccm/01-poll-vs-watch.svg)
 
 ## 有什么新东西？
 

@@ -41,7 +41,7 @@
 
 **问：** 在大组织中，可观测性数据可能达到每天 TB 级，伴随相应的成本。但总有一种感觉：80% 的采集数据是不可用的。没有任何厂商帮助了解哪些数据被访问、以及如何把这种可见性带给发送数据的工程团队。
 
-**答：** 在规模上优化可观测性的一种方式是采样。这里有一篇关于[用 OpenTelemetry 做尾部采样](/blog/2022/tail-sampling/)的文章。在 SDK 层和 Collector 层都有多种方式可以降低数据量。
+**答：** 在规模上优化可观测性的一种方式是采样。这里有一篇关于[用 OpenTelemetry 做尾部采样](https://opentelemetry.io/blog/2022/tail-sampling/)的文章。在 SDK 层和 Collector 层都有多种方式可以降低数据量。
 
 > 💡 **译注**：尾部采样（tail sampling）是指在 trace 完整结束后再决定是否保留，能基于整条 trace 的属性做更智能的决策；与之相对的是头部采样（head sampling），在 trace 开始时就决定。
 
@@ -69,9 +69,9 @@
 
 如果你有关于在组织内使用 OpenTelemetry 的故事想分享，我们很乐意倾听！分享途径：
 
-- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](/community/end-user/slack-channel/)
-- 加入我们每月的[终端用户讨论组电话](/community/end-user/discussion-group/)
-- 加入我们的 [OTel in Practice](/community/end-user/otel-in-practice/) 环节
+- 在 [CNCF Community Slack](https://communityinviter.com/apps/cloud-native/cncf) 上加入 [#otel-endusers 频道](https://opentelemetry.io/community/end-user/slack-channel/)
+- 加入我们每月的[终端用户讨论组电话](https://opentelemetry.io/community/end-user/discussion-group/)
+- 加入我们的 [OTel in Practice](https://opentelemetry.io/community/end-user/otel-in-practice/) 环节
 - 在 [OpenTelemetry 博客](https://github.com/open-telemetry/opentelemetry.io/blob/954103a7444d691db3967121f0f1cb194af1dccb/README.md#submitting-a-blog-post)上分享你的故事
 
 请务必在 [Mastodon](https://fosstodon.org/@opentelemetry) 和 [Twitter](https://twitter.com/opentelemetry) 上关注 OpenTelemetry，并使用 **#OpenTelemetry** 标签分享你的故事！

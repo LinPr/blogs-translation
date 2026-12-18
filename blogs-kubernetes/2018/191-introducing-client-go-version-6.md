@@ -31,12 +31,12 @@ client-go 的第 6 版增加了对 Kubernetes 1.9 的支持，从而可以访问
 
 以下 API group 提升是 Kubernetes 1.9 的一部分：
 
-- 工作负载对象（Deployment、DaemonSet、ReplicaSet 和 StatefulSet）已在 Kubernetes 1.9 中[提升到 apps/v1 API group](/docs/reference/workloads-18-19/)。client-go 跟随这一迁移，开发者只需导入 `k8s.io/api/apps/v1` 包（而不是 `k8s.io/api/apps/v1beta1`），并使用 `Clientset.AppsV1()` 即可用上最新版本。
-- Admission Webhook 注册在 Kubernetes 1.9 中提升到 `admissionregistration.k8s.io/v1beta1` API group。原先的 `ExternalAdmissionHookConfiguration` 类型被替换为互不兼容的 `ValidatingWebhookConfiguration` 和 `MutatingWebhookConfiguration`。此外，`admission.k8s.io` 中 webhook 准入的 payload 类型 `AdmissionReview` 也提升到了 v1beta1。注意现在传给 webhook 的是带版本的对象。细节请参考 admission webhook [文档](/docs/reference/access-authn-authz/extensible-admission-controllers/#admission-webhooks)。
+- 工作负载对象（Deployment、DaemonSet、ReplicaSet 和 StatefulSet）已在 Kubernetes 1.9 中[提升到 apps/v1 API group](https://kubernetes.io/docs/reference/workloads-18-19/)。client-go 跟随这一迁移，开发者只需导入 `k8s.io/api/apps/v1` 包（而不是 `k8s.io/api/apps/v1beta1`），并使用 `Clientset.AppsV1()` 即可用上最新版本。
+- Admission Webhook 注册在 Kubernetes 1.9 中提升到 `admissionregistration.k8s.io/v1beta1` API group。原先的 `ExternalAdmissionHookConfiguration` 类型被替换为互不兼容的 `ValidatingWebhookConfiguration` 和 `MutatingWebhookConfiguration`。此外，`admission.k8s.io` 中 webhook 准入的 payload 类型 `AdmissionReview` 也提升到了 v1beta1。注意现在传给 webhook 的是带版本的对象。细节请参考 admission webhook [文档](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#admission-webhooks)。
 
 ## CustomResource 的校验
 
-在 Kubernetes 1.8 中我们以 alpha 特性引入了 CustomResourceDefinition（CRD）的[持久化前 schema 校验](/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/#validation)。到 1.9，该特性升为 beta 并将默认启用。作为 client-go 用户，你可以在 `k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1` 找到这些 API 类型。
+在 Kubernetes 1.8 中我们以 alpha 特性引入了 CustomResourceDefinition（CRD）的[持久化前 schema 校验](https://kubernetes.io/docs/tasks/access-kubernetes-api/extend-api-custom-resource-definitions/#validation)。到 1.9，该特性升为 beta 并将默认启用。作为 client-go 用户，你可以在 `k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1` 找到这些 API 类型。
 
 [OpenAPI v3 schema](https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md#schemaObject) 可以这样定义在 CRD spec 里：
 
@@ -88,11 +88,11 @@ spec.replicas in body should be less than or equal to 10
 spec.version in body should be one of [v1.0.0 v1.0.1]
 ```
 
-注意，借助 [Admission Webhook](/docs/reference/access-authn-authz/extensible-admission-controllers/#admission-webhooks)，Kubernetes 1.9 还提供了另一个 beta 特性，可在对象被创建或更新之前做校验。从 1.9 开始，这些 webhook 还允许修改对象（例如设置默认值或注入值）。当然，webhook 对 CRD 同样适用。此外，webhook 可以用来实现那些难以用 CRD 校验表达的校验逻辑。但要注意 webhook 的实现难度高于 CRD 校验，所以很多场景下 CRD 校验才是合适的工具。
+注意，借助 [Admission Webhook](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#admission-webhooks)，Kubernetes 1.9 还提供了另一个 beta 特性，可在对象被创建或更新之前做校验。从 1.9 开始，这些 webhook 还允许修改对象（例如设置默认值或注入值）。当然，webhook 对 CRD 同样适用。此外，webhook 可以用来实现那些难以用 CRD 校验表达的校验逻辑。但要注意 webhook 的实现难度高于 CRD 校验，所以很多场景下 CRD 校验才是合适的工具。
 
 ## 创建按命名空间过滤的 informer
 
-控制器经常只处理某个命名空间里的对象，或者只处理带特定 label 的对象。informer [现在允许](https://github.com/kubernetes/kubernetes/pull/54660)你调整用于向 API server list 和 watch 对象的 `ListOptions`。通过把 `IncludeUninitialized` 设为 true，可以让未初始化的对象（供 [initializer](/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-initializers) 消费）也可见。所有这些都可以用 shared informer 的新构造函数 `NewFilteredSharedInformerFactory` 完成：
+控制器经常只处理某个命名空间里的对象，或者只处理带特定 label 的对象。informer [现在允许](https://github.com/kubernetes/kubernetes/pull/54660)你调整用于向 API server list 和 watch 对象的 `ListOptions`。通过把 `IncludeUninitialized` 设为 true，可以让未初始化的对象（供 [initializer](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/#what-are-initializers) 消费）也可见。所有这些都可以用 shared informer 的新构造函数 `NewFilteredSharedInformerFactory` 完成：
 
 ```go
 import "k8s.io/client-go/informers"
@@ -222,7 +222,7 @@ Go 包名里终于可以有点了。在本节的例子中，你会把 `groupName
 
 Kubernetes 1.9 包含了若干示例项目，可以作为你自己项目的蓝本：
 
-- [k8s.io/sample-apiserver](https://github.com/kubernetes/sample-apiserver) 是一个简单的用户自建 API server，通过 [API 聚合](/docs/concepts/api-extension/apiserver-aggregation/) 集成进集群。
+- [k8s.io/sample-apiserver](https://github.com/kubernetes/sample-apiserver) 是一个简单的用户自建 API server，通过 [API 聚合](https://kubernetes.io/docs/concepts/api-extension/apiserver-aggregation/) 集成进集群。
 - [k8s.io/sample-controller](https://github.com/kubernetes/sample-controller) 是一个功能完整的[控制器](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-api-machinery/controllers.md)（也叫 operator），带有 shared informer 和 workqueue，用于处理被创建、变更或删除的对象。它基于 CustomResourceDefinition，并使用 [k8s.io/code-generator](https://github.com/kubernetes/code-generator) 生成 deepcopy 函数、类型化 clientset、informer 和 lister。
 
 ## Vendoring
@@ -245,8 +245,7 @@ Kubernetes 的 tag（例如 v1.9.1-beta1）也会自动应用到已发布的仓�
 
 下图示意这次升级需要对齐的三套标识与四个仓库：
 
-{{< figure src="/images/posts/kubernetes/191-introducing-client-go-version-6/01-version-alignment.svg"
-    caption="client-go v6 的版本对齐：api / apimachinery / apiextensions-apiserver 用 kubernetes-1.9.0 标签，client-go 用语义化版本 v6.0.0，三者的 release-1.9 分支是同一套代码的另一种引用方式。" >}}
+![client-go v6 的版本对齐：api / apimachinery / apiextensions-apiserver 用 kubernetes-1.9.0 标签，client-go 用语义化版本 v6.0.0，三者的 release-1.9 分支是同一套代码的另一种引用方式。](/images/posts/kubernetes/191-introducing-client-go-version-6/01-version-alignment.svg)
 
 > 💡 **译注**：这里说的正是 client-go 长期让使用者困惑的版本号问题——同一个「版本」在不同仓库里有三套标识：client-go 用语义化版本（v6.0.x），api / apimachinery 用 `kubernetes-1.9.x`，分支则叫 `release-1.9`。之所以必须严格对齐，是因为这几个库共享同一套 Go 类型定义与 `runtime.Scheme` 注册逻辑，只要版本错配，编译期就会出现「类型相同但包路径不同」的诡异报错，运行期则可能遇到 scheme 注册冲突。所以原文反复强调「只有 tag 对应已测试的发布」、「release 分支等于未发布代码」，这是在告诉你：想要可复现，就锁 tag，不要锁分支。
 

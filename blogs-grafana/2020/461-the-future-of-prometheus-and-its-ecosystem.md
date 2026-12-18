@@ -20,14 +20,13 @@
 
 ---
 
-在 PromCon 上，我做了一个题为「The Future of [Prometheus](/oss/prometheus/?pg=the-future-of-prometheus-and-its-ecosystem&plcmt=in-text) and its Ecosystem」的演讲。这里分享其中的关键内容。
+在 PromCon 上，我做了一个题为「The Future of [Prometheus](https://grafana.com/oss/prometheus/?pg=the-future-of-prometheus-and-its-ecosystem&plcmt=in-text) and its Ecosystem」的演讲。这里分享其中的关键内容。
 
 ## 回顾
 
 自 PromCon 2019 以来，Prometheus 有不少动静。按发布时间排下来，每个版本大致补一块短板，到 2.20 开始转向重审旧决定：
 
-{{< figure src="/images/posts/grafana/461-the-future-of-prometheus-and-its-ecosystem/02-release-timeline.svg"
-    caption="2.14 到 2.20 的能力主线：UI、metadata、隔离性、exemplars、内存、服务发现依次落地，2.20 的 changelog 长度即「重新拆锈」的起点。" >}}
+![2.14 到 2.20 的能力主线：UI、metadata、隔离性、exemplars、内存、服务发现依次落地，2.20 的 changelog 长度即「重新拆锈」的起点。](/images/posts/grafana/461-the-future-of-prometheus-and-its-ecosystem/02-release-timeline.svg)
 
 ### 2.14
 
@@ -37,8 +36,7 @@
 
 2.15 很大程度上由 metadata API 定义。Prometheus 的 exposition format 早就允许 HELP、TYPE 之类的元信息，但 Prometheus 过去会直接把这些数据丢掉。现在我们保留它们，并通过 API 暴露出来；例如 Grafana 已经在利用这一点，为用户提供所操作时间序列的额外上下文。
 
-{{< figure src="/images/posts/grafana/461-the-future-of-prometheus-and-its-ecosystem/01-metadata.svg"
-    caption="metadata 的链路变化：2.15 之前在「抓取」这一步就被丢弃，之后才随 series 保留下来，并通过 `/api/v1/metadata` 供 Grafana 展示。" >}}
+![metadata 的链路变化：2.15 之前在「抓取」这一步就被丢弃，之后才随 series 保留下来，并通过 `/api/v1/metadata` 供 Grafana 展示。](/images/posts/grafana/461-the-future-of-prometheus-and-its-ecosystem/01-metadata.svg)
 
 ### 2.16
 

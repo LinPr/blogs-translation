@@ -52,13 +52,11 @@ Cilium 把 eBPF 程序挂到 Linux 内核的多个点上，比如网络接口和
 
 包在数据面里的判定路径大致是这样：
 
-{{< figure src="/images/posts/cncf/1078-unlocking-cloud-native-security-with-cilium-and-ebpf/01-packet-path.svg"
-    caption="Cilium 的数据面：包从 Pod A 出来后，在 veth / tc 挂载点被 eBPF 程序按 identity 匹配策略，决定放行还是丢弃。" >}}
+![Cilium 的数据面：包从 Pod A 出来后，在 veth / tc 挂载点被 eBPF 程序按 identity 匹配策略，决定放行还是丢弃。](/images/posts/cncf/1078-unlocking-cloud-native-security-with-cilium-and-ebpf/01-packet-path.svg)
 
 放大到组件视角，Cilium 可以看成从上到下四层：
 
-{{< figure src="/images/posts/cncf/1078-unlocking-cloud-native-security-with-cilium-and-ebpf/02-layers.svg"
-    caption="Cilium 的分层结构：声明式策略从 CRD 进入 agent，编译成 eBPF 程序交给内核执行，Hubble 旁路复用数据面的流信息。" >}}
+![Cilium 的分层结构：声明式策略从 CRD 进入 agent，编译成 eBPF 程序交给内核执行，Hubble 旁路复用数据面的流信息。](/images/posts/cncf/1078-unlocking-cloud-native-security-with-cilium-and-ebpf/02-layers.svg)
 
 ## 部署 Cilium 🚀📦🔧
 

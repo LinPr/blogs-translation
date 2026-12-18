@@ -21,9 +21,9 @@
 
 ---
 
-Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
+Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus 启发的服务](https://grafana.com/blog/2018/12/12/loki-prometheus-inspired-open-source-logging-for-cloud-natives/)，针对存储、搜索与聚合做优化，同时让日志能在 Grafana 里被原生地轻松探索。Loki 被设计成[既可作为微服务、也可作为单体运行](https://grafana.com/blog/2019/04/15/how-we-designed-loki-to-work-easily-both-as-microservices-and-as-monoliths/)，并且[能把日志与指标关联起来](https://grafana.com/blog/2019/05/06/how-loki-correlates-metrics-and-logs--and-saves-you-money/)，从而帮用户省钱。
 
-不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性。接下来几周，我们会陆续介绍其中一些。本文聚焦于 Loki 的实时 tailing 功能。
+不到一年，Loki 在 GitHub 上已有近 6,500 颗星，如今正[快速逼近 GA](https://grafana.com/blog/2019/05/23/grafana-labs-at-kubecon-lokis-march-toward-ga/)。在 Grafana Labs，我们一直在努力开发让这一切成为可能的关键特性。接下来几周，我们会陆续介绍其中一些。本文聚焦于 Loki 的实时 tailing 功能。
 
 ## 它是怎么工作的
 
@@ -31,13 +31,13 @@ Loki 于去年 12 月在 KubeCon 北美站发布，它是一个[受 Prometheus �
 
 下图示意一次 tail 请求经过的组件：
 
-{{< figure src="/images/posts/grafana/241-lokis-path-to-ga-live-tailing/01-flow.svg" caption="两段 WebSocket 加一段 gRPC 流：浏览器与 Grafana 之间、Grafana 与 Loki 之间各一条 WebSocket，querier 到各 ingester 则是 HTTP/2 上的 gRPC stream。" >}}
+![两段 WebSocket 加一段 gRPC 流：浏览器与 Grafana 之间、Grafana 与 Loki 之间各一条 WebSocket，querier 到各 ingester 则是 HTTP/2 上的 gRPC stream。](/images/posts/grafana/241-lokis-path-to-ga-live-tailing/01-flow.svg)
 
 Loki 中的 ingester 接收推送来的日志，把它们存进存储并建立索引。实时 tailing 会与某个 querier 建立 WebSocket，由这个 querier 从所有 ingester tail 日志。在基于微服务的系统里，你必须假设某些微服务会失败——在这里可能是 ingester。实时 tailing 是 fail-safe 的：它能从失败的 ingester 中恢复，并确保始终 tail 着所有 ingester。
 
 我们用 gRPC 流从所有 ingester tail 实时日志。gRPC 流使用 [HTTP/2 流](https://www.cncf.io/blog/2018/08/31/grpc-on-http-2-engineering-a-robust-high-performance-protocol/)，它很轻量，并且在单条 HTTP 连接上多路复用。这让 querier 与 ingester 之间的通信变得高效。
 
-Loki [支持普通查询的所有过滤与表达式](/docs/loki/latest/logql#logql-log-query-language)，可以只看你感兴趣的日志——例如同一 namespace 的全部日志，或者任何标了 "error" 的日志。但与查询不同的是，它会一直推送日志，直到你主动断开请求。
+Loki [支持普通查询的所有过滤与表达式](https://grafana.com/docs/loki/latest/logql#logql-log-query-language)，可以只看你感兴趣的日志——例如同一 namespace 的全部日志，或者任何标了 "error" 的日志。但与查询不同的是，它会一直推送日志，直到你主动断开请求。
 
 Loki 还允许你在开始 tail 当前日志的同时，看到一些历史日志以获得更多上下文。比如你可以先查询当前时间之前一小时的日志，然后在同一个 tailing 请求里接上所有正在进来的日志。
 
@@ -45,9 +45,9 @@ Loki 还允许你在开始 tail 当前日志的同时，看到一些历史日志
 
 ## Log CLI
 
-另外还有 [Log CLI](/docs/loki/latest/getting-started/logcli)，一个命令行工具，可用来查询和 tail 日志。你可以用它做不少事，比如以 json 格式取日志、通过管道交给另一个命令或写入文件。
+另外还有 [Log CLI](https://grafana.com/docs/loki/latest/getting-started/logcli)，一个命令行工具，可用来查询和 tail 日志。你可以用它做不少事，比如以 json 格式取日志、通过管道交给另一个命令或写入文件。
 
-默认情况下，实时 tailing 按日志到达的顺序给出结果，因此不同 stream 之间可能出现乱序。举例来说，如果你有两个服务向 Loki 发送日志，其中一个推送较慢，你就可能看到这些 stream 之间的日志顺序错乱。我们允许通过 `delay-for` CLI 参数把日志累积最多 5 秒，也就是在给定时长内积累日志，帮助把来自所有 stream 的日志重新排序，让它们能按时间顺序呈现。该能力很可能会被加到 [Grafana Explore](/docs/features/explore/) 里。
+默认情况下，实时 tailing 按日志到达的顺序给出结果，因此不同 stream 之间可能出现乱序。举例来说，如果你有两个服务向 Loki 发送日志，其中一个推送较慢，你就可能看到这些 stream 之间的日志顺序错乱。我们允许通过 `delay-for` CLI 参数把日志累积最多 5 秒，也就是在给定时长内积累日志，帮助把来自所有 stream 的日志重新排序，让它们能按时间顺序呈现。该能力很可能会被加到 [Grafana Explore](https://grafana.com/docs/features/explore/) 里。
 
 ## 上手使用
 
@@ -57,7 +57,7 @@ Loki 还允许你在开始 tail 当前日志的同时，看到一些历史日志
 
 ## 更多关于 Loki
 
-在其他博客文章中，我们聚焦于 Loki 的关键特性，包括 [loki-canary 对丢失日志的早期检测](/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与 systemd 支持](/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)、用 [pipeline stage](/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志增加结构，以及查询优化。记得回来看更多关于 Loki 的内容。
+在其他博客文章中，我们聚焦于 Loki 的关键特性，包括 [loki-canary 对丢失日志的早期检测](https://grafana.com/blog/2019/07/18/lokis-path-to-ga-loki-canary-early-detection-for-missing-logs/)、[Docker 日志驱动插件与 systemd 支持](https://grafana.com/blog/2019/07/15/lokis-path-to-ga-docker-logging-driver-plugin-support-for-systemd/)、用 [pipeline stage](https://grafana.com/blog/2019/07/25/lokis-path-to-ga-adding-structure-to-unstructured-logs/) 给非结构化日志增加结构，以及查询优化。记得回来看更多关于 Loki 的内容。
 
 ## 总结
 

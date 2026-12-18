@@ -21,9 +21,9 @@
 
 ---
 
-早在今年 5 月，我们[发布了 Kubernetes integration](/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=blog&plcmt=body-txt)，帮助用户用 [Grafana Agent](/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 轻松监控和告警核心 Kubernetes 集群指标。Grafana Agent 是我们的轻量级可观测性数据采集器，专为把指标、日志和 trace 数据发往 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 而优化。此后我们又做了一些改进，帮客户走得更远。
+早在今年 5 月，我们[发布了 Kubernetes integration](https://grafana.com/blog/2021/05/19/easily-monitor-and-alert-on-your-kubernetes-clusters-with-the-new-grafana-cloud-integration/?pg=blog&plcmt=body-txt)，帮助用户用 [Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/?pg=blog&plcmt=body-txt) 轻松监控和告警核心 Kubernetes 集群指标。Grafana Agent 是我们的轻量级可观测性数据采集器，专为把指标、日志和 trace 数据发往 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 而优化。此后我们又做了一些改进，帮客户走得更远。
 
-本指南将展示用 Grafana Cloud 排查 Kubernetes 集群问题并配置告警有多简单，同时介绍如果你已经在用 k8s integration，值得一试的[全部新特性](/blog/2021/12/02/new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/?pg=blog&plcmt=body-txt)。
+本指南将展示用 Grafana Cloud 排查 Kubernetes 集群问题并配置告警有多简单，同时介绍如果你已经在用 k8s integration，值得一试的[全部新特性](https://grafana.com/blog/2021/12/02/new-in-the-kubernetes-integration-for-grafana-cloud-curated-dashboards-built-in-alerts-and-more/?pg=blog&plcmt=body-txt)。
 
 ## 第 1 步：在 Grafana Cloud 中获取 Kubernetes integration
 
@@ -45,8 +45,8 @@ Agent 被配置为定期抓取你 Kubernetes 集群中的目标，例如 kubelet
 
 除了指标之外，你还可以参照下面这些 quickstart 指南，部署额外的 Agent 来采集 Kubernetes 集群中的日志和 trace：
 
-- [Grafana Agent Logs Kubernetes quickstart 指南](/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud&plcmt=in-text#grafana-agent-logs-kubernetes-quickstart/?pg=blog&plcmt=body-txt)
-- [Grafana Agent Traces Kubernetes quickstart 指南](/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_traces/?pg=blog&plcmt=body-txt)
+- [Grafana Agent Logs Kubernetes quickstart 指南](https://grafana.com/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_logs/?pg=a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud&plcmt=in-text#grafana-agent-logs-kubernetes-quickstart/?pg=blog&plcmt=body-txt)
+- [Grafana Agent Traces Kubernetes quickstart 指南](https://grafana.com/docs/grafana-cloud/quickstart/agent-k8s/k8s_agent_traces/?pg=blog&plcmt=body-txt)
 
 注意：目前这一步仍需手工修改配置片段，但我们希望将来也能让它更简单，敬请期待更多配置层面的改进。
 
@@ -79,22 +79,21 @@ Agent 被配置为定期抓取你 Kubernetes 集群中的目标，例如 kubelet
 
 下图是这套 integration 的数据链路：
 
-{{< figure src="/images/posts/grafana/796-a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/01-agent-scrape.svg"
-    caption="Grafana Agent 在集群内抓取 kubelet 与 cadvisor，指标以 remote_write 推到 Grafana Cloud，再由预置仪表盘按资源消耗与集群运维两条路径展示。" >}}
+![Grafana Agent 在集群内抓取 kubelet 与 cadvisor，指标以 remote_write 推到 Grafana Cloud，再由预置仪表盘按资源消耗与集群运维两条路径展示。](/images/posts/grafana/796-a-3-step-guide-to-troubleshooting-and-visualizing-kubernetes-with-grafana-cloud/01-agent-scrape.svg)
 
 ## 开始使用 Kubernetes integration
 
 Kubernetes integration 对所有 Grafana Cloud 用户开放，它只是随附可用仪表盘、实时告警与现成配置的 40 多个 integration 之一。
 
-想了解更多，请查看 ObservabilityCON 2021 上关于 Grafana Cloud 的 [Kubernetes](/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Datadog](/solutions/datadog/visualize/?pg=blog&plcmt=body-txt) 和 [AWS CloudWatch](/blog/2021/11/17/2021/11/17/grafana-aws-cloudwatch-integration/?pg=blog&plcmt=body-txt) integration 的[会议场次](/go/observabilitycon/2021/metrics-solutions/?pg=blog&plcmt=body-txt)。
+想了解更多，请查看 ObservabilityCON 2021 上关于 Grafana Cloud 的 [Kubernetes](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)、[Datadog](https://grafana.com/solutions/datadog/visualize/?pg=blog&plcmt=body-txt) 和 [AWS CloudWatch](https://grafana.com/blog/2021/11/17/2021/11/17/grafana-aws-cloudwatch-integration/?pg=blog&plcmt=body-txt) integration 的[会议场次](https://grafana.com/go/observabilitycon/2021/metrics-solutions/?pg=blog&plcmt=body-txt)。
 
-如果你还没有在用 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt)，我们有一个确实有用的免费额度：包含 10k Prometheus 指标、50GB Loki 日志、50GB Tempo trace，以及三个用户。现在就可以[免费注册](/auth/sign-up/?pg=blog&plcmt=body-txt)！
+如果你还没有在用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt)，我们有一个确实有用的免费额度：包含 10k Prometheus 指标、50GB Loki 日志、50GB Tempo trace，以及三个用户。现在就可以[免费注册](https://grafana.com/auth/sign-up/?pg=blog&plcmt=body-txt)！
 
-想了解更多关于用 Kubernetes integration 做监控与告警的信息，请[查看我们的文档](/docs/grafana-cloud/integrations/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)以及 [Kubernetes 解决方案页](/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
+想了解更多关于用 Kubernetes integration 做监控与告警的信息，请[查看我们的文档](https://grafana.com/docs/grafana-cloud/integrations/integrations/integration-kubernetes/?pg=blog&plcmt=body-txt)以及 [Kubernetes 解决方案页](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
 
 我们也很想听到你的反馈！欢迎加入 [Grafana Labs Community Slack](https://grafana.slack.com/?pg=blog&plcmt=body-txt) 里的 [#integrations 频道](https://grafana.slack.com/archives/C02258LJ6HY)。
 
-*Grafana Cloud 是上手指标、日志、trace 和仪表盘最省力的方式。我们提供慷慨的永久免费额度，以及覆盖各种使用场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
+*Grafana Cloud 是上手指标、日志、trace 和仪表盘最省力的方式。我们提供慷慨的永久免费额度，以及覆盖各种使用场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！*
 
 ---
 

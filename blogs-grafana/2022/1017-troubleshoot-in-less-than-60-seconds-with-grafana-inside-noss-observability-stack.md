@@ -28,7 +28,7 @@
 
 要在这样一个现代、可扩展、灵活又多变的行业里保持敏捷，NOS 需要一套同样现代、灵活、可扩展的技术。
 
-自 2017 年以来，这家公司一直依靠 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 监控这些指标。它让工程师的排障工作变轻松了，现在分析数据用不到一分钟。「有了 Grafana，我们的效率高得多，交付的结果也好得多。」Dinis 说。
+自 2017 年以来，这家公司一直依靠 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 监控这些指标。它让工程师的排障工作变轻松了，现在分析数据用不到一分钟。「有了 Grafana，我们的效率高得多，交付的结果也好得多。」Dinis 说。
 
 在开始使用 Grafana 之前，NOS 用的是 Business Objects 套件，它只能提供包含有限信息的静态报表。「你没法做方便的筛选，更没法让筛选条件在所有面板和图表上一起生效。」Dinis 回忆道。此外，获取相关数据、完成每天若干次分析所花的时间，「成了工程师们的一个痛点」。
 
@@ -36,8 +36,7 @@
 
 在测试阶段，NOS 立刻就感受到了与原有工具在能力上的差距。「在 Grafana 里，往下钻到具体问题、筛选时间序列更容易，而且可以在多个面板之间交叉核对数据——它们是同步联动的。」Dinis 说。
 
-{{< figure src="/images/posts/grafana/1017-troubleshoot-in-less-than-60-seconds-with-grafana-inside-noss-observability-stack/01-before-after.svg"
-    caption="迁移前后的差别不在数据本身，而在「提一个新问题要花多久」：静态报表把每次追问变回一次取数任务，交互式看板把它变成一次点击。" >}}
+![迁移前后的差别不在数据本身，而在「提一个新问题要花多久」：静态报表把每次追问变回一次取数任务，交互式看板把它变成一次点击。](/images/posts/grafana/1017-troubleshoot-in-less-than-60-seconds-with-grafana-inside-noss-observability-stack/01-before-after.svg)
 
 有了这份被验证过的价值——再加上 Grafana 学起来确实简单——NOS 的其他团队也自然而然地加入进来，按自己的用途采用它。目前，该部门大约有 30 名无线网络工程师在使用 Grafana。他们自己创建仪表盘，并在其上不断叠加新的使用场景。
 
@@ -51,7 +50,7 @@ NOS 工程团队最初是用 Grafana 看无线接入网（RAN）的 KPI，现在
 
 「有了 Grafana，我们的效率高得多，交付的结果也好得多。」Dinis 说。
 
-*想了解更多 NOS 如何使用 Grafana，可以阅读他们的完整客户案例* *[这里](/success/nos/?pg=blog&plcmt=body-txt)**。*
+*想了解更多 NOS 如何使用 Grafana，可以阅读他们的完整客户案例* *[这里](https://grafana.com/success/nos/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

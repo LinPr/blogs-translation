@@ -50,8 +50,7 @@ Kubernetes 已经成为现代云原生基础设施的骨干。它的灵活性让
 
 下图是策略检查在开发生命周期中的四个可能位点，以及每一个位点在「反馈速度」与「强制力度」之间的取舍：
 
-{{< figure src="/images/posts/cncf/1491-why-kubernetes-policy-enforcement-happens-too-late-and-what-to-do-about-it/01-enforcement-locus.svg"
-    caption="越靠左反馈越快、上下文越完整，但越容易绕过；越靠右强制力越强、越可审计，但反馈越晚、修复成本越高。多数团队只在最右两格布点，于是治理覆盖在开发真正发生的地方留下空洞。" >}}
+![越靠左反馈越快、上下文越完整，但越容易绕过；越靠右强制力越强、越可审计，但反馈越晚、修复成本越高。多数团队只在最右两格布点，于是治理覆盖在开发真正发生的地方留下空洞。](/images/posts/cncf/1491-why-kubernetes-policy-enforcement-happens-too-late-and-what-to-do-about-it/01-enforcement-locus.svg)
 
 ### 重新思考执行位点
 

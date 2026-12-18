@@ -44,8 +44,7 @@ AIML INSTITUTE 是一家帮助企业在数字化转型中构建一体化云原�
 
 下图概括了资源从用户到成员集群、再回流到统一视图的链路：
 
-{{< figure src="/images/posts/cncf/249-karmada-in-aiml-institute/01-propagation.svg"
-    caption="Karmada 的资源分发链路：用户提交原生 Kubernetes 资源，控制面按策略分发到成员集群，成员集群通过 agent 或直连同步状态，最终在控制面聚合成统一视图。" >}}
+![Karmada 的资源分发链路：用户提交原生 Kubernetes 资源，控制面按策略分发到成员集群，成员集群通过 agent 或直连同步状态，最终在控制面聚合成统一视图。](/images/posts/cncf/249-karmada-in-aiml-institute/01-propagation.svg)
 
 ## Karmada 的实施
 

@@ -23,15 +23,15 @@ ObservabilityCON 2023——Grafana Labs 一年一度的开源可观测性大会�
 
 大本钟，来认识一下 Grafana 的「大帐篷」。
 
-我们很高兴地宣布，[ObservabilityCON 2023](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)——Grafana Labs 一年一度的开源可观测性大会——将于 11 月 14-15 日在伦敦线下现场举办。
+我们很高兴地宣布，[ObservabilityCON 2023](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)——Grafana Labs 一年一度的开源可观测性大会——将于 11 月 14-15 日在伦敦线下现场举办。
 
-ObservabilityCON 是展示最前沿可观测性趋势的行业盛会，不容错过。我们还将带来令人兴奋的消息，介绍我们如何扩展 Grafana 的「大帐篷（big tent）」理念，延伸 Grafana LGTM Stack 的能力（[Loki](/docs/loki/latest/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](/docs/grafana/latest/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](/docs/tempo/latest/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](/docs/mimir/latest/?pg=blog&plcmt=body-txt) 负责指标）。
+ObservabilityCON 是展示最前沿可观测性趋势的行业盛会，不容错过。我们还将带来令人兴奋的消息，介绍我们如何扩展 Grafana 的「大帐篷（big tent）」理念，延伸 Grafana LGTM Stack 的能力（[Loki](https://grafana.com/docs/loki/latest/?pg=blog&plcmt=body-txt) 负责日志、[Grafana](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt) 负责可视化、[Tempo](https://grafana.com/docs/tempo/latest/?pg=blog&plcmt=body-txt) 负责追踪、[Mimir](https://grafana.com/docs/mimir/latest/?pg=blog&plcmt=body-txt) 负责指标）。
 
 今年这场为期两天、日程满档的活动包括：
 
 - 一场开幕主题演讲，探讨可观测性市场的现状，以及开放、可组合的可观测性模型的价值。
 - 动手实操的技术工作坊，教你构建漂亮而动态的 Grafana 仪表盘。
-- Grafana LGTM Stack 最新更新的概览，包括[降低成本](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=observabilitycon-2023-is-coming-to-london&plcmt=in-text)与深入了解应用性能的新特性。
+- Grafana LGTM Stack 最新更新的概览，包括[降低成本](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=observabilitycon-2023-is-coming-to-london&plcmt=in-text)与深入了解应用性能的新特性。
 - 演示，以及极受欢迎的 "Ask the Experts" 展台，帮助与会者攻克最难的可观测性挑战。
 - 来自社区的可观测性成功案例与经验技巧。
 
@@ -39,15 +39,15 @@ ObservabilityCON 是展示最前沿可观测性趋势的行业盛会，不容错
 
 ## 如何注册 ObservabilityCON 2023
 
-ObservabilityCON 2023 的注册将于 9 月中旬开始，完整大会议程将于 10 月初发布。你可以[登记以获得通知](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)，在注册开放时第一时间知道，并锁定早鸟价。（注意：动手工作坊需要额外购票。）
+ObservabilityCON 2023 的注册将于 9 月中旬开始，完整大会议程将于 10 月初发布。你可以[登记以获得通知](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)，在注册开放时第一时间知道，并锁定早鸟价。（注意：动手工作坊需要额外购票。）
 
 座位有限，今天就登记通知吧！
 
-[登记以获得通知](/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)
+[登记以获得通知](https://grafana.com/about/events/observabilitycon/2023/?pg=blog&plcmt=body-txt)
 
 ## 演讲与赞助机会
 
-我们非常喜欢把聚光灯打向社区成员——以及他们在可观测性上的胜利。ObservabilityCON 2023 的嘉宾演讲征集（CFP）现已开放，你有到 9 月 15 日的时间申请伦敦议程上的一个席位。[在此提交你的故事](https://grafana-labs.typeform.com/to/IEUhDaFW#src=stdb)。需要一些灵感？可以看看[点播的 ObservabilityCON 2022 演讲](/about/events/observabilitycon/2022/?pg=observabilitycon-2023-is-coming-to-london&plcmt=in-text)。
+我们非常喜欢把聚光灯打向社区成员——以及他们在可观测性上的胜利。ObservabilityCON 2023 的嘉宾演讲征集（CFP）现已开放，你有到 9 月 15 日的时间申请伦敦议程上的一个席位。[在此提交你的故事](https://grafana-labs.typeform.com/to/IEUhDaFW#src=stdb)。需要一些灵感？可以看看[点播的 ObservabilityCON 2022 演讲](https://grafana.com/about/events/observabilitycon/2022/?pg=observabilitycon-2023-is-coming-to-london&plcmt=in-text)。
 
 本次大会也有有限的赞助机会。想了解更多，请联系 [sponsors@grafana.com](mailto:sponsors@grafana.com)。
 
@@ -81,7 +81,7 @@ ObservabilityCON 2023 的注册将于 9 月中旬开始，完整大会议程将�
 >
 > 这也是为什么本文的日程里既有「LGTM Stack 的最新更新」，又有「开放、可组合的可观测性模型的价值」——后者是理念，前者是理念的落地物。对比那些要求「四信号必须都进同一个后端」的方案，大帐篷的取舍是：**牺牲一部分开箱即用的整合度，换取用户不被锁定**。对一个靠开源社区成长起来的公司来说，这个取舍几乎是必然的。
 
-*敬请期待 ObservabilityCON 2023 的更多信息！如果你想了解其他即将举办的活动——线上线下都有——请查看 Grafana Labs 的* *[活动页面](/about/events/?pg=blog&plcmt=body-txt)**。*
+*敬请期待 ObservabilityCON 2023 的更多信息！如果你想了解其他即将举办的活动——线上线下都有——请查看 Grafana Labs 的* *[活动页面](https://grafana.com/about/events/?pg=blog&plcmt=body-txt)**。*
 
 ---
 

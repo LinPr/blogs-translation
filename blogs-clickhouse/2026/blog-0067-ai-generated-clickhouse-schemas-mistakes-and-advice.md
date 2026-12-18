@@ -62,7 +62,7 @@ ALTER TABLE events ADD PROJECTION user_events
 
 这篇文章梳理我们在 AI 生成 ClickHouse schema 时见到的常见陷阱，素材来自与 Solutions Architecture 团队的真实对话，以及几十个客户项目中的模式。
 
-{{< figure src="/images/posts/clickhouse/blog-0067-ai-generated-clickhouse-schemas-mistakes-and-advice/01-compare.svg" caption="同一个需求，左边是 LLM 偏好的「全都加上」，右边是官方推荐的「先留白」：分区的职责是数据生命周期管理，codec 和 projection 是测量之后的优化手段，动态键路径则应该主动关掉物理子列。" >}}
+![同一个需求，左边是 LLM 偏好的「全都加上」，右边是官方推荐的「先留白」：分区的职责是数据生命周期管理，codec 和 projection 是测量之后的优化手段，动态键路径则应该主动关掉物理子列。](/images/posts/clickhouse/blog-0067-ai-generated-clickhouse-schemas-mistakes-and-advice/01-compare.svg)
 
 ## 常见错误
 

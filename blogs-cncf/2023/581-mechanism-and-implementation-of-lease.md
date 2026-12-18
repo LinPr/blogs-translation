@@ -45,8 +45,7 @@ Lease 在 Xline 中的使用与现实生活中的租车服务非常相似。客�
 
 另一种方式是客户端把请求直接发给集群中某个节点的 LeaseServer，这也是与 etcd 兼容的服务请求方式。请求到达 LeaseServer 后会有两条不同的处理路径：大多数请求会通过绑定在该 server 上的 Curp client 广播到集群所有节点；剩下少数请求可能只需要部分节点处理，它们会被转发到特定节点的 LeaseServer，再应用到状态机。
 
-{{< figure src="/images/posts/cncf/581-mechanism-and-implementation-of-lease/01-architecture.svg"
-    caption="两条入口：直接走 Curp 广播，或经 LeaseServer 兼容层分流；前者是常态，后者只用于少数无需全局共识的请求。" >}}
+![两条入口：直接走 Curp 广播，或经 LeaseServer 兼容层分流；前者是常态，后者只用于少数无需全局共识的请求。](/images/posts/cncf/581-mechanism-and-implementation-of-lease/01-architecture.svg)
 
 ## 3. 源码分析
 
@@ -137,8 +136,7 @@ let _ignore = self.lease_collection.revoke(req.id);
 
 租约过期的流程如下图所示，其中省略了共识部分。
 
-{{< figure src="/images/posts/cncf/581-mechanism-and-implementation-of-lease/02-expire.svg"
-    caption="过期与续约共用 expired_queue：续约只是 update 到期时间的位置，过期扫描只从队首 pop，因此每次检查的代价与本次过期数量成正比。" >}}
+![过期与续约共用 expired_queue：续约只是 update 到期时间的位置，过期扫描只从队首 pop，因此每次检查的代价与本次过期数量成正比。](/images/posts/cncf/581-mechanism-and-implementation-of-lease/02-expire.svg)
 
 初始化 LeaseServer 时会创建一个常驻后台的 `revoke_expired_leases_task`，该任务的主要代码如下：
 

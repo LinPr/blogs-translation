@@ -22,7 +22,7 @@
 
 本博客将聚焦于基于 HTTP 的合成可用性测试。许多厂商为可用性测试提供各种选项和慷慨的免费额度，但在企业规模下监控端点可能很快会膨胀到数千个测试，而当你在可观测性厂商之间迁移时这些测试又难以迁移。OpenTelemetry（OTel）致力于遥测数据的可移植性，帮助用户最大化对服务的可见性，并充分发挥可观测性投入的价值，而无需不断重新创建相同的能力。
 
-社区在不断改进项目能力，新功能有时容易被忽视。在 [v0.63.0 版本](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.63.0)中，[OTel Collector](/docs/collector/) 通过一个名为 [HTTP Check Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/receiver/httpcheckreceiver?from_branch=main) 的 receiver 增加了对合成 HTTP 检查的支持。该组件通过 HTTP 或 HTTPS 发送请求，并产生指标来记录请求耗时和返回的状态码。现在你可以在你偏好的环境中部署 agent 来测试公共或私有端点，无需在防火墙中放行 IP 白名单，并可以像其他 OTel 数据一样在偏好的目标之间迁移这些测试。
+社区在不断改进项目能力，新功能有时容易被忽视。在 [v0.63.0 版本](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.63.0)中，[OTel Collector](https://opentelemetry.io/docs/collector/) 通过一个名为 [HTTP Check Receiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/635d4254a3018eb3ca8f1736e71fcb54f8ed6e5a/receiver/httpcheckreceiver?from_branch=main) 的 receiver 增加了对合成 HTTP 检查的支持。该组件通过 HTTP 或 HTTPS 发送请求，并产生指标来记录请求耗时和返回的状态码。现在你可以在你偏好的环境中部署 agent 来测试公共或私有端点，无需在防火墙中放行 IP 白名单，并可以像其他 OTel 数据一样在偏好的目标之间迁移这些测试。
 
 ## 部署你的首个 OTel 合成 ping 测试
 

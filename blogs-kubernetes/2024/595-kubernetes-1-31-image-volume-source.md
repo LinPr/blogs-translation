@@ -47,7 +47,7 @@ spec:
 
 ## 使用场景
 
-这项增强的目标，是在 kubelet 内尽可能贴近既有的[容器镜像](/docs/concepts/containers/images/)实现，同时引入新的 API 接口以支持更多扩展用例。
+这项增强的目标，是在 kubelet 内尽可能贴近既有的[容器镜像](https://kubernetes.io/docs/concepts/containers/images/)实现，同时引入新的 API 接口以支持更多扩展用例。
 
 例如，用户可以在同一个 Pod 的多个容器之间共享一个配置文件，而不必把它塞进主镜像里，从而把安全风险和镜像总体积都压下来。用户也可以用 OCI 镜像打包分发二进制制品并直接挂载进 Kubernetes Pod，举例来说，这能让 CI/CD 流水线更顺畅。
 
@@ -59,7 +59,7 @@ spec:
 
 ## 完整示例
 
-要让这个特性生效，必须在 [API Server](/docs/reference/command-line-tools-reference/kube-apiserver/) 以及 [kubelet](/docs/reference/command-line-tools-reference/kubelet/) 上开启 Kubernetes 的 alpha 特性门控 [`ImageVolume`](/docs/reference/command-line-tools-reference/feature-gates/)。如果这些条件都满足，并且[容器运行时](/docs/setup/production-environment/container-runtimes/)支持该特性（例如 CRI-O ≥ v1.31），就可以创建下面这样的 `pod.yaml`：
+要让这个特性生效，必须在 [API Server](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/) 以及 [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) 上开启 Kubernetes 的 alpha 特性门控 [`ImageVolume`](https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/)。如果这些条件都满足，并且[容器运行时](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)支持该特性（例如 CRI-O ≥ v1.31），就可以创建下面这样的 `pod.yaml`：
 
 ```
 apiVersion: v1
@@ -127,12 +127,11 @@ file
 - 该卷以只读（`ro`）与不可执行文件（`noexec`）方式挂载。
 - 不支持容器级的子路径挂载（`spec.containers[*].volumeMounts.subpath`）。
 - 字段 `spec.securityContext.fsGroupChangePolicy` 对该卷类型没有影响。
-- 如果启用了 [`AlwaysPullImages` 准入插件](/docs/reference/access-authn-authz/admission-controllers/#alwayspullimages)，该特性也能与其配合工作。
+- 如果启用了 [`AlwaysPullImages` 准入插件](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/#alwayspullimages)，该特性也能与其配合工作。
 
 下图是引用从 Pod spec 一路变成容器内只读目录的路径：
 
-{{< figure src="/images/posts/kubernetes/595-kubernetes-1-31-image-volume-source/01-image-volume-flow.svg"
-    caption="Image Volume 的挂载链路：Pod 只声明镜像引用，kubelet 解析引用并组装拉取凭据，容器运行时通过 CRI 镜像服务拉取 OCI 对象、合并各层，最终以只读目录挂进容器。" >}}
+![Image Volume 的挂载链路：Pod 只声明镜像引用，kubelet 解析引用并组装拉取凭据，容器运行时通过 CRI 镜像服务拉取 OCI 对象、合并各层，最终以只读目录挂进容器。](/images/posts/kubernetes/595-kubernetes-1-31-image-volume-source/01-image-volume-flow.svg)
 
 感谢你读到这里！SIG Node 很自豪也很高兴能在 Kubernetes v1.31 中交付这个特性。
 
@@ -140,8 +139,8 @@ file
 
 ## 延伸阅读
 
-- [Use an Image Volume With a Pod](/docs/tasks/configure-pod-container/image-volumes/)
-- [`image` 卷概览](/docs/concepts/storage/volumes/#image)
+- [Use an Image Volume With a Pod](https://kubernetes.io/docs/tasks/configure-pod-container/image-volumes/)
+- [`image` 卷概览](https://kubernetes.io/docs/concepts/storage/volumes/#image)
 
 ---
 

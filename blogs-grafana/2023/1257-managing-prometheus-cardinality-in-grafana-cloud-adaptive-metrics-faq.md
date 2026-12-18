@@ -17,19 +17,19 @@
 
 ## 导读
 
-如今可观测性领域[最热门的话题之一](/observability-survey-2023/?pg=blog&plcmt=body-txt#introduction)，是围绕「如何从 agent、collector、scraper 之类不断采集的、持续膨胀的数据里获得更多价值」这个问题展开的。今年五月，我们[发布了 Adaptive Metrics](/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)——[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 中的一项新功能，让你能降低 Prometheus 指标的基数，以及指标的整体容量与成本。
+如今可观测性领域[最热门的话题之一](https://grafana.com/observability-survey-2023/?pg=blog&plcmt=body-txt#introduction)，是围绕「如何从 agent、collector、scraper 之类不断采集的、持续膨胀的数据里获得更多价值」这个问题展开的。今年五月，我们[发布了 Adaptive Metrics](https://grafana.com/blog/2023/05/09/adaptive-metrics-grafana-cloud-announcement/?pg=blog&plcmt=body-txt)——[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中的一项新功能，让你能降低 Prometheus 指标的基数，以及指标的整体容量与成本。
 
 ---
 
-在最近那场网络研讨会「[Grafana Cloud Adaptive Metrics：降低 Prometheus 高基数指标](/go/webinar/prometheus-cost-optimization-with-grafana-cloud-adaptive-metrics/?pg=blog&plcmt=body-txt)」上，我们现场演示了 [Adaptive Metrics](/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 如何工作，以及你如何大幅缩减指标的存储足迹、省下可观测性数据成本。在研讨会期间（现已可点播观看），我们的用户还提出了许多关于[基数](/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)问题的有趣且常见的问题。在本文中，我们想分享其中一些关于用 Adaptive Metrics 扩缩与管理指标的问题（与答案）。
+在最近那场网络研讨会「[Grafana Cloud Adaptive Metrics：降低 Prometheus 高基数指标](https://grafana.com/go/webinar/prometheus-cost-optimization-with-grafana-cloud-adaptive-metrics/?pg=blog&plcmt=body-txt)」上，我们现场演示了 [Adaptive Metrics](https://grafana.com/products/cloud/metrics/prometheus-cardinality-optimization/?pg=blog&plcmt=body-txt) 如何工作，以及你如何大幅缩减指标的存储足迹、省下可观测性数据成本。在研讨会期间（现已可点播观看），我们的用户还提出了许多关于[基数](https://grafana.com/blog/2022/02/15/what-are-cardinality-spikes-and-why-do-they-matter/?pg=blog&plcmt=body-txt)问题的有趣且常见的问题。在本文中，我们想分享其中一些关于用 Adaptive Metrics 扩缩与管理指标的问题（与答案）。
 
 **问：用 Adaptive Metrics 能扩展到数百万个指标吗？**
 
-答：可以。我们在内部集群上测试过 Adaptive Metrics，那个集群[运行的规模](/blog/2022/05/24/scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/?pg=blog&plcmt=body-txt)是数千万个指标。我们还有越来越多的 Grafana Cloud 用户拥有数百万个指标、其中数百万个正被聚合，而这一切对他们的运营毫无影响。
+答：可以。我们在内部集群上测试过 Adaptive Metrics，那个集群[运行的规模](https://grafana.com/blog/2022/05/24/scaling-grafana-mimir-to-500-million-active-series-on-customer-infrastructure-with-grafana-enterprise-metrics/?pg=blog&plcmt=body-txt)是数千万个指标。我们还有越来越多的 Grafana Cloud 用户拥有数百万个指标、其中数百万个正被聚合，而这一切对他们的运营毫无影响。
 
 **问：指标聚合的建议可以自动应用吗？**
 
-答：确实有一些用户用我们的 [API](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#use-the-adaptive-metrics-cli) 做了自己的自动化：每天拉取建议并应用。Adaptive Metrics 开发团队也在考虑近期加入一种内建的自动应用建议的方式。目前，用户可以下载推荐的聚合，然后通过 [API 或 CLI](/docs/grafana-cloud/monitor-infrastructure/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#adaptive-metrics-api) 应用它们。
+答：确实有一些用户用我们的 [API](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#use-the-adaptive-metrics-cli) 做了自己的自动化：每天拉取建议并应用。Adaptive Metrics 开发团队也在考虑近期加入一种内建的自动应用建议的方式。目前，用户可以下载推荐的聚合，然后通过 [API 或 CLI](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#adaptive-metrics-api) 应用它们。
 
 **问：Adaptive Metrics 用了某种机器学习吗？**
 
@@ -75,11 +75,11 @@
 
 **问：支持哪些部署模型？**
 
-答：Adaptive Metrics 在所有 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 层级中可用，包括我们慷慨的[永久免费层级](/blog/2023/08/01/grafana-cloud-free-actual-stories-about-our-actually-useful-hosted-free-tier/?pg=blog&plcmt=body-txt)。
+答：Adaptive Metrics 在所有 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 层级中可用，包括我们慷慨的[永久免费层级](https://grafana.com/blog/2023/08/01/grafana-cloud-free-actual-stories-about-our-actually-useful-hosted-free-tier/?pg=blog&plcmt=body-txt)。
 
 **问：「未使用指标」的定义是什么？**
 
-答：未使用指标是指既没有被任何告警规则、记录规则或任何仪表盘使用，并且在过去 30 天内也从未被查询过的指标。更多信息请参考我们[最近关于基数管理仪表盘的博文](/blog/2023/05/17/identify-unused-costly-metrics-with-cardinality-management-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)以及[建议功能文档](/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#recommendations-service)。
+答：未使用指标是指既没有被任何告警规则、记录规则或任何仪表盘使用，并且在过去 30 天内也从未被查询过的指标。更多信息请参考我们[最近关于基数管理仪表盘的博文](https://grafana.com/blog/2023/05/17/identify-unused-costly-metrics-with-cardinality-management-dashboards-in-grafana-cloud/?pg=blog&plcmt=body-txt)以及[建议功能文档](https://grafana.com/docs/grafana-cloud/data-configuration/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt#recommendations-service)。
 
 **问：有没有什么防护措施，能避免聚合把某些仪表盘弄坏？**
 
@@ -87,7 +87,7 @@
 
 **问：用 Grafana OSS 或 Prometheus 有没有更简单的办法来降低基数带来的成本？**
 
-答：Adaptive Metrics 分析的是远程写入 Grafana Cloud 的数据，所以它不适用于你在本地自行运维、用 Grafana 可视化的任何时序数据库。对于那些开源后端，社区还提供了其他选项。例如 Prometheus 在 UI 里自带一个 TSDB [status 页面](https://prometheus.demo.do.prometheus.io/tsdb-status)，帮助你识别高基数指标与标签；Grafana [Mimir](/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt) 也提供了一些[端点](/docs/mimir/latest/references/http-api/?pg=blog&plcmt=body-txt#label-values-cardinality)，可以识别取值数量很多的标签。
+答：Adaptive Metrics 分析的是远程写入 Grafana Cloud 的数据，所以它不适用于你在本地自行运维、用 Grafana 可视化的任何时序数据库。对于那些开源后端，社区还提供了其他选项。例如 Prometheus 在 UI 里自带一个 TSDB [status 页面](https://prometheus.demo.do.prometheus.io/tsdb-status)，帮助你识别高基数指标与标签；Grafana [Mimir](https://grafana.com/blog/2022/03/30/announcing-grafana-mimir/?pg=blog&plcmt=body-txt) 也提供了一些[端点](https://grafana.com/docs/mimir/latest/references/http-api/?pg=blog&plcmt=body-txt#label-values-cardinality)，可以识别取值数量很多的标签。
 
 > 💡 **译注**：这里说的「analyzing data that is remotely written into Grafana Cloud」是一条重要的能力边界，值得展开：
 >
@@ -132,7 +132,7 @@
 
 答：有几位用户提出过希望能控制「何时给出建议」的敏感度。虽然目前我们做不到，但可能会在后续路线图中考虑纳入这项功能。
 
-Grafana Labs 团队很高兴能帮助社区实现指标成本节省，也非常希望你能亲自试一试。想上手，请[注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个免费的 Grafana Cloud 账户。如果你已经是 Grafana Cloud 用户，请查看 [Adaptive Metrics 文档](/docs/grafana-cloud/monitor-infrastructure/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)，了解如何应用建议、并从今天开始改善你的指标成本。
+Grafana Labs 团队很高兴能帮助社区实现指标成本节省，也非常希望你能亲自试一试。想上手，请[注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)一个免费的 Grafana Cloud 账户。如果你已经是 Grafana Cloud 用户，请查看 [Adaptive Metrics 文档](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/metrics/manage-metrics-costs-via-adaptive-metrics/?pg=blog&plcmt=body-txt)，了解如何应用建议、并从今天开始改善你的指标成本。
 
 ---
 

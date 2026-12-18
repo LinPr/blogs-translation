@@ -94,7 +94,7 @@ VictoriaLogs 会在所有可用 CPU 核上并行执行重查询。这意味着�
 
 VictoriaLogs 提供了一个用于追踪与分析日志的强大平台，其功能覆盖广泛的使用场景。例如，如果你想追踪提到某个特定词（比如「DeepSeek」）的新 GitHub issue，[VictoriaLogs playground](https://play-vmlogs.victoriametrics.com/select/vmui/?#/?query=%7Btype%3DIssuesEvent%7D+payload.issue.body%3ADeepSeek+-repo.name%3ADeepSeek+payload.action%3A%3Dopened+%7C+sort+%28_time%29+%7C+keep+_time%2C+payload.issue.html_url&g0.range_input=1d&g0.end_input=2025-02-10T23%3A00%3A00&g0.relative_time=none&view=table&limit=100) 就能满足你。你可以用简单的查询界面探索某个特定日期开启的 issue。
 
-[](/blog/victorialogs-status-update-heading-towards-the-cluster-version/victorialogs-playground.webp)
+[](https://victoriametrics.com/blog/victorialogs-status-update-heading-towards-the-cluster-version/victorialogs-playground.webp)
 
 此外，如果你好奇哪些 GitHub issue 获得的评论最多，VictoriaLogs 让你[毫不费力地深入这批数据](https://play-vmlogs.victoriametrics.com/select/vmui/?#/?query=%7Btype%3DIssueCommentEvent%7D+payload.issue.html_url%3A%22%2Fissues%2F%22%7C+by+%28payload.issue.html_url%29+max%28payload.issue.comments%29+comments+%7C+comments%3A%3E100+%7C+first+50+%28comments+desc%29&g0.range_input=1d&g0.end_input=2025-01-29T23%3A00%3A00&g0.relative_time=none&view=json)。该平台直观的查询能力让识别大数据集中的趋势与洞见变得容易。
 
@@ -145,12 +145,12 @@ VictoriaLogs 代表着可观测性上的一次重大进步，把效率、简洁�
 
 敬请期待更多更新，并[从这里开始使用 VictoriaLogs](https://docs.victoriametrics.com/victorialogs/quickstart/)！
 
-- [victorialogs](/blog/tags/victorialogs/)
-- [cluster](/blog/tags/cluster/)
-- [logs query language](/blog/tags/logs-query-language/)
-- [open source](/blog/tags/open-source/)
-- [elasticsearch](/blog/tags/elasticsearch/)
-- [grafana loki](/blog/tags/grafana-loki/)
+- [victorialogs](https://victoriametrics.com/blog/tags/victorialogs/)
+- [cluster](https://victoriametrics.com/blog/tags/cluster/)
+- [logs query language](https://victoriametrics.com/blog/tags/logs-query-language/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
+- [elasticsearch](https://victoriametrics.com/blog/tags/elasticsearch/)
+- [grafana loki](https://victoriametrics.com/blog/tags/grafana-loki/)
 
 ---
 

@@ -196,7 +196,7 @@ current_temperature{room="study"} 27.0
 
 %3Aquality(90)%2F&w=3840&q=75)
 
-> **注意：** 你也可以看看[这篇博客](/blog/2024/01/03/how-to-create-alerts-to-monitor-sensor-data-with-grafana-prometheus-and-telegram/?pg=monitor-temperature-and-humidity-with-grafana-and-raspberry-pi&plcmt=in-text)，了解如何用 Grafana 内置告警系统从传感器数据接收通知。
+> **注意：** 你也可以看看[这篇博客](https://grafana.com/blog/2024/01/03/how-to-create-alerts-to-monitor-sensor-data-with-grafana-prometheus-and-telegram/?pg=monitor-temperature-and-humidity-with-grafana-and-raspberry-pi&plcmt=in-text)，了解如何用 Grafana 内置告警系统从传感器数据接收通知。
 
 ## 第二部分：用 RuuviTag 传感器跟踪温度与湿度
 
@@ -320,7 +320,7 @@ scraper 在 localhost:8000 暴露 RuuviTag 传感器的数据。Prometheus 从�
 
 另外，Grafana 以 Prometheus 为数据源，指向 localhost:9090。用户应通过运行相应查询从 RuuviTag 传感器取得具体数据，例如 `ruuvi_temperature_c{location="your location"}`，随后指标就会显示在先前选定的可视化里。
 
-*[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费套餐，且各种场景都有对应套餐。[今天就来免费注册！](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
+*[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 是上手指标、日志、trace 与 dashboard 最省事的方式。我们有慷慨的永久免费套餐，且各种场景都有对应套餐。[今天就来免费注册！](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)*
 
 ---
 

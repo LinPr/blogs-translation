@@ -109,7 +109,7 @@ CNCF 金融用户组提出了一组[攻击树](https://github.com/cncf/financial
 
 下图是这四棵自下而上攻击树的共同结构——从立足点出发，通向四类攻击目标：
 
-{{< figure src="/images/posts/cncf/167-kubernetes-main-attack-vectors-tree-an-explainer-guide-2/01-attack-tree.svg" caption="攻击树的读法：左侧是攻击者已经站稳的位置，右侧每个目标是一棵独立的树，树内再展开具体路径与缓解措施。" >}}
+![攻击树的读法：左侧是攻击者已经站稳的位置，右侧每个目标是一棵独立的树，树内再展开具体路径与缓解措施。](/images/posts/cncf/167-kubernetes-main-attack-vectors-tree-an-explainer-guide-2/01-attack-tree.svg)
 
 以下是那些已开源、可在 GitHub 上获取的攻击树摘要：
 

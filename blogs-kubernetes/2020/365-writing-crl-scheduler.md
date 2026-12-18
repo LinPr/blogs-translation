@@ -30,9 +30,9 @@
 
 大多数无状态系统（例如 Web 服务器）在创建时不需要感知对端。有状态系统——包括 CockroachDB 这样的数据库——则必须与对等实例协调并搬移数据。幸运的是，CockroachDB 自己处理了数据重分布和复制。棘手之处在于：要通过确保数据和实例分布在多个故障域（可用区）上，来容忍这些操作过程中的故障。
 
-Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容器）放置到集群中，并满足它们提出的约束。例如：「我必须位于可用区 *A*」（参见[在多个 zone 中运行](/docs/setup/best-practices/multiple-zones/#nodes-are-labeled)），或者「我不能和另一个 Pod 放在同一个节点上」（参见[亲和与反亲和](/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)）。
+Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容器）放置到集群中，并满足它们提出的约束。例如：「我必须位于可用区 *A*」（参见[在多个 zone 中运行](https://kubernetes.io/docs/setup/best-practices/multiple-zones/#nodes-are-labeled)），或者「我不能和另一个 Pod 放在同一个节点上」（参见[亲和与反亲和](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)）。
 
-作为这些约束的补充，Kubernetes 提供了 [StatefulSet](/docs/concepts/workloads/controllers/statefulset/)，它为 Pod 提供身份，以及「跟随」这些有身份 Pod 的持久存储。StatefulSet 中的身份由 Pod 名字末尾一个递增的整数表示。需要注意的是，这个整数必须始终连续：在一个 StatefulSet 中，如果 Pod 1 和 Pod 3 存在，那么 Pod 2 也必须存在。
+作为这些约束的补充，Kubernetes 提供了 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)，它为 Pod 提供身份，以及「跟随」这些有身份 Pod 的持久存储。StatefulSet 中的身份由 Pod 名字末尾一个递增的整数表示。需要注意的是，这个整数必须始终连续：在一个 StatefulSet 中，如果 Pod 1 和 Pod 3 存在，那么 Pod 2 也必须存在。
 
 在底层，CockroachCloud 把 CockroachDB 的每个 region 部署成各自 Kubernetes 集群里的一个 StatefulSet——参见[在单个 Kubernetes 集群中编排 CockroachDB](https://www.cockroachlabs.com/docs/stable/orchestrate-cockroachdb-with-kubernetes.html)。
 本文关注单个 region：一个 StatefulSet、一个 Kubernetes 集群，该集群分布在至少三个可用区上。
@@ -49,7 +49,7 @@ Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容
 
 我们首先缩容 StatefulSet，然后从集群中移除那些不再有 CockroachDB Pod 的节点。
 
-现在请记住，一个大小为 *n* 的 StatefulSet 中的 Pod，其 id 必须在 `[0,n)` 范围内。当把 StatefulSet 缩容 *m* 个时，Kubernetes 会移除 *m* 个 Pod，从最高的 ordinal 开始向最低的推进，[与它们被添加的顺序相反](/docs/concepts/workloads/controllers/statefulset/#deployment-and-scaling-guarantees)。
+现在请记住，一个大小为 *n* 的 StatefulSet 中的 Pod，其 id 必须在 `[0,n)` 范围内。当把 StatefulSet 缩容 *m* 个时，Kubernetes 会移除 *m* 个 Pod，从最高的 ordinal 开始向最低的推进，[与它们被添加的顺序相反](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#deployment-and-scaling-guarantees)。
 考虑下面的集群拓扑：
 
 *（原文此处有一张拓扑图，抓取时只剩占位。按后文描述，该图展示的是六个 Pod 交错分布在三个可用区上，因此移除 ordinal 5、4、3 之后每个 zone 仍各有实例。）*
@@ -60,7 +60,7 @@ Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容
 
 正是我们对以下几点的综合认知，导致了这一误解：
 
-- Kubernetes [自动把 Pod 分散到各 zone](/docs/setup/best-practices/multiple-zones/#pods-are-spread-across-zones) 的能力
+- Kubernetes [自动把 Pod 分散到各 zone](https://kubernetes.io/docs/setup/best-practices/multiple-zones/#pods-are-spread-across-zones) 的能力
 - 一个 *n* 副本的 StatefulSet，在 Pod 部署时按 `{0..n-1}` 的顺序依次创建。详见 [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#deployment-and-scaling-guarantees)。
 
 考虑下面的拓扑：
@@ -69,8 +69,7 @@ Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容
 
 这些 Pod 是被顺序创建的，并且它们分布在集群的所有可用区上。当 ordinal 5 到 3 被终止后，这个集群将在 zone C 失去存在！
 
-{{< figure src="/images/posts/kubernetes/365-writing-crl-scheduler/01-zone-ordinal.svg"
-    caption="两种布局都满足「每个 zone 至多一个 Pod」的反亲和，但缩容从高 ordinal 开始时，布局 B 会把 AZ-C 的实例全部删光——这正是作者最初踩到的坑。" >}}
+![两种布局都满足「每个 zone 至多一个 Pod」的反亲和，但缩容从高 ordinal 开始时，布局 B 会把 AZ-C 的实例全部删光——这正是作者最初踩到的坑。](/images/posts/kubernetes/365-writing-crl-scheduler/01-zone-ordinal.svg)
 
 更糟的是，我们当时的自动化会移除节点 A-2、B-2 和 C-2。这会让 `CRDB-1` 处于不可调度状态，因为持久卷只在它最初创建的那个 zone 中可用。
 
@@ -81,7 +80,7 @@ Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容
 ### 1. 升级到 Kubernetes 1.18 并使用 Pod Topology Spread Constraints
 
 这看起来本来是完美的解决方案，但在撰写本文时，Kubernetes 1.18 在公有云上两个最常见的托管 Kubernetes 服务 EKS 和 GKE 上还不可用。
-此外，[Pod 拓扑分布约束](/docs/concepts/scheduling-eviction/topology-spread-constraints/)在 1.18 中仍是 beta 特性，这意味着即使 v1.18 可用，它也[不保证在托管集群中提供](https://cloud.google.com/kubernetes-engine/docs/concepts/types-of-clusters#kubernetes_feature_choices)。
+此外，[Pod 拓扑分布约束](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)在 1.18 中仍是 beta 特性，这意味着即使 v1.18 可用，它也[不保证在托管集群中提供](https://cloud.google.com/kubernetes-engine/docs/concepts/types-of-clusters#kubernetes_feature_choices)。
 整件事让人不安地联想到 Internet Explorer 8 还在时查 [caniuse.com](https://caniuse.com/) 的感觉。
 
 ### 2. 每个 zone 部署一个 StatefulSet
@@ -92,10 +91,10 @@ Kubernetes 的职责之一，是把「资源」（例如一块磁盘或一个容
 
 ### 3. 编写自定义 Kubernetes 调度器
 
-得益于 [Kelsey Hightower](https://github.com/kelseyhightower/scheduler) 的一个示例和 [Banzai Cloud](https://banzaicloud.com/blog/k8s-custom-scheduler/) 的一篇博客文章，我们决定一头扎进去，编写自己的[自定义 Kubernetes 调度器](/docs/tasks/extend-kubernetes/configure-multiple-schedulers/)。
+得益于 [Kelsey Hightower](https://github.com/kelseyhightower/scheduler) 的一个示例和 [Banzai Cloud](https://banzaicloud.com/blog/k8s-custom-scheduler/) 的一篇博客文章，我们决定一头扎进去，编写自己的[自定义 Kubernetes 调度器](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/)。
 我们的概念验证一部署并跑起来，就很快发现 Kubernetes 的调度器还负责把持久卷映射到它所调度的 Pod 上。
-[`kubectl get events`](/docs/tasks/extend-kubernetes/configure-multiple-schedulers/#verifying-that-the-pods-were-scheduled-using-the-desired-schedulers) 的输出曾让我们以为还有另一个系统在起作用。
-在寻找负责存储卷声明映射的组件的过程中，我们发现了 [kube-scheduler 插件系统](/docs/concepts/scheduling-eviction/scheduling-framework/)。我们的下一个 POC 是一个 `Filter` 插件，它按 Pod 的 ordinal 决定合适的可用区，而且运行得完美无缺！
+[`kubectl get events`](https://kubernetes.io/docs/tasks/extend-kubernetes/configure-multiple-schedulers/#verifying-that-the-pods-were-scheduled-using-the-desired-schedulers) 的输出曾让我们以为还有另一个系统在起作用。
+在寻找负责存储卷声明映射的组件的过程中，我们发现了 [kube-scheduler 插件系统](https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/)。我们的下一个 POC 是一个 `Filter` 插件，它按 Pod 的 ordinal 决定合适的可用区，而且运行得完美无缺！
 
 我们的[自定义调度器插件](https://github.com/cockroachlabs/crl-scheduler)是开源的，运行在我们所有的 CockroachCloud 集群中。
 能够控制 StatefulSet 的 Pod 如何被调度，让我们可以放心地扩容。

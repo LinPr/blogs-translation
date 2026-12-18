@@ -77,8 +77,7 @@ FinOps 让我们能盯住 IT 支出与云相关成本，GreenOps 让我们能盯
 
 下图是这套换算的链路：两种方法论在前两步完全共用数据，直到最后一步才分叉成两本账。
 
-{{< figure src="/images/posts/cncf/454-finops-and-greenops-efficient-and-green-cloud-management/01-shared-ledger.svg"
-    caption="同一份用量的两次记账：规格与用量是共同输入，成本走单价、排放走能耗系数与 PUE，最后各自分摊到团队。" >}}
+![同一份用量的两次记账：规格与用量是共同输入，成本走单价、排放走能耗系数与 PUE，最后各自分摊到团队。](/images/posts/cncf/454-finops-and-greenops-efficient-and-green-cloud-management/01-shared-ledger.svg)
 
 > 💡 **译注**：为什么说这种测量是「确定性」的？因为它不做实测功耗采样，而是用「资源用量 × 单位能耗系数 ÷ PUE」这类公式反推。好处是可复现、可在同一口径下横向对比不同团队与不同月份；代价是它衡量的是「分配到的能耗」，而不是机柜电表上真实读到的数字。所以用它做趋势管理和责任归属是合适的，但不要拿它当作碳盘查的法定依据。
 

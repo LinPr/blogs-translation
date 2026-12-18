@@ -22,7 +22,7 @@
 
 ---
 
-自 2019 年 Windows 支持随 Kubernetes 1.14 [转为 stable](/blog/2019/03/25/kubernetes-1-14-release-announcement/) 以来，运行 Windows 工作负载的能力就深受最终用户社区认可。Windows 工作负载支持的水平与可用性，一直是大型企业所用 Kubernetes 发行版的重要差异化因素。然而，随着越来越多 Windows 工作负载迁移到 Kubernetes，加上新的 Windows 特性不断发布，以有效且标准化的方式测试 Windows 工作节点变得越来越有挑战。
+自 2019 年 Windows 支持随 Kubernetes 1.14 [转为 stable](https://kubernetes.io/blog/2019/03/25/kubernetes-1-14-release-announcement/) 以来，运行 Windows 工作负载的能力就深受最终用户社区认可。Windows 工作负载支持的水平与可用性，一直是大型企业所用 Kubernetes 发行版的重要差异化因素。然而，随着越来越多 Windows 工作负载迁移到 Kubernetes，加上新的 Windows 特性不断发布，以有效且标准化的方式测试 Windows 工作节点变得越来越有挑战。
 
 Kubernetes 项目看重这样一种能力：无需为已认证的发行版或服务提供闭源许可，也能证明其符合规范——即便该发行版或服务并不打算提供 Windows 支持。
 
@@ -48,8 +48,7 @@ Kubernetes 项目包含一套 [conformance 测试](https://www.cncf.io/training/
 
 下图对比了两者的诉求差异：
 
-{{< figure src="/images/posts/kubernetes/570-intro-windows-ops-readiness/01-why-separate.svg"
-    caption="官方 conformance 面向「集群级 Linux 一致性认证」，Windows Operational Readiness 面向「Windows 节点上线前的运维就绪度」。两者并行推进，后者不替代前者。" >}}
+![官方 conformance 面向「集群级 Linux 一致性认证」，Windows Operational Readiness 面向「Windows 节点上线前的运维就绪度」。两者并行推进，后者不替代前者。](/images/posts/kubernetes/570-intro-windows-ops-readiness/01-why-separate.svg)
 
 ## 为什么不直接跑 Kubernetes 端到端测试套件？
 
@@ -92,8 +91,7 @@ Windows Operational Readiness 规范专门针对并执行 Kubernetes 仓库中�
 
 执行流程可以概括为：
 
-{{< figure src="/images/posts/kubernetes/570-intro-windows-ops-readiness/02-execution.svg"
-    caption="op-readiness 把「选哪些用例」收敛成 --category 参数，内部转成 Ginkgo 选择器去跑 Kubernetes 仓库已有的 e2e 用例，最后以可读格式汇总结果。" >}}
+![op-readiness 把「选哪些用例」收敛成 --category 参数，内部转成 Ginkgo 选择器去跑 Kubernetes 仓库已有的 e2e 用例，最后以可读格式汇总结果。](/images/posts/kubernetes/570-intro-windows-ops-readiness/02-execution.svg)
 
 作为 Kubernetes 贡献者，如果你想用 Windows Operational Readiness 规范针对某个特定 pull request 测试你的改动，可以在新的 PR 里使用下面这条 bot 命令。
 

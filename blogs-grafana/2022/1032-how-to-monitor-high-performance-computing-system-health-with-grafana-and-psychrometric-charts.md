@@ -65,7 +65,7 @@ NERSC 由位于加州伯克利的[劳伦斯伯克利国家实验室](http://lbl.
 
 *原文配图：Grafana 中的焓湿图面板。*
 
-我做了一个叫「Psychart」的项目，目标是把焓湿图集成进 Grafana。我用 [Grafana starter panel](/tutorials/build-a-panel-plugin/?pg=blog&plcmt=body-txt) 作为项目骨架，并搭配了一个叫 [Psychrolib](https://github.com/psychrometrics/psychrolib) 的库。有了 Psychrolib，只要输入任意两个状态变量，我就能算出空气的完整状态。至于选哪两个变量，我交给用户自行决定。
+我做了一个叫「Psychart」的项目，目标是把焓湿图集成进 Grafana。我用 [Grafana starter panel](https://grafana.com/tutorials/build-a-panel-plugin/?pg=blog&plcmt=body-txt) 作为项目骨架，并搭配了一个叫 [Psychrolib](https://github.com/psychrometrics/psychrolib) 的库。有了 Psychrolib，只要输入任意两个状态变量，我就能算出空气的完整状态。至于选哪两个变量，我交给用户自行决定。
 
 *原文配图：Psychart 的「选择两个输入变量」配置界面。*
 
@@ -99,14 +99,13 @@ NERSC 由位于加州伯克利的[劳伦斯伯克利国家实验室](http://lbl.
 
 *原文配图：用 Psychart 观察室外空气条件的面板。*
 
-[Psychart](/grafana/plugins/ventura-psychrometric-panel/?pg=blog&plcmt=body-txt) 于 2022 年 5 月发布，此后已获得超过 [8,000 次下载](https://github.com/nicfv/Psychart)。它被用作我的研究生毕业设计项目，此后在 NERSC week（一个带参观与活动的 NERSC 展示会）与 High Performance Computing Operator's Review（HPCOR）上获得了曝光。该评审让它在其他美国国家实验室的用户机房中获得了关注。这个开源且免费下载的项目，正在证明它对我们的冷却站以及许多其他场景都是极其有用的可视化工具。
+[Psychart](https://grafana.com/grafana/plugins/ventura-psychrometric-panel/?pg=blog&plcmt=body-txt) 于 2022 年 5 月发布，此后已获得超过 [8,000 次下载](https://github.com/nicfv/Psychart)。它被用作我的研究生毕业设计项目，此后在 NERSC week（一个带参观与活动的 NERSC 展示会）与 High Performance Computing Operator's Review（HPCOR）上获得了曝光。该评审让它在其他美国国家实验室的用户机房中获得了关注。这个开源且免费下载的项目，正在证明它对我们的冷却站以及许多其他场景都是极其有用的可视化工具。
 
 > 💡 **译注**：这里的关键洞察不是「怎么画图」，而是「哪些指标构成一个不可再分解的状态」。温度、湿度这类量彼此并不独立——知道干球温度和相对湿度，露点、湿球、焓值就都确定了。所以把「一个状态」画成图上的一个点，而不是四条各自独立的曲线，运维看到的是「我现在在允许区间的哪个位置、朝哪个方向漂移」，而不是「四个数各自有没有越线」。这也解释了冗余性：两个输入即足够，传感器坏掉几个不会让整个面板失效。反过来，如果面板把每个变量当成独立信号去设阈值，就会出现「四项都正常但组合起来危险」的漏报。
 
 下图是这套数据从探头到运维人员的完整链路：
 
-{{< figure src="/images/posts/grafana/1032-how-to-monitor-high-performance-computing-system-health-with-grafana-and-psychrometric-charts/01-nerc-data-path.svg"
-    caption="传感器与 Cray Shasta API 的数据先进 BMS，再写入 VictoriaMetrics，最后由 Grafana 里的 Psychart 面板把状态换算成焓湿图上的坐标点供运维判断。" >}}
+![传感器与 Cray Shasta API 的数据先进 BMS，再写入 VictoriaMetrics，最后由 Grafana 里的 Psychart 面板把状态换算成焓湿图上的坐标点供运维判断。](/images/posts/grafana/1032-how-to-monitor-high-performance-computing-system-health-with-grafana-and-psychrometric-charts/01-nerc-data-path.svg)
 
 *想把你的 Grafana 故事和 dashboard 分享给社区？给我们写封邮件到* *[stories@grafana.com](mailto:stories@grafana.com)**。*
 

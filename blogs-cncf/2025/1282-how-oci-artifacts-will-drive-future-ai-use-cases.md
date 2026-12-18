@@ -55,8 +55,7 @@ CNCF ModelPack 规范构建在 OCI artifact 之上，目标是标准化 AI 模�
 
 下图是模型从 registry 一路到容器文件系统的路径：
 
-{{< figure src="/images/posts/cncf/1282-how-oci-artifacts-will-drive-future-ai-use-cases/01-artifact-path.svg"
-    caption="模型以 OCI artifact 形式推送到 registry；Pod 引用 Image Volume，CRI-O 负责把 artifact 层落盘并挂载为只读卷，最终在容器内以文件系统路径出现，无需在镜像里预先烘焙模型。" >}}
+![模型以 OCI artifact 形式推送到 registry；Pod 引用 Image Volume，CRI-O 负责把 artifact 层落盘并挂载为只读卷，最终在容器内以文件系统路径出现，无需在镜像里预先烘焙模型。](/images/posts/cncf/1282-how-oci-artifacts-will-drive-future-ai-use-cases/01-artifact-path.svg)
 
 ModelPack 生态中的 [modctl](https://github.com/modelpack/modctl) 这类工具提供了 CLI 接口，用来有效管理这些模型与层。
 

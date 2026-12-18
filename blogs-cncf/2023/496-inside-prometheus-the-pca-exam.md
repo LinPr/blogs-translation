@@ -28,8 +28,7 @@ Prometheus 是 [CNCF 中开发迭代最快的项目之一](https://github.com/cn
 
 Prometheus 是一套开源的、基于指标的监控与告警栈。它提供了用于构建完整监控流水线的库与服务器组件：跟踪并暴露指标、采集并存储指标，然后用强大的查询语言 PromQL 查询这些指标，用于告警、仪表盘、临时排查等场景。
 
-{{< figure src="/images/posts/cncf/496-inside-prometheus-the-pca-exam/01-metrics-pipeline.svg"
-    caption="Prometheus 的监控流水线：应用侧暴露指标，server 主动 pull 抓取并写入本地 TSDB，再由 PromQL 查询结果驱动告警、仪表盘与临时排查。PCA 的考点基本分布在这五段上。" >}}
+![Prometheus 的监控流水线：应用侧暴露指标，server 主动 pull 抓取并写入本地 TSDB，再由 PromQL 查询结果驱动告警、仪表盘与临时排查。PCA 的考点基本分布在这五段上。](/images/posts/cncf/496-inside-prometheus-the-pca-exam/01-metrics-pipeline.svg)
 
 今天，Prometheus 已经成为开源指标监控与告警的事实标准，在整个 IT 行业中你都能看到它的广泛采用。
 

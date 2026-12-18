@@ -23,20 +23,19 @@
 
 面向未来的智慧城市，监控燃油、水位这类基础设施指标对优化运营至关重要。[Fuelics PC](https://www.fuelics.com/) 设计并部署电池供电的窄带 IoT（NB-IoT）传感器，在边缘侧监测燃油、水、垃圾乃至停车位容量，然后把数据传到云端，便于查看与监控。
 
-在最近一场 GrafanaCONline 2022 演讲[「用 Grafana 与 Grafana Loki 监控电池供电的 NB-IoT 传感器」](/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)（现已[可点播观看](/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)）中，Fuelics 合伙人兼云与平台负责人 Ioannis Nikolau 与运维工程师 Marios Klavdianos 分享了他们的团队如何用 Grafana Loki 汇集来自 NB-IoT 传感器的可观测性数据，并用 Grafana dashboard 把这些数据、以及面向客户的测量洞察可视化出来。
+在最近一场 GrafanaCONline 2022 演讲[「用 Grafana 与 Grafana Loki 监控电池供电的 NB-IoT 传感器」](https://grafana.com/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)（现已[可点播观看](https://grafana.com/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)）中，Fuelics 合伙人兼云与平台负责人 Ioannis Nikolau 与运维工程师 Marios Klavdianos 分享了他们的团队如何用 Grafana Loki 汇集来自 NB-IoT 传感器的可观测性数据，并用 Grafana dashboard 把这些数据、以及面向客户的测量洞察可视化出来。
 
 ### 用 Grafana Loki 取回 IoT 可观测性数据
 
 Fuelics 的传感器在边缘提供可靠、灵活的数据采集能力。它们可以部署在难以接近或没有供电的区域——比如沙漠里的一个油罐，或者地下井里的水位记录仪。除了采集每台传感器的测量数据，这支位于希腊的团队还采集用于监控设备健康、网络状态与测量过程的数据。「这是我们必须掌握的关键信息，用来监控设备；在一次智慧城市部署中，这类设备的数量可能多达数千台，」Nikolau 说。
 
-数据在传感器内被捕获，由固件处理，再通过窄带网络送到云端。「我们想找一种与部署方式无关的办法来汇集所有这些信息，主要目的是可观测性，同时还要保留能支撑我们所有项目业务需求的灵活性，」Nikolau 说。这把他们引向了 [Grafana Loki](/oss/loki/?pg=blog&plcmt=body-txt)。
+数据在传感器内被捕获，由固件处理，再通过窄带网络送到云端。「我们想找一种与部署方式无关的办法来汇集所有这些信息，主要目的是可观测性，同时还要保留能支撑我们所有项目业务需求的灵活性，」Nikolau 说。这把他们引向了 [Grafana Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt)。
 
-借助 Grafana Loki 的 pipeline，Fuelics 团队可以在数据从边缘传向云端的过程中解析每台传感器产生的日志。这个过程高度异步，因此他们利用了 Grafana Loki 可以调整数据时间戳的能力，确保数据按正确的时间序列顺序写入。为了优化数据存储，他们在解析时使用尽可能低的 cardinality，只把数据流必需的信息纳入进来。「而在 [Grafana dashboard](/blog/2022/06/06/grafana-dashboards-a-complete-guide-to-all-the-different-types-you-can-build/?pg=blog&plcmt=body-txt) 这一层，我们大量使用正则表达式和 transformation 来构造 dashboard 可视化所需的结构，」Nikolau 说。
+借助 Grafana Loki 的 pipeline，Fuelics 团队可以在数据从边缘传向云端的过程中解析每台传感器产生的日志。这个过程高度异步，因此他们利用了 Grafana Loki 可以调整数据时间戳的能力，确保数据按正确的时间序列顺序写入。为了优化数据存储，他们在解析时使用尽可能低的 cardinality，只把数据流必需的信息纳入进来。「而在 [Grafana dashboard](https://grafana.com/blog/2022/06/06/grafana-dashboards-a-complete-guide-to-all-the-different-types-you-can-build/?pg=blog&plcmt=body-txt) 这一层，我们大量使用正则表达式和 transformation 来构造 dashboard 可视化所需的结构，」Nikolau 说。
 
 下图是这条链路：传感器负责产生与处理数据，Loki 在数据入云的过程中完成解析与时间戳校正，dashboard 再做结构转换与呈现。
 
-{{< figure src="/images/posts/grafana/984-monitoring-smart-city-iot-devices-with-grafana-and-grafana-loki-inside-the-fuelics-observability-stack/01-data-flow.svg"
-    caption="Fuelics 的数据流：NB-IoT 传感器在边缘采集并预处理，经窄带网络上云后进入 Loki pipeline，在那里解析字段、校正时间戳并按低 cardinality 归入数据流，最后由 Grafana dashboard 用正则与 transformation 重塑结构。" >}}
+![Fuelics 的数据流：NB-IoT 传感器在边缘采集并预处理，经窄带网络上云后进入 Loki pipeline，在那里解析字段、校正时间戳并按低 cardinality 归入数据流，最后由 Grafana dashboard 用正则与 transformation 重塑结构。](/images/posts/grafana/984-monitoring-smart-city-iot-devices-with-grafana-and-grafana-loki-inside-the-fuelics-observability-stack/01-data-flow.svg)
 
 这一切让团队能够高效地从边缘数千台传感器汇集可观测性数据，并把它们汇聚到云中，通过 Grafana dashboard 可视化。
 
@@ -44,13 +43,13 @@ Fuelics 的传感器在边缘提供可靠、灵活的数据采集能力。它们
 
 ### 用 Grafana dashboard 统一可观测性数据
 
-Fuelics 团队使用各式各样的 [Grafana dashboard](/grafana/dashboards/?pg=blog&plcmt=body-txt) 来可视化测量值、跟踪电池寿命与容量这类设备指标，并交叉核对事件，以确保准确性并监控传感器健康。
+Fuelics 团队使用各式各样的 [Grafana dashboard](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt) 来可视化测量值、跟踪电池寿命与容量这类设备指标，并交叉核对事件，以确保准确性并监控传感器健康。
 
 这些 Grafana dashboard 最有价值的能力之一，是可以在 panel 之间交叉关联事件。举例来说，如果运动检测告警 panel 出现尖峰，他们可以把这条信息与燃油液位这样的另一个数据点关联起来，从而确认油罐确实被重新加注过。「我们就是这样在数据被发送到 web 应用、供客户查看之前，复核校准参数是否被正确实施、测量是否准确的，」Klavdianos 说。
 
 因为能通过 Grafana Loki 采集到如此多的数据，每个 dashboard 都能为单台传感器展示 7 天时间窗口内的许多数据点。随后数据会被简化，通过一个 web 应用分享给客户，提供准确的测量值以及关于所跟踪资源的洞察。Klavdianos 说，Grafana「是我们频繁检查测量正确性、准确性以及总体监控每台传感器行为的一个非常有用的方式」。
 
-*[观看完整场次](/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)，了解 Fuelics 如何用 Grafana dashboard 管理大规模传感器部署。我们 [GrafanaCONline 2022](/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可点播观看。*
+*[观看完整场次](https://grafana.com/go/grafanaconline/2022/monitoring-battery-operated-nbiot-sensors-use-case/?pg=blog&plcmt=body-txt)，了解 Fuelics 如何用 Grafana dashboard 管理大规模传感器部署。我们 [GrafanaCONline 2022](https://grafana.com/about/events/grafanacon/2022/?pg=blog&plcmt=body-txt) 的所有场次现在都可点播观看。*
 
 ---
 

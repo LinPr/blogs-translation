@@ -97,8 +97,8 @@ Kubernetes 贡献社区每周都会通过 Google Hangouts 线上聚会。我们�
 
 `kubectl` 只与 apiserver 通信，不直接连节点；apiserver 承担了鉴权与路由，把字节流转发给正确的 kubelet。这也是后来“所有访问都必须经过 apiserver”这一安全模型的雏形。
 
-- [←上一篇](/blog/2015/03/kubernetes-gathering-videos/)
-- [下一篇→](/blog/2015/03/participate-in-kubernetes-user/)
+- [←上一篇](https://kubernetes.io/blog/2015/03/kubernetes-gathering-videos/)
+- [下一篇→](https://kubernetes.io/blog/2015/03/participate-in-kubernetes-user/)
 
 最后修改于 2026 年 1 月 3 日下午 2:37（PST）：[重新整理 2015 年博客内容（147a2ceb45）](https://github.com/kubernetes/website/commit/147a2ceb45a632c08658a21ed2c88bd077cf099c)
 

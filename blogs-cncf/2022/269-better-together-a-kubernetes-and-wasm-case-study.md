@@ -145,8 +145,7 @@ Published link (MBCFOPM6JW2APJLXJD3Z5O4CN7CPYJ2B4FTKLJUR5YR5MITIU7HD3WD5) <-> (V
 
 这条 link 会自动在 8080 端口上创建一个 Kubernetes Service：
 
-{{< figure src="/images/posts/cncf/269-better-together-a-kubernetes-and-wasm-case-study/01-wasmcloud-in-k8s.svg"
-    caption="wasmCloud host 以 Deployment 跑在目标命名空间里：httpserver provider 接住 Service 转来的流量，经 link 交给 echo actor；service_applier 通过 applier provider 调 kube-apiserver，把 Service 建出来。" >}}
+![wasmCloud host 以 Deployment 跑在目标命名空间里：httpserver provider 接住 Service 转来的流量，经 link 交给 echo actor；service_applier 通过 applier provider 调 kube-apiserver，把 Service 建出来。](/images/posts/cncf/269-better-together-a-kubernetes-and-wasm-case-study/01-wasmcloud-in-k8s.svg)
 
 ```
 $ kubectl get svc

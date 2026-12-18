@@ -48,7 +48,7 @@ OpenYurt 在云服务器上用一个集中的 Kubernetes 控制面来管理多�
 
 整体工作流如下图所示。
 
-{{< figure src="/images/posts/cncf/181-wasmedge-and-openyurt-bring-cloud-computing-to-the-edge/01-stack.svg" caption="边缘节点的运行时栈：kubelet 通过 CRI 调 containerd，containerd 用 crun 这个 runtime，crun 加载 WasmEdge 执行 .wasm，OpenYurt 的 YurtHub 则在节点与云端 apiserver 之间做流量代理。" >}}
+![边缘节点的运行时栈：kubelet 通过 CRI 调 containerd，containerd 用 crun 这个 runtime，crun 加载 WasmEdge 执行 .wasm，OpenYurt 的 YurtHub 则在节点与云端 apiserver 之间做流量代理。](/images/posts/cncf/181-wasmedge-and-openyurt-bring-cloud-computing-to-the-edge/01-stack.svg)
 
 本文余下部分会覆盖在 OpenYurt 中运行 WasmEdge 应用所需的整套工具链安装与配置步骤。
 

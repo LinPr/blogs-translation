@@ -20,7 +20,7 @@
 
 ---
 
-[Grafana Agent](/docs/grafana-cloud/agent/) 团队很高兴地宣布，Grafana Agent [0.14.0-rc2](https://github.com/grafana/agent/releases/tag/v0.14.0-rc.2) 带来了改进后的 Windows 支持。
+[Grafana Agent](https://grafana.com/docs/grafana-cloud/agent/) 团队很高兴地宣布，Grafana Agent [0.14.0-rc2](https://github.com/grafana/agent/releases/tag/v0.14.0-rc.2) 带来了改进后的 Windows 支持。
 
 ## 从这里开始
 

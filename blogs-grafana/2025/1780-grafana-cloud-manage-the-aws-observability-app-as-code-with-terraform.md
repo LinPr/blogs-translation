@@ -23,7 +23,7 @@
 
 现在换用 Terraform 想象一下。你用简单、清晰的格式写下你希望 AWS 服务如何配置——就像写一份食谱。这份"食谱"被保存并追踪，所以你总能知道改了什么、什么时候改的。如果出了问题，你可以轻松回到之前的版本。新建监控配置变得快速且自动，确保每次结果都一致。
 
-用代码管理你的 [AWS Observability](/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/?pg=blog&plcmt=body-txt) 应用，会让你在规模增长时顺利、可靠得多，本文就展示怎么做。
+用代码管理你的 [AWS Observability](https://grafana.com/docs/grafana-cloud/monitor-infrastructure/monitor-cloud-provider/aws/?pg=blog&plcmt=body-txt) 应用，会让你在规模增长时顺利、可靠得多，本文就展示怎么做。
 
 ### 用 Terraform 管理 Grafana Cloud 中的 AWS 配置
 

@@ -230,7 +230,7 @@ ClickHouse 完整的摄入服务成本为 **$28.69**。Redshift 建模的准备�
 
 现在我们沿着原始数据与汇总进入查询服务。
 
-{{< figure src="/images/posts/clickhouse/blog-0372-clickhouse-vs-redshift-serverless-real-time-performance-per-dollar/01-flow.svg" caption="两条让新数据可查的路径：ClickHouse 在插入路径上同时完成排序与增量预聚合，Redshift 则要经过流式视图、后台排序和独立的 MV 刷新三个阶段。" >}}
+![两条让新数据可查的路径：ClickHouse 在插入路径上同时完成排序与增量预聚合，Redshift 则要经过流式视图、后台排序和独立的 MV 刷新三个阶段。](/images/posts/clickhouse/blog-0372-clickhouse-vs-redshift-serverless-real-time-performance-per-dollar/01-flow.svg)
 
 ## ClickHouse Cloud 如何提供查询
 

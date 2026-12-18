@@ -457,7 +457,7 @@ read_rows:      2.17 million
 projections:    ['default.prj_oby_town_price']
 ```
 
-{{< figure src="/images/posts/clickhouse/blog-0263-clickhouse-faster-queries-with-projections-and-primary-indexes/01-flow.svg" caption="projection 的取舍：隐藏表提供了新的行序与增量聚合，但 optimize_read_in_order 不作用于 projection，所以走 prj_oby_town_price 时仍要读 217 万行——比全表扫描的 2764 万行好，却不如专用表只读 8.19 万行。" >}}
+![projection 的取舍：隐藏表提供了新的行序与增量聚合，但 optimize_read_in_order 不作用于 projection，所以走 prj_oby_town_price 时仍要读 217 万行——比全表扫描的 2764 万行好，却不如专用表只读 8.19 万行。](/images/posts/clickhouse/blog-0263-clickhouse-faster-queries-with-projections-and-primary-indexes/01-flow.svg)
 
 ## 提高查询处理并行度
 

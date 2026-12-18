@@ -67,7 +67,7 @@
 
 （原文此处用可折叠的 `<details>` 组件承载上面这份流程清单，译文改为普通有序列表。）
 
-{{< figure src="/images/posts/clickhouse/blog-0527-how-i-hunt-for-vulnerabilities-with-ai/01-flow.svg" caption="作者的实际路径：先划定范围与降噪，再由 agent 提假设、人来追问，只有通过人工分诊与本地低权限复现的假设才进入上报；其余归档后回到 Step 1。" >}}
+![作者的实际路径：先划定范围与降噪，再由 agent 提假设、人来追问，只有通过人工分诊与本地低权限复现的假设才进入上报；其余归档后回到 Step 1。](/images/posts/clickhouse/blog-0527-how-i-hunt-for-vulnerabilities-with-ai/01-flow.svg)
 
 ## 示例
 

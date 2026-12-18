@@ -54,8 +54,7 @@
 
 下图示意这条链路——信号只是原料，产出答案的是关联与行动：
 
-{{< figure src="/images/posts/cncf/857-your-guide-to-observability-engineering-in-2024/01-signals.svg"
-    caption="可观测性工程的实际链路：三类信号采集后必须按同一时间窗与同一实体关联，才能把「异常」定位为可行动的结论。" >}}
+![可观测性工程的实际链路：三类信号采集后必须按同一时间窗与同一实体关联，才能把「异常」定位为可行动的结论。](/images/posts/cncf/857-your-guide-to-observability-engineering-in-2024/01-signals.svg)
 
 > 💡 **译注**：为什么强调「关联」而不是「三件套齐全」？因为三类信号各自孤立时只能分别回答局部问题：metrics 告诉你「指标变了」，logs 告诉你「某个组件报了错」，traces 告诉你「这条请求慢在哪一跳」。只有当它们能通过 trace_id、资源标签、时间窗对齐到同一个实体上，你才能把「变了」变成「因为谁变了」。这也是 OpenTelemetry 把 Resource 与 context propagation 放在规范核心位置的原因——关联能力必须在采集阶段就设计进去，事后拼接成本极高。
 

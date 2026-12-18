@@ -103,8 +103,7 @@ EndpointSlice 的一个关键目标是让 Kubernetes Service 具备更好的可�
 | 每个资源的大小 | *20k \* const = ~2.0 MB* | *100 \* const = ~10 kB* |
 | 传输的 watch 事件数据量 | *~2.0MB \* 5k = 10GB* | *~10kB \* 5k = 50MB* |
 
-{{< figure src="/images/posts/kubernetes/297-kubernetes-1-16-release-announcement/01-endpoints-comparison.svg"
-    caption="同一 Service 规模下的广播量对比：Endpoints 每次变化都要把整份大对象推给每个节点，EndpointSlice 只推被改动的那一片（默认 100 个端点），量级差约 100 倍。" >}}
+![同一 Service 规模下的广播量对比：Endpoints 每次变化都要把整份大对象推给每个节点，EndpointSlice 只推被改动的那一片（默认 100 个端点），量级差约 100 倍。](/images/posts/kubernetes/297-kubernetes-1-16-release-announcement/01-endpoints-comparison.svg)
 
 #### 提供更好的可扩展性
 

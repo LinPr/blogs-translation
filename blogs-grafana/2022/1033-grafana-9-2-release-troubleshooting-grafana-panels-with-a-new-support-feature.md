@@ -20,13 +20,13 @@
 
 ---
 
-你在 Grafana dashboard 里做 panel 时踩过坑吗？为了帮你解决这类问题，目前针对 [Grafana](/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise](/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 的支持流程往往要来回好几轮、反复向你索要更多信息。这个过程很慢，对用户和支持团队都是折磨；而且在拿不到相似数据的情况下，问题本身就很难复现。
+你在 Grafana dashboard 里做 panel 时踩过坑吗？为了帮你解决这类问题，目前针对 [Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt)、[Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 和 [Grafana Enterprise](https://grafana.com/products/enterprise/grafana/?pg=blog&plcmt=body-txt) 的支持流程往往要来回好几轮、反复向你索要更多信息。这个过程很慢，对用户和支持团队都是折磨；而且在拿不到相似数据的情况下，问题本身就很难复现。
 
-在 [Grafana 9.2 发布](/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text)里，我们引入了[新的面板帮助功能](/docs/grafana/latest/troubleshooting/send-panel-to-grafana-support/?pg=blog&plcmt=body-txt)，目的是让 dashboard 编辑者能更清楚地把问题说给支持团队听。现在，当你的任何可视化出现问题时，可以把面板的 JSON 模型发给 Grafana Labs 技术支持并请求协助。你发出的面板包含查询响应数据（敏感数据已随机化！）和全部可视化设置。这能消除排查面板问题时的一部分摩擦。
+在 [Grafana 9.2 发布](https://grafana.com/blog/2022/10/11/grafana-9.2-release-new-grafana-panel-help-options-grafana-oauth-updates-simplified-variable-editor-for-grafana-loki-and-more/?pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text)里，我们引入了[新的面板帮助功能](https://grafana.com/docs/grafana/latest/troubleshooting/send-panel-to-grafana-support/?pg=blog&plcmt=body-txt)，目的是让 dashboard 编辑者能更清楚地把问题说给支持团队听。现在，当你的任何可视化出现问题时，可以把面板的 JSON 模型发给 Grafana Labs 技术支持并请求协助。你发出的面板包含查询响应数据（敏感数据已随机化！）和全部可视化设置。这能消除排查面板问题时的一部分摩擦。
 
 ## Grafana 面板：在 Grafana 9.2 中如何求助
 
-进入 **Panel menu** > **More**，会看到一个新增的 **Get help** 菜单项。点开后会启动一个向导，生成可以发给支持团队的数据快照——既可以作为 GitHub issue 提交，也可以通过 Grafana 的帮助系统发送（工单可通过 [Grafana portal](/auth/sign-in/?pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text) 提交，或发到 [support@grafana.com](mailto:support@grafana.com)），从而更好地沟通任何面板问题。
+进入 **Panel menu** > **More**，会看到一个新增的 **Get help** 菜单项。点开后会启动一个向导，生成可以发给支持团队的数据快照——既可以作为 GitHub issue 提交，也可以通过 Grafana 的帮助系统发送（工单可通过 [Grafana portal](https://grafana.com/auth/sign-in/?pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text) 提交，或发到 [support@grafana.com](mailto:support@grafana.com)），从而更好地沟通任何面板问题。
 
 这个向导会生成一个独立的 Grafana dashboard，里面包含全部原始数据、一些概览信息，但最重要的是出问题那一刻的结构长什么样、配置是什么。你也可以把快照下载下来，附在求助 issue 里。对于带复杂 transformation 的复杂面板，这些快照还会同时提供变换前和变换后的数据。
 
@@ -36,13 +36,13 @@
 
 ## 了解更多 Grafana 9.2
 
-关于 Grafana 9.2 的完整新特性列表，请查看 [Grafana 文档](/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md)，或 [What's New in Grafana 9.2 文档](/docs/grafana/latest/whatsnew/whats-new-in-v9-2/?pg=blog&plcmt=body-txt)。
+关于 Grafana 9.2 的完整新特性列表，请查看 [Grafana 文档](https://grafana.com/docs/grafana/latest/?pg=blog&plcmt=body-txt)、[changelog](https://github.com/grafana/grafana/blob/master/CHANGELOG.md)，或 [What's New in Grafana 9.2 文档](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v9-2/?pg=blog&plcmt=body-txt)。
 
 也欢迎到 [Grafana Labs 社区论坛](https://community.grafana.com/?pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text)讨论这些新特性、新工作流，或者聊聊怎么把这些变化用到你的 dashboard、查询和可视化里。
 
-如果你是第一次接触 Grafana，可以点播我们免费的「[Getting started with Grafana](/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)」网络研讨会。
+如果你是第一次接触 Grafana，可以点播我们免费的「[Getting started with Grafana](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=blog&plcmt=body-txt)」网络研讨会。
 
-*你现在就可以[下载 Grafana 9.2](/grafana/download?utm_source=blog&utm_campaign=v92&pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text)，或者在 [Grafana Cloud](/get/?utm_source=blog&utm_campaign=v92&pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text) 上试用 Grafana 9.2——它有慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！升级安装的更多信息请参考[升级 Grafana 文档](/docs/grafana/latest/setup-grafana/upgrade-grafana/?pg=blog&plcmt=body-txt)。*
+*你现在就可以[下载 Grafana 9.2](https://grafana.com/grafana/download?utm_source=blog&utm_campaign=v92&pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text)，或者在 [Grafana Cloud](https://grafana.com/get/?utm_source=blog&utm_campaign=v92&pg=grafana-9-2-release-troubleshooting-grafana-panels-with-a-new-support-feature&plcmt=in-text) 上试用 Grafana 9.2——它有慷慨的永久免费额度，也有适配各种场景的付费方案。[立即免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=body-txt)！升级安装的更多信息请参考[升级 Grafana 文档](https://grafana.com/docs/grafana/latest/setup-grafana/upgrade-grafana/?pg=blog&plcmt=body-txt)。*
 
 ---
 

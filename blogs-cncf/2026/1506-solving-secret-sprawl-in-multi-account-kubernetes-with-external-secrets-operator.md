@@ -57,8 +57,7 @@ ESO 的优势之一是它的 provider 无关设计。该 operator 支持众多�
 
 下图是这条同步链路：
 
-{{< figure src="/images/posts/cncf/1506-solving-secret-sprawl-in-multi-account-kubernetes-with-external-secrets-operator/01-eso-sync.svg"
-    caption="跨账号同步模型：Bitwarden 里只维护一份共享密钥，每个独立 AWS 账号下的 ESO 按 refreshInterval 拉取并生成同名的本地 Secret，轮换只在源头发生一次。" >}}
+![跨账号同步模型：Bitwarden 里只维护一份共享密钥，每个独立 AWS 账号下的 ESO 按 refreshInterval 拉取并生成同名的本地 Secret，轮换只在源头发生一次。](/images/posts/cncf/1506-solving-secret-sprawl-in-multi-account-kubernetes-with-external-secrets-operator/01-eso-sync.svg)
 
 当创建一个 `ExternalSecret` 资源时，ESO 会从外部 provider 取回被引用的密钥，并创建或更新对应的 Kubernetes Secret。调节循环会持续检查更新，并按配置的刷新间隔同步变更。
 

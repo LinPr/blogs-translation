@@ -21,17 +21,19 @@
 
 ---
 
-PromQL 是 [Prometheus](https://prometheus.io/) 自带的查询语言。除了 PromQL，[Prometheus](/oss/prometheus/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 还提供一个 scraper（从实例上抓取指标，任何暴露指标的应用程序都算实例）和一个时序数据库（TSDB），后者负责把这些指标随时间存下来。
+PromQL 是 [Prometheus](https://prometheus.io/) 自带的查询语言。除了 PromQL，[Prometheus](https://grafana.com/oss/prometheus/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 还提供一个 scraper（从实例上抓取指标，任何暴露指标的应用程序都算实例）和一个时序数据库（TSDB），后者负责把这些指标随时间存下来。
 
 这篇 PromQL 入门会尽量脱离具体工具、也脱离 Prometheus 里与 PromQL 无关的部分，专注语言本身的特性。
 
-推荐先读 Ivana Huckova 的博客 [How to explore Prometheus with easy 'Hello World' projects](/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text)，里面有不少把指标源、数据库和 Grafana 串起来跑通的小技巧与链接。另外我们在 [Grafana 9](/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 里引入了 [Prometheus query builder](/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text)，简单和复杂的 Prometheus 查询都能点出来，不需要 PromQL 经验。
+推荐先读 Ivana Huckova 的博客 [How to explore Prometheus with easy 'Hello World' projects](https://grafana.com/blog/2019/12/04/how-to-explore-prometheus-with-easy-hello-world-projects/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text)，里面有不少把指标源、数据库和 Grafana 串起来跑通的小技巧与链接。另外我们在 [Grafana 9](https://grafana.com/blog/2022/06/14/grafana-9.0-release-oss-and-cloud-features/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 里引入了 [Prometheus query builder](https://grafana.com/blog/2022/07/18/new-in-grafana-9-the-prometheus-query-builder-makes-writing-promql-queries-easier/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text)，简单和复杂的 Prometheus 查询都能点出来，不需要 PromQL 经验。
 
-你也可以用 [Grafana Cloud](/products/cloud/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 在几分钟内把 Prometheus 跑起来。我们提供了新的免费与付费方案，覆盖各种使用场景——[现在免费注册](/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
+你也可以用 [Grafana Cloud](https://grafana.com/products/cloud/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 在几分钟内把 Prometheus 跑起来。我们提供了新的免费与付费方案，覆盖各种使用场景——[现在免费注册](https://grafana.com/auth/sign-up/create-user?pg=blog&plcmt=in-text)。
 
 作为本篇的补充材料，可以看 PromCon EU 2019 上 Ian Billett 的精彩演讲录音：[PromQL for Mere Mortals](https://www.youtube.com/watch?v=hTjHuoWxsks)。如果你想要一份 PromQL 速查表，可以看 Timber 的 [PromQL for Humans](https://timber.io/blog/promql-for-humans/) 或 PromLabs 的 [PromQL Cheat Sheet](https://promlabs.com/promql-cheat-sheet/)。
 
 ## 数据类型
+
+![scalar、instant vector、range vector 三者的关系](/images/posts/grafana/341-introduction-to-promql-the-prometheus-query-language/02-data-types.svg)
 
 Prometheus 用三种数据类型表示指标：scalar（标量）、instant vector（瞬时向量）和 range vector（区间向量）。Prometheus 最基础的数据类型是 scalar——它表示一个浮点值，例如 0、18.12、1000000。Prometheus 里所有计算都是浮点运算。
 
@@ -43,7 +45,7 @@ Prometheus 用三种数据类型表示指标：scalar（标量）、instant vect
 
 > 💡 **译注**：这里说的「不能直接画图」不是工具懒得支持，而是因为一条曲线的每个点都必须是某个时刻的单个值。看板的 range query 实际做法是按 step 把表达式在每个时间点各求值一次，再把结果连起来——每次求值拿到的都是 instant vector。range vector 是「一个时刻到另一个时刻之间的全部原始样本」，形状和曲线对不上；更重要的是，Prometheus 抓取有间隔、样本会抖动，直接拿原始样本连线画出来是锯齿而不是趋势，所以必须先让 `rate` 一类函数在窗口内做一次折叠。
 
-{{< figure src="/images/posts/grafana/341-introduction-to-promql-the-prometheus-query-language/02-data-types.svg" caption="一条查询的折叠路径：TSDB 里的原始样本先按标签选出 instant vector，加上 `[1h]` 变成 range vector，再被 `rate`/`delta` 折叠回单值的 instant vector 才能绘图。" >}}
+![一条查询的折叠路径：TSDB 里的原始样本先按标签选出 instant vector，加上 `\[1h\]` 变成 range vector，再被 `rate`/`delta` 折叠回单值的 instant vector 才能绘图。](/images/posts/grafana/341-introduction-to-promql-the-prometheus-query-language/02-data-types.svg)
 
 ## 标签
 
@@ -85,7 +87,7 @@ race_duration_seconds_count 11
 race_duration_seconds_sum 511200
 ```
 
-有了统一的 histogram 存储约定，Prometheus 才能提供 `histogram_quantile` 这样的函数（计算 histogram 的分位数——细节稍后展开），外部工具如 Grafana 也能识别这种格式并提供 histogram 相关功能。由于 histogram「只是」一组 counter，它并没有给 [Prometheus](/oss/prometheus/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 整体增加多少复杂度。
+有了统一的 histogram 存储约定，Prometheus 才能提供 `histogram_quantile` 这样的函数（计算 histogram 的分位数——细节稍后展开），外部工具如 Grafana 也能识别这种格式并提供 histogram 相关功能。由于 histogram「只是」一组 counter，它并没有给 [Prometheus](https://grafana.com/oss/prometheus/?pg=introduction-to-promql-the-prometheus-query-language&plcmt=in-text) 整体增加多少复杂度。
 
 使用 histogram 时，理解 bucket 的工作方式、理解「超过最大桶的值一律记作大于最大桶」这一点，有助于你判断 histogram 能给你什么精度，进而判断一次计算能得到什么精度。
 
@@ -103,7 +105,7 @@ race_duration_seconds_sum 511200
 
 下图是 histogram 在存储层的三个组成部分：
 
-{{< figure src="/images/posts/grafana/341-introduction-to-promql-the-prometheus-query-language/01-histogram.svg" caption="Histogram 不是一个新数据类型，而是一组共享前缀的 counter：`_count` 记总数、`_sum` 记总和、`_bucket{le=…}` 记累积分布，三者靠 `le` 标签串成一条可插值的分布。" >}}
+![Histogram 不是一个新数据类型，而是一组共享前缀的 counter：`_count` 记总数、`_sum` 记总和、`_bucket{le=…}` 记累积分布，三者靠 `le` 标签串成一条可插值的分布。](/images/posts/grafana/341-introduction-to-promql-the-prometheus-query-language/01-histogram.svg)
 
 ## 函数与运算符
 

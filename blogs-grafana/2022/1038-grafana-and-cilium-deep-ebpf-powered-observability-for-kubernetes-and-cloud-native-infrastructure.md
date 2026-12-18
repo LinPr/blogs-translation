@@ -22,11 +22,11 @@
 
 *Isovalent 联合创始人兼 CEO Dan Wendlandt 长期参与并领导开源社区。Dan 曾帮助启动并主导 Nicira 的社区与产品策略——这家公司打造了 Open vSwitch（OVS），推动了软件定义网络运动，Nicira 被收购后成为 VMware NSX 的基础。Dan 与 Linux 内核开发者、Cilium 联合创造者 Thomas Graf 共同创办了 Isovalent，他们的信念是：eBPF 是那项关键创新，能让 Linux 网络与安全跨入微服务与 Kubernetes 时代。*
 
-今天，Grafana Labs [宣布与 Isovalent 达成战略合作](/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)。Isovalent 是 Cilium 的创造者，这次合作要解决的问题是：让平台团队和应用团队能够借助 Grafana 开源可观测性栈，深入理解运行在 Kubernetes 上的应用在连接性、安全性和性能方面的表现。Grafana Labs 近期参与了 [Isovalent 的 B 轮融资](https://www.prnewswire.com/news-releases/isovalent-raises-40m-series-b-as-cilium-and-ebpf-transform-cloud-native-service-connectivity-and-security-301619134.html)，由此启动了一系列联合工程计划，我们很乐意分享为什么决定合作，以及这项协作的一些早期成果。
+今天，Grafana Labs [宣布与 Isovalent 达成战略合作](https://grafana.com/about/press/2022/10/24/grafana-labs-partners-with-isovalent-to-bring-best-in-class-grafana-observability-to-ciliums-service-connectivity-on-kubernetes/?pg=blog&plcmt=body-txt)。Isovalent 是 Cilium 的创造者，这次合作要解决的问题是：让平台团队和应用团队能够借助 Grafana 开源可观测性栈，深入理解运行在 Kubernetes 上的应用在连接性、安全性和性能方面的表现。Grafana Labs 近期参与了 [Isovalent 的 B 轮融资](https://www.prnewswire.com/news-releases/isovalent-raises-40m-series-b-as-cilium-and-ebpf-transform-cloud-native-service-connectivity-and-security-301619134.html)，由此启动了一系列联合工程计划，我们很乐意分享为什么决定合作，以及这项协作的一些早期成果。
 
 两家公司有一个共同信念：在 API 驱动的现代应用时代，连接性可观测性至关重要；同时，建设繁荣的开源社区，才能更有效地与最终用户和生态伙伴互动、向他们学习。
 
-本文聚焦于一个具体问题：观测云原生应用之间连接的健康状况与性能。我们会讲讲为什么为现代云原生工作负载获得丰富的连接性可观测性历来极其困难，以及 eBPF——这项由 Isovalent 团队主导的 Linux 内核创新——如何带来了根本性更好的方法。我们还会讲 [eBPF 驱动的 Cilium 项目](https://github.com/cilium/cilium) 如何成为 [Kubernetes 环境](/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 内安全、可观测连接的新事实标准，并深入几个具体例子，说明把 Cilium 丰富的连接性可观测性数据与 Grafana Labs 的 LGTM（[Loki](/oss/loki/?pg=blog&plcmt=body-txt) 做日志、[Grafana](/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 做追踪、[Mimir](/oss/mimir/?pg=blog&plcmt=body-txt) 做指标）开源可观测性栈结合起来，对应用所有者和 Kubernetes 平台团队而言，在能力和简洁性上都是重大进步。我们开始吧！
+本文聚焦于一个具体问题：观测云原生应用之间连接的健康状况与性能。我们会讲讲为什么为现代云原生工作负载获得丰富的连接性可观测性历来极其困难，以及 eBPF——这项由 Isovalent 团队主导的 Linux 内核创新——如何带来了根本性更好的方法。我们还会讲 [eBPF 驱动的 Cilium 项目](https://github.com/cilium/cilium) 如何成为 [Kubernetes 环境](https://grafana.com/solutions/kubernetes/kubernetes-monitoring-introduction/?pg=blog&plcmt=body-txt) 内安全、可观测连接的新事实标准，并深入几个具体例子，说明把 Cilium 丰富的连接性可观测性数据与 Grafana Labs 的 LGTM（[Loki](https://grafana.com/oss/loki/?pg=blog&plcmt=body-txt) 做日志、[Grafana](https://grafana.com/oss/grafana?pg=blog&plcmt=body-txt) 做可视化、[Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 做追踪、[Mimir](https://grafana.com/oss/mimir/?pg=blog&plcmt=body-txt) 做指标）开源可观测性栈结合起来，对应用所有者和 Kubernetes 平台团队而言，在能力和简洁性上都是重大进步。我们开始吧！
 
 ## 问题：Kubernetes 上应用的连接性可观测性
 
@@ -92,12 +92,11 @@ Cilium 没有沿用 iptables 之类的传统内核网络功能，而是用 eBPF 
 
 Cilium 利用 eBPF 确保所有连接性可观测性数据不仅关联 IP 地址，还关联连接两端应用的高层服务身份。而因为 eBPF 工作在 Linux 内核层，这种附加的可观测性既不需要改动应用本身，也不需要重量级、复杂的 sidecar 代理。Cilium 透明地插在现有工作负载之下，随着 Kubernetes 集群增长而水平扩展。
 
-Cilium 会产生一条丰富的、带服务身份的连接性 metric 与事件流，这让 Grafana LGTM 栈或 [Grafana Cloud](/products/cloud/?pg=blog&plcmt=body-txt) 这类后端可观测性系统成为 Cilium 强大连接性可观测能力的天然补充。下面我们用三个具体例子，说明这个组合如何帮助解决 Kubernetes 平台团队与应用团队协作监控、排障连接健康时的常见挑战。
+Cilium 会产生一条丰富的、带服务身份的连接性 metric 与事件流，这让 Grafana LGTM 栈或 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 这类后端可观测性系统成为 Cilium 强大连接性可观测能力的天然补充。下面我们用三个具体例子，说明这个组合如何帮助解决 Kubernetes 平台团队与应用团队协作监控、排障连接健康时的常见挑战。
 
 下图示意数据的走向：Cilium 在内核层采集，按信号类型分流到 LGTM 各组件，最后在 Grafana 里以同一套服务身份标签聚合呈现：
 
-{{< figure src="/images/posts/grafana/1038-grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/01-cilium-lgtm-flow.svg"
-    caption="Cilium 通过 eBPF 在内核层提取网络层与 API 层数据，打上两端 service identity 后分别输出为 metrics、traces 与事件，进入 Mimir/Prometheus、Tempo、Loki，最终在 Grafana 中按同一套标签关联展示。" >}}
+![Cilium 通过 eBPF 在内核层提取网络层与 API 层数据，打上两端 service identity 后分别输出为 metrics、traces 与事件，进入 Mimir/Prometheus、Tempo、Loki，最终在 Grafana 中按同一套标签关联展示。](/images/posts/grafana/1038-grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure/01-cilium-lgtm-flow.svg)
 
 ## 例一：HTTP Golden Signals 指标，无需改应用、无需 sidecar
 
@@ -133,13 +132,13 @@ Isovalent 在商业版中扩展了 Cilium，用内核级可观测性提取可称
 
 上文所述的自动提取的网络层与 API 层可观测性数据，还可以与「通过 HTTP header 传播标准追踪标识」的应用配合，实现多跳网络追踪。
 
-单凭海量 HTTP 追踪数据本身就足以让人淹没。它就像一座「全是针的草堆」，却不告诉你哪根针能帮你解决问题。为缓解这一点，Grafana 支持一个强大的概念——[exemplar](/docs/grafana/latest/fundamentals/exemplars/?pg=grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure&plcmt=in-text)：与指标结合使用时，它能帮你判断哪些 trace 更可能为你观察到的整体趋势提供更细致的线索。
+单凭海量 HTTP 追踪数据本身就足以让人淹没。它就像一座「全是针的草堆」，却不告诉你哪根针能帮你解决问题。为缓解这一点，Grafana 支持一个强大的概念——[exemplar](https://grafana.com/docs/grafana/latest/fundamentals/exemplars/?pg=grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure&plcmt=in-text)：与指标结合使用时，它能帮你判断哪些 trace 更可能为你观察到的整体趋势提供更细致的线索。
 
 > 💡 **译注**：exemplar 是挂在指标时间序列采样点上的一个「例子」——通常是一个 trace ID（外加当时的原始延迟值）。它解决的问题是：指标告诉你「99 分位延迟涨了」，但你不知道是哪类请求涨的。有了 exemplar，你可以直接从那个异常数据点跳到对应的那条 trace，把「指标发现问题」和「追踪定位原因」这两步之间的手工搜索省掉。
 
 例如，回到例一中的同一个应用，设想我们的 `core-api` 服务在升级到新版本之后，请求延迟出现了尖峰。这在下图中可以看到：
 
-图中注意那些小的绿色方块——它们是「`resumes` 服务」与「`core-api`」之间单次 HTTP 请求对应的 Grafana exemplar。点击某个延迟值较高的 exemplar，会弹出一个窗口，提供 **Query with [Tempo](/oss/tempo?pg=grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure&plcmt=in-text)** 的选项——Tempo 是 LGTM 栈中负责查询和可视化追踪的组件。
+图中注意那些小的绿色方块——它们是「`resumes` 服务」与「`core-api`」之间单次 HTTP 请求对应的 Grafana exemplar。点击某个延迟值较高的 exemplar，会弹出一个窗口，提供 **Query with [Tempo](https://grafana.com/oss/tempo?pg=grafana-and-cilium-deep-ebpf-powered-observability-for-kubernetes-and-cloud-native-infrastructure&plcmt=in-text)** 的选项——Tempo 是 LGTM 栈中负责查询和可视化追踪的组件。
 
 点击这个按钮，就会把用户带到 Tempo 中的完整 trace 详情。在这个例子里，详情显示底层的失败与重试很可能是延迟升高的原因。
 

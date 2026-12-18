@@ -371,20 +371,20 @@ rate(http_requests_total{status="500"}[5m])
 
 本文刻意保持在较高高度，好让任何人都能跟完整条弧线而不必读一行 Go。如果你想下沉到真实实现、一个组件一个组件地看，Phuong Le 写了一套很好的系列，深挖每个 VictoriaMetrics 组件的内部：
 
-- [vmagent 如何用聚合、去重等能力快速收集并发送指标](/blog/vmagent-how-it-works/) 与 [vmagent：15 分钟内讲清关键特性](/blog/vmagent-key-features-explained/)——收集并发送我们指标的那个 agent。
-- [当指标遇见 vminsert：一个数据投递的故事](/blog/vminsert-how-it-works/)——摄入网关如何解析、relabel 并把数据路由到存储。
-- [vmstorage 如何处理来自 vminsert 的数据摄入](/blog/vmstorage-how-it-handles-data-ingestion/) 与 [vmstorage 如何处理数据：保留、合并、去重……](/blog/vmstorage-retention-merging-deduplication/)——近距离看写路径、part 与后台合并。
-- [vmstorage 的 IndexDB 如何工作](/blog/vmstorage-how-indexdb-works/)——倒排索引与 TSID 解析的细节。
-- [vmstorage 如何处理来自 vmselect 的查询请求](/blog/vmstorage-how-it-handles-query-requests/) 与 [深入 vmselect：VictoriaMetrics 的查询处理引擎](/blog/vmselect-how-it-works/)——读路径，从 selector 到样本。
+- [vmagent 如何用聚合、去重等能力快速收集并发送指标](https://victoriametrics.com/blog/vmagent-how-it-works/) 与 [vmagent：15 分钟内讲清关键特性](https://victoriametrics.com/blog/vmagent-key-features-explained/)——收集并发送我们指标的那个 agent。
+- [当指标遇见 vminsert：一个数据投递的故事](https://victoriametrics.com/blog/vminsert-how-it-works/)——摄入网关如何解析、relabel 并把数据路由到存储。
+- [vmstorage 如何处理来自 vminsert 的数据摄入](https://victoriametrics.com/blog/vmstorage-how-it-handles-data-ingestion/) 与 [vmstorage 如何处理数据：保留、合并、去重……](https://victoriametrics.com/blog/vmstorage-retention-merging-deduplication/)——近距离看写路径、part 与后台合并。
+- [vmstorage 的 IndexDB 如何工作](https://victoriametrics.com/blog/vmstorage-how-indexdb-works/)——倒排索引与 TSID 解析的细节。
+- [vmstorage 如何处理来自 vmselect 的查询请求](https://victoriametrics.com/blog/vmstorage-how-it-handles-query-requests/) 与 [深入 vmselect：VictoriaMetrics 的查询处理引擎](https://victoriametrics.com/blog/vmselect-how-it-works/)——读路径，从 selector 到样本。
 
 > 💡 **译注**：文中的 **part**、**block** 与**分区（partition）**是三个不同层级：分区按月切分目录（`YYYY_MM`），part 是分区内一个不可变的物理文件集合，block 是 part 内「同一条序列连续若干个样本」这一最小压缩单元。三者关系可以粗略理解为 `分区 ⊃ part ⊃ block ⊃ 样本`。另外，**TSID** 与 **MetricID** 的区别值得留意：MetricID 只保证唯一，TSID 则在编码里前置了 metric/job/instance 三个分组字段，使同组序列在磁盘上相邻——这就是文中「压缩更好、扫描更便宜」的来源。
 
-- [victoriametrics](/blog/tags/victoriametrics/)
-- [metrics](/blog/tags/metrics/)
-- [time series](/blog/tags/time-series/)
-- [storage](/blog/tags/storage/)
-- [observability](/blog/tags/observability/)
-- [open source](/blog/tags/open-source/)
+- [victoriametrics](https://victoriametrics.com/blog/tags/victoriametrics/)
+- [metrics](https://victoriametrics.com/blog/tags/metrics/)
+- [time series](https://victoriametrics.com/blog/tags/time-series/)
+- [storage](https://victoriametrics.com/blog/tags/storage/)
+- [observability](https://victoriametrics.com/blog/tags/observability/)
+- [open source](https://victoriametrics.com/blog/tags/open-source/)
 
 ---
 

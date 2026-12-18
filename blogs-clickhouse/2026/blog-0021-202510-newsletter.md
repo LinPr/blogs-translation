@@ -113,7 +113,7 @@ ClickHouse 25.9 里我最喜欢的功能是彻底重写的 text index。新架�
 
 在向 Honeybadger 团队（他们已经为自己的分析平台成功落地 ClickHouse）请教后，Miller 明白了 ClickHouse 的关键要求是批量处理记录。最终架构用 Kafka 和 Vector 先聚合数据，再写入 ClickHouse Cloud；同时借助 feature flag 让两套系统并行运行、互相校验，从而实现零停机迁移。
 
-{{< figure src="/images/posts/clickhouse/blog-0021-202510-newsletter/01-flow.svg" caption="Geocodio 的写入链路改造：把「应用直插」换成 Kafka 缓冲 + Vector 攒批，单次 INSERT 从一行变成一整批，part 的生成速度才会低于合并速度。" >}}
+![Geocodio 的写入链路改造：把「应用直插」换成 Kafka 缓冲 + Vector 攒批，单次 INSERT 从一行变成一整批，part 的生成速度才会低于合并速度。](/images/posts/clickhouse/blog-0021-202510-newsletter/01-flow.svg)
 
 > 💡 **译注**：`TOO_MANY_PARTS` 的根因在 ClickHouse 的存储模型——每次 `INSERT` 都会在磁盘上生成一个新的 part 目录，后台线程再异步把它们合并成更大的 part。逐行插入等于每次只写几 KB 却生成一个 part，合并速度追不上生成速度，就会撞上默认的 part 数量上限并报错。所以写入侧的正确做法始终是「客户端攒批」：要么在应用里控制每批几万到几十万行，要么像 Geocodio 这样交给 Kafka + Vector 做缓冲，而不是靠调大 `parts_to_throw_insert` 硬扛。
 

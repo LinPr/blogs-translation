@@ -9,7 +9,7 @@
 
 ## 核心要点
 
-- Server-side Apply（SSA）在 Kubernetes v1.22 转为 GA，受 [弃用策略](/docs/reference/using-api/deprecation-policy/)保护，可以放心依赖而不必担心后续的向后不兼容改动。
+- Server-side Apply（SSA）在 Kubernetes v1.22 转为 GA，受 [弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)保护，可以放心依赖而不必担心后续的向后不兼容改动。
 - SSA 用服务端实现替换了 `kubectl apply` 的客户端实现，因此非 kubectl 的工具/客户端也能使用；它在 API server 上运行新的合并算法，并跟踪字段归属。
 - 相对 Beta 2，GA 补齐了两块关键能力：`status`、`scale` 等 **subresource** 支持，以及 **client-go 与 Kubebuilder** 的完整支持。
 - client-go 新增 `Apply` 函数与自动生成的「apply configurations」类型，字段全部为指针——这是为了能准确表达「我不关心这个字段」，避免把 `maxReplicas` 误设为 `0`。
@@ -22,11 +22,11 @@ Server-side Apply 是 Kubernetes 里少数「改了控制器写法」的特性�
 
 ---
 
-Server-side Apply（SSA）在 Kubernetes v1.22 版本中提升为 GA。GA 这个里程碑意味着你可以依赖该特性及其 API，不必担心未来出现向后不兼容的变更。GA 特性受 Kubernetes [弃用策略](/docs/reference/using-api/deprecation-policy/)保护。
+Server-side Apply（SSA）在 Kubernetes v1.22 版本中提升为 GA。GA 这个里程碑意味着你可以依赖该特性及其 API，不必担心未来出现向后不兼容的变更。GA 特性受 Kubernetes [弃用策略](https://kubernetes.io/docs/reference/using-api/deprecation-policy/)保护。
 
 ## 什么是 Server-side Apply？
 
-Server-side Apply 帮助用户和控制器通过声明式配置管理资源。Server-side Apply 用服务端实现替换了由「kubectl apply」实现的客户端 apply 特性，从而允许 kubectl 之外的工具/客户端使用。Server-side Apply 是一种新的合并算法，同时跟踪字段归属，运行在 Kubernetes api-server 上。Server-side Apply 让冲突检测这类新能力成为可能，系统因此能知道两个参与者何时试图编辑同一个字段。更多信息请参考 [Server-side Apply 文档](/docs/reference/using-api/server-side-apply/)和 [Beta 2 发布公告](https://kubernetes.io/blog/2020/04/01/kubernetes-1.18-feature-server-side-apply-beta-2/)。
+Server-side Apply 帮助用户和控制器通过声明式配置管理资源。Server-side Apply 用服务端实现替换了由「kubectl apply」实现的客户端 apply 特性，从而允许 kubectl 之外的工具/客户端使用。Server-side Apply 是一种新的合并算法，同时跟踪字段归属，运行在 Kubernetes api-server 上。Server-side Apply 让冲突检测这类新能力成为可能，系统因此能知道两个参与者何时试图编辑同一个字段。更多信息请参考 [Server-side Apply 文档](https://kubernetes.io/docs/reference/using-api/server-side-apply/)和 [Beta 2 发布公告](https://kubernetes.io/blog/2020/04/01/kubernetes-1.18-feature-server-side-apply-beta-2/)。
 
 ## 相比 Beta 有哪些新东西？
 
@@ -34,7 +34,7 @@ Server-side Apply 帮助用户和控制器通过声明式配置管理资源。Se
 
 ### 对 subresource 的支持
 
-Server-side Apply 现在完整支持 `status` 和 `scale` 这类 subresource。这对[控制器](/docs/concepts/architecture/controller/)尤其重要，因为它们常常负责写入 subresource。
+Server-side Apply 现在完整支持 `status` 和 `scale` 这类 subresource。这对[控制器](https://kubernetes.io/docs/concepts/architecture/controller/)尤其重要，因为它们常常负责写入 subresource。
 
 ## client-go 中的 Server-side Apply 支持
 
@@ -107,7 +107,7 @@ spec:
 
 下图是把上面两种写法放回一次实时的 apply 请求后的样子：
 
-{{< figure src="/images/posts/kubernetes/390-server-side-apply-ga/01-apply-path.svg" caption="Server-side Apply 的写入路径：客户端只提交「我想要的最终状态」，字段归属的判定与对象合并都在 API server 完成，最终对象连同 managedFields 一起写入 etcd。" >}}
+![Server-side Apply 的写入路径：客户端只提交「我想要的最终状态」，字段归属的判定与对象合并都在 API server 完成，最终对象连同 managedFields 一起写入 etcd。](/images/posts/kubernetes/390-server-side-apply-ga/01-apply-path.svg)
 
 ## 在控制器中使用 Server-side Apply
 
@@ -149,7 +149,7 @@ applied, err := deploymentClient.Apply(ctx, deploymentApplyConfig, metav1.ApplyO
 
 ## Server-side Apply 与 CustomResourceDefinition
 
-强烈建议所有 [Custom Resource Definition](/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）都带有 schema。没有 schema 的 CRD 会被 Server-side Apply 当作非结构化数据处理：键被当作 struct 中的字段，列表被假定为原子。
+强烈建议所有 [Custom Resource Definition](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)（CRD）都带有 schema。没有 schema 的 CRD 会被 Server-side Apply 当作非结构化数据处理：键被当作 struct 中的字段，列表被假定为原子。
 
 声明了 schema 的 CRD 可以在 schema 中指定额外的注解。完整可用注解列表请参考文档。
 
@@ -157,7 +157,7 @@ Beta 以来的新注解：
 
 **Defaulting（默认值）：** 对于 applier 未明确表达兴趣的字段，其值应当被设默认值。这可以防止某个 applier 无意中拥有一个被设了默认值的字段，从而与其他 applier 产生冲突。若未指定，默认值是 nil 或对应类型的 nil 等价物。
 
-- 用法：详见 [CRD Defaulting](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#defaulting) 文档。
+- 用法：详见 [CRD Defaulting](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#defaulting) 文档。
 - Golang：`+default=<value>`
 - OpenAPI 扩展：`default: <value>`
 
@@ -165,13 +165,13 @@ map 与 struct 的原子性：
 
 **Maps：** 默认情况下 map 是细粒度的，不同的 manager 可以管理每个 map 条目。它们也可以被配置为原子，这样单个 manager 拥有整个 map。
 
-- 用法：更详细的概览请参考[合并策略](/docs/reference/using-api/server-side-apply/#merge-strategy)
+- 用法：更详细的概览请参考[合并策略](https://kubernetes.io/docs/reference/using-api/server-side-apply/#merge-strategy)
 - Golang：`+mapType=granular/atomic`
 - OpenAPI 扩展：`x-kubernetes-map-type: granular/atomic`
 
 **Structs：** 默认情况下 struct 是细粒度的，不同的 applier 可以拥有每个字段。对某些类型的 struct，可能希望原子性。这最常见于坐标型的小 struct，例如 Field/Object/Namespace Selector、Object Reference、RGB 值、Endpoints（Protocol/Port 组合）等。
 
-- 用法：更详细的概览请参考[合并策略](/docs/reference/using-api/server-side-apply/#merge-strategy)
+- 用法：更详细的概览请参考[合并策略](https://kubernetes.io/docs/reference/using-api/server-side-apply/#merge-strategy)
 - Golang：`+structType=granular/atomic`
 - OpenAPI 扩展：`x-kubernetes-map-type:atomic/granular`
 

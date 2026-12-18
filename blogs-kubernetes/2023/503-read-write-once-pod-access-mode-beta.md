@@ -25,20 +25,19 @@
 
 ## 什么是 ReadWriteOncePod？
 
-`ReadWriteOncePod` 是 Kubernetes v1.22 为 [PersistentVolume](/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）和 [PersistentVolumeClaim](/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）引入的一种新访问模式。该模式让你把卷的访问权限限制到集群中的单个 Pod，确保同一时间只有一个 Pod 能写入该卷。对于需要单写者访问存储的有状态负载，这一点尤其有用。
+`ReadWriteOncePod` 是 Kubernetes v1.22 为 [PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes)（PV）和 [PersistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)（PVC）引入的一种新访问模式。该模式让你把卷的访问权限限制到集群中的单个 Pod，确保同一时间只有一个 Pod 能写入该卷。对于需要单写者访问存储的有状态负载，这一点尤其有用。
 
-关于访问模式的更多背景，以及 `ReadWriteOncePod` 的工作方式，可以阅读 2021 年那篇 *Introducing Single Pod Access Mode for PersistentVolumes* 中的 [What are access modes and why are they important?](/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#what-are-access-modes-and-why-are-they-important)。
+关于访问模式的更多背景，以及 `ReadWriteOncePod` 的工作方式，可以阅读 2021 年那篇 *Introducing Single Pod Access Mode for PersistentVolumes* 中的 [What are access modes and why are they important?](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#what-are-access-modes-and-why-are-they-important)。
 
 下图对比了这两种模式的约束粒度：
 
-{{< figure src="/images/posts/kubernetes/503-read-write-once-pod-access-mode-beta/01-compare.svg"
-    caption="RWO 只保证「一台机器」独占，同节点上的多个 Pod 仍可同时挂载；RWOP 才保证「一个 Pod」独占，第二个 Pod 无论落在哪个节点都会被拒绝。" >}}
+![RWO 只保证「一台机器」独占，同节点上的多个 Pod 仍可同时挂载；RWOP 才保证「一个 Pod」独占，第二个 Pod 无论落在哪个节点都会被拒绝。](/images/posts/kubernetes/503-read-write-once-pod-access-mode-beta/01-compare.svg)
 
 > 💡 **译注**：为什么「一个节点」和「一个 Pod」的差别如此关键？因为 Kubernetes 默认会把同一 Deployment 的多个副本打散到不同节点，但**并不保证**一定打散。一旦两个副本被调度到同一节点，RWO 就形同虚设——它只挡住了别的节点。而多数文件系统和块设备（ext4、XFS、raw block）在并发写入下并不做跨进程互斥，于是数据损坏是静默发生的：没有报错、没有事件，只有某天发现文件系统要 fsck。RWOP 的价值不在于性能，而在于把这类「只能靠运维纪律避免」的错误变成 API 层面的硬约束。
 
 ## ReadWriteOncePod Beta 中的变化
 
-`ReadWriteOncePod` 的 Beta 版本新增了针对使用 `ReadWriteOncePod` PVC 的 Pod 的[调度器抢占](/docs/concepts/scheduling-eviction/pod-priority-preemption/)支持。
+`ReadWriteOncePod` 的 Beta 版本新增了针对使用 `ReadWriteOncePod` PVC 的 Pod 的[调度器抢占](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)支持。
 
 调度器抢占允许更高优先级的 Pod 抢占更低优先级的 Pod，从而让前者能在同一节点上启动运行。在这个版本中，如果更高优先级的 Pod 需要同一个 PVC，使用 `ReadWriteOncePod` PVC 的 Pod 也可以被抢占。
 
@@ -48,7 +47,7 @@
 
 `ReadWriteOncePod` 现在处于 Beta，因此会在 v1.27 及之后版本的集群中默认启用。
 
-需要注意，`ReadWriteOncePod` [仅支持 CSI 卷](/docs/concepts/storage/persistent-volumes/#access-modes)。使用该特性前，你需要把以下 [CSI sidecar](https://kubernetes-csi.github.io/docs/sidecar-containers.html) 升级到这些版本或更高：
+需要注意，`ReadWriteOncePod` [仅支持 CSI 卷](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)。使用该特性前，你需要把以下 [CSI sidecar](https://kubernetes-csi.github.io/docs/sidecar-containers.html) 升级到这些版本或更高：
 
 - [csi-provisioner:v3.0.0+](https://github.com/kubernetes-csi/external-provisioner/releases/tag/v3.0.0)
 - [csi-attacher:v3.3.0+](https://github.com/kubernetes-csi/external-attacher/releases/tag/v3.3.0)
@@ -69,15 +68,15 @@ spec:
       storage: 1Gi
 ```
 
-如果你的存储插件支持[动态供给](/docs/concepts/storage/dynamic-provisioning/)，新建的 PersistentVolume 会自动应用 `ReadWriteOncePod` 访问模式。
+如果你的存储插件支持[动态供给](https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)，新建的 PersistentVolume 会自动应用 `ReadWriteOncePod` 访问模式。
 
-关于把已有卷迁移到 `ReadWriteOncePod` 的细节，请阅读 [Migrating existing PersistentVolumes](/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#migrating-existing-persistentvolumes)。
+关于把已有卷迁移到 `ReadWriteOncePod` 的细节，请阅读 [Migrating existing PersistentVolumes](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha/#migrating-existing-persistentvolumes)。
 
 > 💡 **译注**：为什么 sidecar 版本是硬门槛？访问模式不是一个孤立的字符串，它要落进 CSI 的 `VolumeCapability` 结构里，还要参与 `VolumeAttachment` 的决策。旧版 sidecar 不认识 `ReadWriteOncePod` 这个取值，就可能无法正确完成供给与挂载判断——最坏的情况不是报错，而是你以为有单 Pod 保护、实际并没有。所以升级顺序应该是先升 sidecar，再改 PVC。
 
 ## 如何了解更多？
 
-关于 `ReadWriteOncePod` 访问模式以及 CSI 规范变更的动机，请参阅 [Alpha 阶段的博客文章](/blog/2021/09/13/read-write-once-pod-access-mode-alpha)和 [KEP-2485](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode/README.md)。
+关于 `ReadWriteOncePod` 访问模式以及 CSI 规范变更的动机，请参阅 [Alpha 阶段的博客文章](https://kubernetes.io/blog/2021/09/13/read-write-once-pod-access-mode-alpha)和 [KEP-2485](https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/2485-read-write-once-pod-pv-access-mode/README.md)。
 
 ## 如何参与？
 

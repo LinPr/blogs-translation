@@ -42,7 +42,7 @@ service account JWT 有很多优点：
 
 下图是两种凭据模型的对照：
 
-{{< figure src="/images/posts/kubernetes/756-kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/01-bearer-vs-pop.svg" caption="bearer token 与持有证明的对比：JWT 必须把令牌副本交给每个对端，拿到副本的人即成为该身份；X.509 只发送签名证明，私钥由 kubelet 在节点上生成且不离开，节点隔离校验由 kube-apiserver 承担。" >}}
+![bearer token 与持有证明的对比：JWT 必须把令牌副本交给每个对端，拿到副本的人即成为该身份；X.509 只发送签名证明，私钥由 kubelet 在节点上生成且不离开，节点隔离校验由 kube-apiserver 承担。](/images/posts/kubernetes/756-kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/01-bearer-vs-pop.svg)
 
 解决这个问题的方向是**持有证明**（proof-of-possession）凭据：你不把*整个*凭据发给对端，而只发一份证明你持有该凭据的证据。实践中，这类方案总是建立非对称加密签名之上（RSA、ECDSA 等等）。
 
@@ -76,7 +76,7 @@ X.509 生态比 JWT 生态丰富得多，用于不同目的的 X.509 证书会�
 
 下图是这三个组件的连接关系：
 
-{{< figure src="/images/posts/kubernetes/756-kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/02-components.svg" caption="Pod Certificates 的组件与数据流：pod spec 声明 projected 卷源，kubelet 生成私钥并创建 PodCertificateRequest，signer 控制器签发证书并发布信任包，最终由 kubelet 落盘到容器文件系统。" >}}
+![Pod Certificates 的组件与数据流：pod spec 声明 projected 卷源，kubelet 生成私钥并创建 PodCertificateRequest，signer 控制器签发证书并发布信任包，最终由 kubelet 落盘到容器文件系统。](/images/posts/kubernetes/756-kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/02-components.svg)
 
 要理解这些组件各自做什么，最好的方式是按时间顺序走一遍签发流程：
 

@@ -25,8 +25,7 @@
 
 理解后面所有配置的前提，是先分清「常驻组件」和「一次性组件」：runner manager 长期驻留持有权限，每个 job 换来的只是一个临时 pod。
 
-{{< figure src="/images/posts/cncf/1094-what-is-gitlab-runner/01-job-lifecycle.svg"
-    caption="Kubernetes executor 下的 job 生命周期：服务端按 tag 选 runner，runner 创建 job pod，构建与推送都发生在 pod 内部，跑完即销毁。" >}}
+![Kubernetes executor 下的 job 生命周期：服务端按 tag 选 runner，runner 创建 job pod，构建与推送都发生在 pod 内部，跑完即销毁。](/images/posts/cncf/1094-what-is-gitlab-runner/01-job-lifecycle.svg)
 
 ## 在你的项目中注册 Runner
 

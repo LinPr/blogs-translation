@@ -20,7 +20,7 @@
 
 ---
 
-COVID-19 疫情迫使许多公司鼓励员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](/about/team/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)一直是以 remote-first 的文化在全世界[招聘](/about/careers/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)和运作的。
+COVID-19 疫情迫使许多公司鼓励员工居家办公。对很多人来说这是新常态，但在 Grafana Labs，[我们的团队](https://grafana.com/about/team/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)一直是以 remote-first 的文化在全世界[招聘](https://grafana.com/about/careers/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)和运作的。
 
 为了帮大家顺利过渡到家庭办公环境，Grafana 团队成员分享了他们保持高效与主动的最佳建议。（首要第一条：把睡衣换掉！）
 
@@ -86,7 +86,7 @@ Skarhed 说，让人知道你还在，这很重要。「用某种方式打个招
 
 ## 8. 为居家工作环境投资
 
-「你需要一把好椅子、一张好桌子，并且在一个相对独立的环境里，」客户体验总监 Eldin Nikocevic 说。（可以看看这篇关于 Grafana Labs 成员家中[工作空间](/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)与办公室布置小技巧的文章。）
+「你需要一把好椅子、一张好桌子，并且在一个相对独立的环境里，」客户体验总监 Eldin Nikocevic 说。（可以看看这篇关于 Grafana Labs 成员家中[工作空间](https://grafana.com/blog/2019/07/03/inside-grafana-labs-our-workspaces-revealed/?pg=how-to-work-from-home-effectively-tips-from-the-remote-first-grafana-labs-team&plcmt=in-text)与办公室布置小技巧的文章。）
 
 如果实在没有单独的房间，Crute 建议给你的客厅、卧室或者任何工作的地方做一块「office」标牌，这样别人就知道在你的上班时间里那是工作区。
 

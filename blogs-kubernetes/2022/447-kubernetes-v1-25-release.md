@@ -42,17 +42,17 @@ Kubernetes 项目本身由许许多多独立组件构成，它们组合起来，
 
 ### PodSecurityPolicy 被移除；Pod Security Admission 转为 Stable
 
-PodSecurityPolicy 最初在 [v1.21 被弃用](/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，随着 v1.25 的发布，它已被移除。为提升可用性所需的改动会引入破坏性变更，因此只能把它移除，换上一个更友好的替代品。这个替代品就是 [Pod Security Admission](/docs/concepts/security/pod-security-admission/)，它在本版本中转为 Stable。如果你目前依赖 PodSecurityPolicy，请按照[迁移到 Pod Security Admission](/docs/tasks/configure-pod-container/migrate-from-psp/) 的说明操作。
+PodSecurityPolicy 最初在 [v1.21 被弃用](https://kubernetes.io/blog/2021/04/06/podsecuritypolicy-deprecation-past-present-and-future/)，随着 v1.25 的发布，它已被移除。为提升可用性所需的改动会引入破坏性变更，因此只能把它移除，换上一个更友好的替代品。这个替代品就是 [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/)，它在本版本中转为 Stable。如果你目前依赖 PodSecurityPolicy，请按照[迁移到 Pod Security Admission](https://kubernetes.io/docs/tasks/configure-pod-container/migrate-from-psp/) 的说明操作。
 
 > 💡 **译注**：这里说的"为提升可用性所需的改动会引入破坏性变更"，正是 PSP 最终只能被删除而不是被修好的原因。PSP 的 API 已经积累了大量 niche 用例字段（标签、调度、细粒度卷控制等），任何让它更易用的重写都得动这些字段的语义；而 Kubernetes 对已发布 API 的兼容承诺又不允许这么做。于是 SIG Auth 选择了另一条路：保留概念、换掉接口——用命名空间标签 + 三档标准（Privileged / Baseline / Restricted）重新表达"pod 该有多安全"，把旧 API 整体下线。所以升级到 1.25 时，`policy/v1beta1` 的 PodSecurityPolicy 对象不是"被忽略"，而是**不再存在于 API 中**。
 
 ### 临时容器（Ephemeral Containers）转为 Stable
 
-[临时容器](/docs/concepts/workloads/pods/ephemeral-containers/)是只在一个已存在的 Pod 内短暂存在的容器。它在排障时特别有用：当你需要检查另一个容器，却因为该容器已崩溃、或其镜像里没有调试工具而无法使用 `kubectl exec` 时，临时容器就是唯一的入口。临时容器在 Kubernetes v1.23 进入 Beta，本版本转为 Stable。
+[临时容器](https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/)是只在一个已存在的 Pod 内短暂存在的容器。它在排障时特别有用：当你需要检查另一个容器，却因为该容器已崩溃、或其镜像里没有调试工具而无法使用 `kubectl exec` 时，临时容器就是唯一的入口。临时容器在 Kubernetes v1.23 进入 Beta，本版本转为 Stable。
 
 ### cgroups v2 支持转为 Stable
 
-距离 Linux 内核把 cgroups v2 API 声明为稳定，已经过去两年多。如今一些发行版已默认使用该 API，Kubernetes 必须支持它，才能继续在这些发行版上运行。相比 cgroups v1，cgroups v2 带来了若干改进，详情参见 [cgroups v2](/docs/concepts/architecture/cgroups/) 文档。cgroups v1 仍会继续得到支持，但这项增强让我们为它最终的弃用与替换做好了准备。
+距离 Linux 内核把 cgroups v2 API 声明为稳定，已经过去两年多。如今一些发行版已默认使用该 API，Kubernetes 必须支持它，才能继续在这些发行版上运行。相比 cgroups v1，cgroups v2 带来了若干改进，详情参见 [cgroups v2](https://kubernetes.io/docs/concepts/architecture/cgroups/) 文档。cgroups v1 仍会继续得到支持，但这项增强让我们为它最终的弃用与替换做好了准备。
 
 ### Windows 支持的改进
 
@@ -69,11 +69,11 @@ PodSecurityPolicy 最初在 [v1.21 被弃用](/blog/2021/04/06/podsecuritypolicy
 
 ### SeccompDefault 转为 Beta
 
-SeccompDefault 转入 beta，详情参见教程[用 seccomp 限制容器的系统调用](/docs/tutorials/security/seccomp/#enable-the-use-of-runtimedefault-as-the-default-seccomp-profile-for-all-workloads)。
+SeccompDefault 转入 beta，详情参见教程[用 seccomp 限制容器的系统调用](https://kubernetes.io/docs/tutorials/security/seccomp/#enable-the-use-of-runtimedefault-as-the-default-seccomp-profile-for-all-workloads)。
 
 ### NetworkPolicy 中的 endPort 转为 Stable
 
-[NetworkPolicy](/docs/concepts/services-networking/network-policies/#targeting-a-range-of-ports) 中的 `endPort` 已转为 GA。支持 `endPort` 字段的 NetworkPolicy 实现，现在可以用它指定一个端口范围来应用网络策略。此前，每条 NetworkPolicy 只能针对单个端口。
+[NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/#targeting-a-range-of-ports) 中的 `endPort` 已转为 GA。支持 `endPort` 字段的 NetworkPolicy 实现，现在可以用它指定一个端口范围来应用网络策略。此前，每条 NetworkPolicy 只能针对单个端口。
 
 请注意，`endPort` 字段**必须由 NetworkPolicy 的实现支持**。如果你的实现不支持 `endPort`，而某条 NetworkPolicy 里又写了该字段，那么这条策略会被创建成只覆盖 `port` 字段（单端口）的形态。
 
@@ -91,7 +91,7 @@ SeccompDefault 转入 beta，详情参见教程[用 seccomp 限制容器的系�
 
 ### CRD 校验表达式语言转为 Beta
 
-[CRD 校验表达式语言](https://github.com/kubernetes/enhancements/blob/master/keps/sig-api-machinery/2876-crd-validation-expression-language/README.md)转为 beta，它让你可以用 [Common Expression Language（CEL）](https://github.com/google/cel-spec)声明自定义资源该如何校验。请参阅[校验规则](/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)指南。
+[CRD 校验表达式语言](https://github.com/kubernetes/enhancements/blob/master/keps/sig-api-machinery/2876-crd-validation-expression-language/README.md)转为 beta，它让你可以用 [Common Expression Language（CEL）](https://github.com/google/cel-spec)声明自定义资源该如何校验。请参阅[校验规则](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)指南。
 
 ### 服务端未知字段校验转为 Beta
 
@@ -99,7 +99,7 @@ SeccompDefault 转入 beta，详情参见教程[用 seccomp 限制容器的系�
 
 ### 引入 KMS v2 API
 
-引入 KMS `v2alpha1` API，在性能、密钥轮换和可观测性上带来改进。KMS 数据加密改用 AES-GCM 而非 AES-CBC，以 DEK 加密静态数据（例如 Kubernetes `Secrets`）。无需任何用户操作。使用 AES-GCM 与 AES-CBC 的读取都将继续被允许。更多信息参见[使用 KMS 提供者做数据加密](/docs/tasks/administer-cluster/kms-provider/)指南。
+引入 KMS `v2alpha1` API，在性能、密钥轮换和可观测性上带来改进。KMS 数据加密改用 AES-GCM 而非 AES-CBC，以 DEK 加密静态数据（例如 Kubernetes `Secrets`）。无需任何用户操作。使用 AES-GCM 与 AES-CBC 的读取都将继续被允许。更多信息参见[使用 KMS 提供者做数据加密](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/)指南。
 
 ### kube-proxy 镜像改为基于 distroless
 
@@ -127,7 +127,7 @@ SeccompDefault 转入 beta，详情参见教程[用 seccomp 限制容器的系�
 
 ### 弃用与移除
 
-本版本有两项特性从 Kubernetes 中被[弃用或移除](/blog/2022/08/04/upcoming-changes-in-kubernetes-1-25/)：
+本版本有两项特性从 Kubernetes 中被[弃用或移除](https://kubernetes.io/blog/2022/08/04/upcoming-changes-in-kubernetes-1-25/)：
 
 - [PodSecurityPolicy 被移除](https://github.com/kubernetes/enhancements/issues/5)
 - [GlusterFS 插件从可用的 in-tree 驱动中弃用](https://github.com/kubernetes/enhancements/issues/3446)
@@ -139,8 +139,8 @@ Kubernetes v1.25 发布的完整细节见[发布说明](https://github.com/kuber
 ### 可用性
 
 Kubernetes v1.25 已在 [GitHub](https://github.com/kubernetes/kubernetes/releases/tag/v1.25.0) 上可供下载。
-想开始使用 Kubernetes，可以看看这些[交互式教程](/docs/tutorials/)，或用 [kind](https://kind.sigs.k8s.io/) 以容器作为"节点"运行本地 Kubernetes 集群。
-你也可以用 [kubeadm](/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.25。
+想开始使用 Kubernetes，可以看看这些[交互式教程](https://kubernetes.io/docs/tutorials/)，或用 [kind](https://kind.sigs.k8s.io/) 以容器作为"节点"运行本地 Kubernetes 集群。
+你也可以用 [kubeadm](https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/) 轻松安装 1.25。
 
 ### 发布团队
 

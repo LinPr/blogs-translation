@@ -21,11 +21,11 @@
 
 ---
 
-这正是今年早些时候 Grafana Labs [发布 Grafana Cloud k6](/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=blog&plcmt=body-txt) 的原因：这是一个统一平台，把 Grafana k6 的性能测试体验原生集成进 Grafana Cloud。
+这正是今年早些时候 Grafana Labs [发布 Grafana Cloud k6](https://grafana.com/blog/2023/03/21/grafana-cloud-k6-performance-testing-announcement/?pg=blog&plcmt=body-txt) 的原因：这是一个统一平台，把 Grafana k6 的性能测试体验原生集成进 Grafana Cloud。
 
 在[最近一期「k6 Office Hours」](https://www.youtube.com/watch?v=oIBNIsZaN_8&list=PLJdv3RhAQXNE1TFXn2pp9h_Ul1q_kJrEZ&index=2)中——这是一档每周五直播的节目，讨论如何用性能测试提升应用的可靠性与可观测性——Grafana k6 团队深入介绍了 Grafana Cloud k6 的细节，包括它的功能集与对用户的整体价值。
 
-「有时我觉得人们在可观测性与测试之间制造了一种虚假的对立，」Grafana k6 开发者布道师 Nicole van der Hoeven 说。「人们会想：『我为什么要跑性能测试？我把所有东西都插桩、盯着生产环境不就行了，根本不需要跑测试。』」她指出，现在有了 [Grafana Cloud k6](/products/cloud/k6/?pg=blog&plcmt=body-txt)，「你不必二选一」。
+「有时我觉得人们在可观测性与测试之间制造了一种虚假的对立，」Grafana k6 开发者布道师 Nicole van der Hoeven 说。「人们会想：『我为什么要跑性能测试？我把所有东西都插桩、盯着生产环境不就行了，根本不需要跑测试。』」她指出，现在有了 [Grafana Cloud k6](https://grafana.com/products/cloud/k6/?pg=blog&plcmt=body-txt)，「你不必二选一」。
 
 > 💡 **译注**：这期对谈反复出现的一个概念是 **VUH（Virtual User Hours，虚拟用户小时）**。它是 k6 云服务的计量单位：一个虚拟用户跑满一小时计 1 VUH。比如 200 个 VU 跑 30 分钟，就是 100 VUH。按 VUH 计价的好处是：你不需要再提前一年预测「我要跑 3000 次测试、每次多少 VU、每次多长时间」，而是只关心「这个月我总共需要多少 VU 时间」，跑多跑少都能自适应。Grafana Cloud 免费额度是每月 500 VUH。
 
@@ -59,7 +59,7 @@
 
 **Nicole：k6 的未来还有什么？**
 
-**Mark：** 现在有很多关注与讨论，都是关于我们如何更好地与其他 Grafana 产品协作。与 [Grafana Tempo](/oss/tempo/?pg=blog&plcmt=body-txt) 的集成大概是今年晚些时候你会看到的最接近的一件事。但除此之外还要和其他团队协作。我们还能做什么？我们如何把人们使用其他 Grafana 产品的方式与 k6 结合起来？关键在于找到新颖的方式来呈现数据、给用户带来价值。
+**Mark：** 现在有很多关注与讨论，都是关于我们如何更好地与其他 Grafana 产品协作。与 [Grafana Tempo](https://grafana.com/oss/tempo/?pg=blog&plcmt=body-txt) 的集成大概是今年晚些时候你会看到的最接近的一件事。但除此之外还要和其他团队协作。我们还能做什么？我们如何把人们使用其他 Grafana 产品的方式与 k6 结合起来？关键在于找到新颖的方式来呈现数据、给用户带来价值。
 
 下图示意 Grafana Cloud k6 与传统「测试 / 观测」两套体系的分野被打破之处：
 
@@ -89,7 +89,7 @@
 
 关键在 Explore：测试数据与生产数据在同一查询界面里对齐时间轴，才能回答「刚才那次压测到底在链路上引发了什么」。
 
-*上手 Grafana Cloud k6 与性能测试最简单的方式就是使用 Grafana Cloud。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *现在就[免费注册](/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
+*上手 Grafana Cloud k6 与性能测试最简单的方式就是使用 Grafana Cloud。我们提供慷慨的永久免费额度，并为各种使用场景准备了方案。* *现在就[免费注册](https://grafana.com/auth/sign-up/create-user/?pg=blog&plcmt=body-txt)**！*
 
 ---
 

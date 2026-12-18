@@ -306,7 +306,7 @@ aiTranslate(
 
 注意 `aiSimilarity()` 是临场任务（ad hoc）的便利路径：它一次调用就把两边都 embed 完并返回 cosine 相似度，非常适合做语义去重或给几千行排序。
 
-{{< figure src="/images/posts/clickhouse/blog-0066-ai-functions-in-clickhouse/01-flow.svg" caption="RAG 的闭环不再跨系统：物化视图在写入时触发 aiEmbed() 把向量和原始文本存进同一张表，检索时用 cosineDistance 取 Top-K，最后把上下文拼进 prompt 交给 aiGenerate()——每一段都是 SQL。" >}}
+![RAG 的闭环不再跨系统：物化视图在写入时触发 aiEmbed() 把向量和原始文本存进同一张表，检索时用 cosineDistance 取 Top-K，最后把上下文拼进 prompt 交给 aiGenerate()——每一段都是 SQL。](/images/posts/clickhouse/blog-0066-ai-functions-in-clickhouse/01-flow.svg)
 
 ## 给花销设一个天花板 {#putting_a_ceiling_on_spend}
 

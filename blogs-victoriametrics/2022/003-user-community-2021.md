@@ -17,7 +17,7 @@
 
 ## 导读
 
-2021 年对 VictoriaMetrics 来说是丰收的一年！我们发布了大量[新特性](/blog/features-roundup-2021/)，团队规模翻倍，由 VictoriaMetrics 用户撰写的[公开案例研究](https://docs.victoriametrics.com/CaseStudies.html#case-studies-and-talks)清单也翻倍，社区对产品的贡献同样如此。关于去年全部成果，详见我们的 [2021 势头博客](/blog/momentum-2021/)。（全文分 2 个小节展开。）
+2021 年对 VictoriaMetrics 来说是丰收的一年！我们发布了大量[新特性](https://victoriametrics.com/blog/features-roundup-2021/)，团队规模翻倍，由 VictoriaMetrics 用户撰写的[公开案例研究](https://docs.victoriametrics.com/CaseStudies.html#case-studies-and-talks)清单也翻倍，社区对产品的贡献同样如此。关于去年全部成果，详见我们的 [2021 势头博客](https://victoriametrics.com/blog/momentum-2021/)。（全文分 2 个小节展开。）
 
 ---
 

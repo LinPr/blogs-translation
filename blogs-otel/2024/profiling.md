@@ -78,7 +78,7 @@ Profiles 将支持自身与其他信号（如 logs、metrics 和 traces）之间
 
 没有每天在 OpenTelemetry 上辛勤付出的贡献者，这项工作不可能完成。我们最近跨越了一个新里程碑：每月有超过 1000 名独立开发者贡献该项目，代表超过 180 家公司。在我们最受欢迎的仓库中，OpenTelemetry 每月有超过 3000 万次下载 [^2]，新的开源项目正以稳定的节奏采用我们的标准，包括
 [Apache Kafka](https://cwiki.apache.org/confluence/display/KAFKA/KIP-714%3A+Client+metrics+and+observability)，
-以及[更多](/ecosystem/integrations)。我们也在深化与 CNCF 内外其他开源项目的集成，例如
+以及[更多](https://opentelemetry.io/ecosystem/integrations)。我们也在深化与 CNCF 内外其他开源项目的集成，例如
 [OpenFeature](https://openfeature.dev)
 和
 [OpenSearch](https://github.com/open-telemetry/opentelemetry-collector-contrib/issues/23611)，

@@ -20,15 +20,15 @@
 
 ---
 
-对负载测试感兴趣？来参加我们的下一场直播吧：「[Intro to load testing with Grafana and k6](/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)」，时间是 9 月 16 日 9:30 PT / 12:30 ET / 16:30 UTC。
+对负载测试感兴趣？来参加我们的下一场直播吧：「[Intro to load testing with Grafana and k6](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)」，时间是 9 月 16 日 9:30 PT / 12:30 ET / 16:30 UTC。
 
 可观测性工具让你更好地洞察应用在生产环境中的性能。负载测试是可观测性拼图的另一半：它在上线前提供高质量的数据来检验应用性能，趁问题还来得及修的时候把性能隐患暴露出来。
 
-在这场直播里，Developer Advocate Nicole van der Hoeven 会带你概览 [k6](https://k6.io)——一个面向现代工程团队的负载测试平台。你会看到一场现场演示：如何在几分钟内写出一个足够真实的负载测试脚本，让你的测试环境更接近生产环境。之后我们会讲与 Grafana 和 [Prometheus](/oss/prometheus/?pg=learn-how-to-get-started-with-k6-load-testing-and-grafana-in-this-weeks-live-webinar&plcmt=in-text) 集成的几种选择，这样压测结果就能呈现在团队平时已经在看的地方。直播结束时，你会明白如何用 k6 在云端从不同地理区域发起千人级负载测试，以及如何用 Grafana 把这一堆结果读明白。
+在这场直播里，Developer Advocate Nicole van der Hoeven 会带你概览 [k6](https://k6.io)——一个面向现代工程团队的负载测试平台。你会看到一场现场演示：如何在几分钟内写出一个足够真实的负载测试脚本，让你的测试环境更接近生产环境。之后我们会讲与 Grafana 和 [Prometheus](https://grafana.com/oss/prometheus/?pg=learn-how-to-get-started-with-k6-load-testing-and-grafana-in-this-weeks-live-webinar&plcmt=in-text) 集成的几种选择，这样压测结果就能呈现在团队平时已经在看的地方。直播结束时，你会明白如何用 k6 在云端从不同地理区域发起千人级负载测试，以及如何用 Grafana 把这一堆结果读明白。
 
 > 💡 **译注**：为什么强调脚本要「足够真实」？负载测试的常见失败模式是脚本只 `GET` 一个首页、只走 happy path，测出来的数字很好看却和生产行为无关。真实的用户会话带有登录、携带 token 的连续请求、思考时间（think time）、以及一定比例的失败与重试——脚本不建模这些，压出来的吞吐量就不能用来做容量规划。k6 用 `sleep()` 表达思考时间、用 `thresholds` 表达 SLO、用 `scenarios` 表达不同流量模型，正是为了让脚本在结构上贴近真实流量，而不是只把请求数堆上去。
 
-[现在就注册这场直播](/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)。你也可以[在这篇博文里了解 Grafana Labs 内部是如何使用 k6 的](/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=learn-how-to-get-started-with-k6-load-testing-and-grafana-in-this-weeks-live-webinar&plcmt=in-text)。
+[现在就注册这场直播](https://grafana.com/go/webinar/intro-to-load-testing-with-grafana-and-k6/?pg=blog&plcmt=in-text)。你也可以[在这篇博文里了解 Grafana Labs 内部是如何使用 k6 的](https://grafana.com/blog/2021/08/23/how-we-use-the-k6-load-testing-tool-for-developing-grafana/?pg=learn-how-to-get-started-with-k6-load-testing-and-grafana-in-this-weeks-live-webinar&plcmt=in-text)。
 
 ---
 

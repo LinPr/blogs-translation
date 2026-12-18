@@ -71,7 +71,7 @@ ClickPipes 的工作方式是在 ClickHouse Cloud 内部署一个或多个副本
 
 横向扩容也就是*向外扩容（scale out）*，指的是给 ClickPipe 增加更多副本。这种做法在把负载分摊到多个副本上时非常有效，能让系统并发处理更大的数据量。Kafka 通过多个 partition、Kinesis 通过多个 shard 天然支持横向扩展，ClickPipes 相应地按比例横向扩容即可跟上。
 
-{{< figure src="/images/posts/clickhouse/blog-0390-clickpipes-flexible-scaling-monitoring/01-scaling.svg" caption="两条扩容路径：纵向扩容提升单副本的 vCPU / 内存，横向扩容增加副本数，让更多 partition 并行消费。" >}}
+![两条扩容路径：纵向扩容提升单副本的 vCPU / 内存，横向扩容增加副本数，让更多 partition 并行消费。](/images/posts/clickhouse/blog-0390-clickpipes-flexible-scaling-monitoring/01-scaling.svg)
 
 > 💡 **译注**：纵向和横向不是二选一，而是先看瓶颈在哪。单条消息很大、schema 很复杂、需要更多内存做转换时，加副本没用——每个副本都会被同样的单条消息拖住，只能升规格；反之，如果单条消息很轻但 partition 很多，升规格只是让一个副本空转，增加副本数才能把 partition 真正并行消费掉。另外副本数超过 partition 数并不会更快，多出来的副本会因为没有可分配的 partition 而闲置。
 

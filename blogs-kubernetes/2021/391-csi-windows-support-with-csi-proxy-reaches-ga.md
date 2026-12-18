@@ -37,8 +37,7 @@ Kubernetes 中的 CSI Driver 有两个主要组件：运行在控制平面的 co
 
 下图示意了 Windows 节点上一次卷挂载请求的经过：
 
-{{< figure src="/images/posts/kubernetes/391-csi-windows-support-with-csi-proxy-reaches-ga/01-csi-proxy-arch.svg"
-    caption="Windows 节点上 CSI Driver 的 node plugin 通过命名管道上的 gRPC 调用宿主侧 csi-proxy.exe，由后者代替容器执行特权存储操作。" >}}
+![Windows 节点上 CSI Driver 的 node plugin 通过命名管道上的 gRPC 调用宿主侧 csi-proxy.exe，由后者代替容器执行特权存储操作。](/images/posts/kubernetes/391-csi-windows-support-with-csi-proxy-reaches-ga/01-csi-proxy-arch.svg)
 
 > 💡 **译注**：为什么非要绕一层 CSI Proxy？根因是 Windows 容器模型在 1.22 之前不提供「特权容器」——server silo 隔离下的容器进程没有宿主机文件系统与设备的管理员权限，无法调用 `Format-Volume`、`Mount-DiskImage` 这类 Win32/Storage API。把特权操作搬到宿主上常驻的 `csi-proxy.exe` 里，让容器只做 RPC 调用，是当时在不改动 Windows 容器隔离模型的前提下唯一可行的解法。这也是为什么后来 Windows HostProcess 容器一出现，社区就打算把 CSI Proxy 改成库直接链进驱动。
 

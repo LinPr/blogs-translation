@@ -36,8 +36,7 @@
 
 ## 最流行的几种部署策略是什么？
 
-{{< figure src="/images/posts/cncf/395-mastering-deployment-strategies-a-comprehensive-guide-to-blue-green-canary-and-more/01-canary-vs-bluegreen.svg"
-    caption="金丝雀按用户流量权重切分风险，蓝绿按整套环境切分风险：前者新旧版本共存、回滚调权重，后者一活一闲、回滚切环境。" >}}
+![金丝雀按用户流量权重切分风险，蓝绿按整套环境切分风险：前者新旧版本共存、回滚调权重，后者一活一闲、回滚切环境。](/images/posts/cncf/395-mastering-deployment-strategies-a-comprehensive-guide-to-blue-green-canary-and-more/01-canary-vs-bluegreen.svg)
 
 1. **金丝雀部署（Canary Deployment）**
 

@@ -57,8 +57,7 @@ Kubernetes 还在增长，但它已经成为云原生架构的主要构件。维
 
 下图把三者的作用面并排画出来，先分清楚「管哪一层」，再决定选型：
 
-{{< figure src="/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/02-landscape-fanout.svg"
-    caption="Kyverno、OPA 与 Cloud Custodian 的作用面差异：前者嵌在集群准入链路里，中者是通用的决策引擎，后者面向云厂商资源。" >}}
+![Kyverno、OPA 与 Cloud Custodian 的作用面差异：前者嵌在集群准入链路里，中者是通用的决策引擎，后者面向云厂商资源。](/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/02-landscape-fanout.svg)
 
 ## Kubernetes 里的 PaC
 
@@ -107,8 +106,7 @@ spec:
 
 下图是这条准入链路：请求不是直接落库，而是先被转成 `AdmissionReview` 交给策略层判定。
 
-{{< figure src="/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/01-admission-flow.svg"
-    caption="Kyverno 的准入链路：apiserver 把写请求以 AdmissionReview 转发给准入控制器，策略判定通过后才允许落库。" >}}
+![Kyverno 的准入链路：apiserver 把写请求以 AdmissionReview 转发给准入控制器，策略判定通过后才允许落库。](/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/01-admission-flow.svg)
 
 > 💡 **译注**：为什么 `validationFailureAction: Audit` 这个字段值得单独注意？因为它决定了策略是「只记一笔」还是「真的拦住」。`Audit` 模式下不合规的请求照样通过，只是被记进策略报告；改成 `Enforce` 才会真正拒绝。生产环境里常见的坑是：先在 Audit 下跑了几周、报告里一片绿，切到 Enforce 的当天才发现有一批历史工作负载从来就不合规——它们不是新增的，所以从来没被拦过。切换前先用 `background: true` 对存量对象跑一轮盘点，比事后救火便宜得多。
 
@@ -126,8 +124,7 @@ spec:
 
 它把能力分成四类：**Policy**、**Evaluation**、**Enforcement** 和 **Audit**，由此可以看出在这几步里哪一步的差距最大，并识别出这些差距以及与之相关的其他问题。
 
-{{< figure src="/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/03-maturity-loop.svg"
-    caption="成熟度模型的四个类别构成一个闭环：策略定义判据、评估产出结论、执行落实结论、审计再把结果反哺回策略。" >}}
+![成熟度模型的四个类别构成一个闭环：策略定义判据、评估产出结论、执行落实结论、审计再把结果反哺回策略。](/images/posts/cncf/1255-pac-in-the-cloud-native-landscape/03-maturity-loop.svg)
 
 ## 进一步了解云原生 PaC 版图
 

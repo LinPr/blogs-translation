@@ -52,7 +52,7 @@
 
 下图示意两种访问方式其实是同一条链路：
 
-{{< figure src="/images/posts/cncf/101-the-top-kubernetes-apis-for-cloud-native-observability-part-1-the-kubernetes-metrics-service-container-apis-3/01-flow.svg" caption="kubectl 并不是特殊通道，它只是 kube-apiserver 的一个客户端；观测工具用同样的端点与 watch 流即可把数据取走，差别只在于谁来过滤、谁来存储。" >}}
+![kubectl 并不是特殊通道，它只是 kube-apiserver 的一个客户端；观测工具用同样的端点与 watch 流即可把数据取走，差别只在于谁来过滤、谁来存储。](/images/posts/cncf/101-the-top-kubernetes-apis-for-cloud-native-observability-part-1-the-kubernetes-metrics-service-container-apis-3/01-flow.svg)
 
 *注意：API 返回的资源非常丰富，所以这里数据量很大。我在用 [jq](https://stedolan.github.io/jq/) 过滤 API 输出，只展示我从 kubectl 里看到的那些属性。[Chris Short 在演讲中建议](https://youtu.be/5LjTApwydao?t=2393)，一旦你掌握了想用的所有 kubectl 命令，紧接着就该学 jq——我同意！它是跟 JSON API 打交道的瑞士军刀。*
 
@@ -84,7 +84,7 @@ Kubernetes API Watcher 会告诉你某个资源被 ADDED、MODIFIED 或 DELETED�
 
 在这个例子里我用 Kubernetes Watcher 配合 Pod API 观察 Pod 资源的变化。当我删掉一个由 controller（这里是 Kubernetes Deployment）管理的 Pod 时，controller 会自动用一个新 Pod 顶替被删的 Pod——于是一次操作又产生了比你预期更多的变更。想更深入了解 Kubernetes Pod 状态变化，请看这份非常出色的 [Kubernetes Pod 生命周期文档](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)。
 
-{{< figure src="/images/posts/cncf/101-the-top-kubernetes-apis-for-cloud-native-observability-part-1-the-kubernetes-metrics-service-container-apis-3/02-compare.svg" caption="Events 是「发生了什么」的叙述流，Watcher 是「哪些对象变了」的增量信号；把 Watcher 挂在 Events 资源上，权限变更、Pod 驱逐这类事件本身也能被实时捕获，而不必轮询全量列表。" >}}
+![Events 是「发生了什么」的叙述流，Watcher 是「哪些对象变了」的增量信号；把 Watcher 挂在 Events 资源上，权限变更、Pod 驱逐这类事件本身也能被实时捕获，而不必轮询全量列表。](/images/posts/cncf/101-the-top-kubernetes-apis-for-cloud-native-observability-part-1-the-kubernetes-metrics-service-container-apis-3/02-compare.svg)
 
 注意：如果你以前没玩过 Kubernetes API，可以用 `kubectl proxy` 拿到访问入口。[更多信息见 Kubernetes 文档](https://kubernetes.io/docs/tasks/extend-kubernetes/http-proxy-access-api/)。
 

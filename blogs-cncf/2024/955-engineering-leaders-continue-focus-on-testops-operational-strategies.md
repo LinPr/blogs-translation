@@ -53,8 +53,7 @@ Bhola 在我们的邮件交流中谈到，LambdaTest 如何基于实时指标与
 
 「我们的 CI 环境可以针对后端服务测试多种云和 Kubernetes 配置，针对前端测试不同浏览器类型与形态因子（form factor），」Friedman 解释道。「我们用统一的开放源代码遥测工具与测试平台来标准化测试流程，以管理一组标准的 CI 检查。」这有助于在全局保证较高质量水平，以及在应用之间保持高度一致性。
 
-{{< figure src="/images/posts/cncf/955-engineering-leaders-continue-focus-on-testops-operational-strategies/01-test-layers.svg"
-    caption="分层测试的分工：开发环境只求快，CI 负责兼容性矩阵，预生产负责系统级验证，最后还要给结果处理留出消化能力——四层各自只回答一个问题。" >}}
+![分层测试的分工：开发环境只求快，CI 负责兼容性矩阵，预生产负责系统级验证，最后还要给结果处理留出消化能力——四层各自只回答一个问题。](/images/posts/cncf/955-engineering-leaders-continue-focus-on-testops-operational-strategies/01-test-layers.svg)
 
 对「优先测哪些环境（设备、平台、浏览器）」这件事的取舍，几十年来并没有实质变化。「我认为这里存在一个被错过的机会，」以创建开源自动化服务器 Jenkins 而闻名的 [Kohsuke Kawaguchi](https://www.linkedin.com/in/kohsukekawaguchi) 说。「数据的极大丰富，」他阐述道，「再加上机器学习，本应让我们能就『哪些测试在哪些环境上值得做』做出更智能、更细粒度的决策。」
 

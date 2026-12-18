@@ -54,7 +54,7 @@ Prometheus 通常跑在集群内部，但要让跨集群的服务发现工作起
 
 下图是这套抓取关系——注意它是「少数盯多数」的结构，而不是每个集群自成一体：
 
-{{< figure src="/images/posts/grafana/635-how-we-use-metamonitoring-prometheus-servers-to-monitor-all-other-prometheus-servers-at-grafana-labs/01-topology.svg" caption="少数几个元监控 Prometheus（HA pair）跨集群抓取每个集群里的 Prometheus HA pair；元监控实例之间也互相抓取，任意一个集群整体失联都能被其他实例发现。" >}}
+![少数几个元监控 Prometheus（HA pair）跨集群抓取每个集群里的 Prometheus HA pair；元监控实例之间也互相抓取，任意一个集群整体失联都能被其他实例发现。](/images/posts/grafana/635-how-we-use-metamonitoring-prometheus-servers-to-monitor-all-other-prometheus-servers-at-grafana-labs/01-topology.svg)
 
 ### 认证
 
@@ -222,7 +222,7 @@ PagerDuty 被配置成把这条告警转发给 Dead Man's Snitch，并在 10 分
 
 下图是完整的心跳路径，注意它的终点不是人，而是「有没有按时到」这件事本身：
 
-{{< figure src="/images/posts/grafana/635-how-we-use-metamonitoring-prometheus-servers-to-monitor-all-other-prometheus-servers-at-grafana-labs/02-heartbeat.svg" caption="AlwaysFiringAlert 每 15 分钟经 Alertmanager 发往 PagerDuty，PagerDuty 在 10 分钟后自动解决并转发给 Dead Man's Snitch；Snitch 每小时未收到心跳即报警。" >}}
+![AlwaysFiringAlert 每 15 分钟经 Alertmanager 发往 PagerDuty，PagerDuty 在 10 分钟后自动解决并转发给 Dead Man's Snitch；Snitch 每小时未收到心跳即报警。](/images/posts/grafana/635-how-we-use-metamonitoring-prometheus-servers-to-monitor-all-other-prometheus-servers-at-grafana-labs/02-heartbeat.svg)
 
 ## 最后，这条心跳链路
 

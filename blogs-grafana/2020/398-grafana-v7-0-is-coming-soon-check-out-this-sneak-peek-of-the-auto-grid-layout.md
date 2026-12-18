@@ -28,13 +28,13 @@ Grafana v7.0 下个月就要来了！这里先偷看一眼其中一个新功能�
 
 看看我们其他的 7.0 预览：
 
-- [新的 table panel](/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
-- [Explore 里的查询历史](/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
-- [panel inspector](/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
+- [新的 table panel](https://grafana.com/blog/2020/04/28/grafana-7.0-sneak-peek-new-table-panel-for-dashboards/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
+- [Explore 里的查询历史](https://grafana.com/blog/2020/04/30/grafana-7.0-sneak-peek-query-history-in-explore/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
+- [panel inspector](https://grafana.com/blog/2020/05/11/grafana-7.0-sneak-peek-panel-inspector-lets-you-get-raw-data-and-download-as-csv/?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)
 
-7.0 beta 现在就能用了！[点这里下载](/grafana/download/7.0.0-beta1?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)。
+7.0 beta 现在就能用了！[点这里下载](https://grafana.com/grafana/download/7.0.0-beta1?pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)。
 
-随着 7.0 在 GrafanaCONline 期间正式发布，我们还会公布更多消息。想收到更新、以及如何收看我们 GrafanaCONline 直播演讲的说明，请在[这里](/about/events/grafanacon/2020/?isource=blog&pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)注册。
+随着 7.0 在 GrafanaCONline 期间正式发布，我们还会公布更多消息。想收到更新、以及如何收看我们 GrafanaCONline 直播演讲的说明，请在[这里](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafana-v7-0-is-coming-soon-check-out-this-sneak-peek-of-the-auto-grid-layout&plcmt=in-text)注册。
 
 > 💡 **译注**：为什么 auto 布局要做到「网格」才有意义？因为 stat 和 gauge 是「一图多值」型面板——一个面板里常常按 series 或按字段重复出十几个小 `stat`/`gauge`。旧逻辑只有堆叠方向这一个自由度，于是当面板被拉成很宽的时候，横向堆叠会让每个小图都变得细长、高度被白白浪费；而纵向堆叠在窄高面板里同样会浪费宽度。网格化的关键在于把「列数」也变成一个由面板尺寸推导出的量，让子可视化的宽高比尽量贴合面板的宽高比。这也解释了为什么这个改动只提 stat / gauge：它们是唯一「按数量重复子可视化」的面板类型，别的面板没有这个问题。
 

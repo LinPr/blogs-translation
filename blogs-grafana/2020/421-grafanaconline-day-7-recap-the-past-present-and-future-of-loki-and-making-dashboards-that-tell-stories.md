@@ -8,7 +8,7 @@
 
 ## 核心要点
 
-- 这场 Loki 演讲紧接 [Loki v1.5.0 发布](/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/)之后，由 Loki tech lead Ed Welch 与 maintainer Cyril Tovena 主讲。
+- 这场 Loki 演讲紧接 [Loki v1.5.0 发布](https://grafana.com/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/)之后，由 Loki tech lead Ed Welch 与 maintainer Cyril Tovena 主讲。
 - 内容分三段：项目历史、当前新特性、以及下一步计划——包括 40GB/s 量级的查询并行化测试和 LogQL 查询语言的扩展。
 - Julien Pivotto（Inuits 开源顾问、Prometheus maintainer）主讲 Powerful graph representations in Grafana，强调 dashboard 要给「很多人」读得懂，而不只是给作者自己看。
 - 他给出的方法是针对不同场景选不同的可视化形式，并用 Grafana 的高级功能降低阅读门槛。
@@ -20,33 +20,33 @@
 
 ---
 
-GrafanaCONline 正在直播！希望你能赶上我们全部的精彩[线上场次](/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text#schedule)。
+GrafanaCONline 正在直播！希望你能赶上我们全部的精彩[线上场次](https://grafana.com/about/events/grafanacon/2020/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text#schedule)。
 
 如果你还没跟上这些演讲，这里是会议第七天你错过内容：
 
 ## Loki 的未来（以及过去与现在）
 
-作为 [Loki v1.5.0 发布](/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)的完美后续，Loki tech lead Ed Welch 与 Loki maintainer Cyril Tovena 联袂带来一场演讲，讲这个项目的历史、当下有什么新东西、以及接下来是什么——包括 40GB/s 量级的查询并行化测试，以及 LogQL 查询语言的扩展。
+作为 [Loki v1.5.0 发布](https://grafana.com/blog/2020/05/20/loki-v1.5.0-released-with-no-more-dependency-on-a-separate-index-store/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)的完美后续，Loki tech lead Ed Welch 与 Loki maintainer Cyril Tovena 联袂带来一场演讲，讲这个项目的历史、当下有什么新东西、以及接下来是什么——包括 40GB/s 量级的查询并行化测试，以及 LogQL 查询语言的扩展。
 
 > 💡 **译注**：把「40GB/s」和「LogQL 扩展」放在一起看，能看出 Loki 当时的两条主线。Loki 的索引只存标签、日志正文压进对象存储，这个设计让写入极为便宜，代价是查询必须真的去扫 chunk——所以查询性能几乎完全取决于「能不能把一次查询拆到足够多的并行任务上」。40GB/s 说的是扫描吞吐能力，不是单查询延迟；它的意义在于大范围时间窗的 grep 从「等几分钟」变成「等几秒」。而 LogQL 的扩展是另一侧：既然扫描这么贵，就要让用户尽可能在扫描阶段多过滤、少回传，语法上多出来的能力本质上都是在减少需要解压和传输的字节数。
 
-点此查看他们的演讲[这里](/go/grafanaconline/loki-future/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)。
+点此查看他们的演讲[这里](https://grafana.com/go/grafanaconline/loki-future/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)。
 
 ## 用 dashboard 讲故事
 
 Inuits 的开源顾问、同时也是 Prometheus maintainer 的 Julien Pivotto 讨论了 Grafana 中图形表达的力量。他强调，让 dashboard 讲故事、并且能被许多不同的人读懂，这一点非常重要。随后他分享了如何用 Grafana 的高级功能为不同情境做可视化、并让它们易读的技巧。
 
-点播完整演讲在[这里](/go/grafanaconline/powerful-graph-representations-in-grafana/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)。
+点播完整演讲在[这里](https://grafana.com/go/grafanaconline/powerful-graph-representations-in-grafana/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)。
 
 ## 第三周从周二开始，场次如下
 
-- [Grafana plugins](/go/grafanaconline/grafana-plugins/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Dominik Prokop**
+- [Grafana plugins](https://grafana.com/go/grafanaconline/grafana-plugins/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)，演讲者是 Grafana Labs 软件工程师 **Dominik Prokop**
 
-- [Chrome browsing data to Grafana — as you browse](/go/grafanaconline/chrome-browsing-data-to-grafana-as-you-browse/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)，演讲者是 [supervisor.com](http://supervisor.com) CTO **Matti Paksula**
+- [Chrome browsing data to Grafana — as you browse](https://grafana.com/go/grafanaconline/chrome-browsing-data-to-grafana-as-you-browse/?isource=blog&pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)，演讲者是 [supervisor.com](http://supervisor.com) CTO **Matti Paksula**
 
 别忘了，活动期间你可以在 Slack 上和 Grafana 社区交流、获取 Grafana Labs 团队的最新消息。在[这里](https://slack.grafana.com/?pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text)注册并加入 `#grafanaconline` 频道。
 
-完整日程见[这里](/about/events/grafanacon/2020/?pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text#schedule)。
+完整日程见[这里](https://grafana.com/about/events/grafanacon/2020/?pg=grafanaconline-day-7-recap-the-past-present-and-future-of-loki-and-making-dashboards-that-tell-stories&plcmt=in-text#schedule)。
 
 ---
 

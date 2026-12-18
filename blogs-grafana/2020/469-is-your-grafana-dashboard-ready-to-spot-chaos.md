@@ -30,9 +30,9 @@ Chaos Monkey 催生了一套新的方法论，叫做 [Chaos Engineering](http://
 
 > 💡 **译注**：Chaos Engineering 常被误解成「随机搞破坏」，但它其实是一套受控实验：先提出「系统在 X 故障下应保持 Y 行为」的假设，再在限定爆炸半径（blast radius）内注入故障，最后用监控数据判定假设成立与否。所以实验的价值完全取决于观测能力——没有指标、日志、trace 作为判据，注入故障只是制造了一次事故，而不是一次实验。这也是本文把「监控栈」放在「注入工具」同等位置讨论的原因。
 
-毕竟，如果一个 Chaos Engineering 实验无法让你看清它究竟对你的系统做了什么，那这个实验又有什么用呢？反过来讲，你又怎么知道当前的监控配置能不能帮你发现一次故障？本着社区之间知识共享的精神，我们决定联合举办一场特别的线上 webinar——[「Running Chaos Engineering experiments with Gremlin and Grafana」](/go/chaos-engineering-with-gremlin-and-grafana/?pg=blog&plcmt=body-txt)，时间是 8 月 12 日。
+毕竟，如果一个 Chaos Engineering 实验无法让你看清它究竟对你的系统做了什么，那这个实验又有什么用呢？反过来讲，你又怎么知道当前的监控配置能不能帮你发现一次故障？本着社区之间知识共享的精神，我们决定联合举办一场特别的线上 webinar——[「Running Chaos Engineering experiments with Gremlin and Grafana」](https://grafana.com/go/chaos-engineering-with-gremlin-and-grafana/?pg=blog&plcmt=body-txt)，时间是 8 月 12 日。
 
-欢迎参加 Gremlin 的 Advocacy 总监 [Jason Yee](http://twitter.com/gitbisect) 与 Grafana Labs 的 Developer Advocate [Marcus Olsson](/author/marcusolsson/?pg=is-your-grafana-dashboard-ready-to-spot-chaos&plcmt=in-text) 带来的这场面向初学者的分享，他们会讲清 Chaos Engineering 如何通过更好的监控与测试来改进你的故障响应方式。你准备好往自己的 Grafana dashboard 上放点混乱了吗？[点此注册](/go/chaos-engineering-with-gremlin-and-grafana/?pg=blog&plcmt=body-txt)。
+欢迎参加 Gremlin 的 Advocacy 总监 [Jason Yee](http://twitter.com/gitbisect) 与 Grafana Labs 的 Developer Advocate [Marcus Olsson](https://grafana.com/author/marcusolsson/?pg=is-your-grafana-dashboard-ready-to-spot-chaos&plcmt=in-text) 带来的这场面向初学者的分享，他们会讲清 Chaos Engineering 如何通过更好的监控与测试来改进你的故障响应方式。你准备好往自己的 Grafana dashboard 上放点混乱了吗？[点此注册](https://grafana.com/go/chaos-engineering-with-gremlin-and-grafana/?pg=blog&plcmt=body-txt)。
 
 ## 总结
 

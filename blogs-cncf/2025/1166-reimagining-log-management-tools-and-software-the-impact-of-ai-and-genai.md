@@ -67,8 +67,7 @@
 
 下图把这六组对比压成一张「旧做法 vs. AI 做法」的对照。
 
-{{< figure src="/images/posts/cncf/1166-reimagining-log-management-tools-and-software-the-impact-of-ai-and-genai/02-traditional-vs-ai.svg"
-    caption="传统日志管理与 AI/GenAI 日志管理的六组能力对比：人工搜索、固定阈值、表层告警、查询语法、人工追因、已知问题，逐项对应到自动分析、自适应检测、可读解释、自然语言、自动关联与模式偏移识别。" >}}
+![传统日志管理与 AI/GenAI 日志管理的六组能力对比：人工搜索、固定阈值、表层告警、查询语法、人工追因、已知问题，逐项对应到自动分析、自适应检测、可读解释、自然语言、自动关联与模式偏移识别。](/images/posts/cncf/1166-reimagining-log-management-tools-and-software-the-impact-of-ai-and-genai/02-traditional-vs-ai.svg)
 
 ## **为什么日志管理对可观测性重要，以及 AI/GenAI 如何提升它**
 
@@ -107,8 +106,7 @@
 
 下图是 Agent 介入后的完整链路：它把「原始日志 → 可执行结论」之间原本由人承担的语义工作单独抽成了一层。
 
-{{< figure src="/images/posts/cncf/1166-reimagining-log-management-tools-and-software-the-impact-of-ai-and-genai/01-ai-agent-pipeline.svg"
-    caption="AI Agent 位于遥测数据与结论交付之间：向左侧摄取日志、metrics、traces 并做上下文关联，向右侧产出根因假设与可读解释，再经 Slack 或 Teams 等协作入口进入对话式追问。" >}}
+![AI Agent 位于遥测数据与结论交付之间：向左侧摄取日志、metrics、traces 并做上下文关联，向右侧产出根因假设与可读解释，再经 Slack 或 Teams 等协作入口进入对话式追问。](/images/posts/cncf/1166-reimagining-log-management-tools-and-software-the-impact-of-ai-and-genai/01-ai-agent-pipeline.svg)
 
 ## **AI 在日志管理软件中的关键用例**
 

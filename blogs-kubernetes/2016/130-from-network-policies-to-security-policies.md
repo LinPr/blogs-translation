@@ -24,7 +24,7 @@
 
 **Kubernetes NetworkPolicy**
 
-Kubernetes 支持一套[用于网络策略的新 API](/docs/user-guide/networkpolicies/)，它提供了一个精巧的模型来隔离应用、缩小其攻击面。这个特性出自 [SIG-Network 小组](https://github.com/kubernetes/community/wiki/SIG-Network)，借助 Kubernetes 内置的标签（label）与选择器（selector）构造，定义网络策略变得非常容易且优雅。
+Kubernetes 支持一套[用于网络策略的新 API](https://kubernetes.io/docs/user-guide/networkpolicies/)，它提供了一个精巧的模型来隔离应用、缩小其攻击面。这个特性出自 [SIG-Network 小组](https://github.com/kubernetes/community/wiki/SIG-Network)，借助 Kubernetes 内置的标签（label）与选择器（selector）构造，定义网络策略变得非常容易且优雅。
 
 Kubernetes 把这类网络策略的实现留给了第三方，并未提供默认实现。
 
@@ -42,9 +42,9 @@ Trireme 中的认证与授权功能叠加在 TCP 协商序列之上。身份（�
 
 下图示意一次被策略允许的连接是怎么建立的——注意鉴权发生在握手阶段，而不是数据面上逐个包过滤：
 
-{{< figure src="/images/posts/kubernetes/130-from-network-policies-to-security-policies/01-flow.svg" caption="Trireme 把「能不能连」的判断前移到 TCP 建立阶段：身份由标签派生并签成 JWT，接收端用签名和本地策略缓存做判定，通过后流量直接交给内核转发。" >}}
+![Trireme 把「能不能连」的判断前移到 TCP 建立阶段：身份由标签派生并签成 JWT，接收端用签名和本地策略缓存做判定，通过后流量直接交给内核转发。](/images/posts/kubernetes/130-from-network-policies-to-security-policies/01-flow.svg)
 
-Trireme 实现直接与 Kubernetes master 通信，不需要外部控制器，它接收策略更新与 Pod 实例化的通知，从而维护一份本地策略缓存并按要求更新授权规则。Trireme 各组件之间不需要任何需要同步的共享状态。Trireme 既可以作为独立进程部署在每个 worker 上，也可以用 [DaemonSet](/docs/admin/daemons/) 部署。在后一种情况下，Kubernetes 接管 Trireme Pod 的生命周期。
+Trireme 实现直接与 Kubernetes master 通信，不需要外部控制器，它接收策略更新与 Pod 实例化的通知，从而维护一份本地策略缓存并按要求更新授权规则。Trireme 各组件之间不需要任何需要同步的共享状态。Trireme 既可以作为独立进程部署在每个 worker 上，也可以用 [DaemonSet](https://kubernetes.io/docs/admin/daemons/) 部署。在后一种情况下，Kubernetes 接管 Trireme Pod 的生命周期。
 
 Trireme 的简洁性来自「安全策略」与「网络传输」的分离。策略执行直接关联到连接上呈现的标签，而与 Pod 通信所用的网络方案无关。这种身份链接让运维人员拥有极大的灵活性：可以用任何自己喜欢的网络方案，而不必把安全策略的执行绑定到网络实现的细节上。同时，在联邦集群之间实施安全策略也变得简单可行。
 

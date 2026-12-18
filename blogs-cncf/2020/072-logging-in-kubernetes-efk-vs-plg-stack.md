@@ -23,7 +23,7 @@
 
 随着分布式系统复杂度不断提高、云原生方案越来越多，监控与可观测性成为理解系统行为的关键环节。我们需要可扩展的工具，能从所有服务采集数据，并给工程师一个关于性能、错误、日志与组件可用性的统一视图。这些工具还必须在成本上可控、性能上过关。本文会依次看两套流行方案——EFK（Elasticsearch）与 PLG（Loki），理解它们的架构与差异。
 
-{{< figure src="/images/posts/cncf/072-logging-in-kubernetes-efk-vs-plg-stack/01-compare.svg" caption="两套栈的分界线是「为谁建索引」：EFK 为日志正文建倒排索引，换来全文检索与相关性排序，代价是索引本身要占块存储与内存；PLG 只索引 label，正文压缩进对象存储，换来成本与运维简单，代价是正文只能靠扫描过滤。" >}}
+![两套栈的分界线是「为谁建索引」：EFK 为日志正文建倒排索引，换来全文检索与相关性排序，代价是索引本身要占块存储与内存；PLG 只索引 label，正文压缩进对象存储，换来成本与运维简单，代价是正文只能靠扫描过滤。](/images/posts/cncf/072-logging-in-kubernetes-efk-vs-plg-stack/01-compare.svg)
 
 ## EFK 技术栈
 
@@ -98,7 +98,7 @@ Loki 的设计让它既能当单体用，也能当微服务用。单进程模式
 
 下图把上面这些组件串成一条链路，可以看清「写」与「读」在哪一步分家：
 
-{{< figure src="/images/posts/cncf/072-logging-in-kubernetes-efk-vs-plg-stack/02-flow.svg" caption="Promtail 推送到 distributor 后按 stream 一致性哈希分片，ingester 把日志攒成 gzip 的 chunk，写满即刷到 Index（元数据）与 Chunks（对象存储）；Querier 走反方向，先查 Index 定位候选 chunk，再从对象存储读出来逐行过滤。" >}}
+![Promtail 推送到 distributor 后按 stream 一致性哈希分片，ingester 把日志攒成 gzip 的 chunk，写满即刷到 Index（元数据）与 Chunks（对象存储）；Querier 走反方向，先查 Index 定位候选 chunk，再从对象存储读出来逐行过滤。](/images/posts/cncf/072-logging-in-kubernetes-efk-vs-plg-stack/02-flow.svg)
 
 下面看看实际运行效果。
 

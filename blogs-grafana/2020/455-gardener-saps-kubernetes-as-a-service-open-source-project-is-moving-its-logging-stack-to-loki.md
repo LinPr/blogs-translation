@@ -20,7 +20,7 @@
 
 ---
 
-*Kristian Zhelyazkov 是 SAP 的开发者，参与 [Gardener](https://gardener.cloud/) 这个由 SAP 主导的 Kubernetes-as-a-service 开源项目。在这篇客座博客里，他解释了项目为什么要把日志栈迁移到 [Loki](/oss/loki?pg=gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki&plcmt=in-text)。*
+*Kristian Zhelyazkov 是 SAP 的开发者，参与 [Gardener](https://gardener.cloud/) 这个由 SAP 主导的 Kubernetes-as-a-service 开源项目。在这篇客座博客里，他解释了项目为什么要把日志栈迁移到 [Loki](https://grafana.com/oss/loki?pg=gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki&plcmt=in-text)。*
 
 ## 关于 Gardener
 
@@ -75,9 +75,9 @@ Gardener 集群自带针对这些集群控制面的监控与日志栈。监控�
 3. 只有一套统一的监控与日志 UI（Grafana），指标和日志都在同一个地方。我们有一个 Prometheus，它从 Loki 抓取指标。目前我们只有一条告警，用于 Up/Down。
 4. 相比之前的（EFFK）栈，这套栈需要的资源（CPU、内存）少得多。
 
-{{< figure src="/images/posts/grafana/455-gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki/01-compare.svg" caption="旧 EFFK 栈与新 Loki 栈的对照：前者要经过 Fluentd 与 Elasticsearch 两层中间件才能到 Kibana，后者由 Fluent Bit 插件直接按集群路由到各自的 Loki 实例，UI 统一回 Grafana。" >}}
+![旧 EFFK 栈与新 Loki 栈的对照：前者要经过 Fluentd 与 Elasticsearch 两层中间件才能到 Kibana，后者由 Fluent Bit 插件直接按集群路由到各自的 Loki 实例，UI 统一回 Grafana。](/images/posts/grafana/455-gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki/01-compare.svg)
 
-{{< figure src="/images/posts/grafana/455-gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki/02-flow.svg" caption="新栈的日志路径：seed 集群上的控制面组件写日志，Fluent Bit 插件按 shoot 归属路由到对应 Loki 实例，Grafana 同时作为查询入口，Prometheus 反向抓取 Loki 自身的指标。" >}}
+![新栈的日志路径：seed 集群上的控制面组件写日志，Fluent Bit 插件按 shoot 归属路由到对应 Loki 实例，Grafana 同时作为查询入口，Prometheus 反向抓取 Loki 自身的指标。](/images/posts/grafana/455-gardener-saps-kubernetes-as-a-service-open-source-project-is-moving-its-logging-stack-to-loki/02-flow.svg)
 
 ## 结论
 

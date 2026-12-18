@@ -247,8 +247,7 @@ Kubescape 与 kube-bench 在支持的框架、部署方式、执行扫描与给�
 
 下图概括了两者的覆盖范围差异：
 
-{{< figure src="/images/posts/cncf/250-securing-kubernetes-cluster-using-kubescape-and-kube-bench/01-compare.svg"
-    caption="kube-bench 的视野在节点与文件系统层，输出是精确到文件与 flag 的基线检查；Kubescape 的视野在集群对象层，输出是可下钻到具体字段的策略违规。" >}}
+![kube-bench 的视野在节点与文件系统层，输出是精确到文件与 flag 的基线检查；Kubescape 的视野在集群对象层，输出是可下钻到具体字段的策略违规。](/images/posts/cncf/250-securing-kubernetes-cluster-using-kubescape-and-kube-bench/01-compare.svg)
 
 需要记住的是，ARMO 门户是托管方案，使用它就意味着要通过 Kubescape 把集群内资源的信息共享出去。不过如前面所说，你也可以只用 CLI 模式运行 Kubescape（见 Kubescape GitHub 仓库中 Offline/Air-gaped Environment Support 一节）。
 

@@ -8,7 +8,10 @@
 ## 1. 这个仓库是什么
 
 一个**中文翻译文档库**，不是代码仓库。把英文技术博客（OpenTelemetry、Grafana、
-Kubernetes、CNCF、VictoriaMetrics 等）**全文翻译**成简体中文，再用 Hugo 发布成站。
+Kubernetes、CNCF、VictoriaMetrics、ClickHouse 等）**全文翻译**成简体中文。
+
+**纯 Markdown + 图片引用，没有构建步骤**：任何 Markdown 渲染器直接打开就能读，
+图片用仓库根目录的 `/images/...` 绝对路径，不做 Hugo 之类的预编译。
 
 主题不限于可观测性——凡是官方博客都收。
 
@@ -19,13 +22,20 @@ Kubernetes、CNCF、VictoriaMetrics 等）**全文翻译**成简体中文，再�
 | `blogs-kubernetes/` | kubernetes.io/blog | 778 |
 | `blogs-otel/` | opentelemetry.io/blog | 287 |
 | `blogs-victoriametrics/` | victoriametrics.com/blog | 200 |
-| `blogs-clickhouse/` | clickhouse.com/blog | 117 |
-| `site/` | Hugo 站点（构建 + 部署） | — |
-| `tools/` | 全流程脚本（同步 / 领活 / 校验 / 补写 / 部署） | — |
-| `notes/` | 自研整理的技术长文（不按年份、非翻译） | 5 |
+| `blogs-clickhouse/` | clickhouse.com/blog | 907 |
+| `notes/` | 原创专题 + DDIA 读书笔记 | 6 + 14 |
+| `images/posts/<来源>/<slug>/` | 示意图（SVG），正文用 `/images/...` 引用 | 3651 |
+| `tools/` | 全流程脚本（同步 / 领活 / 校验 / 画图） | — |
 | `envoy/`、`specs_otel/`、`otel/` | 其他文档整理，**不在博客流程内** | — |
 
-站点：**http://8.154.17.184/**（ECS，`ssh ecs`，nginx:alpine 容器 `blog`）
+### 怎么读
+
+```bash
+# 在仓库根目录起服务（图片是 /images/... 绝对路径，必须从根目录起）
+go-grip -H 0.0.0.0 ./
+```
+
+或直接用任意 Markdown 渲染器打开 `README.md`（根索引，含全部链接）。
 
 ### ClickHouse 只翻博客，不翻文档
 
@@ -48,9 +58,9 @@ python3 tools/ch_pool.py --out .work                    # 生成 .work/pool-ch-b
 放**原创整理**的长文（如 `victoriametrics-stack.md`、`otel-qa.md`），与博客译文分开：
 
 - 不按年份归档、没有编号、没有单一原文 URL
-- 在站点上归到「专题」栏目，侧边栏单列
-- 新增一篇只需：写进 `notes/`，再在 `site/build.py` 的 `NOTES` 里加一行
-  `('<文件名>.md', '<组>', '<组标题>', <排序>)`
+- 归到「专题」栏目，在 `README.md` 的「专题」小节列出
+- 新增一篇：写进 `notes/`，再在 `README.md` 加一行链接即可，**没有别的注册步骤**
+- DDIA 读书笔记在 `notes/ddia-chN/`，系列目录是 `notes/ddia/index.md`
 
 **根目录不放内容长文**，只留 `AGENTS.md` / `HANDOFF.md` / `TRANSLATION_FORMAT.md` 三份元文档。
 
@@ -124,7 +134,7 @@ python3 tools/claim.py .work/pool-<SITE>.json 4 --out .work/c-X.json
 - 正文至少一条 `> 💡 **译注**：…`，讲清「为什么」
 - 代码/配置/URL/产品名保留英文
 - 图按需：讲架构/数据流/组件连接时用 tools/diagrams/kit.py 画一张，
-  正文用 {{< figure src="/images/posts/<site>/<slug>/01-flow.svg" caption="…" >}} 引用；
+  正文用标准 Markdown 图片引用：`![一句话说明机制](/images/posts/<site>/<slug>/01-flow.svg)`
   公告/活动/访谈/观点类不画，宁可无图不凑数
 - 丢掉 staging 噪声（Posted on / by 作者 / This article is more than one year old...）
 - 不改 README / _manifest.json / 索引文件
@@ -140,19 +150,17 @@ python3 tools/verify_batch.py <SITE> --only-new -v 2>&1 | grep <slug>   # 无 [H
 `parallel()` 可以到 32–48 个。实测 32 并发是最优点（约 6 篇/分钟），
 48 并发单篇变慢、总吞吐反而下降。
 
-### 2.4 收尾三件事
+### 2.4 收尾两件事
 
 ```bash
 python3 tools/verify_batch.py            # 硬伤必须为 0
 python3 tools/update_readme.py           # 刷新各站 README 篇目表与计数
-cd site && ./deploy.sh                   # 本地构建 + 部署（约 30 秒）
 ```
 
-验证线上：
+新增内容后如果篇数有变化，顺带更新根 `README.md` 的统计表
+（`python3 .work/mk_index.py` 之类的一次性脚本，或手工改表）。
 
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" http://8.154.17.184/
-```
+没有部署步骤——写完 md 就能读。
 
 ---
 
@@ -193,9 +201,11 @@ curl -s -o /dev/null -w "%{http_code}\n" http://8.154.17.184/
 - 正文至少 1 条 `> 💡 **译注**：…`，讲清「为什么」而不是「是什么」
 - 图**按需**：讲架构 / 数据流 / 组件连接 / 决策流程 / 状态机时才画；
   公告、活动、访谈、观点类**不画**。宁可无图，不要为凑数画
-- **画了图必须在正文引用**（`{{< figure >}}`），否则 `verify_batch.py` 判硬伤
+- **画了图必须在正文引用**：`![说明](/images/posts/<来源>/<slug>/NN-name.svg)`，
+  否则 `verify_batch.py` 判硬伤
+- 图片路径必须是 `/images/...` 开头的**绝对路径**（相对路径在 go-grip 下会 404）
 - 正文里的伪标签（`<service>`、`<namespace>`）要写成行内代码，
-  否则 Hugo 会当 HTML 标签，严重时整站构建失败
+  否则会被 Markdown 渲染器当 HTML 标签吃掉
 
 ### 目录与命名
 
@@ -219,7 +229,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://8.154.17.184/
 import sys; sys.path.insert(0, 'tools/diagrams')
 from kit import flow, layers, compare, fanout, loop_flow, timeline
 
-IMG = 'site/static/images/posts/<site>/<slug>'
+IMG = 'images/posts/<site>/<slug>'
 
 flow(['应用 SDK', 'Collector', '后端'], title='数据流向', sub='…',
      notes=['OTLP', 'remote_write'], caption_each=['埋点', '批处理', '存储'],
@@ -250,18 +260,23 @@ timeline([('v9.0', '统一告警', '说明')], out=f'{IMG}/06-timeline.svg')
 
 ---
 
-## 5. 部署
+## 5. 本地预览
+
+没有构建步骤，但有两点要注意：
 
 ```bash
-cd site && ./deploy.sh          # 本地构建 + rsync 发布（约 30 秒）
-cd site && ./deploy.sh --fast   # 跳过构建，直接推现有 public/
-cd site && ./deploy.sh --remote # 强制在 ECS 上构建（本地无 hugo 时的备选）
+# 1) 从「仓库根目录」起服务，图片是 /images/... 绝对路径
+go-grip -H 0.0.0.0 ./
+
+# 2) 或直接用编辑器 / 任意 Markdown 渲染器打开单个 md
 ```
 
-- **本地已装 hugo**：`./.bin/hugo`（v0.170.1）。`deploy.sh` 会自动优先用它
-- 本地全站 4964 页构建约 **11–30 秒**；ECS 只有 1.6GB 内存，要跑 **10–16 分钟**且易 OOM
-- ECS 已加 2GB swap（`/swapfile`）；`site/hugo.toml` 里 `timeout = "300s"`
-- 目标机 `ssh ecs`，静态目录 `/srv/blog/site`，容器 `blog`，只支持 HTTP
+- `markdown` 命令（zsh 函数）= `go-grip -H <本机IP> ./`，等价于上面的写法
+- **不要用相对路径引用图片**（如 `../images/x.svg`）：go-grip 会按文档所在目录解析，404
+- 新增/删除文章后，`README.md` 的统计表可以手工改，或重跑一次性索引脚本
+
+历史说明：本仓库曾经用 Hugo 生成站点并部署到 ECS（`8.154.17.184`）。
+已改为纯 Markdown，`site/` 与 CI 部署流程均已移除。
 
 ---
 
@@ -281,8 +296,9 @@ cd site && ./deploy.sh --remote # 强制在 ECS 上构建（本地无 hugo 时�
 | `tools/make_batches.py` | 切批次 |
 | `tools/diagrams/kit.py` | SVG 构造器（推荐） |
 | `tools/diagrams/svglib.py` | 底层 SVG 画布（自定义版式时用） |
-| `site/build.py` | `blogs-*` → Hugo content |
-| `site/deploy.sh` | 构建 + 部署 |
+| `blogs-clickhouse/scripts/fetch.py` | ClickHouse 博客抓取 |
+| `tools/ch_pool.py` | ClickHouse 待译池 |
+| `tools/ch_fetch_index.py` | 枚举 ClickHouse 博客/文档索引 |
 
 ---
 
@@ -291,10 +307,10 @@ cd site && ./deploy.sh --remote # 强制在 ECS 上构建（本地无 hugo 时�
 | 坑 | 说明与修法 |
 |----|-----------|
 | **`fetch.py --enumerate` 会重编号覆写 manifest** | 见 §2.2。用 `tools/sync.py` 代替 |
-| **Hugo 单页渲染超时** | ECS 内存不足所致。已加 2GB swap、`timeout = "300s"`；**优先本地构建** |
-| **远端 `/bin/sh` 是 dash** | `set -o pipefail` 无效，`cmd \| tail` 会吞掉退出码。`deploy.sh` 用 `bash -o pipefail -c` |
+| **图片必须用绝对路径** | `/images/...` 可用；`../images/...` 在 go-grip 下 404 |
+| **`{{< figure >}}` 是 Hugo 语法** | 纯 Markdown 下会原样显示。一律用 `![alt](src)`，`verify_batch.py` 已按此校验 |
 | **裸尖括号** | 正文 `<service>` 被当 HTML 标签。用 `fix_angle_brackets.py`；新译文写成行内代码 |
-| **`figure src` 跨行** | `verify_batch.py` 的正则已支持 `re.S`，别改回去 |
+| **图引用跨行** | `verify_batch.py` 的正则支持 `re.S`，别改回去 |
 | **K8s 正文重复标题** | staging 正文开头常重复一遍 `# Title`，译文里要丢掉 |
 | **K8s 日期 `YYYY-MM-00`** | 从 staging byline（`By X \| Thursday, September 10, 2015`）取真实日期 |
 | **CNCF staging 有机翻中文** | 部分文件尾部附了机器翻译的中文全文，**必须丢弃**，按英文重译 |
@@ -311,31 +327,32 @@ cd site && ./deploy.sh --remote # 强制在 ECS 上构建（本地无 hugo 时�
 
 ## 8. 质量基线
 
-`python3 tools/verify_batch.py` 当前状态：
+`python3 tools/verify_batch.py` 当前状态（六站）：
 
 ```
-blogs-otel           287     0   227  无图x227
-blogs-grafana       2046     0   513  无图x513
+blogs-otel            287     0   227  无图x227
+blogs-grafana        2046     0   513  无图x513
 blogs-victoriametrics 200    0     0
-blogs-kubernetes     778     0   190  无图x190
-blogs-cncf          1671     0   677  无图x677
-合计                  4982     0  1607
+blogs-kubernetes      778     0   190  无图x190
+blogs-cncf           1671     0   677  无图x677
+blogs-clickhouse      907     0   481  无图x481
+合计                  5889     0  2088
 ```
 
 - **硬伤必须为 0**：四要素头部、`## 核心要点`、代码围栏配对、`复制` 残留、
-  `figure` 缺图 / 图未引用
+  图缺失 / 图未引用
 - 软项「无图」是**有意为之**（规则见 §3），不是缺陷
-- 全站 SVG：**3128 张**（`figure` 引用 3128 处，缺失 0）
+- 全库 SVG：**3651 张**
 
 ---
 
 ## 9. 网络
 
 - `opentelemetry.io` / `grafana.com` / `cncf.io` / `kubernetes.io` 一般可直连
-- `github.com` 时通时不通。如果拉不到 hugo 等二进制：
+- `github.com` 时通时不通。需要拉 Go 工具（如 go-grip）时：
   - 先试 `proxyon`（zsh 函数，开 `http://localhost:1080`）
   - 或用 `goproxy.cn` + 本地 Go 工具链编译
-  - 已装好的 hugo 在 `./.bin/hugo`，一般不需要重装
+  - `go-grip` 已装在 `/home/lin/go/bin/go-grip`
 - 抓取失败重试 1 次；仍失败就在报告里标注「抓取失败：<url>」，**不要编造内容**
 
 ---

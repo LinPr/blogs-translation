@@ -30,8 +30,7 @@ Kubernetes API Server 是 Kubernetes 控制面的核心组件之一。它对外�
 
 下图示意一次写请求穿过 API Server 的准入链路：
 
-{{< figure src="/images/posts/cncf/524-policy-management-in-kubernetes-is-changing/01-admission-chain.svg"
-    caption="认证鉴权通过后，请求先被 Mutating 控制器改写、再被 Validating 控制器校验，两者都放行后对象才写入 etcd。" >}}
+![认证鉴权通过后，请求先被 Mutating 控制器改写、再被 Validating 控制器校验，两者都放行后对象才写入 etcd。](/images/posts/cncf/524-policy-management-in-kubernetes-is-changing/01-admission-chain.svg)
 
 像 [Kyverno](https://kyverno.io/)、[OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/) 和 [Datree](https://www.datree.io/) 这样的第三方策略引擎工具，就是通过 Mutating 与 Validating Admission Webhook 来管理策略的。比如 Kyverno 以 Dynamic Admission Controller 的形式运行在集群内部，它接收来自 Kubernetes API Server 的 Mutating 与 Validating webhook 请求，套用匹配的策略，返回的结果要么强制执行准入策略，要么拒绝请求。OPA Gatekeeper 也类似：它是一个 Validating 与 Mutating webhook，强制执行由 [Open Policy Agent](https://www.openpolicyagent.org/) 求值的策略。但这些工具都有各自定义策略的格式，彼此之间当然存在差异。例如 OPA 使用一种叫 Rego 的语言，因为它是一门不同的语言、存在学习曲线，有些人一开始会觉得写策略甚至读懂策略都很困难。
 
@@ -137,8 +136,7 @@ You can not create more than 5 replicas in the demo namespace for deployments
 
 下图对比两种策略执行位置：
 
-{{< figure src="/images/posts/cncf/524-policy-management-in-kubernetes-is-changing/02-webhook-vs-cel.svg"
-    caption="第三方 webhook 把校验放到集群里的独立 Pod，每个请求多一跳；内置 Validating Admission Policy 用 CEL 在 API Server 进程内求值，代价是只支持 Validating。" >}}
+![第三方 webhook 把校验放到集群里的独立 Pod，每个请求多一跳；内置 Validating Admission Policy 用 CEL 在 API Server 进程内求值，代价是只支持 Validating。](/images/posts/cncf/524-policy-management-in-kubernetes-is-changing/02-webhook-vs-cel.svg)
 
 从我在本文中展示的示例可以看出，Validating Admission Policy 极大简化了在 Kubernetes 中编写、强制执行和使用策略的过程，不再需要第三方工具。它同时也非常灵活：借助 CEL 表达式，你可以为多种操作、多条校验规则编写定义良好的自定义策略。你当然可以添加更多校验规则来扩展这些策略，也可以使用不同的校验动作（validation action）。我真心相信，这将成为 Kubernetes 中策略管理的事实标准。
 

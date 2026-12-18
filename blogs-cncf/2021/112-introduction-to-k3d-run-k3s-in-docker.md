@@ -95,15 +95,13 @@ k3d 也提供了一些命令来列出你的产物：`k3d cluster|node|registry l
 
 这个告诉 k3d 该把卷挂到哪些节点的说明叫"node filter"，它也被用于其它 flag，比如做端口映射的 `--port`。
 
-{{< figure src="/images/posts/cncf/112-introduction-to-k3d-run-k3s-in-docker/02-topology.svg"
-    caption="一条 create 命令产出的容器拓扑：serverlb 对外暴露 API 与 ingress 端口，server 组承载 control-plane，agent 组跑业务负载。" >}}
+![一条 create 命令产出的容器拓扑：serverlb 对外暴露 API 与 ingress 端口，server 组承载 control-plane，agent 组跑业务负载。](/images/posts/cncf/112-introduction-to-k3d-run-k3s-in-docker/02-topology.svg)
 
 这样，`--port '8080:80@loadbalancer'` 把你本地宿主的 `8080` 端口映射到负载均衡器（serverlb）上的 `80` 端口，可用于把 HTTP ingress 流量转发进集群。举个例子，你现在可以往集群里部署一个 Web 应用（Deployment），通过 Ingress 以 `myapp.k3d.localhost` 这样的域名对外暴露（Service）。
 
 然后（前提是已经设置好把该域名解析到你本地宿主 IP），你就可以把浏览器指向 `http://myapp.k3d.localhost:8080` 访问你的应用。流量从你的宿主出发，经过 Docker 桥接接口到达负载均衡器，再从那里被代理进集群，经由 Ingress 和 Service 抵达你的应用 Pod。
 
-{{< figure src="/images/posts/cncf/112-introduction-to-k3d-run-k3s-in-docker/01-traffic.svg"
-    caption="入站流量路径：宿主 8080 → Docker 桥接 → serverlb 的 80 → Ingress 按域名路由 → Service → Pod。" >}}
+![入站流量路径：宿主 8080 → Docker 桥接 → serverlb 的 80 → Ingress 按域名路由 → Service → Pod。](/images/posts/cncf/112-introduction-to-k3d-run-k3s-in-docker/01-traffic.svg)
 
 **注意**：你必须设置某种机制把 `myapp.k3d.localhost` 解析到你本地宿主 IP（`127.0.0.1`）。最常见的方式是在 `/etc/hosts` 文件（Windows 上是 `C:\Windows\System32\drivers\etc\hosts`）里加一条形如 `127.0.0.1 myapp.k3d.localhost` 的记录。但这不支持通配符条目（`*.localhost`），用久了会有点麻烦，所以你可以看看 [`dnsmasq`（MacOS/UNIX）](https://en.wikipedia.org/wiki/Dnsmasq)或 [`Acrylic`（Windows）](https://stackoverflow.com/a/9695861/6450189)这类工具来减轻负担。
 

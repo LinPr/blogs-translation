@@ -23,7 +23,7 @@
 
 今年 5 月，Grafana Labs 的一支团队奔赴西班牙瓦伦西亚，在 [KubeCon + CloudNativeCon EU 2022](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/) 上分享了他们对云原生生态最新动向的观察。
 
-除了用 `kubectl alpha events` 和多云部署来探讨 [Kubernetes 监控](/solutions/kubernetes/?pg=blog&plcmt=body-txt)的未来，Grafana 的同事们还概述了 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt) 生态的现状，并特别关注了[稀疏高分辨率直方图](/blog/2021/11/03/how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/?pg=blog&plcmt=body-txt)将如何改变游戏规则。此外还有一场关于可观测性未来、以及你如何参与塑造它的讨论。
+除了用 `kubectl alpha events` 和多云部署来探讨 [Kubernetes 监控](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)的未来，Grafana 的同事们还概述了 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt) 生态的现状，并特别关注了[稀疏高分辨率直方图](https://grafana.com/blog/2021/11/03/how-sparse-histograms-can-improve-efficiency-precision-and-mergeability-in-prometheus-tsdb/?pg=blog&plcmt=body-txt)将如何改变游戏规则。此外还有一场关于可观测性未来、以及你如何参与塑造它的讨论。
 
 现在，你可以回看 Grafana Labs 专家们在 KubeCon EU 2022 上的全部演讲。
 
@@ -35,7 +35,7 @@
 
 ## [Prometheus intro and deep dive](https://www.youtube.com/watch?v=eM3RXdK1yys)
 
-Grafana Labs 工程师 Björn "Beorn" Rabenstein 与 Prometheus 项目的其他维护者一起，先介绍了 [Prometheus](/oss/prometheus/?pg=blog&plcmt=body-txt)，随后深入讲解了近期已发布或正在路上的新特性。你会了解到使用 Prometheus 的诸多机会——也许还会被说动，自己动手给项目做点贡献。
+Grafana Labs 工程师 Björn "Beorn" Rabenstein 与 Prometheus 项目的其他维护者一起，先介绍了 [Prometheus](https://grafana.com/oss/prometheus/?pg=blog&plcmt=body-txt)，随后深入讲解了近期已发布或正在路上的新特性。你会了解到使用 Prometheus 的诸多机会——也许还会被说动，自己动手给项目做点贡献。
 
 ## [Alerting in the Prometheus ecosystem: The past, present and future](https://www.youtube.com/watch?v=9AX8u-bt4J8)
 
@@ -43,7 +43,7 @@ Prometheus 最重要的功能之一是能基于指标做告警。Prometheus Aler
 
 ## [Prometheus sparse high-resolution histograms in action](https://www.youtube.com/watch?v=T2GvcYNth9U)
 
-稀疏高分辨率直方图将彻底改变 Prometheus 处理[直方图](/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=blog&plcmt=body-txt)的方式。你第一次能看到一套完整可用的装置：从插桩，到摄取、存储、查询，一直到图形化呈现。Grafana Labs 高级软件工程师 Ganesh Vernekar 演示了这类直方图令人惊叹的可能性，包括精确的分位数估计和高分辨率热图，并且可以按需聚合与分区——即便参与其中的直方图在时间维度或不同 target 之间拥有不同的分辨率。
+稀疏高分辨率直方图将彻底改变 Prometheus 处理[直方图](https://grafana.com/blog/2020/06/23/how-to-visualize-prometheus-histograms-in-grafana/?pg=blog&plcmt=body-txt)的方式。你第一次能看到一套完整可用的装置：从插桩，到摄取、存储、查询，一直到图形化呈现。Grafana Labs 高级软件工程师 Ganesh Vernekar 演示了这类直方图令人惊叹的可能性，包括精确的分位数估计和高分辨率热图，并且可以按需聚合与分区——即便参与其中的直方图在时间维度或不同 target 之间拥有不同的分辨率。
 
 ## [What is the CNCF TAG Observability and how you can join our effort!](https://www.youtube.com/watch?v=50s0XrD-ZEQ)
 
@@ -53,9 +53,9 @@ Prometheus 最重要的功能之一是能基于指标做告警。Prometheus Aler
 
 很多公司有兴趣把产品部署到多家云厂商上，但真正做到的很少。虽然避免厂商锁定、在厂商故障期间保持更高可用性这些好处很吸引人，但有几个因素必须仔细考量。Grafana Labs 已成功把产品部署到 AWS、Azure、DigitalOcean、GCP 和 Linode 五个平台上、覆盖 30 多个区域，其中还包括云间网络连接。Grafana Labs 站点可靠性工程师 Niko Smeds 探讨了这些厂商之间在网络和管理型 Kubernetes 服务上一些大而微妙的差异。他讲了我们把基础设施扩展到多个环境时采取的办法、遇到的挑战，以及最终哪些做法奏效了。
 
-想进一步了解如何在 Grafana Cloud 中开始使用 Kubernetes 监控，请访问我们的 [Kubernetes 监控解决方案页面](/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
+想进一步了解如何在 Grafana Cloud 中开始使用 Kubernetes 监控，请访问我们的 [Kubernetes 监控解决方案页面](https://grafana.com/solutions/kubernetes/?pg=blog&plcmt=body-txt)。
 
-*想看到更多来自 Grafana Labs 专家和社区成员的精彩分享，欢迎参加 6 月 13–17 日的 [GrafanaCONline 2022](/blog/2022/04/20/grafanaconline-2022-first-look-at-this-years-lineup/?pg=whats-next-in-kubernetes-monitoring-prometheus-histograms-observability-and-more-kubecon-eu-2022-in-review&plcmt=in-text)。[现在就免费注册](/about/events/grafanacon/2022/?pg=whats-next-in-kubernetes-monitoring-prometheus-histograms-observability-and-more-kubecon-eu-2022-in-review&plcmt=in-text)！*
+*想看到更多来自 Grafana Labs 专家和社区成员的精彩分享，欢迎参加 6 月 13–17 日的 [GrafanaCONline 2022](https://grafana.com/blog/2022/04/20/grafanaconline-2022-first-look-at-this-years-lineup/?pg=whats-next-in-kubernetes-monitoring-prometheus-histograms-observability-and-more-kubecon-eu-2022-in-review&plcmt=in-text)。[现在就免费注册](https://grafana.com/about/events/grafanacon/2022/?pg=whats-next-in-kubernetes-monitoring-prometheus-histograms-observability-and-more-kubecon-eu-2022-in-review&plcmt=in-text)！*
 
 ## 总结
 

@@ -23,13 +23,13 @@ SCIM 不是让你手工创建和维护团队，它允许你的身份提供方（
 
 ## 为什么 SCIM 对规模化运营至关重要
 
-对于使用 Okta 或 Entra ID 的组织，[SCIM 同步（SCIM provisioning）](/docs/grafana/latest/setup-grafana/configure-access/configure-scim-provisioning/?pg=blog&plcmt=body-txt) 是让分层身份模型变得可落地的关键。
+对于使用 Okta 或 Entra ID 的组织，[SCIM 同步（SCIM provisioning）](https://grafana.com/docs/grafana/latest/setup-grafana/configure-access/configure-scim-provisioning/?pg=blog&plcmt=body-txt) 是让分层身份模型变得可落地的关键。
 
 SCIM 不是让你手工创建和维护团队，它允许你的身份提供方（IdP）自动把用户和团队推送到 Grafana，且成员关系已经定义好。你的 IdP 成为"谁存在、谁属于哪里"的系统记录源。
 
 SCIM 还支持即时撤销（deprovisioning）。当某用户在你的身份提供方里被禁用时，他对 Grafana stack 的访问会在近乎实时内被移除。这显著降低了失效账号与离职流程缺口带来的暴露面。
 
-同样重要的是，当 SCIM 与 [RBAC](/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=blog&plcmt=body-txt)、[文件夹](/docs/grafana/next/administration/roles-and-permissions/folder-access-control/?pg=blog&plcmt=body-txt) 和 [数据源权限](/docs/grafana/latest/administration/data-source-management/teamlbac/?pg=blog&plcmt=body-txt) 结合时，它能实现"第零天就绪"（day-zero readiness）。新工程师到场时，会发现自己的仪表盘、文件夹和团队成员关系已经就位，无需手工配置或提交访问申请。
+同样重要的是，当 SCIM 与 [RBAC](https://grafana.com/docs/grafana/latest/administration/roles-and-permissions/access-control/?pg=blog&plcmt=body-txt)、[文件夹](https://grafana.com/docs/grafana/next/administration/roles-and-permissions/folder-access-control/?pg=blog&plcmt=body-txt) 和 [数据源权限](https://grafana.com/docs/grafana/latest/administration/data-source-management/teamlbac/?pg=blog&plcmt=body-txt) 结合时，它能实现"第零天就绪"（day-zero readiness）。新工程师到场时，会发现自己的仪表盘、文件夹和团队成员关系已经就位，无需手工配置或提交访问申请。
 
 随着组织成长，手工访问模型不只是拖慢速度，它最终会变成运营与安全风险的来源。随着 SCIM 现已在 Grafana Cloud stack 上正式可用（GA），团队可以在到达那个临界点之前很早就用上这套方法。
 
@@ -53,7 +53,7 @@ Grafana stack 是工程团队花时间的地方。这里探索仪表盘、调查
 
 在这一层，优先级从严格控制转向可预测的自动化。
 
-在安全意识更强的环境中，工程师应直接针对自己的 stack URL 认证，例如 your-org.grafana.net。[Stack 级 SSO](/docs/grafana/latest/setup-grafana/configure-access/configure-authentication/?pg=blog&plcmt=body-txt) 可以降低 portal 意外成为通往生产数据访问路径的风险。
+在安全意识更强的环境中，工程师应直接针对自己的 stack URL 认证，例如 your-org.grafana.net。[Stack 级 SSO](https://grafana.com/docs/grafana/latest/setup-grafana/configure-access/configure-authentication/?pg=blog&plcmt=body-txt) 可以降低 portal 意外成为通往生产数据访问路径的风险。
 
 stack 层的用户与团队创建应由你的身份提供方驱动，而不是手工邀请。工程师不应为获得访问而等待。理想情况下，在他们登录之前访问权限就已经存在。
 
