@@ -30,7 +30,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 ![相对时间范围的窗口宽度恒定在 7 天，视图一直在滑动；半相对时间范围把起点钉死，窗口随时间单调变宽，代价是早期细节被逐渐压缩。](/images/posts/grafana/851-pro-tip-how-to-use-semi-relative-time-ranges-in-grafana/01-compare.svg)
 
-![时间选择器里的半相对时间范围](https://a-us.storyblok.com/f/1022730/11a740c010/semirelative1.png/m/filters:format(webp):quality(90)/)
+![时间选择器里的半相对时间范围](https://a-us.storyblok.com/f/1022730/11a740c010/semirelative1.png)/)
 
 当你需要监控某件事随时间的进展，同时又想看到从起始点开始的完整历史时，半相对时间范围的仪表盘就派上用场了。
 
@@ -46,7 +46,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 下面的图表面板用绿色显示 `kernel` syslog 应用每 12 小时的日志行数。我更关心的是那些用红色竖虚线画出的注解（annotation），它们标记了日志中每次出现字符串 “Bootup complete” 的时刻。我用这个仪表盘量化和分析从 5 月起计划外重启的模式。
 
-![pfSense 日志图表面板](https://a-us.storyblok.com/f/1022730/25255e7d58/semirelative2.png/m/filters:format(webp):quality(90)/)
+![pfSense 日志图表面板](https://a-us.storyblok.com/f/1022730/25255e7d58/semirelative2.png)/)
 
 *我的 pfSense 日志图表面板*
 
@@ -58,7 +58,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 下面是同一张图，时间已经过去了一个多月。请注意图的起点始终固定，因此我们任何时刻都能看到这个问题的完整历史。随着时间推进，图向左压缩。我在 8 月 15 日更换了硬件。等了几周后，图清楚地表明我的修复解决了问题。
 
-![一个月后的图表面板](https://a-us.storyblok.com/f/1022730/03e37e25a2/semirelative3.png/m/filters:format(webp):quality(90)/)
+![一个月后的图表面板](https://a-us.storyblok.com/f/1022730/03e37e25a2/semirelative3.png)/)
 
 *一个月后的图表面板*
 
@@ -80,7 +80,7 @@ Grafana 的时间选择器通常被当成两个选项：绝对（2021-12-02 到 
 
 > 💡 **译注**：`now/d` 里的 `/d` 是 Grafana 的取整操作符，把「现在」向下取整到当天零点；后面的 `+8h` 再在此基础上加 8 小时，所以起点是今天 08:00。用它的意义不只是省事——Grafana 会按时间范围自动推算 panel 的 `interval`，如果范围里有一半时间根本没有数据，这段时间既浪费横向像素，也会把真正有数据的那几个小时压得更扁。把起点对齐到业务开始时间，等于让分辨率都花在有用的数据上。
 
-![我的 Firefox 标签页面板](https://a-us.storyblok.com/f/1022730/8968ac1d54/semirelative4.png/m/filters:format(webp):quality(90)/)
+![我的 Firefox 标签页面板](https://a-us.storyblok.com/f/1022730/8968ac1d54/semirelative4.png)/)
 
 *我的 Firefox 标签页仪表盘*
 

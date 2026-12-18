@@ -22,7 +22,7 @@ Linux 实例出问题时，指标往往只能告诉你「什么时候开始不�
 
 我们很高兴地宣布，升级版 [Linux Node 集成](https://grafana.com/docs/grafana-cloud/data-configuration/integrations/integration-reference/integration-linux-node/?pg=how-to-correlate-logs-and-metrics-with-the-linux-node-integration-for-grafana-cloud&plcmt=in-text) 已在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中可用，它带来了把日志与既有指标关联可视化的能力。此外还包含一个新的预置仪表盘，基于 USE 方法构建，重点展示资源的利用率（utilization）、饱和度（saturation）与错误（errors）。
 
-![Linux Node 集成在 Grafana Cloud 中的仪表盘](https://a-us.storyblok.com/f/1022730/845bec7d75/linux-node-integration-in-grafana-cloud.png/m/filters:format(webp):quality(90)/)
+![Linux Node 集成在 Grafana Cloud 中的仪表盘](https://a-us.storyblok.com/f/1022730/845bec7d75/linux-node-integration-in-grafana-cloud.png)/)
 
 下图是整个链路的形状——指标与日志走同一条采集路径，但分别入库，只在查询时才被放到一起：
 
@@ -44,7 +44,7 @@ Linux 实例出问题时，指标往往只能告诉你「什么时候开始不�
 
 下面是一个应用所占磁盘被写满时的样子。你可以看到，指示磁盘已满的 Grafana Agent 错误开始不断冒出来，同时磁盘使用率指标也在往上走。
 
-![磁盘写满时 Grafana Agent 的报错与磁盘使用率曲线同时抬头](https://a-us.storyblok.com/f/1022730/35b964411d/linux-node-integration-grafana-cloud-dashboard-disk-usage.png/m/filters:format(webp):quality(90)/)
+![磁盘写满时 Grafana Agent 的报错与磁盘使用率曲线同时抬头](https://a-us.storyblok.com/f/1022730/35b964411d/linux-node-integration-grafana-cloud-dashboard-disk-usage.png)/)
 
 ## 开始使用 Linux Node 集成
 

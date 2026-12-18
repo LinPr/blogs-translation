@@ -42,6 +42,9 @@ ClickHouse 一直有能力把单个查询扩展到多个节点。在 shared-noth
 
 ## 为什么已有的分布式执行不够
 
+![两种分布式执行模型的差别：旧模型只扇出、不重分布，所以中间结果无法在 stage 之间重新分区](/images/posts/clickhouse/blog-0668-multi-stage-distributed-query-execution-clickhouse-cloud/02-compare.svg)
+
+
 已有的分布式执行很有用，但对 PB 级负载来说弹性不够。
 
 在 shared-nothing 的开源部署中，ClickHouse 通过在节点间对数据做物理[分片](https://clickhouse.com/docs/shards)、再通过 [Distributed 表](https://clickhouse.com/docs/engines/table-engines/special/distributed)查询这些分片来扩展查询。每个节点处理自己本地的切片，发起方合并结果。

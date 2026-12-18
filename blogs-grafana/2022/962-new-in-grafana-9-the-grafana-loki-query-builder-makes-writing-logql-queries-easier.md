@@ -43,7 +43,7 @@ LogQL 的威力与它的学习曲线是同一件事：能力越强，语法越�
 
 要添加更多标签-值组合，用 **+ 按钮**即可。
 
-![在 Loki 查询构建器中添加标签-值对](https://a-us.storyblok.com/f/1022730/6ac218c659/loki-query-builder-add-label-value-pair.png/m/filters:format(webp):quality(90)/)
+![在 Loki 查询构建器中添加标签-值对](https://a-us.storyblok.com/f/1022730/6ac218c659/loki-query-builder-add-label-value-pair.png)/)
 
 ### 算子
 
@@ -53,7 +53,7 @@ LogQL 的威力与它的学习曲线是同一件事：能力越强，语法越�
 
 在 Loki 查询构建器里，你可以往查询里加行过滤（line filter）、解析器（parser）、函数、聚合，甚至二元运算。要选择其中任意一项（或全部），点击 **+ Operations**，然后按算子分类浏览，或者用搜索直接找到想用的算子。
 
-![用 + Operations 添加算子](https://a-us.storyblok.com/f/1022730/16e7e07b8c/loki-query-builder-add-operation.png/m/filters:format(webp):quality(90)/)
+![用 + Operations 添加算子](https://a-us.storyblok.com/f/1022730/16e7e07b8c/loki-query-builder-add-operation.png)/)
 
 > *说明：Loki 查询构建器支持简单的二元运算，例如乘以或除以一个标量；甚至支持对嵌套查询表达式做二元运算。*
 
@@ -69,7 +69,7 @@ LogQL 的威力与它的学习曲线是同一件事：能力越强，语法越�
 
 要选模式，只需点击 **Query patterns** 按钮，浏览可选方案。它覆盖了日志查询和指标查询的常用组合。
 
-![Loki 查询构建器中的查询模式](https://a-us.storyblok.com/f/1022730/28ad704dcb/loki-query-builder-query-pattern.png/m/filters:format(webp):quality(90)/)
+![Loki 查询构建器中的查询模式](https://a-us.storyblok.com/f/1022730/28ad704dcb/loki-query-builder-query-pattern.png)/)
 
 找到想用的模式就点它。为了演示用查询模式搭一条复杂查询有多快，我们走一遍「对日志行内的值做 metric 查询」的构建过程。
 
@@ -81,11 +81,11 @@ LogQL 的威力与它的学习曲线是同一件事：能力越强，语法越�
 
 Loki 可视化查询构建器在几个方面帮助编辑查询。首先，它把算子与其参数绑在一起。在纯文本查询里，算子和它的参数可能隔着很多字符；在查询构建器里，它们永远在同一个位置，于是查找和修改都容易得多。
 
-![算子与参数被绑定到同一处](https://a-us.storyblok.com/f/1022730/f285e8e074/loki-query-builder-edit-query-parameters.png/m/filters:format(webp):quality(90)/)
+![算子与参数被绑定到同一处](https://a-us.storyblok.com/f/1022730/f285e8e074/loki-query-builder-edit-query-parameters.png)/)
 
 其次，它为参数提供了名称。在下面这个重命名标签的例子中，你可能会困惑：哪个是原标签，哪个是重命名后的标签？
 
-![重命名标签时两个参数被明确标识](https://a-us.storyblok.com/f/1022730/3180bbc49e/loki-query-builder-editing-parameters-labels.png/m/filters:format(webp):quality(90)/)
+![重命名标签时两个参数被明确标识](https://a-us.storyblok.com/f/1022730/3180bbc49e/loki-query-builder-editing-parameters-labels.png)/)
 
 在查询构建器里，这一点看得清清楚楚，因为两者都被明确标识出来了，于是你能更容易地改到正确的参数。
 
@@ -93,7 +93,7 @@ Loki 可视化查询构建器在几个方面帮助编辑查询。首先，它把
 
 每个算子的 tooltip 当然有助于理解查询，但它只提供关于该算子的信息。为了解整条查询的全貌，我们加了一个 **Explain 模式**，可以逐段展示所有查询片段和算子的说明。这对于学习自己的查询，或者读懂同事写的、你并不熟悉的查询，都很有帮助。
 
-![Explain 模式逐段解释查询](https://a-us.storyblok.com/f/1022730/bdd6b41577/loki-query-builder-explain-mode.png/m/filters:format(webp):quality(90)/)
+![Explain 模式逐段解释查询](https://a-us.storyblok.com/f/1022730/bdd6b41577/loki-query-builder-explain-mode.png)/)
 
 ### 随时在 Code、Builder 和 Explain 之间切换
 

@@ -58,6 +58,9 @@ bitdrift Capture 平台可以按 bitdrift 托管的 SaaS 形态使用，也可�
 
 ## bitdrift 与 ClickStack 如何配合
 
+![从用户手机到后端的同一条 trace：移动端只记录、按需上传，trace ID 把两段观测拼成一条调查路径](/images/posts/clickhouse/blog-0117-bitdrift-clickhouse-mobile-observability-for-clickstack/01-flow.svg)
+
+
 bitdrift 与 ClickStack 的集成，通过一个共享的 trace ID 把同一个生产事件的两种视角连起来：
 
 * **bitdrift 展示设备上发生了什么：** 用户操作、应用状态、网络请求、日志、错误、崩溃、性能信号，以及周围的会话上下文。

@@ -26,7 +26,7 @@
 
 在 [ObservabilityCon 2021](https://grafana.com/about/events/observabilitycon/2021/?pg=blog&plcmt=body-txt) 上，我们举办了[有史以来第一场政府专场](https://grafana.com/go/observabilitycon/2021/bringing-cloud-native-observability-us-federal-government/?pg=blog&plcmt=body-txt)，美国空军前首席软件官 [Nicolas Chaillan](https://www.linkedin.com/in/nicolaschaillan/) 与 Grafana Labs 全球解决方案工程副总裁 Steve Mayzak 一起讨论了 DoD 借助 Grafana 走过的可观测性之路。在这场覆盖面很广的对话中，他们还谈到了从边缘计算到 AI 与机器学习未来的种种话题。
 
-![ObservabilityCon 2021 政府专场对话](https://a-us.storyblok.com/f/1022730/748d3e2671/obscon21-government-session.png/m/filters:format(webp):quality(90)/)
+![ObservabilityCon 2021 政府专场对话](https://a-us.storyblok.com/f/1022730/748d3e2671/obscon21-government-session.png)/)
 
 下面是其中几个亮点：
 

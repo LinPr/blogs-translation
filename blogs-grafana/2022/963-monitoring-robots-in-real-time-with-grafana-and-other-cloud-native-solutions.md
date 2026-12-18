@@ -31,7 +31,7 @@
 
 我一直在做的项目涉及我的两台机器人：Linus（下左）和 Torvalds（下右）。是的，我用 Linux 创始人的名字给它们命名，因为他启发我走进开源。
 
-![两台机器人 Linus 与 Torvalds](https://a-us.storyblok.com/f/1022730/46d09f21db/monitoringrobots1.png/m/filters:format(webp):quality(90)/)
+![两台机器人 Linus 与 Torvalds](https://a-us.storyblok.com/f/1022730/46d09f21db/monitoringrobots1.png)/)
 
 接下来我带你走一遍搭建监控的经历，以及我一路学到的东西。
 
@@ -67,7 +67,7 @@
 
 这是运行我机器人的应用。下面的图片是该应用的截图。
 
-![机器人控制应用的界面截图](https://a-us.storyblok.com/f/1022730/09f0dc1d00/monitoringrobots2.png/m/filters:format(webp):quality(90)/)
+![机器人控制应用的界面截图](https://a-us.storyblok.com/f/1022730/09f0dc1d00/monitoringrobots2.png)/)
 
 ### Docker 层
 
@@ -75,13 +75,13 @@
 
 下面的示意图展示了 Jaeger、Prometheus 和 Grafana 是怎么部署的。Jaeger 与 Prometheus 从应用收集数据，然后呈现为人类可读的图表。
 
-![Jaeger、Prometheus、Grafana 的部署示意](https://a-us.storyblok.com/f/1022730/a8c31576e3/monitoringrobots3.png/m/filters:format(webp):quality(90)/)
+![Jaeger、Prometheus、Grafana 的部署示意](https://a-us.storyblok.com/f/1022730/a8c31576e3/monitoringrobots3.png)/)
 
 借助 Jaeger，每当 Linus 或 Torvalds 的某只「眼睛」被眨一下，就会触发一个 span 并送往 Grafana 消费。我也能用 Jaeger 在 Linus 的手臂移动时触发 span。这对于调试问题、确认机器人是否在正常运行很有用。
 
 下面你可以看到一个被检测到的示例 span：
 
-![被检测到的示例 span](https://a-us.storyblok.com/f/1022730/a4461f1557/monitoringrobots4.png/m/filters:format(webp):quality(90)/)
+![被检测到的示例 span](https://a-us.storyblok.com/f/1022730/a4461f1557/monitoringrobots4.png)/)
 
 就像前面提到的，Prometheus Flask Exporter 是必需的，这样 Prometheus 才能消费应用产生的数据、并在 Grafana 里呈现为图表。为了让 Prometheus 消费应用里的指标，我必须确认所有服务都在运行，并确认我用一个 Kubernetes 集群部署的应用在跑。
 
@@ -93,7 +93,7 @@
 
 当确认采样数据足够之后，我做出了自己的 Grafana [看板](https://grafana.com/grafana/dashboards/?pg=blog&plcmt=body-txt)（下图），看到数据被呈现成各种图表。
 
-![Grafana 看板](https://a-us.storyblok.com/f/1022730/ac56113ef7/monitoringrobots5.png/m/filters:format(webp):quality(90)/)
+![Grafana 看板](https://a-us.storyblok.com/f/1022730/ac56113ef7/monitoringrobots5.png)/)
 
 在这块看板里，我可视化了：
 

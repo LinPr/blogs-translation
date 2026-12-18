@@ -55,7 +55,7 @@
 
 拿到你这个唯一的 URL，之后就用它通过 API 发日志。它长这样：`https://197263:<Your Grafana.com API Key>@logs-prod-eu-west-0.grafana.net/loki/api/v1/push`
 
-![Grafana Cloud 门户里的 Send logs 入口](https://a-us.storyblok.com/f/1022730/38b4a20571/grafana-loki-nodejs-grafana-cloud-setup.png/m/filters:format(webp):quality(90)/)
+![Grafana Cloud 门户里的 Send logs 入口](https://a-us.storyblok.com/f/1022730/38b4a20571/grafana-loki-nodejs-grafana-cloud-setup.png)/)
 
 我们先验证一下它能用。我用 Postman 对这个 API 发一个 POST 请求，payload 如下：
 
@@ -82,11 +82,11 @@
 
 接着回到 Grafana Cloud 门户，启动 Grafana，进入 Explore。
 
-![在 Grafana Cloud 门户里启动 Grafana](https://a-us.storyblok.com/f/1022730/8500029fe6/grafana-loki-nodejs-launch-grafana-in-grafana-cloud.png/m/filters:format(webp):quality(90)/)
+![在 Grafana Cloud 门户里启动 Grafana](https://a-us.storyblok.com/f/1022730/8500029fe6/grafana-loki-nodejs-launch-grafana-in-grafana-cloud.png)/)
 
 随手查一下，就能看到我们的日志消息了！
 
-![在 Explore 里查到刚发的日志](https://a-us.storyblok.com/f/1022730/eab8f5aba7/grafana-loki-nodejs-logs-in-explore.png/m/filters:format(webp):quality(90)/)
+![在 Explore 里查到刚发的日志](https://a-us.storyblok.com/f/1022730/eab8f5aba7/grafana-loki-nodejs-logs-in-explore.png)/)
 
 ## 把日志发送到 Grafana Cloud Logs
 
@@ -147,7 +147,7 @@ logger.info("Starting app...");
 
 我的补丁文件，做个快速修复，长这样：
 
-![patch-package 生成的补丁文件内容](https://a-us.storyblok.com/f/1022730/afc87f0c2e/grafana-loki-nodejs-patch-file.png/m/filters:format(webp):quality(90)/)
+![patch-package 生成的补丁文件内容](https://a-us.storyblok.com/f/1022730/afc87f0c2e/grafana-loki-nodejs-patch-file.png)/)
 
 我在 packages.json 里加了一个 postinstall 脚本，让它在应用构建之后跑 *patch-package*：
 
@@ -236,7 +236,7 @@ bootstrap()
 
 回到 Grafana Explore，我们可以开始用 LogQL 翻日志了。
 
-![用 LogQL 在 Explore 里搜索日志](https://a-us.storyblok.com/f/1022730/5edfb9991e/grafana-loki-logs-search.png/m/filters:format(webp):quality(90)/)
+![用 LogQL 在 Explore 里搜索日志](https://a-us.storyblok.com/f/1022730/5edfb9991e/grafana-loki-logs-search.png)/)
 
 ## 在 Grafana Cloud 里查询日志
 
@@ -260,7 +260,7 @@ bootstrap()
 
 我的长这样：
 
-![作者的 Grafana dashboard：Business 与 Performance 两块](https://a-us.storyblok.com/f/1022730/4a305b60c0/grafana-loki-nodejs-dashboard.png/m/filters:format(webp):quality(90)/)
+![作者的 Grafana dashboard：Business 与 Performance 两块](https://a-us.storyblok.com/f/1022730/4a305b60c0/grafana-loki-nodejs-dashboard.png)/)
 
 我有一个 Business 区块，用 [stat panels](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt) 展示所选时间范围内的「已下订单数」和「新用户注册数」。
 
@@ -268,7 +268,7 @@ bootstrap()
 
 我还开启了 [Synthetic Monitoring](https://grafana.com/docs/grafana-cloud/synthetic-monitoring/?pg=blog&plcmt=body-txt)，于是白得了一个开箱即用的 dashboard，展示网站的健康状况。
 
-![Synthetic Monitoring 自带的应用健康看板](https://a-us.storyblok.com/f/1022730/c0941a3c32/grafana-loki-nodejs-app-synthetic-monitoring.png/m/filters:format(webp):quality(90)/)
+![Synthetic Monitoring 自带的应用健康看板](https://a-us.storyblok.com/f/1022730/c0941a3c32/grafana-loki-nodejs-app-synthetic-monitoring.png)/)
 
 ## 生意又「嗡嗡」起来了
 

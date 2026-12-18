@@ -31,13 +31,13 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 首先，我们更新了竖向导航栏，把它做得更大、更易读。用户现在可以展开竖向导航栏，从而更好地总览 Grafana 的全部功能以及已安装的集成。
 
-![展开后的 Grafana 9 竖向导航栏](https://a-us.storyblok.com/f/1022730/3238e81b63/grafnaa-9-features-expanded-vertical-navigation-bar.png/m/filters:format(webp):quality(90)/)
+![展开后的 Grafana 9 竖向导航栏](https://a-us.storyblok.com/f/1022730/3238e81b63/grafnaa-9-features-expanded-vertical-navigation-bar.png)/)
 
 ### 导航栏里的星标 dashboard（beta）
 
 此外，用户现在可以直接从 Grafana 的导航里保存并访问自己最爱的可视化：竖向导航栏里新增了一个星标 dashboard 区块。
 
-![导航栏中的星标 dashboard 区块](https://a-us.storyblok.com/f/1022730/ad13568792/grafana-9-features-starred-dashboards.png/m/filters:format(webp):quality(90)/)
+![导航栏中的星标 dashboard 区块](https://a-us.storyblok.com/f/1022730/ad13568792/grafana-9-features-starred-dashboards.png)/)
 
 *注：导航栏里的星标 dashboard 目前是需要主动开启的功能，只能通过启用* *`savedItems`* *feature flag 来访问。关于 feature toggle 的更多内容，见我们的 Grafana 文档中的* *[feature toggles](https://grafana.com/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)* *。*
 
@@ -47,7 +47,7 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 有了 Grafana 9，现在可以直接在 Explore 模块里创建 panel 和/或 dashboard。点击 Explore 工具栏里的 **Add to dashboard** 按钮，用户就能在新的或已有的 dashboard 里创建一个 panel。生成的 panel 会带上该 panel 的全部查询，以及一份从 Explore 当前结果里自动挑出来的默认可视化。
 
-![从 Explore 把查询直接加到 dashboard](https://a-us.storyblok.com/f/1022730/a4549d9946/grafana-9-features-add-panels-in-dashboards.png/m/filters:format(webp):quality(90)/)
+![从 Explore 把查询直接加到 dashboard](https://a-us.storyblok.com/f/1022730/a4549d9946/grafana-9-features-add-panels-in-dashboards.png)/)
 
 ## Grafana 搜索的改进
 
@@ -59,7 +59,7 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 *注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`panelTitleSearch`* *feature flag 访问。关于 feature toggle 的更多内容，见* *[feature toggles](https://grafana.com/docs/grafana/latest/packages_api/data/featuretoggles/?pg=blog&plcmt=body-txt)**。*
 
-![按 panel 标题搜索的搜索结果](https://a-us.storyblok.com/f/1022730/97b94250e5/grafana-9-features-search-panel-titles.png/m/filters:format(webp):quality(90)/)
+![按 panel 标题搜索的搜索结果](https://a-us.storyblok.com/f/1022730/97b94250e5/grafana-9-features-search-panel-titles.png)/)
 
 ### dashboard 预览（beta）
 
@@ -67,7 +67,7 @@ Grafana Labs 全体团队非常高兴地把我们最新最强的版本 [Grafana 
 
 *注：这项目前在 Grafana OSS 里是需要主动开启的功能，通过启用* *`dashboardPreviews`* *feature flag 访问。更多细节参见* *[Dashboard previews 文档](https://grafana.com/docs/grafana/next/dashboards/previews/?pg=blog&plcmt=body-txt)* *。*
 
-![dashboard 预览视图](https://a-us.storyblok.com/f/1022730/870987d4a1/grafana-9-features-dashboard-preview.png/m/filters:format(webp):quality(90)/)
+![dashboard 预览视图](https://a-us.storyblok.com/f/1022730/870987d4a1/grafana-9-features-dashboard-preview.png)/)
 
 ## 告诉我们你怎么看 Grafana 9！
 

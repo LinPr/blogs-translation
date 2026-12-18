@@ -43,6 +43,9 @@ Boundary 是 [BAML](https://github.com/BoundaryML/baml) 背后的团队。BAML �
 
 ## 把工程重新塞回 prompt 工程
 
+![BAML 调用如何变成可观测的 prompt 历史：每次函数调用连同输入、输出、类型与 prompt 版本一起落库](/images/posts/clickhouse/blog-0123-bringing-structure-to-llm-workflows-with-boundary-and-clickhouse/01-flow.svg)
+
+
 Boundary 对这片混乱的答案是 BAML——一门专为与 LLM 打交道而设计的编程语言。开发者不再写不透明的字符串然后祈祷，而是把 prompt 定义成带类型的函数，输入、输出、schema 都清清楚楚。每个行为都可以像其他代码一样被测试、版本化、调试。
 
 「你写一个函数，选一个模型，定义期望的输出，写测试用例，」Vaibhav 解释。「当你改 prompt、改输入、改类型时，结果会实时更新。这就像一个给 LLM 用的热重载循环。」

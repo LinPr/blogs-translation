@@ -42,7 +42,7 @@
 
 所有 LogQL 查询都由两部分组成：日志流选择器和日志管道。当你把数据推给 Loki 时，必须同时推送描述这些数据的元数据。这些元数据被定义为键值对，称为标签（label）。本文用到的 Python 代码只用一个标签，`source=twitter`。你做的任何查询都会始终使用同一个标签选择器：`{source="twitter"}`
 
-![Explore 模式中分析推文所需的日志流选择器](https://a-us.storyblok.com/f/1022730/4600002c65/twitteranalysis1.png/m/filters:format(webp):quality(90)/)
+![Explore 模式中分析推文所需的日志流选择器](https://a-us.storyblok.com/f/1022730/4600002c65/twitteranalysis1.png)/)
 
 *Explore 模式中分析推文所需的日志流选择器*
 
@@ -58,7 +58,7 @@
 
 `{source="twitter"} |~ "(?i)bitcoin"`
 
-![对 “bitcoin” 做大小写不敏感查询](https://a-us.storyblok.com/f/1022730/beeb48de0b/twitteranalysis2.png/m/filters:format(webp):quality(90)/)
+![对 “bitcoin” 做大小写不敏感查询](https://a-us.storyblok.com/f/1022730/beeb48de0b/twitteranalysis2.png)/)
 
 *对 “bitcoin” 做大小写不敏感查询*
 
@@ -68,7 +68,7 @@ Grafana Loki 允许你从 LogQL 查询中生成指标。举例来说，我们不
 
 `count_over_time(({source="twitter"} |~ "(?i)nft")[1m])`
 
-![按一分钟区间统计大小写不敏感的 “nft” 出现次数](https://a-us.storyblok.com/f/1022730/6a635625f9/twitteranalysis3.png/m/filters:format(webp):quality(90)/)
+![按一分钟区间统计大小写不敏感的 “nft” 出现次数](https://a-us.storyblok.com/f/1022730/6a635625f9/twitteranalysis3.png)/)
 
 *按一分钟区间统计大小写不敏感的 “nft” 出现次数*
 
@@ -76,7 +76,7 @@ Grafana Loki 允许你从 LogQL 查询中生成指标。举例来说，我们不
 
 `rate({source="twitter"} |~ "(?i)interest rate"[60m])`
 
-![人们每 60 分钟说一次 “interest rate” 的频率](https://a-us.storyblok.com/f/1022730/c1124df8cf/twitteranalysis4.png/m/filters:format(webp):quality(90)/)
+![人们每 60 分钟说一次 “interest rate” 的频率](https://a-us.storyblok.com/f/1022730/c1124df8cf/twitteranalysis4.png)/)
 
 *人们每 60 分钟说一次 “interest rate” 的频率*
 

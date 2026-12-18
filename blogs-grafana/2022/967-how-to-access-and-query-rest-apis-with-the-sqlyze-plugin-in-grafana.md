@@ -42,7 +42,7 @@ CData 为一些数据源提供了预制的「profile」。对于没有预制 pro
 
 **第 4 步：在 Grafana 里新建一个 Sqlyze 数据源，设置 Driver path、profile path 和 API Key**
 
-![在 Grafana 中配置 Sqlyze 数据源的三个路径与 API Key](https://a-us.storyblok.com/f/1022730/82cec679bf/sqlyze2.png/m/filters:format(webp):quality(90)/)
+![在 Grafana 中配置 Sqlyze 数据源的三个路径与 API Key](https://a-us.storyblok.com/f/1022730/82cec679bf/sqlyze2.png)/)
 
 **第 5 步：创建 dashboard 并跑几个查询！**
 
@@ -52,11 +52,11 @@ CData 为一些数据源提供了预制的「profile」。对于没有预制 pro
 
 在下面这张图的底部，你能看到在哪里添加一个 Query 类型的模板变量来选择 Teams。然后，你就可以像查一张 SQL 表那样，从 Teams 的 REST API 里查询。（要为 Space、Folder 和 List 创建模板变量，照同样的做法即可。）
 
-![用 Query 类型的模板变量从 Teams REST API 取值](https://a-us.storyblok.com/f/1022730/7d438840d4/sqlyze5.png/m/filters:format(webp):quality(90)/)
+![用 Query 类型的模板变量从 Teams REST API 取值](https://a-us.storyblok.com/f/1022730/7d438840d4/sqlyze5.png)/)
 
 回到 dashboard，我们可以逐层选择 Team、Space、Folder 和 List，下钻查看 Tasks。
 
-![逐层选择后下钻到 Tasks](https://a-us.storyblok.com/f/1022730/fed85db71a/sqlyze4.png/m/filters:format(webp):quality(90)/)
+![逐层选择后下钻到 Tasks](https://a-us.storyblok.com/f/1022730/fed85db71a/sqlyze4.png)/)
 
 现在我们加一个 [table panel](https://grafana.com/docs/grafana/latest/visualizations/table/?pg=blog&plcmt=body-txt)，用 ClickUp 数据源查 Tasks。对于 Tasks 这个 REST API，ListID 是必填的，所以在查询里我们可以把自己的 `list` 变量注进去。
 
@@ -67,11 +67,11 @@ from Tasks t where t.ListId = $list
 
 跑完查询后，我们就能在 Table panel 里看到任务列表，像这样：
 
-![Table panel 中展示的 ClickUp 任务列表](https://a-us.storyblok.com/f/1022730/d9eb65f6b0/sqlyze1.png/m/filters:format(webp):quality(90)/)
+![Table panel 中展示的 ClickUp 任务列表](https://a-us.storyblok.com/f/1022730/d9eb65f6b0/sqlyze1.png)/)
 
 我们还可以加几个 [stat panel](https://grafana.com/docs/grafana/latest/visualizations/stat-panel/?pg=blog&plcmt=body-txt)，分别展示全部任务数、已逾期任务数和高优先级任务数。
 
-![用 stat panel 展示任务总数、逾期数与高优先级数](https://a-us.storyblok.com/f/1022730/9b57b99737/sqlyze6.png/m/filters:format(webp):quality(90)/)
+![用 stat panel 展示任务总数、逾期数与高优先级数](https://a-us.storyblok.com/f/1022730/9b57b99737/sqlyze6.png)/)
 
 下图是这条链路上各层的分工——REST 的资源在驱动层被映射成表，Grafana 侧只认 SQL：
 

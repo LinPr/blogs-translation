@@ -47,6 +47,9 @@
 
 ## 在设备上跑起来
 
+![从 CI 二进制到手机可运行要过四道关，每道关对应一处 ABI 差异，过了前一关才会暴露下一关](/images/posts/clickhouse/blog-0814-running-click-house-on-an-android-phone/01-flow.svg)
+
+
 终于，我们有了一个真能跑的二进制。把它拷到手机上，`chmod +x`，`./clickhouse server --config-path db/config.xml`，跑几条查询，通了！
 
 ![segfault.jpg](https://clickhouse.com/uploads/segfault_85391a0670.jpg)

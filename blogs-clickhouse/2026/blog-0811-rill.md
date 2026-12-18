@@ -51,6 +51,9 @@ Rill 采取的是 BI 即代码、对开发者友好、agent 优先的路线。�
 
 ## Rill 基于 ClickHouse 的架构内部
 
+![Rill 的分析链路：声明式摄入 → 高性能聚合 → 指标优先的运维 BI](/images/posts/clickhouse/blog-0811-rill/01-flow.svg)
+
+
 Rill 的架构让分析靠近数据库，同时把其他一切定义成代码。它不在摄取、建模与分析之间引入新层次，而是把它们连成一条围绕声明式配置构建的单一工作流。
 
 ![](https://clickhouse.com/uploads/Rill_User_Story_Issue_1250_0_7064f28ae6.png)

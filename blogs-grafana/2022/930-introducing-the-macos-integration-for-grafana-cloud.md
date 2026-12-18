@@ -24,7 +24,7 @@
 
 在 Grafana Labs 多个团队的共同努力下，你现在可以轻松监控你的 Mac，采集并可视化指标与日志。该集成已可在 [Grafana Cloud](https://grafana.com/products/cloud/?pg=blog&plcmt=body-txt) 中使用——这是我们用 Grafana 把指标、日志和 trace 汇聚到一起、实现全栈可观测性的平台。
 
-![macOS 集成的仪表盘总览](https://a-us.storyblok.com/f/1022730/8436eddae3/macos-integration-dashboard.png/m/filters:format(webp):quality(90)/)
+![macOS 集成的仪表盘总览](https://a-us.storyblok.com/f/1022730/8436eddae3/macos-integration-dashboard.png)/)
 
 ## 开始使用 macOS 集成
 
@@ -38,7 +38,7 @@
 
 不用 Homebrew？没关系，向导里同样提供了只用二进制文件部署 Grafana Agent 的步骤。
 
-![Integrations and Connections Wizard 中的安装指引](https://a-us.storyblok.com/f/1022730/2cf1fbb977/macos-integration-installation-screenshot.png/m/filters:format(webp):quality(90)/)
+![Integrations and Connections Wizard 中的安装指引](https://a-us.storyblok.com/f/1022730/2cf1fbb977/macos-integration-installation-screenshot.png)/)
 
 ## 用 macOS 仪表盘开始监控
 
@@ -46,7 +46,7 @@
 
 就像我们对其他 [Grafana Cloud 集成](https://grafana.com/docs/grafana-cloud/integrations/integrations/?pg=blog&plcmt=body-txt)所做的那样，macOS 的日志面板也一并打包了，以便你在需要更多关于 Mac 正在发生什么的信息时快速取用：
 
-![仪表盘中随附的 macOS 日志面板](https://a-us.storyblok.com/f/1022730/b39bd4fc3c/macos-integration-grafana-dashboard-logs-panels.png/m/filters:format(webp):quality(90)/)
+![仪表盘中随附的 macOS 日志面板](https://a-us.storyblok.com/f/1022730/b39bd4fc3c/macos-integration-grafana-dashboard-logs-panels.png)/)
 
 Promtail 的 [pipeline](https://grafana.com/docs/loki/latest/clients/promtail/pipelines/?pg=blog&plcmt=body-txt) 会解析日志，从中抽取额外字段，其中包括日志来源（*sender*）。得益于此，日志可以按 `sender` 过滤，从而缩小结果范围。
 

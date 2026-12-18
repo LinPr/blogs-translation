@@ -31,6 +31,9 @@ ClickHouse 非常适合这类负载。它能处理高频插入、基于时间的
 
 ## 什么是 tick？
 
+![物化视图把 1 分钟 OHLCV 预先算好：写入时就聚合，查询只做状态合并](/images/posts/clickhouse/blog-0124-build-a-real-time-market-data-app-with-clickhouse-and-polygonio/02-mv.svg)
+
+
 动手之前，先弄清 quote（报价）和 trade（成交）各是什么会有帮助。quote 表示市场参与者当前愿意买入或卖出某只证券的价格，具体包括最优买价（best bid，有人愿意出的最高价）和最优卖价（best ask，有人愿意接受的最低价）。随着新订单进入或退出市场，这两个价格会被持续更新。
 
 | sym | bx  | bp     | bs | ax  | ap     | as | c | i      | t           | q        | z     | inserted_at   |

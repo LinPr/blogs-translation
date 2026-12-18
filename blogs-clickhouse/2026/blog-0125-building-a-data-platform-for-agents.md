@@ -31,6 +31,9 @@
 
 ## Agentic Data Stack
 
+![Agentic Data Stack 的三层结构：对话、数据访问与可观测性各司其职，可自托管组合部署](/images/posts/clickhouse/blog-0125-building-a-data-platform-for-agents/01-layers.svg)
+
+
 为这个新用户构建产品，意味着重新思考工作流。旧的模式——有人提问、分析师写 SQL、做出看板——当消费者是一个能在几秒内推理并迭代的 agent 时，实在太慢了。Agentic Data Stack 是我们对替代方案的理解。
 
 它分三层：**LibreChat** 作为对话界面，**ClickHouse + MCP** 作为数据层，**Langfuse** 负责 LLM 可观测性。LibreChat 给团队一个与模型供应商无关、通过 MCP 连接的对话式分析界面；ClickHouse 加上 MCP 让数据库成为 agent 推理回路里可以被查询的一环；Langfuse 本身就跑在 ClickHouse 上，补上追踪、prompt 管理以及成本与延迟监控。三者合起来，构成一份可落地的 [agentic analytics](https://clickhouse.com/blog/agent-facing-analytics) 参考架构。

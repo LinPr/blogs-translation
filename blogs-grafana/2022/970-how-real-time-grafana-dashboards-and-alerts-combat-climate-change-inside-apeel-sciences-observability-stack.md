@@ -35,7 +35,7 @@ Apeel 涂层在刚采收的作物上立即施用效果最好，因此涂层作�
 
 ![Apeel 的处理产线监控链路：包装厂传感器上报后进入云端数据湖，Grafana dashboard 面向全球团队做实时查询与下钻，Grafana Alerting 在指标越界时经 Slack 通知现场专家。](/images/posts/grafana/970-how-real-time-grafana-dashboards-and-alerts-combat-climate-change-inside-apeel-sciences-observability-stack/01-monitoring-pipeline.svg)
 
-![Apeel 的实时 Grafana dashboard：设备性能视图](https://a-us.storyblok.com/f/1022730/c1d1ec2379/grafanaconline-2022-apeel-sciences-equipment-performance-grafana-dashboards.png/m/filters:format(webp):quality(90)/)
+![Apeel 的实时 Grafana dashboard：设备性能视图](https://a-us.storyblok.com/f/1022730/c1d1ec2379/grafanaconline-2022-apeel-sciences-equipment-performance-grafana-dashboards.png)/)
 
 *上图：Apeel 的实时 Grafana dashboard 提供丰富的设备性能数据，为现场专家节省宝贵时间。（出于保密需要，实际数值已替换。）*
 
@@ -49,7 +49,7 @@ Apeel 涂层在刚采收的作物上立即施用效果最好，因此涂层作�
 
 Apeel 也用 Grafana 跟踪吞吐量——即在特定时间段内流过产线的果蔬数量。Heit 在 Grafana 里做了自定义可视化，能精确展示全球每座加工厂在特定时间区间内有多少农产品走完了涂层流程。
 
-![Apeel 用 Grafana 可视化跟踪全球各厂区的处理吞吐量](https://a-us.storyblok.com/f/1022730/3a3ad94c06/grafanaconline-2022-apeel-sciences-throughput-grafana-dashboard.png/m/filters:format(webp):quality(90)/)
+![Apeel 用 Grafana 可视化跟踪全球各厂区的处理吞吐量](https://a-us.storyblok.com/f/1022730/3a3ad94c06/grafanaconline-2022-apeel-sciences-throughput-grafana-dashboard.png)/)
 
 *上图：Heit 演示了 Grafana 可视化如何帮助 Apeel 团队跟踪吞吐量，即全球任意厂区在特定时间内处理的果蔬数量。*
 

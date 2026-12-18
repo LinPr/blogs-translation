@@ -34,6 +34,9 @@
 
 ## 工作原理 {#how_it_works}
 
+![replica-aware routing 的路由链路：L7 代理能读请求内容，所以路由键可以放在 header 或 SNI 里](/images/posts/clickhouse/blog-0806-replica-aware-routing-public-beta/01-flow.svg)
+
+
 我们把它放进「写后读一致性」这个用例里讲。如果你走 HTTP，只需要在查询里带上一个你自选的 header；如果走 native，只需要覆写 SNI 值。
 
 ```bash
