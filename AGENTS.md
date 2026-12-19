@@ -23,7 +23,8 @@ Kubernetes、CNCF、VictoriaMetrics、ClickHouse 等）**全文翻译**成简体
 | `blogs-otel/` | opentelemetry.io/blog | 287 |
 | `blogs-victoriametrics/` | victoriametrics.com/blog | 200 |
 | `blogs-clickhouse/` | clickhouse.com/blog | 907 |
-| `notes/` | 原创专题 + DDIA 读书笔记 | 6 + 14 |
+| `notes/` | 原创专题 | 5 |
+| `designing_data_intensive_applications/` | DDIA 第 2 版逐章解读 | 14 |
 | `images/posts/<来源>/<slug>/` | 示意图（SVG），正文用 `/images/...` 引用 | 3651 |
 | `tools/` | 全流程脚本（同步 / 领活 / 校验 / 画图） | — |
 | `envoy/`、`specs_otel/`、`otel/` | 其他文档整理，**不在博客流程内** | — |
@@ -60,7 +61,7 @@ python3 tools/ch_pool.py --out .work                    # 生成 .work/pool-ch-b
 - 不按年份归档、没有编号、没有单一原文 URL
 - 归到「专题」栏目，在 `README.md` 的「专题」小节列出
 - 新增一篇：写进 `notes/`，再在 `README.md` 加一行链接即可，**没有别的注册步骤**
-- DDIA 读书笔记在 `notes/ddia-chN/`，系列目录是 `notes/ddia/index.md`
+- DDIA 读书笔记在 `designing_data_intensive_applications/`，一章一个文件（`chNN_<英文简名>.md`），目录页是 `designing_data_intensive_applications/index.md`
 
 **根目录不放内容长文**，只留 `AGENTS.md` / `HANDOFF.md` / `TRANSLATION_FORMAT.md` 三份元文档。
 

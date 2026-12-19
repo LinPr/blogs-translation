@@ -56,8 +56,8 @@
 
 《Designing Data-Intensive Applications》第 2 版逐章解读，共 14 章。
 
-- [系列目录](notes/ddia/index.md)（如无此页，从 [第 1 章](notes/ddia-ch1/index.md) 开始）
-- [术语对照表](notes/ddia/glossary.md)
+- [系列目录](designing_data_intensive_applications/index.md)
+- [术语对照表](designing_data_intensive_applications/glossary.md)
 
 ## 每篇译文的结构
 
