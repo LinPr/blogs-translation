@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Scheduling Framework 的扩展点（按执行顺序）</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个扩展点都是一组插件；插件在不同阶段拿到不同的信息与权限</text>
+<rect x="-193.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="-145.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">PreEnqueue
+入队前</text>
+<text x="-145.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">队列层</text>
+<path d="M-91.0,137.0 L-70.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="-80.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">可拒绝入队</text>
+<rect x="-64.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="-16.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">PreFilter
+预筛</text>
+<text x="-16.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">减少候选</text>
+<path d="M38.0,137.0 L59.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="48.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">可剪枝节点</text>
+<rect x="65.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="113.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">Filter
+逐节点过滤</text>
+<text x="113.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">最贵的一步</text>
+<path d="M167.0,137.0 L188.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="177.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">返回不可调度</text>
+<rect x="194.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="242.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">PostFilter
+全失败后</text>
+<text x="242.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">救火</text>
+<path d="M296.0,137.0 L317.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="306.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">尝试抢占</text>
+<rect x="323.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="371.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">PreScore</text>
+<text x="371.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">缓存</text>
+<path d="M425.0,137.0 L446.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="435.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">准备打分</text>
+<rect x="452.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="500.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">Score
+逐节点打分</text>
+<text x="500.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">排序</text>
+<path d="M554.0,137.0 L575.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="564.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">0–100 分</text>
+<rect x="581.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="629.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">Reserve
+预留</text>
+<text x="629.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">乐观占位</text>
+<path d="M683.0,137.0 L704.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="693.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">占额度</text>
+<rect x="710.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="758.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">Permit
+许可</text>
+<text x="758.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">唯一可阻塞点</text>
+<path d="M812.0,137.0 L833.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="822.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">可等待/拒绝</text>
+<rect x="839.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="887.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">PreBind</text>
+<text x="887.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">准备</text>
+<path d="M941.0,137.0 L962.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="951.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">绑定前</text>
+<rect x="968.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="1016.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">Bind</text>
+<text x="1016.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">默认实现</text>
+<path d="M1070.0,137.0 L1091.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="1080.5" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">写 nodeName</text>
+<rect x="1097.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="1145.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">PostBind</text>
+<text x="1145.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">异步</text>
+</svg>

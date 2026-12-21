@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">为什么 requests 决定能不能调度，limits 决定跑得好不好</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">这也是「集群看着有空闲 CPU，但新 Pod 排不上」的直接原因</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">requests（参与调度）</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 调度器只用它判断节点装不装得下</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· kubelet 用它设 cgroup 的 cpu.shares（相对权重）</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 不写则默认等于 limits</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 本质：这是「预占」，不是「实际用量」</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">limits（不参与调度）</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· 调度阶段完全不看它</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 运行期是硬上限（CPU 节流 / OOM）</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 可远大于 requests（burstable）</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 本质：这是「天花板」</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

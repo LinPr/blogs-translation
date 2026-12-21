@@ -29,7 +29,7 @@ ITEMS=(
   README.md AGENTS.md HANDOFF.md TRANSLATION_FORMAT.md
   blogs-grafana blogs-cncf blogs-kubernetes blogs-otel
   blogs-victoriametrics blogs-clickhouse
-  designing_data_intensive_applications images notes tools
+  designing_data_intensive_applications kubernetes_scheduling images notes tools
 )
 
 if [ "${1:-}" = "--check" ]; then

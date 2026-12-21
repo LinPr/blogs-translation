@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="870" height="318" fill="#ffffff"/>
+<text x="435.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">第一问：你的目标是「限制」还是「透支」</text>
+<text x="435.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">第二问是「负载是服务还是批」，第三问是「要不要 gang」——见正文决策树</text>
+<rect x="40.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="60.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">你要「限制谁用多少」</text>
+<text x="60.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Kueue：ClusterQueue + Cohort</text>
+<text x="60.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 不碰调度器，维护成本最低</text>
+<text x="60.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 适合多租户配额</text>
+<text x="60.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 不做 gang（需配 Volcano）</text>
+<rect x="470.0" y="110.0" width="360.0" height="158.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="490.0" y="138.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700">你要「安全地超额用」</text>
+<text x="490.0" y="164.0" font-size="12" fill="#64748b" text-anchor="start">· Koordinator：QoS + koordlet</text>
+<text x="490.0" y="188.0" font-size="12" fill="#64748b" text-anchor="start">· 必须 fork 调度器 + 节点 agent</text>
+<text x="490.0" y="212.0" font-size="12" fill="#64748b" text-anchor="start">· 适合在线离线混部</text>
+<text x="490.0" y="236.0" font-size="12" fill="#64748b" text-anchor="start">· 收益最高，复杂度也最高</text>
+<text x="435.0" y="193.0" font-size="13" fill="#94a3b8" text-anchor="middle" font-weight="700">vs</text>
+</svg>

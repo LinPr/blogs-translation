@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Kueue 调度循环：schedule() 的六步</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每一步都是「先算、后改」——快照保证决策期间数据不漂移</text>
+<rect x="-3.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="45.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">① 取队头
+Heads()</text>
+<text x="45.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">scheduler.go:406</text>
+<path d="M99.0,137.0 L173.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="136.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">阻塞等待</text>
+<rect x="179.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="227.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">② 拍快照
+Snapshot()</text>
+<text x="227.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">L415</text>
+<path d="M281.0,137.0 L355.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="318.0" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">一致性视图</text>
+<rect x="361.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="409.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">③ 提名
+nominate()</text>
+<text x="409.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">L432</text>
+<path d="M463.0,137.0 L537.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">算 flavor 与借用</text>
+<rect x="543.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="591.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">④ 建迭代器
+makeIterator</text>
+<text x="591.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">L435</text>
+<path d="M645.0,137.0 L719.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="682.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">按队列/优先级排序</text>
+<rect x="725.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="773.0" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">⑤ 逐个准入
+processEntry</text>
+<text x="773.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">L444</text>
+<path d="M827.0,137.0 L901.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="864.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">一个 cohort 一次只放一个</text>
+<rect x="907.0" y="100.0" width="96.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="955.0" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">⑥ 收尾
+finishEntry</text>
+<text x="955.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">L451</text>
+</svg>

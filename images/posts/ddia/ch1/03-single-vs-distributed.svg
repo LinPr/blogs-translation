@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="760" height="450" fill="#ffffff"/>
+<text x="380.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">要不要上分布式：四个问题按顺序问</text>
+<text x="380.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">跳过第一问直接上分布式，是最常见的架构错误</text>
+<rect x="100.0" y="100.0" width="560.0" height="64.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="120.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="700">第一问：真的需要分布式吗？</text>
+<text x="120.0" y="148.0" font-size="12" fill="#64748b" text-anchor="start">绝大多数业务单机足够（DuckDB / SQLite 这类单机库能力已很强）</text>
+<path d="M380.0,166.0 L380.0,180.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="182.0" width="560.0" height="64.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="120.0" y="208.0" font-size="13.5" fill="#0d9488" text-anchor="start" font-weight="700">第二问：是「被动分布」吗？</text>
+<text x="120.0" y="230.0" font-size="12" fill="#64748b" text-anchor="start">多用户各自设备、服务间调用——这类你躲不掉</text>
+<path d="M380.0,248.0 L380.0,262.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="264.0" width="560.0" height="64.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="120.0" y="290.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="700">第三问：分布式解决什么？</text>
+<text x="120.0" y="312.0" font-size="12" fill="#64748b" text-anchor="start">容错 / 扩展 / 延迟 / 弹性 / 专用硬件</text>
+<path d="M380.0,330.0 L380.0,344.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="100.0" y="346.0" width="560.0" height="64.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="120.0" y="372.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700">第四问：代价付得起吗？</text>
+<text x="120.0" y="394.0" font-size="12" fill="#64748b" text-anchor="start">网络不可靠、部分失败、跨服务一致性、排障困难</text>
+</svg>

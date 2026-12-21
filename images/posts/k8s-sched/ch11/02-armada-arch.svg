@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 272" width="997" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="997" height="272" fill="#ffffff"/>
+<text x="498.5" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Armada：把「调度」和「执行」彻底拆开</text>
+<text x="498.5" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">调度器不直接创建 Pod，而是批量生成「要做什么」的指令，executor 去执行</text>
+<rect x="40.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="119.0" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">client 提交 Job</text>
+<text x="119.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">不经过 K8s API</text>
+<path d="M204.0,137.0 L287.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="245.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">百万级短任务</text>
+<rect x="293.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="372.0" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">queue（入队）</text>
+<text x="372.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">Redis/Pulsar</text>
+<path d="M457.0,137.0 L540.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="498.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">按队列配额</text>
+<rect x="546.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="625.0" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">scheduler（批量匹配）</text>
+<text x="625.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">算完写回</text>
+<path d="M710.0,137.0 L793.0,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="751.5" y="129.0" font-size="11.5" fill="#64748b" text-anchor="middle">批量、无状态</text>
+<rect x="799.0" y="100.0" width="158.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="878.0" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">executor（落地到 K8s）</text>
+<text x="878.0" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">批量 create</text>
+</svg>

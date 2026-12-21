@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 272" width="1000" height="272" font-family="ui-sans-serif,-apple-system,system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L6.5,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+<rect width="1000" height="272" fill="#ffffff"/>
+<text x="500.0" y="36.0" font-size="19" fill="#1e293b" text-anchor="middle" font-weight="700">Volcano 的 8 个 Action（按注册顺序执行）</text>
+<text x="500.0" y="62.0" font-size="12.5" fill="#64748b" text-anchor="middle">每个 Action 是一整轮调度；顺序决定语义（先收回再分配才不浪费）</text>
+<rect x="-55.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="-7.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">reclaim
+回收超额</text>
+<text x="-7.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">每轮先做</text>
+<path d="M46.5,137.0 L83.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="65.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">按 queue 上限</text>
+<rect x="89.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="137.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">allocate
+分配</text>
+<text x="137.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">最核心</text>
+<path d="M191.5,137.0 L228.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="210.0" y="129.0" font-size="11.0" fill="#64748b" text-anchor="middle">主分配</text>
+<rect x="234.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="282.5" y="126.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="700">backfill
+补空</text>
+<text x="282.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">提高利用率</text>
+<path d="M336.5,137.0 L373.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="355.0" y="129.0" font-size="11.0" fill="#64748b" text-anchor="middle">填空隙</text>
+<rect x="379.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="427.5" y="126.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">preempt
+抢占</text>
+<text x="427.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">救急</text>
+<path d="M481.5,137.0 L518.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="500.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">单作业抢占</text>
+<rect x="524.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+<text x="572.5" y="126.0" font-size="13.5" fill="#ea580c" text-anchor="middle" font-weight="700">gangpreempt
+gang 抢占</text>
+<text x="572.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">避免打散作业</text>
+<path d="M626.5,137.0 L663.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="645.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">整组抢占</text>
+<rect x="669.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+<text x="717.5" y="126.0" font-size="13.5" fill="#475569" text-anchor="middle" font-weight="700">gangreclaim
+gang 回收</text>
+<text x="717.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">同上</text>
+<path d="M771.5,137.0 L808.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="790.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">整组回收</text>
+<rect x="814.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="862.5" y="126.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700">enqueue
+入队</text>
+<text x="862.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">周期性</text>
+<path d="M916.5,137.0 L953.5,137.0" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="935.0" y="129.0" font-size="9.5" fill="#64748b" text-anchor="middle">补 Pending</text>
+<rect x="959.5" y="100.0" width="96.0" height="74.0" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+<text x="1007.5" y="126.0" font-size="13.5" fill="#0d9488" text-anchor="middle" font-weight="700">shuffle
+打散</text>
+<text x="1007.5" y="196.0" font-size="11.5" fill="#64748b" text-anchor="middle">防止堆叠</text>
+</svg>
